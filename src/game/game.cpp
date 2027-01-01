@@ -50,7 +50,7 @@ float flt_859760; // weak | EXE VA 0x00C55EE0 (1.1.0: 0x00C59760) VERIFIED
 // 1.1.0 FO: 0x00239940 | RVA: 0x0023A540 | VA: 0x0063A540 | code: same
 // called by: clearGlobalSaveData, gameInit, initNewGameData
 //======================================================================
-void __cdecl DoorFlagInit()
+void DoorFlagInit()
 {
   pG->Flags_KEY_LOCK_0_52EC[0] |= KYF_ST1_06;
   pG->Flags_KEY_LOCK_1_52F0[0] |= KYF_ST1_08;
@@ -95,10 +95,11 @@ void __cdecl DoorFlagInit()
 // FO: 0x00239A90 | RVA: 0x0023A690 | VA: 0x0063A690 | address: VERIFIED
 // 1.1.0 FO: 0x00239BC0 | RVA: 0x0023A7C0 | VA: 0x0063A7C0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cGameSave::calcOffset(cGameSave *this, SAVE_DATA_HEAD *head, uint32_t headaddr)
+void cGameSave::calcOffset(cGameSave *this, SAVE_DATA_HEAD *head, uint32_t headaddr)
 {
-  uint32_t v3; // ecx
+  uint32_t v3;
 
   if ( head->data_top_0 )
   {
@@ -119,16 +120,17 @@ void __thiscall cGameSave::calcOffset(cGameSave *this, SAVE_DATA_HEAD *head, uin
 // FO: 0x00239AD0 | RVA: 0x0023A6D0 | VA: 0x0063A6D0 | address: VERIFIED
 // 1.1.0 FO: 0x00239C00 | RVA: 0x0023A800 | VA: 0x0063A800 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cGameSave::calcAddr(cGameSave *this, SAVE_DATA_HEAD *head)
+void cGameSave::calcAddr(cGameSave *this, SAVE_DATA_HEAD *head)
 {
   if ( !head->data_top_0 )
   {
-    head->pSv_8 = (struct SAVE_WORK *)((char *)head->pSv_8 + (unsigned int)head);
-    head->pRm_10 = (ROOM_SAVE_HEAD *)((char *)head->pRm_10 + (unsigned int)head);
-    head->pSs_14 = (SSCRN_SAVE_DATA *)((char *)head->pSs_14 + (unsigned int)head);
-    head->pMr_18 = (struct MERCHANT_DATA *)((char *)head->pMr_18 + (unsigned int)head);
-    head->pItm_C = (struct ITEM_SAVE_DATA *)((char *)head->pItm_C + (unsigned int)head);
+    head->pSv_8 = (struct SAVE_WORK *)((char *)head->pSv_8 + (uint32_t)head);
+    head->pRm_10 = (ROOM_SAVE_HEAD *)((char *)head->pRm_10 + (uint32_t)head);
+    head->pSs_14 = (SSCRN_SAVE_DATA *)((char *)head->pSs_14 + (uint32_t)head);
+    head->pMr_18 = (struct MERCHANT_DATA *)((char *)head->pMr_18 + (uint32_t)head);
+    head->pItm_C = (struct ITEM_SAVE_DATA *)((char *)head->pItm_C + (uint32_t)head);
     head->data_top_0 = head;
   }
 }
@@ -138,30 +140,31 @@ void __thiscall cGameSave::calcAddr(cGameSave *this, SAVE_DATA_HEAD *head)
 // FO: 0x00239B00 | RVA: 0x0023A700 | VA: 0x0063A700 | address: VERIFIED
 // 1.1.0 FO: 0x00239C30 | RVA: 0x0023A830 | VA: 0x0063A830 | code: same
 // called by: Title_task
+// call: __thiscall
 //======================================================================
-SAVE_DATA_HEAD *__thiscall cGameSave::alloc(cGameSave *this)
+SAVE_DATA_HEAD *cGameSave::alloc(cGameSave *this)
 {
-  SSCRN_SAVE_DATA *v1; // esi
-  uint32_t v2; // edi
-  uint32_t v3; // ebx
-  SAVE_DATA_HEAD *result; // eax
-  struct MERCHANT_DATA *v5; // edx
-  uint32_t v6; // [esp+Ch] [ebp-4h]
+  SSCRN_SAVE_DATA *sscrnSave;
+  uint32_t v2;
+  uint32_t v3;
+  SAVE_DATA_HEAD *result;
+  struct MERCHANT_DATA *merchant;
+  uint32_t size;
 
-  v1 = (SSCRN_SAVE_DATA *)((0xD8 * RoomData.m_SaveNum[0] + 0x2F) & 0xFFFFFFE0);
+  sscrnSave = (SSCRN_SAVE_DATA *)((0xD8 * RoomData.m_SaveNum[0] + 0x2F) & 0xFFFFFFE0);
   v2 = (SscrnDataSize() + 0x1F) & 0xFFFFFFE0;
   v3 = (MerchantDataSize() + 0x1F) & 0xFFFFFFE0;
-  v6 = (uint32_t)&v1[0xDD0] + v2 + v3 + ((cItemMgr::saveDataSize(&ItemMgr) + 0x1F) & 0xFFFFFFE0);
-  result = (SAVE_DATA_HEAD *)mem_calloc(v6, 0, 0, 1, 0xDu);
-  v1 += 0xDD0;
-  result->pSs_14 = v1;
-  result->pSs_14 = (SSCRN_SAVE_DATA *)((char *)result->pSs_14 + (unsigned int)result);
+  size = (uint32_t)&sscrnSave[0xDD0] + v2 + v3 + ((cItemMgr::saveDataSize(&ItemMgr) + 0x1F) & 0xFFFFFFE0);
+  result = (SAVE_DATA_HEAD *)mem_calloc(size, 0, 0, 1, 0xDu);
+  sscrnSave += 0xDD0;
+  result->pSs_14 = sscrnSave;
+  result->pSs_14 = (SSCRN_SAVE_DATA *)((char *)result->pSs_14 + (uint32_t)result);
   result->pSv_8 = (struct SAVE_WORK *)&result[2].pSv_8;
-  v5 = (struct MERCHANT_DATA *)((char *)result + (_DWORD)v1 + v2);
-  result->size_4 = v6;
-  result->pItm_C = (struct ITEM_SAVE_DATA *)((char *)v5 + v3);
+  merchant = (struct MERCHANT_DATA *)((char *)result + (uint32_t)sscrnSave + v2);
+  result->size_4 = size;
+  result->pItm_C = (struct ITEM_SAVE_DATA *)((char *)merchant + v3);
   result->pRm_10 = (ROOM_SAVE_HEAD *)&result[0x1F9].size_4;
-  result->pMr_18 = v5;
+  result->pMr_18 = merchant;
   result->data_top_0 = result;
   return result;
 }
@@ -172,12 +175,12 @@ SAVE_DATA_HEAD *__thiscall cGameSave::alloc(cGameSave *this)
 // 1.1.0 FO: 0x00239CF0 | RVA: 0x0023A8F0 | VA: 0x0063A8F0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl gameOption()
+void gameOption()
 {
-  int ActivePad_mb; // eax
-  int v1; // eax
-  Flags_STOP_0 Flags_STOP_0_170; // edx
-  int chapter_4F9A; // [esp-4h] [ebp-4h]
+  int ActivePad_mb;
+  int qlocGetActivePadRet;
+  Flags_STOP_0 flagsStop;
+  int chapter;
 
   if ( pG->Rno1_21 )
   {
@@ -189,27 +192,27 @@ void __cdecl gameOption()
         OptionScreen::quit(&OptScrn);
         SndSePauseAll_0(0);
         DC.m_data_ctrl_flag_A05 = 1;
-        *(_DWORD *)&pG->Rno0_20 = Game.Rno_bak_0;
-        chapter_4F9A = pG->chapter_4F9A;
+        *(uint32_t *)&pG->Rno0_20 = Game.Rno_bak_0;
+        chapter = pG->chapter_4F9A;
         ActivePad_mb = QlocGetActivePad_mb();
-        getSubChapterSection(ActivePad_mb, 0xA, chapter_4F9A);
+        getSubChapterSection(ActivePad_mb, 0xA, chapter);
       }
       return;
     }
   }
   else
   {
-    v1 = QlocGetActivePad_mb();
-    getSubChapterSection(v1, 2, 0xFFFFFFFF);
+    qlocGetActivePadRet = QlocGetActivePad_mb();
+    getSubChapterSection(qlocGetActivePadRet, 2, 0xFFFFFFFF);
     VibSetClear();
     SetGameTime();
     DC.m_data_ctrl_flag_A05 = 0;
-    Flags_STOP_0_170 = pG->Flags_STOP_0_170;
+    flagsStop = pG->Flags_STOP_0_170;
     pl_type_old = pG->curPlType_4FC8;
     pG->Flags_STOP_0_170 = 0xFFFFFFFF;
     pG->Flags_STOP_0_170 &= ~SPF_KEY;
     pG->Flags_STOP_0_170 &= ~SPF_ID_SYSTEM;
-    stop_bak_2309 = Flags_STOP_0_170;
+    stop_bak_2309 = flagsStop;
     OptionScreen::init(&OptScrn, 0);
     SndSePauseAll_0(1);
     ++pG->Rno1_21;
@@ -220,7 +223,6 @@ void __cdecl gameOption()
     ++pG->Rno1_21;
   }
 }
-// 859758: using guessed type int stop_bak_2309;
 
 //======================================================================
 // gameDoordemo
@@ -228,27 +230,27 @@ void __cdecl gameOption()
 // 1.1.0 FO: 0x00239E50 | RVA: 0x0023AA50 | VA: 0x0063AA50 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl gameDoordemo()
+void gameDoordemo()
 {
-  Flags_SYSTEM_0 Flags_SYSTEM_0_54; // ecx
-  unsigned int i; // esi
-  int v2; // esi
-  GLOBAL_WK *v3; // ecx
-  GLOBAL_WK *v4; // eax
+  Flags_SYSTEM_0 flagsSystem;
+  uint32_t i;
+  int sndDoorSeLoadRet;
+  GLOBAL_WK *game;
+  GLOBAL_WK *game2;
 
   pG->Flags_SYSTEM_0_54 |= SYS_ROOMJUMP;
   pG->Flags_STOP_0_170 = 0xFFFFFFFF;
   KeyStop(0xF12000EFCF1000uLL);
   if ( (pG->Flags_DEBUG_2_68 & DBG_ROOMJMP) == 0 )
   {
-    Flags_SYSTEM_0_54 = pG->Flags_SYSTEM_0_54;
-    if ( (Flags_SYSTEM_0_54 & (SYS_LOAD_GAME|SYS_CONTINUE)) != 0 )
+    flagsSystem = pG->Flags_SYSTEM_0_54;
+    if ( (flagsSystem & (SYS_LOAD_GAME|SYS_CONTINUE)) != 0 )
     {
       FadeSet(FADE_NO_SYSTEM, 0, 0xFF000000, 0, 0, 0);
     }
     else
     {
-      if ( (Flags_SYSTEM_0_54 & SYS_SCREEN_STOP) != 0 )
+      if ( (flagsSystem & SYS_SCREEN_STOP) != 0 )
       {
         pG->Flags_SYSTEM_0_54 &= ~SYS_SCREEN_STOP;
         SceSys.m_door_fade_eff_71 = 2;
@@ -307,28 +309,28 @@ void __cdecl gameDoordemo()
     TaskSleep(1u);
   for ( i = 0; i < 6; ++i )
     SndSeObjInit_0(i + 8);
-  v2 = SndDoorSeLoad();
-  while ( !SndStopCheck() || !cDvd::ReadCheck(&Dvd, v2, 0, 0, 0) )
+  sndDoorSeLoadRet = SndDoorSeLoad();
+  while ( !SndStopCheck() || !cDvd::ReadCheck(&Dvd, sndDoorSeLoadRet, 0, 0, 0) )
     TaskSleep(1u);
-  v3 = pG;
+  game = pG;
   if ( (pG->Flags_SYSTEM_0_54 & (SYS_CONTINUE|SYS_LOAD_GAME)) == 0 )
   {
     DoorSeCall(0);
-    v3 = pG;
+    game = pG;
   }
-  v3->gameSave_position_4FD0.x = v3->nextRoomPosition_2C.x;
-  v3->gameSave_position_4FD0.y = v3->nextRoomPosition_2C.y;
-  v3->gameSave_position_4FD0.z = v3->nextRoomPosition_2C.z;
+  game->gameSave_position_4FD0.x = game->nextRoomPosition_2C.x;
+  game->gameSave_position_4FD0.y = game->nextRoomPosition_2C.y;
+  game->gameSave_position_4FD0.z = game->nextRoomPosition_2C.z;
   pG->gameSave_rotationY_4FDC = pG->nextRoomRotationY_38;
   pG->curRoomId_4FAC = pG->RoomNo_next;
   pG->Part_4FAE = pG->Part_next_2A;
-  v4 = pG;
+  game2 = pG;
   if ( (pG->Flags_DEBUG_2_68 & DBG_ROOMJMP) == 0 && (pG->Flags_SYSTEM_0_54 & SYS_CONTINUE) == 0 )
   {
     pG->JumpPoint_4FAF = 0;
-    v4 = pG;
+    game2 = pG;
   }
-  v4->Rno0_20 = 1;
+  game2->Rno0_20 = 1;
   pG->Rno1_21 = 0;
   pG->Rno2_22 = 0;
   pG->Rno3_23 = 0;
@@ -342,13 +344,13 @@ void __cdecl gameDoordemo()
 // 1.1.0 FO: 0x0023A220 | RVA: 0x0023AE20 | VA: 0x0063AE20 | code: same
 // called by: gameEnding, gameRoomInit
 //======================================================================
-void __cdecl gameRoomMemInit()
+void gameRoomMemInit()
 {
-  Flags_SYSTEM_0 Flags_SYSTEM_0_54; // eax
+  Flags_SYSTEM_0 flagsSystem;
 
   flagR101Ev30Ganado = 0;
-  Flags_SYSTEM_0_54 = pG->Flags_SYSTEM_0_54;
-  if ( (Flags_SYSTEM_0_54 & SYS_DOORDEMO) != 0 )
+  flagsSystem = pG->Flags_SYSTEM_0_54;
+  if ( (flagsSystem & SYS_DOORDEMO) != 0 )
   {
     MemReplaceHeap(3u, 4u);
     MemorySwap(PLAYER_ADDR, ARAM_FREE_BASE, 0x2A2C00u);
@@ -358,7 +360,7 @@ void __cdecl gameRoomMemInit()
   }
   else
   {
-    if ( (Flags_SYSTEM_0_54 & SYS_DOOR_AFTER) != 0 )
+    if ( (flagsSystem & SYS_DOOR_AFTER) != 0 )
     {
       MemDestroyHeap(0xAu);
       MemorySwap(PLAYER_ADDR, ARAM_FREE_BASE, 0x2A2C00u);
@@ -382,28 +384,28 @@ void __cdecl gameRoomMemInit()
     pG->Flags_STOP_0_170 |= SPF_EM;
   }
 }
-// 86E364: using guessed type int flagR101Ev30Ganado;
 
 //======================================================================
 // GameAddPoint
 // FO: 0x0023A270 | RVA: 0x0023AE70 | VA: 0x0063AE70 | address: VERIFIED
 // 1.1.0 FO: 0x0023A3A0 | RVA: 0x0023AFA0 | VA: 0x0063AFA0 | code: same
 // called by: EscapeAction, GamePointInit, LifeDownSet2, PlWepHitCheck2, R400Main, em10DmCk, em10DmSetWep02, em10DmSetWep03 (+146 more)
+// does: Changes the adaptive difficulty points: dying, damage and missed shots lower them; kills, hits and dodges raise them.
 //======================================================================
-void __cdecl GameAddPoint(LVADD type)
+void GameAddPoint(LVADD type)
 {
-  signed int v1; // ecx
-  int v2; // eax
-  double v3; // st7
-  double v4; // st7
-  double v5; // st7
-  double v6; // st7
-  double v7; // st7
-  GLOBAL_WK *v8; // ecx
-  int v9; // edx
-  float v10; // [esp+8h] [ebp-64h]
-  float v11[11]; // [esp+10h] [ebp-5Ch]
-  float v12[11]; // [esp+3Ch] [ebp-30h]
+  int v1;
+  int v2;
+  double v3;
+  double v4;
+  double v5;
+  double v6;
+  double v7;
+  GLOBAL_WK *game;
+  int v9;
+  float v10;
+  float v11[11];
+  float v12[11];
 
   switch ( type )
   {
@@ -478,12 +480,12 @@ void __cdecl GameAddPoint(LVADD type)
     else
     {
       v2 = pG->dynamicDifficultyPoints_4F94 / 0x3E8;
-      if ( (unsigned __int8)v2 > 0xAu )
+      if ( (uint8_t)v2 > 0xAu )
         LOBYTE(v2) = 0xA;
       if ( v1 <= 0 )
-        v3 = v11[(unsigned __int8)v2];
+        v3 = v11[(uint8_t)v2];
       else
-        v3 = v12[(unsigned __int8)v2];
+        v3 = v12[(uint8_t)v2];
       v10 = v3;
       if ( pG->gameDifficulty_847C <= DIFFICULTY_EASY )
       {
@@ -502,90 +504,90 @@ void __cdecl GameAddPoint(LVADD type)
       pG->dynamicDifficultyPoints_4F94 += (int)(v7 * v10);
       if ( type == LVADD_DIE )
       {
-        v8 = pG;
+        game = pG;
         if ( pG->gameDifficulty_847C != DIFFICULTY_VERYEASY )
           goto LABEL_34;
         pG->dynamicDifficultyPoints_4F94 = 0;
       }
     }
   }
-  v8 = pG;
+  game = pG;
 LABEL_34:
-  if ( v8->dynamicDifficultyPoints_4F94 > 0x2AF7 )
+  if ( game->dynamicDifficultyPoints_4F94 > 0x2AF7 )
   {
-    v8->dynamicDifficultyPoints_4F94 = 0x2AF7;
-    v8 = pG;
+    game->dynamicDifficultyPoints_4F94 = 0x2AF7;
+    game = pG;
   }
-  if ( v8->dynamicDifficultyPoints_4F94 < 0 )
+  if ( game->dynamicDifficultyPoints_4F94 < 0 )
   {
-    v8->dynamicDifficultyPoints_4F94 = 0;
-    v8 = pG;
+    game->dynamicDifficultyPoints_4F94 = 0;
+    game = pG;
   }
-  if ( (v8->Flags_SYSTEM_0_54 & SYS_OMAKE_ADA_GAME) != 0 )
+  if ( (game->Flags_SYSTEM_0_54 & SYS_OMAKE_ADA_GAME) != 0 )
   {
-    if ( pSys->language_8 == 1 || (v8->dynamicDifficultyPoints_4F94 = 0x1194, v8 = pG, pG->curRoomId_4FAC == 0x40E) )
+    if ( pSys->language_8 == 1 || (game->dynamicDifficultyPoints_4F94 = 0x1194, game = pG, pG->curRoomId_4FAC == ROOM_R40E) )
     {
-      v8->dynamicDifficultyPoints_4F94 = 0x1964;
-      v8 = pG;
+      game->dynamicDifficultyPoints_4F94 = 0x1964;
+      game = pG;
     }
   }
-  if ( (v8->Flags_SYSTEM_0_54 & SYS_HARD_MODE) != 0 )
+  if ( (game->Flags_SYSTEM_0_54 & SYS_HARD_MODE) != 0 )
   {
-    v8->dynamicDifficultyPoints_4F94 = 0x2AF7;
-    v8 = pG;
+    game->dynamicDifficultyPoints_4F94 = 0x2AF7;
+    game = pG;
   }
-  if ( v8->shooting_mode_1 )
+  if ( game->shooting_mode_1 )
   {
-    v8->dynamicDifficultyPoints_4F94 = 0x2AF7;
-    v8 = pG;
+    game->dynamicDifficultyPoints_4F94 = 0x2AF7;
+    game = pG;
   }
-  if ( v8->gameDifficulty_847C > DIFFICULTY_EASY && v8->dynamicDifficultyPoints_4F94 < 0x3E8 )
+  if ( game->gameDifficulty_847C > DIFFICULTY_EASY && game->dynamicDifficultyPoints_4F94 < 0x3E8 )
   {
-    v8->dynamicDifficultyPoints_4F94 = 0x3E8;
-    v8 = pG;
+    game->dynamicDifficultyPoints_4F94 = 0x3E8;
+    game = pG;
   }
-  if ( (v8->Flags_SYSTEM_0_54 & (SYS_OMAKE_ETC_GAME|SYS_OMAKE_ADA_GAME)) != 0 )
+  if ( (game->Flags_SYSTEM_0_54 & (SYS_OMAKE_ETC_GAME|SYS_OMAKE_ADA_GAME)) != 0 )
   {
-    switch ( v8->curRoomId_4FAC )
+    switch ( game->curRoomId_4FAC )
     {
-      case 0x400u:
-      case 0x401u:
+      case ROOM_R400:
+      case 0x401:
         if ( pSys->language_8 != 1 )
           goto LABEL_58;
         break;
-      case 0x402u:
+      case ROOM_R402:
 LABEL_58:
-        v8->dynamicDifficultyPoints_4F94 = 0x157C;
+        game->dynamicDifficultyPoints_4F94 = 0x157C;
         goto LABEL_60;
-      case 0x403u:
-      case 0x404u:
-        v8->dynamicDifficultyPoints_4F94 = 0x1194;
+      case ROOM_R403:
+      case ROOM_R404:
+        game->dynamicDifficultyPoints_4F94 = 0x1194;
 LABEL_60:
-        v8 = pG;
+        game = pG;
         break;
       default:
         break;
     }
 LABEL_61:
-    v9 = (int)((unsigned __int64)(0x10624DD3LL * v8->dynamicDifficultyPoints_4F94) >> 0x20) >> 6;
+    v9 = (int)((uint64_t)(0x10624DD3LL * game->dynamicDifficultyPoints_4F94) >> 0x20) >> 6;
     goto LABEL_62;
   }
-  switch ( v8->gameDifficulty_847C )
+  switch ( game->gameDifficulty_847C )
   {
     case DIFFICULTY_VERYEASY:
-      v9 = (int)((unsigned __int64)(0x5F533929LL * v8->dynamicDifficultyPoints_4F94) >> 0x20) >> 0xA;
+      v9 = (int)((uint64_t)(0x5F533929LL * game->dynamicDifficultyPoints_4F94) >> 0x20) >> 0xA;
       break;
     case DIFFICULTY_EASY:
-      v9 = (int)((unsigned __int64)(0x4777C3B3LL * v8->dynamicDifficultyPoints_4F94) >> 0x20) >> 9;
+      v9 = (int)((uint64_t)(0x4777C3B3LL * game->dynamicDifficultyPoints_4F94) >> 0x20) >> 9;
       break;
     case DIFFICULTY_PRO:
-      v8->dynamicDifficultyLevel_4F98 = 0xA;
+      game->dynamicDifficultyLevel_4F98 = 0xA;
       return;
     default:
       goto LABEL_61;
   }
 LABEL_62:
-  v8->dynamicDifficultyLevel_4F98 = v9 + (v9 < 0);
+  game->dynamicDifficultyLevel_4F98 = v9 + (v9 < 0);
 }
 
 //======================================================================
@@ -593,24 +595,25 @@ LABEL_62:
 // FO: 0x0023A6E0 | RVA: 0x0023B2E0 | VA: 0x0063B2E0 | address: VERIFIED
 // 1.1.0 FO: 0x0023A810 | RVA: 0x0023B410 | VA: 0x0063B410 | code: same
 // called by: R10b_chkWater, R12d_chkWater_mb, R12f_removeEnemies_5A13C0, R31bExecEventS00, R332EventS00, R354EventS00, R356RocketShootMain, r119_EventGolemAppear (+8 more)
+// does: Raises the adaptive difficulty points to at least 5500 and stores them in the save.
 //======================================================================
-void __cdecl GamePointBossReset()
+void GamePointBossReset()
 {
-  GLOBAL_WK *v0; // eax
-  Flags_SYSTEM_0 Flags_SYSTEM_0_54; // ecx
+  GLOBAL_WK *game;
+  Flags_SYSTEM_0 flagsSystem;
 
-  v0 = pG;
-  Flags_SYSTEM_0_54 = pG->Flags_SYSTEM_0_54;
-  if ( (Flags_SYSTEM_0_54 & 0xC0000000) == 0
-    && (Flags_SYSTEM_0_54 & SYS_CONTINUE_AFTER) == 0
+  game = pG;
+  flagsSystem = pG->Flags_SYSTEM_0_54;
+  if ( (flagsSystem & 0xC0000000) == 0
+    && (flagsSystem & SYS_CONTINUE_AFTER) == 0
     && pG->gameDifficulty_847C > DIFFICULTY_EASY )
   {
     if ( pG->dynamicDifficultyPoints_4F94 < 0x157C )
     {
       pG->dynamicDifficultyPoints_4F94 = 0x157C;
-      v0 = pG;
+      game = pG;
     }
-    *((_DWORD *)pSaveData->pSv_8 + 1) = v0->dynamicDifficultyPoints_4F94;
+    *((uint32_t *)pSaveData->pSv_8 + 1) = game->dynamicDifficultyPoints_4F94;
   }
 }
 
@@ -620,11 +623,11 @@ void __cdecl GamePointBossReset()
 // 1.1.0 FO: 0x0023A870 | RVA: 0x0023B470 | VA: 0x0063B470 | code: same
 // called by: gameRoomInit, titleWait
 //======================================================================
-void __cdecl primInit()
+void primInit()
 {
-  GLOBAL_WK *v0; // ecx
-  uint8_t *pPrim_4F18; // [esp-8h] [ebp-Ch]
-  size_t v2; // [esp-4h] [ebp-8h]
+  GLOBAL_WK *game;
+  uint8_t *pPrim;
+  size_t nPrim;
 
   if ( !dword_8068E4 )
   {
@@ -634,22 +637,21 @@ void __cdecl primInit()
   }
   pG->pPrim_4F18 = 0;
   pG->nPrim_4F1C *= 3;
-  v0 = pG;
+  game = pG;
   do
   {
-    v0->nPrim_4F1C /= 3;
+    game->nPrim_4F1C /= 3;
     pG->pPrim_4F18 = (uint8_t *)_aligned_malloc(3 * pG->nPrim_4F1C, 8u);
-    v0 = pG;
+    game = pG;
   }
   while ( !pG->pPrim_4F18 );
-  v2 = 3 * pG->nPrim_4F1C;
-  pPrim_4F18 = pG->pPrim_4F18;
+  nPrim = 3 * pG->nPrim_4F1C;
+  pPrim = pG->pPrim_4F18;
   dword_8068E4 = 0;
-  dword_859700 = pPrim_4F18;
-  bzero(pPrim_4F18, v2);
+  dword_859700 = pPrim;
+  bzero(pPrim, nPrim);
   SetPrimBuffPtr();
 }
-// 8068E4: using guessed type int dword_8068E4;
 
 //======================================================================
 // primFree
@@ -657,14 +659,13 @@ void __cdecl primInit()
 // 1.1.0 FO: 0x0023A970 | RVA: 0x0023B570 | VA: 0x0063B570 | code: same
 // called by: titleExit
 //======================================================================
-void __cdecl primFree()
+void primFree()
 {
   _aligned_free(pG->pPrim_4F18);
   dword_8068E4 = 1;
   dword_859700 = 0;
   pG->pPrim_4F18 = 0;
 }
-// 8068E4: using guessed type int dword_8068E4;
 
 //======================================================================
 // clear3Fields_23B480
@@ -672,8 +673,9 @@ void __cdecl primFree()
 // 1.1.0 FO: 0x0023A9B0 | RVA: 0x0023B5B0 | VA: 0x0063B5B0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall clear3Fields_23B480(_DWORD *this)
+int clear3Fields_23B480(uint32_t *this)
 {
   *(this + 1) = 0;
   *(this + 2) = 0;
@@ -687,8 +689,9 @@ int __thiscall clear3Fields_23B480(_DWORD *this)
 // 1.1.0 FO: 0x0023A9D0 | RVA: 0x0023B5D0 | VA: 0x0063B5D0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall clear3Fields_23B4A0(_DWORD *this)
+int clear3Fields_23B4A0(uint32_t *this)
 {
   *(this + 1) = 0;
   *(this + 2) = 0;
@@ -702,8 +705,9 @@ int __thiscall clear3Fields_23B4A0(_DWORD *this)
 // 1.1.0 FO: 0x0023A9F0 | RVA: 0x0023B5F0 | VA: 0x0063B5F0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall clear3Fields_23B4C0(_DWORD *this)
+int clear3Fields_23B4C0(uint32_t *this)
 {
   *(this + 1) = 0;
   *(this + 2) = 0;
@@ -717,8 +721,9 @@ int __thiscall clear3Fields_23B4C0(_DWORD *this)
 // 1.1.0 FO: 0x0023AA10 | RVA: 0x0023B610 | VA: 0x0063B610 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall clear3Fields_23B4E0(_DWORD *this)
+int clear3Fields_23B4E0(uint32_t *this)
 {
   *(this + 1) = 0;
   *(this + 2) = 0;
@@ -732,8 +737,9 @@ int __thiscall clear3Fields_23B4E0(_DWORD *this)
 // 1.1.0 FO: 0x0023AA30 | RVA: 0x0023B630 | VA: 0x0063B630 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall clear3Fields_23B500(_DWORD *this)
+int clear3Fields_23B500(uint32_t *this)
 {
   *(this + 1) = 0;
   *(this + 2) = 0;
@@ -747,8 +753,9 @@ int __thiscall clear3Fields_23B500(_DWORD *this)
 // 1.1.0 FO: 0x0023AA50 | RVA: 0x0023B650 | VA: 0x0063B650 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall clear3Fields_23B520(_DWORD *this)
+int clear3Fields_23B520(uint32_t *this)
 {
   *(this + 1) = 0;
   *(this + 2) = 0;
@@ -762,8 +769,9 @@ int __thiscall clear3Fields_23B520(_DWORD *this)
 // 1.1.0 FO: 0x0023AA70 | RVA: 0x0023B670 | VA: 0x0063B670 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall clear3Fields_23B540(_DWORD *this)
+int clear3Fields_23B540(uint32_t *this)
 {
   *(this + 1) = 0;
   *(this + 2) = 0;
@@ -777,8 +785,9 @@ int __thiscall clear3Fields_23B540(_DWORD *this)
 // 1.1.0 FO: 0x0023AA90 | RVA: 0x0023B690 | VA: 0x0063B690 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall clear3Fields_23B560(_DWORD *this)
+int clear3Fields_23B560(uint32_t *this)
 {
   *(this + 1) = 0;
   *(this + 2) = 0;
@@ -792,12 +801,13 @@ int __thiscall clear3Fields_23B560(_DWORD *this)
 // 1.1.0 FO: 0x0023AAB0 | RVA: 0x0023B6B0 | VA: 0x0063B6B0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall dynArray_free_23B580(_DWORD *this)
+int dynArray_free_23B580(uint32_t *this)
 {
   if ( !*(this + 1) )
     return 0;
-  (*(void (__thiscall **)(_DWORD *, _DWORD))(*this + 8))(this, *(this + 1));
+  (*(void (__thiscall **)(uint32_t *, uint32_t))(*this + 8))(this, *(this + 1));
   *(this + 1) = 0;
   return 1;
 }
@@ -808,12 +818,13 @@ int __thiscall dynArray_free_23B580(_DWORD *this)
 // 1.1.0 FO: 0x0023AAE0 | RVA: 0x0023B6E0 | VA: 0x0063B6E0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall dynArray_free_23B5B0(_DWORD *this)
+int dynArray_free_23B5B0(uint32_t *this)
 {
   if ( !*(this + 1) )
     return 0;
-  (*(void (__thiscall **)(_DWORD *, _DWORD))(*this + 8))(this, *(this + 1));
+  (*(void (__thiscall **)(uint32_t *, uint32_t))(*this + 8))(this, *(this + 1));
   *(this + 1) = 0;
   return 1;
 }
@@ -824,12 +835,13 @@ int __thiscall dynArray_free_23B5B0(_DWORD *this)
 // 1.1.0 FO: 0x0023AB10 | RVA: 0x0023B710 | VA: 0x0063B710 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall dynArray_free_23B5E0(_DWORD *this)
+int dynArray_free_23B5E0(uint32_t *this)
 {
   if ( !*(this + 1) )
     return 0;
-  (*(void (__thiscall **)(_DWORD *, _DWORD))(*this + 8))(this, *(this + 1));
+  (*(void (__thiscall **)(uint32_t *, uint32_t))(*this + 8))(this, *(this + 1));
   *(this + 1) = 0;
   return 1;
 }
@@ -840,12 +852,13 @@ int __thiscall dynArray_free_23B5E0(_DWORD *this)
 // 1.1.0 FO: 0x0023AB40 | RVA: 0x0023B740 | VA: 0x0063B740 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall dynArray_free_23B610(_DWORD *this)
+int dynArray_free_23B610(uint32_t *this)
 {
   if ( !*(this + 1) )
     return 0;
-  (*(void (__thiscall **)(_DWORD *, _DWORD))(*this + 8))(this, *(this + 1));
+  (*(void (__thiscall **)(uint32_t *, uint32_t))(*this + 8))(this, *(this + 1));
   *(this + 1) = 0;
   return 1;
 }
@@ -856,12 +869,13 @@ int __thiscall dynArray_free_23B610(_DWORD *this)
 // 1.1.0 FO: 0x0023AB70 | RVA: 0x0023B770 | VA: 0x0063B770 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall dynArray_free_23B640(_DWORD *this)
+int dynArray_free_23B640(uint32_t *this)
 {
   if ( !*(this + 1) )
     return 0;
-  (*(void (__thiscall **)(_DWORD *, _DWORD))(*this + 8))(this, *(this + 1));
+  (*(void (__thiscall **)(uint32_t *, uint32_t))(*this + 8))(this, *(this + 1));
   *(this + 1) = 0;
   return 1;
 }
@@ -872,12 +886,13 @@ int __thiscall dynArray_free_23B640(_DWORD *this)
 // 1.1.0 FO: 0x0023ABA0 | RVA: 0x0023B7A0 | VA: 0x0063B7A0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall dynArray_free_23B670(_DWORD *this)
+int dynArray_free_23B670(uint32_t *this)
 {
   if ( !*(this + 1) )
     return 0;
-  (*(void (__thiscall **)(_DWORD *, _DWORD))(*this + 8))(this, *(this + 1));
+  (*(void (__thiscall **)(uint32_t *, uint32_t))(*this + 8))(this, *(this + 1));
   *(this + 1) = 0;
   return 1;
 }
@@ -888,12 +903,13 @@ int __thiscall dynArray_free_23B670(_DWORD *this)
 // 1.1.0 FO: 0x0023ABD0 | RVA: 0x0023B7D0 | VA: 0x0063B7D0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall dynArray_free_23B6A0(_DWORD *this)
+int dynArray_free_23B6A0(uint32_t *this)
 {
   if ( !*(this + 1) )
     return 0;
-  (*(void (__thiscall **)(_DWORD *, _DWORD))(*this + 8))(this, *(this + 1));
+  (*(void (__thiscall **)(uint32_t *, uint32_t))(*this + 8))(this, *(this + 1));
   *(this + 1) = 0;
   return 1;
 }
@@ -904,12 +920,13 @@ int __thiscall dynArray_free_23B6A0(_DWORD *this)
 // 1.1.0 FO: 0x0023AC00 | RVA: 0x0023B800 | VA: 0x0063B800 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall dynArray_free_23B6D0(_DWORD *this)
+int dynArray_free_23B6D0(uint32_t *this)
 {
   if ( !*(this + 1) )
     return 0;
-  (*(void (__thiscall **)(_DWORD *, _DWORD))(*this + 8))(this, *(this + 1));
+  (*(void (__thiscall **)(uint32_t *, uint32_t))(*this + 8))(this, *(this + 1));
   *(this + 1) = 0;
   return 1;
 }
@@ -919,21 +936,22 @@ int __thiscall dynArray_free_23B6D0(_DWORD *this)
 // FO: 0x0023AB00 | RVA: 0x0023B700 | VA: 0x0063B700 | address: VERIFIED
 // 1.1.0 FO: 0x0023AC30 | RVA: 0x0023B830 | VA: 0x0063B830 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cGameSave::checkAddr(cGameSave *this, SAVE_DATA_HEAD *head)
+void cGameSave::checkAddr(cGameSave *this, SAVE_DATA_HEAD *head)
 {
-  SAVE_DATA_HEAD *data_top_0; // ecx
+  SAVE_DATA_HEAD *data_top;
 
-  data_top_0 = head->data_top_0;
+  data_top = head->data_top_0;
   if ( head->data_top_0 )
   {
-    if ( data_top_0 != head )
+    if ( data_top != head )
     {
-      head->pSv_8 = (struct SAVE_WORK *)((char *)head->pSv_8 + (char *)head - (char *)data_top_0);
-      head->pRm_10 = (ROOM_SAVE_HEAD *)((char *)head->pRm_10 + (char *)head - (char *)data_top_0);
-      head->pSs_14 = (SSCRN_SAVE_DATA *)((char *)head->pSs_14 + (char *)head - (char *)data_top_0);
-      head->pMr_18 = (struct MERCHANT_DATA *)((char *)head->pMr_18 + (char *)head - (char *)data_top_0);
-      head->pItm_C = (struct ITEM_SAVE_DATA *)((char *)head->pItm_C + (char *)head - (char *)data_top_0);
+      head->pSv_8 = (struct SAVE_WORK *)((char *)head->pSv_8 + (char *)head - (char *)data_top);
+      head->pRm_10 = (ROOM_SAVE_HEAD *)((char *)head->pRm_10 + (char *)head - (char *)data_top);
+      head->pSs_14 = (SSCRN_SAVE_DATA *)((char *)head->pSs_14 + (char *)head - (char *)data_top);
+      head->pMr_18 = (struct MERCHANT_DATA *)((char *)head->pMr_18 + (char *)head - (char *)data_top);
+      head->pItm_C = (struct ITEM_SAVE_DATA *)((char *)head->pItm_C + (char *)head - (char *)data_top);
       head->data_top_0 = head;
     }
   }
@@ -945,9 +963,9 @@ void __thiscall cGameSave::checkAddr(cGameSave *this, SAVE_DATA_HEAD *head)
 // 1.1.0 FO: 0x0023AC80 | RVA: 0x0023B880 | VA: 0x0063B880 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl gameEnding()
+void gameEnding()
 {
-  int v0; // eax
+  int dvdReadNRet;
 
   if ( pG->Rno1_21 )
   {
@@ -962,8 +980,8 @@ void __cdecl gameEnding()
   {
     gameRoomMemInit();
     pG->Flags_DISP_0_58 = 0xFFFFFFFF;
-    v0 = DvdReadN("Etc/Ending.tpl", 0, 0, 0, 0, 5u);
-    cDvd::ReadCheck(&Dvd, v0, 0, 0, &pTpl_2305);
+    dvdReadNRet = DvdReadN("Etc/Ending.tpl", 0, 0, 0, 0, 5u);
+    cDvd::ReadCheck(&Dvd, dvdReadNRet, 0, 0, &pTpl_2305);
     FadeSet(FADE_NO_SYSTEM, 0xFF000000, 0, 0x1Eu, 0, 0x80000000);
     ++pG->Rno1_21;
   }
@@ -974,25 +992,26 @@ void __cdecl gameEnding()
 // FO: 0x0023AC50 | RVA: 0x0023B850 | VA: 0x0063B850 | address: VERIFIED
 // 1.1.0 FO: 0x0023AD80 | RVA: 0x0023B980 | VA: 0x0063B980 | code: same
 // called by: MercSysInitRoom, R405Init, clearGlobalSaveData, gameInit, initNewGameData
+// does: Sets the starting adaptive difficulty points.
 //======================================================================
-void __cdecl GamePointInit(uint32_t type)
+void GamePointInit(uint32_t type)
 {
-  int curRoomId_4FAC; // eax
+  int curRoomId;
 
   if ( type == 1 )
   {
-    pG->dynamicDifficultyPoints_4F94 = (unsigned __int8)(pSys->language_8 - 1) != 0 ? 0x1194 : 0x1964;
+    pG->dynamicDifficultyPoints_4F94 = (uint8_t)(pSys->language_8 - 1) != 0 ? 0x1194 : 0x1964;
     GameAddPoint(LVADD_UPDATE);
   }
   else
   {
     if ( type == 2 )
     {
-      curRoomId_4FAC = pG->curRoomId_4FAC;
-      if ( curRoomId_4FAC == 0x402 )
+      curRoomId = pG->curRoomId_4FAC;
+      if ( curRoomId == ROOM_R402 )
         pG->dynamicDifficultyPoints_4F94 = 0x157C;
       else
-        pG->dynamicDifficultyPoints_4F94 = (unsigned int)(curRoomId_4FAC - 0x403) > 1 ? 0x157C : 0x1194;
+        pG->dynamicDifficultyPoints_4F94 = (uint32_t)(curRoomId - 0x403) > 1 ? 0x157C : 0x1194;
       goto LABEL_7;
     }
     if ( pG->gameDifficulty_847C == DIFFICULTY_VERYEASY )
@@ -1007,7 +1026,7 @@ void __cdecl GamePointInit(uint32_t type)
         if ( pG->gameDifficulty_847C == DIFFICULTY_PRO )
           pG->dynamicDifficultyPoints_4F94 = 0x2AF7;
         else
-          pG->dynamicDifficultyPoints_4F94 = (unsigned __int8)(pSys->language_8 - 1) != 0 ? 0xDAC : 0x157C;
+          pG->dynamicDifficultyPoints_4F94 = (uint8_t)(pSys->language_8 - 1) != 0 ? 0xDAC : 0x157C;
 LABEL_7:
         GameAddPoint(LVADD_UPDATE);
         return;
@@ -1024,21 +1043,22 @@ LABEL_7:
 // 1.1.0 FO: 0x0023AEF0 | RVA: 0x0023BAF0 | VA: 0x0063BAF0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall dynArray_alloc_23B9C0(_DWORD *this, int a2)
+int dynArray_alloc_23B9C0(uint32_t *this, int a2)
 {
-  int v3; // eax
+  int v3;
 
   if ( *(this + 1) )
   {
-    (*(void (__thiscall **)(_DWORD *, _DWORD))(*this + 8))(this, *(this + 1));
+    (*(void (__thiscall **)(uint32_t *, uint32_t))(*this + 8))(this, *(this + 1));
     *(this + 1) = 0;
   }
-  v3 = (*(int (__thiscall **)(_DWORD *, int))(*this + 4))(this, a2 * *(this + 3));
+  v3 = (*(int (__thiscall **)(uint32_t *, int))(*this + 4))(this, a2 * *(this + 3));
   *(this + 1) = v3;
   *(this + 2) = a2;
   if ( a2 )
-    (*(void (__thiscall **)(_DWORD *, int, int))(*this + 0xC))(this, v3, a2 * *(this + 3));
+    (*(void (__thiscall **)(uint32_t *, int, int))(*this + 0xC))(this, v3, a2 * *(this + 3));
   return 1;
 }
 
@@ -1048,21 +1068,22 @@ int __thiscall dynArray_alloc_23B9C0(_DWORD *this, int a2)
 // 1.1.0 FO: 0x0023AF60 | RVA: 0x0023BB60 | VA: 0x0063BB60 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall dynArray_alloc_23BA30(_DWORD *this, int a2)
+int dynArray_alloc_23BA30(uint32_t *this, int a2)
 {
-  int v3; // eax
+  int v3;
 
   if ( *(this + 1) )
   {
-    (*(void (__thiscall **)(_DWORD *, _DWORD))(*this + 8))(this, *(this + 1));
+    (*(void (__thiscall **)(uint32_t *, uint32_t))(*this + 8))(this, *(this + 1));
     *(this + 1) = 0;
   }
-  v3 = (*(int (__thiscall **)(_DWORD *, int))(*this + 4))(this, a2 * *(this + 3));
+  v3 = (*(int (__thiscall **)(uint32_t *, int))(*this + 4))(this, a2 * *(this + 3));
   *(this + 1) = v3;
   *(this + 2) = a2;
   if ( a2 )
-    (*(void (__thiscall **)(_DWORD *, int, int))(*this + 0xC))(this, v3, a2 * *(this + 3));
+    (*(void (__thiscall **)(uint32_t *, int, int))(*this + 0xC))(this, v3, a2 * *(this + 3));
   return 1;
 }
 
@@ -1072,21 +1093,22 @@ int __thiscall dynArray_alloc_23BA30(_DWORD *this, int a2)
 // 1.1.0 FO: 0x0023AFD0 | RVA: 0x0023BBD0 | VA: 0x0063BBD0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall dynArray_alloc_23BAA0(_DWORD *this, int a2)
+int dynArray_alloc_23BAA0(uint32_t *this, int a2)
 {
-  int v3; // eax
+  int v3;
 
   if ( *(this + 1) )
   {
-    (*(void (__thiscall **)(_DWORD *, _DWORD))(*this + 8))(this, *(this + 1));
+    (*(void (__thiscall **)(uint32_t *, uint32_t))(*this + 8))(this, *(this + 1));
     *(this + 1) = 0;
   }
-  v3 = (*(int (__thiscall **)(_DWORD *, int))(*this + 4))(this, a2 * *(this + 3));
+  v3 = (*(int (__thiscall **)(uint32_t *, int))(*this + 4))(this, a2 * *(this + 3));
   *(this + 1) = v3;
   *(this + 2) = a2;
   if ( a2 )
-    (*(void (__thiscall **)(_DWORD *, int, int))(*this + 0xC))(this, v3, a2 * *(this + 3));
+    (*(void (__thiscall **)(uint32_t *, int, int))(*this + 0xC))(this, v3, a2 * *(this + 3));
   return 1;
 }
 
@@ -1121,21 +1143,22 @@ int __thiscall sub_23BB10(_DWORD *this, int a2)
 // 1.1.0 FO: 0x0023B0B0 | RVA: 0x0023BCB0 | VA: 0x0063BCB0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall dynArray_alloc_23BB80(_DWORD *this, int a2)
+int dynArray_alloc_23BB80(uint32_t *this, int a2)
 {
-  int v3; // eax
+  int v3;
 
   if ( *(this + 1) )
   {
-    (*(void (__thiscall **)(_DWORD *, _DWORD))(*this + 8))(this, *(this + 1));
+    (*(void (__thiscall **)(uint32_t *, uint32_t))(*this + 8))(this, *(this + 1));
     *(this + 1) = 0;
   }
-  v3 = (*(int (__thiscall **)(_DWORD *, int))(*this + 4))(this, a2 * *(this + 3));
+  v3 = (*(int (__thiscall **)(uint32_t *, int))(*this + 4))(this, a2 * *(this + 3));
   *(this + 1) = v3;
   *(this + 2) = a2;
   if ( a2 )
-    (*(void (__thiscall **)(_DWORD *, int, int))(*this + 0xC))(this, v3, a2 * *(this + 3));
+    (*(void (__thiscall **)(uint32_t *, int, int))(*this + 0xC))(this, v3, a2 * *(this + 3));
   return 1;
 }
 
@@ -1144,27 +1167,28 @@ int __thiscall dynArray_alloc_23BB80(_DWORD *this, int a2)
 // FO: 0x0023AFF0 | RVA: 0x0023BBF0 | VA: 0x0063BBF0 | address: VERIFIED
 // 1.1.0 FO: 0x0023B120 | RVA: 0x0023BD20 | VA: 0x0063BD20 | code: same
 // called by: gameMainLoop
+// call: __thiscall
 //======================================================================
-int __thiscall cManager_cSat_::dieCheck(cManager_cSat_ *this)
+int cManager_cSat_::dieCheck(cManager_cSat_ *this)
 {
-  uint32_t i; // edi
-  cSat *v3; // ecx
-  UNIT_BE_FLAG be_flag_4; // eax
+  uint32_t i;
+  cSat *sat;
+  UNIT_BE_FLAG be_flag;
 
   for ( i = 0; i < this->numItems_8; ++i )
   {
-    v3 = (cSat *)((char *)this->itemPtr_4 + i * this->itemSize_C);
-    be_flag_4 = v3->be_flag_4;
-    if ( (be_flag_4 & 0x601) != 0 )
+    sat = (cSat *)((char *)this->itemPtr_4 + i * this->itemSize_C);
+    be_flag = sat->be_flag_4;
+    if ( (be_flag & 0x601) != 0 )
     {
-      if ( (be_flag_4 & 0x400) != 0 )
+      if ( (be_flag & 0x400) != 0 )
       {
-        v3->be_flag_4 = 0;
-        v3->cUnit_dtor(v3, 1);
+        sat->be_flag_4 = 0;
+        sat->cUnit_dtor(sat, 1);
       }
-      else if ( (be_flag_4 & 0x200) != 0 )
+      else if ( (be_flag & 0x200) != 0 )
       {
-        v3->be_flag_4 = be_flag_4 | 0x400;
+        sat->be_flag_4 = be_flag | 0x400;
       }
     }
   }
@@ -1177,21 +1201,22 @@ int __thiscall cManager_cSat_::dieCheck(cManager_cSat_ *this)
 // 1.1.0 FO: 0x0023B190 | RVA: 0x0023BD90 | VA: 0x0063BD90 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall dynArray_alloc_23BC60(_DWORD *this, int a2)
+int dynArray_alloc_23BC60(uint32_t *this, int a2)
 {
-  int v3; // eax
+  int v3;
 
   if ( *(this + 1) )
   {
-    (*(void (__thiscall **)(_DWORD *, _DWORD))(*this + 8))(this, *(this + 1));
+    (*(void (__thiscall **)(uint32_t *, uint32_t))(*this + 8))(this, *(this + 1));
     *(this + 1) = 0;
   }
-  v3 = (*(int (__thiscall **)(_DWORD *, int))(*this + 4))(this, a2 * *(this + 3));
+  v3 = (*(int (__thiscall **)(uint32_t *, int))(*this + 4))(this, a2 * *(this + 3));
   *(this + 1) = v3;
   *(this + 2) = a2;
   if ( a2 )
-    (*(void (__thiscall **)(_DWORD *, int, int))(*this + 0xC))(this, v3, a2 * *(this + 3));
+    (*(void (__thiscall **)(uint32_t *, int, int))(*this + 0xC))(this, v3, a2 * *(this + 3));
   return 1;
 }
 
@@ -1201,21 +1226,22 @@ int __thiscall dynArray_alloc_23BC60(_DWORD *this, int a2)
 // 1.1.0 FO: 0x0023B200 | RVA: 0x0023BE00 | VA: 0x0063BE00 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall dynArray_alloc_23BCD0(_DWORD *this, int a2)
+int dynArray_alloc_23BCD0(uint32_t *this, int a2)
 {
-  int v3; // eax
+  int v3;
 
   if ( *(this + 1) )
   {
-    (*(void (__thiscall **)(_DWORD *, _DWORD))(*this + 8))(this, *(this + 1));
+    (*(void (__thiscall **)(uint32_t *, uint32_t))(*this + 8))(this, *(this + 1));
     *(this + 1) = 0;
   }
-  v3 = (*(int (__thiscall **)(_DWORD *, int))(*this + 4))(this, a2 * *(this + 3));
+  v3 = (*(int (__thiscall **)(uint32_t *, int))(*this + 4))(this, a2 * *(this + 3));
   *(this + 1) = v3;
   *(this + 2) = a2;
   if ( a2 )
-    (*(void (__thiscall **)(_DWORD *, int, int))(*this + 0xC))(this, v3, a2 * *(this + 3));
+    (*(void (__thiscall **)(uint32_t *, int, int))(*this + 0xC))(this, v3, a2 * *(this + 3));
   return 1;
 }
 
@@ -1250,7 +1276,7 @@ int __thiscall sub_23BD40(_DWORD *this, int a2)
 // 1.1.0 FO: 0x0023B2E0 | RVA: 0x0023BEE0 | VA: 0x0063BEE0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl initNewGameData()
+void initNewGameData()
 {
   if ( (pG->Flags_SYSTEM_0_54 & SYS_NEW_GAME) != 0 || pG->SaveKind_8480 == 3 )
   {
@@ -1265,37 +1291,37 @@ void __cdecl initNewGameData()
 // 1.1.0 FO: 0x0023B310 | RVA: 0x0023BF10 | VA: 0x0063BF10 | code: same
 // called by: cGameSave::load
 //======================================================================
-void __cdecl clearGlobalSaveData()
+void clearGlobalSaveData()
 {
-  int goldAmount_4FA8; // edx
-  int v1; // ebx
-  int v2; // edx
-  char v3; // al
-  _BYTE v4[104]; // [esp+Ch] [ebp-B0h] BYREF
-  int v5; // [esp+78h] [ebp-44h]
-  int32_t SaveKind_8480; // [esp+88h] [ebp-34h]
-  int game_cnt_4F9E; // [esp+8Ch] [ebp-30h]
-  int v8; // [esp+90h] [ebp-2Ch]
-  BYTE languageId_4FA3; // [esp+96h] [ebp-26h]
-  GAME_DIFFICULTY v10; // [esp+97h] [ebp-25h]
-  DWORD v11[8]; // [esp+98h] [ebp-24h] BYREF
+  int goldAmount;
+  int shootingScore;
+  int v2;
+  char v3;
+  uint8_t v4[104];
+  int v5;
+  int32_t SaveKind;
+  int game_cnt;
+  int goldAmount2;
+  BYTE languageId;
+  GAME_DIFFICULTY v10;
+  DWORD v11[8];
 
-  goldAmount_4FA8 = pG->goldAmount_4FA8;
-  game_cnt_4F9E = pG->game_cnt_4F9E;
-  v1 = *(_DWORD *)pG->shootingScore_8458;
-  languageId_4FA3 = pG->languageId_4FA3;
-  SaveKind_8480 = pG->SaveKind_8480;
-  v8 = goldAmount_4FA8;
-  LOBYTE(goldAmount_4FA8) = pG->gameDifficulty_847C;
+  goldAmount = pG->goldAmount_4FA8;
+  game_cnt = pG->game_cnt_4F9E;
+  shootingScore = *(uint32_t *)pG->shootingScore_8458;
+  languageId = pG->languageId_4FA3;
+  SaveKind = pG->SaveKind_8480;
+  goldAmount2 = goldAmount;
+  LOBYTE(goldAmount) = pG->gameDifficulty_847C;
   qmemcpy(v4, &pG->playerHpCur_4FB4, sizeof(v4));
-  v10 = (unsigned __int8)goldAmount_4FA8;
-  v5 = *(_DWORD *)&pG->shootingScore_8458[2];
+  v10 = (uint8_t)goldAmount;
+  v5 = *(uint32_t *)&pG->shootingScore_8458[2];
   qmemcpy(v11, pG->Flags_SCENARIO_0_52CC, sizeof(v11));
   bzero(&pG->save_data_start_addr_4F90, 0x36F8u);
   v2 = v5;
-  *(_DWORD *)pG->shootingScore_8458 = v1;
+  *(uint32_t *)pG->shootingScore_8458 = shootingScore;
   v3 = v11[1];
-  *(_DWORD *)&pG->shootingScore_8458[2] = v2;
+  *(uint32_t *)&pG->shootingScore_8458[2] = v2;
   qmemcpy(&pG->playerHpCur_4FB4, v4, 0x68u);
   if ( (v3 & SCF_R22C_BONUS_1) != 0 )
     pG->Flags_SCENARIO_1_52D0[0] |= SCF_R22C_BONUS_1;
@@ -1305,11 +1331,11 @@ void __cdecl clearGlobalSaveData()
     pG->Flags_SCENARIO_1_52D0[0] |= SCF_R22C_BONUS_3;
   if ( (v3 & SCF_R22C_BONUS_4) != 0 )
     pG->Flags_SCENARIO_1_52D0[0] |= SCF_R22C_BONUS_4;
-  pG->game_cnt_4F9E = game_cnt_4F9E;
-  pG->goldAmount_4FA8 = v8;
-  pG->languageId_4FA3 = languageId_4FA3;
+  pG->game_cnt_4F9E = game_cnt;
+  pG->goldAmount_4FA8 = goldAmount2;
+  pG->languageId_4FA3 = languageId;
   pG->gameDifficulty_847C = v10;
-  pG->SaveKind_8480 = SaveKind_8480;
+  pG->SaveKind_8480 = SaveKind;
   pG->playerHpCur_4FB4 = pG->playerHpMax_4FB6;
   pG->subHpCur_4FB8 = pG->subHpMax_4FBA;
   InitGameTime();
@@ -1325,21 +1351,23 @@ void __cdecl clearGlobalSaveData()
 // FO: 0x0023B410 | RVA: 0x0023C010 | VA: 0x0063C010 | address: VERIFIED
 // 1.1.0 FO: 0x0023B540 | RVA: 0x0023C140 | VA: 0x0063C140 | code: same
 // called by: GameContinue, GameLoad, cCard::loadMain
+// does: Restores all data of a save.
+// call: __thiscall
 //======================================================================
-bool __thiscall cGameSave::load(cGameSave *this, SAVE_DATA_HEAD *head)
+bool cGameSave::load(cGameSave *this, SAVE_DATA_HEAD *head)
 {
-  SAVE_DATA_HEAD *data_top_0; // eax
+  SAVE_DATA_HEAD *data_top;
 
-  data_top_0 = head->data_top_0;
+  data_top = head->data_top_0;
   if ( !head->data_top_0 )
     return 0;
-  if ( data_top_0 != head )
+  if ( data_top != head )
   {
-    head->pSv_8 = (struct SAVE_WORK *)((char *)head->pSv_8 + (char *)head - (char *)data_top_0);
-    head->pRm_10 = (ROOM_SAVE_HEAD *)((char *)head->pRm_10 + (char *)head - (char *)data_top_0);
-    head->pSs_14 = (SSCRN_SAVE_DATA *)((char *)head->pSs_14 + (char *)head - (char *)data_top_0);
-    head->pMr_18 = (struct MERCHANT_DATA *)((char *)head->pMr_18 + (char *)head - (char *)data_top_0);
-    head->pItm_C = (struct ITEM_SAVE_DATA *)((char *)head->pItm_C + (char *)head - (char *)data_top_0);
+    head->pSv_8 = (struct SAVE_WORK *)((char *)head->pSv_8 + (char *)head - (char *)data_top);
+    head->pRm_10 = (ROOM_SAVE_HEAD *)((char *)head->pRm_10 + (char *)head - (char *)data_top);
+    head->pSs_14 = (SSCRN_SAVE_DATA *)((char *)head->pSs_14 + (char *)head - (char *)data_top);
+    head->pMr_18 = (struct MERCHANT_DATA *)((char *)head->pMr_18 + (char *)head - (char *)data_top);
+    head->pItm_C = (struct ITEM_SAVE_DATA *)((char *)head->pItm_C + (char *)head - (char *)data_top);
     head->data_top_0 = head;
   }
   ClearOldWepId();
@@ -1394,36 +1422,38 @@ bool __thiscall cGameSave::load(cGameSave *this, SAVE_DATA_HEAD *head)
 // FO: 0x0023B660 | RVA: 0x0023C260 | VA: 0x0063C260 | address: VERIFIED
 // 1.1.0 FO: 0x0023B790 | RVA: 0x0023C390 | VA: 0x0063C390 | code: same
 // called by: R20cDoorOpenCancel, R20cDoorOpenEnd, R20cDoorOpenMain, R21aDoorEnd, R21aDoorMain, R226EventRoboWalkPassageStart, R30fMain, R317ContinuePointSet (+54 more)
+// does: Collects all data of a save: game state, rooms, inventory, merchant.
+// call: __thiscall
 //======================================================================
-bool __thiscall cGameSave::save(cGameSave *this, SAVE_DATA_HEAD *head, int SaveKind)
+bool cGameSave::save(cGameSave *this, SAVE_DATA_HEAD *head, int SaveKind)
 {
-  SAVE_DATA_HEAD *data_top_0; // eax
-  GLOBAL_WK *v5; // ecx
-  cPlayer *v6; // eax
+  SAVE_DATA_HEAD *data_top;
+  GLOBAL_WK *game;
+  cPlayer *player;
 
-  data_top_0 = head->data_top_0;
+  data_top = head->data_top_0;
   if ( !head->data_top_0 )
     return 0;
-  if ( data_top_0 != head )
+  if ( data_top != head )
   {
-    head->pSv_8 = (struct SAVE_WORK *)((char *)head->pSv_8 + (char *)head - (char *)data_top_0);
-    head->pRm_10 = (ROOM_SAVE_HEAD *)((char *)head->pRm_10 + (char *)head - (char *)data_top_0);
-    head->pSs_14 = (SSCRN_SAVE_DATA *)((char *)head->pSs_14 + (char *)head - (char *)data_top_0);
-    head->pMr_18 = (struct MERCHANT_DATA *)((char *)head->pMr_18 + (char *)head - (char *)data_top_0);
-    head->pItm_C = (struct ITEM_SAVE_DATA *)((char *)head->pItm_C + (char *)head - (char *)data_top_0);
+    head->pSv_8 = (struct SAVE_WORK *)((char *)head->pSv_8 + (char *)head - (char *)data_top);
+    head->pRm_10 = (ROOM_SAVE_HEAD *)((char *)head->pRm_10 + (char *)head - (char *)data_top);
+    head->pSs_14 = (SSCRN_SAVE_DATA *)((char *)head->pSs_14 + (char *)head - (char *)data_top);
+    head->pMr_18 = (struct MERCHANT_DATA *)((char *)head->pMr_18 + (char *)head - (char *)data_top);
+    head->pItm_C = (struct ITEM_SAVE_DATA *)((char *)head->pItm_C + (char *)head - (char *)data_top);
     head->data_top_0 = head;
   }
-  v5 = pG;
+  game = pG;
   if ( pG->Rno0_20 == 3 )
   {
-    v6 = pPL;
+    player = pPL;
     pG->gameSave_position_4FD0.x = pPL->pos_94.x;
-    v5->gameSave_position_4FD0.y = v6->pos_94.y;
-    v5->gameSave_position_4FD0.z = v6->pos_94.z;
+    game->gameSave_position_4FD0.y = player->pos_94.y;
+    game->gameSave_position_4FD0.z = player->pos_94.z;
     pG->gameSave_rotationY_4FDC = pPL->ang_A0.y;
-    v5 = pG;
+    game = pG;
   }
-  v5->SaveKind_8480 = SaveKind;
+  game->SaveKind_8480 = SaveKind;
   memcpy(head->pSv_8, &pG->save_data_start_addr_4F90, 0x36F8u);
   cRoomData::save(&RoomData, head->pRm_10);
   SscrnDataSave(head->pSs_14);
@@ -1438,38 +1468,39 @@ bool __thiscall cGameSave::save(cGameSave *this, SAVE_DATA_HEAD *head, int SaveK
 // 1.1.0 FO: 0x0023B8C0 | RVA: 0x0023C4C0 | VA: 0x0063C4C0 | code: same
 // GameCube name: cManager_cEm_::create
 // called by: gameRoomInit
+// call: __thiscall
 //======================================================================
-cEm *__thiscall cManager_cEm_::create_0(cEmMgr *this, uint32_t emNum, uint32_t a3)
+cEm *cManager_cEm_::create_0(cEmMgr *this, uint32_t emNum, uint32_t a3)
 {
-  uint32_t m_blockSize_C; // eax
-  cEm *v6; // esi
-  cEm *m_pAlive_14; // eax
+  uint32_t blockSize;
+  cEm *em;
+  cEm *pAlive;
 
   if ( a3 >= this->m_nArray_8 )
     return 0;
-  m_blockSize_C = this->m_blockSize_C;
-  v6 = (cEm *)((char *)this->m_Array_4 + a3 * m_blockSize_C);
-  if ( (v6->be_flag_4 & 0x601) != 0 )
+  blockSize = this->m_blockSize_C;
+  em = (cEm *)((char *)this->m_Array_4 + a3 * blockSize);
+  if ( (em->be_flag_4 & 0x601) != 0 )
     return 0;
-  this->memClear(this, v6, m_blockSize_C);
-  this->construct(this, v6, emNum);
-  m_pAlive_14 = this->m_pAlive_14;
-  if ( m_pAlive_14 )
+  this->memClear(this, em, blockSize);
+  this->construct(this, em, emNum);
+  pAlive = this->m_pAlive_14;
+  if ( pAlive )
   {
-    while ( m_pAlive_14 != v6 )
+    while ( pAlive != em )
     {
-      m_pAlive_14 = (cEm *)m_pAlive_14->pNext_8;
-      if ( !m_pAlive_14 )
+      pAlive = (cEm *)pAlive->pNext_8;
+      if ( !pAlive )
         goto LABEL_8;
     }
   }
   else
   {
 LABEL_8:
-    v6->pNext_8 = this->m_pAlive_14;
-    this->m_pAlive_14 = v6;
+    em->pNext_8 = this->m_pAlive_14;
+    this->m_pAlive_14 = em;
   }
-  return v6;
+  return em;
 }
 
 //======================================================================
@@ -1477,39 +1508,40 @@ LABEL_8:
 // FO: 0x0023B820 | RVA: 0x0023C420 | VA: 0x0063C420 | address: VERIFIED
 // 1.1.0 FO: 0x0023B950 | RVA: 0x0023C550 | VA: 0x0063C550 | code: changed
 // called by: nobody found
+// does: Sets up the game when a stage starts.
 //======================================================================
-void __cdecl gameStageInit()
+void gameStageInit()
 {
-  int ActivePad_mb; // eax
-  GLOBAL_WK *v1; // eax
-  Flags_SYSTEM_0 Flags_SYSTEM_0_54; // eax
-  int v3; // ecx
-  char i; // bl
+  int ActivePad_mb;
+  GLOBAL_WK *game;
+  Flags_SYSTEM_0 flagsSystem;
+  int v3;
+  char i;
 
   ActivePad_mb = QlocGetActivePad_mb();
   getSubChapterSection(ActivePad_mb, 0, 0xFFFFFFFF);
   pG->languageId_4FA3 = pG->gameDifficulty_847C > DIFFICULTY_EASY;
-  v1 = pG;
+  game = pG;
   if ( !pSys->language_8 && (pG->Flags_SYSTEM_0_54 & (SYS_PS2_ADA_GAME|SYS_OMAKE_ETC_GAME|SYS_OMAKE_ADA_GAME)) != 0 )
   {
     pG->languageId_4FA3 = 0;
-    v1 = pG;
+    game = pG;
   }
-  if ( v1->gameDifficulty_847C == DIFFICULTY_PRO )
+  if ( game->gameDifficulty_847C == DIFFICULTY_PRO )
   {
-    v1->glunk_flags_18 |= 0x80000000;
-    v1 = pG;
+    game->glunk_flags_18 |= 0x80000000;
+    game = pG;
   }
-  if ( (v1->Flags_SYSTEM_0_54 & (SYS_LOAD_GAME|SYS_CONTINUE)) != 0 )
-    v1->Flags_SYSTEM_0_54 |= SYS_CONTINUE_AFTER;
+  if ( (game->Flags_SYSTEM_0_54 & (SYS_LOAD_GAME|SYS_CONTINUE)) != 0 )
+    game->Flags_SYSTEM_0_54 |= SYS_CONTINUE_AFTER;
   else
-    v1->Flags_SYSTEM_0_54 &= ~SYS_CONTINUE_AFTER;
+    game->Flags_SYSTEM_0_54 &= ~SYS_CONTINUE_AFTER;
   if ( (pSys->flags_EXTRA_4[0] & (EXT_COSTUME_MAFIA|EXT_COSTUME)) != 0 )
   {
-    Flags_SYSTEM_0_54 = pG->Flags_SYSTEM_0_54;
-    if ( (Flags_SYSTEM_0_54 & (SYS_PS2_ADA_GAME|SYS_OMAKE_ETC_GAME|SYS_OMAKE_ADA_GAME)) == 0
-      && pG->curRoomId_4FAC == 0x120
-      && ((Flags_SYSTEM_0_54 & SYS_NEW_GAME) != 0 || pG->SaveKind_8480 == 3) )
+    flagsSystem = pG->Flags_SYSTEM_0_54;
+    if ( (flagsSystem & (SYS_PS2_ADA_GAME|SYS_OMAKE_ETC_GAME|SYS_OMAKE_ADA_GAME)) == 0
+      && pG->curRoomId_4FAC == ROOM_R120
+      && ((flagsSystem & SYS_NEW_GAME) != 0 || pG->SaveKind_8480 == 3) )
     {
       NowLoadingOff();
       pG->Flags_DISP_0_58 &= ~DPF_MESSAGE;
@@ -1553,30 +1585,31 @@ void __cdecl gameStageInit()
 // FO: 0x0023BB00 | RVA: 0x0023C700 | VA: 0x0063C700 | address: VERIFIED
 // 1.1.0 FO: 0x0023BC30 | RVA: 0x0023C830 | VA: 0x0063C830 | code: same
 // called by: nobody found
+// does: Sets up everything when a room is entered: memory, collision, lights, events, items, enemies.
 //======================================================================
-void __cdecl gameRoomInit()
+void gameRoomInit()
 {
-  GLOBAL_WK *v0; // eax
-  int *DataExt; // eax
-  cSmd *v2; // eax
-  int RoomValue; // esi
-  uint32_t v4; // esi
-  cModelInfo *v5; // eax
-  int v6; // esi
-  uint32_t v7; // esi
-  cParts *v8; // eax
-  uint32_t v9; // eax
-  int v10; // esi
-  uint32_t v11; // esi
-  cObj *v12; // eax
-  uint32_t v13; // eax
-  uint32_t v14; // eax
-  uint32_t v15; // esi
-  cCtrl *v16; // eax
-  uint32_t **p_pCore_48; // esi
-  uint8_t *v18; // eax
-  uint32_t v19; // esi
-  cLight *v20; // eax
+  GLOBAL_WK *game;
+  int *DataExt;
+  cSmd *smd;
+  int RoomValue;
+  uint32_t v4;
+  cModelInfo *modelInfo;
+  int consGetRoomValueRet;
+  uint32_t v7;
+  cParts *part;
+  uint32_t consGetRoomValueRet2;
+  int consGetRoomValueRet3;
+  uint32_t v11;
+  cObj *obj;
+  uint32_t consGetRoomValueRet4;
+  uint32_t consGetRoomValueRet5;
+  uint32_t consGetRoomValueRet6;
+  cCtrl *ctrl;
+  uint32_t **p_pCore;
+  uint8_t *dataExt;
+  uint32_t consGetRoomValueRet7;
+  cLight *light;
   void *(__thiscall *memAlloc)(cManager_cDmg_ *__hidden, uint32_t); // eax
   void (__thiscall *memClear)(cManager_cDmg_ *__hidden, void *, uint32_t); // eax
   WORD curRoomId_4FAC; // ax
@@ -1590,7 +1623,7 @@ void __cdecl gameRoomInit()
   SCE_AT_HEADER *v31; // eax
   void *(__thiscall *v32)(EventMgr *__hidden); // edx
   void (__thiscall *v33)(EventMgr *__hidden, void *, size_t); // edx
-  unsigned __int8 *v34; // eax
+  uint8_t *v34; // eax
   uint8_t *v35; // eax
   ESP_AREA_FULL *v36; // eax
   uint8_t *v37; // eax
@@ -1619,7 +1652,7 @@ void __cdecl gameRoomInit()
   gameRoomMemInit();
   pG->Flags_DEBUG_2_68 |= DBG_NO_DEATH;
   pG->Flags_DEBUG_3_6C |= DBG_INF_BULLET2;
-  v0 = pG;
+  game = pG;
   if ( pG->shooting_mode_1 )
   {
     pG->PrintNo_8688 = 0;
@@ -1629,9 +1662,9 @@ void __cdecl gameRoomInit()
     pG->Flags_DEBUG_2_68 |= DBG_BGM_STOP;
     pG->Flags_DEBUG_3_6C |= DBG_NO_PARASITE;
     pG->Flags_DEBUG_3_6C &= ~DBG_FOG_FAR_GREEN;
-    v0 = pG;
+    game = pG;
   }
-  v0->Flags_STATUS_0_501C[0] |= STA_WIND_ON;
+  game->Flags_STATUS_0_501C[0] |= STA_WIND_ON;
   ReadPlayerData(pG->curPlType_4FC8, pG->plCostume_4FC9);
   ReadAreaData();
   cDataCtrl::initDataUnit(&DC);
@@ -1640,8 +1673,8 @@ void __cdecl gameRoomInit()
   ConsInitRoom(DataExt);
   v49 = (cSmd *)GetDataExt(pG->pRoom_40, "SMD", 1u);
   v48 = (struct cSmxData *)GetDataExt(pG->pRoom_40, "SMX", 0);
-  v2 = (cSmd *)GetDataExt(pG->pRoom_40, "SMD", 0);
-  SmdInit(v2, v48, v49);
+  smd = (cSmd *)GetDataExt(pG->pRoom_40, "SMD", 0);
+  SmdInit(smd, v48, v49);
   ModInfoMgr.m_Array_4 = 0;
   ModInfoMgr.m_nArray_8 = 0;
   ModInfoMgr.m_pAlive_14 = 0;
@@ -1652,83 +1685,83 @@ void __cdecl gameRoomInit()
     ModInfoMgr.memFree(&ModInfoMgr, ModInfoMgr.m_Array_4);
     ModInfoMgr.m_Array_4 = 0;
   }
-  v5 = (cModelInfo *)ModInfoMgr.memAlloc(&ModInfoMgr);
-  ModInfoMgr.m_Array_4 = v5;
+  modelInfo = (cModelInfo *)ModInfoMgr.memAlloc(&ModInfoMgr);
+  ModInfoMgr.m_Array_4 = modelInfo;
   ModInfoMgr.m_nArray_8 = v4;
   if ( v4 )
-    ModInfoMgr.memClear(&ModInfoMgr, v5, v4 * ModInfoMgr.m_blockSize_C);
+    ModInfoMgr.memClear(&ModInfoMgr, modelInfo, v4 * ModInfoMgr.m_blockSize_C);
   PartsMgr.m_Array_4 = 0;
   PartsMgr.m_nArray_8 = 0;
   PartsMgr.m_pAlive_14 = 0;
-  v6 = ConsGetRoomValue(6u);
-  v7 = v6 + SmdGetObjNum() + 0x64;
+  consGetRoomValueRet = ConsGetRoomValue(6u);
+  v7 = consGetRoomValueRet + SmdGetObjNum() + 0x64;
   if ( PartsMgr.m_Array_4 )
   {
     PartsMgr.memFree(&PartsMgr, PartsMgr.m_Array_4);
     PartsMgr.m_Array_4 = 0;
   }
-  v8 = (cParts *)PartsMgr.memAlloc(&PartsMgr, v7 * PartsMgr.m_blockSize_C);
-  PartsMgr.m_Array_4 = v8;
+  part = (cParts *)PartsMgr.memAlloc(&PartsMgr, v7 * PartsMgr.m_blockSize_C);
+  PartsMgr.m_Array_4 = part;
   PartsMgr.m_nArray_8 = v7;
   if ( v7 )
-    PartsMgr.memClear(&PartsMgr, v8, v7 * PartsMgr.m_blockSize_C);
+    PartsMgr.memClear(&PartsMgr, part, v7 * PartsMgr.m_blockSize_C);
   EmMgr.m_Array_4 = 0;
   EmMgr.m_nArray_8 = 0;
   EmMgr.m_pAlive_14 = 0;
-  v9 = ConsGetRoomValue(0);
-  cEmMgr::arrayAlloc(&EmMgr, v9);
+  consGetRoomValueRet2 = ConsGetRoomValue(0);
+  cEmMgr::arrayAlloc(&EmMgr, consGetRoomValueRet2);
   ObjMgr.m_Array_4 = 0;
   ObjMgr.m_nArray_8 = 0;
   ObjMgr.m_pAlive_14 = 0;
   Em2bRoomInit();
-  v10 = ConsGetRoomValue(1u);
-  v11 = v10 + SmdGetObjNum() + 0x28;
+  consGetRoomValueRet3 = ConsGetRoomValue(1u);
+  v11 = consGetRoomValueRet3 + SmdGetObjNum() + 0x28;
   if ( ObjMgr.m_Array_4 )
   {
     ObjMgr.memFree(&ObjMgr, ObjMgr.m_Array_4);
     ObjMgr.m_Array_4 = 0;
   }
-  v12 = (cObj *)ObjMgr.memAlloc(&ObjMgr, v11 * ObjMgr.m_blockSize_C);
-  ObjMgr.m_Array_4 = v12;
+  obj = (cObj *)ObjMgr.memAlloc(&ObjMgr, v11 * ObjMgr.m_blockSize_C);
+  ObjMgr.m_Array_4 = obj;
   ObjMgr.m_nArray_8 = v11;
   if ( v11 )
-    ObjMgr.memClear(&ObjMgr, v12, v11 * ObjMgr.m_blockSize_C);
+    ObjMgr.memClear(&ObjMgr, obj, v11 * ObjMgr.m_blockSize_C);
   EspRoomInit();
-  v13 = ConsGetRoomValue(2u);
-  EspArrayAlloc(v13);
+  consGetRoomValueRet4 = ConsGetRoomValue(2u);
+  EspArrayAlloc(consGetRoomValueRet4);
   RoomTexRoomInit();
   EspgenRoomInit();
-  v14 = ConsGetRoomValue(3u);
-  EspgenArrayAlloc(v14);
+  consGetRoomValueRet5 = ConsGetRoomValue(3u);
+  EspgenArrayAlloc(consGetRoomValueRet5);
   CtrlMgr.m_Array_4 = 0;
   CtrlMgr.m_nArray_8 = 0;
   CtrlMgr.m_pAlive_14 = 0;
-  v15 = ConsGetRoomValue(4u);
+  consGetRoomValueRet6 = ConsGetRoomValue(4u);
   if ( CtrlMgr.m_Array_4 )
   {
     CtrlMgr.memFree(&CtrlMgr, CtrlMgr.m_Array_4);
     CtrlMgr.m_Array_4 = 0;
   }
-  v16 = (cCtrl *)CtrlMgr.memAlloc(&CtrlMgr, v15 * CtrlMgr.m_blockSize_C);
-  CtrlMgr.m_Array_4 = v16;
-  CtrlMgr.m_nArray_8 = v15;
-  if ( v15 )
-    CtrlMgr.memClear(&CtrlMgr, v16, v15 * CtrlMgr.m_blockSize_C);
-  p_pCore_48 = &pG->pCore_48;
+  ctrl = (cCtrl *)CtrlMgr.memAlloc(&CtrlMgr, consGetRoomValueRet6 * CtrlMgr.m_blockSize_C);
+  CtrlMgr.m_Array_4 = ctrl;
+  CtrlMgr.m_nArray_8 = consGetRoomValueRet6;
+  if ( consGetRoomValueRet6 )
+    CtrlMgr.memClear(&CtrlMgr, ctrl, consGetRoomValueRet6 * CtrlMgr.m_blockSize_C);
+  p_pCore = &pG->pCore_48;
   v50 = GetDataExt(pG->pRoom_40, "LIT", 1u);
-  v18 = GetDataExt(pG->pRoom_40, "LIT", 0);
-  cLightMgr::roomInit(&LightMgr, (uint32_t)*p_pCore_48 + (*p_pCore_48)[0xB], (uint32_t)v18, (uint32_t)v50);
-  v19 = ConsGetRoomValue(5u);
+  dataExt = GetDataExt(pG->pRoom_40, "LIT", 0);
+  cLightMgr::roomInit(&LightMgr, (uint32_t)*p_pCore + (*p_pCore)[0xB], (uint32_t)dataExt, (uint32_t)v50);
+  consGetRoomValueRet7 = ConsGetRoomValue(5u);
   if ( LightMgr.m_Array_4 )
   {
     LightMgr.memFree(&LightMgr, LightMgr.m_Array_4);
     LightMgr.m_Array_4 = 0;
   }
-  v20 = (cLight *)LightMgr.memAlloc(&LightMgr, v19 * LightMgr.m_blockSize_C);
-  LightMgr.m_Array_4 = v20;
-  LightMgr.m_nArray_8 = v19;
-  if ( v19 )
-    LightMgr.memClear(&LightMgr, v20, v19 * LightMgr.m_blockSize_C);
+  light = (cLight *)LightMgr.memAlloc(&LightMgr, consGetRoomValueRet7 * LightMgr.m_blockSize_C);
+  LightMgr.m_Array_4 = light;
+  LightMgr.m_nArray_8 = consGetRoomValueRet7;
+  if ( consGetRoomValueRet7 )
+    LightMgr.memClear(&LightMgr, light, consGetRoomValueRet7 * LightMgr.m_blockSize_C);
   ShadowRoomInit();
   memAlloc = DmgMgr.memAlloc;
   DmgMgr.m_Array_4 = 0;
@@ -1756,7 +1789,7 @@ void __cdecl gameRoomInit()
     pG->nPrim_4F1C += 0x40000;
     pG->nPrim_4F1C += 0x40000;
     curRoomId_4FAC = pG->curRoomId_4FAC;
-    if ( curRoomId_4FAC == 0x400 || curRoomId_4FAC == 0x402 || curRoomId_4FAC == 0x403 || curRoomId_4FAC == 0x404 )
+    if ( curRoomId_4FAC == ROOM_R400 || curRoomId_4FAC == ROOM_R402 || curRoomId_4FAC == ROOM_R403 || curRoomId_4FAC == ROOM_R404 )
       pG->nPrim_4F1C += DBG_BGM_STOP;
   }
   primInit();
@@ -1923,15 +1956,15 @@ void __cdecl gameRoomInit()
   NowLoadingOff();
 }
 // 23C830: could not find valid save-restore pair for esi
-// 7F9A98: using guessed type int dword_7F9A98;
 
 //======================================================================
 // GameLoad
 // FO: 0x0023CAB0 | RVA: 0x0023D6B0 | VA: 0x0063D6B0 | address: VERIFIED
 // 1.1.0 FO: 0x0023CBE0 | RVA: 0x0023D7E0 | VA: 0x0063D7E0 | code: same
 // called by: gameInit, retry_load_menu
+// does: Starts the game from a loaded save.
 //======================================================================
-void __cdecl GameLoad()
+void GameLoad()
 {
   cGameSave::load(&GameSave, pSaveData);
   pG->Flags_STATUS_3_5028[0] &= ~STA_TYPEWRITER;
@@ -1952,19 +1985,20 @@ void __cdecl GameLoad()
 // FO: 0x0023CB60 | RVA: 0x0023D760 | VA: 0x0063D760 | address: VERIFIED
 // 1.1.0 FO: 0x0023CC90 | RVA: 0x0023D890 | VA: 0x0063D890 | code: same
 // called by: gameDiedemo, retry_load_menu
+// does: Restarts from the last checkpoint and updates the continue counters.
 //======================================================================
-void __cdecl GameContinue(bool option_flag)
+void GameContinue(bool option_flag)
 {
-  uint16_t g_continue_cnt_8462; // bx
-  uint16_t r_continue_cnt_4FA0; // si
-  uint16_t c_continue_cnt_8460; // di
-  GLOBAL_WK *v4; // eax
-  int playTime_4FA4; // [esp+Ch] [ebp-4h]
+  uint16_t g_continue_cnt;
+  uint16_t r_continue_cnt;
+  uint16_t c_continue_cnt;
+  GLOBAL_WK *game;
+  int playTime;
 
-  g_continue_cnt_8462 = pG->g_continue_cnt_8462;
-  r_continue_cnt_4FA0 = pG->r_continue_cnt_4FA0;
-  c_continue_cnt_8460 = pG->c_continue_cnt_8460;
-  playTime_4FA4 = pG->playTime_4FA4;
+  g_continue_cnt = pG->g_continue_cnt_8462;
+  r_continue_cnt = pG->r_continue_cnt_4FA0;
+  c_continue_cnt = pG->c_continue_cnt_8460;
+  playTime = pG->playTime_4FA4;
   cGameSave::load(&GameSave, pSaveData);
   pG->Flags_STATUS_3_5028[0] &= ~STA_TYPEWRITER;
   if ( pG->SaveKind_8480 == 0xFFFFFFFF )
@@ -1973,27 +2007,27 @@ void __cdecl GameContinue(bool option_flag)
     pG->Flags_SYSTEM_0_54 |= SYS_LOAD_GAME;
   if ( option_flag )
     goto LABEL_11;
-  pG->r_continue_cnt_4FA0 = r_continue_cnt_4FA0 + 1;
-  pG->c_continue_cnt_8460 = c_continue_cnt_8460 + 1;
-  pG->g_continue_cnt_8462 = g_continue_cnt_8462 + 1;
-  v4 = pG;
+  pG->r_continue_cnt_4FA0 = r_continue_cnt + 1;
+  pG->c_continue_cnt_8460 = c_continue_cnt + 1;
+  pG->g_continue_cnt_8462 = g_continue_cnt + 1;
+  game = pG;
   if ( pG->r_continue_cnt_4FA0 > 0x3E7u )
   {
     pG->r_continue_cnt_4FA0 = 0x3E7;
-    v4 = pG;
+    game = pG;
   }
-  if ( v4->c_continue_cnt_8460 > 0x3E7u )
+  if ( game->c_continue_cnt_8460 > 0x3E7u )
   {
-    v4->c_continue_cnt_8460 = 0x3E7;
-    v4 = pG;
+    game->c_continue_cnt_8460 = 0x3E7;
+    game = pG;
   }
-  if ( v4->g_continue_cnt_8462 > 0x3E7u )
+  if ( game->g_continue_cnt_8462 > 0x3E7u )
   {
-    v4->g_continue_cnt_8462 = 0x3E7;
+    game->g_continue_cnt_8462 = 0x3E7;
 LABEL_11:
-    v4 = pG;
+    game = pG;
   }
-  v4->playTime_4FA4 = playTime_4FA4;
+  game->playTime_4FA4 = playTime;
   PlSetCostume();
   pG->nextRoomPosition_2C = pG->gameSave_position_4FD0;
   pG->nextRoomRotationY_38 = pG->gameSave_rotationY_4FDC;
@@ -2011,35 +2045,36 @@ LABEL_11:
 // FO: 0x0023CD40 | RVA: 0x0023D940 | VA: 0x0063D940 | address: VERIFIED
 // 1.1.0 FO: 0x0023CE70 | RVA: 0x0023DA70 | VA: 0x0063DA70 | code: changed
 // address taken by: DiedemoExec
+// does: Runs the "You are dead" screen.
 //======================================================================
-void __cdecl __noreturn gameDiedemo(DIEDEMO_WORK *pDw)
+void gameDiedemo(DIEDEMO_WORK *pDw)
 {
-  double v1; // st7
-  int v2; // esi
-  uint32_t demo_type_4; // ecx
-  GLOBAL_WK *v4; // eax
-  uint32_t v5; // ecx
-  uint32_t *pOption_4C; // ecx
-  uint32_t v7; // edx
-  ID_UNIT *v8; // eax
-  ID_UNIT *v9; // eax
-  ID_UNIT *v10; // eax
-  ID_UNIT *v11; // eax
-  ID_UNIT *v12; // eax
-  ID_UNIT *v13; // eax
-  ID_UNIT *v14; // eax
-  ID_UNIT *v15; // eax
-  ID_UNIT *v16; // eax
-  ID_UNIT *v17; // eax
-  int m_sel_F9; // edi
-  double v19; // st7
-  ID_UNIT *v20; // eax
-  uint16_t v21; // [esp-10h] [ebp-58h]
-  uint8_t markNo; // [esp+14h] [ebp-34h]
-  float v23; // [esp+18h] [ebp-30h]
-  float v24; // [esp+34h] [ebp-14h]
-  float v25; // [esp+40h] [ebp-8h]
-  char v26; // [esp+47h] [ebp-1h]
+  double v1;
+  int v2;
+  uint32_t demo_type;
+  GLOBAL_WK *game;
+  uint32_t v5;
+  uint32_t *pOption;
+  uint32_t v7;
+  ID_UNIT *unit;
+  ID_UNIT *unit2;
+  ID_UNIT *unit3;
+  ID_UNIT *unit4;
+  ID_UNIT *unit5;
+  ID_UNIT *unit6;
+  ID_UNIT *unit7;
+  ID_UNIT *unit8;
+  ID_UNIT *unit9;
+  ID_UNIT *unit10;
+  int sel;
+  double v19;
+  ID_UNIT *unit11;
+  uint16_t call_no;
+  uint8_t markNo;
+  float v23;
+  float v24;
+  float v25;
+  char v26;
 
   v1 = 0.0;
   v23 = 0.0;
@@ -2058,39 +2093,39 @@ void __cdecl __noreturn gameDiedemo(DIEDEMO_WORK *pDw)
         IdTexDataLoad((uint32_t)pG->pOption_4C + pG->pOption_4C[4], (TEX_OWNER)0xA);
         g_renderSameFrame = 0;
         IDSystem::kill(&IdSys, 0xFFu, IDC_LIFE_METER);
-        demo_type_4 = pDw->demo_type_4;
-        v4 = pG;
-        if ( !demo_type_4 )
+        demo_type = pDw->demo_type_4;
+        game = pG;
+        if ( !demo_type )
         {
-          if ( !pSUB || (demo_type_4 = 2, !pG->playerHpCur_4FB4) )
-            demo_type_4 = 1;
+          if ( !pSUB || (demo_type = 2, !pG->playerHpCur_4FB4) )
+            demo_type = 1;
         }
-        v5 = demo_type_4 - 1;
+        v5 = demo_type - 1;
         if ( v5 )
         {
           if ( v5 != 1 )
             goto LABEL_14;
-          pOption_4C = pG->pOption_4C;
-          v7 = pOption_4C[7];
+          pOption = pG->pOption_4C;
+          v7 = pOption[7];
         }
         else
         {
-          pOption_4C = pG->pOption_4C;
-          v7 = pOption_4C[5];
+          pOption = pG->pOption_4C;
+          v7 = pOption[5];
         }
-        IDSystem::set(&IdSys, (ID_FILE_HEADER *)((char *)pOption_4C + v7), 0xFFu, IDC_DEAD, 0x13u, 6u, 0);
-        v4 = pG;
+        IDSystem::set(&IdSys, (ID_FILE_HEADER *)((char *)pOption + v7), 0xFFu, IDC_DEAD, 0x13u, 6u, 0);
+        game = pG;
 LABEL_14:
-        if ( (v4->Flags_STATUS_3_5028[0] & STA_EVENT_CANCEL) != 0 )
+        if ( (game->Flags_STATUS_3_5028[0] & STA_EVENT_CANCEL) != 0 )
         {
-          v8 = IDSystem::unitPtr(&IdSys, 0, IDC_DEAD);
-          v8->be_flag_0 |= 8u;
+          unit = IDSystem::unitPtr(&IdSys, 0, IDC_DEAD);
+          unit->be_flag_0 |= 8u;
           FadeSet(FADE_NO_ROOM, 0xFF000000, 0, 1u, 0, 0x80000000);
         }
         else
         {
-          v9 = IDSystem::unitPtr(&IdSys, 0, IDC_DEAD);
-          v9->be_flag_0 &= ~8u;
+          unit2 = IDSystem::unitPtr(&IdSys, 0, IDC_DEAD);
+          unit2->be_flag_0 &= ~8u;
         }
         SndAllFadeOut();
         SndStrReq(0, 0, 0x80000003, 0, 0, 0.0);
@@ -2107,14 +2142,14 @@ LABEL_18:
             0x13u,
             5u,
             0);
-          v10 = IDSystem::unitPtr(&IdSys, 0x30u, IDC_CONTINUE);
-          IDSystem::beMove(&IdSys, v10, 0);
-          v11 = IDSystem::unitPtr(&IdSys, 0x40u, IDC_CONTINUE);
-          IDSystem::beMove(&IdSys, v11, 0);
-          v12 = IDSystem::unitPtr(&IdSys, 0, IDC_CONTINUE);
-          v12->be_flag_0 |= 8u;
-          v13 = IDSystem::unitPtr(&IdSys, 1u, IDC_CONTINUE);
-          v13->be_flag_0 &= ~8u;
+          unit3 = IDSystem::unitPtr(&IdSys, 0x30u, IDC_CONTINUE);
+          IDSystem::beMove(&IdSys, unit3, 0);
+          unit4 = IDSystem::unitPtr(&IdSys, 0x40u, IDC_CONTINUE);
+          IDSystem::beMove(&IdSys, unit4, 0);
+          unit5 = IDSystem::unitPtr(&IdSys, 0, IDC_CONTINUE);
+          unit5->be_flag_0 |= 8u;
+          unit6 = IDSystem::unitPtr(&IdSys, 1u, IDC_CONTINUE);
+          unit6->be_flag_0 &= ~8u;
           v24 = 0.0;
           pG->Flags_STOP_0_170 = 0xFFFFFFFF;
           pG->Flags_STOP_0_170 &= ~SPF_ID_SYSTEM;
@@ -2164,32 +2199,32 @@ LABEL_51:
           }
           if ( byte_806921 )
           {
-            v14 = IDSystem::unitPtr(&IdSys, 0, IDC_CONTINUE);
-            v14->be_flag_0 |= 8u;
-            v15 = IDSystem::unitPtr(&IdSys, 1u, IDC_CONTINUE);
-            v15->be_flag_0 &= ~8u;
+            unit7 = IDSystem::unitPtr(&IdSys, 0, IDC_CONTINUE);
+            unit7->be_flag_0 |= 8u;
+            unit8 = IDSystem::unitPtr(&IdSys, 1u, IDC_CONTINUE);
+            unit8->be_flag_0 &= ~8u;
           }
           else
           {
-            v16 = IDSystem::unitPtr(&IdSys, 0, IDC_CONTINUE);
-            v16->be_flag_0 &= ~8u;
-            v17 = IDSystem::unitPtr(&IdSys, 1u, IDC_CONTINUE);
-            v17->be_flag_0 |= 8u;
+            unit9 = IDSystem::unitPtr(&IdSys, 0, IDC_CONTINUE);
+            unit9->be_flag_0 &= ~8u;
+            unit10 = IDSystem::unitPtr(&IdSys, 1u, IDC_CONTINUE);
+            unit10->be_flag_0 |= 8u;
           }
         }
         goto LABEL_51;
       case 5:
-        m_sel_F9 = cMesCtrl.m_Msg_8[0].m_sel_F9;
+        sel = cMesCtrl.m_Msg_8[0].m_sel_F9;
         if ( !cMesCtrl.m_Msg_8[0].m_sel_F9 )
           goto LABEL_51;
         FadeSet(FADE_NO_SYSTEM, 0xD0000000, 0, 0, 0, 0);
         MessageControl::Delete(&cMesCtrl, 0);
-        if ( m_sel_F9 == 1 )
+        if ( sel == 1 )
         {
           byte_806921 = 0;
 LABEL_39:
           markNo = 0x30;
-          v21 = 5;
+          call_no = 5;
           v19 = 1.0 - pG->deltaTime_70 + 120.0;
         }
         else
@@ -2197,13 +2232,13 @@ LABEL_39:
           byte_806921 = 1;
 LABEL_43:
           markNo = 0x40;
-          v21 = 8;
+          call_no = 8;
           v19 = 1.0 - pG->deltaTime_70 + 60.0;
         }
         v25 = v19;
-        SndCall(0, v21, 0, 0, 0, 0);
-        v20 = IDSystem::unitPtr(&IdSys, markNo, IDC_CONTINUE);
-        IDSystem::beMove(&IdSys, v20, 1);
+        SndCall(0, call_no, 0, 0, 0, 0);
+        unit11 = IDSystem::unitPtr(&IdSys, markNo, IDC_CONTINUE);
+        IDSystem::beMove(&IdSys, unit11, 1);
         pG->Flags_DISP_0_58 |= DPF_PL;
         pG->Flags_DISP_0_58 |= DPF_OBJ;
         v2 = 7;
@@ -2245,20 +2280,18 @@ LABEL_43:
     }
   }
 }
-// 806921: using guessed type char byte_806921;
-// 806F39: using guessed type char uiActive;
-// DD1A2C: using guessed type char g_renderSameFrame;
 
 //======================================================================
 // gameInit
 // FO: 0x0023D460 | RVA: 0x0023E060 | VA: 0x0063E060 | address: VERIFIED
 // 1.1.0 FO: 0x0023D590 | RVA: 0x0023E190 | VA: 0x0063E190 | code: same
 // called by: nobody found
+// does: Sets up the game systems for a new or loaded game.
 //======================================================================
-void __cdecl gameInit()
+void gameInit()
 {
-  GLOBAL_WK *v0; // eax
-  GLOBAL_WK *v1; // eax
+  GLOBAL_WK *game;
+  GLOBAL_WK *game2;
 
   if ( (pG->Flags_SYSTEM_0_54 & (SYS_SCREEN_SHOT|SYS_INVISIBLE)) == 0 )
     PadDPDPowerOn();
@@ -2283,14 +2316,14 @@ void __cdecl gameInit()
   cLightMgr::init(&LightMgr, LightFuncTbl);
   cLightMgr::initPath(&LightMgr, (cLightPathHeader *)((char *)pG->pCore_48 + pG->pCore_48[0xF]));
   ScenarioInit();
-  v0 = pG;
+  game = pG;
   if ( (pG->Flags_SYSTEM_0_54 & SYS_NEW_GAME) != 0 )
   {
     cItemMgr::gameInit(&ItemMgr);
     SceAtInitSaveItem();
-    v0 = pG;
+    game = pG;
   }
-  v0->Flags_SYSTEM_0_54 &= ~SYS_DOOR_AFTER;
+  game->Flags_SYSTEM_0_54 &= ~SYS_DOOR_AFTER;
   MerchantGameInit();
   PlayerInit();
   pG->subHpCur_4FB8 = 0x258;
@@ -2300,19 +2333,19 @@ void __cdecl gameInit()
   pG->shootingScore_8458[1] = 0xFA0;
   pG->shootingScore_8458[2] = 0xFA0;
   pG->shootingScore_8458[3] = 0xFA0;
-  v1 = pG;
+  game2 = pG;
   if ( (pG->Flags_SYSTEM_0_54 & SYS_LOAD_GAME) != 0 )
   {
     pl_type_old = 0xFF;
     GameLoad();
-    v1 = pG;
+    game2 = pG;
   }
-  if ( (v1->Flags_SYSTEM_0_54 & (SYS_PS2_ADA_GAME|SYS_OMAKE_ETC_GAME|SYS_OMAKE_ADA_GAME)) != 0 )
+  if ( (game2->Flags_SYSTEM_0_54 & (SYS_PS2_ADA_GAME|SYS_OMAKE_ETC_GAME|SYS_OMAKE_ADA_GAME)) != 0 )
   {
-    v1->gameDifficulty_847C = DIFFICULTY_MEDIUM;
-    v1 = pG;
+    game2->gameDifficulty_847C = DIFFICULTY_MEDIUM;
+    game2 = pG;
   }
-  if ( (v1->Flags_SYSTEM_0_54 & SYS_NEW_GAME) != 0 || v1->SaveKind_8480 == 3 )
+  if ( (game2->Flags_SYSTEM_0_54 & SYS_NEW_GAME) != 0 || game2->SaveKind_8480 == 3 )
   {
     GamePointInit(0);
     DoorFlagInit();
@@ -2327,16 +2360,16 @@ void __cdecl gameInit()
 // 1.1.0 FO: 0x0023D7C0 | RVA: 0x0023E3C0 | VA: 0x0063E3C0 | code: same
 // called by: Event::SetDiedemoExec, R21aFallRoofMove, R226Main, R31bExecFallEndSub, R334_bullCrashSequence_425630, R513_spawnEnemies_3BEE40, TRAP::move, em10_R1_ClawCriHit (+18 more)
 //======================================================================
-void __cdecl DiedemoExec(int exec_frame, uint32_t demo_type)
+void DiedemoExec(int exec_frame, uint32_t demo_type)
 {
-  int i; // esi
-  int ActivePad_mb; // eax
+  int i;
+  int ActivePad_mb;
 
   if ( (pG->Flags_STATUS_0_501C[0] & STA_DIEDEMO) == 0 )
   {
     diedemo_work.exec_frame_0 = exec_frame;
     diedemo_work.demo_type_4 = demo_type;
-    if ( pG->curRoomId_4FAC == 0x206 && (pSUB || pSUB2) && pG->subHpCur_4FB8 <= 0 )
+    if ( pG->curRoomId_4FAC == ROOM_R206 && (pSUB || pSUB2) && pG->subHpCur_4FB8 <= 0 )
       SndBlkStop(6u);
     cDmgInfo::set(&pPL->m_DmgInfo_328, pPL->m_DmgInfo_328.m_Flag_4, 0x80u);
     if ( pSUB )
@@ -2364,7 +2397,7 @@ void __cdecl DiedemoExec(int exec_frame, uint32_t demo_type)
 // 1.1.0 FO: 0x0023D960 | RVA: 0x0023E560 | VA: 0x0063E560 | code: same
 // called by: gameMainLoop
 //======================================================================
-void __cdecl gameDiedemoCheck()
+void gameDiedemoCheck()
 {
   if ( (pSUB || pSUB2) && pG->subHpCur_4FB8 <= 0 )
     DiedemoExec(0x5A, 0);
@@ -2382,12 +2415,13 @@ void __cdecl gameDiedemoCheck()
 // FO: 0x0023D8B0 | RVA: 0x0023E4B0 | VA: 0x0063E4B0 | address: VERIFIED
 // 1.1.0 FO: 0x0023D9E0 | RVA: 0x0023E5E0 | VA: 0x0063E5E0 | code: same
 // called by: nobody found
+// does: Runs one frame of gameplay: triggers, scenario, enemies, player, objects, effects, camera.
 //======================================================================
-void __cdecl gameMainLoop()
+void gameMainLoop()
 {
-  GLOBAL_WK *v0; // esi
-  UNIT_BE_FLAG be_flag_4; // eax
-  GLOBAL_WK *v2; // eax
+  GLOBAL_WK *game;
+  UNIT_BE_FLAG be_flag;
+  GLOBAL_WK *game2;
 
   pG->Flags_STATUS_2_5024[0] &= ~STA_CUT_CHANGE;
   UpdateNearClipDist();
@@ -2403,11 +2437,11 @@ void __cdecl gameMainLoop()
   if ( (pG->Flags_STOP_0_170 & SPF_SCE) == 0 )
     ScenarioMove();
   ProcessTickGet(5u, "ScenarioMove");
-  v0 = pG;
+  game = pG;
   if ( (pG->Flags_STATUS_3_5028[0] & STA_SLOW) != 0 )
   {
     cPlayer::setSlow(pPL, player_Seq_speed_2274);
-    v0 = pG;
+    game = pG;
     preb_slow_flg_2273 = 1;
   }
   else
@@ -2415,22 +2449,22 @@ void __cdecl gameMainLoop()
     if ( preb_slow_flg_2273 == 1 )
     {
       cPlayer::setSlow(pPL, 1.0);
-      v0 = pG;
+      game = pG;
     }
     preb_slow_flg_2273 = 0;
   }
-  if ( (v0->Flags_STATUS_3_5028[0] & STA_SLOW) == 0 || !(v0->frameCounter_530C % other_slow_2272) )
+  if ( (game->Flags_STATUS_3_5028[0] & STA_SLOW) == 0 || !(game->frameCounter_530C % other_slow_2272) )
   {
     cEmMgr::move(&EmMgr);
     EmListWaitDelete_nullsub();
     pG->Flags_STATUS_1_5020[0] &= ~STA_SE_BURST;
     ProcessTickGet(5u, "EmMgr.move");
-    v0 = pG;
+    game = pG;
   }
-  if ( (v0->Flags_STOP_0_170 & SPF_PL) == 0 )
+  if ( (game->Flags_STOP_0_170 & SPF_PL) == 0 )
   {
-    be_flag_4 = pPL->be_flag_4;
-    if ( (be_flag_4 & 0x20) != 0 && ((v0->Flags_STATUS_1_5020[0] & STA_SUSPEND) == 0 || (be_flag_4 & 0x800) != 0) )
+    be_flag = pPL->be_flag_4;
+    if ( (be_flag & 0x20) != 0 && ((game->Flags_STATUS_1_5020[0] & STA_SUSPEND) == 0 || (be_flag & 0x800) != 0) )
       pPL->move(pPL);
   }
   ProcessTickGet(5u, "Player");
@@ -2473,26 +2507,21 @@ void __cdecl gameMainLoop()
   SubScreenCall();
   if ( (Key.btn_trg_20.lo & 0x2000) != 0 && OptionOpenCheck() )
   {
-    Game.Rno_bak_0 = *(_DWORD *)&pG->Rno0_20;
+    Game.Rno_bak_0 = *(uint32_t *)&pG->Rno0_20;
     pG->Rno0_20 = 6;
     pG->Rno1_21 = 0;
     pG->Rno2_22 = 0;
     pG->Rno3_23 = 0;
   }
-  v2 = pG;
+  game2 = pG;
   if ( (pG->Flags_STOP_0_170 & SPF_BLOCK) == 0 )
   {
     cBlock::checkv(&Block, BLOCK_COMMAND_0);
-    v2 = pG;
+    game2 = pG;
   }
-  if ( (v2->Flags_SYSTEM_0_54 & SYS_PUBLICITY_VER) != 0 || !v2->PrintNo_8688 )
-    v2->Flags_DEBUG_3_6C &= ~DBG_FOG_FAR_GREEN;
+  if ( (game2->Flags_SYSTEM_0_54 & SYS_PUBLICITY_VER) != 0 || !game2->PrintNo_8688 )
+    game2->Flags_DEBUG_3_6C &= ~DBG_FOG_FAR_GREEN;
 }
-// 806924: using guessed type int other_slow_2272;
-// 806928: using guessed type int preb_slow_flg_2273;
-// 80692C: using guessed type float player_Seq_speed_2274;
-// 859760: using guessed type float flt_859760;
-// 863A58: using guessed type char QTEactive;
 
 //======================================================================
 // GameTask
@@ -2500,11 +2529,11 @@ void __cdecl gameMainLoop()
 // 1.1.0 FO: 0x0023DE20 | RVA: 0x0023EA20 | VA: 0x0063EA20 | code: same
 // address taken by: titleExit
 //======================================================================
-void __cdecl __noreturn GameTask()
+void GameTask()
 {
-  uint32_t ret_time; // [esp+4h] [ebp-Ch] BYREF
-  uint32_t ret_min; // [esp+8h] [ebp-8h] BYREF
-  uint32_t ret_sec; // [esp+Ch] [ebp-4h] BYREF
+  uint32_t ret_time;
+  uint32_t ret_min;
+  uint32_t ret_sec;
 
   pG->Rno0_20 = 0;
   pG->Rno1_21 = 0;
@@ -2526,7 +2555,7 @@ void __cdecl __noreturn GameTask()
 // 1.1.0 FO: 0x0023DED0 | RVA: 0x0023EAD0 | VA: 0x0063EAD0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl transform_point(Mtx mat, GEOM_POINT *p_src, GEOM_POINT *p_dst)
+void transform_point(Mtx mat, GEOM_POINT *p_src, GEOM_POINT *p_dst)
 {
   *p_dst = *p_src;
   if ( mat )
@@ -2539,7 +2568,7 @@ void __cdecl transform_point(Mtx mat, GEOM_POINT *p_src, GEOM_POINT *p_dst)
 // 1.1.0 FO: 0x0023DF10 | RVA: 0x0023EB10 | VA: 0x0063EB10 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl transform_line(Mtx mat, GEOM_LINE *p_src, GEOM_LINE *p_dst)
+void transform_line(Mtx mat, GEOM_LINE *p_src, GEOM_LINE *p_dst)
 {
   *p_dst = *p_src;
   if ( mat )
@@ -2555,7 +2584,7 @@ void __cdecl transform_line(Mtx mat, GEOM_LINE *p_src, GEOM_LINE *p_dst)
 // 1.1.0 FO: 0x0023DF80 | RVA: 0x0023EB80 | VA: 0x0063EB80 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl transform_sphere(Mtx mat, GEOM_SPHERE *p_src, GEOM_SPHERE *p_dst)
+void transform_sphere(Mtx mat, GEOM_SPHERE *p_src, GEOM_SPHERE *p_dst)
 {
   *p_dst = *p_src;
   if ( mat )
@@ -2568,7 +2597,7 @@ void __cdecl transform_sphere(Mtx mat, GEOM_SPHERE *p_src, GEOM_SPHERE *p_dst)
 // 1.1.0 FO: 0x0023DFC0 | RVA: 0x0023EBC0 | VA: 0x0063EBC0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl transform_cylinder(Mtx mat, GEOM_CYLINDER *p_src, GEOM_CYLINDER *p_dst)
+void transform_cylinder(Mtx mat, GEOM_CYLINDER *p_src, GEOM_CYLINDER *p_dst)
 {
   qmemcpy(p_dst, p_src, sizeof(GEOM_CYLINDER));
   if ( mat )
@@ -2584,13 +2613,13 @@ void __cdecl transform_cylinder(Mtx mat, GEOM_CYLINDER *p_src, GEOM_CYLINDER *p_
 // 1.1.0 FO: 0x0023E010 | RVA: 0x0023EC10 | VA: 0x0063EC10 | code: same
 // called by: collision_circle_hexahedron_mat, collision_cylinder_hexahedron_mat, collision_line_hexahedron_mat, collision_point_hexahedron_mat, collision_sphere_hexahedron_mat
 //======================================================================
-void __cdecl transform_hexahedron(Mtx mat, GEOM_HEXAHEDRON *p_src, GEOM_HEXAHEDRON *p_dst)
+void transform_hexahedron(Mtx mat, GEOM_HEXAHEDRON *p_src, GEOM_HEXAHEDRON *p_dst)
 {
-  Vec *vertex; // esi
-  int v4; // edi
-  GEOM_HEXAHEDRON *v5; // esi
-  int src; // [esp+18h] [ebp+Ch]
-  int p_dsta; // [esp+1Ch] [ebp+10h]
+  Vec *vertex;
+  int v4;
+  GEOM_HEXAHEDRON *v5;
+  int src;
+  int p_dsta;
 
   qmemcpy(p_dst, p_src, sizeof(GEOM_HEXAHEDRON));
   if ( mat )
@@ -2623,7 +2652,7 @@ void __cdecl transform_hexahedron(Mtx mat, GEOM_HEXAHEDRON *p_src, GEOM_HEXAHEDR
 // 1.1.0 FO: 0x0023E0A0 | RVA: 0x0023ECA0 | VA: 0x0063ECA0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl transform_fan(Mtx mat, GEOM_FAN *p_src, GEOM_FAN *p_dst)
+void transform_fan(Mtx mat, GEOM_FAN *p_src, GEOM_FAN *p_dst)
 {
   qmemcpy(p_dst, p_src, 0x20u);
   if ( mat )
@@ -2639,7 +2668,7 @@ void __cdecl transform_fan(Mtx mat, GEOM_FAN *p_src, GEOM_FAN *p_dst)
 // 1.1.0 FO: 0x0023E0F0 | RVA: 0x0023ECF0 | VA: 0x0063ECF0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl transform_circle(Mtx mat, GEOM_CIRCLE *p_src, GEOM_CIRCLE *p_dst)
+void transform_circle(Mtx mat, GEOM_CIRCLE *p_src, GEOM_CIRCLE *p_dst)
 {
   qmemcpy(p_dst, p_src, sizeof(GEOM_CIRCLE));
   if ( mat )
@@ -2655,7 +2684,7 @@ void __cdecl transform_circle(Mtx mat, GEOM_CIRCLE *p_src, GEOM_CIRCLE *p_dst)
 // 1.1.0 FO: 0x0023E140 | RVA: 0x0023ED40 | VA: 0x0063ED40 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl transform_fanpole(Mtx mat, GEOM_FANPOLE *p_src, GEOM_FANPOLE *p_dst)
+void transform_fanpole(Mtx mat, GEOM_FANPOLE *p_src, GEOM_FANPOLE *p_dst)
 {
   qmemcpy(p_dst, p_src, 0x30u);
   if ( mat )
@@ -2672,12 +2701,12 @@ void __cdecl transform_fanpole(Mtx mat, GEOM_FANPOLE *p_src, GEOM_FANPOLE *p_dst
 // 1.1.0 FO: 0x0023E1A0 | RVA: 0x0023EDA0 | VA: 0x0063EDA0 | code: same
 // called by: nobody found
 //======================================================================
-int __cdecl collision_point_cylinder(GEOM_POINT *pPoint, GEOM_CYLINDER *pCylinder)
+int collision_point_cylinder(GEOM_POINT *pPoint, GEOM_CYLINDER *pCylinder)
 {
-  double v2; // st7
-  int result; // eax
-  Vec a; // [esp+8h] [ebp-1Ch] BYREF
-  Vec b; // [esp+14h] [ebp-10h] BYREF
+  double pSVECDistanceRet;
+  int result;
+  Vec a;
+  Vec b;
 
   if ( pCylinder->height < pPoint->pos.y - pCylinder->pos.y )
     return 0;
@@ -2687,9 +2716,9 @@ int __cdecl collision_point_cylinder(GEOM_POINT *pPoint, GEOM_CYLINDER *pCylinde
   b.x = pCylinder->pos.x;
   b.y = 0.0;
   b.z = pCylinder->pos.z;
-  v2 = PSVECDistance(&a, &b);
+  pSVECDistanceRet = PSVECDistance(&a, &b);
   result = 1;
-  if ( pCylinder->radius < v2 )
+  if ( pCylinder->radius < pSVECDistanceRet )
     return 0;
   return result;
 }
@@ -2700,21 +2729,21 @@ int __cdecl collision_point_cylinder(GEOM_POINT *pPoint, GEOM_CYLINDER *pCylinde
 // 1.1.0 FO: 0x0023E240 | RVA: 0x0023EE40 | VA: 0x0063EE40 | code: same
 // called by: nobody found
 //======================================================================
-int __cdecl collision_point_cone_rev(GEOM_POINT *pPoint, GEOM_CONE_REV *pConeRev)
+int collision_point_cone_rev(GEOM_POINT *pPoint, GEOM_CONE_REV *pConeRev)
 {
-  Vec *p_normal; // edi
-  double v3; // st7
-  int result; // eax
-  float v5; // [esp+18h] [ebp-98h]
-  float v6; // [esp+18h] [ebp-98h]
-  float v7; // [esp+18h] [ebp-98h]
-  float v8; // [esp+18h] [ebp-98h]
-  Vec dst; // [esp+1Ch] [ebp-94h] BYREF
-  Vec src; // [esp+28h] [ebp-88h] BYREF
-  Vec a; // [esp+34h] [ebp-7Ch] BYREF
-  Vec axb; // [esp+40h] [ebp-70h] BYREF
-  float inv[3][4]; // [esp+4Ch] [ebp-64h] BYREF
-  float m[3][4]; // [esp+7Ch] [ebp-34h] BYREF
+  Vec *p_normal;
+  double v3;
+  int result;
+  float sinRet;
+  float v6;
+  float v7;
+  float v8;
+  Vec dst;
+  Vec src;
+  Vec a;
+  Vec axb;
+  float inv[3][4];
+  float m[3][4];
 
   a.x = 0.0;
   a.y = 1.0;
@@ -2778,8 +2807,8 @@ int __cdecl collision_point_cone_rev(GEOM_POINT *pPoint, GEOM_CONE_REV *pConeRev
   result = 0;
   if ( dst.y >= 0.0 && pConeRev->height >= (double)dst.y )
   {
-    v5 = sin(pConeRev->angle);
-    v6 = v5 * pConeRev->height;
+    sinRet = sin(pConeRev->angle);
+    v6 = sinRet * pConeRev->height;
     pConeRev->radius = v6;
     v7 = v6 * dst.y / pConeRev->height;
     v8 = v7 * v7;
@@ -2800,6 +2829,4 @@ void dynInit_flt_859704_plusPi_6FD930()
 {
   flt_859704 = flt_8068EC + 3.141592741012573;
 }
-// 8068EC: using guessed type float flt_8068EC;
-// 859704: using guessed type float flt_859704;
 

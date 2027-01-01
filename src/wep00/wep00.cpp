@@ -16,8 +16,9 @@ int dword_87D5AC; // idb | EXE VA 0x00C79D2C (1.1.0: 0x00C7D5AC) VERIFIED
 // FO: 0x00528780 | RVA: 0x00529380 | VA: 0x00929380 | address: VERIFIED
 // 1.1.0 FO: 0x005299F0 | RVA: 0x0052A5F0 | VA: 0x0092A5F0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cObjHand::setMotion(cObjHand *this, cPlayer *pEm)
+void cObjHand::setMotion(cObjHand *this, cPlayer *pEm)
 {
   *pEm->m_MotTbl_46C = (uint32_t)pG->pWep_44 + pG->pWep_44[4];
   pEm->m_MotTbl_46C[2] = (uint32_t)pG->pWep_44 + pG->pWep_44[5];
@@ -49,16 +50,17 @@ void __thiscall cObjHand::setMotion(cObjHand *this, cPlayer *pEm)
 // FO: 0x00528A50 | RVA: 0x00529650 | VA: 0x00929650 | address: VERIFIED
 // 1.1.0 FO: 0x00529CC0 | RVA: 0x0052A8C0 | VA: 0x0092A8C0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cObjHand::setHand(cObjHand *this)
+void cObjHand::setHand(cObjHand *this)
 {
-  cPlayer *v1; // esi
+  cPlayer *player;
 
-  v1 = pPL;
+  player = pPL;
   if ( (pG->Flags_STATUS_1_5020[0] & STA_PL_BOAT) == 0 )
   {
     pPL->setRightHand(pPL, 1);
-    v1->setLeftHand(v1, 0);
+    player->setLeftHand(player, 0);
   }
 }
 
@@ -79,9 +81,9 @@ void epilogPl_wep00()
 // 1.1.0 FO: 0x00529D20 | RVA: 0x0052A920 | VA: 0x0092A920 | code: same
 // address taken by: prologPl_wep00
 //======================================================================
-void __cdecl Wep00_init(cPlayer *pEm)
+void Wep00_init(cPlayer *pEm)
 {
-  cObjWep *Back; // esi
+  cObjWep *Back;
 
   Back = (cObjWep *)cManager_cObj_::createBack(&ObjMgr, 0x3D);
   Back->init(Back, pEm);
@@ -95,14 +97,15 @@ void __cdecl Wep00_init(cPlayer *pEm)
 // FO: 0x00528B20 | RVA: 0x00529720 | VA: 0x00929720 | address: VERIFIED
 // 1.1.0 FO: 0x00529D90 | RVA: 0x0052A990 | VA: 0x0092A990 | code: same
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-cObjHand *__stdcall cObjHand::cObjHand(cObjHand *a1)
+cObjHand *cObjHand::cObjHand(cObjHand *objHand)
 {
-  if ( !a1 )
+  if ( !objHand )
     return 0;
-  cObjWep::cObjWep(a1);
-  a1->__vftable = &cObjHand::`vftable';
-  return a1;
+  cObjWep::cObjWep(objHand);
+  objHand->__vftable = &cObjHand::`vftable';
+  return objHand;
 }
 
 //======================================================================
@@ -111,7 +114,7 @@ cObjHand *__stdcall cObjHand::cObjHand(cObjHand *a1)
 // 1.1.0 FO: 0x00529DC0 | RVA: 0x0052A9C0 | VA: 0x0092A9C0 | code: same
 // address taken by: prologPl_wep00
 //======================================================================
-void __cdecl ObjHand_init(cObj *pObj)
+void ObjHand_init(cObj *pObj)
 {
   if ( pObj )
   {
@@ -139,8 +142,9 @@ void prologPl_wep00()
 // 1.1.0 FO: 0x00529E20 | RVA: 0x0052AA20 | VA: 0x0092AA20 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall copy3Fields_5297B0(_DWORD *this, int a2, int a3)
+int copy3Fields_5297B0(uint32_t *this, int a2, int a3)
 {
   *this = a2;
   *(this + 1) = a3;
@@ -154,12 +158,13 @@ int __thiscall copy3Fields_5297B0(_DWORD *this, int a2, int a3)
 // 1.1.0 FO: 0x00529E40 | RVA: 0x0052AA40 | VA: 0x0092AA40 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall sub_5297D0(_DWORD *this)
+int sub_5297D0(uint32_t *this)
 {
-  int result; // eax
+  int result;
 
-  LOBYTE(result) = *(_BYTE *)(*this)++;
+  LOBYTE(result) = *(uint8_t *)(*this)++;
   return result;
 }
 
@@ -169,10 +174,11 @@ int __thiscall sub_5297D0(_DWORD *this)
 // 1.1.0 FO: 0x00529E50 | RVA: 0x0052AA50 | VA: 0x0092AA50 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall sub_5297E0(_DWORD *this, int a2)
+int sub_5297E0(uint32_t *this, int a2)
 {
-  int result; // eax
+  int result;
 
   result = this[2];
   this[2] = result + a2;
@@ -200,16 +206,17 @@ void *__thiscall sub_529800(_DWORD *this)
 // 1.1.0 FO: 0x00529EB0 | RVA: 0x0052AAB0 | VA: 0x0092AAB0 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall sub_529840(int *this, int a2, int *a3)
+int sub_529840(int *this, int a2, int *a3)
 {
-  int v3; // eax
-  int result; // eax
+  int v3;
+  int result;
 
   v3 = *this;
   *(this + v3 + 1) = a2;
   *(this + v3 + 0x201) = *a3;
-  result = ((_WORD)v3 + 1) & 0x1FF;
+  result = ((uint16_t)v3 + 1) & 0x1FF;
   *this = result;
   return result;
 }
@@ -220,17 +227,17 @@ int __thiscall sub_529840(int *this, int a2, int *a3)
 // 1.1.0 FO: 0x00529EE0 | RVA: 0x0052AAE0 | VA: 0x0092AAE0 | code: same
 // called by: GXImagePack_loadTextures_550A20, _GXLoadImagePack_Impl, rdAllocAndParse_2ABB20, uses_ProcessPacketData_EnterCriticalSection_2ABB80
 //======================================================================
-int __cdecl ParseDataParams(char *String, void *a2, char **a3)
+int ParseDataParams(char *String, void *a2, char **a3)
 {
-  char *v3; // eax
-  char *EndPtr; // [esp+0h] [ebp-4h] BYREF
+  char *v3;
+  char *EndPtr;
 
   EnterCriticalSection(&stru_E6E65C);
   EndPtr = String;
   dword_87D5A8 = strtoul(String, &EndPtr, 0x10);
   ++EndPtr;
   dword_87D5AC = strtoul(EndPtr, &EndPtr, 0x10);
-  v3 = (char *)((unsigned int)(EndPtr + 0x20) & 0xFFFFFFE0);
+  v3 = (char *)((uint32_t)(EndPtr + 0x20) & 0xFFFFFFE0);
   EndPtr = v3;
   dword_87D59C = (int)v3;
   dword_87D5A0 = (int)a2;
@@ -247,9 +254,6 @@ int __cdecl ParseDataParams(char *String, void *a2, char **a3)
   LeaveCriticalSection(&stru_E6E65C);
   return dword_87D5AC;
 }
-// 87D59C: using guessed type int dword_87D59C;
-// 87D5A0: using guessed type int dword_87D5A0;
-// 87D5A8: using guessed type int dword_87D5A8;
 
 //======================================================================
 // sub_529950
@@ -257,19 +261,19 @@ int __cdecl ParseDataParams(char *String, void *a2, char **a3)
 // 1.1.0 FO: 0x00529FC0 | RVA: 0x0052ABC0 | VA: 0x0092ABC0 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall sub_529950(_DWORD *this)
+uint32_t *sub_529950(uint32_t *this)
 {
-  _DWORD *result; // eax
-  unsigned __int8 v2; // dl
+  uint32_t *result;
+  uint8_t v2;
 
   result = this;
   *this = 0x80;
-  v2 = *(_BYTE *)dword_87D59C++;
+  v2 = *(uint8_t *)dword_87D59C++;
   this[1] = v2;
   return result;
 }
-// 87D59C: using guessed type int dword_87D59C;
 
 //======================================================================
 // DecodeDataStream
@@ -277,24 +281,25 @@ _DWORD *__thiscall sub_529950(_DWORD *this)
 // 1.1.0 FO: 0x00529FF0 | RVA: 0x0052ABF0 | VA: 0x0092ABF0 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: DecodeDataBlock
+// call: __thiscall
 //======================================================================
-int __thiscall DecodeDataStream(unsigned int *this)
+int DecodeDataStream(uint32_t *this)
 {
-  unsigned int v2; // esi
-  unsigned int v3; // eax
-  unsigned int v4; // eax
-  unsigned __int8 v5; // dl
-  unsigned int v6; // esi
-  unsigned int v7; // eax
-  unsigned __int8 v9; // cl
-  unsigned __int8 *v10; // edx
-  unsigned __int8 v11; // bl
-  unsigned int v12; // esi
-  unsigned int v13; // eax
-  unsigned __int8 v14; // bl
-  unsigned __int8 v15; // bl
-  unsigned int v16; // esi
-  unsigned __int8 v17; // [esp+Bh] [ebp-1h]
+  uint32_t v2;
+  uint32_t v3;
+  uint32_t v4;
+  uint8_t v5;
+  uint32_t v6;
+  uint32_t v7;
+  uint8_t v9;
+  uint8_t *v10;
+  uint8_t v11;
+  uint32_t v12;
+  uint32_t v13;
+  uint8_t v14;
+  uint8_t v15;
+  uint32_t v16;
+  uint8_t v17;
 
   v2 = *this;
   v3 = this[1];
@@ -303,15 +308,15 @@ int __thiscall DecodeDataStream(unsigned int *this)
     v4 = v3 << 8;
     if ( v2 > 0x8000 )
     {
-      v5 = *(_BYTE *)dword_87D59C++;
+      v5 = *(uint8_t *)dword_87D59C++;
       v6 = v2 << 8 >> 0xE;
       v7 = v5 | v4;
       *this = v6;
       this[1] = v7;
       return v7 / v6;
     }
-    v9 = *(_BYTE *)dword_87D59C;
-    v10 = (unsigned __int8 *)++dword_87D59C;
+    v9 = *(uint8_t *)dword_87D59C;
+    v10 = (uint8_t *)++dword_87D59C;
     if ( v2 > 0x80 )
     {
       v11 = *v10;
@@ -335,7 +340,6 @@ int __thiscall DecodeDataStream(unsigned int *this)
   this[1] = v3;
   return v3 / v16;
 }
-// 87D59C: using guessed type int dword_87D59C;
 
 //======================================================================
 // sub_529A90
@@ -343,10 +347,11 @@ int __thiscall DecodeDataStream(unsigned int *this)
 // 1.1.0 FO: 0x0052A100 | RVA: 0x0052AD00 | VA: 0x0092AD00 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-unsigned int __thiscall sub_529A90(unsigned int *this, unsigned __int16 *a2)
+uint32_t sub_529A90(uint32_t *this, uint16_t *a2)
 {
-  unsigned int result; // eax
+  uint32_t result;
 
   *(this + 1) -= *this * a2[1];
   result = (*this * *a2) >> 1;
@@ -360,27 +365,28 @@ unsigned int __thiscall sub_529A90(unsigned int *this, unsigned __int16 *a2)
 // 1.1.0 FO: 0x0052A130 | RVA: 0x0052AD30 | VA: 0x0092AD30 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: DecodeDataBlock
+// call: __thiscall
 //======================================================================
-int __thiscall BuildIndexTable(int this, _DWORD *a2)
+int BuildIndexTable(int this, uint32_t *a2)
 {
-  int v2; // ebx
-  int v3; // esi
-  int i; // eax
-  int j; // edx
+  int v2;
+  int v3;
+  int i;
+  int j;
 
-  if ( !*(_BYTE *)(this + 0x1C) )
+  if ( !*(uint8_t *)(this + 0x1C) )
   {
-    v2 = *(_DWORD *)(this + 0x18);
+    v2 = *(uint32_t *)(this + 0x18);
     v3 = 0;
     for ( i = 0; v3 < v2; ++v3 )
     {
-      for ( j = *(unsigned __int16 *)(*(_DWORD *)(this + 0x14) + 4 * v3)
-              + *(unsigned __int16 *)(*(_DWORD *)(this + 0x14) + 4 * v3 + 2); i < j; ++i )
-        *(_DWORD *)(*(_DWORD *)(this + 0x20) + 4 * i) = v3;
+      for ( j = *(uint16_t *)(*(uint32_t *)(this + 0x14) + 4 * v3)
+              + *(uint16_t *)(*(uint32_t *)(this + 0x14) + 4 * v3 + 2); i < j; ++i )
+        *(uint32_t *)(*(uint32_t *)(this + 0x20) + 4 * i) = v3;
     }
-    *(_BYTE *)(this + 0x1C) = 1;
+    *(uint8_t *)(this + 0x1C) = 1;
   }
-  return *(_DWORD *)(*(_DWORD *)(this + 0x20) + 4 * *a2);
+  return *(uint32_t *)(*(uint32_t *)(this + 0x20) + 4 * *a2);
 }
 
 //======================================================================
@@ -389,19 +395,20 @@ int __thiscall BuildIndexTable(int this, _DWORD *a2)
 // 1.1.0 FO: 0x0052A1A0 | RVA: 0x0052ADA0 | VA: 0x0092ADA0 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: R500_InitializeMemoryBlocks, call_InitializeBinarySearchTable_529FA0, wrap_InitializeBinarySearchTable_529E80
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall InitializeBinarySearchTable(_DWORD *this)
+uint32_t *InitializeBinarySearchTable(uint32_t *this)
 {
-  _DWORD *result; // eax
-  int i; // ecx
-  unsigned int v3; // edx
-  int v4; // ecx
-  int v5; // ecx
-  int v6; // edx
+  uint32_t *result;
+  int i;
+  uint32_t v3;
+  int v4;
+  int v5;
+  int v6;
 
   result = this;
   for ( i = 0; i < result[5]; ++i )
-    *(_WORD *)(*result + 2 * i) = 1;
+    *(uint16_t *)(*result + 2 * i) = 1;
   v3 = result[5];
   result[1] = v3;
   result[2] = 0;
@@ -415,7 +422,7 @@ _DWORD *__thiscall InitializeBinarySearchTable(_DWORD *this)
   }
   while ( v5 < 0xF );
   v6 = 1 << result[2];
-  *((_BYTE *)result + 0x18) = 0;
+  *((uint8_t *)result + 0x18) = 0;
   result[3] = v6;
   return result;
 }
@@ -426,26 +433,27 @@ _DWORD *__thiscall InitializeBinarySearchTable(_DWORD *this)
 // 1.1.0 FO: 0x0052A220 | RVA: 0x0052AE20 | VA: 0x0092AE20 | code: same
 // name: UNKNOWN
 // called by: InitBufferObject, init_with_params
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall sub_529BB0(_DWORD *this, _DWORD *a2)
+uint32_t *sub_529BB0(uint32_t *this, uint32_t *a2)
 {
-  void *v3; // eax
-  void *v4; // eax
-  int v5; // eax
-  int v6; // edx
-  int v7; // eax
-  int v8; // eax
-  int v9; // eax
-  int v10; // edi
-  int v11; // eax
-  int v12; // ecx
-  __int16 v13; // dx
-  int i; // eax
-  unsigned int v15; // eax
-  int v16; // ecx
-  int v17; // ecx
-  int v18; // edx
-  _DWORD *result; // eax
+  void *v3;
+  void *v4;
+  int v5;
+  int v6;
+  int v7;
+  int v8;
+  int v9;
+  int v10;
+  int v11;
+  int v12;
+  int16_t v13;
+  int i;
+  uint32_t v15;
+  int v16;
+  int v17;
+  int v18;
+  uint32_t *result;
 
   this[5] = *a2;
   v3 = dword_87D5A4;
@@ -459,19 +467,19 @@ _DWORD *__thiscall sub_529BB0(_DWORD *this, _DWORD *a2)
   v6 = 0x2000;
   do
   {
-    ++*(_WORD *)(*this + 2 * v5);
+    ++*(uint16_t *)(*this + 2 * v5);
     v7 = v5 + 1;
     if ( v7 >= this[5] )
       v7 = 0;
-    ++*(_WORD *)(*this + 2 * v7);
+    ++*(uint16_t *)(*this + 2 * v7);
     v8 = v7 + 1;
     if ( v8 >= this[5] )
       v8 = 0;
-    ++*(_WORD *)(*this + 2 * v8);
+    ++*(uint16_t *)(*this + 2 * v8);
     v9 = v8 + 1;
     if ( v9 >= this[5] )
       v9 = 0;
-    ++*(_WORD *)(*this + 2 * v9);
+    ++*(uint16_t *)(*this + 2 * v9);
     v5 = v9 + 1;
     if ( v5 >= this[5] )
       v5 = 0;
@@ -486,15 +494,15 @@ _DWORD *__thiscall sub_529BB0(_DWORD *this, _DWORD *a2)
     v13 = 0;
     do
     {
-      *(_WORD *)(this[4] + 4 * v11) = *(_WORD *)(v12 + 2 * v11);
-      *(_WORD *)(this[4] + 4 * v11 + 2) = v13;
+      *(uint16_t *)(this[4] + 4 * v11) = *(uint16_t *)(v12 + 2 * v11);
+      *(uint16_t *)(this[4] + 4 * v11 + 2) = v13;
       v12 = *this;
-      v13 += *(_WORD *)(*this + 2 * v11++);
+      v13 += *(uint16_t *)(*this + 2 * v11++);
     }
     while ( v11 < v10 );
   }
   for ( i = 0; i < this[5]; ++i )
-    *(_WORD *)(*this + 2 * i) = 1;
+    *(uint16_t *)(*this + 2 * i) = 1;
   v15 = this[5];
   this[1] = v15;
   this[2] = 0;
@@ -508,7 +516,7 @@ _DWORD *__thiscall sub_529BB0(_DWORD *this, _DWORD *a2)
   }
   while ( v17 < 0xF );
   v18 = 1 << this[2];
-  *((_BYTE *)this + 0x18) = 0;
+  *((uint8_t *)this + 0x18) = 0;
   result = this;
   this[3] = v18;
   return result;
@@ -520,26 +528,27 @@ _DWORD *__thiscall sub_529BB0(_DWORD *this, _DWORD *a2)
 // 1.1.0 FO: 0x0052A3A0 | RVA: 0x0052AFA0 | VA: 0x0092AFA0 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: DecodeDataBlock, uses_Graphics_Buffer_Operation_52B020_Build_Lookup_Ta_529E90
+// call: __thiscall
 //======================================================================
-int __thiscall Build_Lookup_Table(_DWORD *this)
+int Build_Lookup_Table(uint32_t *this)
 {
-  int v2; // edi
-  __int16 v3; // cx
-  int result; // eax
-  int v5; // esi
-  unsigned __int16 v6; // cx
-  __int16 i; // [esp+Ch] [ebp-4h]
+  int v2;
+  int16_t v3;
+  int result;
+  int v5;
+  uint16_t v6;
+  int16_t i;
 
   v2 = this[5];
-  v3 = 1 << (0xF - *((_BYTE *)this + 8));
+  v3 = 1 << (0xF - *((uint8_t *)this + 8));
   result = 0;
   v5 = 0;
-  *((_BYTE *)this + 0x18) = 0;
+  *((uint8_t *)this + 0x18) = 0;
   for ( i = v3; result < v2; v5 += v6 )
   {
-    v6 = i * *(_WORD *)(*this + 2 * result);
-    *(_WORD *)(this[4] + 4 * result + 2) = v5;
-    *(_WORD *)(this[4] + 4 * result++) = v6;
+    v6 = i * *(uint16_t *)(*this + 2 * result);
+    *(uint16_t *)(this[4] + 4 * result + 2) = v5;
+    *(uint16_t *)(this[4] + 4 * result++) = v6;
   }
   return result;
 }
@@ -549,21 +558,22 @@ int __thiscall Build_Lookup_Table(_DWORD *this)
 // FO: 0x005291B0 | RVA: 0x00529DB0 | VA: 0x00929DB0 | address: VERIFIED
 // 1.1.0 FO: 0x0052A420 | RVA: 0x0052B020 | VA: 0x0092B020 | code: same
 // called by: DecodeDataBlock, uses_Graphics_Buffer_Operation_52B020_Build_Lookup_Ta_529E90
+// call: __thiscall
 //======================================================================
-int __thiscall Graphics_Buffer_Operation_52B020(_DWORD *this)
+int Graphics_Buffer_Operation_52B020(uint32_t *this)
 {
-  int v1; // edx
-  int result; // eax
-  int v3; // edi
-  int v4; // esi
-  unsigned __int16 v5; // dx
-  int v6; // [esp+8h] [ebp-Ch]
-  int v7; // [esp+10h] [ebp-4h]
+  int v1;
+  int result;
+  int v3;
+  int v4;
+  uint16_t v5;
+  int v6;
+  int v7;
 
   v1 = this[5];
   result = 0;
   v3 = 0;
-  *((_BYTE *)this + 0x18) = 0;
+  *((uint8_t *)this + 0x18) = 0;
   v7 = 0;
   v6 = v1;
   if ( v1 <= 0 )
@@ -574,15 +584,15 @@ int __thiscall Graphics_Buffer_Operation_52B020(_DWORD *this)
   {
     do
     {
-      v4 = *(unsigned __int16 *)(*this + 2 * result);
-      v5 = *(_WORD *)(*this + 2 * result);
-      *(_WORD *)(this[4] + 4 * result) = v5;
-      *(_WORD *)(this[4] + 4 * result + 2) = v3;
+      v4 = *(uint16_t *)(*this + 2 * result);
+      v5 = *(uint16_t *)(*this + 2 * result);
+      *(uint16_t *)(this[4] + 4 * result) = v5;
+      *(uint16_t *)(this[4] + 4 * result + 2) = v3;
       v3 += v4;
       if ( v5 >= 2u )
       {
         v5 >>= 1;
-        *(_WORD *)(*this + 2 * result) = v5;
+        *(uint16_t *)(*this + 2 * result) = v5;
       }
       v7 += v5;
       ++result;
@@ -619,8 +629,9 @@ _DWORD *__thiscall init_with_params(_DWORD *object_ptr, int init_value, _DWORD *
 // 1.1.0 FO: 0x0052A4F0 | RVA: 0x0052B0F0 | VA: 0x0092B0F0 | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall wrap_InitializeBinarySearchTable_529E80(_DWORD *this)
+uint32_t *wrap_InitializeBinarySearchTable_529E80(uint32_t *this)
 {
   return InitializeBinarySearchTable(this + 1);
 }
@@ -631,12 +642,13 @@ _DWORD *__thiscall wrap_InitializeBinarySearchTable_529E80(_DWORD *this)
 // 1.1.0 FO: 0x0052A500 | RVA: 0x0052B100 | VA: 0x0092B100 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-unsigned int __thiscall uses_Graphics_Buffer_Operation_52B020_Build_Lookup_Ta_529E90(_DWORD *this, _DWORD *a2)
+uint32_t uses_Graphics_Buffer_Operation_52B020_Build_Lookup_Ta_529E90(uint32_t *this, uint32_t *a2)
 {
-  unsigned int result; // eax
+  uint32_t result;
 
-  ++*(_WORD *)(*this + 2 * *a2);
+  ++*(uint16_t *)(*this + 2 * *a2);
   result = ++*(this + 1);
   if ( (int)*(this + 2) >= 0xF )
   {
@@ -657,19 +669,20 @@ unsigned int __thiscall uses_Graphics_Buffer_Operation_52B020_Build_Lookup_Ta_52
 // 1.1.0 FO: 0x0052A570 | RVA: 0x0052B170 | VA: 0x0092B170 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: R500_InitializeMemoryBlocks
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall InitBufferObject(_DWORD *this, int a2)
+uint32_t *InitBufferObject(uint32_t *this, int a2)
 {
-  unsigned __int8 v3; // cl
-  int v4; // eax
-  unsigned __int16 *v5; // ecx
-  void *v6; // ecx
-  void *v7; // ecx
+  uint8_t v3;
+  int v4;
+  uint16_t *v5;
+  void *v6;
+  void *v7;
 
   *this = 0x80;
-  v3 = *(_BYTE *)dword_87D59C++;
+  v3 = *(uint8_t *)dword_87D59C++;
   v4 = v3;
-  v5 = (unsigned __int16 *)a2;
+  v5 = (uint16_t *)a2;
   this[1] = v4;
   a2 = *v5;
   this[2] = this;
@@ -685,7 +698,6 @@ _DWORD *__thiscall InitBufferObject(_DWORD *this, int a2)
   this[0x13] = v7;
   return this;
 }
-// 87D59C: using guessed type int dword_87D59C;
 
 //======================================================================
 // call_InitializeBinarySearchTable_529FA0
@@ -693,8 +705,9 @@ _DWORD *__thiscall InitBufferObject(_DWORD *this, int a2)
 // 1.1.0 FO: 0x0052A610 | RVA: 0x0052B210 | VA: 0x0092B210 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall call_InitializeBinarySearchTable_529FA0(_DWORD *this)
+uint32_t *call_InitializeBinarySearchTable_529FA0(uint32_t *this)
 {
   InitializeBinarySearchTable(this + 3);
   return InitializeBinarySearchTable(this + 0xC);
@@ -705,13 +718,14 @@ _DWORD *__thiscall call_InitializeBinarySearchTable_529FA0(_DWORD *this)
 // FO: 0x005293C0 | RVA: 0x00529FC0 | VA: 0x00929FC0 | address: VERIFIED
 // 1.1.0 FO: 0x0052A630 | RVA: 0x0052B230 | VA: 0x0092B230 | code: same
 // called by: ProcessPacketData
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall R500_InitializeMemoryBlocks(_DWORD *this)
+uint32_t *R500_InitializeMemoryBlocks(uint32_t *this)
 {
-  void *pMemBase; // ecx
-  int blockOffset; // edi
-  _DWORD *pCurrentBlock; // esi
-  int v6; // [esp+Ch] [ebp-4h] BYREF
+  void *pMemBase;
+  int blockOffset;
+  uint32_t *pCurrentBlock;
+  int v6;
 
   v6 = 0x500;
   InitBufferObject(this + 1, (int)&v6);
@@ -720,7 +734,7 @@ _DWORD *__thiscall R500_InitializeMemoryBlocks(_DWORD *this)
   *this = pMemBase;
   for ( blockOffset = 0; blockOffset < 0x100400; blockOffset += 0x1004 )
   {
-    pCurrentBlock = (_DWORD *)(blockOffset + *this);
+    pCurrentBlock = (uint32_t *)(blockOffset + *this);
     *pCurrentBlock = 0;
     memset(pCurrentBlock + 1, 0, 0x800u);
     memset(pCurrentBlock + 0x201, 0, 0x800u);
@@ -735,35 +749,36 @@ _DWORD *__thiscall R500_InitializeMemoryBlocks(_DWORD *this)
 // FO: 0x00529470 | RVA: 0x0052A070 | VA: 0x0092A070 | address: VERIFIED
 // 1.1.0 FO: 0x0052A6E0 | RVA: 0x0052B2E0 | VA: 0x0092B2E0 | code: same
 // called by: Graphics_Buffer_52B490, uses_DecodeDataBlock_52A140, wrap_DecodeDataBlock_52A130
+// call: __thiscall
 //======================================================================
-int __thiscall DecodeDataBlock(int this)
+int DecodeDataBlock(int this)
 {
-  int v2; // edi
-  unsigned int *v3; // eax
-  unsigned __int16 *v4; // ecx
-  unsigned int v5; // eax
-  int v7; // [esp+Ch] [ebp-4h] BYREF
+  int buildIndexTableRet;
+  uint32_t *v3;
+  uint16_t *v4;
+  uint32_t v5;
+  int v7;
 
-  v7 = (unsigned __int16)DecodeDataStream(*(unsigned int **)this);
-  v2 = BuildIndexTable(this, &v7);
-  v3 = *(unsigned int **)this;
-  v4 = (unsigned __int16 *)(*(_DWORD *)(this + 0x14) + 4 * v2);
-  v3[1] -= **(_DWORD **)this * v4[1];
+  v7 = (uint16_t)DecodeDataStream(*(uint32_t **)this);
+  buildIndexTableRet = BuildIndexTable(this, &v7);
+  v3 = *(uint32_t **)this;
+  v4 = (uint16_t *)(*(uint32_t *)(this + 0x14) + 4 * buildIndexTableRet);
+  v3[1] -= **(uint32_t **)this * v4[1];
   *v3 = (*v3 * *v4) >> 1;
-  ++*(_WORD *)(*(_DWORD *)(this + 4) + 2 * v2);
-  v5 = ++*(_DWORD *)(this + 8);
+  ++*(uint16_t *)(*(uint32_t *)(this + 4) + 2 * buildIndexTableRet);
+  v5 = ++*(uint32_t *)(this + 8);
   if ( *(int *)(this + 0xC) >= 0xF )
   {
     if ( v5 >= 0x8000 )
-      Graphics_Buffer_Operation_52B020((_DWORD *)(this + 4));
+      Graphics_Buffer_Operation_52B020((uint32_t *)(this + 4));
   }
-  else if ( v5 == *(_DWORD *)(this + 0x10) )
+  else if ( v5 == *(uint32_t *)(this + 0x10) )
   {
-    Build_Lookup_Table((_DWORD *)(this + 4));
-    *(_DWORD *)(this + 0x10) = 1 << ++*(_DWORD *)(this + 0xC);
-    return v2;
+    Build_Lookup_Table((uint32_t *)(this + 4));
+    *(uint32_t *)(this + 0x10) = 1 << ++*(uint32_t *)(this + 0xC);
+    return buildIndexTableRet;
   }
-  return v2;
+  return buildIndexTableRet;
 }
 
 //======================================================================
@@ -772,8 +787,9 @@ int __thiscall DecodeDataBlock(int this)
 // 1.1.0 FO: 0x0052A7A0 | RVA: 0x0052B3A0 | VA: 0x0092B3A0 | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall wrap_DecodeDataBlock_52A130(void *this)
+int wrap_DecodeDataBlock_52A130(void *this)
 {
   return DecodeDataBlock((int)this + 8);
 }
@@ -784,17 +800,18 @@ int __thiscall wrap_DecodeDataBlock_52A130(void *this)
 // 1.1.0 FO: 0x0052A7B0 | RVA: 0x0052B3B0 | VA: 0x0092B3B0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: Graphics_Buffer_52B490
+// call: __thiscall
 //======================================================================
-int __thiscall uses_DecodeDataBlock_52A140(char *this)
+int uses_DecodeDataBlock_52A140(char *this)
 {
-  char *v1; // esi
-  unsigned int v2; // eax
-  int v3; // edi
-  int v5; // edi
-  int v6; // ebx
-  int v7; // edi
-  int v8; // ebx
-  int v9; // [esp+4h] [ebp-4h]
+  char *v1;
+  uint32_t v2;
+  int decodeDataBlockRet;
+  int decodeDataBlockRet2;
+  int decodeDataBlockRet3;
+  int decodeDataBlockRet4;
+  int decodeDataBlockRet5;
+  int decodeDataBlockRet6;
 
   v1 = this + 0x2C;
   v2 = DecodeDataBlock((int)(this + 0x2C));
@@ -802,19 +819,19 @@ int __thiscall uses_DecodeDataBlock_52A140(char *this)
   {
     if ( v2 == 2 )
     {
-      v3 = DecodeDataBlock((int)v1);
-      return ((v3 << 8) | DecodeDataBlock((int)v1)) - 3;
+      decodeDataBlockRet = DecodeDataBlock((int)v1);
+      return ((decodeDataBlockRet << 8) | DecodeDataBlock((int)v1)) - 3;
     }
     if ( v2 == 1 )
     {
-      v5 = DecodeDataBlock((int)v1);
-      v6 = DecodeDataBlock((int)v1);
-      return (((v6 | (v5 << 8)) << 8) | DecodeDataBlock((int)v1)) - 3;
+      decodeDataBlockRet2 = DecodeDataBlock((int)v1);
+      decodeDataBlockRet3 = DecodeDataBlock((int)v1);
+      return (((decodeDataBlockRet3 | (decodeDataBlockRet2 << 8)) << 8) | DecodeDataBlock((int)v1)) - 3;
     }
-    v7 = DecodeDataBlock((int)v1);
-    v8 = DecodeDataBlock((int)v1);
-    v9 = DecodeDataBlock((int)v1);
-    v2 = ((v9 | ((v8 | (v7 << 8)) << 8)) << 8) | DecodeDataBlock((int)v1);
+    decodeDataBlockRet4 = DecodeDataBlock((int)v1);
+    decodeDataBlockRet5 = DecodeDataBlock((int)v1);
+    decodeDataBlockRet6 = DecodeDataBlock((int)v1);
+    v2 = ((decodeDataBlockRet6 | ((decodeDataBlockRet5 | (decodeDataBlockRet4 << 8)) << 8)) << 8) | DecodeDataBlock((int)v1);
   }
   return v2 - 3;
 }
@@ -825,60 +842,61 @@ int __thiscall uses_DecodeDataBlock_52A140(char *this)
 // FO: 0x00529620 | RVA: 0x0052A220 | VA: 0x0092A220 | address: VERIFIED
 // 1.1.0 FO: 0x0052A890 | RVA: 0x0052B490 | VA: 0x0092B490 | code: same
 // called by: ProcessPacketData
+// call: __thiscall
 //======================================================================
-int __thiscall Graphics_Buffer_52B490(char *this, unsigned __int8 *a2, int a3)
+int Graphics_Buffer_52B490(char *this, uint8_t *a2, int a3)
 {
-  unsigned __int8 *v3; // esi
-  int result; // eax
-  char *v5; // edi
-  unsigned __int8 *v6; // ebx
-  unsigned __int16 v7; // ax
-  _WORD *v8; // esi
-  int v9; // edi
-  int v10; // eax
-  int v11; // esi
-  unsigned __int8 *v12; // ecx
-  int v13; // esi
-  int v14; // edi
-  int *v15; // ecx
-  int v16; // edx
-  unsigned int v18; // [esp+1Ch] [ebp+Ch]
+  uint8_t *v3;
+  int result;
+  char *v5;
+  uint8_t *v6;
+  uint16_t decodeDataBlockRet;
+  uint16_t *v8;
+  int v9;
+  int decodeVariableLengthIntegerRet;
+  int v11;
+  uint8_t *v12;
+  int v13;
+  int result2;
+  int *v15;
+  int v16;
+  uint32_t result3;
 
   v3 = a2;
   result = (int)&a2[a3];
   v5 = this;
-  v18 = result;
+  result3 = result;
   v6 = a2;
-  while ( (unsigned int)v6 < v18 )
+  while ( (uint32_t)v6 < result3 )
   {
-    v7 = DecodeDataBlock((int)(v5 + 0xC));
-    if ( v7 < 0x400u )
+    decodeDataBlockRet = DecodeDataBlock((int)(v5 + 0xC));
+    if ( decodeDataBlockRet < 0x400u )
     {
-      v8 = (_WORD *)(*(_DWORD *)v5 + 0x1004 * *v3);
-      v9 = (v7 + *v8) & 0x1FF;
-      if ( v7 >= 0x200u )
+      v8 = (uint16_t *)(*(uint32_t *)v5 + 0x1004 * *v3);
+      v9 = (decodeDataBlockRet + *v8) & 0x1FF;
+      if ( decodeDataBlockRet >= 0x200u )
       {
-        result = *(_DWORD *)&v8[2 * v9 + 0x402];
-        v11 = *(_DWORD *)&v8[2 * (v9 & 0x1FF) + 2];
+        result = *(uint32_t *)&v8[2 * v9 + 0x402];
+        v11 = *(uint32_t *)&v8[2 * (v9 & 0x1FF) + 2];
       }
       else
       {
-        v10 = Decode_Variable_Length_Integer(this + 4);
-        v11 = *(_DWORD *)&v8[2 * v9 + 2];
-        result = v10 + 2;
+        decodeVariableLengthIntegerRet = Decode_Variable_Length_Integer(this + 4);
+        v11 = *(uint32_t *)&v8[2 * v9 + 2];
+        result = decodeVariableLengthIntegerRet + 2;
       }
       if ( result > 0 )
       {
         v12 = v6;
-        v13 = v11 - (_DWORD)v6;
-        v14 = result;
+        v13 = v11 - (uint32_t)v6;
+        result2 = result;
         do
         {
           *v12 = v12[v13];
           ++v12;
-          --v14;
+          --result2;
         }
-        while ( v14 );
+        while ( result2 );
       }
       v3 = a2;
       v5 = this;
@@ -886,16 +904,16 @@ int __thiscall Graphics_Buffer_52B490(char *this, unsigned __int8 *a2, int a3)
     }
     else
     {
-      *v6++ = v7;
+      *v6++ = decodeDataBlockRet;
       result = 1;
     }
     if ( v3 < v6 + 0xFFFFFFFF )
     {
-      v15 = (int *)(*(_DWORD *)v5 + 0x1004 * *v3);
+      v15 = (int *)(*(uint32_t *)v5 + 0x1004 * *v3);
       v16 = *v15;
       v15[v16 + 1] = (int)(v3 + 1);
       v15[v16 + 0x201] = result;
-      *v15 = ((_WORD)v16 + 1) & 0x1FF;
+      *v15 = ((uint16_t)v16 + 1) & 0x1FF;
       a2 = v6 + 0xFFFFFFFF;
       v3 = v6 + 0xFFFFFFFF;
     }
@@ -909,9 +927,9 @@ int __thiscall Graphics_Buffer_52B490(char *this, unsigned __int8 *a2, int a3)
 // 1.1.0 FO: 0x0052A9D0 | RVA: 0x0052B5D0 | VA: 0x0092B5D0 | code: same
 // called by: GXImagePack_loadTextures_550A20, _GXLoadImagePack_Impl, uses_ProcessPacketData_EnterCriticalSection_2ABB80
 //======================================================================
-void __cdecl ProcessPacketData(unsigned __int8 *packetData)
+void ProcessPacketData(uint8_t *packetData)
 {
-  char tempBuffer[84]; // [esp+0h] [ebp-54h] BYREF
+  char tempBuffer[84];
 
   EnterCriticalSection(&stru_E6E5D4);
   R500_InitializeMemoryBlocks(tempBuffer);

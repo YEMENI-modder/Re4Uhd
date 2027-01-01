@@ -23,18 +23,18 @@ int epilogPl_wep02()
 // 1.1.0 FO: 0x00528DD0 | RVA: 0x005299D0 | VA: 0x009299D0 | code: same
 // address taken by: prologPl_wep02
 //======================================================================
-void __cdecl Wep02_init(cPlayer *pEm)
+void Wep02_init(cPlayer *pEm)
 {
-  cObjWep *Back; // eax
-  cObjWep *v2; // esi
+  cObjWep *Back;
+  cObjWep *wepObj;
 
-  Back = (cObjWep *)cManager_cObj_::createBack(&ObjMgr, pG->weapon_no_4FC0 == 3 ? 0x27 : 0x21);
-  v2 = Back;
+  Back = (cObjWep *)cManager_cObj_::createBack(&ObjMgr, pG->weapon_no_4FC0 == WEP_RED9 ? 0x27 : 0x21);
+  wepObj = Back;
   if ( Back )
   {
     pEm->Wep_7D8->m_pWep_34 = Back;
     Back->init(Back, pEm);
-    v2->setMotion(v2, pEm);
+    wepObj->setMotion(wepObj, pEm);
     EspDataLoad((uint32_t)pG->pWep_44 + pG->pWep_44[4], 0x39u, ESP_DATALOAD_MULTI_ERROR);
   }
   else

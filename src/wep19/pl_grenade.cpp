@@ -33,7 +33,7 @@ Vec stru_87D444; // EXE VA 0x00C79BC4 (1.1.0: 0x00C7D444) VERIFIED
 // 1.1.0 FO: 0x005143A0 | RVA: 0x00514FA0 | VA: 0x00914FA0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl wep19_r3_set10(cPlayer *pEm)
+void wep19_r3_set10(cPlayer *pEm)
 {
   cModel::motionMove(pEm);
 }
@@ -44,10 +44,10 @@ void __cdecl wep19_r3_set10(cPlayer *pEm)
 // 1.1.0 FO: 0x005143B0 | RVA: 0x00514FB0 | VA: 0x00914FB0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl wep19_r3_set20(cPlayer *pEm)
+void wep19_r3_set20(cPlayer *pEm)
 {
-  cParts *PartsPtr; // eax
-  cParts *v2; // eax
+  cParts *PartsPtr;
+  cParts *part;
 
   if ( (Key.btn_on_18.lo & 4) == 0 )
     pEm->r_no_3_FF = 0;
@@ -59,8 +59,8 @@ void __cdecl wep19_r3_set20(cPlayer *pEm)
   }
   if ( pEm->Motion_1D8.Seq_frame_B8 > 22.700001 && pEm->Motion_1D8.Seq_frame_B8 < 23.299999 )
   {
-    v2 = cModel::getPartsPtr(pEm, 0x18);
-    SndCall(5u, 1u, &v2->world_70, 0, 0, 0);
+    part = cModel::getPartsPtr(pEm, 0x18);
+    SndCall(5u, 1u, &part->world_70, 0, 0, 0);
   }
 }
 
@@ -70,10 +70,10 @@ void __cdecl wep19_r3_set20(cPlayer *pEm)
 // 1.1.0 FO: 0x00514490 | RVA: 0x00515090 | VA: 0x00915090 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl wep19_r3_set30(cPlayer *pEm)
+void wep19_r3_set30(cPlayer *pEm)
 {
-  cParts *PartsPtr; // eax
-  cParts *v2; // eax
+  cParts *PartsPtr;
+  cParts *part;
 
   if ( (Key.btn_on_18.lo & 8) == 0 )
     pEm->r_no_3_FF = 0;
@@ -85,8 +85,8 @@ void __cdecl wep19_r3_set30(cPlayer *pEm)
   }
   if ( pEm->Motion_1D8.Seq_frame_B8 > 22.700001 && pEm->Motion_1D8.Seq_frame_B8 < 23.299999 )
   {
-    v2 = cModel::getPartsPtr(pEm, 0x18);
-    SndCall(5u, 1u, &v2->world_70, 0, 0, 0);
+    part = cModel::getPartsPtr(pEm, 0x18);
+    SndCall(5u, 1u, &part->world_70, 0, 0, 0);
   }
 }
 
@@ -96,7 +96,7 @@ void __cdecl wep19_r3_set30(cPlayer *pEm)
 // 1.1.0 FO: 0x00514570 | RVA: 0x00515170 | VA: 0x00915170 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl wep19_r3_set40(cPlayer *pEm)
+void wep19_r3_set40(cPlayer *pEm)
 {
   if ( MotionMove(pEm, 0) )
     pEm->r_no_3_FF = 0;
@@ -108,9 +108,9 @@ void __cdecl wep19_r3_set40(cPlayer *pEm)
 // 1.1.0 FO: 0x005145A0 | RVA: 0x005151A0 | VA: 0x009151A0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl wep19_wepDown(cPlayer *pEm)
+void wep19_wepDown(cPlayer *pEm)
 {
-  double y; // [esp+10h] [ebp-8h]
+  double y;
 
   if ( dmMotCk() )
   {
@@ -123,12 +123,12 @@ void __cdecl wep19_wepDown(cPlayer *pEm)
       (MOTION_FLAGS_mb)5u,
       0.0,
       0);
-    *(_DWORD *)&pEm->r_no_0_FC = 0x20000;
+    *(uint32_t *)&pEm->r_no_0_FC = 0x20000;
   }
   else
   {
     pEm->m_Frame_544 = 0.0;
-    *(_DWORD *)&pEm->r_no_0_FC = 0x1000000;
+    *(uint32_t *)&pEm->r_no_0_FC = 0x1000000;
     pEm->m_Hokan_549 = 0xF;
   }
   cModel::motionMove(pEm);
@@ -141,17 +141,18 @@ void __cdecl wep19_wepDown(cPlayer *pEm)
 // FO: 0x00513400 | RVA: 0x00514000 | VA: 0x00914000 | address: VERIFIED
 // 1.1.0 FO: 0x00514670 | RVA: 0x00515270 | VA: 0x00915270 | code: same
 // called by: wep19_r3_fire10
+// call: void __usercall readyWeapon(int a1@<esi>)
 //======================================================================
-void __usercall readyWeapon(int a1@<esi>)
+void readyWeapon(int player)
 {
-  cObjWep *v1; // ecx
+  cObjWep *wepObj;
 
-  v1 = *(cObjWep **)(*(_DWORD *)(a1 + 0x7D8) + 0x38);
-  if ( v1 )
+  wepObj = *(cObjWep **)(*(uint32_t *)(player + 0x7D8) + 0x38);
+  if ( wepObj )
   {
-    cObjWep::setDisp(v1, 1, 1);
+    cObjWep::setDisp(wepObj, 1, 1);
     if ( cItemMgr::bulletNum(&ItemMgr) == 1 )
-      cObjWep::setDisp(*(cObjWep **)(*(_DWORD *)(a1 + 0x7D8) + 0x34), 0, 0);
+      cObjWep::setDisp(*(cObjWep **)(*(uint32_t *)(player + 0x7D8) + 0x34), 0, 0);
   }
 }
 
@@ -161,19 +162,19 @@ void __usercall readyWeapon(int a1@<esi>)
 // 1.1.0 FO: 0x005146C0 | RVA: 0x005152C0 | VA: 0x009152C0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl wep19_r3_ready00(cPlayer *pEm)
+void wep19_r3_ready00(cPlayer *pEm)
 {
-  cPlWep *Wep_7D8; // eax
-  double v3; // st6
-  cPlNeck *Neck_7DC; // ecx
-  char *v5; // [esp-1Ch] [ebp-24h]
-  float a1a; // [esp+10h] [ebp+8h]
-  float a1b; // [esp+10h] [ebp+8h]
-  float a1c; // [esp+10h] [ebp+8h]
+  cPlWep *Wep;
+  double v3;
+  cPlNeck *Neck;
+  char *pWep;
+  float a1a;
+  float a1b;
+  float a1c;
 
-  Wep_7D8 = pEm->Wep_7D8;
+  Wep = pEm->Wep_7D8;
   pEm->m_Work1_42C = 0;
-  Wep_7D8->m_CenterY_2C = 0.0;
+  Wep->m_CenterY_2C = 0.0;
   pEm->Wep_7D8->m_CamAdjY_30 = CameraControl::getCameraDirection(&CamCtrl);
   a1a = CameraControl::getCameraPitch(&CamCtrl);
   v3 = a1a;
@@ -193,12 +194,12 @@ void __cdecl wep19_r3_ready00(cPlayer *pEm)
     wep_pitch.x = v3 * 0.6366197546520227;
     wep_pitch.z = 0.0;
   }
-  Neck_7DC = pEm->Neck_7DC;
+  Neck = pEm->Neck_7DC;
   pEm->m_Fwork0_448 = 0.0;
-  cPlNeck::init(Neck_7DC, 0, 0, 0);
+  cPlNeck::init(Neck, 0, 0, 0);
   cPlWep::lockInit(pEm->Wep_7D8);
-  v5 = (char *)pG->pWep_44 + pG->pWep_44[0xF];
-  cMot3::set(&mot3, pEm, (uint32_t)v5, (uint32_t)v5, (uint32_t)v5, 0, 3u, PUSH, (MOTION_FLAGS_mb)4u, 0);
+  pWep = (char *)pG->pWep_44 + pG->pWep_44[0xF];
+  cMot3::set(&mot3, pEm, (uint32_t)pWep, (uint32_t)pWep, (uint32_t)pWep, 0, 3u, PUSH, (MOTION_FLAGS_mb)4u, 0);
   cMot3::move(&mot3, m3r.m_Val0_0);
   m3r.m_Val1_4 = 0.0;
   m3r.m_Val0_0 = 0.0;
@@ -207,7 +208,6 @@ void __cdecl wep19_r3_ready00(cPlayer *pEm)
   lockCtr = 0;
   pEm->r_no_3_FF = 1;
 }
-// E224B0: using guessed type int WPadMode;
 
 //======================================================================
 // wep19_r3_ready10
@@ -215,21 +215,21 @@ void __cdecl wep19_r3_ready00(cPlayer *pEm)
 // 1.1.0 FO: 0x00514850 | RVA: 0x00515450 | VA: 0x00915450 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl wep19_r3_ready10(cPlayer *pEm)
+void wep19_r3_ready10(cPlayer *pEm)
 {
-  cPlWep *Wep_7D8; // eax
-  float a1a; // [esp+14h] [ebp+8h]
+  cPlWep *Wep;
+  float a1a;
 
   if ( pEm->Motion_1D8.Seq_frame_B8 < 4.0 )
   {
-    Wep_7D8 = pEm->Wep_7D8;
-    a1a = Wep_7D8->m_CamAdjY_30 / (4.0 - pEm->Motion_1D8.Seq_frame_B8);
+    Wep = pEm->Wep_7D8;
+    a1a = Wep->m_CamAdjY_30 / (4.0 - pEm->Motion_1D8.Seq_frame_B8);
     pEm->ang_A0.y = a1a + pEm->ang_A0.y;
-    Wep_7D8->m_CamAdjY_30 = Wep_7D8->m_CamAdjY_30 - a1a;
+    Wep->m_CamAdjY_30 = Wep->m_CamAdjY_30 - a1a;
   }
   cModel::motionMove(pEm);
   if ( pEm->Motion_1D8.Seq_frame_B8 >= 4.0 )
-    *(_DWORD *)&pEm->r_no_0_FC = 0x4010600;
+    *(uint32_t *)&pEm->r_no_0_FC = 0x4010600;
   m3r.m_Val0_0 = m3r.m_Delay_8 * m3r.m_Val0_0 + (1.0 - m3r.m_Delay_8) * m3r.m_Val1_4;
   cMot3::move(&mot3, m3r.m_Val0_0);
   cPlWaist::set(pEm->Waist_7E0, 0.0, 0.40000001);
@@ -241,11 +241,11 @@ void __cdecl wep19_r3_ready10(cPlayer *pEm)
 // 1.1.0 FO: 0x00514950 | RVA: 0x00515550 | VA: 0x00915550 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl wep19_r3_ready20(cPlayer *pEm)
+void wep19_r3_ready20(cPlayer *pEm)
 {
   MotionMove(pEm, 0);
   if ( pEm->Motion_1D8.Seq_frame_B8 >= 4.0 )
-    *(_DWORD *)&pEm->r_no_0_FC = 0x4010600;
+    *(uint32_t *)&pEm->r_no_0_FC = 0x4010600;
   m3r.m_Val0_0 = m3r.m_Delay_8 * m3r.m_Val0_0 + (1.0 - m3r.m_Delay_8) * m3r.m_Val1_4;
   cMot3::move(&mot3, m3r.m_Val0_0);
   cPlWaist::set(pEm->Waist_7E0, 0.0, 0.40000001);
@@ -257,21 +257,21 @@ void __cdecl wep19_r3_ready20(cPlayer *pEm)
 // 1.1.0 FO: 0x00514A00 | RVA: 0x00515600 | VA: 0x00915600 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl wep19_r3_ready30(cPlayer *pEm)
+void wep19_r3_ready30(cPlayer *pEm)
 {
-  cParts *PartsPtr; // eax
-  double m_Delay_8; // st7
-  double m_Val1_4; // st5
-  float Distance3; // [esp+10h] [ebp-4h]
-  float pEmb; // [esp+1Ch] [ebp+8h]
-  float pEmc; // [esp+1Ch] [ebp+8h]
-  float pEma; // [esp+1Ch] [ebp+8h]
+  cParts *PartsPtr;
+  double Delay;
+  double Val1;
+  float Distance3;
+  float pEmb;
+  float pEmc;
+  float pEma;
 
   if ( MotionMove(pEm, 0) )
   {
     PartsPtr = cModel::getPartsPtr(pEm, 0x14);
     SndCall(5u, 0, &PartsPtr->world_70, 0, 0, 0);
-    *(_DWORD *)&pEm->r_no_0_FC = 0x10600;
+    *(uint32_t *)&pEm->r_no_0_FC = 0x10600;
   }
   pEm->ang_A0.y = Muku(&pEm->pos_94, &stru_87D438, pEm->ang_A0.y, 0.39269909) + pEm->ang_A0.y;
   pEm->pos_94.x = stru_87D444.x * 0.4000000059604645 + pEm->pos_94.x * 0.6000000238418579;
@@ -285,26 +285,26 @@ void __cdecl wep19_r3_ready30(cPlayer *pEm)
   if ( pEma < -0.05000000074505806 )
     pEma = -0.050000001;
   m3r.m_Val1_4 = m3r.m_Val1_4 + pEma;
-  m_Delay_8 = m3r.m_Delay_8;
-  m_Val1_4 = m3r.m_Val1_4;
+  Delay = m3r.m_Delay_8;
+  Val1 = m3r.m_Val1_4;
   if ( 0.0 == m3r.m_Delay_8 )
     m3r.m_Val0_0 = m3r.m_Val1_4;
-  if ( m_Val1_4 >= -1.0 )
+  if ( Val1 >= -1.0 )
   {
-    if ( m_Val1_4 > 1.0 )
+    if ( Val1 > 1.0 )
     {
       m3r.m_Val1_4 = 1.0;
-      m_Val1_4 = (float)1.0;
+      Val1 = 1.0f;
     }
   }
   else
   {
     m3r.m_Val1_4 = -1.0;
-    m_Val1_4 = (float)-1.0;
+    Val1 = (float)-1.0;
   }
-  if ( m_Delay_8 == 0.0 )
-    m3r.m_Val0_0 = m_Val1_4;
-  m3r.m_Val0_0 = m_Delay_8 * m3r.m_Val0_0 + m_Val1_4 * (1.0 - m_Delay_8);
+  if ( Delay == 0.0 )
+    m3r.m_Val0_0 = Val1;
+  m3r.m_Val0_0 = Delay * m3r.m_Val0_0 + Val1 * (1.0 - Delay);
   cMot3::move(&mot3, m3r.m_Val0_0);
   cPlWaist::set(pEm->Waist_7E0, 0.0, 0.40000001);
 }
@@ -315,7 +315,7 @@ void __cdecl wep19_r3_ready30(cPlayer *pEm)
 // 1.1.0 FO: 0x00514C70 | RVA: 0x00515870 | VA: 0x00915870 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl wep19_r3_set00(cPlayer *pEm)
+void wep19_r3_set00(cPlayer *pEm)
 {
   cMot3::set(
     &mot3,
@@ -339,21 +339,21 @@ void __cdecl wep19_r3_set00(cPlayer *pEm)
 // 1.1.0 FO: 0x00514CF0 | RVA: 0x005158F0 | VA: 0x009158F0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl wep19_r3_fire00(cPlayer *pEm)
+void wep19_r3_fire00(cPlayer *pEm)
 {
-  bool v1; // cc
-  uint32_t *pWep_44; // eax
+  bool flag;
+  uint32_t *pWep;
 
-  v1 = cItemMgr::bulletNum(&ItemMgr) <= 1u;
-  pWep_44 = pG->pWep_44;
-  if ( v1 )
+  flag = cItemMgr::bulletNum(&ItemMgr) <= 1u;
+  pWep = pG->pWep_44;
+  if ( flag )
   {
     cMot3::set(
       &mot3,
       pEm,
-      (uint32_t)pWep_44 + pWep_44[0x13],
-      (uint32_t)pWep_44 + pWep_44[0x16],
-      (uint32_t)pWep_44 + pWep_44[0x19],
+      (uint32_t)pWep + pWep[0x13],
+      (uint32_t)pWep + pWep[0x16],
+      (uint32_t)pWep + pWep[0x19],
       0,
       3u,
       PUSH,
@@ -366,9 +366,9 @@ void __cdecl wep19_r3_fire00(cPlayer *pEm)
     cMot3::set(
       &mot3,
       pEm,
-      (uint32_t)pWep_44 + pWep_44[0x12],
-      (uint32_t)pWep_44 + pWep_44[0x15],
-      (uint32_t)pWep_44 + pWep_44[0x18],
+      (uint32_t)pWep + pWep[0x12],
+      (uint32_t)pWep + pWep[0x15],
+      (uint32_t)pWep + pWep[0x18],
       0,
       3u,
       PUSH,
@@ -391,14 +391,14 @@ void __cdecl wep19_r3_fire00(cPlayer *pEm)
 // 1.1.0 FO: 0x00514E50 | RVA: 0x00515A50 | VA: 0x00915A50 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl wep19_r2_next(cPlayer *pEm)
+void wep19_r2_next(cPlayer *pEm)
 {
-  cEm *m_pEm_558; // edi
-  Vec *p_pos_94; // edi
-  cPlWaist *Waist_7E0; // ecx
-  float a1a; // [esp+1Ch] [ebp+8h]
+  cEm *pEm2;
+  Vec *p_pos;
+  cPlWaist *Waist;
+  float a1a;
 
-  m_pEm_558 = pEm->m_pEm_558;
+  pEm2 = pEm->m_pEm_558;
   if ( pEm->r_no_3_FF )
   {
     if ( pEm->r_no_3_FF != 1 )
@@ -410,27 +410,27 @@ void __cdecl wep19_r2_next(cPlayer *pEm)
     pEm->m_Work1_42C = 0;
     pEm->r_no_3_FF = 1;
   }
-  p_pos_94 = &m_pEm_558->pos_94;
-  if ( GetDistance3(&pEm->pos_94, p_pos_94) > 200.0 )
+  p_pos = &pEm2->pos_94;
+  if ( GetDistance3(&pEm->pos_94, p_pos) > 200.0 )
   {
-    a1a = Muku(&pEm->pos_94, p_pos_94, pEm->ang_A0.y, 0.31415927) + pEm->ang_A0.y;
+    a1a = Muku(&pEm->pos_94, p_pos, pEm->ang_A0.y, 0.31415927) + pEm->ang_A0.y;
     pEm->ang_A0.y = a1a;
     pEm->ang_A0.y = LIMIT_ANGLE(a1a);
   }
-  Waist_7E0 = pEm->Waist_7E0;
+  Waist = pEm->Waist_7E0;
   pEm->m_Fwork0_448 = 0.0;
-  cPlWaist::set(Waist_7E0, 0.0, 0.40000001);
+  cPlWaist::set(Waist, 0.0, 0.40000001);
   cPlBody::waistMove(pEm->Body_7E4, 0);
   cModel::motionMove(pEm);
   pEm->m_Work0_408 = pG->deltaTime_70 + pEm->m_Work0_408;
   if ( pEm->m_Work0_408 >= 10.0 )
-    *(_DWORD *)&pEm->r_no_0_FC = 0x10600;
+    *(uint32_t *)&pEm->r_no_0_FC = 0x10600;
 LABEL_9:
   if ( (Key.btn_trg_20.lo & 0x20) != 0 )
   {
     if ( cPlWep::lockNext(pEm->Wep_7D8) )
     {
-      *(_DWORD *)&pEm->r_no_0_FC = 0x50600;
+      *(uint32_t *)&pEm->r_no_0_FC = 0x50600;
       return;
     }
   }
@@ -440,11 +440,11 @@ LABEL_9:
       return;
     if ( (pEm->stat_468 & 0x40) != 0 )
     {
-      *(_DWORD *)&pEm->r_no_0_FC = 0x1100;
+      *(uint32_t *)&pEm->r_no_0_FC = 0x1100;
       return;
     }
   }
-  *(_DWORD *)&pEm->r_no_0_FC = 0x10600;
+  *(uint32_t *)&pEm->r_no_0_FC = 0x10600;
 }
 
 //======================================================================
@@ -453,54 +453,54 @@ LABEL_9:
 // 1.1.0 FO: 0x00515020 | RVA: 0x00515C20 | VA: 0x00915C20 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl wep19_r2_ready(cPlayer *pEm)
+void wep19_r2_ready(cPlayer *pEm)
 {
-  bool v1; // zf
-  cPlWep *Wep_7D8; // eax
-  cPlWep *v3; // eax
-  cEm *m_pEm_558; // eax
-  cParts *PartsPtr; // eax
-  Vec pCross; // [esp+8h] [ebp-1Ch] BYREF
-  Vec src; // [esp+14h] [ebp-10h] BYREF
+  bool flag;
+  cPlWep *Wep;
+  cPlWep *Wep2;
+  cEm *pEm2;
+  cParts *PartsPtr;
+  Vec pCross;
+  Vec src;
 
-  v1 = pEm->r_no_3_FF == 0x64;
+  flag = pEm->r_no_3_FF == 0x64;
   pEm->m_Work0_428 = 0;
-  if ( v1 )
+  if ( flag )
   {
     pEm->r_no_3_FF = 0;
     pEm->m_Work0_428 = 1;
   }
   if ( (Key.btn_on_18.lo & 1) != 0 )
   {
-    Wep_7D8 = pEm->Wep_7D8;
-    if ( Wep_7D8->m_WepUd_24 )
-      Wep_7D8->m_WepUd_24 = 0;
+    Wep = pEm->Wep_7D8;
+    if ( Wep->m_WepUd_24 )
+      Wep->m_WepUd_24 = 0;
   }
   else
   {
-    v3 = pEm->Wep_7D8;
+    Wep2 = pEm->Wep_7D8;
     if ( (Key.btn_on_18.lo & 2) != 0 )
     {
-      if ( v3->m_WepUd_24 != 2 )
-        v3->m_WepUd_24 = 2;
+      if ( Wep2->m_WepUd_24 != 2 )
+        Wep2->m_WepUd_24 = 2;
     }
-    else if ( v3->m_WepUd_24 != 1 )
+    else if ( Wep2->m_WepUd_24 != 1 )
     {
-      v3->m_WepUd_24 = 1;
+      Wep2->m_WepUd_24 = 1;
     }
   }
   wep19_r3_ready_tbl[pEm->r_no_3_FF](pEm);
   if ( !joyKamae() && pEm->r_no_3_FF != 3 )
   {
     if ( (pEm->stat_468 & 0x40) != 0 )
-      *(_DWORD *)&pEm->r_no_0_FC = 0x1100;
+      *(uint32_t *)&pEm->r_no_0_FC = 0x1100;
     else
-      *(_DWORD *)&pEm->r_no_0_FC = 0;
+      *(uint32_t *)&pEm->r_no_0_FC = 0;
   }
-  m_pEm_558 = pEm->m_pEm_558;
-  if ( m_pEm_558 )
+  pEm2 = pEm->m_pEm_558;
+  if ( pEm2 )
   {
-    CamCtrlShoulderSetAim(&m_pEm_558->pos_94);
+    CamCtrlShoulderSetAim(&pEm2->pos_94);
   }
   else
   {
@@ -520,7 +520,7 @@ void __cdecl wep19_r2_ready(cPlayer *pEm)
 // 1.1.0 FO: 0x005151B0 | RVA: 0x00515DB0 | VA: 0x00915DB0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl wep19_r2_set(cPlayer *pEm)
+void wep19_r2_set(cPlayer *pEm)
 {
   wep19_r3_set_tbl[pEm->r_no_3_FF](pEm);
   PlWepLockCtrl(pEm, 0);
@@ -531,16 +531,16 @@ void __cdecl wep19_r2_set(cPlayer *pEm)
     if ( joyFireTrg() || joyFireOn() )
     {
       if ( cItemMgr::bulletNum(&ItemMgr) )
-        *(_DWORD *)&pEm->r_no_0_FC = 0x20600;
+        *(uint32_t *)&pEm->r_no_0_FC = 0x20600;
     }
   }
   else if ( (pEm->stat_468 & 0x40) != 0 )
   {
-    *(_DWORD *)&pEm->r_no_0_FC = 0x1100;
+    *(uint32_t *)&pEm->r_no_0_FC = 0x1100;
   }
   else
   {
-    *(_DWORD *)&pEm->r_no_0_FC = 0x30600;
+    *(uint32_t *)&pEm->r_no_0_FC = 0x30600;
   }
 }
 
@@ -549,28 +549,29 @@ void __cdecl wep19_r2_set(cPlayer *pEm)
 // FO: 0x00514000 | RVA: 0x00514C00 | VA: 0x00914C00 | address: VERIFIED
 // 1.1.0 FO: 0x00515270 | RVA: 0x00515E70 | VA: 0x00915E70 | code: same
 // called by: wep19_r3_fire10
+// call: void __usercall itemThrow(float *a1@<esi>)
 //======================================================================
-void __usercall itemThrow(float *a1@<esi>)
+void itemThrow(float *a1)
 {
-  int v1; // eax
-  cSubWep *Back; // eax
-  float v3; // edx
-  double v4; // st7
-  float v5; // edx
-  Vec a2; // [esp+8h] [ebp-10h] BYREF
+  int v1;
+  cSubWep *Back;
+  float v3;
+  double v4;
+  float v5;
+  Vec vec2;
 
   switch ( pG->weapon_no_4FC0 )
   {
-    case 0x16u:
+    case WEP_INCENDIARY_GRENADE:
       v1 = 0x29;
       break;
-    case 0x17u:
-    case 0x2Au:
+    case WEP_FLASH_GRENADE:
+    case 0x2A:
       v1 = 0x2A;
       break;
-    case 0x19u:
-    case 0x1Fu:
-    case 0x20u:
+    case WEP_CHICKEN_EGG:
+    case WEP_BROWN_CHICKEN_EGG:
+    case WEP_GOLD_CHICKEN_EGG:
       v1 = 0x3A;
       break;
     default:
@@ -582,22 +583,22 @@ void __usercall itemThrow(float *a1@<esi>)
   {
     switch ( pG->weapon_no_4FC0 )
     {
-      case 0x13u:
+      case WEP_HAND_GRENADE:
         Back->type_101 = 0;
         break;
-      case 0x16u:
+      case WEP_INCENDIARY_GRENADE:
         Back->type_101 = 1;
         break;
-      case 0x17u:
+      case WEP_FLASH_GRENADE:
         Back->type_101 = 2;
         break;
-      case 0x19u:
+      case WEP_CHICKEN_EGG:
         Back->type_101 = 3;
         break;
-      case 0x1Fu:
+      case WEP_BROWN_CHICKEN_EGG:
         Back->type_101 = 4;
         break;
-      case 0x20u:
+      case WEP_GOLD_CHICKEN_EGG:
         Back->type_101 = 5;
         break;
       default:
@@ -605,12 +606,12 @@ void __usercall itemThrow(float *a1@<esi>)
     }
     v3 = a1[0x28];
     v4 = a1[0x112];
-    a2.y = a1[0x29];
-    a2.x = v3;
+    vec2.y = a1[0x29];
+    vec2.x = v3;
     v5 = a1[0x2A];
-    a2.y = v4 + a2.y;
-    a2.z = v5;
-    if ( !cSubWep::init(Back, &a2, m3r.m_Val0_0) )
+    vec2.y = v4 + vec2.y;
+    vec2.z = v5;
+    if ( !cSubWep::init(Back, &vec2, m3r.m_Val0_0) )
       cLog::err_nullsubver(0, 0, "itemThrow() init failed.");
     cItemMgr::trigger(&ItemMgr);
   }
@@ -626,10 +627,10 @@ void __usercall itemThrow(float *a1@<esi>)
 // 1.1.0 FO: 0x00515470 | RVA: 0x00516070 | VA: 0x00916070 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl wep19_r3_fire10(cPlayer *pEm)
+void wep19_r3_fire10(cPlayer *pEm)
 {
-  cObjWep *m_pWepHand_38; // ecx
-  cObjWep *v2; // ecx
+  cObjWep *pWepHand;
+  cObjWep *pWepHand2;
 
   cModel::motionMove(pEm);
   if ( MotionCheckCrossFrame(&pEm->Motion_1D8, 5.0) )
@@ -637,15 +638,15 @@ void __cdecl wep19_r3_fire10(cPlayer *pEm)
     itemThrow((float *)pEm);
     if ( cItemMgr::bulletNum(&ItemMgr) )
     {
-      m_pWepHand_38 = pEm->Wep_7D8->m_pWepHand_38;
-      if ( m_pWepHand_38 )
-        cObjWep::setDisp(m_pWepHand_38, 1, 0);
+      pWepHand = pEm->Wep_7D8->m_pWepHand_38;
+      if ( pWepHand )
+        cObjWep::setDisp(pWepHand, 1, 0);
     }
     else
     {
-      v2 = pEm->Wep_7D8->m_pWepHand_38;
-      if ( v2 )
-        cObjWep::setDisp(v2, 0, 0);
+      pWepHand2 = pEm->Wep_7D8->m_pWepHand_38;
+      if ( pWepHand2 )
+        cObjWep::setDisp(pWepHand2, 0, 0);
     }
   }
   if ( pEm->m_Work4_mb_438 )
@@ -654,9 +655,9 @@ void __cdecl wep19_r3_fire10(cPlayer *pEm)
     {
       pEm->setRightHand(pEm, 1);
       if ( (pEm->stat_468 & 0x40) != 0 )
-        *(_DWORD *)&pEm->r_no_0_FC = 0x1100;
+        *(uint32_t *)&pEm->r_no_0_FC = 0x1100;
       else
-        *(_DWORD *)&pEm->r_no_0_FC = 0x20000;
+        *(uint32_t *)&pEm->r_no_0_FC = 0x20000;
     }
   }
   else
@@ -667,7 +668,7 @@ void __cdecl wep19_r3_fire10(cPlayer *pEm)
       SndCall(1u, 0, &pEm->childParts_F4->cEm::cModel::world_70, 0, 0, 0);
     }
     if ( pEm->Motion_1D8.Seq_frame_B8 >= 30.0 )
-      *(_DWORD *)&pEm->r_no_0_FC = 0x4010600;
+      *(uint32_t *)&pEm->r_no_0_FC = 0x4010600;
   }
 }
 
@@ -677,7 +678,7 @@ void __cdecl wep19_r3_fire10(cPlayer *pEm)
 // 1.1.0 FO: 0x005155D0 | RVA: 0x005161D0 | VA: 0x009161D0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl wep19_r2_fire(cPlayer *pEm)
+void wep19_r2_fire(cPlayer *pEm)
 {
   wep19_r3_fire_tbl[pEm->r_no_3_FF](pEm);
   if ( joyKamae() )
@@ -690,7 +691,7 @@ void __cdecl wep19_r2_fire(cPlayer *pEm)
 // 1.1.0 FO: 0x00515610 | RVA: 0x00516210 | VA: 0x00916210 | code: same
 // address taken by: prologPl_wep19, prologPl_wep30, prologPl_wep41, prologPl_wep42, prologPl_wep45
 //======================================================================
-void __cdecl PlGrenadeMove(cPlayer *pEm)
+void PlGrenadeMove(cPlayer *pEm)
 {
   cPlWep::lockMove(pEm->Wep_7D8);
   wep19_r2_move_tbl[pEm->r_no_2_FE](pEm);

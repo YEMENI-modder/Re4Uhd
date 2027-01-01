@@ -300,18 +300,19 @@ float flt_E86D98; // weak | EXE VA 0x01283518 (1.1.0: 0x01286D98) VERIFIED
 // FO: 0x005E25C0 | RVA: 0x005E31C0 | VA: 0x009E31C0 | address: VERIFIED
 // 1.1.0 FO: 0x005E39E0 | RVA: 0x005E45E0 | VA: 0x009E45E0 | code: same
 // called by: cQlocLeaderboards::a_9E7230, cQlocLeaderboards::a_9E8ED0
+// call: __thiscall
 //======================================================================
-unsigned int __thiscall cQlocLeaderboards::a_9E45E0(cQlocLeaderboards *this, const unsigned __int16 *textBuffer)
+uint32_t cQlocLeaderboards::a_9E45E0(cQlocLeaderboards *this, const uint16_t *textBuffer)
 {
-  unsigned int result; // eax
-  int v4; // edi
-  int v5; // esi
-  int *v6; // ecx
-  signed int v7; // eax
+  uint32_t result;
+  int result2;
+  int v5;
+  int *v6;
+  int v7;
 
   memset(this->unk_14, 0, 0x100u);
   result = wcslen(textBuffer);
-  v4 = result;
+  result2 = result;
   v5 = 0;
   if ( (int)result > 0 )
   {
@@ -319,17 +320,17 @@ unsigned int __thiscall cQlocLeaderboards::a_9E45E0(cQlocLeaderboards *this, con
     do
     {
       result = textBuffer[v5];
-      if ( result >= 0x20 && (unsigned __int16)result <= 0x400u )
+      if ( result >= 0x20 && (uint16_t)result <= 0x400u )
       {
         v7 = result - 0x20;
-        v6[0xFFFFFFE0] = v7 % 0x20;
+        v6[-32] = v7 % 0x20;
         result = v7 / 0x20;
         *v6 = result;
       }
       ++v5;
       ++v6;
     }
-    while ( v5 < v4 );
+    while ( v5 < result2 );
   }
   return result;
 }
@@ -340,10 +341,11 @@ unsigned int __thiscall cQlocLeaderboards::a_9E45E0(cQlocLeaderboards *this, con
 // 1.1.0 FO: 0x005E3A90 | RVA: 0x005E4690 | VA: 0x009E4690 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall sub_5E3270(int a1, int a2, int a3)
+int sub_5E3270(int a1, int a2, int a3)
 {
-  int result; // eax
+  int result;
 
   result = 0x14 * a1;
   flt_E7E994[result] = (double)a2 * 0.03125;
@@ -352,10 +354,6 @@ int __stdcall sub_5E3270(int a1, int a2, int a3)
   flt_E7E9A0[result] = 0.03125 * (double)(a3 + 1);
   return result * 4;
 }
-// E7E994: using guessed type float flt_E7E994[];
-// E7E998: using guessed type float flt_E7E998[];
-// E7E99C: using guessed type float flt_E7E99C[];
-// E7E9A0: using guessed type float flt_E7E9A0[];
 
 //======================================================================
 // uses_GXSetBlendMode_GXSetColorUpdate_5E32E0
@@ -364,19 +362,19 @@ int __stdcall sub_5E3270(int a1, int a2, int a3)
 // name: GUESS (was unnamed in the original listing)
 // address taken by: AddOtDirectWrapper, cQlocLeaderboards::Init_mb, cQlocLeaderboards::a_9E7230, cQlocLeaderboards::a_9E8ED0
 //======================================================================
-void __cdecl uses_GXSetBlendMode_GXSetColorUpdate_5E32E0(int a1)
+void uses_GXSetBlendMode_GXSetColorUpdate_5E32E0(int a1)
 {
-  double v2; // st7
-  double v3; // st6
-  double v4; // st4
-  s16 v5; // di
-  s16 v6; // bx
-  float v7; // [esp+24h] [ebp-80h]
-  s16 y; // [esp+28h] [ebp-7Ch]
-  float color; // [esp+2Ch] [ebp-78h]
-  float colora; // [esp+2Ch] [ebp-78h]
-  float m[4][4]; // [esp+30h] [ebp-74h] BYREF
-  float v12[3][4]; // [esp+70h] [ebp-34h] BYREF
+  double color2;
+  double v3;
+  double v4;
+  s16 v5;
+  s16 v6;
+  float v7;
+  s16 y;
+  float color;
+  float colora;
+  float m[4][4];
+  float mtx2[3][4];
 
   GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
   GXSetColorUpdate(1);
@@ -384,8 +382,8 @@ void __cdecl uses_GXSetBlendMode_GXSetColorUpdate_5E32E0(int a1)
   GXSetDstAlpha(1, 0);
   C_MTXOrtho(m, 360.0, -360.0, -640.0, 640.0, 0.0, -100.0);
   GXSetProjection(m, (GXProjectionType)1);
-  PSMTXIdentity(v12);
-  GXLoadPosMtxImm(v12, 0);
+  PSMTXIdentity(mtx2);
+  GXLoadPosMtxImm(mtx2, 0);
   GXSetCurrentMtx(0);
   GXSetFog((GXFogType)0, 0.0, 0.0, ZNEAR, ZFAR, 0);
   GXSetCullMode((GXCullMode)0);
@@ -402,29 +400,29 @@ void __cdecl uses_GXSetBlendMode_GXSetColorUpdate_5E32E0(int a1)
   GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, (GXCompCnt)1, (GXCompType)3, 0);
   GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_CLR0, (GXCompCnt)1, (GXCompType)5, 0);
   color = *(float *)(a1 + 4) * -1.0;
-  v2 = color;
+  color2 = color;
   *(float *)(a1 + 4) = color;
   v3 = *(float *)(a1 + 0xC);
   colora = v3 * 0.5;
   v4 = *(float *)(a1 + 0x10) * 0.75;
   v7 = 0.5 * v4;
   v5 = (int)(colora + *(float *)a1 - colora - 640.0);
-  y = (int)(0.75 * v2 - v7 + 270.0 - v7);
+  y = (int)(0.75 * color2 - v7 + 270.0 - v7);
   GXBegin(GX_TRIANGLES, GX_VTXFMT0, 6u);
   v6 = (int)v4 + y;
   GXPosition3s16(v5, v6, 0);
-  GXColor4u8(*(_BYTE *)(a1 + 0x24), *(_BYTE *)(a1 + 0x25), *(_BYTE *)(a1 + 0x26), *(_BYTE *)(a1 + 0x27));
+  GXColor4u8(*(uint8_t *)(a1 + 0x24), *(uint8_t *)(a1 + 0x25), *(uint8_t *)(a1 + 0x26), *(uint8_t *)(a1 + 0x27));
   LOWORD(colora) = v5 + (int)v3;
   GXPosition3s16(SLOWORD(colora), v6, 0);
-  GXColor4u8(*(_BYTE *)(a1 + 0x24), *(_BYTE *)(a1 + 0x25), *(_BYTE *)(a1 + 0x26), *(_BYTE *)(a1 + 0x27));
+  GXColor4u8(*(uint8_t *)(a1 + 0x24), *(uint8_t *)(a1 + 0x25), *(uint8_t *)(a1 + 0x26), *(uint8_t *)(a1 + 0x27));
   GXPosition3s16(SLOWORD(colora), ++y, 0);
-  GXColor4u8(*(_BYTE *)(a1 + 0x24), *(_BYTE *)(a1 + 0x25), *(_BYTE *)(a1 + 0x26), *(_BYTE *)(a1 + 0x27));
+  GXColor4u8(*(uint8_t *)(a1 + 0x24), *(uint8_t *)(a1 + 0x25), *(uint8_t *)(a1 + 0x26), *(uint8_t *)(a1 + 0x27));
   GXPosition3s16(v5, v6, 0);
-  GXColor4u8(*(_BYTE *)(a1 + 0x24), *(_BYTE *)(a1 + 0x25), *(_BYTE *)(a1 + 0x26), *(_BYTE *)(a1 + 0x27));
+  GXColor4u8(*(uint8_t *)(a1 + 0x24), *(uint8_t *)(a1 + 0x25), *(uint8_t *)(a1 + 0x26), *(uint8_t *)(a1 + 0x27));
   GXPosition3s16(SLOWORD(colora), y, 0);
-  GXColor4u8(*(_BYTE *)(a1 + 0x24), *(_BYTE *)(a1 + 0x25), *(_BYTE *)(a1 + 0x26), *(_BYTE *)(a1 + 0x27));
+  GXColor4u8(*(uint8_t *)(a1 + 0x24), *(uint8_t *)(a1 + 0x25), *(uint8_t *)(a1 + 0x26), *(uint8_t *)(a1 + 0x27));
   GXPosition3s16(v5, y, 0);
-  GXColor4u8(*(_BYTE *)(a1 + 0x24), *(_BYTE *)(a1 + 0x25), *(_BYTE *)(a1 + 0x26), *(_BYTE *)(a1 + 0x27));
+  GXColor4u8(*(uint8_t *)(a1 + 0x24), *(uint8_t *)(a1 + 0x25), *(uint8_t *)(a1 + 0x26), *(uint8_t *)(a1 + 0x27));
   GXEnd(0);
   GXSetDstAlpha(0, 0);
 }
@@ -436,10 +434,10 @@ void __cdecl uses_GXSetBlendMode_GXSetColorUpdate_5E32E0(int a1)
 // name: UNKNOWN
 // called by: nobody found
 //======================================================================
-void __cdecl sub_5E36C0(int a1, int a2, int a3)
+void sub_5E36C0(int a1, int a2, int a3)
 {
-  int v3; // esi
-  int v5; // eax
+  int v3;
+  int v5;
 
   v3 = a2;
   if ( a2 > 0 )
@@ -448,12 +446,12 @@ void __cdecl sub_5E36C0(int a1, int a2, int a3)
     do
     {
       *(float *)(v5 + 6) = 1.0;
-      *(_DWORD *)(v5 + 0xE) = a3;
+      *(uint32_t *)(v5 + 0xE) = a3;
       *(float *)(v5 + 2) = 1.0;
-      *(_BYTE *)(v5 + 1) = 0xFF;
-      *(_BYTE *)v5 = 0xFF;
-      *(_BYTE *)(v5 - 1) = 0xFF;
-      *(_BYTE *)(v5 - 2) = 0xFF;
+      *(uint8_t *)(v5 + 1) = 0xFF;
+      *(uint8_t *)v5 = 0xFF;
+      *(uint8_t *)(v5 - 1) = 0xFF;
+      *(uint8_t *)(v5 - 2) = 0xFF;
       a3 += 4;
       v5 += 0x50;
       --v3;
@@ -469,27 +467,27 @@ void __cdecl sub_5E36C0(int a1, int a2, int a3)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-HRESULT __cdecl D3D_createTextureFromMemory2_5E3710(
+HRESULT D3D_createTextureFromMemory2_5E3710(
         LPCVOID pSrcData,
         UINT SrcDataSize,
         D3DTextureLoadData_mb *ppTexture,
         int a4,
         D3DTextureLoadData_mb *tex)
 {
-  IDirect3DDevice9 *v5; // eax
-  HRESULT v6; // ebx
-  uint32_t Height; // eax
-  uint32_t Width; // edx
-  D3DSURFACE_DESC v10; // [esp+Ch] [ebp-24h] BYREF
+  IDirect3DDevice9 *d3dLockDeviceRet;
+  HRESULT v6;
+  uint32_t Height;
+  uint32_t Width;
+  D3DSURFACE_DESC v10;
 
   if ( ppTexture->texturePtr_0 )
   {
     ppTexture->texturePtr_0->lpVtbl->Release(ppTexture->texturePtr_0);
     ppTexture->texturePtr_0 = 0;
   }
-  v5 = D3D_LockDevice();
+  d3dLockDeviceRet = D3D_LockDevice();
   v6 = D3DXCreateTextureFromFileInMemoryEx(
-         v5,
+         d3dLockDeviceRet,
          pSrcData,
          SrcDataSize,
          0xFFFFFFFE,
@@ -519,13 +517,13 @@ HRESULT __cdecl D3D_createTextureFromMemory2_5E3710(
 // 1.1.0 FO: 0x005E3FF0 | RVA: 0x005E4BF0 | VA: 0x009E4BF0 | code: same
 // called by: NowLoadingRelease_maybe, cQlocLeaderboards::Delete_mb, cQlocLeaderboards::a_9E66B0, titleExit, titleMain_languageHowToState_2DE4F0
 //======================================================================
-void __cdecl D3DTextureReleaseSet(int num, D3DTextureLoadData_mb *textureSet)
+void D3DTextureReleaseSet(int num, D3DTextureLoadData_mb *textureSet)
 {
-  int v3; // edi
+  int num2;
 
   if ( num > 0 )
   {
-    v3 = num;
+    num2 = num;
     do
     {
       if ( textureSet->texturePtr_0 )
@@ -538,9 +536,9 @@ void __cdecl D3DTextureReleaseSet(int num, D3DTextureLoadData_mb *textureSet)
       textureSet->texturePtr_0 = 0;
       textureSet->unkAllocedMem_20 = 0;
       ++textureSet;
-      --v3;
+      --num2;
     }
-    while ( v3 );
+    while ( num2 );
   }
 }
 
@@ -551,12 +549,12 @@ void __cdecl D3DTextureReleaseSet(int num, D3DTextureLoadData_mb *textureSet)
 // name: GUESS (was unnamed in the original listing)
 // called by: uses_Setup_Orthogonal_Camera_Matrix_PSMTXTrans_5E4E00
 //======================================================================
-void __cdecl uses_C_MTXOrtho_GXSetProjection_5E3830(float (*m)[4])
+void uses_C_MTXOrtho_GXSetProjection_5E3830(float (*m)[4])
 {
-  Point3d target; // [esp+1Ch] [ebp-68h] BYREF
-  Point3d camPos; // [esp+28h] [ebp-5Ch] BYREF
-  Vec camUp; // [esp+34h] [ebp-50h] BYREF
-  float v4[4][4]; // [esp+40h] [ebp-44h] BYREF
+  Point3d target;
+  Point3d camPos;
+  Vec camUp;
+  float mtx2[4][4];
 
   camUp.x = 0.0;
   camUp.y = 1.0;
@@ -567,8 +565,8 @@ void __cdecl uses_C_MTXOrtho_GXSetProjection_5E3830(float (*m)[4])
   target.x = 0.0;
   target.y = 0.0;
   target.z = 0.0;
-  C_MTXOrtho(v4, 360.0, -360.0, -640.0, 640.0, 400.0, 3000.0);
-  GXSetProjection(v4, (GXProjectionType)1);
+  C_MTXOrtho(mtx2, 360.0, -360.0, -640.0, 640.0, 400.0, 3000.0);
+  GXSetProjection(mtx2, (GXProjectionType)1);
   C_MTXLookAt(m, &camPos, &camUp, &target);
 }
 
@@ -577,8 +575,9 @@ void __cdecl uses_C_MTXOrtho_GXSetProjection_5E3830(float (*m)[4])
 // FO: 0x005E2D10 | RVA: 0x005E3910 | VA: 0x009E3910 | address: VERIFIED
 // 1.1.0 FO: 0x005E4130 | RVA: 0x005E4D30 | VA: 0x009E4D30 | code: same
 // called by: D3D_Shader40, D3D_Shader41, D3D_Shader42, D3D_Shader43, D3D_Shader44, D3D_Shader45, D3D_Shader46, D3D_Shader47 (+21 more)
+// call: __thiscall
 //======================================================================
-LPDIRECT3DTEXTURE9 __thiscall cQlocLeaderboards::a_9E4D30(cQlocLeaderboards *this, unsigned int a2)
+LPDIRECT3DTEXTURE9 cQlocLeaderboards::a_9E4D30(cQlocLeaderboards *this, uint32_t a2)
 {
   if ( a2 < 0x1D )
     return g_QlocLeaderboardTextures[a2].texturePtr_0;
@@ -593,33 +592,33 @@ LPDIRECT3DTEXTURE9 __thiscall cQlocLeaderboards::a_9E4D30(cQlocLeaderboards *thi
 // name: UNKNOWN
 // called by: nobody found
 //======================================================================
-int __cdecl sub_5E3940(int a1)
+int sub_5E3940(int a1)
 {
-  int result; // eax
-  int v2; // ecx
-  char v3; // cl
+  int result;
+  int v2;
+  char v3;
 
   result = a1;
-  v2 = *(_DWORD *)(a1 + 0x38);
+  v2 = *(uint32_t *)(a1 + 0x38);
   if ( v2 )
   {
-    if ( ++*(_DWORD *)(a1 + 0x48) < *(_DWORD *)(a1 + 0x44) )
+    if ( ++*(uint32_t *)(a1 + 0x48) < *(uint32_t *)(a1 + 0x44) )
     {
       if ( v2 == 1 )
       {
-        *(_BYTE *)(a1 + 0x27) += *(_BYTE *)(a1 + 0x4C);
+        *(uint8_t *)(a1 + 0x27) += *(uint8_t *)(a1 + 0x4C);
       }
       else if ( v2 == 2 )
       {
-        *(_BYTE *)(a1 + 0x27) -= *(_BYTE *)(a1 + 0x4C);
+        *(uint8_t *)(a1 + 0x27) -= *(uint8_t *)(a1 + 0x4C);
       }
     }
     else
     {
-      v3 = *(_BYTE *)(a1 + 0x3D);
-      *(_DWORD *)(a1 + 0x48) = 0;
-      *(_BYTE *)(a1 + 0x27) = v3;
-      *(_DWORD *)(a1 + 0x38) = 0;
+      v3 = *(uint8_t *)(a1 + 0x3D);
+      *(uint32_t *)(a1 + 0x48) = 0;
+      *(uint8_t *)(a1 + 0x27) = v3;
+      *(uint32_t *)(a1 + 0x38) = 0;
     }
   }
   return result;
@@ -632,16 +631,16 @@ int __cdecl sub_5E3940(int a1)
 // name: UNKNOWN
 // called by: Data_Parser_2D7F90, R100_DifficultySelect, titleMenuInputState_2DDA60, titleOptionScreenState_2DDC90
 //======================================================================
-int __cdecl sub_5E39A0(int a1, int a2, int a3, int a4, char a5)
+int sub_5E39A0(int a1, int a2, int a3, int a4, char a5)
 {
-  char v5; // dl
-  char v6; // al
-  int v7; // esi
-  int result; // eax
+  char v5;
+  char v6;
+  int v7;
+  int result;
 
   v5 = a4;
   v6 = a5;
-  if ( !(_BYTE)a4 && !a5 )
+  if ( !(uint8_t)a4 && !a5 )
   {
     if ( a2 == 1 )
     {
@@ -659,15 +658,15 @@ int __cdecl sub_5E39A0(int a1, int a2, int a3, int a4, char a5)
       v6 = HIBYTE(a4);
     }
   }
-  *(_BYTE *)(a1 + 0x3D) = v6;
-  *(_DWORD *)(a1 + 0x44) = a3;
-  *(_DWORD *)(a1 + 0x38) = a2;
-  v7 = *(unsigned __int8 *)(a1 + 0x44);
-  *(_BYTE *)(a1 + 0x27) = v5;
-  *(_BYTE *)(a1 + 0x3C) = v5;
-  result = (unsigned __int8)(v6 - v5) / v7;
-  *(_DWORD *)(a1 + 0x48) = 0;
-  *(_BYTE *)(a1 + 0x4C) = result;
+  *(uint8_t *)(a1 + 0x3D) = v6;
+  *(uint32_t *)(a1 + 0x44) = a3;
+  *(uint32_t *)(a1 + 0x38) = a2;
+  v7 = *(uint8_t *)(a1 + 0x44);
+  *(uint8_t *)(a1 + 0x27) = v5;
+  *(uint8_t *)(a1 + 0x3C) = v5;
+  result = (uint8_t)(v6 - v5) / v7;
+  *(uint32_t *)(a1 + 0x48) = 0;
+  *(uint8_t *)(a1 + 0x4C) = result;
   return result;
 }
 
@@ -676,66 +675,67 @@ int __cdecl sub_5E39A0(int a1, int a2, int a3, int a4, char a5)
 // FO: 0x005E2E20 | RVA: 0x005E3A20 | VA: 0x009E3A20 | address: VERIFIED
 // 1.1.0 FO: 0x005E4240 | RVA: 0x005E4E40 | VA: 0x009E4E40 | code: same
 // called by: cQlocLeaderboards::a_9ECE90
+// call: void __userpurge cQlocLeaderboards::a_9E4E40(cQlocLeaderboards *a1@<ecx>, int a2@<ebp>, int a3)
 //======================================================================
-void __userpurge cQlocLeaderboards::a_9E4E40(cQlocLeaderboards *a1@<ecx>, int a2@<ebp>, int a3)
+void cQlocLeaderboards::a_9E4E40(cQlocLeaderboards *qlocLeaderboards, int a2, int a3)
 {
-  cQloc *Qloc; // eax
-  cQloc *v5; // eax
-  __int16 buttonsPressed_hi_20; // di
-  double v7; // st7
-  double v8; // st6
-  double v9; // st4
-  double v10; // st5
-  double v11; // st7
-  double v12; // rt1
-  double v13; // st6
-  double v14; // st7
-  uint8_t v15; // al
-  uint32_t v16; // edx
-  int v17; // edi
-  uint8_t v18; // dl
-  uint8_t v19; // al
-  int v20; // edi
-  int v21; // edi
-  signed int v22; // eax
-  int v23; // eax
-  int v24; // eax
-  float v25; // ecx
-  double v26; // st4
-  double v27; // st3
-  uint32_t v28; // eax
-  unsigned int v29; // eax
-  double v30; // st3
-  uint32_t v31; // eax
-  unsigned int v32; // eax
-  double v33; // st3
-  uint32_t v34; // eax
-  unsigned int v35; // eax
-  double v36; // st3
-  uint32_t v37; // eax
-  unsigned int v38; // eax
-  double v39; // st3
-  uint32_t v40; // eax
-  unsigned int v41; // eax
-  signed int v42; // eax
-  uint32_t v43; // eax
-  bool v44; // zf
-  signed int v45; // eax
-  int v46; // eax
-  int v47; // eax
-  char v48; // cl
-  uint32_t v49; // edx
-  __m128 v50; // [esp+28h] [ebp-BCh] BYREF
-  int v51; // [esp+40h] [ebp-A4h]
-  int v52; // [esp+4Ch] [ebp-98h]
-  int v53; // [esp+50h] [ebp-94h]
-  float v54; // [esp+54h] [ebp-90h]
-  int v55; // [esp+58h] [ebp-8Ch]
-  signed __int8 flags_16E; // [esp+5Fh] [ebp-85h]
-  cQlocMouseState v57; // [esp+60h] [ebp-84h] BYREF
-  float v58[18]; // [esp+90h] [ebp-54h] BYREF
-  _DWORD v59[3]; // [esp+D8h] [ebp-Ch] BYREF
-  _UNKNOWN *retaddr; // [esp+E4h] [ebp+0h]
+  cQloc *Qloc;
+  cQloc *qloc;
+  int16_t buttonsPressed_hi;
+  double v7;
+  double v8;
+  double v9;
+  double v10;
+  double v11;
+  double v12;
+  double v13;
+  double v14;
+  uint8_t v15;
+  uint32_t v16;
+  int v17;
+  uint8_t v18;
+  uint8_t v19;
+  int v20;
+  int v21;
+  int v22;
+  int v23;
+  int v24;
+  float v25;
+  double v26;
+  double v27;
+  uint32_t v28;
+  uint32_t v29;
+  double v30;
+  uint32_t v31;
+  uint32_t v32;
+  double v33;
+  uint32_t v34;
+  uint32_t v35;
+  double v36;
+  uint32_t v37;
+  uint32_t v38;
+  double v39;
+  uint32_t v40;
+  uint32_t v41;
+  int v42;
+  uint32_t v43;
+  bool flag;
+  int v45;
+  int v46;
+  int v47;
+  char flags;
+  uint32_t v49;
+  __m128 v50;
+  int v51;
+  int v52;
+  int v53;
+  float v54;
+  int v55;
+  int8_t flags2;
+  cQlocMouseState v57;
+  float v58[18];
+  uint32_t v59[3];
+  _UNKNOWN *retaddr;
 
   v59[0] = a2;
   v59[1] = retaddr;
@@ -745,14 +745,14 @@ void __userpurge cQlocLeaderboards::a_9E4E40(cQlocLeaderboards *a1@<ecx>, int a2
   v54 = v50.m128_f32[0];
   v52 = _mm_shuffle_ps(v50, v50, 0x55).m128_i32[0];
   v53 = v52;
-  v5 = cQloc::GetQloc();
-  cQloc::CopyStateMouse(v5, &v57);
+  qloc = cQloc::GetQloc();
+  cQloc::CopyStateMouse(qloc, &v57);
   if ( get_bool_this_0D1_2AA680_xref(gSteam) )
     return;
-  flags_16E = a1->flags_16E;
-  if ( flags_16E < 0 || a1->field_16B || a1->field_158 > 0.0 )
+  flags2 = qlocLeaderboards->flags_16E;
+  if ( flags2 < 0 || qlocLeaderboards->field_16B || qlocLeaderboards->field_158 > 0.0 )
     return;
-  if ( a1->field_16A )
+  if ( qlocLeaderboards->field_16A )
   {
     if ( !KeyTrgCheck_0(KEY_CANCEL|KEY_B|KEY_Y) )
       return;
@@ -760,7 +760,7 @@ void __userpurge cQlocLeaderboards::a_9E4E40(cQlocLeaderboards *a1@<ecx>, int a2
   }
   if ( KeyTrgCheck_0(KEY_CANCEL) )
     goto LABEL_192;
-  buttonsPressed_hi_20 = v57.buttonsPressed_hi_20;
+  buttonsPressed_hi = v57.buttonsPressed_hi_20;
   if ( (v57.buttonsPressed_hi_20 & 0x400) != 0 )
     goto LABEL_192;
   v7 = v54;
@@ -776,7 +776,7 @@ void __userpurge cQlocLeaderboards::a_9E4E40(cQlocLeaderboards *a1@<ecx>, int a2
     }
 LABEL_192:
     SndCall(0, 5u, 0, 0, 0, 0);
-    a1->flags_16E |= 0x80u;
+    qlocLeaderboards->flags_16E |= 0x80u;
     return;
   }
 LABEL_16:
@@ -801,126 +801,126 @@ LABEL_16:
     goto LABEL_32;
   }
 LABEL_21:
-  if ( KeyTrgCheck_0(KEY_B) && (flags_16E & 0x40) == 0 )
+  if ( KeyTrgCheck_0(KEY_B) && (flags2 & 0x40) == 0 )
   {
     if ( !get_bool_this_0D1_2AA680_xref(gSteam)
-      && a1->field_118 > 0
-      && ActivateOverlayToUser((int)&gSteam->callbackTarget_18, a1->field_128) )
+      && qlocLeaderboards->field_118 > 0
+      && ActivateOverlayToUser((int)&gSteam->callbackTarget_18, qlocLeaderboards->field_128) )
     {
-      a1->field_154 = 0.0;
-      a1->field_16B = 1;
+      qlocLeaderboards->field_154 = 0.0;
+      qlocLeaderboards->field_16B = 1;
       SndCall(0, 4u, 0, 0, 0, 0);
       return;
     }
-    buttonsPressed_hi_20 = v57.buttonsPressed_hi_20;
+    buttonsPressed_hi = v57.buttonsPressed_hi_20;
   }
   v11 = v54;
   v8 = *(float *)&v53;
 LABEL_32:
   if ( (Key.btn_trg_20.lo & 0x10000000) != 0 && (Key.triggerLeft_A || Key.triggerRight_B)
-    || (buttonsPressed_hi_20 & 0x200) != 0
+    || (buttonsPressed_hi & 0x200) != 0
     && v11 > 393.0
     && (v12 = v8, v13 = v11, v14 = v12, v13 < 891.0)
     && v14 > 194.0
     && v14 < 230.0 )
   {
-    if ( !a1->field_163 )
+    if ( !qlocLeaderboards->field_163 )
     {
-      v15 = a1->field_164 == 0;
-      v16 = a1->field_165 == 0;
-      a1->flags_16E |= 0x24u;
-      a1->field_164 = v15;
-      a1->field_114 = v16;
-      a1->field_118 = 0xFFFFFFFF;
-      a1->field_11C = 0xFFFFFFFF;
-      a1->field_128 = 0;
-      a1->field_12C = 0xFFFFFFFF;
-      a1->field_130 = 0xFFFFFFFF;
+      v15 = qlocLeaderboards->field_164 == 0;
+      v16 = qlocLeaderboards->field_165 == 0;
+      qlocLeaderboards->flags_16E |= 0x24u;
+      qlocLeaderboards->field_164 = v15;
+      qlocLeaderboards->field_114 = v16;
+      qlocLeaderboards->field_118 = 0xFFFFFFFF;
+      qlocLeaderboards->field_11C = 0xFFFFFFFF;
+      qlocLeaderboards->field_128 = 0;
+      qlocLeaderboards->field_12C = 0xFFFFFFFF;
+      qlocLeaderboards->field_130 = 0xFFFFFFFF;
       SndCall(0, 0x13u, 0, 0, 0, 0);
       return;
     }
   }
   if ( KeyTrgCheck_0(KEY_RB|KEY_LB)
-    || (v17 = buttonsPressed_hi_20 & 0x200, (v51 = v17) != 0)
+    || (v17 = buttonsPressed_hi & 0x200, (v51 = v17) != 0)
     && v54 > 393.0
     && v54 < 891.0
     && *(float *)&v53 > 147.0
     && *(float *)&v53 < 188.0 )
   {
-    if ( a1->field_163 )
+    if ( qlocLeaderboards->field_163 )
     {
-      a1->field_163 = 0;
+      qlocLeaderboards->field_163 = 0;
     }
     else
     {
-      a1->field_163 = 1;
-      if ( a1->field_164 )
+      qlocLeaderboards->field_163 = 1;
+      if ( qlocLeaderboards->field_164 )
       {
-        a1->flags_16E |= 4u;
-        a1->field_164 = 0;
+        qlocLeaderboards->flags_16E |= 4u;
+        qlocLeaderboards->field_164 = 0;
       }
     }
-    v49 = a1->field_165 == 0;
-    a1->flags_16E |= 0x22u;
-    a1->field_114 = v49;
-    a1->field_118 = 0xFFFFFFFF;
-    a1->field_11C = 0xFFFFFFFF;
-    a1->field_128 = 0;
-    a1->field_12C = 0xFFFFFFFF;
-    a1->field_130 = 0xFFFFFFFF;
+    v49 = qlocLeaderboards->field_165 == 0;
+    qlocLeaderboards->flags_16E |= 0x22u;
+    qlocLeaderboards->field_114 = v49;
+    qlocLeaderboards->field_118 = 0xFFFFFFFF;
+    qlocLeaderboards->field_11C = 0xFFFFFFFF;
+    qlocLeaderboards->field_128 = 0;
+    qlocLeaderboards->field_12C = 0xFFFFFFFF;
+    qlocLeaderboards->field_130 = 0xFFFFFFFF;
     SndCall(0, 0x13u, 0, 0, 0, 0);
     return;
   }
   if ( KeyTrgCheck_0(KEY_X) || v17 && v54 > 976.0 && v54 < 1233.0 && *(float *)&v53 > 147.0 && *(float *)&v53 < 188.0 )
   {
-    v18 = a1->field_162 == 0;
-    v44 = a1->field_165 == 0;
-    a1->flags_16E |= 0x21u;
-    a1->field_162 = v18;
-    a1->field_114 = v44;
-    a1->field_118 = 0xFFFFFFFF;
-    a1->field_11C = 0xFFFFFFFF;
-    a1->field_128 = 0;
-    a1->field_12C = 0xFFFFFFFF;
-    a1->field_130 = 0xFFFFFFFF;
+    v18 = qlocLeaderboards->field_162 == 0;
+    flag = qlocLeaderboards->field_165 == 0;
+    qlocLeaderboards->flags_16E |= 0x21u;
+    qlocLeaderboards->field_162 = v18;
+    qlocLeaderboards->field_114 = flag;
+    qlocLeaderboards->field_118 = 0xFFFFFFFF;
+    qlocLeaderboards->field_11C = 0xFFFFFFFF;
+    qlocLeaderboards->field_128 = 0;
+    qlocLeaderboards->field_12C = 0xFFFFFFFF;
+    qlocLeaderboards->field_130 = 0xFFFFFFFF;
     SndCall(0, 0x13u, 0, 0, 0, 0);
     return;
   }
   if ( KeyTrgCheck_0(KEY_Y) || v17 && v54 > 270.0 && v54 < 508.0 && *(float *)&v53 > 582.0 && *(float *)&v53 < 616.0 )
   {
-    if ( a1->field_165 )
+    if ( qlocLeaderboards->field_165 )
     {
-      a1->field_165 = 0;
-      a1->field_114 = 1;
+      qlocLeaderboards->field_165 = 0;
+      qlocLeaderboards->field_114 = 1;
     }
     else
     {
-      a1->field_165 = 1;
-      a1->field_114 = 0;
+      qlocLeaderboards->field_165 = 1;
+      qlocLeaderboards->field_114 = 0;
     }
-    a1->flags_16E |= 0x28u;
-    a1->field_118 = 0xFFFFFFFF;
-    a1->field_128 = 0;
+    qlocLeaderboards->flags_16E |= 0x28u;
+    qlocLeaderboards->field_118 = 0xFFFFFFFF;
+    qlocLeaderboards->field_128 = 0;
     SndCall(0, 0x18u, 0, 0, 0, 0);
     return;
   }
-  v19 = a1->field_165;
-  if ( !v19 && a1->field_11C > 0 || v19 == 1 && a1->field_118 > 0 )
+  v19 = qlocLeaderboards->field_165;
+  if ( !v19 && qlocLeaderboards->field_11C > 0 || v19 == 1 && qlocLeaderboards->field_118 > 0 )
   {
-    v20 = a1->field_128;
-    flags_16E = 0;
+    v20 = qlocLeaderboards->field_128;
+    flags2 = 0;
     if ( v19 )
     {
       v52 = v20;
       if ( KeyTrgCheck_0(KEY_OPTION) )
       {
-        flags_16E = 1;
+        flags2 = 1;
         *(float *)&v20 = 0.0;
       }
       if ( KeyTrgCheck_0(KEY_ST) )
       {
-        v45 = a1->field_130;
-        flags_16E = 1;
+        v45 = qlocLeaderboards->field_130;
+        flags2 = 1;
         if ( v45 >= 0 )
           v20 = v45;
       }
@@ -928,49 +928,49 @@ LABEL_32:
         || v51 && v54 > 900.0 && v54 < 1035.0 && *(float *)&v53 > 194.0 && *(float *)&v53 < 230.0 )
       {
         v20 -= 0x64;
-        flags_16E = 1;
+        flags2 = 1;
         if ( v20 < 0 )
           *(float *)&v20 = 0.0;
       }
       if ( KeyRepCheck_0(KEY_R)
         || v51 && v54 > 1043.0 && v54 < 1190.0 && *(float *)&v53 > 194.0 && *(float *)&v53 < 230.0 )
       {
-        v46 = a1->field_118;
+        v46 = qlocLeaderboards->field_118;
         v20 += 0x64;
-        flags_16E = 1;
+        flags2 = 1;
         if ( v20 >= v46 )
           v20 = v46 - 1;
       }
       if ( KeyRepCheck_0(KEY_U) )
       {
         --v20;
-        flags_16E = 1;
+        flags2 = 1;
         if ( v20 < 0 )
           *(float *)&v20 = 0.0;
       }
       if ( KeyRepCheck_0(KEY_D) )
       {
-        v47 = a1->field_118;
+        v47 = qlocLeaderboards->field_118;
         ++v20;
-        v48 = 1;
+        flags = 1;
         if ( v20 >= v47 )
           v20 = v47 - 1;
       }
       else
       {
-        v48 = flags_16E;
+        flags = flags2;
       }
       if ( v52 != v20 )
       {
         SndCall(0, 6u, 0, 0, 0, 0);
-        a1->field_128 = v20;
+        qlocLeaderboards->field_128 = v20;
         return;
       }
-      v44 = v48 == 0;
+      flag = flags == 0;
     }
     else
     {
-      v21 = a1->field_114 + v20;
+      v21 = qlocLeaderboards->field_114 + v20;
       v55 = v21;
       v52 = v21;
       if ( KeyTrgCheck_0(KEY_OPTION)
@@ -978,13 +978,13 @@ LABEL_32:
       {
         v21 = 1;
         v55 = 1;
-        flags_16E = 1;
+        flags2 = 1;
       }
       if ( KeyTrgCheck_0(KEY_ST)
         || v51 && v54 > 812.0 && v54 < 1113.0 && *(float *)&v53 > 582.0 && *(float *)&v53 < 616.0 )
       {
-        v22 = a1->field_12C;
-        flags_16E = 1;
+        v22 = qlocLeaderboards->field_12C;
+        flags2 = 1;
         if ( v22 > 0 )
         {
           v21 = v22;
@@ -995,7 +995,7 @@ LABEL_32:
         || v51 && v54 > 900.0 && v54 < 1035.0 && *(float *)&v53 > 194.0 && *(float *)&v53 < 230.0 )
       {
         v21 -= 0x64;
-        flags_16E = 1;
+        flags2 = 1;
         v55 = v21;
         if ( v21 < 1 )
         {
@@ -1006,9 +1006,9 @@ LABEL_32:
       if ( KeyRepCheck_0(KEY_R)
         || v51 && v54 > 1043.0 && v54 < 1190.0 && *(float *)&v53 > 194.0 && *(float *)&v53 < 230.0 )
       {
-        v23 = a1->field_11C;
+        v23 = qlocLeaderboards->field_11C;
         v21 += 0x64;
-        flags_16E = 1;
+        flags2 = 1;
         v55 = v21;
         if ( v21 > v23 )
         {
@@ -1019,7 +1019,7 @@ LABEL_32:
       if ( KeyRepCheck_0(KEY_U) )
       {
         --v21;
-        flags_16E = 1;
+        flags2 = 1;
         v55 = v21;
         if ( v21 < 1 )
         {
@@ -1029,9 +1029,9 @@ LABEL_32:
       }
       if ( KeyRepCheck_0(KEY_D) )
       {
-        v24 = a1->field_11C;
+        v24 = qlocLeaderboards->field_11C;
         ++v21;
-        flags_16E = 1;
+        flags2 = 1;
         v55 = v21;
         if ( v21 > v24 )
         {
@@ -1050,102 +1050,102 @@ LABEL_32:
           v27 = (double)SLODWORD(v25) * 26.89999961853027;
           if ( v27 + 271.0 < v26 && v27 + 297.8999996185303 > v26 )
           {
-            if ( a1->field_165 )
+            if ( qlocLeaderboards->field_165 )
             {
               v21 = v55;
-              v28 = a1->field_128 - a1->field_128 % 0xA;
+              v28 = qlocLeaderboards->field_128 - qlocLeaderboards->field_128 % 0xA;
               v25 = v54;
             }
             else
             {
-              v28 = 0xA * ((a1->field_128 + a1->field_114 - 1) / 0xA) + 1;
+              v28 = 0xA * ((qlocLeaderboards->field_128 + qlocLeaderboards->field_114 - 1) / 0xA) + 1;
             }
             v29 = LODWORD(v25) + v28;
-            if ( v29 <= a1->field_11C )
+            if ( v29 <= qlocLeaderboards->field_11C )
             {
               v21 = v29;
               v55 = v29;
             }
           }
           v53 = LODWORD(v25) + 1;
-          v30 = (double)(unsigned int)(LODWORD(v25) + 1) * 26.89999961853027;
+          v30 = (double)(uint32_t)(LODWORD(v25) + 1) * 26.89999961853027;
           if ( v30 + 271.0 < v26 && v30 + 297.8999996185303 > v26 )
           {
-            if ( a1->field_165 )
+            if ( qlocLeaderboards->field_165 )
             {
               v21 = v55;
-              v31 = a1->field_128 - a1->field_128 % 0xA;
+              v31 = qlocLeaderboards->field_128 - qlocLeaderboards->field_128 % 0xA;
               v25 = v54;
             }
             else
             {
-              v31 = 0xA * ((a1->field_128 + a1->field_114 - 1) / 0xA) + 1;
+              v31 = 0xA * ((qlocLeaderboards->field_128 + qlocLeaderboards->field_114 - 1) / 0xA) + 1;
             }
             v32 = v31 + LODWORD(v25) + 1;
-            if ( v32 <= a1->field_11C )
+            if ( v32 <= qlocLeaderboards->field_11C )
             {
               v21 = v32;
               v55 = v32;
             }
           }
           v53 = LODWORD(v25) + 2;
-          v33 = (double)(unsigned int)(LODWORD(v25) + 2) * 26.89999961853027;
+          v33 = (double)(uint32_t)(LODWORD(v25) + 2) * 26.89999961853027;
           if ( v33 + 271.0 < v26 && v33 + 297.8999996185303 > v26 )
           {
-            if ( a1->field_165 )
+            if ( qlocLeaderboards->field_165 )
             {
               v21 = v55;
-              v34 = a1->field_128 - a1->field_128 % 0xA;
+              v34 = qlocLeaderboards->field_128 - qlocLeaderboards->field_128 % 0xA;
               v25 = v54;
             }
             else
             {
-              v34 = 0xA * ((a1->field_128 + a1->field_114 - 1) / 0xA) + 1;
+              v34 = 0xA * ((qlocLeaderboards->field_128 + qlocLeaderboards->field_114 - 1) / 0xA) + 1;
             }
             v35 = v34 + LODWORD(v25) + 2;
-            if ( v35 <= a1->field_11C )
+            if ( v35 <= qlocLeaderboards->field_11C )
             {
               v21 = v35;
               v55 = v35;
             }
           }
           v53 = LODWORD(v25) + 3;
-          v36 = (double)(unsigned int)(LODWORD(v25) + 3) * 26.89999961853027;
+          v36 = (double)(uint32_t)(LODWORD(v25) + 3) * 26.89999961853027;
           if ( v36 + 271.0 < v26 && v36 + 297.8999996185303 > v26 )
           {
-            if ( a1->field_165 )
+            if ( qlocLeaderboards->field_165 )
             {
               v21 = v55;
-              v37 = a1->field_128 - a1->field_128 % 0xA;
+              v37 = qlocLeaderboards->field_128 - qlocLeaderboards->field_128 % 0xA;
               v25 = v54;
             }
             else
             {
-              v37 = 0xA * ((a1->field_128 + a1->field_114 - 1) / 0xA) + 1;
+              v37 = 0xA * ((qlocLeaderboards->field_128 + qlocLeaderboards->field_114 - 1) / 0xA) + 1;
             }
             v38 = v37 + LODWORD(v25) + 3;
-            if ( v38 <= a1->field_11C )
+            if ( v38 <= qlocLeaderboards->field_11C )
             {
               v21 = v38;
               v55 = v38;
             }
           }
           v53 = LODWORD(v25) + 4;
-          v39 = (double)(unsigned int)(LODWORD(v25) + 4) * 26.89999961853027;
+          v39 = (double)(uint32_t)(LODWORD(v25) + 4) * 26.89999961853027;
           if ( v39 + 271.0 < v26 && v39 + 297.8999996185303 > v26 )
           {
-            if ( a1->field_165 )
+            if ( qlocLeaderboards->field_165 )
             {
               v21 = v55;
-              v40 = a1->field_128 - a1->field_128 % 0xA;
+              v40 = qlocLeaderboards->field_128 - qlocLeaderboards->field_128 % 0xA;
               v25 = v54;
             }
             else
             {
-              v40 = 0xA * ((a1->field_128 + a1->field_114 - 1) / 0xA) + 1;
+              v40 = 0xA * ((qlocLeaderboards->field_128 + qlocLeaderboards->field_114 - 1) / 0xA) + 1;
             }
             v41 = v40 + LODWORD(v25) + 4;
-            if ( v41 <= a1->field_11C )
+            if ( v41 <= qlocLeaderboards->field_11C )
             {
               v21 = v41;
               v55 = v41;
@@ -1159,23 +1159,23 @@ LABEL_32:
       if ( v52 != v21 )
       {
         SndCall(0, 6u, 0, 0, 0, 0);
-        v42 = a1->field_114;
+        v42 = qlocLeaderboards->field_114;
         if ( v21 < v42 || v21 - v42 >= 0x64 )
         {
-          a1->flags_16E |= 0x30u;
-          a1->field_118 = 0;
+          qlocLeaderboards->flags_16E |= 0x30u;
+          qlocLeaderboards->field_118 = 0;
           if ( v21 % 0x64 <= 0 )
             v43 = v21 - 0x63;
           else
             v43 = 0x64 * (v21 / 0x64) + 1;
-          a1->field_114 = v43;
+          qlocLeaderboards->field_114 = v43;
         }
-        a1->field_128 = v21 - a1->field_114;
+        qlocLeaderboards->field_128 = v21 - qlocLeaderboards->field_114;
         return;
       }
-      v44 = flags_16E == 0;
+      flag = flags2 == 0;
     }
-    if ( !v44 )
+    if ( !flag )
       SndCall(0, 5u, 0, 0, 0, 0);
   }
 }
@@ -1187,19 +1187,20 @@ LABEL_32:
 // FO: 0x005E3FC0 | RVA: 0x005E4BC0 | VA: 0x009E4BC0 | address: VERIFIED
 // 1.1.0 FO: 0x005E53E0 | RVA: 0x005E5FE0 | VA: 0x009E5FE0 | code: same
 // called by: cQlocLeaderboards::a_9E6810
+// call: __thiscall
 //======================================================================
-int __thiscall cQlocLeaderboards::init(cQlocLeaderboards *this)
+int cQlocLeaderboards::init(cQlocLeaderboards *this)
 {
-  int Qloc_BC; // edx
-  int result; // eax
-  uint32_t v3; // edx
+  int Qloc;
+  int result;
+  uint32_t v3;
 
   this->field_12C = gSteam->State_C8;
   this->field_118 = gSteam->Qloc_BC;
-  Qloc_BC = gSteam->Qloc_BC;
+  Qloc = gSteam->Qloc_BC;
   result = this->field_114;
   this->flags_16E &= ~0x40u;
-  this->field_11C = Qloc_BC;
+  this->field_11C = Qloc;
   v3 = result + this->field_118;
   this->field_120 = result;
   this->field_124 = v3;
@@ -1211,8 +1212,9 @@ int __thiscall cQlocLeaderboards::init(cQlocLeaderboards *this)
 // FO: 0x005E4030 | RVA: 0x005E4C30 | VA: 0x009E4C30 | address: VERIFIED
 // 1.1.0 FO: 0x005E5450 | RVA: 0x005E6050 | VA: 0x009E6050 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cQlocLeaderboards::remove_flag_40(cQlocLeaderboards *this)
+void cQlocLeaderboards::remove_flag_40(cQlocLeaderboards *this)
 {
   this->flags_16E &= ~0x40u;
 }
@@ -1222,43 +1224,44 @@ void __thiscall cQlocLeaderboards::remove_flag_40(cQlocLeaderboards *this)
 // FO: 0x005E4040 | RVA: 0x005E4C40 | VA: 0x009E4C40 | address: VERIFIED
 // 1.1.0 FO: 0x005E5460 | RVA: 0x005E6060 | VA: 0x009E6060 | code: changed
 // called by: r333_gameResult, r51e_EyeOfAdaResult_maybe
+// call: __thiscall
 //======================================================================
-void __thiscall cQlocLeaderboards::a_9E6060(cQlocLeaderboards *this)
+void cQlocLeaderboards::a_9E6060(cQlocLeaderboards *this)
 {
-  uint32_t v2; // eax
-  int v3; // edi
-  int v4; // eax
-  int i; // esi
+  uint32_t oSGetTickRet;
+  int dvdReadNRet;
+  int readCheckRet;
+  int i;
 
-  v2 = OSGetTick();
+  oSGetTickRet = OSGetTick();
   this->flags_16E &= ~0x40u;
   this->field_148 = 0.0;
-  this->osTickCount_Init_C = v2;
-  LOBYTE(v2) = this->flags_16E;
+  this->osTickCount_Init_C = oSGetTickRet;
+  LOBYTE(oSGetTickRet) = this->flags_16E;
   this->field_16C = 1;
   this->field_16A = 0;
   this->field_160 = 0;
-  if ( (v2 & 0x80u) == 0 )
+  if ( (oSGetTickRet & 0x80u) == 0 )
   {
-    v3 = DvdReadN("Etc/ranking.das", 0, (uint32_t)this->rankingMsgsData_144, 0, 0, 8u);
-    v4 = cDvd::ReadCheck(&Dvd, v3, 0, 0, 0);
-    if ( v4 == 1 )
+    dvdReadNRet = DvdReadN("Etc/ranking.das", 0, (uint32_t)this->rankingMsgsData_144, 0, 0, 8u);
+    readCheckRet = cDvd::ReadCheck(&Dvd, dvdReadNRet, 0, 0, 0);
+    if ( readCheckRet == 1 )
     {
 LABEL_5:
       MesData.m_Data_4[0] = this->rankingMsgsData_144;
       MesData.m_flag_18[0] = 0;
       MessageControl::setFontSize(&cMesCtrl, 0, 0x10, 0x15);
-      *(_DWORD *)&cMesCtrl.m_Msg_8[0].m_line_gap_7A = 0x15;
+      *(uint32_t *)&cMesCtrl.m_Msg_8[0].m_line_gap_7A = 0x15;
       for ( i = 0; i < 0x10; ++i )
         MessageControl::Delete(&cMesCtrl, i);
     }
     else
     {
-      while ( !v4 )
+      while ( !readCheckRet )
       {
         TaskSleep(1u);
-        v4 = cDvd::ReadCheck(&Dvd, v3, 0, 0, 0);
-        if ( v4 == 1 )
+        readCheckRet = cDvd::ReadCheck(&Dvd, dvdReadNRet, 0, 0, 0);
+        if ( readCheckRet == 1 )
           goto LABEL_5;
       }
       this->flags_16E |= 0x80u;
@@ -1271,10 +1274,11 @@ LABEL_5:
 // FO: 0x005E4170 | RVA: 0x005E4D70 | VA: 0x009E4D70 | address: VERIFIED
 // 1.1.0 FO: 0x005E5590 | RVA: 0x005E6190 | VA: 0x009E6190 | code: same
 // called by: r333_gameResult, r51e_EyeOfAdaResult_maybe
+// call: __thiscall
 //======================================================================
-void __thiscall cQlocLeaderboards::Delete_mb(cQlocLeaderboards *this)
+void cQlocLeaderboards::Delete_mb(cQlocLeaderboards *this)
 {
-  int i; // esi
+  int i;
 
   for ( i = 0; i < 0x10; ++i )
     MessageControl::Delete(&cMesCtrl, i);
@@ -1295,25 +1299,25 @@ void __thiscall cQlocLeaderboards::Delete_mb(cQlocLeaderboards *this)
 // name: GUESS (was unnamed in the original listing)
 // called by: Process_Function_5E6BC0
 //======================================================================
-void __cdecl uses_Setup_Orthogonal_Camera_Matrix_PSMTXTrans_5E4E00(int a1)
+void uses_Setup_Orthogonal_Camera_Matrix_PSMTXTrans_5E4E00(int a1)
 {
-  int v1; // edi
-  double v2; // st7
-  double v3; // st5
-  double v4; // st4
-  s16 v5; // di
-  s16 v6; // bx
-  float x; // [esp+18h] [ebp-70h]
-  s16 xa; // [esp+18h] [ebp-70h]
-  float y; // [esp+1Ch] [ebp-6Ch]
-  float yb; // [esp+1Ch] [ebp-6Ch]
-  __int16 ya; // [esp+1Ch] [ebp-6Ch]
-  s16 yc; // [esp+1Ch] [ebp-6Ch]
-  char v13; // [esp+23h] [ebp-65h]
-  float ab[3][4]; // [esp+24h] [ebp-64h] BYREF
-  float m[3][4]; // [esp+54h] [ebp-34h] BYREF
+  int v1;
+  double v2;
+  double y2;
+  double v4;
+  s16 v5;
+  s16 v6;
+  float x;
+  s16 xa;
+  float y;
+  float yb;
+  int16_t ya;
+  s16 yc;
+  char v13;
+  float ab[3][4];
+  float m[3][4];
 
-  v1 = *(_DWORD *)(a1 + 0x34);
+  v1 = *(uint32_t *)(a1 + 0x34);
   Setup_Orthogonal_Camera_Matrix((float (*)[4])::m);
   v13 = 0;
   if ( *(float *)(a1 + 0x2C) > 7775.0 && *(float *)(a1 + 0x2C) < 7776.0 )
@@ -1321,9 +1325,9 @@ void __cdecl uses_Setup_Orthogonal_Camera_Matrix_PSMTXTrans_5E4E00(int a1)
     v13 = 1;
     *(float *)(a1 + 0x2C) = 1.0;
   }
-  v2 = (double)*(unsigned int *)(*(_DWORD *)v1 + 4);
-  y = (float)*(unsigned int *)(*(_DWORD *)v1 + 8);
-  v3 = y;
+  v2 = (double)*(uint32_t *)(*(uint32_t *)v1 + 4);
+  y = (float)*(uint32_t *)(*(uint32_t *)v1 + 8);
+  y2 = y;
   if ( v13 )
     v4 = y * 0.5;
   else
@@ -1333,9 +1337,9 @@ void __cdecl uses_Setup_Orthogonal_Camera_Matrix_PSMTXTrans_5E4E00(int a1)
   v5 = (int)(x + *(float *)a1 - x - 640.0);
   v6 = (int)(*(float *)(a1 + 4) * 0.75 - yb + 270.0 - yb);
   if ( v13 )
-    ya = (int)(0.75 * (0.5 * v3));
+    ya = (int)(0.75 * (0.5 * y2));
   else
-    ya = (int)(0.75 * v3);
+    ya = (int)(0.75 * y2);
   PSMTXTrans(m, 0.0, 0.0, 0.0);
   PSMTXScale(m, *(float *)(a1 + 0x28), *(float *)(a1 + 0x2C), 1.0);
   PSMTXConcat((const float (*)[4])::m, m, ab);
@@ -1344,19 +1348,19 @@ void __cdecl uses_Setup_Orthogonal_Camera_Matrix_PSMTXTrans_5E4E00(int a1)
   GXBegin(GX_TRIANGLESTRIP, GX_VTXFMT0, 6u);
   yc = v6 + ya;
   GXPosition3s16(v5, yc, 0);
-  GXColor4u8(*(_BYTE *)(a1 + 0x24), *(_BYTE *)(a1 + 0x25), *(_BYTE *)(a1 + 0x26), *(_BYTE *)(a1 + 0x27));
+  GXColor4u8(*(uint8_t *)(a1 + 0x24), *(uint8_t *)(a1 + 0x25), *(uint8_t *)(a1 + 0x26), *(uint8_t *)(a1 + 0x27));
   GXTexCoord2f32(*(float *)(a1 + 0xC), *(float *)(a1 + 0x10));
   xa = v5 + (int)v2;
   GXPosition3s16(xa, yc, 0);
-  GXColor4u8(*(_BYTE *)(a1 + 0x24), *(_BYTE *)(a1 + 0x25), *(_BYTE *)(a1 + 0x26), *(_BYTE *)(a1 + 0x27));
+  GXColor4u8(*(uint8_t *)(a1 + 0x24), *(uint8_t *)(a1 + 0x25), *(uint8_t *)(a1 + 0x26), *(uint8_t *)(a1 + 0x27));
   GXTexCoord2f32(*(float *)(a1 + 0x14), *(float *)(a1 + 0x10));
   GXPosition3s16(v5, v6, 0);
-  GXColor4u8(*(_BYTE *)(a1 + 0x24), *(_BYTE *)(a1 + 0x25), *(_BYTE *)(a1 + 0x26), *(_BYTE *)(a1 + 0x27));
+  GXColor4u8(*(uint8_t *)(a1 + 0x24), *(uint8_t *)(a1 + 0x25), *(uint8_t *)(a1 + 0x26), *(uint8_t *)(a1 + 0x27));
   GXTexCoord2f32(*(float *)(a1 + 0xC), *(float *)(a1 + 0x18));
   GXPosition3s16(xa, v6, 0);
-  GXColor4u8(*(_BYTE *)(a1 + 0x24), *(_BYTE *)(a1 + 0x25), *(_BYTE *)(a1 + 0x26), *(_BYTE *)(a1 + 0x27));
+  GXColor4u8(*(uint8_t *)(a1 + 0x24), *(uint8_t *)(a1 + 0x25), *(uint8_t *)(a1 + 0x26), *(uint8_t *)(a1 + 0x27));
   GXTexCoord2f32(*(float *)(a1 + 0x14), *(float *)(a1 + 0x18));
-  GXEnd(*(_DWORD *)(a1 + 0x30));
+  GXEnd(*(uint32_t *)(a1 + 0x30));
 }
 
 //======================================================================
@@ -1365,34 +1369,34 @@ void __cdecl uses_Setup_Orthogonal_Camera_Matrix_PSMTXTrans_5E4E00(int a1)
 // 1.1.0 FO: 0x005E5980 | RVA: 0x005E6580 | VA: 0x009E6580 | code: same
 // called by: D3DTextureLoadFromPath_mb
 //======================================================================
-bool __cdecl D3DTextureLoadFromMemory_mb(
+bool D3DTextureLoadFromMemory_mb(
         int numTextures,
         uint8_t *fileData,
         D3DTextureLoadData_mb *ppTexture,
         int **a4)
 {
-  uint8_t *v4; // eax
-  int **v5; // ecx
-  int v7; // ebx
-  int *v9; // eax
-  uint8_t *v10; // edi
-  IDirect3DDevice9 *v11; // eax
-  HRESULT v12; // edi
-  uint32_t Width; // ecx
-  uint32_t Height; // edx
-  UINT SrcDataSize; // [esp+10h] [ebp-30h]
-  uint8_t *v16; // [esp+14h] [ebp-2Ch]
-  D3DSURFACE_DESC v17; // [esp+1Ch] [ebp-24h] BYREF
+  uint8_t *Block2;
+  int **v5;
+  int v7;
+  int *v9;
+  uint8_t *v10;
+  IDirect3DDevice9 *d3dLockDeviceRet;
+  HRESULT v12;
+  uint32_t Width;
+  uint32_t Height;
+  UINT SrcDataSize;
+  uint8_t *v16;
+  D3DSURFACE_DESC v17;
 
-  v4 = fileData;
+  Block2 = fileData;
   v5 = a4;
   v7 = 0;
   if ( numTextures > 0 )
   {
     while ( 1 )
     {
-      v5[v7] = (int *)v4;
-      v16 = v4 + 0xC;
+      v5[v7] = (int *)Block2;
+      v16 = Block2 + 0xC;
       v9 = v5[v7];
       v10 = &fileData[v9[2]];
       SrcDataSize = v9[1];
@@ -1401,9 +1405,9 @@ bool __cdecl D3DTextureLoadFromMemory_mb(
         ppTexture->texturePtr_0->lpVtbl->Release(ppTexture->texturePtr_0);
         ppTexture->texturePtr_0 = 0;
       }
-      v11 = D3D_LockDevice();
+      d3dLockDeviceRet = D3D_LockDevice();
       v12 = D3DXCreateTextureFromFileInMemoryEx(
-              v11,
+              d3dLockDeviceRet,
               v10,
               SrcDataSize,
               0xFFFFFFFE,
@@ -1430,17 +1434,17 @@ bool __cdecl D3DTextureLoadFromMemory_mb(
       ++ppTexture;
       if ( v7 >= numTextures )
       {
-        v4 = fileData;
+        Block2 = fileData;
         goto LABEL_2;
       }
-      v4 = v16;
+      Block2 = v16;
       v5 = a4;
     }
   }
   else
   {
 LABEL_2:
-    Hap_FreeMem(v4);
+    Hap_FreeMem(Block2);
     return 1;
   }
 }
@@ -1450,17 +1454,18 @@ LABEL_2:
 // FO: 0x005E4690 | RVA: 0x005E5290 | VA: 0x009E5290 | address: VERIFIED
 // 1.1.0 FO: 0x005E5AB0 | RVA: 0x005E66B0 | VA: 0x009E66B0 | code: same
 // called by: titleMain
+// call: __thiscall
 //======================================================================
-void __thiscall cQlocLeaderboards::a_9E66B0(cQlocLeaderboards *this)
+void cQlocLeaderboards::a_9E66B0(cQlocLeaderboards *this)
 {
-  uint32_t v2; // eax
-  int i; // esi
+  uint32_t snd_id;
+  int i;
 
   TaskSleep(2u);
-  v2 = this->field_138;
-  if ( v2 )
+  snd_id = this->field_138;
+  if ( snd_id )
   {
-    SndStrReq_0(v2, 8, 0, 0);
+    SndStrReq_0(snd_id, 8, 0, 0);
     this->field_138 = 0;
   }
   for ( i = 0; i < 0x10; ++i )
@@ -1498,21 +1503,22 @@ void __thiscall cQlocLeaderboards::a_9E66B0(cQlocLeaderboards *this)
 // FO: 0x005E47F0 | RVA: 0x005E53F0 | VA: 0x009E53F0 | address: VERIFIED
 // 1.1.0 FO: 0x005E5C10 | RVA: 0x005E6810 | VA: 0x009E6810 | code: same
 // called by: cQlocLeaderboards::a_9ECE90
+// call: __thiscall
 //======================================================================
-uint8_t __thiscall cQlocLeaderboards::a_9E6810(cQlocLeaderboards *this)
+uint8_t cQlocLeaderboards::a_9E6810(cQlocLeaderboards *this)
 {
-  uint8_t result; // al
-  uint8_t v3; // cl
-  uint8_t flags_16E; // al
-  uint8_t v5; // al
-  uint8_t v6; // al
-  uint8_t v7; // al
-  uint8_t v8; // al
-  uint8_t v9; // cl
-  uint32_t v10; // eax
-  uint8_t v11; // dl
-  uint8_t v12; // cl
-  uint8_t v13; // al
+  uint8_t result;
+  uint8_t v3;
+  uint8_t flags;
+  uint8_t flags2;
+  uint8_t flags3;
+  uint8_t flags4;
+  uint8_t flags5;
+  uint8_t v9;
+  uint32_t v10;
+  uint8_t v11;
+  uint8_t v12;
+  uint8_t flags6;
 
   result = this->flags_16E;
   if ( (result & 0x80u) == 0 && !this->field_16A )
@@ -1531,60 +1537,60 @@ uint8_t __thiscall cQlocLeaderboards::a_9E6810(cQlocLeaderboards *this)
         {
           this->flags_16E = result & 0xFE;
         }
-        flags_16E = this->flags_16E;
-        if ( (flags_16E & 2) != 0
+        flags = this->flags_16E;
+        if ( (flags & 2) != 0
           && this->field_166 == this->field_162
           && this->field_167 == this->field_163
           && this->field_168 == this->field_164
           && v3 == this->field_165
           && this->field_134 == this->field_114 )
         {
-          this->flags_16E = flags_16E & 0xFD;
+          this->flags_16E = flags & 0xFD;
         }
-        v5 = this->flags_16E;
-        if ( (v5 & 4) != 0
+        flags2 = this->flags_16E;
+        if ( (flags2 & 4) != 0
           && this->field_166 == this->field_162
           && this->field_167 == this->field_163
           && this->field_168 == this->field_164
           && v3 == this->field_165
           && this->field_134 == this->field_114 )
         {
-          this->flags_16E = v5 & 0xFB;
+          this->flags_16E = flags2 & 0xFB;
         }
-        v6 = this->flags_16E;
-        if ( (v6 & 8) != 0
+        flags3 = this->flags_16E;
+        if ( (flags3 & 8) != 0
           && this->field_166 == this->field_162
           && this->field_167 == this->field_163
           && this->field_168 == this->field_164
           && v3 == this->field_165
           && this->field_134 == this->field_114 )
         {
-          this->flags_16E = v6 & 0xF7;
+          this->flags_16E = flags3 & 0xF7;
         }
-        v7 = this->flags_16E;
-        if ( (v7 & 0x10) != 0
+        flags4 = this->flags_16E;
+        if ( (flags4 & 0x10) != 0
           && this->field_166 == this->field_162
           && this->field_167 == this->field_163
           && this->field_168 == this->field_164
           && v3 == this->field_165
           && this->field_134 == this->field_114 )
         {
-          this->flags_16E = v7 & 0xEF;
+          this->flags_16E = flags4 & 0xEF;
         }
       }
-      v8 = this->flags_16E;
-      if ( (v8 & 0x20) != 0
+      flags5 = this->flags_16E;
+      if ( (flags5 & 0x20) != 0
         && this->field_166 == this->field_162
         && this->field_167 == this->field_163
         && this->field_168 == this->field_164 )
       {
-        this->flags_16E = v8 & 0xDF;
+        this->flags_16E = flags5 & 0xDF;
       }
     }
     result = this->flags_16E;
     if ( (result & 0x40) != 0 )
     {
-      result = (unsigned __int8)gSteam;
+      result = (uint8_t)gSteam;
       if ( LOBYTE(gSteam->_C0) )
         return cQlocLeaderboards::init(this);
     }
@@ -1610,16 +1616,16 @@ uint8_t __thiscall cQlocLeaderboards::a_9E6810(cQlocLeaderboards *this)
           this->field_166 = v9;
           v12 = this->field_164;
           this->field_134 = v10;
-          v13 = this->flags_16E;
+          flags6 = this->flags_16E;
           this->field_169 = 0;
           this->field_167 = v11;
           this->field_168 = v12;
-          if ( (v13 & 0xF) != 0 )
+          if ( (flags6 & 0xF) != 0 )
           {
             this->field_124 = 0xFFFFFFFF;
             this->field_120 = 0xFFFFFFFF;
           }
-          result = v13 & 0xE0;
+          result = flags6 & 0xE0;
           this->flags_16E = result;
         }
       }
@@ -1640,9 +1646,9 @@ uint8_t __thiscall cQlocLeaderboards::a_9E6810(cQlocLeaderboards *this)
 // called by: NowLoadingTrans
 // address taken by: AddOtDirectWrapper, cQlocLeaderboards::a_9E7230, cQlocLeaderboards::a_9E8ED0, wrap_AddOtDirect_5E59D0
 //======================================================================
-void __cdecl Process_Function_5E6BC0(int a1)
+void Process_Function_5E6BC0(int a1)
 {
-  float m[3][4]; // [esp+4h] [ebp-34h] BYREF
+  float m[3][4];
 
   GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
   GXSetCullMode((GXCullMode)0);
@@ -1663,18 +1669,18 @@ void __cdecl Process_Function_5E6BC0(int a1)
 // 1.1.0 FO: 0x005E6080 | RVA: 0x005E6C80 | VA: 0x009E6C80 | code: changed
 // called by: D3DTextureLoad
 //======================================================================
-uint32_t __cdecl D3DTextureLoadFromPath_mb(const char *filePath, int numTextures, D3DTextureLoadData_mb *a3, int **a4)
+uint32_t D3DTextureLoadFromPath_mb(const char *filePath, int numTextures, D3DTextureLoadData_mb *ppTexture2, int **a4)
 {
-  void *v5; // esi
-  DVDFileInfo fileInfo; // [esp+4h] [ebp-44h] BYREF
+  void *hapAllocMemRet;
+  DVDFileInfo fileInfo;
 
   if ( !LFS_OpenFile(filePath, &fileInfo) )
   {
     StartErrorHandling();
     return 0x80004005;
   }
-  v5 = Hap_AllocMem(fileInfo.length_34, "src\\Hap\\XBOX360\\Ranking\\Ranking.cpp", 0x540);
-  if ( !v5 )
+  hapAllocMemRet = Hap_AllocMem(fileInfo.length_34, "src\\Hap\\XBOX360\\Ranking\\Ranking.cpp", 0x540);
+  if ( !hapAllocMemRet )
   {
     OSReport("TextureCompression: Failed to allocate memory for file (%s)\n", filePath);
 LABEL_7:
@@ -1682,13 +1688,13 @@ LABEL_7:
     StartErrorHandling();
     return 0x80004005;
   }
-  if ( !LFS_ReadFile(&fileInfo, v5) )
+  if ( !LFS_ReadFile(&fileInfo, hapAllocMemRet) )
   {
     OSReport("TextureCompression: Failed to read from file (%s)\n", filePath);
     goto LABEL_7;
   }
   DVDClose(&fileInfo);
-  return !D3DTextureLoadFromMemory_mb(numTextures, (uint8_t *)v5, a3, a4);
+  return !D3DTextureLoadFromMemory_mb(numTextures, (uint8_t *)hapAllocMemRet, ppTexture2, a4);
 }
 
 //======================================================================
@@ -1697,11 +1703,11 @@ LABEL_7:
 // 1.1.0 FO: 0x005E6170 | RVA: 0x005E6D70 | VA: 0x009E6D70 | code: same
 // called by: R100_DifficultySelect, R100_LanguageSelect, cQlocLeaderboards::a_9E7230, cQlocLeaderboards::a_9E8ED0, titleMenuInputState_2DDA60, titleStart
 //======================================================================
-_DWORD *__cdecl AddOtDirectWrapper(int index, uint16_t flags, char *bufferData, _DWORD *outputResult)
+uint32_t *AddOtDirectWrapper(int index, uint16_t flags, char *bufferData, uint32_t *outputResult)
 {
-  int resultId; // edx
-  _DWORD *result; // eax
-  float zeroFloat; // [esp+0h] [ebp-8h]
+  int resultId;
+  uint32_t *result;
+  float zeroFloat;
 
   zeroFloat = 0.0;
   if ( index == 0xFFFFFFFF )
@@ -1712,7 +1718,7 @@ _DWORD *__cdecl AddOtDirectWrapper(int index, uint16_t flags, char *bufferData, 
   }
   else
   {
-    result = (_DWORD *)AddOtDirect(
+    result = (uint32_t *)AddOtDirect(
                          OT_TYPE_13,
                          &bufferData[0x50 * index],
                          Process_Function_5E6BC0,
@@ -1720,7 +1726,7 @@ _DWORD *__cdecl AddOtDirectWrapper(int index, uint16_t flags, char *bufferData, 
                          0x1000u,
                          zeroFloat,
                          0);
-    *outputResult = (unsigned __int16)result;
+    *outputResult = (uint16_t)result;
   }
   return result;
 }
@@ -1732,9 +1738,9 @@ _DWORD *__cdecl AddOtDirectWrapper(int index, uint16_t flags, char *bufferData, 
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-void __cdecl wrap_AddOtDirect_5E59D0(OT_TYPE type, uint16_t a4, void *data)
+void wrap_AddOtDirect_5E59D0(OT_TYPE type, uint16_t no2, void *data)
 {
-  AddOtDirect(type, data, Process_Function_5E6BC0, a4, 0x1000u, 0.0, 0);
+  AddOtDirect(type, data, Process_Function_5E6BC0, no2, 0x1000u, 0.0, 0);
 }
 
 //======================================================================
@@ -1743,7 +1749,7 @@ void __cdecl wrap_AddOtDirect_5E59D0(OT_TYPE type, uint16_t a4, void *data)
 // 1.1.0 FO: 0x005E6230 | RVA: 0x005E6E30 | VA: 0x009E6E30 | code: same
 // called by: Data_Parser_2D7F90, NowLoadingCreate, cQlocLeaderboards::Show_mb, cQlocLeaderboards::a_9E6F30, titleLoadHowToTextures_2D7A90, titleLoadPressStartTexture_2D76E0
 //======================================================================
-uint32_t __cdecl D3DTextureLoad(
+uint32_t D3DTextureLoad(
         const char *filePath,
         int a2,
         int numTextures,
@@ -1752,9 +1758,9 @@ uint32_t __cdecl D3DTextureLoad(
         D3DTextureLoadData_mb *a6,
         int **a7)
 {
-  int v7; // edx
-  char *v9; // eax
-  char Buffer[256]; // [esp+14h] [ebp-104h] BYREF
+  int v7;
+  char *v9;
+  char Buffer[256];
 
   memset(a4, 0, 0x50u);
   v7 = a2;
@@ -1764,9 +1770,9 @@ uint32_t __cdecl D3DTextureLoad(
     do
     {
       *(float *)(v9 + 6) = 1.0;
-      *(_DWORD *)(v9 + 0xE) = a5;
+      *(uint32_t *)(v9 + 0xE) = a5;
       *(float *)(v9 + 2) = 1.0;
-      *(_DWORD *)(v9 + 0xFFFFFFFE) = 0xFFFFFFFF;
+      *(uint32_t *)(v9 + 0xFFFFFFFE) = 0xFFFFFFFF;
       a5 += 4;
       v9 += 0x50;
       --v7;
@@ -1783,79 +1789,80 @@ uint32_t __cdecl D3DTextureLoad(
 // FO: 0x005E4F10 | RVA: 0x005E5B10 | VA: 0x009E5B10 | address: VERIFIED
 // 1.1.0 FO: 0x005E6330 | RVA: 0x005E6F30 | VA: 0x009E6F30 | code: changed
 // called by: r333_gameResult, r51e_EyeOfAdaResult_maybe
+// call: __thiscall
 //======================================================================
-char __thiscall cQlocLeaderboards::a_9E6F30(cQlocLeaderboards *this)
+char cQlocLeaderboards::a_9E6F30(cQlocLeaderboards *this)
 {
-  uint8_t **p_unkAllocedMem_20; // eax
-  uint8_t flags_16E; // cl
-  uint32_t v4; // eax
-  MdtHeader_mb *v5; // eax
-  int v6; // edi
-  int v7; // ecx
-  uint8_t v8; // dl
-  int v9; // eax
-  uint32_t v10; // ecx
-  uint32_t v12; // edx
+  uint8_t **p_unkAllocedMem;
+  uint8_t flags;
+  uint32_t v4;
+  MdtHeader_mb *mdtHeader;
+  int v6;
+  int v7;
+  uint8_t v8;
+  int v9;
+  uint32_t v10;
+  uint32_t v12;
 
   this->rankingMsgsData_144 = 0;
-  p_unkAllocedMem_20 = &g_QlocLeaderboardTextures[0].unkAllocedMem_20;
+  p_unkAllocedMem = &g_QlocLeaderboardTextures[0].unkAllocedMem_20;
   do
   {
-    p_unkAllocedMem_20[0xFFFFFFF8] = 0;
-    *p_unkAllocedMem_20 = 0;
-    p_unkAllocedMem_20 += 9;
+    p_unkAllocedMem[-8] = 0;
+    *p_unkAllocedMem = 0;
+    p_unkAllocedMem += 9;
   }
-  while ( (int)p_unkAllocedMem_20 < (int)&g_QlocLeaderboardData.unk_14[8] );
+  while ( (int)p_unkAllocedMem < (int)&g_QlocLeaderboardData.unk_14[8] );
   this->flags_16E &= ~0x80u;
-  flags_16E = this->flags_16E;
+  flags = this->flags_16E;
   if ( pG->game_cnt_4F9E )
     this->field_162 = 1;
   else
     this->field_162 = 0;
   if ( HIBYTE(pG->curRoomId_4FAC) == 5 )
   {
-    *(_WORD *)&this->field_163 = 1;
+    *(uint16_t *)&this->field_163 = 1;
   }
   else
   {
     this->field_163 = 0;
     LOBYTE(v4) = pG->gameDifficulty_847C;
-    if ( (_BYTE)v4 == 5 )
+    if ( (uint8_t)v4 == 5 )
     {
       this->field_164 = 0;
     }
     else
     {
-      if ( (_BYTE)v4 != 6 )
+      if ( (uint8_t)v4 != 6 )
       {
-        this->flags_16E = flags_16E | 0x80;
+        this->flags_16E = flags | 0x80;
         return v4;
       }
       this->field_164 = 1;
     }
   }
-  v5 = (MdtHeader_mb *)mem_alloc(0xC0000u, 0, 0, 1, 0xDu);
+  mdtHeader = (MdtHeader_mb *)mem_alloc(0xC0000u, 0, 0, 1, 0xDu);
   v6 = this->field_162;
-  this->rankingMsgsData_144 = v5;
+  this->rankingMsgsData_144 = mdtHeader;
   v7 = this->field_164;
   this->field_13C = pG->playTime_4FA4;
   v8 = this->field_163;
   v9 = v6 + 2 * (v7 + 2 * v8);
-  this->field_140 = *(_DWORD *)&pSys->struct_2C[4 * v9 + 0x50];
+  this->field_140 = *(uint32_t *)&pSys->struct_2C[4 * v9 + 0x50];
   v10 = this->field_13C;
   if ( v10 < 0x57E40
-    && !(v8 ? v10 < dword_7AD8A0[v6] : v10 < dword_7AD860[8 * v6 + (unsigned __int8)pG->gameDifficulty_847C]) )
+    && !(v8 ? v10 < dword_7AD8A0[v6] : v10 < dword_7AD860[8 * v6 + (uint8_t)pG->gameDifficulty_847C]) )
   {
-    v12 = *(_DWORD *)&pSys->struct_2C[4 * v9 + 0x50];
+    v12 = *(uint32_t *)&pSys->struct_2C[4 * v9 + 0x50];
     if ( !v12 || v12 > v10 )
-      *(_DWORD *)&pSys->struct_2C[4 * v9 + 0x50] = v10;
+      *(uint32_t *)&pSys->struct_2C[4 * v9 + 0x50] = v10;
   }
   SetGlobalFlag(1);
   CardSysSave();
   SetGlobalFlag(0);
   switch ( pSys->language_8 )
   {
-    case 0u:
+    case 0:
       v4 = D3DTextureLoad(
              "Ranking\\UploadRanking_jpn.fix",
              27,
@@ -1865,7 +1872,7 @@ char __thiscall cQlocLeaderboards::a_9E6F30(cQlocLeaderboards *this)
              g_QlocLeaderboardTextures,
              (int **)&unk_E7E910);
       break;
-    case 3u:
+    case 3:
       v4 = D3DTextureLoad(
              "Ranking\\UploadRanking_ger.fix",
              0x1B,
@@ -1875,7 +1882,7 @@ char __thiscall cQlocLeaderboards::a_9E6F30(cQlocLeaderboards *this)
              g_QlocLeaderboardTextures,
              (int **)&unk_E7E910);
       break;
-    case 4u:
+    case 4:
       v4 = D3DTextureLoad(
              "Ranking\\UploadRanking_fra.fix",
              0x1B,
@@ -1885,7 +1892,7 @@ char __thiscall cQlocLeaderboards::a_9E6F30(cQlocLeaderboards *this)
              g_QlocLeaderboardTextures,
              (int **)&unk_E7E910);
       break;
-    case 5u:
+    case 5:
       v4 = D3DTextureLoad(
              "Ranking\\UploadRanking_spa.fix",
              0x1B,
@@ -1895,7 +1902,7 @@ char __thiscall cQlocLeaderboards::a_9E6F30(cQlocLeaderboards *this)
              g_QlocLeaderboardTextures,
              (int **)&unk_E7E910);
       break;
-    case 8u:
+    case 8:
       v4 = D3DTextureLoad(
              "Ranking\\UploadRanking_ita.fix",
              0x1B,
@@ -1920,91 +1927,88 @@ char __thiscall cQlocLeaderboards::a_9E6F30(cQlocLeaderboards *this)
     this->flags_16E |= 0x80u;
   return v4;
 }
-// 7AD860: using guessed type int dword_7AD860[16];
-// 7AD8A0: using guessed type int dword_7AD8A0[6];
-// E7E278: using guessed type int dword_E7E278;
-// E7E988: using guessed type float flt_E7E988[];
 
 //======================================================================
 // cQlocLeaderboards::a_9E7230
 // FO: 0x005E5210 | RVA: 0x005E5E10 | VA: 0x009E5E10 | address: VERIFIED
 // 1.1.0 FO: 0x005E6630 | RVA: 0x005E7230 | VA: 0x009E7230 | code: changed
 // called by: r333_gameResult, r51e_EyeOfAdaResult_maybe
+// call: __thiscall
 //======================================================================
-char __thiscall cQlocLeaderboards::a_9E7230(cQlocLeaderboards *this)
+char cQlocLeaderboards::a_9E7230(cQlocLeaderboards *this)
 {
-  uint32_t osTickCount_Init_C; // edi
-  uint32_t v3; // eax
-  double v4; // st7
-  double v5; // st6
-  __int16 v6; // di
-  char result; // al
-  uint32_t v8; // eax
-  uint32_t v9; // eax
-  bool v10; // cf
-  uint32_t v11; // eax
-  char m_sel_F9; // bl
-  char v13; // bl
-  char v14; // al
-  double v15; // st6
-  double v16; // st6
-  double textureWidth_4; // st7
-  double v18; // st6
-  double v19; // st7
-  double v20; // st5
-  int v21; // edx
-  double v22; // st7
-  double v23; // st6
-  double v24; // st7
-  double v25; // st5
-  uint32_t v26; // ecx
-  double v27; // st7
-  int v28; // edi
-  float *v29; // esi
-  int v30; // eax
-  int v31; // eax
-  uint32_t v32; // ecx
-  int v33; // edi
-  float *v34; // esi
-  int v35; // eax
-  int v36; // eax
-  int i; // esi
-  int v38; // esi
-  int v39; // eax
-  int v40; // ecx
-  uint32_t v41; // edx
-  float a6a; // [esp+0h] [ebp-74h]
-  float a6; // [esp+0h] [ebp-74h]
-  int v44; // [esp+14h] [ebp-60h]
-  int v45; // [esp+14h] [ebp-60h]
-  uint16_t v47; // [esp+1Ch] [ebp-58h]
-  char v48; // [esp+23h] [ebp-51h]
-  float v49; // [esp+24h] [ebp-50h]
-  float v50; // [esp+24h] [ebp-50h]
-  int *v51; // [esp+24h] [ebp-50h]
-  int v52; // [esp+24h] [ebp-50h]
-  unsigned int v53; // [esp+28h] [ebp-4Ch]
-  int v54; // [esp+28h] [ebp-4Ch]
-  float v55; // [esp+2Ch] [ebp-48h]
-  float v56; // [esp+2Ch] [ebp-48h]
-  float v57; // [esp+2Ch] [ebp-48h]
-  int v58; // [esp+2Ch] [ebp-48h]
-  int *v59; // [esp+2Ch] [ebp-48h]
-  char v60; // [esp+2Fh] [ebp-45h]
-  wchar_t Buffer[2]; // [esp+30h] [ebp-44h] BYREF
-  int v62; // [esp+34h] [ebp-40h]
-  int v63; // [esp+38h] [ebp-3Ch]
-  int v64; // [esp+3Ch] [ebp-38h]
-  int v65; // [esp+40h] [ebp-34h]
-  int v66; // [esp+44h] [ebp-30h]
-  int v67; // [esp+48h] [ebp-2Ch]
-  int v68; // [esp+4Ch] [ebp-28h]
+  uint32_t osTickCount_Init;
+  uint32_t oSGetTickRet;
+  double v4;
+  double v5;
+  int16_t v6;
+  char result;
+  uint32_t v8;
+  uint32_t v9;
+  bool flag;
+  uint32_t v11;
+  char sel;
+  char sel2;
+  char v14;
+  double v15;
+  double v16;
+  double textureWidth;
+  double v18;
+  double v19;
+  double v20;
+  int v21;
+  double v22;
+  double v23;
+  double v24;
+  double v25;
+  uint32_t v26;
+  double v27;
+  int v28;
+  float *v29;
+  int v30;
+  int v31;
+  uint32_t v32;
+  int v33;
+  float *v34;
+  int v35;
+  int v36;
+  int i;
+  int v38;
+  int v39;
+  int v40;
+  uint32_t attr;
+  float a6a;
+  float renderRadius;
+  int v44;
+  int v45;
+  uint16_t v47;
+  char v48;
+  float v49;
+  float v50;
+  int *v51;
+  int v52;
+  uint32_t v53;
+  int v54;
+  float v55;
+  float v56;
+  float v57;
+  int v58;
+  int *v59;
+  char v60;
+  wchar_t Buffer[2];
+  int v62;
+  int v63;
+  int v64;
+  int v65;
+  int v66;
+  int v67;
+  int v68;
 
-  osTickCount_Init_C = this->osTickCount_Init_C;
-  v3 = OSGetTick();
-  this->osTickCount_Init_C = v3;
-  v53 = v3 - osTickCount_Init_C;
-  v55 = (double)(v3 - osTickCount_Init_C) / 1000.0;
+  osTickCount_Init = this->osTickCount_Init_C;
+  oSGetTickRet = OSGetTick();
+  this->osTickCount_Init_C = oSGetTickRet;
+  v53 = oSGetTickRet - osTickCount_Init;
+  v55 = (double)(oSGetTickRet - osTickCount_Init) / 1000.0;
   v4 = 0.0;
   v5 = v55;
   if ( this->field_158 > 0.0 )
@@ -2019,7 +2023,7 @@ char __thiscall cQlocLeaderboards::a_9E7230(cQlocLeaderboards *this)
     return 0;
   if ( !this->field_16A )
   {
-    if ( !(unsigned __int8)CheckSteamLoggedIn() )
+    if ( !(uint8_t)CheckSteamLoggedIn() )
     {
       this->field_16A = 5;
       this->field_158 = 1.0;
@@ -2038,16 +2042,16 @@ LABEL_70:
 LABEL_72:
     switch ( this->field_16A )
     {
-      case 1u:
-      case 2u:
-      case 3u:
-      case 4u:
-      case 5u:
-      case 7u:
-      case 8u:
+      case 1:
+      case 2:
+      case 3:
+      case 4:
+      case 5:
+      case 7:
+      case 8:
         v6 = 6;
         goto LABEL_75;
-      case 6u:
+      case 6:
         v6 = 0xB;
 LABEL_75:
         v47 = v6;
@@ -2132,23 +2136,23 @@ LABEL_86:
       }
       if ( g_QlocLeaderboardTextures[1].texturePtr_0 )
       {
-        textureWidth_4 = (double)(int)g_QlocLeaderboardTextures[1].textureWidth_4;
+        textureWidth = (double)(int)g_QlocLeaderboardTextures[1].textureWidth_4;
         dword_E7E284 = (int)&g_QlocLeaderboardTextures[1];
         dword_E7EAA8 = 0x41;
         if ( this->field_128 == 1 )
         {
           if ( (g_QlocLeaderboardTextures[1].textureWidth_4 & 0x80000000) != 0 )
-            textureWidth_4 = textureWidth_4 + 4294967300.0;
+            textureWidth = textureWidth + 4294967300.0;
           v18 = 0.5;
-          v19 = textureWidth_4 * 0.5;
+          v19 = textureWidth * 0.5;
           v20 = 921.0;
         }
         else
         {
           if ( (g_QlocLeaderboardTextures[1].textureWidth_4 & 0x80000000) != 0 )
-            textureWidth_4 = textureWidth_4 + 4294967300.0;
+            textureWidth = textureWidth + 4294967300.0;
           v18 = 0.5;
-          v19 = textureWidth_4 * 0.5;
+          v19 = textureWidth * 0.5;
           v20 = 359.0;
         }
         flt_E7EA78 = v20 - v19;
@@ -2162,7 +2166,7 @@ LABEL_86:
         flt_E7EA90 = 1.0;
         flt_E7EA8C = 1.0;
         this->ot_no_mb_10 = AddOtDirect(OT_TYPE_13, &flt_E7EA78, Process_Function_5E6BC0, 4u, 0x1000u, 0.0, 0);
-        v21 = *(_DWORD *)(dword_E7E284 + 4);
+        v21 = *(uint32_t *)(dword_E7E284 + 4);
         v22 = (double)v21;
         if ( this->field_128 == 1 )
         {
@@ -2181,10 +2185,10 @@ LABEL_86:
           v25 = 359.0;
         }
         flt_E7EAC8 = v25 - v24;
-        flt_E7EACC = 532.0 - v23 * (double)*(unsigned int *)(dword_E7E284 + 8);
-        v53 = *(_DWORD *)(dword_E7E284 + 4);
+        flt_E7EACC = 532.0 - v23 * (double)*(uint32_t *)(dword_E7E284 + 8);
+        v53 = *(uint32_t *)(dword_E7E284 + 4);
         flt_E7EAD4 = (float)v53;
-        flt_E7EAD8 = (float)*(unsigned int *)(dword_E7E284 + 8);
+        flt_E7EAD8 = (float)*(uint32_t *)(dword_E7E284 + 8);
         byte_E7EAEE = 0xFF;
         byte_E7EAED = 0xFF;
         byte_E7EAEC = 0xFF;
@@ -2227,7 +2231,7 @@ LABEL_86:
       if ( g_QlocLeaderboardTextures[0].texturePtr_0 )
       {
         v26 = this->field_13C;
-        *(_DWORD *)Buffer = 0;
+        *(uint32_t *)Buffer = 0;
         v62 = 0;
         v63 = 0;
         v64 = 0;
@@ -2246,25 +2250,25 @@ LABEL_86:
         {
           if ( Buffer[v28] != 0x20 )
           {
-            v29[0xFFFFFFFC] = (double)v58 + 239.0;
-            v29[0xFFFFFFFD] = 516.0;
+            v29[-4] = (double)v58 + 239.0;
+            v29[-3] = 516.0;
             v30 = *v51;
-            v44 = v51[0xFFFFFFE0];
+            v44 = v51[-32];
             v54 = *v51;
             dword_E7E294[v28] = (int)g_QlocLeaderboardTextures;
-            v29[0xFFFFFFFF] = (double)v44 * v27;
+            v29[-1] = (double)v44 * v27;
             *v29 = (double)v54 * v27;
             v53 = v30 + 1;
             v29[1] = (double)(v44 + 1) * v27;
             v29[2] = v27 * (double)(v30 + 1);
-            v31 = *((_DWORD *)v29 + 9);
-            *((_DWORD *)v29 + 8) = 0x40;
-            *((_BYTE *)v29 + 0x16) = 0xFF;
-            *((_BYTE *)v29 + 0x15) = 0xFF;
-            *((_BYTE *)v29 + 0x14) = 0xFF;
-            *((_BYTE *)v29 + 0x17) = 0xFF;
-            *(_DWORD *)(*(_DWORD *)v31 + 4) = 0x18;
-            *(_DWORD *)(*(_DWORD *)v31 + 8) = 0x20;
+            v31 = *((uint32_t *)v29 + 9);
+            *((uint32_t *)v29 + 8) = 0x40;
+            *((uint8_t *)v29 + 0x16) = 0xFF;
+            *((uint8_t *)v29 + 0x15) = 0xFF;
+            *((uint8_t *)v29 + 0x14) = 0xFF;
+            *((uint8_t *)v29 + 0x17) = 0xFF;
+            *(uint32_t *)(*(uint32_t *)v31 + 4) = 0x18;
+            *(uint32_t *)(*(uint32_t *)v31 + 8) = 0x20;
             AddOtDirectWrapper(v28 + 7, 3u, (char *)flt_E7E988, &this->ot_no_mb_10);
             v27 = 0.03125;
           }
@@ -2275,7 +2279,7 @@ LABEL_86:
         }
         while ( (int)v29 < (int)flt_E7EEE8 );
         v32 = this->field_140;
-        *(_DWORD *)Buffer = 0;
+        *(uint32_t *)Buffer = 0;
         v62 = 0;
         v63 = 0;
         v64 = 0;
@@ -2293,27 +2297,27 @@ LABEL_86:
         {
           if ( Buffer[v33] != 0x20 )
           {
-            v34[0xFFFFFFFC] = (double)v52 + 801.0;
-            v34[0xFFFFFFFD] = 516.0;
-            v35 = v59[0xFFFFFFE0];
+            v34[-4] = (double)v52 + 801.0;
+            v34[-3] = 516.0;
+            v35 = v59[-32];
             v45 = *v59;
             dword_E7E2BC[v33] = (int)g_QlocLeaderboardTextures;
-            v34[0xFFFFFFFF] = (double)v35 * 0.03125;
+            v34[-1] = (double)v35 * 0.03125;
             *v34 = (double)v45 * 0.03125;
             v53 = v45 + 1;
             v34[1] = (double)(v35 + 1) * 0.03125;
             v34[2] = 0.03125 * (double)(v45 + 1);
-            v36 = *((_DWORD *)v34 + 9);
-            *((_DWORD *)v34 + 8) = 0x40;
-            *((_BYTE *)v34 + 0x16) = 0xFF;
-            a6 = 0.0;
-            *((_BYTE *)v34 + 0x15) = 0xFF;
-            *((_BYTE *)v34 + 0x14) = 0xFF;
-            *((_BYTE *)v34 + 0x17) = 0xFF;
-            *(_DWORD *)(*(_DWORD *)v36 + 4) = 0x18;
-            *(_DWORD *)(*(_DWORD *)v36 + 8) = 0x20;
+            v36 = *((uint32_t *)v34 + 9);
+            *((uint32_t *)v34 + 8) = 0x40;
+            *((uint8_t *)v34 + 0x16) = 0xFF;
+            renderRadius = 0.0;
+            *((uint8_t *)v34 + 0x15) = 0xFF;
+            *((uint8_t *)v34 + 0x14) = 0xFF;
+            *((uint8_t *)v34 + 0x17) = 0xFF;
+            *(uint32_t *)(*(uint32_t *)v36 + 4) = 0x18;
+            *(uint32_t *)(*(uint32_t *)v36 + 8) = 0x20;
             if ( v33 == 0xFFFFFFEE )
-              this->ot_no_mb_10 = AddOtDirect(OT_TYPE_13, flt_E7E988, RenderColoredRectangle, 3u, 0x1000u, a6, 0);
+              this->ot_no_mb_10 = AddOtDirect(OT_TYPE_13, flt_E7E988, RenderColoredRectangle, 3u, 0x1000u, renderRadius, 0);
             else
               this->ot_no_mb_10 = AddOtDirect(
                                     OT_TYPE_13,
@@ -2321,7 +2325,7 @@ LABEL_86:
                                     Process_Function_5E6BC0,
                                     3u,
                                     0x1000u,
-                                    a6,
+                                    renderRadius,
                                     0);
           }
           v52 += 0x18;
@@ -2340,87 +2344,87 @@ LABEL_86:
       {
         switch ( pSys->language_8 )
         {
-          case 0u:
+          case 0:
             v38 = v47;
             switch ( v47 )
             {
-              case 2u:
-              case 0xBu:
+              case 2:
+              case 0xB:
                 goto LABEL_135;
-              case 3u:
-              case 0x19u:
-              case 0x1Au:
-              case 0x1Bu:
+              case 3:
+              case 0x19:
+              case 0x1A:
+              case 0x1B:
                 goto LABEL_126;
-              case 4u:
+              case 4:
                 goto LABEL_133;
-              case 5u:
+              case 5:
                 goto LABEL_127;
-              case 6u:
+              case 6:
                 goto LABEL_134;
               default:
                 goto LABEL_137;
             }
-          case 3u:
+          case 3:
             v38 = v47;
             switch ( v47 )
             {
-              case 2u:
-              case 0xBu:
+              case 2:
+              case 0xB:
                 goto LABEL_136;
-              case 3u:
-              case 0x19u:
-              case 0x1Au:
-              case 0x1Bu:
+              case 3:
+              case 0x19:
+              case 0x1A:
+              case 0x1B:
                 goto LABEL_126;
-              case 4u:
+              case 4:
                 goto LABEL_133;
-              case 5u:
+              case 5:
                 goto LABEL_127;
-              case 6u:
+              case 6:
                 goto LABEL_134;
               default:
                 goto LABEL_137;
             }
-          case 4u:
+          case 4:
             v38 = v47;
             switch ( v47 )
             {
-              case 2u:
-              case 0xBu:
+              case 2:
+              case 0xB:
                 goto LABEL_135;
-              case 3u:
-              case 0x19u:
-              case 0x1Au:
-              case 0x1Bu:
+              case 3:
+              case 0x19:
+              case 0x1A:
+              case 0x1B:
                 goto LABEL_126;
-              case 4u:
+              case 4:
                 goto LABEL_133;
-              case 5u:
+              case 5:
                 goto LABEL_127;
-              case 6u:
+              case 6:
                 goto LABEL_134;
               default:
                 goto LABEL_137;
             }
-          case 5u:
+          case 5:
             v38 = v47;
             switch ( v47 )
             {
-              case 2u:
+              case 2:
                 goto LABEL_135;
-              case 3u:
-              case 0x19u:
-              case 0x1Au:
-              case 0x1Bu:
+              case 3:
+              case 0x19:
+              case 0x1A:
+              case 0x1B:
                 goto LABEL_126;
-              case 4u:
+              case 4:
                 goto LABEL_133;
-              case 5u:
+              case 5:
                 goto LABEL_127;
-              case 6u:
+              case 6:
                 goto LABEL_134;
-              case 0xBu:
+              case 0xB:
 LABEL_136:
                 v39 = 5;
                 break;
@@ -2428,25 +2432,25 @@ LABEL_136:
                 goto LABEL_137;
             }
             break;
-          case 8u:
+          case 8:
             v38 = v47;
             switch ( v47 )
             {
-              case 2u:
-              case 0xBu:
+              case 2:
+              case 0xB:
                 goto LABEL_135;
-              case 3u:
-              case 0x19u:
-              case 0x1Au:
-              case 0x1Bu:
+              case 3:
+              case 0x19:
+              case 0x1A:
+              case 0x1B:
 LABEL_126:
                 v39 = 2;
                 break;
-              case 4u:
+              case 4:
                 goto LABEL_133;
-              case 5u:
+              case 5:
                 goto LABEL_127;
-              case 6u:
+              case 6:
                 goto LABEL_134;
               default:
                 goto LABEL_137;
@@ -2456,24 +2460,24 @@ LABEL_126:
             v38 = v47;
             switch ( v47 )
             {
-              case 2u:
-              case 0xBu:
+              case 2:
+              case 0xB:
 LABEL_135:
                 v39 = 4;
                 break;
-              case 3u:
-              case 4u:
-              case 0x19u:
-              case 0x1Au:
-              case 0x1Bu:
+              case 3:
+              case 4:
+              case 0x19:
+              case 0x1A:
+              case 0x1B:
 LABEL_133:
                 v39 = 1;
                 break;
-              case 5u:
+              case 5:
 LABEL_127:
                 v39 = 0xC;
                 break;
-              case 6u:
+              case 6:
 LABEL_134:
                 v39 = 3;
                 break;
@@ -2487,38 +2491,38 @@ LABEL_137:
         if ( v47 )
         {
           v40 = 0;
-          v41 = 0x1800051;
+          attr = 0x1800051;
           if ( v47 == 0x19 || v47 == 0x1A || v47 == 0x1B )
           {
             switch ( pSys->language_8 )
             {
-              case 0u:
+              case 0:
                 v40 = 0x23;
                 break;
-              case 3u:
+              case 3:
                 v40 = 4;
                 break;
-              case 4u:
+              case 4:
                 v40 = 0x36;
                 break;
-              case 5u:
+              case 5:
                 v40 = 0x2C;
                 break;
-              case 8u:
+              case 8:
                 v40 = 0x1C;
                 break;
               default:
                 v40 = 0xC;
                 break;
             }
-            v41 = 0x1820051;
+            attr = 0x1820051;
           }
           MessageControl::MesSet(
             &cMesCtrl,
             v38 - 1,
             v40 + 0x64,
             0xE0 - cMesCtrl.m_Msg_8[0].m_font_h_1D * (v39 + 1) / 2,
-            v41,
+            attr,
             0,
             0,
             5);
@@ -2532,15 +2536,15 @@ LABEL_137:
   }
   switch ( this->field_16C )
   {
-    case 1u:
+    case 1:
       v8 = this->field_13C;
       if ( v8 < 0x57E40 )
       {
         if ( this->field_163 )
-          v10 = v8 < dword_7AD8A0[this->field_162];
+          flag = v8 < dword_7AD8A0[this->field_162];
         else
-          v10 = v8 < dword_7AD860[8 * this->field_162 + (unsigned __int8)pG->gameDifficulty_847C];
-        if ( v10 )
+          flag = v8 < dword_7AD860[8 * this->field_162 + (uint8_t)pG->gameDifficulty_847C];
+        if ( flag )
         {
           this->field_16A = 4;
           this->field_158 = 1.0;
@@ -2579,11 +2583,11 @@ LABEL_28:
       }
       else
       {
-        m_sel_F9 = cMesCtrl.m_Msg_8[0].m_sel_F9;
+        sel = cMesCtrl.m_Msg_8[0].m_sel_F9;
         if ( !cMesCtrl.m_Msg_8[0].m_sel_F9 )
           goto LABEL_52;
         SndCall(0, 4u, 0, 0, 0, 0);
-        if ( m_sel_F9 == 1 )
+        if ( sel == 1 )
           this->field_13C = this->field_140;
         v4 = 0.0;
         this->field_16C = 2;
@@ -2595,11 +2599,11 @@ LABEL_37:
         goto LABEL_72;
       if ( KeyTrgCheck_0(KEY_CANCEL) )
         goto LABEL_70;
-      v13 = cMesCtrl.m_Msg_8[0].m_sel_F9;
+      sel2 = cMesCtrl.m_Msg_8[0].m_sel_F9;
       if ( !cMesCtrl.m_Msg_8[0].m_sel_F9 )
         goto LABEL_52;
       SndCall(0, 4u, 0, 0, 0, 0);
-      if ( v13 == 2 )
+      if ( sel2 == 2 )
         return 0;
       v4 = 0.0;
       this->field_16C = 5;
@@ -2642,17 +2646,17 @@ LABEL_47:
         this->field_16C = 7;
       }
       goto LABEL_52;
-    case 2u:
+    case 2:
       goto LABEL_37;
-    case 3u:
+    case 3:
       goto LABEL_24;
-    case 4u:
+    case 4:
       goto LABEL_28;
-    case 5u:
+    case 5:
       goto LABEL_42;
-    case 6u:
+    case 6:
       goto LABEL_43;
-    case 7u:
+    case 7:
       v6 = 3;
       v47 = 3;
       switch ( (int)(this->field_150 * 10.0) % 0x14 / 5 )
@@ -2706,111 +2710,28 @@ LABEL_67:
       SndCall(0, 4u, 0, 0, 0, 0);
       result = 0;
       break;
-    case 8u:
+    case 8:
       goto LABEL_64;
     default:
       goto LABEL_72;
   }
   return result;
 }
-// 7AD860: using guessed type int dword_7AD860[16];
-// 7AD8A0: using guessed type int dword_7AD8A0[6];
-// E7E27C: using guessed type int dword_E7E27C;
-// E7E280: using guessed type int dword_E7E280;
-// E7E284: using guessed type int dword_E7E284;
-// E7E28C: using guessed type int dword_E7E28C;
-// E7E290: using guessed type int dword_E7E290;
-// E7E294: using guessed type int dword_E7E294[];
-// E7E2BC: using guessed type int dword_E7E2BC[3];
-// E7E988: using guessed type float flt_E7E988[];
-// E7E98C: using guessed type float flt_E7E98C;
-// E7E994: using guessed type float flt_E7E994[];
-// E7E998: using guessed type float flt_E7E998[];
-// E7E9AC: using guessed type char byte_E7E9AC;
-// E7E9AD: using guessed type __int16 word_E7E9AD;
-// E7E9AF: using guessed type char byte_E7E9AF;
-// E7E9B8: using guessed type int dword_E7E9B8;
-// E7E9D8: using guessed type float flt_E7E9D8;
-// E7E9DC: using guessed type float flt_E7E9DC;
-// E7E9E4: using guessed type float flt_E7E9E4;
-// E7E9E8: using guessed type float flt_E7E9E8;
-// E7E9EC: using guessed type float flt_E7E9EC;
-// E7E9F0: using guessed type float flt_E7E9F0;
-// E7E9FC: using guessed type char byte_E7E9FC;
-// E7E9FD: using guessed type char byte_E7E9FD;
-// E7E9FE: using guessed type char byte_E7E9FE;
-// E7E9FF: using guessed type char byte_E7E9FF;
-// E7EA08: using guessed type int dword_E7EA08;
-// E7EA28: using guessed type float flt_E7EA28;
-// E7EA2C: using guessed type float flt_E7EA2C;
-// E7EA34: using guessed type float flt_E7EA34;
-// E7EA38: using guessed type float flt_E7EA38;
-// E7EA3C: using guessed type float flt_E7EA3C;
-// E7EA40: using guessed type float flt_E7EA40;
-// E7EA4C: using guessed type char byte_E7EA4C;
-// E7EA4D: using guessed type char byte_E7EA4D;
-// E7EA4E: using guessed type char byte_E7EA4E;
-// E7EA4F: using guessed type char byte_E7EA4F;
-// E7EA58: using guessed type int dword_E7EA58;
-// E7EA78: using guessed type float flt_E7EA78;
-// E7EA7C: using guessed type float flt_E7EA7C;
-// E7EA84: using guessed type float flt_E7EA84;
-// E7EA88: using guessed type float flt_E7EA88;
-// E7EA8C: using guessed type float flt_E7EA8C;
-// E7EA90: using guessed type float flt_E7EA90;
-// E7EA9C: using guessed type char byte_E7EA9C;
-// E7EA9D: using guessed type char byte_E7EA9D;
-// E7EA9E: using guessed type char byte_E7EA9E;
-// E7EA9F: using guessed type char byte_E7EA9F;
-// E7EAA8: using guessed type int dword_E7EAA8;
-// E7EAC8: using guessed type float flt_E7EAC8;
-// E7EACC: using guessed type float flt_E7EACC;
-// E7EAD4: using guessed type float flt_E7EAD4;
-// E7EAD8: using guessed type float flt_E7EAD8;
-// E7EAEC: using guessed type char byte_E7EAEC;
-// E7EAED: using guessed type char byte_E7EAED;
-// E7EAEE: using guessed type char byte_E7EAEE;
-// E7EAEF: using guessed type char byte_E7EAEF;
-// E7EAF8: using guessed type int dword_E7EAF8;
-// E7EB18: using guessed type float flt_E7EB18;
-// E7EB1C: using guessed type float flt_E7EB1C;
-// E7EB24: using guessed type float flt_E7EB24;
-// E7EB28: using guessed type float flt_E7EB28;
-// E7EB2C: using guessed type float flt_E7EB2C;
-// E7EB30: using guessed type float flt_E7EB30;
-// E7EB3C: using guessed type char byte_E7EB3C;
-// E7EB3D: using guessed type char byte_E7EB3D;
-// E7EB3E: using guessed type char byte_E7EB3E;
-// E7EB3F: using guessed type char byte_E7EB3F;
-// E7EB48: using guessed type int dword_E7EB48;
-// E7EB68: using guessed type float flt_E7EB68;
-// E7EB6C: using guessed type float flt_E7EB6C;
-// E7EB74: using guessed type float flt_E7EB74;
-// E7EB78: using guessed type float flt_E7EB78;
-// E7EB7C: using guessed type float flt_E7EB7C;
-// E7EB80: using guessed type float flt_E7EB80;
-// E7EB8C: using guessed type char byte_E7EB8C;
-// E7EB8D: using guessed type char byte_E7EB8D;
-// E7EB8E: using guessed type char byte_E7EB8E;
-// E7EB8F: using guessed type char byte_E7EB8F;
-// E7EB98: using guessed type int dword_E7EB98;
-// E7EBC8: using guessed type float flt_E7EBC8;
-// E7EEE8: using guessed type float flt_E7EEE8[36];
-// E7F208: using guessed type float flt_E7F208[76];
 
 //======================================================================
 // cQlocLeaderboards::Init_mb
 // FO: 0x005E6950 | RVA: 0x005E7550 | VA: 0x009E7550 | address: VERIFIED
 // 1.1.0 FO: 0x005E7D80 | RVA: 0x005E8980 | VA: 0x009E8980 | code: changed
 // called by: titleMain
+// call: __thiscall
 //======================================================================
-void __thiscall cQlocLeaderboards::Init_mb(cQlocLeaderboards *this)
+void cQlocLeaderboards::Init_mb(cQlocLeaderboards *this)
 {
-  int v2; // ebx
-  uint8_t **p_unkAllocedMem_20; // eax
-  int v4; // eax
-  int i; // edi
-  int id; // [esp+14h] [ebp-4h]
+  int v2;
+  uint8_t **p_unkAllocedMem;
+  int readCheckRet;
+  int i;
+  int id;
 
   this->osTickCount_Init_C = OSGetTick();
   this->field_148 = 0.0;
@@ -2825,37 +2746,37 @@ void __thiscall cQlocLeaderboards::Init_mb(cQlocLeaderboards *this)
   this->field_15C = 0.0;
   v2 = 0;
   this->field_160 = 0;
-  *(_DWORD *)&this->field_162 = 0;
+  *(uint32_t *)&this->field_162 = 0;
   this->field_114 = 1;
   this->field_128 = 0;
   this->unkPtr_8 = 0;
-  *(_WORD *)&this->field_16A = 0;
+  *(uint16_t *)&this->field_16A = 0;
   this->field_170 = 0xAA;
   this->rankingMsgsData_144 = 0;
   this->field_138 = 0;
-  *(_DWORD *)&this->field_16C = 0xAA210000;
+  *(uint32_t *)&this->field_16C = 0xAA210000;
   if ( !pSys->field_F )
   {
     this->field_16D = 1;
     pSys->field_F = 1;
   }
-  p_unkAllocedMem_20 = &g_QlocLeaderboardTextures[0].unkAllocedMem_20;
+  p_unkAllocedMem = &g_QlocLeaderboardTextures[0].unkAllocedMem_20;
   do
   {
-    p_unkAllocedMem_20[0xFFFFFFF8] = 0;
-    *p_unkAllocedMem_20 = 0;
-    p_unkAllocedMem_20 += 9;
+    p_unkAllocedMem[-8] = 0;
+    *p_unkAllocedMem = 0;
+    p_unkAllocedMem += 9;
   }
-  while ( (int)p_unkAllocedMem_20 < (int)&g_QlocLeaderboardData.unk_14[8] );
+  while ( (int)p_unkAllocedMem < (int)&g_QlocLeaderboardData.unk_14[8] );
   id = DvdReadN("Etc/ranking.das", 0, 0, 0, 0, 4u);
-  v4 = cDvd::ReadCheck(&Dvd, id, 0, 0, (uint32_t *)&this->rankingMsgsData_144);
-  if ( v4 == 1 )
+  readCheckRet = cDvd::ReadCheck(&Dvd, id, 0, 0, (uint32_t *)&this->rankingMsgsData_144);
+  if ( readCheckRet == 1 )
   {
 LABEL_8:
     MesData.m_Data_4[0] = this->rankingMsgsData_144;
     MesData.m_flag_18[0] = 0;
     MessageControl::setFontSize(&cMesCtrl, 0, 0x10, 0x15);
-    *(_DWORD *)&cMesCtrl.m_Msg_8[0].m_line_gap_7A = 0x15;
+    *(uint32_t *)&cMesCtrl.m_Msg_8[0].m_line_gap_7A = 0x15;
     for ( i = 0; i < 0x10; ++i )
       MessageControl::Delete(&cMesCtrl, i);
     if ( this->field_16D )
@@ -2904,38 +2825,31 @@ LABEL_8:
   }
   else
   {
-    while ( !v4 )
+    while ( !readCheckRet )
     {
       TaskSleep(1u);
-      v4 = cDvd::ReadCheck(&Dvd, id, 0, 0, (uint32_t *)&this->rankingMsgsData_144);
-      if ( v4 == 1 )
+      readCheckRet = cDvd::ReadCheck(&Dvd, id, 0, 0, (uint32_t *)&this->rankingMsgsData_144);
+      if ( readCheckRet == 1 )
         goto LABEL_8;
     }
     this->flags_16E |= 0x80u;
   }
 }
-// E86CC8: using guessed type float flt_E86CC8;
-// E86CCC: using guessed type float flt_E86CCC;
-// E86CD4: using guessed type float flt_E86CD4;
-// E86CD8: using guessed type float flt_E86CD8;
-// E86CEC: using guessed type char byte_E86CEC;
-// E86CED: using guessed type __int16 word_E86CED;
-// E86CEF: using guessed type char byte_E86CEF;
-// E86CF8: using guessed type int dword_E86CF8;
 
 //======================================================================
 // cQlocLeaderboards::Show_mb
 // FO: 0x005E6C80 | RVA: 0x005E7880 | VA: 0x009E7880 | address: VERIFIED
 // 1.1.0 FO: 0x005E80B0 | RVA: 0x005E8CB0 | VA: 0x009E8CB0 | code: changed
 // called by: titleMain
+// call: __thiscall
 //======================================================================
-char __thiscall cQlocLeaderboards::Show_mb(cQlocLeaderboards *this)
+char cQlocLeaderboards::Show_mb(cQlocLeaderboards *this)
 {
-  uint32_t v2; // eax
+  uint32_t v2;
 
   switch ( pSys->language_8 )
   {
-    case 0u:
+    case 0:
       v2 = D3DTextureLoad(
              "Ranking\\Ranking_jpn.fix",
              0x1A5,
@@ -2945,7 +2859,7 @@ char __thiscall cQlocLeaderboards::Show_mb(cQlocLeaderboards *this)
              g_QlocLeaderboardTextures,
              (int **)&unk_E7E910);
       break;
-    case 3u:
+    case 3:
       v2 = D3DTextureLoad(
              "Ranking\\Ranking_ger.fix",
              0x1A5,
@@ -2955,7 +2869,7 @@ char __thiscall cQlocLeaderboards::Show_mb(cQlocLeaderboards *this)
              g_QlocLeaderboardTextures,
              (int **)&unk_E7E910);
       break;
-    case 4u:
+    case 4:
       v2 = D3DTextureLoad(
              "Ranking\\Ranking_fra.fix",
              0x1A5,
@@ -2965,7 +2879,7 @@ char __thiscall cQlocLeaderboards::Show_mb(cQlocLeaderboards *this)
              g_QlocLeaderboardTextures,
              (int **)&unk_E7E910);
       break;
-    case 5u:
+    case 5:
       v2 = D3DTextureLoad(
              "Ranking\\Ranking_spa.fix",
              0x1A5,
@@ -2975,7 +2889,7 @@ char __thiscall cQlocLeaderboards::Show_mb(cQlocLeaderboards *this)
              g_QlocLeaderboardTextures,
              (int **)&unk_E7E910);
       break;
-    case 6u:
+    case 6:
       v2 = D3DTextureLoad(
              "Ranking\\Ranking_cht.fix",
              0x1A5,
@@ -2985,7 +2899,7 @@ char __thiscall cQlocLeaderboards::Show_mb(cQlocLeaderboards *this)
              g_QlocLeaderboardTextures,
              (int **)&unk_E7E910);
       break;
-    case 7u:
+    case 7:
       v2 = D3DTextureLoad(
              "Ranking\\Ranking_chs.fix",
              0x1A5,
@@ -2995,7 +2909,7 @@ char __thiscall cQlocLeaderboards::Show_mb(cQlocLeaderboards *this)
              g_QlocLeaderboardTextures,
              (int **)&unk_E7E910);
       break;
-    case 8u:
+    case 8:
       v2 = D3DTextureLoad(
              "Ranking\\Ranking_ita.fix",
              0x1A5,
@@ -3023,7 +2937,7 @@ char __thiscall cQlocLeaderboards::Show_mb(cQlocLeaderboards *this)
   else
   {
     LOBYTE(v2) = GetUserSteamId(this);
-    if ( (_BYTE)v2 )
+    if ( (uint8_t)v2 )
     {
       v2 = SndStrReq(0, 0x1D, 0x80000003, 0, 0, 0.0);
       this->field_138 = v2;
@@ -3035,272 +2949,271 @@ char __thiscall cQlocLeaderboards::Show_mb(cQlocLeaderboards *this)
   }
   return v2;
 }
-// E7E278: using guessed type int dword_E7E278;
-// E7E988: using guessed type float flt_E7E988[];
 
 //======================================================================
 // cQlocLeaderboards::a_9E8ED0
 // FO: 0x005E6E40 | RVA: 0x005E7A40 | VA: 0x009E7A40 | address: VERIFIED
 // 1.1.0 FO: 0x005E82D0 | RVA: 0x005E8ED0 | VA: 0x009E8ED0 | code: changed
 // called by: cQlocLeaderboards::a_9ECE90
+// call: __thiscall
 //======================================================================
-void __thiscall cQlocLeaderboards::a_9E8ED0(cQlocLeaderboards *this)
+void cQlocLeaderboards::a_9E8ED0(cQlocLeaderboards *this)
 {
-  char v2; // cl
-  double v3; // st7
-  unsigned __int8 v4; // bl
-  double v5; // st6
-  double v6; // st5
-  double v7; // st3
-  double v8; // st3
-  double v9; // st3
-  double v10; // st6
-  double v11; // st4
-  bool v12; // zf
-  D3DTextureLoadData_mb *v13; // eax
-  double v14; // rt1
-  double v15; // st6
-  double v16; // st7
-  double v17; // rt2
-  double v18; // st6
-  double v19; // st7
-  double v20; // st6
-  double v21; // rtt
-  D3DTextureLoadData_mb *v22; // eax
-  double v23; // st4
-  double v24; // rt0
-  double v25; // st6
-  double v26; // st7
-  double v27; // rt1
-  double v28; // st6
-  double v29; // st7
-  double v30; // st6
-  double v31; // rt2
-  D3DTextureLoadData_mb *v32; // eax
-  double v33; // rtt
-  double v34; // st6
-  double v35; // st7
-  double v36; // rt0
-  double v37; // st6
-  double v38; // st7
-  double v39; // st6
-  double v40; // rt1
-  D3DTextureLoadData_mb *v41; // eax
-  double v42; // rt2
-  double v43; // st6
-  double v44; // st7
-  double v45; // rtt
-  double v46; // st6
-  double v47; // st7
-  double v48; // st6
-  double v49; // rt0
-  uint8_t v50; // al
-  int v51; // ecx
-  int v52; // eax
-  int v53; // edx
-  int v54; // ecx
-  int v55; // ecx
-  float *v56; // esi
-  signed int v57; // eax
-  int v58; // ecx
-  uint8_t v59; // al
-  int v60; // eax
-  int v61; // eax
-  uint8_t v62; // al
-  char v63; // al
-  int v64; // edx
-  int v65; // ecx
-  int v66; // eax
-  double v67; // st7
-  double v68; // st7
-  int v69; // edx
-  int v70; // esi
-  int v71; // ecx
-  double v72; // st6
-  int v73; // esi
-  int v74; // eax
-  int v75; // ecx
-  int v76; // eax
-  int v77; // esi
-  int v78; // edx
-  int v79; // eax
-  double v80; // st7
-  int *v81; // esi
-  int v82; // esi
-  int v83; // esi
-  int v84; // ecx
-  int v85; // eax
-  int v86; // ecx
-  int v87; // edi
-  int v88; // edx
-  int v89; // eax
-  int *v90; // ecx
-  int v91; // edi
-  int v92; // ecx
-  double v93; // st6
-  int v94; // edi
-  double v95; // st6
-  double v96; // st6
-  int v97; // eax
-  signed int v98; // eax
-  int v99; // esi
-  signed int v100; // ecx
-  float *v101; // esi
-  uint32_t v102; // edx
-  bool v103; // cc
-  double v104; // st7
-  double v105; // st4
-  double v106; // st4
-  signed int v107; // ecx
-  double v108; // st7
-  double v109; // st7
-  int v110; // ecx
-  int *v111; // eax
-  float *v112; // esi
-  double v113; // st7
-  double v114; // st7
-  int v115; // edx
-  double v116; // st7
-  double v117; // st6
-  int v118; // eax
-  int v119; // ecx
-  double v120; // st7
-  double v121; // st7
-  int v122; // ecx
-  int *v123; // eax
-  float *v124; // esi
-  double v125; // st7
-  double v126; // st7
-  int v127; // edx
-  double v128; // st7
-  double v129; // st6
-  int v130; // eax
-  double v131; // st4
-  int v132; // ecx
-  double v133; // st7
-  double v134; // st7
-  int v135; // ecx
-  int *v136; // eax
-  float *v137; // esi
-  double v138; // st7
-  double v139; // st7
-  int v140; // edx
-  double v141; // st7
-  double v142; // st6
-  int v143; // eax
-  double v144; // st4
-  double v145; // rt1
-  double v146; // st6
-  double v147; // st7
-  double v148; // rt2
-  double v149; // st6
-  double v150; // st7
-  double v151; // st6
-  double v152; // rtt
-  double v153; // st4
-  D3DTextureLoadData_mb *v154; // eax
-  double v155; // rt1
-  double v156; // st6
-  double v157; // st7
-  double v158; // rt2
-  double v159; // st6
-  double v160; // st7
-  double v161; // st6
-  double v162; // rtt
-  double v163; // st4
-  double v164; // rt1
-  double v165; // st6
-  double v166; // st7
-  double v167; // rt2
-  double v168; // st6
-  double v169; // st7
-  double v170; // st6
-  double v171; // rtt
-  double v172; // st4
-  double v173; // rt1
-  double v174; // st6
-  double v175; // st7
-  double v176; // rt2
-  double v177; // st6
-  double v178; // st7
-  double v179; // st6
-  double v180; // rtt
-  uint16_t v181; // bx
-  int i; // esi
-  int v183; // esi
-  uint8_t language_8; // dl
-  int v185; // ecx
-  uint32_t v186; // eax
-  cQlocLocalisedText *v187; // eax
-  cQlocLocalisedText *v188; // eax
-  cQlocMessageText *v189; // eax
-  cQlocMessageText *v190; // eax
-  cQlocMessageText *v191; // esi
-  _BYTE *v192; // eax
-  uint16_t **v193; // eax
-  int v194; // [esp-8h] [ebp-D8h]
-  float a6f; // [esp+0h] [ebp-D0h]
-  float a6g; // [esp+0h] [ebp-D0h]
-  float a6h; // [esp+0h] [ebp-D0h]
-  float a6i; // [esp+0h] [ebp-D0h]
-  float a6j; // [esp+0h] [ebp-D0h]
-  float a6k; // [esp+0h] [ebp-D0h]
-  float a6l; // [esp+0h] [ebp-D0h]
-  float a6m; // [esp+0h] [ebp-D0h]
-  float a6; // [esp+0h] [ebp-D0h]
-  float a6a; // [esp+0h] [ebp-D0h]
-  float a6b; // [esp+0h] [ebp-D0h]
-  float a6n; // [esp+0h] [ebp-D0h]
-  float a6o; // [esp+0h] [ebp-D0h]
-  float a6p; // [esp+0h] [ebp-D0h]
-  float a6q; // [esp+0h] [ebp-D0h]
-  float a6c; // [esp+0h] [ebp-D0h]
-  float a6d; // [esp+0h] [ebp-D0h]
-  float a6r; // [esp+0h] [ebp-D0h]
-  float a6s; // [esp+0h] [ebp-D0h]
-  float a6e; // [esp+0h] [ebp-D0h]
-  float a6t; // [esp+0h] [ebp-D0h]
-  float a6u; // [esp+0h] [ebp-D0h]
-  float a6v; // [esp+0h] [ebp-D0h]
-  float a6w; // [esp+0h] [ebp-D0h]
-  float a6x; // [esp+0h] [ebp-D0h]
-  __int16 v220; // [esp+14h] [ebp-BCh]
-  cQlocLeaderboards *v221; // [esp+18h] [ebp-B8h]
-  int v222; // [esp+1Ch] [ebp-B4h]
-  int *v223; // [esp+20h] [ebp-B0h]
-  int v224; // [esp+20h] [ebp-B0h]
-  double v225; // [esp+24h] [ebp-ACh]
-  int v226; // [esp+28h] [ebp-A8h]
-  signed int v227; // [esp+2Ch] [ebp-A4h]
-  int v228; // [esp+2Ch] [ebp-A4h]
-  float *v229; // [esp+30h] [ebp-A0h]
-  int v230; // [esp+34h] [ebp-9Ch]
-  signed int v231; // [esp+38h] [ebp-98h] BYREF
-  int *v232; // [esp+3Ch] [ebp-94h]
-  int v233; // [esp+40h] [ebp-90h]
-  int *v234; // [esp+44h] [ebp-8Ch]
-  char v235; // [esp+4Bh] [ebp-85h]
-  int v236; // [esp+4Ch] [ebp-84h]
-  int v237; // [esp+50h] [ebp-80h]
-  int v238; // [esp+54h] [ebp-7Ch] BYREF
-  char v239; // [esp+59h] [ebp-77h]
-  unsigned __int16 v240; // [esp+5Ah] [ebp-76h]
-  cQlocLocalisedText *textureHeight_8; // [esp+5Ch] [ebp-74h]
-  int v242; // [esp+60h] [ebp-70h]
-  float v243[10]; // [esp+64h] [ebp-6Ch] BYREF
-  wchar_t Buffer[2]; // [esp+8Ch] [ebp-44h] BYREF
-  int v245; // [esp+90h] [ebp-40h]
-  int v246; // [esp+94h] [ebp-3Ch]
-  int v247; // [esp+98h] [ebp-38h]
-  int v248; // [esp+9Ch] [ebp-34h]
-  int v249; // [esp+A0h] [ebp-30h]
-  int v250; // [esp+A4h] [ebp-2Ch]
-  int v251; // [esp+A8h] [ebp-28h]
+  char v2;
+  double v3;
+  uint8_t v4;
+  double v5;
+  double v6;
+  double v7;
+  double v8;
+  double v9;
+  double v10;
+  double v11;
+  bool flag;
+  D3DTextureLoadData_mb *v13;
+  double v14;
+  double v15;
+  double v16;
+  double v17;
+  double v18;
+  double v19;
+  double v20;
+  double v21;
+  D3DTextureLoadData_mb *v22;
+  double v23;
+  double v24;
+  double v25;
+  double v26;
+  double v27;
+  double v28;
+  double v29;
+  double v30;
+  double v31;
+  D3DTextureLoadData_mb *v32;
+  double v33;
+  double v34;
+  double v35;
+  double v36;
+  double v37;
+  double v38;
+  double v39;
+  double v40;
+  D3DTextureLoadData_mb *v41;
+  double v42;
+  double v43;
+  double v44;
+  double v45;
+  double v46;
+  double v47;
+  double v48;
+  double v49;
+  uint8_t v50;
+  int v51;
+  int v52;
+  int v53;
+  int v54;
+  int v55;
+  float *v56;
+  int v57;
+  int v58;
+  uint8_t v59;
+  int v60;
+  int v61;
+  uint8_t v62;
+  char v63;
+  int v64;
+  int v65;
+  int v66;
+  double v67;
+  double v68;
+  int v69;
+  int v70;
+  int v71;
+  double v72;
+  int v73;
+  int v74;
+  int v75;
+  int v76;
+  int v77;
+  int v78;
+  int v79;
+  double v80;
+  int *v81;
+  int v82;
+  int v83;
+  int v84;
+  int v85;
+  int v86;
+  int v87;
+  int v88;
+  int v89;
+  int *v90;
+  int v91;
+  int v92;
+  double v93;
+  int v94;
+  double v95;
+  double v96;
+  int v97;
+  int v98;
+  int v99;
+  int v100;
+  float *v101;
+  uint32_t addOtDirectRet;
+  bool flag2;
+  double v104;
+  double v105;
+  double v106;
+  int v107;
+  double v108;
+  double v109;
+  int v110;
+  int *v111;
+  float *v112;
+  double v113;
+  double v114;
+  int v115;
+  double v116;
+  double v117;
+  int v118;
+  int v119;
+  double v120;
+  double v121;
+  int v122;
+  int *v123;
+  float *v124;
+  double v125;
+  double v126;
+  int v127;
+  double v128;
+  double v129;
+  int v130;
+  double v131;
+  int v132;
+  double v133;
+  double v134;
+  int v135;
+  int *v136;
+  float *v137;
+  double v138;
+  double v139;
+  int v140;
+  double v141;
+  double v142;
+  int v143;
+  double v144;
+  double v145;
+  double v146;
+  double v147;
+  double v148;
+  double v149;
+  double v150;
+  double v151;
+  double v152;
+  double v153;
+  D3DTextureLoadData_mb *v154;
+  double v155;
+  double v156;
+  double v157;
+  double v158;
+  double v159;
+  double v160;
+  double v161;
+  double v162;
+  double v163;
+  double v164;
+  double v165;
+  double v166;
+  double v167;
+  double v168;
+  double v169;
+  double v170;
+  double v171;
+  double v172;
+  double v173;
+  double v174;
+  double v175;
+  double v176;
+  double v177;
+  double v178;
+  double v179;
+  double v180;
+  uint16_t v181;
+  int i;
+  int v183;
+  uint8_t language;
+  int v185;
+  uint32_t attr;
+  cQlocLocalisedText *qlocLocalisedText;
+  cQlocLocalisedText *qlocLocalisedText2;
+  cQlocMessageText *qlocMessageText;
+  cQlocMessageText *qlocMessageText2;
+  cQlocMessageText *qlocMessageText3;
+  uint8_t *sub4242d0Ret;
+  uint16_t **sub6c11e0Ret;
+  int index;
+  float a6f;
+  float a6g;
+  float a6h;
+  float a6i;
+  float a6j;
+  float a6k;
+  float a6l;
+  float a6m;
+  float renderRadius;
+  float a6a;
+  float a6b;
+  float a6n;
+  float a6o;
+  float a6p;
+  float a6q;
+  float a6c;
+  float a6d;
+  float a6r;
+  float a6s;
+  float a6e;
+  float a6t;
+  float a6u;
+  float a6v;
+  float a6w;
+  float a6x;
+  int16_t v220;
+  cQlocLeaderboards *qlocLeaderboards;
+  int v222;
+  int *v223;
+  int v224;
+  double v225;
+  int v226;
+  int v227;
+  int v228;
+  float *v229;
+  int v230;
+  int v231;
+  int *v232;
+  int v233;
+  int *v234;
+  char v235;
+  int v236;
+  int v237;
+  int v238;
+  char v239;
+  uint16_t v240;
+  cQlocLocalisedText *textureHeight;
+  int v242;
+  float v243[10];
+  wchar_t Buffer[2];
+  int v245;
+  int v246;
+  int v247;
+  int v248;
+  int v249;
+  int v250;
+  int v251;
 
   v2 = 0;
-  v221 = this;
+  qlocLeaderboards = this;
   v239 = 0;
-  if ( (unsigned int)iLastUsedController >= ControllerType_XInput )
+  if ( (uint32_t)iLastUsedController >= ControllerType_XInput )
   {
     v2 = 1;
     v239 = 1;
@@ -3394,28 +3307,28 @@ LABEL_13:
   {
     switch ( pSys->language_8 )
     {
-      case 0u:
+      case 0:
         v11 = 867.0;
         break;
-      case 3u:
+      case 3:
         v11 = 896.0;
         break;
-      case 4u:
+      case 4:
         v11 = 884.0;
         break;
-      case 5u:
+      case 5:
         v11 = 862.0;
         break;
-      case 8u:
+      case 8:
         v11 = 891.0;
         break;
       default:
         v11 = 902.0;
         break;
     }
-    v12 = this->field_162 == 0;
+    flag = this->field_162 == 0;
     *(float *)&v242 = v11;
-    if ( v12 )
+    if ( flag )
     {
       v13 = &g_QlocLeaderboardTextures[0xB];
       dword_E7EA08 = 0x4B;
@@ -3427,12 +3340,12 @@ LABEL_13:
     }
     dword_E7E27C = (int)v13;
     flt_E7E9D8 = *(float *)&v242 - (double)v13->textureWidth_4 * v6;
-    textureHeight_8 = (cQlocLocalisedText *)v13->textureHeight_8;
+    textureHeight = (cQlocLocalisedText *)v13->textureHeight_8;
     byte_E7E9FE = v4;
     byte_E7E9FD = v4;
     byte_E7E9FC = v4;
     byte_E7E9FF = 0xFF;
-    flt_E7E9DC = 36.0 - v6 * (double)(unsigned int)textureHeight_8;
+    flt_E7E9DC = 36.0 - v6 * (double)(uint32_t)textureHeight;
     flt_E7E9E8 = v3;
     flt_E7E9E4 = flt_E7E9E8;
     flt_E7E9F0 = v10;
@@ -3802,14 +3715,14 @@ LABEL_13:
       v229 = (float *)&unk_E7EC88;
       do
       {
-        v12 = this->field_165 == 0;
+        flag = this->field_165 == 0;
         *(float *)&v237 = NAN;
-        if ( v12 )
+        if ( flag )
         {
           v57 = this->field_120;
           v58 = v227;
           v231 = v227;
-          if ( v57 > 0 && v57 <= v227 && v227 < (signed int)this->field_124 )
+          if ( v57 > 0 && v57 <= v227 && v227 < (int)this->field_124 )
             v237 = v227 - v57;
         }
         else
@@ -3831,7 +3744,7 @@ LABEL_13:
           {
             v60 = v242;
             dword_E7E29C[v242] = (int)&g_QlocLeaderboardTextures[6];
-            *(_DWORD *)v56 = 0x46;
+            *(uint32_t *)v56 = 0x46;
           }
           else
           {
@@ -3840,15 +3753,15 @@ LABEL_13:
             {
               case 1:
                 dword_E7E29C[v242] = (int)&g_QlocLeaderboardTextures[3];
-                *(_DWORD *)v56 = 0x43;
+                *(uint32_t *)v56 = 0x43;
                 break;
               case 2:
                 dword_E7E29C[v242] = (int)&g_QlocLeaderboardTextures[4];
-                *(_DWORD *)v56 = 0x44;
+                *(uint32_t *)v56 = 0x44;
                 break;
               case 3:
                 dword_E7E29C[v242] = (int)&g_QlocLeaderboardTextures[5];
-                *(_DWORD *)v56 = 0x45;
+                *(uint32_t *)v56 = 0x45;
                 break;
               default:
                 dword_E7E29C[v242] = 0;
@@ -3858,30 +3771,30 @@ LABEL_13:
           v61 = dword_E7E29C[v60];
           if ( v61 )
           {
-            v56[0xFFFFFFF4] = 656.0 - (double)*(unsigned int *)(v61 + 4) * v6;
-            textureHeight_8 = *(cQlocLocalisedText **)(v61 + 8);
-            v56[0xFFFFFFF5] = 258.0 - v6 * (double)(unsigned int)textureHeight_8 + (double)v242 * 36.0 + v243[v242];
-            v56[0xFFFFFFF8] = v3;
-            v56[0xFFFFFFF7] = v3;
-            v56[0xFFFFFFFA] = v10;
-            v56[0xFFFFFFF9] = v10;
+            v56[-12] = 656.0 - (double)*(uint32_t *)(v61 + 4) * v6;
+            textureHeight = *(cQlocLocalisedText **)(v61 + 8);
+            v56[-11] = 258.0 - v6 * (double)(uint32_t)textureHeight + (double)v242 * 36.0 + v243[v242];
+            v56[-8] = v3;
+            v56[-9] = v3;
+            v56[-6] = v10;
+            v56[-7] = v10;
             v62 = this->field_165;
             if ( !v62 && v58 == this->field_128 + this->field_114 || v62 == 1 && v227 == this->field_128 )
             {
               v63 = v235;
-              *((_BYTE *)v56 + 0xFFFFFFF6) = v235;
-              *((_BYTE *)v56 + 0xFFFFFFF5) = v63;
-              *((_BYTE *)v56 + 0xFFFFFFF4) = v63;
+              *((uint8_t *)v56 + 0xFFFFFFF6) = v235;
+              *((uint8_t *)v56 + 0xFFFFFFF5) = v63;
+              *((uint8_t *)v56 + 0xFFFFFFF4) = v63;
             }
             else
             {
-              *((_BYTE *)v56 + 0xFFFFFFF6) = v4;
-              *((_BYTE *)v56 + 0xFFFFFFF5) = v4;
-              *((_BYTE *)v56 + 0xFFFFFFF4) = v4;
+              *((uint8_t *)v56 + 0xFFFFFFF6) = v4;
+              *((uint8_t *)v56 + 0xFFFFFFF5) = v4;
+              *((uint8_t *)v56 + 0xFFFFFFF4) = v4;
             }
-            v194 = v242 + 9;
-            *((_BYTE *)v56 + 0xFFFFFFF7) = 0xFF;
-            AddOtDirectWrapper(v194, 5u, (char *)flt_E7E988, &this->ot_no_mb_10);
+            index = v242 + 9;
+            *((uint8_t *)v56 + 0xFFFFFFF7) = 0xFF;
+            AddOtDirectWrapper(index, 5u, (char *)flt_E7E988, &this->ot_no_mb_10);
             v10 = 1.0;
             v58 = v231;
             v6 = 0.5;
@@ -3890,7 +3803,7 @@ LABEL_13:
         }
         if ( g_QlocLeaderboardTextures[1].texturePtr_0 )
         {
-          *(_DWORD *)Buffer = 0;
+          *(uint32_t *)Buffer = 0;
           v245 = 0;
           v246 = 0;
           v247 = 0;
@@ -3957,7 +3870,7 @@ LABEL_13:
                 v68 = (double)v242 * 36.0 + 242.0;
               v69 = v64 + v230 + 0x14;
               flt_E7EFCC[v66] = v68 + v243[v242];
-              v70 = v223[0xFFFFFFE0];
+              v70 = v223[-32];
               v238 = *v223;
               v71 = 0x14 * v69;
               v72 = (double)v70 * 0.03125;
@@ -3971,14 +3884,14 @@ LABEL_13:
               dword_E7EFF8[v66] = 0x41;
               byte_E7EFEE[v66 * 4] = v4;
               byte_E7EFED[v66 * 4] = v4;
-              a6 = 0.0;
+              renderRadius = 0.0;
               byte_E7EFEC[v66 * 4] = v4;
               byte_E7EFEF[v66 * 4] = 0xFF;
               v74 = dword_E7EFFC[v66];
-              *(_DWORD *)(*(_DWORD *)v74 + 4) = 0x18;
-              *(_DWORD *)(*(_DWORD *)v74 + 8) = 0x20;
+              *(uint32_t *)(*(uint32_t *)v74 + 4) = 0x18;
+              *(uint32_t *)(*(uint32_t *)v74 + 8) = 0x20;
               if ( v69 == 0xFFFFFFFF )
-                this->ot_no_mb_10 = AddOtDirect(OT_TYPE_13, flt_E7E988, RenderColoredRectangle, 3u, 0x1000u, a6, 0);
+                this->ot_no_mb_10 = AddOtDirect(OT_TYPE_13, flt_E7E988, RenderColoredRectangle, 3u, 0x1000u, renderRadius, 0);
               else
                 this->ot_no_mb_10 = AddOtDirect(
                                       OT_TYPE_13,
@@ -3986,7 +3899,7 @@ LABEL_13:
                                       Process_Function_5E6BC0,
                                       3u,
                                       0x1000u,
-                                      a6,
+                                      renderRadius,
                                       0);
               v64 = v236;
               v56 = v229;
@@ -4000,7 +3913,7 @@ LABEL_13:
           while ( v65 < 0x17E );
           if ( v237 >= 0 )
           {
-            *(_DWORD *)Buffer = 0;
+            *(uint32_t *)Buffer = 0;
             v245 = 0;
             v246 = 0;
             v247 = 0;
@@ -4017,7 +3930,7 @@ LABEL_13:
             do
             {
               v76 = Buffer[v75];
-              if ( !(_WORD)v76 )
+              if ( !(uint16_t)v76 )
                 break;
               if ( v76 != 0x20 )
               {
@@ -4028,14 +3941,14 @@ LABEL_13:
                 v80 = (double)v242 * 36.0 + 242.0 + v243[v77];
                 v81 = v232;
                 flt_E7F33C[v79] = v80;
-                v238 = v81[0xFFFFFFE0];
+                v238 = v81[-32];
                 v82 = *v232;
-                textureHeight_8 = (cQlocLocalisedText *)(v75 + v230 + 0x1F);
+                textureHeight = (cQlocLocalisedText *)(v75 + v230 + 0x1F);
                 v224 = v82;
                 v83 = v238;
-                v84 = 0x14 * (_DWORD)textureHeight_8;
+                v84 = 0x14 * (uint32_t)textureHeight;
                 flt_E7E994[v84] = (double)v238 * 0.03125;
-                v12 = (char **)((char *)&textureHeight_8->ptr_0 + 1) == 0;
+                flag = (char **)((char *)&textureHeight->ptr_0 + 1) == 0;
                 dword_E7E2F4[v78] = (int)&g_QlocLeaderboardTextures[1];
                 flt_E7E998[v84] = (double)v224 * 0.03125;
                 flt_E7E99C[v84] = (double)(v83 + 1) * 0.03125;
@@ -4047,9 +3960,9 @@ LABEL_13:
                 byte_E7F35C[v79 * 4] = v4;
                 byte_E7F35F[v79 * 4] = 0xFF;
                 v85 = dword_E7F36C[v79];
-                *(_DWORD *)(*(_DWORD *)v85 + 4) = 0x18;
-                *(_DWORD *)(*(_DWORD *)v85 + 8) = 0x20;
-                if ( v12 )
+                *(uint32_t *)(*(uint32_t *)v85 + 4) = 0x18;
+                *(uint32_t *)(*(uint32_t *)v85 + 8) = 0x20;
+                if ( flag )
                   this->ot_no_mb_10 = AddOtDirect(
                                         OT_TYPE_13,
                                         flt_E7E988,
@@ -4075,7 +3988,7 @@ LABEL_13:
               v233 += 0x18;
             }
             while ( v233 < 0x4A4 );
-            *(_DWORD *)Buffer = 0;
+            *(uint32_t *)Buffer = 0;
             v245 = 0;
             v246 = 0;
             v247 = 0;
@@ -4112,20 +4025,20 @@ LABEL_13:
                 flt_E7F838[v89] = (float)v233;
                 v90 = v232;
                 flt_E7F83C[v89] = (double)v242 * 36.0 + 242.0 + v243[v87];
-                v91 = v90[0xFFFFFFE0];
+                v91 = v90[-32];
                 v238 = *v90;
                 v92 = 0x14 * (v88 + 0x2F);
                 v93 = (double)v91 * 0.03125;
-                textureHeight_8 = (cQlocLocalisedText *)(v91 + 1);
+                textureHeight = (cQlocLocalisedText *)(v91 + 1);
                 v94 = v238;
                 flt_E7E994[v92] = v93;
                 v95 = (double)v238;
                 dword_E7E334[v88] = (int)&g_QlocLeaderboardTextures[1];
                 flt_E7E998[v92] = v95 * 0.03125;
-                v96 = (double)(int)textureHeight_8;
-                textureHeight_8 = (cQlocLocalisedText *)(v94 + 1);
+                v96 = (double)(int)textureHeight;
+                textureHeight = (cQlocLocalisedText *)(v94 + 1);
                 flt_E7E99C[v92] = v96 * 0.03125;
-                flt_E7E9A0[v92] = 0.03125 * (double)(int)textureHeight_8;
+                flt_E7E9A0[v92] = 0.03125 * (double)(int)textureHeight;
                 dword_E7F868[v89] = 0x41;
                 byte_E7F85E[v89 * 4] = v4;
                 byte_E7F85D[v89 * 4] = v4;
@@ -4133,11 +4046,11 @@ LABEL_13:
                 byte_E7F85C[v89 * 4] = v4;
                 byte_E7F85F[v89 * 4] = 0xFF;
                 v97 = dword_E7F86C[v89];
-                *(_DWORD *)(*(_DWORD *)v97 + 4) = 0x18;
-                *(_DWORD *)(*(_DWORD *)v97 + 8) = 0x20;
-                this = v221;
+                *(uint32_t *)(*(uint32_t *)v97 + 4) = 0x18;
+                *(uint32_t *)(*(uint32_t *)v97 + 8) = 0x20;
+                this = qlocLeaderboards;
                 if ( v88 == 0xFFFFFFD0 )
-                  v221->ot_no_mb_10 = AddOtDirect(
+                  qlocLeaderboards->ot_no_mb_10 = AddOtDirect(
                                         OT_TYPE_13,
                                         flt_E7E988,
                                         RenderColoredRectangle,
@@ -4146,7 +4059,7 @@ LABEL_13:
                                         a6b,
                                         0);
                 else
-                  v221->ot_no_mb_10 = AddOtDirect(
+                  qlocLeaderboards->ot_no_mb_10 = AddOtDirect(
                                         OT_TYPE_13,
                                         &flt_E7E988[v92],
                                         Process_Function_5E6BC0,
@@ -4215,10 +4128,10 @@ LABEL_13:
         flt_E86380 = v10;
         flt_E8637C = flt_E86380;
         a6n = v3;
-        v102 = AddOtDirect(OT_TYPE_13, &flt_E86368, Process_Function_5E6BC0, 2u, 0x1000u, a6n, 0);
-        v103 = v231 <= 0;
-        this->ot_no_mb_10 = v102;
-        if ( !v103
+        addOtDirectRet = AddOtDirect(OT_TYPE_13, &flt_E86368, Process_Function_5E6BC0, 2u, 0x1000u, a6n, 0);
+        flag2 = v231 <= 0;
+        this->ot_no_mb_10 = addOtDirectRet;
+        if ( !flag2
           && g_QlocLeaderboardTextures[3].texturePtr_0
           && g_QlocLeaderboardTextures[4].texturePtr_0
           && g_QlocLeaderboardTextures[5].texturePtr_0
@@ -4250,20 +4163,20 @@ LABEL_13:
     {
       switch ( pSys->language_8 )
       {
-        case 0u:
+        case 0:
           *(float *)&v242 = 490.25;
           v131 = 626.0;
           break;
-        case 3u:
-        case 4u:
+        case 3:
+        case 4:
           *(float *)&v242 = 513.25;
           v131 = 626.0;
           break;
-        case 5u:
+        case 5:
           *(float *)&v242 = 500.75;
           v131 = 626.0;
           break;
-        case 8u:
+        case 8:
           *(float *)&v242 = 512.75;
           v131 = 626.0;
           break;
@@ -4316,7 +4229,7 @@ LABEL_13:
       v132 = this->field_118;
       if ( v132 >= 0 )
       {
-        *(_DWORD *)Buffer = 0;
+        *(uint32_t *)Buffer = 0;
         v245 = 0;
         v246 = 0;
         v247 = 0;
@@ -4337,19 +4250,19 @@ LABEL_13:
         }
         switch ( pSys->language_8 )
         {
-          case 0u:
+          case 0:
             v133 = 602.25;
             break;
-          case 3u:
+          case 3:
             v133 = 670.25;
             break;
-          case 4u:
+          case 4:
             v133 = 669.25;
             break;
-          case 5u:
+          case 5:
             v133 = 713.75;
             break;
-          case 8u:
+          case 8:
             v133 = 698.75;
             break;
           default:
@@ -4377,32 +4290,32 @@ LABEL_13:
               else
                 v138 = v138 - 12.0;
             }
-            v137[0xFFFFFFFC] = v138;
+            v137[-4] = v138;
             if ( v135 == 3 || v135 == 7 )
               v139 = 614.0;
             else
               v139 = 612.0;
-            v137[0xFFFFFFFD] = v139;
+            v137[-3] = v139;
             v140 = *v136;
-            textureHeight_8 = (cQlocLocalisedText *)v136[0xFFFFFFE0];
-            v141 = (double)(int)textureHeight_8;
-            textureHeight_8 = (cQlocLocalisedText *)((char *)textureHeight_8 + 1);
+            textureHeight = (cQlocLocalisedText *)v136[-32];
+            v141 = (double)(int)textureHeight;
+            textureHeight = (cQlocLocalisedText *)((char *)textureHeight + 1);
             *(int *)((char *)v136 + &unk_E7E838 - (_UNKNOWN *)this) = (int)&g_QlocLeaderboardTextures[1];
-            v137[0xFFFFFFFF] = v141 * 0.03125;
+            v137[-1] = v141 * 0.03125;
             *v137 = (double)v140 * 0.03125;
-            v142 = (double)(int)textureHeight_8;
-            textureHeight_8 = (cQlocLocalisedText *)(v140 + 1);
+            v142 = (double)(int)textureHeight;
+            textureHeight = (cQlocLocalisedText *)(v140 + 1);
             v137[1] = v142 * 0.03125;
-            v137[2] = 0.03125 * (double)(int)textureHeight_8;
-            v143 = *((_DWORD *)v137 + 9);
-            *((_DWORD *)v137 + 8) = 0x41;
-            *((_BYTE *)v137 + 0x16) = v4;
+            v137[2] = 0.03125 * (double)(int)textureHeight;
+            v143 = *((uint32_t *)v137 + 9);
+            *((uint32_t *)v137 + 8) = 0x41;
+            *((uint8_t *)v137 + 0x16) = v4;
             a6e = 0.0;
-            *((_BYTE *)v137 + 0x15) = v4;
-            *((_BYTE *)v137 + 0x14) = v4;
-            *((_BYTE *)v137 + 0x17) = 0xFF;
-            *(_DWORD *)(*(_DWORD *)v143 + 4) = 0x18;
-            *(_DWORD *)(*(_DWORD *)v143 + 8) = 0x20;
+            *((uint8_t *)v137 + 0x15) = v4;
+            *((uint8_t *)v137 + 0x14) = v4;
+            *((uint8_t *)v137 + 0x17) = 0xFF;
+            *(uint32_t *)(*(uint32_t *)v143 + 4) = 0x18;
+            *(uint32_t *)(*(uint32_t *)v143 + 8) = 0x20;
             if ( v236 == 0xFFFFFE6A )
               this->ot_no_mb_10 = AddOtDirect(OT_TYPE_13, flt_E7E988, RenderColoredRectangle, 4u, 0x1000u, a6e, 0);
             else
@@ -4436,19 +4349,19 @@ LABEL_13:
     {
       switch ( pSys->language_8 )
       {
-        case 0u:
+        case 0:
           v105 = 328.0;
           break;
-        case 3u:
+        case 3:
           v105 = 382.0;
           break;
-        case 4u:
+        case 4:
           v105 = 384.0;
           break;
-        case 5u:
+        case 5:
           v105 = 368.0;
           break;
-        case 8u:
+        case 8:
           v105 = 377.0;
           break;
         default:
@@ -4478,19 +4391,19 @@ LABEL_13:
     {
       switch ( pSys->language_8 )
       {
-        case 0u:
+        case 0:
           v106 = 720.0;
           break;
-        case 3u:
+        case 3:
           v106 = 756.0;
           break;
-        case 4u:
+        case 4:
           v106 = 832.0;
           break;
-        case 5u:
+        case 5:
           v106 = 792.0;
           break;
-        case 8u:
+        case 8:
           v106 = 803.0;
           break;
         default:
@@ -4541,7 +4454,7 @@ LABEL_13:
       v107 = this->field_12C;
       if ( v107 >= 0 )
       {
-        *(_DWORD *)Buffer = 0;
+        *(uint32_t *)Buffer = 0;
         v245 = 0;
         v246 = 0;
         v247 = 0;
@@ -4569,19 +4482,19 @@ LABEL_13:
         }
         switch ( pSys->language_8 )
         {
-          case 0u:
+          case 0:
             v108 = 440.0;
             break;
-          case 3u:
+          case 3:
             v108 = 492.0;
             break;
-          case 4u:
+          case 4:
             v108 = 568.0;
             break;
-          case 5u:
+          case 5:
             v108 = 524.0;
             break;
-          case 8u:
+          case 8:
             v108 = 534.0;
             break;
           default:
@@ -4609,32 +4522,32 @@ LABEL_13:
               else
                 v113 = v113 - 12.0;
             }
-            v112[0xFFFFFFFC] = v113;
+            v112[-4] = v113;
             if ( v110 == 3 || v110 == 7 )
               v114 = 614.0;
             else
               v114 = 612.0;
-            v112[0xFFFFFFFD] = v114;
+            v112[-3] = v114;
             v115 = *v111;
-            textureHeight_8 = (cQlocLocalisedText *)v111[0xFFFFFFE0];
-            v116 = (double)(int)textureHeight_8;
-            textureHeight_8 = (cQlocLocalisedText *)((char *)textureHeight_8 + 1);
+            textureHeight = (cQlocLocalisedText *)v111[-32];
+            v116 = (double)(int)textureHeight;
+            textureHeight = (cQlocLocalisedText *)((char *)textureHeight + 1);
             *(int *)((char *)v111 + &unk_E7E80C - (_UNKNOWN *)this) = (int)&g_QlocLeaderboardTextures[1];
-            v112[0xFFFFFFFF] = v116 * 0.03125;
+            v112[-1] = v116 * 0.03125;
             *v112 = (double)v115 * 0.03125;
-            v117 = (double)(int)textureHeight_8;
-            textureHeight_8 = (cQlocLocalisedText *)(v115 + 1);
+            v117 = (double)(int)textureHeight;
+            textureHeight = (cQlocLocalisedText *)(v115 + 1);
             v112[1] = v117 * 0.03125;
-            v112[2] = 0.03125 * (double)(int)textureHeight_8;
-            v118 = *((_DWORD *)v112 + 9);
-            *((_DWORD *)v112 + 8) = 0x41;
-            *((_BYTE *)v112 + 0x16) = v4;
+            v112[2] = 0.03125 * (double)(int)textureHeight;
+            v118 = *((uint32_t *)v112 + 9);
+            *((uint32_t *)v112 + 8) = 0x41;
+            *((uint8_t *)v112 + 0x16) = v4;
             a6c = 0.0;
-            *((_BYTE *)v112 + 0x15) = v4;
-            *((_BYTE *)v112 + 0x14) = v4;
-            *((_BYTE *)v112 + 0x17) = 0xFF;
-            *(_DWORD *)(*(_DWORD *)v118 + 4) = 0x18;
-            *(_DWORD *)(*(_DWORD *)v118 + 8) = 0x20;
+            *((uint8_t *)v112 + 0x15) = v4;
+            *((uint8_t *)v112 + 0x14) = v4;
+            *((uint8_t *)v112 + 0x17) = 0xFF;
+            *(uint32_t *)(*(uint32_t *)v118 + 4) = 0x18;
+            *(uint32_t *)(*(uint32_t *)v118 + 8) = 0x20;
             if ( v236 == 0xFFFFFE75 )
               this->ot_no_mb_10 = AddOtDirect(OT_TYPE_13, flt_E7E988, RenderColoredRectangle, 4u, 0x1000u, a6c, 0);
             else
@@ -4665,7 +4578,7 @@ LABEL_13:
       v119 = this->field_11C;
       if ( v119 >= 0 )
       {
-        *(_DWORD *)Buffer = 0;
+        *(uint32_t *)Buffer = 0;
         v245 = 0;
         v246 = 0;
         v247 = 0;
@@ -4686,19 +4599,19 @@ LABEL_13:
         }
         switch ( pSys->language_8 )
         {
-          case 0u:
+          case 0:
             v120 = 760.0;
             break;
-          case 3u:
+          case 3:
             v120 = 779.0;
             break;
-          case 4u:
+          case 4:
             v120 = 855.0;
             break;
-          case 5u:
+          case 5:
             v120 = 823.0;
             break;
-          case 8u:
+          case 8:
             v120 = 833.0;
             break;
           default:
@@ -4726,32 +4639,32 @@ LABEL_13:
               else
                 v125 = v125 - 12.0;
             }
-            v124[0xFFFFFFFC] = v125;
+            v124[-4] = v125;
             if ( v122 == 3 || v122 == 7 )
               v126 = 614.0;
             else
               v126 = 612.0;
-            v124[0xFFFFFFFD] = v126;
+            v124[-3] = v126;
             v127 = *v123;
-            textureHeight_8 = (cQlocLocalisedText *)v123[0xFFFFFFE0];
-            v128 = (double)(int)textureHeight_8;
-            textureHeight_8 = (cQlocLocalisedText *)((char *)textureHeight_8 + 1);
+            textureHeight = (cQlocLocalisedText *)v123[-32];
+            v128 = (double)(int)textureHeight;
+            textureHeight = (cQlocLocalisedText *)((char *)textureHeight + 1);
             *(int *)((char *)v123 + &unk_E7E838 - (_UNKNOWN *)this) = (int)&g_QlocLeaderboardTextures[1];
-            v124[0xFFFFFFFF] = v128 * 0.03125;
+            v124[-1] = v128 * 0.03125;
             *v124 = (double)v127 * 0.03125;
-            v129 = (double)(int)textureHeight_8;
-            textureHeight_8 = (cQlocLocalisedText *)(v127 + 1);
+            v129 = (double)(int)textureHeight;
+            textureHeight = (cQlocLocalisedText *)(v127 + 1);
             v124[1] = v129 * 0.03125;
-            v124[2] = 0.03125 * (double)(int)textureHeight_8;
-            v130 = *((_DWORD *)v124 + 9);
-            *((_DWORD *)v124 + 8) = 0x41;
-            *((_BYTE *)v124 + 0x16) = v4;
+            v124[2] = 0.03125 * (double)(int)textureHeight;
+            v130 = *((uint32_t *)v124 + 9);
+            *((uint32_t *)v124 + 8) = 0x41;
+            *((uint8_t *)v124 + 0x16) = v4;
             a6d = 0.0;
-            *((_BYTE *)v124 + 0x15) = v4;
-            *((_BYTE *)v124 + 0x14) = v4;
-            *((_BYTE *)v124 + 0x17) = 0xFF;
-            *(_DWORD *)(*(_DWORD *)v130 + 4) = 0x18;
-            *(_DWORD *)(*(_DWORD *)v130 + 8) = 0x20;
+            *((uint8_t *)v124 + 0x15) = v4;
+            *((uint8_t *)v124 + 0x14) = v4;
+            *((uint8_t *)v124 + 0x17) = 0xFF;
+            *(uint32_t *)(*(uint32_t *)v130 + 4) = 0x18;
+            *(uint32_t *)(*(uint32_t *)v130 + 8) = 0x20;
             if ( v236 == 0xFFFFFE6A )
               this->ot_no_mb_10 = AddOtDirect(OT_TYPE_13, flt_E7E988, RenderColoredRectangle, 4u, 0x1000u, a6d, 0);
             else
@@ -4786,19 +4699,19 @@ LABEL_333:
   {
     switch ( pSys->language_8 )
     {
-      case 0u:
+      case 0:
         v144 = 185.0;
         break;
-      case 3u:
+      case 3:
         v144 = 178.0;
         break;
-      case 4u:
+      case 4:
         v144 = 204.0;
         break;
-      case 5u:
+      case 5:
         v144 = 208.0;
         break;
-      case 8u:
+      case 8:
         v144 = 212.0;
         break;
       default:
@@ -4858,28 +4771,28 @@ LABEL_333:
   {
     switch ( pSys->language_8 )
     {
-      case 0u:
+      case 0:
         v153 = 435.0;
         break;
-      case 3u:
+      case 3:
         v153 = 450.0;
         break;
-      case 4u:
+      case 4:
         v153 = 472.0;
         break;
-      case 5u:
+      case 5:
         v153 = 485.0;
         break;
-      case 8u:
+      case 8:
         v153 = 497.0;
         break;
       default:
         v153 = 390.0;
         break;
     }
-    v12 = this->field_165 == 0;
+    flag = this->field_165 == 0;
     *(float *)&v242 = v153;
-    if ( v12 )
+    if ( flag )
     {
       v154 = &g_QlocLeaderboardTextures[0x12];
       dword_E86C08 = 0x52;
@@ -4938,19 +4851,19 @@ LABEL_333:
   {
     switch ( pSys->language_8 )
     {
-      case 0u:
+      case 0:
         v163 = 690.0;
         break;
-      case 3u:
+      case 3:
         v163 = 688.0;
         break;
-      case 4u:
+      case 4:
         v163 = 725.0;
         break;
-      case 5u:
+      case 5:
         v163 = 747.0;
         break;
-      case 8u:
+      case 8:
         v163 = 698.0;
         break;
       default:
@@ -5008,19 +4921,19 @@ LABEL_333:
   {
     switch ( pSys->language_8 )
     {
-      case 0u:
+      case 0:
         v172 = 953.0;
         break;
-      case 3u:
+      case 3:
         v172 = 921.0;
         break;
-      case 4u:
+      case 4:
         v172 = 979.0;
         break;
-      case 5u:
+      case 5:
         v172 = 991.0;
         break;
-      case 8u:
+      case 8:
         v172 = 919.0;
         break;
       default:
@@ -5089,28 +5002,28 @@ LABEL_333:
   }
   switch ( this->field_16A )
   {
-    case 9u:
+    case 9:
       v181 = 0x10;
       break;
-    case 0xAu:
+    case 0xA:
       v181 = 0xE;
       break;
-    case 0xBu:
+    case 0xB:
       v181 = 0xF;
       break;
-    case 0xCu:
+    case 0xC:
       v181 = 0x14;
       break;
-    case 0xDu:
+    case 0xD:
       v181 = 0x15;
       break;
-    case 0xEu:
+    case 0xE:
       v181 = 0x11;
       break;
-    case 0xFu:
+    case 0xF:
       v181 = 0x16;
       break;
-    case 0x10u:
+    case 0x10:
       v181 = 0x12;
       break;
     default:
@@ -5126,143 +5039,143 @@ LABEL_333:
   {
     switch ( pSys->language_8 )
     {
-      case 0u:
+      case 0:
         switch ( v181 )
         {
-          case 0xDu:
+          case 0xD:
             goto LABEL_430;
-          case 0xEu:
-          case 0xFu:
-          case 0x11u:
-          case 0x12u:
-          case 0x14u:
+          case 0xE:
+          case 0xF:
+          case 0x11:
+          case 0x12:
+          case 0x14:
             goto LABEL_432;
-          case 0x10u:
-          case 0x15u:
+          case 0x10:
+          case 0x15:
             goto LABEL_424;
-          case 0x16u:
+          case 0x16:
             goto LABEL_431;
-          case 0x17u:
-          case 0x1Cu:
-          case 0x1Du:
-          case 0x1Eu:
+          case 0x17:
+          case 0x1C:
+          case 0x1D:
+          case 0x1E:
             goto LABEL_423;
         }
-      case 3u:
+      case 3:
         switch ( v181 )
         {
-          case 0xDu:
+          case 0xD:
             goto LABEL_430;
-          case 0xEu:
-          case 0xFu:
-          case 0x10u:
-          case 0x11u:
-          case 0x15u:
+          case 0xE:
+          case 0xF:
+          case 0x10:
+          case 0x11:
+          case 0x15:
             goto LABEL_424;
-          case 0x12u:
-          case 0x14u:
-          case 0x16u:
+          case 0x12:
+          case 0x14:
+          case 0x16:
             goto LABEL_432;
-          case 0x17u:
-          case 0x1Cu:
-          case 0x1Du:
-          case 0x1Eu:
+          case 0x17:
+          case 0x1C:
+          case 0x1D:
+          case 0x1E:
             goto LABEL_431;
         }
-      case 4u:
+      case 4:
         switch ( v181 )
         {
-          case 0xDu:
+          case 0xD:
             goto LABEL_430;
-          case 0xEu:
-          case 0xFu:
-          case 0x12u:
-          case 0x14u:
+          case 0xE:
+          case 0xF:
+          case 0x12:
+          case 0x14:
             goto LABEL_432;
-          case 0x10u:
-          case 0x11u:
-          case 0x15u:
+          case 0x10:
+          case 0x11:
+          case 0x15:
             goto LABEL_424;
-          case 0x16u:
+          case 0x16:
             goto LABEL_431;
-          case 0x17u:
-          case 0x1Cu:
-          case 0x1Du:
-          case 0x1Eu:
+          case 0x17:
+          case 0x1C:
+          case 0x1D:
+          case 0x1E:
             goto LABEL_423;
         }
-      case 5u:
+      case 5:
         switch ( v181 )
         {
-          case 0xDu:
+          case 0xD:
             goto LABEL_430;
-          case 0xEu:
-          case 0xFu:
-          case 0x11u:
-          case 0x12u:
-          case 0x14u:
-          case 0x15u:
+          case 0xE:
+          case 0xF:
+          case 0x11:
+          case 0x12:
+          case 0x14:
+          case 0x15:
             goto LABEL_432;
-          case 0x10u:
+          case 0x10:
             goto LABEL_424;
-          case 0x16u:
+          case 0x16:
             goto LABEL_431;
-          case 0x17u:
-          case 0x1Cu:
-          case 0x1Du:
-          case 0x1Eu:
+          case 0x17:
+          case 0x1C:
+          case 0x1D:
+          case 0x1E:
             goto LABEL_423;
         }
-      case 8u:
+      case 8:
         switch ( v181 )
         {
-          case 0xDu:
+          case 0xD:
             goto LABEL_430;
-          case 0xEu:
-          case 0xFu:
-          case 0x11u:
-          case 0x12u:
-          case 0x14u:
+          case 0xE:
+          case 0xF:
+          case 0x11:
+          case 0x12:
+          case 0x14:
             goto LABEL_432;
-          case 0x10u:
-          case 0x15u:
+          case 0x10:
+          case 0x15:
             goto LABEL_424;
-          case 0x16u:
+          case 0x16:
             goto LABEL_431;
-          case 0x17u:
-          case 0x1Cu:
-          case 0x1Du:
-          case 0x1Eu:
+          case 0x17:
+          case 0x1C:
+          case 0x1D:
+          case 0x1E:
             goto LABEL_423;
         }
       default:
         switch ( v181 )
         {
-          case 0xDu:
+          case 0xD:
 LABEL_430:
             v183 = 1;
             break;
-          case 0xEu:
-          case 0xFu:
-          case 0x11u:
-          case 0x12u:
-          case 0x14u:
+          case 0xE:
+          case 0xF:
+          case 0x11:
+          case 0x12:
+          case 0x14:
 LABEL_432:
             v183 = 4;
             break;
-          case 0x10u:
-          case 0x15u:
+          case 0x10:
+          case 0x15:
 LABEL_424:
             v183 = 5;
             break;
-          case 0x16u:
+          case 0x16:
 LABEL_431:
             v183 = 3;
             break;
-          case 0x17u:
-          case 0x1Cu:
-          case 0x1Du:
-          case 0x1Eu:
+          case 0x17:
+          case 0x1C:
+          case 0x1D:
+          case 0x1E:
 LABEL_423:
             v183 = 2;
             break;
@@ -5282,43 +5195,43 @@ LABEL_423:
   }
   else
   {
-    v183 = (int)textureHeight_8;
+    v183 = (int)textureHeight;
   }
   if ( this->field_160 != v181 )
   {
     if ( v181 )
     {
-      language_8 = pSys->language_8;
+      language = pSys->language_8;
       v185 = 0;
-      v186 = 0x1800051;
-      if ( language_8 != 4 && (v181 == 0x1C || v181 == 0x1D || v181 == 0x1E) )
+      attr = 0x1800051;
+      if ( language != 4 && (v181 == 0x1C || v181 == 0x1D || v181 == 0x1E) )
       {
-        switch ( language_8 )
+        switch ( language )
         {
-          case 0u:
+          case 0:
             v185 = 0x42;
             break;
-          case 3u:
+          case 3:
             v185 = 5;
             break;
-          case 5u:
+          case 5:
             v185 = 0x14;
             break;
-          case 8u:
+          case 8:
             v185 = 0x22;
             break;
           default:
             v185 = 0x41;
             break;
         }
-        v186 = 0x1820051;
+        attr = 0x1820051;
       }
       MessageControl::MesSet(
         &cMesCtrl,
         v181 - 1,
         v185 + 0x64,
         0xE0 - cMesCtrl.m_Msg_8[0].m_font_h_1D * (v183 + 1) / 2,
-        v186,
+        attr,
         0,
         0,
         5);
@@ -5326,29 +5239,29 @@ LABEL_423:
       {
         if ( !pBlock )
         {
-          v187 = (cQlocLocalisedText *)malloc(8u);
-          if ( v187 )
-            v188 = cQlocLocalisedText::cQlocLocalisedText(v187);
+          qlocLocalisedText = (cQlocLocalisedText *)malloc(8u);
+          if ( qlocLocalisedText )
+            qlocLocalisedText2 = cQlocLocalisedText::cQlocLocalisedText(qlocLocalisedText);
           else
-            v188 = 0;
-          pBlock = v188;
-          cQlocLocalisedText::sub_4251D0(v188, &NullStr);
+            qlocLocalisedText2 = 0;
+          pBlock = qlocLocalisedText2;
+          cQlocLocalisedText::sub_4251D0(qlocLocalisedText2, &NullStr);
         }
-        v189 = gQlocText;
-        textureHeight_8 = pBlock;
+        qlocMessageText = gQlocText;
+        textureHeight = pBlock;
         if ( !gQlocText )
         {
-          v190 = (cQlocMessageText *)malloc(0x1B0u);
-          if ( v190 )
-            v189 = cQlocMessageText::cQlocMessageText(v190);
+          qlocMessageText2 = (cQlocMessageText *)malloc(0x1B0u);
+          if ( qlocMessageText2 )
+            qlocMessageText = cQlocMessageText::cQlocMessageText(qlocMessageText2);
           else
-            v189 = 0;
-          gQlocText = v189;
+            qlocMessageText = 0;
+          gQlocText = qlocMessageText;
         }
-        v191 = v189;
-        v192 = cQlocLocalisedText::sub_4242D0(textureHeight_8, "text_leaderboards_signin");
-        v193 = (uint16_t **)cQlocMessageText::sub_6C11E0(v191, (int)v192, 0);
-        MessageControl::MesSet_0(&cMesCtrl, *v193, 0);
+        qlocMessageText3 = qlocMessageText;
+        sub4242d0Ret = cQlocLocalisedText::sub_4242D0(textureHeight, "text_leaderboards_signin");
+        sub6c11e0Ret = (uint16_t **)cQlocMessageText::sub_6C11E0(qlocMessageText3, (int)sub4242d0Ret, 0);
+        MessageControl::MesSet_0(&cMesCtrl, *sub6c11e0Ret, 0);
       }
       cMesCtrl.m_Msg_8[0].m_col_80 = 0xFFFFFFFF;
       cMesCtrl.m_Msg_8[0].m_cur_FA = 0;
@@ -5356,288 +5269,38 @@ LABEL_423:
     this->field_160 = v181;
   }
 }
-// 7ADD54: using guessed type wchar_t asc_7ADD54[11];
-// 7ADD7C: using guessed type wchar_t a3d[12];
-// 7ADD98: using guessed type wchar_t a3d03d[13];
-// 7ADDB8: using guessed type wchar_t a3d03d03d[14];
-// 7ADDDC: using guessed type wchar_t asc_7ADDDC[12];
-// E7E278: using guessed type int dword_E7E278;
-// E7E27C: using guessed type int dword_E7E27C;
-// E7E280: using guessed type int dword_E7E280;
-// E7E284: using guessed type int dword_E7E284;
-// E7E288: using guessed type int dword_E7E288;
-// E7E28C: using guessed type int dword_E7E28C;
-// E7E290: using guessed type int dword_E7E290;
-// E7E294: using guessed type int dword_E7E294[];
-// E7E298: using guessed type int dword_E7E298;
-// E7E29C: using guessed type int dword_E7E29C[8];
-// E7E2C8: using guessed type int dword_E7E2C8[11];
-// E7E2F4: using guessed type int dword_E7E2F4[16];
-// E7E334: using guessed type int dword_E7E334[310];
-// E7E890: using guessed type int dword_E7E890;
-// E7E894: using guessed type int dword_E7E894;
-// E7E898: using guessed type int dword_E7E898;
-// E7E89C: using guessed type int dword_E7E89C;
-// E7E8F8: using guessed type int dword_E7E8F8;
-// E7E8FC: using guessed type int dword_E7E8FC;
-// E7E900: using guessed type int dword_E7E900;
-// E7E904: using guessed type int dword_E7E904;
-// E7E988: using guessed type float flt_E7E988[];
-// E7E98C: using guessed type float flt_E7E98C;
-// E7E994: using guessed type float flt_E7E994[];
-// E7E998: using guessed type float flt_E7E998[];
-// E7E99C: using guessed type float flt_E7E99C[];
-// E7E9A0: using guessed type float flt_E7E9A0[];
-// E7E9AC: using guessed type char byte_E7E9AC;
-// E7E9AD: using guessed type __int16 word_E7E9AD;
-// E7E9AF: using guessed type char byte_E7E9AF;
-// E7E9B4: using guessed type float flt_E7E9B4;
-// E7E9B8: using guessed type int dword_E7E9B8;
-// E7E9D8: using guessed type float flt_E7E9D8;
-// E7E9DC: using guessed type float flt_E7E9DC;
-// E7E9E4: using guessed type float flt_E7E9E4;
-// E7E9E8: using guessed type float flt_E7E9E8;
-// E7E9EC: using guessed type float flt_E7E9EC;
-// E7E9F0: using guessed type float flt_E7E9F0;
-// E7E9FC: using guessed type char byte_E7E9FC;
-// E7E9FD: using guessed type char byte_E7E9FD;
-// E7E9FE: using guessed type char byte_E7E9FE;
-// E7E9FF: using guessed type char byte_E7E9FF;
-// E7EA08: using guessed type int dword_E7EA08;
-// E7EA28: using guessed type float flt_E7EA28;
-// E7EA2C: using guessed type float flt_E7EA2C;
-// E7EA34: using guessed type float flt_E7EA34;
-// E7EA38: using guessed type float flt_E7EA38;
-// E7EA3C: using guessed type float flt_E7EA3C;
-// E7EA40: using guessed type float flt_E7EA40;
-// E7EA4C: using guessed type char byte_E7EA4C;
-// E7EA4D: using guessed type char byte_E7EA4D;
-// E7EA4E: using guessed type char byte_E7EA4E;
-// E7EA4F: using guessed type char byte_E7EA4F;
-// E7EA54: using guessed type float flt_E7EA54;
-// E7EA58: using guessed type int dword_E7EA58;
-// E7EA78: using guessed type float flt_E7EA78;
-// E7EA7C: using guessed type float flt_E7EA7C;
-// E7EA84: using guessed type float flt_E7EA84;
-// E7EA88: using guessed type float flt_E7EA88;
-// E7EA8C: using guessed type float flt_E7EA8C;
-// E7EA90: using guessed type float flt_E7EA90;
-// E7EA9C: using guessed type char byte_E7EA9C;
-// E7EA9D: using guessed type char byte_E7EA9D;
-// E7EA9E: using guessed type char byte_E7EA9E;
-// E7EA9F: using guessed type char byte_E7EA9F;
-// E7EAA8: using guessed type int dword_E7EAA8;
-// E7EAC8: using guessed type float flt_E7EAC8;
-// E7EACC: using guessed type float flt_E7EACC;
-// E7EAD4: using guessed type float flt_E7EAD4;
-// E7EAD8: using guessed type float flt_E7EAD8;
-// E7EADC: using guessed type float flt_E7EADC;
-// E7EAE0: using guessed type float flt_E7EAE0;
-// E7EAEC: using guessed type char byte_E7EAEC;
-// E7EAED: using guessed type char byte_E7EAED;
-// E7EAEE: using guessed type char byte_E7EAEE;
-// E7EAEF: using guessed type char byte_E7EAEF;
-// E7EAF4: using guessed type float flt_E7EAF4;
-// E7EAF8: using guessed type int dword_E7EAF8;
-// E7EB18: using guessed type float flt_E7EB18;
-// E7EB1C: using guessed type float flt_E7EB1C;
-// E7EB24: using guessed type float flt_E7EB24;
-// E7EB28: using guessed type float flt_E7EB28;
-// E7EB2C: using guessed type float flt_E7EB2C;
-// E7EB30: using guessed type float flt_E7EB30;
-// E7EB3C: using guessed type char byte_E7EB3C;
-// E7EB3D: using guessed type char byte_E7EB3D;
-// E7EB3E: using guessed type char byte_E7EB3E;
-// E7EB3F: using guessed type char byte_E7EB3F;
-// E7EB48: using guessed type int dword_E7EB48;
-// E7EB68: using guessed type float flt_E7EB68;
-// E7EB6C: using guessed type float flt_E7EB6C;
-// E7EB74: using guessed type float flt_E7EB74;
-// E7EB78: using guessed type float flt_E7EB78;
-// E7EB7C: using guessed type float flt_E7EB7C;
-// E7EB80: using guessed type float flt_E7EB80;
-// E7EB8C: using guessed type char byte_E7EB8C;
-// E7EB8D: using guessed type char byte_E7EB8D;
-// E7EB8E: using guessed type char byte_E7EB8E;
-// E7EB8F: using guessed type char byte_E7EB8F;
-// E7EB94: using guessed type float flt_E7EB94;
-// E7EB98: using guessed type int dword_E7EB98;
-// E7EBB8: using guessed type float flt_E7EBB8;
-// E7EBBC: using guessed type float flt_E7EBBC;
-// E7EBC4: using guessed type float flt_E7EBC4;
-// E7EBC8: using guessed type float flt_E7EBC8;
-// E7EBCC: using guessed type float flt_E7EBCC;
-// E7EBD0: using guessed type float flt_E7EBD0;
-// E7EBDC: using guessed type char byte_E7EBDC;
-// E7EBDD: using guessed type char byte_E7EBDD;
-// E7EBDE: using guessed type char byte_E7EBDE;
-// E7EBDF: using guessed type char byte_E7EBDF;
-// E7EBE8: using guessed type int dword_E7EBE8;
-// E7EC08: using guessed type float flt_E7EC08;
-// E7EC0C: using guessed type float flt_E7EC0C;
-// E7EC14: using guessed type float flt_E7EC14;
-// E7EC18: using guessed type float flt_E7EC18;
-// E7EC1C: using guessed type float flt_E7EC1C;
-// E7EC20: using guessed type float flt_E7EC20;
-// E7EC2C: using guessed type char byte_E7EC2C;
-// E7EC2D: using guessed type char byte_E7EC2D;
-// E7EC2E: using guessed type char byte_E7EC2E;
-// E7EC2F: using guessed type char byte_E7EC2F;
-// E7EC34: using guessed type float flt_E7EC34;
-// E7EC38: using guessed type int dword_E7EC38;
-// E7EF78: using guessed type float flt_E7EF78;
-// E7EF7C: using guessed type float flt_E7EF7C;
-// E7EF84: using guessed type float flt_E7EF84;
-// E7EF88: using guessed type float flt_E7EF88;
-// E7EF9C: using guessed type char byte_E7EF9C;
-// E7EF9D: using guessed type char byte_E7EF9D;
-// E7EF9E: using guessed type char byte_E7EF9E;
-// E7EF9F: using guessed type char byte_E7EF9F;
-// E7EFA8: using guessed type int dword_E7EFA8;
-// E7EFC8: using guessed type float flt_E7EFC8[];
-// E7EFCC: using guessed type float flt_E7EFCC[];
-// E7EFF8: using guessed type int dword_E7EFF8[];
-// E7EFFC: using guessed type int dword_E7EFFC[];
-// E7F338: using guessed type float flt_E7F338[];
-// E7F33C: using guessed type float flt_E7F33C[];
-// E7F368: using guessed type int dword_E7F368[];
-// E7F36C: using guessed type int dword_E7F36C[];
-// E7F838: using guessed type float flt_E7F838[];
-// E7F83C: using guessed type float flt_E7F83C[];
-// E7F868: using guessed type int dword_E7F868[];
-// E7F86C: using guessed type int dword_E7F86C[];
-// E86368: using guessed type float flt_E86368;
-// E8636C: using guessed type float flt_E8636C;
-// E86374: using guessed type float flt_E86374;
-// E86378: using guessed type float flt_E86378;
-// E8637C: using guessed type float flt_E8637C;
-// E86380: using guessed type float flt_E86380;
-// E8638C: using guessed type char byte_E8638C;
-// E8638D: using guessed type char byte_E8638D;
-// E8638E: using guessed type char byte_E8638E;
-// E8638F: using guessed type char byte_E8638F;
-// E86398: using guessed type int dword_E86398;
-// E863B8: using guessed type float flt_E863B8;
-// E863BC: using guessed type float flt_E863BC;
-// E863C4: using guessed type float flt_E863C4;
-// E863C8: using guessed type float flt_E863C8;
-// E863CC: using guessed type float flt_E863CC;
-// E863D0: using guessed type float flt_E863D0;
-// E863DC: using guessed type char byte_E863DC;
-// E863DD: using guessed type char byte_E863DD;
-// E863DE: using guessed type char byte_E863DE;
-// E863DF: using guessed type char byte_E863DF;
-// E863E8: using guessed type int dword_E863E8;
-// E86408: using guessed type float flt_E86408;
-// E8640C: using guessed type float flt_E8640C;
-// E86414: using guessed type float flt_E86414;
-// E86418: using guessed type float flt_E86418;
-// E8641C: using guessed type float flt_E8641C;
-// E86420: using guessed type float flt_E86420;
-// E8642C: using guessed type char byte_E8642C;
-// E8642D: using guessed type char byte_E8642D;
-// E8642E: using guessed type char byte_E8642E;
-// E8642F: using guessed type char byte_E8642F;
-// E86438: using guessed type int dword_E86438;
-// E86458: using guessed type float flt_E86458;
-// E8645C: using guessed type float flt_E8645C;
-// E86464: using guessed type float flt_E86464;
-// E86468: using guessed type float flt_E86468;
-// E8646C: using guessed type float flt_E8646C;
-// E86470: using guessed type float flt_E86470;
-// E8647C: using guessed type char byte_E8647C;
-// E8647D: using guessed type char byte_E8647D;
-// E8647E: using guessed type char byte_E8647E;
-// E8647F: using guessed type char byte_E8647F;
-// E86488: using guessed type int dword_E86488;
-// E86828: using guessed type float flt_E86828[216];
-// E86B88: using guessed type float flt_E86B88;
-// E86B8C: using guessed type float flt_E86B8C;
-// E86B94: using guessed type float flt_E86B94;
-// E86B98: using guessed type float flt_E86B98;
-// E86B9C: using guessed type float flt_E86B9C;
-// E86BA0: using guessed type float flt_E86BA0;
-// E86BAC: using guessed type char byte_E86BAC;
-// E86BAD: using guessed type char byte_E86BAD;
-// E86BAE: using guessed type char byte_E86BAE;
-// E86BAF: using guessed type char byte_E86BAF;
-// E86BB4: using guessed type float flt_E86BB4;
-// E86BB8: using guessed type int dword_E86BB8;
-// E86BD8: using guessed type float flt_E86BD8;
-// E86BDC: using guessed type float flt_E86BDC;
-// E86BE4: using guessed type float flt_E86BE4;
-// E86BE8: using guessed type float flt_E86BE8;
-// E86BEC: using guessed type float flt_E86BEC;
-// E86BF0: using guessed type float flt_E86BF0;
-// E86BFC: using guessed type char byte_E86BFC;
-// E86BFD: using guessed type char byte_E86BFD;
-// E86BFE: using guessed type char byte_E86BFE;
-// E86BFF: using guessed type char byte_E86BFF;
-// E86C04: using guessed type float flt_E86C04;
-// E86C08: using guessed type int dword_E86C08;
-// E86C28: using guessed type float flt_E86C28;
-// E86C2C: using guessed type float flt_E86C2C;
-// E86C34: using guessed type float flt_E86C34;
-// E86C38: using guessed type float flt_E86C38;
-// E86C3C: using guessed type float flt_E86C3C;
-// E86C40: using guessed type float flt_E86C40;
-// E86C4C: using guessed type char byte_E86C4C;
-// E86C4D: using guessed type char byte_E86C4D;
-// E86C4E: using guessed type char byte_E86C4E;
-// E86C4F: using guessed type char byte_E86C4F;
-// E86C54: using guessed type float flt_E86C54;
-// E86C58: using guessed type int dword_E86C58;
-// E86C78: using guessed type float flt_E86C78;
-// E86C7C: using guessed type float flt_E86C7C;
-// E86C84: using guessed type float flt_E86C84;
-// E86C88: using guessed type float flt_E86C88;
-// E86C8C: using guessed type float flt_E86C8C;
-// E86C90: using guessed type float flt_E86C90;
-// E86C9C: using guessed type char byte_E86C9C;
-// E86C9D: using guessed type char byte_E86C9D;
-// E86C9E: using guessed type char byte_E86C9E;
-// E86C9F: using guessed type char byte_E86C9F;
-// E86CA4: using guessed type float flt_E86CA4;
-// E86CA8: using guessed type int dword_E86CA8;
-// E86CC8: using guessed type float flt_E86CC8;
-// E86CCC: using guessed type float flt_E86CCC;
-// E86CD4: using guessed type float flt_E86CD4;
-// E86CD8: using guessed type float flt_E86CD8;
-// E86CEC: using guessed type char byte_E86CEC;
-// E86CED: using guessed type __int16 word_E86CED;
-// E86CEF: using guessed type char byte_E86CEF;
-// E86CF8: using guessed type int dword_E86CF8;
 
 //======================================================================
 // cQlocLeaderboards::a_9ECE90
 // FO: 0x005EADE0 | RVA: 0x005EB9E0 | VA: 0x009EB9E0 | address: VERIFIED
 // 1.1.0 FO: 0x005EC290 | RVA: 0x005ECE90 | VA: 0x009ECE90 | code: same
 // called by: titleMain
+// call: __thiscall
 //======================================================================
-int __thiscall cQlocLeaderboards::a_9ECE90(cQlocLeaderboards *this)
+int cQlocLeaderboards::a_9ECE90(cQlocLeaderboards *this)
 {
-  uint32_t osTickCount_Init_C; // edi
-  uint32_t v3; // eax
-  double v4; // st7
-  signed __int8 flags_16E; // al
-  uint8_t v6; // al
-  bool v7; // zf
-  uint8_t v8; // al
-  uint8_t v9; // cl
-  uint8_t v10; // al
-  uint8_t v11; // al
-  uint8_t v12; // al
-  cQloc *Qloc; // eax
-  float v15; // [esp+Ch] [ebp-8h]
-  float v16; // [esp+Ch] [ebp-8h]
-  float v17; // [esp+Ch] [ebp-8h]
-  float v18; // [esp+10h] [ebp-4h]
-  int savedregs; // [esp+14h] [ebp+0h] BYREF
+  uint32_t osTickCount_Init;
+  uint32_t oSGetTickRet;
+  double v4;
+  int8_t flags;
+  uint8_t v6;
+  bool flag;
+  uint8_t v8;
+  uint8_t v9;
+  uint8_t v10;
+  uint8_t v11;
+  uint8_t v12;
+  cQloc *Qloc;
+  float v15;
+  float v16;
+  float v17;
+  float v18;
+  int savedregs;
 
-  osTickCount_Init_C = this->osTickCount_Init_C;
-  v3 = OSGetTick();
-  this->osTickCount_Init_C = v3;
-  v18 = (double)(v3 - osTickCount_Init_C) / 1000.0;
+  osTickCount_Init = this->osTickCount_Init_C;
+  oSGetTickRet = OSGetTick();
+  this->osTickCount_Init_C = oSGetTickRet;
+  v18 = (double)(oSGetTickRet - osTickCount_Init) / 1000.0;
   v4 = v18;
   v15 = v18 * 2.0 + this->field_148;
   this->field_148 = v15;
@@ -5645,8 +5308,8 @@ int __thiscall cQlocLeaderboards::a_9ECE90(cQlocLeaderboards *this)
     this->field_148 = v15 - 2.0;
   if ( this->field_158 > 0.0 )
     this->field_158 = this->field_158 - v4;
-  flags_16E = this->flags_16E;
-  if ( (flags_16E & 0x40) != 0 && flags_16E >= 0 && !this->field_16A && !this->field_16B )
+  flags = this->flags_16E;
+  if ( (flags & 0x40) != 0 && flags >= 0 && !this->field_16A && !this->field_16B )
   {
     v16 = v4 + this->field_150;
     this->field_150 = v16;
@@ -5677,14 +5340,14 @@ int __thiscall cQlocLeaderboards::a_9ECE90(cQlocLeaderboards *this)
   cQlocLeaderboards::sub_9E4E40(this, (int)&savedregs, SLODWORD(v18));
   if ( this->field_16A )
   {
-    *(_WORD *)&this->field_16F = 0x5555;
+    *(uint16_t *)&this->field_16F = 0x5555;
   }
   else
   {
     v6 = this->field_16F & 0xCC | 0x22;
-    v7 = this->field_163 == 0;
+    flag = this->field_163 == 0;
     this->field_16F = v6;
-    if ( v7 )
+    if ( flag )
       v8 = v6 & 0xF3 | 8;
     else
       v8 = v6 & 0xF3 | 4;
@@ -5699,9 +5362,9 @@ int __thiscall cQlocLeaderboards::a_9ECE90(cQlocLeaderboards *this)
     }
     else
     {
-      v7 = (this->flags_16E & 0x40) == 0;
+      flag = (this->flags_16E & 0x40) == 0;
       this->field_16F = this->field_16F & 0x3F | 0x80;
-      if ( v7 && this->field_118 > 0 )
+      if ( flag && this->field_118 > 0 )
         v11 = v10 & 0xFC | 2;
       else
         v11 = v10 & 0xFC | 1;
@@ -5730,8 +5393,9 @@ int __thiscall cQlocLeaderboards::a_9ECE90(cQlocLeaderboards *this)
 // 1.1.0 FO: 0x005EC5C0 | RVA: 0x005ED1C0 | VA: 0x009ED1C0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall clear6Fields_5EBD10(_DWORD *this)
+int clear6Fields_5EBD10(uint32_t *this)
 {
   *this = 0;
   *(this + 1) = 0;
@@ -5759,10 +5423,11 @@ char true_5ED1E0()
 // 1.1.0 FO: 0x005EC5F0 | RVA: 0x005ED1F0 | VA: 0x009ED1F0 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: call_InitAsyncObject_5EC230, call_InitAsyncObject_5EC310
+// call: __thiscall
 //======================================================================
-bool __thiscall InitAsyncObject(_DWORD *this)
+bool InitAsyncObject(uint32_t *this)
 {
-  HANDLE EventA; // eax
+  HANDLE EventA;
 
   *this = 0;
   this[1] = 0;
@@ -5780,24 +5445,25 @@ bool __thiscall InitAsyncObject(_DWORD *this)
 // 1.1.0 FO: 0x005EC630 | RVA: 0x005ED230 | VA: 0x009ED230 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: Close_File_And_Return_Size, Close_File_With_Size_Check, InitEventHandler, ProcessObjectAction, ProcessObjectState, State_Process, call_CloseFileHandle_5EC6F0, call_CloseFileHandle_5EC720 (+8 more)
+// call: __thiscall
 //======================================================================
-int __thiscall CloseFileHandle(void *this)
+int CloseFileHandle(void *this)
 {
-  int result; // eax
+  int result;
 
-  result = *((_DWORD *)this + 4);
+  result = *((uint32_t *)this + 4);
   if ( result )
   {
     if ( result != 0xFFFFFFFF )
     {
       CloseHandle(*((HANDLE *)this + 4));
       result = 0;
-      *(_DWORD *)this = 0;
-      *((_DWORD *)this + 1) = 0;
-      *((_DWORD *)this + 2) = 0;
-      *((_DWORD *)this + 3) = 0;
-      *((_DWORD *)this + 4) = 0;
-      *((_DWORD *)this + 5) = 0;
+      *(uint32_t *)this = 0;
+      *((uint32_t *)this + 1) = 0;
+      *((uint32_t *)this + 2) = 0;
+      *((uint32_t *)this + 3) = 0;
+      *((uint32_t *)this + 4) = 0;
+      *((uint32_t *)this + 5) = 0;
     }
   }
   return result;
@@ -5825,6 +5491,4 @@ void dynInit_flt_E86D98_plusPi_703010()
 {
   flt_E86D98 = flt_82F340 + 3.141592741012573;
 }
-// 82F340: using guessed type float flt_82F340;
-// E86D98: using guessed type float flt_E86D98;
 

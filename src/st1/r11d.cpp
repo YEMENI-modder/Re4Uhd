@@ -16,11 +16,11 @@ char byte_87D065; // weak | EXE VA 0x00C797E5 (1.1.0: 0x00C7D065) VERIFIED
 // 1.1.0 FO: 0x004B6A80 | RVA: 0x004B7680 | VA: 0x008B7680 | code: same
 // address taken by: R11dInit
 //======================================================================
-void __cdecl r11d_checkIronDoorKeyUse()
+void r11d_checkIronDoorKeyUse()
 {
-  EMINFO_DATA *pEmi_4F30; // eax
+  EMINFO_DATA *pEmi;
 
-  while ( !cItemMgr::check(&ItemMgr, 0x8Cu) )
+  while ( !cItemMgr::check(&ItemMgr, ITEM_KEY_TO_BARRIER) )
     SceSleep(1u);
   pG->Flags_KEY_LOCK_0_52EC[0] |= KYF_R11D_IRON_DOOR;
   SceUpCut(2, 0xFFFFFFFF, 2, UP_CUT_ATTR_NONE);
@@ -28,9 +28,9 @@ void __cdecl r11d_checkIronDoorKeyUse()
   cGameSave::save(&GameSave, pSaveData, 0xFFFFFFFF);
   if ( pG->pEmi_4F30 )
   {
-    pEmi_4F30 = pG->pEmi_4F30;
-    if ( pEmi_4F30->Data_8[0x34].WorkType_0 == 5 )
-      pEmi_4F30->Data_8[0x34].WorkType_0 = 0;
+    pEmi = pG->pEmi_4F30;
+    if ( pEmi->Data_8[0x34].WorkType_0 == 5 )
+      pEmi->Data_8[0x34].WorkType_0 = 0;
   }
 }
 
@@ -42,7 +42,7 @@ void __cdecl r11d_checkIronDoorKeyUse()
 //======================================================================
 void r11d_checkIronDoor()
 {
-  if ( cItemMgr::num_0(&ItemMgr, 0x8Cu) )
+  if ( cItemMgr::num_0(&ItemMgr, ITEM_KEY_TO_BARRIER) )
   {
     SndCall(6u, 3u, 0, 0, 0, 0);
     SubScreenOpen(SS_OPEN_ITEM, SS_ATTR_EVENT);
@@ -60,18 +60,18 @@ void r11d_checkIronDoor()
 // 1.1.0 FO: 0x004B6BB0 | RVA: 0x004B77B0 | VA: 0x008B77B0 | code: same
 // address taken by: r11d_appearBigSister
 //======================================================================
-void __cdecl r11d_checkEmDead()
+void r11d_checkEmDead()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  R11D_WORK_mb *v1; // ecx
+  ROOM_SAVE_DATA *RoomSavePtr;
+  R11D_WORK_mb *r11dWork;
 
   while ( !SceAtItemFlgCk_0(0x80u) )
     SceSleep(1u);
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x8000000u;
-  v1 = g_R11d_work;
+  r11dWork = g_R11d_work;
   g_R11d_work->modInfo_24->be_flag_4 &= ~8u;
-  EffectEspDelete(ESP_CORE_FLAG_NONE, v1->espCoreKind_0, 0, 0);
+  EffectEspDelete(ESP_CORE_FLAG_NONE, r11dWork->espCoreKind_0, 0, 0);
   EffectEspgenDelete(ESP_CORE_FLAG_NONE, g_R11d_work->espCoreKind_0, 0);
   EffectEfmDelete(ESP_CORE_FLAG_NONE, g_R11d_work->espCoreKind_0, 0);
 }
@@ -82,22 +82,22 @@ void __cdecl r11d_checkEmDead()
 // 1.1.0 FO: 0x004B6C60 | RVA: 0x004B7860 | VA: 0x008B7860 | code: same
 // called by: r11d_execEmAppear, r11d_execEmAppear_end, r11d_setEmSister
 //======================================================================
-unsigned __int8 r11d_appearBigSister()
+uint8_t r11d_appearBigSister()
 {
-  R11D_WORK_mb *v0; // ecx
-  unsigned __int8 result; // al
-  cObj00 *v2; // esi
-  cEm *Ptr; // eax
-  cModelInfo *v4; // eax
-  R11D_WORK_mb *v5; // ecx
-  uint8_t v6; // al
-  Vec pos; // [esp+0h] [ebp-1Ch] BYREF
-  Vec ang; // [esp+Ch] [ebp-10h] BYREF
+  R11D_WORK_mb *r11dWork;
+  uint8_t result;
+  cObj00 *obj00;
+  cEm *Ptr;
+  cModelInfo *modelInfo;
+  R11D_WORK_mb *r11dWork2;
+  uint8_t espPullCoreKindRet;
+  Vec pos;
+  Vec ang;
 
   cEmWrap::setEm(&g_R11d_work->emWrap_bigSister_4, 0xE6u, 0xFFFFFFFF, 0, 1, 1);
-  v0 = g_R11d_work;
+  r11dWork = g_R11d_work;
   pG->Flags_ROOM_0_174[0] |= 0x80000000;
-  result = cEmWrap::isAlive(&v0->emWrap_bigSister_4);
+  result = cEmWrap::isAlive(&r11dWork->emWrap_bigSister_4);
   if ( result )
   {
     pos.x = 0.0;
@@ -106,26 +106,26 @@ unsigned __int8 r11d_appearBigSister()
     ang.x = 0.0;
     ang.y = 0.0;
     ang.z = 0.0;
-    v2 = SetObj00(
+    obj00 = SetObj00(
            (cModelData *)((char *)pG->pCore_48 + pG->pCore_48[8]),
            (uint32_t)pG->pCore_48 + pG->pCore_48[9],
            &pos,
            &ang);
     Ptr = cEmWrap::getPtr(&g_R11d_work->emWrap_bigSister_4);
-    OyaSetObj00(v2, Ptr, 2u);
-    v2->setNoSuspend(v2, 1);
-    v4 = cModInfoMgr::create(
+    OyaSetObj00(obj00, Ptr, 2u);
+    obj00->setNoSuspend(obj00, 1);
+    modelInfo = cModInfoMgr::create(
            &ModInfoMgr,
            (cModelData *)((char *)pG->pRoom_40 + pG->pRoom_40[0x21]),
            (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x22]);
-    v5 = g_R11d_work;
-    g_R11d_work->modInfo_24 = v4;
-    if ( v4 )
-      cEmWrap::addModel(&v5->emWrap_bigSister_4, v4);
-    v6 = EspPullCoreKind();
-    g_R11d_work->espCoreKind_0 = v6;
-    EstSet_0(v2, 0xFFFFFFFF, 0, 0, 0, 0x2Du, ESP_CORE_FLAG_NO_DELETE|ESP_CORE_FLAG_NO_SUSPEND, v6, 0, 0);
-    return (unsigned __int8)SceExec(0x14u, r11d_checkEmDead, 0, 0, SCE_PRIO_2, 0);
+    r11dWork2 = g_R11d_work;
+    g_R11d_work->modInfo_24 = modelInfo;
+    if ( modelInfo )
+      cEmWrap::addModel(&r11dWork2->emWrap_bigSister_4, modelInfo);
+    espPullCoreKindRet = EspPullCoreKind();
+    g_R11d_work->espCoreKind_0 = espPullCoreKindRet;
+    EstSet_0(obj00, 0xFFFFFFFF, 0, 0, 0, 0x2Du, ESP_CORE_FLAG_NO_DELETE|ESP_CORE_FLAG_NO_SUSPEND, espPullCoreKindRet, 0, 0);
+    return (uint8_t)SceExec(0x14u, r11d_checkEmDead, 0, 0, SCE_PRIO_2, 0);
   }
   return result;
 }
@@ -138,10 +138,10 @@ unsigned __int8 r11d_appearBigSister()
 //======================================================================
 void r11d_appearLittleSister()
 {
-  cEm *Ptr; // eax
-  cObjScr *ObjPtr; // eax
-  cObjScr *v2; // eax
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  cEm *Ptr;
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  ROOM_SAVE_DATA *RoomSavePtr;
 
   if ( cEmWrap::setEm(&g_R11d_work->emWrap_littleSister_10, 0xECu, 0xFFFFFFFF, 0, 1, 1) == 1 )
   {
@@ -152,8 +152,8 @@ void r11d_appearLittleSister()
   pG->Flags_ROOM_0_174[0] |= 0x40000000u;
   ObjPtr = SmdGetObjPtr(0x32);
   ObjPtr->be_flag_4 &= ~2u;
-  v2 = SmdGetObjPtr(0x1A);
-  v2->be_flag_4 |= 2u;
+  scrObj = SmdGetObjPtr(0x1A);
+  scrObj->be_flag_4 |= 2u;
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x4000000) == 0 )
   {
     RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
@@ -185,14 +185,15 @@ void r11d_setEmSister()
 // FO: 0x004B5D30 | RVA: 0x004B6930 | VA: 0x008B6930 | address: VERIFIED
 // 1.1.0 FO: 0x004B6FA0 | RVA: 0x004B7BA0 | VA: 0x008B7BA0 | code: same
 // called by: r11d_execHide0, r11d_execHide1, r11d_execHide2
+// call: void __usercall r11d_execHide_main(int a1@<eax>, int a2)
 //======================================================================
-void __usercall r11d_execHide_main(int a1@<eax>, int a2)
+void r11d_execHide_main(int idx2, int a2)
 {
-  cObjScr *ObjPtr; // esi
-  double i; // st7
-  float j; // [esp+Ch] [ebp+8h]
+  cObjScr *ObjPtr;
+  double i;
+  float j;
 
-  ObjPtr = SmdGetObjPtr(a1);
+  ObjPtr = SmdGetObjPtr(idx2);
   ObjPtr->be_flag_4 |= 0x20u;
   if ( a2 )
   {
@@ -225,10 +226,10 @@ void __usercall r11d_execHide_main(int a1@<eax>, int a2)
 // 1.1.0 FO: 0x004B7160 | RVA: 0x004B7D60 | VA: 0x008B7D60 | code: same
 // address taken by: R11dInit
 //======================================================================
-void __cdecl r11d_execHide0(int a1)
+void r11d_execHide0(int a1)
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  ROOM_SAVE_DATA *v2; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
+  ROOM_SAVE_DATA *roomSave;
 
   if ( !a1 )
   {
@@ -240,17 +241,16 @@ void __cdecl r11d_execHide0(int a1)
       r11d_execHide_main(0x23, 0);
       return;
     }
-    if ( (unsigned __int8)++byte_87D065 >= 8u )
+    if ( (uint8_t)++byte_87D065 >= 8u )
     {
-      v2 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-      v2->save_flg_4[0] &= ~0x40000000u;
+      roomSave = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
+      roomSave->save_flg_4[0] &= ~0x40000000u;
       byte_87D065 = 0;
     }
     SceAtPtr(3u)->EventParameters_5C.buffer[0x34] = 0xC;
   }
   r11d_execHide_main(0x23, a1);
 }
-// 87D065: using guessed type char byte_87D065;
 
 //======================================================================
 // r11d_execHide1
@@ -258,7 +258,7 @@ void __cdecl r11d_execHide0(int a1)
 // 1.1.0 FO: 0x004B7260 | RVA: 0x004B7E60 | VA: 0x008B7E60 | code: same
 // address taken by: R11dInit
 //======================================================================
-void __cdecl r11d_execHide1(int a1)
+void r11d_execHide1(int a1)
 {
   r11d_execHide_main(0x27, a1);
 }
@@ -269,7 +269,7 @@ void __cdecl r11d_execHide1(int a1)
 // 1.1.0 FO: 0x004B7280 | RVA: 0x004B7E80 | VA: 0x008B7E80 | code: same
 // address taken by: R11dInit
 //======================================================================
-void __cdecl r11d_execHide2(int a1)
+void r11d_execHide2(int a1)
 {
   r11d_execHide_main(0x25, a1);
 }
@@ -300,12 +300,12 @@ void r11d_checkDoor()
 // 1.1.0 FO: 0x004B7350 | RVA: 0x004B7F50 | VA: 0x008B7F50 | code: same
 // address taken by: R11dInit
 //======================================================================
-void __cdecl r11d_checkEmReset()
+void r11d_checkEmReset()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  int v1; // esi
-  _DWORD v2[2]; // [esp+4h] [ebp-10h]
-  __int16 v3; // [esp+Ch] [ebp-8h]
+  ROOM_SAVE_DATA *RoomSavePtr;
+  int v1;
+  uint32_t v2[2];
+  int16_t v3;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x80000000;
@@ -318,7 +318,7 @@ void __cdecl r11d_checkEmReset()
     do
       SceSleep(1u);
     while ( SceCountEmAlive(0x10, 0x20) >= 0xB );
-    setEm(*((unsigned __int8 *)v2 + v1++), 0xFFFFFFFF, 0, 1, 1);
+    setEm(*((uint8_t *)v2 + v1++), 0xFFFFFFFF, 0, 1, 1);
     if ( v1 == 0xA )
       break;
     SceSleep(0x3Cu);
@@ -331,44 +331,44 @@ void __cdecl r11d_checkEmReset()
 // 1.1.0 FO: 0x004B7410 | RVA: 0x004B8010 | VA: 0x008B8010 | code: same
 // address taken by: R11dInit, r11d_execShowView_end
 //======================================================================
-void __cdecl __noreturn r11d_ThunderMove()
+void r11d_ThunderMove()
 {
-  uint8_t v0; // al
-  GLOBAL_WK *v1; // ecx
-  int v2; // eax
-  double v3; // st7
-  float v4; // [esp+4h] [ebp-8h]
-  float v5; // [esp+4h] [ebp-8h]
-  int v6; // [esp+4h] [ebp-8h]
-  float v7; // [esp+8h] [ebp-4h]
-  float v8; // [esp+8h] [ebp-4h]
+  uint8_t rndRet;
+  GLOBAL_WK *game;
+  int v2;
+  double v3;
+  float v4;
+  float deltaTime;
+  int v6;
+  float v7;
+  float v8;
 
   SceSleep(1u);
-  v0 = Rnd();
-  v1 = pG;
-  v2 = 5 * (v0 % 0x1E) + 0x5A;
+  rndRet = Rnd();
+  game = pG;
+  v2 = 5 * (rndRet % 0x1E) + 0x5A;
   v7 = (float)v2;
   if ( v2 > 1 )
     v7 = 1.0 - pG->deltaTime_70 + v7;
   while ( 1 )
   {
-    if ( (v1->Flags_ROOM_0_174[0] & 0x20000000) != 0 )
+    if ( (game->Flags_ROOM_0_174[0] & 0x20000000) != 0 )
     {
       do
       {
         SceSleep(1u);
-        v1 = pG;
+        game = pG;
       }
       while ( (pG->Flags_ROOM_0_174[0] & 0x20000000) != 0 );
     }
     v3 = v7;
-    v4 = v1->deltaTime_70 + 0.0;
+    v4 = game->deltaTime_70 + 0.0;
     if ( v4 > (double)v7 )
     {
-      v5 = 0.0 - v1->deltaTime_70;
-      if ( v5 < v3 )
+      deltaTime = 0.0 - game->deltaTime_70;
+      if ( deltaTime < v3 )
       {
-        if ( (v1->Flags_STATUS_1_5020[0] & STA_CAMERA_IN_ROOM) == 0 )
+        if ( (game->Flags_STATUS_1_5020[0] & STA_CAMERA_IN_ROOM) == 0 )
           EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 1u, ESP_CORE_FLAG_NO_SUSPEND, 0, 0, 0);
         v6 = 5 * (Rnd() % 0x1E) + 0x5A;
         v8 = (float)v6;
@@ -376,12 +376,12 @@ void __cdecl __noreturn r11d_ThunderMove()
           v8 = 1.0 - pG->deltaTime_70 + v8;
         SceSndCallThunder();
         v3 = v8;
-        v1 = pG;
+        game = pG;
       }
     }
-    v7 = v3 - v1->deltaTime_70;
+    v7 = v3 - game->deltaTime_70;
     SceSleep(1u);
-    v1 = pG;
+    game = pG;
   }
 }
 
@@ -391,10 +391,10 @@ void __cdecl __noreturn r11d_ThunderMove()
 // 1.1.0 FO: 0x004B7590 | RVA: 0x004B8190 | VA: 0x008B8190 | code: same
 // address taken by: R11dInit, r11d_execShowView_end
 //======================================================================
-void __cdecl __noreturn r11d_str_check()
+void r11d_str_check()
 {
-  char i; // bl
-  float v1; // [esp+4h] [ebp-4h] BYREF
+  char i;
+  float v1;
 
   for ( i = 0; ; i = 1 )
   {
@@ -421,16 +421,16 @@ LABEL_8:
 // 1.1.0 FO: 0x004B7610 | RVA: 0x004B8210 | VA: 0x008B8210 | code: same
 // called by: r11d_execEmAppear
 //======================================================================
-void __cdecl r11d_execEmAppear_end()
+void r11d_execEmAppear_end()
 {
-  uint8_t espCoreKind_1; // al
-  unsigned int i; // esi
-  cEm *Ptr; // eax
-  unsigned int j; // esi
-  cEmWrap v4; // [esp+0h] [ebp-64h] BYREF
-  cEm *ppEm; // [esp+Ch] [ebp-58h] BYREF
-  int no[11]; // [esp+10h] [ebp-54h]
-  _DWORD v7[9]; // [esp+3Ch] [ebp-28h]
+  uint8_t espCoreKind;
+  uint32_t i;
+  cEm *Ptr;
+  uint32_t j;
+  cEmWrap v4;
+  cEm *ppEm;
+  int no[11];
+  uint32_t v7[9];
 
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x8000000) == 0
     && (pG->Flags_ROOM_0_174[0] & 0x80000000) == 0 )
@@ -439,10 +439,10 @@ void __cdecl r11d_execEmAppear_end()
   }
   if ( (pG->Flags_ROOM_0_174[0] & 0x40000000) == 0 )
     r11d_appearLittleSister();
-  espCoreKind_1 = g_R11d_work->espCoreKind_1;
-  if ( espCoreKind_1 )
+  espCoreKind = g_R11d_work->espCoreKind_1;
+  if ( espCoreKind )
   {
-    EffectEspDelete(ESP_CORE_FLAG_NONE, espCoreKind_1, 0, 0);
+    EffectEspDelete(ESP_CORE_FLAG_NONE, espCoreKind, 0, 0);
     EffectEspgenDelete(ESP_CORE_FLAG_NONE, g_R11d_work->espCoreKind_1, 0);
     EffectEfmDelete(ESP_CORE_FLAG_NONE, g_R11d_work->espCoreKind_1, 0);
   }
@@ -503,8 +503,8 @@ void __cdecl r11d_execEmAppear_end()
 //======================================================================
 void r11d_execEmAppear()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  uint8_t v1; // al
+  ROOM_SAVE_DATA *RoomSavePtr;
+  uint8_t espPullCoreKindRet;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x10000000u;
@@ -525,9 +525,9 @@ void r11d_execEmAppear()
   SndStrReq_0(g_R11d_work->SndHandleId_EmAppear_20, 2, 0, 0);
   r11d_appearBigSister();
   cEmWrap::setNoSuspend(&g_R11d_work->emWrap_bigSister_4, 1u);
-  v1 = EspPullCoreKind();
-  g_R11d_work->espCoreKind_1 = v1;
-  EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 9u, ESP_CORE_FLAG_NO_SUSPEND, v1, 0, 0);
+  espPullCoreKindRet = EspPullCoreKind();
+  g_R11d_work->espCoreKind_1 = espPullCoreKindRet;
+  EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 9u, ESP_CORE_FLAG_NO_SUSPEND, espPullCoreKindRet, 0, 0);
   CameraControl::CutCall(&CamCtrl, 4);
   while ( !CameraControl::IsMotionEnd(&CamCtrl) )
     SceSleep(1u);
@@ -564,7 +564,7 @@ void r11d_execEmAppear()
 // 1.1.0 FO: 0x004B7CF0 | RVA: 0x004B88F0 | VA: 0x008B88F0 | code: same
 // called by: r11d_execShowView
 //======================================================================
-void __cdecl r11d_execShowView_end()
+void r11d_execShowView_end()
 {
   EffectEspDelete(ESP_CORE_FLAG_NONE, g_R11d_work->espCoreKind_execShowView_2, 0, 0);
   EffectEspgenDelete(ESP_CORE_FLAG_NONE, g_R11d_work->espCoreKind_execShowView_2, 0);
@@ -583,10 +583,10 @@ void __cdecl r11d_execShowView_end()
 // 1.1.0 FO: 0x004B7DC0 | RVA: 0x004B89C0 | VA: 0x008B89C0 | code: same
 // address taken by: R11dInit
 //======================================================================
-void __cdecl r11d_execShowView()
+void r11d_execShowView()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  uint8_t v1; // al
+  ROOM_SAVE_DATA *RoomSavePtr;
+  uint8_t espPullCoreKindRet;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x20000000u;
@@ -594,9 +594,9 @@ void __cdecl r11d_execShowView()
   SceSetEventCancel(1, r11d_execShowView_end, 0, 0xFFFFFFFF, 1);
   SceEventStart(1);
   pG->Flags_STATUS_1_5020[0] &= ~STA_SUSPEND;
-  v1 = EspPullCoreKind();
-  g_R11d_work->espCoreKind_execShowView_2 = v1;
-  EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 3u, ESP_CORE_FLAG_NO_SUSPEND, v1, 0, 0);
+  espPullCoreKindRet = EspPullCoreKind();
+  g_R11d_work->espCoreKind_execShowView_2 = espPullCoreKindRet;
+  EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 3u, ESP_CORE_FLAG_NO_SUSPEND, espPullCoreKindRet, 0, 0);
   CameraControl::CutCall(&CamCtrl, 2);
   while ( !CameraControl::IsMotionEnd(&CamCtrl) )
     SceSleep(1u);
@@ -612,25 +612,25 @@ void __cdecl r11d_execShowView()
 // 1.1.0 FO: 0x004B7F00 | RVA: 0x004B8B00 | VA: 0x008B8B00 | code: same
 // address taken by: prologSt1
 //======================================================================
-void __cdecl R11dInit()
+void R11dInit()
 {
-  uint8_t EmIdFromList; // al
-  cObjScr *ObjPtr; // eax
-  cObjScr *v2; // eax
-  EMINFO_DATA *pEmi_4F30; // eax
-  SCE_AT_DATA *v4; // eax
-  SCE_AT_DATA *v5; // eax
-  SCE_AT_DATA *v6; // eax
-  SCE_AT_DATA *v7; // eax
-  SCE_AT_DATA *v8; // eax
-  SCE_AT_DATA *v9; // eax
-  SCE_AT_DATA *v10; // eax
-  SCE_AT_DATA *v11; // eax
-  SCE_AT_DATA *v12; // eax
-  SCE_AT_DATA *v13; // eax
-  cEm *ppEm; // [esp+0h] [ebp-20h] BYREF
-  Vec pos; // [esp+4h] [ebp-1Ch] BYREF
-  Vec v16; // [esp+10h] [ebp-10h] BYREF
+  uint8_t EmIdFromList;
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  EMINFO_DATA *pEmi;
+  SCE_AT_DATA *atData;
+  SCE_AT_DATA *atData2;
+  SCE_AT_DATA *atData3;
+  SCE_AT_DATA *atData4;
+  SCE_AT_DATA *atData5;
+  SCE_AT_DATA *atData6;
+  SCE_AT_DATA *atData7;
+  SCE_AT_DATA *atData8;
+  SCE_AT_DATA *atData9;
+  SCE_AT_DATA *atData10;
+  cEm *ppEm;
+  Vec pos;
+  Vec vec2;
 
   g_R11d_work = (R11D_WORK_mb *)mem_calloc(0x5B4u, 0, 0, 1, 0xDu);
   EstSet_0(pPL, 0xFFFFFFFF, 0, 0, 3u, 1u, ESP_CORE_FLAG_NO_DELETE, 0, 0, 0);
@@ -670,17 +670,17 @@ void __cdecl R11dInit()
   }
   else
   {
-    v2 = SmdGetObjPtr(0x1A);
-    v2->be_flag_4 &= ~2u;
+    scrObj = SmdGetObjPtr(0x1A);
+    scrObj->be_flag_4 &= ~2u;
     SceAtDataSet_exec(6u, SCE_LEVEL_ANY, 0, r11d_execEmAppear, 0, 1u);
   }
   if ( (pG->Flags_KEY_LOCK_0_52EC[0] & KYF_R11D_IRON_DOOR) != 0 )
   {
     if ( pG->pEmi_4F30 )
     {
-      pEmi_4F30 = pG->pEmi_4F30;
-      if ( pEmi_4F30->Data_8[0x34].WorkType_0 == 5 )
-        pEmi_4F30->Data_8[0x34].WorkType_0 = 0;
+      pEmi = pG->pEmi_4F30;
+      if ( pEmi->Data_8[0x34].WorkType_0 == 5 )
+        pEmi->Data_8[0x34].WorkType_0 = 0;
     }
   }
   else
@@ -690,30 +690,30 @@ void __cdecl R11dInit()
     SceAtDataSet_exec(8u, SCE_LEVEL_ANY, 0, r11d_checkIronDoor, 0, 1u);
     SceExec(0x14u, r11d_checkIronDoorKeyUse, 0, 0, SCE_PRIO_2, 0);
   }
-  v4 = SceAtPtr(0xAu);
-  AreaGetCenterPos(&pos, &v4->HitData_4);
-  v5 = SceAtPtr(0xBu);
-  AreaGetCenterPos(&v16, &v5->HitData_4);
+  atData = SceAtPtr(0xAu);
+  AreaGetCenterPos(&pos, &atData->HitData_4);
+  atData2 = SceAtPtr(0xBu);
+  AreaGetCenterPos(&vec2, &atData2->HitData_4);
   cEmPatrol::SetPatrol(g_R11d_work->patrol_28, 0xE2, &pos, 2, 0, 0);
-  v6 = SceAtPtr(0xCu);
-  AreaGetCenterPos(&pos, &v6->HitData_4);
-  v7 = SceAtPtr(0xDu);
-  AreaGetCenterPos(&v16, &v7->HitData_4);
+  atData3 = SceAtPtr(0xCu);
+  AreaGetCenterPos(&pos, &atData3->HitData_4);
+  atData4 = SceAtPtr(0xDu);
+  AreaGetCenterPos(&vec2, &atData4->HitData_4);
   cEmPatrol::SetPatrol(&g_R11d_work->patrol_28[1], 0xDD, &pos, 2, 0, 0);
-  v8 = SceAtPtr(0xEu);
-  AreaGetCenterPos(&pos, &v8->HitData_4);
-  v9 = SceAtPtr(0xFu);
-  AreaGetCenterPos(&v16, &v9->HitData_4);
+  atData5 = SceAtPtr(0xEu);
+  AreaGetCenterPos(&pos, &atData5->HitData_4);
+  atData6 = SceAtPtr(0xFu);
+  AreaGetCenterPos(&vec2, &atData6->HitData_4);
   cEmPatrol::SetPatrol(&g_R11d_work->patrol_28[2], 0xE8, &pos, 2, 0, 0);
-  v10 = SceAtPtr(0x10u);
-  AreaGetCenterPos(&pos, &v10->HitData_4);
-  v11 = SceAtPtr(0x11u);
-  AreaGetCenterPos(&v16, &v11->HitData_4);
+  atData7 = SceAtPtr(0x10u);
+  AreaGetCenterPos(&pos, &atData7->HitData_4);
+  atData8 = SceAtPtr(0x11u);
+  AreaGetCenterPos(&vec2, &atData8->HitData_4);
   cEmPatrol::SetPatrol(&g_R11d_work->patrol_28[3], 0xF5, &pos, 2, 0, 0);
-  v12 = SceAtPtr(0x12u);
-  AreaGetCenterPos(&pos, &v12->HitData_4);
-  v13 = SceAtPtr(0x13u);
-  AreaGetCenterPos(&v16, &v13->HitData_4);
+  atData9 = SceAtPtr(0x12u);
+  AreaGetCenterPos(&pos, &atData9->HitData_4);
+  atData10 = SceAtPtr(0x13u);
+  AreaGetCenterPos(&vec2, &atData10->HitData_4);
   cEmPatrol::SetPatrol(&g_R11d_work->patrol_28[4], 0xE7, &pos, 2, 0, 0);
   FlrAtSetDefVal(0, 0, 3u);
   if ( getRoomEtcLadder(1u, (cObjLadder **)&ppEm, 1) )
@@ -731,6 +731,4 @@ void dynInit_flt_87D060_plusPi_7008F0()
 {
   flt_87D060 = flt_8277A0 + 3.141592741012573;
 }
-// 8277A0: using guessed type float flt_8277A0;
-// 87D060: using guessed type float flt_87D060;
 

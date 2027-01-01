@@ -25,23 +25,23 @@ float flt_87CEFC; // weak | EXE VA 0x00C7967C (1.1.0: 0x00C7CEFC) VERIFIED
 // 1.1.0 FO: 0x00488BC0 | RVA: 0x004897C0 | VA: 0x008897C0 | code: same
 // called by: nobody found
 //======================================================================
-cEmWrap *__cdecl R20cExecCageEmResetSub(int a1)
+cEmWrap *R20cExecCageEmResetSub(int a1)
 {
-  R20C_WORK_mb *v1; // eax
-  int v2; // esi
-  cEmWrap *v3; // edi
+  R20C_WORK_mb *r20cWork;
+  int v2;
+  cEmWrap *p_emWrap;
 
-  v1 = g_R20c_work;
+  r20cWork = g_R20c_work;
   v2 = dword_826DCC[g_R20c_work->field_8C];
-  v3 = &g_R20c_work->emWrap_0[v2];
-  if ( v3 )
+  p_emWrap = &g_R20c_work->emWrap_0[v2];
+  if ( p_emWrap )
   {
     cEmWrap::setFlag(&g_R20c_work->emWrap_0[v2], 1);
-    v1 = g_R20c_work;
+    r20cWork = g_R20c_work;
   }
-  v1->field_84[a1] = v2;
-  ++v1->field_8C;
-  return v3;
+  r20cWork->field_84[a1] = v2;
+  ++r20cWork->field_8C;
+  return p_emWrap;
 }
 
 //======================================================================
@@ -50,17 +50,17 @@ cEmWrap *__cdecl R20cExecCageEmResetSub(int a1)
 // 1.1.0 FO: 0x00488C20 | RVA: 0x00489820 | VA: 0x00889820 | code: same
 // address taken by: R20cExecCageEnd
 //======================================================================
-void __cdecl R20cExecCageEmReset()
+void R20cExecCageEmReset()
 {
-  int v0; // ebx
-  int v1; // edi
-  int v2; // esi
-  double i; // st7
-  R20C_WORK_mb *v4; // eax
-  int v5; // esi
-  cEmWrap *v6; // ecx
-  int v7; // [esp+0h] [ebp-8h]
-  float v8; // [esp+4h] [ebp-4h]
+  int v0;
+  int v1;
+  int v2;
+  double i;
+  R20C_WORK_mb *r20cWork;
+  int v5;
+  cEmWrap *p_emWrap;
+  int v7;
+  float i2;
 
   SceSleep(1u);
   while ( 1 )
@@ -84,23 +84,23 @@ LABEL_8:
       SceSleep(1u);
     }
     while ( v0 );
-    for ( i = 0.0; ; i = pG->deltaTime_70 + v8 )
+    for ( i = 0.0; ; i = pG->deltaTime_70 + i2 )
     {
-      v8 = i;
-      if ( v8 >= 360.0 )
+      i2 = i;
+      if ( i2 >= 360.0 )
         break;
       SceSleep(1u);
     }
-    v4 = g_R20c_work;
+    r20cWork = g_R20c_work;
     v5 = dword_826DCC[g_R20c_work->field_8C];
-    v6 = &g_R20c_work->emWrap_0[v5];
-    if ( v6 )
+    p_emWrap = &g_R20c_work->emWrap_0[v5];
+    if ( p_emWrap )
     {
-      cEmWrap::setFlag(v6, 1);
-      v4 = g_R20c_work;
+      cEmWrap::setFlag(p_emWrap, 1);
+      r20cWork = g_R20c_work;
     }
-    v4->field_84[v7] = v5;
-    if ( ++v4->field_8C >= 6 )
+    r20cWork->field_84[v7] = v5;
+    if ( ++r20cWork->field_8C >= 6 )
       break;
     SceSleep(1u);
   }
@@ -112,24 +112,24 @@ LABEL_8:
 // 1.1.0 FO: 0x00488D60 | RVA: 0x00489960 | VA: 0x00889960 | code: same
 // called by: R20cExecShootInit, R20cExecShootKaigaOpenEnd, R20cKaigaMove
 //======================================================================
-void __cdecl R20cKaigaMoved(int a1)
+void R20cKaigaMoved(int a1)
 {
-  cObjScr *ObjPtr; // esi
-  cObjScr *v2; // eax
-  cModel *v3; // edi
-  R20C_WORK_mb *v4; // ecx
-  cEmHit *emHitPtr_9C; // eax
-  cEmHit *emHitPtr_A0; // eax
-  R20C_WORK_mb *v7; // ecx
-  cEmHit *v8; // eax
-  cEmHit *v9; // ecx
-  float v10; // [esp+8h] [ebp-14h]
-  Vec newAng; // [esp+Ch] [ebp-10h] BYREF
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  cModel *model;
+  R20C_WORK_mb *r20cWork;
+  cEmHit *emHitPtr;
+  cEmHit *emHitPtr2;
+  R20C_WORK_mb *r20cWork2;
+  cEmHit *emHitPtr3;
+  cEmHit *emHitPtr4;
+  float v10;
+  Vec newAng;
 
   ObjPtr = SmdGetObjPtr(7);
-  v2 = SmdGetObjPtr(9);
-  v3 = v2;
-  if ( ObjPtr && v2 )
+  scrObj = SmdGetObjPtr(9);
+  model = scrObj;
+  if ( ObjPtr && scrObj )
   {
     newAng.x = ObjPtr->ang_A0.x;
     newAng.y = ObjPtr->ang_A0.y;
@@ -138,36 +138,36 @@ void __cdecl R20cKaigaMoved(int a1)
       v10 = 3.141592741012573 * 0.0 / 180.0;
       newAng.z = v10;
       cModel::setAng(ObjPtr, &newAng);
-      newAng.x = v3->ang_A0.x;
-      newAng.y = v3->ang_A0.y;
+      newAng.x = model->ang_A0.x;
+      newAng.y = model->ang_A0.y;
       newAng.z = v10;
-      cModel::setAng(v3, &newAng);
+      cModel::setAng(model, &newAng);
       pG->Flags_ROOM_0_174[0] |= 0x1000000u;
-      v4 = g_R20c_work;
-      emHitPtr_9C = g_R20c_work->emHitPtr_9C;
-      if ( emHitPtr_9C )
-        emHitPtr_9C->hp_324 = 1;
-      emHitPtr_A0 = v4->emHitPtr_A0;
-      if ( emHitPtr_A0 )
-        emHitPtr_A0->hp_324 = 1;
+      r20cWork = g_R20c_work;
+      emHitPtr = g_R20c_work->emHitPtr_9C;
+      if ( emHitPtr )
+        emHitPtr->hp_324 = 1;
+      emHitPtr2 = r20cWork->emHitPtr_A0;
+      if ( emHitPtr2 )
+        emHitPtr2->hp_324 = 1;
       SceAtSetEnable(9u, 0);
     }
     else
     {
       newAng.z = 3.1415927;
       cModel::setAng(ObjPtr, &newAng);
-      newAng.x = v3->ang_A0.x;
-      newAng.y = v3->ang_A0.y;
+      newAng.x = model->ang_A0.x;
+      newAng.y = model->ang_A0.y;
       newAng.z = 3.1415927;
-      cModel::setAng(v3, &newAng);
+      cModel::setAng(model, &newAng);
       pG->Flags_ROOM_0_174[0] &= ~0x1000000u;
-      v7 = g_R20c_work;
-      v8 = g_R20c_work->emHitPtr_9C;
-      if ( v8 )
-        v8->hp_324 = 0;
-      v9 = v7->emHitPtr_A0;
-      if ( v9 )
-        v9->hp_324 = 0;
+      r20cWork2 = g_R20c_work;
+      emHitPtr3 = g_R20c_work->emHitPtr_9C;
+      if ( emHitPtr3 )
+        emHitPtr3->hp_324 = 0;
+      emHitPtr4 = r20cWork2->emHitPtr_A0;
+      if ( emHitPtr4 )
+        emHitPtr4->hp_324 = 0;
       SceAtSetEnable(9u, 1);
     }
   }
@@ -179,21 +179,21 @@ void __cdecl R20cKaigaMoved(int a1)
 // 1.1.0 FO: 0x00488F30 | RVA: 0x00489B30 | VA: 0x00889B30 | code: same
 // called by: R20cExecShootKaigaOpenMain, R20cExecShootMain
 //======================================================================
-void __cdecl R20cKaigaMove(int a1)
+void R20cKaigaMove(int a1)
 {
-  cObjScr *ObjPtr; // esi
-  cObjScr *v2; // eax
-  cModel *v3; // edi
-  double v4; // [esp+Ch] [ebp-24h]
-  float v5; // [esp+10h] [ebp-20h]
-  float v6; // [esp+10h] [ebp-20h]
-  Vec v7; // [esp+14h] [ebp-1Ch] BYREF
-  Vec newAng; // [esp+20h] [ebp-10h] BYREF
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  cModel *model;
+  double v4;
+  float v5;
+  float v6;
+  Vec vec2;
+  Vec newAng;
 
   ObjPtr = SmdGetObjPtr(7);
-  v2 = SmdGetObjPtr(9);
-  v3 = v2;
-  if ( ObjPtr && v2 )
+  scrObj = SmdGetObjPtr(9);
+  model = scrObj;
+  if ( ObjPtr && scrObj )
   {
     if ( a1 == 1 )
     {
@@ -205,10 +205,10 @@ void __cdecl R20cKaigaMove(int a1)
         v5 = 3.141592741012573 * 0.0 / 180.0;
         newAng.z = v5;
         cModel::setAng(ObjPtr, &newAng);
-        newAng.x = v3->ang_A0.x;
-        newAng.y = v3->ang_A0.y;
+        newAng.x = model->ang_A0.x;
+        newAng.y = model->ang_A0.y;
         newAng.z = v5;
-        cModel::setAng(v3, &newAng);
+        cModel::setAng(model, &newAng);
       }
       else
       {
@@ -221,10 +221,10 @@ void __cdecl R20cKaigaMove(int a1)
           newAng.y = ObjPtr->ang_A0.y;
           newAng.z = ObjPtr->ang_A0.z - pG->deltaTime_70 * 0.08726646502812703;
           cModel::setAng(ObjPtr, &newAng);
-          v7.x = v3->ang_A0.x;
-          v7.y = v3->ang_A0.y;
-          v7.z = v3->ang_A0.z - pG->deltaTime_70 * 0.08726646502812703;
-          cModel::setAng(v3, &v7);
+          vec2.x = model->ang_A0.x;
+          vec2.y = model->ang_A0.y;
+          vec2.z = model->ang_A0.z - pG->deltaTime_70 * 0.08726646502812703;
+          cModel::setAng(model, &vec2);
           SceSleep(1u);
         }
         R20cKaigaMoved(1);
@@ -238,28 +238,28 @@ void __cdecl R20cKaigaMove(int a1)
         pG->Flags_ROOM_0_174[0] &= ~0x1000000u;
         while ( ObjPtr->ang_A0.z <= 3.141592741012573 )
         {
-          v7.x = ObjPtr->ang_A0.x;
-          v7.y = ObjPtr->ang_A0.y;
-          v7.z = pG->deltaTime_70 * 0.3490658601125081 + ObjPtr->ang_A0.z;
-          cModel::setAng(ObjPtr, &v7);
-          newAng.x = v3->ang_A0.x;
-          newAng.y = v3->ang_A0.y;
-          newAng.z = pG->deltaTime_70 * 0.3490658601125081 + v3->ang_A0.z;
-          cModel::setAng(v3, &newAng);
+          vec2.x = ObjPtr->ang_A0.x;
+          vec2.y = ObjPtr->ang_A0.y;
+          vec2.z = pG->deltaTime_70 * 0.3490658601125081 + ObjPtr->ang_A0.z;
+          cModel::setAng(ObjPtr, &vec2);
+          newAng.x = model->ang_A0.x;
+          newAng.y = model->ang_A0.y;
+          newAng.z = pG->deltaTime_70 * 0.3490658601125081 + model->ang_A0.z;
+          cModel::setAng(model, &newAng);
           SceSleep(1u);
         }
         R20cKaigaMoved(a1);
       }
       else
       {
-        v7.x = ObjPtr->ang_A0.x;
-        v7.y = ObjPtr->ang_A0.y;
-        v7.z = 3.1415927;
-        cModel::setAng(ObjPtr, &v7);
-        v7.x = v3->ang_A0.x;
-        v7.y = v3->ang_A0.y;
-        v7.z = 3.1415927;
-        cModel::setAng(v3, &v7);
+        vec2.x = ObjPtr->ang_A0.x;
+        vec2.y = ObjPtr->ang_A0.y;
+        vec2.z = 3.1415927;
+        cModel::setAng(ObjPtr, &vec2);
+        vec2.x = model->ang_A0.x;
+        vec2.y = model->ang_A0.y;
+        vec2.z = 3.1415927;
+        cModel::setAng(model, &vec2);
       }
     }
   }
@@ -271,7 +271,7 @@ void __cdecl R20cKaigaMove(int a1)
 // 1.1.0 FO: 0x004892F0 | RVA: 0x00489EF0 | VA: 0x00889EF0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl R20cDoorOpenEnd(char a1)
+void R20cDoorOpenEnd(char a1)
 {
   if ( a1 )
   {
@@ -309,9 +309,9 @@ void R20cOpenBoxTreasure()
 // 1.1.0 FO: 0x00489370 | RVA: 0x00489F70 | VA: 0x00889F70 | code: same
 // address taken by: R20cExecCageMain, R20cInit
 //======================================================================
-void __cdecl __noreturn R20cSceBgmCheck()
+void R20cSceBgmCheck()
 {
-  char i; // bl
+  char i;
 
   for ( i = 0; ; i = 1 )
   {
@@ -338,35 +338,35 @@ LABEL_7:
 // 1.1.0 FO: 0x004893E0 | RVA: 0x00489FE0 | VA: 0x00889FE0 | code: same
 // address taken by: R20cInit
 //======================================================================
-void __cdecl R20cEmSetMain()
+void R20cEmSetMain()
 {
-  R20C_WORK_mb *v0; // eax
-  int v1; // esi
-  cEmWrap *v2; // ecx
-  cEm *v3; // [esp+0h] [ebp-8h] BYREF
-  cEm *ppEm; // [esp+4h] [ebp-4h] BYREF
+  R20C_WORK_mb *r20cWork;
+  int v1;
+  cEmWrap *p_emWrap;
+  cEm *em;
+  cEm *ppEm;
 
   SceSleep(1u);
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x4000000) != 0 )
     cEmWrap::setEm(&g_R20c_work->emWrap_0[0xA], 0xEFu, 0xFFFFFFFF, 0, 1, 1);
   else
     cEmWrap::setEm(&g_R20c_work->emWrap_0[4], 0xD6u, 0xFFFFFFFF, 0, 1, 1);
-  v0 = g_R20c_work;
+  r20cWork = g_R20c_work;
   v1 = dword_826DCC[g_R20c_work->field_8C];
-  v2 = &g_R20c_work->emWrap_0[v1];
-  if ( v2 )
+  p_emWrap = &g_R20c_work->emWrap_0[v1];
+  if ( p_emWrap )
   {
-    cEmWrap::setFlag(v2, 1);
-    v0 = g_R20c_work;
+    cEmWrap::setFlag(p_emWrap, 1);
+    r20cWork = g_R20c_work;
   }
-  ++v0->field_8C;
-  v0->field_84[0] = v1;
+  ++r20cWork->field_8C;
+  r20cWork->field_84[0] = v1;
   getRoomEtcDoor(0xDu, (cEmDoor **)&ppEm, 1);
-  getRoomEtcDoor(0xEu, (cEmDoor **)&v3, 1);
+  getRoomEtcDoor(0xEu, (cEmDoor **)&em, 1);
   if ( ppEm )
     cEmDoor::setDowned((cEmDoor *)ppEm, 0);
-  if ( v3 )
-    cEmDoor::setDowned((cEmDoor *)v3, 0);
+  if ( em )
+    cEmDoor::setDowned((cEmDoor *)em, 0);
 }
 
 //======================================================================
@@ -375,16 +375,16 @@ void __cdecl R20cEmSetMain()
 // 1.1.0 FO: 0x004894E0 | RVA: 0x0048A0E0 | VA: 0x0088A0E0 | code: same
 // address taken by: R20cDoorOpenMain
 //======================================================================
-void __cdecl R20cDoorOpenCancel(void *a1)
+void R20cDoorOpenCancel(void *a1)
 {
-  cEm *v1; // ecx
-  cEm *ppEm; // [esp+0h] [ebp-4h] BYREF
+  cEm *em;
+  cEm *ppEm;
 
-  ppEm = v1;
+  ppEm = em;
   getRoomEtcBarred(0, (cEmBarred **)&ppEm, 1);
   if ( ppEm )
     cEmBarred::setOpened((cEmBarred *)ppEm);
-  if ( (_BYTE)a1 )
+  if ( (uint8_t)a1 )
   {
     SceEventEnd(0);
     cGameSave::save(&GameSave, pSaveData, 0xFFFFFFFF);
@@ -401,19 +401,19 @@ void __cdecl R20cDoorOpenCancel(void *a1)
 //======================================================================
 cSat *R20cExecCageUp()
 {
-  cObjScr *ObjPtr; // esi
-  R20C_WORK_mb *v1; // ecx
-  cSat *satPtr_94; // eax
-  cSat *result; // eax
-  cModel *v4; // [esp+4h] [ebp-30h] BYREF
-  cModel *v5; // [esp+8h] [ebp-2Ch] BYREF
-  Vec v6; // [esp+Ch] [ebp-28h] BYREF
-  Vec v7; // [esp+18h] [ebp-1Ch] BYREF
-  Vec newPos; // [esp+24h] [ebp-10h] BYREF
+  cObjScr *ObjPtr;
+  R20C_WORK_mb *r20cWork;
+  cSat *satPtr;
+  cSat *result;
+  cModel *model;
+  cModel *model2;
+  Vec vec2;
+  Vec vec3;
+  Vec newPos;
 
   ObjPtr = SmdGetObjPtr(6);
-  getRoomEtcDoor(0xDu, (cEmDoor **)&v5, 1);
-  getRoomEtcDoor(0xEu, (cEmDoor **)&v4, 1);
+  getRoomEtcDoor(0xDu, (cEmDoor **)&model2, 1);
+  getRoomEtcDoor(0xEu, (cEmDoor **)&model, 1);
   if ( ObjPtr )
   {
     g_R20c_work->ObjSmd_0x6_posY_A8 = ObjPtr->pos_94.y;
@@ -422,29 +422,29 @@ cSat *R20cExecCageUp()
     newPos.z = ObjPtr->pos_94.z;
     cModel::setPos(ObjPtr, &newPos);
   }
-  if ( v5 )
+  if ( model2 )
   {
-    g_R20c_work->emDoor_0xD_posY_AC = v5->pos_94.y;
-    v6.x = v5->pos_94.x;
-    v6.y = v5->pos_94.y + 4000.0;
-    v6.z = v5->pos_94.z;
-    cModel::setPos(v5, &v6);
-    v5->Motion_1D8.Ang_dist_6C = v5->pos_94;
+    g_R20c_work->emDoor_0xD_posY_AC = model2->pos_94.y;
+    vec2.x = model2->pos_94.x;
+    vec2.y = model2->pos_94.y + 4000.0;
+    vec2.z = model2->pos_94.z;
+    cModel::setPos(model2, &vec2);
+    model2->Motion_1D8.Ang_dist_6C = model2->pos_94;
   }
-  if ( v4 )
+  if ( model )
   {
-    g_R20c_work->emDoor_0xE_posY_B0 = v4->pos_94.y;
-    v7.x = v4->pos_94.x;
-    v7.y = v4->pos_94.y + 4000.0;
-    v7.z = v4->pos_94.z;
-    cModel::setPos(v4, &v7);
-    v4->Motion_1D8.Ang_dist_6C = v4->pos_94;
+    g_R20c_work->emDoor_0xE_posY_B0 = model->pos_94.y;
+    vec3.x = model->pos_94.x;
+    vec3.y = model->pos_94.y + 4000.0;
+    vec3.z = model->pos_94.z;
+    cModel::setPos(model, &vec3);
+    model->Motion_1D8.Ang_dist_6C = model->pos_94;
   }
-  v1 = g_R20c_work;
-  satPtr_94 = g_R20c_work->satPtr_94;
-  if ( satPtr_94 )
-    satPtr_94->m_Flag_2A &= ~4u;
-  result = v1->satPtr_98;
+  r20cWork = g_R20c_work;
+  satPtr = g_R20c_work->satPtr_94;
+  if ( satPtr )
+    satPtr->m_Flag_2A &= ~4u;
+  result = r20cWork->satPtr_98;
   if ( result )
     result->m_Flag_2A &= ~4u;
   return result;
@@ -456,26 +456,26 @@ cSat *R20cExecCageUp()
 // 1.1.0 FO: 0x00489730 | RVA: 0x0048A330 | VA: 0x0088A330 | code: same
 // called by: R20cExecCageEnd, R20cExecCageMain, R20cInit
 //======================================================================
-void __cdecl R20cExecCageDown(int a1)
+void R20cExecCageDown(int a1)
 {
-  cObjScr *ObjPtr; // esi
-  cEmDoor *v2; // ecx
-  cEmDoor *v3; // eax
-  R20C_WORK_mb *v4; // ecx
-  cSat *satPtr_94; // eax
-  cSat *satPtr_98; // eax
-  cModel *v7; // [esp+0h] [ebp-30h] BYREF
-  cModel *v8; // [esp+4h] [ebp-2Ch] BYREF
-  Vec v9; // [esp+8h] [ebp-28h] BYREF
-  Vec v10; // [esp+14h] [ebp-1Ch] BYREF
-  Vec newPos; // [esp+20h] [ebp-10h] BYREF
+  cObjScr *ObjPtr;
+  cEmDoor *emDoor;
+  cEmDoor *emDoor2;
+  R20C_WORK_mb *r20cWork;
+  cSat *satPtr;
+  cSat *satPtr2;
+  cModel *model;
+  cModel *model2;
+  Vec vec2;
+  Vec vec3;
+  Vec newPos;
 
   if ( (pG->Flags_ROOM_0_174[0] & 0x80000000) == 0 )
   {
     pG->Flags_ROOM_0_174[0] |= 0x80000000;
     ObjPtr = SmdGetObjPtr(6);
-    getRoomEtcDoor(0xDu, (cEmDoor **)&v8, 1);
-    getRoomEtcDoor(0xEu, (cEmDoor **)&v7, 1);
+    getRoomEtcDoor(0xDu, (cEmDoor **)&model2, 1);
+    getRoomEtcDoor(0xEu, (cEmDoor **)&model, 1);
     if ( ObjPtr )
     {
       newPos.x = ObjPtr->pos_94.x;
@@ -483,54 +483,54 @@ void __cdecl R20cExecCageDown(int a1)
       newPos.z = ObjPtr->pos_94.z;
       cModel::setPos(ObjPtr, &newPos);
     }
-    v2 = (cEmDoor *)v8;
-    if ( v8 )
+    emDoor = (cEmDoor *)model2;
+    if ( model2 )
     {
-      v9.x = v8->pos_94.x;
-      v9.y = g_R20c_work->emDoor_0xD_posY_AC;
-      v9.z = v8->pos_94.z;
-      cModel::setPos(v8, &v9);
-      v8->Motion_1D8.Ang_dist_6C = v8->pos_94;
-      v2 = (cEmDoor *)v8;
+      vec2.x = model2->pos_94.x;
+      vec2.y = g_R20c_work->emDoor_0xD_posY_AC;
+      vec2.z = model2->pos_94.z;
+      cModel::setPos(model2, &vec2);
+      model2->Motion_1D8.Ang_dist_6C = model2->pos_94;
+      emDoor = (cEmDoor *)model2;
     }
-    v3 = (cEmDoor *)v7;
-    if ( v7 )
+    emDoor2 = (cEmDoor *)model;
+    if ( model )
     {
-      v10.x = v7->pos_94.x;
-      v10.y = g_R20c_work->emDoor_0xE_posY_B0;
-      v10.z = v7->pos_94.z;
-      cModel::setPos(v7, &v10);
-      v7->Motion_1D8.Ang_dist_6C = v7->pos_94;
-      v2 = (cEmDoor *)v8;
-      v3 = (cEmDoor *)v7;
+      vec3.x = model->pos_94.x;
+      vec3.y = g_R20c_work->emDoor_0xE_posY_B0;
+      vec3.z = model->pos_94.z;
+      cModel::setPos(model, &vec3);
+      model->Motion_1D8.Ang_dist_6C = model->pos_94;
+      emDoor = (cEmDoor *)model2;
+      emDoor2 = (cEmDoor *)model;
     }
     if ( a1 == 1 )
     {
-      if ( v2 )
+      if ( emDoor )
       {
         cEmDoor::setLock(
-          v2,
+          emDoor,
           (cModelData *)((char *)pG->pRoom_40 + pG->pRoom_40[0x1F]),
           (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x20],
           0,
           1u);
-        v3 = (cEmDoor *)v7;
+        emDoor2 = (cEmDoor *)model;
       }
-      if ( v3 )
+      if ( emDoor2 )
         cEmDoor::setLock(
-          v3,
+          emDoor2,
           (cModelData *)((char *)pG->pRoom_40 + pG->pRoom_40[0x1F]),
           (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x20],
           0,
           1u);
     }
-    v4 = g_R20c_work;
-    satPtr_94 = g_R20c_work->satPtr_94;
-    if ( satPtr_94 )
-      satPtr_94->m_Flag_2A |= 4u;
-    satPtr_98 = v4->satPtr_98;
-    if ( satPtr_98 )
-      satPtr_98->m_Flag_2A |= 4u;
+    r20cWork = g_R20c_work;
+    satPtr = g_R20c_work->satPtr_94;
+    if ( satPtr )
+      satPtr->m_Flag_2A |= 4u;
+    satPtr2 = r20cWork->satPtr_98;
+    if ( satPtr2 )
+      satPtr2->m_Flag_2A |= 4u;
   }
 }
 
@@ -540,14 +540,14 @@ void __cdecl R20cExecCageDown(int a1)
 // 1.1.0 FO: 0x00489970 | RVA: 0x0048A570 | VA: 0x0088A570 | code: same
 // called by: R20cExecCageMain
 //======================================================================
-void __cdecl R20cExecCageEnd()
+void R20cExecCageEnd()
 {
-  int v0; // esi
-  R20C_WORK_mb *v1; // eax
-  int v2; // edi
-  int v3; // ebx
-  int v4; // esi
-  cEmWrap *v5; // ecx
+  int v0;
+  R20C_WORK_mb *r20cWork;
+  int v2;
+  int v3;
+  int v4;
+  cEmWrap *p_emWrap;
 
   R20cExecCageDown(1);
   SndStop(dword_87CEF8, 0);
@@ -573,20 +573,20 @@ void __cdecl R20cExecCageEnd()
   v0 = 2;
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x2000000) != 0 )
     v0 = 1;
-  v1 = g_R20c_work;
+  r20cWork = g_R20c_work;
   v2 = 0x84;
   v3 = v0;
   do
   {
-    v4 = dword_826DCC[v1->field_8C];
-    v5 = &v1->emWrap_0[v4];
-    if ( v5 )
+    v4 = dword_826DCC[r20cWork->field_8C];
+    p_emWrap = &r20cWork->emWrap_0[v4];
+    if ( p_emWrap )
     {
-      cEmWrap::setFlag(v5, 1);
-      v1 = g_R20c_work;
+      cEmWrap::setFlag(p_emWrap, 1);
+      r20cWork = g_R20c_work;
     }
-    *(cEm **)((char *)&v1->emWrap_0[0].m_pEm_0 + v2) = (cEm *)v4;
-    ++v1->field_8C;
+    *(cEm **)((char *)&r20cWork->emWrap_0[0].m_pEm_0 + v2) = (cEm *)v4;
+    ++r20cWork->field_8C;
     v2 += 4;
     --v3;
   }
@@ -597,9 +597,6 @@ void __cdecl R20cExecCageEnd()
   SceExit();
 }
 // 48A6FE: conditional instruction was optimized away because esi.4 is in (1..2)
-// 826D60: using guessed type Vec stru_826D60;
-// 826D6C: using guessed type Vec stru_826D6C;
-// 826D78: using guessed type Vec stru_826D78;
 
 //======================================================================
 // R20cDoorOpenMain
@@ -607,28 +604,28 @@ void __cdecl R20cExecCageEnd()
 // 1.1.0 FO: 0x00489C20 | RVA: 0x0048A820 | VA: 0x0088A820 | code: same
 // address taken by: R20cExecShootMain
 //======================================================================
-void __cdecl R20cDoorOpenMain()
+void R20cDoorOpenMain()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  R20C_WORK_mb *v1; // ecx
-  cEmHit *emHitPtr_9C; // eax
-  cEmHit *emHitPtr_A0; // ecx
-  cObjScr *ObjPtr; // eax
-  double i; // st7
-  cEm *ppEm; // [esp+0h] [ebp-8h] BYREF
-  float v7; // [esp+4h] [ebp-4h]
+  ROOM_SAVE_DATA *RoomSavePtr;
+  R20C_WORK_mb *r20cWork;
+  cEmHit *emHitPtr;
+  cEmHit *emHitPtr2;
+  cObjScr *ObjPtr;
+  double i;
+  cEm *ppEm;
+  float i2;
 
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x80000000) == 0 )
   {
     RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
     RoomSavePtr->save_flg_4[0] |= 0x80000000;
-    v1 = g_R20c_work;
-    emHitPtr_9C = g_R20c_work->emHitPtr_9C;
-    if ( emHitPtr_9C )
-      emHitPtr_9C->hp_324 = 0;
-    emHitPtr_A0 = v1->emHitPtr_A0;
-    if ( emHitPtr_A0 )
-      emHitPtr_A0->hp_324 = 0;
+    r20cWork = g_R20c_work;
+    emHitPtr = g_R20c_work->emHitPtr_9C;
+    if ( emHitPtr )
+      emHitPtr->hp_324 = 0;
+    emHitPtr2 = r20cWork->emHitPtr_A0;
+    if ( emHitPtr2 )
+      emHitPtr2->hp_324 = 0;
     SceAtSetEnable(9u, 0);
     SceEventStart(0);
     SceSetEventCancel(1, R20cDoorOpenCancel, (void *)1, 0xFFFFFFFF, 1);
@@ -638,10 +635,10 @@ void __cdecl R20cDoorOpenMain()
     ObjPtr = SmdGetObjPtr(9);
     if ( ObjPtr )
       SndCall(6u, 5u, &ObjPtr->pos_94, 0, 0, 0);
-    for ( i = 0.0; ; i = pG->deltaTime_70 + v7 )
+    for ( i = 0.0; ; i = pG->deltaTime_70 + i2 )
     {
-      v7 = i;
-      if ( v7 >= 30.0 )
+      i2 = i;
+      if ( i2 >= 30.0 )
         break;
       SceSleep(1u);
     }
@@ -665,27 +662,27 @@ void __cdecl R20cDoorOpenMain()
 //======================================================================
 void R20cExecCageMain()
 {
-  cObjScr *ObjPtr; // esi
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  ROOM_SAVE_DATA *v2; // eax
-  double v3; // st7
-  double v4; // st7
-  double v5; // st6
-  int v6; // esi
-  int v7; // ebx
-  R20C_WORK_mb *v8; // eax
-  int v9; // edi
-  cEmWrap *v10; // esi
-  cModel *v11; // [esp+18h] [ebp-34h] BYREF
-  cModel *v12; // [esp+1Ch] [ebp-30h] BYREF
-  int v13; // [esp+20h] [ebp-2Ch]
-  Vec newPos; // [esp+24h] [ebp-28h] BYREF
-  Vec v15; // [esp+30h] [ebp-1Ch] BYREF
-  Vec v16; // [esp+3Ch] [ebp-10h] BYREF
+  cObjScr *ObjPtr;
+  ROOM_SAVE_DATA *RoomSavePtr;
+  ROOM_SAVE_DATA *roomSave;
+  double v3;
+  double v4;
+  double v5;
+  int v6;
+  int v7;
+  R20C_WORK_mb *r20cWork;
+  int v9;
+  cEmWrap *p_emWrap;
+  cModel *model;
+  cModel *model2;
+  int v13;
+  Vec newPos;
+  Vec vec2;
+  Vec vec3;
 
   ObjPtr = SmdGetObjPtr(6);
-  getRoomEtcDoor(0xDu, (cEmDoor **)&v11, 1);
-  getRoomEtcDoor(0xEu, (cEmDoor **)&v12, 1);
+  getRoomEtcDoor(0xDu, (cEmDoor **)&model, 1);
+  getRoomEtcDoor(0xEu, (cEmDoor **)&model2, 1);
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x10000000) == 0 )
   {
     RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
@@ -693,8 +690,8 @@ void R20cExecCageMain()
     SceAtSetEnable(3u, 0);
     if ( pG->dynamicDifficultyLevel_4F98 <= 3u || !pG->languageId_4FA3 )
     {
-      v2 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-      v2->save_flg_4[0] |= 0x2000000u;
+      roomSave = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
+      roomSave->save_flg_4[0] |= 0x2000000u;
     }
     cEmWrap::setEm(&g_R20c_work->emWrap_0[1], 0xCCu, 0xFFFFFFFF, 0, 1, 1);
     cEmWrap::setEm(g_R20c_work->emWrap_0, 0xCBu, 0xFFFFFFFF, 0, 1, 1);
@@ -746,23 +743,23 @@ void R20cExecCageMain()
         v4 = 4000.0;
         v5 = *(float *)&v13;
       }
-      if ( v11 )
+      if ( model )
       {
-        v15.x = v11->pos_94.x;
-        v15.y = g_R20c_work->emDoor_0xD_posY_AC + v4 - v4 * v5 / 20.0;
-        v15.z = v11->pos_94.z;
-        cModel::setPos(v11, &v15);
+        vec2.x = model->pos_94.x;
+        vec2.y = g_R20c_work->emDoor_0xD_posY_AC + v4 - v4 * v5 / 20.0;
+        vec2.z = model->pos_94.z;
+        cModel::setPos(model, &vec2);
         v4 = 4000.0;
         v5 = *(float *)&v13;
-        v11->Motion_1D8.Ang_dist_6C = v11->pos_94;
+        model->Motion_1D8.Ang_dist_6C = model->pos_94;
       }
-      if ( v12 )
+      if ( model2 )
       {
-        v16.x = v12->pos_94.x;
-        v16.y = g_R20c_work->emDoor_0xE_posY_B0 + v4 - v4 * v5 / 20.0;
-        v16.z = v12->pos_94.z;
-        cModel::setPos(v12, &v16);
-        v12->Motion_1D8.Ang_dist_6C = v12->pos_94;
+        vec3.x = model2->pos_94.x;
+        vec3.y = g_R20c_work->emDoor_0xE_posY_B0 + v4 - v4 * v5 / 20.0;
+        vec3.z = model2->pos_94.z;
+        cModel::setPos(model2, &vec3);
+        model2->Motion_1D8.Ang_dist_6C = model2->pos_94;
       }
       SceSleep(1u);
       v3 = pG->deltaTime_70 + *(float *)&v13;
@@ -806,17 +803,17 @@ void R20cExecCageMain()
     v13 = v6;
     do
     {
-      v8 = g_R20c_work;
+      r20cWork = g_R20c_work;
       v9 = dword_826DCC[g_R20c_work->field_8C];
-      v10 = &g_R20c_work->emWrap_0[v9];
-      if ( v10 )
+      p_emWrap = &g_R20c_work->emWrap_0[v9];
+      if ( p_emWrap )
       {
         cEmWrap::setFlag(&g_R20c_work->emWrap_0[v9], 1);
-        v8 = g_R20c_work;
+        r20cWork = g_R20c_work;
       }
-      *(cEm **)((char *)&v8->emWrap_0[0].m_pEm_0 + v7) = (cEm *)v9;
-      ++v8->field_8C;
-      cEmWrap::setNoSuspend(v10, 1u);
+      *(cEm **)((char *)&r20cWork->emWrap_0[0].m_pEm_0 + v7) = (cEm *)v9;
+      ++r20cWork->field_8C;
+      cEmWrap::setNoSuspend(p_emWrap, 1u);
       v7 += 4;
       --v13;
     }
@@ -828,33 +825,31 @@ void R20cExecCageMain()
   }
 }
 // 48AFE1: conditional instruction was optimized away because esi.4 is in (1..2)
-// 826D60: using guessed type Vec stru_826D60;
-// 826D6C: using guessed type Vec stru_826D6C;
-// 826D78: using guessed type Vec stru_826D78;
 
 //======================================================================
 // R20cExecShootMain
 // FO: 0x004893C0 | RVA: 0x00489FC0 | VA: 0x00889FC0 | address: VERIFIED
 // 1.1.0 FO: 0x0048A630 | RVA: 0x0048B230 | VA: 0x0088B230 | code: same
 // address taken by: R20cExecShootKaigaOpenEnd
+// call: __stdcall
 //======================================================================
-void __stdcall R20cExecShootMain()
+void R20cExecShootMain()
 {
-  cEmHit *emHitPtr_9C; // ecx
-  cEmHit *emHitPtr_A0; // ecx
+  cEmHit *emHitPtr;
+  cEmHit *emHitPtr2;
 
   while ( 1 )
   {
-    emHitPtr_9C = g_R20c_work->emHitPtr_9C;
-    if ( emHitPtr_9C && cEmHit::ckStatus(emHitPtr_9C) == 1 )
+    emHitPtr = g_R20c_work->emHitPtr_9C;
+    if ( emHitPtr && cEmHit::ckStatus(emHitPtr) == 1 )
     {
       SceExec(0x14u, R20cDoorOpenMain, 0, 0, SCE_PRIO_2, 0);
       return;
     }
-    emHitPtr_A0 = g_R20c_work->emHitPtr_A0;
-    if ( emHitPtr_A0 )
+    emHitPtr2 = g_R20c_work->emHitPtr_A0;
+    if ( emHitPtr2 )
     {
-      if ( cEmHit::ckStatus(emHitPtr_A0) == 1 )
+      if ( cEmHit::ckStatus(emHitPtr2) == 1 )
         break;
     }
     SceSleep(1u);
@@ -869,7 +864,7 @@ void __stdcall R20cExecShootMain()
 // 1.1.0 FO: 0x0048A6C0 | RVA: 0x0048B2C0 | VA: 0x0088B2C0 | code: same
 // called by: R20cExecShootKaigaOpenMain
 //======================================================================
-void __cdecl R20cExecShootKaigaOpenEnd()
+void R20cExecShootKaigaOpenEnd()
 {
   R20cKaigaMoved(1);
   SceExec(0x14u, R20cExecShootMain, 0, 0, SCE_PRIO_2, 0);
@@ -883,10 +878,11 @@ void __cdecl R20cExecShootKaigaOpenEnd()
 // FO: 0x004894A0 | RVA: 0x0048A0A0 | VA: 0x0088A0A0 | address: VERIFIED
 // 1.1.0 FO: 0x0048A710 | RVA: 0x0048B310 | VA: 0x0088B310 | code: same
 // address taken by: R20cExecShootInit, R20cMain
+// call: __stdcall
 //======================================================================
-void __stdcall R20cExecShootKaigaOpenMain()
+void R20cExecShootKaigaOpenMain()
 {
-  cObjScr *ObjPtr; // eax
+  cObjScr *ObjPtr;
 
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x80000000) == 0
     && (pG->Flags_ROOM_0_174[0] & 0x800000) == 0 )
@@ -911,17 +907,17 @@ void __stdcall R20cExecShootKaigaOpenMain()
 // 1.1.0 FO: 0x0048A7F0 | RVA: 0x0048B3F0 | VA: 0x0088B3F0 | code: same
 // called by: R20cInit
 //======================================================================
-void __cdecl R20cExecShootInit()
+void R20cExecShootInit()
 {
-  cEm *v0; // ecx
-  cObjScr *ObjPtr; // eax
-  Vec *p_pos_94; // esi
-  cEmHit *v3; // eax
-  cEmHit *v4; // eax
-  cObjScr *v5; // eax
-  cEm *ppEm; // [esp+24h] [ebp-4h] BYREF
+  cEm *em;
+  cObjScr *ObjPtr;
+  Vec *p_pos;
+  cEmHit *emHit;
+  cEmHit *emHit2;
+  cObjScr *scrObj;
+  cEm *ppEm;
 
-  ppEm = v0;
+  ppEm = em;
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x80000000) == 0 )
   {
     getRoomEtcBarred(0, (cEmBarred **)&ppEm, 1);
@@ -931,29 +927,29 @@ void __cdecl R20cExecShootInit()
     ObjPtr = SmdGetObjPtr(7);
     if ( ObjPtr )
     {
-      p_pos_94 = &ObjPtr->pos_94;
-      v3 = SetEmHit(
+      p_pos = &ObjPtr->pos_94;
+      emHit = SetEmHit(
              (uint32_t)pG->pCore_48 + pG->pCore_48[8],
              (uint32_t)pG->pCore_48 + pG->pCore_48[9],
              &ObjPtr->pos_94,
              0,
              1u);
-      g_R20c_work->emHitPtr_9C = v3;
-      if ( v3 )
-        YarareInitCube(v3, 0.0, 0.0, -300.0, 150.0, 450.0, 200.0, 0, 1u);
-      v4 = SetEmHit(
+      g_R20c_work->emHitPtr_9C = emHit;
+      if ( emHit )
+        YarareInitCube(emHit, 0.0, 0.0, -300.0, 150.0, 450.0, 200.0, 0, 1u);
+      emHit2 = SetEmHit(
              (uint32_t)pG->pCore_48 + pG->pCore_48[8],
              (uint32_t)pG->pCore_48 + pG->pCore_48[9],
-             p_pos_94,
+             p_pos,
              0,
              1u);
-      g_R20c_work->emHitPtr_A0 = v4;
-      if ( v4 )
-        YarareInitCube(v4, 0.0, -850.0, 0.0, 50.0, 1700.0, 1100.0, 0, 1u);
+      g_R20c_work->emHitPtr_A0 = emHit2;
+      if ( emHit2 )
+        YarareInitCube(emHit2, 0.0, -850.0, 0.0, 50.0, 1700.0, 1100.0, 0, 1u);
     }
-    v5 = SmdGetObjPtr(9);
-    if ( v5 )
-      v5->ot_type_12F = 4;
+    scrObj = SmdGetObjPtr(9);
+    if ( scrObj )
+      scrObj->ot_type_12F = 4;
     R20cKaigaMoved(0);
   }
   else
@@ -974,29 +970,29 @@ void __cdecl R20cExecShootInit()
 // 1.1.0 FO: 0x0048AA30 | RVA: 0x0048B630 | VA: 0x0088B630 | code: same
 // address taken by: prologSt2
 //======================================================================
-void __cdecl R20cInit()
+void R20cInit()
 {
-  cObjScr *ObjPtr; // eax
-  cEmHit *v1; // eax
-  uint8_t EmIdFromList; // al
-  cObjScr *v3; // edi
-  R20C_WORK_mb *v4; // eax
-  Vec pPos; // [esp+20h] [ebp-1Ch] BYREF
-  Vec pAng; // [esp+2Ch] [ebp-10h] BYREF
+  cObjScr *ObjPtr;
+  cEmHit *emHit;
+  uint8_t EmIdFromList;
+  cObjScr *scrObj;
+  R20C_WORK_mb *r20cWork;
+  Vec pPos;
+  Vec pAng;
 
   g_R20c_work = (R20C_WORK_mb *)mem_calloc(0xB4u, 0, 0, 1, 0xDu);
   ObjPtr = SmdGetObjPtr(8);
   if ( ObjPtr )
   {
-    v1 = SetEmHit(
+    emHit = SetEmHit(
            (uint32_t)pG->pCore_48 + pG->pCore_48[8],
            (uint32_t)pG->pCore_48 + pG->pCore_48[9],
            &ObjPtr->pos_94,
            0,
            1u);
-    g_R20c_work->emHitPtr_A4 = v1;
-    if ( v1 )
-      YarareInitCube(v1, 0.0, -100.0, 0.0, 100.0, 200.0, 100.0, 0, 1u);
+    g_R20c_work->emHitPtr_A4 = emHit;
+    if ( emHit )
+      YarareInitCube(emHit, 0.0, -100.0, 0.0, 100.0, 200.0, 100.0, 0, 1u);
   }
   R20cExecShootInit();
   if ( checkEmListNo(pG->curRoomId_4FAC) == 3 && (pG->Flags_STATUS_3_5028[0] & STA_SUB_ASHLEY) == 0 )
@@ -1004,15 +1000,15 @@ void __cdecl R20cInit()
     EmIdFromList = GetEmIdFromList(0xCBu);
     EmReadSearch(EmIdFromList, 0, 0);
   }
-  v3 = SmdGetObjPtr(6);
-  if ( v3 )
+  scrObj = SmdGetObjPtr(6);
+  if ( scrObj )
   {
-    v4 = g_R20c_work;
+    r20cWork = g_R20c_work;
     pPos.x = 0.0;
     pPos.y = 0.0;
     g_R20c_work->satPtr_94 = 0;
     pPos.z = 0.0;
-    v4->satPtr_98 = 0;
+    r20cWork->satPtr_98 = 0;
     pAng.x = 0.0;
     pAng.y = 0.0;
     pAng.z = 0.0;
@@ -1045,7 +1041,7 @@ void __cdecl R20cInit()
       SndBgmTblSet(0x20Cu, 0);
       SndRoomStrStart(1u, 0, 1);
     }
-    v3->matUpdate(v3);
+    scrObj->matUpdate(scrObj);
   }
   SceSetItemEvent(0xA, 0x85, 4u, 0xD, R20cOpenBoxTreasure, R20cOpenedBoxTreasure, 0, 0);
 }
@@ -1056,17 +1052,17 @@ void __cdecl R20cInit()
 // 1.1.0 FO: 0x0048AD70 | RVA: 0x0048B970 | VA: 0x0088B970 | code: same
 // address taken by: prologSt2
 //======================================================================
-void __cdecl R20cMain()
+void R20cMain()
 {
-  cEmHit *emHitPtr_A4; // ecx
+  cEmHit *emHitPtr;
 
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x80000000) == 0
     && (pG->Flags_ROOM_0_174[0] & 0x800000) == 0 )
   {
-    emHitPtr_A4 = g_R20c_work->emHitPtr_A4;
-    if ( emHitPtr_A4 )
+    emHitPtr = g_R20c_work->emHitPtr_A4;
+    if ( emHitPtr )
     {
-      if ( cEmHit::ckStatus(emHitPtr_A4) == 1 )
+      if ( cEmHit::ckStatus(emHitPtr) == 1 )
         SceExec(0x14u, R20cExecShootKaigaOpenMain, 0, 0, SCE_PRIO_2, 0);
     }
   }
@@ -1078,8 +1074,9 @@ void __cdecl R20cMain()
 // 1.1.0 FO: 0x0048ADF0 | RVA: 0x0048B9F0 | VA: 0x0088B9F0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-double __thiscall field_get_8_48A780(float *this)
+double field_get_8_48A780(float *this)
 {
   return *(this + 8);
 }
@@ -1095,6 +1092,4 @@ void dynInit_flt_87CEFC_plusPi_700560()
 {
   flt_87CEFC = flt_826DE8 + 3.141592741012573;
 }
-// 826DE8: using guessed type float flt_826DE8;
-// 87CEFC: using guessed type float flt_87CEFC;
 

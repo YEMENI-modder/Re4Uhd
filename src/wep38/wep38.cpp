@@ -12,11 +12,12 @@ float flt_731E54[4] = { 31.0, 26.0, 17.0, 0.0 }; // weak | EXE VA 0x00B309F4 (1.
 // FO: 0x0050CD30 | RVA: 0x0050D930 | VA: 0x0090D930 | address: VERIFIED
 // 1.1.0 FO: 0x0050DFA0 | RVA: 0x0050EBA0 | VA: 0x0090EBA0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cObjRugerWep38::init(cObjRugerWep38 *this, cModel *pMod)
+void cObjRugerWep38::init(cObjRugerWep38 *this, cModel *pMod)
 {
-  Vec a4; // [esp+34h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+40h] [ebp-10h] BYREF
+  Vec vec2;
+  Vec vec3;
 
   if ( cModel::modelInit(
          this,
@@ -29,20 +30,20 @@ void __thiscall cObjRugerWep38::init(cObjRugerWep38 *this, cModel *pMod)
     this->childParts_F4->pos_94.x = 22.5;
     this->childParts_F4->pos_94.y = 0.0;
     this->childParts_F4->pos_94.z = -5.0;
-    a4.x = 0.0;
-    a4.y = 0.0;
-    a4.z = 0.0;
-    a5.x = 500.0;
-    a5.y = 0.0;
-    a5.z = 0.0;
-    cLightInfo::init2(&this->LightInfo_164, 1u, 1, &a4, &a5, 1u);
+    vec2.x = 0.0;
+    vec2.y = 0.0;
+    vec2.z = 0.0;
+    vec3.x = 500.0;
+    vec3.y = 0.0;
+    vec3.z = 0.0;
+    cLightInfo::init2(&this->LightInfo_164, 1u, 1, &vec2, &vec3, 1u);
     this->m_pParent_34C = pMod;
     this->motionDataBackup_32C = (uint16_t *)((char *)pG->pWep_44 + pG->pWep_44[0x36]);
     this->motionData_330 = (uint16_t *)((char *)pG->pWep_44 + pG->pWep_44[0x3B]);
     cObjWep::resetMotion(this);
     this->bureX_334 = 0.10000737;
     this->bureY_338 = 0.049916416;
-    *(_WORD *)this->shotFrame_344 = 0xE10;
+    *(uint16_t *)this->shotFrame_344 = 0xE10;
     this->shotFrame_344[2] = 0xC;
     this->bureSpeedX_33C = 0.0049986229;
     this->bureSpeedY_340 = 0.0049986229;
@@ -58,15 +59,16 @@ void __thiscall cObjRugerWep38::init(cObjRugerWep38 *this, cModel *pMod)
 // FO: 0x0050CF40 | RVA: 0x0050DB40 | VA: 0x0090DB40 | address: VERIFIED
 // 1.1.0 FO: 0x0050E1B0 | RVA: 0x0050EDB0 | VA: 0x0090EDB0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cObjRugerWep38::moveReload(cObjRugerWep38 *this)
+void cObjRugerWep38::moveReload(cObjRugerWep38 *this)
 {
-  uint16_t *v2; // esi
-  bool v3; // zf
-  int weapon_lv_reload_4FCA; // eax
-  uint16_t v5; // ax
+  uint16_t *mot;
+  bool flag;
+  int weapon_lv_reload;
+  uint16_t call_no;
 
-  v2 = (uint16_t *)((char *)pG->pWep_44 + pG->pWep_44[0x3D]);
+  mot = (uint16_t *)((char *)pG->pWep_44 + pG->pWep_44[0x3D]);
   if ( this->r_no_1_353 )
   {
     if ( MotionCheckCrossFrame(&this->Motion_1D8, flt_731E54[pG->weapon_lv_reload_4FCA]) )
@@ -74,50 +76,50 @@ void __thiscall cObjRugerWep38::moveReload(cObjRugerWep38 *this)
   }
   else
   {
-    v3 = cItemMgr::bulletNum(&ItemMgr) == 0;
-    weapon_lv_reload_4FCA = pG->weapon_lv_reload_4FCA;
-    if ( v3 )
+    flag = cItemMgr::bulletNum(&ItemMgr) == 0;
+    weapon_lv_reload = pG->weapon_lv_reload_4FCA;
+    if ( flag )
     {
-      if ( weapon_lv_reload_4FCA == 1 )
-        v2 = (uint16_t *)((char *)pG->pWep_44 + pG->pWep_44[0x3C]);
+      if ( weapon_lv_reload == 1 )
+        mot = (uint16_t *)((char *)pG->pWep_44 + pG->pWep_44[0x3C]);
     }
-    else if ( weapon_lv_reload_4FCA == 1 )
+    else if ( weapon_lv_reload == 1 )
     {
-      v2 = (uint16_t *)((char *)pG->pWep_44 + pG->pWep_44[0x3D]);
+      mot = (uint16_t *)((char *)pG->pWep_44 + pG->pWep_44[0x3D]);
     }
-    cModel::motionSet(this, v2, 0, 0, (MOTION_FLAGS_mb)1u, 0);
+    cModel::motionSet(this, mot, 0, 0, (MOTION_FLAGS_mb)1u, 0);
     if ( pG->weapon_lv_reload_4FCA == 1 )
     {
-      v5 = 0x20;
+      call_no = 0x20;
     }
     else if ( pG->weapon_lv_reload_4FCA == 2 )
     {
-      v5 = 0x21;
+      call_no = 0x21;
     }
     else
     {
-      v5 = 0x16;
+      call_no = 0x16;
     }
-    this->m_StopSeId_358 = SndCall(2u, v5, &this->childParts_F4->cObjWep::cObj::cModel::world_70, 0, 0, 0);
+    this->m_StopSeId_358 = SndCall(2u, call_no, &this->childParts_F4->cObjWep::cObj::cModel::world_70, 0, 0, 0);
     this->r_no_1_353 = 1;
   }
 }
-// 731E54: using guessed type float flt_731E54[4];
 
 //======================================================================
 // cObjRugerWep38::setCartridge
 // FO: 0x0050D070 | RVA: 0x0050DC70 | VA: 0x0090DC70 | address: VERIFIED
 // 1.1.0 FO: 0x0050E2E0 | RVA: 0x0050EEE0 | VA: 0x0090EEE0 | code: same
 // called by: cObjRugerWep38::moveFire
+// call: __thiscall
 //======================================================================
-void __thiscall cObjRugerWep38::setCartridge(cObjRugerWep38 *this)
+void cObjRugerWep38::setCartridge(cObjRugerWep38 *this)
 {
-  float *v1; // esi
-  cWepItem *v2; // eax
-  cWepItem *v3; // esi
-  Vec ang; // [esp+14h] [ebp-28h] BYREF
-  Vec src; // [esp+20h] [ebp-1Ch] BYREF
-  Vec dst; // [esp+2Ch] [ebp-10h] BYREF
+  float *v1;
+  cWepItem *wepItem;
+  cWepItem *wepItem2;
+  Vec ang;
+  Vec src;
+  Vec dst;
 
   src.x = -109.0;
   v1 = cModel::getPartsPtr(pPL, 0xA)->mat_C[0];
@@ -130,11 +132,11 @@ void __thiscall cObjRugerWep38::setCartridge(cObjRugerWep38 *this)
   dst.x = 3.0;
   dst.y = 60.0;
   dst.z = 60.0;
-  dst.x = fRand1_1() * 15.0 + (float)3.0;
+  dst.x = fRand1_1() * 15.0 + 3.0f;
   dst.y = fRand1_1() * 15.0 + dst.y;
   dst.z = fRand1_1() * 15.0 + dst.z;
   PSMTXMultVecSR((const float (*)[4])v1, &dst, &dst);
-  v2 = SetObj10(
+  wepItem = SetObj10(
          (cModelData *)((char *)pG->pWep_44 + pG->pWep_44[8]),
          (uint32_t *)((char *)pG->pWep_44 + pG->pWep_44[9]),
          &src,
@@ -144,11 +146,11 @@ void __thiscall cObjRugerWep38::setCartridge(cObjRugerWep38 *this)
          50.0,
          0x1E,
          3u);
-  v3 = v2;
-  if ( v2 )
+  wepItem2 = wepItem;
+  if ( wepItem )
   {
-    Obj10SetEst(v2, 0, 0, 0, 0, 0, 0, 0x13u, 0, 0);
-    v3->type_101 = 1;
+    Obj10SetEst(wepItem, 0, 0, 0, 0, 0, 0, 0x13u, 0, 0);
+    wepItem2->type_101 = 1;
   }
 }
 
@@ -157,8 +159,9 @@ void __thiscall cObjRugerWep38::setCartridge(cObjRugerWep38 *this)
 // FO: 0x0050D1F0 | RVA: 0x0050DDF0 | VA: 0x0090DDF0 | address: VERIFIED
 // 1.1.0 FO: 0x0050E460 | RVA: 0x0050F060 | VA: 0x0090F060 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cObjRugerWep38::setMotion(cObjRugerWep38 *this, cPlayer *pEm)
+void cObjRugerWep38::setMotion(cObjRugerWep38 *this, cPlayer *pEm)
 {
   *pEm->m_MotTbl_46C = (uint32_t)pG->pWep_44 + pG->pWep_44[0xB];
   pEm->m_MotTbl_46C[1] = (uint32_t)pG->pWep_44 + pG->pWep_44[0xC];
@@ -191,34 +194,35 @@ void __thiscall cObjRugerWep38::setMotion(cObjRugerWep38 *this, cPlayer *pEm)
 // FO: 0x0050D4F0 | RVA: 0x0050E0F0 | VA: 0x0090E0F0 | address: VERIFIED
 // 1.1.0 FO: 0x0050E760 | RVA: 0x0050F360 | VA: 0x0090F360 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cObjRugerWep38::setHand(cObjRugerWep38 *this)
+void cObjRugerWep38::setHand(cObjRugerWep38 *this)
 {
-  uint8_t plCostume_4FC9; // cl
-  cPlayer *v2; // esi
-  uint32_t *pWep_44; // ecx
-  uint32_t v4; // edx
-  bool v5; // zf
+  uint8_t plCostume;
+  cPlayer *player;
+  uint32_t *pWep;
+  uint32_t v4;
+  bool flag;
 
-  plCostume_4FC9 = pG->plCostume_4FC9;
-  v2 = pPL;
-  if ( plCostume_4FC9 == 3 )
+  plCostume = pG->plCostume_4FC9;
+  player = pPL;
+  if ( plCostume == 3 )
   {
-    pWep_44 = pG->pWep_44;
-    v4 = pWep_44[0x47];
+    pWep = pG->pWep_44;
+    v4 = pWep[0x47];
   }
   else
   {
-    v5 = plCostume_4FC9 == 1;
-    pWep_44 = pG->pWep_44;
-    if ( v5 )
-      v4 = pWep_44[0x46];
+    flag = plCostume == 1;
+    pWep = pG->pWep_44;
+    if ( flag )
+      v4 = pWep[0x46];
     else
-      v4 = pWep_44[0xA];
+      v4 = pWep[0xA];
   }
-  cPlBody::initWepHand(pPL->Body_7E4, (uint32_t)pWep_44 + v4);
-  v2->setRightHand(v2, 1);
-  v2->setLeftHand(v2, 4);
+  cPlBody::initWepHand(pPL->Body_7E4, (uint32_t)pWep + v4);
+  player->setRightHand(player, 1);
+  player->setLeftHand(player, 4);
 }
 
 //======================================================================
@@ -237,18 +241,19 @@ void epilogPl_wep38()
 // FO: 0x0050D590 | RVA: 0x0050E190 | VA: 0x0090E190 | address: VERIFIED
 // 1.1.0 FO: 0x0050E800 | RVA: 0x0050F400 | VA: 0x0090F400 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cObjRugerWep38::moveFire(cObjRugerWep38 *this)
+void cObjRugerWep38::moveFire(cObjRugerWep38 *this)
 {
-  uint16_t *v2; // eax
+  uint16_t *pMot;
 
   if ( !this->r_no_1_353 )
   {
     if ( cItemMgr::bulletNum(&ItemMgr) )
-      v2 = (uint16_t *)((char *)pG->pWep_44 + pG->pWep_44[0x34]);
+      pMot = (uint16_t *)((char *)pG->pWep_44 + pG->pWep_44[0x34]);
     else
-      v2 = (uint16_t *)((char *)pG->pWep_44 + pG->pWep_44[0x39]);
-    MotionSetCore(this, &this->Motion_1D8, v2, 0, 0, (MOTION_FLAGS_mb)0, 0.0, 0);
+      pMot = (uint16_t *)((char *)pG->pWep_44 + pG->pWep_44[0x39]);
+    MotionSetCore(this, &this->Motion_1D8, pMot, 0, 0, (MOTION_FLAGS_mb)0, 0.0, 0);
     if ( pG->weapon_type_4FC1 == 1 )
     {
       SndCall(2u, 0x15u, &this->childParts_F4->cObjWep::cObj::cModel::world_70, 0, 0, 0);
@@ -279,7 +284,7 @@ void __thiscall cObjRugerWep38::moveFire(cObjRugerWep38 *this)
     this->r_no_1_353 = 1;
   }
   if ( MotionGetState(this) )
-    *(_WORD *)&this->r_no_0_352 = 0;
+    *(uint16_t *)&this->r_no_0_352 = 0;
 }
 
 //======================================================================
@@ -288,18 +293,18 @@ void __thiscall cObjRugerWep38::moveFire(cObjRugerWep38 *this)
 // 1.1.0 FO: 0x0050EA60 | RVA: 0x0050F660 | VA: 0x0090F660 | code: same
 // address taken by: prologPl_wep38
 //======================================================================
-void __cdecl Wep38_init(cPlayer *pEm)
+void Wep38_init(cPlayer *pEm)
 {
-  cObjWep *Back; // eax
-  cObjWep *v2; // esi
+  cObjWep *Back;
+  cObjWep *wepObj;
 
   Back = (cObjWep *)cManager_cObj_::createBack(&ObjMgr, 0x21);
-  v2 = Back;
+  wepObj = Back;
   if ( Back )
   {
     pEm->Wep_7D8->m_pWep_34 = Back;
     Back->init(Back, pEm);
-    v2->setMotion(v2, pEm);
+    wepObj->setMotion(wepObj, pEm);
     EspDataLoad((uint32_t)pG->pWep_44 + pG->pWep_44[4], 0x38u, ESP_DATALOAD_MULTI_ERROR);
   }
   else
@@ -314,8 +319,9 @@ void __cdecl Wep38_init(cPlayer *pEm)
 // FO: 0x0050D870 | RVA: 0x0050E470 | VA: 0x0090E470 | address: VERIFIED
 // 1.1.0 FO: 0x0050EAE0 | RVA: 0x0050F6E0 | VA: 0x0090F6E0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cObjRugerWep38 *__thiscall cObjRugerWep38::cObjRugerWep38_0(cObjRugerWep38 *this)
+cObjRugerWep38 *cObjRugerWep38::cObjRugerWep38_0(cObjRugerWep38 *this)
 {
   cObjWep::cObjWep(this);
   this->__vftable = &cObjRugerWep38::`vftable';
@@ -327,8 +333,9 @@ cObjRugerWep38 *__thiscall cObjRugerWep38::cObjRugerWep38_0(cObjRugerWep38 *this
 // FO: 0x0050D890 | RVA: 0x0050E490 | VA: 0x0090E490 | address: VERIFIED
 // 1.1.0 FO: 0x0050EB00 | RVA: 0x0050F700 | VA: 0x0090F700 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cObjRugerWep38::cObjRugerWep38_dtor_0(cObjRugerWep38 *this)
+void cObjRugerWep38::cObjRugerWep38_dtor_0(cObjRugerWep38 *this)
 {
   this->be_flag_4 &= 0xFFFFF9FE;
   this->__vftable = (cObjWep_vtbl *)&cUnit::`vftable';
@@ -339,8 +346,9 @@ void __thiscall cObjRugerWep38::cObjRugerWep38_dtor_0(cObjRugerWep38 *this)
 // FO: 0x0050D8B0 | RVA: 0x0050E4B0 | VA: 0x0090E4B0 | address: VERIFIED
 // 1.1.0 FO: 0x0050EB20 | RVA: 0x0050F720 | VA: 0x0090F720 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cObjRugerWep38 *__thiscall cObjRugerWep38::cObjRugerWep38_dtor(cObjRugerWep38 *this, int a2)
+cObjRugerWep38 *cObjRugerWep38::cObjRugerWep38_dtor(cObjRugerWep38 *this, int a2)
 {
   this->be_flag_4 &= 0xFFFFF9FE;
   this->__vftable = (cObjWep_vtbl *)&cUnit::`vftable';
@@ -352,14 +360,15 @@ cObjRugerWep38 *__thiscall cObjRugerWep38::cObjRugerWep38_dtor(cObjRugerWep38 *t
 // FO: 0x0050D8D0 | RVA: 0x0050E4D0 | VA: 0x0090E4D0 | address: VERIFIED
 // 1.1.0 FO: 0x0050EB40 | RVA: 0x0050F740 | VA: 0x0090F740 | code: same
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-cObjRugerWep38 *__stdcall cObjRugerWep38::cObjRugerWep38(cObjRugerWep38 *a1)
+cObjRugerWep38 *cObjRugerWep38::cObjRugerWep38(cObjRugerWep38 *objRugerWep38)
 {
-  if ( !a1 )
+  if ( !objRugerWep38 )
     return 0;
-  cObjWep::cObjWep(a1);
-  a1->__vftable = &cObjRugerWep38::`vftable';
-  return a1;
+  cObjWep::cObjWep(objRugerWep38);
+  objRugerWep38->__vftable = &cObjRugerWep38::`vftable';
+  return objRugerWep38;
 }
 
 //======================================================================
@@ -368,7 +377,7 @@ cObjRugerWep38 *__stdcall cObjRugerWep38::cObjRugerWep38(cObjRugerWep38 *a1)
 // 1.1.0 FO: 0x0050EB70 | RVA: 0x0050F770 | VA: 0x0090F770 | code: same
 // address taken by: prologPl_wep38
 //======================================================================
-void __cdecl ObjRugerWep38_init(cObj *pObj)
+void ObjRugerWep38_init(cObj *pObj)
 {
   if ( pObj )
   {

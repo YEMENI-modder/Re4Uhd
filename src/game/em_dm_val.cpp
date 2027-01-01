@@ -643,113 +643,114 @@ float flt_85709C; // weak | EXE VA 0x00C5381C (1.1.0: 0x00C5709C) VERIFIED
 // FO: 0x001B0D60 | RVA: 0x001B1960 | VA: 0x005B1960 | address: VERIFIED
 // 1.1.0 FO: 0x001B0E90 | RVA: 0x001B1A90 | VA: 0x005B1A90 | code: same
 // called by: R213ChainDamageCheck, R213SuMove, R238SuMove, R334_calcWeaponDamage_4253D0, dragon_down_ck, em10SetDmVal, em22SetDmVal, em25SetDmVal (+16 more)
+// does: Returns the base damage of weapon `wep_no` against the enemy type of `pEm`, read from that enemy's Dmg_tbl_* table.
 //======================================================================
-int __cdecl GetWepDmVal(cEm *pEm, uint32_t wep_no, uint32_t near)
+int GetWepDmVal(cEm *pEm, uint32_t wep_no, uint32_t near)
 {
-  uint32_t v3; // esi
-  int v4; // eax
-  uint8_t weapon_lv_power_4FC3; // cl
-  double v6; // st7
-  PlayerType curPlType_4FC8; // cl
-  int v8; // eax
-  int v9; // edi
-  __int32 v10; // eax
-  char v11; // bl
-  cPlWep *Wep_7D8; // eax
-  float pEma; // [esp+10h] [ebp+8h]
-  signed int wep_noa; // [esp+14h] [ebp+Ch]
-  signed int wep_nob; // [esp+14h] [ebp+Ch]
+  uint32_t wep_no2;
+  int dmg;
+  uint8_t weapon_lv_power;
+  double v6;
+  PlayerType curPlType;
+  int v8;
+  int v9;
+  int32_t v10;
+  char v11;
+  cPlWep *Wep;
+  float pEma;
+  int wep_noa;
+  int wep_nob;
 
-  v3 = wep_no;
+  wep_no2 = wep_no;
   if ( wep_no >= 49 )
-    v3 = 2;
+    wep_no2 = 2;
   switch ( pEm->id_100 )
   {
-    case 0x23u:
-    case 0x24u:
-    case 0x27u:
-    case 0x28u:
-    case 0x29u:
-    case 0x2Au:
-    case 0x2Eu:
-      v4 = Dmg_tbl_sml[v3];
+    case EM_CROW:
+    case EM_SNAKE:
+    case EM_BASS:
+    case EM_CHICKEN:
+    case EM_BAT:
+    case EM_BEAR_TRAP_MINE_TRAP:
+    case EM_SPIDER:
+      dmg = Dmg_tbl_sml[wep_no2];
       break;
-    case 0x2Bu:
-      v4 = Dmg_tbl_em2b[v3];
+    case EM_EL_GIGANTE:
+      dmg = Dmg_tbl_em2b[wep_no2];
       break;
-    case 0x2Cu:
-      v4 = Dmg_tbl_em2c[v3];
+    case EM_VERDUGO:
+      dmg = Dmg_tbl_em2c[wep_no2];
       break;
-    case 0x2Du:
-      v4 = Dmg_tbl_em2d[v3];
+    case EM_NOVISTADOR:
+      dmg = Dmg_tbl_em2d[wep_no2];
       break;
-    case 0x31u:
-      v4 = Dmg_tbl_em31[v3];
+    case EM_SADDLER:
+      dmg = Dmg_tbl_em31[wep_no2];
       break;
-    case 0x32u:
-    case 0x35u:
-    case 0x38u:
-      v4 = Dmg_tbl_em32[v3];
+    case EM_IT_U_3:
+    case EM_MENDEZ:
+    case EM_SALAZAR:
+      dmg = Dmg_tbl_em32[wep_no2];
       break;
-    case 0x36u:
-      v4 = Dmg_tbl_em36[v3];
+    case EM_REGENERATOR_IRON_MAIDEN:
+      dmg = Dmg_tbl_em36[wep_no2];
       break;
-    case 0x39u:
-      v4 = Dmg_tbl_em39[v3];
+    case EM_KRAUSER:
+      dmg = Dmg_tbl_em39[wep_no2];
       break;
-    case 0x3Cu:
-      v4 = Dmg_tbl_em3c[v3];
+    case EM_KNIGHT:
+      dmg = Dmg_tbl_em3c[wep_no2];
       break;
-    case 0x3Fu:
-      v4 = Dmg_tbl_em3f[v3];
+    case EM_SADDLER_2:
+      dmg = Dmg_tbl_em3f[wep_no2];
       break;
-    case 0x4Eu:
-      v4 = Dmg_tbl_em4e[v3];
+    case EM_CANNON:
+      dmg = Dmg_tbl_em4e[wep_no2];
       break;
     default:
-      v4 = Dmg_tbl_em10[v3];
+      dmg = Dmg_tbl_em10[wep_no2];
       break;
   }
-  weapon_lv_power_4FC3 = pG->weapon_lv_power_4FC3;
-  wep_noa = v4;
-  if ( weapon_lv_power_4FC3 > 7u )
-    weapon_lv_power_4FC3 = 7;
-  pEma = WeaponLevelTbl[v3][weapon_lv_power_4FC3];
+  weapon_lv_power = pG->weapon_lv_power_4FC3;
+  wep_noa = dmg;
+  if ( weapon_lv_power > 7u )
+    weapon_lv_power = 7;
+  pEma = WeaponLevelTbl[wep_no2][weapon_lv_power];
   if ( !near )
   {
-    switch ( v3 )
+    switch ( wep_no2 )
     {
-      case 7u:
-        v6 = WeaponLevelTblShotGun[0][weapon_lv_power_4FC3];
+      case 7:
+        v6 = WeaponLevelTblShotGun[0][weapon_lv_power];
         goto LABEL_25;
-      case 8u:
-        v6 = WeaponLevelTblShotGun[1][weapon_lv_power_4FC3];
+      case 8:
+        v6 = WeaponLevelTblShotGun[1][weapon_lv_power];
         goto LABEL_25;
-      case 0x21u:
-        v6 = WeaponLevelTblShotGun[2][weapon_lv_power_4FC3];
+      case 0x21:
+        v6 = WeaponLevelTblShotGun[2][weapon_lv_power];
 LABEL_25:
         pEma = v6;
         break;
     }
   }
-  curPlType_4FC8 = pG->curPlType_4FC8;
-  if ( curPlType_4FC8 == PlayerType_Krauser && v3 == 0x14 )
+  curPlType = pG->curPlType_4FC8;
+  if ( curPlType == PlayerType_Krauser && wep_no2 == 0x14 )
   {
-    v4 *= 0xA;
-    wep_noa = v4;
+    dmg *= 0xA;
+    wep_noa = dmg;
   }
-  if ( curPlType_4FC8 == PlayerType_Wesker && v3 == 0x14 )
+  if ( curPlType == PlayerType_Wesker && wep_no2 == 0x14 )
   {
-    v4 *= 0xA;
-    wep_noa = v4;
+    dmg *= 0xA;
+    wep_noa = dmg;
   }
-  if ( curPlType_4FC8 == PlayerType_Hunk && v3 == 0x14 )
+  if ( curPlType == PlayerType_Hunk && wep_no2 == 0x14 )
   {
-    v4 *= 5;
-    wep_noa = v4;
+    dmg *= 5;
+    wep_noa = dmg;
   }
-  if ( curPlType_4FC8 == PlayerType_Ada && v3 == 0x14 )
-    wep_noa = 2 * v4;
+  if ( curPlType == PlayerType_Ada && wep_no2 == 0x14 )
+    wep_noa = 2 * dmg;
   v8 = (int)((double)wep_noa * pEma + 0.5);
   v9 = v8;
   wep_nob = v8;
@@ -757,7 +758,7 @@ LABEL_25:
   {
     v9 = 2 * v8;
     wep_nob = 2 * v8;
-    if ( v3 != 0x10 )
+    if ( wep_no2 != 0x10 )
     {
       v10 = cPlayer::getLifeLevel(pPL) - 1;
       if ( v10 )
@@ -771,24 +772,24 @@ LABEL_25:
       {
         v11 = 3;
       }
-      if ( (Rnd() & (unsigned __int8)v11) == 0 )
+      if ( (Rnd() & (uint8_t)v11) == 0 )
       {
         v9 *= 2;
         wep_nob = v9;
       }
     }
   }
-  if ( v3 == 0x2E )
+  if ( wep_no2 == 0x2E )
   {
     if ( pPL->laser_type_804 == LASER_HIGH )
       return 29999;
   }
-  else if ( v3 == 0x10 )
+  else if ( wep_no2 == 0x10 )
   {
-    Wep_7D8 = pPL->Wep_7D8;
-    if ( Wep_7D8 )
+    Wep = pPL->Wep_7D8;
+    if ( Wep )
     {
-      if ( Wep_7D8->field_42 <= 0 )
+      if ( Wep->field_42 <= 0 )
         return (int)((double)wep_nob * 1.3);
     }
   }
@@ -800,11 +801,12 @@ LABEL_25:
 // FO: 0x001B1110 | RVA: 0x001B1D10 | VA: 0x005B1D10 | address: VERIFIED
 // 1.1.0 FO: 0x001B1240 | RVA: 0x001B1E40 | VA: 0x005B1E40 | code: same
 // called by: nobody found
+// does: Sets one enemy's bit in the saved enemy flags (Em_flg). A negative list_id means the current enemy list.
 //======================================================================
-void __cdecl EmListFlagSet_mb(uint32_t flag_id, int list_id)
+void EmListFlagSet_mb(uint32_t flag_id, int list_id)
 {
-  int v2; // eax
-  uint32_t *v3; // eax
+  int v2;
+  uint32_t *v3;
 
   v2 = list_id;
   if ( list_id < 0 )
@@ -823,18 +825,19 @@ void __cdecl EmListFlagSet_mb(uint32_t flag_id, int list_id)
 // FO: 0x001B1160 | RVA: 0x001B1D60 | VA: 0x005B1D60 | address: VERIFIED
 // 1.1.0 FO: 0x001B1290 | RVA: 0x001B1E90 | VA: 0x005B1E90 | code: same
 // called by: r218_checkEmSet, r406_checkEmSet4
+// does: Tests one enemy's bit in the saved enemy flags (Em_flg). A negative list_id means the current enemy list.
 //======================================================================
-uint32_t __cdecl EmListFlagIsSet_mb(uint32_t flag_id, int list_id)
+uint32_t EmListFlagIsSet_mb(uint32_t flag_id, int list_id)
 {
-  char curEmListNumber_4FB3; // al
+  char curEmListNumber;
 
   if ( list_id >= 0 )
     return (0x80000000 >> (flag_id & 0x1F)) & pG->Em_flg_502C[list_id][flag_id >> 5];
-  curEmListNumber_4FB3 = pG->curEmListNumber_4FB3;
-  if ( curEmListNumber_4FB3 < 0 )
+  curEmListNumber = pG->curEmListNumber_4FB3;
+  if ( curEmListNumber < 0 )
     return 0;
   else
-    return (0x80000000 >> (flag_id & 0x1F)) & pG->Em_flg_502C[curEmListNumber_4FB3][flag_id >> 5];
+    return (0x80000000 >> (flag_id & 0x1F)) & pG->Em_flg_502C[curEmListNumber][flag_id >> 5];
 }
 
 //======================================================================
@@ -848,6 +851,4 @@ void dynInit_flt_85709C_plusPi_6FCC50()
 {
   flt_85709C = flt_8010D0 + 3.141592741012573;
 }
-// 8010D0: using guessed type float flt_8010D0;
-// 85709C: using guessed type float flt_85709C;
 

@@ -13,7 +13,7 @@ cTexSys *g_pIdTexSys; // EXE VA 0x00C5630C (1.1.0: 0x00C59B8C) LIKELY
 // 1.1.0 FO: 0x002496C0 | RVA: 0x0024A2C0 | VA: 0x0064A2C0 | code: same
 // called by: AdaMissionStart::init, AdasReport::init, AdasReport::room_init, CardID::init, Cockpit::roomInit, MovieBrowser::init, titleWait
 //======================================================================
-void __cdecl IdTexRoomInit()
+void IdTexRoomInit()
 {
   cTexSys::Clear(g_pIdTexSys);
 }
@@ -40,7 +40,7 @@ void IdTexClear()
 // 1.1.0 FO: 0x00249710 | RVA: 0x0024A310 | VA: 0x0064A310 | code: same
 // called by: AdaResult::init, ChapterEnd::init, EyeOfAdaResult, GameResult::init, GameResult::omake_init, IDAdaMissionEnd::init, IDAdaResult::init, IDAdaResult::omake_init (+31 more)
 //======================================================================
-void __cdecl IdTexRelease(TEX_OWNER owner)
+void IdTexRelease(TEX_OWNER owner)
 {
   cTexSys::TexRelease(g_pIdTexSys, owner);
 }
@@ -51,27 +51,27 @@ void __cdecl IdTexRelease(TEX_OWNER owner)
 // 1.1.0 FO: 0x00249730 | RVA: 0x0024A330 | VA: 0x0064A330 | code: same
 // called by: AdaMissionStart::init, AdaResult::init, AdasReport::init, AdasReport::room_init, CardID::init, ChapterEnd::init, Cockpit::roomInit, EyeOfAdaResult (+40 more)
 //======================================================================
-BOOL __cdecl IdTexDataLoad(uint32_t eff_addr, TEX_OWNER owner)
+BOOL IdTexDataLoad(uint32_t eff_addr, TEX_OWNER owner)
 {
-  _DWORD *v3; // ebx
-  uint32_t v4; // ecx
-  uint32_t v5; // edx
-  uint32_t v6; // eax
-  uint8_t *v7; // edi
-  _DWORD *v8; // esi
-  uint8_t *v9; // eax
-  cAnm *v10; // ecx
-  bool v11; // dl
-  uint32_t v12; // [esp+4h] [ebp-Ch]
-  uint32_t v13; // [esp+8h] [ebp-8h]
-  uint32_t v14; // [esp+Ch] [ebp-4h]
-  uint32_t eff_addra; // [esp+18h] [ebp+8h]
+  uint32_t *v3;
+  uint32_t v4;
+  uint32_t v5;
+  uint32_t v6;
+  uint8_t *v7;
+  uint32_t *v8;
+  uint8_t *tpl_addr;
+  cAnm *anm_addr;
+  bool bDispErrMsg;
+  uint32_t v12;
+  uint32_t v13;
+  uint32_t v14;
+  uint32_t eff_addra;
 
-  if ( *(_DWORD *)eff_addr == 0xB )
+  if ( *(uint32_t *)eff_addr == 0xB )
   {
-    v3 = (_DWORD *)(eff_addr + *(_DWORD *)(eff_addr + 4));
-    v4 = eff_addr + *(_DWORD *)(eff_addr + 0x18);
-    v5 = eff_addr + *(_DWORD *)(eff_addr + 0x1C);
+    v3 = (uint32_t *)(eff_addr + *(uint32_t *)(eff_addr + 4));
+    v4 = eff_addr + *(uint32_t *)(eff_addr + 0x18);
+    v5 = eff_addr + *(uint32_t *)(eff_addr + 0x1C);
     v12 = v4;
     v13 = v5;
     eff_addra = 0;
@@ -79,30 +79,30 @@ BOOL __cdecl IdTexDataLoad(uint32_t eff_addr, TEX_OWNER owner)
     {
       v6 = v4 - v5;
       v7 = (uint8_t *)(v3 + 1);
-      v8 = (_DWORD *)(v5 + 4);
+      v8 = (uint32_t *)(v5 + 4);
       v14 = v4 - v5;
       while ( 1 )
       {
-        v9 = (uint8_t *)(v4 + *(_DWORD *)((char *)v8 + v6));
-        v10 = (cAnm *)(v5 + *v8);
+        tpl_addr = (uint8_t *)(v4 + *(uint32_t *)((char *)v8 + v6));
+        anm_addr = (cAnm *)(v5 + *v8);
         switch ( *v7 )
         {
-          case 1u:
-          case 4u:
-          case 0xAu:
-          case 0x18u:
-          case 0x1Eu:
-          case 0x1Fu:
-          case 0x46u:
-          case 0x80u:
-          case 0xEFu:
-            v11 = 0;
+          case 1:
+          case 4:
+          case 0xA:
+          case 0x18:
+          case 0x1E:
+          case 0x1F:
+          case 0x46:
+          case 0x80:
+          case 0xEF:
+            bDispErrMsg = 0;
             break;
           default:
-            v11 = 1;
+            bDispErrMsg = 1;
             break;
         }
-        cTexSys::TexRegist(g_pIdTexSys, v9, v10, *v7, owner, 0, v11);
+        cTexSys::TexRegist(g_pIdTexSys, tpl_addr, anm_addr, *v7, owner, 0, bDispErrMsg);
         ++v8;
         v7 += 8;
         if ( ++eff_addra >= *v3 )
@@ -127,13 +127,13 @@ BOOL __cdecl IdTexDataLoad(uint32_t eff_addr, TEX_OWNER owner)
 // 1.1.0 FO: 0x00249970 | RVA: 0x0024A570 | VA: 0x0064A570 | code: same
 // called by: IdCommonTrans, IdNegativeTrans, IdShimmerTrans
 //======================================================================
-void __cdecl IdTexSet(uint8_t id, uint8_t ptnNo)
+void IdTexSet(uint8_t id, uint8_t ptnNo)
 {
-  int v2; // eax
-  int v3; // eax
-  GXTexObj *texobj; // [esp+4h] [ebp-3Ch] BYREF
-  struct GXTlutObj *tlut_obj; // [esp+8h] [ebp-38h] BYREF
-  float m[3][4]; // [esp+Ch] [ebp-34h] BYREF
+  int v2;
+  int v3;
+  GXTexObj *texobj;
+  struct GXTlutObj *tlut_obj;
+  float m[3][4];
 
   LOBYTE(v2) = cTexSys::GetTexObj(g_pIdTexSys, id, ptnNo, &texobj);
   if ( v2 )
@@ -165,7 +165,7 @@ void __cdecl IdTexSet(uint8_t id, uint8_t ptnNo)
 // 1.1.0 FO: 0x00249A90 | RVA: 0x0024A690 | VA: 0x0064A690 | code: same
 // called by: nobody found
 //======================================================================
-bool __cdecl IdGetTplAddr(uint8_t id, uint32_t *tpl_addr)
+bool IdGetTplAddr(uint8_t id, uint32_t *tpl_addr)
 {
   return cTexSys::GetTplAddr(g_pIdTexSys, id, tpl_addr);
 }
@@ -176,7 +176,7 @@ bool __cdecl IdGetTplAddr(uint8_t id, uint32_t *tpl_addr)
 // 1.1.0 FO: 0x00249AB0 | RVA: 0x0024A6B0 | VA: 0x0064A6B0 | code: same
 // called by: nobody found
 //======================================================================
-bool __cdecl IdGetTexObj(uint8_t id, GXTexObj **texobj)
+bool IdGetTexObj(uint8_t id, GXTexObj **texobj)
 {
   return cTexSys::GetTexObj(g_pIdTexSys, id, 0, texobj);
 }
@@ -187,9 +187,9 @@ bool __cdecl IdGetTexObj(uint8_t id, GXTexObj **texobj)
 // 1.1.0 FO: 0x00249AD0 | RVA: 0x0024A6D0 | VA: 0x0064A6D0 | code: same
 // called by: idSysMove04
 //======================================================================
-BOOL __cdecl IdGetAnmAddr(uint8_t id, cAnm **ppAnm)
+BOOL IdGetAnmAddr(uint8_t id, cAnm **ppAnm)
 {
-  BOOL result; // eax
+  BOOL result;
 
   LOBYTE(result) = cTexSys::GetAnmAddr(g_pIdTexSys, id, ppAnm);
   return result;
@@ -201,9 +201,9 @@ BOOL __cdecl IdGetAnmAddr(uint8_t id, cAnm **ppAnm)
 // 1.1.0 FO: 0x00249AF0 | RVA: 0x0024A6F0 | VA: 0x0064A6F0 | code: same
 // called by: IdCommonTrans, IdNegativeTrans, IdShimmerTrans
 //======================================================================
-void __cdecl IdChannelSet(ID_UNIT *pIdUnit)
+void IdChannelSet(ID_UNIT *pIdUnit)
 {
-  GXColor mat_color; // [esp+4h] [ebp-4h]
+  GXColor mat_color;
 
   GXSetTevOp((GXTevStageID)0, (GXTevMode)0);
   GXSetNumChans(1u);
@@ -221,7 +221,7 @@ void __cdecl IdChannelSet(ID_UNIT *pIdUnit)
 // 1.1.0 FO: 0x00249C00 | RVA: 0x0024A800 | VA: 0x0064A800 | code: same
 // called by: IdCommonTrans, IdShimmerTrans, filter0a_mask_tex
 //======================================================================
-TEX_WK *__cdecl IdGetTexWk(uint8_t id, BOOL bNoDispErrMsg)
+TEX_WK *IdGetTexWk(uint8_t id, BOOL bNoDispErrMsg)
 {
   return cTexSys::GetTexWk(g_pIdTexSys, id, bNoDispErrMsg);
 }
@@ -232,7 +232,7 @@ TEX_WK *__cdecl IdGetTexWk(uint8_t id, BOOL bNoDispErrMsg)
 // 1.1.0 FO: 0x00249C20 | RVA: 0x0024A820 | VA: 0x0064A820 | code: same
 // called by: systemStartInit
 //======================================================================
-void __cdecl IdTexGameInit()
+void IdTexGameInit()
 {
   g_pIdTexSys = (cTexSys *)mem_alloc(0x5414u, 0, 0, 1, 0xDu);
   cTexSys::Init(g_pIdTexSys, "IdTex", 0x200u);

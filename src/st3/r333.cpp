@@ -27,7 +27,7 @@ int dword_87C23C; // weak | EXE VA 0x00C789BC (1.1.0: 0x00C7C23C) VERIFIED
 // 1.1.0 FO: 0x003FCB50 | RVA: 0x003FD750 | VA: 0x007FD750 | code: same
 // address taken by: prologSt3
 //======================================================================
-void __cdecl R333Main()
+void R333Main()
 {
   if ( (pG->Flags_ROOM_0_174[0] & 0x40000000) == 0 )
   {
@@ -51,10 +51,10 @@ void __cdecl R333Main()
 //======================================================================
 void R333EventS00()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  cEm *Ptr; // esi
-  double i; // st7
-  float v3; // [esp+0h] [ebp-4h]
+  ROOM_SAVE_DATA *RoomSavePtr;
+  cEm *Ptr;
+  double i;
+  float i2;
 
   if ( pG->playerHpCur_4FB4 > 0
     && (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x80000000) == 0 )
@@ -71,10 +71,10 @@ void R333EventS00()
     pG->Flags_STOP_0_170 |= SPF_WATER;
     pG->Flags_DISP_0_58 |= DPF_WATER;
     SceSleep(0xFu);
-    for ( i = 0.0; ; i = pG->deltaTime_70 + v3 )
+    for ( i = 0.0; ; i = pG->deltaTime_70 + i2 )
     {
-      v3 = i;
-      if ( v3 >= 150.0 )
+      i2 = i;
+      if ( i2 >= 150.0 )
         break;
       cActionButton::setWii(
         &ActBtn,
@@ -98,24 +98,24 @@ void R333EventS00()
 // 1.1.0 FO: 0x003FCD60 | RVA: 0x003FD960 | VA: 0x007FD960 | code: same
 // address taken by: R333Init
 //======================================================================
-void __cdecl Evt_R333S00_Func(Event *pEvent)
+void Evt_R333S00_Func(Event *pEvent)
 {
-  Event *v1; // esi
-  uint32_t FuncType_F0; // eax
-  uint32_t v3; // eax
-  float NowFrame_98; // [esp+4h] [ebp-4h] BYREF
+  Event *event;
+  uint32_t FuncType;
+  uint32_t v3;
+  float NowFrame;
 
-  v1 = pEvent;
-  FuncType_F0 = pEvent->FuncType_F0;
-  if ( FuncType_F0 )
+  event = pEvent;
+  FuncType = pEvent->FuncType_F0;
+  if ( FuncType )
   {
-    v3 = FuncType_F0 - 1;
+    v3 = FuncType - 1;
     if ( v3 )
     {
       if ( v3 == 1 )
       {
         SmdSetTrans(3, 1);
-        st3_setCountDownTimer(g_R333_work->CountDownTimer_60 - v1->MaxTotalFrame_94);
+        st3_setCountDownTimer(g_R333_work->CountDownTimer_60 - event->MaxTotalFrame_94);
         st3_startCountDown();
       }
     }
@@ -133,14 +133,14 @@ void __cdecl Evt_R333S00_Func(Event *pEvent)
         pG->Flags_STOP_0_170 &= ~SPF_WATER;
         pG->Flags_DISP_0_58 &= ~DPF_WATER;
       }
-      if ( !v1->NowCut_A0 )
+      if ( !event->NowCut_A0 )
       {
-        NowFrame_98 = v1->NowFrame_98;
-        if ( FixedFrame::operator==(&NowFrame_98, 0) )
+        NowFrame = event->NowFrame_98;
+        if ( FixedFrame::operator==(&NowFrame, 0) )
         {
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0000", 0, 0) )
+          if ( Event::GetMod(event, (uint32_t *)&pEvent, "pl0000", 0, 0) )
             pEvent->be_flag_4 |= 0x100000u;
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0100", 0, 0) )
+          if ( Event::GetMod(event, (uint32_t *)&pEvent, "pl0100", 0, 0) )
             pEvent->be_flag_4 |= 0x100000u;
         }
       }
@@ -159,28 +159,28 @@ void __cdecl Evt_R333S00_Func(Event *pEvent)
 // 1.1.0 FO: 0x003FCEE0 | RVA: 0x003FDAE0 | VA: 0x007FDAE0 | code: same
 // address taken by: R333Init
 //======================================================================
-void __cdecl Evt_R333S10_Func(Event *pEvent)
+void Evt_R333S10_Func(Event *pEvent)
 {
-  Event *v1; // esi
-  uint32_t FuncType_F0; // eax
-  uint32_t v3; // eax
-  int NowCut_A0; // eax
-  int v5; // edi
-  float NowFrame_98; // esi
-  int v7; // ebx
-  int v8; // [esp-8h] [ebp-10h]
-  uint32_t pAddr; // [esp+4h] [ebp-4h] BYREF
+  Event *event;
+  uint32_t FuncType;
+  uint32_t v3;
+  int NowCut;
+  int v5;
+  float NowFrame;
+  int Core_kind;
+  int v8;
+  uint32_t pAddr;
 
-  v1 = pEvent;
-  FuncType_F0 = pEvent->FuncType_F0;
-  if ( !FuncType_F0 )
+  event = pEvent;
+  FuncType = pEvent->FuncType_F0;
+  if ( !FuncType )
   {
     for ( pAddr = 0; pAddr < 0x20; ++pAddr )
     {
-      v7 = (unsigned __int8)(pAddr + 0xC);
+      Core_kind = (uint8_t)(pAddr + 0xC);
       EffectEspDelete(ESP_CORE_FLAG_NONE, pAddr + 0xC, 0, 0);
-      EffectEspgenDelete(ESP_CORE_FLAG_NONE, v7, 0);
-      EffectEfmDelete(ESP_CORE_FLAG_NONE, v7, 0);
+      EffectEspgenDelete(ESP_CORE_FLAG_NONE, Core_kind, 0);
+      EffectEfmDelete(ESP_CORE_FLAG_NONE, Core_kind, 0);
     }
     EffectEspDelete(ESP_CORE_FLAG_SST|ESP_CORE_FLAG_NO_SUSPEND, 0, 0, 0);
     EffectEspgenDelete(ESP_CORE_FLAG_SST|ESP_CORE_FLAG_NO_SUSPEND, 0, 0);
@@ -191,7 +191,7 @@ void __cdecl Evt_R333S10_Func(Event *pEvent)
     st3_endCountDown();
     return;
   }
-  v3 = FuncType_F0 - 1;
+  v3 = FuncType - 1;
   if ( v3 )
   {
     if ( v3 == 1 )
@@ -201,17 +201,17 @@ void __cdecl Evt_R333S10_Func(Event *pEvent)
     }
     return;
   }
-  NowCut_A0 = pEvent->NowCut_A0;
-  if ( NowCut_A0 >= 0 )
+  NowCut = pEvent->NowCut_A0;
+  if ( NowCut >= 0 )
   {
-    if ( NowCut_A0 <= 1 )
+    if ( NowCut <= 1 )
     {
       pG->Flags_STATUS_1_5020[0] |= STA_CAMERA_SET_ROOM;
       pG->Flags_DISP_0_58 |= DPF_WATER;
       SmdSetTrans(0xCE, 0);
       goto LABEL_11;
     }
-    if ( NowCut_A0 == 2 )
+    if ( NowCut == 2 )
     {
       Flags_STATUS_SetBit(STA_CAMERA_SET_ROOM_IDX);
       pG->Flags_DISP_0_58 |= DPF_WATER;
@@ -223,59 +223,57 @@ void __cdecl Evt_R333S10_Func(Event *pEvent)
   pG->Flags_DISP_0_58 &= ~DPF_WATER;
   SmdSetTrans(0xCE, 1);
 LABEL_11:
-  if ( v1->NowCut_A0 == 0x10 || v1->NowCut_A0 == 0x12 )
+  if ( event->NowCut_A0 == 0x10 || event->NowCut_A0 == 0x12 )
   {
-    pAddr = LODWORD(v1->NowFrame_98);
-    if ( FixedFrame::operator==((float *)&pAddr, 0) && Event::GetMod(v1, &pAddr, "pl0100", 0, 0) )
-      *(_DWORD *)(pAddr + 0x32C) |= 0x40u;
+    pAddr = LODWORD(event->NowFrame_98);
+    if ( FixedFrame::operator==((float *)&pAddr, 0) && Event::GetMod(event, &pAddr, "pl0100", 0, 0) )
+      *(uint32_t *)(pAddr + 0x32C) |= 0x40u;
   }
   else
   {
-    pAddr = LODWORD(v1->NowFrame_98);
-    if ( FixedFrame::operator==((float *)&pAddr, 0) && Event::GetMod(v1, &pAddr, "pl0100", 0, 0) )
-      *(_DWORD *)(pAddr + 0x32C) &= ~0x40u;
+    pAddr = LODWORD(event->NowFrame_98);
+    if ( FixedFrame::operator==((float *)&pAddr, 0) && Event::GetMod(event, &pAddr, "pl0100", 0, 0) )
+      *(uint32_t *)(pAddr + 0x32C) &= ~0x40u;
   }
-  switch ( v1->NowCut_A0 )
+  switch ( event->NowCut_A0 )
   {
     case 0:
-      pAddr = LODWORD(v1->NowFrame_98);
+      pAddr = LODWORD(event->NowFrame_98);
       if ( FixedFrame::operator==((float *)&pAddr, 0) )
       {
-        if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0000", 0, 0) )
+        if ( Event::GetMod(event, (uint32_t *)&pEvent, "pl0000", 0, 0) )
           pEvent->be_flag_4 |= 0x100000u;
-        if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0100", 0, 0) )
+        if ( Event::GetMod(event, (uint32_t *)&pEvent, "pl0100", 0, 0) )
           pEvent->be_flag_4 |= 0x100000u;
-        if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evm8100", 0, 0) )
+        if ( Event::GetMod(event, (uint32_t *)&pEvent, "evm8100", 0, 0) )
           pEvent->be_flag_4 |= 0x80u;
       }
       break;
     case 0xD:
-      v8 = v1->MaxFrame_9C - 1;
-      pAddr = LODWORD(v1->NowFrame_98);
+      v8 = event->MaxFrame_9C - 1;
+      pAddr = LODWORD(event->NowFrame_98);
       if ( FixedFrame::operator==((float *)&pAddr, v8) )
         Filter0bCapture();
       break;
     case 0xE:
       v5 = dword_81F9D0;
-      NowFrame_98 = v1->NowFrame_98;
-      pAddr = LODWORD(NowFrame_98);
+      NowFrame = event->NowFrame_98;
+      pAddr = LODWORD(NowFrame);
       if ( FixedFrame::operator<=((float *)&pAddr, dword_81F9D0) )
       {
-        pAddr = LODWORD(NowFrame_98);
-        Filter0bSetAlpha(dword_81F9CC - dword_81F9CC * (int)NowFrame_98 / v5);
+        pAddr = LODWORD(NowFrame);
+        Filter0bSetAlpha(dword_81F9CC - dword_81F9CC * (int)NowFrame / v5);
       }
       break;
     case 0x13:
-      pAddr = LODWORD(v1->NowFrame_98);
+      pAddr = LODWORD(event->NowFrame_98);
       if ( FixedFrame::operator==((float *)&pAddr, 0x17C) )
-        j_j_FadeSet(2, v1->MaxFrame_9C - 0x17C, 0);
+        j_j_FadeSet(2, event->MaxFrame_9C - 0x17C, 0);
       break;
     default:
       return;
   }
 }
-// 81F9CC: using guessed type int dword_81F9CC;
-// 81F9D0: using guessed type int dword_81F9D0;
 
 //======================================================================
 // r333_setTexRender
@@ -285,17 +283,17 @@ LABEL_11:
 //======================================================================
 void r333_setTexRender()
 {
-  R333_WORK_mb *v0; // eax
-  cObjScr *ObjPtr; // esi
+  R333_WORK_mb *r333Work;
+  cObjScr *ObjPtr;
 
   if ( GetTexRenderMgr(&g_R333_work->texRenderMgr_0) )
   {
-    v0 = g_R333_work;
-    *(_WORD *)&stru_87C20C.num_0 = 1;
+    r333Work = g_R333_work;
+    *(uint16_t *)&stru_87C20C.num_0 = 1;
     byte_87C210 = 0xF7;
     byte_87C211 = g_R333_work->texRenderMgr_0->m_Tex_no_28;
     g_R333_work->texRenderMgr_0->m_Rep_type_34 = 1;
-    EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 0, (ESP_CORE_FLG)(v0->texRenderMgr_0->m_Core_flg_2A | 1), 0, 0, 0);
+    EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 0, (ESP_CORE_FLG)(r333Work->texRenderMgr_0->m_Core_flg_2A | 1), 0, 0, 0);
   }
   else
   {
@@ -305,11 +303,9 @@ void r333_setTexRender()
   cModelInfo::setTexBlendTbl(ObjPtr->pModelInfo_15C, &stru_87C20C);
   cModelInfo::setBlendRatio(ObjPtr->pModelInfo_15C, 0xFFu);
   ObjPtr->pModelInfo_15C->color_8C.a = 0xF0;
-  *(_WORD *)&ObjPtr->Shader_type_136 = 0x1E02;
+  *(uint16_t *)&ObjPtr->Shader_type_136 = 0x1E02;
   ObjPtr->Refract_ratio_138 = 0x80;
 }
-// 87C210: using guessed type char byte_87C210;
-// 87C211: using guessed type char byte_87C211;
 
 //======================================================================
 // r333_exec_no_ret_exit
@@ -318,7 +314,7 @@ void r333_setTexRender()
 // GameCube name: exec_no_ret_exit
 // address taken by: r333_exec_no_ret
 //======================================================================
-void __cdecl r333_exec_no_ret_exit()
+void r333_exec_no_ret_exit()
 {
   CameraControl::Comeback(&CamCtrl, 0);
   SceEventEnd(0);
@@ -334,7 +330,7 @@ void __cdecl r333_exec_no_ret_exit()
 //======================================================================
 void r333_exec_no_ret()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
 
   pG->Flags_KEY_LOCK_3_52F8[0] |= KYF_ST3_25;
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
@@ -442,7 +438,7 @@ void r333_useMes()
 {
   if ( CheckDoorJumpWithAshley() )
   {
-    if ( cItemMgr::num_0(&ItemMgr, 0x88u) )
+    if ( cItemMgr::num_0(&ItemMgr, ITEM_KEY_TO_JET_SKI) )
       SubScreenOpen(SS_OPEN_ITEM, SS_ATTR_EVENT);
   }
   else
@@ -467,7 +463,7 @@ void r333_useMes()
 //======================================================================
 bool r333_exec_continue()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x20000000u;
@@ -480,7 +476,7 @@ bool r333_exec_continue()
 // 1.1.0 FO: 0x003FD950 | RVA: 0x003FE550 | VA: 0x007FE550 | code: same
 // address taken by: R333Init
 //======================================================================
-void __cdecl __noreturn r333_kazekiri_task()
+void r333_kazekiri_task()
 {
   while ( 1 )
   {
@@ -499,17 +495,17 @@ void __cdecl __noreturn r333_kazekiri_task()
 // 1.1.0 FO: 0x003FD9A0 | RVA: 0x003FE5A0 | VA: 0x007FE5A0 | code: changed
 // called by: R333Init
 //======================================================================
-char __cdecl r333_read_id_data()
+char r333_read_id_data()
 {
-  uint32_t v0; // ecx
-  int v1; // eax
-  char result; // al
-  uint32_t addr; // [esp+0h] [ebp-4h] BYREF
+  uint32_t v0;
+  int dvdReadNRet;
+  char result;
+  uint32_t addr;
 
   addr = v0;
   setLangExt3(aId333Dat);
-  v1 = DvdReadN("SS/___/id333.dat", 0, 0, 0, 0, 5u);
-  cDvd::ReadCheck(&Dvd, v1, 0, 0, &addr);
+  dvdReadNRet = DvdReadN("SS/___/id333.dat", 0, 0, 0, 0, 5u);
+  cDvd::ReadCheck(&Dvd, dvdReadNRet, 0, 0, &addr);
   g_R333_work->id333_dat_dataPtr_68 = (void *)addr;
   result = aId333Dat[1] - 0x65;
   switch ( aId333Dat[1] )
@@ -558,13 +554,13 @@ char __cdecl r333_read_id_data()
 //======================================================================
 void r333_disp_id_data()
 {
-  _DWORD *id333_dat_dataPtr_68; // esi
+  uint32_t *id333_dat_dataPtr;
 
-  id333_dat_dataPtr_68 = g_R333_work->id333_dat_dataPtr_68;
-  IdTexDataLoad((uint32_t)id333_dat_dataPtr_68 + id333_dat_dataPtr_68[4], (TEX_OWNER)7);
+  id333_dat_dataPtr = g_R333_work->id333_dat_dataPtr_68;
+  IdTexDataLoad((uint32_t)id333_dat_dataPtr + id333_dat_dataPtr[4], (TEX_OWNER)7);
   IDSystem::set(
     &IdSys,
-    (ID_FILE_HEADER *)((char *)id333_dat_dataPtr_68 + id333_dat_dataPtr_68[5]),
+    (ID_FILE_HEADER *)((char *)id333_dat_dataPtr + id333_dat_dataPtr[5]),
     0xFFu,
     IDC_TITLE,
     0x13u,
@@ -578,11 +574,11 @@ void r333_disp_id_data()
 // 1.1.0 FO: 0x003FDB90 | RVA: 0x003FE790 | VA: 0x007FE790 | code: same
 // address taken by: R333Init
 //======================================================================
-void __cdecl r333_use_exec()
+void r333_use_exec()
 {
-  cEm *Ptr; // eax
+  cEm *Ptr;
 
-  while ( !cItemMgr::check(&ItemMgr, 0x88u) )
+  while ( !cItemMgr::check(&ItemMgr, ITEM_KEY_TO_JET_SKI) )
     SceSleep(1u);
   SndStrReq_0(g_R333_work->SndId_6C, 8, 0, 0);
   PlEndCamera();
@@ -614,25 +610,25 @@ void __cdecl r333_use_exec()
 // GameCube name: gameResult
 // address taken by: R333EventS10
 //======================================================================
-void __cdecl r333_gameResult()
+void r333_gameResult()
 {
-  Flags_STOP_0 Flags_STOP_0_170; // edx
-  _DWORD *id333_dat_dataPtr_68; // esi
-  double v2; // st7
-  GameResult *v3; // esi
-  int v4; // eax
-  int i; // edi
-  omakeGet *v6; // edi
-  SYSTEM_SAVE_WORK *v7; // eax
-  SYSTEM_SAVE_WORK *v8; // eax
-  SYSTEM_SAVE_WORK *v9; // eax
-  int j; // esi
-  cDataSwap v11; // [esp+24h] [ebp-ACh] BYREF
-  uint32_t size; // [esp+3Ch] [ebp-94h] BYREF
-  uint32_t *addr; // [esp+40h] [ebp-90h] BYREF
-  GXColor e_col; // [esp+44h] [ebp-8Ch]
-  GXColor s_col; // [esp+48h] [ebp-88h]
-  MercSysSaveWork pSaveWk; // [esp+4Ch] [ebp-84h] BYREF
+  Flags_STOP_0 flagsStop;
+  uint32_t *id333_dat_dataPtr;
+  double v2;
+  GameResult *pAddr;
+  int dvdReadNRet;
+  int i;
+  omakeGet *pAddr2;
+  SYSTEM_SAVE_WORK *sys;
+  SYSTEM_SAVE_WORK *sys2;
+  SYSTEM_SAVE_WORK *sys3;
+  int j;
+  cDataSwap v11;
+  uint32_t size;
+  uint32_t *addr;
+  GXColor e_col;
+  GXColor s_col;
+  MercSysSaveWork pSaveWk;
 
   pG->Flags_ROOM_0_174[0] |= 0x40000000u;
   cDataSwap::cDataSwap(&v11);
@@ -642,11 +638,11 @@ void __cdecl r333_gameResult()
   pG->Flags_DISP_0_58 &= ~DPF_ID_SYSTEM;
   pG->Flags_DISP_0_58 &= ~DPF_MESSAGE;
   pG->Flags_DISP_0_58 &= ~DPF_COCKPIT;
-  Flags_STOP_0_170 = pG->Flags_STOP_0_170;
+  flagsStop = pG->Flags_STOP_0_170;
   pG->Flags_STOP_0_170 = 0xFFFFFFFF;
   pG->Flags_STOP_0_170 &= ~SPF_SCE;
   pG->Flags_STOP_0_170 &= ~SPF_ID_SYSTEM;
-  dword_87C238 = Flags_STOP_0_170;
+  dword_87C238 = flagsStop;
   SceSleep(2u);
   ScreenReSize(0x200, 0x1C0);
   cSofdec::Initialize(&Sofdec, "movie/ending.sfd", 0);
@@ -666,11 +662,11 @@ void __cdecl r333_gameResult()
   removed_release_func();
   pG->Flags_SYSTEM_0_54 |= SYS_SCREEN_STOP;
   Cockpit::lifeMeterDisp(&Cckpt, 0);
-  id333_dat_dataPtr_68 = g_R333_work->id333_dat_dataPtr_68;
-  IdTexDataLoad((uint32_t)id333_dat_dataPtr_68 + id333_dat_dataPtr_68[4], (TEX_OWNER)7);
+  id333_dat_dataPtr = g_R333_work->id333_dat_dataPtr_68;
+  IdTexDataLoad((uint32_t)id333_dat_dataPtr + id333_dat_dataPtr[4], (TEX_OWNER)7);
   IDSystem::set(
     &IdSys,
-    (ID_FILE_HEADER *)((char *)id333_dat_dataPtr_68 + id333_dat_dataPtr_68[5]),
+    (ID_FILE_HEADER *)((char *)id333_dat_dataPtr + id333_dat_dataPtr[5]),
     0xFFu,
     IDC_TITLE,
     0x13u,
@@ -702,9 +698,9 @@ void __cdecl r333_gameResult()
   cDvd::FileExistCheck(&Dvd, "SS/___/result.dat", &size);
   size += dword_81FA18 + 0xC;
   cDataSwap::SwapOut(&v11, (uint32_t)pG->pRoom_40, size, 0);
-  v3 = (GameResult *)operator new(0xCu);
-  v4 = DvdReadN("SS/___/result.dat", 0, 0, 0, 0, 5u);
-  cDvd::ReadCheck(&Dvd, v4, 0, 0, (uint32_t *)&addr);
+  pAddr = (GameResult *)operator new(0xCu);
+  dvdReadNRet = DvdReadN("SS/___/result.dat", 0, 0, 0, 0, 5u);
+  cDvd::ReadCheck(&Dvd, dvdReadNRet, 0, 0, (uint32_t *)&addr);
   switch ( aResultDat[1] )
   {
     case 'e':
@@ -738,13 +734,13 @@ void __cdecl r333_gameResult()
     default:
       break;
   }
-  GameResult::init(v3, addr);
+  GameResult::init(pAddr, addr);
   SndStrReq(0, 0x3A, 0x80000003, 0, 0, 0.0);
   FadeKillAll();
   e_col = (GXColor)0xFF000000;
   *(float *)&s_col = 0.0;
   FadeSet(FADE_NO_ROOM, 0xFF000000, 0, dword_81FA14, 0, 0x80000000);
-  while ( !GameResult::move(v3) )
+  while ( !GameResult::move(pAddr) )
     SceSleep(1u);
   while ( !KeyTrgCheck_0(KEY_OK|KEY_CANCEL|KEY_ST|0x200000000000LL) )
     SceSleep(1u);
@@ -765,7 +761,7 @@ void __cdecl r333_gameResult()
     AchievementUnlock(0xA);
   if ( !pG->game_cnt_4F9E )
   {
-    GameResult::omake_init(v3, addr, 0);
+    GameResult::omake_init(pAddr, addr, 0);
     e_col = (GXColor)0xFF000000;
     *(float *)&s_col = 0.0;
     FadeSet(FADE_NO_ROOM, 0xFF000000, 0, dword_81FA14, 0, 0x80000000);
@@ -780,7 +776,7 @@ void __cdecl r333_gameResult()
       0,
       0,
       5);
-    while ( !GameResult::omake_move(v3) )
+    while ( !GameResult::omake_move(pAddr) )
       SceSleep(1u);
     for ( i = 0; i < 0x10; ++i )
       MessageControl::Delete(&cMesCtrl, i);
@@ -794,21 +790,21 @@ void __cdecl r333_gameResult()
   GXCommandQueue_SetParameter(0x35u);
   if ( pG->gameDifficulty_847C == DIFFICULTY_PRO && (pSys->flags_EXTRA_4[0] & EXT_0d) == 0 )
   {
-    v6 = (omakeGet *)operator new(0x34u);
-    omakeGet::init(v6);
-    while ( omakeGet::move(v6, 0xB7u) )
+    pAddr2 = (omakeGet *)operator new(0x34u);
+    omakeGet::init(pAddr2);
+    while ( omakeGet::move(pAddr2, 0xB7u) )
       SceSleep(1u);
-    omakeGet::quit(v6);
-    operator delete(v6);
+    omakeGet::quit(pAddr2);
+    operator delete(pAddr2);
   }
   SceMesSet(0x8Fu, 1u, 1, 0x64, 0x14F - SLOBYTE(cMesCtrl.m_Msg_8[0].m_line_gap_7A) - cMesCtrl.m_Msg_8[0].m_font_h_1D);
   dword_87C234 = SceMesGetSelection();
-  GameResult::quit(v3);
-  operator delete(v3);
+  GameResult::quit(pAddr);
+  operator delete(pAddr);
   cDataSwap::SwapIn(&v11);
   if ( ++pG->game_cnt_4F9E >= 0x64u )
     pG->game_cnt_4F9E = 0x63;
-  v7 = pSys;
+  sys = pSys;
   if ( (pSys->flags_EXTRA_4[0] & EXT_COSTUME) == 0 )
   {
     pSys->SystemSave_flags_28 |= EXT_HARD_MODE;
@@ -818,21 +814,21 @@ void __cdecl r333_gameResult()
     pSys->SystemSave_flags_28 |= 0x2000000u;
     pSys->SystemSave_flags_28 |= 0x1000000u;
     pSys->SystemSave_flags_28 |= EXT_GET_PS2_ADA_GAME;
-    v7 = pSys;
+    sys = pSys;
   }
-  v7->flags_EXTRA_4[0] |= EXT_COSTUME;
+  sys->flags_EXTRA_4[0] |= EXT_COSTUME;
   if ( pG->gameDifficulty_847C >= DIFFICULTY_MEDIUM )
   {
-    v8 = pSys;
+    sys2 = pSys;
     if ( (pSys->flags_EXTRA_4[0] & EXT_HARD_MODE) == 0 )
     {
       pSys->SystemSave_flags_28 |= EXT_COSTUME;
-      v8 = pSys;
+      sys2 = pSys;
     }
-    v8->flags_EXTRA_4[0] |= EXT_HARD_MODE;
+    sys2->flags_EXTRA_4[0] |= EXT_HARD_MODE;
   }
   pSys->flags_EXTRA_4[0] |= EXT_GET_OMAKE_ADA_GAME;
-  v9 = pSys;
+  sys3 = pSys;
   if ( (pSys->flags_EXTRA_4[0] & EXT_GET_OMAKE_ETC_GAME) == 0 )
   {
     pSys->flags_EXTRA_4[0] |= EXT_GET_OMAKE_ETC_GAME;
@@ -852,9 +848,9 @@ void __cdecl r333_gameResult()
     pSaveWk.Room[3].Score = 0;
     pSaveWk.Room[3].PlType = MercSysPlTypeLeon;
     MercSysSetSaveWork(&pSaveWk);
-    v9 = pSys;
+    sys3 = pSys;
   }
-  v9->flags_EXTRA_4[0] |= EXT_GET_PS2_ADA_GAME;
+  sys3->flags_EXTRA_4[0] |= EXT_GET_PS2_ADA_GAME;
   if ( dword_87C234 != 1 )
   {
     MessageControl::MesSet(&cMesCtrl, 0xC8u, 0xFFFFFFFF, 0xFFFFFFFF, 0x1810051u, 0, 0, 5);
@@ -874,10 +870,6 @@ void __cdecl r333_gameResult()
   pG->Flags_SYSTEM_0_54 |= SYS_SOFT_RESET;
   cDataSwap::cDataSwap_dtor_nullsub(&v11);
 }
-// 81FA18: using guessed type int dword_81FA18;
-// 87C234: using guessed type int dword_87C234;
-// 87C238: using guessed type int dword_87C238;
-// 87C23C: using guessed type int dword_87C23C;
 
 //======================================================================
 // R333EventS10
@@ -887,9 +879,9 @@ void __cdecl r333_gameResult()
 //======================================================================
 void R333EventS10()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  cEm *Ptr; // eax
-  int ActivePad_mb; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
+  cEm *Ptr;
+  int ActivePad_mb;
 
   if ( pG->playerHpCur_4FB4 > 0
     && (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x40000000) == 0 )
@@ -923,11 +915,11 @@ void R333EventS10()
 // 1.1.0 FO: 0x003FE900 | RVA: 0x003FF500 | VA: 0x007FF500 | code: same
 // address taken by: prologSt3
 //======================================================================
-void __cdecl R333Init()
+void R333Init()
 {
-  cEm *Ptr; // eax
-  Vec v1; // [esp+4h] [ebp-1Ch] BYREF
-  Vec v2; // [esp+10h] [ebp-10h] BYREF
+  cEm *Ptr;
+  Vec vec2;
+  Vec vec3;
 
   g_R333_work = (R333_WORK_mb *)mem_calloc(0x70u, 0, 0, 1, 0xDu);
   r333_read_id_data();
@@ -962,14 +954,14 @@ void __cdecl R333Init()
     SceAtDataSet_exec(0x11u, SCE_LEVEL_ANY, 0, r333_exec_continue, 0, 1u);
   ZFAR = 100000000.0;
   cEmWrap::setEm(&g_R333_work->emWrap_4, 0xFEu, 0xFFFFFFFF, 1, 1, 1);
-  v2.x = -674136.0;
-  v2.y = -26675.0;
-  v2.z = -551098.0;
-  cEmWrap::setPos(&g_R333_work->emWrap_4, &v2);
-  v1.x = 0.0;
-  v1.y = 2.2;
-  v1.z = 0.0;
-  cEmWrap::setAng(&g_R333_work->emWrap_4, &v1);
+  vec3.x = -674136.0;
+  vec3.y = -26675.0;
+  vec3.z = -551098.0;
+  cEmWrap::setPos(&g_R333_work->emWrap_4, &vec3);
+  vec2.x = 0.0;
+  vec2.y = 2.2;
+  vec2.z = 0.0;
+  cEmWrap::setAng(&g_R333_work->emWrap_4, &vec2);
   Ptr = cEmWrap::getPtr(&g_R333_work->emWrap_4);
   Ptr->__vftable[1].endEvent(Ptr, (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x1F]);
   r333_setTexRender();
@@ -1013,6 +1005,4 @@ void dynInit_flt_87C204_plusPi_6FFBC0()
 {
   flt_87C204 = flt_81F9D8 + 3.141592741012573;
 }
-// 81F9D8: using guessed type float flt_81F9D8;
-// 87C204: using guessed type float flt_87C204;
 

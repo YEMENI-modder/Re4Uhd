@@ -13,8 +13,9 @@ float flt_857FD0; // weak | EXE VA 0x00C54750 (1.1.0: 0x00C57FD0) VERIFIED
 // FO: 0x001F56E0 | RVA: 0x001F62E0 | VA: 0x005F62E0 | address: VERIFIED
 // 1.1.0 FO: 0x001F5810 | RVA: 0x001F6410 | VA: 0x005F6410 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEsp14 *__thiscall cEsp14::cEsp14(cEsp14 *this)
+cEsp14 *cEsp14::cEsp14(cEsp14 *this)
 {
   cEsp::cEsp(this);
   this->__vftable = &cEsp14::`vftable';
@@ -26,43 +27,44 @@ cEsp14 *__thiscall cEsp14::cEsp14(cEsp14 *this)
 // FO: 0x001F5710 | RVA: 0x001F6310 | VA: 0x005F6310 | address: VERIFIED
 // 1.1.0 FO: 0x001F5840 | RVA: 0x001F6440 | VA: 0x005F6440 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEsp14::move(cEsp14 *this)
+void cEsp14::move(cEsp14 *this)
 {
-  double v2; // st6
-  double v3; // st7
-  double v4; // st6
-  double v5; // st5
-  double y; // [esp+8h] [ebp-48h]
-  float v7; // [esp+Ch] [ebp-44h]
-  float v8; // [esp+Ch] [ebp-44h]
-  float v9; // [esp+Ch] [ebp-44h]
-  float v10; // [esp+10h] [ebp-40h]
-  float v11; // [esp+10h] [ebp-40h]
-  float v12; // [esp+14h] [ebp-3Ch]
-  float v13; // [esp+14h] [ebp-3Ch]
-  float v14; // [esp+18h] [ebp-38h]
-  float v15; // [esp+18h] [ebp-38h]
-  float v16; // [esp+1Ch] [ebp-34h]
-  float v17; // [esp+1Ch] [ebp-34h]
-  float v18; // [esp+1Ch] [ebp-34h]
-  float v19; // [esp+1Ch] [ebp-34h]
-  float v20; // [esp+20h] [ebp-30h]
-  float src; // [esp+20h] [ebp-30h]
-  float v22; // [esp+20h] [ebp-30h]
-  float v23; // [esp+20h] [ebp-30h]
-  float v24; // [esp+20h] [ebp-30h]
-  float v25; // [esp+20h] [ebp-30h]
-  float v26; // [esp+20h] [ebp-30h]
-  float v27; // [esp+24h] [ebp-2Ch]
-  float v28; // [esp+24h] [ebp-2Ch]
-  float v29; // [esp+24h] [ebp-2Ch]
-  float v30; // [esp+24h] [ebp-2Ch]
-  float v31; // [esp+24h] [ebp-2Ch]
-  float v32; // [esp+24h] [ebp-2Ch]
-  Vec a_b; // [esp+28h] [ebp-28h] BYREF
-  Vec axb; // [esp+34h] [ebp-1Ch] BYREF
-  Vec a; // [esp+40h] [ebp-10h] BYREF
+  double v2;
+  double v3;
+  double v4;
+  double v5;
+  double y;
+  float v7;
+  float v8;
+  float src2;
+  float v10;
+  float v11;
+  float v12;
+  float v13;
+  float v14;
+  float v15;
+  float sqrtfRet;
+  float cosRet;
+  float Size_base_y;
+  float v19;
+  float atan2fRet;
+  float src;
+  float v22;
+  float v23;
+  float sinRet;
+  float Size_base_y2;
+  float v26;
+  float v27;
+  float v28;
+  float v29;
+  float v30;
+  float v31;
+  float v32;
+  Vec a_b;
+  Vec axb;
+  Vec a;
 
   if ( cEsp::AnmMove(this) )
   {
@@ -70,10 +72,10 @@ void __thiscall cEsp14::move(cEsp14 *this)
     PSVECSubtract(&this->m_Pos_34, &pG->Camera_74.CamPoint_A4.Campos_0, &a);
     PSVECCrossProduct(&a, &pG->Camera_74.Up_C4, &axb);
     this->m_Ang_5C.x = 1.5707964;
-    v20 = atan2f(-axb.x, axb.z);
-    this->m_Ang_5C.y = v20;
+    atan2fRet = atan2f(-axb.x, axb.z);
+    this->m_Ang_5C.y = atan2fRet;
     src = a.z * a.z + a.x * a.x;
-    v16 = SQRTF(src);
+    sqrtfRet = SQRTF(src);
     y = a.y;
     v27 = y / PSVECMag(&a);
     v2 = v27;
@@ -86,7 +88,7 @@ void __thiscall cEsp14::move(cEsp14 *this)
     v30 = v29 * v29;
     v31 = v30 * v30;
     v22 = v31 * v31;
-    v23 = v22 * (this->m_Free.Mul * v16) + this->m_Free.Base_y;
+    v23 = v22 * (this->m_Free.Mul * sqrtfRet) + this->m_Free.Base_y;
     this->m_Size_base_y_78 = v23;
     if ( this->m_Free.Base_y > (double)v23 )
       this->m_Size_base_y_78 = this->m_Size_base_x_74;
@@ -97,12 +99,12 @@ void __thiscall cEsp14::move(cEsp14 *this)
       v14 = -this->m_Free.Rimiter_ofs.x - this->m_Free.Rimiter.x;
       v12 = this->m_Free.Rimiter.z - this->m_Free.Rimiter_ofs.z;
       v7 = -this->m_Free.Rimiter_ofs.z - this->m_Free.Rimiter.z;
-      v24 = sin(this->m_Ang_5C.y);
-      v25 = v24 * this->m_Size_base_y_78;
-      v17 = cos(this->m_Ang_5C.y);
-      v18 = v17 * this->m_Size_base_y_78;
-      v3 = v25;
-      if ( v10 < (double)v25 )
+      sinRet = sin(this->m_Ang_5C.y);
+      Size_base_y2 = sinRet * this->m_Size_base_y_78;
+      cosRet = cos(this->m_Ang_5C.y);
+      Size_base_y = cosRet * this->m_Size_base_y_78;
+      v3 = Size_base_y2;
+      if ( v10 < (double)Size_base_y2 )
       {
         v11 = v10 / v3;
         if ( v11 < 1.0 )
@@ -120,8 +122,8 @@ void __thiscall cEsp14::move(cEsp14 *this)
         else
           v4 = v15;
       }
-      v5 = v18;
-      if ( v12 < (double)v18 )
+      v5 = Size_base_y;
+      if ( v12 < (double)Size_base_y )
       {
         v13 = v12 / v5;
         if ( v13 < v4 )
@@ -137,8 +139,8 @@ void __thiscall cEsp14::move(cEsp14 *this)
       {
         v26 = v3 * v4;
         v19 = v5 * v4;
-        v9 = v19 * v19 + v26 * v26;
-        this->m_Size_base_y_78 = SQRTF(v9);
+        src2 = v19 * v19 + v26 * v26;
+        this->m_Size_base_y_78 = SQRTF(src2);
       }
     }
     this->m_Flg_32 |= 2u;
@@ -155,21 +157,22 @@ void __thiscall cEsp14::move(cEsp14 *this)
 // FO: 0x001F5AD0 | RVA: 0x001F66D0 | VA: 0x005F66D0 | address: VERIFIED
 // 1.1.0 FO: 0x001F5C00 | RVA: 0x001F6800 | VA: 0x005F6800 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-BOOL __thiscall cEsp14::SetFreeWork(cEsp14 *this, cEspSeqTbl *pSeq, uint32_t *pRand_seed)
+BOOL cEsp14::SetFreeWork(cEsp14 *this, cEspSeqTbl *pSeq, uint32_t *pRand_seed)
 {
-  double x; // st6
-  double v5; // st6
-  double z; // st6
-  double v7; // st6
-  double y; // st6
-  double v9; // st6
-  float v11; // [esp+0h] [ebp-4h]
-  float v12; // [esp+0h] [ebp-4h]
-  float pSeqa; // [esp+Ch] [ebp+8h]
-  float pSeqb; // [esp+Ch] [ebp+8h]
-  float pSeqc; // [esp+Ch] [ebp+8h]
-  float pSeqd; // [esp+Ch] [ebp+8h]
+  double x;
+  double v5;
+  double z;
+  double v7;
+  double y;
+  double v9;
+  float v11;
+  float v12;
+  float pSeqa;
+  float pSeqb;
+  float pSeqc;
+  float pSeqd;
 
   this->m_Free.Mul = (double)pSeq->Work8[0] * 0.05000000074505806 + 0.25;
   this->m_Free.Base_y = this->m_Size_base_y_78;
@@ -224,18 +227,18 @@ LABEL_18:
 // 1.1.0 FO: 0x001F5DE0 | RVA: 0x001F69E0 | VA: 0x005F69E0 | code: same
 // address taken by: EffSetId
 //======================================================================
-cEsp *__cdecl Esp14_Create()
+cEsp *Esp14_Create()
 {
-  cEsp *v0; // eax
-  cEsp *v1; // esi
+  cEsp *esp;
+  cEsp *esp2;
 
-  v0 = cEsp::operator_new();
-  v1 = v0;
-  if ( !v0 )
+  esp = cEsp::operator_new();
+  esp2 = esp;
+  if ( !esp )
     return 0;
-  cEsp::cEsp(v0);
-  v1->__vftable = &cEsp14::`vftable';
-  return v1;
+  cEsp::cEsp(esp);
+  esp2->__vftable = &cEsp14::`vftable';
+  return esp2;
 }
 
 //======================================================================
@@ -244,8 +247,9 @@ cEsp *__cdecl Esp14_Create()
 // 1.1.0 FO: 0x001F5E20 | RVA: 0x001F6A20 | VA: 0x005F6A20 | code: same
 // GameCube name: cEsp14::~cEsp14
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEsp14 *__thiscall cEsp14::cEsp14_dtor(cEsp14 *this, char a2)
+cEsp14 *cEsp14::cEsp14_dtor(cEsp14 *this, char a2)
 {
   cEsp::cEsp_dtor_0(this);
   if ( (a2 & 1) != 0 )
@@ -264,6 +268,4 @@ void dynInit_flt_857FD0_plusPi_6FD170()
 {
   flt_857FD0 = flt_802984 + 3.141592741012573;
 }
-// 802984: using guessed type float flt_802984;
-// 857FD0: using guessed type float flt_857FD0;
 

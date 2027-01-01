@@ -13,13 +13,14 @@ int dword_87D434; // weak | EXE VA 0x00C79BB4 (1.1.0: 0x00C7D434) VERIFIED
 // FO: 0x00512A00 | RVA: 0x00513600 | VA: 0x00913600 | address: VERIFIED
 // 1.1.0 FO: 0x00513C70 | RVA: 0x00514870 | VA: 0x00914870 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cObjKnifeWep26::init(cObjWep *this, int a2)
+void cObjKnifeWep26::init(cObjWep *this, int a2)
 {
-  cParts *PartsPtr; // eax
-  cParts *childParts_F4; // edx
-  Vec a4; // [esp+Ch] [ebp-1Ch] BYREF
-  Vec a5; // [esp+18h] [ebp-10h] BYREF
+  cParts *PartsPtr;
+  cParts *childParts;
+  Vec vec2;
+  Vec vec3;
 
   if ( cModel::modelInit(
          this,
@@ -28,15 +29,15 @@ void __thiscall cObjKnifeWep26::init(cObjWep *this, int a2)
   {
     this->atari_2B4.m_flag_1A &= 0xFCFFu;
     PartsPtr = cModel::getPartsPtr(pPL, 0xA);
-    childParts_F4 = this->childParts_F4;
-    a4.x = 0.0;
-    a4.y = 0.0;
-    childParts_F4->pParent_6C = PartsPtr;
-    a4.z = 0.0;
-    a5.x = 500.0;
-    a5.y = 0.0;
-    a5.z = 0.0;
-    cLightInfo::init2(&this->LightInfo_164, 1u, 1, &a4, &a5, 1u);
+    childParts = this->childParts_F4;
+    vec2.x = 0.0;
+    vec2.y = 0.0;
+    childParts->pParent_6C = PartsPtr;
+    vec2.z = 0.0;
+    vec3.x = 500.0;
+    vec3.y = 0.0;
+    vec3.z = 0.0;
+    cLightInfo::init2(&this->LightInfo_164, 1u, 1, &vec2, &vec3, 1u);
     this->m_pParent_34C = pPL;
     cObjWep::resetMotion(this);
     MotionSetCore(
@@ -60,27 +61,28 @@ void __thiscall cObjKnifeWep26::init(cObjWep *this, int a2)
 // FO: 0x00512B40 | RVA: 0x00513740 | VA: 0x00913740 | address: VERIFIED
 // 1.1.0 FO: 0x00513DB0 | RVA: 0x005149B0 | VA: 0x009149B0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cObjKnifeWep26::setMotion(void *this, cPlayer *a2)
+void cObjKnifeWep26::setMotion(void *this, cPlayer *player)
 {
-  *a2->m_MotTbl_46C = (uint32_t)pG->pWep_44 + pG->pWep_44[8];
-  a2->m_MotTbl_46C[1] = 0;
-  a2->m_MotTbl_46C[2] = (uint32_t)pG->pWep_44 + pG->pWep_44[9];
-  a2->m_MotTbl_46C[3] = 0;
-  a2->m_MotTbl_46C[6] = (uint32_t)pG->pWep_44 + pG->pWep_44[0xC];
-  a2->m_MotTbl_46C[7] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x1D];
-  a2->m_MotTbl_46C[8] = (uint32_t)pG->pWep_44 + pG->pWep_44[0xA];
-  a2->m_MotTbl_46C[9] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x1B];
-  a2->m_MotTbl_46C[0xB] = (uint32_t)pG->pWep_44 + pG->pWep_44[0xD];
-  a2->m_MotTbl_46C[0xC] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x1E];
-  a2->m_MotTbl_46C[0xD] = (uint32_t)pG->pWep_44 + pG->pWep_44[0xE];
-  a2->m_MotTbl_46C[0xE] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x1F];
-  a2->m_MotTbl_46C[0xF] = (uint32_t)pG->pWep_44 + pG->pWep_44[0xF];
-  a2->m_MotTbl_46C[0x10] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x20];
-  a2->m_MotTbl_46C[0x3D] = (uint32_t)pG->pOption_50 + pG->pOption_50[0x5D];
-  cPlBody::initWepHand(a2->Body_7E4, (uint32_t)pG->pWep_44 + pG->pWep_44[7]);
-  a2->setRightHand(a2, 1);
-  a2->setLeftHand(a2, 0);
+  *player->m_MotTbl_46C = (uint32_t)pG->pWep_44 + pG->pWep_44[8];
+  player->m_MotTbl_46C[1] = 0;
+  player->m_MotTbl_46C[2] = (uint32_t)pG->pWep_44 + pG->pWep_44[9];
+  player->m_MotTbl_46C[3] = 0;
+  player->m_MotTbl_46C[6] = (uint32_t)pG->pWep_44 + pG->pWep_44[0xC];
+  player->m_MotTbl_46C[7] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x1D];
+  player->m_MotTbl_46C[8] = (uint32_t)pG->pWep_44 + pG->pWep_44[0xA];
+  player->m_MotTbl_46C[9] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x1B];
+  player->m_MotTbl_46C[0xB] = (uint32_t)pG->pWep_44 + pG->pWep_44[0xD];
+  player->m_MotTbl_46C[0xC] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x1E];
+  player->m_MotTbl_46C[0xD] = (uint32_t)pG->pWep_44 + pG->pWep_44[0xE];
+  player->m_MotTbl_46C[0xE] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x1F];
+  player->m_MotTbl_46C[0xF] = (uint32_t)pG->pWep_44 + pG->pWep_44[0xF];
+  player->m_MotTbl_46C[0x10] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x20];
+  player->m_MotTbl_46C[0x3D] = (uint32_t)pG->pOption_50 + pG->pOption_50[0x5D];
+  cPlBody::initWepHand(player->Body_7E4, (uint32_t)pG->pWep_44 + pG->pWep_44[7]);
+  player->setRightHand(player, 1);
+  player->setLeftHand(player, 0);
 }
 
 //======================================================================
@@ -88,10 +90,11 @@ void __thiscall cObjKnifeWep26::setMotion(void *this, cPlayer *a2)
 // FO: 0x00512D40 | RVA: 0x00513940 | VA: 0x00913940 | address: VERIFIED
 // 1.1.0 FO: 0x00513FB0 | RVA: 0x00514BB0 | VA: 0x00914BB0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cObjKnife::cObjKnife_0(cUnit_vtbl **this)
+void cObjKnife::cObjKnife_0(cUnit_vtbl **this)
 {
-  *(this + 1) = (cUnit_vtbl *)((unsigned int)*(this + 1) & 0xFFFFF9FE);
+  *(this + 1) = (cUnit_vtbl *)((uint32_t)*(this + 1) & 0xFFFFF9FE);
   *this = &cUnit::`vftable';
 }
 
@@ -100,11 +103,12 @@ void __thiscall cObjKnife::cObjKnife_0(cUnit_vtbl **this)
 // FO: 0x00512D60 | RVA: 0x00513960 | VA: 0x00913960 | address: VERIFIED
 // 1.1.0 FO: 0x00513FD0 | RVA: 0x00514BD0 | VA: 0x00914BD0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cObjKnife *__thiscall cObjKnife::cObjKnife(cObjKnife *this)
+cObjKnife *cObjKnife::cObjKnife(cObjKnife *this)
 {
   cObjWep::cObjWep((cObjWep *)this);
-  *(_DWORD *)this = &cObjKnife::`vftable';
+  *(uint32_t *)this = &cObjKnife::`vftable';
   return this;
 }
 
@@ -114,10 +118,11 @@ cObjKnife *__thiscall cObjKnife::cObjKnife(cObjKnife *this)
 // 1.1.0 FO: 0x00514020 | RVA: 0x00514C20 | VA: 0x00914C20 | code: same
 // GameCube name: cObjKnife::~cObjKnife
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cUnit_vtbl **__thiscall cObjKnife::cObjKnife_dtor(cUnit_vtbl **this, int a2)
+cUnit_vtbl **cObjKnife::cObjKnife_dtor(cUnit_vtbl **this, int a2)
 {
-  *(this + 1) = (cUnit_vtbl *)((unsigned int)*(this + 1) & 0xFFFFF9FE);
+  *(this + 1) = (cUnit_vtbl *)((uint32_t)*(this + 1) & 0xFFFFF9FE);
   *this = &cUnit::`vftable';
   return this;
 }
@@ -127,8 +132,9 @@ cUnit_vtbl **__thiscall cObjKnife::cObjKnife_dtor(cUnit_vtbl **this, int a2)
 // FO: 0x00512DD0 | RVA: 0x005139D0 | VA: 0x009139D0 | address: VERIFIED
 // 1.1.0 FO: 0x00514040 | RVA: 0x00514C40 | VA: 0x00914C40 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cObjWep *__thiscall cObjKnifeWep26::cObjKnifeWep26_0(cObjWep *this)
+cObjWep *cObjKnifeWep26::cObjKnifeWep26_0(cObjWep *this)
 {
   cObjWep::cObjWep(this);
   this->__vftable = &cObjKnifeWep26::`vftable';
@@ -140,10 +146,11 @@ cObjWep *__thiscall cObjKnifeWep26::cObjKnifeWep26_0(cObjWep *this)
 // FO: 0x00512DF0 | RVA: 0x005139F0 | VA: 0x009139F0 | address: VERIFIED
 // 1.1.0 FO: 0x00514060 | RVA: 0x00514C60 | VA: 0x00914C60 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cObjKnifeWep26::cObjKnifeWep26_dtor_0(cUnit_vtbl **this)
+void cObjKnifeWep26::cObjKnifeWep26_dtor_0(cUnit_vtbl **this)
 {
-  *(this + 1) = (cUnit_vtbl *)((unsigned int)*(this + 1) & 0xFFFFF9FE);
+  *(this + 1) = (cUnit_vtbl *)((uint32_t)*(this + 1) & 0xFFFFF9FE);
   *this = &cUnit::`vftable';
 }
 
@@ -152,10 +159,11 @@ void __thiscall cObjKnifeWep26::cObjKnifeWep26_dtor_0(cUnit_vtbl **this)
 // FO: 0x00512E10 | RVA: 0x00513A10 | VA: 0x00913A10 | address: VERIFIED
 // 1.1.0 FO: 0x00514080 | RVA: 0x00514C80 | VA: 0x00914C80 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cUnit_vtbl **__thiscall cObjKnifeWep26::cObjKnifeWep26_dtor(cUnit_vtbl **this, int a2)
+cUnit_vtbl **cObjKnifeWep26::cObjKnifeWep26_dtor(cUnit_vtbl **this, int a2)
 {
-  *(this + 1) = (cUnit_vtbl *)((unsigned int)*(this + 1) & 0xFFFFF9FE);
+  *(this + 1) = (cUnit_vtbl *)((uint32_t)*(this + 1) & 0xFFFFF9FE);
   *this = &cUnit::`vftable';
   return this;
 }
@@ -166,9 +174,9 @@ cUnit_vtbl **__thiscall cObjKnifeWep26::cObjKnifeWep26_dtor(cUnit_vtbl **this, i
 // 1.1.0 FO: 0x005140A0 | RVA: 0x00514CA0 | VA: 0x00914CA0 | code: same
 // address taken by: prologPl_wep26
 //======================================================================
-void __cdecl Wep26_init(cPlayer *pEm)
+void Wep26_init(cPlayer *pEm)
 {
-  cObjWep *Back; // esi
+  cObjWep *Back;
 
   Back = (cObjWep *)cManager_cObj_::createBack(&ObjMgr, 0x24);
   Back->init(Back, 0);
@@ -182,14 +190,15 @@ void __cdecl Wep26_init(cPlayer *pEm)
 // FO: 0x00512EA0 | RVA: 0x00513AA0 | VA: 0x00913AA0 | address: VERIFIED
 // 1.1.0 FO: 0x00514110 | RVA: 0x00514D10 | VA: 0x00914D10 | code: same
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-cObjWep *__stdcall cObjKnifeWep26::cObjKnifeWep26(cObjWep *a1)
+cObjWep *cObjKnifeWep26::cObjKnifeWep26(cObjWep *wepObj)
 {
-  if ( !a1 )
+  if ( !wepObj )
     return 0;
-  cObjWep::cObjWep(a1);
-  a1->__vftable = &cObjKnifeWep26::`vftable';
-  return a1;
+  cObjWep::cObjWep(wepObj);
+  wepObj->__vftable = &cObjKnifeWep26::`vftable';
+  return wepObj;
 }
 
 //======================================================================
@@ -198,7 +207,7 @@ cObjWep *__stdcall cObjKnifeWep26::cObjKnifeWep26(cObjWep *a1)
 // 1.1.0 FO: 0x00514140 | RVA: 0x00514D40 | VA: 0x00914D40 | code: same
 // address taken by: prologPl_wep26
 //======================================================================
-void __cdecl ObjKnife_init(cObj *pObj)
+void ObjKnife_init(cObj *pObj)
 {
   if ( pObj )
   {
@@ -227,18 +236,18 @@ void prologPl_wep26()
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-void __cdecl wep26_spawnMuzzleEffect_513B30(cModel *a1, float a2)
+void wep26_spawnMuzzleEffect_513B30(cModel *model, float a2)
 {
-  cParts *PartsPtr; // eax
-  double v3; // st6
-  int v4; // esi
-  float scale; // [esp+8h] [ebp-2Ch]
-  float v6; // [esp+8h] [ebp-2Ch]
-  Vec ang; // [esp+Ch] [ebp-28h] BYREF
-  Vec a; // [esp+18h] [ebp-1Ch] BYREF
-  Vec b; // [esp+24h] [ebp-10h] BYREF
+  cParts *PartsPtr;
+  double v3;
+  int v4;
+  float scale;
+  float scale2;
+  Vec ang;
+  Vec a;
+  Vec b;
 
-  PartsPtr = cModel::getPartsPtr(a1, 2);
+  PartsPtr = cModel::getPartsPtr(model, 2);
   a.x = 200.0;
   a.y = 500.0;
   a.z = 300.0;
@@ -262,8 +271,8 @@ void __cdecl wep26_spawnMuzzleEffect_513B30(cModel *a1, float a2)
     }
     else
     {
-      v6 = v3 * 0.4000000059604645 + 1.0;
-      PSVECScale(&b, &b, v6);
+      scale2 = v3 * 0.4000000059604645 + 1.0;
+      PSVECScale(&b, &b, scale2);
     }
   }
   else
@@ -275,7 +284,7 @@ void __cdecl wep26_spawnMuzzleEffect_513B30(cModel *a1, float a2)
   ang.y = 0.0;
   ang.x = a2 * -0.7853981852531433;
   RotVector(&b, &ang, &b);
-  PSMTXMultVecSR(a1->mat_C, &b, &b);
+  PSMTXMultVecSR(model->mat_C, &b, &b);
   v4 = 0x32;
   do
   {
@@ -286,5 +295,4 @@ void __cdecl wep26_spawnMuzzleEffect_513B30(cModel *a1, float a2)
   }
   while ( v4 );
 }
-// 87D434: using guessed type int dword_87D434;
 

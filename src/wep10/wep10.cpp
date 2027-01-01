@@ -21,18 +21,18 @@ void epilogPl_wep10()
 // 1.1.0 FO: 0x00521140 | RVA: 0x00521D40 | VA: 0x00921D40 | code: same
 // address taken by: prologPl_wep10
 //======================================================================
-void __cdecl Wep10_init(cPlayer *pEm)
+void Wep10_init(cPlayer *pEm)
 {
-  cObjWep *Back; // eax
-  cObjWep *v2; // esi
+  cObjWep *Back;
+  cObjWep *wepObj;
 
   Back = (cObjWep *)cManager_cObj_::createBack(&ObjMgr, 0x30);
-  v2 = Back;
+  wepObj = Back;
   if ( Back )
   {
     pEm->Wep_7D8->m_pWep_34 = Back;
     Back->init(Back, pEm);
-    v2->setMotion(v2, pEm);
+    wepObj->setMotion(wepObj, pEm);
     EspDataLoad((uint32_t)pG->pWep_44 + pG->pWep_44[8], 0x47u, ESP_DATALOAD_MULTI_ERROR);
   }
   else

@@ -24,7 +24,7 @@ float flt_87BD18; // weak | EXE VA 0x00C78498 (1.1.0: 0x00C7BD18) VERIFIED
 // 1.1.0 FO: 0x003A0860 | RVA: 0x003A1460 | VA: 0x007A1460 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl Flags_ITEM_SET_UnsetBit(ITEM_SET_FLAG a1)
+void Flags_ITEM_SET_UnsetBit(ITEM_SET_FLAG a1)
 {
   pG->Flags_ITEM_SET_0_528C[a1 >> 5] &= ~(0x80000000 >> (a1 & 0x1F));
 }
@@ -35,9 +35,9 @@ void __cdecl Flags_ITEM_SET_UnsetBit(ITEM_SET_FLAG a1)
 // 1.1.0 FO: 0x003A08A0 | RVA: 0x003A14A0 | VA: 0x007A14A0 | code: same
 // called by: nobody found
 //======================================================================
-DWORD *__cdecl Flags_ROOM_ToggleBit(unsigned int a1)
+DWORD *Flags_ROOM_ToggleBit(uint32_t a1)
 {
-  DWORD *result; // eax
+  DWORD *result;
 
   result = &pG->Flags_ROOM_0_174[a1 >> 5];
   *result ^= 0x80000000 >> (a1 & 0x1F);
@@ -50,11 +50,11 @@ DWORD *__cdecl Flags_ROOM_ToggleBit(unsigned int a1)
 // 1.1.0 FO: 0x003A08E0 | RVA: 0x003A14E0 | VA: 0x007A14E0 | code: same
 // address taken by: R502Init
 //======================================================================
-void __cdecl __noreturn r502_initChurchBell_mb()
+void r502_initChurchBell_mb()
 {
-  cEmHit *v0; // esi
-  Vec argC; // [esp+24h] [ebp-1Ch] BYREF
-  Vec pPos; // [esp+30h] [ebp-10h] BYREF
+  cEmHit *emHit;
+  Vec argC;
+  Vec pPos;
 
   pPos.x = 36794.0;
   pPos.y = 24251.0;
@@ -62,18 +62,18 @@ void __cdecl __noreturn r502_initChurchBell_mb()
   argC.x = 0.0;
   argC.y = -1.1920075;
   argC.z = 0.0;
-  v0 = SetEmHit((uint32_t)pG->pCore_48 + pG->pCore_48[8], (uint32_t)pG->pCore_48 + pG->pCore_48[9], &pPos, &argC, 1u);
-  YarareInitCube(v0, 0.0, 0.0, 500.0, 1000.0, 3000.0, 1000.0, 0, 1u);
+  emHit = SetEmHit((uint32_t)pG->pCore_48 + pG->pCore_48[8], (uint32_t)pG->pCore_48 + pG->pCore_48[9], &pPos, &argC, 1u);
+  YarareInitCube(emHit, 0.0, 0.0, 500.0, 1000.0, 3000.0, 1000.0, 0, 1u);
   while ( 1 )
   {
-    if ( cEmHit::ckStatus(v0) == 1 )
+    if ( cEmHit::ckStatus(emHit) == 1 )
     {
-      switch ( v0->m_DmgInfo_328.m_Wep_6 )
+      switch ( emHit->m_DmgInfo_328.m_Wep_6 )
       {
-        case 0xDu:
-        case 0xFu:
-        case 0x12u:
-        case 0x13u:
+        case 0xD:
+        case 0xF:
+        case 0x12:
+        case 0x13:
           SndCall(6u, 0xDu, &pPos, 0, 0, 0);
           break;
         default:
@@ -102,7 +102,7 @@ void R502_openItemScreen_3A0550()
     SceExit();
   SceUpCut(0, 0x16, 7, UP_CUT_ATTR_CUT_FIX);
   pG->Flags_SCENARIO_5_52E0[0] |= SCF_R502_DOOR;
-  if ( cItemMgr::num_0(&ItemMgr, 0x3Cu) == 1 )
+  if ( cItemMgr::num_0(&ItemMgr, ITEM_CULT_CREST) == 1 )
   {
     FadeSet(FADE_NO_SCENARIO, 0, 0xFF000000, 0, 0, 0);
     SubScreenOpen(SS_OPEN_ITEM, SS_ATTR_EVENT);
@@ -120,13 +120,13 @@ void R502_openItemScreen_3A0550()
 //======================================================================
 void R502_spawnEnemies_3A0600()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  R502_WORK_mb *v1; // ecx
+  ROOM_SAVE_DATA *RoomSavePtr;
+  R502_WORK_mb *r502Work;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-  v1 = g_R502_work;
+  r502Work = g_R502_work;
   RoomSavePtr->save_flg_4[0] |= 0x100000u;
-  cEmWrap::setEm(&v1->EmWrap_18[0xD], 0x93u, 0xFFFFFFFF, 1, 1, 1);
+  cEmWrap::setEm(&r502Work->EmWrap_18[0xD], 0x93u, 0xFFFFFFFF, 1, 1, 1);
   SceSleep(1u);
   cEmWrap::setEm(&g_R502_work->EmWrap_18[0x12], 0x98u, 0xFFFFFFFF, 1, 1, 1);
   SceSleep(1u);
@@ -216,9 +216,6 @@ void __usercall R502_RotateMechanism(int R502_rotateSteps@<eax>)
   }
   SceSleep(0xFu);
 }
-// 81E55C: using guessed type float flt_81E55C;
-// 87BD08: using guessed type int dword_87BD08;
-// 87BD14: using guessed type char byte_87BD14;
 
 //======================================================================
 // R502_MovePlatforms
@@ -308,8 +305,6 @@ void __cdecl R502_MovePlatforms(int R502_direction)
     SceSleep(0xFu);
   }
 }
-// 87BD04: using guessed type int dword_87BD04;
-// 87BD10: using guessed type int dword_87BD10;
 
 //======================================================================
 // R502_endEvent_3A0D80
@@ -318,17 +313,17 @@ void __cdecl R502_MovePlatforms(int R502_direction)
 // name: LIKELY (was unnamed in the original listing)
 // called by: R502_startEvent_3A1AB0
 //======================================================================
-void __cdecl R502_endEvent_3A0D80()
+void R502_endEvent_3A0D80()
 {
-  cModel *v0; // esi
+  cModel *model;
 
-  v0 = SceAtItemModelPtr(0x85u);
+  model = SceAtItemModelPtr(0x85u);
   CameraControl::Comeback(&CamCtrl, 0);
   cEmWrap::setNoSuspend(&g_R502_work->EmWrap_18[0x14], 0);
   cEmWrap::setNoSuspend(&g_R502_work->EmWrap_18[6], 0);
   cEmWrap::setNoSuspend(&g_R502_work->EmWrap_18[7], 0);
-  if ( v0 )
-    v0->setNoSuspend(v0, 0);
+  if ( model )
+    model->setNoSuspend(model, 0);
   SceEventEnd(0);
   pG->Flags_ROOM_0_174[0] |= 0x100000u;
   SceExit();
@@ -378,7 +373,7 @@ void R502_showMessage_3A0F30()
 // 1.1.0 FO: 0x003A14B0 | RVA: 0x003A20B0 | VA: 0x007A20B0 | code: same
 // address taken by: R502Init
 //======================================================================
-void __cdecl __noreturn r502_checkBgm_mb()
+void r502_checkBgm_mb()
 {
   SceSleep(1u);
   g_R502_work->field_0 = 1;
@@ -413,7 +408,7 @@ void __cdecl __noreturn r502_checkBgm_mb()
 // name: LIKELY (was unnamed in the original listing)
 // address taken by: R502Init
 //======================================================================
-void __cdecl __noreturn R502_battleMusicLoop_3A1050()
+void R502_battleMusicLoop_3A1050()
 {
   while ( 1 )
   {
@@ -665,7 +660,6 @@ LABEL_26:
   return result;
 }
 // 3A244B: variable 'v2' is possibly undefined
-// 81E584: using guessed type float flt_81E584;
 
 //======================================================================
 // R502_eventWithEnemySpawn_3A1700
@@ -676,7 +670,7 @@ LABEL_26:
 //======================================================================
 void R502_eventWithEnemySpawn_3A1700()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
 
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x40000) != 0 )
     SceExit();
@@ -1079,7 +1073,7 @@ void __cdecl R502_execTask_3A2590()
 //======================================================================
 void R502_spawnEnemies_3A27F0()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x80000u;
@@ -1320,15 +1314,6 @@ LABEL_20:
   SceEventEnd(0);
   SceExit();
 }
-// 81E51C: using guessed type char byte_81E51C;
-// 81E520: using guessed type char byte_81E520;
-// 81E524: using guessed type char byte_81E524;
-// 81E528: using guessed type char byte_81E528;
-// 81E52C: using guessed type char byte_81E52C;
-// 81E530: using guessed type char byte_81E530;
-// 87BD08: using guessed type int dword_87BD08;
-// 87BD14: using guessed type char byte_87BD14;
-// 87BD15: using guessed type char byte_87BD15;
 
 //======================================================================
 // R502_startEvent_3A3210
@@ -1337,32 +1322,32 @@ LABEL_20:
 // name: GUESS (was unnamed in the original listing)
 // address taken by: R502Init
 //======================================================================
-void __cdecl R502_startEvent_3A3210()
+void R502_startEvent_3A3210()
 {
-  BOOL v0; // edi
-  bool v1; // al
-  ROOM_SAVE_DATA *v2; // eax
-  cModel *v3; // eax
-  cModel_vtbl *v4; // edx
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  ROOM_SAVE_DATA *v6; // eax
-  cModel *v7; // eax
-  ROOM_SAVE_DATA *v8; // eax
-  ROOM_SAVE_DATA *v9; // eax
-  cModel *v10; // eax
-  cModel *v11; // esi
-  double v12; // st7
-  cModel_vtbl *v13; // eax
+  BOOL checkRet;
+  bool checkRet2;
+  ROOM_SAVE_DATA *roomSave;
+  cModel *model;
+  cModel_vtbl *v4;
+  ROOM_SAVE_DATA *RoomSavePtr;
+  ROOM_SAVE_DATA *roomSave2;
+  cModel *model2;
+  ROOM_SAVE_DATA *roomSave3;
+  ROOM_SAVE_DATA *roomSave4;
+  cModel *model3;
+  cModel *model4;
+  double v12;
+  cModel_vtbl *v13;
 
   while ( 1 )
   {
     while ( 1 )
     {
-      v0 = cItemMgr::check(&ItemMgr, 0x3Cu);
-      v1 = cItemMgr::check(&ItemMgr, 0x76u);
-      if ( v0 )
+      checkRet = cItemMgr::check(&ItemMgr, ITEM_CULT_CREST);
+      checkRet2 = cItemMgr::check(&ItemMgr, ITEM_KEY_GREEN_GEM);
+      if ( checkRet )
         break;
-      if ( v1 )
+      if ( checkRet2 )
       {
         SceEventStart(1);
         cLightMgr::endEvent(&LightMgr);
@@ -1372,8 +1357,8 @@ void __cdecl R502_startEvent_3A3210()
         pG->Flags_STOP_0_170 |= SPF_PL;
         pG->Flags_STOP_0_170 |= SPF_EM;
         SceAtSetEnable(0xAu, 0);
-        v6 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-        v6->save_flg_4[0] |= 0x800000u;
+        roomSave2 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
+        roomSave2->save_flg_4[0] |= 0x800000u;
         CameraControl::CutCall(&CamCtrl, 5);
         SceSleep(0x14u);
         RoomSeCall(9u, 0, 0, 0, 0);
@@ -1381,9 +1366,9 @@ void __cdecl R502_startEvent_3A3210()
         SceAtSetEnable(0x8Cu, 1);
         SceAtSetEnable(0x15u, 0);
         SceAtSetEnable(0x16u, 0);
-        v7 = SceAtItemModelPtr(0x8Cu);
-        if ( v7 )
-          v7->setNoSuspend(v7, 1);
+        model2 = SceAtItemModelPtr(0x8Cu);
+        if ( model2 )
+          model2->setNoSuspend(model2, 1);
         SceSleep(1u);
         SceMesSet(
           0xAu,
@@ -1401,8 +1386,8 @@ void __cdecl R502_startEvent_3A3210()
         R502_StartElevatorEvent((void *)1);
         if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x200000) == 0 )
         {
-          v8 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-          v8->save_flg_4[0] |= 0x200000u;
+          roomSave3 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
+          roomSave3->save_flg_4[0] |= 0x200000u;
           SceAtSetEnable(0x1Du, 1);
           cGameSave::save(&GameSave, pSaveData, 0xFFFFFFFF);
         }
@@ -1420,21 +1405,21 @@ void __cdecl R502_startEvent_3A3210()
     CameraControl::CutCall(&CamCtrl, 5);
     SceSleep(0x14u);
     RoomSeCall(8u, 0, 0, 0, 0);
-    v2 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-    v2->save_flg_4[0] &= ~0x8000000u;
+    roomSave = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
+    roomSave->save_flg_4[0] &= ~0x8000000u;
     pG->Flags_ITEM_SET_3_5298[0] &= ~ITF_R502_EMB;
     SceAtSetEnable(0x82u, 1);
     SceAtSetEnable(0x15u, 0);
     SceAtSetEnable(0x16u, 0);
-    v3 = SceAtItemModelPtr(0x82u);
-    if ( v3 )
+    model = SceAtItemModelPtr(0x82u);
+    if ( model )
     {
-      v4 = v3->__vftable;
-      v3->ang_A0.x = v3->ang_A0.x - 1.570796012878418;
-      v3->scale_AC.z = 0.69999999;
-      v3->scale_AC.y = 0.69999999;
-      v3->scale_AC.x = 0.69999999;
-      v4->setNoSuspend(v3, 1);
+      v4 = model->__vftable;
+      model->ang_A0.x = model->ang_A0.x - 1.570796012878418;
+      model->scale_AC.z = 0.69999999;
+      model->scale_AC.y = 0.69999999;
+      model->scale_AC.x = 0.69999999;
+      v4->setNoSuspend(model, 1);
     }
     SceSleep(1u);
     SceMesSet(
@@ -1454,24 +1439,24 @@ void __cdecl R502_startEvent_3A3210()
   }
   pG->Flags_KEY_LOCK_4_52FC[0] |= KYF_ST5_01;
   SceSleep(1u);
-  v9 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-  v9->save_flg_4[0] |= 0x20000000u;
+  roomSave4 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
+  roomSave4->save_flg_4[0] |= 0x20000000u;
   SceAtSetEnable(4u, 0);
   SceAtSetEnable(0x18u, 1);
   SceEventStart(1);
   CameraControl::CutCall(&CamCtrl, 0x16);
   SceSleep(0x14u);
   SceAtSetEnable(0x96u, 1);
-  v10 = SceAtItemModelPtr(0x96u);
-  v11 = v10;
-  if ( v10 )
+  model3 = SceAtItemModelPtr(0x96u);
+  model4 = model3;
+  if ( model3 )
   {
-    v12 = v10->ang_A0.y - 1.178097009658813;
-    v13 = v10->__vftable;
-    v11->LightInfo_164.EnableMask_50 = v11->LightInfo_164.EnableMask_50 & 0xCF | 0x10;
-    v11->ang_A0.y = v12;
-    v13->setNoSuspend(v11, 1);
-    v11->matUpdate(v11);
+    v12 = model3->ang_A0.y - 1.178097009658813;
+    v13 = model3->__vftable;
+    model4->LightInfo_164.EnableMask_50 = model4->LightInfo_164.EnableMask_50 & 0xCF | 0x10;
+    model4->ang_A0.y = v12;
+    v13->setNoSuspend(model4, 1);
+    model4->matUpdate(model4);
   }
   SndCall(6u, 8u, 0, 0, 0, 0);
   SceMesSet(8u, 0, 1, 0x64, 0x14F - SLOBYTE(cMesCtrl.m_Msg_8[0].m_line_gap_7A) - cMesCtrl.m_Msg_8[0].m_font_h_1D);
@@ -1486,46 +1471,42 @@ void __cdecl R502_startEvent_3A3210()
 // 1.1.0 FO: 0x003A3D30 | RVA: 0x003A4930 | VA: 0x007A4930 | code: same
 // called by: R502Init
 //======================================================================
-void __cdecl r502_initPuzzle(int idx, int a2, int a3, char a4)
+void r502_initPuzzle(int idx, int idx2, int idx3, char a4)
 {
-  unsigned int i; // esi
-  cObjScr *ObjPtr; // eax
-  cObjScr *v6; // eax
-  uint32_t v7; // esi
-  cModel *v8; // eax
-  cModel_vtbl *v9; // edx
+  uint32_t i;
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  uint32_t at_no;
+  cModel *model;
+  cModel_vtbl *v9;
 
   for ( i = 0; i < 0x1C; i += 4 )
     byte_81E51B[i] = EspPullCoreKind();
   ObjPtr = SmdGetObjPtr(idx);
   ObjPtr->be_flag_4 |= 0x20u;
   dword_87BD08 = (int)ObjPtr;
-  dword_87BD10 = (int)SmdGetObjPtr(a2);
-  v6 = SmdGetObjPtr(a3);
-  *(_DWORD *)(dword_87BD10 + 4) |= 0x20u;
-  v6->be_flag_4 |= 0x20u;
-  dword_87BD04 = (int)v6;
+  dword_87BD10 = (int)SmdGetObjPtr(idx2);
+  scrObj = SmdGetObjPtr(idx3);
+  *(uint32_t *)(dword_87BD10 + 4) |= 0x20u;
+  scrObj->be_flag_4 |= 0x20u;
+  dword_87BD04 = (int)scrObj;
   byte_87BD15 = a4;
-  v7 = 0x82;
+  at_no = 0x82;
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x8000000) != 0 )
-    v7 = 0x8C;
-  SceAtSetEnable(v7, 1);
-  v8 = SceAtItemModelPtr(v7);
-  if ( v8 )
+    at_no = 0x8C;
+  SceAtSetEnable(at_no, 1);
+  model = SceAtItemModelPtr(at_no);
+  if ( model )
   {
-    v9 = v8->__vftable;
-    v8->ang_A0.x = v8->ang_A0.x - 1.570796012878418;
-    v8->scale_AC.z = 0.69999999;
-    v8->scale_AC.y = 0.69999999;
-    v8->scale_AC.x = 0.69999999;
-    v9->setNoSuspend(v8, 1);
+    v9 = model->__vftable;
+    model->ang_A0.x = model->ang_A0.x - 1.570796012878418;
+    model->scale_AC.z = 0.69999999;
+    model->scale_AC.y = 0.69999999;
+    model->scale_AC.x = 0.69999999;
+    v9->setNoSuspend(model, 1);
   }
   SceAtDataSet_exec(0xAu, SCE_LEVEL_ANY, 0, R502_ControlRotateMechanism, 0, 1u);
 }
-// 87BD04: using guessed type int dword_87BD04;
-// 87BD08: using guessed type int dword_87BD08;
-// 87BD10: using guessed type int dword_87BD10;
-// 87BD15: using guessed type char byte_87BD15;
 
 //======================================================================
 // R502Init
@@ -1533,11 +1514,11 @@ void __cdecl r502_initPuzzle(int idx, int a2, int a3, char a4)
 // 1.1.0 FO: 0x003A3E60 | RVA: 0x003A4A60 | VA: 0x007A4A60 | code: same
 // address taken by: prologSt5
 //======================================================================
-void __cdecl R502Init()
+void R502Init()
 {
-  cModel *v0; // eax
-  cModel *v1; // esi
-  double v2; // st7
+  cModel *model;
+  cModel *model2;
+  double v2;
   void (__thiscall *setNoSuspend)(cModel *__hidden, BOOL); // eax
   uint8_t v4; // cl
   cModel *v5; // eax
@@ -1562,17 +1543,17 @@ void __cdecl R502Init()
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x20000000) != 0 )
   {
     SceAtSetEnable(0x96u, 1);
-    v0 = SceAtItemModelPtr(0x96u);
-    v1 = v0;
-    if ( v0 )
+    model = SceAtItemModelPtr(0x96u);
+    model2 = model;
+    if ( model )
     {
-      v2 = v0->ang_A0.y - 1.178097009658813;
-      setNoSuspend = v0->setNoSuspend;
-      v4 = v1->LightInfo_164.EnableMask_50 & 0xCF | 0x10;
-      v1->ang_A0.y = v2;
-      v1->LightInfo_164.EnableMask_50 = v4;
-      setNoSuspend(v1, 1);
-      v1->matUpdate(v1);
+      v2 = model->ang_A0.y - 1.178097009658813;
+      setNoSuspend = model->setNoSuspend;
+      v4 = model2->LightInfo_164.EnableMask_50 & 0xCF | 0x10;
+      model2->ang_A0.y = v2;
+      model2->LightInfo_164.EnableMask_50 = v4;
+      setNoSuspend(model2, 1);
+      model2->matUpdate(model2);
     }
   }
   else
@@ -1656,6 +1637,4 @@ void dynInit_flt_87BD18_plusPi_6FF400()
 {
   flt_87BD18 = flt_81E558 + 3.141592741012573;
 }
-// 81E558: using guessed type float flt_81E558;
-// 87BD18: using guessed type float flt_87BD18;
 

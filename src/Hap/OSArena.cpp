@@ -10,12 +10,11 @@
 // 1.1.0 FO: 0x00572FA0 | RVA: 0x00573BA0 | VA: 0x00973BA0 | code: same
 // called by: SystemMemInit
 //======================================================================
-int __cdecl OSSetArenaHi(int a1)
+int OSSetArenaHi(int a1)
 {
   g_OsMemHi = a1;
   return a1;
 }
-// E6E5FC: using guessed type int g_OsMemHi;
 
 //======================================================================
 // OSSetArenaLo
@@ -23,15 +22,14 @@ int __cdecl OSSetArenaHi(int a1)
 // 1.1.0 FO: 0x00572FB0 | RVA: 0x00573BB0 | VA: 0x00973BB0 | code: same
 // called by: SystemMemInit
 //======================================================================
-int __cdecl OSSetArenaLo(int a1)
+int OSSetArenaLo(int a1)
 {
-  int result; // eax
+  int result;
 
   result = a1;
   g_OsMemLow = a1;
   return result;
 }
-// E6E5F8: using guessed type int g_OsMemLow;
 
 //======================================================================
 // OSGetArenaHi
@@ -43,7 +41,6 @@ int OSGetArenaHi()
 {
   return g_OsMemHi;
 }
-// E6E5FC: using guessed type int g_OsMemHi;
 
 //======================================================================
 // OSGetArenaLo
@@ -55,5 +52,4 @@ int OSGetArenaLo()
 {
   return g_OsMemLow;
 }
-// E6E5F8: using guessed type int g_OsMemLow;
 

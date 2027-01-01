@@ -13,8 +13,9 @@ float flt_857FF8; // weak | EXE VA 0x00C54778 (1.1.0: 0x00C57FF8) VERIFIED
 // FO: 0x001FA200 | RVA: 0x001FAE00 | VA: 0x005FAE00 | address: VERIFIED
 // 1.1.0 FO: 0x001FA330 | RVA: 0x001FAF30 | VA: 0x005FAF30 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEsp3f *__thiscall cEsp3f::cEsp3f(cEsp3f *this)
+cEsp3f *cEsp3f::cEsp3f(cEsp3f *this)
 {
   cEsp::cEsp(this);
   this->__vftable = &cEsp3f::`vftable';
@@ -26,11 +27,12 @@ cEsp3f *__thiscall cEsp3f::cEsp3f(cEsp3f *this)
 // FO: 0x001FA240 | RVA: 0x001FAE40 | VA: 0x005FAE40 | address: VERIFIED
 // 1.1.0 FO: 0x001FA370 | RVA: 0x001FAF70 | VA: 0x005FAF70 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEsp3f::Destruct(cEsp3f *this)
+void cEsp3f::Destruct(cEsp3f *this)
 {
-  unsigned int v2; // esi
-  cEsp **pWork; // edi
+  uint32_t v2;
+  cEsp **pWork;
 
   if ( !this->m_Rno0_18 )
   {
@@ -59,19 +61,19 @@ void __thiscall cEsp3f::Destruct(cEsp3f *this)
 // 1.1.0 FO: 0x001FA3D0 | RVA: 0x001FAFD0 | VA: 0x005FAFD0 | code: same
 // called by: cEsp12::SetFreeWork, cEsp16::SetFreeWork
 //======================================================================
-BOOL __cdecl Esp3f_Alloc(uint32_t WorkSize, uint32_t Num, cEsp3f **ppEsp, cEffectCore *pEff_core)
+BOOL Esp3f_Alloc(uint32_t WorkSize, uint32_t Num, cEsp3f **ppEsp, cEffectCore *pEff_core)
 {
-  uint32_t v4; // eax
-  uint32_t v5; // ebx
-  cEsp3f *v7; // eax
-  ESP3F_WK *p_m_Free; // edi
-  cEsp3f **pWork; // ebx
-  unsigned int v10; // esi
-  cEsp **v11; // ebx
-  cEsp *ppEspa; // [esp+4h] [ebp-8h] BYREF
-  cEsp *v13; // [esp+8h] [ebp-4h] BYREF
-  uint32_t WorkSizea; // [esp+14h] [ebp+8h]
-  uint32_t WorkSizeb; // [esp+14h] [ebp+8h]
+  uint32_t v4;
+  uint32_t v5;
+  cEsp3f *esp3f;
+  ESP3F_WK *p_m_Free;
+  cEsp3f **pWork;
+  uint32_t v10;
+  cEsp **v11;
+  cEsp *ppEspa;
+  cEsp *esp2;
+  uint32_t WorkSizea;
+  uint32_t WorkSizeb;
 
   EspGetDmyPtr();
   v4 = Num / (0x58 / WorkSize);
@@ -85,20 +87,20 @@ BOOL __cdecl Esp3f_Alloc(uint32_t WorkSize, uint32_t Num, cEsp3f **ppEsp, cEffec
   }
   if ( !PullEsp(&ppEspa, 0x3Fu) )
     return 0;
-  v7 = (cEsp3f *)ppEspa;
+  esp3f = (cEsp3f *)ppEspa;
   ppEspa->m_Eff_core_4 = *pEff_core;
-  p_m_Free = &v7->m_Free;
-  v7->m_Free.nWork = v5;
-  v7->m_Free.nElem = WorkSizea;
+  p_m_Free = &esp3f->m_Free;
+  esp3f->m_Free.nWork = v5;
+  esp3f->m_Free.nElem = WorkSizea;
   WorkSizeb = 0;
-  if ( (_BYTE)v5 )
+  if ( (uint8_t)v5 )
   {
-    pWork = v7->m_Free.pWork;
-    while ( PullEsp(&v13, 0x3Fu) )
+    pWork = esp3f->m_Free.pWork;
+    while ( PullEsp(&esp2, 0x3Fu) )
     {
-      v13->m_Rno0_18 = 1;
-      v13->m_Eff_core_4 = *pEff_core;
-      *pWork++ = (cEsp3f *)v13;
+      esp2->m_Rno0_18 = 1;
+      esp2->m_Eff_core_4 = *pEff_core;
+      *pWork++ = (cEsp3f *)esp2;
       if ( ++WorkSizeb >= p_m_Free->nWork )
         goto LABEL_9;
     }
@@ -132,9 +134,9 @@ LABEL_9:
 // 1.1.0 FO: 0x001FA560 | RVA: 0x001FB160 | VA: 0x005FB160 | code: same
 // called by: nobody found
 //======================================================================
-float *__cdecl Esp3f_GetFloatPtr(cEsp3f *pEsp, uint32_t idx)
+float *Esp3f_GetFloatPtr(cEsp3f *pEsp, uint32_t idx)
 {
-  uint32_t v2; // eax
+  uint32_t v2;
 
   v2 = idx / pEsp->m_Free.nElem;
   if ( v2 < pEsp->m_Free.nWork )
@@ -149,9 +151,9 @@ float *__cdecl Esp3f_GetFloatPtr(cEsp3f *pEsp, uint32_t idx)
 // 1.1.0 FO: 0x001FA5D0 | RVA: 0x001FB1D0 | VA: 0x005FB1D0 | code: same
 // called by: Esp12_Trans, Esp16_Trans, cEsp12::SetFreeWork, cEsp12::move, cEsp16::SetFreeWork, cEsp16::move
 //======================================================================
-Vec *__cdecl Esp3f_GetVecPtr(cEsp3f *pEsp, uint32_t idx)
+Vec *Esp3f_GetVecPtr(cEsp3f *pEsp, uint32_t idx)
 {
-  uint32_t v2; // eax
+  uint32_t v2;
 
   v2 = idx / pEsp->m_Free.nElem;
   if ( v2 < pEsp->m_Free.nWork
@@ -168,8 +170,9 @@ Vec *__cdecl Esp3f_GetVecPtr(cEsp3f *pEsp, uint32_t idx)
 // FO: 0x001FA520 | RVA: 0x001FB120 | VA: 0x005FB120 | address: VERIFIED
 // 1.1.0 FO: 0x001FA650 | RVA: 0x001FB250 | VA: 0x005FB250 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-BOOL __thiscall cEsp3f::SetFreeWork(cEsp3f *this, cEspSeqTbl *pSeq, uint32_t *pRand_seed)
+BOOL cEsp3f::SetFreeWork(cEsp3f *this, cEspSeqTbl *pSeq, uint32_t *pRand_seed)
 {
   return 1;
 }
@@ -180,18 +183,18 @@ BOOL __thiscall cEsp3f::SetFreeWork(cEsp3f *this, cEspSeqTbl *pSeq, uint32_t *pR
 // 1.1.0 FO: 0x001FA660 | RVA: 0x001FB260 | VA: 0x005FB260 | code: same
 // address taken by: EffSetId
 //======================================================================
-cEsp *__cdecl Esp3f_Create()
+cEsp *Esp3f_Create()
 {
-  cEsp *v0; // eax
-  cEsp *v1; // esi
+  cEsp *esp;
+  cEsp *esp2;
 
-  v0 = cEsp::operator_new();
-  v1 = v0;
-  if ( !v0 )
+  esp = cEsp::operator_new();
+  esp2 = esp;
+  if ( !esp )
     return 0;
-  cEsp::cEsp(v0);
-  v1->__vftable = &cEsp3f::`vftable';
-  return v1;
+  cEsp::cEsp(esp);
+  esp2->__vftable = &cEsp3f::`vftable';
+  return esp2;
 }
 
 //======================================================================
@@ -200,8 +203,9 @@ cEsp *__cdecl Esp3f_Create()
 // 1.1.0 FO: 0x001FA6A0 | RVA: 0x001FB2A0 | VA: 0x005FB2A0 | code: same
 // GameCube name: cEsp3f::~cEsp3f
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEsp3f *__thiscall cEsp3f::cEsp3f_dtor(cEsp3f *this, char a2)
+cEsp3f *cEsp3f::cEsp3f_dtor(cEsp3f *this, char a2)
 {
   cEsp::cEsp_dtor_0(this);
   if ( (a2 & 1) != 0 )
@@ -220,6 +224,4 @@ void dynInit_flt_857FF8_plusPi_6FD270()
 {
   flt_857FF8 = flt_802BAC + 3.141592741012573;
 }
-// 802BAC: using guessed type float flt_802BAC;
-// 857FF8: using guessed type float flt_857FF8;
 

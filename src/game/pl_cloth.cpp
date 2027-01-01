@@ -2758,8 +2758,9 @@ float flt_866AD8; // weak | EXE VA 0x00C63258 (1.1.0: 0x00C66AD8) VERIFIED
 // FO: 0x0027E200 | RVA: 0x0027EE00 | VA: 0x0067EE00 | address: VERIFIED
 // 1.1.0 FO: 0x0027E480 | RVA: 0x0027F080 | VA: 0x0067F080 | code: same
 // called by: PlClothSetLeon
+// call: void __usercall testHairSetLeon(cEm *pEm, CLOTH_INFO *pCloth@<eax>)
 //======================================================================
-void __usercall testHairSetLeon(cEm *pEm, CLOTH_INFO *pCloth@<eax>)
+void testHairSetLeon(cEm *pEm, CLOTH_INFO *pCloth)
 {
   pCloth->Gravity_3C = 15.0;
   pCloth->Rate_40 = 0.75;
@@ -2793,10 +2794,11 @@ void __usercall testHairSetLeon(cEm *pEm, CLOTH_INFO *pCloth@<eax>)
 // FO: 0x0027E2D0 | RVA: 0x0027EED0 | VA: 0x0067EED0 | address: VERIFIED
 // 1.1.0 FO: 0x0027E550 | RVA: 0x0027F150 | VA: 0x0067F150 | code: same
 // called by: nobody found
+// call: void __usercall testHairMoveLeon(bool a1@<al>, CLOTH_INFO *a2@<ecx>, cEm *a3)
 //======================================================================
-void __usercall testHairMoveLeon(bool a1@<al>, CLOTH_INFO *a2@<ecx>, cEm *a3)
+void testHairMoveLeon(bool a1, CLOTH_INFO *pInfo, cEm *pEm)
 {
-  PenClothMove(a3, a2, a1);
+  PenClothMove(pEm, pInfo, a1);
 }
 
 //======================================================================
@@ -2804,8 +2806,9 @@ void __usercall testHairMoveLeon(bool a1@<al>, CLOTH_INFO *a2@<ecx>, cEm *a3)
 // FO: 0x0027E2F0 | RVA: 0x0027EEF0 | VA: 0x0067EEF0 | address: VERIFIED
 // 1.1.0 FO: 0x0027E570 | RVA: 0x0027F170 | VA: 0x0067F170 | code: same
 // called by: PlClothSetLeon
+// call: void __usercall testJacketSetLeon(cEm *pEm, CLOTH_INFO *pCloth@<eax>)
 //======================================================================
-void __usercall testJacketSetLeon(cEm *pEm, CLOTH_INFO *pCloth@<eax>)
+void testJacketSetLeon(cEm *pEm, CLOTH_INFO *pCloth)
 {
   pCloth->Gravity_3C = 25.0;
   pCloth->Num_0 = 0x18;
@@ -2839,10 +2842,11 @@ void __usercall testJacketSetLeon(cEm *pEm, CLOTH_INFO *pCloth@<eax>)
 // FO: 0x0027E3D0 | RVA: 0x0027EFD0 | VA: 0x0067EFD0 | address: VERIFIED
 // 1.1.0 FO: 0x0027E650 | RVA: 0x0027F250 | VA: 0x0067F250 | code: same
 // called by: nobody found
+// call: void __usercall testJacketMoveLeon(bool a1@<al>, CLOTH_INFO *a2@<ecx>, cEm *a3)
 //======================================================================
-void __usercall testJacketMoveLeon(bool a1@<al>, CLOTH_INFO *a2@<ecx>, cEm *a3)
+void testJacketMoveLeon(bool a1, CLOTH_INFO *pInfo, cEm *pEm)
 {
-  PenClothMove3(a3, a2, 1, a1);
+  PenClothMove3(pEm, pInfo, 1, a1);
 }
 
 //======================================================================
@@ -2850,8 +2854,9 @@ void __usercall testJacketMoveLeon(bool a1@<al>, CLOTH_INFO *a2@<ecx>, cEm *a3)
 // FO: 0x0027E3F0 | RVA: 0x0027EFF0 | VA: 0x0067EFF0 | address: VERIFIED
 // 1.1.0 FO: 0x0027E670 | RVA: 0x0027F270 | VA: 0x0067F270 | code: same
 // called by: PlClothSetLeon
+// call: void __usercall testHolsterSetLeon(cEm *pEm, CLOTH_INFO *pCloth@<eax>)
 //======================================================================
-void __usercall testHolsterSetLeon(cEm *pEm, CLOTH_INFO *pCloth@<eax>)
+void testHolsterSetLeon(cEm *pEm, CLOTH_INFO *pCloth)
 {
   pCloth->Gravity_3C = 25.0;
   pCloth->Num_0 = 2;
@@ -2885,10 +2890,11 @@ void __usercall testHolsterSetLeon(cEm *pEm, CLOTH_INFO *pCloth@<eax>)
 // FO: 0x0027E4D0 | RVA: 0x0027F0D0 | VA: 0x0067F0D0 | address: VERIFIED
 // 1.1.0 FO: 0x0027E750 | RVA: 0x0027F350 | VA: 0x0067F350 | code: same
 // called by: nobody found
+// call: void __usercall testHolsterMoveLeon(bool a1@<al>, CLOTH_INFO *a2@<ecx>, cEm *a3)
 //======================================================================
-void __usercall testHolsterMoveLeon(bool a1@<al>, CLOTH_INFO *a2@<ecx>, cEm *a3)
+void testHolsterMoveLeon(bool a1, CLOTH_INFO *pInfo, cEm *pEm)
 {
-  PenClothMove3(a3, a2, 0, a1);
+  PenClothMove3(pEm, pInfo, 0, a1);
 }
 
 //======================================================================
@@ -2896,8 +2902,9 @@ void __usercall testHolsterMoveLeon(bool a1@<al>, CLOTH_INFO *a2@<ecx>, cEm *a3)
 // FO: 0x0027E4F0 | RVA: 0x0027F0F0 | VA: 0x0067F0F0 | address: VERIFIED
 // 1.1.0 FO: 0x0027E770 | RVA: 0x0027F370 | VA: 0x0067F370 | code: same
 // called by: PlClothSetGirl
+// call: void __usercall testHairSetGirl(cEm *pEm, CLOTH_INFO *pCloth@<eax>, uint32_t mode)
 //======================================================================
-void __usercall testHairSetGirl(cEm *pEm, CLOTH_INFO *pCloth@<eax>, uint32_t mode)
+void testHairSetGirl(cEm *pEm, CLOTH_INFO *pCloth, uint32_t mode)
 {
   pCloth->Num_0 = 0x15;
   pCloth->pCloth_4 = girlHairP;
@@ -2940,10 +2947,11 @@ void __usercall testHairSetGirl(cEm *pEm, CLOTH_INFO *pCloth@<eax>, uint32_t mod
 // FO: 0x0027E5F0 | RVA: 0x0027F1F0 | VA: 0x0067F1F0 | address: VERIFIED
 // 1.1.0 FO: 0x0027E870 | RVA: 0x0027F470 | VA: 0x0067F470 | code: same
 // called by: nobody found
+// call: void __usercall testHairMoveGirl(bool a1@<al>, CLOTH_INFO *a2@<ecx>, cEm *a3)
 //======================================================================
-void __usercall testHairMoveGirl(bool a1@<al>, CLOTH_INFO *a2@<ecx>, cEm *a3)
+void testHairMoveGirl(bool a1, CLOTH_INFO *pInfo, cEm *pEm)
 {
-  PenClothMove(a3, a2, a1);
+  PenClothMove(pEm, pInfo, a1);
 }
 
 //======================================================================
@@ -2951,8 +2959,9 @@ void __usercall testHairMoveGirl(bool a1@<al>, CLOTH_INFO *a2@<ecx>, cEm *a3)
 // FO: 0x0027E610 | RVA: 0x0027F210 | VA: 0x0067F210 | address: VERIFIED
 // 1.1.0 FO: 0x0027E890 | RVA: 0x0027F490 | VA: 0x0067F490 | code: same
 // called by: PlClothSetGirl
+// call: void __usercall ArmertestHairSetGirl(cEm *pEm, CLOTH_INFO *pCloth@<eax>)
 //======================================================================
-void __usercall ArmertestHairSetGirl(cEm *pEm, CLOTH_INFO *pCloth@<eax>)
+void ArmertestHairSetGirl(cEm *pEm, CLOTH_INFO *pCloth)
 {
   pCloth->Gravity_3C = 15.0;
   pCloth->Num_0 = 1;
@@ -2986,10 +2995,11 @@ void __usercall ArmertestHairSetGirl(cEm *pEm, CLOTH_INFO *pCloth@<eax>)
 // FO: 0x0027E6E0 | RVA: 0x0027F2E0 | VA: 0x0067F2E0 | address: VERIFIED
 // 1.1.0 FO: 0x0027E960 | RVA: 0x0027F560 | VA: 0x0067F560 | code: same
 // called by: nobody found
+// call: void __usercall ArmertestHairMoveGirl(bool a1@<al>, CLOTH_INFO *a2@<ecx>, cEm *a3)
 //======================================================================
-void __usercall ArmertestHairMoveGirl(bool a1@<al>, CLOTH_INFO *a2@<ecx>, cEm *a3)
+void ArmertestHairMoveGirl(bool a1, CLOTH_INFO *pInfo, cEm *pEm)
 {
-  PenClothMove(a3, a2, a1);
+  PenClothMove(pEm, pInfo, a1);
 }
 
 //======================================================================
@@ -2997,8 +3007,9 @@ void __usercall ArmertestHairMoveGirl(bool a1@<al>, CLOTH_INFO *a2@<ecx>, cEm *a
 // FO: 0x0027E700 | RVA: 0x0027F300 | VA: 0x0067F300 | address: VERIFIED
 // 1.1.0 FO: 0x0027E980 | RVA: 0x0027F580 | VA: 0x0067F580 | code: same
 // called by: PlClothSetGirl
+// call: void __usercall testSkirtSetGirl(cEm *pEm, CLOTH_INFO *pCloth@<eax>, uint32_t mode)
 //======================================================================
-void __usercall testSkirtSetGirl(cEm *pEm, CLOTH_INFO *pCloth@<eax>, uint32_t mode)
+void testSkirtSetGirl(cEm *pEm, CLOTH_INFO *pCloth, uint32_t mode)
 {
   pCloth->Num_0 = 0x30;
   pCloth->pCloth_4 = girlSkirtP;
@@ -3040,17 +3051,18 @@ void __usercall testSkirtSetGirl(cEm *pEm, CLOTH_INFO *pCloth@<eax>, uint32_t mo
 // FO: 0x0027E7F0 | RVA: 0x0027F3F0 | VA: 0x0067F3F0 | address: VERIFIED
 // 1.1.0 FO: 0x0027EA70 | RVA: 0x0027F670 | VA: 0x0067F670 | code: same
 // called by: nobody found
+// call: void __usercall testSkirtMoveGirl(CLOTH_INFO *a1@<eax>, bool a2@<dl>, cEm *a3)
 //======================================================================
-void __usercall testSkirtMoveGirl(CLOTH_INFO *a1@<eax>, bool a2@<dl>, cEm *a3)
+void testSkirtMoveGirl(CLOTH_INFO *pInfo, bool a2, cEm *pEm)
 {
-  double v3; // st7
+  double v3;
 
   if ( (pG->Flags_STATUS_1_5020[0] & STA_PL_BOAT) != 0 )
     v3 = 0.89999998;
   else
     v3 = 0.5;
-  a1->Move_rate_50 = v3;
-  PenClothMove3(a3, a1, 0, a2);
+  pInfo->Move_rate_50 = v3;
+  PenClothMove3(pEm, pInfo, 0, a2);
 }
 
 //======================================================================
@@ -3058,8 +3070,9 @@ void __usercall testSkirtMoveGirl(CLOTH_INFO *a1@<eax>, bool a2@<dl>, cEm *a3)
 // FO: 0x0027E840 | RVA: 0x0027F440 | VA: 0x0067F440 | address: VERIFIED
 // 1.1.0 FO: 0x0027EAC0 | RVA: 0x0027F6C0 | VA: 0x0067F6C0 | code: same
 // called by: PlClothSetGirl
+// call: void __usercall testSweaterSetGirl(cEm *pEm, CLOTH_INFO *pCloth@<eax>)
 //======================================================================
-void __usercall testSweaterSetGirl(cEm *pEm, CLOTH_INFO *pCloth@<eax>)
+void testSweaterSetGirl(cEm *pEm, CLOTH_INFO *pCloth)
 {
   pCloth->Gravity_3C = 10.0;
   pCloth->Num_0 = 8;
@@ -3093,10 +3106,11 @@ void __usercall testSweaterSetGirl(cEm *pEm, CLOTH_INFO *pCloth@<eax>)
 // FO: 0x0027E920 | RVA: 0x0027F520 | VA: 0x0067F520 | address: VERIFIED
 // 1.1.0 FO: 0x0027EBA0 | RVA: 0x0027F7A0 | VA: 0x0067F7A0 | code: same
 // called by: nobody found
+// call: void __usercall testSweaterMoveGirl(bool a1@<al>, CLOTH_INFO *a2@<ecx>, cEm *a3)
 //======================================================================
-void __usercall testSweaterMoveGirl(bool a1@<al>, CLOTH_INFO *a2@<ecx>, cEm *a3)
+void testSweaterMoveGirl(bool a1, CLOTH_INFO *pInfo, cEm *pEm)
 {
-  PenClothMove(a3, a2, a1);
+  PenClothMove(pEm, pInfo, a1);
 }
 
 //======================================================================
@@ -3104,8 +3118,9 @@ void __usercall testSweaterMoveGirl(bool a1@<al>, CLOTH_INFO *a2@<ecx>, cEm *a3)
 // FO: 0x0027E940 | RVA: 0x0027F540 | VA: 0x0067F540 | address: VERIFIED
 // 1.1.0 FO: 0x0027EBC0 | RVA: 0x0027F7C0 | VA: 0x0067F7C0 | code: same
 // called by: PlClothSetGirl
+// call: void __usercall testRibbonSetGirl(cEm *pEm, CLOTH_INFO *pCloth@<eax>)
 //======================================================================
-void __usercall testRibbonSetGirl(cEm *pEm, CLOTH_INFO *pCloth@<eax>)
+void testRibbonSetGirl(cEm *pEm, CLOTH_INFO *pCloth)
 {
   pCloth->Gravity_3C = 10.0;
   pCloth->Num_0 = 0xC;
@@ -3139,10 +3154,11 @@ void __usercall testRibbonSetGirl(cEm *pEm, CLOTH_INFO *pCloth@<eax>)
 // FO: 0x0027EA20 | RVA: 0x0027F620 | VA: 0x0067F620 | address: VERIFIED
 // 1.1.0 FO: 0x0027ECA0 | RVA: 0x0027F8A0 | VA: 0x0067F8A0 | code: same
 // called by: nobody found
+// call: void __usercall testRibbonMoveGirl(bool a1@<al>, CLOTH_INFO *a2@<ecx>, cEm *a3)
 //======================================================================
-void __usercall testRibbonMoveGirl(bool a1@<al>, CLOTH_INFO *a2@<ecx>, cEm *a3)
+void testRibbonMoveGirl(bool a1, CLOTH_INFO *pInfo, cEm *pEm)
 {
-  PenClothMove(a3, a2, a1);
+  PenClothMove(pEm, pInfo, a1);
 }
 
 //======================================================================
@@ -3151,56 +3167,56 @@ void __usercall testRibbonMoveGirl(bool a1@<al>, CLOTH_INFO *a2@<ecx>, cEm *a3)
 // 1.1.0 FO: 0x0027ECC0 | RVA: 0x0027F8C0 | VA: 0x0067F8C0 | code: same
 // called by: PlClothMoveGirl
 //======================================================================
-void __cdecl girlLapelMove(cEm *pEm)
+void girlLapelMove(cEm *pEm)
 {
-  cParts *PartsPtr; // edi
-  float *v2; // esi
-  cParts *v3; // eax
-  double v4; // st7
-  double y; // st6
-  cParts *v6; // esi
-  float *v7; // edi
-  cParts *v8; // eax
-  double v9; // st7
-  double v10; // st6
-  double v11; // st7
-  float rad; // [esp+18h] [ebp-F0h]
-  float v13; // [esp+18h] [ebp-F0h]
-  float v14; // [esp+1Ch] [ebp-ECh]
-  float v15; // [esp+1Ch] [ebp-ECh]
-  float v16; // [esp+20h] [ebp-E8h]
-  float v17; // [esp+20h] [ebp-E8h]
-  Vec *vec; // [esp+24h] [ebp-E4h]
-  Vec *veca; // [esp+24h] [ebp-E4h]
-  cParts *v20; // [esp+28h] [ebp-E0h]
-  float v21; // [esp+28h] [ebp-E0h]
-  float v22; // [esp+28h] [ebp-E0h]
-  float v23; // [esp+28h] [ebp-E0h]
-  float v24; // [esp+28h] [ebp-E0h]
-  float v25; // [esp+28h] [ebp-E0h]
-  float v26; // [esp+28h] [ebp-E0h]
-  float v27; // [esp+28h] [ebp-E0h]
-  cParts *v28; // [esp+28h] [ebp-E0h]
-  float v29; // [esp+28h] [ebp-E0h]
-  float v30; // [esp+28h] [ebp-E0h]
-  float v31; // [esp+28h] [ebp-E0h]
-  float v32; // [esp+28h] [ebp-E0h]
-  float v33; // [esp+28h] [ebp-E0h]
-  float v34; // [esp+28h] [ebp-E0h]
-  float v35; // [esp+28h] [ebp-E0h]
-  Vec dst; // [esp+2Ch] [ebp-DCh] BYREF
-  Vec axis; // [esp+38h] [ebp-D0h] BYREF
-  float inv[3][4]; // [esp+44h] [ebp-C4h] BYREF
-  float v39[3][4]; // [esp+74h] [ebp-94h] BYREF
-  float m[3][4]; // [esp+A4h] [ebp-64h] BYREF
-  float src[3][4]; // [esp+D4h] [ebp-34h] BYREF
+  cParts *PartsPtr;
+  float *mat;
+  cParts *part;
+  double v4;
+  double y;
+  cParts *part2;
+  float *mat2;
+  cParts *part3;
+  double v9;
+  double v10;
+  double v11;
+  float rad;
+  float rad2;
+  float rad3;
+  float rad4;
+  float rad5;
+  float rad6;
+  Vec *vec;
+  Vec *veca;
+  cParts *part4;
+  float v21;
+  float v22;
+  float v23;
+  float asinRet;
+  float asinRet2;
+  float v26;
+  float v27;
+  cParts *part5;
+  float v29;
+  float v30;
+  float v31;
+  float v32;
+  float asinRet3;
+  float asinRet4;
+  float v35;
+  Vec dst;
+  Vec axis;
+  float inv[3][4];
+  float v39[3][4];
+  float m[3][4];
+  float src[3][4];
 
   PSMTXRotRad(v39, 0x78, 0.75049162);
   cModel::getPartsPtr(pEm, 4);
   PartsPtr = cModel::getPartsPtr(pEm, 0x8D);
   PSMTXIdentity(PartsPtr->l_mat_3C);
   TransMatrix(PartsPtr->l_mat_3C, &PartsPtr->pos_94);
-  v2 = PartsPtr->mat_C[0];
+  mat = PartsPtr->mat_C[0];
   PSMTXConcat(PartsPtr->pParent_6C->mat_C, PartsPtr->l_mat_3C, PartsPtr->mat_C);
   PartsPtr->world_70.x = PartsPtr->mat_C[0][3];
   vec = &PartsPtr->world_70;
@@ -3208,9 +3224,9 @@ void __cdecl girlLapelMove(cEm *pEm)
   PartsPtr->world_70.z = PartsPtr->mat_C[2][3];
   PSMTXConcat(PartsPtr->mat_C, v39, src);
   PSMTXInverse(src, inv);
-  v20 = cModel::getPartsPtr(pEm, 7);
-  v3 = cModel::getPartsPtr(pEm, 8);
-  PosToPos(&v20->world_70, &v3->world_70, &dst, lapel_weight_1710);
+  part4 = cModel::getPartsPtr(pEm, 7);
+  part = cModel::getPartsPtr(pEm, 8);
+  PosToPos(&part4->world_70, &part->world_70, &dst, lapel_weight_1710);
   PSMTXMultVec(inv, &dst, &dst);
   dst.y = lapel_rr_1704 + dst.y;
   v4 = 0.0;
@@ -3224,20 +3240,20 @@ void __cdecl girlLapelMove(cEm *pEm)
     {
       if ( v23 > 1.0 )
         v23 = 1.0;
-      v25 = asin(v23);
-      v4 = v25;
+      asinRet2 = asin(v23);
+      v4 = asinRet2;
     }
     else
     {
-      v24 = asin((float)-1.0);
-      v4 = v24;
+      asinRet = asin((float)-1.0);
+      v4 = asinRet;
     }
   }
   v26 = v4;
   v27 = -v26;
   rad = v27 * lapel_rate_x_1707;
-  v14 = v27 * lapel_rate_y_1708;
-  v16 = v27 * lapel_rate_z_1709;
+  rad3 = v27 * lapel_rate_y_1708;
+  rad5 = v27 * lapel_rate_z_1709;
   PSMTXRotRad(PartsPtr->l_mat_3C, 0x78, rad);
   TransMatrix(PartsPtr->l_mat_3C, &PartsPtr->pos_94);
   PSMTXConcat(PartsPtr->pParent_6C->mat_C, PartsPtr->l_mat_3C, PartsPtr->mat_C);
@@ -3246,31 +3262,31 @@ void __cdecl girlLapelMove(cEm *pEm)
   axis.y = 1.0;
   axis.z = 0.0;
   PSMTXMultVecSR(src, &axis, &axis);
-  PSMTXRotAxisRad(m, &axis, v14);
+  PSMTXRotAxisRad(m, &axis, rad3);
   PSMTXConcat(m, PartsPtr->mat_C, PartsPtr->mat_C);
-  TransMatrix((float (*)[4])v2, vec);
-  PSMTXConcat((const float (*)[4])v2, v39, src);
+  TransMatrix((float (*)[4])mat, vec);
+  PSMTXConcat((const float (*)[4])mat, v39, src);
   axis.x = 0.0;
   axis.y = 0.0;
   axis.z = 1.0;
   PSMTXMultVecSR(src, &axis, &axis);
-  PSMTXRotAxisRad(m, &axis, v16);
-  PSMTXConcat(m, (const float (*)[4])v2, (float (*)[4])v2);
-  TransMatrix((float (*)[4])v2, vec);
-  v6 = cModel::getPartsPtr(pEm, 0x8E);
-  PSMTXIdentity(v6->l_mat_3C);
-  TransMatrix(v6->l_mat_3C, &v6->pos_94);
-  v7 = v6->mat_C[0];
-  PSMTXConcat(v6->pParent_6C->mat_C, v6->l_mat_3C, v6->mat_C);
-  v6->world_70.x = v6->mat_C[0][3];
-  veca = &v6->world_70;
-  v6->world_70.y = v6->mat_C[1][3];
-  v6->world_70.z = v6->mat_C[2][3];
-  PSMTXConcat(v6->mat_C, v39, src);
+  PSMTXRotAxisRad(m, &axis, rad5);
+  PSMTXConcat(m, (const float (*)[4])mat, (float (*)[4])mat);
+  TransMatrix((float (*)[4])mat, vec);
+  part2 = cModel::getPartsPtr(pEm, 0x8E);
+  PSMTXIdentity(part2->l_mat_3C);
+  TransMatrix(part2->l_mat_3C, &part2->pos_94);
+  mat2 = part2->mat_C[0];
+  PSMTXConcat(part2->pParent_6C->mat_C, part2->l_mat_3C, part2->mat_C);
+  part2->world_70.x = part2->mat_C[0][3];
+  veca = &part2->world_70;
+  part2->world_70.y = part2->mat_C[1][3];
+  part2->world_70.z = part2->mat_C[2][3];
+  PSMTXConcat(part2->mat_C, v39, src);
   PSMTXInverse(src, inv);
-  v28 = cModel::getPartsPtr(pEm, 0xD);
-  v8 = cModel::getPartsPtr(pEm, 0xE);
-  PosToPos(&v28->world_70, &v8->world_70, &dst, lapel_weight_1710);
+  part5 = cModel::getPartsPtr(pEm, 0xD);
+  part3 = cModel::getPartsPtr(pEm, 0xE);
+  PosToPos(&part5->world_70, &part3->world_70, &dst, lapel_weight_1710);
   PSMTXMultVec(inv, &dst, &dst);
   dst.y = lapel_rl_1705 + dst.y;
   v9 = 0.0;
@@ -3284,53 +3300,48 @@ void __cdecl girlLapelMove(cEm *pEm)
     if ( v31 < -1.0 || (v11 = 1.0, v31 > 1.0) )
     {
       v32 = v11;
-      v33 = asin(v32);
-      v9 = v33;
+      asinRet3 = asin(v32);
+      v9 = asinRet3;
     }
     else
     {
-      v34 = asin(v31);
-      v9 = v34;
+      asinRet4 = asin(v31);
+      v9 = asinRet4;
     }
   }
   v35 = v9;
-  v13 = -v35 * lapel_rate_x_1707;
-  v15 = lapel_rate_y_1708 * v35;
-  v17 = v35 * lapel_rate_z_1709;
-  PSMTXRotRad(v6->l_mat_3C, 0x78, v13);
-  TransMatrix(v6->l_mat_3C, &v6->pos_94);
-  PSMTXConcat(v6->pParent_6C->mat_C, v6->l_mat_3C, v6->mat_C);
-  PSMTXConcat(v6->mat_C, v39, src);
+  rad2 = -v35 * lapel_rate_x_1707;
+  rad4 = lapel_rate_y_1708 * v35;
+  rad6 = v35 * lapel_rate_z_1709;
+  PSMTXRotRad(part2->l_mat_3C, 0x78, rad2);
+  TransMatrix(part2->l_mat_3C, &part2->pos_94);
+  PSMTXConcat(part2->pParent_6C->mat_C, part2->l_mat_3C, part2->mat_C);
+  PSMTXConcat(part2->mat_C, v39, src);
   axis.x = 0.0;
   axis.y = 1.0;
   axis.z = 0.0;
   PSMTXMultVecSR(src, &axis, &axis);
-  PSMTXRotAxisRad(m, &axis, v15);
-  PSMTXConcat(m, v6->mat_C, v6->mat_C);
-  TransMatrix((float (*)[4])v7, veca);
-  PSMTXConcat((const float (*)[4])v7, v39, src);
+  PSMTXRotAxisRad(m, &axis, rad4);
+  PSMTXConcat(m, part2->mat_C, part2->mat_C);
+  TransMatrix((float (*)[4])mat2, veca);
+  PSMTXConcat((const float (*)[4])mat2, v39, src);
   axis.x = 0.0;
   axis.y = 0.0;
   axis.z = 1.0;
   PSMTXMultVecSR(src, &axis, &axis);
-  PSMTXRotAxisRad(m, &axis, v17);
-  PSMTXConcat(m, (const float (*)[4])v7, (float (*)[4])v7);
-  TransMatrix((float (*)[4])v7, veca);
+  PSMTXRotAxisRad(m, &axis, rad6);
+  PSMTXConcat(m, (const float (*)[4])mat2, (float (*)[4])mat2);
+  TransMatrix((float (*)[4])mat2, veca);
 }
-// 80AED4: using guessed type float lapel_rl_1705;
-// 80AED8: using guessed type float lapel_rate_z_1709;
-// 80AEDC: using guessed type float lapel_rate_y_1708;
-// 80AEE0: using guessed type float lapel_rate_x_1707;
-// 80AEE4: using guessed type float lapel_rr_1704;
-// 80AEE8: using guessed type float lapel_weight_1710;
 
 //======================================================================
 // testHairSetLuis
 // FO: 0x0027F220 | RVA: 0x0027FE20 | VA: 0x0067FE20 | address: VERIFIED
 // 1.1.0 FO: 0x0027F4A0 | RVA: 0x002800A0 | VA: 0x006800A0 | code: same
 // called by: PlClothSetLuis
+// call: void __usercall testHairSetLuis(cEm *pEm, CLOTH_INFO *pCloth@<eax>)
 //======================================================================
-void __usercall testHairSetLuis(cEm *pEm, CLOTH_INFO *pCloth@<eax>)
+void testHairSetLuis(cEm *pEm, CLOTH_INFO *pCloth)
 {
   pCloth->Gravity_3C = 15.0;
   pCloth->Num_0 = 0x1A;
@@ -3364,10 +3375,11 @@ void __usercall testHairSetLuis(cEm *pEm, CLOTH_INFO *pCloth@<eax>)
 // FO: 0x0027F2F0 | RVA: 0x0027FEF0 | VA: 0x0067FEF0 | address: VERIFIED
 // 1.1.0 FO: 0x0027F570 | RVA: 0x00280170 | VA: 0x00680170 | code: same
 // called by: nobody found
+// call: void __usercall testHairMoveLuis(bool a1@<al>, CLOTH_INFO *a2@<ecx>, cEm *a3)
 //======================================================================
-void __usercall testHairMoveLuis(bool a1@<al>, CLOTH_INFO *a2@<ecx>, cEm *a3)
+void testHairMoveLuis(bool a1, CLOTH_INFO *pInfo, cEm *pEm)
 {
-  PenClothMove(a3, a2, a1);
+  PenClothMove(pEm, pInfo, a1);
 }
 
 //======================================================================
@@ -3375,8 +3387,9 @@ void __usercall testHairMoveLuis(bool a1@<al>, CLOTH_INFO *a2@<ecx>, cEm *a3)
 // FO: 0x0027F310 | RVA: 0x0027FF10 | VA: 0x0067FF10 | address: VERIFIED
 // 1.1.0 FO: 0x0027F590 | RVA: 0x00280190 | VA: 0x00680190 | code: same
 // called by: PlClothSetAda
+// call: void __usercall testDressSetAda(cEm *pEm, CLOTH_INFO *pCloth@<eax>, uint32_t mode)
 //======================================================================
-void __usercall testDressSetAda(cEm *pEm, CLOTH_INFO *pCloth@<eax>, uint32_t mode)
+void testDressSetAda(cEm *pEm, CLOTH_INFO *pCloth, uint32_t mode)
 {
   pCloth->Gravity_3C = 20.0;
   pCloth->Num_0 = 0x92;
@@ -3413,10 +3426,11 @@ void __usercall testDressSetAda(cEm *pEm, CLOTH_INFO *pCloth@<eax>, uint32_t mod
 // FO: 0x0027F3F0 | RVA: 0x0027FFF0 | VA: 0x0067FFF0 | address: VERIFIED
 // 1.1.0 FO: 0x0027F670 | RVA: 0x00280270 | VA: 0x00680270 | code: same
 // called by: nobody found
+// call: void __usercall testDressMoveAda(bool a1@<al>, CLOTH_INFO *a2@<ecx>, cEm *a3)
 //======================================================================
-void __usercall testDressMoveAda(bool a1@<al>, CLOTH_INFO *a2@<ecx>, cEm *a3)
+void testDressMoveAda(bool a1, CLOTH_INFO *pInfo, cEm *pEm)
 {
-  PenClothMove3(a3, a2, 0, a1);
+  PenClothMove3(pEm, pInfo, 0, a1);
 }
 
 //======================================================================
@@ -3424,8 +3438,9 @@ void __usercall testDressMoveAda(bool a1@<al>, CLOTH_INFO *a2@<ecx>, cEm *a3)
 // FO: 0x0027F410 | RVA: 0x00280010 | VA: 0x00680010 | address: VERIFIED
 // 1.1.0 FO: 0x0027F690 | RVA: 0x00280290 | VA: 0x00680290 | code: same
 // called by: PlClothSetAda
+// call: void __usercall testHairSetAda(cEm *pEm, CLOTH_INFO *pCloth@<eax>)
 //======================================================================
-void __usercall testHairSetAda(cEm *pEm, CLOTH_INFO *pCloth@<eax>)
+void testHairSetAda(cEm *pEm, CLOTH_INFO *pCloth)
 {
   pCloth->Gravity_3C = 15.0;
   pCloth->Num_0 = 0xE;
@@ -3459,10 +3474,11 @@ void __usercall testHairSetAda(cEm *pEm, CLOTH_INFO *pCloth@<eax>)
 // FO: 0x0027F4E0 | RVA: 0x002800E0 | VA: 0x006800E0 | address: VERIFIED
 // 1.1.0 FO: 0x0027F760 | RVA: 0x00280360 | VA: 0x00680360 | code: same
 // called by: nobody found
+// call: void __usercall testHairMoveAda(bool a1@<al>, CLOTH_INFO *a2@<ecx>, cEm *a3)
 //======================================================================
-void __usercall testHairMoveAda(bool a1@<al>, CLOTH_INFO *a2@<ecx>, cEm *a3)
+void testHairMoveAda(bool a1, CLOTH_INFO *pInfo, cEm *pEm)
 {
-  PenClothMove(a3, a2, a1);
+  PenClothMove(pEm, pInfo, a1);
 }
 
 //======================================================================
@@ -3471,51 +3487,51 @@ void __usercall testHairMoveAda(bool a1@<al>, CLOTH_INFO *a2@<ecx>, cEm *a3)
 // 1.1.0 FO: 0x0027F780 | RVA: 0x00280380 | VA: 0x00680380 | code: same
 // called by: SetObj18
 //======================================================================
-cObjChain *__cdecl AdaRibbonSet(cEm *a1, CLOTH_INFO *a2, int a3, _DWORD *a4)
+cObjChain *AdaRibbonSet(cEm *pEm, CLOTH_INFO *pCloth, int bin, uint32_t *tpl)
 {
-  cObjChain *v4; // edi
-  Vec ang; // [esp+Ch] [ebp-1Ch] BYREF
-  Vec pos; // [esp+18h] [ebp-10h] BYREF
+  cObjChain *objChain;
+  Vec ang;
+  Vec pos;
 
-  if ( !a3 || !a4 )
+  if ( !bin || !tpl )
     return 0;
-  a2->Gravity_3C = 10.0;
-  a2->pEm_at_58 = a1;
-  a2->Rate_40 = 0.80000001;
-  a2->WindSin_48 = 0.0;
-  a2->Move_rate_50 = 0.5;
-  a2->Num_0 = 0x16;
-  a2->Stretchy_4C = 1.0;
-  a2->pCloth_4 = adaRibbonP;
-  a2->pLeft_8 = 0;
-  a2->pRight_C = 0;
-  a2->pUpLeft_10 = 0;
+  pCloth->Gravity_3C = 10.0;
+  pCloth->pEm_at_58 = pEm;
+  pCloth->Rate_40 = 0.80000001;
+  pCloth->WindSin_48 = 0.0;
+  pCloth->Move_rate_50 = 0.5;
+  pCloth->Num_0 = 0x16;
+  pCloth->Stretchy_4C = 1.0;
+  pCloth->pCloth_4 = adaRibbonP;
+  pCloth->pLeft_8 = 0;
+  pCloth->pRight_C = 0;
+  pCloth->pUpLeft_10 = 0;
   pos.x = 0.0;
-  a2->pUpRight_14 = 0;
+  pCloth->pUpRight_14 = 0;
   pos.y = 0.0;
-  a2->pParent_18 = adaRibbonUp;
+  pCloth->pParent_18 = adaRibbonUp;
   pos.z = 0.0;
-  a2->pChild_1C = adaRibbonDp;
+  pCloth->pChild_1C = adaRibbonDp;
   ang.x = 0.0;
-  a2->pMax_28 = adaRibbonMax;
+  pCloth->pMax_28 = adaRibbonMax;
   ang.y = 0.0;
-  a2->pWindSin_2C = adaRibbonWindS;
+  pCloth->pWindSin_2C = adaRibbonWindS;
   ang.z = 0.0;
-  a2->pWindRate_30 = adaRibbonWindR;
-  a2->pAtset_34 = adaRibbonAt;
-  a2->pGravity_20 = 0;
-  a2->pRate_24 = 0;
-  a2->At_num_38 = 0xA;
-  a2->Bundle_num_44 = 0;
-  a2->Flag_5C = 0x200;
-  a2->pPtbl_54 = 0;
-  v4 = SetChain((cModelData *)a3, (uint32_t)a4, &pos, &ang);
-  cObjChain::setChain(v4, a2);
+  pCloth->pWindRate_30 = adaRibbonWindR;
+  pCloth->pAtset_34 = adaRibbonAt;
+  pCloth->pGravity_20 = 0;
+  pCloth->pRate_24 = 0;
+  pCloth->At_num_38 = 0xA;
+  pCloth->Bundle_num_44 = 0;
+  pCloth->Flag_5C = 0x200;
+  pCloth->pPtbl_54 = 0;
+  objChain = SetChain((cModelData *)bin, (uint32_t)tpl, &pos, &ang);
+  cObjChain::setChain(objChain, pCloth);
   pos.x = 0.0;
   pos.y = 0.0;
   pos.z = 0.0;
-  cObjChain::setParent(v4, a1, 0x40u, &pos, 0);
-  return v4;
+  cObjChain::setParent(objChain, pEm, 0x40u, &pos, 0);
+  return objChain;
 }
 
 //======================================================================
@@ -3524,7 +3540,7 @@ cObjChain *__cdecl AdaRibbonSet(cEm *a1, CLOTH_INFO *a2, int a3, _DWORD *a4)
 // 1.1.0 FO: 0x0027F900 | RVA: 0x00280500 | VA: 0x00680500 | code: same
 // called by: PlClothSetAda4_unused, cPlAda::initCloth
 //======================================================================
-void __cdecl testDressSetAda4(cEm *pEm, CLOTH_INFO *pCloth)
+void testDressSetAda4(cEm *pEm, CLOTH_INFO *pCloth)
 {
   pCloth->Gravity_3C = 10.0;
   pCloth->Rate_40 = 0.60000002;
@@ -3559,7 +3575,7 @@ void __cdecl testDressSetAda4(cEm *pEm, CLOTH_INFO *pCloth)
 // 1.1.0 FO: 0x0027F9D0 | RVA: 0x002805D0 | VA: 0x006805D0 | code: same
 // called by: PlClothMoveAda2_unused, cPlAda::moveCloth
 //======================================================================
-void __cdecl testDressMoveAda4(cEm *pEm, CLOTH_INFO *pCloth, bool a3)
+void testDressMoveAda4(cEm *pEm, CLOTH_INFO *pCloth, bool a3)
 {
   PenClothMove3(pEm, pCloth, 1, a3);
 }
@@ -3569,8 +3585,9 @@ void __cdecl testDressMoveAda4(cEm *pEm, CLOTH_INFO *pCloth, bool a3)
 // FO: 0x0027F780 | RVA: 0x00280380 | VA: 0x00680380 | address: VERIFIED
 // 1.1.0 FO: 0x0027FA00 | RVA: 0x00280600 | VA: 0x00680600 | code: same
 // called by: PlClothSetLeon
+// call: void __usercall testMufflerSetLeon(cEm *pEm, CLOTH_INFO *pCloth@<eax>)
 //======================================================================
-void __usercall testMufflerSetLeon(cEm *pEm, CLOTH_INFO *pCloth@<eax>)
+void testMufflerSetLeon(cEm *pEm, CLOTH_INFO *pCloth)
 {
   pCloth->Gravity_3C = 10.0;
   pCloth->Num_0 = 6;
@@ -3604,10 +3621,11 @@ void __usercall testMufflerSetLeon(cEm *pEm, CLOTH_INFO *pCloth@<eax>)
 // FO: 0x0027F850 | RVA: 0x00280450 | VA: 0x00680450 | address: VERIFIED
 // 1.1.0 FO: 0x0027FAD0 | RVA: 0x002806D0 | VA: 0x006806D0 | code: same
 // called by: nobody found
+// call: void __usercall testMufflerMoveLeon(bool a1@<al>, CLOTH_INFO *a2@<ecx>, cEm *a3)
 //======================================================================
-void __usercall testMufflerMoveLeon(bool a1@<al>, CLOTH_INFO *a2@<ecx>, cEm *a3)
+void testMufflerMoveLeon(bool a1, CLOTH_INFO *pInfo, cEm *pEm)
 {
-  PenClothMove3(a3, a2, 1, a1);
+  PenClothMove3(pEm, pInfo, 1, a1);
 }
 
 //======================================================================
@@ -3616,13 +3634,13 @@ void __usercall testMufflerMoveLeon(bool a1@<al>, CLOTH_INFO *a2@<ecx>, cEm *a3)
 // 1.1.0 FO: 0x0027FAF0 | RVA: 0x002806F0 | VA: 0x006806F0 | code: same
 // called by: SetObj18, cPlLeon::initCloth, cSubLeon::initCloth
 //======================================================================
-void __cdecl PlClothSetLeon(cEm *pEm, CLOTH_INFO *pCloth1, CLOTH_INFO *pCloth2, CLOTH_INFO *pCloth3)
+void PlClothSetLeon(cEm *pEm, CLOTH_INFO *pCloth1, CLOTH_INFO *pCloth2, CLOTH_INFO *pCloth3)
 {
-  uint8_t plCostume_4FC9; // al
+  uint8_t plCostume;
 
-  if ( pEm->id_100 == 0x18 && pG->subCostume_4FCB == 2 )
+  if ( pEm->id_100 == EM_MERCHANT && pG->subCostume_4FCB == 2 )
   {
-    if ( !cItemMgr::num(&ItemMgr, 0xFEu, ITEM_CHAR_LEON) )
+    if ( !cItemMgr::num(&ItemMgr, ITEM_ASSAULT_JACKET, ITEM_CHAR_LEON) )
     {
       if ( (pG->Flags_SCENARIO_0_52CC[0] & SCF_R106_EVENT) == 0 )
       {
@@ -3640,12 +3658,12 @@ LABEL_10:
     testHairSetLeon(pEm, pCloth3);
     return;
   }
-  plCostume_4FC9 = pG->plCostume_4FC9;
-  if ( !plCostume_4FC9 )
+  plCostume = pG->plCostume_4FC9;
+  if ( !plCostume )
     goto LABEL_5;
-  if ( plCostume_4FC9 == 1 )
+  if ( plCostume == 1 )
     goto LABEL_8;
-  if ( plCostume_4FC9 != 4 )
+  if ( plCostume != 4 )
     goto LABEL_10;
   testMufflerSetLeon(pEm, pCloth2);
 }
@@ -3656,13 +3674,13 @@ LABEL_10:
 // 1.1.0 FO: 0x0027FBF0 | RVA: 0x002807F0 | VA: 0x006807F0 | code: same
 // called by: cObj18::move, cPlLeon::moveCloth, cSubLeon::moveCloth
 //======================================================================
-void __cdecl PlClothMoveLeon(cEm *pEm, CLOTH_INFO *pCloth1, CLOTH_INFO *pCloth2, CLOTH_INFO *pCloth3, bool a5)
+void PlClothMoveLeon(cEm *pEm, CLOTH_INFO *pCloth1, CLOTH_INFO *pCloth2, CLOTH_INFO *pCloth3, bool a5)
 {
-  uint8_t plCostume_4FC9; // al
+  uint8_t plCostume;
 
-  if ( pEm->id_100 == 0x18 && pG->subCostume_4FCB == 2 )
+  if ( pEm->id_100 == EM_MERCHANT && pG->subCostume_4FCB == 2 )
   {
-    if ( !cItemMgr::num(&ItemMgr, 0xFEu, ITEM_CHAR_LEON) )
+    if ( !cItemMgr::num(&ItemMgr, ITEM_ASSAULT_JACKET, ITEM_CHAR_LEON) )
     {
       if ( (pG->Flags_SCENARIO_0_52CC[0] & SCF_R106_EVENT) == 0 )
         goto LABEL_7;
@@ -3677,8 +3695,8 @@ LABEL_11:
     pEm->be_flag_4 &= 0xFF1FFFFF;
     return;
   }
-  plCostume_4FC9 = pG->plCostume_4FC9;
-  if ( !plCostume_4FC9 )
+  plCostume = pG->plCostume_4FC9;
+  if ( !plCostume )
   {
 LABEL_7:
     PenClothMove3(pEm, pCloth1, 1, a5);
@@ -3686,9 +3704,9 @@ LABEL_7:
     pEm->be_flag_4 &= 0xFF1FFFFF;
     return;
   }
-  if ( plCostume_4FC9 == 1 )
+  if ( plCostume == 1 )
     goto LABEL_9;
-  if ( plCostume_4FC9 != 4 )
+  if ( plCostume != 4 )
     goto LABEL_11;
   PenClothMove3(pEm, pCloth2, 1, a5);
   pEm->be_flag_4 &= 0xFF1FFFFF;
@@ -3700,9 +3718,9 @@ LABEL_7:
 // 1.1.0 FO: 0x0027FD10 | RVA: 0x00280910 | VA: 0x00680910 | code: same
 // called by: SetObj18, cPlAshley::initCloth, cSubAshley::initCloth
 //======================================================================
-void __cdecl PlClothSetGirl(cEm *pEm, CLOTH_INFO *pCloth1, CLOTH_INFO *pCloth2, CLOTH_INFO *pCloth3, uint32_t mode)
+void PlClothSetGirl(cEm *pEm, CLOTH_INFO *pCloth1, CLOTH_INFO *pCloth2, CLOTH_INFO *pCloth3, uint32_t mode)
 {
-  if ( pG->subCostume_4FCB != 2 || pEm->id_100 == 0x18 )
+  if ( pG->subCostume_4FCB != 2 || pEm->id_100 == EM_MERCHANT )
   {
     testHairSetGirl(pEm, pCloth2, mode);
     if ( pG->subCostume_4FCB == 1 )
@@ -3727,11 +3745,11 @@ void __cdecl PlClothSetGirl(cEm *pEm, CLOTH_INFO *pCloth1, CLOTH_INFO *pCloth2, 
 // 1.1.0 FO: 0x0027FDB0 | RVA: 0x002809B0 | VA: 0x006809B0 | code: same
 // called by: cObj18::move, cPlAshley::moveCloth, cSubAshley::moveCloth
 //======================================================================
-void __cdecl PlClothMoveGirl(cEm *pEm, CLOTH_INFO *pCloth1, CLOTH_INFO *pCloth2, CLOTH_INFO *pCloth3, bool a5)
+void PlClothMoveGirl(cEm *pEm, CLOTH_INFO *pCloth1, CLOTH_INFO *pCloth2, CLOTH_INFO *pCloth3, bool a5)
 {
-  double v5; // st7
+  double v5;
 
-  if ( pG->subCostume_4FCB != 2 || pEm->id_100 == 0x18 )
+  if ( pG->subCostume_4FCB != 2 || pEm->id_100 == EM_MERCHANT )
   {
     PenClothMove(pEm, pCloth2, a5);
     if ( pG->subCostume_4FCB == 1 )
@@ -3765,7 +3783,7 @@ void __cdecl PlClothMoveGirl(cEm *pEm, CLOTH_INFO *pCloth1, CLOTH_INFO *pCloth2,
 // 1.1.0 FO: 0x0027FEA0 | RVA: 0x00280AA0 | VA: 0x00680AA0 | code: same
 // called by: SetObj18, cSubLuis::init
 //======================================================================
-void __cdecl PlClothSetLuis(cEm *pEm, CLOTH_INFO *pCloth1)
+void PlClothSetLuis(cEm *pEm, CLOTH_INFO *pCloth1)
 {
   testHairSetLuis(pEm, pCloth1);
 }
@@ -3776,7 +3794,7 @@ void __cdecl PlClothSetLuis(cEm *pEm, CLOTH_INFO *pCloth1)
 // 1.1.0 FO: 0x0027FEC0 | RVA: 0x00280AC0 | VA: 0x00680AC0 | code: same
 // called by: cObj18::move, cSubLuis::move
 //======================================================================
-void __cdecl PlClothMoveLuis(cEm *pEm, CLOTH_INFO *pCloth1, bool a3)
+void PlClothMoveLuis(cEm *pEm, CLOTH_INFO *pCloth1, bool a3)
 {
   PenClothMove(pEm, pCloth1, a3);
   pEm->be_flag_4 &= 0xFF1FFFFF;
@@ -3788,7 +3806,7 @@ void __cdecl PlClothMoveLuis(cEm *pEm, CLOTH_INFO *pCloth1, bool a3)
 // 1.1.0 FO: 0x0027FEF0 | RVA: 0x00280AF0 | VA: 0x00680AF0 | code: same
 // called by: SetObj18
 //======================================================================
-void __cdecl PlClothSetAda(cEm *pEm, CLOTH_INFO *pCloth1, CLOTH_INFO *pCloth2, CLOTH_INFO *pCloth3, uint32_t mode)
+void PlClothSetAda(cEm *pEm, CLOTH_INFO *pCloth1, CLOTH_INFO *pCloth2, CLOTH_INFO *pCloth3, uint32_t mode)
 {
   testDressSetAda(pEm, pCloth2, mode);
   testHairSetAda(pEm, pCloth3);
@@ -3800,11 +3818,11 @@ void __cdecl PlClothSetAda(cEm *pEm, CLOTH_INFO *pCloth1, CLOTH_INFO *pCloth2, C
 // 1.1.0 FO: 0x0027FF20 | RVA: 0x00280B20 | VA: 0x00680B20 | code: same
 // called by: cObj18::move
 //======================================================================
-void __cdecl PlClothMoveAda(cEm *a1, int a2, CLOTH_INFO *a3, CLOTH_INFO *a4, bool a5)
+void PlClothMoveAda(cEm *pEm, int clothInfo, CLOTH_INFO *pInfo, CLOTH_INFO *pInfo2, bool a5)
 {
-  PenClothMove3(a1, a3, 0, a5);
-  PenClothMove(a1, a4, a5);
-  a1->be_flag_4 &= 0xFF1FFFFF;
+  PenClothMove3(pEm, pInfo, 0, a5);
+  PenClothMove(pEm, pInfo2, a5);
+  pEm->be_flag_4 &= 0xFF1FFFFF;
 }
 
 //======================================================================
@@ -3818,6 +3836,4 @@ void dynInit_flt_866AD8_plusPi_6FDF40()
 {
   flt_866AD8 = flt_80A630 + 3.141592741012573;
 }
-// 80A630: using guessed type float flt_80A630;
-// 866AD8: using guessed type float flt_866AD8;
 

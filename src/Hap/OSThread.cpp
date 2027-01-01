@@ -12,8 +12,8 @@
 //======================================================================
 OSCurrentThr *OSGetCurrentThread()
 {
-  DWORD CurrentThreadId; // edi
-  OSCurrentThr *thr; // esi
+  DWORD CurrentThreadId;
+  OSCurrentThr *thr;
 
   CurrentThreadId = GetCurrentThreadId();
   WaitForSingleObject(hMutex, 0xFFFFFFFF);
@@ -48,9 +48,9 @@ int OSSuspendThread()
 // name: UNKNOWN
 // called by: nobody found
 //======================================================================
-int __cdecl sub_5728C0(int a1)
+int sub_5728C0(int a1)
 {
-  *(_DWORD *)(a1 + 0x44) = 1;
+  *(uint32_t *)(a1 + 0x44) = 1;
   return 0;
 }
 

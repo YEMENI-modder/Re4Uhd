@@ -48,10 +48,11 @@ float flt_87BCE8; // weak | EXE VA 0x00C78468 (1.1.0: 0x00C7BCE8) VERIFIED
 // FO: 0x0039ADF0 | RVA: 0x0039B9F0 | VA: 0x0079B9F0 | address: VERIFIED
 // 1.1.0 FO: 0x0039BF10 | RVA: 0x0039CB10 | VA: 0x0079CB10 | code: same
 // called by: nobody found
+// call: int __usercall st6_set@<eax>(int a1@<eax>, void (__stdcall *a2)()@<ecx>, void (__stdcall *a3)())
 //======================================================================
-int __usercall st6_set@<eax>(int a1@<eax>, void (__stdcall *a2)()@<ecx>, void (__stdcall *a3)())
+int st6_set(int a1, void (*a2)(), void (*a3)())
 {
-  int result; // eax
+  int result;
 
   result = a1;
   St6_data_tbl[result].pInit_4 = a2;
@@ -65,7 +66,7 @@ int __usercall st6_set@<eax>(int a1@<eax>, void (__stdcall *a2)()@<ecx>, void (_
 // 1.1.0 FO: 0x0039BF40 | RVA: 0x0039CB40 | VA: 0x0079CB40 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl prologSt6()
+void prologSt6()
 {
   St6_data_tbl[0].pInit_4 = R600Init;
   St6_data_tbl[0].pMain_8 = R600Main_nullsub;
@@ -151,8 +152,9 @@ void unresolvedSt6()
 // FO: 0x0039B1A0 | RVA: 0x0039BDA0 | VA: 0x0079BDA0 | address: VERIFIED
 // 1.1.0 FO: 0x0039C2C0 | RVA: 0x0039CEC0 | VA: 0x0079CEC0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cModel::setPosAng_0(cModel *this, Vec *newPos, Vec *newAng)
+void cModel::setPosAng_0(cModel *this, Vec *newPos, Vec *newAng)
 {
   cModel::setPos(this, newPos);
   cModel::setAng(this, newAng);
@@ -169,6 +171,4 @@ void dynInit_flt_87BCE8_plusPi_6FF3A0()
 {
   flt_87BCE8 = flt_81E430 + 3.141592741012573;
 }
-// 81E430: using guessed type float flt_81E430;
-// 87BCE8: using guessed type float flt_87BCE8;
 

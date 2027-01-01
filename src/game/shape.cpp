@@ -14,7 +14,7 @@ float flt_86CC6C; // weak | EXE VA 0x00C693DC (1.1.0: 0x00C6CC6C) VERIFIED
 // 1.1.0 FO: 0x002CB8F0 | RVA: 0x002CC4F0 | VA: 0x006CC4F0 | code: same
 // called by: Event::ExePacket_Shp, ShapeSet_unused, cPlAda::setFace, cPlLeon::setFace, cPlWesker::setFace, cSubAshley::setFace, r206_luis_set, termMotionSet
 //======================================================================
-int __cdecl ShapeSet(cModelInfo *pModelInfo, int16_t shape_frame, uint16_t *shape_addr, uint32_t shape_status)
+int ShapeSet(cModelInfo *pModelInfo, int16_t shape_frame, uint16_t *shape_addr, uint32_t shape_status)
 {
   pModelInfo->shape_addr_AC = shape_addr;
   pModelInfo->shape_status_D8_flags = shape_status;
@@ -30,16 +30,16 @@ int __cdecl ShapeSet(cModelInfo *pModelInfo, int16_t shape_frame, uint16_t *shap
 // 1.1.0 FO: 0x002CB950 | RVA: 0x002CC550 | VA: 0x006CC550 | code: same
 // called by: cPlBody::handShapeMove
 //======================================================================
-void __cdecl SetOriginalShape(cModelInfo *pModelInfo)
+void SetOriginalShape(cModelInfo *pModelInfo)
 {
-  SHAPE_WK *shape_list_B0; // esi
-  int v2; // edi
+  SHAPE_WK *shape_list;
+  int v2;
 
-  shape_list_B0 = pModelInfo->shape_list_B0;
+  shape_list = pModelInfo->shape_list_B0;
   v2 = 5;
   do
   {
-    bzero(shape_list_B0++, 8u);
+    bzero(shape_list++, 8u);
     --v2;
   }
   while ( v2 );
@@ -51,11 +51,11 @@ void __cdecl SetOriginalShape(cModelInfo *pModelInfo)
 // 1.1.0 FO: 0x002CB990 | RVA: 0x002CC590 | VA: 0x006CC590 | code: same
 // called by: Event::ExePacket_Mot, SsTermMain::move
 //======================================================================
-void __cdecl ClrShape(cModel *pMod)
+void ClrShape(cModel *pMod)
 {
-  cModelInfo *i; // esi
-  SHAPE_WK *shape_list_B0; // edi
-  int v3; // ebx
+  cModelInfo *i;
+  SHAPE_WK *shape_list;
+  int v3;
 
   for ( i = pMod->pModelInfo_15C; i; i = i->pList_14 )
   {
@@ -64,11 +64,11 @@ void __cdecl ClrShape(cModel *pMod)
       i->shape_addr_AC = 0;
       i->shape_frame_DC = 0.0;
       i->shape_status_D8_flags = 0;
-      shape_list_B0 = i->shape_list_B0;
+      shape_list = i->shape_list_B0;
       v3 = 5;
       do
       {
-        bzero(shape_list_B0++, 8u);
+        bzero(shape_list++, 8u);
         --v3;
       }
       while ( v3 );
@@ -82,10 +82,10 @@ void __cdecl ClrShape(cModel *pMod)
 // 1.1.0 FO: 0x002CBA10 | RVA: 0x002CC610 | VA: 0x006CC610 | code: same
 // called by: ShapeMove, cPlBody::handShapeMove
 //======================================================================
-int __cdecl SetShape(cModelInfo *pModelInfo, float frame, FCV_HEADER *spd_addr)
+int SetShape(cModelInfo *pModelInfo, float frame, FCV_HEADER *spd_addr)
 {
-  int v3; // eax
-  uint32_t *i; // ecx
+  int v3;
+  uint32_t *i;
 
   v3 = 0;
   for ( i = &pModelInfo->shape_list_B0[0].spd_addr_4; *i; i += 2 )
@@ -104,7 +104,7 @@ int __cdecl SetShape(cModelInfo *pModelInfo, float frame, FCV_HEADER *spd_addr)
 // 1.1.0 FO: 0x002CBA80 | RVA: 0x002CC680 | VA: 0x006CC680 | code: same
 // called by: commonScreenMatSub
 //======================================================================
-void __cdecl ResetShape(cModelInfo *pModelInfo, uint32_t dst)
+void ResetShape(cModelInfo *pModelInfo, uint32_t dst)
 {
   memcpy(
     (void *)dst,
@@ -118,60 +118,60 @@ void __cdecl ResetShape(cModelInfo *pModelInfo, uint32_t dst)
 // 1.1.0 FO: 0x002CBAB0 | RVA: 0x002CC6B0 | VA: 0x006CC6B0 | code: same
 // called by: commonScreenMatSub
 //======================================================================
-void __cdecl CalculateShape_new(cModelInfo *pModelInfo, float frame, FCV_HEADER *spd_addr, uint32_t dst)
+void CalculateShape_new(cModelInfo *pModelInfo, float frame, FCV_HEADER *spd_addr, uint32_t dst)
 {
-  uint8_t vertex_frac_28; // cl
-  uint8_t Joint_num_2; // al
-  int v6; // edx
-  uint32_t *v7; // eax
-  unsigned int v8; // ecx
-  cModelData *modelData_addr_C; // eax
-  uint32_t shape_offset_2C; // ecx
-  unsigned int v11; // edi
-  SHAPE_MOD_TBL *v12; // ebx
-  FCV_DESC v13; // ax
-  bool v14; // zf
-  int v15; // eax
-  uint32_t offset_0; // esi
-  int num_4; // eax
-  cVPalette *v18; // esi
-  int v19; // ebx
-  int v20; // ecx
-  int16_t *p_x_2; // esi
-  float *v22; // edi
-  HERMITE_SET pH; // [esp+8h] [ebp-11Ch] BYREF
-  cModelInfo *v24; // [esp+1Ch] [ebp-108h]
-  SHAPE_MOD_TBL *v25; // [esp+20h] [ebp-104h]
-  uint32_t v26; // [esp+24h] [ebp-100h]
-  int v27; // [esp+28h] [ebp-FCh]
-  int i; // [esp+2Ch] [ebp-F8h]
-  uint8_t v29; // [esp+33h] [ebp-F1h]
-  float v30; // [esp+34h] [ebp-F0h]
-  float v31; // [esp+38h] [ebp-ECh] BYREF
-  MOTION_INFO Minfo; // [esp+3Ch] [ebp-E8h] BYREF
-  float output; // [esp+10Ch] [ebp-18h] BYREF
-  float v34; // [esp+110h] [ebp-14h]
-  uint16_t history[4]; // [esp+118h] [ebp-Ch] BYREF
+  uint8_t vertex_frac;
+  uint8_t Joint_num;
+  int Joint_num2;
+  uint32_t *v7;
+  uint32_t v8;
+  cModelData *modelData_addr;
+  uint32_t shape_offset;
+  uint32_t i2;
+  SHAPE_MOD_TBL *shapeModTbl;
+  FCV_DESC pJoint_kind;
+  bool flag;
+  int pJoint_no;
+  uint32_t offset;
+  int num2;
+  cVPalette *vPalette;
+  int num3;
+  int idx2;
+  int16_t *p_x;
+  float *v22;
+  HERMITE_SET pH;
+  cModelInfo *modelInfo;
+  SHAPE_MOD_TBL *shapeModTbl2;
+  uint32_t dst2;
+  int v27;
+  int i;
+  uint8_t vertex_frac2;
+  float v30;
+  float v31;
+  MOTION_INFO Minfo;
+  float output;
+  float v34;
+  uint16_t history[4];
 
-  vertex_frac_28 = pModelInfo->modelData_addr_C->vertex_frac_28;
-  v24 = pModelInfo;
-  v26 = dst;
-  v29 = vertex_frac_28;
+  vertex_frac = pModelInfo->modelData_addr_C->vertex_frac_28;
+  modelInfo = pModelInfo;
+  dst2 = dst;
+  vertex_frac2 = vertex_frac;
   bzero(&Minfo, 0xD0u);
   Minfo.fcvDataPtr_0 = (int32_t)spd_addr;
   i = spd_addr->Mot_frame_max_0 & 0x3FFF;
   Minfo.Mot_frame_max_20 = (float)i;
   Minfo.Mot_frame_max_20 = Minfo.Mot_frame_max_20 + 1.0;
-  Joint_num_2 = spd_addr->Joint_num_2;
+  Joint_num = spd_addr->Joint_num_2;
   Minfo.pJoint_kind_38 = (FCV_DESC *)spd_addr->descs_3;
-  v6 = Joint_num_2;
-  Minfo.Joint_num_30 = Joint_num_2;
-  Minfo.pJoint_no_34 = &spd_addr->descs_3[2 * Joint_num_2];
-  v7 = (uint32_t *)(((int)&Minfo.pJoint_no_34[Joint_num_2 + 3] & 0xFFFFFFFC) + 4);
-  if ( *v7 < (unsigned int)spd_addr )
+  Joint_num2 = Joint_num;
+  Minfo.Joint_num_30 = Joint_num;
+  Minfo.pJoint_no_34 = &spd_addr->descs_3[2 * Joint_num];
+  v7 = (uint32_t *)(((int)&Minfo.pJoint_no_34[Joint_num + 3] & 0xFFFFFFFC) + 4);
+  if ( *v7 < (uint32_t)spd_addr )
   {
     v8 = 0;
-    if ( v6 )
+    if ( Joint_num2 )
     {
       do
         v7[v8++] += Minfo.fcvDataPtr_0;
@@ -185,58 +185,58 @@ void __cdecl CalculateShape_new(cModelInfo *pModelInfo, float frame, FCV_HEADER 
   Minfo.Hokan_frame_C4 = 0;
   if ( dst )
   {
-    modelData_addr_C = pModelInfo->modelData_addr_C;
-    shape_offset_2C = modelData_addr_C->shape_offset_2C;
+    modelData_addr = pModelInfo->modelData_addr_C;
+    shape_offset = modelData_addr->shape_offset_2C;
     pH.frameCurrent_0 = frame;
-    v11 = 0;
+    i2 = 0;
     pH.Frame_max_4 = Minfo.Mot_frame_max_20;
-    v12 = (SHAPE_MOD_TBL *)((char *)&modelData_addr_C->mdl_flag_num_4 + shape_offset_2C);
-    v25 = v12;
+    shapeModTbl = (SHAPE_MOD_TBL *)((char *)&modelData_addr->mdl_flag_num_4 + shape_offset);
+    shapeModTbl2 = shapeModTbl;
     pH.Attr_8 = 2;
-    for ( i = 0; v11 < Minfo.Joint_num_30; i = ++v11 )
+    for ( i = 0; i2 < Minfo.Joint_num_30; i = ++i2 )
     {
-      v13 = Minfo.pJoint_kind_38[v11];
-      if ( (v13.anim_type & 4) != 0 )
+      pJoint_kind = Minfo.pJoint_kind_38[i2];
+      if ( (pJoint_kind.anim_type & 4) != 0 )
       {
-        pH.Data_fmt_C = *(unsigned __int16 *)&v13 >> 0xC;
-        pH.pData_10 = (uint16_t *)Minfo.pHermite_data_4[v11];
+        pH.Data_fmt_C = *(uint16_t *)&pJoint_kind >> 0xC;
+        pH.pData_10 = (uint16_t *)Minfo.pHermite_data_4[i2];
         bzero(history, 6u);
         HermiteInterpolation(&pH, &output, history, 0, 0);
-        v14 = (v24->shape_status_D8_flags & 8) == 0;
+        flag = (modelInfo->shape_status_D8_flags & 8) == 0;
         v30 = v34 / 100.0;
-        if ( !v14 )
+        if ( !flag )
           v30 = v30 * 1.370000004768372;
-        v27 = 1 << v29;
-        v30 = 1.0 / (double)(1 << v29) * v30;
+        v27 = 1 << vertex_frac2;
+        v30 = 1.0 / (double)(1 << vertex_frac2) * v30;
         if ( 0.0 != v30 )
         {
-          v15 = Minfo.pJoint_no_34[v11];
-          offset_0 = v12[v15].offset_0;
-          num_4 = v12[v15].num_4;
-          v18 = (cVPalette *)((char *)v12 + offset_0);
-          if ( num_4 > 0 )
+          pJoint_no = Minfo.pJoint_no_34[i2];
+          offset = shapeModTbl[pJoint_no].offset_0;
+          num2 = shapeModTbl[pJoint_no].num_4;
+          vPalette = (cVPalette *)((char *)shapeModTbl + offset);
+          if ( num2 > 0 )
           {
-            v19 = num_4;
+            num3 = num2;
             do
             {
-              v20 = 3 * v18->idx_0;
-              p_x_2 = &v18->x_2;
-              v22 = (float *)(v26 + 4 * v20);
-              Short2Float(p_x_2++, &v31);
+              idx2 = 3 * vPalette->idx_0;
+              p_x = &vPalette->x_2;
+              v22 = (float *)(dst2 + 4 * idx2);
+              Short2Float(p_x++, &v31);
               v31 = v31 * v30;
               *v22 = *v22 + v31;
-              Short2Float(p_x_2++, &v31);
+              Short2Float(p_x++, &v31);
               v31 = v31 * v30;
               v22[1] = v22[1] + v31;
-              Short2Float(p_x_2, &v31);
-              v18 = (cVPalette *)(p_x_2 + 1);
-              --v19;
+              Short2Float(p_x, &v31);
+              vPalette = (cVPalette *)(p_x + 1);
+              --num3;
               v31 = v31 * v30;
               v22[2] = v22[2] + v31;
             }
-            while ( v19 );
-            v12 = v25;
-            v11 = i;
+            while ( num3 );
+            shapeModTbl = shapeModTbl2;
+            i2 = i;
           }
         }
       }
@@ -250,18 +250,18 @@ void __cdecl CalculateShape_new(cModelInfo *pModelInfo, float frame, FCV_HEADER 
 // 1.1.0 FO: 0x002CBE80 | RVA: 0x002CCA80 | VA: 0x006CCA80 | code: same
 // called by: ShapeMove, ShapeSet_unused, cPlAda::setFace, cPlLeon::setFace, cPlWesker::setFace, cSubAshley::setFace
 //======================================================================
-void __cdecl ShapeEnd(cModelInfo *pModelInfo)
+void ShapeEnd(cModelInfo *pModelInfo)
 {
-  SHAPE_WK *shape_list_B0; // esi
-  int v2; // edi
+  SHAPE_WK *shape_list;
+  int v2;
 
   pModelInfo->shape_frame_DC = 0.0;
   pModelInfo->shape_addr_AC = 0;
-  shape_list_B0 = pModelInfo->shape_list_B0;
+  shape_list = pModelInfo->shape_list_B0;
   v2 = 5;
   do
   {
-    bzero(shape_list_B0++, 8u);
+    bzero(shape_list++, 8u);
     --v2;
   }
   while ( v2 );
@@ -273,76 +273,76 @@ void __cdecl ShapeEnd(cModelInfo *pModelInfo)
 // 1.1.0 FO: 0x002CBED0 | RVA: 0x002CCAD0 | VA: 0x006CCAD0 | code: same
 // called by: SsTermMain::move, cObjMgr::move, cPlayer::move, cSubChar::move, emMove, objMove
 //======================================================================
-int __cdecl ShapeMove(cModelInfo *i_pModelInfo)
+int ShapeMove(cModelInfo *i_pModelInfo)
 {
-  cModelInfo *v1; // esi
-  SHAPE_WK *shape_list_B0; // edi
-  int v4; // ebx
-  uint32_t shape_status_D8_flags; // ecx
-  uint16_t *shape_addr_AC; // edx
-  int v7; // edx
-  float i_pModelInfoa; // [esp+1Ch] [ebp+8h]
-  float i_pModelInfob; // [esp+1Ch] [ebp+8h]
+  cModelInfo *pModelInfo;
+  SHAPE_WK *shape_list;
+  int v4;
+  uint32_t shape_status_D8_flags;
+  uint16_t *shape_addr;
+  int v7;
+  float i_pModelInfoa;
+  float i_pModelInfob;
 
-  v1 = i_pModelInfo;
+  pModelInfo = i_pModelInfo;
   if ( !i_pModelInfo )
     return 0;
   do
   {
-    if ( !v1->shape_addr_AC )
+    if ( !pModelInfo->shape_addr_AC )
       goto LABEL_18;
-    shape_list_B0 = v1->shape_list_B0;
+    shape_list = pModelInfo->shape_list_B0;
     v4 = 5;
     do
     {
-      bzero(shape_list_B0++, 8u);
+      bzero(shape_list++, 8u);
       --v4;
     }
     while ( v4 );
-    SetShape(v1, v1->shape_frame_DC, (FCV_HEADER *)v1->shape_addr_AC);
-    shape_status_D8_flags = v1->shape_status_D8_flags;
-    shape_addr_AC = v1->shape_addr_AC;
+    SetShape(pModelInfo, pModelInfo->shape_frame_DC, (FCV_HEADER *)pModelInfo->shape_addr_AC);
+    shape_status_D8_flags = pModelInfo->shape_status_D8_flags;
+    shape_addr = pModelInfo->shape_addr_AC;
     if ( (shape_status_D8_flags & 4) != 0 )
     {
-      i_pModelInfoa = v1->shape_frame_DC - pG->deltaTime_70;
-      v1->shape_frame_DC = i_pModelInfoa;
+      i_pModelInfoa = pModelInfo->shape_frame_DC - pG->deltaTime_70;
+      pModelInfo->shape_frame_DC = i_pModelInfoa;
       if ( i_pModelInfoa >= 0.0 )
         goto LABEL_18;
       if ( (shape_status_D8_flags & 1) != 0 )
       {
-        v1->shape_frame_DC = 0.0;
-        v1->shape_frame_DC = (float)(*shape_addr_AC - 1);
+        pModelInfo->shape_frame_DC = 0.0;
+        pModelInfo->shape_frame_DC = (float)(*shape_addr - 1);
         goto LABEL_18;
       }
       if ( (shape_status_D8_flags & 2) != 0 )
       {
-        v1->shape_frame_DC = 0.0;
+        pModelInfo->shape_frame_DC = 0.0;
         goto LABEL_18;
       }
 LABEL_12:
-      ShapeEnd(v1);
+      ShapeEnd(pModelInfo);
       goto LABEL_18;
     }
-    i_pModelInfob = pG->deltaTime_70 + v1->shape_frame_DC;
-    v1->shape_frame_DC = i_pModelInfob;
-    v7 = *shape_addr_AC;
+    i_pModelInfob = pG->deltaTime_70 + pModelInfo->shape_frame_DC;
+    pModelInfo->shape_frame_DC = i_pModelInfob;
+    v7 = *shape_addr;
     if ( (double)(v7 - 1) <= i_pModelInfob )
     {
       if ( (shape_status_D8_flags & 1) != 0 )
       {
-        v1->shape_frame_DC = 0.0;
+        pModelInfo->shape_frame_DC = 0.0;
       }
       else
       {
         if ( (shape_status_D8_flags & 2) == 0 )
           goto LABEL_12;
-        v1->shape_frame_DC = (float)(v7 - 2);   // BUG! if v7 is only 0 or 1 this results in shape_frame being -1 / -2!
+        pModelInfo->shape_frame_DC = (float)(v7 - 2);   // BUG! if v7 is only 0 or 1 this results in shape_frame being -1 / -2!
       }
     }
 LABEL_18:
-    v1 = v1->pList_14;
+    pModelInfo = pModelInfo->pList_14;
   }
-  while ( v1 );
+  while ( pModelInfo );
   return 1;
 }
 
@@ -352,8 +352,9 @@ LABEL_18:
 // 1.1.0 FO: 0x002CC050 | RVA: 0x002CCC50 | VA: 0x006CCC50 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-bool __thiscall compare_2CC5A0(_DWORD *this, int a2)
+bool compare_2CC5A0(uint32_t *this, int a2)
 {
   return (a2 & *this) != 0;
 }
@@ -363,8 +364,9 @@ bool __thiscall compare_2CC5A0(_DWORD *this, int a2)
 // FO: 0x002CB9C0 | RVA: 0x002CC5C0 | VA: 0x006CC5C0 | address: VERIFIED
 // 1.1.0 FO: 0x002CC070 | RVA: 0x002CCC70 | VA: 0x006CCC70 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void *__thiscall THIS_PTR_ADDR_2CCC70(void *this)
+void *THIS_PTR_ADDR_2CCC70(void *this)
 {
   return this;
 }
@@ -380,6 +382,4 @@ void dynInit_flt_86CC6C_plusPi_6FE380()
 {
   flt_86CC6C = flt_8148D4 + 3.141592741012573;
 }
-// 8148D4: using guessed type float flt_8148D4;
-// 86CC6C: using guessed type float flt_86CC6C;
 

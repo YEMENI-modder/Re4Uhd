@@ -544,26 +544,26 @@ OSLinkData_mb g_OSLinkData_Sscrn[1] = { { 0u, &SubScreenTask, &_epilogSs_main, &
 // 1.1.0 FO: 0x00573110 | RVA: 0x00573D10 | VA: 0x00973D10 | code: same
 // called by: DLL_Link
 //======================================================================
-int __cdecl OSLink(OSModuleHeader *pModule, uint32_t *pBss, int relCategory, int relNo)
+int OSLink(OSModuleHeader *pModule, uint32_t *pBss, int relCategory, int relNo)
 {
-  OSLinkData_mb *v4; // eax
-  OSLinkData_mb *v6[4]; // [esp+0h] [ebp-10h]
+  OSLinkData_mb *oSLinkData;
+  OSLinkData_mb *v6[4];
 
   v6[0] = g_OSLinkData_Em;
   v6[1] = g_OSLinkData_Room;
   v6[2] = g_OSLinkData_Wep;
   v6[3] = g_OSLinkData_Sscrn;
-  v4 = v6[relCategory];
+  oSLinkData = v6[relCategory];
   do
   {
-    if ( v4->rel_no_0 == relNo )
+    if ( oSLinkData->rel_no_0 == relNo )
       break;
-    ++v4;
+    ++oSLinkData;
   }
-  while ( v4->prolog_4 );
-  pModule->prolog_34 = v4->prolog_4;
-  pModule->epilog_38 = v4->epilog_8;
-  pModule->unresolved_3C = v4->unresolved_C;
+  while ( oSLinkData->prolog_4 );
+  pModule->prolog_34 = oSLinkData->prolog_4;
+  pModule->epilog_38 = oSLinkData->epilog_8;
+  pModule->unresolved_3C = oSLinkData->unresolved_C;
   return 1;
 }
 
@@ -573,11 +573,11 @@ int __cdecl OSLink(OSModuleHeader *pModule, uint32_t *pBss, int relCategory, int
 // 1.1.0 FO: 0x00573190 | RVA: 0x00573D90 | VA: 0x00973D90 | code: same
 // called by: DLL_Unlink
 //======================================================================
-int __cdecl OSUnlink(OSModuleHeader *a1)
+int OSUnlink(OSModuleHeader *oSModuleHeader)
 {
-  a1->prolog_34 = 0;
-  a1->epilog_38 = 0;
-  a1->unresolved_3C = 0;
+  oSModuleHeader->prolog_34 = 0;
+  oSModuleHeader->epilog_38 = 0;
+  oSModuleHeader->unresolved_3C = 0;
   return 0;
 }
 

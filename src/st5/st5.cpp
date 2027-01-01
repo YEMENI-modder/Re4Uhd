@@ -79,10 +79,11 @@ ROOM_DATA St5_data_tbl[65] = // EXE VA 0x00C10064 (1.1.0: 0x00C13844) LIKELY
 // FO: 0x003CE060 | RVA: 0x003CEC60 | VA: 0x007CEC60 | address: VERIFIED
 // 1.1.0 FO: 0x003CF200 | RVA: 0x003CFE00 | VA: 0x007CFE00 | code: same
 // called by: nobody found
+// call: int __usercall st5_set@<eax>(int a1@<eax>, void (__stdcall *a2)()@<ecx>, void (__stdcall *a3)())
 //======================================================================
-int __usercall st5_set@<eax>(int a1@<eax>, void (__stdcall *a2)()@<ecx>, void (__stdcall *a3)())
+int st5_set(int a1, void (*a2)(), void (*a3)())
 {
-  int result; // eax
+  int result;
 
   result = a1;
   St5_data_tbl[result].pInit_4 = a2;
@@ -96,7 +97,7 @@ int __usercall st5_set@<eax>(int a1@<eax>, void (__stdcall *a2)()@<ecx>, void (_
 // 1.1.0 FO: 0x003CF230 | RVA: 0x003CFE30 | VA: 0x007CFE30 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl prologSt5()
+void prologSt5()
 {
   St5_data_tbl[0].pInit_4 = R500Init;
   St5_data_tbl[0].pMain_8 = R500Main;

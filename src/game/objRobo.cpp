@@ -27,11 +27,12 @@ void (__cdecl *R0Tbl_1449[8])(cObjRobo *pObj) = // EXE VA 0x00C178D8 (1.1.0: 0x0
 // FO: 0x00333970 | RVA: 0x00334570 | VA: 0x00734570 | address: VERIFIED
 // 1.1.0 FO: 0x00334860 | RVA: 0x00335460 | VA: 0x00735460 | code: same
 // called by: R226EventRoboStartMain, R226EventRoboWalkBridgeStart, R226EventRoboWalkDoorDie, R226EventRoboWalkPassageGoal, R226EventRoboWalkPassageStart, R226EventRoboWatchMain
+// call: __thiscall
 //======================================================================
-void __thiscall cObjRobo::SetBeginEvent(cObjRobo *this, uint32_t flag)
+void cObjRobo::SetBeginEvent(cObjRobo *this, uint32_t flag)
 {
   this->setNoSuspend(this, 1);
-  *(_WORD *)&this->r_no_0_32C = 7;
+  *(uint16_t *)&this->r_no_0_32C = 7;
 }
 
 //======================================================================
@@ -39,8 +40,9 @@ void __thiscall cObjRobo::SetBeginEvent(cObjRobo *this, uint32_t flag)
 // FO: 0x00333990 | RVA: 0x00334590 | VA: 0x00734590 | address: VERIFIED
 // 1.1.0 FO: 0x00334880 | RVA: 0x00335480 | VA: 0x00735480 | code: same
 // called by: R226EventRoboStartEnd, R226EventRoboWalkBridgeStart, R226EventRoboWalkPassageGoal, R226EventRoboWalkPassageStart, R226EventRoboWatchCancel, R226EventRoboWatchEnd, R226EventRoboWatchMain
+// call: __thiscall
 //======================================================================
-void __thiscall cObjRobo::SetEndEvent(cObjRobo *this, uint32_t flag)
+void cObjRobo::SetEndEvent(cObjRobo *this, uint32_t flag)
 {
   this->setNoSuspend(this, 0);
 }
@@ -51,7 +53,7 @@ void __thiscall cObjRobo::SetEndEvent(cObjRobo *this, uint32_t flag)
 // 1.1.0 FO: 0x00334890 | RVA: 0x00335490 | VA: 0x00735490 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl cObjRobo::R0WaitBreak(cObjRobo *pObj)
+void cObjRobo::R0WaitBreak(cObjRobo *pObj)
 {
   if ( !pObj->r_no_1_32D )
   {
@@ -76,7 +78,7 @@ void __cdecl cObjRobo::R0WaitBreak(cObjRobo *pObj)
 // 1.1.0 FO: 0x00334900 | RVA: 0x00335500 | VA: 0x00735500 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl cObjRobo::R0WaitDie(cObjRobo *pObj)
+void cObjRobo::R0WaitDie(cObjRobo *pObj)
 {
   if ( !pObj->r_no_1_32D )
   {
@@ -101,7 +103,7 @@ void __cdecl cObjRobo::R0WaitDie(cObjRobo *pObj)
 // 1.1.0 FO: 0x00334970 | RVA: 0x00335570 | VA: 0x00735570 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl cObjRobo::R0Event(cObjRobo *pObj)
+void cObjRobo::R0Event(cObjRobo *pObj)
 {
   MotionMove(pObj, 0);
   cModel::partsWorldCalc(pObj);
@@ -113,29 +115,29 @@ void __cdecl cObjRobo::R0Event(cObjRobo *pObj)
 // 1.1.0 FO: 0x003349A0 | RVA: 0x003355A0 | VA: 0x007355A0 | code: same
 // address taken by: cObjRobo::R0Init, cObjRobo::R0WaitGondola
 //======================================================================
-void __cdecl cObjRobo::TaskSwitchFront(cObjRobo *pObj)
+void cObjRobo::TaskSwitchFront(cObjRobo *pObj)
 {
-  cParts *PartsPtr; // esi
-  GLOBAL_WK *v2; // eax
-  double v3; // st7
-  double v4; // st6
-  uint32_t *v5; // eax
-  uint32_t v6; // edx
-  uint32_t *v7; // ecx
-  uint32_t v8; // eax
-  uint32_t *pRoom_40; // eax
-  float v10; // [esp+10h] [ebp-Ch]
-  float v11; // [esp+14h] [ebp-8h]
+  cParts *PartsPtr;
+  GLOBAL_WK *game;
+  double v3;
+  double v4;
+  uint32_t *pRoom;
+  uint32_t v6;
+  uint32_t *v7;
+  uint32_t v8;
+  uint32_t *pRoom2;
+  float v10;
+  float v11;
 
   v10 = 3.141592741012573 * 0.0 / 180.0;
   PartsPtr = cModel::getPartsPtr(pObj, 0x16);
-  v2 = pG;
+  game = pG;
   if ( (pG->Flags_ROOM_0_174[0] & 0x80000000) != 0 )
   {
     SceExit();
-    v2 = pG;
+    game = pG;
   }
-  v2->Flags_ROOM_0_174[0] |= 0x80000000;
+  game->Flags_ROOM_0_174[0] |= 0x80000000;
   SceAtSetEnable(4u, 0);
   if ( PartsPtr )
     SndCall(6u, 5u, &PartsPtr->pos_94, 0, 0, 0);
@@ -150,10 +152,10 @@ void __cdecl cObjRobo::TaskSwitchFront(cObjRobo *pObj)
       v11 = pG->deltaTime_70 + v11;
     }
     PartsPtr->ang_A0.y = v10;
-    pRoom_40 = pG->pRoom_40;
-    v6 = pRoom_40[0x67];
-    v7 = pRoom_40;
-    v8 = pRoom_40[0x62];
+    pRoom2 = pG->pRoom_40;
+    v6 = pRoom2[0x67];
+    v7 = pRoom2;
+    v8 = pRoom2[0x62];
   }
   else
   {
@@ -169,10 +171,10 @@ void __cdecl cObjRobo::TaskSwitchFront(cObjRobo *pObj)
       v3 = v10;
     }
     PartsPtr->ang_A0.y = -1.4835299;
-    v5 = pG->pRoom_40;
-    v6 = v5[0x66];
-    v7 = v5;
-    v8 = v5[0x61];
+    pRoom = pG->pRoom_40;
+    v6 = pRoom[0x66];
+    v7 = pRoom;
+    v8 = pRoom[0x61];
   }
   MotionSetCore(
     pObj,
@@ -197,29 +199,29 @@ void __cdecl cObjRobo::TaskSwitchFront(cObjRobo *pObj)
 // 1.1.0 FO: 0x00334C30 | RVA: 0x00335830 | VA: 0x00735830 | code: same
 // address taken by: cObjRobo::R0Init, cObjRobo::R0WaitGondola
 //======================================================================
-void __cdecl cObjRobo::TaskSwitchBack(cObjRobo *pObj)
+void cObjRobo::TaskSwitchBack(cObjRobo *pObj)
 {
-  cParts *PartsPtr; // esi
-  GLOBAL_WK *v2; // eax
-  double v3; // st7
-  double v4; // st6
-  uint32_t *v5; // eax
-  uint32_t v6; // edx
-  uint32_t *v7; // ecx
-  uint32_t v8; // eax
-  uint32_t *pRoom_40; // eax
-  float v10; // [esp+10h] [ebp-Ch]
-  float v11; // [esp+14h] [ebp-8h]
+  cParts *PartsPtr;
+  GLOBAL_WK *game;
+  double v3;
+  double v4;
+  uint32_t *pRoom;
+  uint32_t v6;
+  uint32_t *v7;
+  uint32_t v8;
+  uint32_t *pRoom2;
+  float v10;
+  float v11;
 
   v10 = 3.141592741012573 * 0.0 / 180.0;
   PartsPtr = cModel::getPartsPtr(pObj, 0x15);
-  v2 = pG;
+  game = pG;
   if ( (pG->Flags_ROOM_0_174[0] & 0x40000000) != 0 )
   {
     SceExit();
-    v2 = pG;
+    game = pG;
   }
-  v2->Flags_ROOM_0_174[0] |= 0x40000000u;
+  game->Flags_ROOM_0_174[0] |= 0x40000000u;
   SceAtSetEnable(3u, 0);
   if ( PartsPtr )
     SndCall(6u, 5u, &PartsPtr->pos_94, 0, 0, 0);
@@ -234,10 +236,10 @@ void __cdecl cObjRobo::TaskSwitchBack(cObjRobo *pObj)
       v11 = pG->deltaTime_70 + v11;
     }
     PartsPtr->ang_A0.x = v10;
-    pRoom_40 = pG->pRoom_40;
-    v6 = pRoom_40[0x67];
-    v7 = pRoom_40;
-    v8 = pRoom_40[0x62];
+    pRoom2 = pG->pRoom_40;
+    v6 = pRoom2[0x67];
+    v7 = pRoom2;
+    v8 = pRoom2[0x62];
   }
   else
   {
@@ -253,10 +255,10 @@ void __cdecl cObjRobo::TaskSwitchBack(cObjRobo *pObj)
       v3 = v10;
     }
     PartsPtr->ang_A0.x = -1.4835299;
-    v5 = pG->pRoom_40;
-    v6 = v5[0x45];
-    v7 = v5;
-    v8 = v5[0x22];
+    pRoom = pG->pRoom_40;
+    v6 = pRoom[0x45];
+    v7 = pRoom;
+    v8 = pRoom[0x22];
   }
   MotionSetCore(
     pObj,
@@ -281,30 +283,30 @@ void __cdecl cObjRobo::TaskSwitchBack(cObjRobo *pObj)
 // 1.1.0 FO: 0x00334EC0 | RVA: 0x00335AC0 | VA: 0x00735AC0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl cObjRobo::TaskBridgeFall(unsigned int smdIdx)
+void cObjRobo::TaskBridgeFall(uint32_t smdIdx)
 {
-  cObjScr *ObjPtr; // esi
-  double v2; // st7
-  GLOBAL_WK *v3; // ecx
-  float v4; // [esp+8h] [ebp-24h]
-  float v5; // [esp+Ch] [ebp-20h]
-  Vec newPos; // [esp+10h] [ebp-1Ch] BYREF
-  Vec newAng; // [esp+1Ch] [ebp-10h] BYREF
+  cObjScr *ObjPtr;
+  double v2;
+  GLOBAL_WK *game;
+  float v4;
+  float v5;
+  Vec newPos;
+  Vec newAng;
 
   v4 = 100.0;
   ObjPtr = SmdGetObjPtr(smdIdx);
   if ( ObjPtr )
   {
     v2 = 0.0;
-    v3 = pG;
+    game = pG;
     while ( 1 )
     {
       v5 = v2;
       if ( v5 >= 60.0 )
         break;
-      v4 = v3->deltaTime_70 * 10.0 + v4;
+      v4 = game->deltaTime_70 * 10.0 + v4;
       newPos.x = ObjPtr->pos_94.x;
-      newPos.y = ObjPtr->pos_94.y - v4 * v3->deltaTime_70;
+      newPos.y = ObjPtr->pos_94.y - v4 * game->deltaTime_70;
       newPos.z = ObjPtr->pos_94.z;
       cModel::setPos(ObjPtr, &newPos);
       newAng.x = ObjPtr->ang_A0.x;
@@ -312,7 +314,7 @@ void __cdecl cObjRobo::TaskBridgeFall(unsigned int smdIdx)
       newAng.z = ObjPtr->ang_A0.z - pG->deltaTime_70 * 0.01745329300562541;
       cModel::setAng(ObjPtr, &newAng);
       SceSleep(1u);
-      v3 = pG;
+      game = pG;
       v2 = pG->deltaTime_70 + v5;
     }
   }
@@ -325,13 +327,14 @@ void __cdecl cObjRobo::TaskBridgeFall(unsigned int smdIdx)
 // FO: 0x00334110 | RVA: 0x00334D10 | VA: 0x00734D10 | address: VERIFIED
 // 1.1.0 FO: 0x00335000 | RVA: 0x00335C00 | VA: 0x00735C00 | code: same
 // called by: cObjRobo::WalkSequence
+// call: __thiscall
 //======================================================================
-bool __thiscall cObjRobo::WalkHitCk(cObjRobo *this, cObjRobo *pObj)
+bool cObjRobo::WalkHitCk(cObjRobo *this, cObjRobo *pObj)
 {
-  double v3; // st6
-  double v4; // st5
-  float pObja; // [esp+Ch] [ebp+8h]
-  float pObjb; // [esp+Ch] [ebp+8h]
+  double pos_x;
+  double pos_z;
+  float pObja;
+  float pObjb;
 
   if ( pG->playerHpCur_4FB4 <= 0 )
     return 0;
@@ -339,9 +342,9 @@ bool __thiscall cObjRobo::WalkHitCk(cObjRobo *this, cObjRobo *pObj)
     return 0;
   if ( pPL->m_DmgInfo_328.m_Timer_5 )
     return 0;
-  v3 = pObj->pos_94.x - pPL->pos_94.x;
-  v4 = pObj->pos_94.z - pPL->pos_94.z;
-  pObja = v4 * v4 + v3 * v3;
+  pos_x = pObj->pos_94.x - pPL->pos_94.x;
+  pos_z = pObj->pos_94.z - pPL->pos_94.z;
+  pObja = pos_z * pos_z + pos_x * pos_x;
   pObjb = sqrt(pObja);
   if ( RoboHitRadius < (double)pObjb )
     return 0;
@@ -354,12 +357,13 @@ bool __thiscall cObjRobo::WalkHitCk(cObjRobo *this, cObjRobo *pObj)
 // FO: 0x003341C0 | RVA: 0x00334DC0 | VA: 0x00734DC0 | address: VERIFIED
 // 1.1.0 FO: 0x003350B0 | RVA: 0x00335CB0 | VA: 0x00735CB0 | code: same
 // called by: cObjRobo::SatSet
+// call: __thiscall
 //======================================================================
-void __thiscall cObjRobo::SatSetSub(cObjRobo *this, cObjRobo *pObj, uint32_t partsNo, Vec *pRect)
+void cObjRobo::SatSetSub(cObjRobo *this, cObjRobo *pObj, uint32_t partsNo, Vec *pRect)
 {
-  cModel *PartsPtr; // eax
-  uint32_t FieldAt; // eax
-  SCE_AT_DATA *v6; // eax
+  cModel *PartsPtr;
+  uint32_t FieldAt;
+  SCE_AT_DATA *atData;
 
   PartsPtr = (cModel *)cModel::getPartsPtr(pObj, partsNo);
   FieldAt = SceAtCreateFieldAt(
@@ -381,8 +385,8 @@ void __thiscall cObjRobo::SatSetSub(cObjRobo *this, cObjRobo *pObj, uint32_t par
   }
   else
   {
-    v6 = SceAtPtr(FieldAt);
-    v6->be_flg_34 |= 8u;
+    atData = SceAtPtr(FieldAt);
+    atData->be_flg_34 |= 8u;
   }
 }
 
@@ -391,19 +395,20 @@ void __thiscall cObjRobo::SatSetSub(cObjRobo *this, cObjRobo *pObj, uint32_t par
 // FO: 0x00334250 | RVA: 0x00334E50 | VA: 0x00734E50 | address: VERIFIED
 // 1.1.0 FO: 0x00335140 | RVA: 0x00335D40 | VA: 0x00735D40 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cObjRobo::SatSet(cObjRobo *this, cObjRobo *pObj)
+void cObjRobo::SatSet(cObjRobo *this, cObjRobo *pObj)
 {
-  Vec pRect; // [esp+4h] [ebp-34h] BYREF
-  float v3; // [esp+10h] [ebp-28h]
-  float v4; // [esp+14h] [ebp-24h]
-  float v5; // [esp+18h] [ebp-20h]
-  float v6; // [esp+1Ch] [ebp-1Ch]
-  float v7; // [esp+20h] [ebp-18h]
-  float v8; // [esp+24h] [ebp-14h]
-  float v9; // [esp+28h] [ebp-10h]
-  float v10; // [esp+2Ch] [ebp-Ch]
-  float v11; // [esp+30h] [ebp-8h]
+  Vec pRect;
+  float v3;
+  float v4;
+  float v5;
+  float v6;
+  float v7;
+  float v8;
+  float v9;
+  float v10;
+  float v11;
 
   pRect.x = -3000.0;
   pRect.y = 0.0;
@@ -426,33 +431,34 @@ void __thiscall cObjRobo::SatSet(cObjRobo *this, cObjRobo *pObj)
 // FO: 0x003342F0 | RVA: 0x00334EF0 | VA: 0x00734EF0 | address: VERIFIED
 // 1.1.0 FO: 0x003351E0 | RVA: 0x00335DE0 | VA: 0x00735DE0 | code: same
 // called by: cObjRobo::SatMove
+// call: __thiscall
 //======================================================================
-bool __thiscall cObjRobo::SatMoveSub(cObjRobo *this, cModel *pMod, Vec *pPosCenter, Vec *pVecMov)
+bool cObjRobo::SatMoveSub(cObjRobo *this, cModel *pMod, Vec *pPosCenter, Vec *pVecMov)
 {
-  Vec *p_pos_94; // edi
-  float z; // edi
-  float v6; // esi
-  float v8; // [esp+10h] [ebp-2Ch]
-  float v9; // [esp+10h] [ebp-2Ch]
-  Vec ab; // [esp+14h] [ebp-28h] BYREF
-  Vec b; // [esp+20h] [ebp-1Ch] BYREF
-  Vec a; // [esp+2Ch] [ebp-10h] BYREF
+  Vec *p_pos;
+  float z;
+  float v6;
+  float pos_y;
+  float v9;
+  Vec ab;
+  Vec b;
+  Vec a;
 
-  p_pos_94 = &pMod->pos_94;
+  p_pos = &pMod->pos_94;
   if ( pMod->pos_94.x < pPosCenter->x - 1000.0 )
     return 0;
-  if ( p_pos_94->x > pPosCenter->x + 1000.0 )
+  if ( p_pos->x > pPosCenter->x + 1000.0 )
     return 0;
   if ( pMod->pos_94.z < pPosCenter->z - 1000.0 )
     return 0;
   if ( pMod->pos_94.z > pPosCenter->z + 1000.0 )
     return 0;
-  v8 = pPosCenter->y - pMod->pos_94.y;
-  v9 = fabs(v8);
+  pos_y = pPosCenter->y - pMod->pos_94.y;
+  v9 = fabs(pos_y);
   if ( posysub < (double)v9 )
     return 0;
   PSVECScale(pVecMov, &b, pG->deltaTime_70);
-  PSVECAdd(p_pos_94, &b, &ab);
+  PSVECAdd(p_pos, &b, &ab);
   cModel::setPos(pMod, &ab);
   if ( !pMod->kindid_12E && IsGanado(pMod->id_100) && pMod->id_100 != 0x18 )
   {
@@ -471,8 +477,8 @@ bool __thiscall cObjRobo::SatMoveSub(cObjRobo *this, cModel *pMod, Vec *pPosCent
         v6 = *(float *)(LODWORD(v6) + 0xF4);
       }
       while ( v6 != 0.0 );
-      *(_DWORD *)(LODWORD(z) + 4) |= 0x100000u;
-      *(_DWORD *)(LODWORD(z) + 0x3E8) |= 1u;
+      *(uint32_t *)(LODWORD(z) + 4) |= 0x100000u;
+      *(uint32_t *)(LODWORD(z) + 0x3E8) |= 1u;
       *(Vec *)(LODWORD(z) + 0x3EC) = *pVecMov;
     }
   }
@@ -496,20 +502,20 @@ char ChkRoboJump()
 // 1.1.0 FO: 0x00335420 | RVA: 0x00336020 | VA: 0x00736020 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl cObjRobo::R0Init(cObjRobo *pObj)
+void cObjRobo::R0Init(cObjRobo *pObj)
 {
-  int v1; // ebx
-  cObjScr *v2; // eax
-  cObjScr *v3; // edi
-  HitDataStr *v4; // edi
-  cEmHit *v5; // ebx
-  int v6; // [esp+28h] [ebp-18Ch]
-  cEmHit **pEmHitTbl_348; // [esp+2Ch] [ebp-188h]
-  Vec pos; // [esp+30h] [ebp-184h] BYREF
-  Vec ang; // [esp+3Ch] [ebp-178h] BYREF
-  Vec pPos; // [esp+48h] [ebp-16Ch] BYREF
-  Vec pAng; // [esp+54h] [ebp-160h] BYREF
-  HitDataStr HitDataTbl[14]; // [esp+60h] [ebp-154h] BYREF
+  int v1;
+  cObjScr *scrObj;
+  cObjScr *scrObj2;
+  HitDataStr *HitDataTbl2;
+  cEmHit *emHit;
+  int v6;
+  cEmHit **pEmHitTbl;
+  Vec pos;
+  Vec ang;
+  Vec pPos;
+  Vec pAng;
+  HitDataStr HitDataTbl[14];
 
   v1 = 0;
   MotionSetCore(
@@ -574,22 +580,22 @@ void __cdecl cObjRobo::R0Init(cObjRobo *pObj)
     ang.x = 0.0;
     ang.y = 0.0;
     ang.z = 0.0;
-    v2 = (cObjScr *)SetObjSmd(
+    scrObj = (cObjScr *)SetObjSmd(
                       (uint32_t)pG->pCore_48 + pG->pCore_48[8],
                       (uint32_t)pG->pCore_48 + pG->pCore_48[9],
                       &pos,
                       &ang,
                       0x10u,
                       1);
-    v3 = v2;
-    pObj->pObjScr_384[v1] = v2;
-    if ( v2 )
+    scrObj2 = scrObj;
+    pObj->pObjScr_384[v1] = scrObj;
+    if ( scrObj )
     {
       if ( v1 )
-        SceAtSetParent_0(0x27u, v2, 0);
+        SceAtSetParent_0(0x27u, scrObj, 0);
       else
-        SceAtSetParent_0(0x26u, v2, 0);
-      v3->be_flag_4 &= ~2u;
+        SceAtSetParent_0(0x26u, scrObj, 0);
+      scrObj2->be_flag_4 &= ~2u;
     }
     ++v1;
   }
@@ -597,9 +603,9 @@ void __cdecl cObjRobo::R0Init(cObjRobo *pObj)
   SceAtDataSet_exec(3u, SCE_LEVEL_ANY, 0, cObjRobo::TaskSwitchBack, pObj, 1u);
   SceAtDataSet_exec(4u, SCE_LEVEL_ANY, 0, cObjRobo::TaskSwitchFront, pObj, 1u);
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x400000) != 0 )
-    *(_WORD *)&pObj->r_no_0_32C = 1;
+    *(uint16_t *)&pObj->r_no_0_32C = 1;
   else
-    *(_WORD *)&pObj->r_no_0_32C = 7;
+    *(uint16_t *)&pObj->r_no_0_32C = 7;
   HitDataTbl[0].pno = RoboPartsNoBody;
   HitDataTbl[0].x = 0.0;
   HitDataTbl[1].pno = RoboPartsNoRShoulder;
@@ -664,8 +670,8 @@ void __cdecl cObjRobo::R0Init(cObjRobo *pObj)
   HitDataTbl[0xC].pno = RoboPartsNoSwitchBL;
   HitDataTbl[0xD].pno = RoboPartsNoSwitchF;
   HitDataTbl[9].r = 1800.0;
-  v4 = HitDataTbl;
-  pEmHitTbl_348 = pObj->pEmHitTbl_348;
+  HitDataTbl2 = HitDataTbl;
+  pEmHitTbl = pObj->pEmHitTbl_348;
   HitDataTbl[0xA].x = 0.0;
   v6 = 0xE;
   HitDataTbl[0xA].y = 0.0;
@@ -689,19 +695,19 @@ void __cdecl cObjRobo::R0Init(cObjRobo *pObj)
   HitDataTbl[0xD].h = 0.0;
   do
   {
-    *pEmHitTbl_348 = 0;
-    v5 = SetEmHit((uint32_t)pG->pCore_48 + pG->pCore_48[8], (uint32_t)pG->pCore_48 + pG->pCore_48[9], 0, 0, 1u);
-    if ( v5 )
+    *pEmHitTbl = 0;
+    emHit = SetEmHit((uint32_t)pG->pCore_48 + pG->pCore_48[8], (uint32_t)pG->pCore_48 + pG->pCore_48[9], 0, 0, 1u);
+    if ( emHit )
     {
-      cEmHit::setParent(v5, (cEm *)pObj, v4->pno, 0);
-      if ( v4->pno == RoboPartsNoSwitchBL || v4->pno == RoboPartsNoSwitchF )
-        YarareInit(v5, v4->x, v4->y, v4->z, v4->r, v4->h, 0, 1u);
+      cEmHit::setParent(emHit, (cEm *)pObj, HitDataTbl2->pno, 0);
+      if ( HitDataTbl2->pno == RoboPartsNoSwitchBL || HitDataTbl2->pno == RoboPartsNoSwitchF )
+        YarareInit(emHit, HitDataTbl2->x, HitDataTbl2->y, HitDataTbl2->z, HitDataTbl2->r, HitDataTbl2->h, 0, 1u);
       else
-        YarareInit(v5, v4->x, v4->y, v4->z, v4->r, v4->h, 0, 0x41u);
-      *pEmHitTbl_348 = v5;
+        YarareInit(emHit, HitDataTbl2->x, HitDataTbl2->y, HitDataTbl2->z, HitDataTbl2->r, HitDataTbl2->h, 0, 0x41u);
+      *pEmHitTbl = emHit;
     }
-    ++pEmHitTbl_348;
-    ++v4;
+    ++pEmHitTbl;
+    ++HitDataTbl2;
     --v6;
   }
   while ( v6 );
@@ -712,14 +718,15 @@ void __cdecl cObjRobo::R0Init(cObjRobo *pObj)
 // FO: 0x00334C20 | RVA: 0x00335820 | VA: 0x00735820 | address: VERIFIED
 // 1.1.0 FO: 0x00335B10 | RVA: 0x00336710 | VA: 0x00736710 | code: same
 // called by: R226EventRoboWalkBridgeStart, cObjRobo::R0WaitDoor, cObjRobo::R0WalkBridge, cObjRobo::R0WalkPassage
+// call: __thiscall
 //======================================================================
-void __thiscall cObjRobo::WalkSequence(cObjRobo *this, cObjRobo *pObj, bool hitCheckFlag)
+void cObjRobo::WalkSequence(cObjRobo *this, cObjRobo *pObj, bool hitCheckFlag)
 {
-  cParts *PartsPtr; // eax
-  cParts *v4; // eax
-  cParts *v5; // eax
-  cParts *v6; // eax
-  Vec newPos; // [esp+8h] [ebp-10h] BYREF
+  cParts *PartsPtr;
+  cParts *part;
+  cParts *part2;
+  cParts *part3;
+  Vec newPos;
 
   newPos.x = pObj->pos_94.x;
   newPos.y = pObj->pos_94.y;
@@ -737,27 +744,27 @@ void __thiscall cObjRobo::WalkSequence(cObjRobo *this, cObjRobo *pObj, bool hitC
   }
   if ( (pObj->Motion_1D8.Seq_old_B0.data & 0x8000000) != 0 )
   {
-    v4 = cModel::getPartsPtr(pObj, 0x10);
-    if ( v4 )
-      SndCall(6u, 7u, &v4->world_70, 0, 0, 0);
+    part = cModel::getPartsPtr(pObj, 0x10);
+    if ( part )
+      SndCall(6u, 7u, &part->world_70, 0, 0, 0);
   }
   if ( (pObj->Motion_1D8.Seq_old_B0.data & 0x1000000) != 0 )
   {
     if ( hitCheckFlag )
       cObjRobo::WalkHitCk(pObj, pObj);
     EstSet_0(pObj, 0xFFFFFFFF, 0, 0, 1u, 8u, ESP_CORE_FLAG_NO_SUSPEND, 2u, 0, 0);
-    v5 = cModel::getPartsPtr(pObj, 0xD);
-    if ( v5 )
-      SndCall(6u, 8u, &v5->world_70, 0, 0, 0);
+    part2 = cModel::getPartsPtr(pObj, 0xD);
+    if ( part2 )
+      SndCall(6u, 8u, &part2->world_70, 0, 0, 0);
   }
   if ( (pObj->Motion_1D8.Seq_old_B0.data & 0x2000000) != 0 )
   {
     if ( hitCheckFlag )
       cObjRobo::WalkHitCk(pObj, pObj);
     EstSet_0(pObj, 0xFFFFFFFF, 0, 0, 1u, 9u, ESP_CORE_FLAG_NO_SUSPEND, 2u, 0, 0);
-    v6 = cModel::getPartsPtr(pObj, 0x10);
-    if ( v6 )
-      SndCall(6u, 8u, &v6->world_70, 0, 0, 0);
+    part3 = cModel::getPartsPtr(pObj, 0x10);
+    if ( part3 )
+      SndCall(6u, 8u, &part3->world_70, 0, 0, 0);
   }
 }
 
@@ -766,20 +773,21 @@ void __thiscall cObjRobo::WalkSequence(cObjRobo *this, cObjRobo *pObj, bool hitC
 // FO: 0x00334DF0 | RVA: 0x003359F0 | VA: 0x007359F0 | address: VERIFIED
 // 1.1.0 FO: 0x00335CE0 | RVA: 0x003368E0 | VA: 0x007368E0 | code: same
 // called by: cObjRobo::R0WaitGondola
+// call: __thiscall
 //======================================================================
-void __thiscall cObjRobo::SatMove(cObjRobo *this, cObjRobo *pObj, Vec *pPosOld, Vec *pPosNew_mb, int armNo)
+void cObjRobo::SatMove(cObjRobo *this, cObjRobo *pObj, Vec *pPosOld, Vec *pPosNew_mb, int armNo)
 {
-  cPlayer *v5; // edi
-  cParts *PartsPtr; // eax
-  uint32_t i; // edi
-  cModel *v8; // esi
-  cSat *v9; // ecx
-  cSat *v10; // ecx
-  cObjScr *v11; // ecx
-  Vec ang; // [esp+Ch] [ebp-34h] BYREF
-  Vec a_b; // [esp+18h] [ebp-28h] BYREF
-  Vec a; // [esp+24h] [ebp-1Ch] BYREF
-  Vec pos; // [esp+30h] [ebp-10h] BYREF
+  cPlayer *player;
+  cParts *PartsPtr;
+  uint32_t i;
+  cModel *pMod;
+  cSat *pSat;
+  cSat *pEat;
+  cObjScr *pObjScr;
+  Vec ang;
+  Vec a_b;
+  Vec a;
+  Vec pos;
 
   pos.x = 0.0;
   pos.y = 0.0;
@@ -787,7 +795,7 @@ void __thiscall cObjRobo::SatMove(cObjRobo *this, cObjRobo *pObj, Vec *pPosOld, 
   ang.x = 0.0;
   ang.y = 0.0;
   ang.z = 0.0;
-  v5 = pPL;
+  player = pPL;
   PartsPtr = cModel::getPartsPtr(pObj, armNo != 0 ? 5 : 0xA);
   pos.x = pPosOld->x - 2000.0;
   pos.y = pPosOld->y;
@@ -797,29 +805,29 @@ void __thiscall cObjRobo::SatMove(cObjRobo *this, cObjRobo *pObj, Vec *pPosOld, 
   a.z = 0.0;
   PSMTXMultVec(PartsPtr->mat_C, &a, &a);
   PSVECSubtract(&a, pPosOld, &a_b);
-  if ( !v5->JumpFallInProgress_mb_808 && cObjRobo::SatMoveSub(this, v5, &pos, &a_b) )
+  if ( !player->JumpFallInProgress_mb_808 && cObjRobo::SatMoveSub(this, player, &pos, &a_b) )
   {
     pG->Pl_adjust_4F74 = a_b;
     pG->Flags_STATUS_0_501C[0] |= STA_RIDE_GONDOLA;
   }
   for ( i = 0; i < EmMgr.m_nArray_8; ++i )
   {
-    v8 = (cEm *)((char *)EmMgr.m_Array_4 + i * EmMgr.m_blockSize_C);
-    if ( (v8->be_flag_4 & 0x201) == 1 && IsGanado(v8->id_100) && v8->id_100 != 0x18 )
-      cObjRobo::SatMoveSub(this, v8, &pos, &a_b);
+    pMod = (cEm *)((char *)EmMgr.m_Array_4 + i * EmMgr.m_blockSize_C);
+    if ( (pMod->be_flag_4 & 0x201) == 1 && IsGanado(pMod->id_100) && pMod->id_100 != 0x18 )
+      cObjRobo::SatMoveSub(this, pMod, &pos, &a_b);
   }
-  v9 = pObj->pSat_338[armNo];
+  pSat = pObj->pSat_338[armNo];
   pos.x = pPosNew_mb->x - 2000.0;
   pos.y = pPosNew_mb->y;
   pos.z = pPosNew_mb->z;
-  if ( v9 )
-    cSat::setCoord(v9, &pos, &ang);
-  v10 = pObj->pEat_340[armNo];
-  if ( v10 )
-    cSat::setCoord(v10, &pos, &ang);
-  v11 = pObj->pObjScr_384[armNo];
-  if ( v11 )
-    cModel::setPos(v11, &pos);
+  if ( pSat )
+    cSat::setCoord(pSat, &pos, &ang);
+  pEat = pObj->pEat_340[armNo];
+  if ( pEat )
+    cSat::setCoord(pEat, &pos, &ang);
+  pObjScr = pObj->pObjScr_384[armNo];
+  if ( pObjScr )
+    cModel::setPos(pObjScr, &pos);
 }
 
 //======================================================================
@@ -828,39 +836,39 @@ void __thiscall cObjRobo::SatMove(cObjRobo *this, cObjRobo *pObj, Vec *pPosOld, 
 // 1.1.0 FO: 0x00335F10 | RVA: 0x00336B10 | VA: 0x00736B10 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl cObjRobo::R0WaitGondola(cObjRobo *pObj)
+void cObjRobo::R0WaitGondola(cObjRobo *pObj)
 {
-  cPlayer *v1; // ebx
-  cParts *PartsPtr; // eax
-  cParts *v3; // eax
-  cParts *v4; // eax
-  cParts *v5; // eax
-  int i; // esi
-  cParts *v7; // eax
-  int v8; // ecx
-  int j; // esi
-  cParts *v10; // eax
-  int v11; // ecx
-  uint32_t v12; // ebx
-  double v13; // st7
-  cEm10 *v14; // esi
-  UNIT_BE_FLAG be_flag_4; // eax
-  int id_100; // edx
-  float z; // ecx
-  cEmWep *pWeapon_610; // esi
-  int v19; // ebx
-  int k; // esi
-  cEmHit *v21; // ecx
-  cEmHit *v22; // ecx
-  cEmHit **pEmHitTbl_348; // edi
-  int v24; // ebx
-  cEmHit *v25; // esi
-  Vec pPos; // [esp+10h] [ebp-4Ch] BYREF
-  Vec pAng; // [esp+1Ch] [ebp-40h] BYREF
-  Vec dst[2]; // [esp+28h] [ebp-34h] BYREF
-  Vec src[2]; // [esp+40h] [ebp-1Ch] BYREF
+  cPlayer *player;
+  cParts *PartsPtr;
+  cParts *part;
+  cParts *part2;
+  cParts *part3;
+  int i;
+  cParts *part4;
+  int i2;
+  int j;
+  cParts *part5;
+  int j2;
+  uint32_t v12;
+  double v13;
+  cEm10 *em10;
+  UNIT_BE_FLAG be_flag;
+  int id2;
+  float z;
+  cEmWep *pWeapon;
+  int v19;
+  int k;
+  cEmHit *pEmHitTbl;
+  cEmHit *pEmHitTbl2;
+  cEmHit **pEmHitTbl3;
+  int v24;
+  cEmHit *pEm;
+  Vec pPos;
+  Vec pAng;
+  Vec dst[2];
+  Vec src[2];
 
-  v1 = pPL;
+  player = pPL;
   if ( pObj->r_no_1_32D )
   {
     if ( pObj->r_no_1_32D != 1 )
@@ -886,72 +894,72 @@ void __cdecl cObjRobo::R0WaitGondola(cObjRobo *pObj)
   }
   if ( (pObj->Motion_1D8.Seq_old_B0.data & 0x2000000) != 0 )
   {
-    v3 = cModel::getPartsPtr(pObj, 5);
-    SndCall(6u, 1u, &v3->world_70, 0, 0, 0);
+    part = cModel::getPartsPtr(pObj, 5);
+    SndCall(6u, 1u, &part->world_70, 0, 0, 0);
   }
   if ( (pObj->Motion_1D8.Seq_old_B0.data & 0x4000000) != 0 )
   {
-    v4 = cModel::getPartsPtr(pObj, 0xA);
-    SndCall(6u, 4u, &v4->world_70, 0, 0, 0);
+    part2 = cModel::getPartsPtr(pObj, 0xA);
+    SndCall(6u, 4u, &part2->world_70, 0, 0, 0);
   }
   if ( (pObj->Motion_1D8.Seq_old_B0.data & 0x8000000) != 0 )
   {
-    v5 = cModel::getPartsPtr(pObj, 5);
-    SndCall(6u, 3u, &v5->world_70, 0, 0, 0);
+    part3 = cModel::getPartsPtr(pObj, 5);
+    SndCall(6u, 3u, &part3->world_70, 0, 0, 0);
   }
   for ( i = 0; i < 2; ++i )
   {
-    v7 = cModel::getPartsPtr(pObj, i != 0 ? 5 : 0xA);
-    v8 = i;
+    part4 = cModel::getPartsPtr(pObj, i != 0 ? 5 : 0xA);
+    i2 = i;
     src[i].x = 0.0;
-    src[v8].y = 100.0;
-    src[v8].z = 0.0;
-    PSMTXMultVec(v7->mat_C, &src[i], &src[i]);
+    src[i2].y = 100.0;
+    src[i2].z = 0.0;
+    PSMTXMultVec(part4->mat_C, &src[i], &src[i]);
   }
   MotionMove(pObj, 0);
   cModel::partsWorldCalc(pObj);
   for ( j = 0; j < 2; ++j )
   {
-    v10 = cModel::getPartsPtr(pObj, j != 0 ? 5 : 0xA);
-    v11 = j;
+    part5 = cModel::getPartsPtr(pObj, j != 0 ? 5 : 0xA);
+    j2 = j;
     dst[j].x = 0.0;
-    dst[v11].y = 100.0;
-    dst[v11].z = 0.0;
-    PSMTXMultVec(v10->mat_C, &dst[j], &dst[j]);
+    dst[j2].y = 100.0;
+    dst[j2].z = 0.0;
+    PSMTXMultVec(part5->mat_C, &dst[j], &dst[j]);
   }
-  if ( SLOBYTE(v1->stat_468) < 0 )
-    cModel::setPos(v1, &v1->m_VecWork1_458);
+  if ( SLOBYTE(player->stat_468) < 0 )
+    cModel::setPos(player, &player->m_VecWork1_458);
   v12 = 0;
   if ( EmMgr.m_nArray_8 )
   {
     v13 = 0.0;
     do
     {
-      v14 = (cEm10 *)((char *)EmMgr.m_Array_4 + v12 * EmMgr.m_blockSize_C);
-      be_flag_4 = v14->be_flag_4;
-      if ( (be_flag_4 & 0x201) == 1 && !v14->kindid_12E )
+      em10 = (cEm10 *)((char *)EmMgr.m_Array_4 + v12 * EmMgr.m_blockSize_C);
+      be_flag = em10->be_flag_4;
+      if ( (be_flag & 0x201) == 1 && !em10->kindid_12E )
       {
-        v14->flags_3E8 &= ~1u;
+        em10->flags_3E8 &= ~1u;
         pPos.x = v13;
         pPos.y = v13;
-        v14->emunk_field_3EC.x = pPos.x;
+        em10->emunk_field_3EC.x = pPos.x;
         pPos.z = v13;
-        id_100 = v14->id_100;
+        id2 = em10->id_100;
         z = pPos.z;
-        v14->be_flag_4 = be_flag_4 & 0xFFEFFFFF;
-        v14->emunk_field_3EC.y = pPos.y;
-        v14->emunk_field_3EC.z = z;
-        if ( IsGanado(id_100) && v14->id_100 != 0x18 && (pWeapon_610 = v14->pWeapon_610) != 0 )
+        em10->be_flag_4 = be_flag & 0xFFEFFFFF;
+        em10->emunk_field_3EC.y = pPos.y;
+        em10->emunk_field_3EC.z = z;
+        if ( IsGanado(id2) && em10->id_100 != EM_MERCHANT && (pWeapon = em10->pWeapon_610) != 0 )
         {
           v13 = 0.0;
-          pWeapon_610->be_flag_4 &= ~0x100000u;
-          pWeapon_610->flags_3E8 &= ~1u;
+          pWeapon->be_flag_4 &= ~0x100000u;
+          pWeapon->flags_3E8 &= ~1u;
           pAng.x = 0.0;
           pAng.y = 0.0;
           pAng.z = 0.0;
-          pWeapon_610->emunk_field_3EC.x = 0.0;
-          pWeapon_610->emunk_field_3EC.y = 0.0;
-          pWeapon_610->emunk_field_3EC.z = 0.0;
+          pWeapon->emunk_field_3EC.x = 0.0;
+          pWeapon->emunk_field_3EC.y = 0.0;
+          pWeapon->emunk_field_3EC.z = 0.0;
         }
         else
         {
@@ -965,26 +973,26 @@ void __cdecl cObjRobo::R0WaitGondola(cObjRobo *pObj)
   v19 = 0;
   for ( k = 0; k < 2; ++k )
     cObjRobo::SatMove(pObj, pObj, &src[k], &dst[k], v19++);
-  v21 = pObj->pEmHitTbl_348[0xD];
-  if ( v21 && cEmHit::ckStatus(v21) == 1 && (pG->Flags_ROOM_0_174[0] & 0x80000000) == 0 )
+  pEmHitTbl = pObj->pEmHitTbl_348[0xD];
+  if ( pEmHitTbl && cEmHit::ckStatus(pEmHitTbl) == 1 && (pG->Flags_ROOM_0_174[0] & 0x80000000) == 0 )
     SceExec(0x14u, cObjRobo::TaskSwitchFront, pObj, 0, SCE_PRIO_2, 0);
-  v22 = pObj->pEmHitTbl_348[0xC];
-  if ( v22 && cEmHit::ckStatus(v22) == 1 && (pG->Flags_ROOM_0_174[0] & 0x40000000) == 0 )
+  pEmHitTbl2 = pObj->pEmHitTbl_348[0xC];
+  if ( pEmHitTbl2 && cEmHit::ckStatus(pEmHitTbl2) == 1 && (pG->Flags_ROOM_0_174[0] & 0x40000000) == 0 )
     SceExec(0x14u, cObjRobo::TaskSwitchBack, pObj, 0, SCE_PRIO_2, 0);
-  pEmHitTbl_348 = pObj->pEmHitTbl_348;
+  pEmHitTbl3 = pObj->pEmHitTbl_348;
   v24 = 0xE;
   do
   {
-    v25 = *pEmHitTbl_348;
-    if ( *pEmHitTbl_348 )
+    pEm = *pEmHitTbl3;
+    if ( *pEmHitTbl3 )
     {
-      if ( cEmHit::ckStatus(*pEmHitTbl_348) == 1 )
+      if ( cEmHit::ckStatus(*pEmHitTbl3) == 1 )
       {
-        EmDmBloodSet2(v25, 1u, 0xFu, 0, ESP_CORE_FLAG_NONE, 2u);
-        EmGetDmPos(v25, &pPos, &pAng);
+        EmDmBloodSet2(pEm, 1u, 0xFu, 0, ESP_CORE_FLAG_NONE, 2u);
+        EmGetDmPos(pEm, &pPos, &pAng);
       }
     }
-    ++pEmHitTbl_348;
+    ++pEmHitTbl3;
     --v24;
   }
   while ( v24 );
@@ -996,9 +1004,9 @@ void __cdecl cObjRobo::R0WaitGondola(cObjRobo *pObj)
 // 1.1.0 FO: 0x003363B0 | RVA: 0x00336FB0 | VA: 0x00736FB0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl cObjRobo::R0WalkPassage(cObjRobo *pObj)
+void cObjRobo::R0WalkPassage(cObjRobo *pObj)
 {
-  Vec newPos; // [esp+Ch] [ebp-10h] BYREF
+  Vec newPos;
 
   if ( !pObj->r_no_1_32D )
   {
@@ -1035,9 +1043,9 @@ LABEL_5:
 // 1.1.0 FO: 0x003364D0 | RVA: 0x003370D0 | VA: 0x007370D0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl cObjRobo::R0WaitDoor(cObjRobo *pObj)
+void cObjRobo::R0WaitDoor(cObjRobo *pObj)
 {
-  Vec newPos; // [esp+Ch] [ebp-10h] BYREF
+  Vec newPos;
 
   if ( pObj->r_no_1_32D )
   {
@@ -1106,30 +1114,30 @@ LABEL_13:
 // 1.1.0 FO: 0x00336740 | RVA: 0x00337340 | VA: 0x00737340 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl cObjRobo::R0WalkBridge(cObjRobo *pObj)
+void cObjRobo::R0WalkBridge(cObjRobo *pObj)
 {
-  int r_no_1_32D; // eax
-  int v2; // eax
-  int v3; // edi
-  cObjScr *v4; // eax
-  GLOBAL_WK *v5; // edx
-  uint8_t v6; // bl
-  double deltaTime_70; // st7
-  float *v8; // edx
-  DWORD *v9; // eax
-  cObjScr *ObjPtr; // eax
-  float v11; // [esp+14h] [ebp-84h]
-  float *BridgeTimer_394; // [esp+18h] [ebp-80h]
-  _DWORD v13[6]; // [esp+1Ch] [ebp-7Ch]
-  _DWORD v14[6]; // [esp+34h] [ebp-64h]
-  _DWORD v15[6]; // [esp+4Ch] [ebp-4Ch]
-  int idx[6]; // [esp+64h] [ebp-34h]
-  _DWORD v17[3]; // [esp+7Ch] [ebp-1Ch]
-  Vec newPos; // [esp+88h] [ebp-10h] BYREF
+  int r_no_1;
+  int v2;
+  int v3;
+  cObjScr *scrObj;
+  GLOBAL_WK *game;
+  uint8_t Core_kind;
+  double deltaTime;
+  float *BridgeTimer;
+  DWORD *v9;
+  cObjScr *ObjPtr;
+  float BridgeFallPos;
+  float *BridgeTimer2;
+  uint32_t v13[6];
+  uint32_t v14[6];
+  uint32_t v15[6];
+  int idx[6];
+  uint32_t v17[3];
+  Vec newPos;
 
   v13[0] = 0x18;
   v14[1] = 0x18;
-  r_no_1_32D = pObj->r_no_1_32D;
+  r_no_1 = pObj->r_no_1_32D;
   idx[0] = 0x43;
   idx[1] = 0x44;
   idx[2] = 0x4F;
@@ -1158,7 +1166,7 @@ void __cdecl cObjRobo::R0WalkBridge(cObjRobo *pObj)
   v14[3] = 0x1A;
   v14[4] = 0x1B;
   v14[5] = 0x1C;
-  if ( !r_no_1_32D )
+  if ( !r_no_1 )
   {
     newPos.x = BridgeStartX;
     newPos.y = pObj->pos_94.y;
@@ -1183,7 +1191,7 @@ void __cdecl cObjRobo::R0WalkBridge(cObjRobo *pObj)
     ++pObj->r_no_1_32D;
     goto LABEL_23;
   }
-  v2 = r_no_1_32D - 1;
+  v2 = r_no_1 - 1;
   if ( !v2 )
   {
 LABEL_23:
@@ -1222,27 +1230,27 @@ LABEL_23:
     }
     if ( FixedFrame::operator==(&pObj->FallTimer_390, 0x5A) )
       SndCall(6u, 9u, &pObj->pos_94, 0, 0, 0);
-    BridgeTimer_394 = pObj->BridgeTimer_394;
+    BridgeTimer2 = pObj->BridgeTimer_394;
     v3 = 0;
     while ( 1 )
     {
-      v4 = SmdGetObjPtr(idx[v3]);
-      if ( !v4 )
+      scrObj = SmdGetObjPtr(idx[v3]);
+      if ( !scrObj )
         goto LABEL_15;
-      v11 = pG->deltaTime_70 * RoboFallSpdX + pObj->BridgeFallPos_3AC;
-      pObj->BridgeFallPos_3AC = v11;
-      if ( v4->pos_94.x <= (double)v11 )
+      BridgeFallPos = pG->deltaTime_70 * RoboFallSpdX + pObj->BridgeFallPos_3AC;
+      pObj->BridgeFallPos_3AC = BridgeFallPos;
+      if ( scrObj->pos_94.x <= (double)BridgeFallPos )
         goto LABEL_15;
-      v5 = pG;
+      game = pG;
       if ( ((0x80000000 >> (v17[v3] & 0x1F)) & pG->Flags_ROOM_0_174[v17[v3] >> 5]) == 0 )
         break;
 LABEL_16:
-      if ( ((0x80000000 >> (v17[v3] & 0x1F)) & v5->Flags_ROOM_0_174[v17[v3] >> 5]) != 0 )
+      if ( ((0x80000000 >> (v17[v3] & 0x1F)) & game->Flags_ROOM_0_174[v17[v3] >> 5]) != 0 )
       {
-        deltaTime_70 = v5->deltaTime_70;
-        v8 = BridgeTimer_394;
-        *BridgeTimer_394 = deltaTime_70 + *BridgeTimer_394;
-        if ( *BridgeTimer_394 >= 15.0 )
+        deltaTime = game->deltaTime_70;
+        BridgeTimer = BridgeTimer2;
+        *BridgeTimer2 = deltaTime + *BridgeTimer2;
+        if ( *BridgeTimer2 >= 15.0 )
         {
           v9 = &pG->Flags_ROOM_0_174[v13[v3] >> 5];
           *v9 |= 0x80000000 >> (v13[v3] & 0x1F);
@@ -1250,21 +1258,21 @@ LABEL_16:
       }
       else
       {
-        v8 = BridgeTimer_394;
+        BridgeTimer = BridgeTimer2;
       }
       ++v3;
-      BridgeTimer_394 = v8 + 1;
+      BridgeTimer2 = BridgeTimer + 1;
       if ( v3 >= 6 )
         goto LABEL_26;
     }
-    v6 = v15[v3];
+    Core_kind = v15[v3];
     pG->Flags_ROOM_0_174[v17[v3] >> 5] |= 0x80000000 >> (v17[v3] & 0x1F);
-    EffectEspDelete(ESP_CORE_FLAG_EVENT_EFFECT|ESP_CORE_FLAG_NO_SUSPEND, v6, 0, 0);
-    EffectEspgenDelete(ESP_CORE_FLAG_EVENT_EFFECT|ESP_CORE_FLAG_NO_SUSPEND, v6, 0);
-    EffectEfmDelete(ESP_CORE_FLAG_EVENT_EFFECT|ESP_CORE_FLAG_NO_SUSPEND, v6, 0);
+    EffectEspDelete(ESP_CORE_FLAG_EVENT_EFFECT|ESP_CORE_FLAG_NO_SUSPEND, Core_kind, 0, 0);
+    EffectEspgenDelete(ESP_CORE_FLAG_EVENT_EFFECT|ESP_CORE_FLAG_NO_SUSPEND, Core_kind, 0);
+    EffectEfmDelete(ESP_CORE_FLAG_EVENT_EFFECT|ESP_CORE_FLAG_NO_SUSPEND, Core_kind, 0);
     EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, v14[v3], ESP_CORE_FLAG_NO_SUSPEND, 0, 0, 0);
 LABEL_15:
-    v5 = pG;
+    game = pG;
     goto LABEL_16;
   }
 LABEL_26:
@@ -1278,74 +1286,74 @@ LABEL_26:
 // 1.1.0 FO: 0x00336CD0 | RVA: 0x003378D0 | VA: 0x007378D0 | code: same
 // called by: R226Init
 //======================================================================
-cObjRobo *__cdecl SetObjRobo(cModelData *bin, _DWORD *tpl, Vec *pPos, Vec *pAng)
+cObjRobo *SetObjRobo(cModelData *bin, uint32_t *tpl, Vec *pPos, Vec *pAng)
 {
-  cObjRobo *v4; // esi
-  Vec *p_pos_94; // edi
-  float y; // edx
-  float z; // eax
-  Vec *p_ang_A0; // eax
-  Vec a4; // [esp+Ch] [ebp-1Ch] BYREF
-  Vec a5; // [esp+18h] [ebp-10h] BYREF
+  cObjRobo *objRobo;
+  Vec *p_pos;
+  float y;
+  float z;
+  Vec *p_ang;
+  Vec vec2;
+  Vec vec3;
 
-  v4 = (cObjRobo *)cManager_cObj_::create(&ObjMgr, 0x37);
-  if ( !v4 )
+  objRobo = (cObjRobo *)cManager_cObj_::create(&ObjMgr, 0x37);
+  if ( !objRobo )
     return 0;
-  memset(&v4->r_no_0_32C, 0, 0x88u);
-  if ( !cModel::modelInit(v4, bin, (uint32_t)tpl) )
+  memset(&objRobo->r_no_0_32C, 0, 0x88u);
+  if ( !cModel::modelInit(objRobo, bin, (uint32_t)tpl) )
   {
     cLog::err_nullsubver(0, 0, "SetLadder() failed.");
-    cObjMgr::destroy(&ObjMgr, v4);
+    cObjMgr::destroy(&ObjMgr, objRobo);
     return 0;
   }
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  v4->Motion_1D8.attachCamera_CC = (ATTACH_CAMERA *)mem_alloc(0x98u, 0, 0, 1, 0xDu);
-  a5.x = 5000.0;
-  a5.y = 10000.0;
-  a5.z = 5000.0;
-  cLightInfo::init2(&v4->LightInfo_164, 0, 1, &a4, &a5, 0x10u);
-  v4->atari_2B4.m_flag_1A &= 0xFCFFu;
-  p_pos_94 = &v4->pos_94;
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  objRobo->Motion_1D8.attachCamera_CC = (ATTACH_CAMERA *)mem_alloc(0x98u, 0, 0, 1, 0xDu);
+  vec3.x = 5000.0;
+  vec3.y = 10000.0;
+  vec3.z = 5000.0;
+  cLightInfo::init2(&objRobo->LightInfo_164, 0, 1, &vec2, &vec3, 0x10u);
+  objRobo->atari_2B4.m_flag_1A &= 0xFCFFu;
+  p_pos = &objRobo->pos_94;
   if ( pPos )
   {
-    p_pos_94->x = pPos->x;
-    v4->pos_94.y = pPos->y;
-    v4->pos_94.z = pPos->z;
+    p_pos->x = pPos->x;
+    objRobo->pos_94.y = pPos->y;
+    objRobo->pos_94.z = pPos->z;
   }
   else
   {
-    p_pos_94->x = 0.0;
-    v4->pos_94.y = 0.0;
-    v4->pos_94.z = 0.0;
+    p_pos->x = 0.0;
+    objRobo->pos_94.y = 0.0;
+    objRobo->pos_94.z = 0.0;
   }
-  y = v4->pos_94.y;
-  z = v4->pos_94.z;
-  v4->pos_old_110.x = p_pos_94->x;
-  v4->pos_old_110.y = y;
-  v4->pos_old_110.z = z;
-  p_ang_A0 = &v4->ang_A0;
+  y = objRobo->pos_94.y;
+  z = objRobo->pos_94.z;
+  objRobo->pos_old_110.x = p_pos->x;
+  objRobo->pos_old_110.y = y;
+  objRobo->pos_old_110.z = z;
+  p_ang = &objRobo->ang_A0;
   if ( pAng )
   {
-    p_ang_A0->x = pAng->x;
-    v4->ang_A0.y = pAng->y;
-    v4->ang_A0.z = pAng->z;
+    p_ang->x = pAng->x;
+    objRobo->ang_A0.y = pAng->y;
+    objRobo->ang_A0.z = pAng->z;
   }
   else
   {
-    p_ang_A0->x = 0.0;
-    v4->ang_A0.y = 0.0;
-    v4->ang_A0.z = 0.0;
+    p_ang->x = 0.0;
+    objRobo->ang_A0.y = 0.0;
+    objRobo->ang_A0.z = 0.0;
   }
-  RotMatrix(v4->l_mat_3C, &v4->ang_A0);
-  TransMatrix(v4->l_mat_3C, &v4->pos_94);
-  ScaleMatrix(v4->l_mat_3C, &v4->scale_AC);
-  PSMTXCopy(v4->l_mat_3C, v4->mat_C);
-  cModel::partsMatCalc(v4);
-  cModel::partsWorldCalc(v4);
-  *(_WORD *)&v4->r_no_0_32C = 0;
-  return v4;
+  RotMatrix(objRobo->l_mat_3C, &objRobo->ang_A0);
+  TransMatrix(objRobo->l_mat_3C, &objRobo->pos_94);
+  ScaleMatrix(objRobo->l_mat_3C, &objRobo->scale_AC);
+  PSMTXCopy(objRobo->l_mat_3C, objRobo->mat_C);
+  cModel::partsMatCalc(objRobo);
+  cModel::partsWorldCalc(objRobo);
+  *(uint16_t *)&objRobo->r_no_0_32C = 0;
+  return objRobo;
 }
 
 //======================================================================
@@ -1353,8 +1361,9 @@ cObjRobo *__cdecl SetObjRobo(cModelData *bin, _DWORD *tpl, Vec *pPos, Vec *pAng)
 // FO: 0x00336000 | RVA: 0x00336C00 | VA: 0x00736C00 | address: VERIFIED
 // 1.1.0 FO: 0x00336EF0 | RVA: 0x00337AF0 | VA: 0x00737AF0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cObjRobo::move(cObjRobo *this)
+void cObjRobo::move(cObjRobo *this)
 {
   pG->Flags_STATUS_0_501C[0] &= ~STA_RIDE_GONDOLA;
   R0Tbl_1449[this->r_no_0_32C](this);

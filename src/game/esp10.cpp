@@ -13,8 +13,9 @@ float flt_857FC0; // weak | EXE VA 0x00C54740 (1.1.0: 0x00C57FC0) VERIFIED
 // FO: 0x001F43F0 | RVA: 0x001F4FF0 | VA: 0x005F4FF0 | address: VERIFIED
 // 1.1.0 FO: 0x001F4520 | RVA: 0x001F5120 | VA: 0x005F5120 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEsp10 *__thiscall cEsp10::cEsp10(cEsp10 *this)
+cEsp10 *cEsp10::cEsp10(cEsp10 *this)
 {
   cEsp::cEsp(this);
   this->__vftable = &cEsp10::`vftable';
@@ -26,8 +27,9 @@ cEsp10 *__thiscall cEsp10::cEsp10(cEsp10 *this)
 // FO: 0x001F4420 | RVA: 0x001F5020 | VA: 0x005F5020 | address: VERIFIED
 // 1.1.0 FO: 0x001F4550 | RVA: 0x001F5150 | VA: 0x005F5150 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEsp10::move(cEsp10 *this)
+void cEsp10::move(cEsp10 *this)
 {
   if ( cEsp::CommonMove(this) )
   {
@@ -42,24 +44,24 @@ void __thiscall cEsp10::move(cEsp10 *this)
 // 1.1.0 FO: 0x001F4580 | RVA: 0x001F5180 | VA: 0x005F5180 | code: same
 // called by: cEsp10::SetFreeWork
 //======================================================================
-float __cdecl getFloor_attr(Vec *pos, Vec **ppNorm, float above_limit, float below_limit, uint32_t mask)
+float getFloor_attr(Vec *pos, Vec **ppNorm, float above_limit, float below_limit, uint32_t mask)
 {
-  uint32_t v5; // eax
-  Vec a4; // [esp+4h] [ebp-28h] BYREF
-  Vec a2; // [esp+10h] [ebp-1Ch] BYREF
-  Vec a3; // [esp+1Ch] [ebp-10h] BYREF
+  uint32_t hitCheck2Ret;
+  Vec vec2;
+  Vec vec3;
+  Vec vec4;
 
-  a2.x = pos->x;
-  a2.y = pos->y + above_limit;
-  a2.z = pos->z;
-  a3.x = pos->x;
-  a3.y = pos->y - below_limit;
-  a3.z = pos->z;
-  v5 = cSatMgr::hitCheck2(&SatMgr, &a2, &a3, &a4, ppNorm, 0x40u, mask);
-  if ( !v5 || (v5 & 4) != 0 )
+  vec3.x = pos->x;
+  vec3.y = pos->y + above_limit;
+  vec3.z = pos->z;
+  vec4.x = pos->x;
+  vec4.y = pos->y - below_limit;
+  vec4.z = pos->z;
+  hitCheck2Ret = cSatMgr::hitCheck2(&SatMgr, &vec3, &vec4, &vec2, ppNorm, 0x40u, mask);
+  if ( !hitCheck2Ret || (hitCheck2Ret & 4) != 0 )
     return -100000.0;
   else
-    return a4.y;
+    return vec2.y;
 }
 
 //======================================================================
@@ -67,29 +69,30 @@ float __cdecl getFloor_attr(Vec *pos, Vec **ppNorm, float above_limit, float bel
 // FO: 0x001F4510 | RVA: 0x001F5110 | VA: 0x005F5110 | address: VERIFIED
 // 1.1.0 FO: 0x001F4640 | RVA: 0x001F5240 | VA: 0x005F5240 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-BOOL __thiscall cEsp10::SetFreeWork(cEsp10 *this, cEspSeqTbl *pSeq, uint32_t *pRand_seed)
+BOOL cEsp10::SetFreeWork(cEsp10 *this, cEspSeqTbl *pSeq, uint32_t *pRand_seed)
 {
-  cParts *m_pParts_2C; // eax
-  double Floor_attr; // st7
-  cEspSeqTbl *v6; // ebx
-  double v8; // st7
-  Vec *ppNorm; // [esp+18h] [ebp-8h] BYREF
-  float v10; // [esp+1Ch] [ebp-4h]
+  cParts *pParts;
+  double Floor_attr;
+  cEspSeqTbl *espSeqTbl;
+  double v8;
+  Vec *ppNorm;
+  float v10;
 
-  m_pParts_2C = this->m_pParts_2C;
-  if ( m_pParts_2C != pEffParentWorld )
+  pParts = this->m_pParts_2C;
+  if ( pParts != pEffParentWorld )
   {
-    cEsp::ApplyMatrix(this, m_pParts_2C->mat_C);
+    cEsp::ApplyMatrix(this, pParts->mat_C);
     this->m_pParts_2C = (cParts *)pEffParentWorld;
   }
   Floor_attr = getFloor_attr(&this->m_Pos_34, &ppNorm, 600.0, 100000.0, 0);
-  v6 = pSeq;
+  espSeqTbl = pSeq;
   v10 = Floor_attr + 65.0;
   this->m_Pos_34.y = pSeq->Vec0_D8.y + v10;
-  if ( v6->Work8[3] )
+  if ( espSeqTbl->Work8[3] )
   {
-    if ( v6->Work8[3] == 1 )
+    if ( espSeqTbl->Work8[3] == 1 )
     {
       if ( EffAreaCheckInRoom(&this->m_Pos_34) )
       {
@@ -99,14 +102,14 @@ BOOL __thiscall cEsp10::SetFreeWork(cEsp10 *this, cEspSeqTbl *pSeq, uint32_t *pR
     }
     else
     {
-      if ( v6->Work8[3] != 2 )
+      if ( espSeqTbl->Work8[3] != 2 )
       {
-        cLog::err_nullsubver(0, 0, "ESP10 : Type[%d] Invalid Trans.", v6->Work8[3]);
+        cLog::err_nullsubver(0, 0, "ESP10 : Type[%d] Invalid Trans.", espSeqTbl->Work8[3]);
         return 0;
       }
       if ( GetWaterHeight(&this->m_Pos_34, (float *)&pSeq) )
       {
-        v8 = v6->Vec0_D8.y + *(float *)&pSeq;
+        v8 = espSeqTbl->Vec0_D8.y + *(float *)&pSeq;
         if ( this->m_Pos_34.y < v8 )
         {
           this->m_Pos_34.y = v8;
@@ -124,18 +127,18 @@ BOOL __thiscall cEsp10::SetFreeWork(cEsp10 *this, cEspSeqTbl *pSeq, uint32_t *pR
 // 1.1.0 FO: 0x001F4790 | RVA: 0x001F5390 | VA: 0x005F5390 | code: same
 // address taken by: EffSetId
 //======================================================================
-cEsp *__cdecl Esp10_Create()
+cEsp *Esp10_Create()
 {
-  cEsp *v0; // eax
-  cEsp *v1; // esi
+  cEsp *esp;
+  cEsp *esp2;
 
-  v0 = cEsp::operator_new();
-  v1 = v0;
-  if ( !v0 )
+  esp = cEsp::operator_new();
+  esp2 = esp;
+  if ( !esp )
     return 0;
-  cEsp::cEsp(v0);
-  v1->__vftable = &cEsp10::`vftable';
-  return v1;
+  cEsp::cEsp(esp);
+  esp2->__vftable = &cEsp10::`vftable';
+  return esp2;
 }
 
 //======================================================================
@@ -144,8 +147,9 @@ cEsp *__cdecl Esp10_Create()
 // 1.1.0 FO: 0x001F47D0 | RVA: 0x001F53D0 | VA: 0x005F53D0 | code: same
 // GameCube name: cEsp10::~cEsp10
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEsp10 *__thiscall cEsp10::cEsp10_dtor(cEsp10 *this, char a2)
+cEsp10 *cEsp10::cEsp10_dtor(cEsp10 *this, char a2)
 {
   cEsp::cEsp_dtor_0(this);
   if ( (a2 & 1) != 0 )
@@ -158,8 +162,9 @@ cEsp10 *__thiscall cEsp10::cEsp10_dtor(cEsp10 *this, char a2)
 // FO: 0x001F46D0 | RVA: 0x001F52D0 | VA: 0x005F52D0 | address: VERIFIED
 // 1.1.0 FO: 0x001F4800 | RVA: 0x001F5400 | VA: 0x005F5400 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-ESP10_WK *__thiscall cEsp10::GetpFreeWork(cEsp10 *this)
+ESP10_WK *cEsp10::GetpFreeWork(cEsp10 *this)
 {
   return &this->m_Free;
 }
@@ -175,6 +180,4 @@ void dynInit_flt_857FC0_plusPi_6FD0F0()
 {
   flt_857FC0 = flt_802884 + 3.141592741012573;
 }
-// 802884: using guessed type float flt_802884;
-// 857FC0: using guessed type float flt_857FC0;
 

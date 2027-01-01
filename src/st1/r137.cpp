@@ -21,53 +21,53 @@ char byte_E7D807; // weak | EXE VA 0x01279F87 (1.1.0: 0x0127D807) VERIFIED
 //======================================================================
 void r137_DoorReplace()
 {
-  cObj *v0; // esi
-  cObj *v1; // esi
-  cObj *v2; // esi
-  cObj *v3; // esi
-  Vec pos; // [esp+8h] [ebp-10h] BYREF
+  cObj *obj;
+  cObj *obj2;
+  cObj *obj3;
+  cObj *obj4;
+  Vec pos;
 
   pos.x = 0.0;
   pos.y = 0.0;
   pos.z = 0.0;
   SmdSetTrans(1, 0);
   SmdSetTrans(2, 0);
-  v0 = SetObjSmd(
+  obj = SetObjSmd(
          (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x1F],
          (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x20],
          &pos,
          &pos,
          0x10u,
          1);
-  cModel::motionSet(v0, (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x21]), 3u, 0, (MOTION_FLAGS_mb)1u, 0);
-  v0->be_flag_4 |= 0x1000u;
-  v1 = SetObjSmd(
+  cModel::motionSet(obj, (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x21]), 3u, 0, (MOTION_FLAGS_mb)1u, 0);
+  obj->be_flag_4 |= 0x1000u;
+  obj2 = SetObjSmd(
          (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x22],
          (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x23],
          &pos,
          &pos,
          0x10u,
          1);
-  cModel::motionSet(v1, (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x24]), 3u, 0, (MOTION_FLAGS_mb)1u, 0);
-  v1->be_flag_4 |= 0x1000u;
-  v2 = SetObjSmd(
+  cModel::motionSet(obj2, (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x24]), 3u, 0, (MOTION_FLAGS_mb)1u, 0);
+  obj2->be_flag_4 |= 0x1000u;
+  obj3 = SetObjSmd(
          (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x25],
          (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x26],
          &pos,
          &pos,
          0x10u,
          1);
-  cModel::motionSet(v2, (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x27]), 3u, 0, (MOTION_FLAGS_mb)1u, 0);
-  v2->be_flag_4 |= 0x1000u;
-  v3 = SetObjSmd(
+  cModel::motionSet(obj3, (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x27]), 3u, 0, (MOTION_FLAGS_mb)1u, 0);
+  obj3->be_flag_4 |= 0x1000u;
+  obj4 = SetObjSmd(
          (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x28],
          (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x29],
          &pos,
          &pos,
          0x10u,
          1);
-  cModel::motionSet(v3, (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x2A]), 3u, 0, (MOTION_FLAGS_mb)1u, 0);
-  v3->be_flag_4 |= 0x1000u;
+  cModel::motionSet(obj4, (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x2A]), 3u, 0, (MOTION_FLAGS_mb)1u, 0);
+  obj4->be_flag_4 |= 0x1000u;
 }
 
 //======================================================================
@@ -76,12 +76,12 @@ void r137_DoorReplace()
 // 1.1.0 FO: 0x005AEBD0 | RVA: 0x005AF7D0 | VA: 0x009AF7D0 | code: same
 // address taken by: R137Init
 //======================================================================
-void __cdecl R137EventS00_mb()
+void R137EventS00_mb()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  uint8_t EmIdFromList; // al
-  Vec ang; // [esp+Ch] [ebp-1Ch] BYREF
-  Vec pos; // [esp+18h] [ebp-10h] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  uint8_t EmIdFromList;
+  Vec ang;
+  Vec pos;
 
   FadeSet(FADE_NO_SCENARIO, 0, 0xFF000000, 0, 0, 0);
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
@@ -114,8 +114,6 @@ void __cdecl R137EventS00_mb()
   MovDemoSet(0);
   SceAtExecRoomJump(0x51Fu, &pos, &ang, 0, 2);
 }
-// E7D7F8: using guessed type int dword_E7D7F8;
-// E7D7FC: using guessed type int dword_E7D7FC;
 
 //======================================================================
 // Evt_R11FS00_Func_R137
@@ -123,31 +121,31 @@ void __cdecl R137EventS00_mb()
 // 1.1.0 FO: 0x005AED90 | RVA: 0x005AF990 | VA: 0x009AF990 | code: same
 // address taken by: R137Init
 //======================================================================
-void __cdecl Evt_R11FS00_Func_R137(Event *pEvent)
+void Evt_R11FS00_Func_R137(Event *pEvent)
 {
-  Event *v1; // esi
-  float NowFrame_98; // [esp+4h] [ebp-4h] BYREF
+  Event *event;
+  float NowFrame;
 
-  v1 = pEvent;
+  event = pEvent;
   switch ( pEvent->FuncType_F0 )
   {
-    case 0u:
+    case 0:
       pG->Flags_ROOM_0_174[0] &= ~0x80000000;
       SmdSetTrans(1, 0);
       SmdSetTrans(2, 0);
       break;
-    case 1u:
+    case 1:
       if ( pEvent->NowCut_A0 < 5 )
       {
-        NowFrame_98 = pEvent->NowFrame_98;
-        if ( FixedFrame::operator==(&NowFrame_98, 0) )
+        NowFrame = pEvent->NowFrame_98;
+        if ( FixedFrame::operator==(&NowFrame, 0) )
         {
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evm7000", 0, 0) )
+          if ( Event::GetMod(event, (uint32_t *)&pEvent, "evm7000", 0, 0) )
           {
             Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
             pEvent->be_flag_4 &= ~2u;
           }
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evm8300", 0, 0) )
+          if ( Event::GetMod(event, (uint32_t *)&pEvent, "evm8300", 0, 0) )
           {
             Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
             pEvent->be_flag_4 |= 2u;
@@ -156,50 +154,50 @@ void __cdecl Evt_R11FS00_Func_R137(Event *pEvent)
       }
       else
       {
-        NowFrame_98 = pEvent->NowFrame_98;
-        if ( FixedFrame::operator==(&NowFrame_98, 0) )
+        NowFrame = pEvent->NowFrame_98;
+        if ( FixedFrame::operator==(&NowFrame, 0) )
         {
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evm7000", 0, 0) )
+          if ( Event::GetMod(event, (uint32_t *)&pEvent, "evm7000", 0, 0) )
           {
             Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
             pEvent->be_flag_4 |= 2u;
           }
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evm8300", 0, 0) )
+          if ( Event::GetMod(event, (uint32_t *)&pEvent, "evm8300", 0, 0) )
           {
             Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
             pEvent->be_flag_4 &= ~2u;
           }
         }
       }
-      switch ( v1->NowCut_A0 )
+      switch ( event->NowCut_A0 )
       {
         case 0:
-          NowFrame_98 = v1->NowFrame_98;
-          if ( FixedFrame::operator==(&NowFrame_98, 0) )
+          NowFrame = event->NowFrame_98;
+          if ( FixedFrame::operator==(&NowFrame, 0) )
           {
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evm7000", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "evm7000", 0, 0) )
               pEvent->be_flag_4 |= 0x10u;
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evm8300", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "evm8300", 0, 0) )
             {
               Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
               pEvent->be_flag_4 |= 2u;
               pEvent->be_flag_4 |= 0x10u;
             }
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evm0500", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "evm0500", 0, 0) )
             {
               Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
               pEvent->be_flag_4 |= 2u;
               pEvent->be_flag_4 |= 0x80u;
             }
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evm8400", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "evm8400", 0, 0) )
             {
               Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
               pEvent->be_flag_4 |= 2u;
               pEvent->be_flag_4 |= 0x80u;
             }
           }
-          NowFrame_98 = v1->NowFrame_98;
-          if ( FixedFrame::operator>=(&NowFrame_98, 2) )
+          NowFrame = event->NowFrame_98;
+          if ( FixedFrame::operator>=(&NowFrame, 2) )
           {
             if ( !dword_E7D7FC )
             {
@@ -209,39 +207,36 @@ void __cdecl Evt_R11FS00_Func_R137(Event *pEvent)
           }
           break;
         case 3:
-          NowFrame_98 = v1->NowFrame_98;
-          if ( FixedFrame::operator==(&NowFrame_98, 0xA0) )
+          NowFrame = event->NowFrame_98;
+          if ( FixedFrame::operator==(&NowFrame, 0xA0) )
             j_j_FadeSet(2, 7u, 0);
           break;
         case 4:
-          NowFrame_98 = v1->NowFrame_98;
-          if ( FixedFrame::operator==(&NowFrame_98, 0) )
+          NowFrame = event->NowFrame_98;
+          if ( FixedFrame::operator==(&NowFrame, 0) )
             FadeSet_0(2, 0x19u, 0);
           break;
         case 0x11:
-          NowFrame_98 = v1->NowFrame_98;
-          if ( FixedFrame::operator==(&NowFrame_98, 2) )
+          NowFrame = event->NowFrame_98;
+          if ( FixedFrame::operator==(&NowFrame, 2) )
             byte_E7D807 = 1;
           break;
         default:
           return;
       }
       break;
-    case 2u:
+    case 2:
       SmdSetTrans(1, 1);
       SmdSetTrans(2, 1);
       byte_E7D807 = 0;
       break;
-    case 3u:
+    case 3:
       dword_E7D7F8 = 1;
       break;
     default:
       return;
   }
 }
-// E7D7F8: using guessed type int dword_E7D7F8;
-// E7D7FC: using guessed type int dword_E7D7FC;
-// E7D807: using guessed type char byte_E7D807;
 
 //======================================================================
 // Evt_R11FS01_Func_R137
@@ -249,26 +244,26 @@ void __cdecl Evt_R11FS00_Func_R137(Event *pEvent)
 // 1.1.0 FO: 0x005AF1C0 | RVA: 0x005AFDC0 | VA: 0x009AFDC0 | code: same
 // address taken by: R137Init
 //======================================================================
-void __cdecl Evt_R11FS01_Func_R137(Event *pEvent)
+void Evt_R11FS01_Func_R137(Event *pEvent)
 {
-  double NowFrame_98; // st7
-  int NowCut_A0; // eax
-  float pEventa; // [esp+8h] [ebp+8h]
-  float pEventb; // [esp+8h] [ebp+8h]
+  double NowFrame;
+  int NowCut;
+  float pEventa;
+  float pEventb;
 
   if ( pEvent->FuncType_F0 == 1 )
   {
-    NowFrame_98 = pEvent->NowFrame_98;
+    NowFrame = pEvent->NowFrame_98;
     pEventa = pG->deltaTime_70 + 0.0;
-    if ( pEventa > NowFrame_98 )
+    if ( pEventa > NowFrame )
     {
       pEventb = 0.0 - pG->deltaTime_70;
-      if ( pEventb < NowFrame_98 )
+      if ( pEventb < NowFrame )
       {
-        NowCut_A0 = pEvent->NowCut_A0;
-        if ( NowCut_A0 < 6 )
+        NowCut = pEvent->NowCut_A0;
+        if ( NowCut < 6 )
         {
-          if ( NowCut_A0 == 2 || NowCut_A0 == 4 || NowCut_A0 == 5 )
+          if ( NowCut == 2 || NowCut == 4 || NowCut == 5 )
           {
             SmdSetTrans(0xE, 0);
             SmdSetTrans(0xD, 0);
@@ -294,22 +289,22 @@ void __cdecl Evt_R11FS01_Func_R137(Event *pEvent)
 // 1.1.0 FO: 0x005AF2C0 | RVA: 0x005AFEC0 | VA: 0x009AFEC0 | code: same
 // address taken by: R137Init
 //======================================================================
-void __cdecl Evt_R11FS02_Func_R137(Event *pEvent)
+void Evt_R11FS02_Func_R137(Event *pEvent)
 {
-  Event *v1; // esi
-  float NowFrame_98; // [esp+4h] [ebp-4h] BYREF
+  Event *event;
+  float NowFrame;
 
-  v1 = pEvent;
+  event = pEvent;
   if ( pEvent->FuncType_F0 == 1 )
   {
     switch ( pEvent->NowCut_A0 )
     {
       case 0:
-        NowFrame_98 = pEvent->NowFrame_98;
-        if ( FixedFrame::operator==(&NowFrame_98, 0) && Event::GetMod(v1, (uint32_t *)&pEvent, "et1200", 0, 0) )
+        NowFrame = pEvent->NowFrame_98;
+        if ( FixedFrame::operator==(&NowFrame, 0) && Event::GetMod(event, (uint32_t *)&pEvent, "et1200", 0, 0) )
           pEvent->be_flag_4 |= 0x10u;
-        NowFrame_98 = v1->NowFrame_98;
-        if ( NowFrame_98 >= 2.0 && !dword_E7D7FC )
+        NowFrame = event->NowFrame_98;
+        if ( NowFrame >= 2.0 && !dword_E7D7FC )
         {
           FadeSet_0(2, 5u, 0);
           FadeSet_0(1, 5u, 0);
@@ -317,18 +312,18 @@ void __cdecl Evt_R11FS02_Func_R137(Event *pEvent)
         }
         break;
       case 7:
-        NowFrame_98 = pEvent->NowFrame_98;
-        if ( FixedFrame::operator==(&NowFrame_98, 0) && Event::GetMod(v1, (uint32_t *)&pEvent, "wep0200", 0, 0) )
+        NowFrame = pEvent->NowFrame_98;
+        if ( FixedFrame::operator==(&NowFrame, 0) && Event::GetMod(event, (uint32_t *)&pEvent, "wep0200", 0, 0) )
           pEvent->be_flag_4 &= ~2u;
         break;
       case 8:
-        NowFrame_98 = pEvent->NowFrame_98;
-        if ( FixedFrame::operator==(&NowFrame_98, 0) && Event::GetMod(v1, (uint32_t *)&pEvent, "wep0200", 0, 0) )
+        NowFrame = pEvent->NowFrame_98;
+        if ( FixedFrame::operator==(&NowFrame, 0) && Event::GetMod(event, (uint32_t *)&pEvent, "wep0200", 0, 0) )
           pEvent->be_flag_4 |= 2u;
         break;
       case 0xB:
-        NowFrame_98 = pEvent->NowFrame_98;
-        if ( FixedFrame::operator==(&NowFrame_98, 0) )
+        NowFrame = pEvent->NowFrame_98;
+        if ( FixedFrame::operator==(&NowFrame, 0) )
         {
           EffectEspDelete(ESP_CORE_FLAG_EVENT_EFFECT|ESP_CORE_FLAG_NO_SUSPEND, 3u, 0, 0);
           EffectEspgenDelete(ESP_CORE_FLAG_EVENT_EFFECT|ESP_CORE_FLAG_NO_SUSPEND, 3u, 0);
@@ -342,7 +337,6 @@ void __cdecl Evt_R11FS02_Func_R137(Event *pEvent)
     }
   }
 }
-// E7D7FC: using guessed type int dword_E7D7FC;
 
 //======================================================================
 // Evt_R11FS10_Func_R137
@@ -350,20 +344,20 @@ void __cdecl Evt_R11FS02_Func_R137(Event *pEvent)
 // 1.1.0 FO: 0x005AF520 | RVA: 0x005B0120 | VA: 0x009B0120 | code: same
 // address taken by: R137Init
 //======================================================================
-void __cdecl Evt_R11FS10_Func_R137(Event *pEvent)
+void Evt_R11FS10_Func_R137(Event *pEvent)
 {
-  Event *v1; // esi
-  float NowFrame_98; // [esp+4h] [ebp-4h] BYREF
+  Event *event;
+  float NowFrame;
 
-  v1 = pEvent;
+  event = pEvent;
   if ( pEvent->FuncType_F0 == 1 && !pEvent->NowCut_A0 )
   {
-    NowFrame_98 = pEvent->NowFrame_98;
-    if ( FixedFrame::operator==(&NowFrame_98, 0) )
+    NowFrame = pEvent->NowFrame_98;
+    if ( FixedFrame::operator==(&NowFrame, 0) )
     {
-      if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evm3500", 0, 0) )
+      if ( Event::GetMod(event, (uint32_t *)&pEvent, "evm3500", 0, 0) )
         LOBYTE(pEvent[1].MaxCut_A4) = 2;
-      if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evm0600", 0, 0) )
+      if ( Event::GetMod(event, (uint32_t *)&pEvent, "evm0600", 0, 0) )
         pEvent->be_flag_4 |= 0x10u;
     }
   }
@@ -375,17 +369,17 @@ void __cdecl Evt_R11FS10_Func_R137(Event *pEvent)
 // 1.1.0 FO: 0x005AF5C0 | RVA: 0x005B01C0 | VA: 0x009B01C0 | code: same
 // address taken by: R137Init
 //======================================================================
-void __cdecl Evt_R11FS11_Func_R137(Event *pEvent)
+void Evt_R11FS11_Func_R137(Event *pEvent)
 {
-  Event *v1; // esi
+  Event *event;
 
-  v1 = pEvent;
+  event = pEvent;
   if ( pEvent->FuncType_F0 == 1 )
   {
     pEvent = (Event *)LODWORD(pEvent->NowFrame_98);
     if ( FixedFrame::operator==((float *)&pEvent, 0) )
     {
-      if ( v1->NowCut_A0 == 2 )
+      if ( event->NowCut_A0 == 2 )
       {
         SmdSetTrans(0xE, 0);
         SmdSetTrans(0xD, 0);
@@ -403,9 +397,9 @@ void __cdecl Evt_R11FS11_Func_R137(Event *pEvent)
         SmdSetTrans(0x12, 1);
       }
     }
-    if ( v1->NowCut_A0 == 2 )
+    if ( event->NowCut_A0 == 2 )
     {
-      pEvent = (Event *)LODWORD(v1->NowFrame_98);
+      pEvent = (Event *)LODWORD(event->NowFrame_98);
       if ( FixedFrame::operator==((float *)&pEvent, 0) )
         EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 7u, ESP_CORE_FLAG_NO_SUSPEND, 0, 0, 0);
     }
@@ -428,13 +422,13 @@ void __cdecl Evt_R11FS11_Func_R137(Event *pEvent)
 // 1.1.0 FO: 0x005AF740 | RVA: 0x005B0340 | VA: 0x009B0340 | code: same
 // address taken by: prologSt1
 //======================================================================
-void __cdecl R137Init()
+void R137Init()
 {
-  BOOL RoomEtcWindow; // eax
-  R137_WORK_mb *v1; // ecx
-  cEmHit *v2; // eax
-  Vec pPos; // [esp+4h] [ebp-1Ch] BYREF
-  Vec argC; // [esp+10h] [ebp-10h] BYREF
+  BOOL RoomEtcWindow;
+  R137_WORK_mb *r137Work;
+  cEmHit *emHit;
+  Vec pPos;
+  Vec argC;
 
   dword_E7D7FC = 0;
   dword_E7D7F8 = 0;
@@ -450,17 +444,17 @@ void __cdecl R137Init()
   SmdSetTrans(0x16, 0);
   SceAtSetEnable(8u, 0);
   RoomEtcWindow = getRoomEtcWindow(0xBu, &g_R137_work->emWindowPtr_1C, 1);
-  v1 = g_R137_work;
+  r137Work = g_R137_work;
   if ( RoomEtcWindow )
   {
     cEmWindow::SetEnableDamage(g_R137_work->emWindowPtr_1C, 0);
     cEmWindow::SetEtcFlag(g_R137_work->emWindowPtr_1C, EtfNonBreak, 1);
     cEmWindow::SetEnableFence(g_R137_work->emWindowPtr_1C, 0, TargetAll);
-    v1 = g_R137_work;
+    r137Work = g_R137_work;
     g_R137_work->emWindowPtr_1C->be_flag_4 &= ~2u;
-    v1->emWindowPtr_1C->hp_324 = 0;
+    r137Work->emWindowPtr_1C->hp_324 = 0;
   }
-  if ( !getRoomEtcDram(9u, &v1->emBarrelPtr_18, 1) )
+  if ( !getRoomEtcDram(9u, &r137Work->emBarrelPtr_18, 1) )
     SceAtSetEnable(7u, 0);
   SeAtSetOnOff(0, 0);
   SeAtSetOnOff(1u, 0);
@@ -470,21 +464,19 @@ void __cdecl R137Init()
   argC.x = 0.0;
   argC.y = -0.49000001;
   argC.z = 0.0;
-  v2 = SetEmHit(
+  emHit = SetEmHit(
          (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x2B],
          (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x2C],
          &pPos,
          &argC,
          2u);
-  if ( v2 )
+  if ( emHit )
     cEmHit::setBeetle(
-      v2,
+      emHit,
       (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x2D]),
       (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x2F]),
       (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x2E]));
 }
-// E7D7F8: using guessed type int dword_E7D7F8;
-// E7D7FC: using guessed type int dword_E7D7FC;
 
 //======================================================================
 // dynInit_flt_E7D800_plusPi_702920
@@ -497,6 +489,4 @@ void dynInit_flt_E7D800_plusPi_702920()
 {
   flt_E7D800 = flt_82E6C8 + 3.141592741012573;
 }
-// 82E6C8: using guessed type float flt_82E6C8;
-// E7D800: using guessed type float flt_E7D800;
 

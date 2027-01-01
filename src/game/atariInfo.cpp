@@ -9,8 +9,9 @@
 // FO: 0x00027D60 | RVA: 0x00028960 | VA: 0x00428960 | address: VERIFIED
 // 1.1.0 FO: 0x00027E30 | RVA: 0x00028A30 | VA: 0x00428A30 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cAtariInfo::on(cAtariInfo *this)
+void cAtariInfo::on(cAtariInfo *this)
 {
   this->m_flag_1A |= SAT_SCA_ENABLE|SAT_OBA_ENABLE;
 }
@@ -20,8 +21,9 @@ void __thiscall cAtariInfo::on(cAtariInfo *this)
 // FO: 0x00027D70 | RVA: 0x00028970 | VA: 0x00428970 | address: VERIFIED
 // 1.1.0 FO: 0x00027E40 | RVA: 0x00028A40 | VA: 0x00428A40 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cAtariInfo::onSca(cAtariInfo *this)
+void cAtariInfo::onSca(cAtariInfo *this)
 {
   this->m_flag_1A |= SAT_SCA_ENABLE;
 }
@@ -31,8 +33,9 @@ void __thiscall cAtariInfo::onSca(cAtariInfo *this)
 // FO: 0x00027D80 | RVA: 0x00028980 | VA: 0x00428980 | address: VERIFIED
 // 1.1.0 FO: 0x00027E50 | RVA: 0x00028A50 | VA: 0x00428A50 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cAtariInfo::offSca(cAtariInfo *this)
+void cAtariInfo::offSca(cAtariInfo *this)
 {
   this->m_flag_1A &= ~SAT_SCA_ENABLE;
 }
@@ -42,8 +45,9 @@ void __thiscall cAtariInfo::offSca(cAtariInfo *this)
 // FO: 0x00027D90 | RVA: 0x00028990 | VA: 0x00428990 | address: VERIFIED
 // 1.1.0 FO: 0x00027E60 | RVA: 0x00028A60 | VA: 0x00428A60 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cAtariInfo::offOba(cAtariInfo *this)
+void cAtariInfo::offOba(cAtariInfo *this)
 {
   this->m_flag_1A &= ~SAT_OBA_ENABLE;
 }
@@ -53,8 +57,9 @@ void __thiscall cAtariInfo::offOba(cAtariInfo *this)
 // FO: 0x0009DFA0 | RVA: 0x0009EBA0 | VA: 0x0049EBA0 | address: VERIFIED
 // 1.1.0 FO: 0x0009E060 | RVA: 0x0009EC60 | VA: 0x0049EC60 | code: same
 // called by: SetEmBarred
+// call: __thiscall
 //======================================================================
-void __thiscall cAtariInfo::init(
+void cAtariInfo::init(
         cAtariInfo *this,
         float ox,
         float oy,
@@ -75,8 +80,9 @@ void __thiscall cAtariInfo::init(
 // FO: 0x001945C0 | RVA: 0x001951C0 | VA: 0x005951C0 | address: VERIFIED
 // 1.1.0 FO: 0x001946A0 | RVA: 0x001952A0 | VA: 0x005952A0 | code: same
 // called by: cModel::cModel, cameraHitCheck
+// call: __thiscall
 //======================================================================
-cAtariInfo *__thiscall cAtariInfo::cAtariInfo(cAtariInfo *this)
+cAtariInfo *cAtariInfo::cAtariInfo(cAtariInfo *this)
 {
   bzero(this, 0x4Cu);
   return this;
@@ -87,8 +93,9 @@ cAtariInfo *__thiscall cAtariInfo::cAtariInfo(cAtariInfo *this)
 // FO: 0x001945E0 | RVA: 0x001951E0 | VA: 0x005951E0 | address: VERIFIED
 // 1.1.0 FO: 0x001946C0 | RVA: 0x001952C0 | VA: 0x005952C0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cAtariInfo::init2(
+void cAtariInfo::init2(
         cAtariInfo *this,
         float a2,
         float a3,
@@ -122,8 +129,9 @@ void __thiscall cAtariInfo::init2(
 // FO: 0x00194660 | RVA: 0x00195260 | VA: 0x00595260 | address: VERIFIED
 // 1.1.0 FO: 0x00194740 | RVA: 0x00195340 | VA: 0x00595340 | code: same
 // called by: R202Init, R224Init, R502_SwitchElevatorState, SetBar, SetBarrel, SetBox, SetBull, SetDoor (+74 more)
+// call: __thiscall
 //======================================================================
-void __thiscall cAtariInfo::init0(
+void cAtariInfo::init0(
         cAtariInfo *this,
         float ox,
         float oy,
@@ -157,10 +165,11 @@ void __thiscall cAtariInfo::init0(
 // FO: 0x001946E0 | RVA: 0x001952E0 | VA: 0x005952E0 | address: VERIFIED
 // 1.1.0 FO: 0x001947C0 | RVA: 0x001953C0 | VA: 0x005953C0 | code: same
 // called by: EndPlDamage, EndSubDamage, cEm2c::move, cEm2d::move, cEm39::move, cSubChar::moveBehind, em2b_R1_Die_Event, em39_R1_Knife4Atk (+25 more)
+// call: __thiscall
 //======================================================================
-void __thiscall cAtariInfo::set(cAtariInfo *this, float rs, float ro, int h)
+void cAtariInfo::set(cAtariInfo *this, float rs, float ro, int h)
 {
-  int v4; // eax
+  int v4;
 
   LOWORD(v4) = h;
   if ( h < 0 )
@@ -188,24 +197,25 @@ LABEL_3:
 // FO: 0x00194740 | RVA: 0x00195340 | VA: 0x00595340 | address: VERIFIED
 // 1.1.0 FO: 0x00194820 | RVA: 0x00195420 | VA: 0x00595420 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cAtariInfo::add(cAtariInfo *this, cAtariInfo *pAt)
+void cAtariInfo::add(cAtariInfo *this, cAtariInfo *pAt)
 {
-  cAtariInfo **p_m_pList_48; // eax
-  cAtariInfo *v3; // ecx
-  bool v4; // zf
+  cAtariInfo **p_m_pList;
+  cAtariInfo *atariInfo;
+  bool flag;
 
-  p_m_pList_48 = &this->m_pList_48;
+  p_m_pList = &this->m_pList_48;
   if ( this->m_pList_48 )
   {
     do
     {
-      v3 = *p_m_pList_48;
-      v4 = (*p_m_pList_48)->m_pList_48 == 0;
-      p_m_pList_48 = &(*p_m_pList_48)->m_pList_48;
+      atariInfo = *p_m_pList;
+      flag = (*p_m_pList)->m_pList_48 == 0;
+      p_m_pList = &(*p_m_pList)->m_pList_48;
     }
-    while ( !v4 );
-    v3->m_pList_48 = pAt;
+    while ( !flag );
+    atariInfo->m_pList_48 = pAt;
   }
   else
   {
@@ -218,17 +228,18 @@ void __thiscall cAtariInfo::add(cAtariInfo *this, cAtariInfo *pAt)
 // FO: 0x00194780 | RVA: 0x00195380 | VA: 0x00595380 | address: VERIFIED
 // 1.1.0 FO: 0x00194860 | RVA: 0x00195460 | VA: 0x00595460 | code: same
 // called by: cSatMgr::checkAir, cSatMgr::scrAtCheckSphere, cSatMgr::scrAtCheckSphereAir
+// call: __thiscall
 //======================================================================
-void __thiscall cAtariInfo::getSpeedVector(cAtariInfo *this, cModel *pMod, Vec *pos_old, Vec *pos)
+void cAtariInfo::getSpeedVector(cAtariInfo *this, cModel *pMod, Vec *pos_old, Vec *pos)
 {
-  int16_t m_parts_no_18; // ax
-  cParts *PartsPtr; // [esp+Ch] [ebp-18h]
-  Vec b; // [esp+14h] [ebp-10h] BYREF
+  int16_t parts_no;
+  cParts *PartsPtr;
+  Vec b;
 
-  m_parts_no_18 = this->m_parts_no_18;
-  if ( m_parts_no_18 )
+  parts_no = this->m_parts_no_18;
+  if ( parts_no )
   {
-    PartsPtr = cModel::getPartsPtr(pMod, m_parts_no_18 - 1);
+    PartsPtr = cModel::getPartsPtr(pMod, parts_no - 1);
     b.x = this->m_offset_0.x;
     b.y = this->m_offset_0.y;
     b.z = this->m_offset_0.z;
@@ -254,21 +265,22 @@ void __thiscall cAtariInfo::getSpeedVector(cAtariInfo *this, cModel *pMod, Vec *
 // FO: 0x001948D0 | RVA: 0x001954D0 | VA: 0x005954D0 | address: VERIFIED
 // 1.1.0 FO: 0x001949B0 | RVA: 0x001955B0 | VA: 0x005955B0 | code: same
 // called by: cEm09::move, cEm10::move, cEm18::move, cEm21::move, cEm22::move, cEm23::move, cEm24::move, cEm25::move (+41 more)
+// call: __thiscall
 //======================================================================
-void __thiscall cAtariInfo::move(cAtariInfo *this)
+void cAtariInfo::move(cAtariInfo *this)
 {
-  int m_hokan_24; // eax
-  double v2; // st7
-  double m_radius_n_1C; // st6
+  int hokan;
+  double hokan2;
+  double radius_n;
 
-  m_hokan_24 = this->m_hokan_24;
-  if ( (_WORD)m_hokan_24 )
+  hokan = this->m_hokan_24;
+  if ( (uint16_t)hokan )
   {
-    v2 = (double)m_hokan_24;
-    m_radius_n_1C = this->m_radius_n_1C;
-    this->m_hokan_24 = m_hokan_24 - 1;
-    this->m_radius_C = (m_radius_n_1C - this->m_radius_C) / v2 + this->m_radius_C;
-    this->m_radius2_10 = (this->m_radius2_n_20 - this->m_radius2_10) / v2 + this->m_radius2_10;
+    hokan2 = (double)hokan;
+    radius_n = this->m_radius_n_1C;
+    this->m_hokan_24 = hokan - 1;
+    this->m_radius_C = (radius_n - this->m_radius_C) / hokan2 + this->m_radius_C;
+    this->m_radius2_10 = (this->m_radius2_n_20 - this->m_radius2_10) / hokan2 + this->m_radius2_10;
   }
 }
 
@@ -277,8 +289,9 @@ void __thiscall cAtariInfo::move(cAtariInfo *this)
 // FO: 0x00194920 | RVA: 0x00195520 | VA: 0x00595520 | address: VERIFIED
 // 1.1.0 FO: 0x00194A00 | RVA: 0x00195600 | VA: 0x00595600 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cAtariInfo::connect(cAtariInfo *this, cModel *pModS)
+void cAtariInfo::connect(cAtariInfo *this, cModel *pModS)
 {
   pModS->atari_2B4.m_flag_1A &= ~(SAT_SCA_ENABLE|SAT_OBA_ENABLE);
   this->m_pMod_28 = pModS;
@@ -289,18 +302,19 @@ void __thiscall cAtariInfo::connect(cAtariInfo *this, cModel *pModS)
 // FO: 0x00194940 | RVA: 0x00195540 | VA: 0x00595540 | address: VERIFIED
 // 1.1.0 FO: 0x00194A20 | RVA: 0x00195620 | VA: 0x00595620 | code: same
 // called by: At_em_sphere_rect_ck, At_em_sphere_sphere_ck, EmAtCheck
+// call: __thiscall
 //======================================================================
-void __thiscall cAtariInfo::getPos(cAtariInfo *this, cModel *pMod, Vec *pos)
+void cAtariInfo::getPos(cAtariInfo *this, cModel *pMod, Vec *pos)
 {
-  int16_t m_parts_no_18; // ax
-  cParts *PartsPtr; // eax
-  Vec b; // [esp+Ch] [ebp-10h] BYREF
+  int16_t parts_no;
+  cParts *PartsPtr;
+  Vec b;
 
   RotVector(&this->m_offset_0, &pMod->ang_A0, &b);
-  m_parts_no_18 = this->m_parts_no_18;
-  if ( m_parts_no_18 )
+  parts_no = this->m_parts_no_18;
+  if ( parts_no )
   {
-    PartsPtr = cModel::getPartsPtr(pMod, m_parts_no_18 - 1);
+    PartsPtr = cModel::getPartsPtr(pMod, parts_no - 1);
     PSVECAdd(&PartsPtr->world_70, &b, pos);
   }
   else
@@ -314,23 +328,24 @@ void __thiscall cAtariInfo::getPos(cAtariInfo *this, cModel *pMod, Vec *pos)
 // FO: 0x001949E0 | RVA: 0x001955E0 | VA: 0x005955E0 | address: VERIFIED
 // 1.1.0 FO: 0x00194AC0 | RVA: 0x001956C0 | VA: 0x005956C0 | code: same
 // called by: EmCatchPLSet, EmCatchSubSet, EndPlDamage, EndSubDamage, R208_moveObject_49F750, R334_playerDamageMotion_426470, R502_SwitchElevatorState, R518_setPosAng_3C2540 (+56 more)
+// call: __thiscall
 //======================================================================
-void __thiscall cAtariInfo::setPriority(cAtariInfo *this, PRIORITY pri)
+void cAtariInfo::setPriority(cAtariInfo *this, PRIORITY pri)
 {
-  SAT_TYPE m_flag_1A; // ax
+  SAT_TYPE flag;
 
   this->m_flag_1A &= ~(SAT_OBJ_ADJ_CANCEL1|SAT_OBJ_ADJ_CANCEL2|SAT_OBJ_ADJ_CANCEL3);
-  m_flag_1A = this->m_flag_1A;
+  flag = this->m_flag_1A;
   switch ( pri )
   {
     case PRI_LV1:
-      this->m_flag_1A = m_flag_1A | SAT_OBJ_ADJ_CANCEL1;
+      this->m_flag_1A = flag | SAT_OBJ_ADJ_CANCEL1;
       break;
     case PRI_LV2:
-      this->m_flag_1A = m_flag_1A | SAT_OBJ_ADJ_CANCEL2;
+      this->m_flag_1A = flag | SAT_OBJ_ADJ_CANCEL2;
       break;
     case PRI_LV3:
-      this->m_flag_1A = m_flag_1A | SAT_OBJ_ADJ_CANCEL3;
+      this->m_flag_1A = flag | SAT_OBJ_ADJ_CANCEL3;
       break;
   }
 }
@@ -340,8 +355,9 @@ void __thiscall cAtariInfo::setPriority(cAtariInfo *this, PRIORITY pri)
 // FO: 0x00194A30 | RVA: 0x00195630 | VA: 0x00595630 | address: VERIFIED
 // 1.1.0 FO: 0x00194B10 | RVA: 0x00195710 | VA: 0x00595710 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cAtariInfo::init3(
+void cAtariInfo::init3(
         cAtariInfo *this,
         cModel *pMod,
         float ox,
@@ -355,9 +371,9 @@ void __thiscall cAtariInfo::init3(
         uint16_t hokan,
         uint16_t f)
 {
-  cAtariInfo **p_m_pList_48; // eax
-  cAtariInfo *v13; // edx
-  bool v14; // zf
+  cAtariInfo **p_m_pList;
+  cAtariInfo *atariInfo;
+  bool flag;
 
   this->m_offset_0.x = ox;
   this->m_parts_no_18 = pno;
@@ -369,7 +385,7 @@ void __thiscall cAtariInfo::init3(
   this->m_radius_C = rs;
   this->m_flag_1A = f | SAT_SCA_ENABLE|SAT_OBA_ENABLE;
   this->m_radius2_n_20 = ro;
-  p_m_pList_48 = &pMod->atari_2B4.m_pList_48;
+  p_m_pList = &pMod->atari_2B4.m_pList_48;
   this->m_radius2_10 = ro;
   this->m_pList_48 = 0;
   this->m_radius3_2C = ra;
@@ -378,12 +394,12 @@ void __thiscall cAtariInfo::init3(
   {
     do
     {
-      v13 = *p_m_pList_48;
-      v14 = (*p_m_pList_48)->m_pList_48 == 0;
-      p_m_pList_48 = &(*p_m_pList_48)->m_pList_48;
+      atariInfo = *p_m_pList;
+      flag = (*p_m_pList)->m_pList_48 == 0;
+      p_m_pList = &(*p_m_pList)->m_pList_48;
     }
-    while ( !v14 );
-    v13->m_pList_48 = this;
+    while ( !flag );
+    atariInfo->m_pList_48 = this;
   }
   else
   {
@@ -396,60 +412,61 @@ void __thiscall cAtariInfo::init3(
 // FO: 0x00194AE0 | RVA: 0x001956E0 | VA: 0x005956E0 | address: VERIFIED
 // 1.1.0 FO: 0x00194BC0 | RVA: 0x001957C0 | VA: 0x005957C0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cAtariInfo::release(cAtariInfo *this, cModel *pModC)
+void cAtariInfo::release(cAtariInfo *this, cModel *pModC)
 {
-  cModel *m_pMod_28; // esi
-  int16_t m_parts_no_18; // ax
-  cModel *v5; // edi
-  cParts *PartsPtr; // eax
-  int16_t v7; // ax
-  cParts *v8; // eax
-  Vec dst; // [esp+18h] [ebp-4Ch] BYREF
-  Vec src; // [esp+24h] [ebp-40h] BYREF
-  Vec a; // [esp+30h] [ebp-34h] BYREF
-  Vec ab; // [esp+3Ch] [ebp-28h] BYREF
-  Vec pos1; // [esp+48h] [ebp-1Ch] BYREF
-  Vec b; // [esp+54h] [ebp-10h] BYREF
+  cModel *pMod;
+  int16_t parts_no;
+  cModel *model;
+  cParts *PartsPtr;
+  int16_t parts_no2;
+  cParts *part;
+  Vec dst;
+  Vec src;
+  Vec a;
+  Vec ab;
+  Vec pos1;
+  Vec b;
 
-  m_pMod_28 = this->m_pMod_28;
-  if ( m_pMod_28 )
+  pMod = this->m_pMod_28;
+  if ( pMod )
   {
-    m_pMod_28->atari_2B4.m_flag_1A |= SAT_SCA_ENABLE|SAT_OBA_ENABLE;
+    pMod->atari_2B4.m_flag_1A |= SAT_SCA_ENABLE|SAT_OBA_ENABLE;
     this->m_pMod_28 = 0;
     RotVector(&this->m_offset_0, &pModC->ang_A0, &b);
-    m_parts_no_18 = this->m_parts_no_18;
-    if ( m_parts_no_18 )
+    parts_no = this->m_parts_no_18;
+    if ( parts_no )
     {
-      v5 = pModC;
-      PartsPtr = cModel::getPartsPtr(pModC, m_parts_no_18 - 1);
+      model = pModC;
+      PartsPtr = cModel::getPartsPtr(pModC, parts_no - 1);
       PSVECAdd(&PartsPtr->world_70, &b, &ab);
     }
     else
     {
       PSVECAdd(&pModC->pos_94, &b, &ab);
-      v5 = pModC;
+      model = pModC;
     }
-    RotVector(&m_pMod_28->atari_2B4.m_offset_0, &m_pMod_28->ang_A0, &b);
-    v7 = m_pMod_28->atari_2B4.m_parts_no_18;
-    if ( v7 )
+    RotVector(&pMod->atari_2B4.m_offset_0, &pMod->ang_A0, &b);
+    parts_no2 = pMod->atari_2B4.m_parts_no_18;
+    if ( parts_no2 )
     {
-      v8 = cModel::getPartsPtr(m_pMod_28, v7 - 1);
-      PSVECAdd(&v8->world_70, &b, &pos1);
+      part = cModel::getPartsPtr(pMod, parts_no2 - 1);
+      PSVECAdd(&part->world_70, &b, &pos1);
     }
     else
     {
-      PSVECAdd(&m_pMod_28->pos_94, &b, &pos1);
+      PSVECAdd(&pMod->pos_94, &b, &pos1);
     }
-    if ( v5->pos_94.y > (double)ab.y )
-      ab.y = v5->pos_94.y + 250.0;
-    if ( m_pMod_28->pos_94.y > (double)pos1.y )
-      pos1.y = m_pMod_28->pos_94.y + 250.0;
+    if ( model->pos_94.y > (double)ab.y )
+      ab.y = model->pos_94.y + 250.0;
+    if ( pMod->pos_94.y > (double)pos1.y )
+      pos1.y = pMod->pos_94.y + 250.0;
     if ( cSatMgr::hitCheck(&SatMgr, &ab, &pos1, &a, &src, (SAT_TYPE)0, 0) )
     {
-      PSVECScale(&src, &dst, m_pMod_28->atari_2B4.m_radius2_10);
-      PSVECAdd(&a, &dst, &m_pMod_28->pos_94);
-      m_pMod_28->pos_94.y = cSatMgr::getFloor(&SatMgr, &m_pMod_28->pos_94, 0, 600.0, 100000.0, 0);
+      PSVECScale(&src, &dst, pMod->atari_2B4.m_radius2_10);
+      PSVECAdd(&a, &dst, &pMod->pos_94);
+      pMod->pos_94.y = cSatMgr::getFloor(&SatMgr, &pMod->pos_94, 0, 600.0, 100000.0, 0);
     }
   }
 }
@@ -461,7 +478,7 @@ void __thiscall cAtariInfo::release(cAtariInfo *this, cModel *pModC)
 // name: UNKNOWN
 // called by: nobody found
 //======================================================================
-_DWORD *__cdecl sub_195910(_DWORD *a1, int a2)
+uint32_t *sub_195910(uint32_t *a1, int a2)
 {
   *a1 |= a2;
   return a1;
@@ -473,7 +490,7 @@ _DWORD *__cdecl sub_195910(_DWORD *a1, int a2)
 // 1.1.0 FO: 0x00194E00 | RVA: 0x00195A00 | VA: 0x00595A00 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl Flags_STOP_SetFlag(int a1)
+void Flags_STOP_SetFlag(int a1)
 {
   pG->Flags_STOP_0_170 |= a1;
 }
@@ -483,8 +500,9 @@ void __cdecl Flags_STOP_SetFlag(int a1)
 // FO: 0x00194D40 | RVA: 0x00195940 | VA: 0x00595940 | address: VERIFIED
 // 1.1.0 FO: 0x00194E20 | RVA: 0x00195A20 | VA: 0x00595A20 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall get_dword_this_10_195A20(_DWORD *this)
+int get_dword_this_10_195A20(uint32_t *this)
 {
   return *(this + 4);
 }
@@ -508,8 +526,9 @@ int __thiscall field_set_4_195950(_DWORD *this, int a2)
 // FO: 0x00194D60 | RVA: 0x00195960 | VA: 0x00595960 | address: VERIFIED
 // 1.1.0 FO: 0x00194E40 | RVA: 0x00195A40 | VA: 0x00595A40 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall get_dword_this_24_195A40(_DWORD *this)
+int get_dword_this_24_195A40(uint32_t *this)
 {
   return *(this + 9);
 }
@@ -519,8 +538,9 @@ int __thiscall get_dword_this_24_195A40(_DWORD *this)
 // FO: 0x00194D70 | RVA: 0x00195970 | VA: 0x00595970 | address: VERIFIED
 // 1.1.0 FO: 0x00194E50 | RVA: 0x00195A50 | VA: 0x00595A50 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void *__thiscall THIS_PTR_ADDR_195A50(void *this)
+void *THIS_PTR_ADDR_195A50(void *this)
 {
   return this;
 }
@@ -530,8 +550,9 @@ void *__thiscall THIS_PTR_ADDR_195A50(void *this)
 // FO: 0x00194D90 | RVA: 0x00195990 | VA: 0x00595990 | address: VERIFIED
 // 1.1.0 FO: 0x00194E70 | RVA: 0x00195A70 | VA: 0x00595A70 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void *__thiscall THIS_PTR_ADDR_195A70(void *this)
+void *THIS_PTR_ADDR_195A70(void *this)
 {
   return this;
 }
@@ -542,8 +563,9 @@ void *__thiscall THIS_PTR_ADDR_195A70(void *this)
 // 1.1.0 FO: 0x00194E90 | RVA: 0x00195A90 | VA: 0x00595A90 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-char __thiscall field_set_0x26_1959B0(_BYTE *this, char a2)
+char field_set_0x26_1959B0(uint8_t *this, char a2)
 {
   *(this + 0x26) = a2;
   return a2;
@@ -554,8 +576,9 @@ char __thiscall field_set_0x26_1959B0(_BYTE *this, char a2)
 // FO: 0x00194DC0 | RVA: 0x001959C0 | VA: 0x005959C0 | address: VERIFIED
 // 1.1.0 FO: 0x00194EA0 | RVA: 0x00195AA0 | VA: 0x00595AA0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-char __thiscall get_bool_this_26_195AA0(_BYTE *this)
+char get_bool_this_26_195AA0(uint8_t *this)
 {
   return *(this + 0x26);
 }
@@ -566,8 +589,9 @@ char __thiscall get_bool_this_26_195AA0(_BYTE *this)
 // 1.1.0 FO: 0x00194EB0 | RVA: 0x00195AB0 | VA: 0x00595AB0 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall saveStopFlags_1959D0(_DWORD *this)
+void saveStopFlags_1959D0(uint32_t *this)
 {
   *(this + 0xA) = pG->Flags_STOP_0_170;
 }
@@ -578,10 +602,11 @@ void __thiscall saveStopFlags_1959D0(_DWORD *this)
 // 1.1.0 FO: 0x00194ED0 | RVA: 0x00195AD0 | VA: 0x00595AD0 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-Flags_STOP_0 __thiscall restoreStopFlags_1959F0(_DWORD *this)
+Flags_STOP_0 restoreStopFlags_1959F0(uint32_t *this)
 {
-  Flags_STOP_0 result; // eax
+  Flags_STOP_0 result;
 
   result = *(this + 0xA);
   pG->Flags_STOP_0_170 = result;

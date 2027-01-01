@@ -10,16 +10,16 @@
 // 1.1.0 FO: 0x005731B0 | RVA: 0x00573DB0 | VA: 0x00973DB0 | code: same
 // called by: HapGetTime, cCard::makeSaveData
 //======================================================================
-int __cdecl OSTicksToCalendarTime(_DWORD *a1)
+int OSTicksToCalendarTime(uint32_t *a1)
 {
-  int wMonth; // edx
-  int wDay; // eax
-  int wHour; // ecx
-  int wMinute; // edx
-  int wMilliseconds; // ecx
-  int wSecond; // eax
-  int wDayOfWeek; // edx
-  struct _SYSTEMTIME SystemTime; // [esp+4h] [ebp-14h] BYREF
+  int wMonth;
+  int wDay;
+  int wHour;
+  int wMinute;
+  int wMilliseconds;
+  int wSecond;
+  int wDayOfWeek;
+  struct _SYSTEMTIME SystemTime;
 
   GetLocalTime(&SystemTime);
   wMonth = SystemTime.wMonth;

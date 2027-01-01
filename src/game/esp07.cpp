@@ -13,8 +13,9 @@ float flt_857F8C; // weak | EXE VA 0x00C5470C (1.1.0: 0x00C57F8C) VERIFIED
 // FO: 0x001EA320 | RVA: 0x001EAF20 | VA: 0x005EAF20 | address: VERIFIED
 // 1.1.0 FO: 0x001EA450 | RVA: 0x001EB050 | VA: 0x005EB050 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEsp07 *__thiscall cEsp07::cEsp07(cEsp07 *this)
+cEsp07 *cEsp07::cEsp07(cEsp07 *this)
 {
   cEsp::cEsp(this);
   this->__vftable = &cEsp07::`vftable';
@@ -26,33 +27,34 @@ cEsp07 *__thiscall cEsp07::cEsp07(cEsp07 *this)
 // FO: 0x001EA350 | RVA: 0x001EAF50 | VA: 0x005EAF50 | address: VERIFIED
 // 1.1.0 FO: 0x001EA480 | RVA: 0x001EB080 | VA: 0x005EB080 | code: same
 // called by: Esp07_HitGnd, Esp07_HitGndLight
+// call: void __usercall Esp07_ChkGnd(cEsp07 *pEsp@<esi>, float height)
 //======================================================================
-void __usercall Esp07_ChkGnd(cEsp07 *pEsp@<esi>, float height)
+void Esp07_ChkGnd(cEsp07 *pEsp, float height)
 {
-  uint8_t SeType; // cl
-  uint32_t EstCall; // eax
-  float y; // ecx
-  float z; // edx
-  uint8_t GndEstNo; // al
-  unsigned int GndEstOwner; // ecx
-  uint8_t v8; // [esp-8h] [ebp-30h]
-  void *Core_pEm_8; // [esp-4h] [ebp-2Ch]
-  float v10; // [esp+8h] [ebp-20h]
-  float v11; // [esp+8h] [ebp-20h]
-  float v12; // [esp+8h] [ebp-20h]
-  Vec v; // [esp+Ch] [ebp-1Ch] BYREF
-  Vec pAng; // [esp+18h] [ebp-10h] BYREF
+  uint8_t SeType;
+  uint32_t EstCall;
+  float y;
+  float z;
+  uint8_t GndEstNo;
+  uint32_t GndEstOwner;
+  uint8_t Core_kind;
+  void *Core_pEm;
+  float Size_mul;
+  float pSVECMagRet;
+  float atan2fRet;
+  Vec v;
+  Vec pAng;
 
-  v10 = pEsp->m_Size_base_y_78 * 0.5 * pEsp->m_Size_mul_7C;
-  if ( height > pEsp->m_Pos_34.y - v10 )
+  Size_mul = pEsp->m_Size_base_y_78 * 0.5 * pEsp->m_Size_mul_7C;
+  if ( height > pEsp->m_Pos_34.y - Size_mul )
   {
-    pEsp->m_Pos_34.y = height + v10;
+    pEsp->m_Pos_34.y = height + Size_mul;
     if ( pEsp->m_Free.SeType )
     {
       PSVECSubtract(&pG->Camera_74.CamPoint_A4.Campos_0, &pEsp->m_Pos_34, &v);
-      v11 = PSVECMag(&v);
+      pSVECMagRet = PSVECMag(&v);
       SeType = pEsp->m_Free.SeType;
-      if ( SeType == 3 || v11 < 8000.0 )
+      if ( SeType == 3 || pSVECMagRet < 8000.0 )
         EspCallSeType(SeType, &pEsp->m_Pos_34);
     }
     EstCall = pEsp->m_Free.EstCall;
@@ -68,21 +70,21 @@ void __usercall Esp07_ChkGnd(cEsp07 *pEsp@<esi>, float height)
       {
         pAng.z = 0.0;
         pAng.x = 0.0;
-        v12 = atan2f(pEsp->m_Speed_40.z, pEsp->m_Speed_40.x);
-        pAng.y = v12;
+        atan2fRet = atan2f(pEsp->m_Speed_40.z, pEsp->m_Speed_40.x);
+        pAng.y = atan2fRet;
       }
       y = pEsp->m_Pos_34.y;
       z = pEsp->m_Pos_34.z;
       v.x = pEsp->m_Pos_34.x;
-      Core_pEm_8 = pEsp->m_Eff_core_4.Core_pEm_8;
+      Core_pEm = pEsp->m_Eff_core_4.Core_pEm_8;
       GndEstNo = pEsp->m_Free.GndEstNo;
       v.y = y;
       LOBYTE(y) = pEsp->m_Eff_core_4.Core_kind_2;
       v.y = height + 65.0;
-      v8 = LOBYTE(y);
+      Core_kind = LOBYTE(y);
       GndEstOwner = pEsp->m_Free.GndEstOwner;
       v.z = z;
-      EstSet_0(0, 0xFFFFFFFF, &v, &pAng, GndEstOwner, GndEstNo, pEsp->m_Eff_core_4.Core_flg_0, v8, Core_pEm_8, 0);
+      EstSet_0(0, 0xFFFFFFFF, &v, &pAng, GndEstOwner, GndEstNo, pEsp->m_Eff_core_4.Core_flg_0, Core_kind, Core_pEm, 0);
       EstCall = pEsp->m_Free.EstCall;
       if ( EstCall != 2 )
         goto LABEL_13;
@@ -112,17 +114,18 @@ LABEL_13:
 // FO: 0x001EA5D0 | RVA: 0x001EB1D0 | VA: 0x005EB1D0 | address: VERIFIED
 // 1.1.0 FO: 0x001EA700 | RVA: 0x001EB300 | VA: 0x005EB300 | code: same
 // called by: cEsp07::move
+// call: void __usercall Esp07_HitGndLight(cEsp07 *pEsp@<eax>)
 //======================================================================
-void __usercall Esp07_HitGndLight(cEsp07 *pEsp@<eax>)
+void Esp07_HitGndLight(cEsp07 *pEsp)
 {
-  uint32_t Flg; // eax
-  Vec *a3; // [esp+10h] [ebp-4h] BYREF
+  uint32_t Flg;
+  Vec *vec2;
 
   Flg = pEsp->m_Free.Flg;
   if ( (Flg & 2) == 0 )
   {
     pEsp->m_Free.Flg = Flg | 2;
-    pEsp->m_Free.GndHeight = cSatMgr::getFloor(&SatMgr, &pEsp->m_Pos_34, &a3, 600.0, 100000.0, 0);
+    pEsp->m_Free.GndHeight = cSatMgr::getFloor(&SatMgr, &pEsp->m_Pos_34, &vec2, 600.0, 100000.0, 0);
   }
   Esp07_ChkGnd(pEsp, pEsp->m_Free.GndHeight);
 }
@@ -132,13 +135,14 @@ void __usercall Esp07_HitGndLight(cEsp07 *pEsp@<eax>)
 // FO: 0x001EA650 | RVA: 0x001EB250 | VA: 0x005EB250 | address: VERIFIED
 // 1.1.0 FO: 0x001EA780 | RVA: 0x001EB380 | VA: 0x005EB380 | code: same
 // called by: cEsp07::move
+// call: void __usercall Esp07_HitGnd(cEsp07 *pEsp@<eax>)
 //======================================================================
-void __usercall Esp07_HitGnd(cEsp07 *pEsp@<eax>)
+void Esp07_HitGnd(cEsp07 *pEsp)
 {
-  Vec *a3; // [esp+10h] [ebp-8h] BYREF
-  float height; // [esp+14h] [ebp-4h]
+  Vec *vec2;
+  float height;
 
-  height = cSatMgr::getFloor(&SatMgr, &pEsp->m_Pos_34, &a3, 600.0, 100000.0, 0);
+  height = cSatMgr::getFloor(&SatMgr, &pEsp->m_Pos_34, &vec2, 600.0, 100000.0, 0);
   Esp07_ChkGnd(pEsp, height);
 }
 
@@ -147,27 +151,28 @@ void __usercall Esp07_HitGnd(cEsp07 *pEsp@<eax>)
 // FO: 0x001EA6B0 | RVA: 0x001EB2B0 | VA: 0x005EB2B0 | address: VERIFIED
 // 1.1.0 FO: 0x001EA7E0 | RVA: 0x001EB3E0 | VA: 0x005EB3E0 | code: same
 // called by: cEsp07::move
+// call: void __usercall Esp07_HitWall(cEsp07 *pEsp@<esi>)
 //======================================================================
-void __usercall Esp07_HitWall(cEsp07 *pEsp@<esi>)
+void Esp07_HitWall(cEsp07 *pEsp)
 {
-  Vec *p_m_Speed_40; // ebx
-  float y; // edx
-  float z; // eax
-  uint8_t SeType; // al
-  uint32_t EstCall; // eax
-  uint8_t WallEstNo; // dl
-  unsigned int WallEstOwner; // eax
-  float v8; // [esp+Ch] [ebp-50h]
-  float v9; // [esp+Ch] [ebp-50h]
-  float scale; // [esp+Ch] [ebp-50h]
-  Vec src; // [esp+10h] [ebp-4Ch] BYREF
-  Vec ab; // [esp+1Ch] [ebp-40h] BYREF
-  Vec v13; // [esp+28h] [ebp-34h] BYREF
-  Vec pCross; // [esp+34h] [ebp-28h] BYREF
-  Vec a; // [esp+40h] [ebp-1Ch] BYREF
-  Vec pAng; // [esp+4Ch] [ebp-10h] BYREF
+  Vec *p_m_Speed;
+  float y;
+  float z;
+  uint8_t SeType;
+  uint32_t EstCall;
+  uint8_t WallEstNo;
+  uint32_t WallEstOwner;
+  float atan2fRet;
+  float rootSumSquare3Ret;
+  float scale;
+  Vec src;
+  Vec ab;
+  Vec vec2;
+  Vec pCross;
+  Vec a;
+  Vec pAng;
 
-  p_m_Speed_40 = &pEsp->m_Speed_40;
+  p_m_Speed = &pEsp->m_Speed_40;
   PSVECAdd(&pEsp->m_Pos_34, &pEsp->m_Speed_40, &ab);
   if ( cSatMgr::hitCheck(&SatMgr, &pEsp->m_Pos_34, &ab, &pCross, &a, (SAT_TYPE)0, 0) )
   {
@@ -183,7 +188,7 @@ void __usercall Esp07_HitWall(cEsp07 *pEsp@<esi>)
     EstCall = pEsp->m_Free.EstCall;
     if ( EstCall == 1 || EstCall == 2 )
     {
-      if ( 0.0 == p_m_Speed_40->x && 0.0 == pEsp->m_Speed_40.z )
+      if ( 0.0 == p_m_Speed->x && 0.0 == pEsp->m_Speed_40.z )
       {
         pAng.z = 0.0;
         pAng.y = 0.0;
@@ -193,8 +198,8 @@ void __usercall Esp07_HitWall(cEsp07 *pEsp@<esi>)
       {
         pAng.z = 0.0;
         pAng.x = 0.0;
-        v8 = atan2f(pEsp->m_Speed_40.z, p_m_Speed_40->x);
-        pAng.y = v8;
+        atan2fRet = atan2f(pEsp->m_Speed_40.z, p_m_Speed->x);
+        pAng.y = atan2fRet;
       }
       if ( a.y <= 0.9800000190734863 )
       {
@@ -228,12 +233,12 @@ LABEL_14:
     }
     else
     {
-      v9 = RootSumSquare3(&pEsp->m_Speed_40);
-      v13.x = -a.x;
-      v13.y = -a.y;
-      v13.z = -a.z;
-      C_VECReflect(&pEsp->m_Speed_40, &v13, &src);
-      scale = pEsp->m_Free.RefRate.y * v9;
+      rootSumSquare3Ret = RootSumSquare3(&pEsp->m_Speed_40);
+      vec2.x = -a.x;
+      vec2.y = -a.y;
+      vec2.z = -a.z;
+      C_VECReflect(&pEsp->m_Speed_40, &vec2, &src);
+      scale = pEsp->m_Free.RefRate.y * rootSumSquare3Ret;
       PSVECScale(&src, &pEsp->m_Speed_40, scale);
       PSVECScale(&pEsp->m_Ang_plus_68, &pEsp->m_Ang_plus_68, -0.80000001);
     }
@@ -245,11 +250,12 @@ LABEL_14:
 // FO: 0x001EA8F0 | RVA: 0x001EB4F0 | VA: 0x005EB4F0 | address: VERIFIED
 // 1.1.0 FO: 0x001EAA20 | RVA: 0x001EB620 | VA: 0x005EB620 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEsp07::move(cEsp07 *this)
+void cEsp07::move(cEsp07 *this)
 {
-  uint32_t HitType; // eax
-  uint32_t v3; // eax
+  uint32_t HitType;
+  uint32_t v3;
 
   if ( cEsp::CommonMove(this) )
   {
@@ -289,29 +295,30 @@ void __thiscall cEsp07::move(cEsp07 *this)
 // FO: 0x001EA980 | RVA: 0x001EB580 | VA: 0x005EB580 | address: VERIFIED
 // 1.1.0 FO: 0x001EAAB0 | RVA: 0x001EB6B0 | VA: 0x005EB6B0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-BOOL __thiscall cEsp07::SetFreeWork(cEsp07 *this, cEspSeqTbl *pSeq, uint32_t *pRand_seed)
+BOOL cEsp07::SetFreeWork(cEsp07 *this, cEspSeqTbl *pSeq, uint32_t *pRand_seed)
 {
-  ESP07_WK *p_m_Free; // esi
-  unsigned int hitType_FC; // ecx
-  unsigned int estCall_FD; // edx
-  uint8_t seType_FD; // al
+  ESP07_WK *p_m_Free;
+  uint32_t hitType;
+  uint32_t estCall;
+  uint8_t seType;
 
   p_m_Free = &this->m_Free;
   this->m_Free.RefRate = pSeq->Vec0_D8;
   PSVECScale(&this->m_Free.RefRate, &this->m_Free.RefRate, 0.1);
-  *(_DWORD *)&p_m_Free->GndEstOwner = *(_DWORD *)pSeq->Work8;
-  hitType_FC = pSeq->hitType_FC;
-  p_m_Free->HitType = hitType_FC;
-  estCall_FD = pSeq->estCall_FD;
-  p_m_Free->EstCall = estCall_FD;
-  seType_FD = pSeq->seType_FD;
-  p_m_Free->SeType = seType_FD;
-  if ( hitType_FC < 3 )
+  *(uint32_t *)&p_m_Free->GndEstOwner = *(uint32_t *)pSeq->Work8;
+  hitType = pSeq->hitType_FC;
+  p_m_Free->HitType = hitType;
+  estCall = pSeq->estCall_FD;
+  p_m_Free->EstCall = estCall;
+  seType = pSeq->seType_FD;
+  p_m_Free->SeType = seType;
+  if ( hitType < 3 )
   {
-    if ( estCall_FD < 4 )
+    if ( estCall < 4 )
     {
-      if ( seType_FD < 4u )
+      if ( seType < 4u )
       {
         if ( !this->m_Life_max_B8 )
           this->m_Life_max_B8 = 0x80;
@@ -319,19 +326,19 @@ BOOL __thiscall cEsp07::SetFreeWork(cEsp07 *this, cEspSeqTbl *pSeq, uint32_t *pR
       }
       else
       {
-        cLog::err_nullsubver(0, 0, "ESP_07 : SeType[%d] is invalid.", seType_FD);
+        cLog::err_nullsubver(0, 0, "ESP_07 : SeType[%d] is invalid.", seType);
         return 0;
       }
     }
     else
     {
-      cLog::err_nullsubver(0, 0, "ESP_07 : EstCall[%x] is invalid.", estCall_FD);
+      cLog::err_nullsubver(0, 0, "ESP_07 : EstCall[%x] is invalid.", estCall);
       return 0;
     }
   }
   else
   {
-    cLog::err_nullsubver(0, 0, "ESP_07 : HitType[%x] is invalid.", hitType_FC);
+    cLog::err_nullsubver(0, 0, "ESP_07 : HitType[%x] is invalid.", hitType);
     return 0;
   }
 }
@@ -342,18 +349,18 @@ BOOL __thiscall cEsp07::SetFreeWork(cEsp07 *this, cEspSeqTbl *pSeq, uint32_t *pR
 // 1.1.0 FO: 0x001EAC00 | RVA: 0x001EB800 | VA: 0x005EB800 | code: same
 // address taken by: EffSetId
 //======================================================================
-cEsp *__cdecl Esp07_Create()
+cEsp *Esp07_Create()
 {
-  cEsp *v0; // eax
-  cEsp *v1; // esi
+  cEsp *esp;
+  cEsp *esp2;
 
-  v0 = cEsp::operator_new();
-  v1 = v0;
-  if ( !v0 )
+  esp = cEsp::operator_new();
+  esp2 = esp;
+  if ( !esp )
     return 0;
-  cEsp::cEsp(v0);
-  v1->__vftable = &cEsp07::`vftable';
-  return v1;
+  cEsp::cEsp(esp);
+  esp2->__vftable = &cEsp07::`vftable';
+  return esp2;
 }
 
 //======================================================================
@@ -362,8 +369,9 @@ cEsp *__cdecl Esp07_Create()
 // 1.1.0 FO: 0x001EAC40 | RVA: 0x001EB840 | VA: 0x005EB840 | code: same
 // GameCube name: cEsp07::~cEsp07
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEsp07 *__thiscall cEsp07::cEsp07_dtor(cEsp07 *this, char a2)
+cEsp07 *cEsp07::cEsp07_dtor(cEsp07 *this, char a2)
 {
   cEsp::cEsp_dtor_0(this);
   if ( (a2 & 1) != 0 )
@@ -376,8 +384,9 @@ cEsp07 *__thiscall cEsp07::cEsp07_dtor(cEsp07 *this, char a2)
 // FO: 0x001EAB40 | RVA: 0x001EB740 | VA: 0x005EB740 | address: VERIFIED
 // 1.1.0 FO: 0x001EAC70 | RVA: 0x001EB870 | VA: 0x005EB870 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-ESP07_WK *__thiscall cEsp07::GetpFreeWork(cEsp07 *this)
+ESP07_WK *cEsp07::GetpFreeWork(cEsp07 *this)
 {
   return &this->m_Free;
 }
@@ -393,6 +402,4 @@ void dynInit_flt_857F8C_plusPi_6FCFD0()
 {
   flt_857F8C = flt_8025D0 + 3.141592741012573;
 }
-// 8025D0: using guessed type float flt_8025D0;
-// 857F8C: using guessed type float flt_857F8C;
 

@@ -601,7 +601,6 @@ void call_InitializeCriticalSection_69D630()
     byte_105C608 = 1;
   }
 }
-// 105C608: using guessed type char byte_105C608;
 
 //======================================================================
 // LoadModule_helper_69D660
@@ -610,17 +609,15 @@ void call_InitializeCriticalSection_69D630()
 // name: GUESS (was unnamed in the original listing)
 // called by: LoadModule
 //======================================================================
-int __cdecl LoadModule_helper_69D660(int a1, int a2)
+int LoadModule_helper_69D660(int a1, int a2)
 {
-  int v3; // [esp+4h] [ebp-8h]
+  int v3;
 
-  v3 = a1 + *(_DWORD *)(a1 + 0x3C) + 4;
-  dword_105C5C8[2 * a2] = *(_DWORD *)(a1 + *(_DWORD *)(a1 + 0x3C) + 0x58);
-  dword_105C5CC[2 * a2] = *(_DWORD *)(v3 + 4);
+  v3 = a1 + *(uint32_t *)(a1 + 0x3C) + 4;
+  dword_105C5C8[2 * a2] = *(uint32_t *)(a1 + *(uint32_t *)(a1 + 0x3C) + 0x58);
+  dword_105C5CC[2 * a2] = *(uint32_t *)(v3 + 4);
   return a2;
 }
-// 105C5C8: using guessed type int dword_105C5C8[];
-// 105C5CC: using guessed type int dword_105C5CC[7];
 
 //======================================================================
 // LoadModule_helper_69D6B0
@@ -629,30 +626,28 @@ int __cdecl LoadModule_helper_69D660(int a1, int a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: LoadModule
 //======================================================================
-char __cdecl LoadModule_helper_69D6B0(int a1, int a2)
+char LoadModule_helper_69D6B0(int a1, int a2)
 {
-  int v3; // [esp+4h] [ebp-8h]
+  int v3;
 
-  v3 = a1 + *(_DWORD *)(a1 + 0x3C) + 4;
-  if ( *(_DWORD *)(a1 + *(_DWORD *)(a1 + 0x3C) + 0x58) )
+  v3 = a1 + *(uint32_t *)(a1 + 0x3C) + 4;
+  if ( *(uint32_t *)(a1 + *(uint32_t *)(a1 + 0x3C) + 0x58) )
   {
-    if ( *(_DWORD *)(a1 + *(_DWORD *)(a1 + 0x3C) + 0x58) != dword_105C5C8[2 * a2] )
+    if ( *(uint32_t *)(a1 + *(uint32_t *)(a1 + 0x3C) + 0x58) != dword_105C5C8[2 * a2] )
     {
-      dword_105C5C8[2 * a2] = *(_DWORD *)(a1 + *(_DWORD *)(a1 + 0x3C) + 0x58);
-      dword_105C5CC[2 * a2] = *(_DWORD *)(v3 + 4);
+      dword_105C5C8[2 * a2] = *(uint32_t *)(a1 + *(uint32_t *)(a1 + 0x3C) + 0x58);
+      dword_105C5CC[2 * a2] = *(uint32_t *)(v3 + 4);
       return 1;
     }
   }
-  else if ( *(_DWORD *)(a1 + *(_DWORD *)(a1 + 0x3C) + 8) != dword_105C5CC[2 * a2] )
+  else if ( *(uint32_t *)(a1 + *(uint32_t *)(a1 + 0x3C) + 8) != dword_105C5CC[2 * a2] )
   {
-    dword_105C5C8[2 * a2] = *(_DWORD *)(a1 + *(_DWORD *)(a1 + 0x3C) + 0x58);
-    dword_105C5CC[2 * a2] = *(_DWORD *)(v3 + 4);
+    dword_105C5C8[2 * a2] = *(uint32_t *)(a1 + *(uint32_t *)(a1 + 0x3C) + 0x58);
+    dword_105C5CC[2 * a2] = *(uint32_t *)(v3 + 4);
     return 1;
   }
   return 0;
 }
-// 105C5C8: using guessed type int dword_105C5C8[];
-// 105C5CC: using guessed type int dword_105C5CC[7];
 
 //======================================================================
 // Module_InitializeHelper
@@ -660,9 +655,9 @@ char __cdecl LoadModule_helper_69D6B0(int a1, int a2)
 // 1.1.0 FO: 0x0069DF10 | RVA: 0x0069EB10 | VA: 0x00A9EB10 | code: same
 // called by: LoadModule, noxref_69EE20
 //======================================================================
-int __cdecl Module_InitializeHelper(HMODULE hModule, int a2)
+int Module_InitializeHelper(HMODULE hModule, int a2)
 {
-  int (__cdecl *Interface)(_DWORD); // [esp+0h] [ebp-8h]
+  int (__cdecl *Interface)(uint32_t); // [esp+0h] [ebp-8h]
   int v4; // [esp+4h] [ebp-4h]
 
   if ( a2 )
@@ -679,10 +674,10 @@ int __cdecl Module_InitializeHelper(HMODULE hModule, int a2)
   }
   else
   {
-    nvapi_QueryInterface = (int (__cdecl *)(_DWORD))GetProcAddress(hModule, "nvapi_QueryInterface");
+    nvapi_QueryInterface = (int (__cdecl *)(uint32_t))GetProcAddress(hModule, "nvapi_QueryInterface");
     if ( !nvapi_QueryInterface )
       return 0xFFFFFFFF;
-    Interface = (int (__cdecl *)(_DWORD))nvapi_QueryInterface(0x150E828);
+    Interface = (int (__cdecl *)(uint32_t))nvapi_QueryInterface(0x150E828);
     if ( !Interface )
     {
       nvapi_QueryInterface = 0;
@@ -694,8 +689,8 @@ int __cdecl Module_InitializeHelper(HMODULE hModule, int a2)
       nvapi_QueryInterface = 0;
       return v4;
     }
-    g_nvapi_callStart = (int (__cdecl *)(_DWORD, _DWORD))nvapi_QueryInterface(0x33C7358C);
-    g_nvapi_callReturn = (int (__cdecl *)(_DWORD, _DWORD, _DWORD, _DWORD))nvapi_QueryInterface(0x593E8644);
+    g_nvapi_callStart = (int (__cdecl *)(uint32_t, uint32_t))nvapi_QueryInterface(0x33C7358C);
+    g_nvapi_callReturn = (int (__cdecl *)(uint32_t, uint32_t, uint32_t, uint32_t))nvapi_QueryInterface(0x593E8644);
     if ( g_nvapi_callStart && !g_nvapi_callReturn || g_nvapi_callStart && !g_nvapi_callReturn )
     {
       g_nvapi_callStart = 0;
@@ -705,11 +700,6 @@ int __cdecl Module_InitializeHelper(HMODULE hModule, int a2)
   ++dword_105C5F8[a2];
   return 0;
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5B8: using guessed type int nvapi_pepQueryInterface;
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5F8: using guessed type int dword_105C5F8[4];
 
 //======================================================================
 // LoadModule
@@ -717,21 +707,21 @@ int __cdecl Module_InitializeHelper(HMODULE hModule, int a2)
 // 1.1.0 FO: 0x0069E050 | RVA: 0x0069EC50 | VA: 0x00A9EC50 | code: same
 // called by: NVAPI_Init, NvAPI_D3D9_RegisterResource, NvAPI_D3D9_StretchRectEx, NvAPI_D3D9_UnregisterResource, noxref_69F0B0, noxref_69F210, noxref_69F360, noxref_69F4C0 (+241 more)
 //======================================================================
-unsigned int __cdecl LoadModule(HMODULE *a1)
+uint32_t LoadModule(HMODULE *a1)
 {
-  int v2; // [esp+0h] [ebp-8h]
-  int v3; // [esp+0h] [ebp-8h]
-  int v4; // [esp+4h] [ebp-4h]
+  int moduleInitializeHelperRet;
+  int moduleInitializeHelperRet2;
+  int v4;
 
   call_InitializeCriticalSection_69D630();
   v4 = 0;
-  while ( (_BYTE)g_nvapi_moduleUnloadPending )
+  while ( (uint8_t)g_nvapi_moduleUnloadPending )
   {
     Sleep(0x64u);
-    if ( (unsigned int)++v4 >= 0xA )
+    if ( (uint32_t)++v4 >= 0xA )
       return 0xFFFFFFFF;
   }
-  g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 1);
+  g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 1);
   *a1 = GetModuleHandleA("nvapi.dll");
   if ( !*a1 )
   {
@@ -742,13 +732,13 @@ unsigned int __cdecl LoadModule(HMODULE *a1)
       *a1 = nvLoadSystemLibraryExW("nvapi.dll", 0);
       if ( *a1 )
       {
-        v2 = Module_InitializeHelper(*a1, 0);
-        if ( v2 )
+        moduleInitializeHelperRet = Module_InitializeHelper(*a1, 0);
+        if ( moduleInitializeHelperRet )
         {
-          g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+          g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
           FreeLibrary(*a1);
           LeaveCriticalSection(&nvapi_CS);
-          return v2;
+          return moduleInitializeHelperRet;
         }
         else
         {
@@ -760,7 +750,7 @@ unsigned int __cdecl LoadModule(HMODULE *a1)
       }
       else
       {
-        g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+        g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
         LeaveCriticalSection(&nvapi_CS);
         return 0xFFFFFFFE;
       }
@@ -769,12 +759,12 @@ unsigned int __cdecl LoadModule(HMODULE *a1)
   }
   if ( !LoadModule_helper_69D6B0((int)*a1, 0) )
     return 0;
-  v3 = Module_InitializeHelper(*a1, 0);
-  if ( v3 )
+  moduleInitializeHelperRet2 = Module_InitializeHelper(*a1, 0);
+  if ( moduleInitializeHelperRet2 )
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     FreeLibrary(*a1);
-    return v3;
+    return moduleInitializeHelperRet2;
   }
   else
   {
@@ -783,8 +773,6 @@ unsigned int __cdecl LoadModule(HMODULE *a1)
     return 0xFFFFFFF2;
   }
 }
-// 105C5C4: using guessed type bool *g_nvapi_moduleUnloadPending;
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
 
 //======================================================================
 // noxref_69EE20
@@ -792,9 +780,9 @@ unsigned int __cdecl LoadModule(HMODULE *a1)
 // 1.1.0 FO: 0x0069E220 | RVA: 0x0069EE20 | VA: 0x00A9EE20 | code: same
 // called by: nobody found
 //======================================================================
-int __cdecl noxref_69EE20(HMODULE *a1)
+int noxref_69EE20(HMODULE *a1)
 {
-  int v2; // [esp+0h] [ebp-4h]
+  int moduleInitializeHelperRet;
 
   call_InitializeCriticalSection_69D630();
   while ( byte_105C5C5 )
@@ -813,12 +801,12 @@ int __cdecl noxref_69EE20(HMODULE *a1)
   *a1 = nvLoadSystemLibraryExW("nvpowerapi.dll", 0);
   if ( *a1 )
   {
-    v2 = Module_InitializeHelper(*a1, 1);
-    if ( v2 )
+    moduleInitializeHelperRet = Module_InitializeHelper(*a1, 1);
+    if ( moduleInitializeHelperRet )
     {
       --dword_105C5EC;
       LeaveCriticalSection(&nvapi_CS);
-      return v2;
+      return moduleInitializeHelperRet;
     }
     else
     {
@@ -834,8 +822,6 @@ int __cdecl noxref_69EE20(HMODULE *a1)
     return 0xFFFFFFFE;
   }
 }
-// 105C5C5: using guessed type char byte_105C5C5;
-// 105C5EC: using guessed type int dword_105C5EC;
 
 //======================================================================
 // NvAPI_UnloadHelper
@@ -843,9 +829,9 @@ int __cdecl noxref_69EE20(HMODULE *a1)
 // 1.1.0 FO: 0x0069E330 | RVA: 0x0069EF30 | VA: 0x00A9EF30 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int NvAPI_UnloadHelper()
+uint32_t NvAPI_UnloadHelper()
 {
-  int (__cdecl *Interface)(_DWORD); // [esp+0h] [ebp-4h]
+  int (__cdecl *Interface)(uint32_t); // [esp+0h] [ebp-4h]
 
   call_InitializeCriticalSection_69D630();
   LOBYTE(g_nvapi_moduleUnloadPending) = 1;
@@ -858,7 +844,7 @@ unsigned int NvAPI_UnloadHelper()
     }
     else
     {
-      Interface = (int (__cdecl *)(_DWORD))nvapi_QueryInterface(0xD22BDD7E);
+      Interface = (int (__cdecl *)(uint32_t))nvapi_QueryInterface(0xD22BDD7E);
       if ( Interface )
       {
         if ( Interface(Interface) )
@@ -892,11 +878,6 @@ unsigned int NvAPI_UnloadHelper()
     return 0xFFFFFFFC;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5C4: using guessed type bool *g_nvapi_moduleUnloadPending;
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
 
 //======================================================================
 // noxref_69F020
@@ -904,7 +885,7 @@ unsigned int NvAPI_UnloadHelper()
 // 1.1.0 FO: 0x0069E420 | RVA: 0x0069F020 | VA: 0x00A9F020 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int noxref_69F020()
+uint32_t noxref_69F020()
 {
   call_InitializeCriticalSection_69D630();
   byte_105C5C5 = 1;
@@ -932,9 +913,6 @@ unsigned int noxref_69F020()
     return 0xFFFFFFFC;
   }
 }
-// 105C5B8: using guessed type int nvapi_pepQueryInterface;
-// 105C5C5: using guessed type char byte_105C5C5;
-// 105C5EC: using guessed type int dword_105C5EC;
 
 //======================================================================
 // noxref_69F0B0
@@ -942,20 +920,20 @@ unsigned int noxref_69F020()
 // 1.1.0 FO: 0x0069E4B0 | RVA: 0x0069F0B0 | VA: 0x00A9F0B0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_69F0B0(int a1, int a2)
+uint32_t noxref_69F0B0(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C60C = 0;
   if ( dword_105C60C && dword_105C610 != dword_105C5F8[0] )
     dword_105C60C = 0;
@@ -971,25 +949,18 @@ unsigned int __cdecl noxref_69F0B0(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x6C2D048C, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x6C2D048C, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x6C2D048C, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C60C: using guessed type int dword_105C60C;
-// 105C610: using guessed type int dword_105C610;
 
 //======================================================================
 // noxref_69F210
@@ -997,20 +968,20 @@ unsigned int __cdecl noxref_69F0B0(int a1, int a2)
 // 1.1.0 FO: 0x0069E610 | RVA: 0x0069F210 | VA: 0x00A9F210 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_69F210(int a1)
+uint32_t noxref_69F210(int a1)
 {
-  unsigned int v2; // [esp+4h] [ebp-14h]
-  int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+8h] [ebp-10h] BYREF
-  int v5; // [esp+Ch] [ebp-Ch]
-  HMODULE v6; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v7Ret;
+  int v4;
+  int v5;
+  HMODULE v6;
   int (__cdecl *v7)(int); // [esp+14h] [ebp-4h]
 
   v6 = 0;
-  v2 = LoadModule(&v6);
-  if ( v2 && v2 != 0xFFFFFFF2 )
-    return v2;
-  if ( v2 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v6);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C614 = 0;
   if ( dword_105C614 && dword_105C618 != dword_105C5F8[0] )
     dword_105C614 = 0;
@@ -1026,25 +997,18 @@ unsigned int __cdecl noxref_69F210(int a1)
     v5 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(&unk_1053FA5, &v4);
-    v3 = v7(a1);
+    v7Ret = v7(a1);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(&unk_1053FA5, v4, v5, v3);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v3;
+      g_nvapi_callReturn(&unk_1053FA5, v4, v5, v7Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v7Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C614: using guessed type int dword_105C614;
-// 105C618: using guessed type int dword_105C618;
 
 //======================================================================
 // noxref_69F360
@@ -1052,20 +1016,20 @@ unsigned int __cdecl noxref_69F210(int a1)
 // 1.1.0 FO: 0x0069E760 | RVA: 0x0069F360 | VA: 0x00A9F360 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_69F360(int a1, int a2, int a3)
+uint32_t noxref_69F360(int a1, int a2, int a3)
 {
-  unsigned int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+8h] [ebp-10h] BYREF
-  int v7; // [esp+Ch] [ebp-Ch]
-  HMODULE v8; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v9Ret;
+  int v6;
+  int v7;
+  HMODULE v8;
   int (__cdecl *v9)(int, int, int); // [esp+14h] [ebp-4h]
 
   v8 = 0;
-  v4 = LoadModule(&v8);
-  if ( v4 && v4 != 0xFFFFFFF2 )
-    return v4;
-  if ( v4 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v8);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C61C = 0;
   if ( dword_105C61C && dword_105C620 != dword_105C5F8[0] )
     dword_105C61C = 0;
@@ -1081,25 +1045,18 @@ unsigned int __cdecl noxref_69F360(int a1, int a2, int a3)
     v7 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x37D32E69, &v6);
-    v5 = v9(a1, a2, a3);
+    v9Ret = v9(a1, a2, a3);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x37D32E69, v6, v7, v5);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v5;
+      g_nvapi_callReturn(0x37D32E69, v6, v7, v9Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v9Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C61C: using guessed type int dword_105C61C;
-// 105C620: using guessed type int dword_105C620;
 
 //======================================================================
 // noxref_69F4C0
@@ -1107,20 +1064,20 @@ unsigned int __cdecl noxref_69F360(int a1, int a2, int a3)
 // 1.1.0 FO: 0x0069E8C0 | RVA: 0x0069F4C0 | VA: 0x00A9F4C0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_69F4C0(int a1, int a2, int a3)
+uint32_t noxref_69F4C0(int a1, int a2, int a3)
 {
-  unsigned int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+8h] [ebp-10h] BYREF
-  int v7; // [esp+Ch] [ebp-Ch]
-  HMODULE v8; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v9Ret;
+  int v6;
+  int v7;
+  HMODULE v8;
   int (__cdecl *v9)(int, int, int); // [esp+14h] [ebp-4h]
 
   v8 = 0;
-  v4 = LoadModule(&v8);
-  if ( v4 && v4 != 0xFFFFFFF2 )
-    return v4;
-  if ( v4 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v8);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C624 = 0;
   if ( dword_105C624 && dword_105C628 != dword_105C5F8[0] )
     dword_105C624 = 0;
@@ -1136,25 +1093,18 @@ unsigned int __cdecl noxref_69F4C0(int a1, int a2, int a3)
     v7 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x957D7B6, &v6);
-    v5 = v9(a1, a2, a3);
+    v9Ret = v9(a1, a2, a3);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x957D7B6, v6, v7, v5);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v5;
+      g_nvapi_callReturn(0x957D7B6, v6, v7, v9Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v9Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C624: using guessed type int dword_105C624;
-// 105C628: using guessed type int dword_105C628;
 
 //======================================================================
 // noxref_69F620
@@ -1162,20 +1112,20 @@ unsigned int __cdecl noxref_69F4C0(int a1, int a2, int a3)
 // 1.1.0 FO: 0x0069EA20 | RVA: 0x0069F620 | VA: 0x00A9F620 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_69F620(int a1, int a2, int a3)
+uint32_t noxref_69F620(int a1, int a2, int a3)
 {
-  unsigned int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+8h] [ebp-10h] BYREF
-  int v7; // [esp+Ch] [ebp-Ch]
-  HMODULE v8; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v9Ret;
+  int v6;
+  int v7;
+  HMODULE v8;
   int (__cdecl *v9)(int, int, int); // [esp+14h] [ebp-4h]
 
   v8 = 0;
-  v4 = LoadModule(&v8);
-  if ( v4 && v4 != 0xFFFFFFF2 )
-    return v4;
-  if ( v4 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v8);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C62C = 0;
   if ( dword_105C62C && dword_105C630 != dword_105C5F8[0] )
     dword_105C62C = 0;
@@ -1191,25 +1141,18 @@ unsigned int __cdecl noxref_69F620(int a1, int a2, int a3)
     v7 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x6B89E68, &v6);
-    v5 = v9(a1, a2, a3);
+    v9Ret = v9(a1, a2, a3);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x6B89E68, v6, v7, v5);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v5;
+      g_nvapi_callReturn(0x6B89E68, v6, v7, v9Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v9Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C62C: using guessed type int dword_105C62C;
-// 105C630: using guessed type int dword_105C630;
 
 //======================================================================
 // noxref_69F780
@@ -1217,20 +1160,20 @@ unsigned int __cdecl noxref_69F620(int a1, int a2, int a3)
 // 1.1.0 FO: 0x0069EB80 | RVA: 0x0069F780 | VA: 0x00A9F780 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_69F780(int a1, int a2)
+uint32_t noxref_69F780(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C634 = 0;
   if ( dword_105C634 && dword_105C638 != dword_105C5F8[0] )
     dword_105C634 = 0;
@@ -1246,25 +1189,18 @@ unsigned int __cdecl noxref_69F780(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xF951A4D1, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xF951A4D1, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0xF951A4D1, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C634: using guessed type int dword_105C634;
-// 105C638: using guessed type int dword_105C638;
 
 //======================================================================
 // noxref_69F8E0
@@ -1272,20 +1208,20 @@ unsigned int __cdecl noxref_69F780(int a1, int a2)
 // 1.1.0 FO: 0x0069ECE0 | RVA: 0x0069F8E0 | VA: 0x00A9F8E0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_69F8E0(int a1, int a2)
+uint32_t noxref_69F8E0(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C63C = 0;
   if ( dword_105C63C && dword_105C640 != dword_105C5F8[0] )
     dword_105C63C = 0;
@@ -1301,25 +1237,18 @@ unsigned int __cdecl noxref_69F8E0(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x2926AAAD, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x2926AAAD, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x2926AAAD, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C63C: using guessed type int dword_105C63C;
-// 105C640: using guessed type int dword_105C640;
 
 //======================================================================
 // noxref_69FA40
@@ -1327,20 +1256,20 @@ unsigned int __cdecl noxref_69F8E0(int a1, int a2)
 // 1.1.0 FO: 0x0069EE40 | RVA: 0x0069FA40 | VA: 0x00A9FA40 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_69FA40(int a1, int a2)
+uint32_t noxref_69FA40(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C644 = 0;
   if ( dword_105C644 && dword_105C648 != dword_105C5F8[0] )
     dword_105C644 = 0;
@@ -1356,25 +1285,18 @@ unsigned int __cdecl noxref_69FA40(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x7F9B368, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x7F9B368, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x7F9B368, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C644: using guessed type int dword_105C644;
-// 105C648: using guessed type int dword_105C648;
 
 //======================================================================
 // noxref_69FBA0
@@ -1382,20 +1304,20 @@ unsigned int __cdecl noxref_69FA40(int a1, int a2)
 // 1.1.0 FO: 0x0069EFA0 | RVA: 0x0069FBA0 | VA: 0x00A9FBA0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_69FBA0(int a1, int a2, int a3, int a4)
+uint32_t noxref_69FBA0(int a1, int a2, int a3, int a4)
 {
-  unsigned int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+4h] [ebp-14h]
-  int v7; // [esp+8h] [ebp-10h] BYREF
-  int v8; // [esp+Ch] [ebp-Ch]
-  HMODULE v9; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v10Ret;
+  int v7;
+  int v8;
+  HMODULE v9;
   int (__cdecl *v10)(int, int, int, int); // [esp+14h] [ebp-4h]
 
   v9 = 0;
-  v5 = LoadModule(&v9);
-  if ( v5 && v5 != 0xFFFFFFF2 )
-    return v5;
-  if ( v5 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v9);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C64C = 0;
   if ( dword_105C64C && dword_105C650 != dword_105C5F8[0] )
     dword_105C64C = 0;
@@ -1411,25 +1333,18 @@ unsigned int __cdecl noxref_69FBA0(int a1, int a2, int a3, int a4)
     v8 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x3805EF7A, &v7);
-    v6 = v10(a1, a2, a3, a4);
+    v10Ret = v10(a1, a2, a3, a4);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x3805EF7A, v7, v8, v6);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v6;
+      g_nvapi_callReturn(0x3805EF7A, v7, v8, v10Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v10Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C64C: using guessed type int dword_105C64C;
-// 105C650: using guessed type int dword_105C650;
 
 //======================================================================
 // noxref_69FD00
@@ -1437,20 +1352,20 @@ unsigned int __cdecl noxref_69FBA0(int a1, int a2, int a3, int a4)
 // 1.1.0 FO: 0x0069F100 | RVA: 0x0069FD00 | VA: 0x00A9FD00 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_69FD00(int a1, int a2, int a3, int a4)
+uint32_t noxref_69FD00(int a1, int a2, int a3, int a4)
 {
-  unsigned int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+4h] [ebp-14h]
-  int v7; // [esp+8h] [ebp-10h] BYREF
-  int v8; // [esp+Ch] [ebp-Ch]
-  HMODULE v9; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v10Ret;
+  int v7;
+  int v8;
+  HMODULE v9;
   int (__cdecl *v10)(int, int, int, int); // [esp+14h] [ebp-4h]
 
   v9 = 0;
-  v5 = LoadModule(&v9);
-  if ( v5 && v5 != 0xFFFFFFF2 )
-    return v5;
-  if ( v5 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v9);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C654 = 0;
   if ( dword_105C654 && dword_105C658 != dword_105C5F8[0] )
     dword_105C654 = 0;
@@ -1466,25 +1381,18 @@ unsigned int __cdecl noxref_69FD00(int a1, int a2, int a3, int a4)
     v8 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x22ED9516, &v7);
-    v6 = v10(a1, a2, a3, a4);
+    v10Ret = v10(a1, a2, a3, a4);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x22ED9516, v7, v8, v6);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v6;
+      g_nvapi_callReturn(0x22ED9516, v7, v8, v10Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v10Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C654: using guessed type int dword_105C654;
-// 105C658: using guessed type int dword_105C658;
 
 //======================================================================
 // noxref_69FE60
@@ -1492,20 +1400,20 @@ unsigned int __cdecl noxref_69FD00(int a1, int a2, int a3, int a4)
 // 1.1.0 FO: 0x0069F260 | RVA: 0x0069FE60 | VA: 0x00A9FE60 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_69FE60(int a1, int a2, int a3)
+uint32_t noxref_69FE60(int a1, int a2, int a3)
 {
-  unsigned int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+8h] [ebp-10h] BYREF
-  int v7; // [esp+Ch] [ebp-Ch]
-  HMODULE v8; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v9Ret;
+  int v6;
+  int v7;
+  HMODULE v8;
   int (__cdecl *v9)(int, int, int); // [esp+14h] [ebp-4h]
 
   v8 = 0;
-  v4 = LoadModule(&v8);
-  if ( v4 && v4 != 0xFFFFFFF2 )
-    return v4;
-  if ( v4 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v8);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C65C = 0;
   if ( dword_105C65C && dword_105C660 != dword_105C5F8[0] )
     dword_105C65C = 0;
@@ -1521,25 +1429,18 @@ unsigned int __cdecl noxref_69FE60(int a1, int a2, int a3)
     v7 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xB47A657E, &v6);
-    v5 = v9(a1, a2, a3);
+    v9Ret = v9(a1, a2, a3);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xB47A657E, v6, v7, v5);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v5;
+      g_nvapi_callReturn(0xB47A657E, v6, v7, v9Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v9Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C65C: using guessed type int dword_105C65C;
-// 105C660: using guessed type int dword_105C660;
 
 //======================================================================
 // noxref_69FFC0
@@ -1547,20 +1448,20 @@ unsigned int __cdecl noxref_69FE60(int a1, int a2, int a3)
 // 1.1.0 FO: 0x0069F3C0 | RVA: 0x0069FFC0 | VA: 0x00A9FFC0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_69FFC0(int a1, int a2, int a3)
+uint32_t noxref_69FFC0(int a1, int a2, int a3)
 {
-  unsigned int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+8h] [ebp-10h] BYREF
-  int v7; // [esp+Ch] [ebp-Ch]
-  HMODULE v8; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v9Ret;
+  int v6;
+  int v7;
+  HMODULE v8;
   int (__cdecl *v9)(int, int, int); // [esp+14h] [ebp-4h]
 
   v8 = 0;
-  v4 = LoadModule(&v8);
-  if ( v4 && v4 != 0xFFFFFFF2 )
-    return v4;
-  if ( v4 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v8);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C664 = 0;
   if ( dword_105C664 && dword_105C668 != dword_105C5F8[0] )
     dword_105C664 = 0;
@@ -1576,25 +1477,18 @@ unsigned int __cdecl noxref_69FFC0(int a1, int a2, int a3)
     v7 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xAE921F12, &v6);
-    v5 = v9(a1, a2, a3);
+    v9Ret = v9(a1, a2, a3);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xAE921F12, v6, v7, v5);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v5;
+      g_nvapi_callReturn(0xAE921F12, v6, v7, v9Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v9Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C664: using guessed type int dword_105C664;
-// 105C668: using guessed type int dword_105C668;
 
 //======================================================================
 // noxref_6A0120
@@ -1602,20 +1496,20 @@ unsigned int __cdecl noxref_69FFC0(int a1, int a2, int a3)
 // 1.1.0 FO: 0x0069F520 | RVA: 0x006A0120 | VA: 0x00AA0120 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A0120(int a1, int a2)
+uint32_t noxref_6A0120(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C66C = 0;
   if ( dword_105C66C && dword_105C670 != dword_105C5F8[0] )
     dword_105C66C = 0;
@@ -1631,25 +1525,18 @@ unsigned int __cdecl noxref_6A0120(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xE5AC921F, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xE5AC921F, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0xE5AC921F, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C66C: using guessed type int dword_105C66C;
-// 105C670: using guessed type int dword_105C670;
 
 //======================================================================
 // noxref_6A0280
@@ -1657,20 +1544,20 @@ unsigned int __cdecl noxref_6A0120(int a1, int a2)
 // 1.1.0 FO: 0x0069F680 | RVA: 0x006A0280 | VA: 0x00AA0280 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A0280(int a1, int a2)
+uint32_t noxref_6A0280(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C674 = 0;
   if ( dword_105C674 && dword_105C678 != dword_105C5F8[0] )
     dword_105C674 = 0;
@@ -1686,25 +1573,18 @@ unsigned int __cdecl noxref_6A0280(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xD9930B07, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xD9930B07, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0xD9930B07, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C674: using guessed type int dword_105C674;
-// 105C678: using guessed type int dword_105C678;
 
 //======================================================================
 // noxref_6A03E0
@@ -1712,20 +1592,20 @@ unsigned int __cdecl noxref_6A0280(int a1, int a2)
 // 1.1.0 FO: 0x0069F7E0 | RVA: 0x006A03E0 | VA: 0x00AA03E0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A03E0(int a1, int a2)
+uint32_t noxref_6A03E0(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C67C = 0;
   if ( dword_105C67C && dword_105C680 != dword_105C5F8[0] )
     dword_105C67C = 0;
@@ -1741,25 +1621,18 @@ unsigned int __cdecl noxref_6A03E0(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x48B3EA59, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x48B3EA59, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x48B3EA59, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C67C: using guessed type int dword_105C67C;
-// 105C680: using guessed type int dword_105C680;
 
 //======================================================================
 // noxref_6A0540
@@ -1767,20 +1640,20 @@ unsigned int __cdecl noxref_6A03E0(int a1, int a2)
 // 1.1.0 FO: 0x0069F940 | RVA: 0x006A0540 | VA: 0x00AA0540 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A0540(int a1, int a2, int a3)
+uint32_t noxref_6A0540(int a1, int a2, int a3)
 {
-  unsigned int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+8h] [ebp-10h] BYREF
-  int v7; // [esp+Ch] [ebp-Ch]
-  HMODULE v8; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v9Ret;
+  int v6;
+  int v7;
+  HMODULE v8;
   int (__cdecl *v9)(int, int, int); // [esp+14h] [ebp-4h]
 
   v8 = 0;
-  v4 = LoadModule(&v8);
-  if ( v4 && v4 != 0xFFFFFFF2 )
-    return v4;
-  if ( v4 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v8);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C684 = 0;
   if ( dword_105C684 && dword_105C688 != dword_105C5F8[0] )
     dword_105C684 = 0;
@@ -1796,25 +1669,18 @@ unsigned int __cdecl noxref_6A0540(int a1, int a2, int a3)
     v7 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x34EF9506, &v6);
-    v5 = v9(a1, a2, a3);
+    v9Ret = v9(a1, a2, a3);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x34EF9506, v6, v7, v5);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v5;
+      g_nvapi_callReturn(0x34EF9506, v6, v7, v9Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v9Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C684: using guessed type int dword_105C684;
-// 105C688: using guessed type int dword_105C688;
 
 //======================================================================
 // noxref_6A06A0
@@ -1822,20 +1688,20 @@ unsigned int __cdecl noxref_6A0540(int a1, int a2, int a3)
 // 1.1.0 FO: 0x0069FAA0 | RVA: 0x006A06A0 | VA: 0x00AA06A0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A06A0(int a1, int a2)
+uint32_t noxref_6A06A0(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C68C = 0;
   if ( dword_105C68C && dword_105C690 != dword_105C5F8[0] )
     dword_105C68C = 0;
@@ -1851,25 +1717,18 @@ unsigned int __cdecl noxref_6A06A0(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x5018ED61, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x5018ED61, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x5018ED61, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C68C: using guessed type int dword_105C68C;
-// 105C690: using guessed type int dword_105C690;
 
 //======================================================================
 // noxref_6A0800
@@ -1877,20 +1736,20 @@ unsigned int __cdecl noxref_6A06A0(int a1, int a2)
 // 1.1.0 FO: 0x0069FC00 | RVA: 0x006A0800 | VA: 0x00AA0800 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A0800(int a1, int a2)
+uint32_t noxref_6A0800(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C694 = 0;
   if ( dword_105C694 && dword_105C698 != dword_105C5F8[0] )
     dword_105C694 = 0;
@@ -1906,25 +1765,18 @@ unsigned int __cdecl noxref_6A0800(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xEE1370CF, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xEE1370CF, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0xEE1370CF, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C694: using guessed type int dword_105C694;
-// 105C698: using guessed type int dword_105C698;
 
 //======================================================================
 // noxref_6A0960
@@ -1932,20 +1784,20 @@ unsigned int __cdecl noxref_6A0800(int a1, int a2)
 // 1.1.0 FO: 0x0069FD60 | RVA: 0x006A0960 | VA: 0x00AA0960 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A0960(int a1, int a2)
+uint32_t noxref_6A0960(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C69C = 0;
   if ( dword_105C69C && dword_105C6A0 != dword_105C5F8[0] )
     dword_105C69C = 0;
@@ -1961,25 +1813,18 @@ unsigned int __cdecl noxref_6A0960(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xADD604D1, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xADD604D1, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0xADD604D1, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C69C: using guessed type int dword_105C69C;
-// 105C6A0: using guessed type int dword_105C6A0;
 
 //======================================================================
 // noxref_6A0AC0
@@ -1987,20 +1832,20 @@ unsigned int __cdecl noxref_6A0960(int a1, int a2)
 // 1.1.0 FO: 0x0069FEC0 | RVA: 0x006A0AC0 | VA: 0x00AA0AC0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A0AC0(int a1, int a2, int a3)
+uint32_t noxref_6A0AC0(int a1, int a2, int a3)
 {
-  unsigned int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+8h] [ebp-10h] BYREF
-  int v7; // [esp+Ch] [ebp-Ch]
-  HMODULE v8; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v9Ret;
+  int v6;
+  int v7;
+  HMODULE v8;
   int (__cdecl *v9)(int, int, int); // [esp+14h] [ebp-4h]
 
   v8 = 0;
-  v4 = LoadModule(&v8);
-  if ( v4 && v4 != 0xFFFFFFF2 )
-    return v4;
-  if ( v4 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v8);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C6A4 = 0;
   if ( dword_105C6A4 && dword_105C6A8 != dword_105C5F8[0] )
     dword_105C6A4 = 0;
@@ -2016,25 +1861,18 @@ unsigned int __cdecl noxref_6A0AC0(int a1, int a2, int a3)
     v7 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xAEA3FA32, &v6);
-    v5 = v9(a1, a2, a3);
+    v9Ret = v9(a1, a2, a3);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xAEA3FA32, v6, v7, v5);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v5;
+      g_nvapi_callReturn(0xAEA3FA32, v6, v7, v9Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v9Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C6A4: using guessed type int dword_105C6A4;
-// 105C6A8: using guessed type int dword_105C6A8;
 
 //======================================================================
 // noxref_6A0C20
@@ -2042,20 +1880,20 @@ unsigned int __cdecl noxref_6A0AC0(int a1, int a2, int a3)
 // 1.1.0 FO: 0x006A0020 | RVA: 0x006A0C20 | VA: 0x00AA0C20 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A0C20(int a1, int a2)
+uint32_t noxref_6A0C20(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C6AC = 0;
   if ( dword_105C6AC && dword_105C6B0 != dword_105C5F8[0] )
     dword_105C6AC = 0;
@@ -2071,25 +1909,18 @@ unsigned int __cdecl noxref_6A0C20(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xC7026A87, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xC7026A87, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0xC7026A87, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C6AC: using guessed type int dword_105C6AC;
-// 105C6B0: using guessed type int dword_105C6B0;
 
 //======================================================================
 // noxref_6A0D80
@@ -2097,20 +1928,20 @@ unsigned int __cdecl noxref_6A0C20(int a1, int a2)
 // 1.1.0 FO: 0x006A0180 | RVA: 0x006A0D80 | VA: 0x00AA0D80 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A0D80(int a1, int a2)
+uint32_t noxref_6A0D80(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C6B4 = 0;
   if ( dword_105C6B4 && dword_105C6B8 != dword_105C5F8[0] )
     dword_105C6B4 = 0;
@@ -2126,25 +1957,18 @@ unsigned int __cdecl noxref_6A0D80(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x7D554F8E, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x7D554F8E, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x7D554F8E, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C6B4: using guessed type int dword_105C6B4;
-// 105C6B8: using guessed type int dword_105C6B8;
 
 //======================================================================
 // noxref_6A0EE0
@@ -2152,20 +1976,20 @@ unsigned int __cdecl noxref_6A0D80(int a1, int a2)
 // 1.1.0 FO: 0x006A02E0 | RVA: 0x006A0EE0 | VA: 0x00AA0EE0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A0EE0(int a1, int a2)
+uint32_t noxref_6A0EE0(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C6BC = 0;
   if ( dword_105C6BC && dword_105C6C0 != dword_105C5F8[0] )
     dword_105C6BC = 0;
@@ -2181,25 +2005,18 @@ unsigned int __cdecl noxref_6A0EE0(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x1730BFC9, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x1730BFC9, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x1730BFC9, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C6BC: using guessed type int dword_105C6BC;
-// 105C6C0: using guessed type int dword_105C6C0;
 
 //======================================================================
 // noxref_6A1040
@@ -2207,20 +2024,20 @@ unsigned int __cdecl noxref_6A0EE0(int a1, int a2)
 // 1.1.0 FO: 0x006A0440 | RVA: 0x006A1040 | VA: 0x00AA1040 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A1040(int a1, int a2)
+uint32_t noxref_6A1040(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C6C4 = 0;
   if ( dword_105C6C4 && dword_105C6C8 != dword_105C5F8[0] )
     dword_105C6C4 = 0;
@@ -2236,25 +2053,18 @@ unsigned int __cdecl noxref_6A1040(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x680DE09, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x680DE09, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x680DE09, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C6C4: using guessed type int dword_105C6C4;
-// 105C6C8: using guessed type int dword_105C6C8;
 
 //======================================================================
 // noxref_6A11A0
@@ -2262,20 +2072,20 @@ unsigned int __cdecl noxref_6A1040(int a1, int a2)
 // 1.1.0 FO: 0x006A05A0 | RVA: 0x006A11A0 | VA: 0x00AA11A0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A11A0(int a1, int a2, int a3, int a4)
+uint32_t noxref_6A11A0(int a1, int a2, int a3, int a4)
 {
-  unsigned int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+4h] [ebp-14h]
-  int v7; // [esp+8h] [ebp-10h] BYREF
-  int v8; // [esp+Ch] [ebp-Ch]
-  HMODULE v9; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v10Ret;
+  int v7;
+  int v8;
+  HMODULE v9;
   int (__cdecl *v10)(int, int, int, int); // [esp+14h] [ebp-4h]
 
   v9 = 0;
-  v5 = LoadModule(&v9);
-  if ( v5 && v5 != 0xFFFFFFF2 )
-    return v5;
-  if ( v5 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v9);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C6CC = 0;
   if ( dword_105C6CC && dword_105C6D0 != dword_105C5F8[0] )
     dword_105C6CC = 0;
@@ -2291,25 +2101,18 @@ unsigned int __cdecl noxref_6A11A0(int a1, int a2, int a3, int a4)
     v8 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x78DBA2, &v7);
-    v6 = v10(a1, a2, a3, a4);
+    v10Ret = v10(a1, a2, a3, a4);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x78DBA2, v7, v8, v6);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v6;
+      g_nvapi_callReturn(0x78DBA2, v7, v8, v10Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v10Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C6CC: using guessed type int dword_105C6CC;
-// 105C6D0: using guessed type int dword_105C6D0;
 
 //======================================================================
 // noxref_6A1300
@@ -2317,20 +2120,20 @@ unsigned int __cdecl noxref_6A11A0(int a1, int a2, int a3, int a4)
 // 1.1.0 FO: 0x006A0700 | RVA: 0x006A1300 | VA: 0x00AA1300 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A1300(int a1, int a2, int a3)
+uint32_t noxref_6A1300(int a1, int a2, int a3)
 {
-  unsigned int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+8h] [ebp-10h] BYREF
-  int v7; // [esp+Ch] [ebp-Ch]
-  HMODULE v8; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v9Ret;
+  int v6;
+  int v7;
+  HMODULE v8;
   int (__cdecl *v9)(int, int, int); // [esp+14h] [ebp-4h]
 
   v8 = 0;
-  v4 = LoadModule(&v8);
-  if ( v4 && v4 != 0xFFFFFFF2 )
-    return v4;
-  if ( v4 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v8);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C6D4 = 0;
   if ( dword_105C6D4 && dword_105C6D8 != dword_105C5F8[0] )
     dword_105C6D4 = 0;
@@ -2346,25 +2149,18 @@ unsigned int __cdecl noxref_6A1300(int a1, int a2, int a3)
     v7 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x785210A2, &v6);
-    v5 = v9(a1, a2, a3);
+    v9Ret = v9(a1, a2, a3);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x785210A2, v6, v7, v5);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v5;
+      g_nvapi_callReturn(0x785210A2, v6, v7, v9Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v9Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C6D4: using guessed type int dword_105C6D4;
-// 105C6D8: using guessed type int dword_105C6D8;
 
 //======================================================================
 // noxref_6A1460
@@ -2372,20 +2168,20 @@ unsigned int __cdecl noxref_6A1300(int a1, int a2, int a3)
 // 1.1.0 FO: 0x006A0860 | RVA: 0x006A1460 | VA: 0x00AA1460 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A1460(int a1, int a2)
+uint32_t noxref_6A1460(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C6DC = 0;
   if ( dword_105C6DC && dword_105C6E0 != dword_105C5F8[0] )
     dword_105C6DC = 0;
@@ -2401,25 +2197,18 @@ unsigned int __cdecl noxref_6A1460(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xCF8CAF39, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xCF8CAF39, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0xCF8CAF39, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C6DC: using guessed type int dword_105C6DC;
-// 105C6E0: using guessed type int dword_105C6E0;
 
 //======================================================================
 // noxref_6A15C0
@@ -2427,20 +2216,20 @@ unsigned int __cdecl noxref_6A1460(int a1, int a2)
 // 1.1.0 FO: 0x006A09C0 | RVA: 0x006A15C0 | VA: 0x00AA15C0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A15C0(int a1, int a2)
+uint32_t noxref_6A15C0(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C6E4 = 0;
   if ( dword_105C6E4 && dword_105C6E8 != dword_105C5F8[0] )
     dword_105C6E4 = 0;
@@ -2456,25 +2245,18 @@ unsigned int __cdecl noxref_6A15C0(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x96043CC7, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x96043CC7, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x96043CC7, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C6E4: using guessed type int dword_105C6E4;
-// 105C6E8: using guessed type int dword_105C6E8;
 
 //======================================================================
 // noxref_6A1720
@@ -2482,20 +2264,20 @@ unsigned int __cdecl noxref_6A15C0(int a1, int a2)
 // 1.1.0 FO: 0x006A0B20 | RVA: 0x006A1720 | VA: 0x00AA1720 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A1720(int a1, int a2)
+uint32_t noxref_6A1720(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C6EC = 0;
   if ( dword_105C6EC && dword_105C6F0 != dword_105C5F8[0] )
     dword_105C6EC = 0;
@@ -2511,25 +2293,18 @@ unsigned int __cdecl noxref_6A1720(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xBAAABFCC, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xBAAABFCC, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0xBAAABFCC, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C6EC: using guessed type int dword_105C6EC;
-// 105C6F0: using guessed type int dword_105C6F0;
 
 //======================================================================
 // noxref_6A1880
@@ -2537,20 +2312,20 @@ unsigned int __cdecl noxref_6A1720(int a1, int a2)
 // 1.1.0 FO: 0x006A0C80 | RVA: 0x006A1880 | VA: 0x00AA1880 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A1880(int a1, int a2)
+uint32_t noxref_6A1880(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C6F4 = 0;
   if ( dword_105C6F4 && dword_105C6F8 != dword_105C5F8[0] )
     dword_105C6F4 = 0;
@@ -2566,25 +2341,18 @@ unsigned int __cdecl noxref_6A1880(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xE3E89B6F, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xE3E89B6F, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0xE3E89B6F, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C6F4: using guessed type int dword_105C6F4;
-// 105C6F8: using guessed type int dword_105C6F8;
 
 //======================================================================
 // noxref_6A19E0
@@ -2592,20 +2360,20 @@ unsigned int __cdecl noxref_6A1880(int a1, int a2)
 // 1.1.0 FO: 0x006A0DE0 | RVA: 0x006A19E0 | VA: 0x00AA19E0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A19E0(int a1, int a2, int a3)
+uint32_t noxref_6A19E0(int a1, int a2, int a3)
 {
-  unsigned int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+8h] [ebp-10h] BYREF
-  int v7; // [esp+Ch] [ebp-Ch]
-  HMODULE v8; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v9Ret;
+  int v6;
+  int v7;
+  HMODULE v8;
   int (__cdecl *v9)(int, int, int); // [esp+14h] [ebp-4h]
 
   v8 = 0;
-  v4 = LoadModule(&v8);
-  if ( v4 && v4 != 0xFFFFFFF2 )
-    return v4;
-  if ( v4 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v8);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C6FC = 0;
   if ( dword_105C6FC && dword_105C700 != dword_105C5F8[0] )
     dword_105C6FC = 0;
@@ -2621,25 +2389,18 @@ unsigned int __cdecl noxref_6A19E0(int a1, int a2, int a3)
     v7 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xE83D6456, &v6);
-    v5 = v9(a1, a2, a3);
+    v9Ret = v9(a1, a2, a3);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xE83D6456, v6, v7, v5);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v5;
+      g_nvapi_callReturn(0xE83D6456, v6, v7, v9Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v9Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C6FC: using guessed type int dword_105C6FC;
-// 105C700: using guessed type int dword_105C700;
 
 //======================================================================
 // noxref_6A1B40
@@ -2647,20 +2408,20 @@ unsigned int __cdecl noxref_6A19E0(int a1, int a2, int a3)
 // 1.1.0 FO: 0x006A0F40 | RVA: 0x006A1B40 | VA: 0x00AA1B40 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A1B40(int a1, int a2, int a3)
+uint32_t noxref_6A1B40(int a1, int a2, int a3)
 {
-  unsigned int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+8h] [ebp-10h] BYREF
-  int v7; // [esp+Ch] [ebp-Ch]
-  HMODULE v8; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v9Ret;
+  int v6;
+  int v7;
+  HMODULE v8;
   int (__cdecl *v9)(int, int, int); // [esp+14h] [ebp-4h]
 
   v8 = 0;
-  v4 = LoadModule(&v8);
-  if ( v4 && v4 != 0xFFFFFFF2 )
-    return v4;
-  if ( v4 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v8);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C704 = 0;
   if ( dword_105C704 && dword_105C708 != dword_105C5F8[0] )
     dword_105C704 = 0;
@@ -2676,25 +2437,18 @@ unsigned int __cdecl noxref_6A1B40(int a1, int a2, int a3)
     v7 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x40A505E4, &v6);
-    v5 = v9(a1, a2, a3);
+    v9Ret = v9(a1, a2, a3);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x40A505E4, v6, v7, v5);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v5;
+      g_nvapi_callReturn(0x40A505E4, v6, v7, v9Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v9Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C704: using guessed type int dword_105C704;
-// 105C708: using guessed type int dword_105C708;
 
 //======================================================================
 // noxref_6A1CA0
@@ -2702,20 +2456,20 @@ unsigned int __cdecl noxref_6A1B40(int a1, int a2, int a3)
 // 1.1.0 FO: 0x006A10A0 | RVA: 0x006A1CA0 | VA: 0x00AA1CA0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A1CA0(int a1, int a2)
+uint32_t noxref_6A1CA0(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C70C = 0;
   if ( dword_105C70C && dword_105C710 != dword_105C5F8[0] )
     dword_105C70C = 0;
@@ -2731,25 +2485,18 @@ unsigned int __cdecl noxref_6A1CA0(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x34C9C2D4, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x34C9C2D4, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x34C9C2D4, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C70C: using guessed type int dword_105C70C;
-// 105C710: using guessed type int dword_105C710;
 
 //======================================================================
 // noxref_6A1E00
@@ -2757,20 +2504,20 @@ unsigned int __cdecl noxref_6A1CA0(int a1, int a2)
 // 1.1.0 FO: 0x006A1200 | RVA: 0x006A1E00 | VA: 0x00AA1E00 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A1E00(int a1, int a2)
+uint32_t noxref_6A1E00(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C714 = 0;
   if ( dword_105C714 && dword_105C718 != dword_105C5F8[0] )
     dword_105C714 = 0;
@@ -2786,25 +2533,18 @@ unsigned int __cdecl noxref_6A1E00(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xCEEE8E9F, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xCEEE8E9F, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0xCEEE8E9F, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C714: using guessed type int dword_105C714;
-// 105C718: using guessed type int dword_105C718;
 
 //======================================================================
 // noxref_6A1F60
@@ -2812,20 +2552,20 @@ unsigned int __cdecl noxref_6A1E00(int a1, int a2)
 // 1.1.0 FO: 0x006A1360 | RVA: 0x006A1F60 | VA: 0x00AA1F60 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A1F60(int a1, int a2, int a3, int a4, int a5)
+uint32_t noxref_6A1F60(int a1, int a2, int a3, int a4, int a5)
 {
-  unsigned int v6; // [esp+4h] [ebp-14h]
-  int v7; // [esp+4h] [ebp-14h]
-  int v8; // [esp+8h] [ebp-10h] BYREF
-  int v9; // [esp+Ch] [ebp-Ch]
-  HMODULE v10; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v11Ret;
+  int v8;
+  int v9;
+  HMODULE v10;
   int (__cdecl *v11)(int, int, int, int, int); // [esp+14h] [ebp-4h]
 
   v10 = 0;
-  v6 = LoadModule(&v10);
-  if ( v6 && v6 != 0xFFFFFFF2 )
-    return v6;
-  if ( v6 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v10);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C71C = 0;
   if ( dword_105C71C && dword_105C720 != dword_105C5F8[0] )
     dword_105C71C = 0;
@@ -2841,25 +2581,18 @@ unsigned int __cdecl noxref_6A1F60(int a1, int a2, int a3, int a4, int a5)
     v9 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x2DDFB66E, &v8);
-    v7 = v11(a1, a2, a3, a4, a5);
+    v11Ret = v11(a1, a2, a3, a4, a5);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x2DDFB66E, v8, v9, v7);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v7;
+      g_nvapi_callReturn(0x2DDFB66E, v8, v9, v11Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v11Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C71C: using guessed type int dword_105C71C;
-// 105C720: using guessed type int dword_105C720;
 
 //======================================================================
 // noxref_6A20D0
@@ -2867,20 +2600,20 @@ unsigned int __cdecl noxref_6A1F60(int a1, int a2, int a3, int a4, int a5)
 // 1.1.0 FO: 0x006A14D0 | RVA: 0x006A20D0 | VA: 0x00AA20D0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A20D0(int a1, int a2)
+uint32_t noxref_6A20D0(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C724 = 0;
   if ( dword_105C724 && dword_105C728 != dword_105C5F8[0] )
     dword_105C724 = 0;
@@ -2896,25 +2629,18 @@ unsigned int __cdecl noxref_6A20D0(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xC33BAEB1, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xC33BAEB1, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0xC33BAEB1, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C724: using guessed type int dword_105C724;
-// 105C728: using guessed type int dword_105C728;
 
 //======================================================================
 // noxref_6A2230
@@ -2922,20 +2648,20 @@ unsigned int __cdecl noxref_6A20D0(int a1, int a2)
 // 1.1.0 FO: 0x006A1630 | RVA: 0x006A2230 | VA: 0x00AA2230 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A2230(int a1, int a2)
+uint32_t noxref_6A2230(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C72C = 0;
   if ( dword_105C72C && dword_105C730 != dword_105C5F8[0] )
     dword_105C72C = 0;
@@ -2951,25 +2677,18 @@ unsigned int __cdecl noxref_6A2230(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x1BB18724, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x1BB18724, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x1BB18724, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C72C: using guessed type int dword_105C72C;
-// 105C730: using guessed type int dword_105C730;
 
 //======================================================================
 // noxref_6A2390
@@ -2977,20 +2696,20 @@ unsigned int __cdecl noxref_6A2230(int a1, int a2)
 // 1.1.0 FO: 0x006A1790 | RVA: 0x006A2390 | VA: 0x00AA2390 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A2390(int a1, int a2)
+uint32_t noxref_6A2390(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C734 = 0;
   if ( dword_105C734 && dword_105C738 != dword_105C5F8[0] )
     dword_105C734 = 0;
@@ -3006,25 +2725,18 @@ unsigned int __cdecl noxref_6A2390(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x1BE0B8E5, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x1BE0B8E5, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x1BE0B8E5, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C734: using guessed type int dword_105C734;
-// 105C738: using guessed type int dword_105C738;
 
 //======================================================================
 // noxref_6A24F0
@@ -3032,20 +2744,20 @@ unsigned int __cdecl noxref_6A2390(int a1, int a2)
 // 1.1.0 FO: 0x006A18F0 | RVA: 0x006A24F0 | VA: 0x00AA24F0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A24F0(int a1, int a2)
+uint32_t noxref_6A24F0(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C73C = 0;
   if ( dword_105C73C && dword_105C740 != dword_105C5F8[0] )
     dword_105C73C = 0;
@@ -3061,25 +2773,18 @@ unsigned int __cdecl noxref_6A24F0(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x2A0A350F, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x2A0A350F, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x2A0A350F, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C73C: using guessed type int dword_105C73C;
-// 105C740: using guessed type int dword_105C740;
 
 //======================================================================
 // noxref_6A2650
@@ -3087,20 +2792,20 @@ unsigned int __cdecl noxref_6A24F0(int a1, int a2)
 // 1.1.0 FO: 0x006A1A50 | RVA: 0x006A2650 | VA: 0x00AA2650 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A2650(int a1, int a2)
+uint32_t noxref_6A2650(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C744 = 0;
   if ( dword_105C744 && dword_105C748 != dword_105C5F8[0] )
     dword_105C744 = 0;
@@ -3116,25 +2821,18 @@ unsigned int __cdecl noxref_6A2650(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xE4715417, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xE4715417, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0xE4715417, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C744: using guessed type int dword_105C744;
-// 105C748: using guessed type int dword_105C748;
 
 //======================================================================
 // noxref_6A27B0
@@ -3142,20 +2840,20 @@ unsigned int __cdecl noxref_6A2650(int a1, int a2)
 // 1.1.0 FO: 0x006A1BB0 | RVA: 0x006A27B0 | VA: 0x00AA27B0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A27B0(int a1, int a2)
+uint32_t noxref_6A27B0(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C74C = 0;
   if ( dword_105C74C && dword_105C750 != dword_105C5F8[0] )
     dword_105C74C = 0;
@@ -3171,25 +2869,18 @@ unsigned int __cdecl noxref_6A27B0(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xACC3DA0A, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xACC3DA0A, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0xACC3DA0A, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C74C: using guessed type int dword_105C74C;
-// 105C750: using guessed type int dword_105C750;
 
 //======================================================================
 // noxref_6A2910
@@ -3197,20 +2888,20 @@ unsigned int __cdecl noxref_6A27B0(int a1, int a2)
 // 1.1.0 FO: 0x006A1D10 | RVA: 0x006A2910 | VA: 0x00AA2910 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A2910(int a1, int a2)
+uint32_t noxref_6A2910(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C754 = 0;
   if ( dword_105C754 && dword_105C758 != dword_105C5F8[0] )
     dword_105C754 = 0;
@@ -3226,25 +2917,18 @@ unsigned int __cdecl noxref_6A2910(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x2D43FB31, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x2D43FB31, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x2D43FB31, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C754: using guessed type int dword_105C754;
-// 105C758: using guessed type int dword_105C758;
 
 //======================================================================
 // noxref_6A2A70
@@ -3252,20 +2936,20 @@ unsigned int __cdecl noxref_6A2910(int a1, int a2)
 // 1.1.0 FO: 0x006A1E70 | RVA: 0x006A2A70 | VA: 0x00AA2A70 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A2A70(int a1, int a2)
+uint32_t noxref_6A2A70(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C75C = 0;
   if ( dword_105C75C && dword_105C760 != dword_105C5F8[0] )
     dword_105C75C = 0;
@@ -3281,25 +2965,18 @@ unsigned int __cdecl noxref_6A2A70(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xA561FD7D, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xA561FD7D, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0xA561FD7D, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C75C: using guessed type int dword_105C75C;
-// 105C760: using guessed type int dword_105C760;
 
 //======================================================================
 // noxref_6A2BD0
@@ -3307,20 +2984,20 @@ unsigned int __cdecl noxref_6A2A70(int a1, int a2)
 // 1.1.0 FO: 0x006A1FD0 | RVA: 0x006A2BD0 | VA: 0x00AA2BD0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A2BD0(int a1, int a2)
+uint32_t noxref_6A2BD0(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C764 = 0;
   if ( dword_105C764 && dword_105C768 != dword_105C5F8[0] )
     dword_105C764 = 0;
@@ -3336,25 +3013,18 @@ unsigned int __cdecl noxref_6A2BD0(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x6E042794, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x6E042794, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x6E042794, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C764: using guessed type int dword_105C764;
-// 105C768: using guessed type int dword_105C768;
 
 //======================================================================
 // noxref_6A2D30
@@ -3362,20 +3032,20 @@ unsigned int __cdecl noxref_6A2BD0(int a1, int a2)
 // 1.1.0 FO: 0x006A2130 | RVA: 0x006A2D30 | VA: 0x00AA2D30 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A2D30(int a1, int a2)
+uint32_t noxref_6A2D30(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C76C = 0;
   if ( dword_105C76C && dword_105C770 != dword_105C5F8[0] )
     dword_105C76C = 0;
@@ -3391,25 +3061,18 @@ unsigned int __cdecl noxref_6A2D30(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xC74925A0, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xC74925A0, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0xC74925A0, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C76C: using guessed type int dword_105C76C;
-// 105C770: using guessed type int dword_105C770;
 
 //======================================================================
 // noxref_6A2E90
@@ -3417,20 +3080,20 @@ unsigned int __cdecl noxref_6A2D30(int a1, int a2)
 // 1.1.0 FO: 0x006A2290 | RVA: 0x006A2E90 | VA: 0x00AA2E90 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A2E90(int a1, int a2)
+uint32_t noxref_6A2E90(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C774 = 0;
   if ( dword_105C774 && dword_105C778 != dword_105C5F8[0] )
     dword_105C774 = 0;
@@ -3446,25 +3109,18 @@ unsigned int __cdecl noxref_6A2E90(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xD048C3B1, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xD048C3B1, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0xD048C3B1, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C774: using guessed type int dword_105C774;
-// 105C778: using guessed type int dword_105C778;
 
 //======================================================================
 // noxref_6A2FF0
@@ -3472,20 +3128,20 @@ unsigned int __cdecl noxref_6A2E90(int a1, int a2)
 // 1.1.0 FO: 0x006A23F0 | RVA: 0x006A2FF0 | VA: 0x00AA2FF0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A2FF0(int a1, int a2)
+uint32_t noxref_6A2FF0(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C77C = 0;
   if ( dword_105C77C && dword_105C780 != dword_105C5F8[0] )
     dword_105C77C = 0;
@@ -3501,25 +3157,18 @@ unsigned int __cdecl noxref_6A2FF0(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x46FBEB03, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x46FBEB03, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x46FBEB03, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C77C: using guessed type int dword_105C77C;
-// 105C780: using guessed type int dword_105C780;
 
 //======================================================================
 // noxref_6A3150
@@ -3527,20 +3176,20 @@ unsigned int __cdecl noxref_6A2FF0(int a1, int a2)
 // 1.1.0 FO: 0x006A2550 | RVA: 0x006A3150 | VA: 0x00AA3150 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A3150(int a1, int a2)
+uint32_t noxref_6A3150(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C784 = 0;
   if ( dword_105C784 && dword_105C788 != dword_105C5F8[0] )
     dword_105C784 = 0;
@@ -3556,25 +3205,18 @@ unsigned int __cdecl noxref_6A3150(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x5A04B644, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x5A04B644, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x5A04B644, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C784: using guessed type int dword_105C784;
-// 105C788: using guessed type int dword_105C788;
 
 //======================================================================
 // noxref_6A32B0
@@ -3582,20 +3224,20 @@ unsigned int __cdecl noxref_6A3150(int a1, int a2)
 // 1.1.0 FO: 0x006A26B0 | RVA: 0x006A32B0 | VA: 0x00AA32B0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A32B0(int a1, int a2)
+uint32_t noxref_6A32B0(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C78C = 0;
   if ( dword_105C78C && dword_105C790 != dword_105C5F8[0] )
     dword_105C78C = 0;
@@ -3611,25 +3253,18 @@ unsigned int __cdecl noxref_6A32B0(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x22D54523, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x22D54523, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x22D54523, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C78C: using guessed type int dword_105C78C;
-// 105C790: using guessed type int dword_105C790;
 
 //======================================================================
 // noxref_6A3410
@@ -3637,20 +3272,20 @@ unsigned int __cdecl noxref_6A32B0(int a1, int a2)
 // 1.1.0 FO: 0x006A2810 | RVA: 0x006A3410 | VA: 0x00AA3410 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A3410(int a1, int a2)
+uint32_t noxref_6A3410(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C794 = 0;
   if ( dword_105C794 && dword_105C798 != dword_105C5F8[0] )
     dword_105C794 = 0;
@@ -3666,25 +3301,18 @@ unsigned int __cdecl noxref_6A3410(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xDCB616C3, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xDCB616C3, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0xDCB616C3, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C794: using guessed type int dword_105C794;
-// 105C798: using guessed type int dword_105C798;
 
 //======================================================================
 // noxref_6A3570
@@ -3692,20 +3320,20 @@ unsigned int __cdecl noxref_6A3410(int a1, int a2)
 // 1.1.0 FO: 0x006A2970 | RVA: 0x006A3570 | VA: 0x00AA3570 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A3570(int a1, int a2, int a3)
+uint32_t noxref_6A3570(int a1, int a2, int a3)
 {
-  unsigned int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+8h] [ebp-10h] BYREF
-  int v7; // [esp+Ch] [ebp-Ch]
-  HMODULE v8; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v9Ret;
+  int v6;
+  int v7;
+  HMODULE v8;
   int (__cdecl *v9)(int, int, int); // [esp+14h] [ebp-4h]
 
   v8 = 0;
-  v4 = LoadModule(&v8);
-  if ( v4 && v4 != 0xFFFFFFF2 )
-    return v4;
-  if ( v4 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v8);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C79C = 0;
   if ( dword_105C79C && dword_105C7A0 != dword_105C5F8[0] )
     dword_105C79C = 0;
@@ -3721,25 +3349,18 @@ unsigned int __cdecl noxref_6A3570(int a1, int a2, int a3)
     v7 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x843C0256, &v6);
-    v5 = v9(a1, a2, a3);
+    v9Ret = v9(a1, a2, a3);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x843C0256, v6, v7, v5);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v5;
+      g_nvapi_callReturn(0x843C0256, v6, v7, v9Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v9Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C79C: using guessed type int dword_105C79C;
-// 105C7A0: using guessed type int dword_105C7A0;
 
 //======================================================================
 // noxref_6A36D0
@@ -3747,20 +3368,20 @@ unsigned int __cdecl noxref_6A3570(int a1, int a2, int a3)
 // 1.1.0 FO: 0x006A2AD0 | RVA: 0x006A36D0 | VA: 0x00AA36D0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A36D0(int a1, int a2)
+uint32_t noxref_6A36D0(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C7A4 = 0;
   if ( dword_105C7A4 && dword_105C7A8 != dword_105C5F8[0] )
     dword_105C7A4 = 0;
@@ -3776,25 +3397,18 @@ unsigned int __cdecl noxref_6A36D0(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x6FF81213, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x6FF81213, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x6FF81213, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C7A4: using guessed type int dword_105C7A4;
-// 105C7A8: using guessed type int dword_105C7A8;
 
 //======================================================================
 // noxref_6A3830
@@ -3802,20 +3416,20 @@ unsigned int __cdecl noxref_6A36D0(int a1, int a2)
 // 1.1.0 FO: 0x006A2C30 | RVA: 0x006A3830 | VA: 0x00AA3830 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A3830(int a1, int a2)
+uint32_t noxref_6A3830(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C7AC = 0;
   if ( dword_105C7AC && dword_105C7B0 != dword_105C5F8[0] )
     dword_105C7AC = 0;
@@ -3831,25 +3445,18 @@ unsigned int __cdecl noxref_6A3830(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x927DA4F6, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x927DA4F6, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x927DA4F6, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C7AC: using guessed type int dword_105C7AC;
-// 105C7B0: using guessed type int dword_105C7B0;
 
 //======================================================================
 // noxref_6A3990
@@ -3857,20 +3464,20 @@ unsigned int __cdecl noxref_6A3830(int a1, int a2)
 // 1.1.0 FO: 0x006A2D90 | RVA: 0x006A3990 | VA: 0x00AA3990 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A3990(int a1, int a2)
+uint32_t noxref_6A3990(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C7B4 = 0;
   if ( dword_105C7B4 && dword_105C7B8 != dword_105C5F8[0] )
     dword_105C7B4 = 0;
@@ -3886,25 +3493,18 @@ unsigned int __cdecl noxref_6A3990(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x60DED2ED, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x60DED2ED, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x60DED2ED, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C7B4: using guessed type int dword_105C7B4;
-// 105C7B8: using guessed type int dword_105C7B8;
 
 //======================================================================
 // noxref_6A3AF0
@@ -3912,20 +3512,20 @@ unsigned int __cdecl noxref_6A3990(int a1, int a2)
 // 1.1.0 FO: 0x006A2EF0 | RVA: 0x006A3AF0 | VA: 0x00AA3AF0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A3AF0(int a1, int a2, int a3)
+uint32_t noxref_6A3AF0(int a1, int a2, int a3)
 {
-  unsigned int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+8h] [ebp-10h] BYREF
-  int v7; // [esp+Ch] [ebp-Ch]
-  HMODULE v8; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v9Ret;
+  int v6;
+  int v7;
+  HMODULE v8;
   int (__cdecl *v9)(int, int, int); // [esp+14h] [ebp-4h]
 
   v8 = 0;
-  v4 = LoadModule(&v8);
-  if ( v4 && v4 != 0xFFFFFFF2 )
-    return v4;
-  if ( v4 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v8);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C7BC = 0;
   if ( dword_105C7BC && dword_105C7C0 != dword_105C5F8[0] )
     dword_105C7BC = 0;
@@ -3941,25 +3541,18 @@ unsigned int __cdecl noxref_6A3AF0(int a1, int a2, int a3)
     v7 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xE3640A56, &v6);
-    v5 = v9(a1, a2, a3);
+    v9Ret = v9(a1, a2, a3);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xE3640A56, v6, v7, v5);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v5;
+      g_nvapi_callReturn(0xE3640A56, v6, v7, v9Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v9Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C7BC: using guessed type int dword_105C7BC;
-// 105C7C0: using guessed type int dword_105C7C0;
 
 //======================================================================
 // noxref_6A3C50
@@ -3967,20 +3560,20 @@ unsigned int __cdecl noxref_6A3AF0(int a1, int a2, int a3)
 // 1.1.0 FO: 0x006A3050 | RVA: 0x006A3C50 | VA: 0x00AA3C50 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A3C50(int a1, int a2)
+uint32_t noxref_6A3C50(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C7C4 = 0;
   if ( dword_105C7C4 && dword_105C7C8 != dword_105C5F8[0] )
     dword_105C7C4 = 0;
@@ -3996,25 +3589,18 @@ unsigned int __cdecl noxref_6A3C50(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x2FDE12C5, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x2FDE12C5, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x2FDE12C5, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C7C4: using guessed type int dword_105C7C4;
-// 105C7C8: using guessed type int dword_105C7C8;
 
 //======================================================================
 // noxref_6A3DB0
@@ -4022,20 +3608,20 @@ unsigned int __cdecl noxref_6A3C50(int a1, int a2)
 // 1.1.0 FO: 0x006A31B0 | RVA: 0x006A3DB0 | VA: 0x00AA3DB0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A3DB0(int a1, int a2)
+uint32_t noxref_6A3DB0(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C7CC = 0;
   if ( dword_105C7CC && dword_105C7D0 != dword_105C5F8[0] )
     dword_105C7CC = 0;
@@ -4051,25 +3637,18 @@ unsigned int __cdecl noxref_6A3DB0(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xE812EB07, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xE812EB07, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0xE812EB07, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C7CC: using guessed type int dword_105C7CC;
-// 105C7D0: using guessed type int dword_105C7D0;
 
 //======================================================================
 // noxref_6A3F10
@@ -4077,20 +3656,20 @@ unsigned int __cdecl noxref_6A3DB0(int a1, int a2)
 // 1.1.0 FO: 0x006A3310 | RVA: 0x006A3F10 | VA: 0x00AA3F10 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A3F10(int a1, int a2, int a3)
+uint32_t noxref_6A3F10(int a1, int a2, int a3)
 {
-  unsigned int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+8h] [ebp-10h] BYREF
-  int v7; // [esp+Ch] [ebp-Ch]
-  HMODULE v8; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v9Ret;
+  int v6;
+  int v7;
+  HMODULE v8;
   int (__cdecl *v9)(int, int, int); // [esp+14h] [ebp-4h]
 
   v8 = 0;
-  v4 = LoadModule(&v8);
-  if ( v4 && v4 != 0xFFFFFFF2 )
-    return v4;
-  if ( v4 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v8);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C7D4 = 0;
   if ( dword_105C7D4 && dword_105C7D8 != dword_105C5F8[0] )
     dword_105C7D4 = 0;
@@ -4106,25 +3685,18 @@ unsigned int __cdecl noxref_6A3F10(int a1, int a2, int a3)
     v7 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x6C1F3FE4, &v6);
-    v5 = v9(a1, a2, a3);
+    v9Ret = v9(a1, a2, a3);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x6C1F3FE4, v6, v7, v5);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v5;
+      g_nvapi_callReturn(0x6C1F3FE4, v6, v7, v9Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v9Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C7D4: using guessed type int dword_105C7D4;
-// 105C7D8: using guessed type int dword_105C7D8;
 
 //======================================================================
 // noxref_6A4070
@@ -4132,20 +3704,20 @@ unsigned int __cdecl noxref_6A3F10(int a1, int a2, int a3)
 // 1.1.0 FO: 0x006A3470 | RVA: 0x006A4070 | VA: 0x00AA4070 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A4070(int a1, int a2, int a3)
+uint32_t noxref_6A4070(int a1, int a2, int a3)
 {
-  unsigned int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+8h] [ebp-10h] BYREF
-  int v7; // [esp+Ch] [ebp-Ch]
-  HMODULE v8; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v9Ret;
+  int v6;
+  int v7;
+  HMODULE v8;
   int (__cdecl *v9)(int, int, int); // [esp+14h] [ebp-4h]
 
   v8 = 0;
-  v4 = LoadModule(&v8);
-  if ( v4 && v4 != 0xFFFFFFF2 )
-    return v4;
-  if ( v4 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v8);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C7DC = 0;
   if ( dword_105C7DC && dword_105C7E0 != dword_105C5F8[0] )
     dword_105C7DC = 0;
@@ -4161,25 +3733,18 @@ unsigned int __cdecl noxref_6A4070(int a1, int a2, int a3)
     v7 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart((char *)&loc_45256D + 2, &v6);
-    v5 = v9(a1, a2, a3);
+    v9Ret = v9(a1, a2, a3);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn((char *)&loc_45256D + 2, v6, v7, v5);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v5;
+      g_nvapi_callReturn((char *)&loc_45256D + 2, v6, v7, v9Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v9Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C7DC: using guessed type int dword_105C7DC;
-// 105C7E0: using guessed type int dword_105C7E0;
 
 //======================================================================
 // noxref_6A41D0
@@ -4187,20 +3752,20 @@ unsigned int __cdecl noxref_6A4070(int a1, int a2, int a3)
 // 1.1.0 FO: 0x006A35D0 | RVA: 0x006A41D0 | VA: 0x00AA41D0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A41D0(int a1, int a2)
+uint32_t noxref_6A41D0(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C7E4 = 0;
   if ( dword_105C7E4 && dword_105C7E8 != dword_105C5F8[0] )
     dword_105C7E4 = 0;
@@ -4216,25 +3781,18 @@ unsigned int __cdecl noxref_6A41D0(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xF089EEF5, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xF089EEF5, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0xF089EEF5, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C7E4: using guessed type int dword_105C7E4;
-// 105C7E8: using guessed type int dword_105C7E8;
 
 //======================================================================
 // noxref_6A4330
@@ -4242,20 +3800,20 @@ unsigned int __cdecl noxref_6A41D0(int a1, int a2)
 // 1.1.0 FO: 0x006A3730 | RVA: 0x006A4330 | VA: 0x00AA4330 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A4330(int a1, int a2)
+uint32_t noxref_6A4330(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C7EC = 0;
   if ( dword_105C7EC && dword_105C7F0 != dword_105C5F8[0] )
     dword_105C7EC = 0;
@@ -4271,25 +3829,18 @@ unsigned int __cdecl noxref_6A4330(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x5F608315, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x5F608315, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x5F608315, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C7EC: using guessed type int dword_105C7EC;
-// 105C7F0: using guessed type int dword_105C7F0;
 
 //======================================================================
 // noxref_6A4490
@@ -4297,20 +3848,20 @@ unsigned int __cdecl noxref_6A4330(int a1, int a2)
 // 1.1.0 FO: 0x006A3890 | RVA: 0x006A4490 | VA: 0x00AA4490 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A4490(int a1, int a2)
+uint32_t noxref_6A4490(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C7F4 = 0;
   if ( dword_105C7F4 && dword_105C7F8 != dword_105C5F8[0] )
     dword_105C7F4 = 0;
@@ -4326,25 +3877,18 @@ unsigned int __cdecl noxref_6A4490(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xCA1DDAF3, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xCA1DDAF3, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0xCA1DDAF3, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C7F4: using guessed type int dword_105C7F4;
-// 105C7F8: using guessed type int dword_105C7F8;
 
 //======================================================================
 // noxref_6A45F0
@@ -4352,20 +3896,20 @@ unsigned int __cdecl noxref_6A4490(int a1, int a2)
 // 1.1.0 FO: 0x006A39F0 | RVA: 0x006A45F0 | VA: 0x00AA45F0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A45F0(int a1, int a2)
+uint32_t noxref_6A45F0(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C7FC = 0;
   if ( dword_105C7FC && dword_105C800 != dword_105C5F8[0] )
     dword_105C7FC = 0;
@@ -4381,25 +3925,18 @@ unsigned int __cdecl noxref_6A45F0(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xC71F85A6, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xC71F85A6, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0xC71F85A6, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C7FC: using guessed type int dword_105C7FC;
-// 105C800: using guessed type int dword_105C800;
 
 //======================================================================
 // noxref_6A4750
@@ -4407,22 +3944,22 @@ unsigned int __cdecl noxref_6A45F0(int a1, int a2)
 // 1.1.0 FO: 0x006A3B50 | RVA: 0x006A4750 | VA: 0x00AA4750 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A4750(int a1, char a2, char a3)
+uint32_t noxref_6A4750(int a1, char a2, char a3)
 {
-  int v3; // ecx
-  int v5; // edx
-  unsigned int v6; // [esp+4h] [ebp-14h]
-  int v7; // [esp+4h] [ebp-14h]
-  int v8; // [esp+8h] [ebp-10h] BYREF
-  int v9; // [esp+Ch] [ebp-Ch]
-  HMODULE v10; // [esp+10h] [ebp-8h] BYREF
+  int v3;
+  int v5;
+  uint32_t loadModuleRet;
+  int v11Ret;
+  int v8;
+  int v9;
+  HMODULE v10;
   int (__cdecl *v11)(int, int, int); // [esp+14h] [ebp-4h]
 
   v10 = 0;
-  v6 = LoadModule(&v10);
-  if ( v6 && v6 != 0xFFFFFFF2 )
-    return v6;
-  if ( v6 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v10);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C804 = 0;
   if ( dword_105C804 )
   {
@@ -4446,27 +3983,20 @@ unsigned int __cdecl noxref_6A4750(int a1, char a2, char a3)
       g_nvapi_callStart(0xC02EEC20, &v8);
     LOBYTE(v3) = a3;
     LOBYTE(v5) = a2;
-    v7 = v11(a1, v5, v3);
+    v11Ret = v11(a1, v5, v3);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xC02EEC20, v8, v9, v7);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v7;
+      g_nvapi_callReturn(0xC02EEC20, v8, v9, v11Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v11Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
 // 6A485F: variable 'v5' is possibly undefined
 // 6A485F: variable 'v3' is possibly undefined
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C804: using guessed type int dword_105C804;
-// 105C808: using guessed type int dword_105C808;
 
 //======================================================================
 // noxref_6A48B0
@@ -4474,20 +4004,20 @@ unsigned int __cdecl noxref_6A4750(int a1, char a2, char a3)
 // 1.1.0 FO: 0x006A3CB0 | RVA: 0x006A48B0 | VA: 0x00AA48B0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A48B0(int a1, int a2)
+uint32_t noxref_6A48B0(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C80C = 0;
   if ( dword_105C80C && dword_105C810 != dword_105C5F8[0] )
     dword_105C80C = 0;
@@ -4503,25 +4033,18 @@ unsigned int __cdecl noxref_6A48B0(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x77A796F3, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x77A796F3, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x77A796F3, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C80C: using guessed type int dword_105C80C;
-// 105C810: using guessed type int dword_105C810;
 
 //======================================================================
 // noxref_6A4A10
@@ -4529,22 +4052,22 @@ unsigned int __cdecl noxref_6A48B0(int a1, int a2)
 // 1.1.0 FO: 0x006A3E10 | RVA: 0x006A4A10 | VA: 0x00AA4A10 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A4A10(int a1, char a2, char a3)
+uint32_t noxref_6A4A10(int a1, char a2, char a3)
 {
-  int v3; // ecx
-  int v5; // edx
-  unsigned int v6; // [esp+4h] [ebp-14h]
-  int v7; // [esp+4h] [ebp-14h]
-  int v8; // [esp+8h] [ebp-10h] BYREF
-  int v9; // [esp+Ch] [ebp-Ch]
-  HMODULE v10; // [esp+10h] [ebp-8h] BYREF
+  int v3;
+  int v5;
+  uint32_t loadModuleRet;
+  int v11Ret;
+  int v8;
+  int v9;
+  HMODULE v10;
   int (__cdecl *v11)(int, int, int); // [esp+14h] [ebp-4h]
 
   v10 = 0;
-  v6 = LoadModule(&v10);
-  if ( v6 && v6 != 0xFFFFFFF2 )
-    return v6;
-  if ( v6 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v10);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C814 = 0;
   if ( dword_105C814 )
   {
@@ -4568,27 +4091,20 @@ unsigned int __cdecl noxref_6A4A10(int a1, char a2, char a3)
       g_nvapi_callStart(0x1CF639D9, &v8);
     LOBYTE(v3) = a3;
     LOBYTE(v5) = a2;
-    v7 = v11(a1, v5, v3);
+    v11Ret = v11(a1, v5, v3);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x1CF639D9, v8, v9, v7);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v7;
+      g_nvapi_callReturn(0x1CF639D9, v8, v9, v11Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v11Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
 // 6A4B1F: variable 'v5' is possibly undefined
 // 6A4B1F: variable 'v3' is possibly undefined
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C814: using guessed type int dword_105C814;
-// 105C818: using guessed type int dword_105C818;
 
 //======================================================================
 // noxref_6A4B70
@@ -4596,20 +4112,20 @@ unsigned int __cdecl noxref_6A4A10(int a1, char a2, char a3)
 // 1.1.0 FO: 0x006A3F70 | RVA: 0x006A4B70 | VA: 0x00AA4B70 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A4B70(int a1, int a2, int a3)
+uint32_t noxref_6A4B70(int a1, int a2, int a3)
 {
-  unsigned int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+8h] [ebp-10h] BYREF
-  int v7; // [esp+Ch] [ebp-Ch]
-  HMODULE v8; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v9Ret;
+  int v6;
+  int v7;
+  HMODULE v8;
   int (__cdecl *v9)(int, int, int); // [esp+14h] [ebp-4h]
 
   v8 = 0;
-  v4 = LoadModule(&v8);
-  if ( v4 && v4 != 0xFFFFFFF2 )
-    return v4;
-  if ( v4 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v8);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C81C = 0;
   if ( dword_105C81C && dword_105C820 != dword_105C5F8[0] )
     dword_105C81C = 0;
@@ -4625,25 +4141,18 @@ unsigned int __cdecl noxref_6A4B70(int a1, int a2, int a3)
     v7 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xA57457A4, &v6);
-    v5 = v9(a1, a2, a3);
+    v9Ret = v9(a1, a2, a3);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xA57457A4, v6, v7, v5);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v5;
+      g_nvapi_callReturn(0xA57457A4, v6, v7, v9Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v9Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C81C: using guessed type int dword_105C81C;
-// 105C820: using guessed type int dword_105C820;
 
 //======================================================================
 // noxref_6A4CD0
@@ -4651,20 +4160,20 @@ unsigned int __cdecl noxref_6A4B70(int a1, int a2, int a3)
 // 1.1.0 FO: 0x006A40D0 | RVA: 0x006A4CD0 | VA: 0x00AA4CD0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A4CD0(int a1, int a2)
+uint32_t noxref_6A4CD0(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C824 = 0;
   if ( dword_105C824 && dword_105C828 != dword_105C5F8[0] )
     dword_105C824 = 0;
@@ -4680,25 +4189,18 @@ unsigned int __cdecl noxref_6A4CD0(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xE81CE836, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xE81CE836, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0xE81CE836, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C824: using guessed type int dword_105C824;
-// 105C828: using guessed type int dword_105C828;
 
 //======================================================================
 // noxref_6A4E30
@@ -4706,20 +4208,20 @@ unsigned int __cdecl noxref_6A4CD0(int a1, int a2)
 // 1.1.0 FO: 0x006A4230 | RVA: 0x006A4E30 | VA: 0x00AA4E30 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A4E30(int a1, int a2, int a3, int a4)
+uint32_t noxref_6A4E30(int a1, int a2, int a3, int a4)
 {
-  unsigned int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+4h] [ebp-14h]
-  int v7; // [esp+8h] [ebp-10h] BYREF
-  int v8; // [esp+Ch] [ebp-Ch]
-  HMODULE v9; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v10Ret;
+  int v7;
+  int v8;
+  HMODULE v9;
   int (__cdecl *v10)(int, int, int, int); // [esp+14h] [ebp-4h]
 
   v9 = 0;
-  v5 = LoadModule(&v9);
-  if ( v5 && v5 != 0xFFFFFFF2 )
-    return v5;
-  if ( v5 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v9);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C82C = 0;
   if ( dword_105C82C && dword_105C830 != dword_105C5F8[0] )
     dword_105C82C = 0;
@@ -4735,25 +4237,18 @@ unsigned int __cdecl noxref_6A4E30(int a1, int a2, int a3, int a4)
     v8 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xB34BAB4F, &v7);
-    v6 = v10(a1, a2, a3, a4);
+    v10Ret = v10(a1, a2, a3, a4);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xB34BAB4F, v7, v8, v6);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v6;
+      g_nvapi_callReturn(0xB34BAB4F, v7, v8, v10Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v10Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C82C: using guessed type int dword_105C82C;
-// 105C830: using guessed type int dword_105C830;
 
 //======================================================================
 // noxref_6A4F90
@@ -4761,20 +4256,20 @@ unsigned int __cdecl noxref_6A4E30(int a1, int a2, int a3, int a4)
 // 1.1.0 FO: 0x006A4390 | RVA: 0x006A4F90 | VA: 0x00AA4F90 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A4F90(int a1, int a2)
+uint32_t noxref_6A4F90(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C834 = 0;
   if ( dword_105C834 && dword_105C838 != dword_105C5F8[0] )
     dword_105C834 = 0;
@@ -4790,25 +4285,18 @@ unsigned int __cdecl noxref_6A4F90(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x6F5435AF, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x6F5435AF, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x6F5435AF, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C834: using guessed type int dword_105C834;
-// 105C838: using guessed type int dword_105C838;
 
 //======================================================================
 // noxref_6A50F0
@@ -4816,20 +4304,20 @@ unsigned int __cdecl noxref_6A4F90(int a1, int a2)
 // 1.1.0 FO: 0x006A44F0 | RVA: 0x006A50F0 | VA: 0x00AA50F0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A50F0(int a1, int a2, int a3)
+uint32_t noxref_6A50F0(int a1, int a2, int a3)
 {
-  unsigned int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+8h] [ebp-10h] BYREF
-  int v7; // [esp+Ch] [ebp-Ch]
-  HMODULE v8; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v9Ret;
+  int v6;
+  int v7;
+  HMODULE v8;
   int (__cdecl *v9)(int, int, int); // [esp+14h] [ebp-4h]
 
   v8 = 0;
-  v4 = LoadModule(&v8);
-  if ( v4 && v4 != 0xFFFFFFF2 )
-    return v4;
-  if ( v4 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v8);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C83C = 0;
   if ( dword_105C83C && dword_105C840 != dword_105C5F8[0] )
     dword_105C83C = 0;
@@ -4845,25 +4333,18 @@ unsigned int __cdecl noxref_6A50F0(int a1, int a2, int a3)
     v7 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x6A9F5B63, &v6);
-    v5 = v9(a1, a2, a3);
+    v9Ret = v9(a1, a2, a3);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x6A9F5B63, v6, v7, v5);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v5;
+      g_nvapi_callReturn(0x6A9F5B63, v6, v7, v9Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v9Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C83C: using guessed type int dword_105C83C;
-// 105C840: using guessed type int dword_105C840;
 
 //======================================================================
 // noxref_6A5250
@@ -4871,20 +4352,20 @@ unsigned int __cdecl noxref_6A50F0(int a1, int a2, int a3)
 // 1.1.0 FO: 0x006A4650 | RVA: 0x006A5250 | VA: 0x00AA5250 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A5250(int a1, int a2)
+uint32_t noxref_6A5250(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C844 = 0;
   if ( dword_105C844 && dword_105C848 != dword_105C5F8[0] )
     dword_105C844 = 0;
@@ -4900,25 +4381,18 @@ unsigned int __cdecl noxref_6A5250(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xE2E1E6F0, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xE2E1E6F0, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0xE2E1E6F0, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C844: using guessed type int dword_105C844;
-// 105C848: using guessed type int dword_105C848;
 
 //======================================================================
 // noxref_6A53B0
@@ -4926,20 +4400,20 @@ unsigned int __cdecl noxref_6A5250(int a1, int a2)
 // 1.1.0 FO: 0x006A47B0 | RVA: 0x006A53B0 | VA: 0x00AA53B0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A53B0(int a1, int a2)
+uint32_t noxref_6A53B0(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C84C = 0;
   if ( dword_105C84C && dword_105C850 != dword_105C5F8[0] )
     dword_105C84C = 0;
@@ -4955,25 +4429,18 @@ unsigned int __cdecl noxref_6A53B0(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x7F7F4600, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x7F7F4600, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x7F7F4600, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C84C: using guessed type int dword_105C84C;
-// 105C850: using guessed type int dword_105C850;
 
 //======================================================================
 // noxref_6A5510
@@ -4981,20 +4448,20 @@ unsigned int __cdecl noxref_6A53B0(int a1, int a2)
 // 1.1.0 FO: 0x006A4910 | RVA: 0x006A5510 | VA: 0x00AA5510 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A5510(int a1)
+uint32_t noxref_6A5510(int a1)
 {
-  unsigned int v2; // [esp+4h] [ebp-14h]
-  int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+8h] [ebp-10h] BYREF
-  int v5; // [esp+Ch] [ebp-Ch]
-  HMODULE v6; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v7Ret;
+  int v4;
+  int v5;
+  HMODULE v6;
   int (__cdecl *v7)(int); // [esp+14h] [ebp-4h]
 
   v6 = 0;
-  v2 = LoadModule(&v6);
-  if ( v2 && v2 != 0xFFFFFFF2 )
-    return v2;
-  if ( v2 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v6);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C854 = 0;
   if ( dword_105C854 && dword_105C858 != dword_105C5F8[0] )
     dword_105C854 = 0;
@@ -5010,25 +4477,18 @@ unsigned int __cdecl noxref_6A5510(int a1)
     v5 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xA629DA31, &v4);
-    v3 = v7(a1);
+    v7Ret = v7(a1);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xA629DA31, v4, v5, v3);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v3;
+      g_nvapi_callReturn(0xA629DA31, v4, v5, v7Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v7Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C854: using guessed type int dword_105C854;
-// 105C858: using guessed type int dword_105C858;
 
 //======================================================================
 // noxref_6A5660
@@ -5036,20 +4496,20 @@ unsigned int __cdecl noxref_6A5510(int a1)
 // 1.1.0 FO: 0x006A4A60 | RVA: 0x006A5660 | VA: 0x00AA5660 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A5660(int a1)
+uint32_t noxref_6A5660(int a1)
 {
-  unsigned int v2; // [esp+4h] [ebp-14h]
-  int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+8h] [ebp-10h] BYREF
-  int v5; // [esp+Ch] [ebp-Ch]
-  HMODULE v6; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v7Ret;
+  int v4;
+  int v5;
+  HMODULE v6;
   int (__cdecl *v7)(int); // [esp+14h] [ebp-4h]
 
   v6 = 0;
-  v2 = LoadModule(&v6);
-  if ( v2 && v2 != 0xFFFFFFF2 )
-    return v2;
-  if ( v2 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v6);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C85C = 0;
   if ( dword_105C85C && dword_105C860 != dword_105C5F8[0] )
     dword_105C85C = 0;
@@ -5065,25 +4525,18 @@ unsigned int __cdecl noxref_6A5660(int a1)
     v5 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x9A1B9365, &v4);
-    v3 = v7(a1);
+    v7Ret = v7(a1);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x9A1B9365, v4, v5, v3);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v3;
+      g_nvapi_callReturn(0x9A1B9365, v4, v5, v7Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v7Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C85C: using guessed type int dword_105C85C;
-// 105C860: using guessed type int dword_105C860;
 
 //======================================================================
 // noxref_6A57B0
@@ -5091,20 +4544,20 @@ unsigned int __cdecl noxref_6A5660(int a1)
 // 1.1.0 FO: 0x006A4BB0 | RVA: 0x006A57B0 | VA: 0x00AA57B0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A57B0(int a1)
+uint32_t noxref_6A57B0(int a1)
 {
-  unsigned int v2; // [esp+4h] [ebp-14h]
-  int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+8h] [ebp-10h] BYREF
-  int v5; // [esp+Ch] [ebp-Ch]
-  HMODULE v6; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v7Ret;
+  int v4;
+  int v5;
+  HMODULE v6;
   int (__cdecl *v7)(int); // [esp+14h] [ebp-4h]
 
   v6 = 0;
-  v2 = LoadModule(&v6);
-  if ( v2 && v2 != 0xFFFFFFF2 )
-    return v2;
-  if ( v2 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v6);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C864 = 0;
   if ( dword_105C864 && dword_105C868 != dword_105C5F8[0] )
     dword_105C864 = 0;
@@ -5120,25 +4573,18 @@ unsigned int __cdecl noxref_6A57B0(int a1)
     v5 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x254A187, &v4);
-    v3 = v7(a1);
+    v7Ret = v7(a1);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x254A187, v4, v5, v3);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v3;
+      g_nvapi_callReturn(0x254A187, v4, v5, v7Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v7Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C864: using guessed type int dword_105C864;
-// 105C868: using guessed type int dword_105C868;
 
 //======================================================================
 // noxref_6A5900
@@ -5146,20 +4592,20 @@ unsigned int __cdecl noxref_6A57B0(int a1)
 // 1.1.0 FO: 0x006A4D00 | RVA: 0x006A5900 | VA: 0x00AA5900 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A5900(int a1, int a2)
+uint32_t noxref_6A5900(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C86C = 0;
   if ( dword_105C86C && dword_105C870 != dword_105C5F8[0] )
     dword_105C86C = 0;
@@ -5175,25 +4621,18 @@ unsigned int __cdecl noxref_6A5900(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x9ABDD40D, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x9ABDD40D, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x9ABDD40D, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C86C: using guessed type int dword_105C86C;
-// 105C870: using guessed type int dword_105C870;
 
 //======================================================================
 // noxref_6A5A60
@@ -5201,20 +4640,20 @@ unsigned int __cdecl noxref_6A5900(int a1, int a2)
 // 1.1.0 FO: 0x006A4E60 | RVA: 0x006A5A60 | VA: 0x00AA5A60 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A5A60(int a1, int a2)
+uint32_t noxref_6A5A60(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C874 = 0;
   if ( dword_105C874 && dword_105C878 != dword_105C5F8[0] )
     dword_105C874 = 0;
@@ -5230,25 +4669,18 @@ unsigned int __cdecl noxref_6A5A60(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x20DE9260, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x20DE9260, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x20DE9260, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C874: using guessed type int dword_105C874;
-// 105C878: using guessed type int dword_105C878;
 
 //======================================================================
 // noxref_6A5BC0
@@ -5256,20 +4688,20 @@ unsigned int __cdecl noxref_6A5A60(int a1, int a2)
 // 1.1.0 FO: 0x006A4FC0 | RVA: 0x006A5BC0 | VA: 0x00AA5BC0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A5BC0(int a1, int a2)
+uint32_t noxref_6A5BC0(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C87C = 0;
   if ( dword_105C87C && dword_105C880 != dword_105C5F8[0] )
     dword_105C87C = 0;
@@ -5285,25 +4717,18 @@ unsigned int __cdecl noxref_6A5BC0(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x63F9799E, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x63F9799E, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x63F9799E, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C87C: using guessed type int dword_105C87C;
-// 105C880: using guessed type int dword_105C880;
 
 //======================================================================
 // noxref_6A5D20
@@ -5311,20 +4736,20 @@ unsigned int __cdecl noxref_6A5BC0(int a1, int a2)
 // 1.1.0 FO: 0x006A5120 | RVA: 0x006A5D20 | VA: 0x00AA5D20 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A5D20(int a1, int a2)
+uint32_t noxref_6A5D20(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C884 = 0;
   if ( dword_105C884 && dword_105C888 != dword_105C5F8[0] )
     dword_105C884 = 0;
@@ -5340,25 +4765,18 @@ unsigned int __cdecl noxref_6A5D20(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x35C29134, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x35C29134, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x35C29134, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C884: using guessed type int dword_105C884;
-// 105C888: using guessed type int dword_105C888;
 
 //======================================================================
 // noxref_6A5E80
@@ -5366,20 +4784,20 @@ unsigned int __cdecl noxref_6A5D20(int a1, int a2)
 // 1.1.0 FO: 0x006A5280 | RVA: 0x006A5E80 | VA: 0x00AA5E80 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A5E80(int a1, int a2)
+uint32_t noxref_6A5E80(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C88C = 0;
   if ( dword_105C88C && dword_105C890 != dword_105C5F8[0] )
     dword_105C88C = 0;
@@ -5395,25 +4813,18 @@ unsigned int __cdecl noxref_6A5E80(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xA70503B2, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xA70503B2, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0xA70503B2, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C88C: using guessed type int dword_105C88C;
-// 105C890: using guessed type int dword_105C890;
 
 //======================================================================
 // noxref_6A5FE0
@@ -5421,20 +4832,20 @@ unsigned int __cdecl noxref_6A5E80(int a1, int a2)
 // 1.1.0 FO: 0x006A53E0 | RVA: 0x006A5FE0 | VA: 0x00AA5FE0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A5FE0(int a1, int a2)
+uint32_t noxref_6A5FE0(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C894 = 0;
   if ( dword_105C894 && dword_105C898 != dword_105C5F8[0] )
     dword_105C894 = 0;
@@ -5450,25 +4861,18 @@ unsigned int __cdecl noxref_6A5FE0(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x22A78B05, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x22A78B05, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x22A78B05, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C894: using guessed type int dword_105C894;
-// 105C898: using guessed type int dword_105C898;
 
 //======================================================================
 // noxref_6A6140
@@ -5476,20 +4880,20 @@ unsigned int __cdecl noxref_6A5FE0(int a1, int a2)
 // 1.1.0 FO: 0x006A5540 | RVA: 0x006A6140 | VA: 0x00AA6140 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A6140(int a1, int a2)
+uint32_t noxref_6A6140(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C89C = 0;
   if ( dword_105C89C && dword_105C8A0 != dword_105C5F8[0] )
     dword_105C89C = 0;
@@ -5505,25 +4909,18 @@ unsigned int __cdecl noxref_6A6140(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x4888D790, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x4888D790, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x4888D790, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C89C: using guessed type int dword_105C89C;
-// 105C8A0: using guessed type int dword_105C8A0;
 
 //======================================================================
 // noxref_6A62A0
@@ -5531,20 +4928,20 @@ unsigned int __cdecl noxref_6A6140(int a1, int a2)
 // 1.1.0 FO: 0x006A56A0 | RVA: 0x006A62A0 | VA: 0x00AA62A0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A62A0(int a1)
+uint32_t noxref_6A62A0(int a1)
 {
-  unsigned int v2; // [esp+4h] [ebp-14h]
-  int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+8h] [ebp-10h] BYREF
-  int v5; // [esp+Ch] [ebp-Ch]
-  HMODULE v6; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v7Ret;
+  int v4;
+  int v5;
+  HMODULE v6;
   int (__cdecl *v7)(int); // [esp+14h] [ebp-4h]
 
   v6 = 0;
-  v2 = LoadModule(&v6);
-  if ( v2 && v2 != 0xFFFFFFF2 )
-    return v2;
-  if ( v2 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v6);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C8A4 = 0;
   if ( dword_105C8A4 && dword_105C8A8 != dword_105C5F8[0] )
     dword_105C8A4 = 0;
@@ -5560,25 +4957,18 @@ unsigned int __cdecl noxref_6A62A0(int a1)
     v5 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x2863148D, &v4);
-    v3 = v7(a1);
+    v7Ret = v7(a1);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x2863148D, v4, v5, v3);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v3;
+      g_nvapi_callReturn(0x2863148D, v4, v5, v7Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v7Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C8A4: using guessed type int dword_105C8A4;
-// 105C8A8: using guessed type int dword_105C8A8;
 
 //======================================================================
 // noxref_6A63F0
@@ -5586,20 +4976,20 @@ unsigned int __cdecl noxref_6A62A0(int a1)
 // 1.1.0 FO: 0x006A57F0 | RVA: 0x006A63F0 | VA: 0x00AA63F0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A63F0(int a1)
+uint32_t noxref_6A63F0(int a1)
 {
-  unsigned int v2; // [esp+4h] [ebp-14h]
-  int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+8h] [ebp-10h] BYREF
-  int v5; // [esp+Ch] [ebp-Ch]
-  HMODULE v6; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v7Ret;
+  int v4;
+  int v5;
+  HMODULE v6;
   int (__cdecl *v7)(int); // [esp+14h] [ebp-4h]
 
   v6 = 0;
-  v2 = LoadModule(&v6);
-  if ( v2 && v2 != 0xFFFFFFF2 )
-    return v2;
-  if ( v2 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v6);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C8AC = 0;
   if ( dword_105C8AC && dword_105C8B0 != dword_105C5F8[0] )
     dword_105C8AC = 0;
@@ -5615,25 +5005,18 @@ unsigned int __cdecl noxref_6A63F0(int a1)
     v5 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xAB163097, &v4);
-    v3 = v7(a1);
+    v7Ret = v7(a1);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xAB163097, v4, v5, v3);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v3;
+      g_nvapi_callReturn(0xAB163097, v4, v5, v7Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v7Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C8AC: using guessed type int dword_105C8AC;
-// 105C8B0: using guessed type int dword_105C8B0;
 
 //======================================================================
 // noxref_6A6540
@@ -5641,20 +5024,20 @@ unsigned int __cdecl noxref_6A63F0(int a1)
 // 1.1.0 FO: 0x006A5940 | RVA: 0x006A6540 | VA: 0x00AA6540 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A6540(int a1, int a2)
+uint32_t noxref_6A6540(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C8B4 = 0;
   if ( dword_105C8B4 && dword_105C8B8 != dword_105C5F8[0] )
     dword_105C8B4 = 0;
@@ -5670,25 +5053,18 @@ unsigned int __cdecl noxref_6A6540(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x67B5DB55, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x67B5DB55, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x67B5DB55, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C8B4: using guessed type int dword_105C8B4;
-// 105C8B8: using guessed type int dword_105C8B8;
 
 //======================================================================
 // noxref_6A66A0
@@ -5696,20 +5072,20 @@ unsigned int __cdecl noxref_6A6540(int a1, int a2)
 // 1.1.0 FO: 0x006A5AA0 | RVA: 0x006A66A0 | VA: 0x00AA66A0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A66A0(int a1, int a2, int a3, int a4)
+uint32_t noxref_6A66A0(int a1, int a2, int a3, int a4)
 {
-  unsigned int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+4h] [ebp-14h]
-  int v7; // [esp+8h] [ebp-10h] BYREF
-  int v8; // [esp+Ch] [ebp-Ch]
-  HMODULE v9; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v10Ret;
+  int v7;
+  int v8;
+  HMODULE v9;
   int (__cdecl *v10)(int, int, int, int); // [esp+14h] [ebp-4h]
 
   v9 = 0;
-  v5 = LoadModule(&v9);
-  if ( v5 && v5 != 0xFFFFFFF2 )
-    return v5;
-  if ( v5 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v9);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C8BC = 0;
   if ( dword_105C8BC && dword_105C8C0 != dword_105C5F8[0] )
     dword_105C8BC = 0;
@@ -5725,25 +5101,18 @@ unsigned int __cdecl noxref_6A66A0(int a1, int a2, int a3, int a4)
     v8 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x3092AC32, &v7);
-    v6 = v10(a1, a2, a3, a4);
+    v10Ret = v10(a1, a2, a3, a4);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x3092AC32, v7, v8, v6);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v6;
+      g_nvapi_callReturn(0x3092AC32, v7, v8, v10Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v10Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C8BC: using guessed type int dword_105C8BC;
-// 105C8C0: using guessed type int dword_105C8C0;
 
 //======================================================================
 // noxref_6A6800
@@ -5751,20 +5120,20 @@ unsigned int __cdecl noxref_6A66A0(int a1, int a2, int a3, int a4)
 // 1.1.0 FO: 0x006A5C00 | RVA: 0x006A6800 | VA: 0x00AA6800 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A6800(int a1, int a2)
+uint32_t noxref_6A6800(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C8C4 = 0;
   if ( dword_105C8C4 && dword_105C8C8 != dword_105C5F8[0] )
     dword_105C8C4 = 0;
@@ -5780,25 +5149,18 @@ unsigned int __cdecl noxref_6A6800(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xD995937E, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xD995937E, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0xD995937E, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C8C4: using guessed type int dword_105C8C4;
-// 105C8C8: using guessed type int dword_105C8C8;
 
 //======================================================================
 // noxref_6A6960
@@ -5806,20 +5168,20 @@ unsigned int __cdecl noxref_6A6800(int a1, int a2)
 // 1.1.0 FO: 0x006A5D60 | RVA: 0x006A6960 | VA: 0x00AA6960 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A6960(int a1, int a2, int a3)
+uint32_t noxref_6A6960(int a1, int a2, int a3)
 {
-  unsigned int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+8h] [ebp-10h] BYREF
-  int v7; // [esp+Ch] [ebp-Ch]
-  HMODULE v8; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v9Ret;
+  int v6;
+  int v7;
+  HMODULE v8;
   int (__cdecl *v9)(int, int, int); // [esp+14h] [ebp-4h]
 
   v8 = 0;
-  v4 = LoadModule(&v8);
-  if ( v4 && v4 != 0xFFFFFFF2 )
-    return v4;
-  if ( v4 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v8);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C8CC = 0;
   if ( dword_105C8CC && dword_105C8D0 != dword_105C5F8[0] )
     dword_105C8CC = 0;
@@ -5835,25 +5197,18 @@ unsigned int __cdecl noxref_6A6960(int a1, int a2, int a3)
     v7 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xC64FF367, &v6);
-    v5 = v9(a1, a2, a3);
+    v9Ret = v9(a1, a2, a3);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xC64FF367, v6, v7, v5);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v5;
+      g_nvapi_callReturn(0xC64FF367, v6, v7, v9Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v9Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C8CC: using guessed type int dword_105C8CC;
-// 105C8D0: using guessed type int dword_105C8D0;
 
 //======================================================================
 // noxref_6A6AC0
@@ -5861,20 +5216,20 @@ unsigned int __cdecl noxref_6A6960(int a1, int a2, int a3)
 // 1.1.0 FO: 0x006A5EC0 | RVA: 0x006A6AC0 | VA: 0x00AA6AC0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A6AC0(int a1, int a2, int a3)
+uint32_t noxref_6A6AC0(int a1, int a2, int a3)
 {
-  unsigned int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+8h] [ebp-10h] BYREF
-  int v7; // [esp+Ch] [ebp-Ch]
-  HMODULE v8; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v9Ret;
+  int v6;
+  int v7;
+  HMODULE v8;
   int (__cdecl *v9)(int, int, int); // [esp+14h] [ebp-4h]
 
   v8 = 0;
-  v4 = LoadModule(&v8);
-  if ( v4 && v4 != 0xFFFFFFF2 )
-    return v4;
-  if ( v4 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v8);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C8D4 = 0;
   if ( dword_105C8D4 && dword_105C8D8 != dword_105C5F8[0] )
     dword_105C8D4 = 0;
@@ -5890,25 +5245,18 @@ unsigned int __cdecl noxref_6A6AC0(int a1, int a2, int a3)
     v7 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xFA13E65A, &v6);
-    v5 = v9(a1, a2, a3);
+    v9Ret = v9(a1, a2, a3);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xFA13E65A, v6, v7, v5);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v5;
+      g_nvapi_callReturn(0xFA13E65A, v6, v7, v9Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v9Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C8D4: using guessed type int dword_105C8D4;
-// 105C8D8: using guessed type int dword_105C8D8;
 
 //======================================================================
 // noxref_6A6C20
@@ -5916,20 +5264,20 @@ unsigned int __cdecl noxref_6A6AC0(int a1, int a2, int a3)
 // 1.1.0 FO: 0x006A6020 | RVA: 0x006A6C20 | VA: 0x00AA6C20 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A6C20(int a1, int a2, int a3)
+uint32_t noxref_6A6C20(int a1, int a2, int a3)
 {
-  unsigned int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+8h] [ebp-10h] BYREF
-  int v7; // [esp+Ch] [ebp-Ch]
-  HMODULE v8; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v9Ret;
+  int v6;
+  int v7;
+  HMODULE v8;
   int (__cdecl *v9)(int, int, int); // [esp+14h] [ebp-4h]
 
   v8 = 0;
-  v4 = LoadModule(&v8);
-  if ( v4 && v4 != 0xFFFFFFF2 )
-    return v4;
-  if ( v4 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v8);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C8DC = 0;
   if ( dword_105C8DC && dword_105C8E0 != dword_105C5F8[0] )
     dword_105C8DC = 0;
@@ -5945,25 +5293,18 @@ unsigned int __cdecl noxref_6A6C20(int a1, int a2, int a3)
     v7 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x6AE16EC3, &v6);
-    v5 = v9(a1, a2, a3);
+    v9Ret = v9(a1, a2, a3);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x6AE16EC3, v6, v7, v5);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v5;
+      g_nvapi_callReturn(0x6AE16EC3, v6, v7, v9Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v9Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C8DC: using guessed type int dword_105C8DC;
-// 105C8E0: using guessed type int dword_105C8E0;
 
 //======================================================================
 // noxref_6A6D80
@@ -5971,20 +5312,20 @@ unsigned int __cdecl noxref_6A6C20(int a1, int a2, int a3)
 // 1.1.0 FO: 0x006A6180 | RVA: 0x006A6D80 | VA: 0x00AA6D80 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A6D80(int a1, int a2)
+uint32_t noxref_6A6D80(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C8E4 = 0;
   if ( dword_105C8E4 && dword_105C8E8 != dword_105C5F8[0] )
     dword_105C8E4 = 0;
@@ -6000,25 +5341,18 @@ unsigned int __cdecl noxref_6A6D80(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x6067AF3F, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x6067AF3F, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x6067AF3F, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C8E4: using guessed type int dword_105C8E4;
-// 105C8E8: using guessed type int dword_105C8E8;
 
 //======================================================================
 // noxref_6A6EE0
@@ -6026,20 +5360,20 @@ unsigned int __cdecl noxref_6A6D80(int a1, int a2)
 // 1.1.0 FO: 0x006A62E0 | RVA: 0x006A6EE0 | VA: 0x00AA6EE0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A6EE0(int a1, int a2)
+uint32_t noxref_6A6EE0(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C8EC = 0;
   if ( dword_105C8EC && dword_105C8F0 != dword_105C5F8[0] )
     dword_105C8EC = 0;
@@ -6055,25 +5389,18 @@ unsigned int __cdecl noxref_6A6EE0(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x92F9D80D, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x92F9D80D, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x92F9D80D, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C8EC: using guessed type int dword_105C8EC;
-// 105C8F0: using guessed type int dword_105C8F0;
 
 //======================================================================
 // noxref_6A7040
@@ -6081,20 +5408,20 @@ unsigned int __cdecl noxref_6A6EE0(int a1, int a2)
 // 1.1.0 FO: 0x006A6440 | RVA: 0x006A7040 | VA: 0x00AA7040 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A7040(int a1, int a2, int a3)
+uint32_t noxref_6A7040(int a1, int a2, int a3)
 {
-  unsigned int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+8h] [ebp-10h] BYREF
-  int v7; // [esp+Ch] [ebp-Ch]
-  HMODULE v8; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v9Ret;
+  int v6;
+  int v7;
+  HMODULE v8;
   int (__cdecl *v9)(int, int, int); // [esp+14h] [ebp-4h]
 
   v8 = 0;
-  v4 = LoadModule(&v8);
-  if ( v4 && v4 != 0xFFFFFFF2 )
-    return v4;
-  if ( v4 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v8);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C8F4 = 0;
   if ( dword_105C8F4 && dword_105C8F8 != dword_105C5F8[0] )
     dword_105C8F4 = 0;
@@ -6110,25 +5437,18 @@ unsigned int __cdecl noxref_6A7040(int a1, int a2, int a3)
     v7 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x175167E9, &v6);
-    v5 = v9(a1, a2, a3);
+    v9Ret = v9(a1, a2, a3);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x175167E9, v6, v7, v5);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v5;
+      g_nvapi_callReturn(0x175167E9, v6, v7, v9Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v9Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C8F4: using guessed type int dword_105C8F4;
-// 105C8F8: using guessed type int dword_105C8F8;
 
 //======================================================================
 // noxref_6A71A0
@@ -6136,20 +5456,20 @@ unsigned int __cdecl noxref_6A7040(int a1, int a2, int a3)
 // 1.1.0 FO: 0x006A65A0 | RVA: 0x006A71A0 | VA: 0x00AA71A0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A71A0(int a1, int a2)
+uint32_t noxref_6A71A0(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C8FC = 0;
   if ( dword_105C8FC && dword_105C900 != dword_105C5F8[0] )
     dword_105C8FC = 0;
@@ -6165,25 +5485,18 @@ unsigned int __cdecl noxref_6A71A0(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x3B05C7E1, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x3B05C7E1, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x3B05C7E1, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C8FC: using guessed type int dword_105C8FC;
-// 105C900: using guessed type int dword_105C900;
 
 //======================================================================
 // noxref_6A7300
@@ -6191,20 +5504,20 @@ unsigned int __cdecl noxref_6A71A0(int a1, int a2)
 // 1.1.0 FO: 0x006A6700 | RVA: 0x006A7300 | VA: 0x00AA7300 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A7300(int a1, int a2, int a3)
+uint32_t noxref_6A7300(int a1, int a2, int a3)
 {
-  unsigned int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+8h] [ebp-10h] BYREF
-  int v7; // [esp+Ch] [ebp-Ch]
-  HMODULE v8; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v9Ret;
+  int v6;
+  int v7;
+  HMODULE v8;
   int (__cdecl *v9)(int, int, int); // [esp+14h] [ebp-4h]
 
   v8 = 0;
-  v4 = LoadModule(&v8);
-  if ( v4 && v4 != 0xFFFFFFF2 )
-    return v4;
-  if ( v4 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v8);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C904 = 0;
   if ( dword_105C904 && dword_105C908 != dword_105C5F8[0] )
     dword_105C904 = 0;
@@ -6220,25 +5533,18 @@ unsigned int __cdecl noxref_6A7300(int a1, int a2, int a3)
     v7 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x6AE4CFB5, &v6);
-    v5 = v9(a1, a2, a3);
+    v9Ret = v9(a1, a2, a3);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x6AE4CFB5, v6, v7, v5);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v5;
+      g_nvapi_callReturn(0x6AE4CFB5, v6, v7, v9Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v9Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C904: using guessed type int dword_105C904;
-// 105C908: using guessed type int dword_105C908;
 
 //======================================================================
 // noxref_6A7460
@@ -6246,20 +5552,20 @@ unsigned int __cdecl noxref_6A7300(int a1, int a2, int a3)
 // 1.1.0 FO: 0x006A6860 | RVA: 0x006A7460 | VA: 0x00AA7460 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A7460(int a1, int a2, int a3)
+uint32_t noxref_6A7460(int a1, int a2, int a3)
 {
-  unsigned int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+8h] [ebp-10h] BYREF
-  int v7; // [esp+Ch] [ebp-Ch]
-  HMODULE v8; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v9Ret;
+  int v6;
+  int v7;
+  HMODULE v8;
   int (__cdecl *v9)(int, int, int); // [esp+14h] [ebp-4h]
 
   v8 = 0;
-  v4 = LoadModule(&v8);
-  if ( v4 && v4 != 0xFFFFFFF2 )
-    return v4;
-  if ( v4 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v8);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C90C = 0;
   if ( dword_105C90C && dword_105C910 != dword_105C5F8[0] )
     dword_105C90C = 0;
@@ -6275,25 +5581,18 @@ unsigned int __cdecl noxref_6A7460(int a1, int a2, int a3)
     v7 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xA2072D59, &v6);
-    v5 = v9(a1, a2, a3);
+    v9Ret = v9(a1, a2, a3);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xA2072D59, v6, v7, v5);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v5;
+      g_nvapi_callReturn(0xA2072D59, v6, v7, v9Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v9Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C90C: using guessed type int dword_105C90C;
-// 105C910: using guessed type int dword_105C910;
 
 //======================================================================
 // noxref_6A75C0
@@ -6301,20 +5600,20 @@ unsigned int __cdecl noxref_6A7460(int a1, int a2, int a3)
 // 1.1.0 FO: 0x006A69C0 | RVA: 0x006A75C0 | VA: 0x00AA75C0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A75C0(int a1, int a2, int a3)
+uint32_t noxref_6A75C0(int a1, int a2, int a3)
 {
-  unsigned int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+8h] [ebp-10h] BYREF
-  int v7; // [esp+Ch] [ebp-Ch]
-  HMODULE v8; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v9Ret;
+  int v6;
+  int v7;
+  HMODULE v8;
   int (__cdecl *v9)(int, int, int); // [esp+14h] [ebp-4h]
 
   v8 = 0;
-  v4 = LoadModule(&v8);
-  if ( v4 && v4 != 0xFFFFFFF2 )
-    return v4;
-  if ( v4 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v8);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C914 = 0;
   if ( dword_105C914 && dword_105C918 != dword_105C5F8[0] )
     dword_105C914 = 0;
@@ -6330,25 +5629,18 @@ unsigned int __cdecl noxref_6A75C0(int a1, int a2, int a3)
     v7 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x1F7DB630, &v6);
-    v5 = v9(a1, a2, a3);
+    v9Ret = v9(a1, a2, a3);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x1F7DB630, v6, v7, v5);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v5;
+      g_nvapi_callReturn(0x1F7DB630, v6, v7, v9Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v9Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C914: using guessed type int dword_105C914;
-// 105C918: using guessed type int dword_105C918;
 
 //======================================================================
 // noxref_6A7720
@@ -6356,20 +5648,20 @@ unsigned int __cdecl noxref_6A75C0(int a1, int a2, int a3)
 // 1.1.0 FO: 0x006A6B20 | RVA: 0x006A7720 | VA: 0x00AA7720 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A7720(int a1, int a2, int a3)
+uint32_t noxref_6A7720(int a1, int a2, int a3)
 {
-  unsigned int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+8h] [ebp-10h] BYREF
-  int v7; // [esp+Ch] [ebp-Ch]
-  HMODULE v8; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v9Ret;
+  int v6;
+  int v7;
+  HMODULE v8;
   int (__cdecl *v9)(int, int, int); // [esp+14h] [ebp-4h]
 
   v8 = 0;
-  v4 = LoadModule(&v8);
-  if ( v4 && v4 != 0xFFFFFFF2 )
-    return v4;
-  if ( v4 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v8);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C91C = 0;
   if ( dword_105C91C && dword_105C920 != dword_105C5F8[0] )
     dword_105C91C = 0;
@@ -6385,25 +5677,18 @@ unsigned int __cdecl noxref_6A7720(int a1, int a2, int a3)
     v7 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x552E5B9B, &v6);
-    v5 = v9(a1, a2, a3);
+    v9Ret = v9(a1, a2, a3);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x552E5B9B, v6, v7, v5);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v5;
+      g_nvapi_callReturn(0x552E5B9B, v6, v7, v9Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v9Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C91C: using guessed type int dword_105C91C;
-// 105C920: using guessed type int dword_105C920;
 
 //======================================================================
 // noxref_6A7880
@@ -6411,20 +5696,20 @@ unsigned int __cdecl noxref_6A7720(int a1, int a2, int a3)
 // 1.1.0 FO: 0x006A6C80 | RVA: 0x006A7880 | VA: 0x00AA7880 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A7880(int a1, int a2, int a3, int a4)
+uint32_t noxref_6A7880(int a1, int a2, int a3, int a4)
 {
-  unsigned int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+4h] [ebp-14h]
-  int v7; // [esp+8h] [ebp-10h] BYREF
-  int v8; // [esp+Ch] [ebp-Ch]
-  HMODULE v9; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v10Ret;
+  int v7;
+  int v8;
+  HMODULE v9;
   int (__cdecl *v10)(int, int, int, int); // [esp+14h] [ebp-4h]
 
   v9 = 0;
-  v5 = LoadModule(&v9);
-  if ( v5 && v5 != 0xFFFFFFF2 )
-    return v5;
-  if ( v5 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v9);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C924 = 0;
   if ( dword_105C924 && dword_105C928 != dword_105C5F8[0] )
     dword_105C924 = 0;
@@ -6440,25 +5725,18 @@ unsigned int __cdecl noxref_6A7880(int a1, int a2, int a3, int a4)
     v8 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x49882876, &v7);
-    v6 = v10(a1, a2, a3, a4);
+    v10Ret = v10(a1, a2, a3, a4);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x49882876, v7, v8, v6);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v6;
+      g_nvapi_callReturn(0x49882876, v7, v8, v10Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v10Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C924: using guessed type int dword_105C924;
-// 105C928: using guessed type int dword_105C928;
 
 //======================================================================
 // noxref_6A79E0
@@ -6466,20 +5744,20 @@ unsigned int __cdecl noxref_6A7880(int a1, int a2, int a3, int a4)
 // 1.1.0 FO: 0x006A6DE0 | RVA: 0x006A79E0 | VA: 0x00AA79E0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A79E0(int a1, int a2)
+uint32_t noxref_6A79E0(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C92C = 0;
   if ( dword_105C92C && dword_105C930 != dword_105C5F8[0] )
     dword_105C92C = 0;
@@ -6495,25 +5773,18 @@ unsigned int __cdecl noxref_6A79E0(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xCBBD40F0, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xCBBD40F0, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0xCBBD40F0, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C92C: using guessed type int dword_105C92C;
-// 105C930: using guessed type int dword_105C930;
 
 //======================================================================
 // noxref_6A7B40
@@ -6521,20 +5792,20 @@ unsigned int __cdecl noxref_6A79E0(int a1, int a2)
 // 1.1.0 FO: 0x006A6F40 | RVA: 0x006A7B40 | VA: 0x00AA7B40 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A7B40(int a1, int a2, int a3, int a4)
+uint32_t noxref_6A7B40(int a1, int a2, int a3, int a4)
 {
-  unsigned int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+4h] [ebp-14h]
-  int v7; // [esp+8h] [ebp-10h] BYREF
-  int v8; // [esp+Ch] [ebp-Ch]
-  HMODULE v9; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v10Ret;
+  int v7;
+  int v8;
+  HMODULE v9;
   int (__cdecl *v10)(int, int, int, int); // [esp+14h] [ebp-4h]
 
   v9 = 0;
-  v5 = LoadModule(&v9);
-  if ( v5 && v5 != 0xFFFFFFF2 )
-    return v5;
-  if ( v5 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v9);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C934 = 0;
   if ( dword_105C934 && dword_105C938 != dword_105C5F8[0] )
     dword_105C934 = 0;
@@ -6550,25 +5821,18 @@ unsigned int __cdecl noxref_6A7B40(int a1, int a2, int a3, int a4)
     v8 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xD6B99D89, &v7);
-    v6 = v10(a1, a2, a3, a4);
+    v10Ret = v10(a1, a2, a3, a4);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xD6B99D89, v7, v8, v6);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v6;
+      g_nvapi_callReturn(0xD6B99D89, v7, v8, v10Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v10Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C934: using guessed type int dword_105C934;
-// 105C938: using guessed type int dword_105C938;
 
 //======================================================================
 // noxref_6A7CA0
@@ -6576,20 +5840,20 @@ unsigned int __cdecl noxref_6A7B40(int a1, int a2, int a3, int a4)
 // 1.1.0 FO: 0x006A70A0 | RVA: 0x006A7CA0 | VA: 0x00AA7CA0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A7CA0(int a1, int a2, int a3, int a4)
+uint32_t noxref_6A7CA0(int a1, int a2, int a3, int a4)
 {
-  unsigned int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+4h] [ebp-14h]
-  int v7; // [esp+8h] [ebp-10h] BYREF
-  int v8; // [esp+Ch] [ebp-Ch]
-  HMODULE v9; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v10Ret;
+  int v7;
+  int v8;
+  HMODULE v9;
   int (__cdecl *v10)(int, int, int, int); // [esp+14h] [ebp-4h]
 
   v9 = 0;
-  v5 = LoadModule(&v9);
-  if ( v5 && v5 != 0xFFFFFFF2 )
-    return v5;
-  if ( v5 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v9);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C93C = 0;
   if ( dword_105C93C && dword_105C940 != dword_105C5F8[0] )
     dword_105C93C = 0;
@@ -6605,25 +5869,18 @@ unsigned int __cdecl noxref_6A7CA0(int a1, int a2, int a3, int a4)
     v8 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xDBBC0AF4, &v7);
-    v6 = v10(a1, a2, a3, a4);
+    v10Ret = v10(a1, a2, a3, a4);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xDBBC0AF4, v7, v8, v6);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v6;
+      g_nvapi_callReturn(0xDBBC0AF4, v7, v8, v10Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v10Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C93C: using guessed type int dword_105C93C;
-// 105C940: using guessed type int dword_105C940;
 
 //======================================================================
 // noxref_6A7E00
@@ -6631,20 +5888,20 @@ unsigned int __cdecl noxref_6A7CA0(int a1, int a2, int a3, int a4)
 // 1.1.0 FO: 0x006A7200 | RVA: 0x006A7E00 | VA: 0x00AA7E00 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A7E00(int a1, int a2, int a3)
+uint32_t noxref_6A7E00(int a1, int a2, int a3)
 {
-  unsigned int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+8h] [ebp-10h] BYREF
-  int v7; // [esp+Ch] [ebp-Ch]
-  HMODULE v8; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v9Ret;
+  int v6;
+  int v7;
+  HMODULE v8;
   int (__cdecl *v9)(int, int, int); // [esp+14h] [ebp-4h]
 
   v8 = 0;
-  v4 = LoadModule(&v8);
-  if ( v4 && v4 != 0xFFFFFFF2 )
-    return v4;
-  if ( v4 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v8);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C944 = 0;
   if ( dword_105C944 && dword_105C948 != dword_105C5F8[0] )
     dword_105C944 = 0;
@@ -6660,25 +5917,18 @@ unsigned int __cdecl noxref_6A7E00(int a1, int a2, int a3)
     v7 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x66FB7FC0, &v6);
-    v5 = v9(a1, a2, a3);
+    v9Ret = v9(a1, a2, a3);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x66FB7FC0, v6, v7, v5);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v5;
+      g_nvapi_callReturn(0x66FB7FC0, v6, v7, v9Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v9Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C944: using guessed type int dword_105C944;
-// 105C948: using guessed type int dword_105C948;
 
 //======================================================================
 // noxref_6A7F60
@@ -6686,20 +5936,20 @@ unsigned int __cdecl noxref_6A7E00(int a1, int a2, int a3)
 // 1.1.0 FO: 0x006A7360 | RVA: 0x006A7F60 | VA: 0x00AA7F60 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A7F60(int a1, int a2)
+uint32_t noxref_6A7F60(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C94C = 0;
   if ( dword_105C94C && dword_105C950 != dword_105C5F8[0] )
     dword_105C94C = 0;
@@ -6715,25 +5965,18 @@ unsigned int __cdecl noxref_6A7F60(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xAE457190, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xAE457190, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0xAE457190, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C94C: using guessed type int dword_105C94C;
-// 105C950: using guessed type int dword_105C950;
 
 //======================================================================
 // noxref_6A80C0
@@ -6741,20 +5984,20 @@ unsigned int __cdecl noxref_6A7F60(int a1, int a2)
 // 1.1.0 FO: 0x006A74C0 | RVA: 0x006A80C0 | VA: 0x00AA80C0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A80C0(int a1)
+uint32_t noxref_6A80C0(int a1)
 {
-  unsigned int v2; // [esp+4h] [ebp-14h]
-  int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+8h] [ebp-10h] BYREF
-  int v5; // [esp+Ch] [ebp-Ch]
-  HMODULE v6; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v7Ret;
+  int v4;
+  int v5;
+  HMODULE v6;
   int (__cdecl *v7)(int); // [esp+14h] [ebp-4h]
 
   v6 = 0;
-  v2 = LoadModule(&v6);
-  if ( v2 && v2 != 0xFFFFFFF2 )
-    return v2;
-  if ( v2 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v6);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C954 = 0;
   if ( dword_105C954 && dword_105C958 != dword_105C5F8[0] )
     dword_105C954 = 0;
@@ -6770,25 +6013,18 @@ unsigned int __cdecl noxref_6A80C0(int a1)
     v5 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x1E9D8A31, &v4);
-    v3 = v7(a1);
+    v7Ret = v7(a1);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x1E9D8A31, v4, v5, v3);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v3;
+      g_nvapi_callReturn(0x1E9D8A31, v4, v5, v7Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v7Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C954: using guessed type int dword_105C954;
-// 105C958: using guessed type int dword_105C958;
 
 //======================================================================
 // noxref_6A8210
@@ -6796,20 +6032,20 @@ unsigned int __cdecl noxref_6A80C0(int a1)
 // 1.1.0 FO: 0x006A7610 | RVA: 0x006A8210 | VA: 0x00AA8210 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A8210(int a1, int a2)
+uint32_t noxref_6A8210(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C95C = 0;
   if ( dword_105C95C && dword_105C960 != dword_105C5F8[0] )
     dword_105C95C = 0;
@@ -6825,25 +6061,18 @@ unsigned int __cdecl noxref_6A8210(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x11ABCCF8, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x11ABCCF8, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x11ABCCF8, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C95C: using guessed type int dword_105C95C;
-// 105C960: using guessed type int dword_105C960;
 
 //======================================================================
 // noxref_6A8370
@@ -6851,20 +6080,20 @@ unsigned int __cdecl noxref_6A8210(int a1, int a2)
 // 1.1.0 FO: 0x006A7770 | RVA: 0x006A8370 | VA: 0x00AA8370 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A8370(int a1, int a2, int a3)
+uint32_t noxref_6A8370(int a1, int a2, int a3)
 {
-  unsigned int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+8h] [ebp-10h] BYREF
-  int v7; // [esp+Ch] [ebp-Ch]
-  HMODULE v8; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v9Ret;
+  int v6;
+  int v7;
+  HMODULE v8;
   int (__cdecl *v9)(int, int, int); // [esp+14h] [ebp-4h]
 
   v8 = 0;
-  v4 = LoadModule(&v8);
-  if ( v4 && v4 != 0xFFFFFFF2 )
-    return v4;
-  if ( v4 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v8);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C964 = 0;
   if ( dword_105C964 && dword_105C968 != dword_105C5F8[0] )
     dword_105C964 = 0;
@@ -6880,25 +6109,18 @@ unsigned int __cdecl noxref_6A8370(int a1, int a2, int a3)
     v7 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x5D8CF8DE, &v6);
-    v5 = v9(a1, a2, a3);
+    v9Ret = v9(a1, a2, a3);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x5D8CF8DE, v6, v7, v5);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v5;
+      g_nvapi_callReturn(0x5D8CF8DE, v6, v7, v9Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v9Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C964: using guessed type int dword_105C964;
-// 105C968: using guessed type int dword_105C968;
 
 //======================================================================
 // noxref_6A84D0
@@ -6906,20 +6128,20 @@ unsigned int __cdecl noxref_6A8370(int a1, int a2, int a3)
 // 1.1.0 FO: 0x006A78D0 | RVA: 0x006A84D0 | VA: 0x00AA84D0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A84D0(int a1, int a2)
+uint32_t noxref_6A84D0(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C96C = 0;
   if ( dword_105C96C && dword_105C970 != dword_105C5F8[0] )
     dword_105C96C = 0;
@@ -6935,25 +6157,18 @@ unsigned int __cdecl noxref_6A84D0(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xFDB63C81, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xFDB63C81, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0xFDB63C81, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C96C: using guessed type int dword_105C96C;
-// 105C970: using guessed type int dword_105C970;
 
 //======================================================================
 // noxref_6A8630
@@ -6961,20 +6176,20 @@ unsigned int __cdecl noxref_6A84D0(int a1, int a2)
 // 1.1.0 FO: 0x006A7A30 | RVA: 0x006A8630 | VA: 0x00AA8630 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A8630(int a1, int a2)
+uint32_t noxref_6A8630(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C974 = 0;
   if ( dword_105C974 && dword_105C978 != dword_105C5F8[0] )
     dword_105C974 = 0;
@@ -6990,25 +6205,18 @@ unsigned int __cdecl noxref_6A8630(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xCB89381D, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xCB89381D, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0xCB89381D, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C974: using guessed type int dword_105C974;
-// 105C978: using guessed type int dword_105C978;
 
 //======================================================================
 // noxref_6A8790
@@ -7016,20 +6224,20 @@ unsigned int __cdecl noxref_6A8630(int a1, int a2)
 // 1.1.0 FO: 0x006A7B90 | RVA: 0x006A8790 | VA: 0x00AA8790 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A8790(int a1, int a2, int a3, int a4, int a5, int a6)
+uint32_t noxref_6A8790(int a1, int a2, int a3, int a4, int a5, int a6)
 {
-  unsigned int v7; // [esp+4h] [ebp-14h]
-  int v8; // [esp+4h] [ebp-14h]
-  int v9; // [esp+8h] [ebp-10h] BYREF
-  int v10; // [esp+Ch] [ebp-Ch]
-  HMODULE v11; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v12Ret;
+  int v9;
+  int v10;
+  HMODULE v11;
   int (__cdecl *v12)(int, int, int, int, int, int); // [esp+14h] [ebp-4h]
 
   v11 = 0;
-  v7 = LoadModule(&v11);
-  if ( v7 && v7 != 0xFFFFFFF2 )
-    return v7;
-  if ( v7 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v11);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C97C = 0;
   if ( dword_105C97C && dword_105C980 != dword_105C5F8[0] )
     dword_105C97C = 0;
@@ -7045,25 +6253,18 @@ unsigned int __cdecl noxref_6A8790(int a1, int a2, int a3, int a4, int a5, int a
     v10 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x989685F0, &v9);
-    v8 = v12(a1, a2, a3, a4, a5, a6);
+    v12Ret = v12(a1, a2, a3, a4, a5, a6);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x989685F0, v9, v10, v8);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v8;
+      g_nvapi_callReturn(0x989685F0, v9, v10, v12Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v12Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C97C: using guessed type int dword_105C97C;
-// 105C980: using guessed type int dword_105C980;
 
 //======================================================================
 // noxref_6A8900
@@ -7071,20 +6272,20 @@ unsigned int __cdecl noxref_6A8790(int a1, int a2, int a3, int a4, int a5, int a
 // 1.1.0 FO: 0x006A7D00 | RVA: 0x006A8900 | VA: 0x00AA8900 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A8900(int a1, int a2, int a3, int a4, int a5)
+uint32_t noxref_6A8900(int a1, int a2, int a3, int a4, int a5)
 {
-  unsigned int v6; // [esp+4h] [ebp-14h]
-  int v7; // [esp+4h] [ebp-14h]
-  int v8; // [esp+8h] [ebp-10h] BYREF
-  int v9; // [esp+Ch] [ebp-Ch]
-  HMODULE v10; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v11Ret;
+  int v8;
+  int v9;
+  HMODULE v10;
   int (__cdecl *v11)(int, int, int, int, int); // [esp+14h] [ebp-4h]
 
   v10 = 0;
-  v6 = LoadModule(&v10);
-  if ( v6 && v6 != 0xFFFFFFF2 )
-    return v6;
-  if ( v6 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v10);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C984 = 0;
   if ( dword_105C984 && dword_105C988 != dword_105C5F8[0] )
     dword_105C984 = 0;
@@ -7100,25 +6301,18 @@ unsigned int __cdecl noxref_6A8900(int a1, int a2, int a3, int a4, int a5)
     v9 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x9B542831, &v8);
-    v7 = v11(a1, a2, a3, a4, a5);
+    v11Ret = v11(a1, a2, a3, a4, a5);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x9B542831, v8, v9, v7);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v7;
+      g_nvapi_callReturn(0x9B542831, v8, v9, v11Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v11Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C984: using guessed type int dword_105C984;
-// 105C988: using guessed type int dword_105C988;
 
 //======================================================================
 // noxref_6A8A70
@@ -7126,20 +6320,20 @@ unsigned int __cdecl noxref_6A8900(int a1, int a2, int a3, int a4, int a5)
 // 1.1.0 FO: 0x006A7E70 | RVA: 0x006A8A70 | VA: 0x00AA8A70 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A8A70(int a1, int a2, int a3, int a4)
+uint32_t noxref_6A8A70(int a1, int a2, int a3, int a4)
 {
-  unsigned int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+4h] [ebp-14h]
-  int v7; // [esp+8h] [ebp-10h] BYREF
-  int v8; // [esp+Ch] [ebp-Ch]
-  HMODULE v9; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v10Ret;
+  int v7;
+  int v8;
+  HMODULE v9;
   int (__cdecl *v10)(int, int, int, int); // [esp+14h] [ebp-4h]
 
   v9 = 0;
-  v5 = LoadModule(&v9);
-  if ( v5 && v5 != 0xFFFFFFF2 )
-    return v5;
-  if ( v5 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v9);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C98C = 0;
   if ( dword_105C98C && dword_105C990 != dword_105C5F8[0] )
     dword_105C98C = 0;
@@ -7155,25 +6349,18 @@ unsigned int __cdecl noxref_6A8A70(int a1, int a2, int a3, int a4)
     v8 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xEC32944E, &v7);
-    v6 = v10(a1, a2, a3, a4);
+    v10Ret = v10(a1, a2, a3, a4);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xEC32944E, v7, v8, v6);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v6;
+      g_nvapi_callReturn(0xEC32944E, v7, v8, v10Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v10Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C98C: using guessed type int dword_105C98C;
-// 105C990: using guessed type int dword_105C990;
 
 //======================================================================
 // noxref_6A8BD0
@@ -7181,20 +6368,20 @@ unsigned int __cdecl noxref_6A8A70(int a1, int a2, int a3, int a4)
 // 1.1.0 FO: 0x006A7FD0 | RVA: 0x006A8BD0 | VA: 0x00AA8BD0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A8BD0(int a1)
+uint32_t noxref_6A8BD0(int a1)
 {
-  unsigned int v2; // [esp+4h] [ebp-14h]
-  int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+8h] [ebp-10h] BYREF
-  int v5; // [esp+Ch] [ebp-Ch]
-  HMODULE v6; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v7Ret;
+  int v4;
+  int v5;
+  HMODULE v6;
   int (__cdecl *v7)(int); // [esp+14h] [ebp-4h]
 
   v6 = 0;
-  v2 = LoadModule(&v6);
-  if ( v2 && v2 != 0xFFFFFFF2 )
-    return v2;
-  if ( v2 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v6);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C994 = 0;
   if ( dword_105C994 && dword_105C998 != dword_105C5F8[0] )
     dword_105C994 = 0;
@@ -7210,25 +6397,18 @@ unsigned int __cdecl noxref_6A8BD0(int a1)
     v5 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x5F1AA66C, &v4);
-    v3 = v7(a1);
+    v7Ret = v7(a1);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x5F1AA66C, v4, v5, v3);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v3;
+      g_nvapi_callReturn(0x5F1AA66C, v4, v5, v7Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v7Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C994: using guessed type int dword_105C994;
-// 105C998: using guessed type int dword_105C998;
 
 //======================================================================
 // noxref_6A8D20
@@ -7236,20 +6416,20 @@ unsigned int __cdecl noxref_6A8BD0(int a1)
 // 1.1.0 FO: 0x006A8120 | RVA: 0x006A8D20 | VA: 0x00AA8D20 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A8D20(int a1, int a2, int a3, int a4, int a5)
+uint32_t noxref_6A8D20(int a1, int a2, int a3, int a4, int a5)
 {
-  unsigned int v6; // [esp+4h] [ebp-14h]
-  int v7; // [esp+4h] [ebp-14h]
-  int v8; // [esp+8h] [ebp-10h] BYREF
-  int v9; // [esp+Ch] [ebp-Ch]
-  HMODULE v10; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v11Ret;
+  int v8;
+  int v9;
+  HMODULE v10;
   int (__cdecl *v11)(int, int, int, int, int); // [esp+14h] [ebp-4h]
 
   v10 = 0;
-  v6 = LoadModule(&v10);
-  if ( v6 && v6 != 0xFFFFFFF2 )
-    return v6;
-  if ( v6 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v10);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C99C = 0;
   if ( dword_105C99C && dword_105C9A0 != dword_105C5F8[0] )
     dword_105C99C = 0;
@@ -7265,25 +6445,18 @@ unsigned int __cdecl noxref_6A8D20(int a1, int a2, int a3, int a4, int a5)
     v9 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xDC6DC8D3, &v8);
-    v7 = v11(a1, a2, a3, a4, a5);
+    v11Ret = v11(a1, a2, a3, a4, a5);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xDC6DC8D3, v8, v9, v7);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v7;
+      g_nvapi_callReturn(0xDC6DC8D3, v8, v9, v11Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v11Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C99C: using guessed type int dword_105C99C;
-// 105C9A0: using guessed type int dword_105C9A0;
 
 //======================================================================
 // noxref_6A8E90
@@ -7291,20 +6464,20 @@ unsigned int __cdecl noxref_6A8D20(int a1, int a2, int a3, int a4, int a5)
 // 1.1.0 FO: 0x006A8290 | RVA: 0x006A8E90 | VA: 0x00AA8E90 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A8E90(int a1, int a2, int a3)
+uint32_t noxref_6A8E90(int a1, int a2, int a3)
 {
-  unsigned int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+8h] [ebp-10h] BYREF
-  int v7; // [esp+Ch] [ebp-Ch]
-  HMODULE v8; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v9Ret;
+  int v6;
+  int v7;
+  HMODULE v8;
   int (__cdecl *v9)(int, int, int); // [esp+14h] [ebp-4h]
 
   v8 = 0;
-  v4 = LoadModule(&v8);
-  if ( v4 && v4 != 0xFFFFFFF2 )
-    return v4;
-  if ( v4 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v8);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C9A4 = 0;
   if ( dword_105C9A4 && dword_105C9A8 != dword_105C5F8[0] )
     dword_105C9A4 = 0;
@@ -7320,25 +6493,18 @@ unsigned int __cdecl noxref_6A8E90(int a1, int a2, int a3)
     v7 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x4D959A89, &v6);
-    v5 = v9(a1, a2, a3);
+    v9Ret = v9(a1, a2, a3);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x4D959A89, v6, v7, v5);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v5;
+      g_nvapi_callReturn(0x4D959A89, v6, v7, v9Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v9Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C9A4: using guessed type int dword_105C9A4;
-// 105C9A8: using guessed type int dword_105C9A8;
 
 //======================================================================
 // noxref_6A8FF0
@@ -7346,20 +6512,20 @@ unsigned int __cdecl noxref_6A8E90(int a1, int a2, int a3)
 // 1.1.0 FO: 0x006A83F0 | RVA: 0x006A8FF0 | VA: 0x00AA8FF0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A8FF0(int a1, int a2, int a3, int a4)
+uint32_t noxref_6A8FF0(int a1, int a2, int a3, int a4)
 {
-  unsigned int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+4h] [ebp-14h]
-  int v7; // [esp+8h] [ebp-10h] BYREF
-  int v8; // [esp+Ch] [ebp-Ch]
-  HMODULE v9; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v10Ret;
+  int v7;
+  int v8;
+  HMODULE v9;
   int (__cdecl *v10)(int, int, int, int); // [esp+14h] [ebp-4h]
 
   v9 = 0;
-  v5 = LoadModule(&v9);
-  if ( v5 && v5 != 0xFFFFFFF2 )
-    return v5;
-  if ( v5 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v9);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C9AC = 0;
   if ( dword_105C9AC && dword_105C9B0 != dword_105C5F8[0] )
     dword_105C9AC = 0;
@@ -7375,25 +6541,18 @@ unsigned int __cdecl noxref_6A8FF0(int a1, int a2, int a3, int a4)
     v8 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xCF43903D, &v7);
-    v6 = v10(a1, a2, a3, a4);
+    v10Ret = v10(a1, a2, a3, a4);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xCF43903D, v7, v8, v6);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v6;
+      g_nvapi_callReturn(0xCF43903D, v7, v8, v10Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v10Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C9AC: using guessed type int dword_105C9AC;
-// 105C9B0: using guessed type int dword_105C9B0;
 
 //======================================================================
 // noxref_6A9150
@@ -7401,20 +6560,20 @@ unsigned int __cdecl noxref_6A8FF0(int a1, int a2, int a3, int a4)
 // 1.1.0 FO: 0x006A8550 | RVA: 0x006A9150 | VA: 0x00AA9150 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A9150(int a1, int a2, int a3)
+uint32_t noxref_6A9150(int a1, int a2, int a3)
 {
-  unsigned int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+8h] [ebp-10h] BYREF
-  int v7; // [esp+Ch] [ebp-Ch]
-  HMODULE v8; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v9Ret;
+  int v6;
+  int v7;
+  HMODULE v8;
   int (__cdecl *v9)(int, int, int); // [esp+14h] [ebp-4h]
 
   v8 = 0;
-  v4 = LoadModule(&v8);
-  if ( v4 && v4 != 0xFFFFFFF2 )
-    return v4;
-  if ( v4 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v8);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C9B4 = 0;
   if ( dword_105C9B4 && dword_105C9B8 != dword_105C5F8[0] )
     dword_105C9B4 = 0;
@@ -7430,25 +6589,18 @@ unsigned int __cdecl noxref_6A9150(int a1, int a2, int a3)
     v7 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x78DB97D7, &v6);
-    v5 = v9(a1, a2, a3);
+    v9Ret = v9(a1, a2, a3);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x78DB97D7, v6, v7, v5);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v5;
+      g_nvapi_callReturn(0x78DB97D7, v6, v7, v9Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v9Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C9B4: using guessed type int dword_105C9B4;
-// 105C9B8: using guessed type int dword_105C9B8;
 
 //======================================================================
 // noxref_6A92B0
@@ -7456,20 +6608,20 @@ unsigned int __cdecl noxref_6A9150(int a1, int a2, int a3)
 // 1.1.0 FO: 0x006A86B0 | RVA: 0x006A92B0 | VA: 0x00AA92B0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A92B0(int a1, int a2)
+uint32_t noxref_6A92B0(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C9BC = 0;
   if ( dword_105C9BC && dword_105C9C0 != dword_105C5F8[0] )
     dword_105C9BC = 0;
@@ -7485,25 +6637,18 @@ unsigned int __cdecl noxref_6A92B0(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xDF2887AF, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xDF2887AF, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0xDF2887AF, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C9BC: using guessed type int dword_105C9BC;
-// 105C9C0: using guessed type int dword_105C9C0;
 
 //======================================================================
 // noxref_6A9410
@@ -7511,20 +6656,20 @@ unsigned int __cdecl noxref_6A92B0(int a1, int a2)
 // 1.1.0 FO: 0x006A8810 | RVA: 0x006A9410 | VA: 0x00AA9410 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A9410(int a1)
+uint32_t noxref_6A9410(int a1)
 {
-  unsigned int v2; // [esp+4h] [ebp-14h]
-  int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+8h] [ebp-10h] BYREF
-  int v5; // [esp+Ch] [ebp-Ch]
-  HMODULE v6; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v7Ret;
+  int v4;
+  int v5;
+  HMODULE v6;
   int (__cdecl *v7)(int); // [esp+14h] [ebp-4h]
 
   v6 = 0;
-  v2 = LoadModule(&v6);
-  if ( v2 && v2 != 0xFFFFFFF2 )
-    return v2;
-  if ( v2 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v6);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C9C4 = 0;
   if ( dword_105C9C4 && dword_105C9C8 != dword_105C5F8[0] )
     dword_105C9C4 = 0;
@@ -7540,25 +6685,18 @@ unsigned int __cdecl noxref_6A9410(int a1)
     v5 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x410B5C25, &v4);
-    v3 = v7(a1);
+    v7Ret = v7(a1);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x410B5C25, v4, v5, v3);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v3;
+      g_nvapi_callReturn(0x410B5C25, v4, v5, v7Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v7Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C9C4: using guessed type int dword_105C9C4;
-// 105C9C8: using guessed type int dword_105C9C8;
 
 //======================================================================
 // noxref_6A9560
@@ -7566,20 +6704,20 @@ unsigned int __cdecl noxref_6A9410(int a1)
 // 1.1.0 FO: 0x006A8960 | RVA: 0x006A9560 | VA: 0x00AA9560 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A9560(int a1, int a2)
+uint32_t noxref_6A9560(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C9CC = 0;
   if ( dword_105C9CC && dword_105C9D0 != dword_105C5F8[0] )
     dword_105C9CC = 0;
@@ -7595,25 +6733,18 @@ unsigned int __cdecl noxref_6A9560(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xF60852BD, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xF60852BD, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0xF60852BD, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C9CC: using guessed type int dword_105C9CC;
-// 105C9D0: using guessed type int dword_105C9D0;
 
 //======================================================================
 // noxref_6A96C0
@@ -7621,20 +6752,20 @@ unsigned int __cdecl noxref_6A9560(int a1, int a2)
 // 1.1.0 FO: 0x006A8AC0 | RVA: 0x006A96C0 | VA: 0x00AA96C0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A96C0(int a1)
+uint32_t noxref_6A96C0(int a1)
 {
-  unsigned int v2; // [esp+4h] [ebp-14h]
-  int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+8h] [ebp-10h] BYREF
-  int v5; // [esp+Ch] [ebp-Ch]
-  HMODULE v6; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v7Ret;
+  int v4;
+  int v5;
+  HMODULE v6;
   int (__cdecl *v7)(int); // [esp+14h] [ebp-4h]
 
   v6 = 0;
-  v2 = LoadModule(&v6);
-  if ( v2 && v2 != 0xFFFFFFF2 )
-    return v2;
-  if ( v2 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v6);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C9D4 = 0;
   if ( dword_105C9D4 && dword_105C9D8 != dword_105C5F8[0] )
     dword_105C9D4 = 0;
@@ -7650,25 +6781,18 @@ unsigned int __cdecl noxref_6A96C0(int a1)
     v5 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xD54B8989, &v4);
-    v3 = v7(a1);
+    v7Ret = v7(a1);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xD54B8989, v4, v5, v3);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v3;
+      g_nvapi_callReturn(0xD54B8989, v4, v5, v7Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v7Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C9D4: using guessed type int dword_105C9D4;
-// 105C9D8: using guessed type int dword_105C9D8;
 
 //======================================================================
 // noxref_6A9810
@@ -7676,20 +6800,20 @@ unsigned int __cdecl noxref_6A96C0(int a1)
 // 1.1.0 FO: 0x006A8C10 | RVA: 0x006A9810 | VA: 0x00AA9810 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A9810(int a1)
+uint32_t noxref_6A9810(int a1)
 {
-  unsigned int v2; // [esp+4h] [ebp-14h]
-  int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+8h] [ebp-10h] BYREF
-  int v5; // [esp+Ch] [ebp-Ch]
-  HMODULE v6; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v7Ret;
+  int v4;
+  int v5;
+  HMODULE v6;
   int (__cdecl *v7)(int); // [esp+14h] [ebp-4h]
 
   v6 = 0;
-  v2 = LoadModule(&v6);
-  if ( v2 && v2 != 0xFFFFFFF2 )
-    return v2;
-  if ( v2 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v6);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C9DC = 0;
   if ( dword_105C9DC && dword_105C9E0 != dword_105C5F8[0] )
     dword_105C9DC = 0;
@@ -7705,25 +6829,18 @@ unsigned int __cdecl noxref_6A9810(int a1)
     v5 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x74073CC9, &v4);
-    v3 = v7(a1);
+    v7Ret = v7(a1);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x74073CC9, v4, v5, v3);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v3;
+      g_nvapi_callReturn(0x74073CC9, v4, v5, v7Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v7Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C9DC: using guessed type int dword_105C9DC;
-// 105C9E0: using guessed type int dword_105C9E0;
 
 //======================================================================
 // noxref_6A9960
@@ -7731,20 +6848,20 @@ unsigned int __cdecl noxref_6A9810(int a1)
 // 1.1.0 FO: 0x006A8D60 | RVA: 0x006A9960 | VA: 0x00AA9960 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A9960(int a1, int a2)
+uint32_t noxref_6A9960(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C9E4 = 0;
   if ( dword_105C9E4 && dword_105C9E8 != dword_105C5F8[0] )
     dword_105C9E4 = 0;
@@ -7760,25 +6877,18 @@ unsigned int __cdecl noxref_6A9960(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xD9639601, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xD9639601, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0xD9639601, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C9E4: using guessed type int dword_105C9E4;
-// 105C9E8: using guessed type int dword_105C9E8;
 
 //======================================================================
 // noxref_6A9AC0
@@ -7786,20 +6896,20 @@ unsigned int __cdecl noxref_6A9960(int a1, int a2)
 // 1.1.0 FO: 0x006A8EC0 | RVA: 0x006A9AC0 | VA: 0x00AA9AC0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A9AC0(int a1, int a2)
+uint32_t noxref_6A9AC0(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C9EC = 0;
   if ( dword_105C9EC && dword_105C9F0 != dword_105C5F8[0] )
     dword_105C9EC = 0;
@@ -7815,25 +6925,18 @@ unsigned int __cdecl noxref_6A9AC0(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x44A3F1D1, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x44A3F1D1, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x44A3F1D1, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C9EC: using guessed type int dword_105C9EC;
-// 105C9F0: using guessed type int dword_105C9F0;
 
 //======================================================================
 // noxref_6A9C20
@@ -7841,20 +6944,20 @@ unsigned int __cdecl noxref_6A9AC0(int a1, int a2)
 // 1.1.0 FO: 0x006A9020 | RVA: 0x006A9C20 | VA: 0x00AA9C20 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A9C20(int a1, int a2, int a3, int a4, int a5)
+uint32_t noxref_6A9C20(int a1, int a2, int a3, int a4, int a5)
 {
-  unsigned int v6; // [esp+4h] [ebp-14h]
-  int v7; // [esp+4h] [ebp-14h]
-  int v8; // [esp+8h] [ebp-10h] BYREF
-  int v9; // [esp+Ch] [ebp-Ch]
-  HMODULE v10; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v11Ret;
+  int v8;
+  int v9;
+  HMODULE v10;
   int (__cdecl *v11)(int, int, int, int, int); // [esp+14h] [ebp-4h]
 
   v10 = 0;
-  v6 = LoadModule(&v10);
-  if ( v6 && v6 != 0xFFFFFFF2 )
-    return v6;
-  if ( v6 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v10);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C9F4 = 0;
   if ( dword_105C9F4 && dword_105C9F8 != dword_105C5F8[0] )
     dword_105C9F4 = 0;
@@ -7870,25 +6973,18 @@ unsigned int __cdecl noxref_6A9C20(int a1, int a2, int a3, int a4, int a5)
     v9 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x4562BC38, &v8);
-    v7 = v11(a1, a2, a3, a4, a5);
+    v11Ret = v11(a1, a2, a3, a4, a5);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x4562BC38, v8, v9, v7);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v7;
+      g_nvapi_callReturn(0x4562BC38, v8, v9, v11Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v11Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C9F4: using guessed type int dword_105C9F4;
-// 105C9F8: using guessed type int dword_105C9F8;
 
 //======================================================================
 // noxref_6A9D90
@@ -7896,20 +6992,20 @@ unsigned int __cdecl noxref_6A9C20(int a1, int a2, int a3, int a4, int a5)
 // 1.1.0 FO: 0x006A9190 | RVA: 0x006A9D90 | VA: 0x00AA9D90 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A9D90(int a1, int a2, int a3)
+uint32_t noxref_6A9D90(int a1, int a2, int a3)
 {
-  unsigned int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+8h] [ebp-10h] BYREF
-  int v7; // [esp+Ch] [ebp-Ch]
-  HMODULE v8; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v9Ret;
+  int v6;
+  int v7;
+  HMODULE v8;
   int (__cdecl *v9)(int, int, int); // [esp+14h] [ebp-4h]
 
   v8 = 0;
-  v4 = LoadModule(&v8);
-  if ( v4 && v4 != 0xFFFFFFF2 )
-    return v4;
-  if ( v4 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v8);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105C9FC = 0;
   if ( dword_105C9FC && dword_105CA00 != dword_105C5F8[0] )
     dword_105C9FC = 0;
@@ -7925,25 +7021,18 @@ unsigned int __cdecl noxref_6A9D90(int a1, int a2, int a3)
     v7 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x60ACDFDD, &v6);
-    v5 = v9(a1, a2, a3);
+    v9Ret = v9(a1, a2, a3);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x60ACDFDD, v6, v7, v5);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v5;
+      g_nvapi_callReturn(0x60ACDFDD, v6, v7, v9Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v9Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105C9FC: using guessed type int dword_105C9FC;
-// 105CA00: using guessed type int dword_105CA00;
 
 //======================================================================
 // noxref_6A9EF0
@@ -7951,20 +7040,20 @@ unsigned int __cdecl noxref_6A9D90(int a1, int a2, int a3)
 // 1.1.0 FO: 0x006A92F0 | RVA: 0x006A9EF0 | VA: 0x00AA9EF0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6A9EF0(int a1, int a2)
+uint32_t noxref_6A9EF0(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CA04 = 0;
   if ( dword_105CA04 && dword_105CA08 != dword_105C5F8[0] )
     dword_105CA04 = 0;
@@ -7980,25 +7069,18 @@ unsigned int __cdecl noxref_6A9EF0(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x16DE1C6A, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x16DE1C6A, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x16DE1C6A, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CA04: using guessed type int dword_105CA04;
-// 105CA08: using guessed type int dword_105CA08;
 
 //======================================================================
 // noxref_6AA050
@@ -8006,20 +7088,20 @@ unsigned int __cdecl noxref_6A9EF0(int a1, int a2)
 // 1.1.0 FO: 0x006A9450 | RVA: 0x006AA050 | VA: 0x00AAA050 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6AA050(int a1, int a2)
+uint32_t noxref_6AA050(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CA0C = 0;
   if ( dword_105CA0C && dword_105CA10 != dword_105C5F8[0] )
     dword_105CA0C = 0;
@@ -8035,25 +7117,18 @@ unsigned int __cdecl noxref_6AA050(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x8BBFF88B, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x8BBFF88B, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x8BBFF88B, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CA0C: using guessed type int dword_105CA0C;
-// 105CA10: using guessed type int dword_105CA10;
 
 //======================================================================
 // noxref_6AA1B0
@@ -8061,20 +7136,20 @@ unsigned int __cdecl noxref_6AA050(int a1, int a2)
 // 1.1.0 FO: 0x006A95B0 | RVA: 0x006AA1B0 | VA: 0x00AAA1B0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6AA1B0(int a1, int a2, int a3, int a4)
+uint32_t noxref_6AA1B0(int a1, int a2, int a3, int a4)
 {
-  unsigned int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+4h] [ebp-14h]
-  int v7; // [esp+8h] [ebp-10h] BYREF
-  int v8; // [esp+Ch] [ebp-Ch]
-  HMODULE v9; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v10Ret;
+  int v7;
+  int v8;
+  HMODULE v9;
   int (__cdecl *v10)(int, int, int, int); // [esp+14h] [ebp-4h]
 
   v9 = 0;
-  v5 = LoadModule(&v9);
-  if ( v5 && v5 != 0xFFFFFFF2 )
-    return v5;
-  if ( v5 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v9);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CA14 = 0;
   if ( dword_105CA14 && dword_105CA18 != dword_105C5F8[0] )
     dword_105CA14 = 0;
@@ -8090,25 +7165,18 @@ unsigned int __cdecl noxref_6AA1B0(int a1, int a2, int a3, int a4)
     v8 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x2D11FF51, &v7);
-    v6 = v10(a1, a2, a3, a4);
+    v10Ret = v10(a1, a2, a3, a4);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x2D11FF51, v7, v8, v6);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v6;
+      g_nvapi_callReturn(0x2D11FF51, v7, v8, v10Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v10Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CA14: using guessed type int dword_105CA14;
-// 105CA18: using guessed type int dword_105CA18;
 
 //======================================================================
 // noxref_6AA310
@@ -8116,20 +7184,20 @@ unsigned int __cdecl noxref_6AA1B0(int a1, int a2, int a3, int a4)
 // 1.1.0 FO: 0x006A9710 | RVA: 0x006AA310 | VA: 0x00AAA310 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6AA310(int a1, int a2, int a3)
+uint32_t noxref_6AA310(int a1, int a2, int a3)
 {
-  unsigned int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+8h] [ebp-10h] BYREF
-  int v7; // [esp+Ch] [ebp-Ch]
-  HMODULE v8; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v9Ret;
+  int v6;
+  int v7;
+  HMODULE v8;
   int (__cdecl *v9)(int, int, int); // [esp+14h] [ebp-4h]
 
   v8 = 0;
-  v4 = LoadModule(&v8);
-  if ( v4 && v4 != 0xFFFFFFF2 )
-    return v4;
-  if ( v4 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v8);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CA1C = 0;
   if ( dword_105CA1C && dword_105CA20 != dword_105C5F8[0] )
     dword_105CA1C = 0;
@@ -8145,25 +7213,18 @@ unsigned int __cdecl noxref_6AA310(int a1, int a2, int a3)
     v7 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xF1F5B434, &v6);
-    v5 = v9(a1, a2, a3);
+    v9Ret = v9(a1, a2, a3);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xF1F5B434, v6, v7, v5);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v5;
+      g_nvapi_callReturn(0xF1F5B434, v6, v7, v9Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v9Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CA1C: using guessed type int dword_105CA1C;
-// 105CA20: using guessed type int dword_105CA20;
 
 //======================================================================
 // noxref_6AA470
@@ -8171,20 +7232,20 @@ unsigned int __cdecl noxref_6AA310(int a1, int a2, int a3)
 // 1.1.0 FO: 0x006A9870 | RVA: 0x006AA470 | VA: 0x00AAA470 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6AA470(int a1, int a2)
+uint32_t noxref_6AA470(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CA24 = 0;
   if ( dword_105CA24 && dword_105CA28 != dword_105C5F8[0] )
     dword_105CA24 = 0;
@@ -8200,25 +7261,18 @@ unsigned int __cdecl noxref_6AA470(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x70D404EC, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x70D404EC, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x70D404EC, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CA24: using guessed type int dword_105CA24;
-// 105CA28: using guessed type int dword_105CA28;
 
 //======================================================================
 // noxref_6AA5D0
@@ -8226,20 +7280,20 @@ unsigned int __cdecl noxref_6AA470(int a1, int a2)
 // 1.1.0 FO: 0x006A99D0 | RVA: 0x006AA5D0 | VA: 0x00AAA5D0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6AA5D0(int a1, int a2)
+uint32_t noxref_6AA5D0(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CA2C = 0;
   if ( dword_105CA2C && dword_105CA30 != dword_105C5F8[0] )
     dword_105CA2C = 0;
@@ -8255,25 +7309,18 @@ unsigned int __cdecl noxref_6AA5D0(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x4B708B54, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x4B708B54, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x4B708B54, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CA2C: using guessed type int dword_105CA2C;
-// 105CA30: using guessed type int dword_105CA30;
 
 //======================================================================
 // NvAPI_D3D9_RegisterResource
@@ -8281,20 +7328,20 @@ unsigned int __cdecl noxref_6AA5D0(int a1, int a2)
 // 1.1.0 FO: 0x006A9B30 | RVA: 0x006AA730 | VA: 0x00AAA730 | code: same
 // called by: CreateD3DTextures, uses_GetRenderState_GetVertexShader_52DED0
 //======================================================================
-int __cdecl NvAPI_D3D9_RegisterResource(void *a1)
+int NvAPI_D3D9_RegisterResource(void *a1)
 {
-  unsigned int v2; // [esp+4h] [ebp-14h]
-  int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+8h] [ebp-10h] BYREF
-  int v5; // [esp+Ch] [ebp-Ch]
-  HMODULE v6; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v7Ret;
+  int v4;
+  int v5;
+  HMODULE v6;
   int (__cdecl *v7)(void *); // [esp+14h] [ebp-4h]
 
   v6 = 0;
-  v2 = LoadModule(&v6);
-  if ( v2 && v2 != 0xFFFFFFF2 )
-    return v2;
-  if ( v2 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v6);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     g_NvAPI_D3D9_RegisterResource = 0;
   if ( g_NvAPI_D3D9_RegisterResource && dword_105CA38 != dword_105C5F8[0] )
     g_NvAPI_D3D9_RegisterResource = 0;
@@ -8310,25 +7357,18 @@ int __cdecl NvAPI_D3D9_RegisterResource(void *a1)
     v5 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xA064BDFC, &v4);
-    v3 = v7(a1);
+    v7Ret = v7(a1);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xA064BDFC, v4, v5, v3);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v3;
+      g_nvapi_callReturn(0xA064BDFC, v4, v5, v7Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v7Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CA34: using guessed type int g_NvAPI_D3D9_RegisterResource;
-// 105CA38: using guessed type int dword_105CA38;
 
 //======================================================================
 // NvAPI_D3D9_UnregisterResource
@@ -8336,20 +7376,20 @@ int __cdecl NvAPI_D3D9_RegisterResource(void *a1)
 // 1.1.0 FO: 0x006A9C80 | RVA: 0x006AA880 | VA: 0x00AAA880 | code: same
 // called by: D3D_ReleaseBuffers, GXD3DState_releaseRESZ_52D450, ReleaseTextureResources, uses_GetRenderState_GetVertexShader_52DED0
 //======================================================================
-unsigned int __cdecl NvAPI_D3D9_UnregisterResource(void *a1)
+uint32_t NvAPI_D3D9_UnregisterResource(void *a1)
 {
-  unsigned int v2; // [esp+4h] [ebp-14h]
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+8h] [ebp-10h] BYREF
-  int v5; // [esp+Ch] [ebp-Ch]
-  HMODULE v6; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  uint32_t v7Ret;
+  int v4;
+  int v5;
+  HMODULE v6;
   int (__cdecl *v7)(void *); // [esp+14h] [ebp-4h]
 
   v6 = 0;
-  v2 = LoadModule(&v6);
-  if ( v2 && v2 != 0xFFFFFFF2 )
-    return v2;
-  if ( v2 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v6);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     g_NvAPI_D3D9_UnregisterResource = 0;
   if ( g_NvAPI_D3D9_UnregisterResource && dword_105CA40 != dword_105C5F8[0] )
     g_NvAPI_D3D9_UnregisterResource = 0;
@@ -8365,25 +7405,18 @@ unsigned int __cdecl NvAPI_D3D9_UnregisterResource(void *a1)
     v5 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xBB2B17AA, &v4);
-    v3 = v7(a1);
+    v7Ret = v7(a1);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xBB2B17AA, v4, v5, v3);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v3;
+      g_nvapi_callReturn(0xBB2B17AA, v4, v5, v7Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v7Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CA3C: using guessed type int g_NvAPI_D3D9_UnregisterResource;
-// 105CA40: using guessed type int dword_105CA40;
 
 //======================================================================
 // noxref_6AA9D0
@@ -8391,20 +7424,20 @@ unsigned int __cdecl NvAPI_D3D9_UnregisterResource(void *a1)
 // 1.1.0 FO: 0x006A9DD0 | RVA: 0x006AA9D0 | VA: 0x00AAA9D0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6AA9D0(int a1, int a2, int a3, int a4)
+uint32_t noxref_6AA9D0(int a1, int a2, int a3, int a4)
 {
-  unsigned int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+4h] [ebp-14h]
-  int v7; // [esp+8h] [ebp-10h] BYREF
-  int v8; // [esp+Ch] [ebp-Ch]
-  HMODULE v9; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v10Ret;
+  int v7;
+  int v8;
+  HMODULE v9;
   int (__cdecl *v10)(int, int, int, int); // [esp+14h] [ebp-4h]
 
   v9 = 0;
-  v5 = LoadModule(&v9);
-  if ( v5 && v5 != 0xFFFFFFF2 )
-    return v5;
-  if ( v5 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v9);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CA44 = 0;
   if ( dword_105CA44 && dword_105CA48 != dword_105C5F8[0] )
     dword_105CA44 = 0;
@@ -8420,25 +7453,18 @@ unsigned int __cdecl noxref_6AA9D0(int a1, int a2, int a3, int a4)
     v8 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xE5CEAE41, &v7);
-    v6 = v10(a1, a2, a3, a4);
+    v10Ret = v10(a1, a2, a3, a4);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xE5CEAE41, v7, v8, v6);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v6;
+      g_nvapi_callReturn(0xE5CEAE41, v7, v8, v10Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v10Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CA44: using guessed type int dword_105CA44;
-// 105CA48: using guessed type int dword_105CA48;
 
 //======================================================================
 // NvAPI_D3D9_StretchRectEx
@@ -8446,20 +7472,20 @@ unsigned int __cdecl noxref_6AA9D0(int a1, int a2, int a3, int a4)
 // 1.1.0 FO: 0x006A9F30 | RVA: 0x006AAB30 | VA: 0x00AAAB30 | code: same
 // called by: uses_GetRenderState_GetVertexShader_52DED0
 //======================================================================
-unsigned int __cdecl NvAPI_D3D9_StretchRectEx(int a1, int a2, int a3, int a4, int a5, int a6)
+uint32_t NvAPI_D3D9_StretchRectEx(int a1, int a2, int a3, int a4, int a5, int a6)
 {
-  unsigned int v7; // [esp+4h] [ebp-14h]
-  int v8; // [esp+4h] [ebp-14h]
-  int v9; // [esp+8h] [ebp-10h] BYREF
-  int v10; // [esp+Ch] [ebp-Ch]
-  HMODULE v11; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v12Ret;
+  int v9;
+  int v10;
+  HMODULE v11;
   int (__cdecl *v12)(int, int, int, int, int, int); // [esp+14h] [ebp-4h]
 
   v11 = 0;
-  v7 = LoadModule(&v11);
-  if ( v7 && v7 != 0xFFFFFFF2 )
-    return v7;
-  if ( v7 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v11);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     g_NvAPI_D3D9_StretchRectEx = 0;
   if ( g_NvAPI_D3D9_StretchRectEx && dword_105CA50 != dword_105C5F8[0] )
     g_NvAPI_D3D9_StretchRectEx = 0;
@@ -8475,25 +7501,18 @@ unsigned int __cdecl NvAPI_D3D9_StretchRectEx(int a1, int a2, int a3, int a4, in
     v10 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x22DE03AA, &v9);
-    v8 = v12(a1, a2, a3, a4, a5, a6);
+    v12Ret = v12(a1, a2, a3, a4, a5, a6);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x22DE03AA, v9, v10, v8);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v8;
+      g_nvapi_callReturn(0x22DE03AA, v9, v10, v12Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v12Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CA4C: using guessed type int g_NvAPI_D3D9_StretchRectEx;
-// 105CA50: using guessed type int dword_105CA50;
 
 //======================================================================
 // noxref_6AACA0
@@ -8501,20 +7520,20 @@ unsigned int __cdecl NvAPI_D3D9_StretchRectEx(int a1, int a2, int a3, int a4, in
 // 1.1.0 FO: 0x006AA0A0 | RVA: 0x006AACA0 | VA: 0x00AAACA0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6AACA0(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
+uint32_t noxref_6AACA0(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
 {
-  unsigned int v8; // [esp+4h] [ebp-14h]
-  int v9; // [esp+4h] [ebp-14h]
-  int v10; // [esp+8h] [ebp-10h] BYREF
-  int v11; // [esp+Ch] [ebp-Ch]
-  HMODULE v12; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v13Ret;
+  int v10;
+  int v11;
+  HMODULE v12;
   int (__cdecl *v13)(int, int, int, int, int, int, int); // [esp+14h] [ebp-4h]
 
   v12 = 0;
-  v8 = LoadModule(&v12);
-  if ( v8 && v8 != 0xFFFFFFF2 )
-    return v8;
-  if ( v8 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v12);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CA54 = 0;
   if ( dword_105CA54 && dword_105CA58 != dword_105C5F8[0] )
     dword_105CA54 = 0;
@@ -8530,25 +7549,18 @@ unsigned int __cdecl noxref_6AACA0(int a1, int a2, int a3, int a4, int a5, int a
     v11 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x332D3942, &v10);
-    v9 = v13(a1, a2, a3, a4, a5, a6, a7);
+    v13Ret = v13(a1, a2, a3, a4, a5, a6, a7);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x332D3942, v10, v11, v9);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v9;
+      g_nvapi_callReturn(0x332D3942, v10, v11, v13Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v13Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CA54: using guessed type int dword_105CA54;
-// 105CA58: using guessed type int dword_105CA58;
 
 //======================================================================
 // noxref_6AAE10
@@ -8556,20 +7568,20 @@ unsigned int __cdecl noxref_6AACA0(int a1, int a2, int a3, int a4, int a5, int a
 // 1.1.0 FO: 0x006AA210 | RVA: 0x006AAE10 | VA: 0x00AAAE10 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6AAE10(int a1, int a2, int a3)
+uint32_t noxref_6AAE10(int a1, int a2, int a3)
 {
-  unsigned int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+8h] [ebp-10h] BYREF
-  int v7; // [esp+Ch] [ebp-Ch]
-  HMODULE v8; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v9Ret;
+  int v6;
+  int v7;
+  HMODULE v8;
   int (__cdecl *v9)(int, int, int); // [esp+14h] [ebp-4h]
 
   v8 = 0;
-  v4 = LoadModule(&v8);
-  if ( v4 && v4 != 0xFFFFFFF2 )
-    return v4;
-  if ( v4 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v8);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CA5C = 0;
   if ( dword_105CA5C && dword_105CA60 != dword_105C5F8[0] )
     dword_105CA5C = 0;
@@ -8585,25 +7597,18 @@ unsigned int __cdecl noxref_6AAE10(int a1, int a2, int a3)
     v7 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xFCEAC864, &v6);
-    v5 = v9(a1, a2, a3);
+    v9Ret = v9(a1, a2, a3);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xFCEAC864, v6, v7, v5);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v5;
+      g_nvapi_callReturn(0xFCEAC864, v6, v7, v9Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v9Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CA5C: using guessed type int dword_105CA5C;
-// 105CA60: using guessed type int dword_105CA60;
 
 //======================================================================
 // noxref_6AAF70
@@ -8611,20 +7616,20 @@ unsigned int __cdecl noxref_6AAE10(int a1, int a2, int a3)
 // 1.1.0 FO: 0x006AA370 | RVA: 0x006AAF70 | VA: 0x00AAAF70 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6AAF70(int a1, int a2, int a3, int a4, int a5)
+uint32_t noxref_6AAF70(int a1, int a2, int a3, int a4, int a5)
 {
-  unsigned int v6; // [esp+4h] [ebp-14h]
-  int v7; // [esp+4h] [ebp-14h]
-  int v8; // [esp+8h] [ebp-10h] BYREF
-  int v9; // [esp+Ch] [ebp-Ch]
-  HMODULE v10; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v11Ret;
+  int v8;
+  int v9;
+  HMODULE v10;
   int (__cdecl *v11)(int, int, int, int, int); // [esp+14h] [ebp-4h]
 
   v10 = 0;
-  v6 = LoadModule(&v10);
-  if ( v6 && v6 != 0xFFFFFFF2 )
-    return v6;
-  if ( v6 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v10);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CA64 = 0;
   if ( dword_105CA64 && dword_105CA68 != dword_105C5F8[0] )
     dword_105CA64 = 0;
@@ -8640,25 +7645,18 @@ unsigned int __cdecl noxref_6AAF70(int a1, int a2, int a3, int a4, int a5)
     v9 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x6C0ED98C, &v8);
-    v7 = v11(a1, a2, a3, a4, a5);
+    v11Ret = v11(a1, a2, a3, a4, a5);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x6C0ED98C, v8, v9, v7);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v7;
+      g_nvapi_callReturn(0x6C0ED98C, v8, v9, v11Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v11Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CA64: using guessed type int dword_105CA64;
-// 105CA68: using guessed type int dword_105CA68;
 
 //======================================================================
 // noxref_6AB0E0
@@ -8666,20 +7664,20 @@ unsigned int __cdecl noxref_6AAF70(int a1, int a2, int a3, int a4, int a5)
 // 1.1.0 FO: 0x006AA4E0 | RVA: 0x006AB0E0 | VA: 0x00AAB0E0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6AB0E0(int a1, int a2, int a3)
+uint32_t noxref_6AB0E0(int a1, int a2, int a3)
 {
-  unsigned int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+8h] [ebp-10h] BYREF
-  int v7; // [esp+Ch] [ebp-Ch]
-  HMODULE v8; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v9Ret;
+  int v6;
+  int v7;
+  HMODULE v8;
   int (__cdecl *v9)(int, int, int); // [esp+14h] [ebp-4h]
 
   v8 = 0;
-  v4 = LoadModule(&v8);
-  if ( v4 && v4 != 0xFFFFFFF2 )
-    return v4;
-  if ( v4 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v8);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CA6C = 0;
   if ( dword_105CA6C && dword_105CA70 != dword_105C5F8[0] )
     dword_105CA6C = 0;
@@ -8695,25 +7693,18 @@ unsigned int __cdecl noxref_6AB0E0(int a1, int a2, int a3)
     v7 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x91123D6A, &v6);
-    v5 = v9(a1, a2, a3);
+    v9Ret = v9(a1, a2, a3);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x91123D6A, v6, v7, v5);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v5;
+      g_nvapi_callReturn(0x91123D6A, v6, v7, v9Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v9Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CA6C: using guessed type int dword_105CA6C;
-// 105CA70: using guessed type int dword_105CA70;
 
 //======================================================================
 // noxref_6AB240
@@ -8721,20 +7712,20 @@ unsigned int __cdecl noxref_6AB0E0(int a1, int a2, int a3)
 // 1.1.0 FO: 0x006AA640 | RVA: 0x006AB240 | VA: 0x00AAB240 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6AB240(int a1, int a2, int a3)
+uint32_t noxref_6AB240(int a1, int a2, int a3)
 {
-  unsigned int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+8h] [ebp-10h] BYREF
-  int v7; // [esp+Ch] [ebp-Ch]
-  HMODULE v8; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v9Ret;
+  int v6;
+  int v7;
+  HMODULE v8;
   int (__cdecl *v9)(int, int, int); // [esp+14h] [ebp-4h]
 
   v8 = 0;
-  v4 = LoadModule(&v8);
-  if ( v4 && v4 != 0xFFFFFFF2 )
-    return v4;
-  if ( v4 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v8);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CA74 = 0;
   if ( dword_105CA74 && dword_105CA78 != dword_105C5F8[0] )
     dword_105CA74 = 0;
@@ -8750,25 +7741,18 @@ unsigned int __cdecl noxref_6AB240(int a1, int a2, int a3)
     v7 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x37E7191C, &v6);
-    v5 = v9(a1, a2, a3);
+    v9Ret = v9(a1, a2, a3);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x37E7191C, v6, v7, v5);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v5;
+      g_nvapi_callReturn(0x37E7191C, v6, v7, v9Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v9Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CA74: using guessed type int dword_105CA74;
-// 105CA78: using guessed type int dword_105CA78;
 
 //======================================================================
 // noxref_6AB3A0
@@ -8776,20 +7760,20 @@ unsigned int __cdecl noxref_6AB240(int a1, int a2, int a3)
 // 1.1.0 FO: 0x006AA7A0 | RVA: 0x006AB3A0 | VA: 0x00AAB3A0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6AB3A0(int a1, int a2)
+uint32_t noxref_6AB3A0(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CA7C = 0;
   if ( dword_105CA7C && dword_105CA80 != dword_105C5F8[0] )
     dword_105CA7C = 0;
@@ -8805,25 +7789,18 @@ unsigned int __cdecl noxref_6AB3A0(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xF2DD3F2, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xF2DD3F2, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0xF2DD3F2, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CA7C: using guessed type int dword_105CA7C;
-// 105CA80: using guessed type int dword_105CA80;
 
 //======================================================================
 // noxref_6AB500
@@ -8831,20 +7808,20 @@ unsigned int __cdecl noxref_6AB3A0(int a1, int a2)
 // 1.1.0 FO: 0x006AA900 | RVA: 0x006AB500 | VA: 0x00AAB500 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6AB500(int a1, int a2)
+uint32_t noxref_6AB500(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CA84 = 0;
   if ( dword_105CA84 && dword_105CA88 != dword_105C5F8[0] )
     dword_105CA84 = 0;
@@ -8860,25 +7837,18 @@ unsigned int __cdecl noxref_6AB500(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xB852F4DB, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xB852F4DB, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0xB852F4DB, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CA84: using guessed type int dword_105CA84;
-// 105CA88: using guessed type int dword_105CA88;
 
 //======================================================================
 // noxref_6AB660
@@ -8886,7 +7856,7 @@ unsigned int __cdecl noxref_6AB500(int a1, int a2)
 // 1.1.0 FO: 0x006AAA60 | RVA: 0x006AB660 | VA: 0x00AAB660 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6AB660(
+uint32_t noxref_6AB660(
         int a1,
         int a2,
         int a3,
@@ -8899,18 +7869,18 @@ unsigned int __cdecl noxref_6AB660(
         int a10,
         int a11)
 {
-  unsigned int v12; // [esp+4h] [ebp-14h]
-  int v13; // [esp+4h] [ebp-14h]
-  int v14; // [esp+8h] [ebp-10h] BYREF
-  int v15; // [esp+Ch] [ebp-Ch]
-  HMODULE v16; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v17Ret;
+  int v14;
+  int v15;
+  HMODULE v16;
   int (__cdecl *v17)(int, int, int, int, int, int, int, int, int, int, int); // [esp+14h] [ebp-4h]
 
   v16 = 0;
-  v12 = LoadModule(&v16);
-  if ( v12 && v12 != 0xFFFFFFF2 )
-    return v12;
-  if ( v12 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v16);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CA8C = 0;
   if ( dword_105CA8C && dword_105CA90 != dword_105C5F8[0] )
     dword_105CA8C = 0;
@@ -8926,25 +7896,18 @@ unsigned int __cdecl noxref_6AB660(
     v15 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x6A16D3A0, &v14);
-    v13 = v17(a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11);
+    v17Ret = v17(a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x6A16D3A0, v14, v15, v13);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v13;
+      g_nvapi_callReturn(0x6A16D3A0, v14, v15, v17Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v17Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CA8C: using guessed type int dword_105CA8C;
-// 105CA90: using guessed type int dword_105CA90;
 
 //======================================================================
 // noxref_6AB7E0
@@ -8952,7 +7915,7 @@ unsigned int __cdecl noxref_6AB660(
 // 1.1.0 FO: 0x006AABE0 | RVA: 0x006AB7E0 | VA: 0x00AAB7E0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6AB7E0(
+uint32_t noxref_6AB7E0(
         int a1,
         int a2,
         int a3,
@@ -8967,18 +7930,18 @@ unsigned int __cdecl noxref_6AB7E0(
         int a12,
         int a13)
 {
-  unsigned int v14; // [esp+4h] [ebp-14h]
-  int v15; // [esp+4h] [ebp-14h]
-  int v16; // [esp+8h] [ebp-10h] BYREF
-  int v17; // [esp+Ch] [ebp-Ch]
-  HMODULE v18; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v19Ret;
+  int v16;
+  int v17;
+  HMODULE v18;
   int (__cdecl *v19)(int, int, int, int, int, int, int, int, int, int, int, int, int); // [esp+14h] [ebp-4h]
 
   v18 = 0;
-  v14 = LoadModule(&v18);
-  if ( v14 && v14 != 0xFFFFFFF2 )
-    return v14;
-  if ( v14 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v18);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CA94 = 0;
   if ( dword_105CA94 && dword_105CA98 != dword_105C5F8[0] )
     dword_105CA94 = 0;
@@ -8994,25 +7957,18 @@ unsigned int __cdecl noxref_6AB7E0(
     v17 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xBB939EE5, &v16);
-    v15 = v19(a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13);
+    v19Ret = v19(a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xBB939EE5, v16, v17, v15);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v15;
+      g_nvapi_callReturn(0xBB939EE5, v16, v17, v19Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v19Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CA94: using guessed type int dword_105CA94;
-// 105CA98: using guessed type int dword_105CA98;
 
 //======================================================================
 // noxref_6AB970
@@ -9020,20 +7976,20 @@ unsigned int __cdecl noxref_6AB7E0(
 // 1.1.0 FO: 0x006AAD70 | RVA: 0x006AB970 | VA: 0x00AAB970 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6AB970(int a1, int a2, int a3, int a4)
+uint32_t noxref_6AB970(int a1, int a2, int a3, int a4)
 {
-  unsigned int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+4h] [ebp-14h]
-  int v7; // [esp+8h] [ebp-10h] BYREF
-  int v8; // [esp+Ch] [ebp-Ch]
-  HMODULE v9; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v10Ret;
+  int v7;
+  int v8;
+  HMODULE v9;
   int (__cdecl *v10)(int, int, int, int); // [esp+14h] [ebp-4h]
 
   v9 = 0;
-  v5 = LoadModule(&v9);
-  if ( v5 && v5 != 0xFFFFFFF2 )
-    return v5;
-  if ( v5 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v9);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CA9C = 0;
   if ( dword_105CA9C && dword_105CAA0 != dword_105C5F8[0] )
     dword_105CA9C = 0;
@@ -9049,25 +8005,18 @@ unsigned int __cdecl noxref_6AB970(int a1, int a2, int a3, int a4)
     v8 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x7AAF7A04, &v7);
-    v6 = v10(a1, a2, a3, a4);
+    v10Ret = v10(a1, a2, a3, a4);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x7AAF7A04, v7, v8, v6);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v6;
+      g_nvapi_callReturn(0x7AAF7A04, v7, v8, v10Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v10Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CA9C: using guessed type int dword_105CA9C;
-// 105CAA0: using guessed type int dword_105CAA0;
 
 //======================================================================
 // noxref_6ABAD0
@@ -9075,21 +8024,21 @@ unsigned int __cdecl noxref_6AB970(int a1, int a2, int a3, int a4)
 // 1.1.0 FO: 0x006AAED0 | RVA: 0x006ABAD0 | VA: 0x00AABAD0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6ABAD0(int a1, char a2)
+uint32_t noxref_6ABAD0(int a1, char a2)
 {
-  int v2; // ecx
-  unsigned int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+8h] [ebp-10h] BYREF
-  int v7; // [esp+Ch] [ebp-Ch]
-  HMODULE v8; // [esp+10h] [ebp-8h] BYREF
+  int v2;
+  uint32_t loadModuleRet;
+  int v9Ret;
+  int v6;
+  int v7;
+  HMODULE v8;
   int (__cdecl *v9)(int, int); // [esp+14h] [ebp-4h]
 
   v8 = 0;
-  v4 = LoadModule(&v8);
-  if ( v4 && v4 != 0xFFFFFFF2 )
-    return v4;
-  if ( v4 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v8);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CAA4 = 0;
   if ( dword_105CAA4 )
   {
@@ -9111,26 +8060,19 @@ unsigned int __cdecl noxref_6ABAD0(int a1, char a2)
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xA776E8DB, &v6);
     LOBYTE(v2) = a2;
-    v5 = v9(a1, v2);
+    v9Ret = v9(a1, v2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xA776E8DB, v6, v7, v5);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v5;
+      g_nvapi_callReturn(0xA776E8DB, v6, v7, v9Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v9Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
 // 6ABBDB: variable 'v2' is possibly undefined
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CAA4: using guessed type int dword_105CAA4;
-// 105CAA8: using guessed type int dword_105CAA8;
 
 //======================================================================
 // noxref_6ABC30
@@ -9138,20 +8080,20 @@ unsigned int __cdecl noxref_6ABAD0(int a1, char a2)
 // 1.1.0 FO: 0x006AB030 | RVA: 0x006ABC30 | VA: 0x00AABC30 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6ABC30(int a1, int a2)
+uint32_t noxref_6ABC30(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CAAC = 0;
   if ( dword_105CAAC && dword_105CAB0 != dword_105C5F8[0] )
     dword_105CAAC = 0;
@@ -9167,25 +8109,18 @@ unsigned int __cdecl noxref_6ABC30(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x1DC91303, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x1DC91303, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x1DC91303, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CAAC: using guessed type int dword_105CAAC;
-// 105CAB0: using guessed type int dword_105CAB0;
 
 //======================================================================
 // noxref_6ABD90
@@ -9193,20 +8128,20 @@ unsigned int __cdecl noxref_6ABC30(int a1, int a2)
 // 1.1.0 FO: 0x006AB190 | RVA: 0x006ABD90 | VA: 0x00AABD90 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6ABD90(int a1, int a2, int a3)
+uint32_t noxref_6ABD90(int a1, int a2, int a3)
 {
-  unsigned int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+8h] [ebp-10h] BYREF
-  int v7; // [esp+Ch] [ebp-Ch]
-  HMODULE v8; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v9Ret;
+  int v6;
+  int v7;
+  HMODULE v8;
   int (__cdecl *v9)(int, int, int); // [esp+14h] [ebp-4h]
 
   v8 = 0;
-  v4 = LoadModule(&v8);
-  if ( v4 && v4 != 0xFFFFFFF2 )
-    return v4;
-  if ( v4 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v8);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CAB4 = 0;
   if ( dword_105CAB4 && dword_105CAB8 != dword_105C5F8[0] )
     dword_105CAB4 = 0;
@@ -9222,25 +8157,18 @@ unsigned int __cdecl noxref_6ABD90(int a1, int a2, int a3)
     v7 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x44EE4841, &v6);
-    v5 = v9(a1, a2, a3);
+    v9Ret = v9(a1, a2, a3);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x44EE4841, v6, v7, v5);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v5;
+      g_nvapi_callReturn(0x44EE4841, v6, v7, v9Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v9Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CAB4: using guessed type int dword_105CAB4;
-// 105CAB8: using guessed type int dword_105CAB8;
 
 //======================================================================
 // noxref_6ABEF0
@@ -9248,20 +8176,20 @@ unsigned int __cdecl noxref_6ABD90(int a1, int a2, int a3)
 // 1.1.0 FO: 0x006AB2F0 | RVA: 0x006ABEF0 | VA: 0x00AABEF0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6ABEF0(int a1, int a2)
+uint32_t noxref_6ABEF0(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CABC = 0;
   if ( dword_105CABC && dword_105CAC0 != dword_105C5F8[0] )
     dword_105CABC = 0;
@@ -9277,25 +8205,18 @@ unsigned int __cdecl noxref_6ABEF0(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xD01BD237, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xD01BD237, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0xD01BD237, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CABC: using guessed type int dword_105CABC;
-// 105CAC0: using guessed type int dword_105CAC0;
 
 //======================================================================
 // noxref_6AC050
@@ -9303,20 +8224,20 @@ unsigned int __cdecl noxref_6ABEF0(int a1, int a2)
 // 1.1.0 FO: 0x006AB450 | RVA: 0x006AC050 | VA: 0x00AAC050 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6AC050(int a1, int a2)
+uint32_t noxref_6AC050(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CAC4 = 0;
   if ( dword_105CAC4 && dword_105CAC8 != dword_105C5F8[0] )
     dword_105CAC4 = 0;
@@ -9332,25 +8253,18 @@ unsigned int __cdecl noxref_6AC050(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xE6CE4F1, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xE6CE4F1, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0xE6CE4F1, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CAC4: using guessed type int dword_105CAC4;
-// 105CAC8: using guessed type int dword_105CAC8;
 
 //======================================================================
 // noxref_6AC1B0
@@ -9358,20 +8272,20 @@ unsigned int __cdecl noxref_6AC050(int a1, int a2)
 // 1.1.0 FO: 0x006AB5B0 | RVA: 0x006AC1B0 | VA: 0x00AAC1B0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6AC1B0(int a1, int a2)
+uint32_t noxref_6AC1B0(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CACC = 0;
   if ( dword_105CACC && dword_105CAD0 != dword_105C5F8[0] )
     dword_105CACC = 0;
@@ -9387,25 +8301,18 @@ unsigned int __cdecl noxref_6AC1B0(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x118D48A3, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x118D48A3, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x118D48A3, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CACC: using guessed type int dword_105CACC;
-// 105CAD0: using guessed type int dword_105CAD0;
 
 //======================================================================
 // noxref_6AC310
@@ -9413,20 +8320,20 @@ unsigned int __cdecl noxref_6AC1B0(int a1, int a2)
 // 1.1.0 FO: 0x006AB710 | RVA: 0x006AC310 | VA: 0x00AAC310 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6AC310(int a1, int a2)
+uint32_t noxref_6AC310(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CAD4 = 0;
   if ( dword_105CAD4 && dword_105CAD8 != dword_105C5F8[0] )
     dword_105CAD4 = 0;
@@ -9442,25 +8349,18 @@ unsigned int __cdecl noxref_6AC310(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xD34A789B, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xD34A789B, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0xD34A789B, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CAD4: using guessed type int dword_105CAD4;
-// 105CAD8: using guessed type int dword_105CAD8;
 
 //======================================================================
 // noxref_6AC470
@@ -9468,20 +8368,20 @@ unsigned int __cdecl noxref_6AC310(int a1, int a2)
 // 1.1.0 FO: 0x006AB870 | RVA: 0x006AC470 | VA: 0x00AAC470 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6AC470(int a1, int a2)
+uint32_t noxref_6AC470(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CADC = 0;
   if ( dword_105CADC && dword_105CAE0 != dword_105C5F8[0] )
     dword_105CADC = 0;
@@ -9497,25 +8397,18 @@ unsigned int __cdecl noxref_6AC470(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xE4EEC07, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xE4EEC07, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0xE4EEC07, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CADC: using guessed type int dword_105CADC;
-// 105CAE0: using guessed type int dword_105CAE0;
 
 //======================================================================
 // noxref_6AC5D0
@@ -9523,20 +8416,20 @@ unsigned int __cdecl noxref_6AC470(int a1, int a2)
 // 1.1.0 FO: 0x006AB9D0 | RVA: 0x006AC5D0 | VA: 0x00AAC5D0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6AC5D0(int a1, int a2)
+uint32_t noxref_6AC5D0(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CAE4 = 0;
   if ( dword_105CAE4 && dword_105CAE8 != dword_105C5F8[0] )
     dword_105CAE4 = 0;
@@ -9552,25 +8445,18 @@ unsigned int __cdecl noxref_6AC5D0(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xA1EC8D74, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xA1EC8D74, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0xA1EC8D74, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CAE4: using guessed type int dword_105CAE4;
-// 105CAE8: using guessed type int dword_105CAE8;
 
 //======================================================================
 // noxref_6AC730
@@ -9578,20 +8464,20 @@ unsigned int __cdecl noxref_6AC5D0(int a1, int a2)
 // 1.1.0 FO: 0x006ABB30 | RVA: 0x006AC730 | VA: 0x00AAC730 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6AC730(int a1, int a2)
+uint32_t noxref_6AC730(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CAEC = 0;
   if ( dword_105CAEC && dword_105CAF0 != dword_105C5F8[0] )
     dword_105CAEC = 0;
@@ -9607,25 +8493,18 @@ unsigned int __cdecl noxref_6AC730(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x7B0D72A3, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x7B0D72A3, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x7B0D72A3, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CAEC: using guessed type int dword_105CAEC;
-// 105CAF0: using guessed type int dword_105CAF0;
 
 //======================================================================
 // noxref_6AC890
@@ -9633,20 +8512,20 @@ unsigned int __cdecl noxref_6AC730(int a1, int a2)
 // 1.1.0 FO: 0x006ABC90 | RVA: 0x006AC890 | VA: 0x00AAC890 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6AC890(int a1, int a2)
+uint32_t noxref_6AC890(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CAF4 = 0;
   if ( dword_105CAF4 && dword_105CAF8 != dword_105C5F8[0] )
     dword_105CAF4 = 0;
@@ -9662,25 +8541,18 @@ unsigned int __cdecl noxref_6AC890(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x964BF452, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x964BF452, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x964BF452, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CAF4: using guessed type int dword_105CAF4;
-// 105CAF8: using guessed type int dword_105CAF8;
 
 //======================================================================
 // noxref_6AC9F0
@@ -9688,20 +8560,20 @@ unsigned int __cdecl noxref_6AC890(int a1, int a2)
 // 1.1.0 FO: 0x006ABDF0 | RVA: 0x006AC9F0 | VA: 0x00AAC9F0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6AC9F0(int a1, int a2)
+uint32_t noxref_6AC9F0(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CAFC = 0;
   if ( dword_105CAFC && dword_105CB00 != dword_105C5F8[0] )
     dword_105CAFC = 0;
@@ -9717,25 +8589,18 @@ unsigned int __cdecl noxref_6AC9F0(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x51D53D06, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x51D53D06, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x51D53D06, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CAFC: using guessed type int dword_105CAFC;
-// 105CB00: using guessed type int dword_105CB00;
 
 //======================================================================
 // noxref_6ACB50
@@ -9743,20 +8608,20 @@ unsigned int __cdecl noxref_6AC9F0(int a1, int a2)
 // 1.1.0 FO: 0x006ABF50 | RVA: 0x006ACB50 | VA: 0x00AACB50 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6ACB50(int a1, int a2)
+uint32_t noxref_6ACB50(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CB04 = 0;
   if ( dword_105CB04 && dword_105CB08 != dword_105C5F8[0] )
     dword_105CB04 = 0;
@@ -9772,25 +8637,18 @@ unsigned int __cdecl noxref_6ACB50(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x2697A8D1, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x2697A8D1, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x2697A8D1, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CB04: using guessed type int dword_105CB04;
-// 105CB08: using guessed type int dword_105CB08;
 
 //======================================================================
 // noxref_6ACCB0
@@ -9798,20 +8656,20 @@ unsigned int __cdecl noxref_6ACB50(int a1, int a2)
 // 1.1.0 FO: 0x006AC0B0 | RVA: 0x006ACCB0 | VA: 0x00AACCB0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6ACCB0(int a1, int a2)
+uint32_t noxref_6ACCB0(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CB0C = 0;
   if ( dword_105CB0C && dword_105CB10 != dword_105C5F8[0] )
     dword_105CB0C = 0;
@@ -9827,25 +8685,18 @@ unsigned int __cdecl noxref_6ACCB0(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x462214A9, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x462214A9, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x462214A9, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CB0C: using guessed type int dword_105CB0C;
-// 105CB10: using guessed type int dword_105CB10;
 
 //======================================================================
 // noxref_6ACE10
@@ -9853,20 +8704,20 @@ unsigned int __cdecl noxref_6ACCB0(int a1, int a2)
 // 1.1.0 FO: 0x006AC210 | RVA: 0x006ACE10 | VA: 0x00AACE10 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6ACE10(int a1, int a2)
+uint32_t noxref_6ACE10(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CB14 = 0;
   if ( dword_105CB14 && dword_105CB18 != dword_105C5F8[0] )
     dword_105CB14 = 0;
@@ -9882,25 +8733,18 @@ unsigned int __cdecl noxref_6ACE10(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xB981D935, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xB981D935, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0xB981D935, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CB14: using guessed type int dword_105CB14;
-// 105CB18: using guessed type int dword_105CB18;
 
 //======================================================================
 // noxref_6ACF70
@@ -9908,20 +8752,20 @@ unsigned int __cdecl noxref_6ACE10(int a1, int a2)
 // 1.1.0 FO: 0x006AC370 | RVA: 0x006ACF70 | VA: 0x00AACF70 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6ACF70(int a1)
+uint32_t noxref_6ACF70(int a1)
 {
-  unsigned int v2; // [esp+4h] [ebp-14h]
-  int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+8h] [ebp-10h] BYREF
-  int v5; // [esp+Ch] [ebp-Ch]
-  HMODULE v6; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v7Ret;
+  int v4;
+  int v5;
+  HMODULE v6;
   int (__cdecl *v7)(int); // [esp+14h] [ebp-4h]
 
   v6 = 0;
-  v2 = LoadModule(&v6);
-  if ( v2 && v2 != 0xFFFFFFF2 )
-    return v2;
-  if ( v2 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v6);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CB1C = 0;
   if ( dword_105CB1C && dword_105CB20 != dword_105C5F8[0] )
     dword_105CB1C = 0;
@@ -9937,25 +8781,18 @@ unsigned int __cdecl noxref_6ACF70(int a1)
     v5 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x96BD040E, &v4);
-    v3 = v7(a1);
+    v7Ret = v7(a1);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x96BD040E, v4, v5, v3);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v3;
+      g_nvapi_callReturn(0x96BD040E, v4, v5, v7Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v7Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CB1C: using guessed type int dword_105CB1C;
-// 105CB20: using guessed type int dword_105CB20;
 
 //======================================================================
 // noxref_6AD0C0
@@ -9963,20 +8800,20 @@ unsigned int __cdecl noxref_6ACF70(int a1)
 // 1.1.0 FO: 0x006AC4C0 | RVA: 0x006AD0C0 | VA: 0x00AAD0C0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6AD0C0(int a1)
+uint32_t noxref_6AD0C0(int a1)
 {
-  unsigned int v2; // [esp+4h] [ebp-14h]
-  int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+8h] [ebp-10h] BYREF
-  int v5; // [esp+Ch] [ebp-Ch]
-  HMODULE v6; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v7Ret;
+  int v4;
+  int v5;
+  HMODULE v6;
   int (__cdecl *v7)(int); // [esp+14h] [ebp-4h]
 
   v6 = 0;
-  v2 = LoadModule(&v6);
-  if ( v2 && v2 != 0xFFFFFFF2 )
-    return v2;
-  if ( v2 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v6);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CB24 = 0;
   if ( dword_105CB24 && dword_105CB28 != dword_105C5F8[0] )
     dword_105CB24 = 0;
@@ -9992,25 +8829,18 @@ unsigned int __cdecl noxref_6AD0C0(int a1)
     v5 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xCDE8E1A3, &v4);
-    v3 = v7(a1);
+    v7Ret = v7(a1);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xCDE8E1A3, v4, v5, v3);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v3;
+      g_nvapi_callReturn(0xCDE8E1A3, v4, v5, v7Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v7Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CB24: using guessed type int dword_105CB24;
-// 105CB28: using guessed type int dword_105CB28;
 
 //======================================================================
 // noxref_6AD210
@@ -10018,20 +8848,20 @@ unsigned int __cdecl noxref_6AD0C0(int a1)
 // 1.1.0 FO: 0x006AC610 | RVA: 0x006AD210 | VA: 0x00AAD210 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6AD210(int a1)
+uint32_t noxref_6AD210(int a1)
 {
-  unsigned int v2; // [esp+4h] [ebp-14h]
-  int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+8h] [ebp-10h] BYREF
-  int v5; // [esp+Ch] [ebp-Ch]
-  HMODULE v6; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v7Ret;
+  int v4;
+  int v5;
+  HMODULE v6;
   int (__cdecl *v7)(int); // [esp+14h] [ebp-4h]
 
   v6 = 0;
-  v2 = LoadModule(&v6);
-  if ( v2 && v2 != 0xFFFFFFF2 )
-    return v2;
-  if ( v2 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v6);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CB2C = 0;
   if ( dword_105CB2C && dword_105CB30 != dword_105C5F8[0] )
     dword_105CB2C = 0;
@@ -10047,25 +8877,18 @@ unsigned int __cdecl noxref_6AD210(int a1)
     v5 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x6BA2A5D6, &v4);
-    v3 = v7(a1);
+    v7Ret = v7(a1);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x6BA2A5D6, v4, v5, v3);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v3;
+      g_nvapi_callReturn(0x6BA2A5D6, v4, v5, v7Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v7Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CB2C: using guessed type int dword_105CB2C;
-// 105CB30: using guessed type int dword_105CB30;
 
 //======================================================================
 // noxref_6AD360
@@ -10073,20 +8896,20 @@ unsigned int __cdecl noxref_6AD210(int a1)
 // 1.1.0 FO: 0x006AC760 | RVA: 0x006AD360 | VA: 0x00AAD360 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6AD360(int a1, int a2, int a3, int a4)
+uint32_t noxref_6AD360(int a1, int a2, int a3, int a4)
 {
-  unsigned int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+4h] [ebp-14h]
-  int v7; // [esp+8h] [ebp-10h] BYREF
-  int v8; // [esp+Ch] [ebp-Ch]
-  HMODULE v9; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v10Ret;
+  int v7;
+  int v8;
+  HMODULE v9;
   int (__cdecl *v10)(int, int, int, int); // [esp+14h] [ebp-4h]
 
   v9 = 0;
-  v5 = LoadModule(&v9);
-  if ( v5 && v5 != 0xFFFFFFF2 )
-    return v5;
-  if ( v5 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v9);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CB34 = 0;
   if ( dword_105CB34 && dword_105CB38 != dword_105C5F8[0] )
     dword_105CB34 = 0;
@@ -10102,25 +8925,18 @@ unsigned int __cdecl noxref_6AD360(int a1, int a2, int a3, int a4)
     v8 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x7BF0A94D, &v7);
-    v6 = v10(a1, a2, a3, a4);
+    v10Ret = v10(a1, a2, a3, a4);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x7BF0A94D, v7, v8, v6);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v6;
+      g_nvapi_callReturn(0x7BF0A94D, v7, v8, v10Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v10Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CB34: using guessed type int dword_105CB34;
-// 105CB38: using guessed type int dword_105CB38;
 
 //======================================================================
 // noxref_6AD4C0
@@ -10128,20 +8944,20 @@ unsigned int __cdecl noxref_6AD360(int a1, int a2, int a3, int a4)
 // 1.1.0 FO: 0x006AC8C0 | RVA: 0x006AD4C0 | VA: 0x00AAD4C0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6AD4C0(int a1, int a2)
+uint32_t noxref_6AD4C0(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CB3C = 0;
   if ( dword_105CB3C && dword_105CB40 != dword_105C5F8[0] )
     dword_105CB3C = 0;
@@ -10157,25 +8973,18 @@ unsigned int __cdecl noxref_6AD4C0(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xFD7C5557, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xFD7C5557, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0xFD7C5557, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CB3C: using guessed type int dword_105CB3C;
-// 105CB40: using guessed type int dword_105CB40;
 
 //======================================================================
 // noxref_6AD620
@@ -10183,20 +8992,20 @@ unsigned int __cdecl noxref_6AD4C0(int a1, int a2)
 // 1.1.0 FO: 0x006ACA20 | RVA: 0x006AD620 | VA: 0x00AAD620 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6AD620(int a1)
+uint32_t noxref_6AD620(int a1)
 {
-  unsigned int v2; // [esp+4h] [ebp-14h]
-  int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+8h] [ebp-10h] BYREF
-  int v5; // [esp+Ch] [ebp-Ch]
-  HMODULE v6; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v7Ret;
+  int v4;
+  int v5;
+  HMODULE v6;
   int (__cdecl *v7)(int); // [esp+14h] [ebp-4h]
 
   v6 = 0;
-  v2 = LoadModule(&v6);
-  if ( v2 && v2 != 0xFFFFFFF2 )
-    return v2;
-  if ( v2 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v6);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CB44 = 0;
   if ( dword_105CB44 && dword_105CB48 != dword_105C5F8[0] )
     dword_105CB44 = 0;
@@ -10212,25 +9021,18 @@ unsigned int __cdecl noxref_6AD620(int a1)
     v5 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x869534E2, &v4);
-    v3 = v7(a1);
+    v7Ret = v7(a1);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x869534E2, v4, v5, v3);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v3;
+      g_nvapi_callReturn(0x869534E2, v4, v5, v7Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v7Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CB44: using guessed type int dword_105CB44;
-// 105CB48: using guessed type int dword_105CB48;
 
 //======================================================================
 // noxref_6AD770
@@ -10238,20 +9040,20 @@ unsigned int __cdecl noxref_6AD620(int a1)
 // 1.1.0 FO: 0x006ACB70 | RVA: 0x006AD770 | VA: 0x00AAD770 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6AD770(int a1, int a2, int a3)
+uint32_t noxref_6AD770(int a1, int a2, int a3)
 {
-  unsigned int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+8h] [ebp-10h] BYREF
-  int v7; // [esp+Ch] [ebp-Ch]
-  HMODULE v8; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v9Ret;
+  int v6;
+  int v7;
+  HMODULE v8;
   int (__cdecl *v9)(int, int, int); // [esp+14h] [ebp-4h]
 
   v8 = 0;
-  v4 = LoadModule(&v8);
-  if ( v4 && v4 != 0xFFFFFFF2 )
-    return v4;
-  if ( v4 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v8);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CB4C = 0;
   if ( dword_105CB4C && dword_105CB50 != dword_105C5F8[0] )
     dword_105CB4C = 0;
@@ -10267,25 +9069,18 @@ unsigned int __cdecl noxref_6AD770(int a1, int a2, int a3)
     v7 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xEAD72FE4, &v6);
-    v5 = v9(a1, a2, a3);
+    v9Ret = v9(a1, a2, a3);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xEAD72FE4, v6, v7, v5);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v5;
+      g_nvapi_callReturn(0xEAD72FE4, v6, v7, v9Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v9Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CB4C: using guessed type int dword_105CB4C;
-// 105CB50: using guessed type int dword_105CB50;
 
 //======================================================================
 // noxref_6AD8D0
@@ -10293,20 +9088,20 @@ unsigned int __cdecl noxref_6AD770(int a1, int a2, int a3)
 // 1.1.0 FO: 0x006ACCD0 | RVA: 0x006AD8D0 | VA: 0x00AAD8D0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6AD8D0(int a1, int a2, int a3)
+uint32_t noxref_6AD8D0(int a1, int a2, int a3)
 {
-  unsigned int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+8h] [ebp-10h] BYREF
-  int v7; // [esp+Ch] [ebp-Ch]
-  HMODULE v8; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v9Ret;
+  int v6;
+  int v7;
+  HMODULE v8;
   int (__cdecl *v9)(int, int, int); // [esp+14h] [ebp-4h]
 
   v8 = 0;
-  v4 = LoadModule(&v8);
-  if ( v4 && v4 != 0xFFFFFFF2 )
-    return v4;
-  if ( v4 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v8);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CB54 = 0;
   if ( dword_105CB54 && dword_105CB58 != dword_105C5F8[0] )
     dword_105CB54 = 0;
@@ -10322,25 +9117,18 @@ unsigned int __cdecl noxref_6AD8D0(int a1, int a2, int a3)
     v7 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x221FA8E8, &v6);
-    v5 = v9(a1, a2, a3);
+    v9Ret = v9(a1, a2, a3);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x221FA8E8, v6, v7, v5);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v5;
+      g_nvapi_callReturn(0x221FA8E8, v6, v7, v9Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v9Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CB54: using guessed type int dword_105CB54;
-// 105CB58: using guessed type int dword_105CB58;
 
 //======================================================================
 // noxref_6ADA30
@@ -10348,20 +9136,20 @@ unsigned int __cdecl noxref_6AD8D0(int a1, int a2, int a3)
 // 1.1.0 FO: 0x006ACE30 | RVA: 0x006ADA30 | VA: 0x00AADA30 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6ADA30(int a1)
+uint32_t noxref_6ADA30(int a1)
 {
-  unsigned int v2; // [esp+4h] [ebp-14h]
-  int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+8h] [ebp-10h] BYREF
-  int v5; // [esp+Ch] [ebp-Ch]
-  HMODULE v6; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v7Ret;
+  int v4;
+  int v5;
+  HMODULE v6;
   int (__cdecl *v7)(int); // [esp+14h] [ebp-4h]
 
   v6 = 0;
-  v2 = LoadModule(&v6);
-  if ( v2 && v2 != 0xFFFFFFF2 )
-    return v2;
-  if ( v2 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v6);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CB5C = 0;
   if ( dword_105CB5C && dword_105CB60 != dword_105C5F8[0] )
     dword_105CB5C = 0;
@@ -10377,25 +9165,18 @@ unsigned int __cdecl noxref_6ADA30(int a1)
     v5 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xBE7692EC, &v4);
-    v3 = v7(a1);
+    v7Ret = v7(a1);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xBE7692EC, v4, v5, v3);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v3;
+      g_nvapi_callReturn(0xBE7692EC, v4, v5, v7Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v7Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CB5C: using guessed type int dword_105CB5C;
-// 105CB60: using guessed type int dword_105CB60;
 
 //======================================================================
 // noxref_6ADB80
@@ -10403,20 +9184,20 @@ unsigned int __cdecl noxref_6ADA30(int a1)
 // 1.1.0 FO: 0x006ACF80 | RVA: 0x006ADB80 | VA: 0x00AADB80 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6ADB80(int a1)
+uint32_t noxref_6ADB80(int a1)
 {
-  unsigned int v2; // [esp+4h] [ebp-14h]
-  int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+8h] [ebp-10h] BYREF
-  int v5; // [esp+Ch] [ebp-Ch]
-  HMODULE v6; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v7Ret;
+  int v4;
+  int v5;
+  HMODULE v6;
   int (__cdecl *v7)(int); // [esp+14h] [ebp-4h]
 
   v6 = 0;
-  v2 = LoadModule(&v6);
-  if ( v2 && v2 != 0xFFFFFFF2 )
-    return v2;
-  if ( v2 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v6);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CB64 = 0;
   if ( dword_105CB64 && dword_105CB68 != dword_105C5F8[0] )
     dword_105CB64 = 0;
@@ -10432,25 +9213,18 @@ unsigned int __cdecl noxref_6ADB80(int a1)
     v5 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xF117B834, &v4);
-    v3 = v7(a1);
+    v7Ret = v7(a1);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xF117B834, v4, v5, v3);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v3;
+      g_nvapi_callReturn(0xF117B834, v4, v5, v7Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v7Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CB64: using guessed type int dword_105CB64;
-// 105CB68: using guessed type int dword_105CB68;
 
 //======================================================================
 // noxref_6ADCD0
@@ -10458,20 +9232,20 @@ unsigned int __cdecl noxref_6ADB80(int a1)
 // 1.1.0 FO: 0x006AD0D0 | RVA: 0x006ADCD0 | VA: 0x00AADCD0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6ADCD0(int a1, int a2, int a3)
+uint32_t noxref_6ADCD0(int a1, int a2, int a3)
 {
-  unsigned int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+8h] [ebp-10h] BYREF
-  int v7; // [esp+Ch] [ebp-Ch]
-  HMODULE v8; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v9Ret;
+  int v6;
+  int v7;
+  HMODULE v8;
   int (__cdecl *v9)(int, int, int); // [esp+14h] [ebp-4h]
 
   v8 = 0;
-  v4 = LoadModule(&v8);
-  if ( v4 && v4 != 0xFFFFFFF2 )
-    return v4;
-  if ( v4 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v8);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CB6C = 0;
   if ( dword_105CB6C && dword_105CB70 != dword_105C5F8[0] )
     dword_105CB6C = 0;
@@ -10487,25 +9261,18 @@ unsigned int __cdecl noxref_6ADCD0(int a1, int a2, int a3)
     v7 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x24409F48, &v6);
-    v5 = v9(a1, a2, a3);
+    v9Ret = v9(a1, a2, a3);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x24409F48, v6, v7, v5);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v5;
+      g_nvapi_callReturn(0x24409F48, v6, v7, v9Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v9Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CB6C: using guessed type int dword_105CB6C;
-// 105CB70: using guessed type int dword_105CB70;
 
 //======================================================================
 // noxref_6ADE30
@@ -10513,20 +9280,20 @@ unsigned int __cdecl noxref_6ADCD0(int a1, int a2, int a3)
 // 1.1.0 FO: 0x006AD230 | RVA: 0x006ADE30 | VA: 0x00AADE30 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6ADE30(int a1, int a2)
+uint32_t noxref_6ADE30(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CB74 = 0;
   if ( dword_105CB74 && dword_105CB78 != dword_105C5F8[0] )
     dword_105CB74 = 0;
@@ -10542,25 +9309,18 @@ unsigned int __cdecl noxref_6ADE30(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x49BCEECF, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x49BCEECF, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x49BCEECF, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CB74: using guessed type int dword_105CB74;
-// 105CB78: using guessed type int dword_105CB78;
 
 //======================================================================
 // noxref_6ADF90
@@ -10568,20 +9328,20 @@ unsigned int __cdecl noxref_6ADE30(int a1, int a2)
 // 1.1.0 FO: 0x006AD390 | RVA: 0x006ADF90 | VA: 0x00AADF90 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int noxref_6ADF90()
+uint32_t noxref_6ADF90()
 {
-  unsigned int v1; // [esp+4h] [ebp-14h]
-  int v2; // [esp+4h] [ebp-14h]
-  int v3; // [esp+8h] [ebp-10h] BYREF
-  int v4; // [esp+Ch] [ebp-Ch]
-  HMODULE v5; // [esp+10h] [ebp-8h] BYREF
-  int (*v6)(void); // [esp+14h] [ebp-4h]
+  uint32_t loadModuleRet;
+  int v6Ret;
+  int v3;
+  int v4;
+  HMODULE v5;
+  int (*v6)(void);
 
   v5 = 0;
-  v1 = LoadModule(&v5);
-  if ( v1 && v1 != 0xFFFFFFF2 )
-    return v1;
-  if ( v1 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v5);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CB7C = 0;
   if ( dword_105CB7C && dword_105CB80 != dword_105C5F8[0] )
     dword_105CB7C = 0;
@@ -10597,25 +9357,18 @@ unsigned int noxref_6ADF90()
     v4 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x239C4545, &v3);
-    v2 = v6();
+    v6Ret = v6();
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x239C4545, v3, v4, v2);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v2;
+      g_nvapi_callReturn(0x239C4545, v3, v4, v6Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v6Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CB7C: using guessed type int dword_105CB7C;
-// 105CB80: using guessed type int dword_105CB80;
 
 //======================================================================
 // noxref_6AE0E0
@@ -10623,20 +9376,20 @@ unsigned int noxref_6ADF90()
 // 1.1.0 FO: 0x006AD4E0 | RVA: 0x006AE0E0 | VA: 0x00AAE0E0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int noxref_6AE0E0()
+uint32_t noxref_6AE0E0()
 {
-  unsigned int v1; // [esp+4h] [ebp-14h]
-  int v2; // [esp+4h] [ebp-14h]
-  int v3; // [esp+8h] [ebp-10h] BYREF
-  int v4; // [esp+Ch] [ebp-Ch]
-  HMODULE v5; // [esp+10h] [ebp-8h] BYREF
-  int (*v6)(void); // [esp+14h] [ebp-4h]
+  uint32_t loadModuleRet;
+  int v6Ret;
+  int v3;
+  int v4;
+  HMODULE v5;
+  int (*v6)(void);
 
   v5 = 0;
-  v1 = LoadModule(&v5);
-  if ( v1 && v1 != 0xFFFFFFF2 )
-    return v1;
-  if ( v1 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v5);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CB84 = 0;
   if ( dword_105CB84 && dword_105CB88 != dword_105C5F8[0] )
     dword_105CB84 = 0;
@@ -10652,25 +9405,18 @@ unsigned int noxref_6AE0E0()
     v4 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x2EC50C2B, &v3);
-    v2 = v6();
+    v6Ret = v6();
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x2EC50C2B, v3, v4, v2);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v2;
+      g_nvapi_callReturn(0x2EC50C2B, v3, v4, v6Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v6Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CB84: using guessed type int dword_105CB84;
-// 105CB88: using guessed type int dword_105CB88;
 
 //======================================================================
 // noxref_6AE230
@@ -10678,20 +9424,20 @@ unsigned int noxref_6AE0E0()
 // 1.1.0 FO: 0x006AD630 | RVA: 0x006AE230 | VA: 0x00AAE230 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6AE230(int a1)
+uint32_t noxref_6AE230(int a1)
 {
-  unsigned int v2; // [esp+4h] [ebp-14h]
-  int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+8h] [ebp-10h] BYREF
-  int v5; // [esp+Ch] [ebp-Ch]
-  HMODULE v6; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v7Ret;
+  int v4;
+  int v5;
+  HMODULE v6;
   int (__cdecl *v7)(int); // [esp+14h] [ebp-4h]
 
   v6 = 0;
-  v2 = LoadModule(&v6);
-  if ( v2 && v2 != 0xFFFFFFF2 )
-    return v2;
-  if ( v2 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v6);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CB8C = 0;
   if ( dword_105CB8C && dword_105CB90 != dword_105C5F8[0] )
     dword_105CB8C = 0;
@@ -10707,25 +9453,18 @@ unsigned int __cdecl noxref_6AE230(int a1)
     v5 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x348FF8E1, &v4);
-    v3 = v7(a1);
+    v7Ret = v7(a1);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x348FF8E1, v4, v5, v3);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v3;
+      g_nvapi_callReturn(0x348FF8E1, v4, v5, v7Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v7Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CB8C: using guessed type int dword_105CB8C;
-// 105CB90: using guessed type int dword_105CB90;
 
 //======================================================================
 // noxref_6AE380
@@ -10733,20 +9472,20 @@ unsigned int __cdecl noxref_6AE230(int a1)
 // 1.1.0 FO: 0x006AD780 | RVA: 0x006AE380 | VA: 0x00AAE380 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6AE380(int a1, int a2)
+uint32_t noxref_6AE380(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CB94 = 0;
   if ( dword_105CB94 && dword_105CB98 != dword_105C5F8[0] )
     dword_105CB94 = 0;
@@ -10762,25 +9501,18 @@ unsigned int __cdecl noxref_6AE380(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x296C434D, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x296C434D, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x296C434D, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CB94: using guessed type int dword_105CB94;
-// 105CB98: using guessed type int dword_105CB98;
 
 //======================================================================
 // noxref_6AE4E0
@@ -10788,20 +9520,20 @@ unsigned int __cdecl noxref_6AE380(int a1, int a2)
 // 1.1.0 FO: 0x006AD8E0 | RVA: 0x006AE4E0 | VA: 0x00AAE4E0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6AE4E0(int a1, int a2)
+uint32_t noxref_6AE4E0(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CB9C = 0;
   if ( dword_105CB9C && dword_105CBA0 != dword_105C5F8[0] )
     dword_105CB9C = 0;
@@ -10817,25 +9549,18 @@ unsigned int __cdecl noxref_6AE4E0(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xAC7E37F4, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xAC7E37F4, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0xAC7E37F4, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CB9C: using guessed type int dword_105CB9C;
-// 105CBA0: using guessed type int dword_105CBA0;
 
 //======================================================================
 // noxref_6AE640
@@ -10843,20 +9568,20 @@ unsigned int __cdecl noxref_6AE4E0(int a1, int a2)
 // 1.1.0 FO: 0x006ADA40 | RVA: 0x006AE640 | VA: 0x00AAE640 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6AE640(int a1)
+uint32_t noxref_6AE640(int a1)
 {
-  unsigned int v2; // [esp+4h] [ebp-14h]
-  int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+8h] [ebp-10h] BYREF
-  int v5; // [esp+Ch] [ebp-Ch]
-  HMODULE v6; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v7Ret;
+  int v4;
+  int v5;
+  HMODULE v6;
   int (__cdecl *v7)(int); // [esp+14h] [ebp-4h]
 
   v6 = 0;
-  v2 = LoadModule(&v6);
-  if ( v2 && v2 != 0xFFFFFFF2 )
-    return v2;
-  if ( v2 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v6);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CBA4 = 0;
   if ( dword_105CBA4 && dword_105CBA8 != dword_105C5F8[0] )
     dword_105CBA4 = 0;
@@ -10872,25 +9597,18 @@ unsigned int __cdecl noxref_6AE640(int a1)
     v5 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x3A153134, &v4);
-    v3 = v7(a1);
+    v7Ret = v7(a1);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x3A153134, v4, v5, v3);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v3;
+      g_nvapi_callReturn(0x3A153134, v4, v5, v7Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v7Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CBA4: using guessed type int dword_105CBA4;
-// 105CBA8: using guessed type int dword_105CBA8;
 
 //======================================================================
 // noxref_6AE790
@@ -10898,20 +9616,20 @@ unsigned int __cdecl noxref_6AE640(int a1)
 // 1.1.0 FO: 0x006ADB90 | RVA: 0x006AE790 | VA: 0x00AAE790 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6AE790(int a1)
+uint32_t noxref_6AE790(int a1)
 {
-  unsigned int v2; // [esp+4h] [ebp-14h]
-  int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+8h] [ebp-10h] BYREF
-  int v5; // [esp+Ch] [ebp-Ch]
-  HMODULE v6; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v7Ret;
+  int v4;
+  int v5;
+  HMODULE v6;
   int (__cdecl *v7)(int); // [esp+14h] [ebp-4h]
 
   v6 = 0;
-  v2 = LoadModule(&v6);
-  if ( v2 && v2 != 0xFFFFFFF2 )
-    return v2;
-  if ( v2 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v6);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CBAC = 0;
   if ( dword_105CBAC && dword_105CBB0 != dword_105C5F8[0] )
     dword_105CBAC = 0;
@@ -10927,25 +9645,18 @@ unsigned int __cdecl noxref_6AE790(int a1)
     v5 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xF6A1AD68, &v4);
-    v3 = v7(a1);
+    v7Ret = v7(a1);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xF6A1AD68, v4, v5, v3);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v3;
+      g_nvapi_callReturn(0xF6A1AD68, v4, v5, v7Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v7Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CBAC: using guessed type int dword_105CBAC;
-// 105CBB0: using guessed type int dword_105CBB0;
 
 //======================================================================
 // noxref_6AE8E0
@@ -10953,20 +9664,20 @@ unsigned int __cdecl noxref_6AE790(int a1)
 // 1.1.0 FO: 0x006ADCE0 | RVA: 0x006AE8E0 | VA: 0x00AAE8E0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6AE8E0(int a1)
+uint32_t noxref_6AE8E0(int a1)
 {
-  unsigned int v2; // [esp+4h] [ebp-14h]
-  int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+8h] [ebp-10h] BYREF
-  int v5; // [esp+Ch] [ebp-Ch]
-  HMODULE v6; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v7Ret;
+  int v4;
+  int v5;
+  HMODULE v6;
   int (__cdecl *v7)(int); // [esp+14h] [ebp-4h]
 
   v6 = 0;
-  v2 = LoadModule(&v6);
-  if ( v2 && v2 != 0xFFFFFFF2 )
-    return v2;
-  if ( v2 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v6);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CBB4 = 0;
   if ( dword_105CBB4 && dword_105CBB8 != dword_105C5F8[0] )
     dword_105CBB4 = 0;
@@ -10982,25 +9693,18 @@ unsigned int __cdecl noxref_6AE8E0(int a1)
     v5 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x2D68DE96, &v4);
-    v3 = v7(a1);
+    v7Ret = v7(a1);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x2D68DE96, v4, v5, v3);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v3;
+      g_nvapi_callReturn(0x2D68DE96, v4, v5, v7Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v7Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CBB4: using guessed type int dword_105CBB4;
-// 105CBB8: using guessed type int dword_105CBB8;
 
 //======================================================================
 // noxref_6AEA30
@@ -11008,20 +9712,20 @@ unsigned int __cdecl noxref_6AE8E0(int a1)
 // 1.1.0 FO: 0x006ADE30 | RVA: 0x006AEA30 | VA: 0x00AAEA30 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6AEA30(int a1, int a2)
+uint32_t noxref_6AEA30(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CBBC = 0;
   if ( dword_105CBBC && dword_105CBC0 != dword_105C5F8[0] )
     dword_105CBBC = 0;
@@ -11037,25 +9741,18 @@ unsigned int __cdecl noxref_6AEA30(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x1FB0BC30, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x1FB0BC30, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x1FB0BC30, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CBBC: using guessed type int dword_105CBBC;
-// 105CBC0: using guessed type int dword_105CBC0;
 
 //======================================================================
 // noxref_6AEB90
@@ -11063,20 +9760,20 @@ unsigned int __cdecl noxref_6AEA30(int a1, int a2)
 // 1.1.0 FO: 0x006ADF90 | RVA: 0x006AEB90 | VA: 0x00AAEB90 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6AEB90(int a1, int a2)
+uint32_t noxref_6AEB90(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CBC4 = 0;
   if ( dword_105CBC4 && dword_105CBC8 != dword_105C5F8[0] )
     dword_105CBC4 = 0;
@@ -11092,25 +9789,18 @@ unsigned int __cdecl noxref_6AEB90(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x451F2134, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x451F2134, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x451F2134, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CBC4: using guessed type int dword_105CBC4;
-// 105CBC8: using guessed type int dword_105CBC8;
 
 //======================================================================
 // noxref_6AECF0
@@ -11118,20 +9808,20 @@ unsigned int __cdecl noxref_6AEB90(int a1, int a2)
 // 1.1.0 FO: 0x006AE0F0 | RVA: 0x006AECF0 | VA: 0x00AAECF0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6AECF0(int a1, int a2)
+uint32_t noxref_6AECF0(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CBCC = 0;
   if ( dword_105CBCC && dword_105CBD0 != dword_105C5F8[0] )
     dword_105CBCC = 0;
@@ -11147,25 +9837,18 @@ unsigned int __cdecl noxref_6AECF0(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x5C069FA3, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x5C069FA3, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x5C069FA3, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CBCC: using guessed type int dword_105CBCC;
-// 105CBD0: using guessed type int dword_105CBD0;
 
 //======================================================================
 // noxref_6AEE50
@@ -11173,20 +9856,20 @@ unsigned int __cdecl noxref_6AECF0(int a1, int a2)
 // 1.1.0 FO: 0x006AE250 | RVA: 0x006AEE50 | VA: 0x00AAEE50 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6AEE50(int a1)
+uint32_t noxref_6AEE50(int a1)
 {
-  unsigned int v2; // [esp+4h] [ebp-14h]
-  int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+8h] [ebp-10h] BYREF
-  int v5; // [esp+Ch] [ebp-Ch]
-  HMODULE v6; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v7Ret;
+  int v4;
+  int v5;
+  HMODULE v6;
   int (__cdecl *v7)(int); // [esp+14h] [ebp-4h]
 
   v6 = 0;
-  v2 = LoadModule(&v6);
-  if ( v2 && v2 != 0xFFFFFFF2 )
-    return v2;
-  if ( v2 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v6);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CBD4 = 0;
   if ( dword_105CBD4 && dword_105CBD8 != dword_105C5F8[0] )
     dword_105CBD4 = 0;
@@ -11202,25 +9885,18 @@ unsigned int __cdecl noxref_6AEE50(int a1)
     v5 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xDA044458, &v4);
-    v3 = v7(a1);
+    v7Ret = v7(a1);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xDA044458, v4, v5, v3);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v3;
+      g_nvapi_callReturn(0xDA044458, v4, v5, v7Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v7Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CBD4: using guessed type int dword_105CBD4;
-// 105CBD8: using guessed type int dword_105CBD8;
 
 //======================================================================
 // noxref_6AEFA0
@@ -11228,20 +9904,20 @@ unsigned int __cdecl noxref_6AEE50(int a1)
 // 1.1.0 FO: 0x006AE3A0 | RVA: 0x006AEFA0 | VA: 0x00AAEFA0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6AEFA0(int a1)
+uint32_t noxref_6AEFA0(int a1)
 {
-  unsigned int v2; // [esp+4h] [ebp-14h]
-  int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+8h] [ebp-10h] BYREF
-  int v5; // [esp+Ch] [ebp-Ch]
-  HMODULE v6; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v7Ret;
+  int v4;
+  int v5;
+  HMODULE v6;
   int (__cdecl *v7)(int); // [esp+14h] [ebp-4h]
 
   v6 = 0;
-  v2 = LoadModule(&v6);
-  if ( v2 && v2 != 0xFFFFFFF2 )
-    return v2;
-  if ( v2 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v6);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CBDC = 0;
   if ( dword_105CBDC && dword_105CBE0 != dword_105C5F8[0] )
     dword_105CBDC = 0;
@@ -11257,25 +9933,18 @@ unsigned int __cdecl noxref_6AEFA0(int a1)
     v5 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xC9A8ECEC, &v4);
-    v3 = v7(a1);
+    v7Ret = v7(a1);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xC9A8ECEC, v4, v5, v3);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v3;
+      g_nvapi_callReturn(0xC9A8ECEC, v4, v5, v7Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v7Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CBDC: using guessed type int dword_105CBDC;
-// 105CBE0: using guessed type int dword_105CBE0;
 
 //======================================================================
 // noxref_6AF0F0
@@ -11283,20 +9952,20 @@ unsigned int __cdecl noxref_6AEFA0(int a1)
 // 1.1.0 FO: 0x006AE4F0 | RVA: 0x006AF0F0 | VA: 0x00AAF0F0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6AF0F0(int a1, int a2)
+uint32_t noxref_6AF0F0(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CBE4 = 0;
   if ( dword_105CBE4 && dword_105CBE8 != dword_105C5F8[0] )
     dword_105CBE4 = 0;
@@ -11312,25 +9981,18 @@ unsigned int __cdecl noxref_6AF0F0(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x4AB00934, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x4AB00934, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x4AB00934, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CBE4: using guessed type int dword_105CBE4;
-// 105CBE8: using guessed type int dword_105CBE8;
 
 //======================================================================
 // noxref_6AF250
@@ -11338,20 +10000,20 @@ unsigned int __cdecl noxref_6AF0F0(int a1, int a2)
 // 1.1.0 FO: 0x006AE650 | RVA: 0x006AF250 | VA: 0x00AAF250 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6AF250(int a1, int a2)
+uint32_t noxref_6AF250(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CBEC = 0;
   if ( dword_105CBEC && dword_105CBF0 != dword_105C5F8[0] )
     dword_105CBEC = 0;
@@ -11367,25 +10029,18 @@ unsigned int __cdecl noxref_6AF250(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x3DD6B54B, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x3DD6B54B, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x3DD6B54B, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CBEC: using guessed type int dword_105CBEC;
-// 105CBF0: using guessed type int dword_105CBF0;
 
 //======================================================================
 // noxref_6AF3B0
@@ -11393,20 +10048,20 @@ unsigned int __cdecl noxref_6AF250(int a1, int a2)
 // 1.1.0 FO: 0x006AE7B0 | RVA: 0x006AF3B0 | VA: 0x00AAF3B0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6AF3B0(int a1)
+uint32_t noxref_6AF3B0(int a1)
 {
-  unsigned int v2; // [esp+4h] [ebp-14h]
-  int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+8h] [ebp-10h] BYREF
-  int v5; // [esp+Ch] [ebp-Ch]
-  HMODULE v6; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v7Ret;
+  int v4;
+  int v5;
+  HMODULE v6;
   int (__cdecl *v7)(int); // [esp+14h] [ebp-4h]
 
   v6 = 0;
-  v2 = LoadModule(&v6);
-  if ( v2 && v2 != 0xFFFFFFF2 )
-    return v2;
-  if ( v2 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v6);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CBF4 = 0;
   if ( dword_105CBF4 && dword_105CBF8 != dword_105C5F8[0] )
     dword_105CBF4 = 0;
@@ -11422,25 +10077,18 @@ unsigned int __cdecl noxref_6AF3B0(int a1)
     v5 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x4C87E317, &v4);
-    v3 = v7(a1);
+    v7Ret = v7(a1);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x4C87E317, v4, v5, v3);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v3;
+      g_nvapi_callReturn(0x4C87E317, v4, v5, v7Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v7Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CBF4: using guessed type int dword_105CBF4;
-// 105CBF8: using guessed type int dword_105CBF8;
 
 //======================================================================
 // noxref_6AF500
@@ -11448,20 +10096,20 @@ unsigned int __cdecl noxref_6AF3B0(int a1)
 // 1.1.0 FO: 0x006AE900 | RVA: 0x006AF500 | VA: 0x00AAF500 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6AF500(int a1)
+uint32_t noxref_6AF500(int a1)
 {
-  unsigned int v2; // [esp+4h] [ebp-14h]
-  int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+8h] [ebp-10h] BYREF
-  int v5; // [esp+Ch] [ebp-Ch]
-  HMODULE v6; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v7Ret;
+  int v4;
+  int v5;
+  HMODULE v6;
   int (__cdecl *v7)(int); // [esp+14h] [ebp-4h]
 
   v6 = 0;
-  v2 = LoadModule(&v6);
-  if ( v2 && v2 != 0xFFFFFFF2 )
-    return v2;
-  if ( v2 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v6);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CBFC = 0;
   if ( dword_105CBFC && dword_105CC00 != dword_105C5F8[0] )
     dword_105CBFC = 0;
@@ -11477,25 +10125,18 @@ unsigned int __cdecl noxref_6AF500(int a1)
     v5 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xA17DAABE, &v4);
-    v3 = v7(a1);
+    v7Ret = v7(a1);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xA17DAABE, v4, v5, v3);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v3;
+      g_nvapi_callReturn(0xA17DAABE, v4, v5, v7Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v7Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CBFC: using guessed type int dword_105CBFC;
-// 105CC00: using guessed type int dword_105CC00;
 
 //======================================================================
 // noxref_6AF650
@@ -11503,20 +10144,20 @@ unsigned int __cdecl noxref_6AF500(int a1)
 // 1.1.0 FO: 0x006AEA50 | RVA: 0x006AF650 | VA: 0x00AAF650 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6AF650(int a1, int a2)
+uint32_t noxref_6AF650(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CC04 = 0;
   if ( dword_105CC04 && dword_105CC08 != dword_105C5F8[0] )
     dword_105CC04 = 0;
@@ -11532,25 +10173,18 @@ unsigned int __cdecl noxref_6AF650(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xE6839B43, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xE6839B43, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0xE6839B43, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CC04: using guessed type int dword_105CC04;
-// 105CC08: using guessed type int dword_105CC08;
 
 //======================================================================
 // noxref_6AF7B0
@@ -11558,20 +10192,20 @@ unsigned int __cdecl noxref_6AF650(int a1, int a2)
 // 1.1.0 FO: 0x006AEBB0 | RVA: 0x006AF7B0 | VA: 0x00AAF7B0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6AF7B0(int a1, int a2)
+uint32_t noxref_6AF7B0(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CC0C = 0;
   if ( dword_105CC0C && dword_105CC10 != dword_105C5F8[0] )
     dword_105CC0C = 0;
@@ -11587,25 +10221,18 @@ unsigned int __cdecl noxref_6AF7B0(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x7BE27FA2, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x7BE27FA2, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x7BE27FA2, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CC0C: using guessed type int dword_105CC0C;
-// 105CC10: using guessed type int dword_105CC10;
 
 //======================================================================
 // noxref_6AF910
@@ -11613,20 +10240,20 @@ unsigned int __cdecl noxref_6AF7B0(int a1, int a2)
 // 1.1.0 FO: 0x006AED10 | RVA: 0x006AF910 | VA: 0x00AAF910 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6AF910(int a1, int a2)
+uint32_t noxref_6AF910(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CC14 = 0;
   if ( dword_105CC14 && dword_105CC18 != dword_105C5F8[0] )
     dword_105CC14 = 0;
@@ -11642,25 +10269,18 @@ unsigned int __cdecl noxref_6AF910(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x932CB140, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x932CB140, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x932CB140, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CC14: using guessed type int dword_105CC14;
-// 105CC18: using guessed type int dword_105CC18;
 
 //======================================================================
 // noxref_6AFA70
@@ -11668,20 +10288,20 @@ unsigned int __cdecl noxref_6AF910(int a1, int a2)
 // 1.1.0 FO: 0x006AEE70 | RVA: 0x006AFA70 | VA: 0x00AAFA70 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6AFA70(int a1, int a2)
+uint32_t noxref_6AFA70(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CC1C = 0;
   if ( dword_105CC1C && dword_105CC20 != dword_105C5F8[0] )
     dword_105CC1C = 0;
@@ -11697,25 +10317,18 @@ unsigned int __cdecl noxref_6AFA70(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xC7177702, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xC7177702, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0xC7177702, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CC1C: using guessed type int dword_105CC1C;
-// 105CC20: using guessed type int dword_105CC20;
 
 //======================================================================
 // noxref_6AFBD0
@@ -11723,20 +10336,20 @@ unsigned int __cdecl noxref_6AFA70(int a1, int a2)
 // 1.1.0 FO: 0x006AEFD0 | RVA: 0x006AFBD0 | VA: 0x00AAFBD0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6AFBD0(int a1)
+uint32_t noxref_6AFBD0(int a1)
 {
-  unsigned int v2; // [esp+4h] [ebp-14h]
-  int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+8h] [ebp-10h] BYREF
-  int v5; // [esp+Ch] [ebp-Ch]
-  HMODULE v6; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v7Ret;
+  int v4;
+  int v5;
+  HMODULE v6;
   int (__cdecl *v7)(int); // [esp+14h] [ebp-4h]
 
   v6 = 0;
-  v2 = LoadModule(&v6);
-  if ( v2 && v2 != 0xFFFFFFF2 )
-    return v2;
-  if ( v2 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v6);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CC24 = 0;
   if ( dword_105CC24 && dword_105CC28 != dword_105C5F8[0] )
     dword_105CC24 = 0;
@@ -11752,25 +10365,18 @@ unsigned int __cdecl noxref_6AFBD0(int a1)
     v5 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xD6C6CD2, &v4);
-    v3 = v7(a1);
+    v7Ret = v7(a1);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xD6C6CD2, v4, v5, v3);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v3;
+      g_nvapi_callReturn(0xD6C6CD2, v4, v5, v7Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v7Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CC24: using guessed type int dword_105CC24;
-// 105CC28: using guessed type int dword_105CC28;
 
 //======================================================================
 // noxref_6AFD20
@@ -11778,20 +10384,20 @@ unsigned int __cdecl noxref_6AFBD0(int a1)
 // 1.1.0 FO: 0x006AF120 | RVA: 0x006AFD20 | VA: 0x00AAFD20 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6AFD20(int a1)
+uint32_t noxref_6AFD20(int a1)
 {
-  unsigned int v2; // [esp+4h] [ebp-14h]
-  int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+8h] [ebp-10h] BYREF
-  int v5; // [esp+Ch] [ebp-Ch]
-  HMODULE v6; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v7Ret;
+  int v4;
+  int v5;
+  HMODULE v6;
   int (__cdecl *v7)(int); // [esp+14h] [ebp-4h]
 
   v6 = 0;
-  v2 = LoadModule(&v6);
-  if ( v2 && v2 != 0xFFFFFFF2 )
-    return v2;
-  if ( v2 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v6);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CC2C = 0;
   if ( dword_105CC2C && dword_105CC30 != dword_105C5F8[0] )
     dword_105CC2C = 0;
@@ -11807,25 +10413,18 @@ unsigned int __cdecl noxref_6AFD20(int a1)
     v5 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x8B7E99B5, &v4);
-    v3 = v7(a1);
+    v7Ret = v7(a1);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x8B7E99B5, v4, v5, v3);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v3;
+      g_nvapi_callReturn(0x8B7E99B5, v4, v5, v7Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v7Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CC2C: using guessed type int dword_105CC2C;
-// 105CC30: using guessed type int dword_105CC30;
 
 //======================================================================
 // noxref_6AFE70
@@ -11833,21 +10432,21 @@ unsigned int __cdecl noxref_6AFD20(int a1)
 // 1.1.0 FO: 0x006AF270 | RVA: 0x006AFE70 | VA: 0x00AAFE70 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6AFE70(int a1, char a2)
+uint32_t noxref_6AFE70(int a1, char a2)
 {
-  int v2; // ecx
-  unsigned int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+8h] [ebp-10h] BYREF
-  int v7; // [esp+Ch] [ebp-Ch]
-  HMODULE v8; // [esp+10h] [ebp-8h] BYREF
+  int v2;
+  uint32_t loadModuleRet;
+  int v9Ret;
+  int v6;
+  int v7;
+  HMODULE v8;
   int (__cdecl *v9)(int, int); // [esp+14h] [ebp-4h]
 
   v8 = 0;
-  v4 = LoadModule(&v8);
-  if ( v4 && v4 != 0xFFFFFFF2 )
-    return v4;
-  if ( v4 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v8);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CC34 = 0;
   if ( dword_105CC34 )
   {
@@ -11869,26 +10468,19 @@ unsigned int __cdecl noxref_6AFE70(int a1, char a2)
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x3CD58F89, &v6);
     LOBYTE(v2) = a2;
-    v5 = v9(a1, v2);
+    v9Ret = v9(a1, v2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x3CD58F89, v6, v7, v5);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v5;
+      g_nvapi_callReturn(0x3CD58F89, v6, v7, v9Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v9Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
 // 6AFF7B: variable 'v2' is possibly undefined
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CC34: using guessed type int dword_105CC34;
-// 105CC38: using guessed type int dword_105CC38;
 
 //======================================================================
 // noxref_6AFFD0
@@ -11896,20 +10488,20 @@ unsigned int __cdecl noxref_6AFE70(int a1, char a2)
 // 1.1.0 FO: 0x006AF3D0 | RVA: 0x006AFFD0 | VA: 0x00AAFFD0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6AFFD0(int a1, int a2, int a3, int a4, int a5)
+uint32_t noxref_6AFFD0(int a1, int a2, int a3, int a4, int a5)
 {
-  unsigned int v6; // [esp+4h] [ebp-14h]
-  int v7; // [esp+4h] [ebp-14h]
-  int v8; // [esp+8h] [ebp-10h] BYREF
-  int v9; // [esp+Ch] [ebp-Ch]
-  HMODULE v10; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v11Ret;
+  int v8;
+  int v9;
+  HMODULE v10;
   int (__cdecl *v11)(int, int, int, int, int); // [esp+14h] [ebp-4h]
 
   v10 = 0;
-  v6 = LoadModule(&v10);
-  if ( v6 && v6 != 0xFFFFFFF2 )
-    return v6;
-  if ( v6 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v10);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CC3C = 0;
   if ( dword_105CC3C && dword_105CC40 != dword_105C5F8[0] )
     dword_105CC3C = 0;
@@ -11925,25 +10517,18 @@ unsigned int __cdecl noxref_6AFFD0(int a1, int a2, int a3, int a4, int a5)
     v9 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x6B9B409E, &v8);
-    v7 = v11(a1, a2, a3, a4, a5);
+    v11Ret = v11(a1, a2, a3, a4, a5);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x6B9B409E, v8, v9, v7);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v7;
+      g_nvapi_callReturn(0x6B9B409E, v8, v9, v11Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v11Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CC3C: using guessed type int dword_105CC3C;
-// 105CC40: using guessed type int dword_105CC40;
 
 //======================================================================
 // noxref_6B0140
@@ -11951,20 +10536,20 @@ unsigned int __cdecl noxref_6AFFD0(int a1, int a2, int a3, int a4, int a5)
 // 1.1.0 FO: 0x006AF540 | RVA: 0x006B0140 | VA: 0x00AB0140 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6B0140(int a1, int a2)
+uint32_t noxref_6B0140(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CC44 = 0;
   if ( dword_105CC44 && dword_105CC48 != dword_105C5F8[0] )
     dword_105CC44 = 0;
@@ -11980,25 +10565,18 @@ unsigned int __cdecl noxref_6B0140(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x96EEA9F8, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x96EEA9F8, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x96EEA9F8, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CC44: using guessed type int dword_105CC44;
-// 105CC48: using guessed type int dword_105CC48;
 
 //======================================================================
 // noxref_6B02A0
@@ -12006,20 +10584,20 @@ unsigned int __cdecl noxref_6B0140(int a1, int a2)
 // 1.1.0 FO: 0x006AF6A0 | RVA: 0x006B02A0 | VA: 0x00AB02A0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6B02A0(int a1)
+uint32_t noxref_6B02A0(int a1)
 {
-  unsigned int v2; // [esp+4h] [ebp-14h]
-  int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+8h] [ebp-10h] BYREF
-  int v5; // [esp+Ch] [ebp-Ch]
-  HMODULE v6; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v7Ret;
+  int v4;
+  int v5;
+  HMODULE v6;
   int (__cdecl *v7)(int); // [esp+14h] [ebp-4h]
 
   v6 = 0;
-  v2 = LoadModule(&v6);
-  if ( v2 && v2 != 0xFFFFFFF2 )
-    return v2;
-  if ( v2 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v6);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CC4C = 0;
   if ( dword_105CC4C && dword_105CC50 != dword_105C5F8[0] )
     dword_105CC4C = 0;
@@ -12035,25 +10613,18 @@ unsigned int __cdecl noxref_6B02A0(int a1)
     v5 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x5E8F0BEC, &v4);
-    v3 = v7(a1);
+    v7Ret = v7(a1);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x5E8F0BEC, v4, v5, v3);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v3;
+      g_nvapi_callReturn(0x5E8F0BEC, v4, v5, v7Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v7Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CC4C: using guessed type int dword_105CC4C;
-// 105CC50: using guessed type int dword_105CC50;
 
 //======================================================================
 // noxref_6B03F0
@@ -12061,20 +10632,20 @@ unsigned int __cdecl noxref_6B02A0(int a1)
 // 1.1.0 FO: 0x006AF7F0 | RVA: 0x006B03F0 | VA: 0x00AB03F0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6B03F0(int a1, int a2)
+uint32_t noxref_6B03F0(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CC54 = 0;
   if ( dword_105CC54 && dword_105CC58 != dword_105C5F8[0] )
     dword_105CC54 = 0;
@@ -12090,25 +10661,18 @@ unsigned int __cdecl noxref_6B03F0(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xCE653127, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xCE653127, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0xCE653127, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CC54: using guessed type int dword_105CC54;
-// 105CC58: using guessed type int dword_105CC58;
 
 //======================================================================
 // noxref_6B0550
@@ -12116,20 +10680,20 @@ unsigned int __cdecl noxref_6B03F0(int a1, int a2)
 // 1.1.0 FO: 0x006AF950 | RVA: 0x006B0550 | VA: 0x00AB0550 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6B0550(int a1)
+uint32_t noxref_6B0550(int a1)
 {
-  unsigned int v2; // [esp+4h] [ebp-14h]
-  int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+8h] [ebp-10h] BYREF
-  int v5; // [esp+Ch] [ebp-Ch]
-  HMODULE v6; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v7Ret;
+  int v4;
+  int v5;
+  HMODULE v6;
   int (__cdecl *v7)(int); // [esp+14h] [ebp-4h]
 
   v6 = 0;
-  v2 = LoadModule(&v6);
-  if ( v2 && v2 != 0xFFFFFFF2 )
-    return v2;
-  if ( v2 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v6);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CC5C = 0;
   if ( dword_105CC5C && dword_105CC60 != dword_105C5F8[0] )
     dword_105CC5C = 0;
@@ -12145,25 +10709,18 @@ unsigned int __cdecl noxref_6B0550(int a1)
     v5 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x40C8ED5E, &v4);
-    v3 = v7(a1);
+    v7Ret = v7(a1);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x40C8ED5E, v4, v5, v3);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v3;
+      g_nvapi_callReturn(0x40C8ED5E, v4, v5, v7Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v7Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CC5C: using guessed type int dword_105CC5C;
-// 105CC60: using guessed type int dword_105CC60;
 
 //======================================================================
 // noxref_6B06A0
@@ -12171,20 +10728,20 @@ unsigned int __cdecl noxref_6B0550(int a1)
 // 1.1.0 FO: 0x006AFAA0 | RVA: 0x006B06A0 | VA: 0x00AB06A0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6B06A0(int a1, int a2)
+uint32_t noxref_6B06A0(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CC64 = 0;
   if ( dword_105CC64 && dword_105CC68 != dword_105C5F8[0] )
     dword_105CC64 = 0;
@@ -12200,25 +10757,18 @@ unsigned int __cdecl noxref_6B06A0(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xF5DCFCBA, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xF5DCFCBA, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0xF5DCFCBA, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CC64: using guessed type int dword_105CC64;
-// 105CC68: using guessed type int dword_105CC68;
 
 //======================================================================
 // noxref_6B0800
@@ -12226,20 +10776,20 @@ unsigned int __cdecl noxref_6B06A0(int a1, int a2)
 // 1.1.0 FO: 0x006AFC00 | RVA: 0x006B0800 | VA: 0x00AB0800 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6B0800(int a1, int a2)
+uint32_t noxref_6B0800(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CC6C = 0;
   if ( dword_105CC6C && dword_105CC70 != dword_105C5F8[0] )
     dword_105CC6C = 0;
@@ -12255,25 +10805,18 @@ unsigned int __cdecl noxref_6B0800(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x36F1C736, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x36F1C736, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x36F1C736, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CC6C: using guessed type int dword_105CC6C;
-// 105CC70: using guessed type int dword_105CC70;
 
 //======================================================================
 // noxref_6B0960
@@ -12281,20 +10824,20 @@ unsigned int __cdecl noxref_6B0800(int a1, int a2)
 // 1.1.0 FO: 0x006AFD60 | RVA: 0x006B0960 | VA: 0x00AB0960 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6B0960(int a1, int a2)
+uint32_t noxref_6B0960(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CC74 = 0;
   if ( dword_105CC74 && dword_105CC78 != dword_105C5F8[0] )
     dword_105CC74 = 0;
@@ -12310,25 +10853,18 @@ unsigned int __cdecl noxref_6B0960(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xED4416C5, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xED4416C5, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0xED4416C5, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CC74: using guessed type int dword_105CC74;
-// 105CC78: using guessed type int dword_105CC78;
 
 //======================================================================
 // noxref_6B0AC0
@@ -12336,20 +10872,20 @@ unsigned int __cdecl noxref_6B0960(int a1, int a2)
 // 1.1.0 FO: 0x006AFEC0 | RVA: 0x006B0AC0 | VA: 0x00AB0AC0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6B0AC0(int a1)
+uint32_t noxref_6B0AC0(int a1)
 {
-  unsigned int v2; // [esp+4h] [ebp-14h]
-  int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+8h] [ebp-10h] BYREF
-  int v5; // [esp+Ch] [ebp-Ch]
-  HMODULE v6; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v7Ret;
+  int v4;
+  int v5;
+  HMODULE v6;
   int (__cdecl *v7)(int); // [esp+14h] [ebp-4h]
 
   v6 = 0;
-  v2 = LoadModule(&v6);
-  if ( v2 && v2 != 0xFFFFFFF2 )
-    return v2;
-  if ( v2 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v6);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CC7C = 0;
   if ( dword_105CC7C && dword_105CC80 != dword_105C5F8[0] )
     dword_105CC7C = 0;
@@ -12365,25 +10901,18 @@ unsigned int __cdecl noxref_6B0AC0(int a1)
     v5 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x44F0ECD1, &v4);
-    v3 = v7(a1);
+    v7Ret = v7(a1);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x44F0ECD1, v4, v5, v3);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v3;
+      g_nvapi_callReturn(0x44F0ECD1, v4, v5, v7Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v7Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CC7C: using guessed type int dword_105CC7C;
-// 105CC80: using guessed type int dword_105CC80;
 
 //======================================================================
 // noxref_6B0C10
@@ -12391,20 +10920,20 @@ unsigned int __cdecl noxref_6B0AC0(int a1)
 // 1.1.0 FO: 0x006B0010 | RVA: 0x006B0C10 | VA: 0x00AB0C10 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6B0C10(int a1, int a2, int a3)
+uint32_t noxref_6B0C10(int a1, int a2, int a3)
 {
-  unsigned int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+8h] [ebp-10h] BYREF
-  int v7; // [esp+Ch] [ebp-Ch]
-  HMODULE v8; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v9Ret;
+  int v6;
+  int v7;
+  HMODULE v8;
   int (__cdecl *v9)(int, int, int); // [esp+14h] [ebp-4h]
 
   v8 = 0;
-  v4 = LoadModule(&v8);
-  if ( v4 && v4 != 0xFFFFFFF2 )
-    return v4;
-  if ( v4 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v8);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CC84 = 0;
   if ( dword_105CC84 && dword_105CC88 != dword_105C5F8[0] )
     dword_105CC84 = 0;
@@ -12420,25 +10949,18 @@ unsigned int __cdecl noxref_6B0C10(int a1, int a2, int a3)
     v7 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x624E21C2, &v6);
-    v5 = v9(a1, a2, a3);
+    v9Ret = v9(a1, a2, a3);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x624E21C2, v6, v7, v5);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v5;
+      g_nvapi_callReturn(0x624E21C2, v6, v7, v9Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v9Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CC84: using guessed type int dword_105CC84;
-// 105CC88: using guessed type int dword_105CC88;
 
 //======================================================================
 // noxref_6B0D70
@@ -12446,20 +10968,20 @@ unsigned int __cdecl noxref_6B0C10(int a1, int a2, int a3)
 // 1.1.0 FO: 0x006B0170 | RVA: 0x006B0D70 | VA: 0x00AB0D70 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6B0D70(int a1, int a2, int a3, int a4)
+uint32_t noxref_6B0D70(int a1, int a2, int a3, int a4)
 {
-  unsigned int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+4h] [ebp-14h]
-  int v7; // [esp+8h] [ebp-10h] BYREF
-  int v8; // [esp+Ch] [ebp-Ch]
-  HMODULE v9; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v10Ret;
+  int v7;
+  int v8;
+  HMODULE v9;
   int (__cdecl *v10)(int, int, int, int); // [esp+14h] [ebp-4h]
 
   v9 = 0;
-  v5 = LoadModule(&v9);
-  if ( v5 && v5 != 0xFFFFFFF2 )
-    return v5;
-  if ( v5 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v9);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CC8C = 0;
   if ( dword_105CC8C && dword_105CC90 != dword_105C5F8[0] )
     dword_105CC8C = 0;
@@ -12475,25 +10997,18 @@ unsigned int __cdecl noxref_6B0D70(int a1, int a2, int a3, int a4)
     v8 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x1BC21B66, &v7);
-    v6 = v10(a1, a2, a3, a4);
+    v10Ret = v10(a1, a2, a3, a4);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x1BC21B66, v7, v8, v6);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v6;
+      g_nvapi_callReturn(0x1BC21B66, v7, v8, v10Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v10Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CC8C: using guessed type int dword_105CC8C;
-// 105CC90: using guessed type int dword_105CC90;
 
 //======================================================================
 // noxref_6B0ED0
@@ -12501,20 +11016,20 @@ unsigned int __cdecl noxref_6B0D70(int a1, int a2, int a3, int a4)
 // 1.1.0 FO: 0x006B02D0 | RVA: 0x006B0ED0 | VA: 0x00AB0ED0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6B0ED0(int a1, int a2, int a3, int a4)
+uint32_t noxref_6B0ED0(int a1, int a2, int a3, int a4)
 {
-  unsigned int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+4h] [ebp-14h]
-  int v7; // [esp+8h] [ebp-10h] BYREF
-  int v8; // [esp+Ch] [ebp-Ch]
-  HMODULE v9; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v10Ret;
+  int v7;
+  int v8;
+  HMODULE v9;
   int (__cdecl *v10)(int, int, int, int); // [esp+14h] [ebp-4h]
 
   v9 = 0;
-  v5 = LoadModule(&v9);
-  if ( v5 && v5 != 0xFFFFFFF2 )
-    return v5;
-  if ( v5 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v9);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CC94 = 0;
   if ( dword_105CC94 && dword_105CC98 != dword_105C5F8[0] )
     dword_105CC94 = 0;
@@ -12530,25 +11045,18 @@ unsigned int __cdecl noxref_6B0ED0(int a1, int a2, int a3, int a4)
     v8 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x1A131E09, &v7);
-    v6 = v10(a1, a2, a3, a4);
+    v10Ret = v10(a1, a2, a3, a4);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x1A131E09, v7, v8, v6);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v6;
+      g_nvapi_callReturn(0x1A131E09, v7, v8, v10Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v10Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CC94: using guessed type int dword_105CC94;
-// 105CC98: using guessed type int dword_105CC98;
 
 //======================================================================
 // noxref_6B1030
@@ -12556,20 +11064,20 @@ unsigned int __cdecl noxref_6B0ED0(int a1, int a2, int a3, int a4)
 // 1.1.0 FO: 0x006B0430 | RVA: 0x006B1030 | VA: 0x00AB1030 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6B1030(int a1)
+uint32_t noxref_6B1030(int a1)
 {
-  unsigned int v2; // [esp+4h] [ebp-14h]
-  int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+8h] [ebp-10h] BYREF
-  int v5; // [esp+Ch] [ebp-Ch]
-  HMODULE v6; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v7Ret;
+  int v4;
+  int v5;
+  HMODULE v6;
   int (__cdecl *v7)(int); // [esp+14h] [ebp-4h]
 
   v6 = 0;
-  v2 = LoadModule(&v6);
-  if ( v2 && v2 != 0xFFFFFFF2 )
-    return v2;
-  if ( v2 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v6);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CC9C = 0;
   if ( dword_105CC9C && dword_105CCA0 != dword_105C5F8[0] )
     dword_105CC9C = 0;
@@ -12585,25 +11093,18 @@ unsigned int __cdecl noxref_6B1030(int a1)
     v5 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x694D52E, &v4);
-    v3 = v7(a1);
+    v7Ret = v7(a1);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x694D52E, v4, v5, v3);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v3;
+      g_nvapi_callReturn(0x694D52E, v4, v5, v7Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v7Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CC9C: using guessed type int dword_105CC9C;
-// 105CCA0: using guessed type int dword_105CCA0;
 
 //======================================================================
 // noxref_6B1180
@@ -12611,20 +11112,20 @@ unsigned int __cdecl noxref_6B1030(int a1)
 // 1.1.0 FO: 0x006B0580 | RVA: 0x006B1180 | VA: 0x00AB1180 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6B1180(int a1)
+uint32_t noxref_6B1180(int a1)
 {
-  unsigned int v2; // [esp+4h] [ebp-14h]
-  int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+8h] [ebp-10h] BYREF
-  int v5; // [esp+Ch] [ebp-Ch]
-  HMODULE v6; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v7Ret;
+  int v4;
+  int v5;
+  HMODULE v6;
   int (__cdecl *v7)(int); // [esp+14h] [ebp-4h]
 
   v6 = 0;
-  v2 = LoadModule(&v6);
-  if ( v2 && v2 != 0xFFFFFFF2 )
-    return v2;
-  if ( v2 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v6);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CCA4 = 0;
   if ( dword_105CCA4 && dword_105CCA8 != dword_105C5F8[0] )
     dword_105CCA4 = 0;
@@ -12640,25 +11141,18 @@ unsigned int __cdecl noxref_6B1180(int a1)
     v5 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xDAD9CFF8, &v4);
-    v3 = v7(a1);
+    v7Ret = v7(a1);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xDAD9CFF8, v4, v5, v3);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v3;
+      g_nvapi_callReturn(0xDAD9CFF8, v4, v5, v7Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v7Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CCA4: using guessed type int dword_105CCA4;
-// 105CCA8: using guessed type int dword_105CCA8;
 
 //======================================================================
 // noxref_6B12D0
@@ -12666,20 +11160,20 @@ unsigned int __cdecl noxref_6B1180(int a1)
 // 1.1.0 FO: 0x006B06D0 | RVA: 0x006B12D0 | VA: 0x00AB12D0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6B12D0(int a1)
+uint32_t noxref_6B12D0(int a1)
 {
-  unsigned int v2; // [esp+4h] [ebp-14h]
-  int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+8h] [ebp-10h] BYREF
-  int v5; // [esp+Ch] [ebp-Ch]
-  HMODULE v6; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v7Ret;
+  int v4;
+  int v5;
+  HMODULE v6;
   int (__cdecl *v7)(int); // [esp+14h] [ebp-4h]
 
   v6 = 0;
-  v2 = LoadModule(&v6);
-  if ( v2 && v2 != 0xFFFFFFF2 )
-    return v2;
-  if ( v2 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v6);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CCAC = 0;
   if ( dword_105CCAC && dword_105CCB0 != dword_105C5F8[0] )
     dword_105CCAC = 0;
@@ -12695,25 +11189,18 @@ unsigned int __cdecl noxref_6B12D0(int a1)
     v5 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x375DBD6B, &v4);
-    v3 = v7(a1);
+    v7Ret = v7(a1);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x375DBD6B, v4, v5, v3);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v3;
+      g_nvapi_callReturn(0x375DBD6B, v4, v5, v7Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v7Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CCAC: using guessed type int dword_105CCAC;
-// 105CCB0: using guessed type int dword_105CCB0;
 
 //======================================================================
 // noxref_6B1420
@@ -12721,20 +11208,20 @@ unsigned int __cdecl noxref_6B12D0(int a1)
 // 1.1.0 FO: 0x006B0820 | RVA: 0x006B1420 | VA: 0x00AB1420 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6B1420(int a1)
+uint32_t noxref_6B1420(int a1)
 {
-  unsigned int v2; // [esp+4h] [ebp-14h]
-  int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+8h] [ebp-10h] BYREF
-  int v5; // [esp+Ch] [ebp-Ch]
-  HMODULE v6; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v7Ret;
+  int v4;
+  int v5;
+  HMODULE v6;
   int (__cdecl *v7)(int); // [esp+14h] [ebp-4h]
 
   v6 = 0;
-  v2 = LoadModule(&v6);
-  if ( v2 && v2 != 0xFFFFFFF2 )
-    return v2;
-  if ( v2 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v6);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CCB4 = 0;
   if ( dword_105CCB4 && dword_105CCB8 != dword_105C5F8[0] )
     dword_105CCB4 = 0;
@@ -12750,25 +11237,18 @@ unsigned int __cdecl noxref_6B1420(int a1)
     v5 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xFCBC7E14, &v4);
-    v3 = v7(a1);
+    v7Ret = v7(a1);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xFCBC7E14, v4, v5, v3);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v3;
+      g_nvapi_callReturn(0xFCBC7E14, v4, v5, v7Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v7Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CCB4: using guessed type int dword_105CCB4;
-// 105CCB8: using guessed type int dword_105CCB8;
 
 //======================================================================
 // noxref_6B1570
@@ -12776,20 +11256,20 @@ unsigned int __cdecl noxref_6B1420(int a1)
 // 1.1.0 FO: 0x006B0970 | RVA: 0x006B1570 | VA: 0x00AB1570 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6B1570(int a1, int a2)
+uint32_t noxref_6B1570(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CCBC = 0;
   if ( dword_105CCBC && dword_105CCC0 != dword_105C5F8[0] )
     dword_105CCBC = 0;
@@ -12805,25 +11285,18 @@ unsigned int __cdecl noxref_6B1570(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xD3EDE889, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xD3EDE889, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0xD3EDE889, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CCBC: using guessed type int dword_105CCBC;
-// 105CCC0: using guessed type int dword_105CCC0;
 
 //======================================================================
 // noxref_6B16D0
@@ -12831,20 +11304,20 @@ unsigned int __cdecl noxref_6B1570(int a1, int a2)
 // 1.1.0 FO: 0x006B0AD0 | RVA: 0x006B16D0 | VA: 0x00AB16D0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6B16D0(int a1, int a2)
+uint32_t noxref_6B16D0(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CCC4 = 0;
   if ( dword_105CCC4 && dword_105CCC8 != dword_105C5F8[0] )
     dword_105CCC4 = 0;
@@ -12860,25 +11333,18 @@ unsigned int __cdecl noxref_6B16D0(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x2BE25DF8, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x2BE25DF8, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x2BE25DF8, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CCC4: using guessed type int dword_105CCC4;
-// 105CCC8: using guessed type int dword_105CCC8;
 
 //======================================================================
 // noxref_6B1830
@@ -12886,20 +11352,20 @@ unsigned int __cdecl noxref_6B16D0(int a1, int a2)
 // 1.1.0 FO: 0x006B0C30 | RVA: 0x006B1830 | VA: 0x00AB1830 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6B1830(int a1, int a2, int a3)
+uint32_t noxref_6B1830(int a1, int a2, int a3)
 {
-  unsigned int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+8h] [ebp-10h] BYREF
-  int v7; // [esp+Ch] [ebp-Ch]
-  HMODULE v8; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v9Ret;
+  int v6;
+  int v7;
+  HMODULE v8;
   int (__cdecl *v9)(int, int, int); // [esp+14h] [ebp-4h]
 
   v8 = 0;
-  v4 = LoadModule(&v8);
-  if ( v4 && v4 != 0xFFFFFFF2 )
-    return v4;
-  if ( v4 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v8);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CCCC = 0;
   if ( dword_105CCCC && dword_105CCD0 != dword_105C5F8[0] )
     dword_105CCCC = 0;
@@ -12915,25 +11381,18 @@ unsigned int __cdecl noxref_6B1830(int a1, int a2, int a3)
     v7 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xCC176068, &v6);
-    v5 = v9(a1, a2, a3);
+    v9Ret = v9(a1, a2, a3);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xCC176068, v6, v7, v5);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v5;
+      g_nvapi_callReturn(0xCC176068, v6, v7, v9Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v9Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CCCC: using guessed type int dword_105CCCC;
-// 105CCD0: using guessed type int dword_105CCD0;
 
 //======================================================================
 // noxref_6B1990
@@ -12941,20 +11400,20 @@ unsigned int __cdecl noxref_6B1830(int a1, int a2, int a3)
 // 1.1.0 FO: 0x006B0D90 | RVA: 0x006B1990 | VA: 0x00AB1990 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6B1990(int a1, int a2)
+uint32_t noxref_6B1990(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CCD4 = 0;
   if ( dword_105CCD4 && dword_105CCD8 != dword_105C5F8[0] )
     dword_105CCD4 = 0;
@@ -12970,25 +11429,18 @@ unsigned int __cdecl noxref_6B1990(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x17093206, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x17093206, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x17093206, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CCD4: using guessed type int dword_105CCD4;
-// 105CCD8: using guessed type int dword_105CCD8;
 
 //======================================================================
 // noxref_6B1AF0
@@ -12996,20 +11448,20 @@ unsigned int __cdecl noxref_6B1990(int a1, int a2)
 // 1.1.0 FO: 0x006B0EF0 | RVA: 0x006B1AF0 | VA: 0x00AB1AF0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6B1AF0(int a1, int a2)
+uint32_t noxref_6B1AF0(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CCDC = 0;
   if ( dword_105CCDC && dword_105CCE0 != dword_105C5F8[0] )
     dword_105CCDC = 0;
@@ -13025,25 +11477,18 @@ unsigned int __cdecl noxref_6B1AF0(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x1C89C5DF, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x1C89C5DF, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x1C89C5DF, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CCDC: using guessed type int dword_105CCDC;
-// 105CCE0: using guessed type int dword_105CCE0;
 
 //======================================================================
 // noxref_6B1C50
@@ -13051,20 +11496,20 @@ unsigned int __cdecl noxref_6B1AF0(int a1, int a2)
 // 1.1.0 FO: 0x006B1050 | RVA: 0x006B1C50 | VA: 0x00AB1C50 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6B1C50(int a1, int a2)
+uint32_t noxref_6B1C50(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CCE4 = 0;
   if ( dword_105CCE4 && dword_105CCE8 != dword_105C5F8[0] )
     dword_105CCE4 = 0;
@@ -13080,25 +11525,18 @@ unsigned int __cdecl noxref_6B1C50(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x617BFF9F, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x617BFF9F, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x617BFF9F, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CCE4: using guessed type int dword_105CCE4;
-// 105CCE8: using guessed type int dword_105CCE8;
 
 //======================================================================
 // noxref_6B1DB0
@@ -13106,20 +11544,20 @@ unsigned int __cdecl noxref_6B1C50(int a1, int a2)
 // 1.1.0 FO: 0x006B11B0 | RVA: 0x006B1DB0 | VA: 0x00AB1DB0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6B1DB0(int a1, int a2, int a3)
+uint32_t noxref_6B1DB0(int a1, int a2, int a3)
 {
-  unsigned int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+8h] [ebp-10h] BYREF
-  int v7; // [esp+Ch] [ebp-Ch]
-  HMODULE v8; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v9Ret;
+  int v6;
+  int v7;
+  HMODULE v8;
   int (__cdecl *v9)(int, int, int); // [esp+14h] [ebp-4h]
 
   v8 = 0;
-  v4 = LoadModule(&v8);
-  if ( v4 && v4 != 0xFFFFFFF2 )
-    return v4;
-  if ( v4 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v8);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CCEC = 0;
   if ( dword_105CCEC && dword_105CCF0 != dword_105C5F8[0] )
     dword_105CCEC = 0;
@@ -13135,25 +11573,18 @@ unsigned int __cdecl noxref_6B1DB0(int a1, int a2, int a3)
     v7 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x61CD6FD6, &v6);
-    v5 = v9(a1, a2, a3);
+    v9Ret = v9(a1, a2, a3);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x61CD6FD6, v6, v7, v5);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v5;
+      g_nvapi_callReturn(0x61CD6FD6, v6, v7, v9Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v9Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CCEC: using guessed type int dword_105CCEC;
-// 105CCF0: using guessed type int dword_105CCF0;
 
 //======================================================================
 // noxref_6B1F10
@@ -13161,20 +11592,20 @@ unsigned int __cdecl noxref_6B1DB0(int a1, int a2, int a3)
 // 1.1.0 FO: 0x006B1310 | RVA: 0x006B1F10 | VA: 0x00AB1F10 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6B1F10(int a1, int a2, int a3)
+uint32_t noxref_6B1F10(int a1, int a2, int a3)
 {
-  unsigned int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+8h] [ebp-10h] BYREF
-  int v7; // [esp+Ch] [ebp-Ch]
-  HMODULE v8; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v9Ret;
+  int v6;
+  int v7;
+  HMODULE v8;
   int (__cdecl *v9)(int, int, int); // [esp+14h] [ebp-4h]
 
   v8 = 0;
-  v4 = LoadModule(&v8);
-  if ( v4 && v4 != 0xFFFFFFF2 )
-    return v4;
-  if ( v4 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v8);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CCF4 = 0;
   if ( dword_105CCF4 && dword_105CCF8 != dword_105C5F8[0] )
     dword_105CCF4 = 0;
@@ -13190,25 +11621,18 @@ unsigned int __cdecl noxref_6B1F10(int a1, int a2, int a3)
     v7 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x16ABD3A9, &v6);
-    v5 = v9(a1, a2, a3);
+    v9Ret = v9(a1, a2, a3);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x16ABD3A9, v6, v7, v5);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v5;
+      g_nvapi_callReturn(0x16ABD3A9, v6, v7, v9Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v9Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CCF4: using guessed type int dword_105CCF4;
-// 105CCF8: using guessed type int dword_105CCF8;
 
 //======================================================================
 // noxref_6B2070
@@ -13216,20 +11640,20 @@ unsigned int __cdecl noxref_6B1F10(int a1, int a2, int a3)
 // 1.1.0 FO: 0x006B1470 | RVA: 0x006B2070 | VA: 0x00AB2070 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6B2070(int a1, int a2, int a3)
+uint32_t noxref_6B2070(int a1, int a2, int a3)
 {
-  unsigned int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+8h] [ebp-10h] BYREF
-  int v7; // [esp+Ch] [ebp-Ch]
-  HMODULE v8; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v9Ret;
+  int v6;
+  int v7;
+  HMODULE v8;
   int (__cdecl *v9)(int, int, int); // [esp+14h] [ebp-4h]
 
   v8 = 0;
-  v4 = LoadModule(&v8);
-  if ( v4 && v4 != 0xFFFFFFF2 )
-    return v4;
-  if ( v4 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v8);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CCFC = 0;
   if ( dword_105CCFC && dword_105CD00 != dword_105C5F8[0] )
     dword_105CCFC = 0;
@@ -13245,25 +11669,18 @@ unsigned int __cdecl noxref_6B2070(int a1, int a2, int a3)
     v7 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x7E4A9A0B, &v6);
-    v5 = v9(a1, a2, a3);
+    v9Ret = v9(a1, a2, a3);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x7E4A9A0B, v6, v7, v5);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v5;
+      g_nvapi_callReturn(0x7E4A9A0B, v6, v7, v9Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v9Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CCFC: using guessed type int dword_105CCFC;
-// 105CD00: using guessed type int dword_105CD00;
 
 //======================================================================
 // noxref_6B21D0
@@ -13271,20 +11688,20 @@ unsigned int __cdecl noxref_6B2070(int a1, int a2, int a3)
 // 1.1.0 FO: 0x006B15D0 | RVA: 0x006B21D0 | VA: 0x00AB21D0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6B21D0(int a1, int a2, int a3)
+uint32_t noxref_6B21D0(int a1, int a2, int a3)
 {
-  unsigned int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+8h] [ebp-10h] BYREF
-  int v7; // [esp+Ch] [ebp-Ch]
-  HMODULE v8; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v9Ret;
+  int v6;
+  int v7;
+  HMODULE v8;
   int (__cdecl *v9)(int, int, int); // [esp+14h] [ebp-4h]
 
   v8 = 0;
-  v4 = LoadModule(&v8);
-  if ( v4 && v4 != 0xFFFFFFF2 )
-    return v4;
-  if ( v4 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v8);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CD04 = 0;
   if ( dword_105CD04 && dword_105CD08 != dword_105C5F8[0] )
     dword_105CD04 = 0;
@@ -13300,25 +11717,18 @@ unsigned int __cdecl noxref_6B21D0(int a1, int a2, int a3)
     v7 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xBC371EE0, &v6);
-    v5 = v9(a1, a2, a3);
+    v9Ret = v9(a1, a2, a3);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xBC371EE0, v6, v7, v5);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v5;
+      g_nvapi_callReturn(0xBC371EE0, v6, v7, v9Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v9Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CD04: using guessed type int dword_105CD04;
-// 105CD08: using guessed type int dword_105CD08;
 
 //======================================================================
 // noxref_6B2330
@@ -13326,20 +11736,20 @@ unsigned int __cdecl noxref_6B21D0(int a1, int a2, int a3)
 // 1.1.0 FO: 0x006B1730 | RVA: 0x006B2330 | VA: 0x00AB2330 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6B2330(int a1, int a2)
+uint32_t noxref_6B2330(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CD0C = 0;
   if ( dword_105CD0C && dword_105CD10 != dword_105C5F8[0] )
     dword_105CD0C = 0;
@@ -13355,25 +11765,18 @@ unsigned int __cdecl noxref_6B2330(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x1DAE4FBC, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x1DAE4FBC, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x1DAE4FBC, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CD0C: using guessed type int dword_105CD0C;
-// 105CD10: using guessed type int dword_105CD10;
 
 //======================================================================
 // noxref_6B2490
@@ -13381,20 +11784,20 @@ unsigned int __cdecl noxref_6B2330(int a1, int a2)
 // 1.1.0 FO: 0x006B1890 | RVA: 0x006B2490 | VA: 0x00AB2490 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6B2490(int a1, int a2, int a3)
+uint32_t noxref_6B2490(int a1, int a2, int a3)
 {
-  unsigned int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+8h] [ebp-10h] BYREF
-  int v7; // [esp+Ch] [ebp-Ch]
-  HMODULE v8; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v9Ret;
+  int v6;
+  int v7;
+  HMODULE v8;
   int (__cdecl *v9)(int, int, int); // [esp+14h] [ebp-4h]
 
   v8 = 0;
-  v4 = LoadModule(&v8);
-  if ( v4 && v4 != 0xFFFFFFF2 )
-    return v4;
-  if ( v4 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v8);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CD14 = 0;
   if ( dword_105CD14 && dword_105CD18 != dword_105C5F8[0] )
     dword_105CD14 = 0;
@@ -13410,25 +11813,18 @@ unsigned int __cdecl noxref_6B2490(int a1, int a2, int a3)
     v7 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x4347A9DE, &v6);
-    v5 = v9(a1, a2, a3);
+    v9Ret = v9(a1, a2, a3);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x4347A9DE, v6, v7, v5);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v5;
+      g_nvapi_callReturn(0x4347A9DE, v6, v7, v9Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v9Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CD14: using guessed type int dword_105CD14;
-// 105CD18: using guessed type int dword_105CD18;
 
 //======================================================================
 // noxref_6B25F0
@@ -13436,20 +11832,20 @@ unsigned int __cdecl noxref_6B2490(int a1, int a2, int a3)
 // 1.1.0 FO: 0x006B19F0 | RVA: 0x006B25F0 | VA: 0x00AB25F0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6B25F0(int a1, int a2, int a3)
+uint32_t noxref_6B25F0(int a1, int a2, int a3)
 {
-  unsigned int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+8h] [ebp-10h] BYREF
-  int v7; // [esp+Ch] [ebp-Ch]
-  HMODULE v8; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v9Ret;
+  int v6;
+  int v7;
+  HMODULE v8;
   int (__cdecl *v9)(int, int, int); // [esp+14h] [ebp-4h]
 
   v8 = 0;
-  v4 = LoadModule(&v8);
-  if ( v4 && v4 != 0xFFFFFFF2 )
-    return v4;
-  if ( v4 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v8);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CD1C = 0;
   if ( dword_105CD1C && dword_105CD20 != dword_105C5F8[0] )
     dword_105CD1C = 0;
@@ -13465,25 +11861,18 @@ unsigned int __cdecl noxref_6B25F0(int a1, int a2, int a3)
     v7 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xC5EA85A1, &v6);
-    v5 = v9(a1, a2, a3);
+    v9Ret = v9(a1, a2, a3);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xC5EA85A1, v6, v7, v5);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v5;
+      g_nvapi_callReturn(0xC5EA85A1, v6, v7, v9Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v9Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CD1C: using guessed type int dword_105CD1C;
-// 105CD20: using guessed type int dword_105CD20;
 
 //======================================================================
 // noxref_6B2750
@@ -13491,20 +11880,20 @@ unsigned int __cdecl noxref_6B25F0(int a1, int a2, int a3)
 // 1.1.0 FO: 0x006B1B50 | RVA: 0x006B2750 | VA: 0x00AB2750 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6B2750(int a1, int a2, int a3)
+uint32_t noxref_6B2750(int a1, int a2, int a3)
 {
-  unsigned int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+8h] [ebp-10h] BYREF
-  int v7; // [esp+Ch] [ebp-Ch]
-  HMODULE v8; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v9Ret;
+  int v6;
+  int v7;
+  HMODULE v8;
   int (__cdecl *v9)(int, int, int); // [esp+14h] [ebp-4h]
 
   v8 = 0;
-  v4 = LoadModule(&v8);
-  if ( v4 && v4 != 0xFFFFFFF2 )
-    return v4;
-  if ( v4 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v8);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CD24 = 0;
   if ( dword_105CD24 && dword_105CD28 != dword_105C5F8[0] )
     dword_105CD24 = 0;
@@ -13520,25 +11909,18 @@ unsigned int __cdecl noxref_6B2750(int a1, int a2, int a3)
     v7 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x2C694BC6, &v6);
-    v5 = v9(a1, a2, a3);
+    v9Ret = v9(a1, a2, a3);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x2C694BC6, v6, v7, v5);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v5;
+      g_nvapi_callReturn(0x2C694BC6, v6, v7, v9Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v9Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CD24: using guessed type int dword_105CD24;
-// 105CD28: using guessed type int dword_105CD28;
 
 //======================================================================
 // noxref_6B28B0
@@ -13546,20 +11928,20 @@ unsigned int __cdecl noxref_6B2750(int a1, int a2, int a3)
 // 1.1.0 FO: 0x006B1CB0 | RVA: 0x006B28B0 | VA: 0x00AB28B0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6B28B0(int a1, int a2, int a3, int a4)
+uint32_t noxref_6B28B0(int a1, int a2, int a3, int a4)
 {
-  unsigned int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+4h] [ebp-14h]
-  int v7; // [esp+8h] [ebp-10h] BYREF
-  int v8; // [esp+Ch] [ebp-Ch]
-  HMODULE v9; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v10Ret;
+  int v7;
+  int v8;
+  HMODULE v9;
   int (__cdecl *v10)(int, int, int, int); // [esp+14h] [ebp-4h]
 
   v9 = 0;
-  v5 = LoadModule(&v9);
-  if ( v5 && v5 != 0xFFFFFFF2 )
-    return v5;
-  if ( v5 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v9);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CD2C = 0;
   if ( dword_105CD2C && dword_105CD30 != dword_105C5F8[0] )
     dword_105CD2C = 0;
@@ -13575,25 +11957,18 @@ unsigned int __cdecl noxref_6B28B0(int a1, int a2, int a3, int a4)
     v8 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xED1F8C69, &v7);
-    v6 = v10(a1, a2, a3, a4);
+    v10Ret = v10(a1, a2, a3, a4);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xED1F8C69, v7, v8, v6);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v6;
+      g_nvapi_callReturn(0xED1F8C69, v7, v8, v10Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v10Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CD2C: using guessed type int dword_105CD2C;
-// 105CD30: using guessed type int dword_105CD30;
 
 //======================================================================
 // noxref_6B2A10
@@ -13601,20 +11976,20 @@ unsigned int __cdecl noxref_6B28B0(int a1, int a2, int a3, int a4)
 // 1.1.0 FO: 0x006B1E10 | RVA: 0x006B2A10 | VA: 0x00AB2A10 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6B2A10(int a1, int a2, int a3, int a4, int a5)
+uint32_t noxref_6B2A10(int a1, int a2, int a3, int a4, int a5)
 {
-  unsigned int v6; // [esp+4h] [ebp-14h]
-  int v7; // [esp+4h] [ebp-14h]
-  int v8; // [esp+8h] [ebp-10h] BYREF
-  int v9; // [esp+Ch] [ebp-Ch]
-  HMODULE v10; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v11Ret;
+  int v8;
+  int v9;
+  HMODULE v10;
   int (__cdecl *v11)(int, int, int, int, int); // [esp+14h] [ebp-4h]
 
   v10 = 0;
-  v6 = LoadModule(&v10);
-  if ( v6 && v6 != 0xFFFFFFF2 )
-    return v6;
-  if ( v6 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v10);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CD34 = 0;
   if ( dword_105CD34 && dword_105CD38 != dword_105C5F8[0] )
     dword_105CD34 = 0;
@@ -13630,25 +12005,18 @@ unsigned int __cdecl noxref_6B2A10(int a1, int a2, int a3, int a4, int a5)
     v9 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x7FA2173A, &v8);
-    v7 = v11(a1, a2, a3, a4, a5);
+    v11Ret = v11(a1, a2, a3, a4, a5);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x7FA2173A, v8, v9, v7);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v7;
+      g_nvapi_callReturn(0x7FA2173A, v8, v9, v11Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v11Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CD34: using guessed type int dword_105CD34;
-// 105CD38: using guessed type int dword_105CD38;
 
 //======================================================================
 // noxref_6B2B80
@@ -13656,20 +12024,20 @@ unsigned int __cdecl noxref_6B2A10(int a1, int a2, int a3, int a4, int a5)
 // 1.1.0 FO: 0x006B1F80 | RVA: 0x006B2B80 | VA: 0x00AB2B80 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6B2B80(int a1, int a2, int a3, int a4)
+uint32_t noxref_6B2B80(int a1, int a2, int a3, int a4)
 {
-  unsigned int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+4h] [ebp-14h]
-  int v7; // [esp+8h] [ebp-10h] BYREF
-  int v8; // [esp+Ch] [ebp-Ch]
-  HMODULE v9; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v10Ret;
+  int v7;
+  int v8;
+  HMODULE v9;
   int (__cdecl *v10)(int, int, int, int); // [esp+14h] [ebp-4h]
 
   v9 = 0;
-  v5 = LoadModule(&v9);
-  if ( v5 && v5 != 0xFFFFFFF2 )
-    return v5;
-  if ( v5 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v9);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CD3C = 0;
   if ( dword_105CD3C && dword_105CD40 != dword_105C5F8[0] )
     dword_105CD3C = 0;
@@ -13685,25 +12053,18 @@ unsigned int __cdecl noxref_6B2B80(int a1, int a2, int a3, int a4)
     v8 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xEEE566B2, &v7);
-    v6 = v10(a1, a2, a3, a4);
+    v10Ret = v10(a1, a2, a3, a4);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xEEE566B2, v7, v8, v6);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v6;
+      g_nvapi_callReturn(0xEEE566B2, v7, v8, v10Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v10Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CD3C: using guessed type int dword_105CD3C;
-// 105CD40: using guessed type int dword_105CD40;
 
 //======================================================================
 // noxref_6B2CE0
@@ -13711,20 +12072,20 @@ unsigned int __cdecl noxref_6B2B80(int a1, int a2, int a3, int a4)
 // 1.1.0 FO: 0x006B20E0 | RVA: 0x006B2CE0 | VA: 0x00AB2CE0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6B2CE0(int a1, int a2, int a3)
+uint32_t noxref_6B2CE0(int a1, int a2, int a3)
 {
-  unsigned int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+8h] [ebp-10h] BYREF
-  int v7; // [esp+Ch] [ebp-Ch]
-  HMODULE v8; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v9Ret;
+  int v6;
+  int v7;
+  HMODULE v8;
   int (__cdecl *v9)(int, int, int); // [esp+14h] [ebp-4h]
 
   v8 = 0;
-  v4 = LoadModule(&v8);
-  if ( v4 && v4 != 0xFFFFFFF2 )
-    return v4;
-  if ( v4 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v8);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CD44 = 0;
   if ( dword_105CD44 && dword_105CD48 != dword_105C5F8[0] )
     dword_105CD44 = 0;
@@ -13740,25 +12101,18 @@ unsigned int __cdecl noxref_6B2CE0(int a1, int a2, int a3)
     v7 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x577DD202, &v6);
-    v5 = v9(a1, a2, a3);
+    v9Ret = v9(a1, a2, a3);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x577DD202, v6, v7, v5);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v5;
+      g_nvapi_callReturn(0x577DD202, v6, v7, v9Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v9Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CD44: using guessed type int dword_105CD44;
-// 105CD48: using guessed type int dword_105CD48;
 
 //======================================================================
 // noxref_6B2E40
@@ -13766,20 +12120,20 @@ unsigned int __cdecl noxref_6B2CE0(int a1, int a2, int a3)
 // 1.1.0 FO: 0x006B2240 | RVA: 0x006B2E40 | VA: 0x00AB2E40 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6B2E40(int a1, int a2, int a3, int a4)
+uint32_t noxref_6B2E40(int a1, int a2, int a3, int a4)
 {
-  unsigned int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+4h] [ebp-14h]
-  int v7; // [esp+8h] [ebp-10h] BYREF
-  int v8; // [esp+Ch] [ebp-Ch]
-  HMODULE v9; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v10Ret;
+  int v7;
+  int v8;
+  HMODULE v9;
   int (__cdecl *v10)(int, int, int, int); // [esp+14h] [ebp-4h]
 
   v9 = 0;
-  v5 = LoadModule(&v9);
-  if ( v5 && v5 != 0xFFFFFFF2 )
-    return v5;
-  if ( v5 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v9);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CD4C = 0;
   if ( dword_105CD4C && dword_105CD50 != dword_105C5F8[0] )
     dword_105CD4C = 0;
@@ -13795,25 +12149,18 @@ unsigned int __cdecl noxref_6B2E40(int a1, int a2, int a3, int a4)
     v8 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x73BF8338, &v7);
-    v6 = v10(a1, a2, a3, a4);
+    v10Ret = v10(a1, a2, a3, a4);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x73BF8338, v7, v8, v6);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v6;
+      g_nvapi_callReturn(0x73BF8338, v7, v8, v10Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v10Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CD4C: using guessed type int dword_105CD4C;
-// 105CD50: using guessed type int dword_105CD50;
 
 //======================================================================
 // noxref_6B2FA0
@@ -13821,20 +12168,20 @@ unsigned int __cdecl noxref_6B2E40(int a1, int a2, int a3, int a4)
 // 1.1.0 FO: 0x006B23A0 | RVA: 0x006B2FA0 | VA: 0x00AB2FA0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6B2FA0(int a1, int a2, int a3, int a4, int a5)
+uint32_t noxref_6B2FA0(int a1, int a2, int a3, int a4, int a5)
 {
-  unsigned int v6; // [esp+4h] [ebp-14h]
-  int v7; // [esp+4h] [ebp-14h]
-  int v8; // [esp+8h] [ebp-10h] BYREF
-  int v9; // [esp+Ch] [ebp-Ch]
-  HMODULE v10; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v11Ret;
+  int v8;
+  int v9;
+  HMODULE v10;
   int (__cdecl *v11)(int, int, int, int, int); // [esp+14h] [ebp-4h]
 
   v10 = 0;
-  v6 = LoadModule(&v10);
-  if ( v6 && v6 != 0xFFFFFFF2 )
-    return v6;
-  if ( v6 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v10);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CD54 = 0;
   if ( dword_105CD54 && dword_105CD58 != dword_105C5F8[0] )
     dword_105CD54 = 0;
@@ -13850,25 +12197,18 @@ unsigned int __cdecl noxref_6B2FA0(int a1, int a2, int a3, int a4, int a5)
     v9 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xAE3039DA, &v8);
-    v7 = v11(a1, a2, a3, a4, a5);
+    v11Ret = v11(a1, a2, a3, a4, a5);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xAE3039DA, v8, v9, v7);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v7;
+      g_nvapi_callReturn(0xAE3039DA, v8, v9, v11Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v11Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CD54: using guessed type int dword_105CD54;
-// 105CD58: using guessed type int dword_105CD58;
 
 //======================================================================
 // noxref_6B3110
@@ -13876,20 +12216,20 @@ unsigned int __cdecl noxref_6B2FA0(int a1, int a2, int a3, int a4, int a5)
 // 1.1.0 FO: 0x006B2510 | RVA: 0x006B3110 | VA: 0x00AB3110 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6B3110(int a1, int a2)
+uint32_t noxref_6B3110(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CD5C = 0;
   if ( dword_105CD5C && dword_105CD60 != dword_105C5F8[0] )
     dword_105CD5C = 0;
@@ -13905,25 +12245,18 @@ unsigned int __cdecl noxref_6B3110(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xF020614A, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xF020614A, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0xF020614A, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CD5C: using guessed type int dword_105CD5C;
-// 105CD60: using guessed type int dword_105CD60;
 
 //======================================================================
 // noxref_6B3270
@@ -13931,20 +12264,20 @@ unsigned int __cdecl noxref_6B3110(int a1, int a2)
 // 1.1.0 FO: 0x006B2670 | RVA: 0x006B3270 | VA: 0x00AB3270 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6B3270(int a1, int a2, int a3)
+uint32_t noxref_6B3270(int a1, int a2, int a3)
 {
-  unsigned int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+8h] [ebp-10h] BYREF
-  int v7; // [esp+Ch] [ebp-Ch]
-  HMODULE v8; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v9Ret;
+  int v6;
+  int v7;
+  HMODULE v8;
   int (__cdecl *v9)(int, int, int); // [esp+14h] [ebp-4h]
 
   v8 = 0;
-  v4 = LoadModule(&v8);
-  if ( v4 && v4 != 0xFFFFFFF2 )
-    return v4;
-  if ( v4 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v8);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CD64 = 0;
   if ( dword_105CD64 && dword_105CD68 != dword_105C5F8[0] )
     dword_105CD64 = 0;
@@ -13960,25 +12293,18 @@ unsigned int __cdecl noxref_6B3270(int a1, int a2, int a3)
     v7 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x2EC39F90, &v6);
-    v5 = v9(a1, a2, a3);
+    v9Ret = v9(a1, a2, a3);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x2EC39F90, v6, v7, v5);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v5;
+      g_nvapi_callReturn(0x2EC39F90, v6, v7, v9Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v9Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CD64: using guessed type int dword_105CD64;
-// 105CD68: using guessed type int dword_105CD68;
 
 //======================================================================
 // noxref_6B33D0
@@ -13986,20 +12312,20 @@ unsigned int __cdecl noxref_6B3270(int a1, int a2, int a3)
 // 1.1.0 FO: 0x006B27D0 | RVA: 0x006B33D0 | VA: 0x00AB33D0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6B33D0(int a1, int a2)
+uint32_t noxref_6B33D0(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CD6C = 0;
   if ( dword_105CD6C && dword_105CD70 != dword_105C5F8[0] )
     dword_105CD6C = 0;
@@ -14015,25 +12341,18 @@ unsigned int __cdecl noxref_6B33D0(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xCB7309CD, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xCB7309CD, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0xCB7309CD, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CD6C: using guessed type int dword_105CD6C;
-// 105CD70: using guessed type int dword_105CD70;
 
 //======================================================================
 // noxref_6B3530
@@ -14041,20 +12360,20 @@ unsigned int __cdecl noxref_6B33D0(int a1, int a2)
 // 1.1.0 FO: 0x006B2930 | RVA: 0x006B3530 | VA: 0x00AB3530 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6B3530(int a1, int a2)
+uint32_t noxref_6B3530(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CD74 = 0;
   if ( dword_105CD74 && dword_105CD78 != dword_105C5F8[0] )
     dword_105CD74 = 0;
@@ -14070,25 +12389,18 @@ unsigned int __cdecl noxref_6B3530(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xD61CBE6E, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xD61CBE6E, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0xD61CBE6E, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CD74: using guessed type int dword_105CD74;
-// 105CD78: using guessed type int dword_105CD78;
 
 //======================================================================
 // noxref_6B3690
@@ -14096,20 +12408,20 @@ unsigned int __cdecl noxref_6B3530(int a1, int a2)
 // 1.1.0 FO: 0x006B2A90 | RVA: 0x006B3690 | VA: 0x00AB3690 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6B3690(int a1, int a2, int a3)
+uint32_t noxref_6B3690(int a1, int a2, int a3)
 {
-  unsigned int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+8h] [ebp-10h] BYREF
-  int v7; // [esp+Ch] [ebp-Ch]
-  HMODULE v8; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v9Ret;
+  int v6;
+  int v7;
+  HMODULE v8;
   int (__cdecl *v9)(int, int, int); // [esp+14h] [ebp-4h]
 
   v8 = 0;
-  v4 = LoadModule(&v8);
-  if ( v4 && v4 != 0xFFFFFFF2 )
-    return v4;
-  if ( v4 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v8);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CD7C = 0;
   if ( dword_105CD7C && dword_105CD80 != dword_105C5F8[0] )
     dword_105CD7C = 0;
@@ -14125,25 +12437,18 @@ unsigned int __cdecl noxref_6B3690(int a1, int a2, int a3)
     v7 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xE4A26362, &v6);
-    v5 = v9(a1, a2, a3);
+    v9Ret = v9(a1, a2, a3);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xE4A26362, v6, v7, v5);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v5;
+      g_nvapi_callReturn(0xE4A26362, v6, v7, v9Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v9Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CD7C: using guessed type int dword_105CD7C;
-// 105CD80: using guessed type int dword_105CD80;
 
 //======================================================================
 // noxref_6B37F0
@@ -14151,20 +12456,20 @@ unsigned int __cdecl noxref_6B3690(int a1, int a2, int a3)
 // 1.1.0 FO: 0x006B2BF0 | RVA: 0x006B37F0 | VA: 0x00AB37F0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6B37F0(int a1)
+uint32_t noxref_6B37F0(int a1)
 {
-  unsigned int v2; // [esp+4h] [ebp-14h]
-  int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+8h] [ebp-10h] BYREF
-  int v5; // [esp+Ch] [ebp-Ch]
-  HMODULE v6; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v7Ret;
+  int v4;
+  int v5;
+  HMODULE v6;
   int (__cdecl *v7)(int); // [esp+14h] [ebp-4h]
 
   v6 = 0;
-  v2 = LoadModule(&v6);
-  if ( v2 && v2 != 0xFFFFFFF2 )
-    return v2;
-  if ( v2 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v6);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CD84 = 0;
   if ( dword_105CD84 && dword_105CD88 != dword_105C5F8[0] )
     dword_105CD84 = 0;
@@ -14180,25 +12485,18 @@ unsigned int __cdecl noxref_6B37F0(int a1)
     v5 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x5927B094, &v4);
-    v3 = v7(a1);
+    v7Ret = v7(a1);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x5927B094, v4, v5, v3);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v3;
+      g_nvapi_callReturn(0x5927B094, v4, v5, v7Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v7Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CD84: using guessed type int dword_105CD84;
-// 105CD88: using guessed type int dword_105CD88;
 
 //======================================================================
 // noxref_6B3940
@@ -14206,20 +12504,20 @@ unsigned int __cdecl noxref_6B37F0(int a1)
 // 1.1.0 FO: 0x006B2D40 | RVA: 0x006B3940 | VA: 0x00AB3940 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6B3940(int a1, int a2)
+uint32_t noxref_6B3940(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CD8C = 0;
   if ( dword_105CD8C && dword_105CD90 != dword_105C5F8[0] )
     dword_105CD8C = 0;
@@ -14235,25 +12533,18 @@ unsigned int __cdecl noxref_6B3940(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xFA5F6134, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xFA5F6134, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0xFA5F6134, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CD8C: using guessed type int dword_105CD8C;
-// 105CD90: using guessed type int dword_105CD90;
 
 //======================================================================
 // noxref_6B3AA0
@@ -14261,20 +12552,20 @@ unsigned int __cdecl noxref_6B3940(int a1, int a2)
 // 1.1.0 FO: 0x006B2EA0 | RVA: 0x006B3AA0 | VA: 0x00AB3AA0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6B3AA0(int a1, int a2, int a3)
+uint32_t noxref_6B3AA0(int a1, int a2, int a3)
 {
-  unsigned int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+8h] [ebp-10h] BYREF
-  int v7; // [esp+Ch] [ebp-Ch]
-  HMODULE v8; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v9Ret;
+  int v6;
+  int v7;
+  HMODULE v8;
   int (__cdecl *v9)(int, int, int); // [esp+14h] [ebp-4h]
 
   v8 = 0;
-  v4 = LoadModule(&v8);
-  if ( v4 && v4 != 0xFFFFFFF2 )
-    return v4;
-  if ( v4 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v8);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CD94 = 0;
   if ( dword_105CD94 && dword_105CD98 != dword_105C5F8[0] )
     dword_105CD94 = 0;
@@ -14290,25 +12581,18 @@ unsigned int __cdecl noxref_6B3AA0(int a1, int a2, int a3)
     v7 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x53F0381E, &v6);
-    v5 = v9(a1, a2, a3);
+    v9Ret = v9(a1, a2, a3);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x53F0381E, v6, v7, v5);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v5;
+      g_nvapi_callReturn(0x53F0381E, v6, v7, v9Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v9Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CD94: using guessed type int dword_105CD94;
-// 105CD98: using guessed type int dword_105CD98;
 
 //======================================================================
 // noxref_6B3C00
@@ -14316,20 +12600,20 @@ unsigned int __cdecl noxref_6B3AA0(int a1, int a2, int a3)
 // 1.1.0 FO: 0x006B3000 | RVA: 0x006B3C00 | VA: 0x00AB3C00 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6B3C00(int a1, int a2)
+uint32_t noxref_6B3C00(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CD9C = 0;
   if ( dword_105CD9C && dword_105CDA0 != dword_105C5F8[0] )
     dword_105CD9C = 0;
@@ -14345,25 +12629,18 @@ unsigned int __cdecl noxref_6B3C00(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xDA8466A0, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xDA8466A0, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0xDA8466A0, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CD9C: using guessed type int dword_105CD9C;
-// 105CDA0: using guessed type int dword_105CDA0;
 
 //======================================================================
 // noxref_6B3D60
@@ -14371,20 +12648,20 @@ unsigned int __cdecl noxref_6B3C00(int a1, int a2)
 // 1.1.0 FO: 0x006B3160 | RVA: 0x006B3D60 | VA: 0x00AB3D60 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6B3D60(int a1)
+uint32_t noxref_6B3D60(int a1)
 {
-  unsigned int v2; // [esp+4h] [ebp-14h]
-  int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+8h] [ebp-10h] BYREF
-  int v5; // [esp+Ch] [ebp-Ch]
-  HMODULE v6; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v7Ret;
+  int v4;
+  int v5;
+  HMODULE v6;
   int (__cdecl *v7)(int); // [esp+14h] [ebp-4h]
 
   v6 = 0;
-  v2 = LoadModule(&v6);
-  if ( v2 && v2 != 0xFFFFFFF2 )
-    return v2;
-  if ( v2 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v6);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CDA4 = 0;
   if ( dword_105CDA4 && dword_105CDA8 != dword_105C5F8[0] )
     dword_105CDA4 = 0;
@@ -14400,25 +12677,18 @@ unsigned int __cdecl noxref_6B3D60(int a1)
     v5 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x53DABBCA, &v4);
-    v3 = v7(a1);
+    v7Ret = v7(a1);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x53DABBCA, v4, v5, v3);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v3;
+      g_nvapi_callReturn(0x53DABBCA, v4, v5, v7Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v7Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CDA4: using guessed type int dword_105CDA4;
-// 105CDA8: using guessed type int dword_105CDA8;
 
 //======================================================================
 // noxref_6B3EB0
@@ -14426,20 +12696,20 @@ unsigned int __cdecl noxref_6B3D60(int a1)
 // 1.1.0 FO: 0x006B32B0 | RVA: 0x006B3EB0 | VA: 0x00AB3EB0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6B3EB0(int a1)
+uint32_t noxref_6B3EB0(int a1)
 {
-  unsigned int v2; // [esp+4h] [ebp-14h]
-  int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+8h] [ebp-10h] BYREF
-  int v5; // [esp+Ch] [ebp-Ch]
-  HMODULE v6; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v7Ret;
+  int v4;
+  int v5;
+  HMODULE v6;
   int (__cdecl *v7)(int); // [esp+14h] [ebp-4h]
 
   v6 = 0;
-  v2 = LoadModule(&v6);
-  if ( v2 && v2 != 0xFFFFFFF2 )
-    return v2;
-  if ( v2 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v6);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CDAC = 0;
   if ( dword_105CDAC && dword_105CDB0 != dword_105C5F8[0] )
     dword_105CDAC = 0;
@@ -14455,25 +12725,18 @@ unsigned int __cdecl noxref_6B3EB0(int a1)
     v5 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0xCDA14D8A, &v4);
-    v3 = v7(a1);
+    v7Ret = v7(a1);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0xCDA14D8A, v4, v5, v3);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v3;
+      g_nvapi_callReturn(0xCDA14D8A, v4, v5, v7Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v7Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CDAC: using guessed type int dword_105CDAC;
-// 105CDB0: using guessed type int dword_105CDB0;
 
 //======================================================================
 // noxref_6B4000
@@ -14481,20 +12744,20 @@ unsigned int __cdecl noxref_6B3EB0(int a1)
 // 1.1.0 FO: 0x006B3400 | RVA: 0x006B4000 | VA: 0x00AB4000 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6B4000(int a1, int a2, int a3)
+uint32_t noxref_6B4000(int a1, int a2, int a3)
 {
-  unsigned int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+8h] [ebp-10h] BYREF
-  int v7; // [esp+Ch] [ebp-Ch]
-  HMODULE v8; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v9Ret;
+  int v6;
+  int v7;
+  HMODULE v8;
   int (__cdecl *v9)(int, int, int); // [esp+14h] [ebp-4h]
 
   v8 = 0;
-  v4 = LoadModule(&v8);
-  if ( v4 && v4 != 0xFFFFFFF2 )
-    return v4;
-  if ( v4 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v8);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CDB4 = 0;
   if ( dword_105CDB4 && dword_105CDB8 != dword_105C5F8[0] )
     dword_105CDB4 = 0;
@@ -14510,25 +12773,18 @@ unsigned int __cdecl noxref_6B4000(int a1, int a2, int a3)
     v7 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x8F2BAB4, &v6);
-    v5 = v9(a1, a2, a3);
+    v9Ret = v9(a1, a2, a3);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x8F2BAB4, v6, v7, v5);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v5;
+      g_nvapi_callReturn(0x8F2BAB4, v6, v7, v9Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v9Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CDB4: using guessed type int dword_105CDB4;
-// 105CDB8: using guessed type int dword_105CDB8;
 
 //======================================================================
 // noxref_6B4160
@@ -14536,20 +12792,20 @@ unsigned int __cdecl noxref_6B4000(int a1, int a2, int a3)
 // 1.1.0 FO: 0x006B3560 | RVA: 0x006B4160 | VA: 0x00AB4160 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6B4160(int a1, int a2, int a3)
+uint32_t noxref_6B4160(int a1, int a2, int a3)
 {
-  unsigned int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+8h] [ebp-10h] BYREF
-  int v7; // [esp+Ch] [ebp-Ch]
-  HMODULE v8; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v9Ret;
+  int v6;
+  int v7;
+  HMODULE v8;
   int (__cdecl *v9)(int, int, int); // [esp+14h] [ebp-4h]
 
   v8 = 0;
-  v4 = LoadModule(&v8);
-  if ( v4 && v4 != 0xFFFFFFF2 )
-    return v4;
-  if ( v4 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v8);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CDBC = 0;
   if ( dword_105CDBC && dword_105CDC0 != dword_105C5F8[0] )
     dword_105CDBC = 0;
@@ -14565,25 +12821,18 @@ unsigned int __cdecl noxref_6B4160(int a1, int a2, int a3)
     v7 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x112BA1A5, &v6);
-    v5 = v9(a1, a2, a3);
+    v9Ret = v9(a1, a2, a3);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x112BA1A5, v6, v7, v5);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v5;
+      g_nvapi_callReturn(0x112BA1A5, v6, v7, v9Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v9Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CDBC: using guessed type int dword_105CDBC;
-// 105CDC0: using guessed type int dword_105CDC0;
 
 //======================================================================
 // noxref_6B42C0
@@ -14591,20 +12840,20 @@ unsigned int __cdecl noxref_6B4160(int a1, int a2, int a3)
 // 1.1.0 FO: 0x006B36C0 | RVA: 0x006B42C0 | VA: 0x00AB42C0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6B42C0(int a1, int a2)
+uint32_t noxref_6B42C0(int a1, int a2)
 {
-  unsigned int v3; // [esp+4h] [ebp-14h]
-  int v4; // [esp+4h] [ebp-14h]
-  int v5; // [esp+8h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-Ch]
-  HMODULE v7; // [esp+10h] [ebp-8h] BYREF
+  uint32_t loadModuleRet;
+  int v8Ret;
+  int v5;
+  int v6;
+  HMODULE v7;
   int (__cdecl *v8)(int, int); // [esp+14h] [ebp-4h]
 
   v7 = 0;
-  v3 = LoadModule(&v7);
-  if ( v3 && v3 != 0xFFFFFFF2 )
-    return v3;
-  if ( v3 == 0xFFFFFFF2 )
+  loadModuleRet = LoadModule(&v7);
+  if ( loadModuleRet && loadModuleRet != 0xFFFFFFF2 )
+    return loadModuleRet;
+  if ( loadModuleRet == 0xFFFFFFF2 )
     dword_105CDC4 = 0;
   if ( dword_105CDC4 && dword_105CDC8 != dword_105C5F8[0] )
     dword_105CDC4 = 0;
@@ -14620,25 +12869,18 @@ unsigned int __cdecl noxref_6B42C0(int a1, int a2)
     v6 = 0;
     if ( g_nvapi_callStart )
       g_nvapi_callStart(0x9EA74659, &v5);
-    v4 = v8(a1, a2);
+    v8Ret = v8(a1, a2);
     if ( g_nvapi_callReturn )
-      g_nvapi_callReturn(0x9EA74659, v5, v6, v4);
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-    return v4;
+      g_nvapi_callReturn(0x9EA74659, v5, v6, v8Ret);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    return v8Ret;
   }
   else
   {
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
     return 0xFFFFFFFD;
   }
 }
-// 105C5B4: using guessed type int (__cdecl *nvapi_QueryInterface)(_DWORD);
-// 105C5BC: using guessed type int (__cdecl *g_nvapi_callStart)(_DWORD, _DWORD);
-// 105C5C0: using guessed type int (__cdecl *g_nvapi_callReturn)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
-// 105C5F8: using guessed type int dword_105C5F8[4];
-// 105CDC4: using guessed type int dword_105CDC4;
-// 105CDC8: using guessed type int dword_105CDC8;
 
 //======================================================================
 // nvapi_GetModuleHandleW_6B3070
@@ -14647,10 +12889,10 @@ unsigned int __cdecl noxref_6B42C0(int a1, int a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: noxref_6B4490
 //======================================================================
-HMODULE __cdecl nvapi_GetModuleHandleW_6B3070(wchar_t *String)
+HMODULE nvapi_GetModuleHandleW_6B3070(wchar_t *String)
 {
-  WCHAR *lpModuleName; // [esp+0h] [ebp-8h]
-  HMODULE ModuleHandleW; // [esp+4h] [ebp-4h]
+  WCHAR *lpModuleName;
+  HMODULE ModuleHandleW;
 
   ModuleHandleW = 0;
   SetLastError(0);
@@ -14674,17 +12916,17 @@ HMODULE __cdecl nvapi_GetModuleHandleW_6B3070(wchar_t *String)
 // 1.1.0 FO: 0x006B3890 | RVA: 0x006B4490 | VA: 0x00AB4490 | code: same
 // called by: nobody found
 //======================================================================
-HMODULE __cdecl noxref_6B4490(const char *a1)
+HMODULE noxref_6B4490(const char *a1)
 {
-  wchar_t *hMem; // [esp+0h] [ebp-8h]
-  HMODULE v3; // [esp+4h] [ebp-4h]
+  wchar_t *hMem;
+  HMODULE nvapiGetModuleHandleW6b3070Ret;
 
-  v3 = 0;
+  nvapiGetModuleHandleW6b3070Ret = 0;
   hMem = nvapi_strlen_6B3B20(a1);
   if ( !a1 || hMem )
-    v3 = nvapi_GetModuleHandleW_6B3070(hMem);
+    nvapiGetModuleHandleW6b3070Ret = nvapi_GetModuleHandleW_6B3070(hMem);
   LocalFree(hMem);
-  return v3;
+  return nvapiGetModuleHandleW6b3070Ret;
 }
 
 //======================================================================
@@ -14694,10 +12936,10 @@ HMODULE __cdecl noxref_6B4490(const char *a1)
 // name: GUESS (was unnamed in the original listing)
 // called by: nvLoadSystemLibraryExW, nvapi_GetProcAddress_6B4230, nvapi_LdrLockLoaderLock_6B40C0, nvapi_OutputDebugStringW_6B4B10, nvapi_SHGetFolderPathW_6B3F90, noxref_6B4C20, noxref_6B4CE0
 //======================================================================
-HMODULE __cdecl nvapi_LoadLibraryExW_6B3130(wchar_t *String, int a2)
+HMODULE nvapi_LoadLibraryExW_6B3130(wchar_t *String, int a2)
 {
-  WCHAR *lpLibFileName; // [esp+0h] [ebp-8h]
-  HMODULE Library; // [esp+4h] [ebp-4h]
+  WCHAR *lpLibFileName;
+  HMODULE Library;
 
   Library = 0;
   SetLastError(0);
@@ -14721,17 +12963,17 @@ HMODULE __cdecl nvapi_LoadLibraryExW_6B3130(wchar_t *String, int a2)
 // 1.1.0 FO: 0x006B3960 | RVA: 0x006B4560 | VA: 0x00AB4560 | code: same
 // called by: LoadModule, noxref_69EE20
 //======================================================================
-HMODULE __cdecl nvLoadSystemLibraryExW(const char *a1, int a2)
+HMODULE nvLoadSystemLibraryExW(const char *a1, int a2)
 {
-  wchar_t *hMem; // [esp+0h] [ebp-8h]
-  HMODULE v4; // [esp+4h] [ebp-4h]
+  wchar_t *hMem;
+  HMODULE nvapiLoadLibraryExW6b3130Ret;
 
-  v4 = 0;
+  nvapiLoadLibraryExW6b3130Ret = 0;
   hMem = nvapi_strlen_6B3B20(a1);
   if ( !a1 || hMem )
-    v4 = nvapi_LoadLibraryExW_6B3130(hMem, a2);
+    nvapiLoadLibraryExW6b3130Ret = nvapi_LoadLibraryExW_6B3130(hMem, a2);
   LocalFree(hMem);
-  return v4;
+  return nvapiLoadLibraryExW6b3130Ret;
 }
 
 //======================================================================
@@ -14741,7 +12983,7 @@ HMODULE __cdecl nvLoadSystemLibraryExW(const char *a1, int a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: noxref_6B4620
 //======================================================================
-HMODULE __cdecl nvapi_LoadLibraryExW_6B3200(WCHAR *lpLibFileName, int a2)
+HMODULE nvapi_LoadLibraryExW_6B3200(WCHAR *lpLibFileName, int a2)
 {
   SetLastError(0);
   if ( call_isalpha_6B3C40(lpLibFileName) )
@@ -14769,17 +13011,17 @@ HMODULE __cdecl nvapi_LoadLibraryExW_6B3200(WCHAR *lpLibFileName, int a2)
 // 1.1.0 FO: 0x006B3A20 | RVA: 0x006B4620 | VA: 0x00AB4620 | code: same
 // called by: nobody found
 //======================================================================
-HMODULE __cdecl noxref_6B4620(const char *a1, int a2)
+HMODULE noxref_6B4620(const char *a1, int a2)
 {
-  WCHAR *hMem; // [esp+0h] [ebp-8h]
-  HMODULE v4; // [esp+4h] [ebp-4h]
+  WCHAR *hMem;
+  HMODULE nvapiLoadLibraryExW6b3200Ret;
 
-  v4 = 0;
+  nvapiLoadLibraryExW6b3200Ret = 0;
   hMem = nvapi_strlen_6B3B20(a1);
   if ( !a1 || hMem )
-    v4 = nvapi_LoadLibraryExW_6B3200(hMem, a2);
+    nvapiLoadLibraryExW6b3200Ret = nvapi_LoadLibraryExW_6B3200(hMem, a2);
   LocalFree(hMem);
-  return v4;
+  return nvapiLoadLibraryExW6b3200Ret;
 }
 
 //======================================================================
@@ -14789,27 +13031,27 @@ HMODULE __cdecl noxref_6B4620(const char *a1, int a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: noxref_6B4740
 //======================================================================
-HMODULE __cdecl nvapi_GetLastError_6B32C0(LPCWSTR a1, int a2, int a3)
+HMODULE nvapi_GetLastError_6B32C0(LPCWSTR lpLibFileName2, int a2, int a3)
 {
-  DWORD LastError; // eax
-  int v5; // [esp+0h] [ebp-10h] BYREF
-  BOOL v6; // [esp+4h] [ebp-Ch]
-  LPCWSTR lpLibFileName; // [esp+8h] [ebp-8h]
-  HMODULE Library; // [esp+Ch] [ebp-4h]
+  DWORD LastError;
+  int v5;
+  BOOL nvapiGetProcAddress6b4230Ret;
+  LPCWSTR lpLibFileName;
+  HMODULE Library;
 
   Library = 0;
   SetLastError(0);
-  lpLibFileName = nvapi_LdrLockLoaderLock_6B40C0(a1, a2);
+  lpLibFileName = nvapi_LdrLockLoaderLock_6B40C0(lpLibFileName2, a2);
   if ( lpLibFileName )
   {
     v5 = 0;
-    v6 = nvapi_GetProcAddress_6B4230(lpLibFileName, a3 != 0 ? &v5 : 0);
-    if ( v6 && a3 && !v5 )
+    nvapiGetProcAddress6b4230Ret = nvapi_GetProcAddress_6B4230(lpLibFileName, a3 != 0 ? &v5 : 0);
+    if ( nvapiGetProcAddress6b4230Ret && a3 && !v5 )
     {
       SetLastError(0x80092009);
-      v6 = 0;
+      nvapiGetProcAddress6b4230Ret = 0;
     }
-    if ( v6 || (LastError = GetLastError(), nvapi_OutputDebugStringW_6B4B10(lpLibFileName, LastError)) )
+    if ( nvapiGetProcAddress6b4230Ret || (LastError = GetLastError(), nvapi_OutputDebugStringW_6B4B10(lpLibFileName, LastError)) )
       Library = LoadLibraryExW(lpLibFileName, 0, a2 & 0xFFFFE0F7);
     LocalFree((HLOCAL)lpLibFileName);
   }
@@ -14826,17 +13068,17 @@ HMODULE __cdecl nvapi_GetLastError_6B32C0(LPCWSTR a1, int a2, int a3)
 // 1.1.0 FO: 0x006B3B40 | RVA: 0x006B4740 | VA: 0x00AB4740 | code: same
 // called by: nobody found
 //======================================================================
-HMODULE __cdecl noxref_6B4740(const char *a1, int a2, int a3)
+HMODULE noxref_6B4740(const char *a1, int a2, int a3)
 {
-  WCHAR *hMem; // [esp+0h] [ebp-8h]
-  HMODULE v5; // [esp+4h] [ebp-4h]
+  WCHAR *hMem;
+  HMODULE nvapiGetLastError6b32c0Ret;
 
-  v5 = 0;
+  nvapiGetLastError6b32c0Ret = 0;
   hMem = nvapi_strlen_6B3B20(a1);
   if ( !a1 || hMem )
-    v5 = nvapi_GetLastError_6B32C0(hMem, a2, a3);
+    nvapiGetLastError6b32c0Ret = nvapi_GetLastError_6B32C0(hMem, a2, a3);
   LocalFree(hMem);
-  return v5;
+  return nvapiGetLastError6b32c0Ret;
 }
 
 //======================================================================
@@ -14846,13 +13088,13 @@ HMODULE __cdecl noxref_6B4740(const char *a1, int a2, int a3)
 // name: GUESS (was unnamed in the original listing)
 // called by: noxref_6B4880
 //======================================================================
-HMODULE __cdecl nvapi_GetLastError_6B33E0(LPCWSTR lpLibFileName, DWORD dwFlags, int a3)
+HMODULE nvapi_GetLastError_6B33E0(LPCWSTR lpLibFileName, DWORD dwFlags, int a3)
 {
-  DWORD LastError; // eax
-  int v5; // [esp+0h] [ebp-10h] BYREF
-  BOOL v6; // [esp+4h] [ebp-Ch]
-  HLOCAL hMem; // [esp+8h] [ebp-8h]
-  HMODULE Library; // [esp+Ch] [ebp-4h]
+  DWORD LastError;
+  int v5;
+  BOOL nvapiGetProcAddress6b4230Ret;
+  HLOCAL hMem;
+  HMODULE Library;
 
   Library = 0;
   SetLastError(0);
@@ -14862,13 +13104,13 @@ HMODULE __cdecl nvapi_GetLastError_6B33E0(LPCWSTR lpLibFileName, DWORD dwFlags, 
     if ( !nvapi_VerifyVersionInfoW_6B3CE0((LPCWSTR)hMem) )
     {
       v5 = 0;
-      v6 = nvapi_GetProcAddress_6B4230((LPCWSTR)hMem, a3 != 0 ? &v5 : 0);
-      if ( v6 && a3 && !v5 )
+      nvapiGetProcAddress6b4230Ret = nvapi_GetProcAddress_6B4230((LPCWSTR)hMem, a3 != 0 ? &v5 : 0);
+      if ( nvapiGetProcAddress6b4230Ret && a3 && !v5 )
       {
         SetLastError(0x80092009);
-        v6 = 0;
+        nvapiGetProcAddress6b4230Ret = 0;
       }
-      if ( !v6 )
+      if ( !nvapiGetProcAddress6b4230Ret )
       {
         LastError = GetLastError();
         if ( !nvapi_OutputDebugStringW_6B4B10((LPCWSTR)hMem, LastError) )
@@ -14894,19 +13136,19 @@ HMODULE __cdecl nvapi_GetLastError_6B33E0(LPCWSTR lpLibFileName, DWORD dwFlags, 
 // 1.1.0 FO: 0x006B3C80 | RVA: 0x006B4880 | VA: 0x00AB4880 | code: same
 // called by: nobody found
 //======================================================================
-HMODULE __cdecl noxref_6B4880(const char *a1, DWORD a2, int a3)
+HMODULE noxref_6B4880(const char *a1, DWORD dwFlags, int a3)
 {
-  WCHAR *hMem; // [esp+0h] [ebp-8h]
-  HMODULE v5; // [esp+4h] [ebp-4h]
+  WCHAR *hMem;
+  HMODULE nvapiGetLastError6b33e0Ret;
 
-  v5 = 0;
+  nvapiGetLastError6b33e0Ret = 0;
   if ( a1 )
   {
     hMem = nvapi_strlen_6B3B20(a1);
     if ( hMem )
-      v5 = nvapi_GetLastError_6B33E0(hMem, a2, a3);
+      nvapiGetLastError6b33e0Ret = nvapi_GetLastError_6B33E0(hMem, dwFlags, a3);
     LocalFree(hMem);
-    return v5;
+    return nvapiGetLastError6b33e0Ret;
   }
   else
   {
@@ -14921,7 +13163,7 @@ HMODULE __cdecl noxref_6B4880(const char *a1, DWORD a2, int a3)
 // 1.1.0 FO: 0x006B3CF0 | RVA: 0x006B48F0 | VA: 0x00AB48F0 | code: same
 // called by: nobody found
 //======================================================================
-BOOL __cdecl noxref_6B48F0(
+BOOL noxref_6B48F0(
         wchar_t *lpApplicationName,
         LPWSTR lpCommandLine,
         LPSECURITY_ATTRIBUTES lpProcessAttributes,
@@ -14956,14 +13198,14 @@ BOOL __cdecl noxref_6B48F0(
 // name: GUESS (was unnamed in the original listing)
 // called by: noxref_6B48F0, noxref_6B4B60, noxref_6B4C20, noxref_6B4CE0
 //======================================================================
-BOOL __cdecl nvapi_wcslen_6B35A0(wchar_t *a1, wchar_t *String, int a3)
+BOOL nvapi_wcslen_6B35A0(wchar_t *a1, wchar_t *String, int a3)
 {
-  wchar_t **v4; // [esp+0h] [ebp-1Ch]
-  wchar_t *lpFileName; // [esp+8h] [ebp-14h]
-  wchar_t *hMem; // [esp+Ch] [ebp-10h]
-  BOOL v7; // [esp+10h] [ebp-Ch]
-  DWORD dwErrCode; // [esp+14h] [ebp-8h]
-  size_t uBytes; // [esp+18h] [ebp-4h]
+  wchar_t **v4;
+  wchar_t *lpFileName;
+  wchar_t *hMem;
+  BOOL nvapiGetLastError6b3730Ret;
+  DWORD dwErrCode;
+  size_t uBytes;
 
   hMem = 0;
   dwErrCode = 0;
@@ -14997,13 +13239,13 @@ BOOL __cdecl nvapi_wcslen_6B35A0(wchar_t *a1, wchar_t *String, int a3)
       }
       else
       {
-        v7 = nvapi_GetLastError_6B3730(lpFileName, a3);
-        if ( !v7 )
+        nvapiGetLastError6b3730Ret = nvapi_GetLastError_6B3730(lpFileName, a3);
+        if ( !nvapiGetLastError6b3730Ret )
           dwErrCode = GetLastError();
         LocalFree(hMem);
-        if ( !v7 )
+        if ( !nvapiGetLastError6b3730Ret )
           SetLastError(dwErrCode);
-        return v7;
+        return nvapiGetLastError6b3730Ret;
       }
     }
     else
@@ -15029,23 +13271,23 @@ BOOL __cdecl nvapi_wcslen_6B35A0(wchar_t *a1, wchar_t *String, int a3)
 // name: GUESS (was unnamed in the original listing)
 // called by: nvapi_wcslen_6B35A0
 //======================================================================
-BOOL __cdecl nvapi_GetLastError_6B3730(LPCWSTR lpFileName, int a2)
+BOOL nvapi_GetLastError_6B3730(LPCWSTR lpFileName, int a2)
 {
-  DWORD LastError; // eax
-  BOOL result; // eax
-  int v4; // [esp+0h] [ebp-8h] BYREF
-  BOOL v5; // [esp+4h] [ebp-4h]
+  DWORD LastError;
+  BOOL result;
+  int v4;
+  BOOL nvapiGetProcAddress6b4230Ret;
 
   v4 = 0;
-  v5 = 0;
-  v5 = nvapi_GetProcAddress_6B4230(lpFileName, a2 != 0 ? &v4 : 0);
-  if ( v5 && a2 && !v4 )
+  nvapiGetProcAddress6b4230Ret = 0;
+  nvapiGetProcAddress6b4230Ret = nvapi_GetProcAddress_6B4230(lpFileName, a2 != 0 ? &v4 : 0);
+  if ( nvapiGetProcAddress6b4230Ret && a2 && !v4 )
   {
     SetLastError(0x80092009);
-    v5 = 0;
+    nvapiGetProcAddress6b4230Ret = 0;
   }
   result = 1;
-  if ( !v5 )
+  if ( !nvapiGetProcAddress6b4230Ret )
   {
     LastError = GetLastError();
     if ( !nvapi_OutputDebugStringW_6B4B10(lpFileName, LastError) )
@@ -15060,7 +13302,7 @@ BOOL __cdecl nvapi_GetLastError_6B3730(LPCWSTR lpFileName, int a2)
 // 1.1.0 FO: 0x006B3F60 | RVA: 0x006B4B60 | VA: 0x00AB4B60 | code: same
 // called by: nobody found
 //======================================================================
-BOOL __cdecl noxref_6B4B60(
+BOOL noxref_6B4B60(
         LPCSTR lpApplicationName,
         LPSTR lpCommandLine,
         LPSECURITY_ATTRIBUTES lpProcessAttributes,
@@ -15073,20 +13315,20 @@ BOOL __cdecl noxref_6B4B60(
         int a10,
         LPPROCESS_INFORMATION lpProcessInformation)
 {
-  _WORD *v12; // [esp+0h] [ebp-8h]
-  _WORD *hMem; // [esp+4h] [ebp-4h]
+  uint16_t *nvapiStrlen6b3b20Ret;
+  uint16_t *hMem;
 
   hMem = 0;
-  v12 = 0;
+  nvapiStrlen6b3b20Ret = 0;
   SetLastError(0);
   if ( lpApplicationName )
     hMem = nvapi_strlen_6B3B20(lpApplicationName);
   if ( lpCommandLine )
-    v12 = nvapi_strlen_6B3B20(lpCommandLine);
-  if ( nvapi_wcslen_6B35A0(hMem, v12, a10) )
+    nvapiStrlen6b3b20Ret = nvapi_strlen_6B3B20(lpCommandLine);
+  if ( nvapi_wcslen_6B35A0(hMem, nvapiStrlen6b3b20Ret, a10) )
   {
     LocalFree(hMem);
-    LocalFree(v12);
+    LocalFree(nvapiStrlen6b3b20Ret);
     return CreateProcessA(
              lpApplicationName,
              lpCommandLine,
@@ -15102,7 +13344,7 @@ BOOL __cdecl noxref_6B4B60(
   else
   {
     LocalFree(hMem);
-    LocalFree(v12);
+    LocalFree(nvapiStrlen6b3b20Ret);
     return 0;
   }
 }
@@ -15113,10 +13355,10 @@ BOOL __cdecl noxref_6B4B60(
 // 1.1.0 FO: 0x006B4020 | RVA: 0x006B4C20 | VA: 0x00AB4C20 | code: same
 // called by: nobody found
 //======================================================================
-int __cdecl noxref_6B4C20(
+int noxref_6B4C20(
         int a1,
         wchar_t *a2,
-        wchar_t *a3,
+        wchar_t *String,
         int a4,
         int a5,
         int a6,
@@ -15128,7 +13370,7 @@ int __cdecl noxref_6B4C20(
         int a12)
 {
   SetLastError(0);
-  if ( !nvapi_wcslen_6B35A0(a2, a3, a11) )
+  if ( !nvapi_wcslen_6B35A0(a2, String, a11) )
     return 0;
   if ( !dword_105CE08 )
   {
@@ -15137,14 +13379,12 @@ int __cdecl noxref_6B4C20(
       return 0;
   }
   if ( dword_105CE20 )
-    return dword_105CE20(a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a12);
-  dword_105CE20 = (int (__stdcall *)(_DWORD, _DWORD, _DWORD, _DWORD, _DWORD, _DWORD, _DWORD, _DWORD, _DWORD, _DWORD, _DWORD))GetProcAddress(dword_105CE08, aCreateprocessa);
+    return dword_105CE20(a1, a2, String, a4, a5, a6, a7, a8, a9, a10, a12);
+  dword_105CE20 = (int (__stdcall *)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))GetProcAddress(dword_105CE08, aCreateprocessa);
   if ( dword_105CE20 )
-    return dword_105CE20(a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a12);
+    return dword_105CE20(a1, a2, String, a4, a5, a6, a7, a8, a9, a10, a12);
   return 0;
 }
-// 8372F8: using guessed type wchar_t aAdvapi32Dll_0[13];
-// 105CE20: using guessed type int (__stdcall *dword_105CE20)(_DWORD, _DWORD, _DWORD, _DWORD, _DWORD, _DWORD, _DWORD, _DWORD, _DWORD, _DWORD, _DWORD);
 
 //======================================================================
 // noxref_6B4CE0
@@ -15152,7 +13392,7 @@ int __cdecl noxref_6B4C20(
 // 1.1.0 FO: 0x006B40E0 | RVA: 0x006B4CE0 | VA: 0x00AB4CE0 | code: same
 // called by: nobody found
 //======================================================================
-int __cdecl noxref_6B4CE0(
+int noxref_6B4CE0(
         int a1,
         const char *a2,
         const char *a3,
@@ -15166,25 +13406,25 @@ int __cdecl noxref_6B4CE0(
         int a11,
         int a12)
 {
-  _WORD *v13; // [esp+0h] [ebp-8h]
-  _WORD *hMem; // [esp+4h] [ebp-4h]
+  uint16_t *nvapiStrlen6b3b20Ret;
+  uint16_t *hMem;
 
   hMem = 0;
-  v13 = 0;
+  nvapiStrlen6b3b20Ret = 0;
   SetLastError(0);
   if ( a2 )
     hMem = nvapi_strlen_6B3B20(a2);
   if ( a3 )
-    v13 = nvapi_strlen_6B3B20(a3);
-  if ( nvapi_wcslen_6B35A0(hMem, v13, a11) )
+    nvapiStrlen6b3b20Ret = nvapi_strlen_6B3B20(a3);
+  if ( nvapi_wcslen_6B35A0(hMem, nvapiStrlen6b3b20Ret, a11) )
   {
     LocalFree(hMem);
-    LocalFree(v13);
+    LocalFree(nvapiStrlen6b3b20Ret);
     if ( dword_105CE08 || (dword_105CE08 = nvapi_LoadLibraryExW_6B3130(aAdvapi32Dll_1, 0)) != 0 )
     {
       if ( dword_105CE24 )
         return dword_105CE24(a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a12);
-      dword_105CE24 = (int (__stdcall *)(_DWORD, _DWORD, _DWORD, _DWORD, _DWORD, _DWORD, _DWORD, _DWORD, _DWORD, _DWORD, _DWORD))GetProcAddress(dword_105CE08, aCreateprocessa_0);
+      dword_105CE24 = (int (__stdcall *)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))GetProcAddress(dword_105CE08, aCreateprocessa_0);
       if ( dword_105CE24 )
         return dword_105CE24(a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a12);
       else
@@ -15198,12 +13438,10 @@ int __cdecl noxref_6B4CE0(
   else
   {
     LocalFree(hMem);
-    LocalFree(v13);
+    LocalFree(nvapiStrlen6b3b20Ret);
     return 0;
   }
 }
-// 83732C: using guessed type wchar_t aAdvapi32Dll_1[13];
-// 105CE24: using guessed type int (__stdcall *dword_105CE24)(_DWORD, _DWORD, _DWORD, _DWORD, _DWORD, _DWORD, _DWORD, _DWORD, _DWORD, _DWORD, _DWORD);
 
 //======================================================================
 // nvapi_wcslen_6B3A50
@@ -15212,20 +13450,20 @@ int __cdecl noxref_6B4CE0(
 // name: GUESS (was unnamed in the original listing)
 // called by: nvapi_GetModuleHandleW_6B3070, nvapi_LoadLibraryExW_6B3130
 //======================================================================
-WCHAR *__cdecl nvapi_wcslen_6B3A50(wchar_t *String)
+WCHAR *nvapi_wcslen_6B3A50(wchar_t *String)
 {
-  size_t v1; // eax
-  UINT uSize; // [esp+4h] [ebp-Ch]
-  UINT uSizea; // [esp+4h] [ebp-Ch]
-  WCHAR *lpBuffer; // [esp+8h] [ebp-8h]
-  size_t i; // [esp+Ch] [ebp-4h]
+  size_t wcslenRet;
+  UINT uSize;
+  UINT uSizea;
+  WCHAR *lpBuffer;
+  size_t i;
 
   lpBuffer = 0;
   if ( String )
   {
     uSize = GetSystemDirectoryW(0, 0);
-    v1 = wcslen(String);
-    lpBuffer = (WCHAR *)LocalAlloc(0x40u, 2 * (uSize + v1 + 1));
+    wcslenRet = wcslen(String);
+    lpBuffer = (WCHAR *)LocalAlloc(0x40u, 2 * (uSize + wcslenRet + 1));
     if ( !lpBuffer )
       return 0;
     uSizea = GetSystemDirectoryW(lpBuffer, uSize);
@@ -15244,22 +13482,22 @@ WCHAR *__cdecl nvapi_wcslen_6B3A50(wchar_t *String)
 // name: GUESS (was unnamed in the original listing)
 // called by: nvLoadSystemLibraryExW, noxref_6B4490, noxref_6B4620, noxref_6B4740, noxref_6B4880, noxref_6B4B60, noxref_6B4CE0, noxref_6B59E0
 //======================================================================
-_WORD *__cdecl nvapi_strlen_6B3B20(const char *a1)
+uint16_t *nvapi_strlen_6B3B20(const char *a1)
 {
-  _WORD *v2; // [esp+20h] [ebp-8h]
-  unsigned int i; // [esp+24h] [ebp-4h]
+  uint16_t *localAllocRet;
+  uint32_t i;
 
-  v2 = 0;
+  localAllocRet = 0;
   if ( a1 )
   {
-    v2 = LocalAlloc(0x40u, 2 * strlen(a1) + 2);
-    if ( v2 )
+    localAllocRet = LocalAlloc(0x40u, 2 * strlen(a1) + 2);
+    if ( localAllocRet )
     {
       for ( i = 0; i < strlen(a1); ++i )
-        v2[i] = a1[i];
+        localAllocRet[i] = a1[i];
     }
   }
-  return v2;
+  return localAllocRet;
 }
 
 //======================================================================
@@ -15269,9 +13507,9 @@ _WORD *__cdecl nvapi_strlen_6B3B20(const char *a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: nvapi_GetModuleHandleW_6B3070, nvapi_LoadLibraryExW_6B3130
 //======================================================================
-int __cdecl call_wcslen_6B3BE0(wchar_t *String)
+int call_wcslen_6B3BE0(wchar_t *String)
 {
-  size_t i; // [esp+0h] [ebp-4h]
+  size_t i;
 
   if ( String )
   {
@@ -15291,7 +13529,7 @@ int __cdecl call_wcslen_6B3BE0(wchar_t *String)
 // name: LIKELY (was unnamed in the original listing)
 // called by: nvapi_LoadLibraryExW_6B3200, nvapi_wcslen_6B35A0
 //======================================================================
-BOOL __cdecl call_isalpha_6B3C40(unsigned __int16 *a1)
+BOOL call_isalpha_6B3C40(uint16_t *a1)
 {
   if ( !a1 )
     return 0;
@@ -15307,7 +13545,7 @@ BOOL __cdecl call_isalpha_6B3C40(unsigned __int16 *a1)
 // name: GUESS (was unnamed in the original listing)
 // called by: nvapi_wcslen_6B35A0
 //======================================================================
-BOOL __cdecl compare_6B3CB0(unsigned __int16 *a1, unsigned __int16 a2)
+BOOL compare_6B3CB0(uint16_t *a1, uint16_t a2)
 {
   return a1 && *a1 == a2;
 }
@@ -15319,21 +13557,21 @@ BOOL __cdecl compare_6B3CB0(unsigned __int16 *a1, unsigned __int16 a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: nvapi_GetLastError_6B33E0, nvapi_LoadLibraryExW_6B3200, nvapi_wcslen_6B35A0
 //======================================================================
-BOOL __cdecl nvapi_VerifyVersionInfoW_6B3CE0(LPCWSTR lpFileName)
+BOOL nvapi_VerifyVersionInfoW_6B3CE0(LPCWSTR lpFileName)
 {
-  ULONGLONG v1; // rax
-  ULONGLONG v2; // rax
-  size_t v4; // eax
-  int v5; // eax
-  DWORD nSize; // [esp+0h] [ebp-3Ch]
-  ULONGLONG dwlConditionMask; // [esp+4h] [ebp-38h]
-  WCHAR *lpDst; // [esp+10h] [ebp-2Ch]
-  DWORD nBufferLength; // [esp+14h] [ebp-28h]
-  WCHAR *lpBuffer; // [esp+1Ch] [ebp-20h]
-  BOOL v11; // [esp+20h] [ebp-1Ch]
-  int v12[4]; // [esp+24h] [ebp-18h]
-  int i; // [esp+34h] [ebp-8h]
-  DWORD FullPathNameW; // [esp+38h] [ebp-4h]
+  ULONGLONG verSetConditionMaskRet;
+  ULONGLONG verSetConditionMaskRet2;
+  size_t wcslenRet;
+  int _wcsnicmpRet;
+  DWORD nSize;
+  ULONGLONG dwlConditionMask;
+  WCHAR *lpDst;
+  DWORD nBufferLength;
+  WCHAR *lpBuffer;
+  BOOL v11;
+  int v12[4];
+  int i;
+  DWORD FullPathNameW;
 
   FullPathNameW = 0;
   lpBuffer = 0;
@@ -15346,9 +13584,9 @@ BOOL __cdecl nvapi_VerifyVersionInfoW_6B3CE0(LPCWSTR lpFileName)
   i = 0;
   if ( !VersionInformation.dwOSVersionInfoSize )
   {
-    v1 = VerSetConditionMask(0, 2u, 3u);
-    v2 = VerSetConditionMask(v1, 1u, 3u);
-    dwlConditionMask = VerSetConditionMask(v2, 0x20u, 3u);
+    verSetConditionMaskRet = VerSetConditionMask(0, 2u, 3u);
+    verSetConditionMaskRet2 = VerSetConditionMask(verSetConditionMaskRet, 1u, 3u);
+    dwlConditionMask = VerSetConditionMask(verSetConditionMaskRet2, 0x20u, 3u);
     VersionInformation.dwOSVersionInfoSize = 0x11C;
     VersionInformation.dwMajorVersion = 6;
     VersionInformation.dwMinorVersion = 1;
@@ -15397,10 +13635,10 @@ BOOL __cdecl nvapi_VerifyVersionInfoW_6B3CE0(LPCWSTR lpFileName)
               if ( !lpDst )
                 break;
             }
-            v4 = wcslen(lpDst);
-            v5 = _wcsnicmp(lpBuffer, lpDst, v4);
-            v11 = v5 == 0;
-            if ( !v5 )
+            wcslenRet = wcslen(lpDst);
+            _wcsnicmpRet = _wcsnicmp(lpBuffer, lpDst, wcslenRet);
+            v11 = _wcsnicmpRet == 0;
+            if ( !_wcsnicmpRet )
               break;
             LocalFree(lpDst);
             lpDst = 0;
@@ -15413,8 +13651,6 @@ BOOL __cdecl nvapi_VerifyVersionInfoW_6B3CE0(LPCWSTR lpFileName)
   LocalFree(lpBuffer);
   return v11;
 }
-// 837390: using guessed type int dword_837390;
-// 8373F4: using guessed type wchar_t asc_8373F4[2];
 
 //======================================================================
 // nvapi_SHGetFolderPathW_6B3F90
@@ -15423,14 +13659,14 @@ BOOL __cdecl nvapi_VerifyVersionInfoW_6B3CE0(LPCWSTR lpFileName)
 // name: GUESS (was unnamed in the original listing)
 // called by: nvapi_VerifyVersionInfoW_6B3CE0
 //======================================================================
-_WORD *__cdecl nvapi_SHGetFolderPathW_6B3F90(int csidl, wchar_t *a2)
+uint16_t *nvapi_SHGetFolderPathW_6B3F90(int csidl, wchar_t *a2)
 {
-  size_t v3; // esi
-  unsigned int v4; // [esp+8h] [ebp-21Ch]
-  wchar_t String[264]; // [esp+Ch] [ebp-218h] BYREF
-  _WORD *v7; // [esp+220h] [ebp-4h]
+  size_t wcslenRet;
+  uint32_t v4;
+  wchar_t String[264];
+  uint16_t *localAllocRet;
 
-  v7 = 0;
+  localAllocRet = 0;
   if ( a2 )
   {
     memset(String, 0, 0x20A);
@@ -15446,17 +13682,17 @@ _WORD *__cdecl nvapi_SHGetFolderPathW_6B3F90(int csidl, wchar_t *a2)
       return 0;
     if ( !SHGetFolderPathW(0, csidl, 0, 0, String) )
     {
-      v3 = wcslen(String);
-      v4 = v3 + wcslen(a2) + 2;
-      v7 = LocalAlloc(0x40u, 2 * v4);
-      if ( !v7 )
+      wcslenRet = wcslen(String);
+      v4 = wcslenRet + wcslen(a2) + 2;
+      localAllocRet = LocalAlloc(0x40u, 2 * v4);
+      if ( !localAllocRet )
         return 0;
-      sub_6B50A0(v7, v4, String);
-      sub_6B4F20(v7, v4, asc_83738C);
-      sub_6B4F20(v7, v4, a2);
+      sub_6B50A0(localAllocRet, v4, String);
+      sub_6B4F20(localAllocRet, v4, asc_83738C);
+      sub_6B4F20(localAllocRet, v4, a2);
     }
   }
-  return v7;
+  return localAllocRet;
 }
 
 //======================================================================
@@ -15466,13 +13702,13 @@ _WORD *__cdecl nvapi_SHGetFolderPathW_6B3F90(int csidl, wchar_t *a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: nvapi_GetLastError_6B32C0, nvapi_GetLastError_6B33E0
 //======================================================================
-LPWSTR __cdecl nvapi_LdrLockLoaderLock_6B40C0(LPCWSTR lpLibFileName, int a2)
+LPWSTR nvapi_LdrLockLoaderLock_6B40C0(LPCWSTR lpLibFileName, int a2)
 {
-  DWORD nSize; // [esp+8h] [ebp-14h]
-  int v4; // [esp+Ch] [ebp-10h] BYREF
-  int v5; // [esp+10h] [ebp-Ch]
-  HMODULE hModule; // [esp+14h] [ebp-8h]
-  LPWSTR lpFilename; // [esp+18h] [ebp-4h]
+  DWORD nSize;
+  int v4;
+  int v5;
+  HMODULE hModule;
+  LPWSTR lpFilename;
 
   v4 = 0;
   hModule = 0;
@@ -15482,8 +13718,8 @@ LPWSTR __cdecl nvapi_LdrLockLoaderLock_6B40C0(LPCWSTR lpLibFileName, int a2)
     dword_105CDD8 = nvapi_LoadLibraryExW_6B3130(aNtdllDll, 0);
     if ( dword_105CDD8 )
     {
-      LdrLockLoaderLock = (int (__stdcall *)(_DWORD, _DWORD, _DWORD))GetProcAddress(dword_105CDD8, aLdrlockloaderl);
-      LdrUnlockLoaderLock = (int (__stdcall *)(_DWORD, _DWORD))GetProcAddress(dword_105CDD8, aLdrunlockloade);
+      LdrLockLoaderLock = (int (__stdcall *)(uint32_t, uint32_t, uint32_t))GetProcAddress(dword_105CDD8, aLdrlockloaderl);
+      LdrUnlockLoaderLock = (int (__stdcall *)(uint32_t, uint32_t))GetProcAddress(dword_105CDD8, aLdrunlockloade);
     }
   }
   if ( !LdrLockLoaderLock || !LdrUnlockLoaderLock )
@@ -15516,8 +13752,6 @@ LPWSTR __cdecl nvapi_LdrLockLoaderLock_6B40C0(LPCWSTR lpLibFileName, int a2)
   }
   return lpFilename;
 }
-// 105CDDC: using guessed type int (__stdcall *LdrLockLoaderLock)(_DWORD, _DWORD, _DWORD);
-// 105CDE0: using guessed type int (__stdcall *LdrUnlockLoaderLock)(_DWORD, _DWORD);
 
 //======================================================================
 // nvapi_GetProcAddress_6B4230
@@ -15526,27 +13760,27 @@ LPWSTR __cdecl nvapi_LdrLockLoaderLock_6B40C0(LPCWSTR lpLibFileName, int a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: nvapi_GetLastError_6B32C0, nvapi_GetLastError_6B33E0, nvapi_GetLastError_6B3730, noxref_6B59E0
 //======================================================================
-BOOL __cdecl nvapi_GetProcAddress_6B4230(LPCWSTR lpFileName, BOOL *a2)
+BOOL nvapi_GetProcAddress_6B4230(LPCWSTR lpFileName, BOOL *a2)
 {
-  int v3; // edx
-  int v4; // edx
-  int v5; // eax
-  int v6; // eax
-  DWORD pdwContentType; // [esp+1Ch] [ebp-9Ch] BYREF
-  char pvFindPara[4]; // [esp+20h] [ebp-98h] BYREF
-  int v9; // [esp+24h] [ebp-94h]
-  int v10; // [esp+28h] [ebp-90h]
-  int v11; // [esp+38h] [ebp-80h]
-  int v12; // [esp+3Ch] [ebp-7Ch]
-  HLOCAL v13; // [esp+90h] [ebp-28h] BYREF
-  DWORD pdwMsgAndCertEncodingType; // [esp+94h] [ebp-24h] BYREF
-  DWORD pdwFormatType; // [esp+98h] [ebp-20h] BYREF
-  BOOL Param; // [esp+9Ch] [ebp-1Ch]
-  HCERTSTORE phCertStore[2]; // [esp+A0h] [ebp-18h] BYREF
-  HCRYPTMSG phMsg; // [esp+A8h] [ebp-10h] BYREF
-  HLOCAL hMem; // [esp+ACh] [ebp-Ch]
-  SIZE_T uBytes; // [esp+B0h] [ebp-8h] BYREF
-  PCCERT_CONTEXT pCertContext; // [esp+B4h] [ebp-4h]
+  int v3;
+  int v4;
+  int v5;
+  int v6;
+  DWORD pdwContentType;
+  char pvFindPara[4];
+  int v9;
+  int v10;
+  int v11;
+  int v12;
+  HLOCAL v13;
+  DWORD pdwMsgAndCertEncodingType;
+  DWORD pdwFormatType;
+  BOOL Param;
+  HCERTSTORE phCertStore[2];
+  HCRYPTMSG phMsg;
+  HLOCAL hMem;
+  SIZE_T uBytes;
+  PCCERT_CONTEXT pCertContext;
 
   phCertStore[1] = 0;
   phCertStore[0] = 0;
@@ -15609,11 +13843,11 @@ BOOL __cdecl nvapi_GetProcAddress_6B4230(LPCWSTR lpFileName, BOOL *a2)
     Param = CryptMsgGetParam(phMsg, 6u, 0, hMem, &uBytes);
     if ( !Param )
       goto LABEL_26;
-    v3 = *((_DWORD *)hMem + 2);
-    v11 = *((_DWORD *)hMem + 1);
+    v3 = *((uint32_t *)hMem + 2);
+    v11 = *((uint32_t *)hMem + 1);
     v12 = v3;
-    v4 = *((_DWORD *)hMem + 4);
-    v9 = *((_DWORD *)hMem + 3);
+    v4 = *((uint32_t *)hMem + 4);
+    v9 = *((uint32_t *)hMem + 3);
     v10 = v4;
     pCertContext = CertFindCertificateInStore(phCertStore[0], 0x10001u, 0, 0xB0000u, pvFindPara, 0);
     if ( !pCertContext )
@@ -15626,11 +13860,11 @@ BOOL __cdecl nvapi_GetProcAddress_6B4230(LPCWSTR lpFileName, BOOL *a2)
     }
     if ( !nvapi_CryptDecodeObject_6B49B0((int)hMem, &v13) )
       goto LABEL_28;
-    v5 = *((_DWORD *)v13 + 2);
-    v11 = *((_DWORD *)v13 + 1);
+    v5 = *((uint32_t *)v13 + 2);
+    v11 = *((uint32_t *)v13 + 1);
     v12 = v5;
-    v6 = *((_DWORD *)v13 + 4);
-    v9 = *((_DWORD *)v13 + 3);
+    v6 = *((uint32_t *)v13 + 4);
+    v9 = *((uint32_t *)v13 + 3);
     v10 = v6;
     pCertContext = CertFindCertificateInStore(phCertStore[0], 0x10001u, 0, 0xB0000u, pvFindPara, 0);
     if ( pCertContext )
@@ -15662,9 +13896,9 @@ LABEL_28:
 // name: GUESS (was unnamed in the original listing)
 // called by: nvapi_GetProcAddress_6B4230
 //======================================================================
-BOOL __cdecl nvapi_CloseHandle_6B45E0(LPCWSTR lpFileName)
+BOOL nvapi_CloseHandle_6B45E0(LPCWSTR lpFileName)
 {
-  char *hObject; // [esp+4h] [ebp-4h]
+  char *hObject;
 
   hObject = (char *)CreateFileW(lpFileName, 0x80000000, 0, 0, 3u, 0x80u, 0);
   if ( hObject != (char *)0xFFFFFFFF )
@@ -15678,17 +13912,17 @@ BOOL __cdecl nvapi_CloseHandle_6B45E0(LPCWSTR lpFileName)
 // 1.1.0 FO: 0x006B4DE0 | RVA: 0x006B59E0 | VA: 0x00AB59E0 | code: same
 // called by: nobody found
 //======================================================================
-BOOL __cdecl noxref_6B59E0(const char *a1, BOOL *a2)
+BOOL noxref_6B59E0(const char *a1, BOOL *a2)
 {
-  BOOL v3; // [esp+0h] [ebp-8h]
-  WCHAR *hMem; // [esp+4h] [ebp-4h]
+  BOOL nvapiGetProcAddress6b4230Ret;
+  WCHAR *hMem;
 
-  v3 = 0;
+  nvapiGetProcAddress6b4230Ret = 0;
   hMem = nvapi_strlen_6B3B20(a1);
   if ( !a1 || hMem )
-    v3 = nvapi_GetProcAddress_6B4230(hMem, a2);
+    nvapiGetProcAddress6b4230Ret = nvapi_GetProcAddress_6B4230(hMem, a2);
   LocalFree(hMem);
-  return v3;
+  return nvapiGetProcAddress6b4230Ret;
 }
 
 //======================================================================
@@ -15699,7 +13933,7 @@ BOOL __cdecl noxref_6B59E0(const char *a1, BOOL *a2)
 //======================================================================
 BOOL noxref_6B5A30()
 {
-  BOOL result; // eax
+  BOOL result;
 
   if ( hModule )
   {
@@ -15745,10 +13979,6 @@ BOOL noxref_6B5A30()
   }
   return result;
 }
-// 105CDDC: using guessed type int (__stdcall *LdrLockLoaderLock)(_DWORD, _DWORD, _DWORD);
-// 105CDE0: using guessed type int (__stdcall *LdrUnlockLoaderLock)(_DWORD, _DWORD);
-// 105CE20: using guessed type int (__stdcall *dword_105CE20)(_DWORD, _DWORD, _DWORD, _DWORD, _DWORD, _DWORD, _DWORD, _DWORD, _DWORD, _DWORD, _DWORD);
-// 105CE24: using guessed type int (__stdcall *dword_105CE24)(_DWORD, _DWORD, _DWORD, _DWORD, _DWORD, _DWORD, _DWORD, _DWORD, _DWORD, _DWORD, _DWORD);
 
 //======================================================================
 // nvapi_LocalAlloc_6B47D0
@@ -15757,13 +13987,13 @@ BOOL noxref_6B5A30()
 // name: GUESS (was unnamed in the original listing)
 // called by: nvapi_GetProcAddress_6B4230
 //======================================================================
-BOOL __cdecl nvapi_LocalAlloc_6B47D0(const CERT_CONTEXT *pCertContext)
+BOOL nvapi_LocalAlloc_6B47D0(const CERT_CONTEXT *pCertContext)
 {
-  _DWORD v2[3]; // [esp+2Ch] [ebp-1Ch]
-  HLOCAL hMem; // [esp+38h] [ebp-10h]
-  BOOL v4; // [esp+3Ch] [ebp-Ch]
-  int i; // [esp+40h] [ebp-8h]
-  SIZE_T uBytes; // [esp+44h] [ebp-4h]
+  uint32_t v2[3];
+  HLOCAL hMem;
+  BOOL v4;
+  int i;
+  SIZE_T uBytes;
 
   v2[0] = aNvidiaSubordin;
   v2[1] = aVerisignClass3;
@@ -15811,25 +14041,25 @@ BOOL __cdecl nvapi_LocalAlloc_6B47D0(const CERT_CONTEXT *pCertContext)
 // name: GUESS (was unnamed in the original listing)
 // called by: nvapi_GetProcAddress_6B4230
 //======================================================================
-int __cdecl nvapi_CryptDecodeObject_6B49B0(int a1, HLOCAL *a2)
+int nvapi_CryptDecodeObject_6B49B0(int a1, HLOCAL *a2)
 {
-  int v3; // [esp+10h] [ebp-10h]
-  unsigned int i; // [esp+14h] [ebp-Ch]
-  SIZE_T uBytes; // [esp+18h] [ebp-8h] BYREF
-  PCCERT_CONTEXT pCertContext; // [esp+1Ch] [ebp-4h]
+  int v3;
+  uint32_t i;
+  SIZE_T uBytes;
+  PCCERT_CONTEXT pCertContext;
 
   pCertContext = 0;
   v3 = 0;
   *a2 = 0;
-  for ( i = 0; i < *(_DWORD *)(a1 + 0x3C) && !v3; ++i )
+  for ( i = 0; i < *(uint32_t *)(a1 + 0x3C) && !v3; ++i )
   {
-    if ( !lstrcmpA(*(LPCSTR *)(*(_DWORD *)(a1 + 0x40) + 0xC * i), String2) )
+    if ( !lstrcmpA(*(LPCSTR *)(*(uint32_t *)(a1 + 0x40) + 0xC * i), String2) )
     {
       if ( !CryptDecodeObject(
               0x10001u,
               (LPCSTR)0x1F4,
-              *(const BYTE **)(*(_DWORD *)(*(_DWORD *)(a1 + 0x40) + 0xC * i + 8) + 4),
-              **(_DWORD **)(*(_DWORD *)(a1 + 0x40) + 0xC * i + 8),
+              *(const BYTE **)(*(uint32_t *)(*(uint32_t *)(a1 + 0x40) + 0xC * i + 8) + 4),
+              **(uint32_t **)(*(uint32_t *)(a1 + 0x40) + 0xC * i + 8),
               0,
               0,
               &uBytes)
@@ -15837,8 +14067,8 @@ int __cdecl nvapi_CryptDecodeObject_6B49B0(int a1, HLOCAL *a2)
         || !CryptDecodeObject(
               0x10001u,
               (LPCSTR)0x1F4,
-              *(const BYTE **)(*(_DWORD *)(*(_DWORD *)(a1 + 0x40) + 0xC * i + 8) + 4),
-              **(_DWORD **)(*(_DWORD *)(a1 + 0x40) + 0xC * i + 8),
+              *(const BYTE **)(*(uint32_t *)(*(uint32_t *)(a1 + 0x40) + 0xC * i + 8) + 4),
+              **(uint32_t **)(*(uint32_t *)(a1 + 0x40) + 0xC * i + 8),
               0,
               *a2,
               &uBytes) )
@@ -15861,22 +14091,22 @@ int __cdecl nvapi_CryptDecodeObject_6B49B0(int a1, HLOCAL *a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: nvapi_GetLastError_6B32C0, nvapi_GetLastError_6B33E0, nvapi_GetLastError_6B3730
 //======================================================================
-int __cdecl nvapi_OutputDebugStringW_6B4B10(LPCWSTR lpOutputString, DWORD dwErrCode)
+int nvapi_OutputDebugStringW_6B4B10(LPCWSTR lpOutputString, DWORD dwErrCode)
 {
-  wchar_t String2[130]; // [esp+8h] [ebp-1A8h] BYREF
-  BYTE Data[4]; // [esp+10Ch] [ebp-A4h] BYREF
-  DWORD cchValueName; // [esp+110h] [ebp-A0h] BYREF
-  DWORD cbData; // [esp+114h] [ebp-9Ch] BYREF
-  DWORD v7; // [esp+118h] [ebp-98h]
-  int v8; // [esp+11Ch] [ebp-94h]
-  LSTATUS v9; // [esp+120h] [ebp-90h]
-  HKEY phkResult; // [esp+124h] [ebp-8Ch] BYREF
-  wchar_t String[40]; // [esp+128h] [ebp-88h] BYREF
-  _WORD v12[4]; // [esp+178h] [ebp-38h]
-  GUID rguid; // [esp+180h] [ebp-30h] BYREF
-  WCHAR OutputString[12]; // [esp+190h] [ebp-20h] BYREF
-  int v15; // [esp+1A8h] [ebp-8h]
-  int i; // [esp+1ACh] [ebp-4h]
+  wchar_t String2[130];
+  BYTE Data[4];
+  DWORD cchValueName;
+  DWORD cbData;
+  DWORD v7;
+  int v8;
+  LSTATUS v9;
+  HKEY phkResult;
+  wchar_t String[40];
+  uint16_t v12[4];
+  GUID rguid;
+  WCHAR OutputString[12];
+  int v15;
+  int i;
 
   v15 = dword_105CF4C;
   wcscpy(OutputString, (const wchar_t *)&dword_8375A4);
@@ -15936,7 +14166,7 @@ int __cdecl nvapi_OutputDebugStringW_6B4B10(LPCWSTR lpOutputString, DWORD dwErrC
     for ( i = 0; !v15 && v12[i]; ++i )
     {
       phkResult = 0;
-      v9 = RegOpenKeyExW(HKEY_LOCAL_MACHINE, aSoftwareNvidia, 0, (unsigned __int16)v12[i] | 0x20019, &phkResult);
+      v9 = RegOpenKeyExW(HKEY_LOCAL_MACHINE, aSoftwareNvidia, 0, (uint16_t)v12[i] | 0x20019, &phkResult);
       if ( !v9 )
       {
         v7 = 0;
@@ -15948,7 +14178,7 @@ int __cdecl nvapi_OutputDebugStringW_6B4B10(LPCWSTR lpOutputString, DWORD dwErrC
           memset(String2, 0, 0x100u);
           v9 = RegEnumValueW(phkResult, v7++, String2, &cchValueName, 0, 0, Data, &cbData);
           if ( !v9 && wcslen(String) == cchValueName && !wcscmp(String, String2) )
-            v8 |= *(_DWORD *)Data != 0;
+            v8 |= *(uint32_t *)Data != 0;
         }
         while ( v9 != 0x103 );
         RegCloseKey_0(phkResult);
@@ -15969,9 +14199,6 @@ int __cdecl nvapi_OutputDebugStringW_6B4B10(LPCWSTR lpOutputString, DWORD dwErrC
     return 0;
   }
 }
-// 8375A0: using guessed type int dword_8375A0;
-// 8375A4: using guessed type int dword_8375A4;
-// 105CF4C: using guessed type int dword_105CF4C;
 
 //======================================================================
 // sub_6B4F20
@@ -15979,8 +14206,9 @@ int __cdecl nvapi_OutputDebugStringW_6B4B10(LPCWSTR lpOutputString, DWORD dwErrC
 // 1.1.0 FO: 0x006B56D0 | RVA: 0x006B62D0 | VA: 0x00AB62D0 | code: same
 // name: UNKNOWN
 // called by: nvapi_SHGetFolderPathW_6B3F90, nvapi_VerifyVersionInfoW_6B3CE0
+// call: __stdcall
 //======================================================================
-unsigned int __stdcall sub_6B4F20(_WORD *a1, unsigned int a2, _WORD *a3)
+uint32_t sub_6B4F20(uint16_t *a1, uint32_t a2, uint16_t *a3)
 {
   if ( a2 <= 0x7FFFFFFF )
     return sub_6B4F60(a1, a2, a3);
@@ -15994,11 +14222,12 @@ unsigned int __stdcall sub_6B4F20(_WORD *a1, unsigned int a2, _WORD *a3)
 // 1.1.0 FO: 0x006B5710 | RVA: 0x006B6310 | VA: 0x00AB6310 | code: same
 // name: UNKNOWN
 // called by: sub_6B4F20
+// call: __stdcall
 //======================================================================
-unsigned int __stdcall sub_6B4F60(_WORD *a1, int a2, _WORD *a3)
+uint32_t sub_6B4F60(uint16_t *a1, int a2, uint16_t *a3)
 {
-  int v4; // [esp+0h] [ebp-8h]
-  int v5; // [esp+4h] [ebp-4h] BYREF
+  int v4;
+  int v5;
 
   v4 = sub_6B5030(a1, a2, &v5);
   if ( v4 >= 0 )
@@ -16012,10 +14241,11 @@ unsigned int __stdcall sub_6B4F60(_WORD *a1, int a2, _WORD *a3)
 // 1.1.0 FO: 0x006B5760 | RVA: 0x006B6360 | VA: 0x00AB6360 | code: same
 // name: UNKNOWN
 // called by: sub_6B4F60, sub_6B50A0
+// call: __stdcall
 //======================================================================
-unsigned int __stdcall sub_6B4FB0(_WORD *a1, int a2, _WORD *a3)
+uint32_t sub_6B4FB0(uint16_t *a1, int a2, uint16_t *a3)
 {
-  unsigned int v4; // [esp+0h] [ebp-4h]
+  uint32_t v4;
 
   v4 = 0;
   if ( !a2 )
@@ -16040,11 +14270,12 @@ unsigned int __stdcall sub_6B4FB0(_WORD *a1, int a2, _WORD *a3)
 // 1.1.0 FO: 0x006B57E0 | RVA: 0x006B63E0 | VA: 0x00AB63E0 | code: same
 // name: UNKNOWN
 // called by: sub_6B4F60
+// call: __stdcall
 //======================================================================
-int __stdcall sub_6B5030(_WORD *a1, int a2, _DWORD *a3)
+int sub_6B5030(uint16_t *a1, int a2, uint32_t *a3)
 {
-  int v4; // [esp+0h] [ebp-8h]
-  int v5; // [esp+4h] [ebp-4h]
+  int v4;
+  int v5;
 
   v4 = 0;
   v5 = a2;
@@ -16066,8 +14297,9 @@ int __stdcall sub_6B5030(_WORD *a1, int a2, _DWORD *a3)
 // 1.1.0 FO: 0x006B5850 | RVA: 0x006B6450 | VA: 0x00AB6450 | code: same
 // name: UNKNOWN
 // called by: nvapi_SHGetFolderPathW_6B3F90
+// call: __stdcall
 //======================================================================
-unsigned int __stdcall sub_6B50A0(_WORD *a1, unsigned int a2, _WORD *a3)
+uint32_t sub_6B50A0(uint16_t *a1, uint32_t a2, uint16_t *a3)
 {
   if ( a2 <= 0x7FFFFFFF )
     return sub_6B4FB0(a1, a2, a3);

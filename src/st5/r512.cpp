@@ -15,15 +15,16 @@ float flt_87BE34; // weak | EXE VA 0x00C785B4 (1.1.0: 0x00C7BE34) VERIFIED
 // 1.1.0 FO: 0x003B67E0 | RVA: 0x003B73E0 | VA: 0x007B73E0 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: R512Init
+// call: __stdcall
 //======================================================================
-void __stdcall R512_spawnEnemies_3B62C0()
+void R512_spawnEnemies_3B62C0()
 {
   EmSetSub(6, 7u, 0, g_R512_work->EmWrap_0);
   EmSetSub(7, 8u, 0, g_R512_work->EmWrap_0);
   EmSetSub(8, 9u, 0, g_R512_work->EmWrap_0);
   EmSetSub(9, 0xAu, 0, g_R512_work->EmWrap_0);
   EmSetSub(0xC, 0xEu, 0, g_R512_work->EmWrap_0);
-  if ( pG->prevRoomId_4FB0 == 0x513 )
+  if ( pG->prevRoomId_4FB0 == ROOM_R513 )
   {
     EmSetSub(0x10, 0x12u, 0, g_R512_work->EmWrap_0);
     EmSetSub(0x11, 0x13u, 0, g_R512_work->EmWrap_0);
@@ -62,22 +63,22 @@ void R512_spawnEnemies_3B6440()
   EmFarDelete(6, 0x15, 1, g_R512_work->EmWrap_0);
   switch ( SceCountEmAlive(0x10, 0x20) )
   {
-    case 0u:
-    case 1u:
-    case 2u:
-    case 3u:
-    case 4u:
-    case 5u:
-    case 6u:
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+    case 6:
       EmSetSub(0, 1u, 0, g_R512_work->EmWrap_0);
       SceSleep(1u);
       goto LABEL_3;
-    case 7u:
+    case 7:
 LABEL_3:
       EmSetSub(1, 2u, 0, g_R512_work->EmWrap_0);
       SceSleep(1u);
       goto LABEL_4;
-    case 8u:
+    case 8:
 LABEL_4:
       EmSetSub(0xB, 0xDu, 0, g_R512_work->EmWrap_0);
       break;
@@ -96,18 +97,18 @@ LABEL_4:
 //======================================================================
 void R512_spawnEnemies_3B6500()
 {
-  signed int v0; // eax
+  int sceCountEmAliveRet;
 
   EmFarDelete(7, 0x15, 1, g_R512_work->EmWrap_0);
-  v0 = SceCountEmAlive(0x10, 0x20);
-  if ( v0 >= 0 )
+  sceCountEmAliveRet = SceCountEmAlive(0x10, 0x20);
+  if ( sceCountEmAliveRet >= 0 )
   {
-    if ( v0 <= 7 )
+    if ( sceCountEmAliveRet <= 7 )
     {
       EmSetSub(4, 5u, 0, g_R512_work->EmWrap_0);
       SceSleep(1u);
     }
-    else if ( v0 != 8 )
+    else if ( sceCountEmAliveRet != 8 )
     {
       goto LABEL_4;
     }
@@ -129,22 +130,22 @@ void R512_spawnEnemies_3B6580()
   EmFarDelete(6, 0x15, 1, g_R512_work->EmWrap_0);
   switch ( SceCountEmAlive(0x10, 0x20) )
   {
-    case 0u:
-    case 1u:
-    case 2u:
-    case 3u:
-    case 4u:
-    case 5u:
-    case 6u:
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+    case 6:
       EmSetSub(0xD, 0xFu, 0, g_R512_work->EmWrap_0);
       SceSleep(1u);
       goto LABEL_3;
-    case 7u:
+    case 7:
 LABEL_3:
       EmSetSub(0xE, 0x10u, 0, g_R512_work->EmWrap_0);
       SceSleep(1u);
       goto LABEL_4;
-    case 8u:
+    case 8:
 LABEL_4:
       EmSetSub(0xF, 0x11u, 0, g_R512_work->EmWrap_0);
       break;
@@ -166,30 +167,30 @@ void R512_spawnEnemies_3B6640()
   EmFarDelete(4, 0x15, 1, g_R512_work->EmWrap_0);
   switch ( SceCountEmAlive(0x10, 0x20) )
   {
-    case 0u:
-    case 1u:
-    case 2u:
-    case 3u:
-    case 4u:
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+    case 4:
       EmSetSub(0x10, 0x12u, 0, g_R512_work->EmWrap_0);
       SceSleep(1u);
       goto LABEL_3;
-    case 5u:
+    case 5:
 LABEL_3:
       EmSetSub(0x11, 0x13u, 0, g_R512_work->EmWrap_0);
       SceSleep(1u);
       goto LABEL_4;
-    case 6u:
+    case 6:
 LABEL_4:
       EmSetSub(0x12, 0x14u, 0, g_R512_work->EmWrap_0);
       SceSleep(1u);
       goto LABEL_5;
-    case 7u:
+    case 7:
 LABEL_5:
       EmSetSub(0x13, 0x15u, 0, g_R512_work->EmWrap_0);
       SceSleep(1u);
       goto LABEL_6;
-    case 8u:
+    case 8:
 LABEL_6:
       EmSetSub(0x14, 0x16u, 0, g_R512_work->EmWrap_0);
       break;
@@ -208,18 +209,18 @@ LABEL_6:
 //======================================================================
 void R512_spawnEnemies_3B6760()
 {
-  signed int v0; // eax
+  int sceCountEmAliveRet;
 
   EmFarDelete(7, 0x15, 1, g_R512_work->EmWrap_0);
-  v0 = SceCountEmAlive(0x10, 0x20);
-  if ( v0 >= 0 )
+  sceCountEmAliveRet = SceCountEmAlive(0x10, 0x20);
+  if ( sceCountEmAliveRet >= 0 )
   {
-    if ( v0 <= 7 )
+    if ( sceCountEmAliveRet <= 7 )
     {
       EmSetSub(2, 3u, 0, g_R512_work->EmWrap_0);
       SceSleep(1u);
     }
-    else if ( v0 != 8 )
+    else if ( sceCountEmAliveRet != 8 )
     {
       goto LABEL_4;
     }
@@ -235,9 +236,9 @@ LABEL_4:
 // 1.1.0 FO: 0x003B6D00 | RVA: 0x003B7900 | VA: 0x007B7900 | code: same
 // address taken by: R512Init
 //======================================================================
-void __cdecl R512EventS00_mb()
+void R512EventS00_mb()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
 
   SeAtSetOnOff(0, 0);
   SeAtSetOnOff(1u, 0);
@@ -282,15 +283,15 @@ void __cdecl R512EventS00_mb()
 // 1.1.0 FO: 0x003B6FB0 | RVA: 0x003B7BB0 | VA: 0x007B7BB0 | code: same
 // address taken by: R512Init
 //======================================================================
-void __cdecl Evt_R30AS00_Func_R512(float pEvent)
+void Evt_R30AS00_Func_R512(float pEvent)
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  int v2; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
+  int v2;
 
-  switch ( *(_DWORD *)(LODWORD(pEvent) + 0xF0) )
+  switch ( *(uint32_t *)(LODWORD(pEvent) + 0xF0) )
   {
     case 1:
-      v2 = *(_DWORD *)(LODWORD(pEvent) + 0xA0);
+      v2 = *(uint32_t *)(LODWORD(pEvent) + 0xA0);
       if ( v2 )
       {
         if ( v2 == 7 )
@@ -324,16 +325,16 @@ void __cdecl Evt_R30AS00_Func_R512(float pEvent)
 // 1.1.0 FO: 0x003B70B0 | RVA: 0x003B7CB0 | VA: 0x007B7CB0 | code: same
 // address taken by: prologSt5
 //======================================================================
-void __cdecl R512Init()
+void R512Init()
 {
-  AdaMissionStart *v0; // eax
+  AdaMissionStart *adaMissionStart;
 
   g_R512_work = (R512_WORK_mb *)mem_calloc(0x100u, 0, 0, 1, 0xDu);
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x80000000) == 0 )
   {
-    v0 = (AdaMissionStart *)operator new(0x10u);
-    g_R512_work->AdaMissionStart_FC = v0;
-    AdaMissionStart::read(v0);
+    adaMissionStart = (AdaMissionStart *)operator new(0x10u);
+    g_R512_work->AdaMissionStart_FC = adaMissionStart;
+    AdaMissionStart::read(adaMissionStart);
   }
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x80000000) != 0 )
   {
@@ -379,6 +380,4 @@ void dynInit_flt_87BE34_plusPi_6FF620()
 {
   flt_87BE34 = flt_81E8D8 + 3.141592741012573;
 }
-// 81E8D8: using guessed type float flt_81E8D8;
-// 87BE34: using guessed type float flt_87BE34;
 

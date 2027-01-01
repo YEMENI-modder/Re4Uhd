@@ -16,10 +16,10 @@ float flt_87BE98; // weak | EXE VA 0x00C78618 (1.1.0: 0x00C7BE98) VERIFIED
 // name: LIKELY (was unnamed in the original listing)
 // address taken by: R517Init
 //======================================================================
-void __cdecl __noreturn R517_seToggleLoop_3C1C60()
+void R517_seToggleLoop_3C1C60()
 {
-  DWORD v0; // esi
-  DWORD v1; // eax
+  DWORD v0;
+  DWORD v1;
 
   v0 = pG->Flags_ROOM_0_174[0] & 0x400000;
   while ( 1 )
@@ -40,8 +40,8 @@ void __cdecl __noreturn R517_seToggleLoop_3C1C60()
 //======================================================================
 void R517EventS01_mb()
 {
-  int v0; // esi
-  GLOBAL_WK *v1; // eax
+  int v0;
+  GLOBAL_WK *game;
 
   v0 = 0x7D;
   do
@@ -62,13 +62,13 @@ void R517EventS01_mb()
   SceEventStart(0);
   pG->Flags_SYSTEM_0_54 |= SYS_SCREEN_STOP;
   EventMgr::EvtReadExec(&EvtMgr, "event/evd/r517s01.evd", 0, 0x20u);
-  v1 = pG;
+  game = pG;
   if ( (pG->Flags_ROOM_0_174[0] & 0x800000) != 0 )
   {
     EventMgr::EvtReadExec(&EvtMgr, "event/evd/r517s01c.evd", 0, 0x20u);
-    v1 = pG;
+    game = pG;
   }
-  v1->Flags_SYSTEM_0_54 |= SYS_SCREEN_STOP;
+  game->Flags_SYSTEM_0_54 |= SYS_SCREEN_STOP;
   if ( (pG->Flags_ROOM_0_174[0] & 0x80000000) == 0 )
   {
     pG->Flags_SYSTEM_0_54 &= ~SYS_START_EVT_SKIP;
@@ -89,8 +89,9 @@ void R517EventS01_mb()
 // 1.1.0 FO: 0x003C2380 | RVA: 0x003C2F80 | VA: 0x007C2F80 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // address taken by: Evt_R617S01_Func
+// call: __stdcall
 //======================================================================
-void __stdcall R517_setRoomFlag0_3C1E60()
+void R517_setRoomFlag0_3C1E60()
 {
   pG->Flags_ROOM_0_174[0] |= 0x80000000;
 }
@@ -101,15 +102,15 @@ void __stdcall R517_setRoomFlag0_3C1E60()
 // 1.1.0 FO: 0x003C23A0 | RVA: 0x003C2FA0 | VA: 0x007C2FA0 | code: same
 // address taken by: R517Init
 //======================================================================
-void __cdecl Evt_R617S01_Func(Event *pEvent)
+void Evt_R617S01_Func(Event *pEvent)
 {
-  uint32_t FuncType_F0; // eax
-  uint32_t v2; // eax
-  int NowCut_A0; // eax
-  DWORD v4; // eax
+  uint32_t FuncType;
+  uint32_t v2;
+  int NowCut;
+  DWORD flagsRoomCheckBitRet;
 
-  FuncType_F0 = pEvent->FuncType_F0;
-  if ( !FuncType_F0 )
+  FuncType = pEvent->FuncType_F0;
+  if ( !FuncType )
   {
     if ( (pG->Flags_ROOM_0_174[0] & 0x800000) == 0 )
       return;
@@ -118,21 +119,21 @@ void __cdecl Evt_R617S01_Func(Event *pEvent)
     Event::RunEvtCancel(pEvent, 1u);
     goto LABEL_15;
   }
-  v2 = FuncType_F0 - 1;
+  v2 = FuncType - 1;
   if ( v2 )
   {
     if ( v2 == 2 && (pEvent->StatusFlag_44 & EventFlag_Unk15) == 0 )
       pG->Flags_ROOM_0_174[0] |= 0x800000u;
     return;
   }
-  NowCut_A0 = pEvent->NowCut_A0;
-  if ( NowCut_A0 == 0x10 )
+  NowCut = pEvent->NowCut_A0;
+  if ( NowCut == 0x10 )
   {
 LABEL_15:
     Event::CancelNoSet(pEvent);
     return;
   }
-  if ( NowCut_A0 == 0x13 && pEvent->NowFrame_98 > 80.0 )
+  if ( NowCut == 0x13 && pEvent->NowFrame_98 > 80.0 )
   {
     Flags_STOP_UnsetBit(SPF_ACTBTN_IDX);
     if ( Flags_ROOM_CheckBit(0) )
@@ -142,7 +143,7 @@ LABEL_15:
     else
     {
       Event::ActBtnInit(pEvent);
-      v4 = Flags_ROOM_CheckBit(5u);
+      flagsRoomCheckBitRet = Flags_ROOM_CheckBit(5u);
       cActionButton::setWii(
         &ActBtn,
         ACT_FIRE,
@@ -150,7 +151,7 @@ LABEL_15:
         R517_setRoomFlag0_3C1E60,
         0,
         ACTCTR_EXACT_KEY|ACTCTR_ENFORCE_EXEC,
-        (ActionButton::DISP_FLAG)(4 - (v4 != 0)),
+        (ActionButton::DISP_FLAG)(4 - (flagsRoomCheckBitRet != 0)),
         DISP_A_B,
         ACT_FUNC_NORMAL,
         0);
@@ -164,10 +165,10 @@ LABEL_15:
 // 1.1.0 FO: 0x003C24E0 | RVA: 0x003C30E0 | VA: 0x007C30E0 | code: same
 // address taken by: prologSt5
 //======================================================================
-void __cdecl R517Init()
+void R517Init()
 {
-  cObjScr *ObjPtr; // eax
-  Vec newPos; // [esp+0h] [ebp-10h] BYREF
+  cObjScr *ObjPtr;
+  Vec newPos;
 
   g_R517_work = (int)mem_calloc(1u, 0, 0, 1, 0xDu);
   SceAtDataSet_exec(0xAu, SCE_LEVEL_ANY, 0, R517EventS01_mb, 0, 1u);
@@ -181,7 +182,6 @@ void __cdecl R517Init()
   SeAtSetOnOff(1u, 0);
   ShadowMngReAlloc(0x100);
 }
-// 87BE94: using guessed type int g_R517_work;
 
 //======================================================================
 // dynInit_flt_87BE98_plusPi_6FF6C0
@@ -194,6 +194,4 @@ void dynInit_flt_87BE98_plusPi_6FF6C0()
 {
   flt_87BE98 = flt_81ED88 + 3.141592741012573;
 }
-// 81ED88: using guessed type float flt_81ED88;
-// 87BE98: using guessed type float flt_87BE98;
 

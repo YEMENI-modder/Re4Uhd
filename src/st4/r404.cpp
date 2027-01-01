@@ -19,11 +19,12 @@ char byte_87C001; // weak | EXE VA 0x00C78781 (1.1.0: 0x00C7C001) VERIFIED
 // FO: 0x003DA700 | RVA: 0x003DB300 | VA: 0x007DB300 | address: VERIFIED
 // 1.1.0 FO: 0x003DB8A0 | RVA: 0x003DC4A0 | VA: 0x007DC4A0 | code: same
 // called by: nobody found
+// call: void __usercall r404_openBox_main(int a1@<eax>, bool a2@<cl>)
 //======================================================================
-void __usercall r404_openBox_main(int a1@<eax>, bool a2@<cl>)
+void r404_openBox_main(int a1, bool openedFlag)
 {
-  int v2; // eax
-  int v3; // eax
+  int v2;
+  int v3;
 
   v2 = a1 - 1;
   if ( v2 )
@@ -32,16 +33,16 @@ void __usercall r404_openBox_main(int a1@<eax>, bool a2@<cl>)
     if ( v3 )
     {
       if ( v3 == 1 )
-        OpenBoxMain(OpenBoxPartsUpXP, a2, 0x5B, 0x76, 0xFFFFFFFF, 0xFFFFFFFF);
+        OpenBoxMain(OpenBoxPartsUpXP, openedFlag, 0x5B, 0x76, 0xFFFFFFFF, 0xFFFFFFFF);
     }
     else
     {
-      OpenBoxMain(OpenBoxPartsUpZP, a2, 0x5B, 0x75, 0xFFFFFFFF, 0xFFFFFFFF);
+      OpenBoxMain(OpenBoxPartsUpZP, openedFlag, 0x5B, 0x75, 0xFFFFFFFF, 0xFFFFFFFF);
     }
   }
   else
   {
-    OpenBoxMain(OpenBoxPartsUpXM, a2, 0x5B, 0x74, 0xFFFFFFFF, 0xFFFFFFFF);
+    OpenBoxMain(OpenBoxPartsUpXM, openedFlag, 0x5B, 0x74, 0xFFFFFFFF, 0xFFFFFFFF);
   }
 }
 
@@ -51,7 +52,7 @@ void __usercall r404_openBox_main(int a1@<eax>, bool a2@<cl>)
 // 1.1.0 FO: 0x003DB900 | RVA: 0x003DC500 | VA: 0x007DC500 | code: same
 // address taken by: R404Init
 //======================================================================
-void __cdecl r404_openedBox(int a1)
+void r404_openedBox(int a1)
 {
   switch ( a1 )
   {
@@ -73,7 +74,7 @@ void __cdecl r404_openedBox(int a1)
 // 1.1.0 FO: 0x003DB970 | RVA: 0x003DC570 | VA: 0x007DC570 | code: same
 // address taken by: R404Init
 //======================================================================
-void __cdecl r404_openBox(int a1)
+void r404_openBox(int a1)
 {
   switch ( a1 )
   {
@@ -97,25 +98,25 @@ void __cdecl r404_openBox(int a1)
 //======================================================================
 int r404_initEmSet()
 {
-  uint8_t v0; // al
-  cPlayer *v1; // ebx
-  int v2; // esi
-  Vec newAng; // [esp+Ch] [ebp-4Ch] BYREF
-  float v5; // [esp+18h] [ebp-40h]
-  float v6; // [esp+1Ch] [ebp-3Ch]
-  float v7; // [esp+20h] [ebp-38h]
-  float v8; // [esp+24h] [ebp-34h]
-  float v9; // [esp+28h] [ebp-30h]
-  float v10; // [esp+2Ch] [ebp-2Ch]
-  Vec newPos; // [esp+30h] [ebp-28h] BYREF
-  float v12; // [esp+3Ch] [ebp-1Ch]
-  float v13; // [esp+40h] [ebp-18h]
-  float v14; // [esp+44h] [ebp-14h]
-  float v15; // [esp+48h] [ebp-10h]
-  float v16; // [esp+4Ch] [ebp-Ch]
-  float v17; // [esp+50h] [ebp-8h]
+  uint8_t rndRet;
+  cPlayer *player;
+  int v2;
+  Vec newAng;
+  float v5;
+  float v6;
+  float v7;
+  float v8;
+  float v9;
+  float v10;
+  Vec newPos;
+  float v12;
+  float v13;
+  float v14;
+  float v15;
+  float v16;
+  float v17;
 
-  v0 = Rnd();
+  rndRet = Rnd();
   newPos.x = -640.0;
   newPos.y = 0.0;
   newPos.z = -15890.0;
@@ -130,14 +131,14 @@ int r404_initEmSet()
   newAng.z = 0.0;
   v5 = 0.0;
   v6 = -2.1800001;
-  v1 = pPL;
+  player = pPL;
   v7 = 0.0;
   v8 = 0.0;
   v9 = -3.0599999;
   v10 = 0.0;
-  v2 = v0 % 3;
+  v2 = rndRet % 3;
   cModel::setPos(pPL, &newPos + v2);
-  cModel::setAng(v1, &newAng + v2);
+  cModel::setAng(player, &newAng + v2);
   if ( v2 )
   {
     if ( v2 == 1 )
@@ -188,19 +189,20 @@ int r404_initEmSet()
 // FO: 0x003DAC30 | RVA: 0x003DB830 | VA: 0x007DB830 | address: VERIFIED
 // 1.1.0 FO: 0x003DBDD0 | RVA: 0x003DC9D0 | VA: 0x007DC9D0 | code: same
 // called by: r404_checkEmSetChainSaw, r404_execEmSetCheck, r404_setEm10, r404_setEm11, r404_setEm12, r404_setEm7, r404_setEm8, r404_setEm9
+// call: char __usercall r404_setEm@<al>(uint32_t a1@<eax>, char a2)
 //======================================================================
-char __usercall r404_setEm@<al>(uint32_t a1@<eax>, char a2)
+char r404_setEm(uint32_t no2, char a2)
 {
-  int v4; // eax
-  R404_WORK_mb *v5; // eax
-  cEmWrap v6; // [esp+4h] [ebp-Ch] BYREF
+  int v4;
+  R404_WORK_mb *r404Work;
+  cEmWrap v6;
 
   if ( !a2 && g_R404_work->field_0 >= 0xA || (PlGetStatus() & 0x40000) != 0 )
     return 0;
   cEmWrap::cEmWrap(&v6);
-  if ( (pG->Em_list_5410[a1].be_flag_0 & 2) != 0 )
+  if ( (pG->Em_list_5410[no2].be_flag_0 & 2) != 0 )
   {
-    cEmWrap::setPtr(&v6, a1, 0xFFFFFFFF, 1);
+    cEmWrap::setPtr(&v6, no2, 0xFFFFFFFF, 1);
     LOBYTE(v4) = cEmWrap::ckResetEnable(&v6);
     if ( v4 )
     {
@@ -209,13 +211,13 @@ char __usercall r404_setEm@<al>(uint32_t a1@<eax>, char a2)
     }
     return 0;
   }
-  cEmWrap::setEm(&v6, a1, 0xFFFFFFFF, 1, 1, 1);
+  cEmWrap::setEm(&v6, no2, 0xFFFFFFFF, 1, 1, 1);
 LABEL_9:
-  if ( a1 % 5 )
+  if ( no2 % 5 )
     cEmWrap::setGoto(&v6, &pPL->pos_94, 0xF);
-  v5 = g_R404_work;
+  r404Work = g_R404_work;
   ++g_R404_work->field_8;
-  ++v5->field_0;
+  ++r404Work->field_0;
   return 1;
 }
 // 3DCA3E: variable 'v4' is possibly undefined
@@ -226,23 +228,23 @@ LABEL_9:
 // 1.1.0 FO: 0x003DBEB0 | RVA: 0x003DCAB0 | VA: 0x007DCAB0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl r404_setEm1_4()
+void r404_setEm1_4()
 {
-  R404_WORK_mb *v0; // eax
-  int v1; // eax
-  int v2; // eax
-  R404_WORK_mb *v3; // eax
-  int v4; // eax
-  R404_WORK_mb *v5; // eax
-  R404_WORK_mb *v6; // eax
-  int v7; // eax
-  int v8; // eax
-  R404_WORK_mb *v9; // eax
-  cEmWrap v10; // [esp+8h] [ebp-3Ch] BYREF
-  cEmWrap v11; // [esp+14h] [ebp-30h] BYREF
-  cEmWrap v12; // [esp+20h] [ebp-24h] BYREF
-  cEmWrap v13; // [esp+2Ch] [ebp-18h] BYREF
-  cEmWrap v14; // [esp+38h] [ebp-Ch] BYREF
+  R404_WORK_mb *r404Work;
+  int v1;
+  int v2;
+  R404_WORK_mb *r404Work2;
+  int v4;
+  R404_WORK_mb *r404Work3;
+  R404_WORK_mb *r404Work4;
+  int v7;
+  int v8;
+  R404_WORK_mb *r404Work5;
+  cEmWrap v10;
+  cEmWrap v11;
+  cEmWrap v12;
+  cEmWrap v13;
+  cEmWrap v14;
 
   if ( g_R404_work->field_0 >= 0xA )
     return;
@@ -252,10 +254,10 @@ void __cdecl r404_setEm1_4()
   if ( (pG->Em_list_5410[0xF0].be_flag_0 & 2) == 0 )
   {
     cEmWrap::setEm(&v11, 0xF0u, 0xFFFFFFFF, 1, 1, 1);
-    v0 = g_R404_work;
+    r404Work = g_R404_work;
     ++g_R404_work->field_8;
-    ++v0->field_0;
-    ++v0->field_14;
+    ++r404Work->field_0;
+    ++r404Work->field_14;
     goto LABEL_8;
   }
   cEmWrap::setPtr(&v11, 0xF0, 0xFFFFFFFF, 1);
@@ -263,18 +265,18 @@ void __cdecl r404_setEm1_4()
   if ( !v1 )
   {
 LABEL_7:
-    v0 = g_R404_work;
+    r404Work = g_R404_work;
   }
   else
   {
     cEmWrap::setReset_0(&v11);
-    v0 = g_R404_work;
+    r404Work = g_R404_work;
     ++g_R404_work->field_8;
-    ++v0->field_0;
-    ++v0->field_14;
+    ++r404Work->field_0;
+    ++r404Work->field_14;
   }
 LABEL_8:
-  if ( v0->field_0 >= 0xA )
+  if ( r404Work->field_0 >= 0xA )
     return;
   if ( (PlGetStatus() & 0x40000) == 0 )
   {
@@ -284,10 +286,10 @@ LABEL_8:
       cEmWrap::setEm(&v14, 0xF1u, 0xFFFFFFFF, 1, 1, 1);
 LABEL_14:
       cEmWrap::setGoto(&v14, &pPL->pos_94, 0xF);
-      v3 = g_R404_work;
+      r404Work2 = g_R404_work;
       ++g_R404_work->field_8;
-      ++v3->field_0;
-      ++v3->field_14;
+      ++r404Work2->field_0;
+      ++r404Work2->field_14;
       goto LABEL_16;
     }
     cEmWrap::setPtr(&v14, 0xF1, 0xFFFFFFFF, 1);
@@ -298,9 +300,9 @@ LABEL_14:
       goto LABEL_14;
     }
   }
-  v3 = g_R404_work;
+  r404Work2 = g_R404_work;
 LABEL_16:
-  if ( v3->field_0 >= 0xA )
+  if ( r404Work2->field_0 >= 0xA )
     return;
   if ( (PlGetStatus() & 0x40000) == 0 )
   {
@@ -310,10 +312,10 @@ LABEL_16:
       cEmWrap::setEm(&v13, 0xF2u, 0xFFFFFFFF, 1, 1, 1);
 LABEL_22:
       cEmWrap::setGoto(&v13, &pPL->pos_94, 0xF);
-      v5 = g_R404_work;
+      r404Work3 = g_R404_work;
       ++g_R404_work->field_8;
-      ++v5->field_0;
-      ++v5->field_14;
+      ++r404Work3->field_0;
+      ++r404Work3->field_14;
       goto LABEL_24;
     }
     cEmWrap::setPtr(&v13, 0xF2, 0xFFFFFFFF, 1);
@@ -324,9 +326,9 @@ LABEL_22:
       goto LABEL_22;
     }
   }
-  v5 = g_R404_work;
+  r404Work3 = g_R404_work;
 LABEL_24:
-  if ( v5->field_0 >= 0xA )
+  if ( r404Work3->field_0 >= 0xA )
     return;
   if ( (PlGetStatus() & 0x40000) != 0 )
     goto LABEL_30;
@@ -338,23 +340,23 @@ LABEL_24:
     if ( v7 )
     {
       cEmWrap::setReset_0(&v10);
-      v6 = g_R404_work;
+      r404Work4 = g_R404_work;
       ++g_R404_work->field_8;
-      ++v6->field_0;
-      ++v6->field_14;
+      ++r404Work4->field_0;
+      ++r404Work4->field_14;
       goto LABEL_31;
     }
 LABEL_30:
-    v6 = g_R404_work;
+    r404Work4 = g_R404_work;
     goto LABEL_31;
   }
   cEmWrap::setEm(&v10, 0xE6u, 0xFFFFFFFF, 1, 1, 1);
-  v6 = g_R404_work;
+  r404Work4 = g_R404_work;
   ++g_R404_work->field_8;
-  ++v6->field_0;
-  ++v6->field_14;
+  ++r404Work4->field_0;
+  ++r404Work4->field_14;
 LABEL_31:
-  if ( v6->field_0 < 0xA && (PlGetStatus() & 0x40000) == 0 )
+  if ( r404Work4->field_0 < 0xA && (PlGetStatus() & 0x40000) == 0 )
   {
     cEmWrap::cEmWrap(&v12);
     if ( (pG->Em_list_5410[0xE7].be_flag_0 & 2) != 0 )
@@ -370,10 +372,10 @@ LABEL_31:
       cEmWrap::setEm(&v12, 0xE7u, 0xFFFFFFFF, 1, 1, 1);
     }
     cEmWrap::setGoto(&v12, &pPL->pos_94, 0xF);
-    v9 = g_R404_work;
+    r404Work5 = g_R404_work;
     ++g_R404_work->field_8;
-    ++v9->field_0;
-    ++v9->field_14;
+    ++r404Work5->field_0;
+    ++r404Work5->field_14;
   }
 }
 // 3DCB25: variable 'v1' is possibly undefined
@@ -388,23 +390,23 @@ LABEL_31:
 // 1.1.0 FO: 0x003DC210 | RVA: 0x003DCE10 | VA: 0x007DCE10 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl r404_setEm2_5()
+void r404_setEm2_5()
 {
-  R404_WORK_mb *v0; // eax
-  int v1; // eax
-  int v2; // eax
-  R404_WORK_mb *v3; // eax
-  int v4; // eax
-  R404_WORK_mb *v5; // eax
-  R404_WORK_mb *v6; // eax
-  int v7; // eax
-  int v8; // eax
-  R404_WORK_mb *v9; // eax
-  cEmWrap v10; // [esp+8h] [ebp-3Ch] BYREF
-  cEmWrap v11; // [esp+14h] [ebp-30h] BYREF
-  cEmWrap v12; // [esp+20h] [ebp-24h] BYREF
-  cEmWrap v13; // [esp+2Ch] [ebp-18h] BYREF
-  cEmWrap v14; // [esp+38h] [ebp-Ch] BYREF
+  R404_WORK_mb *r404Work;
+  int v1;
+  int v2;
+  R404_WORK_mb *r404Work2;
+  int v4;
+  R404_WORK_mb *r404Work3;
+  R404_WORK_mb *r404Work4;
+  int v7;
+  int v8;
+  R404_WORK_mb *r404Work5;
+  cEmWrap v10;
+  cEmWrap v11;
+  cEmWrap v12;
+  cEmWrap v13;
+  cEmWrap v14;
 
   if ( g_R404_work->field_0 >= 0xA )
     return;
@@ -414,10 +416,10 @@ void __cdecl r404_setEm2_5()
   if ( (pG->Em_list_5410[0xDC].be_flag_0 & 2) == 0 )
   {
     cEmWrap::setEm(&v11, 0xDCu, 0xFFFFFFFF, 1, 1, 1);
-    v0 = g_R404_work;
+    r404Work = g_R404_work;
     ++g_R404_work->field_8;
-    ++v0->field_0;
-    ++v0->field_18;
+    ++r404Work->field_0;
+    ++r404Work->field_18;
     goto LABEL_8;
   }
   cEmWrap::setPtr(&v11, 0xDC, 0xFFFFFFFF, 1);
@@ -425,18 +427,18 @@ void __cdecl r404_setEm2_5()
   if ( !v1 )
   {
 LABEL_7:
-    v0 = g_R404_work;
+    r404Work = g_R404_work;
   }
   else
   {
     cEmWrap::setReset_0(&v11);
-    v0 = g_R404_work;
+    r404Work = g_R404_work;
     ++g_R404_work->field_8;
-    ++v0->field_0;
-    ++v0->field_18;
+    ++r404Work->field_0;
+    ++r404Work->field_18;
   }
 LABEL_8:
-  if ( v0->field_0 >= 0xA )
+  if ( r404Work->field_0 >= 0xA )
     return;
   if ( (PlGetStatus() & 0x40000) == 0 )
   {
@@ -446,10 +448,10 @@ LABEL_8:
       cEmWrap::setEm(&v14, 0xDDu, 0xFFFFFFFF, 1, 1, 1);
 LABEL_14:
       cEmWrap::setGoto(&v14, &pPL->pos_94, 0xF);
-      v3 = g_R404_work;
+      r404Work2 = g_R404_work;
       ++g_R404_work->field_8;
-      ++v3->field_0;
-      ++v3->field_18;
+      ++r404Work2->field_0;
+      ++r404Work2->field_18;
       goto LABEL_16;
     }
     cEmWrap::setPtr(&v14, 0xDD, 0xFFFFFFFF, 1);
@@ -460,9 +462,9 @@ LABEL_14:
       goto LABEL_14;
     }
   }
-  v3 = g_R404_work;
+  r404Work2 = g_R404_work;
 LABEL_16:
-  if ( v3->field_0 >= 0xA )
+  if ( r404Work2->field_0 >= 0xA )
     return;
   if ( (PlGetStatus() & 0x40000) == 0 )
   {
@@ -472,10 +474,10 @@ LABEL_16:
       cEmWrap::setEm(&v13, 0xDEu, 0xFFFFFFFF, 1, 1, 1);
 LABEL_22:
       cEmWrap::setGoto(&v13, &pPL->pos_94, 0xF);
-      v5 = g_R404_work;
+      r404Work3 = g_R404_work;
       ++g_R404_work->field_8;
-      ++v5->field_0;
-      ++v5->field_18;
+      ++r404Work3->field_0;
+      ++r404Work3->field_18;
       goto LABEL_24;
     }
     cEmWrap::setPtr(&v13, 0xDE, 0xFFFFFFFF, 1);
@@ -486,9 +488,9 @@ LABEL_22:
       goto LABEL_22;
     }
   }
-  v5 = g_R404_work;
+  r404Work3 = g_R404_work;
 LABEL_24:
-  if ( v5->field_0 >= 0xA )
+  if ( r404Work3->field_0 >= 0xA )
     return;
   if ( (PlGetStatus() & 0x40000) != 0 )
     goto LABEL_30;
@@ -500,23 +502,23 @@ LABEL_24:
     if ( v7 )
     {
       cEmWrap::setReset_0(&v10);
-      v6 = g_R404_work;
+      r404Work4 = g_R404_work;
       ++g_R404_work->field_8;
-      ++v6->field_0;
-      ++v6->field_18;
+      ++r404Work4->field_0;
+      ++r404Work4->field_18;
       goto LABEL_31;
     }
 LABEL_30:
-    v6 = g_R404_work;
+    r404Work4 = g_R404_work;
     goto LABEL_31;
   }
   cEmWrap::setEm(&v10, 0xEBu, 0xFFFFFFFF, 1, 1, 1);
-  v6 = g_R404_work;
+  r404Work4 = g_R404_work;
   ++g_R404_work->field_8;
-  ++v6->field_0;
-  ++v6->field_18;
+  ++r404Work4->field_0;
+  ++r404Work4->field_18;
 LABEL_31:
-  if ( v6->field_0 < 0xA && (PlGetStatus() & 0x40000) == 0 )
+  if ( r404Work4->field_0 < 0xA && (PlGetStatus() & 0x40000) == 0 )
   {
     cEmWrap::cEmWrap(&v12);
     if ( (pG->Em_list_5410[0xEC].be_flag_0 & 2) != 0 )
@@ -532,10 +534,10 @@ LABEL_31:
       cEmWrap::setEm(&v12, 0xECu, 0xFFFFFFFF, 1, 1, 1);
     }
     cEmWrap::setGoto(&v12, &pPL->pos_94, 0xF);
-    v9 = g_R404_work;
+    r404Work5 = g_R404_work;
     ++g_R404_work->field_8;
-    ++v9->field_0;
-    ++v9->field_18;
+    ++r404Work5->field_0;
+    ++r404Work5->field_18;
   }
 }
 // 3DCE85: variable 'v1' is possibly undefined
@@ -550,24 +552,24 @@ LABEL_31:
 // 1.1.0 FO: 0x003DC570 | RVA: 0x003DD170 | VA: 0x007DD170 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl r404_setEm3()
+void r404_setEm3()
 {
-  int v0; // eax
-  R404_WORK_mb *v1; // eax
-  int v2; // eax
-  R404_WORK_mb *v3; // eax
-  int v4; // eax
-  R404_WORK_mb *v5; // eax
-  int v6; // eax
-  R404_WORK_mb *v7; // eax
-  R404_WORK_mb *v8; // eax
-  int v9; // eax
-  R404_WORK_mb *v10; // eax
-  cEmWrap v11; // [esp+8h] [ebp-3Ch] BYREF
-  cEmWrap v12; // [esp+14h] [ebp-30h] BYREF
-  cEmWrap v13; // [esp+20h] [ebp-24h] BYREF
-  cEmWrap v14; // [esp+2Ch] [ebp-18h] BYREF
-  cEmWrap v15; // [esp+38h] [ebp-Ch] BYREF
+  int v0;
+  R404_WORK_mb *r404Work;
+  int v2;
+  R404_WORK_mb *r404Work2;
+  int v4;
+  R404_WORK_mb *r404Work3;
+  int v6;
+  R404_WORK_mb *r404Work4;
+  R404_WORK_mb *r404Work5;
+  int v9;
+  R404_WORK_mb *r404Work6;
+  cEmWrap v11;
+  cEmWrap v12;
+  cEmWrap v13;
+  cEmWrap v14;
+  cEmWrap v15;
 
   if ( g_R404_work->field_0 >= 0xA )
     return;
@@ -579,10 +581,10 @@ void __cdecl r404_setEm3()
       cEmWrap::setEm(&v15, 0xF6u, 0xFFFFFFFF, 1, 1, 1);
 LABEL_7:
       cEmWrap::setGoto(&v15, &pPL->pos_94, 0xF);
-      v1 = g_R404_work;
+      r404Work = g_R404_work;
       ++g_R404_work->field_8;
-      ++v1->field_0;
-      ++v1->field_1C;
+      ++r404Work->field_0;
+      ++r404Work->field_1C;
       goto LABEL_9;
     }
     cEmWrap::setPtr(&v15, 0xF6, 0xFFFFFFFF, 1);
@@ -593,9 +595,9 @@ LABEL_7:
       goto LABEL_7;
     }
   }
-  v1 = g_R404_work;
+  r404Work = g_R404_work;
 LABEL_9:
-  if ( v1->field_0 >= 0xA )
+  if ( r404Work->field_0 >= 0xA )
     return;
   if ( (PlGetStatus() & 0x40000) == 0 )
   {
@@ -605,10 +607,10 @@ LABEL_9:
       cEmWrap::setEm(&v14, 0xF7u, 0xFFFFFFFF, 1, 1, 1);
 LABEL_15:
       cEmWrap::setGoto(&v14, &pPL->pos_94, 0xF);
-      v3 = g_R404_work;
+      r404Work2 = g_R404_work;
       ++g_R404_work->field_8;
-      ++v3->field_0;
-      ++v3->field_1C;
+      ++r404Work2->field_0;
+      ++r404Work2->field_1C;
       goto LABEL_17;
     }
     cEmWrap::setPtr(&v14, 0xF7, 0xFFFFFFFF, 1);
@@ -619,9 +621,9 @@ LABEL_15:
       goto LABEL_15;
     }
   }
-  v3 = g_R404_work;
+  r404Work2 = g_R404_work;
 LABEL_17:
-  if ( v3->field_0 >= 0xA )
+  if ( r404Work2->field_0 >= 0xA )
     return;
   if ( (PlGetStatus() & 0x40000) == 0 )
   {
@@ -631,10 +633,10 @@ LABEL_17:
       cEmWrap::setEm(&v13, 0xF8u, 0xFFFFFFFF, 1, 1, 1);
 LABEL_23:
       cEmWrap::setGoto(&v13, &pPL->pos_94, 0xF);
-      v5 = g_R404_work;
+      r404Work3 = g_R404_work;
       ++g_R404_work->field_8;
-      ++v5->field_0;
-      ++v5->field_1C;
+      ++r404Work3->field_0;
+      ++r404Work3->field_1C;
       goto LABEL_25;
     }
     cEmWrap::setPtr(&v13, 0xF8, 0xFFFFFFFF, 1);
@@ -645,9 +647,9 @@ LABEL_23:
       goto LABEL_23;
     }
   }
-  v5 = g_R404_work;
+  r404Work3 = g_R404_work;
 LABEL_25:
-  if ( v5->field_0 >= 0xA )
+  if ( r404Work3->field_0 >= 0xA )
     return;
   if ( (PlGetStatus() & 0x40000) != 0 )
     goto LABEL_32;
@@ -662,18 +664,18 @@ LABEL_25:
       goto LABEL_31;
     }
 LABEL_32:
-    v7 = g_R404_work;
+    r404Work4 = g_R404_work;
     goto LABEL_33;
   }
   cEmWrap::setEm(&v12, 0xF9u, 0xFFFFFFFF, 1, 1, 1);
 LABEL_31:
   cEmWrap::setGoto(&v12, &pPL->pos_94, 0xF);
-  v7 = g_R404_work;
+  r404Work4 = g_R404_work;
   ++g_R404_work->field_8;
-  ++v7->field_0;
-  ++v7->field_1C;
+  ++r404Work4->field_0;
+  ++r404Work4->field_1C;
 LABEL_33:
-  if ( v7->field_0 < 0xA && (PlGetStatus() & 0x40000) == 0 )
+  if ( r404Work4->field_0 < 0xA && (PlGetStatus() & 0x40000) == 0 )
   {
     cEmWrap::cEmWrap(&v11);
     if ( (pG->Em_list_5410[0xFA].be_flag_0 & 2) != 0 )
@@ -683,19 +685,19 @@ LABEL_33:
       if ( v9 )
       {
         cEmWrap::setReset_0(&v11);
-        v10 = g_R404_work;
+        r404Work6 = g_R404_work;
         ++g_R404_work->field_8;
-        ++v10->field_0;
-        ++v10->field_1C;
+        ++r404Work6->field_0;
+        ++r404Work6->field_1C;
       }
     }
     else
     {
       cEmWrap::setEm(&v11, 0xFAu, 0xFFFFFFFF, 1, 1, 1);
-      v8 = g_R404_work;
+      r404Work5 = g_R404_work;
       ++g_R404_work->field_8;
-      ++v8->field_0;
-      ++v8->field_1C;
+      ++r404Work5->field_0;
+      ++r404Work5->field_1C;
     }
   }
 }
@@ -711,23 +713,23 @@ LABEL_33:
 // 1.1.0 FO: 0x003DC8E0 | RVA: 0x003DD4E0 | VA: 0x007DD4E0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl r404_setEm6()
+void r404_setEm6()
 {
-  R404_WORK_mb *v0; // eax
-  int v1; // eax
-  int v2; // eax
-  R404_WORK_mb *v3; // eax
-  int v4; // eax
-  R404_WORK_mb *v5; // eax
-  int v6; // eax
-  R404_WORK_mb *v7; // eax
-  int v8; // eax
-  R404_WORK_mb *v9; // eax
-  cEmWrap v10; // [esp+8h] [ebp-3Ch] BYREF
-  cEmWrap v11; // [esp+14h] [ebp-30h] BYREF
-  cEmWrap v12; // [esp+20h] [ebp-24h] BYREF
-  cEmWrap v13; // [esp+2Ch] [ebp-18h] BYREF
-  cEmWrap v14; // [esp+38h] [ebp-Ch] BYREF
+  R404_WORK_mb *r404Work;
+  int v1;
+  int v2;
+  R404_WORK_mb *r404Work2;
+  int v4;
+  R404_WORK_mb *r404Work3;
+  int v6;
+  R404_WORK_mb *r404Work4;
+  int v8;
+  R404_WORK_mb *r404Work5;
+  cEmWrap v10;
+  cEmWrap v11;
+  cEmWrap v12;
+  cEmWrap v13;
+  cEmWrap v14;
 
   if ( g_R404_work->field_0 >= 0xA )
     return;
@@ -737,10 +739,10 @@ void __cdecl r404_setEm6()
   if ( (pG->Em_list_5410[0xE1].be_flag_0 & 2) == 0 )
   {
     cEmWrap::setEm(&v10, 0xE1u, 0xFFFFFFFF, 1, 1, 1);
-    v0 = g_R404_work;
+    r404Work = g_R404_work;
     ++g_R404_work->field_8;
-    ++v0->field_0;
-    ++v0->field_20;
+    ++r404Work->field_0;
+    ++r404Work->field_20;
     goto LABEL_8;
   }
   cEmWrap::setPtr(&v10, 0xE1, 0xFFFFFFFF, 1);
@@ -748,18 +750,18 @@ void __cdecl r404_setEm6()
   if ( !v1 )
   {
 LABEL_7:
-    v0 = g_R404_work;
+    r404Work = g_R404_work;
   }
   else
   {
     cEmWrap::setReset_0(&v10);
-    v0 = g_R404_work;
+    r404Work = g_R404_work;
     ++g_R404_work->field_8;
-    ++v0->field_0;
-    ++v0->field_20;
+    ++r404Work->field_0;
+    ++r404Work->field_20;
   }
 LABEL_8:
-  if ( v0->field_0 >= 0xA )
+  if ( r404Work->field_0 >= 0xA )
     return;
   if ( (PlGetStatus() & 0x40000) == 0 )
   {
@@ -769,10 +771,10 @@ LABEL_8:
       cEmWrap::setEm(&v14, 0xE2u, 0xFFFFFFFF, 1, 1, 1);
 LABEL_14:
       cEmWrap::setGoto(&v14, &pPL->pos_94, 0xF);
-      v3 = g_R404_work;
+      r404Work2 = g_R404_work;
       ++g_R404_work->field_8;
-      ++v3->field_0;
-      ++v3->field_20;
+      ++r404Work2->field_0;
+      ++r404Work2->field_20;
       goto LABEL_16;
     }
     cEmWrap::setPtr(&v14, 0xE2, 0xFFFFFFFF, 1);
@@ -783,9 +785,9 @@ LABEL_14:
       goto LABEL_14;
     }
   }
-  v3 = g_R404_work;
+  r404Work2 = g_R404_work;
 LABEL_16:
-  if ( v3->field_0 >= 0xA )
+  if ( r404Work2->field_0 >= 0xA )
     return;
   if ( (PlGetStatus() & 0x40000) == 0 )
   {
@@ -795,10 +797,10 @@ LABEL_16:
       cEmWrap::setEm(&v13, 0xE3u, 0xFFFFFFFF, 1, 1, 1);
 LABEL_22:
       cEmWrap::setGoto(&v13, &pPL->pos_94, 0xF);
-      v5 = g_R404_work;
+      r404Work3 = g_R404_work;
       ++g_R404_work->field_8;
-      ++v5->field_0;
-      ++v5->field_20;
+      ++r404Work3->field_0;
+      ++r404Work3->field_20;
       goto LABEL_24;
     }
     cEmWrap::setPtr(&v13, 0xE3, 0xFFFFFFFF, 1);
@@ -809,9 +811,9 @@ LABEL_22:
       goto LABEL_22;
     }
   }
-  v5 = g_R404_work;
+  r404Work3 = g_R404_work;
 LABEL_24:
-  if ( v5->field_0 >= 0xA )
+  if ( r404Work3->field_0 >= 0xA )
     return;
   if ( (PlGetStatus() & 0x40000) != 0 )
     goto LABEL_31;
@@ -826,18 +828,18 @@ LABEL_24:
       goto LABEL_30;
     }
 LABEL_31:
-    v7 = g_R404_work;
+    r404Work4 = g_R404_work;
     goto LABEL_32;
   }
   cEmWrap::setEm(&v12, 0xE4u, 0xFFFFFFFF, 1, 1, 1);
 LABEL_30:
   cEmWrap::setGoto(&v12, &pPL->pos_94, 0xF);
-  v7 = g_R404_work;
+  r404Work4 = g_R404_work;
   ++g_R404_work->field_8;
-  ++v7->field_0;
-  ++v7->field_20;
+  ++r404Work4->field_0;
+  ++r404Work4->field_20;
 LABEL_32:
-  if ( v7->field_0 < 0xA && (PlGetStatus() & 0x40000) == 0 )
+  if ( r404Work4->field_0 < 0xA && (PlGetStatus() & 0x40000) == 0 )
   {
     cEmWrap::cEmWrap(&v11);
     if ( (pG->Em_list_5410[0xE5].be_flag_0 & 2) != 0 )
@@ -853,10 +855,10 @@ LABEL_32:
       cEmWrap::setEm(&v11, 0xE5u, 0xFFFFFFFF, 1, 1, 1);
     }
     cEmWrap::setGoto(&v11, &pPL->pos_94, 0xF);
-    v9 = g_R404_work;
+    r404Work5 = g_R404_work;
     ++g_R404_work->field_8;
-    ++v9->field_0;
-    ++v9->field_20;
+    ++r404Work5->field_0;
+    ++r404Work5->field_20;
   }
 }
 // 3DD555: variable 'v1' is possibly undefined
@@ -871,23 +873,23 @@ LABEL_32:
 // 1.1.0 FO: 0x003DCC40 | RVA: 0x003DD840 | VA: 0x007DD840 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl r404_setEm13()
+void r404_setEm13()
 {
-  R404_WORK_mb *v0; // eax
-  int v1; // eax
-  int v2; // eax
-  R404_WORK_mb *v3; // eax
-  int v4; // eax
-  R404_WORK_mb *v5; // eax
-  int v6; // eax
-  R404_WORK_mb *v7; // eax
-  int v8; // eax
-  R404_WORK_mb *v9; // eax
-  cEmWrap v10; // [esp+8h] [ebp-3Ch] BYREF
-  cEmWrap v11; // [esp+14h] [ebp-30h] BYREF
-  cEmWrap v12; // [esp+20h] [ebp-24h] BYREF
-  cEmWrap v13; // [esp+2Ch] [ebp-18h] BYREF
-  cEmWrap v14; // [esp+38h] [ebp-Ch] BYREF
+  R404_WORK_mb *r404Work;
+  int v1;
+  int v2;
+  R404_WORK_mb *r404Work2;
+  int v4;
+  R404_WORK_mb *r404Work3;
+  int v6;
+  R404_WORK_mb *r404Work4;
+  int v8;
+  R404_WORK_mb *r404Work5;
+  cEmWrap v10;
+  cEmWrap v11;
+  cEmWrap v12;
+  cEmWrap v13;
+  cEmWrap v14;
 
   if ( g_R404_work->field_0 >= 0xA )
     return;
@@ -897,10 +899,10 @@ void __cdecl r404_setEm13()
   if ( (pG->Em_list_5410[0xAF].be_flag_0 & 2) == 0 )
   {
     cEmWrap::setEm(&v10, 0xAFu, 0xFFFFFFFF, 1, 1, 1);
-    v0 = g_R404_work;
+    r404Work = g_R404_work;
     ++g_R404_work->field_8;
-    ++v0->field_0;
-    ++v0->field_24;
+    ++r404Work->field_0;
+    ++r404Work->field_24;
     goto LABEL_8;
   }
   cEmWrap::setPtr(&v10, 0xAF, 0xFFFFFFFF, 1);
@@ -908,18 +910,18 @@ void __cdecl r404_setEm13()
   if ( !v1 )
   {
 LABEL_7:
-    v0 = g_R404_work;
+    r404Work = g_R404_work;
   }
   else
   {
     cEmWrap::setReset_0(&v10);
-    v0 = g_R404_work;
+    r404Work = g_R404_work;
     ++g_R404_work->field_8;
-    ++v0->field_0;
-    ++v0->field_24;
+    ++r404Work->field_0;
+    ++r404Work->field_24;
   }
 LABEL_8:
-  if ( v0->field_0 >= 0xA )
+  if ( r404Work->field_0 >= 0xA )
     return;
   if ( (PlGetStatus() & 0x40000) == 0 )
   {
@@ -929,10 +931,10 @@ LABEL_8:
       cEmWrap::setEm(&v14, 0xB0u, 0xFFFFFFFF, 1, 1, 1);
 LABEL_14:
       cEmWrap::setGoto(&v14, &pPL->pos_94, 0xF);
-      v3 = g_R404_work;
+      r404Work2 = g_R404_work;
       ++g_R404_work->field_8;
-      ++v3->field_0;
-      ++v3->field_24;
+      ++r404Work2->field_0;
+      ++r404Work2->field_24;
       goto LABEL_16;
     }
     cEmWrap::setPtr(&v14, 0xB0, 0xFFFFFFFF, 1);
@@ -943,9 +945,9 @@ LABEL_14:
       goto LABEL_14;
     }
   }
-  v3 = g_R404_work;
+  r404Work2 = g_R404_work;
 LABEL_16:
-  if ( v3->field_0 >= 0xA )
+  if ( r404Work2->field_0 >= 0xA )
     return;
   if ( (PlGetStatus() & 0x40000) == 0 )
   {
@@ -955,10 +957,10 @@ LABEL_16:
       cEmWrap::setEm(&v13, 0xB1u, 0xFFFFFFFF, 1, 1, 1);
 LABEL_22:
       cEmWrap::setGoto(&v13, &pPL->pos_94, 0xF);
-      v5 = g_R404_work;
+      r404Work3 = g_R404_work;
       ++g_R404_work->field_8;
-      ++v5->field_0;
-      ++v5->field_24;
+      ++r404Work3->field_0;
+      ++r404Work3->field_24;
       goto LABEL_24;
     }
     cEmWrap::setPtr(&v13, 0xB1, 0xFFFFFFFF, 1);
@@ -969,9 +971,9 @@ LABEL_22:
       goto LABEL_22;
     }
   }
-  v5 = g_R404_work;
+  r404Work3 = g_R404_work;
 LABEL_24:
-  if ( v5->field_0 >= 0xA )
+  if ( r404Work3->field_0 >= 0xA )
     return;
   if ( (PlGetStatus() & 0x40000) != 0 )
     goto LABEL_31;
@@ -986,18 +988,18 @@ LABEL_24:
       goto LABEL_30;
     }
 LABEL_31:
-    v7 = g_R404_work;
+    r404Work4 = g_R404_work;
     goto LABEL_32;
   }
   cEmWrap::setEm(&v12, 0xB2u, 0xFFFFFFFF, 1, 1, 1);
 LABEL_30:
   cEmWrap::setGoto(&v12, &pPL->pos_94, 0xF);
-  v7 = g_R404_work;
+  r404Work4 = g_R404_work;
   ++g_R404_work->field_8;
-  ++v7->field_0;
-  ++v7->field_24;
+  ++r404Work4->field_0;
+  ++r404Work4->field_24;
 LABEL_32:
-  if ( v7->field_0 < 0xA && (PlGetStatus() & 0x40000) == 0 )
+  if ( r404Work4->field_0 < 0xA && (PlGetStatus() & 0x40000) == 0 )
   {
     cEmWrap::cEmWrap(&v11);
     if ( (pG->Em_list_5410[0xB3].be_flag_0 & 2) != 0 )
@@ -1013,10 +1015,10 @@ LABEL_32:
       cEmWrap::setEm(&v11, 0xB3u, 0xFFFFFFFF, 1, 1, 1);
     }
     cEmWrap::setGoto(&v11, &pPL->pos_94, 0xF);
-    v9 = g_R404_work;
+    r404Work5 = g_R404_work;
     ++g_R404_work->field_8;
-    ++v9->field_0;
-    ++v9->field_24;
+    ++r404Work5->field_0;
+    ++r404Work5->field_24;
   }
 }
 // 3DD8B5: variable 'v1' is possibly undefined
@@ -1031,24 +1033,24 @@ LABEL_32:
 // 1.1.0 FO: 0x003DCFA0 | RVA: 0x003DDBA0 | VA: 0x007DDBA0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl r404_setEm14()
+void r404_setEm14()
 {
-  int v0; // eax
-  R404_WORK_mb *v1; // eax
-  int v2; // eax
-  R404_WORK_mb *v3; // eax
-  int v4; // eax
-  R404_WORK_mb *v5; // eax
-  int v6; // eax
-  R404_WORK_mb *v7; // eax
-  R404_WORK_mb *v8; // eax
-  int v9; // eax
-  R404_WORK_mb *v10; // eax
-  cEmWrap v11; // [esp+8h] [ebp-3Ch] BYREF
-  cEmWrap v12; // [esp+14h] [ebp-30h] BYREF
-  cEmWrap v13; // [esp+20h] [ebp-24h] BYREF
-  cEmWrap v14; // [esp+2Ch] [ebp-18h] BYREF
-  cEmWrap v15; // [esp+38h] [ebp-Ch] BYREF
+  int v0;
+  R404_WORK_mb *r404Work;
+  int v2;
+  R404_WORK_mb *r404Work2;
+  int v4;
+  R404_WORK_mb *r404Work3;
+  int v6;
+  R404_WORK_mb *r404Work4;
+  R404_WORK_mb *r404Work5;
+  int v9;
+  R404_WORK_mb *r404Work6;
+  cEmWrap v11;
+  cEmWrap v12;
+  cEmWrap v13;
+  cEmWrap v14;
+  cEmWrap v15;
 
   if ( g_R404_work->field_0 >= 0xA )
     return;
@@ -1060,10 +1062,10 @@ void __cdecl r404_setEm14()
       cEmWrap::setEm(&v15, 0xD3u, 0xFFFFFFFF, 1, 1, 1);
 LABEL_7:
       cEmWrap::setGoto(&v15, &pPL->pos_94, 0xF);
-      v1 = g_R404_work;
+      r404Work = g_R404_work;
       ++g_R404_work->field_8;
-      ++v1->field_0;
-      ++v1->field_28;
+      ++r404Work->field_0;
+      ++r404Work->field_28;
       goto LABEL_9;
     }
     cEmWrap::setPtr(&v15, 0xD3, 0xFFFFFFFF, 1);
@@ -1074,9 +1076,9 @@ LABEL_7:
       goto LABEL_7;
     }
   }
-  v1 = g_R404_work;
+  r404Work = g_R404_work;
 LABEL_9:
-  if ( v1->field_0 >= 0xA )
+  if ( r404Work->field_0 >= 0xA )
     return;
   if ( (PlGetStatus() & 0x40000) == 0 )
   {
@@ -1086,10 +1088,10 @@ LABEL_9:
       cEmWrap::setEm(&v14, 0xD4u, 0xFFFFFFFF, 1, 1, 1);
 LABEL_15:
       cEmWrap::setGoto(&v14, &pPL->pos_94, 0xF);
-      v3 = g_R404_work;
+      r404Work2 = g_R404_work;
       ++g_R404_work->field_8;
-      ++v3->field_0;
-      ++v3->field_28;
+      ++r404Work2->field_0;
+      ++r404Work2->field_28;
       goto LABEL_17;
     }
     cEmWrap::setPtr(&v14, 0xD4, 0xFFFFFFFF, 1);
@@ -1100,9 +1102,9 @@ LABEL_15:
       goto LABEL_15;
     }
   }
-  v3 = g_R404_work;
+  r404Work2 = g_R404_work;
 LABEL_17:
-  if ( v3->field_0 >= 0xA )
+  if ( r404Work2->field_0 >= 0xA )
     return;
   if ( (PlGetStatus() & 0x40000) == 0 )
   {
@@ -1112,10 +1114,10 @@ LABEL_17:
       cEmWrap::setEm(&v13, 0xD5u, 0xFFFFFFFF, 1, 1, 1);
 LABEL_23:
       cEmWrap::setGoto(&v13, &pPL->pos_94, 0xF);
-      v5 = g_R404_work;
+      r404Work3 = g_R404_work;
       ++g_R404_work->field_8;
-      ++v5->field_0;
-      ++v5->field_28;
+      ++r404Work3->field_0;
+      ++r404Work3->field_28;
       goto LABEL_25;
     }
     cEmWrap::setPtr(&v13, 0xD5, 0xFFFFFFFF, 1);
@@ -1126,9 +1128,9 @@ LABEL_23:
       goto LABEL_23;
     }
   }
-  v5 = g_R404_work;
+  r404Work3 = g_R404_work;
 LABEL_25:
-  if ( v5->field_0 >= 0xA )
+  if ( r404Work3->field_0 >= 0xA )
     return;
   if ( (PlGetStatus() & 0x40000) != 0 )
     goto LABEL_32;
@@ -1143,18 +1145,18 @@ LABEL_25:
       goto LABEL_31;
     }
 LABEL_32:
-    v7 = g_R404_work;
+    r404Work4 = g_R404_work;
     goto LABEL_33;
   }
   cEmWrap::setEm(&v12, 0xD6u, 0xFFFFFFFF, 1, 1, 1);
 LABEL_31:
   cEmWrap::setGoto(&v12, &pPL->pos_94, 0xF);
-  v7 = g_R404_work;
+  r404Work4 = g_R404_work;
   ++g_R404_work->field_8;
-  ++v7->field_0;
-  ++v7->field_28;
+  ++r404Work4->field_0;
+  ++r404Work4->field_28;
 LABEL_33:
-  if ( v7->field_0 < 0xA && (PlGetStatus() & 0x40000) == 0 )
+  if ( r404Work4->field_0 < 0xA && (PlGetStatus() & 0x40000) == 0 )
   {
     cEmWrap::cEmWrap(&v11);
     if ( (pG->Em_list_5410[0xD7].be_flag_0 & 2) != 0 )
@@ -1164,19 +1166,19 @@ LABEL_33:
       if ( v9 )
       {
         cEmWrap::setReset_0(&v11);
-        v10 = g_R404_work;
+        r404Work6 = g_R404_work;
         ++g_R404_work->field_8;
-        ++v10->field_0;
-        ++v10->field_28;
+        ++r404Work6->field_0;
+        ++r404Work6->field_28;
       }
     }
     else
     {
       cEmWrap::setEm(&v11, 0xD7u, 0xFFFFFFFF, 1, 1, 1);
-      v8 = g_R404_work;
+      r404Work5 = g_R404_work;
       ++g_R404_work->field_8;
-      ++v8->field_0;
-      ++v8->field_28;
+      ++r404Work5->field_0;
+      ++r404Work5->field_28;
     }
   }
 }
@@ -1194,18 +1196,18 @@ LABEL_33:
 //======================================================================
 char r404_setEm15()
 {
-  R404_WORK_mb *Status; // eax
-  int v1; // eax
-  int v2; // eax
-  int v3; // eax
-  int v4; // eax
-  cEmWrap v6; // [esp+8h] [ebp-3Ch] BYREF
-  cEmWrap v7; // [esp+14h] [ebp-30h] BYREF
-  cEmWrap v8; // [esp+20h] [ebp-24h] BYREF
-  cEmWrap v9; // [esp+2Ch] [ebp-18h] BYREF
-  cEmWrap v10; // [esp+38h] [ebp-Ch] BYREF
+  R404_WORK_mb *Status;
+  int v1;
+  int v2;
+  int v3;
+  int v4;
+  cEmWrap v6;
+  cEmWrap v7;
+  cEmWrap v8;
+  cEmWrap v9;
+  cEmWrap v10;
 
-  LOBYTE(Status) = (_BYTE)g_R404_work;
+  LOBYTE(Status) = (uint8_t)g_R404_work;
   if ( g_R404_work->field_0 >= 0xA )
     return (char)Status;
   if ( (PlGetStatus() & 0x40000) != 0 )
@@ -1317,7 +1319,7 @@ LABEL_32:
   if ( Status->field_0 < 0xA )
   {
     Status = (R404_WORK_mb *)PlGetStatus();
-    if ( ((unsigned int)Status & 0x40000) == 0 )
+    if ( ((uint32_t)Status & 0x40000) == 0 )
     {
       cEmWrap::cEmWrap(&v7);
       if ( (pG->Em_list_5410[0xDB].be_flag_0 & 2) == 0 )
@@ -1356,14 +1358,14 @@ LABEL_38:
 //======================================================================
 char r404_setEm7()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  ROOM_SAVE_DATA *v1; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
+  ROOM_SAVE_DATA *roomSave;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   if ( (RoomSavePtr->save_flg_4[0] & 0x1000000) == 0 )
   {
-    v1 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-    v1->save_flg_4[0] |= 0x1000000u;
+    roomSave = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
+    roomSave->save_flg_4[0] |= 0x1000000u;
     r404_setEm(0xB4u, 1);
     r404_setEm(0xB5u, 1);
     r404_setEm(0xB6u, 1);
@@ -1380,14 +1382,14 @@ char r404_setEm7()
 //======================================================================
 char r404_setEm8()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  ROOM_SAVE_DATA *v1; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
+  ROOM_SAVE_DATA *roomSave;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   if ( (RoomSavePtr->save_flg_4[0] & 0x800000) == 0 )
   {
-    v1 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-    v1->save_flg_4[0] |= 0x800000u;
+    roomSave = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
+    roomSave->save_flg_4[0] |= 0x800000u;
     r404_setEm(0xBCu, 1);
     r404_setEm(0xBDu, 1);
     LOBYTE(RoomSavePtr) = r404_setEm(0xBEu, 1);
@@ -1403,9 +1405,9 @@ char r404_setEm8()
 //======================================================================
 void r404_setEm9()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  cEmWrap v1; // [esp+0h] [ebp-18h] BYREF
-  cEmWrap v2; // [esp+Ch] [ebp-Ch] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  cEmWrap v1;
+  cEmWrap v2;
 
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x400000) == 0 )
   {
@@ -1430,14 +1432,14 @@ void r404_setEm9()
 //======================================================================
 char r404_setEm10()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  ROOM_SAVE_DATA *v1; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
+  ROOM_SAVE_DATA *roomSave;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   if ( (RoomSavePtr->save_flg_4[0] & 0x200000) == 0 )
   {
-    v1 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-    v1->save_flg_4[0] |= 0x200000u;
+    roomSave = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
+    roomSave->save_flg_4[0] |= 0x200000u;
     r404_setEm(0xFCu, 1);
     r404_setEm(0xFDu, 1);
     LOBYTE(RoomSavePtr) = r404_setEm(0xFEu, 1);
@@ -1453,14 +1455,14 @@ char r404_setEm10()
 //======================================================================
 char r404_setEm11()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  ROOM_SAVE_DATA *v1; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
+  ROOM_SAVE_DATA *roomSave;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   if ( (RoomSavePtr->save_flg_4[0] & 0x100000) == 0 )
   {
-    v1 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-    v1->save_flg_4[0] |= 0x100000u;
+    roomSave = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
+    roomSave->save_flg_4[0] |= 0x100000u;
     r404_setEm(0xC4u, 1);
     LOBYTE(RoomSavePtr) = r404_setEm(0xC5u, 1);
   }
@@ -1475,14 +1477,14 @@ char r404_setEm11()
 //======================================================================
 char r404_setEm12()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  ROOM_SAVE_DATA *v1; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
+  ROOM_SAVE_DATA *roomSave;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   if ( (RoomSavePtr->save_flg_4[0] & 0x80000) == 0 )
   {
-    v1 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-    v1->save_flg_4[0] |= 0x80000u;
+    roomSave = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
+    roomSave->save_flg_4[0] |= 0x80000u;
     r404_setEm(0xC0u, 1);
     r404_setEm(0xC1u, 1);
     LOBYTE(RoomSavePtr) = r404_setEm(0xC2u, 1);
@@ -1496,25 +1498,25 @@ char r404_setEm12()
 // 1.1.0 FO: 0x003DDA80 | RVA: 0x003DE680 | VA: 0x007DE680 | code: same
 // address taken by: r404_execEmSetCheck
 //======================================================================
-void __cdecl r404_checkEmSetA()
+void r404_checkEmSetA()
 {
-  R404_WORK_mb *v0; // eax
-  int v1; // eax
-  int v2; // eax
-  int v3; // eax
-  int v4; // eax
-  int v5; // eax
-  cEmWrap v6; // [esp+4h] [ebp-3Ch] BYREF
-  cEmWrap v7; // [esp+10h] [ebp-30h] BYREF
-  cEmWrap v8; // [esp+1Ch] [ebp-24h] BYREF
-  cEmWrap v9; // [esp+28h] [ebp-18h] BYREF
-  cEmWrap v10; // [esp+34h] [ebp-Ch] BYREF
+  R404_WORK_mb *r404Work;
+  int v1;
+  int v2;
+  int v3;
+  int v4;
+  int v5;
+  cEmWrap v6;
+  cEmWrap v7;
+  cEmWrap v8;
+  cEmWrap v9;
+  cEmWrap v10;
 
   while ( 1 )
   {
     if ( !SceAtHitCheck(8u) )
       goto LABEL_42;
-    v0 = g_R404_work;
+    r404Work = g_R404_work;
     if ( g_R404_work->field_0 >= 0xA )
       goto LABEL_41;
     if ( (PlGetStatus() & 0x40000) != 0 )
@@ -1523,10 +1525,10 @@ void __cdecl r404_checkEmSetA()
     if ( (pG->Em_list_5410[0xE1].be_flag_0 & 2) == 0 )
     {
       cEmWrap::setEm(&v6, 0xE1u, 0xFFFFFFFF, 1, 1, 1);
-      v0 = g_R404_work;
+      r404Work = g_R404_work;
       ++g_R404_work->field_8;
-      ++v0->field_0;
-      ++v0->field_20;
+      ++r404Work->field_0;
+      ++r404Work->field_20;
       goto LABEL_9;
     }
     cEmWrap::setPtr(&v6, 0xE1, 0xFFFFFFFF, 1);
@@ -1534,18 +1536,18 @@ void __cdecl r404_checkEmSetA()
     if ( !v1 )
     {
 LABEL_8:
-      v0 = g_R404_work;
+      r404Work = g_R404_work;
     }
     else
     {
       cEmWrap::setReset_0(&v6);
-      v0 = g_R404_work;
+      r404Work = g_R404_work;
       ++g_R404_work->field_8;
-      ++v0->field_0;
-      ++v0->field_20;
+      ++r404Work->field_0;
+      ++r404Work->field_20;
     }
 LABEL_9:
-    if ( v0->field_0 >= 0xA )
+    if ( r404Work->field_0 >= 0xA )
       goto LABEL_41;
     if ( (PlGetStatus() & 0x40000) == 0 )
     {
@@ -1555,10 +1557,10 @@ LABEL_9:
         cEmWrap::setEm(&v10, 0xE2u, 0xFFFFFFFF, 1, 1, 1);
 LABEL_15:
         cEmWrap::setGoto(&v10, &pPL->pos_94, 0xF);
-        v0 = g_R404_work;
+        r404Work = g_R404_work;
         ++g_R404_work->field_8;
-        ++v0->field_0;
-        ++v0->field_20;
+        ++r404Work->field_0;
+        ++r404Work->field_20;
         goto LABEL_17;
       }
       cEmWrap::setPtr(&v10, 0xE2, 0xFFFFFFFF, 1);
@@ -1569,9 +1571,9 @@ LABEL_15:
         goto LABEL_15;
       }
     }
-    v0 = g_R404_work;
+    r404Work = g_R404_work;
 LABEL_17:
-    if ( v0->field_0 >= 0xA )
+    if ( r404Work->field_0 >= 0xA )
       goto LABEL_41;
     if ( (PlGetStatus() & 0x40000) == 0 )
     {
@@ -1581,10 +1583,10 @@ LABEL_17:
         cEmWrap::setEm(&v9, 0xE3u, 0xFFFFFFFF, 1, 1, 1);
 LABEL_23:
         cEmWrap::setGoto(&v9, &pPL->pos_94, 0xF);
-        v0 = g_R404_work;
+        r404Work = g_R404_work;
         ++g_R404_work->field_8;
-        ++v0->field_0;
-        ++v0->field_20;
+        ++r404Work->field_0;
+        ++r404Work->field_20;
         goto LABEL_25;
       }
       cEmWrap::setPtr(&v9, 0xE3, 0xFFFFFFFF, 1);
@@ -1595,14 +1597,14 @@ LABEL_23:
         goto LABEL_23;
       }
     }
-    v0 = g_R404_work;
+    r404Work = g_R404_work;
 LABEL_25:
-    if ( v0->field_0 >= 0xA )
+    if ( r404Work->field_0 >= 0xA )
       goto LABEL_41;
     if ( (PlGetStatus() & 0x40000) != 0 )
     {
 LABEL_32:
-      v0 = g_R404_work;
+      r404Work = g_R404_work;
       goto LABEL_33;
     }
     cEmWrap::cEmWrap(&v8);
@@ -1619,12 +1621,12 @@ LABEL_32:
       cEmWrap::setEm(&v8, 0xE4u, 0xFFFFFFFF, 1, 1, 1);
     }
     cEmWrap::setGoto(&v8, &pPL->pos_94, 0xF);
-    v0 = g_R404_work;
+    r404Work = g_R404_work;
     ++g_R404_work->field_8;
-    ++v0->field_0;
-    ++v0->field_20;
+    ++r404Work->field_0;
+    ++r404Work->field_20;
 LABEL_33:
-    if ( v0->field_0 >= 0xA )
+    if ( r404Work->field_0 >= 0xA )
       goto LABEL_41;
     if ( (PlGetStatus() & 0x40000) == 0 )
     {
@@ -1634,10 +1636,10 @@ LABEL_33:
         cEmWrap::setEm(&v7, 0xE5u, 0xFFFFFFFF, 1, 1, 1);
 LABEL_39:
         cEmWrap::setGoto(&v7, &pPL->pos_94, 0xF);
-        v0 = g_R404_work;
+        r404Work = g_R404_work;
         ++g_R404_work->field_8;
-        ++v0->field_0;
-        ++v0->field_20;
+        ++r404Work->field_0;
+        ++r404Work->field_20;
         goto LABEL_41;
       }
       cEmWrap::setPtr(&v7, 0xE5, 0xFFFFFFFF, 1);
@@ -1648,9 +1650,9 @@ LABEL_39:
         goto LABEL_39;
       }
     }
-    v0 = g_R404_work;
+    r404Work = g_R404_work;
 LABEL_41:
-    if ( v0->field_20 >= 0xF )
+    if ( r404Work->field_20 >= 0xF )
       break;
 LABEL_42:
     SceSleep(1u);
@@ -1668,25 +1670,25 @@ LABEL_42:
 // 1.1.0 FO: 0x003DDE30 | RVA: 0x003DEA30 | VA: 0x007DEA30 | code: same
 // address taken by: r404_execEmSetCheck
 //======================================================================
-void __cdecl r404_checkEmSetB()
+void r404_checkEmSetB()
 {
-  R404_WORK_mb *v0; // eax
-  int v1; // eax
-  int v2; // eax
-  int v3; // eax
-  int v4; // eax
-  int v5; // eax
-  cEmWrap v6; // [esp+4h] [ebp-3Ch] BYREF
-  cEmWrap v7; // [esp+10h] [ebp-30h] BYREF
-  cEmWrap v8; // [esp+1Ch] [ebp-24h] BYREF
-  cEmWrap v9; // [esp+28h] [ebp-18h] BYREF
-  cEmWrap v10; // [esp+34h] [ebp-Ch] BYREF
+  R404_WORK_mb *r404Work;
+  int v1;
+  int v2;
+  int v3;
+  int v4;
+  int v5;
+  cEmWrap v6;
+  cEmWrap v7;
+  cEmWrap v8;
+  cEmWrap v9;
+  cEmWrap v10;
 
   while ( 1 )
   {
     if ( !SceAtHitCheck(9u) )
       goto LABEL_41;
-    v0 = g_R404_work;
+    r404Work = g_R404_work;
     if ( g_R404_work->field_0 >= 0xA )
       goto LABEL_40;
     if ( (PlGetStatus() & 0x40000) != 0 )
@@ -1695,10 +1697,10 @@ void __cdecl r404_checkEmSetB()
     if ( (pG->Em_list_5410[0xF0].be_flag_0 & 2) == 0 )
     {
       cEmWrap::setEm(&v7, 0xF0u, 0xFFFFFFFF, 1, 1, 1);
-      v0 = g_R404_work;
+      r404Work = g_R404_work;
       ++g_R404_work->field_8;
-      ++v0->field_0;
-      ++v0->field_14;
+      ++r404Work->field_0;
+      ++r404Work->field_14;
       goto LABEL_9;
     }
     cEmWrap::setPtr(&v7, 0xF0, 0xFFFFFFFF, 1);
@@ -1706,18 +1708,18 @@ void __cdecl r404_checkEmSetB()
     if ( !v1 )
     {
 LABEL_8:
-      v0 = g_R404_work;
+      r404Work = g_R404_work;
     }
     else
     {
       cEmWrap::setReset_0(&v7);
-      v0 = g_R404_work;
+      r404Work = g_R404_work;
       ++g_R404_work->field_8;
-      ++v0->field_0;
-      ++v0->field_14;
+      ++r404Work->field_0;
+      ++r404Work->field_14;
     }
 LABEL_9:
-    if ( v0->field_0 >= 0xA )
+    if ( r404Work->field_0 >= 0xA )
       goto LABEL_40;
     if ( (PlGetStatus() & 0x40000) == 0 )
     {
@@ -1727,10 +1729,10 @@ LABEL_9:
         cEmWrap::setEm(&v10, 0xF1u, 0xFFFFFFFF, 1, 1, 1);
 LABEL_15:
         cEmWrap::setGoto(&v10, &pPL->pos_94, 0xF);
-        v0 = g_R404_work;
+        r404Work = g_R404_work;
         ++g_R404_work->field_8;
-        ++v0->field_0;
-        ++v0->field_14;
+        ++r404Work->field_0;
+        ++r404Work->field_14;
         goto LABEL_17;
       }
       cEmWrap::setPtr(&v10, 0xF1, 0xFFFFFFFF, 1);
@@ -1741,9 +1743,9 @@ LABEL_15:
         goto LABEL_15;
       }
     }
-    v0 = g_R404_work;
+    r404Work = g_R404_work;
 LABEL_17:
-    if ( v0->field_0 >= 0xA )
+    if ( r404Work->field_0 >= 0xA )
       goto LABEL_40;
     if ( (PlGetStatus() & 0x40000) == 0 )
     {
@@ -1753,10 +1755,10 @@ LABEL_17:
         cEmWrap::setEm(&v9, 0xF2u, 0xFFFFFFFF, 1, 1, 1);
 LABEL_23:
         cEmWrap::setGoto(&v9, &pPL->pos_94, 0xF);
-        v0 = g_R404_work;
+        r404Work = g_R404_work;
         ++g_R404_work->field_8;
-        ++v0->field_0;
-        ++v0->field_14;
+        ++r404Work->field_0;
+        ++r404Work->field_14;
         goto LABEL_25;
       }
       cEmWrap::setPtr(&v9, 0xF2, 0xFFFFFFFF, 1);
@@ -1767,14 +1769,14 @@ LABEL_23:
         goto LABEL_23;
       }
     }
-    v0 = g_R404_work;
+    r404Work = g_R404_work;
 LABEL_25:
-    if ( v0->field_0 >= 0xA )
+    if ( r404Work->field_0 >= 0xA )
       goto LABEL_40;
     if ( (PlGetStatus() & 0x40000) != 0 )
     {
 LABEL_31:
-      v0 = g_R404_work;
+      r404Work = g_R404_work;
       goto LABEL_32;
     }
     cEmWrap::cEmWrap(&v6);
@@ -1785,21 +1787,21 @@ LABEL_31:
       if ( !v4 )
         goto LABEL_31;
       cEmWrap::setReset_0(&v6);
-      v0 = g_R404_work;
+      r404Work = g_R404_work;
       ++g_R404_work->field_8;
-      ++v0->field_0;
-      ++v0->field_14;
+      ++r404Work->field_0;
+      ++r404Work->field_14;
     }
     else
     {
       cEmWrap::setEm(&v6, 0xE6u, 0xFFFFFFFF, 1, 1, 1);
-      v0 = g_R404_work;
+      r404Work = g_R404_work;
       ++g_R404_work->field_8;
-      ++v0->field_0;
-      ++v0->field_14;
+      ++r404Work->field_0;
+      ++r404Work->field_14;
     }
 LABEL_32:
-    if ( v0->field_0 >= 0xA )
+    if ( r404Work->field_0 >= 0xA )
       goto LABEL_40;
     if ( (PlGetStatus() & 0x40000) == 0 )
     {
@@ -1809,10 +1811,10 @@ LABEL_32:
         cEmWrap::setEm(&v8, 0xE7u, 0xFFFFFFFF, 1, 1, 1);
 LABEL_38:
         cEmWrap::setGoto(&v8, &pPL->pos_94, 0xF);
-        v0 = g_R404_work;
+        r404Work = g_R404_work;
         ++g_R404_work->field_8;
-        ++v0->field_0;
-        ++v0->field_14;
+        ++r404Work->field_0;
+        ++r404Work->field_14;
         goto LABEL_40;
       }
       cEmWrap::setPtr(&v8, 0xE7, 0xFFFFFFFF, 1);
@@ -1823,9 +1825,9 @@ LABEL_38:
         goto LABEL_38;
       }
     }
-    v0 = g_R404_work;
+    r404Work = g_R404_work;
 LABEL_40:
-    if ( v0->field_14 >= 0xF )
+    if ( r404Work->field_14 >= 0xF )
       break;
 LABEL_41:
     SceSleep(1u);
@@ -1843,25 +1845,25 @@ LABEL_41:
 // 1.1.0 FO: 0x003DE1D0 | RVA: 0x003DEDD0 | VA: 0x007DEDD0 | code: same
 // address taken by: r404_execEmSetCheck
 //======================================================================
-void __cdecl r404_checkEmSetC()
+void r404_checkEmSetC()
 {
-  R404_WORK_mb *v0; // eax
-  int v1; // eax
-  int v2; // eax
-  int v3; // eax
-  int v4; // eax
-  int v5; // eax
-  cEmWrap v6; // [esp+4h] [ebp-3Ch] BYREF
-  cEmWrap v7; // [esp+10h] [ebp-30h] BYREF
-  cEmWrap v8; // [esp+1Ch] [ebp-24h] BYREF
-  cEmWrap v9; // [esp+28h] [ebp-18h] BYREF
-  cEmWrap v10; // [esp+34h] [ebp-Ch] BYREF
+  R404_WORK_mb *r404Work;
+  int v1;
+  int v2;
+  int v3;
+  int v4;
+  int v5;
+  cEmWrap v6;
+  cEmWrap v7;
+  cEmWrap v8;
+  cEmWrap v9;
+  cEmWrap v10;
 
   while ( 1 )
   {
     if ( !SceAtHitCheck(0xAu) )
       goto LABEL_41;
-    v0 = g_R404_work;
+    r404Work = g_R404_work;
     if ( g_R404_work->field_0 >= 0xA )
       goto LABEL_40;
     if ( (PlGetStatus() & 0x40000) != 0 )
@@ -1870,10 +1872,10 @@ void __cdecl r404_checkEmSetC()
     if ( (pG->Em_list_5410[0xDC].be_flag_0 & 2) == 0 )
     {
       cEmWrap::setEm(&v7, 0xDCu, 0xFFFFFFFF, 1, 1, 1);
-      v0 = g_R404_work;
+      r404Work = g_R404_work;
       ++g_R404_work->field_8;
-      ++v0->field_0;
-      ++v0->field_18;
+      ++r404Work->field_0;
+      ++r404Work->field_18;
       goto LABEL_9;
     }
     cEmWrap::setPtr(&v7, 0xDC, 0xFFFFFFFF, 1);
@@ -1881,18 +1883,18 @@ void __cdecl r404_checkEmSetC()
     if ( !v1 )
     {
 LABEL_8:
-      v0 = g_R404_work;
+      r404Work = g_R404_work;
     }
     else
     {
       cEmWrap::setReset_0(&v7);
-      v0 = g_R404_work;
+      r404Work = g_R404_work;
       ++g_R404_work->field_8;
-      ++v0->field_0;
-      ++v0->field_18;
+      ++r404Work->field_0;
+      ++r404Work->field_18;
     }
 LABEL_9:
-    if ( v0->field_0 >= 0xA )
+    if ( r404Work->field_0 >= 0xA )
       goto LABEL_40;
     if ( (PlGetStatus() & 0x40000) == 0 )
     {
@@ -1902,10 +1904,10 @@ LABEL_9:
         cEmWrap::setEm(&v10, 0xDDu, 0xFFFFFFFF, 1, 1, 1);
 LABEL_15:
         cEmWrap::setGoto(&v10, &pPL->pos_94, 0xF);
-        v0 = g_R404_work;
+        r404Work = g_R404_work;
         ++g_R404_work->field_8;
-        ++v0->field_0;
-        ++v0->field_18;
+        ++r404Work->field_0;
+        ++r404Work->field_18;
         goto LABEL_17;
       }
       cEmWrap::setPtr(&v10, 0xDD, 0xFFFFFFFF, 1);
@@ -1916,9 +1918,9 @@ LABEL_15:
         goto LABEL_15;
       }
     }
-    v0 = g_R404_work;
+    r404Work = g_R404_work;
 LABEL_17:
-    if ( v0->field_0 >= 0xA )
+    if ( r404Work->field_0 >= 0xA )
       goto LABEL_40;
     if ( (PlGetStatus() & 0x40000) == 0 )
     {
@@ -1928,10 +1930,10 @@ LABEL_17:
         cEmWrap::setEm(&v9, 0xDEu, 0xFFFFFFFF, 1, 1, 1);
 LABEL_23:
         cEmWrap::setGoto(&v9, &pPL->pos_94, 0xF);
-        v0 = g_R404_work;
+        r404Work = g_R404_work;
         ++g_R404_work->field_8;
-        ++v0->field_0;
-        ++v0->field_18;
+        ++r404Work->field_0;
+        ++r404Work->field_18;
         goto LABEL_25;
       }
       cEmWrap::setPtr(&v9, 0xDE, 0xFFFFFFFF, 1);
@@ -1942,14 +1944,14 @@ LABEL_23:
         goto LABEL_23;
       }
     }
-    v0 = g_R404_work;
+    r404Work = g_R404_work;
 LABEL_25:
-    if ( v0->field_0 >= 0xA )
+    if ( r404Work->field_0 >= 0xA )
       goto LABEL_40;
     if ( (PlGetStatus() & 0x40000) != 0 )
     {
 LABEL_31:
-      v0 = g_R404_work;
+      r404Work = g_R404_work;
       goto LABEL_32;
     }
     cEmWrap::cEmWrap(&v6);
@@ -1960,21 +1962,21 @@ LABEL_31:
       if ( !v4 )
         goto LABEL_31;
       cEmWrap::setReset_0(&v6);
-      v0 = g_R404_work;
+      r404Work = g_R404_work;
       ++g_R404_work->field_8;
-      ++v0->field_0;
-      ++v0->field_18;
+      ++r404Work->field_0;
+      ++r404Work->field_18;
     }
     else
     {
       cEmWrap::setEm(&v6, 0xEBu, 0xFFFFFFFF, 1, 1, 1);
-      v0 = g_R404_work;
+      r404Work = g_R404_work;
       ++g_R404_work->field_8;
-      ++v0->field_0;
-      ++v0->field_18;
+      ++r404Work->field_0;
+      ++r404Work->field_18;
     }
 LABEL_32:
-    if ( v0->field_0 >= 0xA )
+    if ( r404Work->field_0 >= 0xA )
       goto LABEL_40;
     if ( (PlGetStatus() & 0x40000) == 0 )
     {
@@ -1984,10 +1986,10 @@ LABEL_32:
         cEmWrap::setEm(&v8, 0xECu, 0xFFFFFFFF, 1, 1, 1);
 LABEL_38:
         cEmWrap::setGoto(&v8, &pPL->pos_94, 0xF);
-        v0 = g_R404_work;
+        r404Work = g_R404_work;
         ++g_R404_work->field_8;
-        ++v0->field_0;
-        ++v0->field_18;
+        ++r404Work->field_0;
+        ++r404Work->field_18;
         goto LABEL_40;
       }
       cEmWrap::setPtr(&v8, 0xEC, 0xFFFFFFFF, 1);
@@ -1998,9 +2000,9 @@ LABEL_38:
         goto LABEL_38;
       }
     }
-    v0 = g_R404_work;
+    r404Work = g_R404_work;
 LABEL_40:
-    if ( v0->field_18 >= 0xF )
+    if ( r404Work->field_18 >= 0xF )
       break;
 LABEL_41:
     SceSleep(1u);
@@ -2018,25 +2020,25 @@ LABEL_41:
 // 1.1.0 FO: 0x003DE570 | RVA: 0x003DF170 | VA: 0x007DF170 | code: same
 // address taken by: r404_execEmSetCheck
 //======================================================================
-void __cdecl r404_checkEmSetD()
+void r404_checkEmSetD()
 {
-  R404_WORK_mb *v0; // eax
-  int v1; // eax
-  int v2; // eax
-  int v3; // eax
-  int v4; // eax
-  int v5; // eax
-  cEmWrap v6; // [esp+4h] [ebp-3Ch] BYREF
-  cEmWrap v7; // [esp+10h] [ebp-30h] BYREF
-  cEmWrap v8; // [esp+1Ch] [ebp-24h] BYREF
-  cEmWrap v9; // [esp+28h] [ebp-18h] BYREF
-  cEmWrap v10; // [esp+34h] [ebp-Ch] BYREF
+  R404_WORK_mb *r404Work;
+  int v1;
+  int v2;
+  int v3;
+  int v4;
+  int v5;
+  cEmWrap v6;
+  cEmWrap v7;
+  cEmWrap v8;
+  cEmWrap v9;
+  cEmWrap v10;
 
   while ( 1 )
   {
     if ( !SceAtHitCheck(0xCu) )
       goto LABEL_42;
-    v0 = g_R404_work;
+    r404Work = g_R404_work;
     if ( g_R404_work->field_0 >= 0xA )
       goto LABEL_41;
     if ( (PlGetStatus() & 0x40000) == 0 )
@@ -2047,10 +2049,10 @@ void __cdecl r404_checkEmSetD()
         cEmWrap::setEm(&v10, 0xF6u, 0xFFFFFFFF, 1, 1, 1);
 LABEL_8:
         cEmWrap::setGoto(&v10, &pPL->pos_94, 0xF);
-        v0 = g_R404_work;
+        r404Work = g_R404_work;
         ++g_R404_work->field_8;
-        ++v0->field_0;
-        ++v0->field_1C;
+        ++r404Work->field_0;
+        ++r404Work->field_1C;
         goto LABEL_10;
       }
       cEmWrap::setPtr(&v10, 0xF6, 0xFFFFFFFF, 1);
@@ -2061,9 +2063,9 @@ LABEL_8:
         goto LABEL_8;
       }
     }
-    v0 = g_R404_work;
+    r404Work = g_R404_work;
 LABEL_10:
-    if ( v0->field_0 >= 0xA )
+    if ( r404Work->field_0 >= 0xA )
       goto LABEL_41;
     if ( (PlGetStatus() & 0x40000) == 0 )
     {
@@ -2073,10 +2075,10 @@ LABEL_10:
         cEmWrap::setEm(&v9, 0xF7u, 0xFFFFFFFF, 1, 1, 1);
 LABEL_16:
         cEmWrap::setGoto(&v9, &pPL->pos_94, 0xF);
-        v0 = g_R404_work;
+        r404Work = g_R404_work;
         ++g_R404_work->field_8;
-        ++v0->field_0;
-        ++v0->field_1C;
+        ++r404Work->field_0;
+        ++r404Work->field_1C;
         goto LABEL_18;
       }
       cEmWrap::setPtr(&v9, 0xF7, 0xFFFFFFFF, 1);
@@ -2087,9 +2089,9 @@ LABEL_16:
         goto LABEL_16;
       }
     }
-    v0 = g_R404_work;
+    r404Work = g_R404_work;
 LABEL_18:
-    if ( v0->field_0 >= 0xA )
+    if ( r404Work->field_0 >= 0xA )
       goto LABEL_41;
     if ( (PlGetStatus() & 0x40000) == 0 )
     {
@@ -2099,10 +2101,10 @@ LABEL_18:
         cEmWrap::setEm(&v8, 0xF8u, 0xFFFFFFFF, 1, 1, 1);
 LABEL_24:
         cEmWrap::setGoto(&v8, &pPL->pos_94, 0xF);
-        v0 = g_R404_work;
+        r404Work = g_R404_work;
         ++g_R404_work->field_8;
-        ++v0->field_0;
-        ++v0->field_1C;
+        ++r404Work->field_0;
+        ++r404Work->field_1C;
         goto LABEL_26;
       }
       cEmWrap::setPtr(&v8, 0xF8, 0xFFFFFFFF, 1);
@@ -2113,14 +2115,14 @@ LABEL_24:
         goto LABEL_24;
       }
     }
-    v0 = g_R404_work;
+    r404Work = g_R404_work;
 LABEL_26:
-    if ( v0->field_0 >= 0xA )
+    if ( r404Work->field_0 >= 0xA )
       goto LABEL_41;
     if ( (PlGetStatus() & 0x40000) != 0 )
     {
 LABEL_33:
-      v0 = g_R404_work;
+      r404Work = g_R404_work;
       goto LABEL_34;
     }
     cEmWrap::cEmWrap(&v7);
@@ -2137,12 +2139,12 @@ LABEL_33:
       cEmWrap::setEm(&v7, 0xF9u, 0xFFFFFFFF, 1, 1, 1);
     }
     cEmWrap::setGoto(&v7, &pPL->pos_94, 0xF);
-    v0 = g_R404_work;
+    r404Work = g_R404_work;
     ++g_R404_work->field_8;
-    ++v0->field_0;
-    ++v0->field_1C;
+    ++r404Work->field_0;
+    ++r404Work->field_1C;
 LABEL_34:
-    if ( v0->field_0 >= 0xA )
+    if ( r404Work->field_0 >= 0xA )
       goto LABEL_41;
     if ( (PlGetStatus() & 0x40000) != 0 )
       goto LABEL_40;
@@ -2150,10 +2152,10 @@ LABEL_34:
     if ( (pG->Em_list_5410[0xFA].be_flag_0 & 2) == 0 )
     {
       cEmWrap::setEm(&v6, 0xFAu, 0xFFFFFFFF, 1, 1, 1);
-      v0 = g_R404_work;
+      r404Work = g_R404_work;
       ++g_R404_work->field_8;
-      ++v0->field_0;
-      ++v0->field_1C;
+      ++r404Work->field_0;
+      ++r404Work->field_1C;
       goto LABEL_41;
     }
     cEmWrap::setPtr(&v6, 0xFA, 0xFFFFFFFF, 1);
@@ -2161,18 +2163,18 @@ LABEL_34:
     if ( !v5 )
     {
 LABEL_40:
-      v0 = g_R404_work;
+      r404Work = g_R404_work;
     }
     else
     {
       cEmWrap::setReset_0(&v6);
-      v0 = g_R404_work;
+      r404Work = g_R404_work;
       ++g_R404_work->field_8;
-      ++v0->field_0;
-      ++v0->field_1C;
+      ++r404Work->field_0;
+      ++r404Work->field_1C;
     }
 LABEL_41:
-    if ( v0->field_1C >= 0xF )
+    if ( r404Work->field_1C >= 0xF )
       break;
 LABEL_42:
     SceSleep(1u);
@@ -2190,25 +2192,25 @@ LABEL_42:
 // 1.1.0 FO: 0x003DE910 | RVA: 0x003DF510 | VA: 0x007DF510 | code: same
 // address taken by: r404_execEmSetCheck
 //======================================================================
-void __cdecl r404_checkEmSetK()
+void r404_checkEmSetK()
 {
-  R404_WORK_mb *v0; // eax
-  int v1; // eax
-  int v2; // eax
-  int v3; // eax
-  int v4; // eax
-  int v5; // eax
-  cEmWrap v6; // [esp+4h] [ebp-3Ch] BYREF
-  cEmWrap v7; // [esp+10h] [ebp-30h] BYREF
-  cEmWrap v8; // [esp+1Ch] [ebp-24h] BYREF
-  cEmWrap v9; // [esp+28h] [ebp-18h] BYREF
-  cEmWrap v10; // [esp+34h] [ebp-Ch] BYREF
+  R404_WORK_mb *r404Work;
+  int v1;
+  int v2;
+  int v3;
+  int v4;
+  int v5;
+  cEmWrap v6;
+  cEmWrap v7;
+  cEmWrap v8;
+  cEmWrap v9;
+  cEmWrap v10;
 
   while ( 1 )
   {
     if ( !SceAtHitCheck(0x17u) )
       goto LABEL_42;
-    v0 = g_R404_work;
+    r404Work = g_R404_work;
     if ( g_R404_work->field_0 >= 0xA )
       goto LABEL_41;
     if ( (PlGetStatus() & 0x40000) != 0 )
@@ -2217,10 +2219,10 @@ void __cdecl r404_checkEmSetK()
     if ( (pG->Em_list_5410[0xAF].be_flag_0 & 2) == 0 )
     {
       cEmWrap::setEm(&v6, 0xAFu, 0xFFFFFFFF, 1, 1, 1);
-      v0 = g_R404_work;
+      r404Work = g_R404_work;
       ++g_R404_work->field_8;
-      ++v0->field_0;
-      ++v0->field_24;
+      ++r404Work->field_0;
+      ++r404Work->field_24;
       goto LABEL_9;
     }
     cEmWrap::setPtr(&v6, 0xAF, 0xFFFFFFFF, 1);
@@ -2228,18 +2230,18 @@ void __cdecl r404_checkEmSetK()
     if ( !v1 )
     {
 LABEL_8:
-      v0 = g_R404_work;
+      r404Work = g_R404_work;
     }
     else
     {
       cEmWrap::setReset_0(&v6);
-      v0 = g_R404_work;
+      r404Work = g_R404_work;
       ++g_R404_work->field_8;
-      ++v0->field_0;
-      ++v0->field_24;
+      ++r404Work->field_0;
+      ++r404Work->field_24;
     }
 LABEL_9:
-    if ( v0->field_0 >= 0xA )
+    if ( r404Work->field_0 >= 0xA )
       goto LABEL_41;
     if ( (PlGetStatus() & 0x40000) == 0 )
     {
@@ -2249,10 +2251,10 @@ LABEL_9:
         cEmWrap::setEm(&v10, 0xB0u, 0xFFFFFFFF, 1, 1, 1);
 LABEL_15:
         cEmWrap::setGoto(&v10, &pPL->pos_94, 0xF);
-        v0 = g_R404_work;
+        r404Work = g_R404_work;
         ++g_R404_work->field_8;
-        ++v0->field_0;
-        ++v0->field_24;
+        ++r404Work->field_0;
+        ++r404Work->field_24;
         goto LABEL_17;
       }
       cEmWrap::setPtr(&v10, 0xB0, 0xFFFFFFFF, 1);
@@ -2263,9 +2265,9 @@ LABEL_15:
         goto LABEL_15;
       }
     }
-    v0 = g_R404_work;
+    r404Work = g_R404_work;
 LABEL_17:
-    if ( v0->field_0 >= 0xA )
+    if ( r404Work->field_0 >= 0xA )
       goto LABEL_41;
     if ( (PlGetStatus() & 0x40000) == 0 )
     {
@@ -2275,10 +2277,10 @@ LABEL_17:
         cEmWrap::setEm(&v9, 0xB1u, 0xFFFFFFFF, 1, 1, 1);
 LABEL_23:
         cEmWrap::setGoto(&v9, &pPL->pos_94, 0xF);
-        v0 = g_R404_work;
+        r404Work = g_R404_work;
         ++g_R404_work->field_8;
-        ++v0->field_0;
-        ++v0->field_24;
+        ++r404Work->field_0;
+        ++r404Work->field_24;
         goto LABEL_25;
       }
       cEmWrap::setPtr(&v9, 0xB1, 0xFFFFFFFF, 1);
@@ -2289,14 +2291,14 @@ LABEL_23:
         goto LABEL_23;
       }
     }
-    v0 = g_R404_work;
+    r404Work = g_R404_work;
 LABEL_25:
-    if ( v0->field_0 >= 0xA )
+    if ( r404Work->field_0 >= 0xA )
       goto LABEL_41;
     if ( (PlGetStatus() & 0x40000) != 0 )
     {
 LABEL_32:
-      v0 = g_R404_work;
+      r404Work = g_R404_work;
       goto LABEL_33;
     }
     cEmWrap::cEmWrap(&v8);
@@ -2313,12 +2315,12 @@ LABEL_32:
       cEmWrap::setEm(&v8, 0xB2u, 0xFFFFFFFF, 1, 1, 1);
     }
     cEmWrap::setGoto(&v8, &pPL->pos_94, 0xF);
-    v0 = g_R404_work;
+    r404Work = g_R404_work;
     ++g_R404_work->field_8;
-    ++v0->field_0;
-    ++v0->field_24;
+    ++r404Work->field_0;
+    ++r404Work->field_24;
 LABEL_33:
-    if ( v0->field_0 >= 0xA )
+    if ( r404Work->field_0 >= 0xA )
       goto LABEL_41;
     if ( (PlGetStatus() & 0x40000) == 0 )
     {
@@ -2328,10 +2330,10 @@ LABEL_33:
         cEmWrap::setEm(&v7, 0xB3u, 0xFFFFFFFF, 1, 1, 1);
 LABEL_39:
         cEmWrap::setGoto(&v7, &pPL->pos_94, 0xF);
-        v0 = g_R404_work;
+        r404Work = g_R404_work;
         ++g_R404_work->field_8;
-        ++v0->field_0;
-        ++v0->field_24;
+        ++r404Work->field_0;
+        ++r404Work->field_24;
         goto LABEL_41;
       }
       cEmWrap::setPtr(&v7, 0xB3, 0xFFFFFFFF, 1);
@@ -2342,9 +2344,9 @@ LABEL_39:
         goto LABEL_39;
       }
     }
-    v0 = g_R404_work;
+    r404Work = g_R404_work;
 LABEL_41:
-    if ( v0->field_24 >= 0xA )
+    if ( r404Work->field_24 >= 0xA )
       break;
 LABEL_42:
     SceSleep(1u);
@@ -2362,25 +2364,25 @@ LABEL_42:
 // 1.1.0 FO: 0x003DECC0 | RVA: 0x003DF8C0 | VA: 0x007DF8C0 | code: same
 // address taken by: r404_execEmSetCheck
 //======================================================================
-void __cdecl r404_checkEmSetL()
+void r404_checkEmSetL()
 {
-  R404_WORK_mb *v0; // eax
-  int v1; // eax
-  int v2; // eax
-  int v3; // eax
-  int v4; // eax
-  int v5; // eax
-  cEmWrap v6; // [esp+4h] [ebp-3Ch] BYREF
-  cEmWrap v7; // [esp+10h] [ebp-30h] BYREF
-  cEmWrap v8; // [esp+1Ch] [ebp-24h] BYREF
-  cEmWrap v9; // [esp+28h] [ebp-18h] BYREF
-  cEmWrap v10; // [esp+34h] [ebp-Ch] BYREF
+  R404_WORK_mb *r404Work;
+  int v1;
+  int v2;
+  int v3;
+  int v4;
+  int v5;
+  cEmWrap v6;
+  cEmWrap v7;
+  cEmWrap v8;
+  cEmWrap v9;
+  cEmWrap v10;
 
   while ( 1 )
   {
     if ( !SceAtHitCheck(0x16u) )
       goto LABEL_42;
-    v0 = g_R404_work;
+    r404Work = g_R404_work;
     if ( g_R404_work->field_0 >= 0xA )
       goto LABEL_41;
     if ( (PlGetStatus() & 0x40000) == 0 )
@@ -2391,10 +2393,10 @@ void __cdecl r404_checkEmSetL()
         cEmWrap::setEm(&v10, 0xD3u, 0xFFFFFFFF, 1, 1, 1);
 LABEL_8:
         cEmWrap::setGoto(&v10, &pPL->pos_94, 0xF);
-        v0 = g_R404_work;
+        r404Work = g_R404_work;
         ++g_R404_work->field_8;
-        ++v0->field_0;
-        ++v0->field_28;
+        ++r404Work->field_0;
+        ++r404Work->field_28;
         goto LABEL_10;
       }
       cEmWrap::setPtr(&v10, 0xD3, 0xFFFFFFFF, 1);
@@ -2405,9 +2407,9 @@ LABEL_8:
         goto LABEL_8;
       }
     }
-    v0 = g_R404_work;
+    r404Work = g_R404_work;
 LABEL_10:
-    if ( v0->field_0 >= 0xA )
+    if ( r404Work->field_0 >= 0xA )
       goto LABEL_41;
     if ( (PlGetStatus() & 0x40000) == 0 )
     {
@@ -2417,10 +2419,10 @@ LABEL_10:
         cEmWrap::setEm(&v9, 0xD4u, 0xFFFFFFFF, 1, 1, 1);
 LABEL_16:
         cEmWrap::setGoto(&v9, &pPL->pos_94, 0xF);
-        v0 = g_R404_work;
+        r404Work = g_R404_work;
         ++g_R404_work->field_8;
-        ++v0->field_0;
-        ++v0->field_28;
+        ++r404Work->field_0;
+        ++r404Work->field_28;
         goto LABEL_18;
       }
       cEmWrap::setPtr(&v9, 0xD4, 0xFFFFFFFF, 1);
@@ -2431,9 +2433,9 @@ LABEL_16:
         goto LABEL_16;
       }
     }
-    v0 = g_R404_work;
+    r404Work = g_R404_work;
 LABEL_18:
-    if ( v0->field_0 >= 0xA )
+    if ( r404Work->field_0 >= 0xA )
       goto LABEL_41;
     if ( (PlGetStatus() & 0x40000) == 0 )
     {
@@ -2443,10 +2445,10 @@ LABEL_18:
         cEmWrap::setEm(&v8, 0xD5u, 0xFFFFFFFF, 1, 1, 1);
 LABEL_24:
         cEmWrap::setGoto(&v8, &pPL->pos_94, 0xF);
-        v0 = g_R404_work;
+        r404Work = g_R404_work;
         ++g_R404_work->field_8;
-        ++v0->field_0;
-        ++v0->field_28;
+        ++r404Work->field_0;
+        ++r404Work->field_28;
         goto LABEL_26;
       }
       cEmWrap::setPtr(&v8, 0xD5, 0xFFFFFFFF, 1);
@@ -2457,14 +2459,14 @@ LABEL_24:
         goto LABEL_24;
       }
     }
-    v0 = g_R404_work;
+    r404Work = g_R404_work;
 LABEL_26:
-    if ( v0->field_0 >= 0xA )
+    if ( r404Work->field_0 >= 0xA )
       goto LABEL_41;
     if ( (PlGetStatus() & 0x40000) != 0 )
     {
 LABEL_33:
-      v0 = g_R404_work;
+      r404Work = g_R404_work;
       goto LABEL_34;
     }
     cEmWrap::cEmWrap(&v7);
@@ -2481,12 +2483,12 @@ LABEL_33:
       cEmWrap::setEm(&v7, 0xD6u, 0xFFFFFFFF, 1, 1, 1);
     }
     cEmWrap::setGoto(&v7, &pPL->pos_94, 0xF);
-    v0 = g_R404_work;
+    r404Work = g_R404_work;
     ++g_R404_work->field_8;
-    ++v0->field_0;
-    ++v0->field_28;
+    ++r404Work->field_0;
+    ++r404Work->field_28;
 LABEL_34:
-    if ( v0->field_0 >= 0xA )
+    if ( r404Work->field_0 >= 0xA )
       goto LABEL_41;
     if ( (PlGetStatus() & 0x40000) != 0 )
       goto LABEL_40;
@@ -2494,10 +2496,10 @@ LABEL_34:
     if ( (pG->Em_list_5410[0xD7].be_flag_0 & 2) == 0 )
     {
       cEmWrap::setEm(&v6, 0xD7u, 0xFFFFFFFF, 1, 1, 1);
-      v0 = g_R404_work;
+      r404Work = g_R404_work;
       ++g_R404_work->field_8;
-      ++v0->field_0;
-      ++v0->field_28;
+      ++r404Work->field_0;
+      ++r404Work->field_28;
       goto LABEL_41;
     }
     cEmWrap::setPtr(&v6, 0xD7, 0xFFFFFFFF, 1);
@@ -2505,18 +2507,18 @@ LABEL_34:
     if ( !v5 )
     {
 LABEL_40:
-      v0 = g_R404_work;
+      r404Work = g_R404_work;
     }
     else
     {
       cEmWrap::setReset_0(&v6);
-      v0 = g_R404_work;
+      r404Work = g_R404_work;
       ++g_R404_work->field_8;
-      ++v0->field_0;
-      ++v0->field_28;
+      ++r404Work->field_0;
+      ++r404Work->field_28;
     }
 LABEL_41:
-    if ( v0->field_28 >= 0xF )
+    if ( r404Work->field_28 >= 0xF )
       break;
 LABEL_42:
     SceSleep(1u);
@@ -2534,25 +2536,25 @@ LABEL_42:
 // 1.1.0 FO: 0x003DF060 | RVA: 0x003DFC60 | VA: 0x007DFC60 | code: same
 // address taken by: r404_execEmSetCheck
 //======================================================================
-void __cdecl r404_checkEmSetM()
+void r404_checkEmSetM()
 {
-  R404_WORK_mb *v0; // eax
-  int v1; // eax
-  int v2; // eax
-  int v3; // eax
-  int v4; // eax
-  int v5; // eax
-  cEmWrap v6; // [esp+4h] [ebp-3Ch] BYREF
-  cEmWrap v7; // [esp+10h] [ebp-30h] BYREF
-  cEmWrap v8; // [esp+1Ch] [ebp-24h] BYREF
-  cEmWrap v9; // [esp+28h] [ebp-18h] BYREF
-  cEmWrap v10; // [esp+34h] [ebp-Ch] BYREF
+  R404_WORK_mb *r404Work;
+  int v1;
+  int v2;
+  int v3;
+  int v4;
+  int v5;
+  cEmWrap v6;
+  cEmWrap v7;
+  cEmWrap v8;
+  cEmWrap v9;
+  cEmWrap v10;
 
   while ( 1 )
   {
     if ( !SceAtHitCheck(0x18u) )
       goto LABEL_42;
-    v0 = g_R404_work;
+    r404Work = g_R404_work;
     if ( g_R404_work->field_0 >= 0xA )
       goto LABEL_41;
     if ( (PlGetStatus() & 0x40000) != 0 )
@@ -2561,10 +2563,10 @@ void __cdecl r404_checkEmSetM()
     if ( (pG->Em_list_5410[0xD2].be_flag_0 & 2) == 0 )
     {
       cEmWrap::setEm(&v6, 0xD2u, 0xFFFFFFFF, 1, 1, 1);
-      v0 = g_R404_work;
+      r404Work = g_R404_work;
       ++g_R404_work->field_8;
-      ++v0->field_0;
-      ++v0->field_2C;
+      ++r404Work->field_0;
+      ++r404Work->field_2C;
       goto LABEL_9;
     }
     cEmWrap::setPtr(&v6, 0xD2, 0xFFFFFFFF, 1);
@@ -2572,18 +2574,18 @@ void __cdecl r404_checkEmSetM()
     if ( !v1 )
     {
 LABEL_8:
-      v0 = g_R404_work;
+      r404Work = g_R404_work;
     }
     else
     {
       cEmWrap::setReset_0(&v6);
-      v0 = g_R404_work;
+      r404Work = g_R404_work;
       ++g_R404_work->field_8;
-      ++v0->field_0;
-      ++v0->field_2C;
+      ++r404Work->field_0;
+      ++r404Work->field_2C;
     }
 LABEL_9:
-    if ( v0->field_0 >= 0xA )
+    if ( r404Work->field_0 >= 0xA )
       goto LABEL_41;
     if ( (PlGetStatus() & 0x40000) == 0 )
     {
@@ -2593,10 +2595,10 @@ LABEL_9:
         cEmWrap::setEm(&v10, 0xD8u, 0xFFFFFFFF, 1, 1, 1);
 LABEL_15:
         cEmWrap::setGoto(&v10, &pPL->pos_94, 0xF);
-        v0 = g_R404_work;
+        r404Work = g_R404_work;
         ++g_R404_work->field_8;
-        ++v0->field_0;
-        ++v0->field_2C;
+        ++r404Work->field_0;
+        ++r404Work->field_2C;
         goto LABEL_17;
       }
       cEmWrap::setPtr(&v10, 0xD8, 0xFFFFFFFF, 1);
@@ -2607,9 +2609,9 @@ LABEL_15:
         goto LABEL_15;
       }
     }
-    v0 = g_R404_work;
+    r404Work = g_R404_work;
 LABEL_17:
-    if ( v0->field_0 >= 0xA )
+    if ( r404Work->field_0 >= 0xA )
       goto LABEL_41;
     if ( (PlGetStatus() & 0x40000) == 0 )
     {
@@ -2619,10 +2621,10 @@ LABEL_17:
         cEmWrap::setEm(&v9, 0xD9u, 0xFFFFFFFF, 1, 1, 1);
 LABEL_23:
         cEmWrap::setGoto(&v9, &pPL->pos_94, 0xF);
-        v0 = g_R404_work;
+        r404Work = g_R404_work;
         ++g_R404_work->field_8;
-        ++v0->field_0;
-        ++v0->field_2C;
+        ++r404Work->field_0;
+        ++r404Work->field_2C;
         goto LABEL_25;
       }
       cEmWrap::setPtr(&v9, 0xD9, 0xFFFFFFFF, 1);
@@ -2633,14 +2635,14 @@ LABEL_23:
         goto LABEL_23;
       }
     }
-    v0 = g_R404_work;
+    r404Work = g_R404_work;
 LABEL_25:
-    if ( v0->field_0 >= 0xA )
+    if ( r404Work->field_0 >= 0xA )
       goto LABEL_41;
     if ( (PlGetStatus() & 0x40000) != 0 )
     {
 LABEL_32:
-      v0 = g_R404_work;
+      r404Work = g_R404_work;
       goto LABEL_33;
     }
     cEmWrap::cEmWrap(&v8);
@@ -2657,12 +2659,12 @@ LABEL_32:
       cEmWrap::setEm(&v8, 0xDAu, 0xFFFFFFFF, 1, 1, 1);
     }
     cEmWrap::setGoto(&v8, &pPL->pos_94, 0xF);
-    v0 = g_R404_work;
+    r404Work = g_R404_work;
     ++g_R404_work->field_8;
-    ++v0->field_0;
-    ++v0->field_2C;
+    ++r404Work->field_0;
+    ++r404Work->field_2C;
 LABEL_33:
-    if ( v0->field_0 >= 0xA )
+    if ( r404Work->field_0 >= 0xA )
       goto LABEL_41;
     if ( (PlGetStatus() & 0x40000) == 0 )
     {
@@ -2672,10 +2674,10 @@ LABEL_33:
         cEmWrap::setEm(&v7, 0xDBu, 0xFFFFFFFF, 1, 1, 1);
 LABEL_39:
         cEmWrap::setGoto(&v7, &pPL->pos_94, 0xF);
-        v0 = g_R404_work;
+        r404Work = g_R404_work;
         ++g_R404_work->field_8;
-        ++v0->field_0;
-        ++v0->field_2C;
+        ++r404Work->field_0;
+        ++r404Work->field_2C;
         goto LABEL_41;
       }
       cEmWrap::setPtr(&v7, 0xDB, 0xFFFFFFFF, 1);
@@ -2686,9 +2688,9 @@ LABEL_39:
         goto LABEL_39;
       }
     }
-    v0 = g_R404_work;
+    r404Work = g_R404_work;
 LABEL_41:
-    if ( v0->field_2C >= 0xF )
+    if ( r404Work->field_2C >= 0xF )
       break;
 LABEL_42:
     SceSleep(1u);
@@ -2706,7 +2708,7 @@ LABEL_42:
 // 1.1.0 FO: 0x003DF410 | RVA: 0x003E0010 | VA: 0x007E0010 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl r404_checkEmSetE()
+void r404_checkEmSetE()
 {
   if ( g_R404_work->field_0 <= 0xA && SceAtHitCheck(0xFu) )
     r404_setEm7();
@@ -2718,7 +2720,7 @@ void __cdecl r404_checkEmSetE()
 // 1.1.0 FO: 0x003DF440 | RVA: 0x003E0040 | VA: 0x007E0040 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl r404_checkEmSetF()
+void r404_checkEmSetF()
 {
   if ( g_R404_work->field_0 <= 0xA && SceAtHitCheck(0x10u) )
     r404_setEm8();
@@ -2729,10 +2731,11 @@ void __cdecl r404_checkEmSetF()
 // FO: 0x003DE2D0 | RVA: 0x003DEED0 | VA: 0x007DEED0 | address: VERIFIED
 // 1.1.0 FO: 0x003DF470 | RVA: 0x003E0070 | VA: 0x007E0070 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall r404_checkEmSetG(cEmDoor *this)
+void r404_checkEmSetG(cEmDoor *this)
 {
-  cEm *ppEm; // [esp+0h] [ebp-4h] BYREF
+  cEm *ppEm;
 
   ppEm = this;
   getRoomEtcDoor(0x11u, (cEmDoor **)&ppEm, 1);
@@ -2750,7 +2753,7 @@ void __thiscall r404_checkEmSetG(cEmDoor *this)
 // 1.1.0 FO: 0x003DF4E0 | RVA: 0x003E00E0 | VA: 0x007E00E0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl r404_checkEmSetH()
+void r404_checkEmSetH()
 {
   if ( g_R404_work->field_0 <= 0xA && SceAtHitCheck(0x12u) )
     r404_setEm10();
@@ -2762,7 +2765,7 @@ void __cdecl r404_checkEmSetH()
 // 1.1.0 FO: 0x003DF510 | RVA: 0x003E0110 | VA: 0x007E0110 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl r404_checkEmSetI()
+void r404_checkEmSetI()
 {
   if ( g_R404_work->field_0 <= 0xF && SceAtHitCheck(0x13u) )
     r404_setEm11();
@@ -2774,7 +2777,7 @@ void __cdecl r404_checkEmSetI()
 // 1.1.0 FO: 0x003DF540 | RVA: 0x003E0140 | VA: 0x007E0140 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl r404_checkEmSetJ()
+void r404_checkEmSetJ()
 {
   if ( g_R404_work->field_0 <= 0xF && SceAtHitCheck(0x14u) )
     r404_setEm12();
@@ -2786,9 +2789,9 @@ void __cdecl r404_checkEmSetJ()
 // 1.1.0 FO: 0x003DF570 | RVA: 0x003E0170 | VA: 0x007E0170 | code: same
 // address taken by: r404_execEmSetCheck
 //======================================================================
-void __cdecl r404_checkEmSetChainSaw()
+void r404_checkEmSetChainSaw()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
 
   while ( g_R404_work->field_8 - g_R404_work->field_0 < 0x1E )
     SceSleep(1u);
@@ -2809,29 +2812,29 @@ void __cdecl r404_checkEmSetChainSaw()
 // 1.1.0 FO: 0x003DF5B0 | RVA: 0x003E01B0 | VA: 0x007E01B0 | code: same
 // address taken by: R404Init
 //======================================================================
-void __cdecl __noreturn r404_execEmSetCheck()
+void r404_execEmSetCheck()
 {
-  uint32_t EmIdFromList; // eax
-  uint32_t v1; // eax
-  R404_WORK_mb *v2; // ecx
-  uint32_t v3; // eax
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  cEm *ppEm; // [esp+4h] [ebp-4h] BYREF
+  uint32_t EmIdFromList;
+  uint32_t sceCountEmAliveRet;
+  R404_WORK_mb *r404Work;
+  uint32_t sceCountEmAliveRet2;
+  ROOM_SAVE_DATA *RoomSavePtr;
+  cEm *ppEm;
 
   SceSleep(1u);
   EmIdFromList = GetEmIdFromList(0xF5u);
   g_R404_work->field_4 = EmIdFromList;
-  v1 = SceCountEmAlive(EmIdFromList, 0xFFFFFFFF);
-  v2 = g_R404_work;
-  g_R404_work->field_8 = v1;
-  v2->field_0 = v1;
-  v2->field_14 = 0;
-  v2->field_18 = 0;
-  v2->field_1C = 0;
-  v2->field_20 = 0;
-  v2->field_24 = 0;
-  v2->field_28 = 0;
-  v2->field_2C = 0;
+  sceCountEmAliveRet = SceCountEmAlive(EmIdFromList, 0xFFFFFFFF);
+  r404Work = g_R404_work;
+  g_R404_work->field_8 = sceCountEmAliveRet;
+  r404Work->field_0 = sceCountEmAliveRet;
+  r404Work->field_14 = 0;
+  r404Work->field_18 = 0;
+  r404Work->field_1C = 0;
+  r404Work->field_20 = 0;
+  r404Work->field_24 = 0;
+  r404Work->field_28 = 0;
+  r404Work->field_2C = 0;
   SceExec(0x14u, r404_checkEmSetA, 0, 0, SCE_PRIO_2, 0);
   SceExec(0x14u, r404_checkEmSetB, 0, 0, SCE_PRIO_2, 0);
   SceExec(0x14u, r404_checkEmSetC, 0, 0, SCE_PRIO_2, 0);
@@ -2842,9 +2845,9 @@ void __cdecl __noreturn r404_execEmSetCheck()
   SceExec(0x14u, r404_checkEmSetChainSaw, 0, 0, SCE_PRIO_2, 0);
   while ( 1 )
   {
-    v3 = SceCountEmAlive(g_R404_work->field_4, 0xFFFFFFFF);
-    g_R404_work->field_0 = v3;
-    if ( v3 <= 0xA && SceAtHitCheck(0xFu) )
+    sceCountEmAliveRet2 = SceCountEmAlive(g_R404_work->field_4, 0xFFFFFFFF);
+    g_R404_work->field_0 = sceCountEmAliveRet2;
+    if ( sceCountEmAliveRet2 <= 0xA && SceAtHitCheck(0xFu) )
       r404_setEm7();
     if ( g_R404_work->field_0 <= 0xA && SceAtHitCheck(0x10u) )
       r404_setEm8();
@@ -2882,18 +2885,18 @@ void __cdecl __noreturn r404_execEmSetCheck()
 //======================================================================
 int r404_setTexRender()
 {
-  R404_WORK_mb *v0; // eax
-  cObjScr *ObjPtr; // esi
-  int result; // eax
+  R404_WORK_mb *r404Work;
+  cObjScr *ObjPtr;
+  int result;
 
   if ( GetTexRenderMgr(&g_R404_work->TexRenderMgr_C) )
   {
-    v0 = g_R404_work;
-    *(_WORD *)&stru_87BFFC.num_0 = 1;
+    r404Work = g_R404_work;
+    *(uint16_t *)&stru_87BFFC.num_0 = 1;
     byte_87C000 = 0xF7;
     byte_87C001 = g_R404_work->TexRenderMgr_C->m_Tex_no_28;
     g_R404_work->TexRenderMgr_C->m_Rep_type_34 = 1;
-    EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 0, (ESP_CORE_FLG)(v0->TexRenderMgr_C->m_Core_flg_2A | 1), 0, 0, 0);
+    EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 0, (ESP_CORE_FLG)(r404Work->TexRenderMgr_C->m_Core_flg_2A | 1), 0, 0, 0);
   }
   else
   {
@@ -2906,8 +2909,6 @@ int r404_setTexRender()
   ObjPtr->pModelInfo_15C->color_8C.a = 0xF0;
   return result;
 }
-// 87C000: using guessed type char byte_87C000;
-// 87C001: using guessed type char byte_87C001;
 
 //======================================================================
 // r404_slide_move
@@ -2917,7 +2918,7 @@ int r404_setTexRender()
 //======================================================================
 void r404_slide_move()
 {
-  cPlayer *v0; // esi
+  cPlayer *player;
   void (__thiscall *setRightHand)(cPlayer *__hidden, uint32_t); // edx
   uint32_t *pRoom_40; // ecx
   uint32_t v3; // edx
@@ -2930,16 +2931,16 @@ void r404_slide_move()
   float v10; // [esp+Ch] [ebp-14h]
   Vec newPos; // [esp+10h] [ebp-10h] BYREF
 
-  v0 = pPL;
+  player = pPL;
   cPlayer::beginAction(pPL);
   pPL->atari_2B4.m_flag_1A &= ~0x100u;
   pPL->atari_2B4.m_flag_1A &= ~0x200u;
   cAtariInfo::setPriority(&pPL->atari_2B4, PRI_LV1);
   cDmgInfo::set(&pPL->m_DmgInfo_328, 0, 0x80u);
-  setRightHand = v0->setRightHand;
-  v0->be_flag_4 &= ~0x10u;
-  setRightHand(v0, 1);
-  cPlWep::setTrans(v0->Wep_7D8, 0, 0);
+  setRightHand = player->setRightHand;
+  player->be_flag_4 &= ~0x10u;
+  setRightHand(player, 1);
+  cPlWep::setTrans(player->Wep_7D8, 0, 0);
   PlSetHand(1u, 0);
   if ( pG->curPlType_4FC8 == PlayerType_Ada )
   {
@@ -2993,16 +2994,15 @@ void r404_slide_move()
     }
   }
   PlSetHand(0, 0);
-  v0->setRightHand(v0, 1);
-  cPlWep::setTrans(v0->Wep_7D8, 1, 0);
-  cPlayer::endAction(v0, 5u);
+  player->setRightHand(player, 1);
+  cPlWep::setTrans(player->Wep_7D8, 1, 0);
+  cPlayer::endAction(player, 5u);
   cDmgInfo::clear(&pPL->m_DmgInfo_328);
   pPL->atari_2B4.m_flag_1A |= 0x100u;
   pPL->atari_2B4.m_flag_1A |= 0x200u;
   cAtariInfo::setPriority(&pPL->atari_2B4, PRI_NORMAL);
-  v0->be_flag_4 |= 0x10u;
+  player->be_flag_4 |= 0x10u;
 }
-// 81F2B0: using guessed type int dword_81F2B0;
 
 //======================================================================
 // R404Init
@@ -3010,18 +3010,18 @@ void r404_slide_move()
 // 1.1.0 FO: 0x003DFD80 | RVA: 0x003E0980 | VA: 0x007E0980 | code: same
 // address taken by: prologSt4
 //======================================================================
-void __cdecl R404Init()
+void R404Init()
 {
-  cObj *v0; // ecx
-  uint32_t *pRoom_40; // edx
-  uint32_t v2; // edx
-  R404_WORK_mb *v3; // eax
-  int inited; // esi
-  uint32_t *v5; // ecx
-  uint32_t v6; // edx
-  MercSysInitWork pMInit; // [esp+0h] [ebp-88h] BYREF
-  Vec ang; // [esp+6Ch] [ebp-1Ch] BYREF
-  Vec pos; // [esp+78h] [ebp-10h] BYREF
+  cObj *obj;
+  uint32_t *pRoom;
+  uint32_t v2;
+  R404_WORK_mb *r404Work;
+  int inited;
+  uint32_t *pRoom2;
+  uint32_t v6;
+  MercSysInitWork pMInit;
+  Vec ang;
+  Vec pos;
 
   g_R404_work = (R404_WORK_mb *)mem_calloc(0x30u, 0, 0, 1, 0xDu);
   g_R404_work->field_4 = 0;
@@ -3033,36 +3033,36 @@ void __cdecl R404Init()
   ang.x = 0.0;
   ang.y = 0.0;
   ang.z = 0.0;
-  v0 = SetObjSmd(
+  obj = SetObjSmd(
          (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x21],
          (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x22],
          &pos,
          &ang,
          0x10u,
          1);
-  g_R404_work->SmdObjPtr_10 = v0;
-  pRoom_40 = pG->pRoom_40;
+  g_R404_work->SmdObjPtr_10 = obj;
+  pRoom = pG->pRoom_40;
   if ( pG->curPlType_4FC8 == PlayerType_Ada )
-    v2 = pRoom_40[0x23];
+    v2 = pRoom[0x23];
   else
-    v2 = pRoom_40[0x24];
-  cModel::motionSet(v0, (uint16_t *)((char *)pG->pRoom_40 + v2), 0, 0, (MOTION_FLAGS_mb)1u, 0);
-  v3 = g_R404_work;
+    v2 = pRoom[0x24];
+  cModel::motionSet(obj, (uint16_t *)((char *)pG->pRoom_40 + v2), 0, 0, (MOTION_FLAGS_mb)1u, 0);
+  r404Work = g_R404_work;
   g_R404_work->SmdObjPtr_10->Motion_1D8.Seq_speed_C0 = 0.0;
-  v3->SmdObjPtr_10->be_flag_4 |= 0x1000u;
-  v3->SmdObjPtr_10->setNoSuspend(v3->SmdObjPtr_10, 0);
+  r404Work->SmdObjPtr_10->be_flag_4 |= 0x1000u;
+  r404Work->SmdObjPtr_10->setNoSuspend(r404Work->SmdObjPtr_10, 0);
   SceAtDataSet_exec(0, SCE_LEVEL_ANY, 0, r404_slide_move, 0, 1u);
   inited = r404_initEmSet();
   memset(&pMInit, 0, sizeof(pMInit));
   pMInit.Pos_0 = pPL->pos_94;
   pMInit.Ang_C = pPL->ang_A0;
   pMInit.CamNo = Cam00;
-  v5 = pG->pRoom_40;
+  pRoom2 = pG->pRoom_40;
   if ( inited == 2 )
-    v6 = v5[0x26];
+    v6 = pRoom2[0x26];
   else
-    v6 = v5[0x25];
-  pMInit.CamFcv = (uint32_t)v5 + v6;
+    v6 = pRoom2[0x25];
+  pMInit.CamFcv = (uint32_t)pRoom2 + v6;
   pMInit.ClearScore = 0x7530;
   pMInit.MesNoStart00 = 1;
   pMInit.MesNoStart01 = 0xC;
@@ -3095,6 +3095,4 @@ void dynInit_flt_87BFF4_plusPi_6FF900()
 {
   flt_87BFF4 = flt_81F2B8 + 3.141592741012573;
 }
-// 81F2B8: using guessed type float flt_81F2B8;
-// 87BFF4: using guessed type float flt_87BFF4;
 

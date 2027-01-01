@@ -9,28 +9,29 @@
 // FO: 0x00326B50 | RVA: 0x00327750 | VA: 0x00727750 | address: VERIFIED
 // 1.1.0 FO: 0x00327A40 | RVA: 0x00328640 | VA: 0x00728640 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cObjObaModel::move(cObjObaModel *this)
+void cObjObaModel::move(cObjObaModel *this)
 {
-  cEm *pEm_348; // ecx
-  cParts *PartsPtr; // eax
-  cEm *v4; // ecx
+  cEm *pEm;
+  cParts *PartsPtr;
+  cEm *pEm2;
 
-  pEm_348 = this->pEm_348;
-  if ( pEm_348 )
+  pEm = this->pEm_348;
+  if ( pEm )
   {
-    if ( (pEm_348->be_flag_4 & 0x201) != 1 )
+    if ( (pEm->be_flag_4 & 0x201) != 1 )
     {
       cObjMgr::destroy(&ObjMgr, this);
       return;
     }
     if ( !this->type_101 )
     {
-      PartsPtr = cModel::getPartsPtr(pEm_348, this->Parts_no_344);
+      PartsPtr = cModel::getPartsPtr(pEm, this->Parts_no_344);
       PSMTXMultVec(PartsPtr->mat_C, &this->Offset_338, &this->pos_94);
-      v4 = this->pEm_348;
-      if ( v4->pos_94.y + 2000.0 > this->pos_94.y )
-        this->pos_94.y = v4->pos_94.y;
+      pEm2 = this->pEm_348;
+      if ( pEm2->pos_94.y + 2000.0 > this->pos_94.y )
+        this->pos_94.y = pEm2->pos_94.y;
     }
     if ( this->type_101 == 1 )
       PSMTXMultVec(this->pEm_348->mat_C, &this->Offset_338, &this->pos_94);
@@ -52,40 +53,40 @@ void __thiscall cObjObaModel::move(cObjObaModel *this)
 // 1.1.0 FO: 0x00327BB0 | RVA: 0x003287B0 | VA: 0x007287B0 | code: same
 // called by: em2b_R0_Init, em2b_R1_Die_Event, em32_R0_Init
 //======================================================================
-cObjObaModel *__cdecl SetObaModel(cEm *pEm, uint32_t parts_no, Vec *pOffset, float radius, float height, uint8_t type)
+cObjObaModel *SetObaModel(cEm *pEm, uint32_t parts_no, Vec *pOffset, float radius, float height, uint8_t type)
 {
-  cObjObaModel *v6; // esi
-  Vec a4; // [esp+30h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+3Ch] [ebp-10h] BYREF
+  cObjObaModel *objObaModel;
+  Vec vec2;
+  Vec vec3;
 
-  v6 = (cObjObaModel *)cManager_cObj_::create(&ObjMgr, 0x20);
-  if ( !v6 )
+  objObaModel = (cObjObaModel *)cManager_cObj_::create(&ObjMgr, 0x20);
+  if ( !objObaModel )
     return 0;
   if ( !cModel::modelInit(
-          v6,
+          objObaModel,
           (cModelData *)((char *)pG->pCore_48 + pG->pCore_48[8]),
           (uint32_t)pG->pCore_48 + pG->pCore_48[9]) )
   {
     cLog::err_nullsubver(0, 0, "SetObaModel() failed.");
-    cObjMgr::destroy(&ObjMgr, v6);
+    cObjMgr::destroy(&ObjMgr, objObaModel);
     return 0;
   }
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 1000.0;
-  a5.y = 1000.0;
-  v6->type_101 = type;
-  a5.z = 0.0;
-  cLightInfo::init2(&v6->LightInfo_164, 0, 1, &a4, &a5, 0x10u);
-  cAtariInfo::init0(&v6->atari_2B4, 0.0, 0.0, 0.0, radius, radius, radius, height, 0, 0x2000u, 0xAu);
-  v6->atari_2B4.m_flag_1A &= ~0x100u;
-  cAtariInfo::setPriority(&v6->atari_2B4, PRI_LV1);
-  v6->be_flag_4 &= ~2u;
-  v6->pEm_348 = pEm;
-  v6->Offset_338 = *pOffset;
-  v6->Parts_no_344 = parts_no;
-  v6->move(v6);
-  return v6;
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 1000.0;
+  vec3.y = 1000.0;
+  objObaModel->type_101 = type;
+  vec3.z = 0.0;
+  cLightInfo::init2(&objObaModel->LightInfo_164, 0, 1, &vec2, &vec3, 0x10u);
+  cAtariInfo::init0(&objObaModel->atari_2B4, 0.0, 0.0, 0.0, radius, radius, radius, height, 0, 0x2000u, 0xAu);
+  objObaModel->atari_2B4.m_flag_1A &= ~0x100u;
+  cAtariInfo::setPriority(&objObaModel->atari_2B4, PRI_LV1);
+  objObaModel->be_flag_4 &= ~2u;
+  objObaModel->pEm_348 = pEm;
+  objObaModel->Offset_338 = *pOffset;
+  objObaModel->Parts_no_344 = parts_no;
+  objObaModel->move(objObaModel);
+  return objObaModel;
 }
 

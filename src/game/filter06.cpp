@@ -16,8 +16,9 @@ float flt_859428; // weak | EXE VA 0x00C55BA8 (1.1.0: 0x00C59428) VERIFIED
 // FO: 0x00232D50 | RVA: 0x00233950 | VA: 0x00633950 | address: VERIFIED
 // 1.1.0 FO: 0x00232E80 | RVA: 0x00233A80 | VA: 0x00633A80 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cParticle06 *__thiscall cParticle06::cParticle06(cParticle06 *this)
+cParticle06 *cParticle06::cParticle06(cParticle06 *this)
 {
   return this;
 }
@@ -27,12 +28,13 @@ cParticle06 *__thiscall cParticle06::cParticle06(cParticle06 *this)
 // FO: 0x00232D60 | RVA: 0x00233960 | VA: 0x00633960 | address: VERIFIED
 // 1.1.0 FO: 0x00232E90 | RVA: 0x00233A90 | VA: 0x00633A90 | code: same
 // called by: Filter06SetParam
+// call: __thiscall
 //======================================================================
-void __thiscall cParticle06::init(cParticle06 *this, uint32_t i)
+void cParticle06::init(cParticle06 *this, uint32_t i)
 {
-  double v3; // st7
-  double v4; // st6
-  double v5; // [esp+4h] [ebp-8h]
+  double fRand1Ret;
+  double v4;
+  double v5;
 
   this->m_Pos_0.x = pG->Camera_74.CamPoint_A4.Campos_0.x;
   this->m_Pos_0.y = pG->Camera_74.CamPoint_A4.Campos_0.y;
@@ -40,10 +42,10 @@ void __thiscall cParticle06::init(cParticle06 *this, uint32_t i)
   v5 = (double)i * 500.0;
   this->m_Pos_0.x = fRand1_1() * (flt06.field_30[0] * 10.0) + v5 + this->m_Pos_0.x;
   this->m_Pos_0.y = fRand1_1() * (flt06.field_30[0] * 10.0) + v5 + this->m_Pos_0.y;
-  v3 = fRand1_1();
+  fRand1Ret = fRand1_1();
   v4 = flt06.field_30[0];
-  *(_WORD *)&this->m_Base_alpha_1C = 0x80;
-  this->m_Pos_0.z = v3 * (v4 * 10.0) + v5 + this->m_Pos_0.z;
+  *(uint16_t *)&this->m_Base_alpha_1C = 0x80;
+  this->m_Pos_0.z = fRand1Ret * (v4 * 10.0) + v5 + this->m_Pos_0.z;
 }
 
 //======================================================================
@@ -51,53 +53,54 @@ void __thiscall cParticle06::init(cParticle06 *this, uint32_t i)
 // FO: 0x00232E40 | RVA: 0x00233A40 | VA: 0x00633A40 | address: VERIFIED
 // 1.1.0 FO: 0x00232F70 | RVA: 0x00233B70 | VA: 0x00633B70 | code: same
 // called by: Filter06Trans
+// call: __thiscall
 //======================================================================
-void __thiscall cParticle06::move(cParticle06 *this)
+void cParticle06::move(cParticle06 *this)
 {
-  double v2; // st7
-  double v3; // st5
-  double v4; // st4
-  double v5; // st5
-  double v6; // st6
-  GLOBAL_WK *v7; // ecx
-  double v8; // st6
-  double v9; // st5
-  double v10; // st6
-  double v11; // st7
-  double v12; // st7
-  double v13; // st5
-  int v14; // eax
-  int v15; // kr00_4
-  unsigned int v16; // eax
-  float scale; // [esp+0h] [ebp-38h]
-  float scalea; // [esp+0h] [ebp-38h]
-  float scaleb; // [esp+0h] [ebp-38h]
-  float v20; // [esp+Ch] [ebp-2Ch]
-  float v21; // [esp+Ch] [ebp-2Ch]
-  float v22; // [esp+Ch] [ebp-2Ch]
-  float v23; // [esp+Ch] [ebp-2Ch]
-  float v24; // [esp+Ch] [ebp-2Ch]
-  float v25; // [esp+Ch] [ebp-2Ch]
-  float v26; // [esp+Ch] [ebp-2Ch]
-  float v27; // [esp+Ch] [ebp-2Ch]
-  Vec dst; // [esp+10h] [ebp-28h] BYREF
-  Vec a; // [esp+1Ch] [ebp-1Ch] BYREF
-  Vec b; // [esp+28h] [ebp-10h] BYREF
+  double v2;
+  double v3;
+  double v4;
+  double v5;
+  double v6;
+  GLOBAL_WK *game;
+  double v8;
+  double v9;
+  double v10;
+  double v11;
+  double v12;
+  double v13;
+  int v14;
+  int v15;
+  uint32_t v16;
+  float scale;
+  float scalea;
+  float scaleb;
+  float pSVECDotProductRet;
+  float v21;
+  float pSVECDotProductRet2;
+  float v23;
+  float pSVECDotProductRet3;
+  float v25;
+  float pSVECDotProductRet4;
+  float v27;
+  Vec dst;
+  Vec a;
+  Vec b;
 
   PSVECAdd(&this->m_Pos_0, &this->m_Spd_C, &this->m_Pos_0);
   PSVECSubtract(&this->m_Pos_0, &pG->Camera_74.CamPoint_A4.Campos_0, &a);
-  v20 = PSVECDotProduct(&a, &cam_vec_LR);
+  pSVECDotProductRet = PSVECDotProduct(&a, &cam_vec_LR);
   v2 = 0.0;
   v3 = flt06.field_30[1];
   v4 = v3 + v3;
-  if ( v20 < 0.0 )
+  if ( pSVECDotProductRet < 0.0 )
   {
     v6 = v4;
-    v5 = (v20 - v3) / v4;
+    v5 = (pSVECDotProductRet - v3) / v4;
   }
   else
   {
-    v5 = (v20 + v3) / v4;
+    v5 = (pSVECDotProductRet + v3) / v4;
     v6 = v4;
   }
   if ( (int)v5 )
@@ -108,7 +111,7 @@ void __thiscall cParticle06::move(cParticle06 *this)
     PSVECAdd(&this->m_Pos_0, &b, &this->m_Pos_0);
     v2 = 0.0;
   }
-  v7 = pG;
+  game = pG;
   if ( v2 == pG->Camera_74.Up_C4.x && v2 == pG->Camera_74.Up_C4.y && v2 == pG->Camera_74.Up_C4.z )
   {
     b.z = v2;
@@ -118,20 +121,20 @@ void __thiscall cParticle06::move(cParticle06 *this)
   else
   {
     PSVECNormalize(&pG->Camera_74.Up_C4, &b);
-    v7 = pG;
+    game = pG;
   }
-  PSVECSubtract(&this->m_Pos_0, &v7->Camera_74.CamPoint_A4.Campos_0, &a);
-  v22 = PSVECDotProduct(&a, &b);
+  PSVECSubtract(&this->m_Pos_0, &game->Camera_74.CamPoint_A4.Campos_0, &a);
+  pSVECDotProductRet2 = PSVECDotProduct(&a, &b);
   v8 = flt06.field_30[2];
   v9 = v8 + v8;
-  if ( v22 < 0.0 )
+  if ( pSVECDotProductRet2 < 0.0 )
   {
     v11 = v9;
-    v10 = (v22 - v8) / v9;
+    v10 = (pSVECDotProductRet2 - v8) / v9;
   }
   else
   {
-    v10 = (v22 + v8) / v9;
+    v10 = (pSVECDotProductRet2 + v8) / v9;
     v11 = v9;
   }
   if ( (int)v10 )
@@ -153,10 +156,10 @@ void __thiscall cParticle06::move(cParticle06 *this)
     PSVECNormalize(&b, &b);
   }
   PSVECSubtract(&this->m_Pos_0, &pG->Camera_74.CamPoint_A4.Campos_0, &a);
-  v24 = PSVECDotProduct(&a, &b);
-  v12 = v24;
-  v13 = v24 / flt06.field_30[3];
-  if ( v24 < 0.0 )
+  pSVECDotProductRet3 = PSVECDotProduct(&a, &b);
+  v12 = pSVECDotProductRet3;
+  v13 = pSVECDotProductRet3 / flt06.field_30[3];
+  if ( pSVECDotProductRet3 < 0.0 )
     v14 = (int)v13 - 1;
   else
     v14 = (int)v13;
@@ -167,17 +170,17 @@ void __thiscall cParticle06::move(cParticle06 *this)
     PSVECScale(&b, &dst, scaleb);
     PSVECAdd(&this->m_Pos_0, &dst, &this->m_Pos_0);
     PSVECSubtract(&this->m_Pos_0, &pG->Camera_74.CamPoint_A4.Campos_0, &a);
-    v26 = PSVECDotProduct(&a, &b);
-    v12 = v26;
+    pSVECDotProductRet4 = PSVECDotProduct(&a, &b);
+    v12 = pSVECDotProductRet4;
   }
   v27 = 255.0 / (v12 / 800.0);
   if ( v27 > 255.0 )
     v27 = 255.0;
-  v15 = this->m_Base_alpha_1C * (unsigned __int8)(int)v27;
+  v15 = this->m_Base_alpha_1C * (uint8_t)(int)v27;
   this->m_Alpha_1D = v15 / 0x100;
-  v16 = (flt06.cur_color_a_1B * (unsigned int)(unsigned __int8)(v15 / 0x100)) >> 8;
+  v16 = (flt06.cur_color_a_1B * (uint32_t)(uint8_t)(v15 / 0x100)) >> 8;
   this->m_Alpha_1D = v16;
-  if ( (unsigned __int8)v16 < flt06.min_44 )
+  if ( (uint8_t)v16 < flt06.min_44 )
     this->m_Alpha_1D = flt06.min_44;
 }
 
@@ -187,15 +190,15 @@ void __thiscall cParticle06::move(cParticle06 *this)
 // 1.1.0 FO: 0x00233390 | RVA: 0x00233F90 | VA: 0x00633F90 | code: same
 // called by: Filter06Render, FilterRoomInit
 //======================================================================
-void __cdecl Filter06RoomInit()
+void Filter06RoomInit()
 {
   bzero(&flt06, 0x48u);
   flt06.color_r_floatValue_1C = 0.0;
   flt06.color_g_floatValue_20 = 0.0;
   flt06.color_b_floatValue_24 = 0.0;
-  *(_DWORD *)&flt06.color_r_14 = 0;
+  *(uint32_t *)&flt06.color_r_14 = 0;
   flt06.start_a_28 = 0.0;
-  *(_DWORD *)&flt06.cur_color_r_18 = 0;
+  *(uint32_t *)&flt06.cur_color_r_18 = 0;
   flt06.particles_ptr_0 = 0;
   flt06.field_30[0] = 5000.0;
   flt06.num_4 = 0;
@@ -210,7 +213,7 @@ void __cdecl Filter06RoomInit()
 // 1.1.0 FO: 0x00233410 | RVA: 0x00234010 | VA: 0x00634010 | code: same
 // called by: Espgen44_Destruct, Espgen44_SetFreeWork
 //======================================================================
-void __cdecl Filter06SetParam(
+void Filter06SetParam(
         int num,
         uint8_t r,
         uint8_t g,
@@ -223,32 +226,32 @@ void __cdecl Filter06SetParam(
         float len,
         uint8_t min)
 {
-  cParticle06 *particles_ptr_0; // eax
-  uint32_t v12; // edi
-  int v13; // esi
-  Vec *p_m_Spd_C; // ebx
-  float *p_y; // ebx
-  float *p_z; // ebx
-  float z; // eax
+  cParticle06 *particles_ptr;
+  uint32_t v12;
+  int v13;
+  Vec *p_m_Spd;
+  float *p_y;
+  float *p_z;
+  float z;
 
   flt06.num_4 = num;
-  if ( (unsigned int)num > 0x800 )
+  if ( (uint32_t)num > 0x800 )
     flt06.num_4 = 0x800;
-  particles_ptr_0 = flt06.particles_ptr_0;
+  particles_ptr = flt06.particles_ptr_0;
   v12 = 0;
   if ( flt06.particles_ptr_0
-    || (particles_ptr_0 = (cParticle06 *)mem_alloc(0x10000u, 0, 0, 1, 0xDu),
-        (flt06.particles_ptr_0 = particles_ptr_0) != 0) )
+    || (particles_ptr = (cParticle06 *)mem_alloc(0x10000u, 0, 0, 1, 0xDu),
+        (flt06.particles_ptr_0 = particles_ptr) != 0) )
   {
     if ( flt06.num_4 )
     {
       v13 = 0;
       while ( 1 )
       {
-        cParticle06::init(&particles_ptr_0[v13], v12);
+        cParticle06::init(&particles_ptr[v13], v12);
         flt06.particles_ptr_0[v13].m_Spd_C = *spd;
-        p_m_Spd_C = &flt06.particles_ptr_0[v13].m_Spd_C;
-        p_m_Spd_C->x = fRand1_1() * r_spd->x + p_m_Spd_C->x;
+        p_m_Spd = &flt06.particles_ptr_0[v13].m_Spd_C;
+        p_m_Spd->x = fRand1_1() * r_spd->x + p_m_Spd->x;
         p_y = &flt06.particles_ptr_0[v13].m_Spd_C.y;
         *p_y = fRand1_1() * r_spd->y + *p_y;
         p_z = &flt06.particles_ptr_0[v13].m_Spd_C.z;
@@ -257,7 +260,7 @@ void __cdecl Filter06SetParam(
         *p_z = fRand1_1() * r_spd->z + *p_z;
         if ( v12 >= flt06.num_4 )
           break;
-        particles_ptr_0 = flt06.particles_ptr_0;
+        particles_ptr = flt06.particles_ptr_0;
       }
     }
     flt06.start_a_28 = start_a;
@@ -286,16 +289,16 @@ void __cdecl Filter06SetParam(
 // 1.1.0 FO: 0x002335C0 | RVA: 0x002341C0 | VA: 0x006341C0 | code: same
 // address taken by: Filter06Trans
 //======================================================================
-void __cdecl Filter06Render()
+void Filter06Render()
 {
-  uint32_t v0; // edi
-  float *p_z; // esi
-  float y; // [esp+4h] [ebp-18h]
-  float z; // [esp+8h] [ebp-14h]
-  float v4; // [esp+14h] [ebp-8h]
-  float v5; // [esp+14h] [ebp-8h]
-  float x; // [esp+14h] [ebp-8h]
-  float len_40; // [esp+18h] [ebp-4h]
+  uint32_t v0;
+  float *p_z;
+  float y;
+  float z;
+  float v4;
+  float v5;
+  float x;
+  float len;
 
   GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
   CameraCurrentProjection();
@@ -324,26 +327,26 @@ void __cdecl Filter06Render()
   GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_CLR0, (GXCompCnt)1, (GXCompType)5, 0);
   GXEnableTexOffsets_nullsub((GXTexCoordID)0, 0, 1);
   v0 = 0;
-  len_40 = flt06.len_40;
+  len = flt06.len_40;
   if ( flt06.num_4 )
   {
     p_z = &flt06.particles_ptr_0->m_Pos_0.z;
     do
     {
       GXBegin(GX_LINES, GX_VTXFMT0, 2u);
-      GXPosition3f32(p_z[0xFFFFFFFE], p_z[0xFFFFFFFF], *p_z);
+      GXPosition3f32(p_z[-2], p_z[-1], *p_z);
       GXColor4u8(
         flt06.cur_color_r_18 >> 2,
         flt06.cur_color_g_19 >> 2,
         flt06.cur_color_b_1A >> 2,
-        *((_BYTE *)p_z + 0x15) >> 2);
-      v4 = p_z[3] * len_40 + *p_z;
+        *((uint8_t *)p_z + 0x15) >> 2);
+      v4 = p_z[3] * len + *p_z;
       z = v4;
-      v5 = p_z[2] * len_40 + p_z[0xFFFFFFFF];
+      v5 = p_z[2] * len + p_z[-1];
       y = v5;
-      x = len_40 * p_z[1] + p_z[0xFFFFFFFE];
+      x = len * p_z[1] + p_z[-2];
       GXPosition3f32(x, y, z);
-      GXColor4u8(flt06.cur_color_r_18, flt06.cur_color_g_19, flt06.cur_color_b_1A, *((_BYTE *)p_z + 0x15));
+      GXColor4u8(flt06.cur_color_r_18, flt06.cur_color_g_19, flt06.cur_color_b_1A, *((uint8_t *)p_z + 0x15));
       GXEnd(0x19);
       ++v0;
       p_z += 8;
@@ -359,10 +362,10 @@ void __cdecl Filter06Render()
 // 1.1.0 FO: 0x00233880 | RVA: 0x00234480 | VA: 0x00634480 | code: same
 // called by: FilterTrans
 //======================================================================
-void __cdecl Filter06Trans()
+void Filter06Trans()
 {
-  uint32_t v0; // edi
-  int v1; // esi
+  uint32_t v0;
+  int v1;
 
   if ( use_filter6_825 && flt06.num_4 && (pG->Flags_STATUS_1_5020[0] & STA_CAMERA_IN_ROOM) == 0 )
   {
@@ -405,7 +408,6 @@ void __cdecl Filter06Trans()
       AddOtDirect(OT_TYPE_SCREEN, (void *)0xCDCDCDCD, (OT_FUNC *)Filter06Render, 7u, 0x400u, 0.0, 0);
   }
 }
-// 80644C: using guessed type int use_filter6_825;
 
 //======================================================================
 // dynInit_flt_859428_plusPi_6FD830
@@ -418,6 +420,4 @@ void dynInit_flt_859428_plusPi_6FD830()
 {
   flt_859428 = flt_806454 + 3.141592741012573;
 }
-// 806454: using guessed type float flt_806454;
-// 859428: using guessed type float flt_859428;
 

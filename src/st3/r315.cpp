@@ -15,11 +15,11 @@ float flt_87C244; // weak | EXE VA 0x00C789C4 (1.1.0: 0x00C7C244) VERIFIED
 // GameCube name: plemRide
 // address taken by: first_in
 //======================================================================
-void __cdecl plemRide_r315(cPlayer *a1)
+void plemRide_r315(cPlayer *pEm)
 {
-  if ( a1->r_no_2_FE )
+  if ( pEm->r_no_2_FE )
   {
-    if ( a1->r_no_2_FE != 1 )
+    if ( pEm->r_no_2_FE != 1 )
       return;
   }
   else
@@ -34,11 +34,11 @@ void __cdecl plemRide_r315(cPlayer *a1)
       (MOTION_FLAGS_mb)0x201u,
       0.0,
       0);
-    ++a1->r_no_2_FE;
-    a1->r_no_3_FF = 0;
+    ++pEm->r_no_2_FE;
+    pEm->r_no_3_FF = 0;
   }
-  ++a1->r_no_3_FF;
-  if ( MotionMove(a1, 0) )
+  ++pEm->r_no_3_FF;
+  if ( MotionMove(pEm, 0) )
     EndPlDamage();
 }
 
@@ -49,17 +49,17 @@ void __cdecl plemRide_r315(cPlayer *a1)
 // GameCube name: funcAshley
 // address taken by: first_in
 //======================================================================
-void __cdecl funcAshley_r315(cSubChar *a1)
+void funcAshley_r315(cSubChar *partner)
 {
-  if ( !a1->r_no_2_FE )
+  if ( !partner->r_no_2_FE )
   {
     pSUB->atari_2B4.m_flag_1A &= 0xFCFFu;
-    cModel::motionSet(a1, (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x21]), 0, 0, (MOTION_FLAGS_mb)1u, 0);
-    a1->r_no_2_FE = 1;
+    cModel::motionSet(partner, (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x21]), 0, 0, (MOTION_FLAGS_mb)1u, 0);
+    partner->r_no_2_FE = 1;
   }
-  if ( cModel::motionMove(a1) )
+  if ( cModel::motionMove(partner) )
   {
-    *(_DWORD *)&a1->r_no_0_FC = 0;
+    *(uint32_t *)&partner->r_no_0_FC = 0;
     pSUB->atari_2B4.m_flag_1A |= 0x300u;
     SubCharCtrl(SCC_CHASE, 0);
   }
@@ -71,9 +71,9 @@ void __cdecl funcAshley_r315(cSubChar *a1)
 // 1.1.0 FO: 0x003FEFD0 | RVA: 0x003FFBD0 | VA: 0x007FFBD0 | code: same
 // address taken by: R315Init
 //======================================================================
-void __cdecl first_in(void *a1)
+void first_in(void *a1)
 {
-  Vec newPos; // [esp+4h] [ebp-10h] BYREF
+  Vec newPos;
 
   newPos.x = 8600.0;
   newPos.y = 57.0;
@@ -119,7 +119,7 @@ void __cdecl first_in(void *a1)
 // 1.1.0 FO: 0x003FF1F0 | RVA: 0x003FFDF0 | VA: 0x007FFDF0 | code: same
 // address taken by: R315Init
 //======================================================================
-void __cdecl r315_DuraluminCaseOpen(int smdId0)
+void r315_DuraluminCaseOpen(int smdId0)
 {
   OpenBoxMain(OpenBoxPartsUpXP, 0, 0x18, smdId0, 0xFFFFFFFF, 0xFFFFFFFF);
 }
@@ -130,7 +130,7 @@ void __cdecl r315_DuraluminCaseOpen(int smdId0)
 // 1.1.0 FO: 0x003FF220 | RVA: 0x003FFE20 | VA: 0x007FFE20 | code: same
 // address taken by: R315Init
 //======================================================================
-void __cdecl r315_DuraluminCaseOpened(int smdId0)
+void r315_DuraluminCaseOpened(int smdId0)
 {
   OpenBoxMain(OpenBoxPartsUpXP, 1, 0xFFFFFFFF, smdId0, 0xFFFFFFFF, 0xFFFFFFFF);
 }
@@ -141,12 +141,12 @@ void __cdecl r315_DuraluminCaseOpened(int smdId0)
 // 1.1.0 FO: 0x003FF250 | RVA: 0x003FFE50 | VA: 0x007FFE50 | code: same
 // address taken by: R315Init
 //======================================================================
-void __cdecl r315_TanaOpen(int idx)
+void r315_TanaOpen(int idx)
 {
-  cObjScr *ObjPtr; // eax
-  int v3; // edi
-  cObjScr *v4; // eax
-  float idxa; // [esp+10h] [ebp+8h]
+  cObjScr *ObjPtr;
+  int v3;
+  cObjScr *scrObj;
+  float idxa;
 
   ObjPtr = SmdGetObjPtr(idx);
   ObjPtr->be_flag_4 |= 0x20u;
@@ -157,8 +157,8 @@ void __cdecl r315_TanaOpen(int idx)
   v3 = 30;
   do
   {
-    v4 = SmdGetObjPtr(idx);
-    v4->pos_94.x = v4->pos_94.x - idxa;
+    scrObj = SmdGetObjPtr(idx);
+    scrObj->pos_94.x = scrObj->pos_94.x - idxa;
     SceSleep(1u);
     --v3;
   }
@@ -171,12 +171,12 @@ void __cdecl r315_TanaOpen(int idx)
 // 1.1.0 FO: 0x003FF2E0 | RVA: 0x003FFEE0 | VA: 0x007FFEE0 | code: same
 // address taken by: R315Init
 //======================================================================
-void __cdecl r315_TanaOpened(int idx)
+void r315_TanaOpened(int idx)
 {
-  cObjScr *ObjPtr; // eax
-  int v3; // edi
-  cObjScr *v4; // eax
-  float idxa; // [esp+10h] [ebp+8h]
+  cObjScr *ObjPtr;
+  int v3;
+  cObjScr *scrObj;
+  float idxa;
 
   ObjPtr = SmdGetObjPtr(idx);
   ObjPtr->be_flag_4 |= 0x20u;
@@ -186,9 +186,9 @@ void __cdecl r315_TanaOpened(int idx)
   v3 = 0x1E;
   do
   {
-    v4 = SmdGetObjPtr(idx);
+    scrObj = SmdGetObjPtr(idx);
     --v3;
-    v4->pos_94.x = v4->pos_94.x + idxa;
+    scrObj->pos_94.x = scrObj->pos_94.x + idxa;
   }
   while ( v3 );
 }
@@ -199,13 +199,13 @@ void __cdecl r315_TanaOpened(int idx)
 // 1.1.0 FO: 0x003FF350 | RVA: 0x003FFF50 | VA: 0x007FFF50 | code: same
 // address taken by: prologSt3
 //======================================================================
-void __cdecl R315Init()
+void R315Init()
 {
-  cEm *v0; // ecx
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  cEm *ppEm; // [esp+0h] [ebp-4h] BYREF
+  cEm *em;
+  ROOM_SAVE_DATA *RoomSavePtr;
+  cEm *ppEm;
 
-  ppEm = v0;
+  ppEm = em;
   g_R315_work = (int)mem_calloc(1u, 0, 0, 1, 0xDu);
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x80000000) == 0 )
   {
@@ -220,7 +220,6 @@ void __cdecl R315Init()
     ppEm->LightInfo_164.SelectMask_54 &= ~4u;
 }
 // 3FFF53: variable 'v0' is possibly undefined
-// 87C240: using guessed type int g_R315_work;
 
 //======================================================================
 // dynInit_flt_87C244_plusPi_6FFBE0
@@ -233,6 +232,4 @@ void dynInit_flt_87C244_plusPi_6FFBE0()
 {
   flt_87C244 = flt_81FA38 + 3.141592741012573;
 }
-// 81FA38: using guessed type float flt_81FA38;
-// 87C244: using guessed type float flt_87C244;
 

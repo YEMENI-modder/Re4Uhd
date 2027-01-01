@@ -19260,51 +19260,52 @@ _UNKNOWN unk_12A0126; // weak | EXE VA 0x0169C886 (1.1.0: 0x016A0126) LIKELY
 // 1.1.0 FO: 0x0052D0A0 | RVA: 0x0052DCA0 | VA: 0x0092DCA0 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-__m128 *__thiscall sub_52CA30(__m128 *this, __m128 *a2)
+__m128 *sub_52CA30(__m128 *this, __m128 *a2)
 {
-  __m128 v3; // xmm0
-  __m128 v4; // xmm6
-  __m128 v5; // xmm5
-  __m128 v6; // xmm1
-  __m128 v7; // xmm3
-  __m128 v8; // xmm0
-  __m128 v9; // xmm1
-  __m128 v10; // xmm2
-  __m128 v11; // xmm3
-  __m128 v12; // xmm0
-  __m128 v13; // xmm7
-  __m128 v14; // xmm2
-  __m128 v15; // xmm3
-  __m128 v16; // xmm4
-  __m128 v17; // xmm0
-  __m128 v18; // xmm3
-  __m128 v19; // xmm4
-  __m128 v20; // [esp-10h] [ebp-1Ch]
+  __m128 v3;
+  __m128 v4;
+  __m128 v5;
+  __m128 mmAddPsRet;
+  __m128 mmAddPsRet2;
+  __m128 v8;
+  __m128 mmAddPsRet3;
+  __m128 mmAddPsRet4;
+  __m128 mmAddPsRet5;
+  __m128 v12;
+  __m128 mmMulPsRet;
+  __m128 mmAddPsRet6;
+  __m128 mmMulPsRet2;
+  __m128 mmAddPsRet7;
+  __m128 v17;
+  __m128 mmAddPsRet8;
+  __m128 mmAddPsRet9;
+  __m128 v20;
 
   v3 = *this;
   v4 = a2[2];
   v5 = a2[3];
-  v6 = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(v3, v3, 0xAA), v4), _mm_mul_ps(_mm_shuffle_ps(v3, v3, 0), *a2));
-  v7 = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(v3, v3, 0xFF), v5), _mm_mul_ps(_mm_shuffle_ps(v3, v3, 0x55), a2[1]));
+  mmAddPsRet = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(v3, v3, 0xAA), v4), _mm_mul_ps(_mm_shuffle_ps(v3, v3, 0), *a2));
+  mmAddPsRet2 = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(v3, v3, 0xFF), v5), _mm_mul_ps(_mm_shuffle_ps(v3, v3, 0x55), a2[1]));
   v8 = *(this + 1);
-  v9 = _mm_add_ps(v6, v7);
+  mmAddPsRet3 = _mm_add_ps(mmAddPsRet, mmAddPsRet2);
   v20 = a2[1];
-  v10 = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(v8, v8, 0xAA), v4), _mm_mul_ps(_mm_shuffle_ps(v8, v8, 0), *a2));
-  v11 = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(v8, v8, 0xFF), v5), _mm_mul_ps(_mm_shuffle_ps(v8, v8, 0x55), v20));
+  mmAddPsRet4 = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(v8, v8, 0xAA), v4), _mm_mul_ps(_mm_shuffle_ps(v8, v8, 0), *a2));
+  mmAddPsRet5 = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(v8, v8, 0xFF), v5), _mm_mul_ps(_mm_shuffle_ps(v8, v8, 0x55), v20));
   v12 = *(this + 2);
-  v13 = _mm_mul_ps(_mm_shuffle_ps(v12, v12, 0), *a2);
-  v14 = _mm_add_ps(v10, v11);
-  v15 = _mm_mul_ps(_mm_shuffle_ps(v12, v12, 0xAA), v4);
-  v16 = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(v12, v12, 0xFF), v5), _mm_mul_ps(_mm_shuffle_ps(v12, v12, 0x55), v20));
+  mmMulPsRet = _mm_mul_ps(_mm_shuffle_ps(v12, v12, 0), *a2);
+  mmAddPsRet6 = _mm_add_ps(mmAddPsRet4, mmAddPsRet5);
+  mmMulPsRet2 = _mm_mul_ps(_mm_shuffle_ps(v12, v12, 0xAA), v4);
+  mmAddPsRet7 = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(v12, v12, 0xFF), v5), _mm_mul_ps(_mm_shuffle_ps(v12, v12, 0x55), v20));
   v17 = *(this + 3);
-  v18 = _mm_add_ps(_mm_add_ps(v15, v13), v16);
-  v19 = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(v17, v17, 0xAA), v4), _mm_mul_ps(_mm_shuffle_ps(v17, v17, 0), *a2));
-  *this = v9;
-  *(this + 1) = v14;
-  *(this + 2) = v18;
+  mmAddPsRet8 = _mm_add_ps(_mm_add_ps(mmMulPsRet2, mmMulPsRet), mmAddPsRet7);
+  mmAddPsRet9 = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(v17, v17, 0xAA), v4), _mm_mul_ps(_mm_shuffle_ps(v17, v17, 0), *a2));
+  *this = mmAddPsRet3;
+  *(this + 1) = mmAddPsRet6;
+  *(this + 2) = mmAddPsRet8;
   *(this + 3) = _mm_add_ps(
-                  v19,
+                  mmAddPsRet9,
                   _mm_add_ps(
                     _mm_mul_ps(_mm_shuffle_ps(v17, v17, 0xFF), v5),
                     _mm_mul_ps(_mm_shuffle_ps(v17, v17, 0x55), v20)));
@@ -19318,8 +19319,9 @@ __m128 *__thiscall sub_52CA30(__m128 *this, __m128 *a2)
 // 1.1.0 FO: 0x0052D200 | RVA: 0x0052DE00 | VA: 0x0092DE00 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-float *__thiscall sub_52CB90(float *this, float a2, float a3, float a4)
+float *sub_52CB90(float *this, float a2, float a3, float a4)
 {
   *this = a2;
   *(this + 1) = a3;
@@ -19332,8 +19334,9 @@ float *__thiscall sub_52CB90(float *this, float a2, float a3, float a4)
 // FO: 0x0052BFB0 | RVA: 0x0052CBB0 | VA: 0x0092CBB0 | address: VERIFIED
 // 1.1.0 FO: 0x0052D220 | RVA: 0x0052DE20 | VA: 0x0092DE20 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void *__thiscall THIS_PTR_ADDR_52DE20(void *this)
+void *THIS_PTR_ADDR_52DE20(void *this)
 {
   return this;
 }
@@ -19345,7 +19348,7 @@ void *__thiscall THIS_PTR_ADDR_52DE20(void *this)
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-void *__cdecl wrap_memcpy_52CBC0(void *a1, const void *Src, size_t Size)
+void *wrap_memcpy_52CBC0(void *a1, const void *Src, size_t Size)
 {
   return memcpy(a1, Src, Size);
 }
@@ -19355,8 +19358,9 @@ void *__cdecl wrap_memcpy_52CBC0(void *a1, const void *Src, size_t Size)
 // FO: 0x0052BFD0 | RVA: 0x0052CBD0 | VA: 0x0092CBD0 | address: VERIFIED
 // 1.1.0 FO: 0x0052D240 | RVA: 0x0052DE40 | VA: 0x0092DE40 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall get_dword_this_10_52DE40(_DWORD *this)
+int get_dword_this_10_52DE40(uint32_t *this)
 {
   return *(this + 4);
 }
@@ -19367,8 +19371,9 @@ int __thiscall get_dword_this_10_52DE40(_DWORD *this)
 // 1.1.0 FO: 0x0052D260 | RVA: 0x0052DE60 | VA: 0x0092DE60 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: GXCallDisplayList_Impl
+// call: __thiscall
 //======================================================================
-char __thiscall Set_D3D_Vertex_Declaration(IDirect3DVertexDeclaration9 **this, IDirect3DVertexDeclaration9 *a2)
+char Set_D3D_Vertex_Declaration(IDirect3DVertexDeclaration9 **this, IDirect3DVertexDeclaration9 *a2)
 {
   if ( a2 == *this )
     return 0;
@@ -19383,8 +19388,9 @@ char __thiscall Set_D3D_Vertex_Declaration(IDirect3DVertexDeclaration9 **this, I
 // 1.1.0 FO: 0x0052D2A0 | RVA: 0x0052DEA0 | VA: 0x0092DEA0 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: D3D_RenderStateInit_Unused, D3D_Render_Textured_Primitive, D3D_Render_With_Dual_Texture_Shaders, D3D_Shader0, D3D_Shader1, D3D_Shader10, D3D_Shader11, D3D_Shader12 (+62 more)
+// call: __thiscall
 //======================================================================
-char __thiscall SetVertexShader(_DWORD *this, IDirect3DVertexShader9 *a2)
+char SetVertexShader(uint32_t *this, IDirect3DVertexShader9 *a2)
 {
   if ( a2 == (IDirect3DVertexShader9 *)this[1] )
     return 0;
@@ -19399,8 +19405,9 @@ char __thiscall SetVertexShader(_DWORD *this, IDirect3DVertexShader9 *a2)
 // 1.1.0 FO: 0x0052D2E0 | RVA: 0x0052DEE0 | VA: 0x0092DEE0 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: D3D_RenderStateInit_Unused, D3D_Render_Textured_Primitive, D3D_Render_With_Dual_Texture_Shaders, D3D_Shader0, D3D_Shader1, D3D_Shader10, D3D_Shader11, D3D_Shader12 (+62 more)
+// call: __thiscall
 //======================================================================
-char __thiscall SetPixelShader(_DWORD *this, IDirect3DPixelShader9 *a2)
+char SetPixelShader(uint32_t *this, IDirect3DPixelShader9 *a2)
 {
   if ( a2 == (IDirect3DPixelShader9 *)this[2] )
     return 0;
@@ -19415,8 +19422,9 @@ char __thiscall SetPixelShader(_DWORD *this, IDirect3DPixelShader9 *a2)
 // 1.1.0 FO: 0x0052D320 | RVA: 0x0052DF20 | VA: 0x0092DF20 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-char __thiscall GXD3DState_setTexture_52CCB0(_DWORD *this, DWORD a2, IDirect3DBaseTexture9 *a3)
+char GXD3DState_setTexture_52CCB0(uint32_t *this, DWORD a2, IDirect3DBaseTexture9 *a3)
 {
   if ( a3 == (IDirect3DBaseTexture9 *)*(this + a2 + 3) )
     return 0;
@@ -19430,8 +19438,9 @@ char __thiscall GXD3DState_setTexture_52CCB0(_DWORD *this, DWORD a2, IDirect3DBa
 // FO: 0x0052C100 | RVA: 0x0052CD00 | VA: 0x0092CD00 | address: VERIFIED
 // 1.1.0 FO: 0x0052D370 | RVA: 0x0052DF70 | VA: 0x0092DF70 | code: same
 // called by: GXCallDisplayList_Impl, GXSetBlendMode_Impl, GXSetRenderAndClearData, uses_C_MTXOrtho_GXSetProjection_Impl_53C3C0
+// call: __thiscall
 //======================================================================
-char __thiscall GXExt_D3DSetRenderState(_DWORD *this, D3DRENDERSTATETYPE a2, DWORD a3)
+char GXExt_D3DSetRenderState(uint32_t *this, D3DRENDERSTATETYPE a2, DWORD a3)
 {
   if ( a3 == *(this + a2 + 0x108) )
     return 0;
@@ -19446,17 +19455,18 @@ char __thiscall GXExt_D3DSetRenderState(_DWORD *this, D3DRENDERSTATETYPE a2, DWO
 // 1.1.0 FO: 0x0052D3D0 | RVA: 0x0052DFD0 | VA: 0x0092DFD0 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-char __thiscall GXD3DState_setSamplerState_52CD60(_DWORD *this, DWORD a2, D3DSAMPLERSTATETYPE a3, DWORD a4)
+char GXD3DState_setSamplerState_52CD60(uint32_t *this, DWORD a2, D3DSAMPLERSTATETYPE a3, DWORD a4)
 {
-  int v4; // esi
-  bool v5; // zf
-  _DWORD *v6; // esi
+  int v4;
+  bool flag;
+  uint32_t *v6;
 
   v4 = a3 + 0xE * a2;
-  v5 = a4 == *(this + v4 + 0x1DA);
+  flag = a4 == *(this + v4 + 0x1DA);
   v6 = this + v4 + 0x1DA;
-  if ( v5 )
+  if ( flag )
     return 0;
   g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, a2, a3, a4);
   *v6 = a4;
@@ -19469,13 +19479,11 @@ char __thiscall GXD3DState_setSamplerState_52CD60(_DWORD *this, DWORD a2, D3DSAM
 // 1.1.0 FO: 0x0052D450 | RVA: 0x0052E050 | VA: 0x0092E050 | code: same
 // called by: j_j_GXSetVtxDesc_Impl
 //======================================================================
-void __cdecl GXSetVtxDesc_Impl(GXAttr attr, GXAttrType type)
+void GXSetVtxDesc_Impl(GXAttr attr, GXAttrType type)
 {
-  *((_BYTE *)&dword_CC7248 + attr) = type;
+  *((uint8_t *)&dword_CC7248 + attr) = type;
   dword_CC6BE8 |= 1 << attr;
 }
-// CC6BE8: using guessed type int dword_CC6BE8;
-// CC7248: using guessed type int dword_CC7248;
 
 //======================================================================
 // GXClearVtxDesc_Impl
@@ -19496,15 +19504,6 @@ int GXClearVtxDesc_Impl()
   GTexCoordArgByteID = 0xFF;
   return 0;
 }
-// 82B954: using guessed type int GTexCoordArgByteID;
-// CC6BE8: using guessed type int dword_CC6BE8;
-// CC7248: using guessed type int dword_CC7248;
-// CC724C: using guessed type int dword_CC724C;
-// CC7250: using guessed type int dword_CC7250;
-// CC7254: using guessed type int dword_CC7254;
-// CC7258: using guessed type int dword_CC7258;
-// CC725C: using guessed type int dword_CC725C;
-// CC7260: using guessed type int dword_CC7260;
 
 //======================================================================
 // GXSetVtxAttrFmt_Impl
@@ -19512,10 +19511,10 @@ int GXClearVtxDesc_Impl()
 // 1.1.0 FO: 0x0052D4D0 | RVA: 0x0052E0D0 | VA: 0x0092E0D0 | code: same
 // called by: j_j_GXSetVtxAttrFmt_Impl
 //======================================================================
-void __cdecl GXSetVtxAttrFmt_Impl(GXVtxFmt vtxfmt, GXAttr attr, GXCompCnt cnt, GXCompType type, u8 frac)
+void GXSetVtxAttrFmt_Impl(GXVtxFmt vtxfmt, GXAttr attr, GXCompCnt cnt, GXCompType type, u8 frac)
 {
-  GXAttr v5; // eax
-  char *v6; // eax
+  GXAttr v5;
+  char *v6;
 
   v5 = attr;
   if ( attr == GX_VA_NBT )
@@ -19533,14 +19532,12 @@ void __cdecl GXSetVtxAttrFmt_Impl(GXVtxFmt vtxfmt, GXAttr attr, GXCompCnt cnt, G
 // 1.1.0 FO: 0x0052D530 | RVA: 0x0052E130 | VA: 0x0092E130 | code: same
 // called by: j_j_GXSetArray_Impl
 //======================================================================
-void __cdecl GXSetArray_Impl(GXAttr attr, const void *base_ptr, u8 stride)
+void GXSetArray_Impl(GXAttr attr, const void *base_ptr, u8 stride)
 {
   GTexCoordArg[2 * attr] = (int)base_ptr;
   GTexCoordArgBytes[8 * attr] = stride;
   GTexCoordArgByteID = attr;
 }
-// 82B954: using guessed type int GTexCoordArgByteID;
-// CBDC30: using guessed type int GTexCoordArg[];
 
 //======================================================================
 // GXBegin_Impl
@@ -19548,11 +19545,11 @@ void __cdecl GXSetArray_Impl(GXAttr attr, const void *base_ptr, u8 stride)
 // 1.1.0 FO: 0x0052D560 | RVA: 0x0052E160 | VA: 0x0092E160 | code: same
 // called by: GXSetRenderAndClearData, j_j_GXBegin_Impl, uses_C_MTXOrtho_GXSetProjection_Impl_53C3C0
 //======================================================================
-char __cdecl GXBegin_Impl(GXPrimitive type, GXVtxFmt vtxfmt, __int16 nverts)
+char GXBegin_Impl(GXPrimitive type, GXVtxFmt vtxfmt, int16_t nverts)
 {
   g_GX_nverts = nverts;
-  *(_DWORD *)&g_GX_CurNormalIdx = 0;
-  *(_DWORD *)&g_GX_CurPositionIdx = 0;
+  *(uint32_t *)&g_GX_CurNormalIdx = 0;
+  *(uint32_t *)&g_GX_CurPositionIdx = 0;
   g_GX_type = type;
   g_IDirect3DDevice9->lpVtbl->SetStreamSource(g_IDirect3DDevice9, 0, 0, 0, 0);
   g_IDirect3DDevice9->lpVtbl->SetStreamSource(g_IDirect3DDevice9, 1, 0, 0, 0);
@@ -19562,9 +19559,6 @@ char __cdecl GXBegin_Impl(GXPrimitive type, GXVtxFmt vtxfmt, __int16 nverts)
   LOBYTE(g_GX_vtxfmt) = vtxfmt;
   return vtxfmt;
 }
-// CBD88C: using guessed type __int16 g_GX_nverts;
-// CBD88E: using guessed type __int16 g_GX_CurPositionIdx;
-// CBD892: using guessed type __int16 g_GX_CurNormalIdx;
 
 //======================================================================
 // GXShaderCall_Maybe_Impl
@@ -19572,12 +19566,10 @@ char __cdecl GXBegin_Impl(GXPrimitive type, GXVtxFmt vtxfmt, __int16 nverts)
 // 1.1.0 FO: 0x0052D630 | RVA: 0x0052E230 | VA: 0x0092E230 | code: same
 // called by: j_j_GXShaderCall_Maybe_Impl
 //======================================================================
-int __cdecl GXShaderCall_Maybe_Impl(int a1)
+int GXShaderCall_Maybe_Impl(int a1)
 {
-  return funcs_92E246[(_BYTE)dword_CC7248 != 0](a1);
+  return funcs_92E246[(uint8_t)dword_CC7248 != 0](a1);
 }
-// 82BF58: using guessed type int (__cdecl *funcs_92E246[2])(int);
-// CC7248: using guessed type int dword_CC7248;
 
 //======================================================================
 // uses_PSMTXMultVec_52CFE0
@@ -19586,12 +19578,12 @@ int __cdecl GXShaderCall_Maybe_Impl(int a1)
 // name: GUESS (was unnamed in the original listing)
 // called by: GX_SetVertexData
 //======================================================================
-void __cdecl uses_PSMTXMultVec_52CFE0(int a1)
+void uses_PSMTXMultVec_52CFE0(int a1)
 {
-  int v1; // eax
-  int v2; // edi
-  Vec *v3; // esi
-  float m[12]; // [esp+4h] [ebp-34h] BYREF
+  int v1;
+  int v2;
+  Vec *vec2;
+  float m[12];
 
   v1 = g_GXMatrixIndex << 6;
   v2 = a1;
@@ -19613,21 +19605,17 @@ void __cdecl uses_PSMTXMultVec_52CFE0(int a1)
   }
   else
   {
-    v3 = &stru_87D8D0;
+    vec2 = &stru_87D8D0;
     do
     {
-      PSMTXMultVec((const float (*)[4])m, v3, v3);
-      v3 = (Vec *)((char *)v3 + 0x44);
+      PSMTXMultVec((const float (*)[4])m, vec2, vec2);
+      vec2 = (Vec *)((char *)vec2 + 0x44);
       --v2;
     }
     while ( v2 );
     g_GXMatrixIndex = 0xFFFF;
   }
 }
-// 82BB88: using guessed type __int16 g_GXMatrixIndex;
-// CEDDF0: using guessed type __int128 xmmword_CEDDF0[];
-// CEDE00: using guessed type __int128 xmmword_CEDE00[];
-// CEDE10: using guessed type __int128 xmmword_CEDE10[];
 
 //======================================================================
 // sub_52D0C0
@@ -19636,9 +19624,9 @@ void __cdecl uses_PSMTXMultVec_52CFE0(int a1)
 // name: UNKNOWN
 // called by: GX_SetVertexData, wrap_CallIndexedFunction_53ED20
 //======================================================================
-int __cdecl sub_52D0C0(int a1, int a2)
+int sub_52D0C0(int a1, int a2)
 {
-  int result; // eax
+  int result;
 
   result = dword_82C43C;
   if ( dword_82C43C < 0
@@ -19652,13 +19640,6 @@ int __cdecl sub_52D0C0(int a1, int a2)
   }
   return result;
 }
-// 82BFF0: using guessed type HRESULT (__cdecl *funcs_92E387[115])(int);
-// 82C430: using guessed type int dword_82C430;
-// 82C434: using guessed type int dword_82C434;
-// 82C438: using guessed type int dword_82C438;
-// 82C43C: using guessed type int dword_82C43C;
-// CED68C: using guessed type int dword_CED68C;
-// DD1610: using guessed type int dword_DD1610;
 
 //======================================================================
 // D3D_ClearRenderTarget
@@ -19668,16 +19649,16 @@ int __cdecl sub_52D0C0(int a1, int a2)
 //======================================================================
 int D3D_ClearRenderTarget()
 {
-  int result; // eax
-  IDirect3DSurface9 *pSurface; // [esp+28h] [ebp-20h] BYREF
-  _BYTE viewport[24]; // [esp+2Ch] [ebp-1Ch] BYREF
+  int result;
+  IDirect3DSurface9 *pSurface;
+  uint8_t viewport[24];
 
   if ( dword_CED644 )
   {
     g_IDirect3DDevice9->lpVtbl->GetViewport(g_IDirect3DDevice9, (D3DVIEWPORT9 *)viewport);
     g_IDirect3DDevice9->lpVtbl->GetRenderTarget(g_IDirect3DDevice9, 0, &pSurface);
     g_IDirect3DDevice9->lpVtbl->SetRenderTarget(g_IDirect3DDevice9, 0, dword_CED644);
-    ((void (__stdcall *)(IDirect3DDevice9 *, _DWORD, _DWORD, int, _DWORD, _DWORD, _DWORD))g_IDirect3DDevice9->lpVtbl->Clear)(
+    ((void (__stdcall *)(IDirect3DDevice9 *, uint32_t, uint32_t, int, uint32_t, uint32_t, uint32_t))g_IDirect3DDevice9->lpVtbl->Clear)(
       g_IDirect3DDevice9,
       0,
       0,
@@ -19698,17 +19679,17 @@ int D3D_ClearRenderTarget()
 // 1.1.0 FO: 0x0052D8B0 | RVA: 0x0052E4B0 | VA: 0x0092E4B0 | code: same
 // called by: nobody found
 //======================================================================
-GX_D3DState *__cdecl GX_D3DState_SetTexture(DWORD a1, IDirect3DTexture9 *a2)
+GX_D3DState *GX_D3DState_SetTexture(DWORD a1, IDirect3DTexture9 *a2)
 {
-  GX_D3DState *result; // eax
-  IDirect3DTexture9 **v3; // ebx
+  GX_D3DState *result;
+  IDirect3DTexture9 **p_CurTexture;
 
   result = g_GXD3DState;
-  v3 = &g_GXD3DState->CurTexture_C[a1];
-  if ( a2 != *v3 )
+  p_CurTexture = &g_GXD3DState->CurTexture_C[a1];
+  if ( a2 != *p_CurTexture )
   {
     result = (GX_D3DState *)g_IDirect3DDevice9->lpVtbl->SetTexture(g_IDirect3DDevice9, a1, (IDirect3DBaseTexture9 *)a2);
-    *v3 = a2;
+    *p_CurTexture = a2;
   }
   dword_CED698[a1] = a2;
   return result;
@@ -19722,10 +19703,10 @@ GX_D3DState *__cdecl GX_D3DState_SetTexture(DWORD a1, IDirect3DTexture9 *a2)
 //======================================================================
 IDirect3DTexture9 **ClearTextureStates()
 {
-  DWORD textureStage; // ebx
-  int v1; // esi
-  IDirect3DTexture9 **result; // eax
-  IDirect3DVertexDeclaration9 **v3; // edi
+  DWORD textureStage;
+  int v1;
+  IDirect3DTexture9 **result;
+  IDirect3DVertexDeclaration9 **v3;
 
   textureStage = 0;
   v1 = -0xFFFFFFFD;
@@ -19752,20 +19733,20 @@ IDirect3DTexture9 **ClearTextureStates()
 // 1.1.0 FO: 0x0052D980 | RVA: 0x0052E580 | VA: 0x0092E580 | code: same
 // called by: GXCopyTex_Impl
 //======================================================================
-void __cdecl GX_D3DState_RemoveTexture(IDirect3DTexture9 *a1)
+void GX_D3DState_RemoveTexture(IDirect3DTexture9 *a1)
 {
-  signed int i; // esi
-  IDirect3DTexture9 **v2; // edi
+  int i;
+  IDirect3DTexture9 **p_CurTexture;
 
   for ( i = 0; i < 0x10; ++i )
   {
     if ( a1 == dword_CED698[i] )
     {
-      v2 = &g_GXD3DState->CurTexture_C[i];
-      if ( *v2 )
+      p_CurTexture = &g_GXD3DState->CurTexture_C[i];
+      if ( *p_CurTexture )
       {
         g_IDirect3DDevice9->lpVtbl->SetTexture(g_IDirect3DDevice9, i, 0);
-        *v2 = 0;
+        *p_CurTexture = 0;
       }
       dword_CED698[i] = 0;
     }
@@ -19778,8 +19759,9 @@ void __cdecl GX_D3DState_RemoveTexture(IDirect3DTexture9 *a1)
 // 1.1.0 FO: 0x0052DA10 | RVA: 0x0052E610 | VA: 0x0092E610 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-float *__thiscall sub_52D3A0(float *this, float a2, float a3, float a4, float a5)
+float *sub_52D3A0(float *this, float a2, float a3, float a4, float a5)
 {
   *this = a2;
   *(this + 1) = a3;
@@ -19794,8 +19776,9 @@ float *__thiscall sub_52D3A0(float *this, float a2, float a3, float a4, float a5
 // 1.1.0 FO: 0x0052DA50 | RVA: 0x0052E650 | VA: 0x0092E650 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-float *__thiscall copy4Fields_52D3E0(float *this, float *a2)
+float *copy4Fields_52D3E0(float *this, float *a2)
 {
   *this = *a2;
   *(this + 1) = a2[1];
@@ -19811,7 +19794,7 @@ float *__thiscall copy4Fields_52D3E0(float *this, float *a2)
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-HRESULT __cdecl D3D_setSlopeScaleDepthBias_52D410(DWORD a1)
+HRESULT D3D_setSlopeScaleDepthBias_52D410(DWORD a1)
 {
   return g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_SLOPESCALEDEPTHBIAS, a1);
 }
@@ -19822,8 +19805,9 @@ HRESULT __cdecl D3D_setSlopeScaleDepthBias_52D410(DWORD a1)
 // 1.1.0 FO: 0x0052DAB0 | RVA: 0x0052E6B0 | VA: 0x0092E6B0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall clear3Fields_52D440(_DWORD *this)
+uint32_t *clear3Fields_52D440(uint32_t *this)
 {
   *this = 0;
   *(this + 1) = 0;
@@ -19865,7 +19849,6 @@ int __thiscall GXD3DState_releaseRESZ_52D450(_DWORD *this)
   this[0xA] = 0;
   return result;
 }
-// CED658: using guessed type char g_D3D_SupportsRESZ;
 
 //======================================================================
 // ReleaseTextureResources
@@ -19875,15 +19858,15 @@ int __thiscall GXD3DState_releaseRESZ_52D450(_DWORD *this)
 //======================================================================
 int ReleaseTextureResources()
 {
-  IDirect3DTexture9 **pTextureArray; // esi
-  IDirect3DTexture9 *pTexture; // eax
-  int result; // eax
+  IDirect3DTexture9 **pTextureArray;
+  IDirect3DTexture9 *pTexture;
+  int result;
 
   pTextureArray = dword_CEDA44;
   do
   {
     pTexture = *pTextureArray;
-    pTextureArray[0xFFFFFFFF] = 0;
+    pTextureArray[-1] = 0;
     if ( pTexture )
     {
       if ( !g_D3D_SupportsRESZ )
@@ -19906,8 +19889,6 @@ int ReleaseTextureResources()
   while ( (int)pTextureArray < (int)&dword_CEDA9C );
   return result;
 }
-// CED658: using guessed type char g_D3D_SupportsRESZ;
-// CEDA9C: using guessed type IDirect3DTexture9 *dword_CEDA9C;
 
 //======================================================================
 // D3D_RenderStateInit_Unused
@@ -19917,68 +19898,68 @@ int ReleaseTextureResources()
 //======================================================================
 DWORD D3D_RenderStateInit_Unused()
 {
-  GX_D3DState *v0; // esi
-  UINT v1; // ebx
-  unsigned int i; // edi
-  GX_D3DState *v3; // esi
-  GX_D3DState *v4; // esi
-  GX_D3DState *v5; // esi
-  GX_D3DState *v6; // esi
-  GX_D3DState *v7; // esi
-  GX_D3DState *v8; // esi
-  GX_D3DState *v9; // ecx
-  IDirect3DVertexDeclaration9 *v10; // esi
-  GX_D3DState *v11; // edi
-  IDirect3DVertexShader9 **p_CurVertexShader_4; // esi
-  IDirect3DVertexShader9 *v13; // edi
-  GX_D3DState *v14; // esi
-  IDirect3DPixelShader9 *Shader_4; // edi
-  GX_D3DState *v16; // edi
-  IDirect3DTexture9 *v17; // esi
-  GX_D3DState *v18; // esi
-  GX_D3DState *v19; // esi
-  GX_D3DState *v20; // esi
-  GX_D3DState *v21; // esi
-  GX_D3DState *v22; // esi
-  GX_D3DState *v23; // esi
-  DWORD v24; // edi
-  GX_D3DState *v25; // esi
-  DWORD v26; // edi
-  GX_D3DState *v27; // esi
-  DWORD v28; // edi
-  GX_D3DState *v29; // esi
-  DWORD v30; // edi
-  GX_D3DState *v31; // esi
-  DWORD v32; // edi
-  GX_D3DState *v33; // esi
-  DWORD v34; // edi
-  DWORD result; // eax
-  GX_D3DState *v36; // esi
-  DWORD v37; // edi
-  float v38[4]; // [esp+150h] [ebp-6Ch] BYREF
-  float v39[4]; // [esp+160h] [ebp-5Ch] BYREF
-  DWORD alphaBlendEnable; // [esp+170h] [ebp-4Ch] BYREF
-  DWORD blendOp; // [esp+174h] [ebp-48h] BYREF
-  DWORD zEnable; // [esp+178h] [ebp-44h] BYREF
-  DWORD destBlend; // [esp+17Ch] [ebp-40h] BYREF
-  DWORD cullMode; // [esp+180h] [ebp-3Ch] BYREF
-  DWORD zWriteEnable; // [esp+184h] [ebp-38h] BYREF
-  DWORD srcBlend; // [esp+188h] [ebp-34h] BYREF
-  IDirect3DSurface9 *v47; // [esp+18Ch] [ebp-30h] BYREF
-  IDirect3DSurface9 *v48; // [esp+190h] [ebp-2Ch] BYREF
-  __int64 v49; // [esp+194h] [ebp-28h]
-  UINT v50; // [esp+19Ch] [ebp-20h]
-  _BYTE v51[24]; // [esp+1A0h] [ebp-1Ch] BYREF
+  GX_D3DState *gxD3DState;
+  UINT v1;
+  uint32_t i;
+  GX_D3DState *gxD3DState2;
+  GX_D3DState *gxD3DState3;
+  GX_D3DState *gxD3DState4;
+  GX_D3DState *gxD3DState5;
+  GX_D3DState *gxD3DState6;
+  GX_D3DState *gxD3DState7;
+  GX_D3DState *gxD3DState8;
+  IDirect3DVertexDeclaration9 *v10;
+  GX_D3DState *gxD3DState9;
+  IDirect3DVertexShader9 **p_CurVertexShader;
+  IDirect3DVertexShader9 *v13;
+  GX_D3DState *gxD3DState10;
+  IDirect3DPixelShader9 *Shader;
+  GX_D3DState *gxD3DState11;
+  IDirect3DTexture9 *v17;
+  GX_D3DState *gxD3DState12;
+  GX_D3DState *gxD3DState13;
+  GX_D3DState *gxD3DState14;
+  GX_D3DState *gxD3DState15;
+  GX_D3DState *gxD3DState16;
+  GX_D3DState *gxD3DState17;
+  DWORD alphaBlendEnable2;
+  GX_D3DState *gxD3DState18;
+  DWORD blendOp2;
+  GX_D3DState *gxD3DState19;
+  DWORD srcBlend2;
+  GX_D3DState *gxD3DState20;
+  DWORD destBlend2;
+  GX_D3DState *gxD3DState21;
+  DWORD zEnable2;
+  GX_D3DState *gxD3DState22;
+  DWORD zWriteEnable2;
+  DWORD result;
+  GX_D3DState *gxD3DState23;
+  DWORD cullMode2;
+  float v38[4];
+  float v39[4];
+  DWORD alphaBlendEnable;
+  DWORD blendOp;
+  DWORD zEnable;
+  DWORD destBlend;
+  DWORD cullMode;
+  DWORD zWriteEnable;
+  DWORD srcBlend;
+  IDirect3DSurface9 *v47;
+  IDirect3DSurface9 *v48;
+  int64_t v49;
+  UINT v50;
+  uint8_t v51[24];
 
   g_IDirect3DDevice9->lpVtbl->GetRenderState(g_IDirect3DDevice9, D3DRS_CULLMODE, &cullMode);
-  v0 = g_GXD3DState;
+  gxD3DState = g_GXD3DState;
   if ( g_GXD3DState->CurCullModeState_478 != 3 )
   {
     g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_CULLMODE, 3);
-    v0->CurCullModeState_478 = 3;
+    gxD3DState->CurCullModeState_478 = 3;
   }
-  v1 = (__int64)((double)g_D3DPresentParams.BackBufferWidth * flt_82BB44);
-  v49 = (__int64)(flt_82BB44 * (double)g_D3DPresentParams.BackBufferHeight);
+  v1 = (int64_t)((double)g_D3DPresentParams.BackBufferWidth * flt_82BB44);
+  v49 = (int64_t)(flt_82BB44 * (double)g_D3DPresentParams.BackBufferHeight);
   v50 = v49;
   if ( !dword_CC7478[0] )
   {
@@ -20027,41 +20008,41 @@ DWORD D3D_RenderStateInit_Unused()
   g_IDirect3DDevice9->lpVtbl->GetRenderState(g_IDirect3DDevice9, D3DRS_DESTBLEND, &destBlend);
   g_IDirect3DDevice9->lpVtbl->GetRenderState(g_IDirect3DDevice9, D3DRS_ZENABLE, &zEnable);
   g_IDirect3DDevice9->lpVtbl->GetRenderState(g_IDirect3DDevice9, D3DRS_ZWRITEENABLE, &zWriteEnable);
-  v3 = g_GXD3DState;
+  gxD3DState2 = g_GXD3DState;
   if ( g_GXD3DState->CurZEnableState_43C )
   {
     g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_ZENABLE, 0);
-    v3->CurZEnableState_43C = 0;
+    gxD3DState2->CurZEnableState_43C = 0;
   }
-  v4 = g_GXD3DState;
+  gxD3DState3 = g_GXD3DState;
   if ( g_GXD3DState->CurZWriteEnableState_458 )
   {
     g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_ZWRITEENABLE, 0);
-    v4->CurZWriteEnableState_458 = 0;
+    gxD3DState3->CurZWriteEnableState_458 = 0;
   }
-  v5 = g_GXD3DState;
+  gxD3DState4 = g_GXD3DState;
   if ( g_GXD3DState->CurAlphaBlendEnableState_48C )
   {
     g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_ALPHABLENDENABLE, 0);
-    v5->CurAlphaBlendEnableState_48C = 0;
+    gxD3DState4->CurAlphaBlendEnableState_48C = 0;
   }
-  v6 = g_GXD3DState;
+  gxD3DState5 = g_GXD3DState;
   if ( g_GXD3DState->CurBlendOpState_6CC != 1 )
   {
     g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_BLENDOP, 1);
-    v6->CurBlendOpState_6CC = 1;
+    gxD3DState5->CurBlendOpState_6CC = 1;
   }
-  v7 = g_GXD3DState;
+  gxD3DState6 = g_GXD3DState;
   if ( g_GXD3DState->CurSrcBlendState_46C != 2 )
   {
     g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_SRCBLEND, 2);
-    v7->CurSrcBlendState_46C = 2;
+    gxD3DState6->CurSrcBlendState_46C = 2;
   }
-  v8 = g_GXD3DState;
+  gxD3DState7 = g_GXD3DState;
   if ( g_GXD3DState->CurDestBlendState_470 != 1 )
   {
     g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_DESTBLEND, 1);
-    v8->CurDestBlendState_470 = 1;
+    gxD3DState7->CurDestBlendState_470 = 1;
   }
   g_IDirect3DDevice9->lpVtbl->GetDepthStencilSurface(g_IDirect3DDevice9, &v47);
   g_IDirect3DDevice9->lpVtbl->SetDepthStencilSurface(g_IDirect3DDevice9, 0);
@@ -20070,40 +20051,40 @@ DWORD D3D_RenderStateInit_Unused()
   g_IDirect3DDevice9->lpVtbl->SetRenderTarget(g_IDirect3DDevice9, 0, dword_CBD928[dword_CED65C]);
   g_IDirect3DDevice9->lpVtbl->Clear(g_IDirect3DDevice9, 0, 0, 1u, 0, 1.0, 0);
   g_IDirect3DDevice9->lpVtbl->SetStreamSource(g_IDirect3DDevice9, 0, g_VertexBuf_NonBlurry, 0, 0x10);
-  v9 = g_GXD3DState;
+  gxD3DState8 = g_GXD3DState;
   v10 = dword_CC7FF8;
-  v11 = g_GXD3DState;
+  gxD3DState9 = g_GXD3DState;
   if ( dword_CC7FF8 != g_GXD3DState->CurVertexDecl_0 )
   {
     g_IDirect3DDevice9->lpVtbl->SetVertexDeclaration(g_IDirect3DDevice9, dword_CC7FF8);
-    v9 = g_GXD3DState;
-    v11->CurVertexDecl_0 = v10;
+    gxD3DState8 = g_GXD3DState;
+    gxD3DState9->CurVertexDecl_0 = v10;
   }
-  p_CurVertexShader_4 = &v9->CurVertexShader_4;
+  p_CurVertexShader = &gxD3DState8->CurVertexShader_4;
   v13 = dword_CC7FF4;
-  if ( dword_CC7FF4 != v9->CurVertexShader_4 )
+  if ( dword_CC7FF4 != gxD3DState8->CurVertexShader_4 )
   {
     g_IDirect3DDevice9->lpVtbl->SetVertexShader(g_IDirect3DDevice9, dword_CC7FF4);
-    *p_CurVertexShader_4 = v13;
+    *p_CurVertexShader = v13;
   }
   v39[0] = 1.0;
   v39[1] = 1.0;
   v39[2] = 1.0;
   v39[3] = 1.0;
   g_IDirect3DDevice9->lpVtbl->SetVertexShaderConstantF(g_IDirect3DDevice9, 0, v39, 1);
-  v14 = g_GXD3DState;
-  Shader_4 = g_MiscPixelShaders[0x39].Shader_4;
+  gxD3DState10 = g_GXD3DState;
+  Shader = g_MiscPixelShaders[0x39].Shader_4;
   if ( g_MiscPixelShaders[0x39].Shader_4 != g_GXD3DState->CurPixelShader_8 )
   {
     g_IDirect3DDevice9->lpVtbl->SetPixelShader(g_IDirect3DDevice9, g_MiscPixelShaders[0x39].Shader_4);
-    v14->CurPixelShader_8 = Shader_4;
+    gxD3DState10->CurPixelShader_8 = Shader;
   }
   v38[0] = 1.0 / (double)g_D3DPresentParams.BackBufferWidth;
   v38[1] = 1.0 / (double)g_D3DPresentParams.BackBufferHeight;
   v38[2] = 1.0;
   v38[3] = 1.0;
   g_IDirect3DDevice9->lpVtbl->SetPixelShaderConstantF(g_IDirect3DDevice9, 0, v38, 1);
-  v16 = g_GXD3DState;
+  gxD3DState11 = g_GXD3DState;
   v17 = dword_CEDA44[0xB * dword_CED65C];
   if ( v17 != g_GXD3DState->CurTexture_C[0] )
   {
@@ -20111,38 +20092,38 @@ DWORD D3D_RenderStateInit_Unused()
       g_IDirect3DDevice9,
       0,
       (IDirect3DBaseTexture9 *)dword_CEDA44[0xB * dword_CED65C]);
-    v16->CurTexture_C[0] = v17;
+    gxD3DState11->CurTexture_C[0] = v17;
   }
   dword_CED698[0] = v17;
-  v18 = g_GXD3DState;
+  gxD3DState12 = g_GXD3DState;
   if ( g_GXD3DState->CurSampMinFilter_780 != 2 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 0, D3DSAMP_MINFILTER, 2);
-    v18->CurSampMinFilter_780 = 2;
+    gxD3DState12->CurSampMinFilter_780 = 2;
   }
-  v19 = g_GXD3DState;
+  gxD3DState13 = g_GXD3DState;
   if ( g_GXD3DState->CurSampMagFilter_77C != 2 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 0, D3DSAMP_MAGFILTER, 2);
-    v19->CurSampMagFilter_77C = 2;
+    gxD3DState13->CurSampMagFilter_77C = 2;
   }
-  v20 = g_GXD3DState;
+  gxD3DState14 = g_GXD3DState;
   if ( g_GXD3DState->CurSampMipFilter_784 != 1 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 0, D3DSAMP_MIPFILTER, 1);
-    v20->CurSampMipFilter_784 = 1;
+    gxD3DState14->CurSampMipFilter_784 = 1;
   }
-  v21 = g_GXD3DState;
+  gxD3DState15 = g_GXD3DState;
   if ( g_GXD3DState->CurSampAddressU_76C != 3 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 0, D3DSAMP_ADDRESSU, 3);
-    v21->CurSampAddressU_76C = 3;
+    gxD3DState15->CurSampAddressU_76C = 3;
   }
-  v22 = g_GXD3DState;
+  gxD3DState16 = g_GXD3DState;
   if ( g_GXD3DState->CurSampAddressV_770 != 3 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 0, D3DSAMP_ADDRESSV, 3);
-    v22->CurSampAddressV_770 = 3;
+    gxD3DState16->CurSampAddressV_770 = 3;
   }
   g_IDirect3DDevice9->lpVtbl->DrawPrimitive(g_IDirect3DDevice9, D3DPT_TRIANGLELIST, 0, 2);
   g_IDirect3DDevice9->lpVtbl->SetDepthStencilSurface(g_IDirect3DDevice9, v47);
@@ -20150,60 +20131,58 @@ DWORD D3D_RenderStateInit_Unused()
   g_IDirect3DDevice9->lpVtbl->SetRenderTarget(g_IDirect3DDevice9, 0, v48);
   g_IDirect3DDevice9->lpVtbl->SetViewport(g_IDirect3DDevice9, (const D3DVIEWPORT9 *)v51);
   v48->lpVtbl->Release(v48);
-  v23 = g_GXD3DState;
-  v24 = alphaBlendEnable;
+  gxD3DState17 = g_GXD3DState;
+  alphaBlendEnable2 = alphaBlendEnable;
   if ( alphaBlendEnable != g_GXD3DState->CurAlphaBlendEnableState_48C )
   {
     g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_ALPHABLENDENABLE, alphaBlendEnable);
-    v23->CurAlphaBlendEnableState_48C = v24;
+    gxD3DState17->CurAlphaBlendEnableState_48C = alphaBlendEnable2;
   }
-  v25 = g_GXD3DState;
-  v26 = blendOp;
+  gxD3DState18 = g_GXD3DState;
+  blendOp2 = blendOp;
   if ( blendOp != g_GXD3DState->CurBlendOpState_6CC )
   {
     g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_BLENDOP, blendOp);
-    v25->CurBlendOpState_6CC = v26;
+    gxD3DState18->CurBlendOpState_6CC = blendOp2;
   }
-  v27 = g_GXD3DState;
-  v28 = srcBlend;
+  gxD3DState19 = g_GXD3DState;
+  srcBlend2 = srcBlend;
   if ( srcBlend != g_GXD3DState->CurSrcBlendState_46C )
   {
     g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_SRCBLEND, srcBlend);
-    v27->CurSrcBlendState_46C = v28;
+    gxD3DState19->CurSrcBlendState_46C = srcBlend2;
   }
-  v29 = g_GXD3DState;
-  v30 = destBlend;
+  gxD3DState20 = g_GXD3DState;
+  destBlend2 = destBlend;
   if ( destBlend != g_GXD3DState->CurDestBlendState_470 )
   {
     g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_DESTBLEND, destBlend);
-    v29->CurDestBlendState_470 = v30;
+    gxD3DState20->CurDestBlendState_470 = destBlend2;
   }
-  v31 = g_GXD3DState;
-  v32 = zEnable;
+  gxD3DState21 = g_GXD3DState;
+  zEnable2 = zEnable;
   if ( zEnable != g_GXD3DState->CurZEnableState_43C )
   {
     g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_ZENABLE, zEnable);
-    v31->CurZEnableState_43C = v32;
+    gxD3DState21->CurZEnableState_43C = zEnable2;
   }
-  v33 = g_GXD3DState;
-  v34 = zWriteEnable;
+  gxD3DState22 = g_GXD3DState;
+  zWriteEnable2 = zWriteEnable;
   if ( zWriteEnable != g_GXD3DState->CurZWriteEnableState_458 )
   {
     g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_ZWRITEENABLE, zWriteEnable);
-    v33->CurZWriteEnableState_458 = v34;
+    gxD3DState22->CurZWriteEnableState_458 = zWriteEnable2;
   }
   result = cullMode;
-  v36 = g_GXD3DState;
-  v37 = cullMode;
+  gxD3DState23 = g_GXD3DState;
+  cullMode2 = cullMode;
   if ( cullMode != g_GXD3DState->CurCullModeState_478 )
   {
     result = g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_CULLMODE, cullMode);
-    v36->CurCullModeState_478 = v37;
+    gxD3DState23->CurCullModeState_478 = cullMode2;
   }
   return result;
 }
-// 82BB44: using guessed type float flt_82BB44;
-// CED65C: using guessed type int dword_CED65C;
 
 //======================================================================
 // uses_GetRenderState_GetVertexShader_52DED0
@@ -20211,50 +20190,51 @@ DWORD D3D_RenderStateInit_Unused()
 // 1.1.0 FO: 0x0052E540 | RVA: 0x0052F140 | VA: 0x0092F140 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: GXCopyDisp_Impl, call_RenderDepthTexture_52E640
+// call: GX_D3DState *__usercall uses_GetRenderState_GetVertexShader_52DED0@<eax>(int edi0@<edi>, int a2)
 //======================================================================
-GX_D3DState *__usercall uses_GetRenderState_GetVertexShader_52DED0@<eax>(int edi0@<edi>, int a2)
+GX_D3DState *uses_GetRenderState_GetVertexShader_52DED0(int edi0, int a2)
 {
-  GX_D3DState *v2; // eax
-  IDirect3DVertexDeclaration9 *v3; // esi
-  GX_D3DState *v4; // edi
-  IDirect3DVertexShader9 **p_CurVertexShader_4; // esi
-  IDirect3DVertexShader9 *Shader_8; // edi
-  IDirect3DPixelShader9 **p_CurPixelShader_8; // esi
-  IDirect3DPixelShader9 *Shader_4; // edi
-  IDirect3DTexture9 *v9; // esi
-  IDirect3DTexture9 **CurTexture_C; // edi
-  DWORD *p_CurZEnableState_43C; // esi
-  DWORD *p_CurZWriteEnableState_458; // esi
-  BYTE *v13; // esi
-  GX_D3DState *result; // eax
-  DWORD *v15; // esi
-  DWORD *v16; // esi
-  BYTE *v17; // esi
-  BYTE *v18; // esi
-  BYTE *v19; // esi
-  DWORD *v20; // esi
-  DWORD v21; // edi
-  DWORD *v22; // esi
-  DWORD v23; // edi
-  BYTE *v24; // esi
-  DWORD v25; // edi
-  BYTE *v26; // esi
-  DWORD v27; // edi
-  IDirect3DVertexShader9 **v28; // esi
-  IDirect3DVertexShader9 *v29; // edi
-  IDirect3DPixelShader9 **v30; // esi
-  IDirect3DPixelShader9 *v31; // edi
-  IDirect3DVertexDeclaration9 *v32; // esi
-  GX_D3DState *v33; // edi
-  void *v34; // eax
-  DWORD v35; // [esp+Ch] [ebp-2Ch] BYREF
-  DWORD v36; // [esp+10h] [ebp-28h] BYREF
-  DWORD v37; // [esp+14h] [ebp-24h] BYREF
-  DWORD v38; // [esp+18h] [ebp-20h] BYREF
-  IDirect3DVertexDeclaration9 *v39; // [esp+1Ch] [ebp-1Ch] BYREF
-  IDirect3DPixelShader9 *v40; // [esp+20h] [ebp-18h] BYREF
-  void *a1; // [esp+24h] [ebp-14h] BYREF
-  float v42[3]; // [esp+28h] [ebp-10h] BYREF
+  GX_D3DState *gxD3DState;
+  IDirect3DVertexDeclaration9 *gD3dVtxDeclarations;
+  GX_D3DState *gxD3DState2;
+  IDirect3DVertexShader9 **p_CurVertexShader;
+  IDirect3DVertexShader9 *Shader;
+  IDirect3DPixelShader9 **p_CurPixelShader;
+  IDirect3DPixelShader9 *Shader2;
+  IDirect3DTexture9 *v9;
+  IDirect3DTexture9 **CurTexture;
+  DWORD *p_CurZEnableState;
+  DWORD *p_CurZWriteEnableState;
+  BYTE *v13;
+  GX_D3DState *result;
+  DWORD *p_CurZWriteEnableState2;
+  DWORD *p_CurZEnableState2;
+  BYTE *v17;
+  BYTE *v18;
+  BYTE *v19;
+  DWORD *p_CurZEnableState3;
+  DWORD v21;
+  DWORD *p_CurZWriteEnableState3;
+  DWORD v23;
+  BYTE *v24;
+  DWORD v25;
+  BYTE *v26;
+  DWORD v27;
+  IDirect3DVertexShader9 **p_CurVertexShader2;
+  IDirect3DVertexShader9 *v29;
+  IDirect3DPixelShader9 **p_CurPixelShader2;
+  IDirect3DPixelShader9 *v31;
+  IDirect3DVertexDeclaration9 *v32;
+  GX_D3DState *gxD3DState3;
+  void *v34;
+  DWORD v35;
+  DWORD v36;
+  DWORD v37;
+  DWORD v38;
+  IDirect3DVertexDeclaration9 *v39;
+  IDirect3DPixelShader9 *v40;
+  void *a1;
+  float v42[3];
 
   a1 = 0;
   if ( g_D3D_SupportsRESZ )
@@ -20272,64 +20252,64 @@ GX_D3DState *__usercall uses_GetRenderState_GetVertexShader_52DED0@<eax>(int edi
     g_IDirect3DDevice9->lpVtbl->GetVertexShader(g_IDirect3DDevice9, (IDirect3DVertexShader9 **)&a1);
     g_IDirect3DDevice9->lpVtbl->GetPixelShader(g_IDirect3DDevice9, &v40);
     g_IDirect3DDevice9->lpVtbl->GetVertexDeclaration(g_IDirect3DDevice9, &v39);
-    v2 = g_GXD3DState;
-    v3 = g_D3D_VtxDeclarations[g_MiscVertexShaders[0x21].VtxDeclareIdx_4];
-    v4 = g_GXD3DState;
-    if ( v3 != g_GXD3DState->CurVertexDecl_0 )
+    gxD3DState = g_GXD3DState;
+    gD3dVtxDeclarations = g_D3D_VtxDeclarations[g_MiscVertexShaders[0x21].VtxDeclareIdx_4];
+    gxD3DState2 = g_GXD3DState;
+    if ( gD3dVtxDeclarations != g_GXD3DState->CurVertexDecl_0 )
     {
       g_IDirect3DDevice9->lpVtbl->SetVertexDeclaration(
         g_IDirect3DDevice9,
         g_D3D_VtxDeclarations[g_MiscVertexShaders[0x21].VtxDeclareIdx_4]);
-      v2 = g_GXD3DState;
-      v4->CurVertexDecl_0 = v3;
+      gxD3DState = g_GXD3DState;
+      gxD3DState2->CurVertexDecl_0 = gD3dVtxDeclarations;
     }
-    p_CurVertexShader_4 = &v2->CurVertexShader_4;
-    Shader_8 = g_MiscVertexShaders[0x21].Shader_8;
-    if ( g_MiscVertexShaders[0x21].Shader_8 != v2->CurVertexShader_4 )
+    p_CurVertexShader = &gxD3DState->CurVertexShader_4;
+    Shader = g_MiscVertexShaders[0x21].Shader_8;
+    if ( g_MiscVertexShaders[0x21].Shader_8 != gxD3DState->CurVertexShader_4 )
     {
       g_IDirect3DDevice9->lpVtbl->SetVertexShader(g_IDirect3DDevice9, g_MiscVertexShaders[0x21].Shader_8);
-      v2 = g_GXD3DState;
-      *p_CurVertexShader_4 = Shader_8;
+      gxD3DState = g_GXD3DState;
+      *p_CurVertexShader = Shader;
     }
-    p_CurPixelShader_8 = &v2->CurPixelShader_8;
-    Shader_4 = g_MiscPixelShaders[0x2B].Shader_4;
-    if ( g_MiscPixelShaders[0x2B].Shader_4 != v2->CurPixelShader_8 )
+    p_CurPixelShader = &gxD3DState->CurPixelShader_8;
+    Shader2 = g_MiscPixelShaders[0x2B].Shader_4;
+    if ( g_MiscPixelShaders[0x2B].Shader_4 != gxD3DState->CurPixelShader_8 )
     {
       g_IDirect3DDevice9->lpVtbl->SetPixelShader(g_IDirect3DDevice9, g_MiscPixelShaders[0x2B].Shader_4);
-      v2 = g_GXD3DState;
-      *p_CurPixelShader_8 = Shader_4;
+      gxD3DState = g_GXD3DState;
+      *p_CurPixelShader = Shader2;
     }
     v9 = *(IDirect3DTexture9 **)(a2 + 4);
-    CurTexture_C = v2->CurTexture_C;
-    if ( v9 != v2->CurTexture_C[0] )
+    CurTexture = gxD3DState->CurTexture_C;
+    if ( v9 != gxD3DState->CurTexture_C[0] )
     {
       g_IDirect3DDevice9->lpVtbl->SetTexture(g_IDirect3DDevice9, 0, *(IDirect3DBaseTexture9 **)(a2 + 4));
-      v2 = g_GXD3DState;
-      *CurTexture_C = v9;
+      gxD3DState = g_GXD3DState;
+      *CurTexture = v9;
     }
     dword_CED698[0] = v9;
     v42[0] = 0.0;
-    p_CurZEnableState_43C = &v2->CurZEnableState_43C;
+    p_CurZEnableState = &gxD3DState->CurZEnableState_43C;
     v42[1] = 0.0;
     v42[2] = 0.0;
-    if ( v2->CurZEnableState_43C )
+    if ( gxD3DState->CurZEnableState_43C )
     {
       g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_ZENABLE, 0);
-      v2 = g_GXD3DState;
-      *p_CurZEnableState_43C = 0;
+      gxD3DState = g_GXD3DState;
+      *p_CurZEnableState = 0;
     }
-    p_CurZWriteEnableState_458 = &v2->CurZWriteEnableState_458;
-    if ( v2->CurZWriteEnableState_458 )
+    p_CurZWriteEnableState = &gxD3DState->CurZWriteEnableState_458;
+    if ( gxD3DState->CurZWriteEnableState_458 )
     {
       g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_ZWRITEENABLE, 0);
-      v2 = g_GXD3DState;
-      *p_CurZWriteEnableState_458 = 0;
+      gxD3DState = g_GXD3DState;
+      *p_CurZWriteEnableState = 0;
     }
-    v13 = &v2->unk490[0x230];
-    if ( *(_DWORD *)&v2->unk490[0x230] )
+    v13 = &gxD3DState->unk490[0x230];
+    if ( *(uint32_t *)&gxD3DState->unk490[0x230] )
     {
       g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_COLORWRITEENABLE, 0);
-      *(_DWORD *)v13 = 0;
+      *(uint32_t *)v13 = 0;
     }
     ((void (__stdcall *)(IDirect3DDevice9 *, int, int, float *))g_IDirect3DDevice9->lpVtbl->DrawPrimitiveUP)(
       g_IDirect3DDevice9,
@@ -20337,95 +20317,95 @@ GX_D3DState *__usercall uses_GetRenderState_GetVertexShader_52DED0@<eax>(int edi
       1,
       v42);
     result = g_GXD3DState;
-    v15 = &g_GXD3DState->CurZWriteEnableState_458;
+    p_CurZWriteEnableState2 = &g_GXD3DState->CurZWriteEnableState_458;
     if ( g_GXD3DState->CurZWriteEnableState_458 != 1 )
     {
       g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_ZWRITEENABLE, 1);
       result = g_GXD3DState;
-      *v15 = 1;
+      *p_CurZWriteEnableState2 = 1;
     }
-    v16 = &result->CurZEnableState_43C;
+    p_CurZEnableState2 = &result->CurZEnableState_43C;
     if ( result->CurZEnableState_43C != 1 )
     {
       g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_ZENABLE, 1);
       result = g_GXD3DState;
-      *v16 = 1;
+      *p_CurZEnableState2 = 1;
     }
     v17 = &result->unk490[0x230];
-    if ( *(_DWORD *)&result->unk490[0x230] != 0xF )
+    if ( *(uint32_t *)&result->unk490[0x230] != 0xF )
     {
       g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_COLORWRITEENABLE, 0xF);
       result = g_GXD3DState;
-      *(_DWORD *)v17 = 0xF;
+      *(uint32_t *)v17 = 0xF;
     }
     v18 = &result->unk490[0x1F8];
-    if ( *(_DWORD *)&result->unk490[0x1F8] != 0x7FA05000 )
+    if ( *(uint32_t *)&result->unk490[0x1F8] != 0x7FA05000 )
     {
       g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_POINTSIZE, 0x7FA05000);
       result = g_GXD3DState;
-      *(_DWORD *)v18 = 0x7FA05000;
+      *(uint32_t *)v18 = 0x7FA05000;
     }
     v19 = &result->unk490[0x1F8];
-    if ( *(_DWORD *)&result->unk490[0x1F8] )
+    if ( *(uint32_t *)&result->unk490[0x1F8] )
     {
       g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_POINTSIZE, 0);
       result = g_GXD3DState;
-      *(_DWORD *)v19 = 0;
+      *(uint32_t *)v19 = 0;
     }
-    v20 = &result->CurZEnableState_43C;
+    p_CurZEnableState3 = &result->CurZEnableState_43C;
     v21 = v38;
     if ( v38 != result->CurZEnableState_43C )
     {
       g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_ZENABLE, v38);
       result = g_GXD3DState;
-      *v20 = v21;
+      *p_CurZEnableState3 = v21;
     }
-    v22 = &result->CurZWriteEnableState_458;
+    p_CurZWriteEnableState3 = &result->CurZWriteEnableState_458;
     v23 = v35;
     if ( v35 != result->CurZWriteEnableState_458 )
     {
       g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_ZWRITEENABLE, v35);
       result = g_GXD3DState;
-      *v22 = v23;
+      *p_CurZWriteEnableState3 = v23;
     }
     v24 = &result->unk490[0x230];
     v25 = v37;
-    if ( v37 != *(_DWORD *)&result->unk490[0x230] )
+    if ( v37 != *(uint32_t *)&result->unk490[0x230] )
     {
       g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_COLORWRITEENABLE, v37);
       result = g_GXD3DState;
-      *(_DWORD *)v24 = v25;
+      *(uint32_t *)v24 = v25;
     }
     v26 = &result->unk490[0x1F8];
     v27 = v36;
-    if ( v36 != *(_DWORD *)&result->unk490[0x1F8] )
+    if ( v36 != *(uint32_t *)&result->unk490[0x1F8] )
     {
       g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_POINTSIZE, v36);
       result = g_GXD3DState;
-      *(_DWORD *)v26 = v27;
+      *(uint32_t *)v26 = v27;
     }
-    v28 = &result->CurVertexShader_4;
+    p_CurVertexShader2 = &result->CurVertexShader_4;
     v29 = (IDirect3DVertexShader9 *)a1;
     if ( a1 != result->CurVertexShader_4 )
     {
       g_IDirect3DDevice9->lpVtbl->SetVertexShader(g_IDirect3DDevice9, (IDirect3DVertexShader9 *)a1);
       result = g_GXD3DState;
-      *v28 = v29;
+      *p_CurVertexShader2 = v29;
     }
-    v30 = &result->CurPixelShader_8;
+    p_CurPixelShader2 = &result->CurPixelShader_8;
     v31 = v40;
     if ( v40 != result->CurPixelShader_8 )
     {
       g_IDirect3DDevice9->lpVtbl->SetPixelShader(g_IDirect3DDevice9, v40);
       result = g_GXD3DState;
-      *v30 = v31;
+      *p_CurPixelShader2 = v31;
     }
     v32 = v39;
-    v33 = result;
+    gxD3DState3 = result;
     if ( v39 != result->CurVertexDecl_0 )
     {
       result = (GX_D3DState *)g_IDirect3DDevice9->lpVtbl->SetVertexDeclaration(g_IDirect3DDevice9, v39);
-      v33->CurVertexDecl_0 = v32;
+      gxD3DState3->CurVertexDecl_0 = v32;
     }
   }
   else
@@ -20440,12 +20420,11 @@ GX_D3DState *__usercall uses_GetRenderState_GetVertexShader_52DED0@<eax>(int edi
       v34 = a1;
       dword_CED64C = (IDirect3DVertexShader9 *)a1;
     }
-    NvAPI_D3D9_StretchRectEx((int)g_IDirect3DDevice9, (int)v34, 0, *(_DWORD *)(a2 + 4), 0, 2);
-    return (GX_D3DState *)(*(int (__stdcall **)(void *))(*(_DWORD *)a1 + 8))(a1);
+    NvAPI_D3D9_StretchRectEx((int)g_IDirect3DDevice9, (int)v34, 0, *(uint32_t *)(a2 + 4), 0, 2);
+    return (GX_D3DState *)(*(int (__stdcall **)(void *))(*(uint32_t *)a1 + 8))(a1);
   }
   return result;
 }
-// CED658: using guessed type char g_D3D_SupportsRESZ;
 
 //======================================================================
 // CreateD3DTextures
@@ -20453,17 +20432,17 @@ GX_D3DState *__usercall uses_GetRenderState_GetVertexShader_52DED0@<eax>(int edi
 // 1.1.0 FO: 0x0052EB00 | RVA: 0x0052F700 | VA: 0x0092F700 | code: same
 // called by: D3D_CreateBackBufferTexture, wrap_CreateD3DTextures_52E620
 //======================================================================
-char __cdecl CreateD3DTextures(UINT Width, UINT Height)
+char CreateD3DTextures(UINT Width, UINT Height)
 {
-  IDirect3DTexture9 **ppTextureArray; // esi
-  UINT scaledWidth; // ecx
-  UINT scaledHeight; // edx
-  IDirect3DTexture9 *pTexture; // eax
-  char v7[4]; // [esp+Ch] [ebp-1Ch] BYREF
-  IDirect3DTexture9 *v8; // [esp+10h] [ebp-18h]
-  float fHeight; // [esp+14h] [ebp-14h]
-  __int64 v10; // [esp+18h] [ebp-10h]
-  float fWidth; // [esp+20h] [ebp-8h]
+  IDirect3DTexture9 **ppTextureArray;
+  UINT scaledWidth;
+  UINT scaledHeight;
+  IDirect3DTexture9 *pTexture;
+  char v7[4];
+  IDirect3DTexture9 *v8;
+  float fHeight;
+  int64_t v10;
+  float fWidth;
 
   fWidth = (float)Width;
   fHeight = (float)Height;
@@ -20472,8 +20451,8 @@ char __cdecl CreateD3DTextures(UINT Width, UINT Height)
   {
     if ( *ppTextureArray )
       (*ppTextureArray)->lpVtbl->Release(*ppTextureArray);
-    scaledWidth = (__int64)(fWidth * flt_82BB44);
-    v10 = (__int64)(flt_82BB44 * fHeight);
+    scaledWidth = (int64_t)(fWidth * flt_82BB44);
+    v10 = (int64_t)(flt_82BB44 * fHeight);
     scaledHeight = v10;
     if ( g_D3D_SupportsRESZ )
     {
@@ -20496,7 +20475,7 @@ char __cdecl CreateD3DTextures(UINT Width, UINT Height)
     if ( !(*ppTextureArray)->lpVtbl->LockRect(*ppTextureArray, 0, (D3DLOCKED_RECT *)v7, 0, 0) )
     {
       pTexture = *ppTextureArray;
-      ppTextureArray[0xFFFFFFFF] = v8;
+      ppTextureArray[-1] = v8;
       pTexture->lpVtbl->UnlockRect(pTexture, 0);
     }
     (*ppTextureArray)->lpVtbl->GetLevelDesc(*ppTextureArray, 0, (D3DSURFACE_DESC *)(ppTextureArray + 1));
@@ -20506,10 +20485,6 @@ char __cdecl CreateD3DTextures(UINT Width, UINT Height)
   }
   return 0;
 }
-// 82BB44: using guessed type float flt_82BB44;
-// CED658: using guessed type char g_D3D_SupportsRESZ;
-// CED659: using guessed type char g_D3D_UseNVAPI;
-// CEDA9C: using guessed type IDirect3DTexture9 *dword_CEDA9C;
 
 //======================================================================
 // wrap_CreateD3DTextures_52E620
@@ -20518,7 +20493,7 @@ char __cdecl CreateD3DTextures(UINT Width, UINT Height)
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-char __cdecl wrap_CreateD3DTextures_52E620(UINT Width, UINT Height)
+char wrap_CreateD3DTextures_52E620(UINT Width, UINT Height)
 {
   return CreateD3DTextures(Width, Height);
 }
@@ -20529,10 +20504,11 @@ char __cdecl wrap_CreateD3DTextures_52E620(UINT Width, UINT Height)
 // 1.1.0 FO: 0x0052ECB0 | RVA: 0x0052F8B0 | VA: 0x0092F8B0 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
+// call: int *__usercall call_RenderDepthTexture_52E640@<eax>(int a1@<edi>)
 //======================================================================
-int *__usercall call_RenderDepthTexture_52E640@<eax>(int a1@<edi>)
+int *call_RenderDepthTexture_52E640(int a1)
 {
-  int *result; // eax
+  int *result;
 
   result = &dword_CEDA40[0xB * dword_CED65C];
   if ( result[1] )
@@ -20542,9 +20518,6 @@ int *__usercall call_RenderDepthTexture_52E640@<eax>(int a1@<edi>)
   }
   return result;
 }
-// CED65B: using guessed type char g_D3DFlipNumber;
-// CED65C: using guessed type int dword_CED65C;
-// CEDA40: using guessed type int dword_CEDA40[];
 
 //======================================================================
 // sub_52E690
@@ -20553,7 +20526,7 @@ int *__usercall call_RenderDepthTexture_52E640@<eax>(int a1@<edi>)
 // name: UNKNOWN
 // called by: nobody found
 //======================================================================
-_DWORD *__cdecl sub_52E690(int a1, int a2, _DWORD *a3)
+uint32_t *sub_52E690(int a1, int a2, uint32_t *a3)
 {
   *a3 = 0xFFFFFF;
   return a3;
@@ -20565,9 +20538,9 @@ _DWORD *__cdecl sub_52E690(int a1, int a2, _DWORD *a3)
 // 1.1.0 FO: 0x0052ED20 | RVA: 0x0052F920 | VA: 0x0092F920 | code: same
 // called by: D3D_Render_Textured_Primitive, D3D_Render_With_Dual_Texture_Shaders, D3D_Shader0, D3D_Shader1, D3D_Shader10, D3D_Shader11, D3D_Shader12, D3D_Shader13 (+49 more)
 //======================================================================
-int __cdecl GXEnd_SubGetPolygonNum(int a1, int a2, _DWORD *a3, int *a4)
+int GXEnd_SubGetPolygonNum(int a1, int a2, uint32_t *a3, int *a4)
 {
-  int result; // eax
+  int result;
 
   switch ( a2 )
   {
@@ -20619,7 +20592,6 @@ int __cdecl GXEnd_SubGetPolygonNum(int a1, int a2, _DWORD *a3, int *a4)
   }
   return result;
 }
-// C842: using guessed type int j_OSPanic_nullsub(_DWORD, _DWORD, const char *, ...);
 
 //======================================================================
 // GXExt_CopyToVertexCoordBuffer
@@ -20627,13 +20599,13 @@ int __cdecl GXEnd_SubGetPolygonNum(int a1, int a2, _DWORD *a3, int *a4)
 // 1.1.0 FO: 0x0052EEC0 | RVA: 0x0052FAC0 | VA: 0x0092FAC0 | code: same
 // called by: D3D_Render_Textured_Primitive, D3D_Render_With_Dual_Texture_Shaders, D3D_Shader0, D3D_Shader1, D3D_Shader10, D3D_Shader11, D3D_Shader12, D3D_Shader13 (+50 more)
 //======================================================================
-HRESULT __cdecl GXExt_CopyToVertexCoordBuffer(_DWORD *a1, int a2, UINT a3)
+HRESULT GXExt_CopyToVertexCoordBuffer(uint32_t *a1, int a2, UINT a3)
 {
-  int v4; // edx
-  int v5; // esi
-  int v6; // ecx
-  HRESULT result; // eax
-  int v8; // [esp+4h] [ebp-4h] BYREF
+  int v4;
+  int v5;
+  int v6;
+  HRESULT result;
+  int v8;
 
   v8 = 0;
   if ( a2 > 0 )
@@ -20644,9 +20616,9 @@ HRESULT __cdecl GXExt_CopyToVertexCoordBuffer(_DWORD *a1, int a2, UINT a3)
     do
     {
       v6 = v8;
-      *(_DWORD *)(v8 + v4) = *a1;
-      *(_DWORD *)(v6 + v4 + 4) = a1[1];
-      *(_DWORD *)(v6 + v4 + 8) = a1[2];
+      *(uint32_t *)(v8 + v4) = *a1;
+      *(uint32_t *)(v6 + v4 + 4) = a1[1];
+      *(uint32_t *)(v6 + v4 + 8) = a1[2];
       a1 += 0x11;
       v4 += 0xC;
       --v5;
@@ -20658,7 +20630,6 @@ HRESULT __cdecl GXExt_CopyToVertexCoordBuffer(_DWORD *a1, int a2, UINT a3)
   dword_CECB5C += a2;
   return result;
 }
-// CECB5C: using guessed type int dword_CECB5C;
 
 //======================================================================
 // D3D_Update_Vertex_Buffer_Stream
@@ -20667,10 +20638,10 @@ HRESULT __cdecl GXExt_CopyToVertexCoordBuffer(_DWORD *a1, int a2, UINT a3)
 // name: LIKELY (was unnamed in the original listing)
 // called by: D3D_Shader24, D3D_Shader25, D3D_Shader36, D3D_Shader37
 //======================================================================
-HRESULT __cdecl D3D_Update_Vertex_Buffer_Stream(void *Src, int a2, UINT a3)
+HRESULT D3D_Update_Vertex_Buffer_Stream(void *Src, int a2, UINT a3)
 {
-  HRESULT result; // eax
-  void *v4; // [esp+4h] [ebp-4h] BYREF
+  HRESULT result;
+  void *v4;
 
   v4 = 0;
   if ( a2 > 0 )
@@ -20683,7 +20654,6 @@ HRESULT __cdecl D3D_Update_Vertex_Buffer_Stream(void *Src, int a2, UINT a3)
   dword_CECB5C += a2;
   return result;
 }
-// CECB5C: using guessed type int dword_CECB5C;
 
 //======================================================================
 // UploadVertexBufferData
@@ -20691,14 +20661,14 @@ HRESULT __cdecl D3D_Update_Vertex_Buffer_Stream(void *Src, int a2, UINT a3)
 // 1.1.0 FO: 0x0052F060 | RVA: 0x0052FC60 | VA: 0x0092FC60 | code: same
 // called by: D3D_Shader12, D3D_Shader15, D3D_Shader22, D3D_Shader23, D3D_Shader24, D3D_Shader25, D3D_Shader36, D3D_Shader37 (+6 more)
 //======================================================================
-HRESULT __cdecl UploadVertexBufferData(int a1, int a2, UINT a3)
+HRESULT UploadVertexBufferData(int a1, int a2, UINT a3)
 {
-  int byteOffset; // edx
-  _DWORD *sourcePtr; // eax
-  int vertexCount; // esi
-  int v6; // ecx
-  HRESULT result; // eax
-  int lockedBuffer; // [esp+4h] [ebp-4h] BYREF
+  int byteOffset;
+  uint32_t *sourcePtr;
+  int vertexCount;
+  int lockedBuffer2;
+  HRESULT result;
+  int lockedBuffer;
 
   lockedBuffer = 0;
   if ( a2 )
@@ -20712,14 +20682,14 @@ HRESULT __cdecl UploadVertexBufferData(int a1, int a2, UINT a3)
     if ( a2 > 0 )
     {
       byteOffset = 0;
-      sourcePtr = (_DWORD *)(a1 + 0x10);
+      sourcePtr = (uint32_t *)(a1 + 0x10);
       vertexCount = a2;
       do
       {
-        v6 = lockedBuffer;
-        *(_DWORD *)(lockedBuffer + byteOffset) = *sourcePtr;
-        *(_DWORD *)(v6 + byteOffset + 4) = sourcePtr[1];
-        *(_DWORD *)(v6 + byteOffset + 8) = sourcePtr[2];
+        lockedBuffer2 = lockedBuffer;
+        *(uint32_t *)(lockedBuffer + byteOffset) = *sourcePtr;
+        *(uint32_t *)(lockedBuffer2 + byteOffset + 4) = sourcePtr[1];
+        *(uint32_t *)(lockedBuffer2 + byteOffset + 8) = sourcePtr[2];
         sourcePtr += 0x11;
         byteOffset += 0xC;
         --vertexCount;
@@ -20737,7 +20707,6 @@ HRESULT __cdecl UploadVertexBufferData(int a1, int a2, UINT a3)
   dword_CECB60 += a2;
   return result;
 }
-// CECB60: using guessed type int dword_CECB60;
 
 //======================================================================
 // D3DSetStreamSource
@@ -20745,10 +20714,10 @@ HRESULT __cdecl UploadVertexBufferData(int a1, int a2, UINT a3)
 // 1.1.0 FO: 0x0052F140 | RVA: 0x0052FD40 | VA: 0x0092FD40 | code: same
 // called by: D3D_Shader24, D3D_Shader25, D3D_Shader36, D3D_Shader37
 //======================================================================
-HRESULT __cdecl D3DSetStreamSource(void *Src, int a2, UINT a3)
+HRESULT D3DSetStreamSource(void *Src, int a2, UINT a3)
 {
-  HRESULT result; // eax
-  void *v4; // [esp+4h] [ebp-4h] BYREF
+  HRESULT result;
+  void *v4;
 
   v4 = 0;
   if ( a2 )
@@ -20766,7 +20735,6 @@ HRESULT __cdecl D3DSetStreamSource(void *Src, int a2, UINT a3)
   dword_CECB60 += a2;
   return result;
 }
-// CECB60: using guessed type int dword_CECB60;
 
 //======================================================================
 // GXExt_CopyToVertexColorBuffer
@@ -20774,12 +20742,12 @@ HRESULT __cdecl D3DSetStreamSource(void *Src, int a2, UINT a3)
 // 1.1.0 FO: 0x0052F200 | RVA: 0x0052FE00 | VA: 0x0092FE00 | code: same
 // called by: D3D_Render_Textured_Primitive, D3D_Shader0, D3D_Shader10, D3D_Shader13, D3D_Shader17, D3D_Shader18, D3D_Shader19, D3D_Shader1A (+12 more)
 //======================================================================
-HRESULT __cdecl GXExt_CopyToVertexColorBuffer(int a1, int a2, UINT a3)
+HRESULT GXExt_CopyToVertexColorBuffer(int a1, int a2, UINT a3)
 {
-  int v3; // eax
-  _DWORD *v4; // ecx
-  HRESULT result; // eax
-  int v6; // [esp+4h] [ebp-4h] BYREF
+  int v3;
+  uint32_t *v4;
+  HRESULT result;
+  int v6;
 
   v6 = 0;
   if ( a2 )
@@ -20788,10 +20756,10 @@ HRESULT __cdecl GXExt_CopyToVertexColorBuffer(int a1, int a2, UINT a3)
     v3 = 0;
     if ( a2 > 0 )
     {
-      v4 = (_DWORD *)(a1 + 0x34);
+      v4 = (uint32_t *)(a1 + 0x34);
       do
       {
-        *(_DWORD *)(v6 + 4 * v3++) = *v4;
+        *(uint32_t *)(v6 + 4 * v3++) = *v4;
         v4 += 0x11;
       }
       while ( v3 < a2 );
@@ -20802,7 +20770,6 @@ HRESULT __cdecl GXExt_CopyToVertexColorBuffer(int a1, int a2, UINT a3)
   dword_CECB64 += a2;
   return result;
 }
-// CECB64: using guessed type int dword_CECB64;
 
 //======================================================================
 // SetVertexBufferData
@@ -20811,13 +20778,13 @@ HRESULT __cdecl GXExt_CopyToVertexColorBuffer(int a1, int a2, UINT a3)
 // name: LIKELY (was unnamed in the original listing)
 // called by: D3D_Shader0, D3D_Shader1, D3D_Shader2, D3D_Shader3, D3D_Shader3E, D3D_ShaderC, D3D_ShaderD
 //======================================================================
-HRESULT __cdecl SetVertexBufferData(int a1, UINT a2)
+HRESULT SetVertexBufferData(int a1, UINT a2)
 {
-  _DWORD *v2; // ecx
+  uint32_t *v2;
   HRESULT (__stdcall *Lock)(IDirect3DVertexBuffer9 *, UINT, UINT, void **, DWORD); // eax
   IDirect3DVertexBuffer9 *v4; // eax
   HRESULT result; // eax
-  _DWORD *v6; // [esp+0h] [ebp-4h] BYREF
+  uint32_t *v6; // [esp+0h] [ebp-4h] BYREF
 
   v6 = v2;
   Lock = dword_CECB50->lpVtbl->Lock;
@@ -20831,7 +20798,6 @@ HRESULT __cdecl SetVertexBufferData(int a1, UINT a2)
   return result;
 }
 // 52FED3: variable 'v2' is possibly undefined
-// CECB64: using guessed type int dword_CECB64;
 
 //======================================================================
 // GXExt_CopyToVertexTextureBuffer
@@ -20839,12 +20805,12 @@ HRESULT __cdecl SetVertexBufferData(int a1, UINT a2)
 // 1.1.0 FO: 0x0052F370 | RVA: 0x0052FF70 | VA: 0x0092FF70 | code: same
 // called by: D3D_Render_Textured_Primitive, D3D_Render_With_Dual_Texture_Shaders, D3D_Shader0, D3D_Shader1, D3D_Shader10, D3D_Shader14, D3D_Shader15, D3D_Shader17 (+40 more)
 //======================================================================
-HRESULT __cdecl GXExt_CopyToVertexTextureBuffer(int a1, int a2, UINT a3)
+HRESULT GXExt_CopyToVertexTextureBuffer(int a1, int a2, UINT a3)
 {
-  int v3; // eax
-  _DWORD *v4; // ecx
-  HRESULT result; // eax
-  int v6; // [esp+4h] [ebp-4h] BYREF
+  int v3;
+  uint32_t *v4;
+  HRESULT result;
+  int v6;
 
   v6 = 0;
   if ( a2 )
@@ -20853,11 +20819,11 @@ HRESULT __cdecl GXExt_CopyToVertexTextureBuffer(int a1, int a2, UINT a3)
     v3 = 0;
     if ( a2 > 0 )
     {
-      v4 = (_DWORD *)(a1 + 0x3C);
+      v4 = (uint32_t *)(a1 + 0x3C);
       do
       {
-        *(_DWORD *)(v6 + 8 * v3) = *v4;
-        *(_DWORD *)(v6 + 8 * v3++ + 4) = v4[1];
+        *(uint32_t *)(v6 + 8 * v3) = *v4;
+        *(uint32_t *)(v6 + 8 * v3++ + 4) = v4[1];
         v4 += 0x11;
       }
       while ( v3 < a2 );
@@ -20868,7 +20834,6 @@ HRESULT __cdecl GXExt_CopyToVertexTextureBuffer(int a1, int a2, UINT a3)
   dword_CECB68 += a2;
   return result;
 }
-// CECB68: using guessed type int dword_CECB68;
 
 //======================================================================
 // SetDualStreamVertexBuffer
@@ -20877,12 +20842,12 @@ HRESULT __cdecl GXExt_CopyToVertexTextureBuffer(int a1, int a2, UINT a3)
 // name: LIKELY (was unnamed in the original listing)
 // called by: D3D_Shader3A, D3D_Shader3B, D3D_Shader8, D3D_Shader9
 //======================================================================
-HRESULT __cdecl SetDualStreamVertexBuffer(int a1, int a2, UINT a3, UINT a4)
+HRESULT SetDualStreamVertexBuffer(int a1, int a2, UINT a3, UINT a4)
 {
-  int v4; // eax
-  _DWORD *v5; // ecx
-  HRESULT result; // eax
-  int v7; // [esp+4h] [ebp-4h] BYREF
+  int v4;
+  uint32_t *v5;
+  HRESULT result;
+  int v7;
 
   v7 = 0;
   if ( a2 )
@@ -20891,11 +20856,11 @@ HRESULT __cdecl SetDualStreamVertexBuffer(int a1, int a2, UINT a3, UINT a4)
     v4 = 0;
     if ( a2 > 0 )
     {
-      v5 = (_DWORD *)(a1 + 0x3C);
+      v5 = (uint32_t *)(a1 + 0x3C);
       do
       {
-        *(_DWORD *)(v7 + 8 * v4) = *v5;
-        *(_DWORD *)(v7 + 8 * v4++ + 4) = v5[1];
+        *(uint32_t *)(v7 + 8 * v4) = *v5;
+        *(uint32_t *)(v7 + 8 * v4++ + 4) = v5[1];
         v5 += 0x11;
       }
       while ( v4 < a2 );
@@ -20907,7 +20872,6 @@ HRESULT __cdecl SetDualStreamVertexBuffer(int a1, int a2, UINT a3, UINT a4)
   dword_CECB68 += a2;
   return result;
 }
-// CECB68: using guessed type int dword_CECB68;
 
 //======================================================================
 // UpdateVertexBuffer
@@ -20915,10 +20879,10 @@ HRESULT __cdecl SetDualStreamVertexBuffer(int a1, int a2, UINT a3, UINT a4)
 // 1.1.0 FO: 0x0052F560 | RVA: 0x00530160 | VA: 0x00930160 | code: same
 // called by: D3D_Shader24, D3D_Shader25, D3D_Shader36, D3D_Shader37
 //======================================================================
-HRESULT __cdecl UpdateVertexBuffer(void *Src, int a2, UINT a3)
+HRESULT UpdateVertexBuffer(void *Src, int a2, UINT a3)
 {
-  HRESULT result; // eax
-  void *pLockedData; // [esp+4h] [ebp-4h] BYREF
+  HRESULT result;
+  void *pLockedData;
 
   pLockedData = 0;
   if ( a2 )
@@ -20931,7 +20895,6 @@ HRESULT __cdecl UpdateVertexBuffer(void *Src, int a2, UINT a3)
   dword_CECB68 += a2;
   return result;
 }
-// CECB68: using guessed type int dword_CECB68;
 
 //======================================================================
 // SetIndexBufferData
@@ -20939,10 +20902,10 @@ HRESULT __cdecl UpdateVertexBuffer(void *Src, int a2, UINT a3)
 // 1.1.0 FO: 0x0052F620 | RVA: 0x00530220 | VA: 0x00930220 | code: same
 // called by: D3D_Shader36, D3D_Shader37
 //======================================================================
-HRESULT __cdecl SetIndexBufferData(void *indexData, int indexCount)
+HRESULT SetIndexBufferData(void *indexData, int indexCount)
 {
-  HRESULT result; // eax
-  void *lockedBuffer; // [esp+4h] [ebp-4h] BYREF
+  HRESULT result;
+  void *lockedBuffer;
 
   lockedBuffer = 0;
   if ( indexCount )
@@ -20955,7 +20918,6 @@ HRESULT __cdecl SetIndexBufferData(void *indexData, int indexCount)
   dword_CECB70 += indexCount;
   return result;
 }
-// CECB70: using guessed type int dword_CECB70;
 
 //======================================================================
 // GXMatrixIndex1u8_Impl
@@ -20963,12 +20925,11 @@ HRESULT __cdecl SetIndexBufferData(void *indexData, int indexCount)
 // 1.1.0 FO: 0x0052F6C0 | RVA: 0x005302C0 | VA: 0x009302C0 | code: same
 // called by: j_j_GXMatrixIndex1u8_Impl
 //======================================================================
-int __cdecl GXMatrixIndex1u8_Impl(unsigned __int8 a1)
+int GXMatrixIndex1u8_Impl(uint8_t a1)
 {
   g_GXMatrixIndex = a1;
   return a1;
 }
-// 82BB88: using guessed type __int16 g_GXMatrixIndex;
 
 //======================================================================
 // GXPosition3f32_Impl
@@ -20976,11 +20937,11 @@ int __cdecl GXMatrixIndex1u8_Impl(unsigned __int8 a1)
 // 1.1.0 FO: 0x0052F6E0 | RVA: 0x005302E0 | VA: 0x009302E0 | code: same
 // called by: j_j_GXPosition3f32_Impl
 //======================================================================
-void __cdecl GXPosition3f32_Impl(float x, float y, float z)
+void GXPosition3f32_Impl(float x, float y, float z)
 {
-  int v3; // eax
+  int v3;
 
-  v3 = 0x44 * (unsigned __int16)g_GX_CurPositionIdx;
+  v3 = 0x44 * (uint16_t)g_GX_CurPositionIdx;
   *(float *)((char *)&stru_87D8D0.x + v3) = x;
   *(float *)((char *)&stru_87D8D0.y + v3) = y;
   *(float *)((char *)&stru_87D8D0.z + v3) = z;
@@ -20988,9 +20949,6 @@ void __cdecl GXPosition3f32_Impl(float x, float y, float z)
   byte_CC7750 = 0;
   byte_CC7752 = 0;
 }
-// CBD88E: using guessed type __int16 g_GX_CurPositionIdx;
-// CC7750: using guessed type char byte_CC7750;
-// CC7752: using guessed type char byte_CC7752;
 
 //======================================================================
 // GXPosition3u16_Impl
@@ -20998,13 +20956,13 @@ void __cdecl GXPosition3f32_Impl(float x, float y, float z)
 // 1.1.0 FO: 0x0052F740 | RVA: 0x00530340 | VA: 0x00930340 | code: same
 // called by: j_j_GXPosition3u16_Impl
 //======================================================================
-void __cdecl GXPosition3u16_Impl(u16 x, u16 y, u16 z)
+void GXPosition3u16_Impl(u16 x, u16 y, u16 z)
 {
-  double v3; // st7
-  int v4; // eax
+  double v3;
+  int v4;
 
-  v3 = flt_CC77DC[0x2A * (unsigned __int8)g_GX_vtxfmt];
-  v4 = 0x44 * (unsigned __int16)g_GX_CurPositionIdx;
+  v3 = flt_CC77DC[0x2A * (uint8_t)g_GX_vtxfmt];
+  v4 = 0x44 * (uint16_t)g_GX_CurPositionIdx;
   *(float *)((char *)&stru_87D8D0.x + v4) = v3 * (double)x;
   *(float *)((char *)&stru_87D8D0.y + v4) = v3 * (double)y;
   *(float *)((char *)&stru_87D8D0.z + v4) = v3 * (double)z;
@@ -21012,10 +20970,6 @@ void __cdecl GXPosition3u16_Impl(u16 x, u16 y, u16 z)
   byte_CC7750 = 0;
   byte_CC7752 = 0;
 }
-// CBD88E: using guessed type __int16 g_GX_CurPositionIdx;
-// CC7750: using guessed type char byte_CC7750;
-// CC7752: using guessed type char byte_CC7752;
-// CC77DC: using guessed type float flt_CC77DC[];
 
 //======================================================================
 // GXPosition3s16_Impl
@@ -21023,13 +20977,13 @@ void __cdecl GXPosition3u16_Impl(u16 x, u16 y, u16 z)
 // 1.1.0 FO: 0x0052F7E0 | RVA: 0x005303E0 | VA: 0x009303E0 | code: same
 // called by: j_j_GXPosition3s16_Impl
 //======================================================================
-void __cdecl GXPosition3s16_Impl(s16 x, s16 y, s16 z)
+void GXPosition3s16_Impl(s16 x, s16 y, s16 z)
 {
-  double v3; // st7
-  int v4; // eax
+  double v3;
+  int v4;
 
-  v3 = flt_CC77DC[0x2A * (unsigned __int8)g_GX_vtxfmt];
-  v4 = 0x44 * (unsigned __int16)g_GX_CurPositionIdx;
+  v3 = flt_CC77DC[0x2A * (uint8_t)g_GX_vtxfmt];
+  v4 = 0x44 * (uint16_t)g_GX_CurPositionIdx;
   *(float *)((char *)&stru_87D8D0.x + v4) = v3 * (double)x;
   *(float *)((char *)&stru_87D8D0.y + v4) = v3 * (double)y;
   *(float *)((char *)&stru_87D8D0.z + v4) = v3 * (double)z;
@@ -21037,10 +20991,6 @@ void __cdecl GXPosition3s16_Impl(s16 x, s16 y, s16 z)
   byte_CC7750 = 0;
   byte_CC7752 = 0;
 }
-// CBD88E: using guessed type __int16 g_GX_CurPositionIdx;
-// CC7750: using guessed type char byte_CC7750;
-// CC7752: using guessed type char byte_CC7752;
-// CC77DC: using guessed type float flt_CC77DC[];
 
 //======================================================================
 // GXPosition3u8_Impl
@@ -21048,13 +20998,13 @@ void __cdecl GXPosition3s16_Impl(s16 x, s16 y, s16 z)
 // 1.1.0 FO: 0x0052F880 | RVA: 0x00530480 | VA: 0x00930480 | code: same
 // called by: j_j_GXPosition3u8_Impl
 //======================================================================
-void __cdecl GXPosition3u8_Impl(u8 x, u8 y, u8 z)
+void GXPosition3u8_Impl(u8 x, u8 y, u8 z)
 {
-  double v3; // st7
-  int v4; // eax
+  double v3;
+  int v4;
 
-  v3 = flt_CC77DC[0x2A * (unsigned __int8)g_GX_vtxfmt];
-  v4 = 0x44 * (unsigned __int16)g_GX_CurPositionIdx;
+  v3 = flt_CC77DC[0x2A * (uint8_t)g_GX_vtxfmt];
+  v4 = 0x44 * (uint16_t)g_GX_CurPositionIdx;
   *(float *)((char *)&stru_87D8D0.x + v4) = v3 * (double)x;
   *(float *)((char *)&stru_87D8D0.y + v4) = v3 * (double)y;
   *(float *)((char *)&stru_87D8D0.z + v4) = v3 * (double)z;
@@ -21062,10 +21012,6 @@ void __cdecl GXPosition3u8_Impl(u8 x, u8 y, u8 z)
   byte_CC7750 = 0;
   byte_CC7752 = 0;
 }
-// CBD88E: using guessed type __int16 g_GX_CurPositionIdx;
-// CC7750: using guessed type char byte_CC7750;
-// CC7752: using guessed type char byte_CC7752;
-// CC77DC: using guessed type float flt_CC77DC[];
 
 //======================================================================
 // GXPosition3s8_Impl
@@ -21073,13 +21019,13 @@ void __cdecl GXPosition3u8_Impl(u8 x, u8 y, u8 z)
 // 1.1.0 FO: 0x0052F920 | RVA: 0x00530520 | VA: 0x00930520 | code: same
 // called by: j_j_GXPosition3s8_Impl
 //======================================================================
-void __cdecl GXPosition3s8_Impl(s8 x, s8 y, s8 z)
+void GXPosition3s8_Impl(s8 x, s8 y, s8 z)
 {
-  double v3; // st7
-  int v4; // eax
+  double v3;
+  int v4;
 
-  v3 = flt_CC77DC[0x2A * (unsigned __int8)g_GX_vtxfmt];
-  v4 = 0x44 * (unsigned __int16)g_GX_CurPositionIdx;
+  v3 = flt_CC77DC[0x2A * (uint8_t)g_GX_vtxfmt];
+  v4 = 0x44 * (uint16_t)g_GX_CurPositionIdx;
   *(float *)((char *)&stru_87D8D0.x + v4) = v3 * (double)x;
   *(float *)((char *)&stru_87D8D0.y + v4) = v3 * (double)y;
   *(float *)((char *)&stru_87D8D0.z + v4) = v3 * (double)z;
@@ -21087,10 +21033,6 @@ void __cdecl GXPosition3s8_Impl(s8 x, s8 y, s8 z)
   byte_CC7750 = 0;
   byte_CC7752 = 0;
 }
-// CBD88E: using guessed type __int16 g_GX_CurPositionIdx;
-// CC7750: using guessed type char byte_CC7750;
-// CC7752: using guessed type char byte_CC7752;
-// CC77DC: using guessed type float flt_CC77DC[];
 
 //======================================================================
 // GXPosition2f32_Impl
@@ -21098,11 +21040,11 @@ void __cdecl GXPosition3s8_Impl(s8 x, s8 y, s8 z)
 // 1.1.0 FO: 0x0052F9C0 | RVA: 0x005305C0 | VA: 0x009305C0 | code: same
 // called by: j_j_GXPosition2f32_Impl
 //======================================================================
-void __cdecl GXPosition2f32_Impl(float x, float y)
+void GXPosition2f32_Impl(float x, float y)
 {
-  int v2; // eax
+  int v2;
 
-  v2 = 0x44 * (unsigned __int16)g_GX_CurPositionIdx;
+  v2 = 0x44 * (uint16_t)g_GX_CurPositionIdx;
   *(float *)((char *)&stru_87D8D0.x + v2) = x;
   *(float *)((char *)&stru_87D8D0.y + v2) = y;
   *(float *)((char *)&stru_87D8D0.z + v2) = 10.0;
@@ -21110,9 +21052,6 @@ void __cdecl GXPosition2f32_Impl(float x, float y)
   byte_CC7750 = 0;
   byte_CC7752 = 0;
 }
-// CBD88E: using guessed type __int16 g_GX_CurPositionIdx;
-// CC7750: using guessed type char byte_CC7750;
-// CC7752: using guessed type char byte_CC7752;
 
 //======================================================================
 // GXPosition2u16_Impl
@@ -21120,13 +21059,13 @@ void __cdecl GXPosition2f32_Impl(float x, float y)
 // 1.1.0 FO: 0x0052FA20 | RVA: 0x00530620 | VA: 0x00930620 | code: same
 // called by: j_j_GXPosition2u16_Impl
 //======================================================================
-void __cdecl GXPosition2u16_Impl(u16 x, u16 y)
+void GXPosition2u16_Impl(u16 x, u16 y)
 {
-  double v2; // st7
-  int v3; // eax
+  double v2;
+  int v3;
 
-  v2 = flt_CC77DC[0x2A * (unsigned __int8)g_GX_vtxfmt];
-  v3 = 0x44 * (unsigned __int16)g_GX_CurPositionIdx;
+  v2 = flt_CC77DC[0x2A * (uint8_t)g_GX_vtxfmt];
+  v3 = 0x44 * (uint16_t)g_GX_CurPositionIdx;
   *(float *)((char *)&stru_87D8D0.x + v3) = v2 * (double)x;
   *(float *)((char *)&stru_87D8D0.y + v3) = v2 * (double)y;
   *(float *)((char *)&stru_87D8D0.z + v3) = 0.0;
@@ -21134,10 +21073,6 @@ void __cdecl GXPosition2u16_Impl(u16 x, u16 y)
   byte_CC7750 = 0;
   byte_CC7752 = 0;
 }
-// CBD88E: using guessed type __int16 g_GX_CurPositionIdx;
-// CC7750: using guessed type char byte_CC7750;
-// CC7752: using guessed type char byte_CC7752;
-// CC77DC: using guessed type float flt_CC77DC[];
 
 //======================================================================
 // GXPosition2s16_Impl
@@ -21145,13 +21080,13 @@ void __cdecl GXPosition2u16_Impl(u16 x, u16 y)
 // 1.1.0 FO: 0x0052FAC0 | RVA: 0x005306C0 | VA: 0x009306C0 | code: same
 // called by: j_j_GXPosition2s16_Impl
 //======================================================================
-void __cdecl GXPosition2s16_Impl(s16 x, s16 y)
+void GXPosition2s16_Impl(s16 x, s16 y)
 {
-  double v2; // st7
-  int v3; // eax
+  double v2;
+  int v3;
 
-  v2 = flt_CC77DC[0x2A * (unsigned __int8)g_GX_vtxfmt];
-  v3 = 0x44 * (unsigned __int16)g_GX_CurPositionIdx;
+  v2 = flt_CC77DC[0x2A * (uint8_t)g_GX_vtxfmt];
+  v3 = 0x44 * (uint16_t)g_GX_CurPositionIdx;
   *(float *)((char *)&stru_87D8D0.x + v3) = v2 * (double)x;
   *(float *)((char *)&stru_87D8D0.y + v3) = v2 * (double)y;
   *(float *)((char *)&stru_87D8D0.z + v3) = 10.0;
@@ -21159,10 +21094,6 @@ void __cdecl GXPosition2s16_Impl(s16 x, s16 y)
   byte_CC7750 = 0;
   byte_CC7752 = 0;
 }
-// CBD88E: using guessed type __int16 g_GX_CurPositionIdx;
-// CC7750: using guessed type char byte_CC7750;
-// CC7752: using guessed type char byte_CC7752;
-// CC77DC: using guessed type float flt_CC77DC[];
 
 //======================================================================
 // GXPosition2u8_Impl
@@ -21170,13 +21101,13 @@ void __cdecl GXPosition2s16_Impl(s16 x, s16 y)
 // 1.1.0 FO: 0x0052FB60 | RVA: 0x00530760 | VA: 0x00930760 | code: same
 // called by: j_j_GXPosition2u8_Impl
 //======================================================================
-void __cdecl GXPosition2u8_Impl(u8 x, u8 y)
+void GXPosition2u8_Impl(u8 x, u8 y)
 {
-  double v2; // st7
-  int v3; // eax
+  double v2;
+  int v3;
 
-  v2 = flt_CC77DC[0x2A * (unsigned __int8)g_GX_vtxfmt];
-  v3 = 0x44 * (unsigned __int16)g_GX_CurPositionIdx;
+  v2 = flt_CC77DC[0x2A * (uint8_t)g_GX_vtxfmt];
+  v3 = 0x44 * (uint16_t)g_GX_CurPositionIdx;
   *(float *)((char *)&stru_87D8D0.x + v3) = v2 * (double)x;
   *(float *)((char *)&stru_87D8D0.y + v3) = v2 * (double)y;
   *(float *)((char *)&stru_87D8D0.z + v3) = 10.0;
@@ -21184,10 +21115,6 @@ void __cdecl GXPosition2u8_Impl(u8 x, u8 y)
   byte_CC7750 = 0;
   byte_CC7752 = 0;
 }
-// CBD88E: using guessed type __int16 g_GX_CurPositionIdx;
-// CC7750: using guessed type char byte_CC7750;
-// CC7752: using guessed type char byte_CC7752;
-// CC77DC: using guessed type float flt_CC77DC[];
 
 //======================================================================
 // GXPosition2s8_Impl
@@ -21195,13 +21122,13 @@ void __cdecl GXPosition2u8_Impl(u8 x, u8 y)
 // 1.1.0 FO: 0x0052FC00 | RVA: 0x00530800 | VA: 0x00930800 | code: same
 // called by: j_j_GXPosition2s8_Impl
 //======================================================================
-void __cdecl GXPosition2s8_Impl(s8 x, s8 y)
+void GXPosition2s8_Impl(s8 x, s8 y)
 {
-  double v2; // st7
-  int v3; // eax
+  double v2;
+  int v3;
 
-  v2 = flt_CC77DC[0x2A * (unsigned __int8)g_GX_vtxfmt];
-  v3 = 0x44 * (unsigned __int16)g_GX_CurPositionIdx;
+  v2 = flt_CC77DC[0x2A * (uint8_t)g_GX_vtxfmt];
+  v3 = 0x44 * (uint16_t)g_GX_CurPositionIdx;
   *(float *)((char *)&stru_87D8D0.x + v3) = v2 * (double)x;
   *(float *)((char *)&stru_87D8D0.y + v3) = v2 * (double)y;
   *(float *)((char *)&stru_87D8D0.z + v3) = 10.0;
@@ -21209,10 +21136,6 @@ void __cdecl GXPosition2s8_Impl(s8 x, s8 y)
   byte_CC7750 = 0;
   byte_CC7752 = 0;
 }
-// CBD88E: using guessed type __int16 g_GX_CurPositionIdx;
-// CC7750: using guessed type char byte_CC7750;
-// CC7752: using guessed type char byte_CC7752;
-// CC77DC: using guessed type float flt_CC77DC[];
 
 //======================================================================
 // GXNormal1x16_Impl
@@ -21220,13 +21143,11 @@ void __cdecl GXPosition2s8_Impl(s8 x, s8 y)
 // 1.1.0 FO: 0x0052FCA0 | RVA: 0x005308A0 | VA: 0x009308A0 | code: same
 // called by: j_j_GXNormal1x16_Impl
 //======================================================================
-void __cdecl GXNormal1x16_Impl(u16 idx)
+void GXNormal1x16_Impl(u16 idx)
 {
-  (*(&funcs_9308C9[5 * LOBYTE(word_CC77D8[0x54 * (unsigned __int8)g_GX_vtxfmt])]
-   + HIBYTE(word_CC77D8[0x54 * (unsigned __int8)g_GX_vtxfmt])))(idx);
+  (*(&funcs_9308C9[5 * LOBYTE(word_CC77D8[0x54 * (uint8_t)g_GX_vtxfmt])]
+   + HIBYTE(word_CC77D8[0x54 * (uint8_t)g_GX_vtxfmt])))(idx);
 }
-// 82BF60: using guessed type char (__cdecl *funcs_9308C9[10])(unsigned __int16);
-// CC77D8: using guessed type __int16 word_CC77D8[];
 
 //======================================================================
 // GXNormal1x8_Impl
@@ -21234,13 +21155,11 @@ void __cdecl GXNormal1x16_Impl(u16 idx)
 // 1.1.0 FO: 0x0052FCE0 | RVA: 0x005308E0 | VA: 0x009308E0 | code: same
 // called by: j_j_GXNormal1x8_Impl
 //======================================================================
-void __cdecl GXNormal1x8_Impl(u8 idx)
+void GXNormal1x8_Impl(u8 idx)
 {
-  (*(&funcs_9308C9[5 * LOBYTE(word_CC77D8[0x54 * (unsigned __int8)g_GX_vtxfmt])]
-   + HIBYTE(word_CC77D8[0x54 * (unsigned __int8)g_GX_vtxfmt])))(idx);
+  (*(&funcs_9308C9[5 * LOBYTE(word_CC77D8[0x54 * (uint8_t)g_GX_vtxfmt])]
+   + HIBYTE(word_CC77D8[0x54 * (uint8_t)g_GX_vtxfmt])))(idx);
 }
-// 82BF60: using guessed type char (__cdecl *funcs_9308C9[10])(unsigned __int16);
-// CC77D8: using guessed type __int16 word_CC77D8[];
 
 //======================================================================
 // GX_SetPosition3DVertex
@@ -21248,16 +21167,16 @@ void __cdecl GXNormal1x8_Impl(u8 idx)
 // 1.1.0 FO: 0x0052FD30 | RVA: 0x00530930 | VA: 0x00930930 | code: same
 // called by: nobody found
 //======================================================================
-char __cdecl GX_SetPosition3DVertex(unsigned __int16 a1)
+char GX_SetPosition3DVertex(uint16_t a1)
 {
-  unsigned __int8 *pVertexData; // ecx
-  int posIndex; // eax
-  double scale; // st7
-  char result; // al
+  uint8_t *pVertexData;
+  int posIndex;
+  double scale;
+  char result;
 
-  pVertexData = (unsigned __int8 *)dword_CBDC78 + a1 * (unsigned __int8)byte_CBDC7C;
-  posIndex = 0x44 * (unsigned __int16)g_GX_CurPositionIdx;
-  scale = flt_CC77DC[0x2A * (unsigned __int8)g_GX_vtxfmt];
+  pVertexData = (uint8_t *)dword_CBDC78 + a1 * (uint8_t)byte_CBDC7C;
+  posIndex = 0x44 * (uint16_t)g_GX_CurPositionIdx;
+  scale = flt_CC77DC[0x2A * (uint8_t)g_GX_vtxfmt];
   *(float *)((char *)&stru_87D8D0.x + posIndex) = (double)*pVertexData * scale;
   *(float *)((char *)&stru_87D8D0.y + posIndex) = scale * (double)pVertexData[1];
   *(float *)((char *)&stru_87D8D0.z + posIndex) = 10.0;
@@ -21267,11 +21186,6 @@ char __cdecl GX_SetPosition3DVertex(unsigned __int16 a1)
   byte_CC7752 = 0;
   return result;
 }
-// CBD88E: using guessed type __int16 g_GX_CurPositionIdx;
-// CBDC7C: using guessed type char byte_CBDC7C;
-// CC7750: using guessed type char byte_CC7750;
-// CC7752: using guessed type char byte_CC7752;
-// CC77DC: using guessed type float flt_CC77DC[];
 
 //======================================================================
 // GX_LoadPosition_S8_Scaled
@@ -21279,16 +21193,16 @@ char __cdecl GX_SetPosition3DVertex(unsigned __int16 a1)
 // 1.1.0 FO: 0x0052FDE0 | RVA: 0x005309E0 | VA: 0x009309E0 | code: same
 // called by: nobody found
 //======================================================================
-char __cdecl GX_LoadPosition_S8_Scaled(unsigned __int16 a1)
+char GX_LoadPosition_S8_Scaled(uint16_t a1)
 {
-  char *positionPtr; // ecx
-  int v2; // eax
-  double scaleFactor; // st7
-  char result; // al
+  char *positionPtr;
+  int v2;
+  double scaleFactor;
+  char result;
 
-  positionPtr = (char *)dword_CBDC78 + a1 * (unsigned __int8)byte_CBDC7C;
-  v2 = 0x44 * (unsigned __int16)g_GX_CurPositionIdx;
-  scaleFactor = flt_CC77DC[0x2A * (unsigned __int8)g_GX_vtxfmt];
+  positionPtr = (char *)dword_CBDC78 + a1 * (uint8_t)byte_CBDC7C;
+  v2 = 0x44 * (uint16_t)g_GX_CurPositionIdx;
+  scaleFactor = flt_CC77DC[0x2A * (uint8_t)g_GX_vtxfmt];
   *(float *)((char *)&stru_87D8D0.x + v2) = (double)*positionPtr * scaleFactor;
   *(float *)((char *)&stru_87D8D0.y + v2) = scaleFactor * (double)positionPtr[1];
   *(float *)((char *)&stru_87D8D0.z + v2) = 10.0;
@@ -21298,11 +21212,6 @@ char __cdecl GX_LoadPosition_S8_Scaled(unsigned __int16 a1)
   byte_CC7752 = 0;
   return result;
 }
-// CBD88E: using guessed type __int16 g_GX_CurPositionIdx;
-// CBDC7C: using guessed type char byte_CBDC7C;
-// CC7750: using guessed type char byte_CC7750;
-// CC7752: using guessed type char byte_CC7752;
-// CC77DC: using guessed type float flt_CC77DC[];
 
 //======================================================================
 // sub_52F820
@@ -21311,16 +21220,16 @@ char __cdecl GX_LoadPosition_S8_Scaled(unsigned __int16 a1)
 // name: UNKNOWN
 // called by: nobody found
 //======================================================================
-char __cdecl sub_52F820(unsigned __int16 a1)
+char sub_52F820(uint16_t a1)
 {
-  unsigned __int16 *v1; // ecx
-  int v2; // eax
-  double v3; // st7
-  char result; // al
+  uint16_t *v1;
+  int v2;
+  double v3;
+  char result;
 
-  v1 = (unsigned __int16 *)((char *)dword_CBDC78 + a1 * (unsigned __int8)byte_CBDC7C);
-  v2 = 0x44 * (unsigned __int16)g_GX_CurPositionIdx;
-  v3 = flt_CC77DC[0x2A * (unsigned __int8)g_GX_vtxfmt];
+  v1 = (uint16_t *)((char *)dword_CBDC78 + a1 * (uint8_t)byte_CBDC7C);
+  v2 = 0x44 * (uint16_t)g_GX_CurPositionIdx;
+  v3 = flt_CC77DC[0x2A * (uint8_t)g_GX_vtxfmt];
   *(float *)((char *)&stru_87D8D0.x + v2) = (double)*v1 * v3;
   *(float *)((char *)&stru_87D8D0.y + v2) = v3 * (double)v1[1];
   *(float *)((char *)&stru_87D8D0.z + v2) = 10.0;
@@ -21330,11 +21239,6 @@ char __cdecl sub_52F820(unsigned __int16 a1)
   byte_CC7752 = 0;
   return result;
 }
-// CBD88E: using guessed type __int16 g_GX_CurPositionIdx;
-// CBDC7C: using guessed type char byte_CBDC7C;
-// CC7750: using guessed type char byte_CC7750;
-// CC7752: using guessed type char byte_CC7752;
-// CC77DC: using guessed type float flt_CC77DC[];
 
 //======================================================================
 // sub_52F8D0
@@ -21343,16 +21247,16 @@ char __cdecl sub_52F820(unsigned __int16 a1)
 // name: UNKNOWN
 // called by: nobody found
 //======================================================================
-char __cdecl sub_52F8D0(unsigned __int16 a1)
+char sub_52F8D0(uint16_t a1)
 {
-  __int16 *v1; // ecx
-  int v2; // eax
-  double v3; // st7
-  char result; // al
+  int16_t *v1;
+  int v2;
+  double v3;
+  char result;
 
-  v1 = (__int16 *)((char *)dword_CBDC78 + a1 * (unsigned __int8)byte_CBDC7C);
-  v2 = 0x44 * (unsigned __int16)g_GX_CurPositionIdx;
-  v3 = flt_CC77DC[0x2A * (unsigned __int8)g_GX_vtxfmt];
+  v1 = (int16_t *)((char *)dword_CBDC78 + a1 * (uint8_t)byte_CBDC7C);
+  v2 = 0x44 * (uint16_t)g_GX_CurPositionIdx;
+  v3 = flt_CC77DC[0x2A * (uint8_t)g_GX_vtxfmt];
   *(float *)((char *)&stru_87D8D0.x + v2) = (double)*v1 * v3;
   *(float *)((char *)&stru_87D8D0.y + v2) = v3 * (double)v1[1];
   *(float *)((char *)&stru_87D8D0.z + v2) = 10.0;
@@ -21362,11 +21266,6 @@ char __cdecl sub_52F8D0(unsigned __int16 a1)
   byte_CC7752 = 0;
   return result;
 }
-// CBD88E: using guessed type __int16 g_GX_CurPositionIdx;
-// CBDC7C: using guessed type char byte_CBDC7C;
-// CC7750: using guessed type char byte_CC7750;
-// CC7752: using guessed type char byte_CC7752;
-// CC77DC: using guessed type float flt_CC77DC[];
 
 //======================================================================
 // GX_LoadPosition_XY32
@@ -21374,13 +21273,13 @@ char __cdecl sub_52F8D0(unsigned __int16 a1)
 // 1.1.0 FO: 0x0052FFF0 | RVA: 0x00530BF0 | VA: 0x00930BF0 | code: same
 // called by: nobody found
 //======================================================================
-char __cdecl GX_LoadPosition_XY32(unsigned __int16 a1)
+char GX_LoadPosition_XY32(uint16_t a1)
 {
-  float *positionPtr; // ecx
-  int v2; // eax
+  float *positionPtr;
+  int v2;
 
-  positionPtr = (float *)((char *)dword_CBDC78 + a1 * (unsigned __int8)byte_CBDC7C);
-  v2 = 0x44 * (unsigned __int16)g_GX_CurPositionIdx;
+  positionPtr = (float *)((char *)dword_CBDC78 + a1 * (uint8_t)byte_CBDC7C);
+  v2 = 0x44 * (uint16_t)g_GX_CurPositionIdx;
   *(float *)((char *)&stru_87D8D0.x + v2) = *positionPtr;
   *(float *)((char *)&stru_87D8D0.y + v2) = positionPtr[1];
   *(float *)((char *)&stru_87D8D0.z + v2) = 10.0;
@@ -21389,10 +21288,6 @@ char __cdecl GX_LoadPosition_XY32(unsigned __int16 a1)
   byte_CC7752 = 0;
   return 0;
 }
-// CBD88E: using guessed type __int16 g_GX_CurPositionIdx;
-// CBDC7C: using guessed type char byte_CBDC7C;
-// CC7750: using guessed type char byte_CC7750;
-// CC7752: using guessed type char byte_CC7752;
 
 //======================================================================
 // sub_52FA00
@@ -21401,16 +21296,16 @@ char __cdecl GX_LoadPosition_XY32(unsigned __int16 a1)
 // name: UNKNOWN
 // called by: nobody found
 //======================================================================
-char __cdecl sub_52FA00(unsigned __int16 a1)
+char sub_52FA00(uint16_t a1)
 {
-  unsigned __int8 *v1; // eax
-  int v2; // ecx
-  double v3; // st7
-  char result; // al
+  uint8_t *v1;
+  int v2;
+  double v3;
+  char result;
 
-  v1 = (unsigned __int8 *)dword_CBDC78 + a1 * (unsigned __int8)byte_CBDC7C;
-  v2 = 0x44 * (unsigned __int16)g_GX_CurPositionIdx;
-  v3 = flt_CC77DC[0x2A * (unsigned __int8)g_GX_vtxfmt];
+  v1 = (uint8_t *)dword_CBDC78 + a1 * (uint8_t)byte_CBDC7C;
+  v2 = 0x44 * (uint16_t)g_GX_CurPositionIdx;
+  v3 = flt_CC77DC[0x2A * (uint8_t)g_GX_vtxfmt];
   *(float *)((char *)&stru_87D8D0.x + v2) = (double)*v1 * v3;
   *(float *)((char *)&stru_87D8D0.y + v2) = (double)v1[1] * v3;
   *(float *)((char *)&stru_87D8D0.z + v2) = v3 * (double)v1[2];
@@ -21420,11 +21315,6 @@ char __cdecl sub_52FA00(unsigned __int16 a1)
   byte_CC7752 = 0;
   return result;
 }
-// CBD88E: using guessed type __int16 g_GX_CurPositionIdx;
-// CBDC7C: using guessed type char byte_CBDC7C;
-// CC7750: using guessed type char byte_CC7750;
-// CC7752: using guessed type char byte_CC7752;
-// CC77DC: using guessed type float flt_CC77DC[];
 
 //======================================================================
 // GX_LoadPosition_S8_XYZ_Scaled
@@ -21432,15 +21322,15 @@ char __cdecl sub_52FA00(unsigned __int16 a1)
 // 1.1.0 FO: 0x00530130 | RVA: 0x00530D30 | VA: 0x00930D30 | code: same
 // called by: nobody found
 //======================================================================
-char __cdecl GX_LoadPosition_S8_XYZ_Scaled(unsigned __int16 a1)
+char GX_LoadPosition_S8_XYZ_Scaled(uint16_t a1)
 {
-  char *v1; // eax
-  int v2; // ecx
-  double v3; // st7
+  char *v1;
+  int v2;
+  double v3;
 
-  v1 = (char *)dword_CBDC78 + a1 * (unsigned __int8)byte_CBDC7C;
-  v2 = 0x44 * (unsigned __int16)g_GX_CurPositionIdx;
-  v3 = flt_CC77DC[0x2A * (unsigned __int8)g_GX_vtxfmt];
+  v1 = (char *)dword_CBDC78 + a1 * (uint8_t)byte_CBDC7C;
+  v2 = 0x44 * (uint16_t)g_GX_CurPositionIdx;
+  v3 = flt_CC77DC[0x2A * (uint8_t)g_GX_vtxfmt];
   *(float *)((char *)&stru_87D8D0.x + v2) = (double)*v1 * v3;
   *(float *)((char *)&stru_87D8D0.y + v2) = (double)v1[1] * v3;
   *(float *)((char *)&stru_87D8D0.z + v2) = v3 * (double)v1[2];
@@ -21449,11 +21339,6 @@ char __cdecl GX_LoadPosition_S8_XYZ_Scaled(unsigned __int16 a1)
   byte_CC7752 = 0;
   return 0;
 }
-// CBD88E: using guessed type __int16 g_GX_CurPositionIdx;
-// CBDC7C: using guessed type char byte_CBDC7C;
-// CC7750: using guessed type char byte_CC7750;
-// CC7752: using guessed type char byte_CC7752;
-// CC77DC: using guessed type float flt_CC77DC[];
 
 //======================================================================
 // GX_LoadPosition_U16_XYZ_Scaled
@@ -21461,15 +21346,15 @@ char __cdecl GX_LoadPosition_S8_XYZ_Scaled(unsigned __int16 a1)
 // 1.1.0 FO: 0x005301F0 | RVA: 0x00530DF0 | VA: 0x00930DF0 | code: same
 // called by: nobody found
 //======================================================================
-char __cdecl GX_LoadPosition_U16_XYZ_Scaled(unsigned __int16 a1)
+char GX_LoadPosition_U16_XYZ_Scaled(uint16_t a1)
 {
-  unsigned __int16 *v1; // eax
-  int v2; // ecx
-  double v3; // st7
+  uint16_t *v1;
+  int v2;
+  double v3;
 
-  v1 = (unsigned __int16 *)((char *)dword_CBDC78 + a1 * (unsigned __int8)byte_CBDC7C);
-  v2 = 0x44 * (unsigned __int16)g_GX_CurPositionIdx;
-  v3 = flt_CC77DC[0x2A * (unsigned __int8)g_GX_vtxfmt];
+  v1 = (uint16_t *)((char *)dword_CBDC78 + a1 * (uint8_t)byte_CBDC7C);
+  v2 = 0x44 * (uint16_t)g_GX_CurPositionIdx;
+  v3 = flt_CC77DC[0x2A * (uint8_t)g_GX_vtxfmt];
   *(float *)((char *)&stru_87D8D0.x + v2) = (double)*v1 * v3;
   *(float *)((char *)&stru_87D8D0.y + v2) = (double)v1[1] * v3;
   *(float *)((char *)&stru_87D8D0.z + v2) = v3 * (double)v1[2];
@@ -21478,11 +21363,6 @@ char __cdecl GX_LoadPosition_U16_XYZ_Scaled(unsigned __int16 a1)
   byte_CC7752 = 0;
   return 0;
 }
-// CBD88E: using guessed type __int16 g_GX_CurPositionIdx;
-// CBDC7C: using guessed type char byte_CBDC7C;
-// CC7750: using guessed type char byte_CC7750;
-// CC7752: using guessed type char byte_CC7752;
-// CC77DC: using guessed type float flt_CC77DC[];
 
 //======================================================================
 // AddGX_CurPosition
@@ -21490,16 +21370,16 @@ char __cdecl GX_LoadPosition_U16_XYZ_Scaled(unsigned __int16 a1)
 // 1.1.0 FO: 0x005302B0 | RVA: 0x00530EB0 | VA: 0x00930EB0 | code: same
 // called by: nobody found
 //======================================================================
-char __cdecl AddGX_CurPosition(unsigned __int16 a1)
+char AddGX_CurPosition(uint16_t a1)
 {
-  __int16 *v1; // eax
-  int v2; // ecx
-  double v3; // st7
-  char result; // al
+  int16_t *v1;
+  int v2;
+  double v3;
+  char result;
 
-  v1 = (__int16 *)((char *)dword_CBDC78 + a1 * (unsigned __int8)byte_CBDC7C);
-  v2 = 0x44 * (unsigned __int16)g_GX_CurPositionIdx;
-  v3 = flt_CC77DC[0x2A * (unsigned __int8)g_GX_vtxfmt];
+  v1 = (int16_t *)((char *)dword_CBDC78 + a1 * (uint8_t)byte_CBDC7C);
+  v2 = 0x44 * (uint16_t)g_GX_CurPositionIdx;
+  v3 = flt_CC77DC[0x2A * (uint8_t)g_GX_vtxfmt];
   *(float *)((char *)&stru_87D8D0.x + v2) = (double)*v1 * v3;
   *(float *)((char *)&stru_87D8D0.y + v2) = (double)v1[1] * v3;
   *(float *)((char *)&stru_87D8D0.z + v2) = v3 * (double)v1[2];
@@ -21509,11 +21389,6 @@ char __cdecl AddGX_CurPosition(unsigned __int16 a1)
   byte_CC7752 = 0;
   return result;
 }
-// CBD88E: using guessed type __int16 g_GX_CurPositionIdx;
-// CBDC7C: using guessed type char byte_CBDC7C;
-// CC7750: using guessed type char byte_CC7750;
-// CC7752: using guessed type char byte_CC7752;
-// CC77DC: using guessed type float flt_CC77DC[];
 
 //======================================================================
 // sub_52FD00
@@ -21522,14 +21397,14 @@ char __cdecl AddGX_CurPosition(unsigned __int16 a1)
 // name: UNKNOWN
 // called by: nobody found
 //======================================================================
-char __cdecl sub_52FD00(unsigned __int16 a1)
+char sub_52FD00(uint16_t a1)
 {
-  float *v1; // eax
-  int v2; // ecx
-  char result; // al
+  float *v1;
+  int v2;
+  char result;
 
-  v1 = (float *)((char *)dword_CBDC78 + a1 * (unsigned __int8)byte_CBDC7C);
-  v2 = 0x44 * (unsigned __int16)g_GX_CurPositionIdx;
+  v1 = (float *)((char *)dword_CBDC78 + a1 * (uint8_t)byte_CBDC7C);
+  v2 = 0x44 * (uint16_t)g_GX_CurPositionIdx;
   *(float *)((char *)&stru_87D8D0.x + v2) = *v1;
   *(float *)((char *)&stru_87D8D0.y + v2) = v1[1];
   *(float *)((char *)&stru_87D8D0.z + v2) = v1[2];
@@ -21539,10 +21414,6 @@ char __cdecl sub_52FD00(unsigned __int16 a1)
   byte_CC7752 = 0;
   return result;
 }
-// CBD88E: using guessed type __int16 g_GX_CurPositionIdx;
-// CBDC7C: using guessed type char byte_CBDC7C;
-// CC7750: using guessed type char byte_CC7750;
-// CC7752: using guessed type char byte_CC7752;
 
 //======================================================================
 // GXNormal3f32_Impl
@@ -21550,13 +21421,13 @@ char __cdecl sub_52FD00(unsigned __int16 a1)
 // 1.1.0 FO: 0x005303E0 | RVA: 0x00530FE0 | VA: 0x00930FE0 | code: same
 // called by: j_j_GXNormal3f32_Impl
 //======================================================================
-void __cdecl GXNormal3f32_Impl(f32 x, f32 y, f32 z)
+void GXNormal3f32_Impl(f32 x, f32 y, f32 z)
 {
-  char v3; // cl
-  int v4; // eax
+  char v3;
+  int v4;
 
   v3 = byte_CC7752;
-  v4 = 0x44 * (unsigned __int16)g_GX_CurNormalIdx + 0xC * (unsigned __int8)byte_CC7752;
+  v4 = 0x44 * (uint16_t)g_GX_CurNormalIdx + 0xC * (uint8_t)byte_CC7752;
   *(f32 *)((char *)&stru_87D8E0.x + v4) = x;
   *(f32 *)((char *)&stru_87D8E0.y + v4) = y;
   *(f32 *)((char *)&stru_87D8E0.z + v4) = z;
@@ -21564,8 +21435,6 @@ void __cdecl GXNormal3f32_Impl(f32 x, f32 y, f32 z)
     ++g_GX_CurNormalIdx;
   byte_CC7752 = v3 + 1;
 }
-// CBD892: using guessed type __int16 g_GX_CurNormalIdx;
-// CC7752: using guessed type char byte_CC7752;
 
 //======================================================================
 // GXNormal3s16_Impl
@@ -21573,15 +21442,15 @@ void __cdecl GXNormal3f32_Impl(f32 x, f32 y, f32 z)
 // 1.1.0 FO: 0x00530450 | RVA: 0x00531050 | VA: 0x00931050 | code: same
 // called by: j_j_GXNormal3s16_Impl
 //======================================================================
-void __cdecl GXNormal3s16_Impl(s16 x, s16 y, s16 z)
+void GXNormal3s16_Impl(s16 x, s16 y, s16 z)
 {
-  char v3; // cl
-  double v4; // st7
-  int v5; // eax
+  char v3;
+  double v4;
+  int v5;
 
   v3 = byte_CC7752;
-  v4 = flt_CC77E4[0x2A * (unsigned __int8)g_GX_vtxfmt];
-  v5 = 0x44 * (unsigned __int16)g_GX_CurNormalIdx + 0xC * (unsigned __int8)byte_CC7752;
+  v4 = flt_CC77E4[0x2A * (uint8_t)g_GX_vtxfmt];
+  v5 = 0x44 * (uint16_t)g_GX_CurNormalIdx + 0xC * (uint8_t)byte_CC7752;
   *(float *)((char *)&stru_87D8E0.x + v5) = v4 * (double)x;
   *(float *)((char *)&stru_87D8E0.y + v5) = v4 * (double)y;
   *(float *)((char *)&stru_87D8E0.z + v5) = v4 * (double)z;
@@ -21589,9 +21458,6 @@ void __cdecl GXNormal3s16_Impl(s16 x, s16 y, s16 z)
     ++g_GX_CurNormalIdx;
   byte_CC7752 = v3 + 1;
 }
-// CBD892: using guessed type __int16 g_GX_CurNormalIdx;
-// CC7752: using guessed type char byte_CC7752;
-// CC77E4: using guessed type float flt_CC77E4[];
 
 //======================================================================
 // GXNormal3s8_Impl
@@ -21599,15 +21465,15 @@ void __cdecl GXNormal3s16_Impl(s16 x, s16 y, s16 z)
 // 1.1.0 FO: 0x00530510 | RVA: 0x00531110 | VA: 0x00931110 | code: same
 // called by: j_j_GXNormal3s8_Impl
 //======================================================================
-void __cdecl GXNormal3s8_Impl(s8 x, s8 y, s8 z)
+void GXNormal3s8_Impl(s8 x, s8 y, s8 z)
 {
-  char v3; // cl
-  double v4; // st7
-  int v5; // eax
+  char v3;
+  double v4;
+  int v5;
 
   v3 = byte_CC7752;
-  v4 = flt_CC77E4[0x2A * (unsigned __int8)g_GX_vtxfmt];
-  v5 = 0x44 * (unsigned __int16)g_GX_CurNormalIdx + 0xC * (unsigned __int8)byte_CC7752;
+  v4 = flt_CC77E4[0x2A * (uint8_t)g_GX_vtxfmt];
+  v5 = 0x44 * (uint16_t)g_GX_CurNormalIdx + 0xC * (uint8_t)byte_CC7752;
   *(float *)((char *)&stru_87D8E0.x + v5) = v4 * (double)x;
   *(float *)((char *)&stru_87D8E0.y + v5) = v4 * (double)y;
   *(float *)((char *)&stru_87D8E0.z + v5) = v4 * (double)z;
@@ -21615,9 +21481,6 @@ void __cdecl GXNormal3s8_Impl(s8 x, s8 y, s8 z)
     ++g_GX_CurNormalIdx;
   byte_CC7752 = v3 + 1;
 }
-// CBD892: using guessed type __int16 g_GX_CurNormalIdx;
-// CC7752: using guessed type char byte_CC7752;
-// CC77E4: using guessed type float flt_CC77E4[];
 
 //======================================================================
 // GX_CallVertexFunction
@@ -21628,10 +21491,9 @@ void __cdecl GXNormal3s8_Impl(s8 x, s8 y, s8 z)
 //======================================================================
 int GX_CallVertexFunction()
 {
-  return ((int (*)(void))dword_82BF88[5 * *((unsigned __int8 *)&unk_CC77E0 + 0xA8 * (unsigned __int8)g_GX_vtxfmt)
-                                    + *((unsigned __int8 *)&unk_CC77E0 + 0xA8 * (unsigned __int8)g_GX_vtxfmt + 1)])();
+  return ((int (*)(void))dword_82BF88[5 * *((uint8_t *)&unk_CC77E0 + 0xA8 * (uint8_t)g_GX_vtxfmt)
+                                    + *((uint8_t *)&unk_CC77E0 + 0xA8 * (uint8_t)g_GX_vtxfmt + 1)])();
 }
-// 82BF88: using guessed type int dword_82BF88[];
 
 //======================================================================
 // sub_52FFA0
@@ -21640,22 +21502,22 @@ int GX_CallVertexFunction()
 // name: UNKNOWN
 // called by: nobody found
 //======================================================================
-int __cdecl sub_52FFA0(unsigned __int16 a1)
+int sub_52FFA0(uint16_t a1)
 {
-  void **v1; // ecx
-  char *v2; // eax
-  char v3; // dl
-  int v4; // ecx
-  int result; // eax
-  float v6; // [esp+4h] [ebp-4h]
+  void **v1;
+  char *v2;
+  char v3;
+  int v4;
+  int result;
+  float v6;
 
-  v6 = flt_CC77E4[0x2A * (unsigned __int8)g_GX_vtxfmt];
+  v6 = flt_CC77E4[0x2A * (uint8_t)g_GX_vtxfmt];
   v1 = &dword_CBDC80;
   if ( !BYTE2(dword_CC7250) )
     v1 = (void **)&unk_CBDCF8;
-  v2 = (char *)*v1 + a1 * *((unsigned __int8 *)v1 + 4);
+  v2 = (char *)*v1 + a1 * *((uint8_t *)v1 + 4);
   v3 = byte_CC7752;
-  v4 = 0x44 * (unsigned __int16)g_GX_CurNormalIdx + 0xC * (unsigned __int8)byte_CC7752;
+  v4 = 0x44 * (uint16_t)g_GX_CurNormalIdx + 0xC * (uint8_t)byte_CC7752;
   *(float *)((char *)&stru_87D8E0.x + v4) = (double)*v2 * v6;
   *(float *)((char *)&stru_87D8E0.y + v4) = (double)v2[1] * v6;
   result = v2[2];
@@ -21665,10 +21527,6 @@ int __cdecl sub_52FFA0(unsigned __int16 a1)
   byte_CC7752 = v3 + 1;
   return result;
 }
-// CBD892: using guessed type __int16 g_GX_CurNormalIdx;
-// CC7250: using guessed type int dword_CC7250;
-// CC7752: using guessed type char byte_CC7752;
-// CC77E4: using guessed type float flt_CC77E4[];
 
 //======================================================================
 // SetVertexNormal
@@ -21676,22 +21534,22 @@ int __cdecl sub_52FFA0(unsigned __int16 a1)
 // 1.1.0 FO: 0x005306F0 | RVA: 0x005312F0 | VA: 0x009312F0 | code: same
 // called by: nobody found
 //======================================================================
-int __cdecl SetVertexNormal(unsigned __int16 a1)
+int SetVertexNormal(uint16_t a1)
 {
-  void **pNormalData; // ecx
-  __int16 *pNormalValues; // eax
-  char v3; // dl
-  int v4; // ecx
-  int result; // eax
-  float scaleFactor; // [esp+4h] [ebp-4h]
+  void **pNormalData;
+  int16_t *pNormalValues;
+  char v3;
+  int v4;
+  int result;
+  float scaleFactor;
 
-  scaleFactor = flt_CC77E4[0x2A * (unsigned __int8)g_GX_vtxfmt];
+  scaleFactor = flt_CC77E4[0x2A * (uint8_t)g_GX_vtxfmt];
   pNormalData = &dword_CBDC80;
   if ( !BYTE2(dword_CC7250) )
     pNormalData = (void **)&unk_CBDCF8;
-  pNormalValues = (__int16 *)((char *)*pNormalData + a1 * *((unsigned __int8 *)pNormalData + 4));
+  pNormalValues = (int16_t *)((char *)*pNormalData + a1 * *((uint8_t *)pNormalData + 4));
   v3 = byte_CC7752;
-  v4 = 0x44 * (unsigned __int16)g_GX_CurNormalIdx + 0xC * (unsigned __int8)byte_CC7752;
+  v4 = 0x44 * (uint16_t)g_GX_CurNormalIdx + 0xC * (uint8_t)byte_CC7752;
   *(float *)((char *)&stru_87D8E0.x + v4) = (double)*pNormalValues * scaleFactor;
   *(float *)((char *)&stru_87D8E0.y + v4) = (double)pNormalValues[1] * scaleFactor;
   result = pNormalValues[2];
@@ -21701,10 +21559,6 @@ int __cdecl SetVertexNormal(unsigned __int16 a1)
   byte_CC7752 = v3 + 1;
   return result;
 }
-// CBD892: using guessed type __int16 g_GX_CurNormalIdx;
-// CC7250: using guessed type int dword_CC7250;
-// CC7752: using guessed type char byte_CC7752;
-// CC77E4: using guessed type float flt_CC77E4[];
 
 //======================================================================
 // sub_530160
@@ -21713,21 +21567,21 @@ int __cdecl SetVertexNormal(unsigned __int16 a1)
 // name: UNKNOWN
 // called by: nobody found
 //======================================================================
-float *__cdecl sub_530160(unsigned __int16 a1)
+float *sub_530160(uint16_t a1)
 {
-  void **v1; // ecx
-  float *result; // eax
-  char v3; // dl
-  int v4; // ecx
-  float v5; // [esp+4h] [ebp-4h]
+  void **v1;
+  float *result;
+  char v3;
+  int v4;
+  float v5;
 
-  v5 = flt_CC77E4[0x2A * (unsigned __int8)g_GX_vtxfmt];
+  v5 = flt_CC77E4[0x2A * (uint8_t)g_GX_vtxfmt];
   v1 = &dword_CBDC80;
   if ( !BYTE2(dword_CC7250) )
     v1 = (void **)&unk_CBDCF8;
-  result = (float *)((char *)*v1 + a1 * *((unsigned __int8 *)v1 + 4));
+  result = (float *)((char *)*v1 + a1 * *((uint8_t *)v1 + 4));
   v3 = byte_CC7752;
-  v4 = 0x44 * (unsigned __int16)g_GX_CurNormalIdx + 0xC * (unsigned __int8)byte_CC7752;
+  v4 = 0x44 * (uint16_t)g_GX_CurNormalIdx + 0xC * (uint8_t)byte_CC7752;
   *(float *)((char *)&stru_87D8E0.x + v4) = *result * v5;
   *(float *)((char *)&stru_87D8E0.y + v4) = result[1] * v5;
   *(float *)((char *)&stru_87D8E0.z + v4) = v5 * result[2];
@@ -21736,10 +21590,6 @@ float *__cdecl sub_530160(unsigned __int16 a1)
   byte_CC7752 = v3 + 1;
   return result;
 }
-// CBD892: using guessed type __int16 g_GX_CurNormalIdx;
-// CC7250: using guessed type int dword_CC7250;
-// CC7752: using guessed type char byte_CC7752;
-// CC77E4: using guessed type float flt_CC77E4[];
 
 //======================================================================
 // CallVertexFunction
@@ -21748,15 +21598,14 @@ float *__cdecl sub_530160(unsigned __int16 a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: wrap_CallVertexFunction_5527A0
 //======================================================================
-int __cdecl CallVertexFunction(unsigned __int8 a1)
+int CallVertexFunction(uint8_t a1)
 {
-  return ((int (__cdecl *)(_DWORD))dword_82BF88[5
-                                              * *((unsigned __int8 *)&unk_CC77E0 + 0xA8 * (unsigned __int8)g_GX_vtxfmt)
-                                              + *((unsigned __int8 *)&unk_CC77E0
-                                                + 0xA8 * (unsigned __int8)g_GX_vtxfmt
+  return ((int (__cdecl *)(uint32_t))dword_82BF88[5
+                                              * *((uint8_t *)&unk_CC77E0 + 0xA8 * (uint8_t)g_GX_vtxfmt)
+                                              + *((uint8_t *)&unk_CC77E0
+                                                + 0xA8 * (uint8_t)g_GX_vtxfmt
                                                 + 1)])(a1);
 }
-// 82BF88: using guessed type int dword_82BF88[];
 
 //======================================================================
 // Process_Function_5314F0
@@ -21764,13 +21613,13 @@ int __cdecl CallVertexFunction(unsigned __int8 a1)
 // 1.1.0 FO: 0x005308F0 | RVA: 0x005314F0 | VA: 0x009314F0 | code: same
 // called by: GXColor1x16_Impl, GXColor3u8_Impl, GXColor4u8_Impl, GXSetRenderAndClearData
 //======================================================================
-unsigned int __cdecl Process_Function_5314F0(int a1, int a2, int a3, int a4)
+uint32_t Process_Function_5314F0(int a1, int a2, int a3, int a4)
 {
-  int v4; // eax
-  int v5; // esi
-  int v6; // edx
-  int *v7; // ecx
-  unsigned int result; // eax
+  int v4;
+  int v5;
+  int v6;
+  int *v7;
+  uint32_t result;
 
   v4 = a1;
   if ( a1 <= 0xFF )
@@ -21808,8 +21657,6 @@ unsigned int __cdecl Process_Function_5314F0(int a1, int a2, int a3, int a4)
   *v7 = result;
   return result;
 }
-// 87D904: using guessed type int dwGxBackColor[];
-// CC7750: using guessed type char byte_CC7750;
 
 //======================================================================
 // GXColor4u8_Impl
@@ -21817,13 +21664,13 @@ unsigned int __cdecl Process_Function_5314F0(int a1, int a2, int a3, int a4)
 // 1.1.0 FO: 0x00530990 | RVA: 0x00531590 | VA: 0x00931590 | code: same
 // called by: GXColor1u16_Impl, GXColor1u32_Impl, j_j_GXColor4u8_Impl
 //======================================================================
-int *__cdecl GXColor4u8_Impl(unsigned __int8 a1, unsigned __int8 a2, unsigned __int8 a3, unsigned __int8 a4)
+int *GXColor4u8_Impl(uint8_t a1, uint8_t a2, uint8_t a3, uint8_t a4)
 {
-  int v4; // edi
-  int *result; // eax
+  int v4;
+  int *result;
 
-  v4 = (unsigned __int16)g_GX_CurColorIdx;
-  Process_Function_5314F0(a1, a2, a3, (unsigned __int16)g_GX_CurColorIdx);
+  v4 = (uint16_t)g_GX_CurColorIdx;
+  Process_Function_5314F0(a1, a2, a3, (uint16_t)g_GX_CurColorIdx);
   result = &dwGxBackColor[0x11 * v4];
   *result = (a4 << 0x18) | *result & 0xFFFFFF;
   ++g_GX_CurColorIdx;
@@ -21831,8 +21678,6 @@ int *__cdecl GXColor4u8_Impl(unsigned __int8 a1, unsigned __int8 a2, unsigned __
 }
 // 5315BA: conditional instruction was optimized away because esi.4<100u
 // 5315C6: conditional instruction was optimized away because esi.4<100u
-// 87D904: using guessed type int dwGxBackColor[];
-// CBD890: using guessed type __int16 g_GX_CurColorIdx;
 
 //======================================================================
 // GXColor3u8_Impl
@@ -21840,15 +21685,14 @@ int *__cdecl GXColor4u8_Impl(unsigned __int8 a1, unsigned __int8 a2, unsigned __
 // 1.1.0 FO: 0x00530A20 | RVA: 0x00531620 | VA: 0x00931620 | code: same
 // called by: j_j_GXColor3u8_Impl
 //======================================================================
-int __cdecl GXColor3u8_Impl(unsigned __int8 a1, unsigned __int8 a2, unsigned __int8 a3)
+int GXColor3u8_Impl(uint8_t a1, uint8_t a2, uint8_t a3)
 {
-  int result; // eax
+  int result;
 
-  result = Process_Function_5314F0(a1, a2, a3, (unsigned __int16)g_GX_CurColorIdx);
+  result = Process_Function_5314F0(a1, a2, a3, (uint16_t)g_GX_CurColorIdx);
   ++g_GX_CurColorIdx;
   return result;
 }
-// CBD890: using guessed type __int16 g_GX_CurColorIdx;
 
 //======================================================================
 // GXColor1u32_Impl
@@ -21856,13 +21700,13 @@ int __cdecl GXColor3u8_Impl(unsigned __int8 a1, unsigned __int8 a2, unsigned __i
 // 1.1.0 FO: 0x00530A60 | RVA: 0x00531660 | VA: 0x00931660 | code: same
 // called by: j_j_GXColor1u32_Impl, uses_C_MTXOrtho_GXSetProjection_Impl_53C3C0
 //======================================================================
-void __cdecl GXColor1u32_Impl(int a1)
+void GXColor1u32_Impl(int a1)
 {
-  if ( byte_CC7790[0xA8 * (unsigned __int8)g_GX_vtxfmt + 0x59 + 8 * (unsigned __int8)byte_CC7750] == 2 )
+  if ( byte_CC7790[0xA8 * (uint8_t)g_GX_vtxfmt + 0x59 + 8 * (uint8_t)byte_CC7750] == 2 )
   {
     GXColor4u8_Impl(HIBYTE(a1), BYTE2(a1), BYTE1(a1), 0xFFu);
   }
-  else if ( byte_CC7790[0xA8 * (unsigned __int8)g_GX_vtxfmt + 0x59 + 8 * (unsigned __int8)byte_CC7750] == 5 )
+  else if ( byte_CC7790[0xA8 * (uint8_t)g_GX_vtxfmt + 0x59 + 8 * (uint8_t)byte_CC7750] == 5 )
   {
     GXColor4u8_Impl(HIBYTE(a1), BYTE2(a1), BYTE1(a1), a1);
   }
@@ -21870,10 +21714,9 @@ void __cdecl GXColor1u32_Impl(int a1)
   {
     OSReport(
       aGxcolor1u32,
-      (unsigned __int8)byte_CC7790[0xA8 * (unsigned __int8)g_GX_vtxfmt + 0x59 + 8 * (unsigned __int8)byte_CC7750]);
+      (uint8_t)byte_CC7790[0xA8 * (uint8_t)g_GX_vtxfmt + 0x59 + 8 * (uint8_t)byte_CC7750]);
   }
 }
-// CC7750: using guessed type char byte_CC7750;
 
 //======================================================================
 // GXColor1u16_Impl
@@ -21881,11 +21724,11 @@ void __cdecl GXColor1u32_Impl(int a1)
 // 1.1.0 FO: 0x00530AE0 | RVA: 0x005316E0 | VA: 0x009316E0 | code: same
 // called by: j_j_GXColor1u16_Impl
 //======================================================================
-void __cdecl GXColor1u16_Impl(unsigned int a1)
+void GXColor1u16_Impl(uint32_t a1)
 {
-  unsigned __int8 v1; // al
+  uint8_t v1;
 
-  v1 = byte_CC7790[0xA8 * (unsigned __int8)g_GX_vtxfmt + 0x59 + 8 * (unsigned __int8)byte_CC7750];
+  v1 = byte_CC7790[0xA8 * (uint8_t)g_GX_vtxfmt + 0x59 + 8 * (uint8_t)byte_CC7750];
   if ( v1 )
   {
     if ( v1 == 3 )
@@ -21898,7 +21741,6 @@ void __cdecl GXColor1u16_Impl(unsigned int a1)
     GXColor4u8_Impl(BYTE1(a1) & 0xF8, (a1 >> 3) & 0xFC, 8 * a1, 0xFFu);
   }
 }
-// CC7750: using guessed type char byte_CC7750;
 
 //======================================================================
 // GXColor1x16_Impl
@@ -21906,64 +21748,64 @@ void __cdecl GXColor1u16_Impl(unsigned int a1)
 // 1.1.0 FO: 0x00530BB0 | RVA: 0x005317B0 | VA: 0x009317B0 | code: same
 // called by: j_j_GXColor1x16_Impl, j_j_GXColor1x16_Impl_0
 //======================================================================
-int *__cdecl GXColor1x16_Impl(unsigned __int16 a1)
+int *GXColor1x16_Impl(uint16_t a1)
 {
-  unsigned int v1; // edx
-  unsigned __int16 *v2; // eax
-  unsigned __int8 v3; // bl
-  unsigned __int8 v4; // dl
-  unsigned __int8 v5; // al
-  char v6; // cl
-  char v7; // al
-  unsigned int v8; // ecx
-  unsigned __int8 v9; // cl
-  int v10; // edi
-  int v11; // esi
-  int *result; // eax
-  unsigned __int8 v13; // [esp+17h] [ebp+Bh]
+  uint32_t v1;
+  uint16_t *v2;
+  uint8_t v3;
+  uint8_t v4;
+  uint8_t v5;
+  char v6;
+  char v7;
+  uint32_t v8;
+  uint8_t v9;
+  int v10;
+  int v11;
+  int *result;
+  uint8_t v13;
 
-  v1 = 8 * (unsigned __int8)byte_CC7750;
-  v2 = (unsigned __int16 *)(dword_CBDC88[v1 / 4] + a1 * (unsigned __int8)byte_CBDC8C[v1]);
-  switch ( byte_CC7790[0xA8 * (unsigned __int8)g_GX_vtxfmt + 0x59 + v1] )
+  v1 = 8 * (uint8_t)byte_CC7750;
+  v2 = (uint16_t *)(dword_CBDC88[v1 / 4] + a1 * (uint8_t)byte_CBDC8C[v1]);
+  switch ( byte_CC7790[0xA8 * (uint8_t)g_GX_vtxfmt + 0x59 + v1] )
   {
     case 0:
       v13 = (*v2 >> 3) & 0xFC;
       v3 = HIBYTE(*v2) & 0xF8;
-      v4 = 8 * *(_BYTE *)v2;
+      v4 = 8 * *(uint8_t *)v2;
       v5 = 0xFF;
       break;
     case 1:
-      v3 = *(_BYTE *)v2;
-      v4 = *((_BYTE *)v2 + 2);
-      v13 = *((_BYTE *)v2 + 1);
+      v3 = *(uint8_t *)v2;
+      v4 = *((uint8_t *)v2 + 2);
+      v13 = *((uint8_t *)v2 + 1);
       v5 = 0xFF;
       break;
     case 2:
-      v3 = *(_BYTE *)v2;
-      v13 = *((_BYTE *)v2 + 1);
-      v4 = *((_BYTE *)v2 + 2);
+      v3 = *(uint8_t *)v2;
+      v13 = *((uint8_t *)v2 + 1);
+      v4 = *((uint8_t *)v2 + 2);
       v5 = 0xFF;
       break;
     case 3:
-      v6 = *(_BYTE *)v2;
-      v7 = *((_BYTE *)v2 + 1);
+      v6 = *(uint8_t *)v2;
+      v7 = *((uint8_t *)v2 + 1);
       v3 = v6 & 0xF0;
       v4 = v7 & 0xF0;
       v13 = 0x10 * v6;
       v5 = 0x10 * v7;
       break;
     case 4:
-      v8 = *((unsigned __int8 *)v2 + 2) | ((*((unsigned __int8 *)v2 + 1) | (*(unsigned __int8 *)v2 << 8)) << 8);
+      v8 = *((uint8_t *)v2 + 2) | ((*((uint8_t *)v2 + 1) | (*(uint8_t *)v2 << 8)) << 8);
       v3 = BYTE2(v8) & 0xFC;
       v4 = (v8 >> 4) & 0xFC;
       v13 = (v8 >> 0xA) & 0xFC;
-      v5 = 4 * *((_BYTE *)v2 + 2);
+      v5 = 4 * *((uint8_t *)v2 + 2);
       break;
     case 5:
-      v9 = *((_BYTE *)v2 + 1);
-      v3 = *(_BYTE *)v2;
-      v4 = *((_BYTE *)v2 + 2);
-      v5 = *((_BYTE *)v2 + 3);
+      v9 = *((uint8_t *)v2 + 1);
+      v3 = *(uint8_t *)v2;
+      v4 = *((uint8_t *)v2 + 2);
+      v5 = *((uint8_t *)v2 + 3);
       v13 = v9;
       break;
     default:
@@ -21971,16 +21813,16 @@ int *__cdecl GXColor1x16_Impl(unsigned __int16 a1)
         "src\\Hap\\XBOX360\\gx.cpp",
         0x2017,
         aGxcolor1x16Err,
-        (unsigned __int8)byte_CC7790[0xA8 * (unsigned __int8)g_GX_vtxfmt + 0x59 + v1]);
+        (uint8_t)byte_CC7790[0xA8 * (uint8_t)g_GX_vtxfmt + 0x59 + v1]);
       v5 = 0;
       v4 = 0;
       v13 = 0;
       v3 = 0;
       break;
   }
-  v10 = (unsigned __int16)g_GX_CurColorIdx;
+  v10 = (uint16_t)g_GX_CurColorIdx;
   v11 = v5;
-  Process_Function_5314F0(v3, v13, v4, (unsigned __int16)g_GX_CurColorIdx);
+  Process_Function_5314F0(v3, v13, v4, (uint16_t)g_GX_CurColorIdx);
   result = &dwGxBackColor[0x11 * v10];
   *result = (v11 << 0x18) | *result & 0xFFFFFF;
   ++g_GX_CurColorIdx;
@@ -21988,11 +21830,6 @@ int *__cdecl GXColor1x16_Impl(unsigned __int16 a1)
 }
 // 5318ED: conditional instruction was optimized away because esi.4<100u
 // 5318F9: conditional instruction was optimized away because esi.4<100u
-// C842: using guessed type int j_OSPanic_nullsub(_DWORD, _DWORD, const char *, ...);
-// 87D904: using guessed type int dwGxBackColor[];
-// CBD890: using guessed type __int16 g_GX_CurColorIdx;
-// CBDC88: using guessed type int dword_CBDC88[];
-// CC7750: using guessed type char byte_CC7750;
 
 //======================================================================
 // j_j_GXColor1x16_Impl_0
@@ -22000,7 +21837,7 @@ int *__cdecl GXColor1x16_Impl(unsigned __int16 a1)
 // 1.1.0 FO: 0x00530DB0 | RVA: 0x005319B0 | VA: 0x009319B0 | code: same
 // called by: j_j_j_j_GXColor1x16_Impl_0
 //======================================================================
-int *__cdecl j_j_GXColor1x16_Impl_0(unsigned __int8 a1)
+int *j_j_GXColor1x16_Impl_0(uint8_t a1)
 {
   return GXColor1x16_Impl(a1);
 }
@@ -22011,18 +21848,15 @@ int *__cdecl j_j_GXColor1x16_Impl_0(unsigned __int8 a1)
 // 1.1.0 FO: 0x00530DD0 | RVA: 0x005319D0 | VA: 0x009319D0 | code: same
 // called by: j_j_GXTexCoord2f32_Impl
 //======================================================================
-void __cdecl GXTexCoord2f32_Impl(f32 s, f32 t)
+void GXTexCoord2f32_Impl(f32 s, f32 t)
 {
-  int v2; // eax
+  int v2;
 
-  v2 = 0x11 * (unsigned __int16)g_GX_CurTexCoordIdx;
+  v2 = 0x11 * (uint16_t)g_GX_CurTexCoordIdx;
   GTexCoordX[v2] = s;
   GTexCoordY[v2] = t;
   ++g_GX_CurTexCoordIdx;
 }
-// 87D90C: using guessed type float GTexCoordX[];
-// 87D910: using guessed type float GTexCoordY[];
-// CBD894: using guessed type __int16 g_GX_CurTexCoordIdx;
 
 //======================================================================
 // GXTexCoord2u16_Impl
@@ -22030,18 +21864,15 @@ void __cdecl GXTexCoord2f32_Impl(f32 s, f32 t)
 // 1.1.0 FO: 0x00530E10 | RVA: 0x00531A10 | VA: 0x00931A10 | code: same
 // called by: j_j_GXTexCoord2u16_Impl
 //======================================================================
-void __cdecl GXTexCoord2u16_Impl(u16 s, u16 t)
+void GXTexCoord2u16_Impl(u16 s, u16 t)
 {
-  int v2; // eax
+  int v2;
 
-  v2 = 0x11 * (unsigned __int16)g_GX_CurTexCoordIdx;
+  v2 = 0x11 * (uint16_t)g_GX_CurTexCoordIdx;
   GTexCoordX[v2] = (float)s;
   GTexCoordY[v2] = (float)t;
   ++g_GX_CurTexCoordIdx;
 }
-// 87D90C: using guessed type float GTexCoordX[];
-// 87D910: using guessed type float GTexCoordY[];
-// CBD894: using guessed type __int16 g_GX_CurTexCoordIdx;
 
 //======================================================================
 // GXTexCoord2s16_Impl
@@ -22049,18 +21880,15 @@ void __cdecl GXTexCoord2u16_Impl(u16 s, u16 t)
 // 1.1.0 FO: 0x00530E60 | RVA: 0x00531A60 | VA: 0x00931A60 | code: same
 // called by: j_j_GXTexCoord2s16_Impl
 //======================================================================
-void __cdecl GXTexCoord2s16_Impl(s16 s, s16 t)
+void GXTexCoord2s16_Impl(s16 s, s16 t)
 {
-  int v2; // eax
+  int v2;
 
-  v2 = 0x11 * (unsigned __int16)g_GX_CurTexCoordIdx;
+  v2 = 0x11 * (uint16_t)g_GX_CurTexCoordIdx;
   GTexCoordX[v2] = (float)s;
   GTexCoordY[v2] = (float)t;
   ++g_GX_CurTexCoordIdx;
 }
-// 87D90C: using guessed type float GTexCoordX[];
-// 87D910: using guessed type float GTexCoordY[];
-// CBD894: using guessed type __int16 g_GX_CurTexCoordIdx;
 
 //======================================================================
 // GXTexCoord2u8_Impl
@@ -22068,18 +21896,15 @@ void __cdecl GXTexCoord2s16_Impl(s16 s, s16 t)
 // 1.1.0 FO: 0x00530EB0 | RVA: 0x00531AB0 | VA: 0x00931AB0 | code: same
 // called by: j_j_GXTexCoord2u8_Impl
 //======================================================================
-void __cdecl GXTexCoord2u8_Impl(u8 s, u8 t)
+void GXTexCoord2u8_Impl(u8 s, u8 t)
 {
-  int v2; // eax
+  int v2;
 
-  v2 = 0x11 * (unsigned __int16)g_GX_CurTexCoordIdx;
+  v2 = 0x11 * (uint16_t)g_GX_CurTexCoordIdx;
   GTexCoordX[v2] = (float)s;
   GTexCoordY[v2] = (float)t;
   ++g_GX_CurTexCoordIdx;
 }
-// 87D90C: using guessed type float GTexCoordX[];
-// 87D910: using guessed type float GTexCoordY[];
-// CBD894: using guessed type __int16 g_GX_CurTexCoordIdx;
 
 //======================================================================
 // GXTexCoord2s8_Impl
@@ -22087,18 +21912,15 @@ void __cdecl GXTexCoord2u8_Impl(u8 s, u8 t)
 // 1.1.0 FO: 0x00530F00 | RVA: 0x00531B00 | VA: 0x00931B00 | code: same
 // called by: j_j_GXTexCoord2s8_Impl
 //======================================================================
-void __cdecl GXTexCoord2s8_Impl(s8 s, s8 t)
+void GXTexCoord2s8_Impl(s8 s, s8 t)
 {
-  int v2; // eax
+  int v2;
 
-  v2 = 0x11 * (unsigned __int16)g_GX_CurTexCoordIdx;
+  v2 = 0x11 * (uint16_t)g_GX_CurTexCoordIdx;
   GTexCoordX[v2] = (float)s;
   GTexCoordY[v2] = (float)t;
   ++g_GX_CurTexCoordIdx;
 }
-// 87D90C: using guessed type float GTexCoordX[];
-// 87D910: using guessed type float GTexCoordY[];
-// CBD894: using guessed type __int16 g_GX_CurTexCoordIdx;
 
 //======================================================================
 // GXTexCoord1f32_Impl
@@ -22106,18 +21928,15 @@ void __cdecl GXTexCoord2s8_Impl(s8 s, s8 t)
 // 1.1.0 FO: 0x00530F50 | RVA: 0x00531B50 | VA: 0x00931B50 | code: same
 // called by: j_j_GXTexCoord1f32_Impl
 //======================================================================
-void __cdecl GXTexCoord1f32_Impl(f32 s)
+void GXTexCoord1f32_Impl(f32 s)
 {
-  int v1; // eax
+  int v1;
 
-  v1 = 0x11 * (unsigned __int16)g_GX_CurTexCoordIdx;
+  v1 = 0x11 * (uint16_t)g_GX_CurTexCoordIdx;
   GTexCoordX[v1] = s;
   GTexCoordY[v1] = 0.0;
   ++g_GX_CurTexCoordIdx;
 }
-// 87D90C: using guessed type float GTexCoordX[];
-// 87D910: using guessed type float GTexCoordY[];
-// CBD894: using guessed type __int16 g_GX_CurTexCoordIdx;
 
 //======================================================================
 // GXTexCoord1u16_Impl
@@ -22125,18 +21944,15 @@ void __cdecl GXTexCoord1f32_Impl(f32 s)
 // 1.1.0 FO: 0x00530F90 | RVA: 0x00531B90 | VA: 0x00931B90 | code: same
 // called by: j_j_GXTexCoord1u16_Impl
 //======================================================================
-void __cdecl GXTexCoord1u16_Impl(u16 s)
+void GXTexCoord1u16_Impl(u16 s)
 {
-  int v1; // eax
+  int v1;
 
-  v1 = 0x11 * (unsigned __int16)g_GX_CurTexCoordIdx;
+  v1 = 0x11 * (uint16_t)g_GX_CurTexCoordIdx;
   GTexCoordX[v1] = (float)s;
   GTexCoordY[v1] = 0.0;
   ++g_GX_CurTexCoordIdx;
 }
-// 87D90C: using guessed type float GTexCoordX[];
-// 87D910: using guessed type float GTexCoordY[];
-// CBD894: using guessed type __int16 g_GX_CurTexCoordIdx;
 
 //======================================================================
 // GXTexCoord1s16_Impl
@@ -22144,18 +21960,15 @@ void __cdecl GXTexCoord1u16_Impl(u16 s)
 // 1.1.0 FO: 0x00530FE0 | RVA: 0x00531BE0 | VA: 0x00931BE0 | code: same
 // called by: j_j_GXTexCoord1s16_Impl
 //======================================================================
-void __cdecl GXTexCoord1s16_Impl(s16 s)
+void GXTexCoord1s16_Impl(s16 s)
 {
-  int v1; // eax
+  int v1;
 
-  v1 = 0x11 * (unsigned __int16)g_GX_CurTexCoordIdx;
+  v1 = 0x11 * (uint16_t)g_GX_CurTexCoordIdx;
   GTexCoordX[v1] = (float)s;
   GTexCoordY[v1] = 0.0;
   ++g_GX_CurTexCoordIdx;
 }
-// 87D90C: using guessed type float GTexCoordX[];
-// 87D910: using guessed type float GTexCoordY[];
-// CBD894: using guessed type __int16 g_GX_CurTexCoordIdx;
 
 //======================================================================
 // GXTexCoord1u8_Impl
@@ -22163,18 +21976,15 @@ void __cdecl GXTexCoord1s16_Impl(s16 s)
 // 1.1.0 FO: 0x00531030 | RVA: 0x00531C30 | VA: 0x00931C30 | code: same
 // called by: j_j_GXTexCoord1u8_Impl
 //======================================================================
-void __cdecl GXTexCoord1u8_Impl(u8 s)
+void GXTexCoord1u8_Impl(u8 s)
 {
-  int v1; // eax
+  int v1;
 
-  v1 = 0x11 * (unsigned __int16)g_GX_CurTexCoordIdx;
+  v1 = 0x11 * (uint16_t)g_GX_CurTexCoordIdx;
   GTexCoordX[v1] = (float)s;
   GTexCoordY[v1] = 0.0;
   ++g_GX_CurTexCoordIdx;
 }
-// 87D90C: using guessed type float GTexCoordX[];
-// 87D910: using guessed type float GTexCoordY[];
-// CBD894: using guessed type __int16 g_GX_CurTexCoordIdx;
 
 //======================================================================
 // GXTexCoord1s8_Impl
@@ -22182,18 +21992,15 @@ void __cdecl GXTexCoord1u8_Impl(u8 s)
 // 1.1.0 FO: 0x00531080 | RVA: 0x00531C80 | VA: 0x00931C80 | code: same
 // called by: j_j_GXTexCoord1s8_Impl
 //======================================================================
-void __cdecl GXTexCoord1s8_Impl(s8 s)
+void GXTexCoord1s8_Impl(s8 s)
 {
-  int v1; // eax
+  int v1;
 
-  v1 = 0x11 * (unsigned __int16)g_GX_CurTexCoordIdx;
+  v1 = 0x11 * (uint16_t)g_GX_CurTexCoordIdx;
   GTexCoordX[v1] = (float)s;
   GTexCoordY[v1] = 0.0;
   ++g_GX_CurTexCoordIdx;
 }
-// 87D90C: using guessed type float GTexCoordX[];
-// 87D910: using guessed type float GTexCoordY[];
-// CBD894: using guessed type __int16 g_GX_CurTexCoordIdx;
 
 //======================================================================
 // GXTexCoord1x16_Impl
@@ -22201,13 +22008,11 @@ void __cdecl GXTexCoord1s8_Impl(s8 s)
 // 1.1.0 FO: 0x005310D0 | RVA: 0x00531CD0 | VA: 0x00931CD0 | code: same
 // called by: j_j_GXTexCoord1x16_Impl
 //======================================================================
-void __cdecl GXTexCoord1x16_Impl(u16 idx)
+void GXTexCoord1x16_Impl(u16 idx)
 {
-  (*(&funcs_931D07[5 * (unsigned __int8)byte_CC7790[0xA8 * (unsigned __int8)g_GX_vtxfmt + 8 * GTexCoordArgByteID]]
-   + (unsigned __int8)byte_CC7791[0xA8 * (unsigned __int8)g_GX_vtxfmt + 8 * GTexCoordArgByteID]))(idx);
+  (*(&funcs_931D07[5 * (uint8_t)byte_CC7790[0xA8 * (uint8_t)g_GX_vtxfmt + 8 * GTexCoordArgByteID]]
+   + (uint8_t)byte_CC7791[0xA8 * (uint8_t)g_GX_vtxfmt + 8 * GTexCoordArgByteID]))(idx);
 }
-// 82B954: using guessed type int GTexCoordArgByteID;
-// 82BFC4: using guessed type int (__cdecl *funcs_931D07[10])(unsigned __int16);
 
 //======================================================================
 // GXTexCoord1x8_Impl
@@ -22215,13 +22020,11 @@ void __cdecl GXTexCoord1x16_Impl(u16 idx)
 // 1.1.0 FO: 0x00531120 | RVA: 0x00531D20 | VA: 0x00931D20 | code: same
 // called by: j_j_GXTexCoord1x8_Impl
 //======================================================================
-void __cdecl GXTexCoord1x8_Impl(u8 idx)
+void GXTexCoord1x8_Impl(u8 idx)
 {
-  (*(&funcs_931D07[5 * (unsigned __int8)byte_CC7790[0xA8 * (unsigned __int8)g_GX_vtxfmt + 8 * GTexCoordArgByteID]]
-   + (unsigned __int8)byte_CC7791[0xA8 * (unsigned __int8)g_GX_vtxfmt + 8 * GTexCoordArgByteID]))(idx);
+  (*(&funcs_931D07[5 * (uint8_t)byte_CC7790[0xA8 * (uint8_t)g_GX_vtxfmt + 8 * GTexCoordArgByteID]]
+   + (uint8_t)byte_CC7791[0xA8 * (uint8_t)g_GX_vtxfmt + 8 * GTexCoordArgByteID]))(idx);
 }
-// 82B954: using guessed type int GTexCoordArgByteID;
-// 82BFC4: using guessed type int (__cdecl *funcs_931D07[10])(unsigned __int16);
 
 //======================================================================
 // GX_SetTexCoordFromU8
@@ -22229,22 +22032,17 @@ void __cdecl GXTexCoord1x8_Impl(u8 idx)
 // 1.1.0 FO: 0x00531180 | RVA: 0x00531D80 | VA: 0x00931D80 | code: same
 // called by: nobody found
 //======================================================================
-int __cdecl GX_SetTexCoordFromU8(unsigned __int16 a1)
+int GX_SetTexCoordFromU8(uint16_t a1)
 {
-  int result; // eax
+  int result;
 
-  result = 0x11 * (unsigned __int16)g_GX_CurTexCoordIdx;
-  GTexCoordX[result] = (float)*(unsigned __int8 *)(a1 * (unsigned __int8)GTexCoordArgBytes[8 * GTexCoordArgByteID]
+  result = 0x11 * (uint16_t)g_GX_CurTexCoordIdx;
+  GTexCoordX[result] = (float)*(uint8_t *)(a1 * (uint8_t)GTexCoordArgBytes[8 * GTexCoordArgByteID]
                                                  + GTexCoordArg[2 * GTexCoordArgByteID]);
   GTexCoordY[result] = 0.0;
   ++g_GX_CurTexCoordIdx;
   return result * 4;
 }
-// 82B954: using guessed type int GTexCoordArgByteID;
-// 87D90C: using guessed type float GTexCoordX[];
-// 87D910: using guessed type float GTexCoordY[];
-// CBD894: using guessed type __int16 g_GX_CurTexCoordIdx;
-// CBDC30: using guessed type int GTexCoordArg[];
 
 //======================================================================
 // GX_LoadTexCoord_S8_Single
@@ -22252,22 +22050,17 @@ int __cdecl GX_SetTexCoordFromU8(unsigned __int16 a1)
 // 1.1.0 FO: 0x005311F0 | RVA: 0x00531DF0 | VA: 0x00931DF0 | code: same
 // called by: nobody found
 //======================================================================
-int __cdecl GX_LoadTexCoord_S8_Single(unsigned __int16 a1)
+int GX_LoadTexCoord_S8_Single(uint16_t a1)
 {
-  int result; // eax
+  int result;
 
-  result = 0x11 * (unsigned __int16)g_GX_CurTexCoordIdx;
-  GTexCoordX[result] = (float)*(char *)(a1 * (unsigned __int8)GTexCoordArgBytes[8 * GTexCoordArgByteID]
+  result = 0x11 * (uint16_t)g_GX_CurTexCoordIdx;
+  GTexCoordX[result] = (float)*(char *)(a1 * (uint8_t)GTexCoordArgBytes[8 * GTexCoordArgByteID]
                                       + GTexCoordArg[2 * GTexCoordArgByteID]);
   GTexCoordY[result] = 0.0;
   ++g_GX_CurTexCoordIdx;
   return result * 4;
 }
-// 82B954: using guessed type int GTexCoordArgByteID;
-// 87D90C: using guessed type float GTexCoordX[];
-// 87D910: using guessed type float GTexCoordY[];
-// CBD894: using guessed type __int16 g_GX_CurTexCoordIdx;
-// CBDC30: using guessed type int GTexCoordArg[];
 
 //======================================================================
 // sub_530BF0
@@ -22276,22 +22069,17 @@ int __cdecl GX_LoadTexCoord_S8_Single(unsigned __int16 a1)
 // name: UNKNOWN
 // called by: nobody found
 //======================================================================
-int __cdecl sub_530BF0(unsigned __int16 a1)
+int sub_530BF0(uint16_t a1)
 {
-  int result; // eax
+  int result;
 
-  result = 0x11 * (unsigned __int16)g_GX_CurTexCoordIdx;
-  GTexCoordX[result] = (float)*(unsigned __int16 *)(a1 * (unsigned __int8)GTexCoordArgBytes[8 * GTexCoordArgByteID]
+  result = 0x11 * (uint16_t)g_GX_CurTexCoordIdx;
+  GTexCoordX[result] = (float)*(uint16_t *)(a1 * (uint8_t)GTexCoordArgBytes[8 * GTexCoordArgByteID]
                                                   + GTexCoordArg[2 * GTexCoordArgByteID]);
   GTexCoordY[result] = 0.0;
   ++g_GX_CurTexCoordIdx;
   return result * 4;
 }
-// 82B954: using guessed type int GTexCoordArgByteID;
-// 87D90C: using guessed type float GTexCoordX[];
-// 87D910: using guessed type float GTexCoordY[];
-// CBD894: using guessed type __int16 g_GX_CurTexCoordIdx;
-// CBDC30: using guessed type int GTexCoordArg[];
 
 //======================================================================
 // GX_LoadTexCoord_S16_Single
@@ -22299,22 +22087,17 @@ int __cdecl sub_530BF0(unsigned __int16 a1)
 // 1.1.0 FO: 0x005312D0 | RVA: 0x00531ED0 | VA: 0x00931ED0 | code: same
 // called by: nobody found
 //======================================================================
-int __cdecl GX_LoadTexCoord_S16_Single(unsigned __int16 a1)
+int GX_LoadTexCoord_S16_Single(uint16_t a1)
 {
-  int result; // eax
+  int result;
 
-  result = 0x11 * (unsigned __int16)g_GX_CurTexCoordIdx;
-  GTexCoordX[result] = (float)*(__int16 *)(a1 * (unsigned __int8)GTexCoordArgBytes[8 * GTexCoordArgByteID]
+  result = 0x11 * (uint16_t)g_GX_CurTexCoordIdx;
+  GTexCoordX[result] = (float)*(int16_t *)(a1 * (uint8_t)GTexCoordArgBytes[8 * GTexCoordArgByteID]
                                          + GTexCoordArg[2 * GTexCoordArgByteID]);
   GTexCoordY[result] = 0.0;
   ++g_GX_CurTexCoordIdx;
   return result * 4;
 }
-// 82B954: using guessed type int GTexCoordArgByteID;
-// 87D90C: using guessed type float GTexCoordX[];
-// 87D910: using guessed type float GTexCoordY[];
-// CBD894: using guessed type __int16 g_GX_CurTexCoordIdx;
-// CBDC30: using guessed type int GTexCoordArg[];
 
 //======================================================================
 // sub_530CD0
@@ -22323,22 +22106,17 @@ int __cdecl GX_LoadTexCoord_S16_Single(unsigned __int16 a1)
 // name: UNKNOWN
 // called by: nobody found
 //======================================================================
-int __cdecl sub_530CD0(unsigned __int16 a1)
+int sub_530CD0(uint16_t a1)
 {
-  int result; // eax
+  int result;
 
-  result = 0x11 * (unsigned __int16)g_GX_CurTexCoordIdx;
-  GTexCoordX[result] = *(float *)(a1 * (unsigned __int8)GTexCoordArgBytes[8 * GTexCoordArgByteID]
+  result = 0x11 * (uint16_t)g_GX_CurTexCoordIdx;
+  GTexCoordX[result] = *(float *)(a1 * (uint8_t)GTexCoordArgBytes[8 * GTexCoordArgByteID]
                                 + GTexCoordArg[2 * GTexCoordArgByteID]);
   GTexCoordY[result] = 0.0;
   ++g_GX_CurTexCoordIdx;
   return result * 4;
 }
-// 82B954: using guessed type int GTexCoordArgByteID;
-// 87D90C: using guessed type float GTexCoordX[];
-// 87D910: using guessed type float GTexCoordY[];
-// CBD894: using guessed type __int16 g_GX_CurTexCoordIdx;
-// CBDC30: using guessed type int GTexCoordArg[];
 
 //======================================================================
 // GX_SetTexCoord
@@ -22362,11 +22140,6 @@ int __cdecl GX_SetTexCoord(unsigned __int16 texCoordIndex)
   ++g_GX_CurTexCoordIdx;
   return result;
 }
-// 82B954: using guessed type int GTexCoordArgByteID;
-// 87D90C: using guessed type float GTexCoordX[];
-// 87D910: using guessed type float GTexCoordY[];
-// CBD894: using guessed type __int16 g_GX_CurTexCoordIdx;
-// CBDC30: using guessed type int GTexCoordArg[];
 
 //======================================================================
 // sub_530DB0
@@ -22375,25 +22148,20 @@ int __cdecl GX_SetTexCoord(unsigned __int16 texCoordIndex)
 // name: UNKNOWN
 // called by: nobody found
 //======================================================================
-int __cdecl sub_530DB0(unsigned __int16 a1)
+int sub_530DB0(uint16_t a1)
 {
-  char *v1; // eax
-  int v2; // ecx
-  int result; // eax
+  char *v1;
+  int v2;
+  int result;
 
-  v1 = (char *)(GTexCoordArg[2 * GTexCoordArgByteID] + a1 * (unsigned __int8)GTexCoordArgBytes[8 * GTexCoordArgByteID]);
-  v2 = 0x11 * (unsigned __int16)g_GX_CurTexCoordIdx;
+  v1 = (char *)(GTexCoordArg[2 * GTexCoordArgByteID] + a1 * (uint8_t)GTexCoordArgBytes[8 * GTexCoordArgByteID]);
+  v2 = 0x11 * (uint16_t)g_GX_CurTexCoordIdx;
   GTexCoordX[v2] = (float)*v1;
   result = v1[1];
   GTexCoordY[v2] = (float)result;
   ++g_GX_CurTexCoordIdx;
   return result;
 }
-// 82B954: using guessed type int GTexCoordArgByteID;
-// 87D90C: using guessed type float GTexCoordX[];
-// 87D910: using guessed type float GTexCoordY[];
-// CBD894: using guessed type __int16 g_GX_CurTexCoordIdx;
-// CBDC30: using guessed type int GTexCoordArg[];
 
 //======================================================================
 // sub_530E30
@@ -22402,26 +22170,21 @@ int __cdecl sub_530DB0(unsigned __int16 a1)
 // name: UNKNOWN
 // called by: nobody found
 //======================================================================
-int __cdecl sub_530E30(unsigned __int16 a1)
+int sub_530E30(uint16_t a1)
 {
-  unsigned __int16 *v1; // eax
-  int v2; // ecx
-  int result; // eax
+  uint16_t *v1;
+  int v2;
+  int result;
 
-  v1 = (unsigned __int16 *)(GTexCoordArg[2 * GTexCoordArgByteID]
-                          + a1 * (unsigned __int8)GTexCoordArgBytes[8 * GTexCoordArgByteID]);
-  v2 = 0x11 * (unsigned __int16)g_GX_CurTexCoordIdx;
+  v1 = (uint16_t *)(GTexCoordArg[2 * GTexCoordArgByteID]
+                          + a1 * (uint8_t)GTexCoordArgBytes[8 * GTexCoordArgByteID]);
+  v2 = 0x11 * (uint16_t)g_GX_CurTexCoordIdx;
   GTexCoordX[v2] = (float)*v1;
   result = v1[1];
   GTexCoordY[v2] = (float)result;
   ++g_GX_CurTexCoordIdx;
   return result;
 }
-// 82B954: using guessed type int GTexCoordArgByteID;
-// 87D90C: using guessed type float GTexCoordX[];
-// 87D910: using guessed type float GTexCoordY[];
-// CBD894: using guessed type __int16 g_GX_CurTexCoordIdx;
-// CBDC30: using guessed type int GTexCoordArg[];
 
 //======================================================================
 // GX_LoadTexCoord_S16
@@ -22429,26 +22192,21 @@ int __cdecl sub_530E30(unsigned __int16 a1)
 // 1.1.0 FO: 0x00531520 | RVA: 0x00532120 | VA: 0x00932120 | code: same
 // called by: nobody found
 //======================================================================
-int __cdecl GX_LoadTexCoord_S16(unsigned __int16 a1)
+int GX_LoadTexCoord_S16(uint16_t a1)
 {
-  __int16 *texCoordPtr; // eax
-  int v2; // ecx
-  int result; // eax
+  int16_t *texCoordPtr;
+  int v2;
+  int result;
 
-  texCoordPtr = (__int16 *)(GTexCoordArg[2 * GTexCoordArgByteID]
-                          + a1 * (unsigned __int8)GTexCoordArgBytes[8 * GTexCoordArgByteID]);
-  v2 = 0x11 * (unsigned __int16)g_GX_CurTexCoordIdx;
+  texCoordPtr = (int16_t *)(GTexCoordArg[2 * GTexCoordArgByteID]
+                          + a1 * (uint8_t)GTexCoordArgBytes[8 * GTexCoordArgByteID]);
+  v2 = 0x11 * (uint16_t)g_GX_CurTexCoordIdx;
   GTexCoordX[v2] = (float)*texCoordPtr;
   result = texCoordPtr[1];
   GTexCoordY[v2] = (float)result;
   ++g_GX_CurTexCoordIdx;
   return result;
 }
-// 82B954: using guessed type int GTexCoordArgByteID;
-// 87D90C: using guessed type float GTexCoordX[];
-// 87D910: using guessed type float GTexCoordY[];
-// CBD894: using guessed type __int16 g_GX_CurTexCoordIdx;
-// CBDC30: using guessed type int GTexCoordArg[];
 
 //======================================================================
 // sub_530F30
@@ -22457,24 +22215,19 @@ int __cdecl GX_LoadTexCoord_S16(unsigned __int16 a1)
 // name: UNKNOWN
 // called by: nobody found
 //======================================================================
-float *__cdecl sub_530F30(unsigned __int16 a1)
+float *sub_530F30(uint16_t a1)
 {
-  float *result; // eax
-  int v2; // ecx
+  float *result;
+  int v2;
 
   result = (float *)(GTexCoordArg[2 * GTexCoordArgByteID]
-                   + a1 * (unsigned __int8)GTexCoordArgBytes[8 * GTexCoordArgByteID]);
-  v2 = 0x11 * (unsigned __int16)g_GX_CurTexCoordIdx;
+                   + a1 * (uint8_t)GTexCoordArgBytes[8 * GTexCoordArgByteID]);
+  v2 = 0x11 * (uint16_t)g_GX_CurTexCoordIdx;
   GTexCoordX[v2] = *result;
   GTexCoordY[v2] = result[1];
   ++g_GX_CurTexCoordIdx;
   return result;
 }
-// 82B954: using guessed type int GTexCoordArgByteID;
-// 87D90C: using guessed type float GTexCoordX[];
-// 87D910: using guessed type float GTexCoordY[];
-// CBD894: using guessed type __int16 g_GX_CurTexCoordIdx;
-// CBDC30: using guessed type int GTexCoordArg[];
 
 //======================================================================
 // sub_530FC0
@@ -22564,12 +22317,6 @@ _DWORD *__cdecl sub_530FC0(_DWORD *a1, _DWORD *a2)
   }
   return result;
 }
-// CC7248: using guessed type int dword_CC7248;
-// CC7250: using guessed type int dword_CC7250;
-// CC7254: using guessed type int dword_CC7254;
-// CC7258: using guessed type int dword_CC7258;
-// CC725C: using guessed type int dword_CC725C;
-// CC7260: using guessed type int dword_CC7260;
 
 //======================================================================
 // sub_531190
@@ -22578,31 +22325,31 @@ _DWORD *__cdecl sub_530FC0(_DWORD *a1, _DWORD *a2)
 // name: UNKNOWN
 // called by: nobody found
 //======================================================================
-char __cdecl sub_531190(int a1, int a2, _DWORD *a3, _DWORD *a4, unsigned __int8 *a5)
+char sub_531190(int a1, int a2, uint32_t *a3, uint32_t *a4, uint8_t *a5)
 {
-  char *v5; // eax
-  unsigned __int8 v6; // dl
+  char *v5;
+  uint8_t v6;
 
   v5 = &byte_CC7790[0xA8 * a1];
   switch ( a2 )
   {
     case 9:
-      *a3 = (unsigned __int8)v5[0x48];
-      *a4 = (unsigned __int8)v5[0x49];
+      *a3 = (uint8_t)v5[0x48];
+      *a4 = (uint8_t)v5[0x49];
       LOBYTE(v5) = v5[0x4A];
-      *a5 = (unsigned __int8)v5;
+      *a5 = (uint8_t)v5;
       break;
     case 0xA:
-      *a3 = (unsigned __int8)v5[0x50];
-      *a4 = (unsigned __int8)v5[0x51];
+      *a3 = (uint8_t)v5[0x50];
+      *a4 = (uint8_t)v5[0x51];
       v6 = v5[0x52];
       *a5 = v6;
-      LOBYTE(v5) = (_BYTE)a5;
+      LOBYTE(v5) = (uint8_t)a5;
       break;
     case 0xB:
     case 0xC:
-      *a3 = (unsigned __int8)v5[8 * a2];
-      v5 = (char *)(unsigned __int8)v5[8 * a2 + 1];
+      *a3 = (uint8_t)v5[8 * a2];
+      v5 = (char *)(uint8_t)v5[8 * a2 + 1];
       *a4 = v5;
       break;
     case 0xD:
@@ -22613,16 +22360,16 @@ char __cdecl sub_531190(int a1, int a2, _DWORD *a3, _DWORD *a4, unsigned __int8 
     case 0x12:
     case 0x13:
     case 0x14:
-      *a3 = (unsigned __int8)v5[8 * a2];
-      *a4 = (unsigned __int8)v5[8 * a2 + 1];
+      *a3 = (uint8_t)v5[8 * a2];
+      *a4 = (uint8_t)v5[8 * a2 + 1];
       LOBYTE(v5) = v5[8 * a2 + 2];
-      *a5 = (unsigned __int8)v5;
+      *a5 = (uint8_t)v5;
       break;
     case 0x19:
-      *a3 = (unsigned __int8)v5[0x50];
-      *a4 = (unsigned __int8)v5[0x51];
+      *a3 = (uint8_t)v5[0x50];
+      *a4 = (uint8_t)v5[0x51];
       LOBYTE(v5) = v5[0x52];
-      *a5 = (unsigned __int8)v5;
+      *a5 = (uint8_t)v5;
       break;
     default:
       return (char)v5;
@@ -22637,68 +22384,60 @@ char __cdecl sub_531190(int a1, int a2, _DWORD *a3, _DWORD *a4, unsigned __int8 
 // name: LIKELY (was unnamed in the original listing)
 // called by: uses_CopyMaterialData_GXBegin_52B770
 //======================================================================
-int __cdecl CopyMaterialData(int a1, int a2, _DWORD *a3)
+int CopyMaterialData(int a1, int a2, uint32_t *a3)
 {
-  char *v3; // ecx
-  int result; // eax
+  char *v3;
+  int result;
 
   v3 = &byte_CC7790[0xA8 * a1];
-  *(_DWORD *)a2 = *(_DWORD *)v3;
-  *(_DWORD *)(a2 + 4) = *((_DWORD *)v3 + 2);
-  *(_DWORD *)(a2 + 8) = *((_DWORD *)v3 + 4);
-  *(_DWORD *)(a2 + 0xC) = *((_DWORD *)v3 + 6);
-  *(_DWORD *)(a2 + 0x10) = *((_DWORD *)v3 + 8);
-  *(_DWORD *)(a2 + 0x14) = *((_DWORD *)v3 + 0xA);
-  *(_DWORD *)(a2 + 0x18) = *((_DWORD *)v3 + 0xC);
-  *(_DWORD *)(a2 + 0x1C) = *((_DWORD *)v3 + 0xE);
-  *(_DWORD *)(a2 + 0x20) = *((_DWORD *)v3 + 0x10);
-  *(_DWORD *)(a2 + 0x24) = *((_DWORD *)v3 + 0x12);
-  *(_DWORD *)(a2 + 0x28) = *((_DWORD *)v3 + 0x14);
-  *(_DWORD *)(a2 + 0x2C) = *((_DWORD *)v3 + 0x16);
-  *(_DWORD *)(a2 + 0x30) = *((_DWORD *)v3 + 0x18);
-  *(_DWORD *)(a2 + 0x34) = *((_DWORD *)v3 + 0x1A);
-  *(_DWORD *)(a2 + 0x38) = *((_DWORD *)v3 + 0x1C);
-  *(_DWORD *)(a2 + 0x3C) = *((_DWORD *)v3 + 0x1E);
-  *(_DWORD *)(a2 + 0x40) = *((_DWORD *)v3 + 0x20);
-  *(_DWORD *)(a2 + 0x44) = *((_DWORD *)v3 + 0x22);
-  *(_DWORD *)(a2 + 0x48) = *((_DWORD *)v3 + 0x24);
-  *(_DWORD *)(a2 + 0x4C) = *((_DWORD *)v3 + 0x26);
-  *(_DWORD *)(a2 + 0x50) = *((_DWORD *)v3 + 0x28);
-  *(_DWORD *)(a2 + 0x54) = *((_DWORD *)v3 + 0x14);
-  *(_BYTE *)(a2 + 3) = dword_CC7248;
-  *(_BYTE *)(a2 + 7) = BYTE1(dword_CC7248);
-  *(_BYTE *)(a2 + 0xB) = BYTE2(dword_CC7248);
-  *(_BYTE *)(a2 + 0xF) = HIBYTE(dword_CC7248);
-  *(_BYTE *)(a2 + 0x13) = dword_CC724C;
-  *(_BYTE *)(a2 + 0x17) = BYTE1(dword_CC724C);
-  *(_BYTE *)(a2 + 0x1B) = BYTE2(dword_CC724C);
-  *(_BYTE *)(a2 + 0x1F) = HIBYTE(dword_CC724C);
-  *(_BYTE *)(a2 + 0x23) = dword_CC7250;
-  *(_BYTE *)(a2 + 0x27) = BYTE1(dword_CC7250);
-  *(_BYTE *)(a2 + 0x2B) = BYTE2(dword_CC7250);
-  *(_BYTE *)(a2 + 0x2F) = HIBYTE(dword_CC7250);
-  *(_BYTE *)(a2 + 0x33) = dword_CC7254;
-  *(_BYTE *)(a2 + 0x37) = BYTE1(dword_CC7254);
-  *(_BYTE *)(a2 + 0x3B) = BYTE2(dword_CC7254);
-  *(_BYTE *)(a2 + 0x3F) = HIBYTE(dword_CC7254);
-  *(_BYTE *)(a2 + 0x43) = dword_CC7258;
-  *(_BYTE *)(a2 + 0x47) = BYTE1(dword_CC7258);
-  *(_BYTE *)(a2 + 0x4B) = BYTE2(dword_CC7258);
-  *(_BYTE *)(a2 + 0x4F) = HIBYTE(dword_CC7258);
-  *(_BYTE *)(a2 + 0x53) = dword_CC725C;
-  *(_BYTE *)(a2 + 0x57) = BYTE1(dword_CC7260);
+  *(uint32_t *)a2 = *(uint32_t *)v3;
+  *(uint32_t *)(a2 + 4) = *((uint32_t *)v3 + 2);
+  *(uint32_t *)(a2 + 8) = *((uint32_t *)v3 + 4);
+  *(uint32_t *)(a2 + 0xC) = *((uint32_t *)v3 + 6);
+  *(uint32_t *)(a2 + 0x10) = *((uint32_t *)v3 + 8);
+  *(uint32_t *)(a2 + 0x14) = *((uint32_t *)v3 + 0xA);
+  *(uint32_t *)(a2 + 0x18) = *((uint32_t *)v3 + 0xC);
+  *(uint32_t *)(a2 + 0x1C) = *((uint32_t *)v3 + 0xE);
+  *(uint32_t *)(a2 + 0x20) = *((uint32_t *)v3 + 0x10);
+  *(uint32_t *)(a2 + 0x24) = *((uint32_t *)v3 + 0x12);
+  *(uint32_t *)(a2 + 0x28) = *((uint32_t *)v3 + 0x14);
+  *(uint32_t *)(a2 + 0x2C) = *((uint32_t *)v3 + 0x16);
+  *(uint32_t *)(a2 + 0x30) = *((uint32_t *)v3 + 0x18);
+  *(uint32_t *)(a2 + 0x34) = *((uint32_t *)v3 + 0x1A);
+  *(uint32_t *)(a2 + 0x38) = *((uint32_t *)v3 + 0x1C);
+  *(uint32_t *)(a2 + 0x3C) = *((uint32_t *)v3 + 0x1E);
+  *(uint32_t *)(a2 + 0x40) = *((uint32_t *)v3 + 0x20);
+  *(uint32_t *)(a2 + 0x44) = *((uint32_t *)v3 + 0x22);
+  *(uint32_t *)(a2 + 0x48) = *((uint32_t *)v3 + 0x24);
+  *(uint32_t *)(a2 + 0x4C) = *((uint32_t *)v3 + 0x26);
+  *(uint32_t *)(a2 + 0x50) = *((uint32_t *)v3 + 0x28);
+  *(uint32_t *)(a2 + 0x54) = *((uint32_t *)v3 + 0x14);
+  *(uint8_t *)(a2 + 3) = dword_CC7248;
+  *(uint8_t *)(a2 + 7) = BYTE1(dword_CC7248);
+  *(uint8_t *)(a2 + 0xB) = BYTE2(dword_CC7248);
+  *(uint8_t *)(a2 + 0xF) = HIBYTE(dword_CC7248);
+  *(uint8_t *)(a2 + 0x13) = dword_CC724C;
+  *(uint8_t *)(a2 + 0x17) = BYTE1(dword_CC724C);
+  *(uint8_t *)(a2 + 0x1B) = BYTE2(dword_CC724C);
+  *(uint8_t *)(a2 + 0x1F) = HIBYTE(dword_CC724C);
+  *(uint8_t *)(a2 + 0x23) = dword_CC7250;
+  *(uint8_t *)(a2 + 0x27) = BYTE1(dword_CC7250);
+  *(uint8_t *)(a2 + 0x2B) = BYTE2(dword_CC7250);
+  *(uint8_t *)(a2 + 0x2F) = HIBYTE(dword_CC7250);
+  *(uint8_t *)(a2 + 0x33) = dword_CC7254;
+  *(uint8_t *)(a2 + 0x37) = BYTE1(dword_CC7254);
+  *(uint8_t *)(a2 + 0x3B) = BYTE2(dword_CC7254);
+  *(uint8_t *)(a2 + 0x3F) = HIBYTE(dword_CC7254);
+  *(uint8_t *)(a2 + 0x43) = dword_CC7258;
+  *(uint8_t *)(a2 + 0x47) = BYTE1(dword_CC7258);
+  *(uint8_t *)(a2 + 0x4B) = BYTE2(dword_CC7258);
+  *(uint8_t *)(a2 + 0x4F) = HIBYTE(dword_CC7258);
+  *(uint8_t *)(a2 + 0x53) = dword_CC725C;
+  *(uint8_t *)(a2 + 0x57) = BYTE1(dword_CC7260);
   result = dword_CC6BE8;
   *a3 = dword_CC6BE8;
   return result;
 }
-// CC6BE8: using guessed type int dword_CC6BE8;
-// CC7248: using guessed type int dword_CC7248;
-// CC724C: using guessed type int dword_CC724C;
-// CC7250: using guessed type int dword_CC7250;
-// CC7254: using guessed type int dword_CC7254;
-// CC7258: using guessed type int dword_CC7258;
-// CC725C: using guessed type int dword_CC725C;
-// CC7260: using guessed type int dword_CC7260;
 
 //======================================================================
 // GXPeekZ_busted
@@ -22706,7 +22445,7 @@ int __cdecl CopyMaterialData(int a1, int a2, _DWORD *a3)
 // 1.1.0 FO: 0x00531B20 | RVA: 0x00532720 | VA: 0x00932720 | code: same
 // called by: Esp09_HideCheck, Esp0e_HideCheck, Esp45_HideCheck, HideCheck
 //======================================================================
-void __cdecl GXPeekZ_busted(u16 x, u16 y, u32 *z)
+void GXPeekZ_busted(u16 x, u16 y, u32 *z)
 {
   *z = 0xFFFFFF;
 }
@@ -22717,11 +22456,12 @@ void __cdecl GXPeekZ_busted(u16 x, u16 y, u32 *z)
 // 1.1.0 FO: 0x00531B60 | RVA: 0x00532760 | VA: 0x00932760 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-float *__thiscall copy2Fields_5314F0(float *this, int a2, float a3)
+float *copy2Fields_5314F0(float *this, int a2, float a3)
 {
   *(this + 1) = a3;
-  *(_DWORD *)this = a2;
+  *(uint32_t *)this = a2;
   return this;
 }
 
@@ -22732,11 +22472,10 @@ float *__thiscall copy2Fields_5314F0(float *this, int a2, float a3)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-BOOL __cdecl compare_531510(int a1)
+BOOL compare_531510(int a1)
 {
   return a1 == dword_CED718;
 }
-// CED718: using guessed type int dword_CED718;
 
 //======================================================================
 // sub_531530
@@ -22745,15 +22484,13 @@ BOOL __cdecl compare_531510(int a1)
 // name: UNKNOWN
 // called by: nobody found
 //======================================================================
-double __cdecl sub_531530(int a1)
+double sub_531530(int a1)
 {
   if ( a1 == dword_CED718 )
     return flt_CED71C;
   else
     return 0.0;
 }
-// CED718: using guessed type int dword_CED718;
-// CED71C: using guessed type float flt_CED71C;
 
 //======================================================================
 // SetRenderParams
@@ -22762,17 +22499,15 @@ double __cdecl sub_531530(int a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: wrap_SetRenderParams_553B80
 //======================================================================
-int __cdecl SetRenderParams(int a1, float a2)
+int SetRenderParams(int a1, float a2)
 {
-  int result; // eax
+  int result;
 
   result = a1;
   flt_CED71C = a2;
   dword_CED718 = a1;
   return result;
 }
-// CED718: using guessed type int dword_CED718;
-// CED71C: using guessed type float flt_CED71C;
 
 //======================================================================
 // D3D_CalcVertexConstants
@@ -22782,123 +22517,103 @@ int __cdecl SetRenderParams(int a1, float a2)
 //======================================================================
 void D3D_CalcVertexConstants()
 {
-  __m128 v0; // xmm0
-  __m128 v1; // xmm1
-  __m128 v2; // xmm2
-  __m128 v3; // xmm3
-  __m128 v4; // xmm4
-  __m128 v5; // xmm0
-  __m128 v6; // xmm7
-  __m128 v7; // xmm1
-  __m128 v8; // xmm2
-  __m128 v9; // xmm1
+  __m128 mmAddPsRet;
+  __m128 mmAddPsRet2;
+  __m128 mmAddPsRet3;
+  __m128 mmAddPsRet4;
+  __m128 mmAddPsRet5;
+  __m128 mmAddPsRet6;
+  __m128 mmAddPsRet7;
+  __m128 mmAddPsRet8;
+  __m128 mmAddPsRet9;
+  __m128 mmAddPsRet10;
 
-  v0 = _mm_add_ps(
+  mmAddPsRet = _mm_add_ps(
          _mm_add_ps(
            _mm_mul_ps(_mm_shuffle_ps((__m128)xmmword_CEE070, (__m128)xmmword_CEE070, 0xFF), (__m128)xmmword_CEDA30),
            _mm_mul_ps(_mm_shuffle_ps((__m128)xmmword_CEE070, (__m128)xmmword_CEE070, 0x55), (__m128)xmmword_CEDA10)),
          _mm_add_ps(
            _mm_mul_ps(_mm_shuffle_ps((__m128)xmmword_CEE070, (__m128)xmmword_CEE070, 0xAA), (__m128)xmmword_CEDA20),
            _mm_mul_ps(_mm_shuffle_ps((__m128)xmmword_CEE070, (__m128)xmmword_CEE070, 0), (__m128)xmmword_CEDA00)));
-  v1 = _mm_add_ps(
+  mmAddPsRet2 = _mm_add_ps(
          _mm_add_ps(
            _mm_mul_ps(_mm_shuffle_ps((__m128)xmmword_CEE080, (__m128)xmmword_CEE080, 0xFF), (__m128)xmmword_CEDA30),
            _mm_mul_ps(_mm_shuffle_ps((__m128)xmmword_CEE080, (__m128)xmmword_CEE080, 0x55), (__m128)xmmword_CEDA10)),
          _mm_add_ps(
            _mm_mul_ps(_mm_shuffle_ps((__m128)xmmword_CEE080, (__m128)xmmword_CEE080, 0xAA), (__m128)xmmword_CEDA20),
            _mm_mul_ps(_mm_shuffle_ps((__m128)xmmword_CEE080, (__m128)xmmword_CEE080, 0), (__m128)xmmword_CEDA00)));
-  v2 = _mm_add_ps(
+  mmAddPsRet3 = _mm_add_ps(
          _mm_add_ps(
            _mm_mul_ps(_mm_shuffle_ps((__m128)xmmword_CEE090, (__m128)xmmword_CEE090, 0xFF), (__m128)xmmword_CEDA30),
            _mm_mul_ps(_mm_shuffle_ps((__m128)xmmword_CEE090, (__m128)xmmword_CEE090, 0x55), (__m128)xmmword_CEDA10)),
          _mm_add_ps(
            _mm_mul_ps(_mm_shuffle_ps((__m128)xmmword_CEE090, (__m128)xmmword_CEE090, 0xAA), (__m128)xmmword_CEDA20),
            _mm_mul_ps(_mm_shuffle_ps((__m128)xmmword_CEE090, (__m128)xmmword_CEE090, 0), (__m128)xmmword_CEDA00)));
-  v3 = _mm_add_ps(
+  mmAddPsRet4 = _mm_add_ps(
          _mm_add_ps(
            _mm_mul_ps(_mm_shuffle_ps((__m128)xmmword_CEE0A0, (__m128)xmmword_CEE0A0, 0xFF), (__m128)xmmword_CEDA30),
            _mm_mul_ps(_mm_shuffle_ps((__m128)xmmword_CEE0A0, (__m128)xmmword_CEE0A0, 0x55), (__m128)xmmword_CEDA10)),
          _mm_add_ps(
            _mm_mul_ps(_mm_shuffle_ps((__m128)xmmword_CEE0A0, (__m128)xmmword_CEE0A0, 0xAA), (__m128)xmmword_CEDA20),
            _mm_mul_ps(_mm_shuffle_ps((__m128)xmmword_CEE0A0, (__m128)xmmword_CEE0A0, 0), (__m128)xmmword_CEDA00)));
-  v4 = _mm_add_ps(
+  mmAddPsRet5 = _mm_add_ps(
          _mm_add_ps(
-           _mm_mul_ps(_mm_shuffle_ps(v0, v0, 0xFF), (__m128)xmmword_CEDAD0),
-           _mm_mul_ps(_mm_shuffle_ps(v0, v0, 0x55), (__m128)xmmword_CEDAB0)),
+           _mm_mul_ps(_mm_shuffle_ps(mmAddPsRet, mmAddPsRet, 0xFF), (__m128)xmmword_CEDAD0),
+           _mm_mul_ps(_mm_shuffle_ps(mmAddPsRet, mmAddPsRet, 0x55), (__m128)xmmword_CEDAB0)),
          _mm_add_ps(
-           _mm_mul_ps(_mm_shuffle_ps(v0, v0, 0xAA), (__m128)xmmword_CEDAC0),
-           _mm_mul_ps(_mm_shuffle_ps(v0, v0, 0), (__m128)xmmword_CEDAA0)));
-  v5 = _mm_add_ps(
+           _mm_mul_ps(_mm_shuffle_ps(mmAddPsRet, mmAddPsRet, 0xAA), (__m128)xmmword_CEDAC0),
+           _mm_mul_ps(_mm_shuffle_ps(mmAddPsRet, mmAddPsRet, 0), (__m128)xmmword_CEDAA0)));
+  mmAddPsRet6 = _mm_add_ps(
          _mm_add_ps(
-           _mm_mul_ps(_mm_shuffle_ps(v1, v1, 0xFF), (__m128)xmmword_CEDAD0),
-           _mm_mul_ps(_mm_shuffle_ps(v1, v1, 0x55), (__m128)xmmword_CEDAB0)),
+           _mm_mul_ps(_mm_shuffle_ps(mmAddPsRet2, mmAddPsRet2, 0xFF), (__m128)xmmword_CEDAD0),
+           _mm_mul_ps(_mm_shuffle_ps(mmAddPsRet2, mmAddPsRet2, 0x55), (__m128)xmmword_CEDAB0)),
          _mm_add_ps(
-           _mm_mul_ps(_mm_shuffle_ps(v1, v1, 0xAA), (__m128)xmmword_CEDAC0),
-           _mm_mul_ps(_mm_shuffle_ps(v1, v1, 0), (__m128)xmmword_CEDAA0)));
-  v6 = _mm_add_ps(
-         _mm_mul_ps(_mm_shuffle_ps(v2, v2, 0xAA), (__m128)xmmword_CEDAC0),
-         _mm_mul_ps(_mm_shuffle_ps(v2, v2, 0), (__m128)xmmword_CEDAA0));
-  v7 = _mm_add_ps(
-         _mm_mul_ps(_mm_shuffle_ps(v2, v2, 0xFF), (__m128)xmmword_CEDAD0),
-         _mm_mul_ps(_mm_shuffle_ps(v2, v2, 0x55), (__m128)xmmword_CEDAB0));
-  v8 = _mm_add_ps(
+           _mm_mul_ps(_mm_shuffle_ps(mmAddPsRet2, mmAddPsRet2, 0xAA), (__m128)xmmword_CEDAC0),
+           _mm_mul_ps(_mm_shuffle_ps(mmAddPsRet2, mmAddPsRet2, 0), (__m128)xmmword_CEDAA0)));
+  mmAddPsRet7 = _mm_add_ps(
+         _mm_mul_ps(_mm_shuffle_ps(mmAddPsRet3, mmAddPsRet3, 0xAA), (__m128)xmmword_CEDAC0),
+         _mm_mul_ps(_mm_shuffle_ps(mmAddPsRet3, mmAddPsRet3, 0), (__m128)xmmword_CEDAA0));
+  mmAddPsRet8 = _mm_add_ps(
+         _mm_mul_ps(_mm_shuffle_ps(mmAddPsRet3, mmAddPsRet3, 0xFF), (__m128)xmmword_CEDAD0),
+         _mm_mul_ps(_mm_shuffle_ps(mmAddPsRet3, mmAddPsRet3, 0x55), (__m128)xmmword_CEDAB0));
+  mmAddPsRet9 = _mm_add_ps(
          _mm_add_ps(
-           _mm_mul_ps(_mm_shuffle_ps(v3, v3, 0xFF), (__m128)xmmword_CEDAD0),
-           _mm_mul_ps(_mm_shuffle_ps(v3, v3, 0x55), (__m128)xmmword_CEDAB0)),
+           _mm_mul_ps(_mm_shuffle_ps(mmAddPsRet4, mmAddPsRet4, 0xFF), (__m128)xmmword_CEDAD0),
+           _mm_mul_ps(_mm_shuffle_ps(mmAddPsRet4, mmAddPsRet4, 0x55), (__m128)xmmword_CEDAB0)),
          _mm_add_ps(
-           _mm_mul_ps(_mm_shuffle_ps(v3, v3, 0xAA), (__m128)xmmword_CEDAC0),
-           _mm_mul_ps(_mm_shuffle_ps(v3, v3, 0), (__m128)xmmword_CEDAA0)));
-  v9 = _mm_add_ps(v7, v6);
+           _mm_mul_ps(_mm_shuffle_ps(mmAddPsRet4, mmAddPsRet4, 0xAA), (__m128)xmmword_CEDAC0),
+           _mm_mul_ps(_mm_shuffle_ps(mmAddPsRet4, mmAddPsRet4, 0), (__m128)xmmword_CEDAA0)));
+  mmAddPsRet10 = _mm_add_ps(mmAddPsRet8, mmAddPsRet7);
   xmmword_CEDDB0 = (__int128)_mm_add_ps(
                                _mm_add_ps(
-                                 _mm_mul_ps(_mm_shuffle_ps(v4, v4, 0xFF), (__m128)xmmword_CED760),
-                                 _mm_mul_ps(_mm_shuffle_ps(v4, v4, 0x55), (__m128)xmmword_CED740)),
+                                 _mm_mul_ps(_mm_shuffle_ps(mmAddPsRet5, mmAddPsRet5, 0xFF), (__m128)xmmword_CED760),
+                                 _mm_mul_ps(_mm_shuffle_ps(mmAddPsRet5, mmAddPsRet5, 0x55), (__m128)xmmword_CED740)),
                                _mm_add_ps(
-                                 _mm_mul_ps(_mm_shuffle_ps(v4, v4, 0xAA), (__m128)xmmword_CED750),
-                                 _mm_mul_ps(_mm_shuffle_ps(v4, v4, 0), (__m128)xmmword_CED730)));
+                                 _mm_mul_ps(_mm_shuffle_ps(mmAddPsRet5, mmAddPsRet5, 0xAA), (__m128)xmmword_CED750),
+                                 _mm_mul_ps(_mm_shuffle_ps(mmAddPsRet5, mmAddPsRet5, 0), (__m128)xmmword_CED730)));
   xmmword_CEDDC0 = (__int128)_mm_add_ps(
                                _mm_add_ps(
-                                 _mm_mul_ps(_mm_shuffle_ps(v5, v5, 0xFF), (__m128)xmmword_CED760),
-                                 _mm_mul_ps(_mm_shuffle_ps(v5, v5, 0x55), (__m128)xmmword_CED740)),
+                                 _mm_mul_ps(_mm_shuffle_ps(mmAddPsRet6, mmAddPsRet6, 0xFF), (__m128)xmmword_CED760),
+                                 _mm_mul_ps(_mm_shuffle_ps(mmAddPsRet6, mmAddPsRet6, 0x55), (__m128)xmmword_CED740)),
                                _mm_add_ps(
-                                 _mm_mul_ps(_mm_shuffle_ps(v5, v5, 0xAA), (__m128)xmmword_CED750),
-                                 _mm_mul_ps(_mm_shuffle_ps(v5, v5, 0), (__m128)xmmword_CED730)));
+                                 _mm_mul_ps(_mm_shuffle_ps(mmAddPsRet6, mmAddPsRet6, 0xAA), (__m128)xmmword_CED750),
+                                 _mm_mul_ps(_mm_shuffle_ps(mmAddPsRet6, mmAddPsRet6, 0), (__m128)xmmword_CED730)));
   xmmword_CEDDD0 = (__int128)_mm_add_ps(
                                _mm_add_ps(
-                                 _mm_mul_ps(_mm_shuffle_ps(v9, v9, 0xFF), (__m128)xmmword_CED760),
-                                 _mm_mul_ps(_mm_shuffle_ps(v9, v9, 0x55), (__m128)xmmword_CED740)),
+                                 _mm_mul_ps(_mm_shuffle_ps(mmAddPsRet10, mmAddPsRet10, 0xFF), (__m128)xmmword_CED760),
+                                 _mm_mul_ps(_mm_shuffle_ps(mmAddPsRet10, mmAddPsRet10, 0x55), (__m128)xmmword_CED740)),
                                _mm_add_ps(
-                                 _mm_mul_ps(_mm_shuffle_ps(v9, v9, 0xAA), (__m128)xmmword_CED750),
-                                 _mm_mul_ps(_mm_shuffle_ps(v9, v9, 0), (__m128)xmmword_CED730)));
+                                 _mm_mul_ps(_mm_shuffle_ps(mmAddPsRet10, mmAddPsRet10, 0xAA), (__m128)xmmword_CED750),
+                                 _mm_mul_ps(_mm_shuffle_ps(mmAddPsRet10, mmAddPsRet10, 0), (__m128)xmmword_CED730)));
   xmmword_CEDDE0 = (__int128)_mm_add_ps(
                                _mm_add_ps(
-                                 _mm_mul_ps(_mm_shuffle_ps(v8, v8, 0xFF), (__m128)xmmword_CED760),
-                                 _mm_mul_ps(_mm_shuffle_ps(v8, v8, 0x55), (__m128)xmmword_CED740)),
+                                 _mm_mul_ps(_mm_shuffle_ps(mmAddPsRet9, mmAddPsRet9, 0xFF), (__m128)xmmword_CED760),
+                                 _mm_mul_ps(_mm_shuffle_ps(mmAddPsRet9, mmAddPsRet9, 0x55), (__m128)xmmword_CED740)),
                                _mm_add_ps(
-                                 _mm_mul_ps(_mm_shuffle_ps(v8, v8, 0xAA), (__m128)xmmword_CED750),
-                                 _mm_mul_ps(_mm_shuffle_ps(v8, v8, 0), (__m128)xmmword_CED730)));
+                                 _mm_mul_ps(_mm_shuffle_ps(mmAddPsRet9, mmAddPsRet9, 0xAA), (__m128)xmmword_CED750),
+                                 _mm_mul_ps(_mm_shuffle_ps(mmAddPsRet9, mmAddPsRet9, 0), (__m128)xmmword_CED730)));
 }
 // 5327E0: could not find valid save-restore pair for ebp
-// CED730: using guessed type __int128 xmmword_CED730;
-// CED740: using guessed type __int128 xmmword_CED740;
-// CED750: using guessed type __int128 xmmword_CED750;
-// CED760: using guessed type __int128 xmmword_CED760;
-// CEDA00: using guessed type __int128 xmmword_CEDA00;
-// CEDA10: using guessed type __int128 xmmword_CEDA10;
-// CEDA20: using guessed type __int128 xmmword_CEDA20;
-// CEDA30: using guessed type __int128 xmmword_CEDA30;
-// CEDAA0: using guessed type __int128 xmmword_CEDAA0;
-// CEDAB0: using guessed type __int128 xmmword_CEDAB0;
-// CEDAC0: using guessed type __int128 xmmword_CEDAC0;
-// CEDAD0: using guessed type __int128 xmmword_CEDAD0;
-// CEDDB0: using guessed type __int128 xmmword_CEDDB0;
-// CEDDC0: using guessed type __int128 xmmword_CEDDC0;
-// CEDDD0: using guessed type __int128 xmmword_CEDDD0;
-// CEDDE0: using guessed type __int128 xmmword_CEDDE0;
-// CEE070: using guessed type __int128 xmmword_CEE070;
-// CEE080: using guessed type __int128 xmmword_CEE080;
-// CEE090: using guessed type __int128 xmmword_CEE090;
-// CEE0A0: using guessed type __int128 xmmword_CEE0A0;
 
 //======================================================================
 // GXSetProjection_Impl
@@ -22906,30 +22621,30 @@ void D3D_CalcVertexConstants()
 // 1.1.0 FO: 0x00531FD0 | RVA: 0x00532BD0 | VA: 0x00932BD0 | code: same
 // called by: GXSetRenderAndClearData, j_j_GXSetProjection_Impl, uses_C_MTXOrtho_GXSetProjection_Impl_53C3C0
 //======================================================================
-void __cdecl GXSetProjection_Impl(const f32 mtx[4][4], GXProjectionType type)
+void GXSetProjection_Impl(const f32 mtx[4][4], GXProjectionType type)
 {
-  const f32 *v2; // eax
-  double v3; // st7
-  double v4; // st6
-  double v5; // st7
-  double v6; // st5
-  double v7; // st6
-  double v8; // st7
-  double v9; // st7
-  double v10; // st6
-  double v11; // st6
-  double v12; // st7
-  float mtxb; // [esp+8h] [ebp+8h]
-  float mtxc; // [esp+8h] [ebp+8h]
-  float mtxa; // [esp+8h] [ebp+8h]
-  float mtxd; // [esp+8h] [ebp+8h]
-  float mtxe; // [esp+8h] [ebp+8h]
-  float typea; // [esp+Ch] [ebp+Ch]
+  const f32 *mtx2;
+  double v3;
+  double v4;
+  double mtxb2;
+  double mtxc2;
+  double v7;
+  double v8;
+  double v9;
+  double mtxd2;
+  double v11;
+  double mtxe2;
+  float mtxb;
+  float mtxc;
+  float mtxa;
+  float mtxd;
+  float mtxe;
+  float typea;
 
   if ( type )
   {
     dword_CC7270 = type;
-    v2 = (const f32 *)mtx;
+    mtx2 = (const f32 *)mtx;
     flt_CC7274 = (*mtx)[0];
     flt_CC7278 = (*mtx)[3];
     flt_CC727C = (*mtx)[5];
@@ -22938,17 +22653,17 @@ void __cdecl GXSetProjection_Impl(const f32 mtx[4][4], GXProjectionType type)
     flt_CC7288 = (*mtx)[0xB];
     v9 = (*mtx)[0xA];
     mtxd = (float)(*mtx)[0xB] / v9;
-    v10 = mtxd;
+    mtxd2 = mtxd;
     mtxe = (mtxd * v9 + 1.0) / v9;
-    v11 = mtxe - v10;
-    v12 = mtxe;
+    v11 = mtxe - mtxd2;
+    mtxe2 = mtxe;
     mtxa = 1.0 / v11;
-    v8 = v12 / v11;
+    v8 = mtxe2 / v11;
   }
   else
   {
     dword_CC7270 = 0;
-    v2 = (const f32 *)mtx;
+    mtx2 = (const f32 *)mtx;
     flt_CC7274 = (*mtx)[0];
     flt_CC7278 = (*mtx)[2];
     flt_CC727C = (*mtx)[5];
@@ -22958,43 +22673,32 @@ void __cdecl GXSetProjection_Impl(const f32 mtx[4][4], GXProjectionType type)
     v3 = (*mtx)[0xA];
     mtxb = (float)(*mtx)[0xB] / v3;
     v4 = mtxb * v3 / (1.0 - v3);
-    v5 = mtxb;
+    mtxb2 = mtxb;
     mtxc = -v4;
-    v6 = mtxc;
-    v7 = mtxc - v5;
-    mtxa = v5 / v7;
-    v8 = v5 * v6 / v7;
+    mtxc2 = mtxc;
+    v7 = mtxc - mtxb2;
+    mtxa = mtxb2 / v7;
+    v8 = mtxb2 * mtxc2 / v7;
   }
   typea = v8;
-  *(float *)&xmmword_CEDAA0 = *v2;
-  *((float *)&xmmword_CEDAA0 + 1) = v2[4];
-  *((float *)&xmmword_CEDAA0 + 2) = v2[8];
-  *((float *)&xmmword_CEDAA0 + 3) = v2[0xC];
-  *(float *)&xmmword_CEDAB0 = v2[1];
-  *((float *)&xmmword_CEDAB0 + 1) = v2[5];
-  *((float *)&xmmword_CEDAB0 + 2) = v2[9];
-  *((float *)&xmmword_CEDAB0 + 3) = v2[0xD];
-  *(float *)&xmmword_CEDAC0 = v2[2];
-  *((float *)&xmmword_CEDAC0 + 1) = v2[6];
+  *(float *)&xmmword_CEDAA0 = *mtx2;
+  *((float *)&xmmword_CEDAA0 + 1) = mtx2[4];
+  *((float *)&xmmword_CEDAA0 + 2) = mtx2[8];
+  *((float *)&xmmword_CEDAA0 + 3) = mtx2[0xC];
+  *(float *)&xmmword_CEDAB0 = mtx2[1];
+  *((float *)&xmmword_CEDAB0 + 1) = mtx2[5];
+  *((float *)&xmmword_CEDAB0 + 2) = mtx2[9];
+  *((float *)&xmmword_CEDAB0 + 3) = mtx2[0xD];
+  *(float *)&xmmword_CEDAC0 = mtx2[2];
+  *((float *)&xmmword_CEDAC0 + 1) = mtx2[6];
   *((float *)&xmmword_CEDAC0 + 2) = mtxa;
-  *((float *)&xmmword_CEDAC0 + 3) = v2[0xE];
-  *(float *)&xmmword_CEDAD0 = v2[3];
-  *((float *)&xmmword_CEDAD0 + 1) = v2[7];
+  *((float *)&xmmword_CEDAC0 + 3) = mtx2[0xE];
+  *(float *)&xmmword_CEDAD0 = mtx2[3];
+  *((float *)&xmmword_CEDAD0 + 1) = mtx2[7];
   *((float *)&xmmword_CEDAD0 + 2) = typea;
-  *((float *)&xmmword_CEDAD0 + 3) = v2[0xF];
+  *((float *)&xmmword_CEDAD0 + 3) = mtx2[0xF];
   D3D_CalcVertexConstants();
 }
-// CC7270: using guessed type int dword_CC7270;
-// CC7274: using guessed type float flt_CC7274;
-// CC7278: using guessed type float flt_CC7278;
-// CC727C: using guessed type float flt_CC727C;
-// CC7280: using guessed type float flt_CC7280;
-// CC7284: using guessed type float flt_CC7284;
-// CC7288: using guessed type float flt_CC7288;
-// CEDAA0: using guessed type __int128 xmmword_CEDAA0;
-// CEDAB0: using guessed type __int128 xmmword_CEDAB0;
-// CEDAC0: using guessed type __int128 xmmword_CEDAC0;
-// CEDAD0: using guessed type __int128 xmmword_CEDAD0;
 
 //======================================================================
 // GXLoadPosMtxImm_Impl
@@ -23002,40 +22706,40 @@ void __cdecl GXSetProjection_Impl(const f32 mtx[4][4], GXProjectionType type)
 // 1.1.0 FO: 0x005321D0 | RVA: 0x00532DD0 | VA: 0x00932DD0 | code: same
 // called by: j_j_GXLoadPosMtxImm_Impl
 //======================================================================
-void __cdecl GXLoadPosMtxImm_Impl(const Mtx mtx, u32 id)
+void GXLoadPosMtxImm_Impl(const Mtx mtx, u32 id)
 {
-  float *v2; // eax
+  float *v2;
 
   switch ( id )
   {
-    case 0u:
+    case 0:
       v2 = (float *)xmmword_CEDDF0;
       break;
-    case 3u:
+    case 3:
       v2 = (float *)&unk_CEDE30;
       break;
-    case 6u:
+    case 6:
       v2 = (float *)&unk_CEDE70;
       break;
-    case 9u:
+    case 9:
       v2 = (float *)&unk_CEDEB0;
       break;
-    case 0xCu:
+    case 0xC:
       v2 = (float *)&unk_CEDEF0;
       break;
-    case 0xFu:
+    case 0xF:
       v2 = (float *)&unk_CEDF30;
       break;
-    case 0x12u:
+    case 0x12:
       v2 = (float *)&unk_CEDF70;
       break;
-    case 0x15u:
+    case 0x15:
       v2 = (float *)&unk_CEDFB0;
       break;
-    case 0x18u:
+    case 0x18:
       v2 = (float *)&unk_CEDFF0;
       break;
-    case 0x1Bu:
+    case 0x1B:
       v2 = (float *)&unk_CEE030;
       break;
     default:
@@ -23060,8 +22764,6 @@ void __cdecl GXLoadPosMtxImm_Impl(const Mtx mtx, u32 id)
   v2[0xE] = (*mtx)[0xB];
   v2[0xF] = 1.0;
 }
-// C842: using guessed type int j_OSPanic_nullsub(_DWORD, _DWORD, const char *, ...);
-// CEDDF0: using guessed type __int128 xmmword_CEDDF0[];
 
 //======================================================================
 // GXLoadNrmMtxImm_Impl
@@ -23069,40 +22771,40 @@ void __cdecl GXLoadPosMtxImm_Impl(const Mtx mtx, u32 id)
 // 1.1.0 FO: 0x00532340 | RVA: 0x00532F40 | VA: 0x00932F40 | code: same
 // called by: j_j_GXLoadNrmMtxImm_Impl
 //======================================================================
-void __cdecl GXLoadNrmMtxImm_Impl(const Mtx mtx, u32 id)
+void GXLoadNrmMtxImm_Impl(const Mtx mtx, u32 id)
 {
-  float *v2; // eax
+  float *v2;
 
   switch ( id )
   {
-    case 0u:
+    case 0:
       v2 = (float *)&unk_CED770;
       break;
-    case 3u:
+    case 3:
       v2 = (float *)&unk_CED7B0;
       break;
-    case 6u:
+    case 6:
       v2 = (float *)&unk_CED7F0;
       break;
-    case 9u:
+    case 9:
       v2 = (float *)&unk_CED830;
       break;
-    case 0xCu:
+    case 0xC:
       v2 = (float *)&unk_CED870;
       break;
-    case 0xFu:
+    case 0xF:
       v2 = (float *)&unk_CED8B0;
       break;
-    case 0x12u:
+    case 0x12:
       v2 = (float *)&unk_CED8F0;
       break;
-    case 0x15u:
+    case 0x15:
       v2 = (float *)&unk_CED930;
       break;
-    case 0x18u:
+    case 0x18:
       v2 = (float *)&unk_CED970;
       break;
-    case 0x1Bu:
+    case 0x1B:
       v2 = (float *)&unk_CED9B0;
       break;
     default:
@@ -23127,7 +22829,6 @@ void __cdecl GXLoadNrmMtxImm_Impl(const Mtx mtx, u32 id)
   v2[0xE] = 0.0;
   v2[0xF] = 1.0;
 }
-// C842: using guessed type int j_OSPanic_nullsub(_DWORD, _DWORD, const char *, ...);
 
 //======================================================================
 // GXSetCurrentMtx_Impl
@@ -23135,40 +22836,40 @@ void __cdecl GXLoadNrmMtxImm_Impl(const Mtx mtx, u32 id)
 // 1.1.0 FO: 0x005324A0 | RVA: 0x005330A0 | VA: 0x009330A0 | code: same
 // called by: j_j_GXSetCurrentMtx_Impl
 //======================================================================
-void __cdecl GXSetCurrentMtx_Impl(u32 id)
+void GXSetCurrentMtx_Impl(u32 id)
 {
-  int v1; // eax
-  int v2; // esi
+  int v1;
+  int v2;
 
   switch ( id )
   {
-    case 0u:
+    case 0:
       goto LABEL_12;
-    case 3u:
+    case 3:
       v1 = 1;
       break;
-    case 6u:
+    case 6:
       v1 = 2;
       break;
-    case 9u:
+    case 9:
       v1 = 3;
       break;
-    case 0xCu:
+    case 0xC:
       v1 = 4;
       break;
-    case 0xFu:
+    case 0xF:
       v1 = 5;
       break;
-    case 0x12u:
+    case 0x12:
       v1 = 6;
       break;
-    case 0x15u:
+    case 0x15:
       v1 = 7;
       break;
-    case 0x18u:
+    case 0x18:
       v1 = 8;
       break;
-    case 0x1Bu:
+    case 0x1B:
       v1 = 9;
       break;
     default:
@@ -23185,15 +22886,6 @@ LABEL_12:
   D3D_CalcVertexConstants();
   qmemcpy(&unk_CEDD60, (char *)&unk_CED770 + v2, 0x40u);
 }
-// C842: using guessed type int j_OSPanic_nullsub(_DWORD, _DWORD, const char *, ...);
-// CEDA00: using guessed type __int128 xmmword_CEDA00;
-// CEDA10: using guessed type __int128 xmmword_CEDA10;
-// CEDA20: using guessed type __int128 xmmword_CEDA20;
-// CEDA30: using guessed type __int128 xmmword_CEDA30;
-// CEDDF0: using guessed type __int128 xmmword_CEDDF0[];
-// CEDE00: using guessed type __int128 xmmword_CEDE00[];
-// CEDE10: using guessed type __int128 xmmword_CEDE10[];
-// CEDE20: using guessed type __int128 xmmword_CEDE20[];
 
 //======================================================================
 // GXLoadTexMtxImm_Impl
@@ -23201,40 +22893,40 @@ LABEL_12:
 // 1.1.0 FO: 0x00532600 | RVA: 0x00533200 | VA: 0x00933200 | code: same
 // called by: j_j_GXLoadTexMtxImm_Impl
 //======================================================================
-void __cdecl GXLoadTexMtxImm_Impl(float *mtx, u32 id, GXTexMtxType type)
+void GXLoadTexMtxImm_Impl(float *mtx, u32 id, GXTexMtxType type)
 {
-  float *v3; // eax
+  float *v3;
 
   switch ( id )
   {
-    case 0x1Eu:
+    case 0x1E:
       v3 = (float *)byte_CEDAE0;
       break;
-    case 0x21u:
+    case 0x21:
       v3 = (float *)&unk_CEDB20;
       break;
-    case 0x24u:
+    case 0x24:
       v3 = (float *)&unk_CEDB60;
       break;
-    case 0x27u:
+    case 0x27:
       v3 = (float *)&unk_CEDBA0;
       break;
-    case 0x2Au:
+    case 0x2A:
       v3 = (float *)&unk_CEDBE0;
       break;
-    case 0x2Du:
+    case 0x2D:
       v3 = (float *)&unk_CEDC20;
       break;
-    case 0x30u:
+    case 0x30:
       v3 = (float *)&unk_CEDC60;
       break;
-    case 0x33u:
+    case 0x33:
       v3 = (float *)&unk_CEDCA0;
       break;
-    case 0x36u:
+    case 0x36:
       v3 = (float *)&unk_CEDCE0;
       break;
-    case 0x39u:
+    case 0x39:
       v3 = (float *)&unk_CEDD20;
       break;
     default:
@@ -23273,7 +22965,6 @@ void __cdecl GXLoadTexMtxImm_Impl(float *mtx, u32 id, GXTexMtxType type)
     v3[0xF] = 1.0;
   }
 }
-// C842: using guessed type int j_OSPanic_nullsub(_DWORD, _DWORD, const char *, ...);
 
 //======================================================================
 // GXSetViewport_Impl
@@ -23539,27 +23230,6 @@ void __usercall GXSetViewport_Impl(
 // 5336A1: variable 'v25' is possibly undefined
 // 5336A1: variable 'v26' is possibly undefined
 // 5336A1: variable 'v27' is possibly undefined
-// 70E230: using guessed type __int128 xmmword_70E230;
-// 70E250: using guessed type __int128 xmmword_70E250;
-// 70E270: using guessed type __int128 xmmword_70E270;
-// 70E290: using guessed type __int128 xmmword_70E290;
-// 82CF8C: using guessed type int dword_82CF8C;
-// 87D770: using guessed type int dword_87D770;
-// 87D774: using guessed type float flt_87D774;
-// 87D778: using guessed type float flt_87D778;
-// 87D77C: using guessed type float flt_87D77C;
-// 87D780: using guessed type float flt_87D780;
-// 87D784: using guessed type float flt_87D784;
-// 87D788: using guessed type float flt_87D788;
-// CED730: using guessed type __int128 xmmword_CED730;
-// CED740: using guessed type __int128 xmmword_CED740;
-// CED750: using guessed type __int128 xmmword_CED750;
-// CED760: using guessed type __int128 xmmword_CED760;
-// CED9F0: using guessed type int dwBackBufferWidth;
-// CEDA98: using guessed type int dwBackBufferHeight;
-// E76DA8: using guessed type float g_InternalWidthScale;
-// E76DAC: using guessed type float g_ViewportHeightScale;
-// E76DC8: using guessed type float flt_E76DC8;
 
 //======================================================================
 // GXSetViewportJitter_Impl
@@ -23567,10 +23237,10 @@ void __usercall GXSetViewport_Impl(
 // 1.1.0 FO: 0x00532DE0 | RVA: 0x005339E0 | VA: 0x009339E0 | code: same
 // called by: j_j_GXSetViewportJitter_Impl
 //======================================================================
-void __cdecl GXSetViewportJitter_Impl(f32 left, f32 top, f32 wd, f32 ht, f32 nearz, f32 farz, u32 field)
+void GXSetViewportJitter_Impl(f32 left, f32 top, f32 wd, f32 ht, f32 nearz, f32 farz, u32 field)
 {
-  int v7; // esi
-  int savedregs; // [esp+18h] [ebp+0h] BYREF
+  int v7;
+  int savedregs;
 
   GXSetViewport_Impl((int)&savedregs, v7, left, top, wd, ht, nearz, farz);
 }
@@ -23582,9 +23252,9 @@ void __cdecl GXSetViewportJitter_Impl(f32 left, f32 top, f32 wd, f32 ht, f32 nea
 // 1.1.0 FO: 0x00532E30 | RVA: 0x00533A30 | VA: 0x00933A30 | code: same
 // called by: GetScreenPos, GetScreenPos2
 //======================================================================
-void __cdecl GXGetProjectionv(f32 *p)
+void GXGetProjectionv(f32 *p)
 {
-  *(_DWORD *)p = dword_CC7270;
+  *(uint32_t *)p = dword_CC7270;
   p[1] = flt_CC7274;
   p[2] = flt_CC7278;
   p[3] = flt_CC727C;
@@ -23592,13 +23262,6 @@ void __cdecl GXGetProjectionv(f32 *p)
   p[5] = flt_CC7284;
   p[6] = flt_CC7288;
 }
-// CC7270: using guessed type int dword_CC7270;
-// CC7274: using guessed type float flt_CC7274;
-// CC7278: using guessed type float flt_CC7278;
-// CC727C: using guessed type float flt_CC727C;
-// CC7280: using guessed type float flt_CC7280;
-// CC7284: using guessed type float flt_CC7284;
-// CC7288: using guessed type float flt_CC7288;
 
 //======================================================================
 // GXGetViewportv
@@ -23606,7 +23269,7 @@ void __cdecl GXGetProjectionv(f32 *p)
 // 1.1.0 FO: 0x00532E90 | RVA: 0x00533A90 | VA: 0x00933A90 | code: same
 // called by: GetScreenPos, GetScreenPos2
 //======================================================================
-void __cdecl GXGetViewportv(f32 *viewport)
+void GXGetViewportv(f32 *viewport)
 {
   *viewport = flt_87D774;
   viewport[1] = flt_87D778;
@@ -23615,12 +23278,6 @@ void __cdecl GXGetViewportv(f32 *viewport)
   viewport[4] = flt_87D784;
   viewport[5] = flt_87D788;
 }
-// 87D774: using guessed type float flt_87D774;
-// 87D778: using guessed type float flt_87D778;
-// 87D77C: using guessed type float flt_87D77C;
-// 87D780: using guessed type float flt_87D780;
-// 87D784: using guessed type float flt_87D784;
-// 87D788: using guessed type float flt_87D788;
 
 //======================================================================
 // Matrix4x4VectorMultiply
@@ -23629,13 +23286,13 @@ void __cdecl GXGetViewportv(f32 *viewport)
 // name: LIKELY (was unnamed in the original listing)
 // called by: GXProject, Transform3DToScreen
 //======================================================================
-float *__cdecl Matrix4x4VectorMultiply(float *a1, float *a2, float *a3)
+float *Matrix4x4VectorMultiply(float *a1, float *a2, float *a3)
 {
-  float *result; // eax
-  float v4; // [esp+0h] [ebp-10h]
-  float v5; // [esp+4h] [ebp-Ch]
-  float v6; // [esp+8h] [ebp-8h]
-  float v7; // [esp+Ch] [ebp-4h]
+  float *result;
+  float v4;
+  float v5;
+  float v6;
+  float v7;
 
   v4 = a1[1] * a2[1] + *a1 * *a2 + a1[2] * a2[2] + a1[3] * a2[3];
   v5 = a1[4] * *a2 + a1[5] * a2[1] + a1[6] * a2[2] + a1[7] * a2[3];
@@ -23655,7 +23312,7 @@ float *__cdecl Matrix4x4VectorMultiply(float *a1, float *a2, float *a3)
 // 1.1.0 FO: 0x00532FC0 | RVA: 0x00533BC0 | VA: 0x00933BC0 | code: same
 // called by: GetScreenPos
 //======================================================================
-void __cdecl GXProject(
+void GXProject(
         f32 x,
         f32 y,
         f32 z,
@@ -23666,18 +23323,18 @@ void __cdecl GXProject(
         f32 *sy,
         f32 *sz)
 {
-  double v10; // st7
-  float v11[4]; // [esp+0h] [ebp-F4h] BYREF
-  float v12[4]; // [esp+10h] [ebp-E4h] BYREF
-  float v13[16]; // [esp+20h] [ebp-D4h] BYREF
-  float v14[16]; // [esp+60h] [ebp-94h] BYREF
-  float v15[16]; // [esp+A0h] [ebp-54h] BYREF
-  float v16; // [esp+E0h] [ebp-14h]
-  f32 v17; // [esp+E4h] [ebp-10h] BYREF
-  f32 v18; // [esp+E8h] [ebp-Ch]
-  f32 v19; // [esp+ECh] [ebp-8h]
-  float v20; // [esp+F0h] [ebp-4h]
-  float vpa; // [esp+110h] [ebp+1Ch]
+  double v10;
+  float v11[4];
+  float v12[4];
+  float v13[16];
+  float v14[16];
+  float v15[16];
+  float v16;
+  f32 x2;
+  f32 y2;
+  f32 z2;
+  float v20;
+  float vpa;
 
   vpa = vp[2] * 0.5;
   v16 = 0.5 * vp[3];
@@ -23729,17 +23386,17 @@ void __cdecl GXProject(
   v14[7] = v16;
   v14[0xA] = 1.0;
   v14[0xF] = 1.0;
-  v17 = x;
-  v18 = y;
-  v19 = z;
+  x2 = x;
+  y2 = y;
+  z2 = z;
   v20 = 1.0;
-  Matrix4x4VectorMultiply(v15, &v17, v11);
+  Matrix4x4VectorMultiply(v15, &x2, v11);
   Matrix4x4VectorMultiply(v13, v11, v12);
-  Matrix4x4VectorMultiply(v14, v12, &v17);
+  Matrix4x4VectorMultiply(v14, v12, &x2);
   v10 = v20;
-  *sx = v17 / v20;
-  *sy = v18 / v10;
-  *sz = v19 / v10;
+  *sx = x2 / v20;
+  *sy = y2 / v10;
+  *sz = z2 / v10;
 }
 
 //======================================================================
@@ -23749,21 +23406,21 @@ void __cdecl GXProject(
 // name: LIKELY (was unnamed in the original listing)
 // called by: GetScreenPos2
 //======================================================================
-float *__cdecl Transform3DToScreen(float a1, float a2, float a3, float *a4, float *a5, int a6, float *a7, float *a8, float *a9)
+float *Transform3DToScreen(float a1, float a2, float a3, float *a4, float *a5, int a6, float *a7, float *a8, float *a9)
 {
-  float *result; // eax
-  double v11; // st7
-  float v12[4]; // [esp+0h] [ebp-F4h] BYREF
-  float v13[4]; // [esp+10h] [ebp-E4h] BYREF
-  float v14[16]; // [esp+20h] [ebp-D4h] BYREF
-  float v15[16]; // [esp+60h] [ebp-94h] BYREF
-  float v16[16]; // [esp+A0h] [ebp-54h] BYREF
-  float v17; // [esp+E0h] [ebp-14h]
-  float v18; // [esp+E4h] [ebp-10h] BYREF
-  float v19; // [esp+E8h] [ebp-Ch]
-  float v20; // [esp+ECh] [ebp-8h]
-  float v21; // [esp+F0h] [ebp-4h]
-  float v22; // [esp+110h] [ebp+1Ch]
+  float *result;
+  double v11;
+  float v12[4];
+  float v13[4];
+  float v14[16];
+  float v15[16];
+  float v16[16];
+  float v17;
+  float v18;
+  float v19;
+  float v20;
+  float v21;
+  float v22;
 
   v22 = *(float *)(a6 + 8) * 0.5;
   v17 = 0.5 * *(float *)(a6 + 0xC);
@@ -23836,46 +23493,46 @@ float *__cdecl Transform3DToScreen(float a1, float a2, float a3, float *a4, floa
 // 1.1.0 FO: 0x00533440 | RVA: 0x00534040 | VA: 0x00934040 | code: same
 // called by: GX_restoreViewportScissor_53C0D0, j_j_GXSetScissor_Impl
 //======================================================================
-void __cdecl GXSetScissor_Impl(u32 left, u32 top, u32 wd, u32 ht)
+void GXSetScissor_Impl(u32 left, u32 top, u32 wd, u32 ht)
 {
-  u32 v4; // eax
-  u32 v5; // edi
-  u32 v6; // ebx
-  u32 v7; // ecx
-  u32 v8; // edx
-  u32 v9; // esi
-  GX_D3DState *v10; // esi
-  float v11; // [esp+10h] [ebp-14h]
-  float v12; // [esp+18h] [ebp-Ch]
-  float lefta; // [esp+2Ch] [ebp+8h]
-  float leftb; // [esp+2Ch] [ebp+8h]
-  float leftc; // [esp+2Ch] [ebp+8h]
-  float leftd; // [esp+2Ch] [ebp+8h]
-  float topa; // [esp+30h] [ebp+Ch]
+  u32 v4;
+  u32 left2;
+  u32 top2;
+  u32 v7;
+  u32 v8;
+  u32 v9;
+  GX_D3DState *gxD3DState;
+  float ht2;
+  float v12;
+  float lefta;
+  float leftb;
+  float leftc;
+  float leftd;
+  float topa;
 
   v4 = ht;
   if ( dword_82CF8C )
   {
-    v5 = left;
+    left2 = left;
     lefta = (double)left * g_InternalWidthScale;
-    v6 = top;
+    top2 = top;
     topa = (double)top - g_InternalLetterboxHeight;
     if ( topa < 0.0 )
       topa = 0.0;
-    v7 = (__int64)lefta;
+    v7 = (int64_t)lefta;
     leftb = g_ViewportHeightScale * topa;
-    v8 = (__int64)leftb;
+    v8 = (int64_t)leftb;
     v12 = g_InternalWidthScale * (double)wd;
-    v9 = (__int64)v12;
-    v11 = (float)ht;
-    leftc = g_ViewportHeightScale * v11;
+    v9 = (int64_t)v12;
+    ht2 = (float)ht;
+    leftc = g_ViewportHeightScale * ht2;
     leftd = leftc + flt_E76DC0 * 0.5;
-    v4 = (__int64)leftd;
+    v4 = (int64_t)leftd;
   }
   else
   {
-    v5 = left;
-    v6 = top;
+    left2 = left;
+    top2 = top;
     v9 = wd;
     v7 = left;
     v8 = top;
@@ -23883,27 +23540,18 @@ void __cdecl GXSetScissor_Impl(u32 left, u32 top, u32 wd, u32 ht)
   dword_87D78C = v7;
   dword_87D790 = v8;
   dword_87D794 = v7 + v9;
-  v10 = g_GXD3DState;
+  gxD3DState = g_GXD3DState;
   dword_87D798 = v8 + v4;
-  ::left = v5;
-  ::top = v6;
+  ::left = left2;
+  ::top = top2;
   ::wd = wd;
   ::ht = ht;
   if ( g_GXD3DState->field_6D8 )
   {
     g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_SCISSORTESTENABLE, 0);
-    v10->field_6D8 = 0;
+    gxD3DState->field_6D8 = 0;
   }
 }
-// 82CF84: using guessed type float g_InternalLetterboxHeight;
-// 82CF8C: using guessed type int dword_82CF8C;
-// 87D78C: using guessed type int dword_87D78C;
-// 87D790: using guessed type int dword_87D790;
-// 87D794: using guessed type int dword_87D794;
-// 87D798: using guessed type int dword_87D798;
-// E76DA8: using guessed type float g_InternalWidthScale;
-// E76DAC: using guessed type float g_ViewportHeightScale;
-// E76DC0: using guessed type float flt_E76DC0;
 
 //======================================================================
 // GXSetCullMode_Impl
@@ -23911,13 +23559,13 @@ void __cdecl GXSetScissor_Impl(u32 left, u32 top, u32 wd, u32 ht)
 // 1.1.0 FO: 0x00533660 | RVA: 0x00534260 | VA: 0x00934260 | code: same
 // called by: j_j_GXSetCullMode_Impl
 //======================================================================
-void __cdecl GXSetCullMode_Impl(GXCullMode mode)
+void GXSetCullMode_Impl(GXCullMode mode)
 {
-  GX_D3DState *v1; // edi
-  DWORD v2; // esi
-  _DWORD v3[4]; // [esp+8h] [ebp-14h]
+  GX_D3DState *gxD3DState;
+  DWORD v2;
+  uint32_t v3[4];
 
-  v1 = g_GXD3DState;
+  gxD3DState = g_GXD3DState;
   v3[0] = 1;
   v3[1] = 2;
   v3[2] = 3;
@@ -23926,7 +23574,7 @@ void __cdecl GXSetCullMode_Impl(GXCullMode mode)
   if ( v2 != g_GXD3DState->CurCullModeState_478 )
   {
     g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_CULLMODE, v3[mode]);
-    v1->CurCullModeState_478 = v2;
+    gxD3DState->CurCullModeState_478 = v2;
   }
 }
 
@@ -23936,7 +23584,7 @@ void __cdecl GXSetCullMode_Impl(GXCullMode mode)
 // 1.1.0 FO: 0x005336F0 | RVA: 0x005342F0 | VA: 0x009342F0 | code: same
 // called by: LightSetInit, lightSetConstant, lightSetCustom, lightSetLinear, lightSetParallel, lightSetQuadratic, shadowShaderSetup2
 //======================================================================
-void __cdecl GXInitLightAttn(GXLightObj *lt_obj, f32 a0, f32 a1, f32 a2, f32 k0, f32 k1, f32 k2)
+void GXInitLightAttn(GXLightObj *lt_obj, f32 a0, f32 a1, f32 a2, f32 k0, f32 k1, f32 k2)
 {
   lt_obj->a0_1C = a0;
   lt_obj->a1_20 = a1;
@@ -23952,7 +23600,7 @@ void __cdecl GXInitLightAttn(GXLightObj *lt_obj, f32 a0, f32 a1, f32 a2, f32 k0,
 // 1.1.0 FO: 0x00533730 | RVA: 0x00534330 | VA: 0x00934330 | code: same
 // called by: lightSetSpotQuad
 //======================================================================
-void __cdecl GXInitLightAttnK(GXLightObj *lt_obj, f32 k0, f32 k1, f32 k2)
+void GXInitLightAttnK(GXLightObj *lt_obj, f32 k0, f32 k1, f32 k2)
 {
   lt_obj->k0_28 = k0;
   lt_obj->k1_2C = k1;
@@ -23965,44 +23613,44 @@ void __cdecl GXInitLightAttnK(GXLightObj *lt_obj, f32 k0, f32 k1, f32 k2)
 // 1.1.0 FO: 0x00533750 | RVA: 0x00534350 | VA: 0x00934350 | code: same
 // called by: SetCastShadowLight, lightSetSpotQuad, lightSetSpotlight, shadowShaderSetup2
 //======================================================================
-void __cdecl GXInitLightSpot(GXLightObj *lt_obj, f32 cutoff, GXSpotFn spot_func)
+void GXInitLightSpot(GXLightObj *lt_obj, f32 cutoff, GXSpotFn spot_func)
 {
-  double v3; // st7
-  double v4; // st7
-  double v5; // st7
-  float v6; // [esp+0h] [ebp-10h]
-  float v7; // [esp+4h] [ebp-Ch]
-  float v8; // [esp+4h] [ebp-Ch]
-  float v9; // [esp+4h] [ebp-Ch]
-  float v10; // [esp+4h] [ebp-Ch]
-  float v11; // [esp+8h] [ebp-8h]
-  float v12; // [esp+8h] [ebp-8h]
-  float v13; // [esp+8h] [ebp-8h]
-  float v14; // [esp+8h] [ebp-8h]
-  float v15; // [esp+Ch] [ebp-4h]
-  float v16; // [esp+Ch] [ebp-4h]
-  float v17; // [esp+Ch] [ebp-4h]
-  float v18; // [esp+Ch] [ebp-4h]
-  float v19; // [esp+Ch] [ebp-4h]
-  f32 cutoffb; // [esp+1Ch] [ebp+Ch]
-  float cutoffa; // [esp+1Ch] [ebp+Ch]
-  f32 cutoffc; // [esp+1Ch] [ebp+Ch]
-  f32 cutoffd; // [esp+1Ch] [ebp+Ch]
-  f32 cutoffe; // [esp+1Ch] [ebp+Ch]
-  f32 cutofff; // [esp+1Ch] [ebp+Ch]
-  f32 cutoffg; // [esp+1Ch] [ebp+Ch]
-  f32 cutoffh; // [esp+1Ch] [ebp+Ch]
-  f32 cutoffi; // [esp+1Ch] [ebp+Ch]
-  f32 cutoffj; // [esp+1Ch] [ebp+Ch]
-  f32 cutoffk; // [esp+1Ch] [ebp+Ch]
-  f32 cutoffl; // [esp+1Ch] [ebp+Ch]
-  f32 cutoffm; // [esp+1Ch] [ebp+Ch]
-  f32 cutoffn; // [esp+1Ch] [ebp+Ch]
+  double cutoff2;
+  double cutoffa2;
+  double cutoffa3;
+  float v6;
+  float v7;
+  float v8;
+  float v9;
+  float v10;
+  float v11;
+  float v12;
+  float v13;
+  float v14;
+  float v15;
+  float v16;
+  float v17;
+  float v18;
+  float v19;
+  f32 cutoffb;
+  float cutoffa;
+  f32 cutoffc;
+  f32 cutoffd;
+  f32 cutoffe;
+  f32 cutofff;
+  f32 cutoffg;
+  f32 cutoffh;
+  f32 cutoffi;
+  f32 cutoffj;
+  f32 cutoffk;
+  f32 cutoffl;
+  f32 cutoffm;
+  f32 cutoffn;
 
-  v3 = cutoff;
-  if ( cutoff > 0.0 && v3 <= 90.0 && spot_func && spot_func <= 6 )
+  cutoff2 = cutoff;
+  if ( cutoff > 0.0 && cutoff2 <= 90.0 && spot_func && spot_func <= 6 )
   {
-    cutoffb = v3 * 0.01745329300562541;
+    cutoffb = cutoff2 * 0.01745329300562541;
     cutoffa = cos(cutoffb);
     v15 = 0.0;
     v11 = 0.0;
@@ -24031,10 +23679,10 @@ void __cdecl GXInitLightSpot(GXLightObj *lt_obj, f32 cutoff, GXSpotFn spot_func)
         v7 = cutofff;
         break;
       case 4:
-        v4 = cutoffa;
+        cutoffa2 = cutoffa;
         v17 = 1.0 - cutoffa;
         cutoffg = cutoffa - 2.0;
-        v9 = v4 * cutoffg;
+        v9 = cutoffa2 * cutoffg;
         cutoffh = v17 * v17;
         cutoffi = 1.0 / cutoffh;
         v15 = v9 * cutoffi;
@@ -24042,15 +23690,15 @@ void __cdecl GXInitLightSpot(GXLightObj *lt_obj, f32 cutoff, GXSpotFn spot_func)
         v7 = -cutoffi;
         break;
       case 5:
-        v5 = cutoffa;
+        cutoffa3 = cutoffa;
         v12 = 1.0 - cutoffa;
         cutoffj = v12 * v12;
         v13 = 1.0 / cutoffj;
         v7 = -4.0 * v13;
-        cutoffk = v5 + 1.0;
+        cutoffk = cutoffa3 + 1.0;
         cutoffl = cutoffk * 4.0;
         v11 = v13 * cutoffl;
-        v15 = v5 * v7;
+        v15 = cutoffa3 * v7;
         break;
       case 6:
         v14 = 1.0 - cutoffa;
@@ -24085,27 +23733,27 @@ void __cdecl GXInitLightSpot(GXLightObj *lt_obj, f32 cutoff, GXSpotFn spot_func)
 // 1.1.0 FO: 0x00533A50 | RVA: 0x00534650 | VA: 0x00934650 | code: same
 // called by: SetCastShadowLight, lightSetSpotlight
 //======================================================================
-void __cdecl GXInitLightDistAttn(GXLightObj *lt_obj, f32 ref_distance, f32 ref_brightness, GXDistAttnFn dist_func)
+void GXInitLightDistAttn(GXLightObj *lt_obj, f32 ref_distance, f32 ref_brightness, GXDistAttnFn dist_func)
 {
-  double v4; // st5
-  double v5; // st7
-  double v6; // st6
-  double v7; // rt2
-  double v8; // st5
-  double v9; // st7
-  double v10; // st7
-  float v11; // [esp+0h] [ebp-Ch]
-  float v12; // [esp+0h] [ebp-Ch]
-  float v13; // [esp+0h] [ebp-Ch]
-  float v14; // [esp+4h] [ebp-8h]
-  float v15; // [esp+8h] [ebp-4h]
-  f32 ref_distancea; // [esp+18h] [ebp+Ch]
-  float ref_brightnessa; // [esp+1Ch] [ebp+10h]
-  f32 ref_brightnessb; // [esp+1Ch] [ebp+10h]
-  f32 ref_brightnessc; // [esp+1Ch] [ebp+10h]
-  f32 ref_brightnessd; // [esp+1Ch] [ebp+10h]
-  f32 ref_brightnesse; // [esp+1Ch] [ebp+10h]
-  f32 ref_brightnessf; // [esp+1Ch] [ebp+10h]
+  double ref_brightness2;
+  double ref_distance2;
+  double ref_brightnessb2;
+  double v7;
+  double v8;
+  double ref_brightnesse2;
+  double v10;
+  float v11;
+  float v12;
+  float v13;
+  float v14;
+  float v15;
+  f32 ref_distancea;
+  float ref_brightnessa;
+  f32 ref_brightnessb;
+  f32 ref_brightnessc;
+  f32 ref_brightnessd;
+  f32 ref_brightnesse;
+  f32 ref_brightnessf;
 
   if ( ref_brightness <= 0.0 )
   {
@@ -24115,10 +23763,10 @@ void __cdecl GXInitLightDistAttn(GXLightObj *lt_obj, f32 ref_distance, f32 ref_b
   }
   else
   {
-    v4 = ref_brightness;
+    ref_brightness2 = ref_brightness;
     if ( ref_brightness < 1.0 && ref_distance > 0.0 && dist_func && dist_func <= 3 )
     {
-      v5 = ref_distance;
+      ref_distance2 = ref_distance;
       v15 = 0.0;
       v14 = 0.0;
       ref_brightnessa = 0.0;
@@ -24127,31 +23775,31 @@ void __cdecl GXInitLightDistAttn(GXLightObj *lt_obj, f32 ref_distance, f32 ref_b
         case 1:
           v15 = 1.0;
           ref_brightnessa = 0.0;
-          v12 = 1.0 - v4;
+          v12 = 1.0 - ref_brightness2;
           v10 = v12;
-          v13 = v4 * ref_distance;
+          v13 = ref_brightness2 * ref_distance;
           v14 = v10 / v13;
           break;
         case 2:
-          v7 = v4;
+          v7 = ref_brightness2;
           v15 = 1.0;
-          ref_brightnesse = v5 * v4;
-          v8 = v5 * ref_brightnesse;
-          v9 = ref_brightnesse;
+          ref_brightnesse = ref_distance2 * ref_brightness2;
+          v8 = ref_distance2 * ref_brightnesse;
+          ref_brightnesse2 = ref_brightnesse;
           v11 = v8;
           ref_brightnessf = 1.0 - v7;
           ref_distancea = ref_brightnessf * 0.5;
-          v14 = ref_distancea / v9;
+          v14 = ref_distancea / ref_brightnesse2;
           ref_brightnessa = ref_distancea / v11;
           break;
         case 3:
           v15 = 1.0;
           v14 = 0.0;
-          ref_brightnessb = 1.0 - v4;
-          v6 = ref_brightnessb;
-          ref_brightnessc = v4 * v5;
-          ref_brightnessd = v5 * ref_brightnessc;
-          ref_brightnessa = v6 / ref_brightnessd;
+          ref_brightnessb = 1.0 - ref_brightness2;
+          ref_brightnessb2 = ref_brightnessb;
+          ref_brightnessc = ref_brightness2 * ref_distance2;
+          ref_brightnessd = ref_distance2 * ref_brightnessc;
+          ref_brightnessa = ref_brightnessb2 / ref_brightnessd;
           break;
       }
       lt_obj->k0_28 = v15;
@@ -24173,7 +23821,7 @@ void __cdecl GXInitLightDistAttn(GXLightObj *lt_obj, f32 ref_distance, f32 ref_b
 // 1.1.0 FO: 0x00533BF0 | RVA: 0x005347F0 | VA: 0x009347F0 | code: same
 // called by: LightSetInit, LightSetModel, SetCastShadowLight, commonClothLightSet, commonEspLightSet, commonWaterLightSet, lightSetParallel, shadowShaderSetup2
 //======================================================================
-void __cdecl GXInitLightPos(GXLightObj *lt_obj, f32 x, f32 y, f32 z)
+void GXInitLightPos(GXLightObj *lt_obj, f32 x, f32 y, f32 z)
 {
   lt_obj->x_0 = x;
   lt_obj->y_4 = y;
@@ -24186,7 +23834,7 @@ void __cdecl GXInitLightPos(GXLightObj *lt_obj, f32 x, f32 y, f32 z)
 // 1.1.0 FO: 0x00533C10 | RVA: 0x00534810 | VA: 0x00934810 | code: same
 // called by: LightSetInit, LightSetModel, SetCastShadowLight, commonClothLightSet, commonEspLightSet, commonWaterLightSet, lightSetCustom, lightSetSpotQuad (+2 more)
 //======================================================================
-void __cdecl GXInitLightDir(GXLightObj *lt_obj, f32 nx, f32 ny, f32 nz)
+void GXInitLightDir(GXLightObj *lt_obj, f32 nx, f32 ny, f32 nz)
 {
   lt_obj->dir_nx_34 = nx;
   lt_obj->dir_ny_38 = ny;
@@ -24199,12 +23847,12 @@ void __cdecl GXInitLightDir(GXLightObj *lt_obj, f32 nx, f32 ny, f32 nz)
 // 1.1.0 FO: 0x00533C30 | RVA: 0x00534830 | VA: 0x00934830 | code: same
 // called by: LightSetInit, SetCastShadowLight, lightSetColor, shadowShaderSetup2
 //======================================================================
-void __cdecl GXInitLightColor(GXLightObj *lt_obj, GXColor color)
+void GXInitLightColor(GXLightObj *lt_obj, GXColor color)
 {
   lt_obj->r_C = (double)color.r * 0.003921568859368563;
   lt_obj->g_10 = (double)color.g * 0.003921568859368563;
   lt_obj->b_14 = (double)color.b * 0.003921568859368563;
-  lt_obj->a_18 = 0.003921568859368563 * (double)HIBYTE(*(unsigned int *)&color);
+  lt_obj->a_18 = 0.003921568859368563 * (double)HIBYTE(*(uint32_t *)&color);
 }
 
 //======================================================================
@@ -24213,7 +23861,7 @@ void __cdecl GXInitLightColor(GXLightObj *lt_obj, GXColor color)
 // 1.1.0 FO: 0x00533CA0 | RVA: 0x005348A0 | VA: 0x009348A0 | code: same
 // called by: j_j_GXLoadLightObjImm_Impl
 //======================================================================
-void __cdecl GXLoadLightObjImm_Impl(const GXLightObj *lt_obj, GXLightID light)
+void GXLoadLightObjImm_Impl(const GXLightObj *lt_obj, GXLightID light)
 {
   switch ( light )
   {
@@ -24252,19 +23900,19 @@ void __cdecl GXLoadLightObjImm_Impl(const GXLightObj *lt_obj, GXLightID light)
 // 1.1.0 FO: 0x00533E60 | RVA: 0x00534A60 | VA: 0x00934A60 | code: same
 // called by: j_j_GXSetChanAmbColor_Impl
 //======================================================================
-void __cdecl GXSetChanAmbColor_Impl(GXChannelID chan, GXColor amb_color)
+void GXSetChanAmbColor_Impl(GXChannelID chan, GXColor amb_color)
 {
   switch ( chan )
   {
     case 0:
-      LOWORD(g_GXRawAmbColor0) = *(_WORD *)&amb_color.r;
+      LOWORD(g_GXRawAmbColor0) = *(uint16_t *)&amb_color.r;
       BYTE2(g_GXRawAmbColor0) = amb_color.b;
       g_GXAmbColor0_r = (double)amb_color.r * 0.003921568859368563;
       g_GXAmbColor0_g = (double)amb_color.g * 0.003921568859368563;
       g_GXAmbColor0_b = 0.003921568859368563 * (double)amb_color.b;
       break;
     case 1:
-      LOWORD(g_GXRawAmbColor1) = *(_WORD *)&amb_color.r;
+      LOWORD(g_GXRawAmbColor1) = *(uint16_t *)&amb_color.r;
       BYTE2(g_GXRawAmbColor1) = amb_color.b;
       g_GXAmbColor1_r = (double)amb_color.r * 0.003921568859368563;
       g_GXAmbColor1_g = (double)amb_color.g * 0.003921568859368563;
@@ -24272,42 +23920,31 @@ void __cdecl GXSetChanAmbColor_Impl(GXChannelID chan, GXColor amb_color)
       break;
     case 2:
       HIBYTE(g_GXRawAmbColor0) = amb_color.a;
-      g_GXAmbAlpha0 = (double)HIBYTE(*(unsigned int *)&amb_color) * 0.003921568859368563;
+      g_GXAmbAlpha0 = (double)HIBYTE(*(uint32_t *)&amb_color) * 0.003921568859368563;
       break;
     case 3:
       HIBYTE(g_GXRawAmbColor1) = amb_color.a;
-      g_GXAmbAlpha1 = (double)HIBYTE(*(unsigned int *)&amb_color) * 0.003921568859368563;
+      g_GXAmbAlpha1 = (double)HIBYTE(*(uint32_t *)&amb_color) * 0.003921568859368563;
       break;
     case 4:
       g_GXAmbColor0_r = (double)amb_color.r * 0.003921568859368563;
       g_GXRawAmbColor0 = (int)amb_color;
       g_GXAmbColor0_g = (double)amb_color.g * 0.003921568859368563;
       g_GXAmbColor0_b = (double)amb_color.b * 0.003921568859368563;
-      g_GXAmbAlpha0 = 0.003921568859368563 * (double)HIBYTE(*(unsigned int *)&amb_color);
+      g_GXAmbAlpha0 = 0.003921568859368563 * (double)HIBYTE(*(uint32_t *)&amb_color);
       break;
     case 5:
       g_GXAmbColor1_r = (double)amb_color.r * 0.003921568859368563;
       g_GXRawAmbColor1 = (int)amb_color;
       g_GXAmbColor1_g = (double)amb_color.g * 0.003921568859368563;
       g_GXAmbColor1_b = (double)amb_color.b * 0.003921568859368563;
-      g_GXAmbAlpha1 = 0.003921568859368563 * (double)HIBYTE(*(unsigned int *)&amb_color);
+      g_GXAmbAlpha1 = 0.003921568859368563 * (double)HIBYTE(*(uint32_t *)&amb_color);
       break;
     default:
       OSPanic_nullsub("src\\Hap\\XBOX360\\gx.cpp", 0x2724, byte_7A0E04, chan);
       break;
   }
 }
-// C842: using guessed type int j_OSPanic_nullsub(_DWORD, _DWORD, const char *, ...);
-// 87D7C0: using guessed type int g_GXRawAmbColor0;
-// 87D7D4: using guessed type float g_GXAmbColor0_r;
-// 87D7D8: using guessed type float g_GXAmbColor0_g;
-// 87D7DC: using guessed type float g_GXAmbColor0_b;
-// 87D7E0: using guessed type float g_GXAmbAlpha0;
-// 87D7E8: using guessed type int g_GXRawAmbColor1;
-// 87D7FC: using guessed type float g_GXAmbColor1_r;
-// 87D800: using guessed type float g_GXAmbColor1_g;
-// 87D804: using guessed type float g_GXAmbColor1_b;
-// 87D808: using guessed type float g_GXAmbAlpha1;
 
 //======================================================================
 // GXSetChanMatColor_Impl
@@ -24315,19 +23952,19 @@ void __cdecl GXSetChanAmbColor_Impl(GXChannelID chan, GXColor amb_color)
 // 1.1.0 FO: 0x005340E0 | RVA: 0x00534CE0 | VA: 0x00934CE0 | code: same
 // called by: j_j_GXSetChanMatColor_Impl
 //======================================================================
-void __cdecl GXSetChanMatColor_Impl(GXChannelID chan, GXColor mat_color)
+void GXSetChanMatColor_Impl(GXChannelID chan, GXColor mat_color)
 {
   switch ( chan )
   {
     case 0:
-      LOWORD(g_GXRawMatColor0) = *(_WORD *)&mat_color.r;
+      LOWORD(g_GXRawMatColor0) = *(uint16_t *)&mat_color.r;
       BYTE2(g_GXRawMatColor0) = mat_color.b;
       g_GXMatColor0_r = (double)mat_color.r * 0.003921568859368563;
       g_GXMatColor0_g = (double)mat_color.g * 0.003921568859368563;
       g_GXMatColor0_b = 0.003921568859368563 * (double)mat_color.b;
       break;
     case 1:
-      LOWORD(g_GXRawMatColor1) = *(_WORD *)&mat_color.r;
+      LOWORD(g_GXRawMatColor1) = *(uint16_t *)&mat_color.r;
       BYTE2(g_GXRawMatColor1) = mat_color.b;
       g_GXMatColor1_r = (double)mat_color.r * 0.003921568859368563;
       g_GXMatColor1_g = (double)mat_color.g * 0.003921568859368563;
@@ -24335,42 +23972,31 @@ void __cdecl GXSetChanMatColor_Impl(GXChannelID chan, GXColor mat_color)
       break;
     case 2:
       HIBYTE(g_GXRawMatColor0) = mat_color.a;
-      g_GXMatAlpha0 = (double)HIBYTE(*(unsigned int *)&mat_color) * 0.003921568859368563;
+      g_GXMatAlpha0 = (double)HIBYTE(*(uint32_t *)&mat_color) * 0.003921568859368563;
       break;
     case 3:
       HIBYTE(g_GXRawMatColor1) = mat_color.a;
-      g_GXMatAlpha1 = (double)HIBYTE(*(unsigned int *)&mat_color) * 0.003921568859368563;
+      g_GXMatAlpha1 = (double)HIBYTE(*(uint32_t *)&mat_color) * 0.003921568859368563;
       break;
     case 4:
       g_GXMatColor0_r = (double)mat_color.r * 0.003921568859368563;
       g_GXRawMatColor0 = (int)mat_color;
       g_GXMatColor0_g = (double)mat_color.g * 0.003921568859368563;
       g_GXMatColor0_b = (double)mat_color.b * 0.003921568859368563;
-      g_GXMatAlpha0 = 0.003921568859368563 * (double)HIBYTE(*(unsigned int *)&mat_color);
+      g_GXMatAlpha0 = 0.003921568859368563 * (double)HIBYTE(*(uint32_t *)&mat_color);
       break;
     case 5:
       g_GXMatColor1_r = (double)mat_color.r * 0.003921568859368563;
       g_GXRawMatColor1 = (int)mat_color;
       g_GXMatColor1_g = (double)mat_color.g * 0.003921568859368563;
       g_GXMatColor1_b = (double)mat_color.b * 0.003921568859368563;
-      g_GXMatAlpha1 = 0.003921568859368563 * (double)HIBYTE(*(unsigned int *)&mat_color);
+      g_GXMatAlpha1 = 0.003921568859368563 * (double)HIBYTE(*(uint32_t *)&mat_color);
       break;
     default:
       OSPanic_nullsub("src\\Hap\\XBOX360\\gx.cpp", 0x276C, byte_7A0E04, chan);
       break;
   }
 }
-// C842: using guessed type int j_OSPanic_nullsub(_DWORD, _DWORD, const char *, ...);
-// 87D7BC: using guessed type int g_GXRawMatColor0;
-// 87D7C4: using guessed type float g_GXMatColor0_r;
-// 87D7C8: using guessed type float g_GXMatColor0_g;
-// 87D7CC: using guessed type float g_GXMatColor0_b;
-// 87D7D0: using guessed type float g_GXMatAlpha0;
-// 87D7E4: using guessed type int g_GXRawMatColor1;
-// 87D7EC: using guessed type float g_GXMatColor1_r;
-// 87D7F0: using guessed type float g_GXMatColor1_g;
-// 87D7F4: using guessed type float g_GXMatColor1_b;
-// 87D7F8: using guessed type float g_GXMatAlpha1;
 
 //======================================================================
 // GXSetChanCtrl_Impl
@@ -24378,7 +24004,7 @@ void __cdecl GXSetChanMatColor_Impl(GXChannelID chan, GXColor mat_color)
 // 1.1.0 FO: 0x00534360 | RVA: 0x00534F60 | VA: 0x00934F60 | code: same
 // called by: j_j_GXSetChanCtrl_Impl
 //======================================================================
-void __cdecl GXSetChanCtrl_Impl(
+void GXSetChanCtrl_Impl(
         GXChannelID chan,
         bool enable,
         GXColorSrc amb_src,
@@ -24387,7 +24013,7 @@ void __cdecl GXSetChanCtrl_Impl(
         GXDiffuseFn diff_fn,
         GXAttnFn attn_fn)
 {
-  int i; // ecx
+  int i;
 
   switch ( chan )
   {
@@ -24469,32 +24095,6 @@ LABEL_8:
       break;
   }
 }
-// C842: using guessed type int j_OSPanic_nullsub(_DWORD, _DWORD, const char *, ...);
-// 87D80C: using guessed type int dword_87D80C;
-// 87D810: using guessed type int dword_87D810;
-// 87D814: using guessed type int dword_87D814;
-// 87D818: using guessed type int dword_87D818[];
-// 87D81C: using guessed type int dword_87D81C;
-// 87D820: using guessed type int dword_87D820;
-// 87D824: using guessed type int dword_87D824;
-// 87D828: using guessed type int dword_87D828;
-// 87D82C: using guessed type int dword_87D82C;
-// 87D830: using guessed type int dword_87D830;
-// 87D834: using guessed type int dword_87D834;
-// 87D838: using guessed type int dword_87D838;
-// 87D83C: using guessed type int dword_87D83C;
-// 87D840: using guessed type int dword_87D840;
-// 87D844: using guessed type int dword_87D844;
-// 87D848: using guessed type int dword_87D848;
-// 87D84C: using guessed type int dword_87D84C;
-// 87D850: using guessed type int dword_87D850;
-// 87D854: using guessed type int dword_87D854;
-// 87D858: using guessed type int dword_87D858;
-// 87D85C: using guessed type int dword_87D85C;
-// 87D860: using guessed type int dword_87D860;
-// 87D864: using guessed type int dword_87D864;
-// 87D868: using guessed type int dword_87D868;
-// 87D86C: using guessed type char byte_87D86C;
 
 //======================================================================
 // GXSetNumChans_Impl
@@ -24502,11 +24102,10 @@ LABEL_8:
 // 1.1.0 FO: 0x00534620 | RVA: 0x00535220 | VA: 0x00935220 | code: same
 // called by: j_j_GXSetNumChans_Impl
 //======================================================================
-void __cdecl GXSetNumChans_Impl(u8 nChans)
+void GXSetNumChans_Impl(u8 nChans)
 {
   g_GX_NumColorChans = nChans;
 }
-// CECB42: using guessed type char g_GX_NumColorChans;
 
 //======================================================================
 // GXSetNumTexGens_Impl
@@ -24514,11 +24113,10 @@ void __cdecl GXSetNumChans_Impl(u8 nChans)
 // 1.1.0 FO: 0x00534630 | RVA: 0x00535230 | VA: 0x00935230 | code: same
 // called by: j_j_GXSetNumTexGens_Impl
 //======================================================================
-void __cdecl GXSetNumTexGens_Impl(u8 nTexGens)
+void GXSetNumTexGens_Impl(u8 nTexGens)
 {
   g_GX_NumTexGens = nTexGens;
 }
-// CECB41: using guessed type char g_GX_NumTexGens;
 
 //======================================================================
 // GXSetTexCoordGen2_Impl
@@ -24526,9 +24124,9 @@ void __cdecl GXSetNumTexGens_Impl(u8 nTexGens)
 // 1.1.0 FO: 0x00534640 | RVA: 0x00535240 | VA: 0x00935240 | code: same
 // called by: j_j_GXSetTexCoordGen2_Impl
 //======================================================================
-int *__cdecl GXSetTexCoordGen2_Impl(int a1, int a2, int a3, int a4)
+int *GXSetTexCoordGen2_Impl(int a1, int a2, int a3, int a4)
 {
-  int *result; // eax
+  int *result;
 
   result = &dword_CC7198[5 * a1];
   *result = a2;
@@ -24570,7 +24168,6 @@ int *__cdecl GXSetTexCoordGen2_Impl(int a1, int a2, int a3, int a4)
   }
   return result;
 }
-// CC7198: using guessed type int dword_CC7198[];
 
 //======================================================================
 // sub_5340E0
@@ -24579,11 +24176,11 @@ int *__cdecl GXSetTexCoordGen2_Impl(int a1, int a2, int a3, int a4)
 // name: UNKNOWN
 // called by: nobody found
 //======================================================================
-char *__cdecl sub_5340E0(char *a1, int a2)
+char *sub_5340E0(char *a1, int a2)
 {
-  char *v2; // ecx
-  char *result; // eax
-  char v4; // dl
+  char *v2;
+  char *result;
+  char v4;
 
   v2 = a1;
   result = &a1[a2 - 1];
@@ -24608,10 +24205,10 @@ char *__cdecl sub_5340E0(char *a1, int a2)
 // 1.1.0 FO: 0x00534780 | RVA: 0x00535380 | VA: 0x00935380 | code: same
 // called by: j_j_GXInitTexObj_Impl
 //======================================================================
-GXTexObj_D3D *__cdecl GXInitTexObj_Impl(
+GXTexObj_D3D *GXInitTexObj_Impl(
         uint32_t texObjNum,
         void *image_ptr,
-        __int16 width,
+        int16_t width,
         uint16_t height,
         GXTexFmt format,
         uint32_t a6,
@@ -24620,35 +24217,35 @@ GXTexObj_D3D *__cdecl GXInitTexObj_Impl(
         char mipmap,
         uint32_t a10)
 {
-  char *v10; // edi
-  IDirect3DTexture9 *v11; // esi
-  __int16 v12; // dx
-  GXTexObj_D3D *result; // eax
-  uint32_t v14; // edx
-  int v15; // [esp+8h] [ebp-4h] BYREF
+  char *image_ptr2;
+  IDirect3DTexture9 *image_ptr3;
+  int16_t width2;
+  GXTexObj_D3D *result;
+  uint32_t v14;
+  int v15;
 
-  v10 = (char *)image_ptr;
-  v11 = 0;
+  image_ptr2 = (char *)image_ptr;
+  image_ptr3 = 0;
   v15 = 0;
   memmove(&v15, image_ptr, 4u);
   if ( v15 == 0xFFFFFFFF )
   {
     image_ptr = 0;
-    memmove(&image_ptr, v10 + 4, 4u);
-    v11 = (IDirect3DTexture9 *)image_ptr;
+    memmove(&image_ptr, image_ptr2 + 4, 4u);
+    image_ptr3 = (IDirect3DTexture9 *)image_ptr;
   }
-  v12 = width;
-  g_GX_TexObjDatas1[texObjNum].texture_0 = v11;
+  width2 = width;
+  g_GX_TexObjDatas1[texObjNum].texture_0 = image_ptr3;
   result = &g_GXTexObjs_D3D[texObjNum];
-  result->width_8 = v12;
+  result->width_8 = width2;
   result->height_A = height;
   result->format_C = format;
   result->initTexObj_a6_10 = a6;
   result->initTexObj_a7_14 = a7;
   result->initTexObj_a8_18 = a8;
-  LOBYTE(v12) = mipmap;
-  result->image_ptr_0 = v10;
-  result->mipmap_1C = v12;
+  LOBYTE(width2) = mipmap;
+  result->image_ptr_0 = image_ptr2;
+  result->mipmap_1C = width2;
   v14 = a10;
   result->field_4 = 0;
   result->initTexObj_a10_20 = v14;
@@ -24664,11 +24261,11 @@ GXTexObj_D3D *__cdecl GXInitTexObj_Impl(
 // 1.1.0 FO: 0x00534850 | RVA: 0x00535450 | VA: 0x00935450 | code: same
 // called by: CopyTexRenderMgr, Esp08_TransShimmer, Esp0f_Trans, Esp18_Trans, EspCommonTransNega, EspCommonTransShimmer, Espgen42_TransSub, Espgen45_TransSub (+19 more)
 //======================================================================
-int __cdecl j_j_GXInitTexObj(
+int j_j_GXInitTexObj(
         GXTexObj *obj,
         void *image_ptr,
-        __int16 width,
-        __int16 height,
+        int16_t width,
+        int16_t height,
         GXTexFmt format,
         int a6,
         int a7,
@@ -24676,7 +24273,7 @@ int __cdecl j_j_GXInitTexObj(
         char mipmap,
         int a10)
 {
-  int result; // eax
+  int result;
 
   obj->GXTexObj_texObjNum_0 = dword_CECB8C;
   obj->GXTexObj_field_4 = 0xC8;
@@ -24684,7 +24281,6 @@ int __cdecl j_j_GXInitTexObj(
   ++dword_CECB8C;
   return result;
 }
-// CECB8C: using guessed type int dword_CECB8C;
 
 //======================================================================
 // GXInitEspTexObj_Impl
@@ -24692,7 +24288,7 @@ int __cdecl j_j_GXInitTexObj(
 // 1.1.0 FO: 0x005348C0 | RVA: 0x005354C0 | VA: 0x009354C0 | code: same
 // called by: j_j_GXInitEspTexObj_Impl
 //======================================================================
-void __cdecl GXInitEspTexObj_Impl(
+void GXInitEspTexObj_Impl(
         uint32_t a1,
         void *pSrcData,
         uint16_t a3,
@@ -24703,8 +24299,8 @@ void __cdecl GXInitEspTexObj_Impl(
         uint8_t a8,
         uint32_t SrcDataSize)
 {
-  HRESULT v9; // eax
-  GXTexObj_D3D *v10; // eax
+  HRESULT v9;
+  GXTexObj_D3D *gXTexObjD3d;
 
   if ( !ppTexture[a1].texture_0 )
   {
@@ -24726,20 +24322,20 @@ void __cdecl GXInitEspTexObj_Impl(
            &ppTexture[a1].texture_0);
     if ( v9 >= 0 )
     {
-      v10 = &g_GXEspTexObjs_D3D[a1];
-      v10->image_ptr_0 = pSrcData;
-      v10->width_8 = a3;
-      v10->field_4 = SrcDataSize;
-      v10->height_A = a4;
-      v10->format_C = a5;
-      v10->mipmap_1C = a8;
-      v10->initTexObj_a6_10 = 8;
-      v10->initTexObj_a7_14 = a6;
-      v10->initTexObj_a8_18 = a7;
-      v10->initTexObj_a10_20 = 0x64;
-      v10->texObjNum_24 = a1;
-      v10->field_28 = 0;
-      v10->texObjType_2C = 2;
+      gXTexObjD3d = &g_GXEspTexObjs_D3D[a1];
+      gXTexObjD3d->image_ptr_0 = pSrcData;
+      gXTexObjD3d->width_8 = a3;
+      gXTexObjD3d->field_4 = SrcDataSize;
+      gXTexObjD3d->height_A = a4;
+      gXTexObjD3d->format_C = a5;
+      gXTexObjD3d->mipmap_1C = a8;
+      gXTexObjD3d->initTexObj_a6_10 = 8;
+      gXTexObjD3d->initTexObj_a7_14 = a6;
+      gXTexObjD3d->initTexObj_a8_18 = a7;
+      gXTexObjD3d->initTexObj_a10_20 = 0x64;
+      gXTexObjD3d->texObjNum_24 = a1;
+      gXTexObjD3d->field_28 = 0;
+      gXTexObjD3d->texObjType_2C = 2;
     }
     else
     {
@@ -24772,10 +24368,10 @@ void __cdecl GXInitEspTexObj_Impl(
 // 1.1.0 FO: 0x00534A10 | RVA: 0x00535610 | VA: 0x00935610 | code: same
 // called by: Espgen42_TransSub, Espgen45_TransSub
 //======================================================================
-int __cdecl j_j_GXInitEspTexObj(_DWORD *a1, int a2, __int16 a3, __int16 a4, int a5, int a6, int a7, char a8, int a9)
+int j_j_GXInitEspTexObj(uint32_t *a1, int a2, int16_t a3, int16_t a4, int a5, int a6, int a7, char a8, int a9)
 {
-  int v9; // eax
-  int result; // eax
+  int v9;
+  int result;
 
   v9 = dword_CED610;
   *a1 = dword_CED610;
@@ -24784,7 +24380,6 @@ int __cdecl j_j_GXInitEspTexObj(_DWORD *a1, int a2, __int16 a3, __int16 a4, int 
   ++dword_CED610;
   return result;
 }
-// CED610: using guessed type int dword_CED610;
 
 //======================================================================
 // GXInitTexObj_CreateD3DTexture_Impl
@@ -24792,14 +24387,14 @@ int __cdecl j_j_GXInitEspTexObj(_DWORD *a1, int a2, __int16 a3, __int16 a4, int 
 // 1.1.0 FO: 0x00534A70 | RVA: 0x00535670 | VA: 0x00935670 | code: same
 // called by: j_j_GXInitTexObj_CreateD3DTexture_Impl
 //======================================================================
-HRESULT __cdecl GXInitTexObj_CreateD3DTexture_Impl(int a1, UINT SrcDataSize, D3DFORMAT Format)
+HRESULT GXInitTexObj_CreateD3DTexture_Impl(int a1, UINT SrcDataSize, D3DFORMAT Format)
 {
-  IDirect3DTexture9 *texture_0; // eax
-  HRESULT result; // eax
+  IDirect3DTexture9 *texture;
+  HRESULT result;
 
-  texture_0 = g_GX_TexObjDatas[a1].texture_0;
-  if ( texture_0 )
-    texture_0->lpVtbl->Release(g_GX_TexObjDatas[a1].texture_0);
+  texture = g_GX_TexObjDatas[a1].texture_0;
+  if ( texture )
+    texture->lpVtbl->Release(g_GX_TexObjDatas[a1].texture_0);
   result = D3DXCreateTextureFromFileInMemoryEx(
              g_IDirect3DDevice9,
              g_GX_TexObjDatas[a1].image_ptr_4,
@@ -24820,7 +24415,6 @@ HRESULT __cdecl GXInitTexObj_CreateD3DTexture_Impl(int a1, UINT SrcDataSize, D3D
     return OSPanic_nullsub("src\\Hap\\XBOX360\\gx.cpp", 0x29C3, aGxinittexobjEr_3);
   return result;
 }
-// C842: using guessed type int j_OSPanic_nullsub(_DWORD, _DWORD, const char *, ...);
 
 //======================================================================
 // GXInitTexObjCI_CreateD3DTexture_Impl
@@ -24828,9 +24422,9 @@ HRESULT __cdecl GXInitTexObj_CreateD3DTexture_Impl(int a1, UINT SrcDataSize, D3D
 // 1.1.0 FO: 0x00534B10 | RVA: 0x00535710 | VA: 0x00935710 | code: changed
 // called by: j_j_GXInitTexObjCI_CreateD3DTexture_Impl
 //======================================================================
-HRESULT __cdecl GXInitTexObjCI_CreateD3DTexture_Impl(int i, UINT SrcDataSize, D3DFORMAT Format)
+HRESULT GXInitTexObjCI_CreateD3DTexture_Impl(int i, UINT SrcDataSize, D3DFORMAT Format)
 {
-  HRESULT result; // eax
+  HRESULT result;
 
   result = D3DXCreateTextureFromFileInMemoryEx(
              g_IDirect3DDevice9,
@@ -24852,7 +24446,6 @@ HRESULT __cdecl GXInitTexObjCI_CreateD3DTexture_Impl(int i, UINT SrcDataSize, D3
     return OSPanic_nullsub("src\\Hap\\XBOX360\\gx.cpp", 0x2ABD, aGxinittexobjEr_3);
   return result;
 }
-// C842: using guessed type int j_OSPanic_nullsub(_DWORD, _DWORD, const char *, ...);
 
 //======================================================================
 // GXLoadTexObj_Impl
@@ -24860,30 +24453,30 @@ HRESULT __cdecl GXInitTexObjCI_CreateD3DTexture_Impl(int i, UINT SrcDataSize, D3
 // 1.1.0 FO: 0x00534BA0 | RVA: 0x005357A0 | VA: 0x009357A0 | code: same
 // called by: D3D_Shader1B, GX_bindTextureForDraw_550160, j_j_GXLoadTexObj_Impl
 //======================================================================
-void __cdecl GXLoadTexObj_Impl(const GXTexObj *obj, GXTexMapID id)
+void GXLoadTexObj_Impl(const GXTexObj *obj, GXTexMapID id)
 {
-  DWORD GXTexObj_texObjNum_0; // eax
-  DWORD GXTexObj_field_4; // ecx
-  GXTexObj_D3D *v4; // esi
+  DWORD GXTexObj_texObjNum;
+  DWORD GXTexObj_field;
+  GXTexObj_D3D *gXTexObjD3d;
 
-  GXTexObj_texObjNum_0 = obj->GXTexObj_texObjNum_0;
-  GXTexObj_field_4 = obj->GXTexObj_field_4;
-  switch ( GXTexObj_field_4 )
+  GXTexObj_texObjNum = obj->GXTexObj_texObjNum_0;
+  GXTexObj_field = obj->GXTexObj_field_4;
+  switch ( GXTexObj_field )
   {
-    case 0xC8u:
-      v4 = &g_GXTexObjs_D3D[GXTexObj_texObjNum_0];
+    case 0xC8:
+      gXTexObjD3d = &g_GXTexObjs_D3D[GXTexObj_texObjNum];
       break;
-    case 0x12Cu:
-      v4 = &g_GXEspTexObjs_D3D[GXTexObj_texObjNum_0];
+    case 0x12C:
+      gXTexObjD3d = &g_GXEspTexObjs_D3D[GXTexObj_texObjNum];
       break;
-    case 0x190u:
-      v4 = &g_GXCopyTexObj_D3D;
+    case 0x190:
+      gXTexObjD3d = &g_GXCopyTexObj_D3D;
       break;
     default:
-      v4 = &g_GXTexObjCIs_D3D[GXTexObj_texObjNum_0];
+      gXTexObjD3d = &g_GXTexObjCIs_D3D[GXTexObj_texObjNum];
       break;
   }
-  qmemcpy(&g_GXTexObjs_D3D_Processing[id], v4, sizeof(GXTexObj_D3D));
+  qmemcpy(&g_GXTexObjs_D3D_Processing[id], gXTexObjD3d, sizeof(GXTexObj_D3D));
 }
 
 //======================================================================
@@ -24892,7 +24485,7 @@ void __cdecl GXLoadTexObj_Impl(const GXTexObj *obj, GXTexMapID id)
 // 1.1.0 FO: 0x00534C60 | RVA: 0x00535860 | VA: 0x00935860 | code: same
 // called by: nobody found
 //======================================================================
-void *__cdecl GXGetTexObjData(const GXTexObj *tex_obj)
+void *GXGetTexObjData(const GXTexObj *tex_obj)
 {
   return g_GX_TexObjDatas[tex_obj->GXTexObj_texObjNum_0].image_ptr_4;
 }
@@ -24904,19 +24497,19 @@ void *__cdecl GXGetTexObjData(const GXTexObj *tex_obj)
 // name: UNKNOWN
 // called by: nobody found
 //======================================================================
-uint32_t __cdecl sub_534610(const GXTexObj *tex_obj, int a2)
+uint32_t sub_534610(const GXTexObj *tex_obj, int a2)
 {
-  DWORD GXTexObj_texObjNum_0; // ecx
-  _DWORD *image_ptr_4; // eax
+  DWORD GXTexObj_texObjNum;
+  uint32_t *image_ptr;
 
-  GXTexObj_texObjNum_0 = tex_obj->GXTexObj_texObjNum_0;
-  image_ptr_4 = g_GX_TexObjDatas[tex_obj->GXTexObj_texObjNum_0].image_ptr_4;
-  *(_DWORD *)a2 = *image_ptr_4;
-  *(_DWORD *)(a2 + 4) = image_ptr_4[1];
-  *(_DWORD *)(a2 + 8) = image_ptr_4[2];
-  *(_DWORD *)(a2 + 0xC) = image_ptr_4[3];
-  *(_WORD *)(a2 + 0x10) = *((_WORD *)image_ptr_4 + 8);
-  return g_GXTexObjCIs_D3D[GXTexObj_texObjNum_0].field_4;
+  GXTexObj_texObjNum = tex_obj->GXTexObj_texObjNum_0;
+  image_ptr = g_GX_TexObjDatas[tex_obj->GXTexObj_texObjNum_0].image_ptr_4;
+  *(uint32_t *)a2 = *image_ptr;
+  *(uint32_t *)(a2 + 4) = image_ptr[1];
+  *(uint32_t *)(a2 + 8) = image_ptr[2];
+  *(uint32_t *)(a2 + 0xC) = image_ptr[3];
+  *(uint16_t *)(a2 + 0x10) = *((uint16_t *)image_ptr + 8);
+  return g_GXTexObjCIs_D3D[GXTexObj_texObjNum].field_4;
 }
 
 //======================================================================
@@ -24925,9 +24518,9 @@ uint32_t __cdecl sub_534610(const GXTexObj *tex_obj, int a2)
 // 1.1.0 FO: 0x00534CE0 | RVA: 0x005358E0 | VA: 0x009358E0 | code: same
 // called by: Espgen42_Move00, Espgen45_Move00
 //======================================================================
-char __cdecl GXGetTexObjData_widthOrHeightMb(GXTexObj *a1, int a2)
+char GXGetTexObjData_widthOrHeightMb(GXTexObj *gXTexObj, int a2)
 {
-  return *((_BYTE *)g_GX_TexObjDatas[a1->GXTexObj_texObjNum_0].image_ptr_4 + a2 + 0x12);
+  return *((uint8_t *)g_GX_TexObjDatas[gXTexObj->GXTexObj_texObjNum_0].image_ptr_4 + a2 + 0x12);
 }
 
 //======================================================================
@@ -24936,7 +24529,7 @@ char __cdecl GXGetTexObjData_widthOrHeightMb(GXTexObj *a1, int a2)
 // 1.1.0 FO: 0x00534D10 | RVA: 0x00535910 | VA: 0x00935910 | code: same
 // called by: cSofdec::allocTexMem
 //======================================================================
-u32 __cdecl GXGetTexBufferSize(u16 width, u16 height, u32 format, bool mipmap, u8 max_lod)
+u32 GXGetTexBufferSize(u16 width, u16 height, u32 format, bool mipmap, u8 max_lod)
 {
   return 0;
 }
@@ -24947,18 +24540,15 @@ u32 __cdecl GXGetTexBufferSize(u16 width, u16 height, u32 format, bool mipmap, u
 // 1.1.0 FO: 0x00534D20 | RVA: 0x00535920 | VA: 0x00935920 | code: same
 // called by: j_j_GXSetTevOp_Impl
 //======================================================================
-void __cdecl GXSetTevOp_Impl(GXTevStageID id, GXTevMode mode)
+void GXSetTevOp_Impl(GXTevStageID id, GXTevMode mode)
 {
-  __int32 v2; // eax
+  int32_t v2;
 
   v2 = 5 * id;
   flt_CC7610[v2] = 1.0;
   dword_CC7514[4 * id] = mode;
   flt_CC7614[v2] = 1.0;
 }
-// CC7514: using guessed type int dword_CC7514[61];
-// CC7610: using guessed type float flt_CC7610[];
-// CC7614: using guessed type float flt_CC7614[];
 
 //======================================================================
 // GXSetTevColorOp_Impl
@@ -24966,7 +24556,7 @@ void __cdecl GXSetTevOp_Impl(GXTevStageID id, GXTevMode mode)
 // 1.1.0 FO: 0x00534D80 | RVA: 0x00535980 | VA: 0x00935980 | code: same
 // called by: j_j_GXSetTevColorOp_Impl
 //======================================================================
-void __cdecl GXSetTevColorOp_Impl(
+void GXSetTevColorOp_Impl(
         GXTevStageID stage,
         GXTevOp op,
         GXTevBias bias,
@@ -24976,8 +24566,6 @@ void __cdecl GXSetTevColorOp_Impl(
 {
   flt_CC7610[5 * stage] = flt_7A0F00[scale];
 }
-// 7A0F00: using guessed type float flt_7A0F00[5];
-// CC7610: using guessed type float flt_CC7610[];
 
 //======================================================================
 // GXSetTevAlphaOp_Impl
@@ -24985,7 +24573,7 @@ void __cdecl GXSetTevColorOp_Impl(
 // 1.1.0 FO: 0x00534DB0 | RVA: 0x005359B0 | VA: 0x009359B0 | code: same
 // called by: j_j_GXSetTevAlphaOp_Impl
 //======================================================================
-void __cdecl GXSetTevAlphaOp_Impl(
+void GXSetTevAlphaOp_Impl(
         GXTevStageID stage,
         GXTevOp op,
         GXTevBias bias,
@@ -24995,8 +24583,6 @@ void __cdecl GXSetTevAlphaOp_Impl(
 {
   flt_CC7614[5 * stage] = flt_7A0F14[scale];
 }
-// 7A0F14: using guessed type float flt_7A0F14[5];
-// CC7614: using guessed type float flt_CC7614[];
 
 //======================================================================
 // GXSetTevColor_Impl
@@ -25004,20 +24590,16 @@ void __cdecl GXSetTevAlphaOp_Impl(
 // 1.1.0 FO: 0x00534DE0 | RVA: 0x005359E0 | VA: 0x009359E0 | code: same
 // called by: j_j_GXSetTevColor_Impl
 //======================================================================
-void __cdecl GXSetTevColor_Impl(GXTevRegID id, GXColor color)
+void GXSetTevColor_Impl(GXTevRegID id, GXColor color)
 {
-  __int32 v2; // eax
+  int32_t v2;
 
   v2 = 4 * id;
   flt_CBD8A8[v2] = (double)color.r * 0.003921568859368563;
   flt_CBD8AC[v2] = (double)color.g * 0.003921568859368563;
   flt_CBD8B0[v2] = (double)color.b * 0.003921568859368563;
-  flt_CBD8B4[v2] = 0.003921568859368563 * (double)HIBYTE(*(unsigned int *)&color);
+  flt_CBD8B4[v2] = 0.003921568859368563 * (double)HIBYTE(*(uint32_t *)&color);
 }
-// CBD8A8: using guessed type float flt_CBD8A8[];
-// CBD8AC: using guessed type float flt_CBD8AC[];
-// CBD8B0: using guessed type float flt_CBD8B0[];
-// CBD8B4: using guessed type float flt_CBD8B4[];
 
 //======================================================================
 // GXSetAlphaCompare_Impl
@@ -25025,17 +24607,17 @@ void __cdecl GXSetTevColor_Impl(GXTevRegID id, GXColor color)
 // 1.1.0 FO: 0x00534E70 | RVA: 0x00535A70 | VA: 0x00935A70 | code: same
 // called by: j_j_GXSetAlphaCompare_Impl
 //======================================================================
-void __cdecl GXSetAlphaCompare_Impl(GXCompare comp0, u8 ref0)
+void GXSetAlphaCompare_Impl(GXCompare comp0, u8 ref0)
 {
-  GX_D3DState *v2; // esi
-  bool v3; // zf
-  DWORD v4; // esi
-  GX_D3DState *v5; // edi
-  GX_D3DState *v6; // edi
-  _DWORD v7[8]; // [esp+8h] [ebp-24h]
+  GX_D3DState *gxD3DState;
+  bool flag;
+  DWORD v4;
+  GX_D3DState *gxD3DState2;
+  GX_D3DState *gxD3DState3;
+  uint32_t v7[8];
 
-  v2 = g_GXD3DState;
-  v3 = g_GXD3DState->CurAlphaTestEnableState_45C == 1;
+  gxD3DState = g_GXD3DState;
+  flag = g_GXD3DState->CurAlphaTestEnableState_45C == 1;
   v7[0] = 1;
   v7[1] = 2;
   v7[2] = 3;
@@ -25044,23 +24626,23 @@ void __cdecl GXSetAlphaCompare_Impl(GXCompare comp0, u8 ref0)
   v7[5] = 6;
   v7[6] = 7;
   v7[7] = 8;
-  if ( !v3 )
+  if ( !flag )
   {
     g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_ALPHATESTENABLE, 1);
-    v2->CurAlphaTestEnableState_45C = 1;
+    gxD3DState->CurAlphaTestEnableState_45C = 1;
   }
   v4 = v7[comp0];
-  v5 = g_GXD3DState;
+  gxD3DState2 = g_GXD3DState;
   if ( v4 != g_GXD3DState->CurAlphaFuncState_484 )
   {
     g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_ALPHAFUNC, v4);
-    v5->CurAlphaFuncState_484 = v4;
+    gxD3DState2->CurAlphaFuncState_484 = v4;
   }
-  v6 = g_GXD3DState;
+  gxD3DState3 = g_GXD3DState;
   if ( ref0 != g_GXD3DState->CurAlphaRefState_480 )
   {
     g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_ALPHAREF, ref0);
-    v6->CurAlphaRefState_480 = ref0;
+    gxD3DState3->CurAlphaRefState_480 = ref0;
   }
 }
 
@@ -25071,26 +24653,26 @@ void __cdecl GXSetAlphaCompare_Impl(GXCompare comp0, u8 ref0)
 // name: UNKNOWN
 // called by: GXSetTevKAlphaSel_Impl, GXSetTevKColorSel_Impl, GX_Set_Tev_Color_Constants, wrap_GX_SetTevKColorConstants_547A50
 //======================================================================
-float *__cdecl sub_534920(int a1, int a2, float *a3)
+float *sub_534920(int a1, int a2, float *a3)
 {
-  float *result; // eax
-  double v4; // st2
-  float v5; // [esp+8h] [ebp+8h]
-  float v6; // [esp+8h] [ebp+8h]
-  float v7; // [esp+8h] [ebp+8h]
-  float v8; // [esp+8h] [ebp+8h]
-  float v9; // [esp+8h] [ebp+8h]
-  float v10; // [esp+8h] [ebp+8h]
-  float v11; // [esp+8h] [ebp+8h]
-  float v12; // [esp+8h] [ebp+8h]
-  float v13; // [esp+8h] [ebp+8h]
-  float v14; // [esp+8h] [ebp+8h]
-  float v15; // [esp+8h] [ebp+8h]
-  float v16; // [esp+8h] [ebp+8h]
-  float v17; // [esp+8h] [ebp+8h]
-  float v18; // [esp+8h] [ebp+8h]
-  float v19; // [esp+8h] [ebp+8h]
-  float v20; // [esp+8h] [ebp+8h]
+  float *result;
+  double v4;
+  float v5;
+  float v6;
+  float v7;
+  float v8;
+  float v9;
+  float v10;
+  float v11;
+  float v12;
+  float v13;
+  float v14;
+  float v15;
+  float v16;
+  float v17;
+  float v18;
+  float v19;
+  float v20;
 
   result = a3;
   switch ( a1 )
@@ -25151,15 +24733,15 @@ float *__cdecl sub_534920(int a1, int a2, float *a3)
       break;
     case 0xD:
       v4 = 0.003921568859368563;
-      *a3 = (double)(unsigned __int8)byte_CC7F88 * 0.003921568859368563;
-      a3[1] = (double)(unsigned __int8)byte_CC7F89 * 0.003921568859368563;
-      a3[2] = (double)(unsigned __int8)byte_CC7F8A * 0.003921568859368563;
+      *a3 = (double)(uint8_t)byte_CC7F88 * 0.003921568859368563;
+      a3[1] = (double)(uint8_t)byte_CC7F89 * 0.003921568859368563;
+      a3[2] = (double)(uint8_t)byte_CC7F8A * 0.003921568859368563;
       break;
     case 0xE:
       v4 = 0.003921568859368563;
-      *a3 = (double)(unsigned __int8)byte_CC7F8C * 0.003921568859368563;
-      a3[1] = (double)(unsigned __int8)byte_CC7F8D * 0.003921568859368563;
-      a3[2] = (double)(unsigned __int8)byte_CC7F8E * 0.003921568859368563;
+      *a3 = (double)(uint8_t)byte_CC7F8C * 0.003921568859368563;
+      a3[1] = (double)(uint8_t)byte_CC7F8D * 0.003921568859368563;
+      a3[2] = (double)(uint8_t)byte_CC7F8E * 0.003921568859368563;
       break;
     case 0x10:
       v4 = 0.003921568859368563;
@@ -25170,21 +24752,21 @@ float *__cdecl sub_534920(int a1, int a2, float *a3)
       break;
     case 0x11:
       v4 = 0.003921568859368563;
-      v9 = (double)(unsigned __int8)byte_CC7F88 * 0.003921568859368563;
+      v9 = (double)(uint8_t)byte_CC7F88 * 0.003921568859368563;
       a3[2] = v9;
       a3[1] = v9;
       *a3 = v9;
       break;
     case 0x12:
       v4 = 0.003921568859368563;
-      v13 = (double)(unsigned __int8)byte_CC7F8C * 0.003921568859368563;
+      v13 = (double)(uint8_t)byte_CC7F8C * 0.003921568859368563;
       a3[2] = v13;
       a3[1] = v13;
       *a3 = v13;
       break;
     case 0x13:
       v4 = 0.003921568859368563;
-      v17 = (double)(unsigned __int8)byte_CC7F90 * 0.003921568859368563;
+      v17 = (double)(uint8_t)byte_CC7F90 * 0.003921568859368563;
       a3[2] = v17;
       a3[1] = v17;
       *a3 = v17;
@@ -25198,21 +24780,21 @@ float *__cdecl sub_534920(int a1, int a2, float *a3)
       break;
     case 0x15:
       v4 = 0.003921568859368563;
-      v10 = (double)(unsigned __int8)byte_CC7F89 * 0.003921568859368563;
+      v10 = (double)(uint8_t)byte_CC7F89 * 0.003921568859368563;
       a3[2] = v10;
       a3[1] = v10;
       *a3 = v10;
       break;
     case 0x16:
       v4 = 0.003921568859368563;
-      v14 = (double)(unsigned __int8)byte_CC7F8D * 0.003921568859368563;
+      v14 = (double)(uint8_t)byte_CC7F8D * 0.003921568859368563;
       a3[2] = v14;
       a3[1] = v14;
       *a3 = v14;
       break;
     case 0x17:
       v4 = 0.003921568859368563;
-      v18 = (double)(unsigned __int8)byte_CC7F91 * 0.003921568859368563;
+      v18 = (double)(uint8_t)byte_CC7F91 * 0.003921568859368563;
       a3[2] = v18;
       a3[1] = v18;
       *a3 = v18;
@@ -25226,21 +24808,21 @@ float *__cdecl sub_534920(int a1, int a2, float *a3)
       break;
     case 0x19:
       v4 = 0.003921568859368563;
-      v11 = (double)(unsigned __int8)byte_CC7F8A * 0.003921568859368563;
+      v11 = (double)(uint8_t)byte_CC7F8A * 0.003921568859368563;
       a3[2] = v11;
       a3[1] = v11;
       *a3 = v11;
       break;
     case 0x1A:
       v4 = 0.003921568859368563;
-      v15 = (double)(unsigned __int8)byte_CC7F8E * 0.003921568859368563;
+      v15 = (double)(uint8_t)byte_CC7F8E * 0.003921568859368563;
       a3[2] = v15;
       a3[1] = v15;
       *a3 = v15;
       break;
     case 0x1B:
       v4 = 0.003921568859368563;
-      v19 = (double)(unsigned __int8)byte_CC7F92 * 0.003921568859368563;
+      v19 = (double)(uint8_t)byte_CC7F92 * 0.003921568859368563;
       a3[2] = v19;
       a3[1] = v19;
       *a3 = v19;
@@ -25254,21 +24836,21 @@ float *__cdecl sub_534920(int a1, int a2, float *a3)
       break;
     case 0x1D:
       v4 = 0.003921568859368563;
-      v12 = (double)(unsigned __int8)byte_CC7F8B * 0.003921568859368563;
+      v12 = (double)(uint8_t)byte_CC7F8B * 0.003921568859368563;
       a3[2] = v12;
       a3[1] = v12;
       *a3 = v12;
       break;
     case 0x1E:
       v4 = 0.003921568859368563;
-      v16 = (double)(unsigned __int8)byte_CC7F8F * 0.003921568859368563;
+      v16 = (double)(uint8_t)byte_CC7F8F * 0.003921568859368563;
       a3[2] = v16;
       a3[1] = v16;
       *a3 = v16;
       break;
     case 0x1F:
       v4 = 0.003921568859368563;
-      v20 = (double)(unsigned __int8)byte_CC7F93 * 0.003921568859368563;
+      v20 = (double)(uint8_t)byte_CC7F93 * 0.003921568859368563;
       a3[2] = v20;
       a3[1] = v20;
       *a3 = v20;
@@ -25307,68 +24889,55 @@ float *__cdecl sub_534920(int a1, int a2, float *a3)
       a3[3] = v4 * (double)LOBYTE(g_GX_TevKColors[0]);
       break;
     case 0x11:
-      a3[3] = v4 * (double)(unsigned __int8)byte_CC7F88;
+      a3[3] = v4 * (double)(uint8_t)byte_CC7F88;
       break;
     case 0x12:
-      a3[3] = v4 * (double)(unsigned __int8)byte_CC7F8C;
+      a3[3] = v4 * (double)(uint8_t)byte_CC7F8C;
       break;
     case 0x13:
-      a3[3] = v4 * (double)(unsigned __int8)byte_CC7F90;
+      a3[3] = v4 * (double)(uint8_t)byte_CC7F90;
       break;
     case 0x14:
       a3[3] = v4 * (double)BYTE1(g_GX_TevKColors[0]);
       break;
     case 0x15:
-      a3[3] = v4 * (double)(unsigned __int8)byte_CC7F89;
+      a3[3] = v4 * (double)(uint8_t)byte_CC7F89;
       break;
     case 0x16:
-      a3[3] = v4 * (double)(unsigned __int8)byte_CC7F8D;
+      a3[3] = v4 * (double)(uint8_t)byte_CC7F8D;
       break;
     case 0x17:
-      a3[3] = v4 * (double)(unsigned __int8)byte_CC7F91;
+      a3[3] = v4 * (double)(uint8_t)byte_CC7F91;
       break;
     case 0x18:
       a3[3] = v4 * (double)BYTE2(g_GX_TevKColors[0]);
       break;
     case 0x19:
-      a3[3] = v4 * (double)(unsigned __int8)byte_CC7F8A;
+      a3[3] = v4 * (double)(uint8_t)byte_CC7F8A;
       break;
     case 0x1A:
-      a3[3] = v4 * (double)(unsigned __int8)byte_CC7F8E;
+      a3[3] = v4 * (double)(uint8_t)byte_CC7F8E;
       break;
     case 0x1B:
-      a3[3] = v4 * (double)(unsigned __int8)byte_CC7F92;
+      a3[3] = v4 * (double)(uint8_t)byte_CC7F92;
       break;
     case 0x1C:
       a3[3] = v4 * (double)HIBYTE(g_GX_TevKColors[0]);
       break;
     case 0x1D:
-      a3[3] = v4 * (double)(unsigned __int8)byte_CC7F8B;
+      a3[3] = v4 * (double)(uint8_t)byte_CC7F8B;
       break;
     case 0x1E:
-      a3[3] = v4 * (double)(unsigned __int8)byte_CC7F8F;
+      a3[3] = v4 * (double)(uint8_t)byte_CC7F8F;
       break;
     case 0x1F:
-      a3[3] = v4 * (double)(unsigned __int8)byte_CC7F93;
+      a3[3] = v4 * (double)(uint8_t)byte_CC7F93;
       break;
     default:
       return result;
   }
   return result;
 }
-// CC7F84: using guessed type int g_GX_TevKColors[];
-// CC7F88: using guessed type char byte_CC7F88;
-// CC7F89: using guessed type char byte_CC7F89;
-// CC7F8A: using guessed type char byte_CC7F8A;
-// CC7F8B: using guessed type char byte_CC7F8B;
-// CC7F8C: using guessed type char byte_CC7F8C;
-// CC7F8D: using guessed type char byte_CC7F8D;
-// CC7F8E: using guessed type char byte_CC7F8E;
-// CC7F8F: using guessed type char byte_CC7F8F;
-// CC7F90: using guessed type char byte_CC7F90;
-// CC7F91: using guessed type char byte_CC7F91;
-// CC7F92: using guessed type char byte_CC7F92;
-// CC7F93: using guessed type char byte_CC7F93;
 
 //======================================================================
 // GXSetTevOrder_Impl
@@ -25376,16 +24945,15 @@ float *__cdecl sub_534920(int a1, int a2, float *a3)
 // 1.1.0 FO: 0x00535990 | RVA: 0x00536590 | VA: 0x00936590 | code: same
 // called by: j_j_GXSetTevOrder_Impl
 //======================================================================
-void __cdecl GXSetTevOrder_Impl(GXTevStageID stage, GXTexCoordID coord, GXTexMapID map, GXChannelID color)
+void GXSetTevOrder_Impl(GXTevStageID stage, GXTexCoordID coord, GXTexMapID map, GXChannelID color)
 {
-  int *v4; // eax
+  int *v4;
 
   v4 = &dword_CC7508[4 * stage];
   *v4 = coord;
   v4[1] = map;
   v4[2] = color;
 }
-// CC7508: using guessed type int dword_CC7508[];
 
 //======================================================================
 // GXSetNumTevStages_Impl
@@ -25393,11 +24961,10 @@ void __cdecl GXSetTevOrder_Impl(GXTevStageID stage, GXTexCoordID coord, GXTexMap
 // 1.1.0 FO: 0x005359C0 | RVA: 0x005365C0 | VA: 0x009365C0 | code: same
 // called by: j_j_GXSetNumTevStages_Impl
 //======================================================================
-void __cdecl GXSetNumTevStages_Impl(u8 nStages)
+void GXSetNumTevStages_Impl(u8 nStages)
 {
   g_GX_NumTevStages = nStages;
 }
-// CECB43: using guessed type char g_GX_NumTevStages;
 
 //======================================================================
 // GXSetNumIndStages_Impl
@@ -25405,11 +24972,10 @@ void __cdecl GXSetNumTevStages_Impl(u8 nStages)
 // 1.1.0 FO: 0x005359D0 | RVA: 0x005365D0 | VA: 0x009365D0 | code: same
 // called by: j_j_GXSetNumIndStages_Impl
 //======================================================================
-void __cdecl GXSetNumIndStages_Impl(u8 nIndStages)
+void GXSetNumIndStages_Impl(u8 nIndStages)
 {
   byte_CECB88 = nIndStages;
 }
-// CECB88: using guessed type char byte_CECB88;
 
 //======================================================================
 // GXSetIndTexOrder_Impl
@@ -25417,13 +24983,11 @@ void __cdecl GXSetNumIndStages_Impl(u8 nIndStages)
 // 1.1.0 FO: 0x005359E0 | RVA: 0x005365E0 | VA: 0x009365E0 | code: same
 // called by: j_j_GXSetIndTexOrder_Impl
 //======================================================================
-void __cdecl GXSetIndTexOrder_Impl(GXIndTexStageID ind_stage, GXTexCoordID tex_coord, GXTexMapID tex_map)
+void GXSetIndTexOrder_Impl(GXIndTexStageID ind_stage, GXTexCoordID tex_coord, GXTexMapID tex_map)
 {
   dword_CC7138[2 * ind_stage] = tex_coord;
   dword_CC713C[2 * ind_stage] = tex_map;
 }
-// CC7138: using guessed type int dword_CC7138[];
-// CC713C: using guessed type int dword_CC713C[7];
 
 //======================================================================
 // GXSetIndTexMtx_Impl
@@ -25431,22 +24995,22 @@ void __cdecl GXSetIndTexOrder_Impl(GXIndTexStageID ind_stage, GXTexCoordID tex_c
 // 1.1.0 FO: 0x00535A20 | RVA: 0x00536620 | VA: 0x00936620 | code: same
 // called by: j_j_GXSetIndTexMtx_Impl
 //======================================================================
-void __cdecl GXSetIndTexMtx_Impl(GXIndTexMtxID mtx_sel, const f32 offset[2][3], s8 scale_exp)
+void GXSetIndTexMtx_Impl(GXIndTexMtxID mtx_sel, const f32 offset[2][3], s8 scale_exp)
 {
-  int v3; // edx
-  int i; // eax
-  unsigned int v5; // eax
-  int v6; // ecx
-  int v7; // eax
-  float v8; // [esp+0h] [ebp-18h]
-  float v9; // [esp+0h] [ebp-18h]
-  float v10; // [esp+0h] [ebp-18h]
-  float v11; // [esp+0h] [ebp-18h]
-  float v12; // [esp+0h] [ebp-18h]
-  float v13; // [esp+0h] [ebp-18h]
-  float v14; // [esp+0h] [ebp-18h]
-  float v15; // [esp+0h] [ebp-18h]
-  _DWORD v16[4]; // [esp+4h] [ebp-14h]
+  int v3;
+  int i;
+  uint32_t v5;
+  int v6;
+  int v7;
+  float v8;
+  float v9;
+  float v10;
+  float v11;
+  float v12;
+  float v13;
+  float v14;
+  float v15;
+  uint32_t v16[4];
 
   v3 = 0;
   v8 = 1.0;
@@ -25458,7 +25022,7 @@ void __cdecl GXSetIndTexMtx_Impl(GXIndTexMtxID mtx_sel, const f32 offset[2][3], 
   {
     if ( scale_exp >= 8 )
     {
-      v5 = ((unsigned int)(scale_exp - 8) >> 3) + 1;
+      v5 = ((uint32_t)(scale_exp - 8) >> 3) + 1;
       v3 = 8 * v5;
       do
       {
@@ -25498,12 +25062,6 @@ void __cdecl GXSetIndTexMtx_Impl(GXIndTexMtxID mtx_sel, const f32 offset[2][3], 
   flt_CEC570[v7] = (float)(*offset)[4] * v8;
   flt_CEC574[v7] = v8 * (float)(*offset)[5];
 }
-// CEC560: using guessed type float flt_CEC560[];
-// CEC564: using guessed type float flt_CEC564[];
-// CEC568: using guessed type float flt_CEC568[];
-// CEC56C: using guessed type float flt_CEC56C[];
-// CEC570: using guessed type float flt_CEC570[];
-// CEC574: using guessed type float flt_CEC574[];
 
 //======================================================================
 // GXSetTevIndWarp_Impl
@@ -25511,17 +25069,17 @@ void __cdecl GXSetIndTexMtx_Impl(GXIndTexMtxID mtx_sel, const f32 offset[2][3], 
 // 1.1.0 FO: 0x00535BA0 | RVA: 0x005367A0 | VA: 0x009367A0 | code: same
 // called by: j_j_GXSetTevIndWarp_Impl
 //======================================================================
-void __cdecl GXSetTevIndWarp_Impl(
+void GXSetTevIndWarp_Impl(
         GXTevStageID tev_stage,
         GXIndTexStageID ind_stage,
         bool signed_offset,
         GXBool replace_mode,
         GXIndTexMtxID matrix_sel)
 {
-  double v5; // st7
-  __int32 v7; // eax
-  float replace_modea; // [esp+14h] [ebp+14h]
-  float replace_modeb; // [esp+14h] [ebp+14h]
+  double v5;
+  int32_t v7;
+  float replace_modea;
+  float replace_modeb;
 
   v5 = 0.0;
   v7 = 0x14 * tev_stage;
@@ -25537,8 +25095,6 @@ void __cdecl GXSetTevIndWarp_Impl(
   replace_modeb = v5;
   flt_CC7620[5 * tev_stage] = replace_modeb;
 }
-// CC761C: using guessed type float flt_CC761C[];
-// CC7620: using guessed type float flt_CC7620[];
 
 //======================================================================
 // GXSetFog_Impl
@@ -25546,7 +25102,7 @@ void __cdecl GXSetTevIndWarp_Impl(
 // 1.1.0 FO: 0x00535C30 | RVA: 0x00536830 | VA: 0x00936830 | code: changed
 // called by: j_j_GXSetFog_Impl
 //======================================================================
-void __cdecl GXSetFog_Impl(GXFogType type, f32 startz, f32 endz, f32 nearz, f32 farz, GXColor color)
+void GXSetFog_Impl(GXFogType type, f32 startz, f32 endz, f32 nearz, f32 farz, GXColor color)
 {
   switch ( type )
   {
@@ -25579,14 +25135,6 @@ void __cdecl GXSetFog_Impl(GXFogType type, f32 startz, f32 endz, f32 nearz, f32 
   g_GXSetFog_endz = endz;
   g_GXSetFog_typeRelated_ = g_GXSetFog_typeRelated;
 }
-// C842: using guessed type int j_OSPanic_nullsub(_DWORD, _DWORD, const char *, ...);
-// CC777C: using guessed type float g_GXSetFog_colorr;
-// CC7780: using guessed type float g_GXSetFog_colorg;
-// CC7784: using guessed type float g_GXSetFog_colorb;
-// CC7788: using guessed type float g_GXSetFog_typeRelated;
-// CC7F38: using guessed type float g_GXSetFog_startz;
-// CC7F3C: using guessed type float g_GXSetFog_endz;
-// CC7F40: using guessed type float g_GXSetFog_typeRelated_;
 
 //======================================================================
 // sub_535700
@@ -25595,11 +25143,10 @@ void __cdecl GXSetFog_Impl(GXFogType type, f32 startz, f32 endz, f32 nearz, f32 
 // name: UNKNOWN
 // called by: nobody found
 //======================================================================
-void *__cdecl sub_535700(int a1)
+void *sub_535700(int a1)
 {
   return (void *)dword_78E880[a1];
 }
-// 78E880: using guessed type int dword_78E880[8];
 
 //======================================================================
 // sub_535720
@@ -25608,11 +25155,10 @@ void *__cdecl sub_535700(int a1)
 // name: UNKNOWN
 // called by: nobody found
 //======================================================================
-void *__cdecl sub_535720(int a1)
+void *sub_535720(int a1)
 {
   return (void *)dword_78E8A0[a1];
 }
-// 78E8A0: using guessed type int dword_78E8A0[18670];
 
 //======================================================================
 // GXSetBlendMode_Impl
@@ -25620,7 +25166,7 @@ void *__cdecl sub_535720(int a1)
 // 1.1.0 FO: 0x00535DB0 | RVA: 0x005369B0 | VA: 0x009369B0 | code: same
 // called by: GXCallDisplayList_Impl, GXSetDstAlpha_Impl, j_j_GXSetBlendMode_Impl
 //======================================================================
-void __cdecl GXSetBlendMode_Impl(GXBlendMode type, GXBlendFactor src_factor, GXBlendFactor dst_factor, GXLogicOp op)
+void GXSetBlendMode_Impl(GXBlendMode type, GXBlendFactor src_factor, GXBlendFactor dst_factor, GXLogicOp op)
 {
   dword_87D7AC = type;
   dword_87D7B0 = src_factor;
@@ -25687,8 +25233,6 @@ LABEL_10:
       return;
   }
 }
-// 78E880: using guessed type int dword_78E880[8];
-// 78E8A0: using guessed type int dword_78E8A0[18670];
 
 //======================================================================
 // GXSetColorUpdate_Impl
@@ -25696,26 +25240,24 @@ LABEL_10:
 // 1.1.0 FO: 0x00536010 | RVA: 0x00536C10 | VA: 0x00936C10 | code: same
 // called by: j_j_GXSetColorUpdate_Impl
 //======================================================================
-void __cdecl GXSetColorUpdate_Impl(bool update_enable)
+void GXSetColorUpdate_Impl(bool update_enable)
 {
-  DWORD v1; // esi
-  GX_D3DState *v2; // edi
+  DWORD v1;
+  GX_D3DState *gxD3DState;
 
   v1 = 0;
   if ( dword_82BF54 )
     v1 = 8;
   if ( update_enable )
     v1 |= 7u;
-  v2 = g_GXD3DState;
-  if ( v1 != *(_DWORD *)&g_GXD3DState->unk490[0x230] )
+  gxD3DState = g_GXD3DState;
+  if ( v1 != *(uint32_t *)&g_GXD3DState->unk490[0x230] )
   {
     g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_COLORWRITEENABLE, v1);
-    *(_DWORD *)&v2->unk490[0x230] = v1;
+    *(uint32_t *)&gxD3DState->unk490[0x230] = v1;
   }
   dword_82BF50 = update_enable;
 }
-// 82BF50: using guessed type int dword_82BF50;
-// 82BF54: using guessed type int dword_82BF54;
 
 //======================================================================
 // GXSetAlphaUpdate_Impl
@@ -25723,26 +25265,24 @@ void __cdecl GXSetColorUpdate_Impl(bool update_enable)
 // 1.1.0 FO: 0x00536090 | RVA: 0x00536C90 | VA: 0x00936C90 | code: same
 // called by: j_j_GXSetAlphaUpdate_Impl
 //======================================================================
-void __cdecl GXSetAlphaUpdate_Impl(bool update_enable)
+void GXSetAlphaUpdate_Impl(bool update_enable)
 {
-  DWORD v1; // esi
-  GX_D3DState *v2; // edi
+  DWORD v1;
+  GX_D3DState *gxD3DState;
 
   v1 = 0;
   if ( update_enable )
     v1 = 8;
   if ( dword_82BF50 )
     v1 |= 7u;
-  v2 = g_GXD3DState;
-  if ( v1 != *(_DWORD *)&g_GXD3DState->unk490[0x230] )
+  gxD3DState = g_GXD3DState;
+  if ( v1 != *(uint32_t *)&g_GXD3DState->unk490[0x230] )
   {
     g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_COLORWRITEENABLE, v1);
-    *(_DWORD *)&v2->unk490[0x230] = v1;
+    *(uint32_t *)&gxD3DState->unk490[0x230] = v1;
   }
   dword_82BF54 = update_enable;
 }
-// 82BF50: using guessed type int dword_82BF50;
-// 82BF54: using guessed type int dword_82BF54;
 
 //======================================================================
 // GXSetZMode_Impl
@@ -25750,38 +25290,37 @@ void __cdecl GXSetAlphaUpdate_Impl(bool update_enable)
 // 1.1.0 FO: 0x00536110 | RVA: 0x00536D10 | VA: 0x00936D10 | code: same
 // called by: j_j_GXSetZMode_Impl
 //======================================================================
-void __cdecl GXSetZMode_Impl(bool compare_enable, GXCompare func, bool update_enable)
+void GXSetZMode_Impl(bool compare_enable, GXCompare func, bool update_enable)
 {
-  GX_D3DState *v3; // edi
-  DWORD v4; // esi
-  int v5; // esi
-  GX_D3DState *v6; // edi
-  GX_D3DState *v7; // edi
-  DWORD v8; // esi
+  GX_D3DState *gxD3DState;
+  DWORD compare_enable2;
+  int gGXCompare2ZFunc;
+  GX_D3DState *gxD3DState2;
+  GX_D3DState *gxD3DState3;
+  DWORD update_enable2;
 
-  v3 = g_GXD3DState;
-  v4 = compare_enable;
-  if ( v4 != g_GXD3DState->CurZEnableState_43C )
+  gxD3DState = g_GXD3DState;
+  compare_enable2 = compare_enable;
+  if ( compare_enable2 != g_GXD3DState->CurZEnableState_43C )
   {
     g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_ZENABLE, compare_enable);
-    v3->CurZEnableState_43C = v4;
+    gxD3DState->CurZEnableState_43C = compare_enable2;
   }
-  v5 = g_GXCompare2ZFunc[func];
-  v6 = g_GXD3DState;
-  if ( v5 != g_GXD3DState->CurZFuncState_47C )
+  gGXCompare2ZFunc = g_GXCompare2ZFunc[func];
+  gxD3DState2 = g_GXD3DState;
+  if ( gGXCompare2ZFunc != g_GXD3DState->CurZFuncState_47C )
   {
     g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_ZFUNC, g_GXCompare2ZFunc[func]);
-    v6->CurZFuncState_47C = v5;
+    gxD3DState2->CurZFuncState_47C = gGXCompare2ZFunc;
   }
-  v7 = g_GXD3DState;
-  v8 = update_enable;
-  if ( v8 != g_GXD3DState->CurZWriteEnableState_458 )
+  gxD3DState3 = g_GXD3DState;
+  update_enable2 = update_enable;
+  if ( update_enable2 != g_GXD3DState->CurZWriteEnableState_458 )
   {
     g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_ZWRITEENABLE, update_enable);
-    v7->CurZWriteEnableState_458 = v8;
+    gxD3DState3->CurZWriteEnableState_458 = update_enable2;
   }
 }
-// 7A0FB8: using guessed type int g_GXCompare2ZFunc[10];
 
 //======================================================================
 // GXSetDstAlpha_Impl
@@ -25789,60 +25328,57 @@ void __cdecl GXSetZMode_Impl(bool compare_enable, GXCompare func, bool update_en
 // 1.1.0 FO: 0x00536210 | RVA: 0x00536E10 | VA: 0x00936E10 | code: same
 // called by: j_j_GXSetDstAlpha_Impl
 //======================================================================
-void __cdecl GXSetDstAlpha_Impl(bool enable, u8 alpha)
+void GXSetDstAlpha_Impl(bool enable, u8 alpha)
 {
-  DWORD v2; // esi
-  GX_D3DState *v3; // edi
-  int v4; // esi
-  GX_D3DState *v5; // edi
-  GX_D3DState *v6; // esi
-  GX_D3DState *v7; // esi
-  GX_D3DState *v8; // esi
+  DWORD v2;
+  GX_D3DState *gxD3DState;
+  int v4;
+  GX_D3DState *gxD3DState2;
+  GX_D3DState *gxD3DState3;
+  GX_D3DState *gxD3DState4;
+  GX_D3DState *gxD3DState5;
 
   if ( enable )
   {
     v2 = dword_78E880[dword_87D7B0];
-    v3 = g_GXD3DState;
+    gxD3DState = g_GXD3DState;
     if ( v2 != g_GXD3DState->CurSrcBlendState_46C )
     {
       g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_SRCBLEND, v2);
-      v3->CurSrcBlendState_46C = v2;
+      gxD3DState->CurSrcBlendState_46C = v2;
     }
     v4 = dword_78E8A0[dword_87D7B4];
-    v5 = g_GXD3DState;
+    gxD3DState2 = g_GXD3DState;
     if ( v4 != g_GXD3DState->CurDestBlendState_470 )
     {
       g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_DESTBLEND, dword_78E8A0[dword_87D7B4]);
-      v5->CurDestBlendState_470 = v4;
+      gxD3DState2->CurDestBlendState_470 = v4;
     }
-    v6 = g_GXD3DState;
-    if ( *(_DWORD *)&g_GXD3DState->unk6DC[0x84] != 1 )
+    gxD3DState3 = g_GXD3DState;
+    if ( *(uint32_t *)&g_GXD3DState->unk6DC[0x84] != 1 )
     {
       g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_DESTBLENDALPHA, 1);
-      *(_DWORD *)&v6->unk6DC[0x84] = 1;
+      *(uint32_t *)&gxD3DState3->unk6DC[0x84] = 1;
     }
-    v7 = g_GXD3DState;
-    if ( *(_DWORD *)&g_GXD3DState->unk6DC[0x48] != 0xFFFFFFFF )
+    gxD3DState4 = g_GXD3DState;
+    if ( *(uint32_t *)&g_GXD3DState->unk6DC[0x48] != 0xFFFFFFFF )
     {
       g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_BLENDFACTOR, 0xFFFFFFFF);
-      *(_DWORD *)&v7->unk6DC[0x48] = 0xFFFFFFFF;
+      *(uint32_t *)&gxD3DState4->unk6DC[0x48] = 0xFFFFFFFF;
     }
     flt_CC7194 = (double)alpha * 0.003921568859368563;
   }
   else
   {
     GXSetBlendMode_Impl(dword_87D7AC, dword_87D7B0, dword_87D7B4, dword_87D7B8);
-    v8 = g_GXD3DState;
-    if ( *(_DWORD *)&g_GXD3DState->unk6DC[0x48] != 0xFFFFFFFF )
+    gxD3DState5 = g_GXD3DState;
+    if ( *(uint32_t *)&g_GXD3DState->unk6DC[0x48] != 0xFFFFFFFF )
     {
       g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_BLENDFACTOR, 0xFFFFFFFF);
-      *(_DWORD *)&v8->unk6DC[0x48] = 0xFFFFFFFF;
+      *(uint32_t *)&gxD3DState5->unk6DC[0x48] = 0xFFFFFFFF;
     }
   }
 }
-// 78E880: using guessed type int dword_78E880[8];
-// 78E8A0: using guessed type int dword_78E8A0[18670];
-// CC7194: using guessed type float flt_CC7194;
 
 //======================================================================
 // GXSetDispCopyYScale_nullsub
@@ -25850,7 +25386,7 @@ void __cdecl GXSetDstAlpha_Impl(bool enable, u8 alpha)
 // 1.1.0 FO: 0x005363D0 | RVA: 0x00536FD0 | VA: 0x00936FD0 | code: same
 // called by: GXSetDispCopy
 //======================================================================
-u32 __cdecl GXSetDispCopyYScale_nullsub(f32 vscale)
+u32 GXSetDispCopyYScale_nullsub(f32 vscale)
 {
   return 0;
 }
@@ -25862,7 +25398,7 @@ u32 __cdecl GXSetDispCopyYScale_nullsub(f32 vscale)
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl identity_535D70(int a1)
+int identity_535D70(int a1)
 {
   return a1;
 }
@@ -25873,19 +25409,13 @@ int __cdecl identity_535D70(int a1)
 // 1.1.0 FO: 0x005363F0 | RVA: 0x00536FF0 | VA: 0x00936FF0 | code: same
 // called by: j_j_GXSetTexCopySrc_Impl
 //======================================================================
-void __cdecl GXSetTexCopySrc_Impl(u16 left, u16 top, u16 wd, u16 ht)
+void GXSetTexCopySrc_Impl(u16 left, u16 top, u16 wd, u16 ht)
 {
   g_GXTexCopySrc_left = (int)(g_InternalWidthScale * (double)left);
   g_GXTexCopySrc_top = (int)(g_InternalHeightScaleFull * (double)top);
   g_GXTexCopySrc_right = g_GXTexCopySrc_left + (int)(g_InternalWidthScale * (double)wd);
   g_GXTexCopySrc_bottom = g_GXTexCopySrc_top + (int)(g_InternalHeightScaleFull * (double)ht);
 }
-// CC7130: using guessed type __int16 g_GXTexCopySrc_left;
-// CC7132: using guessed type __int16 g_GXTexCopySrc_top;
-// CC7134: using guessed type __int16 g_GXTexCopySrc_right;
-// CC7136: using guessed type __int16 g_GXTexCopySrc_bottom;
-// E76DA4: using guessed type float g_InternalHeightScaleFull;
-// E76DA8: using guessed type float g_InternalWidthScale;
 
 //======================================================================
 // GXSetTexCopyDst_Impl
@@ -25893,19 +25423,13 @@ void __cdecl GXSetTexCopySrc_Impl(u16 left, u16 top, u16 wd, u16 ht)
 // 1.1.0 FO: 0x00536510 | RVA: 0x00537110 | VA: 0x00937110 | code: same
 // called by: j_j_GXSetTexCopyDst_Impl
 //======================================================================
-void __cdecl GXSetTexCopyDst_Impl(u16 wd, u16 ht, GXTexFmt fmt, bool mipmap)
+void GXSetTexCopyDst_Impl(u16 wd, u16 ht, GXTexFmt fmt, bool mipmap)
 {
   word_87D880 = (int)(g_InternalWidthScale * (double)wd);
   dword_87D884 = fmt;
   byte_87D888 = mipmap;
   word_87D882 = (int)(g_InternalHeightScaleFull * (double)ht);
 }
-// 87D880: using guessed type __int16 word_87D880;
-// 87D882: using guessed type __int16 word_87D882;
-// 87D884: using guessed type int dword_87D884;
-// 87D888: using guessed type char byte_87D888;
-// E76DA4: using guessed type float g_InternalHeightScaleFull;
-// E76DA8: using guessed type float g_InternalWidthScale;
 
 //======================================================================
 // GXSetCopyClear_Impl
@@ -25913,98 +25437,97 @@ void __cdecl GXSetTexCopyDst_Impl(u16 wd, u16 ht, GXTexFmt fmt, bool mipmap)
 // 1.1.0 FO: 0x005365C0 | RVA: 0x005371C0 | VA: 0x009371C0 | code: same
 // called by: j_j_GXSetCopyClear_Impl
 //======================================================================
-void __cdecl GXSetCopyClear_Impl(GXColor clear_clr, u32 clear_z)
+void GXSetCopyClear_Impl(GXColor clear_clr, u32 clear_z)
 {
-  dword_87D870 = clear_clr.b | ((clear_clr.g | ((clear_clr.r | (HIBYTE(*(unsigned int *)&clear_clr) << 8)) << 8)) << 8);
+  dword_87D870 = clear_clr.b | ((clear_clr.g | ((clear_clr.r | (HIBYTE(*(uint32_t *)&clear_clr) << 8)) << 8)) << 8);
   flt_87D874 = (double)(clear_z & 0xFFFFFF) / 16777215.0;
 }
-// 87D870: using guessed type int dword_87D870;
-// 87D874: using guessed type float flt_87D874;
 
 //======================================================================
 // _GXDrawScreenQuad
 // FO: 0x005353D0 | RVA: 0x00535FD0 | VA: 0x00935FD0 | address: VERIFIED
 // 1.1.0 FO: 0x00536640 | RVA: 0x00537240 | VA: 0x00937240 | code: same
 // called by: GXCopyDisp_Impl
+// call: __stdcall
 //======================================================================
-HRESULT __stdcall _GXDrawScreenQuad(IDirect3DBaseTexture9 *a1)
+HRESULT _GXDrawScreenQuad(IDirect3DBaseTexture9 *a1)
 {
-  GX_D3DState *v1; // ecx
-  IDirect3DVertexDeclaration9 *v2; // esi
-  GX_D3DState *v3; // edi
-  IDirect3DVertexShader9 **p_CurVertexShader_4; // esi
-  IDirect3DVertexShader9 *v5; // edi
-  GX_D3DState *v6; // edi
-  GX_D3DState *v7; // esi
-  IDirect3DPixelShader9 *v8; // edi
-  GX_D3DState *v9; // esi
-  GX_D3DState *v10; // esi
-  GX_D3DState *v11; // esi
-  GX_D3DState *v12; // esi
-  GX_D3DState *v13; // esi
-  char v15; // [esp+14h] [ebp+Ch] BYREF
+  GX_D3DState *gxD3DState;
+  IDirect3DVertexDeclaration9 *v2;
+  GX_D3DState *gxD3DState2;
+  IDirect3DVertexShader9 **p_CurVertexShader;
+  IDirect3DVertexShader9 *v5;
+  GX_D3DState *gxD3DState3;
+  GX_D3DState *gxD3DState4;
+  IDirect3DPixelShader9 *v8;
+  GX_D3DState *gxD3DState5;
+  GX_D3DState *gxD3DState6;
+  GX_D3DState *gxD3DState7;
+  GX_D3DState *gxD3DState8;
+  GX_D3DState *gxD3DState9;
+  char v15;
 
   g_IDirect3DDevice9->lpVtbl->SetStreamSource(g_IDirect3DDevice9, 0, g_VertexBuf_Blurry, 0, 0x10);
-  v1 = g_GXD3DState;
+  gxD3DState = g_GXD3DState;
   v2 = dword_CC7FF8;
-  v3 = g_GXD3DState;
+  gxD3DState2 = g_GXD3DState;
   if ( dword_CC7FF8 != g_GXD3DState->CurVertexDecl_0 )
   {
     g_IDirect3DDevice9->lpVtbl->SetVertexDeclaration(g_IDirect3DDevice9, dword_CC7FF8);
-    v1 = g_GXD3DState;
-    v3->CurVertexDecl_0 = v2;
+    gxD3DState = g_GXD3DState;
+    gxD3DState2->CurVertexDecl_0 = v2;
   }
-  p_CurVertexShader_4 = &v1->CurVertexShader_4;
+  p_CurVertexShader = &gxD3DState->CurVertexShader_4;
   v5 = dword_CC7FF4;
-  if ( dword_CC7FF4 != v1->CurVertexShader_4 )
+  if ( dword_CC7FF4 != gxD3DState->CurVertexShader_4 )
   {
     g_IDirect3DDevice9->lpVtbl->SetVertexShader(g_IDirect3DDevice9, dword_CC7FF4);
-    *p_CurVertexShader_4 = v5;
+    *p_CurVertexShader = v5;
   }
   g_IDirect3DDevice9->lpVtbl->SetVertexShaderConstantF(g_IDirect3DDevice9, 0, (const float *)&v15, 1);
-  v6 = g_GXD3DState;
+  gxD3DState3 = g_GXD3DState;
   if ( a1 != (IDirect3DBaseTexture9 *)g_GXD3DState->CurTexture_C[0] )
   {
     g_IDirect3DDevice9->lpVtbl->SetTexture(g_IDirect3DDevice9, 0, a1);
-    v6->CurTexture_C[0] = (IDirect3DTexture9 *)a1;
+    gxD3DState3->CurTexture_C[0] = (IDirect3DTexture9 *)a1;
   }
   dword_CED698[0] = (IDirect3DTexture9 *)a1;
-  v7 = g_GXD3DState;
+  gxD3DState4 = g_GXD3DState;
   v8 = dword_87D754;
   if ( dword_87D754 != g_GXD3DState->CurPixelShader_8 )
   {
     g_IDirect3DDevice9->lpVtbl->SetPixelShader(g_IDirect3DDevice9, dword_87D754);
-    v7->CurPixelShader_8 = v8;
+    gxD3DState4->CurPixelShader_8 = v8;
   }
-  v9 = g_GXD3DState;
+  gxD3DState5 = g_GXD3DState;
   if ( g_GXD3DState->CurSampMinFilter_780 != 2 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 0, D3DSAMP_MINFILTER, 2);
-    v9->CurSampMinFilter_780 = 2;
+    gxD3DState5->CurSampMinFilter_780 = 2;
   }
-  v10 = g_GXD3DState;
+  gxD3DState6 = g_GXD3DState;
   if ( g_GXD3DState->CurSampMagFilter_77C != 2 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 0, D3DSAMP_MAGFILTER, 2);
-    v10->CurSampMagFilter_77C = 2;
+    gxD3DState6->CurSampMagFilter_77C = 2;
   }
-  v11 = g_GXD3DState;
+  gxD3DState7 = g_GXD3DState;
   if ( g_GXD3DState->CurSampMipFilter_784 != 1 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 0, D3DSAMP_MIPFILTER, 1);
-    v11->CurSampMipFilter_784 = 1;
+    gxD3DState7->CurSampMipFilter_784 = 1;
   }
-  v12 = g_GXD3DState;
+  gxD3DState8 = g_GXD3DState;
   if ( g_GXD3DState->CurSampAddressU_76C != 3 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 0, D3DSAMP_ADDRESSU, 3);
-    v12->CurSampAddressU_76C = 3;
+    gxD3DState8->CurSampAddressU_76C = 3;
   }
-  v13 = g_GXD3DState;
+  gxD3DState9 = g_GXD3DState;
   if ( g_GXD3DState->CurSampAddressV_770 != 3 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 0, D3DSAMP_ADDRESSV, 3);
-    v13->CurSampAddressV_770 = 3;
+    gxD3DState9->CurSampAddressV_770 = 3;
   }
   return g_IDirect3DDevice9->lpVtbl->DrawPrimitive(g_IDirect3DDevice9, D3DPT_TRIANGLELIST, 0, 2);
 }
@@ -26016,9 +25539,9 @@ HRESULT __stdcall _GXDrawScreenQuad(IDirect3DBaseTexture9 *a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: graphics_menu
 //======================================================================
-DWORD __cdecl SetPostProcessingEnabled(DWORD a1)
+DWORD SetPostProcessingEnabled(DWORD a1)
 {
-  DWORD result; // eax
+  DWORD result;
 
   result = a1;
   g_D3D_PPEnabled = a1;
@@ -26042,15 +25565,14 @@ DWORD ConfigGetPostProcState()
 // 1.1.0 FO: 0x005368C0 | RVA: 0x005374C0 | VA: 0x009374C0 | code: same
 // called by: graphics_menu
 //======================================================================
-char __cdecl D3D_SetMotionBlur(char enable)
+char D3D_SetMotionBlur(char enable)
 {
-  char result; // al
+  char result;
 
   result = enable;
   g_D3D_MotionBlur = enable;
   return result;
 }
-// 82B7A8: using guessed type char g_D3D_MotionBlur;
 
 //======================================================================
 // ConfigGetMotionBlur
@@ -26062,82 +25584,82 @@ char ConfigGetMotionBlur()
 {
   return g_D3D_MotionBlur;
 }
-// 82B7A8: using guessed type char g_D3D_MotionBlur;
 
 //======================================================================
 // DrawBloom
 // FO: 0x00535670 | RVA: 0x00536270 | VA: 0x00936270 | address: VERIFIED
 // 1.1.0 FO: 0x005368E0 | RVA: 0x005374E0 | VA: 0x009374E0 | code: same
 // called by: PrepareBloom
+// call: int __usercall DrawBloom@<eax>(int a1@<edi>)
 //======================================================================
-int __usercall DrawBloom@<eax>(int a1@<edi>)
+int DrawBloom(int gxD3DState)
 {
-  GX_D3DState *v1; // esi
-  GX_D3DState *v2; // esi
-  GX_D3DState *v3; // esi
-  GX_D3DState *v4; // esi
-  GX_D3DState *v5; // esi
-  GX_D3DState *v6; // esi
-  GX_D3DState *v7; // ecx
-  IDirect3DVertexDeclaration9 *v8; // esi
-  GX_D3DState *v9; // edi
-  IDirect3DVertexShader9 **p_CurVertexShader_4; // esi
-  IDirect3DVertexShader9 *v11; // edi
-  GX_D3DState *v12; // esi
-  IDirect3DPixelShader9 *Shader_4; // edi
-  IDirect3DTexture9 *v14; // esi
-  GX_D3DState *v15; // edi
-  GX_D3DState *v16; // edi
-  IDirect3DTexture9 *v17; // esi
-  GX_D3DState *v18; // esi
-  GX_D3DState *v19; // esi
-  GX_D3DState *v20; // esi
-  GX_D3DState *v21; // esi
-  GX_D3DState *v22; // esi
-  GX_D3DState *v23; // esi
-  GX_D3DState *v24; // esi
-  GX_D3DState *v25; // esi
-  GX_D3DState *v26; // esi
-  GX_D3DState *v27; // esi
-  float v29[4]; // [esp+58h] [ebp-10h] BYREF
+  GX_D3DState *gxD3DState2;
+  GX_D3DState *gxD3DState3;
+  GX_D3DState *gxD3DState4;
+  GX_D3DState *gxD3DState5;
+  GX_D3DState *gxD3DState6;
+  GX_D3DState *gxD3DState7;
+  GX_D3DState *gxD3DState8;
+  IDirect3DVertexDeclaration9 *v8;
+  GX_D3DState *gxD3DState9;
+  IDirect3DVertexShader9 **p_CurVertexShader;
+  IDirect3DVertexShader9 *v11;
+  GX_D3DState *gxD3DState10;
+  IDirect3DPixelShader9 *Shader;
+  IDirect3DTexture9 *v14;
+  GX_D3DState *gxD3DState11;
+  GX_D3DState *gxD3DState12;
+  IDirect3DTexture9 *v17;
+  GX_D3DState *gxD3DState13;
+  GX_D3DState *gxD3DState14;
+  GX_D3DState *gxD3DState15;
+  GX_D3DState *gxD3DState16;
+  GX_D3DState *gxD3DState17;
+  GX_D3DState *gxD3DState18;
+  GX_D3DState *gxD3DState19;
+  GX_D3DState *gxD3DState20;
+  GX_D3DState *gxD3DState21;
+  GX_D3DState *gxD3DState22;
+  float v29[4];
 
-  v1 = g_GXD3DState;
+  gxD3DState2 = g_GXD3DState;
   if ( g_GXD3DState->CurAlphaBlendEnableState_48C )
   {
     g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_ALPHABLENDENABLE, 0);
-    v1->CurAlphaBlendEnableState_48C = 0;
+    gxD3DState2->CurAlphaBlendEnableState_48C = 0;
   }
-  v2 = g_GXD3DState;
+  gxD3DState3 = g_GXD3DState;
   if ( g_GXD3DState->CurBlendOpState_6CC != 1 )
   {
     g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_BLENDOP, 1);
-    v2->CurBlendOpState_6CC = 1;
+    gxD3DState3->CurBlendOpState_6CC = 1;
   }
-  v3 = g_GXD3DState;
+  gxD3DState4 = g_GXD3DState;
   if ( g_GXD3DState->CurSrcBlendState_46C != 2 )
   {
     g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_SRCBLEND, 2);
-    v3->CurSrcBlendState_46C = 2;
+    gxD3DState4->CurSrcBlendState_46C = 2;
   }
-  v4 = g_GXD3DState;
+  gxD3DState5 = g_GXD3DState;
   if ( g_GXD3DState->CurDestBlendState_470 != 2 )
   {
     g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_DESTBLEND, 2);
-    v4->CurDestBlendState_470 = 2;
+    gxD3DState5->CurDestBlendState_470 = 2;
   }
-  v5 = g_GXD3DState;
+  gxD3DState6 = g_GXD3DState;
   if ( g_GXD3DState->CurZEnableState_43C )
   {
     g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_ZENABLE, 0);
-    v5->CurZEnableState_43C = 0;
+    gxD3DState6->CurZEnableState_43C = 0;
   }
-  v6 = g_GXD3DState;
+  gxD3DState7 = g_GXD3DState;
   if ( g_GXD3DState->CurZWriteEnableState_458 )
   {
     g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_ZWRITEENABLE, 0);
-    v6->CurZWriteEnableState_458 = 0;
+    gxD3DState7->CurZWriteEnableState_458 = 0;
   }
-  ((void (__stdcall *)(IDirect3DDevice9 *, _DWORD, _DWORD, int, _DWORD, _DWORD, _DWORD, int))g_IDirect3DDevice9->lpVtbl->Clear)(
+  ((void (__stdcall *)(IDirect3DDevice9 *, uint32_t, uint32_t, int, uint32_t, uint32_t, uint32_t, int))g_IDirect3DDevice9->lpVtbl->Clear)(
     g_IDirect3DDevice9,
     0,
     0,
@@ -26145,157 +25667,156 @@ int __usercall DrawBloom@<eax>(int a1@<edi>)
     0,
     1.0,
     0,
-    a1);
+    gxD3DState);
   g_IDirect3DDevice9->lpVtbl->SetStreamSource(g_IDirect3DDevice9, 0, g_VertexBuf_NonBlurry, 0, 0x10);
-  v7 = g_GXD3DState;
+  gxD3DState8 = g_GXD3DState;
   v8 = dword_CC7FF8;
-  v9 = g_GXD3DState;
+  gxD3DState9 = g_GXD3DState;
   if ( dword_CC7FF8 != g_GXD3DState->CurVertexDecl_0 )
   {
     g_IDirect3DDevice9->lpVtbl->SetVertexDeclaration(g_IDirect3DDevice9, dword_CC7FF8);
-    v7 = g_GXD3DState;
-    v9->CurVertexDecl_0 = v8;
+    gxD3DState8 = g_GXD3DState;
+    gxD3DState9->CurVertexDecl_0 = v8;
   }
-  p_CurVertexShader_4 = &v7->CurVertexShader_4;
+  p_CurVertexShader = &gxD3DState8->CurVertexShader_4;
   v11 = dword_CC7FF4;
-  if ( dword_CC7FF4 != v7->CurVertexShader_4 )
+  if ( dword_CC7FF4 != gxD3DState8->CurVertexShader_4 )
   {
     g_IDirect3DDevice9->lpVtbl->SetVertexShader(g_IDirect3DDevice9, dword_CC7FF4);
-    *p_CurVertexShader_4 = v11;
+    *p_CurVertexShader = v11;
   }
   v29[0] = 1.0;
   v29[1] = 1.0;
   v29[2] = 1.0;
   v29[3] = 1.0;
-  ((void (__stdcall *)(IDirect3DDevice9 *, _DWORD, float *))g_IDirect3DDevice9->lpVtbl->SetVertexShaderConstantF)(
+  ((void (__stdcall *)(IDirect3DDevice9 *, uint32_t, float *))g_IDirect3DDevice9->lpVtbl->SetVertexShaderConstantF)(
     g_IDirect3DDevice9,
     0,
     v29);
-  v12 = g_GXD3DState;
-  Shader_4 = g_MiscPixelShaders[0x38].Shader_4;
+  gxD3DState10 = g_GXD3DState;
+  Shader = g_MiscPixelShaders[0x38].Shader_4;
   if ( g_MiscPixelShaders[0x38].Shader_4 != g_GXD3DState->CurPixelShader_8 )
   {
     g_IDirect3DDevice9->lpVtbl->SetPixelShader(g_IDirect3DDevice9, g_MiscPixelShaders[0x38].Shader_4);
-    v12->CurPixelShader_8 = Shader_4;
+    gxD3DState10->CurPixelShader_8 = Shader;
   }
   v14 = dword_CED630;
-  v15 = g_GXD3DState;
+  gxD3DState11 = g_GXD3DState;
   if ( dword_CED630 != g_GXD3DState->CurTexture_C[0] )
   {
     g_IDirect3DDevice9->lpVtbl->SetTexture(g_IDirect3DDevice9, 0, (IDirect3DBaseTexture9 *)dword_CED630);
-    v15->CurTexture_C[0] = v14;
+    gxD3DState11->CurTexture_C[0] = v14;
   }
-  v16 = g_GXD3DState;
+  gxD3DState12 = g_GXD3DState;
   dword_CED698[0] = v14;
   v17 = dword_CED648;
   if ( dword_CED648 != g_GXD3DState->CurTexture_C[1] )
   {
     g_IDirect3DDevice9->lpVtbl->SetTexture(g_IDirect3DDevice9, 1, (IDirect3DBaseTexture9 *)dword_CED648);
-    v16->CurTexture_C[1] = v17;
+    gxD3DState12->CurTexture_C[1] = v17;
   }
   dword_CED69C = (int)v17;
-  v18 = g_GXD3DState;
+  gxD3DState13 = g_GXD3DState;
   if ( g_GXD3DState->CurSampMinFilter_780 != 2 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 0, D3DSAMP_MINFILTER, 2);
-    v18->CurSampMinFilter_780 = 2;
+    gxD3DState13->CurSampMinFilter_780 = 2;
   }
-  v19 = g_GXD3DState;
+  gxD3DState14 = g_GXD3DState;
   if ( g_GXD3DState->CurSampMagFilter_77C != 2 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 0, D3DSAMP_MAGFILTER, 2);
-    v19->CurSampMagFilter_77C = 2;
+    gxD3DState14->CurSampMagFilter_77C = 2;
   }
-  v20 = g_GXD3DState;
+  gxD3DState15 = g_GXD3DState;
   if ( g_GXD3DState->CurSampMipFilter_784 != 1 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 0, D3DSAMP_MIPFILTER, 1);
-    v20->CurSampMipFilter_784 = 1;
+    gxD3DState15->CurSampMipFilter_784 = 1;
   }
-  v21 = g_GXD3DState;
+  gxD3DState16 = g_GXD3DState;
   if ( g_GXD3DState->CurSampAddressU_76C != 3 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 0, D3DSAMP_ADDRESSU, 3);
-    v21->CurSampAddressU_76C = 3;
+    gxD3DState16->CurSampAddressU_76C = 3;
   }
-  v22 = g_GXD3DState;
+  gxD3DState17 = g_GXD3DState;
   if ( g_GXD3DState->CurSampAddressV_770 != 3 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 0, D3DSAMP_ADDRESSV, 3);
-    v22->CurSampAddressV_770 = 3;
+    gxD3DState17->CurSampAddressV_770 = 3;
   }
-  v23 = g_GXD3DState;
+  gxD3DState18 = g_GXD3DState;
   if ( g_GXD3DState->Sampler1MinFilter_7B8 != 2 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 1, D3DSAMP_MINFILTER, 2);
-    v23->Sampler1MinFilter_7B8 = 2;
+    gxD3DState18->Sampler1MinFilter_7B8 = 2;
   }
-  v24 = g_GXD3DState;
+  gxD3DState19 = g_GXD3DState;
   if ( g_GXD3DState->Sampler1MagFilter_7B4 != 2 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 1, D3DSAMP_MAGFILTER, 2);
-    v24->Sampler1MagFilter_7B4 = 2;
+    gxD3DState19->Sampler1MagFilter_7B4 = 2;
   }
-  v25 = g_GXD3DState;
+  gxD3DState20 = g_GXD3DState;
   if ( g_GXD3DState->Sampler1MipFilter_7BC != 1 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 1, D3DSAMP_MIPFILTER, 1);
-    v25->Sampler1MipFilter_7BC = 1;
+    gxD3DState20->Sampler1MipFilter_7BC = 1;
   }
-  v26 = g_GXD3DState;
+  gxD3DState21 = g_GXD3DState;
   if ( g_GXD3DState->Sampler1AddressU_7A4 != 3 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 1, D3DSAMP_ADDRESSU, 3);
-    v26->Sampler1AddressU_7A4 = 3;
+    gxD3DState21->Sampler1AddressU_7A4 = 3;
   }
-  v27 = g_GXD3DState;
+  gxD3DState22 = g_GXD3DState;
   if ( g_GXD3DState->Sampler1AddressV_7A8 != 3 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 1, D3DSAMP_ADDRESSV, 3);
-    v27->Sampler1AddressV_7A8 = 3;
+    gxD3DState22->Sampler1AddressV_7A8 = 3;
   }
   g_IDirect3DDevice9->lpVtbl->DrawPrimitive(g_IDirect3DDevice9, D3DPT_TRIANGLELIST, 0, 2);
   return D3DPERF_EndEvent();
 }
-// 5EEECA: using guessed type int D3DPERF_EndEvent(void);
-// CED69C: using guessed type int dword_CED69C;
 
 //======================================================================
 // DrawMotionblur
 // FO: 0x00535BD0 | RVA: 0x005367D0 | VA: 0x009367D0 | address: VERIFIED
 // 1.1.0 FO: 0x00536E40 | RVA: 0x00537A40 | VA: 0x00937A40 | code: same
 // called by: GXCopyDisp_Impl
+// call: ULONG __usercall DrawMotionblur@<eax>(int a1@<edi>, IDirect3DBaseTexture9 *a2, IDirect3DBaseTexture9 *a3)
 //======================================================================
-ULONG __usercall DrawMotionblur@<eax>(int a1@<edi>, IDirect3DBaseTexture9 *a2, IDirect3DBaseTexture9 *a3)
+ULONG DrawMotionblur(int a1, IDirect3DBaseTexture9 *a2, IDirect3DBaseTexture9 *a3)
 {
-  GX_D3DState *v3; // esi
-  GX_D3DState *v4; // ecx
-  IDirect3DVertexDeclaration9 *v5; // esi
-  GX_D3DState *v6; // edi
-  IDirect3DVertexShader9 **p_CurVertexShader_4; // esi
-  IDirect3DVertexShader9 *v8; // edi
-  GX_D3DState *v9; // esi
-  IDirect3DPixelShader9 *Shader_4; // edi
-  GX_D3DState *v11; // edi
-  GX_D3DState *v12; // edi
-  GX_D3DState *v13; // esi
-  GX_D3DState *v14; // esi
-  GX_D3DState *v15; // esi
-  GX_D3DState *v16; // esi
-  GX_D3DState *v17; // esi
-  GX_D3DState *v18; // esi
-  GX_D3DState *v19; // esi
-  GX_D3DState *v20; // esi
-  GX_D3DState *v21; // esi
-  GX_D3DState *v22; // esi
-  float v24[4]; // [esp+4h] [ebp-14h] BYREF
-  IDirect3DSurface9 *v25; // [esp+14h] [ebp-4h] BYREF
+  GX_D3DState *gxD3DState;
+  GX_D3DState *gxD3DState2;
+  IDirect3DVertexDeclaration9 *v5;
+  GX_D3DState *gxD3DState3;
+  IDirect3DVertexShader9 **p_CurVertexShader;
+  IDirect3DVertexShader9 *v8;
+  GX_D3DState *gxD3DState4;
+  IDirect3DPixelShader9 *Shader;
+  GX_D3DState *gxD3DState5;
+  GX_D3DState *gxD3DState6;
+  GX_D3DState *gxD3DState7;
+  GX_D3DState *gxD3DState8;
+  GX_D3DState *gxD3DState9;
+  GX_D3DState *gxD3DState10;
+  GX_D3DState *gxD3DState11;
+  GX_D3DState *gxD3DState12;
+  GX_D3DState *gxD3DState13;
+  GX_D3DState *gxD3DState14;
+  GX_D3DState *gxD3DState15;
+  GX_D3DState *gxD3DState16;
+  float v24[4];
+  IDirect3DSurface9 *v25;
 
-  v3 = g_GXD3DState;
+  gxD3DState = g_GXD3DState;
   if ( g_GXD3DState->CurAlphaBlendEnableState_48C )
   {
     g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_ALPHABLENDENABLE, 0);
-    v3->CurAlphaBlendEnableState_48C = 0;
+    gxD3DState->CurAlphaBlendEnableState_48C = 0;
   }
   if ( !dword_CED680 )
   {
@@ -26309,122 +25830,122 @@ ULONG __usercall DrawMotionblur@<eax>(int a1@<edi>, IDirect3DBaseTexture9 *a2, I
       D3DPOOL_DEFAULT,
       (IDirect3DTexture9 **)&dword_CED680,
       0);
-    (*(void (__stdcall **)(int, _DWORD, IDirect3DSurface9 **))(*(_DWORD *)dword_CED680 + 0x48))(
+    (*(void (__stdcall **)(int, uint32_t, IDirect3DSurface9 **))(*(uint32_t *)dword_CED680 + 0x48))(
       dword_CED680,
       0,
       &dword_CED67C);
   }
-  ((void (__stdcall *)(IDirect3DDevice9 *, _DWORD, IDirect3DVertexBuffer9 *, _DWORD, int, int))g_IDirect3DDevice9->lpVtbl->SetStreamSource)(
+  ((void (__stdcall *)(IDirect3DDevice9 *, uint32_t, IDirect3DVertexBuffer9 *, uint32_t, int, int))g_IDirect3DDevice9->lpVtbl->SetStreamSource)(
     g_IDirect3DDevice9,
     0,
     g_VertexBuf_NonBlurry,
     0,
     0x10,
     a1);
-  v4 = g_GXD3DState;
+  gxD3DState2 = g_GXD3DState;
   v5 = dword_CC7FF8;
-  v6 = g_GXD3DState;
+  gxD3DState3 = g_GXD3DState;
   if ( dword_CC7FF8 != g_GXD3DState->CurVertexDecl_0 )
   {
     g_IDirect3DDevice9->lpVtbl->SetVertexDeclaration(g_IDirect3DDevice9, dword_CC7FF8);
-    v4 = g_GXD3DState;
-    v6->CurVertexDecl_0 = v5;
+    gxD3DState2 = g_GXD3DState;
+    gxD3DState3->CurVertexDecl_0 = v5;
   }
-  p_CurVertexShader_4 = &v4->CurVertexShader_4;
+  p_CurVertexShader = &gxD3DState2->CurVertexShader_4;
   v8 = dword_CC7FF4;
-  if ( dword_CC7FF4 != v4->CurVertexShader_4 )
+  if ( dword_CC7FF4 != gxD3DState2->CurVertexShader_4 )
   {
     g_IDirect3DDevice9->lpVtbl->SetVertexShader(g_IDirect3DDevice9, dword_CC7FF4);
-    *p_CurVertexShader_4 = v8;
+    *p_CurVertexShader = v8;
   }
   v24[0] = 1.0;
   v24[1] = 1.0;
   v24[2] = 1.0;
   v24[3] = 1.0;
-  ((void (__stdcall *)(IDirect3DDevice9 *, _DWORD, float *))g_IDirect3DDevice9->lpVtbl->SetVertexShaderConstantF)(
+  ((void (__stdcall *)(IDirect3DDevice9 *, uint32_t, float *))g_IDirect3DDevice9->lpVtbl->SetVertexShaderConstantF)(
     g_IDirect3DDevice9,
     0,
     v24);
-  v9 = g_GXD3DState;
-  Shader_4 = g_MiscPixelShaders[0x37].Shader_4;
+  gxD3DState4 = g_GXD3DState;
+  Shader = g_MiscPixelShaders[0x37].Shader_4;
   if ( g_MiscPixelShaders[0x37].Shader_4 != g_GXD3DState->CurPixelShader_8 )
   {
     g_IDirect3DDevice9->lpVtbl->SetPixelShader(g_IDirect3DDevice9, g_MiscPixelShaders[0x37].Shader_4);
-    v9->CurPixelShader_8 = Shader_4;
+    gxD3DState4->CurPixelShader_8 = Shader;
   }
-  v11 = g_GXD3DState;
+  gxD3DState5 = g_GXD3DState;
   if ( a2 != (IDirect3DBaseTexture9 *)g_GXD3DState->CurTexture_C[0] )
   {
     g_IDirect3DDevice9->lpVtbl->SetTexture(g_IDirect3DDevice9, 0, a2);
-    v11->CurTexture_C[0] = (IDirect3DTexture9 *)a2;
+    gxD3DState5->CurTexture_C[0] = (IDirect3DTexture9 *)a2;
   }
-  v12 = g_GXD3DState;
+  gxD3DState6 = g_GXD3DState;
   dword_CED698[0] = (IDirect3DTexture9 *)a2;
   if ( a3 != (IDirect3DBaseTexture9 *)g_GXD3DState->CurTexture_C[1] )
   {
     g_IDirect3DDevice9->lpVtbl->SetTexture(g_IDirect3DDevice9, 1, a3);
-    v12->CurTexture_C[1] = (IDirect3DTexture9 *)a3;
+    gxD3DState6->CurTexture_C[1] = (IDirect3DTexture9 *)a3;
   }
   dword_CED69C = (int)a3;
-  v13 = g_GXD3DState;
+  gxD3DState7 = g_GXD3DState;
   if ( g_GXD3DState->CurSampMinFilter_780 != 2 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 0, D3DSAMP_MINFILTER, 2);
-    v13->CurSampMinFilter_780 = 2;
+    gxD3DState7->CurSampMinFilter_780 = 2;
   }
-  v14 = g_GXD3DState;
+  gxD3DState8 = g_GXD3DState;
   if ( g_GXD3DState->CurSampMagFilter_77C != 2 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 0, D3DSAMP_MAGFILTER, 2);
-    v14->CurSampMagFilter_77C = 2;
+    gxD3DState8->CurSampMagFilter_77C = 2;
   }
-  v15 = g_GXD3DState;
+  gxD3DState9 = g_GXD3DState;
   if ( g_GXD3DState->CurSampMipFilter_784 != 1 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 0, D3DSAMP_MIPFILTER, 1);
-    v15->CurSampMipFilter_784 = 1;
+    gxD3DState9->CurSampMipFilter_784 = 1;
   }
-  v16 = g_GXD3DState;
+  gxD3DState10 = g_GXD3DState;
   if ( g_GXD3DState->CurSampAddressU_76C != 3 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 0, D3DSAMP_ADDRESSU, 3);
-    v16->CurSampAddressU_76C = 3;
+    gxD3DState10->CurSampAddressU_76C = 3;
   }
-  v17 = g_GXD3DState;
+  gxD3DState11 = g_GXD3DState;
   if ( g_GXD3DState->CurSampAddressV_770 != 3 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 0, D3DSAMP_ADDRESSV, 3);
-    v17->CurSampAddressV_770 = 3;
+    gxD3DState11->CurSampAddressV_770 = 3;
   }
-  v18 = g_GXD3DState;
+  gxD3DState12 = g_GXD3DState;
   if ( g_GXD3DState->Sampler1MinFilter_7B8 != 2 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 1, D3DSAMP_MINFILTER, 2);
-    v18->Sampler1MinFilter_7B8 = 2;
+    gxD3DState12->Sampler1MinFilter_7B8 = 2;
   }
-  v19 = g_GXD3DState;
+  gxD3DState13 = g_GXD3DState;
   if ( g_GXD3DState->Sampler1MagFilter_7B4 != 2 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 1, D3DSAMP_MAGFILTER, 2);
-    v19->Sampler1MagFilter_7B4 = 2;
+    gxD3DState13->Sampler1MagFilter_7B4 = 2;
   }
-  v20 = g_GXD3DState;
+  gxD3DState14 = g_GXD3DState;
   if ( g_GXD3DState->Sampler1MipFilter_7BC != 1 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 1, D3DSAMP_MIPFILTER, 1);
-    v20->Sampler1MipFilter_7BC = 1;
+    gxD3DState14->Sampler1MipFilter_7BC = 1;
   }
-  v21 = g_GXD3DState;
+  gxD3DState15 = g_GXD3DState;
   if ( g_GXD3DState->Sampler1AddressU_7A4 != 3 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 1, D3DSAMP_ADDRESSU, 3);
-    v21->Sampler1AddressU_7A4 = 3;
+    gxD3DState15->Sampler1AddressU_7A4 = 3;
   }
-  v22 = g_GXD3DState;
+  gxD3DState16 = g_GXD3DState;
   if ( g_GXD3DState->Sampler1AddressV_7A8 != 3 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 1, D3DSAMP_ADDRESSV, 3);
-    v22->Sampler1AddressV_7A8 = 3;
+    gxD3DState16->Sampler1AddressV_7A8 = 3;
   }
   g_IDirect3DDevice9->lpVtbl->DrawPrimitive(g_IDirect3DDevice9, D3DPT_TRIANGLELIST, 0, 2);
   g_IDirect3DDevice9->lpVtbl->GetRenderTarget(g_IDirect3DDevice9, 0, &v25);
@@ -26432,9 +25953,6 @@ ULONG __usercall DrawMotionblur@<eax>(int a1@<edi>, IDirect3DBaseTexture9 *a2, I
   D3DPERF_EndEvent();
   return v25->lpVtbl->Release(v25);
 }
-// 5EEECA: using guessed type int D3DPERF_EndEvent(void);
-// CED680: using guessed type int dword_CED680;
-// CED69C: using guessed type int dword_CED69C;
 
 //======================================================================
 // GXSetRenderAndClearData
@@ -26444,46 +25962,46 @@ ULONG __usercall DrawMotionblur@<eax>(int a1@<edi>, IDirect3DBaseTexture9 *a2, I
 //======================================================================
 void GXSetRenderAndClearData()
 {
-  int v0; // esi
-  GX_D3DState *v1; // edi
-  DWORD v2; // esi
-  GX_D3DState *v3; // esi
-  bool v4; // zf
-  GX_D3DState *v5; // esi
-  GX_D3DState *v6; // esi
-  GX_D3DState *v7; // esi
-  GX_D3DState *v8; // esi
-  unsigned __int8 vbrightness; // al
-  int v10; // eax
-  int v11; // eax
-  int v12; // eax
-  int v13; // eax
-  int v14; // eax
-  int v15; // eax
-  int i; // esi
-  GX_D3DState *v17; // esi
-  GX_D3DState *v18; // esi
-  GX_D3DState *v19; // esi
-  uint8_t brightness_A; // [esp+3Fh] [ebp-7Dh]
-  unsigned __int8 bytebrightness; // [esp+43h] [ebp-79h]
-  int v22; // [esp+44h] [ebp-78h]
-  int v23; // [esp+44h] [ebp-78h]
-  int v24; // [esp+44h] [ebp-78h]
-  int v25; // [esp+44h] [ebp-78h]
-  int v26; // [esp+44h] [ebp-78h]
-  float m[5][4]; // [esp+48h] [ebp-74h] BYREF
-  float v28; // [esp+98h] [ebp-24h]
-  float v29; // [esp+9Ch] [ebp-20h]
-  float v30; // [esp+A0h] [ebp-1Ch]
-  float v31; // [esp+A4h] [ebp-18h]
-  float v32; // [esp+A8h] [ebp-14h]
-  float v33; // [esp+ACh] [ebp-10h]
-  float v34; // [esp+B0h] [ebp-Ch]
-  float v35; // [esp+B4h] [ebp-8h]
+  int v0;
+  GX_D3DState *gxD3DState;
+  DWORD v2;
+  GX_D3DState *gxD3DState2;
+  bool flag;
+  GX_D3DState *gxD3DState3;
+  GX_D3DState *gxD3DState4;
+  GX_D3DState *gxD3DState5;
+  GX_D3DState *gxD3DState6;
+  uint8_t vbrightness;
+  int v10;
+  int v11;
+  int v12;
+  int v13;
+  int v14;
+  int v15;
+  int i;
+  GX_D3DState *gxD3DState7;
+  GX_D3DState *gxD3DState8;
+  GX_D3DState *gxD3DState9;
+  uint8_t brightness;
+  uint8_t bytebrightness;
+  int v22;
+  int v23;
+  int v24;
+  int v25;
+  int v26;
+  float m[5][4];
+  float v28;
+  float v29;
+  float v30;
+  float v31;
+  float v32;
+  float v33;
+  float v34;
+  float v35;
 
   if ( !dword_CECB48 )
     return;
-  brightness_A = pSys->brightness_A;
+  brightness = pSys->brightness_A;
   bytebrightness = 0x46;
   dword_87D7AC = GX_BM_BLEND;
   dword_87D7B0 = GX_BL_SRCALPHA;
@@ -26496,20 +26014,20 @@ void GXSetRenderAndClearData()
   v0 = 0;
   if ( dword_82BF54 )
     v0 = 8;
-  v1 = g_GXD3DState;
+  gxD3DState = g_GXD3DState;
   v2 = v0 | 7;
-  if ( v2 != *(_DWORD *)&g_GXD3DState->unk490[0x230] )
+  if ( v2 != *(uint32_t *)&g_GXD3DState->unk490[0x230] )
   {
     g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_COLORWRITEENABLE, v2);
-    *(_DWORD *)&v1->unk490[0x230] = v2;
+    *(uint32_t *)&gxD3DState->unk490[0x230] = v2;
   }
-  v3 = g_GXD3DState;
-  v4 = *(_DWORD *)&g_GXD3DState->unk490[0x230] == 0xF;
+  gxD3DState2 = g_GXD3DState;
+  flag = *(uint32_t *)&g_GXD3DState->unk490[0x230] == 0xF;
   dword_82BF50 = 1;
-  if ( !v4 )
+  if ( !flag )
   {
     g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_COLORWRITEENABLE, 0xF);
-    *(_DWORD *)&v3->unk490[0x230] = 0xF;
+    *(uint32_t *)&gxD3DState2->unk490[0x230] = 0xF;
   }
   dword_82BF54 = 1;
   C_MTXOrtho(m, 0.0, 448.0, 0.0, 512.0, 0.0, -65536.0);
@@ -26549,32 +26067,32 @@ void GXSetRenderAndClearData()
   dword_CC6BE8 = 0xA00;
   word_CC77D8[0] = 0x401;
   byte_CC77DA = 0;
-  v5 = g_GXD3DState;
+  gxD3DState3 = g_GXD3DState;
   flt_CC77EC = 1.0;
   word_CC77E8 = 0x501;
   byte_CC77EA = 0;
   if ( g_GXD3DState->CurCullModeState_478 != 1 )
   {
     g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_CULLMODE, 1);
-    v5->CurCullModeState_478 = 1;
+    gxD3DState3->CurCullModeState_478 = 1;
   }
-  v6 = g_GXD3DState;
+  gxD3DState4 = g_GXD3DState;
   if ( g_GXD3DState->CurZEnableState_43C )
   {
     g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_ZENABLE, 0);
-    v6->CurZEnableState_43C = 0;
+    gxD3DState4->CurZEnableState_43C = 0;
   }
-  v7 = g_GXD3DState;
+  gxD3DState5 = g_GXD3DState;
   if ( g_GXD3DState->CurZFuncState_47C != 7 )
   {
     g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_ZFUNC, 7);
-    v7->CurZFuncState_47C = 7;
+    gxD3DState5->CurZFuncState_47C = 7;
   }
-  v8 = g_GXD3DState;
+  gxD3DState6 = g_GXD3DState;
   if ( g_GXD3DState->CurZWriteEnableState_458 )
   {
     g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_ZWRITEENABLE, 0);
-    v8->CurZWriteEnableState_458 = 0;
+    gxD3DState6->CurZWriteEnableState_458 = 0;
   }
   dword_CC7514[0] = 4;
   flt_CC7610[0] = 1.0;
@@ -26597,99 +26115,99 @@ void GXSetRenderAndClearData()
   dword_87D844 = 1;
   dword_87D848 = 1;
   dword_87D84C = 0;
-  if ( brightness_A < 64u )
+  if ( brightness < 64u )
   {
-    vbrightness = (int)((double)(64 - brightness_A) * 2.799999952316284) + 0x46;
+    vbrightness = (int)((double)(64 - brightness) * 2.799999952316284) + 0x46;
 LABEL_20:
     bytebrightness = vbrightness;
     goto LABEL_21;
   }
-  if ( brightness_A > 64u )
+  if ( brightness > 64u )
   {
-    vbrightness = 70 - (int)((double)(brightness_A - 64) * 1.399999976158142);
+    vbrightness = 70 - (int)((double)(brightness - 64) * 1.399999976158142);
     goto LABEL_20;
   }
 LABEL_21:
   GXBegin_Impl(GX_TRIANGLES, GX_VTXFMT0, 6);
-  v10 = 0x44 * (unsigned __int16)g_GX_CurPositionIdx;
+  v10 = 0x44 * (uint16_t)g_GX_CurPositionIdx;
   byte_CC7750 = 0;
   *(float *)((char *)&stru_87D8D0.x + v10) = 0.0;
   *(float *)((char *)&stru_87D8D0.y + v10) = 0.0;
   *(float *)((char *)&stru_87D8D0.z + v10) = 0.0;
   ++g_GX_CurPositionIdx;
-  v22 = (unsigned __int16)g_GX_CurColorIdx;
-  Process_Function_5314F0(0, 0, 0, (unsigned __int16)g_GX_CurColorIdx);
+  v22 = (uint16_t)g_GX_CurColorIdx;
+  Process_Function_5314F0(0, 0, 0, (uint16_t)g_GX_CurColorIdx);
   dwGxBackColor[0x11 * v22] = (bytebrightness << 0x18) | dwGxBackColor[0x11 * v22] & 0xFFFFFF;
-  v11 = 0x44 * (unsigned __int16)g_GX_CurPositionIdx;
+  v11 = 0x44 * (uint16_t)g_GX_CurPositionIdx;
   ++g_GX_CurColorIdx;
   byte_CC7750 = 0;
   *(float *)((char *)&stru_87D8D0.x + v11) = 512.0;
   *(float *)((char *)&stru_87D8D0.y + v11) = 0.0;
   *(float *)((char *)&stru_87D8D0.z + v11) = 0.0;
   ++g_GX_CurPositionIdx;
-  v23 = (unsigned __int16)g_GX_CurColorIdx;
-  Process_Function_5314F0(0, 0, 0, (unsigned __int16)g_GX_CurColorIdx);
+  v23 = (uint16_t)g_GX_CurColorIdx;
+  Process_Function_5314F0(0, 0, 0, (uint16_t)g_GX_CurColorIdx);
   dwGxBackColor[0x11 * v23] = dwGxBackColor[0x11 * v23] & 0xFFFFFF | (bytebrightness << 0x18);
-  v12 = 0x44 * (unsigned __int16)g_GX_CurPositionIdx;
+  v12 = 0x44 * (uint16_t)g_GX_CurPositionIdx;
   ++g_GX_CurColorIdx;
   byte_CC7750 = 0;
   *(float *)((char *)&stru_87D8D0.x + v12) = 0.0;
   *(float *)((char *)&stru_87D8D0.y + v12) = 448.0;
   *(float *)((char *)&stru_87D8D0.z + v12) = 0.0;
   ++g_GX_CurPositionIdx;
-  v24 = (unsigned __int16)g_GX_CurColorIdx;
-  Process_Function_5314F0(0, 0, 0, (unsigned __int16)g_GX_CurColorIdx);
+  v24 = (uint16_t)g_GX_CurColorIdx;
+  Process_Function_5314F0(0, 0, 0, (uint16_t)g_GX_CurColorIdx);
   dwGxBackColor[0x11 * v24] = dwGxBackColor[0x11 * v24] & 0xFFFFFF | (bytebrightness << 0x18);
-  v13 = 0x44 * (unsigned __int16)g_GX_CurPositionIdx;
+  v13 = 0x44 * (uint16_t)g_GX_CurPositionIdx;
   ++g_GX_CurColorIdx;
   byte_CC7750 = 0;
   *(float *)((char *)&stru_87D8D0.x + v13) = 0.0;
   *(float *)((char *)&stru_87D8D0.z + v13) = 0.0;
   *(float *)((char *)&stru_87D8D0.y + v13) = 448.0;
   ++g_GX_CurPositionIdx;
-  v25 = (unsigned __int16)g_GX_CurColorIdx;
-  Process_Function_5314F0(0, 0, 0, (unsigned __int16)g_GX_CurColorIdx);
+  v25 = (uint16_t)g_GX_CurColorIdx;
+  Process_Function_5314F0(0, 0, 0, (uint16_t)g_GX_CurColorIdx);
   dwGxBackColor[0x11 * v25] = dwGxBackColor[0x11 * v25] & 0xFFFFFF | (bytebrightness << 0x18);
-  v14 = 0x44 * (unsigned __int16)g_GX_CurPositionIdx;
+  v14 = 0x44 * (uint16_t)g_GX_CurPositionIdx;
   ++g_GX_CurColorIdx;
   byte_CC7750 = 0;
   *(float *)((char *)&stru_87D8D0.x + v14) = 512.0;
   *(float *)((char *)&stru_87D8D0.y + v14) = 0.0;
   *(float *)((char *)&stru_87D8D0.z + v14) = 0.0;
   ++g_GX_CurPositionIdx;
-  v26 = (unsigned __int16)g_GX_CurColorIdx;
-  Process_Function_5314F0(0, 0, 0, (unsigned __int16)g_GX_CurColorIdx);
+  v26 = (uint16_t)g_GX_CurColorIdx;
+  Process_Function_5314F0(0, 0, 0, (uint16_t)g_GX_CurColorIdx);
   dwGxBackColor[0x11 * v26] = dwGxBackColor[0x11 * v26] & 0xFFFFFF | (bytebrightness << 0x18);
   ++g_GX_CurColorIdx;
-  v15 = 0x44 * (unsigned __int16)g_GX_CurPositionIdx;
+  v15 = 0x44 * (uint16_t)g_GX_CurPositionIdx;
   byte_CC7750 = 0;
   byte_CC7752 = 0;
   *(float *)((char *)&stru_87D8D0.x + v15) = 512.0;
   *(float *)((char *)&stru_87D8D0.y + v15) = 448.0;
   *(float *)((char *)&stru_87D8D0.z + v15) = 0.0;
-  i = (unsigned __int16)g_GX_CurColorIdx;
+  i = (uint16_t)g_GX_CurColorIdx;
   ++g_GX_CurPositionIdx;
-  Process_Function_5314F0(0, 0, 0, (unsigned __int16)g_GX_CurColorIdx);
+  Process_Function_5314F0(0, 0, 0, (uint16_t)g_GX_CurColorIdx);
   dwGxBackColor[0x11 * i] = dwGxBackColor[0x11 * i] & 0xFFFFFF | (bytebrightness << 0x18);
   ++g_GX_CurColorIdx;
-  funcs_92E246[(_BYTE)dword_CC7248 != 0](0);
-  v17 = g_GXD3DState;
+  funcs_92E246[(uint8_t)dword_CC7248 != 0](0);
+  gxD3DState7 = g_GXD3DState;
   if ( g_GXD3DState->CurZEnableState_43C != 1 )
   {
     g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_ZENABLE, 1);
-    v17->CurZEnableState_43C = 1;
+    gxD3DState7->CurZEnableState_43C = 1;
   }
-  v18 = g_GXD3DState;
+  gxD3DState8 = g_GXD3DState;
   if ( g_GXD3DState->CurZFuncState_47C != 4 )
   {
     g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_ZFUNC, 4);
-    v18->CurZFuncState_47C = 4;
+    gxD3DState8->CurZFuncState_47C = 4;
   }
-  v19 = g_GXD3DState;
+  gxD3DState9 = g_GXD3DState;
   if ( g_GXD3DState->CurZWriteEnableState_458 != 1 )
   {
     g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_ZWRITEENABLE, 1);
-    v19->CurZWriteEnableState_458 = 1;
+    gxD3DState9->CurZWriteEnableState_458 = 1;
   }
 }
 // 5383B2: conditional instruction was optimized away because esi.4<100u
@@ -26704,58 +26222,6 @@ LABEL_21:
 // 538610: conditional instruction was optimized away because edi.4<100u
 // 538698: conditional instruction was optimized away because edi.4<100u
 // 5386A4: conditional instruction was optimized away because edi.4<100u
-// 82B954: using guessed type int GTexCoordArgByteID;
-// 82BF50: using guessed type int dword_82BF50;
-// 82BF54: using guessed type int dword_82BF54;
-// 82BF58: using guessed type int (__cdecl *funcs_92E246[2])(int);
-// 87D80C: using guessed type int dword_87D80C;
-// 87D810: using guessed type int dword_87D810;
-// 87D814: using guessed type int dword_87D814;
-// 87D818: using guessed type int dword_87D818[];
-// 87D81C: using guessed type int dword_87D81C;
-// 87D820: using guessed type int dword_87D820;
-// 87D83C: using guessed type int dword_87D83C;
-// 87D840: using guessed type int dword_87D840;
-// 87D844: using guessed type int dword_87D844;
-// 87D848: using guessed type int dword_87D848;
-// 87D84C: using guessed type int dword_87D84C;
-// 87D850: using guessed type int dword_87D850;
-// 87D904: using guessed type int dwGxBackColor[];
-// CBD88E: using guessed type __int16 g_GX_CurPositionIdx;
-// CBD890: using guessed type __int16 g_GX_CurColorIdx;
-// CC6BE8: using guessed type int dword_CC6BE8;
-// CC7248: using guessed type int dword_CC7248;
-// CC724C: using guessed type int dword_CC724C;
-// CC7250: using guessed type int dword_CC7250;
-// CC7254: using guessed type int dword_CC7254;
-// CC7258: using guessed type int dword_CC7258;
-// CC725C: using guessed type int dword_CC725C;
-// CC7260: using guessed type int dword_CC7260;
-// CC7508: using guessed type int dword_CC7508[];
-// CC750C: using guessed type int dword_CC750C;
-// CC7510: using guessed type int dword_CC7510;
-// CC7514: using guessed type int dword_CC7514[61];
-// CC7610: using guessed type float flt_CC7610[];
-// CC7614: using guessed type float flt_CC7614[];
-// CC7750: using guessed type char byte_CC7750;
-// CC7752: using guessed type char byte_CC7752;
-// CC77D8: using guessed type __int16 word_CC77D8[];
-// CC77DA: using guessed type char byte_CC77DA;
-// CC77DC: using guessed type float flt_CC77DC[];
-// CC77E8: using guessed type __int16 word_CC77E8;
-// CC77EA: using guessed type char byte_CC77EA;
-// CC77EC: using guessed type float flt_CC77EC;
-// CECB41: using guessed type char g_GX_NumTexGens;
-// CECB42: using guessed type char g_GX_NumColorChans;
-// CECB43: using guessed type char g_GX_NumTevStages;
-// CEDA00: using guessed type __int128 xmmword_CEDA00;
-// CEDA10: using guessed type __int128 xmmword_CEDA10;
-// CEDA20: using guessed type __int128 xmmword_CEDA20;
-// CEDA30: using guessed type __int128 xmmword_CEDA30;
-// CEDDF0: using guessed type __int128 xmmword_CEDDF0[];
-// CEDE00: using guessed type __int128 xmmword_CEDE00[];
-// CEDE10: using guessed type __int128 xmmword_CEDE10[];
-// CEDE20: using guessed type __int128 xmmword_CEDE20[];
 
 //======================================================================
 // D3D_beginScene_537740
@@ -26769,8 +26235,6 @@ void D3D_beginScene_537740()
   if ( !g_D3DFlipNumber && !g_D3D_DeviceLost )
     g_D3DFlipNumber = g_IDirect3DDevice9->lpVtbl->BeginScene(g_IDirect3DDevice9) >= 0;
 }
-// CECB14: using guessed type int g_D3D_DeviceLost;
-// CED65B: using guessed type char g_D3DFlipNumber;
 
 //======================================================================
 // D3D_endScene_537780
@@ -26781,7 +26245,7 @@ void D3D_beginScene_537740()
 //======================================================================
 HRESULT D3D_endScene_537780()
 {
-  HRESULT result; // eax
+  HRESULT result;
 
   if ( g_D3DFlipNumber )
   {
@@ -26790,7 +26254,6 @@ HRESULT D3D_endScene_537780()
   }
   return result;
 }
-// CED65B: using guessed type char g_D3DFlipNumber;
 
 //======================================================================
 // GXBeginFlare_Impl
@@ -26798,7 +26261,7 @@ HRESULT D3D_endScene_537780()
 // 1.1.0 FO: 0x00537E20 | RVA: 0x00538A20 | VA: 0x00938A20 | code: same
 // called by: j_j_GXBeginFlare_Impl
 //======================================================================
-int __cdecl GXBeginFlare_Impl(int a1, float a2, float a3, float a4, float a5)
+int GXBeginFlare_Impl(int a1, float a2, float a3, float a4, float a5)
 {
   D3DPERF_BeginEvent(0xFFFFFFFF, (int)L"GXBeginFlare");
   flt_82C1BC = a2;
@@ -26808,13 +26271,6 @@ int __cdecl GXBeginFlare_Impl(int a1, float a2, float a3, float a4, float a5)
   flt_82C1C8 = a5;
   return D3DPERF_EndEvent();
 }
-// 5EEECA: using guessed type int D3DPERF_EndEvent(void);
-// 7A0FE0: using guessed type wchar_t aGxbeginflare[13];
-// 82BFEC: using guessed type int dword_82BFEC;
-// 82C1BC: using guessed type float flt_82C1BC;
-// 82C1C0: using guessed type float flt_82C1C0;
-// 82C1C4: using guessed type float flt_82C1C4;
-// 82C1C8: using guessed type float flt_82C1C8;
 
 //======================================================================
 // GXEndFlare_Impl
@@ -26832,13 +26288,6 @@ int GXEndFlare_Impl()
   flt_82C1C8 = -1.0;
   return D3DPERF_EndEvent();
 }
-// 5EEECA: using guessed type int D3DPERF_EndEvent(void);
-// 7A1000: using guessed type wchar_t aGxendflare[11];
-// 82BFEC: using guessed type int dword_82BFEC;
-// 82C1BC: using guessed type float flt_82C1BC;
-// 82C1C0: using guessed type float flt_82C1C0;
-// 82C1C4: using guessed type float flt_82C1C4;
-// 82C1C8: using guessed type float flt_82C1C8;
 
 //======================================================================
 // D3D_clearBlack_537860
@@ -26846,8 +26295,9 @@ int GXEndFlare_Impl()
 // 1.1.0 FO: 0x00537ED0 | RVA: 0x00538AD0 | VA: 0x00938AD0 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: j_j_GXCopyDisp_Impl
+// call: __stdcall
 //======================================================================
-void __stdcall D3D_clearBlack_537860()
+void D3D_clearBlack_537860()
 {
   g_IDirect3DDevice9->lpVtbl->Clear(g_IDirect3DDevice9, 0, 0, 7u, 0xFF000000, 1.0, 0);
 }
@@ -26862,7 +26312,6 @@ int cQlocMouse::WindowWidth()
 {
   return g_D3D_Width_3;
 }
-// CED72C: using guessed type int g_D3D_Width_3;
 
 //======================================================================
 // cQlocMouse::WindowHeight
@@ -26874,32 +26323,32 @@ int cQlocMouse::WindowHeight()
 {
   return g_D3D_Height_3;
 }
-// CED728: using guessed type int g_D3D_Height_3;
 
 //======================================================================
 // _GXTransferSurfaceToTexture
 // FO: 0x00536CB0 | RVA: 0x005378B0 | VA: 0x009378B0 | address: VERIFIED
 // 1.1.0 FO: 0x00537F20 | RVA: 0x00538B20 | VA: 0x00938B20 | code: same
 // called by: GXCopyTex_Impl, call_GXTransferSurfaceToTexture_537A30
+// call: char __usercall _GXTransferSurfaceToTexture@<al>(int a1@<ebx>, int a2@<esi>, IDirect3DTexture9 *a3)
 //======================================================================
-char __usercall _GXTransferSurfaceToTexture@<al>(int a1@<ebx>, int a2@<esi>, IDirect3DTexture9 *a3)
+char _GXTransferSurfaceToTexture(int a1, int a2, IDirect3DTexture9 *a3)
 {
-  int v4; // esi
-  IDirect3DSurface9 *v5; // [esp+4h] [ebp-2Ch] BYREF
-  IDirect3DSurface9 *v6; // [esp+8h] [ebp-28h] BYREF
-  RECT v7; // [esp+Ch] [ebp-24h] BYREF
-  RECT v8; // [esp+1Ch] [ebp-14h] BYREF
+  int v4;
+  IDirect3DSurface9 *v5;
+  IDirect3DSurface9 *v6;
+  RECT v7;
+  RECT v8;
 
   if ( a3 )
   {
-    v8.left = (unsigned __int16)g_GXTexCopySrc_left;
-    v8.top = (unsigned __int16)g_GXTexCopySrc_top;
-    v8.right = (unsigned __int16)g_GXTexCopySrc_right;
-    v8.bottom = (unsigned __int16)g_GXTexCopySrc_bottom;
+    v8.left = (uint16_t)g_GXTexCopySrc_left;
+    v8.top = (uint16_t)g_GXTexCopySrc_top;
+    v8.right = (uint16_t)g_GXTexCopySrc_right;
+    v8.bottom = (uint16_t)g_GXTexCopySrc_bottom;
     v7.left = g_GXTexCopySrc_left & 0x1F;
-    v7.right = (unsigned __int16)g_GXTexCopySrc_right - (unsigned __int16)g_GXTexCopySrc_left;
+    v7.right = (uint16_t)g_GXTexCopySrc_right - (uint16_t)g_GXTexCopySrc_left;
     v7.top = g_GXTexCopySrc_top & 0x1F;
-    v7.bottom = (unsigned __int16)g_GXTexCopySrc_bottom - (unsigned __int16)g_GXTexCopySrc_top;
+    v7.bottom = (uint16_t)g_GXTexCopySrc_bottom - (uint16_t)g_GXTexCopySrc_top;
     g_IDirect3DDevice9->lpVtbl->GetRenderTarget(g_IDirect3DDevice9, 0, &v6);
     a3->lpVtbl->GetSurfaceLevel(a3, 0, &v5);
     if ( v8.bottom > g_D3D_Height_3 )
@@ -26923,11 +26372,6 @@ char __usercall _GXTransferSurfaceToTexture@<al>(int a1@<ebx>, int a2@<esi>, IDi
     return 0;
   }
 }
-// CC7130: using guessed type __int16 g_GXTexCopySrc_left;
-// CC7132: using guessed type __int16 g_GXTexCopySrc_top;
-// CC7134: using guessed type __int16 g_GXTexCopySrc_right;
-// CC7136: using guessed type __int16 g_GXTexCopySrc_bottom;
-// CED728: using guessed type int g_D3D_Height_3;
 
 //======================================================================
 // call_GXTransferSurfaceToTexture_537A30
@@ -26935,8 +26379,9 @@ char __usercall _GXTransferSurfaceToTexture@<al>(int a1@<ebx>, int a2@<esi>, IDi
 // 1.1.0 FO: 0x005380A0 | RVA: 0x00538CA0 | VA: 0x00938CA0 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
+// call: int __usercall call_GXTransferSurfaceToTexture_537A30@<eax>(int a1@<ebx>, int a2@<esi>, IDirect3DTexture9 *a3)
 //======================================================================
-int __usercall call_GXTransferSurfaceToTexture_537A30@<eax>(int a1@<ebx>, int a2@<esi>, IDirect3DTexture9 *a3)
+int call_GXTransferSurfaceToTexture_537A30(int a1, int a2, IDirect3DTexture9 *a3)
 {
   return (__GXTransferSurfaceToTexture(a1, a2, a3) != 0) - 1;
 }
@@ -26949,13 +26394,13 @@ int __usercall call_GXTransferSurfaceToTexture_537A30@<eax>(int a1@<ebx>, int a2
 //======================================================================
 IDirect3DTexture9 *_GXCreateSurfaceTexture()
 {
-  IDirect3DTexture9 *v1; // [esp+8h] [ebp-4h] BYREF
+  IDirect3DTexture9 *v1;
 
   v1 = 0;
   if ( g_IDirect3DDevice9->lpVtbl->CreateTexture(
          g_IDirect3DDevice9,
-         (unsigned __int16)g_GXTexCopySrc_right + (g_GXTexCopySrc_left & 0x1F) - (unsigned __int16)g_GXTexCopySrc_left,
-         (unsigned __int16)g_GXTexCopySrc_bottom + (g_GXTexCopySrc_top & 0x1F) - (unsigned __int16)g_GXTexCopySrc_top,
+         (uint16_t)g_GXTexCopySrc_right + (g_GXTexCopySrc_left & 0x1F) - (uint16_t)g_GXTexCopySrc_left,
+         (uint16_t)g_GXTexCopySrc_bottom + (g_GXTexCopySrc_top & 0x1F) - (uint16_t)g_GXTexCopySrc_top,
          1,
          1,
          g_D3DPresentParams.BackBufferFormat,
@@ -26966,10 +26411,6 @@ IDirect3DTexture9 *_GXCreateSurfaceTexture()
   OSReport(aGxcreatesurfac);
   return 0;
 }
-// CC7130: using guessed type __int16 g_GXTexCopySrc_left;
-// CC7132: using guessed type __int16 g_GXTexCopySrc_top;
-// CC7134: using guessed type __int16 g_GXTexCopySrc_right;
-// CC7136: using guessed type __int16 g_GXTexCopySrc_bottom;
 
 //======================================================================
 // _GXCopyTex_Impl
@@ -26977,18 +26418,18 @@ IDirect3DTexture9 *_GXCreateSurfaceTexture()
 // 1.1.0 FO: 0x00538190 | RVA: 0x00538D90 | VA: 0x00938D90 | code: changed
 // called by: j_j___GXCopyTex_Impl
 //======================================================================
-void __cdecl _GXCopyTex_Impl(void *dest, bool clear)
+void _GXCopyTex_Impl(void *dest, bool clear)
 {
-  int v2; // [esp+Ch] [ebp-8h] BYREF
-  unsigned int Src; // [esp+10h] [ebp-4h] BYREF
+  int v2;
+  uint32_t Src;
 
-  *(_DWORD *)dest = 0;
-  *((_DWORD *)dest + 1) = 0;
+  *(uint32_t *)dest = 0;
+  *((uint32_t *)dest + 1) = 0;
   if ( dword_CC7F80
     || g_IDirect3DDevice9->lpVtbl->CreateTexture(
          g_IDirect3DDevice9,
-         (unsigned __int16)g_GXTexCopySrc_right,
-         (unsigned __int16)g_GXTexCopySrc_bottom,
+         (uint16_t)g_GXTexCopySrc_right,
+         (uint16_t)g_GXTexCopySrc_bottom,
          1,
          0,
          g_D3DPresentParams.BackBufferFormat,
@@ -27001,7 +26442,7 @@ void __cdecl _GXCopyTex_Impl(void *dest, bool clear)
     v2 = dword_CC7F80;
     memmove((char *)dest + 4, &v2, 4u);
     if ( clear )
-      ((void (__stdcall *)(IDirect3DDevice9 *, _DWORD, _DWORD, int, int, _DWORD, _DWORD))g_IDirect3DDevice9->lpVtbl->Clear)(
+      ((void (__stdcall *)(IDirect3DDevice9 *, uint32_t, uint32_t, int, int, uint32_t, uint32_t))g_IDirect3DDevice9->lpVtbl->Clear)(
         g_IDirect3DDevice9,
         0,
         0,
@@ -27015,12 +26456,6 @@ void __cdecl _GXCopyTex_Impl(void *dest, bool clear)
     OSPanic_nullsub("src\\Hap\\XBOX360\\gx.cpp", 0x369C, aGxcopytexError);
   }
 }
-// C842: using guessed type int j_OSPanic_nullsub(_DWORD, _DWORD, const char *, ...);
-// 87D870: using guessed type int dword_87D870;
-// 87D874: using guessed type float flt_87D874;
-// CC7134: using guessed type __int16 g_GXTexCopySrc_right;
-// CC7136: using guessed type __int16 g_GXTexCopySrc_bottom;
-// CC7F80: using guessed type int dword_CC7F80;
 
 //======================================================================
 // j_j___GXCopyTex
@@ -27028,7 +26463,7 @@ void __cdecl _GXCopyTex_Impl(void *dest, bool clear)
 // 1.1.0 FO: 0x00538290 | RVA: 0x00538E90 | VA: 0x00938E90 | code: same
 // called by: CopyTexRenderMgr, WinMain
 //======================================================================
-void __cdecl j_j___GXCopyTex(void *dest, bool clear)
+void j_j___GXCopyTex(void *dest, bool clear)
 {
   __GXCopyTex(dest, clear);
 }
@@ -27039,29 +26474,29 @@ void __cdecl j_j___GXCopyTex(void *dest, bool clear)
 // 1.1.0 FO: 0x005382A0 | RVA: 0x00538EA0 | VA: 0x00938EA0 | code: same
 // called by: j_j_GXCopyTex_Impl
 //======================================================================
-void __cdecl GXCopyTex_Impl(void *dest, char clear, int a3)
+void GXCopyTex_Impl(void *dest, char clear, int a3)
 {
-  IDirect3DTexture9 *v3; // edi
-  unsigned int v4; // ecx
-  int v5; // edx
-  _DWORD *v6; // ebx
-  int v7; // esi
-  int v8; // esi
-  signed int v9; // edx
-  int v10; // eax
-  IDirect3DTexture9 **v11; // edi
-  int v12; // eax
-  int v13; // eax
-  IDirect3DTexture9 *v14; // [esp-4h] [ebp-14h]
-  IDirect3DTexture9 *Src; // [esp+Ch] [ebp-4h] BYREF
+  IDirect3DTexture9 *v3;
+  uint32_t v4;
+  int v5;
+  uint32_t *dest2;
+  int v7;
+  int v8;
+  int v9;
+  int v10;
+  IDirect3DTexture9 **v11;
+  int v12;
+  int v13;
+  IDirect3DTexture9 *v14;
+  IDirect3DTexture9 *Src;
 
   v3 = 0;
-  v4 = (unsigned __int16)g_GXTexCopySrc_right + (g_GXTexCopySrc_left & 0x1F) - (unsigned __int16)g_GXTexCopySrc_left;
-  v5 = (unsigned __int16)g_GXTexCopySrc_bottom;
-  v6 = dest;
-  v7 = (g_GXTexCopySrc_top & 0x1F) - (unsigned __int16)g_GXTexCopySrc_top;
-  *(_DWORD *)dest = 0;
-  v6[1] = 0;
+  v4 = (uint16_t)g_GXTexCopySrc_right + (g_GXTexCopySrc_left & 0x1F) - (uint16_t)g_GXTexCopySrc_left;
+  v5 = (uint16_t)g_GXTexCopySrc_bottom;
+  dest2 = dest;
+  v7 = (g_GXTexCopySrc_top & 0x1F) - (uint16_t)g_GXTexCopySrc_top;
+  *(uint32_t *)dest = 0;
+  dest2[1] = 0;
   v8 = v5 + v7;
   if ( a3 != 8 && a3 != 7 )
   {
@@ -27093,13 +26528,13 @@ LABEL_29:
   }
   if ( !byte_CECB89 || byte_CECB89 == 2 )
   {
-    v13 = (unsigned __int8)byte_CECB8A;
-    v11 = &dword_CECB90[(unsigned __int8)byte_CECB8A];
+    v13 = (uint8_t)byte_CECB8A;
+    v11 = &dword_CECB90[(uint8_t)byte_CECB8A];
     if ( !v11
-      || dword_CECEB0[2 * (unsigned __int8)byte_CECB8A] != v4
-      || dword_CECEB4[2 * (unsigned __int8)byte_CECB8A] != v8 )
+      || dword_CECEB0[2 * (uint8_t)byte_CECB8A] != v4
+      || dword_CECEB4[2 * (uint8_t)byte_CECB8A] != v8 )
     {
-      dword_CECEB0[2 * (unsigned __int8)byte_CECB8A] = v4;
+      dword_CECEB0[2 * (uint8_t)byte_CECB8A] = v4;
       dword_CECEB4[2 * v13] = v8;
       if ( *v11 )
         (*v11)->lpVtbl->Release(*v11);
@@ -27107,62 +26542,46 @@ LABEL_29:
       goto LABEL_29;
     }
 LABEL_30:
-    if ( __GXTransferSurfaceToTexture((int)v6, v8, *v11) )
+    if ( __GXTransferSurfaceToTexture((int)dest2, v8, *v11) )
     {
 LABEL_32:
       v3 = *v11;
       goto LABEL_33;
     }
 LABEL_31:
-    OSReport(aGxcopytexSubim, a3, (unsigned __int8)byte_CECB89);
+    OSReport(aGxcopytexSubim, a3, (uint8_t)byte_CECB89);
     goto LABEL_32;
   }
   if ( byte_CECB89 == 1 )
   {
-    v12 = (unsigned __int8)byte_CECB8B;
-    v11 = &dword_CECD20[(unsigned __int8)byte_CECB8B];
+    v12 = (uint8_t)byte_CECB8B;
+    v11 = &dword_CECD20[(uint8_t)byte_CECB8B];
     if ( !v11
-      || dword_CED1D0[2 * (unsigned __int8)byte_CECB8B] != v4
-      || dword_CED1D4[2 * (unsigned __int8)byte_CECB8B] != v8 )
+      || dword_CED1D0[2 * (uint8_t)byte_CECB8B] != v4
+      || dword_CED1D4[2 * (uint8_t)byte_CECB8B] != v8 )
     {
-      dword_CED1D0[2 * (unsigned __int8)byte_CECB8B] = v4;
+      dword_CED1D0[2 * (uint8_t)byte_CECB8B] = v4;
       dword_CED1D4[2 * v12] = v8;
       if ( *v11 )
         (*v11)->lpVtbl->Release(*v11);
       ++byte_CECB8B;
       *v11 = __GXCreateSurfaceTexture();
     }
-    if ( __GXTransferSurfaceToTexture((int)v6, v8, *v11) )
+    if ( __GXTransferSurfaceToTexture((int)dest2, v8, *v11) )
       goto LABEL_32;
     goto LABEL_31;
   }
 LABEL_33:
   dest = (void *)0xFFFFFFFF;
-  memmove(v6, &dest, 4u);
+  memmove(dest2, &dest, 4u);
   Src = v3;
-  memmove(v6 + 1, &Src, 4u);
+  memmove(dest2 + 1, &Src, 4u);
   if ( HIBYTE(pG->curRoomId_4FAC) != 1 || LOBYTE(pG->curRoomId_4FAC) != 0x20 || !dword_CED694 )
   {
     if ( clear )
       g_IDirect3DDevice9->lpVtbl->Clear(g_IDirect3DDevice9, 0, 0, 7u, dword_87D870, flt_87D874, 0);
   }
 }
-// 87D870: using guessed type int dword_87D870;
-// 87D874: using guessed type float flt_87D874;
-// CC7130: using guessed type __int16 g_GXTexCopySrc_left;
-// CC7132: using guessed type __int16 g_GXTexCopySrc_top;
-// CC7134: using guessed type __int16 g_GXTexCopySrc_right;
-// CC7136: using guessed type __int16 g_GXTexCopySrc_bottom;
-// CECB89: using guessed type char byte_CECB89;
-// CECB8A: using guessed type char byte_CECB8A;
-// CECB8B: using guessed type char byte_CECB8B;
-// CECEB0: using guessed type int dword_CECEB0[];
-// CECEB4: using guessed type int dword_CECEB4[199];
-// CED1D0: using guessed type int dword_CED1D0[];
-// CED1D4: using guessed type int dword_CED1D4[199];
-// CED550: using guessed type int dword_CED550[];
-// CED554: using guessed type int dword_CED554[47];
-// CED694: using guessed type int dword_CED694;
 
 //======================================================================
 // j_j_GXCopyTex
@@ -27170,7 +26589,7 @@ LABEL_33:
 // 1.1.0 FO: 0x00538580 | RVA: 0x00539180 | VA: 0x00939180 | code: same
 // called by: CopyTexRenderMgr, Esp08_TransShimmer, Esp0f_Trans, Esp18_Trans, EspCommonTransNega, EspCommonTransShimmer, Espgen42_TransSub, Espgen45_TransSub (+19 more)
 //======================================================================
-void __cdecl j_j_GXCopyTex(void *dest, char clear, int a3)
+void j_j_GXCopyTex(void *dest, char clear, int a3)
 {
   GXCopyTex(dest, clear, a3);
 }
@@ -27192,19 +26611,19 @@ int GXSetCurrentGXThread()
 // 1.1.0 FO: 0x005385E0 | RVA: 0x005391E0 | VA: 0x009391E0 | code: same
 // called by: D3D_SetupPresentationGlobals, GXInit_Impl
 //======================================================================
-char __cdecl D3D_GetDisplayModeForWidthHeight(int a1, int a2, D3DDISPLAYMODE *a3)
+char D3D_GetDisplayModeForWidthHeight(int a1, int a2, D3DDISPLAYMODE *a3)
 {
-  IDirect3D9 *v3; // edi
-  signed int v4; // ebx
-  UINT Height; // edi
-  signed int v6; // eax
-  D3DFORMAT Format; // edx
-  UINT RefreshRate; // ecx
-  D3DFORMAT v10; // edx
-  int v11; // [esp+Ch] [ebp-24h]
-  UINT v12; // [esp+14h] [ebp-1Ch]
-  IDirect3D9 *v13; // [esp+18h] [ebp-18h]
-  D3DDISPLAYMODE v14; // [esp+1Ch] [ebp-14h] BYREF
+  IDirect3D9 *v3;
+  int v4;
+  UINT Height;
+  int v6;
+  D3DFORMAT Format;
+  UINT RefreshRate;
+  D3DFORMAT v10;
+  int v11;
+  UINT v12;
+  IDirect3D9 *v13;
+  D3DDISPLAYMODE v14;
 
   v3 = Direct3DCreate9(0x20u);
   v4 = 0;
@@ -27298,31 +26717,31 @@ char D3D_CreateBackBufferTexture()
 //======================================================================
 HRESULT D3D_CreateVertexBuffers()
 {
-  float *v0; // eax
-  float *v1; // eax
-  float *v2; // eax
-  float *v3; // eax
-  float *v4; // eax
-  float *v5; // eax
-  float *v6; // eax
-  double v7; // st6
-  float *v8; // eax
-  float *v9; // eax
-  float *v10; // eax
-  float *v11; // eax
-  float *v12; // eax
-  float *v13; // eax
-  float *v14; // eax
-  float *v15; // eax
-  float *v16; // eax
-  float *v17; // eax
-  float *v18; // eax
-  float v20; // [esp+4h] [ebp-14h]
-  float v21; // [esp+8h] [ebp-10h]
-  float v22; // [esp+8h] [ebp-10h]
-  float v23; // [esp+Ch] [ebp-Ch]
-  float v24; // [esp+10h] [ebp-8h]
-  float *v25; // [esp+14h] [ebp-4h] BYREF
+  float *v0;
+  float *v1;
+  float *v2;
+  float *v3;
+  float *v4;
+  float *v5;
+  float *v6;
+  double v7;
+  float *v8;
+  float *v9;
+  float *v10;
+  float *v11;
+  float *v12;
+  float *v13;
+  float *v14;
+  float *v15;
+  float *v16;
+  float *v17;
+  float *v18;
+  float v20;
+  float v21;
+  float v22;
+  float v23;
+  float v24;
+  float *v25;
 
   g_IDirect3DDevice9->lpVtbl->CreateVertexBuffer(
     g_IDirect3DDevice9,
@@ -27479,7 +26898,7 @@ HRESULT D3D_CreateVertexBuffers()
 //======================================================================
 HRESULT D3D_checkDeviceLost_5385C0()
 {
-  HRESULT result; // eax
+  HRESULT result;
 
   result = g_D3D_DeviceLost;
   if ( g_D3D_DeviceLost == 1 || g_D3D_DeviceLost == 2 )
@@ -27490,8 +26909,6 @@ HRESULT D3D_checkDeviceLost_5385C0()
   }
   return result;
 }
-// CECB14: using guessed type int g_D3D_DeviceLost;
-// CED6DA: using guessed type char byte_CED6DA;
 
 //======================================================================
 // D3D_resetDevice_538600
@@ -27507,7 +26924,6 @@ int D3D_resetDevice_538600()
   g_D3D_DeviceLost = 2;
   return 0;
 }
-// CECB14: using guessed type int g_D3D_DeviceLost;
 
 //======================================================================
 // D3D_ReleaseTextures
@@ -27548,23 +26964,23 @@ int D3D_ReleaseTextures()
 //======================================================================
 void *D3D_ReleaseBuffers()
 {
-  int i; // esi
-  IDirect3DVertexBuffer9 *v1; // eax
-  IDirect3DVertexBuffer9 *v2; // eax
-  IDirect3DVertexBuffer9 *v3; // eax
-  IDirect3DVertexBuffer9 *v4; // eax
-  IDirect3DIndexBuffer9 *v5; // eax
-  IDirect3DTexture9 **v6; // edi
-  int *v7; // esi
-  int v8; // esi
-  IDirect3DTexture9 *v9; // eax
-  int v10; // esi
-  IDirect3DTexture9 *v11; // eax
-  unsigned int j; // esi
-  IDirect3DTexture9 *v13; // eax
-  IDirect3DSurface9 *v14; // eax
-  void *result; // eax
-  int v16; // [esp+4h] [ebp-4h]
+  int i;
+  IDirect3DVertexBuffer9 *gVertexCoordBuffer;
+  IDirect3DVertexBuffer9 *gVertexNormalBuffer;
+  IDirect3DVertexBuffer9 *gVertexColorBuffer;
+  IDirect3DVertexBuffer9 *gVertexTextureBuffer;
+  IDirect3DIndexBuffer9 *gIndexBuffer;
+  IDirect3DTexture9 **v6;
+  int *v7;
+  int v8;
+  IDirect3DTexture9 *v9;
+  int v10;
+  IDirect3DTexture9 *v11;
+  uint32_t j;
+  IDirect3DTexture9 *v13;
+  IDirect3DSurface9 *v14;
+  void *result;
+  int v16;
 
   if ( g_VertexBuf_Blurry )
   {
@@ -27583,34 +26999,34 @@ void *D3D_ReleaseBuffers()
   }
   for ( i = 0; i < 2; ++i )
   {
-    v1 = g_VertexCoordBuffer[i];
-    if ( v1 )
+    gVertexCoordBuffer = g_VertexCoordBuffer[i];
+    if ( gVertexCoordBuffer )
     {
-      v1->lpVtbl->Release(g_VertexCoordBuffer[i]);
+      gVertexCoordBuffer->lpVtbl->Release(g_VertexCoordBuffer[i]);
       g_VertexCoordBuffer[i] = 0;
     }
-    v2 = g_VertexNormalBuffer[i];
-    if ( v2 )
+    gVertexNormalBuffer = g_VertexNormalBuffer[i];
+    if ( gVertexNormalBuffer )
     {
-      v2->lpVtbl->Release(g_VertexNormalBuffer[i]);
+      gVertexNormalBuffer->lpVtbl->Release(g_VertexNormalBuffer[i]);
       g_VertexNormalBuffer[i] = 0;
     }
-    v3 = g_VertexColorBuffer[i];
-    if ( v3 )
+    gVertexColorBuffer = g_VertexColorBuffer[i];
+    if ( gVertexColorBuffer )
     {
-      v3->lpVtbl->Release(g_VertexColorBuffer[i]);
+      gVertexColorBuffer->lpVtbl->Release(g_VertexColorBuffer[i]);
       g_VertexColorBuffer[i] = 0;
     }
-    v4 = g_VertexTextureBuffer[i];
-    if ( v4 )
+    gVertexTextureBuffer = g_VertexTextureBuffer[i];
+    if ( gVertexTextureBuffer )
     {
-      v4->lpVtbl->Release(g_VertexTextureBuffer[i]);
+      gVertexTextureBuffer->lpVtbl->Release(g_VertexTextureBuffer[i]);
       g_VertexTextureBuffer[i] = 0;
     }
-    v5 = g_IndexBuffer[i];
-    if ( v5 )
+    gIndexBuffer = g_IndexBuffer[i];
+    if ( gIndexBuffer )
     {
-      v5->lpVtbl->Release(g_IndexBuffer[i]);
+      gIndexBuffer->lpVtbl->Release(g_IndexBuffer[i]);
       g_IndexBuffer[i] = 0;
     }
   }
@@ -27626,7 +27042,7 @@ void *D3D_ReleaseBuffers()
       {
         (*v6)->lpVtbl->Release(*v6);
         *v6 = 0;
-        v7[0xFFFFFFFF] = 0;
+        v7[-1] = 0;
         *v7 = 0;
       }
       ++v6;
@@ -27651,7 +27067,7 @@ void *D3D_ReleaseBuffers()
       }
       ++v8;
     }
-    while ( v8 < (unsigned __int8)byte_CECB8A );
+    while ( v8 < (uint8_t)byte_CECB8A );
   }
   v10 = 0;
   if ( byte_CECB8B )
@@ -27668,11 +27084,11 @@ void *D3D_ReleaseBuffers()
       }
       ++v10;
     }
-    while ( v10 < (unsigned __int8)byte_CECB8B );
+    while ( v10 < (uint8_t)byte_CECB8B );
   }
   if ( dword_CC7F80 )
   {
-    (*(void (__stdcall **)(int))(*(_DWORD *)dword_CC7F80 + 8))(dword_CC7F80);
+    (*(void (__stdcall **)(int))(*(uint32_t *)dword_CC7F80 + 8))(dword_CC7F80);
     dword_CC7F80 = 0;
   }
   if ( dword_CED63C )
@@ -27702,7 +27118,7 @@ void *D3D_ReleaseBuffers()
   }
   if ( dword_CED680 )
   {
-    (*(void (__stdcall **)(int))(*(_DWORD *)dword_CED680 + 8))(dword_CED680);
+    (*(void (__stdcall **)(int))(*(uint32_t *)dword_CED680 + 8))(dword_CED680);
     dword_CED680 = 0;
   }
   if ( dword_CED634 )
@@ -27779,36 +27195,27 @@ void *D3D_ReleaseBuffers()
   result = filter00_buff;
   if ( filter00_buff )
   {
-    *(_DWORD *)filter00_buff = 0;
+    *(uint32_t *)filter00_buff = 0;
     result = filter00_buff;
-    *((_DWORD *)filter00_buff + 1) = 0;
+    *((uint32_t *)filter00_buff + 1) = 0;
   }
   return result;
 }
-// CC7F80: using guessed type int dword_CC7F80;
-// CECB8A: using guessed type char byte_CECB8A;
-// CECB8B: using guessed type char byte_CECB8B;
-// CECEB0: using guessed type int dword_CECEB0[];
-// CECEB4: using guessed type int dword_CECEB4[199];
-// CED1D0: using guessed type int dword_CED1D0[];
-// CED1D4: using guessed type int dword_CED1D4[199];
-// CED554: using guessed type int dword_CED554[47];
-// CED614: using guessed type int dword_CED614;
-// CED680: using guessed type int dword_CED680;
 
 //======================================================================
 // GXInit
 // FO: 0x00537F60 | RVA: 0x00538B60 | VA: 0x00938B60 | address: VERIFIED
 // 1.1.0 FO: 0x005391D0 | RVA: 0x00539DD0 | VA: 0x00939DD0 | code: changed
 // called by: HandleD3DDeviceReset
+// call: __stdcall
 //======================================================================
-void __stdcall GXInit()
+void GXInit()
 {
-  int v0; // esi
-  IDirect3DVertexBuffer9 *v1; // edx
-  IDirect3DVertexBuffer9 *v2; // ecx
-  IDirect3DVertexBuffer9 *v3; // edx
-  IDirect3DIndexBuffer9 *v4; // eax
+  int v0;
+  IDirect3DVertexBuffer9 *gVertexNormalBuffer;
+  IDirect3DVertexBuffer9 *gVertexColorBuffer;
+  IDirect3DVertexBuffer9 *gVertexTextureBuffer;
+  IDirect3DIndexBuffer9 *gIndexBuffer;
 
   D3D_CreateVertexBuffers();
   v0 = 0;
@@ -27875,12 +27282,12 @@ void __stdcall GXInit()
     }
     if ( ++v0 >= 2 )
     {
-      v1 = g_VertexNormalBuffer[dword_CECB58];
+      gVertexNormalBuffer = g_VertexNormalBuffer[dword_CECB58];
       dword_CECB48 = g_VertexCoordBuffer[dword_CECB58];
-      v2 = g_VertexColorBuffer[dword_CECB58];
-      Direct3DVertexBuffer9 = v1;
-      v3 = g_VertexTextureBuffer[dword_CECB58];
-      v4 = g_IndexBuffer[dword_CECB58];
+      gVertexColorBuffer = g_VertexColorBuffer[dword_CECB58];
+      Direct3DVertexBuffer9 = gVertexNormalBuffer;
+      gVertexTextureBuffer = g_VertexTextureBuffer[dword_CECB58];
+      gIndexBuffer = g_IndexBuffer[dword_CECB58];
       dword_CED68C = 0;
       dword_CED690 = 0;
       dword_CECB58 = 0;
@@ -27889,23 +27296,14 @@ void __stdcall GXInit()
       dword_CECB64 = 0;
       dword_CECB68 = 0;
       dword_CECB70 = 0;
-      dword_CECB50 = v2;
-      dword_CECB54 = v3;
-      dword_CECB6C = v4;
+      dword_CECB50 = gVertexColorBuffer;
+      dword_CECB54 = gVertexTextureBuffer;
+      dword_CECB6C = gIndexBuffer;
       return;
     }
   }
   OSPanic_nullsub("src\\Hap\\XBOX360\\gx.cpp", 0x3B03, aGxinitError_3, v0);
 }
-// C842: using guessed type int j_OSPanic_nullsub(_DWORD, _DWORD, const char *, ...);
-// CECB58: using guessed type int dword_CECB58;
-// CECB5C: using guessed type int dword_CECB5C;
-// CECB60: using guessed type int dword_CECB60;
-// CECB64: using guessed type int dword_CECB64;
-// CECB68: using guessed type int dword_CECB68;
-// CECB70: using guessed type int dword_CECB70;
-// CED68C: using guessed type int dword_CED68C;
-// CED690: using guessed type int dword_CED690;
 
 //======================================================================
 // D3D_resetWithAntiAliasing_538DD0
@@ -27914,7 +27312,7 @@ void __stdcall GXInit()
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-char __cdecl D3D_resetWithAntiAliasing_538DD0(UINT a1, UINT a2, UINT a3)
+char D3D_resetWithAntiAliasing_538DD0(UINT a1, UINT a2, UINT a3)
 {
   g_D3DPresentParams.BackBufferWidth = a1;
   g_D3DPresentParams.MultiSampleType = g_D3D_AntiAliasing;
@@ -27925,7 +27323,6 @@ char __cdecl D3D_resetWithAntiAliasing_538DD0(UINT a1, UINT a2, UINT a3)
   g_D3D_DeviceLost = 2;
   return 0;
 }
-// CECB14: using guessed type int g_D3D_DeviceLost;
 
 //======================================================================
 // HandleD3DDeviceReset
@@ -27935,9 +27332,9 @@ char __cdecl D3D_resetWithAntiAliasing_538DD0(UINT a1, UINT a2, UINT a3)
 //======================================================================
 void HandleD3DDeviceReset()
 {
-  DWORD v0; // esi
-  void *v1; // edi
-  tagRECT Rect; // [esp+8h] [ebp-14h] BYREF
+  DWORD v0;
+  void *v1;
+  tagRECT Rect;
 
   if ( (g_D3D_DeviceLost == 1 || g_D3D_DeviceLost == 2)
     && g_IDirect3DDevice9->lpVtbl->TestCooperativeLevel(g_IDirect3DDevice9) == 0x88760869 )
@@ -28005,9 +27402,6 @@ LABEL_11:
     }
   }
 }
-// 82B7AA: using guessed type char g_D3D_Fullscreen;
-// CECB14: using guessed type int g_D3D_DeviceLost;
-// CED6DA: using guessed type char byte_CED6DA;
 
 //======================================================================
 // get_D3D_Width
@@ -28019,7 +27413,6 @@ int *get_D3D_Width()
 {
   return &g_D3D_Width_1;
 }
-// CED9F4: using guessed type int g_D3D_Width_1;
 
 //======================================================================
 // D3D_SetupPresentationGlobals
@@ -28027,11 +27420,11 @@ int *get_D3D_Width()
 // 1.1.0 FO: 0x00539720 | RVA: 0x0053A320 | VA: 0x0093A320 | code: same
 // called by: D3D_SetupResolution, D3D_applyDisplayMode_539550, D3D_onWindowResize_539460, GXInit_Impl, wrap_D3D_SetupPresentationGlobals_5391C0
 //======================================================================
-void __cdecl D3D_SetupPresentationGlobals(int Width, int Height, UINT RefreshRate, UINT VSync, char a5)
+void D3D_SetupPresentationGlobals(int Width, int Height, UINT RefreshRate, UINT VSync, char a5)
 {
-  int height; // ecx
-  int v6; // eax
-  D3DDISPLAYMODE v7; // [esp+4h] [ebp-10h] BYREF
+  int height;
+  int v6;
+  D3DDISPLAYMODE v7;
 
   height = Height;
   if ( a5 )
@@ -28063,12 +27456,6 @@ void __cdecl D3D_SetupPresentationGlobals(int Width, int Height, UINT RefreshRat
   g_D3D_Width_3 = v6;
   g_D3D_Height_3 = height;
 }
-// CED728: using guessed type int g_D3D_Height_3;
-// CED72C: using guessed type int g_D3D_Width_3;
-// CED9F0: using guessed type int dwBackBufferWidth;
-// CED9F4: using guessed type int g_D3D_Width_1;
-// CED9F8: using guessed type int g_D3D_Height_1;
-// CEDA98: using guessed type int dwBackBufferHeight;
 
 //======================================================================
 // D3D_SetupResolution
@@ -28076,7 +27463,7 @@ void __cdecl D3D_SetupPresentationGlobals(int Width, int Height, UINT RefreshRat
 // 1.1.0 FO: 0x005397F0 | RVA: 0x0053A3F0 | VA: 0x0093A3F0 | code: same
 // called by: graphics_menu
 //======================================================================
-void __cdecl D3D_SetupResolution(UINT Width, UINT Height)
+void D3D_SetupResolution(UINT Width, UINT Height)
 {
   D3D_SetupPresentationGlobals(
     Width,
@@ -28085,7 +27472,6 @@ void __cdecl D3D_SetupResolution(UINT Width, UINT Height)
     g_D3DPresentParams.PresentationInterval,
     g_D3D_Fullscreen);
 }
-// 82B7AA: using guessed type char g_D3D_Fullscreen;
 
 //======================================================================
 // wrap_D3D_SetupPresentationGlobals_5391C0
@@ -28094,11 +27480,10 @@ void __cdecl D3D_SetupResolution(UINT Width, UINT Height)
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-void __cdecl wrap_D3D_SetupPresentationGlobals_5391C0(UINT a1, UINT a2, UINT RefreshRate)
+void wrap_D3D_SetupPresentationGlobals_5391C0(UINT Width, UINT Height, UINT RefreshRate)
 {
-  D3D_SetupPresentationGlobals(a1, a2, RefreshRate, g_D3DPresentParams.PresentationInterval, g_D3D_Fullscreen);
+  D3D_SetupPresentationGlobals(Width, Height, RefreshRate, g_D3DPresentParams.PresentationInterval, g_D3D_Fullscreen);
 }
-// 82B7AA: using guessed type char g_D3D_Fullscreen;
 
 //======================================================================
 // ConfigGetFullscreenState
@@ -28110,7 +27495,6 @@ char ConfigGetFullscreenState()
 {
   return g_D3D_Fullscreen;
 }
-// 82B7AA: using guessed type char g_D3D_Fullscreen;
 
 //======================================================================
 // ConfigGetVariableFramerate
@@ -28122,7 +27506,6 @@ int ConfigGetVariableFramerate()
 {
   return g_D3D_VariableFramerate;
 }
-// 82B7A0: using guessed type int g_D3D_VariableFramerate;
 
 //======================================================================
 // IsSubtitleOn
@@ -28134,7 +27517,6 @@ char IsSubtitleOn()
 {
   return g_D3D_Subtitle;
 }
-// 82B7AB: using guessed type char g_D3D_Subtitle;
 
 //======================================================================
 // ConfigSetSubtitleEnable
@@ -28142,12 +27524,11 @@ char IsSubtitleOn()
 // 1.1.0 FO: 0x005398A0 | RVA: 0x0053A4A0 | VA: 0x0093A4A0 | code: same
 // called by: graphics_menu
 //======================================================================
-char __cdecl ConfigSetSubtitleEnable(char a1)
+char ConfigSetSubtitleEnable(char a1)
 {
   g_D3D_Subtitle = a1;
   return a1;
 }
-// 82B7AB: using guessed type char g_D3D_Subtitle;
 
 //======================================================================
 // ConfigSetVariableFramerate
@@ -28155,12 +27536,11 @@ char __cdecl ConfigSetSubtitleEnable(char a1)
 // 1.1.0 FO: 0x005398B0 | RVA: 0x0053A4B0 | VA: 0x0093A4B0 | code: same
 // called by: graphics_menu
 //======================================================================
-int __cdecl ConfigSetVariableFramerate(int a1)
+int ConfigSetVariableFramerate(int a1)
 {
   g_D3D_VariableFramerate = a1;
   return a1;
 }
-// 82B7A0: using guessed type int g_D3D_VariableFramerate;
 
 //======================================================================
 // ConfigGetHDTextureState
@@ -28172,7 +27552,6 @@ int ConfigGetHDTextureState()
 {
   return g_D3D_UseHDTexture;
 }
-// CECB38: using guessed type int g_D3D_UseHDTexture;
 
 //======================================================================
 // getImagePackName
@@ -28182,14 +27561,13 @@ int ConfigGetHDTextureState()
 //======================================================================
 const char *getImagePackName()
 {
-  const char *packName; // eax
+  const char *packName;
 
   packName = "ImagePackHD";
   if ( !g_D3D_UseHDTexture )
     return "ImagePack";
   return packName;
 }
-// CECB38: using guessed type int g_D3D_UseHDTexture;
 
 //======================================================================
 // SetHDTextureMode
@@ -28198,15 +27576,14 @@ const char *getImagePackName()
 // name: LIKELY (was unnamed in the original listing)
 // called by: graphics_menu
 //======================================================================
-int __cdecl SetHDTextureMode(int a1)
+int SetHDTextureMode(int a1)
 {
-  int result; // eax
+  int result;
 
   result = a1;
   g_D3D_UseHDTexture = a1;
   return result;
 }
-// CECB38: using guessed type int g_D3D_UseHDTexture;
 
 //======================================================================
 // D3D_SetupAntiAliasing
@@ -28214,7 +27591,7 @@ int __cdecl SetHDTextureMode(int a1)
 // 1.1.0 FO: 0x00539900 | RVA: 0x0053A500 | VA: 0x0093A500 | code: same
 // called by: D3D_UpdateDisplaySettings, GXInit_Impl, Setup_D3D_AntiAliasing_And_BackBuffer
 //======================================================================
-char __cdecl D3D_SetupAntiAliasing(D3DMULTISAMPLE_TYPE a1, BOOL a2, char a3)
+char D3D_SetupAntiAliasing(D3DMULTISAMPLE_TYPE a1, BOOL a2, char a3)
 {
 LABEL_1:
   g_D3D_AntiAliasing = a1;
@@ -28285,7 +27662,6 @@ LABEL_7:
     }
   }
 }
-// CECB44: using guessed type int g_D3D_Adapter;
 
 //======================================================================
 // D3D_UpdateDisplaySettings
@@ -28296,7 +27672,7 @@ LABEL_7:
 //======================================================================
 UINT D3D_UpdateDisplaySettings()
 {
-  UINT result; // eax
+  UINT result;
 
   D3D_SetupAntiAliasing(--g_D3D_AntiAliasing, 0, 0);
   result = g_D3DPresentParams.BackBufferWidth;
@@ -28314,7 +27690,7 @@ UINT D3D_UpdateDisplaySettings()
 //======================================================================
 UINT Setup_D3D_AntiAliasing_And_BackBuffer()
 {
-  UINT result; // eax
+  UINT result;
 
   D3D_SetupAntiAliasing(++g_D3D_AntiAliasing, 0, 1);
   result = g_D3DPresentParams.BackBufferWidth;
@@ -28329,7 +27705,7 @@ UINT Setup_D3D_AntiAliasing_And_BackBuffer()
 // 1.1.0 FO: 0x00539A90 | RVA: 0x0053A690 | VA: 0x0093A690 | code: same
 // called by: nobody found
 //======================================================================
-int __cdecl _guard_icall_checks_enforced()
+int _guard_icall_checks_enforced()
 {
   return g_D3DPresentParams.PresentationInterval != 0x80000000;
 }
@@ -28366,7 +27742,7 @@ D3DMULTISAMPLE_TYPE ConfigGetAntiAliasing()
 //======================================================================
 void D3D_onWindowResize_539460()
 {
-  struct tagRECT Rect; // [esp+0h] [ebp-14h] BYREF
+  struct tagRECT Rect;
 
   Rect.left = 0;
   Rect.top = 0;
@@ -28388,7 +27764,6 @@ void D3D_onWindowResize_539460()
     g_D3DPresentParams.PresentationInterval,
     g_D3D_Fullscreen);
 }
-// 82B7AA: using guessed type char g_D3D_Fullscreen;
 
 //======================================================================
 // SetFullscreenMode
@@ -28397,12 +27772,11 @@ void D3D_onWindowResize_539460()
 // name: LIKELY (was unnamed in the original listing)
 // called by: graphics_menu
 //======================================================================
-void __cdecl SetFullscreenMode(char a1)
+void SetFullscreenMode(char a1)
 {
   if ( g_D3D_Fullscreen != a1 )
     ToggleFullscreen();
 }
-// 82B7AA: using guessed type char g_D3D_Fullscreen;
 
 //======================================================================
 // SetSubMenuActive
@@ -28410,12 +27784,11 @@ void __cdecl SetFullscreenMode(char a1)
 // 1.1.0 FO: 0x00539BB0 | RVA: 0x0053A7B0 | VA: 0x0093A7B0 | code: same
 // called by: GameTask, OptionScreen::move, titleMain
 //======================================================================
-char __cdecl SetSubMenuActive(char a1)
+char SetSubMenuActive(char a1)
 {
   g_SubMenuActive = a1;
   return a1;
 }
-// CECB40: using guessed type char g_SubMenuActive;
 
 //======================================================================
 // D3D_applyDisplayMode_539550
@@ -28424,7 +27797,7 @@ char __cdecl SetSubMenuActive(char a1)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-void __cdecl D3D_applyDisplayMode_539550(char a1)
+void D3D_applyDisplayMode_539550(char a1)
 {
   g_D3DPresentParams.PresentationInterval = a1 != 0 ? 1 : 0x80000000;
   D3D_SetupPresentationGlobals(
@@ -28434,7 +27807,6 @@ void __cdecl D3D_applyDisplayMode_539550(char a1)
     g_D3DPresentParams.PresentationInterval,
     g_D3D_Fullscreen);
 }
-// 82B7AA: using guessed type char g_D3D_Fullscreen;
 
 //======================================================================
 // D3D_SetupResolutionGlobals
@@ -28442,7 +27814,7 @@ void __cdecl D3D_applyDisplayMode_539550(char a1)
 // 1.1.0 FO: 0x00539C20 | RVA: 0x0053A820 | VA: 0x0093A820 | code: same
 // called by: nobody found
 //======================================================================
-UINT __cdecl D3D_SetupResolutionGlobals(UINT a1, UINT a2)
+UINT D3D_SetupResolutionGlobals(UINT a1, UINT a2)
 {
   g_D3D_ResolutionWidth = a1;
   g_D3D_ResolutionHeight = a2;
@@ -28455,9 +27827,9 @@ UINT __cdecl D3D_SetupResolutionGlobals(UINT a1, UINT a2)
 // 1.1.0 FO: 0x00539C50 | RVA: 0x0053A850 | VA: 0x0093A850 | code: same
 // called by: , ConfigReadINI, ConfigShadowQualityDecrement, ConfigShadowQualityIncrement
 //======================================================================
-int __cdecl D3D_SetupShadowQuality(int a1)
+int D3D_SetupShadowQuality(int a1)
 {
-  int result; // eax
+  int result;
 
   result = a1;
   g_ShadowQuality = a1;
@@ -28486,9 +27858,6 @@ int __cdecl D3D_SetupShadowQuality(int a1)
   }
   return result;
 }
-// 82BB3C: using guessed type int g_ShadowWidth;
-// 82BB40: using guessed type int g_ShadowHeight;
-// CED618: using guessed type int g_ShadowQuality;
 
 //======================================================================
 // ConfigShadowQualityDecrement
@@ -28502,7 +27871,6 @@ int ConfigShadowQualityDecrement()
     g_ShadowQuality = 2;
   return D3D_SetupShadowQuality(g_ShadowQuality);
 }
-// CED618: using guessed type int g_ShadowQuality;
 
 //======================================================================
 // ConfigShadowQualityIncrement
@@ -28512,7 +27880,7 @@ int ConfigShadowQualityDecrement()
 //======================================================================
 int ConfigShadowQualityIncrement()
 {
-  int v0; // eax
+  int v0;
 
   v0 = g_ShadowQuality + 1;
   g_ShadowQuality = v0;
@@ -28523,7 +27891,6 @@ int ConfigShadowQualityIncrement()
   }
   return D3D_SetupShadowQuality(v0);
 }
-// CED618: using guessed type int g_ShadowQuality;
 
 //======================================================================
 // ConfigGetShadowQuality
@@ -28535,7 +27902,6 @@ int ConfigGetShadowQuality()
 {
   return g_ShadowQuality;
 }
-// CED618: using guessed type int g_ShadowQuality;
 
 //======================================================================
 // ConfigGetShadowWidth
@@ -28547,7 +27913,6 @@ int ConfigGetShadowWidth()
 {
   return g_ShadowWidth;
 }
-// 82BB3C: using guessed type int g_ShadowWidth;
 
 //======================================================================
 // ConfigGetShadowHeight
@@ -28559,7 +27924,6 @@ int ConfigGetShadowHeight()
 {
   return g_ShadowHeight;
 }
-// 82BB40: using guessed type int g_ShadowHeight;
 
 //======================================================================
 // GetAnisotropyLevel
@@ -28572,7 +27936,6 @@ int GetAnisotropyLevel()
 {
   return g_D3D_Anisotropy;
 }
-// CECB34: using guessed type int g_D3D_Anisotropy;
 
 //======================================================================
 // SetFloatValues
@@ -28580,13 +27943,11 @@ int GetAnisotropyLevel()
 // 1.1.0 FO: 0x00539D70 | RVA: 0x0053A970 | VA: 0x0093A970 | code: same
 // called by: InitializeGameState, call_SetFloatValues_33F510
 //======================================================================
-void __cdecl SetFloatValues(float a1, float a2)
+void SetFloatValues(float a1, float a2)
 {
   flt_82C1F0 = a1;
   flt_82C1F4 = a2;
 }
-// 82C1F0: using guessed type float flt_82C1F0;
-// 82C1F4: using guessed type float flt_82C1F4;
 
 //======================================================================
 // GXExt_ScreenFlipBuffers_Impl
@@ -28596,34 +27957,34 @@ void __cdecl SetFloatValues(float a1, float a2)
 //======================================================================
 HRESULT GXExt_ScreenFlipBuffers_Impl()
 {
-  IDirect3DVertexBuffer9 *v0; // edx
-  IDirect3DVertexBuffer9 *v1; // ecx
-  IDirect3DIndexBuffer9 *v2; // edx
+  IDirect3DVertexBuffer9 *gVertexNormalBuffer;
+  IDirect3DVertexBuffer9 *gVertexCoordBuffer;
+  IDirect3DIndexBuffer9 *gIndexBuffer;
   HRESULT (__stdcall *Lock)(IDirect3DVertexBuffer9 *, UINT, UINT, void **, DWORD); // eax
   struct IDirect3DDevice9Vtbl *lpVtbl; // ecx
   float v6; // [esp+4h] [ebp-4h] BYREF
 
-  v0 = g_VertexNormalBuffer[dword_CECB58];
+  gVertexNormalBuffer = g_VertexNormalBuffer[dword_CECB58];
   flt_CECB74 = flt_82C1F0;
-  v1 = g_VertexCoordBuffer[dword_CECB58];
-  Direct3DVertexBuffer9 = v0;
+  gVertexCoordBuffer = g_VertexCoordBuffer[dword_CECB58];
+  Direct3DVertexBuffer9 = gVertexNormalBuffer;
   flt_CECB78 = flt_82C1F4;
   dword_CECB50 = g_VertexColorBuffer[dword_CECB58];
   dword_CECB54 = g_VertexTextureBuffer[dword_CECB58];
-  v2 = g_IndexBuffer[dword_CECB58];
+  gIndexBuffer = g_IndexBuffer[dword_CECB58];
   dword_CED68C = 0;
   dword_CED690 = 0;
-  dword_CECB48 = v1;
-  dword_CECB6C = v2;
+  dword_CECB48 = gVertexCoordBuffer;
+  dword_CECB6C = gIndexBuffer;
   if ( ++dword_CECB58 >= 2 )
     dword_CECB58 = 0;
-  Lock = v1->lpVtbl->Lock;
+  Lock = gVertexCoordBuffer->lpVtbl->Lock;
   dword_CECB5C = 0;
   dword_CECB60 = 0;
   dword_CECB64 = 0;
   dword_CECB68 = 0;
   dword_CECB70 = 0;
-  Lock(v1, 0, 0, (void **)&v6, 0x2000);
+  Lock(gVertexCoordBuffer, 0, 0, (void **)&v6, 0x2000);
   dword_CECB48->lpVtbl->Unlock(dword_CECB48);
   Direct3DVertexBuffer9->lpVtbl->Lock(Direct3DVertexBuffer9, 0, 0, (void **)&v6, 0x2000);
   Direct3DVertexBuffer9->lpVtbl->Unlock(Direct3DVertexBuffer9);
@@ -28641,20 +28002,6 @@ HRESULT GXExt_ScreenFlipBuffers_Impl()
   v6 = 0.0;
   return lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_SLOPESCALEDEPTHBIAS, COERCE_DWORD(0.0));
 }
-// 82C1F0: using guessed type float flt_82C1F0;
-// 82C1F4: using guessed type float flt_82C1F4;
-// CECB14: using guessed type int g_D3D_DeviceLost;
-// CECB58: using guessed type int dword_CECB58;
-// CECB5C: using guessed type int dword_CECB5C;
-// CECB60: using guessed type int dword_CECB60;
-// CECB64: using guessed type int dword_CECB64;
-// CECB68: using guessed type int dword_CECB68;
-// CECB70: using guessed type int dword_CECB70;
-// CECB74: using guessed type float flt_CECB74;
-// CECB78: using guessed type float flt_CECB78;
-// CED65B: using guessed type char g_D3DFlipNumber;
-// CED68C: using guessed type int dword_CED68C;
-// CED690: using guessed type int dword_CED690;
 
 //======================================================================
 // GXSetDrawSyncCallback_nullsub
@@ -28673,7 +28020,7 @@ int GXSetDrawSyncCallback_nullsub()
 // 1.1.0 FO: 0x0053A000 | RVA: 0x0053AC00 | VA: 0x0093AC00 | code: same
 // called by: ClothTexSetUp, Esp08_Trans, Esp08_TransShimmer, Esp18_Trans, EspCommonTrans, EspCommonTransShimmer, Espgen45_TransSub, GlobalIlmTexInit (+9 more)
 //======================================================================
-TEXDescriptor *__cdecl TEXGet(TEXPalette *pal, uint32_t id)
+TEXDescriptor *TEXGet(TEXPalette *pal, uint32_t id)
 {
   return (TEXDescriptor *)(pal->offset_8 + 8 * id);
 }
@@ -28687,7 +28034,7 @@ TEXDescriptor *__cdecl TEXGet(TEXPalette *pal, uint32_t id)
 //======================================================================
 int sub_5399C0()
 {
-  int result; // eax
+  int result;
 
   result = 0x100;
   flt_CBD8F4 = 0.0;
@@ -28733,47 +28080,6 @@ int sub_5399C0()
   dword_CBD91C = 0;
   return result;
 }
-// 87D750: using guessed type int dword_87D750;
-// 87D88C: using guessed type int dword_87D88C;
-// CBD89C: using guessed type int dword_CBD89C;
-// CBD8A0: using guessed type int dword_CBD8A0;
-// CBD8A4: using guessed type int dword_CBD8A4;
-// CBD8E8: using guessed type float flt_CBD8E8;
-// CBD8EC: using guessed type float flt_CBD8EC[];
-// CBD8F0: using guessed type float flt_CBD8F0;
-// CBD8F4: using guessed type float flt_CBD8F4;
-// CBD90C: using guessed type float flt_CBD90C;
-// CBD910: using guessed type float flt_CBD910;
-// CBD914: using guessed type float flt_CBD914;
-// CBD918: using guessed type float flt_CBD918;
-// CBD91C: using guessed type int dword_CBD91C;
-// CBDD38: using guessed type int dword_CBDD38;
-// CC69E0: using guessed type int dword_CC69E0;
-// CC69E4: using guessed type int dword_CC69E4;
-// CC6BEC: using guessed type int dword_CC6BEC;
-// CC70A4: using guessed type int dword_CC70A4;
-// CC70A8: using guessed type int dword_CC70A8;
-// CC70AC: using guessed type int dword_CC70AC;
-// CC7158: using guessed type int dword_CC7158;
-// CC7244: using guessed type int dword_CC7244;
-// CC728C: using guessed type int dword_CC728C;
-// CC7474: using guessed type int dword_CC7474;
-// CC7484: using guessed type int dword_CC7484;
-// CC760C: using guessed type int dword_CC760C;
-// CC7774: using guessed type int dword_CC7774;
-// CC778C: using guessed type int dword_CC778C;
-// CC7CD0: using guessed type int dword_CC7CD0;
-// CC7CD4: using guessed type int dword_CC7CD4;
-// CC7F44: using guessed type int dword_CC7F44;
-// CC7FD8: using guessed type float flt_CC7FD8;
-// CC7FDC: using guessed type float flt_CC7FDC;
-// CC7FE0: using guessed type float flt_CC7FE0;
-// CC7FE4: using guessed type float flt_CC7FE4;
-// CC7FF0: using guessed type int dword_CC7FF0;
-// CC7FFC: using guessed type int dword_CC7FFC;
-// CC8004: using guessed type int dword_CC8004;
-// CEC558: using guessed type int dword_CEC558;
-// CEC55C: using guessed type int dword_CEC55C;
 
 //======================================================================
 // Set_Global_CC7CD0_Value
@@ -28782,15 +28088,14 @@ int sub_5399C0()
 // name: LIKELY (was unnamed in the original listing)
 // called by: wrap_Set_Global_CC7CD0_Value_553AB0
 //======================================================================
-int __cdecl Set_Global_CC7CD0_Value(int a1)
+int Set_Global_CC7CD0_Value(int a1)
 {
-  int result; // eax
+  int result;
 
   result = a1;
   dword_CC7CD0 = a1;
   return result;
 }
-// CC7CD0: using guessed type int dword_CC7CD0;
 
 //======================================================================
 // SetTextureStageFlags
@@ -28799,9 +28104,9 @@ int __cdecl Set_Global_CC7CD0_Value(int a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: wrap_SetTextureStageFlags_553610
 //======================================================================
-int __cdecl SetTextureStageFlags(int a1)
+int SetTextureStageFlags(int a1)
 {
-  int result; // eax
+  int result;
 
   dword_CC7484 = a1;
   result = a1 - 2;
@@ -28844,8 +28149,6 @@ int __cdecl SetTextureStageFlags(int a1)
   }
   return result;
 }
-// CBD91C: using guessed type int dword_CBD91C;
-// CC7484: using guessed type int dword_CC7484;
 
 //======================================================================
 // SetActiveTexCoordIndex
@@ -28854,9 +28157,9 @@ int __cdecl SetTextureStageFlags(int a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: wrap_SetActiveTexCoordIndex_553810
 //======================================================================
-int __cdecl SetActiveTexCoordIndex(int a1)
+int SetActiveTexCoordIndex(int a1)
 {
-  int result; // eax
+  int result;
 
   result = a1 - 0x1E;
   switch ( a1 )
@@ -28896,7 +28199,6 @@ int __cdecl SetActiveTexCoordIndex(int a1)
   }
   return result;
 }
-// CC7F44: using guessed type int dword_CC7F44;
 
 //======================================================================
 // SetIndexFromValue
@@ -28905,9 +28207,9 @@ int __cdecl SetActiveTexCoordIndex(int a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: wrap_SetIndexFromValue_553690
 //======================================================================
-int __cdecl SetIndexFromValue(int a1)
+int SetIndexFromValue(int a1)
 {
-  int result; // eax
+  int result;
 
   result = a1 - 0x1E;
   switch ( a1 )
@@ -28947,7 +28249,6 @@ int __cdecl SetIndexFromValue(int a1)
   }
   return result;
 }
-// 87D750: using guessed type int dword_87D750;
 
 //======================================================================
 // SetIndexFromValue3
@@ -28956,9 +28257,9 @@ int __cdecl SetIndexFromValue(int a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: wrap_SetIndexFromValue3_553930
 //======================================================================
-int __cdecl SetIndexFromValue3(int a1)
+int SetIndexFromValue3(int a1)
 {
-  int result; // eax
+  int result;
 
   result = a1 - 0x1E;
   switch ( a1 )
@@ -28998,7 +28299,6 @@ int __cdecl SetIndexFromValue3(int a1)
   }
   return result;
 }
-// CBD8A0: using guessed type int dword_CBD8A0;
 
 //======================================================================
 // Graphics_Parameter_53B1D0
@@ -29007,9 +28307,9 @@ int __cdecl SetIndexFromValue3(int a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: wrap_Graphics_Parameter_53B1D0_553950
 //======================================================================
-int __cdecl Graphics_Parameter_53B1D0(int a1)
+int Graphics_Parameter_53B1D0(int a1)
 {
-  int result; // eax
+  int result;
 
   result = a1 - 0x1E;
   switch ( a1 )
@@ -29049,7 +28349,6 @@ int __cdecl Graphics_Parameter_53B1D0(int a1)
   }
   return result;
 }
-// CC8004: using guessed type int dword_CC8004;
 
 //======================================================================
 // Map_Value_To_Global_Index
@@ -29058,9 +28357,9 @@ int __cdecl Graphics_Parameter_53B1D0(int a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: wrap_Map_Value_To_Global_Index_553A30
 //======================================================================
-int __cdecl Map_Value_To_Global_Index(int a1)
+int Map_Value_To_Global_Index(int a1)
 {
-  int result; // eax
+  int result;
 
   result = a1 - 0x1E;
   switch ( a1 )
@@ -29100,7 +28399,6 @@ int __cdecl Map_Value_To_Global_Index(int a1)
   }
   return result;
 }
-// CC778C: using guessed type int dword_CC778C;
 
 //======================================================================
 // SetIndexFromValue2
@@ -29109,9 +28407,9 @@ int __cdecl Map_Value_To_Global_Index(int a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: wrap_SetIndexFromValue2_553730
 //======================================================================
-int __cdecl SetIndexFromValue2(int a1)
+int SetIndexFromValue2(int a1)
 {
-  int result; // eax
+  int result;
 
   result = a1 - 0x1E;
   switch ( a1 )
@@ -29151,7 +28449,6 @@ int __cdecl SetIndexFromValue2(int a1)
   }
   return result;
 }
-// CC7158: using guessed type int dword_CC7158;
 
 //======================================================================
 // MapValueToIndex
@@ -29160,9 +28457,9 @@ int __cdecl SetIndexFromValue2(int a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: wrap_MapValueToIndex_5539F0
 //======================================================================
-int __cdecl MapValueToIndex(int a1)
+int MapValueToIndex(int a1)
 {
-  int result; // eax
+  int result;
 
   result = a1 - 0x1E;
   switch ( a1 )
@@ -29202,7 +28499,6 @@ int __cdecl MapValueToIndex(int a1)
   }
   return result;
 }
-// CC7FFC: using guessed type int dword_CC7FFC;
 
 //======================================================================
 // SetGlobalParameter
@@ -29211,15 +28507,14 @@ int __cdecl MapValueToIndex(int a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: wrap_SetGlobalParameter_5536B0
 //======================================================================
-int __cdecl SetGlobalParameter(int a1)
+int SetGlobalParameter(int a1)
 {
-  int result; // eax
+  int result;
 
   result = a1;
   dword_CBD89C = a1;
   return result;
 }
-// CBD89C: using guessed type int dword_CBD89C;
 
 //======================================================================
 // Set_Global_CEC55C_Value
@@ -29228,15 +28523,14 @@ int __cdecl SetGlobalParameter(int a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: wrap_Set_Global_CEC55C_Value_553770
 //======================================================================
-int __cdecl Set_Global_CEC55C_Value(int a1)
+int Set_Global_CEC55C_Value(int a1)
 {
-  int result; // eax
+  int result;
 
   result = a1;
   dword_CEC55C = a1;
   return result;
 }
-// CEC55C: using guessed type int dword_CEC55C;
 
 //======================================================================
 // SetGraphicsParameter
@@ -29244,12 +28538,11 @@ int __cdecl Set_Global_CEC55C_Value(int a1)
 // 1.1.0 FO: 0x0053AA70 | RVA: 0x0053B670 | VA: 0x0093B670 | code: same
 // called by: wrap_SetGraphicsParameter_553970
 //======================================================================
-int __cdecl SetGraphicsParameter(int a1)
+int SetGraphicsParameter(int a1)
 {
   dword_CC728C = a1;
   return a1;
 }
-// CC728C: using guessed type int dword_CC728C;
 
 //======================================================================
 // SetGlobalA4
@@ -29258,15 +28551,14 @@ int __cdecl SetGraphicsParameter(int a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: wrap_SetGlobalA4_553990
 //======================================================================
-int __cdecl SetGlobalA4(int a1)
+int SetGlobalA4(int a1)
 {
-  int result; // eax
+  int result;
 
   result = a1;
   dword_CC70A4 = a1;
   return result;
 }
-// CC70A4: using guessed type int dword_CC70A4;
 
 //======================================================================
 // SetGraphicsState
@@ -29274,15 +28566,14 @@ int __cdecl SetGlobalA4(int a1)
 // 1.1.0 FO: 0x0053AA90 | RVA: 0x0053B690 | VA: 0x0093B690 | code: same
 // called by: wrap_SetGraphicsState_553830
 //======================================================================
-int __cdecl SetGraphicsState(int state)
+int SetGraphicsState(int state)
 {
-  int result; // eax
+  int result;
 
   result = state;
   dword_CC69E4 = state;
   return result;
 }
-// CC69E4: using guessed type int dword_CC69E4;
 
 //======================================================================
 // SetGlobalVariable_CC6BEC
@@ -29290,12 +28581,11 @@ int __cdecl SetGraphicsState(int state)
 // 1.1.0 FO: 0x0053AAA0 | RVA: 0x0053B6A0 | VA: 0x0093B6A0 | code: same
 // called by: wrap_SetGlobalVariable_CC6BEC_553850
 //======================================================================
-int __cdecl SetGlobalVariable_CC6BEC(int a1)
+int SetGlobalVariable_CC6BEC(int a1)
 {
   dword_CC6BEC = a1;
   return a1;
 }
-// CC6BEC: using guessed type int dword_CC6BEC;
 
 //======================================================================
 // SetDeviceValue
@@ -29304,15 +28594,14 @@ int __cdecl SetGlobalVariable_CC6BEC(int a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: wrap_SetDeviceValue_553870
 //======================================================================
-int __cdecl SetDeviceValue(int a1)
+int SetDeviceValue(int a1)
 {
-  int result; // eax
+  int result;
 
   result = a1;
   dword_87D88C = a1;
   return result;
 }
-// 87D88C: using guessed type int dword_87D88C;
 
 //======================================================================
 // SetRenderState
@@ -29320,15 +28609,14 @@ int __cdecl SetDeviceValue(int a1)
 // 1.1.0 FO: 0x0053AAC0 | RVA: 0x0053B6C0 | VA: 0x0093B6C0 | code: same
 // called by: D3D_RenderStateInit_Unused, D3D_setSlopeScaleDepthBias_52D410, DrawBloom, DrawColorModification, DrawMotionblur, GXCallDisplayList_Impl, GXExt_D3DSetRenderState, GXExt_ScreenFlipBuffers_Impl (+13 more)
 //======================================================================
-int __cdecl SetRenderState(int state)
+int SetRenderState(int state)
 {
-  int result; // eax
+  int result;
 
   result = state;
   dword_CBDD38 = state;
   return result;
 }
-// CBDD38: using guessed type int dword_CBDD38;
 
 //======================================================================
 // Set_Graphics_Parameter_53B6D0
@@ -29336,15 +28624,14 @@ int __cdecl SetRenderState(int state)
 // 1.1.0 FO: 0x0053AAD0 | RVA: 0x0053B6D0 | VA: 0x0093B6D0 | code: same
 // called by: wrap_Set_Graphics_Parameter_53B6D0_553A70
 //======================================================================
-int __cdecl Set_Graphics_Parameter_53B6D0(int a1)
+int Set_Graphics_Parameter_53B6D0(int a1)
 {
-  int result; // eax
+  int result;
 
   result = a1;
   dword_CC7244 = a1;
   return result;
 }
-// CC7244: using guessed type int dword_CC7244;
 
 //======================================================================
 // SetShaderIndex
@@ -29353,15 +28640,14 @@ int __cdecl Set_Graphics_Parameter_53B6D0(int a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: wrap_SetShaderIndex_553A90
 //======================================================================
-int __cdecl SetShaderIndex(int a1)
+int SetShaderIndex(int a1)
 {
-  int result; // eax
+  int result;
 
   result = a1;
   dword_CC7FF0 = a1;
   return result;
 }
-// CC7FF0: using guessed type int dword_CC7FF0;
 
 //======================================================================
 // SetLightingState
@@ -29370,17 +28656,15 @@ int __cdecl SetShaderIndex(int a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: wrap_SetLightingState_553A10
 //======================================================================
-int __cdecl SetLightingState(int a1)
+int SetLightingState(int a1)
 {
-  int result; // eax
+  int result;
 
   result = a1;
   dword_CC69E0 = a1;
   dword_CC760C = 1;
   return result;
 }
-// CC69E0: using guessed type int dword_CC69E0;
-// CC760C: using guessed type int dword_CC760C;
 
 //======================================================================
 // Set_Graphics_Global_53B710
@@ -29389,17 +28673,15 @@ int __cdecl SetLightingState(int a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: wrap_Set_Graphics_Global_53B710_5536F0
 //======================================================================
-int __cdecl Set_Graphics_Global_53B710(int a1)
+int Set_Graphics_Global_53B710(int a1)
 {
-  int result; // eax
+  int result;
 
   result = a1;
   dword_CC69E0 = a1;
   dword_CC760C = 0;
   return result;
 }
-// CC69E0: using guessed type int dword_CC69E0;
-// CC760C: using guessed type int dword_CC760C;
 
 //======================================================================
 // SetGfxParameter
@@ -29407,15 +28689,14 @@ int __cdecl Set_Graphics_Global_53B710(int a1)
 // 1.1.0 FO: 0x0053AB30 | RVA: 0x0053B730 | VA: 0x0093B730 | code: same
 // called by: wrap_SetGfxParameter_553650
 //======================================================================
-int __cdecl SetGfxParameter(int param)
+int SetGfxParameter(int param)
 {
-  int result; // eax
+  int result;
 
   result = param;
   dword_CBD8A4 = param;
   return result;
 }
-// CBD8A4: using guessed type int dword_CBD8A4;
 
 //======================================================================
 // Set_Graphics_Global_53B740
@@ -29423,15 +28704,14 @@ int __cdecl SetGfxParameter(int param)
 // 1.1.0 FO: 0x0053AB40 | RVA: 0x0053B740 | VA: 0x0093B740 | code: same
 // called by: wrap_Set_Graphics_Global_53B740_553750
 //======================================================================
-int __cdecl Set_Graphics_Global_53B740(int a1)
+int Set_Graphics_Global_53B740(int a1)
 {
-  int result; // eax
+  int result;
 
   result = a1;
   dword_CC70AC = a1;
   return result;
 }
-// CC70AC: using guessed type int dword_CC70AC;
 
 //======================================================================
 // Set_Global_Int_Value
@@ -29440,15 +28720,14 @@ int __cdecl Set_Graphics_Global_53B740(int a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: wrap_Set_Global_Int_Value_553670
 //======================================================================
-int __cdecl Set_Global_Int_Value(int a1)
+int Set_Global_Int_Value(int a1)
 {
-  int result; // eax
+  int result;
 
   result = a1;
   dword_CC7774 = a1;
   return result;
 }
-// CC7774: using guessed type int dword_CC7774;
 
 //======================================================================
 // SetGlobalValue
@@ -29456,15 +28735,14 @@ int __cdecl Set_Global_Int_Value(int a1)
 // 1.1.0 FO: 0x0053AB60 | RVA: 0x0053B760 | VA: 0x0093B760 | code: same
 // called by: wrap_SetGlobalValue_5536D0
 //======================================================================
-int __cdecl SetGlobalValue(int value)
+int SetGlobalValue(int value)
 {
-  int result; // eax
+  int result;
 
   result = value;
   dword_CC7CD4 = value;
   return result;
 }
-// CC7CD4: using guessed type int dword_CC7CD4;
 
 //======================================================================
 // Set_Global_Value_53B770
@@ -29473,15 +28751,14 @@ int __cdecl SetGlobalValue(int value)
 // name: LIKELY (was unnamed in the original listing)
 // called by: wrap_Set_Global_Value_53B770_5538D0
 //======================================================================
-int __cdecl Set_Global_Value_53B770(int a1)
+int Set_Global_Value_53B770(int a1)
 {
-  int result; // eax
+  int result;
 
   result = a1;
   dword_CEC558 = a1;
   return result;
 }
-// CEC558: using guessed type int dword_CEC558;
 
 //======================================================================
 // SetDwordValue
@@ -29490,15 +28767,14 @@ int __cdecl Set_Global_Value_53B770(int a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: wrap_SetDwordValue_553790
 //======================================================================
-int __cdecl SetDwordValue(int a1)
+int SetDwordValue(int a1)
 {
-  int result; // eax
+  int result;
 
   result = a1;
   dword_CC7474 = a1;
   return result;
 }
-// CC7474: using guessed type int dword_CC7474;
 
 //======================================================================
 // SetGlobalVar
@@ -29506,12 +28782,11 @@ int __cdecl SetDwordValue(int a1)
 // 1.1.0 FO: 0x0053AB90 | RVA: 0x0053B790 | VA: 0x0093B790 | code: same
 // called by: wrap_SetGlobalVar_5539B0
 //======================================================================
-int __cdecl SetGlobalVar(int a1)
+int SetGlobalVar(int a1)
 {
   dword_CC70A8 = a1;
   return a1;
 }
-// CC70A8: using guessed type int dword_CC70A8;
 
 //======================================================================
 // SetRenderMode
@@ -29519,10 +28794,10 @@ int __cdecl SetGlobalVar(int a1)
 // 1.1.0 FO: 0x0053ABA0 | RVA: 0x0053B7A0 | VA: 0x0093B7A0 | code: same
 // called by: wrap_SetRenderMode_5538F0
 //======================================================================
-int __cdecl SetRenderMode(int mode)
+int SetRenderMode(int mode)
 {
-  int result; // eax
-  _DWORD modeFlags[3]; // [esp+0h] [ebp-10h]
+  int result;
+  uint32_t modeFlags[3];
 
   result = mode;
   modeFlags[0] = 0x20000;
@@ -29532,8 +28807,6 @@ int __cdecl SetRenderMode(int mode)
   flt_CBD8F0 = (double)mode * 15.0;
   return result;
 }
-// CBD8F0: using guessed type float flt_CBD8F0;
-// CBD91C: using guessed type int dword_CBD91C;
 
 //======================================================================
 // SetLightingMode
@@ -29541,11 +28814,11 @@ int __cdecl SetRenderMode(int mode)
 // 1.1.0 FO: 0x0053AC10 | RVA: 0x0053B810 | VA: 0x0093B810 | code: same
 // called by: wrap_SetLightingMode_5537B0
 //======================================================================
-int __cdecl SetLightingMode(int lightMode)
+int SetLightingMode(int lightMode)
 {
-  int result; // eax
-  _DWORD lightFlags[4]; // [esp+0h] [ebp-24h]
-  float lightValues[4]; // [esp+10h] [ebp-14h]
+  int result;
+  uint32_t lightFlags[4];
+  float lightValues[4];
 
   lightValues[0] = 0.0;
   lightFlags[0] = 1;
@@ -29560,8 +28833,6 @@ int __cdecl SetLightingMode(int lightMode)
   dword_CBD91C |= result;
   return result;
 }
-// CBD90C: using guessed type float flt_CBD90C;
-// CBD91C: using guessed type int dword_CBD91C;
 
 //======================================================================
 // SetAudioParameterByIndex
@@ -29570,12 +28841,12 @@ int __cdecl SetLightingMode(int lightMode)
 // name: LIKELY (was unnamed in the original listing)
 // called by: wrap_SetAudioParameterByIndex_5539D0
 //======================================================================
-int __cdecl SetAudioParameterByIndex(int a1)
+int SetAudioParameterByIndex(int a1)
 {
-  double v1; // st7
-  int result; // eax
-  _DWORD v3[4]; // [esp+0h] [ebp-24h]
-  float v4[4]; // [esp+10h] [ebp-14h]
+  double v1;
+  int result;
+  uint32_t v3[4];
+  float v4[4];
 
   v4[0] = 5.0;
   v3[0] = 0x20;
@@ -29591,35 +28862,31 @@ int __cdecl SetAudioParameterByIndex(int a1)
   flt_CBD910 = v1;
   return result;
 }
-// CBD910: using guessed type float flt_CBD910;
-// CBD91C: using guessed type int dword_CBD91C;
 
 //======================================================================
 // SetGraphicsMode
 // FO: 0x00539AD0 | RVA: 0x0053A6D0 | VA: 0x0093A6D0 | address: VERIFIED
 // 1.1.0 FO: 0x0053AD40 | RVA: 0x0053B940 | VA: 0x0093B940 | code: same
 // called by: call_SetGraphicsMode_553630
+// call: __stdcall
 //======================================================================
-int __stdcall SetGraphicsMode(HDC hdc, int iMode)
+int SetGraphicsMode(HDC hdc, int iMode)
 {
-  int result; // eax
-  _DWORD modeValues[2]; // [esp+0h] [ebp-10h]
-  float v4[2]; // [esp+8h] [ebp-8h]
+  int result;
+  uint32_t modeValues[2];
+  float v4[2];
 
   v4[0] = 0.0;
   modeValues[0] = 0x100;
   modeValues[1] = 0x200;
   v4[1] = 30.0;
-  flt_CBD914 = v4[(_DWORD)hdc];
-  result = modeValues[(_DWORD)hdc];
-  flt_CBD8EC[0] = v4[(_DWORD)hdc];
+  flt_CBD914 = v4[(uint32_t)hdc];
+  result = modeValues[(uint32_t)hdc];
+  flt_CBD8EC[0] = v4[(uint32_t)hdc];
   dword_CBD91C |= result;
   return result;
 }
 // 53B940: inconsistent function type and number of purged bytes
-// CBD8EC: using guessed type float flt_CBD8EC[];
-// CBD914: using guessed type float flt_CBD914;
-// CBD91C: using guessed type int dword_CBD91C;
 
 //======================================================================
 // SetRenderParameters
@@ -29628,11 +28895,11 @@ int __stdcall SetGraphicsMode(HDC hdc, int iMode)
 // name: LIKELY (was unnamed in the original listing)
 // called by: wrap_SetRenderParameters_553710
 //======================================================================
-int __cdecl SetRenderParameters(int a1)
+int SetRenderParameters(int a1)
 {
-  int result; // eax
-  _DWORD v2[2]; // [esp+0h] [ebp-10h]
-  float v3[2]; // [esp+8h] [ebp-8h]
+  int result;
+  uint32_t v2[2];
+  float v3[2];
 
   v3[0] = 0.0;
   v2[0] = 0x400;
@@ -29644,9 +28911,6 @@ int __cdecl SetRenderParameters(int a1)
   dword_CBD91C |= result;
   return result;
 }
-// CBD8E8: using guessed type float flt_CBD8E8;
-// CBD918: using guessed type float flt_CBD918;
-// CBD91C: using guessed type int dword_CBD91C;
 
 //======================================================================
 // Set_Fog_Parameters_By_Index
@@ -29655,13 +28919,13 @@ int __cdecl SetRenderParameters(int a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: wrap_Set_Fog_Parameters_By_Index_5537D0
 //======================================================================
-int __cdecl Set_Fog_Parameters_By_Index(int a1)
+int Set_Fog_Parameters_By_Index(int a1)
 {
-  int result; // eax
-  unsigned int v2; // ecx
-  double v3; // st7
-  _DWORD v4[4]; // [esp+0h] [ebp-24h]
-  float v5[4]; // [esp+10h] [ebp-14h]
+  int result;
+  uint32_t v2;
+  double v3;
+  uint32_t v4[4];
+  float v5[4];
 
   result = a1;
   v5[0] = 0.0;
@@ -29678,8 +28942,6 @@ int __cdecl Set_Fog_Parameters_By_Index(int a1)
   flt_CC7FD8 = v3;
   return result;
 }
-// CBD91C: using guessed type int dword_CBD91C;
-// CC7FD8: using guessed type float flt_CC7FD8;
 
 //======================================================================
 // SetGraphicsMode2
@@ -29687,11 +28949,11 @@ int __cdecl Set_Fog_Parameters_By_Index(int a1)
 // 1.1.0 FO: 0x0053AEA0 | RVA: 0x0053BAA0 | VA: 0x0093BAA0 | code: same
 // called by: wrap_SetGraphicsMode2_5537F0
 //======================================================================
-int __cdecl SetGraphicsMode2(int a1)
+int SetGraphicsMode2(int a1)
 {
-  int result; // eax
-  _DWORD v2[2]; // [esp+0h] [ebp-10h]
-  float v3[2]; // [esp+8h] [ebp-8h]
+  int result;
+  uint32_t v2[2];
+  float v3[2];
 
   v3[0] = 0.0;
   v2[0] = 0;
@@ -29702,8 +28964,6 @@ int __cdecl SetGraphicsMode2(int a1)
   dword_CBD91C |= result;
   return result;
 }
-// CBD91C: using guessed type int dword_CBD91C;
-// CC7FDC: using guessed type float flt_CC7FDC;
 
 //======================================================================
 // SetGlobalFloat
@@ -29712,11 +28972,10 @@ int __cdecl SetGraphicsMode2(int a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: wrap_SetGlobalFloat_5538B0
 //======================================================================
-void __cdecl SetGlobalFloat(float a1)
+void SetGlobalFloat(float a1)
 {
   flt_CC7FE0 = a1;
 }
-// CC7FE0: using guessed type float flt_CC7FE0;
 
 //======================================================================
 // SetRenderScale
@@ -29725,11 +28984,10 @@ void __cdecl SetGlobalFloat(float a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: wrap_SetRenderScale_553A50
 //======================================================================
-void __cdecl SetRenderScale(float a1)
+void SetRenderScale(float a1)
 {
   flt_CC7240 = a1;
 }
-// CC7240: using guessed type float flt_CC7240;
 
 //======================================================================
 // Set_Global_Float_From_Int
@@ -29738,11 +28996,10 @@ void __cdecl SetRenderScale(float a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: wrap_Set_Global_Float_From_Int_553910
 //======================================================================
-void __cdecl Set_Global_Float_From_Int(int a1)
+void Set_Global_Float_From_Int(int a1)
 {
   flt_CC7FE4 = (float)a1;
 }
-// CC7FE4: using guessed type float flt_CC7FE4;
 
 //======================================================================
 // initSomeFloat
@@ -29763,7 +29020,6 @@ int __cdecl initSomeFloat(int a1)
   flt_CBD90C = v2[a1];
   return a1;
 }
-// CBD90C: using guessed type float flt_CBD90C;
 
 //======================================================================
 // SetRenderDistance
@@ -29772,14 +29028,13 @@ int __cdecl initSomeFloat(int a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: wrap_SetRenderDistance_553B20
 //======================================================================
-void __cdecl SetRenderDistance(int a1)
+void SetRenderDistance(int a1)
 {
   if ( a1 )
     flt_CBD910 = 20.0;
   else
     flt_CBD910 = 0.0;
 }
-// CBD910: using guessed type float flt_CBD910;
 
 //======================================================================
 // NormalizeByteToFloat
@@ -29788,15 +29043,14 @@ void __cdecl SetRenderDistance(int a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: wrap_NormalizeByteToFloat_553B40
 //======================================================================
-int __cdecl NormalizeByteToFloat(unsigned __int8 a1)
+int NormalizeByteToFloat(uint8_t a1)
 {
-  int result; // eax
+  int result;
 
   result = a1;
   flt_CBD914 = (double)a1 * 0.003921568859368563;
   return result;
 }
-// CBD914: using guessed type float flt_CBD914;
 
 //======================================================================
 // Set_Graphics_State_53BC20
@@ -29804,15 +29058,14 @@ int __cdecl NormalizeByteToFloat(unsigned __int8 a1)
 // 1.1.0 FO: 0x0053B020 | RVA: 0x0053BC20 | VA: 0x0093BC20 | code: same
 // called by: wrap_Set_Graphics_State_53BC20_553B00
 //======================================================================
-int __cdecl Set_Graphics_State_53BC20(int a1)
+int Set_Graphics_State_53BC20(int a1)
 {
-  int result; // eax
+  int result;
 
   result = a1;
   dword_CC7778 = a1;
   return result;
 }
-// CC7778: using guessed type int dword_CC7778;
 
 //======================================================================
 // SetFloatArray
@@ -29820,15 +29073,14 @@ int __cdecl Set_Graphics_State_53BC20(int a1)
 // 1.1.0 FO: 0x0053B030 | RVA: 0x0053BC30 | VA: 0x0093BC30 | code: same
 // called by: wrap_SetFloatArray_553AD0
 //======================================================================
-int __cdecl SetFloatArray(int index, float value)
+int SetFloatArray(int index, float value)
 {
-  int result; // eax
+  int result;
 
   result = index;
   flt_CC7F94[index] = value;
   return result;
 }
-// CC7F94: using guessed type float flt_CC7F94[];
 
 //======================================================================
 // CrashCause1
@@ -29836,10 +29088,10 @@ int __cdecl SetFloatArray(int index, float value)
 // 1.1.0 FO: 0x0053B050 | RVA: 0x0053BC50 | VA: 0x0093BC50 | code: same
 // called by: GXCallDisplayList_0_Impl, GXCallDisplayList_1_Impl, GXCallDisplayList_Impl
 //======================================================================
-HRESULT __cdecl CrashCause1(void *Src, int a2, UINT a3)
+HRESULT CrashCause1(void *Src, int a2, UINT a3)
 {
-  HRESULT result; // eax
-  void *v4; // [esp+4h] [ebp-4h] BYREF
+  HRESULT result;
+  void *v4;
 
   v4 = 0;
   if ( a2 )
@@ -29852,7 +29104,6 @@ HRESULT __cdecl CrashCause1(void *Src, int a2, UINT a3)
   dword_CECB5C += a2;
   return result;
 }
-// CECB5C: using guessed type int dword_CECB5C;
 
 //======================================================================
 // SetVertexBuffer
@@ -29860,10 +29111,10 @@ HRESULT __cdecl CrashCause1(void *Src, int a2, UINT a3)
 // 1.1.0 FO: 0x0053B110 | RVA: 0x0053BD10 | VA: 0x0093BD10 | code: same
 // called by: GXCallDisplayList_1_Impl, GXCallDisplayList_Impl
 //======================================================================
-HRESULT __cdecl SetVertexBuffer(void *Src, int a2, UINT a3)
+HRESULT SetVertexBuffer(void *Src, int a2, UINT a3)
 {
-  HRESULT result; // eax
-  void *pLockedBuffer; // [esp+4h] [ebp-4h] BYREF
+  HRESULT result;
+  void *pLockedBuffer;
 
   pLockedBuffer = 0;
   if ( a2 )
@@ -29881,7 +29132,6 @@ HRESULT __cdecl SetVertexBuffer(void *Src, int a2, UINT a3)
   dword_CECB60 += a2;
   return result;
 }
-// CECB60: using guessed type int dword_CECB60;
 
 //======================================================================
 // Graphics_State_53BDD0
@@ -29889,27 +29139,26 @@ HRESULT __cdecl SetVertexBuffer(void *Src, int a2, UINT a3)
 // 1.1.0 FO: 0x0053B1D0 | RVA: 0x0053BDD0 | VA: 0x0093BDD0 | code: same
 // called by: GXCallDisplayList_Impl
 //======================================================================
-HRESULT __cdecl Graphics_State_53BDD0(int a1, int a2, UINT a3)
+HRESULT Graphics_State_53BDD0(int a1, int a2, UINT a3)
 {
-  int i; // ecx
-  HRESULT result; // eax
-  int v5; // [esp+4h] [ebp-4h] BYREF
+  int i;
+  HRESULT result;
+  int v5;
 
   v5 = 0;
   if ( a2 )
   {
     dword_CECB50->lpVtbl->Lock(dword_CECB50, 4 * dword_CECB64, 4 * a2, (void **)&v5, 0x1000);
     for ( i = 0; i < a2; ++i )
-      *(_DWORD *)(v5 + 4 * i) = (*(_DWORD *)(a1 + 4 * i) >> 8) & 0xFF00
-                              | *(unsigned __int8 *)(a1 + 4 * i + 3)
-                              | ((*(_DWORD *)(a1 + 4 * i) & 0xFF00 | (*(_DWORD *)(a1 + 4 * i) << 0x10)) << 8);
+      *(uint32_t *)(v5 + 4 * i) = (*(uint32_t *)(a1 + 4 * i) >> 8) & 0xFF00
+                              | *(uint8_t *)(a1 + 4 * i + 3)
+                              | ((*(uint32_t *)(a1 + 4 * i) & 0xFF00 | (*(uint32_t *)(a1 + 4 * i) << 0x10)) << 8);
     dword_CECB50->lpVtbl->Unlock(dword_CECB50);
   }
   result = g_IDirect3DDevice9->lpVtbl->SetStreamSource(g_IDirect3DDevice9, a3, dword_CECB50, 4 * dword_CECB64, 4);
   dword_CECB64 += a2;
   return result;
 }
-// CECB64: using guessed type int dword_CECB64;
 
 //======================================================================
 // D3D_SetVertexBuffer
@@ -29917,11 +29166,11 @@ HRESULT __cdecl Graphics_State_53BDD0(int a1, int a2, UINT a3)
 // 1.1.0 FO: 0x0053B2C0 | RVA: 0x0053BEC0 | VA: 0x0093BEC0 | code: same
 // called by: GXCallDisplayList_Impl
 //======================================================================
-HRESULT __cdecl D3D_SetVertexBuffer(int vertexData, int vertexCount, UINT streamIndex)
+HRESULT D3D_SetVertexBuffer(int vertexData, int vertexCount, UINT streamIndex)
 {
-  int i; // eax
-  HRESULT result; // eax
-  _DWORD *v5; // [esp+4h] [ebp-4h] BYREF
+  int i;
+  HRESULT result;
+  uint32_t *v5;
 
   v5 = 0;
   if ( vertexCount )
@@ -29941,7 +29190,6 @@ HRESULT __cdecl D3D_SetVertexBuffer(int vertexData, int vertexCount, UINT stream
   dword_CECB64 += vertexCount;
   return result;
 }
-// CECB64: using guessed type int dword_CECB64;
 
 //======================================================================
 // CrashCause2
@@ -29949,10 +29197,10 @@ HRESULT __cdecl D3D_SetVertexBuffer(int vertexData, int vertexCount, UINT stream
 // 1.1.0 FO: 0x0053B380 | RVA: 0x0053BF80 | VA: 0x0093BF80 | code: same
 // called by: GXCallDisplayList_Impl
 //======================================================================
-HRESULT __cdecl CrashCause2(void *Src, int a2, UINT a3)
+HRESULT CrashCause2(void *Src, int a2, UINT a3)
 {
-  HRESULT result; // eax
-  void *v4; // [esp+4h] [ebp-4h] BYREF
+  HRESULT result;
+  void *v4;
 
   v4 = 0;
   if ( a2 )
@@ -29965,7 +29213,6 @@ HRESULT __cdecl CrashCause2(void *Src, int a2, UINT a3)
   dword_CECB68 += a2;
   return result;
 }
-// CECB68: using guessed type int dword_CECB68;
 
 //======================================================================
 // GXExt_GXTex_to_D3DTex
@@ -29973,66 +29220,66 @@ HRESULT __cdecl CrashCause2(void *Src, int a2, UINT a3)
 // 1.1.0 FO: 0x0053B440 | RVA: 0x0053C040 | VA: 0x0093C040 | code: same
 // called by: D3D_Render_With_Dual_Texture_Shaders, D3D_Shader0, D3D_Shader1, D3D_Shader10, D3D_Shader14, D3D_Shader15, D3D_Shader17, D3D_Shader18 (+43 more)
 //======================================================================
-GX_D3DState *__cdecl GXExt_GXTex_to_D3DTex(DWORD a1, int a2)
+GX_D3DState *GXExt_GXTex_to_D3DTex(DWORD a1, int a2)
 {
-  IDirect3DBaseTexture9 *v2; // edi
-  uint8_t texObjType_2C; // cl
-  uint32_t texObjNum_24; // edx
-  uint32_t initTexObj_a7_14; // eax
-  DWORD v6; // edi
-  IDirect3DTexture9 *texture_0; // edx
-  DWORD v8; // ebx
-  char *v9; // edi
-  char *v10; // edi
-  char *v11; // edi
-  char *v12; // edi
-  char *v13; // edi
-  char *v14; // ebx
-  GX_D3DState *result; // eax
-  IDirect3DTexture9 **v16; // ebx
-  IDirect3DTexture9 *textureID; // [esp+Ch] [ebp-18h]
-  char *v18; // [esp+10h] [ebp-14h]
-  DWORD *v19; // [esp+10h] [ebp-14h]
-  char *v20; // [esp+10h] [ebp-14h]
-  int v21; // [esp+10h] [ebp-14h]
-  _DWORD v22[3]; // [esp+14h] [ebp-10h]
+  IDirect3DBaseTexture9 *textureID2;
+  uint8_t texObjType;
+  uint32_t texObjNum;
+  uint32_t initTexObj_a7;
+  DWORD v6;
+  IDirect3DTexture9 *texture;
+  DWORD v8;
+  char *v9;
+  char *v10;
+  char *v11;
+  char *v12;
+  char *v13;
+  char *v14;
+  GX_D3DState *result;
+  IDirect3DTexture9 **p_CurTexture;
+  IDirect3DTexture9 *textureID;
+  char *v18;
+  DWORD *v19;
+  char *v20;
+  int v21;
+  uint32_t v22[3];
 
-  v2 = 0;
+  textureID2 = 0;
   if ( a2 == 0x100 )
     goto LABEL_32;
-  texObjType_2C = g_GXTexObjs_D3D_Processing[a2].texObjType_2C;
-  texObjNum_24 = g_GXTexObjs_D3D_Processing[a2].texObjNum_24;
-  initTexObj_a7_14 = g_GXTexObjs_D3D_Processing[a2].initTexObj_a7_14;
+  texObjType = g_GXTexObjs_D3D_Processing[a2].texObjType_2C;
+  texObjNum = g_GXTexObjs_D3D_Processing[a2].texObjNum_24;
+  initTexObj_a7 = g_GXTexObjs_D3D_Processing[a2].initTexObj_a7_14;
   v22[0] = 3;
   v22[1] = 1;
   v22[2] = 2;
-  v6 = v22[initTexObj_a7_14];
-  switch ( texObjType_2C )
+  v6 = v22[initTexObj_a7];
+  switch ( texObjType )
   {
-    case 0u:
-      texture_0 = g_GX_TexObjDatas[texObjNum_24].texture_0;
+    case 0:
+      texture = g_GX_TexObjDatas[texObjNum].texture_0;
 LABEL_11:
-      textureID = texture_0;
+      textureID = texture;
       break;
-    case 1u:
-      textureID = g_GX_TexObjDatas1[texObjNum_24].texture_0;
+    case 1:
+      textureID = g_GX_TexObjDatas1[texObjNum].texture_0;
       break;
-    case 2u:
-      textureID = ppTexture[texObjNum_24].texture_0;
+    case 2:
+      textureID = ppTexture[texObjNum].texture_0;
       break;
-    case 3u:
+    case 3:
       textureID = g_GX_TexObjDatas3;
       break;
     default:
-      texture_0 = g_D3D_Texture_Rocks_tga;
+      texture = g_D3D_Texture_Rocks_tga;
       goto LABEL_11;
   }
   v8 = 0x38 * a1;
   v18 = (char *)g_GXD3DState + 0x38 * a1;
-  if ( v6 != *((_DWORD *)v18 + 0x1DB) )
+  if ( v6 != *((uint32_t *)v18 + 0x1DB) )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, a1, D3DSAMP_ADDRESSU, v6);
-    *((_DWORD *)v18 + 0x1DB) = v6;
+    *((uint32_t *)v18 + 0x1DB) = v6;
   }
   v19 = &g_GXD3DState->CurSampAddressV_770 + 0xE * a1;
   if ( v6 != *v19 )
@@ -30041,67 +29288,66 @@ LABEL_11:
     *v19 = v6;
   }
   v20 = (char *)g_GXD3DState + v8;
-  if ( v6 != *(_DWORD *)&g_GXD3DState->unk774[v8] )
+  if ( v6 != *(uint32_t *)&g_GXD3DState->unk774[v8] )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, a1, D3DSAMP_ADDRESSW, v6);
-    *((_DWORD *)v20 + 0x1DD) = v6;
+    *((uint32_t *)v20 + 0x1DD) = v6;
   }
   if ( g_D3D_Anisotropy )
   {
     v11 = (char *)g_GXD3DState + v8;
     v21 = g_D3D_Anisotropy;
-    if ( g_D3D_Anisotropy != *(_DWORD *)&g_GXD3DState->unk788[v8 + 8] )
+    if ( g_D3D_Anisotropy != *(uint32_t *)&g_GXD3DState->unk788[v8 + 8] )
     {
       g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, a1, D3DSAMP_MAXANISOTROPY, g_D3D_Anisotropy);
-      *((_DWORD *)v11 + 0x1E4) = v21;
+      *((uint32_t *)v11 + 0x1E4) = v21;
     }
     v12 = (char *)g_GXD3DState + v8;
     if ( *(DWORD *)((char *)&g_GXD3DState->CurSampMinFilter_780 + v8) != 3 )
     {
       g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, a1, D3DSAMP_MINFILTER, 3);
-      *((_DWORD *)v12 + 0x1E0) = 3;
+      *((uint32_t *)v12 + 0x1E0) = 3;
     }
   }
   else
   {
     v9 = (char *)g_GXD3DState + v8;
-    if ( *(_DWORD *)&g_GXD3DState->unk788[v8 + 8] != 1 )
+    if ( *(uint32_t *)&g_GXD3DState->unk788[v8 + 8] != 1 )
     {
       g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, a1, D3DSAMP_MAXANISOTROPY, 1);
-      *((_DWORD *)v9 + 0x1E4) = 1;
+      *((uint32_t *)v9 + 0x1E4) = 1;
     }
     v10 = (char *)g_GXD3DState + v8;
     if ( *(DWORD *)((char *)&g_GXD3DState->CurSampMinFilter_780 + v8) != 2 )
     {
       g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, a1, D3DSAMP_MINFILTER, 2);
-      *((_DWORD *)v10 + 0x1E0) = 2;
+      *((uint32_t *)v10 + 0x1E0) = 2;
     }
   }
   v13 = (char *)g_GXD3DState + v8;
-  if ( *(_DWORD *)&g_GXD3DState->unk774[v8 + 8] != 2 )
+  if ( *(uint32_t *)&g_GXD3DState->unk774[v8 + 8] != 2 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, a1, D3DSAMP_MAGFILTER, 2);
-    *((_DWORD *)v13 + 0x1DF) = 2;
+    *((uint32_t *)v13 + 0x1DF) = 2;
   }
   v14 = (char *)g_GXD3DState + v8;
-  if ( *((_DWORD *)v14 + 0x1E1) != 2 )
+  if ( *((uint32_t *)v14 + 0x1E1) != 2 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, a1, D3DSAMP_MIPFILTER, 2);
-    *((_DWORD *)v14 + 0x1E1) = 2;
+    *((uint32_t *)v14 + 0x1E1) = 2;
   }
-  v2 = (IDirect3DBaseTexture9 *)textureID;
+  textureID2 = (IDirect3DBaseTexture9 *)textureID;
 LABEL_32:
   result = g_GXD3DState;
-  v16 = &g_GXD3DState->CurTexture_C[a1];
-  if ( v2 != (IDirect3DBaseTexture9 *)*v16 )
+  p_CurTexture = &g_GXD3DState->CurTexture_C[a1];
+  if ( textureID2 != (IDirect3DBaseTexture9 *)*p_CurTexture )
   {
-    result = (GX_D3DState *)g_IDirect3DDevice9->lpVtbl->SetTexture(g_IDirect3DDevice9, a1, v2);
-    *v16 = (IDirect3DTexture9 *)v2;
+    result = (GX_D3DState *)g_IDirect3DDevice9->lpVtbl->SetTexture(g_IDirect3DDevice9, a1, textureID2);
+    *p_CurTexture = (IDirect3DTexture9 *)textureID2;
   }
-  dword_CED698[a1] = (IDirect3DTexture9 *)v2;
+  dword_CED698[a1] = (IDirect3DTexture9 *)textureID2;
   return result;
 }
-// CECB34: using guessed type int g_D3D_Anisotropy;
 
 //======================================================================
 // GXExt_SetThermoTlut_Impl
@@ -30109,12 +29355,11 @@ LABEL_32:
 // 1.1.0 FO: 0x0053B7B0 | RVA: 0x0053C3B0 | VA: 0x0093C3B0 | code: same
 // called by: j_j_GXExt_SetThermoTlut_Impl
 //======================================================================
-int __cdecl GXExt_SetThermoTlut_Impl(int a1)
+int GXExt_SetThermoTlut_Impl(int a1)
 {
   dword_CC7190 = a1;
   return a1;
 }
-// CC7190: using guessed type int dword_CC7190;
 
 //======================================================================
 // SetVertexShaderConstants
@@ -30123,7 +29368,7 @@ int __cdecl GXExt_SetThermoTlut_Impl(int a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: D3D_Shader24, D3D_Shader25, SetConditionalShaderConstants
 //======================================================================
-HRESULT __cdecl SetVertexShaderConstants(UINT a1)
+HRESULT SetVertexShaderConstants(UINT a1)
 {
   g_IDirect3DDevice9->lpVtbl->SetVertexShaderConstantF(g_IDirect3DDevice9, a1, (const float *)&unk_DD1614, 1);
   g_IDirect3DDevice9->lpVtbl->SetVertexShaderConstantF(g_IDirect3DDevice9, a1 + 1, (const float *)&unk_DD1614, 1);
@@ -30139,7 +29384,7 @@ HRESULT __cdecl SetVertexShaderConstants(UINT a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: D3D_Shader12, D3D_Shader15, D3D_Shader22, D3D_Shader23, D3D_Shader24, D3D_Shader25, D3D_Shader36, D3D_Shader37 (+9 more)
 //======================================================================
-HRESULT __cdecl SetConditionalShaderConstants(int a1, UINT a2, int a3)
+HRESULT SetConditionalShaderConstants(int a1, UINT a2, int a3)
 {
   if ( ((1 << a1) & dword_87D818[6 * a3]) == 0 )
     return SetVertexShaderConstants(a2);
@@ -30169,7 +29414,6 @@ HRESULT __cdecl SetConditionalShaderConstants(int a1, UINT a2, int a3)
            (const float *)((char *)&unk_CC6A10 + 0x40 * a1),
            1);
 }
-// 87D818: using guessed type int dword_87D818[];
 
 //======================================================================
 // wrap__aligned_malloc_53B310
@@ -30178,7 +29422,7 @@ HRESULT __cdecl SetConditionalShaderConstants(int a1, UINT a2, int a3)
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl wrap__aligned_malloc_53B310(int a1, unsigned __int8 a2)
+uint32_t wrap__aligned_malloc_53B310(int a1, uint8_t a2)
 {
   return _aligned_malloc(a1, a2);
 }
@@ -30190,7 +29434,7 @@ unsigned int __cdecl wrap__aligned_malloc_53B310(int a1, unsigned __int8 a2)
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-BOOL __cdecl wrap__aligned_free_53B320(void *a1)
+BOOL wrap__aligned_free_53B320(void *a1)
 {
   return _aligned_free(a1);
 }
@@ -30551,347 +29795,6 @@ unsigned int sub_53B330()
   dword_CEC660 = 0xFFFFFFFF;
   return result;
 }
-// CEC5C0: using guessed type int dword_CEC5C0[];
-// CEC5C4: using guessed type int dword_CEC5C4;
-// CEC5C8: using guessed type int dword_CEC5C8;
-// CEC5CC: using guessed type int dword_CEC5CC;
-// CEC5D0: using guessed type int dword_CEC5D0;
-// CEC5D4: using guessed type int dword_CEC5D4;
-// CEC5D8: using guessed type int dword_CEC5D8;
-// CEC5DC: using guessed type int dword_CEC5DC;
-// CEC5E0: using guessed type int dword_CEC5E0;
-// CEC5E4: using guessed type int dword_CEC5E4;
-// CEC5E8: using guessed type int dword_CEC5E8;
-// CEC5EC: using guessed type int dword_CEC5EC;
-// CEC5F0: using guessed type int dword_CEC5F0;
-// CEC5F4: using guessed type int dword_CEC5F4;
-// CEC5F8: using guessed type int dword_CEC5F8;
-// CEC5FC: using guessed type int dword_CEC5FC;
-// CEC600: using guessed type int dword_CEC600;
-// CEC604: using guessed type int dword_CEC604;
-// CEC608: using guessed type int dword_CEC608;
-// CEC60C: using guessed type int dword_CEC60C;
-// CEC610: using guessed type int dword_CEC610;
-// CEC614: using guessed type int dword_CEC614;
-// CEC618: using guessed type int dword_CEC618;
-// CEC61C: using guessed type int dword_CEC61C;
-// CEC620: using guessed type int dword_CEC620;
-// CEC624: using guessed type int dword_CEC624;
-// CEC628: using guessed type int dword_CEC628;
-// CEC62C: using guessed type int dword_CEC62C;
-// CEC630: using guessed type int dword_CEC630;
-// CEC634: using guessed type int dword_CEC634;
-// CEC638: using guessed type int dword_CEC638;
-// CEC63C: using guessed type int dword_CEC63C;
-// CEC640: using guessed type int dword_CEC640;
-// CEC644: using guessed type int dword_CEC644;
-// CEC648: using guessed type int dword_CEC648;
-// CEC64C: using guessed type int dword_CEC64C;
-// CEC650: using guessed type int dword_CEC650;
-// CEC654: using guessed type int dword_CEC654;
-// CEC658: using guessed type int dword_CEC658;
-// CEC65C: using guessed type int dword_CEC65C;
-// CEC660: using guessed type int dword_CEC660;
-// CEC664: using guessed type int dword_CEC664;
-// CEC668: using guessed type int dword_CEC668;
-// CEC66C: using guessed type int dword_CEC66C;
-// CEC670: using guessed type int dword_CEC670;
-// CEC674: using guessed type int dword_CEC674;
-// CEC678: using guessed type int dword_CEC678;
-// CEC67C: using guessed type int dword_CEC67C;
-// CEC680: using guessed type int dword_CEC680;
-// CEC684: using guessed type int dword_CEC684;
-// CEC688: using guessed type int dword_CEC688;
-// CEC68C: using guessed type int dword_CEC68C;
-// CEC690: using guessed type int dword_CEC690;
-// CEC694: using guessed type int dword_CEC694;
-// CEC698: using guessed type int dword_CEC698;
-// CEC69C: using guessed type int dword_CEC69C;
-// CEC6A0: using guessed type int dword_CEC6A0;
-// CEC6A4: using guessed type int dword_CEC6A4;
-// CEC6A8: using guessed type int dword_CEC6A8;
-// CEC6AC: using guessed type int dword_CEC6AC;
-// CEC6B0: using guessed type int dword_CEC6B0;
-// CEC6B4: using guessed type int dword_CEC6B4;
-// CEC6B8: using guessed type int dword_CEC6B8;
-// CEC6BC: using guessed type int dword_CEC6BC;
-// CEC6C0: using guessed type int dword_CEC6C0;
-// CEC6C4: using guessed type int dword_CEC6C4;
-// CEC6C8: using guessed type int dword_CEC6C8;
-// CEC6CC: using guessed type int dword_CEC6CC;
-// CEC6D0: using guessed type int dword_CEC6D0;
-// CEC6D4: using guessed type int dword_CEC6D4;
-// CEC6D8: using guessed type int dword_CEC6D8;
-// CEC6DC: using guessed type int dword_CEC6DC;
-// CEC6E0: using guessed type int dword_CEC6E0;
-// CEC6E4: using guessed type int dword_CEC6E4;
-// CEC6E8: using guessed type int dword_CEC6E8;
-// CEC6EC: using guessed type int dword_CEC6EC;
-// CEC6F0: using guessed type int dword_CEC6F0;
-// CEC6F4: using guessed type int dword_CEC6F4;
-// CEC6F8: using guessed type int dword_CEC6F8;
-// CEC6FC: using guessed type int dword_CEC6FC;
-// CEC700: using guessed type int dword_CEC700;
-// CEC704: using guessed type int dword_CEC704;
-// CEC708: using guessed type int dword_CEC708;
-// CEC70C: using guessed type int dword_CEC70C;
-// CEC710: using guessed type int dword_CEC710;
-// CEC714: using guessed type int dword_CEC714;
-// CEC718: using guessed type int dword_CEC718;
-// CEC71C: using guessed type int dword_CEC71C;
-// CEC720: using guessed type int dword_CEC720;
-// CEC724: using guessed type int dword_CEC724;
-// CEC728: using guessed type int dword_CEC728;
-// CEC72C: using guessed type int dword_CEC72C;
-// CEC730: using guessed type int dword_CEC730;
-// CEC734: using guessed type int dword_CEC734;
-// CEC738: using guessed type int dword_CEC738;
-// CEC73C: using guessed type int dword_CEC73C;
-// CEC740: using guessed type int dword_CEC740;
-// CEC744: using guessed type int dword_CEC744;
-// CEC748: using guessed type int dword_CEC748;
-// CEC74C: using guessed type int dword_CEC74C;
-// CEC750: using guessed type int dword_CEC750;
-// CEC754: using guessed type int dword_CEC754;
-// CEC758: using guessed type int dword_CEC758;
-// CEC75C: using guessed type int dword_CEC75C;
-// CEC760: using guessed type int dword_CEC760;
-// CEC764: using guessed type int dword_CEC764;
-// CEC768: using guessed type int dword_CEC768;
-// CEC76C: using guessed type int dword_CEC76C;
-// CEC770: using guessed type int dword_CEC770;
-// CEC774: using guessed type int dword_CEC774;
-// CEC778: using guessed type int dword_CEC778;
-// CEC77C: using guessed type int dword_CEC77C;
-// CEC780: using guessed type int dword_CEC780;
-// CEC784: using guessed type int dword_CEC784;
-// CEC788: using guessed type int dword_CEC788;
-// CEC78C: using guessed type int dword_CEC78C;
-// CEC790: using guessed type int dword_CEC790;
-// CEC794: using guessed type int dword_CEC794;
-// CEC798: using guessed type int dword_CEC798;
-// CEC79C: using guessed type int dword_CEC79C;
-// CEC7A0: using guessed type int dword_CEC7A0;
-// CEC7A4: using guessed type int dword_CEC7A4;
-// CEC7A8: using guessed type int dword_CEC7A8;
-// CEC7AC: using guessed type int dword_CEC7AC;
-// CEC7B0: using guessed type int dword_CEC7B0;
-// CEC7B4: using guessed type int dword_CEC7B4;
-// CEC7B8: using guessed type int dword_CEC7B8;
-// CEC7BC: using guessed type int dword_CEC7BC;
-// CEC7C0: using guessed type int dword_CEC7C0;
-// CEC7C4: using guessed type int dword_CEC7C4;
-// CEC7C8: using guessed type int dword_CEC7C8;
-// CEC7CC: using guessed type int dword_CEC7CC;
-// CEC7D0: using guessed type int dword_CEC7D0;
-// CEC7D4: using guessed type int dword_CEC7D4;
-// CEC7D8: using guessed type int dword_CEC7D8;
-// CEC7DC: using guessed type int dword_CEC7DC;
-// CEC7E0: using guessed type int dword_CEC7E0;
-// CEC7E4: using guessed type int dword_CEC7E4;
-// CEC7E8: using guessed type int dword_CEC7E8;
-// CEC7EC: using guessed type int dword_CEC7EC;
-// CEC7F0: using guessed type int dword_CEC7F0;
-// CEC7F4: using guessed type int dword_CEC7F4;
-// CEC7F8: using guessed type int dword_CEC7F8;
-// CEC7FC: using guessed type int dword_CEC7FC;
-// CEC800: using guessed type int dword_CEC800;
-// CEC804: using guessed type int dword_CEC804;
-// CEC808: using guessed type int dword_CEC808;
-// CEC80C: using guessed type int dword_CEC80C;
-// CEC810: using guessed type int dword_CEC810;
-// CEC814: using guessed type int dword_CEC814;
-// CEC818: using guessed type int dword_CEC818;
-// CEC81C: using guessed type int dword_CEC81C;
-// CEC820: using guessed type int dword_CEC820;
-// CEC824: using guessed type int dword_CEC824;
-// CEC828: using guessed type int dword_CEC828;
-// CEC82C: using guessed type int dword_CEC82C;
-// CEC830: using guessed type int dword_CEC830;
-// CEC834: using guessed type int dword_CEC834;
-// CEC838: using guessed type int dword_CEC838;
-// CEC83C: using guessed type int dword_CEC83C;
-// CEC840: using guessed type int dword_CEC840;
-// CEC844: using guessed type int dword_CEC844;
-// CEC848: using guessed type int dword_CEC848;
-// CEC84C: using guessed type int dword_CEC84C;
-// CEC850: using guessed type int dword_CEC850;
-// CEC854: using guessed type int dword_CEC854;
-// CEC858: using guessed type int dword_CEC858;
-// CEC85C: using guessed type int dword_CEC85C;
-// CEC860: using guessed type int dword_CEC860;
-// CEC864: using guessed type int dword_CEC864;
-// CEC868: using guessed type int dword_CEC868;
-// CEC86C: using guessed type int dword_CEC86C;
-// CEC870: using guessed type int dword_CEC870;
-// CEC874: using guessed type int dword_CEC874;
-// CEC878: using guessed type int dword_CEC878;
-// CEC87C: using guessed type int dword_CEC87C;
-// CEC880: using guessed type int dword_CEC880;
-// CEC884: using guessed type int dword_CEC884;
-// CEC888: using guessed type int dword_CEC888;
-// CEC88C: using guessed type int dword_CEC88C;
-// CEC890: using guessed type int dword_CEC890;
-// CEC894: using guessed type int dword_CEC894;
-// CEC898: using guessed type int dword_CEC898;
-// CEC89C: using guessed type int dword_CEC89C;
-// CEC8A0: using guessed type int dword_CEC8A0;
-// CEC8A4: using guessed type int dword_CEC8A4;
-// CEC8A8: using guessed type int dword_CEC8A8;
-// CEC8AC: using guessed type int dword_CEC8AC;
-// CEC8B0: using guessed type int dword_CEC8B0;
-// CEC8B4: using guessed type int dword_CEC8B4;
-// CEC8B8: using guessed type int dword_CEC8B8;
-// CEC8BC: using guessed type int dword_CEC8BC;
-// CEC8C0: using guessed type int dword_CEC8C0;
-// CEC8C4: using guessed type int dword_CEC8C4;
-// CEC8C8: using guessed type int dword_CEC8C8;
-// CEC8CC: using guessed type int dword_CEC8CC;
-// CEC8D0: using guessed type int dword_CEC8D0;
-// CEC8D4: using guessed type int dword_CEC8D4;
-// CEC8D8: using guessed type int dword_CEC8D8;
-// CEC8DC: using guessed type int dword_CEC8DC;
-// CEC8E0: using guessed type int dword_CEC8E0;
-// CEC8E4: using guessed type int dword_CEC8E4;
-// CEC8E8: using guessed type int dword_CEC8E8;
-// CEC8EC: using guessed type int dword_CEC8EC;
-// CEC8F0: using guessed type int dword_CEC8F0;
-// CEC8F4: using guessed type int dword_CEC8F4;
-// CEC8F8: using guessed type int dword_CEC8F8;
-// CEC8FC: using guessed type int dword_CEC8FC;
-// CEC900: using guessed type int dword_CEC900;
-// CEC904: using guessed type int dword_CEC904;
-// CEC908: using guessed type int dword_CEC908;
-// CEC90C: using guessed type int dword_CEC90C;
-// CEC910: using guessed type int dword_CEC910;
-// CEC914: using guessed type int dword_CEC914;
-// CEC918: using guessed type int dword_CEC918;
-// CEC91C: using guessed type int dword_CEC91C;
-// CEC920: using guessed type int dword_CEC920;
-// CEC924: using guessed type int dword_CEC924;
-// CEC928: using guessed type int dword_CEC928;
-// CEC92C: using guessed type int dword_CEC92C;
-// CEC930: using guessed type int dword_CEC930;
-// CEC934: using guessed type int dword_CEC934;
-// CEC938: using guessed type int dword_CEC938;
-// CEC93C: using guessed type int dword_CEC93C;
-// CEC940: using guessed type int dword_CEC940;
-// CEC944: using guessed type int dword_CEC944;
-// CEC948: using guessed type int dword_CEC948;
-// CEC94C: using guessed type int dword_CEC94C;
-// CEC950: using guessed type int dword_CEC950;
-// CEC954: using guessed type int dword_CEC954;
-// CEC958: using guessed type int dword_CEC958;
-// CEC95C: using guessed type int dword_CEC95C;
-// CEC960: using guessed type int dword_CEC960;
-// CEC964: using guessed type int dword_CEC964;
-// CEC968: using guessed type int dword_CEC968;
-// CEC96C: using guessed type int dword_CEC96C;
-// CEC970: using guessed type int dword_CEC970;
-// CEC974: using guessed type int dword_CEC974;
-// CEC978: using guessed type int dword_CEC978;
-// CEC97C: using guessed type int dword_CEC97C;
-// CEC980: using guessed type int dword_CEC980;
-// CEC984: using guessed type int dword_CEC984;
-// CEC988: using guessed type int dword_CEC988;
-// CEC98C: using guessed type int dword_CEC98C;
-// CEC990: using guessed type int dword_CEC990;
-// CEC994: using guessed type int dword_CEC994;
-// CEC998: using guessed type int dword_CEC998;
-// CEC99C: using guessed type int dword_CEC99C;
-// CEC9A0: using guessed type int dword_CEC9A0;
-// CEC9A4: using guessed type int dword_CEC9A4;
-// CEC9A8: using guessed type int dword_CEC9A8;
-// CEC9AC: using guessed type int dword_CEC9AC;
-// CEC9B0: using guessed type int dword_CEC9B0;
-// CEC9B4: using guessed type int dword_CEC9B4;
-// CEC9B8: using guessed type int dword_CEC9B8;
-// CEC9BC: using guessed type int dword_CEC9BC;
-// CEC9C0: using guessed type int dword_CEC9C0;
-// CEC9C4: using guessed type int dword_CEC9C4;
-// CEC9C8: using guessed type int dword_CEC9C8;
-// CEC9CC: using guessed type int dword_CEC9CC;
-// CEC9D0: using guessed type int dword_CEC9D0;
-// CEC9D4: using guessed type int dword_CEC9D4;
-// CEC9D8: using guessed type int dword_CEC9D8;
-// CEC9DC: using guessed type int dword_CEC9DC;
-// CEC9E0: using guessed type int dword_CEC9E0;
-// CEC9E4: using guessed type int dword_CEC9E4;
-// CEC9E8: using guessed type int dword_CEC9E8;
-// CEC9EC: using guessed type int dword_CEC9EC;
-// CEC9F0: using guessed type int dword_CEC9F0;
-// CEC9F4: using guessed type int dword_CEC9F4;
-// CEC9F8: using guessed type int dword_CEC9F8;
-// CEC9FC: using guessed type int dword_CEC9FC;
-// CECA00: using guessed type int dword_CECA00;
-// CECA04: using guessed type int dword_CECA04;
-// CECA08: using guessed type int dword_CECA08;
-// CECA0C: using guessed type int dword_CECA0C;
-// CECA10: using guessed type int dword_CECA10;
-// CECA14: using guessed type int dword_CECA14;
-// CECA18: using guessed type int dword_CECA18;
-// CECA1C: using guessed type int dword_CECA1C;
-// CECA20: using guessed type int dword_CECA20;
-// CECA24: using guessed type int dword_CECA24;
-// CECA28: using guessed type int dword_CECA28;
-// CECA2C: using guessed type int dword_CECA2C;
-// CECA30: using guessed type int dword_CECA30;
-// CECA34: using guessed type int dword_CECA34;
-// CECA38: using guessed type int dword_CECA38;
-// CECA3C: using guessed type int dword_CECA3C;
-// CECA40: using guessed type int dword_CECA40;
-// CECA44: using guessed type int dword_CECA44;
-// CECA48: using guessed type int dword_CECA48;
-// CECA4C: using guessed type int dword_CECA4C;
-// CECA50: using guessed type int dword_CECA50;
-// CECA54: using guessed type int dword_CECA54;
-// CECA58: using guessed type int dword_CECA58;
-// CECA5C: using guessed type int dword_CECA5C;
-// CECA60: using guessed type int dword_CECA60;
-// CECA64: using guessed type int dword_CECA64;
-// CECA68: using guessed type int dword_CECA68;
-// CECA6C: using guessed type int dword_CECA6C;
-// CECA70: using guessed type int dword_CECA70;
-// CECA74: using guessed type int dword_CECA74;
-// CECA78: using guessed type int dword_CECA78;
-// CECA7C: using guessed type int dword_CECA7C;
-// CECA80: using guessed type int dword_CECA80;
-// CECA84: using guessed type int dword_CECA84;
-// CECA88: using guessed type int dword_CECA88;
-// CECA8C: using guessed type int dword_CECA8C;
-// CECA90: using guessed type int dword_CECA90;
-// CECA94: using guessed type int dword_CECA94;
-// CECA98: using guessed type int dword_CECA98;
-// CECA9C: using guessed type int dword_CECA9C;
-// CECAA0: using guessed type int dword_CECAA0;
-// CECAA4: using guessed type int dword_CECAA4;
-// CECAA8: using guessed type int dword_CECAA8;
-// CECAAC: using guessed type int dword_CECAAC;
-// CECAB0: using guessed type int dword_CECAB0;
-// CECAB4: using guessed type int dword_CECAB4;
-// CECAB8: using guessed type int dword_CECAB8;
-// CECABC: using guessed type int dword_CECABC;
-// CECAC0: using guessed type int dword_CECAC0;
-// CECAC4: using guessed type int dword_CECAC4;
-// CECAC8: using guessed type int dword_CECAC8;
-// CECACC: using guessed type int dword_CECACC;
-// CECAD0: using guessed type int dword_CECAD0;
-// CECAD4: using guessed type int dword_CECAD4;
-// CECAD8: using guessed type int dword_CECAD8;
-// CECADC: using guessed type int dword_CECADC;
-// CECAE0: using guessed type int dword_CECAE0;
-// CECAE4: using guessed type int dword_CECAE4;
-// CECAE8: using guessed type int dword_CECAE8;
-// CECAEC: using guessed type int dword_CECAEC;
-// CECAF0: using guessed type int dword_CECAF0;
-// CECAF4: using guessed type int dword_CECAF4;
-// CECAF8: using guessed type int dword_CECAF8;
-// CECAFC: using guessed type int dword_CECAFC;
-// CECB00: using guessed type int dword_CECB00;
-// CECB04: using guessed type int dword_CECB04;
-// CECB08: using guessed type int dword_CECB08;
-// CECB0C: using guessed type int dword_CECB0C;
-// CECB10: using guessed type int dword_CECB10;
 
 //======================================================================
 // Check_Image_Pack_ID
@@ -30900,15 +29803,15 @@ unsigned int sub_53B330()
 // name: LIKELY (was unnamed in the original listing)
 // called by: titleSub
 //======================================================================
-int __cdecl Check_Image_Pack_ID(unsigned __int8 a1)
+int Check_Image_Pack_ID(uint8_t a1)
 {
-  uint32_t *p_id_4; // eax
+  uint32_t *p_id;
 
-  p_id_4 = &g_image_pack[0].id_4;
-  while ( (*p_id_4 & 0xFF000000) != a1 << 0x18 )
+  p_id = &g_image_pack[0].id_4;
+  while ( (*p_id & 0xFF000000) != a1 << 0x18 )
   {
-    p_id_4 += 3;
-    if ( (int)p_id_4 >= (int)GTexCoordArgBytes )
+    p_id += 3;
+    if ( (int)p_id >= (int)GTexCoordArgBytes )
       return 1;
   }
   return 0;
@@ -30921,27 +29824,27 @@ int __cdecl Check_Image_Pack_ID(unsigned __int8 a1)
 // name: GUESS (was unnamed in the original listing)
 // called by: GX_shutdownResources_550550, ManageTextureByMask
 //======================================================================
-void *__cdecl GXTexObj_releaseAll_53BFC0(int a1)
+void *GXTexObj_releaseAll_53BFC0(int a1)
 {
-  _DWORD *image_ptr_4; // eax
-  bool v2; // zf
-  IDirect3DTexture9 *texture_0; // eax
+  uint32_t *image_ptr;
+  bool flag;
+  IDirect3DTexture9 *texture;
 
-  image_ptr_4 = g_GX_TexObjDatas[a1].image_ptr_4;
-  if ( image_ptr_4 )
+  image_ptr = g_GX_TexObjDatas[a1].image_ptr_4;
+  if ( image_ptr )
   {
-    v2 = *image_ptr_4 == 0x54333630;
-    texture_0 = g_GX_TexObjDatas[a1].texture_0;
-    if ( v2 )
+    flag = *image_ptr == 0x54333630;
+    texture = g_GX_TexObjDatas[a1].texture_0;
+    if ( flag )
     {
-      if ( texture_0 )
-        texture_0->lpVtbl->Release(g_GX_TexObjDatas[a1].texture_0);
+      if ( texture )
+        texture->lpVtbl->Release(g_GX_TexObjDatas[a1].texture_0);
       LFS_memFree(g_GX_TexObjDatas[a1].unk_ptr_8);
       g_GX_TexObjDatas[a1].unk_ptr_8 = 0;
     }
-    else if ( texture_0 )
+    else if ( texture )
     {
-      texture_0->lpVtbl->Release(g_GX_TexObjDatas[a1].texture_0);
+      texture->lpVtbl->Release(g_GX_TexObjDatas[a1].texture_0);
     }
     g_GX_TexObjDatas[a1].image_ptr_4 = 0;
     g_GX_TexObjDatas[a1].texture_0 = 0;
@@ -30956,10 +29859,10 @@ void *__cdecl GXTexObj_releaseAll_53BFC0(int a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: wrap_ReleaseTextureObject_5535A0
 //======================================================================
-IDirect3DTexture9 *__cdecl ReleaseTextureObject(int *a1)
+IDirect3DTexture9 *ReleaseTextureObject(int *a1)
 {
-  IDirect3DTexture9 *result; // eax
-  unsigned int v2; // esi
+  IDirect3DTexture9 *result;
+  uint32_t v2;
 
   result = (IDirect3DTexture9 *)*a1;
   v2 = 3 * *a1;
@@ -30974,8 +29877,6 @@ IDirect3DTexture9 *__cdecl ReleaseTextureObject(int *a1)
   }
   return result;
 }
-// CC6BF4: using guessed type int dword_CC6BF4[];
-// CC6BF8: using guessed type int dword_CC6BF8[];
 
 //======================================================================
 // GX_restoreViewportScissor_53C0D0
@@ -30983,18 +29884,13 @@ IDirect3DTexture9 *__cdecl ReleaseTextureObject(int *a1)
 // 1.1.0 FO: 0x0053C740 | RVA: 0x0053D340 | VA: 0x0093D340 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: GX_ResetInternalScalarsForShadows_mb_Impl, GX_RestoreInternalScalars_mb_Impl, wrap_Set_Global_Byte_Value_553BD0
+// call: void __usercall GX_restoreViewportScissor_53C0D0(int a1@<ebp>, int a2@<esi>)
 //======================================================================
-void __usercall GX_restoreViewportScissor_53C0D0(int a1@<ebp>, int a2@<esi>)
+void GX_restoreViewportScissor_53C0D0(int a1, int a2)
 {
   GXSetViewport_Impl(a1, a2, flt_87D774, flt_87D778, flt_87D77C, flt_87D780, flt_87D784, flt_87D788);
   GXSetScissor_Impl(left, top, wd, ht);
 }
-// 87D774: using guessed type float flt_87D774;
-// 87D778: using guessed type float flt_87D778;
-// 87D77C: using guessed type float flt_87D77C;
-// 87D780: using guessed type float flt_87D780;
-// 87D784: using guessed type float flt_87D784;
-// 87D788: using guessed type float flt_87D788;
 
 //======================================================================
 // SetPointerValue
@@ -31003,9 +29899,9 @@ void __usercall GX_restoreViewportScissor_53C0D0(int a1@<ebp>, int a2@<esi>)
 // name: LIKELY (was unnamed in the original listing)
 // called by: wrap_SetPointerValue_5535F0
 //======================================================================
-void *__cdecl SetPointerValue(void *a1)
+void *SetPointerValue(void *a1)
 {
-  void *result; // eax
+  void *result;
 
   result = a1;
   dword_CC8000 = a1;
@@ -31018,22 +29914,22 @@ void *__cdecl SetPointerValue(void *a1)
 // 1.1.0 FO: 0x0053C7D0 | RVA: 0x0053D3D0 | VA: 0x0093D3D0 | code: same
 // called by: nobody found
 //======================================================================
-int __cdecl _GXLoadImage(const char *a1)
+int _GXLoadImage(const char *a1)
 {
-  char *GameFolder; // eax
-  uint32_t length_34; // ebx
-  void *malloced; // eax
-  const void *mptr; // edi
-  int i; // esi
-  HRESULT err; // eax
-  IDirect3DDevice9 *dx9; // [esp-44h] [ebp-8Ch]
-  DVDFileInfo fileInfo; // [esp+4h] [ebp-44h] BYREF
+  char *GameFolder;
+  uint32_t length;
+  void *malloced;
+  const void *mptr;
+  int i;
+  HRESULT err;
+  IDirect3DDevice9 *dx9;
+  DVDFileInfo fileInfo;
 
   GameFolder = GetGameFolder();
   _snprintf(tmp_loadimage, 0x100u, "%s\\%s", GameFolder, a1);
   if ( LFS_OpenFile(tmp_loadimage, &fileInfo) )
   {
-    length_34 = fileInfo.length_34;
+    length = fileInfo.length_34;
     malloced = malloc(fileInfo.length_34);
     mptr = malloced;
     if ( malloced )
@@ -31057,7 +29953,7 @@ int __cdecl _GXLoadImage(const char *a1)
         err = D3DXCreateTextureFromFileInMemoryEx(
                 dx9,
                 mptr,
-                length_34,
+                length,
                 0xFFFFFFFE,
                 0xFFFFFFFE,
                 1u,
@@ -31083,7 +29979,7 @@ int __cdecl _GXLoadImage(const char *a1)
     }
     else
     {
-      OSReport(aGxloadimageErr_2, a1, length_34);
+      OSReport(aGxloadimageErr_2, a1, length);
       return 0xFFFFFFFF;
     }
   }
@@ -31093,7 +29989,6 @@ int __cdecl _GXLoadImage(const char *a1)
     return 0xFFFFFFFF;
   }
 }
-// CC70B4: using guessed type int image_src_data[];
 
 //======================================================================
 // GXImage_release_53C2D0
@@ -31102,16 +29997,15 @@ int __cdecl _GXLoadImage(const char *a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-BOOL __cdecl GXImage_release_53C2D0(int a1)
+BOOL GXImage_release_53C2D0(int a1)
 {
-  BOOL result; // eax
+  BOOL result;
 
   (&image_id_data)[2 * a1]->lpVtbl->Release((&image_id_data)[2 * a1]);
   result = free((void *)image_src_data[2 * a1]);
   image_src_data[2 * a1] = 0;
   return result;
 }
-// CC70B4: using guessed type int image_src_data[];
 
 //======================================================================
 // uses_aligned_free_53C320
@@ -31122,41 +30016,39 @@ BOOL __cdecl GXImage_release_53C2D0(int a1)
 //======================================================================
 void *uses_aligned_free_53C320()
 {
-  void **v0; // esi
-  void *v1; // eax
-  IMAGE_PACK_mb *v2; // esi
-  void *result; // eax
+  void **v0;
+  void *v1;
+  IMAGE_PACK_mb *imagePack;
+  void *result;
 
   v0 = (void **)image_src_data;
   do
   {
-    v1 = v0[0xFFFFFFFF];
+    v1 = v0[-1];
     if ( v1 )
-      (*(void (__stdcall **)(void *))(*(_DWORD *)v1 + 8))(v0[0xFFFFFFFF]);
+      (*(void (__stdcall **)(void *))(*(uint32_t *)v1 + 8))(v0[-1]);
     if ( *v0 )
       free(*v0);
     *v0 = 0;
     v0 += 2;
   }
   while ( (int)v0 < (int)&unk_CC7104 );
-  v2 = g_image_pack;
+  imagePack = g_image_pack;
   do
   {
-    if ( v2->addr_0 )
-      _aligned_free(v2->addr_0);
-    v2->id_4 = 0xFFFFFFFF;
-    *(_WORD *)&v2->unk_A = 0;
-    ++v2;
+    if ( imagePack->addr_0 )
+      _aligned_free(imagePack->addr_0);
+    imagePack->id_4 = 0xFFFFFFFF;
+    *(uint16_t *)&imagePack->unk_A = 0;
+    ++imagePack;
   }
-  while ( (int)v2 < (int)GTexCoordArg );
+  while ( (int)imagePack < (int)GTexCoordArg );
   result = dword_CED684;
   if ( dword_CED684 )
     result = (void *)_aligned_free(dword_CED684);
   dword_CED684 = 0;
   return result;
 }
-// CBDC30: using guessed type int GTexCoordArg[];
-// CC70B4: using guessed type int image_src_data[];
 
 //======================================================================
 // uses_C_MTXOrtho_GXSetProjection_Impl_53C3C0
@@ -31165,7 +30057,7 @@ void *uses_aligned_free_53C320()
 // name: GUESS (was unnamed in the original listing)
 // called by: wrap_Render2DTexturedQuad_53CB70, wrap_Render2DTexturedQuad_553340
 //======================================================================
-HRESULT __cdecl uses_C_MTXOrtho_GXSetProjection_Impl_53C3C0(
+HRESULT uses_C_MTXOrtho_GXSetProjection_Impl_53C3C0(
         int a1,
         float a2,
         float a3,
@@ -31177,60 +30069,60 @@ HRESULT __cdecl uses_C_MTXOrtho_GXSetProjection_Impl_53C3C0(
         float a9,
         int a10)
 {
-  GX_D3DState *v10; // esi
-  int v11; // esi
-  DWORD v12; // esi
-  GX_D3DState *v13; // esi
-  bool v14; // zf
-  int v15; // eax
-  int v16; // eax
-  int v17; // eax
-  int v18; // eax
-  int v19; // eax
-  int v20; // eax
-  int v21; // eax
-  int v22; // eax
-  IDirect3DVertexDeclaration9 *v23; // esi
-  GX_D3DState *v24; // eax
-  GX_D3DState *v25; // edi
-  IDirect3DVertexShader9 **p_CurVertexShader_4; // esi
-  IDirect3DVertexShader9 *Shader_8; // edi
-  GX_D3DState *v28; // esi
-  IDirect3DPixelShader9 *Shader_4; // edi
-  IDirect3DTexture9 *v30; // esi
-  GX_D3DState *v31; // edi
-  float v33; // [esp+28h] [ebp-7Ch]
-  BYTE *v34; // [esp+2Ch] [ebp-78h]
-  float v35; // [esp+2Ch] [ebp-78h]
-  float v36[5][4]; // [esp+30h] [ebp-74h] BYREF
-  float m_16; // [esp+80h] [ebp-24h]
-  float m_20; // [esp+84h] [ebp-20h]
-  float m_24; // [esp+88h] [ebp-1Ch]
-  float m_28; // [esp+8Ch] [ebp-18h]
-  float m_32; // [esp+90h] [ebp-14h]
-  float m_36; // [esp+94h] [ebp-10h]
-  float m_40; // [esp+98h] [ebp-Ch]
-  float m_44; // [esp+9Ch] [ebp-8h]
+  GX_D3DState *gxD3DState;
+  int v11;
+  DWORD v12;
+  GX_D3DState *gxD3DState2;
+  bool flag;
+  int v15;
+  int v16;
+  int v17;
+  int v18;
+  int v19;
+  int v20;
+  int v21;
+  int v22;
+  IDirect3DVertexDeclaration9 *gD3dVtxDeclarations;
+  GX_D3DState *gxD3DState3;
+  GX_D3DState *gxD3DState4;
+  IDirect3DVertexShader9 **p_CurVertexShader;
+  IDirect3DVertexShader9 *Shader;
+  GX_D3DState *gxD3DState5;
+  IDirect3DPixelShader9 *Shader2;
+  IDirect3DTexture9 *v30;
+  GX_D3DState *gxD3DState6;
+  float v33;
+  BYTE *v34;
+  float v35;
+  float mtx2[5][4];
+  float m_16;
+  float m_20;
+  float m_24;
+  float m_28;
+  float m_32;
+  float m_36;
+  float m_40;
+  float m_44;
 
-  C_MTXOrtho(v36, 0.0, 448.0, 0.0, 512.0, 1.0, 10000.0);
-  GXSetProjection_Impl(v36, (GXProjectionType)1);
-  PSMTXTrans((float (*)[4])v36[4], 0.0, 0.0, -4.0);
-  *(float *)xmmword_CEDDF0 = v36[4][0];
+  C_MTXOrtho(mtx2, 0.0, 448.0, 0.0, 512.0, 1.0, 10000.0);
+  GXSetProjection_Impl(mtx2, (GXProjectionType)1);
+  PSMTXTrans((float (*)[4])mtx2[4], 0.0, 0.0, -4.0);
+  *(float *)xmmword_CEDDF0 = mtx2[4][0];
   *((float *)xmmword_CEDDF0 + 1) = m_16;
   *((float *)xmmword_CEDDF0 + 2) = m_32;
   *((float *)xmmword_CEDDF0 + 3) = 0.0;
-  *(float *)xmmword_CEDE00 = v36[4][1];
+  *(float *)xmmword_CEDE00 = mtx2[4][1];
   xmmword_CEDA00 = xmmword_CEDDF0[0];
   *((float *)xmmword_CEDE00 + 1) = m_20;
   *((float *)xmmword_CEDE00 + 2) = m_36;
   *((float *)xmmword_CEDE00 + 3) = 0.0;
   xmmword_CEDA10 = xmmword_CEDE00[0];
-  *(float *)xmmword_CEDE10 = v36[4][2];
+  *(float *)xmmword_CEDE10 = mtx2[4][2];
   *((float *)xmmword_CEDE10 + 1) = m_24;
   *((float *)xmmword_CEDE10 + 2) = m_40;
   *((float *)xmmword_CEDE10 + 3) = 0.0;
   xmmword_CEDA20 = xmmword_CEDE10[0];
-  *(float *)xmmword_CEDE20 = v36[4][3];
+  *(float *)xmmword_CEDE20 = mtx2[4][3];
   *((float *)xmmword_CEDE20 + 1) = m_28;
   *((float *)xmmword_CEDE20 + 2) = m_44;
   *((float *)xmmword_CEDE20 + 3) = 1.0;
@@ -31240,7 +30132,7 @@ HRESULT __cdecl uses_C_MTXOrtho_GXSetProjection_Impl_53C3C0(
   dword_CC7248 = 0;
   dword_CC724C = 0;
   dword_CC7250 = 0x1000100;
-  v10 = g_GXD3DState;
+  gxD3DState = g_GXD3DState;
   flt_CC77DC[0] = 1.0;
   dword_CC7254 = 0x100;
   flt_CC77EC = 1.0;
@@ -31259,7 +30151,7 @@ HRESULT __cdecl uses_C_MTXOrtho_GXSetProjection_Impl_53C3C0(
   if ( g_GXD3DState->CurCullModeState_478 != 1 )
   {
     g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_CULLMODE, 1);
-    v10->CurCullModeState_478 = 1;
+    gxD3DState->CurCullModeState_478 = 1;
   }
   v11 = 0;
   dword_CC7198[0] = 1;
@@ -31269,18 +30161,18 @@ HRESULT __cdecl uses_C_MTXOrtho_GXSetProjection_Impl_53C3C0(
     v11 = 8;
   v12 = v11 | 7;
   v34 = &g_GXD3DState->unk490[0x230];
-  if ( v12 != *(_DWORD *)&g_GXD3DState->unk490[0x230] )
+  if ( v12 != *(uint32_t *)&g_GXD3DState->unk490[0x230] )
   {
     g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_COLORWRITEENABLE, v12);
-    *(_DWORD *)v34 = v12;
+    *(uint32_t *)v34 = v12;
   }
-  v13 = g_GXD3DState;
-  v14 = *(_DWORD *)&g_GXD3DState->unk490[0x230] == 0xF;
+  gxD3DState2 = g_GXD3DState;
+  flag = *(uint32_t *)&g_GXD3DState->unk490[0x230] == 0xF;
   dword_82BF50 = 1;
-  if ( !v14 )
+  if ( !flag )
   {
     g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_COLORWRITEENABLE, 0xF);
-    *(_DWORD *)&v13->unk490[0x230] = 0xF;
+    *(uint32_t *)&gxD3DState2->unk490[0x230] = 0xF;
   }
   dword_82BF54 = 1;
   dword_87D7AC = GX_BM_BLEND;
@@ -31292,7 +30184,7 @@ HRESULT __cdecl uses_C_MTXOrtho_GXSetProjection_Impl_53C3C0(
   GXExt_D3DSetRenderState(g_GXD3DState, D3DRS_SRCBLEND, 5u);
   GXExt_D3DSetRenderState(g_GXD3DState, D3DRS_DESTBLEND, 6u);
   GXBegin_Impl(GX_TRIANGLESTRIP, GX_VTXFMT0, 4);
-  v15 = 0x44 * (unsigned __int16)g_GX_CurPositionIdx;
+  v15 = 0x44 * (uint16_t)g_GX_CurPositionIdx;
   byte_CC7750 = 0;
   *(float *)((char *)&stru_87D8D0.x + v15) = a2;
   byte_CC7752 = 0;
@@ -31300,25 +30192,25 @@ HRESULT __cdecl uses_C_MTXOrtho_GXSetProjection_Impl_53C3C0(
   *(float *)((char *)&stru_87D8D0.z + v15) = -0.0099999998;
   ++g_GX_CurPositionIdx;
   GXColor1u32_Impl(a10);
-  v16 = 0x11 * (unsigned __int16)g_GX_CurTexCoordIdx;
+  v16 = 0x11 * (uint16_t)g_GX_CurTexCoordIdx;
   byte_CC7750 = 0;
   GTexCoordX[v16] = a6;
   byte_CC7752 = 0;
   GTexCoordY[v16] = a7;
   ++g_GX_CurTexCoordIdx;
   v33 = a2 + a4;
-  v17 = 0x44 * (unsigned __int16)g_GX_CurPositionIdx;
+  v17 = 0x44 * (uint16_t)g_GX_CurPositionIdx;
   *(float *)((char *)&stru_87D8D0.x + v17) = v33;
   *(float *)((char *)&stru_87D8D0.y + v17) = a3;
   *(float *)((char *)&stru_87D8D0.z + v17) = -0.0099999998;
   ++g_GX_CurPositionIdx;
   GXColor1u32_Impl(a10);
-  v18 = 0x11 * (unsigned __int16)g_GX_CurTexCoordIdx;
+  v18 = 0x11 * (uint16_t)g_GX_CurTexCoordIdx;
   GTexCoordX[v18] = a8;
   byte_CC7750 = 0;
   GTexCoordY[v18] = a7;
   ++g_GX_CurTexCoordIdx;
-  v19 = 0x44 * (unsigned __int16)g_GX_CurPositionIdx;
+  v19 = 0x44 * (uint16_t)g_GX_CurPositionIdx;
   byte_CC7752 = 0;
   *(float *)((char *)&stru_87D8D0.x + v19) = a2;
   v35 = a3 + a5;
@@ -31326,98 +30218,59 @@ HRESULT __cdecl uses_C_MTXOrtho_GXSetProjection_Impl_53C3C0(
   *(float *)((char *)&stru_87D8D0.z + v19) = -0.0099999998;
   ++g_GX_CurPositionIdx;
   GXColor1u32_Impl(a10);
-  v20 = 0x11 * (unsigned __int16)g_GX_CurTexCoordIdx;
+  v20 = 0x11 * (uint16_t)g_GX_CurTexCoordIdx;
   byte_CC7750 = 0;
   GTexCoordX[v20] = a6;
   byte_CC7752 = 0;
   GTexCoordY[v20] = a9;
   ++g_GX_CurTexCoordIdx;
-  v21 = 0x44 * (unsigned __int16)g_GX_CurPositionIdx;
+  v21 = 0x44 * (uint16_t)g_GX_CurPositionIdx;
   *(float *)((char *)&stru_87D8D0.x + v21) = v33;
   *(float *)((char *)&stru_87D8D0.y + v21) = v35;
   *(float *)((char *)&stru_87D8D0.z + v21) = -0.0099999998;
   ++g_GX_CurPositionIdx;
   GXColor1u32_Impl(a10);
-  v22 = 0x11 * (unsigned __int16)g_GX_CurTexCoordIdx;
+  v22 = 0x11 * (uint16_t)g_GX_CurTexCoordIdx;
   GTexCoordX[v22] = a8;
   GTexCoordY[v22] = a9;
-  v23 = g_D3D_VtxDeclarations[g_MiscVertexShaders[0].VtxDeclareIdx_4];
-  v24 = g_GXD3DState;
+  gD3dVtxDeclarations = g_D3D_VtxDeclarations[g_MiscVertexShaders[0].VtxDeclareIdx_4];
+  gxD3DState3 = g_GXD3DState;
   ++g_GX_CurTexCoordIdx;
-  v25 = g_GXD3DState;
-  if ( v23 != g_GXD3DState->CurVertexDecl_0 )
+  gxD3DState4 = g_GXD3DState;
+  if ( gD3dVtxDeclarations != g_GXD3DState->CurVertexDecl_0 )
   {
-    g_IDirect3DDevice9->lpVtbl->SetVertexDeclaration(g_IDirect3DDevice9, v23);
-    v24 = g_GXD3DState;
-    v25->CurVertexDecl_0 = v23;
+    g_IDirect3DDevice9->lpVtbl->SetVertexDeclaration(g_IDirect3DDevice9, gD3dVtxDeclarations);
+    gxD3DState3 = g_GXD3DState;
+    gxD3DState4->CurVertexDecl_0 = gD3dVtxDeclarations;
   }
-  p_CurVertexShader_4 = &v24->CurVertexShader_4;
-  Shader_8 = g_MiscVertexShaders[0].Shader_8;
-  if ( g_MiscVertexShaders[0].Shader_8 != v24->CurVertexShader_4 )
+  p_CurVertexShader = &gxD3DState3->CurVertexShader_4;
+  Shader = g_MiscVertexShaders[0].Shader_8;
+  if ( g_MiscVertexShaders[0].Shader_8 != gxD3DState3->CurVertexShader_4 )
   {
     g_IDirect3DDevice9->lpVtbl->SetVertexShader(g_IDirect3DDevice9, g_MiscVertexShaders[0].Shader_8);
-    *p_CurVertexShader_4 = Shader_8;
+    *p_CurVertexShader = Shader;
   }
   g_IDirect3DDevice9->lpVtbl->SetVertexShaderConstantF(g_IDirect3DDevice9, 0, (const float *)&xmmword_CEDDB0, 4);
-  v28 = g_GXD3DState;
-  Shader_4 = g_MiscPixelShaders[0].Shader_4;
+  gxD3DState5 = g_GXD3DState;
+  Shader2 = g_MiscPixelShaders[0].Shader_4;
   if ( g_MiscPixelShaders[0].Shader_4 != g_GXD3DState->CurPixelShader_8 )
   {
     g_IDirect3DDevice9->lpVtbl->SetPixelShader(g_IDirect3DDevice9, g_MiscPixelShaders[0].Shader_4);
-    v28->CurPixelShader_8 = Shader_4;
+    gxD3DState5->CurPixelShader_8 = Shader2;
   }
   v30 = (&image_id_data)[2 * a1];
-  v31 = g_GXD3DState;
+  gxD3DState6 = g_GXD3DState;
   if ( v30 != g_GXD3DState->CurTexture_C[0] )
   {
     g_IDirect3DDevice9->lpVtbl->SetTexture(g_IDirect3DDevice9, 0, (IDirect3DBaseTexture9 *)(&image_id_data)[2 * a1]);
-    v31->CurTexture_C[0] = v30;
+    gxD3DState6->CurTexture_C[0] = v30;
   }
   dword_CED698[0] = v30;
-  GXExt_CopyToVertexCoordBuffer(&stru_87D8D0, (unsigned __int16)g_GX_CurPositionIdx, 0);
-  GXExt_CopyToVertexColorBuffer((int)&stru_87D8D0, (unsigned __int16)g_GX_CurColorIdx, 1u);
-  GXExt_CopyToVertexTextureBuffer((int)&stru_87D8D0, (unsigned __int16)g_GX_CurTexCoordIdx, 2u);
+  GXExt_CopyToVertexCoordBuffer(&stru_87D8D0, (uint16_t)g_GX_CurPositionIdx, 0);
+  GXExt_CopyToVertexColorBuffer((int)&stru_87D8D0, (uint16_t)g_GX_CurColorIdx, 1u);
+  GXExt_CopyToVertexTextureBuffer((int)&stru_87D8D0, (uint16_t)g_GX_CurTexCoordIdx, 2u);
   return g_IDirect3DDevice9->lpVtbl->DrawPrimitive(g_IDirect3DDevice9, D3DPT_TRIANGLESTRIP, 0, 2);
 }
-// 82B954: using guessed type int GTexCoordArgByteID;
-// 82BF50: using guessed type int dword_82BF50;
-// 82BF54: using guessed type int dword_82BF54;
-// 87D90C: using guessed type float GTexCoordX[];
-// 87D910: using guessed type float GTexCoordY[];
-// CBD88E: using guessed type __int16 g_GX_CurPositionIdx;
-// CBD890: using guessed type __int16 g_GX_CurColorIdx;
-// CBD894: using guessed type __int16 g_GX_CurTexCoordIdx;
-// CC6BE8: using guessed type int dword_CC6BE8;
-// CC7198: using guessed type int dword_CC7198[];
-// CC719C: using guessed type int dword_CC719C;
-// CC7248: using guessed type int dword_CC7248;
-// CC724C: using guessed type int dword_CC724C;
-// CC7250: using guessed type int dword_CC7250;
-// CC7254: using guessed type int dword_CC7254;
-// CC7258: using guessed type int dword_CC7258;
-// CC725C: using guessed type int dword_CC725C;
-// CC7260: using guessed type int dword_CC7260;
-// CC7750: using guessed type char byte_CC7750;
-// CC7752: using guessed type char byte_CC7752;
-// CC77D8: using guessed type __int16 word_CC77D8[];
-// CC77DA: using guessed type char byte_CC77DA;
-// CC77DC: using guessed type float flt_CC77DC[];
-// CC77E8: using guessed type __int16 word_CC77E8;
-// CC77EA: using guessed type char byte_CC77EA;
-// CC77EC: using guessed type float flt_CC77EC;
-// CC77F8: using guessed type __int16 word_CC77F8;
-// CC77FA: using guessed type char byte_CC77FA;
-// CC77FC: using guessed type float flt_CC77FC;
-// CECB41: using guessed type char g_GX_NumTexGens;
-// CEDA00: using guessed type __int128 xmmword_CEDA00;
-// CEDA10: using guessed type __int128 xmmword_CEDA10;
-// CEDA20: using guessed type __int128 xmmword_CEDA20;
-// CEDA30: using guessed type __int128 xmmword_CEDA30;
-// CEDDB0: using guessed type __int128 xmmword_CEDDB0;
-// CEDDF0: using guessed type __int128 xmmword_CEDDF0[];
-// CEDE00: using guessed type __int128 xmmword_CEDE00[];
-// CEDE10: using guessed type __int128 xmmword_CEDE10[];
-// CEDE20: using guessed type __int128 xmmword_CEDE20[];
 
 //======================================================================
 // wrap_Render2DTexturedQuad_53CB70
@@ -31426,7 +30279,7 @@ HRESULT __cdecl uses_C_MTXOrtho_GXSetProjection_Impl_53C3C0(
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-HRESULT __cdecl wrap_Render2DTexturedQuad_53CB70(int a1, float a2, float a3, float a4, float a5, int a6)
+HRESULT wrap_Render2DTexturedQuad_53CB70(int a1, float a2, float a3, float a4, float a5, int a6)
 {
   return Render2DTexturedQuad(a1, a2, a3, a4, a5, 0.0, 0.0, 1.0, 1.0, a6);
 }
@@ -31439,11 +30292,11 @@ HRESULT __cdecl wrap_Render2DTexturedQuad_53CB70(int a1, float a2, float a3, flo
 //======================================================================
 int GXLoadImageRocksTEST()
 {
-  int result; // eax
-  FILE *f; // esi
-  size_t fileSize; // edi
-  const void *v3; // ebx
-  HRESULT v4; // eax
+  int result;
+  FILE *f;
+  size_t fileSize;
+  const void *result2;
+  HRESULT v4;
 
   result = (int)fopen("BIO4\\test\\Rocks.tga", "rb");
   f = (FILE *)result;
@@ -31453,14 +30306,14 @@ int GXLoadImageRocksTEST()
     fileSize = ftell(f);
     fseek(f, 0, 0);
     result = (int)Hap_AllocMem(fileSize, "src\\Hap\\XBOX360\\gx.cpp", 0x53CA);
-    v3 = (const void *)result;
+    result2 = (const void *)result;
     if ( result )
     {
       fread((void *)result, fileSize, 1u, f);
       fclose(f);
       v4 = D3DXCreateTextureFromFileInMemoryEx(
              g_IDirect3DDevice9,
-             v3,
+             result2,
              fileSize,
              0xFFFFFFFE,
              0xFFFFFFFE,
@@ -31501,15 +30354,14 @@ IDirect3DDevice9 *get_g_IDirect3DDevice9_53CCB0()
 // name: LIKELY (was unnamed in the original listing)
 // called by: wrap_Set_Global_Char_Value_553BB0
 //======================================================================
-char __cdecl Set_Global_Char_Value(char a1)
+char Set_Global_Char_Value(char a1)
 {
-  char result; // al
+  char result;
 
   result = a1;
   byte_CED65A = a1;
   return result;
 }
-// CED65A: using guessed type char byte_CED65A;
 
 //======================================================================
 // Set_Global_Byte_Value
@@ -31518,15 +30370,14 @@ char __cdecl Set_Global_Char_Value(char a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: wrap_Set_Global_Byte_Value_553BD0
 //======================================================================
-int __cdecl Set_Global_Byte_Value(unsigned __int8 a1)
+int Set_Global_Byte_Value(uint8_t a1)
 {
-  int result; // eax
+  int result;
 
   result = a1;
   dword_CC70A0 = a1;
   return result;
 }
-// CC70A0: using guessed type int dword_CC70A0;
 
 //======================================================================
 // D3D_Shader3C
@@ -31534,69 +30385,65 @@ int __cdecl Set_Global_Byte_Value(unsigned __int8 a1)
 // 1.1.0 FO: 0x0053D370 | RVA: 0x0053DF70 | VA: 0x0093DF70 | code: same
 // called by: nobody found
 //======================================================================
-HRESULT __cdecl D3D_Shader3C(int a1)
+HRESULT D3D_Shader3C(int a1)
 {
-  IDirect3DVertexDeclaration9 *v1; // esi
-  GX_D3DState *v2; // ecx
-  GX_D3DState *v3; // edi
-  IDirect3DVertexShader9 **p_CurVertexShader_4; // esi
-  IDirect3DVertexShader9 *Shader_8; // edi
-  HRESULT result; // eax
-  GX_D3DState *v7; // esi
-  GX_D3DState *v8; // esi
-  GX_D3DState *v9; // esi
-  int v10; // [esp+8h] [ebp-8h] BYREF
-  int v11; // [esp+Ch] [ebp-4h] BYREF
+  IDirect3DVertexDeclaration9 *gD3dVtxDeclarations;
+  GX_D3DState *gxD3DState;
+  GX_D3DState *gxD3DState2;
+  IDirect3DVertexShader9 **p_CurVertexShader;
+  IDirect3DVertexShader9 *Shader;
+  HRESULT result;
+  GX_D3DState *gxD3DState3;
+  GX_D3DState *gxD3DState4;
+  GX_D3DState *gxD3DState5;
+  int v10;
+  int v11;
 
   GXEnd_SubGetPolygonNum(a1, g_GX_type, &v10, &v11);
-  v1 = g_D3D_VtxDeclarations[g_MiscVertexShaders[0].VtxDeclareIdx_4];
-  v2 = g_GXD3DState;
-  v3 = g_GXD3DState;
-  if ( v1 != g_GXD3DState->CurVertexDecl_0 )
+  gD3dVtxDeclarations = g_D3D_VtxDeclarations[g_MiscVertexShaders[0].VtxDeclareIdx_4];
+  gxD3DState = g_GXD3DState;
+  gxD3DState2 = g_GXD3DState;
+  if ( gD3dVtxDeclarations != g_GXD3DState->CurVertexDecl_0 )
   {
     g_IDirect3DDevice9->lpVtbl->SetVertexDeclaration(
       g_IDirect3DDevice9,
       g_D3D_VtxDeclarations[g_MiscVertexShaders[0].VtxDeclareIdx_4]);
-    v2 = g_GXD3DState;
-    v3->CurVertexDecl_0 = v1;
+    gxD3DState = g_GXD3DState;
+    gxD3DState2->CurVertexDecl_0 = gD3dVtxDeclarations;
   }
-  p_CurVertexShader_4 = &v2->CurVertexShader_4;
-  Shader_8 = g_MiscVertexShaders[0].Shader_8;
-  if ( g_MiscVertexShaders[0].Shader_8 != v2->CurVertexShader_4 )
+  p_CurVertexShader = &gxD3DState->CurVertexShader_4;
+  Shader = g_MiscVertexShaders[0].Shader_8;
+  if ( g_MiscVertexShaders[0].Shader_8 != gxD3DState->CurVertexShader_4 )
   {
     g_IDirect3DDevice9->lpVtbl->SetVertexShader(g_IDirect3DDevice9, g_MiscVertexShaders[0].Shader_8);
-    *p_CurVertexShader_4 = Shader_8;
+    *p_CurVertexShader = Shader;
   }
   g_IDirect3DDevice9->lpVtbl->SetVertexShaderConstantF(g_IDirect3DDevice9, 0, (const float *)&xmmword_CEDDB0, 4);
   D3D_Shader3C_Continued();
-  GXExt_CopyToVertexCoordBuffer(&stru_87D8D0, (unsigned __int16)g_GX_CurPositionIdx, 0);
-  GXExt_CopyToVertexColorBuffer((int)&stru_87D8D0, (unsigned __int16)g_GX_CurColorIdx, 1u);
-  GXExt_CopyToVertexTextureBuffer((int)&stru_87D8D0, (unsigned __int16)g_GX_CurTexCoordIdx, 2u);
+  GXExt_CopyToVertexCoordBuffer(&stru_87D8D0, (uint16_t)g_GX_CurPositionIdx, 0);
+  GXExt_CopyToVertexColorBuffer((int)&stru_87D8D0, (uint16_t)g_GX_CurColorIdx, 1u);
+  GXExt_CopyToVertexTextureBuffer((int)&stru_87D8D0, (uint16_t)g_GX_CurTexCoordIdx, 2u);
   result = g_IDirect3DDevice9->lpVtbl->DrawPrimitive(g_IDirect3DDevice9, D3DPT_TRIANGLESTRIP, 0, 2);
-  v7 = g_GXD3DState;
+  gxD3DState3 = g_GXD3DState;
   if ( g_GXD3DState->CurTexture_C[0] )
   {
     result = g_IDirect3DDevice9->lpVtbl->SetTexture(g_IDirect3DDevice9, 0, 0);
-    v7->CurTexture_C[0] = 0;
+    gxD3DState3->CurTexture_C[0] = 0;
   }
-  v8 = g_GXD3DState;
+  gxD3DState4 = g_GXD3DState;
   if ( g_GXD3DState->CurTexture_C[1] )
   {
     result = g_IDirect3DDevice9->lpVtbl->SetTexture(g_IDirect3DDevice9, 1, 0);
-    v8->CurTexture_C[1] = 0;
+    gxD3DState4->CurTexture_C[1] = 0;
   }
-  v9 = g_GXD3DState;
+  gxD3DState5 = g_GXD3DState;
   if ( g_GXD3DState->CurTexture_C[2] )
   {
     result = g_IDirect3DDevice9->lpVtbl->SetTexture(g_IDirect3DDevice9, 2, 0);
-    v9->CurTexture_C[2] = 0;
+    gxD3DState5->CurTexture_C[2] = 0;
   }
   return result;
 }
-// CBD88E: using guessed type __int16 g_GX_CurPositionIdx;
-// CBD890: using guessed type __int16 g_GX_CurColorIdx;
-// CBD894: using guessed type __int16 g_GX_CurTexCoordIdx;
-// CEDDB0: using guessed type __int128 xmmword_CEDDB0;
 
 //======================================================================
 // setval_CC7500
@@ -31604,15 +30451,14 @@ HRESULT __cdecl D3D_Shader3C(int a1)
 // 1.1.0 FO: 0x0053D530 | RVA: 0x0053E130 | VA: 0x0093E130 | code: same
 // called by: wrap_setval_CC7500_xref_5535D0
 //======================================================================
-int __cdecl setval_CC7500(int a1)
+int setval_CC7500(int a1)
 {
-  int result; // eax
+  int result;
 
   result = a1;
   dword_CC7500 = a1;
   return result;
 }
-// CC7500: using guessed type int dword_CC7500;
 
 //======================================================================
 // GX_drawBloomPass_547CC0
@@ -31620,27 +30466,28 @@ int __cdecl setval_CC7500(int a1)
 // 1.1.0 FO: 0x00548330 | RVA: 0x00548F30 | VA: 0x00948F30 | code: changed
 // name: GUESS (was unnamed in the original listing)
 // called by: PrepareBloom
+// call: HRESULT __usercall GX_drawBloomPass_547CC0@<eax>(IDirect3DTexture9 *a1)
 //======================================================================
-HRESULT __usercall GX_drawBloomPass_547CC0@<eax>(IDirect3DTexture9 *a1)
+HRESULT GX_drawBloomPass_547CC0(IDirect3DTexture9 *a1)
 {
-  GX_D3DState *v1; // ecx
-  IDirect3DVertexDeclaration9 *v2; // ebx
-  GX_D3DState *v3; // esi
-  IDirect3DVertexShader9 **p_CurVertexShader_4; // esi
-  IDirect3DVertexShader9 *v5; // ebx
-  GX_D3DState *v6; // ebx
-  IDirect3DPixelShader9 *Shader_4; // esi
-  GX_D3DState *v8; // ebx
-  GX_D3DState *v9; // edi
-  GX_D3DState *v10; // edi
-  GX_D3DState *v11; // edi
-  GX_D3DState *v12; // edi
-  GX_D3DState *v13; // edi
-  IDirect3DSurface9 *v14; // edi
-  IDirect3DSurface9 *v15; // ebx
-  unsigned int v16; // eax
-  unsigned int v17; // esi
-  IDirect3DSurface9 *v18; // eax
+  GX_D3DState *gxD3DState;
+  IDirect3DVertexDeclaration9 *v2;
+  GX_D3DState *gxD3DState2;
+  IDirect3DVertexShader9 **p_CurVertexShader;
+  IDirect3DVertexShader9 *v5;
+  GX_D3DState *gxD3DState3;
+  IDirect3DPixelShader9 *Shader;
+  GX_D3DState *gxD3DState4;
+  GX_D3DState *gxD3DState5;
+  GX_D3DState *gxD3DState6;
+  GX_D3DState *gxD3DState7;
+  GX_D3DState *gxD3DState8;
+  GX_D3DState *gxD3DState9;
+  IDirect3DSurface9 *v14;
+  IDirect3DSurface9 *v15;
+  uint32_t v16;
+  uint32_t v17;
+  IDirect3DSurface9 *v18;
   HRESULT (__stdcall *SetRenderTarget)(IDirect3DDevice9 *, DWORD, IDirect3DSurface9 *); // eax
   GX_D3DState *v20; // ecx
   IDirect3DVertexDeclaration9 *v21; // esi
@@ -31667,70 +30514,70 @@ HRESULT __usercall GX_drawBloomPass_547CC0@<eax>(IDirect3DTexture9 *a1)
   g_IDirect3DDevice9->lpVtbl->SetRenderTarget(g_IDirect3DDevice9, 0, dword_CED660);
   g_IDirect3DDevice9->lpVtbl->Clear(g_IDirect3DDevice9, 0, 0, 1u, 0xFF000000, 1.0, 0);
   g_IDirect3DDevice9->lpVtbl->SetStreamSource(g_IDirect3DDevice9, 0, g_WriteOnlyVertexBuf_2, 0, 0x10);
-  v1 = g_GXD3DState;
+  gxD3DState = g_GXD3DState;
   v2 = dword_CC7FF8;
-  v3 = g_GXD3DState;
+  gxD3DState2 = g_GXD3DState;
   if ( dword_CC7FF8 != g_GXD3DState->CurVertexDecl_0 )
   {
     g_IDirect3DDevice9->lpVtbl->SetVertexDeclaration(g_IDirect3DDevice9, dword_CC7FF8);
-    v1 = g_GXD3DState;
-    v3->CurVertexDecl_0 = v2;
+    gxD3DState = g_GXD3DState;
+    gxD3DState2->CurVertexDecl_0 = v2;
   }
-  p_CurVertexShader_4 = &v1->CurVertexShader_4;
+  p_CurVertexShader = &gxD3DState->CurVertexShader_4;
   v5 = dword_CC7FF4;
-  if ( dword_CC7FF4 != v1->CurVertexShader_4 )
+  if ( dword_CC7FF4 != gxD3DState->CurVertexShader_4 )
   {
     g_IDirect3DDevice9->lpVtbl->SetVertexShader(g_IDirect3DDevice9, dword_CC7FF4);
-    *p_CurVertexShader_4 = v5;
+    *p_CurVertexShader = v5;
   }
   v35[0] = 1.0;
   v35[1] = 1.0;
   v35[2] = 1.0;
   v35[3] = 1.0;
   g_IDirect3DDevice9->lpVtbl->SetVertexShaderConstantF(g_IDirect3DDevice9, 0, v35, 1);
-  v6 = g_GXD3DState;
-  Shader_4 = g_MiscPixelShaders[0x34].Shader_4;
+  gxD3DState3 = g_GXD3DState;
+  Shader = g_MiscPixelShaders[0x34].Shader_4;
   if ( g_MiscPixelShaders[0x34].Shader_4 != g_GXD3DState->CurPixelShader_8 )
   {
     g_IDirect3DDevice9->lpVtbl->SetPixelShader(g_IDirect3DDevice9, g_MiscPixelShaders[0x34].Shader_4);
-    v6->CurPixelShader_8 = Shader_4;
+    gxD3DState3->CurPixelShader_8 = Shader;
   }
-  v8 = g_GXD3DState;
+  gxD3DState4 = g_GXD3DState;
   if ( a1 != g_GXD3DState->CurTexture_C[0] )
   {
     g_IDirect3DDevice9->lpVtbl->SetTexture(g_IDirect3DDevice9, 0, (IDirect3DBaseTexture9 *)a1);
-    v8->CurTexture_C[0] = a1;
+    gxD3DState4->CurTexture_C[0] = a1;
   }
   dword_CED698[0] = a1;
-  v9 = g_GXD3DState;
+  gxD3DState5 = g_GXD3DState;
   if ( g_GXD3DState->CurSampMinFilter_780 != 2 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 0, D3DSAMP_MINFILTER, 2);
-    v9->CurSampMinFilter_780 = 2;
+    gxD3DState5->CurSampMinFilter_780 = 2;
   }
-  v10 = g_GXD3DState;
+  gxD3DState6 = g_GXD3DState;
   if ( g_GXD3DState->CurSampMagFilter_77C != 2 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 0, D3DSAMP_MAGFILTER, 2);
-    v10->CurSampMagFilter_77C = 2;
+    gxD3DState6->CurSampMagFilter_77C = 2;
   }
-  v11 = g_GXD3DState;
+  gxD3DState7 = g_GXD3DState;
   if ( g_GXD3DState->CurSampMipFilter_784 != 2 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 0, D3DSAMP_MIPFILTER, 2);
-    v11->CurSampMipFilter_784 = 2;
+    gxD3DState7->CurSampMipFilter_784 = 2;
   }
-  v12 = g_GXD3DState;
+  gxD3DState8 = g_GXD3DState;
   if ( g_GXD3DState->CurSampAddressU_76C != 3 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 0, D3DSAMP_ADDRESSU, 3);
-    v12->CurSampAddressU_76C = 3;
+    gxD3DState8->CurSampAddressU_76C = 3;
   }
-  v13 = g_GXD3DState;
+  gxD3DState9 = g_GXD3DState;
   if ( g_GXD3DState->CurSampAddressV_770 != 3 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 0, D3DSAMP_ADDRESSV, 3);
-    v13->CurSampAddressV_770 = 3;
+    gxD3DState9->CurSampAddressV_770 = 3;
   }
   g_IDirect3DDevice9->lpVtbl->DrawPrimitive(g_IDirect3DDevice9, D3DPT_TRIANGLELIST, 0, 2);
   v14 = dword_CED660;
@@ -31831,108 +30678,105 @@ HRESULT __usercall GX_drawBloomPass_547CC0@<eax>(IDirect3DTexture9 *a1)
   dword_CED698[0] = v32;
   return g_IDirect3DDevice9->lpVtbl->DrawPrimitive(g_IDirect3DDevice9, D3DPT_TRIANGLELIST, 0, 2);
 }
-// C842: using guessed type int j_OSPanic_nullsub(_DWORD, _DWORD, const char *, ...);
-// 82C1E0: using guessed type float flt_82C1E0;
-// 82C1E4: using guessed type float flt_82C1E4;
-// 82C1E8: using guessed type float flt_82C1E8;
 
 //======================================================================
 // PrepareBloom
 // FO: 0x00547770 | RVA: 0x00548370 | VA: 0x00948370 | address: VERIFIED
 // 1.1.0 FO: 0x005489E0 | RVA: 0x005495E0 | VA: 0x009495E0 | code: same
 // called by: GXDoPostProcess_Impl
+// call: __stdcall
 //======================================================================
-void __stdcall PrepareBloom()
+void PrepareBloom()
 {
-  GX_D3DState *v0; // esi
-  UINT v1; // edi
-  unsigned int v2; // ebx
-  D3DFORMAT BackBufferFormat; // esi
-  GX_D3DState *v4; // esi
-  GX_D3DState *v5; // esi
-  GX_D3DState *v6; // esi
-  GX_D3DState *v7; // esi
-  GX_D3DState *v8; // esi
-  GX_D3DState *v9; // esi
-  GX_D3DState *v10; // esi
-  GX_D3DState *v11; // esi
-  GX_D3DState *v12; // esi
-  GX_D3DState *v13; // esi
-  GX_D3DState *v14; // ecx
-  IDirect3DVertexDeclaration9 *v15; // esi
-  GX_D3DState *v16; // edi
-  IDirect3DVertexShader9 **p_CurVertexShader_4; // esi
-  IDirect3DVertexShader9 *v18; // edi
-  GX_D3DState *v19; // esi
-  IDirect3DPixelShader9 *Shader_4; // edi
-  IDirect3DTexture9 *v21; // esi
-  GX_D3DState *v22; // edi
-  GX_D3DState *v23; // edi
-  IDirect3DTexture9 *v24; // esi
-  GX_D3DState *v25; // esi
-  GX_D3DState *v26; // esi
-  GX_D3DState *v27; // esi
-  GX_D3DState *v28; // esi
-  GX_D3DState *v29; // esi
-  GX_D3DState *v30; // esi
-  IDirect3DPixelShader9 *v31; // edi
-  IDirect3DTexture9 *v32; // esi
-  GX_D3DState *v33; // edi
-  GX_D3DState *v34; // esi
-  GX_D3DState *v35; // esi
-  GX_D3DState *v36; // esi
-  GX_D3DState *v37; // esi
-  GX_D3DState *v38; // esi
-  GX_D3DState *v39; // esi
-  IDirect3DPixelShader9 *v40; // edi
-  IDirect3DTexture9 *v41; // esi
-  GX_D3DState *v42; // edi
-  GX_D3DState *v43; // esi
-  GX_D3DState *v44; // esi
-  GX_D3DState *v45; // esi
-  GX_D3DState *v46; // esi
-  GX_D3DState *v47; // esi
-  GX_D3DState *v48; // esi
-  GX_D3DState *v49; // esi
-  GX_D3DState *v50; // esi
-  DWORD v51; // edi
-  GX_D3DState *v52; // esi
-  DWORD v53; // edi
-  GX_D3DState *v54; // esi
-  DWORD v55; // edi
-  GX_D3DState *v56; // esi
-  DWORD v57; // edi
-  GX_D3DState *v58; // esi
-  DWORD v59; // edi
-  GX_D3DState *v60; // esi
-  DWORD v61; // edi
-  GX_D3DState *v62; // esi
-  DWORD v63; // edi
-  float v64[4]; // [esp+428h] [ebp-88h] BYREF
-  float v65[4]; // [esp+438h] [ebp-78h] BYREF
-  float v66[4]; // [esp+448h] [ebp-68h] BYREF
-  DWORD v67; // [esp+458h] [ebp-58h] BYREF
-  DWORD v68; // [esp+45Ch] [ebp-54h] BYREF
-  DWORD v69; // [esp+460h] [ebp-50h] BYREF
-  DWORD v70; // [esp+464h] [ebp-4Ch] BYREF
-  DWORD v71; // [esp+468h] [ebp-48h] BYREF
-  _DWORD v72[2]; // [esp+46Ch] [ebp-44h] BYREF
-  DWORD v73; // [esp+474h] [ebp-3Ch] BYREF
-  float v74; // [esp+478h] [ebp-38h] BYREF
-  float v75; // [esp+47Ch] [ebp-34h]
-  float v76; // [esp+480h] [ebp-30h]
-  float v77; // [esp+484h] [ebp-2Ch]
-  UINT v78; // [esp+488h] [ebp-28h]
-  IDirect3DSurface9 *v79; // [esp+48Ch] [ebp-24h] BYREF
-  IDirect3DSurface9 *v80; // [esp+490h] [ebp-20h] BYREF
-  D3DVIEWPORT9 v81; // [esp+494h] [ebp-1Ch] BYREF
+  GX_D3DState *gxD3DState;
+  UINT v1;
+  uint32_t v2;
+  D3DFORMAT BackBufferFormat;
+  GX_D3DState *gxD3DState2;
+  GX_D3DState *gxD3DState3;
+  GX_D3DState *gxD3DState4;
+  GX_D3DState *gxD3DState5;
+  GX_D3DState *gxD3DState6;
+  GX_D3DState *gxD3DState7;
+  GX_D3DState *gxD3DState8;
+  GX_D3DState *gxD3DState9;
+  GX_D3DState *gxD3DState10;
+  GX_D3DState *gxD3DState11;
+  GX_D3DState *gxD3DState12;
+  IDirect3DVertexDeclaration9 *v15;
+  GX_D3DState *gxD3DState13;
+  IDirect3DVertexShader9 **p_CurVertexShader;
+  IDirect3DVertexShader9 *v18;
+  GX_D3DState *gxD3DState14;
+  IDirect3DPixelShader9 *Shader;
+  IDirect3DTexture9 *v21;
+  GX_D3DState *gxD3DState15;
+  GX_D3DState *gxD3DState16;
+  IDirect3DTexture9 *v24;
+  GX_D3DState *gxD3DState17;
+  GX_D3DState *gxD3DState18;
+  GX_D3DState *gxD3DState19;
+  GX_D3DState *gxD3DState20;
+  GX_D3DState *gxD3DState21;
+  GX_D3DState *gxD3DState22;
+  IDirect3DPixelShader9 *Shader2;
+  IDirect3DTexture9 *v32;
+  GX_D3DState *gxD3DState23;
+  GX_D3DState *gxD3DState24;
+  GX_D3DState *gxD3DState25;
+  GX_D3DState *gxD3DState26;
+  GX_D3DState *gxD3DState27;
+  GX_D3DState *gxD3DState28;
+  GX_D3DState *gxD3DState29;
+  IDirect3DPixelShader9 *Shader3;
+  IDirect3DTexture9 *v41;
+  GX_D3DState *gxD3DState30;
+  GX_D3DState *gxD3DState31;
+  GX_D3DState *gxD3DState32;
+  GX_D3DState *gxD3DState33;
+  GX_D3DState *gxD3DState34;
+  GX_D3DState *gxD3DState35;
+  GX_D3DState *gxD3DState36;
+  GX_D3DState *gxD3DState37;
+  GX_D3DState *gxD3DState38;
+  DWORD v51;
+  GX_D3DState *gxD3DState39;
+  DWORD v53;
+  GX_D3DState *gxD3DState40;
+  DWORD v55;
+  GX_D3DState *gxD3DState41;
+  DWORD v57;
+  GX_D3DState *gxD3DState42;
+  DWORD v59;
+  GX_D3DState *gxD3DState43;
+  DWORD v61;
+  GX_D3DState *gxD3DState44;
+  DWORD v63;
+  float v64[4];
+  float v65[4];
+  float v66[4];
+  DWORD v67;
+  DWORD v68;
+  DWORD v69;
+  DWORD v70;
+  DWORD v71;
+  uint32_t v72[2];
+  DWORD v73;
+  float v74;
+  float v75;
+  float v76;
+  float v77;
+  UINT v78;
+  IDirect3DSurface9 *v79;
+  IDirect3DSurface9 *v80;
+  D3DVIEWPORT9 v81;
 
   g_IDirect3DDevice9->lpVtbl->GetRenderState(g_IDirect3DDevice9, D3DRS_CULLMODE, &v67);
-  v0 = g_GXD3DState;
+  gxD3DState = g_GXD3DState;
   if ( g_GXD3DState->CurCullModeState_478 != 3 )
   {
     g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_CULLMODE, 3);
-    v0->CurCullModeState_478 = 3;
+    gxD3DState->CurCullModeState_478 = 3;
   }
   v74 = 0.039999999;
   v75 = 20.0;
@@ -32055,41 +30899,41 @@ void __stdcall PrepareBloom()
   g_IDirect3DDevice9->lpVtbl->GetRenderState(g_IDirect3DDevice9, D3DRS_DESTBLEND, &v70);
   g_IDirect3DDevice9->lpVtbl->GetRenderState(g_IDirect3DDevice9, D3DRS_ZENABLE, &v73);
   g_IDirect3DDevice9->lpVtbl->GetRenderState(g_IDirect3DDevice9, D3DRS_ZWRITEENABLE, &v69);
-  v4 = g_GXD3DState;
+  gxD3DState2 = g_GXD3DState;
   if ( g_GXD3DState->CurZEnableState_43C )
   {
     g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_ZENABLE, 0);
-    v4->CurZEnableState_43C = 0;
+    gxD3DState2->CurZEnableState_43C = 0;
   }
-  v5 = g_GXD3DState;
+  gxD3DState3 = g_GXD3DState;
   if ( g_GXD3DState->CurZWriteEnableState_458 )
   {
     g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_ZWRITEENABLE, 0);
-    v5->CurZWriteEnableState_458 = 0;
+    gxD3DState3->CurZWriteEnableState_458 = 0;
   }
-  v6 = g_GXD3DState;
+  gxD3DState4 = g_GXD3DState;
   if ( g_GXD3DState->CurAlphaBlendEnableState_48C )
   {
     g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_ALPHABLENDENABLE, 0);
-    v6->CurAlphaBlendEnableState_48C = 0;
+    gxD3DState4->CurAlphaBlendEnableState_48C = 0;
   }
-  v7 = g_GXD3DState;
+  gxD3DState5 = g_GXD3DState;
   if ( g_GXD3DState->CurBlendOpState_6CC != 1 )
   {
     g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_BLENDOP, 1);
-    v7->CurBlendOpState_6CC = 1;
+    gxD3DState5->CurBlendOpState_6CC = 1;
   }
-  v8 = g_GXD3DState;
+  gxD3DState6 = g_GXD3DState;
   if ( g_GXD3DState->CurSrcBlendState_46C != 2 )
   {
     g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_SRCBLEND, 2);
-    v8->CurSrcBlendState_46C = 2;
+    gxD3DState6->CurSrcBlendState_46C = 2;
   }
-  v9 = g_GXD3DState;
+  gxD3DState7 = g_GXD3DState;
   if ( g_GXD3DState->CurDestBlendState_470 != 1 )
   {
     g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_DESTBLEND, 1);
-    v9->CurDestBlendState_470 = 1;
+    gxD3DState7->CurDestBlendState_470 = 1;
   }
   g_IDirect3DDevice9->lpVtbl->GetDepthStencilSurface(g_IDirect3DDevice9, &v79);
   g_IDirect3DDevice9->lpVtbl->SetDepthStencilSurface(g_IDirect3DDevice9, 0);
@@ -32097,107 +30941,107 @@ void __stdcall PrepareBloom()
   g_IDirect3DDevice9->lpVtbl->GetRenderTarget(g_IDirect3DDevice9, 0, &v80);
   g_IDirect3DDevice9->lpVtbl->StretchRect(g_IDirect3DDevice9, v80, 0, dword_CED62C, 0, D3DTEXF_NONE);
   RenderPostProcessBlur(dword_CED630);
-  v10 = g_GXD3DState;
+  gxD3DState8 = g_GXD3DState;
   if ( g_GXD3DState->CurAlphaBlendEnableState_48C )
   {
     g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_ALPHABLENDENABLE, 0);
-    v10->CurAlphaBlendEnableState_48C = 0;
+    gxD3DState8->CurAlphaBlendEnableState_48C = 0;
   }
-  v11 = g_GXD3DState;
+  gxD3DState9 = g_GXD3DState;
   if ( g_GXD3DState->CurBlendOpState_6CC != 1 )
   {
     g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_BLENDOP, 1);
-    v11->CurBlendOpState_6CC = 1;
+    gxD3DState9->CurBlendOpState_6CC = 1;
   }
-  v12 = g_GXD3DState;
+  gxD3DState10 = g_GXD3DState;
   if ( g_GXD3DState->CurSrcBlendState_46C != 2 )
   {
     g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_SRCBLEND, 2);
-    v12->CurSrcBlendState_46C = 2;
+    gxD3DState10->CurSrcBlendState_46C = 2;
   }
-  v13 = g_GXD3DState;
+  gxD3DState11 = g_GXD3DState;
   if ( g_GXD3DState->CurDestBlendState_470 != 1 )
   {
     g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_DESTBLEND, 1);
-    v13->CurDestBlendState_470 = 1;
+    gxD3DState11->CurDestBlendState_470 = 1;
   }
   g_IDirect3DDevice9->lpVtbl->SetRenderTarget(g_IDirect3DDevice9, 0, dword_CED634);
   g_IDirect3DDevice9->lpVtbl->Clear(g_IDirect3DDevice9, 0, 0, 1u, 0, 1.0, 0);
   g_IDirect3DDevice9->lpVtbl->SetStreamSource(g_IDirect3DDevice9, 0, g_VertexBuf_NonBlurry, 0, 0x10);
-  v14 = g_GXD3DState;
+  gxD3DState12 = g_GXD3DState;
   v15 = dword_CC7FF8;
-  v16 = g_GXD3DState;
+  gxD3DState13 = g_GXD3DState;
   if ( dword_CC7FF8 != g_GXD3DState->CurVertexDecl_0 )
   {
     g_IDirect3DDevice9->lpVtbl->SetVertexDeclaration(g_IDirect3DDevice9, dword_CC7FF8);
-    v14 = g_GXD3DState;
-    v16->CurVertexDecl_0 = v15;
+    gxD3DState12 = g_GXD3DState;
+    gxD3DState13->CurVertexDecl_0 = v15;
   }
-  p_CurVertexShader_4 = &v14->CurVertexShader_4;
+  p_CurVertexShader = &gxD3DState12->CurVertexShader_4;
   v18 = dword_CC7FF4;
-  if ( dword_CC7FF4 != v14->CurVertexShader_4 )
+  if ( dword_CC7FF4 != gxD3DState12->CurVertexShader_4 )
   {
     g_IDirect3DDevice9->lpVtbl->SetVertexShader(g_IDirect3DDevice9, dword_CC7FF4);
-    *p_CurVertexShader_4 = v18;
+    *p_CurVertexShader = v18;
   }
   v64[0] = 1.0;
   v64[1] = 1.0;
   v64[2] = 1.0;
   v64[3] = 1.0;
   g_IDirect3DDevice9->lpVtbl->SetVertexShaderConstantF(g_IDirect3DDevice9, 0, v64, 1);
-  v19 = g_GXD3DState;
-  Shader_4 = g_MiscPixelShaders[0x31].Shader_4;
+  gxD3DState14 = g_GXD3DState;
+  Shader = g_MiscPixelShaders[0x31].Shader_4;
   if ( g_MiscPixelShaders[0x31].Shader_4 != g_GXD3DState->CurPixelShader_8 )
   {
     g_IDirect3DDevice9->lpVtbl->SetPixelShader(g_IDirect3DDevice9, g_MiscPixelShaders[0x31].Shader_4);
-    v19->CurPixelShader_8 = Shader_4;
+    gxD3DState14->CurPixelShader_8 = Shader;
   }
   v21 = dword_CED630;
-  v22 = g_GXD3DState;
+  gxD3DState15 = g_GXD3DState;
   if ( dword_CED630 != g_GXD3DState->CurTexture_C[0] )
   {
     g_IDirect3DDevice9->lpVtbl->SetTexture(g_IDirect3DDevice9, 0, (IDirect3DBaseTexture9 *)dword_CED630);
-    v22->CurTexture_C[0] = v21;
+    gxD3DState15->CurTexture_C[0] = v21;
   }
-  v23 = g_GXD3DState;
+  gxD3DState16 = g_GXD3DState;
   dword_CED698[0] = v21;
   v24 = dword_CED674;
   if ( dword_CED674 != g_GXD3DState->CurTexture_C[1] )
   {
     g_IDirect3DDevice9->lpVtbl->SetTexture(g_IDirect3DDevice9, 1, (IDirect3DBaseTexture9 *)dword_CED674);
-    v23->CurTexture_C[1] = v24;
+    gxD3DState16->CurTexture_C[1] = v24;
   }
   dword_CED69C = (int)v24;
   g_IDirect3DDevice9->lpVtbl->SetPixelShaderConstantF(g_IDirect3DDevice9, 0, &v74, 1);
-  v25 = g_GXD3DState;
+  gxD3DState17 = g_GXD3DState;
   if ( g_GXD3DState->CurSampMinFilter_780 != 2 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 0, D3DSAMP_MINFILTER, 2);
-    v25->CurSampMinFilter_780 = 2;
+    gxD3DState17->CurSampMinFilter_780 = 2;
   }
-  v26 = g_GXD3DState;
+  gxD3DState18 = g_GXD3DState;
   if ( g_GXD3DState->CurSampMagFilter_77C != 2 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 0, D3DSAMP_MAGFILTER, 2);
-    v26->CurSampMagFilter_77C = 2;
+    gxD3DState18->CurSampMagFilter_77C = 2;
   }
-  v27 = g_GXD3DState;
+  gxD3DState19 = g_GXD3DState;
   if ( g_GXD3DState->CurSampMipFilter_784 != 1 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 0, D3DSAMP_MIPFILTER, 1);
-    v27->CurSampMipFilter_784 = 1;
+    gxD3DState19->CurSampMipFilter_784 = 1;
   }
-  v28 = g_GXD3DState;
+  gxD3DState20 = g_GXD3DState;
   if ( g_GXD3DState->CurSampAddressU_76C != 3 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 0, D3DSAMP_ADDRESSU, 3);
-    v28->CurSampAddressU_76C = 3;
+    gxD3DState20->CurSampAddressU_76C = 3;
   }
-  v29 = g_GXD3DState;
+  gxD3DState21 = g_GXD3DState;
   if ( g_GXD3DState->CurSampAddressV_770 != 3 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 0, D3DSAMP_ADDRESSV, 3);
-    v29->CurSampAddressV_770 = 3;
+    gxD3DState21->CurSampAddressV_770 = 3;
   }
   g_IDirect3DDevice9->lpVtbl->DrawPrimitive(g_IDirect3DDevice9, D3DPT_TRIANGLELIST, 0, 2);
   v72[1] = v2;
@@ -32211,178 +31055,174 @@ void __stdcall PrepareBloom()
   v65[3] = 1.0;
   g_IDirect3DDevice9->lpVtbl->SetRenderTarget(g_IDirect3DDevice9, 0, dword_CED63C);
   g_IDirect3DDevice9->lpVtbl->Clear(g_IDirect3DDevice9, 0, 0, 1u, 0, 1.0, 0);
-  v30 = g_GXD3DState;
-  v31 = g_MiscPixelShaders[0x32].Shader_4;
+  gxD3DState22 = g_GXD3DState;
+  Shader2 = g_MiscPixelShaders[0x32].Shader_4;
   if ( g_MiscPixelShaders[0x32].Shader_4 != g_GXD3DState->CurPixelShader_8 )
   {
     g_IDirect3DDevice9->lpVtbl->SetPixelShader(g_IDirect3DDevice9, g_MiscPixelShaders[0x32].Shader_4);
-    v30->CurPixelShader_8 = v31;
+    gxD3DState22->CurPixelShader_8 = Shader2;
   }
   v32 = dword_CED638;
-  v33 = g_GXD3DState;
+  gxD3DState23 = g_GXD3DState;
   if ( dword_CED638 != g_GXD3DState->CurTexture_C[0] )
   {
     g_IDirect3DDevice9->lpVtbl->SetTexture(g_IDirect3DDevice9, 0, (IDirect3DBaseTexture9 *)dword_CED638);
-    v33->CurTexture_C[0] = v32;
+    gxD3DState23->CurTexture_C[0] = v32;
   }
   dword_CED698[0] = v32;
   g_IDirect3DDevice9->lpVtbl->SetPixelShaderConstantF(g_IDirect3DDevice9, 0, v66, 1);
   g_IDirect3DDevice9->lpVtbl->SetPixelShaderConstantF(g_IDirect3DDevice9, 1, v65, 1);
-  v34 = g_GXD3DState;
+  gxD3DState24 = g_GXD3DState;
   if ( g_GXD3DState->CurSampMinFilter_780 != 2 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 0, D3DSAMP_MINFILTER, 2);
-    v34->CurSampMinFilter_780 = 2;
+    gxD3DState24->CurSampMinFilter_780 = 2;
   }
-  v35 = g_GXD3DState;
+  gxD3DState25 = g_GXD3DState;
   if ( g_GXD3DState->CurSampMagFilter_77C != 2 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 0, D3DSAMP_MAGFILTER, 2);
-    v35->CurSampMagFilter_77C = 2;
+    gxD3DState25->CurSampMagFilter_77C = 2;
   }
-  v36 = g_GXD3DState;
+  gxD3DState26 = g_GXD3DState;
   if ( g_GXD3DState->CurSampMipFilter_784 != 1 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 0, D3DSAMP_MIPFILTER, 1);
-    v36->CurSampMipFilter_784 = 1;
+    gxD3DState26->CurSampMipFilter_784 = 1;
   }
-  v37 = g_GXD3DState;
+  gxD3DState27 = g_GXD3DState;
   if ( g_GXD3DState->CurSampAddressU_76C != 3 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 0, D3DSAMP_ADDRESSU, 3);
-    v37->CurSampAddressU_76C = 3;
+    gxD3DState27->CurSampAddressU_76C = 3;
   }
-  v38 = g_GXD3DState;
+  gxD3DState28 = g_GXD3DState;
   if ( g_GXD3DState->CurSampAddressV_770 != 3 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 0, D3DSAMP_ADDRESSV, 3);
-    v38->CurSampAddressV_770 = 3;
+    gxD3DState28->CurSampAddressV_770 = 3;
   }
   g_IDirect3DDevice9->lpVtbl->DrawPrimitive(g_IDirect3DDevice9, D3DPT_TRIANGLELIST, 0, 2);
   g_IDirect3DDevice9->lpVtbl->SetRenderTarget(g_IDirect3DDevice9, 0, dword_CED644);
   g_IDirect3DDevice9->lpVtbl->Clear(g_IDirect3DDevice9, 0, 0, 1u, 0, 1.0, 0);
-  v39 = g_GXD3DState;
-  v40 = g_MiscPixelShaders[0x33].Shader_4;
+  gxD3DState29 = g_GXD3DState;
+  Shader3 = g_MiscPixelShaders[0x33].Shader_4;
   if ( g_MiscPixelShaders[0x33].Shader_4 != g_GXD3DState->CurPixelShader_8 )
   {
     g_IDirect3DDevice9->lpVtbl->SetPixelShader(g_IDirect3DDevice9, g_MiscPixelShaders[0x33].Shader_4);
-    v39->CurPixelShader_8 = v40;
+    gxD3DState29->CurPixelShader_8 = Shader3;
   }
   v41 = dword_CED640;
-  v42 = g_GXD3DState;
+  gxD3DState30 = g_GXD3DState;
   if ( dword_CED640 != g_GXD3DState->CurTexture_C[0] )
   {
     g_IDirect3DDevice9->lpVtbl->SetTexture(g_IDirect3DDevice9, 0, (IDirect3DBaseTexture9 *)dword_CED640);
-    v42->CurTexture_C[0] = v41;
+    gxD3DState30->CurTexture_C[0] = v41;
   }
   dword_CED698[0] = v41;
   g_IDirect3DDevice9->lpVtbl->SetPixelShaderConstantF(g_IDirect3DDevice9, 0, v66, 1);
   g_IDirect3DDevice9->lpVtbl->SetPixelShaderConstantF(g_IDirect3DDevice9, 1, v65, 1);
-  v43 = g_GXD3DState;
+  gxD3DState31 = g_GXD3DState;
   if ( g_GXD3DState->CurSampMinFilter_780 != 2 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 0, D3DSAMP_MINFILTER, 2);
-    v43->CurSampMinFilter_780 = 2;
+    gxD3DState31->CurSampMinFilter_780 = 2;
   }
-  v44 = g_GXD3DState;
+  gxD3DState32 = g_GXD3DState;
   if ( g_GXD3DState->CurSampMagFilter_77C != 2 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 0, D3DSAMP_MAGFILTER, 2);
-    v44->CurSampMagFilter_77C = 2;
+    gxD3DState32->CurSampMagFilter_77C = 2;
   }
-  v45 = g_GXD3DState;
+  gxD3DState33 = g_GXD3DState;
   if ( g_GXD3DState->CurSampMipFilter_784 != 1 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 0, D3DSAMP_MIPFILTER, 1);
-    v45->CurSampMipFilter_784 = 1;
+    gxD3DState33->CurSampMipFilter_784 = 1;
   }
-  v46 = g_GXD3DState;
+  gxD3DState34 = g_GXD3DState;
   if ( g_GXD3DState->CurSampAddressU_76C != 3 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 0, D3DSAMP_ADDRESSU, 3);
-    v46->CurSampAddressU_76C = 3;
+    gxD3DState34->CurSampAddressU_76C = 3;
   }
-  v47 = g_GXD3DState;
+  gxD3DState35 = g_GXD3DState;
   if ( g_GXD3DState->CurSampAddressV_770 != 3 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 0, D3DSAMP_ADDRESSV, 3);
-    v47->CurSampAddressV_770 = 3;
+    gxD3DState35->CurSampAddressV_770 = 3;
   }
   g_IDirect3DDevice9->lpVtbl->DrawPrimitive(g_IDirect3DDevice9, D3DPT_TRIANGLELIST, 0, 2);
-  v48 = g_GXD3DState;
+  gxD3DState36 = g_GXD3DState;
   if ( g_GXD3DState->CurZEnableState_43C != 1 )
   {
     g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_ZENABLE, 1);
-    v48->CurZEnableState_43C = 1;
+    gxD3DState36->CurZEnableState_43C = 1;
   }
-  v49 = g_GXD3DState;
+  gxD3DState37 = g_GXD3DState;
   if ( g_GXD3DState->CurZWriteEnableState_458 != 1 )
   {
     g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_ZWRITEENABLE, 1);
-    v49->CurZWriteEnableState_458 = 1;
+    gxD3DState37->CurZWriteEnableState_458 = 1;
   }
   g_IDirect3DDevice9->lpVtbl->SetDepthStencilSurface(g_IDirect3DDevice9, v79);
   v79->lpVtbl->Release(v79);
   g_IDirect3DDevice9->lpVtbl->SetRenderTarget(g_IDirect3DDevice9, 0, v80);
   D3DPERF_BeginEvent(0xFFFFFFFF, (int)L"DrawBloom");
-  DrawBloom((int)v42);
+  DrawBloom((int)gxD3DState30);
   D3DPERF_EndEvent();
   g_IDirect3DDevice9->lpVtbl->SetViewport(g_IDirect3DDevice9, &v81);
   v80->lpVtbl->Release(v80);
-  v50 = g_GXD3DState;
+  gxD3DState38 = g_GXD3DState;
   v51 = v71;
   if ( v71 != g_GXD3DState->CurAlphaBlendEnableState_48C )
   {
     g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_ALPHABLENDENABLE, v71);
-    v50->CurAlphaBlendEnableState_48C = v51;
+    gxD3DState38->CurAlphaBlendEnableState_48C = v51;
   }
-  v52 = g_GXD3DState;
+  gxD3DState39 = g_GXD3DState;
   v53 = v72[0];
   if ( v72[0] != g_GXD3DState->CurBlendOpState_6CC )
   {
     g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_BLENDOP, v72[0]);
-    v52->CurBlendOpState_6CC = v53;
+    gxD3DState39->CurBlendOpState_6CC = v53;
   }
-  v54 = g_GXD3DState;
+  gxD3DState40 = g_GXD3DState;
   v55 = v68;
   if ( v68 != g_GXD3DState->CurSrcBlendState_46C )
   {
     g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_SRCBLEND, v68);
-    v54->CurSrcBlendState_46C = v55;
+    gxD3DState40->CurSrcBlendState_46C = v55;
   }
-  v56 = g_GXD3DState;
+  gxD3DState41 = g_GXD3DState;
   v57 = v70;
   if ( v70 != g_GXD3DState->CurDestBlendState_470 )
   {
     g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_DESTBLEND, v70);
-    v56->CurDestBlendState_470 = v57;
+    gxD3DState41->CurDestBlendState_470 = v57;
   }
-  v58 = g_GXD3DState;
+  gxD3DState42 = g_GXD3DState;
   v59 = v73;
   if ( v73 != g_GXD3DState->CurZEnableState_43C )
   {
     g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_ZENABLE, v73);
-    v58->CurZEnableState_43C = v59;
+    gxD3DState42->CurZEnableState_43C = v59;
   }
-  v60 = g_GXD3DState;
+  gxD3DState43 = g_GXD3DState;
   v61 = v69;
   if ( v69 != g_GXD3DState->CurZWriteEnableState_458 )
   {
     g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_ZWRITEENABLE, v69);
-    v60->CurZWriteEnableState_458 = v61;
+    gxD3DState43->CurZWriteEnableState_458 = v61;
   }
-  v62 = g_GXD3DState;
+  gxD3DState44 = g_GXD3DState;
   v63 = v67;
   if ( v67 != g_GXD3DState->CurCullModeState_478 )
   {
     g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_CULLMODE, v67);
-    v62->CurCullModeState_478 = v63;
+    gxD3DState44->CurCullModeState_478 = v63;
   }
 }
-// 5EEECA: using guessed type int D3DPERF_EndEvent(void);
-// 7A163C: using guessed type wchar_t aDrawbloom[10];
-// CED69C: using guessed type int dword_CED69C;
-// CED6F8: using guessed type float g_D3D_SupportsA16B16G16R16F;
 
 //======================================================================
 // DrawColorModification
@@ -32390,39 +31230,39 @@ void __stdcall PrepareBloom()
 // 1.1.0 FO: 0x00549AC0 | RVA: 0x0054A6C0 | VA: 0x0094A6C0 | code: same
 // called by: GXCopyDisp_Impl
 //======================================================================
-ULONG __cdecl DrawColorModification(IDirect3DBaseTexture9 *a1)
+ULONG DrawColorModification(IDirect3DBaseTexture9 *a1)
 {
-  GX_D3DState *v1; // esi
-  DWORD v2; // esi
-  GX_D3DState *v3; // ecx
-  IDirect3DVertexDeclaration9 *v4; // esi
-  GX_D3DState *v5; // edi
-  IDirect3DVertexShader9 **p_CurVertexShader_4; // esi
-  IDirect3DVertexShader9 *v7; // edi
-  GX_D3DState *v8; // esi
-  IDirect3DPixelShader9 *Shader_4; // edi
-  GX_D3DState *v10; // esi
-  GX_D3DState *v11; // edi
-  IDirect3DBaseTexture9 *v12; // esi
-  GX_D3DState *v13; // esi
-  GX_D3DState *v14; // esi
-  GX_D3DState *v15; // esi
-  GX_D3DState *v16; // esi
-  GX_D3DState *v17; // esi
-  GX_D3DState *v18; // esi
-  GX_D3DState *v19; // esi
-  GX_D3DState *v20; // esi
-  GX_D3DState *v21; // esi
-  GX_D3DState *v22; // esi
-  float v24[4]; // [esp+Ch] [ebp-418h] BYREF
-  IDirect3DSurface9 *v25; // [esp+1Ch] [ebp-408h] BYREF
-  char Buffer[1024]; // [esp+20h] [ebp-404h] BYREF
+  GX_D3DState *gxD3DState;
+  DWORD v2;
+  GX_D3DState *gxD3DState2;
+  IDirect3DVertexDeclaration9 *v4;
+  GX_D3DState *gxD3DState3;
+  IDirect3DVertexShader9 **p_CurVertexShader;
+  IDirect3DVertexShader9 *v7;
+  GX_D3DState *gxD3DState4;
+  IDirect3DPixelShader9 *Shader;
+  GX_D3DState *gxD3DState5;
+  GX_D3DState *gxD3DState6;
+  IDirect3DBaseTexture9 *v12;
+  GX_D3DState *gxD3DState7;
+  GX_D3DState *gxD3DState8;
+  GX_D3DState *gxD3DState9;
+  GX_D3DState *gxD3DState10;
+  GX_D3DState *gxD3DState11;
+  GX_D3DState *gxD3DState12;
+  GX_D3DState *gxD3DState13;
+  GX_D3DState *gxD3DState14;
+  GX_D3DState *gxD3DState15;
+  GX_D3DState *gxD3DState16;
+  float v24[4];
+  IDirect3DSurface9 *v25;
+  char Buffer[1024];
 
-  v1 = g_GXD3DState;
+  gxD3DState = g_GXD3DState;
   if ( g_GXD3DState->CurAlphaBlendEnableState_48C )
   {
     g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_ALPHABLENDENABLE, 0);
-    v1->CurAlphaBlendEnableState_48C = 0;
+    gxD3DState->CurAlphaBlendEnableState_48C = 0;
   }
   v2 = g_D3D_PPEnabled;
   if ( g_D3D_PPEnabled == dword_82B7A4 )
@@ -32459,108 +31299,108 @@ ULONG __cdecl DrawColorModification(IDirect3DBaseTexture9 *a1)
     (LPDIRECT3DTEXTURE9 *)&g_D3D_Texture_Gradient_png);
 LABEL_8:
   g_IDirect3DDevice9->lpVtbl->SetStreamSource(g_IDirect3DDevice9, 0, g_VertexBuf_NonBlurry, 0, 0x10);
-  v3 = g_GXD3DState;
+  gxD3DState2 = g_GXD3DState;
   v4 = dword_CC7FF8;
-  v5 = g_GXD3DState;
+  gxD3DState3 = g_GXD3DState;
   if ( dword_CC7FF8 != g_GXD3DState->CurVertexDecl_0 )
   {
     g_IDirect3DDevice9->lpVtbl->SetVertexDeclaration(g_IDirect3DDevice9, dword_CC7FF8);
-    v3 = g_GXD3DState;
-    v5->CurVertexDecl_0 = v4;
+    gxD3DState2 = g_GXD3DState;
+    gxD3DState3->CurVertexDecl_0 = v4;
   }
-  p_CurVertexShader_4 = &v3->CurVertexShader_4;
+  p_CurVertexShader = &gxD3DState2->CurVertexShader_4;
   v7 = dword_CC7FF4;
-  if ( dword_CC7FF4 != v3->CurVertexShader_4 )
+  if ( dword_CC7FF4 != gxD3DState2->CurVertexShader_4 )
   {
     g_IDirect3DDevice9->lpVtbl->SetVertexShader(g_IDirect3DDevice9, dword_CC7FF4);
-    *p_CurVertexShader_4 = v7;
+    *p_CurVertexShader = v7;
   }
   v24[0] = 1.0;
   v24[1] = 1.0;
   v24[2] = 1.0;
   v24[3] = 1.0;
   g_IDirect3DDevice9->lpVtbl->SetVertexShaderConstantF(g_IDirect3DDevice9, 0, v24, 1);
-  v8 = g_GXD3DState;
-  Shader_4 = g_MiscPixelShaders[0x36].Shader_4;
+  gxD3DState4 = g_GXD3DState;
+  Shader = g_MiscPixelShaders[0x36].Shader_4;
   if ( g_MiscPixelShaders[0x36].Shader_4 != g_GXD3DState->CurPixelShader_8 )
   {
     g_IDirect3DDevice9->lpVtbl->SetPixelShader(g_IDirect3DDevice9, g_MiscPixelShaders[0x36].Shader_4);
-    v8->CurPixelShader_8 = Shader_4;
+    gxD3DState4->CurPixelShader_8 = Shader;
   }
-  v10 = g_GXD3DState;
+  gxD3DState5 = g_GXD3DState;
   if ( a1 != (IDirect3DBaseTexture9 *)g_GXD3DState->CurTexture_C[0] )
   {
     g_IDirect3DDevice9->lpVtbl->SetTexture(g_IDirect3DDevice9, 0, a1);
-    v10->CurTexture_C[0] = (IDirect3DTexture9 *)a1;
+    gxD3DState5->CurTexture_C[0] = (IDirect3DTexture9 *)a1;
   }
-  v11 = g_GXD3DState;
+  gxD3DState6 = g_GXD3DState;
   dword_CED698[0] = (IDirect3DTexture9 *)a1;
   v12 = g_D3D_Texture_Gradient_png;
   if ( g_D3D_Texture_Gradient_png != (IDirect3DBaseTexture9 *)g_GXD3DState->CurTexture_C[1] )
   {
     g_IDirect3DDevice9->lpVtbl->SetTexture(g_IDirect3DDevice9, 1, g_D3D_Texture_Gradient_png);
-    v11->CurTexture_C[1] = (IDirect3DTexture9 *)v12;
+    gxD3DState6->CurTexture_C[1] = (IDirect3DTexture9 *)v12;
   }
   dword_CED69C = (int)v12;
-  v13 = g_GXD3DState;
+  gxD3DState7 = g_GXD3DState;
   if ( g_GXD3DState->CurSampMinFilter_780 != 2 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 0, D3DSAMP_MINFILTER, 2);
-    v13->CurSampMinFilter_780 = 2;
+    gxD3DState7->CurSampMinFilter_780 = 2;
   }
-  v14 = g_GXD3DState;
+  gxD3DState8 = g_GXD3DState;
   if ( g_GXD3DState->CurSampMagFilter_77C != 2 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 0, D3DSAMP_MAGFILTER, 2);
-    v14->CurSampMagFilter_77C = 2;
+    gxD3DState8->CurSampMagFilter_77C = 2;
   }
-  v15 = g_GXD3DState;
+  gxD3DState9 = g_GXD3DState;
   if ( g_GXD3DState->CurSampMipFilter_784 != 1 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 0, D3DSAMP_MIPFILTER, 1);
-    v15->CurSampMipFilter_784 = 1;
+    gxD3DState9->CurSampMipFilter_784 = 1;
   }
-  v16 = g_GXD3DState;
+  gxD3DState10 = g_GXD3DState;
   if ( g_GXD3DState->CurSampAddressU_76C != 3 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 0, D3DSAMP_ADDRESSU, 3);
-    v16->CurSampAddressU_76C = 3;
+    gxD3DState10->CurSampAddressU_76C = 3;
   }
-  v17 = g_GXD3DState;
+  gxD3DState11 = g_GXD3DState;
   if ( g_GXD3DState->CurSampAddressV_770 != 3 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 0, D3DSAMP_ADDRESSV, 3);
-    v17->CurSampAddressV_770 = 3;
+    gxD3DState11->CurSampAddressV_770 = 3;
   }
-  v18 = g_GXD3DState;
+  gxD3DState12 = g_GXD3DState;
   if ( g_GXD3DState->Sampler1MinFilter_7B8 != 2 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 1, D3DSAMP_MINFILTER, 2);
-    v18->Sampler1MinFilter_7B8 = 2;
+    gxD3DState12->Sampler1MinFilter_7B8 = 2;
   }
-  v19 = g_GXD3DState;
+  gxD3DState13 = g_GXD3DState;
   if ( g_GXD3DState->Sampler1MagFilter_7B4 != 2 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 1, D3DSAMP_MAGFILTER, 2);
-    v19->Sampler1MagFilter_7B4 = 2;
+    gxD3DState13->Sampler1MagFilter_7B4 = 2;
   }
-  v20 = g_GXD3DState;
+  gxD3DState14 = g_GXD3DState;
   if ( g_GXD3DState->Sampler1MipFilter_7BC != 2 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 1, D3DSAMP_MIPFILTER, 2);
-    v20->Sampler1MipFilter_7BC = 2;
+    gxD3DState14->Sampler1MipFilter_7BC = 2;
   }
-  v21 = g_GXD3DState;
+  gxD3DState15 = g_GXD3DState;
   if ( g_GXD3DState->Sampler1AddressU_7A4 != 3 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 1, D3DSAMP_ADDRESSU, 3);
-    v21->Sampler1AddressU_7A4 = 3;
+    gxD3DState15->Sampler1AddressU_7A4 = 3;
   }
-  v22 = g_GXD3DState;
+  gxD3DState16 = g_GXD3DState;
   if ( g_GXD3DState->Sampler1AddressV_7A8 != 3 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 1, D3DSAMP_ADDRESSV, 3);
-    v22->Sampler1AddressV_7A8 = 3;
+    gxD3DState16->Sampler1AddressV_7A8 = 3;
   }
   g_IDirect3DDevice9->lpVtbl->DrawPrimitive(g_IDirect3DDevice9, D3DPT_TRIANGLELIST, 0, 2);
   g_IDirect3DDevice9->lpVtbl->GetRenderTarget(g_IDirect3DDevice9, 0, &v25);
@@ -32568,9 +31408,6 @@ LABEL_8:
   D3DPERF_EndEvent();
   return v25->lpVtbl->Release(v25);
 }
-// 5EEECA: using guessed type int D3DPERF_EndEvent(void);
-// 82B7A4: using guessed type int dword_82B7A4;
-// CED69C: using guessed type int dword_CED69C;
 
 //======================================================================
 // GXDoPostProcess_Impl
@@ -32580,13 +31417,13 @@ LABEL_8:
 //======================================================================
 int GXDoPostProcess_Impl()
 {
-  bool v0; // bl
+  bool flag;
 
   D3DPERF_BeginEvent(0xFFFFFFFF, (int)L"GXDoPostProcess");
-  v0 = (pG->Flags_DISP_0_58 & DPF_FILTER) != 0 || !Render_checkBlurPermission() || g_SubMenuActive;
+  flag = (pG->Flags_DISP_0_58 & DPF_FILTER) != 0 || !Render_checkBlurPermission() || g_SubMenuActive;
   if ( Render_checkDoorDemo() )
-    v0 = 1;
-  if ( pG->curRoomId_4FAC != 0x10B && !v0 && (pG->Flags_STATUS_0_501C[0] & STA_MOVIE_ON) == 0 )
+    flag = 1;
+  if ( pG->curRoomId_4FAC != ROOM_R10B && !flag && (pG->Flags_STATUS_0_501C[0] & STA_MOVIE_ON) == 0 )
   {
     D3DPERF_BeginEvent(0xFFFFFFFF, (int)L"PrepareBloom");
     PrepareBloom();
@@ -32595,11 +31432,6 @@ int GXDoPostProcess_Impl()
   }
   return D3DPERF_EndEvent();
 }
-// 5EEECA: using guessed type int D3DPERF_EndEvent(void);
-// 7A1678: using guessed type wchar_t aPreparebloom[13];
-// 7A1698: using guessed type wchar_t aGxdopostproces[16];
-// CECB40: using guessed type char g_SubMenuActive;
-// CED6D9: using guessed type char g_GX_PrepareBloomCalled;
 
 //======================================================================
 // undecompiled_54ACD0
@@ -32614,25 +31446,25 @@ int GXDoPostProcess_Impl()
 // 1.1.0 FO: 0x0054A490 | RVA: 0x0054B090 | VA: 0x0094B090 | code: same
 // called by: GXInit_Impl
 //======================================================================
-D3DMULTISAMPLE_TYPE __cdecl ConfigReadINI(INIConfig *a1)
+D3DMULTISAMPLE_TYPE ConfigReadINI(INIConfig *a1)
 {
-  int i; // ebx
-  int *p_laserR; // ecx
-  DWORD ppEnabled; // ecx
-  bool v4; // al
-  bool v5; // zf
-  bool v6; // dl
-  int resolutionWidth; // ecx
-  int resolutionHeight; // eax
-  double laserR; // st7
-  int variableframerate; // ecx
-  D3DMULTISAMPLE_TYPE result; // eax
-  double laserG; // st7
-  FILE *Stream; // [esp+8h] [ebp-A08h] BYREF
-  CHAR PathName[1024]; // [esp+Ch] [ebp-A04h] BYREF
-  char FileName[1024]; // [esp+40Ch] [ebp-604h] BYREF
-  _BYTE v16[255]; // [esp+80Ch] [ebp-204h] BYREF
-  char Buffer[256]; // [esp+90Ch] [ebp-104h] BYREF
+  int i;
+  int *p_laserR;
+  DWORD ppEnabled;
+  bool flag;
+  bool flag2;
+  bool flag3;
+  int resolutionWidth;
+  int resolutionHeight;
+  double laserR;
+  int variableframerate;
+  D3DMULTISAMPLE_TYPE result;
+  double laserG;
+  FILE *Stream;
+  CHAR PathName[1024];
+  char FileName[1024];
+  uint8_t v16[255];
+  char Buffer[256];
 
   memset(PathName, 0, sizeof(PathName));
   ConfigGetSaveDir(PathName);
@@ -32709,63 +31541,53 @@ LABEL_21:
   }
   fclose(Stream);
   ppEnabled = a1->ppEnabled;
-  v4 = a1->vsync != 0;
-  v5 = a1->motionblurEnabled == 0;
+  flag = a1->vsync != 0;
+  flag2 = a1->motionblurEnabled == 0;
   g_D3D_UseHDTexture = a1->useHDTexture;
-  v6 = !v5;
-  v5 = a1->fullscreen == 0;
-  g_D3D_VSync = v4;
+  flag3 = !flag2;
+  flag2 = a1->fullscreen == 0;
+  g_D3D_VSync = flag;
   g_D3D_PPEnabled = ppEnabled;
   resolutionWidth = a1->resolutionWidth;
-  g_D3D_Fullscreen = !v5;
+  g_D3D_Fullscreen = !flag2;
   resolutionHeight = a1->resolutionHeight;
   g_D3D_ResolutionWidth = resolutionWidth;
   g_D3D_ResolutionHeight = resolutionHeight;
-  g_D3D_MotionBlur = v6;
+  g_D3D_MotionBlur = flag3;
   D3D_SetupShadowQuality(a1->shadowQuality);
   laserR = (double)a1->laserR;
   variableframerate = a1->variableframerate;
-  v5 = a1->subtitle == 0;
+  flag2 = a1->subtitle == 0;
   g_D3D_Anisotropy = a1->anisotropy;
   result = a1->antialiasing;
   g_D3D_LaserR = laserR;
   laserG = (double)a1->laserG;
   g_D3D_VariableFramerate = variableframerate;
-  g_D3D_Subtitle = !v5;
+  g_D3D_Subtitle = !flag2;
   g_D3D_LaserG = laserG;
   g_D3D_AntiAliasing = result;
   g_D3D_LaserB = (float)a1->laserB;
   g_D3D_LaserAlpha = a1->laserA;
   return result;
 }
-// 806F48: using guessed type int g_D3D_LaserAlpha;
-// 82B7A0: using guessed type int g_D3D_VariableFramerate;
-// 82B7A8: using guessed type char g_D3D_MotionBlur;
-// 82B7A9: using guessed type char g_D3D_VSync;
-// 82B7AA: using guessed type char g_D3D_Fullscreen;
-// 82B7AB: using guessed type char g_D3D_Subtitle;
-// 863A6C: using guessed type float g_D3D_LaserR;
-// 863A70: using guessed type float g_D3D_LaserG;
-// 863A74: using guessed type float g_D3D_LaserB;
-// CECB34: using guessed type int g_D3D_Anisotropy;
-// CECB38: using guessed type int g_D3D_UseHDTexture;
 
 //======================================================================
 // GXInit_Impl
 // FO: 0x005496B0 | RVA: 0x0054A2B0 | VA: 0x0094A2B0 | address: VERIFIED
 // 1.1.0 FO: 0x0054A920 | RVA: 0x0054B520 | VA: 0x0094B520 | code: changed
 // called by: j_j_GXInit_Impl
+// call: int __usercall GXInit_Impl@<eax>(int a1@<edi>, int a2@<esi>)
 //======================================================================
-int __usercall GXInit_Impl@<eax>(int a1@<edi>, int a2@<esi>)
+int GXInit_Impl(int a1, int a2)
 {
-  HWND DesktopWindow; // eax
-  UINT v3; // edi
-  UINT v4; // esi
-  D3DMULTISAMPLE_TYPE v5; // eax
-  DWORD v6; // esi
-  HWND Window; // eax
+  HWND DesktopWindow;
+  UINT v3;
+  UINT v4;
+  D3DMULTISAMPLE_TYPE v5;
+  DWORD v6;
+  HWND Window;
   UINT (__stdcall *GetAdapterCount)(IDirect3D9 *); // edx
-  unsigned int v9; // edi
+  uint32_t v9; // edi
   UINT v10; // esi
   UINT adapter; // eax
   double v12; // st7
@@ -32792,7 +31614,7 @@ int __usercall GXInit_Impl@<eax>(int a1@<edi>, int a2@<esi>)
   float *v33; // esi
   float *v34; // eax
   int v35; // edx
-  unsigned int m; // eax
+  uint32_t m; // eax
   const char *v38; // eax
   struct IDirect3DDevice9Vtbl *lpVtbl; // esi
   int v40; // eax
@@ -33192,12 +32014,12 @@ int __usercall GXInit_Impl@<eax>(int a1@<edi>, int a2@<esi>)
         v21 = 0;
         for ( k = 2; k < 0x61A82; k += 4 )
         {
-          *(_DWORD *)(v21 + v58) = k - 2;
-          *(_DWORD *)(v21 + v58 + 4) = k - 1;
-          *(_DWORD *)(v21 + v58 + 8) = k;
-          *(_DWORD *)(v21 + v58 + 0xC) = k - 2;
-          *(_DWORD *)(v21 + v58 + 0x10) = k;
-          *(_DWORD *)(v21 + v58 + 0x14) = k + 1;
+          *(uint32_t *)(v21 + v58) = k - 2;
+          *(uint32_t *)(v21 + v58 + 4) = k - 1;
+          *(uint32_t *)(v21 + v58 + 8) = k;
+          *(uint32_t *)(v21 + v58 + 0xC) = k - 2;
+          *(uint32_t *)(v21 + v58 + 0x10) = k;
+          *(uint32_t *)(v21 + v58 + 0x14) = k + 1;
           v21 += 0x18;
         }
         g_VertexIndexBuffer->lpVtbl->Unlock(g_VertexIndexBuffer);
@@ -33223,7 +32045,7 @@ int __usercall GXInit_Impl@<eax>(int a1@<edi>, int a2@<esi>)
         do
         {
           v25 = 0;
-          *(_DWORD *)v24 = v55;
+          *(uint32_t *)v24 = v55;
           v53 = 0;
           do
           {
@@ -33234,11 +32056,11 @@ int __usercall GXInit_Impl@<eax>(int a1@<edi>, int a2@<esi>)
               v28 = v25 * (v23 + 2);
               do
               {
-                *(_DWORD *)v59[0] = v28 + v27 + v26;
+                *(uint32_t *)v59[0] = v28 + v27 + v26;
                 v59[0] += 4;
-                *(_DWORD *)v59[0] = v28 - v26 + v27 + 1;
+                *(uint32_t *)v59[0] = v28 - v26 + v27 + 1;
                 v59[0] += 4;
-                *(_DWORD *)v59[0] = v28 + v27 + 2;
+                *(uint32_t *)v59[0] = v28 + v27 + 2;
                 v23 = v48;
                 v59[0] += 4;
                 ++v27;
@@ -33318,7 +32140,7 @@ int __usercall GXInit_Impl@<eax>(int a1@<edi>, int a2@<esi>)
       memset(g_GXTexObjCIs_D3D, 0, sizeof(g_GXTexObjCIs_D3D));
       do
       {
-        p_image_ptr_4[0xFFFFFFFF] = 0;
+        p_image_ptr_4[-1] = 0;
         *p_image_ptr_4 = 0;
         p_image_ptr_4[1] = 0;
         p_image_ptr_4 += 3;
@@ -33329,7 +32151,7 @@ int __usercall GXInit_Impl@<eax>(int a1@<edi>, int a2@<esi>)
       memset(g_GXTexObjs_D3D, 0, sizeof(g_GXTexObjs_D3D));
       do
       {
-        v31[0xFFFFFFFF] = 0;
+        v31[-1] = 0;
         *v31 = 0;
         v31[1] = 0;
         v31 += 3;
@@ -33351,7 +32173,7 @@ int __usercall GXInit_Impl@<eax>(int a1@<edi>, int a2@<esi>)
       memset(g_GXEspTexObjs_D3D, 0, sizeof(g_GXEspTexObjs_D3D));
       do
       {
-        v32[0xFFFFFFFF] = 0;
+        v32[-1] = 0;
         *v32 = 0;
         v32 += 3;
       }
@@ -33536,12 +32358,12 @@ int __usercall GXInit_Impl@<eax>(int a1@<edi>, int a2@<esi>)
              0) < 0
         && ppErrorMsgs )
       {
-        v38 = (const char *)(*(int (__stdcall **)(int))(*(_DWORD *)ppErrorMsgs + 0xC))(ppErrorMsgs);
+        v38 = (const char *)(*(int (__stdcall **)(int))(*(uint32_t *)ppErrorMsgs + 0xC))(ppErrorMsgs);
         OSReport(v38);
-        (*(void (__stdcall **)(int))(*(_DWORD *)ppErrorMsgs + 8))(ppErrorMsgs);
+        (*(void (__stdcall **)(int))(*(uint32_t *)ppErrorMsgs + 8))(ppErrorMsgs);
       }
       lpVtbl = g_IDirect3DDevice9->lpVtbl;
-      v40 = (*(int (__stdcall **)(int, IDirect3DVertexShader9 **, int, int, int, int, int, int, int, int, int, int))(*(_DWORD *)ppShader + 0xC))(
+      v40 = (*(int (__stdcall **)(int, IDirect3DVertexShader9 **, int, int, int, int, int, int, int, int, int, int))(*(uint32_t *)ppShader + 0xC))(
               ppShader,
               &dword_CC7FF4,
               config.resolutionWidth,
@@ -33555,7 +32377,7 @@ int __usercall GXInit_Impl@<eax>(int a1@<edi>, int a2@<esi>)
               config.ppEnabled,
               config.useHDTexture);
       ((void (__stdcall *)(IDirect3DDevice9 *, int))lpVtbl->CreateVertexShader)(g_IDirect3DDevice9, v40);
-      (*(void (__stdcall **)(int))(*(_DWORD *)ppShader + 8))(ppShader);
+      (*(void (__stdcall **)(int))(*(uint32_t *)ppShader + 8))(ppShader);
       if ( D3DXCompileShader(
              "sampler s0  : register(s0);float4 main( in float2 vScreenPosition : TEXCOORD0 ) : COLOR{\tfloat4 vColor = t"
              "ex2D( s0, vScreenPosition );\treturn vColor;}",
@@ -33570,16 +32392,16 @@ int __usercall GXInit_Impl@<eax>(int a1@<edi>, int a2@<esi>)
              0) < 0
         && v49 )
       {
-        v41 = (const char *)(*(int (__stdcall **)(int))(*(_DWORD *)v49 + 0xC))(v49);
+        v41 = (const char *)(*(int (__stdcall **)(int))(*(uint32_t *)v49 + 0xC))(v49);
         OSReport(v41);
-        (*(void (__stdcall **)(int))(*(_DWORD *)v49 + 8))(v49);
+        (*(void (__stdcall **)(int))(*(uint32_t *)v49 + 8))(v49);
       }
       v42 = g_IDirect3DDevice9->lpVtbl;
-      v43 = (*(int (__cdecl **)(int, IDirect3DPixelShader9 **))(*(_DWORD *)v51 + 0xC))(v51, &dword_87D754);
+      v43 = (*(int (__cdecl **)(int, IDirect3DPixelShader9 **))(*(uint32_t *)v51 + 0xC))(v51, &dword_87D754);
       ((void (__stdcall *)(IDirect3DDevice9 *, int))v42->CreatePixelShader)(g_IDirect3DDevice9, v43);
-      (*(void (__stdcall **)(int))(*(_DWORD *)v51 + 8))(v51);
+      (*(void (__stdcall **)(int))(*(uint32_t *)v51 + 8))(v51);
       if ( D3D_CreateBackBufferTexture() )
-        ((void (__stdcall *)(IDirect3DDevice9 *, _DWORD, _DWORD, int, unsigned int, _DWORD, _DWORD))g_IDirect3DDevice9->lpVtbl->Clear)(
+        ((void (__stdcall *)(IDirect3DDevice9 *, uint32_t, uint32_t, int, uint32_t, uint32_t, uint32_t))g_IDirect3DDevice9->lpVtbl->Clear)(
           g_IDirect3DDevice9,
           0,
           0,
@@ -33593,141 +32415,106 @@ int __usercall GXInit_Impl@<eax>(int a1@<edi>, int a2@<esi>)
 }
 // 54B520: could not find valid save-restore pair for edi
 // 54B520: could not find valid save-restore pair for esi
-// C842: using guessed type int j_OSPanic_nullsub(_DWORD, _DWORD, const char *, ...);
-// 70E230: using guessed type __int128 xmmword_70E230;
-// 70E250: using guessed type __int128 xmmword_70E250;
-// 70E270: using guessed type __int128 xmmword_70E270;
-// 70E290: using guessed type __int128 xmmword_70E290;
-// 82B7A9: using guessed type char g_D3D_VSync;
-// 82B7AA: using guessed type char g_D3D_Fullscreen;
-// 82B954: using guessed type int GTexCoordArgByteID;
-// 82BB90: using guessed type _UNKNOWN *off_82BB90;
-// 82BD10: using guessed type _UNKNOWN *g_ModelPixelShaders;
-// CBD908: using guessed type _DWORD dword_CBD908;
-// CBD92C: using guessed type int dword_CBD92C;
-// CC69E4: using guessed type int dword_CC69E4;
-// CC6BF4: using guessed type int dword_CC6BF4[];
-// CC70A4: using guessed type int dword_CC70A4;
-// CC715C: using guessed type int dword_CC715C;
-// CC7160: using guessed type int dword_CC7160;
-// CC7164: using guessed type int dword_CC7164;
-// CC7268: using guessed type int dword_CC7268;
-// CC726C: using guessed type int dword_CC726C;
-// CC747C: using guessed type int dword_CC747C;
-// CEB28C: using guessed type int dword_CEB28C;
-// CEB290: using guessed type int dword_CEB290;
-// CEB294: using guessed type int dword_CEB294;
-// CEC560: using guessed type float flt_CEC560[];
-// CEC5C0: using guessed type int dword_CEC5C0[];
-// CECB34: using guessed type int g_D3D_Anisotropy;
-// CECB44: using guessed type int g_D3D_Adapter;
-// CED658: using guessed type char g_D3D_SupportsRESZ;
-// CED659: using guessed type char g_D3D_UseNVAPI;
-// CED6F8: using guessed type float g_D3D_SupportsA16B16G16R16F;
-// CEE070: using guessed type __int128 xmmword_CEE070;
-// CEE080: using guessed type __int128 xmmword_CEE080;
-// CEE090: using guessed type __int128 xmmword_CEE090;
-// CEE0A0: using guessed type __int128 xmmword_CEE0A0;
-// DD175C: using guessed type int dword_DD175C;
 
 //======================================================================
 // GXCallDisplayList_Impl
 // FO: 0x0054AEB0 | RVA: 0x0054BAB0 | VA: 0x0094BAB0 | address: VERIFIED
 // 1.1.0 FO: 0x0054C120 | RVA: 0x0054CD20 | VA: 0x0094CD20 | code: same
 // called by: j_j_GXCallDisplayList_Impl
+// call: void __usercall GXCallDisplayList_Impl(int a1@<edi>, int a2@<esi>, uint32_t *a3, int a4, uint32_t *a5)
 //======================================================================
-void __usercall GXCallDisplayList_Impl(int a1@<edi>, int a2@<esi>, unsigned int *a3, int a4, _DWORD *a5)
+void GXCallDisplayList_Impl(int a1, int a2, uint32_t *a3, int a4, uint32_t *a5)
 {
-  int v5; // eax
-  int v6; // eax
-  int v7; // eax
-  _UNKNOWN **v8; // esi
-  unsigned __int8 v9; // al
-  int v10; // eax
-  _UNKNOWN **v11; // esi
-  unsigned __int8 v12; // al
-  int v13; // eax
-  _UNKNOWN **v14; // esi
-  unsigned __int8 v15; // al
-  int v16; // eax
-  _UNKNOWN **v17; // esi
-  unsigned __int8 v18; // al
-  int v19; // eax
-  _UNKNOWN **v20; // esi
-  unsigned __int8 v21; // al
-  GX_D3DState *v22; // ecx
-  IDirect3DVertexDeclaration9 *v23; // esi
-  GX_D3DState *v24; // edi
-  _DWORD *p_CurVertexShader_4; // esi
-  int v26; // edi
-  GX_D3DState *v27; // esi
-  int v28; // edi
-  int v29; // eax
-  const float *v30; // edx
-  double v31; // st5
-  int v32; // eax
-  int v33; // eax
-  double v34; // st5
-  int v35; // eax
-  double v36; // st5
-  int v37; // eax
-  double v38; // st5
-  int v39; // eax
-  double v40; // st5
-  int v41; // eax
-  int v42; // eax
-  float *v43; // edx
-  int v44; // eax
-  int v45; // ecx
-  IDirect3DPixelShader9 *v46; // ecx
-  GX_D3DState *v47; // esi
-  IDirect3DPixelShader9 *v48; // edi
-  int v49; // edx
-  int v50; // edi
-  int v51; // esi
-  unsigned int v52; // eax
-  unsigned __int16 *v53; // eax
-  unsigned int v54; // ecx
-  int v55; // esi
-  bool v56; // bl
-  double v57; // st7
-  unsigned int v58; // edi
-  UINT v59; // esi
-  D3DPRIMITIVETYPE v60; // ebx
-  __int64 v61; // rax
-  __int64 v62; // rax
-  unsigned __int16 *v63; // ecx
-  unsigned int v64; // eax
-  __int128 *v65; // [esp-8h] [ebp-120h]
-  int v66; // [esp-4h] [ebp-11Ch]
-  int v67; // [esp+0h] [ebp-118h]
-  GXBlendFactor dst_factor; // [esp+4h] [ebp-114h]
-  int v69; // [esp+8h] [ebp-110h]
-  unsigned __int16 v70; // [esp+8h] [ebp-110h]
-  GXLogicOp op; // [esp+Ch] [ebp-10Ch]
-  GXBlendFactor src_factor; // [esp+10h] [ebp-108h]
-  unsigned __int16 i; // [esp+14h] [ebp-104h]
-  GXBlendMode type; // [esp+1Ch] [ebp-FCh]
-  bool v75; // [esp+23h] [ebp-F5h]
-  UINT v76; // [esp+28h] [ebp-F0h]
-  int v77; // [esp+2Ch] [ebp-ECh]
-  int v78; // [esp+30h] [ebp-E8h]
-  float v79; // [esp+30h] [ebp-E8h]
-  unsigned int v80; // [esp+30h] [ebp-E8h]
-  float v81[4]; // [esp+34h] [ebp-E4h] BYREF
-  float v82[4]; // [esp+44h] [ebp-D4h] BYREF
-  float v83[4]; // [esp+54h] [ebp-C4h] BYREF
-  float v84[4]; // [esp+64h] [ebp-B4h] BYREF
-  float v85[4]; // [esp+74h] [ebp-A4h] BYREF
-  float v86[4]; // [esp+84h] [ebp-94h] BYREF
-  float v87[4]; // [esp+94h] [ebp-84h] BYREF
-  float v88[4]; // [esp+A4h] [ebp-74h] BYREF
-  float v89[4]; // [esp+B4h] [ebp-64h] BYREF
-  float v90[4]; // [esp+C4h] [ebp-54h] BYREF
-  float v91[4]; // [esp+D4h] [ebp-44h] BYREF
-  float v92[4]; // [esp+E4h] [ebp-34h] BYREF
-  float v93[4]; // [esp+F4h] [ebp-24h] BYREF
-  float v94[4]; // [esp+104h] [ebp-14h] BYREF
+  int v5;
+  int v6;
+  int v7;
+  _UNKNOWN **v8;
+  uint8_t v9;
+  int v10;
+  _UNKNOWN **v11;
+  uint8_t v12;
+  int v13;
+  _UNKNOWN **v14;
+  uint8_t v15;
+  int v16;
+  _UNKNOWN **v17;
+  uint8_t v18;
+  int v19;
+  _UNKNOWN **v20;
+  uint8_t v21;
+  GX_D3DState *gxD3DState;
+  IDirect3DVertexDeclaration9 *gD3dVtxDeclarations;
+  GX_D3DState *gxD3DState2;
+  uint32_t *p_CurVertexShader;
+  int v26;
+  GX_D3DState *gxD3DState3;
+  int v28;
+  int v29;
+  const float *v30;
+  double v31;
+  int v32;
+  int v33;
+  double v34;
+  int v35;
+  double v36;
+  int v37;
+  double v38;
+  int v39;
+  double v40;
+  int v41;
+  int v42;
+  float *v43;
+  int v44;
+  int v45;
+  IDirect3DPixelShader9 *gModelPixelShader0;
+  GX_D3DState *gxD3DState4;
+  IDirect3DPixelShader9 *gModelPixelShader02;
+  int v49;
+  int v50;
+  int v51;
+  uint32_t v52;
+  uint16_t *v53;
+  uint32_t v54;
+  int vertexCount;
+  bool flag;
+  double v57;
+  uint32_t v58;
+  UINT v59;
+  D3DPRIMITIVETYPE v60;
+  int64_t v61;
+  int64_t v62;
+  uint16_t *v63;
+  uint32_t v64;
+  __int128 *v65;
+  int v66;
+  int v67;
+  GXBlendFactor dst_factor;
+  int v69;
+  uint16_t v70;
+  GXLogicOp op;
+  GXBlendFactor src_factor;
+  uint16_t i;
+  GXBlendMode type;
+  bool flag2;
+  UINT v76;
+  int v77;
+  int v78;
+  float v79;
+  uint32_t v80;
+  float v81[4];
+  float v82[4];
+  float v83[4];
+  float v84[4];
+  float v85[4];
+  float v86[4];
+  float v87[4];
+  float v88[4];
+  float v89[4];
+  float v90[4];
+  float v91[4];
+  float v92[4];
+  float v93[4];
+  float v94[4];
 
   if ( dword_82C460 >= 0 && dword_82C460 <= dword_CC7484 && dword_82C45C >= dword_CC7484 )
   {
@@ -33765,7 +32552,7 @@ void __usercall GXCallDisplayList_Impl(int a1@<edi>, int a2@<esi>, unsigned int 
     ++dword_DD1760;
     return;
   }
-  ((void (__stdcall *)(IDirect3DDevice9 *, _DWORD, _DWORD, _DWORD, _DWORD, int, int))g_IDirect3DDevice9->lpVtbl->SetStreamSource)(
+  ((void (__stdcall *)(IDirect3DDevice9 *, uint32_t, uint32_t, uint32_t, uint32_t, int, int))g_IDirect3DDevice9->lpVtbl->SetStreamSource)(
     g_IDirect3DDevice9,
     0,
     0,
@@ -33823,9 +32610,9 @@ void __usercall GXCallDisplayList_Impl(int a1@<edi>, int a2@<esi>, unsigned int 
 LABEL_46:
       v8 = &off_82BB90 + 3 * v7;
       if ( dword_CC70A0 )
-        v9 = *((_BYTE *)v8 + 5);
+        v9 = *((uint8_t *)v8 + 5);
       else
-        v9 = *((_BYTE *)v8 + 4);
+        v9 = *((uint8_t *)v8 + 4);
       Set_D3D_Vertex_Declaration(&g_GXD3DState->CurVertexDecl_0, g_D3D_VtxDeclarations[v9]);
       SetVertexShader(g_GXD3DState, (IDirect3DVertexShader9 *)v8[2]);
       g_IDirect3DDevice9->lpVtbl->SetVertexShaderConstantF(g_IDirect3DDevice9, 0, (const float *)&xmmword_CEDDB0, 4);
@@ -33873,7 +32660,7 @@ LABEL_46:
       SetConditionalShaderConstants(5, 0x39u, 0);
       SetConditionalShaderConstants(6, 0x3Eu, 0);
       SetConditionalShaderConstants(7, 0x43u, 0);
-      SetConditionalShaderConstants((unsigned __int8)byte_87D86C, 0x48u, 1);
+      SetConditionalShaderConstants((uint8_t)byte_87D86C, 0x48u, 1);
       v66 = 1;
       v65 = (__int128 *)&g_GXSetFog_startz;
       ((void (__stdcall *)(IDirect3DDevice9 *, int))g_IDirect3DDevice9->lpVtbl->SetVertexShaderConstantF)(
@@ -33894,9 +32681,9 @@ LABEL_46:
 LABEL_54:
       v11 = &off_82BB90 + 3 * v10;
       if ( dword_CC70A0 )
-        v12 = *((_BYTE *)v11 + 5);
+        v12 = *((uint8_t *)v11 + 5);
       else
-        v12 = *((_BYTE *)v11 + 4);
+        v12 = *((uint8_t *)v11 + 4);
       Set_D3D_Vertex_Declaration(&g_GXD3DState->CurVertexDecl_0, g_D3D_VtxDeclarations[v12]);
       SetVertexShader(g_GXD3DState, (IDirect3DVertexShader9 *)v11[2]);
       g_IDirect3DDevice9->lpVtbl->SetVertexShaderConstantF(g_IDirect3DDevice9, 0, (const float *)&xmmword_CEDDB0, 4);
@@ -33924,7 +32711,7 @@ LABEL_54:
       SetConditionalShaderConstants(5, 0x30u, 0);
       SetConditionalShaderConstants(6, 0x35u, 0);
       SetConditionalShaderConstants(7, 0x3Au, 0);
-      SetConditionalShaderConstants((unsigned __int8)byte_87D86C, 0x3Fu, 1);
+      SetConditionalShaderConstants((uint8_t)byte_87D86C, 0x3Fu, 1);
       v66 = 1;
       v65 = (__int128 *)&g_GXSetFog_startz;
       ((void (__stdcall *)(IDirect3DDevice9 *, int))g_IDirect3DDevice9->lpVtbl->SetVertexShaderConstantF)(
@@ -33945,9 +32732,9 @@ LABEL_54:
 LABEL_62:
       v14 = &off_82BB90 + 3 * v13;
       if ( dword_CC70A0 )
-        v15 = *((_BYTE *)v14 + 5);
+        v15 = *((uint8_t *)v14 + 5);
       else
-        v15 = *((_BYTE *)v14 + 4);
+        v15 = *((uint8_t *)v14 + 4);
       Set_D3D_Vertex_Declaration(&g_GXD3DState->CurVertexDecl_0, g_D3D_VtxDeclarations[v15]);
       SetVertexShader(g_GXD3DState, (IDirect3DVertexShader9 *)v14[2]);
       g_IDirect3DDevice9->lpVtbl->SetVertexShaderConstantF(g_IDirect3DDevice9, 0, (const float *)&xmmword_CEDDB0, 4);
@@ -33986,7 +32773,7 @@ LABEL_62:
       SetConditionalShaderConstants(5, 0x39u, 0);
       SetConditionalShaderConstants(6, 0x3Eu, 0);
       SetConditionalShaderConstants(7, 0x43u, 0);
-      SetConditionalShaderConstants((unsigned __int8)byte_87D86C, 0x48u, 1);
+      SetConditionalShaderConstants((uint8_t)byte_87D86C, 0x48u, 1);
       v66 = 1;
       v65 = (__int128 *)&g_GXSetFog_startz;
       ((void (__stdcall *)(IDirect3DDevice9 *, int))g_IDirect3DDevice9->lpVtbl->SetVertexShaderConstantF)(
@@ -34019,9 +32806,9 @@ LABEL_62:
 LABEL_74:
       v17 = &off_82BB90 + 3 * v16;
       if ( dword_CC70A0 )
-        v18 = *((_BYTE *)v17 + 5);
+        v18 = *((uint8_t *)v17 + 5);
       else
-        v18 = *((_BYTE *)v17 + 4);
+        v18 = *((uint8_t *)v17 + 4);
       Set_D3D_Vertex_Declaration(&g_GXD3DState->CurVertexDecl_0, g_D3D_VtxDeclarations[v18]);
       SetVertexShader(g_GXD3DState, (IDirect3DVertexShader9 *)v17[2]);
       g_IDirect3DDevice9->lpVtbl->SetVertexShaderConstantF(g_IDirect3DDevice9, 0, (const float *)&xmmword_CEDDB0, 4);
@@ -34065,7 +32852,7 @@ LABEL_74:
       SetConditionalShaderConstants(5, 0x3Du, 0);
       SetConditionalShaderConstants(6, 0x42u, 0);
       SetConditionalShaderConstants(7, 0x47u, 0);
-      SetConditionalShaderConstants((unsigned __int8)byte_87D86C, 0x4Cu, 1);
+      SetConditionalShaderConstants((uint8_t)byte_87D86C, 0x4Cu, 1);
       v66 = 1;
       v65 = (__int128 *)&g_GXSetFog_startz;
       ((void (__stdcall *)(IDirect3DDevice9 *, int))g_IDirect3DDevice9->lpVtbl->SetVertexShaderConstantF)(
@@ -34080,9 +32867,9 @@ LABEL_74:
 LABEL_80:
       v20 = &off_82BB90 + 3 * v19;
       if ( dword_CC70A0 )
-        v21 = *((_BYTE *)v20 + 5);
+        v21 = *((uint8_t *)v20 + 5);
       else
-        v21 = *((_BYTE *)v20 + 4);
+        v21 = *((uint8_t *)v20 + 4);
       Set_D3D_Vertex_Declaration(&g_GXD3DState->CurVertexDecl_0, g_D3D_VtxDeclarations[v21]);
       SetVertexShader(g_GXD3DState, (IDirect3DVertexShader9 *)v20[2]);
       g_IDirect3DDevice9->lpVtbl->SetVertexShaderConstantF(g_IDirect3DDevice9, 0, (const float *)&xmmword_CEDDB0, 4);
@@ -34105,34 +32892,34 @@ LABEL_80:
         0x36);
       break;
     default:
-      v22 = g_GXD3DState;
-      v23 = g_D3D_VtxDeclarations[(unsigned __int8)byte_82BB94];
-      v24 = g_GXD3DState;
-      if ( v23 != g_GXD3DState->CurVertexDecl_0 )
+      gxD3DState = g_GXD3DState;
+      gD3dVtxDeclarations = g_D3D_VtxDeclarations[(uint8_t)byte_82BB94];
+      gxD3DState2 = g_GXD3DState;
+      if ( gD3dVtxDeclarations != g_GXD3DState->CurVertexDecl_0 )
       {
         g_IDirect3DDevice9->lpVtbl->SetVertexDeclaration(
           g_IDirect3DDevice9,
-          g_D3D_VtxDeclarations[(unsigned __int8)byte_82BB94]);
-        v22 = g_GXD3DState;
-        v24->CurVertexDecl_0 = v23;
+          g_D3D_VtxDeclarations[(uint8_t)byte_82BB94]);
+        gxD3DState = g_GXD3DState;
+        gxD3DState2->CurVertexDecl_0 = gD3dVtxDeclarations;
       }
-      p_CurVertexShader_4 = &v22->CurVertexShader_4;
+      p_CurVertexShader = &gxD3DState->CurVertexShader_4;
       v26 = dword_82BB98;
-      if ( (IDirect3DVertexShader9 *)dword_82BB98 != v22->CurVertexShader_4 )
+      if ( (IDirect3DVertexShader9 *)dword_82BB98 != gxD3DState->CurVertexShader_4 )
       {
         g_IDirect3DDevice9->lpVtbl->SetVertexShader(g_IDirect3DDevice9, (IDirect3DVertexShader9 *)dword_82BB98);
-        *p_CurVertexShader_4 = v26;
+        *p_CurVertexShader = v26;
       }
       v66 = 4;
       v65 = &xmmword_CEDDB0;
-      ((void (__stdcall *)(IDirect3DDevice9 *, _DWORD))g_IDirect3DDevice9->lpVtbl->SetVertexShaderConstantF)(
+      ((void (__stdcall *)(IDirect3DDevice9 *, uint32_t))g_IDirect3DDevice9->lpVtbl->SetVertexShaderConstantF)(
         g_IDirect3DDevice9,
         0);
       break;
   }
   if ( dword_CC7778 )
   {
-    v27 = g_GXD3DState;
+    gxD3DState3 = g_GXD3DState;
     type = dword_87D7AC;
     op = dword_87D7B8;
     src_factor = dword_87D7B0;
@@ -34141,7 +32928,7 @@ LABEL_80:
     if ( (IDirect3DPixelShader9 *)dword_82BDEC != g_GXD3DState->CurPixelShader_8 )
     {
       g_IDirect3DDevice9->lpVtbl->SetPixelShader(g_IDirect3DDevice9, (IDirect3DPixelShader9 *)dword_82BDEC);
-      v27->CurPixelShader_8 = (IDirect3DPixelShader9 *)v28;
+      gxD3DState3->CurPixelShader_8 = (IDirect3DPixelShader9 *)v28;
     }
     dword_87D7AC = GX_BM_NONE;
     dword_87D7B0 = GX_BL_ONE;
@@ -34156,7 +32943,7 @@ LABEL_80:
   switch ( dword_CC7484 )
   {
     case 0:
-      if ( (unsigned int)dword_CBD91C <= 0x20911 )
+      if ( (uint32_t)dword_CBD91C <= 0x20911 )
       {
         if ( dword_CBD91C == 0x20911 )
         {
@@ -34183,7 +32970,7 @@ LABEL_80:
           GXExt_GXTex_to_D3DTex(2u, dword_CC69E4);
           GXExt_GXTex_to_D3DTex(0xAu, dword_CC70AC);
         }
-        else if ( (unsigned int)dword_CBD91C > 0x20581 )
+        else if ( (uint32_t)dword_CBD91C > 0x20581 )
         {
           if ( dword_CBD91C != 0x20611 )
           {
@@ -34238,7 +33025,7 @@ LABEL_176:
             GXExt_GXTex_to_D3DTex(8u, dword_CC69E0);
             GXExt_GXTex_to_D3DTex(9u, dword_CBD8A4);
             GXExt_GXTex_to_D3DTex(0xAu, dword_CC70AC);
-            ((void (__stdcall *)(IDirect3DDevice9 *, _DWORD, float *, int, __int128 *, int))g_IDirect3DDevice9->lpVtbl->SetPixelShaderConstantF)(
+            ((void (__stdcall *)(IDirect3DDevice9 *, uint32_t, float *, int, __int128 *, int))g_IDirect3DDevice9->lpVtbl->SetPixelShaderConstantF)(
               g_IDirect3DDevice9,
               0,
               &flt_CBD90C,
@@ -34382,7 +33169,7 @@ LABEL_188:
           4);
         goto LABEL_241;
       }
-      if ( (unsigned int)dword_CBD91C > 0x21522 )
+      if ( (uint32_t)dword_CBD91C > 0x21522 )
       {
         if ( dword_CBD91C == 0x22522 )
         {
@@ -34579,7 +33366,7 @@ LABEL_188:
           GXExt_GXTex_to_D3DTex(8u, dword_CC69E0);
           GXExt_GXTex_to_D3DTex(9u, dword_CBD8A4);
           GXExt_GXTex_to_D3DTex(0xAu, dword_CC70AC);
-          ((void (__stdcall *)(IDirect3DDevice9 *, _DWORD, float *, int, __int128 *, int))g_IDirect3DDevice9->lpVtbl->SetPixelShaderConstantF)(
+          ((void (__stdcall *)(IDirect3DDevice9 *, uint32_t, float *, int, __int128 *, int))g_IDirect3DDevice9->lpVtbl->SetPixelShaderConstantF)(
             g_IDirect3DDevice9,
             0,
             &flt_CBD90C,
@@ -34737,12 +33524,12 @@ LABEL_241:
       v52 = 0;
       if ( (int)*a3 >= 2 )
       {
-        v53 = (unsigned __int16 *)a3 + 5;
+        v53 = (uint16_t *)a3 + 5;
         v54 = ((*a3 - 2) >> 1) + 1;
         v78 = 2 * v54;
         do
         {
-          v49 += v53[0xFFFFFFFE];
+          v49 += v53[-2];
           v50 += *v53;
           v53 += 4;
           --v54;
@@ -34752,10 +33539,10 @@ LABEL_241:
       }
       if ( v52 < *a3 )
         v51 = HIWORD(a3[v52 + 1]);
-      v55 = v49 + v50 + v51;
-      v56 = dword_CED718 == 0x20B0000;
-      v75 = dword_CED718 == 0x20B0000;
-      if ( dword_CED718 == 0x20B0000 && v55 == 0x37A )
+      vertexCount = v49 + v50 + v51;
+      flag = dword_CED718 == 0x20B0000;
+      flag2 = dword_CED718 == 0x20B0000;
+      if ( dword_CED718 == 0x20B0000 && vertexCount == 0x37A )
       {
         if ( dword_CED718 == 0x20B0000 )
           v57 = flt_CED71C;
@@ -34764,17 +33551,17 @@ LABEL_241:
         v79 = v57;
         g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_SLOPESCALEDEPTHBIAS, LODWORD(v79));
       }
-      CrashCause1((char *)dword_CBDC78 + 0xC * *a5, v55, 0);
-      SetVertexBuffer((char *)dword_CBDC80 + 0xC * *a5, v55, 1u);
+      CrashCause1((char *)dword_CBDC78 + 0xC * *a5, vertexCount, 0);
+      SetVertexBuffer((char *)dword_CBDC80 + 0xC * *a5, vertexCount, 1u);
       if ( dword_CC70A0 )
-        Graphics_State_53BDD0(dword_CBDC88[0] + 4 * *a5, v55, 2u);
+        Graphics_State_53BDD0(dword_CBDC88[0] + 4 * *a5, vertexCount, 2u);
       else
         D3D_SetVertexBuffer(
           BYTE2(g_GXRawAmbColor0)
-        | ((BYTE1(g_GXRawAmbColor0) | (((unsigned __int8)g_GXRawAmbColor0 | (HIBYTE(g_GXRawMatColor0) << 8)) << 8)) << 8),
-          v55,
+        | ((BYTE1(g_GXRawAmbColor0) | (((uint8_t)g_GXRawAmbColor0 | (HIBYTE(g_GXRawMatColor0) << 8)) << 8)) << 8),
+          vertexCount,
           2u);
-      CrashCause2((char *)dword_CBDC98 + 8 * *a5, v55, 3u);
+      CrashCause2((char *)dword_CBDC98 + 8 * *a5, vertexCount, 3u);
       v58 = 0;
       v76 = 0;
       v80 = *a3;
@@ -34839,7 +33626,7 @@ LABEL_265:
               }
               else
               {
-                v63 = (unsigned __int16 *)&a3[v58 + 1] + 1;
+                v63 = (uint16_t *)&a3[v58 + 1] + 1;
                 v70 = *v63;
                 v64 = v58 + 1;
                 for ( i = 1; v64 < v80; v63 += 2 )
@@ -34868,7 +33655,7 @@ LABEL_265:
               v80 = *a3;
               if ( v58 < *a3 )
                 continue;
-              v56 = v75;
+              flag = flag2;
               break;
           }
           break;
@@ -34877,7 +33664,7 @@ LABEL_265:
       *a5 += v76;
       if ( dword_CC7778 )
         GXSetBlendMode_Impl(type, src_factor, dst_factor, op);
-      if ( v56 )
+      if ( flag )
         g_IDirect3DDevice9->lpVtbl->SetRenderState(g_IDirect3DDevice9, D3DRS_SLOPESCALEDEPTHBIAS, COERCE_DWORD(0.0));
       return;
     case 0xE:
@@ -34918,7 +33705,7 @@ LABEL_265:
         GXExt_GXTex_to_D3DTex(1u, dword_CEC55C);
         GXExt_GXTex_to_D3DTex(2u, dword_CC7244);
         GXExt_GXTex_to_D3DTex(3u, dword_CC69E0);
-        ((void (__stdcall *)(IDirect3DDevice9 *, _DWORD, float *, int, __int128 *, int))g_IDirect3DDevice9->lpVtbl->SetPixelShaderConstantF)(
+        ((void (__stdcall *)(IDirect3DDevice9 *, uint32_t, float *, int, __int128 *, int))g_IDirect3DDevice9->lpVtbl->SetPixelShaderConstantF)(
           g_IDirect3DDevice9,
           0,
           &flt_CBD90C,
@@ -34988,7 +33775,7 @@ LABEL_265:
         GXExt_GXTex_to_D3DTex(3u, dword_CC69E0);
         GXExt_GXTex_to_D3DTex(8u, dword_CBD8A4);
         GXExt_GXTex_to_D3DTex(9u, dword_CC70AC);
-        ((void (__stdcall *)(IDirect3DDevice9 *, _DWORD, float *, int, __int128 *, int, int, GXBlendFactor, int))g_IDirect3DDevice9->lpVtbl->SetPixelShaderConstantF)(
+        ((void (__stdcall *)(IDirect3DDevice9 *, uint32_t, float *, int, __int128 *, int, int, GXBlendFactor, int))g_IDirect3DDevice9->lpVtbl->SetPixelShaderConstantF)(
           g_IDirect3DDevice9,
           0,
           &flt_CBD90C,
@@ -35032,12 +33819,12 @@ LABEL_265:
     case 0x17:
       v45 = 0x14;
 LABEL_234:
-      v46 = g_ModelPixelShader0[2 * v45];
+      gModelPixelShader0 = g_ModelPixelShader0[2 * v45];
       v91[0] = flt_CEC560[6 * dword_CC760C];
       v91[1] = flt_CEC564[6 * dword_CC760C];
       v91[2] = flt_CEC568[6 * dword_CC760C];
       v91[3] = flt_CC7240;
-      SetPixelShader(g_GXD3DState, v46);
+      SetPixelShader(g_GXD3DState, gModelPixelShader0);
       GXExt_GXTex_to_D3DTex(0, dword_CBD89C);
       GXExt_GXTex_to_D3DTex(1u, dword_CEC55C);
       GXExt_GXTex_to_D3DTex(0xAu, dword_CC728C);
@@ -35049,7 +33836,7 @@ LABEL_234:
       GXExt_GXTex_to_D3DTex(3u, dword_CC69E0);
       GXExt_GXTex_to_D3DTex(8u, dword_CBD8A4);
       GXExt_GXTex_to_D3DTex(9u, dword_CC70AC);
-      ((void (__stdcall *)(IDirect3DDevice9 *, _DWORD, float *, int, __int128 *, int, int, GXBlendFactor, int))g_IDirect3DDevice9->lpVtbl->SetPixelShaderConstantF)(
+      ((void (__stdcall *)(IDirect3DDevice9 *, uint32_t, float *, int, __int128 *, int, int, GXBlendFactor, int))g_IDirect3DDevice9->lpVtbl->SetPixelShaderConstantF)(
         g_IDirect3DDevice9,
         0,
         &flt_CBD90C,
@@ -35090,12 +33877,12 @@ LABEL_236:
       g_IDirect3DDevice9->lpVtbl->SetPixelShaderConstantF(g_IDirect3DDevice9, 0, &g_GXSetFog_colorr, 1);
       goto LABEL_241;
     default:
-      v47 = g_GXD3DState;
-      v48 = g_ModelPixelShader0[0];
+      gxD3DState4 = g_GXD3DState;
+      gModelPixelShader02 = g_ModelPixelShader0[0];
       if ( g_ModelPixelShader0[0] != g_GXD3DState->CurPixelShader_8 )
       {
         g_IDirect3DDevice9->lpVtbl->SetPixelShader(g_IDirect3DDevice9, g_ModelPixelShader0[0]);
-        v47->CurPixelShader_8 = v48;
+        gxD3DState4->CurPixelShader_8 = gModelPixelShader02;
       }
       GXExt_GXTex_to_D3DTex(0, dword_CC69E4);
       goto LABEL_241;
@@ -35108,85 +33895,6 @@ LABEL_236:
 // 54F90F: variable 'v77' is possibly undefined
 // 54FB41: variable 'src_factor' is possibly undefined
 // 54FB41: variable 'op' is possibly undefined
-// 7A1E10: using guessed type int dword_7A1E10[13];
-// 82BB90: using guessed type _UNKNOWN *off_82BB90;
-// 82BB94: using guessed type char byte_82BB94;
-// 82BB98: using guessed type int dword_82BB98;
-// 82BDEC: using guessed type int dword_82BDEC;
-// 82C444: using guessed type int dword_82C444;
-// 82C448: using guessed type int dword_82C448;
-// 82C44C: using guessed type int dword_82C44C;
-// 82C450: using guessed type int dword_82C450;
-// 82C454: using guessed type int dword_82C454;
-// 82C458: using guessed type int dword_82C458;
-// 82C45C: using guessed type int dword_82C45C;
-// 82C460: using guessed type int dword_82C460;
-// 87D750: using guessed type int dword_87D750;
-// 87D7BC: using guessed type int g_GXRawMatColor0;
-// 87D7C0: using guessed type int g_GXRawAmbColor0;
-// 87D7C4: using guessed type float g_GXMatColor0_r;
-// 87D7D4: using guessed type float g_GXAmbColor0_r;
-// 87D7EC: using guessed type float g_GXMatColor1_r;
-// 87D7FC: using guessed type float g_GXAmbColor1_r;
-// 87D818: using guessed type int dword_87D818[];
-// 87D86C: using guessed type char byte_87D86C;
-// 87D88C: using guessed type int dword_87D88C;
-// CBD89C: using guessed type int dword_CBD89C;
-// CBD8A0: using guessed type int dword_CBD8A0;
-// CBD8A4: using guessed type int dword_CBD8A4;
-// CBD8E8: using guessed type float flt_CBD8E8;
-// CBD8EC: using guessed type float flt_CBD8EC[];
-// CBD90C: using guessed type float flt_CBD90C;
-// CBD91C: using guessed type int dword_CBD91C;
-// CBDC88: using guessed type int dword_CBDC88[];
-// CBDD38: using guessed type int dword_CBDD38;
-// CC69E0: using guessed type int dword_CC69E0;
-// CC69E4: using guessed type int dword_CC69E4;
-// CC6BEC: using guessed type int dword_CC6BEC;
-// CC70A0: using guessed type int dword_CC70A0;
-// CC70A4: using guessed type int dword_CC70A4;
-// CC70A8: using guessed type int dword_CC70A8;
-// CC70AC: using guessed type int dword_CC70AC;
-// CC7158: using guessed type int dword_CC7158;
-// CC7194: using guessed type float flt_CC7194;
-// CC7240: using guessed type float flt_CC7240;
-// CC7244: using guessed type int dword_CC7244;
-// CC728C: using guessed type int dword_CC728C;
-// CC7474: using guessed type int dword_CC7474;
-// CC7484: using guessed type int dword_CC7484;
-// CC760C: using guessed type int dword_CC760C;
-// CC7774: using guessed type int dword_CC7774;
-// CC7778: using guessed type int dword_CC7778;
-// CC777C: using guessed type float g_GXSetFog_colorr;
-// CC7788: using guessed type float g_GXSetFog_typeRelated;
-// CC778C: using guessed type int dword_CC778C;
-// CC7CD0: using guessed type int dword_CC7CD0;
-// CC7CD4: using guessed type int dword_CC7CD4;
-// CC7E08: using guessed type float flt_CC7E08[64];
-// CC7F38: using guessed type float g_GXSetFog_startz;
-// CC7F44: using guessed type int dword_CC7F44;
-// CC7FD8: using guessed type float flt_CC7FD8;
-// CC7FE0: using guessed type float flt_CC7FE0;
-// CC7FF0: using guessed type int dword_CC7FF0;
-// CC7FFC: using guessed type int dword_CC7FFC;
-// CC8004: using guessed type int dword_CC8004;
-// CEC558: using guessed type int dword_CEC558;
-// CEC55C: using guessed type int dword_CEC55C;
-// CEC560: using guessed type float flt_CEC560[];
-// CEC564: using guessed type float flt_CEC564[];
-// CEC568: using guessed type float flt_CEC568[];
-// CEC56C: using guessed type float flt_CEC56C[];
-// CED65A: using guessed type char byte_CED65A;
-// CED690: using guessed type int dword_CED690;
-// CED718: using guessed type int dword_CED718;
-// CED71C: using guessed type float flt_CED71C;
-// CEDA00: using guessed type __int128 xmmword_CEDA00;
-// CEDDB0: using guessed type __int128 xmmword_CEDDB0;
-// DD1760: using guessed type int dword_DD1760;
-// DD1764: using guessed type int dword_DD1764;
-// DD1768: using guessed type int dword_DD1768;
-// DD176C: using guessed type int dword_DD176C;
-// DD1770: using guessed type int dword_DD1770;
 
 //======================================================================
 // GXCallDisplayList_0_Impl
@@ -35194,62 +33902,62 @@ LABEL_236:
 // 1.1.0 FO: 0x0054FC50 | RVA: 0x00550850 | VA: 0x00950850 | code: same
 // called by: j_j_GXCallDisplayList_0_Impl
 //======================================================================
-_DWORD *__cdecl GXCallDisplayList_0_Impl(unsigned int *a1, int a2, _DWORD *a3)
+uint32_t *GXCallDisplayList_0_Impl(uint32_t *a1, int a2, uint32_t *a3)
 {
-  IDirect3DVertexDeclaration9 *v3; // esi
-  GX_D3DState *v4; // eax
-  GX_D3DState *v5; // edi
-  _DWORD *p_CurVertexShader_4; // esi
-  int v7; // edi
-  GX_D3DState *v8; // esi
-  int v9; // edi
-  int v10; // ebx
-  int v11; // esi
-  int v12; // eax
-  unsigned int v13; // edx
-  unsigned int v14; // ecx
-  unsigned __int16 *v15; // eax
-  _DWORD *result; // eax
-  int v17; // esi
-  D3DPRIMITIVETYPE v18; // ebx
-  unsigned __int16 *v19; // edi
-  struct IDirect3DDevice9Vtbl *lpVtbl; // ecx
-  unsigned int v21; // [esp+Ch] [ebp-8h]
-  int v22; // [esp+10h] [ebp-4h]
-  INT v23; // [esp+10h] [ebp-4h]
+  IDirect3DVertexDeclaration9 *gD3dVtxDeclarations;
+  GX_D3DState *gxD3DState;
+  GX_D3DState *gxD3DState2;
+  uint32_t *p_CurVertexShader;
+  int v7;
+  GX_D3DState *gxD3DState3;
+  int v9;
+  int v10;
+  int v11;
+  int v12;
+  uint32_t v13;
+  uint32_t v14;
+  uint16_t *v15;
+  uint32_t *result;
+  int v17;
+  D3DPRIMITIVETYPE v18;
+  uint16_t *v19;
+  struct IDirect3DDevice9Vtbl *lpVtbl;
+  uint32_t v21;
+  int v22;
+  INT v23;
 
   g_IDirect3DDevice9->lpVtbl->SetStreamSource(g_IDirect3DDevice9, 0, 0, 0, 0);
   g_IDirect3DDevice9->lpVtbl->SetStreamSource(g_IDirect3DDevice9, 1, 0, 0, 0);
   g_IDirect3DDevice9->lpVtbl->SetStreamSource(g_IDirect3DDevice9, 2, 0, 0, 0);
   g_IDirect3DDevice9->lpVtbl->SetStreamSource(g_IDirect3DDevice9, 3, 0, 0, 0);
-  v3 = g_D3D_VtxDeclarations[(unsigned __int8)byte_82BCE4];
-  v4 = g_GXD3DState;
-  v5 = g_GXD3DState;
-  if ( v3 != g_GXD3DState->CurVertexDecl_0 )
+  gD3dVtxDeclarations = g_D3D_VtxDeclarations[(uint8_t)byte_82BCE4];
+  gxD3DState = g_GXD3DState;
+  gxD3DState2 = g_GXD3DState;
+  if ( gD3dVtxDeclarations != g_GXD3DState->CurVertexDecl_0 )
   {
     g_IDirect3DDevice9->lpVtbl->SetVertexDeclaration(
       g_IDirect3DDevice9,
-      g_D3D_VtxDeclarations[(unsigned __int8)byte_82BCE4]);
-    v4 = g_GXD3DState;
-    v5->CurVertexDecl_0 = v3;
+      g_D3D_VtxDeclarations[(uint8_t)byte_82BCE4]);
+    gxD3DState = g_GXD3DState;
+    gxD3DState2->CurVertexDecl_0 = gD3dVtxDeclarations;
   }
-  p_CurVertexShader_4 = &v4->CurVertexShader_4;
+  p_CurVertexShader = &gxD3DState->CurVertexShader_4;
   v7 = dword_82BCE8;
-  if ( (IDirect3DVertexShader9 *)dword_82BCE8 != v4->CurVertexShader_4 )
+  if ( (IDirect3DVertexShader9 *)dword_82BCE8 != gxD3DState->CurVertexShader_4 )
   {
     g_IDirect3DDevice9->lpVtbl->SetVertexShader(g_IDirect3DDevice9, (IDirect3DVertexShader9 *)dword_82BCE8);
-    *p_CurVertexShader_4 = v7;
+    *p_CurVertexShader = v7;
   }
   g_IDirect3DDevice9->lpVtbl->SetVertexShaderConstantF(g_IDirect3DDevice9, 0, (const float *)&xmmword_CEDDB0, 4);
   g_IDirect3DDevice9->lpVtbl->SetVertexShaderConstantF(g_IDirect3DDevice9, 4, (const float *)byte_CEDAE0, 4);
   g_IDirect3DDevice9->lpVtbl->SetVertexShaderConstantF(g_IDirect3DDevice9, 8, &g_GXMatColor0_r, 1);
   g_IDirect3DDevice9->lpVtbl->SetVertexShaderConstantF(g_IDirect3DDevice9, 9, &g_GXSetFog_startz, 1);
-  v8 = g_GXD3DState;
+  gxD3DState3 = g_GXD3DState;
   v9 = dword_82BDCC;
   if ( (IDirect3DPixelShader9 *)dword_82BDCC != g_GXD3DState->CurPixelShader_8 )
   {
     g_IDirect3DDevice9->lpVtbl->SetPixelShader(g_IDirect3DDevice9, (IDirect3DPixelShader9 *)dword_82BDCC);
-    v8->CurPixelShader_8 = (IDirect3DPixelShader9 *)v9;
+    gxD3DState3->CurPixelShader_8 = (IDirect3DPixelShader9 *)v9;
   }
   v10 = 0;
   v11 = 0;
@@ -35260,11 +33968,11 @@ _DWORD *__cdecl GXCallDisplayList_0_Impl(unsigned int *a1, int a2, _DWORD *a3)
   if ( (int)*a1 >= 2 )
   {
     v14 = ((*a1 - 2) >> 1) + 1;
-    v15 = (unsigned __int16 *)a1 + 5;
+    v15 = (uint16_t *)a1 + 5;
     v22 = 2 * v14;
     do
     {
-      v11 += v15[0xFFFFFFFE];
+      v11 += v15[-2];
       v10 += *v15;
       v15 += 4;
       --v14;
@@ -35283,35 +33991,35 @@ _DWORD *__cdecl GXCallDisplayList_0_Impl(unsigned int *a1, int a2, _DWORD *a3)
   {
     v17 = (int)a1;
     v18 = (D3DPRIMITIVETYPE)a1;
-    v19 = (unsigned __int16 *)a1 + 3;
+    v19 = (uint16_t *)a1 + 3;
     do
     {
-      switch ( v19[0xFFFFFFFF] )
+      switch ( v19[-1] )
       {
-        case 1u:
+        case 1:
           v17 = *v19;
           v18 = D3DPT_POINTLIST;
           break;
-        case 2u:
+        case 2:
           v17 = (int)*v19 >> 1;
           v18 = D3DPT_LINELIST;
           break;
-        case 4u:
+        case 4:
           v17 = *v19 - 1;
           v18 = D3DPT_LINESTRIP;
           break;
-        case 5u:
+        case 5:
           v17 = *v19 / 3;
           goto LABEL_23;
-        case 6u:
+        case 6:
           v17 = *v19 - 2;
           v18 = D3DPT_TRIANGLESTRIP;
           break;
-        case 7u:
+        case 7:
           v17 = *v19 - 2;
           v18 = D3DPT_TRIANGLEFAN;
           break;
-        case 8u:
+        case 8:
           v17 = *v19 / 4;
 LABEL_23:
           v18 = D3DPT_TRIANGLELIST;
@@ -35320,7 +34028,7 @@ LABEL_23:
           break;
       }
       lpVtbl = g_IDirect3DDevice9->lpVtbl;
-      if ( v19[0xFFFFFFFF] == 8 )
+      if ( v19[-1] == 8 )
       {
         lpVtbl->SetIndices(g_IDirect3DDevice9, g_VertexIndexBuffer);
         g_IDirect3DDevice9->lpVtbl->DrawIndexedPrimitive(g_IDirect3DDevice9, v18, v23, 0, 4 * v17, 0, 2 * v17);
@@ -35343,13 +34051,6 @@ LABEL_23:
   }
   return result;
 }
-// 82BCE4: using guessed type char byte_82BCE4;
-// 82BCE8: using guessed type int dword_82BCE8;
-// 82BDCC: using guessed type int dword_82BDCC;
-// 87D7C4: using guessed type float g_GXMatColor0_r;
-// CC777C: using guessed type float g_GXSetFog_colorr;
-// CC7F38: using guessed type float g_GXSetFog_startz;
-// CEDDB0: using guessed type __int128 xmmword_CEDDB0;
 
 //======================================================================
 // GXCallDisplayList_1_Impl
@@ -35357,47 +34058,47 @@ LABEL_23:
 // 1.1.0 FO: 0x00550030 | RVA: 0x00550C30 | VA: 0x00950C30 | code: same
 // called by: j_j_GXCallDisplayList_1_Impl
 //======================================================================
-_DWORD *__cdecl GXCallDisplayList_1_Impl(unsigned int *a1, int a2, _DWORD *a3)
+uint32_t *GXCallDisplayList_1_Impl(uint32_t *a1, int a2, uint32_t *a3)
 {
-  GX_D3DState *v3; // ecx
-  IDirect3DVertexDeclaration9 *v4; // esi
-  GX_D3DState *v5; // edi
-  _DWORD *v6; // esi
-  int v7; // edi
-  GX_D3DState *v8; // esi
-  int v9; // edi
-  GX_D3DState *v10; // ecx
-  IDirect3DVertexDeclaration9 *v11; // esi
-  GX_D3DState *v12; // edi
-  _DWORD *v13; // esi
-  int v14; // edi
-  GX_D3DState *v15; // esi
-  int v16; // edi
-  GX_D3DState *v17; // ecx
-  IDirect3DVertexDeclaration9 *v18; // esi
-  GX_D3DState *v19; // edi
-  _DWORD *p_CurVertexShader_4; // esi
-  int v21; // edi
-  GX_D3DState *v22; // esi
-  int v23; // edi
-  unsigned int *v24; // edi
-  int v25; // edx
-  int v26; // ebx
-  int v27; // esi
-  unsigned int v28; // eax
-  unsigned int v29; // ecx
-  unsigned __int16 *v30; // eax
-  int v31; // esi
-  _DWORD *v32; // esi
-  _DWORD *result; // eax
-  int v34; // esi
-  D3DPRIMITIVETYPE v35; // ebx
-  unsigned __int16 *v36; // edi
-  struct IDirect3DDevice9Vtbl *lpVtbl; // ecx
-  int v38; // [esp-8h] [ebp-1Ch]
-  int v39; // [esp+Ch] [ebp-8h]
-  unsigned int v40; // [esp+Ch] [ebp-8h]
-  INT v41; // [esp+10h] [ebp-4h]
+  GX_D3DState *gxD3DState;
+  IDirect3DVertexDeclaration9 *gD3dVtxDeclarations;
+  GX_D3DState *gxD3DState2;
+  uint32_t *p_CurVertexShader;
+  int v7;
+  GX_D3DState *gxD3DState3;
+  int v9;
+  GX_D3DState *gxD3DState4;
+  IDirect3DVertexDeclaration9 *gD3dVtxDeclarations2;
+  GX_D3DState *gxD3DState5;
+  uint32_t *p_CurVertexShader2;
+  int v14;
+  GX_D3DState *gxD3DState6;
+  int v16;
+  GX_D3DState *gxD3DState7;
+  IDirect3DVertexDeclaration9 *gD3dVtxDeclarations3;
+  GX_D3DState *gxD3DState8;
+  uint32_t *p_CurVertexShader3;
+  int v21;
+  GX_D3DState *gxD3DState9;
+  int v23;
+  uint32_t *v24;
+  int v25;
+  int v26;
+  int v27;
+  uint32_t v28;
+  uint32_t v29;
+  uint16_t *v30;
+  int v31;
+  uint32_t *v32;
+  uint32_t *result;
+  int v34;
+  D3DPRIMITIVETYPE v35;
+  uint16_t *v36;
+  struct IDirect3DDevice9Vtbl *lpVtbl;
+  int v38;
+  int v39;
+  uint32_t v40;
+  INT v41;
 
   g_IDirect3DDevice9->lpVtbl->SetStreamSource(g_IDirect3DDevice9, 0, 0, 0, 0);
   g_IDirect3DDevice9->lpVtbl->SetStreamSource(g_IDirect3DDevice9, 1, 0, 0, 0);
@@ -35406,23 +34107,23 @@ _DWORD *__cdecl GXCallDisplayList_1_Impl(unsigned int *a1, int a2, _DWORD *a3)
   switch ( dword_CC7CD0 )
   {
     case 7:
-      v17 = g_GXD3DState;
-      v18 = g_D3D_VtxDeclarations[(unsigned __int8)byte_82BCF0];
-      v19 = g_GXD3DState;
-      if ( v18 != g_GXD3DState->CurVertexDecl_0 )
+      gxD3DState7 = g_GXD3DState;
+      gD3dVtxDeclarations3 = g_D3D_VtxDeclarations[(uint8_t)byte_82BCF0];
+      gxD3DState8 = g_GXD3DState;
+      if ( gD3dVtxDeclarations3 != g_GXD3DState->CurVertexDecl_0 )
       {
         g_IDirect3DDevice9->lpVtbl->SetVertexDeclaration(
           g_IDirect3DDevice9,
-          g_D3D_VtxDeclarations[(unsigned __int8)byte_82BCF0]);
-        v17 = g_GXD3DState;
-        v19->CurVertexDecl_0 = v18;
+          g_D3D_VtxDeclarations[(uint8_t)byte_82BCF0]);
+        gxD3DState7 = g_GXD3DState;
+        gxD3DState8->CurVertexDecl_0 = gD3dVtxDeclarations3;
       }
-      p_CurVertexShader_4 = &v17->CurVertexShader_4;
+      p_CurVertexShader3 = &gxD3DState7->CurVertexShader_4;
       v21 = dword_82BCF4;
-      if ( (IDirect3DVertexShader9 *)dword_82BCF4 != v17->CurVertexShader_4 )
+      if ( (IDirect3DVertexShader9 *)dword_82BCF4 != gxD3DState7->CurVertexShader_4 )
       {
         g_IDirect3DDevice9->lpVtbl->SetVertexShader(g_IDirect3DDevice9, (IDirect3DVertexShader9 *)dword_82BCF4);
-        *p_CurVertexShader_4 = v21;
+        *p_CurVertexShader3 = v21;
       }
       g_IDirect3DDevice9->lpVtbl->SetVertexShaderConstantF(g_IDirect3DDevice9, 0, (const float *)&xmmword_CEDDB0, 4);
       g_IDirect3DDevice9->lpVtbl->SetVertexShaderConstantF(g_IDirect3DDevice9, 4, (const float *)byte_CEDAE0, 4);
@@ -35438,12 +34139,12 @@ _DWORD *__cdecl GXCallDisplayList_1_Impl(unsigned int *a1, int a2, _DWORD *a3)
       SetConditionalShaderConstants(2, 0x28u, 0);
       SetConditionalShaderConstants(3, 0x2Du, 0);
       g_IDirect3DDevice9->lpVtbl->SetVertexShaderConstantF(g_IDirect3DDevice9, 0x32, &g_GXSetFog_startz, 1);
-      v22 = g_GXD3DState;
+      gxD3DState9 = g_GXD3DState;
       v23 = dword_82BDD4;
       if ( (IDirect3DPixelShader9 *)dword_82BDD4 != g_GXD3DState->CurPixelShader_8 )
       {
         g_IDirect3DDevice9->lpVtbl->SetPixelShader(g_IDirect3DDevice9, (IDirect3DPixelShader9 *)dword_82BDD4);
-        v22->CurPixelShader_8 = (IDirect3DPixelShader9 *)v23;
+        gxD3DState9->CurPixelShader_8 = (IDirect3DPixelShader9 *)v23;
       }
       GXExt_GXTex_to_D3DTex(0, 0);
       GXExt_GXTex_to_D3DTex(1u, 1);
@@ -35453,64 +34154,64 @@ _DWORD *__cdecl GXCallDisplayList_1_Impl(unsigned int *a1, int a2, _DWORD *a3)
       g_IDirect3DDevice9->lpVtbl->SetPixelShaderConstantF(g_IDirect3DDevice9, 1, &g_GXSetFog_colorr, 1);
       break;
     case 8:
-      v10 = g_GXD3DState;
-      v11 = g_D3D_VtxDeclarations[(unsigned __int8)byte_82BCFC];
-      v12 = g_GXD3DState;
-      if ( v11 != g_GXD3DState->CurVertexDecl_0 )
+      gxD3DState4 = g_GXD3DState;
+      gD3dVtxDeclarations2 = g_D3D_VtxDeclarations[(uint8_t)byte_82BCFC];
+      gxD3DState5 = g_GXD3DState;
+      if ( gD3dVtxDeclarations2 != g_GXD3DState->CurVertexDecl_0 )
       {
         g_IDirect3DDevice9->lpVtbl->SetVertexDeclaration(
           g_IDirect3DDevice9,
-          g_D3D_VtxDeclarations[(unsigned __int8)byte_82BCFC]);
-        v10 = g_GXD3DState;
-        v12->CurVertexDecl_0 = v11;
+          g_D3D_VtxDeclarations[(uint8_t)byte_82BCFC]);
+        gxD3DState4 = g_GXD3DState;
+        gxD3DState5->CurVertexDecl_0 = gD3dVtxDeclarations2;
       }
-      v13 = &v10->CurVertexShader_4;
+      p_CurVertexShader2 = &gxD3DState4->CurVertexShader_4;
       v14 = dword_82BD00;
-      if ( (IDirect3DVertexShader9 *)dword_82BD00 != v10->CurVertexShader_4 )
+      if ( (IDirect3DVertexShader9 *)dword_82BD00 != gxD3DState4->CurVertexShader_4 )
       {
         g_IDirect3DDevice9->lpVtbl->SetVertexShader(g_IDirect3DDevice9, (IDirect3DVertexShader9 *)dword_82BD00);
-        *v13 = v14;
+        *p_CurVertexShader2 = v14;
       }
       g_IDirect3DDevice9->lpVtbl->SetVertexShaderConstantF(g_IDirect3DDevice9, 0, (const float *)&xmmword_CEDDB0, 4);
       g_IDirect3DDevice9->lpVtbl->SetVertexShaderConstantF(g_IDirect3DDevice9, 4, &g_GXMatColor0_r, 1);
       g_IDirect3DDevice9->lpVtbl->SetVertexShaderConstantF(g_IDirect3DDevice9, 5, &g_GXSetFog_startz, 1);
-      v15 = g_GXD3DState;
+      gxD3DState6 = g_GXD3DState;
       v16 = dword_82BDDC;
       if ( (IDirect3DPixelShader9 *)dword_82BDDC != g_GXD3DState->CurPixelShader_8 )
       {
         g_IDirect3DDevice9->lpVtbl->SetPixelShader(g_IDirect3DDevice9, (IDirect3DPixelShader9 *)dword_82BDDC);
-        v15->CurPixelShader_8 = (IDirect3DPixelShader9 *)v16;
+        gxD3DState6->CurPixelShader_8 = (IDirect3DPixelShader9 *)v16;
       }
       g_IDirect3DDevice9->lpVtbl->SetPixelShaderConstantF(g_IDirect3DDevice9, 0, &g_GXSetFog_colorr, 1);
       break;
     case 9:
-      v3 = g_GXD3DState;
-      v4 = g_D3D_VtxDeclarations[(unsigned __int8)byte_82BD08];
-      v5 = g_GXD3DState;
-      if ( v4 != g_GXD3DState->CurVertexDecl_0 )
+      gxD3DState = g_GXD3DState;
+      gD3dVtxDeclarations = g_D3D_VtxDeclarations[(uint8_t)byte_82BD08];
+      gxD3DState2 = g_GXD3DState;
+      if ( gD3dVtxDeclarations != g_GXD3DState->CurVertexDecl_0 )
       {
         g_IDirect3DDevice9->lpVtbl->SetVertexDeclaration(
           g_IDirect3DDevice9,
-          g_D3D_VtxDeclarations[(unsigned __int8)byte_82BD08]);
-        v3 = g_GXD3DState;
-        v5->CurVertexDecl_0 = v4;
+          g_D3D_VtxDeclarations[(uint8_t)byte_82BD08]);
+        gxD3DState = g_GXD3DState;
+        gxD3DState2->CurVertexDecl_0 = gD3dVtxDeclarations;
       }
-      v6 = &v3->CurVertexShader_4;
+      p_CurVertexShader = &gxD3DState->CurVertexShader_4;
       v7 = dword_82BD0C;
-      if ( (IDirect3DVertexShader9 *)dword_82BD0C != v3->CurVertexShader_4 )
+      if ( (IDirect3DVertexShader9 *)dword_82BD0C != gxD3DState->CurVertexShader_4 )
       {
         g_IDirect3DDevice9->lpVtbl->SetVertexShader(g_IDirect3DDevice9, (IDirect3DVertexShader9 *)dword_82BD0C);
-        *v6 = v7;
+        *p_CurVertexShader = v7;
       }
       g_IDirect3DDevice9->lpVtbl->SetVertexShaderConstantF(g_IDirect3DDevice9, 0, (const float *)&xmmword_CEDDB0, 4);
       g_IDirect3DDevice9->lpVtbl->SetVertexShaderConstantF(g_IDirect3DDevice9, 4, (const float *)byte_CEDAE0, 4);
       g_IDirect3DDevice9->lpVtbl->SetVertexShaderConstantF(g_IDirect3DDevice9, 8, &g_GXSetFog_startz, 1);
-      v8 = g_GXD3DState;
+      gxD3DState3 = g_GXD3DState;
       v9 = dword_82BDE4;
       if ( (IDirect3DPixelShader9 *)dword_82BDE4 != g_GXD3DState->CurPixelShader_8 )
       {
         g_IDirect3DDevice9->lpVtbl->SetPixelShader(g_IDirect3DDevice9, (IDirect3DPixelShader9 *)dword_82BDE4);
-        v8->CurPixelShader_8 = (IDirect3DPixelShader9 *)v9;
+        gxD3DState3->CurPixelShader_8 = (IDirect3DPixelShader9 *)v9;
       }
       GXExt_GXTex_to_D3DTex(0, 0);
       g_IDirect3DDevice9->lpVtbl->SetPixelShaderConstantF(g_IDirect3DDevice9, 0, &g_GXSetFog_colorr, 1);
@@ -35524,11 +34225,11 @@ _DWORD *__cdecl GXCallDisplayList_1_Impl(unsigned int *a1, int a2, _DWORD *a3)
   if ( (int)*a1 >= 2 )
   {
     v29 = ((*a1 - 2) >> 1) + 1;
-    v30 = (unsigned __int16 *)a1 + 5;
+    v30 = (uint16_t *)a1 + 5;
     v39 = 2 * v29;
     do
     {
-      v25 += v30[0xFFFFFFFE];
+      v25 += v30[-2];
       v26 += *v30;
       v30 += 4;
       --v29;
@@ -35559,35 +34260,35 @@ _DWORD *__cdecl GXCallDisplayList_1_Impl(unsigned int *a1, int a2, _DWORD *a3)
   {
     v34 = (int)a3;
     v35 = (D3DPRIMITIVETYPE)a3;
-    v36 = (unsigned __int16 *)v24 + 3;
+    v36 = (uint16_t *)v24 + 3;
     do
     {
-      switch ( v36[0xFFFFFFFF] )
+      switch ( v36[-1] )
       {
-        case 1u:
+        case 1:
           v34 = *v36;
           v35 = D3DPT_POINTLIST;
           break;
-        case 2u:
+        case 2:
           v34 = (int)*v36 >> 1;
           v35 = D3DPT_LINELIST;
           break;
-        case 4u:
+        case 4:
           v34 = *v36 - 1;
           v35 = D3DPT_LINESTRIP;
           break;
-        case 5u:
+        case 5:
           v34 = *v36 / 3;
           goto LABEL_44;
-        case 6u:
+        case 6:
           v34 = *v36 - 2;
           v35 = D3DPT_TRIANGLESTRIP;
           break;
-        case 7u:
+        case 7:
           v34 = *v36 - 2;
           v35 = D3DPT_TRIANGLEFAN;
           break;
-        case 8u:
+        case 8:
           v34 = *v36 / 4;
 LABEL_44:
           v35 = D3DPT_TRIANGLELIST;
@@ -35596,7 +34297,7 @@ LABEL_44:
           break;
       }
       lpVtbl = g_IDirect3DDevice9->lpVtbl;
-      if ( v36[0xFFFFFFFF] == 8 )
+      if ( v36[-1] == 8 )
       {
         lpVtbl->SetIndices(g_IDirect3DDevice9, g_VertexIndexBuffer);
         g_IDirect3DDevice9->lpVtbl->DrawIndexedPrimitive(g_IDirect3DDevice9, v35, v41, 0, 4 * v34, 0, 2 * v34);
@@ -35619,23 +34320,6 @@ LABEL_44:
   }
   return result;
 }
-// 82BCF0: using guessed type char byte_82BCF0;
-// 82BCF4: using guessed type int dword_82BCF4;
-// 82BCFC: using guessed type char byte_82BCFC;
-// 82BD00: using guessed type int dword_82BD00;
-// 82BD08: using guessed type char byte_82BD08;
-// 82BD0C: using guessed type int dword_82BD0C;
-// 82BDD4: using guessed type int dword_82BDD4;
-// 82BDDC: using guessed type int dword_82BDDC;
-// 82BDE4: using guessed type int dword_82BDE4;
-// 87D7C4: using guessed type float g_GXMatColor0_r;
-// 87D7D4: using guessed type float g_GXAmbColor0_r;
-// CBD90C: using guessed type float flt_CBD90C;
-// CC777C: using guessed type float g_GXSetFog_colorr;
-// CC7CD0: using guessed type int dword_CC7CD0;
-// CC7F38: using guessed type float g_GXSetFog_startz;
-// CEDA00: using guessed type __int128 xmmword_CEDA00;
-// CEDDB0: using guessed type __int128 xmmword_CEDDB0;
 
 //======================================================================
 // GX_bindTextureForDraw_550160
@@ -35644,13 +34328,13 @@ LABEL_44:
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-GX_D3DState *__cdecl GX_bindTextureForDraw_550160(DWORD a1)
+GX_D3DState *GX_bindTextureForDraw_550160(DWORD a1)
 {
-  GXTexObj v2; // [esp+0h] [ebp-20h] BYREF
+  GXTexObj v2;
 
   GXInitTexObj_0(
     &v2,
-    *(void **)(*(_DWORD *)dword_CC7190 + 8),
+    *(void **)(*(uint32_t *)dword_CC7190 + 8),
     0x100u,
     1u,
     (GXTexFmt)6,
@@ -35660,7 +34344,6 @@ GX_D3DState *__cdecl GX_bindTextureForDraw_550160(DWORD a1)
   GXLoadTexObj_Impl(&v2, (GXTexMapID)7);
   return GXExt_GXTex_to_D3DTex(a1, 7);
 }
-// CC7190: using guessed type int dword_CC7190;
 
 //======================================================================
 // _GXLoadImagePack_Impl
@@ -35668,43 +34351,43 @@ GX_D3DState *__cdecl GX_bindTextureForDraw_550160(DWORD a1)
 // 1.1.0 FO: 0x00550830 | RVA: 0x00551430 | VA: 0x00951430 | code: changed
 // called by: _GXLoadImagePack_Checked_Impl, j_j___GXLoadImagePack_Impl
 //======================================================================
-void __cdecl _GXLoadImagePack_Impl(unsigned __int8 *a1, __int16 a2)
+void _GXLoadImagePack_Impl(uint8_t *a1, int16_t a2)
 {
-  uint8_t *p_unk_A; // eax
-  uint32_t *v3; // edi
-  int v4; // ecx
-  uint32_t *i; // eax
-  const char *v6; // eax
-  char *GameFolder; // eax
-  uint32_t length_34; // ebx
-  void *v9; // eax
-  uint32_t v10; // esi
-  const char *v11; // eax
-  char *v12; // eax
-  uint32_t v13; // ebx
-  void *v14; // esi
-  unsigned __int8 *v15; // esi
-  uint32_t v16; // ecx
-  unsigned int v17; // edx
-  unsigned int j; // eax
-  const char *v19; // [esp-Ch] [ebp-5Ch]
-  const char *v20; // [esp-Ch] [ebp-5Ch]
-  DVDFileInfo fileInfo; // [esp+8h] [ebp-48h] BYREF
-  void *Src; // [esp+4Ch] [ebp-4h]
+  uint8_t *p_unk;
+  uint32_t *v3;
+  int v4;
+  uint32_t *i;
+  const char *v6;
+  char *GameFolder;
+  uint32_t length;
+  void *alignedMallocRet;
+  uint32_t v10;
+  const char *v11;
+  char *gameFolder;
+  uint32_t v13;
+  void *alignedMallocRet2;
+  uint8_t *alignedMallocRet3;
+  uint32_t v16;
+  uint32_t v17;
+  uint32_t j;
+  const char *v19;
+  const char *v20;
+  DVDFileInfo fileInfo;
+  void *Src;
 
   if ( !dword_CED684 )
   {
     dword_CED684 = (void *)_aligned_malloc(0x180000, 0x80u);
     if ( !dword_CED684 )
       OSPanic_nullsub("src\\Hap\\XBOX360\\gx.cpp", 0x4FB9, asc_7A1F6C);
-    p_unk_A = &g_image_pack[0].unk_A;
+    p_unk = &g_image_pack[0].unk_A;
     do
     {
-      *(_DWORD *)(p_unk_A - 6) = 0xFFFFFFFF;
-      *p_unk_A = 0;
-      p_unk_A += 0xC;
+      *(uint32_t *)(p_unk - 6) = 0xFFFFFFFF;
+      *p_unk = 0;
+      p_unk += 0xC;
     }
-    while ( (int)p_unk_A < (int)byte_CBDC3A );
+    while ( (int)p_unk < (int)byte_CBDC3A );
   }
   v3 = 0;
   v4 = 0;
@@ -35712,7 +34395,7 @@ void __cdecl _GXLoadImagePack_Impl(unsigned __int8 *a1, __int16 a2)
   {
     if ( *i == 0xFFFFFFFF && !v3 )
       v3 = i + 0xFFFFFFFF;
-    if ( (unsigned __int8 *)*i == a1 )
+    if ( (uint8_t *)*i == a1 )
       break;
     if ( ++v4 >= 64 )
     {
@@ -35726,21 +34409,21 @@ void __cdecl _GXLoadImagePack_Impl(unsigned __int8 *a1, __int16 a2)
       _snprintf(g_sTexturePackFilePath, 0x100u, "%s\\%s\\%08x.pack", GameFolder, v19, a1);
       if ( LFS_OpenFile(g_sTexturePackFilePath, &fileInfo) )
       {
-        length_34 = fileInfo.length_34;
-        v9 = (void *)_aligned_malloc(fileInfo.length_34, 0x80u);
-        v10 = (uint32_t)v9;
-        if ( v9 )
+        length = fileInfo.length_34;
+        alignedMallocRet = (void *)_aligned_malloc(fileInfo.length_34, 0x80u);
+        v10 = (uint32_t)alignedMallocRet;
+        if ( alignedMallocRet )
         {
-          LFS_ReadFile(&fileInfo, v9);
+          LFS_ReadFile(&fileInfo, alignedMallocRet);
           DVDClose(&fileInfo);
           v3[1] = (uint32_t)a1;
           *v3 = v10;
-          *((_WORD *)v3 + 4) = a2;
-          *((_BYTE *)v3 + 0xA) = 0;
+          *((uint16_t *)v3 + 4) = a2;
+          *((uint8_t *)v3 + 0xA) = 0;
         }
         else
         {
-          OSPanic_nullsub("src\\Hap\\XBOX360\\gx.cpp", 0x5021, aGxloadimagepac_0, length_34);
+          OSPanic_nullsub("src\\Hap\\XBOX360\\gx.cpp", 0x5021, aGxloadimagepac_0, length);
         }
       }
       else
@@ -35749,53 +34432,50 @@ void __cdecl _GXLoadImagePack_Impl(unsigned __int8 *a1, __int16 a2)
         if ( !g_D3D_UseHDTexture )
           v11 = "ImagePack";
         v20 = v11;
-        v12 = GetGameFolder();
-        _snprintf(g_sTexturePackFilePath, 0x100u, "%s\\%s\\%08x.pack.yz2", v12, v20, a1);
+        gameFolder = GetGameFolder();
+        _snprintf(g_sTexturePackFilePath, 0x100u, "%s\\%s\\%08x.pack.yz2", gameFolder, v20, a1);
         if ( !LFS_OpenFile(g_sTexturePackFilePath, &fileInfo) )
         {
           OSReport(aGxloadimagepac, a1);
           return;
         }
         v13 = fileInfo.length_34;
-        v14 = (void *)_aligned_malloc(fileInfo.length_34, 0x80u);
-        Src = v14;
-        if ( !v14 )
+        alignedMallocRet2 = (void *)_aligned_malloc(fileInfo.length_34, 0x80u);
+        Src = alignedMallocRet2;
+        if ( !alignedMallocRet2 )
           OSPanic_nullsub("src\\Hap\\XBOX360\\gx.cpp", 0x5064, aGxloadimagepac_0, v13);
-        LFS_ReadFile(&fileInfo, v14);
+        LFS_ReadFile(&fileInfo, alignedMallocRet2);
         DVDClose(&fileInfo);
-        if ( Parse_Hex_String_Validator((char *)v14) )
-          v13 = ParseDataParams((char *)v14, dword_CED684, 0);
-        v15 = (unsigned __int8 *)_aligned_malloc(v13, 0x80u);
-        if ( v15 || (v15 = (unsigned __int8 *)_aligned_malloc(v13, 0x80u)) != 0 )
+        if ( Parse_Hex_String_Validator((char *)alignedMallocRet2) )
+          v13 = ParseDataParams((char *)alignedMallocRet2, dword_CED684, 0);
+        alignedMallocRet3 = (uint8_t *)_aligned_malloc(v13, 0x80u);
+        if ( alignedMallocRet3 || (alignedMallocRet3 = (uint8_t *)_aligned_malloc(v13, 0x80u)) != 0 )
         {
           if ( Parse_Hex_String_Validator((char *)Src) )
-            ProcessPacketData(v15);
+            ProcessPacketData(alignedMallocRet3);
           else
-            memcpy(v15, Src, v13);
+            memcpy(alignedMallocRet3, Src, v13);
           v3[1] = (uint32_t)a1;
-          *v3 = (uint32_t)v15;
-          *((_WORD *)v3 + 4) = a2;
-          *((_BYTE *)v3 + 0xA) = 0;
+          *v3 = (uint32_t)alignedMallocRet3;
+          *((uint16_t *)v3 + 4) = a2;
+          *((uint8_t *)v3 + 0xA) = 0;
         }
         else
         {
           OSPanic_nullsub("src\\Hap\\XBOX360\\gx.cpp", 0x50B9, aGxloadimagepac_1, v13);
         }
         _aligned_free(Src);
-        if ( v15 != (unsigned __int8 *)*v3 )
-          _aligned_free(v15);
+        if ( alignedMallocRet3 != (uint8_t *)*v3 )
+          _aligned_free(alignedMallocRet3);
       }
       v16 = *v3;
-      v17 = *(_DWORD *)(*v3 + 4);
+      v17 = *(uint32_t *)(*v3 + 4);
       for ( j = 0; j < v17; ++j )
-        *(_DWORD *)(v16 + 4 * j + 8) += v16;
+        *(uint32_t *)(v16 + 4 * j + 8) += v16;
       return;
     }
   }
 }
-// C842: using guessed type int j_OSPanic_nullsub(_DWORD, _DWORD, const char *, ...);
-// CBDC3A: using guessed type uint8_t byte_CBDC3A[62];
-// CECB38: using guessed type int g_D3D_UseHDTexture;
 
 //======================================================================
 // GX_shutdownResources_550550
@@ -35806,16 +34486,16 @@ void __cdecl _GXLoadImagePack_Impl(unsigned __int8 *a1, __int16 a2)
 //======================================================================
 IDirect3DTexture9 *GX_shutdownResources_550550()
 {
-  unsigned int v0; // esi
-  char *v1; // edi
-  char v2; // al
-  uint32_t *p_id_4; // esi
-  int v4; // eax
-  unsigned int i; // eax
-  IDirect3DTexture9 **v6; // edi
-  int *v7; // esi
-  int v8; // ebx
-  IDirect3DTexture9 *result; // eax
+  uint32_t v0;
+  char *v1;
+  char v2;
+  uint32_t *p_id;
+  int v4;
+  uint32_t i;
+  IDirect3DTexture9 **v6;
+  int *v7;
+  int v8;
+  IDirect3DTexture9 *result;
 
   GX_D3DState::GX_D3DState(g_GXD3DState);
   v0 = 0;
@@ -35833,22 +34513,22 @@ IDirect3DTexture9 *GX_shutdownResources_550550()
     while ( v0 < g_TextureAllocCount );
   }
   CleanupAllObjects();
-  p_id_4 = &g_image_pack[0].id_4;
+  p_id = &g_image_pack[0].id_4;
   do
   {
-    if ( *p_id_4 != 0xFFFFFFFF )
+    if ( *p_id != 0xFFFFFFFF )
     {
-      v4 = *((unsigned __int8 *)p_id_4 + 3);
+      v4 = *((uint8_t *)p_id + 3);
       if ( v4 != 0x18 && v4 != 0xF && v4 != 0x46 && v4 != 0x49 && v4 != 0x4C )
       {
-        _aligned_free((void *)p_id_4[0xFFFFFFFF]);
-        *p_id_4 = 0xFFFFFFFF;
-        *((_WORD *)p_id_4 + 3) = 0;
+        _aligned_free((void *)p_id[-1]);
+        *p_id = 0xFFFFFFFF;
+        *((uint16_t *)p_id + 3) = 0;
       }
     }
-    p_id_4 += 3;
+    p_id += 3;
   }
-  while ( (int)p_id_4 < (int)GTexCoordArgBytes );
+  while ( (int)p_id < (int)GTexCoordArgBytes );
   for ( i = 0; i < 0x12C; i += 3 )
   {
     g_GX_TexObjDatas1[i / 3].texture_0 = 0;
@@ -35868,7 +34548,7 @@ IDirect3DTexture9 *GX_shutdownResources_550550()
       {
         result = (IDirect3DTexture9 *)result->lpVtbl->Release(*v6);
         *v6 = 0;
-        v7[0xFFFFFFFF] = 0;
+        v7[-1] = 0;
         *v7 = 0;
       }
       ++v6;
@@ -35880,12 +34560,6 @@ IDirect3DTexture9 *GX_shutdownResources_550550()
   while ( (int)v7 < (int)&dword_CED614 );
   return result;
 }
-// CC6BF4: using guessed type int dword_CC6BF4[];
-// CC6BF8: using guessed type int dword_CC6BF8[];
-// CECB84: using guessed type int g_TextureAllocCount;
-// CECB8C: using guessed type int dword_CECB8C;
-// CED554: using guessed type int dword_CED554[47];
-// CED614: using guessed type int dword_CED614;
 
 //======================================================================
 // ManageTexturePacket
@@ -35894,17 +34568,17 @@ IDirect3DTexture9 *GX_shutdownResources_550550()
 // name: LIKELY (was unnamed in the original listing)
 // called by: Get_Texture_Packet_By_ID, Graphics_Operation_552CE0, wrap_ManageTexturePacket_553510
 //======================================================================
-uint8_t *__cdecl ManageTexturePacket(unsigned __int8 a1, uint8_t a2)
+uint8_t *ManageTexturePacket(uint8_t a1, uint8_t a2)
 {
-  int v2; // edx
-  GXTexObj_D3D *v3; // edi
-  GX_TexObjData *v4; // esi
-  _DWORD *image_ptr_4; // eax
-  bool v6; // zf
-  IDirect3DTexture9 *texture_0; // eax
-  uint32_t *p_id_4; // esi
-  uint8_t *result; // eax
-  uint8_t *v10; // [esp+10h] [ebp+8h]
+  int v2;
+  GXTexObj_D3D *gXTexObjD3d;
+  GX_TexObjData *gxTexObjData;
+  uint32_t *image_ptr;
+  bool flag;
+  IDirect3DTexture9 *texture;
+  uint32_t *p_id;
+  uint8_t *result;
+  uint8_t *v10;
 
   v2 = a1 << 0x18;
   v10 = (uint8_t *)v2;
@@ -35913,7 +34587,7 @@ uint8_t *__cdecl ManageTexturePacket(unsigned __int8 a1, uint8_t a2)
     result = &g_image_pack[0].unk_A;
     do
     {
-      if ( (*(_DWORD *)(result + 0xFFFFFFFA) & 0xFF000000) == v2 )
+      if ( (*(uint32_t *)(result + 0xFFFFFFFA) & 0xFF000000) == v2 )
         *result = a2;
       result += 0xC;
     }
@@ -35922,55 +34596,53 @@ uint8_t *__cdecl ManageTexturePacket(unsigned __int8 a1, uint8_t a2)
   else
   {
     GX_D3DState::GX_D3DState(g_GXD3DState);
-    v3 = g_GXTexObjCIs_D3D;
-    v4 = g_GX_TexObjDatas;
+    gXTexObjD3d = g_GXTexObjCIs_D3D;
+    gxTexObjData = g_GX_TexObjDatas;
     do
     {
-      if ( (uint8_t *)(v3->field_28 & 0xFF000000) == v10 )
+      if ( (uint8_t *)(gXTexObjD3d->field_28 & 0xFF000000) == v10 )
       {
-        image_ptr_4 = v4->image_ptr_4;
-        if ( image_ptr_4 )
+        image_ptr = gxTexObjData->image_ptr_4;
+        if ( image_ptr )
         {
-          v6 = *image_ptr_4 == 0x54333630;
-          texture_0 = v4->texture_0;
-          if ( v6 )
+          flag = *image_ptr == 0x54333630;
+          texture = gxTexObjData->texture_0;
+          if ( flag )
           {
-            if ( texture_0 )
-              texture_0->lpVtbl->Release(v4->texture_0);
-            LFS_memFree(v4->unk_ptr_8);
-            v4->unk_ptr_8 = 0;
+            if ( texture )
+              texture->lpVtbl->Release(gxTexObjData->texture_0);
+            LFS_memFree(gxTexObjData->unk_ptr_8);
+            gxTexObjData->unk_ptr_8 = 0;
           }
-          else if ( texture_0 )
+          else if ( texture )
           {
-            texture_0->lpVtbl->Release(v4->texture_0);
+            texture->lpVtbl->Release(gxTexObjData->texture_0);
           }
-          v4->image_ptr_4 = 0;
-          v4->texture_0 = 0;
+          gxTexObjData->image_ptr_4 = 0;
+          gxTexObjData->texture_0 = 0;
         }
-        memset(v3, 0, sizeof(GXTexObj_D3D));
+        memset(gXTexObjD3d, 0, sizeof(GXTexObj_D3D));
       }
-      ++v4;
-      ++v3;
+      ++gxTexObjData;
+      ++gXTexObjD3d;
     }
-    while ( (int)v4 < (int)&dword_CC69E0 );
-    p_id_4 = &g_image_pack[0].id_4;
+    while ( (int)gxTexObjData < (int)&dword_CC69E0 );
+    p_id = &g_image_pack[0].id_4;
     do
     {
-      result = (uint8_t *)(*p_id_4 & 0xFF000000);
+      result = (uint8_t *)(*p_id & 0xFF000000);
       if ( result == v10 )
       {
-        result = (uint8_t *)_aligned_free((void *)p_id_4[0xFFFFFFFF]);
-        *p_id_4 = 0xFFFFFFFF;
-        *((_WORD *)p_id_4 + 3) = 0;
+        result = (uint8_t *)_aligned_free((void *)p_id[-1]);
+        *p_id = 0xFFFFFFFF;
+        *((uint16_t *)p_id + 3) = 0;
       }
-      p_id_4 += 3;
+      p_id += 3;
     }
-    while ( (int)p_id_4 < (int)GTexCoordArgBytes );
+    while ( (int)p_id < (int)GTexCoordArgBytes );
   }
   return result;
 }
-// CBDC3A: using guessed type uint8_t byte_CBDC3A[62];
-// CC69E0: using guessed type int dword_CC69E0;
 
 //======================================================================
 // ManageTextureByMask
@@ -35979,14 +34651,14 @@ uint8_t *__cdecl ManageTexturePacket(unsigned __int8 a1, uint8_t a2)
 // name: LIKELY (was unnamed in the original listing)
 // called by: CreateBufferEntry, wrap_ManageTextureByMask_553530
 //======================================================================
-uint8_t *__cdecl ManageTextureByMask(unsigned __int8 a1, uint8_t a2, unsigned __int16 a3)
+uint8_t *ManageTextureByMask(uint8_t a1, uint8_t a2, uint16_t a3)
 {
-  uint8_t *v3; // esi
-  uint32_t *p_id_4; // edi
-  uint8_t *result; // eax
-  int v6; // ebx
-  uint32_t *v7; // esi
-  uint8_t *v8; // [esp+10h] [ebp+8h]
+  uint8_t *v3;
+  uint32_t *p_id;
+  uint8_t *result;
+  int v6;
+  uint32_t *v7;
+  uint8_t *v8;
 
   v3 = (uint8_t *)(a1 << 0x18);
   v8 = v3;
@@ -35995,13 +34667,13 @@ uint8_t *__cdecl ManageTextureByMask(unsigned __int8 a1, uint8_t a2, unsigned __
     result = &g_image_pack[0].unk_8;
     do
     {
-      if ( (uint8_t *)(*((_DWORD *)result + 0xFFFFFFFF) & 0xFF000000) == v3 && (a3 & *(_WORD *)result) != 0 )
+      if ( (uint8_t *)(*((uint32_t *)result + 0xFFFFFFFF) & 0xFF000000) == v3 && (a3 & *(uint16_t *)result) != 0 )
         result[2] = a2;
-      if ( (uint8_t *)(*((_DWORD *)result + 2) & 0xFF000000) == v3 && (a3 & *((_WORD *)result + 6)) != 0 )
+      if ( (uint8_t *)(*((uint32_t *)result + 2) & 0xFF000000) == v3 && (a3 & *((uint16_t *)result + 6)) != 0 )
         result[0xE] = a2;
-      if ( (uint8_t *)(*((_DWORD *)result + 5) & 0xFF000000) == v3 && (a3 & *((_WORD *)result + 0xC)) != 0 )
+      if ( (uint8_t *)(*((uint32_t *)result + 5) & 0xFF000000) == v3 && (a3 & *((uint16_t *)result + 0xC)) != 0 )
         result[0x1A] = a2;
-      if ( (uint8_t *)(*((_DWORD *)result + 8) & 0xFF000000) == v3 && (a3 & *((_WORD *)result + 0x12)) != 0 )
+      if ( (uint8_t *)(*((uint32_t *)result + 8) & 0xFF000000) == v3 && (a3 & *((uint16_t *)result + 0x12)) != 0 )
         result[0x26] = a2;
       result += 0x30;
     }
@@ -36010,34 +34682,33 @@ uint8_t *__cdecl ManageTextureByMask(unsigned __int8 a1, uint8_t a2, unsigned __
   else
   {
     GX_D3DState::GX_D3DState(g_GXD3DState);
-    p_id_4 = &g_image_pack[0].id_4;
+    p_id = &g_image_pack[0].id_4;
     do
     {
-      result = (uint8_t *)(*p_id_4 & 0xFF000000);
-      if ( result == v3 && (a3 & (_WORD)p_id_4[1]) != 0 )
+      result = (uint8_t *)(*p_id & 0xFF000000);
+      if ( result == v3 && (a3 & (uint16_t)p_id[1]) != 0 )
       {
         v6 = 0;
         v7 = &g_GXTexObjCIs_D3D[0].field_28;
         do
         {
-          if ( *v7 == *p_id_4 )
+          if ( *v7 == *p_id )
             ReleaseTextureAtIndex(v6);
           v7 += 0xC;
           ++v6;
         }
         while ( (int)v7 < (int)&g_GXTexObjs_D3D[0].initTexObj_a8_18 );
-        result = (uint8_t *)_aligned_free((void *)p_id_4[0xFFFFFFFF]);
+        result = (uint8_t *)_aligned_free((void *)p_id[-1]);
         v3 = v8;
-        *p_id_4 = 0xFFFFFFFF;
-        *((_WORD *)p_id_4 + 3) = 0;
+        *p_id = 0xFFFFFFFF;
+        *((uint16_t *)p_id + 3) = 0;
       }
-      p_id_4 += 3;
+      p_id += 3;
     }
-    while ( (int)p_id_4 < (int)GTexCoordArgBytes );
+    while ( (int)p_id < (int)GTexCoordArgBytes );
   }
   return result;
 }
-// CBDC38: using guessed type uint8_t byte_CBDC38[2];
 
 //======================================================================
 // Release_Texture_Resources_By_ID
@@ -36046,64 +34717,63 @@ uint8_t *__cdecl ManageTextureByMask(unsigned __int8 a1, uint8_t a2, unsigned __
 // name: LIKELY (was unnamed in the original listing)
 // called by: CallIndexedRenderer, GXCopyDisp_Impl, wrap_Release_Texture_Resources_By_ID_5534C0
 //======================================================================
-int __cdecl Release_Texture_Resources_By_ID(int a1)
+int Release_Texture_Resources_By_ID(int a1)
 {
-  GXTexObj_D3D *v1; // edi
-  GX_TexObjData *v2; // esi
-  _DWORD *image_ptr_4; // eax
-  bool v4; // zf
-  IDirect3DTexture9 *texture_0; // eax
-  uint32_t *p_id_4; // esi
-  int result; // eax
+  GXTexObj_D3D *gXTexObjD3d;
+  GX_TexObjData *gxTexObjData;
+  uint32_t *image_ptr;
+  bool flag;
+  IDirect3DTexture9 *texture;
+  uint32_t *p_id;
+  int result;
 
   GX_D3DState::GX_D3DState(g_GXD3DState);
-  v1 = g_GXTexObjCIs_D3D;
-  v2 = g_GX_TexObjDatas;
+  gXTexObjD3d = g_GXTexObjCIs_D3D;
+  gxTexObjData = g_GX_TexObjDatas;
   do
   {
-    if ( v1->field_28 == a1 )
+    if ( gXTexObjD3d->field_28 == a1 )
     {
-      image_ptr_4 = v2->image_ptr_4;
-      if ( image_ptr_4 )
+      image_ptr = gxTexObjData->image_ptr_4;
+      if ( image_ptr )
       {
-        v4 = *image_ptr_4 == 0x54333630;
-        texture_0 = v2->texture_0;
-        if ( v4 )
+        flag = *image_ptr == 0x54333630;
+        texture = gxTexObjData->texture_0;
+        if ( flag )
         {
-          if ( texture_0 )
-            texture_0->lpVtbl->Release(v2->texture_0);
-          LFS_memFree(v2->unk_ptr_8);
-          v2->unk_ptr_8 = 0;
+          if ( texture )
+            texture->lpVtbl->Release(gxTexObjData->texture_0);
+          LFS_memFree(gxTexObjData->unk_ptr_8);
+          gxTexObjData->unk_ptr_8 = 0;
         }
-        else if ( texture_0 )
+        else if ( texture )
         {
-          texture_0->lpVtbl->Release(v2->texture_0);
+          texture->lpVtbl->Release(gxTexObjData->texture_0);
         }
-        v2->image_ptr_4 = 0;
-        v2->texture_0 = 0;
+        gxTexObjData->image_ptr_4 = 0;
+        gxTexObjData->texture_0 = 0;
       }
-      memset(v1, 0, sizeof(GXTexObj_D3D));
+      memset(gXTexObjD3d, 0, sizeof(GXTexObj_D3D));
     }
-    ++v2;
-    ++v1;
+    ++gxTexObjData;
+    ++gXTexObjD3d;
   }
-  while ( (int)v2 < (int)&dword_CC69E0 );
-  p_id_4 = &g_image_pack[0].id_4;
+  while ( (int)gxTexObjData < (int)&dword_CC69E0 );
+  p_id = &g_image_pack[0].id_4;
   do
   {
     result = a1;
-    if ( *p_id_4 == a1 )
+    if ( *p_id == a1 )
     {
-      result = _aligned_free((void *)p_id_4[0xFFFFFFFF]);
-      *p_id_4 = 0xFFFFFFFF;
-      *((_WORD *)p_id_4 + 3) = 0;
+      result = _aligned_free((void *)p_id[-1]);
+      *p_id = 0xFFFFFFFF;
+      *((uint16_t *)p_id + 3) = 0;
     }
-    p_id_4 += 3;
+    p_id += 3;
   }
-  while ( (int)p_id_4 < (int)GTexCoordArgBytes );
+  while ( (int)p_id < (int)GTexCoordArgBytes );
   return result;
 }
-// CC69E0: using guessed type int dword_CC69E0;
 
 //======================================================================
 // CallIndexedRenderer
@@ -36112,11 +34782,10 @@ int __cdecl Release_Texture_Resources_By_ID(int a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: wrap_CallIndexedRenderer_553580
 //======================================================================
-int __cdecl CallIndexedRenderer(int a1)
+int CallIndexedRenderer(int a1)
 {
   return Release_Texture_Resources_By_ID(dword_CEC5C0[a1]);
 }
-// CEC5C0: using guessed type int dword_CEC5C0[];
 
 //======================================================================
 // GXImagePack_loadTextures_550A20
@@ -36125,58 +34794,58 @@ int __cdecl CallIndexedRenderer(int a1)
 // name: GUESS (was unnamed in the original listing)
 // address taken by: _GXLoadImagePack_0_Impl
 //======================================================================
-void __cdecl GXImagePack_loadTextures_550A20(int a1, DVDFileInfo *Size)
+void GXImagePack_loadTextures_550A20(int a1, DVDFileInfo *Size)
 {
-  char **userData; // ebx
-  char *v3; // edi
-  uint32_t length_34; // esi
-  unsigned __int8 *v5; // esi
-  char *v6; // ecx
-  unsigned int v7; // edx
-  unsigned int i; // eax
-  uint32_t v9; // ebx
-  IMAGE_PACK_mb *v10; // eax
-  int v11; // ecx
-  int Sizea; // [esp+14h] [ebp+Ch]
+  char **userData;
+  char *String;
+  uint32_t length;
+  uint8_t *alignedMallocRet;
+  char *v6;
+  uint32_t v7;
+  uint32_t i;
+  uint32_t v9;
+  IMAGE_PACK_mb *imagePack;
+  int v11;
+  int Sizea;
 
   userData = (char **)Size->cb_0.userData;
   if ( a1 != 0xFFFFFFFD )
   {
     DVDClose(Size);
-    v3 = *userData;
-    length_34 = Size->length_34;
+    String = *userData;
+    length = Size->length_34;
     if ( Parse_Hex_String_Validator(*userData) )
-      Sizea = ParseDataParams(v3, dword_CED684, 0);
+      Sizea = ParseDataParams(String, dword_CED684, 0);
     else
-      Sizea = length_34;
-    v5 = (unsigned __int8 *)_aligned_malloc(Sizea, 0x80u);
-    if ( v5 )
+      Sizea = length;
+    alignedMallocRet = (uint8_t *)_aligned_malloc(Sizea, 0x80u);
+    if ( alignedMallocRet )
     {
-      if ( Parse_Hex_String_Validator(v3) )
-        ProcessPacketData(v5);
+      if ( Parse_Hex_String_Validator(String) )
+        ProcessPacketData(alignedMallocRet);
       else
-        memcpy(v5, v3, Sizea);
-      *userData = (char *)v5;
+        memcpy(alignedMallocRet, String, Sizea);
+      *userData = (char *)alignedMallocRet;
     }
-    _aligned_free(v3);
-    if ( v5 != (unsigned __int8 *)*userData )
-      _aligned_free(v5);
+    _aligned_free(String);
+    if ( alignedMallocRet != (uint8_t *)*userData )
+      _aligned_free(alignedMallocRet);
     v6 = *userData;
-    v7 = *((_DWORD *)*userData + 1);
+    v7 = *((uint32_t *)*userData + 1);
     for ( i = 0; i < v7; ++i )
-      *(_DWORD *)&v6[4 * i + 8] += v6;
+      *(uint32_t *)&v6[4 * i + 8] += v6;
     v9 = (uint32_t)userData[1];
-    v10 = g_image_pack;
+    imagePack = g_image_pack;
     v11 = 0;
-    while ( v10->id_4 != v9 )
+    while ( imagePack->id_4 != v9 )
     {
       ++v11;
-      ++v10;
+      ++imagePack;
       if ( v11 >= 0x40 )
         return;
     }
-    v10->id_4 = v9;
-    v10->field_B = 1;
+    imagePack->id_4 = v9;
+    imagePack->field_B = 1;
   }
 }
 
@@ -36186,18 +34855,18 @@ void __cdecl GXImagePack_loadTextures_550A20(int a1, DVDFileInfo *Size)
 // 1.1.0 FO: 0x005511B0 | RVA: 0x00551DB0 | VA: 0x00951DB0 | code: changed
 // called by: _GXLoadImagePack_0_Checked_Impl, j_j___GXLoadImagePack_0_Impl
 //======================================================================
-uint32_t *__cdecl _GXLoadImagePack_0_Impl(uint32_t a1, __int16 a2)
+uint32_t *_GXLoadImagePack_0_Impl(uint32_t a1, int16_t a2)
 {
-  uint8_t *p_unk_A; // eax
-  uint32_t *v3; // esi
-  int v4; // ecx
-  uint32_t *result; // eax
-  const char *v6; // eax
-  char *GameFolder; // eax
-  const char *v8; // eax
-  char *v9; // eax
-  uint32_t length_34; // ebx
-  void *v11; // edi
+  uint8_t *p_unk;
+  uint32_t *v3;
+  int v4;
+  uint32_t *result;
+  const char *v6;
+  char *GameFolder;
+  const char *v8;
+  char *gameFolder;
+  uint32_t length;
+  void *alignedMallocRet;
   void (__cdecl *v12)(int, DVDFileInfo *); // [esp-Ch] [ebp-5Ch]
   const char *v13; // [esp-8h] [ebp-58h]
   const char *v14; // [esp-8h] [ebp-58h]
@@ -36209,14 +34878,14 @@ uint32_t *__cdecl _GXLoadImagePack_0_Impl(uint32_t a1, __int16 a2)
     dword_CED684 = (void *)_aligned_malloc(0x180000, 0x80u);
     if ( !dword_CED684 )
       OSPanic_nullsub("src\\Hap\\XBOX360\\gx.cpp", 0x58FB, asc_7A1F6C);
-    p_unk_A = &g_image_pack[0].unk_A;
+    p_unk = &g_image_pack[0].unk_A;
     do
     {
-      *(_DWORD *)(p_unk_A + 0xFFFFFFFA) = 0xFFFFFFFF;
-      *(_WORD *)p_unk_A = 0;
-      p_unk_A += 0xC;
+      *(uint32_t *)(p_unk + 0xFFFFFFFA) = 0xFFFFFFFF;
+      *(uint16_t *)p_unk = 0;
+      p_unk += 0xC;
     }
-    while ( (int)p_unk_A < (int)byte_CBDC3A );
+    while ( (int)p_unk < (int)byte_CBDC3A );
   }
   v3 = 0;
   v4 = 0;
@@ -36246,30 +34915,27 @@ uint32_t *__cdecl _GXLoadImagePack_0_Impl(uint32_t a1, __int16 a2)
         if ( !g_D3D_UseHDTexture )
           v8 = "ImagePack";
         v14 = v8;
-        v9 = GetGameFolder();
-        _snprintf(byte_DD18B0, 0x100u, "%s\\%s\\%08x.pack", v9, v14, a1);
+        gameFolder = GetGameFolder();
+        _snprintf(byte_DD18B0, 0x100u, "%s\\%s\\%08x.pack", gameFolder, v14, a1);
         if ( !LFS_OpenFile(byte_DD18B0, &fileInfo) )
           return (uint32_t *)CheckErrorCodeAndHandle(a1);
         callback = (DVDCallback)uses_DVDClose_53E8D0;
       }
-      length_34 = fileInfo.length_34;
-      v11 = (void *)_aligned_malloc(fileInfo.length_34, 0x80u);
-      if ( !v11 )
-        OSPanic_nullsub("src\\Hap\\XBOX360\\gx.cpp", 0x597D, aGxloadimagepac_0, length_34);
+      length = fileInfo.length_34;
+      alignedMallocRet = (void *)_aligned_malloc(fileInfo.length_34, 0x80u);
+      if ( !alignedMallocRet )
+        OSPanic_nullsub("src\\Hap\\XBOX360\\gx.cpp", 0x597D, aGxloadimagepac_0, length);
       v12 = callback;
       v3[1] = a1;
-      *v3 = (uint32_t)v11;
-      *((_WORD *)v3 + 4) = a2;
-      *((_WORD *)v3 + 5) = 0;
+      *v3 = (uint32_t)alignedMallocRet;
+      *((uint16_t *)v3 + 4) = a2;
+      *((uint16_t *)v3 + 5) = 0;
       fileInfo.cb_0.userData = v3;
-      return (uint32_t *)DVDReadAsyncPrio(&fileInfo, v11, length_34, 0, v12, 2);
+      return (uint32_t *)DVDReadAsyncPrio(&fileInfo, alignedMallocRet, length, 0, v12, 2);
     }
   }
   return result;
 }
-// C842: using guessed type int j_OSPanic_nullsub(_DWORD, _DWORD, const char *, ...);
-// CBDC3A: using guessed type uint8_t byte_CBDC3A[62];
-// CECB38: using guessed type int g_D3D_UseHDTexture;
 
 //======================================================================
 // Texture_Management_551FE0
@@ -36277,29 +34943,27 @@ uint32_t *__cdecl _GXLoadImagePack_0_Impl(uint32_t a1, __int16 a2)
 // 1.1.0 FO: 0x005513E0 | RVA: 0x00551FE0 | VA: 0x00951FE0 | code: same
 // called by: ReadPlayerData, readEmData
 //======================================================================
-BOOL __cdecl Texture_Management_551FE0(int a1)
+BOOL Texture_Management_551FE0(int a1)
 {
-  IMAGE_PACK_mb *v1; // ecx
-  int v2; // eax
+  IMAGE_PACK_mb *imagePack;
+  int v2;
 
   if ( !dword_CED688 )
   {
     dword_CED688 = 1;
     InitRoomItemMapping();
   }
-  v1 = g_image_pack;
+  imagePack = g_image_pack;
   v2 = 0;
-  while ( v1->id_4 != dword_CEC5C0[a1] )
+  while ( imagePack->id_4 != dword_CEC5C0[a1] )
   {
     ++v2;
-    ++v1;
+    ++imagePack;
     if ( v2 >= 0x40 )
       return 1;
   }
-  return v1->field_B == 1;
+  return imagePack->field_B == 1;
 }
-// CEC5C0: using guessed type int dword_CEC5C0[];
-// CED688: using guessed type int dword_CED688;
 
 //======================================================================
 // return_0x1FFFFFFF_550DE0
@@ -36319,11 +34983,12 @@ int return_0x1FFFFFFF_550DE0()
 // 1.1.0 FO: 0x00551460 | RVA: 0x00552060 | VA: 0x00952060 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-unsigned int __thiscall sub_550DF0(_DWORD *this, unsigned int a2)
+uint32_t sub_550DF0(uint32_t *this, uint32_t a2)
 {
-  unsigned int v2; // eax
-  unsigned int result; // eax
+  uint32_t v2;
+  uint32_t result;
 
   v2 = (*(this + 2) - *this) >> 2;
   if ( 0x1FFFFFFF - (v2 >> 1) >= v2 )
@@ -36353,11 +35018,12 @@ int return_0xAAAAAAA_550E30()
 // 1.1.0 FO: 0x005514B0 | RVA: 0x005520B0 | VA: 0x009520B0 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-unsigned int __thiscall sub_550E40(_DWORD *this, unsigned int a2)
+uint32_t sub_550E40(uint32_t *this, uint32_t a2)
 {
-  unsigned int v2; // eax
-  unsigned int result; // eax
+  uint32_t v2;
+  uint32_t result;
 
   v2 = (*(this + 2) - *this) / 0xC;
   if ( 0xAAAAAAA - (v2 >> 1) >= v2 )
@@ -36376,9 +35042,9 @@ unsigned int __thiscall sub_550E40(_DWORD *this, unsigned int a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-_DWORD *__cdecl copy1Fields_550E90(int a1, _DWORD *a2, _DWORD *a3)
+uint32_t *copy1Fields_550E90(int a1, uint32_t *a2, uint32_t *a3)
 {
-  _DWORD *result; // eax
+  uint32_t *result;
 
   result = a2;
   if ( a2 )
@@ -36393,9 +35059,9 @@ _DWORD *__cdecl copy1Fields_550E90(int a1, _DWORD *a2, _DWORD *a3)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-_DWORD *__cdecl copy1Fields_550EB0(int a1, _DWORD *a2, _DWORD *a3)
+uint32_t *copy1Fields_550EB0(int a1, uint32_t *a2, uint32_t *a3)
 {
-  _DWORD *result; // eax
+  uint32_t *result;
 
   result = a2;
   if ( a2 )
@@ -36410,9 +35076,9 @@ _DWORD *__cdecl copy1Fields_550EB0(int a1, _DWORD *a2, _DWORD *a3)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-_DWORD *__cdecl copy3Fields_550ED0(int a1, _DWORD *a2, _DWORD *a3)
+uint32_t *copy3Fields_550ED0(int a1, uint32_t *a2, uint32_t *a3)
 {
-  _DWORD *result; // eax
+  uint32_t *result;
 
   result = a2;
   if ( a2 )
@@ -36431,9 +35097,9 @@ _DWORD *__cdecl copy3Fields_550ED0(int a1, _DWORD *a2, _DWORD *a3)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-_DWORD *__cdecl copy3Fields_550F00(int a1, _DWORD *a2, _DWORD *a3)
+uint32_t *copy3Fields_550F00(int a1, uint32_t *a2, uint32_t *a3)
 {
-  _DWORD *result; // eax
+  uint32_t *result;
 
   result = a2;
   if ( a2 )
@@ -36474,9 +35140,9 @@ _DWORD *__cdecl copy3Fields_550F30(int a1, _DWORD *a2, _DWORD *a3)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-_DWORD *__cdecl copy1Fields_550F60(int a1, _DWORD *a2, _DWORD *a3)
+uint32_t *copy1Fields_550F60(int a1, uint32_t *a2, uint32_t *a3)
 {
-  _DWORD *result; // eax
+  uint32_t *result;
 
   result = a2;
   if ( a2 )
@@ -36490,53 +35156,53 @@ _DWORD *__cdecl copy1Fields_550F60(int a1, _DWORD *a2, _DWORD *a3)
 // 1.1.0 FO: 0x00551600 | RVA: 0x00552200 | VA: 0x00952200 | code: same
 // called by: nobody found
 //======================================================================
-HRESULT __cdecl D3D_Shader1B(int a1)
+HRESULT D3D_Shader1B(int a1)
 {
-  IDirect3DVertexDeclaration9 *v1; // esi
-  GX_D3DState *v2; // ecx
-  GX_D3DState *v3; // edi
-  IDirect3DVertexShader9 **p_CurVertexShader_4; // esi
-  IDirect3DVertexShader9 *Shader_8; // edi
-  GX_D3DState *v6; // esi
-  IDirect3DPixelShader9 *Shader_4; // edi
-  struct IDirect3DDevice9Vtbl *lpVtbl; // ecx
-  GXTexObj v10; // [esp+8h] [ebp-28h] BYREF
-  D3DPRIMITIVETYPE v11; // [esp+28h] [ebp-8h] BYREF
-  int v12; // [esp+2Ch] [ebp-4h] BYREF
+  IDirect3DVertexDeclaration9 *gD3dVtxDeclarations;
+  GX_D3DState *gxD3DState;
+  GX_D3DState *gxD3DState2;
+  IDirect3DVertexShader9 **p_CurVertexShader;
+  IDirect3DVertexShader9 *Shader;
+  GX_D3DState *gxD3DState3;
+  IDirect3DPixelShader9 *Shader2;
+  struct IDirect3DDevice9Vtbl *lpVtbl;
+  GXTexObj v10;
+  D3DPRIMITIVETYPE v11;
+  int v12;
 
   v12 = 0;
   GXEnd_SubGetPolygonNum(a1, g_GX_type, &v11, &v12);
-  v1 = g_D3D_VtxDeclarations[g_MiscVertexShaders[0xE].VtxDeclareIdx_4];
-  v2 = g_GXD3DState;
-  v3 = g_GXD3DState;
-  if ( v1 != g_GXD3DState->CurVertexDecl_0 )
+  gD3dVtxDeclarations = g_D3D_VtxDeclarations[g_MiscVertexShaders[0xE].VtxDeclareIdx_4];
+  gxD3DState = g_GXD3DState;
+  gxD3DState2 = g_GXD3DState;
+  if ( gD3dVtxDeclarations != g_GXD3DState->CurVertexDecl_0 )
   {
     g_IDirect3DDevice9->lpVtbl->SetVertexDeclaration(
       g_IDirect3DDevice9,
       g_D3D_VtxDeclarations[g_MiscVertexShaders[0xE].VtxDeclareIdx_4]);
-    v2 = g_GXD3DState;
-    v3->CurVertexDecl_0 = v1;
+    gxD3DState = g_GXD3DState;
+    gxD3DState2->CurVertexDecl_0 = gD3dVtxDeclarations;
   }
-  p_CurVertexShader_4 = &v2->CurVertexShader_4;
-  Shader_8 = g_MiscVertexShaders[0xE].Shader_8;
-  if ( g_MiscVertexShaders[0xE].Shader_8 != v2->CurVertexShader_4 )
+  p_CurVertexShader = &gxD3DState->CurVertexShader_4;
+  Shader = g_MiscVertexShaders[0xE].Shader_8;
+  if ( g_MiscVertexShaders[0xE].Shader_8 != gxD3DState->CurVertexShader_4 )
   {
     g_IDirect3DDevice9->lpVtbl->SetVertexShader(g_IDirect3DDevice9, g_MiscVertexShaders[0xE].Shader_8);
-    *p_CurVertexShader_4 = Shader_8;
+    *p_CurVertexShader = Shader;
   }
   g_IDirect3DDevice9->lpVtbl->SetVertexShaderConstantF(g_IDirect3DDevice9, 0, (const float *)&xmmword_CEDDB0, 4);
   g_IDirect3DDevice9->lpVtbl->SetVertexShaderConstantF(g_IDirect3DDevice9, 4, &g_GXAmbColor0_r, 1);
-  v6 = g_GXD3DState;
-  Shader_4 = g_MiscPixelShaders[0x16].Shader_4;
+  gxD3DState3 = g_GXD3DState;
+  Shader2 = g_MiscPixelShaders[0x16].Shader_4;
   if ( g_MiscPixelShaders[0x16].Shader_4 != g_GXD3DState->CurPixelShader_8 )
   {
     g_IDirect3DDevice9->lpVtbl->SetPixelShader(g_IDirect3DDevice9, g_MiscPixelShaders[0x16].Shader_4);
-    v6->CurPixelShader_8 = Shader_4;
+    gxD3DState3->CurPixelShader_8 = Shader2;
   }
   GXExt_GXTex_to_D3DTex(0, 0);
   GXInitTexObj_0(
     &v10,
-    *(void **)(*(_DWORD *)dword_CC7190 + 8),
+    *(void **)(*(uint32_t *)dword_CC7190 + 8),
     0x100u,
     1u,
     (GXTexFmt)6,
@@ -36545,21 +35211,15 @@ HRESULT __cdecl D3D_Shader1B(int a1)
     0);
   GXLoadTexObj_Impl(&v10, (GXTexMapID)7);
   GXExt_GXTex_to_D3DTex(1u, 7);
-  GXExt_CopyToVertexCoordBuffer(&stru_87D8D0, (unsigned __int16)g_GX_CurPositionIdx, 0);
-  GXExt_CopyToVertexColorBuffer((int)&stru_87D8D0, (unsigned __int16)g_GX_CurColorIdx, 1u);
-  GXExt_CopyToVertexTextureBuffer((int)&stru_87D8D0, (unsigned __int16)g_GX_CurTexCoordIdx, 2u);
+  GXExt_CopyToVertexCoordBuffer(&stru_87D8D0, (uint16_t)g_GX_CurPositionIdx, 0);
+  GXExt_CopyToVertexColorBuffer((int)&stru_87D8D0, (uint16_t)g_GX_CurColorIdx, 1u);
+  GXExt_CopyToVertexTextureBuffer((int)&stru_87D8D0, (uint16_t)g_GX_CurTexCoordIdx, 2u);
   lpVtbl = g_IDirect3DDevice9->lpVtbl;
   if ( g_GX_type != GX_QUADS )
     return lpVtbl->DrawPrimitive(g_IDirect3DDevice9, v11, 0, v12);
   lpVtbl->SetIndices(g_IDirect3DDevice9, g_VertexIndexBuffer);
   return g_IDirect3DDevice9->lpVtbl->DrawIndexedPrimitive(g_IDirect3DDevice9, v11, 0, 0, 4 * v12, 0, 2 * v12);
 }
-// 87D7D4: using guessed type float g_GXAmbColor0_r;
-// CBD88E: using guessed type __int16 g_GX_CurPositionIdx;
-// CBD890: using guessed type __int16 g_GX_CurColorIdx;
-// CBD894: using guessed type __int16 g_GX_CurTexCoordIdx;
-// CC7190: using guessed type int dword_CC7190;
-// CEDDB0: using guessed type __int128 xmmword_CEDDB0;
 
 //======================================================================
 // GXSetTevKColorSel_Impl
@@ -36567,13 +35227,11 @@ HRESULT __cdecl D3D_Shader1B(int a1)
 // 1.1.0 FO: 0x00551840 | RVA: 0x00552440 | VA: 0x00952440 | code: same
 // called by: j_j_GXSetTevKColorSel_Impl
 //======================================================================
-void __cdecl GXSetTevKColorSel_Impl(GXTevStageID stage, GXTevKColorSel sel)
+void GXSetTevKColorSel_Impl(GXTevStageID stage, GXTevKColorSel sel)
 {
   g_GX_TevKColorSels[stage] = sel;
   GX_SetTevKColorConstants(sel, g_GX_TevKAlphaSels[stage], &flt_CC7E08[4 * stage]);
 }
-// CC7E08: using guessed type float flt_CC7E08[64];
-// CC7F98: using guessed type int g_GX_TevKAlphaSels[16];
 
 //======================================================================
 // GXSetTevKAlphaSel_Impl
@@ -36581,13 +35239,11 @@ void __cdecl GXSetTevKColorSel_Impl(GXTevStageID stage, GXTevKColorSel sel)
 // 1.1.0 FO: 0x00551880 | RVA: 0x00552480 | VA: 0x00952480 | code: same
 // called by: j_j_GXSetTevKAlphaSel_Impl
 //======================================================================
-void __cdecl GXSetTevKAlphaSel_Impl(GXTevStageID stage, GXTevKAlphaSel sel)
+void GXSetTevKAlphaSel_Impl(GXTevStageID stage, GXTevKAlphaSel sel)
 {
   g_GX_TevKAlphaSels[stage] = sel;
   GX_SetTevKColorConstants(g_GX_TevKColorSels[stage], sel, &flt_CC7E08[4 * stage]);
 }
-// CC7E08: using guessed type float flt_CC7E08[64];
-// CC7F98: using guessed type int g_GX_TevKAlphaSels[16];
 
 //======================================================================
 // GXSetTevKColor_Impl
@@ -36595,12 +35251,11 @@ void __cdecl GXSetTevKAlphaSel_Impl(GXTevStageID stage, GXTevKAlphaSel sel)
 // 1.1.0 FO: 0x005518C0 | RVA: 0x005524C0 | VA: 0x009524C0 | code: same
 // called by: j_j_GXSetTevKColor_Impl
 //======================================================================
-void __cdecl GXSetTevKColor_Impl(GXTevKColorID id, GXColor color)
+void GXSetTevKColor_Impl(GXTevKColorID id, GXColor color)
 {
   g_GX_TevKColors[id] = (int)color;
   GX_Set_Tev_Color_Constants((float *)id);
 }
-// CC7F84: using guessed type int g_GX_TevKColors[];
 
 //======================================================================
 // GXCopyDisp_Impl
@@ -36608,15 +35263,15 @@ void __cdecl GXSetTevKColor_Impl(GXTevKColorID id, GXColor color)
 // 1.1.0 FO: 0x005518F0 | RVA: 0x005524F0 | VA: 0x009524F0 | code: same
 // called by: j_j_GXCopyDisp_Impl
 //======================================================================
-void *__cdecl GXCopyDisp_Impl(int a1, char a2)
+void *GXCopyDisp_Impl(int a1, char a2)
 {
-  bool v2; // bl
+  bool flag;
   void (__stdcall *Clear)(IDirect3DDevice9 *, DWORD, const D3DRECT *, DWORD, D3DCOLOR, float, DWORD); // eax
   int v4; // esi
   IDirect3DTexture9 *v5; // eax
   int v6; // esi
   IDirect3DTexture9 *v7; // eax
-  unsigned int v8; // ebx
+  uint32_t v8; // ebx
   GXTexObj_D3D *v9; // edi
   GX_TexObjData *v10; // esi
   uint8_t *p_unk_A; // esi
@@ -36632,18 +35287,18 @@ void *__cdecl GXCopyDisp_Impl(int a1, char a2)
       RenderDepthTexture(0, (int)&dword_CEDA40[0xB * dword_CED65C]);
     if ( g_D3DRenderTarget )
     {
-      ((void (__cdecl *)(IDirect3DDevice9 *, _DWORD, IDirect3DSurface9 *))g_IDirect3DDevice9->lpVtbl->SetRenderTarget)(
+      ((void (__cdecl *)(IDirect3DDevice9 *, uint32_t, IDirect3DSurface9 *))g_IDirect3DDevice9->lpVtbl->SetRenderTarget)(
         g_IDirect3DDevice9,
         0,
         g_D3DRenderTarget);
       if ( dword_82C1EC != a1 )
       {
-        ((void (__cdecl *)(IDirect3DDevice9 *, _DWORD, IDirect3DSurface9 **))g_IDirect3DDevice9->lpVtbl->GetRenderTarget)(
+        ((void (__cdecl *)(IDirect3DDevice9 *, uint32_t, IDirect3DSurface9 **))g_IDirect3DDevice9->lpVtbl->GetRenderTarget)(
           g_IDirect3DDevice9,
           0,
           &v16);
         D3DPERF_BeginEvent(0xFFFFFFFF, (int)L"StretchRect to pBackBufferSurface");
-        ((void (__cdecl *)(IDirect3DDevice9 *, IDirect3DSurface9 *, _DWORD, IDirect3DSurface9 *, _DWORD, _DWORD))g_IDirect3DDevice9->lpVtbl->StretchRect)(
+        ((void (__cdecl *)(IDirect3DDevice9 *, IDirect3DSurface9 *, uint32_t, IDirect3DSurface9 *, uint32_t, uint32_t))g_IDirect3DDevice9->lpVtbl->StretchRect)(
           g_IDirect3DDevice9,
           v16,
           0,
@@ -36654,14 +35309,14 @@ void *__cdecl GXCopyDisp_Impl(int a1, char a2)
         ((void (__cdecl *)(IDirect3DSurface9 *))v16->lpVtbl->Release)(v16);
       }
       g_IDirect3DDevice9->lpVtbl->Clear(g_IDirect3DDevice9, 0, 0, 7u, 0xFF000000, 1.0, 0);
-      v2 = (pG->Flags_DISP_0_58 & DPF_FILTER) != 0 || !Render_checkBlurPermission() || g_SubMenuActive;
+      flag = (pG->Flags_DISP_0_58 & DPF_FILTER) != 0 || !Render_checkBlurPermission() || g_SubMenuActive;
       if ( Render_checkDoorDemo() )
-        v2 = 0;
-      if ( g_D3D_MotionBlur && !v2 && (pG->Flags_STATUS_0_501C[0] & STA_MOVIE_ON) == 0 && dword_82C1EC != a1 )
+        flag = 0;
+      if ( g_D3D_MotionBlur && !flag && (pG->Flags_STATUS_0_501C[0] & STA_MOVIE_ON) == 0 && dword_82C1EC != a1 )
       {
         D3DPERF_BeginEvent(0xFFFFFFFF, (int)L"DrawMotionblur");
         DrawMotionblur(0, (IDirect3DBaseTexture9 *)g_pBackBufferTexture, (IDirect3DBaseTexture9 *)dword_CED680);
-        ((void (__cdecl *)(IDirect3DDevice9 *, IDirect3DSurface9 *, _DWORD, IDirect3DSurface9 *, _DWORD, _DWORD))g_IDirect3DDevice9->lpVtbl->StretchRect)(
+        ((void (__cdecl *)(IDirect3DDevice9 *, IDirect3DSurface9 *, uint32_t, IDirect3DSurface9 *, uint32_t, uint32_t))g_IDirect3DDevice9->lpVtbl->StretchRect)(
           g_IDirect3DDevice9,
           g_pBackBufferSurface,
           0,
@@ -36670,7 +35325,7 @@ void *__cdecl GXCopyDisp_Impl(int a1, char a2)
           0);
         D3DPERF_EndEvent();
       }
-      if ( !g_D3D_PPEnabled || v2 || dword_82C1EC == a1 )
+      if ( !g_D3D_PPEnabled || flag || dword_82C1EC == a1 )
       {
         D3DPERF_BeginEvent(0xFFFFFFFF, (int)L"__GXDrawScreenQuad( pBackBufferTexture )");
         __GXDrawScreenQuad((IDirect3DBaseTexture9 *)g_pBackBufferTexture);
@@ -36698,7 +35353,7 @@ void *__cdecl GXCopyDisp_Impl(int a1, char a2)
       g_D3DFlipNumber = 0;
     }
   }
-  if ( ((int (__cdecl *)(IDirect3DDevice9 *, _DWORD, _DWORD, _DWORD, _DWORD))g_IDirect3DDevice9->lpVtbl->Present)(
+  if ( ((int (__cdecl *)(IDirect3DDevice9 *, uint32_t, uint32_t, uint32_t, uint32_t))g_IDirect3DDevice9->lpVtbl->Present)(
          g_IDirect3DDevice9,
          0,
          0,
@@ -36737,7 +35392,7 @@ void *__cdecl GXCopyDisp_Impl(int a1, char a2)
           }
           ++v6;
         }
-        while ( v6 < (unsigned __int8)byte_CECB8B );
+        while ( v6 < (uint8_t)byte_CECB8B );
       }
       byte_CECB8B = 0;
     }
@@ -36763,7 +35418,7 @@ void *__cdecl GXCopyDisp_Impl(int a1, char a2)
       }
       ++v4;
     }
-    while ( v4 < (unsigned __int8)byte_CECB8A );
+    while ( v4 < (uint8_t)byte_CECB8A );
   }
   byte_CECB8A = 0;
   byte_CECB89 = 2;
@@ -36803,7 +35458,7 @@ LABEL_54:
       v12 = *p_unk_A - 1;
       *p_unk_A = v12;
       if ( !v12 )
-        Release_Texture_Resources_By_ID(*(_DWORD *)(p_unk_A + 0xFFFFFFFA));
+        Release_Texture_Resources_By_ID(*(uint32_t *)(p_unk_A + 0xFFFFFFFA));
     }
     p_unk_A += 0xC;
   }
@@ -36822,7 +35477,7 @@ LABEL_54:
     v13 = g_GXD3DState;
     if ( g_GXD3DState->field_6D8 )
     {
-      ((void (__cdecl *)(IDirect3DDevice9 *, int, _DWORD))g_IDirect3DDevice9->lpVtbl->SetRenderState)(
+      ((void (__cdecl *)(IDirect3DDevice9 *, int, uint32_t))g_IDirect3DDevice9->lpVtbl->SetRenderState)(
         g_IDirect3DDevice9,
         0xAE,
         0);
@@ -36836,7 +35491,7 @@ LABEL_54:
     v14 = g_GXD3DState;
     if ( g_GXD3DState->field_6D8 )
     {
-      ((void (__cdecl *)(IDirect3DDevice9 *, int, _DWORD))g_IDirect3DDevice9->lpVtbl->SetRenderState)(
+      ((void (__cdecl *)(IDirect3DDevice9 *, int, uint32_t))g_IDirect3DDevice9->lpVtbl->SetRenderState)(
         g_IDirect3DDevice9,
         0xAE,
         0);
@@ -36845,40 +35500,6 @@ LABEL_54:
   }
   return memset(g_GXTexObjs_D3D_Processing, 0, sizeof(g_GXTexObjs_D3D_Processing));
 }
-// 5EEECA: using guessed type int D3DPERF_EndEvent(void);
-// 7A1F90: using guessed type wchar_t aGxdrawscreenqu[41];
-// 7A1FF4: using guessed type wchar_t aDrawcolormodif[22];
-// 7A2028: using guessed type wchar_t aDrawmotionblur[15];
-// 7A2050: using guessed type wchar_t aStretchrectToP[34];
-// 82B7A8: using guessed type char g_D3D_MotionBlur;
-// 82BB28: using guessed type int dword_82BB28;
-// 82BB2C: using guessed type int dword_82BB2C;
-// 82BB30: using guessed type int dword_82BB30;
-// 82C1EC: using guessed type int dword_82C1EC;
-// 87D870: using guessed type int dword_87D870;
-// 87D874: using guessed type float flt_87D874;
-// CBDC3A: using guessed type uint8_t byte_CBDC3A[62];
-// CECB14: using guessed type int g_D3D_DeviceLost;
-// CECB18: using guessed type int dword_CECB18;
-// CECB1C: using guessed type int dword_CECB1C;
-// CECB20: using guessed type int dword_CECB20;
-// CECB40: using guessed type char g_SubMenuActive;
-// CECB74: using guessed type float flt_CECB74;
-// CECB78: using guessed type float flt_CECB78;
-// CECB89: using guessed type char byte_CECB89;
-// CECB8A: using guessed type char byte_CECB8A;
-// CECB8B: using guessed type char byte_CECB8B;
-// CECB8C: using guessed type int dword_CECB8C;
-// CECEB0: using guessed type int dword_CECEB0[];
-// CECEB4: using guessed type int dword_CECEB4[199];
-// CED1D0: using guessed type int dword_CED1D0[];
-// CED1D4: using guessed type int dword_CED1D4[199];
-// CED610: using guessed type int dword_CED610;
-// CED65B: using guessed type char g_D3DFlipNumber;
-// CED65C: using guessed type int dword_CED65C;
-// CED680: using guessed type int dword_CED680;
-// CED714: using guessed type int dword_CED714;
-// CEDA40: using guessed type int dword_CEDA40[];
 
 //======================================================================
 // _GXLoadImagePack_Checked_Impl
@@ -36886,17 +35507,15 @@ LABEL_54:
 // 1.1.0 FO: 0x00551FD0 | RVA: 0x00552BD0 | VA: 0x00952BD0 | code: same
 // called by: j_j___GXLoadImagePack_Checked_Impl
 //======================================================================
-void __cdecl _GXLoadImagePack_Checked_Impl(int a1, __int16 a2)
+void _GXLoadImagePack_Checked_Impl(int a1, int16_t a2)
 {
   if ( !dword_CED688 )
   {
     dword_CED688 = 1;
     InitRoomItemMapping();
   }
-  __GXLoadImagePack_Impl((unsigned __int8 *)dword_CEC5C0[a1], a2);
+  __GXLoadImagePack_Impl((uint8_t *)dword_CEC5C0[a1], a2);
 }
-// CEC5C0: using guessed type int dword_CEC5C0[];
-// CED688: using guessed type int dword_CED688;
 
 //======================================================================
 // Get_Texture_Packet_By_ID
@@ -36905,7 +35524,7 @@ void __cdecl _GXLoadImagePack_Checked_Impl(int a1, __int16 a2)
 // name: LIKELY (was unnamed in the original listing)
 // called by: wrap_Get_Texture_Packet_By_ID_5534F0
 //======================================================================
-uint8_t *__cdecl Get_Texture_Packet_By_ID(unsigned __int8 a1)
+uint8_t *Get_Texture_Packet_By_ID(uint8_t a1)
 {
   return ManageTexturePacket(a1, 0);
 }
@@ -36916,7 +35535,7 @@ uint8_t *__cdecl Get_Texture_Packet_By_ID(unsigned __int8 a1)
 // 1.1.0 FO: 0x00552040 | RVA: 0x00552C40 | VA: 0x00952C40 | code: same
 // called by: wrap_CreateBufferEntry_553560
 //======================================================================
-uint8_t *__cdecl CreateBufferEntry(unsigned __int8 type, unsigned __int16 size)
+uint8_t *CreateBufferEntry(uint8_t type, uint16_t size)
 {
   return ManageTextureByMask(type, 0, size);
 }
@@ -36927,7 +35546,7 @@ uint8_t *__cdecl CreateBufferEntry(unsigned __int8 type, unsigned __int16 size)
 // 1.1.0 FO: 0x00552060 | RVA: 0x00552C60 | VA: 0x00952C60 | code: same
 // called by: j_j___GXLoadImagePack_0_Checked_Impl
 //======================================================================
-uint32_t *__cdecl _GXLoadImagePack_0_Checked_Impl(int a1, __int16 a2)
+uint32_t *_GXLoadImagePack_0_Checked_Impl(int a1, int16_t a2)
 {
   if ( !dword_CED688 )
   {
@@ -36936,8 +35555,6 @@ uint32_t *__cdecl _GXLoadImagePack_0_Checked_Impl(int a1, __int16 a2)
   }
   return __GXLoadImagePack_0_Impl(dword_CEC5C0[a1], a2);
 }
-// CEC5C0: using guessed type int dword_CEC5C0[];
-// CED688: using guessed type int dword_CED688;
 
 //======================================================================
 // sub_551A40
@@ -36946,10 +35563,10 @@ uint32_t *__cdecl _GXLoadImagePack_0_Checked_Impl(int a1, __int16 a2)
 // name: UNKNOWN
 // called by: nobody found
 //======================================================================
-_DWORD *__cdecl sub_551A40(_DWORD *a1, _DWORD *a2, _DWORD *a3)
+uint32_t *sub_551A40(uint32_t *a1, uint32_t *a2, uint32_t *a3)
 {
-  _DWORD *v3; // ecx
-  _DWORD *result; // eax
+  uint32_t *v3;
+  uint32_t *result;
 
   v3 = a1;
   for ( result = a3; v3 != a2; ++result )
@@ -36986,10 +35603,10 @@ uint8_t *Graphics_Operation_552CE0()
 // name: UNKNOWN
 // called by: nobody found
 //======================================================================
-_DWORD *__cdecl sub_551AD0(char *a1, char *a2, _DWORD *a3)
+uint32_t *sub_551AD0(char *a1, char *a2, uint32_t *a3)
 {
-  _DWORD *result; // eax
-  int v4; // ecx
+  uint32_t *result;
+  int v4;
 
   result = a3;
   if ( a1 != a2 )
@@ -36998,7 +35615,7 @@ _DWORD *__cdecl sub_551AD0(char *a1, char *a2, _DWORD *a3)
     do
     {
       if ( result )
-        *result = *(_DWORD *)((char *)result + v4);
+        *result = *(uint32_t *)((char *)result + v4);
       ++result;
     }
     while ( (char *)result + v4 != a2 );
@@ -37013,10 +35630,10 @@ _DWORD *__cdecl sub_551AD0(char *a1, char *a2, _DWORD *a3)
 // name: UNKNOWN
 // called by: nobody found
 //======================================================================
-_DWORD *__cdecl sub_551B10(_DWORD *a1, _DWORD *a2, _DWORD *a3)
+uint32_t *sub_551B10(uint32_t *a1, uint32_t *a2, uint32_t *a3)
 {
-  _DWORD *v3; // ecx
-  _DWORD *result; // eax
+  uint32_t *v3;
+  uint32_t *result;
 
   v3 = a1;
   for ( result = a3; v3 != a2; result += 3 )
@@ -37039,10 +35656,10 @@ _DWORD *__cdecl sub_551B10(_DWORD *a1, _DWORD *a2, _DWORD *a3)
 // name: UNKNOWN
 // called by: nobody found
 //======================================================================
-_DWORD *__cdecl sub_551B50(char *a1, char *a2, _DWORD *a3)
+uint32_t *sub_551B50(char *a1, char *a2, uint32_t *a3)
 {
-  _DWORD *result; // eax
-  int v4; // ecx
+  uint32_t *result;
+  int v4;
 
   result = a3;
   if ( a1 != a2 )
@@ -37051,7 +35668,7 @@ _DWORD *__cdecl sub_551B50(char *a1, char *a2, _DWORD *a3)
     do
     {
       if ( result )
-        *result = *(_DWORD *)((char *)result + v4);
+        *result = *(uint32_t *)((char *)result + v4);
       ++result;
     }
     while ( (char *)result + v4 != a2 );
@@ -37066,10 +35683,10 @@ _DWORD *__cdecl sub_551B50(char *a1, char *a2, _DWORD *a3)
 // name: UNKNOWN
 // called by: nobody found
 //======================================================================
-_DWORD *__cdecl sub_551B90(char *a1, char *a2, _DWORD *a3)
+uint32_t *sub_551B90(char *a1, char *a2, uint32_t *a3)
 {
-  _DWORD *result; // eax
-  int v4; // ecx
+  uint32_t *result;
+  int v4;
 
   result = a3;
   if ( a1 != a2 )
@@ -37079,9 +35696,9 @@ _DWORD *__cdecl sub_551B90(char *a1, char *a2, _DWORD *a3)
     {
       if ( result )
       {
-        *result = *(_DWORD *)((char *)result + v4);
-        result[1] = *(_DWORD *)((char *)result + v4 + 4);
-        result[2] = *(_DWORD *)((char *)result + v4 + 8);
+        *result = *(uint32_t *)((char *)result + v4);
+        result[1] = *(uint32_t *)((char *)result + v4 + 4);
+        result[2] = *(uint32_t *)((char *)result + v4 + 8);
       }
       result += 3;
     }
@@ -37096,11 +35713,12 @@ _DWORD *__cdecl sub_551B90(char *a1, char *a2, _DWORD *a3)
 // 1.1.0 FO: 0x00552250 | RVA: 0x00552E50 | VA: 0x00952E50 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-_DWORD *__stdcall sub_551BE0(char *a1, char *a2, _DWORD *a3)
+uint32_t *sub_551BE0(char *a1, char *a2, uint32_t *a3)
 {
-  _DWORD *result; // eax
-  int v4; // ecx
+  uint32_t *result;
+  int v4;
 
   result = a3;
   if ( a1 != a2 )
@@ -37109,7 +35727,7 @@ _DWORD *__stdcall sub_551BE0(char *a1, char *a2, _DWORD *a3)
     do
     {
       if ( result )
-        *result = *(_DWORD *)((char *)result + v4);
+        *result = *(uint32_t *)((char *)result + v4);
       ++result;
     }
     while ( (char *)result + v4 != a2 );
@@ -37122,11 +35740,12 @@ _DWORD *__stdcall sub_551BE0(char *a1, char *a2, _DWORD *a3)
 // FO: 0x00551020 | RVA: 0x00551C20 | VA: 0x00951C20 | address: VERIFIED
 // 1.1.0 FO: 0x00552290 | RVA: 0x00552E90 | VA: 0x00952E90 | code: same
 // called by: std::vector::reserve
+// call: __stdcall
 //======================================================================
-_DWORD *__stdcall CopyStructArray12Bytes(char *a1, char *a2, _DWORD *a3)
+uint32_t *CopyStructArray12Bytes(char *a1, char *a2, uint32_t *a3)
 {
-  _DWORD *pDest; // eax
-  int offset; // ecx
+  uint32_t *pDest;
+  int offset;
 
   pDest = a3;
   if ( a1 != a2 )
@@ -37136,9 +35755,9 @@ _DWORD *__stdcall CopyStructArray12Bytes(char *a1, char *a2, _DWORD *a3)
     {
       if ( pDest )
       {
-        *pDest = *(_DWORD *)((char *)pDest + offset);
-        pDest[1] = *(_DWORD *)((char *)pDest + offset + 4);
-        pDest[2] = *(_DWORD *)((char *)pDest + offset + 8);
+        *pDest = *(uint32_t *)((char *)pDest + offset);
+        pDest[1] = *(uint32_t *)((char *)pDest + offset + 4);
+        pDest[2] = *(uint32_t *)((char *)pDest + offset + 8);
       }
       pDest += 3;
     }
@@ -37153,41 +35772,42 @@ _DWORD *__stdcall CopyStructArray12Bytes(char *a1, char *a2, _DWORD *a3)
 // 1.1.0 FO: 0x005522E0 | RVA: 0x00552EE0 | VA: 0x00952EE0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: Vector_Operations_5530E0
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall vector_insertN_551C70(int this, unsigned int a2)
+uint32_t *vector_insertN_551C70(int this, uint32_t a2)
 {
-  _DWORD *result; // eax
-  _DWORD *v4; // edi
-  _DWORD *v5; // ebx
-  _DWORD *v6; // eax
-  _DWORD *v7; // edx
-  _DWORD *v8; // eax
-  _DWORD *i; // ecx
-  int v10; // edi
-  _DWORD pExceptionObject[2]; // [esp+8h] [ebp-8h] BYREF
+  uint32_t *result;
+  uint32_t *v4;
+  uint32_t *v5;
+  uint32_t *mallocRet;
+  uint32_t *v7;
+  uint32_t *v8;
+  uint32_t *i;
+  int v10;
+  uint32_t pExceptionObject[2];
 
-  result = (_DWORD *)a2;
+  result = (uint32_t *)a2;
   if ( a2 > 0x1FFFFFFF )
     std::_Xlength_error("vector<T> too long");
-  v4 = *(_DWORD **)this;
-  if ( (*(_DWORD *)(this + 8) - *(_DWORD *)this) >> 2 < a2 )
+  v4 = *(uint32_t **)this;
+  if ( (*(uint32_t *)(this + 8) - *(uint32_t *)this) >> 2 < a2 )
   {
     if ( a2 )
     {
-      v6 = malloc(4 * a2);
-      if ( !v6 )
+      mallocRet = malloc(4 * a2);
+      if ( !mallocRet )
       {
         pExceptionObject[1] = "bad allocation";
         pExceptionObject[0] = &stdext::bad_alloc::`vftable';
         _CxxThrowException(pExceptionObject, (_ThrowInfo *)&_TI2_AVbad_alloc_stdext__);
       }
-      v5 = v6;
+      v5 = mallocRet;
     }
     else
     {
       v5 = 0;
     }
-    v7 = *(_DWORD **)(this + 4);
+    v7 = *(uint32_t **)(this + 4);
     v8 = v4;
     for ( i = v5; v8 != v7; ++i )
     {
@@ -37195,93 +35815,93 @@ _DWORD *__thiscall vector_insertN_551C70(int this, unsigned int a2)
         *i = *v8;
       ++v8;
     }
-    v10 = (*(_DWORD *)(this + 4) - *(_DWORD *)this) >> 2;
-    if ( *(_DWORD *)this )
+    v10 = (*(uint32_t *)(this + 4) - *(uint32_t *)this) >> 2;
+    if ( *(uint32_t *)this )
       free(*(void **)this);
     result = &v5[v10];
-    *(_DWORD *)this = v5;
-    *(_DWORD *)(this + 8) = &v5[a2];
-    *(_DWORD *)(this + 4) = result;
+    *(uint32_t *)this = v5;
+    *(uint32_t *)(this + 8) = &v5[a2];
+    *(uint32_t *)(this + 4) = result;
   }
   return result;
 }
-// 70F1D0: using guessed type void *stdext::bad_alloc::`vftable';
 
 //======================================================================
 // std::vector::reserve
 // FO: 0x00551160 | RVA: 0x00551D60 | VA: 0x00951D60 | address: VERIFIED
 // 1.1.0 FO: 0x005523D0 | RVA: 0x00552FD0 | VA: 0x00952FD0 | code: same
+// call: __thiscall
 //======================================================================
-unsigned int __thiscall std::vector<D3D_DisplayMode>::reserve(int this, unsigned int a2)
+uint32_t std::vector<D3D_DisplayMode>::reserve(int this, uint32_t a2)
 {
-  char *v3; // edi
-  unsigned int result; // eax
-  _DWORD *v5; // eax
-  int v6; // edi
-  void **pExceptionObject; // [esp+Ch] [ebp-8h] BYREF
-  _DWORD *v8; // [esp+10h] [ebp-4h]
+  char *v3;
+  uint32_t result;
+  uint32_t *mallocRet;
+  int v6;
+  void **pExceptionObject;
+  uint32_t *v8;
 
   if ( a2 > 0xAAAAAAA )
     std::_Xlength_error("vector<T> too long");
   v3 = *(char **)this;
-  result = (*(_DWORD *)(this + 8) - *(_DWORD *)this) / 0xC;
+  result = (*(uint32_t *)(this + 8) - *(uint32_t *)this) / 0xC;
   if ( result < a2 )
   {
     if ( a2 )
     {
-      v5 = malloc(0xC * a2);
-      if ( !v5 )
+      mallocRet = malloc(0xC * a2);
+      if ( !mallocRet )
       {
         v8 = "bad allocation";
         pExceptionObject = &stdext::bad_alloc::`vftable';
         _CxxThrowException(&pExceptionObject, (_ThrowInfo *)&_TI2_AVbad_alloc_stdext__);
       }
-      v8 = v5;
+      v8 = mallocRet;
     }
     else
     {
       v8 = 0;
     }
     Graphics_Buffer_552E90(v3, *(char **)(this + 4), v8);
-    v6 = (*(_DWORD *)(this + 4) - *(_DWORD *)this) / 0xC;
-    if ( *(_DWORD *)this )
+    v6 = (*(uint32_t *)(this + 4) - *(uint32_t *)this) / 0xC;
+    if ( *(uint32_t *)this )
       free(*(void **)this);
-    result = (unsigned int)v8;
-    *(_DWORD *)(this + 8) = &v8[3 * a2];
-    *(_DWORD *)(this + 4) = result + 0xC * v6;
-    *(_DWORD *)this = result;
+    result = (uint32_t)v8;
+    *(uint32_t *)(this + 8) = &v8[3 * a2];
+    *(uint32_t *)(this + 4) = result + 0xC * v6;
+    *(uint32_t *)this = result;
   }
   return result;
 }
-// 70F1D0: using guessed type void *stdext::bad_alloc::`vftable';
 
 //======================================================================
 // Vector_Operations_5530E0
 // FO: 0x00551270 | RVA: 0x00551E70 | VA: 0x00951E70 | address: VERIFIED
 // 1.1.0 FO: 0x005524E0 | RVA: 0x005530E0 | VA: 0x009530E0 | code: same
 // called by: Container_Push, Search_And_Copy_Vector_Elements
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall Vector_Operations_5530E0(_DWORD *this, int a2)
+uint32_t *Vector_Operations_5530E0(uint32_t *this, int a2)
 {
-  unsigned int v2; // eax
-  _DWORD *result; // eax
-  unsigned int v4; // edx
-  _DWORD *v5; // edx
+  uint32_t v2;
+  uint32_t *result;
+  uint32_t v4;
+  uint32_t *v5;
 
   v2 = (this[1] - *this) >> 2;
   if ( 0x1FFFFFFF - a2 < v2 )
     std::_Xlength_error("vector<T> too long");
-  result = (_DWORD *)(a2 + v2);
+  result = (uint32_t *)(a2 + v2);
   v4 = (this[2] - *this) >> 2;
-  if ( (unsigned int)result > v4 )
+  if ( (uint32_t)result > v4 )
   {
     if ( 0x1FFFFFFF - (v4 >> 1) >= v4 )
-      v5 = (_DWORD *)((v4 >> 1) + v4);
+      v5 = (uint32_t *)((v4 >> 1) + v4);
     else
       v5 = 0;
     if ( v5 < result )
       v5 = result;
-    return ReallocateVector((int)this, (unsigned int)v5);
+    return ReallocateVector((int)this, (uint32_t)v5);
   }
   return result;
 }
@@ -37290,13 +35910,14 @@ _DWORD *__thiscall Vector_Operations_5530E0(_DWORD *this, int a2)
 // std::vector::_Reserve
 // FO: 0x005512F0 | RVA: 0x00551EF0 | VA: 0x00951EF0 | address: VERIFIED
 // 1.1.0 FO: 0x00552560 | RVA: 0x00553160 | VA: 0x00953160 | code: same
+// call: __thiscall
 //======================================================================
-unsigned int __thiscall std::vector<D3D_DisplayMode>::_Reserve(_DWORD *this, int a2)
+uint32_t std::vector<D3D_DisplayMode>::_Reserve(uint32_t *this, int a2)
 {
-  unsigned int v2; // esi
-  unsigned int v3; // esi
-  unsigned int result; // eax
-  unsigned int v5; // eax
+  uint32_t v2;
+  uint32_t v3;
+  uint32_t result;
+  uint32_t v5;
 
   v2 = (*(this + 1) - *this) / 0xC;
   if ( 0xAAAAAAA - a2 < v2 )
@@ -37359,20 +35980,21 @@ _DWORD *__thiscall Container_Push(unsigned int *container, _DWORD *value_ptr)
 // std::vector::push_back
 // FO: 0x00551410 | RVA: 0x00552010 | VA: 0x00952010 | address: VERIFIED
 // 1.1.0 FO: 0x00552680 | RVA: 0x00553280 | VA: 0x00953280 | code: same
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall std::vector<D3D_DisplayMode>::push_back(unsigned int *this, _DWORD *a2)
+uint32_t *std::vector<D3D_DisplayMode>::push_back(uint32_t *this, uint32_t *a2)
 {
-  unsigned int v3; // ecx
-  int v4; // esi
-  _DWORD *v5; // ecx
-  _DWORD *result; // eax
+  uint32_t v3;
+  int v4;
+  uint32_t *v5;
+  uint32_t *result;
 
   v3 = *(this + 1);
-  if ( (unsigned int)a2 >= v3 || *this > (unsigned int)a2 )
+  if ( (uint32_t)a2 >= v3 || *this > (uint32_t)a2 )
   {
     if ( v3 == *(this + 2) )
       std::vector<D3D_DisplayMode>::_Reserve(this, 1);
-    result = (_DWORD *)*(this + 1);
+    result = (uint32_t *)*(this + 1);
     if ( result )
     {
       *result = *a2;
@@ -37385,8 +36007,8 @@ _DWORD *__thiscall std::vector<D3D_DisplayMode>::push_back(unsigned int *this, _
     v4 = (int)((int)a2 - *this) / 0xC;
     if ( v3 == *(this + 2) )
       std::vector<D3D_DisplayMode>::_Reserve(this, 1);
-    v5 = (_DWORD *)(*this + 0xC * v4);
-    result = (_DWORD *)*(this + 1);
+    v5 = (uint32_t *)(*this + 0xC * v4);
+    result = (uint32_t *)*(this + 1);
     if ( result )
     {
       *result = *v5;
@@ -37407,19 +36029,19 @@ _DWORD *__thiscall std::vector<D3D_DisplayMode>::push_back(unsigned int *this, _
 // name: LIKELY (was unnamed in the original listing)
 // called by: OptionScreen::init, graphics_menu
 //======================================================================
-char __cdecl Search_And_Copy_Vector_Elements(int a1, int a2, int *a3, void **a4)
+char Search_And_Copy_Vector_Elements(int a1, int a2, int *a3, void **a4)
 {
-  void **v4; // edi
-  const void *v5; // ecx
-  void *v6; // esi
-  int v7; // esi
-  int v8; // ebx
-  void ***v9; // eax
-  void **v10; // esi
-  int v11; // esi
-  _DWORD *v12; // eax
-  void ***v13; // eax
-  int i; // [esp+Ch] [ebp-4h]
+  void **v4;
+  const void *v5;
+  void *v6;
+  int v7;
+  int v8;
+  void ***v9;
+  void **v10;
+  int v11;
+  uint32_t *v12;
+  void ***v13;
+  int i;
 
   v4 = a4;
   v5 = a4[1];
@@ -37433,7 +36055,7 @@ char __cdecl Search_And_Copy_Vector_Elements(int a1, int a2, int *a3, void **a4)
   v8 = 0;
   for ( i = 0; i < (a3[1] - *a3) / 0xC; v8 += 0xC )
   {
-    if ( *(_DWORD *)(v8 + v7) == a1 && *(_DWORD *)(v8 + v7 + 4) == a2 )
+    if ( *(uint32_t *)(v8 + v7) == a1 && *(uint32_t *)(v8 + v7 + 4) == a2 )
     {
       v9 = (void ***)v4[1];
       v10 = *(void ***)(v8 + v7 + 8);
@@ -37448,12 +36070,12 @@ char __cdecl Search_And_Copy_Vector_Elements(int a1, int a2, int *a3, void **a4)
       }
       else
       {
-        v11 = ((char *)&a4 - (_BYTE *)*v4) >> 2;
+        v11 = ((char *)&a4 - (uint8_t *)*v4) >> 2;
         if ( v9 == v4[2] )
           Vector_Operations_5530E0(v4, 1);
         v12 = v4[1];
         if ( v12 )
-          *v12 = *((_DWORD *)*v4 + v11);
+          *v12 = *((uint32_t *)*v4 + v11);
       }
       v4[1] = (char *)v4[1] + 4;
     }
@@ -37469,18 +36091,18 @@ char __cdecl Search_And_Copy_Vector_Elements(int a1, int a2, int *a3, void **a4)
 // 1.1.0 FO: 0x00552880 | RVA: 0x00553480 | VA: 0x00953480 | code: same
 // called by: OptionScreen::init
 //======================================================================
-char __cdecl D3D_FillDisplayModeVector(std::vector::GX_DisplayMode *vect, bool checkWidthHeightCombinations)
+char D3D_FillDisplayModeVector(std::vector::GX_DisplayMode *vect, bool checkWidthHeightCombinations)
 {
-  UINT v3; // eax
-  signed int v4; // ecx
-  UINT RefreshRate; // eax
-  int v6; // eax
-  int v7; // esi
-  GX_DisplayMode *first; // ecx
-  GX_DisplayMode v9; // [esp+4h] [ebp-28h] BYREF
-  signed int v10; // [esp+10h] [ebp-1Ch]
-  signed int i; // [esp+14h] [ebp-18h]
-  D3DDISPLAYMODE v12; // [esp+18h] [ebp-14h] BYREF
+  UINT v3;
+  int v4;
+  UINT RefreshRate;
+  int v6;
+  int v7;
+  GX_DisplayMode *first;
+  GX_DisplayMode v9;
+  int v10;
+  int i;
+  D3DDISPLAYMODE v12;
 
   if ( !g_IDirect3D9 )
     return 0;
@@ -37523,7 +36145,7 @@ LABEL_15:
     v9.refreshRate_8 = RefreshRate;
     v9.width_0 = v12.Width;
     v9.height_4 = v12.Height;
-    std::vector<D3D_DisplayMode>::push_back((unsigned int *)vect, &v9);
+    std::vector<D3D_DisplayMode>::push_back((uint32_t *)vect, &v9);
 LABEL_17:
     v4 = i + 1;
   }
@@ -37541,8 +36163,6 @@ void dynInit_flt_CED9FC_plusPi_7022F0()
 {
   flt_CED9FC = flt_82C1FC + 3.141592741012573;
 }
-// 82C1FC: using guessed type float flt_82C1FC;
-// CED9FC: using guessed type float flt_CED9FC;
 
 //======================================================================
 // dynInit_g_D3D_Width_3_702310
@@ -37556,7 +36176,6 @@ UINT dynInit_g_D3D_Width_3_702310()
   g_D3D_Width_3 = g_D3D_Width;
   return g_D3D_Width;
 }
-// CED72C: using guessed type int g_D3D_Width_3;
 
 //======================================================================
 // dynInit_g_D3D_Height_3_702320
@@ -37570,7 +36189,6 @@ UINT dynInit_g_D3D_Height_3_702320()
   g_D3D_Height_3 = g_D3D_Height;
   return g_D3D_Height;
 }
-// CED728: using guessed type int g_D3D_Height_3;
 
 //======================================================================
 // dynInit_dwBackBufferWidth_702330
@@ -37584,7 +36202,6 @@ UINT dynInit_dwBackBufferWidth_702330()
   dwBackBufferWidth = g_D3D_Width;
   return g_D3D_Width;
 }
-// CED9F0: using guessed type int dwBackBufferWidth;
 
 //======================================================================
 // dynInit_dwBackBufferHeight_702340
@@ -37598,5 +36215,4 @@ UINT dynInit_dwBackBufferHeight_702340()
   dwBackBufferHeight = g_D3D_Height;
   return g_D3D_Height;
 }
-// CEDA98: using guessed type int dwBackBufferHeight;
 

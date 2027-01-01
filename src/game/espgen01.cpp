@@ -18,11 +18,12 @@ float flt_858450; // weak | EXE VA 0x00C54BD0 (1.1.0: 0x00C58450) VERIFIED
 // FO: 0x00208310 | RVA: 0x00208F10 | VA: 0x00608F10 | address: VERIFIED
 // 1.1.0 FO: 0x00208440 | RVA: 0x00209040 | VA: 0x00609040 | code: same
 // called by: SetEsp
+// call: cEsp *__usercall SetEstTbl@<eax>(cEspgen *pGen@<esi>, uint32_t est, uint32_t set_num@<ecx>)
 //======================================================================
-cEsp *__usercall SetEstTbl@<eax>(cEspgen *pGen@<esi>, uint32_t est, uint32_t set_num@<ecx>)
+cEsp *SetEstTbl(cEspgen *pGen, uint32_t est, uint32_t set_num)
 {
-  cEsp *ppEsp; // [esp+18h] [ebp-38h] BYREF
-  float m[3][4]; // [esp+1Ch] [ebp-34h] BYREF
+  cEsp *ppEsp;
+  float m[3][4];
 
   PSMTXIdentity(m);
   EspSeqSet(
@@ -44,14 +45,15 @@ cEsp *__usercall SetEstTbl@<eax>(cEspgen *pGen@<esi>, uint32_t est, uint32_t set
 // FO: 0x00208390 | RVA: 0x00208F90 | VA: 0x00608F90 | address: VERIFIED
 // 1.1.0 FO: 0x002084C0 | RVA: 0x002090C0 | VA: 0x006090C0 | code: same
 // called by: SetEsp
+// call: float __usercall GetDistAlpha@<st0>(cEspgen *pGen@<esi>)
 //======================================================================
-float __usercall GetDistAlpha@<st0>(cEspgen *pGen@<esi>)
+float GetDistAlpha(cEspgen *pGen)
 {
-  double v1; // st7
-  float v4; // [esp+0h] [ebp-14h]
-  float v5; // [esp+0h] [ebp-14h]
-  float v6; // [esp+0h] [ebp-14h]
-  Vec v; // [esp+4h] [ebp-10h] BYREF
+  double v1;
+  float pSVECMagRet;
+  float v5;
+  float v6;
+  Vec v;
 
   if ( 0.0 == pGen->Free_18.e01.del_dist_30 )
   {
@@ -62,8 +64,8 @@ float __usercall GetDistAlpha@<st0>(cEspgen *pGen@<esi>)
     v.x = pGen->Free_18.e01.pos_C.x - pG->Camera_74.CamPoint_A4.Campos_0.x;
     v.y = pGen->Free_18.e01.pos_C.y - pG->Camera_74.CamPoint_A4.Campos_0.y;
     v.z = pGen->Free_18.e01.pos_C.z - pG->Camera_74.CamPoint_A4.Campos_0.z;
-    v4 = PSVECMag(&v);
-    v5 = v4 / pGen->Free_18.e00.Mat_1C[1][1];
+    pSVECMagRet = PSVECMag(&v);
+    v5 = pSVECMagRet / pGen->Free_18.e00.Mat_1C[1][1];
     v1 = 1.0;
     if ( v5 > 1.0 || (v1 = 0.0, v5 < 0.0) )
     {
@@ -82,17 +84,18 @@ float __usercall GetDistAlpha@<st0>(cEspgen *pGen@<esi>)
 // FO: 0x002084A0 | RVA: 0x002090A0 | VA: 0x006090A0 | address: VERIFIED
 // 1.1.0 FO: 0x002085D0 | RVA: 0x002091D0 | VA: 0x006091D0 | code: same
 // called by: SetEsp
+// call: float __usercall GetDirAlpha@<st0>(const Vec *dir_vec@<edi>, cEspgen *pGen@<esi>)
 //======================================================================
-float __usercall GetDirAlpha@<st0>(const Vec *dir_vec@<edi>, cEspgen *pGen@<esi>)
+float GetDirAlpha(const Vec *dir_vec, cEspgen *pGen)
 {
-  double v2; // st6
-  double v3; // st7
-  float v6; // [esp+4h] [ebp-14h]
-  float v7; // [esp+4h] [ebp-14h]
-  float v8; // [esp+4h] [ebp-14h]
-  Vec a; // [esp+8h] [ebp-10h] BYREF
+  double v2;
+  double v3;
+  float limitAngleRet;
+  float cosRet;
+  float v8;
+  Vec a;
 
-  v6 = LIMIT_ANGLE(pGen->Free_18.e01.dir_ang_24);
+  limitAngleRet = LIMIT_ANGLE(pGen->Free_18.e01.dir_ang_24);
   a.x = pGen->Free_18.e01.pos_C.x - pG->Camera_74.CamPoint_A4.Campos_0.x;
   a.y = pGen->Free_18.e01.pos_C.y - pG->Camera_74.CamPoint_A4.Campos_0.y;
   a.z = pGen->Free_18.e01.pos_C.z - pG->Camera_74.CamPoint_A4.Campos_0.z;
@@ -106,9 +109,9 @@ float __usercall GetDirAlpha@<st0>(const Vec *dir_vec@<edi>, cEspgen *pGen@<esi>
   {
     PSVECNormalize(&a, &a);
   }
-  v7 = cos(v6);
-  v2 = -PSVECDotProduct(&a, dir_vec) - v7;
-  v3 = v7;
+  cosRet = cos(limitAngleRet);
+  v2 = -PSVECDotProduct(&a, dir_vec) - cosRet;
+  v3 = cosRet;
   v8 = v2;
   if ( v8 > 0.0 )
     return v8 / (1.0 - v3);
@@ -122,32 +125,32 @@ float __usercall GetDirAlpha@<st0>(const Vec *dir_vec@<edi>, cEspgen *pGen@<esi>
 // 1.1.0 FO: 0x00208720 | RVA: 0x00209320 | VA: 0x00609320 | code: same
 // address taken by: Espgen01_Trans
 //======================================================================
-void __cdecl HideCheck(cEspgen *pDat)
+void HideCheck(cEspgen *pDat)
 {
-  bool v1; // zf
-  double v2; // st7
-  double v3; // st5
-  double v4; // st7
-  double v5; // st7
-  double v6; // st7
-  unsigned int i; // edi
-  double v8; // st5
-  uint16_t delay_cnt_56; // ax
-  double v10; // st7
-  u32 z; // [esp+4h] [ebp-30h] BYREF
-  float v12; // [esp+8h] [ebp-2Ch]
-  float v13; // [esp+Ch] [ebp-28h]
-  float v14; // [esp+14h] [ebp-20h]
-  float v15; // [esp+18h] [ebp-1Ch]
-  int v16; // [esp+1Ch] [ebp-18h]
-  float v17; // [esp+20h] [ebp-14h]
-  Vec dst; // [esp+24h] [ebp-10h] BYREF
+  bool flag;
+  double v2;
+  double v3;
+  double v4;
+  double v5;
+  double v6;
+  uint32_t i;
+  double v8;
+  uint16_t delay_cnt;
+  double v10;
+  u32 z;
+  float pos_x;
+  float pos_y;
+  float v14;
+  float v15;
+  int v16;
+  float v17;
+  Vec dst;
 
   if ( (pDat->Free_18.e01.flg_42 & 2) != 0 )
   {
     PSMTXMultVec(pG->Camera_74.v_mat_30, &pDat->Free_18.e01.pos_C, &dst);
     dst.z = dst.z + 150.0;
-    v1 = (pG->Flags_SYSTEM_0_54 & SYS_SCISSOR_ON) == 0;
+    flag = (pG->Flags_SYSTEM_0_54 & SYS_SCISSOR_ON) == 0;
     v15 = ZNEAR;
     v17 = 1.0 / (ZFAR - ZNEAR);
     v2 = v17;
@@ -157,14 +160,14 @@ void __cdecl HideCheck(cEspgen *pDat)
     v17 = v3;
     v17 = v17 * dst.z + v4;
     v14 = v17 * Zscale_853 * (1.0 / -dst.z) + Zoffset_854;
-    if ( v1 )
+    if ( flag )
     {
       v5 = 0.0;
     }
     else
     {
       v17 = g_rateHeight * 448.0;
-      v5 = 448.0 * (v17 - (double)(unsigned int)dwBackBufferHeight) / (v17 + v17);
+      v5 = 448.0 * (v17 - (double)(uint32_t)dwBackBufferHeight) / (v17 + v17);
     }
     v17 = v5;
     GXPixModeSync_nullsub();
@@ -172,14 +175,14 @@ void __cdecl HideCheck(cEspgen *pDat)
     v6 = v17;
     for ( i = 0; i < 0xC; ++i )
     {
-      v12 = hide_x_tbl_856[i] * pDat->Free_18.e01.hide_r_50 + pDat->Free_18.e01.pos_x_44;
-      v13 = hide_y_tbl_857[i] * pDat->Free_18.e01.hide_r_50 + pDat->Free_18.e01.pos_y_48;
-      if ( v12 >= 0.0 && Screen.width > (double)v12 )
+      pos_x = hide_x_tbl_856[i] * pDat->Free_18.e01.hide_r_50 + pDat->Free_18.e01.pos_x_44;
+      pos_y = hide_y_tbl_857[i] * pDat->Free_18.e01.hide_r_50 + pDat->Free_18.e01.pos_y_48;
+      if ( pos_x >= 0.0 && Screen.width > (double)pos_x )
       {
-        v8 = v13;
-        if ( v6 + 0.0 <= v13 && Screen.height - v6 > v8 )
+        v8 = pos_y;
+        if ( v6 + 0.0 <= pos_y && Screen.height - v6 > v8 )
         {
-          v16 = (int)v12;
+          v16 = (int)pos_x;
           GXPeekZ_busted(v16, (int)v8, &z);
           v6 = v17;
         }
@@ -187,21 +190,15 @@ void __cdecl HideCheck(cEspgen *pDat)
     }
     if ( CameraControl::IsChangeCamera(&CamCtrl) )
       pDat->Free_18.e01.delay_cnt_56 = 2;
-    delay_cnt_56 = pDat->Free_18.e01.delay_cnt_56;
-    if ( delay_cnt_56 )
-      pDat->Free_18.e01.delay_cnt_56 = delay_cnt_56 - 1;
+    delay_cnt = pDat->Free_18.e01.delay_cnt_56;
+    if ( delay_cnt )
+      pDat->Free_18.e01.delay_cnt_56 = delay_cnt - 1;
     v10 = v14;
     pDat->Free_18.e01.hide_alpha_4C = v14;
     if ( v10 < 0.0 )
       pDat->Free_18.e01.hide_alpha_4C = 1.0;
   }
 }
-// 80363C: using guessed type float hide_y_tbl_857[];
-// 803678: using guessed type float hide_x_tbl_856[];
-// 8036B4: using guessed type float Zoffset_854;
-// 8036B8: using guessed type float Zscale_853;
-// CBDD3C: using guessed type float g_rateHeight;
-// CEDA98: using guessed type int dwBackBufferHeight;
 
 //======================================================================
 // Espgen01_SetFreeWork
@@ -209,7 +206,7 @@ void __cdecl HideCheck(cEspgen *pDat)
 // 1.1.0 FO: 0x002089E0 | RVA: 0x002095E0 | VA: 0x006095E0 | code: same
 // called by: nobody found
 //======================================================================
-BOOL __cdecl Espgen01_SetFreeWork(
+BOOL Espgen01_SetFreeWork(
         cEspgen *pEspgen,
         cEspSeqTbl *pSeq,
         cEspSeqHead *pSeqHed,
@@ -221,22 +218,22 @@ BOOL __cdecl Espgen01_SetFreeWork(
         ESPSEQ_CONTROL *pSct,
         BOOL bUseOffset)
 {
-  double v10; // st7
-  double v11; // st6
-  double v12; // st5
-  double v13; // st6
-  BOOL result; // eax
-  double x; // st7
-  float v16; // [esp+10h] [ebp-6Ch]
-  float rad; // [esp+10h] [ebp-6Ch]
-  float v18; // [esp+14h] [ebp-68h]
-  float v19; // [esp+14h] [ebp-68h]
-  float v20; // [esp+14h] [ebp-68h]
-  float v21[3][4]; // [esp+18h] [ebp-64h] BYREF
-  float m[3][4]; // [esp+48h] [ebp-34h] BYREF
+  double v10;
+  double v11;
+  double v12;
+  double v13;
+  BOOL result;
+  double x;
+  float v16;
+  float rad;
+  float v18;
+  float limitAngleRet;
+  float v20;
+  float v21[3][4];
+  float m[3][4];
 
   pEspgen->Free_18.e01.offset_0 = pSeq->Pos_C;
-  *(_WORD *)&pEspgen->Free_18.e01.owner_54 = *(_WORD *)pSeq->Work8;
+  *(uint16_t *)&pEspgen->Free_18.e01.owner_54 = *(uint16_t *)pSeq->Work8;
   pEspgen->Free_18.e01.Null_parts_no_38 = Null_parts_no;
   pEspgen->Free_18.e01.flg_42 = 0;
   pEspgen->Free_18.e01.pMod_3C = pMod;
@@ -251,10 +248,10 @@ BOOL __cdecl Espgen01_SetFreeWork(
     pEspgen->Free_18.e01.dir_vec_18.z = 1.0;
     v18 = pSeq->Vec2_F0.x * 6.283185482025146 / 360.0;
     v16 = 6.283185482025146 * pSeq->Vec2_F0.y / 360.0;
-    v19 = LIMIT_ANGLE(v18);
+    limitAngleRet = LIMIT_ANGLE(v18);
     rad = LIMIT_ANGLE(v16);
     PSMTXRotRad(m, 0x59, rad);
-    PSMTXRotRad(v21, 0x58, v19);
+    PSMTXRotRad(v21, 0x58, limitAngleRet);
     PSMTXConcat(m, v21, m);
     PSMTXMultVec_0(m, &pEspgen->Free_18.e01.dir_vec_18, &pEspgen->Free_18.e01.dir_vec_18);
     v10 = 0.0;
@@ -304,12 +301,12 @@ BOOL __cdecl Espgen01_SetFreeWork(
 // 1.1.0 FO: 0x00208C40 | RVA: 0x00209840 | VA: 0x00609840 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl Espgen01_Trans(cEspgen *pEspgen)
+void Espgen01_Trans(cEspgen *pEspgen)
 {
-  uint8_t Be_flg_10; // al
+  uint8_t Be_flg;
 
-  Be_flg_10 = pEspgen->Be_flg_10;
-  if ( (Be_flg_10 & 1) != 0 && (Be_flg_10 & 2) == 0 )
+  Be_flg = pEspgen->Be_flg_10;
+  if ( (Be_flg & 1) != 0 && (Be_flg & 2) == 0 )
     EspAddOtAfterRender(pEspgen, (void (__cdecl *)(cEsp *))HideCheck);
 }
 
@@ -318,63 +315,64 @@ void __cdecl Espgen01_Trans(cEspgen *pEspgen)
 // FO: 0x00208B40 | RVA: 0x00209740 | VA: 0x00609740 | address: VERIFIED
 // 1.1.0 FO: 0x00208C70 | RVA: 0x00209870 | VA: 0x00609870 | code: same
 // called by: espgen01_Move00, espgen01_Move01
+// call: void __usercall SetEsp(cEspgen *pGen@<ecx>)
 //======================================================================
-void __usercall SetEsp(cEspgen *pGen@<ecx>)
+void SetEsp(cEspgen *pGen)
 {
-  cEspgen *v1; // esi
-  uint8_t est_id_55; // al
-  uint32_t owner_54; // ecx
-  ESPGEN_FREE *p_Free_18; // ebx
-  cEspSeqTbl *EstAddr; // eax
-  cModel *pMod_3C; // edi
-  uint8_t parts_no_40; // al
-  uint8_t nParts_102; // cl
-  cParts *PartsPtr; // eax
-  const Vec *p_pos_C; // edi
-  const float *v11; // esi
-  float y; // ecx
-  float z; // edx
-  float x; // eax
-  float v15; // ecx
-  float v16; // edx
-  bool v17; // zf
-  double DirAlpha; // st7
-  cEsp *v19; // edi
-  double v20; // st7
-  double v21; // st7
-  double v22; // st6
-  double hide_r_50; // st6
-  double v24; // st7
-  cEsp *v25; // esi
-  cEsp *v26; // edi
-  double v27; // st7
-  Vec *p_m_Pos_34; // esi
-  double v29; // st7
-  double v30; // st6
-  double v31; // st6
-  double v32; // st7
-  double v33; // st6
-  Vec *scale; // [esp+Ch] [ebp-94h]
-  float v35; // [esp+1Ch] [ebp-84h]
-  cEsp *ppEsp; // [esp+20h] [ebp-80h] BYREF
-  unsigned int v37; // [esp+24h] [ebp-7Ch]
-  cEffectCore *pCore; // [esp+28h] [ebp-78h]
-  cEspSeqTbl *pSeq; // [esp+2Ch] [ebp-74h]
-  int v40; // [esp+30h] [ebp-70h]
-  float v41; // [esp+34h] [ebp-6Ch]
-  float hide_alpha_4C; // [esp+38h] [ebp-68h]
-  Vec v; // [esp+3Ch] [ebp-64h] BYREF
-  Vec dir_vec; // [esp+48h] [ebp-58h] BYREF
-  Vec a; // [esp+54h] [ebp-4Ch] BYREF
-  Vec b; // [esp+60h] [ebp-40h] BYREF
-  float dst[3][4]; // [esp+6Ch] [ebp-34h] BYREF
+  cEspgen *espgen;
+  uint8_t est_id;
+  uint32_t owner;
+  ESPGEN_FREE *p_Free;
+  cEspSeqTbl *EstAddr;
+  cModel *pMod;
+  uint8_t parts_no;
+  uint8_t nParts;
+  cParts *PartsPtr;
+  const Vec *p_pos;
+  const float *mat;
+  float y;
+  float z;
+  float x;
+  float dir_vec_y;
+  float dir_vec_z;
+  bool flag;
+  double DirAlpha;
+  cEsp *esp2;
+  double Pos_x;
+  double v21;
+  double hide_alpha;
+  double hide_r;
+  double hide_alpha2;
+  cEsp *esp3;
+  cEsp *esp4;
+  double Pos_x2;
+  Vec *p_m_Pos;
+  double v29;
+  double hide_alpha3;
+  double hide_r2;
+  double hide_alpha4;
+  double v33;
+  Vec *scale;
+  float v35;
+  cEsp *ppEsp;
+  uint32_t v37;
+  cEffectCore *pCore;
+  cEspSeqTbl *pSeq;
+  int v40;
+  float v41;
+  float hide_alpha5;
+  Vec v;
+  Vec dir_vec;
+  Vec a;
+  Vec b;
+  float dst[3][4];
 
-  v1 = pGen;
-  est_id_55 = pGen->Free_18.e01.est_id_55;
-  owner_54 = pGen->Free_18.e01.owner_54;
-  p_Free_18 = &v1->Free_18;
-  pCore = &v1->Eff_core_0;
-  EstAddr = (cEspSeqTbl *)EspGetEstAddr(owner_54, est_id_55, 0);
+  espgen = pGen;
+  est_id = pGen->Free_18.e01.est_id_55;
+  owner = pGen->Free_18.e01.owner_54;
+  p_Free = &espgen->Free_18;
+  pCore = &espgen->Eff_core_0;
+  EstAddr = (cEspSeqTbl *)EspGetEstAddr(owner, est_id, 0);
   pSeq = EstAddr;
   if ( !EstAddr )
   {
@@ -382,56 +380,56 @@ void __usercall SetEsp(cEspgen *pGen@<ecx>)
       0,
       0,
       "ESP_FLARE : OWNER[%d] EST_ID[%d] invalid",
-      v1->Free_18.e01.owner_54,
-      v1->Free_18.e01.est_id_55);
-    PushEspgen(v1);
+      espgen->Free_18.e01.owner_54,
+      espgen->Free_18.e01.est_id_55);
+    PushEspgen(espgen);
     return;
   }
-  pMod_3C = v1->Free_18.e01.pMod_3C;
-  v37 = *(unsigned __int16 *)&EstAddr->Be_flg_0;
-  if ( !pMod_3C || (parts_no_40 = v1->Free_18.e01.parts_no_40, parts_no_40 == 0xFE) )
+  pMod = espgen->Free_18.e01.pMod_3C;
+  v37 = *(uint16_t *)&EstAddr->Be_flg_0;
+  if ( !pMod || (parts_no = espgen->Free_18.e01.parts_no_40, parts_no == 0xFE) )
   {
-    y = v1->Free_18.e01.offset_0.y;
-    z = v1->Free_18.e01.offset_0.z;
-    p_pos_C = &v1->Free_18.e01.pos_C;
-    v1->Free_18.e01.pos_C.x = v1->Free_18.e01.offset_0.x;
-    x = v1->Free_18.e01.dir_vec_18.x;
-    v1->Free_18.e01.pos_C.y = y;
-    v15 = v1->Free_18.e01.dir_vec_18.y;
-    v1->Free_18.e01.pos_C.z = z;
-    v16 = v1->Free_18.e01.dir_vec_18.z;
+    y = espgen->Free_18.e01.offset_0.y;
+    z = espgen->Free_18.e01.offset_0.z;
+    p_pos = &espgen->Free_18.e01.pos_C;
+    espgen->Free_18.e01.pos_C.x = espgen->Free_18.e01.offset_0.x;
+    x = espgen->Free_18.e01.dir_vec_18.x;
+    espgen->Free_18.e01.pos_C.y = y;
+    dir_vec_y = espgen->Free_18.e01.dir_vec_18.y;
+    espgen->Free_18.e01.pos_C.z = z;
+    dir_vec_z = espgen->Free_18.e01.dir_vec_18.z;
     dir_vec.x = x;
-    dir_vec.y = v15;
-    dir_vec.z = v16;
+    dir_vec.y = dir_vec_y;
+    dir_vec.z = dir_vec_z;
   }
   else
   {
-    nParts_102 = pMod_3C->nParts_102;
-    if ( parts_no_40 >= nParts_102 )
+    nParts = pMod->nParts_102;
+    if ( parts_no >= nParts )
     {
-      cLog::err_nullsubver(0, 0, "ESP_FLARE :PARTS_NO[%d] is invalid(MAX:%d).", parts_no_40, nParts_102);
-      PushEspgen(v1);
+      cLog::err_nullsubver(0, 0, "ESP_FLARE :PARTS_NO[%d] is invalid(MAX:%d).", parts_no, nParts);
+      PushEspgen(espgen);
       return;
     }
-    PartsPtr = cModel::getPartsPtr(pMod_3C, parts_no_40);
-    p_pos_C = &v1->Free_18.e01.pos_C;
-    scale = &v1->Free_18.e01.pos_C;
-    v11 = PartsPtr->mat_C[0];
-    PSMTXMultVec(PartsPtr->mat_C, (const Vec *)p_Free_18, scale);
-    PSMTXCopy((const float (*)[4])v11, dst);
+    PartsPtr = cModel::getPartsPtr(pMod, parts_no);
+    p_pos = &espgen->Free_18.e01.pos_C;
+    scale = &espgen->Free_18.e01.pos_C;
+    mat = PartsPtr->mat_C[0];
+    PSMTXMultVec(PartsPtr->mat_C, (const Vec *)p_Free, scale);
+    PSMTXCopy((const float (*)[4])mat, dst);
     dst[0][3] = 0.0;
     dst[1][3] = 0.0;
     dst[2][3] = 0.0;
-    PSMTXMultVec(dst, &p_Free_18->e01.dir_vec_18, &dir_vec);
-    v1 = (cEspgen *)pCore;
+    PSMTXMultVec(dst, &p_Free->e01.dir_vec_18, &dir_vec);
+    espgen = (cEspgen *)pCore;
   }
-  PSMTXMultVec(pG->Camera_74.v_mat_30, p_pos_C, &a);
+  PSMTXMultVec(pG->Camera_74.v_mat_30, p_pos, &a);
   PSMTX44MultVec(pG->Camera_74.ProjMat_64, &a, &b);
   b.x = (b.x * 0.5 + 0.5) * Screen.width;
   b.y = (0.5 - b.y * 0.5) * Screen.height;
   b.z = 0.0;
-  p_Free_18->e01.pos_x_44 = b.x;
-  p_Free_18->e01.pos_y_48 = b.y;
+  p_Free->e01.pos_x_44 = b.x;
+  p_Free->e01.pos_y_48 = b.y;
   if ( a.z < 0.0 )
   {
     a.x = Screen.width * 0.5;
@@ -439,48 +437,48 @@ void __usercall SetEsp(cEspgen *pGen@<ecx>)
     a.z = 0.0;
     PSVECSubtract(&a, &b, &v);
     *(float *)&v40 = PSVECMag(&v);
-    v17 = (p_Free_18->e01.flg_42 & 1) == 0;
-    v41 = *(float *)&v40 / (p_Free_18->e01.center_dist_ratio_28 * 0.699999988079071 * Screen.height);
+    flag = (p_Free->e01.flg_42 & 1) == 0;
+    v41 = *(float *)&v40 / (p_Free->e01.center_dist_ratio_28 * 0.699999988079071 * Screen.height);
     *(float *)&v40 = v41 * v41;
     v41 = 1.0 - *(float *)&v40;
-    if ( !v17 )
+    if ( !flag )
     {
-      DirAlpha = GetDirAlpha(&dir_vec, v1);
-      v1 = (cEspgen *)pCore;
+      DirAlpha = GetDirAlpha(&dir_vec, espgen);
+      espgen = (cEspgen *)pCore;
       v41 = DirAlpha * v41;
     }
-    v41 = GetDistAlpha(v1) * v41;
+    v41 = GetDistAlpha(espgen) * v41;
     if ( v41 > 0.0099999998 )
     {
-      v19 = SetEstTbl((cEspgen *)pCore, (uint32_t)pSeq, 0);
-      if ( v19 != EspGetDmyPtr() )
+      esp2 = SetEstTbl((cEspgen *)pCore, (uint32_t)pSeq, 0);
+      if ( esp2 != EspGetDmyPtr() )
       {
-        v20 = v19->m_Pos_34.x;
-        v19->m_Parts_no_30 = 0xF8;
-        v35 = v20;
-        v19->m_Life_max_B8 = 1;
-        v19->m_Pos_34.x = p_Free_18->e01.pos_x_44;
-        v19->m_Pos_34.y = p_Free_18->e01.pos_y_48;
+        Pos_x = esp2->m_Pos_34.x;
+        esp2->m_Parts_no_30 = 0xF8;
+        v35 = Pos_x;
+        esp2->m_Life_max_B8 = 1;
+        esp2->m_Pos_34.x = p_Free->e01.pos_x_44;
+        esp2->m_Pos_34.y = p_Free->e01.pos_y_48;
         v21 = v41;
-        v19->m_Col_a_98 = v19->m_Col_a_98 * v41;
-        v19->cEsp_field_100 = p_Free_18->e01.pos_x_44;
-        v19->cEsp_field_104 = p_Free_18->e01.pos_y_48;
-        hide_alpha_4C = p_Free_18->e01.hide_alpha_4C;
-        v22 = hide_alpha_4C;
-        v19->cEsp_field_108 = hide_alpha_4C;
-        if ( v22 > -0.000001 && v22 < 0.000001 )
-          v19->cEsp_field_108 = 1.0;
-        hide_r_50 = p_Free_18->e01.hide_r_50;
-        v19->cEsp_field_FB = 8;
-        v19->cEsp_field_10C = hide_r_50;
-        if ( 0.0 != p_Free_18->e01.size_ratio_2C )
+        esp2->m_Col_a_98 = esp2->m_Col_a_98 * v41;
+        esp2->cEsp_field_100 = p_Free->e01.pos_x_44;
+        esp2->cEsp_field_104 = p_Free->e01.pos_y_48;
+        hide_alpha5 = p_Free->e01.hide_alpha_4C;
+        hide_alpha = hide_alpha5;
+        esp2->cEsp_field_108 = hide_alpha5;
+        if ( hide_alpha > -0.000001 && hide_alpha < 0.000001 )
+          esp2->cEsp_field_108 = 1.0;
+        hide_r = p_Free->e01.hide_r_50;
+        esp2->cEsp_field_FB = 8;
+        esp2->cEsp_field_10C = hide_r;
+        if ( 0.0 != p_Free->e01.size_ratio_2C )
         {
-          hide_alpha_4C = v21 * p_Free_18->e01.size_ratio_2C + 1.0 - p_Free_18->e01.size_ratio_2C;
-          if ( hide_alpha_4C < 0.0 )
-            hide_alpha_4C = 0.0;
-          v24 = hide_alpha_4C;
-          v19->m_Size_base_x_74 = v19->m_Size_base_x_74 * hide_alpha_4C;
-          v19->m_Size_base_y_78 = v24 * v19->m_Size_base_y_78;
+          hide_alpha5 = v21 * p_Free->e01.size_ratio_2C + 1.0 - p_Free->e01.size_ratio_2C;
+          if ( hide_alpha5 < 0.0 )
+            hide_alpha5 = 0.0;
+          hide_alpha2 = hide_alpha5;
+          esp2->m_Size_base_x_74 = esp2->m_Size_base_x_74 * hide_alpha5;
+          esp2->m_Size_base_y_78 = hide_alpha2 * esp2->m_Size_base_y_78;
         }
         v40 = 1;
         if ( v37 > 1 )
@@ -489,49 +487,49 @@ void __usercall SetEsp(cEspgen *pGen@<ecx>)
           do
           {
             PSMTXIdentity(dst);
-            EspSeqSet(pSeq, pCore, &p_Free_18->e01.Rand_seed_58, p_Free_18->e01.pMod_3C, dst, 0, 0.0, &ppEsp, 0, 0);
-            v25 = ppEsp;
-            v26 = ppEsp;
-            if ( v25 == EspGetDmyPtr() )
+            EspSeqSet(pSeq, pCore, &p_Free->e01.Rand_seed_58, p_Free->e01.pMod_3C, dst, 0, 0.0, &ppEsp, 0, 0);
+            esp3 = ppEsp;
+            esp4 = ppEsp;
+            if ( esp3 == EspGetDmyPtr() )
               break;
-            v27 = v25->m_Pos_34.x;
-            p_m_Pos_34 = &v25->m_Pos_34;
-            hide_alpha_4C = (v27 - v35) / (Screen.width * 0.5 - v35);
-            PSVECScale(&v, &a, hide_alpha_4C);
-            v26->m_Parts_no_30 = 0xF8;
-            v26->m_Life_max_B8 = 1;
-            p_m_Pos_34->x = p_Free_18->e01.pos_x_44;
-            v26->m_Pos_34.y = p_Free_18->e01.pos_y_48;
+            Pos_x2 = esp3->m_Pos_34.x;
+            p_m_Pos = &esp3->m_Pos_34;
+            hide_alpha5 = (Pos_x2 - v35) / (Screen.width * 0.5 - v35);
+            PSVECScale(&v, &a, hide_alpha5);
+            esp4->m_Parts_no_30 = 0xF8;
+            esp4->m_Life_max_B8 = 1;
+            p_m_Pos->x = p_Free->e01.pos_x_44;
+            esp4->m_Pos_34.y = p_Free->e01.pos_y_48;
             v29 = v41;
-            v26->m_Col_a_98 = v26->m_Col_a_98 * v41;
-            v26->cEsp_field_100 = p_Free_18->e01.pos_x_44;
-            v26->cEsp_field_104 = p_Free_18->e01.pos_y_48;
-            hide_alpha_4C = p_Free_18->e01.hide_alpha_4C;
-            v30 = hide_alpha_4C;
-            v26->cEsp_field_108 = hide_alpha_4C;
-            if ( v30 > -0.000001 && v30 < 0.000001 )
-              v26->cEsp_field_108 = 1.0;
-            v31 = p_Free_18->e01.hide_r_50;
-            v26->cEsp_field_FB = 8;
-            v26->cEsp_field_10C = v31;
-            if ( 0.0 != p_Free_18->e01.size_ratio_2C )
+            esp4->m_Col_a_98 = esp4->m_Col_a_98 * v41;
+            esp4->cEsp_field_100 = p_Free->e01.pos_x_44;
+            esp4->cEsp_field_104 = p_Free->e01.pos_y_48;
+            hide_alpha5 = p_Free->e01.hide_alpha_4C;
+            hide_alpha3 = hide_alpha5;
+            esp4->cEsp_field_108 = hide_alpha5;
+            if ( hide_alpha3 > -0.000001 && hide_alpha3 < 0.000001 )
+              esp4->cEsp_field_108 = 1.0;
+            hide_r2 = p_Free->e01.hide_r_50;
+            esp4->cEsp_field_FB = 8;
+            esp4->cEsp_field_10C = hide_r2;
+            if ( 0.0 != p_Free->e01.size_ratio_2C )
             {
-              hide_alpha_4C = v29 * p_Free_18->e01.size_ratio_2C + 1.0 - p_Free_18->e01.size_ratio_2C;
-              if ( hide_alpha_4C >= 0.0 )
+              hide_alpha5 = v29 * p_Free->e01.size_ratio_2C + 1.0 - p_Free->e01.size_ratio_2C;
+              if ( hide_alpha5 >= 0.0 )
               {
-                v32 = hide_alpha_4C;
-                v33 = v26->m_Size_base_x_74 * hide_alpha_4C;
+                hide_alpha4 = hide_alpha5;
+                v33 = esp4->m_Size_base_x_74 * hide_alpha5;
               }
               else
               {
-                hide_alpha_4C = 0.0;
-                v32 = (float)0.0;
-                v33 = v26->m_Size_base_x_74 * v32;
+                hide_alpha5 = 0.0;
+                hide_alpha4 = 0.0f;
+                v33 = esp4->m_Size_base_x_74 * hide_alpha4;
               }
-              v26->m_Size_base_x_74 = v33;
-              v26->m_Size_base_y_78 = v32 * v26->m_Size_base_y_78;
+              esp4->m_Size_base_x_74 = v33;
+              esp4->m_Size_base_y_78 = hide_alpha4 * esp4->m_Size_base_y_78;
             }
-            PSVECAdd(&a, p_m_Pos_34, p_m_Pos_34);
+            PSVECAdd(&a, p_m_Pos, p_m_Pos);
             ++pSeq;
             ++v40;
           }
@@ -548,7 +546,7 @@ void __usercall SetEsp(cEspgen *pGen@<ecx>)
 // 1.1.0 FO: 0x002092E0 | RVA: 0x00209EE0 | VA: 0x00609EE0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl espgen01_Move00(cEspgen *pEspgen)
+void espgen01_Move00(cEspgen *pEspgen)
 {
   SetEsp(pEspgen);
   pEspgen->Rno0_14 = 1;
@@ -560,7 +558,7 @@ void __cdecl espgen01_Move00(cEspgen *pEspgen)
 // 1.1.0 FO: 0x00209300 | RVA: 0x00209F00 | VA: 0x00609F00 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl espgen01_Move01(cEspgen *pEspgen)
+void espgen01_Move01(cEspgen *pEspgen)
 {
   SetEsp(pEspgen);
 }
@@ -571,7 +569,7 @@ void __cdecl espgen01_Move01(cEspgen *pEspgen)
 // 1.1.0 FO: 0x00209310 | RVA: 0x00209F10 | VA: 0x00609F10 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl Espgen01_Move(cEspgen *pEspgen)
+void Espgen01_Move(cEspgen *pEspgen)
 {
   Espgen01MoveTbl_831[pEspgen->Rno0_14](pEspgen);
 }
@@ -587,6 +585,4 @@ void dynInit_flt_858450_plusPi_6FD530()
 {
   flt_858450 = flt_8036CC + 3.141592741012573;
 }
-// 8036CC: using guessed type float flt_8036CC;
-// 858450: using guessed type float flt_858450;
 

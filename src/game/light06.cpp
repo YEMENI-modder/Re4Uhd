@@ -10,17 +10,17 @@
 // 1.1.0 FO: 0x00250DC0 | RVA: 0x002519C0 | VA: 0x006519C0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl Light06_Move(cLight *pLi)
+void Light06_Move(cLight *pLi)
 {
-  double v2; // st7
-  bool v3; // c0
-  double v4; // st7
-  bool v5; // c0
-  bool v6; // c3
-  cLight *g; // edx
-  int b; // edx
-  float pLia; // [esp+Ch] [ebp+8h]
-  cLight *pLib; // [esp+Ch] [ebp+8h]
+  double pLia2;
+  bool flag;
+  double v4;
+  bool flag2;
+  bool flag3;
+  cLight *g;
+  int b;
+  float pLia;
+  cLight *pLib;
 
   if ( !pLi->Rno0_138 )
   {
@@ -28,21 +28,21 @@ void __cdecl Light06_Move(cLight *pLi)
     pLi->Rno0_138 = 1;
 LABEL_5:
     pLia = pG->deltaTime_70 * pLi->MoveFree_78.Lit06.m_Speed + pLi->MoveFree_78.Lit06.m_Fade;
-    v2 = pLia;
+    pLia2 = pLia;
     pLi->MoveFree_78.Lit06.m_Fade = pLia;
     if ( pLi->MoveFree_78.Lit06.m_Speed <= 0.0 )
     {
-      v5 = v2 > 0.0;
-      v6 = 0.0 == v2;
+      flag2 = pLia2 > 0.0;
+      flag3 = 0.0 == pLia2;
       v4 = 0.0;
-      if ( v5 || v6 )
+      if ( flag2 || flag3 )
         goto LABEL_9;
     }
     else
     {
-      v3 = v2 > 1.0;
+      flag = pLia2 > 1.0;
       v4 = 1.0;
-      if ( !v3 )
+      if ( !flag )
       {
 LABEL_9:
         g = (cLight *)pLi->Col_20.g;

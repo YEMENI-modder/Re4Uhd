@@ -24,16 +24,17 @@ int g_mouseCursorPosY; // weak | EXE VA 0x00C6347C (1.1.0: 0x00C66CFC) VERIFIED
 // FO: 0x0028C0E0 | RVA: 0x0028CCE0 | VA: 0x0068CCE0 | address: VERIFIED
 // 1.1.0 FO: 0x0028C360 | RVA: 0x0028CF60 | VA: 0x0068CF60 | code: same
 // address taken by: InitializeCEmObject
+// call: __stdcall
 //======================================================================
-int __stdcall CEmDetectJoystickAxes(int deviceInfo, _BYTE *cEmObject)
+int CEmDetectJoystickAxes(int deviceInfo, uint8_t *cEmObject)
 {
-  _DWORD *guidPtr; // edi
-  int v3; // eax
-  bool v4; // zf
-  int result; // eax
+  uint32_t *guidPtr;
+  int v3;
+  bool flag;
+  int result;
 
-  guidPtr = (_DWORD *)(deviceInfo + 4);
-  if ( CompareQuadWordArrays((_DWORD *)(deviceInfo + 4), &CLSID_GUID_XAxis) )
+  guidPtr = (uint32_t *)(deviceInfo + 4);
+  if ( CompareQuadWordArrays((uint32_t *)(deviceInfo + 4), &CLSID_GUID_XAxis) )
     cEmObject[0x1A4] = 1;
   if ( CompareQuadWordArrays(guidPtr, &CLSID_GUID_YAxis) )
     cEmObject[0x1A5] = 1;
@@ -48,8 +49,8 @@ int __stdcall CEmDetectJoystickAxes(int deviceInfo, _BYTE *cEmObject)
   if ( CompareQuadWordArrays(guidPtr, &CLSID_GUID_Slider) )
   {
     v3 = dword_866CD4;
-    v4 = dword_866CD4++ == 0;
-    if ( v4 )
+    flag = dword_866CD4++ == 0;
+    if ( flag )
     {
       cEmObject[0x1AA] = 1;
     }
@@ -58,57 +59,57 @@ int __stdcall CEmDetectJoystickAxes(int deviceInfo, _BYTE *cEmObject)
       cEmObject[0x1AB] = 1;
     }
   }
-  v4 = CompareQuadWordArrays(guidPtr, &CLSID_GUID_POV) == 0;
+  flag = CompareQuadWordArrays(guidPtr, &CLSID_GUID_POV) == 0;
   result = 1;
-  if ( !v4 )
+  if ( !flag )
     cEmObject[0x1AC] = 1;
   return result;
 }
-// 866CD4: using guessed type int dword_866CD4;
 
 //======================================================================
 // ReadInputDeviceState
 // FO: 0x0028C220 | RVA: 0x0028CE20 | VA: 0x0068CE20 | address: VERIFIED
 // 1.1.0 FO: 0x0028C4A0 | RVA: 0x0028D0A0 | VA: 0x0068D0A0 | code: same
 // called by: ProcessInputDeviceState
+// call: __thiscall
 //======================================================================
-int __thiscall ReadInputDeviceState(_DWORD *this)
+int ReadInputDeviceState(uint32_t *this)
 {
-  _DWORD *dataBuffer; // edi
-  int devicePtr; // eax
-  int v4; // eax
+  uint32_t *dataBuffer;
+  int devicePtr;
+  int v4;
 
   dataBuffer = this + 0x25;
   memset(this + 0x25, 0, 0x110u);
   devicePtr = this[0x24];
   if ( !devicePtr )
     return 0x48F;
-  v4 = (*(int (__stdcall **)(int, int, _DWORD *))(*(_DWORD *)devicePtr + 0x24))(devicePtr, 0x110, dataBuffer);
+  v4 = (*(int (__stdcall **)(int, int, uint32_t *))(*(uint32_t *)devicePtr + 0x24))(devicePtr, 0x110, dataBuffer);
   if ( v4 < 0 )
   {
     if ( v4 != 0x8007000C )
     {
       if ( v4 != 0x8007001E )
       {
-        (*(void (__stdcall **)(_DWORD))(*(_DWORD *)this[0x24] + 0x20))(this[0x24]);
-        (*(void (__stdcall **)(_DWORD))(*(_DWORD *)this[0x24] + 8))(this[0x24]);
+        (*(void (__stdcall **)(uint32_t))(*(uint32_t *)this[0x24] + 0x20))(this[0x24]);
+        (*(void (__stdcall **)(uint32_t))(*(uint32_t *)this[0x24] + 8))(this[0x24]);
         this[0x24] = 0;
         OSReport("----------- Other");
         return 0x48F;
       }
       OSReport("---------------Input lost\n");
-      (*(void (__stdcall **)(_DWORD))(*(_DWORD *)this[0x24] + 0x20))(this[0x24]);
-      (*(void (__stdcall **)(_DWORD))(*(_DWORD *)this[0x24] + 8))(this[0x24]);
+      (*(void (__stdcall **)(uint32_t))(*(uint32_t *)this[0x24] + 0x20))(this[0x24]);
+      (*(void (__stdcall **)(uint32_t))(*(uint32_t *)this[0x24] + 8))(this[0x24]);
       this[0x24] = 0;
       return 0x48F;
     }
     OSReport("----------- Not aquired\n");
-    if ( (*(int (__stdcall **)(_DWORD))(*(_DWORD *)this[0x24] + 0x1C))(this[0x24]) < 0 )
+    if ( (*(int (__stdcall **)(uint32_t))(*(uint32_t *)this[0x24] + 0x1C))(this[0x24]) < 0 )
     {
       OSReport("----------- Not connected\n");
       return 0x48F;
     }
-    (*(void (__stdcall **)(_DWORD, int, _DWORD *))(*(_DWORD *)this[0x24] + 0x24))(this[0x24], 0x110, dataBuffer);
+    (*(void (__stdcall **)(uint32_t, int, uint32_t *))(*(uint32_t *)this[0x24] + 0x24))(this[0x24], 0x110, dataBuffer);
   }
   return 0;
 }
@@ -118,40 +119,41 @@ int __thiscall ReadInputDeviceState(_DWORD *this)
 // FO: 0x0028C380 | RVA: 0x0028CF80 | VA: 0x0068CF80 | address: VERIFIED
 // 1.1.0 FO: 0x0028C600 | RVA: 0x0028D200 | VA: 0x0068D200 | code: same
 // called by: ProcessInputDeviceState
+// call: __thiscall
 //======================================================================
-void __thiscall CEmUpdatePositionBounds(_DWORD *this)
+void CEmUpdatePositionBounds(uint32_t *this)
 {
-  int v1; // eax
-  int v2; // edx
-  int posX; // esi
-  int v4; // eax
-  int v5; // edx
-  int posY; // esi
-  int v7; // eax
-  int v8; // edx
-  int posZ; // esi
-  int v10; // eax
-  int v11; // edx
-  int v12; // esi
-  int v13; // eax
-  int v14; // edx
-  int v15; // esi
-  int v16; // eax
-  int v17; // edx
-  int v18; // esi
-  int v19; // eax
-  int v20; // edx
-  int v21; // esi
-  int v22; // eax
-  int v23; // edx
-  int v24; // edx
-  int v25; // eax
-  int v26; // eax
-  int v27; // edx
-  int v28; // eax
-  int v29; // edx
+  int v1;
+  int v2;
+  int posX;
+  int v4;
+  int v5;
+  int posY;
+  int v7;
+  int v8;
+  int posZ;
+  int v10;
+  int v11;
+  int v12;
+  int v13;
+  int v14;
+  int v15;
+  int v16;
+  int v17;
+  int v18;
+  int v19;
+  int v20;
+  int v21;
+  int v22;
+  int v23;
+  int v24;
+  int v25;
+  int v26;
+  int v27;
+  int v28;
+  int v29;
 
-  if ( *((_BYTE *)this + 0x1A4) && (int)abs32(*this - 0x7FFF) > 0x3332 )
+  if ( *((uint8_t *)this + 0x1A4) && (int)abs32(*this - 0x7FFF) > 0x3332 )
   {
     if ( (int)*this <= 0x7FFF )
     {
@@ -166,7 +168,7 @@ void __thiscall CEmUpdatePositionBounds(_DWORD *this)
       this[0xA] = v1;
     }
   }
-  if ( *((_BYTE *)this + 0x1A5) )
+  if ( *((uint8_t *)this + 0x1A5) )
   {
     posX = this[1];
     if ( (int)abs32(posX - 0x7FFF) > 0x3332 )
@@ -185,7 +187,7 @@ void __thiscall CEmUpdatePositionBounds(_DWORD *this)
       }
     }
   }
-  if ( *((_BYTE *)this + 0x1A6) )
+  if ( *((uint8_t *)this + 0x1A6) )
   {
     posY = this[2];
     if ( (int)abs32(posY - 0x7FFF) > 0x3332 )
@@ -204,7 +206,7 @@ void __thiscall CEmUpdatePositionBounds(_DWORD *this)
       }
     }
   }
-  if ( *((_BYTE *)this + 0x1A7) )
+  if ( *((uint8_t *)this + 0x1A7) )
   {
     posZ = this[3];
     if ( (int)abs32(posZ - 0x7FFF) > 0x3332 )
@@ -223,7 +225,7 @@ void __thiscall CEmUpdatePositionBounds(_DWORD *this)
       }
     }
   }
-  if ( *((_BYTE *)this + 0x1A8) )
+  if ( *((uint8_t *)this + 0x1A8) )
   {
     v12 = this[4];
     if ( (int)abs32(v12 - 0x7FFF) > 0x3332 )
@@ -242,7 +244,7 @@ void __thiscall CEmUpdatePositionBounds(_DWORD *this)
       }
     }
   }
-  if ( *((_BYTE *)this + 0x1A9) )
+  if ( *((uint8_t *)this + 0x1A9) )
   {
     v15 = this[5];
     if ( (int)abs32(v15 - 0x7FFF) > 0x3332 )
@@ -261,7 +263,7 @@ void __thiscall CEmUpdatePositionBounds(_DWORD *this)
       }
     }
   }
-  if ( *((_BYTE *)this + 0x1AA) )
+  if ( *((uint8_t *)this + 0x1AA) )
   {
     v18 = this[6];
     if ( (int)abs32(v18 - 0x7FFF) > 0x3332 )
@@ -280,7 +282,7 @@ void __thiscall CEmUpdatePositionBounds(_DWORD *this)
       }
     }
   }
-  if ( *((_BYTE *)this + 0x1AB) )
+  if ( *((uint8_t *)this + 0x1AB) )
   {
     v21 = this[7];
     if ( (int)abs32(v21 - 0x7FFF) > 0x3332 )
@@ -299,7 +301,7 @@ void __thiscall CEmUpdatePositionBounds(_DWORD *this)
       }
     }
   }
-  if ( *((_BYTE *)this + 0x1AC) )
+  if ( *((uint8_t *)this + 0x1AC) )
   {
     v24 = this[8];
     if ( v24 != 0xFFFFFFFF )
@@ -341,8 +343,9 @@ void __thiscall CEmUpdatePositionBounds(_DWORD *this)
 // FO: 0x0028C680 | RVA: 0x0028D280 | VA: 0x0068D280 | address: VERIFIED
 // 1.1.0 FO: 0x0028C900 | RVA: 0x0028D500 | VA: 0x0068D500 | code: same
 // called by: PadDebugDump_563CD0, PadRead
+// call: __thiscall
 //======================================================================
-void __thiscall cEm_CopyData(const void *pSrcObject, void *pDestBuffer)
+void cEm_CopyData(const void *pSrcObject, void *pDestBuffer)
 {
   qmemcpy(pDestBuffer, pSrcObject, 0x48u);
 }
@@ -353,8 +356,9 @@ void __thiscall cEm_CopyData(const void *pSrcObject, void *pDestBuffer)
 // 1.1.0 FO: 0x0028C920 | RVA: 0x0028D520 | VA: 0x0068D520 | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall wrap_qmemcpy_28D2A0(int this, void *a2)
+void wrap_qmemcpy_28D2A0(int this, void *a2)
 {
   qmemcpy(a2, (const void *)(this + 0x48), 0x48u);
 }
@@ -365,8 +369,9 @@ void __thiscall wrap_qmemcpy_28D2A0(int this, void *a2)
 // 1.1.0 FO: 0x0028C940 | RVA: 0x0028D540 | VA: 0x0068D540 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall clear2Fields_28D2C0(_DWORD *this)
+int clear2Fields_28D2C0(uint32_t *this)
 {
   *(this + 0xA) = 0;
   *(this + 0xB) = 0;
@@ -379,8 +384,9 @@ int __thiscall clear2Fields_28D2C0(_DWORD *this)
 // 1.1.0 FO: 0x0028C950 | RVA: 0x0028D550 | VA: 0x0068D550 | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void *__thiscall wrap_memset_28D2D0(void *this)
+void *wrap_memset_28D2D0(void *this)
 {
   return memset(this, 0, 0x48u);
 }
@@ -390,13 +396,14 @@ void *__thiscall wrap_memset_28D2D0(void *this)
 // FO: 0x0028C6F0 | RVA: 0x0028D2F0 | VA: 0x0068D2F0 | address: VERIFIED
 // 1.1.0 FO: 0x0028C970 | RVA: 0x0028D570 | VA: 0x0068D570 | code: same
 // called by: FormatGuidString
+// call: __thiscall
 //======================================================================
-void __thiscall CEmGetDeviceCapabilities(_DWORD **cEmObject, _DWORD *capabilitiesBuffer)
+void CEmGetDeviceCapabilities(uint32_t **cEmObject, uint32_t *capabilitiesBuffer)
 {
   if ( cEmObject[0x24] )
   {
     *capabilitiesBuffer = 0x244;
-    if ( (*(int (__stdcall **)(_DWORD *, _DWORD *))(*cEmObject[0x24] + 0x3C))(cEmObject[0x24], capabilitiesBuffer) < 0 )
+    if ( (*(int (__stdcall **)(uint32_t *, uint32_t *))(*cEmObject[0x24] + 0x3C))(cEmObject[0x24], capabilitiesBuffer) < 0 )
       memset(capabilitiesBuffer, 0, 0x244u);
   }
 }
@@ -407,21 +414,22 @@ void __thiscall CEmGetDeviceCapabilities(_DWORD **cEmObject, _DWORD *capabilitie
 // 1.1.0 FO: 0x0028C9C0 | RVA: 0x0028D5C0 | VA: 0x0068D5C0 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall sub_28D340(_DWORD *this, _DWORD *a2)
+uint32_t *sub_28D340(uint32_t *this, uint32_t *a2)
 {
-  int v3; // esi
-  int v4; // eax
-  int v5; // ecx
-  int v6; // edx
-  _DWORD v8[145]; // [esp+8h] [ebp-248h] BYREF
+  int v3;
+  int v4;
+  int v5;
+  int v6;
+  uint32_t v8[145];
 
   memset(v8, 0, sizeof(v8));
   if ( *(this + 0x24) )
   {
     v3 = *(this + 0x24);
     v8[0] = 0x244;
-    if ( (*(int (__stdcall **)(int, _DWORD *))(*(_DWORD *)v3 + 0x3C))(v3, v8) < 0 )
+    if ( (*(int (__stdcall **)(int, uint32_t *))(*(uint32_t *)v3 + 0x3C))(v3, v8) < 0 )
       memset(v8, 0, sizeof(v8));
   }
   v4 = v8[2];
@@ -440,18 +448,19 @@ _DWORD *__thiscall sub_28D340(_DWORD *this, _DWORD *a2)
 // 1.1.0 FO: 0x0028CAA0 | RVA: 0x0028D6A0 | VA: 0x0068D6A0 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void *__thiscall call_strlen_28D420(_DWORD *this, void *a2)
+void *call_strlen_28D420(uint32_t *this, void *a2)
 {
-  int v3; // esi
-  _DWORD v5[145]; // [esp+8h] [ebp-248h] BYREF
+  int v3;
+  uint32_t v5[145];
 
   memset(v5, 0, sizeof(v5));
   if ( *(this + 0x24) )
   {
     v3 = *(this + 0x24);
     v5[0] = 0x244;
-    if ( (*(int (__stdcall **)(int, _DWORD *))(*(_DWORD *)v3 + 0x3C))(v3, v5) < 0 )
+    if ( (*(int (__stdcall **)(int, uint32_t *))(*(uint32_t *)v3 + 0x3C))(v3, v5) < 0 )
       memset(v5, 0, sizeof(v5));
   }
   return memcpy(a2, &v5[0x4B], strlen((const char *)&v5[0x4B]));
@@ -468,7 +477,6 @@ char GetGlobalByte()
 {
   return byte_866C30;
 }
-// 866C30: using guessed type char byte_866C30;
 
 //======================================================================
 // sub_28D510
@@ -498,7 +506,7 @@ int __thiscall sub_28D510(_DWORD **this, int a2)
 //======================================================================
 int SafeStringFormat(char *Buffer, char *Format, ...)
 {
-  va_list ArgList; // [esp+10h] [ebp+10h] BYREF
+  va_list ArgList;
 
   va_start(ArgList, Format);
   return vsprintf_s(Buffer, 0x104u, Format, ArgList);
@@ -509,16 +517,17 @@ int SafeStringFormat(char *Buffer, char *Format, ...)
 // FO: 0x0028C990 | RVA: 0x0028D590 | VA: 0x0068D590 | address: VERIFIED
 // 1.1.0 FO: 0x0028CC10 | RVA: 0x0028D810 | VA: 0x0068D810 | code: same
 // called by: PadDebugDump_563CD0, cQloc::PadDInputRead, cQloc::PadRelease
+// call: __thiscall
 //======================================================================
-int __thiscall CEmReleaseDevice(_DWORD *cEmObject)
+int CEmReleaseDevice(uint32_t *cEmObject)
 {
-  int result; // eax
+  int result;
 
   result = *(cEmObject + 0x24);
   if ( result )
   {
-    (*(void (__stdcall **)(int))(*(_DWORD *)result + 0x20))(result);
-    result = (*(int (__stdcall **)(_DWORD))(*(_DWORD *)*(cEmObject + 0x24) + 8))(*(cEmObject + 0x24));
+    (*(void (__stdcall **)(int))(*(uint32_t *)result + 0x20))(result);
+    result = (*(int (__stdcall **)(uint32_t))(*(uint32_t *)*(cEmObject + 0x24) + 8))(*(cEmObject + 0x24));
     *(cEmObject + 0x24) = 0;
   }
   return result;
@@ -529,8 +538,9 @@ int __thiscall CEmReleaseDevice(_DWORD *cEmObject)
 // FO: 0x0028C9D0 | RVA: 0x0028D5D0 | VA: 0x0068D5D0 | address: VERIFIED
 // 1.1.0 FO: 0x0028CC50 | RVA: 0x0028D850 | VA: 0x0068D850 | code: same
 // called by: PadDInputInitInstance
+// call: __thiscall
 //======================================================================
-char __thiscall InitializeCEmObject(cEm *cEmObject)
+char InitializeCEmObject(cEm *cEmObject)
 {
   memset(cEmObject, 0, 0x48u);
   memset(cEmObject, 0, 0x48u);
@@ -539,7 +549,7 @@ char __thiscall InitializeCEmObject(cEm *cEmObject)
   cEmObject->LightInfo_164.pLight_30[4] = 0;
   cEmObject->LightInfo_164.pLight_30[5] = 0;
   LOBYTE(cEmObject->LightInfo_164.pLight_30[6]) = 0;
-  (*(void (__stdcall **)(_DWORD, int (__stdcall *)(int, _BYTE *), cEm *, _DWORD))(*(_DWORD *)LODWORD(cEmObject->world_old2_88.z)
+  (*(void (__stdcall **)(uint32_t, int (__stdcall *)(int, uint8_t *), cEm *, uint32_t))(*(uint32_t *)LODWORD(cEmObject->world_old2_88.z)
                                                                                 + 0x10))(
     LODWORD(cEmObject->world_old2_88.z),
     CEmDetectJoystickAxes,
@@ -553,24 +563,25 @@ char __thiscall InitializeCEmObject(cEm *cEmObject)
 // FO: 0x0028CA50 | RVA: 0x0028D650 | VA: 0x0068D650 | address: VERIFIED
 // 1.1.0 FO: 0x0028CCD0 | RVA: 0x0028D8D0 | VA: 0x0068D8D0 | code: same
 // called by: CEmGetInputState, cQloc::PadDInputRead
+// call: __thiscall
 //======================================================================
-char __thiscall ProcessInputDeviceState(_DWORD *this)
+char ProcessInputDeviceState(uint32_t *this)
 {
-  int v2; // esi
-  int InputDeviceState; // eax
-  int v5; // edi
-  int v6; // eax
-  int v7; // eax
-  char v8; // cl
-  int v9; // eax
-  int v10; // ecx
-  int v11; // edx
-  int v12; // esi
-  int v13; // ebx
-  int v14; // eax
-  char v15; // cl
-  _DWORD v16[145]; // [esp+Ch] [ebp-34Ch] BYREF
-  char Buffer[260]; // [esp+250h] [ebp-108h] BYREF
+  int v2;
+  int InputDeviceState;
+  int v5;
+  int v6;
+  int v7;
+  char v8;
+  int v9;
+  int v10;
+  int v11;
+  int v12;
+  int v13;
+  int v14;
+  char v15;
+  uint32_t v16[145];
+  char Buffer[260];
 
   qmemcpy(this + 0x12, this, 0x48u);
   v2 = 0;
@@ -610,7 +621,7 @@ char __thiscall ProcessInputDeviceState(_DWORD *this)
         if ( v6 )
         {
           v16[0] = 0x244;
-          if ( (*(int (__stdcall **)(int, _DWORD *))(*(_DWORD *)v6 + 0x3C))(v6, v16) < 0 )
+          if ( (*(int (__stdcall **)(int, uint32_t *))(*(uint32_t *)v6 + 0x3C))(v6, v16) < 0 )
             memset(v16, 0, sizeof(v16));
         }
         SafeStringFormat(
@@ -634,29 +645,29 @@ char __thiscall ProcessInputDeviceState(_DWORD *this)
           byte_866C38[v7++] = v8;
         }
         while ( v8 );
-        *((_QWORD *)this + 5) |= 1LL << v2;
+        *((uint64_t *)this + 5) |= 1LL << v2;
       }
       ++v2;
       --v5;
     }
     while ( v5 );
-    if ( *((_BYTE *)this + 0x1A4) )
+    if ( *((uint8_t *)this + 0x1A4) )
       *this = *(this + 0x25);
-    if ( *((_BYTE *)this + 0x1A5) )
+    if ( *((uint8_t *)this + 0x1A5) )
       *(this + 1) = *(this + 0x26);
-    if ( *((_BYTE *)this + 0x1A6) )
+    if ( *((uint8_t *)this + 0x1A6) )
       *(this + 2) = *(this + 0x27);
-    if ( *((_BYTE *)this + 0x1A7) )
+    if ( *((uint8_t *)this + 0x1A7) )
       *(this + 3) = *(this + 0x28);
-    if ( *((_BYTE *)this + 0x1A8) )
+    if ( *((uint8_t *)this + 0x1A8) )
       *(this + 4) = *(this + 0x29);
-    if ( *((_BYTE *)this + 0x1A9) )
+    if ( *((uint8_t *)this + 0x1A9) )
       *(this + 5) = *(this + 0x2A);
-    if ( *((_BYTE *)this + 0x1AA) )
+    if ( *((uint8_t *)this + 0x1AA) )
       *(this + 6) = *(this + 0x2B);
-    if ( *((_BYTE *)this + 0x1AB) )
+    if ( *((uint8_t *)this + 0x1AB) )
       *(this + 7) = *(this + 0x2C);
-    if ( *((_BYTE *)this + 0x1AC) )
+    if ( *((uint8_t *)this + 0x1AC) )
       *(this + 8) = *(this + 0x2D);
     CEmUpdatePositionBounds(this);
     v9 = *(this + 0xA);
@@ -675,7 +686,7 @@ char __thiscall ProcessInputDeviceState(_DWORD *this)
       if ( v13 )
       {
         v16[0] = 0x244;
-        if ( (*(int (__stdcall **)(int, _DWORD *))(*(_DWORD *)v13 + 0x3C))(v13, v16) < 0 )
+        if ( (*(int (__stdcall **)(int, uint32_t *))(*(uint32_t *)v13 + 0x3C))(v13, v16) < 0 )
           memset(v16, 0, sizeof(v16));
       }
       SafeStringFormat(
@@ -703,15 +714,15 @@ char __thiscall ProcessInputDeviceState(_DWORD *this)
     return 1;
   }
 }
-// 866C30: using guessed type char byte_866C30;
 
 //======================================================================
 // CEmGetInputState
 // FO: 0x0028CED0 | RVA: 0x0028DAD0 | VA: 0x0068DAD0 | address: VERIFIED
 // 1.1.0 FO: 0x0028D150 | RVA: 0x0028DD50 | VA: 0x0068DD50 | code: same
 // called by: cQloc::a_966210
+// call: __thiscall
 //======================================================================
-__int64 __thiscall CEmGetInputState(_QWORD *cEmObject)
+int64_t CEmGetInputState(uint64_t *cEmObject)
 {
   ProcessInputDeviceState(cEmObject);
   return *(cEmObject + 6) & *(cEmObject + 0x10);
@@ -721,8 +732,9 @@ __int64 __thiscall CEmGetInputState(_QWORD *cEmObject)
 // std::string::append
 // FO: 0x0028CF00 | RVA: 0x0028DB00 | VA: 0x0068DB00 | address: VERIFIED
 // 1.1.0 FO: 0x0028D180 | RVA: 0x0028DD80 | VA: 0x0068DD80 | code: same
+// call: __thiscall
 //======================================================================
-const void **__thiscall std::string::append(_DWORD *this, wchar_t *Src)
+const void **std::string::append(uint32_t *this, wchar_t *Src)
 {
   return std::wstring::assign(this, Src, strlen((const char *)Src));
 }
@@ -732,18 +744,19 @@ const void **__thiscall std::string::append(_DWORD *this, wchar_t *Src)
 // FO: 0x0028CF30 | RVA: 0x0028DB30 | VA: 0x0068DB30 | address: VERIFIED
 // 1.1.0 FO: 0x0028D1B0 | RVA: 0x0028DDB0 | VA: 0x0068DDB0 | code: same
 // called by: controller_menu
+// call: __thiscall
 //======================================================================
-int *__thiscall CEmGetDeviceName(_DWORD *cEmObject, _DWORD *outputString)
+int *CEmGetDeviceName(uint32_t *cEmObject, uint32_t *outputString)
 {
-  int v3; // esi
-  _DWORD deviceBuffer[145]; // [esp+8h] [ebp-248h] BYREF
+  int v3;
+  uint32_t deviceBuffer[145];
 
   memset(deviceBuffer, 0, sizeof(deviceBuffer));
   if ( *(cEmObject + 0x24) )
   {
     v3 = *(cEmObject + 0x24);
     deviceBuffer[0] = 0x244;
-    if ( (*(int (__stdcall **)(int, _DWORD *))(*(_DWORD *)v3 + 0x3C))(v3, deviceBuffer) < 0 )
+    if ( (*(int (__stdcall **)(int, uint32_t *))(*(uint32_t *)v3 + 0x3C))(v3, deviceBuffer) < 0 )
       memset(deviceBuffer, 0, sizeof(deviceBuffer));
   }
   std::wstring::assign(outputString, &deviceBuffer[0x4B], strlen((const char *)&deviceBuffer[0x4B]));
@@ -759,8 +772,8 @@ int *__thiscall CEmGetDeviceName(_DWORD *cEmObject, _DWORD *outputString)
 //======================================================================
 void GX_SetOrthoMatrix()
 {
-  float projMatrix[4][4]; // [esp+18h] [ebp-74h] BYREF
-  float identityMatrix[3][4]; // [esp+58h] [ebp-34h] BYREF
+  float projMatrix[4][4];
+  float identityMatrix[3][4];
 
   C_MTXOrtho(projMatrix, 0.0, 384.0, 0.0, 512.0, 0.0, -100.0);
   GXSetProjection(projMatrix, (GXProjectionType)1);
@@ -774,8 +787,9 @@ void GX_SetOrthoMatrix()
 // FO: 0x002A52D0 | RVA: 0x002A5ED0 | VA: 0x006A5ED0 | address: VERIFIED
 // 1.1.0 FO: 0x002A55F0 | RVA: 0x002A61F0 | VA: 0x006A61F0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall get_dword_this_88_2A61F0(_DWORD *this)
+int get_dword_this_88_2A61F0(uint32_t *this)
 {
   return *(this + 0x22);
 }
@@ -785,8 +799,9 @@ int __thiscall get_dword_this_88_2A61F0(_DWORD *this)
 // FO: 0x002A52E0 | RVA: 0x002A5EE0 | VA: 0x006A5EE0 | address: VERIFIED
 // 1.1.0 FO: 0x002A5600 | RVA: 0x002A6200 | VA: 0x006A6200 | code: same
 // called by: cQloc::PadDInputInit
+// call: __thiscall
 //======================================================================
-cQlocMouse *__thiscall cQlocMouse::cQlocMouse_this(cQlocMouse *this)
+cQlocMouse *cQlocMouse::cQlocMouse_this(cQlocMouse *this)
 {
   return this;
 }
@@ -797,11 +812,12 @@ cQlocMouse *__thiscall cQlocMouse::cQlocMouse_this(cQlocMouse *this)
 // 1.1.0 FO: 0x002A5610 | RVA: 0x002A6210 | VA: 0x006A6210 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall copy1Fields_2A5EF0(int this, int a2)
+uint32_t *copy1Fields_2A5EF0(int this, int a2)
 {
-  *(_DWORD *)(this + 0x60) = a2;
-  return (_DWORD *)this;
+  *(uint32_t *)(this + 0x60) = a2;
+  return (uint32_t *)this;
 }
 
 //======================================================================
@@ -809,17 +825,18 @@ _DWORD *__thiscall copy1Fields_2A5EF0(int this, int a2)
 // FO: 0x002A5320 | RVA: 0x002A5F20 | VA: 0x006A5F20 | address: VERIFIED
 // 1.1.0 FO: 0x002A5640 | RVA: 0x002A6240 | VA: 0x006A6240 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall cQlocMouse::a_6A6240(cQlocMouse *this)
+int cQlocMouse::a_6A6240(cQlocMouse *this)
 {
   memset(this, 0, 0x30u);
   memset(&this->prevState_30, 0, sizeof(this->prevState_30));
   this->mouseState_64.lX = 0;
   this->mouseState_64.lY = 0;
   this->mouseState_64.lZ = 0;
-  *(_DWORD *)this->mouseState_64.rgbButtons = 0;
+  *(uint32_t *)this->mouseState_64.rgbButtons = 0;
   this->field_74 = 0;
-  *(_WORD *)&this->deviceNeedsInit_79 = 0;
+  *(uint16_t *)&this->deviceNeedsInit_79 = 0;
   return 1;
 }
 
@@ -828,10 +845,11 @@ int __thiscall cQlocMouse::a_6A6240(cQlocMouse *this)
 // FO: 0x002A5370 | RVA: 0x002A5F70 | VA: 0x006A5F70 | address: VERIFIED
 // 1.1.0 FO: 0x002A5690 | RVA: 0x002A6290 | VA: 0x006A6290 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-ULONG __thiscall cQlocMouse::DeviceRelease(cQlocMouse *this)
+ULONG cQlocMouse::DeviceRelease(cQlocMouse *this)
 {
-  ULONG result; // eax
+  ULONG result;
 
   if ( this->dinput_device_60 )
     return this->dinput_device_60->lpVtbl->Release(this->dinput_device_60);
@@ -843,10 +861,11 @@ ULONG __thiscall cQlocMouse::DeviceRelease(cQlocMouse *this)
 // FO: 0x002A5390 | RVA: 0x002A5F90 | VA: 0x006A5F90 | address: VERIFIED
 // 1.1.0 FO: 0x002A56B0 | RVA: 0x002A62B0 | VA: 0x006A62B0 | code: same
 // called by: PadRead, cQloc::CopyStateMouse, cQloc::PadDInputRead, cQloc::a_964490
+// call: __thiscall
 //======================================================================
-void __thiscall cQlocMouse::CopyState(cQlocMouse *this, cQlocMouseState *a2)
+void cQlocMouse::CopyState(cQlocMouse *this, cQlocMouseState *qlocMouseState)
 {
-  qmemcpy(a2, this, sizeof(cQlocMouseState));
+  qmemcpy(qlocMouseState, this, sizeof(cQlocMouseState));
 }
 
 //======================================================================
@@ -854,10 +873,11 @@ void __thiscall cQlocMouse::CopyState(cQlocMouse *this, cQlocMouseState *a2)
 // FO: 0x002A53B0 | RVA: 0x002A5FB0 | VA: 0x006A5FB0 | address: VERIFIED
 // 1.1.0 FO: 0x002A56D0 | RVA: 0x002A62D0 | VA: 0x006A62D0 | code: same
 // called by: PadRead, cQloc::CopyMousePrevState
+// call: __thiscall
 //======================================================================
-void __thiscall cQlocMouse::CopyPrevState(cQlocMouse *this, cQlocMouseState *a2)
+void cQlocMouse::CopyPrevState(cQlocMouse *this, cQlocMouseState *qlocMouseState)
 {
-  qmemcpy(a2, &this->prevState_30, sizeof(cQlocMouseState));
+  qmemcpy(qlocMouseState, &this->prevState_30, sizeof(cQlocMouseState));
 }
 
 //======================================================================
@@ -876,8 +896,9 @@ int FALSE_2A62F0()
 // FO: 0x002A53E0 | RVA: 0x002A5FE0 | VA: 0x006A5FE0 | address: VERIFIED
 // 1.1.0 FO: 0x002A5700 | RVA: 0x002A6300 | VA: 0x006A6300 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cQlocMouse::DeviceInfo(cQlocMouse *this, struct DIDEVICEINSTANCEA *a2)
+void cQlocMouse::DeviceInfo(cQlocMouse *this, struct DIDEVICEINSTANCEA *a2)
 {
   if ( this->dinput_device_60 )
   {
@@ -892,30 +913,31 @@ void __thiscall cQlocMouse::DeviceInfo(cQlocMouse *this, struct DIDEVICEINSTANCE
 // FO: 0x002A5430 | RVA: 0x002A6030 | VA: 0x006A6030 | address: VERIFIED
 // 1.1.0 FO: 0x002A5750 | RVA: 0x002A6350 | VA: 0x006A6350 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cQlocMouse::DeviceGuid(cQlocMouse *this, GUID *a2)
+void cQlocMouse::DeviceGuid(cQlocMouse *this, GUID *a2)
 {
-  IDirectInputDevice8A *dinput_device_60; // esi
-  int v4; // eax
-  int v5; // ecx
-  int v6; // edx
-  DIDEVICEINSTANCEA v7; // [esp+8h] [ebp-248h] BYREF
+  IDirectInputDevice8A *dinput_device;
+  int v4;
+  int v5;
+  int v6;
+  DIDEVICEINSTANCEA v7;
 
   memset(&v7, 0, sizeof(v7));
   if ( this->dinput_device_60 )
   {
-    dinput_device_60 = this->dinput_device_60;
+    dinput_device = this->dinput_device_60;
     v7.dwSize = 0x244;
-    if ( dinput_device_60->lpVtbl->GetDeviceInfo(dinput_device_60, &v7) < 0 )
+    if ( dinput_device->lpVtbl->GetDeviceInfo(dinput_device, &v7) < 0 )
       memset(&v7, 0, sizeof(v7));
   }
-  v4 = *(_DWORD *)&v7.guidInstance.Data2;
-  v5 = *(_DWORD *)v7.guidInstance.Data4;
+  v4 = *(uint32_t *)&v7.guidInstance.Data2;
+  v5 = *(uint32_t *)v7.guidInstance.Data4;
   a2->Data1 = v7.guidInstance.Data1;
-  v6 = *(_DWORD *)&v7.guidInstance.Data4[4];
-  *(_DWORD *)&a2->Data2 = v4;
-  *(_DWORD *)a2->Data4 = v5;
-  *(_DWORD *)&a2->Data4[4] = v6;
+  v6 = *(uint32_t *)&v7.guidInstance.Data4[4];
+  *(uint32_t *)&a2->Data2 = v4;
+  *(uint32_t *)a2->Data4 = v5;
+  *(uint32_t *)&a2->Data4[4] = v6;
 }
 
 //======================================================================
@@ -923,13 +945,14 @@ void __thiscall cQlocMouse::DeviceGuid(cQlocMouse *this, GUID *a2)
 // FO: 0x002A5500 | RVA: 0x002A6100 | VA: 0x006A6100 | address: VERIFIED
 // 1.1.0 FO: 0x002A5820 | RVA: 0x002A6420 | VA: 0x006A6420 | code: same
 // called by: cQloc::PadDInputRead
+// call: __thiscall
 //======================================================================
-void __thiscall cQlocMouse::a_6A6420(cQlocMouse *this)
+void cQlocMouse::a_6A6420(cQlocMouse *this)
 {
   this->mouseState_64.lX = 0;
   this->mouseState_64.lY = 0;
   this->mouseState_64.lZ = 0;
-  *(_DWORD *)this->mouseState_64.rgbButtons = 0;
+  *(uint32_t *)this->mouseState_64.rgbButtons = 0;
   this->field_74 = 0;
 }
 
@@ -938,39 +961,40 @@ void __thiscall cQlocMouse::a_6A6420(cQlocMouse *this)
 // FO: 0x002A5520 | RVA: 0x002A6120 | VA: 0x006A6120 | address: VERIFIED
 // 1.1.0 FO: 0x002A5840 | RVA: 0x002A6440 | VA: 0x006A6440 | code: same
 // called by: cQloc::a_964700
+// call: __m128 *__userpurge cQlocMouse::a_6A6440@<eax>(cQlocMouse *a1@<ecx>, int a2@<ebp>, __m128 *a3, float *a4)
 //======================================================================
-__m128 *__userpurge cQlocMouse::a_6A6440@<eax>(cQlocMouse *a1@<ecx>, int a2@<ebp>, __m128 *a3, float *a4)
+__m128 *cQlocMouse::a_6A6440(cQlocMouse *qlocMouse, int a2, __m128 *a3, float *a4)
 {
-  __m128 *v5; // eax
-  __m128 v6; // xmm0
-  __m128 v7; // xmm4
-  __m128 v9; // [esp-A0h] [ebp-ACh] BYREF
-  __m128 v10; // [esp-90h] [ebp-9Ch] BYREF
-  __m128 v11; // [esp-80h] [ebp-8Ch]
-  __m128 v12; // [esp-50h] [ebp-5Ch] BYREF
-  __m128 v13; // [esp-40h] [ebp-4Ch]
-  __m128 v14; // [esp-30h] [ebp-3Ch]
-  __m128 v15; // [esp-20h] [ebp-2Ch]
-  float v16; // [esp-4h] [ebp-10h]
-  int v17; // [esp+0h] [ebp-Ch]
-  void *v18; // [esp+4h] [ebp-8h]
-  void *retaddr; // [esp+Ch] [ebp+0h]
+  __m128 *transformReverseRet;
+  __m128 mmUnpackloPsRet;
+  __m128 mmAddPsRet;
+  __m128 v9;
+  __m128 v10;
+  __m128 v11;
+  __m128 v12;
+  __m128 v13;
+  __m128 v14;
+  __m128 v15;
+  float v16;
+  int v17;
+  void *retaddr2;
+  void *retaddr;
 
   v17 = a2;
-  v18 = retaddr;
+  retaddr2 = retaddr;
   v10 = (__m128)xmmword_70E230;
   v10.m128_f32[0] = 1.0;
   v11 = (__m128)xmmword_70E250;
   v16 = 720.0
       / (448.0 - (g_InternalLetterboxHeight + g_InternalLetterboxHeight))
-      * ((double)(unsigned int)dwBackBufferWidth
+      * ((double)(uint32_t)dwBackBufferWidth
        / 1280.0);
   v16 = 448.0 * v16;
   v12 = (__m128)xmmword_70E230;
   v13 = (__m128)xmmword_70E250;
   v14 = (__m128)xmmword_70E270;
   v15 = (__m128)xmmword_70E290;
-  v11.m128_f32[1] = v16 / (double)(unsigned int)dwBackBufferHeight;
+  v11.m128_f32[1] = v16 / (double)(uint32_t)dwBackBufferHeight;
   v12.m128_f32[0] = *a4;
   v13.m128_f32[1] = a4[5];
   v14.m128_f32[2] = a4[0xA];
@@ -1004,75 +1028,69 @@ __m128 *__userpurge cQlocMouse::a_6A6440@<eax>(cQlocMouse *a1@<ecx>, int a2@<ebp
           _mm_add_ps(
             _mm_mul_ps(_mm_shuffle_ps(v15, v15, 0xFF), (__m128)xmmword_70E290),
             _mm_mul_ps(_mm_shuffle_ps(v15, v15, 0x55), v11)));
-  v5 = transformReverse(&v10, &v9, &v12);
-  v6 = _mm_unpacklo_ps(
-         _mm_unpacklo_ps((__m128)LODWORD(a1->state_0.field_C), (__m128)0),
-         _mm_unpacklo_ps((__m128)LODWORD(a1->state_0.field_10), (__m128)0x3F800000u));
-  v7 = _mm_add_ps(
-         _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(v6, v6, 0x55), v5[1]), _mm_mul_ps(_mm_shuffle_ps(v6, v6, 0), *v5)),
-         v5[3]);
-  *a3 = v7;
+  transformReverseRet = transformReverse(&v10, &v9, &v12);
+  mmUnpackloPsRet = _mm_unpacklo_ps(
+         _mm_unpacklo_ps((__m128)LODWORD(qlocMouse->state_0.field_C), (__m128)0),
+         _mm_unpacklo_ps((__m128)LODWORD(qlocMouse->state_0.field_10), (__m128)0x3F800000u));
+  mmAddPsRet = _mm_add_ps(
+         _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(mmUnpackloPsRet, mmUnpackloPsRet, 0x55), transformReverseRet[1]), _mm_mul_ps(_mm_shuffle_ps(mmUnpackloPsRet, mmUnpackloPsRet, 0), *transformReverseRet)),
+         transformReverseRet[3]);
+  *a3 = mmAddPsRet;
   return a3;
 }
 // 2A6440: could not find valid save-restore pair for ebp
-// 70E230: using guessed type __int128 xmmword_70E230;
-// 70E250: using guessed type __int128 xmmword_70E250;
-// 70E270: using guessed type __int128 xmmword_70E270;
-// 70E290: using guessed type __int128 xmmword_70E290;
-// 82CF84: using guessed type float g_InternalLetterboxHeight;
-// CED9F0: using guessed type int dwBackBufferWidth;
-// CEDA98: using guessed type int dwBackBufferHeight;
 
 //======================================================================
 // cQlocMouse::AddFlagsForMovement
 // FO: 0x002A57F0 | RVA: 0x002A63F0 | VA: 0x006A63F0 | address: VERIFIED
 // 1.1.0 FO: 0x002A5B10 | RVA: 0x002A6710 | VA: 0x006A6710 | code: same
 // called by: cQlocMouse::Update
+// call: __thiscall
 //======================================================================
-void __thiscall cQlocMouse::AddFlagsForMovement(cQlocMouse *this)
+void cQlocMouse::AddFlagsForMovement(cQlocMouse *this)
 {
-  uint32_t buttonsRaw_lo_1C; // eax
-  uint32_t v2; // edx
-  uint32_t v3; // eax
-  uint32_t v4; // edx
-  uint32_t v5; // eax
-  uint32_t v6; // edx
+  uint32_t buttonsRaw_lo;
+  uint32_t buttonsRaw_lo2;
+  uint32_t buttonsRaw_lo3;
+  uint32_t buttonsRaw_lo4;
+  uint32_t buttonsRaw_lo5;
+  uint32_t buttonsRaw_lo6;
 
   if ( this->state_0.mouse_lX > 0.0 )
   {
-    buttonsRaw_lo_1C = this->state_0.buttonsRaw_lo_1C;
+    buttonsRaw_lo = this->state_0.buttonsRaw_lo_1C;
     this->state_0.buttonsRaw_hi_18 |= 0x100000u;
-    this->state_0.buttonsRaw_lo_1C = buttonsRaw_lo_1C;
+    this->state_0.buttonsRaw_lo_1C = buttonsRaw_lo;
   }
   if ( this->state_0.mouse_lX < 0.0 )
   {
-    v2 = this->state_0.buttonsRaw_lo_1C;
+    buttonsRaw_lo2 = this->state_0.buttonsRaw_lo_1C;
     this->state_0.buttonsRaw_hi_18 |= 0x80000u;
-    this->state_0.buttonsRaw_lo_1C = v2;
+    this->state_0.buttonsRaw_lo_1C = buttonsRaw_lo2;
   }
   if ( this->state_0.mouse_lY > 0.0 )
   {
-    v3 = this->state_0.buttonsRaw_lo_1C;
+    buttonsRaw_lo3 = this->state_0.buttonsRaw_lo_1C;
     this->state_0.buttonsRaw_hi_18 |= 0x40000u;
-    this->state_0.buttonsRaw_lo_1C = v3;
+    this->state_0.buttonsRaw_lo_1C = buttonsRaw_lo3;
   }
   if ( this->state_0.mouse_lY < 0.0 )
   {
-    v4 = this->state_0.buttonsRaw_lo_1C;
+    buttonsRaw_lo4 = this->state_0.buttonsRaw_lo_1C;
     this->state_0.buttonsRaw_hi_18 |= 0x20000u;
-    this->state_0.buttonsRaw_lo_1C = v4;
+    this->state_0.buttonsRaw_lo_1C = buttonsRaw_lo4;
   }
   if ( this->state_0.mouse_lZ > 0.0 )
   {
-    v5 = this->state_0.buttonsRaw_lo_1C;
+    buttonsRaw_lo5 = this->state_0.buttonsRaw_lo_1C;
     this->state_0.buttonsRaw_hi_18 |= 0x200000u;
-    this->state_0.buttonsRaw_lo_1C = v5;
+    this->state_0.buttonsRaw_lo_1C = buttonsRaw_lo5;
   }
   if ( this->state_0.mouse_lZ < 0.0 )
   {
-    v6 = this->state_0.buttonsRaw_lo_1C;
+    buttonsRaw_lo6 = this->state_0.buttonsRaw_lo_1C;
     this->state_0.buttonsRaw_hi_18 |= 0x400000u;
-    this->state_0.buttonsRaw_lo_1C = v6;
+    this->state_0.buttonsRaw_lo_1C = buttonsRaw_lo6;
   }
 }
 
@@ -1081,8 +1099,9 @@ void __thiscall cQlocMouse::AddFlagsForMovement(cQlocMouse *this)
 // FO: 0x002A58A0 | RVA: 0x002A64A0 | VA: 0x006A64A0 | address: VERIFIED
 // 1.1.0 FO: 0x002A5BC0 | RVA: 0x002A67C0 | VA: 0x006A67C0 | code: same
 // called by: cQloc::a_964490
+// call: __thiscall
 //======================================================================
-uint8_t __thiscall cQlocMouse::a_6A67C0(cQlocMouse *this)
+uint8_t cQlocMouse::a_6A67C0(cQlocMouse *this)
 {
   if ( !this->buttonIsPressed_78
     && (this->prevState_30.buttonsRaw_hi_18 != this->state_0.buttonsRaw_hi_18
@@ -1098,10 +1117,11 @@ uint8_t __thiscall cQlocMouse::a_6A67C0(cQlocMouse *this)
 // FO: 0x002A58D0 | RVA: 0x002A64D0 | VA: 0x006A64D0 | address: VERIFIED
 // 1.1.0 FO: 0x002A5BF0 | RVA: 0x002A67F0 | VA: 0x006A67F0 | code: same
 // called by: cQloc::DeviceAcquire
+// call: __thiscall
 //======================================================================
-HRESULT __thiscall cQlocMouse::DeviceAcquire(cQlocMouse *this, HWND a2)
+HRESULT cQlocMouse::DeviceAcquire(cQlocMouse *this, HWND a2)
 {
-  HRESULT result; // eax
+  HRESULT result;
 
   this->dinput_device_60->lpVtbl->Unacquire(this->dinput_device_60);
   result = this->dinput_device_60->lpVtbl->SetCooperativeLevel(this->dinput_device_60, a2, 6);
@@ -1115,10 +1135,11 @@ HRESULT __thiscall cQlocMouse::DeviceAcquire(cQlocMouse *this, HWND a2)
 // FO: 0x002A5920 | RVA: 0x002A6520 | VA: 0x006A6520 | address: VERIFIED
 // 1.1.0 FO: 0x002A5C40 | RVA: 0x002A6840 | VA: 0x006A6840 | code: same
 // called by: cQloc::MouseAcquire, cQloc::WndProc_CloseButton, cQloc::WndProc_WM_ENTERSIZEMOVE, cQloc::WndProc_WM_EXITSIZEMOVE
+// call: __thiscall
 //======================================================================
-HRESULT __thiscall cQlocMouse::DeviceAcquire_0(cQlocMouse *this, HWND a2, DWORD a3)
+HRESULT cQlocMouse::DeviceAcquire_0(cQlocMouse *this, HWND a2, DWORD a3)
 {
-  HRESULT result; // eax
+  HRESULT result;
 
   this->dinput_device_60->lpVtbl->Unacquire(this->dinput_device_60);
   result = this->dinput_device_60->lpVtbl->SetCooperativeLevel(this->dinput_device_60, a2, a3);
@@ -1134,8 +1155,9 @@ HRESULT __thiscall cQlocMouse::DeviceAcquire_0(cQlocMouse *this, HWND a2, DWORD 
 // 1.1.0 FO: 0x002A5C90 | RVA: 0x002A6890 | VA: 0x006A6890 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall sub_2A6570(_DWORD *this)
+int sub_2A6570(uint32_t *this)
 {
   return this[2];
 }
@@ -1162,8 +1184,9 @@ _DWORD *__thiscall get_string_ptr_safe(_DWORD *string_obj)
 // FO: 0x002A5990 | RVA: 0x002A6590 | VA: 0x006A6590 | address: VERIFIED
 // 1.1.0 FO: 0x002A5CB0 | RVA: 0x002A68B0 | VA: 0x006A68B0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void *__thiscall THIS_PTR_ADDR_2A68B0(void *this)
+void *THIS_PTR_ADDR_2A68B0(void *this)
 {
   return this;
 }
@@ -1185,8 +1208,9 @@ void *__thiscall return_this_ptr(void *object_ptr)
 // FO: 0x002A59B0 | RVA: 0x002A65B0 | VA: 0x006A65B0 | address: VERIFIED
 // 1.1.0 FO: 0x002A5CD0 | RVA: 0x002A68D0 | VA: 0x006A68D0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void *__thiscall THIS_PTR_ADDR_2A68D0(void *this)
+void *THIS_PTR_ADDR_2A68D0(void *this)
 {
   return this;
 }
@@ -1197,8 +1221,9 @@ void *__thiscall THIS_PTR_ADDR_2A68D0(void *this)
 // 1.1.0 FO: 0x002A5CE0 | RVA: 0x002A68E0 | VA: 0x006A68E0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-BOOL __stdcall compare_2A65C0(_DWORD *a1, _DWORD *a2)
+BOOL compare_2A65C0(uint32_t *a1, uint32_t *a2)
 {
   return *a1 < *a2;
 }
@@ -1208,8 +1233,9 @@ BOOL __stdcall compare_2A65C0(_DWORD *a1, _DWORD *a2)
 // FO: 0x002A59E0 | RVA: 0x002A65E0 | VA: 0x006A65E0 | address: VERIFIED
 // 1.1.0 FO: 0x002A5D00 | RVA: 0x002A6900 | VA: 0x006A6900 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void *__thiscall THIS_PTR_ADDR_2A6900(void *this)
+void *THIS_PTR_ADDR_2A6900(void *this)
 {
   return this;
 }
@@ -1219,8 +1245,9 @@ void *__thiscall THIS_PTR_ADDR_2A6900(void *this)
 // FO: 0x002A59F0 | RVA: 0x002A65F0 | VA: 0x006A65F0 | address: VERIFIED
 // 1.1.0 FO: 0x002A5D10 | RVA: 0x002A6910 | VA: 0x006A6910 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void *__thiscall THIS_PTR_ADDR_2A6910(void *this)
+void *THIS_PTR_ADDR_2A6910(void *this)
 {
   return this;
 }
@@ -1231,8 +1258,9 @@ void *__thiscall THIS_PTR_ADDR_2A6910(void *this)
 // 1.1.0 FO: 0x002A5D20 | RVA: 0x002A6920 | VA: 0x006A6920 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-float *__thiscall clear2Fields_2A6600(float *this)
+float *clear2Fields_2A6600(float *this)
 {
   *this = 0.0;
   *(this + 1) = 0.0;
@@ -1244,8 +1272,9 @@ float *__thiscall clear2Fields_2A6600(float *this)
 // FO: 0x002A5A10 | RVA: 0x002A6610 | VA: 0x006A6610 | address: VERIFIED
 // 1.1.0 FO: 0x002A5D30 | RVA: 0x002A6930 | VA: 0x006A6930 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void *__thiscall THIS_PTR_ADDR_2A6930(void *this, int a2)
+void *THIS_PTR_ADDR_2A6930(void *this, int a2)
 {
   return this;
 }
@@ -1255,8 +1284,9 @@ void *__thiscall THIS_PTR_ADDR_2A6930(void *this, int a2)
 // FO: 0x002A5A20 | RVA: 0x002A6620 | VA: 0x006A6620 | address: VERIFIED
 // 1.1.0 FO: 0x002A5D40 | RVA: 0x002A6940 | VA: 0x006A6940 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void *__thiscall THIS_PTR_ADDR_2A6940(void *this, int a2)
+void *THIS_PTR_ADDR_2A6940(void *this, int a2)
 {
   return this;
 }
@@ -1266,8 +1296,9 @@ void *__thiscall THIS_PTR_ADDR_2A6940(void *this, int a2)
 // FO: 0x002A5A30 | RVA: 0x002A6630 | VA: 0x006A6630 | address: VERIFIED
 // 1.1.0 FO: 0x002A5D50 | RVA: 0x002A6950 | VA: 0x006A6950 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void *__thiscall THIS_PTR_ADDR_2A6950(void *this, int a2)
+void *THIS_PTR_ADDR_2A6950(void *this, int a2)
 {
   return this;
 }
@@ -1277,8 +1308,9 @@ void *__thiscall THIS_PTR_ADDR_2A6950(void *this, int a2)
 // FO: 0x002A5A40 | RVA: 0x002A6640 | VA: 0x006A6640 | address: VERIFIED
 // 1.1.0 FO: 0x002A5D60 | RVA: 0x002A6960 | VA: 0x006A6960 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void *__thiscall THIS_PTR_ADDR_2A6960(void *this, int a2)
+void *THIS_PTR_ADDR_2A6960(void *this, int a2)
 {
   return this;
 }
@@ -1301,8 +1333,9 @@ void *__thiscall THIS_PTR_ADDR_2A6970(void *this, int a2)
 // 1.1.0 FO: 0x002A5D80 | RVA: 0x002A6980 | VA: 0x006A6980 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall ptr_plus_0xC_2A6660(_DWORD *this)
+int ptr_plus_0xC_2A6660(uint32_t *this)
 {
   return *this + 0xC;
 }
@@ -1313,23 +1346,24 @@ int __thiscall ptr_plus_0xC_2A6660(_DWORD *this)
 // 1.1.0 FO: 0x002A5D90 | RVA: 0x002A6990 | VA: 0x006A6990 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __fastcall
 //======================================================================
-bool __fastcall sub_2A6670(_DWORD *a1, int a2, unsigned int a3)
+bool sub_2A6670(uint32_t *a1, int a2, uint32_t a3)
 {
-  unsigned int v3; // edx
-  _DWORD *v4; // eax
-  _DWORD *v5; // eax
-  bool result; // al
+  uint32_t v3;
+  uint32_t *v4;
+  uint32_t *v5;
+  bool result;
 
   result = 0;
   if ( a3 )
   {
     v3 = a1[5];
-    v4 = v3 < 0x10 ? a1 : (_DWORD *)*a1;
-    if ( a3 >= (unsigned int)v4 )
+    v4 = v3 < 0x10 ? a1 : (uint32_t *)*a1;
+    if ( a3 >= (uint32_t)v4 )
     {
-      v5 = v3 < 0x10 ? a1 : (_DWORD *)*a1;
-      if ( (unsigned int)v5 + a1[4] > a3 )
+      v5 = v3 < 0x10 ? a1 : (uint32_t *)*a1;
+      if ( (uint32_t)v5 + a1[4] > a3 )
         return 1;
     }
   }
@@ -1342,16 +1376,17 @@ bool __fastcall sub_2A6670(_DWORD *a1, int a2, unsigned int a3)
 // 1.1.0 FO: 0x002A5DE0 | RVA: 0x002A69E0 | VA: 0x006A69E0 | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-void *__stdcall allocate_2A66C0(void *a1, int a2)
+void *allocate_2A66C0(void *a1, int a2)
 {
-  void *result; // eax
-  _DWORD pExceptionObject[2]; // [esp+0h] [ebp-8h] BYREF
+  void *result;
+  uint32_t pExceptionObject[2];
 
   result = a1;
   if ( a1 )
   {
-    result = malloc(0x18 * (_DWORD)a1);
+    result = malloc(0x18 * (uint32_t)a1);
     if ( !result )
     {
       pExceptionObject[1] = "bad allocation";
@@ -1361,15 +1396,15 @@ void *__stdcall allocate_2A66C0(void *a1, int a2)
   }
   return result;
 }
-// 70F1D0: using guessed type void *stdext::bad_alloc::`vftable';
 
 //======================================================================
 // THIS_PTR_ADDR_2A6A40
 // FO: 0x002A5B20 | RVA: 0x002A6720 | VA: 0x006A6720 | address: VERIFIED
 // 1.1.0 FO: 0x002A5E40 | RVA: 0x002A6A40 | VA: 0x006A6A40 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void *__thiscall THIS_PTR_ADDR_2A6A40(void *this, int a2)
+void *THIS_PTR_ADDR_2A6A40(void *this, int a2)
 {
   return this;
 }
@@ -1379,8 +1414,9 @@ void *__thiscall THIS_PTR_ADDR_2A6A40(void *this, int a2)
 // FO: 0x002A5B40 | RVA: 0x002A6740 | VA: 0x006A6740 | address: VERIFIED
 // 1.1.0 FO: 0x002A5E60 | RVA: 0x002A6A60 | VA: 0x006A6A60 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void *__thiscall THIS_PTR_ADDR_2A6A60(void *this, int a2)
+void *THIS_PTR_ADDR_2A6A60(void *this, int a2)
 {
   return this;
 }
@@ -1402,34 +1438,35 @@ int return_0xFFFFFFF_2A6750()
 // FO: 0x002A5B60 | RVA: 0x002A6760 | VA: 0x006A6760 | address: VERIFIED
 // 1.1.0 FO: 0x002A5E80 | RVA: 0x002A6A80 | VA: 0x006A6A80 | code: same
 // called by: Insert_Or_Find_RedBlack_Tree_Node, call_BinaryTree_GetNext_2A71E0, call_BinaryTree_GetNext_2A7610
+// call: __thiscall
 //======================================================================
-int *__thiscall BinaryTree_GetNext(int *pIterator)
+int *BinaryTree_GetNext(int *pIterator)
 {
-  int *result; // eax
-  int v2; // ecx
-  int i; // edx
-  int v4; // ecx
-  int v5; // edx
+  int *result;
+  int v2;
+  int i;
+  int v4;
+  int v5;
 
   result = pIterator;
   v2 = *pIterator;
-  if ( *(_BYTE *)(v2 + 0x15) )
+  if ( *(uint8_t *)(v2 + 0x15) )
   {
-    *result = *(_DWORD *)(v2 + 8);
+    *result = *(uint32_t *)(v2 + 8);
     return result;
   }
-  i = *(_DWORD *)v2;
-  if ( !*(_BYTE *)(*(_DWORD *)v2 + 0x15) )
+  i = *(uint32_t *)v2;
+  if ( !*(uint8_t *)(*(uint32_t *)v2 + 0x15) )
   {
-    v4 = *(_DWORD *)(i + 8);
-    if ( !*(_BYTE *)(v4 + 0x15) )
+    v4 = *(uint32_t *)(i + 8);
+    if ( !*(uint8_t *)(v4 + 0x15) )
     {
       do
       {
         v5 = v4;
-        v4 = *(_DWORD *)(v4 + 8);
+        v4 = *(uint32_t *)(v4 + 8);
       }
-      while ( !*(_BYTE *)(v4 + 0x15) );
+      while ( !*(uint8_t *)(v4 + 0x15) );
       *result = v5;
       return result;
     }
@@ -1437,13 +1474,13 @@ LABEL_11:
     *result = i;
     return result;
   }
-  for ( i = *(_DWORD *)(v2 + 4); !*(_BYTE *)(i + 0x15); i = *(_DWORD *)(i + 4) )
+  for ( i = *(uint32_t *)(v2 + 4); !*(uint8_t *)(i + 0x15); i = *(uint32_t *)(i + 4) )
   {
-    if ( *result != *(_DWORD *)i )
+    if ( *result != *(uint32_t *)i )
       break;
     *result = i;
   }
-  if ( !*(_BYTE *)(*result + 0x15) )
+  if ( !*(uint8_t *)(*result + 0x15) )
     goto LABEL_11;
   return result;
 }
@@ -1454,10 +1491,11 @@ LABEL_11:
 // 1.1.0 FO: 0x002A5F10 | RVA: 0x002A6B10 | VA: 0x006A6B10 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_WORD *__thiscall copy2Fields_2A67F0(_WORD *this, _DWORD *a2, _WORD *a3)
+uint16_t *copy2Fields_2A67F0(uint16_t *this, uint32_t *a2, uint16_t *a3)
 {
-  *(_DWORD *)this = *a2;
+  *(uint32_t *)this = *a2;
   *(this + 2) = *a3;
   return this;
 }
@@ -1468,11 +1506,12 @@ _WORD *__thiscall copy2Fields_2A67F0(_WORD *this, _DWORD *a2, _WORD *a3)
 // 1.1.0 FO: 0x002A5F50 | RVA: 0x002A6B50 | VA: 0x006A6B50 | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall tree_buyNode_2A6830(_DWORD *this)
+uint32_t *tree_buyNode_2A6830(uint32_t *this)
 {
-  _DWORD *result; // eax
-  _DWORD pExceptionObject[2]; // [esp+4h] [ebp-8h] BYREF
+  uint32_t *result;
+  uint32_t pExceptionObject[2];
 
   result = malloc(0x18u);
   if ( !result )
@@ -1484,10 +1523,9 @@ _DWORD *__thiscall tree_buyNode_2A6830(_DWORD *this)
   *result = *(this + 1);
   result[1] = *(this + 1);
   result[2] = *(this + 1);
-  *((_WORD *)result + 0xA) = 0;
+  *((uint16_t *)result + 0xA) = 0;
   return result;
 }
-// 70F1D0: using guessed type void *stdext::bad_alloc::`vftable';
 
 //======================================================================
 // copy2Fields_2A68C0
@@ -1495,10 +1533,11 @@ _DWORD *__thiscall tree_buyNode_2A6830(_DWORD *this)
 // 1.1.0 FO: 0x002A5FE0 | RVA: 0x002A6BE0 | VA: 0x006A6BE0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_BYTE *__thiscall copy2Fields_2A68C0(_BYTE *this, _DWORD *a2, _BYTE *a3)
+uint8_t *copy2Fields_2A68C0(uint8_t *this, uint32_t *a2, uint8_t *a3)
 {
-  *(_DWORD *)this = *a2;
+  *(uint32_t *)this = *a2;
   *(this + 4) = *a3;
   return this;
 }
@@ -1509,11 +1548,12 @@ _BYTE *__thiscall copy2Fields_2A68C0(_BYTE *this, _DWORD *a2, _BYTE *a3)
 // 1.1.0 FO: 0x002A6000 | RVA: 0x002A6C00 | VA: 0x006A6C00 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_WORD *__thiscall sub_2A68E0(_WORD *this, int a2)
+uint16_t *sub_2A68E0(uint16_t *this, int a2)
 {
-  *(_DWORD *)this = *(_DWORD *)a2;
-  *(this + 2) = *(_WORD *)(a2 + 4);
+  *(uint32_t *)this = *(uint32_t *)a2;
+  *(this + 2) = *(uint16_t *)(a2 + 4);
   return this;
 }
 
@@ -1524,26 +1564,26 @@ _WORD *__thiscall sub_2A68E0(_WORD *this, int a2)
 // name: UNKNOWN
 // called by: nobody found
 //======================================================================
-int __cdecl sub_2A6900(int a1, float a2, float a3, float a4, float a5)
+int sub_2A6900(int a1, float a2, float a3, float a4, float a5)
 {
-  __int128 v6; // xmm2
-  __m128 v7; // xmm1
-  __m128 v8; // xmm0
-  __m128 v9; // [esp-20h] [ebp-2Ch]
-  float v10; // [esp-10h] [ebp-1Ch]
-  float v11; // [esp-Ch] [ebp-18h]
-  float v12; // [esp-Ch] [ebp-18h]
-  float v13; // [esp-8h] [ebp-14h]
-  float v14; // [esp-8h] [ebp-14h]
-  float v15; // [esp-4h] [ebp-10h]
+  __int128 v6;
+  __m128 mmShufflePsRet;
+  __m128 mmShufflePsRet2;
+  __m128 v9;
+  float v10;
+  float v11;
+  float v12;
+  float cosRet;
+  float sinRet;
+  float v15;
 
   v15 = a2 * 0.5;
   v10 = a5 / (a4 - a5);
-  v13 = cos(v15);
-  v11 = v13;
-  v14 = sin(v15);
+  cosRet = cos(v15);
+  v11 = cosRet;
+  sinRet = sin(v15);
   v6 = 0;
-  v12 = v11 / v14;
+  v12 = v11 / sinRet;
   v9.m128_f32[0] = v12 / a3;
   v9.m128_f32[1] = v12;
   v9.m128_f32[2] = v10;
@@ -1551,62 +1591,61 @@ int __cdecl sub_2A6900(int a1, float a2, float a3, float a4, float a5)
   *(float *)&v6 = v9.m128_f32[0];
   *(_OWORD *)a1 = v6;
   *(__m128 *)(a1 + 0x10) = _mm_and_ps((__m128)xmmword_70E3B0, v9);
-  v7 = _mm_shuffle_ps(v9, (__m128)xmmword_70E310, 0xEE);
-  v8 = _mm_shuffle_ps((__m128)0LL, v7, 0xC0);
-  *(__m128 *)(a1 + 0x20) = v8;
-  *(__m128 *)(a1 + 0x30) = _mm_shuffle_ps(v8, v7, 0x90);
+  mmShufflePsRet = _mm_shuffle_ps(v9, (__m128)xmmword_70E310, 0xEE);
+  mmShufflePsRet2 = _mm_shuffle_ps((__m128)0LL, mmShufflePsRet, 0xC0);
+  *(__m128 *)(a1 + 0x20) = mmShufflePsRet2;
+  *(__m128 *)(a1 + 0x30) = _mm_shuffle_ps(mmShufflePsRet2, mmShufflePsRet, 0x90);
   return a1;
 }
 // 2A6C20: could not find valid save-restore pair for ebp
-// 70E310: using guessed type __int128 xmmword_70E310;
-// 70E3B0: using guessed type __int128 xmmword_70E3B0;
 
 //======================================================================
 // cQlocMouse::Update
 // FO: 0x002A5DF0 | RVA: 0x002A69F0 | VA: 0x006A69F0 | address: VERIFIED
 // 1.1.0 FO: 0x002A6110 | RVA: 0x002A6D10 | VA: 0x006A6D10 | code: same
 // called by: cQloc::PadDInputRead, cQlocMouse::a_6A7380
+// call: __thiscall
 //======================================================================
-bool __thiscall cQlocMouse::Update(cQlocMouse *this)
+bool cQlocMouse::Update(cQlocMouse *this)
 {
-  DIMOUSESTATE *p_mouseState_64; // esi
-  IDirectInputDevice8A *dinput_device_60; // eax
-  int v5; // eax
-  int v6; // edi
-  uint32_t buttonsRaw_hi_18; // eax
-  uint32_t buttonsRaw_lo_1C; // ecx
-  uint32_t v9; // edx
-  uint32_t v10; // edi
-  uint32_t v11; // eax
-  uint32_t v12; // ecx
-  bool v13; // zf
-  int v14; // eax
-  double v15; // [esp+Ch] [ebp-Ch]
-  double v16; // [esp+Ch] [ebp-Ch]
-  int v17; // [esp+14h] [ebp-4h]
+  DIMOUSESTATE *p_mouseState;
+  IDirectInputDevice8A *dinput_device;
+  int v5;
+  int v6;
+  uint32_t buttonsRaw_hi;
+  uint32_t buttonsRaw_lo;
+  uint32_t v9;
+  uint32_t v10;
+  uint32_t v11;
+  uint32_t v12;
+  bool flag;
+  int v14;
+  double v15;
+  double v16;
+  int v17;
 
   if ( this->deviceNeedsInit_79 )
   {
     this->mouseState_64.lX = 0;
     this->mouseState_64.lY = 0;
     this->mouseState_64.lZ = 0;
-    *(_DWORD *)this->mouseState_64.rgbButtons = 0;
+    *(uint32_t *)this->mouseState_64.rgbButtons = 0;
     this->field_74 = 0;
     this->deviceNeedsInit_79 = 0;
   }
   this->buttonIsPressed_78 = 0;
   qmemcpy(&this->prevState_30, this, sizeof(this->prevState_30));
   memset(this, 0, 0x30u);
-  p_mouseState_64 = &this->mouseState_64;
+  p_mouseState = &this->mouseState_64;
   this->mouseState_64.lX = 0;
   this->mouseState_64.lY = 0;
   this->mouseState_64.lZ = 0;
-  *(_DWORD *)this->mouseState_64.rgbButtons = 0;
+  *(uint32_t *)this->mouseState_64.rgbButtons = 0;
   this->field_74 = 0;
-  dinput_device_60 = this->dinput_device_60;
-  if ( !dinput_device_60 )
+  dinput_device = this->dinput_device_60;
+  if ( !dinput_device )
     return 0;
-  v5 = dinput_device_60->lpVtbl->GetDeviceState(dinput_device_60, 0x14, &this->mouseState_64);
+  v5 = dinput_device->lpVtbl->GetDeviceState(dinput_device, 0x14, &this->mouseState_64);
   if ( v5 >= 0 )
   {
     v6 = 9;
@@ -1616,35 +1655,35 @@ bool __thiscall cQlocMouse::Update(cQlocMouse *this)
       if ( *((char *)&this->mouseState_64.lX + v6 + 3) < 0 )
       {
         this->buttonIsPressed_78 = 1;
-        *(_QWORD *)&this->state_0.buttonsRaw_hi_18 |= 1LL << v6;
+        *(uint64_t *)&this->state_0.buttonsRaw_hi_18 |= 1LL << v6;
       }
       ++v6;
       --v17;
     }
     while ( v17 );
-    this->state_0.mouse_lX = (float)p_mouseState_64->lX;
+    this->state_0.mouse_lX = (float)p_mouseState->lX;
     this->state_0.mouse_lY = (float)this->mouseState_64.lY;
     this->state_0.mouse_lZ = (float)this->mouseState_64.lZ;
     cQlocMouse::AddFlagsForMovement(this);
-    buttonsRaw_hi_18 = this->state_0.buttonsRaw_hi_18;
-    buttonsRaw_lo_1C = this->state_0.buttonsRaw_lo_1C;
-    v9 = buttonsRaw_hi_18 & ~this->prevState_30.buttonsRaw_hi_18;
-    v10 = buttonsRaw_lo_1C & ~this->prevState_30.buttonsRaw_lo_1C;
-    v11 = this->prevState_30.buttonsRaw_hi_18 & ~buttonsRaw_hi_18;
-    v12 = this->prevState_30.buttonsRaw_lo_1C & ~buttonsRaw_lo_1C;
-    v13 = !this->field_7A;
+    buttonsRaw_hi = this->state_0.buttonsRaw_hi_18;
+    buttonsRaw_lo = this->state_0.buttonsRaw_lo_1C;
+    v9 = buttonsRaw_hi & ~this->prevState_30.buttonsRaw_hi_18;
+    v10 = buttonsRaw_lo & ~this->prevState_30.buttonsRaw_lo_1C;
+    v11 = this->prevState_30.buttonsRaw_hi_18 & ~buttonsRaw_hi;
+    v12 = this->prevState_30.buttonsRaw_lo_1C & ~buttonsRaw_lo;
+    flag = !this->field_7A;
     this->state_0.buttonsPressed_hi_20 = v9;
     this->state_0.buttonsPressed_lo_24 = v10;
     this->state_0.buttonsReleased_hi_28 = v11;
     this->state_0.buttonsReleased_lo_2C = v12;
-    if ( v13 )
+    if ( flag )
     {
-      v14 = p_mouseState_64->lX + g_mouseCursorPosX;
+      v14 = p_mouseState->lX + g_mouseCursorPosX;
       g_mouseCursorPosY += this->mouseState_64.lY;
       g_mouseCursorPosX = v14;
       if ( v14 >= 0 )
       {
-        if ( g_mouseCursorPosX > (unsigned int)cQlocMouse::WindowWidth() )
+        if ( g_mouseCursorPosX > (uint32_t)cQlocMouse::WindowWidth() )
           g_mouseCursorPosX = cQlocMouse::WindowWidth();
       }
       else
@@ -1653,7 +1692,7 @@ bool __thiscall cQlocMouse::Update(cQlocMouse *this)
       }
       if ( g_mouseCursorPosY >= 0 )
       {
-        if ( g_mouseCursorPosY > (unsigned int)cQlocMouse::WindowHeight() )
+        if ( g_mouseCursorPosY > (uint32_t)cQlocMouse::WindowHeight() )
           g_mouseCursorPosY = cQlocMouse::WindowHeight();
       }
       else
@@ -1661,9 +1700,9 @@ bool __thiscall cQlocMouse::Update(cQlocMouse *this)
         g_mouseCursorPosY = 0;
       }
       v15 = (double)g_mouseCursorPosX + (double)g_mouseCursorPosX;
-      this->state_0.field_C = v15 / (double)(unsigned int)cQlocMouse::WindowWidth() - 1.0;
+      this->state_0.field_C = v15 / (double)(uint32_t)cQlocMouse::WindowWidth() - 1.0;
       v16 = (double)g_mouseCursorPosY + (double)g_mouseCursorPosY;
-      this->state_0.field_10 = 1.0 - v16 / (double)(unsigned int)cQlocMouse::WindowHeight();
+      this->state_0.field_10 = 1.0 - v16 / (double)(uint32_t)cQlocMouse::WindowHeight();
     }
     return 1;
   }
@@ -1684,8 +1723,6 @@ bool __thiscall cQlocMouse::Update(cQlocMouse *this)
     return 1;
   }
 }
-// 866CF8: using guessed type int g_mouseCursorPosX;
-// 866CFC: using guessed type int g_mouseCursorPosY;
 
 //======================================================================
 // cQlocMouse::transformMouseTo3D
@@ -1814,26 +1851,18 @@ __m128 *__thiscall cQlocMouse::transformMouseTo3D(cQlocMouse *pMouse, __m128 *pO
 }
 // 2A6FB0: could not find valid save-restore pair for ebp
 // 2A6FBC: variable 'savedEBP' is possibly undefined
-// 70E230: using guessed type __int128 xmmword_70E230;
-// 70E250: using guessed type __int128 xmmword_70E250;
-// 70E270: using guessed type __int128 xmmword_70E270;
-// 70E290: using guessed type __int128 xmmword_70E290;
-// 70E310: using guessed type __int128 xmmword_70E310;
-// 70E3B0: using guessed type __int128 xmmword_70E3B0;
-// 82CF84: using guessed type float g_InternalLetterboxHeight;
-// CED9F0: using guessed type int dwBackBufferWidth;
-// CEDA98: using guessed type int dwBackBufferHeight;
 
 //======================================================================
 // cQlocMouse::a_6A7380
 // FO: 0x002A6460 | RVA: 0x002A7060 | VA: 0x006A7060 | address: VERIFIED
 // 1.1.0 FO: 0x002A6780 | RVA: 0x002A7380 | VA: 0x006A7380 | code: same
 // called by: cQloc::a_966210
+// call: __thiscall
 //======================================================================
-__int64 __thiscall cQlocMouse::a_6A7380(cQlocMouse *this)
+int64_t cQlocMouse::a_6A7380(cQlocMouse *this)
 {
   cQlocMouse::Update(this);
-  return *(_QWORD *)&this->state_0.buttonsPressed_hi_20 & ~*(_QWORD *)&this->prevState_30.buttonsRaw_hi_18;
+  return *(uint64_t *)&this->state_0.buttonsPressed_hi_20 & ~*(uint64_t *)&this->prevState_30.buttonsRaw_hi_18;
 }
 
 //======================================================================
@@ -1842,14 +1871,15 @@ __int64 __thiscall cQlocMouse::a_6A7380(cQlocMouse *this)
 // 1.1.0 FO: 0x002A67A0 | RVA: 0x002A73A0 | VA: 0x006A73A0 | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall string_cstr_2A7080(_DWORD *this)
+uint32_t *string_cstr_2A7080(uint32_t *this)
 {
-  _DWORD *result; // eax
+  uint32_t *result;
 
   result = this;
   if ( *(this + 5) >= 0x10u )
-    return (_DWORD *)*this;
+    return (uint32_t *)*this;
   return result;
 }
 
@@ -1859,8 +1889,9 @@ _DWORD *__thiscall string_cstr_2A7080(_DWORD *this)
 // 1.1.0 FO: 0x002A67B0 | RVA: 0x002A73B0 | VA: 0x006A73B0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-float *__thiscall clear2Fields_2A7090(float *this)
+float *clear2Fields_2A7090(float *this)
 {
   *this = 0.0;
   *(this + 1) = 0.0;
@@ -1891,8 +1922,9 @@ _DWORD *__thiscall init_three_dwords_zero(_DWORD *object_ptr, int a2)
 // 1.1.0 FO: 0x002A67E0 | RVA: 0x002A73E0 | VA: 0x006A73E0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall clear3Fields_2A70C0(_DWORD *this, int a2)
+uint32_t *clear3Fields_2A70C0(uint32_t *this, int a2)
 {
   *this = 0;
   *(this + 1) = 0;
@@ -1906,8 +1938,9 @@ _DWORD *__thiscall clear3Fields_2A70C0(_DWORD *this, int a2)
 // 1.1.0 FO: 0x002A6800 | RVA: 0x002A7400 | VA: 0x006A7400 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall clear3Fields_2A70E0(_DWORD *this, int a2)
+uint32_t *clear3Fields_2A70E0(uint32_t *this, int a2)
 {
   *this = 0;
   *(this + 1) = 0;
@@ -1922,7 +1955,7 @@ _DWORD *__thiscall clear3Fields_2A70E0(_DWORD *this, int a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl ptr_plus_0xC_2A7100(int a1)
+int ptr_plus_0xC_2A7100(int a1)
 {
   return a1 + 0xC;
 }
@@ -1933,8 +1966,9 @@ int __cdecl ptr_plus_0xC_2A7100(int a1)
 // 1.1.0 FO: 0x002A6830 | RVA: 0x002A7430 | VA: 0x006A7430 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall clear3Fields_2A7110(_DWORD *this, int a2)
+uint32_t *clear3Fields_2A7110(uint32_t *this, int a2)
 {
   *this = 0;
   *(this + 1) = 0;
@@ -1948,8 +1982,9 @@ _DWORD *__thiscall clear3Fields_2A7110(_DWORD *this, int a2)
 // 1.1.0 FO: 0x002A6850 | RVA: 0x002A7450 | VA: 0x006A7450 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall ptr_plus_0xC_2A7130(_DWORD *this)
+int ptr_plus_0xC_2A7130(uint32_t *this)
 {
   return *this + 0xC;
 }
@@ -1960,24 +1995,25 @@ int __thiscall ptr_plus_0xC_2A7130(_DWORD *this)
 // 1.1.0 FO: 0x002A6860 | RVA: 0x002A7460 | VA: 0x006A7460 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int *__thiscall rbTree_find_or_step_2A7140(_DWORD *this, _DWORD *a2)
+int *rbTree_find_or_step_2A7140(uint32_t *this, uint32_t *a2)
 {
-  int *result; // eax
-  int v3; // ecx
+  int *result;
+  int v3;
 
   result = (int *)*(this + 1);
   v3 = result[1];
-  while ( !*(_BYTE *)(v3 + 0x15) )
+  while ( !*(uint8_t *)(v3 + 0x15) )
   {
-    if ( *(_DWORD *)(v3 + 0xC) >= *a2 )
+    if ( *(uint32_t *)(v3 + 0xC) >= *a2 )
     {
       result = (int *)v3;
-      v3 = *(_DWORD *)v3;
+      v3 = *(uint32_t *)v3;
     }
     else
     {
-      v3 = *(_DWORD *)(v3 + 8);
+      v3 = *(uint32_t *)(v3 + 8);
     }
   }
   return result;
@@ -1988,8 +2024,9 @@ int *__thiscall rbTree_find_or_step_2A7140(_DWORD *this, _DWORD *a2)
 // FO: 0x002A6580 | RVA: 0x002A7180 | VA: 0x006A7180 | address: VERIFIED
 // 1.1.0 FO: 0x002A68A0 | RVA: 0x002A74A0 | VA: 0x006A74A0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void *__thiscall THIS_PTR_ADDR_2A74A0(void *this, int a2, int a3)
+void *THIS_PTR_ADDR_2A74A0(void *this, int a2, int a3)
 {
   return this;
 }
@@ -2000,10 +2037,11 @@ void *__thiscall THIS_PTR_ADDR_2A74A0(void *this, int a2, int a3)
 // 1.1.0 FO: 0x002A68B0 | RVA: 0x002A74B0 | VA: 0x006A74B0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_WORD *__thiscall copy2Fields_2A7190(_WORD *this, _DWORD *a2, _WORD *a3)
+uint16_t *copy2Fields_2A7190(uint16_t *this, uint32_t *a2, uint16_t *a3)
 {
-  *(_DWORD *)this = *a2;
+  *(uint32_t *)this = *a2;
   *(this + 2) = *a3;
   return this;
 }
@@ -2026,10 +2064,11 @@ int return_0xFFFFFFF_2A71B0()
 // 1.1.0 FO: 0x002A68E0 | RVA: 0x002A74E0 | VA: 0x006A74E0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_BYTE *__thiscall copy2Fields_2A71C0(_BYTE *this, _DWORD *a2, _BYTE *a3)
+uint8_t *copy2Fields_2A71C0(uint8_t *this, uint32_t *a2, uint8_t *a3)
 {
-  *(_DWORD *)this = *a2;
+  *(uint32_t *)this = *a2;
   *(this + 4) = *a3;
   return this;
 }
@@ -2040,8 +2079,9 @@ _BYTE *__thiscall copy2Fields_2A71C0(_BYTE *this, _DWORD *a2, _BYTE *a3)
 // 1.1.0 FO: 0x002A6900 | RVA: 0x002A7500 | VA: 0x006A7500 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int *__thiscall call_BinaryTree_GetNext_2A71E0(int *this)
+int *call_BinaryTree_GetNext_2A71E0(int *this)
 {
   BinaryTree_GetNext(this);
   return this;
@@ -2053,8 +2093,9 @@ int *__thiscall call_BinaryTree_GetNext_2A71E0(int *this)
 // 1.1.0 FO: 0x002A6910 | RVA: 0x002A7510 | VA: 0x006A7510 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-float *__thiscall copy2Fields_2A71F0(float *this, float *a2, float *a3)
+float *copy2Fields_2A71F0(float *this, float *a2, float *a3)
 {
   *this = *a2;
   *(this + 1) = *a3;
@@ -2067,10 +2108,11 @@ float *__thiscall copy2Fields_2A71F0(float *this, float *a2, float *a3)
 // 1.1.0 FO: 0x002A6930 | RVA: 0x002A7530 | VA: 0x006A7530 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_BYTE *__thiscall copy2Fields_2A7210(_BYTE *this, _DWORD *a2, _BYTE *a3)
+uint8_t *copy2Fields_2A7210(uint8_t *this, uint32_t *a2, uint8_t *a3)
 {
-  *(_DWORD *)this = *a2;
+  *(uint32_t *)this = *a2;
   *(this + 4) = *a3;
   return this;
 }
@@ -2081,11 +2123,12 @@ _BYTE *__thiscall copy2Fields_2A7210(_BYTE *this, _DWORD *a2, _BYTE *a3)
 // 1.1.0 FO: 0x002A6950 | RVA: 0x002A7550 | VA: 0x006A7550 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_WORD *__thiscall sub_2A7230(_WORD *this, int a2)
+uint16_t *sub_2A7230(uint16_t *this, int a2)
 {
-  *(_DWORD *)this = *(_DWORD *)a2;
-  *(this + 2) = *(_WORD *)(a2 + 4);
+  *(uint32_t *)this = *(uint32_t *)a2;
+  *(this + 2) = *(uint16_t *)(a2 + 4);
   return this;
 }
 
@@ -2095,8 +2138,9 @@ _WORD *__thiscall sub_2A7230(_WORD *this, int a2)
 // 1.1.0 FO: 0x002A69B0 | RVA: 0x002A75B0 | VA: 0x006A75B0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall ptr_plus_0xC_2A7290(_DWORD *this)
+int ptr_plus_0xC_2A7290(uint32_t *this)
 {
   return *this + 0xC;
 }
@@ -2107,29 +2151,29 @@ int __thiscall ptr_plus_0xC_2A7290(_DWORD *this)
 // 1.1.0 FO: 0x002A69C0 | RVA: 0x002A75C0 | VA: 0x006A75C0 | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall tree_buyNode_2A72A0(_DWORD *this, int a2, int a3)
+uint32_t *tree_buyNode_2A72A0(uint32_t *this, int a2, int a3)
 {
-  _DWORD *v4; // eax
-  _DWORD pExceptionObject[2]; // [esp+4h] [ebp-8h] BYREF
+  uint32_t *mallocRet;
+  uint32_t pExceptionObject[2];
 
   *(this + 2) = 0;
-  v4 = malloc(0x18u);
-  if ( !v4 )
+  mallocRet = malloc(0x18u);
+  if ( !mallocRet )
   {
     pExceptionObject[1] = "bad allocation";
     pExceptionObject[0] = &stdext::bad_alloc::`vftable';
     _CxxThrowException(pExceptionObject, (_ThrowInfo *)&_TI2_AVbad_alloc_stdext__);
   }
-  *(this + 1) = v4;
-  *v4 = v4;
-  *(_DWORD *)(*(this + 1) + 4) = *(this + 1);
-  *(_DWORD *)(*(this + 1) + 8) = *(this + 1);
-  *(_BYTE *)(*(this + 1) + 0x14) = 1;
-  *(_BYTE *)(*(this + 1) + 0x15) = 1;
+  *(this + 1) = mallocRet;
+  *mallocRet = mallocRet;
+  *(uint32_t *)(*(this + 1) + 4) = *(this + 1);
+  *(uint32_t *)(*(this + 1) + 8) = *(this + 1);
+  *(uint8_t *)(*(this + 1) + 0x14) = 1;
+  *(uint8_t *)(*(this + 1) + 0x15) = 1;
   return this;
 }
-// 70F1D0: using guessed type void *stdext::bad_alloc::`vftable';
 
 //======================================================================
 // copy2Fields_2A7320
@@ -2137,8 +2181,9 @@ _DWORD *__thiscall tree_buyNode_2A72A0(_DWORD *this, int a2, int a3)
 // 1.1.0 FO: 0x002A6A40 | RVA: 0x002A7640 | VA: 0x006A7640 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-float *__thiscall copy2Fields_2A7320(float *this, float *a2)
+float *copy2Fields_2A7320(float *this, float *a2)
 {
   *this = *a2;
   *(this + 1) = a2[1];
@@ -2150,34 +2195,35 @@ float *__thiscall copy2Fields_2A7320(float *this, float *a2)
 // FO: 0x002A6740 | RVA: 0x002A7340 | VA: 0x006A7340 | address: VERIFIED
 // 1.1.0 FO: 0x002A6A60 | RVA: 0x002A7660 | VA: 0x006A7660 | code: same
 // called by: Insert_Or_Find_RedBlack_Tree_Node
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall InsertRedBlackTreeNodeAlt(unsigned int *this, _DWORD *a2, char a3, _DWORD *a4, void *Block)
+uint32_t *InsertRedBlackTreeNodeAlt(uint32_t *this, uint32_t *a2, char a3, uint32_t *a4, void *Block)
 {
-  unsigned int v5; // eax
-  void *v6; // edi
-  _DWORD *v7; // edx
-  _DWORD *v8; // edx
-  int v9; // edx
-  _DWORD *v10; // eax
-  int v11; // edx
-  int *v12; // esi
-  int v13; // esi
-  _DWORD *v14; // edx
-  int v15; // esi
-  _DWORD *v16; // esi
-  _DWORD *v17; // edx
-  _DWORD *v18; // esi
-  int v19; // edi
-  int v20; // edi
-  _DWORD *v21; // edi
-  int v22; // esi
-  _DWORD *v23; // edx
-  int v24; // esi
-  int v25; // esi
-  _DWORD *v26; // esi
-  int v27; // edi
-  _DWORD *v28; // edi
-  int v29; // ecx
+  uint32_t v5;
+  void *Block2;
+  uint32_t *v7;
+  uint32_t *v8;
+  int v9;
+  uint32_t *v10;
+  int v11;
+  int *v12;
+  int v13;
+  uint32_t *v14;
+  int v15;
+  uint32_t *v16;
+  uint32_t *v17;
+  uint32_t *v18;
+  int v19;
+  int v20;
+  uint32_t *v21;
+  int v22;
+  uint32_t *v23;
+  int v24;
+  int v25;
+  uint32_t *v26;
+  int v27;
+  uint32_t *v28;
+  int v29;
 
   v5 = *(this + 2);
   if ( v5 >= 0xFFFFFFE )
@@ -2186,31 +2232,31 @@ _DWORD *__thiscall InsertRedBlackTreeNodeAlt(unsigned int *this, _DWORD *a2, cha
     std::_Xlength_error("map/set<T> too long");
   }
   *(this + 2) = v5 + 1;
-  v6 = Block;
-  *((_DWORD *)Block + 1) = a4;
-  v7 = (_DWORD *)*(this + 1);
+  Block2 = Block;
+  *((uint32_t *)Block + 1) = a4;
+  v7 = (uint32_t *)*(this + 1);
   if ( a4 == v7 )
   {
     v7[1] = Block;
-    *(_DWORD *)*(this + 1) = Block;
-    *(_DWORD *)(*(this + 1) + 8) = Block;
+    *(uint32_t *)*(this + 1) = Block;
+    *(uint32_t *)(*(this + 1) + 8) = Block;
   }
   else if ( a3 )
   {
     *a4 = Block;
-    v8 = (_DWORD *)*(this + 1);
-    if ( a4 == (_DWORD *)*v8 )
+    v8 = (uint32_t *)*(this + 1);
+    if ( a4 == (uint32_t *)*v8 )
       *v8 = Block;
   }
   else
   {
     a4[2] = Block;
     v9 = *(this + 1);
-    if ( a4 == *(_DWORD **)(v9 + 8) )
-      *(_DWORD *)(v9 + 8) = Block;
+    if ( a4 == *(uint32_t **)(v9 + 8) )
+      *(uint32_t *)(v9 + 8) = Block;
   }
   v10 = Block;
-  if ( !*(_BYTE *)(*((_DWORD *)Block + 1) + 0x14) )
+  if ( !*(uint8_t *)(*((uint32_t *)Block + 1) + 0x14) )
   {
     do
     {
@@ -2219,25 +2265,25 @@ _DWORD *__thiscall InsertRedBlackTreeNodeAlt(unsigned int *this, _DWORD *a2, cha
       if ( v11 == *v12 )
       {
         v13 = v12[2];
-        if ( *(_BYTE *)(v13 + 0x14) )
+        if ( *(uint8_t *)(v13 + 0x14) )
         {
-          if ( v10 == *(_DWORD **)(v11 + 8) )
+          if ( v10 == *(uint32_t **)(v11 + 8) )
           {
-            v10 = (_DWORD *)v10[1];
-            v14 = *(_DWORD **)(v11 + 8);
+            v10 = (uint32_t *)v10[1];
+            v14 = *(uint32_t **)(v11 + 8);
             v10[2] = *v14;
-            if ( !*(_BYTE *)(*v14 + 0x15) )
-              *(_DWORD *)(*v14 + 4) = v10;
+            if ( !*(uint8_t *)(*v14 + 0x15) )
+              *(uint32_t *)(*v14 + 4) = v10;
             v14[1] = v10[1];
             v15 = *(this + 1);
-            if ( v10 == *(_DWORD **)(v15 + 4) )
+            if ( v10 == *(uint32_t **)(v15 + 4) )
             {
-              *(_DWORD *)(v15 + 4) = v14;
+              *(uint32_t *)(v15 + 4) = v14;
             }
             else
             {
-              v16 = (_DWORD *)v10[1];
-              if ( v10 == (_DWORD *)*v16 )
+              v16 = (uint32_t *)v10[1];
+              if ( v10 == (uint32_t *)*v16 )
                 *v16 = v14;
               else
                 v16[2] = v14;
@@ -2245,63 +2291,63 @@ _DWORD *__thiscall InsertRedBlackTreeNodeAlt(unsigned int *this, _DWORD *a2, cha
             *v14 = v10;
             v10[1] = v14;
           }
-          *(_BYTE *)(v10[1] + 0x14) = 1;
-          *(_BYTE *)(*(_DWORD *)(v10[1] + 4) + 0x14) = 0;
-          v17 = *(_DWORD **)(v10[1] + 4);
-          v18 = (_DWORD *)*v17;
-          *v17 = *(_DWORD *)(*v17 + 8);
+          *(uint8_t *)(v10[1] + 0x14) = 1;
+          *(uint8_t *)(*(uint32_t *)(v10[1] + 4) + 0x14) = 0;
+          v17 = *(uint32_t **)(v10[1] + 4);
+          v18 = (uint32_t *)*v17;
+          *v17 = *(uint32_t *)(*v17 + 8);
           v19 = v18[2];
-          if ( !*(_BYTE *)(v19 + 0x15) )
-            *(_DWORD *)(v19 + 4) = v17;
+          if ( !*(uint8_t *)(v19 + 0x15) )
+            *(uint32_t *)(v19 + 4) = v17;
           v18[1] = v17[1];
           v20 = *(this + 1);
-          if ( v17 == *(_DWORD **)(v20 + 4) )
+          if ( v17 == *(uint32_t **)(v20 + 4) )
           {
-            *(_DWORD *)(v20 + 4) = v18;
+            *(uint32_t *)(v20 + 4) = v18;
             v18[2] = v17;
           }
           else
           {
-            v21 = (_DWORD *)v17[1];
-            if ( v17 == (_DWORD *)v21[2] )
+            v21 = (uint32_t *)v17[1];
+            if ( v17 == (uint32_t *)v21[2] )
               v21[2] = v18;
             else
               *v21 = v18;
             v18[2] = v17;
           }
 LABEL_50:
-          v6 = Block;
+          Block2 = Block;
           v17[1] = v18;
           continue;
         }
-        *(_BYTE *)(v11 + 0x14) = 1;
-        *(_BYTE *)(v13 + 0x14) = 1;
-        *(_BYTE *)(*(_DWORD *)(v10[1] + 4) + 0x14) = 0;
-        v10 = *(_DWORD **)(v10[1] + 4);
+        *(uint8_t *)(v11 + 0x14) = 1;
+        *(uint8_t *)(v13 + 0x14) = 1;
+        *(uint8_t *)(*(uint32_t *)(v10[1] + 4) + 0x14) = 0;
+        v10 = *(uint32_t **)(v10[1] + 4);
       }
       else
       {
         v22 = *v12;
-        if ( *(_BYTE *)(v22 + 0x14) )
+        if ( *(uint8_t *)(v22 + 0x14) )
         {
-          if ( v10 == *(_DWORD **)v11 )
+          if ( v10 == *(uint32_t **)v11 )
           {
-            v10 = (_DWORD *)v10[1];
-            v23 = *(_DWORD **)v11;
+            v10 = (uint32_t *)v10[1];
+            v23 = *(uint32_t **)v11;
             *v10 = v23[2];
             v24 = v23[2];
-            if ( !*(_BYTE *)(v24 + 0x15) )
-              *(_DWORD *)(v24 + 4) = v10;
+            if ( !*(uint8_t *)(v24 + 0x15) )
+              *(uint32_t *)(v24 + 4) = v10;
             v23[1] = v10[1];
             v25 = *(this + 1);
-            if ( v10 == *(_DWORD **)(v25 + 4) )
+            if ( v10 == *(uint32_t **)(v25 + 4) )
             {
-              *(_DWORD *)(v25 + 4) = v23;
+              *(uint32_t *)(v25 + 4) = v23;
             }
             else
             {
-              v26 = (_DWORD *)v10[1];
-              if ( v10 == (_DWORD *)v26[2] )
+              v26 = (uint32_t *)v10[1];
+              if ( v10 == (uint32_t *)v26[2] )
                 v26[2] = v23;
               else
                 *v26 = v23;
@@ -2309,23 +2355,23 @@ LABEL_50:
             v23[2] = v10;
             v10[1] = v23;
           }
-          *(_BYTE *)(v10[1] + 0x14) = 1;
-          *(_BYTE *)(*(_DWORD *)(v10[1] + 4) + 0x14) = 0;
-          v17 = *(_DWORD **)(v10[1] + 4);
-          v18 = (_DWORD *)v17[2];
+          *(uint8_t *)(v10[1] + 0x14) = 1;
+          *(uint8_t *)(*(uint32_t *)(v10[1] + 4) + 0x14) = 0;
+          v17 = *(uint32_t **)(v10[1] + 4);
+          v18 = (uint32_t *)v17[2];
           v17[2] = *v18;
-          if ( !*(_BYTE *)(*v18 + 0x15) )
-            *(_DWORD *)(*v18 + 4) = v17;
+          if ( !*(uint8_t *)(*v18 + 0x15) )
+            *(uint32_t *)(*v18 + 4) = v17;
           v18[1] = v17[1];
           v27 = *(this + 1);
-          if ( v17 == *(_DWORD **)(v27 + 4) )
+          if ( v17 == *(uint32_t **)(v27 + 4) )
           {
-            *(_DWORD *)(v27 + 4) = v18;
+            *(uint32_t *)(v27 + 4) = v18;
           }
           else
           {
-            v28 = (_DWORD *)v17[1];
-            if ( v17 == (_DWORD *)*v28 )
+            v28 = (uint32_t *)v17[1];
+            if ( v17 == (uint32_t *)*v28 )
               *v28 = v18;
             else
               v28[2] = v18;
@@ -2333,17 +2379,17 @@ LABEL_50:
           *v18 = v17;
           goto LABEL_50;
         }
-        *(_BYTE *)(v11 + 0x14) = 1;
-        *(_BYTE *)(v22 + 0x14) = 1;
-        *(_BYTE *)(*(_DWORD *)(v10[1] + 4) + 0x14) = 0;
-        v10 = *(_DWORD **)(v10[1] + 4);
+        *(uint8_t *)(v11 + 0x14) = 1;
+        *(uint8_t *)(v22 + 0x14) = 1;
+        *(uint8_t *)(*(uint32_t *)(v10[1] + 4) + 0x14) = 0;
+        v10 = *(uint32_t **)(v10[1] + 4);
       }
     }
-    while ( !*(_BYTE *)(v10[1] + 0x14) );
+    while ( !*(uint8_t *)(v10[1] + 0x14) );
   }
-  v29 = *(_DWORD *)(*(this + 1) + 4);
-  *a2 = v6;
-  *(_BYTE *)(v29 + 0x14) = 1;
+  v29 = *(uint32_t *)(*(this + 1) + 4);
+  *a2 = Block2;
+  *(uint8_t *)(v29 + 0x14) = 1;
   return a2;
 }
 
@@ -2353,10 +2399,11 @@ LABEL_50:
 // 1.1.0 FO: 0x002A6D10 | RVA: 0x002A7910 | VA: 0x006A7910 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_BYTE *__thiscall copy2Fields_2A75F0(_BYTE *this, _DWORD *a2, _BYTE *a3)
+uint8_t *copy2Fields_2A75F0(uint8_t *this, uint32_t *a2, uint8_t *a3)
 {
-  *(_DWORD *)this = *a2;
+  *(uint32_t *)this = *a2;
   *(this + 4) = *a3;
   return this;
 }
@@ -2367,8 +2414,9 @@ _BYTE *__thiscall copy2Fields_2A75F0(_BYTE *this, _DWORD *a2, _BYTE *a3)
 // 1.1.0 FO: 0x002A6D30 | RVA: 0x002A7930 | VA: 0x006A7930 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int *__thiscall call_BinaryTree_GetNext_2A7610(int *this)
+int *call_BinaryTree_GetNext_2A7610(int *this)
 {
   BinaryTree_GetNext(this);
   return this;
@@ -2380,16 +2428,17 @@ int *__thiscall call_BinaryTree_GetNext_2A7610(int *this)
 // 1.1.0 FO: 0x002A6D40 | RVA: 0x002A7940 | VA: 0x006A7940 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall sub_2A7620(int a1, int a2)
+int sub_2A7620(int a1, int a2)
 {
-  int result; // eax
+  int result;
 
   result = a1;
   if ( a1 )
   {
-    *(_DWORD *)a1 = *(_DWORD *)a2;
-    *(_WORD *)(a1 + 4) = *(_WORD *)(a2 + 4);
+    *(uint32_t *)a1 = *(uint32_t *)a2;
+    *(uint16_t *)(a1 + 4) = *(uint16_t *)(a2 + 4);
   }
   return result;
 }
@@ -2400,29 +2449,29 @@ int __stdcall sub_2A7620(int a1, int a2)
 // 1.1.0 FO: 0x002A6D70 | RVA: 0x002A7970 | VA: 0x006A7970 | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall tree_buyNode_2A7650(_DWORD *this, int a2, int a3)
+uint32_t *tree_buyNode_2A7650(uint32_t *this, int a2, int a3)
 {
-  _DWORD *v4; // eax
-  _DWORD pExceptionObject[2]; // [esp+4h] [ebp-8h] BYREF
+  uint32_t *mallocRet;
+  uint32_t pExceptionObject[2];
 
   *(this + 2) = 0;
-  v4 = malloc(0x18u);
-  if ( !v4 )
+  mallocRet = malloc(0x18u);
+  if ( !mallocRet )
   {
     pExceptionObject[1] = "bad allocation";
     pExceptionObject[0] = &stdext::bad_alloc::`vftable';
     _CxxThrowException(pExceptionObject, (_ThrowInfo *)&_TI2_AVbad_alloc_stdext__);
   }
-  *(this + 1) = v4;
-  *v4 = v4;
-  *(_DWORD *)(*(this + 1) + 4) = *(this + 1);
-  *(_DWORD *)(*(this + 1) + 8) = *(this + 1);
-  *(_BYTE *)(*(this + 1) + 0x14) = 1;
-  *(_BYTE *)(*(this + 1) + 0x15) = 1;
+  *(this + 1) = mallocRet;
+  *mallocRet = mallocRet;
+  *(uint32_t *)(*(this + 1) + 4) = *(this + 1);
+  *(uint32_t *)(*(this + 1) + 8) = *(this + 1);
+  *(uint8_t *)(*(this + 1) + 0x14) = 1;
+  *(uint8_t *)(*(this + 1) + 0x15) = 1;
   return this;
 }
-// 70F1D0: using guessed type void *stdext::bad_alloc::`vftable';
 
 //======================================================================
 // rbTree_find_or_step_2A76D0
@@ -2430,17 +2479,18 @@ _DWORD *__thiscall tree_buyNode_2A7650(_DWORD *this, int a2, int a3)
 // 1.1.0 FO: 0x002A6DF0 | RVA: 0x002A79F0 | VA: 0x006A79F0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall rbTree_find_or_step_2A76D0(_DWORD *this, _DWORD *a2, _DWORD *a3)
+uint32_t *rbTree_find_or_step_2A76D0(uint32_t *this, uint32_t *a2, uint32_t *a3)
 {
-  int *v3; // ecx
-  int *v4; // eax
+  int *v3;
+  int *v4;
 
   v3 = (int *)*(this + 1);
   v4 = (int *)v3[1];
-  while ( !*((_BYTE *)v4 + 0x15) )
+  while ( !*((uint8_t *)v4 + 0x15) )
   {
-    if ( (unsigned int)v4[3] >= *a3 )
+    if ( (uint32_t)v4[3] >= *a3 )
     {
       v3 = v4;
       v4 = (int *)*v4;
@@ -2458,15 +2508,16 @@ _DWORD *__thiscall rbTree_find_or_step_2A76D0(_DWORD *this, _DWORD *a2, _DWORD *
 // std::string::assign
 // FO: 0x002A6B10 | RVA: 0x002A7710 | VA: 0x006A7710 | address: VERIFIED
 // 1.1.0 FO: 0x002A6E30 | RVA: 0x002A7A30 | VA: 0x006A7A30 | code: same
+// call: __thiscall
 //======================================================================
-int *__thiscall std::string::assign(int *this, int *a2, unsigned int a3, size_t a4)
+int *std::string::assign(int *this, int *a2, uint32_t a3, size_t a4)
 {
-  int *v5; // ecx
-  unsigned int v6; // edi
-  unsigned int v7; // edi
-  unsigned int v9; // eax
-  int *v10; // eax
-  bool v11; // cf
+  int *v5;
+  uint32_t v6;
+  uint32_t v7;
+  uint32_t v9;
+  int *v10;
+  bool flag;
 
   v5 = a2;
   v6 = a2[4];
@@ -2491,30 +2542,30 @@ int *__thiscall std::string::assign(int *this, int *a2, unsigned int a3, size_t 
     if ( !v7 )
       return this;
 LABEL_11:
-    if ( (unsigned int)v5[5] >= 0x10 )
+    if ( (uint32_t)v5[5] >= 0x10 )
       v5 = (int *)*v5;
-    if ( (unsigned int)*(this + 5) < 0x10 )
+    if ( (uint32_t)*(this + 5) < 0x10 )
       v10 = this;
     else
       v10 = (int *)*this;
     memcpy(v10, (char *)v5 + a3, v7);
-    v11 = (unsigned int)*(this + 5) < 0x10;
+    flag = (uint32_t)*(this + 5) < 0x10;
     *(this + 4) = v7;
-    if ( !v11 )
+    if ( !flag )
     {
-      *(_BYTE *)(*this + v7) = 0;
+      *(uint8_t *)(*this + v7) = 0;
       return this;
     }
-    *((_BYTE *)this + v7) = 0;
+    *((uint8_t *)this + v7) = 0;
     return this;
   }
   if ( v7 )
     goto LABEL_11;
   *(this + 4) = 0;
   if ( v9 < 0x10 )
-    *(_BYTE *)this = 0;
+    *(uint8_t *)this = 0;
   else
-    *(_BYTE *)*this = 0;
+    *(uint8_t *)*this = 0;
   return this;
 }
 
@@ -2524,74 +2575,75 @@ LABEL_11:
 // 1.1.0 FO: 0x002A6F50 | RVA: 0x002A7B50 | VA: 0x006A7B50 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: uses_Tree_Operations_2A7E50_Insert_Or_Find_RedBlack_T_2A7C00, vector_insertN_2A7C30
+// call: __thiscall
 //======================================================================
-int __thiscall Insert_Or_Find_RedBlack_Tree_Node(_DWORD *this, int a2, _DWORD *Block, _DWORD *a4)
+int Insert_Or_Find_RedBlack_Tree_Node(uint32_t *this, int a2, uint32_t *Block, uint32_t *a4)
 {
-  _DWORD *v4; // edx
-  _DWORD *v6; // ecx
-  int *v7; // eax
-  _DWORD *v8; // esi
-  bool v9; // cl
-  unsigned int v10; // edi
-  _DWORD *v11; // edi
-  int v12; // edx
-  int result; // eax
-  int v14; // ecx
-  char v15; // [esp+Ch] [ebp-4h]
+  uint32_t *Block2;
+  uint32_t *v6;
+  int *v7;
+  uint32_t *v8;
+  bool flag;
+  uint32_t v10;
+  uint32_t *v11;
+  int v12;
+  int result;
+  int v14;
+  char v15;
 
-  v4 = Block;
-  v6 = (_DWORD *)this[1];
+  Block2 = Block;
+  v6 = (uint32_t *)this[1];
   v7 = (int *)v6[1];
   v8 = v6;
-  v9 = 1;
+  flag = 1;
   v15 = 1;
-  if ( !*((_BYTE *)v7 + 0x15) )
+  if ( !*((uint8_t *)v7 + 0x15) )
   {
     v10 = Block[3];
     do
     {
       v8 = v7;
-      if ( (_BYTE)a4 )
-        v9 = v7[3] >= v10;
+      if ( (uint8_t)a4 )
+        flag = v7[3] >= v10;
       else
-        v9 = v10 < v7[3];
-      v15 = v9;
-      if ( v9 )
+        flag = v10 < v7[3];
+      v15 = flag;
+      if ( flag )
         v7 = (int *)*v7;
       else
         v7 = (int *)v7[2];
     }
-    while ( !*((_BYTE *)v7 + 0x15) );
+    while ( !*((uint8_t *)v7 + 0x15) );
   }
   v11 = v8;
   a4 = v8;
-  if ( v9 )
+  if ( flag )
   {
-    if ( v8 == *(_DWORD **)this[1] )
+    if ( v8 == *(uint32_t **)this[1] )
     {
       v12 = *InsertRedBlackTreeNodeAlt(this, &a4, 1, v8, Block);
       result = a2;
-      *(_DWORD *)a2 = v12;
-      *(_BYTE *)(a2 + 4) = 1;
+      *(uint32_t *)a2 = v12;
+      *(uint8_t *)(a2 + 4) = 1;
       return result;
     }
     BinaryTree_GetNext((int *)&a4);
     v11 = a4;
-    v4 = Block;
+    Block2 = Block;
   }
-  if ( v11[3] >= v4[3] )
+  if ( v11[3] >= Block2[3] )
   {
-    free(v4);
+    free(Block2);
     result = a2;
-    *(_DWORD *)a2 = v11;
-    *(_BYTE *)(a2 + 4) = 0;
+    *(uint32_t *)a2 = v11;
+    *(uint8_t *)(a2 + 4) = 0;
   }
   else
   {
-    v14 = *InsertRedBlackTreeNodeAlt(this, &a4, v15, v8, v4);
+    v14 = *InsertRedBlackTreeNodeAlt(this, &a4, v15, v8, Block2);
     result = a2;
-    *(_DWORD *)a2 = v14;
-    *(_BYTE *)(a2 + 4) = 1;
+    *(uint32_t *)a2 = v14;
+    *(uint8_t *)(a2 + 4) = 1;
   }
   return result;
 }
@@ -2603,15 +2655,15 @@ int __thiscall Insert_Or_Find_RedBlack_Tree_Node(_DWORD *this, int a2, _DWORD *B
 // name: UNKNOWN
 // called by: nobody found
 //======================================================================
-int __cdecl sub_2A7940(int a1, int a2, int a3)
+int sub_2A7940(int a1, int a2, int a3)
 {
-  int result; // eax
+  int result;
 
   result = a2;
   if ( a2 )
   {
-    *(_DWORD *)a2 = *(_DWORD *)a3;
-    *(_WORD *)(a2 + 4) = *(_WORD *)(a3 + 4);
+    *(uint32_t *)a2 = *(uint32_t *)a3;
+    *(uint16_t *)(a2 + 4) = *(uint16_t *)(a3 + 4);
   }
   return result;
 }
@@ -2622,27 +2674,28 @@ int __cdecl sub_2A7940(int a1, int a2, int a3)
 // 1.1.0 FO: 0x002A7090 | RVA: 0x002A7C90 | VA: 0x006A7C90 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int **__thiscall rbTree_find_or_step_2A7970(int **this, int **a2, _DWORD *a3)
+int **rbTree_find_or_step_2A7970(int **this, int **a2, uint32_t *a3)
 {
-  int *v3; // edx
-  int v4; // eax
+  int *v3;
+  int v4;
 
   v3 = *(this + 1);
   v4 = v3[1];
-  while ( !*(_BYTE *)(v4 + 0x15) )
+  while ( !*(uint8_t *)(v4 + 0x15) )
   {
-    if ( *(_DWORD *)(v4 + 0xC) >= *a3 )
+    if ( *(uint32_t *)(v4 + 0xC) >= *a3 )
     {
       v3 = (int *)v4;
-      v4 = *(_DWORD *)v4;
+      v4 = *(uint32_t *)v4;
     }
     else
     {
-      v4 = *(_DWORD *)(v4 + 8);
+      v4 = *(uint32_t *)(v4 + 8);
     }
   }
-  if ( v3 == *(this + 1) || *a3 < (unsigned int)v3[3] )
+  if ( v3 == *(this + 1) || *a3 < (uint32_t)v3[3] )
   {
     *a2 = *(this + 1);
     return a2;
@@ -2658,15 +2711,16 @@ int **__thiscall rbTree_find_or_step_2A7970(int **this, int **a2, _DWORD *a3)
 // std::string::assign
 // FO: 0x002A6DF0 | RVA: 0x002A79F0 | VA: 0x006A79F0 | address: VERIFIED
 // 1.1.0 FO: 0x002A7110 | RVA: 0x002A7D10 | VA: 0x006A7D10 | code: same
+// call: __thiscall
 //======================================================================
-int *__thiscall std::string::assign(int *this, char *Src, size_t Size)
+int *std::string::assign(int *this, char *Src, size_t Size)
 {
-  unsigned int v4; // ecx
-  int *v5; // eax
-  int *v6; // eax
-  size_t v8; // eax
-  int *v9; // eax
-  bool v10; // cf
+  uint32_t v4;
+  int *v5;
+  int *v6;
+  size_t v8;
+  int *v9;
+  bool flag;
 
   if ( Src )
   {
@@ -2680,7 +2734,7 @@ int *__thiscall std::string::assign(int *this, char *Src, size_t Size)
         if ( v4 < 0x10 )
           return std::string::assign(this, this, Src - (char *)this, Size);
         else
-          return std::string::assign(this, this, (unsigned int)&Src[-*this], Size);
+          return std::string::assign(this, this, (uint32_t)&Src[-*this], Size);
       }
     }
   }
@@ -2693,28 +2747,28 @@ int *__thiscall std::string::assign(int *this, char *Src, size_t Size)
     if ( !Size )
       return this;
 LABEL_17:
-    if ( (unsigned int)*(this + 5) < 0x10 )
+    if ( (uint32_t)*(this + 5) < 0x10 )
       v9 = this;
     else
       v9 = (int *)*this;
     memcpy(v9, Src, Size);
-    v10 = (unsigned int)*(this + 5) < 0x10;
+    flag = (uint32_t)*(this + 5) < 0x10;
     *(this + 4) = Size;
-    if ( !v10 )
+    if ( !flag )
     {
-      *(_BYTE *)(*this + Size) = 0;
+      *(uint8_t *)(*this + Size) = 0;
       return this;
     }
-    *((_BYTE *)this + Size) = 0;
+    *((uint8_t *)this + Size) = 0;
     return this;
   }
   if ( Size )
     goto LABEL_17;
   *(this + 4) = 0;
   if ( v8 < 0x10 )
-    *(_BYTE *)this = 0;
+    *(uint8_t *)this = 0;
   else
-    *(_BYTE *)*this = 0;
+    *(uint8_t *)*this = 0;
   return this;
 }
 
@@ -2723,11 +2777,12 @@ LABEL_17:
 // FO: 0x002A6F30 | RVA: 0x002A7B30 | VA: 0x006A7B30 | address: VERIFIED
 // 1.1.0 FO: 0x002A7250 | RVA: 0x002A7E50 | VA: 0x006A7E50 | code: same
 // called by: uses_Tree_Operations_2A7E50_Insert_Or_Find_RedBlack_T_2A7C00
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall Tree_Operations_2A7E50(_DWORD *this, int a2)
+uint32_t *Tree_Operations_2A7E50(uint32_t *this, int a2)
 {
-  _DWORD *result; // eax
-  _DWORD pExceptionObject[2]; // [esp+4h] [ebp-8h] BYREF
+  uint32_t *result;
+  uint32_t pExceptionObject[2];
 
   result = malloc(0x18u);
   if ( !result )
@@ -2739,15 +2794,14 @@ _DWORD *__thiscall Tree_Operations_2A7E50(_DWORD *this, int a2)
   *result = this[1];
   result[1] = this[1];
   result[2] = this[1];
-  *((_WORD *)result + 0xA) = 0;
-  if ( result != (_DWORD *)0xFFFFFFF4 )
+  *((uint16_t *)result + 0xA) = 0;
+  if ( result != (uint32_t *)0xFFFFFFF4 )
   {
-    result[3] = *(_DWORD *)a2;
-    *((_WORD *)result + 8) = *(_WORD *)(a2 + 4);
+    result[3] = *(uint32_t *)a2;
+    *((uint16_t *)result + 8) = *(uint16_t *)(a2 + 4);
   }
   return result;
 }
-// 70F1D0: using guessed type void *stdext::bad_alloc::`vftable';
 
 //======================================================================
 // call_std_string_append_2A7BB0
@@ -2755,8 +2809,9 @@ _DWORD *__thiscall Tree_Operations_2A7E50(_DWORD *this, int a2)
 // 1.1.0 FO: 0x002A72D0 | RVA: 0x002A7ED0 | VA: 0x006A7ED0 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int *__thiscall call_std_string_append_2A7BB0(int *this, char a2)
+int *call_std_string_append_2A7BB0(int *this, char a2)
 {
   return std::string::append(this, 1u, a2);
 }
@@ -2767,8 +2822,9 @@ int *__thiscall call_std_string_append_2A7BB0(int *this, char a2)
 // 1.1.0 FO: 0x002A72F0 | RVA: 0x002A7EF0 | VA: 0x006A7EF0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int *__thiscall uses_std_string_assign_strlen_2A7BD0(int *this, char *Src)
+int *uses_std_string_assign_strlen_2A7BD0(int *this, char *Src)
 {
   return std::string::assign(this, Src, strlen(Src));
 }
@@ -2779,13 +2835,14 @@ int *__thiscall uses_std_string_assign_strlen_2A7BD0(int *this, char *Src)
 // 1.1.0 FO: 0x002A7320 | RVA: 0x002A7F20 | VA: 0x006A7F20 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall uses_Tree_Operations_2A7E50_Insert_Or_Find_RedBlack_T_2A7C00(_DWORD *this, int a2, int a3)
+int uses_Tree_Operations_2A7E50_Insert_Or_Find_RedBlack_T_2A7C00(uint32_t *this, int a2, int a3)
 {
-  _DWORD *v4; // eax
+  uint32_t *treeOperations2a7e50Ret;
 
-  v4 = Tree_Operations_2A7E50(this, a3);
-  Insert_Or_Find_RedBlack_Tree_Node(this, a2, v4, 0);
+  treeOperations2a7e50Ret = Tree_Operations_2A7E50(this, a3);
+  Insert_Or_Find_RedBlack_Tree_Node(this, a2, treeOperations2a7e50Ret, 0);
   return a2;
 }
 
@@ -2795,38 +2852,39 @@ int __thiscall uses_Tree_Operations_2A7E50_Insert_Or_Find_RedBlack_T_2A7C00(_DWO
 // 1.1.0 FO: 0x002A7350 | RVA: 0x002A7F50 | VA: 0x006A7F50 | code: changed
 // name: GUESS (was unnamed in the original listing)
 // called by: InitializeTitleMessageText_2DE910, cQlocMessageText::a_6C2590, cQlocMessageText::renderTextWithBounds
+// call: __thiscall
 //======================================================================
-__int16 __thiscall vector_insertN_2A7C30(_DWORD *this, int *a2, int a3)
+int16_t vector_insertN_2A7C30(uint32_t *this, int *a2, int a3)
 {
-  _DWORD *v3; // edi
-  unsigned __int16 i; // si
-  _DWORD *v5; // eax
-  unsigned __int16 v6; // si
-  _DWORD *v7; // eax
-  unsigned __int16 j; // si
-  _DWORD *v9; // eax
-  unsigned __int16 v10; // si
-  _DWORD *v11; // eax
-  unsigned __int16 v12; // si
-  _DWORD *v13; // eax
-  unsigned __int16 v14; // si
-  _DWORD *v15; // eax
-  _DWORD *v16; // eax
-  uint8_t language_8; // al
-  int *v18; // ecx
-  int v19; // eax
-  int *v20; // edx
-  int *v21; // eax
-  bool v22; // zf
-  int *v23; // ecx
-  int v24; // eax
-  int *v25; // edx
-  int v26; // eax
-  int **v27; // eax
-  int v29[2]; // [esp+8h] [ebp-1Ch] BYREF
-  int v30; // [esp+10h] [ebp-14h]
-  _DWORD pExceptionObject[2]; // [esp+18h] [ebp-Ch] BYREF
-  _DWORD *v32; // [esp+20h] [ebp-4h]
+  uint32_t *v3;
+  uint16_t i;
+  uint32_t *mallocRet;
+  uint16_t v6;
+  uint32_t *mallocRet2;
+  uint16_t j;
+  uint32_t *mallocRet3;
+  uint16_t v10;
+  uint32_t *mallocRet4;
+  uint16_t v12;
+  uint32_t *mallocRet5;
+  uint16_t v14;
+  uint32_t *mallocRet6;
+  uint32_t *mallocRet7;
+  uint8_t language;
+  int *v18;
+  int v19;
+  int *v20;
+  int *v21;
+  bool flag;
+  int *v23;
+  int v24;
+  int *v25;
+  int v26;
+  int **v27;
+  int v29[2];
+  int v30;
+  uint32_t pExceptionObject[2];
+  uint32_t *v32;
 
   v3 = this;
   v32 = this;
@@ -2838,37 +2896,37 @@ __int16 __thiscall vector_insertN_2A7C30(_DWORD *this, int *a2, int a3)
       for ( i = 0; i < 0x3F8u; ++i )
       {
         v30 = dword_80FE68[i];
-        v5 = malloc(0x18u);
-        if ( !v5 )
+        mallocRet = malloc(0x18u);
+        if ( !mallocRet )
           goto LABEL_36;
-        *v5 = v3[0x61];
-        v5[1] = v3[0x61];
-        v5[2] = v3[0x61];
-        *((_WORD *)v5 + 0xA) = 0;
-        if ( v5 != (_DWORD *)0xFFFFFFF4 )
+        *mallocRet = v3[0x61];
+        mallocRet[1] = v3[0x61];
+        mallocRet[2] = v3[0x61];
+        *((uint16_t *)mallocRet + 0xA) = 0;
+        if ( mallocRet != (uint32_t *)0xFFFFFFF4 )
         {
-          v5[3] = v30;
-          *((_WORD *)v5 + 8) = i;
+          mallocRet[3] = v30;
+          *((uint16_t *)mallocRet + 8) = i;
         }
-        Insert_Or_Find_RedBlack_Tree_Node(v3 + 0x60, (int)v29, v5, 0);
+        Insert_Or_Find_RedBlack_Tree_Node(v3 + 0x60, (int)v29, mallocRet, 0);
       }
       v6 = 0;
       while ( 1 )
       {
         v30 = dword_80FAD8[v6];
-        v7 = malloc(0x18u);
-        if ( !v7 )
+        mallocRet2 = malloc(0x18u);
+        if ( !mallocRet2 )
           break;
-        *v7 = v3[0x65];
-        v7[1] = v3[0x65];
-        v7[2] = v3[0x65];
-        *((_WORD *)v7 + 0xA) = 0;
-        if ( v7 != (_DWORD *)0xFFFFFFF4 )
+        *mallocRet2 = v3[0x65];
+        mallocRet2[1] = v3[0x65];
+        mallocRet2[2] = v3[0x65];
+        *((uint16_t *)mallocRet2 + 0xA) = 0;
+        if ( mallocRet2 != (uint32_t *)0xFFFFFFF4 )
         {
-          v7[3] = v30;
-          *((_WORD *)v7 + 8) = v6;
+          mallocRet2[3] = v30;
+          *((uint16_t *)mallocRet2 + 8) = v6;
         }
-        Insert_Or_Find_RedBlack_Tree_Node(v3 + 0x64, (int)v29, v7, 0);
+        Insert_Or_Find_RedBlack_Tree_Node(v3 + 0x64, (int)v29, mallocRet2, 0);
         if ( ++v6 >= 0xBDu )
           goto LABEL_13;
       }
@@ -2884,38 +2942,38 @@ LABEL_13:
       for ( j = 0; j < 0x371u; ++j )
       {
         v30 = dword_80EA50[j];
-        v9 = malloc(0x18u);
-        if ( !v9 )
+        mallocRet3 = malloc(0x18u);
+        if ( !mallocRet3 )
           goto LABEL_36;
-        *v9 = v3[0x61];
-        v9[1] = v3[0x61];
-        v9[2] = v3[0x61];
-        *((_WORD *)v9 + 0xA) = 0;
-        if ( v9 != (_DWORD *)0xFFFFFFF4 )
+        *mallocRet3 = v3[0x61];
+        mallocRet3[1] = v3[0x61];
+        mallocRet3[2] = v3[0x61];
+        *((uint16_t *)mallocRet3 + 0xA) = 0;
+        if ( mallocRet3 != (uint32_t *)0xFFFFFFF4 )
         {
-          v9[3] = v30;
-          *((_WORD *)v9 + 8) = j;
+          mallocRet3[3] = v30;
+          *((uint16_t *)mallocRet3 + 8) = j;
         }
-        Insert_Or_Find_RedBlack_Tree_Node(v3 + 0x60, (int)v29, v9, 0);
+        Insert_Or_Find_RedBlack_Tree_Node(v3 + 0x60, (int)v29, mallocRet3, 0);
       }
       v3 = v32;
       v10 = 0;
       do
       {
         v30 = dword_80E6D8[v10];
-        v11 = malloc(0x18u);
-        if ( !v11 )
+        mallocRet4 = malloc(0x18u);
+        if ( !mallocRet4 )
           goto LABEL_36;
-        *v11 = v3[0x65];
-        v11[1] = v3[0x65];
-        v11[2] = v3[0x65];
-        *((_WORD *)v11 + 0xA) = 0;
-        if ( v11 != (_DWORD *)0xFFFFFFF4 )
+        *mallocRet4 = v3[0x65];
+        mallocRet4[1] = v3[0x65];
+        mallocRet4[2] = v3[0x65];
+        *((uint16_t *)mallocRet4 + 0xA) = 0;
+        if ( mallocRet4 != (uint32_t *)0xFFFFFFF4 )
         {
-          v11[3] = v30;
-          *((_WORD *)v11 + 8) = v10;
+          mallocRet4[3] = v30;
+          *((uint16_t *)mallocRet4 + 8) = v10;
         }
-        Insert_Or_Find_RedBlack_Tree_Node(v3 + 0x64, (int)v29, v11, 0);
+        Insert_Or_Find_RedBlack_Tree_Node(v3 + 0x64, (int)v29, mallocRet4, 0);
       }
       while ( ++v10 < 0xB8u );
     }
@@ -2926,19 +2984,19 @@ LABEL_13:
       do
       {
         v30 = dword_80D670[v12];
-        v13 = malloc(0x18u);
-        if ( !v13 )
+        mallocRet5 = malloc(0x18u);
+        if ( !mallocRet5 )
           goto LABEL_36;
-        *v13 = v3[0x61];
-        v13[1] = v3[0x61];
-        v13[2] = v3[0x61];
-        *((_WORD *)v13 + 0xA) = 0;
-        if ( v13 != (_DWORD *)0xFFFFFFF4 )
+        *mallocRet5 = v3[0x61];
+        mallocRet5[1] = v3[0x61];
+        mallocRet5[2] = v3[0x61];
+        *((uint16_t *)mallocRet5 + 0xA) = 0;
+        if ( mallocRet5 != (uint32_t *)0xFFFFFFF4 )
         {
-          v13[3] = v30;
-          *((_WORD *)v13 + 8) = v12;
+          mallocRet5[3] = v30;
+          *((uint16_t *)mallocRet5 + 8) = v12;
         }
-        Insert_Or_Find_RedBlack_Tree_Node(v3 + 0x60, (int)v29, v13, 0);
+        Insert_Or_Find_RedBlack_Tree_Node(v3 + 0x60, (int)v29, mallocRet5, 0);
         ++v12;
       }
       while ( v12 < 0x36Bu );
@@ -2947,19 +3005,19 @@ LABEL_13:
       while ( 1 )
       {
         v30 = dword_80D2F8[v14];
-        v15 = malloc(0x18u);
-        if ( !v15 )
+        mallocRet6 = malloc(0x18u);
+        if ( !mallocRet6 )
           goto LABEL_36;
-        *v15 = v3[0x65];
-        v15[1] = v3[0x65];
-        v15[2] = v3[0x65];
-        *((_WORD *)v15 + 0xA) = 0;
-        if ( v15 != (_DWORD *)0xFFFFFFF4 )
+        *mallocRet6 = v3[0x65];
+        mallocRet6[1] = v3[0x65];
+        mallocRet6[2] = v3[0x65];
+        *((uint16_t *)mallocRet6 + 0xA) = 0;
+        if ( mallocRet6 != (uint32_t *)0xFFFFFFF4 )
         {
-          v15[3] = v30;
-          *((_WORD *)v15 + 8) = v14;
+          mallocRet6[3] = v30;
+          *((uint16_t *)mallocRet6 + 8) = v14;
         }
-        Insert_Or_Find_RedBlack_Tree_Node(v3 + 0x64, (int)v29, v15, 0);
+        Insert_Or_Find_RedBlack_Tree_Node(v3 + 0x64, (int)v29, mallocRet6, 0);
         if ( ++v14 >= 0xB8u )
           goto LABEL_43;
       }
@@ -2968,53 +3026,53 @@ LABEL_13:
     do
     {
       v30 = dword_80CE18[v12];
-      v16 = malloc(0x18u);
-      if ( !v16 )
+      mallocRet7 = malloc(0x18u);
+      if ( !mallocRet7 )
         goto LABEL_36;
-      *v16 = v3[0x61];
-      v16[1] = v3[0x61];
-      v16[2] = v3[0x61];
-      *((_WORD *)v16 + 0xA) = 0;
-      if ( v16 != (_DWORD *)0xFFFFFFF4 )
+      *mallocRet7 = v3[0x61];
+      mallocRet7[1] = v3[0x61];
+      mallocRet7[2] = v3[0x61];
+      *((uint16_t *)mallocRet7 + 0xA) = 0;
+      if ( mallocRet7 != (uint32_t *)0xFFFFFFF4 )
       {
-        v16[3] = v30;
-        *((_WORD *)v16 + 8) = v12;
+        mallocRet7[3] = v30;
+        *((uint16_t *)mallocRet7 + 8) = v12;
       }
-      Insert_Or_Find_RedBlack_Tree_Node(v3 + 0x60, (int)v29, v16, 0);
+      Insert_Or_Find_RedBlack_Tree_Node(v3 + 0x60, (int)v29, mallocRet7, 0);
       ++v12;
     }
     while ( v12 < 0x104u );
     v3 = v32;
   }
 LABEL_43:
-  if ( a3 == 1 && ((language_8 = pSys->language_8) == 0 || language_8 == 7 || language_8 == 6) )
+  if ( a3 == 1 && ((language = pSys->language_8) == 0 || language == 7 || language == 6) )
   {
     v18 = (int *)v3[0x65];
     v19 = v18[1];
     v20 = a2;
-    while ( !*(_BYTE *)(v19 + 0x15) )
+    while ( !*(uint8_t *)(v19 + 0x15) )
     {
-      if ( *(_DWORD *)(v19 + 0xC) >= (unsigned int)a2 )
+      if ( *(uint32_t *)(v19 + 0xC) >= (uint32_t)a2 )
       {
         v18 = (int *)v19;
-        v19 = *(_DWORD *)v19;
+        v19 = *(uint32_t *)v19;
       }
       else
       {
-        v19 = *(_DWORD *)(v19 + 8);
+        v19 = *(uint32_t *)(v19 + 8);
       }
     }
     v21 = (int *)v3[0x65];
     a2 = v18;
-    if ( v18 == v21 || (unsigned int)v20 < v18[3] )
+    if ( v18 == v21 || (uint32_t)v20 < v18[3] )
     {
       a3 = (int)v21;
-      v22 = v21 == (int *)v3[0x65];
+      flag = v21 == (int *)v3[0x65];
     }
     else
     {
       v21 = a2;
-      v22 = a2 == (int *)v3[0x65];
+      flag = a2 == (int *)v3[0x65];
     }
   }
   else
@@ -3022,21 +3080,21 @@ LABEL_43:
     v23 = (int *)v3[0x61];
     v24 = v23[1];
     v25 = a2;
-    while ( !*(_BYTE *)(v24 + 0x15) )
+    while ( !*(uint8_t *)(v24 + 0x15) )
     {
-      if ( *(_DWORD *)(v24 + 0xC) >= (unsigned int)a2 )
+      if ( *(uint32_t *)(v24 + 0xC) >= (uint32_t)a2 )
       {
         v23 = (int *)v24;
-        v24 = *(_DWORD *)v24;
+        v24 = *(uint32_t *)v24;
       }
       else
       {
-        v24 = *(_DWORD *)(v24 + 8);
+        v24 = *(uint32_t *)(v24 + 8);
       }
     }
     v26 = v3[0x61];
     a2 = v23;
-    if ( v23 == (int *)v26 || (unsigned int)v25 < v23[3] )
+    if ( v23 == (int *)v26 || (uint32_t)v25 < v23[3] )
     {
       a3 = v26;
       v27 = (int **)&a3;
@@ -3046,34 +3104,26 @@ LABEL_43:
       v27 = &a2;
     }
     v21 = *v27;
-    v22 = v21 == (int *)v3[0x61];
+    flag = v21 == (int *)v3[0x61];
   }
-  if ( v22 )
+  if ( flag )
     return 0;
   else
-    return *((_WORD *)v21 + 8);
+    return *((uint16_t *)v21 + 8);
 }
-// 70F1D0: using guessed type void *stdext::bad_alloc::`vftable';
-// 80CDA0: using guessed type int dword_80CDA0;
-// 80CE18: using guessed type int dword_80CE18[312];
-// 80D2F8: using guessed type int dword_80D2F8[222];
-// 80D670: using guessed type int dword_80D670[1050];
-// 80E6D8: using guessed type int dword_80E6D8[222];
-// 80EA50: using guessed type int dword_80EA50[1058];
-// 80FAD8: using guessed type int dword_80FAD8[228];
-// 80FE68: using guessed type int dword_80FE68[1220];
 
 //======================================================================
 // std::string::string
 // FO: 0x002A7350 | RVA: 0x002A7F50 | VA: 0x006A7F50 | address: VERIFIED
 // 1.1.0 FO: 0x002A78D0 | RVA: 0x002A84D0 | VA: 0x006A84D0 | code: same
 // called by: std__System_error_category_vf0_66A943
+// call: __thiscall
 //======================================================================
-int *__thiscall std::string::string(int *this, char *Src)
+int *std::string::string(int *this, char *Src)
 {
   *(this + 5) = 0xF;
   *(this + 4) = 0;
-  *(_BYTE *)this = 0;
+  *(uint8_t *)this = 0;
   std::string::assign(this, Src, strlen(Src));
   return this;
 }
@@ -3084,57 +3134,58 @@ int *__thiscall std::string::string(int *this, char *Src)
 // 1.1.0 FO: 0x002A7920 | RVA: 0x002A8520 | VA: 0x006A8520 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: cQlocMessageText::cQlocMessageText
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall ConstructRedBlackTree(_DWORD *this)
+uint32_t *ConstructRedBlackTree(uint32_t *this)
 {
-  _DWORD *v2; // eax
-  _DWORD pExceptionObject[2]; // [esp+4h] [ebp-8h] BYREF
+  uint32_t *mallocRet;
+  uint32_t pExceptionObject[2];
 
   this[2] = 0;
-  v2 = malloc(0x18u);
-  if ( !v2 )
+  mallocRet = malloc(0x18u);
+  if ( !mallocRet )
   {
     pExceptionObject[1] = "bad allocation";
     pExceptionObject[0] = &stdext::bad_alloc::`vftable';
     _CxxThrowException(pExceptionObject, (_ThrowInfo *)&_TI2_AVbad_alloc_stdext__);
   }
-  this[1] = v2;
-  *v2 = v2;
-  *(_DWORD *)(this[1] + 4) = this[1];
-  *(_DWORD *)(this[1] + 8) = this[1];
-  *(_BYTE *)(this[1] + 0x14) = 1;
-  *(_BYTE *)(this[1] + 0x15) = 1;
+  this[1] = mallocRet;
+  *mallocRet = mallocRet;
+  *(uint32_t *)(this[1] + 4) = this[1];
+  *(uint32_t *)(this[1] + 8) = this[1];
+  *(uint8_t *)(this[1] + 0x14) = 1;
+  *(uint8_t *)(this[1] + 0x15) = 1;
   return this;
 }
-// 70F1D0: using guessed type void *stdext::bad_alloc::`vftable';
 
 //======================================================================
 // std::string::construct
 // FO: 0x002A7420 | RVA: 0x002A8020 | VA: 0x006A8020 | address: VERIFIED
 // 1.1.0 FO: 0x002A79A0 | RVA: 0x002A85A0 | VA: 0x006A85A0 | code: same
 // called by: InitializeTitleMessageText_2DE910, cQlocMessageText::a_6C2590, cQlocMessageText::renderTextWithBounds
+// call: __stdcall
 //======================================================================
-int __stdcall std::string::construct(char **str)
+int std::string::construct(char **str)
 {
-  int v1; // esi
-  char *v2; // edx
-  unsigned int v4; // edi
-  int v5; // esi
-  unsigned int v6; // eax
-  char v7; // al
-  const char *v8; // eax
-  int v9; // edx
-  int v10; // edx
-  char v11[4]; // [esp+8h] [ebp-24h]
-  char v12; // [esp+8h] [ebp-24h]
-  char v13; // [esp+8h] [ebp-24h]
-  char *String[4]; // [esp+Ch] [ebp-20h] BYREF
-  int v15; // [esp+1Ch] [ebp-10h]
-  unsigned int v16; // [esp+20h] [ebp-Ch]
+  int v1;
+  char *v2;
+  uint32_t v4;
+  int v5;
+  uint32_t v6;
+  char v7;
+  const char *v8;
+  int v9;
+  int v10;
+  char v11[4];
+  char v12;
+  char v13;
+  char *String[4];
+  int v15;
+  uint32_t v16;
 
   v1 = **str;
   v2 = *str + 1;
-  *(_DWORD *)v11 = v2;
+  *(uint32_t *)v11 = v2;
   *str = v2;
   if ( !v1 )
     return 0;
@@ -3160,7 +3211,7 @@ LABEL_5:
     while ( 1 )
     {
       v9 = *v2;
-      *str = (char *)++*(_DWORD *)v11;
+      *str = (char *)++*(uint32_t *)v11;
       if ( !v9 || (v9 & 0xC0) != 0x80 )
         break;
       v10 = (v9 & 0x3F) << (2 * (3 * (v4 - v6++) - 3));
@@ -3209,7 +3260,7 @@ LABEL_5:
       v1 = atoi(v8);
     }
     if ( v16 >= 0x10 )
-      operator delete((_DWORD *)String[0]);
+      operator delete((uint32_t *)String[0]);
   }
   return v1;
 }
@@ -3225,16 +3276,16 @@ LABEL_5:
 //======================================================================
 cQlocMessageText *cQlocMessageText_getInstance_2A86A0()
 {
-  cQlocMessageText *result; // eax
-  cQlocMessageText *v1; // eax
+  cQlocMessageText *result;
+  cQlocMessageText *qlocMessageText;
 
   result = gQlocText;
   if ( !gQlocText )
   {
-    v1 = (cQlocMessageText *)malloc(0x1B0u);
-    if ( v1 )
+    qlocMessageText = (cQlocMessageText *)malloc(0x1B0u);
+    if ( qlocMessageText )
     {
-      result = cQlocMessageText::cQlocMessageText(v1);
+      result = cQlocMessageText::cQlocMessageText(qlocMessageText);
       gQlocText = result;
     }
     else
@@ -3376,11 +3427,4 @@ float *__thiscall cQlocMouse::renderMouseCursor(cQlocMouse *pMouse)
 }
 // 2A8C60: could not find valid save-restore pair for ebp
 // 2A8C6C: variable 'savedEBP' is possibly undefined
-// 70E230: using guessed type __int128 xmmword_70E230;
-// 70E250: using guessed type __int128 xmmword_70E250;
-// 70E270: using guessed type __int128 xmmword_70E270;
-// 70E290: using guessed type __int128 xmmword_70E290;
-// 82CF84: using guessed type float g_InternalLetterboxHeight;
-// CED9F0: using guessed type int dwBackBufferWidth;
-// CEDA98: using guessed type int dwBackBufferHeight;
 

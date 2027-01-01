@@ -20,40 +20,40 @@ float flt_87C338; // weak | EXE VA 0x00C78AB8 (1.1.0: 0x00C7C338) VERIFIED
 // 1.1.0 FO: 0x00416D20 | RVA: 0x00417920 | VA: 0x00817920 | code: same
 // address taken by: prologSt3
 //======================================================================
-void __cdecl R30dMain()
+void R30dMain()
 {
-  R30D_WORK_mb *v0; // ecx
-  int i; // esi
-  cEmSwitch *v2; // ecx
-  int v3; // eax
-  R30D_WORK_mb *v4; // eax
-  cEm *ppEm; // [esp+0h] [ebp-8h] BYREF
-  cEm *v6; // [esp+4h] [ebp-4h] BYREF
+  R30D_WORK_mb *r30dWork;
+  int i;
+  cEmSwitch *emSwitch;
+  int flagsRoom;
+  R30D_WORK_mb *r30dWork2;
+  cEm *ppEm;
+  cEm *em;
 
-  v0 = g_R30d_work;
+  r30dWork = g_R30d_work;
   g_R30d_work->deltaTimeRelated_0[0] = g_R30d_work->deltaTimeRelated_0[0] - pG->deltaTime_70;
-  if ( v0->deltaTimeRelated_0[0] < 0.0 )
-    v0->deltaTimeRelated_0[0] = 0.0;
-  v0->deltaTimeRelated_0[1] = v0->deltaTimeRelated_0[1] - pG->deltaTime_70;
-  if ( v0->deltaTimeRelated_0[1] < 0.0 )
-    v0->deltaTimeRelated_0[1] = 0.0;
+  if ( r30dWork->deltaTimeRelated_0[0] < 0.0 )
+    r30dWork->deltaTimeRelated_0[0] = 0.0;
+  r30dWork->deltaTimeRelated_0[1] = r30dWork->deltaTimeRelated_0[1] - pG->deltaTime_70;
+  if ( r30dWork->deltaTimeRelated_0[1] < 0.0 )
+    r30dWork->deltaTimeRelated_0[1] = 0.0;
   getRoomEtcSwitch(8u, (cEmSwitch **)&ppEm, 1);
-  getRoomEtcSwitch(0xAu, (cEmSwitch **)&v6, 1);
+  getRoomEtcSwitch(0xAu, (cEmSwitch **)&em, 1);
   for ( i = 0; i < 1; ++i )
   {
-    v2 = (cEmSwitch *)*(&ppEm + i);
-    if ( v2 )
+    emSwitch = (cEmSwitch *)*(&ppEm + i);
+    if ( emSwitch )
     {
-      if ( cEmSwitch::ckOpen(v2) )
+      if ( cEmSwitch::ckOpen(emSwitch) )
       {
-        v4 = g_R30d_work;
+        r30dWork2 = g_R30d_work;
         g_R30d_work->deltaTimeRelated_0[i] = 450.0;
-        v4->deltaTimeRelated_0[i] = 1.0 - pG->deltaTime_70 + 450.0;
+        r30dWork2->deltaTimeRelated_0[i] = 1.0 - pG->deltaTime_70 + 450.0;
       }
       else if ( g_R30d_work->deltaTimeRelated_0[i] <= 0.0 && !i )
       {
-        if ( (v3 = pG->Flags_ROOM_0_174[2], v3 >= 0) && (v3 & 0x10000000) != 0
-          || (v3 & 0x40000000) == 0 && (v3 & 0x8000000) != 0 )
+        if ( (flagsRoom = pG->Flags_ROOM_0_174[2], flagsRoom >= 0) && (flagsRoom & 0x10000000) != 0
+          || (flagsRoom & 0x40000000) == 0 && (flagsRoom & 0x8000000) != 0 )
         {
           cEmSwitch::setOpen((cEmSwitch *)ppEm);
         }
@@ -68,7 +68,7 @@ void __cdecl R30dMain()
 // 1.1.0 FO: 0x00416E50 | RVA: 0x00417A50 | VA: 0x00817A50 | code: same
 // address taken by: R30dInit
 //======================================================================
-void __cdecl r30d_OpenedBoxTreasure(int no)
+void r30d_OpenedBoxTreasure(int no)
 {
   switch ( no )
   {
@@ -90,7 +90,7 @@ void __cdecl r30d_OpenedBoxTreasure(int no)
 // 1.1.0 FO: 0x00416ED0 | RVA: 0x00417AD0 | VA: 0x00817AD0 | code: same
 // address taken by: R30dInit
 //======================================================================
-void __cdecl r30d_OpenBoxTreasure(int no)
+void r30d_OpenBoxTreasure(int no)
 {
   switch ( no )
   {
@@ -112,24 +112,23 @@ void __cdecl r30d_OpenBoxTreasure(int no)
 // 1.1.0 FO: 0x00416F50 | RVA: 0x00417B50 | VA: 0x00817B50 | code: same
 // address taken by: R30dShutterPowerMain
 //======================================================================
-void __cdecl R30dShutterPowerEnd()
+void R30dShutterPowerEnd()
 {
-  cModel *v0; // [esp+0h] [ebp-14h] BYREF
-  Vec newPos; // [esp+4h] [ebp-10h] BYREF
+  cModel *model;
+  Vec newPos;
 
-  getRoomEtcBarred(0xDu, (cEmBarred **)&v0, 1);
-  if ( v0 )
+  getRoomEtcBarred(0xDu, (cEmBarred **)&model, 1);
+  if ( model )
   {
-    newPos.x = v0->pos_94.x;
+    newPos.x = model->pos_94.x;
     newPos.y = flt_87C334;
-    newPos.z = v0->pos_94.z;
-    cModel::setPos(v0, &newPos);
+    newPos.z = model->pos_94.z;
+    cModel::setPos(model, &newPos);
   }
   CameraControl::Comeback(&CamCtrl, 0);
   SceEventEnd(0);
   SceExit();
 }
-// 87C334: using guessed type float flt_87C334;
 
 //======================================================================
 // R30dDoorCheck
@@ -137,7 +136,7 @@ void __cdecl R30dShutterPowerEnd()
 // 1.1.0 FO: 0x00416FF0 | RVA: 0x00417BF0 | VA: 0x00817BF0 | code: same
 // address taken by: R30dInit
 //======================================================================
-void __cdecl R30dDoorCheck()
+void R30dDoorCheck()
 {
   if ( (pG->Flags_KEY_LOCK_0_52EC[0] & KYF_R30D_TO_R30F_DOOR) != 0 )
     SceAtExecute(1u);
@@ -151,19 +150,19 @@ void __cdecl R30dDoorCheck()
 // 1.1.0 FO: 0x00417030 | RVA: 0x00417C30 | VA: 0x00817C30 | code: same
 // address taken by: R30dCoopSwitch
 //======================================================================
-void __cdecl R30dTimerDisp()
+void R30dTimerDisp()
 {
-  R30D_WORK_mb *v0; // eax
-  double v1; // st7
-  uint32_t *v2; // esi
-  float *v3; // edi
+  R30D_WORK_mb *r30dWork;
+  double v1;
+  uint32_t *v2;
+  float *v3;
 
-  v0 = g_R30d_work;
+  r30dWork = g_R30d_work;
   v1 = 0.0;
   v2 = &g_R30d_work->field_14;
   g_R30d_work->field_14 = 4;
-  *(float *)&v0->field_18 = 0.0;
-  v3 = (float *)&v0->field_18;
+  *(float *)&r30dWork->field_18 = 0.0;
+  v3 = (float *)&r30dWork->field_18;
   pG->Flags_ROOM_0_174[0] &= ~0x10000000u;
   while ( 1 )
   {
@@ -198,10 +197,10 @@ LABEL_6:
 // 1.1.0 FO: 0x00417170 | RVA: 0x00417D70 | VA: 0x00817D70 | code: same
 // address taken by: R30dCoopSwitch
 //======================================================================
-void __cdecl funcAshleySwitch(cSubChar *a1)
+void funcAshleySwitch(cSubChar *partner)
 {
   if ( pSUB )
-    cModel::motionMove(a1);
+    cModel::motionMove(partner);
 }
 
 //======================================================================
@@ -210,61 +209,61 @@ void __cdecl funcAshleySwitch(cSubChar *a1)
 // 1.1.0 FO: 0x00417190 | RVA: 0x00417D90 | VA: 0x00817D90 | code: same
 // address taken by: R30dShutterFrontEvent
 //======================================================================
-void __cdecl funcAshleyShutter(cSubChar *a1)
+void funcAshleyShutter(cSubChar *partner)
 {
-  uint32_t *pRoom_40; // ecx
-  Vec newAng; // [esp+4h] [ebp-10h] BYREF
+  uint32_t *pRoom;
+  Vec newAng;
 
   if ( pSUB )
   {
-    switch ( a1->r_no_2_FE )
+    switch ( partner->r_no_2_FE )
     {
-      case 0u:
+      case 0:
         newAng.x = 0.0;
         newAng.y = 0.0;
         newAng.z = 0.0;
-        cModel::setAng(a1, &newAng);
-        a1->atari_2B4.m_flag_1A &= 0xFCFFu;
+        cModel::setAng(partner, &newAng);
+        partner->atari_2B4.m_flag_1A &= 0xFCFFu;
         cModel::motionSet(
-          a1,
+          partner,
           (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x2D]),
           1u,
           0,
           (MOTION_FLAGS_mb)0x101u,
           0);
-        cModel::motionMove(a1);
-        SndCall(6u, 6u, &a1->pos_94, 0, 0, 0);
+        cModel::motionMove(partner);
+        SndCall(6u, 6u, &partner->pos_94, 0, 0, 0);
         break;
-      case 1u:
-        if ( !cModel::motionMove(a1) )
+      case 1:
+        if ( !cModel::motionMove(partner) )
           goto LABEL_13;
         cModel::motionSet(
-          a1,
+          partner,
           (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x2E]),
           3u,
           0,
           (MOTION_FLAGS_mb)0x101u,
           0);
         break;
-      case 2u:
-        if ( !cModel::motionMove(a1) )
+      case 2:
+        if ( !cModel::motionMove(partner) )
           goto LABEL_13;
-        pRoom_40 = pG->pRoom_40;
+        pRoom = pG->pRoom_40;
         if ( pG->plCostume_4FC9 == 2 )
-          cModel::motionSet(a1, (uint16_t *)((char *)pRoom_40 + pRoom_40[0x30]), 3u, 0, (MOTION_FLAGS_mb)0x101u, 0);
+          cModel::motionSet(partner, (uint16_t *)((char *)pRoom + pRoom[0x30]), 3u, 0, (MOTION_FLAGS_mb)0x101u, 0);
         else
-          cModel::motionSet(a1, (uint16_t *)((char *)pRoom_40 + pRoom_40[0x2F]), 3u, 0, (MOTION_FLAGS_mb)0x101u, 0);
+          cModel::motionSet(partner, (uint16_t *)((char *)pRoom + pRoom[0x2F]), 3u, 0, (MOTION_FLAGS_mb)0x101u, 0);
         break;
-      case 3u:
-        if ( !cModel::motionMove(a1) )
+      case 3:
+        if ( !cModel::motionMove(partner) )
           goto LABEL_13;
         Flags_ROOM_SetBit(1u);
-        a1->atari_2B4.m_flag_1A |= 0x300u;
+        partner->atari_2B4.m_flag_1A |= 0x300u;
         break;
       default:
         goto LABEL_13;
     }
-    ++a1->r_no_2_FE;
+    ++partner->r_no_2_FE;
 LABEL_13:
     cAtariInfo::setPriority(&pSUB->atari_2B4, PRI_LV3);
   }
@@ -277,9 +276,9 @@ LABEL_13:
 // GameCube name: SceBgmCheck
 // address taken by: R30dInit
 //======================================================================
-void __cdecl __noreturn r30d_SceBgmCheck()
+void r30d_SceBgmCheck()
 {
-  char i; // bl
+  char i;
 
   for ( i = 0; ; i = 1 )
   {
@@ -306,15 +305,15 @@ LABEL_7:
 // 1.1.0 FO: 0x004173E0 | RVA: 0x00417FE0 | VA: 0x00817FE0 | code: same
 // address taken by: R30dInit
 //======================================================================
-void __cdecl R30dShutterPowerMain()
+void R30dShutterPowerMain()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  int v1; // esi
-  int v2; // edi
-  cModel *v3; // esi
-  cModel *v4; // [esp+0h] [ebp-18h] BYREF
-  cModel *v5; // [esp+4h] [ebp-14h] BYREF
-  Vec newPos; // [esp+8h] [ebp-10h] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  int v1;
+  int v2;
+  cModel *model;
+  cModel *model2;
+  cModel *model3;
+  Vec newPos;
 
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x10000000) == 0 )
   {
@@ -325,59 +324,58 @@ void __cdecl R30dShutterPowerMain()
     SceSetEventCancel(1, R30dShutterPowerEnd, 0, 0xFFFFFFFF, 1);
     SceMesCamSndSet(5, 0xFFFFFFFF, 1, UP_CUT_ATTR_NONE);
     CameraControl::CutCall(&CamCtrl, 8);
-    getRoomEtcBarred(0xDu, (cEmBarred **)&v5, 1);
-    if ( v5 )
+    getRoomEtcBarred(0xDu, (cEmBarred **)&model3, 1);
+    if ( model3 )
     {
-      SndCall(6u, 5u, &v5->pos_94, 0, 0, 0);
+      SndCall(6u, 5u, &model3->pos_94, 0, 0, 0);
       v1 = 0;
-      v4 = 0;
+      model2 = 0;
       do
       {
-        newPos.x = v5->pos_94.x;
-        newPos.y = (flt_87C334 - 0.0) * (double)(int)v4 / 30.0 + 0.0;
-        newPos.z = v5->pos_94.z;
-        cModel::setPos(v5, &newPos);
+        newPos.x = model3->pos_94.x;
+        newPos.y = (flt_87C334 - 0.0) * (double)(int)model2 / 30.0 + 0.0;
+        newPos.z = model3->pos_94.z;
+        cModel::setPos(model3, &newPos);
         SceSleep(1u);
-        v4 = (cModel *)++v1;
+        model2 = (cModel *)++v1;
       }
       while ( v1 < 0x1E );
-      newPos.x = v5->pos_94.x;
+      newPos.x = model3->pos_94.x;
       newPos.y = flt_87C334;
-      newPos.z = v5->pos_94.z;
-      cModel::setPos(v5, &newPos);
+      newPos.z = model3->pos_94.z;
+      cModel::setPos(model3, &newPos);
       v2 = 0xA;
       do
       {
-        v3 = v5;
-        newPos.x = v5->pos_94.x;
+        model = model3;
+        newPos.x = model3->pos_94.x;
         newPos.y = fRand1_1() * 20.0 + flt_87C334;
-        newPos.z = v5->pos_94.z;
-        cModel::setPos(v3, &newPos);
+        newPos.z = model3->pos_94.z;
+        cModel::setPos(model, &newPos);
         SceSleep(1u);
         --v2;
       }
       while ( v2 );
-      newPos.x = v5->pos_94.x;
+      newPos.x = model3->pos_94.x;
       newPos.y = flt_87C334;
-      newPos.z = v5->pos_94.z;
-      cModel::setPos(v5, &newPos);
+      newPos.z = model3->pos_94.z;
+      cModel::setPos(model3, &newPos);
     }
     SceMesCamSndSet(6, 0xFFFFFFFF, 0xFFFFFFFF, UP_CUT_ATTR_NONE);
     SceSetEventCancel(0, 0, 0, 0xFFFFFFFF, 1);
-    getRoomEtcBarred(0xDu, (cEmBarred **)&v4, 1);
-    if ( v4 )
+    getRoomEtcBarred(0xDu, (cEmBarred **)&model2, 1);
+    if ( model2 )
     {
-      newPos.x = v4->pos_94.x;
+      newPos.x = model2->pos_94.x;
       newPos.y = flt_87C334;
-      newPos.z = v4->pos_94.z;
-      cModel::setPos(v4, &newPos);
+      newPos.z = model2->pos_94.z;
+      cModel::setPos(model2, &newPos);
     }
     CameraControl::Comeback(&CamCtrl, 0);
     SceEventEnd(0);
     SceExit();
   }
 }
-// 87C334: using guessed type float flt_87C334;
 
 //======================================================================
 // R30dShutterFrontEvent
@@ -385,17 +383,17 @@ void __cdecl R30dShutterPowerMain()
 // 1.1.0 FO: 0x004176B0 | RVA: 0x004182B0 | VA: 0x008182B0 | code: same
 // address taken by: R30dInit
 //======================================================================
-void __cdecl R30dShutterFrontEvent()
+void R30dShutterFrontEvent()
 {
-  SCE_AT_DATA *v0; // eax
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  cSubChar *v2; // eax
-  int v3; // esi
-  int v4; // esi
-  cSubChar *v5; // eax
-  int v6; // [esp+1Ch] [ebp-18h]
-  cModel *v7; // [esp+20h] [ebp-14h] BYREF
-  Vec newPos; // [esp+24h] [ebp-10h] BYREF
+  SCE_AT_DATA *atData;
+  ROOM_SAVE_DATA *RoomSavePtr;
+  cSubChar *partner;
+  int v3;
+  int v4;
+  cSubChar *partner2;
+  int v6;
+  cModel *model;
+  Vec newPos;
 
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x10000000) != 0 )
   {
@@ -417,10 +415,10 @@ void __cdecl R30dShutterFrontEvent()
         SubCharMoveTo(3944.0, 0.0, 17837.0, 193.0, 0);
         while ( (SubCharGetStatus() & 0x800000) == 0 )
           SceSleep(1u);
-        v2 = pSUB;
+        partner = pSUB;
         pSUB->r_no_0_FC = 0;
-        *(_WORD *)&v2->r_no_1_FD = 0;
-        v2->r_no_3_FF = 0;
+        *(uint16_t *)&partner->r_no_1_FD = 0;
+        partner->r_no_3_FF = 0;
         SubCharCtrl(SCC_STAY, 0);
         v3 = 0x28;
         do
@@ -437,32 +435,32 @@ void __cdecl R30dShutterFrontEvent()
           --v4;
         }
         while ( v4 );
-        getRoomEtcBarred(0xDu, (cEmBarred **)&v7, 1);
-        if ( v7 )
+        getRoomEtcBarred(0xDu, (cEmBarred **)&model, 1);
+        if ( model )
         {
-          SndCall(6u, 0x24u, &v7->pos_94, 0, 0, 0);
+          SndCall(6u, 0x24u, &model->pos_94, 0, 0, 0);
           v6 = 0;
           do
           {
-            newPos.x = v7->pos_94.x;
+            newPos.x = model->pos_94.x;
             newPos.y = flt_87C330 + (flt_87C32C - flt_87C330) * (double)v6 / 30.0;
-            newPos.z = v7->pos_94.z;
-            cModel::setPos(v7, &newPos);
+            newPos.z = model->pos_94.z;
+            cModel::setPos(model, &newPos);
             SceSleep(1u);
             v6 = ++v4;
           }
           while ( v4 < 0x1E );
-          newPos.x = v7->pos_94.x;
+          newPos.x = model->pos_94.x;
           newPos.y = flt_87C32C;
-          newPos.z = v7->pos_94.z;
-          cModel::setPos(v7, &newPos);
-          SndCall(6u, 0x25u, &v7->pos_94, 0, 0, 0);
+          newPos.z = model->pos_94.z;
+          cModel::setPos(model, &newPos);
+          SndCall(6u, 0x25u, &model->pos_94, 0, 0, 0);
         }
         cDmgInfo::clear(&pSUB->m_DmgInfo_328);
-        v5 = pSUB;
+        partner2 = pSUB;
         pSUB->r_no_0_FC = 0;
-        *(_WORD *)&v5->r_no_1_FD = 0;
-        v5->r_no_3_FF = 0;
+        *(uint16_t *)&partner2->r_no_1_FD = 0;
+        partner2->r_no_3_FF = 0;
         SubCharCtrl(SCC_CHASE, 0);
       }
       else
@@ -474,9 +472,9 @@ void __cdecl R30dShutterFrontEvent()
     {
       SceUpCut(0xA, 0xFFFFFFFF, 0xFFFFFFFF, UP_CUT_ATTR_NONE);
       pG->Flags_ROOM_0_174[0] |= 0x20000000u;
-      v0 = SceAtPtr(0x18u);
-      if ( v0 )
-        v0->act_type_4A = ACT_THROUGH_OTHER;
+      atData = SceAtPtr(0x18u);
+      if ( atData )
+        atData->act_type_4A = ACT_THROUGH_OTHER;
     }
   }
   else
@@ -484,8 +482,6 @@ void __cdecl R30dShutterFrontEvent()
     SceUpCut(9, 0xFFFFFFFF, 0xFFFFFFFF, UP_CUT_ATTR_NONE);
   }
 }
-// 87C32C: using guessed type float flt_87C32C;
-// 87C330: using guessed type float flt_87C330;
 
 //======================================================================
 // R30dCoopSwitch
@@ -493,45 +489,45 @@ void __cdecl R30dShutterFrontEvent()
 // 1.1.0 FO: 0x00417AF0 | RVA: 0x004186F0 | VA: 0x008186F0 | code: same
 // address taken by: R30dInit
 //======================================================================
-void __cdecl R30dCoopSwitch()
+void R30dCoopSwitch()
 {
-  R30D_WORK_mb *v0; // edi
-  DWORD v1; // eax
-  cObj *v2; // eax
-  cObj *v3; // eax
-  Vec *v4; // ecx
-  cObj *v5; // eax
-  cObj *v6; // eax
-  R30D_WORK_mb *v7; // edx
-  GLOBAL_WK *v8; // esi
-  uint32_t v9; // eax
-  uint32_t v10; // eax
-  int i; // esi
-  cModel *v12; // eax
-  EST_ID *v13; // esi
-  uint32_t v14; // eax
-  uint32_t v15; // eax
-  int k; // esi
-  cModel *v17; // eax
-  uint32_t v18; // esi
-  int j; // esi
-  cModel *v20; // eax
-  cSubChar *v21; // eax
-  float v22[3]; // [esp+18h] [ebp-34h] BYREF
-  Vec newAng; // [esp+24h] [ebp-28h] BYREF
-  Vec v24; // [esp+30h] [ebp-1Ch] BYREF
-  Vec newPos; // [esp+3Ch] [ebp-10h] BYREF
+  R30D_WORK_mb *r30dWork;
+  DWORD flagsRoom;
+  cObj *SmdObjPtr;
+  cObj *SmdObjPtr2;
+  Vec *newAng2;
+  cObj *SmdObjPtr3;
+  cObj *SmdObjPtr4;
+  R30D_WORK_mb *r30dWork2;
+  GLOBAL_WK *game;
+  uint32_t v9;
+  uint32_t v10;
+  int i;
+  cModel *pEm;
+  EST_ID *v13;
+  uint32_t v14;
+  uint32_t v15;
+  int k;
+  cModel *pEm2;
+  uint32_t v18;
+  int j;
+  cModel *pEm3;
+  cSubChar *partner;
+  float v22[3];
+  Vec newAng;
+  Vec vec2;
+  Vec newPos;
 
-  v0 = g_R30d_work;
+  r30dWork = g_R30d_work;
   g_R30d_work->field_8 = 0;
-  v0->field_C = 0;
-  v0->field_10 = 0;
-  v0->field_14 = 0;
-  v0->field_18 = 0;
+  r30dWork->field_C = 0;
+  r30dWork->field_10 = 0;
+  r30dWork->field_14 = 0;
+  r30dWork->field_18 = 0;
   if ( !pSUB )
     return;
-  v1 = pG->Flags_ROOM_0_174[2];
-  if ( ((v1 & 0x1000000) == 0 || (v1 & 0x200000) == 0) && ((v1 & 0x800000) == 0 || (v1 & 0x400000) == 0) )
+  flagsRoom = pG->Flags_ROOM_0_174[2];
+  if ( ((flagsRoom & 0x1000000) == 0 || (flagsRoom & 0x200000) == 0) && ((flagsRoom & 0x800000) == 0 || (flagsRoom & 0x400000) == 0) )
   {
     SceUpCut(1, 0xFFFFFFFF, 0xFFFFFFFF, UP_CUT_ATTR_NONE);
     return;
@@ -541,95 +537,95 @@ void __cdecl R30dCoopSwitch()
   SetSubAux(funcAshleySwitch, 0);
   if ( (pG->Flags_ROOM_0_174[2] & 0x1000000) != 0 )
   {
-    v2 = g_R30d_work->SmdObjPtr_1C[1];
-    if ( v2 )
+    SmdObjPtr = g_R30d_work->SmdObjPtr_1C[1];
+    if ( SmdObjPtr )
     {
-      newPos.x = v2->pos_94.x - 828.7899780273438;
+      newPos.x = SmdObjPtr->pos_94.x - 828.7899780273438;
       newPos.y = 0.0;
-      newPos.z = v2->pos_94.z - 55.0;
+      newPos.z = SmdObjPtr->pos_94.z - 55.0;
       cModel::setPos(pPL, &newPos);
       newPos.x = 0.0;
       newPos.y = 1.5707964;
       newPos.z = 0.0;
       cModel::setAng(pPL, &newPos);
     }
-    v3 = g_R30d_work->SmdObjPtr_1C[0];
-    if ( !v3 )
+    SmdObjPtr2 = g_R30d_work->SmdObjPtr_1C[0];
+    if ( !SmdObjPtr2 )
       goto LABEL_16;
-    newPos.x = v3->pos_94.x - 619.9199829101562;
+    newPos.x = SmdObjPtr2->pos_94.x - 619.9199829101562;
     newPos.y = 0.0;
-    newPos.z = v3->pos_94.z + 12.80000019073486;
+    newPos.z = SmdObjPtr2->pos_94.z + 12.80000019073486;
     cModel::setPos(pSUB, &newPos);
-    v4 = &v24;
-    v24.x = 0.0;
-    v24.y = 1.5707964;
-    v24.z = 0.0;
+    newAng2 = &vec2;
+    vec2.x = 0.0;
+    vec2.y = 1.5707964;
+    vec2.z = 0.0;
   }
   else
   {
-    v5 = g_R30d_work->SmdObjPtr_1C[0];
-    if ( v5 )
+    SmdObjPtr3 = g_R30d_work->SmdObjPtr_1C[0];
+    if ( SmdObjPtr3 )
     {
-      v24.x = v5->pos_94.x - 828.7899780273438;
-      v24.y = 0.0;
-      v24.z = v5->pos_94.z - 55.0;
-      cModel::setPos(pPL, &v24);
+      vec2.x = SmdObjPtr3->pos_94.x - 828.7899780273438;
+      vec2.y = 0.0;
+      vec2.z = SmdObjPtr3->pos_94.z - 55.0;
+      cModel::setPos(pPL, &vec2);
       newAng.x = 0.0;
       newAng.y = 1.5707964;
       newAng.z = 0.0;
       cModel::setAng(pPL, &newAng);
     }
-    v6 = g_R30d_work->SmdObjPtr_1C[1];
-    if ( !v6 )
+    SmdObjPtr4 = g_R30d_work->SmdObjPtr_1C[1];
+    if ( !SmdObjPtr4 )
       goto LABEL_16;
-    newAng.x = v6->pos_94.x - 619.9199829101562;
+    newAng.x = SmdObjPtr4->pos_94.x - 619.9199829101562;
     newAng.y = 0.0;
-    newAng.z = v6->pos_94.z + 12.80000019073486;
+    newAng.z = SmdObjPtr4->pos_94.z + 12.80000019073486;
     cModel::setPos(pSUB, &newAng);
-    v4 = (Vec *)v22;
+    newAng2 = (Vec *)v22;
     v22[0] = 0.0;
     v22[1] = 1.5707964;
     v22[2] = 0.0;
   }
-  cModel::setAng(pSUB, v4);
+  cModel::setAng(pSUB, newAng2);
 LABEL_16:
-  v7 = g_R30d_work;
-  v0->field_8 = 0;
-  v0->field_C = 0;
-  v7->R30dTimerDisp_Task_3C = 0;
+  r30dWork2 = g_R30d_work;
+  r30dWork->field_8 = 0;
+  r30dWork->field_C = 0;
+  r30dWork2->R30dTimerDisp_Task_3C = 0;
   SceUpCut(2, 6, 0xFFFFFFFF, UP_CUT_ATTR_NONE);
   CameraControl::CutCall(&CamCtrl, 7);
-  v0->field_10 = 1;
+  r30dWork->field_10 = 1;
   while ( (PlGetStatus() & 0x20000) != 0 )
   {
     if ( (SubCharGetStatus() & 0x1000000) == 0 )
       break;
-    v8 = pG;
+    game = pG;
     if ( (pG->Flags_STATUS_0_501C[0] & STA_DIEDEMO) != 0 || KeyTrgCheck_0((KEY_BTNS)0x200040000000uLL) )
       break;
-    v9 = v0->field_8;
+    v9 = r30dWork->field_8;
     if ( v9 )
     {
       v10 = v9 - 1;
       if ( v10 )
       {
-        if ( v10 == 1 && !v0->field_C && MotionGetState(pPL) )
+        if ( v10 == 1 && !r30dWork->field_C && MotionGetState(pPL) )
         {
           if ( g_R30d_work->R30dTimerDisp_Task_3C )
             SceKill(g_R30d_work->R30dTimerDisp_Task_3C);
           g_R30d_work->R30dTimerDisp_Task_3C = 0;
           SceUpCut(4, 6, 0xFFFFFFFF, UP_CUT_ATTR_NONE);
-          v0->field_10 = 0;
+          r30dWork->field_10 = 0;
           EffectEspDelete(ESP_CORE_FLAG_NO_SUSPEND, 2u, 0, 0);
           EffectEspgenDelete(ESP_CORE_FLAG_NO_SUSPEND, 2u, 0);
           EffectEfmDelete(ESP_CORE_FLAG_NO_SUSPEND, 2u, 0);
           for ( i = 7; i < 9; ++i )
           {
-            v12 = (cModel *)LODWORD(g_R30d_work->deltaTimeRelated_0[i]);
-            if ( v12 )
+            pEm = (cModel *)LODWORD(g_R30d_work->deltaTimeRelated_0[i]);
+            if ( pEm )
               MotionSetCore(
-                v12,
-                &v12->Motion_1D8,
+                pEm,
+                &pEm->Motion_1D8,
                 (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x2C]),
                 0,
                 0,
@@ -639,7 +635,7 @@ LABEL_16:
           }
         }
       }
-      else if ( !v0->field_C && MotionGetState(pPL) )
+      else if ( !r30dWork->field_C && MotionGetState(pPL) )
       {
         SceAtSetEnable(0x10u, 0);
         SceAtSetEnable(0x11u, 0);
@@ -665,22 +661,22 @@ LABEL_16:
         Flags_KEY_LOCK_SetBit(0x15 /* KYF_R30D_TO_R30F_DOOR */);
         Flags_KEY_LOCK_SetBit(0x64 /* KYF_ST3_10 */);
         SceUpCut(3, 6, 4, UP_CUT_ATTR_NONE);
-        v0->field_10 = 0;
+        r30dWork->field_10 = 0;
       }
       goto LABEL_65;
     }
-    v14 = v0->field_C;
+    v14 = r30dWork->field_C;
     if ( !v14 )
     {
-      cModel::motionSet(pPL, (uint16_t *)((char *)v8->pRoom_40 + v8->pRoom_40[0x21]), 3u, 0, (MOTION_FLAGS_mb)1u, 0);
+      cModel::motionSet(pPL, (uint16_t *)((char *)game->pRoom_40 + game->pRoom_40[0x21]), 3u, 0, (MOTION_FLAGS_mb)1u, 0);
       cModel::motionSet(pSUB, (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x24]), 3u, 0, (MOTION_FLAGS_mb)1u, 0);
       for ( j = 7; j < 9; ++j )
       {
-        v20 = (cModel *)LODWORD(g_R30d_work->deltaTimeRelated_0[j]);
-        if ( v20 )
+        pEm3 = (cModel *)LODWORD(g_R30d_work->deltaTimeRelated_0[j]);
+        if ( pEm3 )
           MotionSetCore(
-            v20,
-            &v20->Motion_1D8,
+            pEm3,
+            &pEm3->Motion_1D8,
             (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x29]),
             0,
             0,
@@ -695,7 +691,7 @@ LABEL_16:
     {
       if ( v15 == 1 )
       {
-        if ( !FixedFrame::operator==((float *)&v0->field_18, 0) || v0->field_14 )
+        if ( !FixedFrame::operator==((float *)&r30dWork->field_18, 0) || r30dWork->field_14 )
         {
           cActionButton::setWii(
             &ActBtn,
@@ -726,11 +722,11 @@ LABEL_16:
             0);
           for ( k = 7; k < 9; ++k )
           {
-            v17 = (cModel *)LODWORD(g_R30d_work->deltaTimeRelated_0[k]);
-            if ( v17 )
+            pEm2 = (cModel *)LODWORD(g_R30d_work->deltaTimeRelated_0[k]);
+            if ( pEm2 )
               MotionSetCore(
-                v17,
-                &v17->Motion_1D8,
+                pEm2,
+                &pEm2->Motion_1D8,
                 (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x2A]),
                 0,
                 0,
@@ -739,17 +735,17 @@ LABEL_16:
                 0);
           }
           SndCall(6u, 3u, &pPL->pos_94, 0, 0, 0);
-          v18 = v0->field_14;
-          if ( v18 == 1 && FixedFrame::operator<=((float *)&v0->field_18, 0xA)
-            || !v18 && FixedFrame::operator>=((float *)&v0->field_18, 0x14) )
+          v18 = r30dWork->field_14;
+          if ( v18 == 1 && FixedFrame::operator<=((float *)&r30dWork->field_18, 0xA)
+            || !v18 && FixedFrame::operator>=((float *)&r30dWork->field_18, 0x14) )
           {
-            v0->field_8 = 1;
-            v0->field_C = 0;
+            r30dWork->field_8 = 1;
+            r30dWork->field_C = 0;
             goto LABEL_65;
           }
         }
-        v0->field_8 = 2;
-        v0->field_C = 0;
+        r30dWork->field_8 = 2;
+        r30dWork->field_C = 0;
       }
     }
     else if ( MotionGetState(pPL) )
@@ -758,30 +754,29 @@ LABEL_16:
       cModel::motionSet(pSUB, (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x25]), 5u, 0, (MOTION_FLAGS_mb)5u, 0);
       g_R30d_work->R30dTimerDisp_Task_3C = SceExec(0x14u, R30dTimerDisp, 0, 0, SCE_PRIO_2, 0);
 LABEL_64:
-      ++v0->field_C;
+      ++r30dWork->field_C;
     }
 LABEL_65:
     SceSleep(1u);
-    if ( !v0->field_10 )
+    if ( !r30dWork->field_10 )
       goto LABEL_70;
   }
   if ( g_R30d_work->R30dTimerDisp_Task_3C )
     SceKill(g_R30d_work->R30dTimerDisp_Task_3C);
   g_R30d_work->R30dTimerDisp_Task_3C = 0;
-  v0->field_10 = 0;
+  r30dWork->field_10 = 0;
   EffectEspDelete(ESP_CORE_FLAG_NO_SUSPEND, 2u, 0, 0);
   EffectEspgenDelete(ESP_CORE_FLAG_NO_SUSPEND, 2u, 0);
   EffectEfmDelete(ESP_CORE_FLAG_NO_SUSPEND, 2u, 0);
 LABEL_70:
   CameraControl::Comeback(&CamCtrl, 0);
   pPL->endEvent(pPL, 2);
-  v21 = pSUB;
+  partner = pSUB;
   pSUB->r_no_0_FC = 0;
-  *(_WORD *)&v21->r_no_1_FD = 0;
-  v21->r_no_3_FF = 0;
+  *(uint16_t *)&partner->r_no_1_FD = 0;
+  partner->r_no_3_FF = 0;
   SubCharCtrl(SCC_CHASE, 0);
 }
-// 8203CC: using guessed type EST_ID byte_8203CC[4];
 
 //======================================================================
 // R30dInit
@@ -789,64 +784,64 @@ LABEL_70:
 // 1.1.0 FO: 0x00418490 | RVA: 0x00419090 | VA: 0x00819090 | code: same
 // address taken by: prologSt3
 //======================================================================
-void __cdecl R30dInit()
+void R30dInit()
 {
-  R30D_WORK_mb *v0; // eax
-  EST_ID *v1; // esi
-  int v2; // edi
-  int v3; // esi
-  cObj *v4; // eax
-  R30D_WORK_mb *v5; // esi
-  R30D_WORK_mb *v6; // esi
-  cEm *ppEm; // [esp+10h] [ebp-4Ch] BYREF
-  cEm *v8; // [esp+14h] [ebp-48h] BYREF
-  cModel *v9; // [esp+18h] [ebp-44h] BYREF
-  Vec newPos; // [esp+1Ch] [ebp-40h] BYREF
-  Vec pos; // [esp+28h] [ebp-34h] BYREF
-  float v12; // [esp+34h] [ebp-28h]
-  float v13; // [esp+38h] [ebp-24h]
-  float v14; // [esp+3Ch] [ebp-20h]
-  Vec ang; // [esp+40h] [ebp-1Ch] BYREF
-  float v16; // [esp+4Ch] [ebp-10h]
-  float v17; // [esp+50h] [ebp-Ch]
-  float v18; // [esp+54h] [ebp-8h]
+  R30D_WORK_mb *r30dWork;
+  EST_ID *v1;
+  int v2;
+  int v3;
+  cObj *obj;
+  R30D_WORK_mb *r30dWork2;
+  R30D_WORK_mb *r30dWork3;
+  cEm *ppEm;
+  cEm *pSwitch;
+  cModel *pBarred;
+  Vec newPos;
+  Vec pos;
+  float v12;
+  float v13;
+  float v14;
+  Vec ang;
+  float v16;
+  float v17;
+  float v18;
 
   g_R30d_work = (R30D_WORK_mb *)mem_calloc(0x40u, 0, 0, 1, 0xDu);
   pG->Flags_SCENARIO_1_52D0[0] |= SCF_R30D_ENTER;
   getRoomEtcSwitch(8u, (cEmSwitch **)&ppEm, 1);
-  getRoomEtcSwitch(9u, (cEmSwitch **)&v8, 1);
-  getRoomEtcBarred(0xCu, (cEmBarred **)&v9, 1);
-  if ( ppEm && v8 && v9 )
+  getRoomEtcSwitch(9u, (cEmSwitch **)&pSwitch, 1);
+  getRoomEtcBarred(0xCu, (cEmBarred **)&pBarred, 1);
+  if ( ppEm && pSwitch && pBarred )
   {
-    cEmSwitch::setBarred((cEmSwitch *)ppEm, (cEmBarred *)v9);
-    cEmSwitch::setConnectSwitch((cEmSwitch *)ppEm, (cEmSwitch *)v8);
-    cEmSwitch::setBarred((cEmSwitch *)v8, (cEmBarred *)v9);
-    cEmSwitch::setConnectSwitch((cEmSwitch *)v8, (cEmSwitch *)ppEm);
+    cEmSwitch::setBarred((cEmSwitch *)ppEm, (cEmBarred *)pBarred);
+    cEmSwitch::setConnectSwitch((cEmSwitch *)ppEm, (cEmSwitch *)pSwitch);
+    cEmSwitch::setBarred((cEmSwitch *)pSwitch, (cEmBarred *)pBarred);
+    cEmSwitch::setConnectSwitch((cEmSwitch *)pSwitch, (cEmSwitch *)ppEm);
     cEmSwitch::setClosed((cEmSwitch *)ppEm);
-    cEmSwitch::setClosed((cEmSwitch *)v8);
-    cEmBarred::setClosed((cEmBarred *)v9);
-    cEmBarred::setUnderCk((cEmBarred *)v9);
+    cEmSwitch::setClosed((cEmSwitch *)pSwitch);
+    cEmBarred::setClosed((cEmBarred *)pBarred);
+    cEmBarred::setUnderCk((cEmBarred *)pBarred);
   }
   getRoomEtcSwitch(0xAu, (cEmSwitch **)&ppEm, 1);
-  getRoomEtcSwitch(0xBu, (cEmSwitch **)&v8, 1);
-  getRoomEtcBarred(0xDu, (cEmBarred **)&v9, 1);
-  if ( ppEm && v8 && v9 )
+  getRoomEtcSwitch(0xBu, (cEmSwitch **)&pSwitch, 1);
+  getRoomEtcBarred(0xDu, (cEmBarred **)&pBarred, 1);
+  if ( ppEm && pSwitch && pBarred )
   {
     cEmSwitch::setActButton((cEmSwitch *)ppEm, 0);
-    cEmSwitch::setActButton((cEmSwitch *)v8, 0);
+    cEmSwitch::setActButton((cEmSwitch *)pSwitch, 0);
   }
-  v0 = g_R30d_work;
+  r30dWork = g_R30d_work;
   g_R30d_work->deltaTimeRelated_0[0] = 0.0;
-  v0->deltaTimeRelated_0[1] = 0.0;
+  r30dWork->deltaTimeRelated_0[1] = 0.0;
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x10000000) != 0 )
   {
-    getRoomEtcBarred(0xDu, (cEmBarred **)&v9, 1);
-    if ( v9 )
+    getRoomEtcBarred(0xDu, (cEmBarred **)&pBarred, 1);
+    if ( pBarred )
     {
-      newPos.x = v9->pos_94.x;
+      newPos.x = pBarred->pos_94.x;
       newPos.y = flt_87C334;
-      newPos.z = v9->pos_94.z;
-      cModel::setPos(v9, &newPos);
+      newPos.z = pBarred->pos_94.z;
+      cModel::setPos(pBarred, &newPos);
     }
   }
   else
@@ -855,13 +850,13 @@ void __cdecl R30dInit()
   }
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x8000000) != 0 )
   {
-    getRoomEtcBarred(0xDu, (cEmBarred **)&v9, 1);
-    if ( v9 )
+    getRoomEtcBarred(0xDu, (cEmBarred **)&pBarred, 1);
+    if ( pBarred )
     {
-      newPos.x = v9->pos_94.x;
+      newPos.x = pBarred->pos_94.x;
       newPos.y = flt_87C32C;
-      newPos.z = v9->pos_94.z;
-      cModel::setPos(v9, &newPos);
+      newPos.z = pBarred->pos_94.z;
+      cModel::setPos(pBarred, &newPos);
     }
   }
   else
@@ -902,18 +897,18 @@ void __cdecl R30dInit()
   v18 = 0.0;
   do
   {
-    v4 = SetObjSmd(
+    obj = SetObjSmd(
            (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x27],
            (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x28],
            (Vec *)((char *)&pos + v3),
            (Vec *)((char *)&ang + v3),
            0x10u,
            1);
-    LODWORD(g_R30d_work->deltaTimeRelated_0[v2]) = v4;
-    if ( v4 )
+    LODWORD(g_R30d_work->deltaTimeRelated_0[v2]) = obj;
+    if ( obj )
       MotionSetCore(
-        v4,
-        &v4->Motion_1D8,
+        obj,
+        &obj->Motion_1D8,
         (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x29]),
         0,
         0,
@@ -927,26 +922,23 @@ void __cdecl R30dInit()
   SceSetItemEvent(4, 0x80, 0, 3, r30d_OpenBoxTreasure, r30d_OpenedBoxTreasure, (void *)0x80, 0);
   SceSetItemEvent(5, 0x81, 1u, 4, r30d_OpenBoxTreasure, r30d_OpenedBoxTreasure, (void *)0x81, 0);
   SceSetItemEvent(0x1B, 0x87, 5u, 9, r30d_OpenBoxTreasure, r30d_OpenedBoxTreasure, (void *)0x87, 0);
-  if ( pG->prevRoomId_4FB0 == 0x30F )
+  if ( pG->prevRoomId_4FB0 == ROOM_R30F )
   {
     cEmWrap::setEm(&g_R30d_work->emWrap_24, 0x5Eu, 0xFFFFFFFF, 0, 1, 1);
-    v5 = g_R30d_work;
+    r30dWork2 = g_R30d_work;
     newPos.x = 0.0;
     newPos.y = cEmWrap::getAngY(&g_R30d_work->emWrap_24) + 3.141592741012573;
     newPos.z = 0.0;
-    cEmWrap::setAng(&v5->emWrap_24, &newPos);
+    cEmWrap::setAng(&r30dWork2->emWrap_24, &newPos);
     cEmWrap::setEm(&g_R30d_work->emWrap_30, 0x5Cu, 0xFFFFFFFF, 0, 1, 1);
-    v6 = g_R30d_work;
+    r30dWork3 = g_R30d_work;
     newPos.x = 0.0;
     newPos.y = cEmWrap::getAngY(&g_R30d_work->emWrap_30) + 3.141592741012573;
     newPos.z = 0.0;
-    cEmWrap::setAng(&v6->emWrap_30, &newPos);
+    cEmWrap::setAng(&r30dWork3->emWrap_30, &newPos);
   }
   SceExec(0x14u, r30d_SceBgmCheck, 0, 0, SCE_PRIO_2, 0);
 }
-// 8203CC: using guessed type EST_ID byte_8203CC[4];
-// 87C32C: using guessed type float flt_87C32C;
-// 87C334: using guessed type float flt_87C334;
 
 //======================================================================
 // dynInit_flt_87C338_plusPi_6FFD20
@@ -959,8 +951,6 @@ void dynInit_flt_87C338_plusPi_6FFD20()
 {
   flt_87C338 = flt_8203D0 + 3.141592741012573;
 }
-// 8203D0: using guessed type float flt_8203D0;
-// 87C338: using guessed type float flt_87C338;
 
 //======================================================================
 // dynInit_flt_87C334_6FFD40
@@ -973,7 +963,6 @@ void dynInit_flt_87C334_6FFD40()
 {
   flt_87C334 = 0.0 + 800.0;
 }
-// 87C334: using guessed type float flt_87C334;
 
 //======================================================================
 // dynInit_flt_87C330_6FFD60
@@ -986,8 +975,6 @@ void dynInit_flt_87C330_6FFD60()
 {
   flt_87C330 = flt_87C334;
 }
-// 87C330: using guessed type float flt_87C330;
-// 87C334: using guessed type float flt_87C334;
 
 //======================================================================
 // dynInit_flt_87C32C_6FFD70
@@ -1000,6 +987,4 @@ void dynInit_flt_87C32C_6FFD70()
 {
   flt_87C32C = flt_87C330 + 2500.0;
 }
-// 87C32C: using guessed type float flt_87C32C;
-// 87C330: using guessed type float flt_87C330;
 

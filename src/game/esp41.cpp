@@ -13,8 +13,9 @@ float flt_858000; // weak | EXE VA 0x00C54780 (1.1.0: 0x00C58000) VERIFIED
 // FO: 0x001FA910 | RVA: 0x001FB510 | VA: 0x005FB510 | address: VERIFIED
 // 1.1.0 FO: 0x001FAA40 | RVA: 0x001FB640 | VA: 0x005FB640 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEsp41 *__thiscall cEsp41::cEsp41(cEsp41 *this)
+cEsp41 *cEsp41::cEsp41(cEsp41 *this)
 {
   cEsp::cEsp(this);
   this->__vftable = &cEsp41::`vftable';
@@ -26,13 +27,14 @@ cEsp41 *__thiscall cEsp41::cEsp41(cEsp41 *this)
 // FO: 0x001FA940 | RVA: 0x001FB540 | VA: 0x005FB540 | address: VERIFIED
 // 1.1.0 FO: 0x001FAA70 | RVA: 0x001FB670 | VA: 0x005FB670 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEsp41::move(cEsp41 *this)
+void cEsp41::move(cEsp41 *this)
 {
-  float v2; // [esp+8h] [ebp-20h]
-  float scale; // [esp+8h] [ebp-20h]
-  Vec ab; // [esp+Ch] [ebp-1Ch] BYREF
-  Vec b; // [esp+18h] [ebp-10h] BYREF
+  float pSVECMagRet;
+  float scale;
+  Vec ab;
+  Vec b;
 
   if ( cEsp::CommonMove(this) )
   {
@@ -42,13 +44,13 @@ void __thiscall cEsp41::move(cEsp41 *this)
       {
         PSVECAdd(&pPL->pos_94, &this->m_Free.Offset, &ab);
         PSVECSubtract(&this->m_Pos_34, &ab, &b);
-        v2 = PSVECMag(&b);
+        pSVECMagRet = PSVECMag(&b);
         if ( 0.0 == b.x && 0.0 == b.y && 0.0 == b.z )
           b.y = 1.0;
         PSVECNormalize(&b, &b);
-        if ( this->m_Free.Dist > (double)v2 )
+        if ( this->m_Free.Dist > (double)pSVECMagRet )
         {
-          scale = (this->m_Free.Dist - v2) * this->m_Free.Pow;
+          scale = (this->m_Free.Dist - pSVECMagRet) * this->m_Free.Pow;
           PSVECScale(&b, &b, scale);
           if ( (this->m_Tool_flg_20 & 1) != 0 )
             b.y = 0.0;
@@ -68,10 +70,11 @@ void __thiscall cEsp41::move(cEsp41 *this)
 // FO: 0x001FAB00 | RVA: 0x001FB700 | VA: 0x005FB700 | address: VERIFIED
 // 1.1.0 FO: 0x001FAC30 | RVA: 0x001FB830 | VA: 0x005FB830 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-BOOL __thiscall cEsp41::SetFreeWork(cEsp41 *this, cEspSeqTbl *pSeq, uint32_t *pRand_seed)
+BOOL cEsp41::SetFreeWork(cEsp41 *this, cEspSeqTbl *pSeq, uint32_t *pRand_seed)
 {
-  uint8_t Type; // cl
+  uint8_t Type;
 
   this->m_Free.Dist = (double)pSeq->Work8[0] * 100.0;
   this->m_Free.Pow = (double)pSeq->Work8[1] * 0.00004999999873689376;
@@ -90,18 +93,18 @@ BOOL __thiscall cEsp41::SetFreeWork(cEsp41 *this, cEspSeqTbl *pSeq, uint32_t *pR
 // 1.1.0 FO: 0x001FACF0 | RVA: 0x001FB8F0 | VA: 0x005FB8F0 | code: same
 // address taken by: EffSetId
 //======================================================================
-cEsp *__cdecl Esp41_Create()
+cEsp *Esp41_Create()
 {
-  cEsp *v0; // eax
-  cEsp *v1; // esi
+  cEsp *esp;
+  cEsp *esp2;
 
-  v0 = cEsp::operator_new();
-  v1 = v0;
-  if ( !v0 )
+  esp = cEsp::operator_new();
+  esp2 = esp;
+  if ( !esp )
     return 0;
-  cEsp::cEsp(v0);
-  v1->__vftable = &cEsp41::`vftable';
-  return v1;
+  cEsp::cEsp(esp);
+  esp2->__vftable = &cEsp41::`vftable';
+  return esp2;
 }
 
 //======================================================================
@@ -110,8 +113,9 @@ cEsp *__cdecl Esp41_Create()
 // 1.1.0 FO: 0x001FAD30 | RVA: 0x001FB930 | VA: 0x005FB930 | code: same
 // GameCube name: cEsp41::~cEsp41
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEsp41 *__thiscall cEsp41::cEsp41_dtor(cEsp41 *this, char a2)
+cEsp41 *cEsp41::cEsp41_dtor(cEsp41 *this, char a2)
 {
   cEsp::cEsp_dtor_0(this);
   if ( (a2 & 1) != 0 )
@@ -130,6 +134,4 @@ void dynInit_flt_858000_plusPi_6FD2B0()
 {
   flt_858000 = flt_802C2C + 3.141592741012573;
 }
-// 802C2C: using guessed type float flt_802C2C;
-// 858000: using guessed type float flt_858000;
 

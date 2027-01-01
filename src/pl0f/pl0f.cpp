@@ -128,27 +128,28 @@ Vec stru_87D2BC; // idb | EXE VA 0x00C79A3C (1.1.0: 0x00C7D2BC) VERIFIED
 // FO: 0x004E8BD0 | RVA: 0x004E97D0 | VA: 0x008E97D0 | address: VERIFIED
 // 1.1.0 FO: 0x004E9E40 | RVA: 0x004EAA40 | VA: 0x008EAA40 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cPl0f::move(cPl0f *this)
+void cPl0f::move(cPl0f *this)
 {
-  WORD curRoomId_4FAC; // ax
-  double v3; // st7
-  cEm *pRope_568; // eax
-  cObj *pAnchor_56C; // ecx
-  cEm *pBoss_418; // eax
-  cEm *v7; // eax
-  float x; // eax
-  float y; // ecx
-  float z; // edx
-  float rad; // [esp+Ch] [ebp-44h]
-  Vec src; // [esp+10h] [ebp-40h] BYREF
-  float m[3][4]; // [esp+1Ch] [ebp-34h] BYREF
+  WORD curRoomId;
+  double v3;
+  cEm *pRope;
+  cObj *pAnchor;
+  cEm *pBoss;
+  cEm *pBoss2;
+  float x;
+  float y;
+  float z;
+  float rad;
+  Vec src;
+  float m[3][4];
 
   this->Be_flg_408 &= 0xFFFFFFF3;
   pl0f_R0_move_tbl[this->r_no_0_FC](this);
-  curRoomId_4FAC = pG->curRoomId_4FAC;
+  curRoomId = pG->curRoomId_4FAC;
   v3 = 0.0;
-  if ( curRoomId_4FAC != 0x10D && curRoomId_4FAC != 0x10E )
+  if ( curRoomId != ROOM_R10D && curRoomId != ROOM_R10E )
   {
     if ( this->Ripple_wait_46C <= 0.0 )
     {
@@ -162,35 +163,35 @@ void __thiscall cPl0f::move(cPl0f *this)
       this->Ripple_wait_46C = this->Ripple_wait_46C - pG->deltaTime_70;
     }
   }
-  pRope_568 = (cEm *)this->pRope_568;
-  if ( pRope_568 )
+  pRope = (cEm *)this->pRope_568;
+  if ( pRope )
   {
-    pAnchor_56C = this->pAnchor_56C;
-    if ( pAnchor_56C )
+    pAnchor = this->pAnchor_56C;
+    if ( pAnchor )
     {
       src.x = v3;
       src.y = 1000.0;
       src.z = v3;
-      PSMTXMultVec(pAnchor_56C->mat_C, &src, &src);
+      PSMTXMultVec(pAnchor->mat_C, &src, &src);
       PenClothFixSet((cEm *)this->pRope_568, &this->Cloth_508, 0x1Cu, &src);
     }
     else
     {
-      PenClothFixClear(pRope_568, &this->Cloth_508, 0x1Cu);
+      PenClothFixClear(pRope, &this->Cloth_508, 0x1Cu);
     }
     if ( (pG->Flags_STATUS_1_5020[0] & STA_PL_SWIM_CAMERA) != 0
       || (this->Be_flg_408 & 8) != 0
       || !this->pBoss_418
-      || (this->pRope_568->be_flag_4 |= 2u, (pBoss_418 = this->pBoss_418) != 0) && (pBoss_418->flag_3D0 & 0x100) != 0 )
+      || (this->pRope_568->be_flag_4 |= 2u, (pBoss = this->pBoss_418) != 0) && (pBoss->flag_3D0 & 0x100) != 0 )
     {
       this->pRope_568->be_flag_4 &= ~2u;
     }
     v3 = 0.0;
   }
-  v7 = this->pBoss_418;
-  if ( v7 )
+  pBoss2 = this->pBoss_418;
+  if ( pBoss2 )
   {
-    if ( (v7->flag_3D0 & 0x40) != 0 )
+    if ( (pBoss2->flag_3D0 & 0x40) != 0 )
     {
       this->Vib_spd_41C.x = 0.19634955;
       this->Vib_spd_41C.z = 0.19634955;
@@ -198,7 +199,7 @@ void __thiscall cPl0f::move(cPl0f *this)
       src.x = v3;
       src.y = v3;
       src.z = 100.0;
-      rad = GetXZAngle(&v7->pos_94, &this->pos_94);
+      rad = GetXZAngle(&pBoss2->pos_94, &this->pos_94);
       PSMTXRotRad(m, 0x79, rad);
       PSMTXMultVecSR(m, &src, &src);
       SndCall(8u, 0x17u, &this->pos_94, 0xFu, 0, 0);
@@ -220,10 +221,11 @@ void __thiscall cPl0f::move(cPl0f *this)
 // FO: 0x004E8EB0 | RVA: 0x004E9AB0 | VA: 0x008E9AB0 | address: VERIFIED
 // 1.1.0 FO: 0x004EA120 | RVA: 0x004EAD20 | VA: 0x008EAD20 | code: same
 // called by: pl0f_plboat_R2_Move
+// call: __thiscall
 //======================================================================
-void __thiscall cPl0f::setTiller(cPl0f *this)
+void cPl0f::setTiller(cPl0f *this)
 {
-  char lo; // dl
+  char lo;
 
   lo = Key.btn_on_18.lo;
   if ( (Key.btn_on_18.lo & 1) != 0 )
@@ -250,8 +252,9 @@ void __thiscall cPl0f::setTiller(cPl0f *this)
 // FO: 0x004E8F30 | RVA: 0x004E9B30 | VA: 0x008E9B30 | address: VERIFIED
 // 1.1.0 FO: 0x004EA1A0 | RVA: 0x004EADA0 | VA: 0x008EADA0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cPl0f::setTillerFront(cPl0f *this)
+void cPl0f::setTillerFront(cPl0f *this)
 {
   this->Tiller_4F4 |= 1u;
 }
@@ -261,37 +264,38 @@ void __thiscall cPl0f::setTillerFront(cPl0f *this)
 // FO: 0x004E8F40 | RVA: 0x004E9B40 | VA: 0x008E9B40 | address: VERIFIED
 // 1.1.0 FO: 0x004EA1B0 | RVA: 0x004EADB0 | VA: 0x008EADB0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cPl0f::setPos(cPl0f *this, Vec *a2, float a3)
+void cPl0f::setPos(cPl0f *this, Vec *vec2, float a3)
 {
-  Vec *p_pos_94; // edi
-  float *v5; // ebx
-  float z; // eax
-  float x; // ecx
-  float y; // edx
+  Vec *p_pos;
+  float *mat;
+  float z;
+  float x;
+  float y;
 
   this->Boat_ctrl_570[0].Spd_28.x = 0.0;
   this->Boat_ctrl_570[0].Spd_28.y = 0.0;
-  p_pos_94 = &this->pos_94;
+  p_pos = &this->pos_94;
   this->Boat_ctrl_570[0].Spd_28.z = 0.0;
-  v5 = this->mat_C[0];
+  mat = this->mat_C[0];
   this->Boat_ctrl_570[1].Spd_28.x = 0.0;
   this->Boat_ctrl_570[1].Spd_28.y = 0.0;
   this->Boat_ctrl_570[1].Spd_28.z = 0.0;
-  this->pos_94.x = a2->x;
-  this->pos_94.y = a2->y;
-  z = a2->z;
+  this->pos_94.x = vec2->x;
+  this->pos_94.y = vec2->y;
+  z = vec2->z;
   this->ang_A0.y = a3;
   this->pos_94.z = z;
   x = this->pos_94.x;
   this->ang_A0.x = 0.0;
-  y = p_pos_94->y;
+  y = p_pos->y;
   this->ang_A0.z = 0.0;
   this->pos_old_110.x = x;
   this->pos_old_110.y = y;
   this->pos_old_110.z = z;
-  RotMatrix((float (*)[4])v5, &this->ang_A0);
-  TransMatrix((float (*)[4])v5, p_pos_94);
+  RotMatrix((float (*)[4])mat, &this->ang_A0);
+  TransMatrix((float (*)[4])mat, p_pos);
   cModel::partsMatCalc(this);
   cModel::partsWorldCalc(this);
   EffectEspDelete(ESP_CORE_FLAG_NONE, 0x35u, this, 0);
@@ -305,32 +309,32 @@ void __thiscall cPl0f::setPos(cPl0f *this, Vec *a2, float a3)
 // 1.1.0 FO: 0x004EA2B0 | RVA: 0x004EAEB0 | VA: 0x008EAEB0 | code: same
 // called by: pl0f_R0_Init
 //======================================================================
-void __cdecl pl0f_R0_Move(cPl0f *a1)
+void pl0f_R0_Move(cPl0f *pl0f)
 {
-  cParts *PartsPtr; // edi
-  cEm *pBoss_418; // eax
-  uint32_t Boss_pos_no_4F0; // ecx
-  Vec *v5; // ecx
-  float v6; // [esp+14h] [ebp+8h]
+  cParts *PartsPtr;
+  cEm *pBoss;
+  uint32_t Boss_pos_no;
+  Vec *p_Boss_pos;
+  float ang_z;
 
-  if ( a1->Boat_spd_45C > 30.0 )
+  if ( pl0f->Boat_spd_45C > 30.0 )
   {
-    PartsPtr = cModel::getPartsPtr(a1, 2);
-    v6 = pG->deltaTime_70 * 1.047197580337524 + PartsPtr->ang_A0.z;
-    PartsPtr->ang_A0.z = v6;
-    PartsPtr->ang_A0.z = LIMIT_ANGLE(v6);
+    PartsPtr = cModel::getPartsPtr(pl0f, 2);
+    ang_z = pG->deltaTime_70 * 1.047197580337524 + PartsPtr->ang_A0.z;
+    PartsPtr->ang_A0.z = ang_z;
+    PartsPtr->ang_A0.z = LIMIT_ANGLE(ang_z);
   }
-  pl0f_R1_move_tbl[a1->r_no_1_FD](a1);
-  pBoss_418 = a1->pBoss_418;
-  if ( pBoss_418 )
+  pl0f_R1_move_tbl[pl0f->r_no_1_FD](pl0f);
+  pBoss = pl0f->pBoss_418;
+  if ( pBoss )
   {
-    Boss_pos_no_4F0 = a1->Boss_pos_no_4F0;
-    a1->Boss_pos_478[Boss_pos_no_4F0].x = pBoss_418->pos_94.x;
-    v5 = &a1->Boss_pos_478[Boss_pos_no_4F0];
-    v5->y = pBoss_418->pos_94.y;
-    v5->z = pBoss_418->pos_94.z;
-    if ( ++a1->Boss_pos_no_4F0 >= 0xA )
-      a1->Boss_pos_no_4F0 = 0;
+    Boss_pos_no = pl0f->Boss_pos_no_4F0;
+    pl0f->Boss_pos_478[Boss_pos_no].x = pBoss->pos_94.x;
+    p_Boss_pos = &pl0f->Boss_pos_478[Boss_pos_no];
+    p_Boss_pos->y = pBoss->pos_94.y;
+    p_Boss_pos->z = pBoss->pos_94.z;
+    if ( ++pl0f->Boss_pos_no_4F0 >= 0xA )
+      pl0f->Boss_pos_no_4F0 = 0;
   }
 }
 
@@ -339,37 +343,38 @@ void __cdecl pl0f_R0_Move(cPl0f *a1)
 // FO: 0x004E9140 | RVA: 0x004E9D40 | VA: 0x008E9D40 | address: VERIFIED
 // 1.1.0 FO: 0x004EA3B0 | RVA: 0x004EAFB0 | VA: 0x008EAFB0 | code: same
 // called by: pl0fBoatControl
+// call: void __usercall pl0fGetBoatDir(cPl0f *a1@<esi>)
 //======================================================================
-void __usercall pl0fGetBoatDir(cPl0f *a1@<esi>)
+void pl0fGetBoatDir(cPl0f *pl0f)
 {
-  double v1; // st7
-  double Boat_dir_460; // st7
-  float src; // [esp+Ch] [ebp-14h]
-  float v4; // [esp+Ch] [ebp-14h]
-  float dst_dir; // [esp+Ch] [ebp-14h]
-  float v6; // [esp+Ch] [ebp-14h]
-  Vec a_b; // [esp+10h] [ebp-10h] BYREF
+  double v1;
+  double Boat_dir;
+  float src;
+  float v4;
+  float dst_dir;
+  float Boat_dir2;
+  Vec a_b;
 
-  PSVECSubtract(&a1->pos_94, &a1->pos_old_110, &a_b);
+  PSVECSubtract(&pl0f->pos_94, &pl0f->pos_old_110, &a_b);
   src = a_b.z * a_b.z + a_b.x * a_b.x;
   v4 = SQRTF(src) / pG->deltaTime_70;
-  a1->Boat_spd_45C = v4;
+  pl0f->Boat_spd_45C = v4;
   if ( v4 <= 100.0 )
   {
-    v1 = a1->Boat_dir_460 * 0.8999999761581421;
+    v1 = pl0f->Boat_dir_460 * 0.8999999761581421;
   }
   else
   {
     dst_dir = atan2f(a_b.z, a_b.x);
-    a1->Boat_dir_460 = dst_dir;
-    v1 = Muku2(a1->ang_A0.y, dst_dir, 3.1415927);
+    pl0f->Boat_dir_460 = dst_dir;
+    v1 = Muku2(pl0f->ang_A0.y, dst_dir, 3.1415927);
   }
-  a1->Boat_dir_460 = v1;
-  Boat_dir_460 = a1->Boat_dir_460;
-  if ( Boat_dir_460 < 0.0 )
-    Boat_dir_460 = -Boat_dir_460;
-  v6 = Boat_dir_460;
-  a1->Boat_rot_464 = v6;
+  pl0f->Boat_dir_460 = v1;
+  Boat_dir = pl0f->Boat_dir_460;
+  if ( Boat_dir < 0.0 )
+    Boat_dir = -Boat_dir;
+  Boat_dir2 = Boat_dir;
+  pl0f->Boat_rot_464 = Boat_dir2;
 }
 
 //======================================================================
@@ -377,143 +382,141 @@ void __usercall pl0fGetBoatDir(cPl0f *a1@<esi>)
 // FO: 0x004E9270 | RVA: 0x004E9E70 | VA: 0x008E9E70 | address: VERIFIED
 // 1.1.0 FO: 0x004EA4E0 | RVA: 0x004EB0E0 | VA: 0x008EB0E0 | code: same
 // called by: pl0fBoatControl
+// call: void __usercall pl0fWaterEff(cPl0f *a1@<esi>)
 //======================================================================
-void __usercall pl0fWaterEff(cPl0f *a1@<esi>)
+void pl0fWaterEff(cPl0f *pl0f)
 {
-  WORD curRoomId_4FAC; // ax
-  double Boat_dir_460; // st6
-  bool v3; // c0
-  bool v4; // c3
-  float v5; // [esp+0h] [ebp-4h]
+  WORD curRoomId;
+  double Boat_dir;
+  bool flag;
+  bool flag2;
+  float Boat_dir2;
 
-  curRoomId_4FAC = pG->curRoomId_4FAC;
-  if ( curRoomId_4FAC != 0x10D && curRoomId_4FAC != 0x10E )
+  curRoomId = pG->curRoomId_4FAC;
+  if ( curRoomId != ROOM_R10D && curRoomId != ROOM_R10E )
   {
-    if ( a1->Boat_rot_464 > 2.443461020787557 && a1->Boat_spd_45C > 30.0 && (pG->frameCounter_530C & 3) == 0 )
-      EstSet_0(a1, 0xFFFFFFFF, 0, 0, 0xFu, 0x1Du, ESP_CORE_FLAG_NONE, 0x35u, a1, 0);
-    if ( a1->Boat_spd_45C >= 150.0 && (a1->Be_flg_408 & 4) == 0 )
+    if ( pl0f->Boat_rot_464 > 2.443461020787557 && pl0f->Boat_spd_45C > 30.0 && (pG->frameCounter_530C & 3) == 0 )
+      EstSet_0(pl0f, 0xFFFFFFFF, 0, 0, 0xFu, 0x1Du, ESP_CORE_FLAG_NONE, 0x35u, pl0f, 0);
+    if ( pl0f->Boat_spd_45C >= 150.0 && (pl0f->Be_flg_408 & 4) == 0 )
     {
-      Boat_dir_460 = a1->Boat_dir_460;
-      if ( Boat_dir_460 < 0.0 )
-        Boat_dir_460 = -Boat_dir_460;
-      v5 = Boat_dir_460;
-      if ( a1->Boat_rot_464 <= 0.1963495463132858 || v5 >= 2.0943952 )
+      Boat_dir = pl0f->Boat_dir_460;
+      if ( Boat_dir < 0.0 )
+        Boat_dir = -Boat_dir;
+      Boat_dir2 = Boat_dir;
+      if ( pl0f->Boat_rot_464 <= 0.1963495463132858 || Boat_dir2 >= 2.0943952 )
       {
         byte_87D2B0 = 0;
       }
       else if ( !byte_87D2B0 )
       {
-        v3 = a1->Boat_dir_460 > 0.0;
-        v4 = 0.0 == a1->Boat_dir_460;
+        flag = pl0f->Boat_dir_460 > 0.0;
+        flag2 = 0.0 == pl0f->Boat_dir_460;
         byte_87D2B0 = 1;
-        if ( v3 || v4 )
-          EstSet_0(a1, 0xFFFFFFFF, 0, 0, 0xFu, 4u, ESP_CORE_FLAG_NONE, 0x35u, a1, 0);
+        if ( flag || flag2 )
+          EstSet_0(pl0f, 0xFFFFFFFF, 0, 0, 0xFu, 4u, ESP_CORE_FLAG_NONE, 0x35u, pl0f, 0);
         else
-          EstSet_0(a1, 0xFFFFFFFF, 0, 0, 0xFu, 3u, ESP_CORE_FLAG_NONE, 0x35u, a1, 0);
-        SndCall(8u, 0xCu, &a1->pos_94, 0xFu, 0, 0);
+          EstSet_0(pl0f, 0xFFFFFFFF, 0, 0, 0xFu, 3u, ESP_CORE_FLAG_NONE, 0x35u, pl0f, 0);
+        SndCall(8u, 0xCu, &pl0f->pos_94, 0xFu, 0, 0);
       }
       if ( (++byte_87D2AF & 1) != 0 )
-        EstSet_0(a1, 0xFFFFFFFF, 0, 0, 0xFu, 0, ESP_CORE_FLAG_NONE, 0x35u, a1, 0);
-      if ( v5 < 2.0943952 )
+        EstSet_0(pl0f, 0xFFFFFFFF, 0, 0, 0xFu, 0, ESP_CORE_FLAG_NONE, 0x35u, pl0f, 0);
+      if ( Boat_dir2 < 2.0943952 )
       {
-        EstSet_0(a1, 0xFFFFFFFF, 0, 0, 0xFu, 1u, ESP_CORE_FLAG_NONE, 0x35u, a1, 0);
-        EstSet_0(a1, 0xFFFFFFFF, 0, 0, 0xFu, 2u, ESP_CORE_FLAG_NONE, 0x35u, a1, 0);
+        EstSet_0(pl0f, 0xFFFFFFFF, 0, 0, 0xFu, 1u, ESP_CORE_FLAG_NONE, 0x35u, pl0f, 0);
+        EstSet_0(pl0f, 0xFFFFFFFF, 0, 0, 0xFu, 2u, ESP_CORE_FLAG_NONE, 0x35u, pl0f, 0);
       }
-      if ( !((unsigned __int8)++byte_87D2AE % 0x14) )
+      if ( !((uint8_t)++byte_87D2AE % 0x14) )
       {
-        EstSet_0(a1, 0xFFFFFFFF, 0, 0, 0xFu, 9u, ESP_CORE_FLAG_NONE, 0x35u, a1, 0);
-        SndCall(8u, 0x12u, &a1->pos_94, 0xFu, 0, 0);
+        EstSet_0(pl0f, 0xFFFFFFFF, 0, 0, 0xFu, 9u, ESP_CORE_FLAG_NONE, 0x35u, pl0f, 0);
+        SndCall(8u, 0x12u, &pl0f->pos_94, 0xFu, 0, 0);
       }
       if ( (pG->Flags_STATUS_1_5020[0] & STA_PL_SPEAR_SET) != 0 )
       {
-        if ( (unsigned __int8)byte_87D2AD >= 5u )
-          EstSet_0(a1, 0xFFFFFFFF, 0, 0, 0xFu, 5u, ESP_CORE_FLAG_NONE, 0x35u, a1, 0);
+        if ( (uint8_t)byte_87D2AD >= 5u )
+          EstSet_0(pl0f, 0xFFFFFFFF, 0, 0, 0xFu, 5u, ESP_CORE_FLAG_NONE, 0x35u, pl0f, 0);
         else
           ++byte_87D2AD;
       }
       else
       {
         if ( byte_87D2AD )
-          EstSet_0(a1, 0xFFFFFFFF, 0, 0, 0xFu, 8u, ESP_CORE_FLAG_NONE, 0x35u, a1, 0);
+          EstSet_0(pl0f, 0xFFFFFFFF, 0, 0, 0xFu, 8u, ESP_CORE_FLAG_NONE, 0x35u, pl0f, 0);
         byte_87D2AD = 0;
       }
     }
   }
 }
-// 87D2AD: using guessed type char byte_87D2AD;
-// 87D2AE: using guessed type char byte_87D2AE;
-// 87D2AF: using guessed type char byte_87D2AF;
-// 87D2B0: using guessed type char byte_87D2B0;
 
 //======================================================================
 // pl0fBoatRoll
 // FO: 0x004E9560 | RVA: 0x004EA160 | VA: 0x008EA160 | address: VERIFIED
 // 1.1.0 FO: 0x004EA7D0 | RVA: 0x004EB3D0 | VA: 0x008EB3D0 | code: same
 // called by: pl0fBoatControl
+// call: void __usercall pl0fBoatRoll(cPl0f *a1@<esi>)
 //======================================================================
-void __usercall pl0fBoatRoll(cPl0f *a1@<esi>)
+void pl0fBoatRoll(cPl0f *pl0f)
 {
-  double v1; // st7
-  double v2; // st7
-  float v3; // [esp+Ch] [ebp-48h]
-  float v4; // [esp+Ch] [ebp-48h]
-  float v5; // [esp+Ch] [ebp-48h]
-  float v6; // [esp+Ch] [ebp-48h]
-  float v7; // [esp+Ch] [ebp-48h]
-  float v8; // [esp+10h] [ebp-44h]
-  float v9; // [esp+10h] [ebp-44h]
-  float v10; // [esp+10h] [ebp-44h]
-  float v11; // [esp+10h] [ebp-44h]
-  float Bank_rot_454; // [esp+10h] [ebp-44h]
-  Vec a2; // [esp+14h] [ebp-40h] BYREF
-  float m[3][4]; // [esp+20h] [ebp-34h] BYREF
+  double v1;
+  double v2;
+  float Bank_sin;
+  float sinRet;
+  float rad;
+  float sinRet2;
+  float sinRet3;
+  float v8;
+  float v9;
+  float v10;
+  float v11;
+  float Bank_rot;
+  Vec vec2;
+  float m[3][4];
 
-  if ( a1->Boat_rot_464 >= 1.570796370506287 )
+  if ( pl0f->Boat_rot_464 >= 1.570796370506287 )
   {
-    v1 = a1->Roll_rot_450 * 0.8999999761581421;
+    v1 = pl0f->Roll_rot_450 * 0.8999999761581421;
   }
   else
   {
-    v8 = a1->Boat_spd_45C * 0.009999999776482582;
+    v8 = pl0f->Boat_spd_45C * 0.009999999776482582;
     if ( v8 > 1.0 )
       v8 = 1.0;
-    v9 = a1->Boat_dir_460 * 0.300000011920929 * v8;
-    v1 = v9 * 0.1000000014901161 + a1->Roll_rot_450 * 0.8999999761581421;
+    v9 = pl0f->Boat_dir_460 * 0.300000011920929 * v8;
+    v1 = v9 * 0.1000000014901161 + pl0f->Roll_rot_450 * 0.8999999761581421;
   }
-  a1->Roll_rot_450 = v1;
-  a1->Roll_sin_448 = fRand0_1() * 0.3926990926265717 + 0.09817477315664291 + a1->Roll_sin_448;
-  PSMTXRotRad(m, 0x7A, a1->Roll_rot_450);
-  PSMTXConcat(a1->mat_C, m, a1->mat_C);
-  if ( a1->Boat_rot_464 >= 1.570796370506287 )
+  pl0f->Roll_rot_450 = v1;
+  pl0f->Roll_sin_448 = fRand0_1() * 0.3926990926265717 + 0.09817477315664291 + pl0f->Roll_sin_448;
+  PSMTXRotRad(m, 0x7A, pl0f->Roll_rot_450);
+  PSMTXConcat(pl0f->mat_C, m, pl0f->mat_C);
+  if ( pl0f->Boat_rot_464 >= 1.570796370506287 )
   {
-    v2 = a1->Bank_rot_454 * 0.8999999761581421;
+    v2 = pl0f->Bank_rot_454 * 0.8999999761581421;
   }
   else
   {
-    v10 = a1->Boat_spd_45C * 0.004999999888241291;
+    v10 = pl0f->Boat_spd_45C * 0.004999999888241291;
     if ( v10 > 1.0 )
       v10 = 1.0;
     v11 = v10 * -0.1963495463132858;
-    v2 = v11 * 0.1000000014901161 + a1->Bank_rot_454 * 0.8999999761581421;
+    v2 = v11 * 0.1000000014901161 + pl0f->Bank_rot_454 * 0.8999999761581421;
   }
-  a1->Bank_rot_454 = v2;
-  Bank_rot_454 = a1->Bank_rot_454;
-  v3 = (fRand0_1() * 0.3926990926265717 + 0.09817477315664291) * pG->deltaTime_70 + a1->Bank_sin_44C;
-  a1->Bank_sin_44C = v3;
-  v4 = sin(v3);
-  v5 = v4 * 0.01227184664458036 + Bank_rot_454;
-  PSMTXRotRad(m, 0x78, v5);
-  PSMTXConcat(a1->mat_C, m, a1->mat_C);
-  v6 = sin(a1->Vib_rot_428.x);
-  a2.x = v6 * a1->Vib_spd_41C.x;
-  a2.y = 0.0;
-  v7 = sin(a1->Vib_rot_428.z);
-  a2.z = v7 * a1->Vib_spd_41C.z;
-  PSVECScale(&a1->Vib_spd_41C, &a1->Vib_spd_41C, 0.95999998);
-  a1->Vib_rot_428.x = a1->Vib_rot_428.x + 0.3141592741012573;
-  a1->Vib_rot_428.z = a1->Vib_rot_428.z + 0.3490658601125081;
-  RotMatrix(m, &a2);
-  PSMTXConcat(a1->mat_C, m, a1->mat_C);
+  pl0f->Bank_rot_454 = v2;
+  Bank_rot = pl0f->Bank_rot_454;
+  Bank_sin = (fRand0_1() * 0.3926990926265717 + 0.09817477315664291) * pG->deltaTime_70 + pl0f->Bank_sin_44C;
+  pl0f->Bank_sin_44C = Bank_sin;
+  sinRet = sin(Bank_sin);
+  rad = sinRet * 0.01227184664458036 + Bank_rot;
+  PSMTXRotRad(m, 0x78, rad);
+  PSMTXConcat(pl0f->mat_C, m, pl0f->mat_C);
+  sinRet2 = sin(pl0f->Vib_rot_428.x);
+  vec2.x = sinRet2 * pl0f->Vib_spd_41C.x;
+  vec2.y = 0.0;
+  sinRet3 = sin(pl0f->Vib_rot_428.z);
+  vec2.z = sinRet3 * pl0f->Vib_spd_41C.z;
+  PSVECScale(&pl0f->Vib_spd_41C, &pl0f->Vib_spd_41C, 0.95999998);
+  pl0f->Vib_rot_428.x = pl0f->Vib_rot_428.x + 0.3141592741012573;
+  pl0f->Vib_rot_428.z = pl0f->Vib_rot_428.z + 0.3490658601125081;
+  RotMatrix(m, &vec2);
+  PSMTXConcat(pl0f->mat_C, m, pl0f->mat_C);
 }
 
 //======================================================================
@@ -521,11 +524,12 @@ void __usercall pl0fBoatRoll(cPl0f *a1@<esi>)
 // FO: 0x004E9830 | RVA: 0x004EA430 | VA: 0x008EA430 | address: VERIFIED
 // 1.1.0 FO: 0x004EAAA0 | RVA: 0x004EB6A0 | VA: 0x008EB6A0 | code: same
 // called by: nobody found
+// call: void __usercall pl0fBoatAddSpd(cPl0f *a1@<ecx>, uint32_t a2@<eax>, Vec *b)
 //======================================================================
-void __usercall pl0fBoatAddSpd(cPl0f *a1@<ecx>, unsigned int a2@<eax>, Vec *b)
+void pl0fBoatAddSpd(cPl0f *pl0f, uint32_t a2, Vec *b)
 {
   if ( a2 < 2 )
-    PSVECAdd(&a1->Boat_ctrl_570[a2].Spd_28, b, &a1->Boat_ctrl_570[a2].Spd_28);
+    PSVECAdd(&pl0f->Boat_ctrl_570[a2].Spd_28, b, &pl0f->Boat_ctrl_570[a2].Spd_28);
 }
 
 //======================================================================
@@ -533,39 +537,40 @@ void __usercall pl0fBoatAddSpd(cPl0f *a1@<ecx>, unsigned int a2@<eax>, Vec *b)
 // FO: 0x004E9860 | RVA: 0x004EA460 | VA: 0x008EA460 | address: VERIFIED
 // 1.1.0 FO: 0x004EAAD0 | RVA: 0x004EB6D0 | VA: 0x008EB6D0 | code: same
 // called by: pl0f_R1_BossGuard, pl0f_R1_BossMove, pl0f_R1_Drop, pl0f_R1_Guard, pl0f_R1_R10dIn, pl0f_R1_R10dOut, pl0f_R1_R10eIn, pl0f_R1_R10eIn2 (+4 more)
+// call: void __usercall pl0fBoatSpdControl(cPl0f *pEm@<esi>)
 //======================================================================
-void __usercall pl0fBoatSpdControl(cPl0f *pEm@<esi>)
+void pl0fBoatSpdControl(cPl0f *pEm)
 {
-  float z; // edx
-  double v2; // st7
-  uint32_t Be_flg_408; // eax
-  double Sailing_timer_468; // st7
-  double v5; // st7
-  uint32_t Tiller_4F4; // eax
-  double v7; // st6
-  unsigned __int8 v8; // cl
-  double v9; // rt1
-  double v10; // st6
-  double v11; // st7
-  float v12; // [esp+4h] [ebp-50h]
-  Vec pos; // [esp+8h] [ebp-4Ch] BYREF
-  Vec b; // [esp+14h] [ebp-40h] BYREF
-  float m[3][4]; // [esp+20h] [ebp-34h] BYREF
+  float z;
+  double v2;
+  uint32_t Be_flg;
+  double Sailing_timer;
+  double v5;
+  uint32_t Tiller;
+  double v7;
+  uint8_t v8;
+  double v9;
+  double v10;
+  double v11;
+  float Tiller_rot;
+  Vec pos;
+  Vec b;
+  float m[3][4];
 
   z = pEm->pos_94.z;
   v2 = pEm->pos_94.y + 500.0;
   pos.x = pEm->pos_94.x;
   pos.z = z;
   pos.y = v2;
-  Be_flg_408 = pEm->Be_flg_408;
+  Be_flg = pEm->Be_flg_408;
   if ( (pG->Flags_STATUS_1_5020[0] & STA_PL_SPEAR_SET) == 0 )
   {
     if ( (pEm->Tiller_4F4 & 0xF) != 0 )
     {
       v5 = 0.0;
-      if ( (Be_flg_408 & 2) == 0 )
+      if ( (Be_flg & 2) == 0 )
       {
-        pEm->Be_flg_408 = Be_flg_408 | 2;
+        pEm->Be_flg_408 = Be_flg | 2;
         v5 = 0.0;
         pl0f_se_loop = SndCall(8u, 0xAu, &pos, 0xFu, 0, 0);
         pEm->Sailing_timer_468 = 0.0;
@@ -574,9 +579,9 @@ void __usercall pl0fBoatSpdControl(cPl0f *pEm@<esi>)
     }
     else
     {
-      if ( (Be_flg_408 & 2) != 0 )
+      if ( (Be_flg & 2) != 0 )
       {
-        pEm->Be_flg_408 = Be_flg_408 & 0xFFFFFFFD;
+        pEm->Be_flg_408 = Be_flg & 0xFFFFFFFD;
         if ( pl0f_se_loop )
         {
           SndStop(pl0f_se_loop, 0);
@@ -590,12 +595,12 @@ void __usercall pl0fBoatSpdControl(cPl0f *pEm@<esi>)
       v5 = 0.0;
       pEm->Sailing_timer_468 = 0.0;
     }
-    Tiller_4F4 = pEm->Tiller_4F4;
+    Tiller = pEm->Tiller_4F4;
     b.x = v5;
     b.y = v5;
     b.z = v5;
     v7 = 50.0;
-    if ( (Tiller_4F4 & 1) != 0 )
+    if ( (Tiller & 1) != 0 )
     {
       v8 = pEm->type_101 - 1;
       b.x = v5;
@@ -611,21 +616,21 @@ void __usercall pl0fBoatSpdControl(cPl0f *pEm@<esi>)
         v7 = 50.0;
       }
     }
-    if ( (Tiller_4F4 & 2) != 0 )
+    if ( (Tiller & 2) != 0 )
     {
       b.x = v5;
       b.y = b.x;
       b.z = -15.0;
     }
-    if ( (Tiller_4F4 & 0xC) != 0 )
+    if ( (Tiller & 0xC) != 0 )
     {
-      if ( (Tiller_4F4 & 1) == 0 )
+      if ( (Tiller & 1) == 0 )
       {
         if ( pEm->pBoss_418 )
         {
-          if ( (Tiller_4F4 & 4) != 0 )
+          if ( (Tiller & 4) != 0 )
             pEm->Tiller_rot_444 = -0.19634955;
-          if ( (Tiller_4F4 & 8) != 0 )
+          if ( (Tiller & 8) != 0 )
             pEm->Tiller_rot_444 = 0.19634955;
           v9 = v7;
           v10 = v5;
@@ -635,27 +640,27 @@ void __usercall pl0fBoatSpdControl(cPl0f *pEm@<esi>)
         }
         else
         {
-          if ( (Tiller_4F4 & 4) != 0 )
+          if ( (Tiller & 4) != 0 )
             pEm->Tiller_rot_444 = -0.39269909;
-          if ( (Tiller_4F4 & 8) != 0 )
+          if ( (Tiller & 8) != 0 )
             pEm->Tiller_rot_444 = 0.39269909;
           b.x = v5;
           b.y = v5;
           v11 = 25.0;
         }
         b.z = v11;
-        if ( (Tiller_4F4 & 2) != 0 )
+        if ( (Tiller & 2) != 0 )
           b.z = b.z * -0.5;
         goto LABEL_44;
       }
-      if ( (Tiller_4F4 & 4) != 0 )
+      if ( (Tiller & 4) != 0 )
         pEm->Tiller_rot_444 = -0.15707964;
-      if ( (Tiller_4F4 & 8) == 0 )
+      if ( (Tiller & 8) == 0 )
       {
 LABEL_44:
         PSVECScale(&b, &b, pG->deltaTime_70);
-        v12 = pEm->ang_A0.y + pEm->Tiller_rot_444;
-        PSMTXRotRad(m, 0x79, v12);
+        Tiller_rot = pEm->ang_A0.y + pEm->Tiller_rot_444;
+        PSMTXRotRad(m, 0x79, Tiller_rot);
         PSMTXMultVecSR(m, &b, &b);
         PSVECAdd(&pEm->Boat_ctrl_570[1].Spd_28, &b, &pEm->Boat_ctrl_570[1].Spd_28);
         pEm->Tiller_4F4 = 0;
@@ -666,11 +671,11 @@ LABEL_44:
     pEm->Tiller_rot_444 = v5;
     goto LABEL_44;
   }
-  if ( (Be_flg_408 & 2) != 0 )
+  if ( (Be_flg & 2) != 0 )
   {
-    Sailing_timer_468 = pEm->Sailing_timer_468;
-    pEm->Be_flg_408 = Be_flg_408 & 0xFFFFFFFD;
-    if ( Sailing_timer_468 <= 60.0 )
+    Sailing_timer = pEm->Sailing_timer_468;
+    pEm->Be_flg_408 = Be_flg & 0xFFFFFFFD;
+    if ( Sailing_timer <= 60.0 )
       SndCall(8u, 0x10u, &pos, 0xFu, 0, 0);
     else
       SndCall(8u, 0xBu, &pos, 0xFu, 0, 0);
@@ -683,35 +688,36 @@ LABEL_44:
 // FO: 0x004E9C00 | RVA: 0x004EA800 | VA: 0x008EA800 | address: VERIFIED
 // 1.1.0 FO: 0x004EAE70 | RVA: 0x004EBA70 | VA: 0x008EBA70 | code: same
 // called by: pl0f_R1_BossGuard, pl0f_R1_BossMove
+// call: void __usercall pl0fBoatChaseBoss(cPl0f *a1@<esi>)
 //======================================================================
-void __usercall pl0fBoatChaseBoss(cPl0f *a1@<esi>)
+void pl0fBoatChaseBoss(cPl0f *pl0f)
 {
-  cEm *pBoss_418; // edi
-  float y; // eax
-  float z; // ecx
-  double v4; // st7
-  double v5; // st6
-  double v6; // st5
-  float v7; // [esp+Ch] [ebp-20h]
-  float v8; // [esp+Ch] [ebp-20h]
-  Vec dst; // [esp+10h] [ebp-1Ch] BYREF
-  Vec src; // [esp+1Ch] [ebp-10h] BYREF
+  cEm *pBoss;
+  float y;
+  float z;
+  double v4;
+  double v5;
+  double v6;
+  float src2;
+  float sqrtfRet;
+  Vec dst;
+  Vec src;
 
-  pBoss_418 = a1->pBoss_418;
-  if ( pBoss_418 )
+  pBoss = pl0f->pBoss_418;
+  if ( pBoss )
   {
     src.x = 0.0;
     src.y = 0.0;
     src.z = -2000.0;
-    PSMTXMultVec(pBoss_418->mat_C, &src, &src);
-    src.y = a1->Boat_ctrl_570[0].Pos_10.y;
+    PSMTXMultVec(pBoss->mat_C, &src, &src);
+    src.y = pl0f->Boat_ctrl_570[0].Pos_10.y;
     y = src.y;
     z = src.z;
-    a1->Boat_ctrl_570[0].Fix_34.x = src.x;
-    a1->Boat_ctrl_570[0].Fix_34.y = y;
-    a1->Boat_ctrl_570[0].Flg_0 = 1;
-    a1->Boat_ctrl_570[0].Fix_34.z = z;
-    if ( (pBoss_418->flag_3D0 & 8) != 0 )
+    pl0f->Boat_ctrl_570[0].Fix_34.x = src.x;
+    pl0f->Boat_ctrl_570[0].Fix_34.y = y;
+    pl0f->Boat_ctrl_570[0].Flg_0 = 1;
+    pl0f->Boat_ctrl_570[0].Fix_34.z = z;
+    if ( (pBoss->flag_3D0 & 8) != 0 )
     {
       v4 = 500000.0;
     }
@@ -720,16 +726,16 @@ void __usercall pl0fBoatChaseBoss(cPl0f *a1@<esi>)
       dst.x = 0.0;
       dst.y = 0.0;
       dst.z = -2000.0;
-      PSMTXMultVec(pBoss_418->mat_C, &dst, &dst);
-      v5 = a1->Boat_ctrl_570[0].Pos_10.x - dst.x;
-      v6 = a1->Boat_ctrl_570[0].Pos_10.z - dst.z;
-      v7 = v6 * v6 + v5 * v5;
-      v8 = SQRTF(v7);
-      v4 = v8;
-      if ( a1->Boat_ctrl_570[0].Fix_len_40 <= (double)v8 || v4 <= 25000.0 )
-        v4 = a1->Boat_ctrl_570[0].Fix_len_40 * 0.9700000286102295 + 750.0;
+      PSMTXMultVec(pBoss->mat_C, &dst, &dst);
+      v5 = pl0f->Boat_ctrl_570[0].Pos_10.x - dst.x;
+      v6 = pl0f->Boat_ctrl_570[0].Pos_10.z - dst.z;
+      src2 = v6 * v6 + v5 * v5;
+      sqrtfRet = SQRTF(src2);
+      v4 = sqrtfRet;
+      if ( pl0f->Boat_ctrl_570[0].Fix_len_40 <= (double)sqrtfRet || v4 <= 25000.0 )
+        v4 = pl0f->Boat_ctrl_570[0].Fix_len_40 * 0.9700000286102295 + 750.0;
     }
-    a1->Boat_ctrl_570[0].Fix_len_40 = v4;
+    pl0f->Boat_ctrl_570[0].Fix_len_40 = v4;
   }
 }
 
@@ -739,31 +745,31 @@ void __usercall pl0fBoatChaseBoss(cPl0f *a1@<esi>)
 // 1.1.0 FO: 0x004EAFE0 | RVA: 0x004EBBE0 | VA: 0x008EBBE0 | code: same
 // called by: pl0f_plboat_R2_R10dIn, pl0f_plboat_R2_R10dOut, pl0f_plboat_R2_R10eIn, pl0f_plboat_R2_R10eIn2, pl0f_plboat_R2_R10eOut, pl0f_plboat_R2_R10eOut2, pl0f_plboat_R2_Ride
 //======================================================================
-void __cdecl pl0fRideCamMove(cPl0f *a1)
+void pl0fRideCamMove(cPl0f *pl0f)
 {
-  int v1; // ecx
-  GLOBAL_WK *v2; // ebx
-  int v3; // esi
-  cPlayer *v4; // edi
-  float *v5; // esi
-  cParts *PartsPtr; // eax
-  float z; // eax
-  float v8; // [esp+10h] [ebp-50h]
-  Vec dst; // [esp+14h] [ebp-4Ch] BYREF
-  Vec pos2; // [esp+20h] [ebp-40h] BYREF
-  float m[3][4]; // [esp+2Ch] [ebp-34h] BYREF
+  int v1;
+  GLOBAL_WK *game;
+  int v3;
+  cPlayer *player;
+  float *l_mat;
+  cParts *PartsPtr;
+  float z;
+  float src2;
+  Vec dst;
+  Vec pos2;
+  float m[3][4];
 
-  v2 = pG;
+  game = pG;
   v3 = v1;
   PSMTXRotRad(m, 0x79, *(float *)(v1 + 0xA4));
   TransMatrix(m, (Vec *)(v3 + 0x94));
   PSMTXMultVec(m, &stru_82836C, &dst);
-  v4 = pPL;
-  v5 = pPL->l_mat_3C[0];
+  player = pPL;
+  l_mat = pPL->l_mat_3C[0];
   RotMatrix(pPL->l_mat_3C, &pPL->ang_A0);
-  TransMatrix((float (*)[4])v5, &v4->pos_94);
-  ScaleMatrix((float (*)[4])v5, &v4->scale_AC);
-  PSMTXCopy((const float (*)[4])v5, v4->mat_C);
+  TransMatrix((float (*)[4])l_mat, &player->pos_94);
+  ScaleMatrix((float (*)[4])l_mat, &player->scale_AC);
+  PSMTXCopy((const float (*)[4])l_mat, player->mat_C);
   cModel::partsWorldCalc(pPL);
   PartsPtr = cModel::getPartsPtr(pPL, 0);
   pos2.x = PartsPtr->world_70.x;
@@ -771,18 +777,18 @@ void __cdecl pl0fRideCamMove(cPl0f *a1)
   z = PartsPtr->world_70.z;
   g_plCam.CamPoint_A4.Fovy_1C = 40.0;
   pos2.z = z;
-  PosToPos(&v2->Camera_74.CamPoint_A4.Target_C, &pos2, &g_plCam.CamPoint_A4.Target_C, *(float *)&a1);
-  PosToPos(&v2->Camera_74.CamPoint_A4.Campos_0, &dst, &g_plCam.CamPoint_A4.Campos_0, *(float *)&a1);
+  PosToPos(&game->Camera_74.CamPoint_A4.Target_C, &pos2, &g_plCam.CamPoint_A4.Target_C, *(float *)&pl0f);
+  PosToPos(&game->Camera_74.CamPoint_A4.Campos_0, &dst, &g_plCam.CamPoint_A4.Campos_0, *(float *)&pl0f);
   g_plCam.Up_C4.x = 0.0;
   g_plCam.Up_C4.y = 1.0;
   g_plCam.Up_C4.z = 0.0;
-  v8 = (g_plCam.CamPoint_A4.Campos_0.y - g_plCam.CamPoint_A4.Target_C.y)
+  src2 = (g_plCam.CamPoint_A4.Campos_0.y - g_plCam.CamPoint_A4.Target_C.y)
      * (g_plCam.CamPoint_A4.Campos_0.y - g_plCam.CamPoint_A4.Target_C.y)
      + (g_plCam.CamPoint_A4.Campos_0.x - g_plCam.CamPoint_A4.Target_C.x)
      * (g_plCam.CamPoint_A4.Campos_0.x - g_plCam.CamPoint_A4.Target_C.x)
      + (g_plCam.CamPoint_A4.Campos_0.z - g_plCam.CamPoint_A4.Target_C.z)
      * (g_plCam.CamPoint_A4.Campos_0.z - g_plCam.CamPoint_A4.Target_C.z);
-  g_plCam.cam_field_F4 = SQRTF(v8);
+  g_plCam.cam_field_F4 = SQRTF(src2);
   CameraSetOrientationUp(&g_plCam);
   CamCtrl.m_pExtraCamera_250 = &g_plCam;
 }
@@ -793,29 +799,30 @@ void __cdecl pl0fRideCamMove(cPl0f *a1)
 // FO: 0x004E9F60 | RVA: 0x004EAB60 | VA: 0x008EAB60 | address: VERIFIED
 // 1.1.0 FO: 0x004EB1D0 | RVA: 0x004EBDD0 | VA: 0x008EBDD0 | code: same
 // called by: pl0f_plboat_R2_Getoff
+// call: __thiscall
 //======================================================================
-void __thiscall pl0fGetoffCamMove(cPl0f *this)
+void pl0fGetoffCamMove(cPl0f *this)
 {
-  GLOBAL_WK *v1; // ebx
-  cPlayer *v3; // edi
-  float *v4; // esi
-  cParts *PartsPtr; // eax
-  float z; // eax
-  float v7; // [esp+10h] [ebp-50h]
-  Vec dst; // [esp+14h] [ebp-4Ch] BYREF
-  Vec pos2; // [esp+20h] [ebp-40h] BYREF
-  float m[3][4]; // [esp+2Ch] [ebp-34h] BYREF
+  GLOBAL_WK *game;
+  cPlayer *player;
+  float *l_mat;
+  cParts *PartsPtr;
+  float z;
+  float src2;
+  Vec dst;
+  Vec pos2;
+  float m[3][4];
 
-  v1 = pG;
+  game = pG;
   PSMTXRotRad(m, 0x79, this->ang_A0.y);
   TransMatrix(m, &this->pos_94);
   PSMTXMultVec(m, &stru_82837C, &dst);
-  v3 = pPL;
-  v4 = pPL->l_mat_3C[0];
+  player = pPL;
+  l_mat = pPL->l_mat_3C[0];
   RotMatrix(pPL->l_mat_3C, &pPL->ang_A0);
-  TransMatrix((float (*)[4])v4, &v3->pos_94);
-  ScaleMatrix((float (*)[4])v4, &v3->scale_AC);
-  PSMTXCopy((const float (*)[4])v4, v3->mat_C);
+  TransMatrix((float (*)[4])l_mat, &player->pos_94);
+  ScaleMatrix((float (*)[4])l_mat, &player->scale_AC);
+  PSMTXCopy((const float (*)[4])l_mat, player->mat_C);
   cModel::partsWorldCalc(pPL);
   PartsPtr = cModel::getPartsPtr(pPL, 0);
   pos2.x = PartsPtr->world_70.x;
@@ -823,18 +830,18 @@ void __thiscall pl0fGetoffCamMove(cPl0f *this)
   z = PartsPtr->world_70.z;
   g_plCam.CamPoint_A4.Fovy_1C = 40.0;
   pos2.z = z;
-  PosToPos(&v1->Camera_74.CamPoint_A4.Target_C, &pos2, &g_plCam.CamPoint_A4.Target_C, 1.0);
-  PosToPos(&v1->Camera_74.CamPoint_A4.Campos_0, &dst, &g_plCam.CamPoint_A4.Campos_0, 1.0);
+  PosToPos(&game->Camera_74.CamPoint_A4.Target_C, &pos2, &g_plCam.CamPoint_A4.Target_C, 1.0);
+  PosToPos(&game->Camera_74.CamPoint_A4.Campos_0, &dst, &g_plCam.CamPoint_A4.Campos_0, 1.0);
   g_plCam.Up_C4.x = 0.0;
   g_plCam.Up_C4.y = 1.0;
   g_plCam.Up_C4.z = 0.0;
-  v7 = (g_plCam.CamPoint_A4.Campos_0.y - g_plCam.CamPoint_A4.Target_C.y)
+  src2 = (g_plCam.CamPoint_A4.Campos_0.y - g_plCam.CamPoint_A4.Target_C.y)
      * (g_plCam.CamPoint_A4.Campos_0.y - g_plCam.CamPoint_A4.Target_C.y)
      + (g_plCam.CamPoint_A4.Campos_0.x - g_plCam.CamPoint_A4.Target_C.x)
      * (g_plCam.CamPoint_A4.Campos_0.x - g_plCam.CamPoint_A4.Target_C.x)
      + (g_plCam.CamPoint_A4.Campos_0.z - g_plCam.CamPoint_A4.Target_C.z)
      * (g_plCam.CamPoint_A4.Campos_0.z - g_plCam.CamPoint_A4.Target_C.z);
-  g_plCam.cam_field_F4 = SQRTF(v7);
+  g_plCam.cam_field_F4 = SQRTF(src2);
   CameraSetOrientationUp(&g_plCam);
   CamCtrl.m_pExtraCamera_250 = &g_plCam;
 }
@@ -844,33 +851,34 @@ void __thiscall pl0fGetoffCamMove(cPl0f *this)
 // FO: 0x004EA150 | RVA: 0x004EAD50 | VA: 0x008EAD50 | address: VERIFIED
 // 1.1.0 FO: 0x004EB3C0 | RVA: 0x004EBFC0 | VA: 0x008EBFC0 | code: same
 // called by: pl0f_plboat_R2_SpearSet2
+// call: __thiscall
 //======================================================================
-void __thiscall pl0fHideModeCamSet(cPl0f *this)
+void pl0fHideModeCamSet(cPl0f *this)
 {
-  GLOBAL_WK *v2; // edi
-  float v3; // [esp+Ch] [ebp-50h]
-  Vec dst; // [esp+10h] [ebp-4Ch] BYREF
-  Vec pos2; // [esp+1Ch] [ebp-40h] BYREF
-  float m[3][4]; // [esp+28h] [ebp-34h] BYREF
+  GLOBAL_WK *game;
+  float src2;
+  Vec dst;
+  Vec pos2;
+  float m[3][4];
 
-  v2 = pG;
+  game = pG;
   PSMTXRotRad(m, 0x79, *((float *)this->Cloth_508.pPtbl_54 + 0x29));
   TransMatrix(m, &this->pos_94);
   PSMTXMultVec(m, &stru_828164, &dst);
   PSMTXMultVec(m, &stru_828268, &pos2);
   g_plCam.CamPoint_A4.Fovy_1C = g_plCam.CamPoint_A4.Fovy_1C * 0.8999999761581421 + 4.0;
-  PosToPos(&v2->Camera_74.CamPoint_A4.Target_C, &pos2, &g_plCam.CamPoint_A4.Target_C, 1.0);
-  PosToPos(&v2->Camera_74.CamPoint_A4.Campos_0, &dst, &g_plCam.CamPoint_A4.Campos_0, 1.0);
+  PosToPos(&game->Camera_74.CamPoint_A4.Target_C, &pos2, &g_plCam.CamPoint_A4.Target_C, 1.0);
+  PosToPos(&game->Camera_74.CamPoint_A4.Campos_0, &dst, &g_plCam.CamPoint_A4.Campos_0, 1.0);
   g_plCam.Up_C4.x = 0.0;
   g_plCam.Up_C4.y = 1.0;
   g_plCam.Up_C4.z = 0.0;
-  v3 = (g_plCam.CamPoint_A4.Campos_0.y - g_plCam.CamPoint_A4.Target_C.y)
+  src2 = (g_plCam.CamPoint_A4.Campos_0.y - g_plCam.CamPoint_A4.Target_C.y)
      * (g_plCam.CamPoint_A4.Campos_0.y - g_plCam.CamPoint_A4.Target_C.y)
      + (g_plCam.CamPoint_A4.Campos_0.x - g_plCam.CamPoint_A4.Target_C.x)
      * (g_plCam.CamPoint_A4.Campos_0.x - g_plCam.CamPoint_A4.Target_C.x)
      + (g_plCam.CamPoint_A4.Campos_0.z - g_plCam.CamPoint_A4.Target_C.z)
      * (g_plCam.CamPoint_A4.Campos_0.z - g_plCam.CamPoint_A4.Target_C.z);
-  g_plCam.cam_field_F4 = SQRTF(v3);
+  g_plCam.cam_field_F4 = SQRTF(src2);
   CameraSetOrientationUp(&g_plCam);
 }
 
@@ -879,33 +887,34 @@ void __thiscall pl0fHideModeCamSet(cPl0f *this)
 // FO: 0x004EA2E0 | RVA: 0x004EAEE0 | VA: 0x008EAEE0 | address: VERIFIED
 // 1.1.0 FO: 0x004EB550 | RVA: 0x004EC150 | VA: 0x008EC150 | code: same
 // called by: pl0f_plboat_R2_SpearSet2, pl0f_plboat_R2_SpearThrow2
+// call: __thiscall
 //======================================================================
-void __thiscall pl0fHideModeCamMove(cPl0f *this)
+void pl0fHideModeCamMove(cPl0f *this)
 {
-  GLOBAL_WK *v2; // edi
-  float v3; // [esp+Ch] [ebp-50h]
-  Vec dst; // [esp+10h] [ebp-4Ch] BYREF
-  Vec pos2; // [esp+1Ch] [ebp-40h] BYREF
-  float m[3][4]; // [esp+28h] [ebp-34h] BYREF
+  GLOBAL_WK *game;
+  float src2;
+  Vec dst;
+  Vec pos2;
+  float m[3][4];
 
-  v2 = pG;
+  game = pG;
   PSMTXRotRad(m, 0x79, *((float *)this->Cloth_508.pPtbl_54 + 0x29));
   TransMatrix(m, &this->pos_94);
   PSMTXMultVec(m, &stru_828164, &dst);
   PSMTXMultVec(m, &stru_828268, &pos2);
   g_plCam.CamPoint_A4.Fovy_1C = g_plCam.CamPoint_A4.Fovy_1C * 0.8999999761581421 + 4.0;
-  PosToPos(&v2->Camera_74.CamPoint_A4.Target_C, &pos2, &g_plCam.CamPoint_A4.Target_C, 0.1);
-  PosToPos(&v2->Camera_74.CamPoint_A4.Campos_0, &dst, &g_plCam.CamPoint_A4.Campos_0, 0.1);
+  PosToPos(&game->Camera_74.CamPoint_A4.Target_C, &pos2, &g_plCam.CamPoint_A4.Target_C, 0.1);
+  PosToPos(&game->Camera_74.CamPoint_A4.Campos_0, &dst, &g_plCam.CamPoint_A4.Campos_0, 0.1);
   g_plCam.Up_C4.x = 0.0;
   g_plCam.Up_C4.y = 1.0;
   g_plCam.Up_C4.z = 0.0;
-  v3 = (g_plCam.CamPoint_A4.Campos_0.y - g_plCam.CamPoint_A4.Target_C.y)
+  src2 = (g_plCam.CamPoint_A4.Campos_0.y - g_plCam.CamPoint_A4.Target_C.y)
      * (g_plCam.CamPoint_A4.Campos_0.y - g_plCam.CamPoint_A4.Target_C.y)
      + (g_plCam.CamPoint_A4.Campos_0.x - g_plCam.CamPoint_A4.Target_C.x)
      * (g_plCam.CamPoint_A4.Campos_0.x - g_plCam.CamPoint_A4.Target_C.x)
      + (g_plCam.CamPoint_A4.Campos_0.z - g_plCam.CamPoint_A4.Target_C.z)
      * (g_plCam.CamPoint_A4.Campos_0.z - g_plCam.CamPoint_A4.Target_C.z);
-  g_plCam.cam_field_F4 = SQRTF(v3);
+  g_plCam.cam_field_F4 = SQRTF(src2);
   CameraSetOrientationUp(&g_plCam);
   CamCtrl.m_pExtraCamera_250 = &g_plCam;
 }
@@ -915,33 +924,34 @@ void __thiscall pl0fHideModeCamMove(cPl0f *this)
 // FO: 0x004EA480 | RVA: 0x004EB080 | VA: 0x008EB080 | address: VERIFIED
 // 1.1.0 FO: 0x004EB6F0 | RVA: 0x004EC2F0 | VA: 0x008EC2F0 | code: same
 // called by: pl0f_plboat_R2_BossDie
+// call: __thiscall
 //======================================================================
-void __thiscall pl0fBossDieCamSet(cPl0f *this)
+void pl0fBossDieCamSet(cPl0f *this)
 {
-  GLOBAL_WK *v2; // edi
-  float v3; // [esp+Ch] [ebp-50h]
-  Vec dst; // [esp+10h] [ebp-4Ch] BYREF
-  Vec pos2; // [esp+1Ch] [ebp-40h] BYREF
-  float m[3][4]; // [esp+28h] [ebp-34h] BYREF
+  GLOBAL_WK *game;
+  float src2;
+  Vec dst;
+  Vec pos2;
+  float m[3][4];
 
-  v2 = pG;
+  game = pG;
   PSMTXRotRad(m, 0x79, *((float *)this->Cloth_508.pPtbl_54 + 0x29));
   TransMatrix(m, &this->pos_94);
   PSMTXMultVec(m, &stru_828274, &dst);
   PSMTXMultVec(m, &stru_828280, &pos2);
   g_plCam.CamPoint_A4.Fovy_1C = 40.0;
-  PosToPos(&v2->Camera_74.CamPoint_A4.Target_C, &pos2, &g_plCam.CamPoint_A4.Target_C, 1.0);
-  PosToPos(&v2->Camera_74.CamPoint_A4.Campos_0, &dst, &g_plCam.CamPoint_A4.Campos_0, 1.0);
+  PosToPos(&game->Camera_74.CamPoint_A4.Target_C, &pos2, &g_plCam.CamPoint_A4.Target_C, 1.0);
+  PosToPos(&game->Camera_74.CamPoint_A4.Campos_0, &dst, &g_plCam.CamPoint_A4.Campos_0, 1.0);
   g_plCam.Up_C4.x = 0.0;
   g_plCam.Up_C4.y = 1.0;
   g_plCam.Up_C4.z = 0.0;
-  v3 = (g_plCam.CamPoint_A4.Campos_0.y - g_plCam.CamPoint_A4.Target_C.y)
+  src2 = (g_plCam.CamPoint_A4.Campos_0.y - g_plCam.CamPoint_A4.Target_C.y)
      * (g_plCam.CamPoint_A4.Campos_0.y - g_plCam.CamPoint_A4.Target_C.y)
      + (g_plCam.CamPoint_A4.Campos_0.x - g_plCam.CamPoint_A4.Target_C.x)
      * (g_plCam.CamPoint_A4.Campos_0.x - g_plCam.CamPoint_A4.Target_C.x)
      + (g_plCam.CamPoint_A4.Campos_0.z - g_plCam.CamPoint_A4.Target_C.z)
      * (g_plCam.CamPoint_A4.Campos_0.z - g_plCam.CamPoint_A4.Target_C.z);
-  g_plCam.cam_field_F4 = SQRTF(v3);
+  g_plCam.cam_field_F4 = SQRTF(src2);
   CameraSetOrientationUp(&g_plCam);
 }
 
@@ -950,33 +960,34 @@ void __thiscall pl0fBossDieCamSet(cPl0f *this)
 // FO: 0x004EA600 | RVA: 0x004EB200 | VA: 0x008EB200 | address: VERIFIED
 // 1.1.0 FO: 0x004EB870 | RVA: 0x004EC470 | VA: 0x008EC470 | code: same
 // called by: pl0f_plboat_R2_BossDie
+// call: __thiscall
 //======================================================================
-void __thiscall pl0fBossDieCamMove(cPl0f *this)
+void pl0fBossDieCamMove(cPl0f *this)
 {
-  GLOBAL_WK *v2; // edi
-  float v3; // [esp+Ch] [ebp-50h]
-  Vec dst; // [esp+10h] [ebp-4Ch] BYREF
-  Vec pos2; // [esp+1Ch] [ebp-40h] BYREF
-  float m[3][4]; // [esp+28h] [ebp-34h] BYREF
+  GLOBAL_WK *game;
+  float src2;
+  Vec dst;
+  Vec pos2;
+  float m[3][4];
 
-  v2 = pG;
+  game = pG;
   PSMTXRotRad(m, 0x79, *((float *)this->Cloth_508.pPtbl_54 + 0x29));
   TransMatrix(m, &this->pos_94);
   PSMTXMultVec(m, &stru_828274, &dst);
   PSMTXMultVec(m, &stru_828280, &pos2);
   g_plCam.CamPoint_A4.Fovy_1C = 40.0;
-  PosToPos(&v2->Camera_74.CamPoint_A4.Target_C, &pos2, &g_plCam.CamPoint_A4.Target_C, 1.0);
-  PosToPos(&v2->Camera_74.CamPoint_A4.Campos_0, &dst, &g_plCam.CamPoint_A4.Campos_0, 1.0);
+  PosToPos(&game->Camera_74.CamPoint_A4.Target_C, &pos2, &g_plCam.CamPoint_A4.Target_C, 1.0);
+  PosToPos(&game->Camera_74.CamPoint_A4.Campos_0, &dst, &g_plCam.CamPoint_A4.Campos_0, 1.0);
   g_plCam.Up_C4.x = 0.0;
   g_plCam.Up_C4.y = 1.0;
   g_plCam.Up_C4.z = 0.0;
-  v3 = (g_plCam.CamPoint_A4.Campos_0.y - g_plCam.CamPoint_A4.Target_C.y)
+  src2 = (g_plCam.CamPoint_A4.Campos_0.y - g_plCam.CamPoint_A4.Target_C.y)
      * (g_plCam.CamPoint_A4.Campos_0.y - g_plCam.CamPoint_A4.Target_C.y)
      + (g_plCam.CamPoint_A4.Campos_0.x - g_plCam.CamPoint_A4.Target_C.x)
      * (g_plCam.CamPoint_A4.Campos_0.x - g_plCam.CamPoint_A4.Target_C.x)
      + (g_plCam.CamPoint_A4.Campos_0.z - g_plCam.CamPoint_A4.Target_C.z)
      * (g_plCam.CamPoint_A4.Campos_0.z - g_plCam.CamPoint_A4.Target_C.z);
-  g_plCam.cam_field_F4 = SQRTF(v3);
+  g_plCam.cam_field_F4 = SQRTF(src2);
   CameraSetOrientationUp(&g_plCam);
   CamCtrl.m_pExtraCamera_250 = &g_plCam;
 }
@@ -986,28 +997,29 @@ void __thiscall pl0fBossDieCamMove(cPl0f *this)
 // FO: 0x004EA790 | RVA: 0x004EB390 | VA: 0x008EB390 | address: VERIFIED
 // 1.1.0 FO: 0x004EBA00 | RVA: 0x004EC600 | VA: 0x008EC600 | code: same
 // called by: pl0fCrashCk
+// call: int __usercall pl0fCrashAdjustSet@<eax>(cPl0f *a1@<esi>, Vec *b, int a3)
 //======================================================================
-int __usercall pl0fCrashAdjustSet@<eax>(cPl0f *a1@<esi>, Vec *b, int a3)
+int pl0fCrashAdjustSet(cPl0f *pl0f, Vec *b, int a3)
 {
-  double v3; // st7
-  int result; // eax
-  float y; // ecx
-  float z; // edx
-  Vec src; // [esp+4h] [ebp-40h] BYREF
-  float m[3][4]; // [esp+10h] [ebp-34h] BYREF
+  double v3;
+  int result;
+  float y;
+  float z;
+  Vec src;
+  float m[3][4];
 
   if ( a3 )
   {
     src.x = 0.0;
     src.y = 0.0;
     src.z = -1.0;
-    PSMTXRotRad(m, 0x79, a1->ang_A0.y);
+    PSMTXRotRad(m, 0x79, pl0f->ang_A0.y);
     PSMTXMultVecSR(m, &src, &src);
     PSVECScale(&src, &src, 300.0);
   }
   else
   {
-    PSVECSubtract(&a1->pos_94, b, &src);
+    PSVECSubtract(&pl0f->pos_94, b, &src);
     v3 = 0.0;
     src.y = 0.0;
     if ( 0.0 != src.x )
@@ -1017,7 +1029,7 @@ int __usercall pl0fCrashAdjustSet@<eax>(cPl0f *a1@<esi>, Vec *b, int a3)
       src.x = 0.0;
       src.y = 0.0;
       src.z = -1.0;
-      PSMTXMultVecSR(a1->mat_C, &src, &src);
+      PSMTXMultVecSR(pl0f->mat_C, &src, &src);
       v3 = 0.0;
     }
     if ( v3 == src.x && v3 == src.y && v3 == src.z )
@@ -1036,12 +1048,12 @@ LABEL_10:
   result = LODWORD(src.x);
   y = src.y;
   z = src.z;
-  a1->Boat_ctrl_570[0].Spd_28.x = src.x;
-  a1->Boat_ctrl_570[0].Spd_28.y = y;
-  LODWORD(a1->Boat_ctrl_570[1].Spd_28.x) = result;
-  a1->Boat_ctrl_570[1].Spd_28.y = y;
-  a1->Boat_ctrl_570[0].Spd_28.z = z;
-  a1->Boat_ctrl_570[1].Spd_28.z = z;
+  pl0f->Boat_ctrl_570[0].Spd_28.x = src.x;
+  pl0f->Boat_ctrl_570[0].Spd_28.y = y;
+  LODWORD(pl0f->Boat_ctrl_570[1].Spd_28.x) = result;
+  pl0f->Boat_ctrl_570[1].Spd_28.y = y;
+  pl0f->Boat_ctrl_570[0].Spd_28.z = z;
+  pl0f->Boat_ctrl_570[1].Spd_28.z = z;
   return result;
 }
 
@@ -1050,32 +1062,33 @@ LABEL_10:
 // FO: 0x004EA940 | RVA: 0x004EB540 | VA: 0x008EB540 | address: VERIFIED
 // 1.1.0 FO: 0x004EBBB0 | RVA: 0x004EC7B0 | VA: 0x008EC7B0 | code: same
 // called by: pl0fBoatControl
+// call: __thiscall
 //======================================================================
-void __thiscall pl0fScrAdjust(cPl0f *this)
+void pl0fScrAdjust(cPl0f *this)
 {
-  uint8_t type_101; // al
-  double v2; // st7
-  Vec *p_Pos_10; // esi
-  int v4; // ebx
-  Vec *i; // edi
-  float y; // ecx
-  float x; // eax
-  float z; // edx
-  double v9; // st5
-  int v10; // edi
-  float v11; // edx
-  float v12; // eax
-  float v13; // [esp+18h] [ebp-2Ch]
-  float scale; // [esp+18h] [ebp-2Ch]
-  Vec a; // [esp+1Ch] [ebp-28h] BYREF
-  Vec pNorm; // [esp+28h] [ebp-1Ch] BYREF
-  Vec b; // [esp+34h] [ebp-10h] BYREF
+  uint8_t type2;
+  double v2;
+  Vec *p_Pos;
+  int v4;
+  Vec *i;
+  float y;
+  float x;
+  float z;
+  double v9;
+  int v10;
+  float v11;
+  float v12;
+  float src2;
+  float scale;
+  Vec a;
+  Vec pNorm;
+  Vec b;
 
-  type_101 = this->type_101;
-  if ( type_101 != 1 && type_101 != 2 && type_101 != 3 && type_101 != 4 && type_101 != 5 )
+  type2 = this->type_101;
+  if ( type2 != 1 && type2 != 2 && type2 != 3 && type2 != 4 && type2 != 5 )
   {
     v2 = 0.0;
-    p_Pos_10 = &this->Boat_ctrl_570[0].Pos_10;
+    p_Pos = &this->Boat_ctrl_570[0].Pos_10;
     v4 = 0;
     for ( i = &this->Boat_ctrl_570[0].Pos_10; ; i = (Vec *)((char *)i + 0x4C) )
     {
@@ -1099,11 +1112,11 @@ void __thiscall pl0fScrAdjust(cPl0f *this)
         if ( 0.0 != b.x || 0.0 != v9 )
           break;
       }
-      if ( (unsigned int)++v4 >= 2 )
+      if ( (uint32_t)++v4 >= 2 )
         return;
     }
-    v13 = v9 * v9 + b.x * b.x;
-    scale = SQRTF(v13) * 1.200000047683716;
+    src2 = v9 * v9 + b.x * b.x;
+    scale = SQRTF(src2) * 1.200000047683716;
     if ( 0.0 == b.x && 0.0 == b.y && 0.0 == b.z )
     {
       b.z = 0.0;
@@ -1118,13 +1131,13 @@ void __thiscall pl0fScrAdjust(cPl0f *this)
     v10 = 2;
     do
     {
-      PSVECAdd(p_Pos_10, &b, p_Pos_10);
+      PSVECAdd(p_Pos, &b, p_Pos);
       v11 = b.y;
       v12 = b.z;
-      p_Pos_10[2].x = b.x;
-      p_Pos_10[2].y = v11;
-      p_Pos_10[2].z = v12;
-      p_Pos_10 = (Vec *)((char *)p_Pos_10 + 0x4C);
+      p_Pos[2].x = b.x;
+      p_Pos[2].y = v11;
+      p_Pos[2].z = v12;
+      p_Pos = (Vec *)((char *)p_Pos + 0x4C);
       --v10;
     }
     while ( v10 );
@@ -1138,27 +1151,27 @@ void __thiscall pl0fScrAdjust(cPl0f *this)
 // GameCube name: plboat_R2_Ride
 // called by: nobody found
 //======================================================================
-void __cdecl pl0f_plboat_R2_Ride(cPlayer *a1)
+void pl0f_plboat_R2_Ride(cPlayer *pEm)
 {
-  cPl0f *m_pBoat_55C; // edi
-  double z; // st7
-  double v3; // st7
-  _DWORD *pFile_380; // eax
-  _DWORD *v5; // eax
-  int32_t m_Work0_428; // eax
-  float v7; // ecx
-  cPlayer *v8; // eax
-  int32_t m_Work7_444; // eax
-  double v10; // st7
-  float v11; // [esp+8h] [ebp-20h]
-  float v12; // [esp+14h] [ebp-14h]
-  float v13; // [esp+14h] [ebp-14h]
-  Vec src; // [esp+18h] [ebp-10h] BYREF
+  cPl0f *pBoat;
+  double z;
+  double limitAngleRet;
+  uint32_t *pFile;
+  uint32_t *pFile2;
+  int32_t Work0;
+  float pos_z;
+  cPlayer *player;
+  int32_t Work7;
+  double v10;
+  float v11;
+  float v12;
+  float v13;
+  Vec src;
 
-  m_pBoat_55C = a1->m_pBoat_55C;
-  if ( a1->r_no_3_FF )
+  pBoat = pEm->m_pBoat_55C;
+  if ( pEm->r_no_3_FF )
   {
-    if ( a1->r_no_3_FF != 1 )
+    if ( pEm->r_no_3_FF != 1 )
       goto LABEL_16;
   }
   else
@@ -1166,71 +1179,71 @@ void __cdecl pl0f_plboat_R2_Ride(cPlayer *a1)
     src.x = 1500.0;
     src.y = 500.0;
     src.z = 100.0;
-    PSMTXMultVec(m_pBoat_55C->mat_C, &src, &src);
-    a1->pos_94.x = src.x;
-    a1->m_Work0_428 = 0x14;
+    PSMTXMultVec(pBoat->mat_C, &src, &src);
+    pEm->pos_94.x = src.x;
+    pEm->m_Work0_428 = 0x14;
     z = src.z;
-    a1->m_Work7_444 = 1;
-    a1->pos_94.z = z;
-    a1->m_Fwork0_448 = src.y - a1->pos_94.y;
-    v12 = m_pBoat_55C->ang_A0.y - 1.570796370506287;
-    a1->ang_A0.y = v12;
-    v3 = LIMIT_ANGLE(v12);
-    pFile_380 = a1->pFile_380;
-    a1->ang_A0.y = v3;
+    pEm->m_Work7_444 = 1;
+    pEm->pos_94.z = z;
+    pEm->m_Fwork0_448 = src.y - pEm->pos_94.y;
+    v12 = pBoat->ang_A0.y - 1.570796370506287;
+    pEm->ang_A0.y = v12;
+    limitAngleRet = LIMIT_ANGLE(v12);
+    pFile = pEm->pFile_380;
+    pEm->ang_A0.y = limitAngleRet;
     MotionSetCore(
-      a1,
-      &a1->Motion_1D8,
-      (uint16_t *)((char *)pFile_380 + pFile_380[0x29]),
+      pEm,
+      &pEm->Motion_1D8,
+      (uint16_t *)((char *)pFile + pFile[0x29]),
       0,
       0,
       (MOTION_FLAGS_mb)5u,
       0.0,
       0);
-    v5 = a1->pFile_380;
-    a1->m_BoatPlDir_564 = 0.0;
-    a1->m_Blend_550 = 0.0;
-    cPlBody::initWepHand(a1->Body_7E4, (uint32_t)v5 + v5[8]);
-    a1->setRightHand(a1, 1);
-    a1->setLeftHand(a1, 0);
-    cPlWep::setTrans(a1->Wep_7D8, 0, 0);
-    ++a1->r_no_3_FF;
+    pFile2 = pEm->pFile_380;
+    pEm->m_BoatPlDir_564 = 0.0;
+    pEm->m_Blend_550 = 0.0;
+    cPlBody::initWepHand(pEm->Body_7E4, (uint32_t)pFile2 + pFile2[8]);
+    pEm->setRightHand(pEm, 1);
+    pEm->setLeftHand(pEm, 0);
+    cPlWep::setTrans(pEm->Wep_7D8, 0, 0);
+    ++pEm->r_no_3_FF;
   }
-  m_Work0_428 = a1->m_Work0_428;
-  if ( m_Work0_428 )
+  Work0 = pEm->m_Work0_428;
+  if ( Work0 )
   {
-    a1->m_Work0_428 = m_Work0_428 - 1;
+    pEm->m_Work0_428 = Work0 - 1;
   }
   else
   {
-    v13 = a1->m_Fwork0_448 * 0.1000000014901161;
-    a1->pos_94.y = a1->pos_94.y + v13;
-    a1->m_Fwork0_448 = a1->m_Fwork0_448 - v13;
+    v13 = pEm->m_Fwork0_448 * 0.1000000014901161;
+    pEm->pos_94.y = pEm->pos_94.y + v13;
+    pEm->m_Fwork0_448 = pEm->m_Fwork0_448 - v13;
   }
-  if ( a1->Motion_1D8.Seq_frame_B8 > 25.70000076293945 && a1->Motion_1D8.Seq_frame_B8 < 26.29999923706055 )
-    SndCall(8u, 4u, &a1->pos_94, m_pBoat_55C->id_100, 0, 0);
-  if ( a1->Motion_1D8.Seq_frame_B8 > 27.70000076293945 && a1->Motion_1D8.Seq_frame_B8 < 28.29999923706055 )
-    SndCall(8u, 5u, &a1->pos_94, m_pBoat_55C->id_100, 0, 0);
-  if ( MotionMove(a1, 0) )
+  if ( pEm->Motion_1D8.Seq_frame_B8 > 25.70000076293945 && pEm->Motion_1D8.Seq_frame_B8 < 26.29999923706055 )
+    SndCall(8u, 4u, &pEm->pos_94, pBoat->id_100, 0, 0);
+  if ( pEm->Motion_1D8.Seq_frame_B8 > 27.70000076293945 && pEm->Motion_1D8.Seq_frame_B8 < 28.29999923706055 )
+    SndCall(8u, 5u, &pEm->pos_94, pBoat->id_100, 0, 0);
+  if ( MotionMove(pEm, 0) )
   {
-    m_pBoat_55C->Be_flg_408 |= 1u;
-    src.x = m_pBoat_55C->pos_94.x;
-    src.y = m_pBoat_55C->pos_94.y;
-    v7 = m_pBoat_55C->pos_94.z;
+    pBoat->Be_flg_408 |= 1u;
+    src.x = pBoat->pos_94.x;
+    src.y = pBoat->pos_94.y;
+    pos_z = pBoat->pos_94.z;
     src.y = src.y + 500.0;
-    src.z = v7;
-    m_pBoat_55C->Seid_engine_470 = SndCall(8u, 0x11u, &src, 0xFu, 0, 0);
-    v8 = pPL;
+    src.z = pos_z;
+    pBoat->Seid_engine_470 = SndCall(8u, 0x11u, &src, 0xFu, 0, 0);
+    player = pPL;
     pPL->r_no_0_FC = 0;
-    *(_WORD *)&v8->r_no_1_FD = 0x20F;
-    v8->r_no_3_FF = 0;
+    *(uint16_t *)&player->r_no_1_FD = 0x20F;
+    player->r_no_3_FF = 0;
   }
 LABEL_16:
-  m_Work7_444 = a1->m_Work7_444;
-  if ( m_Work7_444 )
+  Work7 = pEm->m_Work7_444;
+  if ( Work7 )
   {
     v10 = 1.0;
-    a1->m_Work7_444 = m_Work7_444 - 1;
+    pEm->m_Work7_444 = Work7 - 1;
   }
   else
   {
@@ -1246,27 +1259,28 @@ LABEL_16:
 // FO: 0x004EAF10 | RVA: 0x004EBB10 | VA: 0x008EBB10 | address: VERIFIED
 // 1.1.0 FO: 0x004EC180 | RVA: 0x004ECD80 | VA: 0x008ECD80 | code: same
 // called by: pl0f_plboat_R2_Swim
+// call: void __usercall pl00SetSwimCam(int a1@<esi>)
 //======================================================================
-void __usercall pl00SetSwimCam(int a1@<esi>)
+void pl00SetSwimCam(int player)
 {
-  float v1; // [esp+4h] [ebp-38h]
-  float m[3][4]; // [esp+8h] [ebp-34h] BYREF
+  float src2;
+  float m[3][4];
 
-  PSMTXRotRad(m, 0x79, *(float *)(*(_DWORD *)(a1 + 0x55C) + 0xA4));
-  TransMatrix(m, (Vec *)(*(_DWORD *)(a1 + 0x55C) + 0x94));
+  PSMTXRotRad(m, 0x79, *(float *)(*(uint32_t *)(player + 0x55C) + 0xA4));
+  TransMatrix(m, (Vec *)(*(uint32_t *)(player + 0x55C) + 0x94));
   PSMTXMultVec(m, &stru_82839C, &g_plCam.CamPoint_A4.Campos_0);
   PSMTXMultVec(m, &stru_82838C, &g_plCam.CamPoint_A4.Target_C);
   g_plCam.CamPoint_A4.Fovy_1C = 40.0;
   g_plCam.Up_C4.x = 0.0;
   g_plCam.Up_C4.y = 1.0;
   g_plCam.Up_C4.z = 0.0;
-  v1 = (g_plCam.CamPoint_A4.Campos_0.y - g_plCam.CamPoint_A4.Target_C.y)
+  src2 = (g_plCam.CamPoint_A4.Campos_0.y - g_plCam.CamPoint_A4.Target_C.y)
      * (g_plCam.CamPoint_A4.Campos_0.y - g_plCam.CamPoint_A4.Target_C.y)
      + (g_plCam.CamPoint_A4.Campos_0.x - g_plCam.CamPoint_A4.Target_C.x)
      * (g_plCam.CamPoint_A4.Campos_0.x - g_plCam.CamPoint_A4.Target_C.x)
      + (g_plCam.CamPoint_A4.Campos_0.z - g_plCam.CamPoint_A4.Target_C.z)
      * (g_plCam.CamPoint_A4.Campos_0.z - g_plCam.CamPoint_A4.Target_C.z);
-  g_plCam.cam_field_F4 = SQRTF(v1);
+  g_plCam.cam_field_F4 = SQRTF(src2);
   CameraSetOrientationUp(&g_plCam);
 }
 
@@ -1275,42 +1289,43 @@ void __usercall pl00SetSwimCam(int a1@<esi>)
 // FO: 0x004EB040 | RVA: 0x004EBC40 | VA: 0x008EBC40 | address: VERIFIED
 // 1.1.0 FO: 0x004EC2B0 | RVA: 0x004ECEB0 | VA: 0x008ECEB0 | code: same
 // called by: pl0f_plboat_R2_Die, pl0f_plboat_R2_Swim, pl0f_plboat_R2_WaterRide
+// call: __thiscall
 //======================================================================
-void __thiscall pl00SwimCamMove(_DWORD *this)
+void pl00SwimCamMove(uint32_t *this)
 {
-  GLOBAL_WK *v1; // eax
-  CAMERA *p_Camera_74; // edi
-  int v3; // eax
-  cModel *v4; // eax
-  cParts *PartsPtr; // eax
-  float z; // eax
-  float src; // [esp+Ch] [ebp-20h]
-  Vec Campos_0; // [esp+10h] [ebp-1Ch] BYREF
-  Vec pos2; // [esp+1Ch] [ebp-10h] BYREF
+  GLOBAL_WK *game;
+  CAMERA *p_Camera;
+  int v3;
+  cModel *model;
+  cParts *PartsPtr;
+  float z;
+  float src;
+  Vec Campos;
+  Vec pos2;
 
-  v1 = pG;
+  game = pG;
   pG->Flags_STATUS_1_5020[0] |= STA_PL_SWIM_CAMERA;
-  p_Camera_74 = &v1->Camera_74;
+  p_Camera = &game->Camera_74;
   if ( pG->playerHpCur_4FB4 <= 0 )
   {
     v3 = *(this + 0x157);
-    if ( v3 && (v4 = *(cModel **)(v3 + 0x418)) != 0 )
+    if ( v3 && (model = *(cModel **)(v3 + 0x418)) != 0 )
     {
-      PartsPtr = cModel::getPartsPtr(v4, 7);
+      PartsPtr = cModel::getPartsPtr(model, 7);
       pos2.x = PartsPtr->world_70.x;
       pos2.y = PartsPtr->world_70.y;
       z = PartsPtr->world_70.z;
     }
     else
     {
-      pos2.x = p_Camera_74->CamPoint_A4.Target_C.x;
-      pos2.y = p_Camera_74->CamPoint_A4.Target_C.y;
-      z = p_Camera_74->CamPoint_A4.Target_C.z;
+      pos2.x = p_Camera->CamPoint_A4.Target_C.x;
+      pos2.y = p_Camera->CamPoint_A4.Target_C.y;
+      z = p_Camera->CamPoint_A4.Target_C.z;
     }
     pos2.z = z;
-    Campos_0 = p_Camera_74->CamPoint_A4.Campos_0;
-    PosToPos(&p_Camera_74->CamPoint_A4.Target_C, &pos2, &g_plCam.CamPoint_A4.Target_C, 1.0);
-    PosToPos(&p_Camera_74->CamPoint_A4.Campos_0, &Campos_0, &g_plCam.CamPoint_A4.Campos_0, 1.0);
+    Campos = p_Camera->CamPoint_A4.Campos_0;
+    PosToPos(&p_Camera->CamPoint_A4.Target_C, &pos2, &g_plCam.CamPoint_A4.Target_C, 1.0);
+    PosToPos(&p_Camera->CamPoint_A4.Campos_0, &Campos, &g_plCam.CamPoint_A4.Campos_0, 1.0);
   }
   g_plCam.CamPoint_A4.Fovy_1C = g_plCam.CamPoint_A4.Fovy_1C * 0.8999999761581421 + 4.0;
   g_plCam.Up_C4.x = 0.0;
@@ -1333,10 +1348,10 @@ void __thiscall pl00SwimCamMove(_DWORD *this)
 // 1.1.0 FO: 0x004EC480 | RVA: 0x004ED080 | VA: 0x008ED080 | code: same
 // called by: pl0f_plboat_R2_Swim
 //======================================================================
-void __cdecl pl00SetChaseCam(float *a1)
+void pl00SetChaseCam(float *a1)
 {
-  float v1; // [esp+8h] [ebp-38h]
-  float m[3][4]; // [esp+Ch] [ebp-34h] BYREF
+  float src2;
+  float m[3][4];
 
   g_plCam.CamPoint_A4.Target_C = *(Vec *)(a1 + 0x25);
   PSMTXRotRad(m, 0x79, a1[0x29]);
@@ -1346,13 +1361,13 @@ void __cdecl pl00SetChaseCam(float *a1)
   g_plCam.Up_C4.x = 0.0;
   g_plCam.Up_C4.y = 1.0;
   g_plCam.Up_C4.z = 0.0;
-  v1 = (g_plCam.CamPoint_A4.Campos_0.y - g_plCam.CamPoint_A4.Target_C.y)
+  src2 = (g_plCam.CamPoint_A4.Campos_0.y - g_plCam.CamPoint_A4.Target_C.y)
      * (g_plCam.CamPoint_A4.Campos_0.y - g_plCam.CamPoint_A4.Target_C.y)
      + (g_plCam.CamPoint_A4.Campos_0.x - g_plCam.CamPoint_A4.Target_C.x)
      * (g_plCam.CamPoint_A4.Campos_0.x - g_plCam.CamPoint_A4.Target_C.x)
      + (g_plCam.CamPoint_A4.Campos_0.z - g_plCam.CamPoint_A4.Target_C.z)
      * (g_plCam.CamPoint_A4.Campos_0.z - g_plCam.CamPoint_A4.Target_C.z);
-  g_plCam.cam_field_F4 = SQRTF(v1);
+  g_plCam.cam_field_F4 = SQRTF(src2);
   CameraSetOrientationUp(&g_plCam);
 }
 
@@ -1362,10 +1377,10 @@ void __cdecl pl00SetChaseCam(float *a1)
 // 1.1.0 FO: 0x004EC5B0 | RVA: 0x004ED1B0 | VA: 0x008ED1B0 | code: same
 // called by: pl0f_plboat_R2_Swim
 //======================================================================
-void __cdecl pl00ChaseCamMove(float *a1)
+void pl00ChaseCamMove(float *a1)
 {
-  float v1; // [esp+4h] [ebp-14h]
-  Vec b; // [esp+8h] [ebp-10h] BYREF
+  float src2;
+  Vec b;
 
   pG->Flags_STATUS_1_5020[0] |= STA_PL_SWIM_CAMERA;
   g_plCam.CamPoint_A4.Target_C = *(Vec *)(a1 + 0x25);
@@ -1387,13 +1402,13 @@ void __cdecl pl00ChaseCamMove(float *a1)
   g_plCam.Up_C4.x = 0.0;
   g_plCam.Up_C4.y = 1.0;
   g_plCam.Up_C4.z = 0.0;
-  v1 = (g_plCam.CamPoint_A4.Campos_0.y - g_plCam.CamPoint_A4.Target_C.y)
+  src2 = (g_plCam.CamPoint_A4.Campos_0.y - g_plCam.CamPoint_A4.Target_C.y)
      * (g_plCam.CamPoint_A4.Campos_0.y - g_plCam.CamPoint_A4.Target_C.y)
      + (g_plCam.CamPoint_A4.Campos_0.x - g_plCam.CamPoint_A4.Target_C.x)
      * (g_plCam.CamPoint_A4.Campos_0.x - g_plCam.CamPoint_A4.Target_C.x)
      + (g_plCam.CamPoint_A4.Campos_0.z - g_plCam.CamPoint_A4.Target_C.z)
      * (g_plCam.CamPoint_A4.Campos_0.z - g_plCam.CamPoint_A4.Target_C.z);
-  g_plCam.cam_field_F4 = SQRTF(v1);
+  g_plCam.cam_field_F4 = SQRTF(src2);
   CameraSetOrientationUp(&g_plCam);
   CamCtrl.m_pExtraCamera_250 = &g_plCam;
 }
@@ -1403,13 +1418,14 @@ void __cdecl pl00ChaseCamMove(float *a1)
 // FO: 0x004EB500 | RVA: 0x004EC100 | VA: 0x008EC100 | address: VERIFIED
 // 1.1.0 FO: 0x004EC770 | RVA: 0x004ED370 | VA: 0x008ED370 | code: same
 // called by: pl0f_plboat_R2_Die
+// call: __thiscall
 //======================================================================
-void __thiscall pl00SetDieCam(float *this)
+void pl00SetDieCam(float *this)
 {
-  float z; // eax
-  float v2; // [esp+4h] [ebp-44h]
-  Vec src; // [esp+8h] [ebp-40h] BYREF
-  float m[3][4]; // [esp+14h] [ebp-34h] BYREF
+  float z;
+  float src2;
+  Vec src;
+  float m[3][4];
 
   g_plCam.CamPoint_A4.Campos_0 = pPL->pos_94;
   g_plCam.CamPoint_A4.Target_C.x = pPL->pos_94.x;
@@ -1423,13 +1439,13 @@ void __thiscall pl00SetDieCam(float *this)
   src.z = 1.0;
   PSMTXRotRad(m, 0x79, *(this + 0x29));
   PSMTXMultVecSR(m, &src, &g_plCam.Up_C4);
-  v2 = (g_plCam.CamPoint_A4.Campos_0.x - g_plCam.CamPoint_A4.Target_C.x)
+  src2 = (g_plCam.CamPoint_A4.Campos_0.x - g_plCam.CamPoint_A4.Target_C.x)
      * (g_plCam.CamPoint_A4.Campos_0.x - g_plCam.CamPoint_A4.Target_C.x)
      + (g_plCam.CamPoint_A4.Campos_0.y - g_plCam.CamPoint_A4.Target_C.y)
      * (g_plCam.CamPoint_A4.Campos_0.y - g_plCam.CamPoint_A4.Target_C.y)
      + (g_plCam.CamPoint_A4.Campos_0.z - g_plCam.CamPoint_A4.Target_C.z)
      * (g_plCam.CamPoint_A4.Campos_0.z - g_plCam.CamPoint_A4.Target_C.z);
-  g_plCam.cam_field_F4 = SQRTF(v2);
+  g_plCam.cam_field_F4 = SQRTF(src2);
   CameraSetOrientationUp(&g_plCam);
 }
 
@@ -1438,14 +1454,15 @@ void __thiscall pl00SetDieCam(float *this)
 // FO: 0x004EB660 | RVA: 0x004EC260 | VA: 0x008EC260 | address: VERIFIED
 // 1.1.0 FO: 0x004EC8D0 | RVA: 0x004ED4D0 | VA: 0x008ED4D0 | code: same
 // called by: pl0f_plboat_R2_Die
+// call: void __usercall pl00DieCamMove(int a1@<esi>)
 //======================================================================
-void __usercall pl00DieCamMove(int a1@<esi>)
+void pl00DieCamMove(int player)
 {
-  cParts *PartsPtr; // eax
-  float z; // edx
-  float v3; // [esp+4h] [ebp-44h]
-  Vec src; // [esp+8h] [ebp-40h] BYREF
-  float m[3][4]; // [esp+14h] [ebp-34h] BYREF
+  cParts *PartsPtr;
+  float z;
+  float src2;
+  Vec src;
+  float m[3][4];
 
   pG->Flags_STATUS_1_5020[0] |= STA_PL_SWIM_CAMERA;
   PartsPtr = cModel::getPartsPtr(pPL, 0);
@@ -1459,15 +1476,15 @@ void __usercall pl00DieCamMove(int a1@<esi>)
   src.x = 0.0;
   src.y = 0.0;
   src.z = 1.0;
-  PSMTXRotRad(m, 0x79, *(float *)(a1 + 0xA4));
+  PSMTXRotRad(m, 0x79, ((cPlayer *)player)->ang_A0.y);
   PSMTXMultVecSR(m, &src, &g_plCam.Up_C4);
-  v3 = (g_plCam.CamPoint_A4.Campos_0.x - g_plCam.CamPoint_A4.Target_C.x)
+  src2 = (g_plCam.CamPoint_A4.Campos_0.x - g_plCam.CamPoint_A4.Target_C.x)
      * (g_plCam.CamPoint_A4.Campos_0.x - g_plCam.CamPoint_A4.Target_C.x)
      + (g_plCam.CamPoint_A4.Campos_0.y - g_plCam.CamPoint_A4.Target_C.y)
      * (g_plCam.CamPoint_A4.Campos_0.y - g_plCam.CamPoint_A4.Target_C.y)
      + (g_plCam.CamPoint_A4.Campos_0.z - g_plCam.CamPoint_A4.Target_C.z)
      * (g_plCam.CamPoint_A4.Campos_0.z - g_plCam.CamPoint_A4.Target_C.z);
-  g_plCam.cam_field_F4 = SQRTF(v3);
+  g_plCam.cam_field_F4 = SQRTF(src2);
   CameraSetOrientationUp(&g_plCam);
   CamCtrl.m_pExtraCamera_250 = &g_plCam;
 }
@@ -1477,19 +1494,20 @@ void __usercall pl00DieCamMove(int a1@<esi>)
 // FO: 0x004EB7D0 | RVA: 0x004EC3D0 | VA: 0x008EC3D0 | address: VERIFIED
 // 1.1.0 FO: 0x004ECA40 | RVA: 0x004ED640 | VA: 0x008ED640 | code: same
 // called by: pl0f_plboat_R2_FallWater
+// call: __thiscall
 //======================================================================
-void __thiscall pl00SetDropCam(float *this)
+void pl00SetDropCam(float *this)
 {
-  Vec *v2; // esi
-  double v3; // st7
-  float z; // eax
-  float v5; // [esp+8h] [ebp-44h]
-  Vec src; // [esp+Ch] [ebp-40h] BYREF
-  float m[3][4]; // [esp+18h] [ebp-34h] BYREF
+  Vec *vec2;
+  double v3;
+  float z;
+  float src2;
+  Vec src;
+  float m[3][4];
 
   PSMTXRotRad(m, 0x79, *(this + 0x29));
-  v2 = (Vec *)(this + 0x25);
-  TransMatrix(m, v2);
+  vec2 = (Vec *)(this + 0x25);
+  TransMatrix(m, vec2);
   if ( (Rnd() & 1) != 0 )
   {
     src.x = 1500.0;
@@ -1504,20 +1522,20 @@ void __thiscall pl00SetDropCam(float *this)
   }
   src.z = v3;
   PSMTXMultVec(m, &src, &g_plCam.CamPoint_A4.Campos_0);
-  g_plCam.CamPoint_A4.Target_C.x = v2->x;
-  g_plCam.CamPoint_A4.Target_C.y = v2->y;
-  z = v2->z;
+  g_plCam.CamPoint_A4.Target_C.x = vec2->x;
+  g_plCam.CamPoint_A4.Target_C.y = vec2->y;
+  z = vec2->z;
   g_plCam.CamPoint_A4.Fovy_1C = 40.0;
   g_plCam.CamPoint_A4.Target_C.z = z;
   g_plCam.Up_C4.x = 0.0;
   g_plCam.Up_C4.y = 1.0;
   g_plCam.Up_C4.z = 0.0;
-  v5 = (g_plCam.CamPoint_A4.Campos_0.y - g_plCam.CamPoint_A4.Target_C.y)
+  src2 = (g_plCam.CamPoint_A4.Campos_0.y - g_plCam.CamPoint_A4.Target_C.y)
      * (g_plCam.CamPoint_A4.Campos_0.y - g_plCam.CamPoint_A4.Target_C.y)
      + (g_plCam.CamPoint_A4.Campos_0.x - g_plCam.CamPoint_A4.Target_C.x)
      * (g_plCam.CamPoint_A4.Campos_0.x - g_plCam.CamPoint_A4.Target_C.x)
      + (g_plCam.CamPoint_A4.Campos_0.z - z) * (g_plCam.CamPoint_A4.Campos_0.z - z);
-  g_plCam.cam_field_F4 = SQRTF(v5);
+  g_plCam.cam_field_F4 = SQRTF(src2);
   CameraSetOrientationUp(&g_plCam);
 }
 
@@ -1526,37 +1544,38 @@ void __thiscall pl00SetDropCam(float *this)
 // FO: 0x004EB940 | RVA: 0x004EC540 | VA: 0x008EC540 | address: VERIFIED
 // 1.1.0 FO: 0x004ECBB0 | RVA: 0x004ED7B0 | VA: 0x008ED7B0 | code: same
 // called by: pl0f_plboat_R2_FallWater
+// call: void __usercall pl00DropCamMove(float *a1@<esi>)
 //======================================================================
-void __usercall pl00DropCamMove(float *a1@<esi>)
+void pl00DropCamMove(float *Core_pEm)
 {
-  double v1; // st7
-  float v2; // ecx
-  GLOBAL_WK *v3; // edi
-  float v4; // eax
-  float v5; // edx
-  int v6; // eax
-  int v7; // eax
-  int v8; // eax
-  float src; // [esp+8h] [ebp-24h]
-  float Ret; // [esp+Ch] [ebp-20h] BYREF
-  Vec pos2; // [esp+10h] [ebp-1Ch] BYREF
-  Vec pos; // [esp+1Ch] [ebp-10h] BYREF
+  double v1;
+  float v2;
+  GLOBAL_WK *game;
+  float v4;
+  float v5;
+  int v6;
+  int v7;
+  int v8;
+  float src;
+  float Ret;
+  Vec pos2;
+  Vec pos;
 
-  v1 = a1[0x26] + 1000.0;
+  v1 = Core_pEm[0x26] + 1000.0;
   pos.y = g_plCam.CamPoint_A4.Campos_0.y;
-  v2 = a1[0x26];
+  v2 = Core_pEm[0x26];
   pos.y = v1;
-  v3 = pG;
+  game = pG;
   pos.x = g_plCam.CamPoint_A4.Campos_0.x;
-  v4 = a1[0x25];
+  v4 = Core_pEm[0x25];
   pos.z = g_plCam.CamPoint_A4.Campos_0.z;
-  v5 = a1[0x27];
+  v5 = Core_pEm[0x27];
   g_pl00DropCam.CamPoint_A4.Fovy_1C = 40.0;
   pos2.x = v4;
   pos2.y = v2;
   pos2.z = v5;
   PosToPos(&pG->Camera_74.CamPoint_A4.Target_C, &pos2, &g_pl00DropCam.CamPoint_A4.Target_C, 1.0);
-  PosToPos(&v3->Camera_74.CamPoint_A4.Campos_0, &pos, &g_pl00DropCam.CamPoint_A4.Campos_0, 1.0);
+  PosToPos(&game->Camera_74.CamPoint_A4.Campos_0, &pos, &g_pl00DropCam.CamPoint_A4.Campos_0, 1.0);
   g_pl00DropCam.Up_C4.x = 0.0;
   g_pl00DropCam.Up_C4.y = 1.0;
   g_pl00DropCam.Up_C4.z = 0.0;
@@ -1572,14 +1591,14 @@ void __usercall pl00DropCamMove(float *a1@<esi>)
   pG->Flags_STATUS_1_5020[0] &= ~STA_WATER_CAMERA;
   if ( GetWaterHeight(&pos, &Ret) )
   {
-    v6 = *((_DWORD *)a1 + 0x10D);
+    v6 = *((uint32_t *)Core_pEm + 0x10D);
     if ( !v6 )
     {
       if ( pos.y >= (double)Ret )
         return;
-      EstSet_0(0, 0xFFFFFFFF, 0, 0, 0xFu, 0xAu, ESP_CORE_FLAG_NONE, 0x34u, a1, 0);
+      EstSet_0(0, 0xFFFFFFFF, 0, 0, 0xFu, 0xAu, ESP_CORE_FLAG_NONE, 0x34u, Core_pEm, 0);
       pG->Flags_STATUS_1_5020[0] |= STA_WATER_CAMERA;
-      *((_DWORD *)a1 + 0x10E) = 0xA;
+      *((uint32_t *)Core_pEm + 0x10E) = 0xA;
       goto LABEL_13;
     }
     v7 = v6 - 1;
@@ -1590,21 +1609,21 @@ void __usercall pl00DropCamMove(float *a1@<esi>)
         pG->Flags_STATUS_1_5020[0] |= STA_WATER_CAMERA;
         if ( pos.y >= (double)Ret )
         {
-          EffectEspDelete(ESP_CORE_FLAG_NONE, 0x34u, a1, 0);
-          EffectEspgenDelete(ESP_CORE_FLAG_NONE, 0x34u, a1);
-          EffectEfmDelete(ESP_CORE_FLAG_NONE, 0x34u, a1);
+          EffectEspDelete(ESP_CORE_FLAG_NONE, 0x34u, Core_pEm, 0);
+          EffectEspgenDelete(ESP_CORE_FLAG_NONE, 0x34u, Core_pEm);
+          EffectEfmDelete(ESP_CORE_FLAG_NONE, 0x34u, Core_pEm);
           pG->Flags_STATUS_1_5020[0] &= ~STA_WATER_CAMERA;
 LABEL_13:
-          ++*((_DWORD *)a1 + 0x10D);
+          ++*((uint32_t *)Core_pEm + 0x10D);
         }
       }
     }
     else
     {
-      v8 = *((_DWORD *)a1 + 0x10E);
+      v8 = *((uint32_t *)Core_pEm + 0x10E);
       if ( v8 )
       {
-        *((_DWORD *)a1 + 0x10E) = v8 - 1;
+        *((uint32_t *)Core_pEm + 0x10E) = v8 - 1;
         return;
       }
       pG->Flags_STATUS_1_5020[0] |= STA_WATER_CAMERA;
@@ -1619,28 +1638,29 @@ LABEL_13:
 // FO: 0x004EBC20 | RVA: 0x004EC820 | VA: 0x008EC820 | address: VERIFIED
 // 1.1.0 FO: 0x004ECE90 | RVA: 0x004EDA90 | VA: 0x008EDA90 | code: same
 // called by: pl0f_plboat_R2_BossDie, pl0f_plboat_R2_SpearSet, pl0f_plboat_R2_SpearSet2, pl0f_plboat_R2_SpearThrow, pl0f_plboat_R2_SpearThrow2
+// call: void __usercall plboatSetSpear(cPlayer *a1@<esi>)
 //======================================================================
-void __usercall plboatSetSpear(cPlayer *a1@<esi>)
+void plboatSetSpear(cPlayer *pEm)
 {
-  _DWORD *pFile_380; // eax
-  cObjSpear *v2; // eax
-  Vec pPos; // [esp+0h] [ebp-1Ch] BYREF
-  Vec pAng; // [esp+Ch] [ebp-10h] BYREF
+  uint32_t *pFile;
+  cObjSpear *objSpear;
+  Vec pPos;
+  Vec pAng;
 
-  if ( !a1->m_pSpear_560 )
+  if ( !pEm->m_pSpear_560 )
   {
-    SndCall(8u, 0, &a1->pos_94, 0xFu, 0, 0);
-    pFile_380 = a1->pFile_380;
+    SndCall(8u, 0, &pEm->pos_94, 0xFu, 0, 0);
+    pFile = pEm->pFile_380;
     pPos.x = -70.0;
     pPos.y = -30.0;
     pPos.z = -500.0;
     pAng.x = 0.0;
     pAng.y = 3.1415927;
     pAng.z = 0.0;
-    v2 = SetSpear((cModelData *)((char *)pFile_380 + pFile_380[7]), (uint32_t)pFile_380 + pFile_380[6], &pPos, &pAng);
-    a1->m_pSpear_560 = v2;
-    if ( v2 )
-      cObjSpear::setParent(v2, a1, 0xAu, 0);
+    objSpear = SetSpear((cModelData *)((char *)pFile + pFile[7]), (uint32_t)pFile + pFile[6], &pPos, &pAng);
+    pEm->m_pSpear_560 = objSpear;
+    if ( objSpear )
+      cObjSpear::setParent(objSpear, pEm, 0xAu, 0);
   }
 }
 
@@ -1649,61 +1669,62 @@ void __usercall plboatSetSpear(cPlayer *a1@<esi>)
 // FO: 0x004EBCF0 | RVA: 0x004EC8F0 | VA: 0x008EC8F0 | address: VERIFIED
 // 1.1.0 FO: 0x004ECF60 | RVA: 0x004EDB60 | VA: 0x008EDB60 | code: same
 // called by: pl0f_plboat_R2_Move, pl0f_plboat_R2_R10dIn, pl0f_plboat_R2_R10dOut, pl0f_plboat_R2_R10eIn, pl0f_plboat_R2_R10eIn2, pl0f_plboat_R2_R10eOut, pl0f_plboat_R2_R10eOut2, pl0f_plboat_R2_SpearSet (+3 more)
+// call: void __usercall plboatBlendMotSet_pl0f( uint16_t *a1@<ecx>, uint16_t *a2@<edx>, int a3@<esi>, uint16_t *pMot, uint16_t *a5, uint16_t *pSeq, uint16_t *a7)
 //======================================================================
-void __usercall plboatBlendMotSet_pl0f(
-        unsigned __int16 *a1@<ecx>,
-        unsigned __int16 *a2@<edx>,
-        int a3@<esi>,
-        unsigned __int16 *pMot,
-        unsigned __int16 *a5,
-        unsigned __int16 *pSeq,
-        unsigned __int16 *a7)
+void plboatBlendMotSet_pl0f(
+        uint16_t *pSeq2,
+        uint16_t *pMot2,
+        int pEm,
+        uint16_t *pMot,
+        uint16_t *a5,
+        uint16_t *pSeq,
+        uint16_t *a7)
 {
-  double v7; // st7
-  char v10; // al
-  double v11; // st7
-  float v12; // [esp+Ch] [ebp-4h]
-  float v13; // [esp+Ch] [ebp-4h]
-  int v14; // [esp+Ch] [ebp-4h]
+  double v7;
+  char v10;
+  double v11;
+  float v12;
+  float v13;
+  int v14;
 
-  v7 = *(float *)(a3 + 0x550);
+  v7 = ((cPlayer *)pEm)->m_Blend_550;
   if ( v7 < 0.0 )
     v7 = -v7;
   MotionSetCore(
-    (cModel *)a3,
-    (MOTION_INFO *)(a3 + 0x1D8),
-    a2,
-    a1,
-    *(_BYTE *)(a3 + 0x549),
+    (cModel *)pEm,
+    (MOTION_INFO *)(pEm + 0x1D8),
+    pMot2,
+    pSeq2,
+    ((cPlayer *)pEm)->m_Hokan_549,
     (MOTION_FLAGS_mb)4u,
-    *(float *)(a3 + 0x544),
+    ((cPlayer *)pEm)->m_Frame_544,
     0);
-  if ( *(float *)(a3 + 0x550) >= 0.0 )
+  if ( ((cPlayer *)pEm)->m_Blend_550 >= 0.0 )
   {
     pMot = a5;
     pSeq = a7;
   }
   MotionSetCore(
-    (cModel *)a3,
-    (MOTION_INFO *)(a3 + 0x474),
+    (cModel *)pEm,
+    (MOTION_INFO *)(pEm + 0x474),
     pMot,
     pSeq,
-    *(_BYTE *)(a3 + 0x549),
+    ((cPlayer *)pEm)->m_Hokan_549,
     (MOTION_FLAGS_mb)4u,
-    *(float *)(a3 + 0x544),
+    ((cPlayer *)pEm)->m_Frame_544,
     0);
-  *(_DWORD *)(a3 + 0x2A8) = a3 + 0x474;
+  *(uint32_t *)(pEm + 0x2A8) = pEm + 0x474;
   v12 = v7;
-  *(float *)(a3 + 0x53C) = v12 * 0.00390625;
-  v10 = *(_BYTE *)(a3 + 0x549);
+  ((cPlayer *)pEm)->m_SubMot_474.Brate_C8 = v12 * 0.00390625;
+  v10 = ((cPlayer *)pEm)->m_Hokan_549;
   if ( v10 )
-    *(_BYTE *)(a3 + 0x549) = v10 - 1;
-  v13 = pG->deltaTime_70 + *(float *)(a3 + 0x544);
+    ((cPlayer *)pEm)->m_Hokan_549 = v10 - 1;
+  v13 = pG->deltaTime_70 + ((cPlayer *)pEm)->m_Frame_544;
   v11 = v13;
-  v14 = *(unsigned __int16 *)(a3 + 0x294);
-  *(float *)(a3 + 0x544) = v11;
+  v14 = ((cPlayer *)pEm)->Motion_1D8.Seq_frame_num_BC;
+  ((cPlayer *)pEm)->m_Frame_544 = v11;
   if ( (double)v14 <= v11 )
-    *(float *)(a3 + 0x544) = 0.0;
+    ((cPlayer *)pEm)->m_Frame_544 = 0.0;
 }
 
 //======================================================================
@@ -1711,61 +1732,62 @@ void __usercall plboatBlendMotSet_pl0f(
 // FO: 0x004EBE30 | RVA: 0x004ECA30 | VA: 0x008ECA30 | address: VERIFIED
 // 1.1.0 FO: 0x004ED0A0 | RVA: 0x004EDCA0 | VA: 0x008EDCA0 | code: same
 // called by: subBoatR10dIn, subBoatR10eIn, subBoatR10eIn2, subBoatRide_pl0f
+// call: void __usercall subBlendMotSet_pl0f( uint16_t *a1@<ecx>, uint16_t *a2@<edx>, int a3@<esi>, uint16_t *pMot, uint16_t *a5, uint16_t *pSeq, uint16_t *a7)
 //======================================================================
-void __usercall subBlendMotSet_pl0f(
-        unsigned __int16 *a1@<ecx>,
-        unsigned __int16 *a2@<edx>,
-        int a3@<esi>,
-        unsigned __int16 *pMot,
-        unsigned __int16 *a5,
-        unsigned __int16 *pSeq,
-        unsigned __int16 *a7)
+void subBlendMotSet_pl0f(
+        uint16_t *pSeq2,
+        uint16_t *pMot2,
+        int pEm,
+        uint16_t *pMot,
+        uint16_t *a5,
+        uint16_t *pSeq,
+        uint16_t *a7)
 {
-  double v7; // st7
-  char v10; // al
-  double v11; // st7
-  float v12; // [esp+Ch] [ebp-4h]
-  float v13; // [esp+Ch] [ebp-4h]
-  int v14; // [esp+Ch] [ebp-4h]
+  double v7;
+  char v10;
+  double v11;
+  float v12;
+  float v13;
+  int v14;
 
-  v7 = *(float *)(a3 + 0x444);
+  v7 = ((cSubChar *)pEm)->m_Blend_mb_444;
   if ( v7 < 0.0 )
     v7 = -v7;
   MotionSetCore(
-    (cModel *)a3,
-    (MOTION_INFO *)(a3 + 0x1D8),
-    a2,
-    a1,
-    *(_BYTE *)(a3 + 0x439),
+    (cModel *)pEm,
+    (MOTION_INFO *)(pEm + 0x1D8),
+    pMot2,
+    pSeq2,
+    *(uint8_t *)(pEm + 0x439),
     (MOTION_FLAGS_mb)4u,
-    *(float *)(a3 + 0x434),
+    ((cSubChar *)pEm)->m_Frame_434,
     0);
-  if ( *(float *)(a3 + 0x444) >= 0.0 )
+  if ( ((cSubChar *)pEm)->m_Blend_mb_444 >= 0.0 )
   {
     pMot = a5;
     pSeq = a7;
   }
   MotionSetCore(
-    (cModel *)a3,
-    (MOTION_INFO *)(a3 + 0x48C),
+    (cModel *)pEm,
+    (MOTION_INFO *)(pEm + 0x48C),
     pMot,
     pSeq,
-    *(_BYTE *)(a3 + 0x439),
+    *(uint8_t *)(pEm + 0x439),
     (MOTION_FLAGS_mb)4u,
-    *(float *)(a3 + 0x434),
+    ((cSubChar *)pEm)->m_Frame_434,
     0);
-  *(_DWORD *)(a3 + 0x2A8) = a3 + 0x48C;
+  *(uint32_t *)(pEm + 0x2A8) = pEm + 0x48C;
   v12 = v7;
-  *(float *)(a3 + 0x554) = v12 * 0.00390625;
-  v10 = *(_BYTE *)(a3 + 0x439);
+  ((cSubChar *)pEm)->subMot_48C.Brate_C8 = v12 * 0.00390625;
+  v10 = *(uint8_t *)(pEm + 0x439);
   if ( v10 )
-    *(_BYTE *)(a3 + 0x439) = v10 - 1;
-  v13 = pG->deltaTime_70 + *(float *)(a3 + 0x434);
+    *(uint8_t *)(pEm + 0x439) = v10 - 1;
+  v13 = pG->deltaTime_70 + ((cSubChar *)pEm)->m_Frame_434;
   v11 = v13;
-  v14 = *(unsigned __int16 *)(a3 + 0x294);
-  *(float *)(a3 + 0x434) = v11;
+  v14 = ((cSubChar *)pEm)->Motion_1D8.Seq_frame_num_BC;
+  ((cSubChar *)pEm)->m_Frame_434 = v11;
   if ( (double)v14 <= v11 )
-    *(float *)(a3 + 0x434) = 0.0;
+    ((cSubChar *)pEm)->m_Frame_434 = 0.0;
 }
 
 //======================================================================
@@ -1773,72 +1795,73 @@ void __usercall subBlendMotSet_pl0f(
 // FO: 0x004EBF70 | RVA: 0x004ECB70 | VA: 0x008ECB70 | address: VERIFIED
 // 1.1.0 FO: 0x004ED1E0 | RVA: 0x004EDDE0 | VA: 0x008EDDE0 | code: same
 // called by: pl0f_plboat_R2_BossDie, pl0f_plboat_R2_Guard, pl0f_plboat_R2_Move, pl0f_plboat_R2_R10dIn, pl0f_plboat_R2_R10dOut, pl0f_plboat_R2_R10eIn, pl0f_plboat_R2_R10eIn2, pl0f_plboat_R2_R10eOut (+5 more)
+// call: void __usercall plOnBoat(cPlayer *a1@<esi>)
 //======================================================================
-void __usercall plOnBoat(cPlayer *a1@<esi>)
+void plOnBoat(cPlayer *player)
 {
-  cPl0f *m_pBoat_55C; // edx
-  cPl0f *v2; // eax
-  float z; // edx
-  Vec src; // [esp+8h] [ebp-10h] BYREF
+  cPl0f *pBoat;
+  cPl0f *pBoat2;
+  float z;
+  Vec src;
 
-  m_pBoat_55C = a1->m_pBoat_55C;
+  pBoat = player->m_pBoat_55C;
   src.x = 0.0;
   src.y = 0.0;
   src.z = 0.0;
-  PSMTXMultVec(m_pBoat_55C->mat_C, &src, &a1->pos_94);
-  PSMTXCopy(a1->m_pBoat_55C->mat_C, a1->mat_C);
-  v2 = a1->m_pBoat_55C;
-  a1->ang_A0.x = v2->ang_A0.x;
-  a1->ang_A0.y = v2->ang_A0.y;
-  z = v2->ang_A0.z;
-  a1->Motion_1D8.Mot_flag_44 |= 0x40000000u;
-  a1->m_SubMot_474.Mot_flag_44 |= 0x40000000u;
-  a1->ang_A0.z = z;
+  PSMTXMultVec(pBoat->mat_C, &src, &player->pos_94);
+  PSMTXCopy(player->m_pBoat_55C->mat_C, player->mat_C);
+  pBoat2 = player->m_pBoat_55C;
+  player->ang_A0.x = pBoat2->ang_A0.x;
+  player->ang_A0.y = pBoat2->ang_A0.y;
+  z = pBoat2->ang_A0.z;
+  player->Motion_1D8.Mot_flag_44 |= 0x40000000u;
+  player->m_SubMot_474.Mot_flag_44 |= 0x40000000u;
+  player->ang_A0.z = z;
   if ( WPadMode != 1 )
-    cPlWaist::set(a1->Waist_7E0, a1->m_BoatPlDir_564, 0.40000001);
+    cPlWaist::set(player->Waist_7E0, player->m_BoatPlDir_564, 0.40000001);
 }
-// E224B0: using guessed type int WPadMode;
 
 //======================================================================
 // plboatSightCurGet
 // FO: 0x004EC060 | RVA: 0x004ECC60 | VA: 0x008ECC60 | address: VERIFIED
 // 1.1.0 FO: 0x004ED2D0 | RVA: 0x004EDED0 | VA: 0x008EDED0 | code: same
 // called by: plboatSightCurMove, plboatSpearThrow
+// call: Vec *__usercall plboatSightCurGet@<eax>(Vec *result@<eax>, cPlayer *a2@<ecx>)
 //======================================================================
-Vec *__usercall plboatSightCurGet@<eax>(Vec *result@<eax>, cPlayer *a2@<ecx>)
+Vec *plboatSightCurGet(Vec *result, cPlayer *player)
 {
-  double m_BoatPlDir_564; // st7
+  double BoatPlDir;
 
-  m_BoatPlDir_564 = a2->m_BoatPlDir_564;
+  BoatPlDir = player->m_BoatPlDir_564;
   if ( WPadMode == 1 )
   {
-    result->x = 256.0 - m_BoatPlDir_564 * 651.8986287636712;
-    result->y = 180.0 - a2->m_Blend_550 * 0.703125;
+    result->x = 256.0 - BoatPlDir * 651.8986287636712;
+    result->y = 180.0 - player->m_Blend_550 * 0.703125;
   }
   else
   {
-    result->x = 256.0 - m_BoatPlDir_564 * 488.9239715727535;
-    result->y = 180.0 - a2->m_Blend_550 * 0.390625;
+    result->x = 256.0 - BoatPlDir * 488.9239715727535;
+    result->y = 180.0 - player->m_Blend_550 * 0.390625;
   }
   result->z = 0.0;
   return result;
 }
-// E224B0: using guessed type int WPadMode;
 
 //======================================================================
 // plboatSightCurMove
 // FO: 0x004EC0E0 | RVA: 0x004ECCE0 | VA: 0x008ECCE0 | address: VERIFIED
 // 1.1.0 FO: 0x004ED350 | RVA: 0x004EDF50 | VA: 0x008EDF50 | code: same
 // called by: pl0f_plboat_R2_SpearSet, pl0f_plboat_R2_SpearSet2
+// call: __thiscall
 //======================================================================
-void __thiscall plboatSightCurMove(cPlayer *this)
+void plboatSightCurMove(cPlayer *this)
 {
-  Vec *v1; // eax
-  void *v2; // ecx
-  Vec result; // [esp+0h] [ebp-10h] BYREF
+  Vec *vec2;
+  void *Core_pEm;
+  Vec result;
 
-  v1 = plboatSightCurGet(&result, this);
-  EstSet_0(0, 0xFFFFFFFF, v1, 0, 0xFu, 6u, ESP_CORE_FLAG_NONE, 0x35u, v2, 0);
+  vec2 = plboatSightCurGet(&result, this);
+  EstSet_0(0, 0xFFFFFFFF, vec2, 0, 0xFu, 6u, ESP_CORE_FLAG_NONE, 0x35u, Core_pEm, 0);
 }
 // 4EDF7A: variable 'v2' is possibly undefined
 
@@ -1847,22 +1870,23 @@ void __thiscall plboatSightCurMove(cPlayer *this)
 // FO: 0x004EC130 | RVA: 0x004ECD30 | VA: 0x008ECD30 | address: VERIFIED
 // 1.1.0 FO: 0x004ED3A0 | RVA: 0x004EDFA0 | VA: 0x008EDFA0 | code: same
 // called by: pl0f_plboat_R2_SpearThrow, pl0f_plboat_R2_SpearThrow2
+// call: void __usercall plboatSpearThrow(cPlayer *a1@<esi>)
 //======================================================================
-void __usercall plboatSpearThrow(cPlayer *a1@<esi>)
+void plboatSpearThrow(cPlayer *player)
 {
-  cObjSpear *m_pSpear_560; // ebx
-  GLOBAL_WK *v2; // edi
-  cParts *PartsPtr; // edi
-  Vec ab; // [esp+14h] [ebp-34h] BYREF
-  Vec src; // [esp+20h] [ebp-28h] BYREF
-  Vec a; // [esp+2Ch] [ebp-1Ch] BYREF
-  Vec b; // [esp+38h] [ebp-10h] BYREF
+  cObjSpear *pSpear;
+  GLOBAL_WK *game;
+  cParts *PartsPtr;
+  Vec ab;
+  Vec src;
+  Vec a;
+  Vec b;
 
-  m_pSpear_560 = a1->m_pSpear_560;
-  v2 = pG;
-  if ( m_pSpear_560 )
+  pSpear = player->m_pSpear_560;
+  game = pG;
+  if ( pSpear )
   {
-    plboatSightCurGet(&a, a1);
+    plboatSightCurGet(&a, player);
     CamPos2ScrnVec(a.x, a.y, &b);
     if ( 0.0 == b.x && 0.0 == b.y && 0.0 == b.z )
     {
@@ -1875,11 +1899,11 @@ void __usercall plboatSpearThrow(cPlayer *a1@<esi>)
       PSVECNormalize(&b, &b);
     }
     PSVECScale(&b, &b, 25000.0);
-    PSVECAdd(&v2->Camera_74.CamPoint_A4.Campos_0, &b, &ab);
+    PSVECAdd(&game->Camera_74.CamPoint_A4.Campos_0, &b, &ab);
     src.x = -70.0;
     src.y = -30.0;
     src.z = -500.0;
-    PartsPtr = cModel::getPartsPtr(a1, 0xA);
+    PartsPtr = cModel::getPartsPtr(player, 0xA);
     PSMTXMultVec(PartsPtr->mat_C, &src, &src);
     PSVECSubtract(&ab, &src, &b);
     if ( 0.0 == b.x && 0.0 == b.y && 0.0 == b.z )
@@ -1903,71 +1927,71 @@ void __usercall plboatSpearThrow(cPlayer *a1@<esi>)
     }
     b.y = b.y + 50.0;
     SndCall(8u, 1u, &PartsPtr->world_70, 0xFu, 0, 0);
-    cObjSpear::setThrow(m_pSpear_560, &b);
-    a1->m_pSpear_560 = 0;
+    cObjSpear::setThrow(pSpear, &b);
+    player->m_pSpear_560 = 0;
   }
 }
-// E224B0: using guessed type int WPadMode;
 
 //======================================================================
 // pl0fLongRopeSet
 // FO: 0x004EC3D0 | RVA: 0x004ECFD0 | VA: 0x008ECFD0 | address: VERIFIED
 // 1.1.0 FO: 0x004ED640 | RVA: 0x004EE240 | VA: 0x008EE240 | code: same
 // called by: pl0f_R0_Init
+// call: void __usercall pl0fLongRopeSet(cPl0f *a1@<esi>)
 //======================================================================
-void __usercall pl0fLongRopeSet(cPl0f *a1@<esi>)
+void pl0fLongRopeSet(cPl0f *pEm)
 {
-  _DWORD *pFile_380; // eax
-  cObjChain *v2; // eax
-  cObjChain *pRope_568; // ecx
-  Vec ang; // [esp+0h] [ebp-1Ch] BYREF
-  Vec pos; // [esp+Ch] [ebp-10h] BYREF
+  uint32_t *pFile;
+  cObjChain *objChain;
+  cObjChain *pRope;
+  Vec ang;
+  Vec pos;
 
-  pFile_380 = a1->pFile_380;
+  pFile = pEm->pFile_380;
   pos.x = 0.0;
   pos.y = 0.0;
   pos.z = 0.0;
   ang.x = 0.0;
   ang.y = 0.0;
   ang.z = 0.0;
-  v2 = SetChain(
-         (cModelData *)((char *)pFile_380 + pFile_380[0x23]),
-         (uint32_t)pFile_380 + pFile_380[0x24],
+  objChain = SetChain(
+         (cModelData *)((char *)pFile + pFile[0x23]),
+         (uint32_t)pFile + pFile[0x24],
          &pos,
          &ang);
-  a1->pRope_568 = v2;
-  if ( v2 )
+  pEm->pRope_568 = objChain;
+  if ( objChain )
   {
-    a1->Cloth_508.Gravity_3C = 5.0;
-    a1->Cloth_508.Num_0 = 0x1E;
-    a1->Cloth_508.Rate_40 = 0.89999998;
-    a1->Cloth_508.pCloth_4 = (uint8_t *)&pl0fLongRopeP;
-    a1->Cloth_508.WindSin_48 = 0.0;
-    a1->Cloth_508.pLeft_8 = 0;
-    a1->Cloth_508.pRight_C = 0;
-    a1->Cloth_508.Stretchy_4C = 0.1;
-    a1->Cloth_508.pUpLeft_10 = 0;
-    a1->Cloth_508.pUpRight_14 = 0;
-    a1->Cloth_508.pParent_18 = (uint8_t *)&pl0fLongRopeUp;
-    a1->Cloth_508.Move_rate_50 = 0.0;
-    a1->Cloth_508.pChild_1C = (uint8_t *)&pl0fLongRopeDp;
-    a1->Cloth_508.pMax_28 = 0;
-    a1->Cloth_508.pWindSin_2C = 0;
-    a1->Cloth_508.pWindRate_30 = 0;
-    a1->Cloth_508.pAtset_34 = 0;
-    a1->Cloth_508.pGravity_20 = 0;
-    a1->Cloth_508.pRate_24 = 0;
-    a1->Cloth_508.At_num_38 = 0;
-    a1->Cloth_508.pEm_at_58 = a1;
-    a1->Cloth_508.Bundle_num_44 = 100;
-    a1->Cloth_508.Flag_5C = 0x108;
-    a1->Cloth_508.pPtbl_54 = 0;
-    cObjChain::setChain(v2, &a1->Cloth_508);
+    pEm->Cloth_508.Gravity_3C = 5.0;
+    pEm->Cloth_508.Num_0 = 0x1E;
+    pEm->Cloth_508.Rate_40 = 0.89999998;
+    pEm->Cloth_508.pCloth_4 = (uint8_t *)&pl0fLongRopeP;
+    pEm->Cloth_508.WindSin_48 = 0.0;
+    pEm->Cloth_508.pLeft_8 = 0;
+    pEm->Cloth_508.pRight_C = 0;
+    pEm->Cloth_508.Stretchy_4C = 0.1;
+    pEm->Cloth_508.pUpLeft_10 = 0;
+    pEm->Cloth_508.pUpRight_14 = 0;
+    pEm->Cloth_508.pParent_18 = (uint8_t *)&pl0fLongRopeUp;
+    pEm->Cloth_508.Move_rate_50 = 0.0;
+    pEm->Cloth_508.pChild_1C = (uint8_t *)&pl0fLongRopeDp;
+    pEm->Cloth_508.pMax_28 = 0;
+    pEm->Cloth_508.pWindSin_2C = 0;
+    pEm->Cloth_508.pWindRate_30 = 0;
+    pEm->Cloth_508.pAtset_34 = 0;
+    pEm->Cloth_508.pGravity_20 = 0;
+    pEm->Cloth_508.pRate_24 = 0;
+    pEm->Cloth_508.At_num_38 = 0;
+    pEm->Cloth_508.pEm_at_58 = pEm;
+    pEm->Cloth_508.Bundle_num_44 = 100;
+    pEm->Cloth_508.Flag_5C = 0x108;
+    pEm->Cloth_508.pPtbl_54 = 0;
+    cObjChain::setChain(objChain, &pEm->Cloth_508);
     pos.x = 0.0;
     pos.y = 600.0;
-    pRope_568 = a1->pRope_568;
+    pRope = pEm->pRope_568;
     pos.z = 2550.0;
-    cObjChain::setParent(pRope_568, a1, 0, &pos, 0);
+    cObjChain::setParent(pRope, pEm, 0, &pos, 0);
   }
 }
 
@@ -1976,24 +2000,25 @@ void __usercall pl0fLongRopeSet(cPl0f *a1@<esi>)
 // FO: 0x004EC590 | RVA: 0x004ED190 | VA: 0x008ED190 | address: VERIFIED
 // 1.1.0 FO: 0x004ED800 | RVA: 0x004EE400 | VA: 0x008EE400 | code: same
 // called by: pl0f_plboat_R2_Swim
+// call: __thiscall
 //======================================================================
-void __thiscall pl0fSwimPosSet(cPl0f *this)
+void pl0fSwimPosSet(cPl0f *this)
 {
-  cParts **pPtbl_54; // ebx
-  double v3; // st7
-  double v4; // st7
-  double v5; // st7
-  double v6; // st7
-  float y; // eax
-  float z; // ecx
-  float dsta; // [esp+10h] [ebp-14h]
-  float dstb; // [esp+10h] [ebp-14h]
-  float dst; // [esp+10h] [ebp-14h]
-  Vec src; // [esp+14h] [ebp-10h] BYREF
+  cParts **pPtbl;
+  double v3;
+  double v4;
+  double v5;
+  double v6;
+  float y;
+  float z;
+  float dsta;
+  float dstb;
+  float dst;
+  Vec src;
 
   src.x = 37460.0;
-  pPtbl_54 = this->Cloth_508.pPtbl_54;
-  src.y = *((float *)pPtbl_54 + 0x26);
+  pPtbl = this->Cloth_508.pPtbl_54;
+  src.y = *((float *)pPtbl + 0x26);
   src.z = 63360.0;
   if ( (Rnd() & 1) != 0 )
     v3 = -2.0;
@@ -2001,9 +2026,9 @@ void __thiscall pl0fSwimPosSet(cPl0f *this)
     v3 = 1.0;
   dsta = v3;
   dstb = fRand1_1() * 0.04908738657832146 + dsta;
-  ((void (__thiscall *)(cParts **, Vec *, _DWORD))LODWORD((*pPtbl_54)->mat_C[1][2]))(pPtbl_54, &src, LODWORD(dstb));
+  ((void (__thiscall *)(cParts **, Vec *, uint32_t))LODWORD((*pPtbl)->mat_C[1][2]))(pPtbl, &src, LODWORD(dstb));
   dst = 15000.0;
-  if ( *((__int16 *)pPtbl_54 + 0x192) < 0x384 )
+  if ( *((int16_t *)pPtbl + 0x192) < 0x384 )
   {
     if ( pG->playerHpCur_4FB4 < 0x320 )
     {
@@ -2033,22 +2058,22 @@ void __thiscall pl0fSwimPosSet(cPl0f *this)
   src.x = dst;
   src.y = this->pos_94.y;
   src.z = 0.0;
-  PSMTXMultVec((const float (*)[4])(pPtbl_54 + 3), &src, &this->pos_94);
+  PSMTXMultVec((const float (*)[4])(pPtbl + 3), &src, &this->pos_94);
   y = this->pos_94.y;
   z = this->pos_94.z;
   this->pos_old_110.x = this->pos_94.x;
   this->pos_old_110.y = y;
   this->pos_old_110.z = z;
-  this->ang_A0.y = GetXZAngle(&this->pos_94, (Vec *)(pPtbl_54 + 0x25));
+  this->ang_A0.y = GetXZAngle(&this->pos_94, (Vec *)(pPtbl + 0x25));
   RotMatrix(this->mat_C, &this->ang_A0);
   TransMatrix(this->mat_C, &this->pos_94);
   RotMatrix(this->l_mat_3C, &this->ang_A0);
   TransMatrix(this->l_mat_3C, &this->pos_94);
   ScaleMatrix(this->l_mat_3C, &this->scale_AC);
   PSMTXCopy(this->l_mat_3C, this->mat_C);
-  EffectEspDelete(ESP_CORE_FLAG_NONE, 0x35u, pPtbl_54, 0);
-  EffectEspgenDelete(ESP_CORE_FLAG_NONE, 0x35u, pPtbl_54);
-  EffectEfmDelete(ESP_CORE_FLAG_NONE, 0x35u, pPtbl_54);
+  EffectEspDelete(ESP_CORE_FLAG_NONE, 0x35u, pPtbl, 0);
+  EffectEspgenDelete(ESP_CORE_FLAG_NONE, 0x35u, pPtbl);
+  EffectEfmDelete(ESP_CORE_FLAG_NONE, 0x35u, pPtbl);
 }
 
 //======================================================================
@@ -2056,18 +2081,19 @@ void __thiscall pl0fSwimPosSet(cPl0f *this)
 // FO: 0x004EC800 | RVA: 0x004ED400 | VA: 0x008ED400 | address: VERIFIED
 // 1.1.0 FO: 0x004EDA70 | RVA: 0x004EE670 | VA: 0x008EE670 | code: same
 // called by: pl0f_plboat_R2_SpearSet2
+// call: void __usercall pl0fHidePosSet(cPl0f *a1@<edi>)
 //======================================================================
-void __usercall pl0fHidePosSet(cPl0f *a1@<edi>)
+void pl0fHidePosSet(cPl0f *pl0f)
 {
-  cParts **pPtbl_54; // esi
-  double v2; // st7
-  float v3; // [esp+8h] [ebp-14h]
-  float v4; // [esp+8h] [ebp-14h]
-  float v5[3]; // [esp+Ch] [ebp-10h] BYREF
+  cParts **pPtbl;
+  double v2;
+  float v3;
+  float v4;
+  float v5[3];
 
-  pPtbl_54 = a1->Cloth_508.pPtbl_54;
+  pPtbl = pl0f->Cloth_508.pPtbl_54;
   v5[0] = 40000.0;
-  v5[1] = *((float *)pPtbl_54 + 0x26);
+  v5[1] = *((float *)pPtbl + 0x26);
   v5[2] = 40000.0;
   if ( (Rnd() & 1) != 0 )
     v2 = -2.45;
@@ -2075,12 +2101,12 @@ void __usercall pl0fHidePosSet(cPl0f *a1@<edi>)
     v2 = 0.58999997;
   v3 = v2;
   v4 = fRand1_1() * 0.04908738657832146 + v3;
-  ((void (__thiscall *)(cParts **, float *, _DWORD))LODWORD((*pPtbl_54)->mat_C[1][2]))(pPtbl_54, v5, LODWORD(v4));
-  a1->pos_94 = *(Vec *)(pPtbl_54 + 0x25);
-  a1->ang_A0.y = *((float *)pPtbl_54 + 0x29);
-  EffectEspDelete(ESP_CORE_FLAG_NONE, 0x35u, pPtbl_54, 0);
-  EffectEspgenDelete(ESP_CORE_FLAG_NONE, 0x35u, pPtbl_54);
-  EffectEfmDelete(ESP_CORE_FLAG_NONE, 0x35u, pPtbl_54);
+  ((void (__thiscall *)(cParts **, float *, uint32_t))LODWORD((*pPtbl)->mat_C[1][2]))(pPtbl, v5, LODWORD(v4));
+  pl0f->pos_94 = *(Vec *)(pPtbl + 0x25);
+  pl0f->ang_A0.y = *((float *)pPtbl + 0x29);
+  EffectEspDelete(ESP_CORE_FLAG_NONE, 0x35u, pPtbl, 0);
+  EffectEspgenDelete(ESP_CORE_FLAG_NONE, 0x35u, pPtbl);
+  EffectEfmDelete(ESP_CORE_FLAG_NONE, 0x35u, pPtbl);
 }
 
 //======================================================================
@@ -2088,25 +2114,26 @@ void __usercall pl0fHidePosSet(cPl0f *a1@<edi>)
 // FO: 0x004EC900 | RVA: 0x004ED500 | VA: 0x008ED500 | address: VERIFIED
 // 1.1.0 FO: 0x004EDB70 | RVA: 0x004EE770 | VA: 0x008EE770 | code: same
 // called by: pl0f_plboat_R2_BossDie
+// call: void __usercall pl0fBossDiePosSet(cPl0f *a1@<edi>)
 //======================================================================
-void __usercall pl0fBossDiePosSet(cPl0f *a1@<edi>)
+void pl0fBossDiePosSet(cPl0f *pl0f)
 {
-  cParts **pPtbl_54; // esi
-  float v2; // [esp+8h] [ebp-14h]
-  float v3[3]; // [esp+Ch] [ebp-10h] BYREF
+  cParts **pPtbl;
+  float limitAngleRet;
+  float v3[3];
 
-  pPtbl_54 = a1->Cloth_508.pPtbl_54;
+  pPtbl = pl0f->Cloth_508.pPtbl_54;
   v3[0] = 24250.0;
-  v3[1] = *((float *)pPtbl_54 + 0x26);
+  v3[1] = *((float *)pPtbl + 0x26);
   v3[2] = 92250.0;
-  a1->ang_A0.y = 2.8464928;
-  v2 = LIMIT_ANGLE(2.8464928);
-  a1->ang_A0.y = v2;
-  ((void (__thiscall *)(cParts **, float *, _DWORD))LODWORD((*pPtbl_54)->mat_C[1][2]))(pPtbl_54, v3, LODWORD(v2));
-  a1->pos_94 = *(Vec *)(pPtbl_54 + 0x25);
-  EffectEspDelete(ESP_CORE_FLAG_NONE, 0x35u, pPtbl_54, 0);
-  EffectEspgenDelete(ESP_CORE_FLAG_NONE, 0x35u, pPtbl_54);
-  EffectEfmDelete(ESP_CORE_FLAG_NONE, 0x35u, pPtbl_54);
+  pl0f->ang_A0.y = 2.8464928;
+  limitAngleRet = LIMIT_ANGLE(2.8464928);
+  pl0f->ang_A0.y = limitAngleRet;
+  ((void (__thiscall *)(cParts **, float *, uint32_t))LODWORD((*pPtbl)->mat_C[1][2]))(pPtbl, v3, LODWORD(limitAngleRet));
+  pl0f->pos_94 = *(Vec *)(pPtbl + 0x25);
+  EffectEspDelete(ESP_CORE_FLAG_NONE, 0x35u, pPtbl, 0);
+  EffectEspgenDelete(ESP_CORE_FLAG_NONE, 0x35u, pPtbl);
+  EffectEfmDelete(ESP_CORE_FLAG_NONE, 0x35u, pPtbl);
 }
 
 //======================================================================
@@ -2114,30 +2141,31 @@ void __usercall pl0fBossDiePosSet(cPl0f *a1@<edi>)
 // FO: 0x004EC9F0 | RVA: 0x004ED5F0 | VA: 0x008ED5F0 | address: VERIFIED
 // 1.1.0 FO: 0x004EDC60 | RVA: 0x004EE860 | VA: 0x008EE860 | code: same
 // called by: pl0f_R0_Init
+// call: void __usercall pl0fSetAnchor(cPl0f *a1@<esi>)
 //======================================================================
-void __usercall pl0fSetAnchor(cPl0f *a1@<esi>)
+void pl0fSetAnchor(cPl0f *pEm)
 {
-  _DWORD *pFile_380; // eax
-  cObj00 *v2; // eax
-  Vec pos; // [esp+0h] [ebp-1Ch] BYREF
-  Vec ang; // [esp+Ch] [ebp-10h] BYREF
+  uint32_t *pFile;
+  cObj00 *obj00;
+  Vec pos;
+  Vec ang;
 
-  if ( !a1->pAnchor_56C && pG->curRoomId_4FAC == 0x10B )
+  if ( !pEm->pAnchor_56C && pG->curRoomId_4FAC == ROOM_R10B )
   {
-    pFile_380 = a1->pFile_380;
+    pFile = pEm->pFile_380;
     pos.x = 0.0;
     pos.y = 700.0;
     pos.z = 2300.0;
     ang.x = 2.3;
     ang.y = 3.1400001;
     ang.z = 0.0;
-    v2 = SetObj00(
-           (cModelData *)((char *)pFile_380 + pFile_380[0x25]),
-           (uint32_t)pFile_380 + pFile_380[0x26],
+    obj00 = SetObj00(
+           (cModelData *)((char *)pFile + pFile[0x25]),
+           (uint32_t)pFile + pFile[0x26],
            &pos,
            &ang);
-    a1->pAnchor_56C = v2;
-    OyaSetObj00(v2, a1, 0);
+    pEm->pAnchor_56C = obj00;
+    OyaSetObj00(obj00, pEm, 0);
   }
 }
 
@@ -2146,8 +2174,9 @@ void __usercall pl0fSetAnchor(cPl0f *a1@<esi>)
 // FO: 0x004ECAC0 | RVA: 0x004ED6C0 | VA: 0x008ED6C0 | address: VERIFIED
 // 1.1.0 FO: 0x004EDD30 | RVA: 0x004EE930 | VA: 0x008EE930 | code: same
 // called by: cPl0f::setBossStart
+// call: void __usercall pl0fSetAnchorEm2f(cPl0f *result@<eax>)
 //======================================================================
-void __usercall pl0fSetAnchorEm2f(cPl0f *result@<eax>)
+void pl0fSetAnchorEm2f(cPl0f *result)
 {
   if ( result->pBoss_418 )
   {
@@ -2170,25 +2199,26 @@ void __usercall pl0fSetAnchorEm2f(cPl0f *result@<eax>)
 // 1.1.0 FO: 0x004EDDD0 | RVA: 0x004EE9D0 | VA: 0x008EE9D0 | code: same
 // GameCube name: pl0fSetAnchorEm2f
 // called by: PlBoatMove_pl0f
+// call: void __usercall pl0fSetAnchorEm2f_0(cPlayer *a1@<esi>)
 //======================================================================
-void __usercall pl0fSetAnchorEm2f_0(cPlayer *a1@<esi>)
+void pl0fSetAnchorEm2f_0(cPlayer *Core_pEm)
 {
-  cPl0f *m_pBoat_55C; // edi
-  cEm *pBoss_418; // eax
-  uint32_t flag_3D0; // ecx
-  double v4; // st6
-  float v5; // [esp+Ch] [ebp-4h]
+  cPl0f *pBoat;
+  cEm *pBoss;
+  uint32_t flag;
+  double v4;
+  float v5;
 
-  m_pBoat_55C = a1->m_pBoat_55C;
-  if ( m_pBoat_55C )
+  pBoat = Core_pEm->m_pBoat_55C;
+  if ( pBoat )
   {
-    pBoss_418 = m_pBoat_55C->pBoss_418;
-    if ( !pBoss_418 )
+    pBoss = pBoat->pBoss_418;
+    if ( !pBoss )
       goto LABEL_8;
-    flag_3D0 = pBoss_418->flag_3D0;
-    if ( (flag_3D0 & 0x20) == 0 || (flag_3D0 & 4) == 0 )
+    flag = pBoss->flag_3D0;
+    if ( (flag & 0x20) == 0 || (flag & 4) == 0 )
       goto LABEL_8;
-    v5 = Muku(&a1->pos_94, &pBoss_418->pos_94, a1->ang_A0.y, 3.1415927);
+    v5 = Muku(&Core_pEm->pos_94, &pBoss->pos_94, Core_pEm->ang_A0.y, 3.1415927);
     v4 = v5;
     if ( v5 < 0.0 )
       v5 = -v4;
@@ -2196,31 +2226,31 @@ void __usercall pl0fSetAnchorEm2f_0(cPlayer *a1@<esi>)
     {
       if ( v4 >= 0.0 )
       {
-        if ( m_pBoat_55C->Cursor_type_477 != 2 )
+        if ( pBoat->Cursor_type_477 != 2 )
         {
-          EffectEspDelete(ESP_CORE_FLAG_NONE, 0x36u, a1, 0);
-          EffectEspgenDelete(ESP_CORE_FLAG_NONE, 0x36u, a1);
-          EffectEfmDelete(ESP_CORE_FLAG_NONE, 0x36u, a1);
-          m_pBoat_55C->Cursor_type_477 = 2;
-          EstSet_0(0, 0xFFFFFFFF, 0, 0, 0xFu, 0x1Eu, ESP_CORE_FLAG_NONE, 0x36u, a1, 0);
+          EffectEspDelete(ESP_CORE_FLAG_NONE, 0x36u, Core_pEm, 0);
+          EffectEspgenDelete(ESP_CORE_FLAG_NONE, 0x36u, Core_pEm);
+          EffectEfmDelete(ESP_CORE_FLAG_NONE, 0x36u, Core_pEm);
+          pBoat->Cursor_type_477 = 2;
+          EstSet_0(0, 0xFFFFFFFF, 0, 0, 0xFu, 0x1Eu, ESP_CORE_FLAG_NONE, 0x36u, Core_pEm, 0);
         }
       }
-      else if ( m_pBoat_55C->Cursor_type_477 != 1 )
+      else if ( pBoat->Cursor_type_477 != 1 )
       {
-        EffectEspDelete(ESP_CORE_FLAG_NONE, 0x36u, a1, 0);
-        EffectEspgenDelete(ESP_CORE_FLAG_NONE, 0x36u, a1);
-        EffectEfmDelete(ESP_CORE_FLAG_NONE, 0x36u, a1);
-        m_pBoat_55C->Cursor_type_477 = 1;
-        EstSet_0(0, 0xFFFFFFFF, 0, 0, 0xFu, 0x1Fu, ESP_CORE_FLAG_NONE, 0x36u, a1, 0);
+        EffectEspDelete(ESP_CORE_FLAG_NONE, 0x36u, Core_pEm, 0);
+        EffectEspgenDelete(ESP_CORE_FLAG_NONE, 0x36u, Core_pEm);
+        EffectEfmDelete(ESP_CORE_FLAG_NONE, 0x36u, Core_pEm);
+        pBoat->Cursor_type_477 = 1;
+        EstSet_0(0, 0xFFFFFFFF, 0, 0, 0xFu, 0x1Fu, ESP_CORE_FLAG_NONE, 0x36u, Core_pEm, 0);
       }
     }
     else
     {
 LABEL_8:
-      EffectEspDelete(ESP_CORE_FLAG_NONE, 0x36u, a1, 0);
-      EffectEspgenDelete(ESP_CORE_FLAG_NONE, 0x36u, a1);
-      EffectEfmDelete(ESP_CORE_FLAG_NONE, 0x36u, a1);
-      m_pBoat_55C->Cursor_type_477 = 0;
+      EffectEspDelete(ESP_CORE_FLAG_NONE, 0x36u, Core_pEm, 0);
+      EffectEspgenDelete(ESP_CORE_FLAG_NONE, 0x36u, Core_pEm);
+      EffectEfmDelete(ESP_CORE_FLAG_NONE, 0x36u, Core_pEm);
+      pBoat->Cursor_type_477 = 0;
     }
   }
 }
@@ -2231,58 +2261,58 @@ LABEL_8:
 // 1.1.0 FO: 0x004EDF70 | RVA: 0x004EEB70 | VA: 0x008EEB70 | code: same
 // address taken by: pl0fActGetOff, pl0f_R1_R10dIn, pl0f_R1_R10eIn, pl0f_R1_R10eIn2
 //======================================================================
-void __cdecl subBoatGetoff()
+void subBoatGetoff()
 {
-  cSubChar *v0; // esi
-  char *pFile_380; // ecx
-  int r_no_2_FE; // eax
-  int m_Work0_574; // eax
-  void *pFile2_384; // ecx
-  float v5; // [esp+Ch] [ebp-4h]
+  cSubChar *partner;
+  char *pFile;
+  int r_no_2;
+  int Work0;
+  void *pFile2;
+  float v5;
 
-  v0 = pSUB;
-  pFile_380 = (char *)pSUB->pEmCatch_3C0->pFile_380;
-  r_no_2_FE = pSUB->r_no_2_FE;
+  partner = pSUB;
+  pFile = (char *)pSUB->pEmCatch_3C0->pFile_380;
+  r_no_2 = pSUB->r_no_2_FE;
   pSUB->Motion_1D8.Mot_flag_44 &= ~0x40000000u;
-  v0->pFile_380 = pFile_380;
-  v0->m_DmgInfo_328.m_Timer_5 = 0x1E;
-  if ( r_no_2_FE )
+  partner->pFile_380 = pFile;
+  partner->m_DmgInfo_328.m_Timer_5 = 0x1E;
+  if ( r_no_2 )
   {
-    if ( r_no_2_FE != 1 )
+    if ( r_no_2 != 1 )
       goto LABEL_10;
   }
   else
   {
     MotionSetCore(
-      v0,
-      &v0->Motion_1D8,
-      (uint16_t *)&pFile_380[*((_DWORD *)pFile_380 + 0x2D)],
+      partner,
+      &partner->Motion_1D8,
+      (uint16_t *)&pFile[*((uint32_t *)pFile + 0x2D)],
       0,
       5u,
       (MOTION_FLAGS_mb)5u,
       0.0,
       0);
-    v0->fWork0_564 = 100.0;
-    ++v0->r_no_2_FE;
-    v0->m_Work0_574 = 0x14;
+    partner->fWork0_564 = 100.0;
+    ++partner->r_no_2_FE;
+    partner->m_Work0_574 = 0x14;
   }
-  m_Work0_574 = v0->m_Work0_574;
-  if ( m_Work0_574 )
+  Work0 = partner->m_Work0_574;
+  if ( Work0 )
   {
-    v0->m_Work0_574 = m_Work0_574 - 1;
+    partner->m_Work0_574 = Work0 - 1;
   }
   else
   {
-    v5 = v0->fWork0_564 * 0.1000000014901161;
-    v0->pos_94.y = v5 + v0->pos_94.y;
-    v0->fWork0_564 = v0->fWork0_564 - v5;
+    v5 = partner->fWork0_564 * 0.1000000014901161;
+    partner->pos_94.y = v5 + partner->pos_94.y;
+    partner->fWork0_564 = partner->fWork0_564 - v5;
   }
-  if ( MotionMove(v0, 0) )
+  if ( MotionMove(partner, 0) )
     EndSubDamage();
 LABEL_10:
-  pFile2_384 = v0->pFile2_384;
-  v0->Motion_1D8.Mot_flag_44 &= ~0x40000000u;
-  v0->pFile_380 = pFile2_384;
+  pFile2 = partner->pFile2_384;
+  partner->Motion_1D8.Mot_flag_44 &= ~0x40000000u;
+  partner->pFile_380 = pFile2;
 }
 
 //======================================================================
@@ -2290,12 +2320,13 @@ LABEL_10:
 // FO: 0x004ECE40 | RVA: 0x004EDA40 | VA: 0x008EDA40 | address: VERIFIED
 // 1.1.0 FO: 0x004EE0B0 | RVA: 0x004EECB0 | VA: 0x008EECB0 | code: same
 // called by: pl0f_plboat_R2_Getoff, subBoatR10dIn, subBoatR10eIn, subBoatR10eIn2, subBoatRide_pl0f
+// call: void __usercall subOnBoat(float *a1@<esi>, float *a2)
 //======================================================================
-void __usercall subOnBoat(float *a1@<esi>, float *a2)
+void subOnBoat(float *a1, float *a2)
 {
-  float v2; // [esp+Ch] [ebp-44h]
-  Vec src; // [esp+10h] [ebp-40h] BYREF
-  float m[3][4]; // [esp+1Ch] [ebp-34h] BYREF
+  float v2;
+  Vec src;
+  float m[3][4];
 
   src.x = 0.0;
   src.y = 0.0;
@@ -2311,7 +2342,7 @@ void __usercall subOnBoat(float *a1@<esi>, float *a2)
   v2 = a1[0x29] + 3.141592741012573;
   a1[0x29] = v2;
   a1[0x29] = LIMIT_ANGLE(v2);
-  *((_DWORD *)a1 + 0x87) |= 0x40000000u;
+  *((uint32_t *)a1 + 0x87) |= 0x40000000u;
 }
 
 //======================================================================
@@ -2319,10 +2350,11 @@ void __usercall subOnBoat(float *a1@<esi>, float *a2)
 // FO: 0x004ECF60 | RVA: 0x004EDB60 | VA: 0x008EDB60 | address: VERIFIED
 // 1.1.0 FO: 0x004EE1D0 | RVA: 0x004EEDD0 | VA: 0x008EEDD0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-char __thiscall cPl0f::stopEngine(cPl0f *this)
+char cPl0f::stopEngine(cPl0f *this)
 {
-  char result; // al
+  char result;
 
   SndStop(this->Seid_engine_470, 0);
   result = pl0f_se_loop;
@@ -2340,27 +2372,25 @@ char __thiscall cPl0f::stopEngine(cPl0f *this)
 // 1.1.0 FO: 0x004EE210 | RVA: 0x004EEE10 | VA: 0x008EEE10 | code: same
 // called by: pl0f_plboat_R2_SpearSet, pl0f_plboat_R2_SpearSet2, pl0f_plboat_R2_SpearThrow2
 //======================================================================
-void __cdecl hit_laser_point(cPlayer *a1)
+void hit_laser_point(cPlayer *player)
 {
-  cParts *PartsPtr; // eax
-  float v2; // [esp+0h] [ebp-20h]
-  Vec v3; // [esp+4h] [ebp-1Ch] BYREF
-  Vec src; // [esp+10h] [ebp-10h] BYREF
+  cParts *PartsPtr;
+  float v2;
+  Vec vec2;
+  Vec src;
 
   src.x = -70.0;
   src.y = -30.0;
   src.z = -500.0;
-  PartsPtr = cModel::getPartsPtr(a1, 0xA);
+  PartsPtr = cModel::getPartsPtr(player, 0xA);
   PSMTXMultVec(PartsPtr->mat_C, &src, &src);
-  if ( WPadMode == 1 && GetPlWepWiiSightPos(&v3, pPL, pG->weapon_no_4FC0, 0xA, 1, 0) )
+  if ( WPadMode == 1 && GetPlWepWiiSightPos(&vec2, pPL, pG->weapon_no_4FC0, 0xA, 1, 0) )
   {
-    v2 = (v3.y - src.y) * (v3.y - src.y) + (v3.x - src.x) * (v3.x - src.x) + (v3.z - src.z) * (v3.z - src.z);
+    v2 = (vec2.y - src.y) * (vec2.y - src.y) + (vec2.x - src.x) * (vec2.x - src.x) + (vec2.z - src.z) * (vec2.z - src.z);
     if ( v2 > 1000000.0 )
       WPadAimStatus = 2;
   }
 }
-// E224B0: using guessed type int WPadMode;
-// E22898: using guessed type int WPadAimStatus;
 
 //======================================================================
 // pl0f_R0_Init
@@ -2368,167 +2398,167 @@ void __cdecl hit_laser_point(cPlayer *a1)
 // 1.1.0 FO: 0x004EE310 | RVA: 0x004EEF10 | VA: 0x008EEF10 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pl0f_R0_Init(cPl0f *a1)
+void pl0f_R0_Init(cPl0f *pl0f)
 {
-  double v1; // st7
-  unsigned int v2; // ecx
-  int v3; // eax
-  Vec *p_Spd_28; // edi
-  float *p_y; // ebx
-  double v6; // st4
-  double v7; // st6
-  double v8; // st4
-  double v9; // st5
-  double v10; // st6
-  bool v11; // zf
-  cLight *Back_1; // eax
-  WORD curRoomId_4FAC; // ax
-  int v14; // [esp+10h] [ebp-34h]
-  unsigned int v15; // [esp+14h] [ebp-30h]
-  float *v16; // [esp+18h] [ebp-2Ch]
-  int v17; // [esp+1Ch] [ebp-28h]
-  float src; // [esp+20h] [ebp-24h]
-  float v19; // [esp+20h] [ebp-24h]
-  int v20; // [esp+24h] [ebp-20h]
-  Vec a4; // [esp+28h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+34h] [ebp-10h] BYREF
+  double v1;
+  uint32_t v2;
+  int v3;
+  Vec *p_Spd;
+  float *p_y;
+  double v6;
+  double v7;
+  double v8;
+  double v9;
+  double v10;
+  bool flag;
+  cLight *Back_1;
+  WORD curRoomId;
+  int v14;
+  uint32_t v15;
+  float *v16;
+  int v17;
+  float src;
+  float sqrtfRet;
+  int v20;
+  Vec vec2;
+  Vec vec3;
 
   cModel::modelInit(
-    a1,
-    (cModelData *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 5)),
-    (uint32_t)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 6));
-  a1->be_flag_4 &= ~0x10u;
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 2000.0;
-  a5.y = 2000.0;
-  a5.z = 2000.0;
-  a1->ot_type_12F = 0;
-  cLightInfo::init2(&a1->LightInfo_164, 0, 1, &a4, &a5, 4u);
-  a1->target_offset0_388.x = 0.0;
-  a1->target_offset0_388.y = 0.0;
-  a1->target_offset0_388.z = 0.0;
-  a1->target_parts0_394 = 0;
-  a1->target_offset1_3F8.x = 0.0;
-  a1->target_parts1_404 = 0;
-  a1->target_offset1_3F8.y = 0.0;
-  a1->target_offset1_3F8.z = 0.0;
-  cEm::setStatus(a1, EM_STATUS_IK_OFF);
-  a1->atari_2B4.m_flag_1A &= 0xFCFFu;
-  cAtariInfo::setPriority(&a1->atari_2B4, PRI_LV1);
-  cEm::setStatus(a1, EM_STATUS_LOCKOFF);
-  EspDataLoad((uint32_t)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 4), 0xFu, ESP_DATALOAD_MULTI_OK);
+    pl0f,
+    (cModelData *)((char *)pl0f->pFile_380 + *((uint32_t *)pl0f->pFile_380 + 5)),
+    (uint32_t)pl0f->pFile_380 + *((uint32_t *)pl0f->pFile_380 + 6));
+  pl0f->be_flag_4 &= ~0x10u;
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 2000.0;
+  vec3.y = 2000.0;
+  vec3.z = 2000.0;
+  pl0f->ot_type_12F = 0;
+  cLightInfo::init2(&pl0f->LightInfo_164, 0, 1, &vec2, &vec3, 4u);
+  pl0f->target_offset0_388.x = 0.0;
+  pl0f->target_offset0_388.y = 0.0;
+  pl0f->target_offset0_388.z = 0.0;
+  pl0f->target_parts0_394 = 0;
+  pl0f->target_offset1_3F8.x = 0.0;
+  pl0f->target_parts1_404 = 0;
+  pl0f->target_offset1_3F8.y = 0.0;
+  pl0f->target_offset1_3F8.z = 0.0;
+  cEm::setStatus(pl0f, EM_STATUS_IK_OFF);
+  pl0f->atari_2B4.m_flag_1A &= 0xFCFFu;
+  cAtariInfo::setPriority(&pl0f->atari_2B4, PRI_LV1);
+  cEm::setStatus(pl0f, EM_STATUS_LOCKOFF);
+  EspDataLoad((uint32_t)pl0f->pFile_380 + *((uint32_t *)pl0f->pFile_380 + 4), 0xFu, ESP_DATALOAD_MULTI_OK);
   v1 = 0.0;
-  a1->Boat_ctrl_570[0].Ofs_4.x = 0.0;
+  pl0f->Boat_ctrl_570[0].Ofs_4.x = 0.0;
   v2 = 1;
-  a1->Boat_ctrl_570[0].Ofs_4.y = 0.0;
+  pl0f->Boat_ctrl_570[0].Ofs_4.y = 0.0;
   v3 = 0x40;
-  a1->Boat_ctrl_570[0].Ofs_4.z = 2500.0;
+  pl0f->Boat_ctrl_570[0].Ofs_4.z = 2500.0;
   v17 = 1;
   v20 = 0x40;
-  p_Spd_28 = &a1->Boat_ctrl_570[0].Spd_28;
-  a1->Boat_ctrl_570[1].Ofs_4.x = 0.0;
+  p_Spd = &pl0f->Boat_ctrl_570[0].Spd_28;
+  pl0f->Boat_ctrl_570[1].Ofs_4.x = 0.0;
   v14 = 2;
-  a1->Boat_ctrl_570[1].Ofs_4.y = 0.0;
-  a1->Boat_ctrl_570[1].Ofs_4.z = -1500.0;
+  pl0f->Boat_ctrl_570[1].Ofs_4.y = 0.0;
+  pl0f->Boat_ctrl_570[1].Ofs_4.z = -1500.0;
   while ( 1 )
   {
-    *(float *)((char *)&p_Spd_28[0xFFFFFFFD].x + v3) = v1;
-    p_Spd_28[2].x = 25000.0;
-    p_Spd_28->x = v1;
-    p_Spd_28->y = v1;
-    p_Spd_28->z = v1;
+    *(float *)((char *)&p_Spd[-3].x + v3) = v1;
+    p_Spd[2].x = 25000.0;
+    p_Spd->x = v1;
+    p_Spd->y = v1;
+    p_Spd->z = v1;
     if ( v2 < 2 )
     {
-      v16 = (float *)((char *)&p_Spd_28[0xFFFFFFFE] + v3 - 8);
-      p_y = &p_Spd_28[3].y;
+      v16 = (float *)((char *)&p_Spd[-2] + v3 - 8);
+      p_y = &p_Spd[3].y;
       v15 = 2 - v2;
       do
       {
-        v6 = p_Spd_28[0xFFFFFFFD].x - *p_y;
+        v6 = p_Spd[-3].x - *p_y;
         v7 = v6 * v6;
-        v8 = p_Spd_28[0xFFFFFFFD].y - p_y[1];
+        v8 = p_Spd[-3].y - p_y[1];
         v9 = v7;
-        v10 = p_Spd_28[0xFFFFFFFD].z - p_y[2];
+        v10 = p_Spd[-3].z - p_y[2];
         src = v8 * v8 + v9 + v10 * v10;
-        v19 = SQRTF(src);
-        *v16 = v19;
-        *(float *)((char *)p_y + v20) = v19;
+        sqrtfRet = SQRTF(src);
+        *v16 = sqrtfRet;
+        *(float *)((char *)p_y + v20) = sqrtfRet;
         p_y += 0x13;
-        v11 = v15-- == 1;
+        flag = v15-- == 1;
         ++v16;
       }
-      while ( !v11 );
+      while ( !flag );
       v1 = 0.0;
       v3 = v20;
       v2 = v17;
     }
     ++v2;
-    p_Spd_28 = (Vec *)((char *)p_Spd_28 + 0x4C);
-    v11 = v14-- == 1;
+    p_Spd = (Vec *)((char *)p_Spd + 0x4C);
+    flag = v14-- == 1;
     v20 = v3 + 4;
     v17 = v2;
-    if ( v11 )
+    if ( flag )
       break;
     v3 += 4;
   }
-  a1->Roll_rot_450 = v1;
-  a1->Be_flg_408 = 0;
-  a1->Bank_rot_454 = v1;
-  a1->Roll_sin_448 = v1;
-  a1->Bank_sin_44C = v1;
-  a1->Vib_sin_458 = v1;
-  a1->Ripple_wait_46C = 29.0;
-  a1->Ripple_wait_46C = 1.0 - pG->deltaTime_70 + 29.0;
-  a1->Tiller_4F4 = 0;
-  *(_WORD *)&a1->First_camck_475 = 0;
-  a1->Vib_spd_41C.x = v1;
-  a1->Cursor_type_477 = 0;
-  a1->Vib_spd_41C.y = v1;
-  a1->Seid_engine_470 = 0;
-  a1->Vib_spd_41C.z = v1;
-  a1->Vib_rot_428.x = v1;
-  a1->Vib_rot_428.y = v1;
-  a1->Vib_rot_428.z = v1;
-  if ( (a1->flag_3D0 & 0x80000000) != 0 )
+  pl0f->Roll_rot_450 = v1;
+  pl0f->Be_flg_408 = 0;
+  pl0f->Bank_rot_454 = v1;
+  pl0f->Roll_sin_448 = v1;
+  pl0f->Bank_sin_44C = v1;
+  pl0f->Vib_sin_458 = v1;
+  pl0f->Ripple_wait_46C = 29.0;
+  pl0f->Ripple_wait_46C = 1.0 - pG->deltaTime_70 + 29.0;
+  pl0f->Tiller_4F4 = 0;
+  *(uint16_t *)&pl0f->First_camck_475 = 0;
+  pl0f->Vib_spd_41C.x = v1;
+  pl0f->Cursor_type_477 = 0;
+  pl0f->Vib_spd_41C.y = v1;
+  pl0f->Seid_engine_470 = 0;
+  pl0f->Vib_spd_41C.z = v1;
+  pl0f->Vib_rot_428.x = v1;
+  pl0f->Vib_rot_428.y = v1;
+  pl0f->Vib_rot_428.z = v1;
+  if ( (pl0f->flag_3D0 & 0x80000000) != 0 )
   {
     Back_1 = cLightMgr::createBack_1(&LightMgr, LIT_TYPE_CORE, 3, 0, 0);
-    cLight::setParent(Back_1, a1);
+    cLight::setParent(Back_1, pl0f);
   }
-  a1->EffKindId_474 = EspPullCoreKind();
-  curRoomId_4FAC = pG->curRoomId_4FAC;
-  if ( curRoomId_4FAC != 0x10D && curRoomId_4FAC != 0x10E )
-    EstSet_0(a1, 0xFFFFFFFF, 0, 0, 0xFu, 0xFu, ESP_CORE_FLAG_NO_DELETE, 0, a1, 0);
-  pl0fSetAnchor(a1);
-  pl0fLongRopeSet(a1);
-  switch ( a1->type_101 )
+  pl0f->EffKindId_474 = EspPullCoreKind();
+  curRoomId = pG->curRoomId_4FAC;
+  if ( curRoomId != ROOM_R10D && curRoomId != ROOM_R10E )
+    EstSet_0(pl0f, 0xFFFFFFFF, 0, 0, 0xFu, 0xFu, ESP_CORE_FLAG_NO_DELETE, 0, pl0f, 0);
+  pl0fSetAnchor(pl0f);
+  pl0fLongRopeSet(pl0f);
+  switch ( pl0f->type_101 )
   {
-    case 1u:
-      *(_DWORD *)&a1->r_no_0_FC = 0x801;
+    case 1:
+      *(uint32_t *)&pl0f->r_no_0_FC = 0x801;
       break;
-    case 2u:
-      *(_DWORD *)&a1->r_no_0_FC = 0xA01;
+    case 2:
+      *(uint32_t *)&pl0f->r_no_0_FC = 0xA01;
       break;
-    case 3u:
-      a1->type_101 = 2;
+    case 3:
+      pl0f->type_101 = 2;
       goto LABEL_17;
-    case 4u:
-      *(_DWORD *)&a1->r_no_0_FC = 0xC01;
+    case 4:
+      *(uint32_t *)&pl0f->r_no_0_FC = 0xC01;
       break;
-    case 5u:
-      a1->type_101 = 4;
-      *(_DWORD *)&a1->r_no_0_FC = 1;
+    case 5:
+      pl0f->type_101 = 4;
+      *(uint32_t *)&pl0f->r_no_0_FC = 1;
       break;
     default:
-      if ( a1->set_395 == 1 )
-        *(_DWORD *)&a1->r_no_0_FC = 0x201;
+      if ( pl0f->set_395 == 1 )
+        *(uint32_t *)&pl0f->r_no_0_FC = 0x201;
       else
 LABEL_17:
-        *(_DWORD *)&a1->r_no_0_FC = 1;
+        *(uint32_t *)&pl0f->r_no_0_FC = 1;
       break;
   }
-  pl0f_R0_Move(a1);
+  pl0f_R0_Move(pl0f);
 }
 
 //======================================================================
@@ -2536,69 +2566,70 @@ LABEL_17:
 // FO: 0x004ED500 | RVA: 0x004EE100 | VA: 0x008EE100 | address: VERIFIED
 // 1.1.0 FO: 0x004EE770 | RVA: 0x004EF370 | VA: 0x008EF370 | code: same
 // called by: pl0f_R1_BossGuard, pl0f_R1_BossMove, pl0f_R1_Drop, pl0f_R1_Guard, pl0f_R1_R10dIn, pl0f_R1_R10dOut, pl0f_R1_R10eIn, pl0f_R1_R10eIn2 (+6 more)
+// call: __thiscall
 //======================================================================
-cParts *__thiscall pl0fBoatControl(cPl0f *this)
+cParts *pl0fBoatControl(cPl0f *this)
 {
-  cPl0f *v1; // edi
-  Vec *p_Pos_10; // esi
-  float y; // edx
-  float z; // eax
-  double v5; // st7
-  Vec *v6; // ebx
-  double v7; // st7
-  unsigned int v8; // esi
-  float *p_y; // ebx
-  Vec *v10; // edi
-  double v11; // st7
-  long double v12; // st7
-  cPl0f *v13; // esi
-  Vec *p_Spd_28; // edi
-  float v15; // eax
-  float v16; // ecx
-  cPlayer *v17; // edi
-  cParts *result; // eax
-  double v19; // st7
-  float scale; // [esp+0h] [ebp-70h]
-  Vec *a; // [esp+10h] [ebp-60h]
-  int v22; // [esp+14h] [ebp-5Ch]
-  int v23; // [esp+14h] [ebp-5Ch]
-  float v25; // [esp+18h] [ebp-58h]
-  float v26; // [esp+18h] [ebp-58h]
-  float v27; // [esp+1Ch] [ebp-54h]
-  float v28; // [esp+1Ch] [ebp-54h]
-  float v29; // [esp+1Ch] [ebp-54h]
-  float v30; // [esp+1Ch] [ebp-54h]
-  float v31; // [esp+1Ch] [ebp-54h]
-  float v32; // [esp+20h] [ebp-50h]
-  int v33; // [esp+20h] [ebp-50h]
-  int v34; // [esp+20h] [ebp-50h]
-  float v35; // [esp+20h] [ebp-50h]
-  float v36; // [esp+20h] [ebp-50h]
-  float v37; // [esp+20h] [ebp-50h]
-  Vec b; // [esp+24h] [ebp-4Ch] BYREF
-  Vec v; // [esp+30h] [ebp-40h] BYREF
-  float m[3][4]; // [esp+3Ch] [ebp-34h] BYREF
+  cPl0f *pl0f;
+  Vec *p_Pos;
+  float y;
+  float z;
+  double v5;
+  Vec *ab;
+  double v7;
+  uint32_t v8;
+  float *p_y;
+  Vec *ab2;
+  double v11;
+  long double v12;
+  cPl0f *pl0f2;
+  Vec *p_Spd;
+  float v15;
+  float v16;
+  cPlayer *player;
+  cParts *result;
+  double v19;
+  float scale;
+  Vec *a;
+  int v22;
+  int v23;
+  float powRet;
+  float scale2;
+  float v27;
+  float pSVECMagRet;
+  float v29;
+  float v30;
+  float powRet2;
+  float v32;
+  int v33;
+  int v34;
+  float atan2fRet;
+  float pow2;
+  float pow3;
+  Vec b;
+  Vec v;
+  float m[3][4];
 
-  v1 = this;
+  pl0f = this;
   PSMTXRotRad(m, 0x79, this->ang_A0.y);
-  TransMatrix(m, &v1->pos_94);
-  p_Pos_10 = &v1->Boat_ctrl_570[0].Pos_10;
+  TransMatrix(m, &pl0f->pos_94);
+  p_Pos = &pl0f->Boat_ctrl_570[0].Pos_10;
   v22 = 2;
   do
   {
-    PSMTXMultVec(m, p_Pos_10 + 0xFFFFFFFF, p_Pos_10);
-    y = p_Pos_10->y;
-    z = p_Pos_10->z;
-    p_Pos_10[1].x = p_Pos_10->x;
-    p_Pos_10[1].y = y;
-    p_Pos_10[1].z = z;
-    PSVECScale(p_Pos_10 + 2, &b, pG->deltaTime_70);
-    PSVECAdd(p_Pos_10, &b, p_Pos_10);
-    if ( LODWORD(p_Pos_10[0xFFFFFFFE].z) )
+    PSMTXMultVec(m, p_Pos + 0xFFFFFFFF, p_Pos);
+    y = p_Pos->y;
+    z = p_Pos->z;
+    p_Pos[1].x = p_Pos->x;
+    p_Pos[1].y = y;
+    p_Pos[1].z = z;
+    PSVECScale(p_Pos + 2, &b, pG->deltaTime_70);
+    PSVECAdd(p_Pos, &b, p_Pos);
+    if ( LODWORD(p_Pos[-2].z) )
     {
-      PSVECSubtract(p_Pos_10, p_Pos_10 + 3, &v);
+      PSVECSubtract(p_Pos, p_Pos + 3, &v);
       v32 = v.z * v.z + v.x * v.x;
-      if ( v32 > p_Pos_10[4].x * p_Pos_10[4].x )
+      if ( v32 > p_Pos[4].x * p_Pos[4].x )
       {
         if ( 0.0 == v.x && 0.0 == v.y && (v5 = 0.0, 0.0 == v.z) )
         {
@@ -2611,27 +2642,27 @@ cParts *__thiscall pl0fBoatControl(cPl0f *this)
           v5 = 0.0;
         }
         v.y = v5;
-        PSVECScale(&v, &v, p_Pos_10[4].x);
-        PSVECAdd(p_Pos_10 + 3, &v, p_Pos_10);
+        PSVECScale(&v, &v, p_Pos[4].x);
+        PSVECAdd(p_Pos + 3, &v, p_Pos);
       }
     }
-    p_Pos_10 = (Vec *)((char *)p_Pos_10 + 0x4C);
+    p_Pos = (Vec *)((char *)p_Pos + 0x4C);
     --v22;
   }
   while ( v22 );
   v33 = 4;
   while ( 1 )
   {
-    v6 = &v1->Boat_ctrl_570[0].Pos_10;
+    ab = &pl0f->Boat_ctrl_570[0].Pos_10;
     v23 = 0;
-    a = &v1->Boat_ctrl_570[0].Pos_10;
+    a = &pl0f->Boat_ctrl_570[0].Pos_10;
     while ( 1 )
     {
-      if ( LODWORD(v6[0xFFFFFFFE].z) )
+      if ( LODWORD(ab[-2].z) )
       {
-        PSVECSubtract(v6, v6 + 3, &v);
+        PSVECSubtract(ab, ab + 3, &v);
         v27 = v.z * v.z + v.x * v.x;
-        if ( v27 > v6[4].x * v6[4].x )
+        if ( v27 > ab[4].x * ab[4].x )
         {
           if ( 0.0 == v.x && 0.0 == v.y && (v7 = 0.0, 0.0 == v.z) )
           {
@@ -2644,177 +2675,177 @@ cParts *__thiscall pl0fBoatControl(cPl0f *this)
             v7 = 0.0;
           }
           v.y = v7;
-          PSVECScale(&v, &v, v6[4].x);
-          PSVECAdd(v6 + 3, &v, v6);
+          PSVECScale(&v, &v, ab[4].x);
+          PSVECAdd(ab + 3, &v, ab);
         }
       }
       v8 = 0;
-      p_y = &v6[4].y;
-      v10 = &v1->Boat_ctrl_570[0].Pos_10;
+      p_y = &ab[4].y;
+      ab2 = &pl0f->Boat_ctrl_570[0].Pos_10;
       do
       {
         if ( v23 != v8 )
         {
-          PSVECSubtract(v10, a, &v);
-          v28 = PSVECMag(&v);
-          v11 = v28;
-          v29 = (*p_y - v28) * 0.5;
+          PSVECSubtract(ab2, a, &v);
+          pSVECMagRet = PSVECMag(&v);
+          v11 = pSVECMagRet;
+          v29 = (*p_y - pSVECMagRet) * 0.5;
           v30 = 1.0 / v11 * v29;
           v12 = v30;
           if ( v30 > 0.0001 )
           {
-            v31 = pow(v12, pG->deltaTime_70);
-            v12 = v31;
+            powRet2 = pow(v12, pG->deltaTime_70);
+            v12 = powRet2;
           }
           scale = v12;
           PSVECScale(&v, &v, scale);
-          PSVECAdd(v10, &v, v10);
+          PSVECAdd(ab2, &v, ab2);
           PSVECSubtract(a, &v, a);
         }
         ++v8;
         ++p_y;
-        v10 = (Vec *)((char *)v10 + 0x4C);
+        ab2 = (Vec *)((char *)ab2 + 0x4C);
       }
       while ( v8 < 2 );
       a = (Vec *)((char *)a + 0x4C);
-      if ( (unsigned int)++v23 >= 2 )
+      if ( (uint32_t)++v23 >= 2 )
         break;
-      v6 = a;
-      v1 = this;
+      ab = a;
+      pl0f = this;
     }
     if ( !--v33 )
       break;
-    v1 = this;
+    pl0f = this;
   }
-  v13 = this;
-  p_Spd_28 = &this->Boat_ctrl_570[0].Spd_28;
+  pl0f2 = this;
+  p_Spd = &this->Boat_ctrl_570[0].Spd_28;
   v34 = 2;
   do
   {
-    p_Spd_28[0xFFFFFFFC].z = 0.0;
-    PSVECSubtract(p_Spd_28 + 0xFFFFFFFE, &p_Spd_28[0xFFFFFFFF], p_Spd_28);
-    v25 = pow(flt_8284EC, pG->deltaTime_70);
-    v26 = v25 / pG->deltaTime_70;
-    PSVECScale(p_Spd_28, p_Spd_28, v26);
-    p_Spd_28 = (Vec *)((char *)p_Spd_28 + 0x4C);
+    p_Spd[-4].z = 0.0;
+    PSVECSubtract(p_Spd + 0xFFFFFFFE, &p_Spd[-1], p_Spd);
+    powRet = pow(flt_8284EC, pG->deltaTime_70);
+    scale2 = powRet / pG->deltaTime_70;
+    PSVECScale(p_Spd, p_Spd, scale2);
+    p_Spd = (Vec *)((char *)p_Spd + 0x4C);
     --v34;
   }
   while ( v34 );
-  pl0fScrAdjust(v13);
-  PSVECSubtract(&v13->Boat_ctrl_570[0].Pos_10, &v13->Boat_ctrl_570[1].Pos_10, &v);
-  v13->ang_A0.x = 0.0;
-  v35 = atan2f(v.z, v.x);
-  v13->ang_A0.y = v35;
-  RotMatrix(v13->mat_C, &v13->ang_A0);
-  PSVECScale(&v13->Boat_ctrl_570[0].Ofs_4, &v, -1.0);
-  TransMatrix(v13->mat_C, &v13->Boat_ctrl_570[0].Pos_10);
-  PSMTXMultVec(v13->mat_C, &v, &v);
-  TransMatrix(v13->mat_C, &v);
+  pl0fScrAdjust(pl0f2);
+  PSVECSubtract(&pl0f2->Boat_ctrl_570[0].Pos_10, &pl0f2->Boat_ctrl_570[1].Pos_10, &v);
+  pl0f2->ang_A0.x = 0.0;
+  atan2fRet = atan2f(v.z, v.x);
+  pl0f2->ang_A0.y = atan2fRet;
+  RotMatrix(pl0f2->mat_C, &pl0f2->ang_A0);
+  PSVECScale(&pl0f2->Boat_ctrl_570[0].Ofs_4, &v, -1.0);
+  TransMatrix(pl0f2->mat_C, &pl0f2->Boat_ctrl_570[0].Pos_10);
+  PSMTXMultVec(pl0f2->mat_C, &v, &v);
+  TransMatrix(pl0f2->mat_C, &v);
   v15 = v.y;
   v16 = v.z;
-  v13->pos_94.x = v.x;
-  v13->pos_94.y = v15;
-  v13->pos_94.z = v16;
-  pl0fGetBoatDir(v13);
-  pl0fWaterEff(v13);
-  pl0fBoatRoll(v13);
-  if ( v13->Boat_spd_45C > 100.0 )
+  pl0f2->pos_94.x = v.x;
+  pl0f2->pos_94.y = v15;
+  pl0f2->pos_94.z = v16;
+  pl0fGetBoatDir(pl0f2);
+  pl0fWaterEff(pl0f2);
+  pl0fBoatRoll(pl0f2);
+  if ( pl0f2->Boat_spd_45C > 100.0 )
   {
-    v36 = fRand1_1() * 0.300000011920929;
-    AddWaterPower(&v13->Boat_ctrl_570[0].Pos_10, v36);
-    v37 = fRand1_1() * 0.300000011920929;
-    AddWaterPower(&v13->Boat_ctrl_570[1].Pos_10, v37);
+    pow2 = fRand1_1() * 0.300000011920929;
+    AddWaterPower(&pl0f2->Boat_ctrl_570[0].Pos_10, pow2);
+    pow3 = fRand1_1() * 0.300000011920929;
+    AddWaterPower(&pl0f2->Boat_ctrl_570[1].Pos_10, pow3);
   }
-  v17 = pPL;
-  result = cModel::getPartsPtr(v13, 1);
+  player = pPL;
+  result = cModel::getPartsPtr(pl0f2, 1);
   if ( !pPL->r_no_0_FC && pPL->r_no_1_FD == 0xF && pPL->r_no_2_FE == 2 )
-    v19 = v17->m_Blend_550 * -0.003921568859368563 * 0.5235987901687622;
+    v19 = player->m_Blend_550 * -0.003921568859368563 * 0.5235987901687622;
   else
     v19 = result->ang_A0.y * 0.8999999761581421;
   result->ang_A0.y = v19;
   return result;
 }
-// 8284EC: using guessed type float flt_8284EC;
 
 //======================================================================
 // pl0fBossCamMove
 // FO: 0x004EDB30 | RVA: 0x004EE730 | VA: 0x008EE730 | address: VERIFIED
 // 1.1.0 FO: 0x004EEDA0 | RVA: 0x004EF9A0 | VA: 0x008EF9A0 | code: same
 // called by: pl0f_plboat_R2_Guard, pl0f_plboat_R2_Move, pl0f_plboat_R2_SpearSet, pl0f_plboat_R2_SpearSet2, pl0f_plboat_R2_SpearThrow
+// call: __fastcall
 //======================================================================
-void __fastcall pl0fBossCamMove(int a1, cPl0f *edx0)
+void pl0fBossCamMove(int a1, cPl0f *edx0)
 {
-  GLOBAL_WK *v2; // ebx
-  cEm *pBoss_418; // eax
-  double v6; // st7
-  float z; // edx
-  double v8; // st7
-  double v9; // st7
-  double v10; // st7
-  double v11; // st7
-  Vec *v12; // eax
-  float v13; // edx
-  double v14; // st7
-  double v15; // st7
-  float v16; // [esp+18h] [ebp-80h]
-  float v17; // [esp+18h] [ebp-80h]
-  float v18; // [esp+18h] [ebp-80h]
-  float dst_dir; // [esp+18h] [ebp-80h]
-  float v20; // [esp+18h] [ebp-80h]
-  float v21; // [esp+18h] [ebp-80h]
-  float v22; // [esp+18h] [ebp-80h]
-  float v23; // [esp+18h] [ebp-80h]
-  float v24; // [esp+18h] [ebp-80h]
-  float v25; // [esp+18h] [ebp-80h]
-  float v26; // [esp+18h] [ebp-80h]
-  float v27; // [esp+18h] [ebp-80h]
-  float v28; // [esp+18h] [ebp-80h]
-  float v29; // [esp+18h] [ebp-80h]
-  float v30; // [esp+18h] [ebp-80h]
-  float v31; // [esp+18h] [ebp-80h]
-  float v32; // [esp+18h] [ebp-80h]
-  float v33; // [esp+18h] [ebp-80h]
-  float v34; // [esp+18h] [ebp-80h]
-  Vec ab; // [esp+1Ch] [ebp-7Ch] BYREF
-  Vec pos2; // [esp+28h] [ebp-70h] BYREF
-  Vec dst; // [esp+34h] [ebp-64h] BYREF
-  Vec a2; // [esp+40h] [ebp-58h] BYREF
-  Vec a; // [esp+4Ch] [ebp-4Ch] BYREF
-  Vec b; // [esp+58h] [ebp-40h] BYREF
-  float m[3][4]; // [esp+64h] [ebp-34h] BYREF
+  GLOBAL_WK *game;
+  cEm *pBoss;
+  double v6;
+  float z;
+  double v8;
+  double v9;
+  double v10;
+  double v11;
+  Vec *p_Boss_pos;
+  float v13;
+  double v14;
+  double v15;
+  float src2;
+  float sqrtfRet;
+  float atan2fRet;
+  float dst_dir;
+  float src3;
+  float sqrtfRet2;
+  float src4;
+  float sqrtfRet3;
+  float atan2fRet2;
+  float atan2fRet3;
+  float src5;
+  float sqrtfRet4;
+  float src6;
+  float sqrtfRet5;
+  float atan2fRet4;
+  float atan2fRet5;
+  float src7;
+  float sqrtfRet6;
+  float src8;
+  Vec ab;
+  Vec pos2;
+  Vec dst;
+  Vec vec2;
+  Vec a;
+  Vec b;
+  float m[3][4];
 
-  v2 = pG;
-  pBoss_418 = edx0->pBoss_418;
+  game = pG;
+  pBoss = edx0->pBoss_418;
   if ( (pPL->stat_468 & 4) == 0 )
   {
-    if ( pBoss_418 && edx0->Boss_chase_476 )
+    if ( pBoss && edx0->Boss_chase_476 )
     {
       if ( a1 )
       {
         v6 = edx0->pos_94.y + 1300.0;
-        dst.x = pBoss_418->pos_94.x;
-        dst.y = pBoss_418->pos_94.y;
-        z = pBoss_418->pos_94.z;
+        dst.x = pBoss->pos_94.x;
+        dst.y = pBoss->pos_94.y;
+        z = pBoss->pos_94.z;
         dst.y = v6;
         dst.z = z;
         a = *(Vec *)byte_828558;
         PSMTXMultVec(edx0->mat_C, &a, &a);
         PSVECSubtract(&dst, &a, &b);
-        v16 = b.z * b.z + b.x * b.x;
-        v17 = SQRTF(v16);
-        v18 = atan2f(v17, b.y);
-        a2.x = -v18;
+        src2 = b.z * b.z + b.x * b.x;
+        sqrtfRet = SQRTF(src2);
+        atan2fRet = atan2f(sqrtfRet, b.y);
+        vec2.x = -atan2fRet;
         dst_dir = atan2f(b.z, b.x);
-        a2.y = dst_dir;
-        a2.z = 0.0;
-        a2.y = Muku2(edx0->ang_A0.y, dst_dir, 0.78539819) + edx0->ang_A0.y;
-        RotMatrix(m, &a2);
+        vec2.y = dst_dir;
+        vec2.z = 0.0;
+        vec2.y = Muku2(edx0->ang_A0.y, dst_dir, 0.78539819) + edx0->ang_A0.y;
+        RotMatrix(m, &vec2);
         TransMatrix(m, &a);
-        v20 = b.z * b.z + b.x * b.x + b.y * b.y;
-        v21 = SQRTF(v20);
+        src3 = b.z * b.z + b.x * b.x + b.y * b.y;
+        sqrtfRet2 = SQRTF(src3);
         b.x = 0.0;
         b.y = 0.0;
-        b.z = v21;
+        b.z = sqrtfRet2;
         PSMTXMultVec(m, &b, &dst);
         a.y = flt_828554 + a.y;
         PSVECSubtract(&a, &dst, &b);
@@ -2839,23 +2870,23 @@ void __fastcall pl0fBossCamMove(int a1, cPl0f *edx0)
         if ( dst.y < v9 )
           pos2.y = v9;
         PSVECSubtract(&pos2, &a, &b);
-        v22 = b.z * b.z + b.x * b.x;
-        v23 = SQRTF(v22);
-        v24 = atan2f(v23, b.y);
-        a2.x = -v24;
-        v25 = atan2f(b.z, b.x);
-        a2.y = v25;
-        a2.z = 0.0;
+        src4 = b.z * b.z + b.x * b.x;
+        sqrtfRet3 = SQRTF(src4);
+        atan2fRet2 = atan2f(sqrtfRet3, b.y);
+        vec2.x = -atan2fRet2;
+        atan2fRet3 = atan2f(b.z, b.x);
+        vec2.y = atan2fRet3;
+        vec2.z = 0.0;
         v10 = 0.2617994;
-        if ( a2.x > 0.2617994 || (v10 = -0.2617994, a2.x < -0.2617994) )
-          a2.x = v10;
-        RotMatrix(m, &a2);
+        if ( vec2.x > 0.2617994 || (v10 = -0.2617994, vec2.x < -0.2617994) )
+          vec2.x = v10;
+        RotMatrix(m, &vec2);
         TransMatrix(m, &a);
-        v26 = b.z * b.z + b.x * b.x + b.y * b.y;
-        v27 = SQRTF(v26);
+        src5 = b.z * b.z + b.x * b.x + b.y * b.y;
+        sqrtfRet4 = SQRTF(src5);
         b.x = 0.0;
         b.y = 0.0;
-        b.z = v27;
+        b.z = sqrtfRet4;
         PSMTXMultVec(m, &b, &pos2);
         g_plCam.CamPoint_A4.Fovy_1C = g_plCam.CamPoint_A4.Fovy_1C * 0.8999999761581421 + 3.0;
       }
@@ -2865,10 +2896,10 @@ void __fastcall pl0fBossCamMove(int a1, cPl0f *edx0)
         TransMatrix(m, &edx0->pos_94);
         PSMTXMultVec(m, &stru_82853C, &a);
         v11 = edx0->pos_94.y + flt_828538;
-        v12 = &edx0->Boss_pos_478[edx0->Boss_pos_no_4F0];
-        dst.x = v12->x;
-        dst.y = v12->y;
-        v13 = v12->z;
+        p_Boss_pos = &edx0->Boss_pos_478[edx0->Boss_pos_no_4F0];
+        dst.x = p_Boss_pos->x;
+        dst.y = p_Boss_pos->y;
+        v13 = p_Boss_pos->z;
         dst.y = v11;
         dst.z = v13;
         PSVECSubtract(&a, &dst, &b);
@@ -2893,27 +2924,27 @@ void __fastcall pl0fBossCamMove(int a1, cPl0f *edx0)
         pos2 = b;
         g_plCam.CamPoint_A4.Fovy_1C = g_plCam.CamPoint_A4.Fovy_1C * 0.8999999761581421 + 4.0;
         PSVECSubtract(&pos2, &a, &b);
-        v28 = b.z * b.z + b.x * b.x;
-        v29 = SQRTF(v28);
-        v30 = atan2f(v29, b.y);
-        a2.x = -v30;
-        v31 = atan2f(b.z, b.x);
-        a2.y = v31;
-        a2.z = 0.0;
+        src6 = b.z * b.z + b.x * b.x;
+        sqrtfRet5 = SQRTF(src6);
+        atan2fRet4 = atan2f(sqrtfRet5, b.y);
+        vec2.x = -atan2fRet4;
+        atan2fRet5 = atan2f(b.z, b.x);
+        vec2.y = atan2fRet5;
+        vec2.z = 0.0;
         v15 = 0.2617994;
-        if ( a2.x > 0.2617994 || (v15 = -0.2617994, a2.x < -0.2617994) )
-          a2.x = v15;
-        RotMatrix(m, &a2);
+        if ( vec2.x > 0.2617994 || (v15 = -0.2617994, vec2.x < -0.2617994) )
+          vec2.x = v15;
+        RotMatrix(m, &vec2);
         TransMatrix(m, &a);
-        v32 = b.z * b.z + b.x * b.x + b.y * b.y;
-        v33 = SQRTF(v32);
+        src7 = b.z * b.z + b.x * b.x + b.y * b.y;
+        sqrtfRet6 = SQRTF(src7);
         b.x = 0.0;
         b.y = 0.0;
-        b.z = v33;
+        b.z = sqrtfRet6;
         PSMTXMultVec(m, &b, &pos2);
       }
-      PosToPos(&v2->Camera_74.CamPoint_A4.Target_C, &pos2, &g_plCam.CamPoint_A4.Target_C, 0.1);
-      PosToPos(&v2->Camera_74.CamPoint_A4.Campos_0, &a, &g_plCam.CamPoint_A4.Campos_0, 0.5);
+      PosToPos(&game->Camera_74.CamPoint_A4.Target_C, &pos2, &g_plCam.CamPoint_A4.Target_C, 0.1);
+      PosToPos(&game->Camera_74.CamPoint_A4.Campos_0, &a, &g_plCam.CamPoint_A4.Campos_0, 0.5);
     }
     else
     {
@@ -2930,8 +2961,8 @@ void __fastcall pl0fBossCamMove(int a1, cPl0f *edx0)
         PSMTXMultVec(m, &stru_8284F0, &pos2);
       }
       g_plCam.CamPoint_A4.Fovy_1C = g_plCam.CamPoint_A4.Fovy_1C * 0.8999999761581421 + 4.0;
-      PosToPos(&v2->Camera_74.CamPoint_A4.Target_C, &pos2, &g_plCam.CamPoint_A4.Target_C, 0.30000001);
-      PosToPos(&v2->Camera_74.CamPoint_A4.Campos_0, &a, &g_plCam.CamPoint_A4.Campos_0, 0.5);
+      PosToPos(&game->Camera_74.CamPoint_A4.Target_C, &pos2, &g_plCam.CamPoint_A4.Target_C, 0.30000001);
+      PosToPos(&game->Camera_74.CamPoint_A4.Campos_0, &a, &g_plCam.CamPoint_A4.Campos_0, 0.5);
       PSVECSubtract(&g_plCam.CamPoint_A4.Target_C, &g_plCam.CamPoint_A4.Campos_0, &ab);
       if ( 0.0 == ab.x && 0.0 == ab.y && 0.0 == ab.z )
       {
@@ -2950,24 +2981,17 @@ void __fastcall pl0fBossCamMove(int a1, cPl0f *edx0)
     g_plCam.Up_C4.x = 0.0;
     g_plCam.Up_C4.y = 1.0;
     g_plCam.Up_C4.z = 0.0;
-    v34 = (g_plCam.CamPoint_A4.Campos_0.y - g_plCam.CamPoint_A4.Target_C.y)
+    src8 = (g_plCam.CamPoint_A4.Campos_0.y - g_plCam.CamPoint_A4.Target_C.y)
         * (g_plCam.CamPoint_A4.Campos_0.y - g_plCam.CamPoint_A4.Target_C.y)
         + (g_plCam.CamPoint_A4.Campos_0.x - g_plCam.CamPoint_A4.Target_C.x)
         * (g_plCam.CamPoint_A4.Campos_0.x - g_plCam.CamPoint_A4.Target_C.x)
         + (g_plCam.CamPoint_A4.Campos_0.z - g_plCam.CamPoint_A4.Target_C.z)
         * (g_plCam.CamPoint_A4.Campos_0.z - g_plCam.CamPoint_A4.Target_C.z);
-    g_plCam.cam_field_F4 = SQRTF(v34);
+    g_plCam.cam_field_F4 = SQRTF(src8);
     CameraSetOrientationUp(&g_plCam);
     CamCtrl.m_pExtraCamera_250 = &g_plCam;
   }
 }
-// 828510: using guessed type Vec stru_828510;
-// 828530: using guessed type float flt_828530;
-// 828534: using guessed type float flt_828534;
-// 828538: using guessed type float flt_828538;
-// 82854C: using guessed type float flt_82854C;
-// 828550: using guessed type float flt_828550;
-// 828554: using guessed type float flt_828554;
 
 //======================================================================
 // pl0fActGetOff
@@ -2975,26 +2999,26 @@ void __fastcall pl0fBossCamMove(int a1, cPl0f *edx0)
 // 1.1.0 FO: 0x004EF830 | RVA: 0x004F0430 | VA: 0x008F0430 | code: same
 // address taken by: pl0fGetoffActEvtCk
 //======================================================================
-void __cdecl pl0fActGetOff(cPl0f *a1)
+void pl0fActGetOff(cPl0f *pEm)
 {
-  cPlayer *v1; // eax
-  uint32_t Seid_engine_470; // edx
+  cPlayer *player;
+  uint32_t Seid_engine;
 
-  v1 = pPL;
-  pPL->m_Fwork0_448 = a1->Getoff_dir_504;
-  v1->m_VecWork0_44C = a1->Getoff_pos_4F8;
-  *(_DWORD *)&v1->r_no_0_FC = 0x10F00;
-  *(_DWORD *)&a1->r_no_0_FC = 1;
-  Seid_engine_470 = a1->Seid_engine_470;
-  a1->Be_flg_408 &= ~1u;
-  SndStop(Seid_engine_470, 0);
+  player = pPL;
+  pPL->m_Fwork0_448 = pEm->Getoff_dir_504;
+  player->m_VecWork0_44C = pEm->Getoff_pos_4F8;
+  *(uint32_t *)&player->r_no_0_FC = 0x10F00;
+  *(uint32_t *)&pEm->r_no_0_FC = 1;
+  Seid_engine = pEm->Seid_engine_470;
+  pEm->Be_flg_408 &= ~1u;
+  SndStop(Seid_engine, 0);
   if ( pl0f_se_loop )
   {
     SndStop(pl0f_se_loop, 0);
     pl0f_se_loop = 0;
   }
   if ( pSUB )
-    SetSubDamage(a1, subBoatGetoff);
+    SetSubDamage(pEm, subBoatGetoff);
 }
 
 //======================================================================
@@ -3003,25 +3027,25 @@ void __cdecl pl0fActGetOff(cPl0f *a1)
 // 1.1.0 FO: 0x004EF900 | RVA: 0x004F0500 | VA: 0x008F0500 | code: same
 // called by: pl0f_R1_BossMove, pl0f_R1_Guard, pl0f_R1_RideMove
 //======================================================================
-int __cdecl pl0fCrashCk(cPl0f *a1)
+int pl0fCrashCk(cPl0f *pl0f)
 {
-  uint32_t v1; // eax
-  cEm *v2; // edi
-  unsigned int v3; // esi
-  Vec *p_Pos_10; // ebx
-  int v5; // esi
-  uint8_t *p_id_100; // ecx
-  uint8_t *v7; // ebx
-  unsigned int v8; // edx
-  Vec *v9; // edi
-  double v10; // st6
-  double v11; // st4
-  double v12; // st3
-  BOOL v14; // eax
-  uint32_t v15; // [esp+18h] [ebp-14h]
-  float v16; // [esp+18h] [ebp-14h]
-  float v17; // [esp+18h] [ebp-14h]
-  Vec pCross; // [esp+1Ch] [ebp-10h] BYREF
+  uint32_t v1;
+  cEm *pEm;
+  uint32_t v3;
+  Vec *p_Pos;
+  int v5;
+  uint8_t *p_id;
+  uint8_t *v7;
+  uint32_t v8;
+  Vec *vec2;
+  double v10;
+  double v11;
+  double v12;
+  BOOL v14;
+  uint32_t v15;
+  float v16;
+  float v17;
+  Vec pCross;
 
   v1 = 0;
   v15 = 0;
@@ -3029,8 +3053,8 @@ int __cdecl pl0fCrashCk(cPl0f *a1)
   {
     while ( 1 )
     {
-      v2 = (cEm *)((char *)EmMgr.m_Array_4 + v1 * EmMgr.m_blockSize_C);
-      if ( (v2->be_flag_4 & 0x201) == 1 && v2->id_100 == 0x2F && v2->hp_324 > 0 )
+      pEm = (cEm *)((char *)EmMgr.m_Array_4 + v1 * EmMgr.m_blockSize_C);
+      if ( (pEm->be_flag_4 & 0x201) == 1 && pEm->id_100 == EM_DEL_LAGO && pEm->hp_324 > 0 )
         break;
 LABEL_9:
       v15 = ++v1;
@@ -3038,11 +3062,11 @@ LABEL_9:
         goto LABEL_10;
     }
     v3 = 0;
-    p_Pos_10 = &a1->Boat_ctrl_570[0].Pos_10;
-    while ( !EmYarareContactCk(v2, p_Pos_10, 800.0, &pCross) )
+    p_Pos = &pl0f->Boat_ctrl_570[0].Pos_10;
+    while ( !EmYarareContactCk(pEm, p_Pos, 800.0, &pCross) )
     {
       ++v3;
-      p_Pos_10 = (Vec *)((char *)p_Pos_10 + 0x4C);
+      p_Pos = (Vec *)((char *)p_Pos + 0x4C);
       if ( v3 >= 2 )
       {
         v1 = v15;
@@ -3050,9 +3074,9 @@ LABEL_9:
       }
     }
     v14 = (pG->Flags_STATUS_1_5020[0] & STA_PL_SPEAR_SET) != 0;
-    if ( (v2->flag_3D0 & 4) != 0 )
+    if ( (pEm->flag_3D0 & 4) != 0 )
       v14 = 1;
-    pl0fCrashAdjustSet(a1, &pCross, v14);
+    pl0fCrashAdjustSet(pl0f, &pCross, v14);
   }
   else
   {
@@ -3060,35 +3084,35 @@ LABEL_10:
     v5 = 0;
     if ( !ObjMgr.m_nArray_8 )
       return 0;
-    p_id_100 = &ObjMgr.m_Array_4->id_100;
+    p_id = &ObjMgr.m_Array_4->id_100;
     while ( 1 )
     {
-      v7 = p_id_100 + 0xFFFFFF00;
-      if ( (*((_DWORD *)p_id_100 + 0xFFFFFFC1) & 0x201) == 1 && *p_id_100 == 0x1C )
+      v7 = p_id + 0xFFFFFF00;
+      if ( (*((uint32_t *)p_id + 0xFFFFFFC1) & 0x201) == 1 && *p_id == 0x1C )
         break;
 LABEL_17:
-      p_id_100 += ObjMgr.m_blockSize_C;
+      p_id += ObjMgr.m_blockSize_C;
       if ( ++v5 >= ObjMgr.m_nArray_8 )
         return 0;
     }
     v8 = 0;
-    v9 = &a1->Boat_ctrl_570[0].Pos_10;
-    v16 = *((float *)p_id_100 + 0xFFFFFFEB) * 1800.0;
+    vec2 = &pl0f->Boat_ctrl_570[0].Pos_10;
+    v16 = *((float *)p_id + 0xFFFFFFEB) * 1800.0;
     v10 = v16 * v16;
     while ( 1 )
     {
-      v11 = v9->x - *((float *)p_id_100 + 0xFFFFFFE5);
-      v12 = v9->z - *((float *)p_id_100 + 0xFFFFFFE7);
+      v11 = vec2->x - *((float *)p_id + 0xFFFFFFE5);
+      v12 = vec2->z - *((float *)p_id + 0xFFFFFFE7);
       v17 = v12 * v12 + v11 * v11;
       if ( v17 < v10 )
         break;
       ++v8;
-      v9 = (Vec *)((char *)v9 + 0x4C);
+      vec2 = (Vec *)((char *)vec2 + 0x4C);
       if ( v8 >= 2 )
         goto LABEL_17;
     }
-    cObj1c::setCrash((cObj1c *)(p_id_100 + 0xFFFFFF00));
-    pl0fCrashAdjustSet(a1, (Vec *)(v7 + 0x94), (pG->Flags_STATUS_1_5020[0] & STA_PL_SPEAR_SET) != 0);
+    cObj1c::setCrash((cObj1c *)(p_id + 0xFFFFFF00));
+    pl0fCrashAdjustSet(pl0f, (Vec *)(v7 + 0x94), (pG->Flags_STATUS_1_5020[0] & STA_PL_SPEAR_SET) != 0);
   }
   return 1;
 }
@@ -3099,21 +3123,21 @@ LABEL_17:
 // 1.1.0 FO: 0x004EFB40 | RVA: 0x004F0740 | VA: 0x008F0740 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pl0f_plboat_R2_Getoff(cPlayer *a1)
+void pl0f_plboat_R2_Getoff(cPlayer *pEm)
 {
-  float *m_pBoat_55C; // ebx
-  float x; // ecx
-  float y; // edx
-  float z; // ecx
-  int32_t m_Work0_428; // eax
-  cPlayer *v7; // esi
-  float a1a; // [esp+1Ch] [ebp+8h]
-  float a1b; // [esp+1Ch] [ebp+8h]
+  float *pBoat;
+  float x;
+  float y;
+  float z;
+  int32_t Work0;
+  cPlayer *player;
+  float a1a;
+  float a1b;
 
-  m_pBoat_55C = (float *)a1->m_pBoat_55C;
-  if ( a1->r_no_3_FF )
+  pBoat = (float *)pEm->m_pBoat_55C;
+  if ( pEm->r_no_3_FF )
   {
-    if ( a1->r_no_3_FF != 1 )
+    if ( pEm->r_no_3_FF != 1 )
     {
       pG->Flags_STATUS_2_5024[0] |= STA_58;
       return;
@@ -3122,59 +3146,59 @@ void __cdecl pl0f_plboat_R2_Getoff(cPlayer *a1)
   else
   {
     MotionSetCore(
-      a1,
-      &a1->Motion_1D8,
-      (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x2A)),
+      pEm,
+      &pEm->Motion_1D8,
+      (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x2A)),
       0,
       0,
       (MOTION_FLAGS_mb)5u,
       0.0,
       0);
-    x = a1->m_VecWork0_44C.x;
-    a1a = a1->m_Fwork0_448;
-    y = a1->m_VecWork0_44C.y;
-    a1->ang_A0.y = a1a;
-    a1->pos_94.x = x;
-    z = a1->m_VecWork0_44C.z;
-    a1->pos_94.y = y;
-    a1->pos_94.z = z;
-    (*(void (__thiscall **)(float *, Vec *, _DWORD))(*(_DWORD *)m_pBoat_55C + 0x24))(
-      m_pBoat_55C,
-      &a1->pos_94,
+    x = pEm->m_VecWork0_44C.x;
+    a1a = pEm->m_Fwork0_448;
+    y = pEm->m_VecWork0_44C.y;
+    pEm->ang_A0.y = a1a;
+    pEm->pos_94.x = x;
+    z = pEm->m_VecWork0_44C.z;
+    pEm->pos_94.y = y;
+    pEm->pos_94.z = z;
+    (*(void (__thiscall **)(float *, Vec *, uint32_t))(*(uint32_t *)pBoat + 0x24))(
+      pBoat,
+      &pEm->pos_94,
       LODWORD(a1a));
-    a1->m_Blend_550 = 0.0;
+    pEm->m_Blend_550 = 0.0;
     if ( pSUB )
     {
-      subOnBoat((float *)pSUB, m_pBoat_55C);
+      subOnBoat((float *)pSUB, pBoat);
       cModel::partsMatCalc(pSUB);
       cModel::partsWorldCalc(pSUB);
     }
-    ++a1->r_no_3_FF;
-    a1->m_Fwork0_448 = 100.0;
-    a1->m_Work0_428 = 0x14;
+    ++pEm->r_no_3_FF;
+    pEm->m_Fwork0_448 = 100.0;
+    pEm->m_Work0_428 = 0x14;
   }
-  pl0fGetoffCamMove((cPl0f *)m_pBoat_55C);
-  m_Work0_428 = a1->m_Work0_428;
-  if ( m_Work0_428 )
+  pl0fGetoffCamMove((cPl0f *)pBoat);
+  Work0 = pEm->m_Work0_428;
+  if ( Work0 )
   {
-    a1->m_Work0_428 = m_Work0_428 - 1;
+    pEm->m_Work0_428 = Work0 - 1;
   }
   else
   {
-    a1b = a1->m_Fwork0_448 * 0.1000000014901161;
-    a1->pos_94.y = a1->pos_94.y + a1b;
-    a1->m_Fwork0_448 = a1->m_Fwork0_448 - a1b;
+    a1b = pEm->m_Fwork0_448 * 0.1000000014901161;
+    pEm->pos_94.y = pEm->pos_94.y + a1b;
+    pEm->m_Fwork0_448 = pEm->m_Fwork0_448 - a1b;
   }
-  if ( a1->Motion_1D8.Seq_frame_B8 > 30.70000076293945 && a1->Motion_1D8.Seq_frame_B8 < 31.29999923706055 )
-    SndCall(5u, 2u, &a1->pos_94, a1->id_100, 0, 0);
-  if ( a1->Motion_1D8.Seq_frame_B8 > 45.700001 && a1->Motion_1D8.Seq_frame_B8 < 46.299999 )
-    SndCall(5u, 3u, &a1->pos_94, a1->id_100, 0, 0);
-  if ( MotionMove(a1, 0) )
+  if ( pEm->Motion_1D8.Seq_frame_B8 > 30.70000076293945 && pEm->Motion_1D8.Seq_frame_B8 < 31.29999923706055 )
+    SndCall(5u, 2u, &pEm->pos_94, pEm->id_100, 0, 0);
+  if ( pEm->Motion_1D8.Seq_frame_B8 > 45.700001 && pEm->Motion_1D8.Seq_frame_B8 < 46.299999 )
+    SndCall(5u, 3u, &pEm->pos_94, pEm->id_100, 0, 0);
+  if ( MotionMove(pEm, 0) )
   {
     EndPlDamage();
-    v7 = pPL;
+    player = pPL;
     pPL->Wep_7D8->m_pWep_34->setMotion(pPL->Wep_7D8->m_pWep_34, pPL);
-    cPlWep::setTrans(v7->Wep_7D8, 1, 0);
+    cPlWep::setTrans(player->Wep_7D8, 1, 0);
   }
   else
   {
@@ -3189,50 +3213,50 @@ void __cdecl pl0f_plboat_R2_Getoff(cPlayer *a1)
 // 1.1.0 FO: 0x004EFE00 | RVA: 0x004F0A00 | VA: 0x008F0A00 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pl0f_plboat_R2_SpearSet(cPlayer *pPl)
+void pl0f_plboat_R2_SpearSet(cPlayer *pPl)
 {
-  cPl0f *m_pBoat_55C; // edi
-  uint8_t r_no_3_FF; // al
-  int32_t m_Work4_mb_438; // eax
-  _DWORD *pFile_380; // eax
-  cObjSpear *m_pSpear_560; // ecx
-  _DWORD *v7; // eax
-  double v8; // st7
-  double AnalogLY_4; // st7
-  double v10; // st7
-  double v11; // st7
-  double AnalogLX_0; // st7
-  double v13; // st7
-  double v14; // st7
-  cPlayer *v15; // eax
-  cPlWaist *Waist_7E0; // ecx
-  cObjSpear *v17; // ecx
-  cPlayer *v18; // eax
-  cPl0f *v19; // edx
-  int32_t m_Work3_434; // eax
-  cEm *pBoss_418; // [esp+14h] [ebp-4h]
-  float a1a; // [esp+20h] [ebp+8h]
-  float a1b; // [esp+20h] [ebp+8h]
-  float a1c; // [esp+20h] [ebp+8h]
-  float a1d; // [esp+20h] [ebp+8h]
-  float a1e; // [esp+20h] [ebp+8h]
-  float a1f; // [esp+20h] [ebp+8h]
-  float a1g; // [esp+20h] [ebp+8h]
-  float a1h; // [esp+20h] [ebp+8h]
+  cPl0f *pBoat;
+  uint8_t r_no_3;
+  int32_t Work4_mb;
+  uint32_t *pFile;
+  cObjSpear *pSpear;
+  uint32_t *pFile2;
+  double v8;
+  double AnalogLY;
+  double v10;
+  double a1d2;
+  double AnalogLX;
+  double v13;
+  double a1f2;
+  cPlayer *player;
+  cPlWaist *Waist;
+  cObjSpear *pSpear2;
+  cPlayer *player2;
+  cPl0f *pBoat2;
+  int32_t Work3;
+  cEm *pBoss;
+  float a1a;
+  float a1b;
+  float a1c;
+  float a1d;
+  float a1e;
+  float a1f;
+  float a1g;
+  float a1h;
 
-  m_pBoat_55C = pPl->m_pBoat_55C;
-  if ( m_pBoat_55C )
-    pBoss_418 = m_pBoat_55C->pBoss_418;
+  pBoat = pPl->m_pBoat_55C;
+  if ( pBoat )
+    pBoss = pBoat->pBoss_418;
   else
-    pBoss_418 = 0;
-  r_no_3_FF = pPl->r_no_3_FF;
-  switch ( r_no_3_FF )
+    pBoss = 0;
+  r_no_3 = pPl->r_no_3_FF;
+  switch ( r_no_3 )
   {
-    case 0u:
+    case 0:
       MotionSetCore(
         pPl,
         &pPl->Motion_1D8,
-        (uint16_t *)((char *)pPl->pFile_380 + *((_DWORD *)pPl->pFile_380 + 0xC)),
+        (uint16_t *)((char *)pPl->pFile_380 + *((uint32_t *)pPl->pFile_380 + 0xC)),
         0,
         0xAu,
         (MOTION_FLAGS_mb)1u,
@@ -3251,30 +3275,30 @@ void __cdecl pl0f_plboat_R2_SpearSet(cPlayer *pPl)
       }
       ++pPl->r_no_3_FF;
       goto LABEL_8;
-    case 1u:
+    case 1:
 LABEL_8:
       if ( WPadMode == 1 )
       {
-        m_Work4_mb_438 = pPl->m_Work4_mb_438;
-        if ( m_Work4_mb_438 < 7 )
+        Work4_mb = pPl->m_Work4_mb_438;
+        if ( Work4_mb < 7 )
         {
-          pPl->m_Work4_mb_438 = m_Work4_mb_438 + 1;
+          pPl->m_Work4_mb_438 = Work4_mb + 1;
         }
         else
         {
-          if ( m_Work4_mb_438 == 7 )
+          if ( Work4_mb == 7 )
           {
             pPl->m_Work4_mb_438 = 8;
             pPl->m_Frame_544 = 8.0;
             plboatSetSpear(pPl);
           }
-          pFile_380 = pPl->pFile_380;
+          pFile = pPl->pFile_380;
           plboatBlendMotSet_pl0f(
             0,
-            (unsigned __int16 *)((char *)pFile_380 + pFile_380[0xC]),
+            (uint16_t *)((char *)pFile + pFile[0xC]),
             (int)pPl,
-            (unsigned __int16 *)((char *)pFile_380 + pFile_380[0xF]),
-            (unsigned __int16 *)((char *)pFile_380 + pFile_380[0xD]),
+            (uint16_t *)((char *)pFile + pFile[0xF]),
+            (uint16_t *)((char *)pFile + pFile[0xD]),
             0,
             0);
           PlWepLockCtrlHarpoon(pPl);
@@ -3291,36 +3315,36 @@ LABEL_8:
       {
         ++pPl->r_no_3_FF;
       }
-      else if ( (Key.btn_on_18.lo & LO_KEY_KAMAE) == 0 || pBoss_418 && (pBoss_418->flag_3D0 & 0x20) != 0 )
+      else if ( (Key.btn_on_18.lo & LO_KEY_KAMAE) == 0 || pBoss && (pBoss->flag_3D0 & 0x20) != 0 )
       {
-        m_pSpear_560 = pPl->m_pSpear_560;
-        if ( m_pSpear_560 )
+        pSpear = pPl->m_pSpear_560;
+        if ( pSpear )
         {
-          cObjSpear::setLost(m_pSpear_560);
+          cObjSpear::setLost(pSpear);
           pPl->m_pSpear_560 = 0;
         }
 LABEL_86:
         pPl->m_Blend_550 = 0.0;
-        v18 = pPL;
+        player2 = pPL;
         pPL->r_no_3_FF = 0;
-        *(_WORD *)&v18->r_no_1_FD = 0x20F;
-        v18->r_no_0_FC = 0;
+        *(uint16_t *)&player2->r_no_1_FD = 0x20F;
+        player2->r_no_0_FC = 0;
       }
       goto LABEL_87;
-    case 2u:
+    case 2:
       pPl->m_Frame_544 = 0.0;
       pPl->m_Hokan_549 = 0xA;
-      pPl->r_no_3_FF = r_no_3_FF + 1;
+      pPl->r_no_3_FF = r_no_3 + 1;
       goto LABEL_27;
-    case 3u:
+    case 3:
 LABEL_27:
-      v7 = pPl->pFile_380;
+      pFile2 = pPl->pFile_380;
       plboatBlendMotSet_pl0f(
         0,
-        (unsigned __int16 *)((char *)v7 + v7[0xE]),
+        (uint16_t *)((char *)pFile2 + pFile2[0xE]),
         (int)pPl,
-        (unsigned __int16 *)((char *)v7 + v7[0xF]),
-        (unsigned __int16 *)((char *)v7 + v7[0xD]),
+        (uint16_t *)((char *)pFile2 + pFile2[0xF]),
+        (uint16_t *)((char *)pFile2 + pFile2[0xD]),
         0,
         0);
       if ( WPadMode == 1 )
@@ -3328,20 +3352,20 @@ LABEL_27:
         if ( Key.AnalogLX_0 < (int)0xFFFFFFF1 || Key.AnalogLX_0 > 0xF )
         {
           a1a = (double)Key.AnalogLX_0 / -72.0 * 0.04908738657832146;
-          m_pBoat_55C->ang_A0.y = a1a + m_pBoat_55C->ang_A0.y;
+          pBoat->ang_A0.y = a1a + pBoat->ang_A0.y;
         }
         PlWepLockCtrlHarpoon(pPl);
         goto LABEL_70;
       }
-      if ( (unsigned int)(Key.AnalogLY_4 + 0xF) > 0x1E )
+      if ( (uint32_t)(Key.AnalogLY_4 + 0xF) > 0x1E )
       {
         if ( iLastUsedController >= ControllerType_XInput )
         {
           if ( (pSys->flags_CONFIG_0[0] & CFG_AIM_REVERSE) == 0 )
-            AnalogLY_4 = (double)Key.AnalogLY_4;
+            AnalogLY = (double)Key.AnalogLY_4;
           else
-            AnalogLY_4 = (double)-Key.AnalogLY_4;
-          v8 = AnalogLY_4 / 72.0 * 31.875;
+            AnalogLY = (double)-Key.AnalogLY_4;
+          v8 = AnalogLY / 72.0 * 31.875;
         }
         else
         {
@@ -3381,26 +3405,26 @@ LABEL_48:
       if ( pPl->m_Blend_550 < -255.0 )
         pPl->m_Blend_550 = -255.0;
 LABEL_52:
-      if ( (unsigned int)(Key.AnalogLX_0 + 0xF) > 0x1E )
+      if ( (uint32_t)(Key.AnalogLX_0 + 0xF) > 0x1E )
       {
-        AnalogLX_0 = (double)Key.AnalogLX_0;
+        AnalogLX = (double)Key.AnalogLX_0;
         if ( iLastUsedController >= ControllerType_XInput )
-          v13 = AnalogLX_0 / -72.0 * 0.04908738657832146;
+          v13 = AnalogLX / -72.0 * 0.04908738657832146;
         else
-          v13 = AnalogLX_0 / -1280.0;
+          v13 = AnalogLX / -1280.0;
         a1f = v13;
-        v14 = a1f;
+        a1f2 = a1f;
         a1g = pPl->m_BoatPlDir_564 + a1f;
         pPl->m_BoatPlDir_564 = a1g;
         if ( a1g > 0.3926990926265717 )
         {
           pPl->m_BoatPlDir_564 = 0.39269909;
-          m_pBoat_55C->ang_A0.y = m_pBoat_55C->ang_A0.y + v14;
+          pBoat->ang_A0.y = pBoat->ang_A0.y + a1f2;
         }
         if ( pPl->m_BoatPlDir_564 < -0.3926990926265717 )
         {
           pPl->m_BoatPlDir_564 = -0.39269909;
-          m_pBoat_55C->ang_A0.y = v14 + m_pBoat_55C->ang_A0.y;
+          pBoat->ang_A0.y = a1f2 + pBoat->ang_A0.y;
         }
       }
       else if ( KeyOnCheck_0(KEY_LEFT|KEY_RIGHT) )
@@ -3417,18 +3441,18 @@ LABEL_52:
           v10 = (double)Key.AnalogLX_0 / -1800.0;
         }
         a1d = v10;
-        v11 = a1d;
+        a1d2 = a1d;
         a1e = pPl->m_BoatPlDir_564 + a1d;
         pPl->m_BoatPlDir_564 = a1e;
         if ( a1e > 0.3926990926265717 )
         {
           pPl->m_BoatPlDir_564 = 0.39269909;
-          m_pBoat_55C->ang_A0.y = m_pBoat_55C->ang_A0.y + v11;
+          pBoat->ang_A0.y = pBoat->ang_A0.y + a1d2;
         }
         if ( pPl->m_BoatPlDir_564 < -0.3926990926265717 )
         {
           pPl->m_BoatPlDir_564 = -0.39269909;
-          m_pBoat_55C->ang_A0.y = v11 + m_pBoat_55C->ang_A0.y;
+          pBoat->ang_A0.y = a1d2 + pBoat->ang_A0.y;
         }
       }
 LABEL_70:
@@ -3438,7 +3462,7 @@ LABEL_70:
         hit_laser_point(pPl);
       else
         plboatSightCurMove(pPl);
-      if ( pBoss_418 && (pBoss_418->flag_3D0 & 0x20) != 0 )
+      if ( pBoss && (pBoss->flag_3D0 & 0x20) != 0 )
       {
         ++pPl->r_no_3_FF;
       }
@@ -3446,10 +3470,10 @@ LABEL_70:
       {
         if ( (Key.btn_trg_20.lo & LO_KEY_FIRE) != 0 )
         {
-          v15 = pPL;
+          player = pPL;
           pPL->r_no_0_FC = 0;
-          *(_WORD *)&v15->r_no_1_FD = 0x40F;
-          v15->r_no_3_FF = 0;
+          *(uint16_t *)&player->r_no_1_FD = 0x40F;
+          player->r_no_3_FF = 0;
         }
       }
       else
@@ -3457,14 +3481,14 @@ LABEL_70:
         ++pPl->r_no_3_FF;
       }
 LABEL_87:
-      v19 = pPl->m_pBoat_55C;
-      if ( v19 )
+      pBoat2 = pPl->m_pBoat_55C;
+      if ( pBoat2 )
       {
-        m_Work3_434 = pPl->m_Work3_434;
-        if ( m_Work3_434 )
+        Work3 = pPl->m_Work3_434;
+        if ( Work3 )
         {
-          pPl->m_Work3_434 = m_Work3_434 - 1;
-          pl0fBossCamMove(0, v19);
+          pPl->m_Work3_434 = Work3 - 1;
+          pl0fBossCamMove(0, pBoat2);
         }
         else
         {
@@ -3473,11 +3497,11 @@ LABEL_87:
         }
       }
       return;
-    case 4u:
+    case 4:
       MotionSetCore(
         pPl,
         &pPl->Motion_1D8,
-        (uint16_t *)((char *)pPl->pFile_380 + *((_DWORD *)pPl->pFile_380 + 0x13)),
+        (uint16_t *)((char *)pPl->pFile_380 + *((uint32_t *)pPl->pFile_380 + 0x13)),
         0,
         0xAu,
         (MOTION_FLAGS_mb)1u,
@@ -3486,21 +3510,21 @@ LABEL_87:
       ++pPl->r_no_3_FF;
       pPl->m_Work3_434 = 0x1869F;
       goto LABEL_81;
-    case 5u:
+    case 5:
 LABEL_81:
-      Waist_7E0 = pPl->Waist_7E0;
+      Waist = pPl->Waist_7E0;
       a1h = pPl->m_BoatPlDir_564 * 0.8999999761581421;
       pPl->m_BoatPlDir_564 = a1h;
-      cPlWaist::set(Waist_7E0, a1h, 0.40000001);
+      cPlWaist::set(Waist, a1h, 0.40000001);
       cPlNeck::setY_0(pPl->Neck_7DC, 0.0, 0.40000001);
       cPlNeck::setX_0(pPl->Neck_7DC, 0.0, 0.40000001);
       plOnBoat(pPl);
       if ( pPl->Motion_1D8.Seq_frame_B8 > 13.69999980926514 && pPl->Motion_1D8.Seq_frame_B8 < 14.30000019073486 )
       {
-        v17 = pPl->m_pSpear_560;
-        if ( v17 )
+        pSpear2 = pPl->m_pSpear_560;
+        if ( pSpear2 )
         {
-          cObjSpear::setLost(v17);
+          cObjSpear::setLost(pSpear2);
           pPl->m_pSpear_560 = 0;
         }
       }
@@ -3511,7 +3535,6 @@ LABEL_81:
       goto LABEL_87;
   }
 }
-// E224B0: using guessed type int WPadMode;
 
 //======================================================================
 // pl0f_plboat_R2_SpearThrow
@@ -3519,14 +3542,14 @@ LABEL_81:
 // 1.1.0 FO: 0x004F0690 | RVA: 0x004F1290 | VA: 0x008F1290 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pl0f_plboat_R2_SpearThrow(cPlayer *a1)
+void pl0f_plboat_R2_SpearThrow(cPlayer *pEm)
 {
-  uint8_t r_no_3_FF; // al
-  _DWORD *pFile_380; // eax
-  cPlayer *v3; // eax
-  int32_t m_Work0_428; // edx
-  cPl0f *m_pBoat_55C; // edx
-  char v6; // [esp+Bh] [ebp-1h]
+  uint8_t r_no_3;
+  uint32_t *pFile;
+  cPlayer *player;
+  int32_t Work0;
+  cPl0f *pBoat;
+  char v6;
 
   v6 = 0;
   flt_87D2B4 = pG->deltaTime_70 + flt_87D2B4;
@@ -3535,70 +3558,68 @@ void __cdecl pl0f_plboat_R2_SpearThrow(cPlayer *a1)
     v6 = 1;
     flt_87D2B4 = flt_87D2B4 - 1.0;
   }
-  r_no_3_FF = a1->r_no_3_FF;
-  if ( r_no_3_FF )
+  r_no_3 = pEm->r_no_3_FF;
+  if ( r_no_3 )
   {
-    if ( r_no_3_FF != 1 )
+    if ( r_no_3 != 1 )
       goto LABEL_27;
   }
   else
   {
-    a1->m_Frame_544 = 0.0;
-    a1->m_Hokan_549 = 0xA;
-    a1->m_Work0_428 = 0;
-    a1->r_no_3_FF = 1;
+    pEm->m_Frame_544 = 0.0;
+    pEm->m_Hokan_549 = 0xA;
+    pEm->m_Work0_428 = 0;
+    pEm->r_no_3_FF = 1;
   }
-  pFile_380 = a1->pFile_380;
+  pFile = pEm->pFile_380;
   plboatBlendMotSet_pl0f(
     0,
-    (unsigned __int16 *)((char *)pFile_380 + pFile_380[0x11]),
-    (int)a1,
-    (unsigned __int16 *)((char *)pFile_380 + pFile_380[0x12]),
-    (unsigned __int16 *)((char *)pFile_380 + pFile_380[0x10]),
+    (uint16_t *)((char *)pFile + pFile[0x11]),
+    (int)pEm,
+    (uint16_t *)((char *)pFile + pFile[0x12]),
+    (uint16_t *)((char *)pFile + pFile[0x10]),
     0,
     0);
   if ( WPadMode == 1 )
-    PlWepLockCtrlHarpoon(a1);
-  plOnBoat(a1);
-  if ( MotionMove(a1, 0) )
+    PlWepLockCtrlHarpoon(pEm);
+  plOnBoat(pEm);
+  if ( MotionMove(pEm, 0) )
   {
-    v3 = pPL;
+    player = pPL;
     pPL->r_no_3_FF = 2;
     goto LABEL_25;
   }
-  if ( a1->Motion_1D8.Seq_frame_B8 > 11.7 && a1->Motion_1D8.Seq_frame_B8 < 12.3 )
-    plboatSpearThrow(a1);
-  if ( a1->Motion_1D8.Seq_frame_B8 > 45.700001 && a1->Motion_1D8.Seq_frame_B8 < 46.299999 )
-    plboatSetSpear(a1);
+  if ( pEm->Motion_1D8.Seq_frame_B8 > 11.7 && pEm->Motion_1D8.Seq_frame_B8 < 12.3 )
+    plboatSpearThrow(pEm);
+  if ( pEm->Motion_1D8.Seq_frame_B8 > 45.700001 && pEm->Motion_1D8.Seq_frame_B8 < 46.299999 )
+    plboatSetSpear(pEm);
   if ( v6 )
-    ++a1->m_Work0_428;
-  m_Work0_428 = a1->m_Work0_428;
-  if ( m_Work0_428 > 0x14 && (Key.btn_on_18.lo & 0x10) == 0 )
+    ++pEm->m_Work0_428;
+  Work0 = pEm->m_Work0_428;
+  if ( Work0 > 0x14 && (Key.btn_on_18.lo & 0x10) == 0 )
   {
-    if ( m_Work0_428 > 0x1E && m_Work0_428 < 0x32 )
+    if ( Work0 > 0x1E && Work0 < 0x32 )
     {
-      a1->m_Blend_550 = 0.0;
-      v3 = pPL;
-      *(_WORD *)&pPL->r_no_1_FD = 0x20F;
-      v3->r_no_3_FF = 0;
+      pEm->m_Blend_550 = 0.0;
+      player = pPL;
+      *(uint16_t *)&pPL->r_no_1_FD = 0x20F;
+      player->r_no_3_FF = 0;
 LABEL_26:
-      v3->r_no_0_FC = 0;
+      player->r_no_0_FC = 0;
       goto LABEL_27;
     }
-    v3 = pPL;
+    player = pPL;
     pPL->r_no_3_FF = 4;
 LABEL_25:
-    *(_WORD *)&v3->r_no_1_FD = 0x30F;
+    *(uint16_t *)&player->r_no_1_FD = 0x30F;
     goto LABEL_26;
   }
 LABEL_27:
   pG->Flags_STATUS_1_5020[0] |= STA_PL_SPEAR_SET;
-  m_pBoat_55C = a1->m_pBoat_55C;
-  if ( m_pBoat_55C )
-    pl0fBossCamMove(1, m_pBoat_55C);
+  pBoat = pEm->m_pBoat_55C;
+  if ( pBoat )
+    pl0fBossCamMove(1, pBoat);
 }
-// 87D2B4: using guessed type float flt_87D2B4;
-// E224B0: using guessed type int WPadMode;
 
 //======================================================================
 // pl0f_plboat_R2_SpearSet2
@@ -3606,119 +3627,119 @@ LABEL_27:
 // 1.1.0 FO: 0x004F08C0 | RVA: 0x004F14C0 | VA: 0x008F14C0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pl0f_plboat_R2_SpearSet2(cPlayer *a1)
+void pl0f_plboat_R2_SpearSet2(cPlayer *pEm)
 {
-  cPl0f *m_pBoat_55C; // edi
-  uint8_t r_no_3_FF; // al
-  _DWORD *pFile_380; // eax
-  _DWORD *v5; // eax
-  double v6; // st7
-  double v7; // st7
-  double v8; // st7
-  double AnalogLX_0; // st7
-  double v10; // st7
-  double v11; // st7
-  cPlayer *v12; // eax
-  cPlWaist *Waist_7E0; // ecx
-  cObjSpear *m_pSpear_560; // ecx
-  cPlayer *v15; // eax
-  cEm *pBoss_418; // [esp+10h] [ebp-4h]
-  float a1a; // [esp+1Ch] [ebp+8h]
-  float a1b; // [esp+1Ch] [ebp+8h]
-  float a1c; // [esp+1Ch] [ebp+8h]
-  float a1d; // [esp+1Ch] [ebp+8h]
-  float a1e; // [esp+1Ch] [ebp+8h]
-  float a1f; // [esp+1Ch] [ebp+8h]
-  float a1g; // [esp+1Ch] [ebp+8h]
-  float a1h; // [esp+1Ch] [ebp+8h]
+  cPl0f *pBoat;
+  uint8_t r_no_3;
+  uint32_t *pFile;
+  uint32_t *pFile2;
+  double v6;
+  double v7;
+  double a1d2;
+  double AnalogLX;
+  double v10;
+  double a1f2;
+  cPlayer *player;
+  cPlWaist *Waist;
+  cObjSpear *pSpear;
+  cPlayer *player2;
+  cEm *pBoss;
+  float a1a;
+  float a1b;
+  float a1c;
+  float a1d;
+  float a1e;
+  float a1f;
+  float a1g;
+  float a1h;
 
-  m_pBoat_55C = a1->m_pBoat_55C;
-  if ( m_pBoat_55C )
-    pBoss_418 = m_pBoat_55C->pBoss_418;
+  pBoat = pEm->m_pBoat_55C;
+  if ( pBoat )
+    pBoss = pBoat->pBoss_418;
   else
-    pBoss_418 = 0;
-  r_no_3_FF = a1->r_no_3_FF;
-  switch ( r_no_3_FF )
+    pBoss = 0;
+  r_no_3 = pEm->r_no_3_FF;
+  switch ( r_no_3 )
   {
-    case 0u:
-      pl0fHidePosSet((cPl0f *)a1);
+    case 0:
+      pl0fHidePosSet((cPl0f *)pEm);
       MotionSetCore(
-        a1,
-        &a1->Motion_1D8,
-        (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x27)),
+        pEm,
+        &pEm->Motion_1D8,
+        (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x27)),
         0,
         0xAu,
         (MOTION_FLAGS_mb)1u,
         0.0,
         0);
-      a1->m_Frame_544 = 0.0;
-      a1->m_Hokan_549 = 0xA;
-      a1->m_Blend_550 = 0.0;
-      a1->m_Work3_mb_414 = 15.0;
-      a1->m_Work3_mb_414 = 1.0 - pG->deltaTime_70 + 15.0;
-      a1->m_Work4_418 = 0.0;
-      pl0fHideModeCamSet((cPl0f *)a1);
+      pEm->m_Frame_544 = 0.0;
+      pEm->m_Hokan_549 = 0xA;
+      pEm->m_Blend_550 = 0.0;
+      pEm->m_Work3_mb_414 = 15.0;
+      pEm->m_Work3_mb_414 = 1.0 - pG->deltaTime_70 + 15.0;
+      pEm->m_Work4_418 = 0.0;
+      pl0fHideModeCamSet((cPl0f *)pEm);
       if ( WPadMode == 1 )
       {
         m3r.m_Val1_4 = 0.0;
         m3r.m_Val0_0 = 0.0;
         m3r.m_Delay_8 = 0.55000001;
       }
-      ++a1->r_no_3_FF;
+      ++pEm->r_no_3_FF;
       goto LABEL_8;
-    case 1u:
+    case 1:
 LABEL_8:
       if ( WPadMode == 1 )
       {
-        if ( a1->m_Work4_418 < 89.0 )
+        if ( pEm->m_Work4_418 < 89.0 )
         {
-          a1->m_Work4_418 = pG->deltaTime_70 + a1->m_Work4_418;
+          pEm->m_Work4_418 = pG->deltaTime_70 + pEm->m_Work4_418;
         }
         else
         {
-          if ( FixedFrame::operator==(&a1->m_Work4_418, 0x59) )
+          if ( FixedFrame::operator==(&pEm->m_Work4_418, 0x59) )
           {
-            a1->m_Work4_418 = pG->deltaTime_70 + a1->m_Work4_418;
-            a1->m_Frame_544 = 90.0;
-            plboatSetSpear(a1);
+            pEm->m_Work4_418 = pG->deltaTime_70 + pEm->m_Work4_418;
+            pEm->m_Frame_544 = 90.0;
+            plboatSetSpear(pEm);
           }
-          pFile_380 = a1->pFile_380;
+          pFile = pEm->pFile_380;
           plboatBlendMotSet_pl0f(
             0,
-            (unsigned __int16 *)((char *)pFile_380 + pFile_380[0xC]),
-            (int)a1,
-            (unsigned __int16 *)((char *)pFile_380 + pFile_380[0xF]),
-            (unsigned __int16 *)((char *)pFile_380 + pFile_380[0xD]),
+            (uint16_t *)((char *)pFile + pFile[0xC]),
+            (int)pEm,
+            (uint16_t *)((char *)pFile + pFile[0xF]),
+            (uint16_t *)((char *)pFile + pFile[0xD]),
             0,
             0);
-          PlWepLockCtrlHarpoon(a1);
+          PlWepLockCtrlHarpoon(pEm);
         }
-        plOnBoat(a1);
+        plOnBoat(pEm);
       }
       else
       {
-        plOnBoat(a1);
-        if ( a1->Motion_1D8.Seq_frame_B8 > 89.699997 && a1->Motion_1D8.Seq_frame_B8 < 90.300003 )
-          plboatSetSpear(a1);
+        plOnBoat(pEm);
+        if ( pEm->Motion_1D8.Seq_frame_B8 > 89.699997 && pEm->Motion_1D8.Seq_frame_B8 < 90.300003 )
+          plboatSetSpear(pEm);
       }
-      if ( MotionMove(a1, 0) )
-        ++a1->r_no_3_FF;
+      if ( MotionMove(pEm, 0) )
+        ++pEm->r_no_3_FF;
       goto LABEL_79;
-    case 2u:
-      a1->m_Frame_544 = 0.0;
-      a1->m_Hokan_549 = 0xA;
-      a1->r_no_3_FF = r_no_3_FF + 1;
+    case 2:
+      pEm->m_Frame_544 = 0.0;
+      pEm->m_Hokan_549 = 0xA;
+      pEm->r_no_3_FF = r_no_3 + 1;
       goto LABEL_21;
-    case 3u:
+    case 3:
 LABEL_21:
       cActionButton::set(&ActBtn, ACT_SEARCH_ATTACK, SCE_PRIO_5, 0, 0, ACTCTR_NONE, DISP_A_NORMAL, ACT_FUNC_NORMAL, 0);
-      v5 = a1->pFile_380;
+      pFile2 = pEm->pFile_380;
       plboatBlendMotSet_pl0f(
         0,
-        (unsigned __int16 *)((char *)v5 + v5[0xE]),
-        (int)a1,
-        (unsigned __int16 *)((char *)v5 + v5[0xF]),
-        (unsigned __int16 *)((char *)v5 + v5[0xD]),
+        (uint16_t *)((char *)pFile2 + pFile2[0xE]),
+        (int)pEm,
+        (uint16_t *)((char *)pFile2 + pFile2[0xF]),
+        (uint16_t *)((char *)pFile2 + pFile2[0xD]),
         0,
         0);
       if ( WPadMode == 1 )
@@ -3726,12 +3747,12 @@ LABEL_21:
         if ( Key.AnalogLX_0 < (int)0xFFFFFFF1 || Key.AnalogLX_0 > 0xF )
         {
           a1a = (double)Key.AnalogLX_0 / -72.0 * 0.04908738657832146 * pG->deltaTime_70;
-          m_pBoat_55C->ang_A0.y = a1a + m_pBoat_55C->ang_A0.y;
+          pBoat->ang_A0.y = a1a + pBoat->ang_A0.y;
         }
-        PlWepLockCtrlHarpoon(a1);
+        PlWepLockCtrlHarpoon(pEm);
         goto LABEL_64;
       }
-      if ( (unsigned int)(Key.AnalogLY_4 + 0xF) > 0x1E )
+      if ( (uint32_t)(Key.AnalogLY_4 + 0xF) > 0x1E )
       {
         if ( iLastUsedController >= ControllerType_XInput )
         {
@@ -3773,33 +3794,33 @@ LABEL_21:
         }
       }
       a1b = v6;
-      a1c = a1b + a1->m_Blend_550;
-      a1->m_Blend_550 = a1c;
+      a1c = a1b + pEm->m_Blend_550;
+      pEm->m_Blend_550 = a1c;
       if ( a1c > 255.0 )
-        a1->m_Blend_550 = 255.0;
-      if ( a1->m_Blend_550 < -255.0 )
-        a1->m_Blend_550 = -255.0;
+        pEm->m_Blend_550 = 255.0;
+      if ( pEm->m_Blend_550 < -255.0 )
+        pEm->m_Blend_550 = -255.0;
 LABEL_46:
-      if ( (unsigned int)(Key.AnalogLX_0 + 0xF) > 0x1E )
+      if ( (uint32_t)(Key.AnalogLX_0 + 0xF) > 0x1E )
       {
-        AnalogLX_0 = (double)Key.AnalogLX_0;
+        AnalogLX = (double)Key.AnalogLX_0;
         if ( iLastUsedController >= ControllerType_XInput )
-          v10 = AnalogLX_0 / -72.0 * 0.04908738657832146 * pG->deltaTime_70;
+          v10 = AnalogLX / -72.0 * 0.04908738657832146 * pG->deltaTime_70;
         else
-          v10 = AnalogLX_0 / -1280.0;
+          v10 = AnalogLX / -1280.0;
         a1f = v10;
-        v11 = a1f;
-        a1g = a1f + a1->m_BoatPlDir_564;
-        a1->m_BoatPlDir_564 = a1g;
+        a1f2 = a1f;
+        a1g = a1f + pEm->m_BoatPlDir_564;
+        pEm->m_BoatPlDir_564 = a1g;
         if ( a1g > 0.3926990926265717 )
         {
-          a1->m_BoatPlDir_564 = 0.39269909;
-          m_pBoat_55C->ang_A0.y = m_pBoat_55C->ang_A0.y + v11;
+          pEm->m_BoatPlDir_564 = 0.39269909;
+          pBoat->ang_A0.y = pBoat->ang_A0.y + a1f2;
         }
-        if ( a1->m_BoatPlDir_564 < -0.3926990926265717 )
+        if ( pEm->m_BoatPlDir_564 < -0.3926990926265717 )
         {
-          a1->m_BoatPlDir_564 = -0.39269909;
-          m_pBoat_55C->ang_A0.y = v11 + m_pBoat_55C->ang_A0.y;
+          pEm->m_BoatPlDir_564 = -0.39269909;
+          pBoat->ang_A0.y = a1f2 + pBoat->ang_A0.y;
         }
       }
       else if ( KeyOnCheck_0(KEY_LEFT|KEY_RIGHT) )
@@ -3816,101 +3837,100 @@ LABEL_46:
           v7 = (double)Key.AnalogLX_0 / -1800.0;
         }
         a1d = v7;
-        v8 = a1d;
-        a1e = a1d + a1->m_BoatPlDir_564;
-        a1->m_BoatPlDir_564 = a1e;
+        a1d2 = a1d;
+        a1e = a1d + pEm->m_BoatPlDir_564;
+        pEm->m_BoatPlDir_564 = a1e;
         if ( a1e > 0.3926990926265717 )
         {
-          a1->m_BoatPlDir_564 = 0.39269909;
-          m_pBoat_55C->ang_A0.y = m_pBoat_55C->ang_A0.y + v8;
+          pEm->m_BoatPlDir_564 = 0.39269909;
+          pBoat->ang_A0.y = pBoat->ang_A0.y + a1d2;
         }
-        if ( a1->m_BoatPlDir_564 < -0.3926990926265717 )
+        if ( pEm->m_BoatPlDir_564 < -0.3926990926265717 )
         {
-          a1->m_BoatPlDir_564 = -0.39269909;
-          m_pBoat_55C->ang_A0.y = v8 + m_pBoat_55C->ang_A0.y;
+          pEm->m_BoatPlDir_564 = -0.39269909;
+          pBoat->ang_A0.y = a1d2 + pBoat->ang_A0.y;
         }
       }
 LABEL_64:
-      plOnBoat(a1);
-      MotionMove(a1, 0);
+      plOnBoat(pEm);
+      MotionMove(pEm, 0);
       if ( WPadMode == 1 )
-        hit_laser_point(a1);
+        hit_laser_point(pEm);
       else
-        plboatSightCurMove(a1);
-      if ( !pBoss_418 || (pBoss_418->flag_3D0 & 0x20) != 0 )
+        plboatSightCurMove(pEm);
+      if ( !pBoss || (pBoss->flag_3D0 & 0x20) != 0 )
       {
         if ( (Key.btn_trg_20.lo & 0x80) != 0 )
         {
-          v12 = pPL;
+          player = pPL;
           pPL->r_no_0_FC = 0;
-          *(_WORD *)&v12->r_no_1_FD = 0xB0F;
-          v12->r_no_3_FF = 0;
+          *(uint16_t *)&player->r_no_1_FD = 0xB0F;
+          player->r_no_3_FF = 0;
         }
       }
       else
       {
-        ++a1->r_no_3_FF;
+        ++pEm->r_no_3_FF;
       }
 LABEL_79:
-      if ( a1->m_pBoat_55C )
+      if ( pEm->m_pBoat_55C )
       {
-        if ( a1->m_Work3_mb_414 <= 0.0 )
+        if ( pEm->m_Work3_mb_414 <= 0.0 )
         {
           pG->Flags_STATUS_1_5020[0] |= STA_PL_SPEAR_SET;
-          pl0fHideModeCamMove((cPl0f *)a1);
+          pl0fHideModeCamMove((cPl0f *)pEm);
         }
         else
         {
-          a1->m_Work3_mb_414 = a1->m_Work3_mb_414 - pG->deltaTime_70;
-          pl0fBossCamMove(0, a1->m_pBoat_55C);
+          pEm->m_Work3_mb_414 = pEm->m_Work3_mb_414 - pG->deltaTime_70;
+          pl0fBossCamMove(0, pEm->m_pBoat_55C);
         }
       }
       return;
-    case 4u:
+    case 4:
       MotionSetCore(
-        a1,
-        &a1->Motion_1D8,
-        (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x13)),
+        pEm,
+        &pEm->Motion_1D8,
+        (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x13)),
         0,
         0xAu,
         (MOTION_FLAGS_mb)1u,
         0.0,
         0);
-      a1->m_Work3_mb_414 = 99999.0;
-      a1->m_Work3_mb_414 = 1.0 - pG->deltaTime_70 + 99999.0;
-      ++a1->r_no_3_FF;
+      pEm->m_Work3_mb_414 = 99999.0;
+      pEm->m_Work3_mb_414 = 1.0 - pG->deltaTime_70 + 99999.0;
+      ++pEm->r_no_3_FF;
       goto LABEL_73;
-    case 5u:
+    case 5:
 LABEL_73:
-      Waist_7E0 = a1->Waist_7E0;
-      a1h = a1->m_BoatPlDir_564 * 0.8999999761581421;
-      a1->m_BoatPlDir_564 = a1h;
-      cPlWaist::set(Waist_7E0, a1h, 0.40000001);
-      cPlNeck::setY_0(a1->Neck_7DC, 0.0, 0.40000001);
-      cPlNeck::setX_0(a1->Neck_7DC, 0.0, 0.40000001);
-      plOnBoat(a1);
-      if ( a1->Motion_1D8.Seq_frame_B8 > 13.69999980926514 && a1->Motion_1D8.Seq_frame_B8 < 14.30000019073486 )
+      Waist = pEm->Waist_7E0;
+      a1h = pEm->m_BoatPlDir_564 * 0.8999999761581421;
+      pEm->m_BoatPlDir_564 = a1h;
+      cPlWaist::set(Waist, a1h, 0.40000001);
+      cPlNeck::setY_0(pEm->Neck_7DC, 0.0, 0.40000001);
+      cPlNeck::setX_0(pEm->Neck_7DC, 0.0, 0.40000001);
+      plOnBoat(pEm);
+      if ( pEm->Motion_1D8.Seq_frame_B8 > 13.69999980926514 && pEm->Motion_1D8.Seq_frame_B8 < 14.30000019073486 )
       {
-        m_pSpear_560 = a1->m_pSpear_560;
-        if ( m_pSpear_560 )
+        pSpear = pEm->m_pSpear_560;
+        if ( pSpear )
         {
-          cObjSpear::setLost(m_pSpear_560);
-          a1->m_pSpear_560 = 0;
+          cObjSpear::setLost(pSpear);
+          pEm->m_pSpear_560 = 0;
         }
       }
-      if ( MotionMove(a1, 0) )
+      if ( MotionMove(pEm, 0) )
       {
-        v15 = pPL;
+        player2 = pPL;
         pPL->r_no_0_FC = 0;
-        *(_WORD *)&v15->r_no_1_FD = 0x20F;
-        v15->r_no_3_FF = 0;
+        *(uint16_t *)&player2->r_no_1_FD = 0x20F;
+        player2->r_no_3_FF = 0;
       }
       goto LABEL_79;
     default:
       goto LABEL_79;
   }
 }
-// E224B0: using guessed type int WPadMode;
 
 //======================================================================
 // pl0f_plboat_R2_SpearThrow2
@@ -3918,59 +3938,58 @@ LABEL_73:
 // 1.1.0 FO: 0x004F1230 | RVA: 0x004F1E30 | VA: 0x008F1E30 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pl0f_plboat_R2_SpearThrow2(cPlayer *a1)
+void pl0f_plboat_R2_SpearThrow2(cPlayer *pEm)
 {
-  uint8_t r_no_3_FF; // al
-  _DWORD *pFile_380; // eax
-  cPlayer *v3; // eax
+  uint8_t r_no_3;
+  uint32_t *pFile;
+  cPlayer *player;
 
   cActionButton::set(&ActBtn, ACT_SEARCH_ATTACK, SCE_PRIO_5, 0, 0, ACTCTR_NONE, DISP_A_NORMAL, ACT_FUNC_NORMAL, 0);
-  r_no_3_FF = a1->r_no_3_FF;
-  if ( r_no_3_FF )
+  r_no_3 = pEm->r_no_3_FF;
+  if ( r_no_3 )
   {
-    if ( r_no_3_FF != 1 )
+    if ( r_no_3 != 1 )
       goto LABEL_18;
   }
   else
   {
-    a1->m_Frame_544 = 0.0;
-    a1->m_Hokan_549 = 0xA;
-    a1->m_Work0_428 = 0;
-    a1->r_no_3_FF = 1;
+    pEm->m_Frame_544 = 0.0;
+    pEm->m_Hokan_549 = 0xA;
+    pEm->m_Work0_428 = 0;
+    pEm->r_no_3_FF = 1;
   }
-  pFile_380 = a1->pFile_380;
+  pFile = pEm->pFile_380;
   plboatBlendMotSet_pl0f(
     0,
-    (unsigned __int16 *)((char *)pFile_380 + pFile_380[0x11]),
-    (int)a1,
-    (unsigned __int16 *)((char *)pFile_380 + pFile_380[0x12]),
-    (unsigned __int16 *)((char *)pFile_380 + pFile_380[0x10]),
+    (uint16_t *)((char *)pFile + pFile[0x11]),
+    (int)pEm,
+    (uint16_t *)((char *)pFile + pFile[0x12]),
+    (uint16_t *)((char *)pFile + pFile[0x10]),
     0,
     0);
   if ( WPadMode == 1 )
-    PlWepLockCtrlHarpoon(a1);
-  plOnBoat(a1);
-  if ( MotionMove(a1, 0) )
+    PlWepLockCtrlHarpoon(pEm);
+  plOnBoat(pEm);
+  if ( MotionMove(pEm, 0) )
   {
-    v3 = pPL;
+    player = pPL;
     pPL->r_no_0_FC = 0;
-    *(_WORD *)&v3->r_no_1_FD = 0xA0F;
-    v3->r_no_3_FF = 2;
+    *(uint16_t *)&player->r_no_1_FD = 0xA0F;
+    player->r_no_3_FF = 2;
   }
   else
   {
-    if ( a1->Motion_1D8.Seq_frame_B8 > 11.7 && a1->Motion_1D8.Seq_frame_B8 < 12.3 )
-      plboatSpearThrow(a1);
-    if ( WPadMode == 1 && a1->m_pSpear_560 )
-      hit_laser_point(a1);
-    if ( a1->Motion_1D8.Seq_frame_B8 > 45.700001 && a1->Motion_1D8.Seq_frame_B8 < 46.299999 )
-      plboatSetSpear(a1);
+    if ( pEm->Motion_1D8.Seq_frame_B8 > 11.7 && pEm->Motion_1D8.Seq_frame_B8 < 12.3 )
+      plboatSpearThrow(pEm);
+    if ( WPadMode == 1 && pEm->m_pSpear_560 )
+      hit_laser_point(pEm);
+    if ( pEm->Motion_1D8.Seq_frame_B8 > 45.700001 && pEm->Motion_1D8.Seq_frame_B8 < 46.299999 )
+      plboatSetSpear(pEm);
   }
 LABEL_18:
   pG->Flags_STATUS_1_5020[0] |= STA_PL_SPEAR_SET;
-  pl0fHideModeCamMove((cPl0f *)a1);
+  pl0fHideModeCamMove((cPl0f *)pEm);
 }
-// E224B0: using guessed type int WPadMode;
 
 //======================================================================
 // pl0f_plboat_R2_BossDie
@@ -3978,77 +3997,77 @@ LABEL_18:
 // 1.1.0 FO: 0x004F13D0 | RVA: 0x004F1FD0 | VA: 0x008F1FD0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pl0f_plboat_R2_BossDie(cPlayer *a1)
+void pl0f_plboat_R2_BossDie(cPlayer *pEm)
 {
-  int32_t m_Work0_428; // eax
-  cObjSpear *m_pSpear_560; // ecx
-  cPlayer *v3; // eax
+  int32_t Work0;
+  cObjSpear *pSpear;
+  cPlayer *player;
 
-  switch ( a1->r_no_3_FF )
+  switch ( pEm->r_no_3_FF )
   {
-    case 0u:
-      pl0fBossDiePosSet((cPl0f *)a1);
-      plboatSetSpear(a1);
+    case 0:
+      pl0fBossDiePosSet((cPl0f *)pEm);
+      plboatSetSpear(pEm);
       MotionSetCore(
-        a1,
-        &a1->Motion_1D8,
-        (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0xE)),
+        pEm,
+        &pEm->Motion_1D8,
+        (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0xE)),
         0,
         0,
         (MOTION_FLAGS_mb)1u,
         0.0,
         0);
-      pl0fBossDieCamSet((cPl0f *)a1);
-      ++a1->r_no_3_FF;
-      a1->m_Work0_428 = 0x12C;
+      pl0fBossDieCamSet((cPl0f *)pEm);
+      ++pEm->r_no_3_FF;
+      pEm->m_Work0_428 = 0x12C;
       goto LABEL_3;
-    case 1u:
+    case 1:
 LABEL_3:
-      plOnBoat(a1);
-      MotionMove(a1, 0);
-      m_Work0_428 = a1->m_Work0_428;
-      if ( m_Work0_428 )
-        a1->m_Work0_428 = m_Work0_428 - 1;
+      plOnBoat(pEm);
+      MotionMove(pEm, 0);
+      Work0 = pEm->m_Work0_428;
+      if ( Work0 )
+        pEm->m_Work0_428 = Work0 - 1;
       else
-        ++a1->r_no_3_FF;
+        ++pEm->r_no_3_FF;
       break;
-    case 2u:
+    case 2:
       MotionSetCore(
-        a1,
-        &a1->Motion_1D8,
-        (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x13)),
+        pEm,
+        &pEm->Motion_1D8,
+        (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x13)),
         0,
         0xAu,
         (MOTION_FLAGS_mb)1u,
         0.0,
         0);
-      ++a1->r_no_3_FF;
-      a1->m_Work3_434 = 0x1869F;
+      ++pEm->r_no_3_FF;
+      pEm->m_Work3_434 = 0x1869F;
       goto LABEL_7;
-    case 3u:
+    case 3:
 LABEL_7:
-      plOnBoat(a1);
-      if ( a1->Motion_1D8.Seq_frame_B8 > 13.69999980926514 && a1->Motion_1D8.Seq_frame_B8 < 14.30000019073486 )
+      plOnBoat(pEm);
+      if ( pEm->Motion_1D8.Seq_frame_B8 > 13.69999980926514 && pEm->Motion_1D8.Seq_frame_B8 < 14.30000019073486 )
       {
-        m_pSpear_560 = a1->m_pSpear_560;
-        if ( m_pSpear_560 )
+        pSpear = pEm->m_pSpear_560;
+        if ( pSpear )
         {
-          cObjSpear::setLost(m_pSpear_560);
-          a1->m_pSpear_560 = 0;
+          cObjSpear::setLost(pSpear);
+          pEm->m_pSpear_560 = 0;
         }
       }
-      if ( MotionMove(a1, 0) )
+      if ( MotionMove(pEm, 0) )
       {
-        v3 = pPL;
+        player = pPL;
         pPL->r_no_0_FC = 0;
-        *(_WORD *)&v3->r_no_1_FD = 0x20F;
-        v3->r_no_3_FF = 0;
+        *(uint16_t *)&player->r_no_1_FD = 0x20F;
+        player->r_no_3_FF = 0;
       }
       break;
     default:
       break;
   }
-  pl0fBossDieCamMove((cPl0f *)a1);
+  pl0fBossDieCamMove((cPl0f *)pEm);
 }
 
 //======================================================================
@@ -4057,51 +4076,51 @@ LABEL_7:
 // 1.1.0 FO: 0x004F15A0 | RVA: 0x004F21A0 | VA: 0x008F21A0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pl0f_plboat_R2_Guard(cPlayer *a1)
+void pl0f_plboat_R2_Guard(cPlayer *pEm)
 {
-  cObjSpear *m_pSpear_560; // ecx
-  cPlayer *v2; // eax
-  cPl0f *m_pBoat_55C; // edx
+  cObjSpear *pSpear;
+  cPlayer *player;
+  cPl0f *pBoat;
 
-  if ( a1->r_no_3_FF )
+  if ( pEm->r_no_3_FF )
   {
-    if ( a1->r_no_3_FF != 1 )
+    if ( pEm->r_no_3_FF != 1 )
       goto LABEL_9;
   }
   else
   {
     MotionSetCore(
-      a1,
-      &a1->Motion_1D8,
-      (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x1E)),
+      pEm,
+      &pEm->Motion_1D8,
+      (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x1E)),
       0,
       0xAu,
       (MOTION_FLAGS_mb)1u,
       0.0,
       0);
-    m_pSpear_560 = a1->m_pSpear_560;
-    a1->m_Frame_544 = 0.0;
-    a1->m_Blend_550 = 0.0;
-    a1->m_Hokan_549 = 0xA;
-    if ( m_pSpear_560 )
+    pSpear = pEm->m_pSpear_560;
+    pEm->m_Frame_544 = 0.0;
+    pEm->m_Blend_550 = 0.0;
+    pEm->m_Hokan_549 = 0xA;
+    if ( pSpear )
     {
-      cObjSpear::setLost(m_pSpear_560);
-      a1->m_pSpear_560 = 0;
+      cObjSpear::setLost(pSpear);
+      pEm->m_pSpear_560 = 0;
     }
-    ++a1->r_no_3_FF;
+    ++pEm->r_no_3_FF;
   }
-  plOnBoat(a1);
-  if ( MotionMove(a1, 0) )
+  plOnBoat(pEm);
+  if ( MotionMove(pEm, 0) )
   {
-    v2 = pPL;
+    player = pPL;
     pPL->r_no_0_FC = 0;
-    *(_WORD *)&v2->r_no_1_FD = 0x20F;
-    v2->r_no_3_FF = 0;
+    *(uint16_t *)&player->r_no_1_FD = 0x20F;
+    player->r_no_3_FF = 0;
   }
 LABEL_9:
-  m_pBoat_55C = a1->m_pBoat_55C;
-  if ( m_pBoat_55C )
-    pl0fBossCamMove(0, m_pBoat_55C);
+  pBoat = pEm->m_pBoat_55C;
+  if ( pBoat )
+    pl0fBossCamMove(0, pBoat);
 }
 
 //======================================================================
@@ -4110,117 +4129,117 @@ LABEL_9:
 // 1.1.0 FO: 0x004F1690 | RVA: 0x004F2290 | VA: 0x008F2290 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pl0f_plboat_R2_FallWater(cPlayer *a1)
+void pl0f_plboat_R2_FallWater(cPlayer *player)
 {
-  double v1; // st7
-  cPl0f *m_pBoat_55C; // edi
-  cObjSpear *m_pSpear_560; // ecx
-  GLOBAL_WK *v4; // eax
-  cPl0f *v5; // eax
-  float *p_m_Work2_mb_410; // ecx
-  cPlayer *v7; // eax
-  float v8; // [esp+18h] [ebp-14h]
-  Vec src; // [esp+1Ch] [ebp-10h] BYREF
+  double v1;
+  cPl0f *pBoat;
+  cObjSpear *pSpear;
+  GLOBAL_WK *game;
+  cPl0f *pBoat2;
+  float *p_m_Work2_mb;
+  cPlayer *player2;
+  float v8;
+  Vec src;
 
   v1 = 0.0;
-  m_pBoat_55C = a1->m_pBoat_55C;
+  pBoat = player->m_pBoat_55C;
   pG->Flags_STATUS_1_5020[0] |= STA_PL_SWIM;
-  if ( a1->r_no_3_FF )
+  if ( player->r_no_3_FF )
   {
-    if ( a1->r_no_3_FF != 1 )
+    if ( player->r_no_3_FF != 1 )
       goto LABEL_26;
   }
   else
   {
     MotionSetCore(
-      a1,
-      &a1->Motion_1D8,
-      (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x20)),
+      player,
+      &player->Motion_1D8,
+      (uint16_t *)((char *)player->pFile_380 + *((uint32_t *)player->pFile_380 + 0x20)),
       0,
       3u,
       (MOTION_FLAGS_mb)1u,
       0.0,
       0);
-    a1->ang_A0.x = 0.0;
-    a1->ang_A0.z = 0.0;
-    a1->m_Blend_550 = 0.0;
-    LifeDownSet2(a1, 0x1F4, 0, 1u);
+    player->ang_A0.x = 0.0;
+    player->ang_A0.z = 0.0;
+    player->m_Blend_550 = 0.0;
+    LifeDownSet2(player, 0x1F4, 0, 1u);
     VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 0xBu, 1u);
-    m_pSpear_560 = a1->m_pSpear_560;
-    if ( m_pSpear_560 )
+    pSpear = player->m_pSpear_560;
+    if ( pSpear )
     {
-      cObjSpear::setLost(m_pSpear_560);
-      a1->m_pSpear_560 = 0;
+      cObjSpear::setLost(pSpear);
+      player->m_pSpear_560 = 0;
     }
-    a1->m_Work0_408 = 65.0;
-    v4 = pG;
-    a1->m_Work0_408 = 1.0 - pG->deltaTime_70 + 65.0;
-    a1->m_Work1_40C = 23.0;
-    a1->m_Work1_40C = 1.0 - v4->deltaTime_70 + 23.0;
-    a1->m_Work3_434 = 0;
-    a1->m_Fwork0_448 = a1->ang_A0.y;
+    player->m_Work0_408 = 65.0;
+    game = pG;
+    player->m_Work0_408 = 1.0 - pG->deltaTime_70 + 65.0;
+    player->m_Work1_40C = 23.0;
+    player->m_Work1_40C = 1.0 - game->deltaTime_70 + 23.0;
+    player->m_Work3_434 = 0;
+    player->m_Fwork0_448 = player->ang_A0.y;
     cPlayer::endCamera(pPL);
-    pl00SetDropCam((float *)a1);
-    EstSet_0(a1, 0xFFFFFFFF, 0, 0, 0xFu, 0x15u, ESP_CORE_FLAG_NONE, 0x35u, m_pBoat_55C, 0);
-    a1->m_Work2_mb_410 = 26.0;
-    a1->m_Work2_mb_410 = 1.0 - pG->deltaTime_70 + 26.0;
-    a1->setRightHand(a1, 0);
-    SndCall(8u, 0x16u, &a1->pos_94, 0xFu, 0, 0);
+    pl00SetDropCam((float *)player);
+    EstSet_0(player, 0xFFFFFFFF, 0, 0, 0xFu, 0x15u, ESP_CORE_FLAG_NONE, 0x35u, pBoat, 0);
+    player->m_Work2_mb_410 = 26.0;
+    player->m_Work2_mb_410 = 1.0 - pG->deltaTime_70 + 26.0;
+    player->setRightHand(player, 0);
+    SndCall(8u, 0x16u, &player->pos_94, 0xFu, 0, 0);
     if ( pG->playerHpCur_4FB4 > 0 )
       PlSetDamageSe(0);
     else
       PlSetDamageSe(0xD);
     v1 = 0.0;
-    ++a1->r_no_3_FF;
+    ++player->r_no_3_FF;
   }
-  if ( v1 >= a1->m_Work0_408 )
+  if ( v1 >= player->m_Work0_408 )
   {
-    v8 = Muku(&a1->pos_94, &a1->m_pBoat_55C->pos_94, a1->ang_A0.y, 0.098174773) + a1->ang_A0.y;
-    a1->ang_A0.y = v8;
-    a1->ang_A0.y = LIMIT_ANGLE(v8);
+    v8 = Muku(&player->pos_94, &player->m_pBoat_55C->pos_94, player->ang_A0.y, 0.098174773) + player->ang_A0.y;
+    player->ang_A0.y = v8;
+    player->ang_A0.y = LIMIT_ANGLE(v8);
     v1 = 0.0;
   }
   else
   {
-    a1->m_Work0_408 = a1->m_Work0_408 - pG->deltaTime_70;
+    player->m_Work0_408 = player->m_Work0_408 - pG->deltaTime_70;
   }
-  if ( v1 < a1->m_Work1_40C )
+  if ( v1 < player->m_Work1_40C )
   {
-    a1->m_Work1_40C = a1->m_Work1_40C - pG->deltaTime_70;
-    v5 = a1->m_pBoat_55C;
+    player->m_Work1_40C = player->m_Work1_40C - pG->deltaTime_70;
+    pBoat2 = player->m_pBoat_55C;
     src.x = v1;
     src.y = v1;
     src.z = v1;
-    PSMTXMultVec(v5->mat_C, &src, &a1->pos_94);
-    if ( FixedFrame::operator==(&a1->m_Work1_40C, 0) )
-      a1->pos_94.y = a1->pos_94.y + 150.0;
+    PSMTXMultVec(pBoat2->mat_C, &src, &player->pos_94);
+    if ( FixedFrame::operator==(&player->m_Work1_40C, 0) )
+      player->pos_94.y = player->pos_94.y + 150.0;
     v1 = 0.0;
   }
-  p_m_Work2_mb_410 = &a1->m_Work2_mb_410;
-  if ( v1 < a1->m_Work2_mb_410 )
+  p_m_Work2_mb = &player->m_Work2_mb_410;
+  if ( v1 < player->m_Work2_mb_410 )
   {
-    *p_m_Work2_mb_410 = *p_m_Work2_mb_410 - pG->deltaTime_70;
-    if ( FixedFrame::operator==(p_m_Work2_mb_410, 0) )
+    *p_m_Work2_mb = *p_m_Work2_mb - pG->deltaTime_70;
+    if ( FixedFrame::operator==(p_m_Work2_mb, 0) )
     {
-      EstSet_0(0, 0xFFFFFFFF, &a1->pos_94, 0, 0xFu, 0x14u, ESP_CORE_FLAG_NONE, 0x35u, a1, 0);
-      SndCall(8u, 2u, &a1->pos_94, 0xFu, 0, 0);
+      EstSet_0(0, 0xFFFFFFFF, &player->pos_94, 0, 0xFu, 0x14u, ESP_CORE_FLAG_NONE, 0x35u, player, 0);
+      SndCall(8u, 2u, &player->pos_94, 0xFu, 0, 0);
       SndStrVolSet(0, 5, 0x46, 1);
     }
   }
-  if ( a1->Motion_1D8.Seq_frame_B8 > 122.6999969482422 && a1->Motion_1D8.Seq_frame_B8 < 123.3000030517578 )
+  if ( player->Motion_1D8.Seq_frame_B8 > 122.6999969482422 && player->Motion_1D8.Seq_frame_B8 < 123.3000030517578 )
   {
-    SndCall(8u, 3u, &a1->pos_94, 0xFu, 0, 0);
+    SndCall(8u, 3u, &player->pos_94, 0xFu, 0, 0);
     SndStrVolReset(0, 5, 1);
   }
-  if ( MotionMove(a1, 0) && pG->playerHpCur_4FB4 > 0 )
+  if ( MotionMove(player, 0) && pG->playerHpCur_4FB4 > 0 )
   {
-    v7 = pPL;
+    player2 = pPL;
     pPL->r_no_0_FC = 0;
-    *(_WORD *)&v7->r_no_1_FD = 0x60F;
-    v7->r_no_3_FF = 0;
+    *(uint16_t *)&player2->r_no_1_FD = 0x60F;
+    player2->r_no_3_FF = 0;
   }
 LABEL_26:
-  pl00DropCamMove((float *)a1);
+  pl00DropCamMove((float *)player);
 }
 
 //======================================================================
@@ -4229,250 +4248,250 @@ LABEL_26:
 // 1.1.0 FO: 0x004F1B00 | RVA: 0x004F2700 | VA: 0x008F2700 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pl0f_plboat_R2_Swim(cPlayer *a1)
+void pl0f_plboat_R2_Swim(cPlayer *player)
 {
-  cPl0f *m_pBoat_55C; // ebx
-  int v2; // edi
-  GLOBAL_WK *v3; // eax
-  cPl0f *v4; // ecx
-  double v5; // st7
-  int32_t v6; // eax
-  _DWORD *pFile_380; // ecx
-  double v8; // st7
-  int v9; // edx
-  uint16_t *v10; // edx
-  int Seq_frame_num_BC; // eax
-  double v12; // st7
-  uint8_t dynamicDifficultyLevel_4F98; // al
-  double v14; // st7
-  cPlayer *v15; // eax
-  float scale; // [esp+4h] [ebp-2Ch]
-  float Ret; // [esp+14h] [ebp-1Ch] BYREF
-  float v18; // [esp+18h] [ebp-18h]
-  int v19; // [esp+1Ch] [ebp-14h]
-  Vec b; // [esp+20h] [ebp-10h] BYREF
+  cPl0f *pBoat;
+  int v2;
+  GLOBAL_WK *game;
+  cPl0f *pBoat2;
+  double v5;
+  int32_t v6;
+  uint32_t *pFile;
+  double v8;
+  int v9;
+  uint16_t *pSeq;
+  int Seq_frame_num;
+  double v12;
+  uint8_t dynamicDifficultyLevel;
+  double v14;
+  cPlayer *player2;
+  float scale;
+  float Ret;
+  float v18;
+  int v19;
+  Vec b;
 
-  m_pBoat_55C = a1->m_pBoat_55C;
+  pBoat = player->m_pBoat_55C;
   v2 = 0;
-  if ( m_pBoat_55C && !m_pBoat_55C->First_camck_475 )
+  if ( pBoat && !pBoat->First_camck_475 )
   {
-    m_pBoat_55C->First_camck_475 = 1;
+    pBoat->First_camck_475 = 1;
     v2 = 1;
   }
   pG->Flags_STATUS_1_5020[0] |= STA_PL_SWIM;
-  if ( a1->r_no_3_FF )
+  if ( player->r_no_3_FF )
   {
-    if ( a1->r_no_3_FF != 1 )
+    if ( player->r_no_3_FF != 1 )
       goto LABEL_48;
   }
   else
   {
-    a1->ang_A0.x = 0.0;
-    a1->ang_A0.z = 0.0;
-    pl0fSwimPosSet((cPl0f *)a1);
-    EffectEspDelete(ESP_CORE_FLAG_NONE, 0x34u, a1, 0);
-    EffectEspgenDelete(ESP_CORE_FLAG_NONE, 0x34u, a1);
-    EffectEfmDelete(ESP_CORE_FLAG_NONE, 0x34u, a1);
+    player->ang_A0.x = 0.0;
+    player->ang_A0.z = 0.0;
+    pl0fSwimPosSet((cPl0f *)player);
+    EffectEspDelete(ESP_CORE_FLAG_NONE, 0x34u, player, 0);
+    EffectEspgenDelete(ESP_CORE_FLAG_NONE, 0x34u, player);
+    EffectEfmDelete(ESP_CORE_FLAG_NONE, 0x34u, player);
     pG->Flags_STATUS_1_5020[0] &= ~STA_WATER_CAMERA;
-    a1->m_Work0_408 = 0.0;
-    a1->m_Work1_42C = 1;
-    a1->m_Work2_mb_410 = 4.0;
-    v3 = pG;
-    a1->m_Work2_mb_410 = 1.0 - pG->deltaTime_70 + 4.0;
-    a1->m_Work4_418 = 0.0;
-    a1->m_Work5_mb_41C = 15.0;
-    a1->m_Work5_mb_41C = 1.0 - v3->deltaTime_70 + 15.0;
+    player->m_Work0_408 = 0.0;
+    player->m_Work1_42C = 1;
+    player->m_Work2_mb_410 = 4.0;
+    game = pG;
+    player->m_Work2_mb_410 = 1.0 - pG->deltaTime_70 + 4.0;
+    player->m_Work4_418 = 0.0;
+    player->m_Work5_mb_41C = 15.0;
+    player->m_Work5_mb_41C = 1.0 - game->deltaTime_70 + 15.0;
     if ( (Rnd() & 1) != 0 || v2 )
     {
-      pl00SetSwimCam((int)a1);
-      a1->m_Work3_mb_414 = 0.0;
+      pl00SetSwimCam((int)player);
+      player->m_Work3_mb_414 = 0.0;
     }
     else
     {
-      pl00SetChaseCam((float *)a1);
-      a1->m_Work3_mb_414 = 90.0;
-      a1->m_Work3_mb_414 = 1.0 - pG->deltaTime_70 + 90.0;
-      EstSet_0(0, 0xFFFFFFFF, 0, 0, 0xFu, 0xEu, ESP_CORE_FLAG_NONE, 0x34u, a1, 0);
+      pl00SetChaseCam((float *)player);
+      player->m_Work3_mb_414 = 90.0;
+      player->m_Work3_mb_414 = 1.0 - pG->deltaTime_70 + 90.0;
+      EstSet_0(0, 0xFFFFFFFF, 0, 0, 0xFu, 0xEu, ESP_CORE_FLAG_NONE, 0x34u, player, 0);
       pG->Flags_STATUS_1_5020[0] |= STA_WATER_CAMERA;
     }
     MotionSetCore(
-      a1,
-      &a1->Motion_1D8,
-      (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x14)),
-      (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x15)),
+      player,
+      &player->Motion_1D8,
+      (uint16_t *)((char *)player->pFile_380 + *((uint32_t *)player->pFile_380 + 0x14)),
+      (uint16_t *)((char *)player->pFile_380 + *((uint32_t *)player->pFile_380 + 0x15)),
       5u,
       (MOTION_FLAGS_mb)5u,
       0.0,
       0);
-    v4 = a1->m_pBoat_55C;
-    a1->m_VecWork0_44C.x = 0.0;
-    a1->m_VecWork0_44C.y = 0.0;
-    a1->m_VecWork0_44C.z = 50.0;
-    *(float *)&v19 = Muku(&a1->pos_94, &v4->pos_94, a1->ang_A0.y, 3.1415927) + a1->ang_A0.y;
+    pBoat2 = player->m_pBoat_55C;
+    player->m_VecWork0_44C.x = 0.0;
+    player->m_VecWork0_44C.y = 0.0;
+    player->m_VecWork0_44C.z = 50.0;
+    *(float *)&v19 = Muku(&player->pos_94, &pBoat2->pos_94, player->ang_A0.y, 3.1415927) + player->ang_A0.y;
     v5 = *(float *)&v19;
-    a1->ang_A0.y = *(float *)&v19;
+    player->ang_A0.y = *(float *)&v19;
     scale = v5;
-    a1->ang_A0.y = LIMIT_ANGLE(scale);
-    ++a1->r_no_3_FF;
+    player->ang_A0.y = LIMIT_ANGLE(scale);
+    ++player->r_no_3_FF;
   }
-  v6 = (int)(a1->m_Work0_408 / 20.0);
+  v6 = (int)(player->m_Work0_408 / 20.0);
   if ( v6 > 7 )
     v6 = 7;
-  if ( v6 != a1->m_Work1_42C )
+  if ( v6 != player->m_Work1_42C )
   {
-    a1->m_Work1_42C = v6;
+    player->m_Work1_42C = v6;
     switch ( v6 )
     {
       case 1:
-        pFile_380 = a1->pFile_380;
+        pFile = player->pFile_380;
         v8 = 62.5;
-        v9 = pFile_380[0x16];
+        v9 = pFile[0x16];
         break;
       case 2:
-        pFile_380 = a1->pFile_380;
+        pFile = player->pFile_380;
         v8 = 75.0;
-        v9 = pFile_380[0x17];
+        v9 = pFile[0x17];
         break;
       case 3:
-        pFile_380 = a1->pFile_380;
+        pFile = player->pFile_380;
         v8 = 87.5;
-        v9 = pFile_380[0x18];
+        v9 = pFile[0x18];
         break;
       case 4:
-        pFile_380 = a1->pFile_380;
+        pFile = player->pFile_380;
         v8 = 100.0;
-        v9 = pFile_380[0x19];
+        v9 = pFile[0x19];
         break;
       case 5:
-        pFile_380 = a1->pFile_380;
+        pFile = player->pFile_380;
         v8 = 120.5;
-        v9 = pFile_380[0x1A];
+        v9 = pFile[0x1A];
         break;
       case 6:
-        pFile_380 = a1->pFile_380;
+        pFile = player->pFile_380;
         v8 = 140.0;
-        v9 = pFile_380[0x1B];
+        v9 = pFile[0x1B];
         break;
       case 7:
-        pFile_380 = a1->pFile_380;
+        pFile = player->pFile_380;
         v8 = 170.0;
-        v9 = pFile_380[0x1C];
+        v9 = pFile[0x1C];
         break;
       default:
-        pFile_380 = a1->pFile_380;
+        pFile = player->pFile_380;
         v8 = 50.0;
-        v9 = pFile_380[0x15];
+        v9 = pFile[0x15];
         break;
     }
-    v10 = (uint16_t *)((char *)pFile_380 + v9);
-    a1->m_VecWork0_44C.z = v8;
-    LODWORD(v18) = *v10;
-    Seq_frame_num_BC = a1->Motion_1D8.Seq_frame_num_BC;
+    pSeq = (uint16_t *)((char *)pFile + v9);
+    player->m_VecWork0_44C.z = v8;
+    LODWORD(v18) = *pSeq;
+    Seq_frame_num = player->Motion_1D8.Seq_frame_num_BC;
     v18 = (float)SLODWORD(v18);
-    *(float *)&v19 = a1->Motion_1D8.Seq_frame_B8 / (double)Seq_frame_num_BC;
+    *(float *)&v19 = player->Motion_1D8.Seq_frame_B8 / (double)Seq_frame_num;
     v12 = v18;
     v18 = *(float *)&v19 * v18;
     *(float *)&v19 = v18 + pG->deltaTime_70;
     if ( *(float *)&v19 >= v12 )
       *(float *)&v19 = 0.0;
     MotionSetCore(
-      a1,
-      &a1->Motion_1D8,
-      (uint16_t *)((char *)pFile_380 + pFile_380[0x14]),
-      v10,
-      a1->Motion_1D8.Hokan_cnt_C5,
+      player,
+      &player->Motion_1D8,
+      (uint16_t *)((char *)pFile + pFile[0x14]),
+      pSeq,
+      player->Motion_1D8.Hokan_cnt_C5,
       (MOTION_FLAGS_mb)5u,
       *(float *)&v19,
       0);
   }
-  if ( (a1->Motion_1D8.Seq_old_B0.data & 0x40000000) != 0 )
+  if ( (player->Motion_1D8.Seq_old_B0.data & 0x40000000) != 0 )
   {
-    EstSet_0(a1, 0xFFFFFFFF, 0, 0, 0xFu, 0x11u, ESP_CORE_FLAG_NONE, 0x35u, m_pBoat_55C, 0);
-    SndCall(8u, 0x1Au, &a1->pos_94, 0xFu, 0, 0);
+    EstSet_0(player, 0xFFFFFFFF, 0, 0, 0xFu, 0x11u, ESP_CORE_FLAG_NONE, 0x35u, pBoat, 0);
+    SndCall(8u, 0x1Au, &player->pos_94, 0xFu, 0, 0);
   }
-  if ( (a1->Motion_1D8.Seq_old_B0.data & 0x80000000) != 0 )
+  if ( (player->Motion_1D8.Seq_old_B0.data & 0x80000000) != 0 )
   {
-    EstSet_0(a1, 0xFFFFFFFF, 0, 0, 0xFu, 0x12u, ESP_CORE_FLAG_NONE, 0x35u, m_pBoat_55C, 0);
-    SndCall(8u, 0x19u, &a1->pos_94, 0xFu, 0, 0);
+    EstSet_0(player, 0xFFFFFFFF, 0, 0, 0xFu, 0x12u, ESP_CORE_FLAG_NONE, 0x35u, pBoat, 0);
+    SndCall(8u, 0x19u, &player->pos_94, 0xFu, 0, 0);
   }
-  if ( a1->m_Work2_mb_410 <= 0.0 )
+  if ( player->m_Work2_mb_410 <= 0.0 )
   {
-    a1->m_Work2_mb_410 = 3.0;
-    a1->m_Work2_mb_410 = 1.0 - pG->deltaTime_70 + 3.0;
-    EstSet_0(a1, 0xFFFFFFFF, 0, 0, 0xFu, 0x10u, ESP_CORE_FLAG_NONE, 0x35u, m_pBoat_55C, 0);
+    player->m_Work2_mb_410 = 3.0;
+    player->m_Work2_mb_410 = 1.0 - pG->deltaTime_70 + 3.0;
+    EstSet_0(player, 0xFFFFFFFF, 0, 0, 0xFu, 0x10u, ESP_CORE_FLAG_NONE, 0x35u, pBoat, 0);
   }
   else
   {
-    a1->m_Work2_mb_410 = a1->m_Work2_mb_410 - pG->deltaTime_70;
+    player->m_Work2_mb_410 = player->m_Work2_mb_410 - pG->deltaTime_70;
   }
-  dynamicDifficultyLevel_4F98 = pG->dynamicDifficultyLevel_4F98;
+  dynamicDifficultyLevel = pG->dynamicDifficultyLevel_4F98;
   v19 = 8;
-  if ( dynamicDifficultyLevel_4F98 < 4u )
+  if ( dynamicDifficultyLevel < 4u )
     v19 = 0xC;
-  if ( dynamicDifficultyLevel_4F98 > 6u )
+  if ( dynamicDifficultyLevel > 6u )
     v19 = 4;
-  a1->m_Work4_418 = pG->deltaTime_70 + a1->m_Work4_418;
+  player->m_Work4_418 = pG->deltaTime_70 + player->m_Work4_418;
   v18 = (float)v19;
-  if ( v18 < (double)a1->m_Work4_418 )
+  if ( v18 < (double)player->m_Work4_418 )
   {
-    a1->m_Work4_418 = v18;
-    if ( a1->m_Work0_408 > 0.0 )
-      a1->m_Work0_408 = a1->m_Work0_408 - pG->deltaTime_70;
+    player->m_Work4_418 = v18;
+    if ( player->m_Work0_408 > 0.0 )
+      player->m_Work0_408 = player->m_Work0_408 - pG->deltaTime_70;
   }
   if ( KeyTrgCheck(KEY_A) )
   {
     v14 = pG->playerHpCur_4FB4 > 1
-        ? a1->m_Work0_408 + a1->m_Work4_418
-        : a1->m_Work4_418 - 0.5 * a1->m_Work4_418 + a1->m_Work0_408;
-    a1->m_Work0_408 = v14;
-    a1->m_Work4_418 = 0.0;
-    if ( a1->m_Work0_408 > 159.0 )
+        ? player->m_Work0_408 + player->m_Work4_418
+        : player->m_Work4_418 - 0.5 * player->m_Work4_418 + player->m_Work0_408;
+    player->m_Work0_408 = v14;
+    player->m_Work4_418 = 0.0;
+    if ( player->m_Work0_408 > 159.0 )
     {
-      a1->m_Work0_408 = 159.0;
-      a1->m_Work0_408 = 1.0 - pG->deltaTime_70 + 159.0;
+      player->m_Work0_408 = 159.0;
+      player->m_Work0_408 = 1.0 - pG->deltaTime_70 + 159.0;
     }
   }
-  PSMTXMultVecSR(a1->mat_C, &a1->m_VecWork0_44C, &b);
+  PSMTXMultVecSR(player->mat_C, &player->m_VecWork0_44C, &b);
   PSVECScale(&b, &b, pG->deltaTime_70);
-  PSVECAdd(&a1->pos_94, &b, &a1->pos_94);
-  MotionMove(a1, 0);
+  PSVECAdd(&player->pos_94, &b, &player->pos_94);
+  MotionMove(player, 0);
 LABEL_48:
-  if ( GetWaterHeight(&a1->pos_94, &Ret) )
-    a1->pos_94.y = Ret - 100.0;
-  if ( a1->m_Work5_mb_41C <= 0.0 )
+  if ( GetWaterHeight(&player->pos_94, &Ret) )
+    player->pos_94.y = Ret - 100.0;
+  if ( player->m_Work5_mb_41C <= 0.0 )
   {
-    if ( a1->m_pBoat_55C->l_pl_378 < 3240000.0 )
+    if ( player->m_pBoat_55C->l_pl_378 < 3240000.0 )
     {
-      v15 = pPL;
+      player2 = pPL;
       pPL->r_no_0_FC = 0;
-      *(_WORD *)&v15->r_no_1_FD = 0x80F;
-      v15->r_no_3_FF = 0;
-      a1->m_pBoat_55C->r_no_0_FC = 1;
-      a1->m_pBoat_55C->r_no_1_FD = 5;
-      a1->m_pBoat_55C->r_no_2_FE = 0;
-      a1->m_pBoat_55C->r_no_3_FF = 0;
+      *(uint16_t *)&player2->r_no_1_FD = 0x80F;
+      player2->r_no_3_FF = 0;
+      player->m_pBoat_55C->r_no_0_FC = 1;
+      player->m_pBoat_55C->r_no_1_FD = 5;
+      player->m_pBoat_55C->r_no_2_FE = 0;
+      player->m_pBoat_55C->r_no_3_FF = 0;
     }
   }
   else
   {
-    a1->m_Work5_mb_41C = a1->m_Work5_mb_41C - pG->deltaTime_70;
+    player->m_Work5_mb_41C = player->m_Work5_mb_41C - pG->deltaTime_70;
   }
-  if ( a1->m_Work3_mb_414 > 0.0 )
+  if ( player->m_Work3_mb_414 > 0.0 )
   {
-    a1->m_Work3_mb_414 = a1->m_Work3_mb_414 - pG->deltaTime_70;
-    if ( FixedFrame::operator==(&a1->m_Work3_mb_414, 0) )
+    player->m_Work3_mb_414 = player->m_Work3_mb_414 - pG->deltaTime_70;
+    if ( FixedFrame::operator==(&player->m_Work3_mb_414, 0) )
     {
-      pl00SetSwimCam((int)a1);
-      EffectEspDelete(ESP_CORE_FLAG_NONE, 0x34u, a1, 0);
-      EffectEspgenDelete(ESP_CORE_FLAG_NONE, 0x34u, a1);
-      EffectEfmDelete(ESP_CORE_FLAG_NONE, 0x34u, a1);
+      pl00SetSwimCam((int)player);
+      EffectEspDelete(ESP_CORE_FLAG_NONE, 0x34u, player, 0);
+      EffectEspgenDelete(ESP_CORE_FLAG_NONE, 0x34u, player);
+      EffectEfmDelete(ESP_CORE_FLAG_NONE, 0x34u, player);
       pG->Flags_STATUS_1_5020[0] &= ~STA_WATER_CAMERA;
     }
   }
-  if ( a1->m_Work3_mb_414 <= 0.0 )
-    pl00SwimCamMove(a1);
+  if ( player->m_Work3_mb_414 <= 0.0 )
+    pl00SwimCamMove(player);
   else
-    pl00ChaseCamMove((float *)a1);
+    pl00ChaseCamMove((float *)player);
   cActionButton::setWii(
     &ActBtn,
     ACT_SWIM,
@@ -4492,72 +4511,71 @@ LABEL_48:
 // 1.1.0 FO: 0x004F23E0 | RVA: 0x004F2FE0 | VA: 0x008F2FE0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pl0f_plboat_R2_WaterRide(cPlayer *a1)
+void pl0f_plboat_R2_WaterRide(cPlayer *player)
 {
-  cPl0f *m_pBoat_55C; // edi
-  cPlayer *v2; // eax
-  float v3; // [esp+18h] [ebp-44h]
-  float v4; // [esp+18h] [ebp-44h]
-  Vec b; // [esp+1Ch] [ebp-40h] BYREF
-  float m[3][4]; // [esp+28h] [ebp-34h] BYREF
+  cPl0f *pBoat;
+  cPlayer *player2;
+  float v3;
+  float muku2Ret;
+  Vec b;
+  float m[3][4];
 
-  m_pBoat_55C = a1->m_pBoat_55C;
-  if ( a1->r_no_3_FF )
+  pBoat = player->m_pBoat_55C;
+  if ( player->r_no_3_FF )
   {
-    if ( a1->r_no_3_FF != 1 )
+    if ( player->r_no_3_FF != 1 )
       goto LABEL_7;
   }
   else
   {
     MotionSetCore(
-      a1,
-      &a1->Motion_1D8,
-      (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x21)),
+      player,
+      &player->Motion_1D8,
+      (uint16_t *)((char *)player->pFile_380 + *((uint32_t *)player->pFile_380 + 0x21)),
       0,
       0xFu,
       (MOTION_FLAGS_mb)5u,
       0.0,
       0);
-    a1->m_BoatPlDir_564 = 0.0;
-    a1->m_Blend_550 = 0.0;
-    PSMTXRotRad(m, 0x79, m_pBoat_55C->ang_A0.y);
-    TransMatrix(m, &m_pBoat_55C->pos_94);
+    player->m_BoatPlDir_564 = 0.0;
+    player->m_Blend_550 = 0.0;
+    PSMTXRotRad(m, 0x79, pBoat->ang_A0.y);
+    TransMatrix(m, &pBoat->pos_94);
     b.x = 1604.49;
     b.y = 0.0;
     b.z = -50.0;
     PSMTXMultVec(m, &b, &b);
-    PSVECSubtract(&b, &a1->pos_94, &a1->m_VecWork0_44C);
-    v3 = a1->m_pBoat_55C->ang_A0.y - 1.570796370506287;
-    a1->ang_A0.y = v3;
-    a1->ang_A0.y = LIMIT_ANGLE(v3);
-    EstSet_0(a1, 0xFFFFFFFF, 0, 0, 0xFu, 0x16u, ESP_CORE_FLAG_NONE, 0x35u, m_pBoat_55C, 0);
-    stru_87D2BC = m_pBoat_55C->pos_94;
-    flt_87D2B8 = m_pBoat_55C->ang_A0.y;
-    ++a1->r_no_3_FF;
+    PSVECSubtract(&b, &player->pos_94, &player->m_VecWork0_44C);
+    v3 = player->m_pBoat_55C->ang_A0.y - 1.570796370506287;
+    player->ang_A0.y = v3;
+    player->ang_A0.y = LIMIT_ANGLE(v3);
+    EstSet_0(player, 0xFFFFFFFF, 0, 0, 0xFu, 0x16u, ESP_CORE_FLAG_NONE, 0x35u, pBoat, 0);
+    stru_87D2BC = pBoat->pos_94;
+    flt_87D2B8 = pBoat->ang_A0.y;
+    ++player->r_no_3_FF;
   }
-  PSVECScale(&a1->m_VecWork0_44C, &b, 0.30000001);
-  PSVECAdd(&a1->pos_94, &b, &a1->pos_94);
-  PSVECSubtract(&a1->m_VecWork0_44C, &b, &a1->m_VecWork0_44C);
-  PSVECSubtract(&m_pBoat_55C->pos_94, &stru_87D2BC, &b);
-  stru_87D2BC = m_pBoat_55C->pos_94;
-  PSVECAdd(&a1->pos_94, &b, &a1->pos_94);
-  v4 = Muku2(flt_87D2B8, m_pBoat_55C->ang_A0.y, 3.1415927);
-  a1->ang_A0.y = a1->ang_A0.y + v4;
-  flt_87D2B8 = m_pBoat_55C->ang_A0.y;
-  if ( MotionMove(a1, 0) )
+  PSVECScale(&player->m_VecWork0_44C, &b, 0.30000001);
+  PSVECAdd(&player->pos_94, &b, &player->pos_94);
+  PSVECSubtract(&player->m_VecWork0_44C, &b, &player->m_VecWork0_44C);
+  PSVECSubtract(&pBoat->pos_94, &stru_87D2BC, &b);
+  stru_87D2BC = pBoat->pos_94;
+  PSVECAdd(&player->pos_94, &b, &player->pos_94);
+  muku2Ret = Muku2(flt_87D2B8, pBoat->ang_A0.y, 3.1415927);
+  player->ang_A0.y = player->ang_A0.y + muku2Ret;
+  flt_87D2B8 = pBoat->ang_A0.y;
+  if ( MotionMove(player, 0) )
   {
-    cPlBody::initWepHand(a1->Body_7E4, (uint32_t)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 8));
-    a1->setRightHand(a1, 1);
-    cPlWep::setTrans(a1->Wep_7D8, 0, 0);
-    v2 = pPL;
+    cPlBody::initWepHand(player->Body_7E4, (uint32_t)player->pFile_380 + *((uint32_t *)player->pFile_380 + 8));
+    player->setRightHand(player, 1);
+    cPlWep::setTrans(player->Wep_7D8, 0, 0);
+    player2 = pPL;
     pPL->r_no_0_FC = 0;
-    *(_WORD *)&v2->r_no_1_FD = 0x20F;
-    v2->r_no_3_FF = 0;
+    *(uint16_t *)&player2->r_no_1_FD = 0x20F;
+    player2->r_no_3_FF = 0;
   }
 LABEL_7:
-  pl00SwimCamMove(a1);
+  pl00SwimCamMove(player);
 }
-// 87D2B8: using guessed type float flt_87D2B8;
 
 //======================================================================
 // pl0f_plboat_R2_Die
@@ -4565,84 +4583,84 @@ LABEL_7:
 // 1.1.0 FO: 0x004F2700 | RVA: 0x004F3300 | VA: 0x008F3300 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pl0f_plboat_R2_Die(cPlayer *a1)
+void pl0f_plboat_R2_Die(cPlayer *pEm)
 {
-  cPl0f *m_pBoat_55C; // eax
-  cEm *pBoss_418; // edi
-  double v3; // st7
-  cParts *PartsPtr; // eax
-  float *p_m_Work1_40C; // ecx
+  cPl0f *pBoat;
+  cEm *pBoss;
+  double v3;
+  cParts *PartsPtr;
+  float *p_m_Work1;
 
-  m_pBoat_55C = a1->m_pBoat_55C;
-  if ( m_pBoat_55C )
-    pBoss_418 = m_pBoat_55C->pBoss_418;
+  pBoat = pEm->m_pBoat_55C;
+  if ( pBoat )
+    pBoss = pBoat->pBoss_418;
   else
-    pBoss_418 = 0;
+    pBoss = 0;
   v3 = 0.0;
-  if ( a1->r_no_3_FF )
+  if ( pEm->r_no_3_FF )
   {
-    if ( a1->r_no_3_FF != 1 )
+    if ( pEm->r_no_3_FF != 1 )
       goto LABEL_18;
   }
   else
   {
     MotionSetCore(
-      a1,
-      &a1->Motion_1D8,
-      (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x28)),
+      pEm,
+      &pEm->Motion_1D8,
+      (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x28)),
       0,
       0,
       (MOTION_FLAGS_mb)5u,
       0.0,
       0);
-    if ( pBoss_418 && SLOBYTE(pBoss_418->flag_3D0) < 0 && (Rnd() & 1) != 0 )
+    if ( pBoss && SLOBYTE(pBoss->flag_3D0) < 0 && (Rnd() & 1) != 0 )
     {
-      pl00SetDieCam((float *)a1);
-      a1->m_Work0_428 = 1;
-      a1->m_Work1_40C = 60.0;
-      a1->m_Work1_40C = 1.0 - pG->deltaTime_70 + 60.0;
-      EffectEspDelete(ESP_CORE_FLAG_NONE, LOBYTE(pBoss_418[2].LightInfo_164.Offset_58.y), pBoss_418, 0);
-      EffectEspgenDelete(ESP_CORE_FLAG_NONE, LOBYTE(pBoss_418[2].LightInfo_164.Offset_58.y), pBoss_418);
-      EffectEfmDelete(ESP_CORE_FLAG_NONE, LOBYTE(pBoss_418[2].LightInfo_164.Offset_58.y), pBoss_418);
-      EstSet_0(pBoss_418, 0xFFFFFFFF, 0, 0, 0x27u, 0xAu, ESP_CORE_FLAG_NONE, 0, pBoss_418, 0);
+      pl00SetDieCam((float *)pEm);
+      pEm->m_Work0_428 = 1;
+      pEm->m_Work1_40C = 60.0;
+      pEm->m_Work1_40C = 1.0 - pG->deltaTime_70 + 60.0;
+      EffectEspDelete(ESP_CORE_FLAG_NONE, LOBYTE(pBoss[2].LightInfo_164.Offset_58.y), pBoss, 0);
+      EffectEspgenDelete(ESP_CORE_FLAG_NONE, LOBYTE(pBoss[2].LightInfo_164.Offset_58.y), pBoss);
+      EffectEfmDelete(ESP_CORE_FLAG_NONE, LOBYTE(pBoss[2].LightInfo_164.Offset_58.y), pBoss);
+      EstSet_0(pBoss, 0xFFFFFFFF, 0, 0, 0x27u, 0xAu, ESP_CORE_FLAG_NONE, 0, pBoss, 0);
     }
     else
     {
-      a1->m_Work0_428 = 0;
-      a1->m_Work1_40C = 1.0;
+      pEm->m_Work0_428 = 0;
+      pEm->m_Work1_40C = 1.0;
     }
     VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 0xDu, 1u);
     v3 = 0.0;
-    ++a1->r_no_3_FF;
+    ++pEm->r_no_3_FF;
   }
-  if ( pBoss_418 )
+  if ( pBoss )
   {
-    a1->pos_94.x = v3;
-    a1->pos_94.y = -300.0;
-    a1->pos_94.z = 700.0;
-    a1->ang_A0.x = 1.5707964;
-    a1->ang_A0.y = v3;
-    a1->ang_A0.z = v3;
-    RotMatrix(a1->mat_C, &a1->ang_A0);
-    TransMatrix(a1->mat_C, &a1->pos_94);
-    ScaleMatrix(a1->mat_C, &a1->scale_AC);
-    PartsPtr = cModel::getPartsPtr(pBoss_418, 8);
-    PSMTXConcat(PartsPtr->mat_C, a1->mat_C, a1->mat_C);
-    a1->Motion_1D8.Mot_flag_44 |= 0x40000000u;
+    pEm->pos_94.x = v3;
+    pEm->pos_94.y = -300.0;
+    pEm->pos_94.z = 700.0;
+    pEm->ang_A0.x = 1.5707964;
+    pEm->ang_A0.y = v3;
+    pEm->ang_A0.z = v3;
+    RotMatrix(pEm->mat_C, &pEm->ang_A0);
+    TransMatrix(pEm->mat_C, &pEm->pos_94);
+    ScaleMatrix(pEm->mat_C, &pEm->scale_AC);
+    PartsPtr = cModel::getPartsPtr(pBoss, 8);
+    PSMTXConcat(PartsPtr->mat_C, pEm->mat_C, pEm->mat_C);
+    pEm->Motion_1D8.Mot_flag_44 |= 0x40000000u;
   }
-  MotionMove(a1, 0);
-  p_m_Work1_40C = &a1->m_Work1_40C;
-  if ( a1->m_Work1_40C > 0.0 )
+  MotionMove(pEm, 0);
+  p_m_Work1 = &pEm->m_Work1_40C;
+  if ( pEm->m_Work1_40C > 0.0 )
   {
-    *p_m_Work1_40C = *p_m_Work1_40C - pG->deltaTime_70;
-    if ( FixedFrame::operator==(p_m_Work1_40C, 0) )
+    *p_m_Work1 = *p_m_Work1 - pG->deltaTime_70;
+    if ( FixedFrame::operator==(p_m_Work1, 0) )
       pG->playerHpCur_4FB4 = 0;
   }
 LABEL_18:
-  if ( a1->m_Work0_428 )
-    pl00DieCamMove((int)a1);
+  if ( pEm->m_Work0_428 )
+    pl00DieCamMove((int)pEm);
   else
-    pl00SwimCamMove(a1);
+    pl00SwimCamMove(pEm);
 }
 
 //======================================================================
@@ -4651,42 +4669,42 @@ LABEL_18:
 // 1.1.0 FO: 0x004F29C0 | RVA: 0x004F35C0 | VA: 0x008F35C0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pl0f_plboat_R2_R10dIn(cPlayer *a1)
+void pl0f_plboat_R2_R10dIn(cPlayer *pEm)
 {
-  _DWORD *pFile_380; // eax
-  int32_t m_Work7_444; // eax
+  uint32_t *pFile;
+  int32_t Work7;
 
-  if ( !a1->r_no_3_FF )
+  if ( !pEm->r_no_3_FF )
   {
-    cPlBody::initWepHand(a1->Body_7E4, (uint32_t)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 8));
-    a1->setRightHand(a1, 1);
-    cPlWep::setTrans(a1->Wep_7D8, 0, 0);
-    ++a1->r_no_3_FF;
-    a1->m_Frame_544 = 0.0;
-    a1->m_Blend_550 = 0.0;
-    a1->m_Work7_444 = 1;
-    a1->m_Hokan_549 = 0;
+    cPlBody::initWepHand(pEm->Body_7E4, (uint32_t)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 8));
+    pEm->setRightHand(pEm, 1);
+    cPlWep::setTrans(pEm->Wep_7D8, 0, 0);
+    ++pEm->r_no_3_FF;
+    pEm->m_Frame_544 = 0.0;
+    pEm->m_Blend_550 = 0.0;
+    pEm->m_Work7_444 = 1;
+    pEm->m_Hokan_549 = 0;
     goto LABEL_5;
   }
-  if ( a1->r_no_3_FF == 1 )
+  if ( pEm->r_no_3_FF == 1 )
   {
 LABEL_5:
-    pFile_380 = a1->pFile_380;
+    pFile = pEm->pFile_380;
     plboatBlendMotSet_pl0f(
       0,
-      (unsigned __int16 *)((char *)pFile_380 + pFile_380[9]),
-      (int)a1,
-      (unsigned __int16 *)((char *)pFile_380 + pFile_380[0xB]),
-      (unsigned __int16 *)((char *)pFile_380 + pFile_380[0xA]),
+      (uint16_t *)((char *)pFile + pFile[9]),
+      (int)pEm,
+      (uint16_t *)((char *)pFile + pFile[0xB]),
+      (uint16_t *)((char *)pFile + pFile[0xA]),
       0,
       0);
-    plOnBoat(a1);
-    MotionMove(a1, 0);
+    plOnBoat(pEm);
+    MotionMove(pEm, 0);
   }
-  m_Work7_444 = a1->m_Work7_444;
-  if ( m_Work7_444 )
+  Work7 = pEm->m_Work7_444;
+  if ( Work7 )
   {
-    a1->m_Work7_444 = m_Work7_444 - 1;
+    pEm->m_Work7_444 = Work7 - 1;
     pl0fRideCamMove(COERCE_CPL0F_(1.0));
   }
   else
@@ -4701,69 +4719,69 @@ LABEL_5:
 // 1.1.0 FO: 0x004F2AE0 | RVA: 0x004F36E0 | VA: 0x008F36E0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pl0f_plboat_R2_R10dOut(cPlayer *a1)
+void pl0f_plboat_R2_R10dOut(cPlayer *pEm)
 {
-  cPl0f *m_pBoat_55C; // edi
-  double z; // st7
-  double v3; // st7
-  _DWORD *pFile_380; // eax
-  _DWORD *v5; // eax
-  int32_t m_Work7_444; // eax
-  double v7; // st7
-  int32_t m_Work0_428; // eax
-  float v9; // ecx
-  float y; // eax
-  float v11; // ecx
-  _DWORD *v12; // eax
-  float v13; // [esp+8h] [ebp-30h]
-  float v14; // [esp+18h] [ebp-20h]
-  float v15; // [esp+18h] [ebp-20h]
-  Vec pos; // [esp+1Ch] [ebp-1Ch] BYREF
-  Vec src; // [esp+28h] [ebp-10h] BYREF
+  cPl0f *pBoat;
+  double z;
+  double limitAngleRet;
+  uint32_t *pFile;
+  uint32_t *pFile2;
+  int32_t Work7;
+  double v7;
+  int32_t Work0;
+  float pos_z;
+  float y;
+  float pos_z2;
+  uint32_t *pFile3;
+  float v13;
+  float v14;
+  float v15;
+  Vec pos;
+  Vec src;
 
-  m_pBoat_55C = a1->m_pBoat_55C;
-  switch ( a1->r_no_3_FF )
+  pBoat = pEm->m_pBoat_55C;
+  switch ( pEm->r_no_3_FF )
   {
-    case 0u:
+    case 0:
       src.x = 1500.0;
       src.y = 500.0;
       src.z = 100.0;
-      PSMTXMultVec(m_pBoat_55C->mat_C, &src, &src);
-      a1->pos_94.x = src.x;
-      a1->m_Work0_428 = 0x14;
+      PSMTXMultVec(pBoat->mat_C, &src, &src);
+      pEm->pos_94.x = src.x;
+      pEm->m_Work0_428 = 0x14;
       z = src.z;
-      a1->m_Work7_444 = 1;
-      a1->pos_94.z = z;
-      a1->m_Fwork0_448 = src.y - a1->pos_94.y;
-      v14 = m_pBoat_55C->ang_A0.y - 1.570796370506287;
-      a1->ang_A0.y = v14;
-      v3 = LIMIT_ANGLE(v14);
-      pFile_380 = a1->pFile_380;
-      a1->ang_A0.y = v3;
+      pEm->m_Work7_444 = 1;
+      pEm->pos_94.z = z;
+      pEm->m_Fwork0_448 = src.y - pEm->pos_94.y;
+      v14 = pBoat->ang_A0.y - 1.570796370506287;
+      pEm->ang_A0.y = v14;
+      limitAngleRet = LIMIT_ANGLE(v14);
+      pFile = pEm->pFile_380;
+      pEm->ang_A0.y = limitAngleRet;
       MotionSetCore(
-        a1,
-        &a1->Motion_1D8,
-        (uint16_t *)((char *)pFile_380 + pFile_380[0x29]),
+        pEm,
+        &pEm->Motion_1D8,
+        (uint16_t *)((char *)pFile + pFile[0x29]),
         0,
         0,
         (MOTION_FLAGS_mb)5u,
         0.0,
         0);
-      v5 = a1->pFile_380;
-      a1->m_BoatPlDir_564 = 0.0;
-      a1->m_Blend_550 = 0.0;
-      cPlBody::initWepHand(a1->Body_7E4, (uint32_t)v5 + v5[8]);
-      a1->setRightHand(a1, 1);
-      cPlWep::setTrans(a1->Wep_7D8, 0, 0);
-      ++a1->r_no_3_FF;
+      pFile2 = pEm->pFile_380;
+      pEm->m_BoatPlDir_564 = 0.0;
+      pEm->m_Blend_550 = 0.0;
+      cPlBody::initWepHand(pEm->Body_7E4, (uint32_t)pFile2 + pFile2[8]);
+      pEm->setRightHand(pEm, 1);
+      cPlWep::setTrans(pEm->Wep_7D8, 0, 0);
+      ++pEm->r_no_3_FF;
       goto LABEL_3;
-    case 1u:
+    case 1:
 LABEL_3:
-      m_Work7_444 = a1->m_Work7_444;
-      if ( m_Work7_444 )
+      Work7 = pEm->m_Work7_444;
+      if ( Work7 )
       {
         v7 = 1.0;
-        a1->m_Work7_444 = m_Work7_444 - 1;
+        pEm->m_Work7_444 = Work7 - 1;
       }
       else
       {
@@ -4771,75 +4789,75 @@ LABEL_3:
       }
       v13 = v7;
       pl0fRideCamMove((cPl0f *)LODWORD(v13));
-      m_Work0_428 = a1->m_Work0_428;
-      if ( m_Work0_428 )
+      Work0 = pEm->m_Work0_428;
+      if ( Work0 )
       {
-        a1->m_Work0_428 = m_Work0_428 - 1;
+        pEm->m_Work0_428 = Work0 - 1;
       }
       else
       {
-        v15 = a1->m_Fwork0_448 * 0.1000000014901161;
-        a1->pos_94.y = a1->pos_94.y + v15;
-        a1->m_Fwork0_448 = a1->m_Fwork0_448 - v15;
+        v15 = pEm->m_Fwork0_448 * 0.1000000014901161;
+        pEm->pos_94.y = pEm->pos_94.y + v15;
+        pEm->m_Fwork0_448 = pEm->m_Fwork0_448 - v15;
       }
-      if ( a1->Motion_1D8.Seq_frame_B8 > 25.70000076293945 && a1->Motion_1D8.Seq_frame_B8 < 26.29999923706055 )
-        SndCall(8u, 4u, &a1->pos_94, m_pBoat_55C->id_100, 0, 0);
-      if ( a1->Motion_1D8.Seq_frame_B8 > 27.70000076293945 && a1->Motion_1D8.Seq_frame_B8 < 28.29999923706055 )
-        SndCall(8u, 5u, &a1->pos_94, m_pBoat_55C->id_100, 0, 0);
-      if ( MotionMove(a1, 0) )
+      if ( pEm->Motion_1D8.Seq_frame_B8 > 25.70000076293945 && pEm->Motion_1D8.Seq_frame_B8 < 26.29999923706055 )
+        SndCall(8u, 4u, &pEm->pos_94, pBoat->id_100, 0, 0);
+      if ( pEm->Motion_1D8.Seq_frame_B8 > 27.70000076293945 && pEm->Motion_1D8.Seq_frame_B8 < 28.29999923706055 )
+        SndCall(8u, 5u, &pEm->pos_94, pBoat->id_100, 0, 0);
+      if ( MotionMove(pEm, 0) )
       {
-        m_pBoat_55C->Be_flg_408 |= 1u;
-        src.x = m_pBoat_55C->pos_94.x;
-        src.y = m_pBoat_55C->pos_94.y;
-        v9 = m_pBoat_55C->pos_94.z;
+        pBoat->Be_flg_408 |= 1u;
+        src.x = pBoat->pos_94.x;
+        src.y = pBoat->pos_94.y;
+        pos_z = pBoat->pos_94.z;
         src.y = src.y + 500.0;
-        src.z = v9;
-        m_pBoat_55C->Seid_engine_470 = SndCall(8u, 0x11u, &src, 0xFu, 0, 0);
-        ++a1->r_no_3_FF;
+        src.z = pos_z;
+        pBoat->Seid_engine_470 = SndCall(8u, 0x11u, &src, 0xFu, 0, 0);
+        ++pEm->r_no_3_FF;
       }
       return;
-    case 2u:
-      a1->m_Frame_544 = 0.0;
-      a1->m_Blend_550 = 0.0;
-      a1->m_Hokan_549 = 0;
-      a1->pos_94.x = 30.0;
-      a1->pos_94.y = -2490.0;
-      a1->pos_94.z = -14520.0;
-      a1->ang_A0.y = -0.05043;
-      ((void (__thiscall *)(cPl0f *, Vec *, _DWORD))m_pBoat_55C->setPos)(m_pBoat_55C, &a1->pos_94, -0.05043);
-      EffectEspDelete(ESP_CORE_FLAG_NONE, 0x35u, m_pBoat_55C, 0);
-      EffectEspgenDelete(ESP_CORE_FLAG_NONE, 0x35u, m_pBoat_55C);
-      EffectEfmDelete(ESP_CORE_FLAG_NONE, 0x35u, m_pBoat_55C);
-      ++a1->r_no_3_FF;
-      a1->m_Work0_428 = 0;
+    case 2:
+      pEm->m_Frame_544 = 0.0;
+      pEm->m_Blend_550 = 0.0;
+      pEm->m_Hokan_549 = 0;
+      pEm->pos_94.x = 30.0;
+      pEm->pos_94.y = -2490.0;
+      pEm->pos_94.z = -14520.0;
+      pEm->ang_A0.y = -0.05043;
+      ((void (__thiscall *)(cPl0f *, Vec *, uint32_t))pBoat->setPos)(pBoat, &pEm->pos_94, -0.05043);
+      EffectEspDelete(ESP_CORE_FLAG_NONE, 0x35u, pBoat, 0);
+      EffectEspgenDelete(ESP_CORE_FLAG_NONE, 0x35u, pBoat);
+      EffectEfmDelete(ESP_CORE_FLAG_NONE, 0x35u, pBoat);
+      ++pEm->r_no_3_FF;
+      pEm->m_Work0_428 = 0;
       goto LABEL_18;
-    case 3u:
+    case 3:
 LABEL_18:
-      ++a1->m_Work0_428;
-      if ( (a1->m_Work0_428 & 1) != 0 )
-        EstSet_0(m_pBoat_55C, 0xFFFFFFFF, 0, 0, 1u, 0xAu, ESP_CORE_FLAG_NONE, 0x35u, m_pBoat_55C, 0);
-      if ( !(a1->m_Work0_428 % 0x14) )
+      ++pEm->m_Work0_428;
+      if ( (pEm->m_Work0_428 & 1) != 0 )
+        EstSet_0(pBoat, 0xFFFFFFFF, 0, 0, 1u, 0xAu, ESP_CORE_FLAG_NONE, 0x35u, pBoat, 0);
+      if ( !(pEm->m_Work0_428 % 0x14) )
       {
-        y = a1->pos_94.y;
-        v11 = a1->pos_94.z;
-        pos.x = a1->pos_94.x;
+        y = pEm->pos_94.y;
+        pos_z2 = pEm->pos_94.z;
+        pos.x = pEm->pos_94.x;
         pos.y = y + 500.0;
-        pos.z = v11;
+        pos.z = pos_z2;
         SndCall(8u, 0x12u, &pos, 0xFu, 0, 0);
       }
-      m_pBoat_55C->Tiller_4F4 |= 1u;
+      pBoat->Tiller_4F4 |= 1u;
       pl0fRideCamMove(COERCE_CPL0F_(1.0));
-      v12 = a1->pFile_380;
+      pFile3 = pEm->pFile_380;
       plboatBlendMotSet_pl0f(
         0,
-        (unsigned __int16 *)((char *)v12 + v12[9]),
-        (int)a1,
-        (unsigned __int16 *)((char *)v12 + v12[0xB]),
-        (unsigned __int16 *)((char *)v12 + v12[0xA]),
+        (uint16_t *)((char *)pFile3 + pFile3[9]),
+        (int)pEm,
+        (uint16_t *)((char *)pFile3 + pFile3[0xB]),
+        (uint16_t *)((char *)pFile3 + pFile3[0xA]),
         0,
         0);
-      plOnBoat(a1);
-      MotionMove(a1, 0);
+      plOnBoat(pEm);
+      MotionMove(pEm, 0);
       break;
     default:
       return;
@@ -4852,42 +4870,42 @@ LABEL_18:
 // 1.1.0 FO: 0x004F2FE0 | RVA: 0x004F3BE0 | VA: 0x008F3BE0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pl0f_plboat_R2_R10eIn(cPlayer *a1)
+void pl0f_plboat_R2_R10eIn(cPlayer *pEm)
 {
-  _DWORD *pFile_380; // eax
-  int32_t m_Work7_444; // eax
+  uint32_t *pFile;
+  int32_t Work7;
 
-  if ( !a1->r_no_3_FF )
+  if ( !pEm->r_no_3_FF )
   {
-    cPlBody::initWepHand(a1->Body_7E4, (uint32_t)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 8));
-    a1->setRightHand(a1, 1);
-    cPlWep::setTrans(a1->Wep_7D8, 0, 0);
-    ++a1->r_no_3_FF;
-    a1->m_Frame_544 = 0.0;
-    a1->m_Blend_550 = 0.0;
-    a1->m_Work7_444 = 1;
-    a1->m_Hokan_549 = 0;
+    cPlBody::initWepHand(pEm->Body_7E4, (uint32_t)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 8));
+    pEm->setRightHand(pEm, 1);
+    cPlWep::setTrans(pEm->Wep_7D8, 0, 0);
+    ++pEm->r_no_3_FF;
+    pEm->m_Frame_544 = 0.0;
+    pEm->m_Blend_550 = 0.0;
+    pEm->m_Work7_444 = 1;
+    pEm->m_Hokan_549 = 0;
     goto LABEL_5;
   }
-  if ( a1->r_no_3_FF == 1 )
+  if ( pEm->r_no_3_FF == 1 )
   {
 LABEL_5:
-    pFile_380 = a1->pFile_380;
+    pFile = pEm->pFile_380;
     plboatBlendMotSet_pl0f(
       0,
-      (unsigned __int16 *)((char *)pFile_380 + pFile_380[9]),
-      (int)a1,
-      (unsigned __int16 *)((char *)pFile_380 + pFile_380[0xB]),
-      (unsigned __int16 *)((char *)pFile_380 + pFile_380[0xA]),
+      (uint16_t *)((char *)pFile + pFile[9]),
+      (int)pEm,
+      (uint16_t *)((char *)pFile + pFile[0xB]),
+      (uint16_t *)((char *)pFile + pFile[0xA]),
       0,
       0);
-    plOnBoat(a1);
-    MotionMove(a1, 0);
+    plOnBoat(pEm);
+    MotionMove(pEm, 0);
   }
-  m_Work7_444 = a1->m_Work7_444;
-  if ( m_Work7_444 )
+  Work7 = pEm->m_Work7_444;
+  if ( Work7 )
   {
-    a1->m_Work7_444 = m_Work7_444 - 1;
+    pEm->m_Work7_444 = Work7 - 1;
     pl0fRideCamMove(COERCE_CPL0F_(1.0));
   }
   else
@@ -4902,70 +4920,70 @@ LABEL_5:
 // 1.1.0 FO: 0x004F3100 | RVA: 0x004F3D00 | VA: 0x008F3D00 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pl0f_plboat_R2_R10eOut(cPlayer *a1)
+void pl0f_plboat_R2_R10eOut(cPlayer *pEm)
 {
-  cPl0f *m_pBoat_55C; // edi
-  double z; // st7
-  double v3; // st7
-  _DWORD *pFile_380; // eax
-  _DWORD *v5; // eax
-  int32_t m_Work7_444; // eax
-  double v7; // st7
-  int32_t m_Work0_428; // eax
-  float v9; // ecx
-  float x; // edx
-  float y; // eax
-  float v12; // ecx
-  _DWORD *v13; // eax
-  float v14; // [esp+8h] [ebp-30h]
-  float v15; // [esp+18h] [ebp-20h]
-  float v16; // [esp+18h] [ebp-20h]
-  Vec pos; // [esp+1Ch] [ebp-1Ch] BYREF
-  Vec src; // [esp+28h] [ebp-10h] BYREF
+  cPl0f *pBoat;
+  double z;
+  double limitAngleRet;
+  uint32_t *pFile;
+  uint32_t *pFile2;
+  int32_t Work7;
+  double v7;
+  int32_t Work0;
+  float pos_z;
+  float x;
+  float y;
+  float pos_z2;
+  uint32_t *pFile3;
+  float v14;
+  float v15;
+  float v16;
+  Vec pos;
+  Vec src;
 
-  m_pBoat_55C = a1->m_pBoat_55C;
-  switch ( a1->r_no_3_FF )
+  pBoat = pEm->m_pBoat_55C;
+  switch ( pEm->r_no_3_FF )
   {
-    case 0u:
+    case 0:
       src.x = 1500.0;
       src.y = 500.0;
       src.z = 100.0;
-      PSMTXMultVec(m_pBoat_55C->mat_C, &src, &src);
-      a1->pos_94.x = src.x;
-      a1->m_Work0_428 = 0x14;
+      PSMTXMultVec(pBoat->mat_C, &src, &src);
+      pEm->pos_94.x = src.x;
+      pEm->m_Work0_428 = 0x14;
       z = src.z;
-      a1->m_Work7_444 = 1;
-      a1->pos_94.z = z;
-      a1->m_Fwork0_448 = src.y - a1->pos_94.y;
-      v15 = m_pBoat_55C->ang_A0.y - 1.570796370506287;
-      a1->ang_A0.y = v15;
-      v3 = LIMIT_ANGLE(v15);
-      pFile_380 = a1->pFile_380;
-      a1->ang_A0.y = v3;
+      pEm->m_Work7_444 = 1;
+      pEm->pos_94.z = z;
+      pEm->m_Fwork0_448 = src.y - pEm->pos_94.y;
+      v15 = pBoat->ang_A0.y - 1.570796370506287;
+      pEm->ang_A0.y = v15;
+      limitAngleRet = LIMIT_ANGLE(v15);
+      pFile = pEm->pFile_380;
+      pEm->ang_A0.y = limitAngleRet;
       MotionSetCore(
-        a1,
-        &a1->Motion_1D8,
-        (uint16_t *)((char *)pFile_380 + pFile_380[0x29]),
+        pEm,
+        &pEm->Motion_1D8,
+        (uint16_t *)((char *)pFile + pFile[0x29]),
         0,
         0,
         (MOTION_FLAGS_mb)5u,
         0.0,
         0);
-      v5 = a1->pFile_380;
-      a1->m_BoatPlDir_564 = 0.0;
-      a1->m_Blend_550 = 0.0;
-      cPlBody::initWepHand(a1->Body_7E4, (uint32_t)v5 + v5[8]);
-      a1->setRightHand(a1, 1);
-      cPlWep::setTrans(a1->Wep_7D8, 0, 0);
-      ++a1->r_no_3_FF;
+      pFile2 = pEm->pFile_380;
+      pEm->m_BoatPlDir_564 = 0.0;
+      pEm->m_Blend_550 = 0.0;
+      cPlBody::initWepHand(pEm->Body_7E4, (uint32_t)pFile2 + pFile2[8]);
+      pEm->setRightHand(pEm, 1);
+      cPlWep::setTrans(pEm->Wep_7D8, 0, 0);
+      ++pEm->r_no_3_FF;
       goto LABEL_3;
-    case 1u:
+    case 1:
 LABEL_3:
-      m_Work7_444 = a1->m_Work7_444;
-      if ( m_Work7_444 )
+      Work7 = pEm->m_Work7_444;
+      if ( Work7 )
       {
         v7 = 1.0;
-        a1->m_Work7_444 = m_Work7_444 - 1;
+        pEm->m_Work7_444 = Work7 - 1;
       }
       else
       {
@@ -4973,77 +4991,77 @@ LABEL_3:
       }
       v14 = v7;
       pl0fRideCamMove((cPl0f *)LODWORD(v14));
-      m_Work0_428 = a1->m_Work0_428;
-      if ( m_Work0_428 )
+      Work0 = pEm->m_Work0_428;
+      if ( Work0 )
       {
-        a1->m_Work0_428 = m_Work0_428 - 1;
+        pEm->m_Work0_428 = Work0 - 1;
       }
       else
       {
-        v16 = a1->m_Fwork0_448 * 0.1000000014901161;
-        a1->pos_94.y = a1->pos_94.y + v16;
-        a1->m_Fwork0_448 = a1->m_Fwork0_448 - v16;
+        v16 = pEm->m_Fwork0_448 * 0.1000000014901161;
+        pEm->pos_94.y = pEm->pos_94.y + v16;
+        pEm->m_Fwork0_448 = pEm->m_Fwork0_448 - v16;
       }
-      if ( a1->Motion_1D8.Seq_frame_B8 > 25.70000076293945 && a1->Motion_1D8.Seq_frame_B8 < 26.29999923706055 )
-        SndCall(8u, 4u, &a1->pos_94, m_pBoat_55C->id_100, 0, 0);
-      if ( a1->Motion_1D8.Seq_frame_B8 > 27.70000076293945 && a1->Motion_1D8.Seq_frame_B8 < 28.29999923706055 )
-        SndCall(8u, 5u, &a1->pos_94, m_pBoat_55C->id_100, 0, 0);
-      if ( MotionMove(a1, 0) )
+      if ( pEm->Motion_1D8.Seq_frame_B8 > 25.70000076293945 && pEm->Motion_1D8.Seq_frame_B8 < 26.29999923706055 )
+        SndCall(8u, 4u, &pEm->pos_94, pBoat->id_100, 0, 0);
+      if ( pEm->Motion_1D8.Seq_frame_B8 > 27.70000076293945 && pEm->Motion_1D8.Seq_frame_B8 < 28.29999923706055 )
+        SndCall(8u, 5u, &pEm->pos_94, pBoat->id_100, 0, 0);
+      if ( MotionMove(pEm, 0) )
       {
-        m_pBoat_55C->Be_flg_408 |= 1u;
-        src.x = m_pBoat_55C->pos_94.x;
-        src.y = m_pBoat_55C->pos_94.y;
-        v9 = m_pBoat_55C->pos_94.z;
+        pBoat->Be_flg_408 |= 1u;
+        src.x = pBoat->pos_94.x;
+        src.y = pBoat->pos_94.y;
+        pos_z = pBoat->pos_94.z;
         src.y = src.y + 500.0;
-        src.z = v9;
-        m_pBoat_55C->Seid_engine_470 = SndCall(8u, 0x11u, &src, 0xFu, 0, 0);
-        ++a1->r_no_3_FF;
+        src.z = pos_z;
+        pBoat->Seid_engine_470 = SndCall(8u, 0x11u, &src, 0xFu, 0, 0);
+        ++pEm->r_no_3_FF;
       }
       return;
-    case 2u:
-      a1->m_Frame_544 = 0.0;
-      a1->m_Blend_550 = 0.0;
-      a1->m_Hokan_549 = 0;
-      a1->pos_94.x = 36030.0;
-      a1->pos_94.y = -15000.0;
-      a1->pos_94.z = 54920.0;
-      a1->ang_A0.y = -1.5702209;
-      ((void (__thiscall *)(cPl0f *, Vec *, _DWORD))m_pBoat_55C->setPos)(m_pBoat_55C, &a1->pos_94, -1.5702209);
-      EffectEspDelete(ESP_CORE_FLAG_NONE, 0x35u, m_pBoat_55C, 0);
-      EffectEspgenDelete(ESP_CORE_FLAG_NONE, 0x35u, m_pBoat_55C);
-      EffectEfmDelete(ESP_CORE_FLAG_NONE, 0x35u, m_pBoat_55C);
-      a1->m_Work0_408 = 0.0;
-      ++a1->r_no_3_FF;
+    case 2:
+      pEm->m_Frame_544 = 0.0;
+      pEm->m_Blend_550 = 0.0;
+      pEm->m_Hokan_549 = 0;
+      pEm->pos_94.x = 36030.0;
+      pEm->pos_94.y = -15000.0;
+      pEm->pos_94.z = 54920.0;
+      pEm->ang_A0.y = -1.5702209;
+      ((void (__thiscall *)(cPl0f *, Vec *, uint32_t))pBoat->setPos)(pBoat, &pEm->pos_94, -1.5702209);
+      EffectEspDelete(ESP_CORE_FLAG_NONE, 0x35u, pBoat, 0);
+      EffectEspgenDelete(ESP_CORE_FLAG_NONE, 0x35u, pBoat);
+      EffectEfmDelete(ESP_CORE_FLAG_NONE, 0x35u, pBoat);
+      pEm->m_Work0_408 = 0.0;
+      ++pEm->r_no_3_FF;
       goto LABEL_18;
-    case 3u:
+    case 3:
 LABEL_18:
-      a1->m_Work0_408 = pG->deltaTime_70 + a1->m_Work0_408;
-      if ( ((int)a1->m_Work0_408 & 1) != 0 )
-        EstSet_0(m_pBoat_55C, 0xFFFFFFFF, 0, 0, 1u, 0xAu, ESP_CORE_FLAG_NONE, 0x35u, m_pBoat_55C, 0);
-      if ( a1->m_Work0_408 >= 20.0 )
+      pEm->m_Work0_408 = pG->deltaTime_70 + pEm->m_Work0_408;
+      if ( ((int)pEm->m_Work0_408 & 1) != 0 )
+        EstSet_0(pBoat, 0xFFFFFFFF, 0, 0, 1u, 0xAu, ESP_CORE_FLAG_NONE, 0x35u, pBoat, 0);
+      if ( pEm->m_Work0_408 >= 20.0 )
       {
-        x = a1->pos_94.x;
-        y = a1->pos_94.y;
-        v12 = a1->pos_94.z;
-        a1->m_Work0_408 = a1->m_Work0_408 - 20.0;
+        x = pEm->pos_94.x;
+        y = pEm->pos_94.y;
+        pos_z2 = pEm->pos_94.z;
+        pEm->m_Work0_408 = pEm->m_Work0_408 - 20.0;
         pos.x = x;
         pos.y = y + 500.0;
-        pos.z = v12;
+        pos.z = pos_z2;
         SndCall(8u, 0x12u, &pos, 0xFu, 0, 0);
       }
-      m_pBoat_55C->Tiller_4F4 |= 1u;
+      pBoat->Tiller_4F4 |= 1u;
       pl0fRideCamMove(COERCE_CPL0F_(1.0));
-      v13 = a1->pFile_380;
+      pFile3 = pEm->pFile_380;
       plboatBlendMotSet_pl0f(
         0,
-        (unsigned __int16 *)((char *)v13 + v13[9]),
-        (int)a1,
-        (unsigned __int16 *)((char *)v13 + v13[0xB]),
-        (unsigned __int16 *)((char *)v13 + v13[0xA]),
+        (uint16_t *)((char *)pFile3 + pFile3[9]),
+        (int)pEm,
+        (uint16_t *)((char *)pFile3 + pFile3[0xB]),
+        (uint16_t *)((char *)pFile3 + pFile3[0xA]),
         0,
         0);
-      plOnBoat(a1);
-      MotionMove(a1, 0);
+      plOnBoat(pEm);
+      MotionMove(pEm, 0);
       break;
     default:
       return;
@@ -5056,42 +5074,42 @@ LABEL_18:
 // 1.1.0 FO: 0x004F3640 | RVA: 0x004F4240 | VA: 0x008F4240 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pl0f_plboat_R2_R10eIn2(cPlayer *a1)
+void pl0f_plboat_R2_R10eIn2(cPlayer *pEm)
 {
-  _DWORD *pFile_380; // eax
-  int32_t m_Work7_444; // eax
+  uint32_t *pFile;
+  int32_t Work7;
 
-  if ( !a1->r_no_3_FF )
+  if ( !pEm->r_no_3_FF )
   {
-    cPlBody::initWepHand(a1->Body_7E4, (uint32_t)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 8));
-    a1->setRightHand(a1, 1);
-    cPlWep::setTrans(a1->Wep_7D8, 0, 0);
-    ++a1->r_no_3_FF;
-    a1->m_Frame_544 = 0.0;
-    a1->m_Blend_550 = 0.0;
-    a1->m_Work7_444 = 1;
-    a1->m_Hokan_549 = 0;
+    cPlBody::initWepHand(pEm->Body_7E4, (uint32_t)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 8));
+    pEm->setRightHand(pEm, 1);
+    cPlWep::setTrans(pEm->Wep_7D8, 0, 0);
+    ++pEm->r_no_3_FF;
+    pEm->m_Frame_544 = 0.0;
+    pEm->m_Blend_550 = 0.0;
+    pEm->m_Work7_444 = 1;
+    pEm->m_Hokan_549 = 0;
     goto LABEL_5;
   }
-  if ( a1->r_no_3_FF == 1 )
+  if ( pEm->r_no_3_FF == 1 )
   {
 LABEL_5:
-    pFile_380 = a1->pFile_380;
+    pFile = pEm->pFile_380;
     plboatBlendMotSet_pl0f(
       0,
-      (unsigned __int16 *)((char *)pFile_380 + pFile_380[9]),
-      (int)a1,
-      (unsigned __int16 *)((char *)pFile_380 + pFile_380[0xB]),
-      (unsigned __int16 *)((char *)pFile_380 + pFile_380[0xA]),
+      (uint16_t *)((char *)pFile + pFile[9]),
+      (int)pEm,
+      (uint16_t *)((char *)pFile + pFile[0xB]),
+      (uint16_t *)((char *)pFile + pFile[0xA]),
       0,
       0);
-    plOnBoat(a1);
-    MotionMove(a1, 0);
+    plOnBoat(pEm);
+    MotionMove(pEm, 0);
   }
-  m_Work7_444 = a1->m_Work7_444;
-  if ( m_Work7_444 )
+  Work7 = pEm->m_Work7_444;
+  if ( Work7 )
   {
-    a1->m_Work7_444 = m_Work7_444 - 1;
+    pEm->m_Work7_444 = Work7 - 1;
     pl0fRideCamMove(COERCE_CPL0F_(1.0));
   }
   else
@@ -5106,70 +5124,70 @@ LABEL_5:
 // 1.1.0 FO: 0x004F3760 | RVA: 0x004F4360 | VA: 0x008F4360 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pl0f_plboat_R2_R10eOut2(cPlayer *a1)
+void pl0f_plboat_R2_R10eOut2(cPlayer *pEm)
 {
-  cPl0f *m_pBoat_55C; // edi
-  double z; // st7
-  double v3; // st7
-  _DWORD *pFile_380; // eax
-  _DWORD *v5; // eax
-  int32_t m_Work7_444; // eax
-  double v7; // st7
-  int32_t m_Work0_428; // eax
-  float v9; // ecx
-  float x; // edx
-  float y; // eax
-  float v12; // ecx
-  _DWORD *v13; // eax
-  float v14; // [esp+8h] [ebp-30h]
-  float v15; // [esp+18h] [ebp-20h]
-  float v16; // [esp+18h] [ebp-20h]
-  Vec pos; // [esp+1Ch] [ebp-1Ch] BYREF
-  Vec src; // [esp+28h] [ebp-10h] BYREF
+  cPl0f *pBoat;
+  double z;
+  double limitAngleRet;
+  uint32_t *pFile;
+  uint32_t *pFile2;
+  int32_t Work7;
+  double v7;
+  int32_t Work0;
+  float pos_z;
+  float x;
+  float y;
+  float pos_z2;
+  uint32_t *pFile3;
+  float v14;
+  float v15;
+  float v16;
+  Vec pos;
+  Vec src;
 
-  m_pBoat_55C = a1->m_pBoat_55C;
-  switch ( a1->r_no_3_FF )
+  pBoat = pEm->m_pBoat_55C;
+  switch ( pEm->r_no_3_FF )
   {
-    case 0u:
+    case 0:
       src.x = 1500.0;
       src.y = 500.0;
       src.z = 100.0;
-      PSMTXMultVec(m_pBoat_55C->mat_C, &src, &src);
-      a1->pos_94.x = src.x;
-      a1->m_Work0_428 = 0x14;
+      PSMTXMultVec(pBoat->mat_C, &src, &src);
+      pEm->pos_94.x = src.x;
+      pEm->m_Work0_428 = 0x14;
       z = src.z;
-      a1->m_Work7_444 = 1;
-      a1->pos_94.z = z;
-      a1->m_Fwork0_448 = src.y - a1->pos_94.y;
-      v15 = m_pBoat_55C->ang_A0.y - 1.570796370506287;
-      a1->ang_A0.y = v15;
-      v3 = LIMIT_ANGLE(v15);
-      pFile_380 = a1->pFile_380;
-      a1->ang_A0.y = v3;
+      pEm->m_Work7_444 = 1;
+      pEm->pos_94.z = z;
+      pEm->m_Fwork0_448 = src.y - pEm->pos_94.y;
+      v15 = pBoat->ang_A0.y - 1.570796370506287;
+      pEm->ang_A0.y = v15;
+      limitAngleRet = LIMIT_ANGLE(v15);
+      pFile = pEm->pFile_380;
+      pEm->ang_A0.y = limitAngleRet;
       MotionSetCore(
-        a1,
-        &a1->Motion_1D8,
-        (uint16_t *)((char *)pFile_380 + pFile_380[0x29]),
+        pEm,
+        &pEm->Motion_1D8,
+        (uint16_t *)((char *)pFile + pFile[0x29]),
         0,
         0,
         (MOTION_FLAGS_mb)5u,
         0.0,
         0);
-      v5 = a1->pFile_380;
-      a1->m_BoatPlDir_564 = 0.0;
-      a1->m_Blend_550 = 0.0;
-      cPlBody::initWepHand(a1->Body_7E4, (uint32_t)v5 + v5[8]);
-      a1->setRightHand(a1, 1);
-      cPlWep::setTrans(a1->Wep_7D8, 0, 0);
-      ++a1->r_no_3_FF;
+      pFile2 = pEm->pFile_380;
+      pEm->m_BoatPlDir_564 = 0.0;
+      pEm->m_Blend_550 = 0.0;
+      cPlBody::initWepHand(pEm->Body_7E4, (uint32_t)pFile2 + pFile2[8]);
+      pEm->setRightHand(pEm, 1);
+      cPlWep::setTrans(pEm->Wep_7D8, 0, 0);
+      ++pEm->r_no_3_FF;
       goto LABEL_3;
-    case 1u:
+    case 1:
 LABEL_3:
-      m_Work7_444 = a1->m_Work7_444;
-      if ( m_Work7_444 )
+      Work7 = pEm->m_Work7_444;
+      if ( Work7 )
       {
         v7 = 1.0;
-        a1->m_Work7_444 = m_Work7_444 - 1;
+        pEm->m_Work7_444 = Work7 - 1;
       }
       else
       {
@@ -5177,77 +5195,77 @@ LABEL_3:
       }
       v14 = v7;
       pl0fRideCamMove((cPl0f *)LODWORD(v14));
-      m_Work0_428 = a1->m_Work0_428;
-      if ( m_Work0_428 )
+      Work0 = pEm->m_Work0_428;
+      if ( Work0 )
       {
-        a1->m_Work0_428 = m_Work0_428 - 1;
+        pEm->m_Work0_428 = Work0 - 1;
       }
       else
       {
-        v16 = a1->m_Fwork0_448 * 0.1000000014901161;
-        a1->pos_94.y = a1->pos_94.y + v16;
-        a1->m_Fwork0_448 = a1->m_Fwork0_448 - v16;
+        v16 = pEm->m_Fwork0_448 * 0.1000000014901161;
+        pEm->pos_94.y = pEm->pos_94.y + v16;
+        pEm->m_Fwork0_448 = pEm->m_Fwork0_448 - v16;
       }
-      if ( a1->Motion_1D8.Seq_frame_B8 > 25.70000076293945 && a1->Motion_1D8.Seq_frame_B8 < 26.29999923706055 )
-        SndCall(8u, 4u, &a1->pos_94, m_pBoat_55C->id_100, 0, 0);
-      if ( a1->Motion_1D8.Seq_frame_B8 > 27.70000076293945 && a1->Motion_1D8.Seq_frame_B8 < 28.29999923706055 )
-        SndCall(8u, 5u, &a1->pos_94, m_pBoat_55C->id_100, 0, 0);
-      if ( MotionMove(a1, 0) )
+      if ( pEm->Motion_1D8.Seq_frame_B8 > 25.70000076293945 && pEm->Motion_1D8.Seq_frame_B8 < 26.29999923706055 )
+        SndCall(8u, 4u, &pEm->pos_94, pBoat->id_100, 0, 0);
+      if ( pEm->Motion_1D8.Seq_frame_B8 > 27.70000076293945 && pEm->Motion_1D8.Seq_frame_B8 < 28.29999923706055 )
+        SndCall(8u, 5u, &pEm->pos_94, pBoat->id_100, 0, 0);
+      if ( MotionMove(pEm, 0) )
       {
-        m_pBoat_55C->Be_flg_408 |= 1u;
-        src.x = m_pBoat_55C->pos_94.x;
-        src.y = m_pBoat_55C->pos_94.y;
-        v9 = m_pBoat_55C->pos_94.z;
+        pBoat->Be_flg_408 |= 1u;
+        src.x = pBoat->pos_94.x;
+        src.y = pBoat->pos_94.y;
+        pos_z = pBoat->pos_94.z;
         src.y = src.y + 500.0;
-        src.z = v9;
-        m_pBoat_55C->Seid_engine_470 = SndCall(8u, 0x11u, &src, 0xFu, 0, 0);
-        ++a1->r_no_3_FF;
+        src.z = pos_z;
+        pBoat->Seid_engine_470 = SndCall(8u, 0x11u, &src, 0xFu, 0, 0);
+        ++pEm->r_no_3_FF;
       }
       return;
-    case 2u:
-      a1->m_Frame_544 = 0.0;
-      a1->m_Blend_550 = 0.0;
-      a1->m_Hokan_549 = 0;
-      a1->pos_94.x = -42720.0;
-      a1->pos_94.y = -15000.0;
-      a1->pos_94.z = 42580.0;
-      a1->ang_A0.y = 1.5700001;
-      ((void (__thiscall *)(cPl0f *, Vec *, _DWORD))m_pBoat_55C->setPos)(m_pBoat_55C, &a1->pos_94, 1.5700001);
-      EffectEspDelete(ESP_CORE_FLAG_NONE, 0x35u, m_pBoat_55C, 0);
-      EffectEspgenDelete(ESP_CORE_FLAG_NONE, 0x35u, m_pBoat_55C);
-      EffectEfmDelete(ESP_CORE_FLAG_NONE, 0x35u, m_pBoat_55C);
-      a1->m_Work0_408 = 0.0;
-      ++a1->r_no_3_FF;
+    case 2:
+      pEm->m_Frame_544 = 0.0;
+      pEm->m_Blend_550 = 0.0;
+      pEm->m_Hokan_549 = 0;
+      pEm->pos_94.x = -42720.0;
+      pEm->pos_94.y = -15000.0;
+      pEm->pos_94.z = 42580.0;
+      pEm->ang_A0.y = 1.5700001;
+      ((void (__thiscall *)(cPl0f *, Vec *, uint32_t))pBoat->setPos)(pBoat, &pEm->pos_94, 1.5700001);
+      EffectEspDelete(ESP_CORE_FLAG_NONE, 0x35u, pBoat, 0);
+      EffectEspgenDelete(ESP_CORE_FLAG_NONE, 0x35u, pBoat);
+      EffectEfmDelete(ESP_CORE_FLAG_NONE, 0x35u, pBoat);
+      pEm->m_Work0_408 = 0.0;
+      ++pEm->r_no_3_FF;
       goto LABEL_18;
-    case 3u:
+    case 3:
 LABEL_18:
-      a1->m_Work0_408 = pG->deltaTime_70 + a1->m_Work0_408;
-      if ( ((int)a1->m_Work0_408 & 1) != 0 )
-        EstSet_0(m_pBoat_55C, 0xFFFFFFFF, 0, 0, 1u, 0xAu, ESP_CORE_FLAG_NONE, 0x35u, m_pBoat_55C, 0);
-      if ( a1->m_Work0_408 >= 20.0 )
+      pEm->m_Work0_408 = pG->deltaTime_70 + pEm->m_Work0_408;
+      if ( ((int)pEm->m_Work0_408 & 1) != 0 )
+        EstSet_0(pBoat, 0xFFFFFFFF, 0, 0, 1u, 0xAu, ESP_CORE_FLAG_NONE, 0x35u, pBoat, 0);
+      if ( pEm->m_Work0_408 >= 20.0 )
       {
-        x = a1->pos_94.x;
-        y = a1->pos_94.y;
-        v12 = a1->pos_94.z;
-        a1->m_Work0_408 = a1->m_Work0_408 - 20.0;
+        x = pEm->pos_94.x;
+        y = pEm->pos_94.y;
+        pos_z2 = pEm->pos_94.z;
+        pEm->m_Work0_408 = pEm->m_Work0_408 - 20.0;
         pos.x = x;
         pos.y = y + 500.0;
-        pos.z = v12;
+        pos.z = pos_z2;
         SndCall(8u, 0x12u, &pos, 0xFu, 0, 0);
       }
-      m_pBoat_55C->Tiller_4F4 |= 1u;
+      pBoat->Tiller_4F4 |= 1u;
       pl0fRideCamMove(COERCE_CPL0F_(1.0));
-      v13 = a1->pFile_380;
+      pFile3 = pEm->pFile_380;
       plboatBlendMotSet_pl0f(
         0,
-        (unsigned __int16 *)((char *)v13 + v13[9]),
-        (int)a1,
-        (unsigned __int16 *)((char *)v13 + v13[0xB]),
-        (unsigned __int16 *)((char *)v13 + v13[0xA]),
+        (uint16_t *)((char *)pFile3 + pFile3[9]),
+        (int)pEm,
+        (uint16_t *)((char *)pFile3 + pFile3[0xB]),
+        (uint16_t *)((char *)pFile3 + pFile3[0xA]),
         0,
         0);
-      plOnBoat(a1);
-      MotionMove(a1, 0);
+      plOnBoat(pEm);
+      MotionMove(pEm, 0);
       break;
     default:
       return;
@@ -5260,87 +5278,87 @@ LABEL_18:
 // 1.1.0 FO: 0x004F3CA0 | RVA: 0x004F48A0 | VA: 0x008F48A0 | code: same
 // called by: cPl0f::setBossStart
 //======================================================================
-int __cdecl testSearchEm2f(int a1)
+int testSearchEm2f(int pl0f)
 {
-  uint32_t v1; // edx
-  uint8_t *p_id_100; // ecx
-  _DWORD *v3; // eax
-  int v5; // edx
-  int v6; // edx
-  double v7; // st6
-  double v8; // st5
-  float v9; // [esp+10h] [ebp-14h]
-  float v10; // [esp+10h] [ebp-14h]
-  Vec src; // [esp+14h] [ebp-10h] BYREF
+  uint32_t v1;
+  uint8_t *p_id;
+  uint32_t *v3;
+  int v5;
+  int v6;
+  double v7;
+  double v8;
+  float src2;
+  float sqrtfRet;
+  Vec src;
 
   v1 = 0;
-  *(_DWORD *)(a1 + 0x418) = 0;
+  *(uint32_t *)(pl0f + 0x418) = 0;
   if ( !EmMgr.m_nArray_8 )
     return 0;
-  p_id_100 = &EmMgr.m_Array_4->id_100;
+  p_id = &EmMgr.m_Array_4->id_100;
   while ( 1 )
   {
-    v3 = p_id_100 + 0xFFFFFF00;
-    if ( (*((_DWORD *)p_id_100 + 0xFFFFFFC1) & 0x201) == 1
-      && *p_id_100 == 0x2F
-      && *((__int16 *)p_id_100 + 0x112) > 0
-      && p_id_100[0x295] == 1 )
+    v3 = p_id + 0xFFFFFF00;
+    if ( (*((uint32_t *)p_id + 0xFFFFFFC1) & 0x201) == 1
+      && *p_id == 0x2F
+      && *((int16_t *)p_id + 0x112) > 0
+      && p_id[0x295] == 1 )
     {
       break;
     }
     ++v1;
-    p_id_100 += EmMgr.m_blockSize_C;
+    p_id += EmMgr.m_blockSize_C;
     if ( v1 >= EmMgr.m_nArray_8 )
       return 0;
   }
-  *(_DWORD *)(a1 + 0x418) = v3;
-  *(_DWORD *)(a1 + 0xFC) = 0x601;
-  *(_DWORD *)(a1 + 0x950) = a1;
-  *(_DWORD *)(a1 + 0x478) = v3[0x25];
-  *(_DWORD *)(a1 + 0x47C) = v3[0x26];
-  *(_DWORD *)(a1 + 0x480) = v3[0x27];
-  *(_DWORD *)(a1 + 0x484) = v3[0x25];
-  *(_DWORD *)(a1 + 0x488) = v3[0x26];
-  *(_DWORD *)(a1 + 0x48C) = v3[0x27];
-  *(_DWORD *)(a1 + 0x490) = v3[0x25];
-  *(_DWORD *)(a1 + 0x494) = v3[0x26];
-  *(_DWORD *)(a1 + 0x498) = v3[0x27];
-  *(_DWORD *)(a1 + 0x49C) = v3[0x25];
-  *(_DWORD *)(a1 + 0x4A0) = v3[0x26];
-  *(_DWORD *)(a1 + 0x4A4) = v3[0x27];
-  *(_DWORD *)(a1 + 0x4A8) = v3[0x25];
-  *(_DWORD *)(a1 + 0x4AC) = v3[0x26];
-  *(_DWORD *)(a1 + 0x4B0) = v3[0x27];
-  *(_DWORD *)(a1 + 0x4B4) = v3[0x25];
-  *(_DWORD *)(a1 + 0x4B8) = v3[0x26];
-  *(_DWORD *)(a1 + 0x4BC) = v3[0x27];
-  *(_DWORD *)(a1 + 0x4C0) = v3[0x25];
-  *(_DWORD *)(a1 + 0x4C4) = v3[0x26];
-  *(_DWORD *)(a1 + 0x4C8) = v3[0x27];
-  *(_DWORD *)(a1 + 0x4CC) = v3[0x25];
-  *(_DWORD *)(a1 + 0x4D0) = v3[0x26];
-  *(_DWORD *)(a1 + 0x4D4) = v3[0x27];
-  *(_DWORD *)(a1 + 0x4D8) = v3[0x25];
-  *(_DWORD *)(a1 + 0x4DC) = v3[0x26];
-  *(_DWORD *)(a1 + 0x4E0) = v3[0x27];
-  *(_DWORD *)(a1 + 0x4E4) = v3[0x25];
-  *(_DWORD *)(a1 + 0x4E8) = v3[0x26];
+  *(uint32_t *)(pl0f + 0x418) = v3;
+  *(uint32_t *)(pl0f + 0xFC) = 0x601;
+  *(uint32_t *)(pl0f + 0x950) = pl0f;
+  *(uint32_t *)(pl0f + 0x478) = v3[0x25];
+  *(uint32_t *)(pl0f + 0x47C) = v3[0x26];
+  *(uint32_t *)(pl0f + 0x480) = v3[0x27];
+  *(uint32_t *)(pl0f + 0x484) = v3[0x25];
+  *(uint32_t *)(pl0f + 0x488) = v3[0x26];
+  *(uint32_t *)(pl0f + 0x48C) = v3[0x27];
+  *(uint32_t *)(pl0f + 0x490) = v3[0x25];
+  *(uint32_t *)(pl0f + 0x494) = v3[0x26];
+  *(uint32_t *)(pl0f + 0x498) = v3[0x27];
+  *(uint32_t *)(pl0f + 0x49C) = v3[0x25];
+  *(uint32_t *)(pl0f + 0x4A0) = v3[0x26];
+  *(uint32_t *)(pl0f + 0x4A4) = v3[0x27];
+  *(uint32_t *)(pl0f + 0x4A8) = v3[0x25];
+  *(uint32_t *)(pl0f + 0x4AC) = v3[0x26];
+  *(uint32_t *)(pl0f + 0x4B0) = v3[0x27];
+  *(uint32_t *)(pl0f + 0x4B4) = v3[0x25];
+  *(uint32_t *)(pl0f + 0x4B8) = v3[0x26];
+  *(uint32_t *)(pl0f + 0x4BC) = v3[0x27];
+  *(uint32_t *)(pl0f + 0x4C0) = v3[0x25];
+  *(uint32_t *)(pl0f + 0x4C4) = v3[0x26];
+  *(uint32_t *)(pl0f + 0x4C8) = v3[0x27];
+  *(uint32_t *)(pl0f + 0x4CC) = v3[0x25];
+  *(uint32_t *)(pl0f + 0x4D0) = v3[0x26];
+  *(uint32_t *)(pl0f + 0x4D4) = v3[0x27];
+  *(uint32_t *)(pl0f + 0x4D8) = v3[0x25];
+  *(uint32_t *)(pl0f + 0x4DC) = v3[0x26];
+  *(uint32_t *)(pl0f + 0x4E0) = v3[0x27];
+  *(uint32_t *)(pl0f + 0x4E4) = v3[0x25];
+  *(uint32_t *)(pl0f + 0x4E8) = v3[0x26];
   v5 = v3[0x27];
   src.x = 0.0;
-  *(_DWORD *)(a1 + 0x4EC) = v5;
+  *(uint32_t *)(pl0f + 0x4EC) = v5;
   src.y = 0.0;
-  v6 = *(_DWORD *)(a1 + 0x418);
+  v6 = *(uint32_t *)(pl0f + 0x418);
   src.z = -2000.0;
-  *(_DWORD *)(a1 + 0x4F0) = 0;
+  ((cPl0f *)pl0f)->Boss_pos_no_4F0 = 0;
   PSMTXMultVec((const float (*)[4])(v6 + 0xC), &src, &src);
-  v7 = *(float *)(a1 + 0x580) - src.x;
-  v8 = *(float *)(a1 + 0x588) - src.z;
-  v9 = v8 * v8 + v7 * v7;
-  v10 = SQRTF(v9);
-  if ( v10 <= 25000.0 )
-    *(float *)(a1 + 0x5B0) = 25000.0;
+  v7 = *(float *)(pl0f + 0x580) - src.x;
+  v8 = *(float *)(pl0f + 0x588) - src.z;
+  src2 = v8 * v8 + v7 * v7;
+  sqrtfRet = SQRTF(src2);
+  if ( sqrtfRet <= 25000.0 )
+    *(float *)(pl0f + 0x5B0) = 25000.0;
   else
-    *(float *)(a1 + 0x5B0) = v10;
+    *(float *)(pl0f + 0x5B0) = sqrtfRet;
   return 1;
 }
 
@@ -5350,40 +5368,40 @@ int __cdecl testSearchEm2f(int a1)
 // 1.1.0 FO: 0x004F4010 | RVA: 0x004F4C10 | VA: 0x008F4C10 | code: same
 // address taken by: pl0fActRide, pl0fActRideR10d, pl0fActRideR10e, pl0fActRideR10e2, pl0f_R1_RideStart
 //======================================================================
-void __cdecl subBoatRide_pl0f()
+void subBoatRide_pl0f()
 {
-  cSubChar *v0; // esi
-  cEm *pEmCatch_3C0; // edi
-  void *pFile_380; // eax
-  int r_no_2_FE; // eax
-  double v4; // st7
-  double y; // st7
-  int m_Work0_574; // eax
-  double v7; // st6
-  _DWORD *v8; // eax
-  cSubChar *pEm_408; // ecx
-  _DWORD *v10; // eax
-  void *pFile2_384; // eax
-  float start_seq_frame; // [esp+0h] [ebp-24h]
-  float v13; // [esp+10h] [ebp-14h]
-  float v14; // [esp+10h] [ebp-14h]
-  Vec src; // [esp+14h] [ebp-10h] BYREF
+  cSubChar *partner;
+  cEm *pEmCatch;
+  void *pFile;
+  int r_no_2;
+  double v4;
+  double y;
+  int Work0;
+  double v7;
+  uint32_t *pFile2;
+  cSubChar *pEm;
+  uint32_t *pFile3;
+  void *pFile22;
+  float start_seq_frame;
+  float v13;
+  float v14;
+  Vec src;
 
-  v0 = pSUB;
-  pEmCatch_3C0 = pSUB->pEmCatch_3C0;
-  pFile_380 = pEmCatch_3C0->pFile_380;
+  partner = pSUB;
+  pEmCatch = pSUB->pEmCatch_3C0;
+  pFile = pEmCatch->pFile_380;
   pSUB->Motion_1D8.Mot_flag_44 &= ~0x40000000u;
-  v0->pFile_380 = pFile_380;
-  r_no_2_FE = v0->r_no_2_FE;
-  v0->m_DmgInfo_328.m_Timer_5 = 0x1E;
+  partner->pFile_380 = pFile;
+  r_no_2 = partner->r_no_2_FE;
+  partner->m_DmgInfo_328.m_Timer_5 = 0x1E;
   v4 = 0.0;
-  switch ( r_no_2_FE )
+  switch ( r_no_2 )
   {
     case 0:
       MotionSetCore(
-        v0,
-        &v0->Motion_1D8,
-        (uint16_t *)((char *)v0->pFile_380 + *((_DWORD *)v0->pFile_380 + 0x2B)),
+        partner,
+        &partner->Motion_1D8,
+        (uint16_t *)((char *)partner->pFile_380 + *((uint32_t *)partner->pFile_380 + 0x2B)),
         0,
         5u,
         (MOTION_FLAGS_mb)5u,
@@ -5392,72 +5410,72 @@ void __cdecl subBoatRide_pl0f()
       src.x = 984.32001;
       src.y = 500.0;
       src.z = 731.88;
-      PSMTXMultVec(pEmCatch_3C0->mat_C, &src, &src);
-      v0->pos_94.x = src.x;
-      v0->pos_94.z = src.z;
+      PSMTXMultVec(pEmCatch->mat_C, &src, &src);
+      partner->pos_94.x = src.x;
+      partner->pos_94.z = src.z;
       y = src.y;
-      v0->m_Work0_574 = 0x14;
-      v0->fWork0_564 = y - v0->pos_94.y;
-      v13 = pEmCatch_3C0->ang_A0.y - 1.570796370506287;
-      v0->ang_A0.y = v13;
-      v0->ang_A0.y = LIMIT_ANGLE(v13);
-      v0->atari_2B4.m_flag_1A &= 0xFCFFu;
-      ++v0->r_no_2_FE;
+      partner->m_Work0_574 = 0x14;
+      partner->fWork0_564 = y - partner->pos_94.y;
+      v13 = pEmCatch->ang_A0.y - 1.570796370506287;
+      partner->ang_A0.y = v13;
+      partner->ang_A0.y = LIMIT_ANGLE(v13);
+      partner->atari_2B4.m_flag_1A &= 0xFCFFu;
+      ++partner->r_no_2_FE;
       goto LABEL_3;
     case 1:
 LABEL_3:
-      m_Work0_574 = v0->m_Work0_574;
-      if ( m_Work0_574 )
+      Work0 = partner->m_Work0_574;
+      if ( Work0 )
       {
-        v0->m_Work0_574 = m_Work0_574 - 1;
+        partner->m_Work0_574 = Work0 - 1;
       }
       else
       {
-        v14 = v0->fWork0_564 * 0.1000000014901161;
-        v0->pos_94.y = v14 + v0->pos_94.y;
-        v0->fWork0_564 = v0->fWork0_564 - v14;
+        v14 = partner->fWork0_564 * 0.1000000014901161;
+        partner->pos_94.y = v14 + partner->pos_94.y;
+        partner->fWork0_564 = partner->fWork0_564 - v14;
       }
-      if ( MotionMove(v0, 0) )
+      if ( MotionMove(partner, 0) )
       {
-        ++v0->r_no_2_FE;
+        ++partner->r_no_2_FE;
       }
       else
       {
-        if ( v0->Motion_1D8.Seq_frame_B8 > 21.700001 && v0->Motion_1D8.Seq_frame_B8 < 22.299999 )
-          SndCall(8u, 6u, &v0->pos_94, pEmCatch_3C0->id_100, 0, 0);
-        if ( v0->Motion_1D8.Seq_frame_B8 > 22.700001 && v0->Motion_1D8.Seq_frame_B8 < 23.299999 )
-          SndCall(8u, 6u, &v0->pos_94, pEmCatch_3C0->id_100, 0, 0);
+        if ( partner->Motion_1D8.Seq_frame_B8 > 21.700001 && partner->Motion_1D8.Seq_frame_B8 < 22.299999 )
+          SndCall(8u, 6u, &partner->pos_94, pEmCatch->id_100, 0, 0);
+        if ( partner->Motion_1D8.Seq_frame_B8 > 22.700001 && partner->Motion_1D8.Seq_frame_B8 < 23.299999 )
+          SndCall(8u, 6u, &partner->pos_94, pEmCatch->id_100, 0, 0);
       }
       break;
     case 2:
       MotionSetCore(
-        v0,
-        &v0->Motion_1D8,
-        (uint16_t *)((char *)v0->pFile_380 + *((_DWORD *)v0->pFile_380 + 0x2C)),
+        partner,
+        &partner->Motion_1D8,
+        (uint16_t *)((char *)partner->pFile_380 + *((uint32_t *)partner->pFile_380 + 0x2C)),
         0,
         5u,
         (MOTION_FLAGS_mb)5u,
         0.0,
         0);
       v4 = 0.0;
-      v0->atari_2B4.m_flag_1A &= 0xFCFFu;
-      ++v0->r_no_2_FE;
-      v0->m_Work0_574 = 0;
+      partner->atari_2B4.m_flag_1A &= 0xFCFFu;
+      ++partner->r_no_2_FE;
+      partner->m_Work0_574 = 0;
       goto LABEL_15;
     case 3:
 LABEL_15:
-      v7 = pEmCatch_3C0[1].l_mat_3C[1][2];
-      if ( v0->m_Work0_574 )
+      v7 = pEmCatch[1].l_mat_3C[1][2];
+      if ( partner->m_Work0_574 )
       {
         if ( v7 < 50.0 )
         {
-          v8 = v0->pFile_380;
+          pFile2 = partner->pFile_380;
           start_seq_frame = v4;
-          v0->m_Work0_574 = 0;
+          partner->m_Work0_574 = 0;
           MotionSetCore(
-            v0,
-            &v0->Motion_1D8,
-            (uint16_t *)((char *)v8 + v8[0x2C]),
+            partner,
+            &partner->Motion_1D8,
+            (uint16_t *)((char *)pFile2 + pFile2[0x2C]),
             0,
             5u,
             (MOTION_FLAGS_mb)5u,
@@ -5467,34 +5485,34 @@ LABEL_15:
       }
       else if ( v7 > 30.0 )
       {
-        pEm_408 = v0->pEm_408;
-        v0->m_Work0_574 = 1;
-        pEm_408->m_Hokan_439 = 5;
-        v0->m_Frame_434 = v4;
-        v0->m_Blend_mb_444 = v4;
+        pEm = partner->pEm_408;
+        partner->m_Work0_574 = 1;
+        pEm->m_Hokan_439 = 5;
+        partner->m_Frame_434 = v4;
+        partner->m_Blend_mb_444 = v4;
       }
-      if ( v0->m_Work0_574 )
+      if ( partner->m_Work0_574 )
       {
-        v10 = v0->pFile_380;
-        v0->m_Blend_mb_444 = pPL->m_Blend_550 * 0.1000000014901161 + v0->m_Blend_mb_444 * 0.8999999761581421;
+        pFile3 = partner->pFile_380;
+        partner->m_Blend_mb_444 = pPL->m_Blend_550 * 0.1000000014901161 + partner->m_Blend_mb_444 * 0.8999999761581421;
         subBlendMotSet_pl0f(
           0,
-          (unsigned __int16 *)((char *)v10 + v10[0x2E]),
-          (int)v0,
-          (unsigned __int16 *)((char *)v10 + v10[0x2F]),
-          (unsigned __int16 *)((char *)v10 + v10[0x30]),
+          (uint16_t *)((char *)pFile3 + pFile3[0x2E]),
+          (int)partner,
+          (uint16_t *)((char *)pFile3 + pFile3[0x2F]),
+          (uint16_t *)((char *)pFile3 + pFile3[0x30]),
           0,
           0);
       }
-      subOnBoat((float *)v0, (float *)pEmCatch_3C0);
-      MotionMove(v0, 0);
+      subOnBoat((float *)partner, (float *)pEmCatch);
+      MotionMove(partner, 0);
       break;
     default:
       break;
   }
-  pFile2_384 = v0->pFile2_384;
-  v0->Motion_1D8.Mot_flag_44 &= ~0x40000000u;
-  v0->pFile_380 = pFile2_384;
+  pFile22 = partner->pFile2_384;
+  partner->Motion_1D8.Mot_flag_44 &= ~0x40000000u;
+  partner->pFile_380 = pFile22;
 }
 
 //======================================================================
@@ -5503,61 +5521,61 @@ LABEL_15:
 // 1.1.0 FO: 0x004F4470 | RVA: 0x004F5070 | VA: 0x008F5070 | code: same
 // address taken by: pl0f_R1_R10dIn
 //======================================================================
-void __cdecl subBoatR10dIn()
+void subBoatR10dIn()
 {
-  double v0; // st7
-  cSubChar *v1; // esi
-  cEm *pEmCatch_3C0; // edi
-  void *pFile_380; // eax
-  int r_no_2_FE; // eax
-  double v5; // st6
-  _DWORD *v6; // eax
-  cSubChar *pEm_408; // eax
-  _DWORD *v8; // eax
-  void *pFile2_384; // edx
-  float start_seq_frame; // [esp+0h] [ebp-10h]
+  double v0;
+  cSubChar *partner;
+  cEm *pEmCatch;
+  void *pFile;
+  int r_no_2;
+  double v5;
+  uint32_t *pFile2;
+  cSubChar *pEm;
+  uint32_t *pFile3;
+  void *pFile22;
+  float start_seq_frame;
 
   v0 = 0.0;
-  v1 = pSUB;
-  pEmCatch_3C0 = pSUB->pEmCatch_3C0;
-  pFile_380 = pEmCatch_3C0->pFile_380;
+  partner = pSUB;
+  pEmCatch = pSUB->pEmCatch_3C0;
+  pFile = pEmCatch->pFile_380;
   pSUB->Motion_1D8.Mot_flag_44 &= ~0x40000000u;
-  v1->pFile_380 = pFile_380;
-  r_no_2_FE = v1->r_no_2_FE;
-  v1->m_DmgInfo_328.m_Timer_5 = 0x1E;
-  if ( r_no_2_FE )
+  partner->pFile_380 = pFile;
+  r_no_2 = partner->r_no_2_FE;
+  partner->m_DmgInfo_328.m_Timer_5 = 0x1E;
+  if ( r_no_2 )
   {
-    if ( r_no_2_FE != 1 )
+    if ( r_no_2 != 1 )
       goto LABEL_13;
   }
   else
   {
     MotionSetCore(
-      v1,
-      &v1->Motion_1D8,
-      (uint16_t *)((char *)v1->pFile_380 + *((_DWORD *)v1->pFile_380 + 0x2C)),
+      partner,
+      &partner->Motion_1D8,
+      (uint16_t *)((char *)partner->pFile_380 + *((uint32_t *)partner->pFile_380 + 0x2C)),
       0,
       0,
       (MOTION_FLAGS_mb)5u,
       0.0,
       0);
     v0 = 0.0;
-    v1->atari_2B4.m_flag_1A &= 0xFCFFu;
-    ++v1->r_no_2_FE;
-    v1->m_Work0_574 = 0;
+    partner->atari_2B4.m_flag_1A &= 0xFCFFu;
+    ++partner->r_no_2_FE;
+    partner->m_Work0_574 = 0;
   }
-  v5 = pEmCatch_3C0[1].l_mat_3C[1][2];
-  if ( v1->m_Work0_574 )
+  v5 = pEmCatch[1].l_mat_3C[1][2];
+  if ( partner->m_Work0_574 )
   {
     if ( v5 < 50.0 )
     {
-      v6 = v1->pFile_380;
+      pFile2 = partner->pFile_380;
       start_seq_frame = v0;
-      v1->m_Work0_574 = 0;
+      partner->m_Work0_574 = 0;
       MotionSetCore(
-        v1,
-        &v1->Motion_1D8,
-        (uint16_t *)((char *)v6 + v6[0x2C]),
+        partner,
+        &partner->Motion_1D8,
+        (uint16_t *)((char *)pFile2 + pFile2[0x2C]),
         0,
         5u,
         (MOTION_FLAGS_mb)5u,
@@ -5567,31 +5585,31 @@ void __cdecl subBoatR10dIn()
   }
   else if ( v5 > 30.0 )
   {
-    pEm_408 = v1->pEm_408;
-    v1->m_Work0_574 = 1;
-    pEm_408->m_Hokan_439 = 5;
-    v1->m_Frame_434 = v0;
-    v1->m_Blend_mb_444 = v0;
+    pEm = partner->pEm_408;
+    partner->m_Work0_574 = 1;
+    pEm->m_Hokan_439 = 5;
+    partner->m_Frame_434 = v0;
+    partner->m_Blend_mb_444 = v0;
   }
-  if ( v1->m_Work0_574 )
+  if ( partner->m_Work0_574 )
   {
-    v8 = v1->pFile_380;
-    v1->m_Blend_mb_444 = pPL->m_Blend_550 * 0.1000000014901161 + v1->m_Blend_mb_444 * 0.8999999761581421;
+    pFile3 = partner->pFile_380;
+    partner->m_Blend_mb_444 = pPL->m_Blend_550 * 0.1000000014901161 + partner->m_Blend_mb_444 * 0.8999999761581421;
     subBlendMotSet_pl0f(
       0,
-      (unsigned __int16 *)((char *)v8 + v8[0x2E]),
-      (int)v1,
-      (unsigned __int16 *)((char *)v8 + v8[0x2F]),
-      (unsigned __int16 *)((char *)v8 + v8[0x30]),
+      (uint16_t *)((char *)pFile3 + pFile3[0x2E]),
+      (int)partner,
+      (uint16_t *)((char *)pFile3 + pFile3[0x2F]),
+      (uint16_t *)((char *)pFile3 + pFile3[0x30]),
       0,
       0);
   }
-  subOnBoat((float *)v1, (float *)pEmCatch_3C0);
-  MotionMove(v1, 0);
+  subOnBoat((float *)partner, (float *)pEmCatch);
+  MotionMove(partner, 0);
 LABEL_13:
-  pFile2_384 = v1->pFile2_384;
-  v1->Motion_1D8.Mot_flag_44 &= ~0x40000000u;
-  v1->pFile_380 = pFile2_384;
+  pFile22 = partner->pFile2_384;
+  partner->Motion_1D8.Mot_flag_44 &= ~0x40000000u;
+  partner->pFile_380 = pFile22;
 }
 
 //======================================================================
@@ -5600,61 +5618,61 @@ LABEL_13:
 // 1.1.0 FO: 0x004F4670 | RVA: 0x004F5270 | VA: 0x008F5270 | code: same
 // address taken by: pl0f_R1_R10eIn
 //======================================================================
-void __cdecl subBoatR10eIn()
+void subBoatR10eIn()
 {
-  double v0; // st7
-  cSubChar *v1; // esi
-  cEm *pEmCatch_3C0; // edi
-  void *pFile_380; // eax
-  int r_no_2_FE; // eax
-  double v5; // st6
-  _DWORD *v6; // eax
-  cSubChar *pEm_408; // eax
-  _DWORD *v8; // eax
-  void *pFile2_384; // edx
-  float start_seq_frame; // [esp+0h] [ebp-10h]
+  double v0;
+  cSubChar *partner;
+  cEm *pEmCatch;
+  void *pFile;
+  int r_no_2;
+  double v5;
+  uint32_t *pFile2;
+  cSubChar *pEm;
+  uint32_t *pFile3;
+  void *pFile22;
+  float start_seq_frame;
 
   v0 = 0.0;
-  v1 = pSUB;
-  pEmCatch_3C0 = pSUB->pEmCatch_3C0;
-  pFile_380 = pEmCatch_3C0->pFile_380;
+  partner = pSUB;
+  pEmCatch = pSUB->pEmCatch_3C0;
+  pFile = pEmCatch->pFile_380;
   pSUB->Motion_1D8.Mot_flag_44 &= ~0x40000000u;
-  v1->pFile_380 = pFile_380;
-  r_no_2_FE = v1->r_no_2_FE;
-  v1->m_DmgInfo_328.m_Timer_5 = 0x1E;
-  if ( r_no_2_FE )
+  partner->pFile_380 = pFile;
+  r_no_2 = partner->r_no_2_FE;
+  partner->m_DmgInfo_328.m_Timer_5 = 0x1E;
+  if ( r_no_2 )
   {
-    if ( r_no_2_FE != 1 )
+    if ( r_no_2 != 1 )
       goto LABEL_13;
   }
   else
   {
     MotionSetCore(
-      v1,
-      &v1->Motion_1D8,
-      (uint16_t *)((char *)v1->pFile_380 + *((_DWORD *)v1->pFile_380 + 0x2C)),
+      partner,
+      &partner->Motion_1D8,
+      (uint16_t *)((char *)partner->pFile_380 + *((uint32_t *)partner->pFile_380 + 0x2C)),
       0,
       0,
       (MOTION_FLAGS_mb)5u,
       0.0,
       0);
     v0 = 0.0;
-    v1->atari_2B4.m_flag_1A &= 0xFCFFu;
-    ++v1->r_no_2_FE;
-    v1->m_Work0_574 = 0;
+    partner->atari_2B4.m_flag_1A &= 0xFCFFu;
+    ++partner->r_no_2_FE;
+    partner->m_Work0_574 = 0;
   }
-  v5 = pEmCatch_3C0[1].l_mat_3C[1][2];
-  if ( v1->m_Work0_574 )
+  v5 = pEmCatch[1].l_mat_3C[1][2];
+  if ( partner->m_Work0_574 )
   {
     if ( v5 < 50.0 )
     {
-      v6 = v1->pFile_380;
+      pFile2 = partner->pFile_380;
       start_seq_frame = v0;
-      v1->m_Work0_574 = 0;
+      partner->m_Work0_574 = 0;
       MotionSetCore(
-        v1,
-        &v1->Motion_1D8,
-        (uint16_t *)((char *)v6 + v6[0x2C]),
+        partner,
+        &partner->Motion_1D8,
+        (uint16_t *)((char *)pFile2 + pFile2[0x2C]),
         0,
         5u,
         (MOTION_FLAGS_mb)5u,
@@ -5664,31 +5682,31 @@ void __cdecl subBoatR10eIn()
   }
   else if ( v5 > 30.0 )
   {
-    pEm_408 = v1->pEm_408;
-    v1->m_Work0_574 = 1;
-    pEm_408->m_Hokan_439 = 5;
-    v1->m_Frame_434 = v0;
-    v1->m_Blend_mb_444 = v0;
+    pEm = partner->pEm_408;
+    partner->m_Work0_574 = 1;
+    pEm->m_Hokan_439 = 5;
+    partner->m_Frame_434 = v0;
+    partner->m_Blend_mb_444 = v0;
   }
-  if ( v1->m_Work0_574 )
+  if ( partner->m_Work0_574 )
   {
-    v8 = v1->pFile_380;
-    v1->m_Blend_mb_444 = pPL->m_Blend_550 * 0.1000000014901161 + v1->m_Blend_mb_444 * 0.8999999761581421;
+    pFile3 = partner->pFile_380;
+    partner->m_Blend_mb_444 = pPL->m_Blend_550 * 0.1000000014901161 + partner->m_Blend_mb_444 * 0.8999999761581421;
     subBlendMotSet_pl0f(
       0,
-      (unsigned __int16 *)((char *)v8 + v8[0x2E]),
-      (int)v1,
-      (unsigned __int16 *)((char *)v8 + v8[0x2F]),
-      (unsigned __int16 *)((char *)v8 + v8[0x30]),
+      (uint16_t *)((char *)pFile3 + pFile3[0x2E]),
+      (int)partner,
+      (uint16_t *)((char *)pFile3 + pFile3[0x2F]),
+      (uint16_t *)((char *)pFile3 + pFile3[0x30]),
       0,
       0);
   }
-  subOnBoat((float *)v1, (float *)pEmCatch_3C0);
-  MotionMove(v1, 0);
+  subOnBoat((float *)partner, (float *)pEmCatch);
+  MotionMove(partner, 0);
 LABEL_13:
-  pFile2_384 = v1->pFile2_384;
-  v1->Motion_1D8.Mot_flag_44 &= ~0x40000000u;
-  v1->pFile_380 = pFile2_384;
+  pFile22 = partner->pFile2_384;
+  partner->Motion_1D8.Mot_flag_44 &= ~0x40000000u;
+  partner->pFile_380 = pFile22;
 }
 
 //======================================================================
@@ -5697,61 +5715,61 @@ LABEL_13:
 // 1.1.0 FO: 0x004F4870 | RVA: 0x004F5470 | VA: 0x008F5470 | code: same
 // address taken by: pl0f_R1_R10eIn2
 //======================================================================
-void __cdecl subBoatR10eIn2()
+void subBoatR10eIn2()
 {
-  double v0; // st7
-  cSubChar *v1; // esi
-  cEm *pEmCatch_3C0; // edi
-  void *pFile_380; // eax
-  int r_no_2_FE; // eax
-  double v5; // st6
-  _DWORD *v6; // eax
-  cSubChar *pEm_408; // eax
-  _DWORD *v8; // eax
-  void *pFile2_384; // edx
-  float start_seq_frame; // [esp+0h] [ebp-10h]
+  double v0;
+  cSubChar *partner;
+  cEm *pEmCatch;
+  void *pFile;
+  int r_no_2;
+  double v5;
+  uint32_t *pFile2;
+  cSubChar *pEm;
+  uint32_t *pFile3;
+  void *pFile22;
+  float start_seq_frame;
 
   v0 = 0.0;
-  v1 = pSUB;
-  pEmCatch_3C0 = pSUB->pEmCatch_3C0;
-  pFile_380 = pEmCatch_3C0->pFile_380;
+  partner = pSUB;
+  pEmCatch = pSUB->pEmCatch_3C0;
+  pFile = pEmCatch->pFile_380;
   pSUB->Motion_1D8.Mot_flag_44 &= ~0x40000000u;
-  v1->pFile_380 = pFile_380;
-  r_no_2_FE = v1->r_no_2_FE;
-  v1->m_DmgInfo_328.m_Timer_5 = 0x1E;
-  if ( r_no_2_FE )
+  partner->pFile_380 = pFile;
+  r_no_2 = partner->r_no_2_FE;
+  partner->m_DmgInfo_328.m_Timer_5 = 0x1E;
+  if ( r_no_2 )
   {
-    if ( r_no_2_FE != 1 )
+    if ( r_no_2 != 1 )
       goto LABEL_13;
   }
   else
   {
     MotionSetCore(
-      v1,
-      &v1->Motion_1D8,
-      (uint16_t *)((char *)v1->pFile_380 + *((_DWORD *)v1->pFile_380 + 0x2C)),
+      partner,
+      &partner->Motion_1D8,
+      (uint16_t *)((char *)partner->pFile_380 + *((uint32_t *)partner->pFile_380 + 0x2C)),
       0,
       0,
       (MOTION_FLAGS_mb)5u,
       0.0,
       0);
     v0 = 0.0;
-    v1->atari_2B4.m_flag_1A &= 0xFCFFu;
-    ++v1->r_no_2_FE;
-    v1->m_Work0_574 = 0;
+    partner->atari_2B4.m_flag_1A &= 0xFCFFu;
+    ++partner->r_no_2_FE;
+    partner->m_Work0_574 = 0;
   }
-  v5 = pEmCatch_3C0[1].l_mat_3C[1][2];
-  if ( v1->m_Work0_574 )
+  v5 = pEmCatch[1].l_mat_3C[1][2];
+  if ( partner->m_Work0_574 )
   {
     if ( v5 < 50.0 )
     {
-      v6 = v1->pFile_380;
+      pFile2 = partner->pFile_380;
       start_seq_frame = v0;
-      v1->m_Work0_574 = 0;
+      partner->m_Work0_574 = 0;
       MotionSetCore(
-        v1,
-        &v1->Motion_1D8,
-        (uint16_t *)((char *)v6 + v6[0x2C]),
+        partner,
+        &partner->Motion_1D8,
+        (uint16_t *)((char *)pFile2 + pFile2[0x2C]),
         0,
         5u,
         (MOTION_FLAGS_mb)5u,
@@ -5761,31 +5779,31 @@ void __cdecl subBoatR10eIn2()
   }
   else if ( v5 > 30.0 )
   {
-    pEm_408 = v1->pEm_408;
-    v1->m_Work0_574 = 1;
-    pEm_408->m_Hokan_439 = 5;
-    v1->m_Frame_434 = v0;
-    v1->m_Blend_mb_444 = v0;
+    pEm = partner->pEm_408;
+    partner->m_Work0_574 = 1;
+    pEm->m_Hokan_439 = 5;
+    partner->m_Frame_434 = v0;
+    partner->m_Blend_mb_444 = v0;
   }
-  if ( v1->m_Work0_574 )
+  if ( partner->m_Work0_574 )
   {
-    v8 = v1->pFile_380;
-    v1->m_Blend_mb_444 = pPL->m_Blend_550 * 0.1000000014901161 + v1->m_Blend_mb_444 * 0.8999999761581421;
+    pFile3 = partner->pFile_380;
+    partner->m_Blend_mb_444 = pPL->m_Blend_550 * 0.1000000014901161 + partner->m_Blend_mb_444 * 0.8999999761581421;
     subBlendMotSet_pl0f(
       0,
-      (unsigned __int16 *)((char *)v8 + v8[0x2E]),
-      (int)v1,
-      (unsigned __int16 *)((char *)v8 + v8[0x2F]),
-      (unsigned __int16 *)((char *)v8 + v8[0x30]),
+      (uint16_t *)((char *)pFile3 + pFile3[0x2E]),
+      (int)partner,
+      (uint16_t *)((char *)pFile3 + pFile3[0x2F]),
+      (uint16_t *)((char *)pFile3 + pFile3[0x30]),
       0,
       0);
   }
-  subOnBoat((float *)v1, (float *)pEmCatch_3C0);
-  MotionMove(v1, 0);
+  subOnBoat((float *)partner, (float *)pEmCatch);
+  MotionMove(partner, 0);
 LABEL_13:
-  pFile2_384 = v1->pFile2_384;
-  v1->Motion_1D8.Mot_flag_44 &= ~0x40000000u;
-  v1->pFile_380 = pFile2_384;
+  pFile22 = partner->pFile2_384;
+  partner->Motion_1D8.Mot_flag_44 &= ~0x40000000u;
+  partner->pFile_380 = pFile22;
 }
 
 //======================================================================
@@ -5793,30 +5811,31 @@ LABEL_13:
 // FO: 0x004F3800 | RVA: 0x004F4400 | VA: 0x008F4400 | address: VERIFIED
 // 1.1.0 FO: 0x004F4A70 | RVA: 0x004F5670 | VA: 0x008F5670 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cPl0f::setBossStart(cPl0f *this, Vec *a2, float a3)
+void cPl0f::setBossStart(cPl0f *this, Vec *vec2, float a3)
 {
-  cPlayer *v4; // eax
-  cPlayer *v5; // edi
+  cPlayer *player;
+  cPlayer *player2;
 
   if ( testSearchEm2f((int)this) )
   {
     pl0fSetAnchorEm2f(this);
-    this->setPos(this, a2, a3);
+    this->setPos(this, vec2, a3);
     pPL->ang_A0.y = a3;
     pPL->pos_94 = this->pos_94;
     EffectEspDelete(ESP_CORE_FLAG_NONE, 0x35u, this, 0);
     EffectEspgenDelete(ESP_CORE_FLAG_NONE, 0x35u, this);
     EffectEfmDelete(ESP_CORE_FLAG_NONE, 0x35u, this);
-    v4 = pPL;
+    player = pPL;
     pPL->r_no_0_FC = 0;
-    *(_WORD *)&v4->r_no_1_FD = 0x20F;
-    v4->r_no_3_FF = 0;
-    *(_DWORD *)&this->r_no_0_FC = 0x601;
-    v5 = pPL;
-    cPlBody::initWepHand(pPL->Body_7E4, (uint32_t)this->pFile_380 + *((_DWORD *)this->pFile_380 + 8));
-    v5->setRightHand(v5, 1);
-    cPlWep::setTrans(v5->Wep_7D8, 0, 0);
+    *(uint16_t *)&player->r_no_1_FD = 0x20F;
+    player->r_no_3_FF = 0;
+    *(uint32_t *)&this->r_no_0_FC = 0x601;
+    player2 = pPL;
+    cPlBody::initWepHand(pPL->Body_7E4, (uint32_t)this->pFile_380 + *((uint32_t *)this->pFile_380 + 8));
+    player2->setRightHand(player2, 1);
+    cPlWep::setTrans(player2->Wep_7D8, 0, 0);
   }
 }
 
@@ -5826,42 +5845,42 @@ void __thiscall cPl0f::setBossStart(cPl0f *this, Vec *a2, float a3)
 // 1.1.0 FO: 0x004F4BA0 | RVA: 0x004F57A0 | VA: 0x008F57A0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pl0f_R1_RideMove(cPl0f *a1)
+void pl0f_R1_RideMove(cPl0f *pEm)
 {
-  cEm *pBoss_418; // eax
-  double v3; // st6
-  double v4; // st5
-  cPlayer *v5; // eax
-  cPlayer *v6; // eax
-  float a1a; // [esp+10h] [ebp+8h]
+  cEm *pBoss;
+  double pos_x;
+  double pos_z;
+  cPlayer *player;
+  cPlayer *player2;
+  float a1a;
 
-  a1->Boss_chase_476 = 0;
-  pl0fBoatSpdControl(a1);
-  pl0fBoatControl(a1);
-  cPlayer::checkCtrl((cPlayer *)a1);
-  cModel::partsMatCalc(a1);
-  cModel::partsWorldCalc(a1);
-  pBoss_418 = a1->pBoss_418;
-  if ( pBoss_418
-    && (pBoss_418->flag_3D0 & 0x10) != 0
-    && (v3 = pBoss_418->pos_94.x - a1->pos_94.x,
-        v4 = pBoss_418->pos_94.z - a1->pos_94.z,
-        a1a = v4 * v4 + v3 * v3,
+  pEm->Boss_chase_476 = 0;
+  pl0fBoatSpdControl(pEm);
+  pl0fBoatControl(pEm);
+  cPlayer::checkCtrl((cPlayer *)pEm);
+  cModel::partsMatCalc(pEm);
+  cModel::partsWorldCalc(pEm);
+  pBoss = pEm->pBoss_418;
+  if ( pBoss
+    && (pBoss->flag_3D0 & 0x10) != 0
+    && (pos_x = pBoss->pos_94.x - pEm->pos_94.x,
+        pos_z = pBoss->pos_94.z - pEm->pos_94.z,
+        a1a = pos_z * pos_z + pos_x * pos_x,
         a1a < 900000000.0) )
   {
-    v5 = pPL;
+    player = pPL;
     pPL->r_no_0_FC = 0;
-    v5->r_no_3_FF = 0;
-    *(_WORD *)&v5->r_no_1_FD = 0x70F;
-    *(_DWORD *)&a1->r_no_0_FC = 0x701;
+    player->r_no_3_FF = 0;
+    *(uint16_t *)&player->r_no_1_FD = 0x70F;
+    *(uint32_t *)&pEm->r_no_0_FC = 0x701;
   }
-  else if ( pl0fCrashCk(a1) )
+  else if ( pl0fCrashCk(pEm) )
   {
-    v6 = pPL;
+    player2 = pPL;
     pPL->r_no_0_FC = 0;
-    *(_WORD *)&v6->r_no_1_FD = 0x70F;
-    v6->r_no_3_FF = 0;
-    *(_DWORD *)&a1->r_no_0_FC = 0x301;
+    *(uint16_t *)&player2->r_no_1_FD = 0x70F;
+    player2->r_no_3_FF = 0;
+    *(uint32_t *)&pEm->r_no_0_FC = 0x301;
   }
 }
 
@@ -5871,85 +5890,85 @@ void __cdecl pl0f_R1_RideMove(cPl0f *a1)
 // 1.1.0 FO: 0x004F4CB0 | RVA: 0x004F58B0 | VA: 0x008F58B0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pl0f_R1_BossMove(cPl0f *a1)
+void pl0f_R1_BossMove(cPl0f *pEm)
 {
-  cEm *pBoss_418; // eax
-  cEm *v3; // ecx
-  double v4; // st6
-  double v5; // st5
-  cPlayer *v6; // eax
-  cPlayer *v7; // eax
-  cPlayer *v8; // edi
-  cObjSpear *m_pSpear_560; // ecx
-  float a1a; // [esp+10h] [ebp+8h]
+  cEm *pBoss;
+  cEm *pBoss2;
+  double pos_x;
+  double pos_z;
+  cPlayer *player;
+  cPlayer *player2;
+  cPlayer *player3;
+  cObjSpear *pSpear;
+  float a1a;
 
-  a1->Boss_chase_476 = 1;
-  pl0fBoatChaseBoss(a1);
-  pl0fBoatSpdControl(a1);
-  pl0fBoatControl(a1);
-  cModel::partsMatCalc(a1);
-  cModel::partsWorldCalc(a1);
-  pBoss_418 = a1->pBoss_418;
-  if ( pBoss_418 && pBoss_418->hp_324 <= 0 )
+  pEm->Boss_chase_476 = 1;
+  pl0fBoatChaseBoss(pEm);
+  pl0fBoatSpdControl(pEm);
+  pl0fBoatControl(pEm);
+  cModel::partsMatCalc(pEm);
+  cModel::partsWorldCalc(pEm);
+  pBoss = pEm->pBoss_418;
+  if ( pBoss && pBoss->hp_324 <= 0 )
   {
-    *(_DWORD *)&a1->r_no_0_FC = 0x101;
-    a1->pBoss_418 = 0;
-    a1->Boss_chase_476 = 0;
+    *(uint32_t *)&pEm->r_no_0_FC = 0x101;
+    pEm->pBoss_418 = 0;
+    pEm->Boss_chase_476 = 0;
     return;
   }
-  if ( a1->r_no_2_FE )
+  if ( pEm->r_no_2_FE )
   {
-    if ( a1->r_no_2_FE != 1 )
+    if ( pEm->r_no_2_FE != 1 )
       return;
   }
   else
   {
-    a1->Timer_40C = 30.0;
-    a1->Timer_40C = 1.0 - pG->deltaTime_70 + 30.0;
-    ++a1->r_no_2_FE;
+    pEm->Timer_40C = 30.0;
+    pEm->Timer_40C = 1.0 - pG->deltaTime_70 + 30.0;
+    ++pEm->r_no_2_FE;
   }
-  v3 = a1->pBoss_418;
-  if ( v3 )
+  pBoss2 = pEm->pBoss_418;
+  if ( pBoss2 )
   {
-    if ( (v3->flag_3D0 & 0x10) != 0 )
+    if ( (pBoss2->flag_3D0 & 0x10) != 0 )
     {
-      v4 = v3->pos_94.x - a1->pos_94.x;
-      v5 = v3->pos_94.z - a1->pos_94.z;
-      a1a = v5 * v5 + v4 * v4;
+      pos_x = pBoss2->pos_94.x - pEm->pos_94.x;
+      pos_z = pBoss2->pos_94.z - pEm->pos_94.z;
+      a1a = pos_z * pos_z + pos_x * pos_x;
       if ( a1a < 900000000.0 )
       {
 LABEL_11:
-        v6 = pPL;
+        player = pPL;
         pPL->r_no_0_FC = 0;
-        *(_WORD *)&v6->r_no_1_FD = 0x70F;
-        v6->r_no_3_FF = 0;
-        *(_DWORD *)&a1->r_no_0_FC = 0x701;
+        *(uint16_t *)&player->r_no_1_FD = 0x70F;
+        player->r_no_3_FF = 0;
+        *(uint32_t *)&pEm->r_no_0_FC = 0x701;
         return;
       }
     }
   }
-  if ( a1->Timer_40C > 0.0 )
+  if ( pEm->Timer_40C > 0.0 )
   {
-    a1->Timer_40C = a1->Timer_40C - pG->deltaTime_70;
+    pEm->Timer_40C = pEm->Timer_40C - pG->deltaTime_70;
     return;
   }
-  if ( v3 && pl0fCrashCk(a1) )
+  if ( pBoss2 && pl0fCrashCk(pEm) )
   {
-    if ( a1->Boat_spd_45C <= 200.0 && (a1->pBoss_418->flag_3D0 & 4) == 0 )
+    if ( pEm->Boat_spd_45C <= 200.0 && (pEm->pBoss_418->flag_3D0 & 4) == 0 )
       goto LABEL_11;
-    v7 = pPL;
+    player2 = pPL;
     pPL->r_no_0_FC = 0;
-    *(_WORD *)&v7->r_no_1_FD = 0x50F;
-    v7->r_no_3_FF = 0;
-    v8 = pPL;
-    m_pSpear_560 = pPL->m_pSpear_560;
-    if ( m_pSpear_560 )
+    *(uint16_t *)&player2->r_no_1_FD = 0x50F;
+    player2->r_no_3_FF = 0;
+    player3 = pPL;
+    pSpear = pPL->m_pSpear_560;
+    if ( pSpear )
     {
-      cObjSpear::setLost(m_pSpear_560);
-      v8->m_pSpear_560 = 0;
+      cObjSpear::setLost(pSpear);
+      player3->m_pSpear_560 = 0;
     }
-    *(_DWORD *)&a1->r_no_0_FC = 0x401;
-    a1->Boss_chase_476 = 1;
+    *(uint32_t *)&pEm->r_no_0_FC = 0x401;
+    pEm->Boss_chase_476 = 1;
   }
 }
 
@@ -5959,63 +5978,63 @@ LABEL_11:
 // 1.1.0 FO: 0x004F4ED0 | RVA: 0x004F5AD0 | VA: 0x008F5AD0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pl0f_R1_Guard(cPl0f *a1)
+void pl0f_R1_Guard(cPl0f *pEm)
 {
-  cEm *pBoss_418; // eax
-  double v3; // st6
-  double v4; // st5
-  cPlayer *v5; // eax
-  cPlayer *v6; // eax
-  float a1a; // [esp+18h] [ebp+8h]
+  cEm *pBoss;
+  double pos_x;
+  double pos_z;
+  cPlayer *player;
+  cPlayer *player2;
+  float a1a;
 
-  if ( a1->r_no_2_FE )
+  if ( pEm->r_no_2_FE )
   {
-    if ( a1->r_no_2_FE != 1 )
+    if ( pEm->r_no_2_FE != 1 )
       goto LABEL_7;
   }
   else
   {
     MotionSetCore(
-      a1,
-      &a1->Motion_1D8,
-      (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x1D)),
+      pEm,
+      &pEm->Motion_1D8,
+      (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x1D)),
       0,
       0,
       (MOTION_FLAGS_mb)5u,
       0.0,
       0);
-    SndCall(8u, 0x17u, &a1->pos_94, 0xFu, 0, 0);
+    SndCall(8u, 0x17u, &pEm->pos_94, 0xFu, 0, 0);
     VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 0xBu, 1u);
-    ++a1->r_no_2_FE;
+    ++pEm->r_no_2_FE;
   }
-  if ( MotionMove(a1, 0) )
-    *(_DWORD *)&a1->r_no_0_FC = 0x101;
+  if ( MotionMove(pEm, 0) )
+    *(uint32_t *)&pEm->r_no_0_FC = 0x101;
 LABEL_7:
-  pl0fBoatSpdControl(a1);
-  pl0fBoatControl(a1);
-  cModel::partsMatCalc(a1);
-  cModel::partsWorldCalc(a1);
-  pBoss_418 = a1->pBoss_418;
-  if ( pBoss_418
-    && (pBoss_418->flag_3D0 & 0x10) != 0
-    && (v3 = pBoss_418->pos_94.x - a1->pos_94.x,
-        v4 = pBoss_418->pos_94.z - a1->pos_94.z,
-        a1a = v4 * v4 + v3 * v3,
+  pl0fBoatSpdControl(pEm);
+  pl0fBoatControl(pEm);
+  cModel::partsMatCalc(pEm);
+  cModel::partsWorldCalc(pEm);
+  pBoss = pEm->pBoss_418;
+  if ( pBoss
+    && (pBoss->flag_3D0 & 0x10) != 0
+    && (pos_x = pBoss->pos_94.x - pEm->pos_94.x,
+        pos_z = pBoss->pos_94.z - pEm->pos_94.z,
+        a1a = pos_z * pos_z + pos_x * pos_x,
         a1a < 900000000.0) )
   {
-    v5 = pPL;
+    player = pPL;
     pPL->r_no_0_FC = 0;
-    v5->r_no_3_FF = 0;
-    *(_WORD *)&v5->r_no_1_FD = 0x70F;
-    *(_DWORD *)&a1->r_no_0_FC = 0x701;
+    player->r_no_3_FF = 0;
+    *(uint16_t *)&player->r_no_1_FD = 0x70F;
+    *(uint32_t *)&pEm->r_no_0_FC = 0x701;
   }
-  else if ( pl0fCrashCk(a1) )
+  else if ( pl0fCrashCk(pEm) )
   {
-    v6 = pPL;
+    player2 = pPL;
     pPL->r_no_0_FC = 0;
-    *(_WORD *)&v6->r_no_1_FD = 0x70F;
-    v6->r_no_3_FF = 0;
-    *(_DWORD *)&a1->r_no_0_FC = 0x301;
+    *(uint16_t *)&player2->r_no_1_FD = 0x70F;
+    player2->r_no_3_FF = 0;
+    *(uint32_t *)&pEm->r_no_0_FC = 0x301;
   }
 }
 
@@ -6025,68 +6044,68 @@ LABEL_7:
 // 1.1.0 FO: 0x004F5070 | RVA: 0x004F5C70 | VA: 0x008F5C70 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pl0f_R1_Drop(cPl0f *a1)
+void pl0f_R1_Drop(cPl0f *pl0f)
 {
-  double v1; // st7
-  int16_t hp_324; // ax
-  Vec *p_Spd_28; // edi
-  int v4; // ebx
-  float y; // eax
-  float z; // ecx
-  float v7; // ecx
-  float v8; // edx
-  float scale; // [esp+10h] [ebp-14h]
-  Vec src; // [esp+14h] [ebp-10h] BYREF
+  double v1;
+  int16_t hp;
+  Vec *p_Spd;
+  int v4;
+  float y;
+  float z;
+  float v7;
+  float v8;
+  float scale;
+  Vec src;
 
-  a1->Be_flg_408 |= 0xCu;
-  if ( a1->r_no_2_FE )
+  pl0f->Be_flg_408 |= 0xCu;
+  if ( pl0f->r_no_2_FE )
   {
-    if ( a1->r_no_2_FE != 1 )
+    if ( pl0f->r_no_2_FE != 1 )
       goto LABEL_26;
   }
   else
   {
     MotionSetCore(
-      a1,
-      &a1->Motion_1D8,
-      (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x1F)),
+      pl0f,
+      &pl0f->Motion_1D8,
+      (uint16_t *)((char *)pl0f->pFile_380 + *((uint32_t *)pl0f->pFile_380 + 0x1F)),
       0,
       0,
       (MOTION_FLAGS_mb)5u,
       0.0,
       0);
-    EstSet_0(a1, 0xFFFFFFFF, 0, 0, 0xFu, 0xBu, ESP_CORE_FLAG_NONE, 0x35u, a1, 0);
-    LifeDownSet2(a1, 0x64, 0, 1u);
-    cModel::getPartsPtr(a1, 1)->ang_A0.y = 0.0;
-    a1->Timer_40C = 60.0;
-    a1->Timer_40C = 1.0 - pG->deltaTime_70 + 60.0;
-    ++a1->r_no_2_FE;
+    EstSet_0(pl0f, 0xFFFFFFFF, 0, 0, 0xFu, 0xBu, ESP_CORE_FLAG_NONE, 0x35u, pl0f, 0);
+    LifeDownSet2(pl0f, 0x64, 0, 1u);
+    cModel::getPartsPtr(pl0f, 1)->ang_A0.y = 0.0;
+    pl0f->Timer_40C = 60.0;
+    pl0f->Timer_40C = 1.0 - pG->deltaTime_70 + 60.0;
+    ++pl0f->r_no_2_FE;
   }
-  if ( MotionMove(a1, 0) )
+  if ( MotionMove(pl0f, 0) )
   {
-    *(_DWORD *)&a1->r_no_0_FC = 1;
+    *(uint32_t *)&pl0f->r_no_0_FC = 1;
   }
   else
   {
     v1 = 0.0;
-    if ( a1->Timer_40C > 0.0 )
+    if ( pl0f->Timer_40C > 0.0 )
     {
-      a1->Timer_40C = a1->Timer_40C - pG->deltaTime_70;
-      hp_324 = a1->hp_324;
+      pl0f->Timer_40C = pl0f->Timer_40C - pG->deltaTime_70;
+      hp = pl0f->hp_324;
       scale = 300.0;
-      if ( hp_324 < 0x2BC )
+      if ( hp < 0x2BC )
         scale = 350.0;
-      if ( hp_324 < 0x190 )
+      if ( hp < 0x190 )
         scale = 400.0;
-      if ( hp_324 <= 0 )
+      if ( hp <= 0 )
         scale = 450.0;
-      p_Spd_28 = &a1->Boat_ctrl_570[0].Spd_28;
+      p_Spd = &pl0f->Boat_ctrl_570[0].Spd_28;
       v4 = 2;
       while ( 1 )
       {
-        y = p_Spd_28->y;
-        z = p_Spd_28->z;
-        src.x = p_Spd_28->x;
+        y = p_Spd->y;
+        z = p_Spd->z;
+        src.x = p_Spd->x;
         src.y = y;
         src.z = z;
         if ( v1 != src.x )
@@ -6096,7 +6115,7 @@ void __cdecl pl0f_R1_Drop(cPl0f *a1)
             src.x = v1;
             src.y = v1;
             src.z = -1.0;
-            PSMTXMultVecSR(a1->mat_C, &src, &src);
+            PSMTXMultVecSR(pl0f->mat_C, &src, &src);
             v1 = 0.0;
           }
           if ( v1 != src.x )
@@ -6116,10 +6135,10 @@ LABEL_24:
         PSVECScale(&src, &src, scale);
         v7 = src.y;
         v8 = src.z;
-        p_Spd_28->x = src.x;
-        p_Spd_28->y = v7;
-        p_Spd_28->z = v8;
-        p_Spd_28 = (Vec *)((char *)p_Spd_28 + 0x4C);
+        p_Spd->x = src.x;
+        p_Spd->y = v7;
+        p_Spd->z = v8;
+        p_Spd = (Vec *)((char *)p_Spd + 0x4C);
         if ( !--v4 )
           break;
         v1 = 0.0;
@@ -6127,10 +6146,10 @@ LABEL_24:
     }
   }
 LABEL_26:
-  pl0fBoatSpdControl(a1);
-  pl0fBoatControl(a1);
-  cModel::partsMatCalc(a1);
-  cModel::partsWorldCalc(a1);
+  pl0fBoatSpdControl(pl0f);
+  pl0fBoatControl(pl0f);
+  cModel::partsMatCalc(pl0f);
+  cModel::partsWorldCalc(pl0f);
 }
 
 //======================================================================
@@ -6139,37 +6158,37 @@ LABEL_26:
 // 1.1.0 FO: 0x004F5360 | RVA: 0x004F5F60 | VA: 0x008F5F60 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pl0f_R1_WaterRide(cPl0f *a1)
+void pl0f_R1_WaterRide(cPl0f *pl0f)
 {
-  a1->Be_flg_408 |= 4u;
-  if ( a1->r_no_2_FE )
+  pl0f->Be_flg_408 |= 4u;
+  if ( pl0f->r_no_2_FE )
   {
-    if ( a1->r_no_2_FE != 1 )
+    if ( pl0f->r_no_2_FE != 1 )
       goto LABEL_7;
   }
   else
   {
     MotionSetCore(
-      a1,
-      &a1->Motion_1D8,
-      (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x22)),
+      pl0f,
+      &pl0f->Motion_1D8,
+      (uint16_t *)((char *)pl0f->pFile_380 + *((uint32_t *)pl0f->pFile_380 + 0x22)),
       0,
       0,
       (MOTION_FLAGS_mb)5u,
       0.0,
       0);
-    EstSet_0(a1, 0xFFFFFFFF, 0, 0, 0xFu, 0xCu, ESP_CORE_FLAG_NONE, 0x35u, a1, 0);
-    SndCall(8u, 0x17u, &a1->pos_94, 0xFu, 0, 0);
-    a1->Timer_40C = 60.0;
-    a1->Timer_40C = 1.0 - pG->deltaTime_70 + 60.0;
-    ++a1->r_no_2_FE;
+    EstSet_0(pl0f, 0xFFFFFFFF, 0, 0, 0xFu, 0xCu, ESP_CORE_FLAG_NONE, 0x35u, pl0f, 0);
+    SndCall(8u, 0x17u, &pl0f->pos_94, 0xFu, 0, 0);
+    pl0f->Timer_40C = 60.0;
+    pl0f->Timer_40C = 1.0 - pG->deltaTime_70 + 60.0;
+    ++pl0f->r_no_2_FE;
   }
-  if ( MotionMove(a1, 0) )
-    *(_DWORD *)&a1->r_no_0_FC = 0x601;
+  if ( MotionMove(pl0f, 0) )
+    *(uint32_t *)&pl0f->r_no_0_FC = 0x601;
 LABEL_7:
-  pl0fBoatControl(a1);
-  cModel::partsMatCalc(a1);
-  cModel::partsWorldCalc(a1);
+  pl0fBoatControl(pl0f);
+  cModel::partsMatCalc(pl0f);
+  cModel::partsWorldCalc(pl0f);
 }
 
 //======================================================================
@@ -6178,35 +6197,35 @@ LABEL_7:
 // 1.1.0 FO: 0x004F5480 | RVA: 0x004F6080 | VA: 0x008F6080 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pl0f_R1_BossGuard(cPl0f *a1)
+void pl0f_R1_BossGuard(cPl0f *pEm)
 {
-  if ( a1->r_no_2_FE )
+  if ( pEm->r_no_2_FE )
   {
-    if ( a1->r_no_2_FE != 1 )
+    if ( pEm->r_no_2_FE != 1 )
       goto LABEL_7;
   }
   else
   {
     MotionSetCore(
-      a1,
-      &a1->Motion_1D8,
-      (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x1D)),
+      pEm,
+      &pEm->Motion_1D8,
+      (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x1D)),
       0,
       0,
       (MOTION_FLAGS_mb)5u,
       0.0,
       0);
-    SndCall(8u, 0x17u, &a1->pos_94, 0xFu, 0, 0);
-    ++a1->r_no_2_FE;
+    SndCall(8u, 0x17u, &pEm->pos_94, 0xFu, 0, 0);
+    ++pEm->r_no_2_FE;
   }
-  if ( MotionMove(a1, 0) )
-    *(_DWORD *)&a1->r_no_0_FC = 0x601;
+  if ( MotionMove(pEm, 0) )
+    *(uint32_t *)&pEm->r_no_0_FC = 0x601;
 LABEL_7:
-  pl0fBoatChaseBoss(a1);
-  pl0fBoatSpdControl(a1);
-  pl0fBoatControl(a1);
-  cModel::partsMatCalc(a1);
-  cModel::partsWorldCalc(a1);
+  pl0fBoatChaseBoss(pEm);
+  pl0fBoatSpdControl(pEm);
+  pl0fBoatControl(pEm);
+  cModel::partsMatCalc(pEm);
+  cModel::partsWorldCalc(pEm);
 }
 
 //======================================================================
@@ -6215,13 +6234,13 @@ LABEL_7:
 // 1.1.0 FO: 0x004F5540 | RVA: 0x004F6140 | VA: 0x008F6140 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pl0f_R1_R10dOut(cPl0f *a1)
+void pl0f_R1_R10dOut(cPl0f *pEm)
 {
-  a1->Boss_chase_476 = 0;
-  pl0fBoatSpdControl(a1);
-  pl0fBoatControl(a1);
-  cModel::partsMatCalc(a1);
-  cModel::partsWorldCalc(a1);
+  pEm->Boss_chase_476 = 0;
+  pl0fBoatSpdControl(pEm);
+  pl0fBoatControl(pEm);
+  cModel::partsMatCalc(pEm);
+  cModel::partsWorldCalc(pEm);
 }
 
 //======================================================================
@@ -6230,13 +6249,13 @@ void __cdecl pl0f_R1_R10dOut(cPl0f *a1)
 // 1.1.0 FO: 0x004F5580 | RVA: 0x004F6180 | VA: 0x008F6180 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pl0f_R1_R10eOut(cPl0f *a1)
+void pl0f_R1_R10eOut(cPl0f *pEm)
 {
-  a1->Boss_chase_476 = 0;
-  pl0fBoatSpdControl(a1);
-  pl0fBoatControl(a1);
-  cModel::partsMatCalc(a1);
-  cModel::partsWorldCalc(a1);
+  pEm->Boss_chase_476 = 0;
+  pl0fBoatSpdControl(pEm);
+  pl0fBoatControl(pEm);
+  cModel::partsMatCalc(pEm);
+  cModel::partsWorldCalc(pEm);
 }
 
 //======================================================================
@@ -6245,13 +6264,13 @@ void __cdecl pl0f_R1_R10eOut(cPl0f *a1)
 // 1.1.0 FO: 0x004F55C0 | RVA: 0x004F61C0 | VA: 0x008F61C0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pl0f_R1_R10eOut2(cPl0f *a1)
+void pl0f_R1_R10eOut2(cPl0f *pEm)
 {
-  a1->Boss_chase_476 = 0;
-  pl0fBoatSpdControl(a1);
-  pl0fBoatControl(a1);
-  cModel::partsMatCalc(a1);
-  cModel::partsWorldCalc(a1);
+  pEm->Boss_chase_476 = 0;
+  pl0fBoatSpdControl(pEm);
+  pl0fBoatControl(pEm);
+  cModel::partsMatCalc(pEm);
+  cModel::partsWorldCalc(pEm);
 }
 
 //======================================================================
@@ -6259,55 +6278,50 @@ void __cdecl pl0f_R1_R10eOut2(cPl0f *a1)
 // FO: 0x004F4390 | RVA: 0x004F4F90 | VA: 0x008F4F90 | address: VERIFIED
 // 1.1.0 FO: 0x004F5600 | RVA: 0x004F6200 | VA: 0x008F6200 | code: same
 // called by: pl0f_plboat_R2_Move
+// call: void __usercall pl0fGetoffActEvtCk(cPl0f *a1@<esi>)
 //======================================================================
-void __usercall pl0fGetoffActEvtCk(cPl0f *a1@<esi>)
+void pl0fGetoffActEvtCk(cPl0f *param2)
 {
-  cPlayer *v1; // ecx
-  int v2; // ebx
-  unsigned int i; // edi
-  double v4; // st6
-  double v5; // st5
-  float v6; // [esp+0h] [ebp-4h]
+  cPlayer *player;
+  int v2;
+  uint32_t i;
+  double v4;
+  double v5;
+  float v6;
 
   if ( (pG->Flags_STATUS_1_5020[0] & STA_PL_BOAT) != 0
     && HIBYTE(pG->curRoomId_4FAC) == 1
     && (LOBYTE(pG->curRoomId_4FAC) == 0xB || LOBYTE(pG->curRoomId_4FAC) == 0x1B) )
   {
-    v1 = pPL;
+    player = pPL;
     v2 = 0;
     for ( i = 0; i < 2; ++i )
     {
-      v4 = v1->pos_94.x - flt_8285A4[v2];
-      v5 = v1->pos_94.z - flt_8285AC[v2];
+      v4 = player->pos_94.x - flt_8285A4[v2];
+      v5 = player->pos_94.z - flt_8285AC[v2];
       v6 = v5 * v5 + v4 * v4;
       if ( v6 < 49000000.0 )
       {
-        a1->Getoff_dir_504 = flt_828594[i];
-        LODWORD(a1->Getoff_pos_4F8.x) = dword_828568[v2];
-        LODWORD(a1->Getoff_pos_4F8.y) = dword_82856C[v2];
-        LODWORD(a1->Getoff_pos_4F8.z) = dword_828570[v2];
+        param2->Getoff_dir_504 = flt_828594[i];
+        LODWORD(param2->Getoff_pos_4F8.x) = dword_828568[v2];
+        LODWORD(param2->Getoff_pos_4F8.y) = dword_82856C[v2];
+        LODWORD(param2->Getoff_pos_4F8.z) = dword_828570[v2];
         cActionButton::set(
           &ActBtn,
           ACT_GET_OFF,
           SCE_PRIO_5,
           pl0fActGetOff,
-          a1,
+          param2,
           ACTCTR_NONE,
           DISP_A_NORMAL,
           ACT_FUNC_NORMAL,
           0);
-        v1 = pPL;
+        player = pPL;
       }
       v2 += 3;
     }
   }
 }
-// 828568: using guessed type int dword_828568[];
-// 82856C: using guessed type int dword_82856C[];
-// 828570: using guessed type int dword_828570[];
-// 828594: using guessed type float flt_828594[];
-// 8285A4: using guessed type float flt_8285A4[];
-// 8285AC: using guessed type float flt_8285AC[];
 
 //======================================================================
 // pl0f_plboat_R2_Move
@@ -6315,54 +6329,54 @@ void __usercall pl0fGetoffActEvtCk(cPl0f *a1@<esi>)
 // 1.1.0 FO: 0x004F5730 | RVA: 0x004F6330 | VA: 0x008F6330 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pl0f_plboat_R2_Move(cPlayer *a1)
+void pl0f_plboat_R2_Move(cPlayer *pEm)
 {
-  cPl0f *m_pBoat_55C; // eax
-  cEm *pBoss_418; // edi
-  cObjSpear *m_pSpear_560; // ecx
-  _DWORD *pFile_380; // eax
-  char lo; // cl
-  cPlayer *v7; // eax
-  cPl0f *v8; // ecx
-  cPl0f *v9; // edx
-  cPlayer *v10; // eax
-  cPl0f *v11; // [esp+Ch] [ebp-4h]
-  float a1a; // [esp+18h] [ebp+8h]
-  float a1b; // [esp+18h] [ebp+8h]
-  float a1c; // [esp+18h] [ebp+8h]
-  float a1d; // [esp+18h] [ebp+8h]
+  cPl0f *pBoat;
+  cEm *pBoss;
+  cObjSpear *pSpear;
+  uint32_t *pFile;
+  char lo;
+  cPlayer *player;
+  cPl0f *pBoat2;
+  cPl0f *pBoat3;
+  cPlayer *player2;
+  cPl0f *pl0f;
+  float a1a;
+  float a1b;
+  float a1c;
+  float a1d;
 
-  m_pBoat_55C = a1->m_pBoat_55C;
-  v11 = m_pBoat_55C;
-  if ( m_pBoat_55C )
-    pBoss_418 = m_pBoat_55C->pBoss_418;
+  pBoat = pEm->m_pBoat_55C;
+  pl0f = pBoat;
+  if ( pBoat )
+    pBoss = pBoat->pBoss_418;
   else
-    pBoss_418 = 0;
-  if ( a1->r_no_3_FF )
+    pBoss = 0;
+  if ( pEm->r_no_3_FF )
   {
-    if ( a1->r_no_3_FF != 1 )
+    if ( pEm->r_no_3_FF != 1 )
       goto LABEL_21;
   }
   else
   {
-    m_pSpear_560 = a1->m_pSpear_560;
-    a1->m_Frame_544 = 0.0;
-    a1->m_Hokan_549 = 0xA;
-    a1->m_Blend_550 = 0.0;
-    if ( m_pSpear_560 )
+    pSpear = pEm->m_pSpear_560;
+    pEm->m_Frame_544 = 0.0;
+    pEm->m_Hokan_549 = 0xA;
+    pEm->m_Blend_550 = 0.0;
+    if ( pSpear )
     {
-      cObjSpear::setLost(m_pSpear_560);
-      a1->m_pSpear_560 = 0;
+      cObjSpear::setLost(pSpear);
+      pEm->m_pSpear_560 = 0;
     }
-    ++a1->r_no_3_FF;
+    ++pEm->r_no_3_FF;
   }
-  pFile_380 = a1->pFile_380;
+  pFile = pEm->pFile_380;
   plboatBlendMotSet_pl0f(
     0,
-    (unsigned __int16 *)((char *)pFile_380 + pFile_380[9]),
-    (int)a1,
-    (unsigned __int16 *)((char *)pFile_380 + pFile_380[0xB]),
-    (unsigned __int16 *)((char *)pFile_380 + pFile_380[0xA]),
+    (uint16_t *)((char *)pFile + pFile[9]),
+    (int)pEm,
+    (uint16_t *)((char *)pFile + pFile[0xB]),
+    (uint16_t *)((char *)pFile + pFile[0xA]),
     0,
     0);
   lo = Key.btn_on_18.lo;
@@ -6370,56 +6384,56 @@ void __cdecl pl0f_plboat_R2_Move(cPlayer *a1)
   {
     if ( (Key.btn_on_18.lo & 8) != 0 )
     {
-      a1a = pG->deltaTime_70 * 31.875 + a1->m_Blend_550;
-      a1->m_Blend_550 = a1a;
+      a1a = pG->deltaTime_70 * 31.875 + pEm->m_Blend_550;
+      pEm->m_Blend_550 = a1a;
       if ( a1a > 255.0 )
-        a1->m_Blend_550 = 255.0;
+        pEm->m_Blend_550 = 255.0;
       lo = Key.btn_on_18.lo;
     }
     if ( (lo & 4) != 0 )
     {
-      a1b = a1->m_Blend_550 - 31.875 * pG->deltaTime_70;
-      a1->m_Blend_550 = a1b;
+      a1b = pEm->m_Blend_550 - 31.875 * pG->deltaTime_70;
+      pEm->m_Blend_550 = a1b;
       if ( a1b < -255.0 )
-        a1->m_Blend_550 = -255.0;
+        pEm->m_Blend_550 = -255.0;
     }
   }
   else
   {
     a1c = pow(0.8999999761581421, pG->deltaTime_70);
-    a1->m_Blend_550 = a1c * a1->m_Blend_550;
+    pEm->m_Blend_550 = a1c * pEm->m_Blend_550;
   }
   a1d = pow(0.8999999761581421, pG->deltaTime_70);
-  a1->m_BoatPlDir_564 = a1d * a1->m_BoatPlDir_564;
-  plOnBoat(a1);
-  MotionMove(a1, 0);
+  pEm->m_BoatPlDir_564 = a1d * pEm->m_BoatPlDir_564;
+  plOnBoat(pEm);
+  MotionMove(pEm, 0);
   if ( (Key.btn_on_18.lo & 0x10) != 0 )
   {
-    v7 = pPL;
+    player = pPL;
     pPL->r_no_0_FC = 0;
-    *(_WORD *)&v7->r_no_1_FD = 0x30F;
-    v7->r_no_3_FF = 0;
+    *(uint16_t *)&player->r_no_1_FD = 0x30F;
+    player->r_no_3_FF = 0;
   }
 LABEL_21:
-  v8 = a1->m_pBoat_55C;
-  if ( v8 )
-    cPl0f::setTiller(v8);
-  v9 = a1->m_pBoat_55C;
-  if ( v9 )
-    pl0fBossCamMove(0, v9);
-  if ( pBoss_418 )
+  pBoat2 = pEm->m_pBoat_55C;
+  if ( pBoat2 )
+    cPl0f::setTiller(pBoat2);
+  pBoat3 = pEm->m_pBoat_55C;
+  if ( pBoat3 )
+    pl0fBossCamMove(0, pBoat3);
+  if ( pBoss )
   {
-    if ( (pBoss_418->flag_3D0 & 0x20) != 0 )
+    if ( (pBoss->flag_3D0 & 0x20) != 0 )
     {
-      v10 = pPL;
+      player2 = pPL;
       pPL->r_no_0_FC = 0;
-      v10->r_no_3_FF = 0;
-      *(_WORD *)&v10->r_no_1_FD = 0xA0F;
+      player2->r_no_3_FF = 0;
+      *(uint16_t *)&player2->r_no_1_FD = 0xA0F;
     }
   }
   else
   {
-    pl0fGetoffActEvtCk(v11);
+    pl0fGetoffActEvtCk(pl0f);
   }
 }
 
@@ -6428,8 +6442,9 @@ LABEL_21:
 // FO: 0x004F4750 | RVA: 0x004F5350 | VA: 0x008F5350 | address: VERIFIED
 // 1.1.0 FO: 0x004F59C0 | RVA: 0x004F65C0 | VA: 0x008F65C0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cPl0f *__thiscall cPl0f::cPl0f(cPl0f *this)
+cPl0f *cPl0f::cPl0f(cPl0f *this)
 {
   cEm::cEm(this);
   this->__vftable = &cPl0f::`vftable';
@@ -6442,8 +6457,9 @@ cPl0f *__thiscall cPl0f::cPl0f(cPl0f *this)
 // 1.1.0 FO: 0x004F59E0 | RVA: 0x004F65E0 | VA: 0x008F65E0 | code: same
 // GameCube name: cPl0f::~cPl0f
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cPl0f::cPl0f_dtor_0(cPl0f *this)
+void cPl0f::cPl0f_dtor_0(cPl0f *this)
 {
   this->be_flag_4 &= 0xFFFFF9FE;
   this->__vftable = (cPl0f_vtbl *)&cUnit::`vftable';
@@ -6455,8 +6471,9 @@ void __thiscall cPl0f::cPl0f_dtor_0(cPl0f *this)
 // 1.1.0 FO: 0x004F5A00 | RVA: 0x004F6600 | VA: 0x008F6600 | code: same
 // GameCube name: cPl0f::~cPl0f
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cPl0f *__thiscall cPl0f::cPl0f_dtor(cPl0f *this, int a2)
+cPl0f *cPl0f::cPl0f_dtor(cPl0f *this, int a2)
 {
   this->be_flag_4 &= 0xFFFFF9FE;
   this->__vftable = (cPl0f_vtbl *)&cUnit::`vftable';
@@ -6469,50 +6486,50 @@ cPl0f *__thiscall cPl0f::cPl0f_dtor(cPl0f *this, int a2)
 // 1.1.0 FO: 0x004F5A20 | RVA: 0x004F6620 | VA: 0x008F6620 | code: same
 // address taken by: pl0fActRide, pl0fActRideR10d, pl0fActRideR10e, pl0fActRideR10e2, pl0f_R1_R10dIn, pl0f_R1_R10eIn, pl0f_R1_R10eIn2, pl0f_R1_RideStart
 //======================================================================
-void __cdecl PlBoatMove_pl0f(cPlayer *a1)
+void PlBoatMove_pl0f(cPlayer *player)
 {
-  cPl0f *m_pBoat_55C; // ecx
-  int r_no_2_FE; // eax
-  void *pFile_380; // edx
+  cPl0f *pBoat;
+  int r_no_2;
+  void *pFile;
 
-  if ( a1->m_pBoat_55C )
+  if ( player->m_pBoat_55C )
   {
     pG->Flags_STATUS_1_5020[0] |= STA_PL_BOAT;
     PlSetNeck(2);
-    m_pBoat_55C = a1->m_pBoat_55C;
-    a1->atari_2B4.m_flag_1A &= 0xFCFFu;
-    r_no_2_FE = a1->r_no_2_FE;
-    a1->m_DmgInfo_328.m_Timer_5 = 0x1E;
-    pFile_380 = m_pBoat_55C->pFile_380;
-    a1->Motion_1D8.Mot_flag_44 &= ~0x40000000u;
-    a1->m_SubMot_474.Mot_flag_44 &= ~0x40000000u;
-    a1->pFile_380 = pFile_380;
-    funcs_8F66A0[r_no_2_FE](a1);
-    a1->Motion_1D8.Mot_flag_44 &= ~0x40000000u;
-    a1->m_SubMot_474.Mot_flag_44 &= ~0x40000000u;
-    pl0fSetAnchorEm2f_0(a1);
-    a1->pFile_380 = a1->pFile2_384;
+    pBoat = player->m_pBoat_55C;
+    player->atari_2B4.m_flag_1A &= 0xFCFFu;
+    r_no_2 = player->r_no_2_FE;
+    player->m_DmgInfo_328.m_Timer_5 = 0x1E;
+    pFile = pBoat->pFile_380;
+    player->Motion_1D8.Mot_flag_44 &= ~0x40000000u;
+    player->m_SubMot_474.Mot_flag_44 &= ~0x40000000u;
+    player->pFile_380 = pFile;
+    funcs_8F66A0[r_no_2](player);
+    player->Motion_1D8.Mot_flag_44 &= ~0x40000000u;
+    player->m_SubMot_474.Mot_flag_44 &= ~0x40000000u;
+    pl0fSetAnchorEm2f_0(player);
+    player->pFile_380 = player->pFile2_384;
   }
   else
   {
     cLog::err_nullsubver(0, 0, "PlBoatMove(): m_pBoat == NULL!");
   }
 }
-// 8285E8: using guessed type int (__cdecl *funcs_8F66A0[19])(cPlayer *a1);
 
 //======================================================================
 // cPl0f::cPl0f_0
 // FO: 0x004F4880 | RVA: 0x004F5480 | VA: 0x008F5480 | address: VERIFIED
 // 1.1.0 FO: 0x004F5AF0 | RVA: 0x004F66F0 | VA: 0x008F66F0 | code: same
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-cPl0f *__stdcall cPl0f::cPl0f_0(cPl0f *a1)
+cPl0f *cPl0f::cPl0f_0(cPl0f *pl0f)
 {
-  if ( !a1 )
+  if ( !pl0f )
     return 0;
-  cEm::cEm(a1);
-  a1->__vftable = &cPl0f::`vftable';
-  return a1;
+  cEm::cEm(pl0f);
+  pl0f->__vftable = &cPl0f::`vftable';
+  return pl0f;
 }
 
 //======================================================================
@@ -6521,14 +6538,14 @@ cPl0f *__stdcall cPl0f::cPl0f_0(cPl0f *a1)
 // 1.1.0 FO: 0x004F5B20 | RVA: 0x004F6720 | VA: 0x008F6720 | code: same
 // address taken by: prologPl0f
 //======================================================================
-cEm *__cdecl Pl0fInit(cPl0f *a1)
+cEm *Pl0fInit(cPl0f *pl0f)
 {
-  cEm *result; // eax
+  cEm *result;
 
-  if ( a1 )
+  if ( pl0f )
   {
-    result = cEm::cEm(a1);
-    a1->__vftable = &cPl0f::`vftable';
+    result = cEm::cEm(pl0f);
+    pl0f->__vftable = &cPl0f::`vftable';
   }
   return result;
 }
@@ -6539,33 +6556,33 @@ cEm *__cdecl Pl0fInit(cPl0f *a1)
 // 1.1.0 FO: 0x004F5B50 | RVA: 0x004F6750 | VA: 0x008F6750 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pl0f_R1_RideStart(cPl0f *a1)
+void pl0f_R1_RideStart(cPl0f *pEm)
 {
-  cPlayer *v1; // edi
-  cPlayer *v2; // eax
+  cPlayer *player;
+  cPlayer *player2;
 
-  v1 = pPL;
-  cPlBody::initWepHand(pPL->Body_7E4, (uint32_t)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 8));
-  v1->setRightHand(v1, 1);
-  cPlWep::setTrans(v1->Wep_7D8, 0, 0);
-  v1->m_pBoat_55C = a1;
-  v2 = pPL;
+  player = pPL;
+  cPlBody::initWepHand(pPL->Body_7E4, (uint32_t)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 8));
+  player->setRightHand(player, 1);
+  cPlWep::setTrans(player->Wep_7D8, 0, 0);
+  player->m_pBoat_55C = pEm;
+  player2 = pPL;
   BoatMoveFunc = PlBoatMove_pl0f;
   pPL->r_no_0_FC = 0;
-  *(_WORD *)&v2->r_no_1_FD = 0x20F;
-  v2->r_no_3_FF = 0;
-  a1->Be_flg_408 |= 1u;
-  a1->Seid_engine_470 = SndCall(8u, 0x11u, &a1->pos_94, 0xFu, 0, 0);
+  *(uint16_t *)&player2->r_no_1_FD = 0x20F;
+  player2->r_no_3_FF = 0;
+  pEm->Be_flg_408 |= 1u;
+  pEm->Seid_engine_470 = SndCall(8u, 0x11u, &pEm->pos_94, 0xFu, 0, 0);
   if ( pSUB )
   {
-    SetSubDamage(a1, subBoatRide_pl0f);
+    SetSubDamage(pEm, subBoatRide_pl0f);
     pSUB->r_no_2_FE = 2;
   }
-  *(_DWORD *)&a1->r_no_0_FC = 0x101;
-  pl0fBoatSpdControl(a1);
-  pl0fBoatControl(a1);
-  cModel::partsMatCalc(a1);
-  cModel::partsWorldCalc(a1);
+  *(uint32_t *)&pEm->r_no_0_FC = 0x101;
+  pl0fBoatSpdControl(pEm);
+  pl0fBoatControl(pEm);
+  cModel::partsMatCalc(pEm);
+  cModel::partsWorldCalc(pEm);
 }
 
 //======================================================================
@@ -6574,71 +6591,71 @@ void __cdecl pl0f_R1_RideStart(cPl0f *a1)
 // 1.1.0 FO: 0x004F5C60 | RVA: 0x004F6860 | VA: 0x008F6860 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pl0f_R1_R10dIn(cPl0f *a1)
+void pl0f_R1_R10dIn(cPl0f *pl0f)
 {
-  cPlayer *v2; // eax
-  cPlayer *v3; // eax
-  uint32_t Seid_engine_470; // ecx
-  float a1a; // [esp+10h] [ebp+8h]
+  cPlayer *player;
+  cPlayer *player2;
+  uint32_t Seid_engine;
+  float a1a;
 
-  if ( a1->r_no_2_FE )
+  if ( pl0f->r_no_2_FE )
   {
-    if ( a1->r_no_2_FE != 1 )
+    if ( pl0f->r_no_2_FE != 1 )
       goto LABEL_11;
   }
   else
   {
-    pPL->m_pBoat_55C = a1;
-    v2 = pPL;
+    pPL->m_pBoat_55C = pl0f;
+    player = pPL;
     BoatMoveFunc = PlBoatMove_pl0f;
     pPL->r_no_0_FC = 0;
-    *(_WORD *)&v2->r_no_1_FD = 0xD0F;
-    v2->r_no_3_FF = 0;
+    *(uint16_t *)&player->r_no_1_FD = 0xD0F;
+    player->r_no_3_FF = 0;
     if ( pSUB )
-      SetSubDamage(a1, subBoatR10dIn);
-    a1->Timer_40C = 45.0;
-    a1->Timer_40C = 1.0 - pG->deltaTime_70 + 45.0;
-    a1a = a1->Timer_40C + 30.0;
-    a1->Timer2_410 = a1a;
-    a1->Timer3_414 = 0.0;
-    ++a1->r_no_2_FE;
+      SetSubDamage(pl0f, subBoatR10dIn);
+    pl0f->Timer_40C = 45.0;
+    pl0f->Timer_40C = 1.0 - pG->deltaTime_70 + 45.0;
+    a1a = pl0f->Timer_40C + 30.0;
+    pl0f->Timer2_410 = a1a;
+    pl0f->Timer3_414 = 0.0;
+    ++pl0f->r_no_2_FE;
   }
-  a1->Timer3_414 = pG->deltaTime_70 + a1->Timer3_414;
-  if ( ((int)a1->Timer3_414 & 1) != 0 )
-    EstSet_0(a1, 0xFFFFFFFF, 0, 0, 1u, 0xAu, ESP_CORE_FLAG_NONE, 0x35u, a1, 0);
-  if ( a1->Timer_40C > 0.0 )
+  pl0f->Timer3_414 = pG->deltaTime_70 + pl0f->Timer3_414;
+  if ( ((int)pl0f->Timer3_414 & 1) != 0 )
+    EstSet_0(pl0f, 0xFFFFFFFF, 0, 0, 1u, 0xAu, ESP_CORE_FLAG_NONE, 0x35u, pl0f, 0);
+  if ( pl0f->Timer_40C > 0.0 )
   {
-    a1->Timer_40C = a1->Timer_40C - pG->deltaTime_70;
-    a1->Tiller_4F4 |= 1u;
+    pl0f->Timer_40C = pl0f->Timer_40C - pG->deltaTime_70;
+    pl0f->Tiller_4F4 |= 1u;
   }
 LABEL_11:
-  pl0fBoatSpdControl(a1);
-  pl0fBoatControl(a1);
-  cModel::partsMatCalc(a1);
-  cModel::partsWorldCalc(a1);
-  if ( a1->Timer2_410 <= 0.0 )
+  pl0fBoatSpdControl(pl0f);
+  pl0fBoatControl(pl0f);
+  cModel::partsMatCalc(pl0f);
+  cModel::partsWorldCalc(pl0f);
+  if ( pl0f->Timer2_410 <= 0.0 )
   {
-    v3 = pPL;
+    player2 = pPL;
     pPL->m_Fwork0_448 = 1.47;
-    *(_DWORD *)&v3->r_no_0_FC = 0x10F00;
-    v3->m_VecWork0_44C.x = -500.0;
-    v3->m_VecWork0_44C.y = -2280.0;
-    v3->m_VecWork0_44C.z = -16870.0;
-    *(_DWORD *)&a1->r_no_0_FC = 1;
-    Seid_engine_470 = a1->Seid_engine_470;
-    a1->Be_flg_408 &= ~1u;
-    SndStop(Seid_engine_470, 0);
+    *(uint32_t *)&player2->r_no_0_FC = 0x10F00;
+    player2->m_VecWork0_44C.x = -500.0;
+    player2->m_VecWork0_44C.y = -2280.0;
+    player2->m_VecWork0_44C.z = -16870.0;
+    *(uint32_t *)&pl0f->r_no_0_FC = 1;
+    Seid_engine = pl0f->Seid_engine_470;
+    pl0f->Be_flg_408 &= ~1u;
+    SndStop(Seid_engine, 0);
     if ( pl0f_se_loop )
     {
       SndStop(pl0f_se_loop, 0);
       pl0f_se_loop = 0;
     }
     if ( pSUB )
-      SetSubDamage(a1, subBoatGetoff);
+      SetSubDamage(pl0f, subBoatGetoff);
   }
   else
   {
-    a1->Timer2_410 = a1->Timer2_410 - pG->deltaTime_70;
+    pl0f->Timer2_410 = pl0f->Timer2_410 - pG->deltaTime_70;
   }
 }
 
@@ -6648,71 +6665,71 @@ LABEL_11:
 // 1.1.0 FO: 0x004F5ED0 | RVA: 0x004F6AD0 | VA: 0x008F6AD0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pl0f_R1_R10eIn(cPl0f *a1)
+void pl0f_R1_R10eIn(cPl0f *pl0f)
 {
-  cPlayer *v2; // eax
-  cPlayer *v3; // eax
-  uint32_t Seid_engine_470; // ecx
-  float a1a; // [esp+10h] [ebp+8h]
+  cPlayer *player;
+  cPlayer *player2;
+  uint32_t Seid_engine;
+  float a1a;
 
-  if ( a1->r_no_2_FE )
+  if ( pl0f->r_no_2_FE )
   {
-    if ( a1->r_no_2_FE != 1 )
+    if ( pl0f->r_no_2_FE != 1 )
       goto LABEL_11;
   }
   else
   {
-    pPL->m_pBoat_55C = a1;
-    v2 = pPL;
+    pPL->m_pBoat_55C = pl0f;
+    player = pPL;
     BoatMoveFunc = PlBoatMove_pl0f;
     pPL->r_no_0_FC = 0;
-    *(_WORD *)&v2->r_no_1_FD = 0xF0F;
-    v2->r_no_3_FF = 0;
+    *(uint16_t *)&player->r_no_1_FD = 0xF0F;
+    player->r_no_3_FF = 0;
     if ( pSUB )
-      SetSubDamage(a1, subBoatR10eIn);
-    a1->Timer_40C = 65.0;
-    a1->Timer_40C = 1.0 - pG->deltaTime_70 + 65.0;
-    a1a = a1->Timer_40C + 30.0;
-    a1->Timer2_410 = a1a;
-    a1->Timer3_414 = 0.0;
-    ++a1->r_no_2_FE;
+      SetSubDamage(pl0f, subBoatR10eIn);
+    pl0f->Timer_40C = 65.0;
+    pl0f->Timer_40C = 1.0 - pG->deltaTime_70 + 65.0;
+    a1a = pl0f->Timer_40C + 30.0;
+    pl0f->Timer2_410 = a1a;
+    pl0f->Timer3_414 = 0.0;
+    ++pl0f->r_no_2_FE;
   }
-  a1->Timer3_414 = pG->deltaTime_70 + a1->Timer3_414;
-  if ( ((int)a1->Timer3_414 & 1) != 0 )
-    EstSet_0(a1, 0xFFFFFFFF, 0, 0, 1u, 0xAu, ESP_CORE_FLAG_NONE, 0x35u, a1, 0);
-  if ( a1->Timer_40C > 0.0 )
+  pl0f->Timer3_414 = pG->deltaTime_70 + pl0f->Timer3_414;
+  if ( ((int)pl0f->Timer3_414 & 1) != 0 )
+    EstSet_0(pl0f, 0xFFFFFFFF, 0, 0, 1u, 0xAu, ESP_CORE_FLAG_NONE, 0x35u, pl0f, 0);
+  if ( pl0f->Timer_40C > 0.0 )
   {
-    a1->Timer_40C = a1->Timer_40C - pG->deltaTime_70;
-    a1->Tiller_4F4 |= 1u;
+    pl0f->Timer_40C = pl0f->Timer_40C - pG->deltaTime_70;
+    pl0f->Tiller_4F4 |= 1u;
   }
 LABEL_11:
-  pl0fBoatSpdControl(a1);
-  pl0fBoatControl(a1);
-  cModel::partsMatCalc(a1);
-  cModel::partsWorldCalc(a1);
-  if ( a1->Timer2_410 <= 0.0 )
+  pl0fBoatSpdControl(pl0f);
+  pl0fBoatControl(pl0f);
+  cModel::partsMatCalc(pl0f);
+  cModel::partsWorldCalc(pl0f);
+  if ( pl0f->Timer2_410 <= 0.0 )
   {
-    v3 = pPL;
+    player2 = pPL;
     pPL->m_Fwork0_448 = 1.568879;
-    *(_DWORD *)&v3->r_no_0_FC = 0x10F00;
-    v3->m_VecWork0_44C.x = 38250.0;
-    v3->m_VecWork0_44C.y = -15000.0;
-    v3->m_VecWork0_44C.z = 52360.0;
-    *(_DWORD *)&a1->r_no_0_FC = 1;
-    Seid_engine_470 = a1->Seid_engine_470;
-    a1->Be_flg_408 &= ~1u;
-    SndStop(Seid_engine_470, 0);
+    *(uint32_t *)&player2->r_no_0_FC = 0x10F00;
+    player2->m_VecWork0_44C.x = 38250.0;
+    player2->m_VecWork0_44C.y = -15000.0;
+    player2->m_VecWork0_44C.z = 52360.0;
+    *(uint32_t *)&pl0f->r_no_0_FC = 1;
+    Seid_engine = pl0f->Seid_engine_470;
+    pl0f->Be_flg_408 &= ~1u;
+    SndStop(Seid_engine, 0);
     if ( pl0f_se_loop )
     {
       SndStop(pl0f_se_loop, 0);
       pl0f_se_loop = 0;
     }
     if ( pSUB )
-      SetSubDamage(a1, subBoatGetoff);
+      SetSubDamage(pl0f, subBoatGetoff);
   }
   else
   {
-    a1->Timer2_410 = a1->Timer2_410 - pG->deltaTime_70;
+    pl0f->Timer2_410 = pl0f->Timer2_410 - pG->deltaTime_70;
   }
 }
 
@@ -6722,71 +6739,71 @@ LABEL_11:
 // 1.1.0 FO: 0x004F6140 | RVA: 0x004F6D40 | VA: 0x008F6D40 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pl0f_R1_R10eIn2(cPl0f *a1)
+void pl0f_R1_R10eIn2(cPl0f *pl0f)
 {
-  cPlayer *v2; // eax
-  cPlayer *v3; // eax
-  uint32_t Seid_engine_470; // ecx
-  float a1a; // [esp+10h] [ebp+8h]
+  cPlayer *player;
+  cPlayer *player2;
+  uint32_t Seid_engine;
+  float a1a;
 
-  if ( a1->r_no_2_FE )
+  if ( pl0f->r_no_2_FE )
   {
-    if ( a1->r_no_2_FE != 1 )
+    if ( pl0f->r_no_2_FE != 1 )
       goto LABEL_11;
   }
   else
   {
-    pPL->m_pBoat_55C = a1;
-    v2 = pPL;
+    pPL->m_pBoat_55C = pl0f;
+    player = pPL;
     BoatMoveFunc = PlBoatMove_pl0f;
     pPL->r_no_0_FC = 0;
-    *(_WORD *)&v2->r_no_1_FD = 0x110F;
-    v2->r_no_3_FF = 0;
+    *(uint16_t *)&player->r_no_1_FD = 0x110F;
+    player->r_no_3_FF = 0;
     if ( pSUB )
-      SetSubDamage(a1, subBoatR10eIn2);
-    a1->Timer_40C = 65.0;
-    a1->Timer_40C = 1.0 - pG->deltaTime_70 + 65.0;
-    a1a = a1->Timer_40C + 30.0;
-    a1->Timer2_410 = a1a;
-    a1->Timer3_414 = 0.0;
-    ++a1->r_no_2_FE;
+      SetSubDamage(pl0f, subBoatR10eIn2);
+    pl0f->Timer_40C = 65.0;
+    pl0f->Timer_40C = 1.0 - pG->deltaTime_70 + 65.0;
+    a1a = pl0f->Timer_40C + 30.0;
+    pl0f->Timer2_410 = a1a;
+    pl0f->Timer3_414 = 0.0;
+    ++pl0f->r_no_2_FE;
   }
-  a1->Timer3_414 = pG->deltaTime_70 + a1->Timer3_414;
-  if ( ((int)a1->Timer3_414 & 1) != 0 )
-    EstSet_0(a1, 0xFFFFFFFF, 0, 0, 1u, 0xAu, ESP_CORE_FLAG_NONE, 0x35u, a1, 0);
-  if ( a1->Timer_40C > 0.0 )
+  pl0f->Timer3_414 = pG->deltaTime_70 + pl0f->Timer3_414;
+  if ( ((int)pl0f->Timer3_414 & 1) != 0 )
+    EstSet_0(pl0f, 0xFFFFFFFF, 0, 0, 1u, 0xAu, ESP_CORE_FLAG_NONE, 0x35u, pl0f, 0);
+  if ( pl0f->Timer_40C > 0.0 )
   {
-    a1->Timer_40C = a1->Timer_40C - pG->deltaTime_70;
-    a1->Tiller_4F4 |= 1u;
+    pl0f->Timer_40C = pl0f->Timer_40C - pG->deltaTime_70;
+    pl0f->Tiller_4F4 |= 1u;
   }
 LABEL_11:
-  pl0fBoatSpdControl(a1);
-  pl0fBoatControl(a1);
-  cModel::partsMatCalc(a1);
-  cModel::partsWorldCalc(a1);
-  if ( a1->Timer2_410 <= 0.0 )
+  pl0fBoatSpdControl(pl0f);
+  pl0fBoatControl(pl0f);
+  cModel::partsMatCalc(pl0f);
+  cModel::partsWorldCalc(pl0f);
+  if ( pl0f->Timer2_410 <= 0.0 )
   {
-    v3 = pPL;
+    player2 = pPL;
     pPL->m_Fwork0_448 = 1.5700001;
-    *(_DWORD *)&v3->r_no_0_FC = 0x10F00;
-    v3->m_VecWork0_44C.x = -46610.0;
-    v3->m_VecWork0_44C.y = -15000.0;
-    v3->m_VecWork0_44C.z = 39280.0;
-    *(_DWORD *)&a1->r_no_0_FC = 1;
-    Seid_engine_470 = a1->Seid_engine_470;
-    a1->Be_flg_408 &= ~1u;
-    SndStop(Seid_engine_470, 0);
+    *(uint32_t *)&player2->r_no_0_FC = 0x10F00;
+    player2->m_VecWork0_44C.x = -46610.0;
+    player2->m_VecWork0_44C.y = -15000.0;
+    player2->m_VecWork0_44C.z = 39280.0;
+    *(uint32_t *)&pl0f->r_no_0_FC = 1;
+    Seid_engine = pl0f->Seid_engine_470;
+    pl0f->Be_flg_408 &= ~1u;
+    SndStop(Seid_engine, 0);
     if ( pl0f_se_loop )
     {
       SndStop(pl0f_se_loop, 0);
       pl0f_se_loop = 0;
     }
     if ( pSUB )
-      SetSubDamage(a1, subBoatGetoff);
+      SetSubDamage(pl0f, subBoatGetoff);
   }
   else
   {
-    a1->Timer2_410 = a1->Timer2_410 - pG->deltaTime_70;
+    pl0f->Timer2_410 = pl0f->Timer2_410 - pG->deltaTime_70;
   }
 }
 
@@ -6796,22 +6813,22 @@ LABEL_11:
 // 1.1.0 FO: 0x004F63B0 | RVA: 0x004F6FB0 | VA: 0x008F6FB0 | code: same
 // address taken by: pl0fRideActEvtCk
 //======================================================================
-void __cdecl pl0fActRide(cPl0f *a1)
+void pl0fActRide(cPl0f *pEm)
 {
-  cPlayer *v1; // ecx
+  cPlayer *player;
 
-  pPL->m_pBoat_55C = a1;
+  pPL->m_pBoat_55C = pEm;
   BoatMoveFunc = PlBoatMove_pl0f;
   pPL->m_DmgInfo_328.m_Timer_5 = 0x1E;
-  v1 = pPL;
+  player = pPL;
   pPL->r_no_0_FC = 0;
-  *(_WORD *)&v1->r_no_1_FD = 0xF;
-  v1->r_no_3_FF = 0;
-  *(_DWORD *)&a1->r_no_0_FC = 0x101;
+  *(uint16_t *)&player->r_no_1_FD = 0xF;
+  player->r_no_3_FF = 0;
+  *(uint32_t *)&pEm->r_no_0_FC = 0x101;
   if ( pSUB )
   {
     pSUB->m_DmgInfo_328.m_Timer_5 = 0x1E;
-    SetSubDamage(a1, subBoatRide_pl0f);
+    SetSubDamage(pEm, subBoatRide_pl0f);
   }
 }
 
@@ -6821,19 +6838,19 @@ void __cdecl pl0fActRide(cPl0f *a1)
 // 1.1.0 FO: 0x004F6440 | RVA: 0x004F7040 | VA: 0x008F7040 | code: same
 // address taken by: pl0fRideActEvtCk
 //======================================================================
-void __cdecl pl0fActRideR10d(cPl0f *a1)
+void pl0fActRideR10d(cPl0f *pEm)
 {
-  cPlayer *v1; // ecx
+  cPlayer *player;
 
-  pPL->m_pBoat_55C = a1;
-  v1 = pPL;
+  pPL->m_pBoat_55C = pEm;
+  player = pPL;
   BoatMoveFunc = PlBoatMove_pl0f;
   pPL->r_no_0_FC = 0;
-  *(_WORD *)&v1->r_no_1_FD = 0xE0F;
-  v1->r_no_3_FF = 0;
-  *(_DWORD *)&a1->r_no_0_FC = 0x901;
+  *(uint16_t *)&player->r_no_1_FD = 0xE0F;
+  player->r_no_3_FF = 0;
+  *(uint32_t *)&pEm->r_no_0_FC = 0x901;
   if ( pSUB )
-    SetSubDamage(a1, subBoatRide_pl0f);
+    SetSubDamage(pEm, subBoatRide_pl0f);
 }
 
 //======================================================================
@@ -6842,19 +6859,19 @@ void __cdecl pl0fActRideR10d(cPl0f *a1)
 // 1.1.0 FO: 0x004F64C0 | RVA: 0x004F70C0 | VA: 0x008F70C0 | code: same
 // address taken by: pl0fRideActEvtCk
 //======================================================================
-void __cdecl pl0fActRideR10e(cPl0f *a1)
+void pl0fActRideR10e(cPl0f *pEm)
 {
-  cPlayer *v1; // ecx
+  cPlayer *player;
 
-  pPL->m_pBoat_55C = a1;
-  v1 = pPL;
+  pPL->m_pBoat_55C = pEm;
+  player = pPL;
   BoatMoveFunc = PlBoatMove_pl0f;
   pPL->r_no_0_FC = 0;
-  *(_WORD *)&v1->r_no_1_FD = 0x100F;
-  v1->r_no_3_FF = 0;
-  *(_DWORD *)&a1->r_no_0_FC = 0xB01;
+  *(uint16_t *)&player->r_no_1_FD = 0x100F;
+  player->r_no_3_FF = 0;
+  *(uint32_t *)&pEm->r_no_0_FC = 0xB01;
   if ( pSUB )
-    SetSubDamage(a1, subBoatRide_pl0f);
+    SetSubDamage(pEm, subBoatRide_pl0f);
 }
 
 //======================================================================
@@ -6863,19 +6880,19 @@ void __cdecl pl0fActRideR10e(cPl0f *a1)
 // 1.1.0 FO: 0x004F6540 | RVA: 0x004F7140 | VA: 0x008F7140 | code: same
 // address taken by: pl0fRideActEvtCk
 //======================================================================
-void __cdecl pl0fActRideR10e2(cPl0f *a1)
+void pl0fActRideR10e2(cPl0f *pEm)
 {
-  cPlayer *v1; // ecx
+  cPlayer *player;
 
-  pPL->m_pBoat_55C = a1;
-  v1 = pPL;
+  pPL->m_pBoat_55C = pEm;
+  player = pPL;
   BoatMoveFunc = PlBoatMove_pl0f;
   pPL->r_no_0_FC = 0;
-  *(_WORD *)&v1->r_no_1_FD = 0x120F;
-  v1->r_no_3_FF = 0;
-  *(_DWORD *)&a1->r_no_0_FC = 0xD01;
+  *(uint16_t *)&player->r_no_1_FD = 0x120F;
+  player->r_no_3_FF = 0;
+  *(uint32_t *)&pEm->r_no_0_FC = 0xD01;
   if ( pSUB )
-    SetSubDamage(a1, subBoatRide_pl0f);
+    SetSubDamage(pEm, subBoatRide_pl0f);
 }
 
 //======================================================================
@@ -6894,71 +6911,72 @@ void prologPl0f()
 // FO: 0x004F5360 | RVA: 0x004F5F60 | VA: 0x008F5F60 | address: VERIFIED
 // 1.1.0 FO: 0x004F65D0 | RVA: 0x004F71D0 | VA: 0x008F71D0 | code: same
 // called by: pl0f_R1_Wait
+// call: void __usercall pl0fRideActEvtCk(cPl0f *a1@<esi>)
 //======================================================================
-void __usercall pl0fRideActEvtCk(cPl0f *a1@<esi>)
+void pl0fRideActEvtCk(cPl0f *param2)
 {
-  double v1; // st6
-  double v2; // st7
-  float v3; // [esp+8h] [ebp-4h]
-  float v4; // [esp+8h] [ebp-4h]
-  float v5; // [esp+8h] [ebp-4h]
-  float v6; // [esp+8h] [ebp-4h]
+  double v1;
+  double v2;
+  float mukuRet;
+  float v4;
+  float pos_y;
+  float v6;
 
   if ( (pG->Flags_STATUS_1_5020[0] & STA_PL_BOAT) == 0 )
   {
-    v3 = Muku(&pPL->pos_94, &a1->pos_94, pPL->ang_A0.y, 3.1415927);
-    v1 = v3;
-    if ( v3 < 0.0 )
+    mukuRet = Muku(&pPL->pos_94, &param2->pos_94, pPL->ang_A0.y, 3.1415927);
+    v1 = mukuRet;
+    if ( mukuRet < 0.0 )
     {
       v4 = -v1;
       v1 = v4;
     }
     if ( v1 <= 0.7853981852531433 )
     {
-      v5 = a1->pos_94.y - pPL->pos_94.y;
-      v2 = v5;
-      if ( v5 < 0.0 )
+      pos_y = param2->pos_94.y - pPL->pos_94.y;
+      v2 = pos_y;
+      if ( pos_y < 0.0 )
       {
         v6 = -v2;
         v2 = v6;
       }
-      if ( v2 <= 10000.0 && a1->l_pl_378 <= 9000000.0 )
+      if ( v2 <= 10000.0 && param2->l_pl_378 <= 9000000.0 )
       {
-        switch ( a1->type_101 )
+        switch ( param2->type_101 )
         {
-          case 1u:
+          case 1:
             cActionButton::set(
               &ActBtn,
               ACT_RIDE,
               SCE_PRIO_5,
               pl0fActRideR10d,
-              a1,
+              param2,
               ACTCTR_NONE,
               DISP_A_NORMAL,
               ACT_FUNC_NORMAL,
               0);
             break;
-          case 2u:
-          case 3u:
+          case 2:
+          case 3:
             cActionButton::set(
               &ActBtn,
               ACT_RIDE,
               SCE_PRIO_5,
               pl0fActRideR10e,
-              a1,
+              param2,
               ACTCTR_NONE,
               DISP_A_NORMAL,
               ACT_FUNC_NORMAL,
               0);
             break;
-          case 4u:
-          case 5u:
+          case 4:
+          case 5:
             cActionButton::set(
               &ActBtn,
               ACT_RIDE,
               SCE_PRIO_5,
               pl0fActRideR10e2,
-              a1,
+              param2,
               ACTCTR_NONE,
               DISP_A_NORMAL,
               ACT_FUNC_NORMAL,
@@ -6970,7 +6988,7 @@ void __usercall pl0fRideActEvtCk(cPl0f *a1@<esi>)
               ACT_RIDE,
               SCE_PRIO_5,
               pl0fActRide,
-              a1,
+              param2,
               ACTCTR_NONE,
               DISP_A_NORMAL,
               ACT_FUNC_NORMAL,
@@ -6988,28 +7006,28 @@ void __usercall pl0fRideActEvtCk(cPl0f *a1@<esi>)
 // 1.1.0 FO: 0x004F67B0 | RVA: 0x004F73B0 | VA: 0x008F73B0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pl0f_R1_Wait(cPl0f *a1)
+void pl0f_R1_Wait(cPl0f *pl0f)
 {
-  uint32_t Be_flg_408; // eax
-  double Sailing_timer_468; // st7
+  uint32_t Be_flg;
+  double Sailing_timer;
 
-  Be_flg_408 = a1->Be_flg_408;
-  if ( (Be_flg_408 & 2) != 0 )
+  Be_flg = pl0f->Be_flg_408;
+  if ( (Be_flg & 2) != 0 )
   {
-    Sailing_timer_468 = a1->Sailing_timer_468;
-    a1->Be_flg_408 = Be_flg_408 & 0xFFFFFFFD;
-    if ( Sailing_timer_468 <= 60.0 )
-      SndCall(8u, 0x10u, &a1->pos_94, 0xFu, 0, 0);
+    Sailing_timer = pl0f->Sailing_timer_468;
+    pl0f->Be_flg_408 = Be_flg & 0xFFFFFFFD;
+    if ( Sailing_timer <= 60.0 )
+      SndCall(8u, 0x10u, &pl0f->pos_94, 0xFu, 0, 0);
     else
-      SndCall(8u, 0xBu, &a1->pos_94, 0xFu, 0, 0);
-    a1->Sailing_timer_468 = 0.0;
-    a1->Tiller_4F4 = 0;
+      SndCall(8u, 0xBu, &pl0f->pos_94, 0xFu, 0, 0);
+    pl0f->Sailing_timer_468 = 0.0;
+    pl0f->Tiller_4F4 = 0;
   }
-  a1->Boss_chase_476 = 0;
-  pl0fBoatControl(a1);
-  cModel::partsMatCalc(a1);
-  cModel::partsWorldCalc(a1);
-  pl0fRideActEvtCk(a1);
+  pl0f->Boss_chase_476 = 0;
+  pl0fBoatControl(pl0f);
+  cModel::partsMatCalc(pl0f);
+  cModel::partsWorldCalc(pl0f);
+  pl0fRideActEvtCk(pl0f);
 }
 
 //======================================================================
@@ -7023,6 +7041,4 @@ void dynInit_flt_87D2A8_plusPi_700D10()
 {
   flt_87D2A8 = flt_8282F0 + 3.141592741012573;
 }
-// 8282F0: using guessed type float flt_8282F0;
-// 87D2A8: using guessed type float flt_87D2A8;
 

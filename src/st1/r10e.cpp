@@ -15,7 +15,7 @@ float flt_87D0F0; // weak | EXE VA 0x00C79870 (1.1.0: 0x00C7D0F0) VERIFIED
 // 1.1.0 FO: 0x004C0A80 | RVA: 0x004C1680 | VA: 0x008C1680 | code: same
 // address taken by: R10eInit
 //======================================================================
-void __cdecl R10e_door_set()
+void R10e_door_set()
 {
   SceSleep(0x78u);
   SceAtSetEnable(4u, 1);
@@ -28,11 +28,11 @@ void __cdecl R10e_door_set()
 // 1.1.0 FO: 0x004C0AB0 | RVA: 0x004C16B0 | VA: 0x008C16B0 | code: same
 // address taken by: prologSt1
 //======================================================================
-void __cdecl R10eInit()
+void R10eInit()
 {
-  uint8_t Part_4FAE; // cl
-  ROOM_SAVE_DATA *v1; // eax
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  uint8_t Part;
+  ROOM_SAVE_DATA *roomSave;
+  ROOM_SAVE_DATA *RoomSavePtr;
 
   g_R10e_work = (int)mem_calloc(4u, 0, 0, 1, 0xDu);
   if ( (pG->Flags_SCENARIO_1_52D0[0] & SCF_ST1_NIGHT) == 0 )
@@ -41,7 +41,7 @@ void __cdecl R10eInit()
     return;
   }
   SceAtSetEnable(0, 0);
-  if ( pG->prevRoomId_4FB0 != 0x10E || (pG->Flags_SYSTEM_0_54 & SYS_LOAD_GAME) != 0 )
+  if ( pG->prevRoomId_4FB0 != ROOM_R10E || (pG->Flags_SYSTEM_0_54 & SYS_LOAD_GAME) != 0 )
   {
     if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x80000000) != 0 )
       EmSetFromList2(0xDu, 1u);
@@ -52,10 +52,10 @@ void __cdecl R10eInit()
   SceAtSetEnable(4u, 0);
   SceAtSetEnable(5u, 0);
   SceExec(0x14u, R10e_door_set, 0, 0, SCE_PRIO_2, 0);
-  Part_4FAE = pG->Part_4FAE;
-  if ( Part_4FAE != 2 )
+  Part = pG->Part_4FAE;
+  if ( Part != 2 )
   {
-    if ( Part_4FAE == 1 )
+    if ( Part == 1 )
     {
       RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
       RoomSavePtr->save_flg_4[0] |= 0x80000000;
@@ -66,13 +66,12 @@ LABEL_12:
     EmSetFromList2(0xFu, 1u);
     goto LABEL_13;
   }
-  v1 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-  v1->save_flg_4[0] &= ~0x80000000;
+  roomSave = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
+  roomSave->save_flg_4[0] &= ~0x80000000;
   EmSetFromList2(0x10u, 1u);
 LABEL_13:
   pG->prevRoomId_4FB0 = 0x119;
 }
-// 87D0EC: using guessed type int g_R10e_work;
 
 //======================================================================
 // dynInit_flt_87D0F0_plusPi_700990
@@ -85,6 +84,4 @@ void dynInit_flt_87D0F0_plusPi_700990()
 {
   flt_87D0F0 = flt_827974 + 3.141592741012573;
 }
-// 827974: using guessed type float flt_827974;
-// 87D0F0: using guessed type float flt_87D0F0;
 

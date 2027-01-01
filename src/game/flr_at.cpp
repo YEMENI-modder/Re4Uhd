@@ -15,9 +15,9 @@ float flt_859558; // weak | EXE VA 0x00C55CD8 (1.1.0: 0x00C59558) VERIFIED
 // 1.1.0 FO: 0x00238500 | RVA: 0x00239100 | VA: 0x00639100 | code: same
 // called by: gameRoomInit
 //======================================================================
-void __cdecl FlrAtInit()
+void FlrAtInit()
 {
-  FLR_AT_HEADER *DataExt; // eax
+  FLR_AT_HEADER *DataExt;
 
   pFlrSys = &FlrAt_sys;
   bzero(&FlrAt_sys, 0x8Cu);
@@ -35,14 +35,14 @@ void __cdecl FlrAtInit()
 // 1.1.0 FO: 0x002385B0 | RVA: 0x002391B0 | VA: 0x006391B0 | code: same
 // called by: EspChkInPuddle, SndWatcher, footSeCheck, sndInnerVolCheck, sndVolCtrlAtCheck, wepSeCheck
 //======================================================================
-FLR_AT_DATA *__cdecl FlrAtCheck(uint8_t id, Vec *pos, uint8_t flag)
+FLR_AT_DATA *FlrAtCheck(uint8_t id, Vec *pos, uint8_t flag)
 {
-  FLR_AT_SYS *v4; // eax
-  int v5; // ebx
-  int i; // edi
-  FLR_AT_DATA *v7; // esi
-  uint8_t cur_group; // cl
-  Vec pPos; // [esp+0h] [ebp-10h] BYREF
+  FLR_AT_SYS *v4;
+  int v5;
+  int i;
+  FLR_AT_DATA *v7;
+  uint8_t cur_group;
+  Vec pPos;
 
   if ( pG->Rno0_20 != 3 )
     return 0;
@@ -71,7 +71,7 @@ FLR_AT_DATA *__cdecl FlrAtCheck(uint8_t id, Vec *pos, uint8_t flag)
       break;
     v4 = pFlrSys;
 LABEL_16:
-    if ( ++v5 >= (unsigned int)v4->pHead->num )
+    if ( ++v5 >= (uint32_t)v4->pHead->num )
       return 0;
   }
   return v7;
@@ -83,11 +83,11 @@ LABEL_16:
 // 1.1.0 FO: 0x002386E0 | RVA: 0x002392E0 | VA: 0x006392E0 | code: same
 // called by: FlrAtSetOnOff
 //======================================================================
-FLR_AT_DATA *__cdecl GetFlrAtPtr(uint32_t no)
+FLR_AT_DATA *GetFlrAtPtr(uint32_t no)
 {
-  FLR_AT_DATA *result; // eax
-  FLR_AT_DATA *pData; // esi
-  uint8_t *i; // ecx
+  FLR_AT_DATA *result;
+  FLR_AT_DATA *pData;
+  uint8_t *i;
 
   result = 0;
   if ( pFlrSys->pHead )
@@ -98,10 +98,10 @@ FLR_AT_DATA *__cdecl GetFlrAtPtr(uint32_t no)
       for ( i = &pData->no; *i != no; i += 0x84 )
       {
         result = (FLR_AT_DATA *)((char *)result + 1);
-        if ( (unsigned int)result >= pFlrSys->pHead->num )
+        if ( (uint32_t)result >= pFlrSys->pHead->num )
           return 0;
       }
-      return &pData[(_DWORD)result];
+      return &pData[(uint32_t)result];
     }
     else
     {
@@ -117,24 +117,24 @@ FLR_AT_DATA *__cdecl GetFlrAtPtr(uint32_t no)
 // 1.1.0 FO: 0x00238740 | RVA: 0x00239340 | VA: 0x00639340 | code: same
 // called by: nobody found
 //======================================================================
-bool __cdecl FlrAtSetCurrentGroup(uint8_t group)
+bool FlrAtSetCurrentGroup(uint8_t group)
 {
-  uint8_t v1; // al
+  uint8_t group2;
 
   if ( group == 0xFF )
   {
-    v1 = 0x40;
+    group2 = 0x40;
   }
   else
   {
-    v1 = group;
+    group2 = group;
     if ( group >= 0x40u )
     {
       cLog::err_nullsubver(0, 0, "FlrAt : group %d Illegal No.", group);
       return 0;
     }
   }
-  pFlrSys->cur_group = v1;
+  pFlrSys->cur_group = group2;
   return 1;
 }
 
@@ -144,9 +144,9 @@ bool __cdecl FlrAtSetCurrentGroup(uint8_t group)
 // 1.1.0 FO: 0x00238790 | RVA: 0x00239390 | VA: 0x00639390 | code: same
 // called by: nobody found
 //======================================================================
-uint8_t __cdecl FlrAtGetCurrentGroup()
+uint8_t FlrAtGetCurrentGroup()
 {
-  uint8_t result; // al
+  uint8_t result;
 
   result = pFlrSys->cur_group;
   if ( result == 0x40 )
@@ -160,22 +160,22 @@ uint8_t __cdecl FlrAtGetCurrentGroup()
 // 1.1.0 FO: 0x002387B0 | RVA: 0x002393B0 | VA: 0x006393B0 | code: same
 // called by: R111Init, R113Init, R118Init, R11bInit, R11cInit, R11dInit, R130Init, R135Init
 //======================================================================
-bool __cdecl FlrAtSetDefVal(uint8_t group, uint8_t foot_se_set, uint8_t eff_no)
+bool FlrAtSetDefVal(uint8_t group, uint8_t foot_se_set, uint8_t eff_no)
 {
-  uint8_t v3; // al
+  uint8_t group2;
 
-  v3 = group;
+  group2 = group;
   if ( group == 0xFF )
   {
-    v3 = 0x40;
+    group2 = 0x40;
   }
   else if ( group >= 0x40u )
   {
     cLog::err_nullsubver(0, 0, "FlrAt : group %d Illegal No.", group);
     return 0;
   }
-  pFlrSys->def_se_set[v3] = foot_se_set;
-  pFlrSys->def_eff_set[v3] = eff_no;
+  pFlrSys->def_se_set[group2] = foot_se_set;
+  pFlrSys->def_eff_set[group2] = eff_no;
   return 1;
 }
 
@@ -185,9 +185,9 @@ bool __cdecl FlrAtSetDefVal(uint8_t group, uint8_t foot_se_set, uint8_t eff_no)
 // 1.1.0 FO: 0x00238810 | RVA: 0x00239410 | VA: 0x00639410 | code: same
 // called by: r50a_koyaA_delete_mb, r50a_koyaB_delete_mb
 //======================================================================
-bool __cdecl FlrAtSetOnOff(uint32_t no, uint8_t sw)
+bool FlrAtSetOnOff(uint32_t no, uint8_t sw)
 {
-  FLR_AT_DATA *FlrAtPtr; // eax
+  FLR_AT_DATA *FlrAtPtr;
 
   FlrAtPtr = GetFlrAtPtr(no);
   if ( FlrAtPtr )
@@ -214,8 +214,9 @@ bool __cdecl FlrAtSetOnOff(uint32_t no, uint8_t sw)
 // 1.1.0 FO: 0x00238880 | RVA: 0x00239480 | VA: 0x00639480 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall copy3Fields_239350(_DWORD *this, _DWORD *a2)
+uint32_t *copy3Fields_239350(uint32_t *this, uint32_t *a2)
 {
   *a2 = *(this + 0x51);
   a2[1] = *(this + 0x52);
@@ -229,10 +230,10 @@ _DWORD *__thiscall copy3Fields_239350(_DWORD *this, _DWORD *a2)
 // 1.1.0 FO: 0x002388B0 | RVA: 0x002394B0 | VA: 0x006394B0 | code: same
 // called by: DrawFootShadow
 //======================================================================
-double __cdecl PSVECSquareDistance_Caller(float a1, Vec *a, Vec *b)
+double PSVECSquareDistance_Caller(float a1, Vec *a, Vec *b)
 {
-  float v4; // [esp+8h] [ebp+8h]
-  float v5; // [esp+8h] [ebp+8h]
+  float v4;
+  float v5;
 
   v4 = PSVECSquareDistance(a, b) / a1;
   v5 = v4 * v4;
@@ -250,6 +251,4 @@ void dynInit_flt_859558_plusPi_6FD8F0()
 {
   flt_859558 = flt_806618 + 3.141592741012573;
 }
-// 806618: using guessed type float flt_806618;
-// 859558: using guessed type float flt_859558;
 

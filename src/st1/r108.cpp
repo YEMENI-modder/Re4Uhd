@@ -31,7 +31,7 @@ float flt_87D188; // weak | EXE VA 0x00C79908 (1.1.0: 0x00C7D188) VERIFIED
 // 1.1.0 FO: 0x004D1A00 | RVA: 0x004D2600 | VA: 0x008D2600 | code: same
 // address taken by: r108_execShowView
 //======================================================================
-void __cdecl r108_execShowView_end()
+void r108_execShowView_end()
 {
   CameraControl::Comeback(&CamCtrl, 0);
   SndStrReq_0(g_R108_work->bgm_SndHandleId_4, 4, 0x3C, 0);
@@ -46,7 +46,7 @@ void __cdecl r108_execShowView_end()
 //======================================================================
 void r108_execShowView()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x40000000u;
@@ -68,10 +68,11 @@ void r108_execShowView()
 // FO: 0x004D08E0 | RVA: 0x004D14E0 | VA: 0x008D14E0 | address: VERIFIED
 // 1.1.0 FO: 0x004D1B50 | RVA: 0x004D2750 | VA: 0x008D2750 | code: same
 // address taken by: R108Init
+// call: __stdcall
 //======================================================================
-void __stdcall r108_operator()
+void r108_operator()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
 
   if ( (pG->Flags_SCENARIO_1_52D0[0] & SCF_R108_OPERATOR) == 0 )
   {
@@ -87,14 +88,14 @@ void __stdcall r108_operator()
 // 1.1.0 FO: 0x004D1BB0 | RVA: 0x004D27B0 | VA: 0x008D27B0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl r108_checkEmReset()
+void r108_checkEmReset()
 {
-  int v0; // esi
-  unsigned int v1; // ebx
-  uint32_t v2; // edi
-  uint32_t v3; // edi
-  uint32_t no[6]; // [esp+0h] [ebp-30h]
-  uint32_t v5[5]; // [esp+18h] [ebp-18h]
+  int v0;
+  uint32_t v1;
+  uint32_t no2;
+  uint32_t no3;
+  uint32_t no[6];
+  uint32_t v5[5];
 
   no[0] = 1;
   no[1] = 2;
@@ -115,11 +116,11 @@ void __cdecl r108_checkEmReset()
     {
       do
       {
-        v3 = v5[v1];
-        if ( !EmListIsAlive(v3) )
+        no3 = v5[v1];
+        if ( !EmListIsAlive(no3) )
         {
-          setEm(v3, 0xFFFFFFFF, 0, 1, 1);
-          if ( (unsigned int)++v0 >= 3 )
+          setEm(no3, 0xFFFFFFFF, 0, 1, 1);
+          if ( (uint32_t)++v0 >= 3 )
             break;
         }
         ++v1;
@@ -130,11 +131,11 @@ void __cdecl r108_checkEmReset()
     {
       do
       {
-        v2 = no[v1];
-        if ( !EmListIsAlive(v2) )
+        no2 = no[v1];
+        if ( !EmListIsAlive(no2) )
         {
-          setEm(v2, 0xFFFFFFFF, 0, 1, 1);
-          if ( (unsigned int)++v0 >= 3 )
+          setEm(no2, 0xFFFFFFFF, 0, 1, 1);
+          if ( (uint32_t)++v0 >= 3 )
             break;
         }
         ++v1;
@@ -150,18 +151,18 @@ void __cdecl r108_checkEmReset()
 // 1.1.0 FO: 0x004D1D10 | RVA: 0x004D2910 | VA: 0x008D2910 | code: same
 // address taken by: R108Init
 //======================================================================
-void __cdecl __noreturn r108_initChurchBell()
+void r108_initChurchBell()
 {
-  cEmHit *v0; // esi
-  int v1; // esi
-  unsigned int v2; // ebx
-  uint32_t v3; // edi
-  uint32_t v4; // edi
-  cEmHit *v5; // [esp+2Ch] [ebp-4Ch]
-  Vec argC; // [esp+30h] [ebp-48h] BYREF
-  Vec pPos; // [esp+3Ch] [ebp-3Ch] BYREF
-  uint32_t no[6]; // [esp+48h] [ebp-30h]
-  uint32_t v9[5]; // [esp+60h] [ebp-18h]
+  cEmHit *pEm;
+  int v1;
+  uint32_t v2;
+  uint32_t no2;
+  uint32_t no3;
+  cEmHit *emHit;
+  Vec argC;
+  Vec pPos;
+  uint32_t no[6];
+  uint32_t v9[5];
 
   pPos.x = 36794.0;
   pPos.y = 24251.0;
@@ -169,19 +170,19 @@ void __cdecl __noreturn r108_initChurchBell()
   argC.x = 0.0;
   argC.y = -1.1920075;
   argC.z = 0.0;
-  v0 = SetEmHit((uint32_t)pG->pCore_48 + pG->pCore_48[8], (uint32_t)pG->pCore_48 + pG->pCore_48[9], &pPos, &argC, 1u);
-  v5 = v0;
-  YarareInitCube(v0, 0.0, 0.0, 500.0, 1000.0, 3000.0, 1000.0, 0, 1u);
+  pEm = SetEmHit((uint32_t)pG->pCore_48 + pG->pCore_48[8], (uint32_t)pG->pCore_48 + pG->pCore_48[9], &pPos, &argC, 1u);
+  emHit = pEm;
+  YarareInitCube(pEm, 0.0, 0.0, 500.0, 1000.0, 3000.0, 1000.0, 0, 1u);
   while ( 1 )
   {
-    if ( cEmHit::ckStatus(v0) != 1 )
+    if ( cEmHit::ckStatus(pEm) != 1 )
       goto LABEL_16;
-    switch ( v0->m_DmgInfo_328.m_Wep_6 )
+    switch ( pEm->m_DmgInfo_328.m_Wep_6 )
     {
-      case 0xDu:
-      case 0xFu:
-      case 0x12u:
-      case 0x13u:
+      case 0xD:
+      case 0xF:
+      case 0x12:
+      case 0x13:
         SndCall(6u, 0xDu, &pPos, 0, 0, 0);
         break;
       default:
@@ -207,18 +208,18 @@ void __cdecl __noreturn r108_initChurchBell()
     {
       do
       {
-        v4 = v9[v2];
-        if ( !EmListIsAlive(v4) )
+        no3 = v9[v2];
+        if ( !EmListIsAlive(no3) )
         {
-          setEm(v4, 0xFFFFFFFF, 0, 1, 1);
-          if ( (unsigned int)++v1 >= 3 )
+          setEm(no3, 0xFFFFFFFF, 0, 1, 1);
+          if ( (uint32_t)++v1 >= 3 )
             break;
         }
         ++v2;
       }
       while ( v2 < 5 );
 LABEL_15:
-      v0 = v5;
+      pEm = emHit;
 LABEL_16:
       SceSleep(1u);
     }
@@ -226,17 +227,17 @@ LABEL_16:
     {
       do
       {
-        v3 = no[v2];
-        if ( !EmListIsAlive(v3) )
+        no2 = no[v2];
+        if ( !EmListIsAlive(no2) )
         {
-          setEm(v3, 0xFFFFFFFF, 0, 1, 1);
-          if ( (unsigned int)++v1 >= 3 )
+          setEm(no2, 0xFFFFFFFF, 0, 1, 1);
+          if ( (uint32_t)++v1 >= 3 )
             goto LABEL_15;
         }
         ++v2;
       }
       while ( v2 < 6 );
-      v0 = v5;
+      pEm = emHit;
       SceSleep(1u);
     }
   }
@@ -247,8 +248,9 @@ LABEL_16:
 // FO: 0x004D0D40 | RVA: 0x004D1940 | VA: 0x008D1940 | address: VERIFIED
 // 1.1.0 FO: 0x004D1FB0 | RVA: 0x004D2BB0 | VA: 0x008D2BB0 | code: same
 // address taken by: R108Init
+// call: __stdcall
 //======================================================================
-void __stdcall r108_checkDoor()
+void r108_checkDoor()
 {
   SndCall(6u, 7u, 0, 0, 0, 0);
   SceMesSet(0, 0, 1, 0x64, 0x14F - SLOBYTE(cMesCtrl.m_Msg_8[0].m_line_gap_7A) - cMesCtrl.m_Msg_8[0].m_font_h_1D);
@@ -265,10 +267,10 @@ void __stdcall r108_checkDoor()
 // 1.1.0 FO: 0x004D2060 | RVA: 0x004D2C60 | VA: 0x008D2C60 | code: same
 // address taken by: R108Init
 //======================================================================
-void __cdecl __noreturn r108_checkBgm()
+void r108_checkBgm()
 {
   SceSleep(1u);
-  if ( pG->prevRoomId_4FB0 == 0x109 )
+  if ( pG->prevRoomId_4FB0 == ROOM_R109 )
   {
     g_R108_work->bgm_playing_0 = 1;
     SndRoomBgmStart(0, 1);
@@ -320,20 +322,21 @@ void r108_getItem()
 // FO: 0x004D0F00 | RVA: 0x004D1B00 | VA: 0x008D1B00 | address: VERIFIED
 // 1.1.0 FO: 0x004D2170 | RVA: 0x004D2D70 | VA: 0x008D2D70 | code: same
 // called by: r108_execPuzzle
+// call: void __usercall r108_switchSymbol(int a1@<eax>)
 //======================================================================
-void __usercall r108_switchSymbol(int a1@<eax>)
+void r108_switchSymbol(int a1)
 {
-  int v1; // esi
-  unsigned int v2; // ecx
-  unsigned int v3; // eax
-  float v4; // [esp+10h] [ebp-10h]
-  float v5; // [esp+10h] [ebp-10h]
-  float v6; // [esp+10h] [ebp-10h]
-  float v7; // [esp+14h] [ebp-Ch]
-  float v8; // [esp+18h] [ebp-8h]
-  float i; // [esp+1Ch] [ebp-4h]
+  int v1;
+  uint32_t v2;
+  uint32_t v3;
+  float v4;
+  float v5;
+  float v6;
+  float v7;
+  float v8;
+  float i;
 
-  i = 360.0 * flt_827CD8 / 7.0 * (double)(unsigned __int8)byte_87D184;
+  i = 360.0 * flt_827CD8 / 7.0 * (double)(uint8_t)byte_87D184;
   v8 = flt_827CD8 * 6.0;
   if ( a1 > 0 )
   {
@@ -341,41 +344,38 @@ void __usercall r108_switchSymbol(int a1@<eax>)
     do
     {
       SndCall(6u, 3u, 0, 0, 0, 0);
-      v7 = flt_827CD8 * 360.0 / 7.0 * (double)(unsigned __int8)++byte_87D184;
+      v7 = flt_827CD8 * 360.0 / 7.0 * (double)(uint8_t)++byte_87D184;
       v4 = LIMIT_ANGLE(i) * -1.0;
-      *(float *)(*(_DWORD *)(dword_87D178 + 0xF4) + 0xA4) = v4;
+      *(float *)(*(uint32_t *)(dword_87D178 + 0xF4) + 0xA4) = v4;
       for ( i = pG->deltaTime_70 * v8 + i; i < (double)v7; i = pG->deltaTime_70 * v8 + i )
       {
         SceSleep(1u);
         v5 = LIMIT_ANGLE(i) * -1.0;
-        *(float *)(*(_DWORD *)(dword_87D178 + 0xF4) + 0xA4) = v5;
+        *(float *)(*(uint32_t *)(dword_87D178 + 0xF4) + 0xA4) = v5;
       }
       v6 = LIMIT_ANGLE(v7) * -1.0;
-      *(float *)(*(_DWORD *)(dword_87D178 + 0xF4) + 0xA4) = v6;
+      *(float *)(*(uint32_t *)(dword_87D178 + 0xF4) + 0xA4) = v6;
       SceSleep(2u);
       --v1;
     }
     while ( v1 );
   }
-  v2 = (unsigned __int8)byte_827CB4[4 * ((unsigned __int8)byte_87D184 % 7u)];
-  v3 = 4 * ((unsigned __int8)byte_87D184 % 7u);
-  byte_87D184 = (unsigned __int8)byte_87D184 % 7u;
+  v2 = (uint8_t)byte_827CB4[4 * ((uint8_t)byte_87D184 % 7u)];
+  v3 = 4 * ((uint8_t)byte_87D184 % 7u);
+  byte_87D184 = (uint8_t)byte_87D184 % 7u;
   pG->Flags_ROOM_0_174[v2 >> 5] ^= 0x80000000 >> (v2 & 0x1F);
-  if ( ((0x80000000 >> (byte_827CB4[v3] & 0x1F)) & pG->Flags_ROOM_0_174[(unsigned __int8)byte_827CB4[v3] >> 5]) != 0 )
+  if ( ((0x80000000 >> (byte_827CB4[v3] & 0x1F)) & pG->Flags_ROOM_0_174[(uint8_t)byte_827CB4[v3] >> 5]) != 0 )
   {
     EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, byte_827CB5[v3], ESP_CORE_FLAG_NO_SUSPEND, byte_827CB7[v3], 0, 0);
   }
   else
   {
     EffectEspDelete(ESP_CORE_FLAG_NONE, byte_827CB7[v3], 0, 0);
-    EffectEspgenDelete(ESP_CORE_FLAG_NONE, byte_827CB7[4 * (unsigned __int8)byte_87D184], 0);
-    EffectEfmDelete(ESP_CORE_FLAG_NONE, byte_827CB7[4 * (unsigned __int8)byte_87D184], 0);
+    EffectEspgenDelete(ESP_CORE_FLAG_NONE, byte_827CB7[4 * (uint8_t)byte_87D184], 0);
+    EffectEfmDelete(ESP_CORE_FLAG_NONE, byte_827CB7[4 * (uint8_t)byte_87D184], 0);
   }
   SceSleep(0xFu);
 }
-// 827CD8: using guessed type float flt_827CD8;
-// 87D178: using guessed type int dword_87D178;
-// 87D184: using guessed type char byte_87D184;
 
 //======================================================================
 // r108_openCover
@@ -385,14 +385,14 @@ void __usercall r108_switchSymbol(int a1@<eax>)
 //======================================================================
 void r108_openCover()
 {
-  int v0; // ecx
-  int v1; // edx
-  double v2; // st7
-  double v3; // st5
-  double i; // st6
-  float v5; // [esp+0h] [ebp-Ch]
-  float v6; // [esp+4h] [ebp-8h]
-  float v7; // [esp+8h] [ebp-4h]
+  int v0;
+  int v1;
+  double v2;
+  double v3;
+  double i;
+  float v5;
+  float v6;
+  float v7;
 
   v6 = *(float *)(dword_87D180 + 0x94);
   v5 = *(float *)(dword_87D174 + 0x94);
@@ -420,8 +420,6 @@ void r108_openCover()
   *(float *)(v1 + 0x94) = v3 - i;
   SceSleep(0xFu);
 }
-// 87D174: using guessed type int dword_87D174;
-// 87D180: using guessed type int dword_87D180;
 
 //======================================================================
 // r108_execPuzzle
@@ -431,40 +429,40 @@ void r108_openCover()
 //======================================================================
 void r108_execPuzzle()
 {
-  DWORD *v0; // eax
-  DWORD *v1; // eax
-  DWORD *v2; // eax
-  DWORD *v3; // eax
-  DWORD *v4; // eax
-  DWORD *v5; // eax
-  DWORD *v6; // eax
-  int8_t Selection; // si
-  unsigned int v8; // edx
-  unsigned int i; // esi
-  char v10; // [esp+7h] [ebp-1h]
+  DWORD *v0;
+  DWORD *p_flagsRoom;
+  DWORD *p_flagsRoom2;
+  DWORD *p_flagsRoom3;
+  DWORD *p_flagsRoom4;
+  DWORD *p_flagsRoom5;
+  DWORD *p_flagsRoom6;
+  int8_t Selection;
+  uint32_t v8;
+  uint32_t i;
+  char v10;
 
   SceEventStart(0);
   cLightMgr::endEvent(&LightMgr);
-  v0 = &pG->Flags_ROOM_0_174[(unsigned __int8)byte_827CB4[0] >> 5];
+  v0 = &pG->Flags_ROOM_0_174[(uint8_t)byte_827CB4[0] >> 5];
   byte_87D184 = 0;
   v10 = 0;
   *v0 &= ~(0x80000000 >> (byte_827CB4[0] & 0x1F));
-  v1 = &pG->Flags_ROOM_0_174[(unsigned __int8)byte_827CB8 >> 5];
-  *v1 &= ~(0x80000000 >> (byte_827CB8 & 0x1F));
-  v2 = &pG->Flags_ROOM_0_174[(unsigned __int8)byte_827CBC >> 5];
-  *v2 &= ~(0x80000000 >> (byte_827CBC & 0x1F));
-  v3 = &pG->Flags_ROOM_0_174[(unsigned __int8)byte_827CC0 >> 5];
-  *v3 &= ~(0x80000000 >> (byte_827CC0 & 0x1F));
-  v4 = &pG->Flags_ROOM_0_174[(unsigned __int8)byte_827CC4 >> 5];
-  *v4 &= ~(0x80000000 >> (byte_827CC4 & 0x1F));
-  v5 = &pG->Flags_ROOM_0_174[(unsigned __int8)byte_827CC8 >> 5];
-  *v5 &= ~(0x80000000 >> (byte_827CC8 & 0x1F));
-  v6 = &pG->Flags_ROOM_0_174[(unsigned __int8)byte_827CCC >> 5];
-  *v6 &= ~(0x80000000 >> (byte_827CCC & 0x1F));
+  p_flagsRoom = &pG->Flags_ROOM_0_174[(uint8_t)byte_827CB8 >> 5];
+  *p_flagsRoom &= ~(0x80000000 >> (byte_827CB8 & 0x1F));
+  p_flagsRoom2 = &pG->Flags_ROOM_0_174[(uint8_t)byte_827CBC >> 5];
+  *p_flagsRoom2 &= ~(0x80000000 >> (byte_827CBC & 0x1F));
+  p_flagsRoom3 = &pG->Flags_ROOM_0_174[(uint8_t)byte_827CC0 >> 5];
+  *p_flagsRoom3 &= ~(0x80000000 >> (byte_827CC0 & 0x1F));
+  p_flagsRoom4 = &pG->Flags_ROOM_0_174[(uint8_t)byte_827CC4 >> 5];
+  *p_flagsRoom4 &= ~(0x80000000 >> (byte_827CC4 & 0x1F));
+  p_flagsRoom5 = &pG->Flags_ROOM_0_174[(uint8_t)byte_827CC8 >> 5];
+  *p_flagsRoom5 &= ~(0x80000000 >> (byte_827CC8 & 0x1F));
+  p_flagsRoom6 = &pG->Flags_ROOM_0_174[(uint8_t)byte_827CCC >> 5];
+  *p_flagsRoom6 &= ~(0x80000000 >> (byte_827CCC & 0x1F));
   CameraControl::CutCall(&CamCtrl, 5);
   SceSleep(1u);
   SceMesSet(
-    (unsigned __int8)byte_87D185,
+    (uint8_t)byte_87D185,
     0x30u,
     1,
     0x64,
@@ -474,7 +472,7 @@ void r108_execPuzzle()
   do
   {
     SceMesSet(
-      (unsigned __int8)byte_87D185 + 1,
+      (uint8_t)byte_87D185 + 1,
       0x2B0u,
       Selection,
       0x64,
@@ -497,7 +495,7 @@ void r108_execPuzzle()
         break;
     }
     v8 = 0;
-    while ( ((pG->Flags_ROOM_0_174[(unsigned __int8)byte_827CB4[v8] >> 5] & (0x80000000 >> (byte_827CB4[v8] & 0x1F))) == 0) == (byte_827CB6[v8] == 0) )
+    while ( ((pG->Flags_ROOM_0_174[(uint8_t)byte_827CB4[v8] >> 5] & (0x80000000 >> (byte_827CB4[v8] & 0x1F))) == 0) == (byte_827CB6[v8] == 0) )
     {
       v8 += 4;
       if ( v8 >= 0x1C )
@@ -513,7 +511,7 @@ void r108_execPuzzle()
   }
   while ( !v10 );
 LABEL_10:
-  *(float *)(*(_DWORD *)(dword_87D178 + 0xF4) + 0xA4) = 0.0;
+  *(float *)(*(uint32_t *)(dword_87D178 + 0xF4) + 0xA4) = 0.0;
   byte_87D184 = 0;
   for ( i = 0; i < 0x1C; i += 4 )
   {
@@ -524,15 +522,6 @@ LABEL_10:
   CameraControl::Comeback(&CamCtrl, 0);
   SceEventEnd(0);
 }
-// 827CB8: using guessed type char byte_827CB8;
-// 827CBC: using guessed type char byte_827CBC;
-// 827CC0: using guessed type char byte_827CC0;
-// 827CC4: using guessed type char byte_827CC4;
-// 827CC8: using guessed type char byte_827CC8;
-// 827CCC: using guessed type char byte_827CCC;
-// 87D178: using guessed type int dword_87D178;
-// 87D184: using guessed type char byte_87D184;
-// 87D185: using guessed type char byte_87D185;
 
 //======================================================================
 // r108_initPuzzle
@@ -540,28 +529,28 @@ LABEL_10:
 // 1.1.0 FO: 0x004D2980 | RVA: 0x004D3580 | VA: 0x008D3580 | code: same
 // called by: R108Init, R118Init
 //======================================================================
-void __cdecl r108_initPuzzle(int idx, int a2, int a3, char a4)
+void r108_initPuzzle(int idx, int idx2, int idx3, char a4)
 {
-  unsigned int i; // esi
-  cObjScr *ObjPtr; // eax
-  cObjScr *v6; // eax
-  cModel *v7; // eax
+  uint32_t i;
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  cModel *model;
 
   for ( i = 0; i < 0x1C; i += 4 )
     byte_827CB7[i] = EspPullCoreKind();
   ObjPtr = SmdGetObjPtr(idx);
   ObjPtr->be_flag_4 |= 0x20u;
   dword_87D178 = (int)ObjPtr;
-  dword_87D180 = (int)SmdGetObjPtr(a2);
-  v6 = SmdGetObjPtr(a3);
-  *(_DWORD *)(dword_87D180 + 4) |= 0x20u;
-  v6->be_flag_4 |= 0x20u;
-  dword_87D174 = (int)v6;
+  dword_87D180 = (int)SmdGetObjPtr(idx2);
+  scrObj = SmdGetObjPtr(idx3);
+  *(uint32_t *)(dword_87D180 + 4) |= 0x20u;
+  scrObj->be_flag_4 |= 0x20u;
+  dword_87D174 = (int)scrObj;
   byte_87D185 = a4;
   SceAtSetEnable(0x82u, 1);
-  v7 = SceAtItemModelPtr(0x82u);
-  if ( v7 )
-    v7->setNoSuspend(v7, 1);
+  model = SceAtItemModelPtr(0x82u);
+  if ( model )
+    model->setNoSuspend(model, 1);
   if ( (pG->Flags_SCENARIO_0_52CC[0] & SCF_R108_PUZZLE_CLEAR) != 0 )
   {
     *(float *)(dword_87D180 + 0x94) = *(float *)(dword_87D180 + 0x94) + 220.0;
@@ -577,10 +566,6 @@ void __cdecl r108_initPuzzle(int idx, int a2, int a3, char a4)
     SceAtDataSet_exec(0xAu, SCE_LEVEL_ANY, 0, r108_execPuzzle, 0, 1u);
   }
 }
-// 87D174: using guessed type int dword_87D174;
-// 87D178: using guessed type int dword_87D178;
-// 87D180: using guessed type int dword_87D180;
-// 87D185: using guessed type char byte_87D185;
 
 //======================================================================
 // r108_str_check
@@ -588,13 +573,13 @@ void __cdecl r108_initPuzzle(int idx, int a2, int a3, char a4)
 // 1.1.0 FO: 0x004D2AE0 | RVA: 0x004D36E0 | VA: 0x008D36E0 | code: same
 // address taken by: R108Init
 //======================================================================
-void __cdecl __noreturn r108_str_check()
+void r108_str_check()
 {
-  uint32_t v0; // edi
-  char v1; // bl
-  __int16 *v2; // esi
-  char v3; // al
-  char i; // [esp+Fh] [ebp-1h]
+  uint32_t v0;
+  char v1;
+  int16_t *v2;
+  char v3;
+  char i;
 
   for ( i = 0; ; i = 1 )
   {
@@ -606,14 +591,14 @@ void __cdecl __noreturn r108_str_check()
       {
         do
         {
-          v2 = (__int16 *)((char *)EmMgr.m_Array_4 + v0 * EmMgr.m_blockSize_C);
-          v3 = *((_BYTE *)v2 + 0x100);
-          if ( (unsigned __int8)v3 >= 0x10u
-            && (unsigned __int8)v3 <= 0x20u
+          v2 = (int16_t *)((char *)EmMgr.m_Array_4 + v0 * EmMgr.m_blockSize_C);
+          v3 = *((uint8_t *)v2 + 0x100);
+          if ( (uint8_t)v3 >= 0x10u
+            && (uint8_t)v3 <= 0x20u
             && cEm::checkStatus((cEm *)((char *)EmMgr.m_Array_4 + v0 * EmMgr.m_blockSize_C), EM_STATUS_ACTIVE)
             && v2[0x192] > 0
-            && (*((_DWORD *)v2 + 1) & 0x201) == 1
-            && (*(int (__thiscall **)(__int16 *))(*(_DWORD *)v2 + 0x2C))(v2)
+            && (*((uint32_t *)v2 + 1) & 0x201) == 1
+            && (*(int (__thiscall **)(int16_t *))(*(uint32_t *)v2 + 0x2C))(v2)
             && *((float *)v2 + 0xDE) < 900000000.0 )
           {
             v1 = 1;
@@ -645,7 +630,7 @@ LABEL_17:
 // 1.1.0 FO: 0x004D2BF0 | RVA: 0x004D37F0 | VA: 0x008D37F0 | code: same
 // address taken by: prologSt1
 //======================================================================
-void __cdecl R108Init()
+void R108Init()
 {
   pG->Flags_SYSTEM_0_54 &= ~SYS_SCISSOR_ON;
   g_R108_work = (R108_WORK_mb *)mem_calloc(8u, 0, 0, 1, 0xDu);
@@ -673,6 +658,4 @@ void dynInit_flt_87D188_plusPi_700B10()
 {
   flt_87D188 = flt_827CD4 + 3.141592741012573;
 }
-// 827CD4: using guessed type float flt_827CD4;
-// 87D188: using guessed type float flt_87D188;
 

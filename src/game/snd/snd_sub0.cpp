@@ -146,11 +146,11 @@ int Snd_dls_vol_tbl[128] = // EXE VA 0x00C2A3E8 (1.1.0: 0x00C2DC58) VERIFIED
 //======================================================================
 int Snd_pronounce_ck_unused()
 {
-  int v0; // esi
-  int v1; // esi
+  int sndSePronounceCkAllRet;
+  int v1;
 
-  v0 = Snd_se_pronounce_ck_all();
-  v1 = Snd_seq_pronounce_ck_type(3u) | v0;
+  sndSePronounceCkAllRet = Snd_se_pronounce_ck_all();
+  v1 = Snd_seq_pronounce_ck_type(3u) | sndSePronounceCkAllRet;
   return v1 | Snd_str_pronounce_ck_type(3u);
 }
 
@@ -174,14 +174,14 @@ int Snd_soft_reset_req()
 //======================================================================
 int Snd_soft_reset_ck()
 {
-  int v0; // esi
-  int v1; // esi
-  int result; // eax
+  int sndSePronounceCkAllRet;
+  int v1;
+  int result;
 
   if ( (Snd_ctrl_work.reset_flag_22 & 0x10) == 0 )
     return Snd_ctrl_work.reset_flag_22;
-  v0 = Snd_se_pronounce_ck_all();
-  v1 = Snd_seq_pronounce_ck_type(3u) | v0;
+  sndSePronounceCkAllRet = Snd_se_pronounce_ck_all();
+  v1 = Snd_seq_pronounce_ck_type(3u) | sndSePronounceCkAllRet;
   result = v1 | Snd_str_pronounce_ck_type(3u);
   if ( !result )
     Snd_ctrl_work.reset_flag_22 = 0;
@@ -219,7 +219,7 @@ void Snd_reset_vol_all()
 // 1.1.0 FO: 0x0057DBE0 | RVA: 0x0057E7E0 | VA: 0x0097E7E0 | code: same
 // called by: SndDriverInit, SndSetMasterVol, SndSubScreenExit, SndSubScreenInit, SndSystemReset
 //======================================================================
-void __cdecl Snd_set_system_vol(char flg, __int16 vol)
+void Snd_set_system_vol(char flg, int16_t vol)
 {
   if ( (flg & 1) != 0 )
     Snd_ctrl_work.vol_mas_bgm_40 = vol << 8;
@@ -241,11 +241,11 @@ void __cdecl Snd_set_system_vol(char flg, __int16 vol)
 // 1.1.0 FO: 0x0057DC50 | RVA: 0x0057E850 | VA: 0x0097E850 | code: same
 // called by: SndGetMasterVol
 //======================================================================
-int __cdecl Snd_get_system_vol(__int16 flg)
+int Snd_get_system_vol(int16_t flg)
 {
-  int16_t vol_str_se_4A; // [esp+0h] [ebp-4h]
+  int16_t vol_str_se;
 
-  vol_str_se_4A = 0;
+  vol_str_se = 0;
   switch ( flg )
   {
     case 1:
@@ -259,10 +259,10 @@ int __cdecl Snd_get_system_vol(__int16 flg)
     case 0x10:
       return Snd_ctrl_work.vol_str_bgm_48 >> 8;
     case 0x20:
-      vol_str_se_4A = Snd_ctrl_work.vol_str_se_4A;
+      vol_str_se = Snd_ctrl_work.vol_str_se_4A;
       break;
   }
-  return vol_str_se_4A >> 8;
+  return vol_str_se >> 8;
 }
 
 //======================================================================
@@ -271,9 +271,9 @@ int __cdecl Snd_get_system_vol(__int16 flg)
 // 1.1.0 FO: 0x0057DD30 | RVA: 0x0057E930 | VA: 0x0097E930 | code: same
 // called by: Snd_axv_work_calc_ax_vol, Snd_seq_work_calc_ax_vol, Snd_str_work_calc_ax_vol, axv_work_update, axv_work_update_aux, axv_work_update_vol_pan, iss_ax_set_aux, iss_new_voice_work
 //======================================================================
-int __cdecl Snd_vol_syn_to_ax(int a1)
+int Snd_vol_syn_to_ax(int a1)
 {
-  int result; // eax
+  int result;
 
   result = (int)((double)Snd_dls_vol_tbl[a1] * 0.5859375);
   if ( result >= 0 )
@@ -289,9 +289,9 @@ int __cdecl Snd_vol_syn_to_ax(int a1)
 // 1.1.0 FO: 0x0057DD70 | RVA: 0x0057E970 | VA: 0x0097E970 | code: same
 // called by: Snd_iss_get_sit_vol, get_dls_vol_pan, iss_ax_set_vol
 //======================================================================
-unsigned int __cdecl Snd_vol_ax_to_syn(signed int a1)
+uint32_t Snd_vol_ax_to_syn(int a1)
 {
-  unsigned int result; // eax
+  uint32_t result;
 
   if ( a1 <= (int)0xFFFFFC78 )
     return 0;
@@ -310,10 +310,10 @@ unsigned int __cdecl Snd_vol_ax_to_syn(signed int a1)
 // 1.1.0 FO: 0x0057DDB0 | RVA: 0x0057E9B0 | VA: 0x0097E9B0 | code: same
 // called by: SndSoftReset, SndWatcher, noxref_56D7D0
 //======================================================================
-uint8_t __cdecl Snd_rnd()
+uint8_t Snd_rnd()
 {
-  uint8_t result; // al
-  signed __int16 v1; // [esp+8h] [ebp-4h]
+  uint8_t result;
+  int16_t v1;
 
   result = 3 * LOBYTE(Snd_ctrl_work.random_20) + HIBYTE(Snd_ctrl_work.random_20);
   HIBYTE(v1) = result;
@@ -331,14 +331,14 @@ uint8_t __cdecl Snd_rnd()
 // 1.1.0 FO: 0x0057DE10 | RVA: 0x0057EA10 | VA: 0x0097EA10 | code: same
 // called by: Snd_req_work_copy_para
 //======================================================================
-int16_t __cdecl Snd_get_rnd_pitch(SND_SIT *a1)
+int16_t Snd_get_rnd_pitch(SND_SIT *a1)
 {
-  __int16 pitch_l; // cx
-  __int16 pitch_h; // ax
-  int16_t result; // ax
-  __int16 v4; // si
-  unsigned __int8 v5; // dl
-  signed __int16 v6; // [esp+Ch] [ebp+8h]
+  int16_t pitch_l;
+  int16_t pitch_h;
+  int16_t result;
+  int16_t v4;
+  uint8_t v5;
+  int16_t v6;
 
   pitch_l = a1->pitch_l;
   pitch_h = a1->pitch_h;
@@ -353,7 +353,7 @@ int16_t __cdecl Snd_get_rnd_pitch(SND_SIT *a1)
     v5 = 3 * LOBYTE(Snd_ctrl_work.random_20) + HIBYTE(Snd_ctrl_work.random_20);
     LOBYTE(v6) = 3 * LOBYTE(Snd_ctrl_work.random_20);
     HIBYTE(v6) = v5;
-    if ( (__int16)(pitch_h - pitch_l) > 0x10 )
+    if ( (int16_t)(pitch_h - pitch_l) > 0x10 )
     {
       if ( Snd_ctrl_work.random_20 == v6 )
         ++Snd_ctrl_work.random_20;

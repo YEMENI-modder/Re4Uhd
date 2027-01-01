@@ -19,13 +19,14 @@ void (__cdecl *ObjMissile_R0_move_tbl[5])(cObjMissile *pObj) = // EXE VA 0x00C17
 // FO: 0x00330900 | RVA: 0x00331500 | VA: 0x00731500 | address: VERIFIED
 // 1.1.0 FO: 0x003317F0 | RVA: 0x003323F0 | VA: 0x007323F0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cObjMissile::move(cObjMissile *this)
+void cObjMissile::move(cObjMissile *this)
 {
-  cEm *pEm_oya_338; // eax
+  cEm *pEm_oya;
 
-  pEm_oya_338 = this->pEm_oya_338;
-  if ( pEm_oya_338 && ((pEm_oya_338->be_flag_4 & 0x201) != 1 || pEm_oya_338->hp_324 <= 0) )
+  pEm_oya = this->pEm_oya_338;
+  if ( pEm_oya && ((pEm_oya->be_flag_4 & 0x201) != 1 || pEm_oya->hp_324 <= 0) )
   {
     if ( this->pHit_350 )
     {
@@ -46,7 +47,7 @@ void __thiscall cObjMissile::move(cObjMissile *this)
 // 1.1.0 FO: 0x00331870 | RVA: 0x00332470 | VA: 0x00732470 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl objMissile_R0_Set(cObjMissile *pObj)
+void objMissile_R0_Set(cObjMissile *pObj)
 {
   pObj->matUpdate(pObj);
 }
@@ -57,25 +58,25 @@ void __cdecl objMissile_R0_Set(cObjMissile *pObj)
 // 1.1.0 FO: 0x00331890 | RVA: 0x00332490 | VA: 0x00732490 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl objMissile_R0_Parent(cObjMissile *pObj)
+void objMissile_R0_Parent(cObjMissile *pObj)
 {
-  cEm *pEm_oya_338; // ebx
-  float *v2; // edi
-  cParts *PartsPtr; // eax
-  Vec src; // [esp+Ch] [ebp-58h] BYREF
-  Vec unit; // [esp+18h] [ebp-4Ch] BYREF
-  Vec v6; // [esp+24h] [ebp-40h] BYREF
-  float ab[3][4]; // [esp+30h] [ebp-34h] BYREF
+  cEm *pEm_oya;
+  float *mat;
+  cParts *PartsPtr;
+  Vec src;
+  Vec unit;
+  Vec vec2;
+  float ab[3][4];
 
-  pEm_oya_338 = pObj->pEm_oya_338;
-  v2 = pObj->mat_C[0];
+  pEm_oya = pObj->pEm_oya_338;
+  mat = pObj->mat_C[0];
   RotMatrix(pObj->mat_C, &pObj->ang_A0);
   TransMatrix(pObj->mat_C, &pObj->pos_94);
   ScaleMatrix(pObj->mat_C, &pObj->scale_AC);
-  if ( pEm_oya_338 && pEm_oya_338->childParts_F4 )
+  if ( pEm_oya && pEm_oya->childParts_F4 )
   {
-    PartsPtr = cModel::getPartsPtr(pEm_oya_338, pObj->oya_parts_33C);
-    PSMTXConcat(PartsPtr->mat_C, (const float (*)[4])v2, ab);
+    PartsPtr = cModel::getPartsPtr(pEm_oya, pObj->oya_parts_33C);
+    PSMTXConcat(PartsPtr->mat_C, (const float (*)[4])mat, ab);
     if ( !pObj->scale_mode_340 )
     {
       src.x = ab[0][0];
@@ -84,29 +85,29 @@ void __cdecl objMissile_R0_Parent(cObjMissile *pObj)
       unit.x = ab[0][1];
       unit.y = ab[1][1];
       unit.z = ab[2][1];
-      v6.x = ab[0][2];
-      v6.y = ab[1][2];
-      v6.z = ab[2][2];
+      vec2.x = ab[0][2];
+      vec2.y = ab[1][2];
+      vec2.z = ab[2][2];
       if ( 0.0 == ab[0][0] && 0.0 == ab[1][0] && 0.0 == ab[2][0] )
         src.x = 1.0;
       PSVECNormalize(&src, &src);
       if ( 0.0 == unit.x && 0.0 == unit.y && 0.0 == unit.z )
         unit.y = 1.0;
       PSVECNormalize(&unit, &unit);
-      if ( 0.0 != v6.x || 0.0 != v6.y )
+      if ( 0.0 != vec2.x || 0.0 != vec2.y )
         goto LABEL_18;
-      if ( 0.0 == v6.z )
-        v6.z = 1.0;
-      if ( 0.0 == v6.z )
+      if ( 0.0 == vec2.z )
+        vec2.z = 1.0;
+      if ( 0.0 == vec2.z )
       {
-        v6.z = 0.0;
-        v6.y = 0.0;
-        v6.x = 0.0;
+        vec2.z = 0.0;
+        vec2.y = 0.0;
+        vec2.x = 0.0;
       }
       else
       {
 LABEL_18:
-        PSVECNormalize(&v6, &v6);
+        PSVECNormalize(&vec2, &vec2);
       }
       ab[0][0] = src.x;
       ab[1][0] = src.y;
@@ -114,11 +115,11 @@ LABEL_18:
       ab[0][1] = unit.x;
       ab[1][1] = unit.y;
       ab[2][1] = unit.z;
-      ab[0][2] = v6.x;
-      ab[1][2] = v6.y;
-      ab[2][2] = v6.z;
+      ab[0][2] = vec2.x;
+      ab[1][2] = vec2.y;
+      ab[2][2] = vec2.z;
     }
-    PSMTXCopy(ab, (float (*)[4])v2);
+    PSMTXCopy(ab, (float (*)[4])mat);
   }
   if ( pObj->Motion_1D8.fcvDataPtr_0 )
   {
@@ -138,16 +139,16 @@ LABEL_18:
 // 1.1.0 FO: 0x00331B90 | RVA: 0x00332790 | VA: 0x00732790 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl objMissile_R0_FireWait(cObjMissile *pObj)
+void objMissile_R0_FireWait(cObjMissile *pObj)
 {
-  cEm *pEm_oya_338; // ebx
-  cParts *PartsPtr; // eax
-  Vec src; // [esp+Ch] [ebp-58h] BYREF
-  Vec unit; // [esp+18h] [ebp-4Ch] BYREF
-  Vec v5; // [esp+24h] [ebp-40h] BYREF
-  float ab[3][4]; // [esp+30h] [ebp-34h] BYREF
+  cEm *pEm_oya;
+  cParts *PartsPtr;
+  Vec src;
+  Vec unit;
+  Vec vec2;
+  float ab[3][4];
 
-  pEm_oya_338 = pObj->pEm_oya_338;
+  pEm_oya = pObj->pEm_oya_338;
   if ( pObj->r_no_2_FE )
   {
     if ( pObj->r_no_2_FE != 1 )
@@ -162,16 +163,16 @@ void __cdecl objMissile_R0_FireWait(cObjMissile *pObj)
     ++pObj->r_no_2_FE;
   }
   if ( pObj->Timer_330 <= 0.0 )
-    *(_DWORD *)&pObj->r_no_0_FC = 3;
+    *(uint32_t *)&pObj->r_no_0_FC = 3;
   else
     pObj->Timer_330 = pObj->Timer_330 - pG->deltaTime_70;
 LABEL_10:
   RotMatrix(pObj->mat_C, &pObj->ang_A0);
   TransMatrix(pObj->mat_C, &pObj->pos_94);
   ScaleMatrix(pObj->mat_C, &pObj->scale_AC);
-  if ( pEm_oya_338 && pEm_oya_338->childParts_F4 )
+  if ( pEm_oya && pEm_oya->childParts_F4 )
   {
-    PartsPtr = cModel::getPartsPtr(pEm_oya_338, pObj->oya_parts_33C);
+    PartsPtr = cModel::getPartsPtr(pEm_oya, pObj->oya_parts_33C);
     PSMTXConcat(PartsPtr->mat_C, pObj->mat_C, ab);
     if ( !pObj->scale_mode_340 )
     {
@@ -181,29 +182,29 @@ LABEL_10:
       unit.x = ab[0][1];
       unit.y = ab[1][1];
       unit.z = ab[2][1];
-      v5.x = ab[0][2];
-      v5.y = ab[1][2];
-      v5.z = ab[2][2];
+      vec2.x = ab[0][2];
+      vec2.y = ab[1][2];
+      vec2.z = ab[2][2];
       if ( 0.0 == ab[0][0] && 0.0 == ab[1][0] && 0.0 == ab[2][0] )
         src.x = 1.0;
       PSVECNormalize(&src, &src);
       if ( 0.0 == unit.x && 0.0 == unit.y && 0.0 == unit.z )
         unit.y = 1.0;
       PSVECNormalize(&unit, &unit);
-      if ( 0.0 != v5.x || 0.0 != v5.y )
+      if ( 0.0 != vec2.x || 0.0 != vec2.y )
         goto LABEL_27;
-      if ( 0.0 == v5.z )
-        v5.z = 1.0;
-      if ( 0.0 == v5.z )
+      if ( 0.0 == vec2.z )
+        vec2.z = 1.0;
+      if ( 0.0 == vec2.z )
       {
-        v5.z = 0.0;
-        v5.y = 0.0;
-        v5.x = 0.0;
+        vec2.z = 0.0;
+        vec2.y = 0.0;
+        vec2.x = 0.0;
       }
       else
       {
 LABEL_27:
-        PSVECNormalize(&v5, &v5);
+        PSVECNormalize(&vec2, &vec2);
       }
       ab[0][0] = src.x;
       ab[1][0] = src.y;
@@ -211,9 +212,9 @@ LABEL_27:
       ab[0][1] = unit.x;
       ab[1][1] = unit.y;
       ab[2][1] = unit.z;
-      ab[0][2] = v5.x;
-      ab[1][2] = v5.y;
-      ab[2][2] = v5.z;
+      ab[0][2] = vec2.x;
+      ab[1][2] = vec2.y;
+      ab[2][2] = vec2.z;
     }
     PSMTXCopy(ab, pObj->mat_C);
   }
@@ -235,7 +236,7 @@ LABEL_27:
 // 1.1.0 FO: 0x00331F40 | RVA: 0x00332B40 | VA: 0x00732B40 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl objMissile_R0_Lost(cObjMissile *pObj)
+void objMissile_R0_Lost(cObjMissile *pObj)
 {
   pObj->be_flag_4 &= ~2u;
   if ( pObj->pHit_350 )
@@ -251,13 +252,14 @@ void __cdecl objMissile_R0_Lost(cObjMissile *pObj)
 // FO: 0x003310A0 | RVA: 0x00331CA0 | VA: 0x00731CA0 | address: VERIFIED
 // 1.1.0 FO: 0x00331F90 | RVA: 0x00332B90 | VA: 0x00732B90 | code: same
 // called by: em3aRocketFire, em3a_R0_Init, em3dRocketFire, em3d_R0_Init
+// call: __thiscall
 //======================================================================
-void __thiscall cObjMissile::setParent(cObjMissile *this, cEm *pEm, uint32_t oya_parts, uint32_t mode)
+void cObjMissile::setParent(cObjMissile *this, cEm *pEm, uint32_t oya_parts, uint32_t mode)
 {
   this->pEm_oya_338 = pEm;
   this->oya_parts_33C = oya_parts;
   this->scale_mode_340 = mode;
-  *(_DWORD *)&this->r_no_0_FC = 1;
+  *(uint32_t *)&this->r_no_0_FC = 1;
 }
 
 //======================================================================
@@ -265,8 +267,9 @@ void __thiscall cObjMissile::setParent(cObjMissile *this, cEm *pEm, uint32_t oya
 // FO: 0x003310E0 | RVA: 0x00331CE0 | VA: 0x00731CE0 | address: VERIFIED
 // 1.1.0 FO: 0x00331FD0 | RVA: 0x00332BD0 | VA: 0x00732BD0 | code: same
 // called by: em3aRocketFire, em3dRocketFire
+// call: __thiscall
 //======================================================================
-void __thiscall cObjMissile::setFire(cObjMissile *this, Vec *pTarget)
+void cObjMissile::setFire(cObjMissile *this, Vec *pTarget)
 {
   this->Target_ok_354 = 0;
   if ( pTarget )
@@ -274,7 +277,7 @@ void __thiscall cObjMissile::setFire(cObjMissile *this, Vec *pTarget)
     this->Target_344 = *pTarget;
     this->Target_ok_354 = 1;
   }
-  *(_DWORD *)&this->r_no_0_FC = 2;
+  *(uint32_t *)&this->r_no_0_FC = 2;
 }
 
 //======================================================================
@@ -282,13 +285,14 @@ void __thiscall cObjMissile::setFire(cObjMissile *this, Vec *pTarget)
 // FO: 0x00331140 | RVA: 0x00331D40 | VA: 0x00731D40 | address: VERIFIED
 // 1.1.0 FO: 0x00332030 | RVA: 0x00332C30 | VA: 0x00732C30 | code: same
 // called by: objMissile_R0_Fire
+// call: void __usercall objMissileBomb(cObjMissile *pObj@<esi>, Vec *pPos@<eax>)
 //======================================================================
-void __usercall objMissileBomb(cObjMissile *pObj@<esi>, Vec *pPos@<eax>)
+void objMissileBomb(cObjMissile *pObj, Vec *pPos)
 {
   if ( pObj->type_101 == 1 )
   {
     EstSet_0(0, 0xFFFFFFFF, pPos, 0, 2u, 5u, ESP_CORE_FLAG_NONE, 0, 0, 0);
-    PlWepHitCheck2(0, &pObj->pos_old_110, &pObj->pos_old_110, 0x13u, 3u, 2000.0);
+    PlWepHitCheck2(0, &pObj->pos_old_110, &pObj->pos_old_110, WEP_HAND_GRENADE, 3u, 2000.0);
   }
   else
   {
@@ -301,9 +305,9 @@ void __usercall objMissileBomb(cObjMissile *pObj@<esi>, Vec *pPos@<eax>)
     cEmMgr::destroy(&EmMgr, pObj->pHit_350);
     pObj->pHit_350 = 0;
   }
-  if ( pG->curRoomId_4FAC == 0x320 )
+  if ( pG->curRoomId_4FAC == ROOM_R320 )
     pG->Flags_ROOM_0_174[0] |= 0x80000000;
-  *(_DWORD *)&pObj->r_no_0_FC = 4;
+  *(uint32_t *)&pObj->r_no_0_FC = 4;
 }
 
 //======================================================================
@@ -312,22 +316,22 @@ void __usercall objMissileBomb(cObjMissile *pObj@<esi>, Vec *pPos@<eax>)
 // 1.1.0 FO: 0x00332130 | RVA: 0x00332D30 | VA: 0x00732D30 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl objMissile_R0_Fire(cObjMissile *pObj)
+void objMissile_R0_Fire(cObjMissile *pObj)
 {
-  float y; // ecx
-  float z; // edx
-  cEmHit *pHit_350; // eax
-  GLOBAL_WK *v4; // eax
-  Vec *p_Spd_358; // eax
-  double v6; // st7
-  cEmHit *v7; // ecx
-  float v8; // [esp+10h] [ebp-2Ch]
-  float v9; // [esp+10h] [ebp-2Ch]
-  float v10; // [esp+10h] [ebp-2Ch]
-  float v11; // [esp+10h] [ebp-2Ch]
-  Vec b; // [esp+14h] [ebp-28h] BYREF
-  Vec a; // [esp+20h] [ebp-1Ch] BYREF
-  Vec src; // [esp+2Ch] [ebp-10h] BYREF
+  float y;
+  float z;
+  cEmHit *pHit;
+  GLOBAL_WK *game;
+  Vec *p_Spd;
+  double v6;
+  cEmHit *pHit2;
+  float src2;
+  float sqrtfRet;
+  float atan2fRet;
+  float atan2fRet2;
+  Vec b;
+  Vec a;
+  Vec src;
 
   if ( !pObj->r_no_2_FE )
   {
@@ -340,30 +344,30 @@ void __cdecl objMissile_R0_Fire(cObjMissile *pObj)
     pObj->pos_old_110.y = y;
     pObj->pos_old_110.z = z;
     Matrix2AxisAngle(pObj->mat_C, &pObj->ang_A0);
-    pHit_350 = pObj->pHit_350;
-    if ( pHit_350 )
-      pHit_350->hp_324 = 1;
+    pHit = pObj->pHit_350;
+    if ( pHit )
+      pHit->hp_324 = 1;
     if ( pObj->Target_ok_354 )
     {
       PSVECSubtract(&pObj->Target_344, &pObj->pos_94, &src);
-      v8 = src.z * src.z + src.x * src.x;
-      v9 = SQRTF(v8);
-      v10 = atan2f(v9, src.y);
-      pObj->ang_A0.x = -v10;
-      v11 = atan2f(src.z, src.x);
-      pObj->ang_A0.y = v11;
+      src2 = src.z * src.z + src.x * src.x;
+      sqrtfRet = SQRTF(src2);
+      atan2fRet = atan2f(sqrtfRet, src.y);
+      pObj->ang_A0.x = -atan2fRet;
+      atan2fRet2 = atan2f(src.z, src.x);
+      pObj->ang_A0.y = atan2fRet2;
       pObj->ang_A0.z = 0.0;
       RotMatrix(pObj->mat_C, &pObj->ang_A0);
       TransMatrix(pObj->mat_C, &pObj->pos_94);
     }
     pObj->Timer_330 = 90.0;
-    v4 = pG;
+    game = pG;
     pObj->Timer_330 = 1.0 - pG->deltaTime_70 + 90.0;
     pObj->Timer2_334 = 3.0;
-    pObj->Timer2_334 = 1.0 - v4->deltaTime_70 + 3.0;
+    pObj->Timer2_334 = 1.0 - game->deltaTime_70 + 3.0;
     if ( pObj->type_101 == 1 )
     {
-      p_Spd_358 = &pObj->Spd_358;
+      p_Spd = &pObj->Spd_358;
       pObj->Spd_358.x = 0.0;
       pObj->Spd_358.y = 0.0;
       v6 = 150.0;
@@ -372,13 +376,13 @@ void __cdecl objMissile_R0_Fire(cObjMissile *pObj)
     {
       EstSet_0(pObj, 0xFFFFFFFF, 0, 0, 0x32u, 5u, ESP_CORE_FLAG_NONE, 0, pObj, 0);
       SndCall(6u, 2u, &pObj->pos_94, 0, 0, pObj);
-      p_Spd_358 = &pObj->Spd_358;
+      p_Spd = &pObj->Spd_358;
       pObj->Spd_358.x = 0.0;
       pObj->Spd_358.y = 0.0;
       v6 = 300.0;
     }
     pObj->Spd_358.z = v6;
-    PSMTXMultVecSR(pObj->mat_C, p_Spd_358, p_Spd_358);
+    PSMTXMultVecSR(pObj->mat_C, p_Spd, p_Spd);
     pObj->pEm_oya_338 = 0;
     ++pObj->r_no_2_FE;
   }
@@ -419,8 +423,8 @@ LABEL_25:
   {
     if ( !EmAtkLineHitCk(&pObj->pos_old_110, &pObj->pos_94, &a, &src, 0) )
     {
-      v7 = pObj->pHit_350;
-      if ( v7 && cEmHit::ckDmgWeapon(v7) )
+      pHit2 = pObj->pHit_350;
+      if ( pHit2 && cEmHit::ckDmgWeapon(pHit2) )
       {
         objMissileBomb(pObj, &pObj->pos_94);
         return;
@@ -446,7 +450,7 @@ LABEL_28:
   }
   cModel::partsWorldCalc(pObj);
   if ( pObj->Timer_330 <= 0.0 )
-    *(_DWORD *)&pObj->r_no_0_FC = 4;
+    *(uint32_t *)&pObj->r_no_0_FC = 4;
   else
     pObj->Timer_330 = pObj->Timer_330 - pG->deltaTime_70;
 }
@@ -457,88 +461,88 @@ LABEL_28:
 // 1.1.0 FO: 0x003326A0 | RVA: 0x003332A0 | VA: 0x007332A0 | code: same
 // called by: em3aRocketFire, em3a_R0_Init, em3dRocketFire, em3d_R0_Init
 //======================================================================
-cObjMissile *__cdecl SetHeliMissile(cModelData *bin, uint32_t tpl, Vec *pPos, Vec *pAng, uint8_t type)
+cObjMissile *SetHeliMissile(cModelData *bin, uint32_t tpl, Vec *pPos, Vec *pAng, uint8_t type)
 {
-  cObjMissile *v5; // eax
-  cObjMissile *v6; // esi
-  Vec *p_pos_94; // eax
-  float y; // ecx
-  float z; // edx
-  Vec *p_ang_A0; // edi
-  cEmHit *v12; // eax
-  Vec a4; // [esp+34h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+40h] [ebp-10h] BYREF
+  cObjMissile *objMissile;
+  cObjMissile *objMissile2;
+  Vec *p_pos;
+  float y;
+  float z;
+  Vec *p_ang;
+  cEmHit *emHit;
+  Vec vec2;
+  Vec vec3;
 
-  v5 = (cObjMissile *)cManager_cObj_::create(&ObjMgr, 0x38);
-  v6 = v5;
-  if ( !v5 )
+  objMissile = (cObjMissile *)cManager_cObj_::create(&ObjMgr, 0x38);
+  objMissile2 = objMissile;
+  if ( !objMissile )
     return 0;
-  if ( !cModel::modelInit(v5, bin, tpl) )
+  if ( !cModel::modelInit(objMissile, bin, tpl) )
   {
     cLog::err_nullsubver(0, 0, "SetLadder() failed.");
-    cObjMgr::destroy(&ObjMgr, v6);
+    cObjMgr::destroy(&ObjMgr, objMissile2);
     return 0;
   }
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 5000.0;
-  a5.y = 5000.0;
-  a5.z = 5000.0;
-  cLightInfo::init2(&v6->LightInfo_164, 0, 1, &a4, &a5, 2u);
-  cAtariInfo::init0(&v6->atari_2B4, 0.0, 1000.0, -700.0, 350.0, 700.0, 700.0, 1000.0, 0, 2u, 0);
-  v6->atari_2B4.m_flag_1A &= ~0x100u;
-  v6->atari_2B4.m_flag_1A &= ~0x200u;
-  p_pos_94 = &v6->pos_94;
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 5000.0;
+  vec3.y = 5000.0;
+  vec3.z = 5000.0;
+  cLightInfo::init2(&objMissile2->LightInfo_164, 0, 1, &vec2, &vec3, 2u);
+  cAtariInfo::init0(&objMissile2->atari_2B4, 0.0, 1000.0, -700.0, 350.0, 700.0, 700.0, 1000.0, 0, 2u, 0);
+  objMissile2->atari_2B4.m_flag_1A &= ~0x100u;
+  objMissile2->atari_2B4.m_flag_1A &= ~0x200u;
+  p_pos = &objMissile2->pos_94;
   if ( pPos )
   {
-    p_pos_94->x = pPos->x;
-    v6->pos_94.y = pPos->y;
-    v6->pos_94.z = pPos->z;
+    p_pos->x = pPos->x;
+    objMissile2->pos_94.y = pPos->y;
+    objMissile2->pos_94.z = pPos->z;
   }
   else
   {
-    p_pos_94->x = 0.0;
-    v6->pos_94.y = 0.0;
-    v6->pos_94.z = 0.0;
+    p_pos->x = 0.0;
+    objMissile2->pos_94.y = 0.0;
+    objMissile2->pos_94.z = 0.0;
   }
-  y = v6->pos_94.y;
-  v6->pos_old_110.x = p_pos_94->x;
-  z = v6->pos_94.z;
-  v6->pos_old_110.y = y;
-  v6->pos_old_110.z = z;
-  p_ang_A0 = &v6->ang_A0;
+  y = objMissile2->pos_94.y;
+  objMissile2->pos_old_110.x = p_pos->x;
+  z = objMissile2->pos_94.z;
+  objMissile2->pos_old_110.y = y;
+  objMissile2->pos_old_110.z = z;
+  p_ang = &objMissile2->ang_A0;
   if ( pAng )
   {
-    p_ang_A0->x = pAng->x;
-    v6->ang_A0.y = pAng->y;
-    v6->ang_A0.z = pAng->z;
+    p_ang->x = pAng->x;
+    objMissile2->ang_A0.y = pAng->y;
+    objMissile2->ang_A0.z = pAng->z;
   }
   else
   {
-    p_ang_A0->x = 0.0;
-    v6->ang_A0.y = 0.0;
-    v6->ang_A0.z = 0.0;
+    p_ang->x = 0.0;
+    objMissile2->ang_A0.y = 0.0;
+    objMissile2->ang_A0.z = 0.0;
   }
-  v6->type_101 = type;
-  v6->pHit_350 = 0;
-  if ( v6->type_101 == 1 )
+  objMissile2->type_101 = type;
+  objMissile2->pHit_350 = 0;
+  if ( objMissile2->type_101 == 1 )
   {
-    v12 = SetEmHit(
+    emHit = SetEmHit(
             (uint32_t)pG->pCore_48 + pG->pCore_48[8],
             (uint32_t)pG->pCore_48 + pG->pCore_48[9],
-            &v6->pos_94,
-            &v6->ang_A0,
+            &objMissile2->pos_94,
+            &objMissile2->ang_A0,
             1u);
-    v6->pHit_350 = v12;
-    if ( v12 )
+    objMissile2->pHit_350 = emHit;
+    if ( emHit )
     {
-      v12->hp_324 = 0;
-      YarareInitCube(v6->pHit_350, 0.0, -300.0, -300.0, 300.0, 600.0, 600.0, 1, 5u);
-      cEmHit::setParent(v6->pHit_350, (cEm *)v6, 0, 0);
+      emHit->hp_324 = 0;
+      YarareInitCube(objMissile2->pHit_350, 0.0, -300.0, -300.0, 300.0, 600.0, 600.0, 1, 5u);
+      cEmHit::setParent(objMissile2->pHit_350, (cEm *)objMissile2, 0, 0);
     }
   }
-  *(_DWORD *)&v6->r_no_0_FC = 0;
-  return v6;
+  *(uint32_t *)&objMissile2->r_no_0_FC = 0;
+  return objMissile2;
 }
 

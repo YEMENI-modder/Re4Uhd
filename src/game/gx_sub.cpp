@@ -16,7 +16,7 @@ float flt_859770; // weak | EXE VA 0x00C55EF0 (1.1.0: 0x00C59770) VERIFIED
 // 1.1.0 FO: 0x0023FF00 | RVA: 0x00240B00 | VA: 0x00640B00 | code: same
 // called by: em10_R1_TakeAway, systemRestartInit
 //======================================================================
-void __cdecl bio4_GXSetCopyClear(GXColor clear_clr, u32 clear_z)
+void bio4_GXSetCopyClear(GXColor clear_clr, u32 clear_z)
 {
   pG->Flags_STATUS_1_5020[0] |= STA_SET_BG_COLOR;
   g_sysBgColor = clear_clr;
@@ -29,13 +29,13 @@ void __cdecl bio4_GXSetCopyClear(GXColor clear_clr, u32 clear_z)
 // 1.1.0 FO: 0x0023FF40 | RVA: 0x00240B40 | VA: 0x00640B40 | code: same
 // called by: Render
 //======================================================================
-void __cdecl bio4_AddBgColor()
+void bio4_AddBgColor()
 {
-  cLightEnv *EnvPtr; // eax
-  GXColor v1; // esi
-  GXColor amb_color; // [esp+20h] [ebp-78h]
-  float m[4][4]; // [esp+24h] [ebp-74h] BYREF
-  float v4[3][4]; // [esp+64h] [ebp-34h] BYREF
+  cLightEnv *EnvPtr;
+  GXColor v1;
+  GXColor amb_color;
+  float m[4][4];
+  float mtx2[3][4];
 
   GXSetFog((GXFogType)0, 0.0, 0.0, ZNEAR, ZFAR, 0);
   GXSetColorUpdate(1);
@@ -44,8 +44,8 @@ void __cdecl bio4_AddBgColor()
   GXSetZMode(1, (GXCompare)7, 1);
   C_MTXOrtho(m, 0.0, 448.0, 0.0, 512.0, 0.0, 1.0);
   GXSetProjection(m, (GXProjectionType)1);
-  PSMTXIdentity(v4);
-  GXLoadPosMtxImm(v4, 0);
+  PSMTXIdentity(mtx2);
+  GXLoadPosMtxImm(mtx2, 0);
   GXSetCurrentMtx(0);
   GXSetNumTevStages(1u);
   GXSetNumChans(1u);
@@ -61,7 +61,7 @@ void __cdecl bio4_AddBgColor()
     amb_color = EnvPtr->Fog_8.Color_C;
     if ( !EnvPtr->Fog_8.Type_0 )
     {
-      *(_WORD *)&amb_color.g = 0;
+      *(uint16_t *)&amb_color.g = 0;
       amb_color.r = 0;
     }
     amb_color.a = 0;
@@ -98,7 +98,6 @@ void __cdecl bio4_AddBgColor()
   GXSetAlphaUpdate(0);
   cLightMgr::setFog(&LightMgr);
 }
-// 806978: using guessed type float TEST_Z_546;
 
 //======================================================================
 // dynInit_flt_859770_plusPi_6FD970
@@ -111,6 +110,4 @@ void dynInit_flt_859770_plusPi_6FD970()
 {
   flt_859770 = flt_806980 + 3.141592741012573;
 }
-// 806980: using guessed type float flt_806980;
-// 859770: using guessed type float flt_859770;
 

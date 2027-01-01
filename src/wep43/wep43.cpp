@@ -21,18 +21,18 @@ void epilogPl_wep43()
 // 1.1.0 FO: 0x0050B670 | RVA: 0x0050C270 | VA: 0x0090C270 | code: same
 // address taken by: prologPl_wep43
 //======================================================================
-void __cdecl Wep43_init(cPlayer *pEm)
+void Wep43_init(cPlayer *pEm)
 {
-  cObjWep *Back; // eax
-  cObjWep *v2; // esi
+  cObjWep *Back;
+  cObjWep *wepObj;
 
   Back = (cObjWep *)cManager_cObj_::createBack(&ObjMgr, 0x21);
-  v2 = Back;
+  wepObj = Back;
   if ( Back )
   {
     pEm->Wep_7D8->m_pWep_34 = Back;
     Back->init(Back, pEm);
-    v2->setMotion(v2, pEm);
+    wepObj->setMotion(wepObj, pEm);
     EspDataLoad((uint32_t)pG->pWep_44 + pG->pWep_44[4], 0x39u, ESP_DATALOAD_MULTI_ERROR);
   }
   else

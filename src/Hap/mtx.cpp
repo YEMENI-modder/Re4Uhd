@@ -10,7 +10,7 @@
 // 1.1.0 FO: 0x00571660 | RVA: 0x00572260 | VA: 0x00972260 | code: same
 // called by: Calc, CamStick2World, CameraPushObject::move, CameraQuasiFPS::calcBaseMatrix, CameraQuasiFPS::init, CameraQuasiFPS::setPlayerLocation, CameraScope::move, CameraSmooth::move (+112 more)
 //======================================================================
-void __cdecl PSMTXCopy(const Mtx src, Mtx dst)
+void PSMTXCopy(const Mtx src, Mtx dst)
 {
   if ( src != dst )
   {
@@ -35,7 +35,7 @@ void __cdecl PSMTXCopy(const Mtx src, Mtx dst)
 // 1.1.0 FO: 0x005716D0 | RVA: 0x005722D0 | VA: 0x009722D0 | code: same
 // called by: CameraControl::r0_Free, CameraPushObject::move, CameraQuasiFPS::calcBaseMatrix, ClearZbuf, DrawFootShadow, DrawOTag, DrawTexture, Draw_cinesco (+122 more)
 //======================================================================
-void __cdecl PSMTXIdentity(Mtx m)
+void PSMTXIdentity(Mtx m)
 {
   (*m)[0] = 1.0;
   (*m)[1] = 0.0;
@@ -57,12 +57,12 @@ void __cdecl PSMTXIdentity(Mtx m)
 // 1.1.0 FO: 0x00571710 | RVA: 0x00572310 | VA: 0x00972310 | code: same
 // called by: At_em_sphere_rect_ck, CalcVel, CamStick2Model, CamSubStick2Model, CameraAttachedToMotion::move, CameraBinocular::CameraBinocular, CameraControl::r0_RailBehind, CameraGetRoll (+191 more)
 //======================================================================
-int __cdecl PSMTXInverse(const Mtx src, Mtx inv)
+int PSMTXInverse(const Mtx src, Mtx inv)
 {
-  float *v2; // edx
-  float v4; // [esp+4h] [ebp-38h]
-  float v5; // [esp+4h] [ebp-38h]
-  float srca[3][4]; // [esp+8h] [ebp-34h] BYREF
+  float *v2;
+  float v4;
+  float v5;
+  float srca[3][4];
 
   v2 = srca[0];
   if ( src != inv )
@@ -99,10 +99,10 @@ int __cdecl PSMTXInverse(const Mtx src, Mtx inv)
 // 1.1.0 FO: 0x00571D60 | RVA: 0x00572960 | VA: 0x00972960 | code: same
 // called by: EprintfDrawing, Esp08_Trans, Esp08_TransShimmer, Esp0f_Trans, Esp12_Trans, Esp16_Trans, Esp18_Trans, EspCommonTrans (+15 more)
 //======================================================================
-void __cdecl PSMTXTranspose(const Mtx src, Mtx xPose)
+void PSMTXTranspose(const Mtx src, Mtx xPose)
 {
-  float *v2; // eax
-  float v3[12]; // [esp+0h] [ebp-34h] BYREF
+  float *v2;
+  float v3[12];
 
   v2 = v3;
   if ( src != xPose )
@@ -129,34 +129,34 @@ void __cdecl PSMTXTranspose(const Mtx src, Mtx xPose)
 // 1.1.0 FO: 0x00571E00 | RVA: 0x00572A00 | VA: 0x00972A00 | code: same
 // called by: MotionHokan, MotionMove, cModel::matBlend, cObj12::move, obj00SetOya, obj18SetOya, obj1d_R1_Parent
 //======================================================================
-void __cdecl PSMTXQuat(Mtx m, const Quaternion *q)
+void PSMTXQuat(Mtx m, const Quaternion *q)
 {
-  double v3; // st7
-  double v4; // st7
-  float v5; // [esp+0h] [ebp-20h]
-  float v6; // [esp+4h] [ebp-1Ch]
-  float v7; // [esp+8h] [ebp-18h]
-  float v8; // [esp+Ch] [ebp-14h]
-  float v9; // [esp+10h] [ebp-10h]
-  float v10; // [esp+14h] [ebp-Ch]
-  float v11; // [esp+14h] [ebp-Ch]
-  float v12; // [esp+18h] [ebp-8h]
-  float v13; // [esp+18h] [ebp-8h]
-  float v14; // [esp+1Ch] [ebp-4h]
-  float qa; // [esp+2Ch] [ebp+Ch]
-  float qb; // [esp+2Ch] [ebp+Ch]
-  float qc; // [esp+2Ch] [ebp+Ch]
+  double qa2;
+  double qb2;
+  float v5;
+  float v6;
+  float v7;
+  float v8;
+  float v9;
+  float v10;
+  float v11;
+  float v12;
+  float v13;
+  float v14;
+  float qa;
+  float qb;
+  float qc;
 
   qa = 2.0 / (q->y * q->y + q->x * q->x + q->z * q->z + q->w * q->w);
-  v3 = qa;
+  qa2 = qa;
   qb = q->x * qa;
-  v12 = v3 * q->y;
-  v10 = v3 * q->z;
-  v4 = qb;
+  v12 = qa2 * q->y;
+  v10 = qa2 * q->z;
+  qb2 = qb;
   v14 = q->w * qb;
   qc = q->w * v12;
   v8 = q->w * v10;
-  v6 = v4 * q->x;
+  v6 = qb2 * q->x;
   v9 = q->x * v12;
   v7 = q->x * v10;
   v13 = v12 * q->y;
@@ -182,21 +182,21 @@ void __cdecl PSMTXQuat(Mtx m, const Quaternion *q)
 // 1.1.0 FO: 0x00571F80 | RVA: 0x00572B80 | VA: 0x00972B80 | code: same
 // called by: nobody found
 //======================================================================
-float *__cdecl PSMTXReflect(float *a1, Vec *a, Vec *b)
+float *PSMTXReflect(float *a1, Vec *a, Vec *b)
 {
-  double v4; // st7
-  double v5; // st7
-  float v8; // [esp+4h] [ebp-Ch]
-  float v9; // [esp+8h] [ebp-8h]
-  float v10; // [esp+Ch] [ebp-4h]
-  float ba; // [esp+20h] [ebp+10h]
+  double v4;
+  double pSVECDotProductRet;
+  float v8;
+  float v9;
+  float v10;
+  float ba;
 
   v4 = b->x * -2.0;
   ba = b->y * v4;
   v10 = v4 * b->z;
   v8 = -2.0 * b->y * b->z;
-  v5 = PSVECDotProduct(a, b);
-  v9 = v5 * 2.0;
+  pSVECDotProductRet = PSVECDotProduct(a, b);
+  v9 = pSVECDotProductRet * 2.0;
   *a1 = 1.0 - b->x * 2.0 * b->x;
   a1[1] = ba;
   a1[2] = v10;
@@ -218,56 +218,56 @@ float *__cdecl PSMTXReflect(float *a1, Vec *a, Vec *b)
 // 1.1.0 FO: 0x00572070 | RVA: 0x00572C70 | VA: 0x00972C70 | code: same
 // called by: CameraSetOrientationRoll, DrawFootShadow, InverseKinematics, MtxRotAxisPosRad, PenClothMove, PenClothMove2, PenClothMove3, PenClothMove4 (+27 more)
 //======================================================================
-void __cdecl PSMTXRotAxisRad(Mtx m, const Vec *axis, float rad)
+void PSMTXRotAxisRad(Mtx m, const Vec *axis, float rad)
 {
-  double x; // st7
-  double v4; // st5
-  double v5; // st6
-  double y; // st3
-  double z; // st2
-  double v8; // st1
-  double v9; // st3
-  double v10; // st7
-  double v11; // [esp+0h] [ebp-2Ch]
-  float v12; // [esp+4h] [ebp-28h]
-  float sinA; // [esp+8h] [ebp-24h]
-  float v14[2]; // [esp+Ch] [ebp-20h]
-  float invCosA; // [esp+10h] [ebp-1Ch]
-  double v16; // [esp+14h] [ebp-18h]
-  float v17; // [esp+18h] [ebp-14h]
-  float cosA; // [esp+18h] [ebp-14h]
-  Vec unit; // [esp+1Ch] [ebp-10h] BYREF
+  double x;
+  double invCosA2;
+  double cosA2;
+  double y;
+  double z;
+  double v8;
+  double v9;
+  double v10;
+  double v11;
+  float v12;
+  float sinA;
+  float v14[2];
+  float invCosA;
+  double v16;
+  float sinRet;
+  float cosA;
+  Vec unit;
 
-  v17 = sin(rad);
-  sinA = v17;
+  sinRet = sin(rad);
+  sinA = sinRet;
   cosA = cos(rad);
   invCosA = 1.0 - cosA;
   PSVECNormalize(axis, &unit);
   x = unit.x;
   v12 = unit.x * unit.x;
-  v4 = invCosA;
-  v5 = cosA;
+  invCosA2 = invCosA;
+  cosA2 = cosA;
   (*m)[0] = v12 * invCosA + cosA;
   y = unit.y;
   *(double *)v14 = unit.y * (x * invCosA);
   z = unit.z;
   v8 = unit.z * sinA;
   (*m)[1] = *(double *)v14 - v8;
-  v11 = x * v4 * z;
+  v11 = x * invCosA2 * z;
   v16 = y * sinA;
   (*m)[2] = v16 + v11;
   (*m)[3] = 0.0;
   (*m)[4] = v8 + *(double *)v14;
   v14[1] = y * y;
-  (*m)[5] = v14[1] * v4 + v5;
-  v9 = y * v4 * z;
+  (*m)[5] = v14[1] * invCosA2 + cosA2;
+  v9 = y * invCosA2 * z;
   v10 = x * sinA;
   (*m)[6] = v9 - v10;
   (*m)[7] = 0.0;
   (*m)[8] = v11 - v16;
   (*m)[9] = v9 + v10;
   v14[1] = z * z;
-  (*m)[0xA] = v5 + v4 * v14[1];
+  (*m)[0xA] = cosA2 + invCosA2 * v14[1];
   (*m)[0xB] = 0.0;
 }
 
@@ -277,7 +277,7 @@ void __cdecl PSMTXRotAxisRad(Mtx m, const Vec *axis, float rad)
 // 1.1.0 FO: 0x005721C0 | RVA: 0x00572DC0 | VA: 0x00972DC0 | code: same
 // called by: PSMTXRotRad
 //======================================================================
-void __cdecl PSMTXRotTrig(Mtx m, char axis, float sinA, float cosA)
+void PSMTXRotTrig(Mtx m, char axis, float sinA, float cosA)
 {
   switch ( axis )
   {
@@ -337,10 +337,10 @@ void __cdecl PSMTXRotTrig(Mtx m, char axis, float sinA, float cosA)
 // 1.1.0 FO: 0x00572310 | RVA: 0x00572F10 | VA: 0x00972F10 | code: same
 // called by: At_em_sphere_rect_ck, CameraControl::r0_RailBehind, CameraQuasiFPS::calcOffset, CameraScope::move, DrawFootShadow, EmAtkLineHitCk, EmAtkLineHitCkSub, EmCatchPLSet (+210 more)
 //======================================================================
-void __cdecl PSMTXRotRad(Mtx m, char axis, float rad)
+void PSMTXRotRad(Mtx m, char axis, float rad)
 {
-  float cosA; // [esp+8h] [ebp-4h]
-  float rada; // [esp+1Ch] [ebp+10h]
+  float cosA;
+  float rada;
 
   cosA = cos(rad);
   rada = sin(rad);
@@ -353,7 +353,7 @@ void __cdecl PSMTXRotRad(Mtx m, char axis, float rad)
 // 1.1.0 FO: 0x00572360 | RVA: 0x00572F60 | VA: 0x00972F60 | code: same
 // called by: EprintfInit, Espgen42_TransSub, Espgen45_Move00, Espgen45_TransSub, GlobalIlluminationSetup, MessageFont::create, MotionMoveIK, RenderTexturedQuad (+15 more)
 //======================================================================
-void __cdecl PSMTXScale(Mtx m, float xS, float yS, float zS)
+void PSMTXScale(Mtx m, float xS, float yS, float zS)
 {
   (*m)[0] = xS;
   (*m)[1] = 0.0;
@@ -375,7 +375,7 @@ void __cdecl PSMTXScale(Mtx m, float xS, float yS, float zS)
 // 1.1.0 FO: 0x005723B0 | RVA: 0x00572FB0 | VA: 0x00972FB0 | code: same
 // called by: ScaleMatrixPost
 //======================================================================
-void __cdecl PSMTXScaleApply(const Mtx src, Mtx dst, float xS, float yS, float zS)
+void PSMTXScaleApply(const Mtx src, Mtx dst, float xS, float yS, float zS)
 {
   (*dst)[0] = (*src)[0] * xS;
   (*dst)[1] = (float)(*src)[1] * xS;
@@ -397,7 +397,7 @@ void __cdecl PSMTXScaleApply(const Mtx src, Mtx dst, float xS, float yS, float z
 // 1.1.0 FO: 0x00572450 | RVA: 0x00573050 | VA: 0x00973050 | code: same
 // called by: Espgen42_TransSub, Espgen45_TransSub, GlobalIlluminationSetup, MtxRotAxisPosRad, RenderTexturedQuad, RenderUISprite, WinMain, cModel::setPartsOffset (+9 more)
 //======================================================================
-void __cdecl PSMTXTrans(Mtx m, float xT, float yT, float zT)
+void PSMTXTrans(Mtx m, float xT, float yT, float zT)
 {
   (*m)[0] = 1.0;
   (*m)[1] = 0.0;
@@ -419,7 +419,7 @@ void __cdecl PSMTXTrans(Mtx m, float xT, float yT, float zT)
 // 1.1.0 FO: 0x005724A0 | RVA: 0x005730A0 | VA: 0x009730A0 | code: same
 // called by: Espgen45_Move00, SetSandWork, SetWaterWork, SetWaterWork45, idSysMove03
 //======================================================================
-void __cdecl PSMTXTransApply(const Mtx src, Mtx dst, float xT, float yT, float zT)
+void PSMTXTransApply(const Mtx src, Mtx dst, float xT, float yT, float zT)
 {
   if ( src != dst )
   {
@@ -444,20 +444,20 @@ void __cdecl PSMTXTransApply(const Mtx src, Mtx dst, float xT, float yT, float z
 // 1.1.0 FO: 0x00572520 | RVA: 0x00573120 | VA: 0x00973120 | code: same
 // called by: CamRenderPrev, CameraMove, ItemExamine::move, SelfShadowSetup, cSofdec::setCamera, make_comn_fit_light, make_comn_parallel_light, make_fix_light (+7 more)
 //======================================================================
-void __cdecl C_MTXLookAt(Mtx m, const Point3d *camPos, const Vec *camUp, const Point3d *target)
+void C_MTXLookAt(Mtx m, const Point3d *camPos, const Vec *camUp, const Point3d *target)
 {
-  double x; // st7
-  double y; // st6
-  double z; // st5
-  double v7; // st7
-  double v8; // st6
-  double v9; // st5
-  double v10; // st7
-  double v11; // st6
-  double v12; // st5
-  Vec v13; // [esp+Ch] [ebp-28h] BYREF
-  Vec axb; // [esp+18h] [ebp-1Ch] BYREF
-  Vec b; // [esp+24h] [ebp-10h] BYREF
+  double x;
+  double y;
+  double z;
+  double v7;
+  double v8;
+  double v9;
+  double v10;
+  double v11;
+  double v12;
+  Vec vec2;
+  Vec axb;
+  Vec b;
 
   b.x = camPos->x - target->x;
   b.y = camPos->y - target->y;
@@ -465,7 +465,7 @@ void __cdecl C_MTXLookAt(Mtx m, const Point3d *camPos, const Vec *camUp, const P
   PSVECNormalize(&b, &b);
   PSVECCrossProduct(camUp, &b, &axb);
   PSVECNormalize(&axb, &axb);
-  PSVECCrossProduct(&b, &axb, &v13);
+  PSVECCrossProduct(&b, &axb, &vec2);
   x = axb.x;
   (*m)[0] = axb.x;
   y = axb.y;
@@ -473,12 +473,12 @@ void __cdecl C_MTXLookAt(Mtx m, const Point3d *camPos, const Vec *camUp, const P
   z = axb.z;
   (*m)[2] = axb.z;
   (*m)[3] = -(z * camPos->z + y * camPos->y + x * camPos->x);
-  v7 = v13.x;
-  (*m)[4] = v13.x;
-  v8 = v13.y;
-  (*m)[5] = v13.y;
-  v9 = v13.z;
-  (*m)[6] = v13.z;
+  v7 = vec2.x;
+  (*m)[4] = vec2.x;
+  v8 = vec2.y;
+  (*m)[5] = vec2.y;
+  v9 = vec2.z;
+  (*m)[6] = vec2.z;
   (*m)[7] = -(v9 * camPos->z + v8 * camPos->y + v7 * camPos->x);
   v10 = b.x;
   (*m)[8] = b.x;
@@ -495,7 +495,7 @@ void __cdecl C_MTXLookAt(Mtx m, const Point3d *camPos, const Vec *camUp, const P
 // 1.1.0 FO: 0x00572930 | RVA: 0x00573530 | VA: 0x00973530 | code: same
 // called by: Esp08_TransShimmer, Esp0f_Trans, Esp18_Trans, EspCommonTransNega, EspCommonTransShimmer, Espgen42_TransSub, Espgen45_TransSub, IdNegativeTrans (+6 more)
 //======================================================================
-float *__cdecl C_MTXLightPerspective(
+float *C_MTXLightPerspective(
         Mtx m,
         float fovY,
         float aspect,
@@ -504,10 +504,10 @@ float *__cdecl C_MTXLightPerspective(
         float transS,
         float transT)
 {
-  float fovYa; // [esp+Ch] [ebp+Ch]
-  float fovYb; // [esp+Ch] [ebp+Ch]
-  float fovYc; // [esp+Ch] [ebp+Ch]
-  float fovYd; // [esp+Ch] [ebp+Ch]
+  float fovYa;
+  float fovYb;
+  float fovYc;
+  float fovYd;
 
   fovYa = fovY * 0.5;
   fovYb = fovYa * 0.01745329238474369;
@@ -534,13 +534,13 @@ float *__cdecl C_MTXLightPerspective(
 // 1.1.0 FO: 0x005729D0 | RVA: 0x005735D0 | VA: 0x009735D0 | code: same
 // called by: Esp09_HideCheck, Esp45_Trans, Filter08Trans, SetEsp, cEsp0e::move
 //======================================================================
-void __cdecl PSMTX44MultVec(const Mtx44 m, const Vec *src, Vec *dst)
+void PSMTX44MultVec(const Mtx44 m, const Vec *src, Vec *dst)
 {
-  float v3; // [esp+0h] [ebp-Ch]
-  float v4; // [esp+4h] [ebp-8h]
-  float v5; // [esp+8h] [ebp-4h]
-  float srca; // [esp+18h] [ebp+Ch]
-  float srcb; // [esp+18h] [ebp+Ch]
+  float v3;
+  float v4;
+  float v5;
+  float srca;
+  float srcb;
 
   v3 = (float)(*m)[1] * src->y + (*m)[0] * src->x + (float)(*m)[2] * src->z + (float)(*m)[3];
   v4 = (float)(*m)[4] * src->x + (float)(*m)[5] * src->y + (float)(*m)[6] * src->z + (float)(*m)[7];
@@ -558,7 +558,7 @@ void __cdecl PSMTX44MultVec(const Mtx44 m, const Vec *src, Vec *dst)
 // 1.1.0 FO: 0x00572AA0 | RVA: 0x005736A0 | VA: 0x009736A0 | code: same
 // called by: Obj41MatCalc, em3f_helper_1721D0, em3f_helper_172440, em3f_helper_176C50, em3f_moveForward_16FFC0
 //======================================================================
-void __cdecl PSMTXIdentity_0(Mtx m)
+void PSMTXIdentity_0(Mtx m)
 {
   (*m)[0] = 1.0;
   (*m)[1] = 0.0;
@@ -580,7 +580,7 @@ void __cdecl PSMTXIdentity_0(Mtx m)
 // 1.1.0 FO: 0x00572AE0 | RVA: 0x005736E0 | VA: 0x009736E0 | code: same
 // called by: Espgen01_SetFreeWork, cEsp0e::SetFreeWork
 //======================================================================
-void __cdecl PSMTXMultVec_0(const Mtx m, const Vec *src, Vec *dst)
+void PSMTXMultVec_0(const Mtx m, const Vec *src, Vec *dst)
 {
   PSMTXMultVec(m, src, dst);
 }
@@ -591,7 +591,7 @@ void __cdecl PSMTXMultVec_0(const Mtx m, const Vec *src, Vec *dst)
 // 1.1.0 FO: 0x00572AF0 | RVA: 0x005736F0 | VA: 0x009736F0 | code: same
 // called by: MakeWeightPalette, MakeWeightPaletteExt
 //======================================================================
-void __cdecl PSMTXReorder(const Mtx src, ROMtx dest)
+void PSMTXReorder(const Mtx src, ROMtx dest)
 {
   (*dest)[0] = (*src)[0];
   (*dest)[3] = (*src)[1];
@@ -613,10 +613,10 @@ void __cdecl PSMTXReorder(const Mtx src, ROMtx dest)
 // 1.1.0 FO: 0x00572B60 | RVA: 0x00573760 | VA: 0x00973760 | code: same
 // called by: Calc, DrawFootShadow, Efm04RotMatrix, Efm05RotMatrix, Em31ClothMove, Em31ClothMove2, Em33ClothMove2, Esp03_Trans (+187 more)
 //======================================================================
-void __cdecl PSMTXConcat(const Mtx a, const Mtx b, Mtx ab)
+void PSMTXConcat(const Mtx a, const Mtx b, Mtx ab)
 {
-  Mtx *v3; // edx
-  Mtx src; // [esp+4h] [ebp-34h] BYREF
+  Mtx *v3;
+  Mtx src;
 
   if ( ab == a || (v3 = (Mtx *)ab, ab == b) )
     v3 = (Mtx *)src;

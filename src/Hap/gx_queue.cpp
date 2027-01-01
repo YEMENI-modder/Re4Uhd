@@ -38,9 +38,9 @@ int dword_DD1A6C; // weak | EXE VA 0x011CE1EC (1.1.0: 0x011D1A6C) VERIFIED
 // 1.1.0 FO: 0x005529E0 | RVA: 0x005535E0 | VA: 0x009535E0 | code: same
 // address taken by: GXBegin
 //======================================================================
-char __cdecl j_j_GXBegin_Impl(int a1)
+char j_j_GXBegin_Impl(int a1)
 {
-  return GXBegin_Impl(*(GXPrimitive *)(a1 + 8), *(GXVtxFmt *)(a1 + 0xC), *(_WORD *)(a1 + 0x10));
+  return GXBegin_Impl(*(GXPrimitive *)(a1 + 8), *(GXVtxFmt *)(a1 + 0xC), *(uint16_t *)(a1 + 0x10));
 }
 
 //======================================================================
@@ -49,9 +49,9 @@ char __cdecl j_j_GXBegin_Impl(int a1)
 // 1.1.0 FO: 0x00552A20 | RVA: 0x00553620 | VA: 0x00953620 | code: same
 // address taken by: GXColor1u16
 //======================================================================
-void __cdecl j_j_GXColor1u16_Impl(int a1)
+void j_j_GXColor1u16_Impl(int a1)
 {
-  GXColor1u16_Impl(*(unsigned __int16 *)(a1 + 8));
+  GXColor1u16_Impl(*(uint16_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -60,9 +60,9 @@ void __cdecl j_j_GXColor1u16_Impl(int a1)
 // 1.1.0 FO: 0x00552A40 | RVA: 0x00553640 | VA: 0x00953640 | code: same
 // address taken by: GXColor1u32
 //======================================================================
-void __cdecl j_j_GXColor1u32_Impl(int a1)
+void j_j_GXColor1u32_Impl(int a1)
 {
-  GXColor1u32_Impl(*(_DWORD *)(a1 + 8));
+  GXColor1u32_Impl(*(uint32_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -71,9 +71,9 @@ void __cdecl j_j_GXColor1u32_Impl(int a1)
 // 1.1.0 FO: 0x00552A60 | RVA: 0x00553660 | VA: 0x00953660 | code: same
 // address taken by: GXColor1x16
 //======================================================================
-int *__cdecl j_j_GXColor1x16_Impl(int a1)
+int *j_j_GXColor1x16_Impl(int a1)
 {
-  return GXColor1x16_Impl(*(_WORD *)(a1 + 8));
+  return GXColor1x16_Impl(*(uint16_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -82,9 +82,9 @@ int *__cdecl j_j_GXColor1x16_Impl(int a1)
 // 1.1.0 FO: 0x00552A80 | RVA: 0x00553680 | VA: 0x00953680 | code: same
 // address taken by: GXColor1x8
 //======================================================================
-int *__cdecl j_j_j_j_GXColor1x16_Impl_0(int a1)
+int *j_j_j_j_GXColor1x16_Impl_0(int a1)
 {
-  return j_j_GXColor1x16_Impl_0(*(_BYTE *)(a1 + 8));
+  return j_j_GXColor1x16_Impl_0(*(uint8_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -93,7 +93,7 @@ int *__cdecl j_j_j_j_GXColor1x16_Impl_0(int a1)
 // 1.1.0 FO: 0x00552AA0 | RVA: 0x005536A0 | VA: 0x009536A0 | code: same
 // address taken by: GXColor3u8
 //======================================================================
-int __cdecl j_j_GXColor3u8_Impl(unsigned __int8 *a1)
+int j_j_GXColor3u8_Impl(uint8_t *a1)
 {
   return GXColor3u8_Impl(a1[8], a1[9], a1[0xA]);
 }
@@ -104,7 +104,7 @@ int __cdecl j_j_GXColor3u8_Impl(unsigned __int8 *a1)
 // 1.1.0 FO: 0x00552AD0 | RVA: 0x005536D0 | VA: 0x009536D0 | code: same
 // address taken by: GXColor4u8
 //======================================================================
-int *__cdecl j_j_GXColor4u8_Impl(unsigned __int8 *a1)
+int *j_j_GXColor4u8_Impl(uint8_t *a1)
 {
   return GXColor4u8_Impl(a1[8], a1[9], a1[0xA], a1[0xB]);
 }
@@ -115,12 +115,12 @@ int *__cdecl j_j_GXColor4u8_Impl(unsigned __int8 *a1)
 // 1.1.0 FO: 0x00552B00 | RVA: 0x00553700 | VA: 0x00953700 | code: same
 // address taken by: GXCopyDisp, GX_RenderThread
 //======================================================================
-void *__cdecl j_j_GXCopyDisp_Impl(int a1)
+void *j_j_GXCopyDisp_Impl(int a1)
 {
-  if ( *(_DWORD *)(a1 + 0xC) )
-    return GXCopyDisp_Impl(a1 + 0xC, *(_BYTE *)(a1 + 0x10));
+  if ( *(uint32_t *)(a1 + 0xC) )
+    return GXCopyDisp_Impl(a1 + 0xC, *(uint8_t *)(a1 + 0x10));
   else
-    return GXCopyDisp_Impl(*(_DWORD *)(a1 + 8), *(_BYTE *)(a1 + 0x10));
+    return GXCopyDisp_Impl(*(uint32_t *)(a1 + 8), *(uint8_t *)(a1 + 0x10));
 }
 
 //======================================================================
@@ -129,9 +129,9 @@ void *__cdecl j_j_GXCopyDisp_Impl(int a1)
 // 1.1.0 FO: 0x00552B60 | RVA: 0x00553760 | VA: 0x00953760 | code: same
 // address taken by: GXCopyTex
 //======================================================================
-void __cdecl j_j_GXCopyTex_Impl(int a1)
+void j_j_GXCopyTex_Impl(int a1)
 {
-  GXCopyTex_Impl(*(void **)(a1 + 8), *(_BYTE *)(a1 + 0xC), *(_DWORD *)(a1 + 0x10));
+  GXCopyTex_Impl(*(void **)(a1 + 8), *(uint8_t *)(a1 + 0xC), *(uint32_t *)(a1 + 0x10));
 }
 
 //======================================================================
@@ -140,19 +140,19 @@ void __cdecl j_j_GXCopyTex_Impl(int a1)
 // 1.1.0 FO: 0x00552B90 | RVA: 0x00553790 | VA: 0x00953790 | code: same
 // address taken by: GXInitCopyTexObj
 //======================================================================
-uint8_t __cdecl j_j__GXInitCopyTexObj_Impl(int a1)
+uint8_t j_j__GXInitCopyTexObj_Impl(int a1)
 {
   return _GXInitCopyTexObj_Impl(
-           *(_DWORD *)(a1 + 8),
+           *(uint32_t *)(a1 + 8),
            *(char **)(a1 + 0xC),
-           *(_WORD *)(a1 + 0x10),
-           *(_WORD *)(a1 + 0x12),
+           *(uint16_t *)(a1 + 0x10),
+           *(uint16_t *)(a1 + 0x12),
            *(GXTexFmt *)(a1 + 0x14),
-           *(_DWORD *)(a1 + 0x18),
-           *(_DWORD *)(a1 + 0x1C),
-           *(_DWORD *)(a1 + 0x20),
-           *(_BYTE *)(a1 + 0x24),
-           *(_DWORD *)(a1 + 0x28));
+           *(uint32_t *)(a1 + 0x18),
+           *(uint32_t *)(a1 + 0x1C),
+           *(uint32_t *)(a1 + 0x20),
+           *(uint8_t *)(a1 + 0x24),
+           *(uint32_t *)(a1 + 0x28));
 }
 
 //======================================================================
@@ -161,9 +161,9 @@ uint8_t __cdecl j_j__GXInitCopyTexObj_Impl(int a1)
 // 1.1.0 FO: 0x00552BE0 | RVA: 0x005537E0 | VA: 0x009537E0 | code: same
 // address taken by: GXEnd
 //======================================================================
-int __cdecl j_j_GXShaderCall_Maybe_Impl(int a1)
+int j_j_GXShaderCall_Maybe_Impl(int a1)
 {
-  return GXShaderCall_Maybe_Impl(*(_DWORD *)(a1 + 8));
+  return GXShaderCall_Maybe_Impl(*(uint32_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -172,10 +172,10 @@ int __cdecl j_j_GXShaderCall_Maybe_Impl(int a1)
 // 1.1.0 FO: 0x00552C00 | RVA: 0x00553800 | VA: 0x00953800 | code: same
 // address taken by: GXBeginFlare
 //======================================================================
-int __cdecl j_j_GXBeginFlare_Impl(int a1)
+int j_j_GXBeginFlare_Impl(int a1)
 {
   return GXBeginFlare_Impl(
-           *(_DWORD *)(a1 + 8),
+           *(uint32_t *)(a1 + 8),
            *(float *)(a1 + 0xC),
            *(float *)(a1 + 0x10),
            *(float *)(a1 + 0x14),
@@ -187,8 +187,9 @@ int __cdecl j_j_GXBeginFlare_Impl(int a1)
 // FO: 0x005519E0 | RVA: 0x005525E0 | VA: 0x009525E0 | address: VERIFIED
 // 1.1.0 FO: 0x00552C50 | RVA: 0x00553850 | VA: 0x00953850 | code: same
 // address taken by: GXInit_0
+// call: int __usercall j_j_GXInit_Impl@<eax>(int a1@<edi>, int a2@<esi>)
 //======================================================================
-int __usercall j_j_GXInit_Impl@<eax>(int a1@<edi>, int a2@<esi>)
+int j_j_GXInit_Impl(int a1, int a2)
 {
   return GXInit_Impl(a1, a2);
 }
@@ -199,18 +200,18 @@ int __usercall j_j_GXInit_Impl@<eax>(int a1@<edi>, int a2@<esi>)
 // 1.1.0 FO: 0x00552C70 | RVA: 0x00553870 | VA: 0x00953870 | code: same
 // address taken by: GXInitEspTexObj
 //======================================================================
-void __cdecl j_j_GXInitEspTexObj_Impl(int a1)
+void j_j_GXInitEspTexObj_Impl(int a1)
 {
   GXInitEspTexObj_Impl(
-    *(_DWORD *)(a1 + 8),
+    *(uint32_t *)(a1 + 8),
     *(void **)(a1 + 0xC),
-    *(_WORD *)(a1 + 0x10),
-    *(_WORD *)(a1 + 0x12),
+    *(uint16_t *)(a1 + 0x10),
+    *(uint16_t *)(a1 + 0x12),
     *(GXTexFmt *)(a1 + 0x14),
-    *(_DWORD *)(a1 + 0x18),
-    *(_DWORD *)(a1 + 0x1C),
-    *(_BYTE *)(a1 + 0x20),
-    *(_DWORD *)(a1 + 0x24));
+    *(uint32_t *)(a1 + 0x18),
+    *(uint32_t *)(a1 + 0x1C),
+    *(uint8_t *)(a1 + 0x20),
+    *(uint32_t *)(a1 + 0x24));
 }
 
 //======================================================================
@@ -219,7 +220,7 @@ void __cdecl j_j_GXInitEspTexObj_Impl(int a1)
 // 1.1.0 FO: 0x00552CC0 | RVA: 0x005538C0 | VA: 0x009538C0 | code: same
 // address taken by: GXInitTexObj_CreateD3DTexture, GX_RenderThread
 //======================================================================
-HRESULT __cdecl j_j_GXInitTexObj_CreateD3DTexture_Impl(int *a1)
+HRESULT j_j_GXInitTexObj_CreateD3DTexture_Impl(int *a1)
 {
   return GXInitTexObj_CreateD3DTexture_Impl(a1[2], a1[3], (D3DFORMAT)a1[4]);
 }
@@ -230,7 +231,7 @@ HRESULT __cdecl j_j_GXInitTexObj_CreateD3DTexture_Impl(int *a1)
 // 1.1.0 FO: 0x00552CF0 | RVA: 0x005538F0 | VA: 0x009538F0 | code: same
 // address taken by: GXInitTexObjCI_CreateD3DTexture, GX_RenderThread
 //======================================================================
-HRESULT __cdecl j_j_GXInitTexObjCI_CreateD3DTexture_Impl(int *a1)
+HRESULT j_j_GXInitTexObjCI_CreateD3DTexture_Impl(int *a1)
 {
   return GXInitTexObjCI_CreateD3DTexture_Impl(a1[2], a1[3], (D3DFORMAT)a1[4]);
 }
@@ -241,7 +242,7 @@ HRESULT __cdecl j_j_GXInitTexObjCI_CreateD3DTexture_Impl(int *a1)
 // 1.1.0 FO: 0x00552D20 | RVA: 0x00553920 | VA: 0x00953920 | code: same
 // address taken by: GXLoadLightObjImm
 //======================================================================
-void __cdecl j_j_GXLoadLightObjImm_Impl(int a1)
+void j_j_GXLoadLightObjImm_Impl(int a1)
 {
   GXLoadLightObjImm_Impl((const GXLightObj *)(a1 + 8), *(GXLightID *)(a1 + 0x48));
 }
@@ -252,9 +253,9 @@ void __cdecl j_j_GXLoadLightObjImm_Impl(int a1)
 // 1.1.0 FO: 0x00552D40 | RVA: 0x00553940 | VA: 0x00953940 | code: same
 // address taken by: GXLoadNrmMtxImm
 //======================================================================
-void __cdecl j_j_GXLoadNrmMtxImm_Impl(int a1)
+void j_j_GXLoadNrmMtxImm_Impl(int a1)
 {
-  GXLoadNrmMtxImm_Impl((const float (*)[4])(a1 + 8), *(_DWORD *)(a1 + 0x38));
+  GXLoadNrmMtxImm_Impl((const float (*)[4])(a1 + 8), *(uint32_t *)(a1 + 0x38));
 }
 
 //======================================================================
@@ -263,9 +264,9 @@ void __cdecl j_j_GXLoadNrmMtxImm_Impl(int a1)
 // 1.1.0 FO: 0x00552D60 | RVA: 0x00553960 | VA: 0x00953960 | code: same
 // address taken by: GXLoadPosMtxImm
 //======================================================================
-void __cdecl j_j_GXLoadPosMtxImm_Impl(int a1)
+void j_j_GXLoadPosMtxImm_Impl(int a1)
 {
-  GXLoadPosMtxImm_Impl((const float (*)[4])(a1 + 8), *(_DWORD *)(a1 + 0x38));
+  GXLoadPosMtxImm_Impl((const float (*)[4])(a1 + 8), *(uint32_t *)(a1 + 0x38));
 }
 
 //======================================================================
@@ -274,9 +275,9 @@ void __cdecl j_j_GXLoadPosMtxImm_Impl(int a1)
 // 1.1.0 FO: 0x00552D80 | RVA: 0x00553980 | VA: 0x00953980 | code: same
 // address taken by: GXLoadTexMtxImm
 //======================================================================
-void __cdecl j_j_GXLoadTexMtxImm_Impl(int a1)
+void j_j_GXLoadTexMtxImm_Impl(int a1)
 {
-  GXLoadTexMtxImm_Impl((float *)(a1 + 8), *(_DWORD *)(a1 + 0x38), *(GXTexMtxType *)(a1 + 0x3C));
+  GXLoadTexMtxImm_Impl((float *)(a1 + 8), *(uint32_t *)(a1 + 0x38), *(GXTexMtxType *)(a1 + 0x3C));
 }
 
 //======================================================================
@@ -285,7 +286,7 @@ void __cdecl j_j_GXLoadTexMtxImm_Impl(int a1)
 // 1.1.0 FO: 0x00552DB0 | RVA: 0x005539B0 | VA: 0x009539B0 | code: same
 // address taken by: GXLoadTexObj
 //======================================================================
-void __cdecl j_j_GXLoadTexObj_Impl(int a1)
+void j_j_GXLoadTexObj_Impl(int a1)
 {
   GXLoadTexObj_Impl((const GXTexObj *)(a1 + 8), *(GXTexMapID *)(a1 + 0x28));
 }
@@ -296,9 +297,9 @@ void __cdecl j_j_GXLoadTexObj_Impl(int a1)
 // 1.1.0 FO: 0x00552DD0 | RVA: 0x005539D0 | VA: 0x009539D0 | code: same
 // address taken by: GXMatrixIndex1u8
 //======================================================================
-int __cdecl j_j_GXMatrixIndex1u8_Impl(int a1)
+int j_j_GXMatrixIndex1u8_Impl(int a1)
 {
-  return GXMatrixIndex1u8_Impl(*(_BYTE *)(a1 + 8));
+  return GXMatrixIndex1u8_Impl(*(uint8_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -320,9 +321,9 @@ int wrap_GX_CallVertexFunction_552780()
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: GX_Queue_Process_Command
 //======================================================================
-int __cdecl wrap_CallVertexFunction_5527A0(int a1)
+int wrap_CallVertexFunction_5527A0(int a1)
 {
-  return CallVertexFunction(*(_BYTE *)(a1 + 8));
+  return CallVertexFunction(*(uint8_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -331,7 +332,7 @@ int __cdecl wrap_CallVertexFunction_5527A0(int a1)
 // 1.1.0 FO: 0x00552E30 | RVA: 0x00553A30 | VA: 0x00953A30 | code: same
 // address taken by: GXNormal3f32
 //======================================================================
-void __cdecl j_j_GXNormal3f32_Impl(float *a1)
+void j_j_GXNormal3f32_Impl(float *a1)
 {
   GXNormal3f32_Impl(a1[2], a1[3], a1[4]);
 }
@@ -342,7 +343,7 @@ void __cdecl j_j_GXNormal3f32_Impl(float *a1)
 // 1.1.0 FO: 0x00552E60 | RVA: 0x00553A60 | VA: 0x00953A60 | code: same
 // address taken by: GXNormal3s16
 //======================================================================
-void __cdecl j_j_GXNormal3s16_Impl(__int16 *a1)
+void j_j_GXNormal3s16_Impl(int16_t *a1)
 {
   GXNormal3s16_Impl(a1[4], a1[5], a1[6]);
 }
@@ -353,7 +354,7 @@ void __cdecl j_j_GXNormal3s16_Impl(__int16 *a1)
 // 1.1.0 FO: 0x00552E90 | RVA: 0x00553A90 | VA: 0x00953A90 | code: same
 // address taken by: GXNormal3s8
 //======================================================================
-void __cdecl j_j_GXNormal3s8_Impl(char *a1)
+void j_j_GXNormal3s8_Impl(char *a1)
 {
   GXNormal3s8_Impl(a1[8], a1[9], a1[0xA]);
 }
@@ -364,9 +365,9 @@ void __cdecl j_j_GXNormal3s8_Impl(char *a1)
 // 1.1.0 FO: 0x00552EC0 | RVA: 0x00553AC0 | VA: 0x00953AC0 | code: same
 // address taken by: GXNormal1x16
 //======================================================================
-void __cdecl j_j_GXNormal1x16_Impl(int a1)
+void j_j_GXNormal1x16_Impl(int a1)
 {
-  GXNormal1x16_Impl(*(_WORD *)(a1 + 8));
+  GXNormal1x16_Impl(*(uint16_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -375,9 +376,9 @@ void __cdecl j_j_GXNormal1x16_Impl(int a1)
 // 1.1.0 FO: 0x00552EE0 | RVA: 0x00553AE0 | VA: 0x00953AE0 | code: same
 // address taken by: GXNormal1x8
 //======================================================================
-void __cdecl j_j_GXNormal1x8_Impl(int a1)
+void j_j_GXNormal1x8_Impl(int a1)
 {
-  GXNormal1x8_Impl(*(_BYTE *)(a1 + 8));
+  GXNormal1x8_Impl(*(uint8_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -386,7 +387,7 @@ void __cdecl j_j_GXNormal1x8_Impl(int a1)
 // 1.1.0 FO: 0x00552F00 | RVA: 0x00553B00 | VA: 0x00953B00 | code: same
 // address taken by: GXPosition2f32
 //======================================================================
-void __cdecl j_j_GXPosition2f32_Impl(int a1)
+void j_j_GXPosition2f32_Impl(int a1)
 {
   GXPosition2f32_Impl(*(float *)(a1 + 8), *(float *)(a1 + 0xC));
 }
@@ -397,9 +398,9 @@ void __cdecl j_j_GXPosition2f32_Impl(int a1)
 // 1.1.0 FO: 0x00552F30 | RVA: 0x00553B30 | VA: 0x00953B30 | code: same
 // address taken by: GXPosition2s16
 //======================================================================
-void __cdecl j_j_GXPosition2s16_Impl(int a1)
+void j_j_GXPosition2s16_Impl(int a1)
 {
-  GXPosition2s16_Impl(*(_WORD *)(a1 + 8), *(_WORD *)(a1 + 0xA));
+  GXPosition2s16_Impl(*(uint16_t *)(a1 + 8), *(uint16_t *)(a1 + 0xA));
 }
 
 //======================================================================
@@ -408,9 +409,9 @@ void __cdecl j_j_GXPosition2s16_Impl(int a1)
 // 1.1.0 FO: 0x00552F50 | RVA: 0x00553B50 | VA: 0x00953B50 | code: same
 // address taken by: GXPosition2s8
 //======================================================================
-void __cdecl j_j_GXPosition2s8_Impl(int a1)
+void j_j_GXPosition2s8_Impl(int a1)
 {
-  GXPosition2s8_Impl(*(_BYTE *)(a1 + 8), *(_BYTE *)(a1 + 9));
+  GXPosition2s8_Impl(*(uint8_t *)(a1 + 8), *(uint8_t *)(a1 + 9));
 }
 
 //======================================================================
@@ -419,9 +420,9 @@ void __cdecl j_j_GXPosition2s8_Impl(int a1)
 // 1.1.0 FO: 0x00552F70 | RVA: 0x00553B70 | VA: 0x00953B70 | code: same
 // address taken by: GXPosition2u16
 //======================================================================
-void __cdecl j_j_GXPosition2u16_Impl(int a1)
+void j_j_GXPosition2u16_Impl(int a1)
 {
-  GXPosition2u16_Impl(*(_WORD *)(a1 + 8), *(_WORD *)(a1 + 0xA));
+  GXPosition2u16_Impl(*(uint16_t *)(a1 + 8), *(uint16_t *)(a1 + 0xA));
 }
 
 //======================================================================
@@ -430,9 +431,9 @@ void __cdecl j_j_GXPosition2u16_Impl(int a1)
 // 1.1.0 FO: 0x00552F90 | RVA: 0x00553B90 | VA: 0x00953B90 | code: same
 // address taken by: GXPosition2u8
 //======================================================================
-void __cdecl j_j_GXPosition2u8_Impl(int a1)
+void j_j_GXPosition2u8_Impl(int a1)
 {
-  GXPosition2u8_Impl(*(_BYTE *)(a1 + 8), *(_BYTE *)(a1 + 9));
+  GXPosition2u8_Impl(*(uint8_t *)(a1 + 8), *(uint8_t *)(a1 + 9));
 }
 
 //======================================================================
@@ -441,7 +442,7 @@ void __cdecl j_j_GXPosition2u8_Impl(int a1)
 // 1.1.0 FO: 0x00552FB0 | RVA: 0x00553BB0 | VA: 0x00953BB0 | code: same
 // address taken by: GXPosition3f32
 //======================================================================
-void __cdecl j_j_GXPosition3f32_Impl(float *a1)
+void j_j_GXPosition3f32_Impl(float *a1)
 {
   GXPosition3f32_Impl(a1[2], a1[3], a1[4]);
 }
@@ -452,7 +453,7 @@ void __cdecl j_j_GXPosition3f32_Impl(float *a1)
 // 1.1.0 FO: 0x00552FE0 | RVA: 0x00553BE0 | VA: 0x00953BE0 | code: same
 // address taken by: GXPosition3s16
 //======================================================================
-void __cdecl j_j_GXPosition3s16_Impl(__int16 *a1)
+void j_j_GXPosition3s16_Impl(int16_t *a1)
 {
   GXPosition3s16_Impl(a1[4], a1[5], a1[6]);
 }
@@ -463,7 +464,7 @@ void __cdecl j_j_GXPosition3s16_Impl(__int16 *a1)
 // 1.1.0 FO: 0x00553010 | RVA: 0x00553C10 | VA: 0x00953C10 | code: same
 // address taken by: GXPosition3s8
 //======================================================================
-void __cdecl j_j_GXPosition3s8_Impl(char *a1)
+void j_j_GXPosition3s8_Impl(char *a1)
 {
   GXPosition3s8_Impl(a1[8], a1[9], a1[0xA]);
 }
@@ -474,7 +475,7 @@ void __cdecl j_j_GXPosition3s8_Impl(char *a1)
 // 1.1.0 FO: 0x00553040 | RVA: 0x00553C40 | VA: 0x00953C40 | code: same
 // address taken by: GXPosition3u16
 //======================================================================
-void __cdecl j_j_GXPosition3u16_Impl(unsigned __int16 *a1)
+void j_j_GXPosition3u16_Impl(uint16_t *a1)
 {
   GXPosition3u16_Impl(a1[4], a1[5], a1[6]);
 }
@@ -485,7 +486,7 @@ void __cdecl j_j_GXPosition3u16_Impl(unsigned __int16 *a1)
 // 1.1.0 FO: 0x00553070 | RVA: 0x00553C70 | VA: 0x00953C70 | code: same
 // address taken by: GXPosition3u8
 //======================================================================
-void __cdecl j_j_GXPosition3u8_Impl(unsigned __int8 *a1)
+void j_j_GXPosition3u8_Impl(uint8_t *a1)
 {
   GXPosition3u8_Impl(a1[8], a1[9], a1[0xA]);
 }
@@ -496,9 +497,9 @@ void __cdecl j_j_GXPosition3u8_Impl(unsigned __int8 *a1)
 // 1.1.0 FO: 0x005530A0 | RVA: 0x00553CA0 | VA: 0x00953CA0 | code: same
 // address taken by: GXSetAlphaCompare
 //======================================================================
-void __cdecl j_j_GXSetAlphaCompare_Impl(int a1)
+void j_j_GXSetAlphaCompare_Impl(int a1)
 {
-  GXSetAlphaCompare_Impl(*(GXCompare *)(a1 + 8), *(_BYTE *)(a1 + 0xC));
+  GXSetAlphaCompare_Impl(*(GXCompare *)(a1 + 8), *(uint8_t *)(a1 + 0xC));
 }
 
 //======================================================================
@@ -507,9 +508,9 @@ void __cdecl j_j_GXSetAlphaCompare_Impl(int a1)
 // 1.1.0 FO: 0x005530D0 | RVA: 0x00553CD0 | VA: 0x00953CD0 | code: same
 // address taken by: GXSetAlphaUpdate
 //======================================================================
-void __cdecl j_j_GXSetAlphaUpdate_Impl(int a1)
+void j_j_GXSetAlphaUpdate_Impl(int a1)
 {
-  GXSetAlphaUpdate_Impl(*(_BYTE *)(a1 + 8));
+  GXSetAlphaUpdate_Impl(*(uint8_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -518,9 +519,9 @@ void __cdecl j_j_GXSetAlphaUpdate_Impl(int a1)
 // 1.1.0 FO: 0x005530F0 | RVA: 0x00553CF0 | VA: 0x00953CF0 | code: same
 // address taken by: GXSetArray
 //======================================================================
-void __cdecl j_j_GXSetArray_Impl(int a1)
+void j_j_GXSetArray_Impl(int a1)
 {
-  GXSetArray_Impl(*(GXAttr *)(a1 + 8), *(const void **)(a1 + 0xC), *(_BYTE *)(a1 + 0x10));
+  GXSetArray_Impl(*(GXAttr *)(a1 + 8), *(const void **)(a1 + 0xC), *(uint8_t *)(a1 + 0x10));
 }
 
 //======================================================================
@@ -529,7 +530,7 @@ void __cdecl j_j_GXSetArray_Impl(int a1)
 // 1.1.0 FO: 0x00553120 | RVA: 0x00553D20 | VA: 0x00953D20 | code: same
 // address taken by: GXSetBlendMode
 //======================================================================
-void __cdecl j_j_GXSetBlendMode_Impl(int *a1)
+void j_j_GXSetBlendMode_Impl(int *a1)
 {
   GXSetBlendMode_Impl((GXBlendMode)a1[2], (GXBlendFactor)a1[3], (GXBlendFactor)a1[4], (GXLogicOp)a1[5]);
 }
@@ -540,7 +541,7 @@ void __cdecl j_j_GXSetBlendMode_Impl(int *a1)
 // 1.1.0 FO: 0x00553150 | RVA: 0x00553D50 | VA: 0x00953D50 | code: same
 // address taken by: GXSetChanAmbColor
 //======================================================================
-void __cdecl j_j_GXSetChanAmbColor_Impl(int a1)
+void j_j_GXSetChanAmbColor_Impl(int a1)
 {
   GXSetChanAmbColor_Impl(*(GXChannelID *)(a1 + 8), *(GXColor *)(a1 + 0xC));
 }
@@ -551,14 +552,14 @@ void __cdecl j_j_GXSetChanAmbColor_Impl(int a1)
 // 1.1.0 FO: 0x00553170 | RVA: 0x00553D70 | VA: 0x00953D70 | code: same
 // address taken by: GXSetChanCtrl
 //======================================================================
-void __cdecl j_j_GXSetChanCtrl_Impl(int a1)
+void j_j_GXSetChanCtrl_Impl(int a1)
 {
   GXSetChanCtrl_Impl(
     *(GXChannelID *)(a1 + 8),
-    *(_BYTE *)(a1 + 0xC),
+    *(uint8_t *)(a1 + 0xC),
     *(GXColorSrc *)(a1 + 0x10),
     *(GXColorSrc *)(a1 + 0x14),
-    *(_DWORD *)(a1 + 0x18),
+    *(uint32_t *)(a1 + 0x18),
     *(GXDiffuseFn *)(a1 + 0x1C),
     *(GXAttnFn *)(a1 + 0x20));
 }
@@ -569,7 +570,7 @@ void __cdecl j_j_GXSetChanCtrl_Impl(int a1)
 // 1.1.0 FO: 0x005531B0 | RVA: 0x00553DB0 | VA: 0x00953DB0 | code: same
 // address taken by: GXSetChanMatColor
 //======================================================================
-void __cdecl j_j_GXSetChanMatColor_Impl(int a1)
+void j_j_GXSetChanMatColor_Impl(int a1)
 {
   GXSetChanMatColor_Impl(*(GXChannelID *)(a1 + 8), *(GXColor *)(a1 + 0xC));
 }
@@ -580,9 +581,9 @@ void __cdecl j_j_GXSetChanMatColor_Impl(int a1)
 // 1.1.0 FO: 0x005531D0 | RVA: 0x00553DD0 | VA: 0x00953DD0 | code: same
 // address taken by: GXSetColorUpdate
 //======================================================================
-void __cdecl j_j_GXSetColorUpdate_Impl(int a1)
+void j_j_GXSetColorUpdate_Impl(int a1)
 {
-  GXSetColorUpdate_Impl(*(_BYTE *)(a1 + 8));
+  GXSetColorUpdate_Impl(*(uint8_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -591,9 +592,9 @@ void __cdecl j_j_GXSetColorUpdate_Impl(int a1)
 // 1.1.0 FO: 0x005531F0 | RVA: 0x00553DF0 | VA: 0x00953DF0 | code: same
 // address taken by: GXSetCopyClear
 //======================================================================
-void __cdecl j_j_GXSetCopyClear_Impl(int a1)
+void j_j_GXSetCopyClear_Impl(int a1)
 {
-  GXSetCopyClear_Impl(*(GXColor *)(a1 + 8), *(_DWORD *)(a1 + 0xC));
+  GXSetCopyClear_Impl(*(GXColor *)(a1 + 8), *(uint32_t *)(a1 + 0xC));
 }
 
 //======================================================================
@@ -602,7 +603,7 @@ void __cdecl j_j_GXSetCopyClear_Impl(int a1)
 // 1.1.0 FO: 0x00553210 | RVA: 0x00553E10 | VA: 0x00953E10 | code: same
 // address taken by: GXSetCullMode
 //======================================================================
-void __cdecl j_j_GXSetCullMode_Impl(int a1)
+void j_j_GXSetCullMode_Impl(int a1)
 {
   GXSetCullMode_Impl(*(GXCullMode *)(a1 + 8));
 }
@@ -613,9 +614,9 @@ void __cdecl j_j_GXSetCullMode_Impl(int a1)
 // 1.1.0 FO: 0x00553230 | RVA: 0x00553E30 | VA: 0x00953E30 | code: same
 // address taken by: GXSetCurrentMtx
 //======================================================================
-void __cdecl j_j_GXSetCurrentMtx_Impl(int a1)
+void j_j_GXSetCurrentMtx_Impl(int a1)
 {
-  GXSetCurrentMtx_Impl(*(_DWORD *)(a1 + 8));
+  GXSetCurrentMtx_Impl(*(uint32_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -624,9 +625,9 @@ void __cdecl j_j_GXSetCurrentMtx_Impl(int a1)
 // 1.1.0 FO: 0x00553250 | RVA: 0x00553E50 | VA: 0x00953E50 | code: same
 // address taken by: GXSetDstAlpha
 //======================================================================
-void __cdecl j_j_GXSetDstAlpha_Impl(int a1)
+void j_j_GXSetDstAlpha_Impl(int a1)
 {
-  GXSetDstAlpha_Impl(*(_BYTE *)(a1 + 8), *(_BYTE *)(a1 + 9));
+  GXSetDstAlpha_Impl(*(uint8_t *)(a1 + 8), *(uint8_t *)(a1 + 9));
 }
 
 //======================================================================
@@ -635,7 +636,7 @@ void __cdecl j_j_GXSetDstAlpha_Impl(int a1)
 // 1.1.0 FO: 0x00553270 | RVA: 0x00553E70 | VA: 0x00953E70 | code: same
 // address taken by: GXSetFog
 //======================================================================
-void __cdecl j_j_GXSetFog_Impl(int a1)
+void j_j_GXSetFog_Impl(int a1)
 {
   GXSetFog_Impl(
     *(GXFogType *)(a1 + 8),
@@ -652,9 +653,9 @@ void __cdecl j_j_GXSetFog_Impl(int a1)
 // 1.1.0 FO: 0x005532C0 | RVA: 0x00553EC0 | VA: 0x00953EC0 | code: same
 // address taken by: GXSetIndTexMtx
 //======================================================================
-void __cdecl j_j_GXSetIndTexMtx_Impl(int a1)
+void j_j_GXSetIndTexMtx_Impl(int a1)
 {
-  GXSetIndTexMtx_Impl(*(GXIndTexMtxID *)(a1 + 8), (const f32 (*)[3])(a1 + 0xC), *(_BYTE *)(a1 + 0x24));
+  GXSetIndTexMtx_Impl(*(GXIndTexMtxID *)(a1 + 8), (const f32 (*)[3])(a1 + 0xC), *(uint8_t *)(a1 + 0x24));
 }
 
 //======================================================================
@@ -663,7 +664,7 @@ void __cdecl j_j_GXSetIndTexMtx_Impl(int a1)
 // 1.1.0 FO: 0x005532F0 | RVA: 0x00553EF0 | VA: 0x00953EF0 | code: same
 // address taken by: GXSetIndTexOrder
 //======================================================================
-void __cdecl j_j_GXSetIndTexOrder_Impl(int *a1)
+void j_j_GXSetIndTexOrder_Impl(int *a1)
 {
   GXSetIndTexOrder_Impl((GXIndTexStageID)a1[2], (GXTexCoordID)a1[3], (GXTexMapID)a1[4]);
 }
@@ -674,9 +675,9 @@ void __cdecl j_j_GXSetIndTexOrder_Impl(int *a1)
 // 1.1.0 FO: 0x00553320 | RVA: 0x00553F20 | VA: 0x00953F20 | code: same
 // address taken by: GXSetLineWidth_nullimpl
 //======================================================================
-void __cdecl j_j_GXSetLineWidth_Impl_nullsub(int a1)
+void j_j_GXSetLineWidth_Impl_nullsub(int a1)
 {
-  GXSetLineWidth_Impl_nullsub(*(_BYTE *)(a1 + 8), *(GXTexOffset *)(a1 + 0xC));
+  GXSetLineWidth_Impl_nullsub(*(uint8_t *)(a1 + 8), *(GXTexOffset *)(a1 + 0xC));
 }
 
 //======================================================================
@@ -685,9 +686,9 @@ void __cdecl j_j_GXSetLineWidth_Impl_nullsub(int a1)
 // 1.1.0 FO: 0x00553340 | RVA: 0x00553F40 | VA: 0x00953F40 | code: same
 // address taken by: GXSetNumChans
 //======================================================================
-void __cdecl j_j_GXSetNumChans_Impl(int a1)
+void j_j_GXSetNumChans_Impl(int a1)
 {
-  GXSetNumChans_Impl(*(_BYTE *)(a1 + 8));
+  GXSetNumChans_Impl(*(uint8_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -696,9 +697,9 @@ void __cdecl j_j_GXSetNumChans_Impl(int a1)
 // 1.1.0 FO: 0x00553360 | RVA: 0x00553F60 | VA: 0x00953F60 | code: same
 // address taken by: GXSetNumIndStages
 //======================================================================
-void __cdecl j_j_GXSetNumIndStages_Impl(int a1)
+void j_j_GXSetNumIndStages_Impl(int a1)
 {
-  GXSetNumIndStages_Impl(*(_BYTE *)(a1 + 8));
+  GXSetNumIndStages_Impl(*(uint8_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -707,9 +708,9 @@ void __cdecl j_j_GXSetNumIndStages_Impl(int a1)
 // 1.1.0 FO: 0x00553380 | RVA: 0x00553F80 | VA: 0x00953F80 | code: same
 // address taken by: GXSetNumTevStages
 //======================================================================
-void __cdecl j_j_GXSetNumTevStages_Impl(int a1)
+void j_j_GXSetNumTevStages_Impl(int a1)
 {
-  GXSetNumTevStages_Impl(*(_BYTE *)(a1 + 8));
+  GXSetNumTevStages_Impl(*(uint8_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -718,9 +719,9 @@ void __cdecl j_j_GXSetNumTevStages_Impl(int a1)
 // 1.1.0 FO: 0x005533A0 | RVA: 0x00553FA0 | VA: 0x00953FA0 | code: same
 // address taken by: GXSetNumTexGens
 //======================================================================
-void __cdecl j_j_GXSetNumTexGens_Impl(int a1)
+void j_j_GXSetNumTexGens_Impl(int a1)
 {
-  GXSetNumTexGens_Impl(*(_BYTE *)(a1 + 8));
+  GXSetNumTexGens_Impl(*(uint8_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -729,7 +730,7 @@ void __cdecl j_j_GXSetNumTexGens_Impl(int a1)
 // 1.1.0 FO: 0x005533C0 | RVA: 0x00553FC0 | VA: 0x00953FC0 | code: same
 // address taken by: GXSetProjection
 //======================================================================
-void __cdecl j_j_GXSetProjection_Impl(int a1)
+void j_j_GXSetProjection_Impl(int a1)
 {
   GXSetProjection_Impl((const f32 (*)[4])(a1 + 8), *(GXProjectionType *)(a1 + 0x48));
 }
@@ -740,7 +741,7 @@ void __cdecl j_j_GXSetProjection_Impl(int a1)
 // 1.1.0 FO: 0x005533E0 | RVA: 0x00553FE0 | VA: 0x00953FE0 | code: same
 // address taken by: GXSetScissor
 //======================================================================
-void __cdecl j_j_GXSetScissor_Impl(unsigned int *a1)
+void j_j_GXSetScissor_Impl(uint32_t *a1)
 {
   GXSetScissor_Impl(a1[2], a1[3], a1[4], a1[5]);
 }
@@ -751,14 +752,14 @@ void __cdecl j_j_GXSetScissor_Impl(unsigned int *a1)
 // 1.1.0 FO: 0x00553410 | RVA: 0x00554010 | VA: 0x00954010 | code: same
 // address taken by: GXSetTevAlphaOp
 //======================================================================
-void __cdecl j_j_GXSetTevAlphaOp_Impl(int *a1)
+void j_j_GXSetTevAlphaOp_Impl(int *a1)
 {
   GXSetTevAlphaOp_Impl(
     (GXTevStageID)a1[2],
     (GXTevOp)a1[3],
     (GXTevBias)a1[4],
     (GXTevScale)a1[5],
-    *((_BYTE *)a1 + 0x18),
+    *((uint8_t *)a1 + 0x18),
     (GXTevRegID)a1[7]);
 }
 
@@ -768,7 +769,7 @@ void __cdecl j_j_GXSetTevAlphaOp_Impl(int *a1)
 // 1.1.0 FO: 0x00553450 | RVA: 0x00554050 | VA: 0x00954050 | code: same
 // address taken by: GXSetTevColor
 //======================================================================
-void __cdecl j_j_GXSetTevColor_Impl(int a1)
+void j_j_GXSetTevColor_Impl(int a1)
 {
   GXSetTevColor_Impl(*(GXTevRegID *)(a1 + 8), *(GXColor *)(a1 + 0xC));
 }
@@ -779,14 +780,14 @@ void __cdecl j_j_GXSetTevColor_Impl(int a1)
 // 1.1.0 FO: 0x00553470 | RVA: 0x00554070 | VA: 0x00954070 | code: same
 // address taken by: GXSetTevColorOp
 //======================================================================
-void __cdecl j_j_GXSetTevColorOp_Impl(int *a1)
+void j_j_GXSetTevColorOp_Impl(int *a1)
 {
   GXSetTevColorOp_Impl(
     (GXTevStageID)a1[2],
     (GXTevOp)a1[3],
     (GXTevBias)a1[4],
     (GXTevScale)a1[5],
-    *((_BYTE *)a1 + 0x18),
+    *((uint8_t *)a1 + 0x18),
     (GXTevRegID)a1[7]);
 }
 
@@ -796,13 +797,13 @@ void __cdecl j_j_GXSetTevColorOp_Impl(int *a1)
 // 1.1.0 FO: 0x005534B0 | RVA: 0x005540B0 | VA: 0x009540B0 | code: same
 // address taken by: GXSetTevIndWarp
 //======================================================================
-void __cdecl j_j_GXSetTevIndWarp_Impl(int a1)
+void j_j_GXSetTevIndWarp_Impl(int a1)
 {
   GXSetTevIndWarp_Impl(
     *(GXTevStageID *)(a1 + 8),
     *(GXIndTexStageID *)(a1 + 0xC),
-    *(_BYTE *)(a1 + 0x10),
-    *(_BYTE *)(a1 + 0x11),
+    *(uint8_t *)(a1 + 0x10),
+    *(uint8_t *)(a1 + 0x11),
     *(GXIndTexMtxID *)(a1 + 0x14));
 }
 
@@ -812,7 +813,7 @@ void __cdecl j_j_GXSetTevIndWarp_Impl(int a1)
 // 1.1.0 FO: 0x005534E0 | RVA: 0x005540E0 | VA: 0x009540E0 | code: same
 // address taken by: GXSetTevKAlphaSel
 //======================================================================
-void __cdecl j_j_GXSetTevKAlphaSel_Impl(int a1)
+void j_j_GXSetTevKAlphaSel_Impl(int a1)
 {
   GXSetTevKAlphaSel_Impl(*(GXTevStageID *)(a1 + 8), *(GXTevKAlphaSel *)(a1 + 0xC));
 }
@@ -823,7 +824,7 @@ void __cdecl j_j_GXSetTevKAlphaSel_Impl(int a1)
 // 1.1.0 FO: 0x00553500 | RVA: 0x00554100 | VA: 0x00954100 | code: same
 // address taken by: GXSetTevKColor
 //======================================================================
-void __cdecl j_j_GXSetTevKColor_Impl(int a1)
+void j_j_GXSetTevKColor_Impl(int a1)
 {
   GXSetTevKColor_Impl(*(GXTevKColorID *)(a1 + 8), *(GXColor *)(a1 + 0xC));
 }
@@ -834,7 +835,7 @@ void __cdecl j_j_GXSetTevKColor_Impl(int a1)
 // 1.1.0 FO: 0x00553520 | RVA: 0x00554120 | VA: 0x00954120 | code: same
 // address taken by: GXSetTevKColorSel
 //======================================================================
-void __cdecl j_j_GXSetTevKColorSel_Impl(int a1)
+void j_j_GXSetTevKColorSel_Impl(int a1)
 {
   GXSetTevKColorSel_Impl(*(GXTevStageID *)(a1 + 8), *(GXTevKColorSel *)(a1 + 0xC));
 }
@@ -845,7 +846,7 @@ void __cdecl j_j_GXSetTevKColorSel_Impl(int a1)
 // 1.1.0 FO: 0x00553540 | RVA: 0x00554140 | VA: 0x00954140 | code: same
 // address taken by: GXSetTevOp
 //======================================================================
-void __cdecl j_j_GXSetTevOp_Impl(int a1)
+void j_j_GXSetTevOp_Impl(int a1)
 {
   GXSetTevOp_Impl(*(GXTevStageID *)(a1 + 8), *(GXTevMode *)(a1 + 0xC));
 }
@@ -856,7 +857,7 @@ void __cdecl j_j_GXSetTevOp_Impl(int a1)
 // 1.1.0 FO: 0x00553560 | RVA: 0x00554160 | VA: 0x00954160 | code: same
 // address taken by: GXSetTevOrder
 //======================================================================
-void __cdecl j_j_GXSetTevOrder_Impl(int *a1)
+void j_j_GXSetTevOrder_Impl(int *a1)
 {
   GXSetTevOrder_Impl((GXTevStageID)a1[2], (GXTexCoordID)a1[3], (GXTexMapID)a1[4], (GXChannelID)a1[5]);
 }
@@ -867,9 +868,9 @@ void __cdecl j_j_GXSetTevOrder_Impl(int *a1)
 // 1.1.0 FO: 0x00553590 | RVA: 0x00554190 | VA: 0x00954190 | code: same
 // address taken by: GXSetTexCopyDst
 //======================================================================
-void __cdecl j_j_GXSetTexCopyDst_Impl(int a1)
+void j_j_GXSetTexCopyDst_Impl(int a1)
 {
-  GXSetTexCopyDst_Impl(*(_WORD *)(a1 + 8), *(_WORD *)(a1 + 0xA), *(GXTexFmt *)(a1 + 0xC), *(_BYTE *)(a1 + 0x10));
+  GXSetTexCopyDst_Impl(*(uint16_t *)(a1 + 8), *(uint16_t *)(a1 + 0xA), *(GXTexFmt *)(a1 + 0xC), *(uint8_t *)(a1 + 0x10));
 }
 
 //======================================================================
@@ -878,7 +879,7 @@ void __cdecl j_j_GXSetTexCopyDst_Impl(int a1)
 // 1.1.0 FO: 0x005535C0 | RVA: 0x005541C0 | VA: 0x009541C0 | code: same
 // address taken by: GXSetTexCopySrc
 //======================================================================
-void __cdecl j_j_GXSetTexCopySrc_Impl(unsigned __int16 *a1)
+void j_j_GXSetTexCopySrc_Impl(uint16_t *a1)
 {
   GXSetTexCopySrc_Impl(a1[4], a1[5], a1[6], a1[7]);
 }
@@ -889,7 +890,7 @@ void __cdecl j_j_GXSetTexCopySrc_Impl(unsigned __int16 *a1)
 // 1.1.0 FO: 0x005535F0 | RVA: 0x005541F0 | VA: 0x009541F0 | code: same
 // address taken by: GXSetTexCoordGen2
 //======================================================================
-int *__cdecl j_j_GXSetTexCoordGen2_Impl(int *a1)
+int *j_j_GXSetTexCoordGen2_Impl(int *a1)
 {
   return GXSetTexCoordGen2_Impl(a1[2], a1[3], a1[4], a1[5]);
 }
@@ -899,10 +900,11 @@ int *__cdecl j_j_GXSetTexCoordGen2_Impl(int *a1)
 // FO: 0x005523B0 | RVA: 0x00552FB0 | VA: 0x00952FB0 | address: VERIFIED
 // 1.1.0 FO: 0x00553620 | RVA: 0x00554220 | VA: 0x00954220 | code: same
 // address taken by: GXSetViewport
+// call: void __usercall j_j_GXSetViewport_Impl(int a1@<esi>, int a2)
 //======================================================================
-void __usercall j_j_GXSetViewport_Impl(int a1@<esi>, int a2)
+void j_j_GXSetViewport_Impl(int a1, int a2)
 {
-  int savedregs; // [esp+18h] [ebp+0h] BYREF
+  int savedregs;
 
   GXSetViewport_Impl(
     (int)&savedregs,
@@ -921,9 +923,9 @@ void __usercall j_j_GXSetViewport_Impl(int a1@<esi>, int a2)
 // 1.1.0 FO: 0x00553680 | RVA: 0x00554280 | VA: 0x00954280 | code: same
 // address taken by: GXSetViewportJitter
 //======================================================================
-void __cdecl j_j_GXSetViewportJitter_Impl(float *a1)
+void j_j_GXSetViewportJitter_Impl(float *a1)
 {
-  GXSetViewportJitter_Impl(a1[2], a1[3], a1[4], a1[5], a1[6], a1[7], *((_DWORD *)a1 + 8));
+  GXSetViewportJitter_Impl(a1[2], a1[3], a1[4], a1[5], a1[6], a1[7], *((uint32_t *)a1 + 8));
 }
 
 //======================================================================
@@ -932,14 +934,14 @@ void __cdecl j_j_GXSetViewportJitter_Impl(float *a1)
 // 1.1.0 FO: 0x005536D0 | RVA: 0x005542D0 | VA: 0x009542D0 | code: same
 // address taken by: GXSetVtxAttrFmt
 //======================================================================
-void __cdecl j_j_GXSetVtxAttrFmt_Impl(int a1)
+void j_j_GXSetVtxAttrFmt_Impl(int a1)
 {
   GXSetVtxAttrFmt_Impl(
     *(GXVtxFmt *)(a1 + 8),
     *(GXAttr *)(a1 + 0xC),
     *(GXCompCnt *)(a1 + 0x10),
     *(GXCompType *)(a1 + 0x14),
-    *(_BYTE *)(a1 + 0x18));
+    *(uint8_t *)(a1 + 0x18));
 }
 
 //======================================================================
@@ -948,7 +950,7 @@ void __cdecl j_j_GXSetVtxAttrFmt_Impl(int a1)
 // 1.1.0 FO: 0x00553700 | RVA: 0x00554300 | VA: 0x00954300 | code: same
 // address taken by: GXSetVtxDesc
 //======================================================================
-void __cdecl j_j_GXSetVtxDesc_Impl(int a1)
+void j_j_GXSetVtxDesc_Impl(int a1)
 {
   GXSetVtxDesc_Impl(*(GXAttr *)(a1 + 8), *(GXAttrType *)(a1 + 0xC));
 }
@@ -959,9 +961,9 @@ void __cdecl j_j_GXSetVtxDesc_Impl(int a1)
 // 1.1.0 FO: 0x00553720 | RVA: 0x00554320 | VA: 0x00954320 | code: same
 // address taken by: GXSetZMode
 //======================================================================
-void __cdecl j_j_GXSetZMode_Impl(int a1)
+void j_j_GXSetZMode_Impl(int a1)
 {
-  GXSetZMode_Impl(*(_BYTE *)(a1 + 8), *(GXCompare *)(a1 + 0xC), *(_BYTE *)(a1 + 0x10));
+  GXSetZMode_Impl(*(uint8_t *)(a1 + 8), *(GXCompare *)(a1 + 0xC), *(uint8_t *)(a1 + 0x10));
 }
 
 //======================================================================
@@ -970,7 +972,7 @@ void __cdecl j_j_GXSetZMode_Impl(int a1)
 // 1.1.0 FO: 0x00553750 | RVA: 0x00554350 | VA: 0x00954350 | code: same
 // address taken by: GXTexCoord1f32
 //======================================================================
-void __cdecl j_j_GXTexCoord1f32_Impl(int a1)
+void j_j_GXTexCoord1f32_Impl(int a1)
 {
   GXTexCoord1f32_Impl(*(float *)(a1 + 8));
 }
@@ -981,9 +983,9 @@ void __cdecl j_j_GXTexCoord1f32_Impl(int a1)
 // 1.1.0 FO: 0x00553770 | RVA: 0x00554370 | VA: 0x00954370 | code: same
 // address taken by: GXTexCoord1s16
 //======================================================================
-void __cdecl j_j_GXTexCoord1s16_Impl(int a1)
+void j_j_GXTexCoord1s16_Impl(int a1)
 {
-  GXTexCoord1s16_Impl(*(_WORD *)(a1 + 8));
+  GXTexCoord1s16_Impl(*(uint16_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -992,9 +994,9 @@ void __cdecl j_j_GXTexCoord1s16_Impl(int a1)
 // 1.1.0 FO: 0x00553790 | RVA: 0x00554390 | VA: 0x00954390 | code: same
 // address taken by: GXTexCoord1s8
 //======================================================================
-void __cdecl j_j_GXTexCoord1s8_Impl(int a1)
+void j_j_GXTexCoord1s8_Impl(int a1)
 {
-  GXTexCoord1s8_Impl(*(_BYTE *)(a1 + 8));
+  GXTexCoord1s8_Impl(*(uint8_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -1003,9 +1005,9 @@ void __cdecl j_j_GXTexCoord1s8_Impl(int a1)
 // 1.1.0 FO: 0x005537B0 | RVA: 0x005543B0 | VA: 0x009543B0 | code: same
 // address taken by: GXTexCoord1u16
 //======================================================================
-void __cdecl j_j_GXTexCoord1u16_Impl(int a1)
+void j_j_GXTexCoord1u16_Impl(int a1)
 {
-  GXTexCoord1u16_Impl(*(_WORD *)(a1 + 8));
+  GXTexCoord1u16_Impl(*(uint16_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -1014,9 +1016,9 @@ void __cdecl j_j_GXTexCoord1u16_Impl(int a1)
 // 1.1.0 FO: 0x005537D0 | RVA: 0x005543D0 | VA: 0x009543D0 | code: same
 // address taken by: GXTexCoord1u8
 //======================================================================
-void __cdecl j_j_GXTexCoord1u8_Impl(int a1)
+void j_j_GXTexCoord1u8_Impl(int a1)
 {
-  GXTexCoord1u8_Impl(*(_BYTE *)(a1 + 8));
+  GXTexCoord1u8_Impl(*(uint8_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -1025,9 +1027,9 @@ void __cdecl j_j_GXTexCoord1u8_Impl(int a1)
 // 1.1.0 FO: 0x005537F0 | RVA: 0x005543F0 | VA: 0x009543F0 | code: same
 // address taken by: GXTexCoord1x16
 //======================================================================
-void __cdecl j_j_GXTexCoord1x16_Impl(int a1)
+void j_j_GXTexCoord1x16_Impl(int a1)
 {
-  GXTexCoord1x16_Impl(*(_WORD *)(a1 + 8));
+  GXTexCoord1x16_Impl(*(uint16_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -1036,9 +1038,9 @@ void __cdecl j_j_GXTexCoord1x16_Impl(int a1)
 // 1.1.0 FO: 0x00553810 | RVA: 0x00554410 | VA: 0x00954410 | code: same
 // address taken by: GXTexCoord1x8
 //======================================================================
-void __cdecl j_j_GXTexCoord1x8_Impl(int a1)
+void j_j_GXTexCoord1x8_Impl(int a1)
 {
-  GXTexCoord1x8_Impl(*(_BYTE *)(a1 + 8));
+  GXTexCoord1x8_Impl(*(uint8_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -1047,7 +1049,7 @@ void __cdecl j_j_GXTexCoord1x8_Impl(int a1)
 // 1.1.0 FO: 0x00553830 | RVA: 0x00554430 | VA: 0x00954430 | code: same
 // address taken by: GXTexCoord2f32
 //======================================================================
-void __cdecl j_j_GXTexCoord2f32_Impl(int a1)
+void j_j_GXTexCoord2f32_Impl(int a1)
 {
   GXTexCoord2f32_Impl(*(float *)(a1 + 8), *(float *)(a1 + 0xC));
 }
@@ -1058,9 +1060,9 @@ void __cdecl j_j_GXTexCoord2f32_Impl(int a1)
 // 1.1.0 FO: 0x00553860 | RVA: 0x00554460 | VA: 0x00954460 | code: same
 // address taken by: GXTexCoord2s16
 //======================================================================
-void __cdecl j_j_GXTexCoord2s16_Impl(int a1)
+void j_j_GXTexCoord2s16_Impl(int a1)
 {
-  GXTexCoord2s16_Impl(*(_WORD *)(a1 + 8), *(_WORD *)(a1 + 0xA));
+  GXTexCoord2s16_Impl(*(uint16_t *)(a1 + 8), *(uint16_t *)(a1 + 0xA));
 }
 
 //======================================================================
@@ -1069,9 +1071,9 @@ void __cdecl j_j_GXTexCoord2s16_Impl(int a1)
 // 1.1.0 FO: 0x00553880 | RVA: 0x00554480 | VA: 0x00954480 | code: same
 // address taken by: GXTexCoord2s8
 //======================================================================
-void __cdecl j_j_GXTexCoord2s8_Impl(int a1)
+void j_j_GXTexCoord2s8_Impl(int a1)
 {
-  GXTexCoord2s8_Impl(*(_BYTE *)(a1 + 8), *(_BYTE *)(a1 + 9));
+  GXTexCoord2s8_Impl(*(uint8_t *)(a1 + 8), *(uint8_t *)(a1 + 9));
 }
 
 //======================================================================
@@ -1080,9 +1082,9 @@ void __cdecl j_j_GXTexCoord2s8_Impl(int a1)
 // 1.1.0 FO: 0x005538A0 | RVA: 0x005544A0 | VA: 0x009544A0 | code: same
 // address taken by: GXTexCoord2u16
 //======================================================================
-void __cdecl j_j_GXTexCoord2u16_Impl(int a1)
+void j_j_GXTexCoord2u16_Impl(int a1)
 {
-  GXTexCoord2u16_Impl(*(_WORD *)(a1 + 8), *(_WORD *)(a1 + 0xA));
+  GXTexCoord2u16_Impl(*(uint16_t *)(a1 + 8), *(uint16_t *)(a1 + 0xA));
 }
 
 //======================================================================
@@ -1091,9 +1093,9 @@ void __cdecl j_j_GXTexCoord2u16_Impl(int a1)
 // 1.1.0 FO: 0x005538C0 | RVA: 0x005544C0 | VA: 0x009544C0 | code: same
 // address taken by: GXTexCoord2u8
 //======================================================================
-void __cdecl j_j_GXTexCoord2u8_Impl(int a1)
+void j_j_GXTexCoord2u8_Impl(int a1)
 {
-  GXTexCoord2u8_Impl(*(_BYTE *)(a1 + 8), *(_BYTE *)(a1 + 9));
+  GXTexCoord2u8_Impl(*(uint8_t *)(a1 + 8), *(uint8_t *)(a1 + 9));
 }
 
 //======================================================================
@@ -1101,28 +1103,26 @@ void __cdecl j_j_GXTexCoord2u8_Impl(int a1)
 // FO: 0x00552670 | RVA: 0x00553270 | VA: 0x00953270 | address: VERIFIED
 // 1.1.0 FO: 0x005538E0 | RVA: 0x005544E0 | VA: 0x009544E0 | code: same
 // address taken by: GXClearDisplayList_mb
+// call: __stdcall
 //======================================================================
-void __stdcall GXClearDisplayList_mb_Impl()
+void GXClearDisplayList_mb_Impl()
 {
   dword_DD1A1C = 0;
   dword_DD1A20 = 0;
   dword_DD1A24 = 0;
   dword_DD1A28 = 0;
 }
-// DD1A1C: using guessed type int dword_DD1A1C;
-// DD1A20: using guessed type int dword_DD1A20;
-// DD1A24: using guessed type int dword_DD1A24;
-// DD1A28: using guessed type int dword_DD1A28;
 
 //======================================================================
 // j_j_GXCallDisplayList_Impl
 // FO: 0x00552690 | RVA: 0x00553290 | VA: 0x00953290 | address: VERIFIED
 // 1.1.0 FO: 0x00553900 | RVA: 0x00554500 | VA: 0x00954500 | code: same
 // address taken by: GXCallDisplayList
+// call: void __usercall j_j_GXCallDisplayList_Impl(int a1@<edi>, int a2@<esi>, int a3)
 //======================================================================
-void __usercall j_j_GXCallDisplayList_Impl(int a1@<edi>, int a2@<esi>, int a3)
+void j_j_GXCallDisplayList_Impl(int a1, int a2, int a3)
 {
-  GXCallDisplayList_Impl(a1, a2, *(unsigned int **)(a3 + 8), *(_DWORD *)(a3 + 0xC), *(_DWORD **)(a3 + 0x10));
+  GXCallDisplayList_Impl(a1, a2, *(uint32_t **)(a3 + 8), *(uint32_t *)(a3 + 0xC), *(uint32_t **)(a3 + 0x10));
 }
 
 //======================================================================
@@ -1131,9 +1131,9 @@ void __usercall j_j_GXCallDisplayList_Impl(int a1@<edi>, int a2@<esi>, int a3)
 // 1.1.0 FO: 0x00553930 | RVA: 0x00554530 | VA: 0x00954530 | code: same
 // address taken by: GXCallDisplayList_0
 //======================================================================
-_DWORD *__cdecl j_j_GXCallDisplayList_0_Impl(int a1)
+uint32_t *j_j_GXCallDisplayList_0_Impl(int a1)
 {
-  return GXCallDisplayList_0_Impl(*(unsigned int **)(a1 + 8), *(_DWORD *)(a1 + 0xC), *(_DWORD **)(a1 + 0x10));
+  return GXCallDisplayList_0_Impl(*(uint32_t **)(a1 + 8), *(uint32_t *)(a1 + 0xC), *(uint32_t **)(a1 + 0x10));
 }
 
 //======================================================================
@@ -1142,9 +1142,9 @@ _DWORD *__cdecl j_j_GXCallDisplayList_0_Impl(int a1)
 // 1.1.0 FO: 0x00553960 | RVA: 0x00554560 | VA: 0x00954560 | code: same
 // address taken by: GXCallDisplayList_1
 //======================================================================
-_DWORD *__cdecl j_j_GXCallDisplayList_1_Impl(int a1)
+uint32_t *j_j_GXCallDisplayList_1_Impl(int a1)
 {
-  return GXCallDisplayList_1_Impl(*(unsigned int **)(a1 + 8), *(_DWORD *)(a1 + 0xC), *(_DWORD **)(a1 + 0x10));
+  return GXCallDisplayList_1_Impl(*(uint32_t **)(a1 + 8), *(uint32_t *)(a1 + 0xC), *(uint32_t **)(a1 + 0x10));
 }
 
 //======================================================================
@@ -1153,9 +1153,9 @@ _DWORD *__cdecl j_j_GXCallDisplayList_1_Impl(int a1)
 // 1.1.0 FO: 0x00553990 | RVA: 0x00554590 | VA: 0x00954590 | code: same
 // address taken by: _GXCopyTex
 //======================================================================
-void __cdecl j_j___GXCopyTex_Impl(int a1)
+void j_j___GXCopyTex_Impl(int a1)
 {
-  __GXCopyTex_Impl(*(void **)(a1 + 8), *(_BYTE *)(a1 + 0xC));
+  __GXCopyTex_Impl(*(void **)(a1 + 8), *(uint8_t *)(a1 + 0xC));
 }
 
 //======================================================================
@@ -1165,10 +1165,10 @@ void __cdecl j_j___GXCopyTex_Impl(int a1)
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: GX_ScreenDisp
 //======================================================================
-HRESULT __cdecl wrap_Render2DTexturedQuad_553340(int a1)
+HRESULT wrap_Render2DTexturedQuad_553340(int a1)
 {
   return Render2DTexturedQuad(
-           *(_DWORD *)(a1 + 8),
+           *(uint32_t *)(a1 + 8),
            *(float *)(a1 + 0xC),
            *(float *)(a1 + 0x10),
            *(float *)(a1 + 0x14),
@@ -1177,7 +1177,7 @@ HRESULT __cdecl wrap_Render2DTexturedQuad_553340(int a1)
            *(float *)(a1 + 0x20),
            *(float *)(a1 + 0x24),
            *(float *)(a1 + 0x28),
-           *(_DWORD *)(a1 + 0x2C));
+           *(uint32_t *)(a1 + 0x2C));
 }
 
 //======================================================================
@@ -1186,19 +1186,19 @@ HRESULT __cdecl wrap_Render2DTexturedQuad_553340(int a1)
 // 1.1.0 FO: 0x00553A30 | RVA: 0x00554630 | VA: 0x00954630 | code: same
 // address taken by: GXInitTexObj
 //======================================================================
-GXTexObj_D3D *__cdecl j_j_GXInitTexObj_Impl(int a1)
+GXTexObj_D3D *j_j_GXInitTexObj_Impl(int a1)
 {
   return GXInitTexObj_Impl(
-           *(_DWORD *)(a1 + 8),
+           *(uint32_t *)(a1 + 8),
            *(void **)(a1 + 0xC),
-           *(_WORD *)(a1 + 0x10),
-           *(_WORD *)(a1 + 0x12),
+           *(uint16_t *)(a1 + 0x10),
+           *(uint16_t *)(a1 + 0x12),
            *(GXTexFmt *)(a1 + 0x14),
-           *(_DWORD *)(a1 + 0x18),
-           *(_DWORD *)(a1 + 0x1C),
-           *(_DWORD *)(a1 + 0x20),
-           *(_BYTE *)(a1 + 0x24),
-           *(_DWORD *)(a1 + 0x28));
+           *(uint32_t *)(a1 + 0x18),
+           *(uint32_t *)(a1 + 0x1C),
+           *(uint32_t *)(a1 + 0x20),
+           *(uint8_t *)(a1 + 0x24),
+           *(uint32_t *)(a1 + 0x28));
 }
 
 //======================================================================
@@ -1207,9 +1207,9 @@ GXTexObj_D3D *__cdecl j_j_GXInitTexObj_Impl(int a1)
 // 1.1.0 FO: 0x00553A80 | RVA: 0x00554680 | VA: 0x00954680 | code: same
 // address taken by: GX_RenderThread, _GXLoadImagePack_0
 //======================================================================
-uint32_t *__cdecl j_j___GXLoadImagePack_0_Impl(int a1)
+uint32_t *j_j___GXLoadImagePack_0_Impl(int a1)
 {
-  return __GXLoadImagePack_0_Impl(*(_DWORD *)(a1 + 8), *(_WORD *)(a1 + 0xC));
+  return __GXLoadImagePack_0_Impl(*(uint32_t *)(a1 + 8), *(uint16_t *)(a1 + 0xC));
 }
 
 //======================================================================
@@ -1218,9 +1218,9 @@ uint32_t *__cdecl j_j___GXLoadImagePack_0_Impl(int a1)
 // 1.1.0 FO: 0x00553AA0 | RVA: 0x005546A0 | VA: 0x009546A0 | code: same
 // address taken by: GX_RenderThread, _GXLoadImagePack_0_Checked
 //======================================================================
-uint32_t *__cdecl j_j___GXLoadImagePack_0_Checked_Impl(int a1)
+uint32_t *j_j___GXLoadImagePack_0_Checked_Impl(int a1)
 {
-  return __GXLoadImagePack_0_Checked_Impl(*(_DWORD *)(a1 + 8), *(_WORD *)(a1 + 0xC));
+  return __GXLoadImagePack_0_Checked_Impl(*(uint32_t *)(a1 + 8), *(uint16_t *)(a1 + 0xC));
 }
 
 //======================================================================
@@ -1229,9 +1229,9 @@ uint32_t *__cdecl j_j___GXLoadImagePack_0_Checked_Impl(int a1)
 // 1.1.0 FO: 0x00553AC0 | RVA: 0x005546C0 | VA: 0x009546C0 | code: same
 // address taken by: GX_RenderThread, _GXLoadImagePack
 //======================================================================
-void __cdecl j_j___GXLoadImagePack_Impl(int a1)
+void j_j___GXLoadImagePack_Impl(int a1)
 {
-  __GXLoadImagePack_Impl(*(unsigned __int8 **)(a1 + 8), *(_WORD *)(a1 + 0xC));
+  __GXLoadImagePack_Impl(*(uint8_t **)(a1 + 8), *(uint16_t *)(a1 + 0xC));
 }
 
 //======================================================================
@@ -1240,9 +1240,9 @@ void __cdecl j_j___GXLoadImagePack_Impl(int a1)
 // 1.1.0 FO: 0x00553AE0 | RVA: 0x005546E0 | VA: 0x009546E0 | code: same
 // address taken by: GX_RenderThread, _GXLoadImagePack_Checked
 //======================================================================
-unsigned int __cdecl j_j___GXLoadImagePack_Checked_Impl(int a1)
+uint32_t j_j___GXLoadImagePack_Checked_Impl(int a1)
 {
-  return __GXLoadImagePack_Checked_Impl(*(_DWORD *)(a1 + 8), *(_WORD *)(a1 + 0xC));
+  return __GXLoadImagePack_Checked_Impl(*(uint32_t *)(a1 + 8), *(uint16_t *)(a1 + 0xC));
 }
 
 //======================================================================
@@ -1251,9 +1251,9 @@ unsigned int __cdecl j_j___GXLoadImagePack_Checked_Impl(int a1)
 // 1.1.0 FO: 0x00553B00 | RVA: 0x00554700 | VA: 0x00954700 | code: same
 // address taken by: GXExt_SetThermoTlut
 //======================================================================
-int __cdecl j_j_GXExt_SetThermoTlut_Impl(int a1)
+int j_j_GXExt_SetThermoTlut_Impl(int a1)
 {
-  return GXExt_SetThermoTlut_Impl(*(_DWORD *)(a1 + 8));
+  return GXExt_SetThermoTlut_Impl(*(uint32_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -1263,9 +1263,9 @@ int __cdecl j_j_GXExt_SetThermoTlut_Impl(int a1)
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: GXCommandQueue_EnqueueCmd
 //======================================================================
-int __cdecl wrap_Release_Texture_Resources_By_ID_5534C0(int a1)
+int wrap_Release_Texture_Resources_By_ID_5534C0(int a1)
 {
-  return Release_Texture_Resources_By_ID(*(_DWORD *)(a1 + 8));
+  return Release_Texture_Resources_By_ID(*(uint32_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -1275,9 +1275,9 @@ int __cdecl wrap_Release_Texture_Resources_By_ID_5534C0(int a1)
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: GXCommandQueue_SetParameter
 //======================================================================
-uint8_t *__cdecl wrap_Get_Texture_Packet_By_ID_5534F0(int a1)
+uint8_t *wrap_Get_Texture_Packet_By_ID_5534F0(int a1)
 {
-  return Get_Texture_Packet_By_ID(*(_BYTE *)(a1 + 8));
+  return Get_Texture_Packet_By_ID(*(uint8_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -1287,9 +1287,9 @@ uint8_t *__cdecl wrap_Get_Texture_Packet_By_ID_5534F0(int a1)
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: GX_Queue_Two_Byte_Command
 //======================================================================
-uint8_t *__cdecl wrap_ManageTexturePacket_553510(int a1)
+uint8_t *wrap_ManageTexturePacket_553510(int a1)
 {
-  return ManageTexturePacket(*(_BYTE *)(a1 + 8), *(_BYTE *)(a1 + 9));
+  return ManageTexturePacket(*(uint8_t *)(a1 + 8), *(uint8_t *)(a1 + 9));
 }
 
 //======================================================================
@@ -1299,9 +1299,9 @@ uint8_t *__cdecl wrap_ManageTexturePacket_553510(int a1)
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: GX_Queue_Command_558F30
 //======================================================================
-uint8_t *__cdecl wrap_ManageTextureByMask_553530(int a1)
+uint8_t *wrap_ManageTextureByMask_553530(int a1)
 {
-  return ManageTextureByMask(*(_BYTE *)(a1 + 8), *(_BYTE *)(a1 + 9), *(_WORD *)(a1 + 0xA));
+  return ManageTextureByMask(*(uint8_t *)(a1 + 8), *(uint8_t *)(a1 + 9), *(uint16_t *)(a1 + 0xA));
 }
 
 //======================================================================
@@ -1311,9 +1311,9 @@ uint8_t *__cdecl wrap_ManageTextureByMask_553530(int a1)
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: GX_queueCommand_0xC
 //======================================================================
-uint8_t *__cdecl wrap_CreateBufferEntry_553560(int a1)
+uint8_t *wrap_CreateBufferEntry_553560(int a1)
 {
-  return CreateBufferEntry(*(_BYTE *)(a1 + 8), *(_WORD *)(a1 + 0xA));
+  return CreateBufferEntry(*(uint8_t *)(a1 + 8), *(uint16_t *)(a1 + 0xA));
 }
 
 //======================================================================
@@ -1323,9 +1323,9 @@ uint8_t *__cdecl wrap_CreateBufferEntry_553560(int a1)
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: GXCommandQueue_QueueCommand
 //======================================================================
-int __cdecl wrap_CallIndexedRenderer_553580(int a1)
+int wrap_CallIndexedRenderer_553580(int a1)
 {
-  return CallIndexedRenderer(*(_DWORD *)(a1 + 8));
+  return CallIndexedRenderer(*(uint32_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -1335,7 +1335,7 @@ int __cdecl wrap_CallIndexedRenderer_553580(int a1)
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: GXQueue_push_cmd0xC_557E20
 //======================================================================
-IDirect3DTexture9 *__cdecl wrap_ReleaseTextureObject_5535A0(int a1)
+IDirect3DTexture9 *wrap_ReleaseTextureObject_5535A0(int a1)
 {
   return ReleaseTextureObject((int *)(a1 + 8));
 }
@@ -1347,9 +1347,9 @@ IDirect3DTexture9 *__cdecl wrap_ReleaseTextureObject_5535A0(int a1)
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: GXQueue_push_cmd0xC_557EF0
 //======================================================================
-int __cdecl wrap_setval_CC7500_xref_5535D0(int a1)
+int wrap_setval_CC7500_xref_5535D0(int a1)
 {
-  return setval_CC7500_xref(*(_DWORD *)(a1 + 8));
+  return setval_CC7500_xref(*(uint32_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -1359,7 +1359,7 @@ int __cdecl wrap_setval_CC7500_xref_5535D0(int a1)
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: GXEnqueueCommand2
 //======================================================================
-void *__cdecl wrap_SetPointerValue_5535F0(int a1)
+void *wrap_SetPointerValue_5535F0(int a1)
 {
   return SetPointerValue(*(void **)(a1 + 8));
 }
@@ -1371,9 +1371,9 @@ void *__cdecl wrap_SetPointerValue_5535F0(int a1)
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: GX_QueueDwordCommand4
 //======================================================================
-int __cdecl wrap_SetTextureStageFlags_553610(int a1)
+int wrap_SetTextureStageFlags_553610(int a1)
 {
-  return SetTextureStageFlags(*(_DWORD *)(a1 + 8));
+  return SetTextureStageFlags(*(uint32_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -1383,9 +1383,9 @@ int __cdecl wrap_SetTextureStageFlags_553610(int a1)
 // name: LIKELY (was unnamed in the original listing)
 // address taken by: GXQueueBlendCommand
 //======================================================================
-int __cdecl call_SetGraphicsMode_553630(int a1)
+int call_SetGraphicsMode_553630(int a1)
 {
-  int savedregs; // [esp+0h] [ebp+0h]
+  int savedregs;
 
   return SetGraphicsMode(*(HDC *)(a1 + 8), savedregs);
 }
@@ -1398,9 +1398,9 @@ int __cdecl call_SetGraphicsMode_553630(int a1)
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: GX_QueueCommand
 //======================================================================
-int __cdecl wrap_SetGfxParameter_553650(int a1)
+int wrap_SetGfxParameter_553650(int a1)
 {
-  return SetGfxParameter(*(_DWORD *)(a1 + 8));
+  return SetGfxParameter(*(uint32_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -1410,9 +1410,9 @@ int __cdecl wrap_SetGfxParameter_553650(int a1)
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: GXCommandQueue_SetParam
 //======================================================================
-int __cdecl wrap_Set_Global_Int_Value_553670(int a1)
+int wrap_Set_Global_Int_Value_553670(int a1)
 {
-  return Set_Global_Int_Value(*(_DWORD *)(a1 + 8));
+  return Set_Global_Int_Value(*(uint32_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -1422,9 +1422,9 @@ int __cdecl wrap_Set_Global_Int_Value_553670(int a1)
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: GX_QueueDwordCommand8
 //======================================================================
-int __cdecl wrap_SetIndexFromValue_553690(int a1)
+int wrap_SetIndexFromValue_553690(int a1)
 {
-  return SetIndexFromValue(*(_DWORD *)(a1 + 8));
+  return SetIndexFromValue(*(uint32_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -1434,9 +1434,9 @@ int __cdecl wrap_SetIndexFromValue_553690(int a1)
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: GX_SetBlendMode
 //======================================================================
-int __cdecl wrap_SetGlobalParameter_5536B0(int a1)
+int wrap_SetGlobalParameter_5536B0(int a1)
 {
-  return SetGlobalParameter(*(_DWORD *)(a1 + 8));
+  return SetGlobalParameter(*(uint32_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -1446,9 +1446,9 @@ int __cdecl wrap_SetGlobalParameter_5536B0(int a1)
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: GX_Queue_Int_To_554940
 //======================================================================
-int __cdecl wrap_SetGlobalValue_5536D0(int a1)
+int wrap_SetGlobalValue_5536D0(int a1)
 {
-  return SetGlobalValue(*(_DWORD *)(a1 + 8));
+  return SetGlobalValue(*(uint32_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -1458,9 +1458,9 @@ int __cdecl wrap_SetGlobalValue_5536D0(int a1)
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: GX_SetParameter
 //======================================================================
-int __cdecl wrap_Set_Graphics_Global_53B710_5536F0(int a1)
+int wrap_Set_Graphics_Global_53B710_5536F0(int a1)
 {
-  return Set_Graphics_Global_53B710(*(_DWORD *)(a1 + 8));
+  return Set_Graphics_Global_53B710(*(uint32_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -1470,9 +1470,9 @@ int __cdecl wrap_Set_Graphics_Global_53B710_5536F0(int a1)
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: GXEnqueueCommand
 //======================================================================
-int __cdecl wrap_SetRenderParameters_553710(int a1)
+int wrap_SetRenderParameters_553710(int a1)
 {
-  return SetRenderParameters(*(_DWORD *)(a1 + 8));
+  return SetRenderParameters(*(uint32_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -1482,9 +1482,9 @@ int __cdecl wrap_SetRenderParameters_553710(int a1)
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: GX_QueueDwordCommand7
 //======================================================================
-int __cdecl wrap_SetIndexFromValue2_553730(int a1)
+int wrap_SetIndexFromValue2_553730(int a1)
 {
-  return SetIndexFromValue2(*(_DWORD *)(a1 + 8));
+  return SetIndexFromValue2(*(uint32_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -1494,9 +1494,9 @@ int __cdecl wrap_SetIndexFromValue2_553730(int a1)
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: GX_QueueDwordCommand
 //======================================================================
-int __cdecl wrap_Set_Graphics_Global_53B740_553750(int a1)
+int wrap_Set_Graphics_Global_53B740_553750(int a1)
 {
-  return Set_Graphics_Global_53B740(*(_DWORD *)(a1 + 8));
+  return Set_Graphics_Global_53B740(*(uint32_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -1506,9 +1506,9 @@ int __cdecl wrap_Set_Graphics_Global_53B740_553750(int a1)
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: GX_Queue_Int_To_5549E0
 //======================================================================
-int __cdecl wrap_Set_Global_CEC55C_Value_553770(int a1)
+int wrap_Set_Global_CEC55C_Value_553770(int a1)
 {
-  return Set_Global_CEC55C_Value(*(_DWORD *)(a1 + 8));
+  return Set_Global_CEC55C_Value(*(uint32_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -1518,9 +1518,9 @@ int __cdecl wrap_Set_Global_CEC55C_Value_553770(int a1)
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: GX_SetCullMode
 //======================================================================
-int __cdecl wrap_SetDwordValue_553790(int a1)
+int wrap_SetDwordValue_553790(int a1)
 {
-  return SetDwordValue(*(_DWORD *)(a1 + 8));
+  return SetDwordValue(*(uint32_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -1530,9 +1530,9 @@ int __cdecl wrap_SetDwordValue_553790(int a1)
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: GX_Queue_Function_5597F0
 //======================================================================
-int __cdecl wrap_SetLightingMode_5537B0(int a1)
+int wrap_SetLightingMode_5537B0(int a1)
 {
-  return SetLightingMode(*(_DWORD *)(a1 + 8));
+  return SetLightingMode(*(uint32_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -1542,9 +1542,9 @@ int __cdecl wrap_SetLightingMode_5537B0(int a1)
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: GX_Queue_Int_To_554A40
 //======================================================================
-int __cdecl wrap_Set_Fog_Parameters_By_Index_5537D0(int a1)
+int wrap_Set_Fog_Parameters_By_Index_5537D0(int a1)
 {
-  return Set_Fog_Parameters_By_Index(*(_DWORD *)(a1 + 8));
+  return Set_Fog_Parameters_By_Index(*(uint32_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -1554,9 +1554,9 @@ int __cdecl wrap_Set_Fog_Parameters_By_Index_5537D0(int a1)
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: GXCommandQueue_Execute
 //======================================================================
-int __cdecl wrap_SetGraphicsMode2_5537F0(int a1)
+int wrap_SetGraphicsMode2_5537F0(int a1)
 {
-  return SetGraphicsMode2(*(_DWORD *)(a1 + 8));
+  return SetGraphicsMode2(*(uint32_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -1566,9 +1566,9 @@ int __cdecl wrap_SetGraphicsMode2_5537F0(int a1)
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: GX_Queue_Function_559940
 //======================================================================
-int __cdecl wrap_SetActiveTexCoordIndex_553810(int a1)
+int wrap_SetActiveTexCoordIndex_553810(int a1)
 {
-  return SetActiveTexCoordIndex(*(_DWORD *)(a1 + 8));
+  return SetActiveTexCoordIndex(*(uint32_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -1578,9 +1578,9 @@ int __cdecl wrap_SetActiveTexCoordIndex_553810(int a1)
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: GX_QueueDwordCommand2
 //======================================================================
-int __cdecl wrap_SetGraphicsState_553830(int a1)
+int wrap_SetGraphicsState_553830(int a1)
 {
-  return SetGraphicsState(*(_DWORD *)(a1 + 8));
+  return SetGraphicsState(*(uint32_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -1590,9 +1590,9 @@ int __cdecl wrap_SetGraphicsState_553830(int a1)
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: GXQueue_push_cmd0xC_5587B0
 //======================================================================
-int __cdecl wrap_SetGlobalVariable_CC6BEC_553850(int a1)
+int wrap_SetGlobalVariable_CC6BEC_553850(int a1)
 {
-  return SetGlobalVariable_CC6BEC(*(_DWORD *)(a1 + 8));
+  return SetGlobalVariable_CC6BEC(*(uint32_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -1602,9 +1602,9 @@ int __cdecl wrap_SetGlobalVariable_CC6BEC_553850(int a1)
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: GXQueueCommand
 //======================================================================
-int __cdecl wrap_SetDeviceValue_553870(int a1)
+int wrap_SetDeviceValue_553870(int a1)
 {
-  return SetDeviceValue(*(_DWORD *)(a1 + 8));
+  return SetDeviceValue(*(uint32_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -1614,9 +1614,9 @@ int __cdecl wrap_SetDeviceValue_553870(int a1)
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: GXCommandQueue_SetIntegerParam
 //======================================================================
-int __cdecl wrap_SetRenderState_553890(int a1)
+int wrap_SetRenderState_553890(int a1)
 {
-  return SetRenderState(*(_DWORD *)(a1 + 8));
+  return SetRenderState(*(uint32_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -1626,7 +1626,7 @@ int __cdecl wrap_SetRenderState_553890(int a1)
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: GX_Queue_Float_Command
 //======================================================================
-void __cdecl wrap_SetGlobalFloat_5538B0(int a1)
+void wrap_SetGlobalFloat_5538B0(int a1)
 {
   SetGlobalFloat(*(float *)(a1 + 8));
 }
@@ -1638,9 +1638,9 @@ void __cdecl wrap_SetGlobalFloat_5538B0(int a1)
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: GX_Queue_Handler_559BE0
 //======================================================================
-int __cdecl wrap_Set_Global_Value_53B770_5538D0(int a1)
+int wrap_Set_Global_Value_53B770_5538D0(int a1)
 {
-  return Set_Global_Value_53B770(*(_DWORD *)(a1 + 8));
+  return Set_Global_Value_53B770(*(uint32_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -1650,9 +1650,9 @@ int __cdecl wrap_Set_Global_Value_53B770_5538D0(int a1)
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: GX_Queue_Process_Int_Command
 //======================================================================
-int __cdecl wrap_SetRenderMode_5538F0(int a1)
+int wrap_SetRenderMode_5538F0(int a1)
 {
-  return SetRenderMode(*(_DWORD *)(a1 + 8));
+  return SetRenderMode(*(uint32_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -1662,9 +1662,9 @@ int __cdecl wrap_SetRenderMode_5538F0(int a1)
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: GXQueueParameterCommand
 //======================================================================
-void __cdecl wrap_Set_Global_Float_From_Int_553910(int a1)
+void wrap_Set_Global_Float_From_Int_553910(int a1)
 {
-  Set_Global_Float_From_Int(*(_DWORD *)(a1 + 8));
+  Set_Global_Float_From_Int(*(uint32_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -1674,9 +1674,9 @@ void __cdecl wrap_Set_Global_Float_From_Int_553910(int a1)
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: GX_QueueDwordCommand6
 //======================================================================
-int __cdecl wrap_SetIndexFromValue3_553930(int a1)
+int wrap_SetIndexFromValue3_553930(int a1)
 {
-  return SetIndexFromValue3(*(_DWORD *)(a1 + 8));
+  return SetIndexFromValue3(*(uint32_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -1686,9 +1686,9 @@ int __cdecl wrap_SetIndexFromValue3_553930(int a1)
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: GXCommandQueue_SubmitCmd
 //======================================================================
-int __cdecl wrap_Graphics_Parameter_53B1D0_553950(int a1)
+int wrap_Graphics_Parameter_53B1D0_553950(int a1)
 {
-  return Graphics_Parameter_53B1D0(*(_DWORD *)(a1 + 8));
+  return Graphics_Parameter_53B1D0(*(uint32_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -1698,9 +1698,9 @@ int __cdecl wrap_Graphics_Parameter_53B1D0_553950(int a1)
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: GX_QueueDwordCommand3
 //======================================================================
-int __cdecl wrap_SetGraphicsParameter_553970(int a1)
+int wrap_SetGraphicsParameter_553970(int a1)
 {
-  return SetGraphicsParameter(*(_DWORD *)(a1 + 8));
+  return SetGraphicsParameter(*(uint32_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -1710,9 +1710,9 @@ int __cdecl wrap_SetGraphicsParameter_553970(int a1)
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: GXQueueIntCommand
 //======================================================================
-int __cdecl wrap_SetGlobalA4_553990(int a1)
+int wrap_SetGlobalA4_553990(int a1)
 {
-  return SetGlobalA4(*(_DWORD *)(a1 + 8));
+  return SetGlobalA4(*(uint32_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -1722,9 +1722,9 @@ int __cdecl wrap_SetGlobalA4_553990(int a1)
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: GX_QueueDwordCommand5
 //======================================================================
-int __cdecl wrap_SetGlobalVar_5539B0(int a1)
+int wrap_SetGlobalVar_5539B0(int a1)
 {
-  return SetGlobalVar(*(_DWORD *)(a1 + 8));
+  return SetGlobalVar(*(uint32_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -1734,9 +1734,9 @@ int __cdecl wrap_SetGlobalVar_5539B0(int a1)
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: GXQueueExtCommand
 //======================================================================
-int __cdecl wrap_SetAudioParameterByIndex_5539D0(int a1)
+int wrap_SetAudioParameterByIndex_5539D0(int a1)
 {
-  return SetAudioParameterByIndex(*(_DWORD *)(a1 + 8));
+  return SetAudioParameterByIndex(*(uint32_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -1746,9 +1746,9 @@ int __cdecl wrap_SetAudioParameterByIndex_5539D0(int a1)
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: GX_SetStencilMode
 //======================================================================
-int __cdecl wrap_MapValueToIndex_5539F0(int a1)
+int wrap_MapValueToIndex_5539F0(int a1)
 {
-  return MapValueToIndex(*(_DWORD *)(a1 + 8));
+  return MapValueToIndex(*(uint32_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -1758,9 +1758,9 @@ int __cdecl wrap_MapValueToIndex_5539F0(int a1)
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: GX_SetZCompare
 //======================================================================
-int __cdecl wrap_SetLightingState_553A10(int a1)
+int wrap_SetLightingState_553A10(int a1)
 {
-  return SetLightingState(*(_DWORD *)(a1 + 8));
+  return SetLightingState(*(uint32_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -1770,9 +1770,9 @@ int __cdecl wrap_SetLightingState_553A10(int a1)
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: GXCommandQueue_AddCommand
 //======================================================================
-int __cdecl wrap_Map_Value_To_Global_Index_553A30(int a1)
+int wrap_Map_Value_To_Global_Index_553A30(int a1)
 {
-  return Map_Value_To_Global_Index(*(_DWORD *)(a1 + 8));
+  return Map_Value_To_Global_Index(*(uint32_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -1782,7 +1782,7 @@ int __cdecl wrap_Map_Value_To_Global_Index_553A30(int a1)
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: GXQueueFloatCommand
 //======================================================================
-void __cdecl wrap_SetRenderScale_553A50(int a1)
+void wrap_SetRenderScale_553A50(int a1)
 {
   SetRenderScale(*(float *)(a1 + 8));
 }
@@ -1794,9 +1794,9 @@ void __cdecl wrap_SetRenderScale_553A50(int a1)
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: GXQueueAlphaCommand
 //======================================================================
-int __cdecl wrap_Set_Graphics_Parameter_53B6D0_553A70(int a1)
+int wrap_Set_Graphics_Parameter_53B6D0_553A70(int a1)
 {
-  return Set_Graphics_Parameter_53B6D0(*(_DWORD *)(a1 + 8));
+  return Set_Graphics_Parameter_53B6D0(*(uint32_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -1806,9 +1806,9 @@ int __cdecl wrap_Set_Graphics_Parameter_53B6D0_553A70(int a1)
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: GX_SetCommand
 //======================================================================
-int __cdecl wrap_SetShaderIndex_553A90(int a1)
+int wrap_SetShaderIndex_553A90(int a1)
 {
-  return SetShaderIndex(*(_DWORD *)(a1 + 8));
+  return SetShaderIndex(*(uint32_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -1818,9 +1818,9 @@ int __cdecl wrap_SetShaderIndex_553A90(int a1)
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: GXQueueRenderCommand
 //======================================================================
-int __cdecl wrap_Set_Global_CC7CD0_Value_553AB0(int a1)
+int wrap_Set_Global_CC7CD0_Value_553AB0(int a1)
 {
-  return Set_Global_CC7CD0_Value(*(_DWORD *)(a1 + 8));
+  return Set_Global_CC7CD0_Value(*(uint32_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -1830,9 +1830,9 @@ int __cdecl wrap_Set_Global_CC7CD0_Value_553AB0(int a1)
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: GXQueueFloatDataCommand
 //======================================================================
-int __cdecl wrap_SetFloatArray_553AD0(int a1)
+int wrap_SetFloatArray_553AD0(int a1)
 {
-  return SetFloatArray(*(_DWORD *)(a1 + 8), *(float *)(a1 + 0xC));
+  return SetFloatArray(*(uint32_t *)(a1 + 8), *(float *)(a1 + 0xC));
 }
 
 //======================================================================
@@ -1842,9 +1842,9 @@ int __cdecl wrap_SetFloatArray_553AD0(int a1)
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: GX_Process_Command_55A350
 //======================================================================
-int __cdecl wrap_Set_Graphics_State_53BC20_553B00(int a1)
+int wrap_Set_Graphics_State_53BC20_553B00(int a1)
 {
-  return Set_Graphics_State_53BC20(*(_DWORD *)(a1 + 8));
+  return Set_Graphics_State_53BC20(*(uint32_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -1854,9 +1854,9 @@ int __cdecl wrap_Set_Graphics_State_53BC20_553B00(int a1)
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: GX_Queue_Int_To_554D90
 //======================================================================
-void __cdecl wrap_SetRenderDistance_553B20(int a1)
+void wrap_SetRenderDistance_553B20(int a1)
 {
-  SetRenderDistance(*(_DWORD *)(a1 + 8));
+  SetRenderDistance(*(uint32_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -1866,9 +1866,9 @@ void __cdecl wrap_SetRenderDistance_553B20(int a1)
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: GX_Queue_Byte_To_554DB0
 //======================================================================
-int __cdecl wrap_NormalizeByteToFloat_553B40(int a1)
+int wrap_NormalizeByteToFloat_553B40(int a1)
 {
-  return NormalizeByteToFloat(*(_BYTE *)(a1 + 8));
+  return NormalizeByteToFloat(*(uint8_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -1878,9 +1878,9 @@ int __cdecl wrap_NormalizeByteToFloat_553B40(int a1)
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: GX_Queue_Function_55A4A0
 //======================================================================
-int __cdecl wrap_initSomeFloat_553B60(int a1)
+int wrap_initSomeFloat_553B60(int a1)
 {
-  return initSomeFloat(*(_DWORD *)(a1 + 8));
+  return initSomeFloat(*(uint32_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -1890,9 +1890,9 @@ int __cdecl wrap_initSomeFloat_553B60(int a1)
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: GX_SetRenderCommand
 //======================================================================
-int __cdecl wrap_SetRenderParams_553B80(int a1)
+int wrap_SetRenderParams_553B80(int a1)
 {
-  return SetRenderParams(*(_DWORD *)(a1 + 8), *(float *)(a1 + 0xC));
+  return SetRenderParams(*(uint32_t *)(a1 + 8), *(float *)(a1 + 0xC));
 }
 
 //======================================================================
@@ -1902,9 +1902,9 @@ int __cdecl wrap_SetRenderParams_553B80(int a1)
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: GX_QueueByteCommand2
 //======================================================================
-char __cdecl wrap_Set_Global_Char_Value_553BB0(int a1)
+char wrap_Set_Global_Char_Value_553BB0(int a1)
 {
-  return Set_Global_Char_Value(*(_BYTE *)(a1 + 8));
+  return Set_Global_Char_Value(*(uint8_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -1914,9 +1914,9 @@ char __cdecl wrap_Set_Global_Char_Value_553BB0(int a1)
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: GX_QueueByteCommand
 //======================================================================
-int __cdecl wrap_Set_Global_Byte_Value_553BD0(int a1)
+int wrap_Set_Global_Byte_Value_553BD0(int a1)
 {
-  return Set_Global_Byte_Value(*(_BYTE *)(a1 + 8));
+  return Set_Global_Byte_Value(*(uint8_t *)(a1 + 8));
 }
 
 //======================================================================
@@ -1925,9 +1925,9 @@ int __cdecl wrap_Set_Global_Byte_Value_553BD0(int a1)
 // 1.1.0 FO: 0x00554270 | RVA: 0x00554E70 | VA: 0x00954E70 | code: same
 // address taken by: GX_VIConfigure
 //======================================================================
-void __cdecl j_j_GX_VIConfigure_Impl(int a1)
+void j_j_GX_VIConfigure_Impl(int a1)
 {
-  GX_VIConfigure_Impl(*(_WORD *)(a1 + 8), *(_WORD *)(a1 + 0xA));
+  GX_VIConfigure_Impl(*(uint16_t *)(a1 + 8), *(uint16_t *)(a1 + 0xA));
 }
 
 //======================================================================
@@ -1937,7 +1937,7 @@ void __cdecl j_j_GX_VIConfigure_Impl(int a1)
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: GXQueue_push_cmd_5595B0
 //======================================================================
-void __cdecl wrap_Set_Viewport_Height_Scale_Backup_553C40(int a1)
+void wrap_Set_Viewport_Height_Scale_Backup_553C40(int a1)
 {
   Set_Viewport_Height_Scale_Backup(*(float *)(a1 + 8));
 }
@@ -1949,7 +1949,7 @@ void __cdecl wrap_Set_Viewport_Height_Scale_Backup_553C40(int a1)
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: GXQueue_push_cmd_559620
 //======================================================================
-void __cdecl wrap_SetViewportHeightScale_553C60(int a1)
+void wrap_SetViewportHeightScale_553C60(int a1)
 {
   SetViewportHeightScale(*(float *)(a1 + 8));
 }
@@ -1964,7 +1964,6 @@ bool noxref_554EF0()
 {
   return GetCurrentThreadId() == g_GXRenderThreadId;
 }
-// DD19EC: using guessed type int g_GXRenderThreadId;
 
 //======================================================================
 // D3D_UnlockDevice
@@ -1978,8 +1977,6 @@ void D3D_UnlockDevice()
     D3D_UnlockMutex_maybe_nullsub();
   nullfunc_120();
 }
-// 704A: using guessed type int j_D3D_UnlockMutex_maybe_nullsub(void);
-// DD19EC: using guessed type int g_GXRenderThreadId;
 
 //======================================================================
 // noxref_554F40
@@ -2048,7 +2045,7 @@ DWORD noxref_554FD0()
 //======================================================================
 DWORD GX_GPUWait()
 {
-  DWORD result; // eax
+  DWORD result;
 
   if ( g_GXRenderThreadHandle )
   {
@@ -2074,13 +2071,14 @@ DWORD GX_GPUWait()
 // FO: 0x00553250 | RVA: 0x00553E50 | VA: 0x00953E50 | address: VERIFIED
 // 1.1.0 FO: 0x005544C0 | RVA: 0x005550C0 | VA: 0x009550C0 | code: same
 // called by: nobody found
+// call: BYTE *__usercall noxref_5550C0@<eax>(int a1@<eax>)
 //======================================================================
-BYTE *__usercall noxref_5550C0@<eax>(int a1@<eax>)
+BYTE *noxref_5550C0(int a1)
 {
-  int v1; // esi
-  int v2; // eax
-  GXProcessQueue *v3; // ecx
-  BYTE *result; // eax
+  int v1;
+  int v2;
+  GXProcessQueue *v3;
+  BYTE *result;
 
   v1 = a1;
   v2 = a1 & 3;
@@ -2093,7 +2091,7 @@ BYTE *__usercall noxref_5550C0@<eax>(int a1@<eax>)
     v3 = g_GXProcessQueueCur;
   }
   result = &v3->reserved0[v3->writeOffset];
-  *((_WORD *)result + 2) = v1;
+  *((uint16_t *)result + 2) = v1;
   v3->writeOffset += v1;
   ++v3->commandCount;
   return result;
@@ -2106,31 +2104,26 @@ BYTE *__usercall noxref_5550C0@<eax>(int a1@<eax>)
 // name: GUESS (was unnamed in the original listing)
 // called by: GX_RenderThread
 //======================================================================
-unsigned int GXProcessQueue_updateFences_553EB0()
+uint32_t GXProcessQueue_updateFences_553EB0()
 {
-  unsigned int v0; // esi
-  unsigned int result; // eax
+  uint32_t v0;
+  uint32_t result;
 
-  v0 = *(_DWORD *)(g_GXProcessQueueNext + 0x300000);
-  if ( v0 > dword_DD1A48 && *(_DWORD *)(g_GXProcessQueueNext + 0x300004) > (unsigned int)(dword_82C48C + dword_DD1A4C) )
+  v0 = *(uint32_t *)(g_GXProcessQueueNext + 0x300000);
+  if ( v0 > dword_DD1A48 && *(uint32_t *)(g_GXProcessQueueNext + 0x300004) > (uint32_t)(dword_82C48C + dword_DD1A4C) )
   {
     dword_DD1A48 += dword_82C48C;
     dword_DD1A44 += dword_82C48C;
     dword_DD1A4C += dword_82C48C;
   }
   result = 0;
-  if ( v0 < *(_DWORD *)(g_GXProcessQueueNext + 0x300004) )
+  if ( v0 < *(uint32_t *)(g_GXProcessQueueNext + 0x300004) )
   {
     result = v0 + g_GXProcessQueueNext;
-    *(_DWORD *)(g_GXProcessQueueNext + 0x300000) = v0 + *(unsigned __int16 *)(v0 + g_GXProcessQueueNext + 4);
+    *(uint32_t *)(g_GXProcessQueueNext + 0x300000) = v0 + *(uint16_t *)(v0 + g_GXProcessQueueNext + 4);
   }
   return result;
 }
-// 82C48C: using guessed type int dword_82C48C;
-// DD1A38: using guessed type int g_GXProcessQueueNext;
-// DD1A44: using guessed type int dword_DD1A44;
-// DD1A48: using guessed type int dword_DD1A48;
-// DD1A4C: using guessed type int dword_DD1A4C;
 
 //======================================================================
 // GXQueue_push_cmd_553F20
@@ -2141,10 +2134,10 @@ unsigned int GXProcessQueue_updateFences_553EB0()
 //======================================================================
 BYTE *GXQueue_push_cmd_553F20()
 {
-  DWORD v0; // esi
-  BYTE *result; // eax
+  DWORD v0;
+  BYTE *result;
 
-  v0 = *(_DWORD *)&g_GXProcessQueueCur->reserved0[0x300000];
+  v0 = *(uint32_t *)&g_GXProcessQueueCur->reserved0[0x300000];
   if ( v0 > dword_DD1A48 && g_GXProcessQueueCur->writeOffset > dword_82C490 + dword_DD1A4C )
   {
     dword_DD1A48 += dword_82C490;
@@ -2155,36 +2148,33 @@ BYTE *GXQueue_push_cmd_553F20()
   if ( v0 < g_GXProcessQueueCur->writeOffset )
   {
     result = &g_GXProcessQueueCur->reserved0[v0];
-    *(_DWORD *)&g_GXProcessQueueCur->reserved0[0x300000] = v0
-                                                         + *(unsigned __int16 *)&g_GXProcessQueueCur->reserved0[v0 + 4];
+    *(uint32_t *)&g_GXProcessQueueCur->reserved0[0x300000] = v0
+                                                         + *(uint16_t *)&g_GXProcessQueueCur->reserved0[v0 + 4];
   }
   return result;
 }
-// 82C490: using guessed type int dword_82C490;
-// DD1A44: using guessed type int dword_DD1A44;
-// DD1A48: using guessed type int dword_DD1A48;
-// DD1A4C: using guessed type int dword_DD1A4C;
 
 //======================================================================
 // GX_RenderThread
 // FO: 0x00553390 | RVA: 0x00553F90 | VA: 0x00953F90 | address: VERIFIED
 // 1.1.0 FO: 0x00554600 | RVA: 0x00555200 | VA: 0x00955200 | code: same
 // address taken by: D3D_InitEvents
+// call: __stdcall
 //======================================================================
-DWORD __stdcall GX_RenderThread(LPVOID lpThreadParameter)
+DWORD GX_RenderThread(LPVOID lpThreadParameter)
 {
-  GXProcessQueue *v1; // esi
-  void *v2; // eax
-  BYTE *v3; // eax
-  int v4; // edi
+  GXProcessQueue *v1;
+  void *gGXProcessBuffers;
+  BYTE *v3;
+  int v4;
   uint32_t *(__cdecl *v5)(int); // ecx
-  unsigned int v6; // ecx
+  uint32_t v6; // ecx
   int v7; // esi
-  unsigned int v8; // ecx
+  uint32_t v8; // ecx
   int v9; // edi
   void *(__cdecl **v10)(int); // eax
   uint32_t *(__cdecl *v11)(int); // ecx
-  unsigned int v12; // ecx
+  uint32_t v12; // ecx
   struct tagMSG Msg; // [esp+4h] [ebp-1Ch] BYREF
 
   g_GXRenderThreadId = GetCurrentThreadId();
@@ -2218,17 +2208,17 @@ LABEL_53:
       g_GXProcessQueueNum ^= 1u;
     v1 = (GXProcessQueue *)g_GXProcessBuffers[g_GXProcessQueueNum];
     dword_CED65C = (dword_CED65C + 1) % 2;
-    v2 = g_GXProcessBuffers[-g_GXProcessQueueNum + 1];
+    gGXProcessBuffers = g_GXProcessBuffers[-g_GXProcessQueueNum + 1];
     g_GXProcessQueueCur = v1;
-    g_GXProcessQueueNext = (int)v2;
+    g_GXProcessQueueNext = (int)gGXProcessBuffers;
     if ( g_renderSameFrame )
     {
       v3 = 0;
-      *(_DWORD *)&v1->reserved0[0x300000] = 0;
+      *(uint32_t *)&v1->reserved0[0x300000] = 0;
       if ( v1->writeOffset )
       {
         v3 = (BYTE *)v1;
-        *(_DWORD *)&v1->reserved0[0x300000] = *(unsigned __int16 *)&v1->reserved0[4];
+        *(uint32_t *)&v1->reserved0[0x300000] = *(uint16_t *)&v1->reserved0[4];
       }
       if ( v3 )
       {
@@ -2249,7 +2239,7 @@ LABEL_53:
               v1 = g_GXProcessQueueCur;
               v4 = dword_82C490;
             }
-            v6 = *(_DWORD *)&v1->reserved0[0x300000];
+            v6 = *(uint32_t *)&v1->reserved0[0x300000];
             if ( v6 > dword_DD1A48 && v1->writeOffset > v4 + dword_DD1A4C )
             {
               dword_DD1A48 += v4;
@@ -2260,7 +2250,7 @@ LABEL_53:
             if ( v6 < v1->writeOffset )
             {
               v3 = &v1->reserved0[v6];
-              *(_DWORD *)&v1->reserved0[0x300000] = v6 + *(unsigned __int16 *)&v1->reserved0[v6 + 4];
+              *(uint32_t *)&v1->reserved0[0x300000] = v6 + *(uint16_t *)&v1->reserved0[v6 + 4];
             }
           }
           else
@@ -2272,8 +2262,8 @@ LABEL_53:
       }
     }
     g_renderSameFrame = 0;
-    *(_DWORD *)(g_GXProcessQueueNext + 0x300000) = 0;
-    *(_DWORD *)&v1->reserved0[0x300000] = 0;
+    *(uint32_t *)(g_GXProcessQueueNext + 0x300000) = 0;
+    *(uint32_t *)&v1->reserved0[0x300000] = 0;
     v1->writeOffset = 0;
     v1->commandCount = 0;
     EnterCriticalSection(&g_GXRenderCS);
@@ -2285,19 +2275,19 @@ LABEL_53:
     dword_DD1A4C = dword_82C494;
     HandleD3DDeviceReset();
     v7 = g_GXProcessQueueNext;
-    v8 = *(_DWORD *)(g_GXProcessQueueNext + 0x300000);
+    v8 = *(uint32_t *)(g_GXProcessQueueNext + 0x300000);
     v9 = dword_82C48C;
-    if ( v8 > dword_DD1A48 && *(_DWORD *)(g_GXProcessQueueNext + 0x300004) > (unsigned int)(dword_82C48C + dword_DD1A4C) )
+    if ( v8 > dword_DD1A48 && *(uint32_t *)(g_GXProcessQueueNext + 0x300004) > (uint32_t)(dword_82C48C + dword_DD1A4C) )
     {
       dword_DD1A48 += dword_82C48C;
       dword_DD1A44 += dword_82C48C;
       dword_DD1A4C += dword_82C48C;
     }
     v10 = 0;
-    if ( v8 < *(_DWORD *)(g_GXProcessQueueNext + 0x300004) )
+    if ( v8 < *(uint32_t *)(g_GXProcessQueueNext + 0x300004) )
     {
       v10 = (void *(__cdecl **)(int))(v8 + g_GXProcessQueueNext);
-      *(_DWORD *)(g_GXProcessQueueNext + 0x300000) = v8 + *(unsigned __int16 *)(v8 + g_GXProcessQueueNext + 4);
+      *(uint32_t *)(g_GXProcessQueueNext + 0x300000) = v8 + *(uint16_t *)(v8 + g_GXProcessQueueNext + 4);
     }
     while ( v10 )
     {
@@ -2316,18 +2306,18 @@ LABEL_53:
           v7 = g_GXProcessQueueNext;
           v9 = dword_82C48C;
         }
-        v12 = *(_DWORD *)(v7 + 0x300000);
-        if ( v12 > dword_DD1A48 && *(_DWORD *)(v7 + 0x300004) > (unsigned int)(v9 + dword_DD1A4C) )
+        v12 = *(uint32_t *)(v7 + 0x300000);
+        if ( v12 > dword_DD1A48 && *(uint32_t *)(v7 + 0x300004) > (uint32_t)(v9 + dword_DD1A4C) )
         {
           dword_DD1A48 += v9;
           dword_DD1A44 += v9;
           dword_DD1A4C += v9;
         }
         v10 = 0;
-        if ( v12 < *(_DWORD *)(v7 + 0x300004) )
+        if ( v12 < *(uint32_t *)(v7 + 0x300004) )
         {
           v10 = (void *(__cdecl **)(int))(v12 + v7);
-          *(_DWORD *)(v7 + 0x300000) = v12 + *(unsigned __int16 *)(v12 + v7 + 4);
+          *(uint32_t *)(v7 + 0x300000) = v12 + *(uint16_t *)(v12 + v7 + 4);
         }
       }
       else
@@ -2343,23 +2333,6 @@ LABEL_53:
   }
   return 0;
 }
-// 3BE3: using guessed type int j_D3D_LockMutex_maybe_nullsub(void);
-// 704A: using guessed type int j_D3D_UnlockMutex_maybe_nullsub(void);
-// 82C464: using guessed type char g_GXRenderThreadRunning;
-// 82C48C: using guessed type int dword_82C48C;
-// 82C490: using guessed type int dword_82C490;
-// 82C494: using guessed type int dword_82C494;
-// 85A5C0: using guessed type double dbl_85A5C0;
-// CECB14: using guessed type int g_D3D_DeviceLost;
-// CED65C: using guessed type int dword_CED65C;
-// DD19EC: using guessed type int g_GXRenderThreadId;
-// DD19F8: using guessed type double dbl_DD19F8;
-// DD1A2C: using guessed type char g_renderSameFrame;
-// DD1A38: using guessed type int g_GXProcessQueueNext;
-// DD1A40: using guessed type int g_GXProcessQueueNum;
-// DD1A44: using guessed type int dword_DD1A44;
-// DD1A48: using guessed type int dword_DD1A48;
-// DD1A4C: using guessed type int dword_DD1A4C;
 
 //======================================================================
 // D3D_InitEvents
@@ -2369,39 +2342,36 @@ LABEL_53:
 //======================================================================
 HANDLE D3D_InitEvents()
 {
-  HANDLE result; // eax
-  HANDLE v1; // esi
-  GXProcessQueue *v2; // ecx
-  _DWORD *v3; // eax
+  HANDLE result;
+  HANDLE result2;
+  GXProcessQueue *gGXProcessBuffers;
+  uint32_t *gGXProcessBuffers2;
 
   result = CreateThread(0, 0, GX_RenderThread, 0, 4u, 0);
-  v1 = result;
+  result2 = result;
   if ( result )
   {
     g_GXProcessRequestStartEvent = CreateEventA(0, 1, 0, "GXProcessRequestStartEvent");
     g_GXProcessStartEvent = CreateEventA(0, 1, 0, "GXProcessStartEvent");
     g_GXProcessEndEvent = CreateEventA(0, 1, 1, "GXProcessEndEvent");
     InitializeCriticalSection(&g_GXRenderCS);
-    SetThreadPriority(v1, 0);
+    SetThreadPriority(result2, 0);
     g_GXProcessBuffers[0] = malloc(0x600018u);
     g_GXProcessBuffers[1] = (char *)g_GXProcessBuffers[0] + 0x30000C;
-    v2 = (GXProcessQueue *)g_GXProcessBuffers[g_GXProcessQueueNum];
-    v3 = g_GXProcessBuffers[-g_GXProcessQueueNum + 1];
-    v3[0xC0000] = 0;
-    v3[0xC0001] = 0;
-    g_GXProcessQueueCur = v2;
-    g_GXProcessQueueNext = (int)v3;
-    *(_DWORD *)&v2->reserved0[0x300000] = 0;
-    v2->writeOffset = 0;
+    gGXProcessBuffers = (GXProcessQueue *)g_GXProcessBuffers[g_GXProcessQueueNum];
+    gGXProcessBuffers2 = g_GXProcessBuffers[-g_GXProcessQueueNum + 1];
+    gGXProcessBuffers2[0xC0000] = 0;
+    gGXProcessBuffers2[0xC0001] = 0;
+    g_GXProcessQueueCur = gGXProcessBuffers;
+    g_GXProcessQueueNext = (int)gGXProcessBuffers2;
+    *(uint32_t *)&gGXProcessBuffers->reserved0[0x300000] = 0;
+    gGXProcessBuffers->writeOffset = 0;
     D3D_UnlockMutex_maybe_nullsub();
-    g_GXRenderThreadHandle = v1;
-    return (HANDLE)ResumeThread(v1);
+    g_GXRenderThreadHandle = result2;
+    return (HANDLE)ResumeThread(result2);
   }
   return result;
 }
-// 704A: using guessed type int j_D3D_UnlockMutex_maybe_nullsub(void);
-// DD1A38: using guessed type int g_GXProcessQueueNext;
-// DD1A40: using guessed type int g_GXProcessQueueNum;
 
 //======================================================================
 // D3D_EndEvents
@@ -2411,7 +2381,7 @@ HANDLE D3D_InitEvents()
 //======================================================================
 void D3D_EndEvents()
 {
-  HANDLE v0; // esi
+  HANDLE v0;
 
   v0 = g_GXRenderThreadHandle;
   if ( g_GXRenderThreadHandle )
@@ -2425,7 +2395,6 @@ void D3D_EndEvents()
     DeleteCriticalSection(&g_GXRenderCS);
   }
 }
-// DD1A38: using guessed type int g_GXProcessQueueNext;
 
 //======================================================================
 // GXBegin
@@ -2433,10 +2402,10 @@ void D3D_EndEvents()
 // 1.1.0 FO: 0x00554C40 | RVA: 0x00555840 | VA: 0x00955840 | code: same
 // called by: ClearZbuf, DrawTexture, Draw_cinesco, Draw_line3d_local_222, Draw_line3d_local_222_0, Esp03_Trans, Esp04_Trans, Esp08_Trans (+75 more)
 //======================================================================
-void __cdecl GXBegin(GXPrimitive type, GXVtxFmt vtxfmt, u16 nverts)
+void GXBegin(GXPrimitive type, GXVtxFmt vtxfmt, u16 nverts)
 {
-  GXProcessQueue *v3; // ecx
-  BYTE *v4; // eax
+  GXProcessQueue *v3;
+  BYTE *v4;
 
   v3 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0x14 > 0x300000 )
@@ -2445,13 +2414,13 @@ void __cdecl GXBegin(GXPrimitive type, GXVtxFmt vtxfmt, u16 nverts)
     v3 = g_GXProcessQueueCur;
   }
   v4 = &v3->reserved0[v3->writeOffset];
-  *((_WORD *)v4 + 2) = 0x14;
+  *((uint16_t *)v4 + 2) = 0x14;
   v3->writeOffset += 0x14;
   ++v3->commandCount;
-  *((_DWORD *)v4 + 2) = type;
-  *(_DWORD *)v4 = j_j_GXBegin_Impl;
-  *((_DWORD *)v4 + 3) = vtxfmt;
-  *((_WORD *)v4 + 8) = nverts;
+  *((uint32_t *)v4 + 2) = type;
+  *(uint32_t *)v4 = j_j_GXBegin_Impl;
+  *((uint32_t *)v4 + 3) = vtxfmt;
+  *((uint16_t *)v4 + 8) = nverts;
 }
 
 //======================================================================
@@ -2460,10 +2429,10 @@ void __cdecl GXBegin(GXPrimitive type, GXVtxFmt vtxfmt, u16 nverts)
 // 1.1.0 FO: 0x00554CC0 | RVA: 0x005558C0 | VA: 0x009558C0 | code: same
 // called by: ClearZbuf, DrawTexture, Draw_cinesco, Draw_line3d_local_222, Draw_line3d_local_222_0, EprintfDrawing, Esp03_Trans, Esp04_Trans (+70 more)
 //======================================================================
-void __cdecl GXClearVtxDesc()
+void GXClearVtxDesc()
 {
-  GXProcessQueue *v0; // eax
-  DWORD writeOffset; // ecx
+  GXProcessQueue *v0;
+  DWORD writeOffset;
 
   v0 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 8 > 0x300000 )
@@ -2472,12 +2441,11 @@ void __cdecl GXClearVtxDesc()
     v0 = g_GXProcessQueueCur;
   }
   writeOffset = v0->writeOffset;
-  *(_WORD *)&v0->reserved0[writeOffset + 4] = 8;
+  *(uint16_t *)&v0->reserved0[writeOffset + 4] = 8;
   v0->writeOffset += 8;
   ++v0->commandCount;
-  *(_DWORD *)&v0->reserved0[writeOffset] = GXClearVtxDesc_Impl;
+  *(uint32_t *)&v0->reserved0[writeOffset] = GXClearVtxDesc_Impl;
 }
-// 553610: using guessed type int j_j_GXClearVtxDesc_Impl();
 
 //======================================================================
 // GXColor1u16
@@ -2485,10 +2453,10 @@ void __cdecl GXClearVtxDesc()
 // 1.1.0 FO: 0x00554D20 | RVA: 0x00555920 | VA: 0x00955920 | code: same
 // called by: GXColorClass::GXColor1u16
 //======================================================================
-void __cdecl GXColor1u16(u16 rgba)
+void GXColor1u16(u16 rgba)
 {
-  GXProcessQueue *v1; // eax
-  BYTE *v2; // ecx
+  GXProcessQueue *v1;
+  BYTE *v2;
 
   v1 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -2497,11 +2465,11 @@ void __cdecl GXColor1u16(u16 rgba)
     v1 = g_GXProcessQueueCur;
   }
   v2 = &v1->reserved0[v1->writeOffset];
-  *((_WORD *)v2 + 2) = 0xC;
+  *((uint16_t *)v2 + 2) = 0xC;
   v1->writeOffset += 0xC;
   ++v1->commandCount;
-  *(_DWORD *)v2 = j_j_GXColor1u16_Impl;
-  *((_WORD *)v2 + 4) = rgba;
+  *(uint32_t *)v2 = j_j_GXColor1u16_Impl;
+  *((uint16_t *)v2 + 4) = rgba;
 }
 
 //======================================================================
@@ -2510,10 +2478,10 @@ void __cdecl GXColor1u16(u16 rgba)
 // 1.1.0 FO: 0x00554D90 | RVA: 0x00555990 | VA: 0x00955990 | code: same
 // called by: GXColorClass::GXColor1u32, TprimDrawLine
 //======================================================================
-void __cdecl GXColor1u32(u32 rgba)
+void GXColor1u32(u32 rgba)
 {
-  GXProcessQueue *v1; // eax
-  BYTE *v2; // ecx
+  GXProcessQueue *v1;
+  BYTE *v2;
 
   v1 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -2522,11 +2490,11 @@ void __cdecl GXColor1u32(u32 rgba)
     v1 = g_GXProcessQueueCur;
   }
   v2 = &v1->reserved0[v1->writeOffset];
-  *((_WORD *)v2 + 2) = 0xC;
+  *((uint16_t *)v2 + 2) = 0xC;
   v1->writeOffset += 0xC;
   ++v1->commandCount;
-  *(_DWORD *)v2 = j_j_GXColor1u32_Impl;
-  *((_DWORD *)v2 + 2) = rgba;
+  *(uint32_t *)v2 = j_j_GXColor1u32_Impl;
+  *((uint32_t *)v2 + 2) = rgba;
 }
 
 //======================================================================
@@ -2535,10 +2503,10 @@ void __cdecl GXColor1u32(u32 rgba)
 // 1.1.0 FO: 0x00554E00 | RVA: 0x00555A00 | VA: 0x00955A00 | code: same
 // called by: GXColorClass::GXColor1x16
 //======================================================================
-void __cdecl GXColor1x16(u16 idx)
+void GXColor1x16(u16 idx)
 {
-  GXProcessQueue *v1; // eax
-  BYTE *v2; // ecx
+  GXProcessQueue *v1;
+  BYTE *v2;
 
   v1 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -2547,11 +2515,11 @@ void __cdecl GXColor1x16(u16 idx)
     v1 = g_GXProcessQueueCur;
   }
   v2 = &v1->reserved0[v1->writeOffset];
-  *((_WORD *)v2 + 2) = 0xC;
+  *((uint16_t *)v2 + 2) = 0xC;
   v1->writeOffset += 0xC;
   ++v1->commandCount;
-  *(_DWORD *)v2 = j_j_GXColor1x16_Impl;
-  *((_WORD *)v2 + 4) = idx;
+  *(uint32_t *)v2 = j_j_GXColor1x16_Impl;
+  *((uint16_t *)v2 + 4) = idx;
 }
 
 //======================================================================
@@ -2560,10 +2528,10 @@ void __cdecl GXColor1x16(u16 idx)
 // 1.1.0 FO: 0x00554E70 | RVA: 0x00555A70 | VA: 0x00955A70 | code: same
 // called by: GXColorClass::GXColor1x16_0
 //======================================================================
-void __cdecl GXColor1x8(u8 idx)
+void GXColor1x8(u8 idx)
 {
-  GXProcessQueue *v1; // eax
-  BYTE *v2; // ecx
+  GXProcessQueue *v1;
+  BYTE *v2;
 
   v1 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -2572,10 +2540,10 @@ void __cdecl GXColor1x8(u8 idx)
     v1 = g_GXProcessQueueCur;
   }
   v2 = &v1->reserved0[v1->writeOffset];
-  *((_WORD *)v2 + 2) = 0xC;
+  *((uint16_t *)v2 + 2) = 0xC;
   v1->writeOffset += 0xC;
   ++v1->commandCount;
-  *(_DWORD *)v2 = j_j_j_j_GXColor1x16_Impl_0;
+  *(uint32_t *)v2 = j_j_j_j_GXColor1x16_Impl_0;
   v2[8] = idx;
 }
 
@@ -2585,10 +2553,10 @@ void __cdecl GXColor1x8(u8 idx)
 // 1.1.0 FO: 0x00554EE0 | RVA: 0x00555AE0 | VA: 0x00955AE0 | code: same
 // called by: call_GXColor3u8_52B270
 //======================================================================
-void __cdecl GXColor3u8(u8 r, u8 g, u8 b)
+void GXColor3u8(u8 r, u8 g, u8 b)
 {
-  GXProcessQueue *v3; // ecx
-  BYTE *v4; // eax
+  GXProcessQueue *v3;
+  BYTE *v4;
 
   v3 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -2597,11 +2565,11 @@ void __cdecl GXColor3u8(u8 r, u8 g, u8 b)
     v3 = g_GXProcessQueueCur;
   }
   v4 = &v3->reserved0[v3->writeOffset];
-  *((_WORD *)v4 + 2) = 0xC;
+  *((uint16_t *)v4 + 2) = 0xC;
   v3->writeOffset += 0xC;
   ++v3->commandCount;
   v4[8] = r;
-  *(_DWORD *)v4 = j_j_GXColor3u8_Impl;
+  *(uint32_t *)v4 = j_j_GXColor3u8_Impl;
   v4[9] = g;
   v4[0xA] = b;
 }
@@ -2612,10 +2580,10 @@ void __cdecl GXColor3u8(u8 r, u8 g, u8 b)
 // 1.1.0 FO: 0x00554F60 | RVA: 0x00555B60 | VA: 0x00955B60 | code: same
 // called by: Draw_cinesco, Draw_line3d_local_222, Draw_line3d_local_222_0, Esp03_Trans, Esp09_2DTrans, Esp09_3DTrans, Esp09_StripDrawPoly, Filter01Render (+35 more)
 //======================================================================
-void __cdecl GXColor4u8(u8 r, u8 g, u8 b, u8 a)
+void GXColor4u8(u8 r, u8 g, u8 b, u8 a)
 {
-  GXProcessQueue *v4; // ecx
-  BYTE *v5; // eax
+  GXProcessQueue *v4;
+  BYTE *v5;
 
   v4 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -2624,12 +2592,12 @@ void __cdecl GXColor4u8(u8 r, u8 g, u8 b, u8 a)
     v4 = g_GXProcessQueueCur;
   }
   v5 = &v4->reserved0[v4->writeOffset];
-  *((_WORD *)v5 + 2) = 0xC;
+  *((uint16_t *)v5 + 2) = 0xC;
   v4->writeOffset += 0xC;
   ++v4->commandCount;
   v5[8] = r;
   v5[9] = g;
-  *(_DWORD *)v5 = j_j_GXColor4u8_Impl;
+  *(uint32_t *)v5 = j_j_GXColor4u8_Impl;
   v5[0xA] = b;
   v5[0xB] = a;
 }
@@ -2640,10 +2608,10 @@ void __cdecl GXColor4u8(u8 r, u8 g, u8 b, u8 a)
 // 1.1.0 FO: 0x00554FE0 | RVA: 0x00555BE0 | VA: 0x00955BE0 | code: same
 // called by: FrameRateControl, Render_done, Render_init, cDvd::ErrCheck, systemRestartInit
 //======================================================================
-void __cdecl GXCopyDisp(void *dest, bool clear)
+void GXCopyDisp(void *dest, bool clear)
 {
-  GXProcessQueue *v2; // ecx
-  BYTE *v3; // eax
+  GXProcessQueue *v2;
+  BYTE *v3;
 
   v2 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0x14 > 0x300000 )
@@ -2652,12 +2620,12 @@ void __cdecl GXCopyDisp(void *dest, bool clear)
     v2 = g_GXProcessQueueCur;
   }
   v3 = &v2->reserved0[v2->writeOffset];
-  *((_WORD *)v3 + 2) = 0x14;
+  *((uint16_t *)v3 + 2) = 0x14;
   v2->writeOffset += 0x14;
   ++v2->commandCount;
-  *(_DWORD *)v3 = j_j_GXCopyDisp_Impl;
-  *((_DWORD *)v3 + 2) = dest;
-  *((_DWORD *)v3 + 3) = 0;
+  *(uint32_t *)v3 = j_j_GXCopyDisp_Impl;
+  *((uint32_t *)v3 + 2) = dest;
+  *((uint32_t *)v3 + 3) = 0;
   v3[0x10] = clear;
 }
 
@@ -2669,8 +2637,8 @@ void __cdecl GXCopyDisp(void *dest, bool clear)
 //======================================================================
 GXProcessQueue *GXDoPostProcess()
 {
-  GXProcessQueue *result; // eax
-  DWORD writeOffset; // ecx
+  GXProcessQueue *result;
+  DWORD writeOffset;
 
   result = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 8 > 0x300000 )
@@ -2679,10 +2647,10 @@ GXProcessQueue *GXDoPostProcess()
     result = g_GXProcessQueueCur;
   }
   writeOffset = result->writeOffset;
-  *(_WORD *)&result->reserved0[writeOffset + 4] = 8;
+  *(uint16_t *)&result->reserved0[writeOffset + 4] = 8;
   result->writeOffset += 8;
   ++result->commandCount;
-  *(_DWORD *)&result->reserved0[writeOffset] = GXDoPostProcess_Impl;
+  *(uint32_t *)&result->reserved0[writeOffset] = GXDoPostProcess_Impl;
   return result;
 }
 
@@ -2695,8 +2663,8 @@ GXProcessQueue *GXDoPostProcess()
 //======================================================================
 GXProcessQueue *GXQueue_push_cmd_554A50()
 {
-  GXProcessQueue *result; // eax
-  DWORD writeOffset; // ecx
+  GXProcessQueue *result;
+  DWORD writeOffset;
 
   result = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 8 > 0x300000 )
@@ -2705,10 +2673,10 @@ GXProcessQueue *GXQueue_push_cmd_554A50()
     result = g_GXProcessQueueCur;
   }
   writeOffset = result->writeOffset;
-  *(_WORD *)&result->reserved0[writeOffset + 4] = 8;
+  *(uint16_t *)&result->reserved0[writeOffset + 4] = 8;
   result->writeOffset += 8;
   ++result->commandCount;
-  *(_DWORD *)&result->reserved0[writeOffset] = 538AD0;
+  *(uint32_t *)&result->reserved0[writeOffset] = 538AD0;
   return result;
 }
 
@@ -2718,10 +2686,10 @@ GXProcessQueue *GXQueue_push_cmd_554A50()
 // 1.1.0 FO: 0x00555120 | RVA: 0x00555D20 | VA: 0x00955D20 | code: same
 // called by: j_j_GXCopyTex
 //======================================================================
-void __cdecl GXCopyTex(void *dest, char clear, int a3)
+void GXCopyTex(void *dest, char clear, int a3)
 {
-  GXProcessQueue *v3; // ecx
-  BYTE *v4; // eax
+  GXProcessQueue *v3;
+  BYTE *v4;
 
   v3 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0x14 > 0x300000 )
@@ -2730,13 +2698,13 @@ void __cdecl GXCopyTex(void *dest, char clear, int a3)
     v3 = g_GXProcessQueueCur;
   }
   v4 = &v3->reserved0[v3->writeOffset];
-  *((_WORD *)v4 + 2) = 0x14;
+  *((uint16_t *)v4 + 2) = 0x14;
   v3->writeOffset += 0x14;
   ++v3->commandCount;
-  *((_DWORD *)v4 + 2) = dest;
-  *(_DWORD *)v4 = j_j_GXCopyTex_Impl;
+  *((uint32_t *)v4 + 2) = dest;
+  *(uint32_t *)v4 = j_j_GXCopyTex_Impl;
   v4[0xC] = clear;
-  *((_DWORD *)v4 + 4) = a3;
+  *((uint32_t *)v4 + 4) = a3;
 }
 
 //======================================================================
@@ -2745,11 +2713,11 @@ void __cdecl GXCopyTex(void *dest, char clear, int a3)
 // 1.1.0 FO: 0x005551A0 | RVA: 0x00555DA0 | VA: 0x00955DA0 | code: same
 // called by: j_j__GXInitCopyTexObj
 //======================================================================
-BYTE *__cdecl GXInitCopyTexObj(
+BYTE *GXInitCopyTexObj(
         int a1,
         int a2,
-        __int16 a3,
-        __int16 a4,
+        int16_t a3,
+        int16_t a4,
         int a5,
         int a6,
         int a7,
@@ -2757,8 +2725,8 @@ BYTE *__cdecl GXInitCopyTexObj(
         BYTE a9,
         int a10)
 {
-  GXProcessQueue *v10; // ecx
-  BYTE *result; // eax
+  GXProcessQueue *v10;
+  BYTE *result;
 
   v10 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0x2C > 0x300000 )
@@ -2767,20 +2735,20 @@ BYTE *__cdecl GXInitCopyTexObj(
     v10 = g_GXProcessQueueCur;
   }
   result = &v10->reserved0[v10->writeOffset];
-  *((_WORD *)result + 2) = 0x2C;
+  *((uint16_t *)result + 2) = 0x2C;
   v10->writeOffset += 0x2C;
   ++v10->commandCount;
-  *((_DWORD *)result + 2) = a1;
-  *((_DWORD *)result + 3) = a2;
-  *((_WORD *)result + 8) = a3;
-  *((_WORD *)result + 9) = a4;
-  *((_DWORD *)result + 5) = a5;
-  *((_DWORD *)result + 6) = a6;
-  *((_DWORD *)result + 7) = a7;
-  *((_DWORD *)result + 8) = a8;
-  *(_DWORD *)result = j_j__GXInitCopyTexObj_Impl;
+  *((uint32_t *)result + 2) = a1;
+  *((uint32_t *)result + 3) = a2;
+  *((uint16_t *)result + 8) = a3;
+  *((uint16_t *)result + 9) = a4;
+  *((uint32_t *)result + 5) = a5;
+  *((uint32_t *)result + 6) = a6;
+  *((uint32_t *)result + 7) = a7;
+  *((uint32_t *)result + 8) = a8;
+  *(uint32_t *)result = j_j__GXInitCopyTexObj_Impl;
   result[0x24] = a9;
-  *((_DWORD *)result + 0xA) = a10;
+  *((uint32_t *)result + 0xA) = a10;
   return result;
 }
 
@@ -2790,10 +2758,10 @@ BYTE *__cdecl GXInitCopyTexObj(
 // 1.1.0 FO: 0x00555250 | RVA: 0x00555E50 | VA: 0x00955E50 | code: same
 // called by: ClearZbuf, DrawTexture, Draw_cinesco, Draw_line3d_local_222, Draw_line3d_local_222_0, Esp03_Trans, Esp04_Trans, Esp08_Trans (+75 more)
 //======================================================================
-void __cdecl GXEnd(int a1)
+void GXEnd(int a1)
 {
-  GXProcessQueue *v1; // eax
-  BYTE *v2; // ecx
+  GXProcessQueue *v1;
+  BYTE *v2;
 
   v1 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -2802,11 +2770,11 @@ void __cdecl GXEnd(int a1)
     v1 = g_GXProcessQueueCur;
   }
   v2 = &v1->reserved0[v1->writeOffset];
-  *((_WORD *)v2 + 2) = 0xC;
+  *((uint16_t *)v2 + 2) = 0xC;
   v1->writeOffset += 0xC;
   ++v1->commandCount;
-  *(_DWORD *)v2 = j_j_GXShaderCall_Maybe_Impl;
-  *((_DWORD *)v2 + 2) = a1;
+  *(uint32_t *)v2 = j_j_GXShaderCall_Maybe_Impl;
+  *((uint32_t *)v2 + 2) = a1;
 }
 
 //======================================================================
@@ -2815,10 +2783,10 @@ void __cdecl GXEnd(int a1)
 // 1.1.0 FO: 0x005552C0 | RVA: 0x00555EC0 | VA: 0x00955EC0 | code: same
 // called by: EspCommonTrans
 //======================================================================
-void __cdecl GXBeginFlare(int a1, float a2, float a3, float a4, float a5)
+void GXBeginFlare(int a1, float a2, float a3, float a4, float a5)
 {
-  GXProcessQueue *v5; // eax
-  BYTE *v6; // ecx
+  GXProcessQueue *v5;
+  BYTE *v6;
 
   v5 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0x1C > 0x300000 )
@@ -2827,13 +2795,13 @@ void __cdecl GXBeginFlare(int a1, float a2, float a3, float a4, float a5)
     v5 = g_GXProcessQueueCur;
   }
   v6 = &v5->reserved0[v5->writeOffset];
-  *((_WORD *)v6 + 2) = 0x1C;
+  *((uint16_t *)v6 + 2) = 0x1C;
   v5->writeOffset += 0x1C;
   ++v5->commandCount;
   *((float *)v6 + 3) = a2;
   *((float *)v6 + 4) = a3;
-  *((_DWORD *)v6 + 2) = a1;
-  *(_DWORD *)v6 = j_j_GXBeginFlare_Impl;
+  *((uint32_t *)v6 + 2) = a1;
+  *(uint32_t *)v6 = j_j_GXBeginFlare_Impl;
   *((float *)v6 + 5) = a4;
   *((float *)v6 + 6) = a5;
   if ( a5 < 0.0 )
@@ -2848,8 +2816,8 @@ void __cdecl GXBeginFlare(int a1, float a2, float a3, float a4, float a5)
 //======================================================================
 GXProcessQueue *GXEndFlare()
 {
-  GXProcessQueue *result; // eax
-  DWORD writeOffset; // ecx
+  GXProcessQueue *result;
+  DWORD writeOffset;
 
   result = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 8 > 0x300000 )
@@ -2858,13 +2826,12 @@ GXProcessQueue *GXEndFlare()
     result = g_GXProcessQueueCur;
   }
   writeOffset = result->writeOffset;
-  *(_WORD *)&result->reserved0[writeOffset + 4] = 8;
+  *(uint16_t *)&result->reserved0[writeOffset + 4] = 8;
   result->writeOffset += 8;
   ++result->commandCount;
-  *(_DWORD *)&result->reserved0[writeOffset] = GXEndFlare_Impl;
+  *(uint32_t *)&result->reserved0[writeOffset] = GXEndFlare_Impl;
   return result;
 }
-// 553840: using guessed type int j_j_GXEndFlare_Impl();
 
 //======================================================================
 // GXInit_0
@@ -2872,10 +2839,10 @@ GXProcessQueue *GXEndFlare()
 // 1.1.0 FO: 0x005553C0 | RVA: 0x00555FC0 | VA: 0x00955FC0 | code: same
 // called by: Render_init, systemStartInit
 //======================================================================
-int __cdecl GXInit_0(int a1, int a2)
+int GXInit_0(int a1, int a2)
 {
-  GXProcessQueue *v2; // ecx
-  BYTE *v3; // eax
+  GXProcessQueue *v2;
+  BYTE *v3;
 
   if ( !dword_DD1A6C )
   {
@@ -2888,17 +2855,16 @@ int __cdecl GXInit_0(int a1, int a2)
       v2 = g_GXProcessQueueCur;
     }
     v3 = &v2->reserved0[v2->writeOffset];
-    *((_WORD *)v3 + 2) = 0x10;
+    *((uint16_t *)v3 + 2) = 0x10;
     v2->writeOffset += 0x10;
     ++v2->commandCount;
-    *(_DWORD *)v3 = j_j_GXInit_Impl;
-    *((_DWORD *)v3 + 2) = a1;
-    *((_DWORD *)v3 + 3) = a2;
+    *(uint32_t *)v3 = j_j_GXInit_Impl;
+    *((uint32_t *)v3 + 2) = a1;
+    *((uint32_t *)v3 + 3) = a2;
     GX_GPUWait();
   }
   return 0;
 }
-// DD1A6C: using guessed type int dword_DD1A6C;
 
 //======================================================================
 // GXInitEspTexObj
@@ -2906,10 +2872,10 @@ int __cdecl GXInit_0(int a1, int a2)
 // 1.1.0 FO: 0x00555460 | RVA: 0x00556060 | VA: 0x00956060 | code: same
 // called by: j_j_GXInitEspTexObj
 //======================================================================
-BYTE *__cdecl GXInitEspTexObj(int a1, int a2, __int16 a3, __int16 a4, int a5, int a6, int a7, BYTE a8, int a9)
+BYTE *GXInitEspTexObj(int a1, int a2, int16_t a3, int16_t a4, int a5, int a6, int a7, BYTE a8, int a9)
 {
-  GXProcessQueue *v9; // ecx
-  BYTE *result; // eax
+  GXProcessQueue *v9;
+  BYTE *result;
 
   v9 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0x28 > 0x300000 )
@@ -2918,19 +2884,19 @@ BYTE *__cdecl GXInitEspTexObj(int a1, int a2, __int16 a3, __int16 a4, int a5, in
     v9 = g_GXProcessQueueCur;
   }
   result = &v9->reserved0[v9->writeOffset];
-  *((_WORD *)result + 2) = 0x28;
+  *((uint16_t *)result + 2) = 0x28;
   v9->writeOffset += 0x28;
   ++v9->commandCount;
-  *((_DWORD *)result + 2) = a1;
-  *((_DWORD *)result + 3) = a2;
-  *((_WORD *)result + 8) = a3;
-  *((_WORD *)result + 9) = a4;
-  *((_DWORD *)result + 5) = a5;
-  *((_DWORD *)result + 6) = a6;
-  *((_DWORD *)result + 7) = a7;
-  *(_DWORD *)result = j_j_GXInitEspTexObj_Impl;
+  *((uint32_t *)result + 2) = a1;
+  *((uint32_t *)result + 3) = a2;
+  *((uint16_t *)result + 8) = a3;
+  *((uint16_t *)result + 9) = a4;
+  *((uint32_t *)result + 5) = a5;
+  *((uint32_t *)result + 6) = a6;
+  *((uint32_t *)result + 7) = a7;
+  *(uint32_t *)result = j_j_GXInitEspTexObj_Impl;
   result[0x20] = a8;
-  *((_DWORD *)result + 9) = a9;
+  *((uint32_t *)result + 9) = a9;
   return result;
 }
 
@@ -2940,10 +2906,10 @@ BYTE *__cdecl GXInitEspTexObj(int a1, int a2, __int16 a3, __int16 a4, int a5, in
 // 1.1.0 FO: 0x00555510 | RVA: 0x00556110 | VA: 0x00956110 | code: same
 // called by: GXInitTexObj_0
 //======================================================================
-BYTE *__cdecl GXInitTexObj_CreateD3DTexture(int a1, int a2, int a3)
+BYTE *GXInitTexObj_CreateD3DTexture(int a1, int a2, int a3)
 {
-  GXProcessQueue *v3; // ecx
-  BYTE *result; // eax
+  GXProcessQueue *v3;
+  BYTE *result;
 
   v3 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0x14 > 0x300000 )
@@ -2952,13 +2918,13 @@ BYTE *__cdecl GXInitTexObj_CreateD3DTexture(int a1, int a2, int a3)
     v3 = g_GXProcessQueueCur;
   }
   result = &v3->reserved0[v3->writeOffset];
-  *((_WORD *)result + 2) = 0x14;
+  *((uint16_t *)result + 2) = 0x14;
   v3->writeOffset += 0x14;
   ++v3->commandCount;
-  *((_DWORD *)result + 2) = a1;
-  *(_DWORD *)result = j_j_GXInitTexObj_CreateD3DTexture_Impl;
-  *((_DWORD *)result + 3) = a2;
-  *((_DWORD *)result + 4) = a3;
+  *((uint32_t *)result + 2) = a1;
+  *(uint32_t *)result = j_j_GXInitTexObj_CreateD3DTexture_Impl;
+  *((uint32_t *)result + 3) = a2;
+  *((uint32_t *)result + 4) = a3;
   return result;
 }
 
@@ -2968,10 +2934,10 @@ BYTE *__cdecl GXInitTexObj_CreateD3DTexture(int a1, int a2, int a3)
 // 1.1.0 FO: 0x00555590 | RVA: 0x00556190 | VA: 0x00956190 | code: same
 // called by: GXInitTexObjCI
 //======================================================================
-BYTE *__cdecl GXInitTexObjCI_CreateD3DTexture(int a1, int a2, int a3)
+BYTE *GXInitTexObjCI_CreateD3DTexture(int a1, int a2, int a3)
 {
-  GXProcessQueue *v3; // ecx
-  BYTE *result; // eax
+  GXProcessQueue *v3;
+  BYTE *result;
 
   v3 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0x14 > 0x300000 )
@@ -2980,13 +2946,13 @@ BYTE *__cdecl GXInitTexObjCI_CreateD3DTexture(int a1, int a2, int a3)
     v3 = g_GXProcessQueueCur;
   }
   result = &v3->reserved0[v3->writeOffset];
-  *((_WORD *)result + 2) = 0x14;
+  *((uint16_t *)result + 2) = 0x14;
   v3->writeOffset += 0x14;
   ++v3->commandCount;
-  *((_DWORD *)result + 2) = a1;
-  *(_DWORD *)result = j_j_GXInitTexObjCI_CreateD3DTexture_Impl;
-  *((_DWORD *)result + 3) = a2;
-  *((_DWORD *)result + 4) = a3;
+  *((uint32_t *)result + 2) = a1;
+  *(uint32_t *)result = j_j_GXInitTexObjCI_CreateD3DTexture_Impl;
+  *((uint32_t *)result + 3) = a2;
+  *((uint32_t *)result + 4) = a3;
   return result;
 }
 
@@ -2996,10 +2962,10 @@ BYTE *__cdecl GXInitTexObjCI_CreateD3DTexture(int a1, int a2, int a3)
 // 1.1.0 FO: 0x00555610 | RVA: 0x00556210 | VA: 0x00956210 | code: same
 // called by: LightDisable, LightSetModel, SetCastShadowLight, commonClothLightSet, commonEspLightSet, commonWaterLightSet, shadowShaderSetup2
 //======================================================================
-void __cdecl GXLoadLightObjImm(const GXLightObj *lt_obj, GXLightID light)
+void GXLoadLightObjImm(const GXLightObj *lt_obj, GXLightID light)
 {
-  GXProcessQueue *v2; // ecx
-  BYTE *v3; // eax
+  GXProcessQueue *v2;
+  BYTE *v3;
 
   v2 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0x4C > 0x300000 )
@@ -3008,12 +2974,12 @@ void __cdecl GXLoadLightObjImm(const GXLightObj *lt_obj, GXLightID light)
     v2 = g_GXProcessQueueCur;
   }
   v3 = &v2->reserved0[v2->writeOffset];
-  *((_WORD *)v3 + 2) = 0x4C;
+  *((uint16_t *)v3 + 2) = 0x4C;
   v2->writeOffset += 0x4C;
   ++v2->commandCount;
-  *(_DWORD *)v3 = j_j_GXLoadLightObjImm_Impl;
+  *(uint32_t *)v3 = j_j_GXLoadLightObjImm_Impl;
   qmemcpy(v3 + 8, lt_obj, 0x40u);
-  *((_DWORD *)v3 + 0x12) = light;
+  *((uint32_t *)v3 + 0x12) = light;
 }
 
 //======================================================================
@@ -3022,10 +2988,10 @@ void __cdecl GXLoadLightObjImm(const GXLightObj *lt_obj, GXLightID light)
 // 1.1.0 FO: 0x00555690 | RVA: 0x00556290 | VA: 0x00956290 | code: same
 // called by: EprintfDrawing, Esp08_Trans, Esp08_TransShimmer, Esp0f_Trans, Esp12_Trans, Esp16_Trans, Esp18_Trans, EspCommonTrans (+15 more)
 //======================================================================
-void __cdecl GXLoadNrmMtxImm(const Mtx mtx, u32 id)
+void GXLoadNrmMtxImm(const Mtx mtx, u32 id)
 {
-  GXProcessQueue *v2; // ecx
-  BYTE *v3; // eax
+  GXProcessQueue *v2;
+  BYTE *v3;
 
   v2 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0x3C > 0x300000 )
@@ -3034,12 +3000,12 @@ void __cdecl GXLoadNrmMtxImm(const Mtx mtx, u32 id)
     v2 = g_GXProcessQueueCur;
   }
   v3 = &v2->reserved0[v2->writeOffset];
-  *((_WORD *)v3 + 2) = 0x3C;
+  *((uint16_t *)v3 + 2) = 0x3C;
   v2->writeOffset += 0x3C;
   ++v2->commandCount;
-  *(_DWORD *)v3 = j_j_GXLoadNrmMtxImm_Impl;
+  *(uint32_t *)v3 = j_j_GXLoadNrmMtxImm_Impl;
   qmemcpy(v3 + 8, mtx, 0x30u);
-  *((_DWORD *)v3 + 0xE) = id;
+  *((uint32_t *)v3 + 0xE) = id;
 }
 
 //======================================================================
@@ -3048,10 +3014,10 @@ void __cdecl GXLoadNrmMtxImm(const Mtx mtx, u32 id)
 // 1.1.0 FO: 0x00555710 | RVA: 0x00556310 | VA: 0x00956310 | code: same
 // called by: ClearZbuf, DrawOTag, DrawTexture, Draw_cinesco, Draw_line3d_local_222, Draw_line3d_local_222_0, EprintfDrawing, Esp03_Trans (+60 more)
 //======================================================================
-void __cdecl GXLoadPosMtxImm(const Mtx mtx, u32 id)
+void GXLoadPosMtxImm(const Mtx mtx, u32 id)
 {
-  GXProcessQueue *v2; // ecx
-  BYTE *v3; // eax
+  GXProcessQueue *v2;
+  BYTE *v3;
 
   v2 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0x3C > 0x300000 )
@@ -3060,12 +3026,12 @@ void __cdecl GXLoadPosMtxImm(const Mtx mtx, u32 id)
     v2 = g_GXProcessQueueCur;
   }
   v3 = &v2->reserved0[v2->writeOffset];
-  *((_WORD *)v3 + 2) = 0x3C;
+  *((uint16_t *)v3 + 2) = 0x3C;
   v2->writeOffset += 0x3C;
   ++v2->commandCount;
-  *(_DWORD *)v3 = j_j_GXLoadPosMtxImm_Impl;
+  *(uint32_t *)v3 = j_j_GXLoadPosMtxImm_Impl;
   qmemcpy(v3 + 8, mtx, 0x30u);
-  *((_DWORD *)v3 + 0xE) = id;
+  *((uint32_t *)v3 + 0xE) = id;
 }
 
 //======================================================================
@@ -3074,10 +3040,10 @@ void __cdecl GXLoadPosMtxImm(const Mtx mtx, u32 id)
 // 1.1.0 FO: 0x00555790 | RVA: 0x00556390 | VA: 0x00956390 | code: same
 // called by: DrawTexture, EprintfDrawing, Esp08_Trans, Esp08_TransShimmer, Esp0f_Trans, Esp18_Trans, EspCommonTrans, EspCommonTransNega (+29 more)
 //======================================================================
-void __cdecl GXLoadTexMtxImm(float *mtx, u32 id, GXTexMtxType type)
+void GXLoadTexMtxImm(float *mtx, u32 id, GXTexMtxType type)
 {
-  GXProcessQueue *v3; // ecx
-  BYTE *v4; // eax
+  GXProcessQueue *v3;
+  BYTE *v4;
 
   v3 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0x40 > 0x300000 )
@@ -3086,13 +3052,13 @@ void __cdecl GXLoadTexMtxImm(float *mtx, u32 id, GXTexMtxType type)
     v3 = g_GXProcessQueueCur;
   }
   v4 = &v3->reserved0[v3->writeOffset];
-  *((_WORD *)v4 + 2) = 0x40;
+  *((uint16_t *)v4 + 2) = 0x40;
   v3->writeOffset += 0x40;
   ++v3->commandCount;
-  *(_DWORD *)v4 = j_j_GXLoadTexMtxImm_Impl;
+  *(uint32_t *)v4 = j_j_GXLoadTexMtxImm_Impl;
   qmemcpy(v4 + 8, mtx, 0x30u);
-  *((_DWORD *)v4 + 0xE) = id;
-  *((_DWORD *)v4 + 0xF) = type;
+  *((uint32_t *)v4 + 0xE) = id;
+  *((uint32_t *)v4 + 0xF) = type;
 }
 
 //======================================================================
@@ -3101,10 +3067,10 @@ void __cdecl GXLoadTexMtxImm(float *mtx, u32 id, GXTexMtxType type)
 // 1.1.0 FO: 0x00555810 | RVA: 0x00556410 | VA: 0x00956410 | code: same
 // called by: DrawTexture, EprintfDrawing, Esp08_Trans, Esp08_TransShimmer, Esp0f_Trans, Esp18_Trans, EspCommonTrans, EspCommonTransNega (+46 more)
 //======================================================================
-void __cdecl GXLoadTexObj(const GXTexObj *obj, GXTexMapID id)
+void GXLoadTexObj(const GXTexObj *obj, GXTexMapID id)
 {
-  GXProcessQueue *v2; // ecx
-  BYTE *v3; // eax
+  GXProcessQueue *v2;
+  BYTE *v3;
 
   v2 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0x2C > 0x300000 )
@@ -3113,12 +3079,12 @@ void __cdecl GXLoadTexObj(const GXTexObj *obj, GXTexMapID id)
     v2 = g_GXProcessQueueCur;
   }
   v3 = &v2->reserved0[v2->writeOffset];
-  *((_WORD *)v3 + 2) = 0x2C;
+  *((uint16_t *)v3 + 2) = 0x2C;
   v2->writeOffset += 0x2C;
   ++v2->commandCount;
-  *(_DWORD *)v3 = j_j_GXLoadTexObj_Impl;
+  *(uint32_t *)v3 = j_j_GXLoadTexObj_Impl;
   qmemcpy(v3 + 8, obj, 0x20u);
-  *((_DWORD *)v3 + 0xA) = id;
+  *((uint32_t *)v3 + 0xA) = id;
 }
 
 //======================================================================
@@ -3127,10 +3093,10 @@ void __cdecl GXLoadTexObj(const GXTexObj *obj, GXTexMapID id)
 // 1.1.0 FO: 0x00555890 | RVA: 0x00556490 | VA: 0x00956490 | code: same
 // called by: EspStrip_draw_poly, IdCommonTrans, IdNegativeTrans, IdShimmerTrans
 //======================================================================
-void __cdecl GXMatrixIndex1u8(u8 idx)
+void GXMatrixIndex1u8(u8 idx)
 {
-  GXProcessQueue *v1; // eax
-  BYTE *v2; // ecx
+  GXProcessQueue *v1;
+  BYTE *v2;
 
   v1 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -3139,10 +3105,10 @@ void __cdecl GXMatrixIndex1u8(u8 idx)
     v1 = g_GXProcessQueueCur;
   }
   v2 = &v1->reserved0[v1->writeOffset];
-  *((_WORD *)v2 + 2) = 0xC;
+  *((uint16_t *)v2 + 2) = 0xC;
   v1->writeOffset += 0xC;
   ++v1->commandCount;
-  *(_DWORD *)v2 = j_j_GXMatrixIndex1u8_Impl;
+  *(uint32_t *)v2 = j_j_GXMatrixIndex1u8_Impl;
   v2[8] = idx;
 }
 
@@ -3153,11 +3119,11 @@ void __cdecl GXMatrixIndex1u8(u8 idx)
 // name: LIKELY (was unnamed in the original listing)
 // called by: call_GX_SetShortParameter_52AC20, call_GX_SetShortParameter_52AE20
 //======================================================================
-__int16 __cdecl GX_SetShortParameter(__int16 a1)
+int16_t GX_SetShortParameter(int16_t a1)
 {
-  GXProcessQueue *v1; // eax
-  BYTE *v2; // ecx
-  __int16 result; // ax
+  GXProcessQueue *v1;
+  BYTE *v2;
+  int16_t result;
 
   v1 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -3166,12 +3132,12 @@ __int16 __cdecl GX_SetShortParameter(__int16 a1)
     v1 = g_GXProcessQueueCur;
   }
   v2 = &v1->reserved0[v1->writeOffset];
-  *((_WORD *)v2 + 2) = 0xC;
+  *((uint16_t *)v2 + 2) = 0xC;
   v1->writeOffset += 0xC;
   ++v1->commandCount;
   result = a1;
-  *(_DWORD *)v2 = wrap_GX_CallVertexFunction_552780;
-  *((_WORD *)v2 + 4) = a1;
+  *(uint32_t *)v2 = wrap_GX_CallVertexFunction_552780;
+  *((uint16_t *)v2 + 4) = a1;
   return result;
 }
 
@@ -3182,11 +3148,11 @@ __int16 __cdecl GX_SetShortParameter(__int16 a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: call_GX_Queue_Process_Command_52ABF0, call_GX_Queue_Process_Command_52ADD0
 //======================================================================
-BYTE __cdecl GX_Queue_Process_Command(BYTE a1)
+BYTE GX_Queue_Process_Command(BYTE a1)
 {
-  GXProcessQueue *v1; // eax
-  BYTE *v2; // ecx
-  BYTE result; // al
+  GXProcessQueue *v1;
+  BYTE *v2;
+  BYTE result;
 
   v1 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -3195,11 +3161,11 @@ BYTE __cdecl GX_Queue_Process_Command(BYTE a1)
     v1 = g_GXProcessQueueCur;
   }
   v2 = &v1->reserved0[v1->writeOffset];
-  *((_WORD *)v2 + 2) = 0xC;
+  *((uint16_t *)v2 + 2) = 0xC;
   v1->writeOffset += 0xC;
   ++v1->commandCount;
   result = a1;
-  *(_DWORD *)v2 = wrap_CallVertexFunction_5527A0;
+  *(uint32_t *)v2 = wrap_CallVertexFunction_5527A0;
   v2[8] = a1;
   return result;
 }
@@ -3210,10 +3176,10 @@ BYTE __cdecl GX_Queue_Process_Command(BYTE a1)
 // 1.1.0 FO: 0x005559E0 | RVA: 0x005565E0 | VA: 0x009565E0 | code: same
 // called by: Espgen45_TransSub, call_GXNormal3f32_52AD20, clothTrans, uses_GXNormal3f32_52B020
 //======================================================================
-void __cdecl GXNormal3f32(f32 x, f32 y, f32 z)
+void GXNormal3f32(f32 x, f32 y, f32 z)
 {
-  GXProcessQueue *v3; // ecx
-  BYTE *v4; // eax
+  GXProcessQueue *v3;
+  BYTE *v4;
 
   v3 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0x14 > 0x300000 )
@@ -3222,11 +3188,11 @@ void __cdecl GXNormal3f32(f32 x, f32 y, f32 z)
     v3 = g_GXProcessQueueCur;
   }
   v4 = &v3->reserved0[v3->writeOffset];
-  *((_WORD *)v4 + 2) = 0x14;
+  *((uint16_t *)v4 + 2) = 0x14;
   v3->writeOffset += 0x14;
   ++v3->commandCount;
   *((f32 *)v4 + 2) = x;
-  *(_DWORD *)v4 = j_j_GXNormal3f32_Impl;
+  *(uint32_t *)v4 = j_j_GXNormal3f32_Impl;
   *((f32 *)v4 + 3) = y;
   *((f32 *)v4 + 4) = z;
 }
@@ -3237,10 +3203,10 @@ void __cdecl GXNormal3f32(f32 x, f32 y, f32 z)
 // 1.1.0 FO: 0x00555A60 | RVA: 0x00556660 | VA: 0x00956660 | code: same
 // called by: call_GXNormal3s16_52ACB0, uses_GXNormal3s16_52AF10
 //======================================================================
-void __cdecl GXNormal3s16(s16 x, s16 y, s16 z)
+void GXNormal3s16(s16 x, s16 y, s16 z)
 {
-  GXProcessQueue *v3; // ecx
-  BYTE *v4; // eax
+  GXProcessQueue *v3;
+  BYTE *v4;
 
   v3 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0x10 > 0x300000 )
@@ -3249,13 +3215,13 @@ void __cdecl GXNormal3s16(s16 x, s16 y, s16 z)
     v3 = g_GXProcessQueueCur;
   }
   v4 = &v3->reserved0[v3->writeOffset];
-  *((_WORD *)v4 + 2) = 0x10;
+  *((uint16_t *)v4 + 2) = 0x10;
   v3->writeOffset += 0x10;
   ++v3->commandCount;
-  *((_WORD *)v4 + 4) = x;
-  *(_DWORD *)v4 = j_j_GXNormal3s16_Impl;
-  *((_WORD *)v4 + 5) = y;
-  *((_WORD *)v4 + 6) = z;
+  *((uint16_t *)v4 + 4) = x;
+  *(uint32_t *)v4 = j_j_GXNormal3s16_Impl;
+  *((uint16_t *)v4 + 5) = y;
+  *((uint16_t *)v4 + 6) = z;
 }
 
 //======================================================================
@@ -3264,10 +3230,10 @@ void __cdecl GXNormal3s16(s16 x, s16 y, s16 z)
 // 1.1.0 FO: 0x00555AE0 | RVA: 0x005566E0 | VA: 0x009566E0 | code: same
 // called by: Esp08_Trans, Esp08_TransShimmer, Esp0f_Trans, Esp12_Trans, Esp16_Trans, Esp18_Trans, Esp1b_SpTrans, EspCommonTrans (+7 more)
 //======================================================================
-void __cdecl GXNormal3s8(s8 x, s8 y, s8 z)
+void GXNormal3s8(s8 x, s8 y, s8 z)
 {
-  GXProcessQueue *v3; // ecx
-  BYTE *v4; // eax
+  GXProcessQueue *v3;
+  BYTE *v4;
 
   v3 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -3276,11 +3242,11 @@ void __cdecl GXNormal3s8(s8 x, s8 y, s8 z)
     v3 = g_GXProcessQueueCur;
   }
   v4 = &v3->reserved0[v3->writeOffset];
-  *((_WORD *)v4 + 2) = 0xC;
+  *((uint16_t *)v4 + 2) = 0xC;
   v3->writeOffset += 0xC;
   ++v3->commandCount;
   v4[8] = x;
-  *(_DWORD *)v4 = j_j_GXNormal3s8_Impl;
+  *(uint32_t *)v4 = j_j_GXNormal3s8_Impl;
   v4[9] = y;
   v4[0xA] = z;
 }
@@ -3291,10 +3257,10 @@ void __cdecl GXNormal3s8(s8 x, s8 y, s8 z)
 // 1.1.0 FO: 0x00555B60 | RVA: 0x00556760 | VA: 0x00956760 | code: same
 // called by: call_GXNormal1x16_52A730, call_GXNormal1x16_52A770
 //======================================================================
-void __cdecl GXNormal1x16(u16 idx)
+void GXNormal1x16(u16 idx)
 {
-  GXProcessQueue *v1; // eax
-  BYTE *v2; // ecx
+  GXProcessQueue *v1;
+  BYTE *v2;
 
   v1 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -3303,11 +3269,11 @@ void __cdecl GXNormal1x16(u16 idx)
     v1 = g_GXProcessQueueCur;
   }
   v2 = &v1->reserved0[v1->writeOffset];
-  *((_WORD *)v2 + 2) = 0xC;
+  *((uint16_t *)v2 + 2) = 0xC;
   v1->writeOffset += 0xC;
   ++v1->commandCount;
-  *(_DWORD *)v2 = j_j_GXNormal1x16_Impl;
-  *((_WORD *)v2 + 4) = idx;
+  *(uint32_t *)v2 = j_j_GXNormal1x16_Impl;
+  *((uint16_t *)v2 + 4) = idx;
 }
 
 //======================================================================
@@ -3316,10 +3282,10 @@ void __cdecl GXNormal1x16(u16 idx)
 // 1.1.0 FO: 0x00555BD0 | RVA: 0x005567D0 | VA: 0x009567D0 | code: same
 // called by: call_GXNormal1x8_52A6D0, call_GXNormal1x8_52A700
 //======================================================================
-void __cdecl GXNormal1x8(u8 idx)
+void GXNormal1x8(u8 idx)
 {
-  GXProcessQueue *v1; // eax
-  BYTE *v2; // ecx
+  GXProcessQueue *v1;
+  BYTE *v2;
 
   v1 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -3328,10 +3294,10 @@ void __cdecl GXNormal1x8(u8 idx)
     v1 = g_GXProcessQueueCur;
   }
   v2 = &v1->reserved0[v1->writeOffset];
-  *((_WORD *)v2 + 2) = 0xC;
+  *((uint16_t *)v2 + 2) = 0xC;
   v1->writeOffset += 0xC;
   ++v1->commandCount;
-  *(_DWORD *)v2 = j_j_GXNormal1x8_Impl;
+  *(uint32_t *)v2 = j_j_GXNormal1x8_Impl;
   v2[8] = idx;
 }
 
@@ -3341,10 +3307,10 @@ void __cdecl GXNormal1x8(u8 idx)
 // 1.1.0 FO: 0x00555C40 | RVA: 0x00556840 | VA: 0x00956840 | code: same
 // called by: GXClass::GXPosition2f32
 //======================================================================
-void __cdecl GXPosition2f32(float x, float y)
+void GXPosition2f32(float x, float y)
 {
-  GXProcessQueue *v2; // ecx
-  BYTE *v3; // eax
+  GXProcessQueue *v2;
+  BYTE *v3;
 
   v2 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0x10 > 0x300000 )
@@ -3353,11 +3319,11 @@ void __cdecl GXPosition2f32(float x, float y)
     v2 = g_GXProcessQueueCur;
   }
   v3 = &v2->reserved0[v2->writeOffset];
-  *((_WORD *)v3 + 2) = 0x10;
+  *((uint16_t *)v3 + 2) = 0x10;
   v2->writeOffset += 0x10;
   ++v2->commandCount;
   *((float *)v3 + 2) = x;
-  *(_DWORD *)v3 = j_j_GXPosition2f32_Impl;
+  *(uint32_t *)v3 = j_j_GXPosition2f32_Impl;
   *((float *)v3 + 3) = y;
 }
 
@@ -3367,10 +3333,10 @@ void __cdecl GXPosition2f32(float x, float y)
 // 1.1.0 FO: 0x00555CB0 | RVA: 0x005568B0 | VA: 0x009568B0 | code: same
 // called by: GXClass::GXPosition2s16, messageTrans_draw
 //======================================================================
-void __cdecl GXPosition2s16(s16 x, s16 y)
+void GXPosition2s16(s16 x, s16 y)
 {
-  GXProcessQueue *v2; // ecx
-  BYTE *v3; // eax
+  GXProcessQueue *v2;
+  BYTE *v3;
 
   v2 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -3379,12 +3345,12 @@ void __cdecl GXPosition2s16(s16 x, s16 y)
     v2 = g_GXProcessQueueCur;
   }
   v3 = &v2->reserved0[v2->writeOffset];
-  *((_WORD *)v3 + 2) = 0xC;
+  *((uint16_t *)v3 + 2) = 0xC;
   v2->writeOffset += 0xC;
   ++v2->commandCount;
-  *(_DWORD *)v3 = j_j_GXPosition2s16_Impl;
-  *((_WORD *)v3 + 4) = x;
-  *((_WORD *)v3 + 5) = y;
+  *(uint32_t *)v3 = j_j_GXPosition2s16_Impl;
+  *((uint16_t *)v3 + 4) = x;
+  *((uint16_t *)v3 + 5) = y;
 }
 
 //======================================================================
@@ -3393,10 +3359,10 @@ void __cdecl GXPosition2s16(s16 x, s16 y)
 // 1.1.0 FO: 0x00555D20 | RVA: 0x00556920 | VA: 0x00956920 | code: same
 // called by: GXClass::GXPosition2s8
 //======================================================================
-void __cdecl GXPosition2s8(s8 x, s8 y)
+void GXPosition2s8(s8 x, s8 y)
 {
-  GXProcessQueue *v2; // ecx
-  BYTE *v3; // eax
+  GXProcessQueue *v2;
+  BYTE *v3;
 
   v2 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -3405,10 +3371,10 @@ void __cdecl GXPosition2s8(s8 x, s8 y)
     v2 = g_GXProcessQueueCur;
   }
   v3 = &v2->reserved0[v2->writeOffset];
-  *((_WORD *)v3 + 2) = 0xC;
+  *((uint16_t *)v3 + 2) = 0xC;
   v2->writeOffset += 0xC;
   ++v2->commandCount;
-  *(_DWORD *)v3 = j_j_GXPosition2s8_Impl;
+  *(uint32_t *)v3 = j_j_GXPosition2s8_Impl;
   v3[8] = x;
   v3[9] = y;
 }
@@ -3419,10 +3385,10 @@ void __cdecl GXPosition2s8(s8 x, s8 y)
 // 1.1.0 FO: 0x00555D90 | RVA: 0x00556990 | VA: 0x00956990 | code: same
 // called by: Filter00Render, Filter00RenderContrast, GXClass::GXPosition2u16
 //======================================================================
-void __cdecl GXPosition2u16(u16 x, u16 y)
+void GXPosition2u16(u16 x, u16 y)
 {
-  GXProcessQueue *v2; // ecx
-  BYTE *v3; // eax
+  GXProcessQueue *v2;
+  BYTE *v3;
 
   v2 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -3431,12 +3397,12 @@ void __cdecl GXPosition2u16(u16 x, u16 y)
     v2 = g_GXProcessQueueCur;
   }
   v3 = &v2->reserved0[v2->writeOffset];
-  *((_WORD *)v3 + 2) = 0xC;
+  *((uint16_t *)v3 + 2) = 0xC;
   v2->writeOffset += 0xC;
   ++v2->commandCount;
-  *(_DWORD *)v3 = j_j_GXPosition2u16_Impl;
-  *((_WORD *)v3 + 4) = x;
-  *((_WORD *)v3 + 5) = y;
+  *(uint32_t *)v3 = j_j_GXPosition2u16_Impl;
+  *((uint16_t *)v3 + 4) = x;
+  *((uint16_t *)v3 + 5) = y;
 }
 
 //======================================================================
@@ -3445,10 +3411,10 @@ void __cdecl GXPosition2u16(u16 x, u16 y)
 // 1.1.0 FO: 0x00555E00 | RVA: 0x00556A00 | VA: 0x00956A00 | code: same
 // called by: GXClass::GXPosition2u8
 //======================================================================
-void __cdecl GXPosition2u8(u8 x, u8 y)
+void GXPosition2u8(u8 x, u8 y)
 {
-  GXProcessQueue *v2; // ecx
-  BYTE *v3; // eax
+  GXProcessQueue *v2;
+  BYTE *v3;
 
   v2 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -3457,10 +3423,10 @@ void __cdecl GXPosition2u8(u8 x, u8 y)
     v2 = g_GXProcessQueueCur;
   }
   v3 = &v2->reserved0[v2->writeOffset];
-  *((_WORD *)v3 + 2) = 0xC;
+  *((uint16_t *)v3 + 2) = 0xC;
   v2->writeOffset += 0xC;
   ++v2->commandCount;
-  *(_DWORD *)v3 = j_j_GXPosition2u8_Impl;
+  *(uint32_t *)v3 = j_j_GXPosition2u8_Impl;
   v3[8] = x;
   v3[9] = y;
 }
@@ -3471,10 +3437,10 @@ void __cdecl GXPosition2u8(u8 x, u8 y)
 // 1.1.0 FO: 0x00555E70 | RVA: 0x00556A70 | VA: 0x00956A70 | code: same
 // called by: ClearZbuf, Draw_line3d_local_222, Draw_line3d_local_222_0, Esp03_Trans, Esp08_Trans, Esp08_TransShimmer, Esp09_2DTrans, Esp09_3DTrans (+42 more)
 //======================================================================
-void __cdecl GXPosition3f32(float x, float y, float z)
+void GXPosition3f32(float x, float y, float z)
 {
-  GXProcessQueue *v3; // ecx
-  BYTE *v4; // eax
+  GXProcessQueue *v3;
+  BYTE *v4;
 
   v3 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0x14 > 0x300000 )
@@ -3483,11 +3449,11 @@ void __cdecl GXPosition3f32(float x, float y, float z)
     v3 = g_GXProcessQueueCur;
   }
   v4 = &v3->reserved0[v3->writeOffset];
-  *((_WORD *)v4 + 2) = 0x14;
+  *((uint16_t *)v4 + 2) = 0x14;
   v3->writeOffset += 0x14;
   ++v3->commandCount;
   *((float *)v4 + 2) = x;
-  *(_DWORD *)v4 = j_j_GXPosition3f32_Impl;
+  *(uint32_t *)v4 = j_j_GXPosition3f32_Impl;
   *((float *)v4 + 3) = y;
   *((float *)v4 + 4) = z;
 }
@@ -3498,10 +3464,10 @@ void __cdecl GXPosition3f32(float x, float y, float z)
 // 1.1.0 FO: 0x00555EF0 | RVA: 0x00556AF0 | VA: 0x00956AF0 | code: same
 // called by: DrawTexture, Draw_cinesco, Esp04_Trans, GXClass::GXPosition3s16, RenderTexturedQuad, RenderUISprite, RomFont::draw, TprimDrawFrameFn_s16 (+12 more)
 //======================================================================
-void __cdecl GXPosition3s16(s16 x, s16 y, s16 z)
+void GXPosition3s16(s16 x, s16 y, s16 z)
 {
-  GXProcessQueue *v3; // ecx
-  BYTE *v4; // eax
+  GXProcessQueue *v3;
+  BYTE *v4;
 
   v3 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0x10 > 0x300000 )
@@ -3510,13 +3476,13 @@ void __cdecl GXPosition3s16(s16 x, s16 y, s16 z)
     v3 = g_GXProcessQueueCur;
   }
   v4 = &v3->reserved0[v3->writeOffset];
-  *((_WORD *)v4 + 2) = 0x10;
+  *((uint16_t *)v4 + 2) = 0x10;
   v3->writeOffset += 0x10;
   ++v3->commandCount;
-  *((_WORD *)v4 + 4) = x;
-  *(_DWORD *)v4 = j_j_GXPosition3s16_Impl;
-  *((_WORD *)v4 + 5) = y;
-  *((_WORD *)v4 + 6) = z;
+  *((uint16_t *)v4 + 4) = x;
+  *(uint32_t *)v4 = j_j_GXPosition3s16_Impl;
+  *((uint16_t *)v4 + 5) = y;
+  *((uint16_t *)v4 + 6) = z;
 }
 
 //======================================================================
@@ -3525,10 +3491,10 @@ void __cdecl GXPosition3s16(s16 x, s16 y, s16 z)
 // 1.1.0 FO: 0x00555F70 | RVA: 0x00556B70 | VA: 0x00956B70 | code: same
 // called by: EspCommonTrans, GXClass::GXPosition3s8
 //======================================================================
-void __cdecl GXPosition3s8(s8 x, s8 y, s8 z)
+void GXPosition3s8(s8 x, s8 y, s8 z)
 {
-  GXProcessQueue *v3; // ecx
-  BYTE *v4; // eax
+  GXProcessQueue *v3;
+  BYTE *v4;
 
   v3 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -3537,11 +3503,11 @@ void __cdecl GXPosition3s8(s8 x, s8 y, s8 z)
     v3 = g_GXProcessQueueCur;
   }
   v4 = &v3->reserved0[v3->writeOffset];
-  *((_WORD *)v4 + 2) = 0xC;
+  *((uint16_t *)v4 + 2) = 0xC;
   v3->writeOffset += 0xC;
   ++v3->commandCount;
   v4[8] = x;
-  *(_DWORD *)v4 = j_j_GXPosition3s8_Impl;
+  *(uint32_t *)v4 = j_j_GXPosition3s8_Impl;
   v4[9] = y;
   v4[0xA] = z;
 }
@@ -3552,10 +3518,10 @@ void __cdecl GXPosition3s8(s8 x, s8 y, s8 z)
 // 1.1.0 FO: 0x00555FF0 | RVA: 0x00556BF0 | VA: 0x00956BF0 | code: same
 // called by: GXClass::GXPosition3u16
 //======================================================================
-void __cdecl GXPosition3u16(u16 x, u16 y, u16 z)
+void GXPosition3u16(u16 x, u16 y, u16 z)
 {
-  GXProcessQueue *v3; // ecx
-  BYTE *v4; // eax
+  GXProcessQueue *v3;
+  BYTE *v4;
 
   v3 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0x10 > 0x300000 )
@@ -3564,13 +3530,13 @@ void __cdecl GXPosition3u16(u16 x, u16 y, u16 z)
     v3 = g_GXProcessQueueCur;
   }
   v4 = &v3->reserved0[v3->writeOffset];
-  *((_WORD *)v4 + 2) = 0x10;
+  *((uint16_t *)v4 + 2) = 0x10;
   v3->writeOffset += 0x10;
   ++v3->commandCount;
-  *((_WORD *)v4 + 4) = x;
-  *(_DWORD *)v4 = j_j_GXPosition3u16_Impl;
-  *((_WORD *)v4 + 5) = y;
-  *((_WORD *)v4 + 6) = z;
+  *((uint16_t *)v4 + 4) = x;
+  *(uint32_t *)v4 = j_j_GXPosition3u16_Impl;
+  *((uint16_t *)v4 + 5) = y;
+  *((uint16_t *)v4 + 6) = z;
 }
 
 //======================================================================
@@ -3579,10 +3545,10 @@ void __cdecl GXPosition3u16(u16 x, u16 y, u16 z)
 // 1.1.0 FO: 0x00556070 | RVA: 0x00556C70 | VA: 0x00956C70 | code: same
 // called by: GXClass::GXPosition3u8
 //======================================================================
-void __cdecl GXPosition3u8(u8 x, u8 y, u8 z)
+void GXPosition3u8(u8 x, u8 y, u8 z)
 {
-  GXProcessQueue *v3; // ecx
-  BYTE *v4; // eax
+  GXProcessQueue *v3;
+  BYTE *v4;
 
   v3 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -3591,11 +3557,11 @@ void __cdecl GXPosition3u8(u8 x, u8 y, u8 z)
     v3 = g_GXProcessQueueCur;
   }
   v4 = &v3->reserved0[v3->writeOffset];
-  *((_WORD *)v4 + 2) = 0xC;
+  *((uint16_t *)v4 + 2) = 0xC;
   v3->writeOffset += 0xC;
   ++v3->commandCount;
   v4[8] = x;
-  *(_DWORD *)v4 = j_j_GXPosition3u8_Impl;
+  *(uint32_t *)v4 = j_j_GXPosition3u8_Impl;
   v4[9] = y;
   v4[0xA] = z;
 }
@@ -3606,10 +3572,10 @@ void __cdecl GXPosition3u8(u8 x, u8 y, u8 z)
 // 1.1.0 FO: 0x005560F0 | RVA: 0x00556CF0 | VA: 0x00956CF0 | code: same
 // called by: DrawTexture, Esp03_Trans, Esp09_Trans_Setup, Esp18_Trans, EspCommonTrans, EspCommonTransShimmer, ExecOt, Filter01Render (+25 more)
 //======================================================================
-void __cdecl GXSetAlphaCompare(GXCompare comp0, u8 ref0, GXAlphaOp op_unused, GXCompare comp1_unused, u8 ref1_unused)
+void GXSetAlphaCompare(GXCompare comp0, u8 ref0, GXAlphaOp op_unused, GXCompare comp1_unused, u8 ref1_unused)
 {
-  GXProcessQueue *v5; // ecx
-  BYTE *v6; // eax
+  GXProcessQueue *v5;
+  BYTE *v6;
 
   v5 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0x1C > 0x300000 )
@@ -3618,14 +3584,14 @@ void __cdecl GXSetAlphaCompare(GXCompare comp0, u8 ref0, GXAlphaOp op_unused, GX
     v5 = g_GXProcessQueueCur;
   }
   v6 = &v5->reserved0[v5->writeOffset];
-  *((_WORD *)v6 + 2) = 0x1C;
+  *((uint16_t *)v6 + 2) = 0x1C;
   v5->writeOffset += 0x1C;
   ++v5->commandCount;
-  *((_DWORD *)v6 + 2) = comp0;
+  *((uint32_t *)v6 + 2) = comp0;
   v6[0xC] = ref0;
-  *((_DWORD *)v6 + 4) = op_unused;
-  *(_DWORD *)v6 = j_j_GXSetAlphaCompare_Impl;
-  *((_DWORD *)v6 + 5) = comp1_unused;
+  *((uint32_t *)v6 + 4) = op_unused;
+  *(uint32_t *)v6 = j_j_GXSetAlphaCompare_Impl;
+  *((uint32_t *)v6 + 5) = comp1_unused;
   v6[0x18] = ref1_unused;
 }
 
@@ -3635,10 +3601,10 @@ void __cdecl GXSetAlphaCompare(GXCompare comp0, u8 ref0, GXAlphaOp op_unused, GX
 // 1.1.0 FO: 0x00556170 | RVA: 0x00556D70 | VA: 0x00956D70 | code: same
 // called by: ClearZbuf, CopyTexRenderMgr, Draw_cinesco, Esp08_Trans, Esp08_TransShimmer, Esp0f_Trans, EspCommonTrans, Filter00RenderContrast (+21 more)
 //======================================================================
-void __cdecl GXSetAlphaUpdate(bool update_enable)
+void GXSetAlphaUpdate(bool update_enable)
 {
-  GXProcessQueue *v1; // eax
-  BYTE *v2; // ecx
+  GXProcessQueue *v1;
+  BYTE *v2;
 
   v1 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -3647,10 +3613,10 @@ void __cdecl GXSetAlphaUpdate(bool update_enable)
     v1 = g_GXProcessQueueCur;
   }
   v2 = &v1->reserved0[v1->writeOffset];
-  *((_WORD *)v2 + 2) = 0xC;
+  *((uint16_t *)v2 + 2) = 0xC;
   v1->writeOffset += 0xC;
   ++v1->commandCount;
-  *(_DWORD *)v2 = j_j_GXSetAlphaUpdate_Impl;
+  *(uint32_t *)v2 = j_j_GXSetAlphaUpdate_Impl;
   v2[8] = update_enable;
 }
 
@@ -3660,10 +3626,10 @@ void __cdecl GXSetAlphaUpdate(bool update_enable)
 // 1.1.0 FO: 0x005561E0 | RVA: 0x00556DE0 | VA: 0x00956DE0 | code: same
 // called by: Espgen42_TransSub, Espgen43_TransSub, Espgen45_TransSub, commonModelTrans, mirrorModelTrans2, shadowModelTrans, shadowModelTrans2
 //======================================================================
-void __cdecl GXSetArray(GXAttr attr, const void *base_ptr, u8 stride)
+void GXSetArray(GXAttr attr, const void *base_ptr, u8 stride)
 {
-  GXProcessQueue *v3; // ecx
-  BYTE *v4; // eax
+  GXProcessQueue *v3;
+  BYTE *v4;
 
   v3 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0x14 > 0x300000 )
@@ -3672,12 +3638,12 @@ void __cdecl GXSetArray(GXAttr attr, const void *base_ptr, u8 stride)
     v3 = g_GXProcessQueueCur;
   }
   v4 = &v3->reserved0[v3->writeOffset];
-  *((_WORD *)v4 + 2) = 0x14;
+  *((uint16_t *)v4 + 2) = 0x14;
   v3->writeOffset += 0x14;
   ++v3->commandCount;
-  *((_DWORD *)v4 + 2) = attr;
-  *(_DWORD *)v4 = j_j_GXSetArray_Impl;
-  *((_DWORD *)v4 + 3) = base_ptr;
+  *((uint32_t *)v4 + 2) = attr;
+  *(uint32_t *)v4 = j_j_GXSetArray_Impl;
+  *((uint32_t *)v4 + 3) = base_ptr;
   v4[0x10] = stride;
 }
 
@@ -3687,10 +3653,10 @@ void __cdecl GXSetArray(GXAttr attr, const void *base_ptr, u8 stride)
 // 1.1.0 FO: 0x00556260 | RVA: 0x00556E60 | VA: 0x00956E60 | code: same
 // called by: ClearZbuf, DrawOTag, DrawTexture, Draw_cinesco, Draw_line3d_local_222, Draw_line3d_local_222_0, EprintfDrawing, Esp03_Trans (+67 more)
 //======================================================================
-void __cdecl GXSetBlendMode(GXBlendMode type, GXBlendFactor src_factor, GXBlendFactor dst_factor, GXLogicOp op)
+void GXSetBlendMode(GXBlendMode type, GXBlendFactor src_factor, GXBlendFactor dst_factor, GXLogicOp op)
 {
-  GXProcessQueue *v4; // ecx
-  BYTE *v5; // eax
+  GXProcessQueue *v4;
+  BYTE *v5;
 
   v4 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0x18 > 0x300000 )
@@ -3699,14 +3665,14 @@ void __cdecl GXSetBlendMode(GXBlendMode type, GXBlendFactor src_factor, GXBlendF
     v4 = g_GXProcessQueueCur;
   }
   v5 = &v4->reserved0[v4->writeOffset];
-  *((_WORD *)v5 + 2) = 0x18;
+  *((uint16_t *)v5 + 2) = 0x18;
   v4->writeOffset += 0x18;
   ++v4->commandCount;
-  *((_DWORD *)v5 + 2) = type;
-  *((_DWORD *)v5 + 3) = src_factor;
-  *(_DWORD *)v5 = j_j_GXSetBlendMode_Impl;
-  *((_DWORD *)v5 + 4) = dst_factor;
-  *((_DWORD *)v5 + 5) = op;
+  *((uint32_t *)v5 + 2) = type;
+  *((uint32_t *)v5 + 3) = src_factor;
+  *(uint32_t *)v5 = j_j_GXSetBlendMode_Impl;
+  *((uint32_t *)v5 + 4) = dst_factor;
+  *((uint32_t *)v5 + 5) = op;
 }
 
 //======================================================================
@@ -3715,10 +3681,10 @@ void __cdecl GXSetBlendMode(GXBlendMode type, GXBlendFactor src_factor, GXBlendF
 // 1.1.0 FO: 0x005562E0 | RVA: 0x00556EE0 | VA: 0x00956EE0 | code: same
 // called by: DrawTexture, Espgen42_TransSub, Espgen45_TransSub, Filter01Render, Filter02DrawBuffer, Filter02DrawBuffer2, Filter03DrawBuffer, Filter04DrawBuffer (+21 more)
 //======================================================================
-void __cdecl GXSetChanAmbColor(GXChannelID chan, GXColor amb_color)
+void GXSetChanAmbColor(GXChannelID chan, GXColor amb_color)
 {
-  GXProcessQueue *v2; // ecx
-  BYTE *v3; // eax
+  GXProcessQueue *v2;
+  BYTE *v3;
 
   v2 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0x10 > 0x300000 )
@@ -3727,11 +3693,11 @@ void __cdecl GXSetChanAmbColor(GXChannelID chan, GXColor amb_color)
     v2 = g_GXProcessQueueCur;
   }
   v3 = &v2->reserved0[v2->writeOffset];
-  *((_WORD *)v3 + 2) = 0x10;
+  *((uint16_t *)v3 + 2) = 0x10;
   v2->writeOffset += 0x10;
   ++v2->commandCount;
-  *(_DWORD *)v3 = j_j_GXSetChanAmbColor_Impl;
-  *((_DWORD *)v3 + 2) = chan;
+  *(uint32_t *)v3 = j_j_GXSetChanAmbColor_Impl;
+  *((uint32_t *)v3 + 2) = chan;
   *((GXColor *)v3 + 3) = amb_color;
 }
 
@@ -3741,7 +3707,7 @@ void __cdecl GXSetChanAmbColor(GXChannelID chan, GXColor amb_color)
 // 1.1.0 FO: 0x00556350 | RVA: 0x00556F50 | VA: 0x00956F50 | code: same
 // called by: ClearZbuf, DrawTexture, Draw_cinesco, Draw_line3d_local_222, Draw_line3d_local_222_0, EprintfDrawing, EspChannelSet09, Filter01Render (+41 more)
 //======================================================================
-void __cdecl GXSetChanCtrl(
+void GXSetChanCtrl(
         GXChannelID chan,
         bool enable,
         GXColorSrc amb_src,
@@ -3750,8 +3716,8 @@ void __cdecl GXSetChanCtrl(
         GXDiffuseFn diff_fn,
         GXAttnFn attn_fn)
 {
-  GXProcessQueue *v7; // ecx
-  BYTE *v8; // eax
+  GXProcessQueue *v7;
+  BYTE *v8;
 
   v7 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0x24 > 0x300000 )
@@ -3760,17 +3726,17 @@ void __cdecl GXSetChanCtrl(
     v7 = g_GXProcessQueueCur;
   }
   v8 = &v7->reserved0[v7->writeOffset];
-  *((_WORD *)v8 + 2) = 0x24;
+  *((uint16_t *)v8 + 2) = 0x24;
   v7->writeOffset += 0x24;
   ++v7->commandCount;
-  *((_DWORD *)v8 + 2) = chan;
+  *((uint32_t *)v8 + 2) = chan;
   v8[0xC] = enable;
-  *((_DWORD *)v8 + 4) = amb_src;
-  *((_DWORD *)v8 + 5) = mat_src;
-  *((_DWORD *)v8 + 6) = light_mask;
-  *(_DWORD *)v8 = j_j_GXSetChanCtrl_Impl;
-  *((_DWORD *)v8 + 7) = diff_fn;
-  *((_DWORD *)v8 + 8) = attn_fn;
+  *((uint32_t *)v8 + 4) = amb_src;
+  *((uint32_t *)v8 + 5) = mat_src;
+  *((uint32_t *)v8 + 6) = light_mask;
+  *(uint32_t *)v8 = j_j_GXSetChanCtrl_Impl;
+  *((uint32_t *)v8 + 7) = diff_fn;
+  *((uint32_t *)v8 + 8) = attn_fn;
 }
 
 //======================================================================
@@ -3779,10 +3745,10 @@ void __cdecl GXSetChanCtrl(
 // 1.1.0 FO: 0x005563E0 | RVA: 0x00556FE0 | VA: 0x00956FE0 | code: same
 // called by: ClearZbuf, DrawTexture, Esp18_Trans, Espgen42_TransSub, Espgen43_TransSub, Espgen45_TransSub, Filter08GXDraw, IdChannelSet (+17 more)
 //======================================================================
-void __cdecl GXSetChanMatColor(GXChannelID chan, GXColor mat_color)
+void GXSetChanMatColor(GXChannelID chan, GXColor mat_color)
 {
-  GXProcessQueue *v2; // ecx
-  BYTE *v3; // eax
+  GXProcessQueue *v2;
+  BYTE *v3;
 
   v2 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0x10 > 0x300000 )
@@ -3791,11 +3757,11 @@ void __cdecl GXSetChanMatColor(GXChannelID chan, GXColor mat_color)
     v2 = g_GXProcessQueueCur;
   }
   v3 = &v2->reserved0[v2->writeOffset];
-  *((_WORD *)v3 + 2) = 0x10;
+  *((uint16_t *)v3 + 2) = 0x10;
   v2->writeOffset += 0x10;
   ++v2->commandCount;
-  *(_DWORD *)v3 = j_j_GXSetChanMatColor_Impl;
-  *((_DWORD *)v3 + 2) = chan;
+  *(uint32_t *)v3 = j_j_GXSetChanMatColor_Impl;
+  *((uint32_t *)v3 + 2) = chan;
   *((GXColor *)v3 + 3) = mat_color;
 }
 
@@ -3805,10 +3771,10 @@ void __cdecl GXSetChanMatColor(GXChannelID chan, GXColor mat_color)
 // 1.1.0 FO: 0x00556450 | RVA: 0x00557050 | VA: 0x00957050 | code: same
 // called by: ClearZbuf, Draw_cinesco, Filter00Render, Filter00RenderContrast, Filter01Render, Filter02DrawBuffer, Filter02DrawBuffer2, Filter03DrawBuffer (+18 more)
 //======================================================================
-void __cdecl GXSetColorUpdate(bool update_enable)
+void GXSetColorUpdate(bool update_enable)
 {
-  GXProcessQueue *v1; // eax
-  BYTE *v2; // ecx
+  GXProcessQueue *v1;
+  BYTE *v2;
 
   v1 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -3817,10 +3783,10 @@ void __cdecl GXSetColorUpdate(bool update_enable)
     v1 = g_GXProcessQueueCur;
   }
   v2 = &v1->reserved0[v1->writeOffset];
-  *((_WORD *)v2 + 2) = 0xC;
+  *((uint16_t *)v2 + 2) = 0xC;
   v1->writeOffset += 0xC;
   ++v1->commandCount;
-  *(_DWORD *)v2 = j_j_GXSetColorUpdate_Impl;
+  *(uint32_t *)v2 = j_j_GXSetColorUpdate_Impl;
   v2[8] = update_enable;
 }
 
@@ -3830,10 +3796,10 @@ void __cdecl GXSetColorUpdate(bool update_enable)
 // 1.1.0 FO: 0x005564C0 | RVA: 0x005570C0 | VA: 0x009570C0 | code: same
 // called by: bio4_GXSetCopyClear, cDvd::ErrCheck, gameInit
 //======================================================================
-void __cdecl GXSetCopyClear(GXColor clear_clr, u32 clear_z)
+void GXSetCopyClear(GXColor clear_clr, u32 clear_z)
 {
-  GXProcessQueue *v2; // ecx
-  BYTE *v3; // eax
+  GXProcessQueue *v2;
+  BYTE *v3;
 
   v2 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0x10 > 0x300000 )
@@ -3842,12 +3808,12 @@ void __cdecl GXSetCopyClear(GXColor clear_clr, u32 clear_z)
     v2 = g_GXProcessQueueCur;
   }
   v3 = &v2->reserved0[v2->writeOffset];
-  *((_WORD *)v3 + 2) = 0x10;
+  *((uint16_t *)v3 + 2) = 0x10;
   v2->writeOffset += 0x10;
   ++v2->commandCount;
-  *(_DWORD *)v3 = j_j_GXSetCopyClear_Impl;
+  *(uint32_t *)v3 = j_j_GXSetCopyClear_Impl;
   *((GXColor *)v3 + 2) = clear_clr;
-  *((_DWORD *)v3 + 3) = clear_z;
+  *((uint32_t *)v3 + 3) = clear_z;
 }
 
 //======================================================================
@@ -3856,10 +3822,10 @@ void __cdecl GXSetCopyClear(GXColor clear_clr, u32 clear_z)
 // 1.1.0 FO: 0x00556530 | RVA: 0x00557130 | VA: 0x00957130 | code: same
 // called by: ClearZbuf, DrawOTag, DrawTexture, Draw_cinesco, Draw_line3d_local_222, Draw_line3d_local_222_0, EprintfDrawing, Esp03_Trans (+53 more)
 //======================================================================
-void __cdecl GXSetCullMode(GXCullMode mode)
+void GXSetCullMode(GXCullMode mode)
 {
-  GXProcessQueue *v1; // eax
-  BYTE *v2; // ecx
+  GXProcessQueue *v1;
+  BYTE *v2;
 
   v1 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -3868,11 +3834,11 @@ void __cdecl GXSetCullMode(GXCullMode mode)
     v1 = g_GXProcessQueueCur;
   }
   v2 = &v1->reserved0[v1->writeOffset];
-  *((_WORD *)v2 + 2) = 0xC;
+  *((uint16_t *)v2 + 2) = 0xC;
   v1->writeOffset += 0xC;
   ++v1->commandCount;
-  *(_DWORD *)v2 = j_j_GXSetCullMode_Impl;
-  *((_DWORD *)v2 + 2) = mode;
+  *(uint32_t *)v2 = j_j_GXSetCullMode_Impl;
+  *((uint32_t *)v2 + 2) = mode;
 }
 
 //======================================================================
@@ -3881,10 +3847,10 @@ void __cdecl GXSetCullMode(GXCullMode mode)
 // 1.1.0 FO: 0x005565A0 | RVA: 0x005571A0 | VA: 0x009571A0 | code: same
 // called by: ClearZbuf, DrawOTag, DrawTexture, Draw_cinesco, Draw_line3d_local_222, Draw_line3d_local_222_0, EprintfDrawing, Esp03_Trans (+59 more)
 //======================================================================
-void __cdecl GXSetCurrentMtx(u32 id)
+void GXSetCurrentMtx(u32 id)
 {
-  GXProcessQueue *v1; // eax
-  BYTE *v2; // ecx
+  GXProcessQueue *v1;
+  BYTE *v2;
 
   v1 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -3893,11 +3859,11 @@ void __cdecl GXSetCurrentMtx(u32 id)
     v1 = g_GXProcessQueueCur;
   }
   v2 = &v1->reserved0[v1->writeOffset];
-  *((_WORD *)v2 + 2) = 0xC;
+  *((uint16_t *)v2 + 2) = 0xC;
   v1->writeOffset += 0xC;
   ++v1->commandCount;
-  *(_DWORD *)v2 = j_j_GXSetCurrentMtx_Impl;
-  *((_DWORD *)v2 + 2) = id;
+  *(uint32_t *)v2 = j_j_GXSetCurrentMtx_Impl;
+  *((uint32_t *)v2 + 2) = id;
 }
 
 //======================================================================
@@ -3906,10 +3872,10 @@ void __cdecl GXSetCurrentMtx(u32 id)
 // 1.1.0 FO: 0x00556610 | RVA: 0x00557210 | VA: 0x00957210 | code: same
 // called by: ClearZbuf, Draw_cinesco, EspCommonTrans, ModelRender, make_shadow_texture, uses_GXSetBlendMode_GXSetColorUpdate_5E32E0
 //======================================================================
-void __cdecl GXSetDstAlpha(bool enable, u8 alpha)
+void GXSetDstAlpha(bool enable, u8 alpha)
 {
-  GXProcessQueue *v2; // ecx
-  BYTE *v3; // eax
+  GXProcessQueue *v2;
+  BYTE *v3;
 
   v2 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -3918,10 +3884,10 @@ void __cdecl GXSetDstAlpha(bool enable, u8 alpha)
     v2 = g_GXProcessQueueCur;
   }
   v3 = &v2->reserved0[v2->writeOffset];
-  *((_WORD *)v3 + 2) = 0xC;
+  *((uint16_t *)v3 + 2) = 0xC;
   v2->writeOffset += 0xC;
   ++v2->commandCount;
-  *(_DWORD *)v3 = j_j_GXSetDstAlpha_Impl;
+  *(uint32_t *)v3 = j_j_GXSetDstAlpha_Impl;
   v3[8] = enable;
   v3[9] = alpha;
 }
@@ -3932,10 +3898,10 @@ void __cdecl GXSetDstAlpha(bool enable, u8 alpha)
 // 1.1.0 FO: 0x00556680 | RVA: 0x00557280 | VA: 0x00957280 | code: same
 // called by: Draw_cinesco, Esp08_TransShimmer, Esp0f_Trans, Esp18_Trans, EspCommonTransNega, EspCommonTransShimmer, Filter01Render, Filter02Render (+17 more)
 //======================================================================
-void __cdecl GXSetFog(GXFogType type, f32 startz, f32 endz, f32 nearz, f32 farz, GXColor color)
+void GXSetFog(GXFogType type, f32 startz, f32 endz, f32 nearz, f32 farz, GXColor color)
 {
-  GXProcessQueue *v6; // ecx
-  BYTE *v7; // eax
+  GXProcessQueue *v6;
+  BYTE *v7;
 
   v6 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0x20 > 0x300000 )
@@ -3944,13 +3910,13 @@ void __cdecl GXSetFog(GXFogType type, f32 startz, f32 endz, f32 nearz, f32 farz,
     v6 = g_GXProcessQueueCur;
   }
   v7 = &v6->reserved0[v6->writeOffset];
-  *((_WORD *)v7 + 2) = 0x20;
+  *((uint16_t *)v7 + 2) = 0x20;
   v6->writeOffset += 0x20;
   ++v6->commandCount;
   *((f32 *)v7 + 3) = startz;
   *((f32 *)v7 + 4) = endz;
-  *(_DWORD *)v7 = j_j_GXSetFog_Impl;
-  *((_DWORD *)v7 + 2) = type;
+  *(uint32_t *)v7 = j_j_GXSetFog_Impl;
+  *((uint32_t *)v7 + 2) = type;
   *((f32 *)v7 + 5) = nearz;
   *((f32 *)v7 + 6) = farz;
   *((GXColor *)v7 + 7) = color;
@@ -3962,10 +3928,10 @@ void __cdecl GXSetFog(GXFogType type, f32 startz, f32 endz, f32 nearz, f32 farz,
 // 1.1.0 FO: 0x00556710 | RVA: 0x00557310 | VA: 0x00957310 | code: same
 // called by: Esp08_TransShimmer, EspCommonTransShimmer, IdShimmerTrans, RefractShaderSetup, SetIndMtx, SetIndMtx_0, specularSetup2, updateMatrices
 //======================================================================
-void __cdecl GXSetIndTexMtx(GXIndTexMtxID mtx_sel, const f32 offset[2][3], s8 scale_exp)
+void GXSetIndTexMtx(GXIndTexMtxID mtx_sel, const f32 offset[2][3], s8 scale_exp)
 {
-  GXProcessQueue *v3; // ecx
-  BYTE *v4; // eax
+  GXProcessQueue *v3;
+  BYTE *v4;
 
   v3 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0x28 > 0x300000 )
@@ -3974,17 +3940,17 @@ void __cdecl GXSetIndTexMtx(GXIndTexMtxID mtx_sel, const f32 offset[2][3], s8 sc
     v3 = g_GXProcessQueueCur;
   }
   v4 = &v3->reserved0[v3->writeOffset];
-  *((_WORD *)v4 + 2) = 0x28;
+  *((uint16_t *)v4 + 2) = 0x28;
   v3->writeOffset += 0x28;
   ++v3->commandCount;
-  *((_DWORD *)v4 + 2) = mtx_sel;
-  *(_DWORD *)v4 = j_j_GXSetIndTexMtx_Impl;
-  *((_DWORD *)v4 + 3) = LODWORD((*offset)[0]);
-  *((_DWORD *)v4 + 4) = LODWORD((*offset)[1]);
-  *((_DWORD *)v4 + 5) = LODWORD((*offset)[2]);
-  *((_DWORD *)v4 + 6) = LODWORD((*offset)[3]);
-  *((_DWORD *)v4 + 7) = LODWORD((*offset)[4]);
-  *((_DWORD *)v4 + 8) = LODWORD((*offset)[5]);
+  *((uint32_t *)v4 + 2) = mtx_sel;
+  *(uint32_t *)v4 = j_j_GXSetIndTexMtx_Impl;
+  *((uint32_t *)v4 + 3) = LODWORD((*offset)[0]);
+  *((uint32_t *)v4 + 4) = LODWORD((*offset)[1]);
+  *((uint32_t *)v4 + 5) = LODWORD((*offset)[2]);
+  *((uint32_t *)v4 + 6) = LODWORD((*offset)[3]);
+  *((uint32_t *)v4 + 7) = LODWORD((*offset)[4]);
+  *((uint32_t *)v4 + 8) = LODWORD((*offset)[5]);
   v4[0x24] = scale_exp;
 }
 
@@ -3994,10 +3960,10 @@ void __cdecl GXSetIndTexMtx(GXIndTexMtxID mtx_sel, const f32 offset[2][3], s8 sc
 // 1.1.0 FO: 0x005567B0 | RVA: 0x005573B0 | VA: 0x009573B0 | code: same
 // called by: Esp08_TransShimmer, Esp18_Trans, EspCommonTransShimmer, Espgen42_TransSub, Espgen45_TransSub, IdShimmerTrans, RefractShaderSetup, bumpSetup (+1 more)
 //======================================================================
-void __cdecl GXSetIndTexOrder(GXIndTexStageID ind_stage, GXTexCoordID tex_coord, GXTexMapID tex_map)
+void GXSetIndTexOrder(GXIndTexStageID ind_stage, GXTexCoordID tex_coord, GXTexMapID tex_map)
 {
-  GXProcessQueue *v3; // ecx
-  BYTE *v4; // eax
+  GXProcessQueue *v3;
+  BYTE *v4;
 
   v3 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0x14 > 0x300000 )
@@ -4006,13 +3972,13 @@ void __cdecl GXSetIndTexOrder(GXIndTexStageID ind_stage, GXTexCoordID tex_coord,
     v3 = g_GXProcessQueueCur;
   }
   v4 = &v3->reserved0[v3->writeOffset];
-  *((_WORD *)v4 + 2) = 0x14;
+  *((uint16_t *)v4 + 2) = 0x14;
   v3->writeOffset += 0x14;
   ++v3->commandCount;
-  *((_DWORD *)v4 + 2) = ind_stage;
-  *(_DWORD *)v4 = j_j_GXSetIndTexOrder_Impl;
-  *((_DWORD *)v4 + 3) = tex_coord;
-  *((_DWORD *)v4 + 4) = tex_map;
+  *((uint32_t *)v4 + 2) = ind_stage;
+  *(uint32_t *)v4 = j_j_GXSetIndTexOrder_Impl;
+  *((uint32_t *)v4 + 3) = tex_coord;
+  *((uint32_t *)v4 + 4) = tex_map;
 }
 
 //======================================================================
@@ -4021,10 +3987,10 @@ void __cdecl GXSetIndTexOrder(GXIndTexStageID ind_stage, GXTexCoordID tex_coord,
 // 1.1.0 FO: 0x00556830 | RVA: 0x00557430 | VA: 0x00957430 | code: same
 // called by: Esp03_Trans, Esp09_Trans, set_attr_common, ss_Draw_line3d_trans
 //======================================================================
-void __cdecl GXSetLineWidth_nullimpl(u8 width, GXTexOffset texOffsets)
+void GXSetLineWidth_nullimpl(u8 width, GXTexOffset texOffsets)
 {
-  GXProcessQueue *v2; // ecx
-  BYTE *v3; // eax
+  GXProcessQueue *v2;
+  BYTE *v3;
 
   v2 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0x10 > 0x300000 )
@@ -4033,12 +3999,12 @@ void __cdecl GXSetLineWidth_nullimpl(u8 width, GXTexOffset texOffsets)
     v2 = g_GXProcessQueueCur;
   }
   v3 = &v2->reserved0[v2->writeOffset];
-  *((_WORD *)v3 + 2) = 0x10;
+  *((uint16_t *)v3 + 2) = 0x10;
   v2->writeOffset += 0x10;
   ++v2->commandCount;
-  *(_DWORD *)v3 = j_j_GXSetLineWidth_Impl_nullsub;
+  *(uint32_t *)v3 = j_j_GXSetLineWidth_Impl_nullsub;
   v3[8] = width;
-  *((_DWORD *)v3 + 3) = texOffsets;
+  *((uint32_t *)v3 + 3) = texOffsets;
 }
 
 //======================================================================
@@ -4047,10 +4013,10 @@ void __cdecl GXSetLineWidth_nullimpl(u8 width, GXTexOffset texOffsets)
 // 1.1.0 FO: 0x005568A0 | RVA: 0x005574A0 | VA: 0x009574A0 | code: same
 // called by: ClearZbuf, DrawTexture, Draw_cinesco, Draw_line3d_local_222, Draw_line3d_local_222_0, EprintfDrawing, EspChannelSet09, Filter00Render (+45 more)
 //======================================================================
-void __cdecl GXSetNumChans(u8 nChans)
+void GXSetNumChans(u8 nChans)
 {
-  GXProcessQueue *v1; // eax
-  BYTE *v2; // ecx
+  GXProcessQueue *v1;
+  BYTE *v2;
 
   v1 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -4059,10 +4025,10 @@ void __cdecl GXSetNumChans(u8 nChans)
     v1 = g_GXProcessQueueCur;
   }
   v2 = &v1->reserved0[v1->writeOffset];
-  *((_WORD *)v2 + 2) = 0xC;
+  *((uint16_t *)v2 + 2) = 0xC;
   v1->writeOffset += 0xC;
   ++v1->commandCount;
-  *(_DWORD *)v2 = j_j_GXSetNumChans_Impl;
+  *(uint32_t *)v2 = j_j_GXSetNumChans_Impl;
   v2[8] = nChans;
 }
 
@@ -4072,10 +4038,10 @@ void __cdecl GXSetNumChans(u8 nChans)
 // 1.1.0 FO: 0x00556910 | RVA: 0x00557510 | VA: 0x00957510 | code: same
 // called by: Esp08_TransShimmer, Esp0f_Trans, Esp18_Trans, EspCommonTransNega, EspCommonTransShimmer, Espgen42_TransSub, Espgen45_TransSub, IdNegativeTrans (+6 more)
 //======================================================================
-void __cdecl GXSetNumIndStages(u8 nIndStages)
+void GXSetNumIndStages(u8 nIndStages)
 {
-  GXProcessQueue *v1; // eax
-  BYTE *v2; // ecx
+  GXProcessQueue *v1;
+  BYTE *v2;
 
   v1 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -4084,10 +4050,10 @@ void __cdecl GXSetNumIndStages(u8 nIndStages)
     v1 = g_GXProcessQueueCur;
   }
   v2 = &v1->reserved0[v1->writeOffset];
-  *((_WORD *)v2 + 2) = 0xC;
+  *((uint16_t *)v2 + 2) = 0xC;
   v1->writeOffset += 0xC;
   ++v1->commandCount;
-  *(_DWORD *)v2 = j_j_GXSetNumIndStages_Impl;
+  *(uint32_t *)v2 = j_j_GXSetNumIndStages_Impl;
   v2[8] = nIndStages;
 }
 
@@ -4097,10 +4063,10 @@ void __cdecl GXSetNumIndStages(u8 nIndStages)
 // 1.1.0 FO: 0x00556980 | RVA: 0x00557580 | VA: 0x00957580 | code: same
 // called by: ClearZbuf, DrawTexture, Draw_cinesco, Draw_line3d_local_222, Draw_line3d_local_222_0, EprintfDrawing, Esp03_Trans, Esp08_Trans (+56 more)
 //======================================================================
-void __cdecl GXSetNumTevStages(u8 nStages)
+void GXSetNumTevStages(u8 nStages)
 {
-  GXProcessQueue *v1; // eax
-  BYTE *v2; // ecx
+  GXProcessQueue *v1;
+  BYTE *v2;
 
   v1 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -4109,10 +4075,10 @@ void __cdecl GXSetNumTevStages(u8 nStages)
     v1 = g_GXProcessQueueCur;
   }
   v2 = &v1->reserved0[v1->writeOffset];
-  *((_WORD *)v2 + 2) = 0xC;
+  *((uint16_t *)v2 + 2) = 0xC;
   v1->writeOffset += 0xC;
   ++v1->commandCount;
-  *(_DWORD *)v2 = j_j_GXSetNumTevStages_Impl;
+  *(uint32_t *)v2 = j_j_GXSetNumTevStages_Impl;
   v2[8] = nStages;
 }
 
@@ -4122,10 +4088,10 @@ void __cdecl GXSetNumTevStages(u8 nStages)
 // 1.1.0 FO: 0x005569F0 | RVA: 0x005575F0 | VA: 0x009575F0 | code: same
 // called by: DrawTexture, Draw_cinesco, Draw_line3d_local_222, Draw_line3d_local_222_0, EprintfDrawing, Esp03_Trans, Esp08_Trans, Esp08_TransShimmer (+58 more)
 //======================================================================
-void __cdecl GXSetNumTexGens(u8 nTexGens)
+void GXSetNumTexGens(u8 nTexGens)
 {
-  GXProcessQueue *v1; // eax
-  BYTE *v2; // ecx
+  GXProcessQueue *v1;
+  BYTE *v2;
 
   v1 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -4134,10 +4100,10 @@ void __cdecl GXSetNumTexGens(u8 nTexGens)
     v1 = g_GXProcessQueueCur;
   }
   v2 = &v1->reserved0[v1->writeOffset];
-  *((_WORD *)v2 + 2) = 0xC;
+  *((uint16_t *)v2 + 2) = 0xC;
   v1->writeOffset += 0xC;
   ++v1->commandCount;
-  *(_DWORD *)v2 = j_j_GXSetNumTexGens_Impl;
+  *(uint32_t *)v2 = j_j_GXSetNumTexGens_Impl;
   v2[8] = nTexGens;
 }
 
@@ -4147,10 +4113,10 @@ void __cdecl GXSetNumTexGens(u8 nTexGens)
 // 1.1.0 FO: 0x00556A60 | RVA: 0x00557660 | VA: 0x00957660 | code: same
 // called by: CameraCurrentProjection, CameraSetProjection, ClearZbuf, DrawOTag, DrawTexture, Draw_cinesco, EprintfDrawing, Esp04_Trans (+40 more)
 //======================================================================
-void __cdecl GXSetProjection(const f32 mtx[4][4], GXProjectionType type)
+void GXSetProjection(const f32 mtx[4][4], GXProjectionType type)
 {
-  GXProcessQueue *v2; // ecx
-  BYTE *v3; // eax
+  GXProcessQueue *v2;
+  BYTE *v3;
 
   v2 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0x4C > 0x300000 )
@@ -4159,12 +4125,12 @@ void __cdecl GXSetProjection(const f32 mtx[4][4], GXProjectionType type)
     v2 = g_GXProcessQueueCur;
   }
   v3 = &v2->reserved0[v2->writeOffset];
-  *((_WORD *)v3 + 2) = 0x4C;
+  *((uint16_t *)v3 + 2) = 0x4C;
   v2->writeOffset += 0x4C;
   ++v2->commandCount;
-  *(_DWORD *)v3 = j_j_GXSetProjection_Impl;
+  *(uint32_t *)v3 = j_j_GXSetProjection_Impl;
   qmemcpy(v3 + 8, mtx, 0x40u);
-  *((_DWORD *)v3 + 0x12) = type;
+  *((uint32_t *)v3 + 0x12) = type;
 }
 
 //======================================================================
@@ -4173,10 +4139,10 @@ void __cdecl GXSetProjection(const f32 mtx[4][4], GXProjectionType type)
 // 1.1.0 FO: 0x00556AE0 | RVA: 0x005576E0 | VA: 0x009576E0 | code: same
 // called by: EFBReSize, Filter09Render, Filter0bRender, RenderTexRenderMgr, SetNoScissor, SetScissorState, cSofdec::drawQuad_or_drawPolygon_maybe, make_shadow_texture
 //======================================================================
-void __cdecl GXSetScissor(u32 left, u32 top, u32 wd, u32 ht)
+void GXSetScissor(u32 left, u32 top, u32 wd, u32 ht)
 {
-  GXProcessQueue *v4; // ecx
-  BYTE *v5; // eax
+  GXProcessQueue *v4;
+  BYTE *v5;
 
   v4 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0x18 > 0x300000 )
@@ -4185,14 +4151,14 @@ void __cdecl GXSetScissor(u32 left, u32 top, u32 wd, u32 ht)
     v4 = g_GXProcessQueueCur;
   }
   v5 = &v4->reserved0[v4->writeOffset];
-  *((_WORD *)v5 + 2) = 0x18;
+  *((uint16_t *)v5 + 2) = 0x18;
   v4->writeOffset += 0x18;
   ++v4->commandCount;
-  *((_DWORD *)v5 + 2) = left;
-  *((_DWORD *)v5 + 3) = top;
-  *(_DWORD *)v5 = j_j_GXSetScissor_Impl;
-  *((_DWORD *)v5 + 4) = wd;
-  *((_DWORD *)v5 + 5) = ht;
+  *((uint32_t *)v5 + 2) = left;
+  *((uint32_t *)v5 + 3) = top;
+  *(uint32_t *)v5 = j_j_GXSetScissor_Impl;
+  *((uint32_t *)v5 + 4) = wd;
+  *((uint32_t *)v5 + 5) = ht;
 }
 
 //======================================================================
@@ -4201,7 +4167,7 @@ void __cdecl GXSetScissor(u32 left, u32 top, u32 wd, u32 ht)
 // 1.1.0 FO: 0x00556B60 | RVA: 0x00557760 | VA: 0x00957760 | code: same
 // called by: ClearZbuf, Esp08_Trans, Esp08_TransShimmer, Esp0f_Trans, Esp18_Trans, EspCommonTrans, EspCommonTransNega, EspCommonTransShimmer (+44 more)
 //======================================================================
-void __cdecl GXSetTevAlphaOp(
+void GXSetTevAlphaOp(
         GXTevStageID stage,
         GXTevOp op,
         GXTevBias bias,
@@ -4209,8 +4175,8 @@ void __cdecl GXSetTevAlphaOp(
         GXBool clamp,
         GXTevRegID out_reg)
 {
-  GXProcessQueue *v6; // ecx
-  BYTE *v7; // eax
+  GXProcessQueue *v6;
+  BYTE *v7;
 
   v6 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0x20 > 0x300000 )
@@ -4219,16 +4185,16 @@ void __cdecl GXSetTevAlphaOp(
     v6 = g_GXProcessQueueCur;
   }
   v7 = &v6->reserved0[v6->writeOffset];
-  *((_WORD *)v7 + 2) = 0x20;
+  *((uint16_t *)v7 + 2) = 0x20;
   v6->writeOffset += 0x20;
   ++v6->commandCount;
-  *((_DWORD *)v7 + 2) = stage;
-  *((_DWORD *)v7 + 3) = op;
-  *((_DWORD *)v7 + 4) = bias;
-  *((_DWORD *)v7 + 5) = scale;
-  *(_DWORD *)v7 = j_j_GXSetTevAlphaOp_Impl;
+  *((uint32_t *)v7 + 2) = stage;
+  *((uint32_t *)v7 + 3) = op;
+  *((uint32_t *)v7 + 4) = bias;
+  *((uint32_t *)v7 + 5) = scale;
+  *(uint32_t *)v7 = j_j_GXSetTevAlphaOp_Impl;
   v7[0x18] = clamp;
-  *((_DWORD *)v7 + 7) = out_reg;
+  *((uint32_t *)v7 + 7) = out_reg;
 }
 
 //======================================================================
@@ -4237,10 +4203,10 @@ void __cdecl GXSetTevAlphaOp(
 // 1.1.0 FO: 0x00556BF0 | RVA: 0x005577F0 | VA: 0x009577F0 | code: same
 // called by: Espgen42_TransSub, Espgen45_TransSub, Filter00Render, Filter00RenderContrast
 //======================================================================
-void __cdecl GXSetTevColor(GXTevRegID id, GXColor color)
+void GXSetTevColor(GXTevRegID id, GXColor color)
 {
-  GXProcessQueue *v2; // ecx
-  BYTE *v3; // eax
+  GXProcessQueue *v2;
+  BYTE *v3;
 
   v2 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0x10 > 0x300000 )
@@ -4249,11 +4215,11 @@ void __cdecl GXSetTevColor(GXTevRegID id, GXColor color)
     v2 = g_GXProcessQueueCur;
   }
   v3 = &v2->reserved0[v2->writeOffset];
-  *((_WORD *)v3 + 2) = 0x10;
+  *((uint16_t *)v3 + 2) = 0x10;
   v2->writeOffset += 0x10;
   ++v2->commandCount;
-  *(_DWORD *)v3 = j_j_GXSetTevColor_Impl;
-  *((_DWORD *)v3 + 2) = id;
+  *(uint32_t *)v3 = j_j_GXSetTevColor_Impl;
+  *((uint32_t *)v3 + 2) = id;
   *((GXColor *)v3 + 3) = color;
 }
 
@@ -4263,7 +4229,7 @@ void __cdecl GXSetTevColor(GXTevRegID id, GXColor color)
 // 1.1.0 FO: 0x00556C60 | RVA: 0x00557860 | VA: 0x00957860 | code: same
 // called by: ClearZbuf, Esp08_Trans, Esp08_TransShimmer, Esp0f_Trans, Esp18_Trans, EspChannelSet09, EspCommonTrans, EspCommonTransNega (+45 more)
 //======================================================================
-void __cdecl GXSetTevColorOp(
+void GXSetTevColorOp(
         GXTevStageID stage,
         GXTevOp op,
         GXTevBias bias,
@@ -4271,8 +4237,8 @@ void __cdecl GXSetTevColorOp(
         GXBool clamp,
         GXTevRegID out_reg)
 {
-  GXProcessQueue *v6; // ecx
-  BYTE *v7; // eax
+  GXProcessQueue *v6;
+  BYTE *v7;
 
   v6 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0x20 > 0x300000 )
@@ -4281,16 +4247,16 @@ void __cdecl GXSetTevColorOp(
     v6 = g_GXProcessQueueCur;
   }
   v7 = &v6->reserved0[v6->writeOffset];
-  *((_WORD *)v7 + 2) = 0x20;
+  *((uint16_t *)v7 + 2) = 0x20;
   v6->writeOffset += 0x20;
   ++v6->commandCount;
-  *((_DWORD *)v7 + 2) = stage;
-  *((_DWORD *)v7 + 3) = op;
-  *((_DWORD *)v7 + 4) = bias;
-  *((_DWORD *)v7 + 5) = scale;
-  *(_DWORD *)v7 = j_j_GXSetTevColorOp_Impl;
+  *((uint32_t *)v7 + 2) = stage;
+  *((uint32_t *)v7 + 3) = op;
+  *((uint32_t *)v7 + 4) = bias;
+  *((uint32_t *)v7 + 5) = scale;
+  *(uint32_t *)v7 = j_j_GXSetTevColorOp_Impl;
   v7[0x18] = clamp;
-  *((_DWORD *)v7 + 7) = out_reg;
+  *((uint32_t *)v7 + 7) = out_reg;
 }
 
 //======================================================================
@@ -4299,15 +4265,15 @@ void __cdecl GXSetTevColorOp(
 // 1.1.0 FO: 0x00556CF0 | RVA: 0x005578F0 | VA: 0x009578F0 | code: same
 // called by: Esp08_TransShimmer, EspCommonTransShimmer, Espgen42_TransSub, Espgen45_TransSub, IdShimmerTrans, RefractShaderSetup, specularSetup2
 //======================================================================
-void __cdecl GXSetTevIndWarp(
+void GXSetTevIndWarp(
         GXTevStageID tev_stage,
         GXIndTexStageID ind_stage,
         bool signed_offset,
         GXBool replace_mode,
         GXIndTexMtxID matrix_sel)
 {
-  GXProcessQueue *v5; // ecx
-  BYTE *v6; // eax
+  GXProcessQueue *v5;
+  BYTE *v6;
 
   v5 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0x18 > 0x300000 )
@@ -4316,15 +4282,15 @@ void __cdecl GXSetTevIndWarp(
     v5 = g_GXProcessQueueCur;
   }
   v6 = &v5->reserved0[v5->writeOffset];
-  *((_WORD *)v6 + 2) = 0x18;
+  *((uint16_t *)v6 + 2) = 0x18;
   v5->writeOffset += 0x18;
   ++v5->commandCount;
-  *((_DWORD *)v6 + 2) = tev_stage;
-  *((_DWORD *)v6 + 3) = ind_stage;
+  *((uint32_t *)v6 + 2) = tev_stage;
+  *((uint32_t *)v6 + 3) = ind_stage;
   v6[0x10] = signed_offset;
-  *(_DWORD *)v6 = j_j_GXSetTevIndWarp_Impl;
+  *(uint32_t *)v6 = j_j_GXSetTevIndWarp_Impl;
   v6[0x11] = replace_mode;
-  *((_DWORD *)v6 + 5) = matrix_sel;
+  *((uint32_t *)v6 + 5) = matrix_sel;
 }
 
 //======================================================================
@@ -4333,10 +4299,10 @@ void __cdecl GXSetTevIndWarp(
 // 1.1.0 FO: 0x00556D70 | RVA: 0x00557970 | VA: 0x00957970 | code: same
 // called by: RefractShaderSetup, ShadowCastSetup, TextureBlend, TextureBlend2, TextureBlend3, TransLightTexture, shadowShaderSetup2
 //======================================================================
-void __cdecl GXSetTevKAlphaSel(GXTevStageID stage, GXTevKAlphaSel sel)
+void GXSetTevKAlphaSel(GXTevStageID stage, GXTevKAlphaSel sel)
 {
-  GXProcessQueue *v2; // ecx
-  BYTE *v3; // eax
+  GXProcessQueue *v2;
+  BYTE *v3;
 
   v2 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0x10 > 0x300000 )
@@ -4345,12 +4311,12 @@ void __cdecl GXSetTevKAlphaSel(GXTevStageID stage, GXTevKAlphaSel sel)
     v2 = g_GXProcessQueueCur;
   }
   v3 = &v2->reserved0[v2->writeOffset];
-  *((_WORD *)v3 + 2) = 0x10;
+  *((uint16_t *)v3 + 2) = 0x10;
   v2->writeOffset += 0x10;
   ++v2->commandCount;
-  *(_DWORD *)v3 = j_j_GXSetTevKAlphaSel_Impl;
-  *((_DWORD *)v3 + 2) = stage;
-  *((_DWORD *)v3 + 3) = sel;
+  *(uint32_t *)v3 = j_j_GXSetTevKAlphaSel_Impl;
+  *((uint32_t *)v3 + 2) = stage;
+  *((uint32_t *)v3 + 3) = sel;
 }
 
 //======================================================================
@@ -4359,10 +4325,10 @@ void __cdecl GXSetTevKAlphaSel(GXTevStageID stage, GXTevKAlphaSel sel)
 // 1.1.0 FO: 0x00556DE0 | RVA: 0x005579E0 | VA: 0x009579E0 | code: same
 // called by: RefractShaderSetup, ShadowCastSetup, TextureBlend, TextureBlend2, TextureBlend3, TransLightTexture, shadowShaderSetup2, specularSetup
 //======================================================================
-void __cdecl GXSetTevKColor(GXTevKColorID id, GXColor color)
+void GXSetTevKColor(GXTevKColorID id, GXColor color)
 {
-  GXProcessQueue *v2; // ecx
-  BYTE *v3; // eax
+  GXProcessQueue *v2;
+  BYTE *v3;
 
   v2 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0x10 > 0x300000 )
@@ -4371,11 +4337,11 @@ void __cdecl GXSetTevKColor(GXTevKColorID id, GXColor color)
     v2 = g_GXProcessQueueCur;
   }
   v3 = &v2->reserved0[v2->writeOffset];
-  *((_WORD *)v3 + 2) = 0x10;
+  *((uint16_t *)v3 + 2) = 0x10;
   v2->writeOffset += 0x10;
   ++v2->commandCount;
-  *(_DWORD *)v3 = j_j_GXSetTevKColor_Impl;
-  *((_DWORD *)v3 + 2) = id;
+  *(uint32_t *)v3 = j_j_GXSetTevKColor_Impl;
+  *((uint32_t *)v3 + 2) = id;
   *((GXColor *)v3 + 3) = color;
 }
 
@@ -4385,10 +4351,10 @@ void __cdecl GXSetTevKColor(GXTevKColorID id, GXColor color)
 // 1.1.0 FO: 0x00556E50 | RVA: 0x00557A50 | VA: 0x00957A50 | code: same
 // called by: RefractShaderSetup, ShadowCastSetup, TextureBlend, TextureBlend2, TextureBlend3, TransLightTexture, shadowShaderSetup2, specularSetup
 //======================================================================
-void __cdecl GXSetTevKColorSel(GXTevStageID stage, GXTevKColorSel sel)
+void GXSetTevKColorSel(GXTevStageID stage, GXTevKColorSel sel)
 {
-  GXProcessQueue *v2; // ecx
-  BYTE *v3; // eax
+  GXProcessQueue *v2;
+  BYTE *v3;
 
   v2 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0x10 > 0x300000 )
@@ -4397,12 +4363,12 @@ void __cdecl GXSetTevKColorSel(GXTevStageID stage, GXTevKColorSel sel)
     v2 = g_GXProcessQueueCur;
   }
   v3 = &v2->reserved0[v2->writeOffset];
-  *((_WORD *)v3 + 2) = 0x10;
+  *((uint16_t *)v3 + 2) = 0x10;
   v2->writeOffset += 0x10;
   ++v2->commandCount;
-  *(_DWORD *)v3 = j_j_GXSetTevKColorSel_Impl;
-  *((_DWORD *)v3 + 2) = stage;
-  *((_DWORD *)v3 + 3) = sel;
+  *(uint32_t *)v3 = j_j_GXSetTevKColorSel_Impl;
+  *((uint32_t *)v3 + 2) = stage;
+  *((uint32_t *)v3 + 3) = sel;
 }
 
 //======================================================================
@@ -4411,10 +4377,10 @@ void __cdecl GXSetTevKColorSel(GXTevStageID stage, GXTevKColorSel sel)
 // 1.1.0 FO: 0x00556EC0 | RVA: 0x00557AC0 | VA: 0x00957AC0 | code: same
 // called by: DrawTexture, Draw_cinesco, Draw_line3d_local_222, Draw_line3d_local_222_0, EprintfDrawing, Esp03_Trans, Esp09_Trans_Setup, EspChannelSet09 (+21 more)
 //======================================================================
-void __cdecl GXSetTevOp(GXTevStageID id, GXTevMode mode)
+void GXSetTevOp(GXTevStageID id, GXTevMode mode)
 {
-  GXProcessQueue *v2; // ecx
-  BYTE *v3; // eax
+  GXProcessQueue *v2;
+  BYTE *v3;
 
   v2 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0x10 > 0x300000 )
@@ -4423,12 +4389,12 @@ void __cdecl GXSetTevOp(GXTevStageID id, GXTevMode mode)
     v2 = g_GXProcessQueueCur;
   }
   v3 = &v2->reserved0[v2->writeOffset];
-  *((_WORD *)v3 + 2) = 0x10;
+  *((uint16_t *)v3 + 2) = 0x10;
   v2->writeOffset += 0x10;
   ++v2->commandCount;
-  *(_DWORD *)v3 = j_j_GXSetTevOp_Impl;
-  *((_DWORD *)v3 + 2) = id;
-  *((_DWORD *)v3 + 3) = mode;
+  *(uint32_t *)v3 = j_j_GXSetTevOp_Impl;
+  *((uint32_t *)v3 + 2) = id;
+  *((uint32_t *)v3 + 3) = mode;
 }
 
 //======================================================================
@@ -4437,10 +4403,10 @@ void __cdecl GXSetTevOp(GXTevStageID id, GXTevMode mode)
 // 1.1.0 FO: 0x00556F30 | RVA: 0x00557B30 | VA: 0x00957B30 | code: same
 // called by: ClearZbuf, DrawTexture, Draw_cinesco, Draw_line3d_local_222, Draw_line3d_local_222_0, EprintfDrawing, Esp03_Trans, Esp08_Trans (+66 more)
 //======================================================================
-void __cdecl GXSetTevOrder(GXTevStageID stage, GXTexCoordID coord, GXTexMapID map, GXChannelID color)
+void GXSetTevOrder(GXTevStageID stage, GXTexCoordID coord, GXTexMapID map, GXChannelID color)
 {
-  GXProcessQueue *v4; // ecx
-  BYTE *v5; // eax
+  GXProcessQueue *v4;
+  BYTE *v5;
 
   v4 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0x18 > 0x300000 )
@@ -4449,14 +4415,14 @@ void __cdecl GXSetTevOrder(GXTevStageID stage, GXTexCoordID coord, GXTexMapID ma
     v4 = g_GXProcessQueueCur;
   }
   v5 = &v4->reserved0[v4->writeOffset];
-  *((_WORD *)v5 + 2) = 0x18;
+  *((uint16_t *)v5 + 2) = 0x18;
   v4->writeOffset += 0x18;
   ++v4->commandCount;
-  *((_DWORD *)v5 + 2) = stage;
-  *((_DWORD *)v5 + 3) = coord;
-  *(_DWORD *)v5 = j_j_GXSetTevOrder_Impl;
-  *((_DWORD *)v5 + 4) = map;
-  *((_DWORD *)v5 + 5) = color;
+  *((uint32_t *)v5 + 2) = stage;
+  *((uint32_t *)v5 + 3) = coord;
+  *(uint32_t *)v5 = j_j_GXSetTevOrder_Impl;
+  *((uint32_t *)v5 + 4) = map;
+  *((uint32_t *)v5 + 5) = color;
 }
 
 //======================================================================
@@ -4465,10 +4431,10 @@ void __cdecl GXSetTevOrder(GXTevStageID stage, GXTexCoordID coord, GXTexMapID ma
 // 1.1.0 FO: 0x00556FB0 | RVA: 0x00557BB0 | VA: 0x00957BB0 | code: same
 // called by: CopyTexRenderMgr, Esp08_TransShimmer, Esp0f_Trans, Esp18_Trans, EspCommonTransNega, EspCommonTransShimmer, Espgen42_TransSub, Espgen45_TransSub (+18 more)
 //======================================================================
-void __cdecl GXSetTexCopyDst(u16 wd, u16 ht, GXTexFmt fmt, bool mipmap)
+void GXSetTexCopyDst(u16 wd, u16 ht, GXTexFmt fmt, bool mipmap)
 {
-  GXProcessQueue *v4; // ecx
-  BYTE *v5; // eax
+  GXProcessQueue *v4;
+  BYTE *v5;
 
   v4 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0x14 > 0x300000 )
@@ -4477,13 +4443,13 @@ void __cdecl GXSetTexCopyDst(u16 wd, u16 ht, GXTexFmt fmt, bool mipmap)
     v4 = g_GXProcessQueueCur;
   }
   v5 = &v4->reserved0[v4->writeOffset];
-  *((_WORD *)v5 + 2) = 0x14;
+  *((uint16_t *)v5 + 2) = 0x14;
   v4->writeOffset += 0x14;
   ++v4->commandCount;
-  *((_WORD *)v5 + 4) = wd;
-  *((_WORD *)v5 + 5) = ht;
-  *(_DWORD *)v5 = j_j_GXSetTexCopyDst_Impl;
-  *((_DWORD *)v5 + 3) = fmt;
+  *((uint16_t *)v5 + 4) = wd;
+  *((uint16_t *)v5 + 5) = ht;
+  *(uint32_t *)v5 = j_j_GXSetTexCopyDst_Impl;
+  *((uint32_t *)v5 + 3) = fmt;
   v5[0x10] = mipmap;
 }
 
@@ -4493,10 +4459,10 @@ void __cdecl GXSetTexCopyDst(u16 wd, u16 ht, GXTexFmt fmt, bool mipmap)
 // 1.1.0 FO: 0x00557030 | RVA: 0x00557C30 | VA: 0x00957C30 | code: same
 // called by: CopyTexRenderMgr, Esp08_TransShimmer, Esp0f_Trans, Esp18_Trans, EspCommonTransNega, EspCommonTransShimmer, Espgen42_TransSub, Espgen45_TransSub (+18 more)
 //======================================================================
-void __cdecl GXSetTexCopySrc(u16 left, u16 top, u16 wd, u16 ht)
+void GXSetTexCopySrc(u16 left, u16 top, u16 wd, u16 ht)
 {
-  GXProcessQueue *v4; // ecx
-  BYTE *v5; // eax
+  GXProcessQueue *v4;
+  BYTE *v5;
 
   v4 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0x10 > 0x300000 )
@@ -4505,14 +4471,14 @@ void __cdecl GXSetTexCopySrc(u16 left, u16 top, u16 wd, u16 ht)
     v4 = g_GXProcessQueueCur;
   }
   v5 = &v4->reserved0[v4->writeOffset];
-  *((_WORD *)v5 + 2) = 0x10;
+  *((uint16_t *)v5 + 2) = 0x10;
   v4->writeOffset += 0x10;
   ++v4->commandCount;
-  *((_WORD *)v5 + 4) = left;
-  *((_WORD *)v5 + 5) = top;
-  *(_DWORD *)v5 = j_j_GXSetTexCopySrc_Impl;
-  *((_WORD *)v5 + 6) = wd;
-  *((_WORD *)v5 + 7) = ht;
+  *((uint16_t *)v5 + 4) = left;
+  *((uint16_t *)v5 + 5) = top;
+  *(uint32_t *)v5 = j_j_GXSetTexCopySrc_Impl;
+  *((uint16_t *)v5 + 6) = wd;
+  *((uint16_t *)v5 + 7) = ht;
 }
 
 //======================================================================
@@ -4521,10 +4487,10 @@ void __cdecl GXSetTexCopySrc(u16 left, u16 top, u16 wd, u16 ht)
 // 1.1.0 FO: 0x005570C0 | RVA: 0x00557CC0 | VA: 0x00957CC0 | code: same
 // called by: DrawTexture, EprintfDrawing, Esp08_Trans, Esp08_TransShimmer, Esp0f_Trans, Esp18_Trans, EspCommonTrans, EspCommonTransNega (+48 more)
 //======================================================================
-void __cdecl GXSetTexCoordGen2(GXTexCoordID dst_coord, GXTexGenType func, GXTexGenSrc src_param, u32 mtx)
+void GXSetTexCoordGen2(GXTexCoordID dst_coord, GXTexGenType func, GXTexGenSrc src_param, u32 mtx)
 {
-  GXProcessQueue *v4; // ecx
-  BYTE *v5; // eax
+  GXProcessQueue *v4;
+  BYTE *v5;
 
   v4 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0x18 > 0x300000 )
@@ -4533,14 +4499,14 @@ void __cdecl GXSetTexCoordGen2(GXTexCoordID dst_coord, GXTexGenType func, GXTexG
     v4 = g_GXProcessQueueCur;
   }
   v5 = &v4->reserved0[v4->writeOffset];
-  *((_WORD *)v5 + 2) = 0x18;
+  *((uint16_t *)v5 + 2) = 0x18;
   v4->writeOffset += 0x18;
   ++v4->commandCount;
-  *((_DWORD *)v5 + 2) = dst_coord;
-  *((_DWORD *)v5 + 3) = func;
-  *(_DWORD *)v5 = j_j_GXSetTexCoordGen2_Impl;
-  *((_DWORD *)v5 + 4) = src_param;
-  *((_DWORD *)v5 + 5) = mtx;
+  *((uint32_t *)v5 + 2) = dst_coord;
+  *((uint32_t *)v5 + 3) = func;
+  *(uint32_t *)v5 = j_j_GXSetTexCoordGen2_Impl;
+  *((uint32_t *)v5 + 4) = src_param;
+  *((uint32_t *)v5 + 5) = mtx;
 }
 
 //======================================================================
@@ -4549,10 +4515,10 @@ void __cdecl GXSetTexCoordGen2(GXTexCoordID dst_coord, GXTexGenType func, GXTexG
 // 1.1.0 FO: 0x00557140 | RVA: 0x00557D40 | VA: 0x00957D40 | code: same
 // called by: EFBReSize, Render_before, Render_init, ScreenGXSet, ScreenReSize, cSofdec::drawQuad_or_drawPolygon_maybe, make_shadow_texture, setViewport
 //======================================================================
-void __cdecl GXSetViewport(f32 left, f32 top, f32 wd, f32 ht, f32 nearz, f32 farz)
+void GXSetViewport(f32 left, f32 top, f32 wd, f32 ht, f32 nearz, f32 farz)
 {
-  GXProcessQueue *v6; // ecx
-  BYTE *v7; // eax
+  GXProcessQueue *v6;
+  BYTE *v7;
 
   if ( 0.0 != wd || ht != 0.0 )
   {
@@ -4563,11 +4529,11 @@ void __cdecl GXSetViewport(f32 left, f32 top, f32 wd, f32 ht, f32 nearz, f32 far
       v6 = g_GXProcessQueueCur;
     }
     v7 = &v6->reserved0[v6->writeOffset];
-    *((_WORD *)v7 + 2) = 0x20;
+    *((uint16_t *)v7 + 2) = 0x20;
     v6->writeOffset += 0x20;
     ++v6->commandCount;
     *((f32 *)v7 + 2) = left;
-    *(_DWORD *)v7 = j_j_GXSetViewport_Impl;
+    *(uint32_t *)v7 = j_j_GXSetViewport_Impl;
     *((f32 *)v7 + 3) = top;
     *((f32 *)v7 + 4) = wd;
     *((f32 *)v7 + 5) = ht;
@@ -4585,8 +4551,8 @@ void __cdecl GXSetViewport(f32 left, f32 top, f32 wd, f32 ht, f32 nearz, f32 far
 //======================================================================
 GXProcessQueue *GXQueue_push_cmd_556B90()
 {
-  GXProcessQueue *result; // eax
-  DWORD writeOffset; // ecx
+  GXProcessQueue *result;
+  DWORD writeOffset;
 
   result = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 8 > 0x300000 )
@@ -4595,10 +4561,10 @@ GXProcessQueue *GXQueue_push_cmd_556B90()
     result = g_GXProcessQueueCur;
   }
   writeOffset = result->writeOffset;
-  *(_WORD *)&result->reserved0[writeOffset + 4] = 8;
+  *(uint16_t *)&result->reserved0[writeOffset + 4] = 8;
   result->writeOffset += 8;
   ++result->commandCount;
-  *(_DWORD *)&result->reserved0[writeOffset] = 5389B0;
+  *(uint32_t *)&result->reserved0[writeOffset] = 5389B0;
   return result;
 }
 
@@ -4608,10 +4574,10 @@ GXProcessQueue *GXQueue_push_cmd_556B90()
 // 1.1.0 FO: 0x00557260 | RVA: 0x00557E60 | VA: 0x00957E60 | code: same
 // called by: Render_before
 //======================================================================
-void __cdecl GXSetViewportJitter(f32 left, f32 top, f32 wd, f32 ht, f32 nearz, f32 farz, u32 field)
+void GXSetViewportJitter(f32 left, f32 top, f32 wd, f32 ht, f32 nearz, f32 farz, u32 field)
 {
-  GXProcessQueue *v7; // ecx
-  BYTE *v8; // eax
+  GXProcessQueue *v7;
+  BYTE *v8;
 
   v7 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0x24 > 0x300000 )
@@ -4620,13 +4586,13 @@ void __cdecl GXSetViewportJitter(f32 left, f32 top, f32 wd, f32 ht, f32 nearz, f
     v7 = g_GXProcessQueueCur;
   }
   v8 = &v7->reserved0[v7->writeOffset];
-  *((_WORD *)v8 + 2) = 0x24;
+  *((uint16_t *)v8 + 2) = 0x24;
   v7->writeOffset += 0x24;
   ++v7->commandCount;
   *((f32 *)v8 + 2) = left;
   *((f32 *)v8 + 3) = top;
-  *(_DWORD *)v8 = j_j_GXSetViewportJitter_Impl;
-  *((_DWORD *)v8 + 8) = field;
+  *(uint32_t *)v8 = j_j_GXSetViewportJitter_Impl;
+  *((uint32_t *)v8 + 8) = field;
   *((f32 *)v8 + 4) = wd;
   *((f32 *)v8 + 5) = ht;
   *((f32 *)v8 + 6) = nearz;
@@ -4639,10 +4605,10 @@ void __cdecl GXSetViewportJitter(f32 left, f32 top, f32 wd, f32 ht, f32 nearz, f
 // 1.1.0 FO: 0x005572F0 | RVA: 0x00557EF0 | VA: 0x00957EF0 | code: same
 // called by: ClearZbuf, DrawTexture, Draw_cinesco, Draw_line3d_local_222, Draw_line3d_local_222_0, EprintfDrawing, Esp03_Trans, Esp04_Trans (+70 more)
 //======================================================================
-void __cdecl GXSetVtxAttrFmt(GXVtxFmt vtxfmt, GXAttr attr, GXCompCnt cnt, GXCompType type, u8 frac)
+void GXSetVtxAttrFmt(GXVtxFmt vtxfmt, GXAttr attr, GXCompCnt cnt, GXCompType type, u8 frac)
 {
-  GXProcessQueue *v5; // ecx
-  BYTE *v6; // eax
+  GXProcessQueue *v5;
+  BYTE *v6;
 
   v5 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0x1C > 0x300000 )
@@ -4651,14 +4617,14 @@ void __cdecl GXSetVtxAttrFmt(GXVtxFmt vtxfmt, GXAttr attr, GXCompCnt cnt, GXComp
     v5 = g_GXProcessQueueCur;
   }
   v6 = &v5->reserved0[v5->writeOffset];
-  *((_WORD *)v6 + 2) = 0x1C;
+  *((uint16_t *)v6 + 2) = 0x1C;
   v5->writeOffset += 0x1C;
   ++v5->commandCount;
-  *((_DWORD *)v6 + 2) = vtxfmt;
-  *((_DWORD *)v6 + 3) = attr;
-  *((_DWORD *)v6 + 4) = cnt;
-  *(_DWORD *)v6 = j_j_GXSetVtxAttrFmt_Impl;
-  *((_DWORD *)v6 + 5) = type;
+  *((uint32_t *)v6 + 2) = vtxfmt;
+  *((uint32_t *)v6 + 3) = attr;
+  *((uint32_t *)v6 + 4) = cnt;
+  *(uint32_t *)v6 = j_j_GXSetVtxAttrFmt_Impl;
+  *((uint32_t *)v6 + 5) = type;
   v6[0x18] = frac;
 }
 
@@ -4668,10 +4634,10 @@ void __cdecl GXSetVtxAttrFmt(GXVtxFmt vtxfmt, GXAttr attr, GXCompCnt cnt, GXComp
 // 1.1.0 FO: 0x00557370 | RVA: 0x00557F70 | VA: 0x00957F70 | code: same
 // called by: ClearZbuf, DrawTexture, Draw_cinesco, Draw_line3d_local_222, Draw_line3d_local_222_0, EprintfDrawing, Esp03_Trans, Esp04_Trans (+70 more)
 //======================================================================
-void __cdecl GXSetVtxDesc(GXAttr attr, GXAttrType type)
+void GXSetVtxDesc(GXAttr attr, GXAttrType type)
 {
-  GXProcessQueue *v2; // ecx
-  BYTE *v3; // eax
+  GXProcessQueue *v2;
+  BYTE *v3;
 
   v2 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0x10 > 0x300000 )
@@ -4680,12 +4646,12 @@ void __cdecl GXSetVtxDesc(GXAttr attr, GXAttrType type)
     v2 = g_GXProcessQueueCur;
   }
   v3 = &v2->reserved0[v2->writeOffset];
-  *((_WORD *)v3 + 2) = 0x10;
+  *((uint16_t *)v3 + 2) = 0x10;
   v2->writeOffset += 0x10;
   ++v2->commandCount;
-  *(_DWORD *)v3 = j_j_GXSetVtxDesc_Impl;
-  *((_DWORD *)v3 + 2) = attr;
-  *((_DWORD *)v3 + 3) = type;
+  *(uint32_t *)v3 = j_j_GXSetVtxDesc_Impl;
+  *((uint32_t *)v3 + 2) = attr;
+  *((uint32_t *)v3 + 3) = type;
 }
 
 //======================================================================
@@ -4694,10 +4660,10 @@ void __cdecl GXSetVtxDesc(GXAttr attr, GXAttrType type)
 // 1.1.0 FO: 0x005573E0 | RVA: 0x00557FE0 | VA: 0x00957FE0 | code: same
 // called by: ClearZbuf, DrawTexture, Draw_cinesco, Draw_line3d_local_222, Draw_line3d_local_222_0, EprintfDrawing, Esp03_Trans, Esp09_Trans_Setup (+47 more)
 //======================================================================
-void __cdecl GXSetZMode(bool compare_enable, GXCompare func, bool update_enable)
+void GXSetZMode(bool compare_enable, GXCompare func, bool update_enable)
 {
-  GXProcessQueue *v3; // ecx
-  BYTE *v4; // eax
+  GXProcessQueue *v3;
+  BYTE *v4;
 
   v3 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0x14 > 0x300000 )
@@ -4706,12 +4672,12 @@ void __cdecl GXSetZMode(bool compare_enable, GXCompare func, bool update_enable)
     v3 = g_GXProcessQueueCur;
   }
   v4 = &v3->reserved0[v3->writeOffset];
-  *((_WORD *)v4 + 2) = 0x14;
+  *((uint16_t *)v4 + 2) = 0x14;
   v3->writeOffset += 0x14;
   ++v3->commandCount;
   v4[8] = compare_enable;
-  *(_DWORD *)v4 = j_j_GXSetZMode_Impl;
-  *((_DWORD *)v4 + 3) = func;
+  *(uint32_t *)v4 = j_j_GXSetZMode_Impl;
+  *((uint32_t *)v4 + 3) = func;
   v4[0x10] = update_enable;
 }
 
@@ -4721,10 +4687,10 @@ void __cdecl GXSetZMode(bool compare_enable, GXCompare func, bool update_enable)
 // 1.1.0 FO: 0x00557460 | RVA: 0x00558060 | VA: 0x00958060 | code: same
 // called by: GXClass::GXTexCoord1f32
 //======================================================================
-void __cdecl GXTexCoord1f32(f32 s)
+void GXTexCoord1f32(f32 s)
 {
-  GXProcessQueue *v1; // eax
-  DWORD writeOffset; // ecx
+  GXProcessQueue *v1;
+  DWORD writeOffset;
 
   v1 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -4733,11 +4699,11 @@ void __cdecl GXTexCoord1f32(f32 s)
     v1 = g_GXProcessQueueCur;
   }
   writeOffset = v1->writeOffset;
-  *(_WORD *)&v1->reserved0[writeOffset + 4] = 0xC;
+  *(uint16_t *)&v1->reserved0[writeOffset + 4] = 0xC;
   v1->writeOffset += 0xC;
   ++v1->commandCount;
   *(f32 *)&v1->reserved0[writeOffset + 8] = s;
-  *(_DWORD *)&v1->reserved0[writeOffset] = j_j_GXTexCoord1f32_Impl;
+  *(uint32_t *)&v1->reserved0[writeOffset] = j_j_GXTexCoord1f32_Impl;
 }
 
 //======================================================================
@@ -4746,10 +4712,10 @@ void __cdecl GXTexCoord1f32(f32 s)
 // 1.1.0 FO: 0x005574D0 | RVA: 0x005580D0 | VA: 0x009580D0 | code: same
 // called by: GXClass::GXTexCoord1s16
 //======================================================================
-void __cdecl GXTexCoord1s16(s16 s)
+void GXTexCoord1s16(s16 s)
 {
-  GXProcessQueue *v1; // eax
-  BYTE *v2; // ecx
+  GXProcessQueue *v1;
+  BYTE *v2;
 
   v1 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -4758,11 +4724,11 @@ void __cdecl GXTexCoord1s16(s16 s)
     v1 = g_GXProcessQueueCur;
   }
   v2 = &v1->reserved0[v1->writeOffset];
-  *((_WORD *)v2 + 2) = 0xC;
+  *((uint16_t *)v2 + 2) = 0xC;
   v1->writeOffset += 0xC;
   ++v1->commandCount;
-  *(_DWORD *)v2 = j_j_GXTexCoord1s16_Impl;
-  *((_WORD *)v2 + 4) = s;
+  *(uint32_t *)v2 = j_j_GXTexCoord1s16_Impl;
+  *((uint16_t *)v2 + 4) = s;
 }
 
 //======================================================================
@@ -4771,10 +4737,10 @@ void __cdecl GXTexCoord1s16(s16 s)
 // 1.1.0 FO: 0x00557540 | RVA: 0x00558140 | VA: 0x00958140 | code: same
 // called by: GXClass::GXTexCoord1s8
 //======================================================================
-void __cdecl GXTexCoord1s8(s8 s)
+void GXTexCoord1s8(s8 s)
 {
-  GXProcessQueue *v1; // eax
-  BYTE *v2; // ecx
+  GXProcessQueue *v1;
+  BYTE *v2;
 
   v1 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -4783,10 +4749,10 @@ void __cdecl GXTexCoord1s8(s8 s)
     v1 = g_GXProcessQueueCur;
   }
   v2 = &v1->reserved0[v1->writeOffset];
-  *((_WORD *)v2 + 2) = 0xC;
+  *((uint16_t *)v2 + 2) = 0xC;
   v1->writeOffset += 0xC;
   ++v1->commandCount;
-  *(_DWORD *)v2 = j_j_GXTexCoord1s8_Impl;
+  *(uint32_t *)v2 = j_j_GXTexCoord1s8_Impl;
   v2[8] = s;
 }
 
@@ -4796,10 +4762,10 @@ void __cdecl GXTexCoord1s8(s8 s)
 // 1.1.0 FO: 0x005575B0 | RVA: 0x005581B0 | VA: 0x009581B0 | code: same
 // called by: GXClass::GXTexCoord1u16
 //======================================================================
-void __cdecl GXTexCoord1u16(u16 s)
+void GXTexCoord1u16(u16 s)
 {
-  GXProcessQueue *v1; // eax
-  BYTE *v2; // ecx
+  GXProcessQueue *v1;
+  BYTE *v2;
 
   v1 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -4808,11 +4774,11 @@ void __cdecl GXTexCoord1u16(u16 s)
     v1 = g_GXProcessQueueCur;
   }
   v2 = &v1->reserved0[v1->writeOffset];
-  *((_WORD *)v2 + 2) = 0xC;
+  *((uint16_t *)v2 + 2) = 0xC;
   v1->writeOffset += 0xC;
   ++v1->commandCount;
-  *(_DWORD *)v2 = j_j_GXTexCoord1u16_Impl;
-  *((_WORD *)v2 + 4) = s;
+  *(uint32_t *)v2 = j_j_GXTexCoord1u16_Impl;
+  *((uint16_t *)v2 + 4) = s;
 }
 
 //======================================================================
@@ -4821,10 +4787,10 @@ void __cdecl GXTexCoord1u16(u16 s)
 // 1.1.0 FO: 0x00557620 | RVA: 0x00558220 | VA: 0x00958220 | code: same
 // called by: GXClass::GXTexCoord1u8
 //======================================================================
-void __cdecl GXTexCoord1u8(u8 s)
+void GXTexCoord1u8(u8 s)
 {
-  GXProcessQueue *v1; // eax
-  BYTE *v2; // ecx
+  GXProcessQueue *v1;
+  BYTE *v2;
 
   v1 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -4833,10 +4799,10 @@ void __cdecl GXTexCoord1u8(u8 s)
     v1 = g_GXProcessQueueCur;
   }
   v2 = &v1->reserved0[v1->writeOffset];
-  *((_WORD *)v2 + 2) = 0xC;
+  *((uint16_t *)v2 + 2) = 0xC;
   v1->writeOffset += 0xC;
   ++v1->commandCount;
-  *(_DWORD *)v2 = j_j_GXTexCoord1u8_Impl;
+  *(uint32_t *)v2 = j_j_GXTexCoord1u8_Impl;
   v2[8] = s;
 }
 
@@ -4846,10 +4812,10 @@ void __cdecl GXTexCoord1u8(u8 s)
 // 1.1.0 FO: 0x00557690 | RVA: 0x00558290 | VA: 0x00958290 | code: same
 // called by: call_GXTexCoord1x16_52B3D0, call_GXTexCoord1x16_52B410
 //======================================================================
-void __cdecl GXTexCoord1x16(u16 idx)
+void GXTexCoord1x16(u16 idx)
 {
-  GXProcessQueue *v1; // eax
-  BYTE *v2; // ecx
+  GXProcessQueue *v1;
+  BYTE *v2;
 
   v1 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -4858,11 +4824,11 @@ void __cdecl GXTexCoord1x16(u16 idx)
     v1 = g_GXProcessQueueCur;
   }
   v2 = &v1->reserved0[v1->writeOffset];
-  *((_WORD *)v2 + 2) = 0xC;
+  *((uint16_t *)v2 + 2) = 0xC;
   v1->writeOffset += 0xC;
   ++v1->commandCount;
-  *(_DWORD *)v2 = j_j_GXTexCoord1x16_Impl;
-  *((_WORD *)v2 + 4) = idx;
+  *(uint32_t *)v2 = j_j_GXTexCoord1x16_Impl;
+  *((uint16_t *)v2 + 4) = idx;
 }
 
 //======================================================================
@@ -4871,10 +4837,10 @@ void __cdecl GXTexCoord1x16(u16 idx)
 // 1.1.0 FO: 0x00557700 | RVA: 0x00558300 | VA: 0x00958300 | code: same
 // called by: call_GXTexCoord1x8_52B370, call_GXTexCoord1x8_52B3A0
 //======================================================================
-void __cdecl GXTexCoord1x8(u8 idx)
+void GXTexCoord1x8(u8 idx)
 {
-  GXProcessQueue *v1; // eax
-  BYTE *v2; // ecx
+  GXProcessQueue *v1;
+  BYTE *v2;
 
   v1 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -4883,10 +4849,10 @@ void __cdecl GXTexCoord1x8(u8 idx)
     v1 = g_GXProcessQueueCur;
   }
   v2 = &v1->reserved0[v1->writeOffset];
-  *((_WORD *)v2 + 2) = 0xC;
+  *((uint16_t *)v2 + 2) = 0xC;
   v1->writeOffset += 0xC;
   ++v1->commandCount;
-  *(_DWORD *)v2 = j_j_GXTexCoord1x8_Impl;
+  *(uint32_t *)v2 = j_j_GXTexCoord1x8_Impl;
   v2[8] = idx;
 }
 
@@ -4896,10 +4862,10 @@ void __cdecl GXTexCoord1x8(u8 idx)
 // 1.1.0 FO: 0x00557770 | RVA: 0x00558370 | VA: 0x00958370 | code: same
 // called by: DrawTexture, Esp04_Trans, Esp08_Trans, Esp08_TransShimmer, Esp09_StripDrawPoly, Esp0f_Trans, Esp12_Trans, Esp16_Trans (+35 more)
 //======================================================================
-void __cdecl GXTexCoord2f32(f32 s, f32 t)
+void GXTexCoord2f32(f32 s, f32 t)
 {
-  GXProcessQueue *v2; // ecx
-  BYTE *v3; // eax
+  GXProcessQueue *v2;
+  BYTE *v3;
 
   v2 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0x10 > 0x300000 )
@@ -4908,11 +4874,11 @@ void __cdecl GXTexCoord2f32(f32 s, f32 t)
     v2 = g_GXProcessQueueCur;
   }
   v3 = &v2->reserved0[v2->writeOffset];
-  *((_WORD *)v3 + 2) = 0x10;
+  *((uint16_t *)v3 + 2) = 0x10;
   v2->writeOffset += 0x10;
   ++v2->commandCount;
   *((f32 *)v3 + 2) = s;
-  *(_DWORD *)v3 = j_j_GXTexCoord2f32_Impl;
+  *(uint32_t *)v3 = j_j_GXTexCoord2f32_Impl;
   *((f32 *)v3 + 3) = t;
 }
 
@@ -4922,10 +4888,10 @@ void __cdecl GXTexCoord2f32(f32 s, f32 t)
 // 1.1.0 FO: 0x005577E0 | RVA: 0x005583E0 | VA: 0x009583E0 | code: same
 // called by: RomFont::draw, call_GXTexCoord2s16_52B550, font_draw
 //======================================================================
-void __cdecl GXTexCoord2s16(s16 s, s16 t)
+void GXTexCoord2s16(s16 s, s16 t)
 {
-  GXProcessQueue *v2; // ecx
-  BYTE *v3; // eax
+  GXProcessQueue *v2;
+  BYTE *v3;
 
   v2 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -4934,12 +4900,12 @@ void __cdecl GXTexCoord2s16(s16 s, s16 t)
     v2 = g_GXProcessQueueCur;
   }
   v3 = &v2->reserved0[v2->writeOffset];
-  *((_WORD *)v3 + 2) = 0xC;
+  *((uint16_t *)v3 + 2) = 0xC;
   v2->writeOffset += 0xC;
   ++v2->commandCount;
-  *(_DWORD *)v3 = j_j_GXTexCoord2s16_Impl;
-  *((_WORD *)v3 + 4) = s;
-  *((_WORD *)v3 + 5) = t;
+  *(uint32_t *)v3 = j_j_GXTexCoord2s16_Impl;
+  *((uint16_t *)v3 + 4) = s;
+  *((uint16_t *)v3 + 5) = t;
 }
 
 //======================================================================
@@ -4948,10 +4914,10 @@ void __cdecl GXTexCoord2s16(s16 s, s16 t)
 // 1.1.0 FO: 0x00557850 | RVA: 0x00558450 | VA: 0x00958450 | code: same
 // called by: EspCommonTrans, call_GXTexCoord2s8_52B4A0
 //======================================================================
-void __cdecl GXTexCoord2s8(s8 s, s8 t)
+void GXTexCoord2s8(s8 s, s8 t)
 {
-  GXProcessQueue *v2; // ecx
-  BYTE *v3; // eax
+  GXProcessQueue *v2;
+  BYTE *v3;
 
   v2 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -4960,10 +4926,10 @@ void __cdecl GXTexCoord2s8(s8 s, s8 t)
     v2 = g_GXProcessQueueCur;
   }
   v3 = &v2->reserved0[v2->writeOffset];
-  *((_WORD *)v3 + 2) = 0xC;
+  *((uint16_t *)v3 + 2) = 0xC;
   v2->writeOffset += 0xC;
   ++v2->commandCount;
-  *(_DWORD *)v3 = j_j_GXTexCoord2s8_Impl;
+  *(uint32_t *)v3 = j_j_GXTexCoord2s8_Impl;
   v3[8] = s;
   v3[9] = t;
 }
@@ -4974,10 +4940,10 @@ void __cdecl GXTexCoord2s8(s8 s, s8 t)
 // 1.1.0 FO: 0x005578C0 | RVA: 0x005584C0 | VA: 0x009584C0 | code: same
 // called by: GXClass::GXTexCoord2u16
 //======================================================================
-void __cdecl GXTexCoord2u16(u16 s, u16 t)
+void GXTexCoord2u16(u16 s, u16 t)
 {
-  GXProcessQueue *v2; // ecx
-  BYTE *v3; // eax
+  GXProcessQueue *v2;
+  BYTE *v3;
 
   v2 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -4986,12 +4952,12 @@ void __cdecl GXTexCoord2u16(u16 s, u16 t)
     v2 = g_GXProcessQueueCur;
   }
   v3 = &v2->reserved0[v2->writeOffset];
-  *((_WORD *)v3 + 2) = 0xC;
+  *((uint16_t *)v3 + 2) = 0xC;
   v2->writeOffset += 0xC;
   ++v2->commandCount;
-  *(_DWORD *)v3 = j_j_GXTexCoord2u16_Impl;
-  *((_WORD *)v3 + 4) = s;
-  *((_WORD *)v3 + 5) = t;
+  *(uint32_t *)v3 = j_j_GXTexCoord2u16_Impl;
+  *((uint16_t *)v3 + 4) = s;
+  *((uint16_t *)v3 + 5) = t;
 }
 
 //======================================================================
@@ -5000,10 +4966,10 @@ void __cdecl GXTexCoord2u16(u16 s, u16 t)
 // 1.1.0 FO: 0x00557930 | RVA: 0x00558530 | VA: 0x00958530 | code: same
 // called by: call_GXTexCoord2u8_52B450
 //======================================================================
-void __cdecl GXTexCoord2u8(u8 s, u8 t)
+void GXTexCoord2u8(u8 s, u8 t)
 {
-  GXProcessQueue *v2; // ecx
-  BYTE *v3; // eax
+  GXProcessQueue *v2;
+  BYTE *v3;
 
   v2 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -5012,10 +4978,10 @@ void __cdecl GXTexCoord2u8(u8 s, u8 t)
     v2 = g_GXProcessQueueCur;
   }
   v3 = &v2->reserved0[v2->writeOffset];
-  *((_WORD *)v3 + 2) = 0xC;
+  *((uint16_t *)v3 + 2) = 0xC;
   v2->writeOffset += 0xC;
   ++v2->commandCount;
-  *(_DWORD *)v3 = j_j_GXTexCoord2u8_Impl;
+  *(uint32_t *)v3 = j_j_GXTexCoord2u8_Impl;
   v3[8] = s;
   v3[9] = t;
 }
@@ -5028,8 +4994,8 @@ void __cdecl GXTexCoord2u8(u8 s, u8 t)
 //======================================================================
 GXProcessQueue *GXClearDisplayList_mb()
 {
-  GXProcessQueue *result; // eax
-  DWORD writeOffset; // ecx
+  GXProcessQueue *result;
+  DWORD writeOffset;
 
   result = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 8 > 0x300000 )
@@ -5038,10 +5004,10 @@ GXProcessQueue *GXClearDisplayList_mb()
     result = g_GXProcessQueueCur;
   }
   writeOffset = result->writeOffset;
-  *(_WORD *)&result->reserved0[writeOffset + 4] = 8;
+  *(uint16_t *)&result->reserved0[writeOffset + 4] = 8;
   result->writeOffset += 8;
   ++result->commandCount;
-  *(_DWORD *)&result->reserved0[writeOffset] = GXClearDisplayList_mb_Impl;
+  *(uint32_t *)&result->reserved0[writeOffset] = GXClearDisplayList_mb_Impl;
   return result;
 }
 
@@ -5051,17 +5017,17 @@ GXProcessQueue *GXClearDisplayList_mb()
 // 1.1.0 FO: 0x00557A00 | RVA: 0x00558600 | VA: 0x00958600 | code: same
 // called by: commonModelTrans
 //======================================================================
-void __cdecl GXCallDisplayList(const void *list, u32 nbytes)
+void GXCallDisplayList(const void *list, u32 nbytes)
 {
-  size_t v2; // ebx
-  int v3; // edi
-  GXProcessQueue *v4; // eax
-  BYTE *v5; // esi
+  size_t v2;
+  int v3;
+  GXProcessQueue *v4;
+  BYTE *v5;
 
-  v2 = 4 * *(_DWORD *)list + 4;
-  v3 = 4 * *(_DWORD *)list + 0x18;
-  if ( ((4 * *(_BYTE *)list + 0x18) & 3) != 0 )
-    v3 += (4 * *(_BYTE *)list + 0x18) & 3;
+  v2 = 4 * *(uint32_t *)list + 4;
+  v3 = 4 * *(uint32_t *)list + 0x18;
+  if ( ((4 * *(uint8_t *)list + 0x18) & 3) != 0 )
+    v3 += (4 * *(uint8_t *)list + 0x18) & 3;
   v4 = g_GXProcessQueueCur;
   if ( v3 + g_GXProcessQueueCur->writeOffset > 0x300000 )
   {
@@ -5069,16 +5035,15 @@ void __cdecl GXCallDisplayList(const void *list, u32 nbytes)
     v4 = g_GXProcessQueueCur;
   }
   v5 = &v4->reserved0[v4->writeOffset];
-  *((_WORD *)v5 + 2) = v3;
+  *((uint16_t *)v5 + 2) = v3;
   v4->writeOffset += v3;
   ++v4->commandCount;
-  *(_DWORD *)v5 = j_j_GXCallDisplayList_Impl;
+  *(uint32_t *)v5 = j_j_GXCallDisplayList_Impl;
   memcpy(v5 + 0x14, list, v2);
-  *((_DWORD *)v5 + 2) = v5 + 0x14;
-  *((_DWORD *)v5 + 3) = nbytes;
-  *((_DWORD *)v5 + 4) = &dword_DD1A1C;
+  *((uint32_t *)v5 + 2) = v5 + 0x14;
+  *((uint32_t *)v5 + 3) = nbytes;
+  *((uint32_t *)v5 + 4) = &dword_DD1A1C;
 }
-// DD1A1C: using guessed type int dword_DD1A1C;
 
 //======================================================================
 // GXCallDisplayList_0
@@ -5086,17 +5051,17 @@ void __cdecl GXCallDisplayList(const void *list, u32 nbytes)
 // 1.1.0 FO: 0x00557AB0 | RVA: 0x005586B0 | VA: 0x009586B0 | code: same
 // called by: mirrorModelTrans2
 //======================================================================
-void __cdecl GXCallDisplayList_0(const void *list, u32 nbytes)
+void GXCallDisplayList_0(const void *list, u32 nbytes)
 {
-  size_t v2; // ebx
-  int v3; // edi
-  GXProcessQueue *v4; // eax
-  BYTE *v5; // esi
+  size_t v2;
+  int v3;
+  GXProcessQueue *v4;
+  BYTE *v5;
 
-  v2 = 4 * *(_DWORD *)list + 4;
-  v3 = 4 * *(_DWORD *)list + 0x18;
-  if ( ((4 * *(_BYTE *)list + 0x18) & 3) != 0 )
-    v3 += (4 * *(_BYTE *)list + 0x18) & 3;
+  v2 = 4 * *(uint32_t *)list + 4;
+  v3 = 4 * *(uint32_t *)list + 0x18;
+  if ( ((4 * *(uint8_t *)list + 0x18) & 3) != 0 )
+    v3 += (4 * *(uint8_t *)list + 0x18) & 3;
   v4 = g_GXProcessQueueCur;
   if ( v3 + g_GXProcessQueueCur->writeOffset > 0x300000 )
   {
@@ -5104,16 +5069,15 @@ void __cdecl GXCallDisplayList_0(const void *list, u32 nbytes)
     v4 = g_GXProcessQueueCur;
   }
   v5 = &v4->reserved0[v4->writeOffset];
-  *((_WORD *)v5 + 2) = v3;
+  *((uint16_t *)v5 + 2) = v3;
   v4->writeOffset += v3;
   ++v4->commandCount;
-  *(_DWORD *)v5 = j_j_GXCallDisplayList_0_Impl;
+  *(uint32_t *)v5 = j_j_GXCallDisplayList_0_Impl;
   memcpy(v5 + 0x14, list, v2);
-  *((_DWORD *)v5 + 2) = v5 + 0x14;
-  *((_DWORD *)v5 + 3) = nbytes;
-  *((_DWORD *)v5 + 4) = &dword_DD1A1C;
+  *((uint32_t *)v5 + 2) = v5 + 0x14;
+  *((uint32_t *)v5 + 3) = nbytes;
+  *((uint32_t *)v5 + 4) = &dword_DD1A1C;
 }
-// DD1A1C: using guessed type int dword_DD1A1C;
 
 //======================================================================
 // GXCallDisplayList_1
@@ -5121,17 +5085,17 @@ void __cdecl GXCallDisplayList_0(const void *list, u32 nbytes)
 // 1.1.0 FO: 0x00557B60 | RVA: 0x00558760 | VA: 0x00958760 | code: same
 // called by: shadowModelTrans, shadowModelTrans2
 //======================================================================
-void __cdecl GXCallDisplayList_1(const void *list, u32 nbytes)
+void GXCallDisplayList_1(const void *list, u32 nbytes)
 {
-  size_t v2; // ebx
-  int v3; // edi
-  GXProcessQueue *v4; // eax
-  BYTE *v5; // esi
+  size_t v2;
+  int v3;
+  GXProcessQueue *v4;
+  BYTE *v5;
 
-  v2 = 4 * *(_DWORD *)list + 4;
-  v3 = 4 * *(_DWORD *)list + 0x18;
-  if ( ((4 * *(_BYTE *)list + 0x18) & 3) != 0 )
-    v3 += (4 * *(_BYTE *)list + 0x18) & 3;
+  v2 = 4 * *(uint32_t *)list + 4;
+  v3 = 4 * *(uint32_t *)list + 0x18;
+  if ( ((4 * *(uint8_t *)list + 0x18) & 3) != 0 )
+    v3 += (4 * *(uint8_t *)list + 0x18) & 3;
   v4 = g_GXProcessQueueCur;
   if ( v3 + g_GXProcessQueueCur->writeOffset > 0x300000 )
   {
@@ -5139,16 +5103,15 @@ void __cdecl GXCallDisplayList_1(const void *list, u32 nbytes)
     v4 = g_GXProcessQueueCur;
   }
   v5 = &v4->reserved0[v4->writeOffset];
-  *((_WORD *)v5 + 2) = v3;
+  *((uint16_t *)v5 + 2) = v3;
   v4->writeOffset += v3;
   ++v4->commandCount;
-  *(_DWORD *)v5 = j_j_GXCallDisplayList_1_Impl;
+  *(uint32_t *)v5 = j_j_GXCallDisplayList_1_Impl;
   memcpy(v5 + 0x14, list, v2);
-  *((_DWORD *)v5 + 2) = v5 + 0x14;
-  *((_DWORD *)v5 + 3) = nbytes;
-  *((_DWORD *)v5 + 4) = &dword_DD1A1C;
+  *((uint32_t *)v5 + 2) = v5 + 0x14;
+  *((uint32_t *)v5 + 3) = nbytes;
+  *((uint32_t *)v5 + 4) = &dword_DD1A1C;
 }
-// DD1A1C: using guessed type int dword_DD1A1C;
 
 //======================================================================
 // _GXCopyTex
@@ -5156,10 +5119,10 @@ void __cdecl GXCallDisplayList_1(const void *list, u32 nbytes)
 // 1.1.0 FO: 0x00557C10 | RVA: 0x00558810 | VA: 0x00958810 | code: same
 // called by: j_j___GXCopyTex
 //======================================================================
-void __cdecl _GXCopyTex(void *dest, bool clear)
+void _GXCopyTex(void *dest, bool clear)
 {
-  GXProcessQueue *v2; // ecx
-  BYTE *v3; // eax
+  GXProcessQueue *v2;
+  BYTE *v3;
 
   v2 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0x10 > 0x300000 )
@@ -5168,11 +5131,11 @@ void __cdecl _GXCopyTex(void *dest, bool clear)
     v2 = g_GXProcessQueueCur;
   }
   v3 = &v2->reserved0[v2->writeOffset];
-  *((_WORD *)v3 + 2) = 0x10;
+  *((uint16_t *)v3 + 2) = 0x10;
   v2->writeOffset += 0x10;
   ++v2->commandCount;
-  *(_DWORD *)v3 = j_j___GXCopyTex_Impl;
-  *((_DWORD *)v3 + 2) = dest;
+  *(uint32_t *)v3 = j_j___GXCopyTex_Impl;
+  *((uint32_t *)v3 + 2) = dest;
   v3[0xC] = clear;
 }
 
@@ -5182,7 +5145,7 @@ void __cdecl _GXCopyTex(void *dest, bool clear)
 // 1.1.0 FO: 0x00557C80 | RVA: 0x00558880 | VA: 0x00958880 | code: same
 // called by: nobody found
 //======================================================================
-BYTE *__cdecl GX_ScreenDisp(
+BYTE *GX_ScreenDisp(
         int a1,
         float a2,
         float a3,
@@ -5194,8 +5157,8 @@ BYTE *__cdecl GX_ScreenDisp(
         float a9,
         int a10)
 {
-  GXProcessQueue *v10; // ecx
-  BYTE *result; // eax
+  GXProcessQueue *v10;
+  BYTE *result;
 
   v10 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0x30 > 0x300000 )
@@ -5204,15 +5167,15 @@ BYTE *__cdecl GX_ScreenDisp(
     v10 = g_GXProcessQueueCur;
   }
   result = &v10->reserved0[v10->writeOffset];
-  *((_WORD *)result + 2) = 0x30;
+  *((uint16_t *)result + 2) = 0x30;
   v10->writeOffset += 0x30;
   ++v10->commandCount;
   *((float *)result + 3) = a2;
   *((float *)result + 4) = a3;
-  *(_DWORD *)result = wrap_Render2DTexturedQuad_553340;
+  *(uint32_t *)result = wrap_Render2DTexturedQuad_553340;
   *((float *)result + 5) = a4;
-  *((_DWORD *)result + 2) = a1;
-  *((_DWORD *)result + 0xB) = a10;
+  *((uint32_t *)result + 2) = a1;
+  *((uint32_t *)result + 0xB) = a10;
   *((float *)result + 6) = a5;
   *((float *)result + 7) = a6;
   *((float *)result + 8) = a7;
@@ -5229,8 +5192,8 @@ BYTE *__cdecl GX_ScreenDisp(
 //======================================================================
 void GXExt_ScreenFlipBuffers()
 {
-  GXProcessQueue *v0; // eax
-  DWORD writeOffset; // ecx
+  GXProcessQueue *v0;
+  DWORD writeOffset;
 
   WaitForSingleObject(g_GXProcessEndEvent, 0xFFFFFFFF);
   EnterCriticalSection(&g_GXRenderCS);
@@ -5248,14 +5211,12 @@ void GXExt_ScreenFlipBuffers()
       v0 = g_GXProcessQueueCur;
     }
     writeOffset = v0->writeOffset;
-    *(_WORD *)&v0->reserved0[writeOffset + 4] = 8;
+    *(uint16_t *)&v0->reserved0[writeOffset + 4] = 8;
     v0->writeOffset += 8;
     ++v0->commandCount;
-    *(_DWORD *)&v0->reserved0[writeOffset] = GXExt_ScreenFlipBuffers_Impl;
+    *(uint32_t *)&v0->reserved0[writeOffset] = GXExt_ScreenFlipBuffers_Impl;
   }
 }
-// 554620: using guessed type HRESULT j_j_GXExt_ScreenFlipBuffers_Impl();
-// 82C464: using guessed type char g_GXRenderThreadRunning;
 
 //======================================================================
 // GXInitTexObj
@@ -5263,11 +5224,11 @@ void GXExt_ScreenFlipBuffers()
 // 1.1.0 FO: 0x00557E00 | RVA: 0x00558A00 | VA: 0x00958A00 | code: same
 // called by: j_j_GXInitTexObj
 //======================================================================
-BYTE *__cdecl GXInitTexObj(
+BYTE *GXInitTexObj(
         int texObjNum,
         void *image_ptr,
-        __int16 width,
-        __int16 height,
+        int16_t width,
+        int16_t height,
         GXTexFmt format,
         int a6,
         int a7,
@@ -5275,8 +5236,8 @@ BYTE *__cdecl GXInitTexObj(
         BYTE mipmap,
         int a10)
 {
-  GXProcessQueue *v10; // ecx
-  BYTE *result; // eax
+  GXProcessQueue *v10;
+  BYTE *result;
 
   v10 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0x2C > 0x300000 )
@@ -5285,20 +5246,20 @@ BYTE *__cdecl GXInitTexObj(
     v10 = g_GXProcessQueueCur;
   }
   result = &v10->reserved0[v10->writeOffset];
-  *((_WORD *)result + 2) = 0x2C;
+  *((uint16_t *)result + 2) = 0x2C;
   v10->writeOffset += 0x2C;
   ++v10->commandCount;
-  *((_DWORD *)result + 2) = texObjNum;
-  *((_DWORD *)result + 3) = image_ptr;
-  *((_WORD *)result + 8) = width;
-  *((_WORD *)result + 9) = height;
-  *((_DWORD *)result + 5) = format;
-  *((_DWORD *)result + 6) = a6;
-  *((_DWORD *)result + 7) = a7;
-  *((_DWORD *)result + 8) = a8;
-  *(_DWORD *)result = j_j_GXInitTexObj_Impl;
+  *((uint32_t *)result + 2) = texObjNum;
+  *((uint32_t *)result + 3) = image_ptr;
+  *((uint16_t *)result + 8) = width;
+  *((uint16_t *)result + 9) = height;
+  *((uint32_t *)result + 5) = format;
+  *((uint32_t *)result + 6) = a6;
+  *((uint32_t *)result + 7) = a7;
+  *((uint32_t *)result + 8) = a8;
+  *(uint32_t *)result = j_j_GXInitTexObj_Impl;
   result[0x24] = mipmap;
-  *((_DWORD *)result + 0xA) = a10;
+  *((uint32_t *)result + 0xA) = a10;
   return result;
 }
 
@@ -5308,10 +5269,10 @@ BYTE *__cdecl GXInitTexObj(
 // 1.1.0 FO: 0x00557EB0 | RVA: 0x00558AB0 | VA: 0x00958AB0 | code: same
 // called by: MessageDisplay::move, ReadAreaData, SsCapInit::move, SsFileInit::move, SsItemExamine::move, SsItemInit::move, SsMapInit::move, SsMapMain::move (+4 more)
 //======================================================================
-DWORD __cdecl _GXLoadImagePack_0(int a1, __int16 a2)
+DWORD _GXLoadImagePack_0(int a1, int16_t a2)
 {
-  GXProcessQueue *v2; // ecx
-  BYTE *v3; // eax
+  GXProcessQueue *v2;
+  BYTE *v3;
 
   v2 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0x10 > 0x300000 )
@@ -5320,12 +5281,12 @@ DWORD __cdecl _GXLoadImagePack_0(int a1, __int16 a2)
     v2 = g_GXProcessQueueCur;
   }
   v3 = &v2->reserved0[v2->writeOffset];
-  *((_WORD *)v3 + 2) = 0x10;
+  *((uint16_t *)v3 + 2) = 0x10;
   v2->writeOffset += 0x10;
   ++v2->commandCount;
-  *(_DWORD *)v3 = j_j___GXLoadImagePack_0_Impl;
-  *((_DWORD *)v3 + 2) = a1;
-  *((_WORD *)v3 + 6) = a2;
+  *(uint32_t *)v3 = j_j___GXLoadImagePack_0_Impl;
+  *((uint32_t *)v3 + 2) = a1;
+  *((uint16_t *)v3 + 6) = a2;
   return GX_GPUWait();
 }
 
@@ -5335,10 +5296,10 @@ DWORD __cdecl _GXLoadImagePack_0(int a1, __int16 a2)
 // 1.1.0 FO: 0x00557F30 | RVA: 0x00558B30 | VA: 0x00958B30 | code: same
 // called by: ReadPlayerData, readEmData
 //======================================================================
-DWORD __cdecl _GXLoadImagePack_0_Checked(int a1, __int16 a2)
+DWORD _GXLoadImagePack_0_Checked(int a1, int16_t a2)
 {
-  GXProcessQueue *v2; // ecx
-  BYTE *v3; // eax
+  GXProcessQueue *v2;
+  BYTE *v3;
 
   v2 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0x10 > 0x300000 )
@@ -5347,12 +5308,12 @@ DWORD __cdecl _GXLoadImagePack_0_Checked(int a1, __int16 a2)
     v2 = g_GXProcessQueueCur;
   }
   v3 = &v2->reserved0[v2->writeOffset];
-  *((_WORD *)v3 + 2) = 0x10;
+  *((uint16_t *)v3 + 2) = 0x10;
   v2->writeOffset += 0x10;
   ++v2->commandCount;
-  *(_DWORD *)v3 = j_j___GXLoadImagePack_0_Checked_Impl;
-  *((_DWORD *)v3 + 2) = a1;
-  *((_WORD *)v3 + 6) = a2;
+  *(uint32_t *)v3 = j_j___GXLoadImagePack_0_Checked_Impl;
+  *((uint32_t *)v3 + 2) = a1;
+  *((uint16_t *)v3 + 6) = a2;
   return GX_GPUWait();
 }
 
@@ -5362,10 +5323,10 @@ DWORD __cdecl _GXLoadImagePack_0_Checked(int a1, __int16 a2)
 // 1.1.0 FO: 0x00557FB0 | RVA: 0x00558BB0 | VA: 0x00958BB0 | code: same
 // called by: AdaMissionStart::read, AdaResult::init, AdasReport::read, CoreDataRead, EventMgr::EvtReadExec, EventMgr::EvtReadExecEx, EventMgr::EvtReadExecFadeCnt, EventMgr::EvtReadExec_BlackOut (+68 more)
 //======================================================================
-DWORD __cdecl _GXLoadImagePack(int a1, __int16 a2)
+DWORD _GXLoadImagePack(int a1, int16_t a2)
 {
-  GXProcessQueue *v2; // ecx
-  BYTE *v3; // eax
+  GXProcessQueue *v2;
+  BYTE *v3;
 
   v2 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0x10 > 0x300000 )
@@ -5374,12 +5335,12 @@ DWORD __cdecl _GXLoadImagePack(int a1, __int16 a2)
     v2 = g_GXProcessQueueCur;
   }
   v3 = &v2->reserved0[v2->writeOffset];
-  *((_WORD *)v3 + 2) = 0x10;
+  *((uint16_t *)v3 + 2) = 0x10;
   v2->writeOffset += 0x10;
   ++v2->commandCount;
-  *(_DWORD *)v3 = j_j___GXLoadImagePack_Impl;
-  *((_DWORD *)v3 + 2) = a1;
-  *((_WORD *)v3 + 6) = a2;
+  *(uint32_t *)v3 = j_j___GXLoadImagePack_Impl;
+  *((uint32_t *)v3 + 2) = a1;
+  *((uint16_t *)v3 + 6) = a2;
   return GX_GPUWait();
 }
 
@@ -5389,10 +5350,10 @@ DWORD __cdecl _GXLoadImagePack(int a1, __int16 a2)
 // 1.1.0 FO: 0x00558030 | RVA: 0x00558C30 | VA: 0x00958C30 | code: same
 // called by: ReadPlayerData, ReadWepData, readEmData
 //======================================================================
-DWORD __cdecl _GXLoadImagePack_Checked(int a1, __int16 a2)
+DWORD _GXLoadImagePack_Checked(int a1, int16_t a2)
 {
-  GXProcessQueue *v2; // ecx
-  BYTE *v3; // eax
+  GXProcessQueue *v2;
+  BYTE *v3;
 
   v2 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0x10 > 0x300000 )
@@ -5401,12 +5362,12 @@ DWORD __cdecl _GXLoadImagePack_Checked(int a1, __int16 a2)
     v2 = g_GXProcessQueueCur;
   }
   v3 = &v2->reserved0[v2->writeOffset];
-  *((_WORD *)v3 + 2) = 0x10;
+  *((uint16_t *)v3 + 2) = 0x10;
   v2->writeOffset += 0x10;
   ++v2->commandCount;
-  *(_DWORD *)v3 = j_j___GXLoadImagePack_Checked_Impl;
-  *((_DWORD *)v3 + 2) = a1;
-  *((_WORD *)v3 + 6) = a2;
+  *(uint32_t *)v3 = j_j___GXLoadImagePack_Checked_Impl;
+  *((uint32_t *)v3 + 2) = a1;
+  *((uint16_t *)v3 + 6) = a2;
   return GX_GPUWait();
 }
 
@@ -5416,10 +5377,10 @@ DWORD __cdecl _GXLoadImagePack_Checked(int a1, __int16 a2)
 // 1.1.0 FO: 0x005580B0 | RVA: 0x00558CB0 | VA: 0x00958CB0 | code: same
 // called by: SpecularInit
 //======================================================================
-int __cdecl GXExt_SetThermoTlut(int a1)
+int GXExt_SetThermoTlut(int a1)
 {
-  GXProcessQueue *v1; // eax
-  BYTE *v2; // ecx
+  GXProcessQueue *v1;
+  BYTE *v2;
 
   v1 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -5428,11 +5389,11 @@ int __cdecl GXExt_SetThermoTlut(int a1)
     v1 = g_GXProcessQueueCur;
   }
   v2 = &v1->reserved0[v1->writeOffset];
-  *((_WORD *)v2 + 2) = 0xC;
+  *((uint16_t *)v2 + 2) = 0xC;
   v1->writeOffset += 0xC;
   ++v1->commandCount;
-  *(_DWORD *)v2 = j_j_GXExt_SetThermoTlut_Impl;
-  *((_DWORD *)v2 + 2) = a1;
+  *(uint32_t *)v2 = j_j_GXExt_SetThermoTlut_Impl;
+  *((uint32_t *)v2 + 2) = a1;
   return a1;
 }
 
@@ -5444,8 +5405,8 @@ int __cdecl GXExt_SetThermoTlut(int a1)
 //======================================================================
 GXProcessQueue *GX_ProcessQueueCommand()
 {
-  GXProcessQueue *gxQueue; // eax
-  DWORD queueOffset; // ecx
+  GXProcessQueue *gxQueue;
+  DWORD queueOffset;
 
   gxQueue = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 8 > 0x300000 )
@@ -5454,10 +5415,10 @@ GXProcessQueue *GX_ProcessQueueCommand()
     gxQueue = g_GXProcessQueueCur;
   }
   queueOffset = gxQueue->writeOffset;
-  *(_WORD *)&gxQueue->reserved0[queueOffset + 4] = 8;
+  *(uint16_t *)&gxQueue->reserved0[queueOffset + 4] = 8;
   gxQueue->writeOffset += 8;
   ++gxQueue->commandCount;
-  *(_DWORD *)&gxQueue->reserved0[queueOffset] = 552CE0;
+  *(uint32_t *)&gxQueue->reserved0[queueOffset] = 552CE0;
   return gxQueue;
 }
 
@@ -5467,11 +5428,11 @@ GXProcessQueue *GX_ProcessQueueCommand()
 // 1.1.0 FO: 0x00558180 | RVA: 0x00558D80 | VA: 0x00958D80 | code: same
 // called by: EventMgr::EvtFree, MessageControl::loadFont, MessageControl::releaseFont, R10bInit, R12dInit, R12eInit, R12fInit, r100_EventBrige (+65 more)
 //======================================================================
-int __cdecl GXCommandQueue_EnqueueCmd(int command)
+int GXCommandQueue_EnqueueCmd(int command)
 {
-  GXProcessQueue *pQueue; // eax
-  BYTE *pBuffer; // ecx
-  int result; // eax
+  GXProcessQueue *pQueue;
+  BYTE *pBuffer;
+  int result;
 
   pQueue = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -5480,12 +5441,12 @@ int __cdecl GXCommandQueue_EnqueueCmd(int command)
     pQueue = g_GXProcessQueueCur;
   }
   pBuffer = &pQueue->reserved0[pQueue->writeOffset];
-  *((_WORD *)pBuffer + 2) = 0xC;
+  *((uint16_t *)pBuffer + 2) = 0xC;
   pQueue->writeOffset += 0xC;
   ++pQueue->commandCount;
   result = command;
-  *(_DWORD *)pBuffer = wrap_Release_Texture_Resources_By_ID_5534C0;
-  *((_DWORD *)pBuffer + 2) = command;
+  *(uint32_t *)pBuffer = wrap_Release_Texture_Resources_By_ID_5534C0;
+  *((uint32_t *)pBuffer + 2) = command;
   return result;
 }
 
@@ -5497,8 +5458,8 @@ int __cdecl GXCommandQueue_EnqueueCmd(int command)
 //======================================================================
 GXProcessQueue *GXProcessQueueCheck()
 {
-  GXProcessQueue *result; // eax
-  DWORD writeOffset; // ecx
+  GXProcessQueue *result;
+  DWORD writeOffset;
 
   result = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 8 > 0x300000 )
@@ -5507,10 +5468,10 @@ GXProcessQueue *GXProcessQueueCheck()
     result = g_GXProcessQueueCur;
   }
   writeOffset = result->writeOffset;
-  *(_WORD *)&result->reserved0[writeOffset + 4] = 8;
+  *(uint16_t *)&result->reserved0[writeOffset + 4] = 8;
   result->writeOffset += 8;
   ++result->commandCount;
-  *(_DWORD *)&result->reserved0[writeOffset] = 5517C0;
+  *(uint32_t *)&result->reserved0[writeOffset] = 5517C0;
   return result;
 }
 
@@ -5520,11 +5481,11 @@ GXProcessQueue *GXProcessQueueCheck()
 // 1.1.0 FO: 0x00558250 | RVA: 0x00558E50 | VA: 0x00958E50 | code: same
 // called by: AdaMissionStart::dump, AdasReport::dump, MessageDisplay::quit, R100Init, R10bGameOver, R51f_movieBrowserAndReportTask_3CC240, ReadAreaData, ReadWepData (+22 more)
 //======================================================================
-BYTE __cdecl GXCommandQueue_SetParameter(BYTE parameter)
+BYTE GXCommandQueue_SetParameter(BYTE parameter)
 {
-  GXProcessQueue *pQueue; // eax
-  BYTE *pCmdBuffer; // ecx
-  BYTE result; // al
+  GXProcessQueue *pQueue;
+  BYTE *pCmdBuffer;
+  BYTE result;
 
   pQueue = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -5533,11 +5494,11 @@ BYTE __cdecl GXCommandQueue_SetParameter(BYTE parameter)
     pQueue = g_GXProcessQueueCur;
   }
   pCmdBuffer = &pQueue->reserved0[pQueue->writeOffset];
-  *((_WORD *)pCmdBuffer + 2) = 0xC;
+  *((uint16_t *)pCmdBuffer + 2) = 0xC;
   pQueue->writeOffset += 0xC;
   ++pQueue->commandCount;
   result = parameter;
-  *(_DWORD *)pCmdBuffer = wrap_Get_Texture_Packet_By_ID_5534F0;
+  *(uint32_t *)pCmdBuffer = wrap_Get_Texture_Packet_By_ID_5534F0;
   pCmdBuffer[8] = parameter;
   return result;
 }
@@ -5549,10 +5510,10 @@ BYTE __cdecl GXCommandQueue_SetParameter(BYTE parameter)
 // name: LIKELY (was unnamed in the original listing)
 // called by: EmReadInit
 //======================================================================
-BYTE *__cdecl GX_Queue_Two_Byte_Command(BYTE a1, BYTE a2)
+BYTE *GX_Queue_Two_Byte_Command(BYTE a1, BYTE a2)
 {
-  GXProcessQueue *v2; // ecx
-  BYTE *result; // eax
+  GXProcessQueue *v2;
+  BYTE *result;
 
   v2 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -5561,10 +5522,10 @@ BYTE *__cdecl GX_Queue_Two_Byte_Command(BYTE a1, BYTE a2)
     v2 = g_GXProcessQueueCur;
   }
   result = &v2->reserved0[v2->writeOffset];
-  *((_WORD *)result + 2) = 0xC;
+  *((uint16_t *)result + 2) = 0xC;
   v2->writeOffset += 0xC;
   ++v2->commandCount;
-  *(_DWORD *)result = wrap_ManageTexturePacket_553510;
+  *(uint32_t *)result = wrap_ManageTexturePacket_553510;
   result[8] = a1;
   result[9] = a2;
   return result;
@@ -5576,10 +5537,10 @@ BYTE *__cdecl GX_Queue_Two_Byte_Command(BYTE a1, BYTE a2)
 // 1.1.0 FO: 0x00558330 | RVA: 0x00558F30 | VA: 0x00958F30 | code: same
 // called by: EmReadInit
 //======================================================================
-BYTE *__cdecl GX_Queue_Command_558F30(BYTE a1, BYTE a2, __int16 a3)
+BYTE *GX_Queue_Command_558F30(BYTE a1, BYTE a2, int16_t a3)
 {
-  GXProcessQueue *v3; // ecx
-  BYTE *result; // eax
+  GXProcessQueue *v3;
+  BYTE *result;
 
   v3 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -5588,13 +5549,13 @@ BYTE *__cdecl GX_Queue_Command_558F30(BYTE a1, BYTE a2, __int16 a3)
     v3 = g_GXProcessQueueCur;
   }
   result = &v3->reserved0[v3->writeOffset];
-  *((_WORD *)result + 2) = 0xC;
+  *((uint16_t *)result + 2) = 0xC;
   v3->writeOffset += 0xC;
   ++v3->commandCount;
   result[8] = a1;
-  *(_DWORD *)result = wrap_ManageTextureByMask_553530;
+  *(uint32_t *)result = wrap_ManageTextureByMask_553530;
   result[9] = a2;
-  *((_WORD *)result + 5) = a3;
+  *((uint16_t *)result + 5) = a3;
   return result;
 }
 
@@ -5604,10 +5565,10 @@ BYTE *__cdecl GX_Queue_Command_558F30(BYTE a1, BYTE a2, __int16 a3)
 // 1.1.0 FO: 0x005583B0 | RVA: 0x00558FB0 | VA: 0x00958FB0 | code: same
 // called by: nobody found
 //======================================================================
-BYTE *__cdecl GX_queueCommand_0xC(BYTE a1, __int16 a2)
+BYTE *GX_queueCommand_0xC(BYTE a1, int16_t a2)
 {
-  GXProcessQueue *pQueue; // ecx
-  BYTE *pCommand; // eax
+  GXProcessQueue *pQueue;
+  BYTE *pCommand;
 
   pQueue = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -5616,12 +5577,12 @@ BYTE *__cdecl GX_queueCommand_0xC(BYTE a1, __int16 a2)
     pQueue = g_GXProcessQueueCur;
   }
   pCommand = &pQueue->reserved0[pQueue->writeOffset];
-  *((_WORD *)pCommand + 2) = 0xC;
+  *((uint16_t *)pCommand + 2) = 0xC;
   pQueue->writeOffset += 0xC;
   ++pQueue->commandCount;
-  *(_DWORD *)pCommand = wrap_CreateBufferEntry_553560;
+  *(uint32_t *)pCommand = wrap_CreateBufferEntry_553560;
   pCommand[8] = a1;
-  *((_WORD *)pCommand + 5) = a2;
+  *((uint16_t *)pCommand + 5) = a2;
   return pCommand;
 }
 
@@ -5631,10 +5592,10 @@ BYTE *__cdecl GX_queueCommand_0xC(BYTE a1, __int16 a2)
 // 1.1.0 FO: 0x00558420 | RVA: 0x00559020 | VA: 0x00959020 | code: same
 // called by: ReadPlayerData
 //======================================================================
-int __cdecl GXCommandQueue_QueueCommand(int a1)
+int GXCommandQueue_QueueCommand(int a1)
 {
-  GXProcessQueue *v1; // eax
-  BYTE *v2; // ecx
+  GXProcessQueue *v1;
+  BYTE *v2;
 
   v1 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -5643,11 +5604,11 @@ int __cdecl GXCommandQueue_QueueCommand(int a1)
     v1 = g_GXProcessQueueCur;
   }
   v2 = &v1->reserved0[v1->writeOffset];
-  *((_WORD *)v2 + 2) = 0xC;
+  *((uint16_t *)v2 + 2) = 0xC;
   v1->writeOffset += 0xC;
   ++v1->commandCount;
-  *(_DWORD *)v2 = wrap_CallIndexedRenderer_553580;
-  *((_DWORD *)v2 + 2) = a1;
+  *(uint32_t *)v2 = wrap_CallIndexedRenderer_553580;
+  *((uint32_t *)v2 + 2) = a1;
   return a1;
 }
 
@@ -5658,10 +5619,10 @@ int __cdecl GXCommandQueue_QueueCommand(int a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-_DWORD *__cdecl GXQueue_push_cmd0xC_557E20(_DWORD *a1)
+uint32_t *GXQueue_push_cmd0xC_557E20(uint32_t *a1)
 {
-  GXProcessQueue *v1; // eax
-  BYTE *v2; // ecx
+  GXProcessQueue *v1;
+  BYTE *v2;
 
   v1 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -5670,11 +5631,11 @@ _DWORD *__cdecl GXQueue_push_cmd0xC_557E20(_DWORD *a1)
     v1 = g_GXProcessQueueCur;
   }
   v2 = &v1->reserved0[v1->writeOffset];
-  *((_WORD *)v2 + 2) = 0xC;
+  *((uint16_t *)v2 + 2) = 0xC;
   v1->writeOffset += 0xC;
   ++v1->commandCount;
-  *(_DWORD *)v2 = wrap_ReleaseTextureObject_5535A0;
-  *((_DWORD *)v2 + 2) = *a1;
+  *(uint32_t *)v2 = wrap_ReleaseTextureObject_5535A0;
+  *((uint32_t *)v2 + 2) = *a1;
   return a1;
 }
 
@@ -5687,8 +5648,8 @@ _DWORD *__cdecl GXQueue_push_cmd0xC_557E20(_DWORD *a1)
 //======================================================================
 GXProcessQueue *GXQueueSimpleCommand()
 {
-  GXProcessQueue *result; // eax
-  DWORD writeOffset; // ecx
+  GXProcessQueue *result;
+  DWORD writeOffset;
 
   result = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 8 > 0x300000 )
@@ -5697,10 +5658,10 @@ GXProcessQueue *GXQueueSimpleCommand()
     result = g_GXProcessQueueCur;
   }
   writeOffset = result->writeOffset;
-  *(_WORD *)&result->reserved0[writeOffset + 4] = 8;
+  *(uint16_t *)&result->reserved0[writeOffset + 4] = 8;
   result->writeOffset += 8;
   ++result->commandCount;
-  *(_DWORD *)&result->reserved0[writeOffset] = 53AC30;
+  *(uint32_t *)&result->reserved0[writeOffset] = 53AC30;
   return result;
 }
 
@@ -5711,11 +5672,11 @@ GXProcessQueue *GXQueueSimpleCommand()
 // name: LIKELY (was unnamed in the original listing)
 // called by: RenderTexturedQuad, RenderUISprite, uses_C_MTXOrtho_GXSetProjection_580590
 //======================================================================
-int __cdecl GXQueue_push_cmd0xC_557EF0(int a1)
+int GXQueue_push_cmd0xC_557EF0(int a1)
 {
-  GXProcessQueue *v1; // eax
-  BYTE *v2; // ecx
-  int result; // eax
+  GXProcessQueue *v1;
+  BYTE *v2;
+  int result;
 
   v1 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -5724,12 +5685,12 @@ int __cdecl GXQueue_push_cmd0xC_557EF0(int a1)
     v1 = g_GXProcessQueueCur;
   }
   v2 = &v1->reserved0[v1->writeOffset];
-  *((_WORD *)v2 + 2) = 0xC;
+  *((uint16_t *)v2 + 2) = 0xC;
   v1->writeOffset += 0xC;
   ++v1->commandCount;
   result = a1;
-  *(_DWORD *)v2 = SetTextureParam;
-  *((_DWORD *)v2 + 2) = a1;
+  *(uint32_t *)v2 = SetTextureParam;
+  *((uint32_t *)v2 + 2) = a1;
   return result;
 }
 
@@ -5740,11 +5701,11 @@ int __cdecl GXQueue_push_cmd0xC_557EF0(int a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: Espgen42_TransSub, Espgen43_TransSub, Espgen45_TransSub
 //======================================================================
-int __cdecl GXEnqueueCommand2(int a1)
+int GXEnqueueCommand2(int a1)
 {
-  GXProcessQueue *v1; // eax
-  BYTE *v2; // ecx
-  int result; // eax
+  GXProcessQueue *v1;
+  BYTE *v2;
+  int result;
 
   v1 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -5753,12 +5714,12 @@ int __cdecl GXEnqueueCommand2(int a1)
     v1 = g_GXProcessQueueCur;
   }
   v2 = &v1->reserved0[v1->writeOffset];
-  *((_WORD *)v2 + 2) = 0xC;
+  *((uint16_t *)v2 + 2) = 0xC;
   v1->writeOffset += 0xC;
   ++v1->commandCount;
   result = a1;
-  *(_DWORD *)v2 = wrap_SetPointerValue_5535F0;
-  *((_DWORD *)v2 + 2) = a1;
+  *(uint32_t *)v2 = wrap_SetPointerValue_5535F0;
+  *((uint32_t *)v2 + 2) = a1;
   return result;
 }
 
@@ -5768,11 +5729,11 @@ int __cdecl GXEnqueueCommand2(int a1)
 // 1.1.0 FO: 0x00558640 | RVA: 0x00559240 | VA: 0x00959240 | code: same
 // called by: RefractShaderSetup, ShadowCastSetup, ThermoShaderSetup, make_shadow_texture, shaderSetup, shadowModelTrans
 //======================================================================
-int __cdecl GX_QueueDwordCommand4(int a1)
+int GX_QueueDwordCommand4(int a1)
 {
-  GXProcessQueue *v1; // eax
-  BYTE *v2; // ecx
-  int result; // eax
+  GXProcessQueue *v1;
+  BYTE *v2;
+  int result;
 
   v1 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -5781,12 +5742,12 @@ int __cdecl GX_QueueDwordCommand4(int a1)
     v1 = g_GXProcessQueueCur;
   }
   v2 = &v1->reserved0[v1->writeOffset];
-  *((_WORD *)v2 + 2) = 0xC;
+  *((uint16_t *)v2 + 2) = 0xC;
   v1->writeOffset += 0xC;
   ++v1->commandCount;
   result = a1;
-  *(_DWORD *)v2 = wrap_SetTextureStageFlags_553610;
-  *((_DWORD *)v2 + 2) = a1;
+  *(uint32_t *)v2 = wrap_SetTextureStageFlags_553610;
+  *((uint32_t *)v2 + 2) = a1;
   return result;
 }
 
@@ -5797,11 +5758,11 @@ int __cdecl GX_QueueDwordCommand4(int a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: RefractShaderSetup, shaderSetup
 //======================================================================
-int __cdecl GXQueueBlendCommand(int a1)
+int GXQueueBlendCommand(int a1)
 {
-  GXProcessQueue *v1; // eax
-  BYTE *v2; // ecx
-  int result; // eax
+  GXProcessQueue *v1;
+  BYTE *v2;
+  int result;
 
   v1 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -5810,12 +5771,12 @@ int __cdecl GXQueueBlendCommand(int a1)
     v1 = g_GXProcessQueueCur;
   }
   v2 = &v1->reserved0[v1->writeOffset];
-  *((_WORD *)v2 + 2) = 0xC;
+  *((uint16_t *)v2 + 2) = 0xC;
   v1->writeOffset += 0xC;
   ++v1->commandCount;
   result = a1;
-  *(_DWORD *)v2 = call_SetGraphicsMode_553630;
-  *((_DWORD *)v2 + 2) = a1;
+  *(uint32_t *)v2 = call_SetGraphicsMode_553630;
+  *((uint32_t *)v2 + 2) = a1;
   return result;
 }
 
@@ -5825,10 +5786,10 @@ int __cdecl GXQueueBlendCommand(int a1)
 // 1.1.0 FO: 0x00558720 | RVA: 0x00559320 | VA: 0x00959320 | code: same
 // called by: alphaSetup
 //======================================================================
-int __cdecl GX_QueueCommand(int a1)
+int GX_QueueCommand(int a1)
 {
-  GXProcessQueue *currentQueue; // eax
-  BYTE *commandBuffer; // ecx
+  GXProcessQueue *currentQueue;
+  BYTE *commandBuffer;
 
   currentQueue = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -5837,11 +5798,11 @@ int __cdecl GX_QueueCommand(int a1)
     currentQueue = g_GXProcessQueueCur;
   }
   commandBuffer = &currentQueue->reserved0[currentQueue->writeOffset];
-  *((_WORD *)commandBuffer + 2) = 0xC;
+  *((uint16_t *)commandBuffer + 2) = 0xC;
   currentQueue->writeOffset += 0xC;
   ++currentQueue->commandCount;
-  *(_DWORD *)commandBuffer = wrap_SetGfxParameter_553650;
-  *((_DWORD *)commandBuffer + 2) = a1;
+  *(uint32_t *)commandBuffer = wrap_SetGfxParameter_553650;
+  *((uint32_t *)commandBuffer + 2) = a1;
   return a1;
 }
 
@@ -5851,11 +5812,11 @@ int __cdecl GX_QueueCommand(int a1)
 // 1.1.0 FO: 0x00558790 | RVA: 0x00559390 | VA: 0x00959390 | code: same
 // called by: RefractShaderSetup
 //======================================================================
-int __cdecl GXCommandQueue_SetParam(int parameter)
+int GXCommandQueue_SetParam(int parameter)
 {
-  GXProcessQueue *pQueue; // eax
-  BYTE *pCmdBuffer; // ecx
-  int result; // eax
+  GXProcessQueue *pQueue;
+  BYTE *pCmdBuffer;
+  int result;
 
   pQueue = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -5864,12 +5825,12 @@ int __cdecl GXCommandQueue_SetParam(int parameter)
     pQueue = g_GXProcessQueueCur;
   }
   pCmdBuffer = &pQueue->reserved0[pQueue->writeOffset];
-  *((_WORD *)pCmdBuffer + 2) = 0xC;
+  *((uint16_t *)pCmdBuffer + 2) = 0xC;
   pQueue->writeOffset += 0xC;
   ++pQueue->commandCount;
   result = parameter;
-  *(_DWORD *)pCmdBuffer = wrap_Set_Global_Int_Value_553670;
-  *((_DWORD *)pCmdBuffer + 2) = parameter;
+  *(uint32_t *)pCmdBuffer = wrap_Set_Global_Int_Value_553670;
+  *((uint32_t *)pCmdBuffer + 2) = parameter;
   return result;
 }
 
@@ -5880,11 +5841,11 @@ int __cdecl GXCommandQueue_SetParam(int parameter)
 // name: LIKELY (was unnamed in the original listing)
 // called by: RefractShaderSetup
 //======================================================================
-int __cdecl GX_QueueDwordCommand8(int a1)
+int GX_QueueDwordCommand8(int a1)
 {
-  GXProcessQueue *v1; // eax
-  BYTE *v2; // ecx
-  int result; // eax
+  GXProcessQueue *v1;
+  BYTE *v2;
+  int result;
 
   v1 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -5893,12 +5854,12 @@ int __cdecl GX_QueueDwordCommand8(int a1)
     v1 = g_GXProcessQueueCur;
   }
   v2 = &v1->reserved0[v1->writeOffset];
-  *((_WORD *)v2 + 2) = 0xC;
+  *((uint16_t *)v2 + 2) = 0xC;
   v1->writeOffset += 0xC;
   ++v1->commandCount;
   result = a1;
-  *(_DWORD *)v2 = wrap_SetIndexFromValue_553690;
-  *((_DWORD *)v2 + 2) = a1;
+  *(uint32_t *)v2 = wrap_SetIndexFromValue_553690;
+  *((uint32_t *)v2 + 2) = a1;
   return result;
 }
 
@@ -5909,11 +5870,11 @@ int __cdecl GX_QueueDwordCommand8(int a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: RefractShaderSetup
 //======================================================================
-int __cdecl GX_SetBlendMode(int a1)
+int GX_SetBlendMode(int a1)
 {
-  GXProcessQueue *v1; // eax
-  BYTE *v2; // ecx
-  int result; // eax
+  GXProcessQueue *v1;
+  BYTE *v2;
+  int result;
 
   v1 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -5922,12 +5883,12 @@ int __cdecl GX_SetBlendMode(int a1)
     v1 = g_GXProcessQueueCur;
   }
   v2 = &v1->reserved0[v1->writeOffset];
-  *((_WORD *)v2 + 2) = 0xC;
+  *((uint16_t *)v2 + 2) = 0xC;
   v1->writeOffset += 0xC;
   ++v1->commandCount;
   result = a1;
-  *(_DWORD *)v2 = wrap_SetGlobalParameter_5536B0;
-  *((_DWORD *)v2 + 2) = a1;
+  *(uint32_t *)v2 = wrap_SetGlobalParameter_5536B0;
+  *((uint32_t *)v2 + 2) = a1;
   return result;
 }
 
@@ -5938,11 +5899,11 @@ int __cdecl GX_SetBlendMode(int a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: RefractShaderSetup
 //======================================================================
-int __cdecl GX_Queue_Int_To_554940(int a1)
+int GX_Queue_Int_To_554940(int a1)
 {
-  GXProcessQueue *v1; // eax
-  BYTE *v2; // ecx
-  int result; // eax
+  GXProcessQueue *v1;
+  BYTE *v2;
+  int result;
 
   v1 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -5951,12 +5912,12 @@ int __cdecl GX_Queue_Int_To_554940(int a1)
     v1 = g_GXProcessQueueCur;
   }
   v2 = &v1->reserved0[v1->writeOffset];
-  *((_WORD *)v2 + 2) = 0xC;
+  *((uint16_t *)v2 + 2) = 0xC;
   v1->writeOffset += 0xC;
   ++v1->commandCount;
   result = a1;
-  *(_DWORD *)v2 = wrap_SetGlobalValue_5536D0;
-  *((_DWORD *)v2 + 2) = a1;
+  *(uint32_t *)v2 = wrap_SetGlobalValue_5536D0;
+  *((uint32_t *)v2 + 2) = a1;
   return result;
 }
 
@@ -5967,11 +5928,11 @@ int __cdecl GX_Queue_Int_To_554940(int a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: bumpSetup
 //======================================================================
-int __cdecl GX_SetParameter(int a1)
+int GX_SetParameter(int a1)
 {
-  GXProcessQueue *v1; // eax
-  BYTE *v2; // ecx
-  int result; // eax
+  GXProcessQueue *v1;
+  BYTE *v2;
+  int result;
 
   v1 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -5980,12 +5941,12 @@ int __cdecl GX_SetParameter(int a1)
     v1 = g_GXProcessQueueCur;
   }
   v2 = &v1->reserved0[v1->writeOffset];
-  *((_WORD *)v2 + 2) = 0xC;
+  *((uint16_t *)v2 + 2) = 0xC;
   v1->writeOffset += 0xC;
   ++v1->commandCount;
   result = a1;
-  *(_DWORD *)v2 = wrap_Set_Graphics_Global_53B710_5536F0;
-  *((_DWORD *)v2 + 2) = a1;
+  *(uint32_t *)v2 = wrap_Set_Graphics_Global_53B710_5536F0;
+  *((uint32_t *)v2 + 2) = a1;
   return result;
 }
 
@@ -5996,11 +5957,11 @@ int __cdecl GX_SetParameter(int a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: RefractShaderSetup, shaderSetup
 //======================================================================
-int __cdecl GXEnqueueCommand(int a1)
+int GXEnqueueCommand(int a1)
 {
-  GXProcessQueue *v1; // eax
-  BYTE *v2; // ecx
-  int result; // eax
+  GXProcessQueue *v1;
+  BYTE *v2;
+  int result;
 
   v1 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -6009,12 +5970,12 @@ int __cdecl GXEnqueueCommand(int a1)
     v1 = g_GXProcessQueueCur;
   }
   v2 = &v1->reserved0[v1->writeOffset];
-  *((_WORD *)v2 + 2) = 0xC;
+  *((uint16_t *)v2 + 2) = 0xC;
   v1->writeOffset += 0xC;
   ++v1->commandCount;
   result = a1;
-  *(_DWORD *)v2 = wrap_SetRenderParameters_553710;
-  *((_DWORD *)v2 + 2) = a1;
+  *(uint32_t *)v2 = wrap_SetRenderParameters_553710;
+  *((uint32_t *)v2 + 2) = a1;
   return result;
 }
 
@@ -6025,11 +5986,11 @@ int __cdecl GXEnqueueCommand(int a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: GlobalIlluminationSetup
 //======================================================================
-int __cdecl GX_QueueDwordCommand7(int a1)
+int GX_QueueDwordCommand7(int a1)
 {
-  GXProcessQueue *v1; // eax
-  BYTE *v2; // ecx
-  int result; // eax
+  GXProcessQueue *v1;
+  BYTE *v2;
+  int result;
 
   v1 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -6038,12 +5999,12 @@ int __cdecl GX_QueueDwordCommand7(int a1)
     v1 = g_GXProcessQueueCur;
   }
   v2 = &v1->reserved0[v1->writeOffset];
-  *((_WORD *)v2 + 2) = 0xC;
+  *((uint16_t *)v2 + 2) = 0xC;
   v1->writeOffset += 0xC;
   ++v1->commandCount;
   result = a1;
-  *(_DWORD *)v2 = wrap_SetIndexFromValue2_553730;
-  *((_DWORD *)v2 + 2) = a1;
+  *(uint32_t *)v2 = wrap_SetIndexFromValue2_553730;
+  *((uint32_t *)v2 + 2) = a1;
   return result;
 }
 
@@ -6053,10 +6014,10 @@ int __cdecl GX_QueueDwordCommand7(int a1)
 // 1.1.0 FO: 0x00558AA0 | RVA: 0x005596A0 | VA: 0x009596A0 | code: same
 // called by: GlobalIlluminationSetup
 //======================================================================
-int __cdecl GX_QueueDwordCommand(int a1)
+int GX_QueueDwordCommand(int a1)
 {
-  GXProcessQueue *pGXQueue; // eax
-  BYTE *pCmdBuffer; // ecx
+  GXProcessQueue *pGXQueue;
+  BYTE *pCmdBuffer;
 
   pGXQueue = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -6065,11 +6026,11 @@ int __cdecl GX_QueueDwordCommand(int a1)
     pGXQueue = g_GXProcessQueueCur;
   }
   pCmdBuffer = &pGXQueue->reserved0[pGXQueue->writeOffset];
-  *((_WORD *)pCmdBuffer + 2) = 0xC;
+  *((uint16_t *)pCmdBuffer + 2) = 0xC;
   pGXQueue->writeOffset += 0xC;
   ++pGXQueue->commandCount;
-  *(_DWORD *)pCmdBuffer = wrap_Set_Graphics_Global_53B740_553750;
-  *((_DWORD *)pCmdBuffer + 2) = a1;
+  *(uint32_t *)pCmdBuffer = wrap_Set_Graphics_Global_53B740_553750;
+  *((uint32_t *)pCmdBuffer + 2) = a1;
   return a1;
 }
 
@@ -6080,11 +6041,11 @@ int __cdecl GX_QueueDwordCommand(int a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: RefractShaderSetup
 //======================================================================
-int __cdecl GX_Queue_Int_To_5549E0(int a1)
+int GX_Queue_Int_To_5549E0(int a1)
 {
-  GXProcessQueue *v1; // eax
-  BYTE *v2; // ecx
-  int result; // eax
+  GXProcessQueue *v1;
+  BYTE *v2;
+  int result;
 
   v1 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -6093,12 +6054,12 @@ int __cdecl GX_Queue_Int_To_5549E0(int a1)
     v1 = g_GXProcessQueueCur;
   }
   v2 = &v1->reserved0[v1->writeOffset];
-  *((_WORD *)v2 + 2) = 0xC;
+  *((uint16_t *)v2 + 2) = 0xC;
   v1->writeOffset += 0xC;
   ++v1->commandCount;
   result = a1;
-  *(_DWORD *)v2 = wrap_Set_Global_CEC55C_Value_553770;
-  *((_DWORD *)v2 + 2) = a1;
+  *(uint32_t *)v2 = wrap_Set_Global_CEC55C_Value_553770;
+  *((uint32_t *)v2 + 2) = a1;
   return result;
 }
 
@@ -6109,11 +6070,11 @@ int __cdecl GX_Queue_Int_To_5549E0(int a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: TextureBlend, TextureBlend2, TextureBlend3
 //======================================================================
-int __cdecl GX_SetCullMode(int a1)
+int GX_SetCullMode(int a1)
 {
-  GXProcessQueue *v1; // eax
-  BYTE *v2; // ecx
-  int result; // eax
+  GXProcessQueue *v1;
+  BYTE *v2;
+  int result;
 
   v1 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -6122,12 +6083,12 @@ int __cdecl GX_SetCullMode(int a1)
     v1 = g_GXProcessQueueCur;
   }
   v2 = &v1->reserved0[v1->writeOffset];
-  *((_WORD *)v2 + 2) = 0xC;
+  *((uint16_t *)v2 + 2) = 0xC;
   v1->writeOffset += 0xC;
   ++v1->commandCount;
   result = a1;
-  *(_DWORD *)v2 = wrap_SetDwordValue_553790;
-  *((_DWORD *)v2 + 2) = a1;
+  *(uint32_t *)v2 = wrap_SetDwordValue_553790;
+  *((uint32_t *)v2 + 2) = a1;
   return result;
 }
 
@@ -6137,11 +6098,11 @@ int __cdecl GX_SetCullMode(int a1)
 // 1.1.0 FO: 0x00558BF0 | RVA: 0x005597F0 | VA: 0x009597F0 | code: same
 // called by: materialSetup
 //======================================================================
-int __cdecl GX_Queue_Function_5597F0(int a1)
+int GX_Queue_Function_5597F0(int a1)
 {
-  GXProcessQueue *v1; // eax
-  BYTE *v2; // ecx
-  int result; // eax
+  GXProcessQueue *v1;
+  BYTE *v2;
+  int result;
 
   v1 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -6150,12 +6111,12 @@ int __cdecl GX_Queue_Function_5597F0(int a1)
     v1 = g_GXProcessQueueCur;
   }
   v2 = &v1->reserved0[v1->writeOffset];
-  *((_WORD *)v2 + 2) = 0xC;
+  *((uint16_t *)v2 + 2) = 0xC;
   v1->writeOffset += 0xC;
   ++v1->commandCount;
   result = a1;
-  *(_DWORD *)v2 = wrap_SetLightingMode_5537B0;
-  *((_DWORD *)v2 + 2) = a1;
+  *(uint32_t *)v2 = wrap_SetLightingMode_5537B0;
+  *((uint32_t *)v2 + 2) = a1;
   return result;
 }
 
@@ -6166,11 +6127,11 @@ int __cdecl GX_Queue_Function_5597F0(int a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: TextureBlend, TextureBlend2, TextureBlend3
 //======================================================================
-int __cdecl GX_Queue_Int_To_554A40(int a1)
+int GX_Queue_Int_To_554A40(int a1)
 {
-  GXProcessQueue *v1; // eax
-  BYTE *v2; // ecx
-  int result; // eax
+  GXProcessQueue *v1;
+  BYTE *v2;
+  int result;
 
   v1 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -6179,12 +6140,12 @@ int __cdecl GX_Queue_Int_To_554A40(int a1)
     v1 = g_GXProcessQueueCur;
   }
   v2 = &v1->reserved0[v1->writeOffset];
-  *((_WORD *)v2 + 2) = 0xC;
+  *((uint16_t *)v2 + 2) = 0xC;
   v1->writeOffset += 0xC;
   ++v1->commandCount;
   result = a1;
-  *(_DWORD *)v2 = wrap_Set_Fog_Parameters_By_Index_5537D0;
-  *((_DWORD *)v2 + 2) = a1;
+  *(uint32_t *)v2 = wrap_Set_Fog_Parameters_By_Index_5537D0;
+  *((uint32_t *)v2 + 2) = a1;
   return result;
 }
 
@@ -6194,11 +6155,11 @@ int __cdecl GX_Queue_Int_To_554A40(int a1)
 // 1.1.0 FO: 0x00558CD0 | RVA: 0x005598D0 | VA: 0x009598D0 | code: same
 // called by: TextureBlend3
 //======================================================================
-int __cdecl GXCommandQueue_Execute(int command)
+int GXCommandQueue_Execute(int command)
 {
-  GXProcessQueue *pQueue; // eax
-  BYTE *pBuffer; // ecx
-  int result; // eax
+  GXProcessQueue *pQueue;
+  BYTE *pBuffer;
+  int result;
 
   pQueue = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -6207,12 +6168,12 @@ int __cdecl GXCommandQueue_Execute(int command)
     pQueue = g_GXProcessQueueCur;
   }
   pBuffer = &pQueue->reserved0[pQueue->writeOffset];
-  *((_WORD *)pBuffer + 2) = 0xC;
+  *((uint16_t *)pBuffer + 2) = 0xC;
   pQueue->writeOffset += 0xC;
   ++pQueue->commandCount;
   result = command;
-  *(_DWORD *)pBuffer = wrap_SetGraphicsMode2_5537F0;
-  *((_DWORD *)pBuffer + 2) = command;
+  *(uint32_t *)pBuffer = wrap_SetGraphicsMode2_5537F0;
+  *((uint32_t *)pBuffer + 2) = command;
   return result;
 }
 
@@ -6222,11 +6183,11 @@ int __cdecl GXCommandQueue_Execute(int command)
 // 1.1.0 FO: 0x00558D40 | RVA: 0x00559940 | VA: 0x00959940 | code: same
 // called by: TextureBlend, TextureBlend2, TextureBlend3, materialSetup
 //======================================================================
-int __cdecl GX_Queue_Function_559940(int a1)
+int GX_Queue_Function_559940(int a1)
 {
-  GXProcessQueue *v1; // eax
-  BYTE *v2; // ecx
-  int result; // eax
+  GXProcessQueue *v1;
+  BYTE *v2;
+  int result;
 
   v1 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -6235,12 +6196,12 @@ int __cdecl GX_Queue_Function_559940(int a1)
     v1 = g_GXProcessQueueCur;
   }
   v2 = &v1->reserved0[v1->writeOffset];
-  *((_WORD *)v2 + 2) = 0xC;
+  *((uint16_t *)v2 + 2) = 0xC;
   v1->writeOffset += 0xC;
   ++v1->commandCount;
   result = a1;
-  *(_DWORD *)v2 = wrap_SetActiveTexCoordIndex_553810;
-  *((_DWORD *)v2 + 2) = a1;
+  *(uint32_t *)v2 = wrap_SetActiveTexCoordIndex_553810;
+  *((uint32_t *)v2 + 2) = a1;
   return result;
 }
 
@@ -6250,10 +6211,10 @@ int __cdecl GX_Queue_Function_559940(int a1)
 // 1.1.0 FO: 0x00558DB0 | RVA: 0x005599B0 | VA: 0x009599B0 | code: same
 // called by: TextureBlend, TextureBlend2, TextureBlend3, materialSetup
 //======================================================================
-int __cdecl GX_QueueDwordCommand2(int a1)
+int GX_QueueDwordCommand2(int a1)
 {
-  GXProcessQueue *v1; // eax
-  BYTE *v2; // ecx
+  GXProcessQueue *v1;
+  BYTE *v2;
 
   v1 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -6262,11 +6223,11 @@ int __cdecl GX_QueueDwordCommand2(int a1)
     v1 = g_GXProcessQueueCur;
   }
   v2 = &v1->reserved0[v1->writeOffset];
-  *((_WORD *)v2 + 2) = 0xC;
+  *((uint16_t *)v2 + 2) = 0xC;
   v1->writeOffset += 0xC;
   ++v1->commandCount;
-  *(_DWORD *)v2 = wrap_SetGraphicsState_553830;
-  *((_DWORD *)v2 + 2) = a1;
+  *(uint32_t *)v2 = wrap_SetGraphicsState_553830;
+  *((uint32_t *)v2 + 2) = a1;
   return a1;
 }
 
@@ -6278,11 +6239,11 @@ int __cdecl GX_QueueDwordCommand2(int a1)
 // called by: TextureBlend3
 // address taken by: TextureBlend
 //======================================================================
-int __cdecl GXQueue_push_cmd0xC_5587B0(int a1)
+int GXQueue_push_cmd0xC_5587B0(int a1)
 {
-  GXProcessQueue *v1; // eax
-  BYTE *v2; // ecx
-  int result; // eax
+  GXProcessQueue *v1;
+  BYTE *v2;
+  int result;
 
   v1 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -6291,12 +6252,12 @@ int __cdecl GXQueue_push_cmd0xC_5587B0(int a1)
     v1 = g_GXProcessQueueCur;
   }
   v2 = &v1->reserved0[v1->writeOffset];
-  *((_WORD *)v2 + 2) = 0xC;
+  *((uint16_t *)v2 + 2) = 0xC;
   v1->writeOffset += 0xC;
   ++v1->commandCount;
   result = a1;
-  *(_DWORD *)v2 = wrap_SetGlobalVariable_CC6BEC_553850;
-  *((_DWORD *)v2 + 2) = a1;
+  *(uint32_t *)v2 = wrap_SetGlobalVariable_CC6BEC_553850;
+  *((uint32_t *)v2 + 2) = a1;
   return result;
 }
 
@@ -6307,11 +6268,11 @@ int __cdecl GXQueue_push_cmd0xC_5587B0(int a1)
 // called by: TextureBlend3
 // address taken by: TextureBlend
 //======================================================================
-int __cdecl GXQueueCommand(int parameter)
+int GXQueueCommand(int parameter)
 {
-  GXProcessQueue *gxQueue; // eax
-  BYTE *writePtr; // ecx
-  int result; // eax
+  GXProcessQueue *gxQueue;
+  BYTE *writePtr;
+  int result;
 
   gxQueue = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -6320,12 +6281,12 @@ int __cdecl GXQueueCommand(int parameter)
     gxQueue = g_GXProcessQueueCur;
   }
   writePtr = &gxQueue->reserved0[gxQueue->writeOffset];
-  *((_WORD *)writePtr + 2) = 0xC;
+  *((uint16_t *)writePtr + 2) = 0xC;
   gxQueue->writeOffset += 0xC;
   ++gxQueue->commandCount;
   result = parameter;
-  *(_DWORD *)writePtr = wrap_SetDeviceValue_553870;
-  *((_DWORD *)writePtr + 2) = parameter;
+  *(uint32_t *)writePtr = wrap_SetDeviceValue_553870;
+  *((uint32_t *)writePtr + 2) = parameter;
   return result;
 }
 
@@ -6335,11 +6296,11 @@ int __cdecl GXQueueCommand(int parameter)
 // 1.1.0 FO: 0x00558F00 | RVA: 0x00559B00 | VA: 0x00959B00 | code: same
 // address taken by: TextureBlend
 //======================================================================
-int __cdecl GXCommandQueue_SetIntegerParam(int intValue)
+int GXCommandQueue_SetIntegerParam(int intValue)
 {
-  GXProcessQueue *pQueue; // eax
-  BYTE *pCmdBuffer; // ecx
-  int result; // eax
+  GXProcessQueue *pQueue;
+  BYTE *pCmdBuffer;
+  int result;
 
   pQueue = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -6348,12 +6309,12 @@ int __cdecl GXCommandQueue_SetIntegerParam(int intValue)
     pQueue = g_GXProcessQueueCur;
   }
   pCmdBuffer = &pQueue->reserved0[pQueue->writeOffset];
-  *((_WORD *)pCmdBuffer + 2) = 0xC;
+  *((uint16_t *)pCmdBuffer + 2) = 0xC;
   pQueue->writeOffset += 0xC;
   ++pQueue->commandCount;
   result = intValue;
-  *(_DWORD *)pCmdBuffer = wrap_SetRenderState_553890;
-  *((_DWORD *)pCmdBuffer + 2) = intValue;
+  *(uint32_t *)pCmdBuffer = wrap_SetRenderState_553890;
+  *((uint32_t *)pCmdBuffer + 2) = intValue;
   return result;
 }
 
@@ -6364,10 +6325,10 @@ int __cdecl GXCommandQueue_SetIntegerParam(int intValue)
 // name: LIKELY (was unnamed in the original listing)
 // called by: RefractShaderSetup, shaderSetup
 //======================================================================
-GXProcessQueue *__cdecl GX_Queue_Float_Command(float a1)
+GXProcessQueue *GX_Queue_Float_Command(float a1)
 {
-  GXProcessQueue *result; // eax
-  DWORD writeOffset; // ecx
+  GXProcessQueue *result;
+  DWORD writeOffset;
 
   result = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -6376,11 +6337,11 @@ GXProcessQueue *__cdecl GX_Queue_Float_Command(float a1)
     result = g_GXProcessQueueCur;
   }
   writeOffset = result->writeOffset;
-  *(_WORD *)&result->reserved0[writeOffset + 4] = 0xC;
+  *(uint16_t *)&result->reserved0[writeOffset + 4] = 0xC;
   result->writeOffset += 0xC;
   ++result->commandCount;
   *(float *)&result->reserved0[writeOffset + 8] = a1;
-  *(_DWORD *)&result->reserved0[writeOffset] = wrap_SetGlobalFloat_5538B0;
+  *(uint32_t *)&result->reserved0[writeOffset] = wrap_SetGlobalFloat_5538B0;
   return result;
 }
 
@@ -6390,11 +6351,11 @@ GXProcessQueue *__cdecl GX_Queue_Float_Command(float a1)
 // 1.1.0 FO: 0x00558FE0 | RVA: 0x00559BE0 | VA: 0x00959BE0 | code: same
 // called by: ShadowCastSetup
 //======================================================================
-int __cdecl GX_Queue_Handler_559BE0(int a1)
+int GX_Queue_Handler_559BE0(int a1)
 {
-  GXProcessQueue *v1; // eax
-  BYTE *v2; // ecx
-  int result; // eax
+  GXProcessQueue *v1;
+  BYTE *v2;
+  int result;
 
   v1 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -6403,12 +6364,12 @@ int __cdecl GX_Queue_Handler_559BE0(int a1)
     v1 = g_GXProcessQueueCur;
   }
   v2 = &v1->reserved0[v1->writeOffset];
-  *((_WORD *)v2 + 2) = 0xC;
+  *((uint16_t *)v2 + 2) = 0xC;
   v1->writeOffset += 0xC;
   ++v1->commandCount;
   result = a1;
-  *(_DWORD *)v2 = wrap_Set_Global_Value_53B770_5538D0;
-  *((_DWORD *)v2 + 2) = a1;
+  *(uint32_t *)v2 = wrap_Set_Global_Value_53B770_5538D0;
+  *((uint32_t *)v2 + 2) = a1;
   return result;
 }
 
@@ -6419,11 +6380,11 @@ int __cdecl GX_Queue_Handler_559BE0(int a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: shaderSetup
 //======================================================================
-int __cdecl GX_Queue_Process_Int_Command(int a1)
+int GX_Queue_Process_Int_Command(int a1)
 {
-  GXProcessQueue *v1; // eax
-  BYTE *v2; // ecx
-  int result; // eax
+  GXProcessQueue *v1;
+  BYTE *v2;
+  int result;
 
   v1 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -6432,12 +6393,12 @@ int __cdecl GX_Queue_Process_Int_Command(int a1)
     v1 = g_GXProcessQueueCur;
   }
   v2 = &v1->reserved0[v1->writeOffset];
-  *((_WORD *)v2 + 2) = 0xC;
+  *((uint16_t *)v2 + 2) = 0xC;
   v1->writeOffset += 0xC;
   ++v1->commandCount;
   result = a1;
-  *(_DWORD *)v2 = wrap_SetRenderMode_5538F0;
-  *((_DWORD *)v2 + 2) = a1;
+  *(uint32_t *)v2 = wrap_SetRenderMode_5538F0;
+  *((uint32_t *)v2 + 2) = a1;
   return result;
 }
 
@@ -6447,10 +6408,10 @@ int __cdecl GX_Queue_Process_Int_Command(int a1)
 // 1.1.0 FO: 0x005590C0 | RVA: 0x00559CC0 | VA: 0x00959CC0 | code: same
 // called by: SelfShadowSetup
 //======================================================================
-int __cdecl GXQueueParameterCommand(int a1)
+int GXQueueParameterCommand(int a1)
 {
-  GXProcessQueue *v1; // eax
-  BYTE *v2; // ecx
+  GXProcessQueue *v1;
+  BYTE *v2;
 
   v1 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -6459,11 +6420,11 @@ int __cdecl GXQueueParameterCommand(int a1)
     v1 = g_GXProcessQueueCur;
   }
   v2 = &v1->reserved0[v1->writeOffset];
-  *((_WORD *)v2 + 2) = 0xC;
+  *((uint16_t *)v2 + 2) = 0xC;
   v1->writeOffset += 0xC;
   ++v1->commandCount;
-  *(_DWORD *)v2 = wrap_Set_Global_Float_From_Int_553910;
-  *((_DWORD *)v2 + 2) = a1;
+  *(uint32_t *)v2 = wrap_Set_Global_Float_From_Int_553910;
+  *((uint32_t *)v2 + 2) = a1;
   return a1;
 }
 
@@ -6473,11 +6434,11 @@ int __cdecl GXQueueParameterCommand(int a1)
 // 1.1.0 FO: 0x00559130 | RVA: 0x00559D30 | VA: 0x00959D30 | code: same
 // called by: SelfShadowSetup, ShadowCastSetup
 //======================================================================
-int __cdecl GX_QueueDwordCommand6(int a1)
+int GX_QueueDwordCommand6(int a1)
 {
-  GXProcessQueue *pGXQueue; // eax
-  BYTE *pCmdBuffer; // ecx
-  int result; // eax
+  GXProcessQueue *pGXQueue;
+  BYTE *pCmdBuffer;
+  int result;
 
   pGXQueue = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -6486,12 +6447,12 @@ int __cdecl GX_QueueDwordCommand6(int a1)
     pGXQueue = g_GXProcessQueueCur;
   }
   pCmdBuffer = &pGXQueue->reserved0[pGXQueue->writeOffset];
-  *((_WORD *)pCmdBuffer + 2) = 0xC;
+  *((uint16_t *)pCmdBuffer + 2) = 0xC;
   pGXQueue->writeOffset += 0xC;
   ++pGXQueue->commandCount;
   result = a1;
-  *(_DWORD *)pCmdBuffer = wrap_SetIndexFromValue3_553930;
-  *((_DWORD *)pCmdBuffer + 2) = a1;
+  *(uint32_t *)pCmdBuffer = wrap_SetIndexFromValue3_553930;
+  *((uint32_t *)pCmdBuffer + 2) = a1;
   return result;
 }
 
@@ -6502,11 +6463,11 @@ int __cdecl GX_QueueDwordCommand6(int a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: SelfShadowSetup
 //======================================================================
-int __cdecl GXCommandQueue_SubmitCmd(int a1)
+int GXCommandQueue_SubmitCmd(int a1)
 {
-  GXProcessQueue *v1; // eax
-  BYTE *v2; // ecx
-  int result; // eax
+  GXProcessQueue *v1;
+  BYTE *v2;
+  int result;
 
   v1 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -6515,12 +6476,12 @@ int __cdecl GXCommandQueue_SubmitCmd(int a1)
     v1 = g_GXProcessQueueCur;
   }
   v2 = &v1->reserved0[v1->writeOffset];
-  *((_WORD *)v2 + 2) = 0xC;
+  *((uint16_t *)v2 + 2) = 0xC;
   v1->writeOffset += 0xC;
   ++v1->commandCount;
   result = a1;
-  *(_DWORD *)v2 = wrap_Graphics_Parameter_53B1D0_553950;
-  *((_DWORD *)v2 + 2) = a1;
+  *(uint32_t *)v2 = wrap_Graphics_Parameter_53B1D0_553950;
+  *((uint32_t *)v2 + 2) = a1;
   return result;
 }
 
@@ -6530,11 +6491,11 @@ int __cdecl GXCommandQueue_SubmitCmd(int a1)
 // 1.1.0 FO: 0x00559210 | RVA: 0x00559E10 | VA: 0x00959E10 | code: same
 // called by: SelfShadowSetup, ShadowCastSetup
 //======================================================================
-int __cdecl GX_QueueDwordCommand3(int a1)
+int GX_QueueDwordCommand3(int a1)
 {
-  GXProcessQueue *v1; // eax
-  BYTE *v2; // ecx
-  int result; // eax
+  GXProcessQueue *v1;
+  BYTE *v2;
+  int result;
 
   v1 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -6543,12 +6504,12 @@ int __cdecl GX_QueueDwordCommand3(int a1)
     v1 = g_GXProcessQueueCur;
   }
   v2 = &v1->reserved0[v1->writeOffset];
-  *((_WORD *)v2 + 2) = 0xC;
+  *((uint16_t *)v2 + 2) = 0xC;
   v1->writeOffset += 0xC;
   ++v1->commandCount;
   result = a1;
-  *(_DWORD *)v2 = wrap_SetGraphicsParameter_553970;
-  *((_DWORD *)v2 + 2) = a1;
+  *(uint32_t *)v2 = wrap_SetGraphicsParameter_553970;
+  *((uint32_t *)v2 + 2) = a1;
   return result;
 }
 
@@ -6558,10 +6519,10 @@ int __cdecl GX_QueueDwordCommand3(int a1)
 // 1.1.0 FO: 0x00559280 | RVA: 0x00559E80 | VA: 0x00959E80 | code: same
 // called by: SelfShadowSetup
 //======================================================================
-int __cdecl GXQueueIntCommand(int a1)
+int GXQueueIntCommand(int a1)
 {
-  GXProcessQueue *v1; // eax
-  BYTE *v2; // ecx
+  GXProcessQueue *v1;
+  BYTE *v2;
 
   v1 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -6570,11 +6531,11 @@ int __cdecl GXQueueIntCommand(int a1)
     v1 = g_GXProcessQueueCur;
   }
   v2 = &v1->reserved0[v1->writeOffset];
-  *((_WORD *)v2 + 2) = 0xC;
+  *((uint16_t *)v2 + 2) = 0xC;
   v1->writeOffset += 0xC;
   ++v1->commandCount;
-  *(_DWORD *)v2 = wrap_SetGlobalA4_553990;
-  *((_DWORD *)v2 + 2) = a1;
+  *(uint32_t *)v2 = wrap_SetGlobalA4_553990;
+  *((uint32_t *)v2 + 2) = a1;
   return a1;
 }
 
@@ -6585,11 +6546,11 @@ int __cdecl GXQueueIntCommand(int a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: specularSetup
 //======================================================================
-int __cdecl GX_QueueDwordCommand5(int a1)
+int GX_QueueDwordCommand5(int a1)
 {
-  GXProcessQueue *v1; // eax
-  BYTE *v2; // ecx
-  int result; // eax
+  GXProcessQueue *v1;
+  BYTE *v2;
+  int result;
 
   v1 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -6598,12 +6559,12 @@ int __cdecl GX_QueueDwordCommand5(int a1)
     v1 = g_GXProcessQueueCur;
   }
   v2 = &v1->reserved0[v1->writeOffset];
-  *((_WORD *)v2 + 2) = 0xC;
+  *((uint16_t *)v2 + 2) = 0xC;
   v1->writeOffset += 0xC;
   ++v1->commandCount;
   result = a1;
-  *(_DWORD *)v2 = wrap_SetGlobalVar_5539B0;
-  *((_DWORD *)v2 + 2) = a1;
+  *(uint32_t *)v2 = wrap_SetGlobalVar_5539B0;
+  *((uint32_t *)v2 + 2) = a1;
   return result;
 }
 
@@ -6613,10 +6574,10 @@ int __cdecl GX_QueueDwordCommand5(int a1)
 // 1.1.0 FO: 0x00559360 | RVA: 0x00559F60 | VA: 0x00959F60 | code: same
 // called by: specularSetup, specularSetup2
 //======================================================================
-int __cdecl GXQueueExtCommand(int a1)
+int GXQueueExtCommand(int a1)
 {
-  GXProcessQueue *v1; // eax
-  BYTE *v2; // ecx
+  GXProcessQueue *v1;
+  BYTE *v2;
 
   v1 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -6625,11 +6586,11 @@ int __cdecl GXQueueExtCommand(int a1)
     v1 = g_GXProcessQueueCur;
   }
   v2 = &v1->reserved0[v1->writeOffset];
-  *((_WORD *)v2 + 2) = 0xC;
+  *((uint16_t *)v2 + 2) = 0xC;
   v1->writeOffset += 0xC;
   ++v1->commandCount;
-  *(_DWORD *)v2 = wrap_SetAudioParameterByIndex_5539D0;
-  *((_DWORD *)v2 + 2) = a1;
+  *(uint32_t *)v2 = wrap_SetAudioParameterByIndex_5539D0;
+  *((uint32_t *)v2 + 2) = a1;
   return a1;
 }
 
@@ -6640,11 +6601,11 @@ int __cdecl GXQueueExtCommand(int a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: specularSetup2
 //======================================================================
-int __cdecl GX_SetStencilMode(int a1)
+int GX_SetStencilMode(int a1)
 {
-  GXProcessQueue *v1; // eax
-  BYTE *v2; // ecx
-  int result; // eax
+  GXProcessQueue *v1;
+  BYTE *v2;
+  int result;
 
   v1 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -6653,12 +6614,12 @@ int __cdecl GX_SetStencilMode(int a1)
     v1 = g_GXProcessQueueCur;
   }
   v2 = &v1->reserved0[v1->writeOffset];
-  *((_WORD *)v2 + 2) = 0xC;
+  *((uint16_t *)v2 + 2) = 0xC;
   v1->writeOffset += 0xC;
   ++v1->commandCount;
   result = a1;
-  *(_DWORD *)v2 = wrap_MapValueToIndex_5539F0;
-  *((_DWORD *)v2 + 2) = a1;
+  *(uint32_t *)v2 = wrap_MapValueToIndex_5539F0;
+  *((uint32_t *)v2 + 2) = a1;
   return result;
 }
 
@@ -6669,11 +6630,11 @@ int __cdecl GX_SetStencilMode(int a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: specularSetup2
 //======================================================================
-int __cdecl GX_SetZCompare(int a1)
+int GX_SetZCompare(int a1)
 {
-  GXProcessQueue *v1; // eax
-  BYTE *v2; // ecx
-  int result; // eax
+  GXProcessQueue *v1;
+  BYTE *v2;
+  int result;
 
   v1 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -6682,12 +6643,12 @@ int __cdecl GX_SetZCompare(int a1)
     v1 = g_GXProcessQueueCur;
   }
   v2 = &v1->reserved0[v1->writeOffset];
-  *((_WORD *)v2 + 2) = 0xC;
+  *((uint16_t *)v2 + 2) = 0xC;
   v1->writeOffset += 0xC;
   ++v1->commandCount;
   result = a1;
-  *(_DWORD *)v2 = wrap_SetLightingState_553A10;
-  *((_DWORD *)v2 + 2) = a1;
+  *(uint32_t *)v2 = wrap_SetLightingState_553A10;
+  *((uint32_t *)v2 + 2) = a1;
   return result;
 }
 
@@ -6697,11 +6658,11 @@ int __cdecl GX_SetZCompare(int a1)
 // 1.1.0 FO: 0x005594B0 | RVA: 0x0055A0B0 | VA: 0x0095A0B0 | code: same
 // called by: specularSetup, specularSetup2
 //======================================================================
-int __cdecl GXCommandQueue_AddCommand(int a1)
+int GXCommandQueue_AddCommand(int a1)
 {
-  GXProcessQueue *pQueue; // eax
-  BYTE *v2; // ecx
-  int result; // eax
+  GXProcessQueue *pQueue;
+  BYTE *v2;
+  int result;
 
   pQueue = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -6710,12 +6671,12 @@ int __cdecl GXCommandQueue_AddCommand(int a1)
     pQueue = g_GXProcessQueueCur;
   }
   v2 = &pQueue->reserved0[pQueue->writeOffset];
-  *((_WORD *)v2 + 2) = 0xC;
+  *((uint16_t *)v2 + 2) = 0xC;
   pQueue->writeOffset += 0xC;
   ++pQueue->commandCount;
   result = a1;
-  *(_DWORD *)v2 = wrap_Map_Value_To_Global_Index_553A30;
-  *((_DWORD *)v2 + 2) = a1;
+  *(uint32_t *)v2 = wrap_Map_Value_To_Global_Index_553A30;
+  *((uint32_t *)v2 + 2) = a1;
   return result;
 }
 
@@ -6725,10 +6686,10 @@ int __cdecl GXCommandQueue_AddCommand(int a1)
 // 1.1.0 FO: 0x00559520 | RVA: 0x0055A120 | VA: 0x0095A120 | code: same
 // called by: specularSetup
 //======================================================================
-GXProcessQueue *__cdecl GXQueueFloatCommand(float floatParam)
+GXProcessQueue *GXQueueFloatCommand(float floatParam)
 {
-  GXProcessQueue *gxQueue; // eax
-  DWORD currentOffset; // ecx
+  GXProcessQueue *gxQueue;
+  DWORD currentOffset;
 
   gxQueue = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -6737,11 +6698,11 @@ GXProcessQueue *__cdecl GXQueueFloatCommand(float floatParam)
     gxQueue = g_GXProcessQueueCur;
   }
   currentOffset = gxQueue->writeOffset;
-  *(_WORD *)&gxQueue->reserved0[currentOffset + 4] = 0xC;
+  *(uint16_t *)&gxQueue->reserved0[currentOffset + 4] = 0xC;
   gxQueue->writeOffset += 0xC;
   ++gxQueue->commandCount;
   *(float *)&gxQueue->reserved0[currentOffset + 8] = floatParam;
-  *(_DWORD *)&gxQueue->reserved0[currentOffset] = wrap_SetRenderScale_553A50;
+  *(uint32_t *)&gxQueue->reserved0[currentOffset] = wrap_SetRenderScale_553A50;
   return gxQueue;
 }
 
@@ -6752,11 +6713,11 @@ GXProcessQueue *__cdecl GXQueueFloatCommand(float floatParam)
 // name: LIKELY (was unnamed in the original listing)
 // called by: specularSetup, specularSetup2
 //======================================================================
-int __cdecl GXQueueAlphaCommand(int a1)
+int GXQueueAlphaCommand(int a1)
 {
-  GXProcessQueue *v1; // eax
-  BYTE *v2; // ecx
-  int result; // eax
+  GXProcessQueue *v1;
+  BYTE *v2;
+  int result;
 
   v1 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -6765,12 +6726,12 @@ int __cdecl GXQueueAlphaCommand(int a1)
     v1 = g_GXProcessQueueCur;
   }
   v2 = &v1->reserved0[v1->writeOffset];
-  *((_WORD *)v2 + 2) = 0xC;
+  *((uint16_t *)v2 + 2) = 0xC;
   v1->writeOffset += 0xC;
   ++v1->commandCount;
   result = a1;
-  *(_DWORD *)v2 = wrap_Set_Graphics_Parameter_53B6D0_553A70;
-  *((_DWORD *)v2 + 2) = a1;
+  *(uint32_t *)v2 = wrap_Set_Graphics_Parameter_53B6D0_553A70;
+  *((uint32_t *)v2 + 2) = a1;
   return result;
 }
 
@@ -6781,11 +6742,11 @@ int __cdecl GXQueueAlphaCommand(int a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: specularSetup2
 //======================================================================
-int __cdecl GX_SetCommand(int a1)
+int GX_SetCommand(int a1)
 {
-  GXProcessQueue *v1; // eax
-  BYTE *v2; // ecx
-  int result; // eax
+  GXProcessQueue *v1;
+  BYTE *v2;
+  int result;
 
   v1 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -6794,12 +6755,12 @@ int __cdecl GX_SetCommand(int a1)
     v1 = g_GXProcessQueueCur;
   }
   v2 = &v1->reserved0[v1->writeOffset];
-  *((_WORD *)v2 + 2) = 0xC;
+  *((uint16_t *)v2 + 2) = 0xC;
   v1->writeOffset += 0xC;
   ++v1->commandCount;
   result = a1;
-  *(_DWORD *)v2 = wrap_SetShaderIndex_553A90;
-  *((_DWORD *)v2 + 2) = a1;
+  *(uint32_t *)v2 = wrap_SetShaderIndex_553A90;
+  *((uint32_t *)v2 + 2) = a1;
   return result;
 }
 
@@ -6810,11 +6771,11 @@ int __cdecl GX_SetCommand(int a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: RefractShaderSetup, ThermoShaderSetup, make_shadow_texture, shaderSetup, shadowModelTrans
 //======================================================================
-int __cdecl GXQueueRenderCommand(int a1)
+int GXQueueRenderCommand(int a1)
 {
-  GXProcessQueue *v1; // eax
-  BYTE *v2; // ecx
-  int result; // eax
+  GXProcessQueue *v1;
+  BYTE *v2;
+  int result;
 
   v1 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -6823,12 +6784,12 @@ int __cdecl GXQueueRenderCommand(int a1)
     v1 = g_GXProcessQueueCur;
   }
   v2 = &v1->reserved0[v1->writeOffset];
-  *((_WORD *)v2 + 2) = 0xC;
+  *((uint16_t *)v2 + 2) = 0xC;
   v1->writeOffset += 0xC;
   ++v1->commandCount;
   result = a1;
-  *(_DWORD *)v2 = wrap_Set_Global_CC7CD0_Value_553AB0;
-  *((_DWORD *)v2 + 2) = a1;
+  *(uint32_t *)v2 = wrap_Set_Global_CC7CD0_Value_553AB0;
+  *((uint32_t *)v2 + 2) = a1;
   return result;
 }
 
@@ -6839,10 +6800,10 @@ int __cdecl GXQueueRenderCommand(int a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: Espgen42_TransSub, Espgen45_TransSub
 //======================================================================
-BYTE *__cdecl GXQueueFloatDataCommand(int a1, float a2)
+BYTE *GXQueueFloatDataCommand(int a1, float a2)
 {
-  GXProcessQueue *v2; // ecx
-  BYTE *result; // eax
+  GXProcessQueue *v2;
+  BYTE *result;
 
   v2 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0x10 > 0x300000 )
@@ -6851,12 +6812,12 @@ BYTE *__cdecl GXQueueFloatDataCommand(int a1, float a2)
     v2 = g_GXProcessQueueCur;
   }
   result = &v2->reserved0[v2->writeOffset];
-  *((_WORD *)result + 2) = 0x10;
+  *((uint16_t *)result + 2) = 0x10;
   v2->writeOffset += 0x10;
   ++v2->commandCount;
   *((float *)result + 3) = a2;
-  *(_DWORD *)result = wrap_SetFloatArray_553AD0;
-  *((_DWORD *)result + 2) = a1;
+  *(uint32_t *)result = wrap_SetFloatArray_553AD0;
+  *((uint32_t *)result + 2) = a1;
   return result;
 }
 
@@ -6866,11 +6827,11 @@ BYTE *__cdecl GXQueueFloatDataCommand(int a1, float a2)
 // 1.1.0 FO: 0x00559750 | RVA: 0x0055A350 | VA: 0x0095A350 | code: same
 // called by: make_shadow_texture
 //======================================================================
-int __cdecl GX_Process_Command_55A350(int a1)
+int GX_Process_Command_55A350(int a1)
 {
-  GXProcessQueue *v1; // eax
-  BYTE *v2; // ecx
-  int result; // eax
+  GXProcessQueue *v1;
+  BYTE *v2;
+  int result;
 
   v1 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -6879,12 +6840,12 @@ int __cdecl GX_Process_Command_55A350(int a1)
     v1 = g_GXProcessQueueCur;
   }
   v2 = &v1->reserved0[v1->writeOffset];
-  *((_WORD *)v2 + 2) = 0xC;
+  *((uint16_t *)v2 + 2) = 0xC;
   v1->writeOffset += 0xC;
   ++v1->commandCount;
   result = a1;
-  *(_DWORD *)v2 = wrap_Set_Graphics_State_53BC20_553B00;
-  *((_DWORD *)v2 + 2) = a1;
+  *(uint32_t *)v2 = wrap_Set_Graphics_State_53BC20_553B00;
+  *((uint32_t *)v2 + 2) = a1;
   return result;
 }
 
@@ -6895,11 +6856,11 @@ int __cdecl GX_Process_Command_55A350(int a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: shadowShaderSetup2
 //======================================================================
-int __cdecl GX_Queue_Int_To_554D90(int a1)
+int GX_Queue_Int_To_554D90(int a1)
 {
-  GXProcessQueue *v1; // eax
-  BYTE *v2; // ecx
-  int result; // eax
+  GXProcessQueue *v1;
+  BYTE *v2;
+  int result;
 
   v1 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -6908,12 +6869,12 @@ int __cdecl GX_Queue_Int_To_554D90(int a1)
     v1 = g_GXProcessQueueCur;
   }
   v2 = &v1->reserved0[v1->writeOffset];
-  *((_WORD *)v2 + 2) = 0xC;
+  *((uint16_t *)v2 + 2) = 0xC;
   v1->writeOffset += 0xC;
   ++v1->commandCount;
   result = a1;
-  *(_DWORD *)v2 = wrap_SetRenderDistance_553B20;
-  *((_DWORD *)v2 + 2) = a1;
+  *(uint32_t *)v2 = wrap_SetRenderDistance_553B20;
+  *((uint32_t *)v2 + 2) = a1;
   return result;
 }
 
@@ -6924,11 +6885,11 @@ int __cdecl GX_Queue_Int_To_554D90(int a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: shadowShaderSetup2
 //======================================================================
-BYTE __cdecl GX_Queue_Byte_To_554DB0(BYTE a1)
+BYTE GX_Queue_Byte_To_554DB0(BYTE a1)
 {
-  GXProcessQueue *v1; // eax
-  BYTE *v2; // ecx
-  BYTE result; // al
+  GXProcessQueue *v1;
+  BYTE *v2;
+  BYTE result;
 
   v1 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -6937,11 +6898,11 @@ BYTE __cdecl GX_Queue_Byte_To_554DB0(BYTE a1)
     v1 = g_GXProcessQueueCur;
   }
   v2 = &v1->reserved0[v1->writeOffset];
-  *((_WORD *)v2 + 2) = 0xC;
+  *((uint16_t *)v2 + 2) = 0xC;
   v1->writeOffset += 0xC;
   ++v1->commandCount;
   result = a1;
-  *(_DWORD *)v2 = wrap_NormalizeByteToFloat_553B40;
+  *(uint32_t *)v2 = wrap_NormalizeByteToFloat_553B40;
   v2[8] = a1;
   return result;
 }
@@ -6952,11 +6913,11 @@ BYTE __cdecl GX_Queue_Byte_To_554DB0(BYTE a1)
 // 1.1.0 FO: 0x005598A0 | RVA: 0x0055A4A0 | VA: 0x0095A4A0 | code: same
 // called by: shadowShaderSetup2
 //======================================================================
-int __cdecl GX_Queue_Function_55A4A0(int a1)
+int GX_Queue_Function_55A4A0(int a1)
 {
-  GXProcessQueue *v1; // eax
-  BYTE *v2; // ecx
-  int result; // eax
+  GXProcessQueue *v1;
+  BYTE *v2;
+  int result;
 
   v1 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -6965,12 +6926,12 @@ int __cdecl GX_Queue_Function_55A4A0(int a1)
     v1 = g_GXProcessQueueCur;
   }
   v2 = &v1->reserved0[v1->writeOffset];
-  *((_WORD *)v2 + 2) = 0xC;
+  *((uint16_t *)v2 + 2) = 0xC;
   v1->writeOffset += 0xC;
   ++v1->commandCount;
   result = a1;
-  *(_DWORD *)v2 = wrap_initSomeFloat_553B60;
-  *((_DWORD *)v2 + 2) = a1;
+  *(uint32_t *)v2 = wrap_initSomeFloat_553B60;
+  *((uint32_t *)v2 + 2) = a1;
   return result;
 }
 
@@ -6981,10 +6942,10 @@ int __cdecl GX_Queue_Function_55A4A0(int a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: Evt_R20BS00_Func, Evt_R20BS00_Func_R233
 //======================================================================
-BYTE *__cdecl GX_SetRenderCommand(int a1, float a2, int a3)
+BYTE *GX_SetRenderCommand(int a1, float a2, int a3)
 {
-  GXProcessQueue *v3; // ecx
-  BYTE *result; // eax
+  GXProcessQueue *v3;
+  BYTE *result;
 
   v3 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0x14 > 0x300000 )
@@ -6993,13 +6954,13 @@ BYTE *__cdecl GX_SetRenderCommand(int a1, float a2, int a3)
     v3 = g_GXProcessQueueCur;
   }
   result = &v3->reserved0[v3->writeOffset];
-  *((_WORD *)result + 2) = 0x14;
+  *((uint16_t *)result + 2) = 0x14;
   v3->writeOffset += 0x14;
   ++v3->commandCount;
   *((float *)result + 3) = a2;
-  *(_DWORD *)result = wrap_SetRenderParams_553B80;
-  *((_DWORD *)result + 2) = a1;
-  *((_DWORD *)result + 4) = a3;
+  *(uint32_t *)result = wrap_SetRenderParams_553B80;
+  *((uint32_t *)result + 2) = a1;
+  *((uint32_t *)result + 4) = a3;
   return result;
 }
 
@@ -7009,11 +6970,11 @@ BYTE *__cdecl GX_SetRenderCommand(int a1, float a2, int a3)
 // 1.1.0 FO: 0x00559990 | RVA: 0x0055A590 | VA: 0x0095A590 | code: same
 // called by: commonModelTrans
 //======================================================================
-BYTE __cdecl GX_QueueByteCommand2(BYTE a1)
+BYTE GX_QueueByteCommand2(BYTE a1)
 {
-  GXProcessQueue *pGXQueue; // eax
-  BYTE *pCmdBuffer; // ecx
-  BYTE result; // al
+  GXProcessQueue *pGXQueue;
+  BYTE *pCmdBuffer;
+  BYTE result;
 
   pGXQueue = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -7022,11 +6983,11 @@ BYTE __cdecl GX_QueueByteCommand2(BYTE a1)
     pGXQueue = g_GXProcessQueueCur;
   }
   pCmdBuffer = &pGXQueue->reserved0[pGXQueue->writeOffset];
-  *((_WORD *)pCmdBuffer + 2) = 0xC;
+  *((uint16_t *)pCmdBuffer + 2) = 0xC;
   pGXQueue->writeOffset += 0xC;
   ++pGXQueue->commandCount;
   result = a1;
-  *(_DWORD *)pCmdBuffer = wrap_Set_Global_Char_Value_553BB0;
+  *(uint32_t *)pCmdBuffer = wrap_Set_Global_Char_Value_553BB0;
   pCmdBuffer[8] = a1;
   return result;
 }
@@ -7037,11 +6998,11 @@ BYTE __cdecl GX_QueueByteCommand2(BYTE a1)
 // 1.1.0 FO: 0x00559A00 | RVA: 0x0055A600 | VA: 0x0095A600 | code: same
 // called by: RefractShaderSetup, ThermoShaderSetup, shaderSetup
 //======================================================================
-BYTE __cdecl GX_QueueByteCommand(BYTE a1)
+BYTE GX_QueueByteCommand(BYTE a1)
 {
-  GXProcessQueue *pGXQueue; // eax
-  BYTE *pCmdBuffer; // ecx
-  BYTE result; // al
+  GXProcessQueue *pGXQueue;
+  BYTE *pCmdBuffer;
+  BYTE result;
 
   pGXQueue = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -7050,11 +7011,11 @@ BYTE __cdecl GX_QueueByteCommand(BYTE a1)
     pGXQueue = g_GXProcessQueueCur;
   }
   pCmdBuffer = &pGXQueue->reserved0[pGXQueue->writeOffset];
-  *((_WORD *)pCmdBuffer + 2) = 0xC;
+  *((uint16_t *)pCmdBuffer + 2) = 0xC;
   pGXQueue->writeOffset += 0xC;
   ++pGXQueue->commandCount;
   result = a1;
-  *(_DWORD *)pCmdBuffer = wrap_Set_Global_Byte_Value_553BD0;
+  *(uint32_t *)pCmdBuffer = wrap_Set_Global_Byte_Value_553BD0;
   pCmdBuffer[8] = a1;
   return result;
 }
@@ -7068,8 +7029,8 @@ BYTE __cdecl GX_QueueByteCommand(BYTE a1)
 //======================================================================
 GXProcessQueue *GXQueue_push_cmd_559400()
 {
-  GXProcessQueue *result; // eax
-  DWORD writeOffset; // ecx
+  GXProcessQueue *result;
+  DWORD writeOffset;
 
   result = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 8 > 0x300000 )
@@ -7078,10 +7039,10 @@ GXProcessQueue *GXQueue_push_cmd_559400()
     result = g_GXProcessQueueCur;
   }
   writeOffset = result->writeOffset;
-  *(_WORD *)&result->reserved0[writeOffset + 4] = 8;
+  *(uint16_t *)&result->reserved0[writeOffset + 4] = 8;
   result->writeOffset += 8;
   ++result->commandCount;
-  *(_DWORD *)&result->reserved0[writeOffset] = 53D340;
+  *(uint32_t *)&result->reserved0[writeOffset] = 53D340;
   return result;
 }
 
@@ -7091,10 +7052,10 @@ GXProcessQueue *GXQueue_push_cmd_559400()
 // 1.1.0 FO: 0x00559AD0 | RVA: 0x0055A6D0 | VA: 0x0095A6D0 | code: same
 // called by: Render_init, ScreenReSize
 //======================================================================
-int __cdecl GX_VIConfigure(uint16_t width, uint16_t height)
+int GX_VIConfigure(uint16_t width, uint16_t height)
 {
-  GXProcessQueue *v2; // ecx
-  int result; // eax
+  GXProcessQueue *v2;
+  int result;
 
   v2 = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -7103,12 +7064,12 @@ int __cdecl GX_VIConfigure(uint16_t width, uint16_t height)
     v2 = g_GXProcessQueueCur;
   }
   result = (int)&v2->reserved0[v2->writeOffset];
-  *(_WORD *)(result + 4) = 0xC;
+  *(uint16_t *)(result + 4) = 0xC;
   v2->writeOffset += 0xC;
   ++v2->commandCount;
-  *(_DWORD *)result = j_j_GX_VIConfigure_Impl;
-  *(_WORD *)(result + 8) = width;
-  *(_WORD *)(result + 0xA) = height;
+  *(uint32_t *)result = j_j_GX_VIConfigure_Impl;
+  *(uint16_t *)(result + 8) = width;
+  *(uint16_t *)(result + 0xA) = height;
   return result;
 }
 
@@ -7120,8 +7081,8 @@ int __cdecl GX_VIConfigure(uint16_t width, uint16_t height)
 //======================================================================
 GXProcessQueue *GX_ResetInternalScalarsForShadows_mb()
 {
-  GXProcessQueue *result; // eax
-  DWORD writeOffset; // ecx
+  GXProcessQueue *result;
+  DWORD writeOffset;
 
   result = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 8 > 0x300000 )
@@ -7130,17 +7091,14 @@ GXProcessQueue *GX_ResetInternalScalarsForShadows_mb()
     result = g_GXProcessQueueCur;
   }
   writeOffset = result->writeOffset;
-  *(_WORD *)&result->reserved0[writeOffset + 4] = 8;
+  *(uint16_t *)&result->reserved0[writeOffset + 4] = 8;
   result->writeOffset += 8;
   ++result->commandCount;
-  *(_DWORD *)&result->reserved0[writeOffset] = GX_ResetInternalScalarsForShadows_mb_Impl;
+  *(uint32_t *)&result->reserved0[writeOffset] = GX_ResetInternalScalarsForShadows_mb_Impl;
   g_rateHeight_backup = g_rateHeight;
   g_rateHeight_cur = g_rateHeight;
   return result;
 }
-// CBDD3C: using guessed type float g_rateHeight;
-// E76DA0: using guessed type float g_rateHeight_cur;
-// E76DB4: using guessed type float g_rateHeight_backup;
 
 //======================================================================
 // GX_RestoreInternalScalars_mb
@@ -7150,8 +7108,8 @@ GXProcessQueue *GX_ResetInternalScalarsForShadows_mb()
 //======================================================================
 GXProcessQueue *GX_RestoreInternalScalars_mb()
 {
-  GXProcessQueue *result; // eax
-  DWORD writeOffset; // ecx
+  GXProcessQueue *result;
+  DWORD writeOffset;
 
   result = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 8 > 0x300000 )
@@ -7160,17 +7118,14 @@ GXProcessQueue *GX_RestoreInternalScalars_mb()
     result = g_GXProcessQueueCur;
   }
   writeOffset = result->writeOffset;
-  *(_WORD *)&result->reserved0[writeOffset + 4] = 8;
+  *(uint16_t *)&result->reserved0[writeOffset + 4] = 8;
   result->writeOffset += 8;
   ++result->commandCount;
-  *(_DWORD *)&result->reserved0[writeOffset] = GX_RestoreInternalScalars_mb_Impl;
+  *(uint32_t *)&result->reserved0[writeOffset] = GX_RestoreInternalScalars_mb_Impl;
   g_rateHeight = g_rateHeight_backup;
   g_rateHeight_cur = g_rateHeight_backup;
   return result;
 }
-// CBDD3C: using guessed type float g_rateHeight;
-// E76DA0: using guessed type float g_rateHeight_cur;
-// E76DB4: using guessed type float g_rateHeight_backup;
 
 //======================================================================
 // GXQueue_push_cmd_5595B0
@@ -7179,10 +7134,10 @@ GXProcessQueue *GX_RestoreInternalScalars_mb()
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-GXProcessQueue *__cdecl GXQueue_push_cmd_5595B0(float a1)
+GXProcessQueue *GXQueue_push_cmd_5595B0(float a1)
 {
-  GXProcessQueue *result; // eax
-  DWORD writeOffset; // ecx
+  GXProcessQueue *result;
+  DWORD writeOffset;
 
   result = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -7191,11 +7146,11 @@ GXProcessQueue *__cdecl GXQueue_push_cmd_5595B0(float a1)
     result = g_GXProcessQueueCur;
   }
   writeOffset = result->writeOffset;
-  *(_WORD *)&result->reserved0[writeOffset + 4] = 0xC;
+  *(uint16_t *)&result->reserved0[writeOffset + 4] = 0xC;
   result->writeOffset += 0xC;
   ++result->commandCount;
   *(float *)&result->reserved0[writeOffset + 8] = a1;
-  *(_DWORD *)&result->reserved0[writeOffset] = wrap_Set_Viewport_Height_Scale_Backup_553C40;
+  *(uint32_t *)&result->reserved0[writeOffset] = wrap_Set_Viewport_Height_Scale_Backup_553C40;
   return result;
 }
 
@@ -7206,10 +7161,10 @@ GXProcessQueue *__cdecl GXQueue_push_cmd_5595B0(float a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-GXProcessQueue *__cdecl GXQueue_push_cmd_559620(float a1)
+GXProcessQueue *GXQueue_push_cmd_559620(float a1)
 {
-  GXProcessQueue *result; // eax
-  DWORD writeOffset; // ecx
+  GXProcessQueue *result;
+  DWORD writeOffset;
 
   result = g_GXProcessQueueCur;
   if ( g_GXProcessQueueCur->writeOffset + 0xC > 0x300000 )
@@ -7218,11 +7173,11 @@ GXProcessQueue *__cdecl GXQueue_push_cmd_559620(float a1)
     result = g_GXProcessQueueCur;
   }
   writeOffset = result->writeOffset;
-  *(_WORD *)&result->reserved0[writeOffset + 4] = 0xC;
+  *(uint16_t *)&result->reserved0[writeOffset + 4] = 0xC;
   result->writeOffset += 0xC;
   ++result->commandCount;
   *(float *)&result->reserved0[writeOffset + 8] = a1;
-  *(_DWORD *)&result->reserved0[writeOffset] = wrap_SetViewportHeightScale_553C60;
+  *(uint32_t *)&result->reserved0[writeOffset] = wrap_SetViewportHeightScale_553C60;
   return result;
 }
 
@@ -7241,8 +7196,6 @@ IDirect3DDevice9 *D3D_LockDevice()
   }
   return getD3DDevice_xref();
 }
-// 3BE3: using guessed type int j_D3D_LockMutex_maybe_nullsub(void);
-// DD19EC: using guessed type int g_GXRenderThreadId;
 
 //======================================================================
 // dynInit_flt_DD1A50_plusPi_7023B0
@@ -7255,6 +7208,4 @@ void dynInit_flt_DD1A50_plusPi_7023B0()
 {
   flt_DD1A50 = flt_82C46C + 3.141592741012573;
 }
-// 82C46C: using guessed type float flt_82C46C;
-// DD1A50: using guessed type float flt_DD1A50;
 

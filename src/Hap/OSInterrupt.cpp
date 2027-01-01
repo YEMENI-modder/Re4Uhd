@@ -45,9 +45,9 @@ int return_0_572B00()
 // name: UNKNOWN
 // called by: nobody found
 //======================================================================
-int __cdecl sub_572B20(float *a1, _WORD *a2)
+int sub_572B20(float *a1, uint16_t *a2)
 {
-  int result; // eax
+  int result;
 
   result = (int)*a1;
   *a2 = result;
@@ -60,7 +60,7 @@ int __cdecl sub_572B20(float *a1, _WORD *a2)
 // 1.1.0 FO: 0x005732D0 | RVA: 0x00573ED0 | VA: 0x00973ED0 | code: same
 // called by: CalculateShape_new
 //======================================================================
-__int16 *__cdecl Short2Float(__int16 *a1, float *a2)
+int16_t *Short2Float(int16_t *a1, float *a2)
 {
   *a2 = (float)*a1;
   return a1;
@@ -72,7 +72,7 @@ __int16 *__cdecl Short2Float(__int16 *a1, float *a2)
 // 1.1.0 FO: 0x005732F0 | RVA: 0x00573EF0 | VA: 0x00973EF0 | code: same
 // called by: MakeWeightPalette, MakeWeightPaletteExt
 //======================================================================
-unsigned __int8 *__cdecl Byte2Float(unsigned __int8 *a1, float *a2)
+uint8_t *Byte2Float(uint8_t *a1, float *a2)
 {
   *a2 = (float)*a1;
   return a1;
@@ -106,7 +106,7 @@ int FALSE_573F40()
 // 1.1.0 FO: 0x00573350 | RVA: 0x00573F50 | VA: 0x00973F50 | code: same
 // called by: SetResetCallback, WinMain, systemResetCheck_unused, systemStartInit
 //======================================================================
-int __cdecl nullf_573F50(int a1)
+int nullf_573F50(int a1)
 {
   return 0;
 }

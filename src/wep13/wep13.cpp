@@ -10,9 +10,9 @@
 // 1.1.0 FO: 0x0051D7B0 | RVA: 0x0051E3B0 | VA: 0x0091E3B0 | code: same
 // address taken by: prologPl_wep13
 //======================================================================
-void __cdecl Wep13_init(cPlayer *pEm)
+void Wep13_init(cPlayer *pEm)
 {
-  cObjWep *Back; // esi
+  cObjWep *Back;
 
   pEm->stat_468 &= ~0x400u;
   Back = (cObjWep *)cManager_cObj_::createBack(&ObjMgr, 0x23);

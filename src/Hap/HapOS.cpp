@@ -85,7 +85,6 @@ int LCGetBase()
 {
   return g_LCMem;
 }
-// E6E654: using guessed type int g_LCMem;
 
 //======================================================================
 // FALSE_574050
@@ -119,7 +118,6 @@ int MemGetMem1Ptr()
 {
   return g_Mem1;
 }
-// E6E5F0: using guessed type int g_Mem1;
 
 //======================================================================
 // MemGetMem2Ptr
@@ -160,8 +158,8 @@ void __cdecl __noreturn TimerThreadWorker(HANDLE *timerData)
 //======================================================================
 OSCurrentThr *OSGetLastThread()
 {
-  OSCurrentThr *thrs; // esi
-  OSCurrentThr *result; // eax
+  OSCurrentThr *thrs;
+  OSCurrentThr *result;
 
   thrs = &OSCurrentThread;
   _EAX = 1;
@@ -194,36 +192,36 @@ OSCurrentThr *OSGetLastThread()
 //======================================================================
 OSCurrentThr *OSResumeLastThread()
 {
-  OSCurrentThr *v0; // esi
-  OSCurrentThr *result; // eax
-  OSCurrentThr *v7; // edi
+  OSCurrentThr *oSCurrentThr;
+  OSCurrentThr *result;
+  OSCurrentThr *oSCurrentThr2;
 
-  v0 = &OSCurrentThread;
+  oSCurrentThr = &OSCurrentThread;
   _EAX = 1;
   __asm { cpuid; Get CPU ID }
   result = (OSCurrentThr *)HIBYTE(_EBX);
   if ( !HIBYTE(_EBX) )
   {
     result = OSGetCurrentThread();
-    v7 = result;
+    oSCurrentThr2 = result;
     if ( result )
     {
       do
       {
-        if ( v0 != v7 )
-          result = (OSCurrentThr *)ResumeThread(v0->hCurrentThread_20);
-        v0 = v0->pNext_34;
+        if ( oSCurrentThr != oSCurrentThr2 )
+          result = (OSCurrentThr *)ResumeThread(oSCurrentThr->hCurrentThread_20);
+        oSCurrentThr = oSCurrentThr->pNext_34;
       }
-      while ( v0 );
+      while ( oSCurrentThr );
     }
     else
     {
       do
       {
-        result = (OSCurrentThr *)ResumeThread(v0->hCurrentThread_20);
-        v0 = v0->pNext_34;
+        result = (OSCurrentThr *)ResumeThread(oSCurrentThr->hCurrentThread_20);
+        oSCurrentThr = oSCurrentThr->pNext_34;
       }
-      while ( v0 );
+      while ( oSCurrentThr );
     }
   }
   return result;
@@ -237,7 +235,7 @@ OSCurrentThr *OSResumeLastThread()
 //======================================================================
 OSCurrentThr *OSResumeThread_0()
 {
-  OSCurrentThr *result; // eax
+  OSCurrentThr *result;
 
   result = OSGetCurrentThread();
   if ( result )
@@ -268,11 +266,11 @@ BOOL __cdecl wait_for_flag_at_offset_44(int a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-void __cdecl thread_resumeUntilDone_572EB0(int a1)
+void thread_resumeUntilDone_572EB0(int a1)
 {
-  void *v1; // eax
+  void *v1;
 
-  while ( *(_DWORD *)(a1 + 0x20) )
+  while ( *(uint32_t *)(a1 + 0x20) )
   {
     v1 = *(void **)(a1 + 0x20);
     if ( !v1 )
@@ -290,10 +288,10 @@ void __cdecl thread_resumeUntilDone_572EB0(int a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-Flags_STATUS_0 *__cdecl Flags_STATUS_set_572F10(unsigned int a1, const char *a2, int a3)
+Flags_STATUS_0 *Flags_STATUS_set_572F10(uint32_t a1, const char *a2, int a3)
 {
-  unsigned int v3; // ecx
-  Flags_STATUS_0 *result; // eax
+  uint32_t v3;
+  Flags_STATUS_0 *result;
 
   v3 = a1;
   if ( a1 == 0x23 )
@@ -311,10 +309,10 @@ Flags_STATUS_0 *__cdecl Flags_STATUS_set_572F10(unsigned int a1, const char *a2,
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-Flags_STATUS_0 *__cdecl Flags_STATUS_clear_572F70(unsigned int a1, const char *a2, int a3)
+Flags_STATUS_0 *Flags_STATUS_clear_572F70(uint32_t a1, const char *a2, int a3)
 {
-  unsigned int v3; // ecx
-  Flags_STATUS_0 *result; // eax
+  uint32_t v3;
+  Flags_STATUS_0 *result;
 
   v3 = a1;
   if ( a1 == 0x23 )
@@ -332,7 +330,7 @@ Flags_STATUS_0 *__cdecl Flags_STATUS_clear_572F70(unsigned int a1, const char *a
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-DWORD __cdecl Flags_STATUS_check_572FD0(unsigned int a1)
+DWORD Flags_STATUS_check_572FD0(uint32_t a1)
 {
   return pG->Flags_STATUS_0_501C[a1 >> 5] & (0x80000000 >> (a1 & 0x1F));// 检查游戏全局状态标志位是否设置
 }
@@ -365,33 +363,33 @@ Flags_STATUS_0 *__cdecl Flags_STATUS_toggle_573000(unsigned int a1, const char *
 // 1.1.0 FO: 0x005737F0 | RVA: 0x005743F0 | VA: 0x009743F0 | code: same
 // called by: Hap_AllocMem
 //======================================================================
-int __cdecl Hap_LogAlloc(void *a1, char *a2, DWORD a3)
+int Hap_LogAlloc(void *a1, char *a2, DWORD a3)
 {
-  int v3; // ecx
-  ALLOC_ENTRY *v4; // eax
-  ALLOC_ENTRY *v6; // esi
-  char *v7; // eax
-  char v8; // cl
-  char *v9; // edi
-  int v10; // ecx
-  int v11; // edx
+  int v3;
+  ALLOC_ENTRY *allocEntry;
+  ALLOC_ENTRY *allocEntry2;
+  char *v7;
+  char v8;
+  char *v9;
+  int file;
+  int v11;
 
   v3 = 0;
-  v4 = g_Allocations;
-  while ( v4->addr_0 )
+  allocEntry = g_Allocations;
+  while ( allocEntry->addr_0 )
   {
-    ++v4;
+    ++allocEntry;
     ++v3;
-    if ( (int)v4 >= (int)&NumHeaps )
+    if ( (int)allocEntry >= (int)&NumHeaps )
       return 0;
   }
-  v6 = &g_Allocations[v3];
+  allocEntry2 = &g_Allocations[v3];
   dword_E474C0 = v3;
-  if ( !v6 )
+  if ( !allocEntry2 )
     return 0;
-  v6->addr_0 = a1;
+  allocEntry2->addr_0 = a1;
   v7 = a2;
-  v6->line_C = a3;
+  allocEntry2->line_C = a3;
   if ( strlen(a2) >= 7 )
   {
     do
@@ -400,38 +398,32 @@ int __cdecl Hap_LogAlloc(void *a1, char *a2, DWORD a3)
       v7 = strchr(v7 + 1, 0x2E);
     }
     while ( v7 );
-    v6->file_4[0] = v9[0xFFFFFFF9];
-    v6->file_4[1] = v9[0xFFFFFFFA];
-    v6->file_4[2] = v9[0xFFFFFFFB];
-    v6->file_4[3] = v9[0xFFFFFFFC];
-    v6->file_4[4] = v9[0xFFFFFFFD];
-    v6->file_4[5] = v9[0xFFFFFFFE];
-    *(_WORD *)&v6->file_4[6] = (unsigned __int8)v9[0xFFFFFFFF];
+    allocEntry2->file_4[0] = v9[-7];
+    allocEntry2->file_4[1] = v9[-6];
+    allocEntry2->file_4[2] = v9[-5];
+    allocEntry2->file_4[3] = v9[-4];
+    allocEntry2->file_4[4] = v9[-3];
+    allocEntry2->file_4[5] = v9[-2];
+    *(uint16_t *)&allocEntry2->file_4[6] = (uint8_t)v9[-1];
   }
   else
   {
     do
     {
       v8 = *v7;
-      v7[v6->file_4 - a2] = *v7;
+      v7[allocEntry2->file_4 - a2] = *v7;
       ++v7;
     }
     while ( v8 );
   }
-  v10 = *(_DWORD *)v6->file_4;
-  v11 = *(_DWORD *)&v6->file_4[4];
-  dword_E6E6DC = (int)v6->addr_0;
-  dword_E6E6E8 = v6->line_C;
-  dword_E6E6E0 = v10;
+  file = *(uint32_t *)allocEntry2->file_4;
+  v11 = *(uint32_t *)&allocEntry2->file_4[4];
+  dword_E6E6DC = (int)allocEntry2->addr_0;
+  dword_E6E6E8 = allocEntry2->line_C;
+  dword_E6E6E0 = file;
   dword_E6E6E4 = v11;
   return 1;
 }
-// E474C0: using guessed type int dword_E474C0;
-// E6E5D0: using guessed type int NumHeaps;
-// E6E6DC: using guessed type int dword_E6E6DC;
-// E6E6E0: using guessed type int dword_E6E6E0;
-// E6E6E4: using guessed type int dword_E6E6E4;
-// E6E6E8: using guessed type int dword_E6E6E8;
 
 //======================================================================
 // Hap_AllocMem
@@ -439,10 +431,10 @@ int __cdecl Hap_LogAlloc(void *a1, char *a2, DWORD a3)
 // 1.1.0 FO: 0x00573910 | RVA: 0x00574510 | VA: 0x00974510 | code: same
 // called by: CleanupTextureObject, D3DTextureLoadFromPath_mb, GXLoadImageRocksTEST, HapWriteSysData_maybe, LoadTextureFromFile, PTC_LoadImageVer3, SndFileToLoad_LoadSoundBank, Sound_LoadSoundBank (+6 more)
 //======================================================================
-void *__cdecl Hap_AllocMem(size_t Size, char *a2, DWORD a3)
+void *Hap_AllocMem(size_t Size, char *a2, DWORD a3)
 {
-  void *v3; // esi
-  ALLOC_ENTRY *v5; // esi
+  void *mallocRet;
+  ALLOC_ENTRY *allocEntry;
 
   if ( !ThreadPoolEnd )
   {
@@ -456,34 +448,27 @@ void *__cdecl Hap_AllocMem(size_t Size, char *a2, DWORD a3)
     hHandle = CreateMutexA(0, 0, 0);
   }
   WaitForSingleObject(hHandle, 0xFFFFFFFF);
-  v3 = malloc(Size);
-  if ( v3 )
+  mallocRet = malloc(Size);
+  if ( mallocRet )
   {
-    if ( Hap_LogAlloc(v3, a2, a3) )
+    if ( Hap_LogAlloc(mallocRet, a2, a3) )
     {
       ReleaseMutex(hHandle);
-      return v3;
+      return mallocRet;
     }
-    free(v3);
+    free(mallocRet);
   }
-  v5 = g_Allocations;
+  allocEntry = g_Allocations;
   do
   {
-    if ( v5->addr_0 )
-      printf("addr[%p] file[%s] line[%d]\n", v5->addr_0, v5->file_4, v5->line_C);
-    ++v5;
+    if ( allocEntry->addr_0 )
+      printf("addr[%p] file[%s] line[%d]\n", allocEntry->addr_0, allocEntry->file_4, allocEntry->line_C);
+    ++allocEntry;
   }
-  while ( (int)v5 < (int)&NumHeaps );
+  while ( (int)allocEntry < (int)&NumHeaps );
   ReleaseMutex(hHandle);
   return 0;
 }
-// E474C0: using guessed type int dword_E474C0;
-// E6E5D0: using guessed type int NumHeaps;
-// E6E6DC: using guessed type int dword_E6E6DC;
-// E6E6E0: using guessed type int dword_E6E6E0;
-// E6E6E4: using guessed type int dword_E6E6E4;
-// E6E6E8: using guessed type int dword_E6E6E8;
-// E6EEC0: using guessed type int ThreadPoolEnd;
 
 //======================================================================
 // Hap_FreeMem
@@ -491,48 +476,47 @@ void *__cdecl Hap_AllocMem(size_t Size, char *a2, DWORD a3)
 // 1.1.0 FO: 0x00573A40 | RVA: 0x00574640 | VA: 0x00974640 | code: same
 // called by: D3DTextureLoadFromMemory_mb, HapWriteSysData_maybe, LoadTextureFromFile, Object_Cleanup, PTC_LoadImageVer3, SndFileToLoad_LoadSoundBank, Sound_System_580100, XAudio2_InitXACT_LoadFile_unused (+5 more)
 //======================================================================
-BOOL __cdecl Hap_FreeMem(void *Block)
+BOOL Hap_FreeMem(void *Block)
 {
-  int v1; // ecx
-  ALLOC_ENTRY *v2; // eax
-  ALLOC_ENTRY *v3; // eax
-  ALLOC_ENTRY *v5; // esi
-  HANDLE v6; // edx
+  int v1;
+  ALLOC_ENTRY *allocEntry;
+  ALLOC_ENTRY *allocEntry2;
+  ALLOC_ENTRY *allocEntry3;
+  HANDLE v6;
 
   WaitForSingleObject(hHandle, 0xFFFFFFFF);
   v1 = 0;
-  v2 = g_Allocations;
+  allocEntry = g_Allocations;
   do
   {
-    if ( v2->addr_0 == Block )
+    if ( allocEntry->addr_0 == Block )
     {
-      v5 = &g_Allocations[v1];
-      free(v5->addr_0);
+      allocEntry3 = &g_Allocations[v1];
+      free(allocEntry3->addr_0);
       v6 = hHandle;
-      v5->addr_0 = 0;
-      *(_DWORD *)v5->file_4 = 0;
-      *(_DWORD *)&v5->file_4[4] = 0;
-      v5->line_C = 0;
+      allocEntry3->addr_0 = 0;
+      *(uint32_t *)allocEntry3->file_4 = 0;
+      *(uint32_t *)&allocEntry3->file_4[4] = 0;
+      allocEntry3->line_C = 0;
       return ReleaseMutex(v6);
     }
-    ++v2;
+    ++allocEntry;
     ++v1;
   }
-  while ( (int)v2 < (int)&NumHeaps );
-  v3 = g_Allocations;
+  while ( (int)allocEntry < (int)&NumHeaps );
+  allocEntry2 = g_Allocations;
   do
   {
-    if ( v3->addr_0 )
-      OSReport("addr[%p] file[%s] line[%d]\n", v3->addr_0, v3->file_4, v3->line_C);
-    ++v3;
+    if ( allocEntry2->addr_0 )
+      OSReport("addr[%p] file[%s] line[%d]\n", allocEntry2->addr_0, allocEntry2->file_4, allocEntry2->line_C);
+    ++allocEntry2;
   }
-  while ( (int)v3 < (int)&NumHeaps );
+  while ( (int)allocEntry2 < (int)&NumHeaps );
   OSReport(byte_7A5CF8, Block);
   free(Block);
   return ReleaseMutex(hHandle);
 }
 // 574691: variable 'v3' is possibly undefined
-// E6E5D0: using guessed type int NumHeaps;
 
 //======================================================================
 // ThreadPoolReset
@@ -553,9 +537,9 @@ int ThreadPoolReset()
 // name: UNKNOWN
 // called by: nobody found
 //======================================================================
-int __cdecl sub_5733B0(HANDLE *a1)
+int sub_5733B0(HANDLE *a1)
 {
-  int result; // eax
+  int result;
 
   result = 0;
   while ( (&ThreadPoolBegin)[result] )
@@ -576,9 +560,9 @@ int __cdecl sub_5733B0(HANDLE *a1)
 //======================================================================
 void ThreadPool_reapFinished_5733E0()
 {
-  HANDLE **v0; // edi
-  HANDLE *v1; // esi
-  DWORD ExitCode; // [esp+Ch] [ebp-4h] BYREF
+  HANDLE **v0;
+  HANDLE *v1;
+  DWORD ExitCode;
 
   v0 = &ThreadPoolBegin;
   do
@@ -595,7 +579,6 @@ void ThreadPool_reapFinished_5733E0()
   }
   while ( (int)v0 < (int)&ThreadPoolEnd );
 }
-// E6EEC0: using guessed type int ThreadPoolEnd;
 
 //======================================================================
 // MemAlloc
@@ -605,13 +588,13 @@ void ThreadPool_reapFinished_5733E0()
 //======================================================================
 HANDLE MemAlloc()
 {
-  void *v0; // esi
-  HANDLE hProc; // eax
-  HANDLE hThr; // eax
-  HANDLE hThr_; // eax
-  HANDLE result; // eax
-  HANDLE CurrentThread; // [esp-4h] [ebp-24h]
-  HANDLE CurrentProcess; // [esp+0h] [ebp-20h]
+  void *alignedMallocRet;
+  HANDLE hProc;
+  HANDLE hThr;
+  HANDLE hThr_;
+  HANDLE result;
+  HANDLE CurrentThread;
+  HANDLE CurrentProcess;
 
   InitializeCriticalSection(&stru_E6E65C);
   InitializeCriticalSection(&stru_E6E5D4);
@@ -619,10 +602,10 @@ HANDLE MemAlloc()
   InitializeCriticalSection(&GLock);
   InitializeCriticalSection(&stru_E6E690);
   OSReport("[mem] mem1=$%08x(%2.3f MB) mem2=$%08x(%2.3f MB)\n", 0x1D00000, 29.0, 0x3700000, 55.0);
-  v0 = _aligned_malloc(0x1D00000u, 0x20000u);
-  g_Mem1 = (int)v0;
+  alignedMallocRet = _aligned_malloc(0x1D00000u, 0x20000u);
+  g_Mem1 = (int)alignedMallocRet;
   g_Mem2 = _aligned_malloc(0x3700000u, 0x20000u);
-  memset(v0, 0, 0x1D00000u);
+  memset(alignedMallocRet, 0, 0x1D00000u);
   memset(g_Mem2, 0, 0x3700000u);
   g_OsMemLow = g_Mem1;
   g_OsMemHi = g_Mem1 + 0x1D00000;
@@ -656,15 +639,6 @@ HANDLE MemAlloc()
   hMutex = result;
   return result;
 }
-// E6E5F0: using guessed type int g_Mem1;
-// E6E5F8: using guessed type int g_OsMemLow;
-// E6E5FC: using guessed type int g_OsMemHi;
-// E6E600: using guessed type int g_Mem2Low;
-// E6E604: using guessed type int g_Mem2Hi;
-// E6E63C: using guessed type int dwOsThreadPtr;
-// E6E640: using guessed type int dword_E6E640;
-// E6E644: using guessed type int g_Event;
-// E6E654: using guessed type int g_LCMem;
 
 //======================================================================
 // OSAllocFromHeap
@@ -672,27 +646,27 @@ HANDLE MemAlloc()
 // 1.1.0 FO: 0x00573DF0 | RVA: 0x005749F0 | VA: 0x009749F0 | code: same
 // called by: mem_alloc
 //======================================================================
-_DWORD *__cdecl OSAllocFromHeap(int a1, int a2)
+uint32_t *OSAllocFromHeap(int a1, int a2)
 {
-  DWORD field_8; // esi
-  OSHEAP_ENTRY *v3; // edi
-  _DWORD *v4; // eax
-  signed int v5; // ecx
-  unsigned int v7; // edx
-  _DWORD *v8; // ecx
-  _DWORD *v9; // ecx
-  _DWORD *v10; // edx
-  _DWORD *field_C; // ecx
+  DWORD field;
+  OSHEAP_ENTRY *osheapEntry;
+  uint32_t *v4;
+  int v5;
+  uint32_t v7;
+  uint32_t *v8;
+  uint32_t *v9;
+  uint32_t *v10;
+  uint32_t *field2;
 
-  field_8 = HeapArray[a1].field_8;
-  v3 = &HeapArray[a1];
-  v4 = (_DWORD *)field_8;
+  field = HeapArray[a1].field_8;
+  osheapEntry = &HeapArray[a1];
+  v4 = (uint32_t *)field;
   v5 = (a2 + 0x3F) & 0xFFFFFFE0;
-  if ( !field_8 )
+  if ( !field )
     return 0;
   while ( v5 > v4[2] )
   {
-    v4 = (_DWORD *)v4[1];
+    v4 = (uint32_t *)v4[1];
     if ( !v4 )
       return 0;
   }
@@ -700,35 +674,35 @@ _DWORD *__cdecl OSAllocFromHeap(int a1, int a2)
   if ( v7 >= 0x40 )
   {
     v4[2] = v5;
-    v9 = (_DWORD *)((char *)v4 + v5);
+    v9 = (uint32_t *)((char *)v4 + v5);
     v9[2] = v7;
     *v9 = *v4;
-    v10 = (_DWORD *)v4[1];
+    v10 = (uint32_t *)v4[1];
     v9[1] = v10;
     if ( v10 )
       *v10 = v9;
     if ( *v9 )
-      *(_DWORD *)(*v9 + 4) = v9;
+      *(uint32_t *)(*v9 + 4) = v9;
     else
-      v3->field_8 = (DWORD)v9;
+      osheapEntry->field_8 = (DWORD)v9;
   }
   else
   {
-    v8 = (_DWORD *)v4[1];
+    v8 = (uint32_t *)v4[1];
     if ( v8 )
       *v8 = *v4;
     if ( *v4 )
-      *(_DWORD *)(*v4 + 4) = v4[1];
+      *(uint32_t *)(*v4 + 4) = v4[1];
     else
-      field_8 = v4[1];
-    v3->field_8 = field_8;
+      field = v4[1];
+    osheapEntry->field_8 = field;
   }
-  field_C = (_DWORD *)v3->field_C;
-  v4[1] = field_C;
+  field2 = (uint32_t *)osheapEntry->field_C;
+  v4[1] = field2;
   *v4 = 0;
-  if ( field_C )
-    *field_C = v4;
-  v3->field_C = (DWORD)v4;
+  if ( field2 )
+    *field2 = v4;
+  osheapEntry->field_C = (DWORD)v4;
   return v4 + 8;
 }
 
@@ -738,34 +712,34 @@ _DWORD *__cdecl OSAllocFromHeap(int a1, int a2)
 // 1.1.0 FO: 0x00573ED0 | RVA: 0x00574AD0 | VA: 0x00974AD0 | code: same
 // called by: Mem_free_h
 //======================================================================
-_DWORD *__cdecl OSFreeToHeap_0(int a1, int a2)
+uint32_t *OSFreeToHeap_0(int a1, int a2)
 {
-  _DWORD *v2; // eax
-  OSHEAP_ENTRY *v3; // esi
-  _DWORD *v4; // ecx
-  DWORD field_C; // edx
-  _DWORD *field_8; // edi
-  _DWORD *result; // eax
+  uint32_t *result2;
+  OSHEAP_ENTRY *osheapEntry;
+  uint32_t *v4;
+  DWORD field;
+  uint32_t *field2;
+  uint32_t *result;
 
-  v2 = (_DWORD *)(a2 - 0x20);
-  v3 = &HeapArray[a1];
-  v4 = *(_DWORD **)(a2 - 0x20 + 4);
-  field_C = v3->field_C;
+  result2 = (uint32_t *)(a2 - 0x20);
+  osheapEntry = &HeapArray[a1];
+  v4 = *(uint32_t **)(a2 - 0x20 + 4);
+  field = osheapEntry->field_C;
   if ( v4 )
-    *v4 = *v2;
-  if ( *v2 )
+    *v4 = *result2;
+  if ( *result2 )
   {
-    *(_DWORD *)(*v2 + 4) = v2[1];
-    field_8 = (_DWORD *)v3->field_8;
-    v3->field_C = field_C;
+    *(uint32_t *)(*result2 + 4) = result2[1];
+    field2 = (uint32_t *)osheapEntry->field_8;
+    osheapEntry->field_C = field;
   }
   else
   {
-    field_8 = (_DWORD *)v3->field_8;
-    v3->field_C = v2[1];
+    field2 = (uint32_t *)osheapEntry->field_8;
+    osheapEntry->field_C = result2[1];
   }
-  result = DLInsert(v2, field_8);
-  v3->field_8 = (DWORD)result;
+  result = DLInsert(result2, field2);
+  osheapEntry->field_8 = (DWORD)result;
   return result;
 }
 
@@ -788,21 +762,21 @@ int sub_5737C0()
 // 1.1.0 FO: 0x00573F80 | RVA: 0x00574B80 | VA: 0x00974B80 | code: same
 // called by: TaskSchedulerMain
 //======================================================================
-BOOL __cdecl OSResumeThreadFirst(_DWORD *a1)
+BOOL OSResumeThreadFirst(uint32_t *a1)
 {
-  OSCurrentThr *v2; // edi
-  BOOL result; // eax
-  void *v4; // esi
-  void *v5; // [esp-8h] [ebp-10h]
-  BOOL v6; // [esp+10h] [ebp+8h]
+  OSCurrentThr *oSCurrentThr;
+  BOOL result;
+  void *v4;
+  void *v5;
+  BOOL result2;
 
-  v2 = OSGetCurrentThread();
+  oSCurrentThr = OSGetCurrentThread();
   if ( !a1[8] )
     return 0;
   v5 = (void *)a1[0xF];
-  a1[0xB] = v2;
+  a1[0xB] = oSCurrentThr;
   result = SetEvent(v5);
-  v6 = result;
+  result2 = result;
   if ( result && !*a1 )
   {
     EnterCriticalSection(&ThreadPoolSection);
@@ -811,8 +785,8 @@ BOOL __cdecl OSResumeThreadFirst(_DWORD *a1)
     if ( v4 )
     {
       WaitForSingleObject(v4, 0xFFFFFFFF);
-      SetEvent((HANDLE)v2[1].a_4);
-      return v6;
+      SetEvent((HANDLE)oSCurrentThr[1].a_4);
+      return result2;
     }
     else
     {
@@ -829,33 +803,32 @@ BOOL __cdecl OSResumeThreadFirst(_DWORD *a1)
 // 1.1.0 FO: 0x00574020 | RVA: 0x00574C20 | VA: 0x00974C20 | code: same
 // called by: TaskChain, TaskExit, TaskSchedulerMain, TaskSleep, iTaskExit
 //======================================================================
-int __cdecl OSResumeThread(int a1)
+int OSResumeThread(int a1)
 {
-  OSCurrentThr *v1; // eax
-  int a_8; // esi
-  OSCurrentThr *v3; // edi
-  BOOL v4; // ebx
+  OSCurrentThr *oSCurrentThr;
+  int a_8;
+  OSCurrentThr *oSCurrentThr2;
+  BOOL setEventRet;
 
-  v1 = OSGetCurrentThread();
+  oSCurrentThr = OSGetCurrentThread();
   a_8 = a1;
-  v3 = v1;
+  oSCurrentThr2 = oSCurrentThr;
   if ( a1 == pParentThread )
-    a_8 = v1[1].a_8;
-  if ( !a_8 || !*(_DWORD *)(a_8 + 0x20) )
+    a_8 = oSCurrentThr[1].a_8;
+  if ( !a_8 || !*(uint32_t *)(a_8 + 0x20) )
     return 0;
-  v4 = SetEvent(*(HANDLE *)(a_8 + 0x3C));
-  if ( v4 && v3->a_0 >= *(_DWORD *)a_8 )
+  setEventRet = SetEvent(*(HANDLE *)(a_8 + 0x3C));
+  if ( setEventRet && oSCurrentThr2->a_0 >= *(uint32_t *)a_8 )
   {
-    if ( !*(_DWORD *)a_8 )
+    if ( !*(uint32_t *)a_8 )
     {
       WaitForSingleObject(*(HANDLE *)(a_8 + 0x20), 0xFFFFFFFF);
-      return -!v4;
+      return -!setEventRet;
     }
-    WaitForSingleObject((HANDLE)v3[1].a_4, 0xFFFFFFFF);
+    WaitForSingleObject((HANDLE)oSCurrentThr2[1].a_4, 0xFFFFFFFF);
   }
-  return -!v4;
+  return -!setEventRet;
 }
-// 867D20: using guessed type int pParentThread;
 
 //======================================================================
 // OSWakeupThread
@@ -863,37 +836,37 @@ int __cdecl OSResumeThread(int a1)
 // 1.1.0 FO: 0x005740B0 | RVA: 0x00574CB0 | VA: 0x00974CB0 | code: same
 // called by: TaskSchedulerMain
 //======================================================================
-OSCurrentThr *__cdecl OSWakeupThread(int a1)
+OSCurrentThr *OSWakeupThread(int a1)
 {
-  OSCurrentThr *v1; // ebx
-  OSCurrentThr *result; // eax
-  DWORD CurrentThreadId; // edi
-  OSCurrentThr *v4; // esi
-  OSCurrentThr *a_8; // edi
-  OSCurrentThr *i; // [esp+Ch] [ebp-4h]
+  OSCurrentThr *oSCurrentThr;
+  OSCurrentThr *result;
+  DWORD CurrentThreadId;
+  OSCurrentThr *oSCurrentThr2;
+  OSCurrentThr *a_8;
+  OSCurrentThr *i;
 
-  v1 = &OSCurrentThread;
+  oSCurrentThr = &OSCurrentThread;
   result = OSGetCurrentThread();
   for ( i = result; ; result = i )
   {
-    if ( v1->a_14 == a1 && v1->hCurrentThread_20 )
+    if ( oSCurrentThr->a_14 == a1 && oSCurrentThr->hCurrentThread_20 )
     {
-      v1->dwOsThreadPtr_2C = (DWORD)result;
+      oSCurrentThr->dwOsThreadPtr_2C = (DWORD)result;
       LOBYTE(result->a_28) = 1;
       CurrentThreadId = GetCurrentThreadId();
       WaitForSingleObject(hMutex, 0xFFFFFFFF);
-      v4 = &OSCurrentThread;
+      oSCurrentThr2 = &OSCurrentThread;
       do
       {
-        if ( v4->a_24 == CurrentThreadId && v4->hCurrentThread_20 )
+        if ( oSCurrentThr2->a_24 == CurrentThreadId && oSCurrentThr2->hCurrentThread_20 )
           break;
-        v4 = v4->pNext_34;
+        oSCurrentThr2 = oSCurrentThr2->pNext_34;
       }
-      while ( v4 );
+      while ( oSCurrentThr2 );
       result = (OSCurrentThr *)ReleaseMutex(hMutex);
-      a_8 = v1;
-      if ( v1 == (OSCurrentThr *)pParentThread )
-        a_8 = (OSCurrentThr *)v4[1].a_8;
+      a_8 = oSCurrentThr;
+      if ( oSCurrentThr == (OSCurrentThr *)pParentThread )
+        a_8 = (OSCurrentThr *)oSCurrentThr2[1].a_8;
       if ( a_8 )
       {
         if ( a_8->hCurrentThread_20 )
@@ -902,10 +875,10 @@ OSCurrentThr *__cdecl OSWakeupThread(int a1)
           if ( result )
           {
             result = (OSCurrentThr *)a_8->a_0;
-            if ( v4->a_0 >= a_8->a_0 )
+            if ( oSCurrentThr2->a_0 >= a_8->a_0 )
             {
               if ( result )
-                result = (OSCurrentThr *)WaitForSingleObject((HANDLE)v4[1].a_4, 0xFFFFFFFF);
+                result = (OSCurrentThr *)WaitForSingleObject((HANDLE)oSCurrentThr2[1].a_4, 0xFFFFFFFF);
               else
                 result = (OSCurrentThr *)WaitForSingleObject(a_8->hCurrentThread_20, 0xFFFFFFFF);
             }
@@ -913,13 +886,12 @@ OSCurrentThr *__cdecl OSWakeupThread(int a1)
         }
       }
     }
-    v1 = v1->pNext_34;
-    if ( !v1 )
+    oSCurrentThr = oSCurrentThr->pNext_34;
+    if ( !oSCurrentThr )
       break;
   }
   return result;
 }
-// 867D20: using guessed type int pParentThread;
 
 //======================================================================
 // CreateTimerThread
@@ -959,38 +931,38 @@ BOOL __cdecl CreateTimerThread(_DWORD *timerHandle, __int64 startTime, LONG lPer
 // 1.1.0 FO: 0x005742A0 | RVA: 0x00574EA0 | VA: 0x00974EA0 | code: same
 // called by: OSExitThread, OSSleepThread, OSThread_entry_573DB0, ThreadSleep
 //======================================================================
-void __cdecl __noreturn WaitThreadAndExit(DWORD dwExitCode, int a2)
+void WaitThreadAndExit(DWORD dwExitCode, int a2)
 {
-  OSCurrentThr *v2; // esi
-  DWORD a_0; // eax
-  OSCurrentThr *pNext_34; // ecx
-  DWORD dwOsThreadPtr_2C; // eax
-  DWORD dwThreadID_30; // eax
-  void *v7; // eax
-  int v8; // eax
-  int v9; // eax
+  OSCurrentThr *oSCurrentThr;
+  DWORD a_0;
+  OSCurrentThr *pNext;
+  DWORD dwOsThreadPtr2;
+  DWORD dwThreadID;
+  void *v7;
+  int v8;
+  int v9;
 
-  v2 = OSGetCurrentThread();
+  oSCurrentThr = OSGetCurrentThread();
   WaitForSingleObject(hMutex, 0xFFFFFFFF);
-  a_0 = v2[1].a_0;
-  pNext_34 = v2->pNext_34;
+  a_0 = oSCurrentThr[1].a_0;
+  pNext = oSCurrentThr->pNext_34;
   if ( a_0 )
-    *(_DWORD *)(a_0 + 0x34) = pNext_34;
-  if ( pNext_34 )
-    pNext_34[1].a_0 = a_0;
+    *(uint32_t *)(a_0 + 0x34) = pNext;
+  if ( pNext )
+    pNext[1].a_0 = a_0;
   ReleaseMutex(hMutex);
-  dwOsThreadPtr_2C = v2->dwOsThreadPtr_2C;
-  if ( dwOsThreadPtr_2C )
+  dwOsThreadPtr2 = oSCurrentThr->dwOsThreadPtr_2C;
+  if ( dwOsThreadPtr2 )
   {
-    *(_BYTE *)(dwOsThreadPtr_2C + 0x28) = 0;
-    v2->dwOsThreadPtr_2C = 0;
+    *(uint8_t *)(dwOsThreadPtr2 + 0x28) = 0;
+    oSCurrentThr->dwOsThreadPtr_2C = 0;
   }
   if ( a2 )
   {
-    dwThreadID_30 = v2->dwThreadID_30;
-    if ( dwThreadID_30 )
+    dwThreadID = oSCurrentThr->dwThreadID_30;
+    if ( dwThreadID )
     {
-      v7 = *(void **)(dwThreadID_30 + 0x3C);
+      v7 = *(void **)(dwThreadID + 0x3C);
       if ( v7 )
         SetEvent(v7);
     }
@@ -1006,7 +978,7 @@ void __cdecl __noreturn WaitThreadAndExit(DWORD dwExitCode, int a2)
     if ( ++v8 >= 0x1F4 )
       goto LABEL_17;
   }
-  (&ThreadPoolBegin)[v8] = (HANDLE *)v2->hCurrentThread_20;
+  (&ThreadPoolBegin)[v8] = (HANDLE *)oSCurrentThr->hCurrentThread_20;
 LABEL_17:
   v9 = 0;
   while ( (&ThreadPoolBegin)[v9] )
@@ -1014,9 +986,9 @@ LABEL_17:
     if ( ++v9 >= 0x1F4 )
       goto LABEL_22;
   }
-  (&ThreadPoolBegin)[v9] = (HANDLE *)v2[1].a_4;
+  (&ThreadPoolBegin)[v9] = (HANDLE *)oSCurrentThr[1].a_4;
 LABEL_22:
-  v2->hCurrentThread_20 = 0;
+  oSCurrentThr->hCurrentThread_20 = 0;
   LeaveCriticalSection(&ThreadPoolSection);
   ExitThread(dwExitCode);
 }
@@ -1085,7 +1057,7 @@ bool ResumeAllThreads()
 // 1.1.0 FO: 0x00574440 | RVA: 0x00575040 | VA: 0x00975040 | code: same
 // called by: TaskChain, TaskExit, iTaskExit
 //======================================================================
-void __cdecl __noreturn OSExitThread(int a1, int a2, int a3)
+void OSExitThread(int a1, int a2, int a3)
 {
   WaitThreadAndExit(0, 0);
 }
@@ -1096,14 +1068,14 @@ void __cdecl __noreturn OSExitThread(int a1, int a2, int a3)
 // 1.1.0 FO: 0x00574460 | RVA: 0x00575060 | VA: 0x00975060 | code: same
 // called by: TaskKill
 //======================================================================
-DWORD __cdecl OSCancelThread(int a1)
+DWORD OSCancelThread(int a1)
 {
-  OSCurrentThr *v1; // esi
+  OSCurrentThr *oSCurrentThr;
 
-  v1 = OSGetCurrentThread();
-  *(_DWORD *)(a1 + 0x30) = v1;
+  oSCurrentThr = OSGetCurrentThread();
+  *(uint32_t *)(a1 + 0x30) = oSCurrentThr;
   SetEvent(*(HANDLE *)(a1 + 0x3C));
-  return WaitForSingleObject((HANDLE)v1[1].a_4, 0xFFFFFFFF);
+  return WaitForSingleObject((HANDLE)oSCurrentThr[1].a_4, 0xFFFFFFFF);
 }
 
 //======================================================================
@@ -1112,13 +1084,13 @@ DWORD __cdecl OSCancelThread(int a1)
 // 1.1.0 FO: 0x005744A0 | RVA: 0x005750A0 | VA: 0x009750A0 | code: same
 // called by: CreateMainLoopThread, VIWaitForRetrace
 //======================================================================
-void __cdecl ThreadSleep(DWORD dwMilliseconds)
+void ThreadSleep(DWORD dwMilliseconds)
 {
-  OSCurrentThr *v1; // esi
+  OSCurrentThr *oSCurrentThr;
 
-  v1 = OSGetCurrentThread();
+  oSCurrentThr = OSGetCurrentThread();
   Sleep(dwMilliseconds);
-  if ( v1->dwThreadID_30 )
+  if ( oSCurrentThr->dwThreadID_30 )
     WaitThreadAndExit(0, 1);
 }
 
@@ -1128,22 +1100,22 @@ void __cdecl ThreadSleep(DWORD dwMilliseconds)
 // 1.1.0 FO: 0x005744E0 | RVA: 0x005750E0 | VA: 0x009750E0 | code: same
 // called by: TaskSleep
 //======================================================================
-DWORD __cdecl OSSleepThread(int a1)
+DWORD OSSleepThread(int a1)
 {
-  int *v1; // esi
-  int v2; // eax
-  DWORD result; // eax
-  bool v4; // zf
+  int *oSGetCurrentThreadRet;
+  int v2;
+  DWORD result;
+  bool flag;
 
-  v1 = OSGetCurrentThread();
-  v1[5] = a1;
-  v2 = v1[0xB];
+  oSGetCurrentThreadRet = OSGetCurrentThread();
+  oSGetCurrentThreadRet[5] = a1;
+  v2 = oSGetCurrentThreadRet[0xB];
   if ( v2 )
-    *(_BYTE *)(v2 + 0x28) = 0;
-  result = WaitForSingleObject((HANDLE)v1[0xF], 0xFFFFFFFF);
-  v4 = v1[0xC] == 0;
-  v1[5] = 0;
-  if ( !v4 )
+    *(uint8_t *)(v2 + 0x28) = 0;
+  result = WaitForSingleObject((HANDLE)oSGetCurrentThreadRet[0xF], 0xFFFFFFFF);
+  flag = oSGetCurrentThreadRet[0xC] == 0;
+  oSGetCurrentThreadRet[5] = 0;
+  if ( !flag )
     WaitThreadAndExit(0, 1);
   return result;
 }
@@ -1155,15 +1127,15 @@ DWORD __cdecl OSSleepThread(int a1)
 // name: LIKELY (was unnamed in the original listing)
 // address taken by: OSCreateThread
 //======================================================================
-void __cdecl __noreturn OSThread_entry_573DB0(int a1)
+void OSThread_entry_573DB0(int a1)
 {
-  void *v1; // [esp-8h] [ebp-Ch]
+  void *v1;
 
   v1 = *(void **)(a1 + 0x3C);
-  *(_DWORD *)(a1 + 0x44) = 1;
+  *(uint32_t *)(a1 + 0x44) = 1;
   WaitForSingleObject(v1, 0xFFFFFFFF);
-  (*(void (__cdecl **)(_DWORD))(a1 + 0x1C))(*(_DWORD *)(a1 + 0x18));
-  SetEvent(*(HANDLE *)(*(_DWORD *)(a1 + 0x2C) + 0x3C));
+  (*(void (__cdecl **)(uint32_t))(a1 + 0x1C))(*(uint32_t *)(a1 + 0x18));
+  SetEvent(*(HANDLE *)(*(uint32_t *)(a1 + 0x2C) + 0x3C));
   WaitThreadAndExit(0, 0);
 }
 
@@ -1173,50 +1145,50 @@ void __cdecl __noreturn OSThread_entry_573DB0(int a1)
 // 1.1.0 FO: 0x005745A0 | RVA: 0x005751A0 | VA: 0x009751A0 | code: same
 // called by: TaskSchedulerMain
 //======================================================================
-int __cdecl OSCreateThread(LPVOID lpParameter, int a2, int a3, int a4, SIZE_T dwStackSize, int a6)
+int OSCreateThread(LPVOID lpParameter, int a2, int a3, int a4, SIZE_T dwStackSize, int a6)
 {
-  SIZE_T v6; // eax
-  void *v7; // eax
-  int *v8; // eax
-  int *v9; // ecx
-  bool v10; // zf
+  SIZE_T dwStackSize2;
+  void *v7;
+  int *v8;
+  int *v9;
+  bool flag;
 
-  *((_DWORD *)lpParameter + 6) = a3;
-  *((_DWORD *)lpParameter + 7) = a2;
-  v6 = dwStackSize;
-  *((_DWORD *)lpParameter + 4) = 2 * ((dwStackSize + 0xFFFF) & 0xFFFF0000);
-  *((_DWORD *)lpParameter + 2) = a4;
-  *((_DWORD *)lpParameter + 3) = dwStackSize;
-  *(_DWORD *)lpParameter = a6;
-  *((_DWORD *)lpParameter + 5) = 0;
-  *((_BYTE *)lpParameter + 0x28) = 0;
-  *((_DWORD *)lpParameter + 0xB) = 0;
-  *((_DWORD *)lpParameter + 0xC) = 0;
+  *((uint32_t *)lpParameter + 6) = a3;
+  *((uint32_t *)lpParameter + 7) = a2;
+  dwStackSize2 = dwStackSize;
+  *((uint32_t *)lpParameter + 4) = 2 * ((dwStackSize + 0xFFFF) & 0xFFFF0000);
+  *((uint32_t *)lpParameter + 2) = a4;
+  *((uint32_t *)lpParameter + 3) = dwStackSize;
+  *(uint32_t *)lpParameter = a6;
+  *((uint32_t *)lpParameter + 5) = 0;
+  *((uint8_t *)lpParameter + 0x28) = 0;
+  *((uint32_t *)lpParameter + 0xB) = 0;
+  *((uint32_t *)lpParameter + 0xC) = 0;
   switch ( a6 )
   {
     case 0:
     case 0xE:
-      *((_DWORD *)lpParameter + 1) = 2;
+      *((uint32_t *)lpParameter + 1) = 2;
       break;
     case 0xF:
-      *((_DWORD *)lpParameter + 1) = 1;
+      *((uint32_t *)lpParameter + 1) = 1;
       break;
     case 0x10:
-      *((_DWORD *)lpParameter + 1) = 0;
+      *((uint32_t *)lpParameter + 1) = 0;
       break;
     default:
       OSReport(aOscreatethread, a6);
       break;
   }
-  *((_DWORD *)lpParameter + 0x11) = 0;
-  *((_DWORD *)lpParameter + 8) = CreateThread(0, v6, AudioThreadWorker, lpParameter, 4u, (LPDWORD)lpParameter + 9);
-  *((_DWORD *)lpParameter + 0xF) = CreateEventA(0, 0, 0, 0);
-  *((_DWORD *)lpParameter + 0x10) = OSGetCurrentThread();
-  v7 = (void *)*((_DWORD *)lpParameter + 8);
+  *((uint32_t *)lpParameter + 0x11) = 0;
+  *((uint32_t *)lpParameter + 8) = CreateThread(0, dwStackSize2, AudioThreadWorker, lpParameter, 4u, (LPDWORD)lpParameter + 9);
+  *((uint32_t *)lpParameter + 0xF) = CreateEventA(0, 0, 0, 0);
+  *((uint32_t *)lpParameter + 0x10) = OSGetCurrentThread();
+  v7 = (void *)*((uint32_t *)lpParameter + 8);
   if ( v7 == (void *)0xFFFFFFFF )
     return 0;
   SetThreadPriorityBoost(v7, 1);
-  SetThreadPriority(*((HANDLE *)lpParameter + 8), *((_DWORD *)lpParameter + 1));
+  SetThreadPriority(*((HANDLE *)lpParameter + 8), *((uint32_t *)lpParameter + 1));
   WaitForSingleObject(hMutex, 0xFFFFFFFF);
   v8 = &OSCurrentThread;
   if ( dwOsThreadPtr )
@@ -1225,21 +1197,19 @@ int __cdecl OSCreateThread(LPVOID lpParameter, int a2, int a3, int a4, SIZE_T dw
     do
     {
       v8 = (int *)*v9;
-      v10 = *(_DWORD *)(*v9 + 0x34) == 0;
+      flag = *(uint32_t *)(*v9 + 0x34) == 0;
       v9 = (int *)(*v9 + 0x34);
     }
-    while ( !v10 );
+    while ( !flag );
   }
   v8[0xD] = (int)lpParameter;
-  *((_DWORD *)lpParameter + 0xE) = v8;
-  *((_DWORD *)lpParameter + 0xD) = 0;
+  *((uint32_t *)lpParameter + 0xE) = v8;
+  *((uint32_t *)lpParameter + 0xD) = 0;
   ReleaseMutex(hMutex);
   ResumeThread(*((HANDLE *)lpParameter + 8));
   return 1;
 }
 // 57522D: variable 'v6' is possibly undefined
-// E6E608: using guessed type int dword_E6E608;
-// E6E63C: using guessed type int dwOsThreadPtr;
 
 //======================================================================
 // FALSE_575340
@@ -1259,7 +1229,7 @@ int FALSE_575340()
 // name: UNKNOWN
 // called by: nobody found
 //======================================================================
-float *__cdecl sub_573FD0(float *a1, float *a2, float *a3)
+float *sub_573FD0(float *a1, float *a2, float *a3)
 {
   *a3 = *a1 + *a2;
   a3[1] = a1[1] + a2[1];
@@ -1288,14 +1258,14 @@ double __cdecl sub_574010(float *a1, float *a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-void __cdecl QuatFromAxisAngle_maybe_574050(float *a1, float *a2)
+void QuatFromAxisAngle_maybe_574050(float *a1, float *a2)
 {
-  long double v3; // st7
-  float v4; // [esp+8h] [ebp-4h]
-  float v5; // [esp+8h] [ebp-4h]
-  float v6; // [esp+14h] [ebp+8h]
-  float v7; // [esp+14h] [ebp+8h]
-  float v8; // [esp+14h] [ebp+8h]
+  long double v3;
+  float v4;
+  float sinRet;
+  float v6;
+  float v7;
+  float cosRet;
 
   v6 = a1[1] * a1[1] + *a1 * *a1 + a1[2] * a1[2];
   v7 = sqrt(v6);
@@ -1303,15 +1273,15 @@ void __cdecl QuatFromAxisAngle_maybe_574050(float *a1, float *a2)
   v3 = v7;
   if ( v7 > 0.0000099999997 )
   {
-    v5 = sin(v3);
+    sinRet = sin(v3);
     v3 = v7;
-    v4 = v5 / v7;
+    v4 = sinRet / v7;
   }
   *a2 = *a1 * v4;
   a2[1] = v4 * a1[1];
   a2[2] = v4 * a1[2];
-  v8 = cos(v3);
-  a2[3] = v8;
+  cosRet = cos(v3);
+  a2[3] = cosRet;
 }
 
 //======================================================================
@@ -1343,7 +1313,7 @@ float *__cdecl QuaternionInverse(float *inputQuat, float *outputQuat)
 // 1.1.0 FO: 0x00574930 | RVA: 0x00575530 | VA: 0x00975530 | code: same
 // called by: MotionMoveCore
 //======================================================================
-float *__cdecl C_QUATSlerp_0(float *a1, float *a2, float *a3, float a4)
+float *C_QUATSlerp_0(float *a1, float *a2, float *a3, float a4)
 {
   *a3 = (*a2 - *a1) * a4 + *a1;
   a3[1] = (a2[1] - a1[1]) * a4 + a1[1];
@@ -1391,23 +1361,23 @@ float *__cdecl QuaternionToAxisAngle(float *quat, float *axisAngle)
 // 1.1.0 FO: 0x00574A30 | RVA: 0x00575630 | VA: 0x00975630 | code: same
 // called by: MotionHokan, MotionMove, cModel::matBlend, cObj12::move, obj00SetOya, obj18SetOya, obj1d_R1_Parent
 //======================================================================
-void __cdecl C_QUATMtx(Quaternion *r, const Mtx m)
+void C_QUATMtx(Quaternion *r, const Mtx m)
 {
-  double v2; // st7
-  double v3; // st7
-  int v4; // edi
-  int v5; // ebx
-  double v6; // st7
-  int v7; // eax
-  float v8; // [esp+Ch] [ebp-20h]
-  float v9; // [esp+Ch] [ebp-20h]
-  float v10; // [esp+Ch] [ebp-20h]
-  float v11; // [esp+Ch] [ebp-20h]
-  float v12; // [esp+Ch] [ebp-20h]
-  float v13; // [esp+Ch] [ebp-20h]
-  float v14; // [esp+Ch] [ebp-20h]
-  float v15[3]; // [esp+10h] [ebp-1Ch]
-  _DWORD v16[3]; // [esp+1Ch] [ebp-10h]
+  double v2;
+  double v3;
+  int v4;
+  int v5;
+  double v6;
+  int v7;
+  float v8;
+  float v9;
+  float v10;
+  float v11;
+  float v12;
+  float v13;
+  float v14;
+  float v15[3];
+  uint32_t v16[3];
 
   v2 = (*m)[0] + (float)(*m)[5];
   v16[0] = 1;
@@ -1456,13 +1426,13 @@ void __cdecl C_QUATMtx(Quaternion *r, const Mtx m)
 // 1.1.0 FO: 0x00574C40 | RVA: 0x00575840 | VA: 0x00975840 | code: same
 // called by: vectorMathOperation
 //======================================================================
-int *__cdecl Audio_Process_575840(float *a1, float *a2, float *a3)
+int *Audio_Process_575840(float *a1, float *a2, float *a3)
 {
-  float *v3; // edx
-  int *result; // eax
-  int v5; // edx
-  int v6; // ecx
-  _DWORD v7[4]; // [esp+4h] [ebp-14h] BYREF
+  float *v3;
+  int *result;
+  int v5;
+  int v6;
+  uint32_t v7[4];
 
   if ( a1 == a3 || (v3 = a3, a2 == a3) )
     v3 = (float *)v7;
@@ -1477,9 +1447,9 @@ int *__cdecl Audio_Process_575840(float *a1, float *a2, float *a3)
     result = (int *)v7[2];
     *a3 = *(float *)v7;
     v6 = v7[3];
-    *((_DWORD *)a3 + 1) = v5;
-    *((_DWORD *)a3 + 2) = result;
-    *((_DWORD *)a3 + 3) = v6;
+    *((uint32_t *)a3 + 1) = v5;
+    *((uint32_t *)a3 + 2) = result;
+    *((uint32_t *)a3 + 3) = v6;
   }
   return result;
 }
@@ -1491,11 +1461,11 @@ int *__cdecl Audio_Process_575840(float *a1, float *a2, float *a3)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-float *__cdecl QuatNormalize_maybe_5745C0(float *a1, float *a2)
+float *QuatNormalize_maybe_5745C0(float *a1, float *a2)
 {
-  float v4; // [esp+Ch] [ebp+8h]
-  float v5; // [esp+Ch] [ebp+8h]
-  float v6; // [esp+Ch] [ebp+8h]
+  float v4;
+  float v5;
+  float v6;
 
   v4 = a1[1] * a1[1] + *a1 * *a1 + a1[2] * a1[2] + a1[3] * a1[3];
   if ( v4 < 0.0000099999997 )
@@ -1524,12 +1494,12 @@ float *__cdecl QuatNormalize_maybe_5745C0(float *a1, float *a2)
 // 1.1.0 FO: 0x00574E00 | RVA: 0x00575A00 | VA: 0x00975A00 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl createQuaternionFromAxisAngle(float *a1, Vec *src, float a3)
+void createQuaternionFromAxisAngle(float *a1, Vec *src, float a3)
 {
-  float halfAngle; // [esp+4h] [ebp-18h]
-  float sinHalf; // [esp+8h] [ebp-14h]
-  float v5; // [esp+8h] [ebp-14h]
-  Vec unit; // [esp+Ch] [ebp-10h] BYREF
+  float halfAngle;
+  float sinHalf;
+  float cosRet;
+  Vec unit;
 
   PSVECNormalize(src, &unit);
   halfAngle = a3 * 0.5;
@@ -1537,8 +1507,8 @@ void __cdecl createQuaternionFromAxisAngle(float *a1, Vec *src, float a3)
   *a1 = unit.x * sinHalf;
   a1[1] = unit.y * sinHalf;
   a1[2] = sinHalf * unit.z;
-  v5 = cos(halfAngle);
-  a1[3] = v5;
+  cosRet = cos(halfAngle);
+  a1[3] = cosRet;
 }
 
 //======================================================================
@@ -1548,7 +1518,7 @@ void __cdecl createQuaternionFromAxisAngle(float *a1, Vec *src, float a3)
 // name: UNKNOWN
 // called by: nobody found
 //======================================================================
-float *__cdecl sub_574710(float *a1, float *a2, float a3)
+float *sub_574710(float *a1, float *a2, float a3)
 {
   *a2 = *a1 * a3;
   a2[1] = a1[1] * a3;
@@ -1563,24 +1533,24 @@ float *__cdecl sub_574710(float *a1, float *a2, float a3)
 // 1.1.0 FO: 0x00574EE0 | RVA: 0x00575AE0 | VA: 0x00975AE0 | code: same
 // called by: MotionHokan, MotionMove, cModel::matBlend, cObj12::move, call_C_QUATSlerp_574900, obj00SetOya, obj18SetOya, obj1d_R1_Parent
 //======================================================================
-void __cdecl C_QUATSlerp(Quaternion *p, Quaternion *q, Quaternion *r, float t)
+void C_QUATSlerp(Quaternion *p, Quaternion *q, Quaternion *r, float t)
 {
-  double v6; // st7
-  double v7; // st6
-  double v8; // st7
-  float v9; // [esp+8h] [ebp-8h]
-  float v10; // [esp+8h] [ebp-8h]
-  float v11; // [esp+8h] [ebp-8h]
-  float v12; // [esp+8h] [ebp-8h]
-  float v13; // [esp+Ch] [ebp-4h]
-  float pa; // [esp+18h] [ebp+8h]
-  float a1b; // [esp+18h] [ebp+8h]
-  float qa; // [esp+1Ch] [ebp+Ch]
-  float a2c; // [esp+1Ch] [ebp+Ch]
-  float a2a; // [esp+1Ch] [ebp+Ch]
-  float a2d; // [esp+1Ch] [ebp+Ch]
-  float a2e; // [esp+1Ch] [ebp+Ch]
-  float a2f; // [esp+1Ch] [ebp+Ch]
+  double v6;
+  double v7;
+  double v8;
+  float sinRet;
+  float v10;
+  float sinRet2;
+  float v12;
+  float v13;
+  float pa;
+  float a1b;
+  float qa;
+  float a2c;
+  float a2a;
+  float a2d;
+  float a2e;
+  float a2f;
 
   qa = p->x * q->x + p->y * q->y + p->z * q->z + p->w * q->w;
   v6 = 1.0;
@@ -1611,11 +1581,11 @@ void __cdecl C_QUATSlerp(Quaternion *p, Quaternion *q, Quaternion *r, float t)
   a2a = v6;
 LABEL_8:
   a2d = acos(a2a);
-  v9 = sin(a2d);
-  v13 = v9;
+  sinRet = sin(a2d);
+  v13 = sinRet;
   v10 = (1.0 - t) * a2d;
-  v11 = sin(v10);
-  v12 = v11 / v13;
+  sinRet2 = sin(v10);
+  v12 = sinRet2 / v13;
   a2e = a2d * t;
   a2f = sin(a2e);
   v8 = a2f / v13;
@@ -1634,11 +1604,11 @@ LABEL_10:
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-void __cdecl call_C_QUATSlerp_574900(Quaternion *p, Quaternion *a2, Quaternion *a3, Quaternion *q, Quaternion *a5, float t)
+void call_C_QUATSlerp_574900(Quaternion *p, Quaternion *a2, Quaternion *a3, Quaternion *q, Quaternion *a5, float t)
 {
-  Quaternion r; // [esp+4h] [ebp-20h] BYREF
-  Quaternion v7; // [esp+14h] [ebp-10h] BYREF
-  float v8; // [esp+40h] [ebp+1Ch]
+  Quaternion r;
+  Quaternion v7;
+  float v8;
 
   C_QUATSlerp(p, q, &r, t);
   C_QUATSlerp(a2, a3, &v7, t);
@@ -1653,7 +1623,7 @@ void __cdecl call_C_QUATSlerp_574900(Quaternion *p, Quaternion *a2, Quaternion *
 // name: UNKNOWN
 // called by: nobody found
 //======================================================================
-float *__cdecl sub_574990(float *a1, float *a2, float *a3)
+float *sub_574990(float *a1, float *a2, float *a3)
 {
   *a3 = *a1 - *a2;
   a3[1] = a1[1] - a2[1];
@@ -1668,9 +1638,9 @@ float *__cdecl sub_574990(float *a1, float *a2, float *a3)
 // 1.1.0 FO: 0x00575160 | RVA: 0x00575D60 | VA: 0x00975D60 | code: same
 // called by: nobody found
 //======================================================================
-int *__cdecl vectorMathOperation(float *a1, float *a2, float *a3)
+int *vectorMathOperation(float *a1, float *a2, float *a3)
 {
-  float tempVector[4]; // [esp+0h] [ebp-10h] BYREF
+  float tempVector[4];
 
   QuaternionInverse_xref(a2, tempVector);
   return Audio_Process_575840(tempVector, a1, a3);
@@ -1684,7 +1654,7 @@ int *__cdecl vectorMathOperation(float *a1, float *a2, float *a3)
 //======================================================================
 char GameLangId()
 {
-  char result; // al
+  char result;
 
   g_SteamLanguage = Steam_GameLanguage();
   switch ( g_SteamLanguage )
@@ -1713,7 +1683,6 @@ char GameLangId()
   }
   return result;
 }
-// E76D96: using guessed type char g_SteamLanguage;
 
 //======================================================================
 // Sound_Control_Function_575E20
@@ -1755,18 +1724,18 @@ char ReturnFalse()
 // 1.1.0 FO: 0x00575250 | RVA: 0x00575E50 | VA: 0x00975E50 | code: same
 // called by: AddForce, AreaGetInsidePos, AtBoxCapsuleCk3, AtSphereCapsuleCk, At_capsule_capsule_ck, At_em_sphere_rect_ck, At_em_sphere_sphere_ck, At_rect_rect_ck (+507 more)
 //======================================================================
-void __cdecl PSVECAdd(const Vec *a, const Vec *b, Vec *ab)
+void PSVECAdd(const Vec *a, const Vec *b, Vec *ab)
 {
-  Vec *v3; // ecx
-  char v4; // [esp+4h] [ebp-10h] BYREF
+  Vec *vec2;
+  char v4;
 
-  if ( a == ab || (v3 = ab, b == ab) )
-    v3 = (Vec *)&v4;
-  v3->x = a->x + b->x;
-  v3->y = a->y + b->y;
-  v3->z = a->z + b->z;
+  if ( a == ab || (vec2 = ab, b == ab) )
+    vec2 = (Vec *)&v4;
+  vec2->x = a->x + b->x;
+  vec2->y = a->y + b->y;
+  vec2->z = a->z + b->z;
   if ( a == ab || b == ab )
-    *ab = *v3;
+    *ab = *vec2;
 }
 
 //======================================================================
@@ -1775,18 +1744,18 @@ void __cdecl PSVECAdd(const Vec *a, const Vec *b, Vec *ab)
 // 1.1.0 FO: 0x005752D0 | RVA: 0x00575ED0 | VA: 0x00975ED0 | code: same
 // called by: AddForce, At_poly_line_ck2, C_MTXLookAt, Calc, CameraControl::r0_RailBehind, CameraQuasiFPS::calcBaseMatrix, CameraQuasiFPS::hitCheck, CameraSetOrientationRoll (+72 more)
 //======================================================================
-void __cdecl PSVECCrossProduct(const Vec *a, const Vec *b, Vec *axb)
+void PSVECCrossProduct(const Vec *a, const Vec *b, Vec *axb)
 {
-  Vec *v3; // esi
-  char v4; // [esp+4h] [ebp-10h] BYREF
+  Vec *vec2;
+  char v4;
 
-  if ( a == axb || (v3 = axb, b == axb) )
-    v3 = (Vec *)&v4;
-  v3->x = a->y * b->z - a->z * b->y;
-  v3->y = a->z * b->x - b->z * a->x;
-  v3->z = b->y * a->x - a->y * b->x;
+  if ( a == axb || (vec2 = axb, b == axb) )
+    vec2 = (Vec *)&v4;
+  vec2->x = a->y * b->z - a->z * b->y;
+  vec2->y = a->z * b->x - b->z * a->x;
+  vec2->z = b->y * a->x - a->y * b->x;
   if ( a == axb || b == axb )
-    *axb = *v3;
+    *axb = *vec2;
 }
 
 //======================================================================
@@ -1795,7 +1764,7 @@ void __cdecl PSVECCrossProduct(const Vec *a, const Vec *b, Vec *axb)
 // 1.1.0 FO: 0x00575370 | RVA: 0x00575F70 | VA: 0x00975F70 | code: same
 // called by: AddOtModelPosRadius, AddOtWorldPos, AddOtWorldPosRadius, At_capsule_capsule_ck, At_poly_line_ck2, CalcPlWepAimVecLimit, CameraControl::r0_RailBehind, DrawFootShadow (+60 more)
 //======================================================================
-float __cdecl PSVECDotProduct(const Vec *a, const Vec *b)
+float PSVECDotProduct(const Vec *a, const Vec *b)
 {
   return a->y * b->y + a->x * b->x + a->z * b->z;
 }
@@ -1806,9 +1775,9 @@ float __cdecl PSVECDotProduct(const Vec *a, const Vec *b)
 // 1.1.0 FO: 0x005753A0 | RVA: 0x00575FA0 | VA: 0x00975FA0 | code: same
 // called by: CalcPlWepAimVecLimit, CalcVel, CameraControl::r0_Free, CameraPushObject::move, CameraSetOrientationRoll, CameraSetOrientationZeroRoll, Cloth::calcSpeed, Cloth::collision (+78 more)
 //======================================================================
-float __cdecl PSVECMag(const Vec *v)
+float PSVECMag(const Vec *v)
 {
-  float v3; // [esp+8h] [ebp+8h]
+  float v3;
 
   v3 = v->y * v->y + v->x * v->x + v->z * v->z;
   return sqrt(v3);
@@ -1820,25 +1789,25 @@ float __cdecl PSVECMag(const Vec *v)
 // 1.1.0 FO: 0x005753E0 | RVA: 0x00575FE0 | VA: 0x00975FE0 | code: same
 // called by: AtBoxCapsuleCk3, AtGetNormal, AtSphereCapsuleCk, At_box_sphere_ck, At_em_sphere_sphere_ck, At_poly_sphere_ck2, C_MTXLookAt, C_VECReflect (+218 more)
 //======================================================================
-void __cdecl PSVECNormalize(const Vec *src, Vec *unit)
+void PSVECNormalize(const Vec *src, Vec *unit)
 {
-  Vec *v2; // edi
-  float v3; // [esp+Ch] [ebp-14h]
-  float v4; // [esp+Ch] [ebp-14h]
-  float v5; // [esp+Ch] [ebp-14h]
-  char v6; // [esp+10h] [ebp-10h] BYREF
+  Vec *vec2;
+  float v3;
+  float v4;
+  float v5;
+  char v6;
 
-  v2 = (Vec *)&v6;
+  vec2 = (Vec *)&v6;
   if ( src != unit )
-    v2 = unit;
+    vec2 = unit;
   v3 = src->y * src->y + src->x * src->x + src->z * src->z;
   v4 = sqrt(v3);
   v5 = 1.0 / v4;
-  v2->x = src->x * v5;
-  v2->y = src->y * v5;
-  v2->z = v5 * src->z;
+  vec2->x = src->x * v5;
+  vec2->y = src->y * v5;
+  vec2->z = v5 * src->z;
   if ( src == unit )
-    *unit = *v2;
+    *unit = *vec2;
 }
 
 //======================================================================
@@ -1847,23 +1816,23 @@ void __cdecl PSVECNormalize(const Vec *src, Vec *unit)
 // 1.1.0 FO: 0x005754A0 | RVA: 0x005760A0 | VA: 0x009760A0 | code: same
 // called by: Esp07_HitWall, cObj04::move, cObj05::move, cSubWep::bounce, emRock_R1_Throw, emRock_R1_Throw2, emWep_R1_BombThrow, emWep_R1_FlashThrow (+3 more)
 //======================================================================
-void __cdecl C_VECReflect(Vec *a1, const Vec *a2, Vec *a3)
+void C_VECReflect(Vec *vec2, const Vec *src2, Vec *vec3)
 {
-  Vec *p_unit; // esi
-  double y; // st7
-  double v5; // st5
-  double z; // st3
-  float v7; // [esp+Ch] [ebp-24h]
-  Vec unit; // [esp+14h] [ebp-1Ch] BYREF
-  Vec src; // [esp+20h] [ebp-10h] BYREF
+  Vec *p_unit;
+  double y;
+  double v5;
+  double z;
+  float v7;
+  Vec unit;
+  Vec src;
 
-  if ( a1 == a3 || (p_unit = a3, a2 == a3) )
+  if ( vec2 == vec3 || (p_unit = vec3, src2 == vec3) )
     p_unit = &unit;
-  src.x = -a1->x;
-  src.y = -a1->y;
-  src.z = -a1->z;
+  src.x = -vec2->x;
+  src.y = -vec2->y;
+  src.z = -vec2->z;
   PSVECNormalize(&src, &src);
-  PSVECNormalize(a2, &unit);
+  PSVECNormalize(src2, &unit);
   y = unit.y;
   v5 = src.y;
   z = unit.z;
@@ -1872,8 +1841,8 @@ void __cdecl C_VECReflect(Vec *a1, const Vec *a2, Vec *a3)
   p_unit->y = y * 2.0 * v7 - v5;
   p_unit->z = v7 * (2.0 * z) - src.z;
   PSVECNormalize(p_unit, p_unit);
-  if ( a1 == a3 || a2 == a3 )
-    *a3 = *p_unit;
+  if ( vec2 == vec3 || src2 == vec3 )
+    *vec3 = *p_unit;
 }
 
 //======================================================================
@@ -1882,19 +1851,19 @@ void __cdecl C_VECReflect(Vec *a1, const Vec *a2, Vec *a3)
 // 1.1.0 FO: 0x005755D0 | RVA: 0x005761D0 | VA: 0x009761D0 | code: same
 // called by: AreaGetInsidePos, AtBoxCapsuleCk3, AtSphereCapsuleCk, At_capsule_capsule_ck, At_em_sphere_rect_ck, At_em_sphere_sphere_ck, At_rect_rect_ck, Calc (+402 more)
 //======================================================================
-void __cdecl PSVECScale(const Vec *src, Vec *dst, float scale)
+void PSVECScale(const Vec *src, Vec *dst, float scale)
 {
-  Vec *v3; // eax
-  char v4; // [esp+0h] [ebp-10h] BYREF
+  Vec *vec2;
+  char v4;
 
-  v3 = (Vec *)&v4;
+  vec2 = (Vec *)&v4;
   if ( src != dst )
-    v3 = dst;
-  v3->x = src->x * scale;
-  v3->y = src->y * scale;
-  v3->z = scale * src->z;
+    vec2 = dst;
+  vec2->x = src->x * scale;
+  vec2->y = src->y * scale;
+  vec2->z = scale * src->z;
   if ( src == dst )
-    *dst = *v3;
+    *dst = *vec2;
 }
 
 //======================================================================
@@ -1903,11 +1872,11 @@ void __cdecl PSVECScale(const Vec *src, Vec *dst, float scale)
 // 1.1.0 FO: 0x00575650 | RVA: 0x00576250 | VA: 0x00976250 | code: same
 // called by: At_capsule_capsule_ck, DrawFootShadow, ObaLineHitChk, PSVECSquareDistance_Caller, SceAtNearDoorSearch, SceAtSearchLadder, SceCkFindPL, cLanternUnit::check (+9 more)
 //======================================================================
-float __cdecl PSVECSquareDistance(const Vec *a, const Vec *b)
+float PSVECSquareDistance(const Vec *a, const Vec *b)
 {
-  float v4; // [esp+0h] [ebp-Ch]
-  float v5; // [esp+4h] [ebp-8h]
-  float v6; // [esp+8h] [ebp-4h]
+  float v4;
+  float v5;
+  float v6;
 
   v4 = a->x - b->x;
   v5 = a->y - b->y;
@@ -1921,7 +1890,7 @@ float __cdecl PSVECSquareDistance(const Vec *a, const Vec *b)
 // 1.1.0 FO: 0x005756B0 | RVA: 0x005762B0 | VA: 0x009762B0 | code: same
 // called by: At_capsule_capsule_ck, ObaLineHitChk, VIEW::initPerspective
 //======================================================================
-float __cdecl PSVECSquareMag(const Vec *v)
+float PSVECSquareMag(const Vec *v)
 {
   return v->y * v->y + v->x * v->x + v->z * v->z;
 }
@@ -1932,18 +1901,18 @@ float __cdecl PSVECSquareMag(const Vec *v)
 // 1.1.0 FO: 0x005756E0 | RVA: 0x005762E0 | VA: 0x009762E0 | code: same
 // called by: AddForce, AreaGetInsidePos, AtBoxCapsuleCk3, AtSphereCapsuleCk, At_capsule_capsule_ck, At_em_sphere_rect_ck, At_em_sphere_sphere_ck, At_poly_line_ck2 (+391 more)
 //======================================================================
-void __cdecl PSVECSubtract(const Vec *a, const Vec *b, Vec *a_b)
+void PSVECSubtract(const Vec *a, const Vec *b, Vec *a_b)
 {
-  Vec *v3; // ecx
-  char v4; // [esp+4h] [ebp-10h] BYREF
+  Vec *vec2;
+  char v4;
 
-  if ( a == a_b || (v3 = a_b, b == a_b) )
-    v3 = (Vec *)&v4;
-  v3->x = a->x - b->x;
-  v3->y = a->y - b->y;
-  v3->z = a->z - b->z;
+  if ( a == a_b || (vec2 = a_b, b == a_b) )
+    vec2 = (Vec *)&v4;
+  vec2->x = a->x - b->x;
+  vec2->y = a->y - b->y;
+  vec2->z = a->z - b->z;
   if ( a == a_b || b == a_b )
-    *a_b = *v3;
+    *a_b = *vec2;
 }
 
 //======================================================================
@@ -1952,7 +1921,7 @@ void __cdecl PSVECSubtract(const Vec *a, const Vec *b, Vec *a_b)
 // 1.1.0 FO: 0x00575760 | RVA: 0x00576360 | VA: 0x00976360 | code: same
 // called by: At_box_sphere_ck, At_poly_line_ck, At_poly_point_rel, At_poly_sphere_ck2, At_surface_line_ck, At_surface_point_rel
 //======================================================================
-float __cdecl PSVECDotProduct_0(const Vec *a, const Vec *b)
+float PSVECDotProduct_0(const Vec *a, const Vec *b)
 {
   return a->y * b->y + a->x * b->x + a->z * b->z;
 }
@@ -1963,18 +1932,18 @@ float __cdecl PSVECDotProduct_0(const Vec *a, const Vec *b)
 // 1.1.0 FO: 0x00575790 | RVA: 0x00576390 | VA: 0x00976390 | code: same
 // called by: AtGetNormal, At_box_sphere_ck, At_poly_line_ck, At_poly_point_rel, Get_normal
 //======================================================================
-void __cdecl PSVECCrossProduct_0(const Vec *a, const Vec *b, Vec *axb)
+void PSVECCrossProduct_0(const Vec *a, const Vec *b, Vec *axb)
 {
-  Vec *v3; // esi
-  char v4; // [esp+4h] [ebp-10h] BYREF
+  Vec *vec2;
+  char v4;
 
-  if ( a == axb || (v3 = axb, b == axb) )
-    v3 = (Vec *)&v4;
-  v3->x = a->y * b->z - a->z * b->y;
-  v3->y = a->z * b->x - b->z * a->x;
-  v3->z = b->y * a->x - a->y * b->x;
+  if ( a == axb || (vec2 = axb, b == axb) )
+    vec2 = (Vec *)&v4;
+  vec2->x = a->y * b->z - a->z * b->y;
+  vec2->y = a->z * b->x - b->z * a->x;
+  vec2->z = b->y * a->x - a->y * b->x;
   if ( a == axb || b == axb )
-    *axb = *v3;
+    *axb = *vec2;
 }
 
 //======================================================================
@@ -1983,18 +1952,18 @@ void __cdecl PSVECCrossProduct_0(const Vec *a, const Vec *b, Vec *axb)
 // 1.1.0 FO: 0x00575830 | RVA: 0x00576430 | VA: 0x00976430 | code: same
 // called by: AtGetNormal, At_box_sphere_ck, At_capsule_sphere_ck, At_poly_line_ck, At_poly_point_rel, At_poly_sphere_ck2, At_sphere_sphere_ck, Get_normal (+2 more)
 //======================================================================
-void __cdecl PSVECSubtract_0(const Vec *a, const Vec *b, Vec *a_b)
+void PSVECSubtract_0(const Vec *a, const Vec *b, Vec *a_b)
 {
-  Vec *v3; // ecx
-  char v4; // [esp+4h] [ebp-10h] BYREF
+  Vec *vec2;
+  char v4;
 
-  if ( a == a_b || (v3 = a_b, b == a_b) )
-    v3 = (Vec *)&v4;
-  v3->x = a->x - b->x;
-  v3->y = a->y - b->y;
-  v3->z = a->z - b->z;
+  if ( a == a_b || (vec2 = a_b, b == a_b) )
+    vec2 = (Vec *)&v4;
+  vec2->x = a->x - b->x;
+  vec2->y = a->y - b->y;
+  vec2->z = a->z - b->z;
   if ( a == a_b || b == a_b )
-    *a_b = *v3;
+    *a_b = *vec2;
 }
 
 //======================================================================
@@ -2003,11 +1972,11 @@ void __cdecl PSVECSubtract_0(const Vec *a, const Vec *b, Vec *a_b)
 // 1.1.0 FO: 0x005758B0 | RVA: 0x005764B0 | VA: 0x009764B0 | code: same
 // called by: At_poly_sphere_ck2
 //======================================================================
-float __cdecl PSVECSquareDistance_0(const Vec *a, const Vec *b)
+float PSVECSquareDistance_0(const Vec *a, const Vec *b)
 {
-  float v4; // [esp+0h] [ebp-Ch]
-  float v5; // [esp+4h] [ebp-8h]
-  float v6; // [esp+8h] [ebp-4h]
+  float v4;
+  float v5;
+  float v6;
 
   v4 = a->x - b->x;
   v5 = a->y - b->y;
@@ -2021,18 +1990,18 @@ float __cdecl PSVECSquareDistance_0(const Vec *a, const Vec *b)
 // 1.1.0 FO: 0x00575910 | RVA: 0x00576510 | VA: 0x00976510 | code: same
 // called by: At_poly_sphere_ck2, At_surface_line_ck, InterVectorXYZ, cSatMgr::adjust, cSatMgr::wallAdjust, cSubChar::movePos
 //======================================================================
-void __cdecl PSVECAdd_0(const Vec *a, const Vec *b, Vec *ab)
+void PSVECAdd_0(const Vec *a, const Vec *b, Vec *ab)
 {
-  Vec *v3; // ecx
-  char v4; // [esp+4h] [ebp-10h] BYREF
+  Vec *vec2;
+  char v4;
 
-  if ( a == ab || (v3 = ab, b == ab) )
-    v3 = (Vec *)&v4;
-  v3->x = a->x + b->x;
-  v3->y = a->y + b->y;
-  v3->z = a->z + b->z;
+  if ( a == ab || (vec2 = ab, b == ab) )
+    vec2 = (Vec *)&v4;
+  vec2->x = a->x + b->x;
+  vec2->y = a->y + b->y;
+  vec2->z = a->z + b->z;
   if ( a == ab || b == ab )
-    *ab = *v3;
+    *ab = *vec2;
 }
 
 //======================================================================
@@ -2041,7 +2010,7 @@ void __cdecl PSVECAdd_0(const Vec *a, const Vec *b, Vec *ab)
 // 1.1.0 FO: 0x00575990 | RVA: 0x00576590 | VA: 0x00976590 | code: same
 // called by: At_poly_sphere_ck2
 //======================================================================
-float __cdecl PSVECSquareMag_0(const Vec *v)
+float PSVECSquareMag_0(const Vec *v)
 {
   return v->y * v->y + v->x * v->x + v->z * v->z;
 }
@@ -2052,19 +2021,19 @@ float __cdecl PSVECSquareMag_0(const Vec *v)
 // 1.1.0 FO: 0x005759C0 | RVA: 0x005765C0 | VA: 0x009765C0 | code: same
 // called by: At_poly_sphere_ck2, At_surface_line_ck, InterVectorXYZ
 //======================================================================
-void __cdecl PSVECScale_0(const Vec *src, Vec *dst, float scale)
+void PSVECScale_0(const Vec *src, Vec *dst, float scale)
 {
-  Vec *v3; // eax
-  char v4; // [esp+0h] [ebp-10h] BYREF
+  Vec *vec2;
+  char v4;
 
-  v3 = (Vec *)&v4;
+  vec2 = (Vec *)&v4;
   if ( src != dst )
-    v3 = dst;
-  v3->x = src->x * scale;
-  v3->y = src->y * scale;
-  v3->z = scale * src->z;
+    vec2 = dst;
+  vec2->x = src->x * scale;
+  vec2->y = src->y * scale;
+  vec2->z = scale * src->z;
   if ( src == dst )
-    *dst = *v3;
+    *dst = *vec2;
 }
 
 //======================================================================
@@ -2073,12 +2042,12 @@ void __cdecl PSVECScale_0(const Vec *src, Vec *dst, float scale)
 // 1.1.0 FO: 0x00575A40 | RVA: 0x00576640 | VA: 0x00976640 | code: same
 // called by: CameraControl::r0_RailBehind, CameraMove, CameraQuasiFPS::hitCheck, SelfShadowSetup, VIEW::containCircleTrigger, VIEW::containPointTrigger, VIEW::containSphereTrigger, VIEW::initPerspective (+16 more)
 //======================================================================
-float __cdecl PSVECDistance(const Vec *a, const Vec *b)
+float PSVECDistance(const Vec *a, const Vec *b)
 {
-  float v4; // [esp+0h] [ebp-Ch]
-  float v5; // [esp+4h] [ebp-8h]
-  float v6; // [esp+8h] [ebp-4h]
-  float v7; // [esp+14h] [ebp+8h]
+  float v4;
+  float v5;
+  float v6;
+  float v7;
 
   v4 = a->x - b->x;
   v5 = a->y - b->y;
@@ -2097,7 +2066,6 @@ int callVSyncCallback_mb()
 {
   return g_VsyncCallback(0);
 }
-// E76DCC: using guessed type int (__cdecl *g_VsyncCallback)(_DWORD);
 
 //======================================================================
 // setVSyncCallback
@@ -2105,11 +2073,10 @@ int callVSyncCallback_mb()
 // 1.1.0 FO: 0x00575AC0 | RVA: 0x005766C0 | VA: 0x009766C0 | code: same
 // called by: restartVSyncTimer_252A70, systemStartInit
 //======================================================================
-void __cdecl setVSyncCallback(int (__cdecl *a1)(_DWORD))
+void setVSyncCallback(int (*a1)(uint32_t))
 {
   g_VsyncCallback = a1;
 }
-// E76DCC: using guessed type int (__cdecl *g_VsyncCallback)(_DWORD);
 
 //======================================================================
 // VIWaitForRetrace
@@ -2117,22 +2084,22 @@ void __cdecl setVSyncCallback(int (__cdecl *a1)(_DWORD))
 // 1.1.0 FO: 0x00575AE0 | RVA: 0x005766E0 | VA: 0x009766E0 | code: same
 // called by: Render_init, WiiMenuReturn, WinMain, cCard::errorDisp, checkHardReset, systemHardReset_maybe, systemQuitCheck_unused, systemSoftReset (+1 more)
 //======================================================================
-void __cdecl VIWaitForRetrace()
+void VIWaitForRetrace()
 {
-  DWORD v0; // edi
-  unsigned int v1; // ecx
-  double v2; // st7
-  double v3; // st5
-  double v4; // rt0
-  double v5; // rt1
-  double v6; // st5
-  double v7; // st7
-  double v8; // st5
-  DWORD v9; // esi
+  DWORD oSGetTickRet;
+  uint32_t v1;
+  double v2;
+  double v3;
+  double v4;
+  double v5;
+  double v6;
+  double v7;
+  double v8;
+  DWORD dwMilliseconds;
 
-  v0 = OSGetTick();
-  v1 = v0 - dword_E76DDC;
-  v2 = (double)(v0 - dword_E76DDC) - 16.683349609375;
+  oSGetTickRet = OSGetTick();
+  v1 = oSGetTickRet - dword_E76DDC;
+  v2 = (double)(oSGetTickRet - dword_E76DDC) - 16.683349609375;
   v3 = 0.0;
   if ( v2 > 0.0 )
   {
@@ -2141,7 +2108,7 @@ void __cdecl VIWaitForRetrace()
       v5 = v3;
       v6 = v2;
       v7 = v5;
-      v1 = (__int64)v6;
+      v1 = (int64_t)v6;
       v8 = (double)v1 - 16.683349609375;
       if ( v8 <= v5 )
         break;
@@ -2150,11 +2117,10 @@ void __cdecl VIWaitForRetrace()
       v2 = v4;
     }
   }
-  v9 = (__int64)(16.683349609375 - (double)v1);
-  ThreadSleep(v9);
-  dword_E76DDC = v0 + v9;
+  dwMilliseconds = (int64_t)(16.683349609375 - (double)v1);
+  ThreadSleep(dwMilliseconds);
+  dword_E76DDC = oSGetTickRet + dwMilliseconds;
 }
-// E76DDC: using guessed type int dword_E76DDC;
 
 //======================================================================
 // removed_release_func
@@ -2173,7 +2139,7 @@ int removed_release_func()
 // 1.1.0 FO: 0x00575C20 | RVA: 0x00576820 | VA: 0x00976820 | code: same
 // called by: Render_before
 //======================================================================
-uint32_t __cdecl VIGetNextField()
+uint32_t VIGetNextField()
 {
   return 0;
 }
@@ -2184,7 +2150,7 @@ uint32_t __cdecl VIGetNextField()
 // 1.1.0 FO: 0x00575C40 | RVA: 0x00576840 | VA: 0x00976840 | code: same
 // called by: SetTvMode
 //======================================================================
-uint32_t __cdecl VIGetTvFormat()
+uint32_t VIGetTvFormat()
 {
   return 0;
 }
@@ -2205,10 +2171,11 @@ int FALSE_576850()
 // FO: 0x005748C0 | RVA: 0x005754C0 | VA: 0x009754C0 | address: VERIFIED
 // 1.1.0 FO: 0x00575C60 | RVA: 0x00576860 | VA: 0x00976860 | code: same
 // called by: j_j_GX_VIConfigure_Impl
+// call: void __usercall GX_ResetInternalScalarsForShadows_mb_Impl(int a1@<ebp>, int a2@<esi>)
 //======================================================================
-void __usercall GX_ResetInternalScalarsForShadows_mb_Impl(int a1@<ebp>, int a2@<esi>)
+void GX_ResetInternalScalarsForShadows_mb_Impl(int a1, int a2)
 {
-  double v2; // st6
+  double v2;
 
   dword_82CF8C = 0;
   g_InternalWidthScale_backup = g_InternalWidthScale;
@@ -2220,25 +2187,15 @@ void __usercall GX_ResetInternalScalarsForShadows_mb_Impl(int a1@<ebp>, int a2@<
   g_InternalHeightScaleFull = v2 / g_InternalHeight;
   GX_SetViewportAndScissor(a1, a2);
 }
-// 82CF84: using guessed type float g_InternalLetterboxHeight;
-// 82CF8C: using guessed type int dword_82CF8C;
-// E76D9C: using guessed type float g_InternalHeight;
-// E76DA0: using guessed type float g_rateHeight_cur;
-// E76DA4: using guessed type float g_InternalHeightScaleFull;
-// E76DA8: using guessed type float g_InternalWidthScale;
-// E76DAC: using guessed type float g_ViewportHeightScale;
-// E76DB0: using guessed type float g_InternalWidthScale_backup;
-// E76DB8: using guessed type float g_ViewportHeightScale_backup;
-// E76DBC: using guessed type float g_InternalHeightScaleFull_backup;
-// E76DC0: using guessed type float flt_E76DC0;
 
 //======================================================================
 // GX_RestoreInternalScalars_mb_Impl
 // FO: 0x00574940 | RVA: 0x00575540 | VA: 0x00975540 | address: VERIFIED
 // 1.1.0 FO: 0x00575CE0 | RVA: 0x005768E0 | VA: 0x009768E0 | code: same
 // called by: j_j_GX_VIConfigure_Impl
+// call: void __usercall GX_RestoreInternalScalars_mb_Impl(int a1@<ebp>, int a2@<esi>)
 //======================================================================
-void __usercall GX_RestoreInternalScalars_mb_Impl(int a1@<ebp>, int a2@<esi>)
+void GX_RestoreInternalScalars_mb_Impl(int a1, int a2)
 {
   dword_82CF8C = 1;
   g_InternalWidthScale = g_InternalWidthScale_backup;
@@ -2246,13 +2203,6 @@ void __usercall GX_RestoreInternalScalars_mb_Impl(int a1@<ebp>, int a2@<esi>)
   g_InternalHeightScaleFull = g_InternalHeightScaleFull_backup;
   GX_SetViewportAndScissor(a1, a2);
 }
-// 82CF8C: using guessed type int dword_82CF8C;
-// E76DA4: using guessed type float g_InternalHeightScaleFull;
-// E76DA8: using guessed type float g_InternalWidthScale;
-// E76DAC: using guessed type float g_ViewportHeightScale;
-// E76DB0: using guessed type float g_InternalWidthScale_backup;
-// E76DB8: using guessed type float g_ViewportHeightScale_backup;
-// E76DBC: using guessed type float g_InternalHeightScaleFull_backup;
 
 //======================================================================
 // Set_Viewport_Height_Scale_Backup
@@ -2261,11 +2211,10 @@ void __usercall GX_RestoreInternalScalars_mb_Impl(int a1@<ebp>, int a2@<esi>)
 // name: LIKELY (was unnamed in the original listing)
 // called by: wrap_Set_Viewport_Height_Scale_Backup_553C40
 //======================================================================
-void __cdecl Set_Viewport_Height_Scale_Backup(float a1)
+void Set_Viewport_Height_Scale_Backup(float a1)
 {
   g_ViewportHeightScale_backup = a1;
 }
-// E76DB8: using guessed type float g_ViewportHeightScale_backup;
 
 //======================================================================
 // SetViewportHeightScale
@@ -2273,11 +2222,10 @@ void __cdecl Set_Viewport_Height_Scale_Backup(float a1)
 // 1.1.0 FO: 0x00575D40 | RVA: 0x00576940 | VA: 0x00976940 | code: same
 // called by: wrap_SetViewportHeightScale_553C60
 //======================================================================
-void __cdecl SetViewportHeightScale(float scale)
+void SetViewportHeightScale(float scale)
 {
   g_ViewportHeightScale = scale;
 }
-// E76DAC: using guessed type float g_ViewportHeightScale;
 
 //======================================================================
 // GX_VIConfigure_Impl
@@ -2285,42 +2233,29 @@ void __cdecl SetViewportHeightScale(float scale)
 // 1.1.0 FO: 0x00575D60 | RVA: 0x00576960 | VA: 0x00976960 | code: same
 // called by: j_j_GX_VIConfigure_Impl
 //======================================================================
-void __cdecl GX_VIConfigure_Impl(uint16_t internal_width, uint16_t internal_height)
+void GX_VIConfigure_Impl(uint16_t internal_width, uint16_t internal_height)
 {
-  double v2; // st5
-  double v3; // st7
-  float real_width; // [esp+0h] [ebp-8h]
+  double internal_width2;
+  double internal_height2;
+  float real_width;
 
-  real_width = (float)(unsigned int)dwBackBufferWidth;
-  v2 = (double)internal_width;
-  v3 = (double)internal_height;
+  real_width = (float)(uint32_t)dwBackBufferWidth;
+  internal_width2 = (double)internal_width;
+  internal_height2 = (double)internal_height;
   if ( g_InternalResRelated_Always1 )           // never gets changed?
   {
-    g_InternalWidthScale = real_width / v2;
-    g_rateHeight = 720.0 / (v3 - (g_InternalLetterboxHeight + g_InternalLetterboxHeight)) * (real_width / 1280.0);
-    g_InternalHeightScaleFull = (double)(unsigned int)dwBackBufferHeight / v3;
+    g_InternalWidthScale = real_width / internal_width2;
+    g_rateHeight = 720.0 / (internal_height2 - (g_InternalLetterboxHeight + g_InternalLetterboxHeight)) * (real_width / 1280.0);
+    g_InternalHeightScaleFull = (double)(uint32_t)dwBackBufferHeight / internal_height2;
     g_ViewportHeightScale = g_rateHeight;
   }
   else                                          // the following code is never ran
   {
-    g_InternalWidthScale_backup = real_width / v2;
-    g_rateHeight_backup = 720.0 / (v3 - (g_InternalLetterboxHeight + g_InternalLetterboxHeight)) * (real_width / 1280.0);
-    g_InternalHeightScaleFull_backup = (double)(unsigned int)dwBackBufferHeight / v3;
+    g_InternalWidthScale_backup = real_width / internal_width2;
+    g_rateHeight_backup = 720.0 / (internal_height2 - (g_InternalLetterboxHeight + g_InternalLetterboxHeight)) * (real_width / 1280.0);
+    g_InternalHeightScaleFull_backup = (double)(uint32_t)dwBackBufferHeight / internal_height2;
     g_ViewportHeightScale_backup = g_rateHeight_backup;
   }
   g_InternalHeight = (float)internal_height;
 }
-// 82CF84: using guessed type float g_InternalLetterboxHeight;
-// 82CF88: using guessed type int g_InternalResRelated_Always1;
-// CBDD3C: using guessed type float g_rateHeight;
-// CED9F0: using guessed type int dwBackBufferWidth;
-// CEDA98: using guessed type int dwBackBufferHeight;
-// E76D9C: using guessed type float g_InternalHeight;
-// E76DA4: using guessed type float g_InternalHeightScaleFull;
-// E76DA8: using guessed type float g_InternalWidthScale;
-// E76DAC: using guessed type float g_ViewportHeightScale;
-// E76DB0: using guessed type float g_InternalWidthScale_backup;
-// E76DB4: using guessed type float g_rateHeight_backup;
-// E76DB8: using guessed type float g_ViewportHeightScale_backup;
-// E76DBC: using guessed type float g_InternalHeightScaleFull_backup;
 

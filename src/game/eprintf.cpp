@@ -22,10 +22,10 @@ float flt_8572A4; // weak | EXE VA 0x00C53A24 (1.1.0: 0x00C572A4) VERIFIED
 // 1.1.0 FO: 0x001E4850 | RVA: 0x001E5450 | VA: 0x005E5450 | code: same
 // called by: FlagEdit_move
 //======================================================================
-uint32_t __cdecl BtoX(uint8_t b)
+uint32_t BtoX(uint8_t b)
 {
-  uint32_t result; // eax
-  int i; // edx
+  uint32_t result;
+  int i;
 
   result = 0;
   for ( i = 7; i >= 0; --i )
@@ -39,7 +39,7 @@ uint32_t __cdecl BtoX(uint8_t b)
 // 1.1.0 FO: 0x001E4880 | RVA: 0x001E5480 | VA: 0x005E5480 | code: same
 // called by: nobody found
 //======================================================================
-int __cdecl EprintfSetCurrentNo(int no)
+int EprintfSetCurrentNo(int no)
 {
   return Moji.CurrentNo;
 }
@@ -50,7 +50,7 @@ int __cdecl EprintfSetCurrentNo(int no)
 // 1.1.0 FO: 0x001E4890 | RVA: 0x001E5490 | VA: 0x005E5490 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl EprintfSetEnv(int x, int y, u8 c, int p, uint32_t prio)
+void EprintfSetEnv(int x, int y, u8 c, int p, uint32_t prio)
 {
   Moji.Moji_pos_x = x;
   Moji.Moji_pos_y = y;
@@ -65,21 +65,22 @@ void __cdecl EprintfSetEnv(int x, int y, u8 c, int p, uint32_t prio)
 // 1.1.0 FO: 0x001E48E0 | RVA: 0x001E54E0 | VA: 0x005E54E0 | code: same
 // GameCube name: Sp_char_ck
 // called by: nobody found
+// call: uint8_t __usercall sp_char_ck@<al>(uint8_t chara@<al>)
 //======================================================================
-uint8_t __usercall sp_char_ck@<al>(uint8_t chara@<al>)
+uint8_t sp_char_ck(uint8_t chara)
 {
   switch ( chara )
   {
-    case 1u:
+    case 1:
       chara = 0x7D;
       break;
-    case 2u:
+    case 2:
       chara = 0x60;
       break;
-    case 3u:
+    case 3:
       chara = 0x7C;
       break;
-    case 4u:
+    case 4:
       chara = 0x7B;
       break;
     default:
@@ -94,41 +95,41 @@ uint8_t __usercall sp_char_ck@<al>(uint8_t chara@<al>)
 // 1.1.0 FO: 0x001E4920 | RVA: 0x001E5520 | VA: 0x005E5520 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl EprintfBufferClear()
+void EprintfBufferClear()
 {
   memset(mess_ptr_buff, 0, 0xC00u);
   mess_keep_ptr = (int)mess_keep_buffer;
 }
-// 85729C: using guessed type int mess_keep_ptr;
 
 //======================================================================
 // EprintfBuffering
 // FO: 0x001E4820 | RVA: 0x001E5420 | VA: 0x005E5420 | address: VERIFIED
 // 1.1.0 FO: 0x001E4950 | RVA: 0x001E5550 | VA: 0x005E5550 | code: same
 // called by: nobody found
+// call: uint8_t *__usercall EprintfBuffering@<eax>(char *a1@<edx>, char a2, char a3)
 //======================================================================
-_BYTE *__usercall EprintfBuffering@<eax>(char *a1@<edx>, char a2, char a3)
+uint8_t *EprintfBuffering(char *a1, char a2, char a3)
 {
-  _BYTE *result; // eax
-  int v4; // ecx
-  char v5; // cl
-  _BYTE *v6; // eax
-  char *v7; // edx
+  uint8_t *result;
+  int v4;
+  char v5;
+  uint8_t *v6;
+  char *v7;
 
-  result = (_BYTE *)mess_keep_ptr;
-  if ( mess_keep_ptr < (unsigned int)mess_keep_buffer + 0x3FC0 )
+  result = (uint8_t *)mess_keep_ptr;
+  if ( mess_keep_ptr < (uint32_t)mess_keep_buffer + 0x3FC0 )
   {
     v4 = 0;
-    while ( *((_DWORD *)mess_ptr_buff + v4) )
+    while ( *((uint32_t *)mess_ptr_buff + v4) )
     {
       if ( ++v4 >= 0x300 )
         return result;
     }
-    *((_DWORD *)mess_ptr_buff + v4) = mess_keep_ptr;
+    *((uint32_t *)mess_ptr_buff + v4) = mess_keep_ptr;
     if ( result )
     {
-      *(_WORD *)result = Moji.Moji_pos_x;
-      *((_WORD *)result + 1) = Moji.Moji_pos_y;
+      *(uint16_t *)result = Moji.Moji_pos_x;
+      *((uint16_t *)result + 1) = Moji.Moji_pos_y;
       result[4] = Moji.Moji_color;
       result[5] = a2;
       result[6] = a3;
@@ -140,7 +141,7 @@ _BYTE *__usercall EprintfBuffering@<eax>(char *a1@<edx>, char a2, char a3)
         do
         {
           *v6 = v5;
-          v5 = (v6++)[(_DWORD)v7 + 1];
+          v5 = (v6++)[(uint32_t)v7 + 1];
         }
         while ( v5 );
       }
@@ -151,48 +152,48 @@ _BYTE *__usercall EprintfBuffering@<eax>(char *a1@<edx>, char a2, char a3)
   }
   return result;
 }
-// 85729C: using guessed type int mess_keep_ptr;
 
 //======================================================================
 // font_draw
 // FO: 0x001E48E0 | RVA: 0x001E54E0 | VA: 0x005E54E0 | address: VERIFIED
 // 1.1.0 FO: 0x001E4A10 | RVA: 0x001E5610 | VA: 0x005E5610 | code: same
 // called by: EprintfDrawing
+// call: void __usercall font_draw(uint8_t *a1@<eax>, int a2, s16 y, s16 x, s16 z, int16_t a6, int16_t a7)
 //======================================================================
-void __usercall font_draw(unsigned __int8 *a1@<eax>, int a2, s16 y, s16 x, s16 z, __int16 a6, __int16 a7)
+void font_draw(uint8_t *a1, int a2, s16 y, s16 x, s16 z, int16_t a6, int16_t a7)
 {
-  unsigned __int8 v7; // al
-  int v8; // eax
-  int v9; // esi
-  s16 v10; // di
-  u8 b; // [esp+4h] [ebp-10h]
-  s16 t[2]; // [esp+8h] [ebp-Ch]
-  u8 r; // [esp+Ch] [ebp-8h]
-  u8 g; // [esp+10h] [ebp-4h]
+  uint8_t v7;
+  int v8;
+  int v9;
+  s16 v10;
+  u8 b;
+  s16 t[2];
+  u8 r;
+  u8 g;
 
   v7 = *a1;
   if ( v7 != 0x20 && v7 )
   {
     switch ( v7 )
     {
-      case 1u:
+      case 1:
         v7 = 0x7D;
         break;
-      case 2u:
+      case 2:
         v7 = 0x60;
         break;
-      case 3u:
+      case 3:
         v7 = 0x7C;
         break;
-      case 4u:
+      case 4:
         v7 = 0x7B;
         break;
       default:
         break;
     }
     v8 = v7 - 0x20;
-    v9 = *((_DWORD *)&a + a2);
-    *(_DWORD *)t = 0x10 * ((v8 >> 5) & 7);
+    v9 = *((uint32_t *)&a + a2);
+    *(uint32_t *)t = 0x10 * ((v8 >> 5) & 7);
     v10 = 8 * (v8 & 0x1F);
     b = BYTE1(v9);
     g = BYTE2(v9);
@@ -226,25 +227,25 @@ void __usercall font_draw(unsigned __int8 *a1@<eax>, int a2, s16 y, s16 x, s16 z
 // 1.1.0 FO: 0x001E4C00 | RVA: 0x001E5800 | VA: 0x005E5800 | code: same
 // called by: EprintfFlush
 //======================================================================
-void __cdecl EprintfDrawing()
+void EprintfDrawing()
 {
-  double v0; // st7
-  int v1; // eax
-  unsigned __int16 *v2; // esi
-  int v3; // edi
-  __int16 v4; // ax
-  s16 v5; // bx
-  unsigned __int8 *v6; // esi
-  unsigned __int8 v7; // cl
-  unsigned __int16 v8; // [esp+18h] [ebp-ECh]
-  int v9; // [esp+20h] [ebp-E4h]
-  int v10; // [esp+24h] [ebp-E0h]
-  __int16 v11; // [esp+28h] [ebp-DCh]
-  unsigned __int8 v12; // [esp+2Fh] [ebp-D5h]
-  float m[4][4]; // [esp+30h] [ebp-D4h] BYREF
-  float src[3][4]; // [esp+70h] [ebp-94h] BYREF
-  float xPose[3][4]; // [esp+A0h] [ebp-64h] BYREF
-  float v16[3][4]; // [esp+D0h] [ebp-34h] BYREF
+  double v0;
+  int v1;
+  uint16_t *v2;
+  int v3;
+  int16_t v4;
+  s16 v5;
+  uint8_t *v6;
+  uint8_t v7;
+  uint16_t v8;
+  int v9;
+  int v10;
+  int16_t v11;
+  uint8_t v12;
+  float m[4][4];
+  float src[3][4];
+  float xPose[3][4];
+  float v16[3][4];
 
   if ( eprintf_init )
   {
@@ -282,15 +283,15 @@ void __cdecl EprintfDrawing()
       v10 = 0;
       do
       {
-        v2 = *(unsigned __int16 **)((char *)mess_ptr_buff + v1);
+        v2 = *(uint16_t **)((char *)mess_ptr_buff + v1);
         if ( !v2 )
           break;
         v3 = *v2;
-        v12 = *((_BYTE *)v2 + 4);
-        v4 = *((unsigned __int8 *)v2 + 6);
-        v9 = *((unsigned __int8 *)v2 + 5);
+        v12 = *((uint8_t *)v2 + 4);
+        v4 = *((uint8_t *)v2 + 6);
+        v9 = *((uint8_t *)v2 + 5);
         v5 = v2[1];
-        v6 = (unsigned __int8 *)v2 + 7;
+        v6 = (uint8_t *)v2 + 7;
         v11 = v4;
         v8 = v3;
         if ( (pSys->flags_CONFIG_0[0] & CFG_WIDE_MODE) != 0 )
@@ -327,8 +328,6 @@ void __cdecl EprintfDrawing()
     }
   }
 }
-// 802378: using guessed type float flt_802378;
-// 857238: using guessed type GXTexObj fontTexObj;
 
 //======================================================================
 // EprintfFlush
@@ -336,13 +335,12 @@ void __cdecl EprintfDrawing()
 // 1.1.0 FO: 0x001E4FA0 | RVA: 0x001E5BA0 | VA: 0x005E5BA0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl EprintfFlush()
+void EprintfFlush()
 {
   EprintfDrawing();
   memset(mess_ptr_buff, 0, 0xC00u);
   mess_keep_ptr = (int)mess_keep_buffer;
 }
-// 85729C: using guessed type int mess_keep_ptr;
 
 //======================================================================
 // EprintfInit
@@ -350,25 +348,25 @@ void __cdecl EprintfFlush()
 // 1.1.0 FO: 0x001E4FD0 | RVA: 0x001E5BD0 | VA: 0x005E5BD0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl EprintfInit()
+void EprintfInit()
 {
-  int v0; // eax
-  unsigned __int16 *v1; // esi
-  uint32_t addr; // [esp+10h] [ebp-1Ch] BYREF
-  float yS; // [esp+14h] [ebp-18h]
-  char fname[16]; // [esp+18h] [ebp-14h] BYREF
+  int dvdReadNRet;
+  uint16_t *v1;
+  uint32_t addr;
+  float yS;
+  char fname[16];
 
   strcpy(fname, "etc/moji8.tpl");
   eprintf_init = 0;
-  v0 = DvdReadN(fname, 0, 0, 0, 0, 3u);
-  if ( cDvd::ReadCheck(&Dvd, v0, 0, 0, &addr) >= 0 )
+  dvdReadNRet = DvdReadN(fname, 0, 0, 0, 0, 3u);
+  if ( cDvd::ReadCheck(&Dvd, dvdReadNRet, 0, 0, &addr) >= 0 )
   {
-    v1 = (unsigned __int16 *)(addr + 0x14);
+    v1 = (uint16_t *)(addr + 0x14);
     GXInitTexObj_0(
       &fontTexObj,
-      (void *)(addr + *(_DWORD *)(addr + 0x1C)),
-      *(_WORD *)(addr + 0x16),
-      *(_WORD *)(addr + 0x14),
+      (void *)(addr + *(uint32_t *)(addr + 0x1C)),
+      *(uint16_t *)(addr + 0x16),
+      *(uint16_t *)(addr + 0x14),
       *(GXTexFmt *)(addr + 0x18),
       *(GXTexWrapMode *)(addr + 0x20),
       *(GXTexWrapMode *)(addr + 0x24),
@@ -380,7 +378,6 @@ void __cdecl EprintfInit()
     eprintf_init = 1;
   }
 }
-// 857238: using guessed type GXTexObj fontTexObj;
 
 //======================================================================
 // eprintf_main_nullsub
@@ -400,7 +397,7 @@ void eprintf_main_nullsub()
 // 1.1.0 FO: 0x001E5160 | RVA: 0x001E5D60 | VA: 0x005E5D60 | code: same
 // called by: GameTask, R004Main, R222Main, R332ExecCrane, R354ExecCrane, cFileList::disp, cLog::disp, cLog::dispLineNum (+1 more)
 //======================================================================
-void __cdecl eprintf(int x, int y, u8 c, int p, char *s)
+void eprintf(int x, int y, u8 c, int p, char *s)
 {
   if ( eprintf_init )
   {
@@ -418,7 +415,7 @@ void __cdecl eprintf(int x, int y, u8 c, int p, char *s)
 // 1.1.0 FO: 0x001E51D0 | RVA: 0x001E5DD0 | VA: 0x005E5DD0 | code: same
 // called by: ScePlanterUse, sce_msg_set
 //======================================================================
-void __cdecl eprintf2(int dx, int dy, int x, int y, u8 c, int p, char *s)
+void eprintf2(int dx, int dy, int x, int y, u8 c, int p, char *s)
 {
   if ( eprintf_init )
   {
@@ -441,6 +438,4 @@ void dynInit_flt_8572A4_plusPi_6FCEB0()
 {
   flt_8572A4 = flt_802360 + 3.141592741012573;
 }
-// 802360: using guessed type float flt_802360;
-// 8572A4: using guessed type float flt_8572A4;
 

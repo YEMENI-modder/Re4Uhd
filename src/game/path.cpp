@@ -16,39 +16,39 @@ float flt_8666C8; // weak | EXE VA 0x00C62E48 (1.1.0: 0x00C666C8) VERIFIED
 // 1.1.0 FO: 0x00270F80 | RVA: 0x00271B80 | VA: 0x00671B80 | code: same
 // called by: Esp06GetPathPos, espgen02_Update
 //======================================================================
-BOOL __cdecl PathHasWeight(PATH_HEADER *pPdat)
+BOOL PathHasWeight(PATH_HEADER *pPdat)
 {
-  int nVer_0; // edi
-  int v2; // edx
-  int weight_num_1F; // ebx
-  int v4; // esi
-  PATH_UNIT *data_4; // eax
-  unsigned int v6; // ecx
-  PATH_HEADER *pPdata; // [esp+18h] [ebp+8h]
+  int nVer;
+  int v2;
+  int weight_num;
+  int v4;
+  PATH_UNIT *data2;
+  uint32_t v6;
+  PATH_HEADER *pPdata;
 
-  nVer_0 = pPdat->nVer_0;
+  nVer = pPdat->nVer_0;
   v2 = 0;
-  weight_num_1F = 0;
+  weight_num = 0;
   v4 = 0;
-  data_4 = pPdat->data_4;
+  data2 = pPdat->data_4;
   pPdata = 0;
-  if ( nVer_0 >= 2 )
+  if ( nVer >= 2 )
   {
-    v6 = ((unsigned int)(nVer_0 - 2) >> 1) + 1;
+    v6 = ((uint32_t)(nVer - 2) >> 1) + 1;
     pPdata = (PATH_HEADER *)(2 * v6);
     do
     {
-      v2 += data_4->weight_num_1F;
-      v4 += data_4[1].weight_num_1F;
-      data_4 += 2;
+      v2 += data2->weight_num_1F;
+      v4 += data2[1].weight_num_1F;
+      data2 += 2;
       --v6;
     }
     while ( v6 );
-    weight_num_1F = 0;
+    weight_num = 0;
   }
-  if ( (int)pPdata < nVer_0 )
-    weight_num_1F = data_4->weight_num_1F;
-  return weight_num_1F + v4 + v2 != 0;
+  if ( (int)pPdata < nVer )
+    weight_num = data2->weight_num_1F;
+  return weight_num + v4 + v2 != 0;
 }
 
 //======================================================================
@@ -57,7 +57,7 @@ BOOL __cdecl PathHasWeight(PATH_HEADER *pPdat)
 // 1.1.0 FO: 0x00271000 | RVA: 0x00271C00 | VA: 0x00671C00 | code: same
 // called by: cEsp06::SetFreeWork, cObj03::init, cPl0e::setRail, esp06_CommonMove, espgen02_Update
 //======================================================================
-float __cdecl PathGetLength(PATH_HEADER *pPdat)
+float PathGetLength(PATH_HEADER *pPdat)
 {
   return *((float *)pPdat + 0xA * pPdat->nVer_0 - 3);
 }
@@ -68,20 +68,20 @@ float __cdecl PathGetLength(PATH_HEADER *pPdat)
 // 1.1.0 FO: 0x00271020 | RVA: 0x00271C20 | VA: 0x00671C20 | code: same
 // called by: Esp06GetPathPos, espgen02_Update
 //======================================================================
-BOOL __cdecl PathGetPos(PATH_HEADER *pPdat, float dist, uint16_t *pPntNo, Vec *pPos)
+BOOL PathGetPos(PATH_HEADER *pPdat, float dist, uint16_t *pPntNo, Vec *pPos)
 {
-  double v4; // st7
-  PATH_UNIT *v5; // ecx
-  int v6; // edi
-  int v7; // ebx
-  double v8; // st4
-  const Vec *p_pos_0; // esi
-  float v11; // [esp+14h] [ebp-14h]
-  float scale; // [esp+14h] [ebp-14h]
-  Vec b; // [esp+18h] [ebp-10h] BYREF
+  double dist2;
+  PATH_UNIT *pathUnit;
+  int v6;
+  int v7;
+  double v8;
+  const Vec *p_pos;
+  float v11;
+  float scale;
+  Vec b;
 
-  v4 = dist;
-  if ( *((float *)pPdat + 0xA * pPdat->nVer_0 - 3) <= (double)dist || v4 < 0.0 )
+  dist2 = dist;
+  if ( *((float *)pPdat + 0xA * pPdat->nVer_0 - 3) <= (double)dist || dist2 < 0.0 )
   {
     pPos->z = 0.0;
     pPos->y = 0.0;
@@ -90,8 +90,8 @@ BOOL __cdecl PathGetPos(PATH_HEADER *pPdat, float dist, uint16_t *pPntNo, Vec *p
   }
   else
   {
-    v5 = &pPdat->data_4[*pPntNo];
-    if ( pPdat->data_4[*pPntNo].Length_18 > v4 )
+    pathUnit = &pPdat->data_4[*pPntNo];
+    if ( pPdat->data_4[*pPntNo].Length_18 > dist2 )
       v6 = 0xFFFFFFFF;
     else
       v6 = 1;
@@ -100,16 +100,16 @@ BOOL __cdecl PathGetPos(PATH_HEADER *pPdat, float dist, uint16_t *pPntNo, Vec *p
     do
     {
       *pPntNo += v6;
-      v8 = v5[v7 / 0x28u].Length_18 * v11;
-      v5 = (PATH_UNIT *)((char *)v5 + v7);
+      v8 = pathUnit[v7 / 0x28u].Length_18 * v11;
+      pathUnit = (PATH_UNIT *)((char *)pathUnit + v7);
     }
-    while ( v8 < v11 * v4 );
+    while ( v8 < v11 * dist2 );
     *pPntNo -= v6;
-    p_pos_0 = &v5[v7 / 0xFFFFFFD8].pos_0;
-    scale = (v4 - v5[v7 / 0xFFFFFFD8].Length_18) / (v5->Length_18 - v5[v7 / 0xFFFFFFD8].Length_18);
-    PSVECSubtract(&v5->pos_0, &v5[v7 / 0xFFFFFFD8].pos_0, &b);
+    p_pos = &pathUnit[v7 / 0xFFFFFFD8].pos_0;
+    scale = (dist2 - pathUnit[v7 / 0xFFFFFFD8].Length_18) / (pathUnit->Length_18 - pathUnit[v7 / 0xFFFFFFD8].Length_18);
+    PSVECSubtract(&pathUnit->pos_0, &pathUnit[v7 / 0xFFFFFFD8].pos_0, &b);
     PSVECScale(&b, &b, scale);
-    PSVECAdd(p_pos_0, &b, pPos);
+    PSVECAdd(p_pos, &b, pPos);
     return 1;
   }
 }
@@ -119,18 +119,19 @@ BOOL __cdecl PathGetPos(PATH_HEADER *pPdat, float dist, uint16_t *pPntNo, Vec *p
 // FO: 0x00270F00 | RVA: 0x00271B00 | VA: 0x00671B00 | address: VERIFIED
 // 1.1.0 FO: 0x00271180 | RVA: 0x00271D80 | VA: 0x00671D80 | code: same
 // called by: PathGetMatEm, PathGetPosEm
+// call: void __usercall PathGetVtxMat(Mtx pMat, cModel *pMod, PATH_UNIT *pPunit@<edi>)
 //======================================================================
-void __usercall PathGetVtxMat(Mtx pMat, cModel *pMod, PATH_UNIT *pPunit@<edi>)
+void PathGetVtxMat(Mtx pMat, cModel *pMod, PATH_UNIT *pPunit)
 {
-  int v3; // esi
-  uint8_t v4; // al
-  float *PartsPtr; // eax
-  int weight_num_1F; // ecx
-  double v7; // st7
-  float v8; // [esp+8h] [ebp-70h]
-  float v9; // [esp+10h] [ebp-68h]
-  Mtx a; // [esp+14h] [ebp-64h] BYREF
-  Mtx b; // [esp+44h] [ebp-34h] BYREF
+  int v3;
+  uint8_t weight_id;
+  float *PartsPtr;
+  int weight_num;
+  double v7;
+  float v8;
+  float v9;
+  Mtx a;
+  Mtx b;
 
   bzero(a, 0x30u);
   bzero(b, 0x30u);
@@ -140,14 +141,14 @@ void __usercall PathGetVtxMat(Mtx pMat, cModel *pMod, PATH_UNIT *pPunit@<edi>)
   {
     while ( 1 )
     {
-      v4 = pPunit->weight_id_1C[v3];
-      if ( v4 > pMod->nParts_102 )
+      weight_id = pPunit->weight_id_1C[v3];
+      if ( weight_id > pMod->nParts_102 )
         break;
-      PartsPtr = (float *)cModel::getPartsPtr(pMod, v4);
-      weight_num_1F = pPunit->weight_num_1F;
+      PartsPtr = (float *)cModel::getPartsPtr(pMod, weight_id);
+      weight_num = pPunit->weight_num_1F;
       v9 = (double)pPunit->weight_rate_20[v3] * 0.009999999776482582;
       v7 = v8;
-      if ( v3 == weight_num_1F - 1 )
+      if ( v3 == weight_num - 1 )
         v9 = 1.0 - v7;
       v8 = v7 + v9;
       a[0][0] = PartsPtr[3] * v9 + a[0][0];
@@ -175,7 +176,7 @@ void __usercall PathGetVtxMat(Mtx pMat, cModel *pMod, PATH_UNIT *pPunit@<edi>)
       b[2][1] = PartsPtr[0x47] * v9 + b[2][1];
       b[2][2] = PartsPtr[0x48] * v9 + b[2][2];
       b[2][3] = v9 * PartsPtr[0x49] + b[2][3];
-      if ( v3 >= weight_num_1F )
+      if ( v3 >= weight_num )
         goto LABEL_6;
     }
     PSMTXIdentity(pMat);
@@ -194,100 +195,100 @@ LABEL_6:
 // 1.1.0 FO: 0x00271440 | RVA: 0x00272040 | VA: 0x00672040 | code: same
 // called by: CardID::move, CardID::up_down, CardID::wait, IDSystem::set, itemFrameMove, sscrn_item_out_init
 //======================================================================
-bool __cdecl FuncPathParametrize(FUNC_PATH_PTR *pPath, B_SPLINE_3_PTR *pB)
+bool FuncPathParametrize(FUNC_PATH_PTR *pPath, B_SPLINE_3_PTR *pB)
 {
-  int Order_0; // ecx
-  int nPoint_4; // eax
-  void *v6; // ebx
-  float *v7; // edi
-  float *v8; // ebx
-  float *v9; // edi
-  float *p_y; // eax
-  float *v11; // ecx
-  int v12; // ebx
-  int v13; // eax
-  float *v14; // ecx
-  double v15; // st7
-  int v16; // eax
-  float *v17; // ecx
-  double v18; // st7
-  int v19; // eax
-  float *v20; // ecx
-  double v21; // st7
-  float t; // [esp+0h] [ebp-2Ch]
-  float *v_src; // [esp+18h] [ebp-14h]
-  float *m_inv; // [esp+1Ch] [ebp-10h]
-  float *v25; // [esp+20h] [ebp-Ch]
-  int v26; // [esp+24h] [ebp-8h]
-  int i; // [esp+24h] [ebp-8h]
-  void *pAddr; // [esp+28h] [ebp-4h]
-  void *Src; // [esp+38h] [ebp+Ch]
+  int Order;
+  int nPoint;
+  void *memAllocRet;
+  float *memAllocRet2;
+  float *memAllocRet3;
+  float *memAllocRet4;
+  float *p_y;
+  float *v11;
+  int v12;
+  int v13;
+  float *alpha;
+  double v15;
+  int v16;
+  float *v17;
+  double v18;
+  int v19;
+  float *v20;
+  double v21;
+  float t;
+  float *v_src;
+  float *m_inv;
+  float *memAllocRet5;
+  int v26;
+  int i;
+  void *pAddr;
+  void *Src;
 
   pB->nPoint_4 = pPath->nPoint_7;
-  Order_0 = pPath->Order_0;
-  nPoint_4 = pB->nPoint_4;
-  pB->Order_0 = Order_0;
-  if ( Order_0 > nPoint_4 - 1 )
-    pB->Order_0 = nPoint_4 - 1;
-  if ( nPoint_4 <= 1 )
+  Order = pPath->Order_0;
+  nPoint = pB->nPoint_4;
+  pB->Order_0 = Order;
+  if ( Order > nPoint - 1 )
+    pB->Order_0 = nPoint - 1;
+  if ( nPoint <= 1 )
     return 1;
-  v6 = mem_alloc(4 * nPoint_4 * nPoint_4, 0, 0, 1, 0xDu);
-  Src = v6;
-  if ( !v6 )
+  memAllocRet = mem_alloc(4 * nPoint * nPoint, 0, 0, 1, 0xDu);
+  Src = memAllocRet;
+  if ( !memAllocRet )
     return 0;
-  v7 = (float *)mem_alloc(4 * pB->nPoint_4 * pB->nPoint_4, 0, 0, 1, 0xDu);
-  m_inv = v7;
-  if ( !v7 )
+  memAllocRet2 = (float *)mem_alloc(4 * pB->nPoint_4 * pB->nPoint_4, 0, 0, 1, 0xDu);
+  m_inv = memAllocRet2;
+  if ( !memAllocRet2 )
   {
-    Mem_free(v6);
+    Mem_free(memAllocRet);
     return 0;
   }
   pAddr = mem_alloc(4 * pB->nPoint_4, 0, 0, 1, 0xDu);
   if ( !pAddr )
   {
-    Mem_free(v6);
-    Mem_free(v7);
+    Mem_free(memAllocRet);
+    Mem_free(memAllocRet2);
     return 0;
   }
-  v8 = (float *)mem_alloc(4 * pB->nPoint_4, 0, 0, 1, 0xDu);
-  v_src = v8;
-  if ( !v8 )
+  memAllocRet3 = (float *)mem_alloc(4 * pB->nPoint_4, 0, 0, 1, 0xDu);
+  v_src = memAllocRet3;
+  if ( !memAllocRet3 )
   {
     Mem_free(Src);
-    Mem_free(v7);
+    Mem_free(memAllocRet2);
     Mem_free(pAddr);
     return 0;
   }
-  v25 = (float *)mem_alloc(4 * pB->nPoint_4, 0, 0, 1, 0xDu);
-  if ( !v25 )
+  memAllocRet5 = (float *)mem_alloc(4 * pB->nPoint_4, 0, 0, 1, 0xDu);
+  if ( !memAllocRet5 )
   {
     Mem_free(Src);
-    Mem_free(v7);
+    Mem_free(memAllocRet2);
     Mem_free(pAddr);
-    Mem_free(v8);
+    Mem_free(memAllocRet3);
     return 0;
   }
-  v9 = (float *)mem_alloc(4 * pB->nPoint_4, 0, 0, 1, 0xDu);
-  if ( !v9 )
+  memAllocRet4 = (float *)mem_alloc(4 * pB->nPoint_4, 0, 0, 1, 0xDu);
+  if ( !memAllocRet4 )
   {
     Mem_free(Src);
     Mem_free(m_inv);
     Mem_free(pAddr);
-    Mem_free(v8);
-    Mem_free(v25);
+    Mem_free(memAllocRet3);
+    Mem_free(memAllocRet5);
     return 0;
   }
   v26 = 0;
   if ( pB->nPoint_4 > 0 )
   {
     p_y = &pPath->Point_8[0].y;
-    v11 = v8;
+    v11 = memAllocRet3;
     do
     {
-      *(float *)((char *)v11 + (_BYTE *)pAddr - (_BYTE *)v8) = p_y[0xFFFFFFFF];
+      *(float *)((char *)v11 + (uint8_t *)pAddr - (uint8_t *)memAllocRet3) = p_y[-1];
       *v11 = *p_y;
       p_y += 3;
-      *(float *)((char *)++v11 + (char *)v25 - (char *)v8 - 4) = p_y[0xFFFFFFFE];
+      *(float *)((char *)++v11 + (char *)memAllocRet5 - (char *)memAllocRet3 - 4) = p_y[-2];
       ++v26;
     }
     while ( v26 < pB->nPoint_4 );
@@ -301,40 +302,40 @@ bool __cdecl FuncPathParametrize(FUNC_PATH_PTR *pPath, B_SPLINE_3_PTR *pB)
   }
   if ( 0.0 == MtxNNInverse(pB->nPoint_4, (float *)Src, m_inv) )
     return 0;
-  MtxNNMultVecSR(pB->nPoint_4, pB->nPoint_4, m_inv, (float *)pAddr, v9);
+  MtxNNMultVecSR(pB->nPoint_4, pB->nPoint_4, m_inv, (float *)pAddr, memAllocRet4);
   v13 = 0;
   if ( pB->nPoint_4 > 0 )
   {
-    v14 = pB->alpha_8[0];
+    alpha = pB->alpha_8[0];
     do
     {
-      v15 = v9[v13++];
-      *v14 = v15;
-      v14 += 3;
+      v15 = memAllocRet4[v13++];
+      *alpha = v15;
+      alpha += 3;
     }
     while ( v13 < pB->nPoint_4 );
   }
-  MtxNNMultVecSR(pB->nPoint_4, pB->nPoint_4, m_inv, v_src, v9);
+  MtxNNMultVecSR(pB->nPoint_4, pB->nPoint_4, m_inv, v_src, memAllocRet4);
   v16 = 0;
   if ( pB->nPoint_4 > 0 )
   {
     v17 = &pB->alpha_8[0][1];
     do
     {
-      v18 = v9[v16++];
+      v18 = memAllocRet4[v16++];
       *v17 = v18;
       v17 += 3;
     }
     while ( v16 < pB->nPoint_4 );
   }
-  MtxNNMultVecSR(pB->nPoint_4, pB->nPoint_4, m_inv, v25, v9);
+  MtxNNMultVecSR(pB->nPoint_4, pB->nPoint_4, m_inv, memAllocRet5, memAllocRet4);
   v19 = 0;
   if ( pB->nPoint_4 > 0 )
   {
     v20 = &pB->alpha_8[0][2];
     do
     {
-      v21 = v9[v19++];
+      v21 = memAllocRet4[v19++];
       *v20 = v21;
       v20 += 3;
     }
@@ -344,8 +345,8 @@ bool __cdecl FuncPathParametrize(FUNC_PATH_PTR *pPath, B_SPLINE_3_PTR *pB)
   Mem_free(m_inv);
   Mem_free(pAddr);
   Mem_free(v_src);
-  Mem_free(v25);
-  Mem_free(v9);
+  Mem_free(memAllocRet5);
+  Mem_free(memAllocRet4);
   return 1;
 }
 
@@ -355,16 +356,16 @@ bool __cdecl FuncPathParametrize(FUNC_PATH_PTR *pPath, B_SPLINE_3_PTR *pB)
 // 1.1.0 FO: 0x00271820 | RVA: 0x00272420 | VA: 0x00672420 | code: same
 // called by: idSysMove00
 //======================================================================
-bool __cdecl FuncPathCalc(FUNC_PATH_PTR *pPath, B_SPLINE_3_PTR *pB, float t, float *p)
+bool FuncPathCalc(FUNC_PATH_PTR *pPath, B_SPLINE_3_PTR *pB, float t, float *p)
 {
-  int nPoint_4; // eax
-  int v6; // ecx
-  float *v7; // eax
-  double v8; // st7
-  float v10[64]; // [esp+14h] [ebp-104h] BYREF
+  int nPoint;
+  int v6;
+  float *v7;
+  double v8;
+  float v10[64];
 
-  nPoint_4 = pB->nPoint_4;
-  if ( nPoint_4 >= 0x40 || !de_Boor_Cox(nPoint_4, 0, t, pB->Order_0, v10) )
+  nPoint = pB->nPoint_4;
+  if ( nPoint >= 0x40 || !de_Boor_Cox(nPoint, 0, t, pB->Order_0, v10) )
     return 0;
   v6 = 0;
   p[2] = 0.0;
@@ -375,11 +376,11 @@ bool __cdecl FuncPathCalc(FUNC_PATH_PTR *pPath, B_SPLINE_3_PTR *pB, float t, flo
     v7 = &pB->alpha_8[0][1];
     do
     {
-      v8 = v7[0xFFFFFFFF] * v10[v6++];
+      v8 = v7[-1] * v10[v6++];
       v7 += 3;
       *p = v8 + *p;
-      p[1] = v7[0xFFFFFFFD] * v10[v6 - 1] + p[1];
-      p[2] = v7[0xFFFFFFFE] * v10[v6 - 1] + p[2];
+      p[1] = v7[-3] * v10[v6 - 1] + p[1];
+      p[2] = v7[-2] * v10[v6 - 1] + p[2];
     }
     while ( v6 < pB->nPoint_4 );
   }
@@ -392,20 +393,20 @@ bool __cdecl FuncPathCalc(FUNC_PATH_PTR *pPath, B_SPLINE_3_PTR *pB, float t, flo
 // 1.1.0 FO: 0x00271910 | RVA: 0x00272510 | VA: 0x00672510 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl FuncPathClear(FUNC_PATH_PTR *pPath)
+void FuncPathClear(FUNC_PATH_PTR *pPath)
 {
-  int v1; // esi
-  Vec *Point_8; // edi
+  int v1;
+  Vec *Point;
 
   v1 = 0;
   if ( pPath->nPoint_7 > 0 )
   {
-    Point_8 = pPath->Point_8;
+    Point = pPath->Point_8;
     do
     {
-      bzero(Point_8, 0xCu);
+      bzero(Point, 0xCu);
       ++v1;
-      ++Point_8;
+      ++Point;
     }
     while ( v1 < pPath->nPoint_7 );
   }
@@ -418,24 +419,24 @@ void __cdecl FuncPathClear(FUNC_PATH_PTR *pPath)
 // 1.1.0 FO: 0x00271960 | RVA: 0x00272560 | VA: 0x00672560 | code: same
 // called by: Esp06GetPathPos, espgen02_Update, pl0ePathGetTarget, pl0ePathMove
 //======================================================================
-BOOL __cdecl PathGetPosEm(PATH_HEADER *pPdat, cModel *pMod, float dist, uint16_t *pPntNo, Vec *pPos)
+BOOL PathGetPosEm(PATH_HEADER *pPdat, cModel *pMod, float dist, uint16_t *pPntNo, Vec *pPos)
 {
-  double v5; // st7
-  int v6; // eax
-  PATH_UNIT *v7; // esi
-  int v8; // ebx
-  int v9; // edi
-  double v10; // st4
-  float v12; // [esp+18h] [ebp-8Ch]
-  float scale; // [esp+18h] [ebp-8Ch]
-  Vec dst; // [esp+1Ch] [ebp-88h] BYREF
-  Vec a; // [esp+28h] [ebp-7Ch] BYREF
-  Vec b; // [esp+34h] [ebp-70h] BYREF
-  float m[3][4]; // [esp+40h] [ebp-64h] BYREF
-  float a2a[3][4]; // [esp+70h] [ebp-34h] BYREF
+  double dist2;
+  int v6;
+  PATH_UNIT *pPunit;
+  int v8;
+  int v9;
+  double v10;
+  float v12;
+  float scale;
+  Vec dst;
+  Vec a;
+  Vec b;
+  float m[3][4];
+  float a2a[3][4];
 
-  v5 = dist;
-  if ( *((float *)pPdat + 0xA * pPdat->nVer_0 - 3) <= (double)dist || v5 < 0.0 )
+  dist2 = dist;
+  if ( *((float *)pPdat + 0xA * pPdat->nVer_0 - 3) <= (double)dist || dist2 < 0.0 )
   {
     pPos->z = 0.0;
     pPos->y = 0.0;
@@ -445,8 +446,8 @@ BOOL __cdecl PathGetPosEm(PATH_HEADER *pPdat, cModel *pMod, float dist, uint16_t
   else
   {
     v6 = *pPntNo;
-    v7 = &pPdat->data_4[v6];
-    if ( pPdat->data_4[v6].Length_18 > v5 )
+    pPunit = &pPdat->data_4[v6];
+    if ( pPdat->data_4[v6].Length_18 > dist2 )
       v8 = 0xFFFFFFFF;
     else
       v8 = 1;
@@ -455,16 +456,16 @@ BOOL __cdecl PathGetPosEm(PATH_HEADER *pPdat, cModel *pMod, float dist, uint16_t
     do
     {
       *pPntNo += v8;
-      v10 = v7[v9 / 0x28u].Length_18 * v12;
-      v7 = (PATH_UNIT *)((char *)v7 + v9);
+      v10 = pPunit[v9 / 0x28u].Length_18 * v12;
+      pPunit = (PATH_UNIT *)((char *)pPunit + v9);
     }
-    while ( v10 < v12 * v5 );
+    while ( v10 < v12 * dist2 );
     *pPntNo -= v8;
-    scale = (v5 - v7[v9 / 0xFFFFFFD8].Length_18) / (v7->Length_18 - v7[v9 / 0xFFFFFFD8].Length_18);
-    PathGetVtxMat(m, pMod, &v7[v9 / 0xFFFFFFD8]);
-    PathGetVtxMat(a2a, pMod, v7);
-    PSMTXMultVec(m, &v7[v9 / 0xFFFFFFD8].pos_0, &a);
-    PSMTXMultVec(a2a, &v7->pos_0, &dst);
+    scale = (dist2 - pPunit[v9 / 0xFFFFFFD8].Length_18) / (pPunit->Length_18 - pPunit[v9 / 0xFFFFFFD8].Length_18);
+    PathGetVtxMat(m, pMod, &pPunit[v9 / 0xFFFFFFD8]);
+    PathGetVtxMat(a2a, pMod, pPunit);
+    PSMTXMultVec(m, &pPunit[v9 / 0xFFFFFFD8].pos_0, &a);
+    PSMTXMultVec(a2a, &pPunit->pos_0, &dst);
     PSVECSubtract(&dst, &a, &b);
     PSVECScale(&b, &b, scale);
     PSVECAdd(&a, &b, pPos);
@@ -478,58 +479,58 @@ BOOL __cdecl PathGetPosEm(PATH_HEADER *pPdat, cModel *pMod, float dist, uint16_t
 // 1.1.0 FO: 0x00271B50 | RVA: 0x00272750 | VA: 0x00672750 | code: same
 // called by: cObj03::move
 //======================================================================
-BOOL __cdecl PathGetMatEm(PATH_HEADER *pPdat, cModel *pMod, float dist, uint16_t *pPntNo, Mtx pMat)
+BOOL PathGetMatEm(PATH_HEADER *pPdat, cModel *pMod, float dist, uint16_t *pPntNo, Mtx pMat)
 {
-  double v5; // st7
-  PATH_UNIT *v6; // ebx
-  int v7; // esi
-  int v8; // edi
-  double v9; // st4
-  float *p_x; // esi
-  int v11; // eax
-  PATH_UNIT *v12; // ecx
-  double v13; // st6
-  cModel *v14; // edi
-  double v15; // st6
-  double v16; // st6
-  int v17; // ebx
-  int i; // esi
-  double v19; // st7
-  Vec *p_unit; // edx
-  Vec *v21; // eax
-  double v22; // st7
-  bool v23; // zf
-  const Vec *p_pos_0; // [esp+14h] [ebp-13Ch]
-  float scale; // [esp+20h] [ebp-130h]
-  cModel *a3; // [esp+24h] [ebp-12Ch]
-  float v28; // [esp+28h] [ebp-128h]
-  const Vec *v29; // [esp+28h] [ebp-128h]
-  Vec v30; // [esp+30h] [ebp-120h] BYREF
-  Vec dst; // [esp+3Ch] [ebp-114h] BYREF
-  Vec a; // [esp+48h] [ebp-108h] BYREF
-  Vec v33; // [esp+54h] [ebp-FCh] BYREF
-  float v34[3]; // [esp+60h] [ebp-F0h]
-  Vec ab; // [esp+6Ch] [ebp-E4h] BYREF
-  HERMITE_1_POINT pH1; // [esp+78h] [ebp-D8h] BYREF
-  HERMITE_1_POINT pH0; // [esp+88h] [ebp-C8h] BYREF
-  Vec v38; // [esp+98h] [ebp-B8h] BYREF
-  float v39[3]; // [esp+A4h] [ebp-ACh] BYREF
-  Vec src; // [esp+B0h] [ebp-A0h] BYREF
-  Vec b; // [esp+BCh] [ebp-94h] BYREF
-  Vec unit; // [esp+C8h] [ebp-88h] BYREF
-  Vec axb; // [esp+D4h] [ebp-7Ch] BYREF
-  Vec v44; // [esp+E0h] [ebp-70h] BYREF
-  float a2[3][4]; // [esp+ECh] [ebp-64h] BYREF
-  float m[3][4]; // [esp+11Ch] [ebp-34h] BYREF
+  double dist2;
+  PATH_UNIT *pPunit;
+  int v7;
+  int v8;
+  double v9;
+  float *p_x;
+  int v11;
+  PATH_UNIT *p_data;
+  double v13;
+  cModel *model;
+  double v15;
+  double v16;
+  int v17;
+  int i;
+  double v19;
+  Vec *p_unit;
+  Vec *src2;
+  double v22;
+  bool flag;
+  const Vec *p_pos;
+  float scale;
+  cModel *model2;
+  float v28;
+  const Vec *vec2;
+  Vec vec3;
+  Vec dst;
+  Vec a;
+  Vec vec4;
+  float v34[3];
+  Vec ab;
+  HERMITE_1_POINT pH1;
+  HERMITE_1_POINT pH0;
+  Vec vec5;
+  float v39[3];
+  Vec src;
+  Vec b;
+  Vec unit;
+  Vec axb;
+  Vec vec6;
+  float pMat2[3][4];
+  float m[3][4];
 
-  v5 = dist;
-  if ( *((float *)pPdat + 0xA * pPdat->nVer_0 - 3) <= (double)dist || v5 < 0.0 )
+  dist2 = dist;
+  if ( *((float *)pPdat + 0xA * pPdat->nVer_0 - 3) <= (double)dist || dist2 < 0.0 )
   {
     PSMTXIdentity(pMat);
     return 0;
   }
-  v6 = &pPdat->data_4[*pPntNo];
-  if ( v6->Length_18 > v5 )
+  pPunit = &pPdat->data_4[*pPntNo];
+  if ( pPunit->Length_18 > dist2 )
     v7 = 0xFFFFFFFF;
   else
     v7 = 1;
@@ -538,19 +539,19 @@ BOOL __cdecl PathGetMatEm(PATH_HEADER *pPdat, cModel *pMod, float dist, uint16_t
   do
   {
     *pPntNo += v7;
-    v9 = v6[v8 / 0x28u].Length_18 * v28;
-    v6 = (PATH_UNIT *)((char *)v6 + v8);
+    v9 = pPunit[v8 / 0x28u].Length_18 * v28;
+    pPunit = (PATH_UNIT *)((char *)pPunit + v8);
   }
-  while ( v9 < v28 * v5 );
+  while ( v9 < v28 * dist2 );
   *pPntNo -= v7;
-  p_x = &v6[v8 / 0xFFFFFFD8].pos_0.x;
-  p_pos_0 = &v6->pos_0;
-  v29 = &v6[v8 / 0xFFFFFFD8].pos_0;
-  scale = (v5 - v6[v8 / 0xFFFFFFD8].Length_18) / (v6->Length_18 - v6[v8 / 0xFFFFFFD8].Length_18);
-  PathGetVtxMat(m, pMod, &v6[v8 / 0xFFFFFFD8]);
-  PathGetVtxMat(a2, pMod, v6);
-  PSMTXMultVec(m, &v6[v8 / 0xFFFFFFD8].pos_0, &a);
-  PSMTXMultVec(a2, &v6->pos_0, &dst);
+  p_x = &pPunit[v8 / 0xFFFFFFD8].pos_0.x;
+  p_pos = &pPunit->pos_0;
+  vec2 = &pPunit[v8 / 0xFFFFFFD8].pos_0;
+  scale = (dist2 - pPunit[v8 / 0xFFFFFFD8].Length_18) / (pPunit->Length_18 - pPunit[v8 / 0xFFFFFFD8].Length_18);
+  PathGetVtxMat(m, pMod, &pPunit[v8 / 0xFFFFFFD8]);
+  PathGetVtxMat(pMat2, pMod, pPunit);
+  PSMTXMultVec(m, &pPunit[v8 / 0xFFFFFFD8].pos_0, &a);
+  PSMTXMultVec(pMat2, &pPunit->pos_0, &dst);
   PSVECSubtract(&dst, &a, &b);
   if ( 0.0 == b.x && 0.0 == b.y && 0.0 == b.z )
   {
@@ -564,77 +565,77 @@ BOOL __cdecl PathGetMatEm(PATH_HEADER *pPdat, cModel *pMod, float dist, uint16_t
   }
   PSVECScale(&b, &b, scale);
   PSVECAdd(&a, &b, &ab);
-  a3 = 0;
+  model2 = 0;
   while ( 1 )
   {
-    if ( a3 )
-      p_x = &v6->pos_0.x;
+    if ( model2 )
+      p_x = &pPunit->pos_0.x;
     v11 = ((char *)p_x - (char *)pPdat->data_4) / 0x28;
-    v12 = &pPdat->data_4[v11];
+    p_data = &pPdat->data_4[v11];
     if ( v11 )
-      v13 = pPdat->nVer_0 - 1 == v11 ? *p_x - v12[0xFFFFFFFF].pos_0.x : (v12[1].pos_0.x - v12[0xFFFFFFFF].pos_0.x) * 0.5;
+      v13 = pPdat->nVer_0 - 1 == v11 ? *p_x - p_data[-1].pos_0.x : (p_data[1].pos_0.x - p_data[-1].pos_0.x) * 0.5;
     else
-      v13 = v12[1].pos_0.x - *p_x;
-    v14 = a3;
-    if ( a3 )
+      v13 = p_data[1].pos_0.x - *p_x;
+    model = model2;
+    if ( model2 )
       v34[0] = v13;
     else
       v39[0] = v13;
     if ( v11 )
     {
-      v14 = a3;
+      model = model2;
       v15 = pPdat->nVer_0 - 1 == v11
-          ? p_x[1] - v12[0xFFFFFFFF].pos_0.y
-          : (v12[1].pos_0.y - v12[0xFFFFFFFF].pos_0.y) * 0.5;
+          ? p_x[1] - p_data[-1].pos_0.y
+          : (p_data[1].pos_0.y - p_data[-1].pos_0.y) * 0.5;
     }
     else
     {
-      v15 = v12[1].pos_0.y - p_x[1];
+      v15 = p_data[1].pos_0.y - p_x[1];
     }
-    if ( v14 )
+    if ( model )
       v34[1] = v15;
     else
       v39[1] = v15;
     if ( v11 )
       v16 = pPdat->nVer_0 - 1 == v11
-          ? p_x[2] - v12[0xFFFFFFFF].pos_0.z
-          : (v12[1].pos_0.z - v12[0xFFFFFFFF].pos_0.z) * 0.5;
+          ? p_x[2] - p_data[-1].pos_0.z
+          : (p_data[1].pos_0.z - p_data[-1].pos_0.z) * 0.5;
     else
-      v16 = v12[1].pos_0.z - p_x[2];
-    if ( v14 )
+      v16 = p_data[1].pos_0.z - p_x[2];
+    if ( model )
       v34[2] = v16;
     else
       v39[2] = v16;
-    a3 = (cModel *)((char *)&v14->__vftable + 1);
-    if ( (int)&v14->__vftable + 1 >= 2 )
+    model2 = (cModel *)((char *)&model->__vftable + 1);
+    if ( (int)&model->__vftable + 1 >= 2 )
       break;
-    p_x = &v29->x;
+    p_x = &vec2->x;
   }
-  v17 = (char *)v6 - (char *)v39;
+  v17 = (char *)pPunit - (char *)v39;
   for ( i = 0; i < 3; ++i )
   {
     pH0.T_0 = 0.0;
-    pH0.Q_4 = *(float *)((char *)&v39[i] + (char *)v29 - (char *)v39);
+    pH0.Q_4 = *(float *)((char *)&v39[i] + (char *)vec2 - (char *)v39);
     pH0.dQ_8[1] = v39[i];
     pH0.dQ_8[0] = pH0.dQ_8[1];
     pH1.T_0 = 1.0;
     pH1.Q_4 = *(float *)((char *)&v39[i] + v17);
     pH1.dQ_8[1] = v34[i];
     pH1.dQ_8[0] = pH1.dQ_8[1];
-    Hermite_1(&pH0, &pH1, scale, (float *)((char *)&v38.x + i * 4));
+    Hermite_1(&pH0, &pH1, scale, (float *)((char *)&vec5.x + i * 4));
     Hermite_1_dt(&pH0, &pH1, scale, (float *)((char *)&src.x + i * 4));
   }
-  PSMTXMultVec(m, &v38, &v38);
+  PSMTXMultVec(m, &vec5, &vec5);
   PSMTXMultVecSR(m, &src, &src);
-  PSMTXMultVecSR(m, v29 + 1, &v33);
-  PSMTXMultVecSR(a2, p_pos_0 + 1, &v30);
-  PSVECSubtract(&v30, &v33, &b);
+  PSMTXMultVecSR(m, vec2 + 1, &vec4);
+  PSMTXMultVecSR(pMat2, p_pos + 1, &vec3);
+  PSVECSubtract(&vec3, &vec4, &b);
   PSVECScale(&b, &b, scale);
-  PSVECAdd(&v33, &b, &v44);
-  PSVECCrossProduct(&v44, &unit, &axb);
+  PSVECAdd(&vec4, &b, &vec6);
+  PSVECCrossProduct(&vec6, &unit, &axb);
   if ( !dbg_tangent_base_570 )
   {
-    PSVECCrossProduct(&axb, &v44, &unit);
+    PSVECCrossProduct(&axb, &vec6, &unit);
     v22 = 0.0;
     if ( 0.0 == axb.x && 0.0 == axb.y && 0.0 == axb.z )
     {
@@ -647,15 +648,15 @@ BOOL __cdecl PathGetMatEm(PATH_HEADER *pPdat, cModel *pMod, float dist, uint16_t
       PSVECNormalize(&axb, &axb);
       v22 = 0.0;
     }
-    if ( v22 == v44.x && v22 == v44.y && v22 == v44.z )
+    if ( v22 == vec6.x && v22 == vec6.y && v22 == vec6.z )
     {
-      v44.z = v22;
-      v44.y = v22;
-      v44.x = v22;
+      vec6.z = v22;
+      vec6.y = v22;
+      vec6.x = v22;
     }
     else
     {
-      PSVECNormalize(&v44, &v44);
+      PSVECNormalize(&vec6, &vec6);
       v22 = 0.0;
     }
     if ( v22 == unit.x && v22 == unit.y && v22 == unit.z )
@@ -666,9 +667,9 @@ BOOL __cdecl PathGetMatEm(PATH_HEADER *pPdat, cModel *pMod, float dist, uint16_t
       goto LABEL_76;
     }
     p_unit = &unit;
-    v21 = &unit;
+    src2 = &unit;
 LABEL_75:
-    PSVECNormalize(v21, p_unit);
+    PSVECNormalize(src2, p_unit);
     goto LABEL_76;
   }
   if ( 0.0 == src.x && 0.0 == src.y && 0.0 == src.z )
@@ -681,8 +682,8 @@ LABEL_75:
   {
     PSVECNormalize(&src, &unit);
   }
-  PSVECCrossProduct(&v44, &unit, &axb);
-  PSVECCrossProduct(&unit, &axb, &v44);
+  PSVECCrossProduct(&vec6, &unit, &axb);
+  PSVECCrossProduct(&unit, &axb, &vec6);
   v19 = 0.0;
   if ( 0.0 == axb.x && 0.0 == axb.y && 0.0 == axb.z )
   {
@@ -695,27 +696,27 @@ LABEL_75:
     PSVECNormalize(&axb, &axb);
     v19 = 0.0;
   }
-  if ( v19 != v44.x || v19 != v44.y || v19 != v44.z )
+  if ( v19 != vec6.x || v19 != vec6.y || v19 != vec6.z )
   {
-    p_unit = &v44;
-    v21 = &v44;
+    p_unit = &vec6;
+    src2 = &vec6;
     goto LABEL_75;
   }
-  v44.z = v19;
-  v44.y = v19;
-  v44.x = v19;
+  vec6.z = v19;
+  vec6.y = v19;
+  vec6.x = v19;
 LABEL_76:
-  v23 = inter_flag_571 == 0;
+  flag = inter_flag_571 == 0;
   (*pMat)[0] = axb.x;
   (*pMat)[4] = axb.y;
   (*pMat)[8] = axb.z;
-  (*pMat)[1] = v44.x;
-  (*pMat)[5] = v44.y;
-  (*pMat)[9] = v44.z;
+  (*pMat)[1] = vec6.x;
+  (*pMat)[5] = vec6.y;
+  (*pMat)[9] = vec6.z;
   (*pMat)[2] = unit.x;
   (*pMat)[6] = unit.y;
   (*pMat)[0xA] = unit.z;
-  if ( v23 )
+  if ( flag )
   {
     (*pMat)[3] = ab.x;
     (*pMat)[7] = ab.y;
@@ -723,14 +724,12 @@ LABEL_76:
   }
   else
   {
-    (*pMat)[3] = v38.x;
-    (*pMat)[7] = v38.y;
-    (*pMat)[0xB] = v38.z;
+    (*pMat)[3] = vec5.x;
+    (*pMat)[7] = vec5.y;
+    (*pMat)[0xB] = vec5.z;
   }
   return 1;
 }
-// 807ACC: using guessed type int inter_flag_571;
-// 807AD0: using guessed type int dbg_tangent_base_570;
 
 //======================================================================
 // dynInit_flt_8666C8_plusPi_6FDE60
@@ -743,6 +742,4 @@ void dynInit_flt_8666C8_plusPi_6FDE60()
 {
   flt_8666C8 = flt_807AD8 + 3.141592741012573;
 }
-// 807AD8: using guessed type float flt_807AD8;
-// 8666C8: using guessed type float flt_8666C8;
 

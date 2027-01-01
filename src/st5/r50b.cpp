@@ -15,7 +15,7 @@ float flt_87BD88; // weak | EXE VA 0x00C78508 (1.1.0: 0x00C7BD88) VERIFIED
 // 1.1.0 FO: 0x003B08E0 | RVA: 0x003B14E0 | VA: 0x007B14E0 | code: same
 // address taken by: prologSt5
 //======================================================================
-void __cdecl R50bMain()
+void R50bMain()
 {
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x40000000) != 0
     && (pG->Flags_SCENARIO_6_52E4[0] & SCF_R50B_KEY) == 0
@@ -48,18 +48,18 @@ void noxref_3B1540()
 // 1.1.0 FO: 0x003B09A0 | RVA: 0x003B15A0 | VA: 0x007B15A0 | code: same
 // address taken by: R50a_Event_Function_1900
 //======================================================================
-void __cdecl R50B_CleanupESPEffects()
+void R50B_CleanupESPEffects()
 {
-  ROOM_SAVE_DATA *roomSavePtr; // eax
-  R50B_WORK_mb *v1; // ecx
+  ROOM_SAVE_DATA *roomSavePtr;
+  R50B_WORK_mb *r50bWork;
 
   while ( !SceAtItemFlgCk_0(0x80u) )
     SceSleep(1u);
   roomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   roomSavePtr->save_flg_4[0] |= 0x40000000u;
-  v1 = g_R50b_work;
+  r50bWork = g_R50b_work;
   g_R50b_work->modInfo_28->be_flag_4 &= ~8u;
-  EffectEspDelete(ESP_CORE_FLAG_NONE, v1->espCoreKind_2C, 0, 0);
+  EffectEspDelete(ESP_CORE_FLAG_NONE, r50bWork->espCoreKind_2C, 0, 0);
   EffectEspgenDelete(ESP_CORE_FLAG_NONE, g_R50b_work->espCoreKind_2C, 0);
   EffectEfmDelete(ESP_CORE_FLAG_NONE, g_R50b_work->espCoreKind_2C, 0);
   SceExit();
@@ -114,9 +114,9 @@ void R50a_showMessage_3B0640()
 // 1.1.0 FO: 0x003B0BE0 | RVA: 0x003B17E0 | VA: 0x007B17E0 | code: same
 // address taken by: R50bInit
 //======================================================================
-void __cdecl __noreturn R50a_Event_Function_17E0()
+void R50a_Event_Function_17E0()
 {
-  char i; // bl
+  char i;
 
   while ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x20000000) == 0 )
     SceSleep(1u);
@@ -151,15 +151,15 @@ LABEL_13:
 // 1.1.0 FO: 0x003B0D00 | RVA: 0x003B1900 | VA: 0x007B1900 | code: same
 // called by: R50a_Event_Function_1BC0
 //======================================================================
-void __cdecl R50a_Event_Function_1900()
+void R50a_Event_Function_1900()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  cObj00 *v1; // esi
-  cEm *Ptr; // eax
-  cModelInfo *v3; // eax
-  R50B_WORK_mb *v4; // ecx
-  uint8_t v5; // al
-  Vec pos; // [esp+0h] [ebp-10h] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  cObj00 *obj00;
+  cEm *Ptr;
+  cModelInfo *modelInfo;
+  R50B_WORK_mb *r50bWork;
+  uint8_t espPullCoreKindRet;
+  Vec pos;
 
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x40000000) == 0 )
   {
@@ -173,25 +173,25 @@ void __cdecl R50a_Event_Function_1900()
       pos.x = 0.0;
       pos.y = -40.0;
       pos.z = 230.0;
-      v1 = SetObj00(
+      obj00 = SetObj00(
              (cModelData *)((char *)pG->pCore_48 + pG->pCore_48[8]),
              (uint32_t)pG->pCore_48 + pG->pCore_48[9],
              &pos,
              0);
       Ptr = cEmWrap::getPtr(g_R50b_work->emWrap_0);
-      OyaSetObj00(v1, Ptr, 2u);
-      v1->setNoSuspend(v1, 1);
-      v3 = cModInfoMgr::create(
+      OyaSetObj00(obj00, Ptr, 2u);
+      obj00->setNoSuspend(obj00, 1);
+      modelInfo = cModInfoMgr::create(
              &ModInfoMgr,
              (cModelData *)((char *)pG->pRoom_40 + pG->pRoom_40[0x24]),
              (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x25]);
-      v4 = g_R50b_work;
-      g_R50b_work->modInfo_28 = v3;
-      if ( v3 )
-        cEmWrap::addModel(v4->emWrap_0, v3);
-      v5 = EspPullCoreKind();
-      g_R50b_work->espCoreKind_2C = v5;
-      EstSet_0(v1, 0xFFFFFFFF, 0, 0, 0, 0x2Du, ESP_CORE_FLAG_NO_DELETE|ESP_CORE_FLAG_NO_SUSPEND, v5, 0, 0);
+      r50bWork = g_R50b_work;
+      g_R50b_work->modInfo_28 = modelInfo;
+      if ( modelInfo )
+        cEmWrap::addModel(r50bWork->emWrap_0, modelInfo);
+      espPullCoreKindRet = EspPullCoreKind();
+      g_R50b_work->espCoreKind_2C = espPullCoreKindRet;
+      EstSet_0(obj00, 0xFFFFFFFF, 0, 0, 0, 0x2Du, ESP_CORE_FLAG_NO_DELETE|ESP_CORE_FLAG_NO_SUSPEND, espPullCoreKindRet, 0, 0);
       SceExec(0x14u, R50B_CleanupESPEffects, 0, 0, SCE_PRIO_2, 0);
     }
   }
@@ -203,18 +203,18 @@ void __cdecl R50a_Event_Function_1900()
 // 1.1.0 FO: 0x003B0EF0 | RVA: 0x003B1AF0 | VA: 0x007B1AF0 | code: same
 // called by: R50a_Event_Function_1BC0
 //======================================================================
-void __cdecl R50a_Event_Function_1AF0()
+void R50a_Event_Function_1AF0()
 {
-  cEm *v0; // eax
+  cEm *em;
 
   CameraControl::Comeback(&CamCtrl, 0);
   SceEventEnd(0);
   cEmWrap::setNoSuspend(g_R50b_work->emWrap_0, 0);
   setEm(0xA7u, 0xFFFFFFFF, 1, 1, 1);
   SceSleep(1u);
-  v0 = setEm(0xA8u, 0xFFFFFFFF, 0, 1, 1);
-  if ( v0 )
-    v0->__vftable[1].matUpdate(v0);
+  em = setEm(0xA8u, 0xFFFFFFFF, 0, 1, 1);
+  if ( em )
+    em->__vftable[1].matUpdate(em);
   SceSleep(1u);
   SceAtDataSet_exec(0x1Au, SCE_LEVEL_ANY, 0, R50a_Event_Function_1660, 0, 1u);
   SceAtDataSet_exec(0, SCE_LEVEL_ANY, 0, R50B_HandleATItemMessage, 0, 1u);
@@ -230,8 +230,8 @@ void __cdecl R50a_Event_Function_1AF0()
 //======================================================================
 void R50a_Event_Function_1BC0()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  cEm *Ptr; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
+  cEm *Ptr;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x20000000u;
@@ -245,7 +245,7 @@ void R50a_Event_Function_1BC0()
   EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 9u, ESP_CORE_FLAG_NO_SUSPEND, 3u, 0, 0);
   Ptr = cEmWrap::getPtr(g_R50b_work->emWrap_0);
   if ( Ptr )
-    *(_DWORD *)&Ptr->r_no_0_FC = 0x5A01;
+    *(uint32_t *)&Ptr->r_no_0_FC = 0x5A01;
   SceSetEventCancel(1, R50a_Event_Function_1AF0, 0, 0xFFFFFFFF, 1);
   CameraControl::CutCall(&CamCtrl, 0xC);
   while ( !CameraControl::IsMotionEnd(&CamCtrl) )
@@ -260,14 +260,14 @@ void R50a_Event_Function_1BC0()
 // 1.1.0 FO: 0x003B1100 | RVA: 0x003B1D00 | VA: 0x007B1D00 | code: same
 // address taken by: prologSt5
 //======================================================================
-void __cdecl R50bInit()
+void R50bInit()
 {
-  cEmHit *v0; // eax
-  uint32_t *pRoom_40; // edx
-  cEm *v2; // [esp+0h] [ebp-24h] BYREF
-  cEm *ppEm; // [esp+4h] [ebp-20h] BYREF
-  Vec argC; // [esp+8h] [ebp-1Ch] BYREF
-  Vec pPos; // [esp+14h] [ebp-10h] BYREF
+  cEmHit *emHit;
+  uint32_t *pRoom;
+  cEm *pDoor;
+  cEm *ppEm;
+  Vec argC;
+  Vec pPos;
 
   g_R50b_work = (R50B_WORK_mb *)mem_calloc(0x30u, 0, 0, 1, 0xDu);
   SceAtSetEnable(1u, 0);
@@ -290,24 +290,24 @@ void __cdecl R50bInit()
   argC.x = 0.0;
   argC.y = -0.49000001;
   argC.z = 0.0;
-  v0 = SetEmHit(
+  emHit = SetEmHit(
          (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x1F],
          (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x20],
          &pPos,
          &argC,
          2u);
-  if ( v0 )
+  if ( emHit )
   {
-    pRoom_40 = pG->pRoom_40;
+    pRoom = pG->pRoom_40;
     cEmHit::setBeetle(
-      v0,
-      (uint16_t *)((char *)pRoom_40 + pRoom_40[0x21]),
-      (uint16_t *)((char *)pRoom_40 + pRoom_40[0x23]),
-      (uint16_t *)((char *)pRoom_40 + pRoom_40[0x22]));
+      emHit,
+      (uint16_t *)((char *)pRoom + pRoom[0x21]),
+      (uint16_t *)((char *)pRoom + pRoom[0x23]),
+      (uint16_t *)((char *)pRoom + pRoom[0x22]));
   }
   SceExec(0x14u, R50a_Event_Function_17E0, 0, 0, SCE_PRIO_2, 0);
-  if ( getRoomEtcDoor(1u, (cEmDoor **)&ppEm, 1) && getRoomEtcDoor(2u, (cEmDoor **)&v2, 1) )
-    cEmDoor::setDoor((cEmDoor *)ppEm, (cEmDoor *)v2);
+  if ( getRoomEtcDoor(1u, (cEmDoor **)&ppEm, 1) && getRoomEtcDoor(2u, (cEmDoor **)&pDoor, 1) )
+    cEmDoor::setDoor((cEmDoor *)ppEm, (cEmDoor *)pDoor);
   SmdSetTrans(1, 0);
   SmdSetTrans(2, 0);
   SmdSetTrans(0x14, 1);
@@ -326,6 +326,4 @@ void dynInit_flt_87BD88_plusPi_6FF540()
 {
   flt_87BD88 = flt_81E6F8 + 3.141592741012573;
 }
-// 81E6F8: using guessed type float flt_81E6F8;
-// 87BD88: using guessed type float flt_87BD88;
 

@@ -19,9 +19,9 @@ float flt_87BEAC; // weak | EXE VA 0x00C7862C (1.1.0: 0x00C7BEAC) VERIFIED
 // 1.1.0 FO: 0x003C25C0 | RVA: 0x003C31C0 | VA: 0x007C31C0 | code: same
 // called by: cR212Door::close, cR31CDoor::close
 //======================================================================
-Flags_KEY_LOCK_0 *__cdecl Flags_KEY_LOCK_UnsetBit(unsigned int a1)
+Flags_KEY_LOCK_0 *Flags_KEY_LOCK_UnsetBit(uint32_t a1)
 {
-  Flags_KEY_LOCK_0 *result; // eax
+  Flags_KEY_LOCK_0 *result;
 
   result = &pG->Flags_KEY_LOCK_0_52EC[a1 >> 5];
   *result &= ~(0x80000000 >> (a1 & 0x1F));
@@ -33,12 +33,13 @@ Flags_KEY_LOCK_0 *__cdecl Flags_KEY_LOCK_UnsetBit(unsigned int a1)
 // FO: 0x003C14F0 | RVA: 0x003C20F0 | VA: 0x007C20F0 | address: VERIFIED
 // 1.1.0 FO: 0x003C2610 | RVA: 0x003C3210 | VA: 0x007C3210 | code: same
 // called by: R518Init
+// call: __thiscall
 //======================================================================
-void __thiscall r518_setLadderMotion_mb(uint32_t this)
+void r518_setLadderMotion_mb(uint32_t this)
 {
-  cEm *ppEm; // [esp+0h] [ebp-5Ch] BYREF
-  uint32_t addr; // [esp+4h] [ebp-58h] BYREF
-  uint16_t *pMot[20]; // [esp+8h] [ebp-54h] BYREF
+  cEm *ppEm;
+  uint32_t addr;
+  uint16_t *pMot[20];
 
   if ( getRoomEtcLadder(this, (cObjLadder **)&ppEm, 1) && pG->curPlType_4FC8 == PlayerType_Ada )
   {
@@ -77,9 +78,9 @@ void __thiscall r518_setLadderMotion_mb(uint32_t this)
 //======================================================================
 void R517_CleanupRoomAndOpenDoor()
 {
-  cEm *doorPtr; // [esp+0h] [ebp-18h] BYREF
-  cEm *barrelPtr; // [esp+4h] [ebp-14h] BYREF
-  Vec doorPosition; // [esp+8h] [ebp-10h] BYREF
+  cEm *doorPtr;
+  cEm *barrelPtr;
+  Vec doorPosition;
 
   SceAtSetEnable(0x18u, 0);
   SceAtSetEnable(0x19u, 0);
@@ -153,7 +154,7 @@ void noxref_3C3630()
 //======================================================================
 void R518_setPosAng_3C2540()
 {
-  cPlayer *v0; // esi
+  cPlayer *player;
   void (__thiscall *setRightHand)(cPlayer *__hidden, uint32_t); // edx
   int MaxFrame; // edi
   double v3; // st7
@@ -168,16 +169,16 @@ void R518_setPosAng_3C2540()
   float v12; // [esp+1Ch] [ebp-14h]
   Vec newPos; // [esp+20h] [ebp-10h] BYREF
 
-  v0 = pPL;
+  player = pPL;
   cPlayer::beginAction(pPL);
   pPL->atari_2B4.m_flag_1A &= ~0x100u;
   pPL->atari_2B4.m_flag_1A &= ~0x200u;
   cAtariInfo::setPriority(&pPL->atari_2B4, PRI_LV1);
   cDmgInfo::set(&pPL->m_DmgInfo_328, 0, 0x80u);
-  setRightHand = v0->setRightHand;
-  v0->be_flag_4 &= ~0x10u;
-  setRightHand(v0, 1);
-  cPlWep::setTrans(v0->Wep_7D8, 0, 0);
+  setRightHand = player->setRightHand;
+  player->be_flag_4 &= ~0x10u;
+  setRightHand(player, 1);
+  cPlWep::setTrans(player->Wep_7D8, 0, 0);
   PlSetHand(1u, 0);
   newPos.x = 58241.0;
   newPos.y = 16680.199;
@@ -207,7 +208,7 @@ void R518_setPosAng_3C2540()
     if ( v7 <= (double)v8 )
       break;
     if ( v3 > 60.0 && (double)(MaxFrame - 0x1E) > v3 )
-      PlWepHitCheck2(0, &pPL->pos_94, &pPL->pos_94, 0x13u, 2u, 1500.0);
+      PlWepHitCheck2(0, &pPL->pos_94, &pPL->pos_94, WEP_HAND_GRENADE, 2u, 1500.0);
     SceSleep(1u);
     v4 = v8;
     v5 = pG;
@@ -235,15 +236,15 @@ void R518_setPosAng_3C2540()
     }
   }
   PlSetHand(0, 0);
-  v0->setRightHand(v0, 1);
-  cPlWep::setTrans(v0->Wep_7D8, 1, 0);
-  cPlayer::endAction(v0, 5u);
+  player->setRightHand(player, 1);
+  cPlWep::setTrans(player->Wep_7D8, 1, 0);
+  cPlayer::endAction(player, 5u);
   cDmgInfo::clear(&pPL->m_DmgInfo_328);
   pPL->atari_2B4.m_flag_1A |= 0x100u;
   pPL->atari_2B4.m_flag_1A |= 0x200u;
   cAtariInfo::setPriority(&pPL->atari_2B4, PRI_NORMAL);
   v6 = g_R518_work;
-  v0->be_flag_4 |= 0x10u;
+  player->be_flag_4 |= 0x10u;
   v6->SmdObjPtr_15C->setNoSuspend(v6->SmdObjPtr_15C, 1);
   SceExit();
 }
@@ -254,26 +255,27 @@ void R518_setPosAng_3C2540()
 // 1.1.0 FO: 0x003C2EB0 | RVA: 0x003C3AB0 | VA: 0x007C3AB0 | code: same
 // name: LIKELY (was R518_moveObjWithSound_3C2990; identical copy in st3/r348.cpp)
 // called by: R518_moveObject_3C2AA0, R518_moveObject_3C2AE0, R518_startEvent_3C49F0, R518_startEvent_3C4B00, R518_startEvent_3C4C40
+// call: void __usercall r518_reva_common_move(int a1@<eax>, float a2, float a3)
 //======================================================================
-void __usercall r518_reva_common_move(int a1@<eax>, float a2, float a3)
+void r518_reva_common_move(int scrObj, float a2, float a3)
 {
-  int v4; // esi
-  double v5; // st7
-  double v6; // st6
-  double v7; // st5
-  double v8; // st5
-  int v9; // ecx
-  double v10; // st5
-  float v11; // [esp+4h] [ebp-8h]
-  float v12; // [esp+8h] [ebp-4h]
+  int v4;
+  double v5;
+  double v6;
+  double v7;
+  double v8;
+  int v9;
+  double v10;
+  float v11;
+  float v12;
 
   v12 = 0.0;
-  *(_DWORD *)(a1 + 4) |= 0x20u;
-  SndCall(6u, 0xFu, (Vec *)(a1 + 0x94), 0, 0, 0);
-  v4 = *(_DWORD *)(a1 + 0xF4);
+  ((cObjScr *)scrObj)->be_flag_4 |= 0x20u;
+  SndCall(6u, 0xFu, (Vec *)(scrObj + 0x94), 0, 0, 0);
+  v4 = *(uint32_t *)(scrObj + 0xF4);
   v11 = flt_81EDA8;
   v5 = a3;
-  v6 = (float)0.0;
+  v6 = 0.0f;
   while ( 1 )
   {
     v7 = *(float *)(v4 + 0xA8);
@@ -311,7 +313,6 @@ LABEL_10:
 LABEL_8:
   *(float *)(v4 + 0xA8) = v5;
 }
-// 81EDA8: using guessed type float flt_81EDA8;
 
 //======================================================================
 // R518_moveObject_3C2AA0
@@ -320,9 +321,9 @@ LABEL_8:
 // name: LIKELY (was unnamed in the original listing)
 // address taken by: R518_cameraCut_3C3030
 //======================================================================
-void __cdecl R518_moveObject_3C2AA0()
+void R518_moveObject_3C2AA0()
 {
-  cObjScr *ObjPtr; // eax
+  cObjScr *ObjPtr;
 
   ObjPtr = SmdGetObjPtr(0x2F);
   r518_reva_common_move((int)ObjPtr, -1.24, -0.58999997);
@@ -336,9 +337,9 @@ void __cdecl R518_moveObject_3C2AA0()
 // name: LIKELY (was unnamed in the original listing)
 // address taken by: R518_cameraCut_3C3030
 //======================================================================
-void __cdecl R518_moveObject_3C2AE0()
+void R518_moveObject_3C2AE0()
 {
-  cObjScr *ObjPtr; // eax
+  cObjScr *ObjPtr;
 
   ObjPtr = SmdGetObjPtr(0x30);
   r518_reva_common_move((int)ObjPtr, -1.24, -0.58999997);
@@ -352,12 +353,12 @@ void __cdecl R518_moveObject_3C2AE0()
 // name: LIKELY (was unnamed in the original listing)
 // called by: R518Init, R518_startEvent_3C49F0
 //======================================================================
-void __cdecl R518_startEvent_3C2B20(char a1)
+void R518_startEvent_3C2B20(char a1)
 {
-  cObjScr *ObjPtr; // esi
-  uint32_t v2; // eax
-  bool v3; // c0
-  bool v4; // c3
+  cObjScr *ObjPtr;
+  uint32_t sndCallRet;
+  bool flag;
+  bool flag2;
 
   pG->Flags_KEY_LOCK_4_52FC[0] |= 0x200u;
   SmdSetTrans(0x12, 1);
@@ -370,11 +371,11 @@ void __cdecl R518_startEvent_3C2B20(char a1)
     SceEventStart(1);
     CameraControl::CutCall(&CamCtrl, 0x15);
     EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 0x18u, ESP_CORE_FLAG_NO_SUSPEND, 0, 0, 0);
-    v2 = SndCall(6u, 0x10u, &ObjPtr->pos_94, 0, 0, 0);
-    v3 = ObjPtr->pos_94.y > 10961.0;
-    v4 = 10961.0 == ObjPtr->pos_94.y;
-    dword_87BEA4 = v2;
-    if ( !v3 && !v4 )
+    sndCallRet = SndCall(6u, 0x10u, &ObjPtr->pos_94, 0, 0, 0);
+    flag = ObjPtr->pos_94.y > 10961.0;
+    flag2 = 10961.0 == ObjPtr->pos_94.y;
+    dword_87BEA4 = sndCallRet;
+    if ( !flag && !flag2 )
     {
       do
       {
@@ -400,11 +401,12 @@ void __cdecl R518_startEvent_3C2B20(char a1)
 // 1.1.0 FO: 0x003C31F0 | RVA: 0x003C3DF0 | VA: 0x007C3DF0 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: R518_eventWithEnemySpawn_3C4240
+// call: __stdcall
 //======================================================================
-void __stdcall R518_cameraCut_3C2CD0()
+void R518_cameraCut_3C2CD0()
 {
-  cObjScr *ObjPtr; // esi
-  double y; // [esp+8h] [ebp-8h]
+  cObjScr *ObjPtr;
+  double y;
 
   pG->Flags_KEY_LOCK_4_52FC[0] &= ~0x200u;
   pPL->setNoSuspend(pPL, 1);
@@ -436,12 +438,12 @@ void __stdcall R518_cameraCut_3C2CD0()
 // name: LIKELY (was unnamed in the original listing)
 // called by: R518Init, R518_startEvent_3C4B00, R518_startEvent_3C4C40
 //======================================================================
-void __cdecl R518_startEvent_3C2E90(char a1)
+void R518_startEvent_3C2E90(char a1)
 {
-  cObjScr *ObjPtr; // esi
-  uint32_t v2; // eax
-  bool v3; // c0
-  bool v4; // c3
+  cObjScr *ObjPtr;
+  uint32_t sndCallRet;
+  bool flag;
+  bool flag2;
 
   pG->Flags_ROOM_0_174[1] |= 0x8000000u;
   pG->Flags_KEY_LOCK_4_52FC[0] |= 0x80u;
@@ -452,11 +454,11 @@ void __cdecl R518_startEvent_3C2E90(char a1)
     SceEventStart(1);
     CameraControl::CutCall(&CamCtrl, 0x16);
     EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 0x1Bu, ESP_CORE_FLAG_NO_SUSPEND, 0, 0, 0);
-    v2 = SndCall(6u, 0x10u, &ObjPtr->pos_94, 0, 0, 0);
-    v3 = ObjPtr->pos_94.y > 10961.0;
-    v4 = 10961.0 == ObjPtr->pos_94.y;
-    dword_87BEA4 = v2;
-    if ( !v3 && !v4 )
+    sndCallRet = SndCall(6u, 0x10u, &ObjPtr->pos_94, 0, 0, 0);
+    flag = ObjPtr->pos_94.y > 10961.0;
+    flag2 = 10961.0 == ObjPtr->pos_94.y;
+    dword_87BEA4 = sndCallRet;
+    if ( !flag && !flag2 )
     {
       do
       {
@@ -482,12 +484,13 @@ void __cdecl R518_startEvent_3C2E90(char a1)
 // 1.1.0 FO: 0x003C3550 | RVA: 0x003C4150 | VA: 0x007C4150 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: R518_eventWithEnemySpawn_3C4240
+// call: __stdcall
 //======================================================================
-void __stdcall R518_cameraCut_3C3030()
+void R518_cameraCut_3C3030()
 {
-  cObjScr *ObjPtr; // esi
-  R518_WORK_mb *v1; // eax
-  double y; // [esp+8h] [ebp-8h]
+  cObjScr *ObjPtr;
+  R518_WORK_mb *r518Work;
+  double y;
 
   pG->Flags_ROOM_0_174[1] |= 0x10000000u;
   pG->Flags_KEY_LOCK_4_52FC[0] &= ~0x80u;
@@ -514,9 +517,9 @@ void __stdcall R518_cameraCut_3C3030()
     ObjPtr->pos_94.y = y - (100.0 - fRand0_1() * 100.0) * pG->deltaTime_70;
     SceSleep(1u);
   }
-  v1 = g_R518_work;
+  r518Work = g_R518_work;
   ObjPtr->pos_94.y = 8184.0;
-  SndStop(v1->SndHandleId_174, 0);
+  SndStop(r518Work->SndHandleId_174, 0);
   g_R518_work->SndHandleId_178 = SndCall(6u, 0x11u, &ObjPtr->pos_94, 0, 0, 0);
   EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 0xFu, ESP_CORE_FLAG_NO_SUSPEND, 7u, 0, 0);
   SceSleep(0xFu);
@@ -535,21 +538,21 @@ void __stdcall R518_cameraCut_3C3030()
 //======================================================================
 cPlayer *R518_startEvent_3C3300()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  cObjScr *ObjPtr; // eax
-  cObjScr *v2; // eax
-  cObjScr *v3; // esi
-  cParts *childParts_F4; // eax
-  double x; // st7
-  float v6; // esi
-  float y; // edi
-  float z; // ebx
-  ROOM_SAVE_DATA *v9; // eax
-  cPlayer *v10; // eax
-  cPlayer *result; // eax
-  double v12; // [esp+14h] [ebp-Ch]
-  float v13; // [esp+18h] [ebp-8h]
-  float v14; // [esp+1Ch] [ebp-4h]
+  ROOM_SAVE_DATA *RoomSavePtr;
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  cObjScr *scrObj2;
+  cParts *childParts;
+  double x;
+  float pos_x;
+  float y;
+  float z;
+  ROOM_SAVE_DATA *roomSave;
+  cPlayer *player;
+  cPlayer *result;
+  double pos_x2;
+  float ang_y;
+  float v14;
 
   pG->Flags_KEY_LOCK_4_52FC[0] |= KYF_MAX;
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
@@ -567,48 +570,48 @@ cPlayer *R518_startEvent_3C3300()
   SceSleep(0xFu);
   ObjPtr = SmdGetObjPtr(0x36);
   SndCall(6u, 0x1Au, &ObjPtr->pos_94, 0, 0, 0);
-  v2 = SmdGetObjPtr(0x36);
-  SndCall(6u, 0x1Bu, &v2->pos_94, 0, 0, 0);
-  v3 = SmdGetObjPtr(0x36);
-  childParts_F4 = v3->childParts_F4;
-  x = childParts_F4->pos_94.x;
-  v3->be_flag_4 |= 0x20u;
+  scrObj = SmdGetObjPtr(0x36);
+  SndCall(6u, 0x1Bu, &scrObj->pos_94, 0, 0, 0);
+  scrObj2 = SmdGetObjPtr(0x36);
+  childParts = scrObj2->childParts_F4;
+  x = childParts->pos_94.x;
+  scrObj2->be_flag_4 |= 0x20u;
   v14 = x - 1140.0;
-  if ( childParts_F4->pos_94.x > (double)v14 )
+  if ( childParts->pos_94.x > (double)v14 )
   {
     do
     {
-      v12 = v3->childParts_F4->pos_94.x;
-      *((float *)&v12 + 1) = v12 - (38.0 - fRand0_1() * 38.0) * pG->deltaTime_70;
-      v3->childParts_F4->pos_94.x = *((float *)&v12 + 1);
+      pos_x2 = scrObj2->childParts_F4->pos_94.x;
+      *((float *)&pos_x2 + 1) = pos_x2 - (38.0 - fRand0_1() * 38.0) * pG->deltaTime_70;
+      scrObj2->childParts_F4->pos_94.x = *((float *)&pos_x2 + 1);
       SceSleep(1u);
     }
-    while ( v3->childParts_F4->pos_94.x > (double)v14 );
+    while ( scrObj2->childParts_F4->pos_94.x > (double)v14 );
   }
-  v3->childParts_F4->pos_94.x = v14;
+  scrObj2->childParts_F4->pos_94.x = v14;
   SceSleep(0xFu);
   CameraControl::Comeback(&CamCtrl, 0);
   SmdSetTrans(0x12, 1);
   SmdSetTrans(0x32, 1);
   SmdSetTrans(0x33, 1);
   SceEventEnd(0);
-  v6 = pPL->pos_94.x;
+  pos_x = pPL->pos_94.x;
   y = pPL->pos_94.y;
-  v13 = pPL->ang_A0.y;
+  ang_y = pPL->ang_A0.y;
   z = pPL->pos_94.z;
-  v9 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-  v9->save_flg_4[0] |= 0x20000u;
+  roomSave = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
+  roomSave->save_flg_4[0] |= 0x20000u;
   pPL->pos_94.x = 79237.0;
   pPL->pos_94.y = 10468.0;
   pPL->pos_94.z = 3873.0;
   pPL->ang_A0.y = -2.7488937;
   cGameSave::save(&GameSave, pSaveData, 0xFFFFFFFF);
-  v10 = pPL;
-  pPL->pos_94.x = v6;
-  v10->pos_94.y = y;
-  v10->pos_94.z = z;
+  player = pPL;
+  pPL->pos_94.x = pos_x;
+  player->pos_94.y = y;
+  player->pos_94.z = z;
   result = pPL;
-  pPL->ang_A0.y = v13;
+  pPL->ang_A0.y = ang_y;
   return result;
 }
 
@@ -621,15 +624,15 @@ cPlayer *R518_startEvent_3C3300()
 //======================================================================
 void R518_moveObject_3C3670()
 {
-  cObjScr *ObjPtr; // eax
-  cObjScr *v1; // eax
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
 
   SceAtSetEnable(0x2Cu, 0);
   SceAtSetEnable(0x11u, 0);
   ObjPtr = SmdGetObjPtr(0x36);
   ObjPtr->be_flag_4 |= 0x20u;
-  v1 = SmdGetObjPtr(0x36);
-  v1->childParts_F4->pos_94.x = v1->childParts_F4->pos_94.x - 1140.0;
+  scrObj = SmdGetObjPtr(0x36);
+  scrObj->childParts_F4->pos_94.x = scrObj->childParts_F4->pos_94.x - 1140.0;
   EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 0x14u, ESP_CORE_FLAG_NO_SUSPEND, 6u, 0, 0);
 }
 
@@ -639,9 +642,9 @@ void R518_moveObject_3C3670()
 // 1.1.0 FO: 0x003C3C00 | RVA: 0x003C4800 | VA: 0x007C4800 | code: same
 // address taken by: R518Init
 //======================================================================
-void __cdecl R518EventS00_mb()
+void R518EventS00_mb()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
 
   SeAtSetOnOff(0, 0);
   SeAtSetOnOff(1u, 0);
@@ -686,7 +689,7 @@ void __cdecl R518EventS00_mb()
 // name: LIKELY (was unnamed in the original listing)
 // called by: R518_eventWithEnemySpawn_3C39D0
 //======================================================================
-void __cdecl R518_spawnEnemies_3C3960()
+void R518_spawnEnemies_3C3960()
 {
   CameraControl::Comeback(&CamCtrl, 0);
   SceEventEnd(0);
@@ -703,23 +706,24 @@ void __cdecl R518_spawnEnemies_3C3960()
 // 1.1.0 FO: 0x003C3EF0 | RVA: 0x003C4AF0 | VA: 0x007C4AF0 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // address taken by: R518Init
+// call: void __usercall R518_eventWithEnemySpawn_3C39D0(int a1@<edi>)
 //======================================================================
-void __usercall R518_eventWithEnemySpawn_3C39D0(int a1@<edi>)
+void R518_eventWithEnemySpawn_3C39D0(int a1)
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  R518_WORK_mb *v2; // ecx
-  cEm *Ptr; // eax
-  cEm *v4; // esi
-  cEm_vtbl *v5; // edx
+  ROOM_SAVE_DATA *RoomSavePtr;
+  R518_WORK_mb *r518Work;
+  cEm *Ptr;
+  cEm *em;
+  cEm_vtbl *v5;
   void (__thiscall *matUpdate)(cCoord *__hidden); // edx
   float v7[3]; // [esp+4h] [ebp-10h] BYREF
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-  v2 = g_R518_work;
+  r518Work = g_R518_work;
   RoomSavePtr->save_flg_4[0] |= 0x40000000u;
-  EmSetSub(1, 0x29u, 0, v2->EmWrap_30);
+  EmSetSub(1, 0x29u, 0, r518Work->EmWrap_30);
   Ptr = cEmWrap::getPtr(&g_R518_work->EmWrap_30[1]);
-  v4 = Ptr;
+  em = Ptr;
   if ( Ptr )
   {
     v5 = Ptr->__vftable;
@@ -727,16 +731,16 @@ void __usercall R518_eventWithEnemySpawn_3C39D0(int a1@<edi>)
     matUpdate = v5[2].matUpdate;
     v7[1] = 8667.0;
     v7[2] = 31000.0;
-    ((void (__thiscall *)(cEm *, char *, char *, _DWORD, _DWORD, int))matUpdate)(
+    ((void (__thiscall *)(cEm *, char *, char *, uint32_t, uint32_t, int))matUpdate)(
       Ptr,
       (char *)pG->pRoom_40 + pG->pRoom_40[0x30],
       (char *)pG->pRoom_40 + pG->pRoom_40[0x31],
       0,
       0,
       a1);
-    v4->setNoSuspend(v4, 1);
-    v4->__vftable[1].matUpdate(v4);
-    ((void (__thiscall *)(cEm *, float *, int))v4->__vftable[1].setNoItem)(v4, v7, 0xB);
+    em->setNoSuspend(em, 1);
+    em->__vftable[1].matUpdate(em);
+    ((void (__thiscall *)(cEm *, float *, int))em->__vftable[1].setNoItem)(em, v7, 0xB);
   }
   pG->Flags_STATUS_2_5024[0] |= STA_ESP_COMPULSION_NOSUSPEND;
   SceEventStart(1);
@@ -757,43 +761,43 @@ void __usercall R518_eventWithEnemySpawn_3C39D0(int a1@<edi>)
 //======================================================================
 void R518_spawnEnemies_3C3B70()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  R518_WORK_mb *v1; // ecx
+  ROOM_SAVE_DATA *RoomSavePtr;
+  R518_WORK_mb *r518Work;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-  v1 = g_R518_work;
+  r518Work = g_R518_work;
   RoomSavePtr->save_flg_4[0] |= 0x20000000u;
-  EmFarDelete(3, 0xA, 1, v1->EmWrap_30);
+  EmFarDelete(3, 0xA, 1, r518Work->EmWrap_30);
   switch ( SceCountEmAlive(0x10, 0x20) )
   {
-    case 0u:
-    case 1u:
-    case 2u:
-    case 3u:
+    case 0:
+    case 1:
+    case 2:
+    case 3:
       EmSetSub(4, 0x2Bu, 0, g_R518_work->EmWrap_30);
       SceSleep(1u);
       goto LABEL_3;
-    case 4u:
+    case 4:
 LABEL_3:
       EmSetSub(5, 0x4Eu, 0, g_R518_work->EmWrap_30);
       SceSleep(1u);
       goto LABEL_4;
-    case 5u:
+    case 5:
 LABEL_4:
       EmSetSub(6, 0x50u, 0, g_R518_work->EmWrap_30);
       SceSleep(1u);
       goto LABEL_5;
-    case 6u:
+    case 6:
 LABEL_5:
       EmSetSub(7, 0x46u, 0, g_R518_work->EmWrap_30);
       SceSleep(1u);
       goto LABEL_6;
-    case 7u:
+    case 7:
 LABEL_6:
       EmSetSub(8, 0x47u, 0, g_R518_work->EmWrap_30);
       SceSleep(1u);
       goto LABEL_7;
-    case 8u:
+    case 8:
 LABEL_7:
       EmSetSub(9, 0x48u, 0, g_R518_work->EmWrap_30);
       break;
@@ -812,35 +816,35 @@ LABEL_7:
 //======================================================================
 void R518_spawnEnemies_3C3CF0()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  R518_WORK_mb *v1; // ecx
+  ROOM_SAVE_DATA *RoomSavePtr;
+  R518_WORK_mb *r518Work;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-  v1 = g_R518_work;
+  r518Work = g_R518_work;
   RoomSavePtr->save_flg_4[0] |= 0x10000000u;
-  EmFarDelete(5, 0xA, 1, v1->EmWrap_30);
+  EmFarDelete(5, 0xA, 1, r518Work->EmWrap_30);
   switch ( SceCountEmAlive(0x10, 0x20) )
   {
-    case 0u:
-    case 1u:
-    case 2u:
-    case 3u:
-    case 4u:
-    case 5u:
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    case 5:
       setEm(0x3Fu, 0xFFFFFFFF, 1, 1, 1);
       SceSleep(1u);
       goto LABEL_3;
-    case 6u:
+    case 6:
 LABEL_3:
       setEm(0x51u, 0xFFFFFFFF, 1, 1, 1);
       SceSleep(1u);
       goto LABEL_4;
-    case 7u:
+    case 7:
 LABEL_4:
       setEm(0x55u, 0xFFFFFFFF, 1, 1, 1);
       SceSleep(1u);
       goto LABEL_5;
-    case 8u:
+    case 8:
 LABEL_5:
       setEm(0x60u, 0xFFFFFFFF, 1, 1, 1);
       break;
@@ -858,7 +862,7 @@ LABEL_5:
 //======================================================================
 cEm *noxref_3C4F20()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x4000000u;
@@ -878,13 +882,13 @@ cEm *noxref_3C4F20()
 // name: GUESS (was unnamed in the original listing)
 // address taken by: R518_eventWithEnemySpawn_3C4240
 //======================================================================
-void __cdecl R518_spawnEnemies_3C3EA0()
+void R518_spawnEnemies_3C3EA0()
 {
-  uint32_t SndHandleId_16C; // eax
-  uint32_t SndHandleId_170; // eax
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  uint32_t SndHandleId_174; // eax
-  uint32_t SndHandleId_178; // eax
+  uint32_t SndHandleId;
+  uint32_t SndHandleId2;
+  ROOM_SAVE_DATA *RoomSavePtr;
+  uint32_t SndHandleId3;
+  uint32_t SndHandleId4;
 
   CameraControl::Comeback(&CamCtrl, 0);
   SceEventEnd(0);
@@ -892,12 +896,12 @@ void __cdecl R518_spawnEnemies_3C3EA0()
   {
     SmdGetObjPtr(0x2A)->pos_94.y = 8124.0;
     SceAtSetEnable(0x1Fu, 1);
-    SndHandleId_16C = g_R518_work->SndHandleId_16C;
-    if ( SndHandleId_16C )
-      SndStop(SndHandleId_16C, 0);
-    SndHandleId_170 = g_R518_work->SndHandleId_170;
-    if ( SndHandleId_170 )
-      SndStop(SndHandleId_170, 0);
+    SndHandleId = g_R518_work->SndHandleId_16C;
+    if ( SndHandleId )
+      SndStop(SndHandleId, 0);
+    SndHandleId2 = g_R518_work->SndHandleId_170;
+    if ( SndHandleId2 )
+      SndStop(SndHandleId2, 0);
     pG->Flags_ROOM_0_174[0] |= 0x40000000u;
   }
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x2000000) == 0 )
@@ -929,12 +933,12 @@ void __cdecl R518_spawnEnemies_3C3EA0()
     EffectEfmDelete(ESP_CORE_FLAG_NO_SUSPEND, 5u, 0);
     EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 9u, ESP_CORE_FLAG_NO_SUSPEND, 4u, 0, 0);
     EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 0xBu, ESP_CORE_FLAG_NO_SUSPEND, 5u, 0, 0);
-    SndHandleId_174 = g_R518_work->SndHandleId_174;
-    if ( SndHandleId_174 )
-      SndStop(SndHandleId_174, 0);
-    SndHandleId_178 = g_R518_work->SndHandleId_178;
-    if ( SndHandleId_178 )
-      SndStop(SndHandleId_178, 0);
+    SndHandleId3 = g_R518_work->SndHandleId_174;
+    if ( SndHandleId3 )
+      SndStop(SndHandleId3, 0);
+    SndHandleId4 = g_R518_work->SndHandleId_178;
+    if ( SndHandleId4 )
+      SndStop(SndHandleId4, 0);
     pG->Flags_ROOM_0_174[0] |= 0x20000000u;
   }
   EffectEspDelete(ESP_CORE_FLAG_NO_SUSPEND, 7u, 0, 0);
@@ -955,7 +959,7 @@ void __cdecl R518_spawnEnemies_3C3EA0()
 //======================================================================
 void R518_eventWithEnemySpawn_3C4240()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
 
   SceEventStart(0);
   SceDestroyEm(0x10, 0x20);
@@ -985,15 +989,15 @@ void R518_eventWithEnemySpawn_3C4240()
 // name: LIKELY (was unnamed in the original listing)
 // address taken by: R518_eventWithEnemySpawn_3C43E0
 //======================================================================
-void __cdecl R518_endEvent_3C4370()
+void R518_endEvent_3C4370()
 {
-  R518_WORK_mb *v0; // ecx
+  R518_WORK_mb *r518Work;
 
   CameraControl::Comeback(&CamCtrl, 0);
   SceEventEnd(0);
-  v0 = g_R518_work;
+  r518Work = g_R518_work;
   pG->Flags_STATUS_2_5024[0] &= ~STA_ESP_COMPULSION_NOSUSPEND;
-  cEmWrap::setRno(&v0->EmWrap_24, 1u, 0, 0, 0);
+  cEmWrap::setRno(&r518Work->EmWrap_24, 1u, 0, 0, 0);
   cEmWrap::setNoSuspend(&g_R518_work->EmWrap_24, 0);
   SceExit();
 }
@@ -1007,16 +1011,16 @@ void __cdecl R518_endEvent_3C4370()
 //======================================================================
 void R518_eventWithEnemySpawn_3C43E0()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  R518_WORK_mb *v1; // ecx
-  R518_WORK_mb *v2; // ecx
+  ROOM_SAVE_DATA *RoomSavePtr;
+  R518_WORK_mb *r518Work;
+  R518_WORK_mb *r518Work2;
 
   while ( !SceCheckEventStart() )
     SceSleep(1u);
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-  v1 = g_R518_work;
+  r518Work = g_R518_work;
   RoomSavePtr->save_flg_4[0] |= 0x1000000u;
-  cEmWrap::setEm(&v1->EmWrap_24, 0x85u, 0xFFFFFFFF, 1, 1, 1);
+  cEmWrap::setEm(&r518Work->EmWrap_24, 0x85u, 0xFFFFFFFF, 1, 1, 1);
   cEmWrap::setNoSuspend(&g_R518_work->EmWrap_24, 1u);
   cEmWrap::setFindPL(&g_R518_work->EmWrap_24);
   pG->Flags_STATUS_2_5024[0] |= STA_ESP_COMPULSION_NOSUSPEND;
@@ -1028,9 +1032,9 @@ void R518_eventWithEnemySpawn_3C43E0()
   SceSetEventCancel(0, 0, 0, 0xFFFFFFFF, 1);
   CameraControl::Comeback(&CamCtrl, 0);
   SceEventEnd(0);
-  v2 = g_R518_work;
+  r518Work2 = g_R518_work;
   pG->Flags_STATUS_2_5024[0] &= ~STA_ESP_COMPULSION_NOSUSPEND;
-  cEmWrap::setRno(&v2->EmWrap_24, 1u, 0, 0, 0);
+  cEmWrap::setRno(&r518Work2->EmWrap_24, 1u, 0, 0, 0);
   cEmWrap::setNoSuspend(&g_R518_work->EmWrap_24, 0);
   SceExit();
 }
@@ -1042,15 +1046,15 @@ void R518_eventWithEnemySpawn_3C43E0()
 // name: LIKELY (was unnamed in the original listing)
 // address taken by: R518_eventWithEnemySpawn_3C45C0
 //======================================================================
-void __cdecl R518_endEvent_3C4570()
+void R518_endEvent_3C4570()
 {
-  R518_WORK_mb *v0; // ecx
+  R518_WORK_mb *r518Work;
 
   CameraControl::Comeback(&CamCtrl, 0);
   SceEventEnd(0);
-  v0 = g_R518_work;
+  r518Work = g_R518_work;
   pG->Flags_STATUS_2_5024[0] &= ~STA_ESP_COMPULSION_NOSUSPEND;
-  cEmWrap::setNoSuspend(&v0->EmWrap_18, 0);
+  cEmWrap::setNoSuspend(&r518Work->EmWrap_18, 0);
   SceExit();
 }
 
@@ -1063,20 +1067,20 @@ void __cdecl R518_endEvent_3C4570()
 //======================================================================
 void R518_eventWithEnemySpawn_3C45C0()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  R518_WORK_mb *v1; // ecx
-  cEm *Ptr; // eax
-  R518_WORK_mb *v3; // ecx
+  ROOM_SAVE_DATA *RoomSavePtr;
+  R518_WORK_mb *r518Work;
+  cEm *Ptr;
+  R518_WORK_mb *r518Work2;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-  v1 = g_R518_work;
+  r518Work = g_R518_work;
   RoomSavePtr->save_flg_4[0] |= 0x800000u;
-  cEmWrap::setEm(&v1->EmWrap_18, 0x84u, 0xFFFFFFFF, 1, 1, 1);
+  cEmWrap::setEm(&r518Work->EmWrap_18, 0x84u, 0xFFFFFFFF, 1, 1, 1);
   cEmWrap::setNoSuspend(&g_R518_work->EmWrap_18, 1u);
   cEmWrap::setFindPL(&g_R518_work->EmWrap_18);
   Ptr = cEmWrap::getPtr(&g_R518_work->EmWrap_18);
   if ( Ptr )
-    ((void (__thiscall *)(cEm *, char *, char *, _DWORD, _DWORD))Ptr->__vftable[2].matUpdate)(
+    ((void (__thiscall *)(cEm *, char *, char *, uint32_t, uint32_t))Ptr->__vftable[2].matUpdate)(
       Ptr,
       (char *)pG->pRoom_40 + pG->pRoom_40[0x30],
       (char *)pG->pRoom_40 + pG->pRoom_40[0x31],
@@ -1091,9 +1095,9 @@ void R518_eventWithEnemySpawn_3C45C0()
   SceSetEventCancel(0, 0, 0, 0xFFFFFFFF, 1);
   CameraControl::Comeback(&CamCtrl, 0);
   SceEventEnd(0);
-  v3 = g_R518_work;
+  r518Work2 = g_R518_work;
   pG->Flags_STATUS_2_5024[0] &= ~STA_ESP_COMPULSION_NOSUSPEND;
-  cEmWrap::setNoSuspend(&v3->EmWrap_18, 0);
+  cEmWrap::setNoSuspend(&r518Work2->EmWrap_18, 0);
   SceExit();
 }
 
@@ -1102,17 +1106,18 @@ void R518_eventWithEnemySpawn_3C45C0()
 // FO: 0x003C3B60 | RVA: 0x003C4760 | VA: 0x007C4760 | address: VERIFIED
 // 1.1.0 FO: 0x003C4C80 | RVA: 0x003C5880 | VA: 0x007C5880 | code: same
 // called by: nobody found
+// call: void __usercall noxref_3C5880(uint32_t a1@<eax>)
 //======================================================================
-void __usercall noxref_3C5880(uint32_t a1@<eax>)
+void noxref_3C5880(uint32_t no2)
 {
-  R518_WORK_mb *v1; // eax
-  int16_t v2; // dx
+  R518_WORK_mb *r518Work;
+  int16_t v2;
 
-  cEmWrap::setEm(&g_R518_work->EmWrap_A8[g_R518_work->field_164 + 4], a1, 0xFFFFFFFF, 1, 1, 1);
-  v1 = g_R518_work;
+  cEmWrap::setEm(&g_R518_work->EmWrap_A8[g_R518_work->field_164 + 4], no2, 0xFFFFFFFF, 1, 1, 1);
+  r518Work = g_R518_work;
   v2 = g_R518_work->field_164;
   g_R518_work->field_164 = v2 + 1;
-  v1->field_166 |= 1 << (v2 + 4);
+  r518Work->field_166 |= 1 << (v2 + 4);
 }
 
 //======================================================================
@@ -1121,60 +1126,60 @@ void __usercall noxref_3C5880(uint32_t a1@<eax>)
 // 1.1.0 FO: 0x003C4CE0 | RVA: 0x003C58E0 | VA: 0x007C58E0 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // address taken by: R518_eventWithEnemySpawn_3C5190
+// call: __thiscall
 //======================================================================
-void __thiscall R518_playSound_3C47C0(cModel *this)
+void R518_playSound_3C47C0(cModel *this)
 {
-  R518_WORK_mb *v1; // ecx
-  cModel *v2; // esi
-  GLOBAL_WK *v3; // edx
-  cModel *v4; // ecx
-  cModel *v5; // [esp+0h] [ebp-4h] BYREF
+  R518_WORK_mb *r518Work;
+  cModel *model;
+  GLOBAL_WK *game;
+  cModel *model2;
+  cModel *model3;
 
-  v5 = this;
-  if ( !getRoomEtcDram(0x23u, (cEmBarrel **)&v5, 1) )
+  model3 = this;
+  if ( !getRoomEtcDram(0x23u, (cEmBarrel **)&model3, 1) )
     SceExit();
-  v5->be_flag_4 |= 2u;
-  v1 = g_R518_work;
+  model3->be_flag_4 |= 2u;
+  r518Work = g_R518_work;
   g_R518_work->deltaTimeRelated_168 = 0.0;
-  v2 = v5;
-  if ( v5->pos_94.y > 10470.0 )
+  model = model3;
+  if ( model3->pos_94.y > 10470.0 )
   {
     while ( 1 )
     {
-      v3 = pG;
-      v2->pos_94.y = v2->pos_94.y - v1->deltaTimeRelated_168 * pG->deltaTime_70;
-      v1->deltaTimeRelated_168 = v3->deltaTime_70 * 5.0 + v1->deltaTimeRelated_168;
-      v4 = v5;
-      if ( 120.0 * flt_81EDB4 > v5->ang_A0.z )
+      game = pG;
+      model->pos_94.y = model->pos_94.y - r518Work->deltaTimeRelated_168 * pG->deltaTime_70;
+      r518Work->deltaTimeRelated_168 = game->deltaTime_70 * 5.0 + r518Work->deltaTimeRelated_168;
+      model2 = model3;
+      if ( 120.0 * flt_81EDB4 > model3->ang_A0.z )
       {
-        v5->ang_A0.z = flt_81EDB4 * 4.0 * v3->deltaTime_70 + v5->ang_A0.z;
-        v4 = v5;
+        model3->ang_A0.z = flt_81EDB4 * 4.0 * game->deltaTime_70 + model3->ang_A0.z;
+        model2 = model3;
       }
-      RotMatrix(v4->mat_C, &v4->ang_A0);
-      TransMatrix(v5->mat_C, &v5->pos_94);
-      ScaleMatrix(v5->mat_C, &v5->scale_AC);
-      cModel::partsMatCalc(v5);
-      cModel::partsWorldCalc(v5);
+      RotMatrix(model2->mat_C, &model2->ang_A0);
+      TransMatrix(model3->mat_C, &model3->pos_94);
+      ScaleMatrix(model3->mat_C, &model3->scale_AC);
+      cModel::partsMatCalc(model3);
+      cModel::partsWorldCalc(model3);
       if ( (pG->Flags_ROOM_0_174[0] & 0x80000000) != 0 )
         break;
       SceSleep(1u);
-      v2 = v5;
-      if ( v5->pos_94.y <= 10470.0 )
+      model = model3;
+      if ( model3->pos_94.y <= 10470.0 )
         goto LABEL_12;
-      v1 = g_R518_work;
+      r518Work = g_R518_work;
     }
-    v2 = v5;
+    model = model3;
   }
 LABEL_12:
   if ( (pG->Flags_ROOM_0_174[0] & 0x80000000) == 0 )
   {
-    SndCall(6u, 0, &v2->pos_94, 0, 0, 0);
-    v2 = v5;
+    SndCall(6u, 0, &model->pos_94, 0, 0, 0);
+    model = model3;
   }
-  v2->be_flag_4 &= ~2u;
+  model->be_flag_4 &= ~2u;
   SceExit();
 }
-// 81EDB4: using guessed type float flt_81EDB4;
 
 //======================================================================
 // R518_showMessage_3C49B0
@@ -1198,8 +1203,8 @@ void R518_showMessage_3C49B0()
 //======================================================================
 void R518_startEvent_3C49F0()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  cObjScr *ObjPtr; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
+  cObjScr *ObjPtr;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x100000u;
@@ -1228,8 +1233,8 @@ void R518_startEvent_3C49F0()
 //======================================================================
 void R518_startEvent_3C4B00()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  cObjScr *ObjPtr; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
+  cObjScr *ObjPtr;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x80000u;
@@ -1259,8 +1264,8 @@ void R518_startEvent_3C4B00()
 //======================================================================
 void R518_startEvent_3C4C40()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  cObjScr *ObjPtr; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
+  cObjScr *ObjPtr;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x40000u;
@@ -1288,21 +1293,21 @@ void R518_startEvent_3C4C40()
 // name: LIKELY (was unnamed in the original listing)
 // address taken by: R518_spawnEnemies_3C4FF0
 //======================================================================
-void __cdecl R518_spawnEnemies_3C4D80()
+void R518_spawnEnemies_3C4D80()
 {
-  R518_WORK_mb *v0; // ecx
-  int v1; // ebx
-  int v2; // edi
-  int i; // esi
-  bool isActive; // al
-  R518_WORK_mb *v5; // eax
-  int16_t v6; // dx
-  int v7; // edi
-  int j; // esi
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  _DWORD v10[11]; // [esp+Ch] [ebp-30h]
+  R518_WORK_mb *r518Work;
+  int v1;
+  int __rol4__Ret;
+  int i;
+  bool isActive;
+  R518_WORK_mb *r518Work2;
+  int16_t v6;
+  int v7;
+  int j;
+  ROOM_SAVE_DATA *RoomSavePtr;
+  uint32_t v10[11];
 
-  v0 = g_R518_work;
+  r518Work = g_R518_work;
   v10[0] = 0x3B;
   v10[1] = 0x43;
   v10[2] = 0x4A;
@@ -1317,28 +1322,28 @@ void __cdecl R518_spawnEnemies_3C4D80()
   do
   {
     v1 = 0;
-    v2 = 1;
+    __rol4__Ret = 1;
     for ( i = 0xA8; i < 0x15C; i += 0xC )
     {
-      if ( (v0->field_166 & (unsigned __int16)v2) != 0 )
+      if ( (r518Work->field_166 & (uint16_t)__rol4__Ret) != 0 )
       {
-        isActive = cEmWrap::isActive((cEmWrap *)((char *)&v0->EmWrap_0 + i));
-        v0 = g_R518_work;
+        isActive = cEmWrap::isActive((cEmWrap *)((char *)&r518Work->EmWrap_0 + i));
+        r518Work = g_R518_work;
         if ( isActive )
           ++v1;
       }
-      v2 = __ROL4__(v2, 1);
+      __rol4__Ret = __ROL4__(__rol4__Ret, 1);
     }
     if ( v1 < 3 )
     {
-      cEmWrap::setEm(&v0->EmWrap_A8[v0->field_164 + 4], v10[v0->field_164], 0xFFFFFFFF, 1, 1, 1);
-      v5 = g_R518_work;
+      cEmWrap::setEm(&r518Work->EmWrap_A8[r518Work->field_164 + 4], v10[r518Work->field_164], 0xFFFFFFFF, 1, 1, 1);
+      r518Work2 = g_R518_work;
       v6 = g_R518_work->field_164;
       g_R518_work->field_166 |= 1 << (v6 + 4);
-      v5->field_164 = v6 + 1;
+      r518Work2->field_164 = v6 + 1;
     }
     SceSleep(1u);
-    v0 = g_R518_work;
+    r518Work = g_R518_work;
   }
   while ( g_R518_work->field_164 < 0xB );
   v7 = 0;
@@ -1346,17 +1351,17 @@ void __cdecl R518_spawnEnemies_3C4D80()
   {
     while ( 1 )
     {
-      if ( cEmWrap::isActive((cEmWrap *)((char *)&v0->EmWrap_0 + j)) )
+      if ( cEmWrap::isActive((cEmWrap *)((char *)&r518Work->EmWrap_0 + j)) )
         ++v7;
       j += 0xC;
       if ( j >= 0x15C )
         break;
-      v0 = g_R518_work;
+      r518Work = g_R518_work;
     }
     SceSleep(1u);
     if ( !v7 )
       break;
-    v0 = g_R518_work;
+    r518Work = g_R518_work;
     v7 = 0;
   }
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
@@ -1379,7 +1384,7 @@ void __cdecl R518_spawnEnemies_3C4D80()
 // name: LIKELY (was unnamed in the original listing)
 // called by: R518_eventWithEnemySpawn_3C5190
 //======================================================================
-void __cdecl R518_spawnEnemies_3C4FF0()
+void R518_spawnEnemies_3C4FF0()
 {
   EffectEspDelete(ESP_CORE_FLAG_NO_SUSPEND, 2u, 0, 0);
   EffectEspgenDelete(ESP_CORE_FLAG_NO_SUSPEND, 2u, 0);
@@ -1413,8 +1418,8 @@ void __cdecl R518_spawnEnemies_3C4FF0()
 //======================================================================
 void R518_eventWithEnemySpawn_3C5190()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  cEm *Ptr; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
+  cEm *Ptr;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x8000000u;
@@ -1423,7 +1428,7 @@ void R518_eventWithEnemySpawn_3C5190()
   cEmWrap::setNoSuspend(&g_R518_work->EmWrap_0, 1u);
   Ptr = cEmWrap::getPtr(&g_R518_work->EmWrap_0);
   if ( Ptr )
-    *(_WORD *)&Ptr->Motion_1D8.Hokan_frame_C4 = 0;
+    *(uint16_t *)&Ptr->Motion_1D8.Hokan_frame_C4 = 0;
   SceEventStart(0);
   EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 0x15u, ESP_CORE_FLAG_NO_SUSPEND, 2u, 0, 0);
   SceSetEventCancel(1, R518_spawnEnemies_3C4FF0, 0, 0, 1);
@@ -1441,27 +1446,27 @@ void R518_eventWithEnemySpawn_3C5190()
 // 1.1.0 FO: 0x003C57F0 | RVA: 0x003C63F0 | VA: 0x007C63F0 | code: same
 // address taken by: prologSt5
 //======================================================================
-void __cdecl R518Init()
+void R518Init()
 {
-  AdaMissionStart *v0; // eax
-  cObjScr *ObjPtr; // eax
-  cObjScr *v2; // eax
-  cObjScr *v3; // eax
-  cObj *v4; // eax
-  R518_WORK_mb *v5; // ecx
-  R518_WORK_mb *v6; // eax
-  uint32_t i; // esi
-  cEm *ppEm; // [esp+0h] [ebp-24h] BYREF
-  cEmWindow *v9; // [esp+4h] [ebp-20h] BYREF
-  Vec pos; // [esp+8h] [ebp-1Ch] BYREF
-  Vec ang; // [esp+14h] [ebp-10h] BYREF
+  AdaMissionStart *adaMissionStart;
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  cObjScr *scrObj2;
+  cObj *obj;
+  R518_WORK_mb *r518Work;
+  R518_WORK_mb *r518Work2;
+  uint32_t i;
+  cEm *ppEm;
+  cEmWindow *emWindow;
+  Vec pos;
+  Vec ang;
 
   g_R518_work = (R518_WORK_mb *)mem_calloc(0x180u, 0, 0, 1, 0xDu);
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x80000000) == 0 )
   {
-    v0 = (AdaMissionStart *)operator new(0x10u);
-    g_R518_work->AdaMissionStart_17C = v0;
-    AdaMissionStart::read(v0);
+    adaMissionStart = (AdaMissionStart *)operator new(0x10u);
+    g_R518_work->AdaMissionStart_17C = adaMissionStart;
+    AdaMissionStart::read(adaMissionStart);
   }
   pG->Flags_DEBUG_1_64 |= DBG_WARN_LEVEL_LOW;
   R517_CleanupRoomAndOpenDoor();
@@ -1493,10 +1498,10 @@ void __cdecl R518Init()
     SceAtDataSet_exec(0xBu, SCE_LEVEL_ANY, 0, R518_eventWithEnemySpawn_3C43E0, 0, 1u);
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x800000) == 0 )
     SceAtDataSet_exec(0xCu, SCE_LEVEL_ANY, 0, R518_eventWithEnemySpawn_3C45C0, 0, 1u);
-  if ( getRoomEtcWindow(0x1Eu, &v9, 1) )
+  if ( getRoomEtcWindow(0x1Eu, &emWindow, 1) )
   {
-    cEmWindow::SetBreakModel(v9);
-    v9->be_flag_4 &= ~2u;
+    cEmWindow::SetBreakModel(emWindow);
+    emWindow->be_flag_4 &= ~2u;
   }
   SmdSetTrans(0x25, 0);
   SmdSetTrans(0x27, 0);
@@ -1519,10 +1524,10 @@ void __cdecl R518Init()
   SceAtSetEnable(0x29u, 1);
   ObjPtr = SmdGetObjPtr(0x2E);
   ObjPtr->be_flag_4 |= 0x20u;
-  v2 = SmdGetObjPtr(0x2F);
-  v2->be_flag_4 |= 0x20u;
-  v3 = SmdGetObjPtr(0x30);
-  v3->be_flag_4 |= 0x20u;
+  scrObj = SmdGetObjPtr(0x2F);
+  scrObj->be_flag_4 |= 0x20u;
+  scrObj2 = SmdGetObjPtr(0x30);
+  scrObj2->be_flag_4 |= 0x20u;
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x100000) != 0 )
   {
     if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x2000000) == 0 )
@@ -1567,26 +1572,26 @@ void __cdecl R518Init()
     ang.x = 0.0;
     ang.y = 0.0;
     ang.z = 0.0;
-    v4 = SetObjSmd(
+    obj = SetObjSmd(
            (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x23],
            (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x24],
            &pos,
            &ang,
            0x10u,
            1);
-    v5 = g_R518_work;
-    g_R518_work->SmdObjPtr_15C = v4;
-    v4->LightInfo_164.EnableMask_50 = 4;
+    r518Work = g_R518_work;
+    g_R518_work->SmdObjPtr_15C = obj;
+    obj->LightInfo_164.EnableMask_50 = 4;
     cModel::motionSet(
-      v5->SmdObjPtr_15C,
+      r518Work->SmdObjPtr_15C,
       (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x25]),
       0xAu,
       0,
       (MOTION_FLAGS_mb)1u,
       0);
-    v6 = g_R518_work;
+    r518Work2 = g_R518_work;
     g_R518_work->SmdObjPtr_15C->Motion_1D8.Seq_speed_C0 = 0.0;
-    v6->SmdObjPtr_15C->be_flag_4 |= 0x1000u;
+    r518Work2->SmdObjPtr_15C->be_flag_4 |= 0x1000u;
   }
   SmdSetTrans(0x22, 0);
   for ( i = 0; i < 0x40; ++i )
@@ -1602,7 +1607,7 @@ void __cdecl R518Init()
     SceAtSetEnable(0x31u, 0);
   }
   SceAtDataSet_exec(0, SCE_LEVEL_ANY, 0, R518_showMessage_3C49B0, 0, 1u);
-  if ( pG->prevRoomId_4FB0 != 0x519
+  if ( pG->prevRoomId_4FB0 != ROOM_R519
     && (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x20000) != 0
     && (pG->Flags_SYSTEM_0_54 & SYS_CONTINUE) != 0 )
   {
@@ -1634,6 +1639,4 @@ void dynInit_flt_87BEAC_plusPi_6FF6E0()
 {
   flt_87BEAC = flt_81EDB0 + 3.141592741012573;
 }
-// 81EDB0: using guessed type float flt_81EDB0;
-// 87BEAC: using guessed type float flt_87BEAC;
 

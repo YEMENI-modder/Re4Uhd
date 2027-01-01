@@ -23,16 +23,15 @@ _UNKNOWN unk_105D0F4; // weak | EXE VA 0x0145986C (1.1.0: 0x0145D0F4) WEAK
 // name: UNKNOWN
 // called by: sub_627E90
 //======================================================================
-int (*__cdecl sub_6B5700(int a1))(void)
+int (*sub_6B5700(int a1))(void)
 {
-  int (*result)(void); // eax
+  int (*result)(void);
 
   result = (int (*)(void))dword_E986DC;
   if ( dword_E986DC )
     return (int (*)(void))dword_E986DC(a1);
   return result;
 }
-// E986DC: using guessed type int (__cdecl *dword_E986DC)(_DWORD);
 
 //======================================================================
 // Audio_stopAndCleanup
@@ -40,22 +39,22 @@ int (*__cdecl sub_6B5700(int a1))(void)
 // 1.1.0 FO: 0x006B5EC0 | RVA: 0x006B6AC0 | VA: 0x00AB6AC0 | code: same
 // address taken by: cri_lpcm_ADXT_Stop_6B5940
 //======================================================================
-int __cdecl Audio_stopAndCleanup(int a1)
+int Audio_stopAndCleanup(int a1)
 {
-  int result; // eax
-  int audioObj; // edi
-  _DWORD *pAudioData; // esi
-  int v4; // esi
+  int result;
+  int audioObj;
+  uint32_t *pAudioData;
+  int criLpcmCheck6b8c50Ret;
 
   result = a1;
-  audioObj = *(_DWORD *)(*(_DWORD *)(a1 + 4) + 4);
-  pAudioData = *(_DWORD **)(audioObj + 0xDC);   // 访问偏移0xDC的音频数据指针
+  audioObj = *(uint32_t *)(*(uint32_t *)(a1 + 4) + 4);
+  pAudioData = *(uint32_t **)(audioObj + 0xDC);   // 访问偏移0xDC的音频数据指针
   if ( pAudioData )
   {
     ADXT_Stop(a1);
     XA2RNA_Resume_0(pAudioData);
     cri_lpcm_CRICRS_Enter_6B8D30(pAudioData);
-    *(_DWORD *)(audioObj + 0xDC) = 0;
+    *(uint32_t *)(audioObj + 0xDC) = 0;
     if ( --dword_105D0EC )
     {
       return 0;
@@ -63,16 +62,14 @@ int __cdecl Audio_stopAndCleanup(int a1)
     else
     {
       CRICRS_Enter(lpCriticalSection);
-      v4 = cri_lpcm_check_6B8C50();
+      criLpcmCheck6b8c50Ret = cri_lpcm_check_6B8C50();
       CRICRS_Leave(lpCriticalSection);
       CRICRS_Destroy(lpCriticalSection);
-      return v4;
+      return criLpcmCheck6b8c50Ret;
     }
   }
   return result;
 }
-// 6BA600: using guessed type _DWORD __cdecl XA2RNA_Resume_0(_DWORD);
-// 105D0EC: using guessed type int dword_105D0EC;
 
 //======================================================================
 // call_XA2RNA_Resume_0_6B5750
@@ -81,18 +78,17 @@ int __cdecl Audio_stopAndCleanup(int a1)
 // name: LIKELY (was unnamed in the original listing)
 // address taken by: cri_lpcm_ADXT_Stop_6B5940
 //======================================================================
-int __cdecl call_XA2RNA_Resume_0_6B5750(int a1)
+int call_XA2RNA_Resume_0_6B5750(int a1)
 {
-  int v1; // edx
-  int result; // eax
+  int v1;
+  int result;
 
-  v1 = *(_DWORD *)(*(_DWORD *)(a1 + 4) + 4);
-  result = *(_DWORD *)(v1 + 0xDC);
+  v1 = *(uint32_t *)(*(uint32_t *)(a1 + 4) + 4);
+  result = *(uint32_t *)(v1 + 0xDC);
   if ( result )
-    return XA2RNA_Resume_0(*(_DWORD *)(v1 + 0xDC));
+    return XA2RNA_Resume_0(*(uint32_t *)(v1 + 0xDC));
   return result;
 }
-// 6BA600: using guessed type _DWORD __cdecl XA2RNA_Resume_0(_DWORD);
 
 //======================================================================
 // uses_XA2RNA_Resume_0_6B5770
@@ -101,69 +97,67 @@ int __cdecl call_XA2RNA_Resume_0_6B5750(int a1)
 // name: GUESS (was unnamed in the original listing)
 // address taken by: cri_lpcm_ADXT_Stop_6B5940
 //======================================================================
-unsigned int __cdecl uses_XA2RNA_Resume_0_6B5770(int a1)
+uint32_t uses_XA2RNA_Resume_0_6B5770(int a1)
 {
-  int v1; // esi
-  _DWORD *v2; // edi
-  unsigned int result; // eax
-  int i; // ebx
-  int v5; // ecx
-  int v6; // edx
-  int v7; // eax
-  int v8; // eax
-  int v9; // ecx
-  unsigned int v10; // [esp+Ch] [ebp-10h] BYREF
-  int v11; // [esp+10h] [ebp-Ch] BYREF
-  int v12; // [esp+14h] [ebp-8h] BYREF
-  int v13; // [esp+18h] [ebp-4h] BYREF
+  int v1;
+  uint32_t *v2;
+  uint32_t result;
+  int i;
+  int v5;
+  int v6;
+  int v7;
+  int v8;
+  int v9;
+  uint32_t v10;
+  int v11;
+  int v12;
+  int v13;
 
   v1 = a1;
-  v2 = *(_DWORD **)(a1 + 0xDC);
+  v2 = *(uint32_t **)(a1 + 0xDC);
   sub_6B92B0(v2, &a1);
   if ( !a1 )
   {
-    *(_DWORD *)(v1 + 0x90) = 0;
-    *(_DWORD *)(v1 + 0x88) = 0;
+    *(uint32_t *)(v1 + 0x90) = 0;
+    *(uint32_t *)(v1 + 0x88) = 0;
     XA2RNA_Resume_0(v2);
   }
-  result = *(_DWORD *)(v1 + 4);
+  result = *(uint32_t *)(v1 + 4);
   if ( result == 1 )
   {
-    *(_DWORD *)(v1 + 0x88) = 0;
+    *(uint32_t *)(v1 + 0x88) = 0;
     result = cri_lpcm_CRICRS_Enter_6B91D0(v2);
-    *(_DWORD *)(v1 + 4) = 2;
+    *(uint32_t *)(v1 + 4) = 2;
   }
   else if ( result == 2 )
   {
-    for ( i = 0; i < *(_DWORD *)(v1 + 0xE4); ++i )
+    for ( i = 0; i < *(uint32_t *)(v1 + 0xE4); ++i )
       uses_CRICRS_Enter_CRICRS_Leave_6B98C0((int)v2);
     cri_lpcm_CRICRS_Enter_6B9370((int)v2, &v11);
     cri_lpcm_CRICRS_Enter_6B9310((int)v2, &v12);
     cri_lpcm_CRICRS_Enter_6B9430((int)v2, &v10);
     cri_lpcm_CRICRS_Enter_6B9490((int)v2, &v13);
-    v5 = *(_DWORD *)(v1 + 0x88);
+    v5 = *(uint32_t *)(v1 + 0x88);
     v6 = v11;
-    *(_BYTE *)(v1 + 0xE) = v12;
+    *(uint8_t *)(v1 + 0xE) = v12;
     v7 = v10 - v5;
-    *(_DWORD *)(v1 + 0x14) = v6;
-    *(_DWORD *)(v1 + 0x90) = v7;
+    *(uint32_t *)(v1 + 0x14) = v6;
+    *(uint32_t *)(v1 + 0x90) = v7;
     v8 = v5 + v7;
     v9 = v13;
-    *(_DWORD *)(v1 + 0x88) = v8;
-    *(_DWORD *)(v1 + 0x94) = v9;
+    *(uint32_t *)(v1 + 0x88) = v8;
+    *(uint32_t *)(v1 + 0x94) = v9;
     result = sub_6B92B0(v2, &a1);
     if ( a1 == 3 )
     {
       XA2RNA_Resume_0(v2);
       result = v10;
-      *(_DWORD *)(v1 + 0x18) = v10;
-      *(_DWORD *)(v1 + 4) = 0;
+      *(uint32_t *)(v1 + 0x18) = v10;
+      *(uint32_t *)(v1 + 4) = 0;
     }
   }
   return result;
 }
-// 6BA600: using guessed type _DWORD __cdecl XA2RNA_Resume_0(_DWORD);
-// 6BA660: using guessed type _DWORD __cdecl sub_6B92B0(_DWORD, _DWORD);
 
 //======================================================================
 // sub_6B5890
@@ -172,11 +166,11 @@ unsigned int __cdecl uses_XA2RNA_Resume_0_6B5770(int a1)
 // name: UNKNOWN
 // address taken by: cri_lpcm_ADXT_Stop_6B5940
 //======================================================================
-unsigned int __cdecl sub_6B5890(int a1, int a2)
+uint32_t sub_6B5890(int a1, int a2)
 {
-  int v3; // [esp+4h] [ebp-10h] BYREF
-  int v4; // [esp+8h] [ebp-Ch] BYREF
-  _BYTE v5[8]; // [esp+Ch] [ebp-8h] BYREF
+  int v3;
+  int v4;
+  uint8_t v5[8];
 
   cri_lpcm_CRICRS_Enter_6B94F0(a1, &v4, &v3, (int)v5);
   return uses_CRICRS_Enter_CRICRS_Leave_6B9700(a1, a2, v3, (int)v5);
@@ -188,17 +182,17 @@ unsigned int __cdecl sub_6B5890(int a1, int a2)
 // 1.1.0 FO: 0x006B6090 | RVA: 0x006B6C90 | VA: 0x00AB6C90 | code: same
 // called by: ADX_SetupAudioStream
 //======================================================================
-unsigned int __cdecl CRICRS_Set30(int a1, int a2)
+uint32_t CRICRS_Set30(int a1, int a2)
 {
-  int v3; // [esp+4h] [ebp+4h]
+  int v3;
 
-  v3 = *(_DWORD *)(*(_DWORD *)(*(_DWORD *)(a1 + 4) + 4) + 0xDC);
+  v3 = *(uint32_t *)(*(uint32_t *)(*(uint32_t *)(a1 + 4) + 4) + 0xDC);
   CRICRS_Enter(lpCriticalSection);
   if ( v3 )
   {
     if ( a2 > 0 )
     {
-      *(_DWORD *)(v3 + 0x30) = a2;
+      *(uint32_t *)(v3 + 0x30) = a2;
       CRICRS_Leave(lpCriticalSection);
       return 0;
     }
@@ -223,17 +217,17 @@ unsigned int __cdecl CRICRS_Set30(int a1, int a2)
 // 1.1.0 FO: 0x006B60B0 | RVA: 0x006B6CB0 | VA: 0x00AB6CB0 | code: same
 // called by: ADX_SetupAudioStream
 //======================================================================
-unsigned int __cdecl CRICRS_Set2C(int a1, int a2)
+uint32_t CRICRS_Set2C(int a1, int a2)
 {
-  int v3; // [esp+4h] [ebp+4h]
+  int v3;
 
-  v3 = *(_DWORD *)(*(_DWORD *)(*(_DWORD *)(a1 + 4) + 4) + 0xDC);
+  v3 = *(uint32_t *)(*(uint32_t *)(*(uint32_t *)(a1 + 4) + 4) + 0xDC);
   CRICRS_Enter(lpCriticalSection);
   if ( v3 )
   {
-    if ( (unsigned int)(a2 - 1) <= 7 )
+    if ( (uint32_t)(a2 - 1) <= 7 )
     {
-      *(_DWORD *)(v3 + 0x2C) = a2;
+      *(uint32_t *)(v3 + 0x2C) = a2;
       CRICRS_Leave(lpCriticalSection);
       return 0;
     }
@@ -253,17 +247,17 @@ unsigned int __cdecl CRICRS_Set2C(int a1, int a2)
 // 1.1.0 FO: 0x006B60D0 | RVA: 0x006B6CD0 | VA: 0x00AB6CD0 | code: same
 // called by: ADX_SetupAudioStream
 //======================================================================
-unsigned int __cdecl CRICRS_Set34(int a1, int a2)
+uint32_t CRICRS_Set34(int a1, int a2)
 {
-  int v3; // [esp+4h] [ebp+4h]
+  int v3;
 
-  v3 = *(_DWORD *)(*(_DWORD *)(*(_DWORD *)(a1 + 4) + 4) + 0xDC);
+  v3 = *(uint32_t *)(*(uint32_t *)(*(uint32_t *)(a1 + 4) + 4) + 0xDC);
   CRICRS_Enter(lpCriticalSection);
   if ( v3 )
   {
     if ( a2 == 0x10 || a2 == 0x14 || a2 == 0x18 )
     {
-      *(_DWORD *)(v3 + 0x34) = a2;
+      *(uint32_t *)(v3 + 0x34) = a2;
       CRICRS_Leave(lpCriticalSection);
       return 0;
     }
@@ -289,41 +283,35 @@ unsigned int __cdecl CRICRS_Set34(int a1, int a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: call_ADXT_StartSj_627E40
 //======================================================================
-int __cdecl cri_lpcm_ADXT_Stop_6B5940(int a1, int a2, unsigned int a3)
+int cri_lpcm_ADXT_Stop_6B5940(int a1, int a2, uint32_t a3)
 {
-  int v3; // edi
-  _DWORD *v5; // esi
-  int v6; // ebx
-  int v7; // ebp
+  int v3;
+  uint32_t *v5;
+  int v6;
+  int v7;
 
   v3 = a1;
   ADXT_Stop(a1);
   if ( *(char *)(v3 + 3) < 2 )
     return CRIERR_CallErr("E2009072901 : Can not attach LPCM Decoder to monaural ADXT handle.");
   uses_CRICRS_Create_CRICRS_Enter_6B8C00();
-  v5 = *(_DWORD **)(v3 + 4);
+  v5 = *(uint32_t **)(v3 + 4);
   v6 = v5[1];
-  v7 = *(_DWORD *)(v3 + 0x10);
+  v7 = *(uint32_t *)(v3 + 0x10);
   if ( (uses_CRICRS_Enter_CRICRS_Leave_6B9850(a2, a3, &a1) & 0x80000000) != 0 || !a1 )
     return CRIERR_CallErr("E2009072902 : Can not attach LPCM.");
   ADXM_Lock();
   uses_CRICRS_Enter_CRICRS_Leave_6B9700(a1, v7, 2, v3 + 0x18);
   cri_lpcm_CRICRS_Enter_6B97A0(a1, v5[0x16], v5[0x17]);
-  *(_DWORD *)(v6 + 0xDC) = a1;
+  *(uint32_t *)(v6 + 0xDC) = a1;
   dword_E986DC = Audio_stopAndCleanup;
   dword_E98820 = (int (*)(void))uses_XA2RNA_Resume_0_6B5770;
   dword_E986E0 = call_XA2RNA_Resume_0_6B5750;
-  dword_E98818 = (int (__cdecl *)(_DWORD))sub_6B5890;
-  dword_E9881C = (int (__cdecl *)(_DWORD))sub_6B58D0;
-  dword_E98804 = (int (__cdecl *)(_DWORD, _DWORD, _DWORD))cri_lpcm_CRICRS_Enter_6B97A0;
+  dword_E98818 = (int (__cdecl *)(uint32_t))sub_6B5890;
+  dword_E9881C = (int (__cdecl *)(uint32_t))sub_6B58D0;
+  dword_E98804 = (int (__cdecl *)(uint32_t, uint32_t, uint32_t))cri_lpcm_CRICRS_Enter_6B97A0;
   return ADXM_Unlock();
 }
-// E986DC: using guessed type int (__cdecl *dword_E986DC)(_DWORD);
-// E986E0: using guessed type int (__cdecl *dword_E986E0)(_DWORD);
-// E98804: using guessed type int (__cdecl *dword_E98804)(_DWORD, _DWORD, _DWORD);
-// E98818: using guessed type int (__cdecl *dword_E98818)(_DWORD);
-// E9881C: using guessed type int (__cdecl *dword_E9881C)(_DWORD);
-// E98820: using guessed type int (*dword_E98820)(void);
 
 //======================================================================
 // SFA_Init
@@ -335,7 +323,6 @@ void SFA_Init()
 {
   ++dword_105CF50;
 }
-// 105CF50: using guessed type int dword_105CF50;
 
 //======================================================================
 // SFA_Finish
@@ -347,22 +334,20 @@ void SFA_Finish()
 {
   --dword_105CF50;
 }
-// 105CF50: using guessed type int dword_105CF50;
 
 //======================================================================
 // noxref_6B9B60
 // FO: 0x006B7BB0 | RVA: 0x006B87B0 | VA: 0x00AB87B0 | address: VERIFIED
 // 1.1.0 FO: 0x006B8F60 | RVA: 0x006B9B60 | VA: 0x00AB9B60 | code: same
 // called by: nobody found
+// call: int __usercall noxref_6B9B60@<eax>(int a1@<eax>, int a2@<ecx>)
 //======================================================================
-int __usercall noxref_6B9B60@<eax>(int a1@<eax>, int a2@<ecx>)
+int noxref_6B9B60(int a1, int a2)
 {
   dword_105D0E0 = a1;
   dword_105D0E4 = a2;
   return 0;
 }
-// 105D0E0: using guessed type int dword_105D0E0;
-// 105D0E4: using guessed type int dword_105D0E4;
 
 //======================================================================
 // noxref_6B9B70
@@ -399,29 +384,29 @@ int noxref_6B9BB0()
   dword_105D0DC = (int)"\nLPCMSJD/PCx86 Ver.1.00 Build:Feb  9 2011 13:40:09\n";
   return 0;
 }
-// 105D0DC: using guessed type int dword_105D0DC;
 
 //======================================================================
 // noxref_6B9BC0
 // FO: 0x006B7C10 | RVA: 0x006B8810 | VA: 0x00AB8810 | address: VERIFIED
 // 1.1.0 FO: 0x006B8FC0 | RVA: 0x006B9BC0 | VA: 0x00AB9BC0 | code: same
 // called by: nobody found
+// call: __fastcall
 //======================================================================
-unsigned int __fastcall noxref_6B9BC0(int a1, _DWORD *a2)
+uint32_t noxref_6B9BC0(int a1, uint32_t *a2)
 {
-  int v3; // ecx
-  int v4; // eax
+  int v3;
+  int v4;
 
   if ( a2 )
   {
     v3 = a2[0x16];
     v4 = a2[0x17];
     if ( v3 )
-      *(_DWORD *)(v3 + 0x5C) = v4;
+      *(uint32_t *)(v3 + 0x5C) = v4;
     else
       dword_105D0E8 = (void *)a2[0x17];
     if ( v4 )
-      *(_DWORD *)(v4 + 0x58) = v3;
+      *(uint32_t *)(v4 + 0x58) = v3;
     memset(a2, 0, 0x60u);
     return 0;
   }
@@ -438,8 +423,9 @@ unsigned int __fastcall noxref_6B9BC0(int a1, _DWORD *a2)
 // 1.1.0 FO: 0x006B9000 | RVA: 0x006B9C00 | VA: 0x00AB9C00 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: cri_lpcm_check_6B8CB0
+// call: uint32_t __usercall call_CRIERR_CallErr_6B8850@<eax>(uint32_t *a1@<eax>)
 //======================================================================
-unsigned int __usercall call_CRIERR_CallErr_6B8850@<eax>(_DWORD *a1@<eax>)
+uint32_t call_CRIERR_CallErr_6B8850(uint32_t *a1)
 {
   if ( a1 )
   {
@@ -463,14 +449,15 @@ unsigned int __usercall call_CRIERR_CallErr_6B8850@<eax>(_DWORD *a1@<eax>)
 // FO: 0x006B7C80 | RVA: 0x006B8880 | VA: 0x00AB8880 | address: VERIFIED
 // 1.1.0 FO: 0x006B9030 | RVA: 0x006B9C30 | VA: 0x00AB9C30 | code: same
 // called by: nobody found
+// call: __fastcall
 //======================================================================
-int __fastcall noxref_6B9C30(int a1, int a2, int a3, int a4)
+int noxref_6B9C30(int a1, int a2, int a3, int a4)
 {
-  void (__cdecl *v4)(_DWORD, int, int, int); // eax
+  void (__cdecl *v4)(uint32_t, int, int, int); // eax
 
-  v4 = *(void (__cdecl **)(_DWORD, int, int, int))(a1 + 0x50);
+  v4 = *(void (__cdecl **)(uint32_t, int, int, int))(a1 + 0x50);
   if ( v4 )
-    v4(*(_DWORD *)(a1 + 0x54), a3, a4, a2);
+    v4(*(uint32_t *)(a1 + 0x54), a3, a4, a2);
   return 0;
 }
 
@@ -479,10 +466,11 @@ int __fastcall noxref_6B9C30(int a1, int a2, int a3, int a4)
 // FO: 0x006B7CA0 | RVA: 0x006B88A0 | VA: 0x00AB88A0 | address: VERIFIED
 // 1.1.0 FO: 0x006B9050 | RVA: 0x006B9C50 | VA: 0x00AB9C50 | code: same
 // called by: nobody found
+// call: uint32_t __usercall noxref_6B9C50@<eax>(uint32_t *a1@<eax>)
 //======================================================================
-unsigned int __usercall noxref_6B9C50@<eax>(_DWORD *a1@<eax>)
+uint32_t noxref_6B9C50(uint32_t *a1)
 {
-  int v2; // ecx
+  int v2;
 
   if ( a1 )
   {
@@ -511,12 +499,13 @@ unsigned int __usercall noxref_6B9C50@<eax>(_DWORD *a1@<eax>)
 // FO: 0x006B7CE0 | RVA: 0x006B88E0 | VA: 0x00AB88E0 | address: VERIFIED
 // 1.1.0 FO: 0x006B9090 | RVA: 0x006B9C90 | VA: 0x00AB9C90 | code: same
 // called by: nobody found
+// call: uint32_t __usercall noxref_6B9C90@<eax>(int a1@<eax>)
 //======================================================================
-unsigned int __usercall noxref_6B9C90@<eax>(int a1@<eax>)
+uint32_t noxref_6B9C90(int a1)
 {
   if ( a1 )
   {
-    *(_DWORD *)(a1 + 4) = 0;
+    *(uint32_t *)(a1 + 4) = 0;
     return 0;
   }
   else
@@ -531,12 +520,13 @@ unsigned int __usercall noxref_6B9C90@<eax>(int a1@<eax>)
 // FO: 0x006B7D00 | RVA: 0x006B8900 | VA: 0x00AB8900 | address: VERIFIED
 // 1.1.0 FO: 0x006B90B0 | RVA: 0x006B9CB0 | VA: 0x00AB9CB0 | code: same
 // called by: nobody found
+// call: uint32_t __usercall noxref_6B9CB0@<eax>(int a1@<eax>, uint32_t *a2)
 //======================================================================
-unsigned int __usercall noxref_6B9CB0@<eax>(int a1@<eax>, _DWORD *a2)
+uint32_t noxref_6B9CB0(int a1, uint32_t *a2)
 {
   if ( a1 )
   {
-    *a2 = *(_DWORD *)(a1 + 4);
+    *a2 = *(uint32_t *)(a1 + 4);
     return 0;
   }
   else
@@ -551,8 +541,9 @@ unsigned int __usercall noxref_6B9CB0@<eax>(int a1@<eax>, _DWORD *a2)
 // FO: 0x006B7D30 | RVA: 0x006B8930 | VA: 0x00AB8930 | address: VERIFIED
 // 1.1.0 FO: 0x006B90E0 | RVA: 0x006B9CE0 | VA: 0x00AB9CE0 | code: same
 // called by: nobody found
+// call: uint32_t __usercall noxref_6B9CE0@<eax>(uint32_t *a1@<eax>, int a2)
 //======================================================================
-unsigned int __usercall noxref_6B9CE0@<eax>(_DWORD *a1@<eax>, int a2)
+uint32_t noxref_6B9CE0(uint32_t *a1, int a2)
 {
   if ( a2 && a1 )
   {
@@ -571,12 +562,13 @@ unsigned int __usercall noxref_6B9CE0@<eax>(_DWORD *a1@<eax>, int a2)
 // FO: 0x006B7D60 | RVA: 0x006B8960 | VA: 0x00AB8960 | address: VERIFIED
 // 1.1.0 FO: 0x006B9110 | RVA: 0x006B9D10 | VA: 0x00AB9D10 | code: same
 // called by: nobody found
+// call: uint32_t __usercall noxref_6B9D10@<eax>(uint32_t *a1@<eax>, int a2@<ecx>)
 //======================================================================
-unsigned int __usercall noxref_6B9D10@<eax>(_DWORD *a1@<eax>, int a2@<ecx>)
+uint32_t noxref_6B9D10(uint32_t *a1, int a2)
 {
   if ( a2 && a1 )
   {
-    *a1 = *(_DWORD *)(a2 + 0x30);
+    *a1 = *(uint32_t *)(a2 + 0x30);
     return 0;
   }
   else
@@ -591,8 +583,9 @@ unsigned int __usercall noxref_6B9D10@<eax>(_DWORD *a1@<eax>, int a2@<ecx>)
 // FO: 0x006B7D90 | RVA: 0x006B8990 | VA: 0x00AB8990 | address: VERIFIED
 // 1.1.0 FO: 0x006B9140 | RVA: 0x006B9D40 | VA: 0x00AB9D40 | code: same
 // called by: nobody found
+// call: uint32_t __usercall noxref_6B9D40@<eax>(uint32_t *a1@<eax>, int a2)
 //======================================================================
-unsigned int __usercall noxref_6B9D40@<eax>(_DWORD *a1@<eax>, int a2)
+uint32_t noxref_6B9D40(uint32_t *a1, int a2)
 {
   if ( a2 && a1 )
   {
@@ -611,12 +604,13 @@ unsigned int __usercall noxref_6B9D40@<eax>(_DWORD *a1@<eax>, int a2)
 // FO: 0x006B7DC0 | RVA: 0x006B89C0 | VA: 0x00AB89C0 | address: VERIFIED
 // 1.1.0 FO: 0x006B9170 | RVA: 0x006B9D70 | VA: 0x00AB9D70 | code: same
 // called by: nobody found
+// call: uint32_t __usercall noxref_6B9D70@<eax>(uint32_t *a1@<eax>, int a2@<ecx>)
 //======================================================================
-unsigned int __usercall noxref_6B9D70@<eax>(_DWORD *a1@<eax>, int a2@<ecx>)
+uint32_t noxref_6B9D70(uint32_t *a1, int a2)
 {
   if ( a2 && a1 )
   {
-    *a1 = *(_DWORD *)(a2 + 0x40);
+    *a1 = *(uint32_t *)(a2 + 0x40);
     return 0;
   }
   else
@@ -631,12 +625,13 @@ unsigned int __usercall noxref_6B9D70@<eax>(_DWORD *a1@<eax>, int a2@<ecx>)
 // FO: 0x006B7DF0 | RVA: 0x006B89F0 | VA: 0x00AB89F0 | address: VERIFIED
 // 1.1.0 FO: 0x006B91A0 | RVA: 0x006B9DA0 | VA: 0x00AB9DA0 | code: same
 // called by: nobody found
+// call: uint32_t __usercall noxref_6B9DA0@<eax>(uint32_t *a1@<eax>, int a2@<ecx>)
 //======================================================================
-unsigned int __usercall noxref_6B9DA0@<eax>(_DWORD *a1@<eax>, int a2@<ecx>)
+uint32_t noxref_6B9DA0(uint32_t *a1, int a2)
 {
   if ( a2 && a1 )
   {
-    *a1 = *(_DWORD *)(a2 + 0x44);
+    *a1 = *(uint32_t *)(a2 + 0x44);
     return 0;
   }
   else
@@ -651,20 +646,21 @@ unsigned int __usercall noxref_6B9DA0@<eax>(_DWORD *a1@<eax>, int a2@<ecx>)
 // FO: 0x006B7E20 | RVA: 0x006B8A20 | VA: 0x00AB8A20 | address: VERIFIED
 // 1.1.0 FO: 0x006B91D0 | RVA: 0x006B9DD0 | VA: 0x00AB9DD0 | code: same
 // called by: nobody found
+// call: uint32_t __usercall noxref_6B9DD0@<eax>(uint32_t *a1@<eax>, uint32_t *a2@<edx>, int a3@<ecx>, int a4@<esi>)
 //======================================================================
-unsigned int __usercall noxref_6B9DD0@<eax>(_DWORD *a1@<eax>, _DWORD *a2@<edx>, int a3@<ecx>, int a4@<esi>)
+uint32_t noxref_6B9DD0(uint32_t *a1, uint32_t *a2, int a3, int a4)
 {
-  int v4; // eax
-  _DWORD *v5; // ecx
+  int v4;
+  uint32_t *v5;
 
   if ( a3 && a1 && a2 && a4 )
   {
-    *a1 = *(_DWORD *)(a3 + 8);
+    *a1 = *(uint32_t *)(a3 + 8);
     v4 = 0;
     *a2 = 2;
-    v5 = (_DWORD *)(a3 + 0xC);
+    v5 = (uint32_t *)(a3 + 0xC);
     do
-      *(_DWORD *)(a4 + 4 * v4++) = *v5++;
+      *(uint32_t *)(a4 + 4 * v4++) = *v5++;
     while ( v4 < *a2 );
     return 0;
   }
@@ -680,19 +676,20 @@ unsigned int __usercall noxref_6B9DD0@<eax>(_DWORD *a1@<eax>, _DWORD *a2@<edx>, 
 // FO: 0x006B7E70 | RVA: 0x006B8A70 | VA: 0x00AB8A70 | address: VERIFIED
 // 1.1.0 FO: 0x006B9220 | RVA: 0x006B9E20 | VA: 0x00AB9E20 | code: same
 // called by: nobody found
+// call: uint32_t __usercall noxref_6B9E20@<eax>(int a1@<eax>, int a2@<ecx>)
 //======================================================================
-unsigned int __usercall noxref_6B9E20@<eax>(int a1@<eax>, int a2@<ecx>)
+uint32_t noxref_6B9E20(int a1, int a2)
 {
   if ( a1 )
   {
-    if ( (unsigned int)(a2 - 1) > 7 )
+    if ( (uint32_t)(a2 - 1) > 7 )
     {
       CRIERR_CallErr("E2009072771 : The number of channels is out of range.");
       return 0xFFFFFFFF;
     }
     else
     {
-      *(_DWORD *)(a1 + 0x2C) = a2;
+      *(uint32_t *)(a1 + 0x2C) = a2;
       return 0;
     }
   }
@@ -708,14 +705,15 @@ unsigned int __usercall noxref_6B9E20@<eax>(int a1@<eax>, int a2@<ecx>)
 // FO: 0x006B7EB0 | RVA: 0x006B8AB0 | VA: 0x00AB8AB0 | address: VERIFIED
 // 1.1.0 FO: 0x006B9260 | RVA: 0x006B9E60 | VA: 0x00AB9E60 | code: same
 // called by: nobody found
+// call: uint32_t __usercall noxref_6B9E60@<eax>(int a1@<eax>, int a2@<ecx>)
 //======================================================================
-unsigned int __usercall noxref_6B9E60@<eax>(int a1@<eax>, int a2@<ecx>)
+uint32_t noxref_6B9E60(int a1, int a2)
 {
   if ( a2 )
   {
     if ( a1 > 0 )
     {
-      *(_DWORD *)(a2 + 0x30) = a1;
+      *(uint32_t *)(a2 + 0x30) = a1;
       return 0;
     }
     else
@@ -736,14 +734,15 @@ unsigned int __usercall noxref_6B9E60@<eax>(int a1@<eax>, int a2@<ecx>)
 // FO: 0x006B7EE0 | RVA: 0x006B8AE0 | VA: 0x00AB8AE0 | address: VERIFIED
 // 1.1.0 FO: 0x006B9290 | RVA: 0x006B9E90 | VA: 0x00AB9E90 | code: same
 // called by: nobody found
+// call: uint32_t __usercall noxref_6B9E90@<eax>(int a1@<eax>, int a2@<ecx>)
 //======================================================================
-unsigned int __usercall noxref_6B9E90@<eax>(int a1@<eax>, int a2@<ecx>)
+uint32_t noxref_6B9E90(int a1, int a2)
 {
   if ( a2 )
   {
     if ( a1 == 0x10 || a1 == 0x14 || a1 == 0x18 )
     {
-      *(_DWORD *)(a2 + 0x34) = a1;
+      *(uint32_t *)(a2 + 0x34) = a1;
       return 0;
     }
     else
@@ -765,23 +764,24 @@ unsigned int __usercall noxref_6B9E90@<eax>(int a1@<eax>, int a2@<ecx>)
 // 1.1.0 FO: 0x006B92D0 | RVA: 0x006B9ED0 | VA: 0x00AB9ED0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: uses_CRICRS_Enter_CRICRS_Leave_6B9700
+// call: uint32_t __usercall cri_lpcm_check_6B8B20@<eax>(int a1@<eax>, int a2@<edx>, int a3@<ecx>, int a4@<esi>)
 //======================================================================
-unsigned int __usercall cri_lpcm_check_6B8B20@<eax>(int a1@<eax>, int a2@<edx>, int a3@<ecx>, int a4@<esi>)
+uint32_t cri_lpcm_check_6B8B20(int a1, int a2, int a3, int a4)
 {
-  int v4; // eax
-  _DWORD *v5; // ecx
+  int v4;
+  uint32_t *v5;
 
   if ( a3 && a1 && a4 )
   {
     if ( a2 && a2 <= 8 )
     {
-      *(_DWORD *)(a3 + 8) = a1;
+      *(uint32_t *)(a3 + 8) = a1;
       v4 = 0;
       if ( a2 > 0 )
       {
-        v5 = (_DWORD *)(a3 + 0xC);
+        v5 = (uint32_t *)(a3 + 0xC);
         do
-          *v5++ = *(_DWORD *)(a4 + 4 * v4++);
+          *v5++ = *(uint32_t *)(a4 + 4 * v4++);
         while ( v4 < a2 );
       }
       return 0;
@@ -804,12 +804,13 @@ unsigned int __usercall cri_lpcm_check_6B8B20@<eax>(int a1@<eax>, int a2@<edx>, 
 // FO: 0x006B7F80 | RVA: 0x006B8B80 | VA: 0x00AB8B80 | address: VERIFIED
 // 1.1.0 FO: 0x006B9330 | RVA: 0x006B9F30 | VA: 0x00AB9F30 | code: same
 // called by: nobody found
+// call: uint32_t __usercall noxref_6B9F30@<eax>(int a1@<eax>)
 //======================================================================
-unsigned int __usercall noxref_6B9F30@<eax>(int a1@<eax>)
+uint32_t noxref_6B9F30(int a1)
 {
   if ( a1 )
   {
-    *(_DWORD *)(a1 + 0x4C) = 1;
+    *(uint32_t *)(a1 + 0x4C) = 1;
     return 0;
   }
   else
@@ -824,13 +825,14 @@ unsigned int __usercall noxref_6B9F30@<eax>(int a1@<eax>)
 // FO: 0x006B7FA0 | RVA: 0x006B8BA0 | VA: 0x00AB8BA0 | address: VERIFIED
 // 1.1.0 FO: 0x006B9350 | RVA: 0x006B9F50 | VA: 0x00AB9F50 | code: same
 // called by: nobody found
+// call: uint32_t __usercall noxref_6B9F50@<eax>(int a1@<eax>, int a2, int a3)
 //======================================================================
-unsigned int __usercall noxref_6B9F50@<eax>(int a1@<eax>, int a2, int a3)
+uint32_t noxref_6B9F50(int a1, int a2, int a3)
 {
   if ( a1 )
   {
-    *(_DWORD *)(a1 + 0x50) = a2;
-    *(_DWORD *)(a1 + 0x54) = a3;
+    *(uint32_t *)(a1 + 0x50) = a2;
+    *(uint32_t *)(a1 + 0x54) = a3;
     return 0;
   }
   else
@@ -846,7 +848,7 @@ unsigned int __usercall noxref_6B9F50@<eax>(int a1@<eax>, int a2, int a3)
 // 1.1.0 FO: 0x006B9380 | RVA: 0x006B9F80 | VA: 0x00AB9F80 | code: same
 // called by: nobody found
 //======================================================================
-int __cdecl noxref_6B9F80(int a1, int a2)
+int noxref_6B9F80(int a1, int a2)
 {
   CRICRS_Enter(lpCriticalSection);
   dword_105D0E0 = a1;
@@ -854,8 +856,6 @@ int __cdecl noxref_6B9F80(int a1, int a2)
   CRICRS_Leave(lpCriticalSection);
   return 0;
 }
-// 105D0E0: using guessed type int dword_105D0E0;
-// 105D0E4: using guessed type int dword_105D0E4;
 
 //======================================================================
 // uses_CRICRS_Create_CRICRS_Enter_6B8C00
@@ -875,8 +875,6 @@ int uses_CRICRS_Create_CRICRS_Enter_6B8C00()
   }
   return 0;
 }
-// 105D0DC: using guessed type int dword_105D0DC;
-// 105D0EC: using guessed type int dword_105D0EC;
 
 //======================================================================
 // cri_lpcm_check_6B8C50
@@ -887,10 +885,10 @@ int uses_CRICRS_Create_CRICRS_Enter_6B8C00()
 //======================================================================
 int cri_lpcm_check_6B8C50()
 {
-  void *v0; // esi
-  void *v1; // edx
-  int v2; // ecx
-  _DWORD *v3; // eax
+  void *v0;
+  void *v1;
+  int v2;
+  uint32_t *v3;
 
   v0 = dword_105D0E8;
   while ( v0 )
@@ -898,15 +896,15 @@ int cri_lpcm_check_6B8C50()
     v1 = v0;
     if ( v0 )
     {
-      v2 = *((_DWORD *)v0 + 0x16);
-      v3 = (_DWORD *)*((_DWORD *)v0 + 0x17);
+      v2 = *((uint32_t *)v0 + 0x16);
+      v3 = (uint32_t *)*((uint32_t *)v0 + 0x17);
       if ( v2 )
       {
-        *(_DWORD *)(v2 + 0x5C) = v3;
+        *(uint32_t *)(v2 + 0x5C) = v3;
       }
       else
       {
-        v0 = (void *)*((_DWORD *)v0 + 0x17);
+        v0 = (void *)*((uint32_t *)v0 + 0x17);
         dword_105D0E8 = v3;
       }
       if ( v3 )
@@ -928,21 +926,22 @@ int cri_lpcm_check_6B8C50()
 // 1.1.0 FO: 0x006B9460 | RVA: 0x006BA060 | VA: 0x00ABA060 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: uses_CRICRS_Enter_CRICRS_Leave_6B9850
+// call: uint32_t __usercall cri_lpcm_check_6B8CB0@<eax>(int a1@<eax>, uint32_t *a2@<edi>, uint32_t a3)
 //======================================================================
-unsigned int __usercall cri_lpcm_check_6B8CB0@<eax>(int a1@<eax>, _DWORD *a2@<edi>, unsigned int a3)
+uint32_t cri_lpcm_check_6B8CB0(int a1, uint32_t *a2, uint32_t a3)
 {
-  _DWORD *v4; // esi
-  _DWORD *v5; // eax
+  uint32_t *v4;
+  uint32_t *v5;
 
   if ( a1 && a2 )
   {
     *a2 = 0;
     if ( a3 >= 0x68 )
     {
-      v4 = (_DWORD *)(8 * ((unsigned int)(a1 + 7) >> 3));
+      v4 = (uint32_t *)(8 * ((uint32_t)(a1 + 7) >> 3));
       if ( v4 )
       {
-        memset((void *)(8 * ((unsigned int)(a1 + 7) >> 3)), 0, 0x60u);
+        memset((void *)(8 * ((uint32_t)(a1 + 7) >> 3)), 0, 0x60u);
         call_CRIERR_CallErr_6B8850(v4);
         v5 = dword_105D0E8;
         *v4 = 1;
@@ -980,10 +979,10 @@ unsigned int __usercall cri_lpcm_check_6B8CB0@<eax>(int a1@<eax>, _DWORD *a2@<ed
 // name: GUESS (was unnamed in the original listing)
 // called by: Audio_stopAndCleanup
 //======================================================================
-int __cdecl cri_lpcm_CRICRS_Enter_6B8D30(_DWORD *a1)
+int cri_lpcm_CRICRS_Enter_6B8D30(uint32_t *a1)
 {
-  int v2; // ecx
-  int v3; // eax
+  int v2;
+  int v3;
 
   CRICRS_Enter(lpCriticalSection);
   if ( a1 )
@@ -991,11 +990,11 @@ int __cdecl cri_lpcm_CRICRS_Enter_6B8D30(_DWORD *a1)
     v2 = a1[0x16];
     v3 = a1[0x17];
     if ( v2 )
-      *(_DWORD *)(v2 + 0x5C) = v3;
+      *(uint32_t *)(v2 + 0x5C) = v3;
     else
       dword_105D0E8 = (void *)a1[0x17];
     if ( v3 )
-      *(_DWORD *)(v3 + 0x58) = v2;
+      *(uint32_t *)(v3 + 0x58) = v2;
     memset(a1, 0, 0x60u);
     CRICRS_Leave(lpCriticalSection);
     return 0;
@@ -1014,7 +1013,7 @@ int __cdecl cri_lpcm_CRICRS_Enter_6B8D30(_DWORD *a1)
 // 1.1.0 FO: 0x006B9560 | RVA: 0x006BA160 | VA: 0x00ABA160 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6BA160(_DWORD *a1)
+uint32_t noxref_6BA160(uint32_t *a1)
 {
   CRICRS_Enter(lpCriticalSection);
   if ( a1 )
@@ -1042,123 +1041,124 @@ unsigned int __cdecl noxref_6BA160(_DWORD *a1)
 // 1.1.0 FO: 0x006B95D0 | RVA: 0x006BA1D0 | VA: 0x00ABA1D0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: uses_CRICRS_Enter_CRICRS_Leave_6B98C0, noxref_6BAC40, noxref_6BACA0
+// call: uint32_t __usercall cri_lpcm_SJ_SplitChunk_6B8E20@<eax>(int a1@<eax>)
 //======================================================================
-unsigned int __usercall cri_lpcm_SJ_SplitChunk_6B8E20@<eax>(int a1@<eax>)
+uint32_t cri_lpcm_SJ_SplitChunk_6B8E20(int a1)
 {
-  int v3; // eax
-  int v4; // ecx
-  int v5; // eax
-  int v6; // eax
-  int v7; // eax
-  int v8; // ecx
-  int v9; // ebx
-  int v10; // ebp
-  _WORD *v11; // ebx
-  _WORD *v12; // edi
-  unsigned __int8 *v13; // eax
-  int v14; // ecx
-  int v15; // ecx
-  int v16; // edx
-  int v17; // eax
-  int v18; // edx
-  __int16 v19; // ax
-  __int16 v20; // ax
-  __int16 v21; // dx
-  int v22; // eax
-  int v23; // eax
-  int v24; // eax
-  bool v25; // zf
-  void (__cdecl *v26)(_DWORD, _DWORD, _WORD *, int); // eax
-  void (__cdecl *v27)(_DWORD, int, _WORD *, int); // eax
-  unsigned __int8 *v28; // [esp+4h] [ebp-8Ch] BYREF
+  int v3;
+  int v4;
+  int v5;
+  int v6;
+  int v7;
+  int v8;
+  int v9;
+  int v10;
+  uint16_t *v11;
+  uint16_t *v12;
+  uint8_t *v13;
+  int v14;
+  int v15;
+  int v16;
+  int v17;
+  int v18;
+  int16_t v19;
+  int16_t v20;
+  int16_t v21;
+  int v22;
+  int v23;
+  int v24;
+  bool flag;
+  void (__cdecl *v26)(uint32_t, uint32_t, uint16_t *, int); // eax
+  void (__cdecl *v27)(uint32_t, int, uint16_t *, int); // eax
+  uint8_t *v28; // [esp+4h] [ebp-8Ch] BYREF
   int v29; // [esp+8h] [ebp-88h]
-  _WORD *v30; // [esp+Ch] [ebp-84h] BYREF
+  uint16_t *v30; // [esp+Ch] [ebp-84h] BYREF
   int v31; // [esp+10h] [ebp-80h]
-  _WORD *v32; // [esp+14h] [ebp-7Ch] BYREF
+  uint16_t *v32; // [esp+14h] [ebp-7Ch] BYREF
   int v33; // [esp+18h] [ebp-78h]
   int v34; // [esp+1Ch] [ebp-74h]
-  unsigned __int8 *v35; // [esp+20h] [ebp-70h]
-  _BYTE v36[8]; // [esp+24h] [ebp-6Ch] BYREF
+  uint8_t *v35; // [esp+20h] [ebp-70h]
+  uint8_t v36[8]; // [esp+24h] [ebp-6Ch] BYREF
   int v37; // [esp+2Ch] [ebp-64h]
   int v38; // [esp+30h] [ebp-60h]
   int v39; // [esp+34h] [ebp-5Ch]
-  __int16 v40; // [esp+38h] [ebp-58h]
-  __int16 v41; // [esp+3Ch] [ebp-54h]
-  _WORD *v42; // [esp+74h] [ebp-1Ch]
+  int16_t v40; // [esp+38h] [ebp-58h]
+  int16_t v41; // [esp+3Ch] [ebp-54h]
+  uint16_t *v42; // [esp+74h] [ebp-1Ch]
 
   if ( !a1 )
   {
     CRIERR_CallErr("E2009072705 : Null pointer is passed.");
     return 0xFFFFFFFF;
   }
-  v3 = *(_DWORD *)(a1 + 4);
+  v3 = *(uint32_t *)(a1 + 4);
   if ( v3 == 1 )
   {
-    *(_DWORD *)(a1 + 4) = 2;
+    *(uint32_t *)(a1 + 4) = 2;
   }
   else if ( v3 != 2 )
   {
     return 0;
   }
-  v4 = *(_DWORD *)(a1 + 0x2C);
+  v4 = *(uint32_t *)(a1 + 0x2C);
   if ( v4 <= 0 )
     return 0;
-  v5 = *(_DWORD *)(a1 + 0x34);
+  v5 = *(uint32_t *)(a1 + 0x34);
   if ( v5 <= 0 )
     return 0;
-  *(_DWORD *)(a1 + 0x38) = 2 * v4 * v5 / 8;
-  v6 = *(_DWORD *)(a1 + 8);
-  *(_DWORD *)(a1 + 0x3C) = 4;
-  (*(void (__cdecl **)(int, int, int, unsigned __int8 **))(*(_DWORD *)v6 + 0x18))(v6, 1, 0x7FFFFFFF, &v28);
-  v7 = *(_DWORD *)(a1 + 0x38);
+  *(uint32_t *)(a1 + 0x38) = 2 * v4 * v5 / 8;
+  v6 = *(uint32_t *)(a1 + 8);
+  *(uint32_t *)(a1 + 0x3C) = 4;
+  (*(void (__cdecl **)(int, int, int, uint8_t **))(*(uint32_t *)v6 + 0x18))(v6, 1, 0x7FFFFFFF, &v28);
+  v7 = *(uint32_t *)(a1 + 0x38);
   if ( v29 < v7 )
   {
-    if ( *(_DWORD *)(a1 + 0x4C) )
+    if ( *(uint32_t *)(a1 + 0x4C) )
     {
-      (*(void (__cdecl **)(_DWORD, int, unsigned __int8 **))(**(_DWORD **)(a1 + 8) + 0x1C))(
-        *(_DWORD *)(a1 + 8),
+      (*(void (__cdecl **)(uint32_t, int, uint8_t **))(**(uint32_t **)(a1 + 8) + 0x1C))(
+        *(uint32_t *)(a1 + 8),
         1,
         &v28);
-      *(_DWORD *)(a1 + 4) = 3;
+      *(uint32_t *)(a1 + 4) = 3;
       return 0;
     }
     if ( v29 < v7 )
     {
-      (*(void (__cdecl **)(_DWORD, int, unsigned __int8 **))(**(_DWORD **)(a1 + 8) + 0x1C))(
-        *(_DWORD *)(a1 + 8),
+      (*(void (__cdecl **)(uint32_t, int, uint8_t **))(**(uint32_t **)(a1 + 8) + 0x1C))(
+        *(uint32_t *)(a1 + 8),
         1,
         &v28);
       return 0;
     }
   }
-  (*(void (__cdecl **)(_DWORD, _DWORD, int, _WORD **))(**(_DWORD **)(a1 + 0xC) + 0x18))(
-    *(_DWORD *)(a1 + 0xC),
+  (*(void (__cdecl **)(uint32_t, uint32_t, int, uint16_t **))(**(uint32_t **)(a1 + 0xC) + 0x18))(
+    *(uint32_t *)(a1 + 0xC),
     0,
     0x7FFFFFFF,
     &v30);
-  (*(void (__cdecl **)(_DWORD, _DWORD, int, _WORD **))(**(_DWORD **)(a1 + 0x10) + 0x18))(
-    *(_DWORD *)(a1 + 0x10),
+  (*(void (__cdecl **)(uint32_t, uint32_t, int, uint16_t **))(**(uint32_t **)(a1 + 0x10) + 0x18))(
+    *(uint32_t *)(a1 + 0x10),
     0,
     0x7FFFFFFF,
     &v32);
-  v8 = *(_DWORD *)(a1 + 0x3C);
+  v8 = *(uint32_t *)(a1 + 0x3C);
   if ( v31 < v8 || (v9 = v33, v33 < v8) )
   {
-    (*(void (__cdecl **)(_DWORD, _DWORD, _WORD **))(**(_DWORD **)(a1 + 0xC) + 0x1C))(*(_DWORD *)(a1 + 0xC), 0, &v30);
-    (*(void (__cdecl **)(_DWORD, _DWORD, _WORD **))(**(_DWORD **)(a1 + 0x10) + 0x1C))(*(_DWORD *)(a1 + 0x10), 0, &v32);
-    (*(void (__cdecl **)(_DWORD, int, unsigned __int8 **))(**(_DWORD **)(a1 + 8) + 0x1C))(*(_DWORD *)(a1 + 8), 1, &v28);
+    (*(void (__cdecl **)(uint32_t, uint32_t, uint16_t **))(**(uint32_t **)(a1 + 0xC) + 0x1C))(*(uint32_t *)(a1 + 0xC), 0, &v30);
+    (*(void (__cdecl **)(uint32_t, uint32_t, uint16_t **))(**(uint32_t **)(a1 + 0x10) + 0x1C))(*(uint32_t *)(a1 + 0x10), 0, &v32);
+    (*(void (__cdecl **)(uint32_t, int, uint8_t **))(**(uint32_t **)(a1 + 8) + 0x1C))(*(uint32_t *)(a1 + 8), 1, &v28);
     return 0;
   }
   if ( v31 < v33 )
     v9 = v31;
-  if ( v29 / *(_DWORD *)(a1 + 0x38) >= v9 / v8 )
+  if ( v29 / *(uint32_t *)(a1 + 0x38) >= v9 / v8 )
   {
     v10 = v9 / v8;
     v34 = v9 / v8;
   }
   else
   {
-    v10 = v29 / *(_DWORD *)(a1 + 0x38);
+    v10 = v29 / *(uint32_t *)(a1 + 0x38);
     v34 = v10;
   }
   v11 = v32;
@@ -1179,13 +1179,13 @@ unsigned int __usercall cri_lpcm_SJ_SplitChunk_6B8E20@<eax>(int a1@<eax>)
           *(&v38 + 2 * v14++) = v13[1] + (*v13 << 8);
           v13 += 2;
         }
-        while ( v14 < *(_DWORD *)(a1 + 0x2C) );
+        while ( v14 < *(uint32_t *)(a1 + 0x2C) );
         v10 = v34;
       }
       v15 = 0;
       if ( *(int *)(a1 + 0x2C) > 0 )
       {
-        v16 = *(_DWORD *)(a1 + 0x2C);
+        v16 = *(uint32_t *)(a1 + 0x2C);
         do
         {
           *(&v39 + 2 * v15++) = v13[1] + (*v13 << 8);
@@ -1195,7 +1195,7 @@ unsigned int __usercall cri_lpcm_SJ_SplitChunk_6B8E20@<eax>(int a1@<eax>)
         v11 = v42;
         v10 = v34;
       }
-      if ( *(_DWORD *)(a1 + 0x2C) == 1 )
+      if ( *(uint32_t *)(a1 + 0x2C) == 1 )
       {
         v17 = (0xB504 * v38) >> 0x10;
         v18 = (0xB504 * v39) >> 0x10;
@@ -1214,37 +1214,36 @@ unsigned int __usercall cri_lpcm_SJ_SplitChunk_6B8E20@<eax>(int a1@<eax>)
         *v11 = v21;
       }
       v11[1] = v19;
-      v22 = *(_DWORD *)(a1 + 0x38);
-      *(_DWORD *)(a1 + 0x44) += v22;
+      v22 = *(uint32_t *)(a1 + 0x38);
+      *(uint32_t *)(a1 + 0x44) += v22;
       v35 += v22;
-      v23 = *(_DWORD *)(a1 + 0x3C);
-      *(_DWORD *)(a1 + 0x40) += 2;
+      v23 = *(uint32_t *)(a1 + 0x3C);
+      *(uint32_t *)(a1 + 0x40) += 2;
       v24 = 2 * (v23 / 2);
-      v11 = (_WORD *)((char *)v11 + v24);
-      v12 = (_WORD *)((char *)v12 + v24);
-      v25 = v37-- == 1;
+      v11 = (uint16_t *)((char *)v11 + v24);
+      v12 = (uint16_t *)((char *)v12 + v24);
+      flag = v37-- == 1;
       v42 = v11;
     }
-    while ( !v25 );
+    while ( !flag );
   }
-  SJ_SplitChunk(&v30, v10 * *(_DWORD *)(a1 + 0x3C), &v30, v36);
-  v26 = *(void (__cdecl **)(_DWORD, _DWORD, _WORD *, int))(a1 + 0x50);
+  SJ_SplitChunk(&v30, v10 * *(uint32_t *)(a1 + 0x3C), &v30, v36);
+  v26 = *(void (__cdecl **)(uint32_t, uint32_t, uint16_t *, int))(a1 + 0x50);
   if ( v26 )
-    v26(*(_DWORD *)(a1 + 0x54), 0, v30, v31);
-  (*(void (__cdecl **)(_DWORD, int, _WORD **))(**(_DWORD **)(a1 + 0xC) + 0x20))(*(_DWORD *)(a1 + 0xC), 1, &v30);
-  (*(void (__cdecl **)(_DWORD, _DWORD, _BYTE *))(**(_DWORD **)(a1 + 0xC) + 0x1C))(*(_DWORD *)(a1 + 0xC), 0, v36);
-  SJ_SplitChunk(&v32, v10 * *(_DWORD *)(a1 + 0x3C), &v32, v36);
-  v27 = *(void (__cdecl **)(_DWORD, int, _WORD *, int))(a1 + 0x50);
+    v26(*(uint32_t *)(a1 + 0x54), 0, v30, v31);
+  (*(void (__cdecl **)(uint32_t, int, uint16_t **))(**(uint32_t **)(a1 + 0xC) + 0x20))(*(uint32_t *)(a1 + 0xC), 1, &v30);
+  (*(void (__cdecl **)(uint32_t, uint32_t, uint8_t *))(**(uint32_t **)(a1 + 0xC) + 0x1C))(*(uint32_t *)(a1 + 0xC), 0, v36);
+  SJ_SplitChunk(&v32, v10 * *(uint32_t *)(a1 + 0x3C), &v32, v36);
+  v27 = *(void (__cdecl **)(uint32_t, int, uint16_t *, int))(a1 + 0x50);
   if ( v27 )
-    v27(*(_DWORD *)(a1 + 0x54), 1, v32, v33);
-  (*(void (__cdecl **)(_DWORD, int, _WORD **))(**(_DWORD **)(a1 + 0x10) + 0x20))(*(_DWORD *)(a1 + 0x10), 1, &v32);
-  (*(void (__cdecl **)(_DWORD, _DWORD, _BYTE *))(**(_DWORD **)(a1 + 0x10) + 0x1C))(*(_DWORD *)(a1 + 0x10), 0, v36);
-  SJ_SplitChunk(&v28, v10 * *(_DWORD *)(a1 + 0x38), &v28, v36);
-  (*(void (__cdecl **)(_DWORD, _DWORD, unsigned __int8 **))(**(_DWORD **)(a1 + 8) + 0x20))(*(_DWORD *)(a1 + 8), 0, &v28);
-  (*(void (__cdecl **)(_DWORD, int, _BYTE *))(**(_DWORD **)(a1 + 8) + 0x1C))(*(_DWORD *)(a1 + 8), 1, v36);
+    v27(*(uint32_t *)(a1 + 0x54), 1, v32, v33);
+  (*(void (__cdecl **)(uint32_t, int, uint16_t **))(**(uint32_t **)(a1 + 0x10) + 0x20))(*(uint32_t *)(a1 + 0x10), 1, &v32);
+  (*(void (__cdecl **)(uint32_t, uint32_t, uint8_t *))(**(uint32_t **)(a1 + 0x10) + 0x1C))(*(uint32_t *)(a1 + 0x10), 0, v36);
+  SJ_SplitChunk(&v28, v10 * *(uint32_t *)(a1 + 0x38), &v28, v36);
+  (*(void (__cdecl **)(uint32_t, uint32_t, uint8_t **))(**(uint32_t **)(a1 + 8) + 0x20))(*(uint32_t *)(a1 + 8), 0, &v28);
+  (*(void (__cdecl **)(uint32_t, int, uint8_t *))(**(uint32_t **)(a1 + 8) + 0x1C))(*(uint32_t *)(a1 + 8), 1, v36);
   return 0;
 }
-// 6058D0: using guessed type _DWORD __cdecl SJ_SplitChunk(_DWORD, _DWORD, _DWORD, _DWORD);
 
 //======================================================================
 // cri_lpcm_CRICRS_Enter_6B91D0
@@ -1253,9 +1252,9 @@ unsigned int __usercall cri_lpcm_SJ_SplitChunk_6B8E20@<eax>(int a1@<eax>)
 // name: GUESS (was unnamed in the original listing)
 // called by: uses_XA2RNA_Resume_0_6B5770
 //======================================================================
-unsigned int __cdecl cri_lpcm_CRICRS_Enter_6B91D0(_DWORD *a1)
+uint32_t cri_lpcm_CRICRS_Enter_6B91D0(uint32_t *a1)
 {
-  int v2; // ecx
+  int v2;
 
   CRICRS_Enter(lpCriticalSection);
   if ( a1 )
@@ -1289,9 +1288,9 @@ unsigned int __cdecl cri_lpcm_CRICRS_Enter_6B91D0(_DWORD *a1)
 // name: GUESS (was unnamed in the original listing)
 // called by: uses_XA2RNA_Resume_0_6B5770
 //======================================================================
-unsigned int __cdecl cri_lpcm_CRICRS_Enter_6B9310(int a1, _DWORD *a2)
+uint32_t cri_lpcm_CRICRS_Enter_6B9310(int a1, uint32_t *a2)
 {
-  _RTL_CRITICAL_SECTION *v3; // [esp-4h] [ebp-8h]
+  _RTL_CRITICAL_SECTION *v3;
 
   CRICRS_Enter(lpCriticalSection);
   if ( a1 && a2 )
@@ -1316,15 +1315,15 @@ unsigned int __cdecl cri_lpcm_CRICRS_Enter_6B9310(int a1, _DWORD *a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: uses_XA2RNA_Resume_0_6B5770
 //======================================================================
-unsigned int __cdecl cri_lpcm_CRICRS_Enter_6B9370(int a1, _DWORD *a2)
+uint32_t cri_lpcm_CRICRS_Enter_6B9370(int a1, uint32_t *a2)
 {
-  _RTL_CRITICAL_SECTION *v3; // [esp-4h] [ebp-8h]
+  _RTL_CRITICAL_SECTION *v3;
 
   CRICRS_Enter(lpCriticalSection);
   if ( a1 && a2 )
   {
     v3 = lpCriticalSection;
-    *a2 = *(_DWORD *)(a1 + 0x30);
+    *a2 = *(uint32_t *)(a1 + 0x30);
     CRICRS_Leave(v3);
     return 0;
   }
@@ -1342,9 +1341,9 @@ unsigned int __cdecl cri_lpcm_CRICRS_Enter_6B9370(int a1, _DWORD *a2)
 // 1.1.0 FO: 0x006B9B80 | RVA: 0x006BA780 | VA: 0x00ABA780 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_6BA780(int a1, _DWORD *a2)
+uint32_t noxref_6BA780(int a1, uint32_t *a2)
 {
-  _RTL_CRITICAL_SECTION *v3; // [esp-4h] [ebp-8h]
+  _RTL_CRITICAL_SECTION *v3;
 
   CRICRS_Enter(lpCriticalSection);
   if ( a1 && a2 )
@@ -1369,15 +1368,15 @@ unsigned int __cdecl noxref_6BA780(int a1, _DWORD *a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: uses_XA2RNA_Resume_0_6B5770
 //======================================================================
-unsigned int __cdecl cri_lpcm_CRICRS_Enter_6B9430(int a1, _DWORD *a2)
+uint32_t cri_lpcm_CRICRS_Enter_6B9430(int a1, uint32_t *a2)
 {
-  _RTL_CRITICAL_SECTION *v3; // [esp-4h] [ebp-8h]
+  _RTL_CRITICAL_SECTION *v3;
 
   CRICRS_Enter(lpCriticalSection);
   if ( a1 && a2 )
   {
     v3 = lpCriticalSection;
-    *a2 = *(_DWORD *)(a1 + 0x40);
+    *a2 = *(uint32_t *)(a1 + 0x40);
     CRICRS_Leave(v3);
     return 0;
   }
@@ -1396,15 +1395,15 @@ unsigned int __cdecl cri_lpcm_CRICRS_Enter_6B9430(int a1, _DWORD *a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: uses_XA2RNA_Resume_0_6B5770
 //======================================================================
-unsigned int __cdecl cri_lpcm_CRICRS_Enter_6B9490(int a1, _DWORD *a2)
+uint32_t cri_lpcm_CRICRS_Enter_6B9490(int a1, uint32_t *a2)
 {
-  _RTL_CRITICAL_SECTION *v3; // [esp-4h] [ebp-8h]
+  _RTL_CRITICAL_SECTION *v3;
 
   CRICRS_Enter(lpCriticalSection);
   if ( a1 && a2 )
   {
     v3 = lpCriticalSection;
-    *a2 = *(_DWORD *)(a1 + 0x44);
+    *a2 = *(uint32_t *)(a1 + 0x44);
     CRICRS_Leave(v3);
     return 0;
   }
@@ -1423,20 +1422,20 @@ unsigned int __cdecl cri_lpcm_CRICRS_Enter_6B9490(int a1, _DWORD *a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: sub_6B5890
 //======================================================================
-unsigned int __cdecl cri_lpcm_CRICRS_Enter_6B94F0(int a1, _DWORD *a2, _DWORD *a3, int a4)
+uint32_t cri_lpcm_CRICRS_Enter_6B94F0(int a1, uint32_t *a2, uint32_t *a3, int a4)
 {
-  int v4; // eax
-  _DWORD *v5; // ecx
+  int v4;
+  uint32_t *v5;
 
   CRICRS_Enter(lpCriticalSection);
   if ( a1 && a2 && a3 && a4 )
   {
-    *a2 = *(_DWORD *)(a1 + 8);
+    *a2 = *(uint32_t *)(a1 + 8);
     v4 = 0;
     *a3 = 2;
-    v5 = (_DWORD *)(a1 + 0xC);
+    v5 = (uint32_t *)(a1 + 0xC);
     do
-      *(_DWORD *)(a4 + 4 * v4++) = *v5++;
+      *(uint32_t *)(a4 + 4 * v4++) = *v5++;
     while ( v4 < *a3 );
     CRICRS_Leave(lpCriticalSection);
     return 0;
@@ -1456,14 +1455,14 @@ unsigned int __cdecl cri_lpcm_CRICRS_Enter_6B94F0(int a1, _DWORD *a2, _DWORD *a3
 // name: GUESS (was unnamed in the original listing)
 // called by: cri_lpcm_ADXT_Stop_6B5940, sub_6B5890
 //======================================================================
-unsigned int __cdecl uses_CRICRS_Enter_CRICRS_Leave_6B9700(int a1, int a2, int a3, int a4)
+uint32_t uses_CRICRS_Enter_CRICRS_Leave_6B9700(int a1, int a2, int a3, int a4)
 {
-  unsigned int v4; // esi
+  uint32_t criLpcmCheck6b8b20Ret;
 
   CRICRS_Enter(lpCriticalSection);
-  v4 = cri_lpcm_check_6B8B20(a2, a3, a1, a4);
+  criLpcmCheck6b8b20Ret = cri_lpcm_check_6B8B20(a2, a3, a1, a4);
   CRICRS_Leave(lpCriticalSection);
-  return v4;
+  return criLpcmCheck6b8b20Ret;
 }
 
 //======================================================================
@@ -1473,15 +1472,15 @@ unsigned int __cdecl uses_CRICRS_Enter_CRICRS_Leave_6B9700(int a1, int a2, int a
 // name: GUESS (was unnamed in the original listing)
 // called by: sub_6B5890
 //======================================================================
-unsigned int __cdecl cri_lpcm_CRICRS_Enter_6B9740(int a1)
+uint32_t cri_lpcm_CRICRS_Enter_6B9740(int a1)
 {
-  _RTL_CRITICAL_SECTION *v2; // [esp-4h] [ebp-8h]
+  _RTL_CRITICAL_SECTION *v2;
 
   CRICRS_Enter(lpCriticalSection);
   if ( a1 )
   {
     v2 = lpCriticalSection;
-    *(_DWORD *)(a1 + 0x4C) = 1;
+    *(uint32_t *)(a1 + 0x4C) = 1;
     CRICRS_Leave(v2);
     return 0;
   }
@@ -1500,13 +1499,13 @@ unsigned int __cdecl cri_lpcm_CRICRS_Enter_6B9740(int a1)
 // name: GUESS (was unnamed in the original listing)
 // called by: cri_lpcm_ADXT_Stop_6B5940
 //======================================================================
-unsigned int __cdecl cri_lpcm_CRICRS_Enter_6B97A0(int a1, int a2, int a3)
+uint32_t cri_lpcm_CRICRS_Enter_6B97A0(int a1, int a2, int a3)
 {
   CRICRS_Enter(lpCriticalSection);
   if ( a1 )
   {
-    *(_DWORD *)(a1 + 0x50) = a2;
-    *(_DWORD *)(a1 + 0x54) = a3;
+    *(uint32_t *)(a1 + 0x50) = a2;
+    *(uint32_t *)(a1 + 0x54) = a3;
     CRICRS_Leave(lpCriticalSection);
     return 0;
   }
@@ -1525,14 +1524,14 @@ unsigned int __cdecl cri_lpcm_CRICRS_Enter_6B97A0(int a1, int a2, int a3)
 // name: GUESS (was unnamed in the original listing)
 // called by: cri_lpcm_ADXT_Stop_6B5940
 //======================================================================
-unsigned int __cdecl uses_CRICRS_Enter_CRICRS_Leave_6B9850(int a1, unsigned int a2, _DWORD *a3)
+uint32_t uses_CRICRS_Enter_CRICRS_Leave_6B9850(int a1, uint32_t a2, uint32_t *a3)
 {
-  unsigned int v3; // esi
+  uint32_t criLpcmCheck6b8cb0Ret;
 
   CRICRS_Enter(lpCriticalSection);
-  v3 = cri_lpcm_check_6B8CB0(a1, a3, a2);
+  criLpcmCheck6b8cb0Ret = cri_lpcm_check_6B8CB0(a1, a3, a2);
   CRICRS_Leave(lpCriticalSection);
-  return v3;
+  return criLpcmCheck6b8cb0Ret;
 }
 
 //======================================================================
@@ -1543,7 +1542,7 @@ unsigned int __cdecl uses_CRICRS_Enter_CRICRS_Leave_6B9850(int a1, unsigned int 
 //======================================================================
 int noxref_6BAC40()
 {
-  _DWORD *v0; // esi
+  uint32_t *v0;
 
   v0 = dword_105D0E8;
   if ( dword_105D0E8 )
@@ -1551,7 +1550,7 @@ int noxref_6BAC40()
     do
     {
       cri_lpcm_SJ_SplitChunk_6B8E20((int)v0);
-      v0 = (_DWORD *)v0[0x17];
+      v0 = (uint32_t *)v0[0x17];
     }
     while ( v0 );
   }
@@ -1565,14 +1564,14 @@ int noxref_6BAC40()
 // name: GUESS (was unnamed in the original listing)
 // called by: uses_XA2RNA_Resume_0_6B5770
 //======================================================================
-unsigned int __cdecl uses_CRICRS_Enter_CRICRS_Leave_6B98C0(int a1)
+uint32_t uses_CRICRS_Enter_CRICRS_Leave_6B98C0(int a1)
 {
-  unsigned int v1; // esi
+  uint32_t criLpcmSjSplitChunk6b8e20Ret;
 
   CRICRS_Enter(lpCriticalSection);
-  v1 = cri_lpcm_SJ_SplitChunk_6B8E20(a1);
+  criLpcmSjSplitChunk6b8e20Ret = cri_lpcm_SJ_SplitChunk_6B8E20(a1);
   CRICRS_Leave(lpCriticalSection);
-  return v1;
+  return criLpcmSjSplitChunk6b8e20Ret;
 }
 
 //======================================================================
@@ -1583,7 +1582,7 @@ unsigned int __cdecl uses_CRICRS_Enter_CRICRS_Leave_6B98C0(int a1)
 //======================================================================
 int noxref_6BACA0()
 {
-  _DWORD *v0; // esi
+  uint32_t *v0;
 
   CRICRS_Enter(lpCriticalSection);
   v0 = dword_105D0E8;
@@ -1592,7 +1591,7 @@ int noxref_6BACA0()
     do
     {
       cri_lpcm_SJ_SplitChunk_6B8E20((int)v0);
-      v0 = (_DWORD *)v0[0x17];
+      v0 = (uint32_t *)v0[0x17];
     }
     while ( v0 );
   }
@@ -1606,10 +1605,10 @@ int noxref_6BACA0()
 // 1.1.0 FO: 0x006BB2C0 | RVA: 0x006BBEC0 | VA: 0x00ABBEC0 | code: same
 // called by: nobody found
 //======================================================================
-int __cdecl noxref_6BBEC0(int a1, int a2, int a3)
+int noxref_6BBEC0(int a1, int a2, int a3)
 {
-  *(_DWORD *)(a1 + 0xA98) = a2;
-  *(_DWORD *)(a1 + 0xA9C) = a3;
+  *(uint32_t *)(a1 + 0xA98) = a2;
+  *(uint32_t *)(a1 + 0xA9C) = a3;
   return 0;
 }
 
@@ -1619,10 +1618,10 @@ int __cdecl noxref_6BBEC0(int a1, int a2, int a3)
 // 1.1.0 FO: 0x006BB2E0 | RVA: 0x006BBEE0 | VA: 0x00ABBEE0 | code: same
 // called by: nobody found
 //======================================================================
-int __cdecl noxref_6BBEE0(int a1, int a2, int a3)
+int noxref_6BBEE0(int a1, int a2, int a3)
 {
-  *(_DWORD *)(a1 + 0xAA0) = a2;
-  *(_DWORD *)(a1 + 0xAA4) = a3;
+  *(uint32_t *)(a1 + 0xAA0) = a2;
+  *(uint32_t *)(a1 + 0xAA4) = a3;
   return 0;
 }
 

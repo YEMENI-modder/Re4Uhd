@@ -14,8 +14,9 @@ float flt_87C0DC; // weak | EXE VA 0x00C7885C (1.1.0: 0x00C7C0DC) VERIFIED
 // FO: 0x003E15C0 | RVA: 0x003E21C0 | VA: 0x007E21C0 | address: VERIFIED
 // 1.1.0 FO: 0x003E2760 | RVA: 0x003E3360 | VA: 0x007E3360 | code: same
 // called by: nobody found
+// call: void __usercall r40d_openShelf_main(int a1@<eax>, bool openedFlag)
 //======================================================================
-void __usercall r40d_openShelf_main(int a1@<eax>, bool openedFlag)
+void r40d_openShelf_main(int a1, bool openedFlag)
 {
   if ( a1 == 1 )
     OpenBoxMain(OpenBoxPartsUpZP, openedFlag, 0x18, 0x30, 0xFFFFFFFF, 0xFFFFFFFF);
@@ -27,7 +28,7 @@ void __usercall r40d_openShelf_main(int a1@<eax>, bool openedFlag)
 // 1.1.0 FO: 0x003E2790 | RVA: 0x003E3390 | VA: 0x007E3390 | code: same
 // address taken by: R40dInit
 //======================================================================
-void __cdecl r40d_openedShelf(int a1)
+void r40d_openedShelf(int a1)
 {
   if ( a1 == 1 )
     OpenBoxMain(OpenBoxPartsUpZP, 1, 0x18, 0x30, 0xFFFFFFFF, 0xFFFFFFFF);
@@ -39,7 +40,7 @@ void __cdecl r40d_openedShelf(int a1)
 // 1.1.0 FO: 0x003E27C0 | RVA: 0x003E33C0 | VA: 0x007E33C0 | code: same
 // address taken by: R40dInit
 //======================================================================
-void __cdecl r40d_openShelf(int a1)
+void r40d_openShelf(int a1)
 {
   if ( a1 == 1 )
     OpenBoxMain(OpenBoxPartsUpZP, 0, 0x18, 0x30, 0xFFFFFFFF, 0xFFFFFFFF);
@@ -53,7 +54,7 @@ void __cdecl r40d_openShelf(int a1)
 //======================================================================
 void r40d_changeEmSet()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x4000000u;
@@ -71,8 +72,8 @@ void r40d_changeEmSet()
 //======================================================================
 cEm *r40d_setEmA()
 {
-  cEm *result; // eax
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  cEm *result;
+  ROOM_SAVE_DATA *RoomSavePtr;
 
   result = (cEm *)cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   if ( (result->be_flag_4 & 0x20000000) == 0 )
@@ -95,8 +96,8 @@ cEm *r40d_setEmA()
 //======================================================================
 cEm *r40d_setEmB()
 {
-  cEm *result; // eax
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  cEm *result;
+  ROOM_SAVE_DATA *RoomSavePtr;
 
   result = (cEm *)cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   if ( (result->be_flag_4 & 0x10000000) == 0 )
@@ -115,13 +116,14 @@ cEm *r40d_setEmB()
 // FO: 0x003E1810 | RVA: 0x003E2410 | VA: 0x007E2410 | address: VERIFIED
 // 1.1.0 FO: 0x003E29B0 | RVA: 0x003E35B0 | VA: 0x007E35B0 | code: same
 // address taken by: R40dInit, r40d_operateTerminal_end
+// call: __stdcall
 //======================================================================
-void __stdcall r40d_checkEmSetC()
+void r40d_checkEmSetC()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  char v1[12]; // [esp+0h] [ebp-24h] BYREF
-  char v2[12]; // [esp+Ch] [ebp-18h] BYREF
-  char v3[12]; // [esp+18h] [ebp-Ch] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  char v1[12];
+  char v2[12];
+  char v3[12];
 
   cEmWrap::cEmWrap((cEmWrap *)v3);
   cEmWrap::cEmWrap((cEmWrap *)v2);
@@ -147,9 +149,9 @@ void __stdcall r40d_checkEmSetC()
 // 1.1.0 FO: 0x003E2AE0 | RVA: 0x003E36E0 | VA: 0x007E36E0 | code: same
 // address taken by: R40dInit, r40d_execDoorLock_end
 //======================================================================
-void __cdecl __noreturn r40d_callTerminalSe()
+void r40d_callTerminalSe()
 {
-  Vec pos; // [esp+0h] [ebp-10h] BYREF
+  Vec pos;
 
   SceSleep(1u);
   pos.x = -5257.0;
@@ -167,38 +169,39 @@ void __cdecl __noreturn r40d_callTerminalSe()
 // FO: 0x003E19B0 | RVA: 0x003E25B0 | VA: 0x007E25B0 | address: VERIFIED
 // 1.1.0 FO: 0x003E2B50 | RVA: 0x003E3750 | VA: 0x007E3750 | code: same
 // called by: R40dInit, r40d_execDoorLock, r40d_execDoorLock_end, r40d_operateTerminal
+// call: void __usercall r40d_setDoorEff(int a1@<eax>, char a2)
 //======================================================================
-void __usercall r40d_setDoorEff(int a1@<eax>, char a2)
+void r40d_setDoorEff(int a1, char a2)
 {
-  uint32_t EspCoreKind_C; // esi
-  EST_ID v3; // bl
-  EST_ID v4; // di
+  uint32_t EspCoreKind;
+  EST_ID id2;
+  EST_ID id3;
 
   if ( a1 == 1 )
   {
-    EspCoreKind_C = g_R40d_work->EspCoreKind_C;
-    v3 = 4;
-    v4 = 2;
+    EspCoreKind = g_R40d_work->EspCoreKind_C;
+    id2 = 4;
+    id3 = 2;
   }
   else
   {
-    EspCoreKind_C = g_R40d_work->EspCoreKind_8;
-    v3 = 3;
-    v4 = 1;
+    EspCoreKind = g_R40d_work->EspCoreKind_8;
+    id2 = 3;
+    id3 = 1;
   }
-  EffectEspDelete(ESP_CORE_FLAG_NONE, EspCoreKind_C, 0, 0);
-  EffectEspgenDelete(ESP_CORE_FLAG_NONE, EspCoreKind_C, 0);
-  EffectEfmDelete(ESP_CORE_FLAG_NONE, EspCoreKind_C, 0);
+  EffectEspDelete(ESP_CORE_FLAG_NONE, EspCoreKind, 0, 0);
+  EffectEspgenDelete(ESP_CORE_FLAG_NONE, EspCoreKind, 0);
+  EffectEfmDelete(ESP_CORE_FLAG_NONE, EspCoreKind, 0);
   EffectEspDelete(ESP_CORE_FLAG_NONE, g_R40d_work->EspCoreKind_10, 0, 0);
   EffectEspgenDelete(ESP_CORE_FLAG_NONE, g_R40d_work->EspCoreKind_10, 0);
   EffectEfmDelete(ESP_CORE_FLAG_NONE, g_R40d_work->EspCoreKind_10, 0);
   if ( a2 == 1 )
   {
-    EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, v3, ESP_CORE_FLAG_NO_SUSPEND, EspCoreKind_C, 0, 0);
+    EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, id2, ESP_CORE_FLAG_NO_SUSPEND, EspCoreKind, 0, 0);
   }
   else
   {
-    EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, v4, ESP_CORE_FLAG_NO_SUSPEND, EspCoreKind_C, 0, 0);
+    EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, id3, ESP_CORE_FLAG_NO_SUSPEND, EspCoreKind, 0, 0);
     EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 5u, ESP_CORE_FLAG_NO_SUSPEND, g_R40d_work->EspCoreKind_10, 0, 0);
   }
 }
@@ -209,7 +212,7 @@ void __usercall r40d_setDoorEff(int a1@<eax>, char a2)
 // 1.1.0 FO: 0x003E2C80 | RVA: 0x003E3880 | VA: 0x007E3880 | code: same
 // called by: r40d_execDoorLock
 //======================================================================
-void __cdecl r40d_execDoorLock_end()
+void r40d_execDoorLock_end()
 {
   r40d_setDoorEff(0, 0);
   r40d_setDoorEff(1, 0);
@@ -227,27 +230,27 @@ void __cdecl r40d_execDoorLock_end()
 // 1.1.0 FO: 0x003E2D10 | RVA: 0x003E3910 | VA: 0x007E3910 | code: same
 // called by: r40d_operateTerminal
 //======================================================================
-void __cdecl r40d_operateTerminal_end()
+void r40d_operateTerminal_end()
 {
-  uint32_t EspCoreKind_8; // esi
-  uint32_t EspCoreKind_C; // esi
+  uint32_t EspCoreKind;
+  uint32_t EspCoreKind2;
 
-  EspCoreKind_8 = g_R40d_work->EspCoreKind_8;
-  EffectEspDelete(ESP_CORE_FLAG_NONE, EspCoreKind_8, 0, 0);
-  EffectEspgenDelete(ESP_CORE_FLAG_NONE, EspCoreKind_8, 0);
-  EffectEfmDelete(ESP_CORE_FLAG_NONE, EspCoreKind_8, 0);
+  EspCoreKind = g_R40d_work->EspCoreKind_8;
+  EffectEspDelete(ESP_CORE_FLAG_NONE, EspCoreKind, 0, 0);
+  EffectEspgenDelete(ESP_CORE_FLAG_NONE, EspCoreKind, 0);
+  EffectEfmDelete(ESP_CORE_FLAG_NONE, EspCoreKind, 0);
   EffectEspDelete(ESP_CORE_FLAG_NONE, g_R40d_work->EspCoreKind_10, 0, 0);
   EffectEspgenDelete(ESP_CORE_FLAG_NONE, g_R40d_work->EspCoreKind_10, 0);
   EffectEfmDelete(ESP_CORE_FLAG_NONE, g_R40d_work->EspCoreKind_10, 0);
-  EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 3u, ESP_CORE_FLAG_NO_SUSPEND, EspCoreKind_8, 0, 0);
-  EspCoreKind_C = g_R40d_work->EspCoreKind_C;
-  EffectEspDelete(ESP_CORE_FLAG_NONE, EspCoreKind_C, 0, 0);
-  EffectEspgenDelete(ESP_CORE_FLAG_NONE, EspCoreKind_C, 0);
-  EffectEfmDelete(ESP_CORE_FLAG_NONE, EspCoreKind_C, 0);
+  EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 3u, ESP_CORE_FLAG_NO_SUSPEND, EspCoreKind, 0, 0);
+  EspCoreKind2 = g_R40d_work->EspCoreKind_C;
+  EffectEspDelete(ESP_CORE_FLAG_NONE, EspCoreKind2, 0, 0);
+  EffectEspgenDelete(ESP_CORE_FLAG_NONE, EspCoreKind2, 0);
+  EffectEfmDelete(ESP_CORE_FLAG_NONE, EspCoreKind2, 0);
   EffectEspDelete(ESP_CORE_FLAG_NONE, g_R40d_work->EspCoreKind_10, 0, 0);
   EffectEspgenDelete(ESP_CORE_FLAG_NONE, g_R40d_work->EspCoreKind_10, 0);
   EffectEfmDelete(ESP_CORE_FLAG_NONE, g_R40d_work->EspCoreKind_10, 0);
-  EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 4u, ESP_CORE_FLAG_NO_SUSPEND, EspCoreKind_C, 0, 0);
+  EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 4u, ESP_CORE_FLAG_NO_SUSPEND, EspCoreKind2, 0, 0);
   pG->Flags_KEY_LOCK_3_52F8[0] |= KYF_ST4_02;
   pG->Flags_KEY_LOCK_4_52FC[0] |= KYF_ST4_03;
   CameraControl::Comeback(&CamCtrl, 0);
@@ -266,10 +269,10 @@ void __cdecl r40d_operateTerminal_end()
 //======================================================================
 void r40d_operateTerminal()
 {
-  int8_t Selection; // al
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  cEmBarred *EmBarredPtr_4; // ecx
-  uint32_t EspCoreKind_C; // esi
+  int8_t Selection;
+  ROOM_SAVE_DATA *RoomSavePtr;
+  cEmBarred *EmBarredPtr;
+  uint32_t EspCoreKind;
 
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x80000000) == 0 )
   {
@@ -288,9 +291,9 @@ void r40d_operateTerminal()
     SceAtSetEnable(4u, 0);
     if ( g_R40d_work->EmBarredPtr_0 )
       cEmBarred::setLockMode(g_R40d_work->EmBarredPtr_0, 0);
-    EmBarredPtr_4 = g_R40d_work->EmBarredPtr_4;
-    if ( EmBarredPtr_4 )
-      cEmBarred::setLockMode(EmBarredPtr_4, 0);
+    EmBarredPtr = g_R40d_work->EmBarredPtr_4;
+    if ( EmBarredPtr )
+      cEmBarred::setLockMode(EmBarredPtr, 0);
     SceSetEventCancel(1, r40d_operateTerminal_end, 0, 0xFFFFFFFF, 1);
     SceEventStart(1);
     CameraControl::CutCall(&CamCtrl, 6);
@@ -305,14 +308,14 @@ void r40d_operateTerminal()
     CameraControl::CutCall(&CamCtrl, 7);
     SceSleep(0xFu);
     SndCall(6u, 6u, 0, 0, 0, 0);
-    EspCoreKind_C = g_R40d_work->EspCoreKind_C;
-    EffectEspDelete(ESP_CORE_FLAG_NONE, EspCoreKind_C, 0, 0);
-    EffectEspgenDelete(ESP_CORE_FLAG_NONE, EspCoreKind_C, 0);
-    EffectEfmDelete(ESP_CORE_FLAG_NONE, EspCoreKind_C, 0);
+    EspCoreKind = g_R40d_work->EspCoreKind_C;
+    EffectEspDelete(ESP_CORE_FLAG_NONE, EspCoreKind, 0, 0);
+    EffectEspgenDelete(ESP_CORE_FLAG_NONE, EspCoreKind, 0);
+    EffectEfmDelete(ESP_CORE_FLAG_NONE, EspCoreKind, 0);
     EffectEspDelete(ESP_CORE_FLAG_NONE, g_R40d_work->EspCoreKind_10, 0, 0);
     EffectEspgenDelete(ESP_CORE_FLAG_NONE, g_R40d_work->EspCoreKind_10, 0);
     EffectEfmDelete(ESP_CORE_FLAG_NONE, g_R40d_work->EspCoreKind_10, 0);
-    EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 4u, ESP_CORE_FLAG_NO_SUSPEND, EspCoreKind_C, 0, 0);
+    EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 4u, ESP_CORE_FLAG_NO_SUSPEND, EspCoreKind, 0, 0);
     SceSleep(0xAu);
     SndCall(6u, 5u, 0, 0, 0, 0);
     SceSleep(0xFu);
@@ -329,10 +332,10 @@ void r40d_operateTerminal()
 // 1.1.0 FO: 0x003E3230 | RVA: 0x003E3E30 | VA: 0x007E3E30 | code: same
 // address taken by: r40d_getItem
 //======================================================================
-void __cdecl r40d_execDoorLock()
+void r40d_execDoorLock()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  cEmBarred *EmBarredPtr_4; // ecx
+  ROOM_SAVE_DATA *RoomSavePtr;
+  cEmBarred *EmBarredPtr;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x80000000;
@@ -345,10 +348,10 @@ void __cdecl r40d_execDoorLock()
     cEmBarred::setLockMode(g_R40d_work->EmBarredPtr_0, 1u);
     cEmBarred::setClosed(g_R40d_work->EmBarredPtr_0);
   }
-  EmBarredPtr_4 = g_R40d_work->EmBarredPtr_4;
-  if ( EmBarredPtr_4 )
+  EmBarredPtr = g_R40d_work->EmBarredPtr_4;
+  if ( EmBarredPtr )
   {
-    cEmBarred::setLockMode(EmBarredPtr_4, 1u);
+    cEmBarred::setLockMode(EmBarredPtr, 1u);
     cEmBarred::setClosed(g_R40d_work->EmBarredPtr_4);
   }
   SceSetEventCancel(1, r40d_execDoorLock_end, 0, 0xFFFFFFFF, 1);
@@ -383,13 +386,13 @@ void __cdecl r40d_execDoorLock()
 //======================================================================
 void r40d_getItem()
 {
-  cModel *v0; // eax
+  cModel *model;
 
   SceEventStart(0);
   cLightMgr::onKind(&LightMgr, 0x7Fu);
-  v0 = SceAtItemModelPtr(0x81u);
-  if ( v0 )
-    v0->setNoSuspend(v0, 1);
+  model = SceAtItemModelPtr(0x81u);
+  if ( model )
+    model->setNoSuspend(model, 1);
   CameraControl::CutCall(&CamCtrl, 9);
   while ( !CameraControl::IsMotionEnd(&CamCtrl) )
     SceSleep(1u);
@@ -410,16 +413,16 @@ void r40d_getItem()
 // 1.1.0 FO: 0x003E3550 | RVA: 0x003E4150 | VA: 0x007E4150 | code: same
 // address taken by: prologSt4
 //======================================================================
-void __cdecl R40dInit()
+void R40dInit()
 {
-  R40D_WORK_mb *v0; // eax
-  cEmBarred *EmBarredPtr_4; // ecx
-  cModel *v2; // eax
+  R40D_WORK_mb *r40dWork;
+  cEmBarred *EmBarredPtr;
+  cModel *model;
 
-  v0 = (R40D_WORK_mb *)mem_calloc(0x18u, 0, 0, 1, 0xDu);
-  g_R40d_work = v0;
-  v0->CallTerminalSe_TaskPtr_14 = 0;
-  getRoomEtcBarred(0, &v0->EmBarredPtr_0, 1);
+  r40dWork = (R40D_WORK_mb *)mem_calloc(0x18u, 0, 0, 1, 0xDu);
+  g_R40d_work = r40dWork;
+  r40dWork->CallTerminalSe_TaskPtr_14 = 0;
+  getRoomEtcBarred(0, &r40dWork->EmBarredPtr_0, 1);
   getRoomEtcBarred(1u, &g_R40d_work->EmBarredPtr_4, 1);
   g_R40d_work->EspCoreKind_8 = EspPullCoreKind();
   g_R40d_work->EspCoreKind_C = EspPullCoreKind();
@@ -444,9 +447,9 @@ void __cdecl R40dInit()
       SceAtDataSet_exec(2u, SCE_LEVEL_ANY, 0, r40d_operateTerminal, 0, 1u);
       if ( g_R40d_work->EmBarredPtr_0 )
         cEmBarred::setLockMode(g_R40d_work->EmBarredPtr_0, 1u);
-      EmBarredPtr_4 = g_R40d_work->EmBarredPtr_4;
-      if ( EmBarredPtr_4 )
-        cEmBarred::setLockMode(EmBarredPtr_4, 1u);
+      EmBarredPtr = g_R40d_work->EmBarredPtr_4;
+      if ( EmBarredPtr )
+        cEmBarred::setLockMode(EmBarredPtr, 1u);
       g_R40d_work->CallTerminalSe_TaskPtr_14 = SceExec(0x14u, r40d_callTerminalSe, 0, 0, SCE_PRIO_2, 0);
     }
   }
@@ -461,9 +464,9 @@ void __cdecl R40dInit()
   if ( (pG->Flags_ITEM_SET_1_5290[0] & ITF_R40D_SAMPLE00) == 0 )
   {
     SceAtSetEnable(0x81u, 1);
-    v2 = SceAtItemModelPtr(0x81u);
-    if ( v2 )
-      v2->setNoSuspend(v2, 1);
+    model = SceAtItemModelPtr(0x81u);
+    if ( model )
+      model->setNoSuspend(model, 1);
     SceAtDataSet_exec(7u, SCE_LEVEL_ANY, 0, r40d_getItem, 0, 1u);
   }
   SceSetItemEvent(8, 0x83, 6u, 0xFFFFFFFF, r40d_openShelf, r40d_openedShelf, (void *)1, 0);
@@ -475,10 +478,11 @@ void __cdecl R40dInit()
 // 1.1.0 FO: 0x003E3860 | RVA: 0x003E4460 | VA: 0x007E4460 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall timer18_set_3E32C0(float *this, int a2)
+void timer18_set_3E32C0(float *this, int a2)
 {
-  float v2; // [esp+0h] [ebp-4h]
+  float v2;
 
   v2 = (float)a2;
   *(this + 6) = v2;
@@ -491,21 +495,22 @@ void __thiscall timer18_set_3E32C0(float *this, int a2)
 // FO: 0x003E2710 | RVA: 0x003E3310 | VA: 0x007E3310 | address: VERIFIED
 // 1.1.0 FO: 0x003E38B0 | RVA: 0x003E44B0 | VA: 0x007E44B0 | code: same
 // called by: r201_moveAltarObj, r230_moveAltarObj_mb
+// call: __thiscall
 //======================================================================
-void __thiscall cSceObj::addModel_mb(cSceObj *this, cModel *a2)
+void cSceObj::addModel_mb(cSceObj *this, cModel *model)
 {
-  int v2; // eax
-  cModel **i; // edx
+  int v2;
+  cModel **i;
 
-  if ( a2 )
+  if ( model )
   {
     v2 = 0;
     for ( i = this->models_8; *i; ++i )
     {
-      if ( (unsigned int)++v2 >= 4 )
+      if ( (uint32_t)++v2 >= 4 )
         return;
     }
-    this->models_8[v2] = a2;
+    this->models_8[v2] = model;
   }
 }
 
@@ -515,18 +520,19 @@ void __thiscall cSceObj::addModel_mb(cSceObj *this, cModel *a2)
 // 1.1.0 FO: 0x003E38F0 | RVA: 0x003E44F0 | VA: 0x007E44F0 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall sub_3E3350(_DWORD *this, int a2)
+void sub_3E3350(uint32_t *this, int a2)
 {
-  int v2; // eax
-  _DWORD *i; // edx
+  int v2;
+  uint32_t *i;
 
   if ( a2 )
   {
     v2 = 0;
     for ( i = this + 2; *i != a2; ++i )
     {
-      if ( (unsigned int)++v2 >= 4 )
+      if ( (uint32_t)++v2 >= 4 )
         return;
     }
     *(this + v2 + 2) = 0;
@@ -540,7 +546,7 @@ void __thiscall sub_3E3350(_DWORD *this, int a2)
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-bool __cdecl wrap_SndStrReq_0_3E3390(uint32_t snd_id, int time)
+bool wrap_SndStrReq_0_3E3390(uint32_t snd_id, int time)
 {
   return SndStrReq_0(snd_id, 4, time, 0);
 }
@@ -556,6 +562,4 @@ void dynInit_flt_87C0DC_plusPi_6FF9C0()
 {
   flt_87C0DC = flt_81F390 + 3.141592741012573;
 }
-// 81F390: using guessed type float flt_81F390;
-// 87C0DC: using guessed type float flt_87C0DC;
 

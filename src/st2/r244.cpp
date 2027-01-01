@@ -22,11 +22,11 @@ char byte_E7D9D5; // weak | EXE VA 0x0127A155 (1.1.0: 0x0127D9D5) VERIFIED
 // 1.1.0 FO: 0x005C5D40 | RVA: 0x005C6940 | VA: 0x009C6940 | code: same
 // address taken by: r244_initEvent00_mb
 //======================================================================
-void __cdecl R244EventS00_mb()
+void R244EventS00_mb()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  Vec ang; // [esp+Ch] [ebp-1Ch] BYREF
-  Vec pos; // [esp+18h] [ebp-10h] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  Vec ang;
+  Vec pos;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x80000000;
@@ -54,7 +54,6 @@ void __cdecl R244EventS00_mb()
   MovDemoSet(0);
   SceAtExecRoomJump(0x51Fu, &pos, &ang, 0, 2);
 }
-// E7D99C: using guessed type int dword_E7D99C;
 
 //======================================================================
 // r244_initEvent00_mb
@@ -64,15 +63,15 @@ void __cdecl R244EventS00_mb()
 //======================================================================
 cSat *r244_initEvent00_mb()
 {
-  cObjScr *ObjPtr; // eax
-  R244_WORK_mb *v1; // ecx
-  cObj *SmdObjPtr_0x76_10C; // eax
-  cObj *SmdObjPtr_0x78_110; // eax
-  R244_WORK_mb *v4; // eax
-  cSat *result; // eax
-  cObjScr *v6; // eax
-  Vec pPos; // [esp+4h] [ebp-1Ch] BYREF
-  Vec pAng; // [esp+10h] [ebp-10h] BYREF
+  cObjScr *ObjPtr;
+  R244_WORK_mb *r244Work;
+  cObj *SmdObjPtr_0x76;
+  cObj *SmdObjPtr_0x78;
+  R244_WORK_mb *r244Work2;
+  cSat *result;
+  cObjScr *scrObj;
+  Vec pPos;
+  Vec pAng;
 
   g_R244_work->SmdObjPtr_0x76_10C = SmdGetObjPtr(0x76);
   g_R244_work->SmdObjPtr_0x78_110 = SmdGetObjPtr(0x78);
@@ -83,22 +82,22 @@ cSat *r244_initEvent00_mb()
   ObjPtr = SmdGetObjPtr(1);
   if ( ObjPtr )
     ObjPtr->be_flag_4 &= ~2u;
-  v1 = g_R244_work;
-  SmdObjPtr_0x76_10C = g_R244_work->SmdObjPtr_0x76_10C;
-  if ( SmdObjPtr_0x76_10C )
-    SmdObjPtr_0x76_10C->be_flag_4 &= ~2u;
-  SmdObjPtr_0x78_110 = v1->SmdObjPtr_0x78_110;
-  if ( SmdObjPtr_0x78_110 )
-    SmdObjPtr_0x78_110->be_flag_4 &= ~2u;
+  r244Work = g_R244_work;
+  SmdObjPtr_0x76 = g_R244_work->SmdObjPtr_0x76_10C;
+  if ( SmdObjPtr_0x76 )
+    SmdObjPtr_0x76->be_flag_4 &= ~2u;
+  SmdObjPtr_0x78 = r244Work->SmdObjPtr_0x78_110;
+  if ( SmdObjPtr_0x78 )
+    SmdObjPtr_0x78->be_flag_4 &= ~2u;
   SceAtSetEnable(0x8Cu, 0);
-  v4 = g_R244_work;
+  r244Work2 = g_R244_work;
   g_R244_work->satPtr_11C = 0;
-  v4->satPtr_120 = 0;
+  r244Work2->satPtr_120 = 0;
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x40000000) != 0 )
   {
-    v6 = SmdGetObjPtr(0x32);
-    if ( v6 )
-      v6->be_flag_4 &= ~2u;
+    scrObj = SmdGetObjPtr(0x32);
+    if ( scrObj )
+      scrObj->be_flag_4 &= ~2u;
     result = (cSat *)SmdGetObjPtr(2);
     if ( result )
       result->be_flag_4 &= ~2u;
@@ -131,24 +130,24 @@ cSat *r244_initEvent00_mb()
 // 1.1.0 FO: 0x005C60D0 | RVA: 0x005C6CD0 | VA: 0x009C6CD0 | code: same
 // address taken by: R244Init
 //======================================================================
-void __cdecl Evt_R228S00_Func_R244(Event *pEvent)
+void Evt_R228S00_Func_R244(Event *pEvent)
 {
-  Event *v1; // esi
-  int NowCut_A0; // eax
-  int v3; // eax
-  int v4; // edx
-  int v5; // [esp+0h] [ebp-14h]
-  int v6; // [esp+0h] [ebp-14h]
-  uint32_t pAddr[2]; // [esp+Ch] [ebp-8h] BYREF
+  Event *event;
+  int NowCut;
+  int v3;
+  int v4;
+  int v5;
+  int v6;
+  uint32_t pAddr[2];
 
-  v1 = pEvent;
+  event = pEvent;
   switch ( pEvent->FuncType_F0 )
   {
-    case 1u:
-      NowCut_A0 = pEvent->NowCut_A0;
-      if ( NowCut_A0 )
+    case 1:
+      NowCut = pEvent->NowCut_A0;
+      if ( NowCut )
       {
-        v3 = NowCut_A0 - 2;
+        v3 = NowCut - 2;
         if ( v3 )
         {
           if ( v3 == 1 )
@@ -156,18 +155,18 @@ void __cdecl Evt_R228S00_Func_R244(Event *pEvent)
             pEvent = (Event *)LODWORD(pEvent->NowFrame_98);
             if ( FixedFrame::operator==((float *)&pEvent, 0) )
               pG->Flags_SYSTEM_0_54 |= SYS_SCREEN_STOP;
-            pEvent = (Event *)LODWORD(v1->NowFrame_98);
+            pEvent = (Event *)LODWORD(event->NowFrame_98);
             if ( FixedFrame::operator==((float *)&pEvent, 0) )
               FadeSet_0(2, 0xAu, 0);
-            pEvent = (Event *)LODWORD(v1->NowFrame_98);
+            pEvent = (Event *)LODWORD(event->NowFrame_98);
             if ( FixedFrame::operator==((float *)&pEvent, 1) )
               Flags_SYSTEM_UnsetBit(SYS_SCREEN_STOP_IDX);
-            v5 = v1->MaxFrame_9C - 0x1E;
-            pEvent = (Event *)LODWORD(v1->NowFrame_98);
+            v5 = event->MaxFrame_9C - 0x1E;
+            pEvent = (Event *)LODWORD(event->NowFrame_98);
             if ( FixedFrame::operator==((float *)&pEvent, v5) )
               j_j_FadeSet(2, 0x1Eu, 0);
-            v4 = v1->MaxFrame_9C - 1;
-            pEvent = (Event *)LODWORD(v1->NowFrame_98);
+            v4 = event->MaxFrame_9C - 1;
+            pEvent = (Event *)LODWORD(event->NowFrame_98);
             if ( FixedFrame::operator==((float *)&pEvent, v4) )
               pG->Flags_SYSTEM_0_54 |= SYS_SCREEN_STOP;
           }
@@ -186,16 +185,16 @@ void __cdecl Evt_R228S00_Func_R244(Event *pEvent)
         if ( FixedFrame::operator==((float *)&pEvent, 0) )
         {
           SmdSetTrans(1, 0);
-          if ( Event::GetMod(v1, pAddr, "evma400a", 0, 0) )
+          if ( Event::GetMod(event, pAddr, "evma400a", 0, 0) )
           {
-            *(_DWORD *)(pAddr[0] + 4) |= 0x80u;
+            *(uint32_t *)(pAddr[0] + 4) |= 0x80u;
             SetShadowCamMoveSize(0.0);
           }
         }
-        pEvent = (Event *)LODWORD(v1->NowFrame_98);
+        pEvent = (Event *)LODWORD(event->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pEvent, 1) )
           Flags_ROOM_SetBit(0xAu);
-        pEvent = (Event *)LODWORD(v1->NowFrame_98);
+        pEvent = (Event *)LODWORD(event->NowFrame_98);
         if ( *(float *)&pEvent >= 2.0 && !dword_E7D99C )
         {
           FadeSet_0(1, 0x14u, 0);
@@ -203,19 +202,18 @@ void __cdecl Evt_R228S00_Func_R244(Event *pEvent)
         }
       }
       break;
-    case 2u:
+    case 2:
       ResetShadowCamMoveSize();
       SmdSetTrans(1, 1);
       *(float *)&pEvent = -1.7014118e38;
       pAddr[1] = 0;
       FadeSet(FADE_NO_SCENARIO, 0, 0xFF000000, 0, 0, 0);
       break;
-    case 3u:
+    case 3:
       pG->Flags_ROOM_0_174[0] |= 0x80000000;
       break;
   }
 }
-// E7D99C: using guessed type int dword_E7D99C;
 
 //======================================================================
 // Evt_R228S01_Func_R244
@@ -223,37 +221,37 @@ void __cdecl Evt_R228S00_Func_R244(Event *pEvent)
 // 1.1.0 FO: 0x005C6390 | RVA: 0x005C6F90 | VA: 0x009C6F90 | code: same
 // address taken by: R244Init
 //======================================================================
-void __cdecl Evt_R228S01_Func_R244(Event *pEvent)
+void Evt_R228S01_Func_R244(Event *pEvent)
 {
-  Event *v1; // esi
-  uint32_t pAddr[2]; // [esp+Ch] [ebp-8h] BYREF
+  Event *event;
+  uint32_t pAddr[2];
 
-  v1 = pEvent;
+  event = pEvent;
   switch ( pEvent->FuncType_F0 )
   {
-    case 1u:
+    case 1:
       if ( !pEvent->NowCut_A0 )
       {
         pEvent = (Event *)LODWORD(pEvent->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pEvent, 0) )
         {
           SmdSetTrans(1, 0);
-          if ( Event::GetMod(v1, pAddr, "evma400a", 0, 0) )
+          if ( Event::GetMod(event, pAddr, "evma400a", 0, 0) )
           {
-            *(_DWORD *)(pAddr[0] + 4) |= 0x80u;
+            *(uint32_t *)(pAddr[0] + 4) |= 0x80u;
             SetShadowCamMoveSize(0.0);
           }
         }
-        pEvent = (Event *)LODWORD(v1->NowFrame_98);
+        pEvent = (Event *)LODWORD(event->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pEvent, 0) )
         {
           pG->Flags_ROOM_0_174[0] |= 0x100000u;
           FadeSet_0(2, 0x14u, 0);
         }
-        pEvent = (Event *)LODWORD(v1->NowFrame_98);
+        pEvent = (Event *)LODWORD(event->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pEvent, 1) )
           pG->Flags_SYSTEM_0_54 &= ~SYS_SCREEN_STOP;
-        pEvent = (Event *)LODWORD(v1->NowFrame_98);
+        pEvent = (Event *)LODWORD(event->NowFrame_98);
         if ( *(float *)&pEvent >= 2.0 && !dword_E7D99C )
         {
           FadeSet_0(1, 0xAu, 0);
@@ -261,19 +259,18 @@ void __cdecl Evt_R228S01_Func_R244(Event *pEvent)
         }
       }
       break;
-    case 2u:
+    case 2:
       ResetShadowCamMoveSize();
       SmdSetTrans(1, 1);
       *(float *)&pEvent = -1.7014118e38;
       pAddr[1] = 0;
       FadeSet(FADE_NO_SCENARIO, 0, 0xFF000000, 0, 0, 0);
       break;
-    case 3u:
+    case 3:
       pG->Flags_ROOM_0_174[0] |= 0x80000000;
       break;
   }
 }
-// E7D99C: using guessed type int dword_E7D99C;
 
 //======================================================================
 // Evt_R228S02_Func_R244
@@ -281,33 +278,33 @@ void __cdecl Evt_R228S01_Func_R244(Event *pEvent)
 // 1.1.0 FO: 0x005C6540 | RVA: 0x005C7140 | VA: 0x009C7140 | code: same
 // address taken by: R244Init
 //======================================================================
-void __cdecl Evt_R228S02_Func_R244(Event *pEvent)
+void Evt_R228S02_Func_R244(Event *pEvent)
 {
-  uint32_t FuncType_F0; // eax
-  uint32_t v2; // eax
-  cSmdWork *WorkPtr; // edi
-  cObjScr *ObjPtr; // eax
-  cModel *v5; // esi
-  cObjScr *v6; // eax
-  cObjScr *v7; // esi
-  int NowCut_A0; // eax
-  int v9; // eax
-  R244_WORK_mb *v10; // ecx
-  cObj *SmdObjPtr_0x79_108; // eax
-  cObj *SmdObjPtr_0x78_110; // eax
-  R244_WORK_mb *v13; // ecx
-  cObj *SmdObjPtr_0x77_104; // eax
-  cModel *pMod[2]; // [esp+10h] [ebp-28h] BYREF
-  float NowFrame_98; // [esp+18h] [ebp-20h] BYREF
-  Vec newAng; // [esp+1Ch] [ebp-1Ch] BYREF
-  Vec newPos; // [esp+28h] [ebp-10h] BYREF
+  uint32_t FuncType;
+  uint32_t v2;
+  cSmdWork *WorkPtr;
+  cObjScr *ObjPtr;
+  cModel *model;
+  cObjScr *scrObj;
+  cObjScr *pMod2;
+  int NowCut;
+  int v9;
+  R244_WORK_mb *r244Work;
+  cObj *SmdObjPtr_0x79;
+  cObj *SmdObjPtr_0x78;
+  R244_WORK_mb *r244Work2;
+  cObj *SmdObjPtr_0x77;
+  cModel *pMod[2];
+  float NowFrame;
+  Vec newAng;
+  Vec newPos;
 
   newPos.x = 0.0;
   newPos.y = 0.0;
   newPos.z = 0.0;
-  FuncType_F0 = pEvent->FuncType_F0;
+  FuncType = pEvent->FuncType_F0;
   newAng.x = 0.0;
-  v2 = FuncType_F0 - 1;
+  v2 = FuncType - 1;
   newAng.y = 0.0;
   newAng.z = 0.0;
   if ( v2 )
@@ -316,52 +313,52 @@ void __cdecl Evt_R228S02_Func_R244(Event *pEvent)
     {
       WorkPtr = SmdGetWorkPtr(1);
       ObjPtr = SmdGetObjPtr(1);
-      v5 = ObjPtr;
+      model = ObjPtr;
       if ( ObjPtr )
       {
         if ( WorkPtr )
         {
           cModel::setPos(ObjPtr, &WorkPtr->Pos_0);
-          cModel::setAng(v5, &WorkPtr->Ang_C);
+          cModel::setAng(model, &WorkPtr->Ang_C);
         }
       }
       SmdSetTrans(1, 1);
       pMod[1] = (cModel *)0xFF000000;
-      NowFrame_98 = 0.0;
+      NowFrame = 0.0;
       FadeSet(FADE_NO_SCENARIO, 0, 0xFF000000, 0, 0, 0);
     }
     return;
   }
   if ( pEvent->NowCut_A0 == 5 )
   {
-    NowFrame_98 = pEvent->NowFrame_98;
-    if ( FixedFrame::operator==(&NowFrame_98, 0) )
+    NowFrame = pEvent->NowFrame_98;
+    if ( FixedFrame::operator==(&NowFrame, 0) )
       SmdSetTrans(0x25, 0);
   }
   else
   {
-    NowFrame_98 = pEvent->NowFrame_98;
-    if ( FixedFrame::operator==(&NowFrame_98, 0) )
+    NowFrame = pEvent->NowFrame_98;
+    if ( FixedFrame::operator==(&NowFrame, 0) )
       SmdSetTrans(0x25, 1);
   }
   if ( !pEvent->NowCut_A0 )
   {
-    NowFrame_98 = pEvent->NowFrame_98;
-    if ( FixedFrame::operator==(&NowFrame_98, 0) )
+    NowFrame = pEvent->NowFrame_98;
+    if ( FixedFrame::operator==(&NowFrame, 0) )
     {
-      v6 = SmdGetObjPtr(1);
-      v7 = v6;
-      if ( v6 )
+      scrObj = SmdGetObjPtr(1);
+      pMod2 = scrObj;
+      if ( scrObj )
       {
-        Event::SetMod(pEvent, "scr0000", (uint32_t)v6, 5u, 0, 2u, 0);
-        cModel::setPos(v7, &newPos);
-        cModel::setAng(v7, &newAng);
-        v7->be_flag_4 |= 0x20u;
-        Event::EspSetModelPtr(pEvent, v7);
+        Event::SetMod(pEvent, "scr0000", (uint32_t)scrObj, 5u, 0, 2u, 0);
+        cModel::setPos(pMod2, &newPos);
+        cModel::setAng(pMod2, &newAng);
+        pMod2->be_flag_4 |= 0x20u;
+        Event::EspSetModelPtr(pEvent, pMod2);
       }
     }
-    NowFrame_98 = pEvent->NowFrame_98;
-    if ( NowFrame_98 >= 2.0 && !dword_E7D99C )
+    NowFrame = pEvent->NowFrame_98;
+    if ( NowFrame >= 2.0 && !dword_E7D99C )
     {
       FadeSet_0(1, 0xAu, 0);
       dword_E7D99C = 1;
@@ -369,63 +366,62 @@ void __cdecl Evt_R228S02_Func_R244(Event *pEvent)
   }
   if ( pEvent->NowCut_A0 > 3u )
   {
-    NowFrame_98 = pEvent->NowFrame_98;
-    if ( FixedFrame::operator==(&NowFrame_98, 0) )
+    NowFrame = pEvent->NowFrame_98;
+    if ( FixedFrame::operator==(&NowFrame, 0) )
       SmdSetTrans(1, 1);
   }
   else
   {
-    NowFrame_98 = pEvent->NowFrame_98;
-    if ( FixedFrame::operator==(&NowFrame_98, 0) )
+    NowFrame = pEvent->NowFrame_98;
+    if ( FixedFrame::operator==(&NowFrame, 0) )
       SmdSetTrans(1, 0);
   }
-  NowCut_A0 = pEvent->NowCut_A0;
-  if ( NowCut_A0 )
+  NowCut = pEvent->NowCut_A0;
+  if ( NowCut )
   {
-    v9 = NowCut_A0 - 8;
+    v9 = NowCut - 8;
     if ( v9 )
     {
       if ( v9 == 1 )
       {
-        NowFrame_98 = pEvent->NowFrame_98;
-        if ( FixedFrame::operator==(&NowFrame_98, 0) )
+        NowFrame = pEvent->NowFrame_98;
+        if ( FixedFrame::operator==(&NowFrame, 0) )
         {
-          v10 = g_R244_work;
-          SmdObjPtr_0x79_108 = g_R244_work->SmdObjPtr_0x79_108;
-          if ( SmdObjPtr_0x79_108 )
-            SmdObjPtr_0x79_108->be_flag_4 &= ~2u;
-          SmdObjPtr_0x78_110 = v10->SmdObjPtr_0x78_110;
+          r244Work = g_R244_work;
+          SmdObjPtr_0x79 = g_R244_work->SmdObjPtr_0x79_108;
+          if ( SmdObjPtr_0x79 )
+            SmdObjPtr_0x79->be_flag_4 &= ~2u;
+          SmdObjPtr_0x78 = r244Work->SmdObjPtr_0x78_110;
 LABEL_35:
-          if ( SmdObjPtr_0x78_110 )
-            SmdObjPtr_0x78_110->be_flag_4 |= 2u;
+          if ( SmdObjPtr_0x78 )
+            SmdObjPtr_0x78->be_flag_4 |= 2u;
         }
       }
     }
     else
     {
-      NowFrame_98 = pEvent->NowFrame_98;
-      if ( FixedFrame::operator==(&NowFrame_98, 0) )
+      NowFrame = pEvent->NowFrame_98;
+      if ( FixedFrame::operator==(&NowFrame, 0) )
       {
-        v13 = g_R244_work;
-        SmdObjPtr_0x77_104 = g_R244_work->SmdObjPtr_0x77_104;
-        if ( SmdObjPtr_0x77_104 )
-          SmdObjPtr_0x77_104->be_flag_4 &= ~2u;
-        SmdObjPtr_0x78_110 = v13->SmdObjPtr_0x76_10C;
+        r244Work2 = g_R244_work;
+        SmdObjPtr_0x77 = g_R244_work->SmdObjPtr_0x77_104;
+        if ( SmdObjPtr_0x77 )
+          SmdObjPtr_0x77->be_flag_4 &= ~2u;
+        SmdObjPtr_0x78 = r244Work2->SmdObjPtr_0x76_10C;
         goto LABEL_35;
       }
     }
   }
   if ( !pEvent->NowCut_A0 )
   {
-    NowFrame_98 = pEvent->NowFrame_98;
-    if ( FixedFrame::operator==(&NowFrame_98, 0) )
+    NowFrame = pEvent->NowFrame_98;
+    if ( FixedFrame::operator==(&NowFrame, 0) )
     {
       if ( Event::GetMod(pEvent, (uint32_t *)pMod, "em3800", 0, 0) )
         TexRenderModSet(pMod[0], 1u, g_R244_work->texBlendTbl_128, g_R244_work->texRenderMgr_124, 0, 1, 1, 1, 1.0);
     }
   }
 }
-// E7D99C: using guessed type int dword_E7D99C;
 
 //======================================================================
 // r244_setTexRender
@@ -435,20 +431,20 @@ LABEL_35:
 //======================================================================
 void r244_setTexRender()
 {
-  R244_WORK_mb *v0; // eax
-  R244_WORK_mb *v1; // eax
-  cObjScr *ObjPtr; // eax
-  cObjScr *v3; // esi
-  cObjScr *v4; // esi
+  R244_WORK_mb *r244Work;
+  R244_WORK_mb *r244Work2;
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  cObjScr *scrObj2;
 
   if ( GetTexRenderMgr(&g_R244_work->texRenderMgr_0) )
   {
-    v0 = g_R244_work;
-    *(_WORD *)&stru_E7D9D0.num_0 = 1;
+    r244Work = g_R244_work;
+    *(uint16_t *)&stru_E7D9D0.num_0 = 1;
     byte_E7D9D4 = 0xF7;
     byte_E7D9D5 = g_R244_work->texRenderMgr_0->m_Tex_no_28;
     g_R244_work->texRenderMgr_0->m_Rep_type_34 = 1;
-    EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 0, (ESP_CORE_FLG)(v0->texRenderMgr_0->m_Core_flg_2A | 1), 0, 0, 0);
+    EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 0, (ESP_CORE_FLG)(r244Work->texRenderMgr_0->m_Core_flg_2A | 1), 0, 0, 0);
   }
   else
   {
@@ -456,32 +452,28 @@ void r244_setTexRender()
   }
   if ( GetTexRenderMgr(&g_R244_work->texRenderMgr_4) )
   {
-    v1 = g_R244_work;
-    *(_WORD *)&stru_E7D9A8.num_0 = 1;
+    r244Work2 = g_R244_work;
+    *(uint16_t *)&stru_E7D9A8.num_0 = 1;
     byte_E7D9AC = 0xF7;
     byte_E7D9AD = g_R244_work->texRenderMgr_4->m_Tex_no_28;
     g_R244_work->texRenderMgr_4->m_Rep_type_34 = 1;
-    EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 1u, (ESP_CORE_FLG)(v1->texRenderMgr_4->m_Core_flg_2A | 1), 0, 0, 0);
+    EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 1u, (ESP_CORE_FLG)(r244Work2->texRenderMgr_4->m_Core_flg_2A | 1), 0, 0, 0);
   }
   else
   {
     cLog::err_nullsubver(0, 0, "setTexRender() : Manager alloc failed!!");
   }
   ObjPtr = SmdGetObjPtr(2);
-  v3 = ObjPtr;
+  scrObj = ObjPtr;
   if ( ObjPtr )
   {
     cModelInfo::setTexBlendTbl(ObjPtr->pModelInfo_15C, &stru_E7D9D0);
-    cModelInfo::setBlendRatio(v3->pModelInfo_15C, 0xFFu);
-    v4 = SmdGetObjPtr(3);
-    cModelInfo::setTexBlendTbl(v4->pModelInfo_15C, &stru_E7D9A8);
-    cModelInfo::setBlendRatio(v4->pModelInfo_15C, 0xFFu);
+    cModelInfo::setBlendRatio(scrObj->pModelInfo_15C, 0xFFu);
+    scrObj2 = SmdGetObjPtr(3);
+    cModelInfo::setTexBlendTbl(scrObj2->pModelInfo_15C, &stru_E7D9A8);
+    cModelInfo::setBlendRatio(scrObj2->pModelInfo_15C, 0xFFu);
   }
 }
-// E7D9AC: using guessed type char byte_E7D9AC;
-// E7D9AD: using guessed type char byte_E7D9AD;
-// E7D9D4: using guessed type char byte_E7D9D4;
-// E7D9D5: using guessed type char byte_E7D9D5;
 
 //======================================================================
 // R244Init
@@ -489,7 +481,7 @@ void r244_setTexRender()
 // 1.1.0 FO: 0x005C6A40 | RVA: 0x005C7640 | VA: 0x009C7640 | code: same
 // address taken by: prologSt2
 //======================================================================
-void __cdecl R244Init()
+void R244Init()
 {
   dword_E7D99C = 0;
   g_R244_work = (R244_WORK_mb *)mem_calloc(0x52Cu, 0, 0, 1, 0xDu);
@@ -512,7 +504,6 @@ void __cdecl R244Init()
     0,
     0);
 }
-// E7D99C: using guessed type int dword_E7D99C;
 
 //======================================================================
 // dynInit_flt_E7D9A0_plusPi_702BC0
@@ -525,6 +516,4 @@ void dynInit_flt_E7D9A0_plusPi_702BC0()
 {
   flt_E7D9A0 = flt_82EAE8 + 3.141592741012573;
 }
-// 82EAE8: using guessed type float flt_82EAE8;
-// E7D9A0: using guessed type float flt_E7D9A0;
 

@@ -22,9 +22,9 @@ char byte_87C7FD; // weak | EXE VA 0x00C78F7D (1.1.0: 0x00C7C7FD) VERIFIED
 // 1.1.0 FO: 0x00461150 | RVA: 0x00461D50 | VA: 0x00861D50 | code: same
 // address taken by: R229Init
 //======================================================================
-void __cdecl r229_openTerm()
+void r229_openTerm()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x20000000u;
@@ -37,23 +37,23 @@ void __cdecl r229_openTerm()
 // 1.1.0 FO: 0x004611A0 | RVA: 0x00461DA0 | VA: 0x00861DA0 | code: same
 // called by: r221_execEmCamera1
 //======================================================================
-void __cdecl r221_execEmCamera1_end()
+void r221_execEmCamera1_end()
 {
-  R229_WORK_mb *v0; // eax
-  uint32_t SndId_10; // eax
+  R229_WORK_mb *r229Work;
+  uint32_t SndId;
 
   pPL->setNoSuspend(pPL, 0);
-  v0 = g_R229_work;
+  r229Work = g_R229_work;
   if ( g_R229_work->espCoreKind_C )
   {
     EffectEspDelete(ESP_CORE_FLAG_NONE, g_R229_work->espCoreKind_C, 0, 0);
     EffectEspgenDelete(ESP_CORE_FLAG_NONE, g_R229_work->espCoreKind_C, 0);
     EffectEfmDelete(ESP_CORE_FLAG_NONE, g_R229_work->espCoreKind_C, 0);
-    v0 = g_R229_work;
+    r229Work = g_R229_work;
   }
-  SndId_10 = v0->SndId_10;
-  if ( SndId_10 )
-    SndStrReq_0(SndId_10, 4, 0x3C, 0);
+  SndId = r229Work->SndId_10;
+  if ( SndId )
+    SndStrReq_0(SndId, 4, 0x3C, 0);
   SceEventEnd(0);
   SetSstAddAreaFlag(0);
 }
@@ -66,29 +66,29 @@ void __cdecl r221_execEmCamera1_end()
 //======================================================================
 void r221_execEmCamera1()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  uint32_t v1; // eax
-  R229_WORK_mb *v2; // ecx
-  R229_WORK_mb *v3; // esi
-  uint8_t v4; // al
+  ROOM_SAVE_DATA *RoomSavePtr;
+  uint32_t sndStrReqRet;
+  R229_WORK_mb *r229Work;
+  R229_WORK_mb *r229Work2;
+  uint8_t espPullCoreKindRet;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x80000000;
   while ( !SceCheckEventStart() )
     SceSleep(1u);
   SetSstAddAreaFlag(2u);
-  v1 = SndStrReq(1, 0x36, 0x80000003, 0, 0, 0.0);
-  v2 = g_R229_work;
-  g_R229_work->SndId_10 = v1;
-  v2->espCoreKind_C = 0;
+  sndStrReqRet = SndStrReq(1, 0x36, 0x80000003, 0, 0, 0.0);
+  r229Work = g_R229_work;
+  g_R229_work->SndId_10 = sndStrReqRet;
+  r229Work->espCoreKind_C = 0;
   SceSetEventCancel(1, r221_execEmCamera1_end, 0, 0xFFFFFFFF, 1);
   SceEventStart(0);
   pPL->setNoSuspend(pPL, 1);
   CameraControl::CutCall(&CamCtrl, 6);
-  v3 = g_R229_work;
-  v4 = EspPullCoreKind();
-  v3->espCoreKind_C = v4;
-  EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 4u, ESP_CORE_FLAG_NO_SUSPEND, v4, 0, 0);
+  r229Work2 = g_R229_work;
+  espPullCoreKindRet = EspPullCoreKind();
+  r229Work2->espCoreKind_C = espPullCoreKindRet;
+  EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 4u, ESP_CORE_FLAG_NO_SUSPEND, espPullCoreKindRet, 0, 0);
   SceSleep(1u);
   while ( !CameraControl::IsMotionEnd(&CamCtrl) )
     SceSleep(1u);
@@ -110,7 +110,7 @@ void r221_execEmCamera1()
 //======================================================================
 void R229EventS00_mb()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x40000000u;
@@ -126,12 +126,12 @@ void R229EventS00_mb()
 // 1.1.0 FO: 0x004614A0 | RVA: 0x004620A0 | VA: 0x008620A0 | code: same
 // called by: nobody found
 //======================================================================
-cLight *__cdecl noxref_4620A0(int a1)
+cLight *noxref_4620A0(int a1)
 {
-  int v1; // eax
-  cLight *result; // eax
+  int v1;
+  cLight *result;
 
-  v1 = *(_DWORD *)(a1 + 0xF0);
+  v1 = *(uint32_t *)(a1 + 0xF0);
   if ( v1 )
   {
     result = (cLight *)(v1 - 1);
@@ -158,24 +158,24 @@ cLight *__cdecl noxref_4620A0(int a1)
 //======================================================================
 int r229_setTexRender()
 {
-  R229_WORK_mb *v0; // eax
-  cObjScr *ObjPtr; // esi
-  cObjScr *v2; // esi
-  cObjScr *v3; // esi
-  cObjScr *v4; // esi
-  TexRenderMng **p_texRenderMgr_4; // eax
-  R229_WORK_mb *v6; // eax
-  cObjScr *v7; // esi
-  int result; // eax
+  R229_WORK_mb *r229Work;
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  cObjScr *scrObj2;
+  cObjScr *scrObj3;
+  TexRenderMng **p_texRenderMgr;
+  R229_WORK_mb *r229Work2;
+  cObjScr *scrObj4;
+  int result;
 
   if ( GetTexRenderMgr(&g_R229_work->texRenderMgr_0) )
   {
-    v0 = g_R229_work;
-    *(_WORD *)&stru_87C7F8.num_0 = 1;
+    r229Work = g_R229_work;
+    *(uint16_t *)&stru_87C7F8.num_0 = 1;
     byte_87C7FC = 0xF7;
     byte_87C7FD = g_R229_work->texRenderMgr_0->m_Tex_no_28;
     g_R229_work->texRenderMgr_0->m_Rep_type_34 = 1;
-    EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 0, (ESP_CORE_FLG)(v0->texRenderMgr_0->m_Core_flg_2A | 1), 0, 0, 0);
+    EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 0, (ESP_CORE_FLG)(r229Work->texRenderMgr_0->m_Core_flg_2A | 1), 0, 0, 0);
   }
   else
   {
@@ -185,53 +185,49 @@ int r229_setTexRender()
   cModelInfo::setTexBlendTbl(ObjPtr->pModelInfo_15C, &stru_87C7F8);
   cModelInfo::setBlendRatio(ObjPtr->pModelInfo_15C, 0xFFu);
   ObjPtr->pModelInfo_15C->color_8C.a = 0xF0;
-  *(_WORD *)&ObjPtr->Shader_type_136 = 0x1002;
+  *(uint16_t *)&ObjPtr->Shader_type_136 = 0x1002;
   ObjPtr->Refract_ratio_138 = 0x30;
-  v2 = SmdGetObjPtr(0xC);
-  cModelInfo::setTexBlendTbl(v2->pModelInfo_15C, &stru_87C7F8);
-  cModelInfo::setBlendRatio(v2->pModelInfo_15C, 0xFFu);
-  v2->pModelInfo_15C->color_8C.a = 0xF0;
-  *(_WORD *)&v2->Shader_type_136 = 0x1002;
-  v2->Refract_ratio_138 = 0x30;
-  v3 = SmdGetObjPtr(0xD);
-  cModelInfo::setTexBlendTbl(v3->pModelInfo_15C, &stru_87C7F8);
-  cModelInfo::setBlendRatio(v3->pModelInfo_15C, 0xFFu);
-  v3->pModelInfo_15C->color_8C.a = 0xF0;
-  *(_WORD *)&v3->Shader_type_136 = 0x1002;
-  v3->Refract_ratio_138 = 0x30;
-  v4 = SmdGetObjPtr(0xE);
-  cModelInfo::setTexBlendTbl(v4->pModelInfo_15C, &stru_87C7F8);
-  cModelInfo::setBlendRatio(v4->pModelInfo_15C, 0xFFu);
-  p_texRenderMgr_4 = &g_R229_work->texRenderMgr_4;
-  v4->pModelInfo_15C->color_8C.a = 0xF0;
-  *(_WORD *)&v4->Shader_type_136 = 0x1002;
-  v4->Refract_ratio_138 = 0x30;
-  if ( GetTexRenderMgr(p_texRenderMgr_4) )
+  scrObj = SmdGetObjPtr(0xC);
+  cModelInfo::setTexBlendTbl(scrObj->pModelInfo_15C, &stru_87C7F8);
+  cModelInfo::setBlendRatio(scrObj->pModelInfo_15C, 0xFFu);
+  scrObj->pModelInfo_15C->color_8C.a = 0xF0;
+  *(uint16_t *)&scrObj->Shader_type_136 = 0x1002;
+  scrObj->Refract_ratio_138 = 0x30;
+  scrObj2 = SmdGetObjPtr(0xD);
+  cModelInfo::setTexBlendTbl(scrObj2->pModelInfo_15C, &stru_87C7F8);
+  cModelInfo::setBlendRatio(scrObj2->pModelInfo_15C, 0xFFu);
+  scrObj2->pModelInfo_15C->color_8C.a = 0xF0;
+  *(uint16_t *)&scrObj2->Shader_type_136 = 0x1002;
+  scrObj2->Refract_ratio_138 = 0x30;
+  scrObj3 = SmdGetObjPtr(0xE);
+  cModelInfo::setTexBlendTbl(scrObj3->pModelInfo_15C, &stru_87C7F8);
+  cModelInfo::setBlendRatio(scrObj3->pModelInfo_15C, 0xFFu);
+  p_texRenderMgr = &g_R229_work->texRenderMgr_4;
+  scrObj3->pModelInfo_15C->color_8C.a = 0xF0;
+  *(uint16_t *)&scrObj3->Shader_type_136 = 0x1002;
+  scrObj3->Refract_ratio_138 = 0x30;
+  if ( GetTexRenderMgr(p_texRenderMgr) )
   {
-    v6 = g_R229_work;
-    *(_WORD *)&stru_87C7D0.num_0 = 1;
+    r229Work2 = g_R229_work;
+    *(uint16_t *)&stru_87C7D0.num_0 = 1;
     byte_87C7D4 = 0xF7;
     byte_87C7D5 = g_R229_work->texRenderMgr_4->m_Tex_no_28;
     g_R229_work->texRenderMgr_4->m_Rep_type_34 = 1;
-    EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 3u, (ESP_CORE_FLG)(v6->texRenderMgr_4->m_Core_flg_2A | 1), 0, 0, 0);
+    EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 3u, (ESP_CORE_FLG)(r229Work2->texRenderMgr_4->m_Core_flg_2A | 1), 0, 0, 0);
   }
   else
   {
     cLog::err_nullsubver(0, 0, "setTexRender() : Manager alloc failed!!");
   }
-  v7 = SmdGetObjPtr(0xF);
-  cModelInfo::setTexBlendTbl(v7->pModelInfo_15C, &stru_87C7D0);
-  cModelInfo::setBlendRatio(v7->pModelInfo_15C, 0xFFu);
-  cModelInfo::setBlendType(v7->pModelInfo_15C, TEXANM_BLND_ALPHA);
-  v7->pModelInfo_15C->color_8C.a = 0xF0;
-  *(_WORD *)&v7->Shader_type_136 = 0x802;
-  v7->Refract_ratio_138 = 0x30;
+  scrObj4 = SmdGetObjPtr(0xF);
+  cModelInfo::setTexBlendTbl(scrObj4->pModelInfo_15C, &stru_87C7D0);
+  cModelInfo::setBlendRatio(scrObj4->pModelInfo_15C, 0xFFu);
+  cModelInfo::setBlendType(scrObj4->pModelInfo_15C, TEXANM_BLND_ALPHA);
+  scrObj4->pModelInfo_15C->color_8C.a = 0xF0;
+  *(uint16_t *)&scrObj4->Shader_type_136 = 0x802;
+  scrObj4->Refract_ratio_138 = 0x30;
   return result;
 }
-// 87C7D4: using guessed type char byte_87C7D4;
-// 87C7D5: using guessed type char byte_87C7D5;
-// 87C7FC: using guessed type char byte_87C7FC;
-// 87C7FD: using guessed type char byte_87C7FD;
 
 //======================================================================
 // R229Init
@@ -239,7 +235,7 @@ int r229_setTexRender()
 // 1.1.0 FO: 0x00461830 | RVA: 0x00462430 | VA: 0x00862430 | code: same
 // address taken by: prologSt2
 //======================================================================
-void __cdecl R229Init()
+void R229Init()
 {
   pG->Flags_SYSTEM_0_54 &= ~SYS_SCREEN_STOP;
   g_R229_work = (R229_WORK_mb *)mem_calloc(0x14u, 0, 0, 1, 0xDu);
@@ -264,6 +260,4 @@ void dynInit_flt_87C7C8_plusPi_700250()
 {
   flt_87C7C8 = flt_8263CC + 3.141592741012573;
 }
-// 8263CC: using guessed type float flt_8263CC;
-// 87C7C8: using guessed type float flt_87C7C8;
 

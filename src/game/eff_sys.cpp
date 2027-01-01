@@ -454,8 +454,9 @@ float flt_857000; // weak | EXE VA 0x00C53780 (1.1.0: 0x00C57000) VERIFIED
 // FO: 0x001ABF80 | RVA: 0x001ACB80 | VA: 0x005ACB80 | address: VERIFIED
 // 1.1.0 FO: 0x001AC0B0 | RVA: 0x001ACCB0 | VA: 0x005ACCB0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cCoord *__thiscall cCoord::cCoord(cCoord *this)
+cCoord *cCoord::cCoord(cCoord *this)
 {
   this->be_flag_4 = UNIT_BE_FLAG_ALIVE;
   this->__vftable = &cCoord::`vftable';
@@ -476,16 +477,17 @@ cCoord *__thiscall cCoord::cCoord(cCoord *this)
 // FO: 0x001ABFF0 | RVA: 0x001ACBF0 | VA: 0x005ACBF0 | address: VERIFIED
 // 1.1.0 FO: 0x001AC120 | RVA: 0x001ACD20 | VA: 0x005ACD20 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cCoord::matUpdate(cCoord *this)
+void cCoord::matUpdate(cCoord *this)
 {
-  float *v2; // edi
+  float *l_mat;
 
-  v2 = this->l_mat_3C[0];
+  l_mat = this->l_mat_3C[0];
   RotMatrix(this->l_mat_3C, &this->ang_A0);
-  TransMatrix((float (*)[4])v2, &this->pos_94);
-  ScaleMatrix((float (*)[4])v2, &this->scale_AC);
-  PSMTXCopy((const float (*)[4])v2, this->mat_C);
+  TransMatrix((float (*)[4])l_mat, &this->pos_94);
+  ScaleMatrix((float (*)[4])l_mat, &this->scale_AC);
+  PSMTXCopy((const float (*)[4])l_mat, this->mat_C);
 }
 
 //======================================================================
@@ -494,8 +496,9 @@ void __thiscall cCoord::matUpdate(cCoord *this)
 // 1.1.0 FO: 0x001AC170 | RVA: 0x001ACD70 | VA: 0x005ACD70 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall sub_1ACC40(void *this)
+int sub_1ACC40(void *this)
 {
   memset(this, 0, 0x200u);
   return 0;
@@ -507,7 +510,7 @@ int __thiscall sub_1ACC40(void *this)
 // 1.1.0 FO: 0x001AC190 | RVA: 0x001ACD90 | VA: 0x005ACD90 | code: same
 // called by: systemRestartInit
 //======================================================================
-void __cdecl EspInit()
+void EspInit()
 {
   g_pEspSys = 0;
   EspFuncTblInit();
@@ -524,16 +527,6 @@ void __cdecl EspInit()
   dword_856EA0 = 0x1000001;
   DCStoreRange_nullsub(&g_EspCommonDisplayList, 0x60);
 }
-// C149: using guessed type int __cdecl j_DCStoreRange_nullsub(_DWORD, _DWORD);
-// 856E80: using guessed type int g_EspCommonDisplayList;
-// 856E84: using guessed type int dword_856E84;
-// 856E88: using guessed type int dword_856E88;
-// 856E8C: using guessed type int dword_856E8C;
-// 856E90: using guessed type int dword_856E90;
-// 856E94: using guessed type int dword_856E94;
-// 856E98: using guessed type int dword_856E98;
-// 856E9C: using guessed type int dword_856E9C;
-// 856EA0: using guessed type int dword_856EA0;
 
 //======================================================================
 // EffAreaDataLoad
@@ -541,7 +534,7 @@ void __cdecl EspInit()
 // 1.1.0 FO: 0x001AC240 | RVA: 0x001ACE40 | VA: 0x005ACE40 | code: same
 // called by: gameRoomInit
 //======================================================================
-BOOL __cdecl EffAreaDataLoad(ESP_AREA_FULL *ear_addr)
+BOOL EffAreaDataLoad(ESP_AREA_FULL *ear_addr)
 {
   if ( g_pEspSys->Area_addr_8714 )
   {
@@ -561,9 +554,9 @@ BOOL __cdecl EffAreaDataLoad(ESP_AREA_FULL *ear_addr)
 // 1.1.0 FO: 0x001AC290 | RVA: 0x001ACE90 | VA: 0x005ACE90 | code: same
 // called by: Esp08_Trans, Esp08_TransShimmer, Esp18_Trans, EspCommonTrans, EspCommonTransShimmer, Espgen45_TransSub
 //======================================================================
-TEX_WK *__cdecl EspGetTexWk(ESP_ID id, BOOL bNoDispErrMsg)
+TEX_WK *EspGetTexWk(ESP_ID id, BOOL bNoDispErrMsg)
 {
-  TEX_WK *result; // eax
+  TEX_WK *result;
 
   result = &g_pEspSys->Esp_tex_tbl_0[id];
   if ( result->Owner_50 == 0xD6 )
@@ -581,23 +574,23 @@ TEX_WK *__cdecl EspGetTexWk(ESP_ID id, BOOL bNoDispErrMsg)
 // 1.1.0 FO: 0x001AC2E0 | RVA: 0x001ACEE0 | VA: 0x005ACEE0 | code: same
 // called by: Esp04_Trans, Esp08_Trans, Esp08_TransShimmer, Esp09_Trans_Setup, Esp0f_Trans, Esp12_Trans, Esp16_Trans, Esp18_Trans (+5 more)
 //======================================================================
-void __cdecl EspTexSet(ESP_ID id, uint32_t ptn_no)
+void EspTexSet(ESP_ID id, uint32_t ptn_no)
 {
-  TEX_WK *v2; // esi
-  int v3; // eax
+  TEX_WK *p_Esp_tex_tbl;
+  int v3;
 
-  v2 = &g_pEspSys->Esp_tex_tbl_0[id];
-  if ( v2->Owner_50 == 0xD6 )
+  p_Esp_tex_tbl = &g_pEspSys->Esp_tex_tbl_0[id];
+  if ( p_Esp_tex_tbl->Owner_50 == 0xD6 )
   {
     cLog::err_nullsubver(0, 0, "ESP : TexId[%x] no data", id);
   }
   else
   {
-    GXLoadTexObj(&v2->pTex_obj_start_0[ptn_no], (GXTexMapID)0);
-    v3 = *((_DWORD *)v2->ptr_14 + 1);
+    GXLoadTexObj(&p_Esp_tex_tbl->pTex_obj_start_0[ptn_no], (GXTexMapID)0);
+    v3 = *((uint32_t *)p_Esp_tex_tbl->ptr_14 + 1);
     if ( v3 == 8 || v3 == 9 )
-      GXLoadTlut_nullsub(&v2->Tlut_obj_8, 0);
-    GXLoadTexMtxImm(v2->_Mtx_18[0], 0x1Eu, (GXTexMtxType)1);
+      GXLoadTlut_nullsub(&p_Esp_tex_tbl->Tlut_obj_8, 0);
+    GXLoadTexMtxImm(p_Esp_tex_tbl->_Mtx_18[0], 0x1Eu, (GXTexMtxType)1);
   }
 }
 
@@ -607,13 +600,13 @@ void __cdecl EspTexSet(ESP_ID id, uint32_t ptn_no)
 // 1.1.0 FO: 0x001AC380 | RVA: 0x001ACF80 | VA: 0x005ACF80 | code: same
 // called by: DrawFootShadow, Espgen42_Move00, Espgen42_SetFreeWork, Espgen42_TransSub, Espgen43_TransSub, Espgen45_Move00, Espgen45_SetFreeWork, Espgen45_TransSub
 //======================================================================
-GXTexObj *__cdecl EspGetTexObj(ESP_ID id, uint32_t ptn_no)
+GXTexObj *EspGetTexObj(ESP_ID id, uint32_t ptn_no)
 {
-  TEX_WK *v2; // ecx
+  TEX_WK *p_Esp_tex_tbl;
 
-  v2 = &g_pEspSys->Esp_tex_tbl_0[id];
-  if ( v2->Owner_50 != 0xD6 )
-    return &v2->pTex_obj_start_0[ptn_no];
+  p_Esp_tex_tbl = &g_pEspSys->Esp_tex_tbl_0[id];
+  if ( p_Esp_tex_tbl->Owner_50 != 0xD6 )
+    return &p_Esp_tex_tbl->pTex_obj_start_0[ptn_no];
   cLog::err_nullsubver(0, 0, "ESP : TEX_ID[%x] no data", id);
   return 0;
 }
@@ -624,21 +617,21 @@ GXTexObj *__cdecl EspGetTexObj(ESP_ID id, uint32_t ptn_no)
 // 1.1.0 FO: 0x001AC3E0 | RVA: 0x001ACFE0 | VA: 0x005ACFE0 | code: same
 // called by: Espgen43_TransSub
 //======================================================================
-GXTlutObj *__cdecl EspGetTlutObj(unsigned __int8 a1)
+GXTlutObj *EspGetTlutObj(uint8_t a1)
 {
-  TEX_WK *v1; // eax
-  int v2; // ecx
+  TEX_WK *p_Esp_tex_tbl;
+  int v2;
 
-  v1 = &g_pEspSys->Esp_tex_tbl_0[a1];
-  if ( v1->Owner_50 == 0xD6 )
+  p_Esp_tex_tbl = &g_pEspSys->Esp_tex_tbl_0[a1];
+  if ( p_Esp_tex_tbl->Owner_50 == 0xD6 )
   {
     cLog::err_nullsubver(0, 0, "ESP : TEX_ID[%x] no data", a1);
   }
   else
   {
-    v2 = *((_DWORD *)v1->ptr_14 + 1);
+    v2 = *((uint32_t *)p_Esp_tex_tbl->ptr_14 + 1);
     if ( v2 == 8 || v2 == 9 )
-      return &v1->Tlut_obj_8;
+      return &p_Esp_tex_tbl->Tlut_obj_8;
   }
   return 0;
 }
@@ -649,14 +642,14 @@ GXTlutObj *__cdecl EspGetTlutObj(unsigned __int8 a1)
 // 1.1.0 FO: 0x001AC450 | RVA: 0x001AD050 | VA: 0x005AD050 | code: same
 // called by: cEsp4e::SetFreeWork
 //======================================================================
-BOOL __cdecl EspGetTplAddr(ESP_ID id, uint32_t *pTpl_addr)
+BOOL EspGetTplAddr(ESP_ID id, uint32_t *pTpl_addr)
 {
-  TEX_WK *v2; // eax
+  TEX_WK *p_Esp_tex_tbl;
 
-  v2 = &g_pEspSys->Esp_tex_tbl_0[id];
-  if ( v2->Owner_50 == 0xD6 )
+  p_Esp_tex_tbl = &g_pEspSys->Esp_tex_tbl_0[id];
+  if ( p_Esp_tex_tbl->Owner_50 == 0xD6 )
     return 0;
-  *pTpl_addr = v2->Tpl_addr_48;
+  *pTpl_addr = p_Esp_tex_tbl->Tpl_addr_48;
   return 1;
 }
 
@@ -666,13 +659,13 @@ BOOL __cdecl EspGetTplAddr(ESP_ID id, uint32_t *pTpl_addr)
 // 1.1.0 FO: 0x001AC490 | RVA: 0x001AD090 | VA: 0x005AD090 | code: same
 // called by: nobody found
 //======================================================================
-BOOL __cdecl EspGetTexOwner(ESP_ID id, uint32_t *pOwner)
+BOOL EspGetTexOwner(ESP_ID id, uint32_t *pOwner)
 {
-  TEX_WK *v2; // eax
+  TEX_WK *p_Esp_tex_tbl;
 
-  v2 = &g_pEspSys->Esp_tex_tbl_0[id];
-  *pOwner = v2->Owner_50;
-  return v2->Owner_50 != 0xD6;
+  p_Esp_tex_tbl = &g_pEspSys->Esp_tex_tbl_0[id];
+  *pOwner = p_Esp_tex_tbl->Owner_50;
+  return p_Esp_tex_tbl->Owner_50 != 0xD6;
 }
 
 //======================================================================
@@ -681,14 +674,14 @@ BOOL __cdecl EspGetTexOwner(ESP_ID id, uint32_t *pOwner)
 // 1.1.0 FO: 0x001AC4D0 | RVA: 0x001AD0D0 | VA: 0x005AD0D0 | code: same
 // called by: Esp04_Trans, Esp08_Trans, Esp08_TransShimmer, Esp09_StripDrawPoly, Esp0f_Trans, Esp12_Trans, Esp16_Trans, Esp18_Trans (+7 more)
 //======================================================================
-BOOL __cdecl EspGetAnmAddr(ESP_ID id, cAnm **ppAnm)
+BOOL EspGetAnmAddr(ESP_ID id, cAnm **ppAnm)
 {
-  TEX_WK *v2; // eax
+  TEX_WK *p_Esp_tex_tbl;
 
-  v2 = &g_pEspSys->Esp_tex_tbl_0[id];
-  if ( v2->Owner_50 == 0xD6 )
+  p_Esp_tex_tbl = &g_pEspSys->Esp_tex_tbl_0[id];
+  if ( p_Esp_tex_tbl->Owner_50 == 0xD6 )
     return 0;
-  *ppAnm = v2->Anm_addr_4C;
+  *ppAnm = p_Esp_tex_tbl->Anm_addr_4C;
   return 1;
 }
 
@@ -698,7 +691,7 @@ BOOL __cdecl EspGetAnmAddr(ESP_ID id, cAnm **ppAnm)
 // 1.1.0 FO: 0x001AC510 | RVA: 0x001AD110 | VA: 0x005AD110 | code: same
 // called by: DrawFootShadow, EspSeqSet
 //======================================================================
-BOOL __cdecl EspChkTexId(ESP_ID id)
+BOOL EspChkTexId(ESP_ID id)
 {
   return g_pEspSys->Esp_tex_tbl_0[id].Owner_50 != 0xD6;
 }
@@ -708,14 +701,15 @@ BOOL __cdecl EspChkTexId(ESP_ID id)
 // FO: 0x001AC410 | RVA: 0x001AD010 | VA: 0x005AD010 | address: VERIFIED
 // 1.1.0 FO: 0x001AC540 | RVA: 0x001AD140 | VA: 0x005AD140 | code: same
 // called by: espTexRegist
+// call: uint32_t *__usercall EspCalcTplAddr@<eax>(uint32_t *result@<eax>)
 //======================================================================
-_DWORD *__usercall EspCalcTplAddr@<eax>(_DWORD *result@<eax>)
+uint32_t *EspCalcTplAddr(uint32_t *result)
 {
-  unsigned int v1; // esi
-  int v2; // ecx
-  int v3; // edx
-  int v4; // ecx
-  char *v5; // edx
+  uint32_t v1;
+  int v2;
+  int v3;
+  int v4;
+  char *v5;
 
   if ( result )
   {
@@ -726,15 +720,15 @@ _DWORD *__usercall EspCalcTplAddr@<eax>(_DWORD *result@<eax>)
       for ( *result = 0; v1 < result[1]; ++v1 )
       {
         v2 = result[2];
-        *(_DWORD *)(v2 + 8 * v1) += result;
-        *(_DWORD *)(*(_DWORD *)(v2 + 8 * v1) + 8) += result;
-        v3 = *(_DWORD *)(v2 + 8 * v1 + 4);
+        *(uint32_t *)(v2 + 8 * v1) += result;
+        *(uint32_t *)(*(uint32_t *)(v2 + 8 * v1) + 8) += result;
+        v3 = *(uint32_t *)(v2 + 8 * v1 + 4);
         v4 = v2 + 8 * v1;
         if ( v3 )
         {
           v5 = (char *)result + v3;
-          *(_DWORD *)(v4 + 4) = v5;
-          *((_DWORD *)v5 + 2) += result;
+          *(uint32_t *)(v4 + 4) = v5;
+          *((uint32_t *)v5 + 2) += result;
         }
       }
     }
@@ -747,19 +741,20 @@ _DWORD *__usercall EspCalcTplAddr@<eax>(_DWORD *result@<eax>)
 // FO: 0x001AC470 | RVA: 0x001AD070 | VA: 0x005AD070 | address: VERIFIED
 // 1.1.0 FO: 0x001AC5A0 | RVA: 0x001AD1A0 | VA: 0x005AD1A0 | code: same
 // called by: EspDataLoad
+// call: BOOL __usercall estRegist@<eax>(uint32_t est_head_addr, ESP_ID_HEADER *pIdTbl, uint32_t owner@<eax>)
 //======================================================================
-BOOL __usercall estRegist@<eax>(uint32_t est_head_addr, ESP_ID_HEADER *pIdTbl, uint32_t owner@<eax>)
+BOOL estRegist(uint32_t est_head_addr, ESP_ID_HEADER *pIdTbl, uint32_t owner)
 {
-  EST_WK *v4; // ecx
+  EST_WK *p_Est_tbl;
 
   if ( owner < 0xD7 )
   {
-    v4 = &g_pEspSys->Est_tbl_6800[owner];
+    p_Est_tbl = &g_pEspSys->Est_tbl_6800[owner];
     if ( g_pEspSys->Est_tbl_6800[owner].Owner_8 == 0xD6 )
     {
-      v4->Head_addr_0 = est_head_addr;
-      v4->Owner_8 = owner;
-      v4->pIdTbl_4 = pIdTbl;
+      p_Est_tbl->Head_addr_0 = est_head_addr;
+      p_Est_tbl->Owner_8 = owner;
+      p_Est_tbl->pIdTbl_4 = pIdTbl;
       return 1;
     }
     else
@@ -778,7 +773,6 @@ BOOL __usercall estRegist@<eax>(uint32_t est_head_addr, ESP_ID_HEADER *pIdTbl, u
   }
 }
 // 1AD1B5: conditional instruction was optimized away because eax.4>=D7u
-// 7FD378: using guessed type char *owner_name_tbl[213];
 
 //======================================================================
 // EspGetEstAddr
@@ -786,11 +780,11 @@ BOOL __usercall estRegist@<eax>(uint32_t est_head_addr, ESP_ID_HEADER *pIdTbl, u
 // 1.1.0 FO: 0x001AC680 | RVA: 0x001AD280 | VA: 0x005AD280 | code: same
 // called by: EspEstSetSelect, EspSetEatEffect, EspSetWaterBomb, EspSetWaterFireBomb, EspSetWaterFlashBomb, EspSetWaterHitmark, EstSetEm10WaterFall, EstSet_0 (+7 more)
 //======================================================================
-uint32_t __cdecl EspGetEstAddr(uint32_t owner, EST_ID id, BOOL NoErrDisp)
+uint32_t EspGetEstAddr(uint32_t owner, EST_ID id, BOOL NoErrDisp)
 {
-  ESP_ID_HEADER *pIdTbl_4; // esi
-  uint32_t v5; // eax
-  ESP_ID_WK *Id_data; // ecx
+  ESP_ID_HEADER *pIdTbl;
+  uint32_t v5;
+  ESP_ID_WK *Id_data;
 
   if ( owner < 0xD7 )
   {
@@ -809,22 +803,22 @@ uint32_t __cdecl EspGetEstAddr(uint32_t owner, EST_ID id, BOOL NoErrDisp)
     }
     else
     {
-      pIdTbl_4 = g_pEspSys->Est_tbl_6800[owner].pIdTbl_4;
+      pIdTbl = g_pEspSys->Est_tbl_6800[owner].pIdTbl_4;
       v5 = 0;
-      if ( !pIdTbl_4->Num_0 )
+      if ( !pIdTbl->Num_0 )
         goto LABEL_17;
-      Id_data = pIdTbl_4->Id_data;
+      Id_data = pIdTbl->Id_data;
       while ( Id_data->Id_0 != id )
       {
         ++v5;
         ++Id_data;
-        if ( v5 >= pIdTbl_4->Num_0 )
+        if ( v5 >= pIdTbl->Num_0 )
           goto LABEL_17;
       }
       if ( v5 != 0xFFFFFFFF )
       {
         return g_pEspSys->Est_tbl_6800[owner].Head_addr_0
-             + *(_DWORD *)(g_pEspSys->Est_tbl_6800[owner].Head_addr_0 + 4 * v5 + 4);
+             + *(uint32_t *)(g_pEspSys->Est_tbl_6800[owner].Head_addr_0 + 4 * v5 + 4);
       }
       else
       {
@@ -850,7 +844,6 @@ LABEL_17:
   }
 }
 // 1AD2A0: conditional instruction was optimized away because %owner.4>=D7u
-// 7FD378: using guessed type char *owner_name_tbl[213];
 
 //======================================================================
 // EspGetPathAddr
@@ -858,11 +851,11 @@ LABEL_17:
 // 1.1.0 FO: 0x001AC830 | RVA: 0x001AD430 | VA: 0x005AD430 | code: same
 // called by: cEsp06::SetFreeWork, espgen02_Update
 //======================================================================
-uint32_t __cdecl EspGetPathAddr(uint32_t owner, PATH_ID id)
+uint32_t EspGetPathAddr(uint32_t owner, PATH_ID id)
 {
-  ESP_ID_HEADER *pIdTbl_4; // esi
-  uint32_t v4; // eax
-  ESP_ID_WK *Id_data; // ecx
+  ESP_ID_HEADER *pIdTbl;
+  uint32_t v4;
+  ESP_ID_WK *Id_data;
 
   if ( owner < 0xD7 )
   {
@@ -876,22 +869,22 @@ uint32_t __cdecl EspGetPathAddr(uint32_t owner, PATH_ID id)
     }
     else
     {
-      pIdTbl_4 = g_pEspSys->Path_tbl_7C28[owner].pIdTbl_4;
+      pIdTbl = g_pEspSys->Path_tbl_7C28[owner].pIdTbl_4;
       v4 = 0;
-      if ( !pIdTbl_4->Num_0 )
+      if ( !pIdTbl->Num_0 )
         goto LABEL_14;
-      Id_data = pIdTbl_4->Id_data;
+      Id_data = pIdTbl->Id_data;
       while ( Id_data->Id_0 != id )
       {
         ++v4;
         ++Id_data;
-        if ( v4 >= pIdTbl_4->Num_0 )
+        if ( v4 >= pIdTbl->Num_0 )
           goto LABEL_14;
       }
       if ( v4 != 0xFFFFFFFF )
       {
         return g_pEspSys->Path_tbl_7C28[owner].Head_addr_0
-             + *(_DWORD *)(g_pEspSys->Path_tbl_7C28[owner].Head_addr_0 + 4 * v4 + 4);
+             + *(uint32_t *)(g_pEspSys->Path_tbl_7C28[owner].Head_addr_0 + 4 * v4 + 4);
       }
       else
       {
@@ -908,26 +901,26 @@ LABEL_14:
   }
 }
 // 1AD44D: conditional instruction was optimized away because %owner.4>=D7u
-// 7FD378: using guessed type char *owner_name_tbl[213];
 
 //======================================================================
 // sstRegist
 // FO: 0x001AC840 | RVA: 0x001AD440 | VA: 0x005AD440 | address: VERIFIED
 // 1.1.0 FO: 0x001AC970 | RVA: 0x001AD570 | VA: 0x005AD570 | code: same
 // called by: EspDataLoad
+// call: BOOL __usercall sstRegist@<eax>(uint32_t sst_head_addr, ESP_ID_HEADER *pIdTbl, uint32_t owner@<eax>)
 //======================================================================
-BOOL __usercall sstRegist@<eax>(uint32_t sst_head_addr, ESP_ID_HEADER *pIdTbl, uint32_t owner@<eax>)
+BOOL sstRegist(uint32_t sst_head_addr, ESP_ID_HEADER *pIdTbl, uint32_t owner)
 {
-  SST_WK *v4; // ecx
+  SST_WK *p_Sst_tbl;
 
   if ( owner < 0xD7 )
   {
-    v4 = &g_pEspSys->Sst_tbl_7214[owner];
+    p_Sst_tbl = &g_pEspSys->Sst_tbl_7214[owner];
     if ( g_pEspSys->Sst_tbl_7214[owner].Owner_8 == 0xD6 )
     {
-      v4->Head_addr_0 = sst_head_addr;
-      v4->Owner_8 = owner;
-      v4->pIdTbl_4 = pIdTbl;
+      p_Sst_tbl->Head_addr_0 = sst_head_addr;
+      p_Sst_tbl->Owner_8 = owner;
+      p_Sst_tbl->pIdTbl_4 = pIdTbl;
       return 1;
     }
     else
@@ -946,26 +939,26 @@ BOOL __usercall sstRegist@<eax>(uint32_t sst_head_addr, ESP_ID_HEADER *pIdTbl, u
   }
 }
 // 1AD585: conditional instruction was optimized away because eax.4>=D7u
-// 7FD378: using guessed type char *owner_name_tbl[213];
 
 //======================================================================
 // pathRegist
 // FO: 0x001AC920 | RVA: 0x001AD520 | VA: 0x005AD520 | address: VERIFIED
 // 1.1.0 FO: 0x001ACA50 | RVA: 0x001AD650 | VA: 0x005AD650 | code: same
 // called by: EspDataLoad
+// call: BOOL __usercall pathRegist@<eax>(uint32_t path_head_addr, ESP_ID_HEADER *pIdTbl, uint32_t owner@<eax>)
 //======================================================================
-BOOL __usercall pathRegist@<eax>(uint32_t path_head_addr, ESP_ID_HEADER *pIdTbl, uint32_t owner@<eax>)
+BOOL pathRegist(uint32_t path_head_addr, ESP_ID_HEADER *pIdTbl, uint32_t owner)
 {
-  PATH_WK *v4; // ecx
+  PATH_WK *p_Path_tbl;
 
   if ( owner < 0xD7 )
   {
-    v4 = &g_pEspSys->Path_tbl_7C28[owner];
+    p_Path_tbl = &g_pEspSys->Path_tbl_7C28[owner];
     if ( g_pEspSys->Path_tbl_7C28[owner].Owner_8 == 0xD6 )
     {
-      v4->Head_addr_0 = path_head_addr;
-      v4->Owner_8 = owner;
-      v4->pIdTbl_4 = pIdTbl;
+      p_Path_tbl->Head_addr_0 = path_head_addr;
+      p_Path_tbl->Owner_8 = owner;
+      p_Path_tbl->pIdTbl_4 = pIdTbl;
       return 1;
     }
     else
@@ -984,33 +977,33 @@ BOOL __usercall pathRegist@<eax>(uint32_t path_head_addr, ESP_ID_HEADER *pIdTbl,
   }
 }
 // 1AD665: conditional instruction was optimized away because eax.4>=D7u
-// 7FD378: using guessed type char *owner_name_tbl[213];
 
 //======================================================================
 // efmRegist
 // FO: 0x001ACA00 | RVA: 0x001AD600 | VA: 0x005AD600 | address: VERIFIED
 // 1.1.0 FO: 0x001ACB30 | RVA: 0x001AD730 | VA: 0x005AD730 | code: same
 // called by: EspDataLoad, RoomEfmRegist, RoomEfmRegist_0
+// call: BOOL __usercall efmRegist@<eax>(int pBin, int pTpl, int pMot, int pShp, EFM_ID id, uint32_t owner@<ecx>)
 //======================================================================
-BOOL __usercall efmRegist@<eax>(int pBin, int pTpl, int pMot, int pShp, EFM_ID id, uint32_t owner@<ecx>)
+BOOL efmRegist(int pBin, int pTpl, int pMot, int pShp, EFM_ID id, uint32_t owner)
 {
-  EFM_WK *v7; // eax
-  uint32_t Owner_10; // esi
+  EFM_WK *p_Efm_tbl;
+  uint32_t Owner;
 
   if ( owner >= 0xD7 )
   {
     cLog::err_nullsubver(0, 0, "efmRegist():OWNER_ID[%x] Invalid", owner);
     return 0;
   }
-  v7 = &g_pEspSys->Efm_tbl_5400[id];
-  Owner_10 = g_pEspSys->Efm_tbl_5400[id].Owner_10;
-  if ( Owner_10 == 0xD6 )
+  p_Efm_tbl = &g_pEspSys->Efm_tbl_5400[id];
+  Owner = g_pEspSys->Efm_tbl_5400[id].Owner_10;
+  if ( Owner == 0xD6 )
   {
-    v7->Bin_addr_0 = pBin;
-    v7->Tpl_addr_4 = pTpl;
-    v7->pMotionHeader_8 = (ESP_COMMON_HEADER *)pMot;
-    v7->pShapeHeader_C = (ESP_COMMON_HEADER *)pShp;
-    v7->Owner_10 = owner;
+    p_Efm_tbl->Bin_addr_0 = pBin;
+    p_Efm_tbl->Tpl_addr_4 = pTpl;
+    p_Efm_tbl->pMotionHeader_8 = (ESP_COMMON_HEADER *)pMot;
+    p_Efm_tbl->pShapeHeader_C = (ESP_COMMON_HEADER *)pShp;
+    p_Efm_tbl->Owner_10 = owner;
     return 1;
   }
   else
@@ -1025,36 +1018,35 @@ BOOL __usercall efmRegist@<eax>(int pBin, int pTpl, int pMot, int pShp, EFM_ID i
           "efmRegist(): ID[0x%x]:OWNER[%s] already used[%s].",
           id,
           owner_name_tbl[owner],
-          owner_name_tbl[Owner_10]);
+          owner_name_tbl[Owner]);
         return 0;
       }
-      cLog::err_1(0, 0, "efmRegist(): ID[0x%x]:OWNER[%x] already used[%x].", id, owner, Owner_10);
+      cLog::err_1(0, 0, "efmRegist(): ID[0x%x]:OWNER[%x] already used[%x].", id, owner, Owner);
     }
     return 0;
   }
 }
 // 1AD746: conditional instruction was optimized away because ecx.4>=D7u
-// 42FF: using guessed type int j_cLog::err_1(_DWORD, _DWORD, const char *, ...);
-// 7FD378: using guessed type char *owner_name_tbl[213];
 
 //======================================================================
 // estRelease
 // FO: 0x001ACB20 | RVA: 0x001AD720 | VA: 0x005AD720 | address: VERIFIED
 // 1.1.0 FO: 0x001ACC50 | RVA: 0x001AD850 | VA: 0x005AD850 | code: same
 // called by: nobody found
+// call: BOOL __usercall estRelease@<eax>(uint32_t owner@<edx>)
 //======================================================================
-BOOL __usercall estRelease@<eax>(uint32_t owner@<edx>)
+BOOL estRelease(uint32_t owner)
 {
-  uint32_t *p_Owner_8; // eax
-  int v2; // ecx
+  uint32_t *p_Owner;
+  int v2;
 
-  p_Owner_8 = &g_pEspSys->Est_tbl_6800[0].Owner_8;
+  p_Owner = &g_pEspSys->Est_tbl_6800[0].Owner_8;
   v2 = 0xD7;
   do
   {
-    if ( *p_Owner_8 == owner )
-      *p_Owner_8 = 0xD6;
-    p_Owner_8 += 3;
+    if ( *p_Owner == owner )
+      *p_Owner = 0xD6;
+    p_Owner += 3;
     --v2;
   }
   while ( v2 );
@@ -1066,19 +1058,20 @@ BOOL __usercall estRelease@<eax>(uint32_t owner@<edx>)
 // FO: 0x001ACB50 | RVA: 0x001AD750 | VA: 0x005AD750 | address: VERIFIED
 // 1.1.0 FO: 0x001ACC80 | RVA: 0x001AD880 | VA: 0x005AD880 | code: same
 // called by: nobody found
+// call: BOOL __usercall sstRelease@<eax>(uint32_t owner@<edx>)
 //======================================================================
-BOOL __usercall sstRelease@<eax>(uint32_t owner@<edx>)
+BOOL sstRelease(uint32_t owner)
 {
-  uint32_t *p_Owner_8; // eax
-  int v2; // ecx
+  uint32_t *p_Owner;
+  int v2;
 
-  p_Owner_8 = &g_pEspSys->Sst_tbl_7214[0].Owner_8;
+  p_Owner = &g_pEspSys->Sst_tbl_7214[0].Owner_8;
   v2 = 0xD7;
   do
   {
-    if ( *p_Owner_8 == owner )
-      *p_Owner_8 = 0xD6;
-    p_Owner_8 += 3;
+    if ( *p_Owner == owner )
+      *p_Owner = 0xD6;
+    p_Owner += 3;
     --v2;
   }
   while ( v2 );
@@ -1090,19 +1083,20 @@ BOOL __usercall sstRelease@<eax>(uint32_t owner@<edx>)
 // FO: 0x001ACB80 | RVA: 0x001AD780 | VA: 0x005AD780 | address: VERIFIED
 // 1.1.0 FO: 0x001ACCB0 | RVA: 0x001AD8B0 | VA: 0x005AD8B0 | code: same
 // called by: nobody found
+// call: BOOL __usercall pathRelease@<eax>(uint32_t owner@<edx>)
 //======================================================================
-BOOL __usercall pathRelease@<eax>(uint32_t owner@<edx>)
+BOOL pathRelease(uint32_t owner)
 {
-  uint32_t *p_Owner_8; // eax
-  int v2; // ecx
+  uint32_t *p_Owner;
+  int v2;
 
-  p_Owner_8 = &g_pEspSys->Path_tbl_7C28[0].Owner_8;
+  p_Owner = &g_pEspSys->Path_tbl_7C28[0].Owner_8;
   v2 = 0xD7;
   do
   {
-    if ( *p_Owner_8 == owner )
-      *p_Owner_8 = 0xD6;
-    p_Owner_8 += 3;
+    if ( *p_Owner == owner )
+      *p_Owner = 0xD6;
+    p_Owner += 3;
     --v2;
   }
   while ( v2 );
@@ -1114,19 +1108,20 @@ BOOL __usercall pathRelease@<eax>(uint32_t owner@<edx>)
 // FO: 0x001ACBB0 | RVA: 0x001AD7B0 | VA: 0x005AD7B0 | address: VERIFIED
 // 1.1.0 FO: 0x001ACCE0 | RVA: 0x001AD8E0 | VA: 0x005AD8E0 | code: same
 // called by: nobody found
+// call: BOOL __usercall efmRelease@<eax>(uint32_t owner@<edx>)
 //======================================================================
-BOOL __usercall efmRelease@<eax>(uint32_t owner@<edx>)
+BOOL efmRelease(uint32_t owner)
 {
-  uint32_t *p_Owner_10; // eax
-  int v2; // ecx
+  uint32_t *p_Owner;
+  int v2;
 
-  p_Owner_10 = &g_pEspSys->Efm_tbl_5400[0].Owner_10;
+  p_Owner = &g_pEspSys->Efm_tbl_5400[0].Owner_10;
   v2 = 0x100;
   do
   {
-    if ( *p_Owner_10 == owner )
-      *p_Owner_10 = 0xD6;
-    p_Owner_10 += 5;
+    if ( *p_Owner == owner )
+      *p_Owner = 0xD6;
+    p_Owner += 5;
     --v2;
   }
   while ( v2 );
@@ -1139,15 +1134,15 @@ BOOL __usercall efmRelease@<eax>(uint32_t owner@<edx>)
 // 1.1.0 FO: 0x001ACD10 | RVA: 0x001AD910 | VA: 0x005AD910 | code: same
 // called by: EfmSeqSet
 //======================================================================
-BOOL __cdecl EspGetEfmAddr(EFM_ID id, uint32_t *ppBin, uint32_t *ppTpl)
+BOOL EspGetEfmAddr(EFM_ID id, uint32_t *ppBin, uint32_t *ppTpl)
 {
-  EFM_WK *v3; // eax
+  EFM_WK *p_Efm_tbl;
 
-  v3 = &g_pEspSys->Efm_tbl_5400[id];
+  p_Efm_tbl = &g_pEspSys->Efm_tbl_5400[id];
   if ( g_pEspSys->Efm_tbl_5400[id].Owner_10 == 0xD6 )
     return 0;
-  *ppBin = v3->Bin_addr_0;
-  *ppTpl = v3->Tpl_addr_4;
+  *ppBin = p_Efm_tbl->Bin_addr_0;
+  *ppTpl = p_Efm_tbl->Tpl_addr_4;
   return 1;
 }
 
@@ -1157,7 +1152,7 @@ BOOL __cdecl EspGetEfmAddr(EFM_ID id, uint32_t *ppBin, uint32_t *ppTpl)
 // 1.1.0 FO: 0x001ACD60 | RVA: 0x001AD960 | VA: 0x005AD960 | code: same
 // called by: Et01_init, Et02_init, Et03_init, Et04_init, Et05_init, Et0a_init, Et0b_init, Et10_init (+20 more)
 //======================================================================
-BOOL __cdecl EspGetEfmTplAddr(EFM_ID id, uint32_t *ppTpl)
+BOOL EspGetEfmTplAddr(EFM_ID id, uint32_t *ppTpl)
 {
   if ( g_pEspSys->Efm_tbl_5400[id].Owner_10 == 0xD6 )
     return 0;
@@ -1171,16 +1166,16 @@ BOOL __cdecl EspGetEfmTplAddr(EFM_ID id, uint32_t *ppTpl)
 // 1.1.0 FO: 0x001ACDB0 | RVA: 0x001AD9B0 | VA: 0x005AD9B0 | code: same
 // called by: EfmSetObj04
 //======================================================================
-BOOL __cdecl EspGetEfmMotAddr(EFM_ID id, uint32_t no, uint32_t *ppMot)
+BOOL EspGetEfmMotAddr(EFM_ID id, uint32_t no, uint32_t *ppMot)
 {
-  ESP_COMMON_HEADER *pMotionHeader_8; // eax
+  ESP_COMMON_HEADER *pMotionHeader;
 
   if ( g_pEspSys->Efm_tbl_5400[id].Owner_10 == 0xD6 )
     return 0;
-  pMotionHeader_8 = g_pEspSys->Efm_tbl_5400[id].pMotionHeader_8;
-  if ( !pMotionHeader_8 || no >= pMotionHeader_8->Num_0 )
+  pMotionHeader = g_pEspSys->Efm_tbl_5400[id].pMotionHeader_8;
+  if ( !pMotionHeader || no >= pMotionHeader->Num_0 )
     return 0;
-  *ppMot = (uint32_t)pMotionHeader_8 + pMotionHeader_8->Offset_4[no];
+  *ppMot = (uint32_t)pMotionHeader + pMotionHeader->Offset_4[no];
   return 1;
 }
 
@@ -1190,16 +1185,16 @@ BOOL __cdecl EspGetEfmMotAddr(EFM_ID id, uint32_t no, uint32_t *ppMot)
 // 1.1.0 FO: 0x001ACE10 | RVA: 0x001ADA10 | VA: 0x005ADA10 | code: same
 // called by: nobody found
 //======================================================================
-BOOL __cdecl EspGetEfmShpAddr(EFM_ID id, uint32_t no, uint32_t *ppShp)
+BOOL EspGetEfmShpAddr(EFM_ID id, uint32_t no, uint32_t *ppShp)
 {
-  ESP_COMMON_HEADER *pShapeHeader_C; // eax
+  ESP_COMMON_HEADER *pShapeHeader;
 
   if ( g_pEspSys->Efm_tbl_5400[id].Owner_10 == 0xD6 )
     return 0;
-  pShapeHeader_C = g_pEspSys->Efm_tbl_5400[id].pShapeHeader_C;
-  if ( !pShapeHeader_C || no >= pShapeHeader_C->Num_0 )
+  pShapeHeader = g_pEspSys->Efm_tbl_5400[id].pShapeHeader_C;
+  if ( !pShapeHeader || no >= pShapeHeader->Num_0 )
     return 0;
-  *ppShp = (uint32_t)pShapeHeader_C + pShapeHeader_C->Offset_4[no];
+  *ppShp = (uint32_t)pShapeHeader + pShapeHeader->Offset_4[no];
   return 1;
 }
 
@@ -1209,19 +1204,19 @@ BOOL __cdecl EspGetEfmShpAddr(EFM_ID id, uint32_t no, uint32_t *ppShp)
 // 1.1.0 FO: 0x001ACE70 | RVA: 0x001ADA70 | VA: 0x005ADA70 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl clearCoreKindBits()
+void clearCoreKindBits()
 {
-  cEspSystem *v0; // eax
+  cEspSystem *espSystem;
 
-  v0 = g_pEspSys;
-  *(_DWORD *)g_pEspSys->Core_kind_bits_C63C = 0;
-  *(_DWORD *)&v0->Core_kind_bits_C63C[4] = 0;
-  *(_DWORD *)&v0->Core_kind_bits_C63C[8] = 0;
-  *(_DWORD *)&v0->Core_kind_bits_C63C[0xC] = 0;
-  *(_DWORD *)&v0->Core_kind_bits_C63C[0x10] = 0;
-  *(_DWORD *)&v0->Core_kind_bits_C63C[0x14] = 0;
-  *(_DWORD *)&v0->Core_kind_bits_C63C[0x18] = 0;
-  *(_DWORD *)&v0->Core_kind_bits_C63C[0x1C] = 0;
+  espSystem = g_pEspSys;
+  *(uint32_t *)g_pEspSys->Core_kind_bits_C63C = 0;
+  *(uint32_t *)&espSystem->Core_kind_bits_C63C[4] = 0;
+  *(uint32_t *)&espSystem->Core_kind_bits_C63C[8] = 0;
+  *(uint32_t *)&espSystem->Core_kind_bits_C63C[0xC] = 0;
+  *(uint32_t *)&espSystem->Core_kind_bits_C63C[0x10] = 0;
+  *(uint32_t *)&espSystem->Core_kind_bits_C63C[0x14] = 0;
+  *(uint32_t *)&espSystem->Core_kind_bits_C63C[0x18] = 0;
+  *(uint32_t *)&espSystem->Core_kind_bits_C63C[0x1C] = 0;
 }
 
 //======================================================================
@@ -1229,10 +1224,11 @@ void __cdecl clearCoreKindBits()
 // FO: 0x001ACD90 | RVA: 0x001AD990 | VA: 0x005AD990 | address: VERIFIED
 // 1.1.0 FO: 0x001ACEC0 | RVA: 0x001ADAC0 | VA: 0x005ADAC0 | code: same
 // called by: nobody found
+// call: BOOL __usercall getCoreKindBit@<eax>(uint8_t no@<al>)
 //======================================================================
-BOOL __usercall getCoreKindBit@<eax>(uint8_t no@<al>)
+BOOL getCoreKindBit(uint8_t no)
 {
-  return ((unsigned __int8)(1 << (no & 7)) & g_pEspSys->Core_kind_bits_C63C[no >> 3]) != 0;
+  return ((uint8_t)(1 << (no & 7)) & g_pEspSys->Core_kind_bits_C63C[no >> 3]) != 0;
 }
 
 //======================================================================
@@ -1241,22 +1237,22 @@ BOOL __usercall getCoreKindBit@<eax>(uint8_t no@<al>)
 // 1.1.0 FO: 0x001ACEF0 | RVA: 0x001ADAF0 | VA: 0x005ADAF0 | code: same
 // called by: EspPullCoreKind, EspRoomInit
 //======================================================================
-uint8_t *__cdecl setCoreKindBit(uint8_t no)
+uint8_t *setCoreKindBit(uint8_t no)
 {
-  unsigned __int8 v1; // dl
-  cEspSystem *v2; // esi
-  unsigned __int8 v4; // [esp+13h] [ebp+Bh]
+  uint8_t v1;
+  cEspSystem *espSystem;
+  uint8_t v4;
 
   v1 = 1 << (no & 7);
-  v2 = g_pEspSys;
+  espSystem = g_pEspSys;
   v4 = v1;
   if ( (v1 & g_pEspSys->Core_kind_bits_C63C[no >> 3]) != 0 )
   {
     cLog::err_nullsubver(0, 0, "setCoreKindBit() : already bit ON!");
     v1 = v4;
   }
-  v2->Core_kind_bits_C63C[no >> 3] |= v1;
-  return &v2->Core_kind_bits_C63C[no >> 3];
+  espSystem->Core_kind_bits_C63C[no >> 3] |= v1;
+  return &espSystem->Core_kind_bits_C63C[no >> 3];
 }
 
 //======================================================================
@@ -1265,21 +1261,21 @@ uint8_t *__cdecl setCoreKindBit(uint8_t no)
 // 1.1.0 FO: 0x001ACF60 | RVA: 0x001ADB60 | VA: 0x005ADB60 | code: same
 // called by: EspPushCoreKind
 //======================================================================
-void __cdecl resetCoreKindBit(uint8_t no)
+void resetCoreKindBit(uint8_t no)
 {
-  uint8_t v1; // dl
-  unsigned __int8 v2; // bl
-  cEspSystem *v3; // esi
+  uint8_t no2;
+  uint8_t v2;
+  cEspSystem *espSystem;
 
-  v1 = no;
+  no2 = no;
   v2 = 1 << (no & 7);
-  v3 = g_pEspSys;
+  espSystem = g_pEspSys;
   if ( (v2 & g_pEspSys->Core_kind_bits_C63C[no >> 3]) == 0 )
   {
     cLog::err_nullsubver(0, 0, "resetCoreKindBit() : already bit OFF!");
-    v1 = no;
+    no2 = no;
   }
-  v3->Core_kind_bits_C63C[v1 >> 3] &= ~v2;
+  espSystem->Core_kind_bits_C63C[no2 >> 3] &= ~v2;
 }
 
 //======================================================================
@@ -1288,30 +1284,30 @@ void __cdecl resetCoreKindBit(uint8_t no)
 // 1.1.0 FO: 0x001ACFD0 | RVA: 0x001ADBD0 | VA: 0x005ADBD0 | code: same
 // called by: GetCtrlDragon, R103Init, R113Init, R11cInit, R135Init, R136Init, R200Init, R204Init (+53 more)
 //======================================================================
-uint8_t __cdecl EspPullCoreKind()
+uint8_t EspPullCoreKind()
 {
-  cEspSystem *v0; // edi
-  uint8_t result; // al
-  int v2; // ebx
-  unsigned __int8 v3; // dl
-  unsigned __int8 v4; // [esp+Fh] [ebp-1h]
+  cEspSystem *espSystem;
+  uint8_t result;
+  int v2;
+  uint8_t v3;
+  uint8_t v4;
 
-  v0 = g_pEspSys;
+  espSystem = g_pEspSys;
   result = 0;
   v2 = 0;
-  while ( ((unsigned __int8)(1 << (v2 & 7)) & g_pEspSys->Core_kind_bits_C63C[(unsigned __int8)v2 >> 3]) != 0 )
+  while ( ((uint8_t)(1 << (v2 & 7)) & g_pEspSys->Core_kind_bits_C63C[(uint8_t)v2 >> 3]) != 0 )
   {
-    if ( (unsigned int)++v2 >= 0xFF )
+    if ( (uint32_t)++v2 >= 0xFF )
       return result;
   }
   v3 = 1 << (v2 & 7);
   v4 = v3;
-  if ( (v3 & g_pEspSys->Core_kind_bits_C63C[(unsigned __int8)v2 >> 3]) != 0 )
+  if ( (v3 & g_pEspSys->Core_kind_bits_C63C[(uint8_t)v2 >> 3]) != 0 )
   {
     cLog::err_nullsubver(0, 0, "setCoreKindBit() : already bit ON!");
     v3 = v4;
   }
-  v0->Core_kind_bits_C63C[(unsigned __int8)v2 >> 3] |= v3;
+  espSystem->Core_kind_bits_C63C[(uint8_t)v2 >> 3] |= v3;
   return v2;
 }
 // 1ADC53: conditional instruction was optimized away because bl.1!=FF
@@ -1322,21 +1318,21 @@ uint8_t __cdecl EspPullCoreKind()
 // 1.1.0 FO: 0x001AD0A0 | RVA: 0x001ADCA0 | VA: 0x005ADCA0 | code: same
 // called by: SceAtItemEmItemDelete, sceAtDeleteItem, sceAtItemEffDelete
 //======================================================================
-BOOL __cdecl EspPushCoreKind(uint8_t kind)
+BOOL EspPushCoreKind(uint8_t kind)
 {
-  uint8_t v1; // dl
-  unsigned __int8 v2; // bl
-  cEspSystem *v3; // esi
+  uint8_t kind2;
+  uint8_t v2;
+  cEspSystem *espSystem;
 
-  v1 = kind;
+  kind2 = kind;
   v2 = 1 << (kind & 7);
-  v3 = g_pEspSys;
+  espSystem = g_pEspSys;
   if ( (v2 & g_pEspSys->Core_kind_bits_C63C[kind >> 3]) == 0 )
   {
     cLog::err_nullsubver(0, 0, "resetCoreKindBit() : already bit OFF!");
-    v1 = kind;
+    kind2 = kind;
   }
-  v3->Core_kind_bits_C63C[v1 >> 3] &= ~v2;
+  espSystem->Core_kind_bits_C63C[kind2 >> 3] &= ~v2;
   return 1;
 }
 
@@ -1345,11 +1341,12 @@ BOOL __cdecl EspPushCoreKind(uint8_t kind)
 // FO: 0x001ACFE0 | RVA: 0x001ADBE0 | VA: 0x005ADBE0 | address: VERIFIED
 // 1.1.0 FO: 0x001AD110 | RVA: 0x001ADD10 | VA: 0x005ADD10 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-BOOL __thiscall cEspSystem::GetTexObjFlag(cEspSystem *this, uint32_t no)
+BOOL cEspSystem::GetTexObjFlag(cEspSystem *this, uint32_t no)
 {
   if ( no < 0x1F4 )
-    return ((unsigned __int8)(1 << (no & 7)) & this->TexObj_flg_C598[no >> 3]) != 0;
+    return ((uint8_t)(1 << (no & 7)) & this->TexObj_flg_C598[no >> 3]) != 0;
   cLog::err_nullsubver(0, 0, "cEspSystem::GetTexObjFlag : TexNo over [%d/%d]", no, 0x1F4);
   return 0;
 }
@@ -1359,20 +1356,21 @@ BOOL __thiscall cEspSystem::GetTexObjFlag(cEspSystem *this, uint32_t no)
 // FO: 0x001AD050 | RVA: 0x001ADC50 | VA: 0x005ADC50 | address: VERIFIED
 // 1.1.0 FO: 0x001AD180 | RVA: 0x001ADD80 | VA: 0x005ADD80 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEspSystem::SetTexObjFlag(cEspSystem *this, uint32_t no, BOOL flg)
+void cEspSystem::SetTexObjFlag(cEspSystem *this, uint32_t no, BOOL flg)
 {
-  char v4; // al
-  uint8_t *v5; // ecx
+  char v4;
+  uint8_t *p_TexObj_flg;
 
   if ( no >= 0x1F4 )
     cLog::err_nullsubver(0, 0, "cEspSystem::GetTexObjFlag : TexNo over [%d/%d]", no, 0x1F4);
   v4 = 1 << (no & 7);
-  v5 = &this->TexObj_flg_C598[no >> 3];
+  p_TexObj_flg = &this->TexObj_flg_C598[no >> 3];
   if ( flg )
-    *v5 |= v4;
+    *p_TexObj_flg |= v4;
   else
-    *v5 &= ~v4;
+    *p_TexObj_flg &= ~v4;
 }
 
 //======================================================================
@@ -1381,7 +1379,7 @@ void __thiscall cEspSystem::SetTexObjFlag(cEspSystem *this, uint32_t no, BOOL fl
 // 1.1.0 FO: 0x001AD1F0 | RVA: 0x001ADDF0 | VA: 0x005ADDF0 | code: same
 // called by: EspAddOtAfterRender, EspCallSeType, cEsp44::SetFreeWork
 //======================================================================
-uint32_t __cdecl EspGenGetMoveLoop()
+uint32_t EspGenGetMoveLoop()
 {
   return g_nLoop;
 }
@@ -1392,7 +1390,7 @@ uint32_t __cdecl EspGenGetMoveLoop()
 // 1.1.0 FO: 0x001AD200 | RVA: 0x001ADE00 | VA: 0x005ADE00 | code: same
 // called by: EspgenSeqSet, R519_break_heri_set, SstSet, break_heri_set, r11f_EventS11
 //======================================================================
-void __cdecl EspGenSetMoveLoop(uint32_t loop)
+void EspGenSetMoveLoop(uint32_t loop)
 {
   g_nLoop = loop;
 }
@@ -1403,10 +1401,10 @@ void __cdecl EspGenSetMoveLoop(uint32_t loop)
 // 1.1.0 FO: 0x001AD210 | RVA: 0x001ADE10 | VA: 0x005ADE10 | code: same
 // called by: SstSet, SubScreenTask, gameMainLoop
 //======================================================================
-void __cdecl EspGenLoopMove()
+void EspGenLoopMove()
 {
-  uint32_t v0; // eax
-  uint32_t v1; // esi
+  uint32_t v0;
+  uint32_t v1;
 
   v0 = g_nLoop;
   if ( g_nLoop > 0x400 )
@@ -1439,7 +1437,7 @@ void __cdecl EspGenLoopMove()
 // 1.1.0 FO: 0x001AD280 | RVA: 0x001ADE80 | VA: 0x005ADE80 | code: same
 // called by: cEsp::ChannelSet
 //======================================================================
-BOOL __cdecl EffIsSetFinalCol()
+BOOL EffIsSetFinalCol()
 {
   return g_pEspSys->bSetFinalCol_C624;
 }
@@ -1450,7 +1448,7 @@ BOOL __cdecl EffIsSetFinalCol()
 // 1.1.0 FO: 0x001AD290 | RVA: 0x001ADE90 | VA: 0x005ADE90 | code: same
 // called by: cEsp::ChannelSet
 //======================================================================
-void __cdecl EffGetFinalCol(GXColor *Ret_col)
+void EffGetFinalCol(GXColor *Ret_col)
 {
   *Ret_col = g_pEspSys->Final_col_C628;
 }
@@ -1461,16 +1459,16 @@ void __cdecl EffGetFinalCol(GXColor *Ret_col)
 // 1.1.0 FO: 0x001AD2D0 | RVA: 0x001ADED0 | VA: 0x005ADED0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl EffSetFinalCol(uint8_t r, uint8_t g, uint8_t b, uint8_t a)
+void EffSetFinalCol(uint8_t r, uint8_t g, uint8_t b, uint8_t a)
 {
-  cEspSystem *v4; // eax
+  cEspSystem *espSystem;
 
-  v4 = g_pEspSys;
+  espSystem = g_pEspSys;
   g_pEspSys->Final_col_C628.b = b;
-  v4->Final_col_C628.r = r;
-  v4->Final_col_C628.g = g;
-  v4->Final_col_C628.a = a;
-  v4->bSetFinalCol_C624 = r == 0xFF && g == 0xFF && b == 0xFF && a == 0xFF;
+  espSystem->Final_col_C628.r = r;
+  espSystem->Final_col_C628.g = g;
+  espSystem->Final_col_C628.a = a;
+  espSystem->bSetFinalCol_C624 = r == 0xFF && g == 0xFF && b == 0xFF && a == 0xFF;
 }
 
 //======================================================================
@@ -1478,8 +1476,9 @@ void __cdecl EffSetFinalCol(uint8_t r, uint8_t g, uint8_t b, uint8_t a)
 // FO: 0x001AD210 | RVA: 0x001ADE10 | VA: 0x005ADE10 | address: VERIFIED
 // 1.1.0 FO: 0x001AD340 | RVA: 0x001ADF40 | VA: 0x005ADF40 | code: same
 // called by: nobody found
+// call: BOOL __usercall GetAreaState@<eax>(uint32_t no@<ecx>)
 //======================================================================
-BOOL __usercall GetAreaState@<eax>(uint32_t no@<ecx>)
+BOOL GetAreaState(uint32_t no)
 {
   return (g_pEspSys->RstAreaState_C5F8 & (1 << no)) != 0;
 }
@@ -1489,10 +1488,11 @@ BOOL __usercall GetAreaState@<eax>(uint32_t no@<ecx>)
 // FO: 0x001AD230 | RVA: 0x001ADE30 | VA: 0x005ADE30 | address: VERIFIED
 // 1.1.0 FO: 0x001AD360 | RVA: 0x001ADF60 | VA: 0x005ADF60 | code: same
 // called by: nobody found
+// call: void __usercall SetAreaState(int no@<ecx>, BOOL flg)
 //======================================================================
-void __usercall SetAreaState(int no@<ecx>, BOOL flg)
+void SetAreaState(int no, BOOL flg)
 {
-  int v2; // eax
+  int v2;
 
   v2 = 1 << no;
   if ( flg )
@@ -1507,7 +1507,7 @@ void __usercall SetAreaState(int no@<ecx>, BOOL flg)
 // 1.1.0 FO: 0x001AD3A0 | RVA: 0x001ADFA0 | VA: 0x005ADFA0 | code: same
 // called by: r111_ThunderMove, r113_ThunderMove, r117_ThunderMove, r118_ThunderMove, r11c_ThunderMove, r11f_EventS11, r133_ThunderMove, r134_ThunderMove (+2 more)
 //======================================================================
-BOOL __cdecl EffGetAreaState(uint32_t no)
+BOOL EffGetAreaState(uint32_t no)
 {
   return (g_pEspSys->RstAreaState_C5F8 & (1 << no)) != 0;
 }
@@ -1518,10 +1518,10 @@ BOOL __cdecl EffGetAreaState(uint32_t no)
 // 1.1.0 FO: 0x001AD3D0 | RVA: 0x001ADFD0 | VA: 0x005ADFD0 | code: same
 // called by: EffAreaUpdate
 //======================================================================
-void __cdecl EffSetAreaState(uint32_t no, BOOL flg)
+void EffSetAreaState(uint32_t no, BOOL flg)
 {
-  int v2; // esi
-  int v3; // ebx
+  int v2;
+  int Core_kind;
 
   v2 = 1 << no;
   if ( (((1 << no) & g_pEspSys->RstAreaState_C5F8) != 0) != flg )
@@ -1532,10 +1532,10 @@ void __cdecl EffSetAreaState(uint32_t no, BOOL flg)
     }
     else
     {
-      v3 = (unsigned __int8)(no + 0xC);
+      Core_kind = (uint8_t)(no + 0xC);
       EffectEspDelete(ESP_CORE_FLAG_NONE, no + 0xC, 0, 0);
-      EffectEspgenDelete(ESP_CORE_FLAG_NONE, v3, 0);
-      EffectEfmDelete(ESP_CORE_FLAG_NONE, v3, 0);
+      EffectEspgenDelete(ESP_CORE_FLAG_NONE, Core_kind, 0);
+      EffectEfmDelete(ESP_CORE_FLAG_NONE, Core_kind, 0);
     }
     if ( flg )
       g_pEspSys->RstAreaState_C5F8 |= v2;
@@ -1550,7 +1550,7 @@ void __cdecl EffSetAreaState(uint32_t no, BOOL flg)
 // 1.1.0 FO: 0x001AD490 | RVA: 0x001AE090 | VA: 0x005AE090 | code: same
 // called by: cEsp11::move
 //======================================================================
-void __cdecl EffSetToolState(uint8_t state)
+void EffSetToolState(uint8_t state)
 {
   g_pEspSys->ToolState_C5F5 |= state;
 }
@@ -1561,7 +1561,7 @@ void __cdecl EffSetToolState(uint8_t state)
 // 1.1.0 FO: 0x001AD4B0 | RVA: 0x001AE0B0 | VA: 0x005AE0B0 | code: same
 // called by: r119_ThunderFlagOn, r131_ThunderFlagOn, r132_ThunderFlagOn
 //======================================================================
-uint8_t __cdecl EffGetToolState()
+uint8_t EffGetToolState()
 {
   return g_pEspSys->ToolState_C5F5;
 }
@@ -1572,7 +1572,7 @@ uint8_t __cdecl EffGetToolState()
 // 1.1.0 FO: 0x001AD4C0 | RVA: 0x001AE0C0 | VA: 0x005AE0C0 | code: same
 // called by: SubScreenTask, gameMainLoop
 //======================================================================
-void __cdecl EffClearToolState()
+void EffClearToolState()
 {
   g_pEspSys->ToolState_C5F5 = 0;
 }
@@ -1583,13 +1583,13 @@ void __cdecl EffClearToolState()
 // 1.1.0 FO: 0x001AD4D0 | RVA: 0x001AE0D0 | VA: 0x005AE0D0 | code: same
 // called by: r10c_ThunderMove, r117_ThunderMove, r118_ThunderMove, r119_ThunderMove, r11b_ThunderMove, r130_ThunderMove, r131_ThunderMove, r132_ThunderMove (+2 more)
 //======================================================================
-void __cdecl EffSetToolStateCallBack(uint8_t bit, uint32_t pFuncOn, uint32_t pFuncOff)
+void EffSetToolStateCallBack(uint8_t bit, uint32_t pFuncOn, uint32_t pFuncOff)
 {
-  cEspSystem *v3; // eax
+  cEspSystem *espSystem;
 
-  v3 = g_pEspSys;
+  espSystem = g_pEspSys;
   g_pEspSys->toolStateCallbacks_flagOn[bit] = pFuncOn;
-  v3->toolStateCallbacks_flagOff[bit] = pFuncOff;
+  espSystem->toolStateCallbacks_flagOff[bit] = pFuncOff;
 }
 
 //======================================================================
@@ -1598,9 +1598,9 @@ void __cdecl EffSetToolStateCallBack(uint8_t bit, uint32_t pFuncOn, uint32_t pFu
 // 1.1.0 FO: 0x001AD500 | RVA: 0x001AE100 | VA: 0x005AE100 | code: same
 // called by: gameMainLoop
 //======================================================================
-void __cdecl EffCallToolStateCallBack()
+void EffCallToolStateCallBack()
 {
-  void (*v0)(void); // eax
+  void (*v0)(void);
 
   if ( (g_pEspSys->ToolState_C5F5 & 3) != 0 )
   {
@@ -1623,26 +1623,26 @@ void __cdecl EffCallToolStateCallBack()
 // 1.1.0 FO: 0x001AD530 | RVA: 0x001AE130 | VA: 0x005AE130 | code: same
 // called by: R10bInit, R12dInit, R12eInit, R12fInit
 //======================================================================
-BOOL __cdecl RoomEfmRegist(cModel *pMod, EFM_ID id)
+BOOL RoomEfmRegist(cModel *pMod, EFM_ID id)
 {
-  cModelInfo *pModelInfo_15C; // eax
-  cModelData *modelData_addr_C; // esi
-  uint32_t tpl_addr_10; // edi
-  EFM_WK *v5; // eax
-  uint32_t Owner_10; // edx
+  cModelInfo *pModelInfo;
+  cModelData *modelData_addr;
+  uint32_t tpl_addr;
+  EFM_WK *p_Efm_tbl;
+  uint32_t Owner;
 
-  pModelInfo_15C = pMod->pModelInfo_15C;
-  modelData_addr_C = pModelInfo_15C->modelData_addr_C;
-  tpl_addr_10 = (uint32_t)pModelInfo_15C->tpl_addr_10;
-  v5 = &g_pEspSys->Efm_tbl_5400[id];
-  Owner_10 = g_pEspSys->Efm_tbl_5400[id].Owner_10;
-  if ( Owner_10 == 0xD6 )
+  pModelInfo = pMod->pModelInfo_15C;
+  modelData_addr = pModelInfo->modelData_addr_C;
+  tpl_addr = (uint32_t)pModelInfo->tpl_addr_10;
+  p_Efm_tbl = &g_pEspSys->Efm_tbl_5400[id];
+  Owner = g_pEspSys->Efm_tbl_5400[id].Owner_10;
+  if ( Owner == 0xD6 )
   {
-    g_pEspSys->Efm_tbl_5400[id].Tpl_addr_4 = tpl_addr_10;
-    v5->Bin_addr_0 = (uint32_t)modelData_addr_C;
-    v5->pMotionHeader_8 = 0;
-    v5->pShapeHeader_C = 0;
-    v5->Owner_10 = 1;
+    g_pEspSys->Efm_tbl_5400[id].Tpl_addr_4 = tpl_addr;
+    p_Efm_tbl->Bin_addr_0 = (uint32_t)modelData_addr;
+    p_Efm_tbl->pMotionHeader_8 = 0;
+    p_Efm_tbl->pShapeHeader_C = 0;
+    p_Efm_tbl->Owner_10 = 1;
     return 1;
   }
   else
@@ -1654,13 +1654,10 @@ BOOL __cdecl RoomEfmRegist(cModel *pMod, EFM_ID id)
         "efmRegist(): ID[0x%x]:OWNER[%s] already used[%s].",
         id,
         off_7FD37C[0],
-        owner_name_tbl[Owner_10]);
+        owner_name_tbl[Owner]);
     return 0;
   }
 }
-// 42FF: using guessed type int j_cLog::err_1(_DWORD, _DWORD, const char *, ...);
-// 7FD378: using guessed type char *owner_name_tbl[213];
-// 7FD37C: using guessed type char *off_7FD37C[212];
 
 //======================================================================
 // RoomEfmRegist_0
@@ -1669,20 +1666,20 @@ BOOL __cdecl RoomEfmRegist(cModel *pMod, EFM_ID id)
 // GameCube name: RoomEfmRegist
 // called by: R11cInit, R135Init
 //======================================================================
-BOOL __cdecl RoomEfmRegist_0(uint32_t pBin, uint32_t pTpl, EFM_ID id)
+BOOL RoomEfmRegist_0(uint32_t pBin, uint32_t pTpl, EFM_ID id)
 {
-  EFM_WK *v3; // eax
-  uint32_t Owner_10; // edx
+  EFM_WK *p_Efm_tbl;
+  uint32_t Owner;
 
-  v3 = &g_pEspSys->Efm_tbl_5400[id];
-  Owner_10 = g_pEspSys->Efm_tbl_5400[id].Owner_10;
-  if ( Owner_10 == 0xD6 )
+  p_Efm_tbl = &g_pEspSys->Efm_tbl_5400[id];
+  Owner = g_pEspSys->Efm_tbl_5400[id].Owner_10;
+  if ( Owner == 0xD6 )
   {
-    v3->Bin_addr_0 = pBin;
-    v3->Tpl_addr_4 = pTpl;
-    v3->pMotionHeader_8 = 0;
-    v3->pShapeHeader_C = 0;
-    v3->Owner_10 = 1;
+    p_Efm_tbl->Bin_addr_0 = pBin;
+    p_Efm_tbl->Tpl_addr_4 = pTpl;
+    p_Efm_tbl->pMotionHeader_8 = 0;
+    p_Efm_tbl->pShapeHeader_C = 0;
+    p_Efm_tbl->Owner_10 = 1;
     return 1;
   }
   else
@@ -1694,13 +1691,10 @@ BOOL __cdecl RoomEfmRegist_0(uint32_t pBin, uint32_t pTpl, EFM_ID id)
         "efmRegist(): ID[0x%x]:OWNER[%s] already used[%s].",
         id,
         off_7FD37C[0],
-        owner_name_tbl[Owner_10]);
+        owner_name_tbl[Owner]);
     return 0;
   }
 }
-// 42FF: using guessed type int j_cLog::err_1(_DWORD, _DWORD, const char *, ...);
-// 7FD378: using guessed type char *owner_name_tbl[213];
-// 7FD37C: using guessed type char *off_7FD37C[212];
 
 //======================================================================
 // cCoord::cCoord_dtor
@@ -1708,10 +1702,11 @@ BOOL __cdecl RoomEfmRegist_0(uint32_t pBin, uint32_t pTpl, EFM_ID id)
 // 1.1.0 FO: 0x001AD680 | RVA: 0x001AE280 | VA: 0x005AE280 | code: same
 // GameCube name: cCoord::~cCoord
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cUnit_vtbl **__thiscall cCoord::cCoord_dtor(cUnit_vtbl **this, int a2)
+cUnit_vtbl **cCoord::cCoord_dtor(cUnit_vtbl **this, int a2)
 {
-  *(this + 1) = (cUnit_vtbl *)((unsigned int)*(this + 1) & 0xFFFFF9FE);
+  *(this + 1) = (cUnit_vtbl *)((uint32_t)*(this + 1) & 0xFFFFF9FE);
   *this = &cUnit::`vftable';
   return this;
 }
@@ -1722,19 +1717,19 @@ cUnit_vtbl **__thiscall cCoord::cCoord_dtor(cUnit_vtbl **this, int a2)
 // 1.1.0 FO: 0x001AD6A0 | RVA: 0x001AE2A0 | VA: 0x005AE2A0 | code: same
 // called by: espTexRegist
 //======================================================================
-GXTexObj *__cdecl EspPullTexObj(uint32_t num)
+GXTexObj *EspPullTexObj(uint32_t num)
 {
-  uint32_t v1; // eax
-  cEspSystem *v2; // ebx
-  unsigned int v3; // esi
-  int v4; // edi
-  uint32_t v5; // edi
-  char v6; // dl
-  uint8_t *v7; // eax
-  GXTexObj *numa; // [esp+14h] [ebp+8h]
+  uint32_t num2;
+  cEspSystem *espSystem;
+  uint32_t v3;
+  int v4;
+  uint32_t v5;
+  char v6;
+  uint8_t *p_TexObj_flg;
+  GXTexObj *numa;
 
-  v1 = num;
-  v2 = g_pEspSys;
+  num2 = num;
+  espSystem = g_pEspSys;
   v3 = 0;
   v4 = 0;
   if ( num )
@@ -1743,7 +1738,7 @@ GXTexObj *__cdecl EspPullTexObj(uint32_t num)
     {
       if ( v4 + v3 < 0x1F4 )
       {
-        if ( ((unsigned __int8)(1 << ((v4 + v3) & 7)) & v2->TexObj_flg_C598[(v4 + v3) >> 3]) != 0 )
+        if ( ((uint8_t)(1 << ((v4 + v3) & 7)) & espSystem->TexObj_flg_C598[(v4 + v3) >> 3]) != 0 )
         {
           ++v3;
           v4 = 0;
@@ -1762,7 +1757,7 @@ GXTexObj *__cdecl EspPullTexObj(uint32_t num)
         break;
       if ( v4 == num )
       {
-        v1 = num;
+        num2 = num;
         goto LABEL_10;
       }
     }
@@ -1772,17 +1767,17 @@ GXTexObj *__cdecl EspPullTexObj(uint32_t num)
   else
   {
 LABEL_10:
-    numa = &v2->Tex_obj_tbl_8718[v3];
-    if ( v1 )
+    numa = &espSystem->Tex_obj_tbl_8718[v3];
+    if ( num2 )
     {
-      v5 = v1;
+      v5 = num2;
       do
       {
         if ( v3 >= 0x1F4 )
           cLog::err_nullsubver(0, 0, "cEspSystem::GetTexObjFlag : TexNo over [%d/%d]", v3, 0x1F4);
         v6 = 1 << (v3 & 7);
-        v7 = &v2->TexObj_flg_C598[v3++ >> 3];
-        *v7 |= v6;
+        p_TexObj_flg = &espSystem->TexObj_flg_C598[v3++ >> 3];
+        *p_TexObj_flg |= v6;
         --v5;
       }
       while ( v5 );
@@ -1796,91 +1791,92 @@ LABEL_10:
 // FO: 0x001AD6A0 | RVA: 0x001AE2A0 | VA: 0x005AE2A0 | address: VERIFIED
 // 1.1.0 FO: 0x001AD7D0 | RVA: 0x001AE3D0 | VA: 0x005AE3D0 | code: same
 // called by: EspDataLoad
+// call: BOOL __usercall espTexRegist@<eax>(uint32_t tpl_addr, cAnm *anm_addr@<eax>, uint8_t id, TEX_OWNER owner)
 //======================================================================
-BOOL __usercall espTexRegist@<eax>(uint32_t tpl_addr, cAnm *anm_addr@<eax>, unsigned __int8 id, TEX_OWNER owner)
+BOOL espTexRegist(uint32_t tpl_addr, cAnm *anm_addr, uint8_t id, TEX_OWNER owner)
 {
-  TEX_WK *v4; // esi
-  int Frames_8; // eax
-  TEXPalette *v8; // ebx
-  int v9; // ecx
-  GXTexObj *v10; // eax
-  GXTexObj *v11; // edi
-  TEXDescriptor *v12; // ebx
-  TEXHeader *textureHeader; // eax
-  GXTexFmt format_4; // ecx
-  uint32_t v15; // [esp-10h] [ebp-20h]
-  TEXDescriptor *v16; // [esp+Ch] [ebp-4h]
-  int v17; // [esp+Ch] [ebp-4h]
-  uint32_t ida; // [esp+1Ch] [ebp+Ch]
+  TEX_WK *p_Esp_tex_tbl;
+  int Frames;
+  TEXPalette *tEXPalette;
+  int v9;
+  GXTexObj *gXTexObj;
+  GXTexObj *p_pTex_obj_start;
+  TEXDescriptor *tEXGetRet;
+  TEXHeader *textureHeader;
+  GXTexFmt format;
+  uint32_t Frames2;
+  TEXDescriptor *tEXGetRet2;
+  int v17;
+  uint32_t ida;
 
-  v4 = &g_pEspSys->Esp_tex_tbl_0[id];
-  if ( v4->Owner_50 != 0xD6 )
+  p_Esp_tex_tbl = &g_pEspSys->Esp_tex_tbl_0[id];
+  if ( p_Esp_tex_tbl->Owner_50 != 0xD6 )
     return 0;
-  Frames_8 = anm_addr->Frames_8;
-  v8 = (TEXPalette *)tpl_addr;
-  v9 = *(_DWORD *)(tpl_addr + 4);
-  if ( Frames_8 == v9 )
+  Frames = anm_addr->Frames_8;
+  tEXPalette = (TEXPalette *)tpl_addr;
+  v9 = *(uint32_t *)(tpl_addr + 4);
+  if ( Frames == v9 )
   {
-    EspCalcTplAddr((_DWORD *)tpl_addr);
-    v16 = TEXGet((TEXPalette *)tpl_addr, 0);
-    v15 = anm_addr->Frames_8;
-    v4->nTexObj_4 = v15;
-    v10 = EspPullTexObj(v15);
-    v4->pTex_obj_start_0 = v10;
-    if ( v10 )
+    EspCalcTplAddr((uint32_t *)tpl_addr);
+    tEXGetRet2 = TEXGet((TEXPalette *)tpl_addr, 0);
+    Frames2 = anm_addr->Frames_8;
+    p_Esp_tex_tbl->nTexObj_4 = Frames2;
+    gXTexObj = EspPullTexObj(Frames2);
+    p_Esp_tex_tbl->pTex_obj_start_0 = gXTexObj;
+    if ( gXTexObj )
     {
-      v4->ptr_14 = (uint8_t *)v16->textureHeader;
-      v4->Tpl_addr_48 = tpl_addr;
-      v4->Anm_addr_4C = anm_addr;
-      v4->Owner_50 = owner;
+      p_Esp_tex_tbl->ptr_14 = (uint8_t *)tEXGetRet2->textureHeader;
+      p_Esp_tex_tbl->Tpl_addr_48 = tpl_addr;
+      p_Esp_tex_tbl->Anm_addr_4C = anm_addr;
+      p_Esp_tex_tbl->Owner_50 = owner;
       ida = 0;
-      if ( v4->nTexObj_4 )
+      if ( p_Esp_tex_tbl->nTexObj_4 )
       {
         v17 = 0;
         while ( 1 )
         {
-          v11 = &v4->pTex_obj_start_0[v17];
-          v12 = TEXGet(v8, ida);
-          textureHeader = v12->textureHeader;
-          format_4 = v12->textureHeader->format_4;
-          if ( format_4 == 8 || format_4 == 9 )
+          p_pTex_obj_start = &p_Esp_tex_tbl->pTex_obj_start_0[v17];
+          tEXGetRet = TEXGet(tEXPalette, ida);
+          textureHeader = tEXGetRet->textureHeader;
+          format = tEXGetRet->textureHeader->format_4;
+          if ( format == 8 || format == 9 )
           {
             GXInitTexObjCI(
-              v11,
+              p_pTex_obj_start,
               textureHeader->imgdata_8,
               textureHeader->w_2,
               textureHeader->h_0,
-              format_4,
+              format,
               (GXTexWrapMode)0,
               (GXTexWrapMode)0,
               0,
               0);
             GXInitTlutObj_nullsub(
-              &v4->Tlut_obj_8,
-              v12->CLUTHeader->data,
-              v12->CLUTHeader->format,
-              v12->CLUTHeader->numEntries);
-            GXLoadTlut_nullsub(&v4->Tlut_obj_8, 0);
+              &p_Esp_tex_tbl->Tlut_obj_8,
+              tEXGetRet->CLUTHeader->data,
+              tEXGetRet->CLUTHeader->format,
+              tEXGetRet->CLUTHeader->numEntries);
+            GXLoadTlut_nullsub(&p_Esp_tex_tbl->Tlut_obj_8, 0);
           }
           else
           {
             GXInitTexObj_0(
-              v11,
+              p_pTex_obj_start,
               textureHeader->imgdata_8,
               textureHeader->w_2,
               textureHeader->h_0,
-              format_4,
+              format,
               (GXTexWrapMode)0,
               (GXTexWrapMode)0,
               0);
           }
           ++v17;
-          if ( ++ida >= v4->nTexObj_4 )
+          if ( ++ida >= p_Esp_tex_tbl->nTexObj_4 )
             break;
-          v8 = (TEXPalette *)tpl_addr;
+          tEXPalette = (TEXPalette *)tpl_addr;
         }
       }
-      PSMTXIdentity(v4->_Mtx_18);
+      PSMTXIdentity(p_Esp_tex_tbl->_Mtx_18);
       return 1;
     }
     else
@@ -1891,7 +1887,7 @@ BOOL __usercall espTexRegist@<eax>(uint32_t tpl_addr, cAnm *anm_addr@<eax>, unsi
   }
   else
   {
-    cLog::err_nullsubver(0, 0, "ESP : ID[%02x] TEX/ANM ptn num diff[%d / %d]", id, v9, Frames_8);
+    cLog::err_nullsubver(0, 0, "ESP : ID[%02x] TEX/ANM ptn num diff[%d / %d]", id, v9, Frames);
     return 0;
   }
 }
@@ -1902,29 +1898,29 @@ BOOL __usercall espTexRegist@<eax>(uint32_t tpl_addr, cAnm *anm_addr@<eax>, unsi
 // 1.1.0 FO: 0x001AD9C0 | RVA: 0x001AE5C0 | VA: 0x005AE5C0 | code: same
 // called by: EspDataRelease
 //======================================================================
-BOOL __cdecl espTexRelease(uint32_t owner)
+BOOL espTexRelease(uint32_t owner)
 {
-  cEspSystem *v1; // eax
-  uint16_t *p_nTexObj_4; // ebx
-  unsigned int v3; // edi
-  unsigned int v4; // edx
-  unsigned int v5; // esi
-  uint8_t *v6; // eax
-  char v7; // cl
-  int v9; // [esp+Ch] [ebp-8h]
-  cEspSystem *v10; // [esp+10h] [ebp-4h]
+  cEspSystem *espSystem;
+  uint16_t *p_nTexObj;
+  uint32_t v3;
+  uint32_t v4;
+  uint32_t v5;
+  uint8_t *p_TexObj_flg;
+  char v7;
+  int v9;
+  cEspSystem *espSystem2;
 
-  v1 = g_pEspSys;
-  v10 = g_pEspSys;
-  p_nTexObj_4 = &g_pEspSys->Esp_tex_tbl_0[0].nTexObj_4;
+  espSystem = g_pEspSys;
+  espSystem2 = g_pEspSys;
+  p_nTexObj = &g_pEspSys->Esp_tex_tbl_0[0].nTexObj_4;
   v9 = 0x100;
   while ( 1 )
   {
-    if ( *((_DWORD *)p_nTexObj_4 + 0x13) == owner )
+    if ( *((uint32_t *)p_nTexObj + 0x13) == owner )
     {
-      v3 = (*((_DWORD *)p_nTexObj_4 + 0xFFFFFFFF) - (int)v1 - 0x8718) >> 5;
-      v4 = v3 + *p_nTexObj_4;
-      *((_DWORD *)p_nTexObj_4 + 0x13) = 0xD6;
+      v3 = (*((uint32_t *)p_nTexObj + 0xFFFFFFFF) - (int)espSystem - 0x8718) >> 5;
+      v4 = v3 + *p_nTexObj;
+      *((uint32_t *)p_nTexObj + 0x13) = 0xD6;
       v5 = v3;
       if ( v3 < v4 )
       {
@@ -1932,17 +1928,17 @@ BOOL __cdecl espTexRelease(uint32_t owner)
         {
           if ( v5 >= 0x1F4 )
             cLog::err_nullsubver(0, 0, "cEspSystem::GetTexObjFlag : TexNo over [%d/%d]", v5, 0x1F4);
-          v6 = &v10->TexObj_flg_C598[v5 >> 3];
+          p_TexObj_flg = &espSystem2->TexObj_flg_C598[v5 >> 3];
           v7 = v5++ & 7;
-          *v6 &= ~(1 << v7);
+          *p_TexObj_flg &= ~(1 << v7);
         }
-        while ( v5 < v3 + *p_nTexObj_4 );
+        while ( v5 < v3 + *p_nTexObj );
       }
     }
-    p_nTexObj_4 += 0x2A;
+    p_nTexObj += 0x2A;
     if ( !--v9 )
       break;
-    v1 = v10;
+    espSystem = espSystem2;
   }
   return 1;
 }
@@ -1953,103 +1949,103 @@ BOOL __cdecl espTexRelease(uint32_t owner)
 // 1.1.0 FO: 0x001ADAA0 | RVA: 0x001AE6A0 | VA: 0x005AE6A0 | code: same
 // called by: Em1dSet, Em1eSet, Em1fSet, Em20Set, EspEmDataSwapPop, EspRoomInit, Et01_init, Et02_init (+165 more)
 //======================================================================
-BOOL __cdecl EspDataLoad(uint32_t eff_addr, uint32_t owner, ESP_DATALOAD_FLG MultipleOK)
+BOOL EspDataLoad(uint32_t eff_addr, uint32_t owner, ESP_DATALOAD_FLG MultipleOK)
 {
-  cEspSystem *v3; // ecx
-  BOOL result; // eax
-  uint32_t v6; // edi
-  uint8_t v7; // al
-  int v8; // ebx
-  uint32_t v9; // ecx
-  uint32_t v10; // edx
-  _DWORD *v11; // edi
-  _DWORD *v12; // eax
-  uint32_t v13; // ecx
-  int v14; // ebx
-  int v15; // edx
-  int v16; // esi
-  uint32_t v17; // eax
-  int v18; // ecx
-  int v19; // edx
-  int v20; // esi
-  int v21; // eax
-  uint32_t v22; // [esp+4h] [ebp-10h]
-  uint32_t v23; // [esp+4h] [ebp-10h]
-  uint32_t v24; // [esp+8h] [ebp-Ch]
-  _DWORD *v25; // [esp+8h] [ebp-Ch]
-  int pMot; // [esp+Ch] [ebp-8h]
-  int pMota; // [esp+Ch] [ebp-8h]
-  int v28; // [esp+10h] [ebp-4h]
-  EFM_ID *v29; // [esp+10h] [ebp-4h]
-  unsigned __int8 *flag; // [esp+1Ch] [ebp+8h]
-  _DWORD *flaga; // [esp+1Ch] [ebp+8h]
+  cEspSystem *espSystem;
+  BOOL result;
+  uint32_t owner2;
+  uint8_t Regist_num;
+  int v8;
+  uint32_t v9;
+  uint32_t v10;
+  uint32_t *v11;
+  uint32_t *v12;
+  uint32_t v13;
+  int v14;
+  int v15;
+  int v16;
+  uint32_t v17;
+  int pBin;
+  int pTpl;
+  int v20;
+  int pShp;
+  uint32_t v22;
+  uint32_t v23;
+  uint32_t v24;
+  uint32_t *v25;
+  int pMot;
+  int pMota;
+  int v28;
+  EFM_ID *v29;
+  uint8_t *flag;
+  uint32_t *flaga;
 
-  v3 = g_pEspSys;
+  espSystem = g_pEspSys;
   if ( eff_addr )
   {
-    v6 = owner;
-    v7 = g_pEspSys->Regist_num_863C[owner];
-    if ( v7 < 0xC8u )
-      g_pEspSys->Regist_num_863C[owner] = v7 + 1;
-    if ( v3->Regist_num_863C[owner] == 1 )
+    owner2 = owner;
+    Regist_num = g_pEspSys->Regist_num_863C[owner];
+    if ( Regist_num < 0xC8u )
+      g_pEspSys->Regist_num_863C[owner] = Regist_num + 1;
+    if ( espSystem->Regist_num_863C[owner] == 1 )
     {
-      if ( *(_DWORD *)eff_addr == 0xB )
+      if ( *(uint32_t *)eff_addr == 0xB )
       {
-        v8 = *(_DWORD *)(eff_addr + 4);
-        v9 = eff_addr + *(_DWORD *)(eff_addr + 0x18);
-        v10 = eff_addr + *(_DWORD *)(eff_addr + 0x1C);
+        v8 = *(uint32_t *)(eff_addr + 4);
+        v9 = eff_addr + *(uint32_t *)(eff_addr + 0x18);
+        v10 = eff_addr + *(uint32_t *)(eff_addr + 0x1C);
         v24 = v9;
         pMot = v10;
         v28 = 0;
-        if ( *(_DWORD *)(v8 + eff_addr) )
+        if ( *(uint32_t *)(v8 + eff_addr) )
         {
-          flag = (unsigned __int8 *)(v8 + eff_addr + 4);
-          v11 = (_DWORD *)(v9 + 4);
+          flag = (uint8_t *)(v8 + eff_addr + 4);
+          v11 = (uint32_t *)(v9 + 4);
           v22 = v10 - v9;
           while ( 1 )
           {
-            espTexRegist(v9 + *v11, (cAnm *)(v10 + *(_DWORD *)((char *)v11 + v22)), *flag, (TEX_OWNER)owner);
+            espTexRegist(v9 + *v11, (cAnm *)(v10 + *(uint32_t *)((char *)v11 + v22)), *flag, (TEX_OWNER)owner);
             flag += 8;
             ++v11;
-            if ( (unsigned int)++v28 >= *(_DWORD *)(v8 + eff_addr) )
+            if ( (uint32_t)++v28 >= *(uint32_t *)(v8 + eff_addr) )
               break;
             v10 = pMot;
             v9 = v24;
           }
-          v6 = owner;
+          owner2 = owner;
         }
-        estRegist(eff_addr + *(_DWORD *)(eff_addr + 0x20), (ESP_ID_HEADER *)(eff_addr + *(_DWORD *)(eff_addr + 8)), v6);
+        estRegist(eff_addr + *(uint32_t *)(eff_addr + 0x20), (ESP_ID_HEADER *)(eff_addr + *(uint32_t *)(eff_addr + 8)), owner2);
         sstRegist(
-          eff_addr + *(_DWORD *)(eff_addr + 0x24),
-          (ESP_ID_HEADER *)(eff_addr + *(_DWORD *)(eff_addr + 0xC)),
-          v6);
+          eff_addr + *(uint32_t *)(eff_addr + 0x24),
+          (ESP_ID_HEADER *)(eff_addr + *(uint32_t *)(eff_addr + 0xC)),
+          owner2);
         pathRegist(
-          eff_addr + *(_DWORD *)(eff_addr + 0x28),
-          (ESP_ID_HEADER *)(eff_addr + *(_DWORD *)(eff_addr + 0x10)),
-          v6);
-        v12 = (_DWORD *)(eff_addr + *(_DWORD *)(eff_addr + 0x14));
-        v13 = eff_addr + *(_DWORD *)(eff_addr + 0x2C);
+          eff_addr + *(uint32_t *)(eff_addr + 0x28),
+          (ESP_ID_HEADER *)(eff_addr + *(uint32_t *)(eff_addr + 0x10)),
+          owner2);
+        v12 = (uint32_t *)(eff_addr + *(uint32_t *)(eff_addr + 0x14));
+        v13 = eff_addr + *(uint32_t *)(eff_addr + 0x2C);
         v14 = 0;
         v25 = v12;
         v23 = v13;
         if ( *v12 )
         {
           v29 = (EFM_ID *)(v12 + 1);
-          flaga = (_DWORD *)(v13 + 4);
+          flaga = (uint32_t *)(v13 + 4);
           while ( 1 )
           {
-            v15 = *(_DWORD *)(*flaga + v13 + 8);
-            v16 = *(_DWORD *)(*flaga + v13 + 0xC);
+            v15 = *(uint32_t *)(*flaga + v13 + 8);
+            v16 = *(uint32_t *)(*flaga + v13 + 0xC);
             v17 = v13 + *flaga;
-            v18 = v17 + *(_DWORD *)(v17 + 4);
-            v19 = v17 + v15;
+            pBin = v17 + *(uint32_t *)(v17 + 4);
+            pTpl = v17 + v15;
             pMota = v16 ? v17 + v16 : 0;
-            v20 = *(_DWORD *)(v17 + 0x10);
-            v21 = v20 ? v20 + v17 : 0;
-            efmRegist(v18, v19, pMota, v21, *v29, v6);
+            v20 = *(uint32_t *)(v17 + 0x10);
+            pShp = v20 ? v20 + v17 : 0;
+            efmRegist(pBin, pTpl, pMota, pShp, *v29, owner2);
             ++flaga;
             v29 += 8;
-            if ( (unsigned int)++v14 >= *v25 )
+            if ( (uint32_t)++v14 >= *v25 )
               break;
             v13 = v23;
           }
@@ -2088,7 +2084,6 @@ BOOL __cdecl EspDataLoad(uint32_t eff_addr, uint32_t owner, ESP_DATALOAD_FLG Mul
   }
   return result;
 }
-// 7FD378: using guessed type char *owner_name_tbl[213];
 
 //======================================================================
 // EspDataRelease
@@ -2096,25 +2091,25 @@ BOOL __cdecl EspDataLoad(uint32_t eff_addr, uint32_t owner, ESP_DATALOAD_FLG Mul
 // 1.1.0 FO: 0x001ADD90 | RVA: 0x001AE990 | VA: 0x005AE990 | code: same
 // called by: EspEmDataSwapPush, Event::ExeEndEvt, PlChangeData, cPlayer::weaponRelease, r101_Event30, r126_Event30, r127_Event30_mb, r202_operateCannon
 //======================================================================
-BOOL __cdecl EspDataRelease(uint32_t owner, BOOL bCountCheck, BOOL bErrDisp)
+BOOL EspDataRelease(uint32_t owner, BOOL bCountCheck, BOOL bErrDisp)
 {
-  cEspSystem *v3; // ecx
-  uint8_t v4; // al
-  uint8_t v6; // al
-  uint32_t *p_Owner_8; // eax
-  int v8; // ecx
-  uint32_t *v9; // eax
-  int v10; // ecx
-  uint32_t *v11; // eax
-  int v12; // ecx
-  uint32_t *p_Owner_10; // eax
-  int v14; // ecx
+  cEspSystem *espSystem;
+  uint8_t Regist_num;
+  uint8_t v6;
+  uint32_t *p_Owner;
+  int v8;
+  uint32_t *p_Owner2;
+  int v10;
+  uint32_t *p_Owner3;
+  int v12;
+  uint32_t *p_Owner4;
+  int v14;
 
-  v3 = g_pEspSys;
-  v4 = g_pEspSys->Regist_num_863C[owner];
-  if ( v4 )
+  espSystem = g_pEspSys;
+  Regist_num = g_pEspSys->Regist_num_863C[owner];
+  if ( Regist_num )
   {
-    v6 = v4 - 1;
+    v6 = Regist_num - 1;
     g_pEspSys->Regist_num_863C[owner] = v6;
     if ( bCountCheck )
     {
@@ -2123,46 +2118,46 @@ BOOL __cdecl EspDataRelease(uint32_t owner, BOOL bCountCheck, BOOL bErrDisp)
     }
     else
     {
-      v3->Regist_num_863C[owner] = 0;
+      espSystem->Regist_num_863C[owner] = 0;
     }
     espTexRelease(owner);
-    p_Owner_8 = &g_pEspSys->Est_tbl_6800[0].Owner_8;
+    p_Owner = &g_pEspSys->Est_tbl_6800[0].Owner_8;
     v8 = 0xD7;
     do
     {
-      if ( *p_Owner_8 == owner )
-        *p_Owner_8 = 0xD6;
-      p_Owner_8 += 3;
+      if ( *p_Owner == owner )
+        *p_Owner = 0xD6;
+      p_Owner += 3;
       --v8;
     }
     while ( v8 );
-    v9 = &g_pEspSys->Sst_tbl_7214[0].Owner_8;
+    p_Owner2 = &g_pEspSys->Sst_tbl_7214[0].Owner_8;
     v10 = 0xD7;
     do
     {
-      if ( *v9 == owner )
-        *v9 = 0xD6;
-      v9 += 3;
+      if ( *p_Owner2 == owner )
+        *p_Owner2 = 0xD6;
+      p_Owner2 += 3;
       --v10;
     }
     while ( v10 );
-    v11 = &g_pEspSys->Path_tbl_7C28[0].Owner_8;
+    p_Owner3 = &g_pEspSys->Path_tbl_7C28[0].Owner_8;
     v12 = 0xD7;
     do
     {
-      if ( *v11 == owner )
-        *v11 = 0xD6;
-      v11 += 3;
+      if ( *p_Owner3 == owner )
+        *p_Owner3 = 0xD6;
+      p_Owner3 += 3;
       --v12;
     }
     while ( v12 );
-    p_Owner_10 = &g_pEspSys->Efm_tbl_5400[0].Owner_10;
+    p_Owner4 = &g_pEspSys->Efm_tbl_5400[0].Owner_10;
     v14 = 0x100;
     do
     {
-      if ( *p_Owner_10 == owner )
-        *p_Owner_10 = 0xD6;
-      p_Owner_10 += 5;
+      if ( *p_Owner4 == owner )
+        *p_Owner4 = 0xD6;
+      p_Owner4 += 5;
       --v14;
     }
     while ( v14 );
@@ -2182,7 +2177,6 @@ BOOL __cdecl EspDataRelease(uint32_t owner, BOOL bCountCheck, BOOL bErrDisp)
     return 0;
   }
 }
-// 7FD378: using guessed type char *owner_name_tbl[213];
 
 //======================================================================
 // EspRoomInit
@@ -2190,105 +2184,105 @@ BOOL __cdecl EspDataRelease(uint32_t owner, BOOL bCountCheck, BOOL bErrDisp)
 // 1.1.0 FO: 0x001ADEE0 | RVA: 0x001AEAE0 | VA: 0x005AEAE0 | code: same
 // called by: gameRoomInit
 //======================================================================
-void __cdecl EspRoomInit()
+void EspRoomInit()
 {
-  unsigned int v0; // ebx
-  cEspSystem *v1; // esi
-  cEspSystem *v2; // eax
-  cEspSystem *v3; // eax
-  cEspSystem *v4; // edi
-  unsigned __int8 v5; // dl
-  TEX_OWNER *p_Owner_50; // eax
-  int v7; // ecx
-  uint32_t *p_Owner_10; // eax
-  int v9; // ecx
-  uint32_t *p_Owner_8; // eax
-  int v11; // ecx
-  uint32_t *v12; // eax
-  int v13; // ecx
-  uint32_t *v14; // eax
-  int v15; // ecx
-  unsigned __int8 v16; // [esp+13h] [ebp-1h]
+  uint32_t v0;
+  cEspSystem *espSystem;
+  cEspSystem *espSystem2;
+  cEspSystem *espSystem3;
+  cEspSystem *espSystem4;
+  uint8_t v5;
+  TEX_OWNER *p_Owner;
+  int v7;
+  uint32_t *p_Owner2;
+  int v9;
+  uint32_t *p_Owner3;
+  int v11;
+  uint32_t *p_Owner4;
+  int v13;
+  uint32_t *p_Owner5;
+  int v15;
+  uint8_t v16;
 
   EffCrearRoomSeFunc();
   v0 = 0;
   g_pEspSys = (cEspSystem *)mem_alloc(0xC69Cu, 0, 0, 1, 0xDu);
   bzero(g_pEspSys, 0xC69Cu);
-  v1 = g_pEspSys;
+  espSystem = g_pEspSys;
   g_pEspSys->RstAreaState_C5F8 = 0;
-  v2 = g_pEspSys;
+  espSystem2 = g_pEspSys;
   g_pEspSys->Final_col_C628 = (GXColor)0xFFFFFFFF;
-  v2->bSetFinalCol_C624 = 1;
+  espSystem2->bSetFinalCol_C624 = 1;
   g_pEspSys->pDmyEsp_C5F0 = &g_DmyEsp;
   pEffParentWorld = &g_EffParentWorld;
   PSMTXIdentity(g_EffParentWorld.mat_C);
-  v1->EspArray_C5E0 = 0;
-  v1->CoreKindTop_C5F4 = 0x5F;
-  v3 = g_pEspSys;
-  *(_DWORD *)g_pEspSys->Core_kind_bits_C63C = 0;
-  *(_DWORD *)&v3->Core_kind_bits_C63C[4] = 0;
-  *(_DWORD *)&v3->Core_kind_bits_C63C[8] = 0;
-  *(_DWORD *)&v3->Core_kind_bits_C63C[0xC] = 0;
-  *(_DWORD *)&v3->Core_kind_bits_C63C[0x10] = 0;
-  *(_DWORD *)&v3->Core_kind_bits_C63C[0x14] = 0;
-  *(_DWORD *)&v3->Core_kind_bits_C63C[0x18] = 0;
-  *(_DWORD *)&v3->Core_kind_bits_C63C[0x1C] = 0;
+  espSystem->EspArray_C5E0 = 0;
+  espSystem->CoreKindTop_C5F4 = 0x5F;
+  espSystem3 = g_pEspSys;
+  *(uint32_t *)g_pEspSys->Core_kind_bits_C63C = 0;
+  *(uint32_t *)&espSystem3->Core_kind_bits_C63C[4] = 0;
+  *(uint32_t *)&espSystem3->Core_kind_bits_C63C[8] = 0;
+  *(uint32_t *)&espSystem3->Core_kind_bits_C63C[0xC] = 0;
+  *(uint32_t *)&espSystem3->Core_kind_bits_C63C[0x10] = 0;
+  *(uint32_t *)&espSystem3->Core_kind_bits_C63C[0x14] = 0;
+  *(uint32_t *)&espSystem3->Core_kind_bits_C63C[0x18] = 0;
+  *(uint32_t *)&espSystem3->Core_kind_bits_C63C[0x1C] = 0;
   do
   {
-    v4 = g_pEspSys;
+    espSystem4 = g_pEspSys;
     v5 = 1 << (v0 & 7);
     v16 = v5;
-    if ( (v5 & g_pEspSys->Core_kind_bits_C63C[(unsigned __int8)v0 >> 3]) != 0 )
+    if ( (v5 & g_pEspSys->Core_kind_bits_C63C[(uint8_t)v0 >> 3]) != 0 )
     {
       cLog::err_nullsubver(0, 0, "setCoreKindBit() : already bit ON!");
       v5 = v16;
     }
-    v4->Core_kind_bits_C63C[(unsigned __int8)v0++ >> 3] |= v5;
+    espSystem4->Core_kind_bits_C63C[(uint8_t)v0++ >> 3] |= v5;
   }
   while ( v0 < 0x5F );
-  v1->SstSetFlag_C634 = 0xFFFFFFFF;
-  p_Owner_50 = &v1->Esp_tex_tbl_0[0].Owner_50;
+  espSystem->SstSetFlag_C634 = 0xFFFFFFFF;
+  p_Owner = &espSystem->Esp_tex_tbl_0[0].Owner_50;
   v7 = 0x100;
   do
   {
-    *p_Owner_50 = 0xD6;
-    p_Owner_50 += 0x15;
+    *p_Owner = 0xD6;
+    p_Owner += 0x15;
     --v7;
   }
   while ( v7 );
-  p_Owner_10 = &v1->Efm_tbl_5400[0].Owner_10;
+  p_Owner2 = &espSystem->Efm_tbl_5400[0].Owner_10;
   v9 = 0x100;
   do
   {
-    *p_Owner_10 = 0xD6;
-    p_Owner_10 += 5;
+    *p_Owner2 = 0xD6;
+    p_Owner2 += 5;
     --v9;
   }
   while ( v9 );
-  p_Owner_8 = &v1->Est_tbl_6800[0].Owner_8;
+  p_Owner3 = &espSystem->Est_tbl_6800[0].Owner_8;
   v11 = 0xD7;
   do
   {
-    *p_Owner_8 = 0xD6;
-    p_Owner_8 += 3;
+    *p_Owner3 = 0xD6;
+    p_Owner3 += 3;
     --v11;
   }
   while ( v11 );
-  v12 = &v1->Sst_tbl_7214[0].Owner_8;
+  p_Owner4 = &espSystem->Sst_tbl_7214[0].Owner_8;
   v13 = 0xD7;
   do
   {
-    *v12 = 0xD6;
-    v12 += 3;
+    *p_Owner4 = 0xD6;
+    p_Owner4 += 3;
     --v13;
   }
   while ( v13 );
-  v14 = &v1->Path_tbl_7C28[0].Owner_8;
+  p_Owner5 = &espSystem->Path_tbl_7C28[0].Owner_8;
   v15 = 0xD7;
   do
   {
-    *v14 = 0xD6;
-    v14 += 3;
+    *p_Owner5 = 0xD6;
+    p_Owner5 += 3;
     --v15;
   }
   while ( v15 );
@@ -2309,8 +2303,6 @@ void dynInit_flt_857000_plusPi_6FCB50()
 {
   flt_857000 = flt_7FD6D0 + 3.141592741012573;
 }
-// 7FD6D0: using guessed type float flt_7FD6D0;
-// 857000: using guessed type float flt_857000;
 
 //======================================================================
 // g_DmyEsp_initializer

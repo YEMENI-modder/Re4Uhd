@@ -10,28 +10,28 @@
 // 1.1.0 FO: 0x005779D0 | RVA: 0x005785D0 | VA: 0x009785D0 | code: same
 // called by: Snd_stop_voice_work
 //======================================================================
-int __cdecl Snd_axv_work_note_off(SND_AXV *a1, int a2)
+int Snd_axv_work_note_off(SND_AXV *sndAxv, int a2)
 {
-  __int16 v2; // dx
+  int16_t v2;
 
-  v2 = -a1->adsr_vol;
-  a1->adsr_rel = a2;
-  a1->adsr_end = 0;
-  a1->adsr_spd = 0;
+  v2 = -sndAxv->adsr_vol;
+  sndAxv->adsr_rel = a2;
+  sndAxv->adsr_end = 0;
+  sndAxv->adsr_spd = 0;
   if ( a2 )
-    a1->adsr_spd = v2 / a2;
-  if ( !a1->adsr_spd )
+    sndAxv->adsr_spd = v2 / a2;
+  if ( !sndAxv->adsr_spd )
   {
     if ( v2 <= 0 )
-      a1->adsr_spd = 0xFFFF;
+      sndAxv->adsr_spd = 0xFFFF;
     else
-      a1->adsr_spd = 1;
+      sndAxv->adsr_spd = 1;
   }
-  a1->adsr_ctr = 0;
-  a1->be_flag = 0;
-  a1->snd_id = 0;
-  a1->field_C = 0;
-  return XAudio2_XACTCUE_Destroy_0(a1->xact_cue_no_0);
+  sndAxv->adsr_ctr = 0;
+  sndAxv->be_flag = 0;
+  sndAxv->snd_id = 0;
+  sndAxv->field_C = 0;
+  return XAudio2_XACTCUE_Destroy_0(sndAxv->xact_cue_no_0);
 }
 
 //======================================================================
@@ -41,27 +41,27 @@ int __cdecl Snd_axv_work_note_off(SND_AXV *a1, int a2)
 // GameCube name: Snd_axv_work_note_off
 // called by: se_ctrl_fade_out
 //======================================================================
-void __cdecl Snd_axv_work_note_off_0(SND_AXV *a1, int a2)
+void Snd_axv_work_note_off_0(SND_AXV *sndAxv, int a2)
 {
-  __int16 v2; // si
-  int v3; // eax
-  uint16_t be_flag; // dx
+  int16_t v2;
+  int v3;
+  uint16_t be_flag;
 
-  v2 = -a1->adsr_vol;
-  a1->adsr_end = 0;
+  v2 = -sndAxv->adsr_vol;
+  sndAxv->adsr_end = 0;
   v3 = v2 / a2;
-  a1->adsr_rel = a2;
-  a1->adsr_spd = v3;
-  if ( !(_WORD)v3 )
+  sndAxv->adsr_rel = a2;
+  sndAxv->adsr_spd = v3;
+  if ( !(uint16_t)v3 )
   {
     if ( v2 <= 0 )
-      a1->adsr_spd = 0xFFFF;
+      sndAxv->adsr_spd = 0xFFFF;
     else
-      a1->adsr_spd = 1;
+      sndAxv->adsr_spd = 1;
   }
-  be_flag = a1->be_flag;
-  a1->adsr_ctr = 0;
-  a1->be_flag = be_flag & 0xFFF1 | 4;
+  be_flag = sndAxv->be_flag;
+  sndAxv->adsr_ctr = 0;
+  sndAxv->be_flag = be_flag & 0xFFF1 | 4;
 }
 
 //======================================================================
@@ -71,9 +71,9 @@ void __cdecl Snd_axv_work_note_off_0(SND_AXV *a1, int a2)
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-BOOL __cdecl Snd_isStereo2AndSrdType_577300(SND_AXV *a1)
+BOOL Snd_isStereo2AndSrdType_577300(SND_AXV *sndAxv)
 {
-  return Snd_get_sound_mode() == 2 && a1->srd_type;
+  return Snd_get_sound_mode() == 2 && sndAxv->srd_type;
 }
 
 //======================================================================
@@ -82,22 +82,22 @@ BOOL __cdecl Snd_isStereo2AndSrdType_577300(SND_AXV *a1)
 // 1.1.0 FO: 0x00577B10 | RVA: 0x00578710 | VA: 0x00978710 | code: same
 // called by: iss_ax_set_vol
 //======================================================================
-void __cdecl Snd_axv_work_choice_now_vol(SND_AXV *a1)
+void Snd_axv_work_choice_now_vol(SND_AXV *sndAxv)
 {
-  if ( Snd_get_sound_mode() == 2 && a1->srd_type )
+  if ( Snd_get_sound_mode() == 2 && sndAxv->srd_type )
   {
-    if ( (a1->be_flag & 0x10) != 0 )
-      a1->now_vol = a1->vd_srd_vol;
+    if ( (sndAxv->be_flag & 0x10) != 0 )
+      sndAxv->now_vol = sndAxv->vd_srd_vol;
     else
-      a1->now_vol = a1->srd_vol;
+      sndAxv->now_vol = sndAxv->srd_vol;
   }
-  else if ( (a1->be_flag & 0x10) != 0 )
+  else if ( (sndAxv->be_flag & 0x10) != 0 )
   {
-    a1->now_vol = a1->vd_ste_vol;
+    sndAxv->now_vol = sndAxv->vd_ste_vol;
   }
   else
   {
-    a1->now_vol = a1->ste_vol;
+    sndAxv->now_vol = sndAxv->ste_vol;
   }
 }
 
@@ -107,15 +107,15 @@ void __cdecl Snd_axv_work_choice_now_vol(SND_AXV *a1)
 // 1.1.0 FO: 0x00577B70 | RVA: 0x00578770 | VA: 0x00978770 | code: same
 // called by: iss_ax_set_vol, se_ctrl_vdown_on
 //======================================================================
-__int16 __cdecl Snd_axv_work_calc_vdown_vol(SND_AXV *a1)
+int16_t Snd_axv_work_calc_vdown_vol(SND_AXV *sndAxv)
 {
-  int sv_srd_vol; // esi
-  __int16 result; // ax
+  int sv_srd_vol;
+  int16_t result;
 
-  sv_srd_vol = a1->sv_srd_vol;
-  a1->vd_ste_vol = Snd_ctrl_work.vdown_value_2A * (a1->sv_ste_vol / 0x7F);
+  sv_srd_vol = sndAxv->sv_srd_vol;
+  sndAxv->vd_ste_vol = Snd_ctrl_work.vdown_value_2A * (sndAxv->sv_ste_vol / 0x7F);
   result = Snd_ctrl_work.vdown_value_2A * (sv_srd_vol / 0x7F);
-  a1->vd_srd_vol = result;
+  sndAxv->vd_srd_vol = result;
   return result;
 }
 
@@ -125,17 +125,17 @@ __int16 __cdecl Snd_axv_work_calc_vdown_vol(SND_AXV *a1)
 // 1.1.0 FO: 0x00577BE0 | RVA: 0x005787E0 | VA: 0x009787E0 | code: same
 // called by: iss_ax_set_vol
 //======================================================================
-void __cdecl Snd_axv_work_calc_ax_vol(SND_AXV *a1)
+void Snd_axv_work_calc_ax_vol(SND_AXV *sndAxv)
 {
-  __int16 v1; // ax
+  int16_t v1;
 
-  v1 = SHIBYTE(a1->adsr_vol)
-     * ((__int16)(SHIBYTE(a1->now_vol)
-                * ((__int16)(SHIBYTE(Snd_ctrl_work.vol_iss_se_46) * (Snd_ctrl_work.vol_mas_se_42 / 0x7F))
+  v1 = SHIBYTE(sndAxv->adsr_vol)
+     * ((int16_t)(SHIBYTE(sndAxv->now_vol)
+                * ((int16_t)(SHIBYTE(Snd_ctrl_work.vol_iss_se_46) * (Snd_ctrl_work.vol_mas_se_42 / 0x7F))
                  / 0x7F))
       / 0x7F);
-  a1->out_vol = v1;
-  a1->ax_vol = Snd_vol_syn_to_ax(v1 >> 8);
+  sndAxv->out_vol = v1;
+  sndAxv->ax_vol = Snd_vol_syn_to_ax(v1 >> 8);
 }
 
 //======================================================================
@@ -144,12 +144,12 @@ void __cdecl Snd_axv_work_calc_ax_vol(SND_AXV *a1)
 // 1.1.0 FO: 0x00577C90 | RVA: 0x00578890 | VA: 0x00978890 | code: same
 // called by: iss_ax_set_pan, iss_new_voice_work
 //======================================================================
-void __cdecl Snd_axv_work_choice_out_span(SND_AXV *a1)
+void Snd_axv_work_choice_out_span(SND_AXV *sndAxv)
 {
-  if ( Snd_get_sound_mode() == 2 && a1->srd_type )
-    a1->out_span = a1->srd_span;
+  if ( Snd_get_sound_mode() == 2 && sndAxv->srd_type )
+    sndAxv->out_span = sndAxv->srd_span;
   else
-    a1->out_span = 0x7F;
+    sndAxv->out_span = 0x7F;
 }
 
 //======================================================================
@@ -157,47 +157,48 @@ void __cdecl Snd_axv_work_choice_out_span(SND_AXV *a1)
 // FO: 0x005768E0 | RVA: 0x005774E0 | VA: 0x009774E0 | address: VERIFIED
 // 1.1.0 FO: 0x00577CC0 | RVA: 0x005788C0 | VA: 0x009788C0 | code: same
 // called by: Snd_axv_work_control
+// call: void __usercall axv_work_adsr(SND_AXV *a1@<esi>)
 //======================================================================
-void __usercall axv_work_adsr(SND_AXV *a1@<esi>)
+void axv_work_adsr(SND_AXV *sndAxv)
 {
-  unsigned int State; // eax
-  __int16 adsr_vol; // dx
-  __int16 adsr_end; // di
-  uint16_t be_flag; // ax
-  __int16 adsr_spd; // cx
-  int v6; // eax
+  uint32_t State;
+  int16_t adsr_vol;
+  int16_t adsr_end;
+  uint16_t be_flag;
+  int16_t adsr_spd;
+  int v6;
 
-  if ( (a1->be_flag & 6) != 0 )
+  if ( (sndAxv->be_flag & 6) != 0 )
   {
-    State = XAudio2_XACTCUE_GetState(a1->xact_cue_no_0);
+    State = XAudio2_XACTCUE_GetState(sndAxv->xact_cue_no_0);
     if ( (State & 0x20) == 0 && State != 0xFFFFFFFF )
     {
-      adsr_vol = a1->adsr_vol;
-      adsr_end = a1->adsr_end;
+      adsr_vol = sndAxv->adsr_vol;
+      adsr_end = sndAxv->adsr_end;
       if ( adsr_vol == adsr_end )
       {
-        be_flag = a1->be_flag;
+        be_flag = sndAxv->be_flag;
         if ( (be_flag & 2) != 0 )
-          a1->be_flag = be_flag & 0xFFFD;
+          sndAxv->be_flag = be_flag & 0xFFFD;
         else
-          XAudio2_XACTCUE_Destroy_0(a1->xact_cue_no_0);
+          XAudio2_XACTCUE_Destroy_0(sndAxv->xact_cue_no_0);
         return;
       }
-      adsr_spd = a1->adsr_spd;
+      adsr_spd = sndAxv->adsr_spd;
       v6 = adsr_vol + adsr_spd;
       if ( adsr_spd <= 0 )
       {
         if ( v6 < adsr_end )
 LABEL_12:
-          LOWORD(v6) = a1->adsr_end;
+          LOWORD(v6) = sndAxv->adsr_end;
       }
       else if ( v6 > adsr_end )
       {
         goto LABEL_12;
       }
-      a1->adsr_vol = v6;
-      ++a1->adsr_ctr;
-      a1->update |= 1u;
+      sndAxv->adsr_vol = v6;
+      ++sndAxv->adsr_ctr;
+      sndAxv->update |= 1u;
     }
   }
 }
@@ -207,62 +208,63 @@ LABEL_12:
 // FO: 0x00576980 | RVA: 0x00577580 | VA: 0x00977580 | address: VERIFIED
 // 1.1.0 FO: 0x00577D60 | RVA: 0x00578960 | VA: 0x00978960 | code: same
 // called by: axv_work_update
+// call: void __usercall axv_work_update_vol_pan(SND_AXV *a1@<esi>)
 //======================================================================
-void __usercall axv_work_update_vol_pan(SND_AXV *a1@<esi>)
+void axv_work_update_vol_pan(SND_AXV *sndAxv)
 {
-  __int16 vd_srd_vol; // ax
-  __int16 v2; // ax
-  unsigned int State; // eax
-  float out_pan; // [esp+0h] [ebp-Ch]
-  float ax_vol; // [esp+4h] [ebp-8h]
-  float out_span; // [esp+4h] [ebp-8h]
+  int16_t vd_srd_vol;
+  int16_t v2;
+  uint32_t State;
+  float out_pan;
+  float ax_vol;
+  float out_span;
 
-  if ( (a1->update & 1) == 0 )
+  if ( (sndAxv->update & 1) == 0 )
     goto LABEL_14;
-  if ( Snd_get_sound_mode() == 2 && a1->srd_type )
+  if ( Snd_get_sound_mode() == 2 && sndAxv->srd_type )
   {
-    if ( (a1->be_flag & 0x10) != 0 )
+    if ( (sndAxv->be_flag & 0x10) != 0 )
     {
-      vd_srd_vol = a1->vd_srd_vol;
+      vd_srd_vol = sndAxv->vd_srd_vol;
 LABEL_10:
-      a1->now_vol = vd_srd_vol;
+      sndAxv->now_vol = vd_srd_vol;
       goto LABEL_11;
     }
-    a1->now_vol = a1->srd_vol;
+    sndAxv->now_vol = sndAxv->srd_vol;
   }
   else
   {
-    if ( (a1->be_flag & 0x10) == 0 )
+    if ( (sndAxv->be_flag & 0x10) == 0 )
     {
-      vd_srd_vol = a1->ste_vol;
+      vd_srd_vol = sndAxv->ste_vol;
       goto LABEL_10;
     }
-    a1->now_vol = a1->vd_ste_vol;
+    sndAxv->now_vol = sndAxv->vd_ste_vol;
   }
 LABEL_11:
-  v2 = SHIBYTE(a1->adsr_vol)
-     * ((__int16)(SHIBYTE(a1->now_vol)
-                * ((__int16)(SHIBYTE(Snd_ctrl_work.vol_iss_se_46) * (Snd_ctrl_work.vol_mas_se_42 / 0x7F))
+  v2 = SHIBYTE(sndAxv->adsr_vol)
+     * ((int16_t)(SHIBYTE(sndAxv->now_vol)
+                * ((int16_t)(SHIBYTE(Snd_ctrl_work.vol_iss_se_46) * (Snd_ctrl_work.vol_mas_se_42 / 0x7F))
                  / 0x7F))
       / 0x7F);
-  a1->out_vol = v2;
-  a1->ax_vol = Snd_vol_syn_to_ax(v2 >> 8);
-  State = XAudio2_XACTCUE_GetState(a1->xact_cue_no_0);
+  sndAxv->out_vol = v2;
+  sndAxv->ax_vol = Snd_vol_syn_to_ax(v2 >> 8);
+  State = XAudio2_XACTCUE_GetState(sndAxv->xact_cue_no_0);
   if ( (State & 0x20) == 0 && State != 0xFFFFFFFF )
   {
-    ax_vol = (float)a1->ax_vol;
-    SYNSetMasterVolume(a1->xact_cue_no_0, a1->xact_snd_id_mb_14, ax_vol);
+    ax_vol = (float)sndAxv->ax_vol;
+    SYNSetMasterVolume(sndAxv->xact_cue_no_0, sndAxv->xact_snd_id_mb_14, ax_vol);
   }
 LABEL_14:
-  if ( (a1->update & 2) != 0 )
+  if ( (sndAxv->update & 2) != 0 )
   {
-    if ( Snd_get_sound_mode() == 2 && a1->srd_type )
-      a1->out_span = a1->srd_span;
+    if ( Snd_get_sound_mode() == 2 && sndAxv->srd_type )
+      sndAxv->out_span = sndAxv->srd_span;
     else
-      a1->out_span = 0x7F;
-    out_span = (float)a1->out_span;
-    out_pan = (float)a1->out_pan;
-    X3DAudio_UpdatePan_mb((int)a1, a1->xact_cue_no_0, a1->xact_snd_id_mb_14, out_pan, out_span);
+      sndAxv->out_span = 0x7F;
+    out_span = (float)sndAxv->out_span;
+    out_pan = (float)sndAxv->out_pan;
+    X3DAudio_UpdatePan_mb((int)sndAxv, sndAxv->xact_cue_no_0, sndAxv->xact_snd_id_mb_14, out_pan, out_span);
   }
 }
 
@@ -271,13 +273,14 @@ LABEL_14:
 // FO: 0x00576B10 | RVA: 0x00577710 | VA: 0x00977710 | address: VERIFIED
 // 1.1.0 FO: 0x00577EF0 | RVA: 0x00578AF0 | VA: 0x00978AF0 | code: same
 // called by: nobody found
+// call: void __usercall axv_work_update_aux(SND_AXV *a1@<esi>)
 //======================================================================
-void __usercall axv_work_update_aux(SND_AXV *a1@<esi>)
+void axv_work_update_aux(SND_AXV *sndAxv)
 {
-  if ( (a1->update & 4) != 0 )
-    a1->ax_aux_a = Snd_vol_syn_to_ax(a1->out_aux_a);
-  if ( (a1->update & 8) != 0 )
-    a1->ax_aux_b = Snd_vol_syn_to_ax(a1->out_aux_b);
+  if ( (sndAxv->update & 4) != 0 )
+    sndAxv->ax_aux_a = Snd_vol_syn_to_ax(sndAxv->out_aux_a);
+  if ( (sndAxv->update & 8) != 0 )
+    sndAxv->ax_aux_b = Snd_vol_syn_to_ax(sndAxv->out_aux_b);
 }
 
 //======================================================================
@@ -285,33 +288,34 @@ void __usercall axv_work_update_aux(SND_AXV *a1@<esi>)
 // FO: 0x00576B50 | RVA: 0x00577750 | VA: 0x00977750 | address: VERIFIED
 // 1.1.0 FO: 0x00577F30 | RVA: 0x00578B30 | VA: 0x00978B30 | code: same
 // called by: nobody found
+// call: int __usercall axv_work_update_lpf@<eax>(SND_AXV *a1@<esi>)
 //======================================================================
-int __usercall axv_work_update_lpf@<eax>(SND_AXV *a1@<esi>)
+int axv_work_update_lpf(SND_AXV *sndAxv)
 {
-  int result; // eax
+  int result;
 
-  if ( (a1->update & 0x10) != 0 && a1->lpf_flag )
-    result = AXSetVoiceLpf_nullsub(a1->xact_cue_no_0, LOWORD(a1->xact_snd_id_mb_14), a1->lpf_freq);
-  if ( (a1->update & 0x20) != 0 )
-    return AXSetVoiceLpf_nullsub(a1->xact_cue_no_0, LOWORD(a1->xact_snd_id_mb_14), a1->lpf_freq);
+  if ( (sndAxv->update & 0x10) != 0 && sndAxv->lpf_flag )
+    result = AXSetVoiceLpf_nullsub(sndAxv->xact_cue_no_0, LOWORD(sndAxv->xact_snd_id_mb_14), sndAxv->lpf_freq);
+  if ( (sndAxv->update & 0x20) != 0 )
+    return AXSetVoiceLpf_nullsub(sndAxv->xact_cue_no_0, LOWORD(sndAxv->xact_snd_id_mb_14), sndAxv->lpf_freq);
   return result;
 }
-// 70F4: using guessed type int __cdecl j_AXSetVoiceLpf_nullsub(_DWORD, _DWORD, _DWORD);
 
 //======================================================================
 // axv_work_update_pitch
 // FO: 0x00576BB0 | RVA: 0x005777B0 | VA: 0x009777B0 | address: VERIFIED
 // 1.1.0 FO: 0x00577F90 | RVA: 0x00578B90 | VA: 0x00978B90 | code: same
 // called by: axv_work_update
+// call: void __usercall axv_work_update_pitch(SND_AXV *a1@<esi>)
 //======================================================================
-void __usercall axv_work_update_pitch(SND_AXV *a1@<esi>)
+void axv_work_update_pitch(SND_AXV *sndAxv)
 {
-  float v1; // [esp+8h] [ebp-4h]
+  float powRet;
 
-  if ( (a1->update & 0x40) != 0 )
+  if ( (sndAxv->update & 0x40) != 0 )
   {
-    v1 = pow(2.0, (double)a1->out_pitch / 1200.0);
-    if ( (unsigned int)(__int64)(v1 * a1->sample_rate / 32000.0 * 65536.0) > 0x40000 )
+    powRet = pow(2.0, (double)sndAxv->out_pitch / 1200.0);
+    if ( (uint32_t)(int64_t)(powRet * sndAxv->sample_rate / 32000.0 * 65536.0) > 0x40000 )
       OSReport("SND Sample Rate Over.\n");
   }
 }
@@ -321,20 +325,21 @@ void __usercall axv_work_update_pitch(SND_AXV *a1@<esi>)
 // FO: 0x00576C40 | RVA: 0x00577840 | VA: 0x00977840 | address: VERIFIED
 // 1.1.0 FO: 0x00578020 | RVA: 0x00578C20 | VA: 0x00978C20 | code: same
 // called by: nobody found
+// call: void __usercall axv_close_ck_main(SND_AXV *a1@<esi>)
 //======================================================================
-void __usercall axv_close_ck_main(SND_AXV *a1@<esi>)
+void axv_close_ck_main(SND_AXV *sndAxv)
 {
-  unsigned int State; // eax
+  uint32_t State;
 
-  if ( (a1->be_flag & 8) == 0 )
+  if ( (sndAxv->be_flag & 8) == 0 )
   {
-    State = XAudio2_XACTCUE_GetState(a1->xact_cue_no_0);
+    State = XAudio2_XACTCUE_GetState(sndAxv->xact_cue_no_0);
     if ( (State & 0x20) != 0 || State == 0xFFFFFFFF )
     {
-      XAudio2_XACTCUE_Destroy_0(a1->xact_cue_no_0);
-      a1->field_C = 0;
-      a1->be_flag = 0;
-      a1->voice_adrs_mb = 0;
+      XAudio2_XACTCUE_Destroy_0(sndAxv->xact_cue_no_0);
+      sndAxv->field_C = 0;
+      sndAxv->be_flag = 0;
+      sndAxv->voice_adrs_mb = 0;
     }
   }
 }
@@ -347,11 +352,11 @@ void __usercall axv_close_ck_main(SND_AXV *a1@<esi>)
 //======================================================================
 uint32_t Snd_axv_work_close_check()
 {
-  int i; // edi
-  SND_AXV *mb; // esi
-  uint16_t be_flag; // ax
-  unsigned int State; // eax
-  uint32_t result; // eax
+  int i;
+  SND_AXV *mb;
+  uint16_t be_flag;
+  uint32_t State;
+  uint32_t result;
 
   for ( i = 0; i < 0x40; ++i )
   {
@@ -383,38 +388,38 @@ uint32_t Snd_axv_work_close_check()
 // FO: 0x00576D10 | RVA: 0x00577910 | VA: 0x00977910 | address: VERIFIED
 // 1.1.0 FO: 0x005780F0 | RVA: 0x00578CF0 | VA: 0x00978CF0 | code: same
 // called by: Snd_axv_work_control
+// call: int __usercall axv_work_update@<eax>(SND_AXV *a1@<eax>)
 //======================================================================
-int __usercall axv_work_update@<eax>(SND_AXV *a1@<eax>)
+int axv_work_update(SND_AXV *sndAxv)
 {
-  int v2; // eax
-  uint32_t xact_cue_no_0; // [esp-Ch] [ebp-10h]
+  int sndVolSynToAxRet;
+  uint32_t xact_cue_no;
 
-  if ( (a1->update & 0x100) != 0 )
+  if ( (sndAxv->update & 0x100) != 0 )
   {
-    v2 = Snd_vol_syn_to_ax(0);
-    xact_cue_no_0 = a1->xact_cue_no_0;
-    a1->ax_vol = v2;
-    axv_work_pause_mb(xact_cue_no_0, 1);
+    sndVolSynToAxRet = Snd_vol_syn_to_ax(0);
+    xact_cue_no = sndAxv->xact_cue_no_0;
+    sndAxv->ax_vol = sndVolSynToAxRet;
+    axv_work_pause_mb(xact_cue_no, 1);
   }
-  if ( (a1->update & 0x200) != 0 )
+  if ( (sndAxv->update & 0x200) != 0 )
   {
-    axv_work_pause_mb(a1->xact_cue_no_0, 0);
-    a1->update |= 1u;
+    axv_work_pause_mb(sndAxv->xact_cue_no_0, 0);
+    sndAxv->update |= 1u;
   }
-  axv_work_update_vol_pan(a1);
-  if ( (a1->update & 4) != 0 )
-    a1->ax_aux_a = Snd_vol_syn_to_ax(a1->out_aux_a);
-  if ( (a1->update & 8) != 0 )
-    a1->ax_aux_b = Snd_vol_syn_to_ax(a1->out_aux_b);
-  if ( (a1->update & 0x10) != 0 && a1->lpf_flag )
-    AXSetVoiceLpf_nullsub(a1->xact_cue_no_0, LOWORD(a1->xact_snd_id_mb_14), a1->lpf_freq);
-  if ( (a1->update & 0x20) != 0 )
-    AXSetVoiceLpf_nullsub(a1->xact_cue_no_0, LOWORD(a1->xact_snd_id_mb_14), a1->lpf_freq);
-  axv_work_update_pitch(a1);
-  a1->update = 0;
+  axv_work_update_vol_pan(sndAxv);
+  if ( (sndAxv->update & 4) != 0 )
+    sndAxv->ax_aux_a = Snd_vol_syn_to_ax(sndAxv->out_aux_a);
+  if ( (sndAxv->update & 8) != 0 )
+    sndAxv->ax_aux_b = Snd_vol_syn_to_ax(sndAxv->out_aux_b);
+  if ( (sndAxv->update & 0x10) != 0 && sndAxv->lpf_flag )
+    AXSetVoiceLpf_nullsub(sndAxv->xact_cue_no_0, LOWORD(sndAxv->xact_snd_id_mb_14), sndAxv->lpf_freq);
+  if ( (sndAxv->update & 0x20) != 0 )
+    AXSetVoiceLpf_nullsub(sndAxv->xact_cue_no_0, LOWORD(sndAxv->xact_snd_id_mb_14), sndAxv->lpf_freq);
+  axv_work_update_pitch(sndAxv);
+  sndAxv->update = 0;
   return 0;
 }
-// 70F4: using guessed type int __cdecl j_AXSetVoiceLpf_nullsub(_DWORD, _DWORD, _DWORD);
 
 //======================================================================
 // Snd_axv_work_control
@@ -422,10 +427,10 @@ int __usercall axv_work_update@<eax>(SND_AXV *a1@<eax>)
 // 1.1.0 FO: 0x005781F0 | RVA: 0x00578DF0 | VA: 0x00978DF0 | code: same
 // called by: Snd_iss_manager
 //======================================================================
-void __cdecl Snd_axv_work_control()
+void Snd_axv_work_control()
 {
-  int i; // edi
-  SND_AXV *mb; // esi
+  int i;
+  SND_AXV *mb;
 
   for ( i = 0; i < 0x40; ++i )
   {
@@ -443,16 +448,17 @@ void __cdecl Snd_axv_work_control()
 // FO: 0x00576E50 | RVA: 0x00577A50 | VA: 0x00977A50 | address: VERIFIED
 // 1.1.0 FO: 0x00578230 | RVA: 0x00578E30 | VA: 0x00978E30 | code: same
 // called by: nobody found
+// call: char __usercall noxref_578E30@<al>(int a1@<esi>)
 //======================================================================
-char __usercall noxref_578E30@<al>(int a1@<esi>)
+char noxref_578E30(int a1)
 {
-  char result; // al
+  char result;
 
   if ( Snd_get_sound_mode() != 2 )
-    return *(_BYTE *)(a1 + 4);
-  result = *(_BYTE *)(a1 + 0xF);
+    return *(uint8_t *)(a1 + 4);
+  result = *(uint8_t *)(a1 + 0xF);
   if ( result < 0 )
-    return *(_BYTE *)(a1 + 4);
+    return *(uint8_t *)(a1 + 4);
   return result;
 }
 
@@ -461,8 +467,9 @@ char __usercall noxref_578E30@<al>(int a1@<esi>)
 // FO: 0x00576E70 | RVA: 0x00577A70 | VA: 0x00977A70 | address: VERIFIED
 // 1.1.0 FO: 0x00578250 | RVA: 0x00578E50 | VA: 0x00978E50 | code: same
 // called by: nobody found
+// call: uint32_t __usercall noxref_578E50@<eax>(uint32_t *a1@<esi>)
 //======================================================================
-unsigned int __usercall noxref_578E50@<eax>(_DWORD *a1@<esi>)
+uint32_t noxref_578E50(uint32_t *a1)
 {
   memset(a1, 0, 0x5Cu);
   a1[1] = 0xFFFFFFFF;
@@ -478,15 +485,15 @@ unsigned int __usercall noxref_578E50@<eax>(_DWORD *a1@<esi>)
 // name: LIKELY (was unnamed in the original listing)
 // called by: str_player_close
 //======================================================================
-int __cdecl Initialize_Sound_Structure(SND_STR *a1)
+int Initialize_Sound_Structure(SND_STR *sndStr)
 {
-  int result; // eax
+  int result;
 
-  memset(a1, 0, sizeof(SND_STR));
+  memset(sndStr, 0, sizeof(SND_STR));
   result = 0xFFFFFFFF;
-  a1->xact_str_idx_4 = 0xFFFFFFFF;
-  a1->xact_cue_idx_8 = 0xFFFFFFFF;
-  a1->xact_cue_no_0 = 0;
+  sndStr->xact_str_idx_4 = 0xFFFFFFFF;
+  sndStr->xact_cue_idx_8 = 0xFFFFFFFF;
+  sndStr->xact_cue_no_0 = 0;
   return result;
 }
 
@@ -496,24 +503,24 @@ int __cdecl Initialize_Sound_Structure(SND_STR *a1)
 // 1.1.0 FO: 0x005782B0 | RVA: 0x00578EB0 | VA: 0x00978EB0 | code: same
 // called by: SndInit, noxref_56B660
 //======================================================================
-void __cdecl XAudio2_InitXACTCueWork()
+void XAudio2_InitXACTCueWork()
 {
-  uint32_t v0; // edi
-  SND_STR *v1; // esi
+  uint32_t v0;
+  SND_STR *sndStr;
 
   v0 = 0;
-  v1 = Snd_str_cue_work_mb;
+  sndStr = Snd_str_cue_work_mb;
   do
   {
-    memset(v1, 0, sizeof(SND_STR));
-    v1->xact_str_idx_4 = 0xFFFFFFFF;
-    v1->xact_cue_idx_8 = 0xFFFFFFFF;
-    v1->xact_cue_no_0 = 0;
-    v1->field_24 = v0;
-    ++v1;
+    memset(sndStr, 0, sizeof(SND_STR));
+    sndStr->xact_str_idx_4 = 0xFFFFFFFF;
+    sndStr->xact_cue_idx_8 = 0xFFFFFFFF;
+    sndStr->xact_cue_no_0 = 0;
+    sndStr->field_24 = v0;
+    ++sndStr;
     ++v0;
   }
-  while ( (int)v1 < (int)&unk_E7B828 );
+  while ( (int)sndStr < (int)&unk_E7B828 );
 }
 
 //======================================================================
@@ -525,17 +532,17 @@ void __cdecl XAudio2_InitXACTCueWork()
 //======================================================================
 int Snd_str_shutdownCues_577B20()
 {
-  uint32_t *p_FileLength_20; // esi
-  int result; // eax
+  uint32_t *p_FileLength;
+  int result;
 
-  p_FileLength_20 = &g_xact_str_mb[0].FileLength_20;
+  p_FileLength = &g_xact_str_mb[0].FileLength_20;
   do
   {
-    Audio_Control_57B270((int)(p_FileLength_20 - 3));
-    result = Object_Cleanup((int)p_FileLength_20);
-    p_FileLength_20 += 0xC;
+    Audio_Control_57B270((int)(p_FileLength - 3));
+    result = Object_Cleanup((int)p_FileLength);
+    p_FileLength += 0xC;
   }
-  while ( (int)p_FileLength_20 < (int)&Snd_str_cue_work_mb[0].req_flag_18 );
+  while ( (int)p_FileLength < (int)&Snd_str_cue_work_mb[0].req_flag_18 );
   return result;
 }
 
@@ -557,12 +564,12 @@ int FALSE_578F30()
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl Snd_str_loadBank_577B60(DVDFileInfo *a1, IXACT3Engine *a2, int a3)
+int Snd_str_loadBank_577B60(DVDFileInfo *pFileInfo, IXACT3Engine *a2, int a3)
 {
-  IXACT3WaveBank **v4; // [esp+0h] [ebp-4h]
+  IXACT3WaveBank **v4;
 
   CreateStreamingWaveBank(a2, &g_xact_str_mb[a3].Params_0, v4);
-  Sound_LoadSoundBank(a1, &g_xact_str_mb[a3]);
+  Sound_LoadSoundBank(pFileInfo, &g_xact_str_mb[a3]);
   return 0;
 }
 // 578F58: variable 'v4' is possibly undefined

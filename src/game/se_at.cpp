@@ -14,15 +14,15 @@ float flt_86CC30; // weak | EXE VA 0x00C693A0 (1.1.0: 0x00C6CC30) VERIFIED
 // 1.1.0 FO: 0x002C6430 | RVA: 0x002C7030 | VA: 0x006C7030 | code: same
 // called by: gameRoomInit
 //======================================================================
-void __cdecl SeAtInit()
+void SeAtInit()
 {
-  uint8_t *DataExt; // eax
+  uint8_t *DataExt;
 
   DataExt = GetDataExt(pG->pRoom_40, "ESE", 0);
   Snd.pSeAtHeader_84 = (SE_AT_HEADER *)DataExt;
   if ( DataExt )
   {
-    if ( *((_WORD *)DataExt + 2) == 0x100 )
+    if ( *((uint16_t *)DataExt + 2) == 0x100 )
     {
       Snd.pSeAtData_88 = (SE_AT_DATA *)(DataExt + 0x10);
     }
@@ -41,15 +41,15 @@ void __cdecl SeAtInit()
 // 1.1.0 FO: 0x002C64B0 | RVA: 0x002C70B0 | VA: 0x006C70B0 | code: same
 // called by: SndWatcher
 //======================================================================
-void __cdecl SeAtCheck()
+void SeAtCheck()
 {
-  int v0; // ebx
-  SE_AT_DATA *v1; // esi
-  Vec *p_pos_4; // eax
-  int16_t call_num_1E; // ax
-  uint16_t interval_18; // ax
-  int v5; // [esp+0h] [ebp-8h]
-  unsigned __int16 v6; // [esp+6h] [ebp-2h] BYREF
+  int v0;
+  SE_AT_DATA *p_pSeAtData;
+  Vec *p_pos;
+  int16_t call_num;
+  uint16_t interval;
+  int v5;
+  uint16_t v6;
 
   if ( (pG->Flags_STOP_0_170 & SPF_SE) == 0 && pG->Rno0_20 == 3 )
   {
@@ -63,52 +63,52 @@ void __cdecl SeAtCheck()
         {
           do
           {
-            v1 = &Snd.pSeAtData_88[v0];
-            if ( (Snd.pSeAtData_88[v0].be_flg_C & 1) != 0 && v1->call_num_1E >= 0 )
+            p_pSeAtData = &Snd.pSeAtData_88[v0];
+            if ( (Snd.pSeAtData_88[v0].be_flg_C & 1) != 0 && p_pSeAtData->call_num_1E >= 0 )
             {
-              if ( FixedFrame::operator==(&v1->delay_1A, 0) )
+              if ( FixedFrame::operator==(&p_pSeAtData->delay_1A, 0) )
               {
-                if ( FixedFrame::operator==(&v1->ctr_1C, 0) )
+                if ( FixedFrame::operator==(&p_pSeAtData->ctr_1C, 0) )
                 {
-                  if ( (v1->flag_E & 1) != 0 )
-                    p_pos_4 = 0;
+                  if ( (p_pSeAtData->flag_E & 1) != 0 )
+                    p_pos = 0;
                   else
-                    p_pos_4 = &v1->pos_4;
-                  if ( SndCall(v1->blk_10, v1->call_no_14, p_pos_4, 0, 0, 0) )
+                    p_pos = &p_pSeAtData->pos_4;
+                  if ( SndCall(p_pSeAtData->blk_10, p_pSeAtData->call_no_14, p_pos, 0, 0, 0) )
                   {
-                    call_num_1E = v1->call_num_1E;
-                    if ( call_num_1E == 1 )
+                    call_num = p_pSeAtData->call_num_1E;
+                    if ( call_num == 1 )
                     {
-                      v1->call_num_1E = 0xFFFF;
+                      p_pSeAtData->call_num_1E = 0xFFFF;
                     }
                     else
                     {
-                      if ( call_num_1E )
-                        v1->call_num_1E = call_num_1E - 1;
-                      interval_18 = v1->interval_18;
-                      if ( interval_18 )
+                      if ( call_num )
+                        p_pSeAtData->call_num_1E = call_num - 1;
+                      interval = p_pSeAtData->interval_18;
+                      if ( interval )
                       {
-                        v1->ctr_1C = interval_18 << 6;
+                        p_pSeAtData->ctr_1C = interval << 6;
                       }
-                      else if ( v1->rnd_interval_22 )
+                      else if ( p_pSeAtData->rnd_interval_22 )
                       {
-                        v1->ctr_1C = (v1->rnd_base_20 + Rnd() % (int)v1->rnd_interval_22) << 6;
+                        p_pSeAtData->ctr_1C = (p_pSeAtData->rnd_base_20 + Rnd() % (int)p_pSeAtData->rnd_interval_22) << 6;
                       }
                       else
                       {
-                        v1->ctr_1C = (v1->rnd_base_20 + Rnd()) << 6;
+                        p_pSeAtData->ctr_1C = (p_pSeAtData->rnd_base_20 + Rnd()) << 6;
                       }
                     }
                   }
                 }
                 else
                 {
-                  FixedFrame::operator--(&v1->ctr_1C, &v6, 0);
+                  FixedFrame::operator--(&p_pSeAtData->ctr_1C, &v6, 0);
                 }
               }
               else
               {
-                FixedFrame::operator--(&v1->delay_1A, &v6, 0);
+                FixedFrame::operator--(&p_pSeAtData->delay_1A, &v6, 0);
               }
             }
             ++v0;
@@ -127,10 +127,10 @@ void __cdecl SeAtCheck()
 // 1.1.0 FO: 0x002C6680 | RVA: 0x002C7280 | VA: 0x006C7280 | code: same
 // called by: SeAtSetOnOff, SeAtSndCall, r221_moveElevator, r221_operateElevator
 //======================================================================
-SE_AT_DATA *__cdecl GetSeAtPtr(uint32_t no)
+SE_AT_DATA *GetSeAtPtr(uint32_t no)
 {
-  SE_AT_DATA *result; // eax
-  uint8_t *i; // ecx
+  SE_AT_DATA *result;
+  uint8_t *i;
 
   result = 0;
   if ( Snd.pSeAtHeader_84 )
@@ -140,10 +140,10 @@ SE_AT_DATA *__cdecl GetSeAtPtr(uint32_t no)
       for ( i = &Snd.pSeAtData_88->at_no_D; *i != no; i += 0x2C )
       {
         result = (SE_AT_DATA *)((char *)result + 1);
-        if ( (unsigned int)result >= Snd.pSeAtHeader_84->num_6 )
+        if ( (uint32_t)result >= Snd.pSeAtHeader_84->num_6 )
           return 0;
       }
-      return &Snd.pSeAtData_88[(_DWORD)result];
+      return &Snd.pSeAtData_88[(uint32_t)result];
     }
     else
     {
@@ -159,9 +159,9 @@ SE_AT_DATA *__cdecl GetSeAtPtr(uint32_t no)
 // 1.1.0 FO: 0x002C66E0 | RVA: 0x002C72E0 | VA: 0x006C72E0 | code: same
 // called by: R10cInit, R330EventS00End, r217_Puzzle, r221_breakDoor229, r241_breakDoor229_mb
 //======================================================================
-uint32_t __cdecl SeAtSndCall(uint32_t no)
+uint32_t SeAtSndCall(uint32_t no)
 {
-  SE_AT_DATA *SeAtPtr; // eax
+  SE_AT_DATA *SeAtPtr;
 
   SeAtPtr = GetSeAtPtr(no);
   if ( SeAtPtr )
@@ -184,11 +184,11 @@ uint32_t __cdecl SeAtSndCall(uint32_t no)
 // 1.1.0 FO: 0x002C6760 | RVA: 0x002C7360 | VA: 0x006C7360 | code: same
 // called by: gameRoomInit
 //======================================================================
-SE_AT_HEADER *__cdecl SeAtSetAllOnOff(char a1)
+SE_AT_HEADER *SeAtSetAllOnOff(char a1)
 {
-  SE_AT_HEADER *result; // eax
-  int v2; // edx
-  int v3; // eax
+  SE_AT_HEADER *result;
+  int v2;
+  int v3;
 
   result = Snd.pSeAtHeader_84;
   if ( Snd.pSeAtHeader_84 )
@@ -222,8 +222,8 @@ SE_AT_HEADER *__cdecl SeAtSetAllOnOff(char a1)
 //======================================================================
 void call_Snd_stop_voice_work_mb_2C6D20()
 {
-  int v0; // edi
-  int v1; // esi
+  int v0;
+  int v1;
 
   v0 = 0;
   if ( Snd.pSeAtHeader_84->num_6 )
@@ -245,9 +245,9 @@ void call_Snd_stop_voice_work_mb_2C6D20()
 // 1.1.0 FO: 0x002C6830 | RVA: 0x002C7430 | VA: 0x006C7430 | code: same
 // called by: R100Init, R11fInit, R122Init, R123Init, R124Init, R125Init, R137Init, R217Init (+36 more)
 //======================================================================
-BOOL __cdecl SeAtSetOnOff(uint32_t no, uint8_t sw)
+BOOL SeAtSetOnOff(uint32_t no, uint8_t sw)
 {
-  SE_AT_DATA *SeAtPtr; // eax
+  SE_AT_DATA *SeAtPtr;
 
   SeAtPtr = GetSeAtPtr(no);
   if ( SeAtPtr )
@@ -279,6 +279,4 @@ void dynInit_flt_86CC30_plusPi_6FE330()
 {
   flt_86CC30 = flt_814854 + 3.141592741012573;
 }
-// 814854: using guessed type float flt_814854;
-// 86CC30: using guessed type float flt_86CC30;
 

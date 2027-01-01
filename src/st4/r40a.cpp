@@ -15,7 +15,7 @@ float flt_87C0B8; // weak | EXE VA 0x00C78838 (1.1.0: 0x00C7C0B8) VERIFIED
 // 1.1.0 FO: 0x003E1A30 | RVA: 0x003E2630 | VA: 0x007E2630 | code: same
 // address taken by: R40aInit
 //======================================================================
-void __cdecl r40a_DuraluminCaseOpen(int smdId0)
+void r40a_DuraluminCaseOpen(int smdId0)
 {
   OpenBoxMain(OpenBoxPartsUpXP, 0, 0x18, smdId0, 0xFFFFFFFF, 0xFFFFFFFF);
 }
@@ -26,7 +26,7 @@ void __cdecl r40a_DuraluminCaseOpen(int smdId0)
 // 1.1.0 FO: 0x003E1A60 | RVA: 0x003E2660 | VA: 0x007E2660 | code: same
 // address taken by: R40aInit
 //======================================================================
-void __cdecl r40a_DuraluminCaseOpened(int smdId0)
+void r40a_DuraluminCaseOpened(int smdId0)
 {
   OpenBoxMain(OpenBoxPartsUpXP, 1, 0xFFFFFFFF, smdId0, 0xFFFFFFFF, 0xFFFFFFFF);
 }
@@ -37,7 +37,7 @@ void __cdecl r40a_DuraluminCaseOpened(int smdId0)
 // 1.1.0 FO: 0x003E1A90 | RVA: 0x003E2690 | VA: 0x007E2690 | code: same
 // address taken by: R40aInit
 //======================================================================
-void __cdecl r40a_TanaOpen(int a1)
+void r40a_TanaOpen(int a1)
 {
   if ( a1 == 0x19 )
     OpenBoxMain(OpenBoxLR, 0, 3, 0x19, 0x1A, 0xFFFFFFFF);
@@ -51,7 +51,7 @@ void __cdecl r40a_TanaOpen(int a1)
 // 1.1.0 FO: 0x003E1AD0 | RVA: 0x003E26D0 | VA: 0x007E26D0 | code: same
 // address taken by: R40aInit
 //======================================================================
-void __cdecl r40a_TanaOpened(int a1)
+void r40a_TanaOpened(int a1)
 {
   if ( a1 == 0x19 )
     OpenBoxMain(OpenBoxLR, 1, 0xFFFFFFFF, 0x19, 0x1A, 0xFFFFFFFF);
@@ -65,14 +65,14 @@ void __cdecl r40a_TanaOpened(int a1)
 // 1.1.0 FO: 0x003E1B20 | RVA: 0x003E2720 | VA: 0x007E2720 | code: same
 // address taken by: R40aInit
 //======================================================================
-unsigned int r40a_em_set()
+uint32_t r40a_em_set()
 {
-  Flags_ITEM_SET_0 v0; // ecx
-  unsigned int result; // eax
+  Flags_ITEM_SET_0 flagsItemSet;
+  uint32_t result;
 
-  v0 = pG->Flags_ITEM_SET_0_528C[0];
-  result = (v0 & 8) != 0;
-  if ( (v0 & 4) != 0 )
+  flagsItemSet = pG->Flags_ITEM_SET_0_528C[0];
+  result = (flagsItemSet & 8) != 0;
+  if ( (flagsItemSet & 4) != 0 )
     ++result;
   if ( result >= 2 )
   {
@@ -81,7 +81,7 @@ unsigned int r40a_em_set()
     setEm(0x6Eu, 0xFFFFFFFF, 1, 1, 1);
     setEm(0x6Fu, 0xFFFFFFFF, 1, 1, 1);
     setEm(0x70u, 0xFFFFFFFF, 1, 1, 1);
-    return (unsigned int)setEm(0x71u, 0xFFFFFFFF, 1, 1, 1);
+    return (uint32_t)setEm(0x71u, 0xFFFFFFFF, 1, 1, 1);
   }
   return result;
 }
@@ -92,9 +92,9 @@ unsigned int r40a_em_set()
 // 1.1.0 FO: 0x003E1BD0 | RVA: 0x003E27D0 | VA: 0x007E27D0 | code: same
 // address taken by: R40aInit
 //======================================================================
-void __cdecl r40a_em_set2()
+void r40a_em_set2()
 {
-  int v0; // esi
+  int v0;
 
   v0 = 0;
   do
@@ -118,11 +118,11 @@ void __cdecl r40a_em_set2()
 // 1.1.0 FO: 0x003E1C80 | RVA: 0x003E2880 | VA: 0x007E2880 | code: same
 // address taken by: R40aInit
 //======================================================================
-void __cdecl r40a_first_init()
+void r40a_first_init()
 {
-  float v0; // esi
-  float y; // [esp+10h] [ebp-18h]
-  Vec newPos; // [esp+18h] [ebp-10h] BYREF
+  float v0;
+  float y;
+  Vec newPos;
 
   SceEventStart(0);
   SceSleep(1u);
@@ -146,7 +146,7 @@ void __cdecl r40a_first_init()
     (MOTION_FLAGS_mb)0x201u,
     0.0,
     0);
-  *(_QWORD *)&newPos.y = (__int64)MotionGetMaxFrame(&pPL->Motion_1D8);
+  *(uint64_t *)&newPos.y = (int64_t)MotionGetMaxFrame(&pPL->Motion_1D8);
   v0 = newPos.y;
   SceSleep(0x1Eu);
   SndCall(5u, 0x14u, &pPL->pos_94, 0, 0, 0);
@@ -163,9 +163,9 @@ void __cdecl r40a_first_init()
 // 1.1.0 FO: 0x003E1E60 | RVA: 0x003E2A60 | VA: 0x007E2A60 | code: same
 // address taken by: prologSt4
 //======================================================================
-void __cdecl R40aInit()
+void R40aInit()
 {
-  char v0[12]; // [esp+0h] [ebp-Ch] BYREF
+  char v0[12];
 
   g_R40a_work = (int)mem_calloc(1u, 0, 0, 1, 0xDu);
   EmReadSearch(0x1Fu, 0, 0);
@@ -177,13 +177,12 @@ void __cdecl R40aInit()
     cEmWrap::setEm((cEmWrap *)v0, 0x65u, 0xFFFFFFFF, 1, 1, 1);
     cEmWrap::setFlag((cEmWrap *)v0, 1);
   }
-  if ( pG->prevRoomId_4FB0 == 0x406 )
+  if ( pG->prevRoomId_4FB0 == ROOM_R406 )
     SceExec(0x14u, r40a_first_init, 0, 0, SCE_PRIO_2, 0);
   SceSetItemEvent(8, 0x80, 1u, 9, r40a_DuraluminCaseOpen, r40a_DuraluminCaseOpened, (void *)0x17, 0);
   SceSetItemEvent(9, 0x87, 2u, 8, r40a_TanaOpen, r40a_TanaOpened, (void *)0x19, 0);
   SceSetItemEvent(0xA, 0x83, 3u, 7, r40a_TanaOpen, r40a_TanaOpened, (void *)0x1B, 0);
 }
-// 87C0B4: using guessed type int g_R40a_work;
 
 //======================================================================
 // dynInit_flt_87C0B8_plusPi_6FF960
@@ -196,6 +195,4 @@ void dynInit_flt_87C0B8_plusPi_6FF960()
 {
   flt_87C0B8 = flt_81F324 + 3.141592741012573;
 }
-// 81F324: using guessed type float flt_81F324;
-// 87C0B8: using guessed type float flt_87C0B8;
 

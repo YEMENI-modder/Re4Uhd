@@ -37,12 +37,11 @@ void r31d_ShelfOpened()
 // 1.1.0 FO: 0x00416CD0 | RVA: 0x004178D0 | VA: 0x008178D0 | code: same
 // address taken by: prologSt3
 //======================================================================
-void __cdecl R31dInit()
+void R31dInit()
 {
   g_R31d_work = (int)mem_calloc(1u, 0, 0, 1, 0xDu);
   SceSetItemEvent(7, 0x85, 0, 2, r31d_ShelfOpen, r31d_ShelfOpened, (void *)0x35, 0);
 }
-// 87C31C: using guessed type int g_R31d_work;
 
 //======================================================================
 // dynInit_flt_87C320_plusPi_6FFD00
@@ -55,6 +54,4 @@ void dynInit_flt_87C320_plusPi_6FFD00()
 {
   flt_87C320 = flt_82039C + 3.141592741012573;
 }
-// 82039C: using guessed type float flt_82039C;
-// 87C320: using guessed type float flt_87C320;
 

@@ -14,28 +14,28 @@ int ArenaStart; // weak | EXE VA 0x01243C48 (1.1.0: 0x012474C8) VERIFIED
 // 1.1.0 FO: 0x005715D0 | RVA: 0x005721D0 | VA: 0x009721D0 | code: same
 // called by: Debug_free, Debug_free_h_unused, Mem_free_h, ResetDebugAlloc
 //======================================================================
-int __cdecl OSFreeToHeap(_DWORD *a1, int a2)
+int OSFreeToHeap(uint32_t *a1, int a2)
 {
-  int result; // eax
-  int v3; // esi
-  int v4; // ecx
-  int v5; // eax
-  _DWORD v6[2]; // [esp+0h] [ebp-8h] BYREF
+  int result;
+  int v3;
+  int v4;
+  int v5;
+  uint32_t v6[2];
 
   result = a2;
   if ( a2 )
   {
-    v3 = a2 - 0x10 - ((*(unsigned __int16 *)(a2 - 0xE) >> 1) & 0x7F);
-    v6[1] = a2 + *(_DWORD *)(a2 - 0xC);
-    v4 = *(_DWORD *)(a2 - 8);
-    v5 = *(_DWORD *)(a2 - 4);
+    v3 = a2 - 0x10 - ((*(uint16_t *)(a2 - 0xE) >> 1) & 0x7F);
+    v6[1] = a2 + *(uint32_t *)(a2 - 0xC);
+    v4 = *(uint32_t *)(a2 - 8);
+    v5 = *(uint32_t *)(a2 - 4);
     v6[0] = v3;
     if ( v4 )
-      *(_DWORD *)(v4 + 0xC) = v5;
+      *(uint32_t *)(v4 + 0xC) = v5;
     else
       a1[0x11] = v5;
     if ( v5 )
-      *(_DWORD *)(v5 + 8) = v4;
+      *(uint32_t *)(v5 + 8) = v4;
     else
       a1[0x12] = v4;
     return OSFreeToHeap_helper_570D10(v6, a1 + 0xF);
@@ -50,7 +50,7 @@ int __cdecl OSFreeToHeap(_DWORD *a1, int a2)
 // name: UNKNOWN
 // called by: nobody found
 //======================================================================
-unsigned int sub_5725B0()
+uint32_t sub_5725B0()
 {
   _EAX = 1;
   __asm { cpuid; Get CPU ID }
@@ -76,11 +76,11 @@ int return_0_5725D0()
 // 1.1.0 FO: 0x00572D70 | RVA: 0x00573970 | VA: 0x00973970 | code: same
 // called by: SystemMemInit
 //======================================================================
-unsigned int __cdecl OSInitAlloc(BYTE *a1, int a2, int a3)
+uint32_t OSInitAlloc(BYTE *a1, int a2, int a3)
 {
-  int v3; // ecx
-  BYTE *v4; // eax
-  unsigned int result; // eax
+  int v3;
+  BYTE *v4;
+  uint32_t result;
 
   v3 = a3;
   HeapArray = (OSHEAP_ENTRY *)a1;
@@ -90,24 +90,20 @@ unsigned int __cdecl OSInitAlloc(BYTE *a1, int a2, int a3)
     v4 = a1 + 4;
     do
     {
-      *((_DWORD *)v4 + 0xFFFFFFFF) = 0xFFFFFFFF;
-      *((_DWORD *)v4 + 1) = 0;
-      *(_DWORD *)v4 = 0;
+      *((uint32_t *)v4 + 0xFFFFFFFF) = 0xFFFFFFFF;
+      *((uint32_t *)v4 + 1) = 0;
+      *(uint32_t *)v4 = 0;
       v4 += 0xC;
       --v3;
     }
     while ( v3 );
   }
-  result = (unsigned int)&a1[0xC * a3 + 0x1F] & 0xFFFFFFE0;
+  result = (uint32_t)&a1[0xC * a3 + 0x1F] & 0xFFFFFFE0;
   _OSCurrHeap = 0xFFFFFFFF;
   ArenaStart = result;
   ArenaEnd = a2 & 0xFFFFFFE0;
   return result;
 }
-// E474C4: using guessed type int ArenaEnd;
-// E474C8: using guessed type int ArenaStart;
-// E6E5D0: using guessed type int NumHeaps;
-// E6E5EC: using guessed type int _OSCurrHeap;
 
 //======================================================================
 // OSSetCurrentHeap
@@ -115,15 +111,14 @@ unsigned int __cdecl OSInitAlloc(BYTE *a1, int a2, int a3)
 // 1.1.0 FO: 0x00572E00 | RVA: 0x00573A00 | VA: 0x00973A00 | code: same
 // called by: MemSetCurrentHeap, SystemMemInit
 //======================================================================
-int __cdecl OSSetCurrentHeap(int a1)
+int OSSetCurrentHeap(int a1)
 {
-  int result; // eax
+  int result;
 
   result = _OSCurrHeap;
   _OSCurrHeap = a1;
   return result;
 }
-// E6E5EC: using guessed type int _OSCurrHeap;
 
 //======================================================================
 // OSCreateHeap
@@ -131,13 +126,13 @@ int __cdecl OSSetCurrentHeap(int a1)
 // 1.1.0 FO: 0x00572E20 | RVA: 0x00573A20 | VA: 0x00973A20 | code: same
 // called by: MemCreateHeap
 //======================================================================
-unsigned int __cdecl OSCreateHeap(int a1, int a2)
+uint32_t OSCreateHeap(int a1, int a2)
 {
-  _DWORD *v2; // ecx
-  unsigned int result; // eax
-  OSHEAP_ENTRY *i; // edx
+  uint32_t *v2;
+  uint32_t result;
+  OSHEAP_ENTRY *i;
 
-  v2 = (_DWORD *)((a1 + 0x1F) & 0xFFFFFFE0);
+  v2 = (uint32_t *)((a1 + 0x1F) & 0xFFFFFFE0);
   result = 0;
   if ( NumHeaps <= 0 )
     return 0xFFFFFFFF;
@@ -146,15 +141,14 @@ unsigned int __cdecl OSCreateHeap(int a1, int a2)
     if ( (int)++result >= NumHeaps )
       return 0xFFFFFFFF;
   }
-  i->field_0 = (a2 & 0xFFFFFFE0) - (_DWORD)v2;
+  i->field_0 = (a2 & 0xFFFFFFE0) - (uint32_t)v2;
   *v2 = 0;
-  *(_DWORD *)(((a1 + 0x1F) & 0xFFFFFFE0) + 4) = 0;
-  *(_DWORD *)(((a1 + 0x1F) & 0xFFFFFFE0) + 8) = i->field_0;
+  *(uint32_t *)(((a1 + 0x1F) & 0xFFFFFFE0) + 4) = 0;
+  *(uint32_t *)(((a1 + 0x1F) & 0xFFFFFFE0) + 8) = i->field_0;
   i->field_8 = (DWORD)v2;
   i->field_C = 0;
   return result;
 }
-// E6E5D0: using guessed type int NumHeaps;
 
 //======================================================================
 // OSDestroyHeap
@@ -162,9 +156,9 @@ unsigned int __cdecl OSCreateHeap(int a1, int a2)
 // 1.1.0 FO: 0x00572EA0 | RVA: 0x00573AA0 | VA: 0x00973AA0 | code: same
 // called by: MemClearAllHeap, MemDestroyHeap
 //======================================================================
-OSHEAP_ENTRY *__cdecl OSDestroyHeap(int a1)
+OSHEAP_ENTRY *OSDestroyHeap(int a1)
 {
-  OSHEAP_ENTRY *result; // eax
+  OSHEAP_ENTRY *result;
 
   result = &HeapArray[a1];
   result->field_0 = 0xFFFFFFFF;
@@ -178,8 +172,9 @@ OSHEAP_ENTRY *__cdecl OSDestroyHeap(int a1)
 // FO: 0x00571B40 | RVA: 0x00572740 | VA: 0x00972740 | address: VERIFIED
 // 1.1.0 FO: 0x00572ED0 | RVA: 0x00573AD0 | VA: 0x00973AD0 | code: same
 // called by: nobody found
+// call: uint32_t *__usercall noxref_573AD0@<eax>(uint32_t *result@<eax>, uint32_t *a2@<ecx>)
 //======================================================================
-_DWORD *__usercall noxref_573AD0@<eax>(_DWORD *result@<eax>, _DWORD *a2@<ecx>)
+uint32_t *noxref_573AD0(uint32_t *result, uint32_t *a2)
 {
   result[1] = a2;
   *result = 0;
@@ -193,21 +188,22 @@ _DWORD *__usercall noxref_573AD0@<eax>(_DWORD *result@<eax>, _DWORD *a2@<ecx>)
 // FO: 0x00571B60 | RVA: 0x00572760 | VA: 0x00972760 | address: VERIFIED
 // 1.1.0 FO: 0x00572EF0 | RVA: 0x00573AF0 | VA: 0x00973AF0 | code: same
 // called by: nobody found
+// call: int __usercall noxref_573AF0@<eax>(uint32_t *a1@<eax>, int a2)
 //======================================================================
-int __usercall noxref_573AF0@<eax>(_DWORD *a1@<eax>, int a2)
+int noxref_573AF0(uint32_t *a1, int a2)
 {
-  _DWORD *v2; // ecx
-  int v3; // ecx
-  int result; // eax
+  uint32_t *v2;
+  int v3;
+  int result;
 
-  v2 = (_DWORD *)a1[1];
+  v2 = (uint32_t *)a1[1];
   if ( v2 )
     *v2 = *a1;
   v3 = *a1;
   result = a1[1];
   if ( v3 )
   {
-    *(_DWORD *)(v3 + 4) = result;
+    *(uint32_t *)(v3 + 4) = result;
     return a2;
   }
   return result;
@@ -218,46 +214,47 @@ int __usercall noxref_573AF0@<eax>(_DWORD *a1@<eax>, int a2)
 // FO: 0x00571B90 | RVA: 0x00572790 | VA: 0x00972790 | address: VERIFIED
 // 1.1.0 FO: 0x00572F20 | RVA: 0x00573B20 | VA: 0x00973B20 | code: same
 // called by: OSFreeToHeap_0
+// call: uint32_t *__usercall DLInsert@<eax>(uint32_t *result@<eax>, uint32_t *a2@<edi>)
 //======================================================================
-_DWORD *__usercall DLInsert@<eax>(_DWORD *result@<eax>, _DWORD *a2@<edi>)
+uint32_t *DLInsert(uint32_t *result, uint32_t *a2)
 {
-  _DWORD *v2; // edx
-  _DWORD *i; // ecx
-  int v4; // esi
-  int v5; // esi
+  uint32_t *i2;
+  uint32_t *i;
+  int v4;
+  int v5;
 
-  v2 = 0;
-  for ( i = a2; i; i = (_DWORD *)i[1] )
+  i2 = 0;
+  for ( i = a2; i; i = (uint32_t *)i[1] )
   {
     if ( result <= i )
       break;
-    v2 = i;
+    i2 = i;
   }
   result[1] = i;
-  *result = v2;
+  *result = i2;
   if ( i )
   {
     *i = result;
     v4 = result[2];
-    if ( (_DWORD *)((char *)result + v4) == i )
+    if ( (uint32_t *)((char *)result + v4) == i )
     {
       result[2] = v4 + i[2];
-      i = (_DWORD *)i[1];
+      i = (uint32_t *)i[1];
       result[1] = i;
       if ( i )
         *i = result;
     }
   }
-  if ( v2 )
+  if ( i2 )
   {
-    v5 = v2[2];
-    v2[1] = result;
-    if ( (_DWORD *)((char *)v2 + v5) == result )
+    v5 = i2[2];
+    i2[1] = result;
+    if ( (uint32_t *)((char *)i2 + v5) == result )
     {
-      v2[2] = v5 + result[2];
-      v2[1] = i;
+      i2[2] = v5 + result[2];
+      i2[1] = i;
       if ( i )
-        *i = v2;
+        *i = i2;
     }
     return a2;
   }

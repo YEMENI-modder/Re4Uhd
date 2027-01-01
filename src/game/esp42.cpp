@@ -15,8 +15,9 @@ float flt_858004; // weak | EXE VA 0x00C54784 (1.1.0: 0x00C58004) VERIFIED
 // FO: 0x001FAC30 | RVA: 0x001FB830 | VA: 0x005FB830 | address: VERIFIED
 // 1.1.0 FO: 0x001FAD60 | RVA: 0x001FB960 | VA: 0x005FB960 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEsp42 *__thiscall cEsp42::cEsp42(cEsp42 *this)
+cEsp42 *cEsp42::cEsp42(cEsp42 *this)
 {
   cEsp::cEsp(this);
   this->__vftable = &cEsp42::`vftable';
@@ -28,8 +29,9 @@ cEsp42 *__thiscall cEsp42::cEsp42(cEsp42 *this)
 // FO: 0x001FAC60 | RVA: 0x001FB860 | VA: 0x005FB860 | address: VERIFIED
 // 1.1.0 FO: 0x001FAD90 | RVA: 0x001FB990 | VA: 0x005FB990 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEsp42::move(cEsp42 *this)
+void cEsp42::move(cEsp42 *this)
 {
   if ( cEsp::CommonMove(this) )
   {
@@ -43,11 +45,12 @@ void __thiscall cEsp42::move(cEsp42 *this)
 // FO: 0x001FAC90 | RVA: 0x001FB890 | VA: 0x005FB890 | address: VERIFIED
 // 1.1.0 FO: 0x001FADC0 | RVA: 0x001FB9C0 | VA: 0x005FB9C0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-BOOL __thiscall cEsp42::SetFreeWork(cEsp42 *this, cEspSeqTbl *pSeq, uint32_t *pRand_seed)
+BOOL cEsp42::SetFreeWork(cEsp42 *this, cEspSeqTbl *pSeq, uint32_t *pRand_seed)
 {
-  char v3; // dl
-  char v5; // dl
+  char v3;
+  char v5;
 
   v3 = pSeq->Work8[0];
   if ( v3 <= 8 )
@@ -57,7 +60,7 @@ BOOL __thiscall cEsp42::SetFreeWork(cEsp42 *this, cEspSeqTbl *pSeq, uint32_t *pR
     {
       this->gxBlendMode_mb_AC[0] = 1;
       this->gxBlendMode_mb_AC[1] = byte_802C90[4 * pSeq->Work8[0]];
-      *(_WORD *)&this->gxBlendMode_mb_AC[2] = (unsigned __int8)byte_802C68[4 * pSeq->Work8[1]];
+      *(uint16_t *)&this->gxBlendMode_mb_AC[2] = (uint8_t)byte_802C68[4 * pSeq->Work8[1]];
       return 1;
     }
     else
@@ -79,18 +82,18 @@ BOOL __thiscall cEsp42::SetFreeWork(cEsp42 *this, cEspSeqTbl *pSeq, uint32_t *pR
 // 1.1.0 FO: 0x001FAE80 | RVA: 0x001FBA80 | VA: 0x005FBA80 | code: same
 // address taken by: EffSetId
 //======================================================================
-cEsp *__cdecl Esp42_Create()
+cEsp *Esp42_Create()
 {
-  cEsp *v0; // eax
-  cEsp *v1; // esi
+  cEsp *esp;
+  cEsp *esp2;
 
-  v0 = cEsp::operator_new();
-  v1 = v0;
-  if ( !v0 )
+  esp = cEsp::operator_new();
+  esp2 = esp;
+  if ( !esp )
     return 0;
-  cEsp::cEsp(v0);
-  v1->__vftable = &cEsp42::`vftable';
-  return v1;
+  cEsp::cEsp(esp);
+  esp2->__vftable = &cEsp42::`vftable';
+  return esp2;
 }
 
 //======================================================================
@@ -99,8 +102,9 @@ cEsp *__cdecl Esp42_Create()
 // 1.1.0 FO: 0x001FAEC0 | RVA: 0x001FBAC0 | VA: 0x005FBAC0 | code: same
 // GameCube name: cEsp42::~cEsp42
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEsp42 *__thiscall cEsp42::cEsp42_dtor(cEsp42 *this, char a2)
+cEsp42 *cEsp42::cEsp42_dtor(cEsp42 *this, char a2)
 {
   cEsp::cEsp_dtor_0(this);
   if ( (a2 & 1) != 0 )
@@ -113,8 +117,9 @@ cEsp42 *__thiscall cEsp42::cEsp42_dtor(cEsp42 *this, char a2)
 // FO: 0x001FADC0 | RVA: 0x001FB9C0 | VA: 0x005FB9C0 | address: VERIFIED
 // 1.1.0 FO: 0x001FAEF0 | RVA: 0x001FBAF0 | VA: 0x005FBAF0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-ESP42_WK *__thiscall cEsp42::GetpFreeWork(cEsp42 *this)
+ESP42_WK *cEsp42::GetpFreeWork(cEsp42 *this)
 {
   return &this->m_Free;
 }
@@ -130,6 +135,4 @@ void dynInit_flt_858004_plusPi_6FD2D0()
 {
   flt_858004 = flt_802CBC + 3.141592741012573;
 }
-// 802CBC: using guessed type float flt_802CBC;
-// 858004: using guessed type float flt_858004;
 

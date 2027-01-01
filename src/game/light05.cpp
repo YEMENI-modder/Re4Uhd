@@ -10,14 +10,14 @@
 // 1.1.0 FO: 0x00250C30 | RVA: 0x00251830 | VA: 0x00651830 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl Light05_Move(cLight05 *pLi)
+void Light05_Move(cLight05 *pLi)
 {
-  uint8_t *PathPtr; // eax
-  uint8_t v2; // al
-  int g; // eax
-  int b; // edx
-  int a; // ecx
-  float v6; // [esp+8h] [ebp-4h]
+  uint8_t *PathPtr;
+  uint8_t movePathRet;
+  int g;
+  int b;
+  int a;
+  float v6;
 
   if ( pLi->Rno0_138 )
   {
@@ -30,14 +30,14 @@ void __cdecl Light05_Move(cLight05 *pLi)
     cLightPath::setPath((cLightPath *)&pLi->MoveFree_78, PathPtr, pLi->MoveFree_78.Lit05.Flag_D);
     pLi->Rno0_138 = 1;
   }
-  v2 = cLightPath::movePath((cLightPath *)&pLi->MoveFree_78);// LIT05_MOVE_FREE.Path_0
-  if ( v2 == 0xFF )
+  movePathRet = cLightPath::movePath((cLightPath *)&pLi->MoveFree_78);// LIT05_MOVE_FREE.Path_0
+  if ( movePathRet == 0xFF )
   {
     cManager_cLight_::destroy(&LightMgr, pLi);
   }
   else
   {
-    v6 = (double)v2 * 0.004999999888241291;
+    v6 = (double)movePathRet * 0.004999999888241291;
     g = pLi->Col_20.g;
     pLi->DispCol_13C.r = (int)((double)pLi->Col_20.r * v6);
     b = pLi->Col_20.b;

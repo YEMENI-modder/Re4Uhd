@@ -27,7 +27,7 @@ float flt_87A730; // weak | EXE VA 0x00C76EB0 (1.1.0: 0x00C7A730) VERIFIED
 // 1.1.0 FO: 0x00352140 | RVA: 0x00352D40 | VA: 0x00752D40 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl knife_r3_set10(cPlayer *pEm)
+void knife_r3_set10(cPlayer *pEm)
 {
   cModel::motionMove(pEm);
 }
@@ -38,10 +38,10 @@ void __cdecl knife_r3_set10(cPlayer *pEm)
 // 1.1.0 FO: 0x00352150 | RVA: 0x00352D50 | VA: 0x00752D50 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl knife_r3_set20(cPlayer *pEm)
+void knife_r3_set20(cPlayer *pEm)
 {
-  cParts *PartsPtr; // eax
-  cParts *v2; // eax
+  cParts *PartsPtr;
+  cParts *part;
 
   if ( (Key.btn_on_18.lo & 4) == 0 )
     pEm->r_no_3_FF = 0;
@@ -53,8 +53,8 @@ void __cdecl knife_r3_set20(cPlayer *pEm)
   }
   if ( pEm->Motion_1D8.Seq_frame_B8 > 22.700001 && pEm->Motion_1D8.Seq_frame_B8 < 23.299999 )
   {
-    v2 = cModel::getPartsPtr(pEm, 0x18);
-    SndCall(5u, 1u, &v2->world_70, 0, 0, 0);
+    part = cModel::getPartsPtr(pEm, 0x18);
+    SndCall(5u, 1u, &part->world_70, 0, 0, 0);
   }
 }
 
@@ -64,10 +64,10 @@ void __cdecl knife_r3_set20(cPlayer *pEm)
 // 1.1.0 FO: 0x00352230 | RVA: 0x00352E30 | VA: 0x00752E30 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl knife_r3_set30(cPlayer *pEm)
+void knife_r3_set30(cPlayer *pEm)
 {
-  cParts *PartsPtr; // eax
-  cParts *v2; // eax
+  cParts *PartsPtr;
+  cParts *part;
 
   if ( (Key.btn_on_18.lo & 8) == 0 )
     pEm->r_no_3_FF = 0;
@@ -79,8 +79,8 @@ void __cdecl knife_r3_set30(cPlayer *pEm)
   }
   if ( pEm->Motion_1D8.Seq_frame_B8 > 22.700001 && pEm->Motion_1D8.Seq_frame_B8 < 23.299999 )
   {
-    v2 = cModel::getPartsPtr(pEm, 0x18);
-    SndCall(5u, 1u, &v2->world_70, 0, 0, 0);
+    part = cModel::getPartsPtr(pEm, 0x18);
+    SndCall(5u, 1u, &part->world_70, 0, 0, 0);
   }
 }
 
@@ -90,16 +90,16 @@ void __cdecl knife_r3_set30(cPlayer *pEm)
 // 1.1.0 FO: 0x00352310 | RVA: 0x00352F10 | VA: 0x00752F10 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl knife_r3_set40(cPlayer *pEm)
+void knife_r3_set40(cPlayer *pEm)
 {
-  cPlWep *Wep_7D8; // eax
+  cPlWep *Wep;
 
   if ( MotionMove(pEm, 0) || (Key.btn_on_18.lo & 0x10F) != 0 || (Key.btn_on_18.lo & 0xF000000) != 0 )
   {
-    Wep_7D8 = pEm->Wep_7D8;
+    Wep = pEm->Wep_7D8;
     pEm->r_no_3_FF = 0;
-    if ( !Wep_7D8->field_43 )
-      Wep_7D8->field_42 = 0;
+    if ( !Wep->field_43 )
+      Wep->field_42 = 0;
   }
 }
 
@@ -108,21 +108,22 @@ void __cdecl knife_r3_set40(cPlayer *pEm)
 // FO: 0x00351450 | RVA: 0x00352050 | VA: 0x00752050 | address: VERIFIED
 // 1.1.0 FO: 0x00352380 | RVA: 0x00352F80 | VA: 0x00752F80 | code: same
 // called by: cDmgMgr::hitCheck, knife_r3_fire10
+// call: void __usercall hitCheck(cPlayer *pEm@<esi>, uint32_t flag)
 //======================================================================
-void __usercall hitCheck(cPlayer *pEm@<esi>, uint32_t flag)
+void hitCheck(cPlayer *pEm, uint32_t flag)
 {
-  PlayerType curPlType_4FC8; // cl
-  double v3; // st7
-  cParts *PartsPtr; // eax
-  cParts *v5; // eax
-  float v6; // [esp+Ch] [ebp-30h]
-  float v7; // [esp+10h] [ebp-2Ch]
-  Vec b; // [esp+14h] [ebp-28h] BYREF
-  Vec src; // [esp+20h] [ebp-1Ch] BYREF
-  Vec a; // [esp+2Ch] [ebp-10h] BYREF
+  PlayerType curPlType;
+  double v3;
+  cParts *PartsPtr;
+  cParts *part;
+  float v6;
+  float v7;
+  Vec b;
+  Vec src;
+  Vec a;
 
-  curPlType_4FC8 = pG->curPlType_4FC8;
-  if ( curPlType_4FC8 == PlayerType_Ada )
+  curPlType = pG->curPlType_4FC8;
+  if ( curPlType == PlayerType_Ada )
   {
     v7 = 500.0;
     v3 = 900.0;
@@ -130,12 +131,12 @@ void __usercall hitCheck(cPlayer *pEm@<esi>, uint32_t flag)
   else
   {
     v7 = 0.0;
-    if ( curPlType_4FC8 == PlayerType_Krauser )
+    if ( curPlType == PlayerType_Krauser )
       v3 = 1200.0;
     else
       v3 = 750.0;
   }
-  if ( curPlType_4FC8 == PlayerType_Ada )
+  if ( curPlType == PlayerType_Ada )
     PartsPtr = cModel::getPartsPtr(pEm, 9);
   else
     PartsPtr = cModel::getPartsPtr(pEm, 2);
@@ -144,35 +145,35 @@ void __usercall hitCheck(cPlayer *pEm@<esi>, uint32_t flag)
   src.z = 0.0;
   PSMTXMultVec(PartsPtr->mat_C, &src, &src);
   if ( pG->curPlType_4FC8 == PlayerType_Ada )
-    v5 = cModel::getPartsPtr(pEm, 0xA);
+    part = cModel::getPartsPtr(pEm, 0xA);
   else
-    v5 = cModel::getPartsPtr(pEm, 9);
+    part = cModel::getPartsPtr(pEm, 9);
   v6 = v3;
   a.x = -v6;
   a.y = 0.0;
   a.z = 0.0;
-  PSMTXMultVec(v5->mat_C, &a, &a);
+  PSMTXMultVec(part->mat_C, &a, &a);
   if ( (flag & 8) == 0 )
   {
     PSVECSubtract(&a, &ohpos_1102, &b);
     PSVECScale(&b, &b, 0.1);
     PSVECAdd(&ohpos_1102, &b, &ohpos_1102);
-    PlWepHitCheck2(pEm, &src, &ohpos_1102, 0x10u, flag | 1, 6000.0);
+    PlWepHitCheck2(pEm, &src, &ohpos_1102, WEP_KNIFE, flag | 1, 6000.0);
     PSVECAdd(&ohpos_1102, &b, &ohpos_1102);
-    PlWepHitCheck2(pEm, &src, &ohpos_1102, 0x10u, flag | 1, 6000.0);
+    PlWepHitCheck2(pEm, &src, &ohpos_1102, WEP_KNIFE, flag | 1, 6000.0);
     PSVECAdd(&ohpos_1102, &b, &ohpos_1102);
-    PlWepHitCheck2(pEm, &src, &ohpos_1102, 0x10u, flag | 1, 6000.0);
+    PlWepHitCheck2(pEm, &src, &ohpos_1102, WEP_KNIFE, flag | 1, 6000.0);
     PSVECAdd(&ohpos_1102, &b, &ohpos_1102);
-    PlWepHitCheck2(pEm, &src, &ohpos_1102, 0x10u, flag | 1, 6000.0);
+    PlWepHitCheck2(pEm, &src, &ohpos_1102, WEP_KNIFE, flag | 1, 6000.0);
   }
   ohpos_1102 = a;
-  PlWepHitCheck2(pEm, &src, &a, 0x10u, flag & 0xFFFFFFF6 | 1, 6000.0);
+  PlWepHitCheck2(pEm, &src, &a, WEP_KNIFE, flag & 0xFFFFFFF6 | 1, 6000.0);
   src.y = src.y + 200.0;
   a.y = a.y + 400.0;
-  PlWepHitCheck2(pEm, &src, &a, 0x10u, flag & 0xFFFFFFF6 | 1, 6000.0);
+  PlWepHitCheck2(pEm, &src, &a, WEP_KNIFE, flag & 0xFFFFFFF6 | 1, 6000.0);
   src.y = src.y - 300.0;
   a.y = a.y - 600.0;
-  PlWepHitCheck2(pEm, &src, &a, 0x10u, flag & 0xFFFFFFF6 | 1, 6000.0);
+  PlWepHitCheck2(pEm, &src, &a, WEP_KNIFE, flag & 0xFFFFFFF6 | 1, 6000.0);
 }
 
 //======================================================================
@@ -181,26 +182,26 @@ void __usercall hitCheck(cPlayer *pEm@<esi>, uint32_t flag)
 // 1.1.0 FO: 0x003526A0 | RVA: 0x003532A0 | VA: 0x007532A0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl knife_r3_fire10(cPlayer *pEm)
+void knife_r3_fire10(cPlayer *pEm)
 {
-  double v1; // st7
-  cPlayer *v2; // esi
-  MOTION_INFO *p_Motion_1D8; // edi
-  double Seq_frame_B8; // st7
-  bool v5; // c0
-  bool v6; // c3
-  double v7; // st7
-  uint32_t v8; // ecx
-  Vec *v9; // edi
-  cParts *PartsPtr; // eax
-  double v11; // st7
-  Vec *v12; // [esp-Ch] [ebp-28h]
-  Vec *p_world_70; // [esp-Ch] [ebp-28h]
-  float frame; // [esp+0h] [ebp-1Ch]
-  float v15; // [esp+Ch] [ebp-10h]
-  float v16; // [esp+10h] [ebp-Ch]
-  float v17; // [esp+14h] [ebp-8h]
-  float v18; // [esp+18h] [ebp-4h]
+  double v1;
+  cPlayer *player;
+  MOTION_INFO *p_Motion;
+  double Seq_frame;
+  bool flag;
+  bool flag2;
+  double v7;
+  uint32_t flag3;
+  Vec *pos3;
+  cParts *PartsPtr;
+  double Seq_frame2;
+  Vec *pos4;
+  Vec *p_world;
+  float frame;
+  float v15;
+  float v16;
+  float v17;
+  float v18;
 
   if ( pG->curPlType_4FC8 == PlayerType_Ada )
   {
@@ -217,70 +218,70 @@ void __cdecl knife_r3_fire10(cPlayer *pEm)
     v1 = 8.0;
   }
   v15 = v1;
-  v2 = pEm;
-  p_Motion_1D8 = &pEm->Motion_1D8;
+  player = pEm;
+  p_Motion = &pEm->Motion_1D8;
   if ( MotionCheckCrossFrame(&pEm->Motion_1D8, 3.0) )
   {
-    if ( v2->Wep_7D8->field_42 <= 0 )
+    if ( player->Wep_7D8->field_42 <= 0 )
     {
-      p_world_70 = &cModel::getPartsPtr(v2, 4)->world_70;
-      SndCall(1u, 3u, p_world_70, 0, 0, 0);
+      p_world = &cModel::getPartsPtr(player, 4)->world_70;
+      SndCall(1u, 3u, p_world, 0, 0, 0);
     }
     else
     {
-      v12 = &cModel::getPartsPtr(v2, 4)->world_70;
-      SndCall(1u, 0x55u, v12, 0, 0, 0);
+      pos4 = &cModel::getPartsPtr(player, 4)->world_70;
+      SndCall(1u, 0x55u, pos4, 0, 0, 0);
     }
   }
-  cModel::motionMove(v2);
-  Seq_frame_B8 = v2->Motion_1D8.Seq_frame_B8;
-  v5 = v18 < Seq_frame_B8;
-  v6 = v18 == Seq_frame_B8;
+  cModel::motionMove(player);
+  Seq_frame = player->Motion_1D8.Seq_frame_B8;
+  flag = v18 < Seq_frame;
+  flag2 = v18 == Seq_frame;
   v7 = v18;
-  if ( (v5 || v6) && v17 >= (double)v2->Motion_1D8.Seq_frame_B8 )
+  if ( (flag || flag2) && v17 >= (double)player->Motion_1D8.Seq_frame_B8 )
   {
-    if ( v16 > (double)v2->Motion_1D8.Seq_frame_B8 || v15 < (double)v2->Motion_1D8.Seq_frame_B8 )
-      v8 = 4;
+    if ( v16 > (double)player->Motion_1D8.Seq_frame_B8 || v15 < (double)player->Motion_1D8.Seq_frame_B8 )
+      flag3 = 4;
     else
-      v8 = 0;
-    if ( v2->Motion_1D8.Seq_frame_B8 > v7 - 0.300000011920929 && v18 + 0.300000011920929 > v2->Motion_1D8.Seq_frame_B8 )
-      v8 |= 8u;
-    if ( v2->Wep_7D8->field_42 > 0 )
-      v8 |= 4u;
-    hitCheck(v2, v8);
+      flag3 = 0;
+    if ( player->Motion_1D8.Seq_frame_B8 > v7 - 0.300000011920929 && v18 + 0.300000011920929 > player->Motion_1D8.Seq_frame_B8 )
+      flag3 |= 8u;
+    if ( player->Wep_7D8->field_42 > 0 )
+      flag3 |= 4u;
+    hitCheck(player, flag3);
     v7 = v18;
   }
   frame = v7;
-  if ( MotionCheckCrossFrame(p_Motion_1D8, frame) )
+  if ( MotionCheckCrossFrame(p_Motion, frame) )
   {
-    v9 = &cModel::getPartsPtr(v2, 0xA)->world_70;
-    if ( GetWaterHeight(v9, (float *)&pEm) )
+    pos3 = &cModel::getPartsPtr(player, 0xA)->world_70;
+    if ( GetWaterHeight(pos3, (float *)&pEm) )
     {
-      if ( *(float *)&pEm + 100.0 > v9->y )
+      if ( *(float *)&pEm + 100.0 > pos3->y )
       {
         if ( HIBYTE(pG->curRoomId_4FAC) == 1
           && (LOBYTE(pG->curRoomId_4FAC) == 0xA || LOBYTE(pG->curRoomId_4FAC) == 0x1A) )
         {
-          EstSet_0(v2, 0xFFFFFFFF, 0, 0, 1u, 0x25u, ESP_CORE_FLAG_NONE, 0, v2, 0);
+          EstSet_0(player, 0xFFFFFFFF, 0, 0, 1u, 0x25u, ESP_CORE_FLAG_NONE, 0, player, 0);
         }
         else
         {
-          EstSet_0(v2, 0xFFFFFFFF, 0, 0, 3u, 0, ESP_CORE_FLAG_NONE, 0, v2, 0);
+          EstSet_0(player, 0xFFFFFFFF, 0, 0, 3u, 0, ESP_CORE_FLAG_NONE, 0, player, 0);
         }
-        PartsPtr = cModel::getPartsPtr(v2, 0xA);
+        PartsPtr = cModel::getPartsPtr(player, 0xA);
         SndCall(1u, 0x51u, &PartsPtr->world_70, 0, 0, 0);
       }
     }
   }
-  v11 = v2->Motion_1D8.Seq_frame_B8;
-  pEm = (cPlayer *)(v2->Motion_1D8.Seq_frame_num_BC - 2);
-  if ( (double)(int)pEm <= v11 )
-    *(_WORD *)&v2->r_no_2_FE = 0x401;
-  if ( v17 <= (double)v2->Motion_1D8.Seq_frame_B8
-    && v2->Wep_7D8->field_42 > 0
+  Seq_frame2 = player->Motion_1D8.Seq_frame_B8;
+  pEm = (cPlayer *)(player->Motion_1D8.Seq_frame_num_BC - 2);
+  if ( (double)(int)pEm <= Seq_frame2 )
+    *(uint16_t *)&player->r_no_2_FE = 0x401;
+  if ( v17 <= (double)player->Motion_1D8.Seq_frame_B8
+    && player->Wep_7D8->field_42 > 0
     && (joyKnifeTrg() || joyKnifeOn() || joyAutoKnife()) )
   {
-    v2->Wep_7D8->field_43 = 1;
+    player->Wep_7D8->field_43 = 1;
   }
 }
 
@@ -289,19 +290,20 @@ void __cdecl knife_r3_fire10(cPlayer *pEm)
 // FO: 0x00351AA0 | RVA: 0x003526A0 | VA: 0x007526A0 | address: VERIFIED
 // 1.1.0 FO: 0x003529D0 | RVA: 0x003535D0 | VA: 0x007535D0 | code: same
 // called by: knife_r2_ready, knife_r3_down10
+// call: void __usercall setWepTrans(cPlayer *pEm@<edx>, bool onoff@<cl>)
 //======================================================================
-void __usercall setWepTrans(cPlayer *pEm@<edx>, bool onoff@<cl>)
+void setWepTrans(cPlayer *pEm, bool onoff)
 {
   switch ( pG->weapon_no_4FC0 )
   {
-    case 0xDu:
+    case WEP_ROCKET_LAUNCHER_SPECIAL:
       return;
-    case 0x13u:
-    case 0x16u:
-    case 0x17u:
-    case 0x19u:
-    case 0x1Fu:
-    case 0x20u:
+    case WEP_HAND_GRENADE:
+    case WEP_INCENDIARY_GRENADE:
+    case WEP_FLASH_GRENADE:
+    case WEP_CHICKEN_EGG:
+    case WEP_BROWN_CHICKEN_EGG:
+    case WEP_GOLD_CHICKEN_EGG:
       cObjWep::setDisp(pEm->Wep_7D8->m_pWepHand_38, 1, onoff);
       break;
     default:
@@ -316,19 +318,19 @@ void __usercall setWepTrans(cPlayer *pEm@<edx>, bool onoff@<cl>)
 // 1.1.0 FO: 0x00352A60 | RVA: 0x00353660 | VA: 0x00753660 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl knife_r3_ready00(cPlayer *pEm)
+void knife_r3_ready00(cPlayer *pEm)
 {
-  double v2; // st6
-  cPlNeck *Neck_7DC; // ecx
-  cPlWep *Wep_7D8; // ecx
-  uint32_t *m_MotTbl_46C; // ecx
-  uint32_t v6; // eax
-  uint32_t v7; // ecx
-  uint32_t *v8; // ecx
-  uint32_t *pOption_50; // ecx
-  float a1a; // [esp+14h] [ebp+8h]
-  float a1b; // [esp+14h] [ebp+8h]
-  float a1c; // [esp+14h] [ebp+8h]
+  double v2;
+  cPlNeck *Neck;
+  cPlWep *Wep;
+  uint32_t *MotTbl;
+  uint32_t v6;
+  uint32_t seq;
+  uint32_t *MotTbl2;
+  uint32_t *pOption;
+  float a1a;
+  float a1b;
+  float a1c;
 
   pEm->Wep_7D8->m_CenterY_2C = 0.0;
   a1a = CameraControl::getCameraPitch(&CamCtrl);
@@ -349,34 +351,34 @@ void __cdecl knife_r3_ready00(cPlayer *pEm)
     wep_pitch.x = 0.0;
     wep_pitch.z = 0.0;
   }
-  Neck_7DC = pEm->Neck_7DC;
+  Neck = pEm->Neck_7DC;
   pEm->m_Fwork0_448 = 0.0;
-  cPlNeck::init(Neck_7DC, 0, 0, 0);
-  Wep_7D8 = pEm->Wep_7D8;
-  if ( Wep_7D8->field_42 > 0 )
+  cPlNeck::init(Neck, 0, 0, 0);
+  Wep = pEm->Wep_7D8;
+  if ( Wep->field_42 > 0 )
   {
-    cPlWep::lockInit_AutoKnife(Wep_7D8, 0);
+    cPlWep::lockInit_AutoKnife(Wep, 0);
     pEm->Wep_7D8->field_44 = cModel::getPartsPtr(pEm, 3)->world_70;
   }
-  if ( pG->weapon_no_4FC0 == 0xD && pG->weapon_type_4FC1 == 2 )
+  if ( pG->weapon_no_4FC0 == WEP_ROCKET_LAUNCHER_SPECIAL && pG->weapon_type_4FC1 == 2 )
   {
-    m_MotTbl_46C = pEm->m_MotTbl_46C;
-    v6 = m_MotTbl_46C[0x59];
-    v7 = m_MotTbl_46C[0x5A];
+    MotTbl = pEm->m_MotTbl_46C;
+    v6 = MotTbl[0x59];
+    seq = MotTbl[0x5A];
   }
-  else if ( cItemMgr::bulletNum(&ItemMgr) && (Key.btn_on_18.lo & 0x10) != 0 && pG->weapon_no_4FC0 == 0xD )
+  else if ( cItemMgr::bulletNum(&ItemMgr) && (Key.btn_on_18.lo & 0x10) != 0 && pG->weapon_no_4FC0 == WEP_ROCKET_LAUNCHER_SPECIAL )
   {
-    v8 = pEm->m_MotTbl_46C;
-    v6 = v8[0x55];
-    v7 = v8[0x56];
+    MotTbl2 = pEm->m_MotTbl_46C;
+    v6 = MotTbl2[0x55];
+    seq = MotTbl2[0x56];
   }
   else
   {
-    pOption_50 = pG->pOption_50;
-    v6 = (uint32_t)pOption_50 + pOption_50[0x23];
-    v7 = (uint32_t)pOption_50 + pOption_50[0x24];
+    pOption = pG->pOption_50;
+    v6 = (uint32_t)pOption + pOption[0x23];
+    seq = (uint32_t)pOption + pOption[0x24];
   }
-  cMot3::set(&mot3, pEm, v6, v6, v6, v7, 3u, PUSH, (MOTION_FLAGS_mb)4u, 0);
+  cMot3::set(&mot3, pEm, v6, v6, v6, seq, 3u, PUSH, (MOTION_FLAGS_mb)4u, 0);
   cMot3::move(&mot3, m3r.m_Val0_0);
   cModel::motionMove(pEm);
   lockCtr = 0;
@@ -386,7 +388,6 @@ void __cdecl knife_r3_ready00(cPlayer *pEm)
     cPlWaist::set(pEm->Waist_7E0, pEm->m_Fwork0_448, 0.40000001);
   pEm->r_no_3_FF = 1;
 }
-// E224B0: using guessed type int WPadMode;
 
 //======================================================================
 // knife_r3_ready10
@@ -394,53 +395,53 @@ void __cdecl knife_r3_ready00(cPlayer *pEm)
 // 1.1.0 FO: 0x00352CB0 | RVA: 0x003538B0 | VA: 0x007538B0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl knife_r3_ready10(cPlayer *pEm)
+void knife_r3_ready10(cPlayer *pEm)
 {
-  cObjWep *m_pWepHand_38; // ecx
-  cPlBody *Body_7E4; // eax
-  cPlWep *Wep_7D8; // eax
+  cObjWep *pWepHand;
+  cPlBody *Body;
+  cPlWep *Wep;
 
   if ( MotionCheckCrossFrame(&pEm->Motion_1D8, 4.0) )
   {
     switch ( pG->weapon_no_4FC0 )
     {
-      case 0xDu:
+      case WEP_ROCKET_LAUNCHER_SPECIAL:
         break;
-      case 0x13u:
-      case 0x16u:
-      case 0x17u:
-      case 0x19u:
-      case 0x1Fu:
-      case 0x20u:
-        m_pWepHand_38 = pEm->Wep_7D8->m_pWepHand_38;
+      case WEP_HAND_GRENADE:
+      case WEP_INCENDIARY_GRENADE:
+      case WEP_FLASH_GRENADE:
+      case WEP_CHICKEN_EGG:
+      case WEP_BROWN_CHICKEN_EGG:
+      case WEP_GOLD_CHICKEN_EGG:
+        pWepHand = pEm->Wep_7D8->m_pWepHand_38;
         goto LABEL_5;
       default:
-        m_pWepHand_38 = pEm->Wep_7D8->m_pWep_34;
+        pWepHand = pEm->Wep_7D8->m_pWep_34;
 LABEL_5:
-        cObjWep::setDisp(m_pWepHand_38, 1, 0);
+        cObjWep::setDisp(pWepHand, 1, 0);
         break;
     }
-    Body_7E4 = pEm->Body_7E4;
-    if ( Body_7E4->m_pKnife_2C )
-      Body_7E4->m_pKnife_2C->be_flag_4 |= 8u;
+    Body = pEm->Body_7E4;
+    if ( Body->m_pKnife_2C )
+      Body->m_pKnife_2C->be_flag_4 |= 8u;
     pEm->setRightHand(pEm, 0xB);
   }
-  if ( pG->weapon_no_4FC0 == 0xD && pG->weapon_type_4FC1 == 2 )
+  if ( pG->weapon_no_4FC0 == WEP_ROCKET_LAUNCHER_SPECIAL && pG->weapon_type_4FC1 == 2 )
   {
     if ( MotionCheckCrossFrame(&pEm->Motion_1D8, 10.0) )
     {
       cObjLauncher::gripBack((cObjLauncher *)pEm->Wep_7D8->m_pWep_34);
-      Wep_7D8 = pEm->Wep_7D8;
-      *(_WORD *)&pEm->r_no_2_FE = 0x401;
-      if ( Wep_7D8->field_42 > 0 )
-        Wep_7D8->field_43 = 1;
+      Wep = pEm->Wep_7D8;
+      *(uint16_t *)&pEm->r_no_2_FE = 0x401;
+      if ( Wep->field_42 > 0 )
+        Wep->field_43 = 1;
     }
   }
   else if ( pEm->Motion_1D8.Seq_frame_B8 >= 10.0 )
   {
     if ( pEm->Wep_7D8->field_42 <= 0 )
     {
-      *(_WORD *)&pEm->r_no_2_FE = 0x401;
+      *(uint16_t *)&pEm->r_no_2_FE = 0x401;
     }
     else
     {
@@ -462,10 +463,10 @@ LABEL_5:
 // 1.1.0 FO: 0x00352EC0 | RVA: 0x00353AC0 | VA: 0x00753AC0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl knife_r3_set00(cPlayer *pEm)
+void knife_r3_set00(cPlayer *pEm)
 {
-  cObjWep *m_pWepHand_38; // ecx
-  cPlBody *Body_7E4; // eax
+  cObjWep *pWepHand;
+  cPlBody *Body;
 
   cMot3::set(
     &mot3,
@@ -481,25 +482,25 @@ void __cdecl knife_r3_set00(cPlayer *pEm)
   cMot3::move(&mot3, m3r.m_Val0_0);
   switch ( pG->weapon_no_4FC0 )
   {
-    case 0xDu:
+    case WEP_ROCKET_LAUNCHER_SPECIAL:
       break;
-    case 0x13u:
-    case 0x16u:
-    case 0x17u:
-    case 0x19u:
-    case 0x1Fu:
-    case 0x20u:
-      m_pWepHand_38 = pEm->Wep_7D8->m_pWepHand_38;
+    case WEP_HAND_GRENADE:
+    case WEP_INCENDIARY_GRENADE:
+    case WEP_FLASH_GRENADE:
+    case WEP_CHICKEN_EGG:
+    case WEP_BROWN_CHICKEN_EGG:
+    case WEP_GOLD_CHICKEN_EGG:
+      pWepHand = pEm->Wep_7D8->m_pWepHand_38;
       goto LABEL_4;
     default:
-      m_pWepHand_38 = pEm->Wep_7D8->m_pWep_34;
+      pWepHand = pEm->Wep_7D8->m_pWep_34;
 LABEL_4:
-      cObjWep::setDisp(m_pWepHand_38, 1, 0);
+      cObjWep::setDisp(pWepHand, 1, 0);
       break;
   }
-  Body_7E4 = pEm->Body_7E4;
-  if ( Body_7E4->m_pKnife_2C )
-    Body_7E4->m_pKnife_2C->be_flag_4 |= 8u;
+  Body = pEm->Body_7E4;
+  if ( Body->m_pKnife_2C )
+    Body->m_pKnife_2C->be_flag_4 |= 8u;
   pEm->setRightHand(pEm, 0xB);
   cModel::motionMove(pEm);
   pEm->r_no_3_FF = 1;
@@ -511,7 +512,7 @@ LABEL_4:
 // 1.1.0 FO: 0x00352FF0 | RVA: 0x00353BF0 | VA: 0x00753BF0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl knife_r3_fire00(cPlayer *pEm)
+void knife_r3_fire00(cPlayer *pEm)
 {
   cMot3::set(
     &mot3,
@@ -541,93 +542,92 @@ void __cdecl knife_r3_fire00(cPlayer *pEm)
 // 1.1.0 FO: 0x00353110 | RVA: 0x00353D10 | VA: 0x00753D10 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl knife_r3_down00(cPlayer *pEm)
+void knife_r3_down00(cPlayer *pEm)
 {
-  __int16 v1; // di
-  cPlayer *v2; // esi
-  uint32_t *v3; // ecx
-  uint16_t *v4; // eax
-  uint16_t *v5; // ecx
-  uint32_t *m_MotTbl_46C; // ecx
-  cPlBody *Body_7E4; // eax
-  cObjWep *m_pWepHand_38; // ecx
-  uint8_t weapon_no_4FC0; // bl
+  int16_t v1;
+  cPlayer *player;
+  uint32_t *MotTbl;
+  uint16_t *mot;
+  uint16_t *seq;
+  uint32_t *MotTbl2;
+  cPlBody *Body;
+  cObjWep *pWepHand;
+  uint8_t weapon_no;
 
   v1 = 0;
-  if ( !joyKamae() || pG->weapon_no_4FC0 == 0xD )
+  if ( !joyKamae() || pG->weapon_no_4FC0 == WEP_ROCKET_LAUNCHER_SPECIAL )
   {
-    v2 = pEm;
+    player = pEm;
     if ( dmMotCk() )
     {
-      m_MotTbl_46C = pEm->m_MotTbl_46C;
-      v4 = (uint16_t *)m_MotTbl_46C[0x5B];
-      v5 = (uint16_t *)m_MotTbl_46C[0x5C];
-      if ( pG->curPlType_4FC8 == PlayerType_Ada && pG->weapon_no_4FC0 == 0xA )
+      MotTbl2 = pEm->m_MotTbl_46C;
+      mot = (uint16_t *)MotTbl2[0x5B];
+      seq = (uint16_t *)MotTbl2[0x5C];
+      if ( pG->curPlType_4FC8 == PlayerType_Ada && pG->weapon_no_4FC0 == WEP_RIFLE_SEMI_AUTO )
         v1 = 0x100;
     }
     else
     {
-      v4 = (uint16_t *)((char *)pG->pOption_50 + pG->pOption_50[0x87]);
-      v5 = 0;
+      mot = (uint16_t *)((char *)pG->pOption_50 + pG->pOption_50[0x87]);
+      seq = 0;
     }
     pEm->m_Work0_428 = 0;
   }
   else
   {
-    v2 = pEm;
-    *(_WORD *)&pEm->Wep_7D8->m_pWep_34->r_no_0_352 = 1;
-    v3 = pEm->m_MotTbl_46C;
-    v4 = (uint16_t *)v3[0x57];
-    v5 = (uint16_t *)v3[0x58];
+    player = pEm;
+    *(uint16_t *)&pEm->Wep_7D8->m_pWep_34->r_no_0_352 = 1;
+    MotTbl = pEm->m_MotTbl_46C;
+    mot = (uint16_t *)MotTbl[0x57];
+    seq = (uint16_t *)MotTbl[0x58];
     pEm->m_Work0_428 = 1;
   }
-  if ( v4 )
+  if ( mot )
   {
-    weapon_no_4FC0 = pG->weapon_no_4FC0;
-    if ( weapon_no_4FC0 == 0xE && !pG->weapon_type_4FC1 )
+    weapon_no = pG->weapon_no_4FC0;
+    if ( weapon_no == WEP_MINE_THROWER && !pG->weapon_type_4FC1 )
       v1 = 0x100;
-    if ( weapon_no_4FC0 == 0x2E )
+    if ( weapon_no == WEP_NEW_WEAPON_SC )
       v1 = 0x100;
-    cModel::motionSet(v2, v4, 5u, 0, (MOTION_FLAGS_mb)(v1 | 4), v5);
-    cModel::motionMove(v2);
-    v2->r_no_3_FF = 1;
+    cModel::motionSet(player, mot, 5u, 0, (MOTION_FLAGS_mb)(v1 | 4), seq);
+    cModel::motionMove(player);
+    player->r_no_3_FF = 1;
   }
   else
   {
-    Body_7E4 = v2->Body_7E4;
-    if ( Body_7E4->m_pKnife_2C )
-      Body_7E4->m_pKnife_2C->be_flag_4 &= ~8u;
-    v2->setRightHand(v2, 1);
+    Body = player->Body_7E4;
+    if ( Body->m_pKnife_2C )
+      Body->m_pKnife_2C->be_flag_4 &= ~8u;
+    player->setRightHand(player, 1);
     switch ( pG->weapon_no_4FC0 )
     {
-      case 0xDu:
+      case WEP_ROCKET_LAUNCHER_SPECIAL:
         break;
-      case 0x13u:
-      case 0x16u:
-      case 0x17u:
-      case 0x19u:
-      case 0x1Fu:
-      case 0x20u:
-        m_pWepHand_38 = v2->Wep_7D8->m_pWepHand_38;
+      case WEP_HAND_GRENADE:
+      case WEP_INCENDIARY_GRENADE:
+      case WEP_FLASH_GRENADE:
+      case WEP_CHICKEN_EGG:
+      case WEP_BROWN_CHICKEN_EGG:
+      case WEP_GOLD_CHICKEN_EGG:
+        pWepHand = player->Wep_7D8->m_pWepHand_38;
         goto LABEL_16;
       default:
-        m_pWepHand_38 = v2->Wep_7D8->m_pWep_34;
+        pWepHand = player->Wep_7D8->m_pWep_34;
 LABEL_16:
-        cObjWep::setDisp(m_pWepHand_38, 1, 1);
+        cObjWep::setDisp(pWepHand, 1, 1);
         break;
     }
-    if ( pG->weapon_no_4FC0 == 0x1C )
+    if ( pG->weapon_no_4FC0 == WEP_KRAUSER_S_BOW )
     {
       PlKnifeToWepReady = 1;
-      *(_DWORD *)&v2->r_no_0_FC = 0x600;
+      *(uint32_t *)&player->r_no_0_FC = 0x600;
     }
     else
     {
-      *(_DWORD *)&v2->r_no_0_FC = 0;
+      *(uint32_t *)&player->r_no_0_FC = 0;
     }
   }
 }
-// 8666DC: using guessed type char PlKnifeToWepReady;
 
 //======================================================================
 // knife_r3_down10
@@ -635,58 +635,58 @@ LABEL_16:
 // 1.1.0 FO: 0x00353330 | RVA: 0x00353F30 | VA: 0x00753F30 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl knife_r3_down10(cPlayer *pEm)
+void knife_r3_down10(cPlayer *pEm)
 {
-  MOTION_INFO *p_Motion_1D8; // edi
-  cPlBody *Body_7E4; // eax
-  cObjWep *m_pWepHand_38; // ecx
-  bool IsUsePointWep; // bl
-  cPlWep *Wep_7D8; // edx
-  cPlBody *v6; // eax
-  cObjLauncher *m_pWep_34; // ecx
-  cPlBody *v8; // eax
+  MOTION_INFO *p_Motion;
+  cPlBody *Body;
+  cObjWep *pWepHand;
+  bool IsUsePointWep;
+  cPlWep *Wep;
+  cPlBody *Body2;
+  cObjLauncher *pWep;
+  cPlBody *Body3;
 
-  p_Motion_1D8 = &pEm->Motion_1D8;
+  p_Motion = &pEm->Motion_1D8;
   if ( MotionCheckCrossFrame(&pEm->Motion_1D8, 4.0) )
   {
-    Body_7E4 = pEm->Body_7E4;
-    if ( Body_7E4->m_pKnife_2C )
-      Body_7E4->m_pKnife_2C->be_flag_4 &= ~8u;
+    Body = pEm->Body_7E4;
+    if ( Body->m_pKnife_2C )
+      Body->m_pKnife_2C->be_flag_4 &= ~8u;
     pEm->setRightHand(pEm, 1);
     switch ( pG->weapon_no_4FC0 )
     {
-      case 0xDu:
+      case WEP_ROCKET_LAUNCHER_SPECIAL:
         break;
-      case 0x13u:
-      case 0x16u:
-      case 0x17u:
-      case 0x19u:
-      case 0x1Fu:
-      case 0x20u:
-        m_pWepHand_38 = pEm->Wep_7D8->m_pWepHand_38;
+      case WEP_HAND_GRENADE:
+      case WEP_INCENDIARY_GRENADE:
+      case WEP_FLASH_GRENADE:
+      case WEP_CHICKEN_EGG:
+      case WEP_BROWN_CHICKEN_EGG:
+      case WEP_GOLD_CHICKEN_EGG:
+        pWepHand = pEm->Wep_7D8->m_pWepHand_38;
         goto LABEL_7;
       default:
-        m_pWepHand_38 = pEm->Wep_7D8->m_pWep_34;
+        pWepHand = pEm->Wep_7D8->m_pWep_34;
 LABEL_7:
-        cObjWep::setDisp(m_pWepHand_38, 1, 1);
+        cObjWep::setDisp(pWepHand, 1, 1);
         break;
     }
   }
-  if ( MotionCheckCrossFrame(p_Motion_1D8, 15.0) && pG->weapon_no_4FC0 == 0xD && pG->weapon_type_4FC1 == 2 )
+  if ( MotionCheckCrossFrame(p_Motion, 15.0) && pG->weapon_no_4FC0 == WEP_ROCKET_LAUNCHER_SPECIAL && pG->weapon_type_4FC1 == 2 )
     cObjLauncher::grip((cObjLauncher *)pEm->Wep_7D8->m_pWep_34, 0);
   IsUsePointWep = IsUsePointWep();
-  if ( MotionCheckCrossFrame(p_Motion_1D8, 8.1000004) && WPadMode == 1 && IsUsePointWep && pEm->m_Work0_428 )
+  if ( MotionCheckCrossFrame(p_Motion, 8.1000004) && WPadMode == 1 && IsUsePointWep && pEm->m_Work0_428 )
   {
     PlKnifeToWepReady = 1;
-    *(_DWORD *)&pEm->r_no_0_FC = 0x600;
+    *(uint32_t *)&pEm->r_no_0_FC = 0x600;
   }
   if ( cModel::motionMove(pEm) )
   {
     if ( pEm->m_Work0_428 )
     {
-      Wep_7D8 = pEm->Wep_7D8;
-      *(_DWORD *)&pEm->r_no_0_FC = 0x10600;
-      Wep_7D8->m_CenterX_28 = 0.0;
+      Wep = pEm->Wep_7D8;
+      *(uint32_t *)&pEm->r_no_0_FC = 0x10600;
+      Wep->m_CenterX_28 = 0.0;
       m3r.m_Val1_4 = 0.0;
       m3r.m_Val0_0 = 0.0;
       pEm->m_Work1_42C = 0;
@@ -696,35 +696,33 @@ LABEL_7:
   }
   if ( (Key.btn_on_18.lo & 0x10F) != 0 )
   {
-    v6 = pEm->Body_7E4;
-    if ( v6->m_pKnife_2C )
-      v6->m_pKnife_2C->be_flag_4 &= ~8u;
+    Body2 = pEm->Body_7E4;
+    if ( Body2->m_pKnife_2C )
+      Body2->m_pKnife_2C->be_flag_4 &= ~8u;
     pEm->setRightHand(pEm, 1);
     setWepTrans(pEm, 1);
-    if ( pG->weapon_no_4FC0 != 0xD || pG->weapon_type_4FC1 != 2 )
+    if ( pG->weapon_no_4FC0 != WEP_ROCKET_LAUNCHER_SPECIAL || pG->weapon_type_4FC1 != 2 )
       goto LABEL_36;
-    m_pWep_34 = (cObjLauncher *)pEm->Wep_7D8->m_pWep_34;
+    pWep = (cObjLauncher *)pEm->Wep_7D8->m_pWep_34;
 LABEL_35:
-    cObjLauncher::grip(m_pWep_34, 0);
+    cObjLauncher::grip(pWep, 0);
 LABEL_36:
-    *(_DWORD *)&pEm->r_no_0_FC = 0;
+    *(uint32_t *)&pEm->r_no_0_FC = 0;
     return;
   }
   if ( pEm->m_Work0_428 && !joyKamae() || !pEm->m_Work0_428 && joyKamae() )
   {
-    v8 = pEm->Body_7E4;
-    if ( v8->m_pKnife_2C )
-      v8->m_pKnife_2C->be_flag_4 &= ~8u;
+    Body3 = pEm->Body_7E4;
+    if ( Body3->m_pKnife_2C )
+      Body3->m_pKnife_2C->be_flag_4 &= ~8u;
     pEm->setRightHand(pEm, 1);
     setWepTrans(pEm, 1);
-    if ( pG->weapon_no_4FC0 != 0xD || pG->weapon_type_4FC1 != 2 )
+    if ( pG->weapon_no_4FC0 != WEP_ROCKET_LAUNCHER_SPECIAL || pG->weapon_type_4FC1 != 2 )
       goto LABEL_36;
-    m_pWep_34 = (cObjLauncher *)pEm->Wep_7D8->m_pWep_34;
+    pWep = (cObjLauncher *)pEm->Wep_7D8->m_pWep_34;
     goto LABEL_35;
   }
 }
-// 8666DC: using guessed type char PlKnifeToWepReady;
-// E224B0: using guessed type int WPadMode;
 
 //======================================================================
 // knife_r2_ready
@@ -732,52 +730,52 @@ LABEL_36:
 // 1.1.0 FO: 0x00353610 | RVA: 0x00354210 | VA: 0x00754210 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl knife_r2_ready(cPlayer *pEm)
+void knife_r2_ready(cPlayer *pEm)
 {
-  bool v1; // zf
-  cPlWep *Wep_7D8; // eax
-  cPlWep *v3; // eax
-  cPlBody *Body_7E4; // eax
-  cEm *m_pEm_558; // eax
-  Vec *p_pos_94; // eax
-  cParts *PartsPtr; // eax
-  Vec pCross; // [esp+8h] [ebp-1Ch] BYREF
-  Vec src; // [esp+14h] [ebp-10h] BYREF
+  bool flag;
+  cPlWep *Wep;
+  cPlWep *Wep2;
+  cPlBody *Body;
+  cEm *pEm2;
+  Vec *p_pos;
+  cParts *PartsPtr;
+  Vec pCross;
+  Vec src;
 
-  v1 = pEm->r_no_3_FF == 0x64;
+  flag = pEm->r_no_3_FF == 0x64;
   pEm->m_Work0_428 = 0;
-  if ( v1 )
+  if ( flag )
   {
     pEm->r_no_3_FF = 0;
     pEm->m_Work0_428 = 1;
   }
   if ( (Key.btn_on_18.lo & 1) != 0 )
   {
-    Wep_7D8 = pEm->Wep_7D8;
-    if ( Wep_7D8->m_WepUd_24 )
-      Wep_7D8->m_WepUd_24 = 0;
+    Wep = pEm->Wep_7D8;
+    if ( Wep->m_WepUd_24 )
+      Wep->m_WepUd_24 = 0;
   }
   else
   {
-    v3 = pEm->Wep_7D8;
+    Wep2 = pEm->Wep_7D8;
     if ( (Key.btn_on_18.lo & 2) != 0 )
     {
-      if ( v3->m_WepUd_24 != 2 )
-        v3->m_WepUd_24 = 2;
+      if ( Wep2->m_WepUd_24 != 2 )
+        Wep2->m_WepUd_24 = 2;
     }
-    else if ( v3->m_WepUd_24 != 1 )
+    else if ( Wep2->m_WepUd_24 != 1 )
     {
-      v3->m_WepUd_24 = 1;
+      Wep2->m_WepUd_24 = 1;
     }
   }
   pEm->Wep_7D8->field_43 = 0;
   func_tbl_1057[pEm->r_no_3_FF](pEm);
   if ( joyLKamae() || pEm->Wep_7D8->field_42 > 0 || pEm->r_no_2_FE || pEm->r_no_3_FF == 3 )
   {
-    m_pEm_558 = pEm->m_pEm_558;
-    if ( m_pEm_558 )
+    pEm2 = pEm->m_pEm_558;
+    if ( pEm2 )
     {
-      p_pos_94 = &m_pEm_558->pos_94;
+      p_pos = &pEm2->pos_94;
     }
     else
     {
@@ -787,24 +785,23 @@ void __cdecl knife_r2_ready(cPlayer *pEm)
       PSMTXMultVec(pEm->mat_C, &src, &src);
       PartsPtr = cModel::getPartsPtr(pEm, 0);
       cSatMgr::hitCheck(&SatMgr, &PartsPtr->world_70, &src, &pCross, 0, (SAT_TYPE)0, 0);
-      p_pos_94 = &pCross;
+      p_pos = &pCross;
     }
-    CamCtrlShoulderSetAim(p_pos_94);
+    CamCtrlShoulderSetAim(p_pos);
   }
   else
   {
     setWepTrans(pEm, 1);
-    Body_7E4 = pEm->Body_7E4;
-    if ( Body_7E4->m_pKnife_2C )
-      Body_7E4->m_pKnife_2C->be_flag_4 &= ~8u;
+    Body = pEm->Body_7E4;
+    if ( Body->m_pKnife_2C )
+      Body->m_pKnife_2C->be_flag_4 &= ~8u;
     pEm->setRightHand(pEm, 1);
     if ( (pEm->stat_468 & 0x40) != 0 )
-      *(_DWORD *)&pEm->r_no_0_FC = 0x1100;
+      *(uint32_t *)&pEm->r_no_0_FC = 0x1100;
     else
-      *(_DWORD *)&pEm->r_no_0_FC = 0;
+      *(uint32_t *)&pEm->r_no_0_FC = 0;
   }
 }
-// 81B9E4: using guessed type int (__cdecl *func_tbl_1057[2])(cPlayer *a1);
 
 //======================================================================
 // knife_r2_set
@@ -812,9 +809,9 @@ void __cdecl knife_r2_ready(cPlayer *pEm)
 // 1.1.0 FO: 0x00353810 | RVA: 0x00354410 | VA: 0x00754410 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl knife_r2_set(cPlayer *pEm)
+void knife_r2_set(cPlayer *pEm)
 {
-  cPlWep *Wep_7D8; // eax
+  cPlWep *Wep;
 
   func_tbl_1079[pEm->r_no_3_FF](pEm);
   if ( pEm->r_no_3_FF != 4 )
@@ -835,29 +832,28 @@ void __cdecl knife_r2_set(cPlayer *pEm)
       pEm->Wep_7D8->field_43 = 1;
     if ( joyKnifeTrg() || joyKnifeOn() || joyFireTrg() || joyFireOn() || pEm->Wep_7D8->field_43 )
     {
-      Wep_7D8 = pEm->Wep_7D8;
-      *(_WORD *)&pEm->r_no_2_FE = 2;
-      if ( Wep_7D8->field_42 > 0 )
+      Wep = pEm->Wep_7D8;
+      *(uint16_t *)&pEm->r_no_2_FE = 2;
+      if ( Wep->field_42 > 0 )
       {
-        Wep_7D8->field_43 = 0;
+        Wep->field_43 = 0;
         cPlWep::lockInit_AutoKnife(pEm->Wep_7D8, 1);
       }
     }
   }
   else if ( (pEm->stat_468 & 0x40) != 0 )
   {
-    *(_DWORD *)&pEm->r_no_0_FC = 0x1100;
+    *(uint32_t *)&pEm->r_no_0_FC = 0x1100;
   }
-  else if ( pG->weapon_no_4FC0 == 0xD && joyKamae() )
+  else if ( pG->weapon_no_4FC0 == WEP_ROCKET_LAUNCHER_SPECIAL && joyKamae() )
   {
-    *(_DWORD *)&pEm->r_no_0_FC = 0x2000600;
+    *(uint32_t *)&pEm->r_no_0_FC = 0x2000600;
   }
   else
   {
-    *(_DWORD *)&pEm->r_no_0_FC = 0x30B00;
+    *(uint32_t *)&pEm->r_no_0_FC = 0x30B00;
   }
 }
-// 81B9F0: using guessed type int (__cdecl *func_tbl_1079[5])(cPlayer *a1);
 
 //======================================================================
 // knife_r2_fire
@@ -865,7 +861,7 @@ void __cdecl knife_r2_set(cPlayer *pEm)
 // 1.1.0 FO: 0x003539B0 | RVA: 0x003545B0 | VA: 0x007545B0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl knife_r2_fire(cPlayer *pEm)
+void knife_r2_fire(cPlayer *pEm)
 {
   func_tbl_1098[pEm->r_no_3_FF](pEm);
   if ( pEm->Wep_7D8->field_42 <= 0 )
@@ -873,7 +869,6 @@ void __cdecl knife_r2_fire(cPlayer *pEm)
   else
     PlWepLockCtrl_AutoKnife(pEm);
 }
-// 81BA08: using guessed type int (__cdecl *func_tbl_1098[2])(cPlayer *a1);
 
 //======================================================================
 // knife_r2_down
@@ -881,27 +876,25 @@ void __cdecl knife_r2_fire(cPlayer *pEm)
 // 1.1.0 FO: 0x00353A10 | RVA: 0x00354610 | VA: 0x00754610 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl knife_r2_down(cPlayer *pEm)
+void knife_r2_down(cPlayer *pEm)
 {
-  cPlWaist *Waist_7E0; // ecx
-  double y; // [esp+Ch] [ebp-8h]
+  cPlWaist *Waist;
+  double y;
 
   func_tbl_1115[pEm->r_no_3_FF](pEm);
-  Waist_7E0 = pEm->Waist_7E0;
+  Waist = pEm->Waist_7E0;
   if ( WPadMode == 1 )
   {
-    cPlWaist::set(Waist_7E0, 0.0, 0.40000001);
+    cPlWaist::set(Waist, 0.0, 0.40000001);
   }
   else
   {
     y = pEm->ang_A0.y;
-    pEm->ang_A0.y = y - cPlWaist::set(Waist_7E0, 0.0, 0.40000001);
+    pEm->ang_A0.y = y - cPlWaist::set(Waist, 0.0, 0.40000001);
   }
   pG->Flags_STATUS_0_501C[0] |= STA_SSCRN_ENABLE;
   cPlayer::checkCtrl(pEm);
 }
-// 81BA14: using guessed type int (__cdecl *func_tbl_1115[2])(cPlayer *a1);
-// E224B0: using guessed type int WPadMode;
 
 //======================================================================
 // PlKnifeMove
@@ -909,26 +902,25 @@ void __cdecl knife_r2_down(cPlayer *pEm)
 // 1.1.0 FO: 0x00353AC0 | RVA: 0x003546C0 | VA: 0x007546C0 | code: same
 // address taken by: prologPl_wep16, prologPl_wep26
 //======================================================================
-void __cdecl PlKnifeMove(cPlayer *pEm)
+void PlKnifeMove(cPlayer *pEm)
 {
-  cPlWep *Wep_7D8; // eax
-  cPlWep *v2; // ecx
+  cPlWep *Wep;
+  cPlWep *Wep2;
 
-  Wep_7D8 = pEm->Wep_7D8;
+  Wep = pEm->Wep_7D8;
   pEm->field_320 = 0;
-  if ( Wep_7D8->field_42 > 0 )
-    Wep_7D8->field_42 = 2;
+  if ( Wep->field_42 > 0 )
+    Wep->field_42 = 2;
   func_tbl_1053[pEm->r_no_2_FE](pEm);
-  v2 = pEm->Wep_7D8;
-  if ( v2->field_42 <= 0 )
-    cPlWep::lockMove(v2);
+  Wep2 = pEm->Wep_7D8;
+  if ( Wep2->field_42 <= 0 )
+    cPlWep::lockMove(Wep2);
   else
-    cPlWep::lockMove_AutoKnife(v2);
+    cPlWep::lockMove_AutoKnife(Wep2);
   if ( pEm->Wep_7D8->field_42 > 0 )
     PlWepLockCtrl_AutoKnife(pEm);
   pEm->checkXbutton(pEm);
 }
-// 81BA20: using guessed type int (__cdecl *func_tbl_1053[4])(cPlayer *a1);
 
 //======================================================================
 // dynInit_flt_87A730_plusPi_6FED50
@@ -941,6 +933,4 @@ void dynInit_flt_87A730_plusPi_6FED50()
 {
   flt_87A730 = flt_81BA38 + 3.141592741012573;
 }
-// 81BA38: using guessed type float flt_81BA38;
-// 87A730: using guessed type float flt_87A730;
 

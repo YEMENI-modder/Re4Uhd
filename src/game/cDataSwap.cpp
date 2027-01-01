@@ -9,8 +9,9 @@
 // FO: 0x0019EF40 | RVA: 0x0019FB40 | VA: 0x0059FB40 | address: VERIFIED
 // 1.1.0 FO: 0x0019F020 | RVA: 0x0019FC20 | VA: 0x0059FC20 | code: same
 // called by: CardMainTask, EyeOfAdaResult, MercSysResultMove, SceChapterEnd, SceMissionEnd, cCard::cCard, r333_gameResult, r40e_gameResult (+1 more)
+// call: __thiscall
 //======================================================================
-cDataSwap *__thiscall cDataSwap::cDataSwap(cDataSwap *this)
+cDataSwap *cDataSwap::cDataSwap(cDataSwap *this)
 {
   this->m_be_flag_0 = 0;
   this->m_SwapMaddr_4 = 0;
@@ -24,23 +25,24 @@ cDataSwap *__thiscall cDataSwap::cDataSwap(cDataSwap *this)
 // FO: 0x0019EF70 | RVA: 0x0019FB70 | VA: 0x0059FB70 | address: VERIFIED
 // 1.1.0 FO: 0x0019F050 | RVA: 0x0019FC50 | VA: 0x0059FC50 | code: same
 // called by: EyeOfAdaResult, MercSysResultMove, SceChapterEnd, SceMissionEnd, cCard::initialize, r333_gameResult, r40e_gameResult, r51e_EyeOfAdaResult_maybe
+// call: __thiscall
 //======================================================================
-int __thiscall cDataSwap::SwapOut(cDataSwap *this, uint32_t maddr, uint32_t size, uint32_t aaddr)
+int cDataSwap::SwapOut(cDataSwap *this, uint32_t maddr, uint32_t size, uint32_t aaddr)
 {
-  int v5; // ebx
-  void *v7; // eax
-  uint32_t AramFree; // eax
-  uint32_t m_SwapAaddr_8; // [esp-10h] [ebp-18h]
-  uint32_t m_SwapSize_C; // [esp-Ch] [ebp-14h]
+  int v5;
+  void *memAllocRet;
+  uint32_t AramFree;
+  uint32_t SwapAaddr;
+  uint32_t SwapSize;
 
   v5 = 0;
   if ( this->m_be_flag_0 )
     return 0;
   this->m_CurHeapNo_10 = MemGetCurrentHeap();
   this->m_SwapSize_C = size;
-  v7 = mem_alloc(size, 0, 0, 0, 0xDu);
-  this->m_alloc_addr_14 = v7;
-  if ( !v7 )
+  memAllocRet = mem_alloc(size, 0, 0, 0, 0xDu);
+  this->m_alloc_addr_14 = memAllocRet;
+  if ( !memAllocRet )
   {
     AramFree = cDataCtrl::getAramFree(&DC, size);
     this->m_SwapAaddr_8 = AramFree;
@@ -61,17 +63,17 @@ LABEL_10:
       this->m_be_flag_0 |= 2u;
       if ( (this->m_be_flag_0 & 2) != 0 )
       {
-        m_SwapSize_C = this->m_SwapSize_C;
-        m_SwapAaddr_8 = this->m_SwapAaddr_8;
+        SwapSize = this->m_SwapSize_C;
+        SwapAaddr = this->m_SwapAaddr_8;
         this->m_SwapMaddr_4 = maddr;
-        cAram::DmaTransReq(&Aram, 0, maddr, m_SwapAaddr_8, m_SwapSize_C, 1u);
+        cAram::DmaTransReq(&Aram, 0, maddr, SwapAaddr, SwapSize, 1u);
       }
       goto LABEL_14;
     }
     return 0;
   }
   this->m_be_flag_0 |= 1u;
-  this->m_SwapMaddr_4 = (uint32_t)v7;
+  this->m_SwapMaddr_4 = (uint32_t)memAllocRet;
 LABEL_14:
   if ( (this->m_be_flag_0 & 3) != 0 )
   {
@@ -82,15 +84,15 @@ LABEL_14:
   }
   return v5;
 }
-// 865C68: using guessed type int NGC_ARAM_ADDR;
 
 //======================================================================
 // cDataSwap::SwapIn
 // FO: 0x0019F0B0 | RVA: 0x0019FCB0 | VA: 0x0059FCB0 | address: VERIFIED
 // 1.1.0 FO: 0x0019F190 | RVA: 0x0019FD90 | VA: 0x0059FD90 | code: same
 // called by: EyeOfAdaResult, MercSysResultMove, SceChapterEnd, SceMissionEnd, cCard::workDestroy, r333_gameResult, r40e_gameResult, r51e_EyeOfAdaResult_maybe
+// call: __thiscall
 //======================================================================
-void __thiscall cDataSwap::SwapIn(cDataSwap *this)
+void cDataSwap::SwapIn(cDataSwap *this)
 {
   if ( this->m_be_flag_0 )
   {
@@ -108,5 +110,4 @@ void __thiscall cDataSwap::SwapIn(cDataSwap *this)
     this->m_be_flag_0 = 0;
   }
 }
-// 865C68: using guessed type int NGC_ARAM_ADDR;
 

@@ -13,8 +13,9 @@ float flt_857FB0; // weak | EXE VA 0x00C54730 (1.1.0: 0x00C57FB0) VERIFIED
 // FO: 0x001F2050 | RVA: 0x001F2C50 | VA: 0x005F2C50 | address: VERIFIED
 // 1.1.0 FO: 0x001F2180 | RVA: 0x001F2D80 | VA: 0x005F2D80 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEsp0c *__thiscall cEsp0c::cEsp0c(cEsp0c *this)
+cEsp0c *cEsp0c::cEsp0c(cEsp0c *this)
 {
   cEsp::cEsp(this);
   this->__vftable = &cEsp0c::`vftable';
@@ -26,35 +27,36 @@ cEsp0c *__thiscall cEsp0c::cEsp0c(cEsp0c *this)
 // FO: 0x001F2080 | RVA: 0x001F2C80 | VA: 0x005F2C80 | address: VERIFIED
 // 1.1.0 FO: 0x001F21B0 | RVA: 0x001F2DB0 | VA: 0x005F2DB0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEsp0c::move(cEsp0c *this)
+void cEsp0c::move(cEsp0c *this)
 {
-  uint8_t m_Col_start_r_88; // cl
-  uint8_t m_Col_start_g_89; // dl
-  double v4; // st6
-  uint8_t m_Col_start_b_8A; // cl
-  double v6; // st7
-  uint8_t m_Col_start_a_8B; // dl
-  float x; // ecx
-  float y; // edx
-  float z; // ecx
-  ESPSEQ_CONTROL pSct; // [esp+4h] [ebp-20h] BYREF
+  uint8_t Col_start_r;
+  uint8_t Col_start_g;
+  double v4;
+  uint8_t Col_start_b;
+  double Size_base_y;
+  uint8_t Col_start_a;
+  float x;
+  float y;
+  float z;
+  ESPSEQ_CONTROL pSct;
 
   bzero(&pSct, 0x1Cu);
-  m_Col_start_r_88 = this->m_Col_start_r_88;
-  m_Col_start_g_89 = this->m_Col_start_g_89;
+  Col_start_r = this->m_Col_start_r_88;
+  Col_start_g = this->m_Col_start_g_89;
   v4 = this->m_Size_base_x_74 * 0.004999999888241291;
-  *(_WORD *)((char *)&pSct.flags_0 + 1) |= 0x106u;
+  *(uint16_t *)((char *)&pSct.flags_0 + 1) |= 0x106u;
   pSct.field_10 = v4;
-  pSct.color_R_18 = m_Col_start_r_88;
-  m_Col_start_b_8A = this->m_Col_start_b_8A;
-  v6 = 0.004999999888241291 * this->m_Size_base_y_78;
-  pSct.color_G_19 = m_Col_start_g_89;
-  pSct.field_14 = v6;
-  m_Col_start_a_8B = this->m_Col_start_a_8B;
-  pSct.color_B_1A = m_Col_start_b_8A;
+  pSct.color_R_18 = Col_start_r;
+  Col_start_b = this->m_Col_start_b_8A;
+  Size_base_y = 0.004999999888241291 * this->m_Size_base_y_78;
+  pSct.color_G_19 = Col_start_g;
+  pSct.field_14 = Size_base_y;
+  Col_start_a = this->m_Col_start_a_8B;
+  pSct.color_B_1A = Col_start_b;
   x = this->m_Speed_40.x;
-  pSct.color_A_1B = m_Col_start_a_8B;
+  pSct.color_A_1B = Col_start_a;
   y = this->m_Speed_40.y;
   pSct.field_4.x = x;
   z = this->m_Speed_40.z;
@@ -92,45 +94,46 @@ void __thiscall cEsp0c::move(cEsp0c *this)
 // FO: 0x001F21D0 | RVA: 0x001F2DD0 | VA: 0x005F2DD0 | address: VERIFIED
 // 1.1.0 FO: 0x001F2300 | RVA: 0x001F2F00 | VA: 0x005F2F00 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-BOOL __thiscall cEsp0c::SetFreeWork(cEsp0c *this, cEspSeqTbl *pSeq, uint32_t *pRand_seed)
+BOOL cEsp0c::SetFreeWork(cEsp0c *this, cEspSeqTbl *pSeq, uint32_t *pRand_seed)
 {
-  cEspSeqTbl *v3; // edi
-  cParts *m_pParts_2C; // eax
-  int v6; // ecx
-  double v8; // st7
-  Vec *a3; // [esp+18h] [ebp-4h] BYREF
+  cEspSeqTbl *espSeqTbl;
+  cParts *pParts;
+  int v6;
+  double v8;
+  Vec *vec2;
 
-  v3 = pSeq;
+  espSeqTbl = pSeq;
   this->m_Free.EstOwner = pSeq->Work8[0];
-  this->m_Free.EstNo = v3->Work8[1];
-  this->m_Free.EstOwner_wt = v3->Work32[0];
-  this->m_Free.EstNo_wt = v3->Work32[1];
-  m_pParts_2C = this->m_pParts_2C;
-  if ( m_pParts_2C != pEffParentWorld )
+  this->m_Free.EstNo = espSeqTbl->Work8[1];
+  this->m_Free.EstOwner_wt = espSeqTbl->Work32[0];
+  this->m_Free.EstNo_wt = espSeqTbl->Work32[1];
+  pParts = this->m_pParts_2C;
+  if ( pParts != pEffParentWorld )
   {
-    cEsp::ApplyMatrix(this, m_pParts_2C->mat_C);
+    cEsp::ApplyMatrix(this, pParts->mat_C);
     this->m_pParts_2C = (cParts *)pEffParentWorld;
   }
-  v6 = v3->Work8[2];
-  if ( v3->Work8[2] )
+  v6 = espSeqTbl->Work8[2];
+  if ( espSeqTbl->Work8[2] )
   {
-    if ( v3->Work8[2] == 1 )
+    if ( espSeqTbl->Work8[2] == 1 )
     {
-      this->m_Pos_34.y = cSatMgr::getFloor(&SatMgr, &this->m_Pos_34, &a3, 600.0, 100000.0, 0) + 65.0 + v3->Vec0_D8.y;
+      this->m_Pos_34.y = cSatMgr::getFloor(&SatMgr, &this->m_Pos_34, &vec2, 600.0, 100000.0, 0) + 65.0 + espSeqTbl->Vec0_D8.y;
     }
     else
     {
-      if ( v3->Work8[2] != 2 )
+      if ( espSeqTbl->Work8[2] != 2 )
       {
 LABEL_6:
         cLog::err_nullsubver(0, 0, "ESP0C : Type[%d] Invalid Trans.", v6);
         return 0;
       }
-      this->m_Pos_34.y = cSatMgr::getFloor(&SatMgr, &this->m_Pos_34, &a3, 600.0, 100000.0, 0) + 65.0;
+      this->m_Pos_34.y = cSatMgr::getFloor(&SatMgr, &this->m_Pos_34, &vec2, 600.0, 100000.0, 0) + 65.0;
       if ( GetWaterHeight(&this->m_Pos_34, (float *)&pSeq) )
       {
-        v8 = v3->Vec0_D8.y + *(float *)&pSeq;
+        v8 = espSeqTbl->Vec0_D8.y + *(float *)&pSeq;
         if ( this->m_Pos_34.y < v8 )
         {
           this->m_Pos_34.y = v8;
@@ -139,10 +142,10 @@ LABEL_6:
       }
     }
   }
-  v6 = v3->Work8[3];
-  if ( v3->Work8[3] )
+  v6 = espSeqTbl->Work8[3];
+  if ( espSeqTbl->Work8[3] )
   {
-    if ( v3->Work8[3] != 1 )
+    if ( espSeqTbl->Work8[3] != 1 )
       goto LABEL_6;
     if ( EffAreaCheckInRoom(&this->m_Pos_34) )
       PushEsp(this);
@@ -156,18 +159,18 @@ LABEL_6:
 // 1.1.0 FO: 0x001F24E0 | RVA: 0x001F30E0 | VA: 0x005F30E0 | code: same
 // address taken by: EffSetId
 //======================================================================
-cEsp *__cdecl Esp0c_Create()
+cEsp *Esp0c_Create()
 {
-  cEsp *v0; // eax
-  cEsp *v1; // esi
+  cEsp *esp;
+  cEsp *esp2;
 
-  v0 = cEsp::operator_new();
-  v1 = v0;
-  if ( !v0 )
+  esp = cEsp::operator_new();
+  esp2 = esp;
+  if ( !esp )
     return 0;
-  cEsp::cEsp(v0);
-  v1->__vftable = &cEsp0c::`vftable';
-  return v1;
+  cEsp::cEsp(esp);
+  esp2->__vftable = &cEsp0c::`vftable';
+  return esp2;
 }
 
 //======================================================================
@@ -176,8 +179,9 @@ cEsp *__cdecl Esp0c_Create()
 // 1.1.0 FO: 0x001F2520 | RVA: 0x001F3120 | VA: 0x005F3120 | code: same
 // GameCube name: cEsp0c::~cEsp0c
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEsp0c *__thiscall cEsp0c::cEsp0c_dtor(cEsp0c *this, char a2)
+cEsp0c *cEsp0c::cEsp0c_dtor(cEsp0c *this, char a2)
 {
   cEsp::cEsp_dtor_0(this);
   if ( (a2 & 1) != 0 )
@@ -196,6 +200,4 @@ void dynInit_flt_857FB0_plusPi_6FD070()
 {
   flt_857FB0 = flt_802738 + 3.141592741012573;
 }
-// 802738: using guessed type float flt_802738;
-// 857FB0: using guessed type float flt_857FB0;
 

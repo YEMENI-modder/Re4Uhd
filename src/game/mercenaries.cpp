@@ -50,8 +50,9 @@ _UNKNOWN unk_98967F; // weak | EXE VA 0x00D85DFF (1.1.0: 0x00D8967F) LIKELY
 // FO: 0x0030DA30 | RVA: 0x0030E630 | VA: 0x0070E630 | address: VERIFIED
 // 1.1.0 FO: 0x0030E450 | RVA: 0x0030F050 | VA: 0x0070F050 | code: same
 // called by: R400Init
+// does: Clears the Mercenaries data.
 //======================================================================
-bool __cdecl MercSysInitStage()
+bool MercSysInitStage()
 {
   memset(&MercSysWk, 0, sizeof(MercSysWk));
   return 1;
@@ -63,78 +64,78 @@ bool __cdecl MercSysInitStage()
 // 1.1.0 FO: 0x0030E470 | RVA: 0x0030F070 | VA: 0x0070F070 | code: same
 // called by: EyeOfAdaResult, MercSysResultInit, r333_gameResult, stageSelect
 //======================================================================
-void __cdecl MercSysGetSaveWork(MercSysSaveWork *pSaveWk)
+void MercSysGetSaveWork(MercSysSaveWork *pSaveWk)
 {
-  MercSysHighScoreEnum *p_HFlag; // ebx
-  unsigned int v2; // ecx
-  int v3; // eax
-  MercSysRankIdEnum *v4; // edi
-  unsigned int v5; // esi
-  int v6; // esi
-  int v7; // esi
-  int v8; // esi
-  int v9; // esi
-  int v10; // esi
-  MercSysHighScoreEnum *v11; // [esp+14h] [ebp-4h]
+  MercSysHighScoreEnum *p_HFlag;
+  uint32_t v2;
+  int v3;
+  MercSysRankIdEnum *v4;
+  uint32_t v5;
+  int v6;
+  int v7;
+  int v8;
+  int v9;
+  int v10;
+  MercSysHighScoreEnum *v11;
 
   p_HFlag = &pSaveWk->Room[0].HFlag;
-  v2 = 0xFFFFFFD0 - (_DWORD)pSaveWk;
+  v2 = 0xFFFFFFD0 - (uint32_t)pSaveWk;
   v3 = 2;
   v4 = pSaveWk->Rank[1];
   v11 = &pSaveWk->Room[0].HFlag;
   while ( 1 )
   {
-    v5 = *(Flags_CONFIG_0 *)((char *)pSys->flags_CONFIG_0 + (_DWORD)v4 + v2);
-    *((_DWORD *)p_HFlag + 0xFFFFFFFF) = (v5 >> 0x1C) & 7;
-    *((_DWORD *)p_HFlag + 0xFFFFFFFE) = 0xA * (v5 & 0xFFFFFFF);
+    v5 = *(Flags_CONFIG_0 *)((char *)pSys->flags_CONFIG_0 + (uint32_t)v4 + v2);
+    *((uint32_t *)p_HFlag + 0xFFFFFFFF) = (v5 >> 0x1C) & 7;
+    *((uint32_t *)p_HFlag + 0xFFFFFFFE) = 0xA * (v5 & 0xFFFFFFF);
     *p_HFlag = v5 >> 0x1F;
     v6 = 0;
-    if ( ((0x80000000 >> ((v3 - 2) & 0x1F)) & *(&pSys->field_20 + ((unsigned int)(v3 - 2) >> 5))) != 0 )
+    if ( ((0x80000000 >> ((v3 - 2) & 0x1F)) & *(&pSys->field_20 + ((uint32_t)(v3 - 2) >> 5))) != 0 )
       v6 = 4;
-    if ( ((0x80000000 >> ((v3 - 1) & 0x1F)) & *(&pSys->field_20 + ((unsigned int)(v3 - 1) >> 5))) != 0 )
+    if ( ((0x80000000 >> ((v3 - 1) & 0x1F)) & *(&pSys->field_20 + ((uint32_t)(v3 - 1) >> 5))) != 0 )
       v6 |= 2u;
-    if ( ((0x80000000 >> (v3 & 0x1F)) & *(&pSys->field_20 + ((unsigned int)v3 >> 5))) != 0 )
+    if ( ((0x80000000 >> (v3 & 0x1F)) & *(&pSys->field_20 + ((uint32_t)v3 >> 5))) != 0 )
       v6 |= 1u;
-    *((_DWORD *)v4 + 0xFFFFFFFC) = v6;
+    *((uint32_t *)v4 + 0xFFFFFFFC) = v6;
     v7 = 0;
-    if ( ((0x80000000 >> ((v3 + 1) & 0x1F)) & *(&pSys->field_20 + ((unsigned int)(v3 + 1) >> 5))) != 0 )
+    if ( ((0x80000000 >> ((v3 + 1) & 0x1F)) & *(&pSys->field_20 + ((uint32_t)(v3 + 1) >> 5))) != 0 )
       v7 = 4;
-    if ( ((0x80000000 >> ((v3 + 2) & 0x1F)) & *(&pSys->field_20 + ((unsigned int)(v3 + 2) >> 5))) != 0 )
+    if ( ((0x80000000 >> ((v3 + 2) & 0x1F)) & *(&pSys->field_20 + ((uint32_t)(v3 + 2) >> 5))) != 0 )
       v7 |= 2u;
-    if ( ((0x80000000 >> ((v3 + 3) & 0x1F)) & *(&pSys->field_20 + ((unsigned int)(v3 + 3) >> 5))) != 0 )
+    if ( ((0x80000000 >> ((v3 + 3) & 0x1F)) & *(&pSys->field_20 + ((uint32_t)(v3 + 3) >> 5))) != 0 )
       v7 |= 1u;
     *v4 = v7;
     v8 = 0;
-    if ( ((0x80000000 >> ((v3 + 4) & 0x1F)) & *(&pSys->field_20 + ((unsigned int)(v3 + 4) >> 5))) != 0 )
+    if ( ((0x80000000 >> ((v3 + 4) & 0x1F)) & *(&pSys->field_20 + ((uint32_t)(v3 + 4) >> 5))) != 0 )
       v8 = 4;
-    if ( ((0x80000000 >> ((v3 + 5) & 0x1F)) & *(&pSys->field_20 + ((unsigned int)(v3 + 5) >> 5))) != 0 )
+    if ( ((0x80000000 >> ((v3 + 5) & 0x1F)) & *(&pSys->field_20 + ((uint32_t)(v3 + 5) >> 5))) != 0 )
       v8 |= 2u;
-    if ( ((0x80000000 >> ((v3 + 6) & 0x1F)) & *(&pSys->field_20 + ((unsigned int)(v3 + 6) >> 5))) != 0 )
+    if ( ((0x80000000 >> ((v3 + 6) & 0x1F)) & *(&pSys->field_20 + ((uint32_t)(v3 + 6) >> 5))) != 0 )
       v8 |= 1u;
-    *((_DWORD *)v4 + 4) = v8;
+    *((uint32_t *)v4 + 4) = v8;
     v9 = 0;
-    if ( ((0x80000000 >> ((v3 + 7) & 0x1F)) & *(&pSys->field_20 + ((unsigned int)(v3 + 7) >> 5))) != 0 )
+    if ( ((0x80000000 >> ((v3 + 7) & 0x1F)) & *(&pSys->field_20 + ((uint32_t)(v3 + 7) >> 5))) != 0 )
       v9 = 4;
-    if ( ((0x80000000 >> ((v3 + 8) & 0x1F)) & *(&pSys->field_20 + ((unsigned int)(v3 + 8) >> 5))) != 0 )
+    if ( ((0x80000000 >> ((v3 + 8) & 0x1F)) & *(&pSys->field_20 + ((uint32_t)(v3 + 8) >> 5))) != 0 )
       v9 |= 2u;
-    if ( ((0x80000000 >> ((v3 + 9) & 0x1F)) & *(&pSys->field_20 + ((unsigned int)(v3 + 9) >> 5))) != 0 )
+    if ( ((0x80000000 >> ((v3 + 9) & 0x1F)) & *(&pSys->field_20 + ((uint32_t)(v3 + 9) >> 5))) != 0 )
       v9 |= 1u;
-    *((_DWORD *)v4 + 8) = v9;
+    *((uint32_t *)v4 + 8) = v9;
     v10 = 0;
-    if ( ((0x80000000 >> ((v3 + 0xA) & 0x1F)) & *(&pSys->field_20 + ((unsigned int)(v3 + 0xA) >> 5))) != 0 )
+    if ( ((0x80000000 >> ((v3 + 0xA) & 0x1F)) & *(&pSys->field_20 + ((uint32_t)(v3 + 0xA) >> 5))) != 0 )
       v10 = 4;
-    if ( ((0x80000000 >> ((v3 + 0xB) & 0x1F)) & *(&pSys->field_20 + ((unsigned int)(v3 + 0xB) >> 5))) != 0 )
+    if ( ((0x80000000 >> ((v3 + 0xB) & 0x1F)) & *(&pSys->field_20 + ((uint32_t)(v3 + 0xB) >> 5))) != 0 )
       v10 |= 2u;
-    if ( ((0x80000000 >> ((v3 + 0xC) & 0x1F)) & *(&pSys->field_20 + ((unsigned int)(v3 + 0xC) >> 5))) != 0 )
+    if ( ((0x80000000 >> ((v3 + 0xC) & 0x1F)) & *(&pSys->field_20 + ((uint32_t)(v3 + 0xC) >> 5))) != 0 )
       v10 |= 1u;
-    *((_DWORD *)v4 + 0xC) = v10;
+    *((uint32_t *)v4 + 0xC) = v10;
     p_HFlag = v11 + 3;
     v3 += 0xF;
     ++v4;
     v11 += 3;
     if ( v3 >= 0x3E )
       break;
-    v2 = 0xFFFFFFD0 - (_DWORD)pSaveWk;
+    v2 = 0xFFFFFFD0 - (uint32_t)pSaveWk;
   }
 }
 
@@ -144,23 +145,23 @@ void __cdecl MercSysGetSaveWork(MercSysSaveWork *pSaveWk)
 // 1.1.0 FO: 0x0030E7A0 | RVA: 0x0030F3A0 | VA: 0x0070F3A0 | code: same
 // called by: EyeOfAdaResult, MercSysResultInit, r333_gameResult
 //======================================================================
-void __cdecl MercSysSetSaveWork(MercSysSaveWork *pSaveWk)
+void MercSysSetSaveWork(MercSysSaveWork *pSaveWk)
 {
-  int v1; // edi
-  int v2; // ebx
-  MercSysPlTypeEnum *p_PlType; // ecx
-  int v4; // esi
-  int v5; // eax
-  unsigned int v6; // edx
-  DWORD *v7; // edx
-  unsigned int v8; // ebx
-  char v9; // cl
-  DWORD *v10; // eax
-  unsigned int v11; // edx
-  MercSysPlTypeEnum *v12; // [esp+Ch] [ebp-10h]
-  int v13; // [esp+10h] [ebp-Ch]
-  int v14; // [esp+14h] [ebp-8h]
-  int *v15; // [esp+18h] [ebp-4h]
+  int v1;
+  int v2;
+  MercSysPlTypeEnum *p_PlType;
+  int v4;
+  int v5;
+  uint32_t v6;
+  DWORD *v7;
+  uint32_t v8;
+  char v9;
+  DWORD *v10;
+  uint32_t v11;
+  MercSysPlTypeEnum *v12;
+  int v13;
+  int v14;
+  int *v15;
 
   v1 = 0;
   v2 = 0x10;
@@ -169,8 +170,8 @@ void __cdecl MercSysSetSaveWork(MercSysSaveWork *pSaveWk)
   v12 = &pSaveWk->Room[0].PlType;
   do
   {
-    *(Flags_CONFIG_0 *)((char *)pSys->flags_CONFIG_0 + v2) = (*((_DWORD *)p_PlType + 0xFFFFFFFF) / 0xAu) & 0xFFFFFFF
-                                                           | ((*p_PlType & 7 | (8 * *((_DWORD *)p_PlType + 1))) << 0x1C);
+    *(Flags_CONFIG_0 *)((char *)pSys->flags_CONFIG_0 + v2) = (*((uint32_t *)p_PlType + 0xFFFFFFFF) / 0xAu) & 0xFFFFFFF
+                                                           | ((*p_PlType & 7 | (8 * *((uint32_t *)p_PlType + 1))) << 0x1C);
     v4 = 0;
     v15 = (int *)((char *)&pSaveWk->Room[2].HFlag + v2);
     do
@@ -182,14 +183,14 @@ void __cdecl MercSysSetSaveWork(MercSysSaveWork *pSaveWk)
         *(&pSys->field_20 + (v6 >> 5)) |= 0x80000000 >> (v5 & 0x1F);
       else
         *(&pSys->field_20 + (v6 >> 5)) &= ~(0x80000000 >> (v5 & 0x1F));
-      v7 = &pSys->field_20 + ((unsigned int)(v5 + 1) >> 5);
+      v7 = &pSys->field_20 + ((uint32_t)(v5 + 1) >> 5);
       v8 = 0x80000000 >> ((v5 + 1) & 0x1F);
       if ( (v14 & 2) != 0 )
         *v7 |= v8;
       else
         *v7 &= ~v8;
       v9 = v5 + 2;
-      v10 = &pSys->field_20 + ((unsigned int)(v5 + 2) >> 5);
+      v10 = &pSys->field_20 + ((uint32_t)(v5 + 2) >> 5);
       v11 = 0x80000000 >> (v9 & 0x1F);
       if ( (v14 & 1) != 0 )
         *v10 |= v11;
@@ -213,15 +214,16 @@ void __cdecl MercSysSetSaveWork(MercSysSaveWork *pSaveWk)
 // FO: 0x0030DF00 | RVA: 0x0030EB00 | VA: 0x0070EB00 | address: VERIFIED
 // 1.1.0 FO: 0x0030E920 | RVA: 0x0030F520 | VA: 0x0070F520 | code: same
 // called by: em10SetPoint
+// does: Adds score in Mercenaries and updates the combo.
 //======================================================================
-bool __cdecl MercSysSetPoint(MERCE_TYPE type, int point)
+bool MercSysSetPoint(MERCE_TYPE type, int point)
 {
-  int ComboCount; // ecx
-  int v4; // edi
-  int v5; // ecx
-  int v6; // eax
-  int v7; // edx
-  uint32_t v8; // ecx
+  int ComboCount;
+  int v4;
+  int v5;
+  int v6;
+  int v7;
+  uint32_t v8;
 
   if ( (pG->Flags_SYSTEM_0_54 & SYS_OMAKE_ETC_GAME) != 0 )
   {
@@ -256,7 +258,7 @@ bool __cdecl MercSysSetPoint(MERCE_TYPE type, int point)
       v5 = MercSysWk.Data.ComboCount;
     }
     v6 = v5 - 1;
-    if ( (unsigned int)(v5 - 1) >= 9 )
+    if ( (uint32_t)(v5 - 1) >= 9 )
       v6 = 9;
     v7 = defaultScoreTbl[type];
     v8 = addScoreTbl[type][v6] - v7;
@@ -279,10 +281,11 @@ bool __cdecl MercSysSetPoint(MERCE_TYPE type, int point)
 // FO: 0x0030E060 | RVA: 0x0030EC60 | VA: 0x0070EC60 | address: VERIFIED
 // 1.1.0 FO: 0x0030EA80 | RVA: 0x0030F680 | VA: 0x0070F680 | code: same
 // called by: cItemMgr::get
+// does: Adds seconds to the Mercenaries clock.
 //======================================================================
-bool __cdecl MercSysSetAddTime(int time)
+bool MercSysSetAddTime(int time)
 {
-  bool result; // al
+  bool result;
 
   result = 1;
   if ( (pG->Flags_SYSTEM_0_54 & SYS_OMAKE_ETC_GAME) != 0 )
@@ -298,8 +301,9 @@ bool __cdecl MercSysSetAddTime(int time)
 // FO: 0x0030E0A0 | RVA: 0x0030ECA0 | VA: 0x0070ECA0 | address: VERIFIED
 // 1.1.0 FO: 0x0030EAC0 | RVA: 0x0030F6C0 | VA: 0x0070F6C0 | code: same
 // called by: cItemMgr::get
+// does: Starts or extends the bonus-point time in Mercenaries.
 //======================================================================
-bool __cdecl MercSysSetBonusTime(int time)
+bool MercSysSetBonusTime(int time)
 {
   if ( (pG->Flags_SYSTEM_0_54 & SYS_OMAKE_ETC_GAME) != 0 )
   {
@@ -320,9 +324,9 @@ bool __cdecl MercSysSetBonusTime(int time)
 // 1.1.0 FO: 0x0030EB30 | RVA: 0x0030F730 | VA: 0x0070F730 | code: same
 // called by: MercResult::move
 //======================================================================
-void __cdecl IdSetTrans(IDSystem *pIdSys, int idmNo, ID_CLASS idcNo, bool flag)
+void IdSetTrans(IDSystem *pIdSys, int idmNo, ID_CLASS idcNo, bool flag)
 {
-  ID_UNIT *pIdUnit; // eax
+  ID_UNIT *pIdUnit;
 
   pIdUnit = IDSystem::unitPtr(pIdSys, idmNo, idcNo);
   if ( pIdUnit )
@@ -344,9 +348,9 @@ void __cdecl IdSetTrans(IDSystem *pIdSys, int idmNo, ID_CLASS idcNo, bool flag)
 // 1.1.0 FO: 0x0030EB80 | RVA: 0x0030F780 | VA: 0x0070F780 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl IdSetAnmStart(IDSystem *pIdSys, int idmNo, ID_CLASS idcNo, bool flag)
+void IdSetAnmStart(IDSystem *pIdSys, int idmNo, ID_CLASS idcNo, bool flag)
 {
-  ID_UNIT *pIdUnit; // eax
+  ID_UNIT *pIdUnit;
 
   pIdUnit = IDSystem::unitPtr(pIdSys, idmNo, idcNo);
   if ( pIdUnit )
@@ -369,9 +373,9 @@ void __cdecl IdSetAnmStart(IDSystem *pIdSys, int idmNo, ID_CLASS idcNo, bool fla
 // 1.1.0 FO: 0x0030EBF0 | RVA: 0x0030F7F0 | VA: 0x0070F7F0 | code: same
 // called by: MercSysMoveScore
 //======================================================================
-void __cdecl IdSetColInit(IDSystem *pIdSys, int idmNo, ID_CLASS idcNo)
+void IdSetColInit(IDSystem *pIdSys, int idmNo, ID_CLASS idcNo)
 {
-  ID_UNIT *pIdUnit; // eax
+  ID_UNIT *pIdUnit;
 
   pIdUnit = IDSystem::unitPtr(pIdSys, idmNo, idcNo);
   if ( pIdUnit )
@@ -394,9 +398,9 @@ void __cdecl IdSetColInit(IDSystem *pIdSys, int idmNo, ID_CLASS idcNo)
 // 1.1.0 FO: 0x0030EC60 | RVA: 0x0030F860 | VA: 0x0070F860 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl IdSetColLoop(IDSystem *pIdSys, int idmNo, ID_CLASS idcNo, bool flag)
+void IdSetColLoop(IDSystem *pIdSys, int idmNo, ID_CLASS idcNo, bool flag)
 {
-  ID_UNIT *pIdUnit; // eax
+  ID_UNIT *pIdUnit;
 
   pIdUnit = IDSystem::unitPtr(pIdSys, idmNo, idcNo);
   if ( pIdUnit )
@@ -418,25 +422,25 @@ void __cdecl IdSetColLoop(IDSystem *pIdSys, int idmNo, ID_CLASS idcNo, bool flag
 // 1.1.0 FO: 0x0030ECB0 | RVA: 0x0030F8B0 | VA: 0x0070F8B0 | code: same
 // called by: MercResult::move, MercSysMoveScore
 //======================================================================
-void __cdecl IdSetColStart(IDSystem *pIdSys, int idmNo0, int idmNo1, ID_CLASS idcNo)
+void IdSetColStart(IDSystem *pIdSys, int idmNo0, int idmNo1, ID_CLASS idcNo)
 {
-  ID_UNIT *v4; // esi
-  ID_UNIT *v5; // eax
+  ID_UNIT *unit;
+  ID_UNIT *unit2;
 
-  v4 = IDSystem::unitPtr(pIdSys, idmNo0, idcNo);
-  v5 = IDSystem::unitPtr(pIdSys, idmNo1, idcNo);
-  if ( v4 && v5 )
+  unit = IDSystem::unitPtr(pIdSys, idmNo0, idcNo);
+  unit2 = IDSystem::unitPtr(pIdSys, idmNo1, idcNo);
+  if ( unit && unit2 )
   {
-    v4->col0_R_EC = v5->col0_R_EC;
-    v4->col0_G_ED = v5->col0_G_ED;
-    v4->col0_B_EE = v5->col0_B_EE;
-    v4->col0_A_EF = v5->col0_A_EF;
-    v4->col1_R_F0 = v5->col1_R_F0;
-    v4->col1_G_F1 = v5->col1_G_F1;
-    v4->col1_B_F2 = v5->col1_B_F2;
-    v4->col1_A_F3 = v5->col1_A_F3;
-    v4->pAlphaCurve_13C = v5->pAlphaCurve_13C;
-    v4->col_time_82 = 0;
+    unit->col0_R_EC = unit2->col0_R_EC;
+    unit->col0_G_ED = unit2->col0_G_ED;
+    unit->col0_B_EE = unit2->col0_B_EE;
+    unit->col0_A_EF = unit2->col0_A_EF;
+    unit->col1_R_F0 = unit2->col1_R_F0;
+    unit->col1_G_F1 = unit2->col1_G_F1;
+    unit->col1_B_F2 = unit2->col1_B_F2;
+    unit->col1_A_F3 = unit2->col1_A_F3;
+    unit->pAlphaCurve_13C = unit2->pAlphaCurve_13C;
+    unit->col_time_82 = 0;
   }
   else
   {
@@ -450,14 +454,14 @@ void __cdecl IdSetColStart(IDSystem *pIdSys, int idmNo0, int idmNo1, ID_CLASS id
 // 1.1.0 FO: 0x0030EDB0 | RVA: 0x0030F9B0 | VA: 0x0070F9B0 | code: same
 // called by: MercResult::move, MercSysMoveScore, stageSelect
 //======================================================================
-void __cdecl IdSetNum(IDSystem *pIdSys, int idmNo, ID_CLASS idcNo, int num, int max, int keta, uint32_t nonZero)
+void IdSetNum(IDSystem *pIdSys, int idmNo, ID_CLASS idcNo, int num, int max, int keta, uint32_t nonZero)
 {
-  int v7; // ecx
-  int i; // esi
-  int v9; // ebx
-  ID_UNIT *v11; // eax
-  uint8_t v12; // cl
-  int v13[32]; // [esp+14h] [ebp-84h]
+  int v7;
+  int i;
+  int v9;
+  ID_UNIT *unit;
+  uint8_t v12;
+  int v13[32];
 
   v7 = num;
   if ( num > max )
@@ -469,20 +473,20 @@ void __cdecl IdSetNum(IDSystem *pIdSys, int idmNo, ID_CLASS idcNo, int num, int 
   {
     while ( 1 )
     {
-      v11 = IDSystem::unitPtr(pIdSys, idmNo + v9, idcNo);
-      if ( !v11 )
+      unit = IDSystem::unitPtr(pIdSys, idmNo + v9, idcNo);
+      if ( !unit )
         break;
       if ( nonZero || v13[v9] || !v9 )
       {
         v12 = v13[v9];
-        v11->be_flag_0 |= 8u;
-        v11->tex_flag_8B |= 2u;
+        unit->be_flag_0 |= 8u;
+        unit->tex_flag_8B |= 2u;
         nonZero = 1;
-        v11->texNo_7A = v12;
+        unit->texNo_7A = v12;
       }
       else
       {
-        v11->be_flag_0 &= ~8u;
+        unit->be_flag_0 &= ~8u;
       }
       if ( --v9 < 0 )
         return;
@@ -497,9 +501,9 @@ void __cdecl IdSetNum(IDSystem *pIdSys, int idmNo, ID_CLASS idcNo, int num, int 
 // 1.1.0 FO: 0x0030EEE0 | RVA: 0x0030FAE0 | VA: 0x0070FAE0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl IdSetTexNo(IDSystem *pIdSys, int idmNo, ID_CLASS idcNo, int texNo)
+void IdSetTexNo(IDSystem *pIdSys, int idmNo, ID_CLASS idcNo, int texNo)
 {
-  ID_UNIT *pIdUnit; // eax
+  ID_UNIT *pIdUnit;
 
   pIdUnit = IDSystem::unitPtr(pIdSys, idmNo, idcNo);
   if ( pIdUnit )
@@ -519,9 +523,9 @@ void __cdecl IdSetTexNo(IDSystem *pIdSys, int idmNo, ID_CLASS idcNo, int texNo)
 // 1.1.0 FO: 0x0030EF30 | RVA: 0x0030FB30 | VA: 0x0070FB30 | code: same
 // called by: nobody found
 //======================================================================
-bool __cdecl IdIsAnimEnd(IDSystem *pIdSys, int idmNo, ID_CLASS idcNo)
+bool IdIsAnimEnd(IDSystem *pIdSys, int idmNo, ID_CLASS idcNo)
 {
-  ID_UNIT *pIdUnit; // eax
+  ID_UNIT *pIdUnit;
 
   pIdUnit = IDSystem::unitPtr(pIdSys, idmNo, idcNo);
   if ( pIdUnit )
@@ -535,8 +539,9 @@ bool __cdecl IdIsAnimEnd(IDSystem *pIdSys, int idmNo, ID_CLASS idcNo)
 // FO: 0x0030E560 | RVA: 0x0030F160 | VA: 0x0070F160 | address: VERIFIED
 // 1.1.0 FO: 0x0030EF80 | RVA: 0x0030FB80 | VA: 0x0070FB80 | code: same
 // called by: SubScreenExit
+// call: __thiscall
 //======================================================================
-void __thiscall MercID::set(MercID *this)
+void MercID::set(MercID *this)
 {
   IdTexRelease((TEX_OWNER)6);
   IdTexDataLoad(this->_eff_0, (TEX_OWNER)6);
@@ -547,8 +552,9 @@ void __thiscall MercID::set(MercID *this)
 // FO: 0x0030E580 | RVA: 0x0030F180 | VA: 0x0070F180 | address: VERIFIED
 // 1.1.0 FO: 0x0030EFA0 | RVA: 0x0030FBA0 | VA: 0x0070FBA0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall MercID::kill(MercID *this)
+void MercID::kill(MercID *this)
 {
   IdTexRelease((TEX_OWNER)6);
   IDSystem::kill(&this->_idSys, 0xFFu, IDC_GAUGE);
@@ -560,8 +566,9 @@ void __thiscall MercID::kill(MercID *this)
 // FO: 0x0030E5C0 | RVA: 0x0030F1C0 | VA: 0x0070F1C0 | address: VERIFIED
 // 1.1.0 FO: 0x0030EFE0 | RVA: 0x0030FBE0 | VA: 0x0070FBE0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall MercID::dispMissionStart(MercID *this)
+void MercID::dispMissionStart(MercID *this)
 {
   IDSystem::set(&this->_idSys, (ID_FILE_HEADER *)this->_uwf_4[1], 0xFFu, IDC_EVENT, 0x13u, 4u, 0);
   SndCall(6u, 0x7Cu, 0, 0, 0, 0);
@@ -572,8 +579,9 @@ void __thiscall MercID::dispMissionStart(MercID *this)
 // FO: 0x0030E600 | RVA: 0x0030F200 | VA: 0x0070F200 | address: VERIFIED
 // 1.1.0 FO: 0x0030F020 | RVA: 0x0030FC20 | VA: 0x0070FC20 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall MercID::dispTimeUp(MercID *this)
+void MercID::dispTimeUp(MercID *this)
 {
   IDSystem::set(&this->_idSys, (ID_FILE_HEADER *)this->_uwf_4[2], 0xFFu, IDC_EVENT, 0x13u, 4u, 0);
   SndCall(6u, 0x7Eu, 0, 0, 0, 0);
@@ -584,20 +592,21 @@ void __thiscall MercID::dispTimeUp(MercID *this)
 // FO: 0x0030E640 | RVA: 0x0030F240 | VA: 0x0070F240 | address: VERIFIED
 // 1.1.0 FO: 0x0030F060 | RVA: 0x0030FC60 | VA: 0x0070FC60 | code: changed
 // called by: MercSysResultMove
+// call: __thiscall
 //======================================================================
-bool __thiscall MercResult::init(MercResult *this, MercSysWork *pWk)
+bool MercResult::init(MercResult *this, MercSysWork *pWk)
 {
-  MercSysWork *v2; // edi
-  int v5; // eax
-  uint32_t *omk_addr_2C; // eax
-  uint32_t eff_0; // [esp-8h] [ebp-14h]
+  MercSysWork *pWk2;
+  int dvdReadNRet;
+  uint32_t *omk_addr;
+  uint32_t eff_0;
 
-  v2 = pWk;
+  pWk2 = pWk;
   if ( pWk )
   {
     setLangExt3(aOmkR1Dat);
-    v5 = DvdReadN("SS/___/omk_r1.dat", 0, 0, 0, 0, 5u);
-    cDvd::ReadCheck(&Dvd, v5, 0, 0, (uint32_t *)&pWk);
+    dvdReadNRet = DvdReadN("SS/___/omk_r1.dat", 0, 0, 0, 0, 5u);
+    cDvd::ReadCheck(&Dvd, dvdReadNRet, 0, 0, (uint32_t *)&pWk);
     this->omk_addr_2C = &pWk->Score.Score;
     switch ( aOmkR1Dat[1] )
     {
@@ -634,19 +643,19 @@ bool __thiscall MercResult::init(MercResult *this, MercSysWork *pWk)
     }
     IdTexRelease((TEX_OWNER)4);
     IDSystem::roomInit(&IdSys);
-    omk_addr_2C = this->omk_addr_2C;
-    this->_eff_0 = (uint32_t)omk_addr_2C + omk_addr_2C[4];
-    this->_uwf_4[0] = (uint32_t)omk_addr_2C + omk_addr_2C[5];
-    this->_uwf_4[1] = (uint32_t)omk_addr_2C + omk_addr_2C[6];
-    this->_uwf_4[2] = (uint32_t)omk_addr_2C + omk_addr_2C[7];
-    this->_uwf_4[3] = (uint32_t)omk_addr_2C + omk_addr_2C[8];
-    this->_uwf_4[4] = (uint32_t)omk_addr_2C + omk_addr_2C[9];
-    this->_uwf_4[5] = (uint32_t)omk_addr_2C + omk_addr_2C[0xA];
+    omk_addr = this->omk_addr_2C;
+    this->_eff_0 = (uint32_t)omk_addr + omk_addr[4];
+    this->_uwf_4[0] = (uint32_t)omk_addr + omk_addr[5];
+    this->_uwf_4[1] = (uint32_t)omk_addr + omk_addr[6];
+    this->_uwf_4[2] = (uint32_t)omk_addr + omk_addr[7];
+    this->_uwf_4[3] = (uint32_t)omk_addr + omk_addr[8];
+    this->_uwf_4[4] = (uint32_t)omk_addr + omk_addr[9];
+    this->_uwf_4[5] = (uint32_t)omk_addr + omk_addr[0xA];
     eff_0 = this->_eff_0;
-    this->_uwf_4[6] = (uint32_t)omk_addr_2C + omk_addr_2C[0xB];
+    this->_uwf_4[6] = (uint32_t)omk_addr + omk_addr[0xB];
     IdTexDataLoad(eff_0, (TEX_OWNER)7);
-    IDSystem::set(&IdSys, (ID_FILE_HEADER *)this->_uwf_4[v2->Score.PlType], 0xFFu, IDC_TITLE, 0x13u, 6u, 0);
-    *(_DWORD *)&this->_rno0_30 = 0;
+    IDSystem::set(&IdSys, (ID_FILE_HEADER *)this->_uwf_4[pWk2->Score.PlType], 0xFFu, IDC_TITLE, 0x13u, 6u, 0);
+    *(uint32_t *)&this->_rno0_30 = 0;
     return 1;
   }
   else
@@ -661,26 +670,27 @@ bool __thiscall MercResult::init(MercResult *this, MercSysWork *pWk)
 // FO: 0x0030E820 | RVA: 0x0030F420 | VA: 0x0070F420 | address: VERIFIED
 // 1.1.0 FO: 0x0030F260 | RVA: 0x0030FE60 | VA: 0x0070FE60 | code: same
 // called by: MercSysResultMove
+// call: __thiscall
 //======================================================================
-bool __thiscall MercResult::move(MercResult *this, MercSysWork *pWk)
+bool MercResult::move(MercResult *this, MercSysWork *pWk)
 {
-  bool result; // al
-  uint32_t MesNoGetKlauser; // ecx
-  uint32_t MesNoGetHunk; // edx
-  int rno0_30; // eax
-  MercSysRankIdEnum i; // edi
-  ID_UNIT *v8; // eax
-  ID_UNIT *v9; // eax
-  ID_UNIT *v10; // eax
-  int v11; // edx
-  int v12; // edi
-  ID_UNIT *v13; // eax
-  ID_UNIT *v14; // eax
-  int j; // edi
-  int k; // esi
-  bool v17; // [esp+Fh] [ebp-19h]
-  bool v18[4]; // [esp+10h] [ebp-18h]
-  uint32_t num[4]; // [esp+14h] [ebp-14h]
+  bool result;
+  uint32_t MesNoGetKlauser;
+  uint32_t MesNoGetHunk;
+  int rno0_30;
+  MercSysRankIdEnum i;
+  ID_UNIT *unit;
+  ID_UNIT *unit2;
+  ID_UNIT *unit3;
+  int v11;
+  int v12;
+  ID_UNIT *unit4;
+  ID_UNIT *unit5;
+  int j;
+  int k;
+  bool flag;
+  bool v18[4];
+  uint32_t num[4];
 
   if ( pWk )
   {
@@ -704,31 +714,31 @@ bool __thiscall MercResult::move(MercResult *this, MercSysWork *pWk)
         IdSetNum(&IdSys, 0x31, IDC_TITLE, pWk->Score.ComboMax, 0x3E7, 3, 0);
         for ( i = MercSysRankIdD; i < MercSysRankIdMax; ++i )
         {
-          v17 = i <= pWk->Score.Rank;
-          v8 = IDSystem::unitPtr(&IdSys, i, IDC_TITLE);
-          if ( v8 )
+          flag = i <= pWk->Score.Rank;
+          unit = IDSystem::unitPtr(&IdSys, i, IDC_TITLE);
+          if ( unit )
           {
-            if ( v17 )
-              v8->be_flag_0 |= 8u;
+            if ( flag )
+              unit->be_flag_0 |= 8u;
             else
-              v8->be_flag_0 &= ~8u;
+              unit->be_flag_0 &= ~8u;
           }
           else
           {
             cLog::err_nullsubver(0, 0, "IdSetTrans : pIdUnit is NULL");
           }
         }
-        v9 = IDSystem::unitPtr(&IdSys, 0, IDC_TITLE);
-        if ( v9 )
-          v9->be_flag_0 |= 8u;
+        unit2 = IDSystem::unitPtr(&IdSys, 0, IDC_TITLE);
+        if ( unit2 )
+          unit2->be_flag_0 |= 8u;
         else
           cLog::err_nullsubver(0, 0, "IdSetTrans : pIdUnit is NULL");
-        *(_DWORD *)v18 = pWk->Score.HPlType;
-        v10 = IDSystem::unitPtr(&IdSys, 0, IDC_TITLE);
-        if ( v10 )
+        *(uint32_t *)v18 = pWk->Score.HPlType;
+        unit3 = IDSystem::unitPtr(&IdSys, 0, IDC_TITLE);
+        if ( unit3 )
         {
-          v10->tex_flag_8B |= 2u;
-          v10->texNo_7A = v18[0];
+          unit3->tex_flag_8B |= 2u;
+          unit3->texNo_7A = v18[0];
         }
         else
         {
@@ -739,7 +749,7 @@ bool __thiscall MercResult::move(MercResult *this, MercSysWork *pWk)
         {
           FadeSet(FADE_NO_ROOM, 0, 0xFF000000, 0xAu, 0, 0);
           if ( ((0x80000000 >> (mercSysGetFlag[pWk->Data.RoomId] & 0x1F))
-              & *(&pWk->Data.SysFlag + ((unsigned int)mercSysGetFlag[pWk->Data.RoomId] >> 5))) != 0 )
+              & *(&pWk->Data.SysFlag + ((uint32_t)mercSysGetFlag[pWk->Data.RoomId] >> 5))) != 0 )
             this->_rno0_30 = 0xA;
           else
             this->_rno0_30 = (pWk->Data.SysFlag & 0x2000000) != 0 ? 0x14 : 0x1E;
@@ -763,16 +773,16 @@ bool __thiscall MercResult::move(MercResult *this, MercSysWork *pWk)
           v11 = v12;
         }
         while ( v12 < 4 );
-        v13 = IDSystem::unitPtr(&IdSys, pWk->Data.RoomId + 1, IDC_TITLE);
-        if ( v13 )
-          v13->be_flag_0 |= 8u;
+        unit4 = IDSystem::unitPtr(&IdSys, pWk->Data.RoomId + 1, IDC_TITLE);
+        if ( unit4 )
+          unit4->be_flag_0 |= 8u;
         else
           cLog::err_nullsubver(0, 0, "IdSetTrans : pIdUnit is NULL");
-        v14 = IDSystem::unitPtr(&IdSys, pWk->Data.RoomId + 1, IDC_TITLE);
-        if ( v14 )
+        unit5 = IDSystem::unitPtr(&IdSys, pWk->Data.RoomId + 1, IDC_TITLE);
+        if ( unit5 )
         {
-          v14->rev_flag_8A &= 0xF0u;
-          IDSystem::setTime(&IdSys, v14, 0);
+          unit5->rev_flag_8A &= 0xF0u;
+          IDSystem::setTime(&IdSys, unit5, 0);
         }
         else
         {
@@ -857,8 +867,9 @@ LABEL_36:
 // FO: 0x0030EE80 | RVA: 0x0030FA80 | VA: 0x0070FA80 | address: VERIFIED
 // 1.1.0 FO: 0x0030F8C0 | RVA: 0x003104C0 | VA: 0x007104C0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall MercResult::quit(MercResult *this)
+void MercResult::quit(MercResult *this)
 {
   Cockpit::roomInit(&Cckpt);
   Cockpit::move(&Cckpt);
@@ -869,17 +880,18 @@ void __thiscall MercResult::quit(MercResult *this)
 // FO: 0x0030EEA0 | RVA: 0x0030FAA0 | VA: 0x0070FAA0 | address: VERIFIED
 // 1.1.0 FO: 0x0030F8E0 | RVA: 0x003104E0 | VA: 0x007104E0 | code: changed
 // called by: r40e_gameResult
+// call: __thiscall
 //======================================================================
-void __thiscall AdaResult::init(AdaResult *this)
+void AdaResult::init(AdaResult *this)
 {
-  int v2; // eax
-  uint32_t *omk_addr_2C; // eax
-  uint32_t v4; // ecx
-  uint32_t addr; // [esp+8h] [ebp-4h] BYREF
+  int dvdReadNRet;
+  uint32_t *omk_addr;
+  uint32_t eff_addr;
+  uint32_t addr;
 
   setLangExt3(aOmkR0Dat);
-  v2 = DvdReadN("SS/___/omk_r0.dat", 0, 0, 0, 0, 5u);
-  cDvd::ReadCheck(&Dvd, v2, 0, 0, &addr);
+  dvdReadNRet = DvdReadN("SS/___/omk_r0.dat", 0, 0, 0, 0, 5u);
+  cDvd::ReadCheck(&Dvd, dvdReadNRet, 0, 0, &addr);
   this->omk_addr_2C = (uint32_t *)addr;
   switch ( aOmkR0Dat[1] )
   {
@@ -916,13 +928,13 @@ void __thiscall AdaResult::init(AdaResult *this)
   }
   IdTexRelease((TEX_OWNER)4);
   IDSystem::roomInit(&IdSys);
-  omk_addr_2C = this->omk_addr_2C;
-  v4 = (uint32_t)omk_addr_2C + omk_addr_2C[4];
-  this->_eff_0 = v4;
-  this->_uwf_4[0] = (uint32_t)omk_addr_2C + omk_addr_2C[5];
-  IdTexDataLoad(v4, (TEX_OWNER)7);
+  omk_addr = this->omk_addr_2C;
+  eff_addr = (uint32_t)omk_addr + omk_addr[4];
+  this->_eff_0 = eff_addr;
+  this->_uwf_4[0] = (uint32_t)omk_addr + omk_addr[5];
+  IdTexDataLoad(eff_addr, (TEX_OWNER)7);
   IDSystem::set(&IdSys, (ID_FILE_HEADER *)this->_uwf_4[0], 0xFFu, IDC_TITLE, 0x13u, 6u, 0);
-  *(_DWORD *)&this->_rno0_30 = 0;
+  *(uint32_t *)&this->_rno0_30 = 0;
 }
 
 //======================================================================
@@ -930,11 +942,12 @@ void __thiscall AdaResult::init(AdaResult *this)
 // FO: 0x0030F010 | RVA: 0x0030FC10 | VA: 0x0070FC10 | address: VERIFIED
 // 1.1.0 FO: 0x0030FA70 | RVA: 0x00310670 | VA: 0x00710670 | code: same
 // called by: r40e_gameResult
+// call: __thiscall
 //======================================================================
-bool __thiscall AdaResult::move(AdaResult *this, uint32_t messNo)
+bool AdaResult::move(AdaResult *this, uint32_t messNo)
 {
-  bool result; // al
-  int i; // edi
+  bool result;
+  int i;
 
   switch ( this->_rno0_30 )
   {
@@ -994,8 +1007,9 @@ LABEL_3:
 // FO: 0x0030F1F0 | RVA: 0x0030FDF0 | VA: 0x0070FDF0 | address: VERIFIED
 // 1.1.0 FO: 0x0030FC50 | RVA: 0x00310850 | VA: 0x00710850 | code: same
 // called by: r40e_gameResult
+// call: __thiscall
 //======================================================================
-void __thiscall AdaResult::quit(AdaResult *this)
+void AdaResult::quit(AdaResult *this)
 {
   Cockpit::roomInit(&Cckpt);
   Cockpit::move(&Cckpt);
@@ -1006,8 +1020,9 @@ void __thiscall AdaResult::quit(AdaResult *this)
 // FO: 0x0030F210 | RVA: 0x0030FE10 | VA: 0x0070FE10 | address: VERIFIED
 // 1.1.0 FO: 0x0030FC70 | RVA: 0x00310870 | VA: 0x00710870 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-bool __thiscall CountDown::isZero_mb(CountDown *this)
+bool CountDown::isZero_mb(CountDown *this)
 {
   return (this->m_state_0 & 1) != 0 && this->m_frame_8 <= 0.0;
 }
@@ -1017,8 +1032,9 @@ bool __thiscall CountDown::isZero_mb(CountDown *this)
 // FO: 0x0030F230 | RVA: 0x0030FE30 | VA: 0x0070FE30 | address: VERIFIED
 // 1.1.0 FO: 0x0030FC90 | RVA: 0x00310890 | VA: 0x00710890 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-bool __thiscall Cockpit::checkCountDownTimer_mb(Cockpit *this)
+bool Cockpit::checkCountDownTimer_mb(Cockpit *this)
 {
   return (this->m_CountDown_98.m_state_0 & 1) != 0 && this->m_CountDown_98.m_frame_8 <= 0.0;
 }
@@ -1029,8 +1045,9 @@ bool __thiscall Cockpit::checkCountDownTimer_mb(Cockpit *this)
 // 1.1.0 FO: 0x0030FCC0 | RVA: 0x003108C0 | VA: 0x007108C0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-float *__thiscall clear3Fields_30FEA0(float *this)
+float *clear3Fields_30FEA0(float *this)
 {
   *(this + 0xB) = 0.0;
   *(this + 0xC) = 0.0;
@@ -1044,9 +1061,9 @@ float *__thiscall clear3Fields_30FEA0(float *this)
 // 1.1.0 FO: 0x0030FCE0 | RVA: 0x003108E0 | VA: 0x007108E0 | code: same
 // called by: MercSysMoveMain
 //======================================================================
-bool __cdecl MercSysMoveStart(MercSysWork *pWk)
+bool MercSysMoveStart(MercSysWork *pWk)
 {
-  cObjScr *pScr; // edi
+  cObjScr *pScr;
 
   if ( !pWk )
   {
@@ -1054,7 +1071,7 @@ bool __cdecl MercSysMoveStart(MercSysWork *pWk)
     return 0;
   }
   pScr = pWk->Data.pScr;
-  *(_DWORD *)&pWk->Data.StartWk.LoopFlag = 0;
+  *(uint32_t *)&pWk->Data.StartWk.LoopFlag = 0;
   pWk->Data.StartWk.RNo3 = 0;
   SceSleep(2u);
   SceEventStart(1);
@@ -1068,11 +1085,11 @@ bool __cdecl MercSysMoveStart(MercSysWork *pWk)
   {
     switch ( pWk->Data.StartWk.RNo0 )
     {
-      case 0u:
+      case 0:
         if ( pScr )
           MotionSetCore(pScr, &pScr->Motion_1D8, (uint16_t *)pWk->Data.CamFcv, 0, 0, (MOTION_FLAGS_mb)0x200u, 0.0, 0);
         goto LABEL_16;
-      case 1u:
+      case 1:
         SceMesSet(
           pWk->Data.MesNoStart00,
           0x20u,
@@ -1109,7 +1126,7 @@ bool __cdecl MercSysMoveStart(MercSysWork *pWk)
 LABEL_16:
         ++pWk->Data.StartWk.RNo0;
         break;
-      case 2u:
+      case 2:
         MotionClear(pScr, 0);
         cObjMgr::destroy(&ObjMgr, pScr);
         CameraControl::clearAttachCamera(&CamCtrl);
@@ -1137,44 +1154,44 @@ LABEL_16:
 // 1.1.0 FO: 0x00310010 | RVA: 0x00310C10 | VA: 0x00710C10 | code: same
 // called by: MercSysMoveMain, MercSysResultMove
 //======================================================================
-bool __cdecl MercSysMoveScore(MercSysWork *pWk)
+bool MercSysMoveScore(MercSysWork *pWk)
 {
-  MercSysWork *v1; // esi
-  ID_UNIT *v3; // eax
-  ID_UNIT *v4; // eax
-  ID_UNIT *v5; // eax
-  ID_UNIT *v6; // eax
-  ID_UNIT *v7; // eax
-  ID_UNIT *v8; // eax
-  ID_UNIT *v9; // eax
-  ID_UNIT *v10; // eax
-  ID_UNIT *v11; // eax
-  ID_UNIT *v12; // eax
-  ID_UNIT *v13; // eax
-  ID_UNIT *v14; // eax
-  ID_UNIT *v15; // eax
-  ID_UNIT *v16; // eax
-  ID_UNIT *v17; // eax
-  ID_UNIT *v18; // eax
-  ID_UNIT *v19; // eax
-  ID_UNIT *v20; // eax
-  ID_UNIT *v21; // eax
-  ID_UNIT *v22; // eax
-  ID_UNIT *v23; // eax
-  ID_UNIT *v24; // eax
-  ID_UNIT *v25; // eax
-  ID_UNIT *v26; // eax
-  int v27; // eax
-  int v28; // edx
-  ID_UNIT *v29; // eax
-  ID_UNIT *v30; // eax
-  ID_UNIT *v31; // eax
-  ID_UNIT *v32; // eax
-  ID_UNIT *v33; // eax
-  int ces; // [esp+4h] [ebp-8h] BYREF
-  int sec; // [esp+8h] [ebp-4h] BYREF
+  MercSysWork *pWk2;
+  ID_UNIT *unit;
+  ID_UNIT *unit2;
+  ID_UNIT *unit3;
+  ID_UNIT *unit4;
+  ID_UNIT *unit5;
+  ID_UNIT *unit6;
+  ID_UNIT *unit7;
+  ID_UNIT *unit8;
+  ID_UNIT *unit9;
+  ID_UNIT *unit10;
+  ID_UNIT *unit11;
+  ID_UNIT *unit12;
+  ID_UNIT *unit13;
+  ID_UNIT *unit14;
+  ID_UNIT *unit15;
+  ID_UNIT *unit16;
+  ID_UNIT *unit17;
+  ID_UNIT *unit18;
+  ID_UNIT *unit19;
+  ID_UNIT *unit20;
+  ID_UNIT *unit21;
+  ID_UNIT *unit22;
+  ID_UNIT *unit23;
+  ID_UNIT *unit24;
+  int v27;
+  int v28;
+  ID_UNIT *unit25;
+  ID_UNIT *unit26;
+  ID_UNIT *unit27;
+  ID_UNIT *unit28;
+  ID_UNIT *unit29;
+  int ces;
+  int sec;
 
-  v1 = pWk;
+  pWk2 = pWk;
   if ( !pWk )
   {
     cLog::err_nullsubver(0, 0, "St4ResultInitStage : pWk is NULL");
@@ -1183,253 +1200,253 @@ bool __cdecl MercSysMoveScore(MercSysWork *pWk)
   if ( pWk->Data.FirstComboTimer > 0.0 )
   {
     pWk->Data.FirstComboTimer = pWk->Data.FirstComboTimer - pG->deltaTime_70;
-    if ( v1->Data.FirstComboTimer <= 0.0 )
+    if ( pWk2->Data.FirstComboTimer <= 0.0 )
     {
-      v1->Data.FirstComboTimer = 0.0;
-      v1->Data.ComboCount = 0;
+      pWk2->Data.FirstComboTimer = 0.0;
+      pWk2->Data.ComboCount = 0;
     }
   }
-  if ( (v1->Data.SysFlag & 0x1000000) != 0 )
+  if ( (pWk2->Data.SysFlag & 0x1000000) != 0 )
   {
-    v1->Data.SysFlag &= ~0x1000000u;
-    v1->Data.SysFlag &= ~0x800000u;
-    v3 = IDSystem::unitPtr(&mercId._idSys, 0x30u, IDC_GAUGE);
-    if ( v3 )
-      v3->be_flag_0 |= 8u;
+    pWk2->Data.SysFlag &= ~0x1000000u;
+    pWk2->Data.SysFlag &= ~0x800000u;
+    unit = IDSystem::unitPtr(&mercId._idSys, 0x30u, IDC_GAUGE);
+    if ( unit )
+      unit->be_flag_0 |= 8u;
     else
       cLog::err_nullsubver(0, 0, "IdSetTrans : pIdUnit is NULL");
-    v4 = IDSystem::unitPtr(&mercId._idSys, 0x30u, IDC_GAUGE);
-    if ( v4 )
+    unit2 = IDSystem::unitPtr(&mercId._idSys, 0x30u, IDC_GAUGE);
+    if ( unit2 )
     {
-      v4->rev_flag_8A &= 0xF0u;
-      IDSystem::setTime(&mercId._idSys, v4, 0);
+      unit2->rev_flag_8A &= 0xF0u;
+      IDSystem::setTime(&mercId._idSys, unit2, 0);
     }
     else
     {
       cLog::err_nullsubver(0, 0, "IdSetAnmStart : pIdUnit is NULL");
     }
     IdSetColInit(&mercId._idSys, 0x30, IDC_GAUGE);
-    v5 = IDSystem::unitPtr(&mercId._idSys, 0x30u, IDC_GAUGE);
-    if ( v5 )
-      v5->loop_flag_87 &= ~4u;
+    unit3 = IDSystem::unitPtr(&mercId._idSys, 0x30u, IDC_GAUGE);
+    if ( unit3 )
+      unit3->loop_flag_87 &= ~4u;
     else
       cLog::err_nullsubver(0, 0, "IdSetColInit : pIdUnit is NULL");
   }
-  if ( (v1->Data.SysFlag & 0x800000) != 0 )
+  if ( (pWk2->Data.SysFlag & 0x800000) != 0 )
   {
-    v12 = IDSystem::unitPtr(&mercId._idSys, 0x30u, IDC_GAUGE);
-    if ( v12 )
+    unit10 = IDSystem::unitPtr(&mercId._idSys, 0x30u, IDC_GAUGE);
+    if ( unit10 )
     {
-      if ( (v12->anima_state_91 & 3) == 0 )
+      if ( (unit10->anima_state_91 & 3) == 0 )
         goto LABEL_44;
     }
     else
     {
       cLog::err_nullsubver(0, 0, "IdIsAnimEnd : pIdUnit is NULL");
     }
-    v1->Data.SysFlag &= ~0x800000u;
-    v1->Data.ComboCount = 0;
+    pWk2->Data.SysFlag &= ~0x800000u;
+    pWk2->Data.ComboCount = 0;
   }
-  else if ( v1->Data.ComboTimer > 0.0 )
+  else if ( pWk2->Data.ComboTimer > 0.0 )
   {
-    v1->Data.ComboTimer = v1->Data.ComboTimer - pG->deltaTime_70;
-    if ( (double)ComboTimerFlash < v1->Data.ComboTimer )
+    pWk2->Data.ComboTimer = pWk2->Data.ComboTimer - pG->deltaTime_70;
+    if ( (double)ComboTimerFlash < pWk2->Data.ComboTimer )
     {
-      v6 = IDSystem::unitPtr(&mercId._idSys, 0x30u, IDC_GAUGE);
-      if ( v6 )
-        v6->be_flag_0 |= 8u;
+      unit4 = IDSystem::unitPtr(&mercId._idSys, 0x30u, IDC_GAUGE);
+      if ( unit4 )
+        unit4->be_flag_0 |= 8u;
       else
         cLog::err_nullsubver(0, 0, "IdSetTrans : pIdUnit is NULL");
       IdSetColInit(&mercId._idSys, 0x30, IDC_GAUGE);
-      v7 = IDSystem::unitPtr(&mercId._idSys, 0x30u, IDC_GAUGE);
-      if ( v7 )
-        v7->loop_flag_87 &= ~4u;
+      unit5 = IDSystem::unitPtr(&mercId._idSys, 0x30u, IDC_GAUGE);
+      if ( unit5 )
+        unit5->loop_flag_87 &= ~4u;
       else
         cLog::err_nullsubver(0, 0, "IdSetColInit : pIdUnit is NULL");
     }
-    if ( FixedFrame::operator==(&v1->Data.ComboTimer, ComboTimerFlash) )
+    if ( FixedFrame::operator==(&pWk2->Data.ComboTimer, ComboTimerFlash) )
     {
-      v8 = IDSystem::unitPtr(&mercId._idSys, 0x30u, IDC_GAUGE);
-      if ( v8 )
-        v8->be_flag_0 |= 8u;
+      unit6 = IDSystem::unitPtr(&mercId._idSys, 0x30u, IDC_GAUGE);
+      if ( unit6 )
+        unit6->be_flag_0 |= 8u;
       else
         cLog::err_nullsubver(0, 0, "IdSetTrans : pIdUnit is NULL");
       IdSetColStart(&mercId._idSys, 0x30, 0x3F, IDC_GAUGE);
-      v9 = IDSystem::unitPtr(&mercId._idSys, 0x30u, IDC_GAUGE);
-      if ( v9 )
-        v9->loop_flag_87 |= 4u;
+      unit7 = IDSystem::unitPtr(&mercId._idSys, 0x30u, IDC_GAUGE);
+      if ( unit7 )
+        unit7->loop_flag_87 |= 4u;
       else
         cLog::err_nullsubver(0, 0, "IdSetColInit : pIdUnit is NULL");
     }
-    if ( FixedFrame::operator==(&v1->Data.ComboTimer, 0) )
+    if ( FixedFrame::operator==(&pWk2->Data.ComboTimer, 0) )
     {
-      v10 = IDSystem::unitPtr(&mercId._idSys, 0x30u, IDC_GAUGE);
-      if ( v10 )
-        v10->be_flag_0 |= 8u;
+      unit8 = IDSystem::unitPtr(&mercId._idSys, 0x30u, IDC_GAUGE);
+      if ( unit8 )
+        unit8->be_flag_0 |= 8u;
       else
         cLog::err_nullsubver(0, 0, "IdSetTrans : pIdUnit is NULL");
       IdSetColStart(&mercId._idSys, 0x30, 0x3E, IDC_GAUGE);
-      v11 = IDSystem::unitPtr(&mercId._idSys, 0x30u, IDC_GAUGE);
-      if ( v11 )
-        v11->loop_flag_87 &= ~4u;
+      unit9 = IDSystem::unitPtr(&mercId._idSys, 0x30u, IDC_GAUGE);
+      if ( unit9 )
+        unit9->loop_flag_87 &= ~4u;
       else
         cLog::err_nullsubver(0, 0, "IdSetColInit : pIdUnit is NULL");
-      v1->Data.SysFlag |= 0x800000u;
+      pWk2->Data.SysFlag |= 0x800000u;
     }
   }
 LABEL_44:
-  if ( (v1->Data.SysFlag & 0x400000) != 0 )
+  if ( (pWk2->Data.SysFlag & 0x400000) != 0 )
   {
-    v1->Data.SysFlag &= ~0x400000u;
-    v1->Data.SysFlag &= ~0x200000u;
-    v13 = IDSystem::unitPtr(&mercId._idSys, 0x40u, IDC_GAUGE);
-    if ( v13 )
-      v13->be_flag_0 |= 8u;
+    pWk2->Data.SysFlag &= ~0x400000u;
+    pWk2->Data.SysFlag &= ~0x200000u;
+    unit11 = IDSystem::unitPtr(&mercId._idSys, 0x40u, IDC_GAUGE);
+    if ( unit11 )
+      unit11->be_flag_0 |= 8u;
     else
       cLog::err_nullsubver(0, 0, "IdSetTrans : pIdUnit is NULL");
-    v14 = IDSystem::unitPtr(&mercId._idSys, 0x40u, IDC_GAUGE);
-    if ( v14 )
+    unit12 = IDSystem::unitPtr(&mercId._idSys, 0x40u, IDC_GAUGE);
+    if ( unit12 )
     {
-      v14->rev_flag_8A &= 0xF0u;
-      IDSystem::setTime(&mercId._idSys, v14, 0);
+      unit12->rev_flag_8A &= 0xF0u;
+      IDSystem::setTime(&mercId._idSys, unit12, 0);
     }
     else
     {
       cLog::err_nullsubver(0, 0, "IdSetAnmStart : pIdUnit is NULL");
     }
     IdSetColInit(&mercId._idSys, 0x40, IDC_GAUGE);
-    v15 = IDSystem::unitPtr(&mercId._idSys, 0x40u, IDC_GAUGE);
-    if ( v15 )
-      v15->loop_flag_87 &= ~4u;
+    unit13 = IDSystem::unitPtr(&mercId._idSys, 0x40u, IDC_GAUGE);
+    if ( unit13 )
+      unit13->loop_flag_87 &= ~4u;
     else
       cLog::err_nullsubver(0, 0, "IdSetColInit : pIdUnit is NULL");
   }
-  if ( (v1->Data.SysFlag & 0x200000) != 0 )
+  if ( (pWk2->Data.SysFlag & 0x200000) != 0 )
   {
-    v22 = IDSystem::unitPtr(&mercId._idSys, 0x40u, IDC_GAUGE);
-    if ( v22 )
+    unit20 = IDSystem::unitPtr(&mercId._idSys, 0x40u, IDC_GAUGE);
+    if ( unit20 )
     {
-      if ( (v22->anima_state_91 & 3) == 0 )
+      if ( (unit20->anima_state_91 & 3) == 0 )
         goto LABEL_82;
     }
     else
     {
       cLog::err_nullsubver(0, 0, "IdIsAnimEnd : pIdUnit is NULL");
     }
-    v1->Data.SysFlag &= ~0x200000u;
-    v1->Data.BonusTime = 0.0;
+    pWk2->Data.SysFlag &= ~0x200000u;
+    pWk2->Data.BonusTime = 0.0;
   }
-  else if ( v1->Data.BonusTime > 0.0 )
+  else if ( pWk2->Data.BonusTime > 0.0 )
   {
-    v1->Data.BonusTime = v1->Data.BonusTime - pG->deltaTime_70;
-    if ( (double)BonusTimerFlash < v1->Data.BonusTime )
+    pWk2->Data.BonusTime = pWk2->Data.BonusTime - pG->deltaTime_70;
+    if ( (double)BonusTimerFlash < pWk2->Data.BonusTime )
     {
-      v16 = IDSystem::unitPtr(&mercId._idSys, 0x40u, IDC_GAUGE);
-      if ( v16 )
-        v16->be_flag_0 |= 8u;
+      unit14 = IDSystem::unitPtr(&mercId._idSys, 0x40u, IDC_GAUGE);
+      if ( unit14 )
+        unit14->be_flag_0 |= 8u;
       else
         cLog::err_nullsubver(0, 0, "IdSetTrans : pIdUnit is NULL");
       IdSetColInit(&mercId._idSys, 0x40, IDC_GAUGE);
-      v17 = IDSystem::unitPtr(&mercId._idSys, 0x40u, IDC_GAUGE);
-      if ( v17 )
-        v17->loop_flag_87 &= ~4u;
+      unit15 = IDSystem::unitPtr(&mercId._idSys, 0x40u, IDC_GAUGE);
+      if ( unit15 )
+        unit15->loop_flag_87 &= ~4u;
       else
         cLog::err_nullsubver(0, 0, "IdSetColInit : pIdUnit is NULL");
     }
-    if ( FixedFrame::operator==(&v1->Data.BonusTime, BonusTimerFlash) )
+    if ( FixedFrame::operator==(&pWk2->Data.BonusTime, BonusTimerFlash) )
     {
-      v18 = IDSystem::unitPtr(&mercId._idSys, 0x40u, IDC_GAUGE);
-      if ( v18 )
-        v18->be_flag_0 |= 8u;
+      unit16 = IDSystem::unitPtr(&mercId._idSys, 0x40u, IDC_GAUGE);
+      if ( unit16 )
+        unit16->be_flag_0 |= 8u;
       else
         cLog::err_nullsubver(0, 0, "IdSetTrans : pIdUnit is NULL");
       IdSetColStart(&mercId._idSys, 0x40, 0x3F, IDC_GAUGE);
-      v19 = IDSystem::unitPtr(&mercId._idSys, 0x40u, IDC_GAUGE);
-      if ( v19 )
-        v19->loop_flag_87 |= 4u;
+      unit17 = IDSystem::unitPtr(&mercId._idSys, 0x40u, IDC_GAUGE);
+      if ( unit17 )
+        unit17->loop_flag_87 |= 4u;
       else
         cLog::err_nullsubver(0, 0, "IdSetColInit : pIdUnit is NULL");
     }
-    if ( v1->Data.BonusTime <= 1.0 )
+    if ( pWk2->Data.BonusTime <= 1.0 )
     {
-      v20 = IDSystem::unitPtr(&mercId._idSys, 0x40u, IDC_GAUGE);
-      if ( v20 )
-        v20->be_flag_0 |= 8u;
+      unit18 = IDSystem::unitPtr(&mercId._idSys, 0x40u, IDC_GAUGE);
+      if ( unit18 )
+        unit18->be_flag_0 |= 8u;
       else
         cLog::err_nullsubver(0, 0, "IdSetTrans : pIdUnit is NULL");
       IdSetColStart(&mercId._idSys, 0x40, 0x3E, IDC_GAUGE);
-      v21 = IDSystem::unitPtr(&mercId._idSys, 0x40u, IDC_GAUGE);
-      if ( v21 )
-        v21->loop_flag_87 &= ~4u;
+      unit19 = IDSystem::unitPtr(&mercId._idSys, 0x40u, IDC_GAUGE);
+      if ( unit19 )
+        unit19->loop_flag_87 &= ~4u;
       else
         cLog::err_nullsubver(0, 0, "IdSetColInit : pIdUnit is NULL");
-      v1->Data.SysFlag |= 0x200000u;
+      pWk2->Data.SysFlag |= 0x200000u;
     }
   }
 LABEL_82:
-  if ( (v1->Data.SysFlag & 0x100000) != 0 )
+  if ( (pWk2->Data.SysFlag & 0x100000) != 0 )
   {
-    v25 = IDSystem::unitPtr(&mercId._idSys, 0x60u, IDC_GAUGE);
-    if ( v25 )
+    unit23 = IDSystem::unitPtr(&mercId._idSys, 0x60u, IDC_GAUGE);
+    if ( unit23 )
     {
-      if ( (v25->anima_state_91 & 3) == 0 )
+      if ( (unit23->anima_state_91 & 3) == 0 )
         goto LABEL_97;
     }
     else
     {
       cLog::err_nullsubver(0, 0, "IdIsAnimEnd : pIdUnit is NULL");
     }
-    v1->Data.SysFlag &= ~0x100000u;
-    v1->Data.Score += v1->Data.SetAddScore;
+    pWk2->Data.SysFlag &= ~0x100000u;
+    pWk2->Data.Score += pWk2->Data.SetAddScore;
   }
-  else if ( v1->Data.NowAddScore > 0 && !v1->Data.ComboCount && FixedFrame::operator==(&v1->Data.BonusTime, 0) )
+  else if ( pWk2->Data.NowAddScore > 0 && !pWk2->Data.ComboCount && FixedFrame::operator==(&pWk2->Data.BonusTime, 0) )
   {
-    v23 = IDSystem::unitPtr(&mercId._idSys, 0x60u, IDC_GAUGE);
-    if ( v23 )
-      v23->be_flag_0 |= 8u;
+    unit21 = IDSystem::unitPtr(&mercId._idSys, 0x60u, IDC_GAUGE);
+    if ( unit21 )
+      unit21->be_flag_0 |= 8u;
     else
       cLog::err_nullsubver(0, 0, "IdSetTrans : pIdUnit is NULL");
-    v24 = IDSystem::unitPtr(&mercId._idSys, 0x60u, IDC_GAUGE);
-    if ( v24 )
+    unit22 = IDSystem::unitPtr(&mercId._idSys, 0x60u, IDC_GAUGE);
+    if ( unit22 )
     {
-      v24->rev_flag_8A &= 0xF0u;
-      IDSystem::setTime(&mercId._idSys, v24, 0);
+      unit22->rev_flag_8A &= 0xF0u;
+      IDSystem::setTime(&mercId._idSys, unit22, 0);
     }
     else
     {
       cLog::err_nullsubver(0, 0, "IdSetAnmStart : pIdUnit is NULL");
     }
-    IdSetNum(&mercId._idSys, 0x61, IDC_GAUGE, v1->Data.NowAddScore, (int)&unk_98967F, 7, 0);
-    v1->Data.SysFlag |= 0x100000u;
-    v1->Data.SetAddScore = v1->Data.NowAddScore;
-    v1->Data.NowAddScore = 0;
+    IdSetNum(&mercId._idSys, 0x61, IDC_GAUGE, pWk2->Data.NowAddScore, (int)&unk_98967F, 7, 0);
+    pWk2->Data.SysFlag |= 0x100000u;
+    pWk2->Data.SetAddScore = pWk2->Data.NowAddScore;
+    pWk2->Data.NowAddScore = 0;
   }
 LABEL_97:
-  v26 = IDSystem::unitPtr(&mercId._idSys, 0x20u, IDC_GAUGE);
-  if ( v26 )
-    v26->be_flag_0 |= 8u;
+  unit24 = IDSystem::unitPtr(&mercId._idSys, 0x20u, IDC_GAUGE);
+  if ( unit24 )
+    unit24->be_flag_0 |= 8u;
   else
     cLog::err_nullsubver(0, 0, "IdSetTrans : pIdUnit is NULL");
-  IdSetNum(&mercId._idSys, 0x21, IDC_GAUGE, v1->Data.Score, (int)&unk_98967F, 7, 0);
-  if ( (v1->Data.SysFlag & 0x40000) != 0 )
+  IdSetNum(&mercId._idSys, 0x21, IDC_GAUGE, pWk2->Data.Score, (int)&unk_98967F, 7, 0);
+  if ( (pWk2->Data.SysFlag & 0x40000) != 0 )
   {
-    v1->Data.SysFlag &= ~0x40000u;
-    v27 = v1->Data.NowAddTimer / 0x3C;
-    v28 = v1->Data.NowAddTimer % 0x3C;
+    pWk2->Data.SysFlag &= ~0x40000u;
+    v27 = pWk2->Data.NowAddTimer / 0x3C;
+    v28 = pWk2->Data.NowAddTimer % 0x3C;
     ces = 0;
-    v1->Data.NowAddTimer = 0;
+    pWk2->Data.NowAddTimer = 0;
     pWk = (MercSysWork *)v27;
     sec = v28;
-    v29 = IDSystem::unitPtr(&mercId._idSys, 0x10u, IDC_GAUGE);
-    if ( v29 )
-      v29->be_flag_0 |= 8u;
+    unit25 = IDSystem::unitPtr(&mercId._idSys, 0x10u, IDC_GAUGE);
+    if ( unit25 )
+      unit25->be_flag_0 |= 8u;
     else
       cLog::err_nullsubver(0, 0, "IdSetTrans : pIdUnit is NULL");
-    v30 = IDSystem::unitPtr(&mercId._idSys, 0x10u, IDC_GAUGE);
-    if ( v30 )
+    unit26 = IDSystem::unitPtr(&mercId._idSys, 0x10u, IDC_GAUGE);
+    if ( unit26 )
     {
-      v30->rev_flag_8A &= 0xF0u;
-      IDSystem::setTime(&mercId._idSys, v30, 0);
+      unit26->rev_flag_8A &= 0xF0u;
+      IDSystem::setTime(&mercId._idSys, unit26, 0);
     }
     else
     {
@@ -1440,9 +1457,9 @@ LABEL_97:
     IdSetNum(&mercId._idSys, 0x11, IDC_GAUGE, ces, 0x63, 2, 1u);
   }
   CountDown::getTime(&Cckpt.m_CountDown_98, (int *)&pWk, &sec, &ces);
-  v31 = IDSystem::unitPtr(&mercId._idSys, 0, IDC_GAUGE);
-  if ( v31 )
-    v31->be_flag_0 |= 8u;
+  unit27 = IDSystem::unitPtr(&mercId._idSys, 0, IDC_GAUGE);
+  if ( unit27 )
+    unit27->be_flag_0 |= 8u;
   else
     cLog::err_nullsubver(0, 0, "IdSetTrans : pIdUnit is NULL");
   IdSetNum(&mercId._idSys, 5, IDC_GAUGE, (int)pWk, 0x63, 2, 1u);
@@ -1450,36 +1467,36 @@ LABEL_97:
   IdSetNum(&mercId._idSys, 1, IDC_GAUGE, ces, 0x63, 2, 1u);
   if ( (int)pWk > 0 || sec > 0x1D )
   {
-    if ( (v1->Data.SysFlag & 0x80000) != 0 )
+    if ( (pWk2->Data.SysFlag & 0x80000) != 0 )
     {
       IdSetColStart(&mercId._idSys, 0, 0xFD, IDC_GAUGE);
-      v33 = IDSystem::unitPtr(&mercId._idSys, 0, IDC_GAUGE);
-      if ( v33 )
-        v33->loop_flag_87 &= ~4u;
+      unit29 = IDSystem::unitPtr(&mercId._idSys, 0, IDC_GAUGE);
+      if ( unit29 )
+        unit29->loop_flag_87 &= ~4u;
       else
         cLog::err_nullsubver(0, 0, "IdSetColInit : pIdUnit is NULL");
     }
-    v1->Data.SysFlag &= ~0x80000u;
+    pWk2->Data.SysFlag &= ~0x80000u;
     goto LABEL_123;
   }
-  if ( (v1->Data.SysFlag & 0x80000) != 0 )
+  if ( (pWk2->Data.SysFlag & 0x80000) != 0 )
     goto LABEL_117;
   IdSetColStart(&mercId._idSys, 0, 0xFE, IDC_GAUGE);
-  v32 = IDSystem::unitPtr(&mercId._idSys, 0, IDC_GAUGE);
-  if ( v32 )
+  unit28 = IDSystem::unitPtr(&mercId._idSys, 0, IDC_GAUGE);
+  if ( unit28 )
   {
-    v32->loop_flag_87 |= 4u;
+    unit28->loop_flag_87 |= 4u;
 LABEL_117:
-    v1->Data.SysFlag |= 0x80000u;
+    pWk2->Data.SysFlag |= 0x80000u;
     goto LABEL_123;
   }
   cLog::err_nullsubver(0, 0, "IdSetColInit : pIdUnit is NULL");
-  v1->Data.SysFlag |= 0x80000u;
+  pWk2->Data.SysFlag |= 0x80000u;
 LABEL_123:
-  IdSetNum(&mercId._idSys, 0x31, IDC_GAUGE, v1->Data.ComboCount, 0x3E7, 3, 0);
+  IdSetNum(&mercId._idSys, 0x31, IDC_GAUGE, pWk2->Data.ComboCount, 0x3E7, 3, 0);
   IdSetNum(&mercId._idSys, 0x51, IDC_GAUGE, BonusTimeAdd, 0x270F, 4, 0);
-  IdSetNum(&mercId._idSys, 0x41, IDC_GAUGE, v1->Data.BonusKillCount, 0x63, 2, 0);
-  v1->Data.NowKillCount = 0;
+  IdSetNum(&mercId._idSys, 0x41, IDC_GAUGE, pWk2->Data.BonusKillCount, 0x63, 2, 0);
+  pWk2->Data.NowKillCount = 0;
   return 1;
 }
 
@@ -1489,21 +1506,21 @@ LABEL_123:
 // 1.1.0 FO: 0x00310B40 | RVA: 0x00311740 | VA: 0x00711740 | code: same
 // called by: MercSysMoveMain
 //======================================================================
-bool __cdecl MercSysComboEnd(MercSysWork *pWk)
+bool MercSysComboEnd(MercSysWork *pWk)
 {
-  ID_UNIT *v1; // eax
-  ID_UNIT *v2; // eax
+  ID_UNIT *unit;
+  ID_UNIT *unit2;
 
   pWk->Data.SysFlag &= 0xFE7FFFFF;
-  v1 = IDSystem::unitPtr(&mercId._idSys, 0x30u, IDC_GAUGE);
-  if ( v1 )
-    v1->be_flag_0 &= ~8u;
+  unit = IDSystem::unitPtr(&mercId._idSys, 0x30u, IDC_GAUGE);
+  if ( unit )
+    unit->be_flag_0 &= ~8u;
   else
     cLog::err_nullsubver(0, 0, "IdSetTrans : pIdUnit is NULL");
   pWk->Data.SysFlag &= 0xFF9FFFFF;
-  v2 = IDSystem::unitPtr(&mercId._idSys, 0x40u, IDC_GAUGE);
-  if ( v2 )
-    v2->be_flag_0 &= ~8u;
+  unit2 = IDSystem::unitPtr(&mercId._idSys, 0x40u, IDC_GAUGE);
+  if ( unit2 )
+    unit2->be_flag_0 &= ~8u;
   else
     cLog::err_nullsubver(0, 0, "IdSetTrans : pIdUnit is NULL");
   pWk->Data.ComboCount = 0;
@@ -1518,29 +1535,29 @@ bool __cdecl MercSysComboEnd(MercSysWork *pWk)
 // 1.1.0 FO: 0x00310BF0 | RVA: 0x003117F0 | VA: 0x007117F0 | code: same
 // called by: MercSysResultMove
 //======================================================================
-bool __cdecl MercSysResultInit(MercSysWork *pWk)
+bool MercSysResultInit(MercSysWork *pWk)
 {
-  int v2; // eax
-  int ComboMax; // edx
-  MercSysPlTypeEnum PlType; // ecx
-  int TotalKillCount; // eax
-  uint32_t Score; // edx
-  MercSysRankIdEnum v7; // eax
-  uint32_t *v8; // ecx
-  MercSysRoomIdEnum RoomId; // ecx
-  __int32 v10; // eax
-  MercSysRankIdEnum Rank; // ecx
-  bool v12; // cc
-  MercSysRankIdEnum *v13; // eax
-  MercSysRoomIdEnum v14; // ecx
-  MercSysHighScoreEnum HFlag; // eax
-  SYSTEM_SAVE_WORK *v16; // edx
-  uint32_t *v17; // eax
-  int v18; // eax
-  int min; // [esp+4h] [ebp-90h] BYREF
-  int ces; // [esp+8h] [ebp-8Ch] BYREF
-  int sec; // [esp+Ch] [ebp-88h] BYREF
-  MercSysSaveWork pSaveWk; // [esp+10h] [ebp-84h] BYREF
+  int v2;
+  int ComboMax;
+  MercSysPlTypeEnum PlType;
+  int TotalKillCount;
+  uint32_t Score;
+  MercSysRankIdEnum v7;
+  uint32_t *v8;
+  MercSysRoomIdEnum RoomId;
+  int32_t v10;
+  MercSysRankIdEnum Rank;
+  bool flag;
+  MercSysRankIdEnum *v13;
+  MercSysRoomIdEnum v14;
+  MercSysHighScoreEnum HFlag;
+  SYSTEM_SAVE_WORK *sys;
+  uint32_t *v17;
+  int v18;
+  int min;
+  int ces;
+  int sec;
+  MercSysSaveWork pSaveWk;
 
   if ( pWk )
   {
@@ -1585,9 +1602,9 @@ bool __cdecl MercSysResultInit(MercSysWork *pWk)
     }
     v10 = RoomId + 4 * pWk->Score.PlType;
     Rank = pWk->Score.Rank;
-    v12 = pSaveWk.Rank[0][v10] < Rank;
+    flag = pSaveWk.Rank[0][v10] < Rank;
     v13 = &pSaveWk.Rank[0][v10];
-    if ( v12 )
+    if ( flag )
       *v13 = Rank;
     MercSysSetSaveWork(&pSaveWk);
     v14 = pWk->Data.RoomId;
@@ -1595,14 +1612,14 @@ bool __cdecl MercSysResultInit(MercSysWork *pWk)
     HFlag = pSaveWk.Room[v14].HFlag;
     pWk->Score.HPlType = pSaveWk.Room[v14].PlType;
     pWk->Score.HFlag = HFlag;
-    v16 = pSys;
+    sys = pSys;
     if ( ((0x80000000 >> (extFlagTbl[v14] & 0x1F)) & pSys->flags_EXTRA_4[extFlagTbl[v14] >> 5]) == 0
       && pWk->Score.Rank >= MercSysRankIdA )
     {
       pSys->flags_EXTRA_4[extFlagTbl[v14] >> 5] |= 0x80000000 >> (extFlagTbl[v14] & 0x1F);
-      v17 = &pWk->Data.SysFlag + ((unsigned int)mercSysGetFlag[pWk->Data.RoomId] >> 5);
+      v17 = &pWk->Data.SysFlag + ((uint32_t)mercSysGetFlag[pWk->Data.RoomId] >> 5);
       *v17 |= 0x80000000 >> (mercSysGetFlag[pWk->Data.RoomId] & 0x1F);
-      v16 = pSys;
+      sys = pSys;
     }
     v18 = pSaveWk.Rank[0][0] >= MercSysRankIdS;
     if ( pSaveWk.Rank[1][0] >= MercSysRankIdS )
@@ -1643,9 +1660,9 @@ bool __cdecl MercSysResultInit(MercSysWork *pWk)
       ++v18;
     if ( pSaveWk.Rank[4][3] >= MercSysRankIdS )
       ++v18;
-    if ( (v16->flags_EXTRA_4[0] & EXT_GET_SW500) == 0 && v18 >= 0x14 )
+    if ( (sys->flags_EXTRA_4[0] & EXT_GET_SW500) == 0 && v18 >= 0x14 )
     {
-      v16->flags_EXTRA_4[0] |= EXT_GET_SW500;
+      sys->flags_EXTRA_4[0] |= EXT_GET_SW500;
       pWk->Data.SysFlag |= 0x2000000u;
     }
     return 1;
@@ -1663,30 +1680,30 @@ bool __cdecl MercSysResultInit(MercSysWork *pWk)
 // 1.1.0 FO: 0x00310F10 | RVA: 0x00311B10 | VA: 0x00711B10 | code: same
 // called by: MercSysMoveMain
 //======================================================================
-bool __cdecl MercSysResultMove(MercSysWork *pWk)
+bool MercSysResultMove(MercSysWork *pWk)
 {
-  bool result; // al
-  MercResult *v2; // edi
-  ID_UNIT *v3; // eax
-  Flags_STOP_0 Flags_STOP_0_170; // edx
-  cDataSwap v5; // [esp+10h] [ebp-20h] BYREF
-  uint32_t size; // [esp+28h] [ebp-8h] BYREF
-  int v7; // [esp+2Ch] [ebp-4h]
+  bool result;
+  MercResult *pAddr;
+  ID_UNIT *unit;
+  Flags_STOP_0 flagsStop;
+  cDataSwap v5;
+  uint32_t size;
+  int v7;
 
   if ( pWk )
   {
-    *(_DWORD *)&pWk->Data.ResultWk.LoopFlag = 0;
-    *(_DWORD *)&pWk->Data.ResultWk.RNo3 = 0;
+    *(uint32_t *)&pWk->Data.ResultWk.LoopFlag = 0;
+    *(uint32_t *)&pWk->Data.ResultWk.RNo3 = 0;
     pWk->Data.ResultWk.CancelTimer = 0;
     SceEventStart(0);
     cDataSwap::cDataSwap(&v5);
-    v2 = 0;
+    pAddr = 0;
     pWk->Data.ResultWk.LoopFlag = 1;
     while ( 2 )
     {
       switch ( pWk->Data.ResultWk.RNo0 )
       {
-        case 0u:
+        case 0:
           IDSystem::set(&mercId._idSys, (ID_FILE_HEADER *)mercId._uwf_4[2], 0xFFu, IDC_EVENT, 0x13u, 4u, 0);
           SndCall(6u, 0x7Eu, 0, 0, 0, 0);
           SndRoomStrStop(3);
@@ -1696,13 +1713,13 @@ bool __cdecl MercSysResultMove(MercSysWork *pWk)
           ++pWk->Data.ResultWk.RNo0;
           pWk->Data.ResultWk.RNo1 = 0;
           goto LABEL_6;
-        case 1u:
+        case 1:
 LABEL_6:
           MercSysMoveScore(pWk);
-          v3 = IDSystem::unitPtr(&mercId._idSys, 0, IDC_EVENT);
-          if ( v3 )
+          unit = IDSystem::unitPtr(&mercId._idSys, 0, IDC_EVENT);
+          if ( unit )
           {
-            if ( (v3->anima_state_91 & 3) == 0 )
+            if ( (unit->anima_state_91 & 3) == 0 )
               goto LABEL_15;
           }
           else
@@ -1717,12 +1734,12 @@ LABEL_6:
           pG->Flags_DISP_0_58 &= ~DPF_ID_SYSTEM;
           pG->Flags_DISP_0_58 &= ~DPF_MESSAGE;
           pG->Flags_DISP_0_58 &= ~DPF_COCKPIT;
-          Flags_STOP_0_170 = pG->Flags_STOP_0_170;
+          flagsStop = pG->Flags_STOP_0_170;
           pG->Flags_STOP_0_170 = 0xFFFFFFFF;
           pG->Flags_STOP_0_170 &= ~SPF_SCE;
           pG->Flags_STOP_0_170 &= ~SPF_ID_SYSTEM;
           ++pWk->Data.ResultWk.RNo0;
-          dword_8711C0 = Flags_STOP_0_170;
+          dword_8711C0 = flagsStop;
           pWk->Data.ResultWk.RNo1 = 0;
 LABEL_15:
           IDSystem::move(&mercId._idSys);
@@ -1740,7 +1757,7 @@ LABEL_15:
           cDataSwap::cDataSwap_dtor_nullsub(&v5);
           result = 1;
           break;
-        case 2u:
+        case 2:
           if ( ++pWk->Data.ResultWk.RNo1 >= 2u )
           {
             IdTexRelease((TEX_OWNER)6);
@@ -1750,25 +1767,25 @@ LABEL_15:
             cDvd::FileExistCheck(&Dvd, data_name_1691, &size);
             size += MARGIN_1631 + 0x34;
             cDataSwap::SwapOut(&v5, (uint32_t)pG->pRoom_40, size, 0);
-            v2 = (MercResult *)operator new(0x34u);
-            MercResult::init(v2, pWk);
+            pAddr = (MercResult *)operator new(0x34u);
+            MercResult::init(pAddr, pWk);
             pWk->Data.SndId = SndStrReq(0, 0x3A, 0x80000003, 0, 0, 0.0);
             ++pWk->Data.ResultWk.RNo0;
             pWk->Data.ResultWk.RNo1 = 0;
           }
           goto LABEL_15;
-        case 3u:
-          if ( !MercResult::move(v2, pWk) )
+        case 3:
+          if ( !MercResult::move(pAddr, pWk) )
           {
             SndStrReq_0(pWk->Data.SndId, 8, 0, 0);
             ++pWk->Data.ResultWk.RNo0;
             pWk->Data.ResultWk.RNo1 = 0;
           }
           goto LABEL_15;
-        case 4u:
+        case 4:
           Cockpit::roomInit(&Cckpt);
           Cockpit::move(&Cckpt);
-          operator delete(v2);
+          operator delete(pAddr);
           cDataSwap::SwapIn(&v5);
           pWk->Data.ResultWk.LoopFlag = 0;
           goto LABEL_15;
@@ -1785,31 +1802,29 @@ LABEL_15:
   }
   return result;
 }
-// 81646C: using guessed type int MARGIN_1631;
-// 8711C0: using guessed type int dword_8711C0;
-// 8711C4: using guessed type int dword_8711C4;
 
 //======================================================================
 // MercID::init
 // FO: 0x003108F0 | RVA: 0x003114F0 | VA: 0x007114F0 | address: VERIFIED
 // 1.1.0 FO: 0x00311350 | RVA: 0x00311F50 | VA: 0x00711F50 | code: changed
 // called by: MercSysInitRoom
+// call: __thiscall
 //======================================================================
-void __thiscall MercID::init(MercID *this, uint32_t num)
+void MercID::init(MercID *this, uint32_t num)
 {
-  int v3; // eax
-  uint32_t *addr_10; // eax
-  ID_UNIT *v5; // eax
-  ID_UNIT *v6; // eax
-  ID_UNIT *v7; // eax
-  ID_UNIT *v8; // eax
-  ID_UNIT *v9; // eax
-  ID_UNIT *v10; // eax
-  uint32_t addr; // [esp+8h] [ebp-4h] BYREF
+  int dvdReadNRet;
+  uint32_t *addr_10;
+  ID_UNIT *unit;
+  ID_UNIT *unit2;
+  ID_UNIT *unit3;
+  ID_UNIT *unit4;
+  ID_UNIT *unit5;
+  ID_UNIT *unit6;
+  uint32_t addr;
 
   setLangExt3(aId400Dat);
-  v3 = DvdReadN("SS/___/id400.dat", 0, 0, 0, 0, 5u);
-  cDvd::ReadCheck(&Dvd, v3, 0, 0, &addr);
+  dvdReadNRet = DvdReadN("SS/___/id400.dat", 0, 0, 0, 0, 5u);
+  cDvd::ReadCheck(&Dvd, dvdReadNRet, 0, 0, &addr);
   switch ( aId400Dat[1] )
   {
     case 'e':
@@ -1854,34 +1869,34 @@ void __thiscall MercID::init(MercID *this, uint32_t num)
   IdTexRelease((TEX_OWNER)6);
   IdTexDataLoad(this->_eff_0, (TEX_OWNER)6);
   IDSystem::set(&this->_idSys, (ID_FILE_HEADER *)this->_uwf_4[0], 0xFFu, IDC_GAUGE, 0x13u, 5u, 0);
-  v5 = IDSystem::unitPtr(&this->_idSys, 0x20u, IDC_GAUGE);
-  if ( v5 )
-    v5->be_flag_0 &= ~8u;
+  unit = IDSystem::unitPtr(&this->_idSys, 0x20u, IDC_GAUGE);
+  if ( unit )
+    unit->be_flag_0 &= ~8u;
   else
     cLog::err_nullsubver(0, 0, "IdSetTrans : pIdUnit is NULL");
-  v6 = IDSystem::unitPtr(&this->_idSys, 0x60u, IDC_GAUGE);
-  if ( v6 )
-    v6->be_flag_0 &= ~8u;
+  unit2 = IDSystem::unitPtr(&this->_idSys, 0x60u, IDC_GAUGE);
+  if ( unit2 )
+    unit2->be_flag_0 &= ~8u;
   else
     cLog::err_nullsubver(0, 0, "IdSetTrans : pIdUnit is NULL");
-  v7 = IDSystem::unitPtr(&this->_idSys, 0, IDC_GAUGE);
-  if ( v7 )
-    v7->be_flag_0 &= ~8u;
+  unit3 = IDSystem::unitPtr(&this->_idSys, 0, IDC_GAUGE);
+  if ( unit3 )
+    unit3->be_flag_0 &= ~8u;
   else
     cLog::err_nullsubver(0, 0, "IdSetTrans : pIdUnit is NULL");
-  v8 = IDSystem::unitPtr(&this->_idSys, 0x10u, IDC_GAUGE);
-  if ( v8 )
-    v8->be_flag_0 &= ~8u;
+  unit4 = IDSystem::unitPtr(&this->_idSys, 0x10u, IDC_GAUGE);
+  if ( unit4 )
+    unit4->be_flag_0 &= ~8u;
   else
     cLog::err_nullsubver(0, 0, "IdSetTrans : pIdUnit is NULL");
-  v9 = IDSystem::unitPtr(&this->_idSys, 0x30u, IDC_GAUGE);
-  if ( v9 )
-    v9->be_flag_0 &= ~8u;
+  unit5 = IDSystem::unitPtr(&this->_idSys, 0x30u, IDC_GAUGE);
+  if ( unit5 )
+    unit5->be_flag_0 &= ~8u;
   else
     cLog::err_nullsubver(0, 0, "IdSetTrans : pIdUnit is NULL");
-  v10 = IDSystem::unitPtr(&this->_idSys, 0x40u, IDC_GAUGE);
-  if ( v10 )
-    v10->be_flag_0 &= ~8u;
+  unit6 = IDSystem::unitPtr(&this->_idSys, 0x40u, IDC_GAUGE);
+  if ( unit6 )
+    unit6->be_flag_0 &= ~8u;
   else
     cLog::err_nullsubver(0, 0, "IdSetTrans : pIdUnit is NULL");
 }
@@ -1891,14 +1906,15 @@ void __thiscall MercID::init(MercID *this, uint32_t num)
 // FO: 0x00310B90 | RVA: 0x00311790 | VA: 0x00711790 | address: VERIFIED
 // 1.1.0 FO: 0x00311620 | RVA: 0x00312220 | VA: 0x00712220 | code: same
 // address taken by: MercSysInitRoom
+// does: Main loop of a Mercenaries match.
 //======================================================================
-bool __cdecl MercSysMoveMain(MercSysWork *pWk)
+bool MercSysMoveMain(MercSysWork *pWk)
 {
-  uint32_t end_snd_id; // eax
+  uint32_t end_snd_id;
 
   if ( pWk )
   {
-    *(_DWORD *)&pWk->Data.MainWk.LoopFlag = 0;
+    *(uint32_t *)&pWk->Data.MainWk.LoopFlag = 0;
     pWk->Data.MainWk.RNo3 = 0;
     MercSysMoveStart(pWk);
     IDSystem::set(&mercId._idSys, (ID_FILE_HEADER *)mercId._uwf_4[1], 0xFFu, IDC_EVENT, 0x13u, 4u, 0);
@@ -1915,7 +1931,7 @@ bool __cdecl MercSysMoveMain(MercSysWork *pWk)
       }
       if ( (pG->Flags_STATUS_0_501C[0] & STA_DIEDEMO) != 0 )
         MercSysComboEnd(pWk);
-      if ( (unsigned int)CountDown::getFrame(&Cckpt.m_CountDown_98) >= 0x384 )
+      if ( (uint32_t)CountDown::getFrame(&Cckpt.m_CountDown_98) >= 0x384 )
       {
         end_snd_id = pWk->Data.end_snd_id;
         if ( end_snd_id )
@@ -1955,52 +1971,53 @@ LABEL_17:
 // FO: 0x00310D60 | RVA: 0x00311960 | VA: 0x00711960 | address: VERIFIED
 // 1.1.0 FO: 0x003117F0 | RVA: 0x003123F0 | VA: 0x007123F0 | code: same
 // called by: R400Init, R402Init, R403Init, R404Init
+// does: Sets up a Mercenaries match for the current map.
 //======================================================================
-bool __cdecl MercSysInitRoom(MercSysInitWork *pMInit)
+bool MercSysInitRoom(MercSysInitWork *pMInit)
 {
-  GLOBAL_WK *v2; // eax
-  WORD curRoomId_4FAC; // cx
-  cObjScr *v4; // eax
-  cObjScr *v5; // edi
-  uint32_t v6; // eax
-  int no[5]; // [esp+14h] [ebp-18h]
+  GLOBAL_WK *game;
+  WORD curRoomId;
+  cObjScr *scrObj;
+  cObjScr *scrObj2;
+  uint32_t sndStrReqRet;
+  int no[5];
 
   if ( pMInit )
   {
     memset(&MercSysWk.Data, 0, sizeof(MercSysWk.Data));
     GamePointInit(2u);
-    v2 = pG;
+    game = pG;
     MercSysWk.Data.RoomId = MercSysRoomId400;
-    curRoomId_4FAC = pG->curRoomId_4FAC;
-    switch ( curRoomId_4FAC )
+    curRoomId = pG->curRoomId_4FAC;
+    switch ( curRoomId )
     {
-      case 0x400u:
+      case ROOM_R400:
         MercSysWk.Data.RoomId = MercSysRoomId400;
         break;
-      case 0x402u:
+      case ROOM_R402:
         MercSysWk.Data.RoomId = MercSysRoomId402;
         break;
-      case 0x403u:
+      case ROOM_R403:
         MercSysWk.Data.RoomId = MercSysRoomId403;
         break;
-      case 0x404u:
+      case ROOM_R404:
         MercSysWk.Data.RoomId = MercSysRoomId404;
         break;
       default:
         cLog::err_nullsubver(0, 0, "St4ResultInitRoom : RoomNo failed");
-        v2 = pG;
+        game = pG;
         break;
     }
     MercSysWk.Data.PlType = MercSysPlTypeLeon;
-    if ( v2->curPlType_4FC8 == PlayerType_Leon )
+    if ( game->curPlType_4FC8 == PlayerType_Leon )
       MercSysWk.Data.PlType = MercSysPlTypeLeon;
-    if ( v2->curPlType_4FC8 == PlayerType_Ada )
+    if ( game->curPlType_4FC8 == PlayerType_Ada )
       MercSysWk.Data.PlType = MercSysPlTypeAda;
-    if ( v2->curPlType_4FC8 == PlayerType_Krauser )
+    if ( game->curPlType_4FC8 == PlayerType_Krauser )
       MercSysWk.Data.PlType = MercSysPlTypeKluser;
-    if ( v2->curPlType_4FC8 == PlayerType_Hunk )
+    if ( game->curPlType_4FC8 == PlayerType_Hunk )
       MercSysWk.Data.PlType = MercSysPlTypeHunk;
-    if ( v2->curPlType_4FC8 == PlayerType_Wesker )
+    if ( game->curPlType_4FC8 == PlayerType_Wesker )
       MercSysWk.Data.PlType = MercSysPlTypeWesker;
     MercSysWk.Data.CamNo = pMInit->CamNo;
     MercSysWk.Data.CamFcv = pMInit->CamFcv;
@@ -2019,21 +2036,21 @@ bool __cdecl MercSysInitRoom(MercSysInitWork *pMInit)
     MercSysWk.Data.MesNoGetHunk = pMInit->MesNoGetHunk;
     MercSysWk.Data.MesNoGetWesker = pMInit->MesNoGetWesker;
     MercSysWk.Data.MesNoGetSW500 = pMInit->MesNoGetSW500;
-    v4 = (cObjScr *)SetObjSmd(
-                      (uint32_t)v2->pCore_48 + v2->pCore_48[8],
-                      (uint32_t)v2->pCore_48 + v2->pCore_48[9],
+    scrObj = (cObjScr *)SetObjSmd(
+                      (uint32_t)game->pCore_48 + game->pCore_48[8],
+                      (uint32_t)game->pCore_48 + game->pCore_48[9],
                       &pMInit->Pos_0,
                       &pMInit->Ang_C,
                       0x10u,
                       0);
-    v5 = v4;
-    MercSysWk.Data.pScr = v4;
-    if ( v4 )
+    scrObj2 = scrObj;
+    MercSysWk.Data.pScr = scrObj;
+    if ( scrObj )
     {
-      v4->setNoSuspend(v4, 1);
-      v5->be_flag_4 |= 0x20u;
-      if ( !v5->Motion_1D8.attachCamera_CC )
-        v5->Motion_1D8.attachCamera_CC = (ATTACH_CAMERA *)mem_calloc(0x98u, 0, 0, 1, 0xDu);
+      scrObj->setNoSuspend(scrObj, 1);
+      scrObj2->be_flag_4 |= 0x20u;
+      if ( !scrObj2->Motion_1D8.attachCamera_CC )
+        scrObj2->Motion_1D8.attachCamera_CC = (ATTACH_CAMERA *)mem_calloc(0x98u, 0, 0, 1, 0xDu);
     }
     else
     {
@@ -2049,9 +2066,9 @@ bool __cdecl MercSysInitRoom(MercSysInitWork *pMInit)
     no[2] = 0x41;
     no[3] = 0x42;
     no[4] = 0x3D;
-    v6 = SndStrReq(0, no[MercSysWk.Data.PlType], 0x80000003, 0, 0, 0.0);
+    sndStrReqRet = SndStrReq(0, no[MercSysWk.Data.PlType], 0x80000003, 0, 0, 0.0);
     MercSysWk.Data.SysFlag &= ~0x80000000;
-    MercSysWk.Data.SndId = v6;
+    MercSysWk.Data.SndId = sndStrReqRet;
     MercID::init(&mercId, 0x60u);
     return 1;
   }
@@ -2067,8 +2084,9 @@ bool __cdecl MercSysInitRoom(MercSysInitWork *pMInit)
 // FO: 0x00311120 | RVA: 0x00311D20 | VA: 0x00711D20 | address: VERIFIED
 // 1.1.0 FO: 0x00311BB0 | RVA: 0x003127B0 | VA: 0x007127B0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void *__thiscall THIS_PTR_ADDR_3127B0(void *this)
+void *THIS_PTR_ADDR_3127B0(void *this)
 {
   return this;
 }

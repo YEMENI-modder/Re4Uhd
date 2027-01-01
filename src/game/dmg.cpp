@@ -13,14 +13,14 @@ float flt_851EE8; // weak | EXE VA 0x00C4E668 (1.1.0: 0x00C51EE8) VERIFIED
 // FO: 0x001A7A10 | RVA: 0x001A8610 | VA: 0x005A8610 | address: VERIFIED
 // 1.1.0 FO: 0x001A7B20 | RVA: 0x001A8720 | VA: 0x005A8720 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cDmg *__thiscall cDmg::cDmg(cDmg *this)
+cDmg *cDmg::cDmg(cDmg *this)
 {
   this->be_flag_4 = UNIT_BE_FLAG_ALIVE;
   this->__vftable = (cDmg_vtbl *)&cDmg::`vftable';
   return this;
 }
-// 713DA8: using guessed type void *cDmg::`vftable';
 
 //======================================================================
 // cDmg::cDmg_dtor_0
@@ -28,8 +28,9 @@ cDmg *__thiscall cDmg::cDmg(cDmg *this)
 // 1.1.0 FO: 0x001A7B40 | RVA: 0x001A8740 | VA: 0x005A8740 | code: same
 // GameCube name: cDmg::~cDmg
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cDmg::cDmg_dtor_0(cDmg *this)
+void cDmg::cDmg_dtor_0(cDmg *this)
 {
   this->be_flag_4 &= 0xFFFFF9FE;
   this->__vftable = (cDmg_vtbl *)&cUnit::`vftable';
@@ -41,8 +42,9 @@ void __thiscall cDmg::cDmg_dtor_0(cDmg *this)
 // 1.1.0 FO: 0x001A7B60 | RVA: 0x001A8760 | VA: 0x005A8760 | code: same
 // GameCube name: cDmg::~cDmg
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cDmg *__thiscall cDmg::cDmg_dtor(cDmg *this, int a2)
+cDmg *cDmg::cDmg_dtor(cDmg *this, int a2)
 {
   this->be_flag_4 &= 0xFFFFF9FE;
   this->__vftable = (cDmg_vtbl *)&cUnit::`vftable';
@@ -54,21 +56,22 @@ cDmg *__thiscall cDmg::cDmg_dtor(cDmg *this, int a2)
 // FO: 0x001A7A70 | RVA: 0x001A8670 | VA: 0x005A8670 | address: VERIFIED
 // 1.1.0 FO: 0x001A7B80 | RVA: 0x001A8780 | VA: 0x005A8780 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-DMG_TYPE __thiscall cDmgCyl::hitCheck(cDmgCyl *this, Vec *pPos, Vec *pFrom)
+DMG_TYPE cDmgCyl::hitCheck(cDmgCyl *this, Vec *pPos, Vec *pFrom)
 {
-  double v3; // st4
-  double v4; // st6
-  double v5; // st4
+  double Pos_x;
+  double v4;
+  double Pos_z;
 
   if ( this->m_Height_28 + this->m_Pos_18.y < pPos->y )
     return DMG_TYPE_NO_HIT;
   if ( this->m_Pos_18.y - this->m_Height_28 > pPos->y )
     return DMG_TYPE_NO_HIT;
-  v3 = pPos->x - this->m_Pos_18.x;
-  v4 = v3 * v3;
-  v5 = pPos->z - this->m_Pos_18.z;
-  if ( this->m_Radius_24 * this->m_Radius_24 < v5 * v5 + v4 )
+  Pos_x = pPos->x - this->m_Pos_18.x;
+  v4 = Pos_x * Pos_x;
+  Pos_z = pPos->z - this->m_Pos_18.z;
+  if ( this->m_Radius_24 * this->m_Radius_24 < Pos_z * Pos_z + v4 )
     return DMG_TYPE_NO_HIT;
   if ( pFrom )
     *pFrom = this->m_Pos_18;
@@ -80,15 +83,16 @@ DMG_TYPE __thiscall cDmgCyl::hitCheck(cDmgCyl *this, Vec *pPos, Vec *pFrom)
 // FO: 0x001A7B10 | RVA: 0x001A8710 | VA: 0x005A8710 | address: VERIFIED
 // 1.1.0 FO: 0x001A7C20 | RVA: 0x001A8820 | VA: 0x005A8820 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-DMG_TYPE __thiscall cDmgP4::hitCheck(cDmgP4 *this, Vec *pPos, Vec *pFrom)
+DMG_TYPE cDmgP4::hitCheck(cDmgP4 *this, Vec *pPos, Vec *pFrom)
 {
-  cDmgP4 *v3; // ebx
-  Vec *m_Pos_18; // edi
-  int v5; // ebx
+  cDmgP4 *dmgP4;
+  Vec *Pos;
+  int v5;
 
-  v3 = this;
-  m_Pos_18 = this->m_Pos_18;
+  dmgP4 = this;
+  Pos = this->m_Pos_18;
   if ( !HitCheckPoint4(pPos, this->m_Pos_18) )
     return DMG_TYPE_NO_HIT;
   if ( pFrom )
@@ -99,14 +103,14 @@ DMG_TYPE __thiscall cDmgP4::hitCheck(cDmgP4 *this, Vec *pPos, Vec *pFrom)
     pFrom->z = 0.0;
     do
     {
-      PSVECAdd(pFrom, m_Pos_18++, pFrom);
+      PSVECAdd(pFrom, Pos++, pFrom);
       --v5;
     }
     while ( v5 );
     PSVECScale(pFrom, pFrom, 0.25);
-    v3 = this;
+    dmgP4 = this;
   }
-  return v3->m_Type_10;
+  return dmgP4->m_Type_10;
 }
 
 //======================================================================
@@ -114,35 +118,36 @@ DMG_TYPE __thiscall cDmgP4::hitCheck(cDmgP4 *this, Vec *pPos, Vec *pFrom)
 // FO: 0x001A7BB0 | RVA: 0x001A87B0 | VA: 0x005A87B0 | address: VERIFIED
 // 1.1.0 FO: 0x001A7CC0 | RVA: 0x001A88C0 | VA: 0x005A88C0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cManager_cDmg_::cManager_dtor_0(cManager_cDmg_ *this)
+void cManager_cDmg_::cManager_dtor_0(cManager_cDmg_ *this)
 {
   this->__vftable = (cManager_cDmg__vtbl *)&cManager<cDmg>::`vftable';
 }
-// 713DC0: using guessed type void *cManager<cDmg>::`vftable';
 
 //======================================================================
 // cManager_cDmg_::cManager_dtor
 // FO: 0x001A7BC0 | RVA: 0x001A87C0 | VA: 0x005A87C0 | address: VERIFIED
 // 1.1.0 FO: 0x001A7CD0 | RVA: 0x001A88D0 | VA: 0x005A88D0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cManager_cDmg_ *__thiscall cManager_cDmg_::cManager_dtor(cManager_cDmg_ *this, char a2)
+cManager_cDmg_ *cManager_cDmg_::cManager_dtor(cManager_cDmg_ *this, char a2)
 {
   this->__vftable = (cManager_cDmg__vtbl *)&cManager<cDmg>::`vftable';
   if ( (a2 & 1) != 0 )
     operator delete(this);
   return this;
 }
-// 713DC0: using guessed type void *cManager<cDmg>::`vftable';
 
 //======================================================================
 // cManager_cDmg_::cManager
 // FO: 0x001A7BF0 | RVA: 0x001A87F0 | VA: 0x005A87F0 | address: VERIFIED
 // 1.1.0 FO: 0x001A7D00 | RVA: 0x001A8900 | VA: 0x005A8900 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cManager_cDmg_ *__thiscall cManager_cDmg_::cManager(cManager_cDmg_ *this, uint32_t a2, uint8_t a3)
+cManager_cDmg_ *cManager_cDmg_::cManager(cManager_cDmg_ *this, uint32_t a2, uint8_t a3)
 {
   this->m_blockSize_C = a2;
   this->__vftable = (cManager_cDmg__vtbl *)&cManager<cDmg>::`vftable';
@@ -152,7 +157,6 @@ cManager_cDmg_ *__thiscall cManager_cDmg_::cManager(cManager_cDmg_ *this, uint32
   this->m_pAlive_14 = 0;
   return this;
 }
-// 713DC0: using guessed type void *cManager<cDmg>::`vftable';
 
 //======================================================================
 // dynArray_at_1A8830
@@ -160,8 +164,9 @@ cManager_cDmg_ *__thiscall cManager_cDmg_::cManager(cManager_cDmg_ *this, uint32
 // 1.1.0 FO: 0x001A7D40 | RVA: 0x001A8940 | VA: 0x005A8940 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-unsigned int __thiscall dynArray_at_1A8830(_DWORD *this, unsigned int a2)
+uint32_t dynArray_at_1A8830(uint32_t *this, uint32_t a2)
 {
   if ( a2 < *(this + 2) )
     return *(this + 1) + a2 * *(this + 3);
@@ -175,8 +180,9 @@ unsigned int __thiscall dynArray_at_1A8830(_DWORD *this, unsigned int a2)
 // 1.1.0 FO: 0x001A7D70 | RVA: 0x001A8970 | VA: 0x005A8970 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall sub_1A8860(_DWORD *this, int a2)
+int sub_1A8860(uint32_t *this, int a2)
 {
   return this[1] + a2 * this[3];
 }
@@ -186,8 +192,9 @@ int __thiscall sub_1A8860(_DWORD *this, int a2)
 // FO: 0x001A7C80 | RVA: 0x001A8880 | VA: 0x005A8880 | address: VERIFIED
 // 1.1.0 FO: 0x001A7D90 | RVA: 0x001A8990 | VA: 0x005A8990 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall get_dword_this_14_1A8990(_DWORD *this)
+int get_dword_this_14_1A8990(uint32_t *this)
 {
   return *(this + 5);
 }
@@ -198,20 +205,21 @@ int __thiscall get_dword_this_14_1A8990(_DWORD *this)
 // 1.1.0 FO: 0x001A7DA0 | RVA: 0x001A89A0 | VA: 0x005A89A0 | code: same
 // GameCube name: cDmgMgr::~cDmgMgr
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cDmgMgr::cDmgMgr_dtor_0(cDmgMgr *this)
+void cDmgMgr::cDmgMgr_dtor_0(cDmgMgr *this)
 {
   this->__vftable = (cManager_cDmg__vtbl *)&cManager<cDmg>::`vftable';
 }
-// 713DC0: using guessed type void *cManager<cDmg>::`vftable';
 
 //======================================================================
 // cDmgMgr::cDmgMgr
 // FO: 0x001A7CA0 | RVA: 0x001A88A0 | VA: 0x005A88A0 | address: VERIFIED
 // 1.1.0 FO: 0x001A7DB0 | RVA: 0x001A89B0 | VA: 0x005A89B0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cDmgMgr *__thiscall cDmgMgr::cDmgMgr(cDmgMgr *this)
+cDmgMgr *cDmgMgr::cDmgMgr(cDmgMgr *this)
 {
   this->m_Array_4 = 0;
   this->m_nArray_8 = 0;
@@ -221,15 +229,15 @@ cDmgMgr *__thiscall cDmgMgr::cDmgMgr(cDmgMgr *this)
   this->__vftable = (cManager_cDmg__vtbl *)&cDmgMgr::`vftable';
   return this;
 }
-// 713DE8: using guessed type void *cDmgMgr::`vftable';
 
 //======================================================================
 // cDmgMgr::memAlloc
 // FO: 0x001A7CD0 | RVA: 0x001A88D0 | VA: 0x005A88D0 | address: VERIFIED
 // 1.1.0 FO: 0x001A7DE0 | RVA: 0x001A89E0 | VA: 0x005A89E0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void *__thiscall cDmgMgr::memAlloc(cDmgMgr *this, uint32_t size)
+void *cDmgMgr::memAlloc(cDmgMgr *this, uint32_t size)
 {
   return mem_alloc(size, 0, 0, 1, 0xDu);
 }
@@ -239,8 +247,9 @@ void *__thiscall cDmgMgr::memAlloc(cDmgMgr *this, uint32_t size)
 // FO: 0x001A7D00 | RVA: 0x001A8900 | VA: 0x005A8900 | address: VERIFIED
 // 1.1.0 FO: 0x001A7E10 | RVA: 0x001A8A10 | VA: 0x005A8A10 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cDmgMgr::memFree(cDmgMgr *this, void *ptr)
+void cDmgMgr::memFree(cDmgMgr *this, void *ptr)
 {
   Mem_free(ptr);
 }
@@ -250,8 +259,9 @@ void __thiscall cDmgMgr::memFree(cDmgMgr *this, void *ptr)
 // FO: 0x001A7D20 | RVA: 0x001A8920 | VA: 0x005A8920 | address: VERIFIED
 // 1.1.0 FO: 0x001A7E30 | RVA: 0x001A8A30 | VA: 0x005A8A30 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cDmgMgr::memClear(cDmgMgr *this, void *ptr, uint32_t size)
+void cDmgMgr::memClear(cDmgMgr *this, void *ptr, uint32_t size)
 {
   bzero(ptr, size);
 }
@@ -262,29 +272,29 @@ void __thiscall cDmgMgr::memClear(cDmgMgr *this, void *ptr, uint32_t size)
 // 1.1.0 FO: 0x001A7E50 | RVA: 0x001A8A50 | VA: 0x005A8A50 | code: same
 // GameCube name: cDmgMgr::~cDmgMgr
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cDmgMgr *__thiscall cDmgMgr::cDmgMgr_dtor(cDmgMgr *this, char a2)
+cDmgMgr *cDmgMgr::cDmgMgr_dtor(cDmgMgr *this, char a2)
 {
   this->__vftable = (cManager_cDmg__vtbl *)&cManager<cDmg>::`vftable';
   if ( (a2 & 1) != 0 )
     operator delete(this);
   return this;
 }
-// 713DC0: using guessed type void *cManager<cDmg>::`vftable';
 
 //======================================================================
 // cDmgCyl::cDmgCyl
 // FO: 0x001A7D70 | RVA: 0x001A8970 | VA: 0x005A8970 | address: VERIFIED
 // 1.1.0 FO: 0x001A7E80 | RVA: 0x001A8A80 | VA: 0x005A8A80 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cDmgCyl *__thiscall cDmgCyl::cDmgCyl(cDmgCyl *this)
+cDmgCyl *cDmgCyl::cDmgCyl(cDmgCyl *this)
 {
   this->be_flag_4 = UNIT_BE_FLAG_ALIVE;
   this->__vftable = (cDmg_vtbl *)&cDmgCyl::`vftable';
   return this;
 }
-// 713E10: using guessed type void *cDmgCyl::`vftable';
 
 //======================================================================
 // cDmgCyl::cDmgCyl_dtor_0
@@ -292,8 +302,9 @@ cDmgCyl *__thiscall cDmgCyl::cDmgCyl(cDmgCyl *this)
 // 1.1.0 FO: 0x001A7EA0 | RVA: 0x001A8AA0 | VA: 0x005A8AA0 | code: same
 // GameCube name: cDmgCyl::~cDmgCyl
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cDmgCyl::cDmgCyl_dtor_0(cDmgCyl *this)
+void cDmgCyl::cDmgCyl_dtor_0(cDmgCyl *this)
 {
   this->be_flag_4 &= 0xFFFFF9FE;
   this->__vftable = (cDmg_vtbl *)&cUnit::`vftable';
@@ -304,14 +315,14 @@ void __thiscall cDmgCyl::cDmgCyl_dtor_0(cDmgCyl *this)
 // FO: 0x001A7DB0 | RVA: 0x001A89B0 | VA: 0x005A89B0 | address: VERIFIED
 // 1.1.0 FO: 0x001A7EC0 | RVA: 0x001A8AC0 | VA: 0x005A8AC0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cDmgP4 *__thiscall cDmgP4::cDmgP4(cDmgP4 *this)
+cDmgP4 *cDmgP4::cDmgP4(cDmgP4 *this)
 {
   this->be_flag_4 = UNIT_BE_FLAG_ALIVE;
   this->__vftable = (cDmg_vtbl *)&cDmgP4::`vftable';
   return this;
 }
-// 713E28: using guessed type void *cDmgP4::`vftable';
 
 //======================================================================
 // cDmgP4::cDmgP4_dtor_0
@@ -319,8 +330,9 @@ cDmgP4 *__thiscall cDmgP4::cDmgP4(cDmgP4 *this)
 // 1.1.0 FO: 0x001A7EE0 | RVA: 0x001A8AE0 | VA: 0x005A8AE0 | code: same
 // GameCube name: cDmgP4::~cDmgP4
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cDmgP4::cDmgP4_dtor_0(cDmgP4 *this)
+void cDmgP4::cDmgP4_dtor_0(cDmgP4 *this)
 {
   this->be_flag_4 &= 0xFFFFF9FE;
   this->__vftable = (cDmg_vtbl *)&cUnit::`vftable';
@@ -332,8 +344,9 @@ void __thiscall cDmgP4::cDmgP4_dtor_0(cDmgP4 *this)
 // 1.1.0 FO: 0x001A7F00 | RVA: 0x001A8B00 | VA: 0x005A8B00 | code: same
 // GameCube name: cDmgCyl::~cDmgCyl
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cDmgCyl *__thiscall cDmgCyl::cDmgCyl_dtor(cDmgCyl *this, int a2)
+cDmgCyl *cDmgCyl::cDmgCyl_dtor(cDmgCyl *this, int a2)
 {
   this->be_flag_4 &= 0xFFFFF9FE;
   this->__vftable = (cDmg_vtbl *)&cUnit::`vftable';
@@ -346,8 +359,9 @@ cDmgCyl *__thiscall cDmgCyl::cDmgCyl_dtor(cDmgCyl *this, int a2)
 // 1.1.0 FO: 0x001A7F20 | RVA: 0x001A8B20 | VA: 0x005A8B20 | code: same
 // GameCube name: cDmgP4::~cDmgP4
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cDmgP4 *__thiscall cDmgP4::cDmgP4_dtor(cDmgP4 *this, int a2)
+cDmgP4 *cDmgP4::cDmgP4_dtor(cDmgP4 *this, int a2)
 {
   this->be_flag_4 &= 0xFFFFF9FE;
   this->__vftable = (cDmg_vtbl *)&cUnit::`vftable';
@@ -359,27 +373,29 @@ cDmgP4 *__thiscall cDmgP4::cDmgP4_dtor(cDmgP4 *this, int a2)
 // FO: 0x001A7E30 | RVA: 0x001A8A30 | VA: 0x005A8A30 | address: VERIFIED
 // 1.1.0 FO: 0x001A7F40 | RVA: 0x001A8B40 | VA: 0x005A8B40 | code: same
 // called by: cEmWindow::DmCk, cPlayer::dmgCheck, cSubChar::dmgCheck, cSubChar::frontCheck, cSubLuis::damageCheck, cSubSubLeon::damageCheck, em10CrashCk, em10DmCk (+30 more)
+// does: Returns the type of the first live damage area that hits a position, or DMG_TYPE_NO_HIT.
+// call: __thiscall
 //======================================================================
-DMG_TYPE __thiscall cDmgMgr::hitCheck(cDmgMgr *this, Vec *pPos, Vec *pFrom)
+DMG_TYPE cDmgMgr::hitCheck(cDmgMgr *this, Vec *pPos, Vec *pFrom)
 {
-  int v4; // edi
-  cDmg *v5; // esi
+  int v4;
+  cDmg *dmg;
 
   v4 = 0;
   if ( !this->m_nArray_8 )
     return DMG_TYPE_NO_HIT;
   while ( 1 )
   {
-    v5 = (cDmg *)((char *)this->m_Array_4 + v4 * this->m_blockSize_C);
-    if ( (v5->be_flag_4 & 0x201) == 1 )
+    dmg = (cDmg *)((char *)this->m_Array_4 + v4 * this->m_blockSize_C);
+    if ( (dmg->be_flag_4 & 0x201) == 1 )
     {
-      if ( v5->hitCheck(v5, pPos, pFrom) )
+      if ( dmg->hitCheck(dmg, pPos, pFrom) )
         break;
     }
     if ( ++v4 >= this->m_nArray_8 )
       return DMG_TYPE_NO_HIT;
   }
-  return v5->m_Type_10;
+  return dmg->m_Type_10;
 }
 // 1A8B53: conditional instruction was optimized away because eax.4!=0
 
@@ -388,27 +404,28 @@ DMG_TYPE __thiscall cDmgMgr::hitCheck(cDmgMgr *this, Vec *pPos, Vec *pFrom)
 // FO: 0x001A7EB0 | RVA: 0x001A8AB0 | VA: 0x005A8AB0 | address: VERIFIED
 // 1.1.0 FO: 0x001A7FC0 | RVA: 0x001A8BC0 | VA: 0x005A8BC0 | code: same
 // called by: cDmgMgr::move
+// call: __thiscall
 //======================================================================
-BOOL __thiscall cManager_cDmg_::dieCheck(cManager_cDmg_ *this)
+BOOL cManager_cDmg_::dieCheck(cManager_cDmg_ *this)
 {
-  uint32_t i; // edi
-  cDmg *v3; // ecx
-  UNIT_BE_FLAG be_flag_4; // eax
+  uint32_t i;
+  cDmg *dmg;
+  UNIT_BE_FLAG be_flag;
 
   for ( i = 0; i < this->m_nArray_8; ++i )
   {
-    v3 = (cDmg *)((char *)this->m_Array_4 + i * this->m_blockSize_C);
-    be_flag_4 = v3->be_flag_4;
-    if ( (be_flag_4 & 0x601) != 0 )
+    dmg = (cDmg *)((char *)this->m_Array_4 + i * this->m_blockSize_C);
+    be_flag = dmg->be_flag_4;
+    if ( (be_flag & 0x601) != 0 )
     {
-      if ( (be_flag_4 & 0x400) != 0 )
+      if ( (be_flag & 0x400) != 0 )
       {
-        v3->be_flag_4 = 0;
-        v3->cUnit_dtor(v3, 1);
+        dmg->be_flag_4 = 0;
+        dmg->cUnit_dtor(dmg, 1);
       }
-      else if ( (be_flag_4 & 0x200) != 0 )
+      else if ( (be_flag & 0x200) != 0 )
       {
-        v3->be_flag_4 = be_flag_4 | 0x400;
+        dmg->be_flag_4 = be_flag | 0x400;
       }
     }
   }
@@ -451,33 +468,34 @@ LABEL_4:
 // FO: 0x001A7F50 | RVA: 0x001A8B50 | VA: 0x005A8B50 | address: VERIFIED
 // 1.1.0 FO: 0x001A8060 | RVA: 0x001A8C60 | VA: 0x005A8C60 | code: same
 // called by: cDmg::beginEvent, cManager_cDmg_::destroy
+// call: __thiscall
 //======================================================================
-void __thiscall cManager_cDmg_::deleteList(cManager_cDmg_ *this, cDmg *a2)
+void cManager_cDmg_::deleteList(cManager_cDmg_ *this, cDmg *dmg)
 {
-  cDmg *m_pAlive_14; // eax
-  cDmg *pNext_8; // ecx
+  cDmg *pAlive;
+  cDmg *pNext;
 
-  if ( (a2->be_flag_4 & 0x201) == 1 )
+  if ( (dmg->be_flag_4 & 0x201) == 1 )
   {
-    m_pAlive_14 = this->m_pAlive_14;
-    if ( m_pAlive_14 == a2 )
+    pAlive = this->m_pAlive_14;
+    if ( pAlive == dmg )
     {
-      this->m_pAlive_14 = (cDmg *)a2->pNext_8;
-      a2->pNext_8 = 0;
+      this->m_pAlive_14 = (cDmg *)dmg->pNext_8;
+      dmg->pNext_8 = 0;
     }
-    else if ( m_pAlive_14->pNext_8 )
+    else if ( pAlive->pNext_8 )
     {
       while ( 1 )
       {
-        pNext_8 = (cDmg *)m_pAlive_14->pNext_8;
-        if ( pNext_8 == a2 )
+        pNext = (cDmg *)pAlive->pNext_8;
+        if ( pNext == dmg )
           break;
-        m_pAlive_14 = (cDmg *)m_pAlive_14->pNext_8;
-        if ( !pNext_8->pNext_8 )
+        pAlive = (cDmg *)pAlive->pNext_8;
+        if ( !pNext->pNext_8 )
           return;
       }
-      m_pAlive_14->pNext_8 = a2->pNext_8;
-      a2->pNext_8 = 0;
+      pAlive->pNext_8 = dmg->pNext_8;
+      dmg->pNext_8 = 0;
     }
   }
 }
@@ -487,10 +505,11 @@ void __thiscall cManager_cDmg_::deleteList(cManager_cDmg_ *this, cDmg *a2)
 // FO: 0x001A7FC0 | RVA: 0x001A8BC0 | VA: 0x005A8BC0 | address: VERIFIED
 // 1.1.0 FO: 0x001A80D0 | RVA: 0x001A8CD0 | VA: 0x005A8CD0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-BOOL __thiscall cDmgMgr::construct(cDmgMgr *this, cDmg *pDmg, DMG_ID id)
+BOOL cDmgMgr::construct(cDmgMgr *this, cDmg *pDmg, DMG_ID id)
 {
-  BOOL result; // eax
+  BOOL result;
 
   result = 1;
   if ( id == ID_POINT4 )
@@ -513,8 +532,6 @@ BOOL __thiscall cDmgMgr::construct(cDmgMgr *this, cDmg *pDmg, DMG_ID id)
   MEMORY[0xC] = id;
   return result;
 }
-// 713E10: using guessed type void *cDmgCyl::`vftable';
-// 713E28: using guessed type void *cDmgP4::`vftable';
 
 //======================================================================
 // cDmgMgr::construct_0
@@ -522,10 +539,11 @@ BOOL __thiscall cDmgMgr::construct(cDmgMgr *this, cDmg *pDmg, DMG_ID id)
 // 1.1.0 FO: 0x001A8130 | RVA: 0x001A8D30 | VA: 0x005A8D30 | code: same
 // GameCube name: cDmgMgr::construct
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-BOOL __thiscall cDmgMgr::construct_0(cDmgMgr *this, cDmg *pDmg, uint32_t id)
+BOOL cDmgMgr::construct_0(cDmgMgr *this, cDmg *pDmg, uint32_t id)
 {
-  BOOL result; // eax
+  BOOL result;
 
   result = 1;
   if ( id == 1 )
@@ -548,26 +566,25 @@ BOOL __thiscall cDmgMgr::construct_0(cDmgMgr *this, cDmg *pDmg, uint32_t id)
   MEMORY[0xC] = id;
   return result;
 }
-// 713E10: using guessed type void *cDmgCyl::`vftable';
-// 713E28: using guessed type void *cDmgP4::`vftable';
 
 //======================================================================
 // cDmgMgr::move
 // FO: 0x001A8080 | RVA: 0x001A8C80 | VA: 0x005A8C80 | address: VERIFIED
 // 1.1.0 FO: 0x001A8190 | RVA: 0x001A8D90 | VA: 0x005A8D90 | code: same
 // called by: gameMainLoop
+// call: __thiscall
 //======================================================================
-void __thiscall cDmgMgr::move(cDmgMgr *this)
+void cDmgMgr::move(cDmgMgr *this)
 {
-  uint32_t i; // ebx
-  cDmg *v3; // esi
+  uint32_t i;
+  cDmg *dmg;
 
   for ( i = 0; i < this->m_nArray_8; ++i )
   {
-    v3 = (cDmg *)((char *)this->m_Array_4 + i * this->m_blockSize_C);
+    dmg = (cDmg *)((char *)this->m_Array_4 + i * this->m_blockSize_C);
     cManager_cDmg_::dieCheck(this);
-    if ( (v3->be_flag_4 & 0x201) == 1 && v3->m_Time_14-- == 1 )
-      this->destroy(this, v3);
+    if ( (dmg->be_flag_4 & 0x201) == 1 && dmg->m_Time_14-- == 1 )
+      this->destroy(this, dmg);
   }
 }
 // 1A8DA0: conditional instruction was optimized away because eax.4!=0
@@ -577,46 +594,47 @@ void __thiscall cDmgMgr::move(cDmgMgr *this)
 // FO: 0x001A80F0 | RVA: 0x001A8CF0 | VA: 0x005A8CF0 | address: VERIFIED
 // 1.1.0 FO: 0x001A8200 | RVA: 0x001A8E00 | VA: 0x005A8E00 | code: same
 // called by: cDmgMgr::set, cDmgMgr::set_0
+// call: __thiscall
 //======================================================================
-cDmg *__thiscall cManager_cDmg_::create(cManager_cDmg_ *this, uint32_t a2)
+cDmg *cManager_cDmg_::create(cManager_cDmg_ *this, uint32_t a2)
 {
-  uint32_t v3; // eax
-  uint32_t m_blockSize_C; // ecx
-  cDmg *m_Array_4; // edi
-  cDmg *m_pAlive_14; // eax
+  uint32_t v3;
+  uint32_t blockSize;
+  cDmg *Array;
+  cDmg *pAlive;
 
   v3 = 0;
   if ( !this->m_nArray_8 )
     return 0;
-  m_blockSize_C = this->m_blockSize_C;
-  m_Array_4 = this->m_Array_4;
-  while ( (m_Array_4->be_flag_4 & 0x601) != 0 )
+  blockSize = this->m_blockSize_C;
+  Array = this->m_Array_4;
+  while ( (Array->be_flag_4 & 0x601) != 0 )
   {
     ++v3;
-    m_Array_4 = (cDmg *)((char *)m_Array_4 + m_blockSize_C);
+    Array = (cDmg *)((char *)Array + blockSize);
     if ( v3 >= this->m_nArray_8 )
       return 0;
   }
-  this->memClear(this, m_Array_4, this->m_blockSize_C);
-  if ( !this->construct(this, m_Array_4, a2) )
+  this->memClear(this, Array, this->m_blockSize_C);
+  if ( !this->construct(this, Array, a2) )
     return 0;
-  m_pAlive_14 = this->m_pAlive_14;
-  if ( m_pAlive_14 )
+  pAlive = this->m_pAlive_14;
+  if ( pAlive )
   {
-    while ( m_pAlive_14 != m_Array_4 )
+    while ( pAlive != Array )
     {
-      m_pAlive_14 = (cDmg *)m_pAlive_14->pNext_8;
-      if ( !m_pAlive_14 )
+      pAlive = (cDmg *)pAlive->pNext_8;
+      if ( !pAlive )
         goto LABEL_10;
     }
   }
   else
   {
 LABEL_10:
-    m_Array_4->pNext_8 = this->m_pAlive_14;
-    this->m_pAlive_14 = m_Array_4;
+    Array->pNext_8 = this->m_pAlive_14;
+    this->m_pAlive_14 = Array;
   }
-  return m_Array_4;
+  return Array;
 }
 
 //======================================================================
@@ -624,27 +642,28 @@ LABEL_10:
 // FO: 0x001A8190 | RVA: 0x001A8D90 | VA: 0x005A8D90 | address: VERIFIED
 // 1.1.0 FO: 0x001A82A0 | RVA: 0x001A8EA0 | VA: 0x005A8EA0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cManager_cDmg_::destroy(cManager_cDmg_ *this, cDmg *a2)
+void cManager_cDmg_::destroy(cManager_cDmg_ *this, cDmg *dmg)
 {
-  if ( a2 )
+  if ( dmg )
   {
-    cManager_cDmg_::deleteList(this, a2);
+    cManager_cDmg_::deleteList(this, dmg);
     if ( this->m_DieTimelag_10 )
     {
       if ( this->m_DieTimelag_10 == 1 )
       {
-        a2->be_flag_4 |= 0x600u;
+        dmg->be_flag_4 |= 0x600u;
       }
       else if ( this->m_DieTimelag_10 == 2 )
       {
-        a2->be_flag_4 |= 0x200u;
+        dmg->be_flag_4 |= 0x200u;
       }
     }
-    else if ( (a2->be_flag_4 & 0x201) == 1 )
+    else if ( (dmg->be_flag_4 & 0x201) == 1 )
     {
-      a2->cUnit_dtor(a2, 1);
-      a2->be_flag_4 = 0;
+      dmg->cUnit_dtor(dmg, 1);
+      dmg->be_flag_4 = 0;
     }
   }
 }
@@ -654,11 +673,13 @@ void __thiscall cManager_cDmg_::destroy(cManager_cDmg_ *this, cDmg *a2)
 // FO: 0x001A8210 | RVA: 0x001A8E10 | VA: 0x005A8E10 | address: VERIFIED
 // 1.1.0 FO: 0x001A8320 | RVA: 0x001A8F20 | VA: 0x005A8F20 | code: same
 // called by: cObj01::dmgSet, cObj01::move00, cObjGreFire::explode, cSubWep::dmgSet, cWepItem::dmgSet, cWepItem::move00, em10SetCrash, em10_R1_Backhold (+26 more)
+// does: Creates a cylinder-shaped damage area (type, duration, position, radius, height).
+// call: __thiscall
 //======================================================================
-BOOL __thiscall cDmgMgr::set(cDmgMgr *this, DMG_TYPE type, uint32_t time, Vec *pPos, float radius, float height)
+BOOL cDmgMgr::set(cDmgMgr *this, DMG_TYPE type, uint32_t time, Vec *pPos, float radius, float height)
 {
-  cDmgCyl *result; // eax
-  float z; // ecx
+  cDmgCyl *result;
+  float z;
 
   result = (cDmgCyl *)cManager_cDmg_::create(this, 0);
   if ( result )
@@ -682,11 +703,12 @@ BOOL __thiscall cDmgMgr::set(cDmgMgr *this, DMG_TYPE type, uint32_t time, Vec *p
 // 1.1.0 FO: 0x001A8380 | RVA: 0x001A8F80 | VA: 0x005A8F80 | code: same
 // GameCube name: cDmgMgr::set
 // called by: sceAtFunc_damage
+// call: __thiscall
 //======================================================================
-BOOL __thiscall cDmgMgr::set_0(cManager_cDmg_ *this, DMG_TYPE type, uint32_t time, Vec *pPos4, float height)
+BOOL cDmgMgr::set_0(cManager_cDmg_ *this, DMG_TYPE type, uint32_t time, Vec *pPos4, float height)
 {
-  cDmgP4 *result; // eax
-  float z; // ecx
+  cDmgP4 *result;
+  float z;
 
   result = (cDmgP4 *)cManager_cDmg_::create(this, 1u);
   if ( result )
@@ -711,8 +733,9 @@ BOOL __thiscall cDmgMgr::set_0(cManager_cDmg_ *this, DMG_TYPE type, uint32_t tim
 // FO: 0x001A8310 | RVA: 0x001A8F10 | VA: 0x005A8F10 | address: VERIFIED
 // 1.1.0 FO: 0x001A8420 | RVA: 0x001A9020 | VA: 0x005A9020 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cDmg::beginEvent(void *this, uint32_t flag)
+void cDmg::beginEvent(void *this, uint32_t flag)
 {
   if ( this )
   {
@@ -721,17 +744,17 @@ void __thiscall cDmg::beginEvent(void *this, uint32_t flag)
     {
       if ( DmgMgr.m_DieTimelag_10 == 1 )
       {
-        *((_DWORD *)this + 1) |= 0x600u;
+        ((cDmg *)this)->be_flag_4 |= 0x600u;
       }
       else if ( DmgMgr.m_DieTimelag_10 == 2 )
       {
-        *((_DWORD *)this + 1) |= 0x200u;
+        ((cDmg *)this)->be_flag_4 |= 0x200u;
       }
     }
-    else if ( (*((_DWORD *)this + 1) & 0x201) == 1 )
+    else if ( (((cDmg *)this)->be_flag_4 & 0x201) == 1 )
     {
       (**(void (__thiscall ***)(void *, int))this)(this, 1);
-      *((_DWORD *)this + 1) = 0;
+      ((cDmg *)this)->be_flag_4 = 0;
     }
   }
 }
@@ -742,9 +765,9 @@ void __thiscall cDmg::beginEvent(void *this, uint32_t flag)
 // 1.1.0 FO: 0x001A84A0 | RVA: 0x001A90A0 | VA: 0x005A90A0 | code: same
 // called by: nobody found
 //======================================================================
-Flags_CONFIG_0 *__cdecl Flags_CONFIG_SetBit(CONFIG_FLAG a1)
+Flags_CONFIG_0 *Flags_CONFIG_SetBit(CONFIG_FLAG a1)
 {
-  Flags_CONFIG_0 *result; // eax
+  Flags_CONFIG_0 *result;
 
   result = &pSys->flags_CONFIG_0[a1 >> 5];
   *result |= 0x80000000 >> (a1 & 0x1F);
@@ -757,9 +780,9 @@ Flags_CONFIG_0 *__cdecl Flags_CONFIG_SetBit(CONFIG_FLAG a1)
 // 1.1.0 FO: 0x001A84D0 | RVA: 0x001A90D0 | VA: 0x005A90D0 | code: same
 // called by: ConfigInputINIRead, ConfigUsrInputINIRead
 //======================================================================
-Flags_CONFIG_0 *__cdecl Flags_CONFIG_UnsetBit(CONFIG_FLAG a1)
+Flags_CONFIG_0 *Flags_CONFIG_UnsetBit(CONFIG_FLAG a1)
 {
-  Flags_CONFIG_0 *result; // eax
+  Flags_CONFIG_0 *result;
 
   result = &pSys->flags_CONFIG_0[a1 >> 5];
   *result &= ~(0x80000000 >> (a1 & 0x1F));
@@ -772,8 +795,9 @@ Flags_CONFIG_0 *__cdecl Flags_CONFIG_UnsetBit(CONFIG_FLAG a1)
 // 1.1.0 FO: 0x001A8500 | RVA: 0x001A9100 | VA: 0x005A9100 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall sub_1A8FF0(_DWORD *this)
+int sub_1A8FF0(uint32_t *this)
 {
   return HIWORD(*this) & 7;
 }
@@ -784,10 +808,11 @@ int __thiscall sub_1A8FF0(_DWORD *this)
 // 1.1.0 FO: 0x001A8510 | RVA: 0x001A9110 | VA: 0x005A9110 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall sub_1A9000(int *this, int a2)
+int sub_1A9000(int *this, int a2)
 {
-  int result; // eax
+  int result;
 
   *this &= 0xFFF8FFFF;
   result = *this | (a2 << 0x10);
@@ -831,10 +856,11 @@ int __thiscall sub_1A9040(_DWORD *this, int a2)
 // 1.1.0 FO: 0x001A8560 | RVA: 0x001A9160 | VA: 0x005A9160 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall sub_1A9050(int *this, int a2)
+int sub_1A9050(int *this, int a2)
 {
-  int result; // eax
+  int result;
 
   result = ~a2 & *this;
   *this = result;
@@ -847,8 +873,9 @@ int __thiscall sub_1A9050(int *this, int a2)
 // 1.1.0 FO: 0x001A8580 | RVA: 0x001A9180 | VA: 0x005A9180 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-bool __thiscall compare_1A9070(_DWORD *this)
+bool compare_1A9070(uint32_t *this)
 {
   return (*this & 1) == 0;
 }
@@ -859,8 +886,9 @@ bool __thiscall compare_1A9070(_DWORD *this)
 // 1.1.0 FO: 0x001A8590 | RVA: 0x001A9190 | VA: 0x005A9190 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall sub_1A9080(_DWORD *this, int a2)
+int sub_1A9080(uint32_t *this, int a2)
 {
   *this |= a2;
   return a2;
@@ -872,8 +900,9 @@ int __thiscall sub_1A9080(_DWORD *this, int a2)
 // 1.1.0 FO: 0x001A85A0 | RVA: 0x001A91A0 | VA: 0x005A91A0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-bool __thiscall compare_1A9090(_DWORD *this, int a2)
+bool compare_1A9090(uint32_t *this, int a2)
 {
   return (*this & a2) != 0;
 }
@@ -883,10 +912,11 @@ bool __thiscall compare_1A9090(_DWORD *this, int a2)
 // FO: 0x001A84B0 | RVA: 0x001A90B0 | VA: 0x005A90B0 | address: VERIFIED
 // 1.1.0 FO: 0x001A85C0 | RVA: 0x001A91C0 | VA: 0x005A91C0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall Concurrency::details::_NonReentrantLock::_Release(Concurrency::details::_NonReentrantLock *this)
+void Concurrency::details::_NonReentrantLock::_Release(Concurrency::details::_NonReentrantLock *this)
 {
-  *(_DWORD *)this = 0;
+  *(uint32_t *)this = 0;
 }
 
 //======================================================================
@@ -895,8 +925,9 @@ void __thiscall Concurrency::details::_NonReentrantLock::_Release(Concurrency::d
 // 1.1.0 FO: 0x001A85D0 | RVA: 0x001A91D0 | VA: 0x005A91D0 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-char __thiscall sub_1A90C0(_BYTE *this)
+char sub_1A90C0(uint8_t *this)
 {
   return *this & 1;
 }
@@ -907,10 +938,11 @@ char __thiscall sub_1A90C0(_BYTE *this)
 // 1.1.0 FO: 0x001A85E0 | RVA: 0x001A91E0 | VA: 0x005A91E0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall vcall_0x18_1A90D0(int a1)
+int vcall_0x18_1A90D0(int a1)
 {
-  return (*(int (__stdcall **)(int))(*(_DWORD *)a1 + 0x18))(a1);
+  return (*(int (__stdcall **)(int))(*(uint32_t *)a1 + 0x18))(a1);
 }
 
 //======================================================================
@@ -919,8 +951,9 @@ int __stdcall vcall_0x18_1A90D0(int a1)
 // 1.1.0 FO: 0x001A8600 | RVA: 0x001A9200 | VA: 0x005A9200 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall sub_1A90F0(int (__stdcall ***a1)(_DWORD, int), int a2)
+int sub_1A90F0(int (***a1)(uint32_t, int), int a2)
 {
   return (**a1)(a1, a2);
 }
@@ -931,10 +964,11 @@ int __stdcall sub_1A90F0(int (__stdcall ***a1)(_DWORD, int), int a2)
 // 1.1.0 FO: 0x001A8620 | RVA: 0x001A9220 | VA: 0x005A9220 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall vcall_0x4_1A9110(int a1, int a2)
+int vcall_0x4_1A9110(int a1, int a2)
 {
-  return (*(int (__stdcall **)(int, int))(*(_DWORD *)a1 + 4))(a1, a2);
+  return (*(int (__stdcall **)(int, int))(*(uint32_t *)a1 + 4))(a1, a2);
 }
 
 //======================================================================
@@ -943,10 +977,11 @@ int __stdcall vcall_0x4_1A9110(int a1, int a2)
 // 1.1.0 FO: 0x001A8640 | RVA: 0x001A9240 | VA: 0x005A9240 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall vcall_0x8_1A9130(int a1, int a2, int a3)
+int vcall_0x8_1A9130(int a1, int a2, int a3)
 {
-  return (*(int (__stdcall **)(int, int, int))(*(_DWORD *)a1 + 8))(a1, a2, a3);
+  return (*(int (__stdcall **)(int, int, int))(*(uint32_t *)a1 + 8))(a1, a2, a3);
 }
 
 //======================================================================
@@ -955,10 +990,11 @@ int __stdcall vcall_0x8_1A9130(int a1, int a2, int a3)
 // 1.1.0 FO: 0x001A8660 | RVA: 0x001A9260 | VA: 0x005A9260 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall vcall_0xC_1A9150(int a1, int a2, int a3, int a4, int a5)
+int vcall_0xC_1A9150(int a1, int a2, int a3, int a4, int a5)
 {
-  return (*(int (__stdcall **)(int, int, int, int, int))(*(_DWORD *)a1 + 0xC))(a1, a2, a3, a4, a5);
+  return (*(int (__stdcall **)(int, int, int, int, int))(*(uint32_t *)a1 + 0xC))(a1, a2, a3, a4, a5);
 }
 
 //======================================================================
@@ -967,10 +1003,11 @@ int __stdcall vcall_0xC_1A9150(int a1, int a2, int a3, int a4, int a5)
 // 1.1.0 FO: 0x001A8690 | RVA: 0x001A9290 | VA: 0x005A9290 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall vcall_0x10_1A9180(int a1, int a2, int a3, int a4, int a5)
+int vcall_0x10_1A9180(int a1, int a2, int a3, int a4, int a5)
 {
-  return (*(int (__stdcall **)(int, int, int, int, int))(*(_DWORD *)a1 + 0x10))(a1, a2, a3, a4, a5);
+  return (*(int (__stdcall **)(int, int, int, int, int))(*(uint32_t *)a1 + 0x10))(a1, a2, a3, a4, a5);
 }
 
 //======================================================================
@@ -979,10 +1016,11 @@ int __stdcall vcall_0x10_1A9180(int a1, int a2, int a3, int a4, int a5)
 // 1.1.0 FO: 0x001A86C0 | RVA: 0x001A92C0 | VA: 0x005A92C0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall vcall_0x14_1A91B0(int a1, int a2, int a3)
+int vcall_0x14_1A91B0(int a1, int a2, int a3)
 {
-  return (*(int (__stdcall **)(int, int, int))(*(_DWORD *)a1 + 0x14))(a1, a2, a3);
+  return (*(int (__stdcall **)(int, int, int))(*(uint32_t *)a1 + 0x14))(a1, a2, a3);
 }
 
 //======================================================================
@@ -991,10 +1029,11 @@ int __stdcall vcall_0x14_1A91B0(int a1, int a2, int a3)
 // 1.1.0 FO: 0x001A86E0 | RVA: 0x001A92E0 | VA: 0x005A92E0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall vcall_0x1C_1A91D0(int a1, int a2)
+int vcall_0x1C_1A91D0(int a1, int a2)
 {
-  return (*(int (__stdcall **)(int, int))(*(_DWORD *)a1 + 0x1C))(a1, a2);
+  return (*(int (__stdcall **)(int, int))(*(uint32_t *)a1 + 0x1C))(a1, a2);
 }
 
 //======================================================================
@@ -1003,8 +1042,9 @@ int __stdcall vcall_0x1C_1A91D0(int a1, int a2)
 // 1.1.0 FO: 0x001A8700 | RVA: 0x001A9300 | VA: 0x005A9300 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall vcall_0x0_1A91F0(int (__stdcall ***a1)(_DWORD))
+int vcall_0x0_1A91F0(int (***a1)(uint32_t))
 {
   return (**a1)(a1);
 }
@@ -1015,10 +1055,11 @@ int __stdcall vcall_0x0_1A91F0(int (__stdcall ***a1)(_DWORD))
 // 1.1.0 FO: 0x001A8720 | RVA: 0x001A9320 | VA: 0x005A9320 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall vcall_0x4_1A9210(int a1, int a2)
+int vcall_0x4_1A9210(int a1, int a2)
 {
-  return (*(int (__stdcall **)(int, int))(*(_DWORD *)a1 + 4))(a1, a2);
+  return (*(int (__stdcall **)(int, int))(*(uint32_t *)a1 + 4))(a1, a2);
 }
 
 //======================================================================
@@ -1027,10 +1068,11 @@ int __stdcall vcall_0x4_1A9210(int a1, int a2)
 // 1.1.0 FO: 0x001A8740 | RVA: 0x001A9340 | VA: 0x005A9340 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall vcall_0x8_1A9230(int a1, int a2)
+int vcall_0x8_1A9230(int a1, int a2)
 {
-  return (*(int (__stdcall **)(int, int))(*(_DWORD *)a1 + 8))(a1, a2);
+  return (*(int (__stdcall **)(int, int))(*(uint32_t *)a1 + 8))(a1, a2);
 }
 
 //======================================================================
@@ -1039,10 +1081,11 @@ int __stdcall vcall_0x8_1A9230(int a1, int a2)
 // 1.1.0 FO: 0x001A8760 | RVA: 0x001A9360 | VA: 0x005A9360 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall vcall_0xC_1A9250(int a1, int a2, int a3)
+int vcall_0xC_1A9250(int a1, int a2, int a3)
 {
-  return (*(int (__stdcall **)(int, int, int))(*(_DWORD *)a1 + 0xC))(a1, a2, a3);
+  return (*(int (__stdcall **)(int, int, int))(*(uint32_t *)a1 + 0xC))(a1, a2, a3);
 }
 
 //======================================================================
@@ -1051,10 +1094,11 @@ int __stdcall vcall_0xC_1A9250(int a1, int a2, int a3)
 // 1.1.0 FO: 0x001A8780 | RVA: 0x001A9380 | VA: 0x005A9380 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall vcall_0x10_1A9270(int a1, int a2, int a3, int a4, int a5, int a6)
+int vcall_0x10_1A9270(int a1, int a2, int a3, int a4, int a5, int a6)
 {
-  return (*(int (__stdcall **)(int, int, int, int, int, int))(*(_DWORD *)a1 + 0x10))(a1, a2, a3, a4, a5, a6);
+  return (*(int (__stdcall **)(int, int, int, int, int, int))(*(uint32_t *)a1 + 0x10))(a1, a2, a3, a4, a5, a6);
 }
 
 //======================================================================
@@ -1063,10 +1107,11 @@ int __stdcall vcall_0x10_1A9270(int a1, int a2, int a3, int a4, int a5, int a6)
 // 1.1.0 FO: 0x001A87B0 | RVA: 0x001A93B0 | VA: 0x005A93B0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall vcall_0x14_1A92A0(int a1, int a2, int a3, int a4, int a5, int a6)
+int vcall_0x14_1A92A0(int a1, int a2, int a3, int a4, int a5, int a6)
 {
-  return (*(int (__stdcall **)(int, int, int, int, int, int))(*(_DWORD *)a1 + 0x14))(a1, a2, a3, a4, a5, a6);
+  return (*(int (__stdcall **)(int, int, int, int, int, int))(*(uint32_t *)a1 + 0x14))(a1, a2, a3, a4, a5, a6);
 }
 
 //======================================================================
@@ -1088,10 +1133,11 @@ int __stdcall vcall_0x18_1A92D0(int a1, int a2, int a3)
 // 1.1.0 FO: 0x001A8800 | RVA: 0x001A9400 | VA: 0x005A9400 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall vcall_0x1C_1A92F0(int a1, int a2)
+int vcall_0x1C_1A92F0(int a1, int a2)
 {
-  return (*(int (__stdcall **)(int, int))(*(_DWORD *)a1 + 0x1C))(a1, a2);
+  return (*(int (__stdcall **)(int, int))(*(uint32_t *)a1 + 0x1C))(a1, a2);
 }
 
 //======================================================================
@@ -1100,8 +1146,9 @@ int __stdcall vcall_0x1C_1A92F0(int a1, int a2)
 // 1.1.0 FO: 0x001A8820 | RVA: 0x001A9420 | VA: 0x005A9420 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall vcall_0x0_1A9310(int (__stdcall ***a1)(_DWORD))
+int vcall_0x0_1A9310(int (***a1)(uint32_t))
 {
   return (**a1)(a1);
 }
@@ -1112,10 +1159,11 @@ int __stdcall vcall_0x0_1A9310(int (__stdcall ***a1)(_DWORD))
 // 1.1.0 FO: 0x001A8840 | RVA: 0x001A9440 | VA: 0x005A9440 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall vcall_0x4_1A9330(int a1)
+int vcall_0x4_1A9330(int a1)
 {
-  return (*(int (__stdcall **)(int))(*(_DWORD *)a1 + 4))(a1);
+  return (*(int (__stdcall **)(int))(*(uint32_t *)a1 + 4))(a1);
 }
 
 //======================================================================
@@ -1124,10 +1172,11 @@ int __stdcall vcall_0x4_1A9330(int a1)
 // 1.1.0 FO: 0x001A8860 | RVA: 0x001A9460 | VA: 0x005A9460 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall vcall_0x8_1A9350(int a1, int a2)
+int vcall_0x8_1A9350(int a1, int a2)
 {
-  return (*(int (__stdcall **)(int, int))(*(_DWORD *)a1 + 8))(a1, a2);
+  return (*(int (__stdcall **)(int, int))(*(uint32_t *)a1 + 8))(a1, a2);
 }
 
 //======================================================================
@@ -1136,10 +1185,11 @@ int __stdcall vcall_0x8_1A9350(int a1, int a2)
 // 1.1.0 FO: 0x001A8880 | RVA: 0x001A9480 | VA: 0x005A9480 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall vcall_0xC_1A9370(int a1, int a2)
+int vcall_0xC_1A9370(int a1, int a2)
 {
-  return (*(int (__stdcall **)(int, int))(*(_DWORD *)a1 + 0xC))(a1, a2);
+  return (*(int (__stdcall **)(int, int))(*(uint32_t *)a1 + 0xC))(a1, a2);
 }
 
 //======================================================================
@@ -1148,10 +1198,11 @@ int __stdcall vcall_0xC_1A9370(int a1, int a2)
 // 1.1.0 FO: 0x001A88A0 | RVA: 0x001A94A0 | VA: 0x005A94A0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall vcall_0x10_1A9390(int a1, int a2)
+int vcall_0x10_1A9390(int a1, int a2)
 {
-  return (*(int (__stdcall **)(int, int))(*(_DWORD *)a1 + 0x10))(a1, a2);
+  return (*(int (__stdcall **)(int, int))(*(uint32_t *)a1 + 0x10))(a1, a2);
 }
 
 //======================================================================
@@ -1160,10 +1211,11 @@ int __stdcall vcall_0x10_1A9390(int a1, int a2)
 // 1.1.0 FO: 0x001A88C0 | RVA: 0x001A94C0 | VA: 0x005A94C0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall vcall_0x14_1A93B0(int a1, int a2)
+int vcall_0x14_1A93B0(int a1, int a2)
 {
-  return (*(int (__stdcall **)(int, int))(*(_DWORD *)a1 + 0x14))(a1, a2);
+  return (*(int (__stdcall **)(int, int))(*(uint32_t *)a1 + 0x14))(a1, a2);
 }
 
 //======================================================================
@@ -1172,10 +1224,11 @@ int __stdcall vcall_0x14_1A93B0(int a1, int a2)
 // 1.1.0 FO: 0x001A88E0 | RVA: 0x001A94E0 | VA: 0x005A94E0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall vcall_0x18_1A93D0(int a1, float a2)
+int vcall_0x18_1A93D0(int a1, float a2)
 {
-  return (*(int (__stdcall **)(int, _DWORD))(*(_DWORD *)a1 + 0x18))(a1, LODWORD(a2));
+  return (*(int (__stdcall **)(int, uint32_t))(*(uint32_t *)a1 + 0x18))(a1, LODWORD(a2));
 }
 
 //======================================================================
@@ -1184,10 +1237,11 @@ int __stdcall vcall_0x18_1A93D0(int a1, float a2)
 // 1.1.0 FO: 0x001A8900 | RVA: 0x001A9500 | VA: 0x005A9500 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall vcall_0x1C_1A93F0(int a1, int a2, int a3, int a4)
+int vcall_0x1C_1A93F0(int a1, int a2, int a3, int a4)
 {
-  return (*(int (__stdcall **)(int, int, int, int))(*(_DWORD *)a1 + 0x1C))(a1, a2, a3, a4);
+  return (*(int (__stdcall **)(int, int, int, int))(*(uint32_t *)a1 + 0x1C))(a1, a2, a3, a4);
 }
 
 //======================================================================
@@ -1196,10 +1250,11 @@ int __stdcall vcall_0x1C_1A93F0(int a1, int a2, int a3, int a4)
 // 1.1.0 FO: 0x001A8930 | RVA: 0x001A9530 | VA: 0x005A9530 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall vcall_0x20_1A9420(int a1, int a2)
+int vcall_0x20_1A9420(int a1, int a2)
 {
-  return (*(int (__stdcall **)(int, int))(*(_DWORD *)a1 + 0x20))(a1, a2);
+  return (*(int (__stdcall **)(int, int))(*(uint32_t *)a1 + 0x20))(a1, a2);
 }
 
 //======================================================================
@@ -1208,8 +1263,9 @@ int __stdcall vcall_0x20_1A9420(int a1, int a2)
 // 1.1.0 FO: 0x001A8950 | RVA: 0x001A9550 | VA: 0x005A9550 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall vcall_0x0_1A9440(int (__stdcall ***a1)(_DWORD))
+int vcall_0x0_1A9440(int (***a1)(uint32_t))
 {
   return (**a1)(a1);
 }
@@ -1220,10 +1276,11 @@ int __stdcall vcall_0x0_1A9440(int (__stdcall ***a1)(_DWORD))
 // 1.1.0 FO: 0x001A8970 | RVA: 0x001A9570 | VA: 0x005A9570 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall vcall_0x4_1A9460(int a1, int a2)
+int vcall_0x4_1A9460(int a1, int a2)
 {
-  return (*(int (__stdcall **)(int, int))(*(_DWORD *)a1 + 4))(a1, a2);
+  return (*(int (__stdcall **)(int, int))(*(uint32_t *)a1 + 4))(a1, a2);
 }
 
 //======================================================================
@@ -1232,10 +1289,11 @@ int __stdcall vcall_0x4_1A9460(int a1, int a2)
 // 1.1.0 FO: 0x001A8990 | RVA: 0x001A9590 | VA: 0x005A9590 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall vcall_0x8_1A9480(int a1, int a2)
+int vcall_0x8_1A9480(int a1, int a2)
 {
-  return (*(int (__stdcall **)(int, int))(*(_DWORD *)a1 + 8))(a1, a2);
+  return (*(int (__stdcall **)(int, int))(*(uint32_t *)a1 + 8))(a1, a2);
 }
 
 //======================================================================
@@ -1244,10 +1302,11 @@ int __stdcall vcall_0x8_1A9480(int a1, int a2)
 // 1.1.0 FO: 0x001A89B0 | RVA: 0x001A95B0 | VA: 0x005A95B0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall vcall_0xC_1A94A0(int a1)
+int vcall_0xC_1A94A0(int a1)
 {
-  return (*(int (__stdcall **)(int))(*(_DWORD *)a1 + 0xC))(a1);
+  return (*(int (__stdcall **)(int))(*(uint32_t *)a1 + 0xC))(a1);
 }
 
 //======================================================================
@@ -1256,10 +1315,11 @@ int __stdcall vcall_0xC_1A94A0(int a1)
 // 1.1.0 FO: 0x001A89D0 | RVA: 0x001A95D0 | VA: 0x005A95D0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall vcall_0x10_1A94C0(int a1, int a2, int a3, int a4)
+int vcall_0x10_1A94C0(int a1, int a2, int a3, int a4)
 {
-  return (*(int (__stdcall **)(int, int, int, int))(*(_DWORD *)a1 + 0x10))(a1, a2, a3, a4);
+  return (*(int (__stdcall **)(int, int, int, int))(*(uint32_t *)a1 + 0x10))(a1, a2, a3, a4);
 }
 
 //======================================================================
@@ -1268,10 +1328,11 @@ int __stdcall vcall_0x10_1A94C0(int a1, int a2, int a3, int a4)
 // 1.1.0 FO: 0x001A8A00 | RVA: 0x001A9600 | VA: 0x005A9600 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall vcall_0x14_1A94F0(int a1, int a2)
+int vcall_0x14_1A94F0(int a1, int a2)
 {
-  return (*(int (__stdcall **)(int, int))(*(_DWORD *)a1 + 0x14))(a1, a2);
+  return (*(int (__stdcall **)(int, int))(*(uint32_t *)a1 + 0x14))(a1, a2);
 }
 
 //======================================================================
@@ -1280,10 +1341,11 @@ int __stdcall vcall_0x14_1A94F0(int a1, int a2)
 // 1.1.0 FO: 0x001A8A20 | RVA: 0x001A9620 | VA: 0x005A9620 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall vcall_0x18_1A9510(int a1, int a2, float a3)
+int vcall_0x18_1A9510(int a1, int a2, float a3)
 {
-  return (*(int (__stdcall **)(int, int, _DWORD))(*(_DWORD *)a1 + 0x18))(a1, a2, LODWORD(a3));
+  return (*(int (__stdcall **)(int, int, uint32_t))(*(uint32_t *)a1 + 0x18))(a1, a2, LODWORD(a3));
 }
 
 //======================================================================
@@ -1292,10 +1354,11 @@ int __stdcall vcall_0x18_1A9510(int a1, int a2, float a3)
 // 1.1.0 FO: 0x001A8A50 | RVA: 0x001A9650 | VA: 0x005A9650 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall vcall_0x1C_1A9540(int a1, int a2, int a3)
+int vcall_0x1C_1A9540(int a1, int a2, int a3)
 {
-  return (*(int (__stdcall **)(int, int, int))(*(_DWORD *)a1 + 0x1C))(a1, a2, a3);
+  return (*(int (__stdcall **)(int, int, int))(*(uint32_t *)a1 + 0x1C))(a1, a2, a3);
 }
 
 //======================================================================
@@ -1304,10 +1367,11 @@ int __stdcall vcall_0x1C_1A9540(int a1, int a2, int a3)
 // 1.1.0 FO: 0x001A8A70 | RVA: 0x001A9670 | VA: 0x005A9670 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall vcall_0x20_1A9560(int a1, int a2)
+int vcall_0x20_1A9560(int a1, int a2)
 {
-  return (*(int (__stdcall **)(int, int))(*(_DWORD *)a1 + 0x20))(a1, a2);
+  return (*(int (__stdcall **)(int, int))(*(uint32_t *)a1 + 0x20))(a1, a2);
 }
 
 //======================================================================
@@ -1316,10 +1380,11 @@ int __stdcall vcall_0x20_1A9560(int a1, int a2)
 // 1.1.0 FO: 0x001A8A90 | RVA: 0x001A9690 | VA: 0x005A9690 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall vcall_0x24_1A9580(int a1, int a2)
+int vcall_0x24_1A9580(int a1, int a2)
 {
-  return (*(int (__stdcall **)(int, int))(*(_DWORD *)a1 + 0x24))(a1, a2);
+  return (*(int (__stdcall **)(int, int))(*(uint32_t *)a1 + 0x24))(a1, a2);
 }
 
 //======================================================================
@@ -1328,10 +1393,11 @@ int __stdcall vcall_0x24_1A9580(int a1, int a2)
 // 1.1.0 FO: 0x001A8AB0 | RVA: 0x001A96B0 | VA: 0x005A96B0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall vcall_0x28_1A95A0(int a1, int a2)
+int vcall_0x28_1A95A0(int a1, int a2)
 {
-  return (*(int (__stdcall **)(int, int))(*(_DWORD *)a1 + 0x28))(a1, a2);
+  return (*(int (__stdcall **)(int, int))(*(uint32_t *)a1 + 0x28))(a1, a2);
 }
 
 //======================================================================
@@ -1353,10 +1419,11 @@ int __stdcall vcall_0x2C_1A95C0(int a1, int a2, int a3, int a4, int a5)
 // 1.1.0 FO: 0x001A8B00 | RVA: 0x001A9700 | VA: 0x005A9700 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall vcall_0x4_1A95F0(int a1)
+int vcall_0x4_1A95F0(int a1)
 {
-  return (*(int (__stdcall **)(int))(*(_DWORD *)a1 + 4))(a1);
+  return (*(int (__stdcall **)(int))(*(uint32_t *)a1 + 4))(a1);
 }
 
 //======================================================================
@@ -1365,10 +1432,11 @@ int __stdcall vcall_0x4_1A95F0(int a1)
 // 1.1.0 FO: 0x001A8B20 | RVA: 0x001A9720 | VA: 0x005A9720 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall vcall_0x8_1A9610(int a1)
+int vcall_0x8_1A9610(int a1)
 {
-  return (*(int (__stdcall **)(int))(*(_DWORD *)a1 + 8))(a1);
+  return (*(int (__stdcall **)(int))(*(uint32_t *)a1 + 8))(a1);
 }
 
 //======================================================================
@@ -1377,10 +1445,11 @@ int __stdcall vcall_0x8_1A9610(int a1)
 // 1.1.0 FO: 0x001A8B40 | RVA: 0x001A9740 | VA: 0x005A9740 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall vcall_0xC_1A9630(int a1, int a2)
+int vcall_0xC_1A9630(int a1, int a2)
 {
-  return (*(int (__stdcall **)(int, int))(*(_DWORD *)a1 + 0xC))(a1, a2);
+  return (*(int (__stdcall **)(int, int))(*(uint32_t *)a1 + 0xC))(a1, a2);
 }
 
 //======================================================================
@@ -1389,10 +1458,11 @@ int __stdcall vcall_0xC_1A9630(int a1, int a2)
 // 1.1.0 FO: 0x001A8B60 | RVA: 0x001A9760 | VA: 0x005A9760 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall vcall_0x10_1A9650(int a1, int a2, int a3)
+int vcall_0x10_1A9650(int a1, int a2, int a3)
 {
-  return (*(int (__stdcall **)(int, int, int))(*(_DWORD *)a1 + 0x10))(a1, a2, a3);
+  return (*(int (__stdcall **)(int, int, int))(*(uint32_t *)a1 + 0x10))(a1, a2, a3);
 }
 
 //======================================================================
@@ -1401,10 +1471,11 @@ int __stdcall vcall_0x10_1A9650(int a1, int a2, int a3)
 // 1.1.0 FO: 0x001A8B80 | RVA: 0x001A9780 | VA: 0x005A9780 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall vcall_0x14_1A9670(int a1, int a2)
+int vcall_0x14_1A9670(int a1, int a2)
 {
-  return (*(int (__stdcall **)(int, int))(*(_DWORD *)a1 + 0x14))(a1, a2);
+  return (*(int (__stdcall **)(int, int))(*(uint32_t *)a1 + 0x14))(a1, a2);
 }
 
 //======================================================================
@@ -1413,10 +1484,11 @@ int __stdcall vcall_0x14_1A9670(int a1, int a2)
 // 1.1.0 FO: 0x001A8BA0 | RVA: 0x001A97A0 | VA: 0x005A97A0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall vcall_0x18_1A9690(int a1, int a2)
+int vcall_0x18_1A9690(int a1, int a2)
 {
-  return (*(int (__stdcall **)(int, int))(*(_DWORD *)a1 + 0x18))(a1, a2);
+  return (*(int (__stdcall **)(int, int))(*(uint32_t *)a1 + 0x18))(a1, a2);
 }
 
 //======================================================================
@@ -1425,10 +1497,11 @@ int __stdcall vcall_0x18_1A9690(int a1, int a2)
 // 1.1.0 FO: 0x001A8BC0 | RVA: 0x001A97C0 | VA: 0x005A97C0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall vcall_0x1C_1A96B0(int a1)
+int vcall_0x1C_1A96B0(int a1)
 {
-  return (*(int (__stdcall **)(int))(*(_DWORD *)a1 + 0x1C))(a1);
+  return (*(int (__stdcall **)(int))(*(uint32_t *)a1 + 0x1C))(a1);
 }
 
 //======================================================================
@@ -1437,10 +1510,11 @@ int __stdcall vcall_0x1C_1A96B0(int a1)
 // 1.1.0 FO: 0x001A8BE0 | RVA: 0x001A97E0 | VA: 0x005A97E0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall vcall_0x20_1A96D0(int a1)
+int vcall_0x20_1A96D0(int a1)
 {
-  return (*(int (__stdcall **)(int))(*(_DWORD *)a1 + 0x20))(a1);
+  return (*(int (__stdcall **)(int))(*(uint32_t *)a1 + 0x20))(a1);
 }
 
 //======================================================================
@@ -1449,10 +1523,11 @@ int __stdcall vcall_0x20_1A96D0(int a1)
 // 1.1.0 FO: 0x001A8C00 | RVA: 0x001A9800 | VA: 0x005A9800 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall vcall_0x24_1A96F0(int a1, int a2, int a3, int a4, int a5, int a6)
+int vcall_0x24_1A96F0(int a1, int a2, int a3, int a4, int a5, int a6)
 {
-  return (*(int (__stdcall **)(int, int, int, int, int, int))(*(_DWORD *)a1 + 0x24))(a1, a2, a3, a4, a5, a6);
+  return (*(int (__stdcall **)(int, int, int, int, int, int))(*(uint32_t *)a1 + 0x24))(a1, a2, a3, a4, a5, a6);
 }
 
 //======================================================================
@@ -1461,10 +1536,11 @@ int __stdcall vcall_0x24_1A96F0(int a1, int a2, int a3, int a4, int a5, int a6)
 // 1.1.0 FO: 0x001A8C30 | RVA: 0x001A9830 | VA: 0x005A9830 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall vcall_0x28_1A9720(int a1, int a2, int a3, int a4, int a5, int a6)
+int vcall_0x28_1A9720(int a1, int a2, int a3, int a4, int a5, int a6)
 {
-  return (*(int (__stdcall **)(int, int, int, int, int, int))(*(_DWORD *)a1 + 0x28))(a1, a2, a3, a4, a5, a6);
+  return (*(int (__stdcall **)(int, int, int, int, int, int))(*(uint32_t *)a1 + 0x28))(a1, a2, a3, a4, a5, a6);
 }
 
 //======================================================================
@@ -1473,10 +1549,11 @@ int __stdcall vcall_0x28_1A9720(int a1, int a2, int a3, int a4, int a5, int a6)
 // 1.1.0 FO: 0x001A8C60 | RVA: 0x001A9860 | VA: 0x005A9860 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall vcall_0x2C_1A9750(int a1, int a2, int a3)
+int vcall_0x2C_1A9750(int a1, int a2, int a3)
 {
-  return (*(int (__stdcall **)(int, int, int))(*(_DWORD *)a1 + 0x2C))(a1, a2, a3);
+  return (*(int (__stdcall **)(int, int, int))(*(uint32_t *)a1 + 0x2C))(a1, a2, a3);
 }
 
 //======================================================================
@@ -1485,10 +1562,11 @@ int __stdcall vcall_0x2C_1A9750(int a1, int a2, int a3)
 // 1.1.0 FO: 0x001A8C80 | RVA: 0x001A9880 | VA: 0x005A9880 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall vcall_0x30_1A9770(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8)
+int vcall_0x30_1A9770(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8)
 {
-  return (*(int (__stdcall **)(int, int, int, int, int, int, int, int))(*(_DWORD *)a1 + 0x30))(
+  return (*(int (__stdcall **)(int, int, int, int, int, int, int, int))(*(uint32_t *)a1 + 0x30))(
            a1,
            a2,
            a3,
@@ -1543,8 +1621,9 @@ int __stdcall virtual_call_13_params(
 // 1.1.0 FO: 0x001A8D30 | RVA: 0x001A9930 | VA: 0x005A9930 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall vcall_0x38_1A9820(
+int vcall_0x38_1A9820(
         int a1,
         int a2,
         int a3,
@@ -1563,7 +1642,7 @@ int __stdcall vcall_0x38_1A9820(
         int a16,
         int a17)
 {
-  return (*(int (__stdcall **)(int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int))(*(_DWORD *)a1 + 0x38))(
+  return (*(int (__stdcall **)(int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int))(*(uint32_t *)a1 + 0x38))(
            a1,
            a2,
            a3,
@@ -1589,10 +1668,11 @@ int __stdcall vcall_0x38_1A9820(
 // 1.1.0 FO: 0x001A8DC0 | RVA: 0x001A99C0 | VA: 0x005A99C0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall vcall_0x3C_1A98B0(int a1, int a2)
+int vcall_0x3C_1A98B0(int a1, int a2)
 {
-  return (*(int (__stdcall **)(int, int))(*(_DWORD *)a1 + 0x3C))(a1, a2);
+  return (*(int (__stdcall **)(int, int))(*(uint32_t *)a1 + 0x3C))(a1, a2);
 }
 
 //======================================================================
@@ -1601,10 +1681,11 @@ int __stdcall vcall_0x3C_1A98B0(int a1, int a2)
 // 1.1.0 FO: 0x001A8DE0 | RVA: 0x001A99E0 | VA: 0x005A99E0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall vcall_0x40_1A98D0(int a1, int a2)
+int vcall_0x40_1A98D0(int a1, int a2)
 {
-  return (*(int (__stdcall **)(int, int))(*(_DWORD *)a1 + 0x40))(a1, a2);
+  return (*(int (__stdcall **)(int, int))(*(uint32_t *)a1 + 0x40))(a1, a2);
 }
 
 //======================================================================
@@ -1613,10 +1694,11 @@ int __stdcall vcall_0x40_1A98D0(int a1, int a2)
 // 1.1.0 FO: 0x001A8E00 | RVA: 0x001A9A00 | VA: 0x005A9A00 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall vcall_0x44_1A98F0(int a1, int a2)
+int vcall_0x44_1A98F0(int a1, int a2)
 {
-  return (*(int (__stdcall **)(int, int))(*(_DWORD *)a1 + 0x44))(a1, a2);
+  return (*(int (__stdcall **)(int, int))(*(uint32_t *)a1 + 0x44))(a1, a2);
 }
 
 //======================================================================
@@ -1625,10 +1707,11 @@ int __stdcall vcall_0x44_1A98F0(int a1, int a2)
 // 1.1.0 FO: 0x001A8E20 | RVA: 0x001A9A20 | VA: 0x005A9A20 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall vcall_0x48_1A9910(int a1, int a2, int a3)
+int vcall_0x48_1A9910(int a1, int a2, int a3)
 {
-  return (*(int (__stdcall **)(int, int, int))(*(_DWORD *)a1 + 0x48))(a1, a2, a3);
+  return (*(int (__stdcall **)(int, int, int))(*(uint32_t *)a1 + 0x48))(a1, a2, a3);
 }
 
 //======================================================================
@@ -1637,10 +1720,11 @@ int __stdcall vcall_0x48_1A9910(int a1, int a2, int a3)
 // 1.1.0 FO: 0x001A8E40 | RVA: 0x001A9A40 | VA: 0x005A9A40 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall vcall_0x4C_1A9930(int a1, int a2, float a3)
+int vcall_0x4C_1A9930(int a1, int a2, float a3)
 {
-  return (*(int (__stdcall **)(int, int, _DWORD))(*(_DWORD *)a1 + 0x4C))(a1, a2, LODWORD(a3));
+  return (*(int (__stdcall **)(int, int, uint32_t))(*(uint32_t *)a1 + 0x4C))(a1, a2, LODWORD(a3));
 }
 
 //======================================================================
@@ -1649,10 +1733,11 @@ int __stdcall vcall_0x4C_1A9930(int a1, int a2, float a3)
 // 1.1.0 FO: 0x001A8E70 | RVA: 0x001A9A70 | VA: 0x005A9A70 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall vcall_0x50_1A9960(int a1, int a2, int a3)
+int vcall_0x50_1A9960(int a1, int a2, int a3)
 {
-  return (*(int (__stdcall **)(int, int, int))(*(_DWORD *)a1 + 0x50))(a1, a2, a3);
+  return (*(int (__stdcall **)(int, int, int))(*(uint32_t *)a1 + 0x50))(a1, a2, a3);
 }
 
 //======================================================================
@@ -1661,10 +1746,11 @@ int __stdcall vcall_0x50_1A9960(int a1, int a2, int a3)
 // 1.1.0 FO: 0x001A8E90 | RVA: 0x001A9A90 | VA: 0x005A9A90 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall vcall_0x54_1A9980(int a1, int a2)
+int vcall_0x54_1A9980(int a1, int a2)
 {
-  return (*(int (__stdcall **)(int, int))(*(_DWORD *)a1 + 0x54))(a1, a2);
+  return (*(int (__stdcall **)(int, int))(*(uint32_t *)a1 + 0x54))(a1, a2);
 }
 
 //======================================================================
@@ -1673,10 +1759,11 @@ int __stdcall vcall_0x54_1A9980(int a1, int a2)
 // 1.1.0 FO: 0x001A8EB0 | RVA: 0x001A9AB0 | VA: 0x005A9AB0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall vcall_0x58_1A99A0(int a1, int a2, float a3)
+int vcall_0x58_1A99A0(int a1, int a2, float a3)
 {
-  return (*(int (__stdcall **)(int, int, _DWORD))(*(_DWORD *)a1 + 0x58))(a1, a2, LODWORD(a3));
+  return (*(int (__stdcall **)(int, int, uint32_t))(*(uint32_t *)a1 + 0x58))(a1, a2, LODWORD(a3));
 }
 
 //======================================================================
@@ -1685,10 +1772,11 @@ int __stdcall vcall_0x58_1A99A0(int a1, int a2, float a3)
 // 1.1.0 FO: 0x001A8EE0 | RVA: 0x001A9AE0 | VA: 0x005A9AE0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall vcall_0x5C_1A99D0(int a1, int a2, int a3)
+int vcall_0x5C_1A99D0(int a1, int a2, int a3)
 {
-  return (*(int (__stdcall **)(int, int, int))(*(_DWORD *)a1 + 0x5C))(a1, a2, a3);
+  return (*(int (__stdcall **)(int, int, int))(*(uint32_t *)a1 + 0x5C))(a1, a2, a3);
 }
 
 //======================================================================
@@ -1702,6 +1790,4 @@ void dynInit_flt_851EE8_plusPi_6FCB00()
 {
   flt_851EE8 = flt_7FC60C + 3.141592741012573;
 }
-// 7FC60C: using guessed type float flt_7FC60C;
-// 851EE8: using guessed type float flt_851EE8;
 

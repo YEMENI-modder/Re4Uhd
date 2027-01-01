@@ -16,9 +16,9 @@ float flt_87CDAC; // weak | EXE VA 0x00C7952C (1.1.0: 0x00C7CDAC) VERIFIED
 // 1.1.0 FO: 0x00471FE0 | RVA: 0x00472BE0 | VA: 0x00872BE0 | code: same
 // address taken by: R218Init
 //======================================================================
-void __cdecl r218_checkEmSet()
+void r218_checkEmSet()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
 
   while ( !EmListFlagIsSet_mb(3u, 0xFFFFFFFF) || !EmListFlagIsSet_mb(4u, 0xFFFFFFFF) )
     SceSleep(1u);
@@ -37,11 +37,11 @@ void __cdecl r218_checkEmSet()
 // 1.1.0 FO: 0x004720B0 | RVA: 0x00472CB0 | VA: 0x00872CB0 | code: same
 // address taken by: R218Init
 //======================================================================
-void __cdecl r218_checkBellBreak()
+void r218_checkBellBreak()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  cObjBell *objBellPtr_4; // ecx
-  ROOM_SAVE_DATA *v2; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
+  cObjBell *objBellPtr;
+  ROOM_SAVE_DATA *roomSave;
 
   cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
@@ -57,13 +57,13 @@ void __cdecl r218_checkBellBreak()
     }
     if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x20000000) == 0 )
     {
-      objBellPtr_4 = g_R218_work->objBellPtr_4;
-      if ( objBellPtr_4 )
+      objBellPtr = g_R218_work->objBellPtr_4;
+      if ( objBellPtr )
       {
-        if ( cObjBell::ckBreak(objBellPtr_4) )
+        if ( cObjBell::ckBreak(objBellPtr) )
         {
-          v2 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-          v2->save_flg_4[0] |= 0x20000000u;
+          roomSave = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
+          roomSave->save_flg_4[0] |= 0x20000000u;
         }
       }
     }
@@ -77,26 +77,26 @@ void __cdecl r218_checkBellBreak()
 // 1.1.0 FO: 0x00472230 | RVA: 0x00472E30 | VA: 0x00872E30 | code: same
 // called by: r218_checkClawManDead
 //======================================================================
-void __cdecl r218_checkClawManDead_end()
+void r218_checkClawManDead_end()
 {
-  cObjScr *ObjPtr; // esi
-  cObjScr *v1; // edi
-  uint32_t SndHandleId_10; // eax
-  R218_WORK_mb *v3; // ecx
-  double v4; // st7
-  uint32_t v5; // [esp-8h] [ebp-14h]
-  float v6; // [esp+8h] [ebp-4h]
-  float v7; // [esp+8h] [ebp-4h]
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  uint32_t SndHandleId;
+  R218_WORK_mb *r218Work;
+  double v4;
+  uint32_t id2;
+  float v6;
+  float v7;
 
   ObjPtr = SmdGetObjPtr(0x28);
-  v1 = SmdGetObjPtr(0x29);
+  scrObj = SmdGetObjPtr(0x29);
   if ( (pG->Flags_ROOM_0_174[0] & 0x80000000) != 0 )
   {
-    SndHandleId_10 = g_R218_work->SndHandleId_10;
-    if ( SndHandleId_10 )
-      SndStop(SndHandleId_10, 0);
-    if ( v1 )
-      v1->pos_94.y = g_R218_work->ObjSmd_0x29_posY_C + 2500.0;
+    SndHandleId = g_R218_work->SndHandleId_10;
+    if ( SndHandleId )
+      SndStop(SndHandleId, 0);
+    if ( scrObj )
+      scrObj->pos_94.y = g_R218_work->ObjSmd_0x29_posY_C + 2500.0;
   }
   CameraControl::Comeback(&CamCtrl, 0);
   SceEventEnd(0);
@@ -104,25 +104,25 @@ void __cdecl r218_checkClawManDead_end()
   dword_87CDA8 = SndCall(6u, 4u, 0, 0, 0, 0);
   if ( ObjPtr )
   {
-    v3 = g_R218_work;
+    r218Work = g_R218_work;
     v6 = ObjPtr->pos_94.y + 40.0;
     ObjPtr->pos_94.y = v6;
     v4 = 2500.0;
-    if ( v6 < v3->ObjSmd_0x28_posY_8 + 2500.0 )
+    if ( v6 < r218Work->ObjSmd_0x28_posY_8 + 2500.0 )
     {
       do
       {
         SceSleep(1u);
-        v3 = g_R218_work;
+        r218Work = g_R218_work;
         v7 = ObjPtr->pos_94.y + 40.0;
         ObjPtr->pos_94.y = v7;
         v4 = 2500.0;
       }
-      while ( v7 < v3->ObjSmd_0x28_posY_8 + 2500.0 );
+      while ( v7 < r218Work->ObjSmd_0x28_posY_8 + 2500.0 );
     }
-    v5 = dword_87CDA8;
-    ObjPtr->pos_94.y = v4 + v3->ObjSmd_0x28_posY_8;
-    SndStop(v5, 0);
+    id2 = dword_87CDA8;
+    ObjPtr->pos_94.y = v4 + r218Work->ObjSmd_0x28_posY_8;
+    SndStop(id2, 0);
     SndCall(6u, 5u, 0, 0, 0, 0);
   }
 }
@@ -133,20 +133,20 @@ void __cdecl r218_checkClawManDead_end()
 // 1.1.0 FO: 0x004723C0 | RVA: 0x00472FC0 | VA: 0x00872FC0 | code: same
 // address taken by: r218_appearClawMan_end
 //======================================================================
-void __cdecl r218_checkClawManDead()
+void r218_checkClawManDead()
 {
-  cObjScr *ObjPtr; // esi
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  uint32_t v2; // eax
-  R218_WORK_mb *v3; // ecx
-  double v4; // st7
-  double v5; // st5
-  double v6; // st7
-  double v7; // st7
-  double v8; // st5
-  cEmWrap v9; // [esp+0h] [ebp-1Ch] BYREF
-  cEmWrap v10; // [esp+Ch] [ebp-10h] BYREF
-  float v11; // [esp+18h] [ebp-4h]
+  cObjScr *ObjPtr;
+  ROOM_SAVE_DATA *RoomSavePtr;
+  uint32_t sndCallRet;
+  R218_WORK_mb *r218Work;
+  double v4;
+  double v5;
+  double v6;
+  double v7;
+  double v8;
+  cEmWrap v9;
+  cEmWrap v10;
+  float v11;
 
   cEmWrap::cEmWrap(&v10);
   cEmWrap::cEmWrap(&v9);
@@ -166,9 +166,9 @@ void __cdecl r218_checkClawManDead()
   SceSetEventCancel(1, r218_checkClawManDead_end, 0, 0, 1);
   SceEventStart(1);
   CameraControl::CutCall(&CamCtrl, 1);
-  v2 = SndCall(6u, 0, 0, 0, 0, 0);
-  v3 = g_R218_work;
-  g_R218_work->SndHandleId_10 = v2;
+  sndCallRet = SndCall(6u, 0, 0, 0, 0, 0);
+  r218Work = g_R218_work;
+  g_R218_work->SndHandleId_10 = sndCallRet;
   if ( ObjPtr )
   {
     v11 = ObjPtr->pos_94.y + 40.0;
@@ -176,22 +176,22 @@ void __cdecl r218_checkClawManDead()
     ObjPtr->pos_94.y = v11;
     v5 = v4;
     v6 = 2500.0;
-    if ( v5 < v3->ObjSmd_0x29_posY_C + 2500.0 )
+    if ( v5 < r218Work->ObjSmd_0x29_posY_C + 2500.0 )
     {
       do
       {
         SceSleep(1u);
-        v3 = g_R218_work;
+        r218Work = g_R218_work;
         v11 = ObjPtr->pos_94.y + 40.0;
         v7 = v11;
         ObjPtr->pos_94.y = v11;
         v8 = v7;
         v6 = 2500.0;
       }
-      while ( v8 < v3->ObjSmd_0x29_posY_C + 2500.0 );
+      while ( v8 < r218Work->ObjSmd_0x29_posY_C + 2500.0 );
     }
-    ObjPtr->pos_94.y = v6 + v3->ObjSmd_0x29_posY_C;
-    SndStop(v3->SndHandleId_10, 0);
+    ObjPtr->pos_94.y = v6 + r218Work->ObjSmd_0x29_posY_C;
+    SndStop(r218Work->SndHandleId_10, 0);
     g_R218_work->SndHandleId_10 = 0;
     SndCall(6u, 1u, 0, 0, 0, 0);
   }
@@ -206,26 +206,27 @@ void __cdecl r218_checkClawManDead()
 // FO: 0x004713D0 | RVA: 0x00471FD0 | VA: 0x00871FD0 | address: VERIFIED
 // 1.1.0 FO: 0x00472640 | RVA: 0x00473240 | VA: 0x00873240 | code: same
 // called by: r218_appearClawMan
+// call: __stdcall
 //======================================================================
-void __stdcall r218_appearClawMan_end()
+void r218_appearClawMan_end()
 {
-  uint32_t SndHandleId_10; // eax
-  cObjScr *ObjPtr; // esi
-  cObjScr *v2; // eax
-  R218_WORK_mb *v3; // ecx
+  uint32_t SndHandleId;
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  R218_WORK_mb *r218Work;
 
   if ( (pG->Flags_ROOM_0_174[0] & 0x80000000) != 0 )
   {
-    SndHandleId_10 = g_R218_work->SndHandleId_10;
-    if ( SndHandleId_10 )
-      SndStop(SndHandleId_10, 0);
+    SndHandleId = g_R218_work->SndHandleId_10;
+    if ( SndHandleId )
+      SndStop(SndHandleId, 0);
     ObjPtr = SmdGetObjPtr(0x28);
-    v2 = SmdGetObjPtr(0x29);
-    v3 = g_R218_work;
+    scrObj = SmdGetObjPtr(0x29);
+    r218Work = g_R218_work;
     if ( ObjPtr )
       ObjPtr->pos_94.y = g_R218_work->ObjSmd_0x28_posY_8;
-    if ( v2 )
-      v2->pos_94.y = v3->ObjSmd_0x29_posY_C;
+    if ( scrObj )
+      scrObj->pos_94.y = r218Work->ObjSmd_0x29_posY_C;
   }
   CameraControl::Comeback(&CamCtrl, 0);
   SceEventEnd(0);
@@ -240,10 +241,10 @@ void __stdcall r218_appearClawMan_end()
 // 1.1.0 FO: 0x00472710 | RVA: 0x00473310 | VA: 0x00873310 | code: same
 // address taken by: R218Init
 //======================================================================
-void __cdecl r218_appearClawMan()
+void r218_appearClawMan()
 {
-  cObjScr *ObjPtr; // edi
-  cObjScr *v1; // esi
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
   void (__thiscall *setNoSuspend)(cModel *__hidden, BOOL); // eax
   void (__thiscall *v3)(cModel *__hidden, BOOL); // eax
   ROOM_SAVE_DATA *RoomSavePtr; // eax
@@ -255,8 +256,8 @@ void __cdecl r218_appearClawMan()
   R218_WORK_mb *v10; // ecx
   double v11; // st7
   double v12; // st7
-  __int16 v13[6]; // [esp+0h] [ebp-20h] BYREF
-  __int16 v14[6]; // [esp+Ch] [ebp-14h] BYREF
+  int16_t v13[6]; // [esp+0h] [ebp-20h] BYREF
+  int16_t v14[6]; // [esp+Ch] [ebp-14h] BYREF
   float v15; // [esp+18h] [ebp-8h]
   float v16; // [esp+1Ch] [ebp-4h]
 
@@ -266,7 +267,7 @@ void __cdecl r218_appearClawMan()
     cEmWrap::setEm((cEmWrap *)v14, 0, 0xFFFFFFFF, 1, 1, 1);
   cEmWrap::setEm((cEmWrap *)v13, 1u, 0xFFFFFFFF, 1, 1, 1);
   ObjPtr = SmdGetObjPtr(0x28);
-  v1 = SmdGetObjPtr(0x29);
+  scrObj = SmdGetObjPtr(0x29);
   if ( ObjPtr )
   {
     setNoSuspend = ObjPtr->setNoSuspend;
@@ -275,13 +276,13 @@ void __cdecl r218_appearClawMan()
     g_R218_work->ObjSmd_0x28_posY_8 = ObjPtr->pos_94.y;
     ObjPtr->pos_94.y = ObjPtr->pos_94.y + 2500.0;
   }
-  if ( v1 )
+  if ( scrObj )
   {
-    v3 = v1->setNoSuspend;
-    v1->be_flag_4 |= 0x20u;
-    v3(v1, 1);
-    g_R218_work->ObjSmd_0x29_posY_C = v1->pos_94.y;
-    v1->pos_94.y = v1->pos_94.y + 2500.0;
+    v3 = scrObj->setNoSuspend;
+    scrObj->be_flag_4 |= 0x20u;
+    v3(scrObj, 1);
+    g_R218_work->ObjSmd_0x29_posY_C = scrObj->pos_94.y;
+    scrObj->pos_94.y = scrObj->pos_94.y + 2500.0;
   }
   SndRoomStrStart(1u, 0, 1);
   SceSleep(1u);
@@ -306,12 +307,12 @@ void __cdecl r218_appearClawMan()
   v5 = SndCall(6u, 2u, 0, 0, 0, 0);
   v6 = g_R218_work;
   g_R218_work->SndHandleId_10 = v5;
-  if ( v1 )
+  if ( scrObj )
   {
     v16 = 0.0 + 18.0;
-    v15 = v1->pos_94.y - v16;
+    v15 = scrObj->pos_94.y - v16;
     v7 = v15;
-    v1->pos_94.y = v15;
+    scrObj->pos_94.y = v15;
     if ( v6->ObjSmd_0x29_posY_C <= v7 )
     {
       do
@@ -319,15 +320,15 @@ void __cdecl r218_appearClawMan()
         SceSleep(1u);
         v6 = g_R218_work;
         v16 = v16 + 18.0;
-        v15 = v1->pos_94.y - v16;
+        v15 = scrObj->pos_94.y - v16;
         v8 = v15;
-        v1->pos_94.y = v15;
+        scrObj->pos_94.y = v15;
       }
       while ( v6->ObjSmd_0x29_posY_C <= v8 );
     }
     v6->SndHandleId_10 = 0;
     SndCall(6u, 3u, 0, 0, 0, 0);
-    v1->pos_94.y = g_R218_work->ObjSmd_0x29_posY_C;
+    scrObj->pos_94.y = g_R218_work->ObjSmd_0x29_posY_C;
   }
   while ( !CameraControl::IsMotionEnd(&CamCtrl) )
     SceSleep(1u);
@@ -370,27 +371,27 @@ void __cdecl r218_appearClawMan()
 // 1.1.0 FO: 0x00472B50 | RVA: 0x00473750 | VA: 0x00873750 | code: same
 // address taken by: prologSt2
 //======================================================================
-void __cdecl R218Init()
+void R218Init()
 {
-  cObjScr *ObjPtr; // esi
-  cObjScr *v1; // eax
-  cEm *ppEm; // [esp+0h] [ebp-24h] BYREF
-  cEm *v3; // [esp+4h] [ebp-20h] BYREF
-  Vec pos; // [esp+8h] [ebp-1Ch] BYREF
-  Vec ang; // [esp+14h] [ebp-10h] BYREF
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  cEm *ppEm;
+  cEm *pDoor;
+  Vec pos;
+  Vec ang;
 
   g_R218_work = (R218_WORK_mb *)mem_calloc(0x14u, 0, 0, 1, 0xDu);
-  if ( getRoomEtcDoor(3u, (cEmDoor **)&ppEm, 1) && getRoomEtcDoor(4u, (cEmDoor **)&v3, 1) )
-    cEmDoor::setDoor((cEmDoor *)ppEm, (cEmDoor *)v3);
+  if ( getRoomEtcDoor(3u, (cEmDoor **)&ppEm, 1) && getRoomEtcDoor(4u, (cEmDoor **)&pDoor, 1) )
+    cEmDoor::setDoor((cEmDoor *)ppEm, (cEmDoor *)pDoor);
   SceAtSetEnable(2u, 0);
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x80000000) != 0 )
   {
     ObjPtr = SmdGetObjPtr(0x28);
-    v1 = SmdGetObjPtr(0x29);
+    scrObj = SmdGetObjPtr(0x29);
     if ( ObjPtr )
       ObjPtr->be_flag_4 &= ~2u;
-    if ( v1 )
-      v1->be_flag_4 &= ~2u;
+    if ( scrObj )
+      scrObj->be_flag_4 &= ~2u;
   }
   else
   {
@@ -415,10 +416,10 @@ void __cdecl R218Init()
     pos.x = -13650.0;
     pos.y = 1060.0;
     pos.z = 4367.0;
-    *(float *)&v3 = 0.01745329300562541 * 0.0;
-    ang.x = *(float *)&v3;
+    *(float *)&pDoor = 0.01745329300562541 * 0.0;
+    ang.x = *(float *)&pDoor;
     ang.y = 3.1415927;
-    ang.z = *(float *)&v3;
+    ang.z = *(float *)&pDoor;
     g_R218_work->objBellPtr_0 = SetObjBell(
                                   (cModelData *)((char *)pG->pRoom_40 + pG->pRoom_40[0x20]),
                                   (uint32_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x21]),
@@ -430,10 +431,10 @@ void __cdecl R218Init()
     pos.x = -5352.0;
     pos.y = 2131.0;
     pos.z = 4378.0;
-    *(float *)&v3 = 0.01745329300562541 * 0.0;
-    ang.x = *(float *)&v3;
+    *(float *)&pDoor = 0.01745329300562541 * 0.0;
+    ang.x = *(float *)&pDoor;
     ang.y = 3.1415927;
-    ang.z = *(float *)&v3;
+    ang.z = *(float *)&pDoor;
     g_R218_work->objBellPtr_4 = SetObjBell(
                                   (cModelData *)((char *)pG->pRoom_40 + pG->pRoom_40[0x20]),
                                   (uint32_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x21]),
@@ -454,6 +455,4 @@ void dynInit_flt_87CDAC_plusPi_700420()
 {
   flt_87CDAC = flt_8268F4 + 3.141592741012573;
 }
-// 8268F4: using guessed type float flt_8268F4;
-// 87CDAC: using guessed type float flt_87CDAC;
 

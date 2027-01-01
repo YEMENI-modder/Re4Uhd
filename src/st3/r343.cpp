@@ -29,11 +29,11 @@ float flt_E7DB08; // weak | EXE VA 0x0127A288 (1.1.0: 0x0127DB08) VERIFIED
 // 1.1.0 FO: 0x005CDFB0 | RVA: 0x005CEBB0 | VA: 0x009CEBB0 | code: same
 // address taken by: R343Init
 //======================================================================
-void __cdecl R343EventS00_mb()
+void R343EventS00_mb()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  Vec ang; // [esp+Ch] [ebp-1Ch] BYREF
-  Vec pos; // [esp+18h] [ebp-10h] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  Vec ang;
+  Vec pos;
 
   FadeSet(FADE_NO_SCENARIO, 0, 0xFF000000, 0, 0, 0);
   SceAtSetEnable(8u, 0);
@@ -79,7 +79,6 @@ void __cdecl R343EventS00_mb()
   MovDemoSet(0);
   SceAtExecRoomJump(0x51Fu, &pos, &ang, 0, 2);
 }
-// E7DAF4: using guessed type int dword_E7DAF4;
 
 //======================================================================
 // R343Elevator2Init
@@ -89,9 +88,9 @@ void __cdecl R343EventS00_mb()
 //======================================================================
 void R343Elevator2Init()
 {
-  cObjScr *ObjPtr; // esi
-  Vec newPos; // [esp+4h] [ebp-1Ch] BYREF
-  Vec v2; // [esp+10h] [ebp-10h] BYREF
+  cObjScr *ObjPtr;
+  Vec newPos;
+  Vec vec2;
 
   ObjPtr = SmdGetObjPtr(0x2A);
   if ( ObjPtr )
@@ -99,11 +98,11 @@ void R343Elevator2Init()
     newPos.x = 0.0;
     newPos.y = 0.0;
     newPos.z = 0.0;
-    v2.x = 0.0;
-    v2.y = 10825.0;
-    v2.z = 0.0;
+    vec2.x = 0.0;
+    vec2.y = 10825.0;
+    vec2.z = 0.0;
     if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x10000000) != 0 )
-      cModel::setPos(ObjPtr, &v2);
+      cModel::setPos(ObjPtr, &vec2);
     else
       cModel::setPos(ObjPtr, &newPos);
   }
@@ -115,34 +114,34 @@ void R343Elevator2Init()
 // 1.1.0 FO: 0x005CE250 | RVA: 0x005CEE50 | VA: 0x009CEE50 | code: same
 // called by: R343_SceElevator2Main
 //======================================================================
-void __cdecl R343_SceElevator2End_mb(char *a1)
+void R343_SceElevator2End_mb(char *a1)
 {
-  cModel *ObjPtr; // edi
-  cObjScr *v3; // ebx
-  cObjScr *v4; // eax
-  uint32_t pNext_8; // eax
-  uint16_t v6; // ax
-  cObjScr *v7; // [esp+14h] [ebp+8h]
+  cModel *ObjPtr;
+  cObjScr *scrObj;
+  cObjScr *scrObj2;
+  uint32_t pNext;
+  uint16_t call_no;
+  cObjScr *scrObj3;
 
-  ObjPtr = SmdGetObjPtr(*((_DWORD *)a1 + 1));
-  v3 = SmdGetObjPtr(*((_DWORD *)a1 + 2));
-  v4 = SmdGetObjPtr(*((_DWORD *)a1 + 3));
-  v7 = v4;
-  if ( ObjPtr && v3 && v4 )
+  ObjPtr = SmdGetObjPtr(*((uint32_t *)a1 + 1));
+  scrObj = SmdGetObjPtr(*((uint32_t *)a1 + 2));
+  scrObj2 = SmdGetObjPtr(*((uint32_t *)a1 + 3));
+  scrObj3 = scrObj2;
+  if ( ObjPtr && scrObj && scrObj2 )
   {
     FadeKill(FADE_NO_ROOM);
     cModel::setPos(ObjPtr, (Vec *)(a1 + 0x1C));
     cModel::setPos(pPL, (Vec *)(a1 + 0x34));
-    v3->pModelInfo_15C->texanm_info_E8.scr_spd_v_18 = 0.0;
-    v7->pModelInfo_15C->texanm_info_E8.scr_spd_v_18 = 0.0;
-    pNext_8 = (uint32_t)ObjPtr[1].pNext_8;
-    if ( pNext_8 )
+    scrObj->pModelInfo_15C->texanm_info_E8.scr_spd_v_18 = 0.0;
+    scrObj3->pModelInfo_15C->texanm_info_E8.scr_spd_v_18 = 0.0;
+    pNext = (uint32_t)ObjPtr[1].pNext_8;
+    if ( pNext )
     {
-      SndStop(pNext_8, 0);
+      SndStop(pNext, 0);
       ObjPtr[1].pNext_8 = 0;
-      v6 = *((_WORD *)a1 + 0x2C);
-      if ( v6 != 0xFFFF )
-        SndCall(6u, v6, &ObjPtr->pos_94, 0, 0, 0);
+      call_no = *((uint16_t *)a1 + 0x2C);
+      if ( call_no != 0xFFFF )
+        SndCall(6u, call_no, &ObjPtr->pos_94, 0, 0, 0);
     }
     pPL->be_flag_4 |= 0x10u;
     SceEventEnd(0);
@@ -177,16 +176,16 @@ void R343SmdAllOn_mb()
 // 1.1.0 FO: 0x005CE410 | RVA: 0x005CF010 | VA: 0x009CF010 | code: same
 // address taken by: R343Init
 //======================================================================
-void __cdecl Evt_R317S00_Func_R343(Event *pEvent)
+void Evt_R317S00_Func_R343(Event *pEvent)
 {
-  Event *v1; // esi
-  bool v2; // zf
-  cModel *pMod; // [esp+4h] [ebp-4h] BYREF
+  Event *event;
+  bool flag;
+  cModel *pMod;
 
-  v1 = pEvent;
+  event = pEvent;
   switch ( pEvent->FuncType_F0 )
   {
-    case 0u:
+    case 0:
       EffectEspDelete(ESP_CORE_FLAG_EVENT_EFFECT|ESP_CORE_FLAG_NO_SUSPEND, 3u, 0, 0);
       EffectEspgenDelete(ESP_CORE_FLAG_EVENT_EFFECT|ESP_CORE_FLAG_NO_SUSPEND, 3u, 0);
       EffectEfmDelete(ESP_CORE_FLAG_EVENT_EFFECT|ESP_CORE_FLAG_NO_SUSPEND, 3u, 0);
@@ -196,22 +195,22 @@ void __cdecl Evt_R317S00_Func_R343(Event *pEvent)
       else
         pG->Flags_ROOM_0_174[0] |= 0x200000u;
       break;
-    case 1u:
+    case 1:
       if ( !pEvent->NowCut_A0 )
       {
         pEvent = (Event *)LODWORD(pEvent->NowFrame_98);
-        if ( FixedFrame::operator==((float *)&pEvent, 0) && Event::GetMod(v1, (uint32_t *)&pMod, "em3900", 0, 0) )
+        if ( FixedFrame::operator==((float *)&pEvent, 0) && Event::GetMod(event, (uint32_t *)&pMod, "em3900", 0, 0) )
           ModelInfoSetTrans(pMod, 7u, 0);
-        pEvent = (Event *)LODWORD(v1->NowFrame_98);
+        pEvent = (Event *)LODWORD(event->NowFrame_98);
         if ( *(float *)&pEvent >= 1.0 && !dword_E7DAFC )
         {
           FadeSet_0(1, 3u, 0);
           dword_E7DAFC = 1;
         }
       }
-      if ( v1->NowCut_A0 == 5 )
+      if ( event->NowCut_A0 == 5 )
       {
-        pEvent = (Event *)LODWORD(v1->NowFrame_98);
+        pEvent = (Event *)LODWORD(event->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pEvent, 0) )
         {
           R343SmdAllOn_mb();
@@ -225,7 +224,7 @@ void __cdecl Evt_R317S00_Func_R343(Event *pEvent)
       }
       else
       {
-        pEvent = (Event *)LODWORD(v1->NowFrame_98);
+        pEvent = (Event *)LODWORD(event->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pEvent, 0) )
         {
           R343SmdAllOn_mb();
@@ -234,10 +233,10 @@ void __cdecl Evt_R317S00_Func_R343(Event *pEvent)
           SmdSetTrans(0x2F, 0);
         }
       }
-      if ( v1->NowCut_A0 )
+      if ( event->NowCut_A0 )
       {
-        pEvent = (Event *)LODWORD(v1->NowFrame_98);
-        if ( FixedFrame::operator==((float *)&pEvent, 0) && Event::GetMod(v1, (uint32_t *)&pEvent, "pl0000", 0, 0) )
+        pEvent = (Event *)LODWORD(event->NowFrame_98);
+        if ( FixedFrame::operator==((float *)&pEvent, 0) && Event::GetMod(event, (uint32_t *)&pEvent, "pl0000", 0, 0) )
         {
           ModelInfoSetTrans((cModel *)pEvent, 2u, 1);
           ModelInfoSetTrans((cModel *)pEvent, 6u, 0);
@@ -245,42 +244,42 @@ void __cdecl Evt_R317S00_Func_R343(Event *pEvent)
       }
       else
       {
-        pEvent = (Event *)LODWORD(v1->NowFrame_98);
-        if ( FixedFrame::operator==((float *)&pEvent, 0) && Event::GetMod(v1, (uint32_t *)&pEvent, "pl0000", 0, 0) )
+        pEvent = (Event *)LODWORD(event->NowFrame_98);
+        if ( FixedFrame::operator==((float *)&pEvent, 0) && Event::GetMod(event, (uint32_t *)&pEvent, "pl0000", 0, 0) )
         {
           ModelInfoSetTrans((cModel *)pEvent, 2u, 0);
           ModelInfoSetTrans((cModel *)pEvent, 6u, 0);
         }
       }
-      if ( v1->NowCut_A0 >= 5 )
+      if ( event->NowCut_A0 >= 5 )
       {
-        pEvent = (Event *)LODWORD(v1->NowFrame_98);
+        pEvent = (Event *)LODWORD(event->NowFrame_98);
         if ( *(float *)&pEvent >= 14.0 && !dword_E7DAF8 )
         {
           j_j_FadeSet(1, 5u, 0);
           dword_E7DAF8 = 1;
         }
-        if ( v1->NowCut_A0 >= 5 )
+        if ( event->NowCut_A0 >= 5 )
         {
-          pEvent = (Event *)LODWORD(v1->NowFrame_98);
+          pEvent = (Event *)LODWORD(event->NowFrame_98);
           if ( *(float *)&pEvent >= 19.0 )
           {
-            Event::CancelSet(v1);
+            Event::CancelSet(event);
             dword_E7DAF4 = 2;
           }
         }
       }
       break;
-    case 2u:
+    case 2:
       R343SmdAllOn_mb();
-      v2 = dword_E7DAF4 == 2;
+      flag = dword_E7DAF4 == 2;
       goto LABEL_35;
-    case 3u:
+    case 3:
       if ( dword_E7DAF4 )
       {
-        v2 = dword_E7DAF4 == 2;
+        flag = dword_E7DAF4 == 2;
 LABEL_35:
-        if ( v2 )
+        if ( flag )
           dword_E7DAF4 = 0;
       }
       else
@@ -292,9 +291,6 @@ LABEL_35:
       return;
   }
 }
-// E7DAF4: using guessed type int dword_E7DAF4;
-// E7DAF8: using guessed type int dword_E7DAF8;
-// E7DAFC: using guessed type int dword_E7DAFC;
 
 //======================================================================
 // Evt_R317S01_Func_R343
@@ -302,15 +298,15 @@ LABEL_35:
 // 1.1.0 FO: 0x005CE7D0 | RVA: 0x005CF3D0 | VA: 0x009CF3D0 | code: same
 // address taken by: R343Init
 //======================================================================
-void __cdecl Evt_R317S01_Func_R343(Event *pEvent)
+void Evt_R317S01_Func_R343(Event *pEvent)
 {
-  Event *v1; // esi
-  bool v2; // zf
+  Event *event;
+  bool flag;
 
-  v1 = pEvent;
+  event = pEvent;
   switch ( pEvent->FuncType_F0 )
   {
-    case 0u:
+    case 0:
       EffectEspDelete(ESP_CORE_FLAG_EVENT_EFFECT|ESP_CORE_FLAG_NO_SUSPEND, 3u, 0, 0);
       EffectEspgenDelete(ESP_CORE_FLAG_EVENT_EFFECT|ESP_CORE_FLAG_NO_SUSPEND, 3u, 0);
       EffectEfmDelete(ESP_CORE_FLAG_EVENT_EFFECT|ESP_CORE_FLAG_NO_SUSPEND, 3u, 0);
@@ -320,27 +316,27 @@ void __cdecl Evt_R317S01_Func_R343(Event *pEvent)
       else
         pG->Flags_ROOM_0_174[0] |= 0x20000u;
       break;
-    case 1u:
+    case 1:
       if ( pEvent->NowCut_A0 )
         goto LABEL_15;
       pEvent = (Event *)LODWORD(pEvent->NowFrame_98);
       if ( FixedFrame::operator==((float *)&pEvent, 0) )
       {
-        if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0000", 0, 0) )
+        if ( Event::GetMod(event, (uint32_t *)&pEvent, "pl0000", 0, 0) )
           ModelInfoSetTrans((cModel *)pEvent, 6u, 0);
-        if ( Event::GetMod(v1, (uint32_t *)&pEvent, "em3900", 0, 0) )
+        if ( Event::GetMod(event, (uint32_t *)&pEvent, "em3900", 0, 0) )
           ModelInfoSetTrans((cModel *)pEvent, 7u, 0);
       }
-      pEvent = (Event *)LODWORD(v1->NowFrame_98);
+      pEvent = (Event *)LODWORD(event->NowFrame_98);
       if ( *(float *)&pEvent >= 2.0 && dword_E7DAFC == 4 )
       {
         FadeSet_0(1, 2u, 0);
         dword_E7DAFC = 5;
       }
-      if ( v1->NowCut_A0 )
+      if ( event->NowCut_A0 )
       {
 LABEL_15:
-        pEvent = (Event *)LODWORD(v1->NowFrame_98);
+        pEvent = (Event *)LODWORD(event->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pEvent, 0) )
         {
           R343SmdAllOn_mb();
@@ -352,7 +348,7 @@ LABEL_15:
       }
       else
       {
-        pEvent = (Event *)LODWORD(v1->NowFrame_98);
+        pEvent = (Event *)LODWORD(event->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pEvent, 0) )
         {
           R343SmdAllOn_mb();
@@ -364,35 +360,35 @@ LABEL_15:
           SmdSetTrans(0x27, 0);
         }
       }
-      if ( v1->NowCut_A0 >= 6 )
+      if ( event->NowCut_A0 >= 6 )
       {
-        pEvent = (Event *)LODWORD(v1->NowFrame_98);
+        pEvent = (Event *)LODWORD(event->NowFrame_98);
         if ( *(float *)&pEvent >= 21.0 && dword_E7DAF8 == 4 )
         {
           j_j_FadeSet(1, 2u, 0);
           dword_E7DAF8 = 5;
         }
-        if ( v1->NowCut_A0 >= 6 )
+        if ( event->NowCut_A0 >= 6 )
         {
-          pEvent = (Event *)LODWORD(v1->NowFrame_98);
+          pEvent = (Event *)LODWORD(event->NowFrame_98);
           if ( *(float *)&pEvent >= 26.0 )
           {
-            Event::CancelSet(v1);
+            Event::CancelSet(event);
             dword_E7DAF4 = 2;
           }
         }
       }
       break;
-    case 2u:
+    case 2:
       R343SmdAllOn_mb();
-      v2 = dword_E7DAF4 == 2;
+      flag = dword_E7DAF4 == 2;
       goto LABEL_30;
-    case 3u:
+    case 3:
       if ( dword_E7DAF4 )
       {
-        v2 = dword_E7DAF4 == 2;
+        flag = dword_E7DAF4 == 2;
 LABEL_30:
-        if ( v2 )
+        if ( flag )
           dword_E7DAF4 = 0;
       }
       else
@@ -404,9 +400,6 @@ LABEL_30:
       return;
   }
 }
-// E7DAF4: using guessed type int dword_E7DAF4;
-// E7DAF8: using guessed type int dword_E7DAF8;
-// E7DAFC: using guessed type int dword_E7DAFC;
 
 //======================================================================
 // Evt_R317S02_Func_R343
@@ -414,52 +407,52 @@ LABEL_30:
 // 1.1.0 FO: 0x005CEB20 | RVA: 0x005CF720 | VA: 0x009CF720 | code: same
 // address taken by: R343Init
 //======================================================================
-void __cdecl Evt_R317S02_Func_R343(Event *pEvent)
+void Evt_R317S02_Func_R343(Event *pEvent)
 {
-  Event *v1; // esi
+  Event *event;
 
-  v1 = pEvent;
+  event = pEvent;
   switch ( pEvent->FuncType_F0 )
   {
-    case 0u:
+    case 0:
       EffectEspDelete(ESP_CORE_FLAG_EVENT_EFFECT|ESP_CORE_FLAG_NO_SUSPEND, 3u, 0, 0);
       EffectEspgenDelete(ESP_CORE_FLAG_EVENT_EFFECT|ESP_CORE_FLAG_NO_SUSPEND, 3u, 0);
       EffectEfmDelete(ESP_CORE_FLAG_EVENT_EFFECT|ESP_CORE_FLAG_NO_SUSPEND, 3u, 0);
       break;
-    case 1u:
+    case 1:
       if ( !pEvent->NowCut_A0 )
       {
         pEvent = (Event *)LODWORD(pEvent->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pEvent, 0) )
         {
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0000", 0, 0) )
+          if ( Event::GetMod(event, (uint32_t *)&pEvent, "pl0000", 0, 0) )
             ModelInfoSetTrans((cModel *)pEvent, 6u, 0);
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evmd200", 0, 0) )
+          if ( Event::GetMod(event, (uint32_t *)&pEvent, "evmd200", 0, 0) )
           {
             pEvent[1].Name_18[7] = 1;
             LOBYTE(pEvent[1].MaxCut_A4) = 1;
           }
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "em3900", 0, 0) )
+          if ( Event::GetMod(event, (uint32_t *)&pEvent, "em3900", 0, 0) )
             ModelInfoSetTrans((cModel *)pEvent, 7u, 0);
         }
       }
-      if ( v1->NowCut_A0 == 1 )
+      if ( event->NowCut_A0 == 1 )
       {
-        pEvent = (Event *)LODWORD(v1->NowFrame_98);
+        pEvent = (Event *)LODWORD(event->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pEvent, 0) )
           SmdSetTrans(0x2F, 0);
       }
       else
       {
-        pEvent = (Event *)LODWORD(v1->NowFrame_98);
+        pEvent = (Event *)LODWORD(event->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pEvent, 0) )
           SmdSetTrans(0x2F, 1);
       }
       break;
-    case 2u:
+    case 2:
       R343SmdAllOn_mb();
       break;
-    case 3u:
+    case 3:
       if ( dword_E7DAF4 )
       {
         if ( dword_E7DAF4 == 2 )
@@ -474,7 +467,6 @@ void __cdecl Evt_R317S02_Func_R343(Event *pEvent)
       return;
   }
 }
-// E7DAF4: using guessed type int dword_E7DAF4;
 
 //======================================================================
 // Evt_R317S03_Func_R343
@@ -482,17 +474,17 @@ void __cdecl Evt_R317S02_Func_R343(Event *pEvent)
 // 1.1.0 FO: 0x005CED00 | RVA: 0x005CF900 | VA: 0x009CF900 | code: same
 // address taken by: R343Init
 //======================================================================
-void __cdecl Evt_R317S03_Func_R343(Event *pEvent)
+void Evt_R317S03_Func_R343(Event *pEvent)
 {
-  Event *v1; // esi
-  int NowCut_A0; // eax
-  bool v3; // zf
-  uint32_t pAddr; // [esp+4h] [ebp-4h] BYREF
+  Event *event;
+  int NowCut;
+  bool flag;
+  uint32_t pAddr;
 
-  v1 = pEvent;
+  event = pEvent;
   switch ( pEvent->FuncType_F0 )
   {
-    case 0u:
+    case 0:
       EffectEspDelete(ESP_CORE_FLAG_EVENT_EFFECT|ESP_CORE_FLAG_NO_SUSPEND, 3u, 0, 0);
       EffectEspgenDelete(ESP_CORE_FLAG_EVENT_EFFECT|ESP_CORE_FLAG_NO_SUSPEND, 3u, 0);
       EffectEfmDelete(ESP_CORE_FLAG_EVENT_EFFECT|ESP_CORE_FLAG_NO_SUSPEND, 3u, 0);
@@ -502,28 +494,28 @@ void __cdecl Evt_R317S03_Func_R343(Event *pEvent)
       else
         pG->Flags_ROOM_0_174[0] |= 0x10000u;
       return;
-    case 1u:
+    case 1:
       if ( !pEvent->NowCut_A0 )
       {
         pEvent = (Event *)LODWORD(pEvent->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pEvent, 0) )
         {
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0000", 0, 0) )
+          if ( Event::GetMod(event, (uint32_t *)&pEvent, "pl0000", 0, 0) )
             ModelInfoSetTrans((cModel *)pEvent, 6u, 0);
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "em3900", 0, 0) )
+          if ( Event::GetMod(event, (uint32_t *)&pEvent, "em3900", 0, 0) )
             ModelInfoSetTrans((cModel *)pEvent, 7u, 0);
         }
-        pEvent = (Event *)LODWORD(v1->NowFrame_98);
+        pEvent = (Event *)LODWORD(event->NowFrame_98);
         if ( *(float *)&pEvent >= 2.0 && dword_E7DAFC == 5 )
         {
           FadeSet_0(1, 2u, 0);
           dword_E7DAFC = 6;
         }
       }
-      NowCut_A0 = v1->NowCut_A0;
-      if ( NowCut_A0 == 1 )
+      NowCut = event->NowCut_A0;
+      if ( NowCut == 1 )
       {
-        pEvent = (Event *)LODWORD(v1->NowFrame_98);
+        pEvent = (Event *)LODWORD(event->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pEvent, 0) )
         {
           R343SmdAllOn_mb();
@@ -535,9 +527,9 @@ void __cdecl Evt_R317S03_Func_R343(Event *pEvent)
           SmdSetTrans(0x35, 0);
         }
       }
-      else if ( (unsigned int)(NowCut_A0 - 0x13) > 2 )
+      else if ( (uint32_t)(NowCut - 0x13) > 2 )
       {
-        pEvent = (Event *)LODWORD(v1->NowFrame_98);
+        pEvent = (Event *)LODWORD(event->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pEvent, 0) )
         {
           R343SmdAllOn_mb();
@@ -550,7 +542,7 @@ void __cdecl Evt_R317S03_Func_R343(Event *pEvent)
       }
       else
       {
-        pEvent = (Event *)LODWORD(v1->NowFrame_98);
+        pEvent = (Event *)LODWORD(event->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pEvent, 0) )
         {
           R343SmdAllOn_mb();
@@ -560,63 +552,63 @@ void __cdecl Evt_R317S03_Func_R343(Event *pEvent)
           SmdSetTrans(0x29, 0);
         }
       }
-      if ( v1->NowCut_A0 == 4 )
+      if ( event->NowCut_A0 == 4 )
         SmdSetTrans(0x25, 0);
       cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-      if ( v1->NowCut_A0 < 0x11 )
+      if ( event->NowCut_A0 < 0x11 )
       {
-        if ( Event::GetMod(v1, &pAddr, "em3900", 0, 0) )
+        if ( Event::GetMod(event, &pAddr, "em3900", 0, 0) )
           ModelInfoSetTrans((cModel *)pAddr, 0, 1);
       }
-      else if ( Event::GetMod(v1, &pAddr, "em3900", 0, 0) )
+      else if ( Event::GetMod(event, &pAddr, "em3900", 0, 0) )
       {
         ModelInfoSetTrans((cModel *)pAddr, 0, 0);
       }
-      switch ( v1->NowCut_A0 )
+      switch ( event->NowCut_A0 )
       {
         case 0xD:
           goto LABEL_32;
         case 0xE:
-          pEvent = (Event *)LODWORD(v1->NowFrame_98);
+          pEvent = (Event *)LODWORD(event->NowFrame_98);
           if ( FixedFrame::operator==((float *)&pEvent, 0) )
             SmdSetTrans(0x2E, 0);
           break;
         case 0xF:
 LABEL_32:
-          pEvent = (Event *)LODWORD(v1->NowFrame_98);
+          pEvent = (Event *)LODWORD(event->NowFrame_98);
           if ( FixedFrame::operator==((float *)&pEvent, 0) )
             SmdSetTrans(0x2E, 1);
           break;
       }
-      if ( v1->NowCut_A0 >= 0x15 )
+      if ( event->NowCut_A0 >= 0x15 )
       {
-        pEvent = (Event *)LODWORD(v1->NowFrame_98);
+        pEvent = (Event *)LODWORD(event->NowFrame_98);
         if ( *(float *)&pEvent >= 2.0 && dword_E7DAF8 == 5 )
         {
           j_j_FadeSet(1, 5u, 0);
           dword_E7DAF8 = 6;
         }
-        if ( v1->NowCut_A0 >= 0x15 )
+        if ( event->NowCut_A0 >= 0x15 )
         {
-          pEvent = (Event *)LODWORD(v1->NowFrame_98);
+          pEvent = (Event *)LODWORD(event->NowFrame_98);
           if ( *(float *)&pEvent >= 7.0 )
           {
-            Event::CancelSet(v1);
+            Event::CancelSet(event);
             dword_E7DAF4 = 2;
           }
         }
       }
       return;
-    case 2u:
+    case 2:
       R343SmdAllOn_mb();
-      v3 = dword_E7DAF4 == 2;
+      flag = dword_E7DAF4 == 2;
       goto LABEL_47;
-    case 3u:
+    case 3:
       if ( dword_E7DAF4 )
       {
-        v3 = dword_E7DAF4 == 2;
+        flag = dword_E7DAF4 == 2;
 LABEL_47:
-        if ( v3 )
+        if ( flag )
           dword_E7DAF4 = 0;
       }
       else
@@ -628,9 +620,6 @@ LABEL_47:
       return;
   }
 }
-// E7DAF4: using guessed type int dword_E7DAF4;
-// E7DAF8: using guessed type int dword_E7DAF8;
-// E7DAFC: using guessed type int dword_E7DAFC;
 
 //======================================================================
 // Evt_R317S04_Func_R343
@@ -638,35 +627,35 @@ LABEL_47:
 // 1.1.0 FO: 0x005CF1E0 | RVA: 0x005CFDE0 | VA: 0x009CFDE0 | code: same
 // address taken by: R343Init
 //======================================================================
-void __cdecl Evt_R317S04_Func_R343(Event *pEvent)
+void Evt_R317S04_Func_R343(Event *pEvent)
 {
-  Event *v1; // esi
+  Event *event;
 
-  v1 = pEvent;
+  event = pEvent;
   switch ( pEvent->FuncType_F0 )
   {
-    case 0u:
+    case 0:
       EffectEspDelete(ESP_CORE_FLAG_EVENT_EFFECT|ESP_CORE_FLAG_NO_SUSPEND, 3u, 0, 0);
       EffectEspgenDelete(ESP_CORE_FLAG_EVENT_EFFECT|ESP_CORE_FLAG_NO_SUSPEND, 3u, 0);
       EffectEfmDelete(ESP_CORE_FLAG_EVENT_EFFECT|ESP_CORE_FLAG_NO_SUSPEND, 3u, 0);
       break;
-    case 1u:
+    case 1:
       if ( !pEvent->NowCut_A0 )
       {
         pEvent = (Event *)LODWORD(pEvent->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pEvent, 0) )
         {
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0000", 0, 0) )
+          if ( Event::GetMod(event, (uint32_t *)&pEvent, "pl0000", 0, 0) )
             ModelInfoSetTrans((cModel *)pEvent, 6u, 0);
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "em3900", 0, 0) )
+          if ( Event::GetMod(event, (uint32_t *)&pEvent, "em3900", 0, 0) )
             ModelInfoSetTrans((cModel *)pEvent, 7u, 0);
         }
       }
       break;
-    case 2u:
+    case 2:
       R343SmdAllOn_mb();
       break;
-    case 3u:
+    case 3:
       if ( dword_E7DAF4 )
       {
         if ( dword_E7DAF4 == 2 )
@@ -681,7 +670,6 @@ void __cdecl Evt_R317S04_Func_R343(Event *pEvent)
       return;
   }
 }
-// E7DAF4: using guessed type int dword_E7DAF4;
 
 //======================================================================
 // Evt_R317S05_Func_R343
@@ -689,48 +677,48 @@ void __cdecl Evt_R317S04_Func_R343(Event *pEvent)
 // 1.1.0 FO: 0x005CF330 | RVA: 0x005CFF30 | VA: 0x009CFF30 | code: same
 // address taken by: R343Init
 //======================================================================
-void __cdecl Evt_R317S05_Func_R343(Event *pEvent)
+void Evt_R317S05_Func_R343(Event *pEvent)
 {
-  Event *v1; // esi
-  bool v2; // al
-  uint32_t pAddr; // [esp+4h] [ebp-4h] BYREF
+  Event *event;
+  bool flag;
+  uint32_t pAddr;
 
-  v1 = pEvent;
+  event = pEvent;
   switch ( pEvent->FuncType_F0 )
   {
-    case 0u:
+    case 0:
       EffectEspDelete(ESP_CORE_FLAG_EVENT_EFFECT|ESP_CORE_FLAG_NO_SUSPEND, 3u, 0, 0);
       EffectEspgenDelete(ESP_CORE_FLAG_EVENT_EFFECT|ESP_CORE_FLAG_NO_SUSPEND, 3u, 0);
       EffectEfmDelete(ESP_CORE_FLAG_EVENT_EFFECT|ESP_CORE_FLAG_NO_SUSPEND, 3u, 0);
       break;
-    case 1u:
+    case 1:
       if ( !pEvent->NowCut_A0 )
       {
         pAddr = LODWORD(pEvent->NowFrame_98);
-        if ( FixedFrame::operator==((float *)&pAddr, 0) && Event::GetMod(v1, (uint32_t *)&pEvent, "em3900h", 0, 0) )
+        if ( FixedFrame::operator==((float *)&pAddr, 0) && Event::GetMod(event, (uint32_t *)&pEvent, "em3900h", 0, 0) )
           ModelInfoSetTrans((cModel *)pEvent, 7u, 0);
-        pAddr = LODWORD(v1->NowFrame_98);
+        pAddr = LODWORD(event->NowFrame_98);
         if ( *(float *)&pAddr >= 2.0 && dword_E7DAFC == 7 )
         {
           FadeSet_0(1, 2u, 0);
           dword_E7DAFC = 8;
         }
       }
-      pAddr = LODWORD(v1->NowFrame_98);
-      v2 = FixedFrame::operator==((float *)&pAddr, 0);
-      if ( v1->NowCut_A0 > 9u )
+      pAddr = LODWORD(event->NowFrame_98);
+      flag = FixedFrame::operator==((float *)&pAddr, 0);
+      if ( event->NowCut_A0 > 9u )
       {
-        if ( v2 && Event::GetMod(v1, &pAddr, "pl0000", 0, 0) )
+        if ( flag && Event::GetMod(event, &pAddr, "pl0000", 0, 0) )
           ModelInfoSetTrans((cModel *)pAddr, 6u, 1);
       }
-      else if ( v2 && Event::GetMod(v1, &pAddr, "pl0000", 0, 0) )
+      else if ( flag && Event::GetMod(event, &pAddr, "pl0000", 0, 0) )
       {
         ModelInfoSetTrans((cModel *)pAddr, 6u, 0);
       }
-      switch ( v1->NowCut_A0 )
+      switch ( event->NowCut_A0 )
       {
         case 0:
-          pAddr = LODWORD(v1->NowFrame_98);
+          pAddr = LODWORD(event->NowFrame_98);
           if ( FixedFrame::operator==((float *)&pAddr, 0) )
           {
             R343SmdAllOn_mb();
@@ -742,7 +730,7 @@ void __cdecl Evt_R317S05_Func_R343(Event *pEvent)
           break;
         case 1:
         case 2:
-          pAddr = LODWORD(v1->NowFrame_98);
+          pAddr = LODWORD(event->NowFrame_98);
           if ( FixedFrame::operator==((float *)&pAddr, 0) )
           {
             R343SmdAllOn_mb();
@@ -752,7 +740,7 @@ void __cdecl Evt_R317S05_Func_R343(Event *pEvent)
           }
           break;
         case 3:
-          pAddr = LODWORD(v1->NowFrame_98);
+          pAddr = LODWORD(event->NowFrame_98);
           if ( FixedFrame::operator==((float *)&pAddr, 0) )
           {
             R343SmdAllOn_mb();
@@ -765,7 +753,7 @@ void __cdecl Evt_R317S05_Func_R343(Event *pEvent)
         case 6:
         case 7:
         case 8:
-          pAddr = LODWORD(v1->NowFrame_98);
+          pAddr = LODWORD(event->NowFrame_98);
           if ( FixedFrame::operator==((float *)&pAddr, 0) )
           {
             R343SmdAllOn_mb();
@@ -775,27 +763,27 @@ void __cdecl Evt_R317S05_Func_R343(Event *pEvent)
           }
           break;
         default:
-          pAddr = LODWORD(v1->NowFrame_98);
+          pAddr = LODWORD(event->NowFrame_98);
           if ( FixedFrame::operator==((float *)&pAddr, 0) )
             R343SmdAllOn_mb();
           break;
       }
-      if ( v1->NowCut_A0 == 0xF )
+      if ( event->NowCut_A0 == 0xF )
         SmdSetTrans(0x24, 0);
-      if ( !v1->NowCut_A0 )
+      if ( !event->NowCut_A0 )
       {
-        pAddr = LODWORD(v1->NowFrame_98);
+        pAddr = LODWORD(event->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pAddr, 0) )
         {
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evm7800", 0, 0) )
+          if ( Event::GetMod(event, (uint32_t *)&pEvent, "evm7800", 0, 0) )
             pEvent->be_flag_4 |= 0x10u;
         }
       }
       break;
-    case 2u:
+    case 2:
       R343SmdAllOn_mb();
       break;
-    case 3u:
+    case 3:
       if ( dword_E7DAF4 )
       {
         if ( dword_E7DAF4 == 2 )
@@ -810,8 +798,6 @@ void __cdecl Evt_R317S05_Func_R343(Event *pEvent)
       return;
   }
 }
-// E7DAF4: using guessed type int dword_E7DAF4;
-// E7DAFC: using guessed type int dword_E7DAFC;
 
 //======================================================================
 // Evt_R317S06_Func_R343
@@ -819,35 +805,35 @@ void __cdecl Evt_R317S05_Func_R343(Event *pEvent)
 // 1.1.0 FO: 0x005CF750 | RVA: 0x005D0350 | VA: 0x009D0350 | code: same
 // address taken by: R343Init
 //======================================================================
-void __cdecl Evt_R317S06_Func_R343(Event *pEvent)
+void Evt_R317S06_Func_R343(Event *pEvent)
 {
-  Event *v1; // esi
+  Event *event;
 
-  v1 = pEvent;
+  event = pEvent;
   switch ( pEvent->FuncType_F0 )
   {
-    case 0u:
+    case 0:
       EffectEspDelete(ESP_CORE_FLAG_EVENT_EFFECT|ESP_CORE_FLAG_NO_SUSPEND, 3u, 0, 0);
       EffectEspgenDelete(ESP_CORE_FLAG_EVENT_EFFECT|ESP_CORE_FLAG_NO_SUSPEND, 3u, 0);
       EffectEfmDelete(ESP_CORE_FLAG_EVENT_EFFECT|ESP_CORE_FLAG_NO_SUSPEND, 3u, 0);
       break;
-    case 1u:
+    case 1:
       if ( !pEvent->NowCut_A0 )
       {
         pEvent = (Event *)LODWORD(pEvent->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pEvent, 0) )
         {
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0000", 0, 0) )
+          if ( Event::GetMod(event, (uint32_t *)&pEvent, "pl0000", 0, 0) )
             ModelInfoSetTrans((cModel *)pEvent, 6u, 0);
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "em3900h", 0, 0) )
+          if ( Event::GetMod(event, (uint32_t *)&pEvent, "em3900h", 0, 0) )
             ModelInfoSetTrans((cModel *)pEvent, 7u, 0);
         }
       }
       break;
-    case 2u:
+    case 2:
       R343SmdAllOn_mb();
       break;
-    case 3u:
+    case 3:
       if ( dword_E7DAF4 )
       {
         if ( dword_E7DAF4 == 2 )
@@ -862,7 +848,6 @@ void __cdecl Evt_R317S06_Func_R343(Event *pEvent)
       return;
   }
 }
-// E7DAF4: using guessed type int dword_E7DAF4;
 
 //======================================================================
 // Evt_R317S07_Func_R343
@@ -870,15 +855,15 @@ void __cdecl Evt_R317S06_Func_R343(Event *pEvent)
 // 1.1.0 FO: 0x005CF8A0 | RVA: 0x005D04A0 | VA: 0x009D04A0 | code: same
 // address taken by: R343Init
 //======================================================================
-void __cdecl Evt_R317S07_Func_R343(Event *pEvent)
+void Evt_R317S07_Func_R343(Event *pEvent)
 {
-  Event *v1; // esi
-  bool v2; // zf
+  Event *event;
+  bool flag;
 
-  v1 = pEvent;
+  event = pEvent;
   switch ( pEvent->FuncType_F0 )
   {
-    case 0u:
+    case 0:
       EffectEspDelete(ESP_CORE_FLAG_EVENT_EFFECT|ESP_CORE_FLAG_NO_SUSPEND, 3u, 0, 0);
       EffectEspgenDelete(ESP_CORE_FLAG_EVENT_EFFECT|ESP_CORE_FLAG_NO_SUSPEND, 3u, 0);
       EffectEfmDelete(ESP_CORE_FLAG_EVENT_EFFECT|ESP_CORE_FLAG_NO_SUSPEND, 3u, 0);
@@ -888,35 +873,35 @@ void __cdecl Evt_R317S07_Func_R343(Event *pEvent)
       else
         pG->Flags_ROOM_0_174[0] |= 0x100000u;
       break;
-    case 1u:
+    case 1:
       if ( !pEvent->NowCut_A0 )
       {
         pEvent = (Event *)LODWORD(pEvent->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pEvent, 0) )
         {
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0000", 0, 0) )
+          if ( Event::GetMod(event, (uint32_t *)&pEvent, "pl0000", 0, 0) )
             ModelInfoSetTrans((cModel *)pEvent, 6u, 0);
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "em3900", 0, 0) )
+          if ( Event::GetMod(event, (uint32_t *)&pEvent, "em3900", 0, 0) )
             ModelInfoSetTrans((cModel *)pEvent, 7u, 0);
         }
-        pEvent = (Event *)LODWORD(v1->NowFrame_98);
+        pEvent = (Event *)LODWORD(event->NowFrame_98);
         if ( *(float *)&pEvent >= 2.0 && dword_E7DAFC == 1 )
         {
           FadeSet_0(1, 2u, 0);
           dword_E7DAFC = 2;
         }
       }
-      switch ( v1->NowCut_A0 )
+      switch ( event->NowCut_A0 )
       {
         case 0:
         case 1:
         case 2:
         case 3:
         case 4:
-          pEvent = (Event *)LODWORD(v1->NowFrame_98);
+          pEvent = (Event *)LODWORD(event->NowFrame_98);
           goto LABEL_19;
         case 5:
-          pEvent = (Event *)LODWORD(v1->NowFrame_98);
+          pEvent = (Event *)LODWORD(event->NowFrame_98);
           if ( FixedFrame::operator==((float *)&pEvent, 0) )
           {
             R343SmdAllOn_mb();
@@ -929,7 +914,7 @@ void __cdecl Evt_R317S07_Func_R343(Event *pEvent)
         case 6:
         case 7:
         case 8:
-          pEvent = (Event *)LODWORD(v1->NowFrame_98);
+          pEvent = (Event *)LODWORD(event->NowFrame_98);
 LABEL_19:
           if ( FixedFrame::operator==((float *)&pEvent, 0) )
           {
@@ -942,35 +927,35 @@ LABEL_19:
         default:
           break;
       }
-      if ( v1->NowCut_A0 >= 8 )
+      if ( event->NowCut_A0 >= 8 )
       {
-        pEvent = (Event *)LODWORD(v1->NowFrame_98);
+        pEvent = (Event *)LODWORD(event->NowFrame_98);
         if ( *(float *)&pEvent >= 2.0 && dword_E7DAF8 == 1 )
         {
           dword_E7DAF8 = 2;
           j_j_FadeSet(1, 5u, 0);
         }
-        if ( v1->NowCut_A0 >= 8 )
+        if ( event->NowCut_A0 >= 8 )
         {
-          pEvent = (Event *)LODWORD(v1->NowFrame_98);
+          pEvent = (Event *)LODWORD(event->NowFrame_98);
           if ( *(float *)&pEvent >= 7.0 )
           {
-            Event::CancelSet(v1);
+            Event::CancelSet(event);
             dword_E7DAF4 = 2;
           }
         }
       }
       break;
-    case 2u:
+    case 2:
       R343SmdAllOn_mb();
-      v2 = dword_E7DAF4 == 2;
+      flag = dword_E7DAF4 == 2;
       goto LABEL_32;
-    case 3u:
+    case 3:
       if ( dword_E7DAF4 )
       {
-        v2 = dword_E7DAF4 == 2;
+        flag = dword_E7DAF4 == 2;
 LABEL_32:
-        if ( v2 )
+        if ( flag )
           dword_E7DAF4 = 0;
       }
       else
@@ -982,9 +967,6 @@ LABEL_32:
       return;
   }
 }
-// E7DAF4: using guessed type int dword_E7DAF4;
-// E7DAF8: using guessed type int dword_E7DAF8;
-// E7DAFC: using guessed type int dword_E7DAFC;
 
 //======================================================================
 // Evt_R317S08_Func_R343
@@ -992,44 +974,44 @@ LABEL_32:
 // 1.1.0 FO: 0x005CFC00 | RVA: 0x005D0800 | VA: 0x009D0800 | code: same
 // address taken by: R343Init
 //======================================================================
-void __cdecl Evt_R317S08_Func_R343(Event *pEvent)
+void Evt_R317S08_Func_R343(Event *pEvent)
 {
-  Event *v1; // esi
+  Event *event;
 
-  v1 = pEvent;
+  event = pEvent;
   switch ( pEvent->FuncType_F0 )
   {
-    case 0u:
+    case 0:
       EffectEspDelete(ESP_CORE_FLAG_EVENT_EFFECT|ESP_CORE_FLAG_NO_SUSPEND, 3u, 0, 0);
       EffectEspgenDelete(ESP_CORE_FLAG_EVENT_EFFECT|ESP_CORE_FLAG_NO_SUSPEND, 3u, 0);
       EffectEfmDelete(ESP_CORE_FLAG_EVENT_EFFECT|ESP_CORE_FLAG_NO_SUSPEND, 3u, 0);
       break;
-    case 1u:
+    case 1:
       if ( !pEvent->NowCut_A0 )
       {
         pEvent = (Event *)LODWORD(pEvent->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pEvent, 0) )
         {
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0000", 0, 0) )
+          if ( Event::GetMod(event, (uint32_t *)&pEvent, "pl0000", 0, 0) )
             ModelInfoSetTrans((cModel *)pEvent, 6u, 0);
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "em3900", 0, 0) )
+          if ( Event::GetMod(event, (uint32_t *)&pEvent, "em3900", 0, 0) )
             ModelInfoSetTrans((cModel *)pEvent, 7u, 0);
         }
-        if ( !v1->NowCut_A0 )
+        if ( !event->NowCut_A0 )
         {
-          pEvent = (Event *)LODWORD(v1->NowFrame_98);
+          pEvent = (Event *)LODWORD(event->NowFrame_98);
           if ( FixedFrame::operator==((float *)&pEvent, 0) )
           {
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evmd400", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "evmd400", 0, 0) )
               pEvent[1].Name_18[7] = 1;
           }
         }
       }
       break;
-    case 2u:
+    case 2:
       R343SmdAllOn_mb();
       break;
-    case 3u:
+    case 3:
       if ( dword_E7DAF4 )
       {
         if ( dword_E7DAF4 == 2 )
@@ -1044,7 +1026,6 @@ void __cdecl Evt_R317S08_Func_R343(Event *pEvent)
       return;
   }
 }
-// E7DAF4: using guessed type int dword_E7DAF4;
 
 //======================================================================
 // Evt_R317S09_Func_R343
@@ -1052,15 +1033,15 @@ void __cdecl Evt_R317S08_Func_R343(Event *pEvent)
 // 1.1.0 FO: 0x005CFDA0 | RVA: 0x005D09A0 | VA: 0x009D09A0 | code: same
 // address taken by: R343Init
 //======================================================================
-void __cdecl Evt_R317S09_Func_R343(Event *pEvent)
+void Evt_R317S09_Func_R343(Event *pEvent)
 {
-  Event *v1; // esi
-  bool v2; // zf
+  Event *event;
+  bool flag;
 
-  v1 = pEvent;
+  event = pEvent;
   switch ( pEvent->FuncType_F0 )
   {
-    case 0u:
+    case 0:
       EffectEspDelete(ESP_CORE_FLAG_EVENT_EFFECT|ESP_CORE_FLAG_NO_SUSPEND, 3u, 0, 0);
       EffectEspgenDelete(ESP_CORE_FLAG_EVENT_EFFECT|ESP_CORE_FLAG_NO_SUSPEND, 3u, 0);
       EffectEfmDelete(ESP_CORE_FLAG_EVENT_EFFECT|ESP_CORE_FLAG_NO_SUSPEND, 3u, 0);
@@ -1070,27 +1051,27 @@ void __cdecl Evt_R317S09_Func_R343(Event *pEvent)
       else
         pG->Flags_ROOM_0_174[0] |= 0x80000u;
       break;
-    case 1u:
+    case 1:
       if ( !pEvent->NowCut_A0 )
       {
         pEvent = (Event *)LODWORD(pEvent->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pEvent, 0) )
         {
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0000", 0, 0) )
+          if ( Event::GetMod(event, (uint32_t *)&pEvent, "pl0000", 0, 0) )
             ModelInfoSetTrans((cModel *)pEvent, 6u, 0);
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "em3900", 0, 0) )
+          if ( Event::GetMod(event, (uint32_t *)&pEvent, "em3900", 0, 0) )
             ModelInfoSetTrans((cModel *)pEvent, 7u, 0);
         }
-        pEvent = (Event *)LODWORD(v1->NowFrame_98);
+        pEvent = (Event *)LODWORD(event->NowFrame_98);
         if ( *(float *)&pEvent >= 2.0 && dword_E7DAFC == 2 )
         {
           FadeSet_0(1, 2u, 0);
           dword_E7DAFC = 3;
         }
       }
-      if ( v1->NowCut_A0 > 2u )
+      if ( event->NowCut_A0 > 2u )
       {
-        pEvent = (Event *)LODWORD(v1->NowFrame_98);
+        pEvent = (Event *)LODWORD(event->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pEvent, 0) )
         {
           R343SmdAllOn_mb();
@@ -1101,44 +1082,44 @@ void __cdecl Evt_R317S09_Func_R343(Event *pEvent)
       }
       else
       {
-        pEvent = (Event *)LODWORD(v1->NowFrame_98);
+        pEvent = (Event *)LODWORD(event->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pEvent, 0) )
         {
           R343SmdAllOn_mb();
           SmdSetTrans(0x2F, 0);
         }
       }
-      if ( v1->NowCut_A0 == 3 )
+      if ( event->NowCut_A0 == 3 )
         SmdSetTrans(0x21, 0);
-      if ( v1->NowCut_A0 >= 9 )
+      if ( event->NowCut_A0 >= 9 )
       {
-        pEvent = (Event *)LODWORD(v1->NowFrame_98);
+        pEvent = (Event *)LODWORD(event->NowFrame_98);
         if ( *(float *)&pEvent >= 10.0 && dword_E7DAF8 == 2 )
         {
           j_j_FadeSet(1, 5u, 0);
           dword_E7DAF8 = 3;
         }
-        if ( v1->NowCut_A0 >= 9 )
+        if ( event->NowCut_A0 >= 9 )
         {
-          pEvent = (Event *)LODWORD(v1->NowFrame_98);
+          pEvent = (Event *)LODWORD(event->NowFrame_98);
           if ( *(float *)&pEvent >= 15.0 )
           {
-            Event::CancelSet(v1);
+            Event::CancelSet(event);
             dword_E7DAF4 = 2;
           }
         }
       }
       break;
-    case 2u:
+    case 2:
       R343SmdAllOn_mb();
-      v2 = dword_E7DAF4 == 2;
+      flag = dword_E7DAF4 == 2;
       goto LABEL_32;
-    case 3u:
+    case 3:
       if ( dword_E7DAF4 )
       {
-        v2 = dword_E7DAF4 == 2;
+        flag = dword_E7DAF4 == 2;
 LABEL_32:
-        if ( v2 )
+        if ( flag )
           dword_E7DAF4 = 0;
       }
       else
@@ -1150,9 +1131,6 @@ LABEL_32:
       return;
   }
 }
-// E7DAF4: using guessed type int dword_E7DAF4;
-// E7DAF8: using guessed type int dword_E7DAF8;
-// E7DAFC: using guessed type int dword_E7DAFC;
 
 //======================================================================
 // Evt_R317S10_Func_R343
@@ -1160,39 +1138,39 @@ LABEL_32:
 // 1.1.0 FO: 0x005D00C0 | RVA: 0x005D0CC0 | VA: 0x009D0CC0 | code: same
 // address taken by: R343Init
 //======================================================================
-void __cdecl Evt_R317S10_Func_R343(Event *pEvent)
+void Evt_R317S10_Func_R343(Event *pEvent)
 {
-  Event *v1; // esi
+  Event *event;
 
-  v1 = pEvent;
+  event = pEvent;
   switch ( pEvent->FuncType_F0 )
   {
-    case 0u:
+    case 0:
       EffectEspDelete(ESP_CORE_FLAG_EVENT_EFFECT|ESP_CORE_FLAG_NO_SUSPEND, 3u, 0, 0);
       EffectEspgenDelete(ESP_CORE_FLAG_EVENT_EFFECT|ESP_CORE_FLAG_NO_SUSPEND, 3u, 0);
       EffectEfmDelete(ESP_CORE_FLAG_EVENT_EFFECT|ESP_CORE_FLAG_NO_SUSPEND, 3u, 0);
       break;
-    case 1u:
+    case 1:
       if ( !pEvent->NowCut_A0 )
       {
         pEvent = (Event *)LODWORD(pEvent->NowFrame_98);
-        if ( FixedFrame::operator==((float *)&pEvent, 0) && Event::GetMod(v1, (uint32_t *)&pEvent, "pl0000", 0, 0) )
+        if ( FixedFrame::operator==((float *)&pEvent, 0) && Event::GetMod(event, (uint32_t *)&pEvent, "pl0000", 0, 0) )
           ModelInfoSetTrans((cModel *)pEvent, 6u, 0);
-        if ( !v1->NowCut_A0 )
+        if ( !event->NowCut_A0 )
         {
-          pEvent = (Event *)LODWORD(v1->NowFrame_98);
+          pEvent = (Event *)LODWORD(event->NowFrame_98);
           if ( FixedFrame::operator==((float *)&pEvent, 0) )
           {
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evmd400", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "evmd400", 0, 0) )
               pEvent[1].Name_18[7] = 1;
           }
         }
       }
       break;
-    case 2u:
+    case 2:
       R343SmdAllOn_mb();
       break;
-    case 3u:
+    case 3:
       if ( dword_E7DAF4 )
       {
         if ( dword_E7DAF4 == 2 )
@@ -1207,7 +1185,6 @@ void __cdecl Evt_R317S10_Func_R343(Event *pEvent)
       return;
   }
 }
-// E7DAF4: using guessed type int dword_E7DAF4;
 
 //======================================================================
 // Evt_R317S11_Func_R343
@@ -1215,15 +1192,15 @@ void __cdecl Evt_R317S10_Func_R343(Event *pEvent)
 // 1.1.0 FO: 0x005D0230 | RVA: 0x005D0E30 | VA: 0x009D0E30 | code: same
 // address taken by: R343Init
 //======================================================================
-void __cdecl Evt_R317S11_Func_R343(Event *pEvent)
+void Evt_R317S11_Func_R343(Event *pEvent)
 {
-  Event *v1; // esi
-  bool v2; // zf
+  Event *event;
+  bool flag;
 
-  v1 = pEvent;
+  event = pEvent;
   switch ( pEvent->FuncType_F0 )
   {
-    case 0u:
+    case 0:
       EffectEspDelete(ESP_CORE_FLAG_EVENT_EFFECT|ESP_CORE_FLAG_NO_SUSPEND, 3u, 0, 0);
       EffectEspgenDelete(ESP_CORE_FLAG_EVENT_EFFECT|ESP_CORE_FLAG_NO_SUSPEND, 3u, 0);
       EffectEfmDelete(ESP_CORE_FLAG_EVENT_EFFECT|ESP_CORE_FLAG_NO_SUSPEND, 3u, 0);
@@ -1233,26 +1210,26 @@ void __cdecl Evt_R317S11_Func_R343(Event *pEvent)
       else
         pG->Flags_ROOM_0_174[0] |= 0x40000u;
       break;
-    case 1u:
+    case 1:
       if ( !pEvent->NowCut_A0 )
       {
         pEvent = (Event *)LODWORD(pEvent->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pEvent, 0) )
         {
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0000", 0, 0) )
+          if ( Event::GetMod(event, (uint32_t *)&pEvent, "pl0000", 0, 0) )
             ModelInfoSetTrans((cModel *)pEvent, 6u, 0);
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "em3900", 0, 0) )
+          if ( Event::GetMod(event, (uint32_t *)&pEvent, "em3900", 0, 0) )
             ModelInfoSetTrans((cModel *)pEvent, 7u, 0);
         }
-        pEvent = (Event *)LODWORD(v1->NowFrame_98);
+        pEvent = (Event *)LODWORD(event->NowFrame_98);
         if ( *(float *)&pEvent >= 2.0 && dword_E7DAFC == 3 )
         {
           FadeSet_0(1, 2u, 0);
           dword_E7DAFC = 4;
         }
-        if ( !v1->NowCut_A0 )
+        if ( !event->NowCut_A0 )
         {
-          pEvent = (Event *)LODWORD(v1->NowFrame_98);
+          pEvent = (Event *)LODWORD(event->NowFrame_98);
           if ( FixedFrame::operator==((float *)&pEvent, 0) )
           {
             R343SmdAllOn_mb();
@@ -1262,35 +1239,35 @@ void __cdecl Evt_R317S11_Func_R343(Event *pEvent)
           }
         }
       }
-      if ( v1->NowCut_A0 >= 2 )
+      if ( event->NowCut_A0 >= 2 )
       {
-        pEvent = (Event *)LODWORD(v1->NowFrame_98);
+        pEvent = (Event *)LODWORD(event->NowFrame_98);
         if ( *(float *)&pEvent >= 88.0 && dword_E7DAF8 == 3 )
         {
           j_j_FadeSet(1, 5u, 0);
           dword_E7DAF8 = 4;
         }
-        if ( v1->NowCut_A0 >= 2 )
+        if ( event->NowCut_A0 >= 2 )
         {
-          pEvent = (Event *)LODWORD(v1->NowFrame_98);
+          pEvent = (Event *)LODWORD(event->NowFrame_98);
           if ( *(float *)&pEvent >= 93.0 )
           {
-            Event::CancelSet(v1);
+            Event::CancelSet(event);
             dword_E7DAF4 = 2;
           }
         }
       }
       break;
-    case 2u:
+    case 2:
       R343SmdAllOn_mb();
-      v2 = dword_E7DAF4 == 2;
+      flag = dword_E7DAF4 == 2;
       goto LABEL_28;
-    case 3u:
+    case 3:
       if ( dword_E7DAF4 )
       {
-        v2 = dword_E7DAF4 == 2;
+        flag = dword_E7DAF4 == 2;
 LABEL_28:
-        if ( v2 )
+        if ( flag )
           dword_E7DAF4 = 0;
       }
       else
@@ -1302,9 +1279,6 @@ LABEL_28:
       return;
   }
 }
-// E7DAF4: using guessed type int dword_E7DAF4;
-// E7DAF8: using guessed type int dword_E7DAF8;
-// E7DAFC: using guessed type int dword_E7DAFC;
 
 //======================================================================
 // Evt_R317S12_Func_R343
@@ -1312,39 +1286,39 @@ LABEL_28:
 // 1.1.0 FO: 0x005D0500 | RVA: 0x005D1100 | VA: 0x009D1100 | code: same
 // address taken by: R343Init
 //======================================================================
-void __cdecl Evt_R317S12_Func_R343(Event *pEvent)
+void Evt_R317S12_Func_R343(Event *pEvent)
 {
-  Event *v1; // esi
+  Event *event;
 
-  v1 = pEvent;
+  event = pEvent;
   switch ( pEvent->FuncType_F0 )
   {
-    case 0u:
+    case 0:
       EffectEspDelete(ESP_CORE_FLAG_EVENT_EFFECT|ESP_CORE_FLAG_NO_SUSPEND, 3u, 0, 0);
       EffectEspgenDelete(ESP_CORE_FLAG_EVENT_EFFECT|ESP_CORE_FLAG_NO_SUSPEND, 3u, 0);
       EffectEfmDelete(ESP_CORE_FLAG_EVENT_EFFECT|ESP_CORE_FLAG_NO_SUSPEND, 3u, 0);
       break;
-    case 1u:
+    case 1:
       if ( !pEvent->NowCut_A0 )
       {
         pEvent = (Event *)LODWORD(pEvent->NowFrame_98);
-        if ( FixedFrame::operator==((float *)&pEvent, 0) && Event::GetMod(v1, (uint32_t *)&pEvent, "pl0000", 0, 0) )
+        if ( FixedFrame::operator==((float *)&pEvent, 0) && Event::GetMod(event, (uint32_t *)&pEvent, "pl0000", 0, 0) )
           ModelInfoSetTrans((cModel *)pEvent, 6u, 0);
-        if ( !v1->NowCut_A0 )
+        if ( !event->NowCut_A0 )
         {
-          pEvent = (Event *)LODWORD(v1->NowFrame_98);
+          pEvent = (Event *)LODWORD(event->NowFrame_98);
           if ( FixedFrame::operator==((float *)&pEvent, 0) )
           {
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evmd400", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "evmd400", 0, 0) )
               pEvent[1].Name_18[7] = 1;
           }
         }
       }
       break;
-    case 2u:
+    case 2:
       R343SmdAllOn_mb();
       break;
-    case 3u:
+    case 3:
       if ( dword_E7DAF4 )
       {
         if ( dword_E7DAF4 == 2 )
@@ -1359,7 +1333,6 @@ void __cdecl Evt_R317S12_Func_R343(Event *pEvent)
       return;
   }
 }
-// E7DAF4: using guessed type int dword_E7DAF4;
 
 //======================================================================
 // Evt_R317S13_Func_R343
@@ -1367,15 +1340,15 @@ void __cdecl Evt_R317S12_Func_R343(Event *pEvent)
 // 1.1.0 FO: 0x005D0670 | RVA: 0x005D1270 | VA: 0x009D1270 | code: same
 // address taken by: R343Init
 //======================================================================
-void __cdecl Evt_R317S13_Func_R343(Event *pEvent)
+void Evt_R317S13_Func_R343(Event *pEvent)
 {
-  Event *v1; // esi
-  int NowCut_A0; // ecx
+  Event *event;
+  int NowCut;
 
-  v1 = pEvent;
+  event = pEvent;
   switch ( pEvent->FuncType_F0 )
   {
-    case 0u:
+    case 0:
       EffectEspDelete(ESP_CORE_FLAG_EVENT_EFFECT|ESP_CORE_FLAG_NO_SUSPEND, 3u, 0, 0);
       EffectEspgenDelete(ESP_CORE_FLAG_EVENT_EFFECT|ESP_CORE_FLAG_NO_SUSPEND, 3u, 0);
       EffectEfmDelete(ESP_CORE_FLAG_EVENT_EFFECT|ESP_CORE_FLAG_NO_SUSPEND, 3u, 0);
@@ -1386,27 +1359,27 @@ void __cdecl Evt_R317S13_Func_R343(Event *pEvent)
       else
         pG->Flags_ROOM_0_174[0] |= 0x8000u;
       break;
-    case 1u:
+    case 1:
       if ( !pEvent->NowCut_A0 )
       {
         pEvent = (Event *)LODWORD(pEvent->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pEvent, 0) )
         {
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0000", 0, 0) )
+          if ( Event::GetMod(event, (uint32_t *)&pEvent, "pl0000", 0, 0) )
             ModelInfoSetTrans((cModel *)pEvent, 6u, 0);
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "em3900h", 0, 0) )
+          if ( Event::GetMod(event, (uint32_t *)&pEvent, "em3900h", 0, 0) )
             ModelInfoSetTrans((cModel *)pEvent, 7u, 0);
         }
-        pEvent = (Event *)LODWORD(v1->NowFrame_98);
+        pEvent = (Event *)LODWORD(event->NowFrame_98);
         if ( *(float *)&pEvent >= 2.0 && dword_E7DAFC == 6 )
         {
           FadeSet_0(1, 2u, 0);
           dword_E7DAFC = 7;
         }
       }
-      if ( (unsigned int)(v1->NowCut_A0 - 1) > 3 )
+      if ( (uint32_t)(event->NowCut_A0 - 1) > 3 )
       {
-        pEvent = (Event *)LODWORD(v1->NowFrame_98);
+        pEvent = (Event *)LODWORD(event->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pEvent, 0) )
         {
           R343SmdAllOn_mb();
@@ -1418,7 +1391,7 @@ void __cdecl Evt_R317S13_Func_R343(Event *pEvent)
       }
       else
       {
-        pEvent = (Event *)LODWORD(v1->NowFrame_98);
+        pEvent = (Event *)LODWORD(event->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pEvent, 0) )
         {
           R343SmdAllOn_mb();
@@ -1430,28 +1403,28 @@ void __cdecl Evt_R317S13_Func_R343(Event *pEvent)
           SmdSetTrans(0x30, 0);
         }
       }
-      if ( v1->NowCut_A0 == 0xA )
+      if ( event->NowCut_A0 == 0xA )
       {
-        pEvent = (Event *)LODWORD(v1->NowFrame_98);
+        pEvent = (Event *)LODWORD(event->NowFrame_98);
         if ( *(float *)&pEvent >= 98.0 && dword_E7DAF8 == 6 )
         {
           j_j_FadeSet(1, 5u, 0);
           dword_E7DAF8 = 7;
         }
       }
-      NowCut_A0 = v1->NowCut_A0;
-      if ( NowCut_A0 == 9 && (pEvent = (Event *)LODWORD(v1->NowFrame_98), *(float *)&pEvent >= 15.0)
-        || NowCut_A0 == 0xA && (pEvent = (Event *)LODWORD(v1->NowFrame_98), *(float *)&pEvent >= 0.0) )
+      NowCut = event->NowCut_A0;
+      if ( NowCut == 9 && (pEvent = (Event *)LODWORD(event->NowFrame_98), *(float *)&pEvent >= 15.0)
+        || NowCut == 0xA && (pEvent = (Event *)LODWORD(event->NowFrame_98), *(float *)&pEvent >= 0.0) )
       {
         pG->Flags_ROOM_0_174[0] &= ~0x2000000u;
         dword_E7DAF4 = 2;
       }
       break;
-    case 2u:
+    case 2:
       R343SmdAllOn_mb();
       SmdSetTrans(0x2E, 1);
       goto LABEL_29;
-    case 3u:
+    case 3:
 LABEL_29:
       if ( dword_E7DAF4 )
       {
@@ -1467,9 +1440,6 @@ LABEL_29:
       return;
   }
 }
-// E7DAF4: using guessed type int dword_E7DAF4;
-// E7DAF8: using guessed type int dword_E7DAF8;
-// E7DAFC: using guessed type int dword_E7DAFC;
 
 //======================================================================
 // Evt_R317S14_Func_R343
@@ -1477,39 +1447,39 @@ LABEL_29:
 // 1.1.0 FO: 0x005D09F0 | RVA: 0x005D15F0 | VA: 0x009D15F0 | code: same
 // address taken by: R343Init
 //======================================================================
-void __cdecl Evt_R317S14_Func_R343(Event *pEvent)
+void Evt_R317S14_Func_R343(Event *pEvent)
 {
-  Event *v1; // esi
+  Event *event;
 
-  v1 = pEvent;
+  event = pEvent;
   switch ( pEvent->FuncType_F0 )
   {
-    case 0u:
+    case 0:
       EffectEspDelete(ESP_CORE_FLAG_EVENT_EFFECT|ESP_CORE_FLAG_NO_SUSPEND, 3u, 0, 0);
       EffectEspgenDelete(ESP_CORE_FLAG_EVENT_EFFECT|ESP_CORE_FLAG_NO_SUSPEND, 3u, 0);
       EffectEfmDelete(ESP_CORE_FLAG_EVENT_EFFECT|ESP_CORE_FLAG_NO_SUSPEND, 3u, 0);
       break;
-    case 1u:
+    case 1:
       if ( !pEvent->NowCut_A0 )
       {
         pEvent = (Event *)LODWORD(pEvent->NowFrame_98);
-        if ( FixedFrame::operator==((float *)&pEvent, 0) && Event::GetMod(v1, (uint32_t *)&pEvent, "pl0000", 0, 0) )
+        if ( FixedFrame::operator==((float *)&pEvent, 0) && Event::GetMod(event, (uint32_t *)&pEvent, "pl0000", 0, 0) )
           ModelInfoSetTrans((cModel *)pEvent, 6u, 0);
-        if ( !v1->NowCut_A0 )
+        if ( !event->NowCut_A0 )
         {
-          pEvent = (Event *)LODWORD(v1->NowFrame_98);
+          pEvent = (Event *)LODWORD(event->NowFrame_98);
           if ( FixedFrame::operator==((float *)&pEvent, 0) )
           {
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evmd400", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "evmd400", 0, 0) )
               pEvent[1].Name_18[7] = 1;
           }
         }
       }
       break;
-    case 2u:
+    case 2:
       R343SmdAllOn_mb();
       break;
-    case 3u:
+    case 3:
       if ( dword_E7DAF4 )
       {
         if ( dword_E7DAF4 == 2 )
@@ -1524,7 +1494,6 @@ void __cdecl Evt_R317S14_Func_R343(Event *pEvent)
       return;
   }
 }
-// E7DAF4: using guessed type int dword_E7DAF4;
 
 //======================================================================
 // R343_SceElevator2Main
@@ -1532,81 +1501,81 @@ void __cdecl Evt_R317S14_Func_R343(Event *pEvent)
 // 1.1.0 FO: 0x005D0B60 | RVA: 0x005D1760 | VA: 0x009D1760 | code: same
 // address taken by: R343Init
 //======================================================================
-void __cdecl R343_SceElevator2Main(int *param)
+void R343_SceElevator2Main(int *param)
 {
-  cModel *ObjPtr; // esi
-  cObjScr *v2; // ebx
-  cObjScr *v3; // eax
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  ROOM_SAVE_DATA *v5; // eax
-  uint16_t v6; // ax
-  int v7; // ecx
-  double v8; // st7
-  double v9; // st7
-  double v10; // st7
-  float *p_x; // ebx
-  double v12; // st7
-  double v13; // st7
-  uint32_t pNext_8; // eax
-  bool v15; // zf
-  double v16; // st7
-  uint16_t v17; // ax
-  double v18; // st6
-  double v19; // st6
-  double v20; // st7
-  double v21; // st7
-  BOOL v22; // edx
-  uint32_t v23; // eax
-  uint16_t v24; // ax
-  cPlayer *v25; // ebx
-  float v26; // [esp+14h] [ebp-44h]
-  cObjScr *v27; // [esp+18h] [ebp-40h]
-  cPlayer *v28; // [esp+1Ch] [ebp-3Ch]
-  float v29; // [esp+1Ch] [ebp-3Ch]
-  float v30; // [esp+1Ch] [ebp-3Ch]
-  cObjScr *v31; // [esp+20h] [ebp-38h]
-  int v32; // [esp+20h] [ebp-38h]
-  cPlayer *s_col; // [esp+28h] [ebp-30h]
-  char v34; // [esp+2Fh] [ebp-29h]
-  float v35; // [esp+30h] [ebp-28h]
-  float v36; // [esp+30h] [ebp-28h]
-  int v37; // [esp+34h] [ebp-24h]
-  float v38; // [esp+34h] [ebp-24h]
-  float v39; // [esp+34h] [ebp-24h]
-  float v40; // [esp+34h] [ebp-24h]
-  float v41; // [esp+38h] [ebp-20h]
-  float v42; // [esp+38h] [ebp-20h]
-  float v43; // [esp+38h] [ebp-20h]
-  float v44; // [esp+38h] [ebp-20h]
-  Vec newPos; // [esp+3Ch] [ebp-1Ch] BYREF
-  Vec v46; // [esp+48h] [ebp-10h] BYREF
+  cModel *ObjPtr;
+  cObjScr *scrObj;
+  cObjScr *scrObj2;
+  ROOM_SAVE_DATA *RoomSavePtr;
+  ROOM_SAVE_DATA *roomSave;
+  uint16_t call_no;
+  int v7;
+  double v8;
+  double v9;
+  double v10;
+  float *p_x;
+  double v12;
+  double v13;
+  uint32_t pNext;
+  bool flag;
+  double v16;
+  uint16_t call_no2;
+  double v18;
+  double v19;
+  double v20;
+  double v21;
+  BOOL v22;
+  uint32_t pNext2;
+  uint16_t call_no3;
+  cPlayer *player;
+  float calcStopDistRet;
+  cObjScr *scrObj3;
+  cPlayer *player2;
+  float pos_y;
+  float v30;
+  cObjScr *scrObj4;
+  int v32;
+  cPlayer *s_col;
+  char v34;
+  float v35;
+  float v36;
+  int v37;
+  float v38;
+  float v39;
+  float v40;
+  float v41;
+  float v42;
+  float v43;
+  float v44;
+  Vec newPos;
+  Vec vec2;
 
-  v28 = pPL;
+  player2 = pPL;
   ObjPtr = SmdGetObjPtr(param[1]);
-  v2 = SmdGetObjPtr(param[2]);
-  v31 = v2;
-  v3 = SmdGetObjPtr(param[3]);
-  v27 = v3;
-  if ( !ObjPtr || !v2 || !v3 )
+  scrObj = SmdGetObjPtr(param[2]);
+  scrObj4 = scrObj;
+  scrObj2 = SmdGetObjPtr(param[3]);
+  scrObj3 = scrObj2;
+  if ( !ObjPtr || !scrObj || !scrObj2 )
     return;
   v34 = 0;
   if ( *param == 3 )
   {
-    v26 = CalcStopDist(flt_82ECC0, flt_82ECD4);
-    v41 = flt_82ECD8 + v26;
+    calcStopDistRet = CalcStopDist(flt_82ECC0, flt_82ECD4);
+    v41 = flt_82ECD8 + calcStopDistRet;
     RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
     RoomSavePtr->save_flg_4[0] |= 0x10000000u;
   }
   else
   {
-    v26 = CalcStopDist(flt_82ECC0, flt_82ECCC);
-    v41 = flt_E7DB04 + v26;
-    v5 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-    v5->save_flg_4[0] &= ~0x10000000u;
+    calcStopDistRet = CalcStopDist(flt_82ECC0, flt_82ECCC);
+    v41 = flt_E7DB04 + calcStopDistRet;
+    roomSave = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
+    roomSave->save_flg_4[0] &= ~0x10000000u;
   }
   ObjPtr[1].pNext_8 = 0;
-  v2->pModelInfo_15C->texanm_info_E8.flg_0 |= 1u;
-  v27->pModelInfo_15C->texanm_info_E8.flg_0 |= 1u;
+  scrObj->pModelInfo_15C->texanm_info_E8.flg_0 |= 1u;
+  scrObj3->pModelInfo_15C->texanm_info_E8.flg_0 |= 1u;
   SceEventStart(0);
   SceSetEventCancel(1, R343_SceElevator2End_mb, param, 0xFFFFFFFF, 1);
   ObjPtr->setNoSuspend(ObjPtr, 1);
@@ -1617,12 +1586,12 @@ void __cdecl R343_SceElevator2Main(int *param)
   cModel::setAng(pPL, (Vec *)(param + 0x10));
   pPL->be_flag_4 &= ~0x10u;
   if ( param[0x13] != 0xFFFFFFFF )
-    CameraControl::CutCall(&CamCtrl, *((_BYTE *)param + 0x4C));
-  v6 = *((_WORD *)param + 0x2A);
+    CameraControl::CutCall(&CamCtrl, *((uint8_t *)param + 0x4C));
+  call_no = *((uint16_t *)param + 0x2A);
   flt_E7DB00 = 0.0;
   v35 = 0.0;
-  if ( v6 != 0xFFFF )
-    ObjPtr[1].pNext_8 = (cUnit *)SndCall(6u, v6, &ObjPtr->pos_94, 0, 0, 0);
+  if ( call_no != 0xFFFF )
+    ObjPtr[1].pNext_8 = (cUnit *)SndCall(6u, call_no, &ObjPtr->pos_94, 0, 0, 0);
   v37 = 0xA;
   do
   {
@@ -1633,10 +1602,10 @@ void __cdecl R343_SceElevator2Main(int *param)
     newPos.z = ObjPtr->pos_94.z;
     cModel::setPos(ObjPtr, &newPos);
     s_col = pPL;
-    v46.x = pPL->pos_94.x;
-    v46.y = fRand1_1() * 10.0 + pPL->pos_94.y;
-    v46.z = pPL->pos_94.z;
-    cModel::setPos(s_col, &v46);
+    vec2.x = pPL->pos_94.x;
+    vec2.y = fRand1_1() * 10.0 + pPL->pos_94.y;
+    vec2.z = pPL->pos_94.z;
+    cModel::setPos(s_col, &vec2);
     SceSleep(1u);
     --v37;
   }
@@ -1662,10 +1631,10 @@ void __cdecl R343_SceElevator2Main(int *param)
       v10 = -v10;
     v38 = v10;
     p_x = &ObjPtr->pos_94.x;
-    v46.x = ObjPtr->pos_94.x;
-    v46.y = ObjPtr->pos_94.y + v38;
-    v46.z = ObjPtr->pos_94.z;
-    cModel::setPos(ObjPtr, &v46);
+    vec2.x = ObjPtr->pos_94.x;
+    vec2.y = ObjPtr->pos_94.y + v38;
+    vec2.z = ObjPtr->pos_94.z;
+    cModel::setPos(ObjPtr, &vec2);
     newPos.x = pPL->pos_94.x;
     newPos.y = pPL->pos_94.y + v38;
     newPos.z = pPL->pos_94.z;
@@ -1678,13 +1647,13 @@ void __cdecl R343_SceElevator2Main(int *param)
     else
     {
       v35 = 0.079999998;
-      v12 = (float)0.079999998;
+      v12 = 0.079999998f;
     }
     if ( *param != 3 )
       v12 = -v12;
     v39 = v12;
-    v31->pModelInfo_15C->texanm_info_E8.scr_spd_v_18 = v39;
-    v27->pModelInfo_15C->texanm_info_E8.scr_spd_v_18 = -v39;
+    scrObj4->pModelInfo_15C->texanm_info_E8.scr_spd_v_18 = v39;
+    scrObj3->pModelInfo_15C->texanm_info_E8.scr_spd_v_18 = -v39;
     if ( v34 )
       break;
     if ( *param == 3 )
@@ -1706,9 +1675,9 @@ LABEL_33:
   }
   if ( (Fade[2].be_flg_18 & 1) != 0 )
     goto LABEL_33;
-  pNext_8 = (uint32_t)ObjPtr[1].pNext_8;
-  if ( pNext_8 )
-    SndStop(pNext_8, 0);
+  pNext = (uint32_t)ObjPtr[1].pNext_8;
+  if ( pNext )
+    SndStop(pNext, 0);
   ObjPtr->setNoSuspend(ObjPtr, 1);
   cModel::setPos(ObjPtr, (Vec *)(param + 7));
   pPL->setNoSuspend(pPL, 1);
@@ -1717,31 +1686,31 @@ LABEL_33:
   cModel::setAng(pPL, (Vec *)(param + 0x10));
   pPL->be_flag_4 &= ~0x10u;
   if ( param[0x14] != 0xFFFFFFFF )
-    CameraControl::CutCall(&CamCtrl, *((_BYTE *)param + 0x50));
-  v15 = *param == 3;
+    CameraControl::CutCall(&CamCtrl, *((uint8_t *)param + 0x50));
+  flag = *param == 3;
   flt_E7DB00 = flt_82ECC0;
   v36 = 0.079999998;
   v16 = v41;
-  if ( v15 )
+  if ( flag )
     v16 = -v16;
   v42 = v16;
-  v46.x = *p_x;
-  v46.y = ObjPtr->pos_94.y + v42;
-  v46.z = ObjPtr->pos_94.z;
-  cModel::setPos(ObjPtr, &v46);
-  v46.x = v28->pos_94.x;
-  v46.y = pPL->pos_94.y + v42;
-  v46.z = v28->pos_94.z;
-  cModel::setPos(pPL, &v46);
+  vec2.x = *p_x;
+  vec2.y = ObjPtr->pos_94.y + v42;
+  vec2.z = ObjPtr->pos_94.z;
+  cModel::setPos(ObjPtr, &vec2);
+  vec2.x = player2->pos_94.x;
+  vec2.y = pPL->pos_94.y + v42;
+  vec2.z = player2->pos_94.z;
+  cModel::setPos(pPL, &vec2);
   FadeSet(FADE_NO_ROOM, 0xFF000000, 0, 0x1Eu, 0, 0x80000000);
-  v17 = *((_WORD *)param + 0x2B);
-  if ( v17 != 0xFFFF )
-    ObjPtr[1].pNext_8 = (cUnit *)SndCall(6u, v17, &ObjPtr->pos_94, 0, 0, 0);
+  call_no2 = *((uint16_t *)param + 0x2B);
+  if ( call_no2 != 0xFFFF )
+    ObjPtr[1].pNext_8 = (cUnit *)SndCall(6u, call_no2, &ObjPtr->pos_94, 0, 0, 0);
   while ( 1 )
   {
-    v29 = *((float *)param + 8) - ObjPtr->pos_94.y;
-    v30 = fabs(v29);
-    if ( v26 > (double)v30 )
+    pos_y = *((float *)param + 8) - ObjPtr->pos_94.y;
+    v30 = fabs(pos_y);
+    if ( calcStopDistRet > (double)v30 )
     {
       v18 = flt_E7DB00;
       if ( *param == 3 )
@@ -1759,10 +1728,10 @@ LABEL_33:
     if ( *param != 3 )
       v20 = -v20;
     v43 = v20;
-    v46.x = *p_x;
-    v46.y = ObjPtr->pos_94.y + v43;
-    v46.z = ObjPtr->pos_94.z;
-    cModel::setPos(ObjPtr, &v46);
+    vec2.x = *p_x;
+    vec2.y = ObjPtr->pos_94.y + v43;
+    vec2.z = ObjPtr->pos_94.z;
+    cModel::setPos(ObjPtr, &vec2);
     newPos.x = pPL->pos_94.x;
     newPos.y = pPL->pos_94.y + v43;
     newPos.z = pPL->pos_94.z;
@@ -1771,8 +1740,8 @@ LABEL_33:
     if ( *param != 3 )
       v21 = -v21;
     v44 = v21;
-    v31->pModelInfo_15C->texanm_info_E8.scr_spd_v_18 = v44;
-    v27->pModelInfo_15C->texanm_info_E8.scr_spd_v_18 = -v44;
+    scrObj4->pModelInfo_15C->texanm_info_E8.scr_spd_v_18 = v44;
+    scrObj3->pModelInfo_15C->texanm_info_E8.scr_spd_v_18 = -v44;
     v22 = 0;
     if ( *param == 3 )
       v22 = *((float *)param + 8) <= (double)ObjPtr->pos_94.y;
@@ -1780,32 +1749,32 @@ LABEL_33:
       break;
     SceSleep(1u);
   }
-  v23 = (uint32_t)ObjPtr[1].pNext_8;
-  if ( v23 )
-    SndStop(v23, 0);
+  pNext2 = (uint32_t)ObjPtr[1].pNext_8;
+  if ( pNext2 )
+    SndStop(pNext2, 0);
   ObjPtr[1].pNext_8 = 0;
-  v24 = *((_WORD *)param + 0x2C);
-  if ( v24 != 0xFFFF )
-    SndCall(6u, v24, &ObjPtr->pos_94, 0, 0, 0);
+  call_no3 = *((uint16_t *)param + 0x2C);
+  if ( call_no3 != 0xFFFF )
+    SndCall(6u, call_no3, &ObjPtr->pos_94, 0, 0, 0);
   cModel::setPos(ObjPtr, (Vec *)(param + 7));
   cModel::setPos(pPL, (Vec *)(param + 0xD));
   cModel::setAng(pPL, (Vec *)(param + 0x10));
-  v31->pModelInfo_15C->texanm_info_E8.scr_spd_v_18 = 0.0;
-  v27->pModelInfo_15C->texanm_info_E8.scr_spd_v_18 = 0.0;
+  scrObj4->pModelInfo_15C->texanm_info_E8.scr_spd_v_18 = 0.0;
+  scrObj3->pModelInfo_15C->texanm_info_E8.scr_spd_v_18 = 0.0;
   v32 = 0xA;
   do
   {
     cModel::setPos(ObjPtr, (Vec *)(param + 7));
     cModel::setPos(pPL, (Vec *)(param + 0xD));
-    v46.x = ObjPtr->pos_94.x;
-    v46.y = fRand1_1() * 10.0 + ObjPtr->pos_94.y;
-    v46.z = ObjPtr->pos_94.z;
-    cModel::setPos(ObjPtr, &v46);
-    v25 = pPL;
+    vec2.x = ObjPtr->pos_94.x;
+    vec2.y = fRand1_1() * 10.0 + ObjPtr->pos_94.y;
+    vec2.z = ObjPtr->pos_94.z;
+    cModel::setPos(ObjPtr, &vec2);
+    player = pPL;
     newPos.x = pPL->pos_94.x;
     newPos.y = fRand1_1() * 10.0 + pPL->pos_94.y;
     newPos.z = pPL->pos_94.z;
-    cModel::setPos(v25, &newPos);
+    cModel::setPos(player, &newPos);
     SceSleep(1u);
     --v32;
   }
@@ -1815,15 +1784,6 @@ LABEL_33:
   SceSetEventCancel(0, 0, 0, 0xFFFFFFFF, 1);
   R343_SceElevator2End_mb((char *)param);
 }
-// 82ECC0: using guessed type float flt_82ECC0;
-// 82ECC4: using guessed type float flt_82ECC4;
-// 82ECC8: using guessed type float flt_82ECC8;
-// 82ECCC: using guessed type float flt_82ECCC;
-// 82ECD0: using guessed type float flt_82ECD0;
-// 82ECD4: using guessed type float flt_82ECD4;
-// 82ECD8: using guessed type float flt_82ECD8;
-// E7DB00: using guessed type float flt_E7DB00;
-// E7DB04: using guessed type float flt_E7DB04;
 
 //======================================================================
 // R343Init
@@ -1831,23 +1791,23 @@ LABEL_33:
 // 1.1.0 FO: 0x005D15A0 | RVA: 0x005D21A0 | VA: 0x009D21A0 | code: same
 // address taken by: prologSt3
 //======================================================================
-void __cdecl R343Init()
+void R343Init()
 {
-  R343_WORK_mb *v0; // eax
-  uint8_t dynamicDifficultyLevel_4F98; // cl
-  unsigned int r_continue_cnt_4FA0; // edx
+  R343_WORK_mb *r343Work;
+  uint8_t dynamicDifficultyLevel;
+  uint32_t r_continue_cnt;
 
   dword_E7DAF4 = 0;
   dword_E7DAF8 = 0;
   dword_E7DAFC = 0;
-  v0 = (R343_WORK_mb *)mem_calloc(8u, 0, 0, 1, 0xDu);
-  v0->difficultyRelated_4 = 0;
-  dynamicDifficultyLevel_4F98 = pG->dynamicDifficultyLevel_4F98;
-  g_R343_work = v0;
-  if ( dynamicDifficultyLevel_4F98 <= 1u || (r_continue_cnt_4FA0 = pG->r_continue_cnt_4FA0, r_continue_cnt_4FA0 >= 4) )
-    v0->difficultyRelated_4 = 2;
+  r343Work = (R343_WORK_mb *)mem_calloc(8u, 0, 0, 1, 0xDu);
+  r343Work->difficultyRelated_4 = 0;
+  dynamicDifficultyLevel = pG->dynamicDifficultyLevel_4F98;
+  g_R343_work = r343Work;
+  if ( dynamicDifficultyLevel <= 1u || (r_continue_cnt = pG->r_continue_cnt_4FA0, r_continue_cnt >= 4) )
+    r343Work->difficultyRelated_4 = 2;
   else
-    v0->difficultyRelated_4 = dynamicDifficultyLevel_4F98 <= 3u || r_continue_cnt_4FA0 >= 2;
+    r343Work->difficultyRelated_4 = dynamicDifficultyLevel <= 3u || r_continue_cnt >= 2;
   ShadowMngReAlloc(0x100);
   R343Elevator2Init();
   SceAtDataSet_exec(6u, SCE_LEVEL_ANY, 0, R343_SceElevator2Main, &unk_82ED58, 1u);
@@ -1873,9 +1833,6 @@ void __cdecl R343Init()
 }
 // 5D21ED: conditional instruction was optimized away because cl.1>=2u
 // 5D2205: conditional instruction was optimized away because cl.1>=4u
-// E7DAF4: using guessed type int dword_E7DAF4;
-// E7DAF8: using guessed type int dword_E7DAF8;
-// E7DAFC: using guessed type int dword_E7DAFC;
 
 //======================================================================
 // dynInit_flt_E7DB08_plusPi_702DE0
@@ -1888,6 +1845,4 @@ void dynInit_flt_E7DB08_plusPi_702DE0()
 {
   flt_E7DB08 = flt_82ECE0 + 3.141592741012573;
 }
-// 82ECE0: using guessed type float flt_82ECE0;
-// E7DB08: using guessed type float flt_E7DB08;
 

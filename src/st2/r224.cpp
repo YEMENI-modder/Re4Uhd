@@ -41,8 +41,9 @@ float flt_87C600; // weak | EXE VA 0x00C78D80 (1.1.0: 0x00C7C600) VERIFIED
 // FO: 0x00452290 | RVA: 0x00452E90 | VA: 0x00852E90 | address: VERIFIED
 // 1.1.0 FO: 0x00453500 | RVA: 0x00454100 | VA: 0x00854100 | code: same
 // address taken by: r224_em_set
+// call: __stdcall
 //======================================================================
-void __stdcall r224_cam_task()
+void r224_cam_task()
 {
   CameraControl::CutCall(&CamCtrl, 6);
   while ( !CameraControl::IsMotionEnd(&CamCtrl) )
@@ -60,25 +61,26 @@ void __stdcall r224_cam_task()
 // FO: 0x00452330 | RVA: 0x00452F30 | VA: 0x00852F30 | address: VERIFIED
 // 1.1.0 FO: 0x004535A0 | RVA: 0x004541A0 | VA: 0x008541A0 | code: same
 // address taken by: R224Init, R224Main
+// call: __stdcall
 //======================================================================
-void __stdcall r224_toroko()
+void r224_toroko()
 {
-  cPlayer *v0; // esi
-  cParts *PartsPtr; // eax
-  int MaxFrame; // edi
-  Vec src; // [esp+10h] [ebp-10h] BYREF
+  cPlayer *player;
+  cParts *PartsPtr;
+  int MaxFrame;
+  Vec src;
 
-  v0 = pPL;
+  player = pPL;
   if ( (pG->Flags_ROOM_0_174[0] & 0x8000000) == 0 )
   {
     pG->Flags_ROOM_0_174[0] |= 0x8000000u;
-    cPlayer::beginAction(v0);
+    cPlayer::beginAction(player);
     pPL->atari_2B4.m_flag_1A &= ~0x100u;
     pPL->atari_2B4.m_flag_1A &= ~0x200u;
     cAtariInfo::setPriority(&pPL->atari_2B4, PRI_LV1);
     cDmgInfo::set(&pPL->m_DmgInfo_328, 0, 0x80u);
-    v0->setRightHand(v0, 1);
-    cPlWep::setTrans(v0->Wep_7D8, 0, 0);
+    player->setRightHand(player, 1);
+    cPlWep::setTrans(player->Wep_7D8, 0, 0);
     PlSetHand(1u, 0);
     PartsPtr = cModel::getPartsPtr(g_R224_work->SmdObjPtr_0, 0);
     src.x = -29.17;
@@ -99,15 +101,15 @@ void __stdcall r224_toroko()
       (MOTION_FLAGS_mb)1u,
       0);
     g_R224_work->SmdObjPtr_0->Motion_1D8.Seq_speed_C0 = 1.0;
-    MaxFrame = (__int64)MotionGetMaxFrame(&pPL->Motion_1D8);
+    MaxFrame = (int64_t)MotionGetMaxFrame(&pPL->Motion_1D8);
     SceSleep(0x5Au);
     SndStop(dword_87C5FC, 0);
     SndCall(6u, 9u, 0, 0, 0, 0);
     SceSleep(MaxFrame - 0x5A);
     PlSetHand(0, 0);
-    v0->setRightHand(v0, 1);
-    cPlWep::setTrans(v0->Wep_7D8, 1, 0);
-    cPlayer::endAction(v0, 0);
+    player->setRightHand(player, 1);
+    cPlWep::setTrans(player->Wep_7D8, 1, 0);
+    cPlayer::endAction(player, 0);
     cDmgInfo::clear(&pPL->m_DmgInfo_328);
     pPL->atari_2B4.m_flag_1A |= 0x100u;
     pPL->atari_2B4.m_flag_1A |= 0x200u;
@@ -123,32 +125,32 @@ void __stdcall r224_toroko()
 // GameCube name: reva_common_move
 // address taken by: r224_reva_move
 //======================================================================
-void __cdecl r224_reva_common_move()
+void r224_reva_common_move()
 {
-  cObjScr *ObjPtr; // eax
-  cObjScr *v1; // esi
-  double v2; // st7
-  double v3; // st5
-  double v4; // st6
-  double y; // st4
-  double v6; // st2
-  double v7; // st4
-  int v8; // ecx
-  double v9; // st3
-  double v10; // st4
-  float v11; // [esp+4h] [ebp-10h]
-  float v12; // [esp+8h] [ebp-Ch]
-  float v13; // [esp+Ch] [ebp-8h]
-  float v14; // [esp+10h] [ebp-4h]
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  double v2;
+  double v3;
+  double v4;
+  double y;
+  double v6;
+  double v7;
+  int v8;
+  double pos_y;
+  double pos_y2;
+  float v11;
+  float v12;
+  float v13;
+  float v14;
 
   ObjPtr = SmdGetObjPtr(0x3F);
   v13 = flt_82605C;
-  v1 = ObjPtr;
+  scrObj = ObjPtr;
   v12 = flt_826058;
   v14 = 0.0;
   SndCall(6u, 4u, &ObjPtr->pos_94, 0, 0, 0);
   v11 = flt_826054;
-  v1->be_flag_4 |= 0x20u;
+  scrObj->be_flag_4 |= 0x20u;
   while ( 1 )
   {
     while ( 1 )
@@ -156,7 +158,7 @@ void __cdecl r224_reva_common_move()
       v2 = v13;
       v3 = v12;
       v4 = v11;
-      y = v1->pos_94.y;
+      y = scrObj->pos_94.y;
       v6 = v14;
       if ( v12 <= (double)v13 )
       {
@@ -168,13 +170,13 @@ void __cdecl r224_reva_common_move()
         v7 = y + v6;
         v8 = 1;
       }
-      v1->pos_94.y = v7;
+      scrObj->pos_94.y = v7;
       if ( v14 < 0.0 )
         break;
-      v9 = v1->pos_94.y;
+      pos_y = scrObj->pos_94.y;
       if ( v8 )
       {
-        if ( v9 >= v3 )
+        if ( pos_y >= v3 )
           goto LABEL_8;
 LABEL_12:
         v14 = v14 + pG->deltaTime_70 * (v4 * 1.850000023841858);
@@ -182,13 +184,13 @@ LABEL_12:
       }
       else
       {
-        if ( v9 > v3 )
+        if ( pos_y > v3 )
           goto LABEL_12;
 LABEL_8:
         if ( (pG->Flags_ROOM_0_174[0] & 0x40000000) != 0 )
         {
           v14 = 0.0;
-          v1->pos_94.y = flt_826058;
+          scrObj->pos_94.y = flt_826058;
         }
         else
         {
@@ -197,62 +199,60 @@ LABEL_8:
         SceSleep(1u);
       }
     }
-    v10 = v1->pos_94.y;
+    pos_y2 = scrObj->pos_94.y;
     if ( !v8 )
       break;
-    if ( v10 <= v2 )
+    if ( pos_y2 <= v2 )
       goto LABEL_16;
 LABEL_18:
     v14 = v14 - v4 * pG->deltaTime_70;
     SceSleep(1u);
   }
-  if ( v10 < v2 )
+  if ( pos_y2 < v2 )
     goto LABEL_18;
 LABEL_16:
-  v1->pos_94.y = flt_82605C;
+  scrObj->pos_94.y = flt_82605C;
   SceAtSetEnable(4u, 1);
 }
-// 826054: using guessed type float flt_826054;
-// 826058: using guessed type float flt_826058;
-// 82605C: using guessed type float flt_82605C;
 
 //======================================================================
 // r224_gnd_open
 // FO: 0x00452840 | RVA: 0x00453440 | VA: 0x00853440 | address: VERIFIED
 // 1.1.0 FO: 0x00453AB0 | RVA: 0x004546B0 | VA: 0x008546B0 | code: same
 // called by: r224_futa_move
+// call: __thiscall
 //======================================================================
-void __thiscall r224_gnd_open(void *this)
+void r224_gnd_open(void *this)
 {
-  cObjScr *ObjPtr; // eax
-  cObjScr *v2; // eax
-  R224_WORK_mb *v3; // ecx
-  cObjScr *v4; // eax
-  cObjScr *v5; // eax
-  cObjScr *v6; // eax
-  float v8; // [esp+0h] [ebp-4h]
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  R224_WORK_mb *r224Work;
+  cObjScr *scrObj2;
+  cObjScr *scrObj3;
+  cObjScr *scrObj4;
+  float v8;
 
   ObjPtr = SmdGetObjPtr(0x13);
   ((void (__thiscall *)(cObjScr *, int, void *))ObjPtr->setNoSuspend)(ObjPtr, 1, this);
-  v2 = SmdGetObjPtr(0x14);
-  v2->setNoSuspend(v2, 1);
+  scrObj = SmdGetObjPtr(0x14);
+  scrObj->setNoSuspend(scrObj, 1);
   SmdGetObjPtr(0x13)->ang_A0.x = 0.0;
   SmdGetObjPtr(0x14)->ang_A0.x = 0.0;
   SceAtSetEnable(4u, 0);
-  v3 = g_R224_work;
+  r224Work = g_R224_work;
   g_R224_work->ObjPtr_ID0x2_4->atari_2B4.m_flag_1A |= 0x100u;
-  v3->ObjPtr_ID0x2_4->atari_2B4.m_flag_1A |= 0x200u;
+  r224Work->ObjPtr_ID0x2_4->atari_2B4.m_flag_1A |= 0x200u;
   SceAtSetEnable(5u, 1);
   SceAtSetEnable(6u, 1);
   SceAtSetEnable(7u, 0);
-  v4 = SmdGetObjPtr(0x13);
-  SndCall(6u, 0xAu, &v4->pos_94, 0, 0, 0);
+  scrObj2 = SmdGetObjPtr(0x13);
+  SndCall(6u, 0xAu, &scrObj2->pos_94, 0, 0, 0);
   while ( SmdGetObjPtr(0x13)->ang_A0.x <= 1.3 )
   {
-    v5 = SmdGetObjPtr(0x13);
-    v5->ang_A0.x = pG->deltaTime_70 * v8 + v5->ang_A0.x;
-    v6 = SmdGetObjPtr(0x14);
-    v6->ang_A0.x = v6->ang_A0.x - pG->deltaTime_70 * v8;
+    scrObj3 = SmdGetObjPtr(0x13);
+    scrObj3->ang_A0.x = pG->deltaTime_70 * v8 + scrObj3->ang_A0.x;
+    scrObj4 = SmdGetObjPtr(0x14);
+    scrObj4->ang_A0.x = scrObj4->ang_A0.x - pG->deltaTime_70 * v8;
     SceSleep(1u);
   }
 }
@@ -264,35 +264,36 @@ void __thiscall r224_gnd_open(void *this)
 // 1.1.0 FO: 0x00453C80 | RVA: 0x00454880 | VA: 0x00854880 | code: same
 // GameCube name: gnd_close
 // called by: r224_futa_move
+// call: __stdcall
 //======================================================================
-void __stdcall r224_gnd_close()
+void r224_gnd_close()
 {
-  cObjScr *ObjPtr; // eax
-  cObjScr *v1; // eax
-  R224_WORK_mb *v2; // ecx
-  cObjScr *v3; // eax
-  cObjScr *v4; // eax
-  cObjScr *v5; // eax
-  R224_WORK_mb *v6; // ecx
-  float i; // [esp+0h] [ebp-4h]
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  R224_WORK_mb *r224Work;
+  cObjScr *scrObj2;
+  cObjScr *scrObj3;
+  cObjScr *scrObj4;
+  R224_WORK_mb *r224Work2;
+  float i;
 
   ObjPtr = SmdGetObjPtr(0x13);
   ObjPtr->be_flag_4 |= 0x20u;
-  v1 = SmdGetObjPtr(0x14);
-  v1->be_flag_4 |= 0x20u;
-  v2 = g_R224_work;
+  scrObj = SmdGetObjPtr(0x14);
+  scrObj->be_flag_4 |= 0x20u;
+  r224Work = g_R224_work;
   g_R224_work->ObjPtr_ID0x2_4->atari_2B4.m_flag_1A |= 0x100u;
-  v2->ObjPtr_ID0x2_4->atari_2B4.m_flag_1A |= 0x200u;
-  v3 = SmdGetObjPtr(0x13);
-  SndCall(6u, 0xBu, &v3->pos_94, 0, 0, 0);
+  r224Work->ObjPtr_ID0x2_4->atari_2B4.m_flag_1A |= 0x200u;
+  scrObj2 = SmdGetObjPtr(0x13);
+  SndCall(6u, 0xBu, &scrObj2->pos_94, 0, 0, 0);
   for ( i = pG->deltaTime_70 * 0.004999999888241291 + 0.009999999776482582;
         SmdGetObjPtr(0x13)->ang_A0.x >= 0.0;
         i = pG->deltaTime_70 * 0.004999999888241291 + i )
   {
-    v4 = SmdGetObjPtr(0x13);
-    v4->ang_A0.x = v4->ang_A0.x - pG->deltaTime_70 * i;
-    v5 = SmdGetObjPtr(0x14);
-    v5->ang_A0.x = pG->deltaTime_70 * i + v5->ang_A0.x;
+    scrObj3 = SmdGetObjPtr(0x13);
+    scrObj3->ang_A0.x = scrObj3->ang_A0.x - pG->deltaTime_70 * i;
+    scrObj4 = SmdGetObjPtr(0x14);
+    scrObj4->ang_A0.x = pG->deltaTime_70 * i + scrObj4->ang_A0.x;
     SceSleep(1u);
   }
   SmdGetObjPtr(0x13)->ang_A0.x = 0.0;
@@ -300,9 +301,9 @@ void __stdcall r224_gnd_close()
   SceAtSetEnable(5u, 0);
   SceAtSetEnable(6u, 0);
   SceAtSetEnable(7u, 1);
-  v6 = g_R224_work;
+  r224Work2 = g_R224_work;
   g_R224_work->ObjPtr_ID0x2_4->atari_2B4.m_flag_1A &= ~0x100u;
-  v6->ObjPtr_ID0x2_4->atari_2B4.m_flag_1A &= ~0x200u;
+  r224Work2->ObjPtr_ID0x2_4->atari_2B4.m_flag_1A &= ~0x200u;
   pG->Flags_ROOM_0_174[0] &= ~0x40000000u;
 }
 
@@ -312,21 +313,22 @@ void __stdcall r224_gnd_close()
 // 1.1.0 FO: 0x00453E60 | RVA: 0x00454A60 | VA: 0x00854A60 | code: same
 // GameCube name: door_open
 // called by: r224_em_die_ck
+// call: void __usercall r224_door_open(int a1@<edi>)
 //======================================================================
-void __usercall r224_door_open(int a1@<edi>)
+void r224_door_open(int a1)
 {
-  cObjScr *ObjPtr; // eax
-  cObjScr *v2; // eax
-  cObjScr *v3; // eax
-  cObjScr *v4; // eax
-  cObjScr *v5; // eax
-  cObjScr *v6; // eax
-  float v7; // [esp+4h] [ebp-4h]
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  cObjScr *scrObj2;
+  cObjScr *scrObj3;
+  cObjScr *scrObj4;
+  cObjScr *scrObj5;
+  float pos_y;
 
   ObjPtr = SmdGetObjPtr(0x16);
   dword_87C5F4 = SndCall(6u, 2u, &ObjPtr->pos_94, 0, 0, 0);
-  v2 = SmdGetObjPtr(0x12);
-  dword_87C5F8 = SndCall(6u, 6u, &v2->pos_94, 0, 0, 0);
+  scrObj = SmdGetObjPtr(0x12);
+  dword_87C5F8 = SndCall(6u, 6u, &scrObj->pos_94, 0, 0, 0);
   SceAtDataReset(0);
   SceAtSetEnable(0xAu, 0);
   SceAtSetEnable(8u, 0);
@@ -335,26 +337,26 @@ void __usercall r224_door_open(int a1@<edi>)
   EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 0x3Eu, ESP_CORE_FLAG_NO_SUSPEND, 3u, 0, 0);
   while ( 1 )
   {
-    v3 = SmdGetObjPtr(0x16);
-    v3->be_flag_4 |= 0x20u;
-    v7 = pG->deltaTime_70 * 100.0 + v3->pos_94.y;
-    v3->pos_94.y = v7;
-    if ( v7 > 7838.0 )
+    scrObj2 = SmdGetObjPtr(0x16);
+    scrObj2->be_flag_4 |= 0x20u;
+    pos_y = pG->deltaTime_70 * 100.0 + scrObj2->pos_94.y;
+    scrObj2->pos_94.y = pos_y;
+    if ( pos_y > 7838.0 )
       break;
     if ( !a1 )
     {
-      v4 = SmdGetObjPtr(0x12);
-      v4->be_flag_4 |= 0x20u;
-      v4->pos_94.y = pG->deltaTime_70 * 200.0 + v4->pos_94.y;
+      scrObj3 = SmdGetObjPtr(0x12);
+      scrObj3->be_flag_4 |= 0x20u;
+      scrObj3->pos_94.y = pG->deltaTime_70 * 200.0 + scrObj3->pos_94.y;
     }
     SceSleep(1u);
   }
   SndStop(dword_87C5F4, 0);
   SndStop(dword_87C5F8, 0);
-  v5 = SmdGetObjPtr(0x16);
-  SndCall(6u, 3u, &v5->pos_94, 0, 0, 0);
-  v6 = SmdGetObjPtr(0x12);
-  SndCall(6u, 7u, &v6->pos_94, 0, 0, 0);
+  scrObj4 = SmdGetObjPtr(0x16);
+  SndCall(6u, 3u, &scrObj4->pos_94, 0, 0, 0);
+  scrObj5 = SmdGetObjPtr(0x12);
+  SndCall(6u, 7u, &scrObj5->pos_94, 0, 0, 0);
   CameraControl::Comeback(&CamCtrl, 0);
   SceEventEnd(0);
 }
@@ -377,7 +379,7 @@ void r224_door_mes()
 // 1.1.0 FO: 0x004540B0 | RVA: 0x00454CB0 | VA: 0x00854CB0 | code: same
 // address taken by: prologSt2
 //======================================================================
-void __cdecl R224Main()
+void R224Main()
 {
   if ( (pG->Flags_ROOM_0_174[0] & 0x20000000) != 0 )
   {
@@ -403,24 +405,25 @@ void __cdecl R224Main()
 // FO: 0x00452EC0 | RVA: 0x00453AC0 | VA: 0x00853AC0 | address: VERIFIED
 // 1.1.0 FO: 0x00454130 | RVA: 0x00454D30 | VA: 0x00854D30 | code: same
 // address taken by: r224_reva_move
+// call: __stdcall
 //======================================================================
-void __stdcall r224_futa_move()
+void r224_futa_move()
 {
-  R224_WORK_mb *v0; // ecx
-  cEm *Ptr; // esi
-  cEm *v2; // edi
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  ROOM_SAVE_DATA *v4; // eax
-  void *v5; // ecx
-  Vec ab; // [esp+14h] [ebp-28h] BYREF
-  Vec v7; // [esp+20h] [ebp-1Ch] BYREF
-  Vec b; // [esp+2Ch] [ebp-10h] BYREF
+  R224_WORK_mb *r224Work;
+  cEm *Ptr;
+  cEm *em;
+  ROOM_SAVE_DATA *RoomSavePtr;
+  ROOM_SAVE_DATA *roomSave;
+  void *v5;
+  Vec ab;
+  Vec vec2;
+  Vec b;
 
   SceSleep(0xFu);
-  v0 = g_R224_work;
+  r224Work = g_R224_work;
   pG->Flags_ROOM_0_174[0] |= 0x80000000;
-  Ptr = cEmWrap::getPtr(&v0->emWrap_8);
-  v2 = cEmWrap::getPtr(&g_R224_work->emWrap_14);
+  Ptr = cEmWrap::getPtr(&r224Work->emWrap_8);
+  em = cEmWrap::getPtr(&g_R224_work->emWrap_14);
   if ( Ptr && ((int (__thiscall *)(cEm *))Ptr->__vftable[1].matUpdate)(Ptr) == 1 )
   {
     RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
@@ -429,19 +432,19 @@ void __stdcall r224_futa_move()
   }
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x80000000) == 0 )
   {
-    if ( v2 && ((int (__thiscall *)(cEm *))v2->__vftable[1].matUpdate)(v2) == 1 )
+    if ( em && ((int (__thiscall *)(cEm *))em->__vftable[1].matUpdate)(em) == 1 )
     {
-      v4 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-      v4->save_flg_4[0] |= 0x80000000;
-      v2->setNoSuspend(v2, 1);
+      roomSave = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
+      roomSave->save_flg_4[0] |= 0x80000000;
+      em->setNoSuspend(em, 1);
     }
   }
-  else if ( v2 )
+  else if ( em )
   {
-    v7.x = -4450.0;
-    v7.y = 0.0;
-    v7.z = -562.0;
-    PSVECSubtract(&v2->pos_94, &v7, &b);
+    vec2.x = -4450.0;
+    vec2.y = 0.0;
+    vec2.z = -562.0;
+    PSVECSubtract(&em->pos_94, &vec2, &b);
     if ( PSVECMag(&b) < 4000.0 )
     {
       if ( 0.0 == b.x && 0.0 == b.y && 0.0 == b.z )
@@ -455,9 +458,9 @@ void __stdcall r224_futa_move()
         PSVECNormalize(&b, &b);
       }
       PSVECScale(&b, &b, 4000.0);
-      PSVECAdd(&v2->pos_94, &b, &ab);
+      PSVECAdd(&em->pos_94, &b, &ab);
       ab.y = 0.0;
-      cModel::setPos(v2, &ab);
+      cModel::setPos(em, &ab);
     }
   }
   CameraControl::CutCall(&CamCtrl, 5);
@@ -469,8 +472,8 @@ void __stdcall r224_futa_move()
   SceEventEnd(0);
   if ( Ptr )
     Ptr->setNoSuspend(Ptr, 0);
-  if ( v2 )
-    v2->setNoSuspend(v2, 0);
+  if ( em )
+    em->setNoSuspend(em, 0);
   SceSleep(0x2EEu);
   EffectEspgenDelete(ESP_CORE_FLAG_NONE, 2u, 0);
   SceSleep(0xFu);
@@ -488,28 +491,29 @@ void __stdcall r224_futa_move()
 // FO: 0x00453230 | RVA: 0x00453E30 | VA: 0x00853E30 | address: VERIFIED
 // 1.1.0 FO: 0x004544A0 | RVA: 0x004550A0 | VA: 0x008550A0 | code: same
 // address taken by: R224Init
+// call: void __usercall r224_reva_move(int a1@<esi>)
 //======================================================================
-void __usercall r224_reva_move(int a1@<esi>)
+void r224_reva_move(int a1)
 {
-  int v1; // ebx
-  Vec *p_Target_C; // esi
-  CAMERA_POINT *p_CamPoint_A4; // edi
-  cPlayer *v4; // esi
-  float v5; // [esp+18h] [ebp-4Ch]
-  float v6; // [esp+18h] [ebp-4Ch]
-  float rad; // [esp+18h] [ebp-4Ch]
-  int v8; // [esp+18h] [ebp-4Ch]
-  float MaxFrame; // [esp+1Ch] [ebp-48h]
-  float v10; // [esp+20h] [ebp-44h]
-  Vec a; // [esp+24h] [ebp-40h] BYREF
-  float m[3][4]; // [esp+30h] [ebp-34h] BYREF
+  int v1;
+  Vec *p_Target;
+  CAMERA_POINT *p_CamPoint;
+  cPlayer *player;
+  float atan2fRet;
+  float v6;
+  float rad;
+  int v8;
+  float MaxFrame;
+  float v10;
+  Vec a;
+  float m[3][4];
 
   v1 = 0;
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x80000000) == 0 )
   {
-    ((void (__thiscall *)(cPlayer *, _DWORD, int))pPL->beginEvent)(pPL, 0, a1);
+    ((void (__thiscall *)(cPlayer *, uint32_t, int))pPL->beginEvent)(pPL, 0, a1);
     cModel::motionSet(pPL, (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x26]), 3u, 0, (MOTION_FLAGS_mb)1u, 0);
-    MaxFrame = (float)(__int64)MotionGetMaxFrame(&pPL->Motion_1D8);
+    MaxFrame = (float)(int64_t)MotionGetMaxFrame(&pPL->Motion_1D8);
     a.x = -13250.0;
     a.y = 0.0;
     a.z = -7400.0;
@@ -535,13 +539,13 @@ void __usercall r224_reva_move(int a1@<esi>)
             ACT_FUNC_NORMAL,
             0);
           v10 = 0.0;
-          p_Target_C = &g_R224_work->CamBackup_20.CamPoint_A4.Target_C;
-          p_CamPoint_A4 = &g_R224_work->CamBackup_20.CamPoint_A4;
+          p_Target = &g_R224_work->CamBackup_20.CamPoint_A4.Target_C;
+          p_CamPoint = &g_R224_work->CamBackup_20.CamPoint_A4;
           a.x = g_R224_work->CamBackup_20.CamPoint_A4.Target_C.x - g_R224_work->CamBackup_20.CamPoint_A4.Campos_0.x;
           a.y = g_R224_work->CamBackup_20.CamPoint_A4.Target_C.y - g_R224_work->CamBackup_20.CamPoint_A4.Campos_0.y;
           a.z = g_R224_work->CamBackup_20.CamPoint_A4.Target_C.z - g_R224_work->CamBackup_20.CamPoint_A4.Campos_0.z;
-          v5 = atan2f(a.z, a.x);
-          v6 = v5 * 57.29577791868205;
+          atan2fRet = atan2f(a.z, a.x);
+          v6 = atan2fRet * 57.29577791868205;
           if ( v6 < 90.0 && KeyOnCheck_0(KEY_LEFT) )
             v10 = 0.0 + 2.5;
           if ( v6 > 50.0 && KeyOnCheck_0(KEY_RIGHT) )
@@ -549,7 +553,7 @@ void __usercall r224_reva_move(int a1@<esi>)
           rad = v10 * 0.01745329238474369;
           PSMTXRotRad(m, 0x79, rad);
           PSMTXMultVecSR(m, &a, &a);
-          PSVECAdd(&a, &p_CamPoint_A4->Campos_0, p_Target_C);
+          PSVECAdd(&a, &p_CamPoint->Campos_0, p_Target);
           CameraSetOrientationUp(&g_R224_work->CamBackup_20);
           CamCtrl.m_pExtraCamera_250 = &g_R224_work->CamBackup_20;
           if ( KeyTrgCheck_0(KEY_A) )
@@ -561,7 +565,7 @@ void __usercall r224_reva_move(int a1@<esi>)
               0,
               (MOTION_FLAGS_mb)1u,
               0);
-            v8 = (__int64)MotionGetMaxFrame(&pPL->Motion_1D8);
+            v8 = (int64_t)MotionGetMaxFrame(&pPL->Motion_1D8);
             MaxFrame = (float)v8;
             if ( v8 > 1 )
               MaxFrame = 1.0 - pG->deltaTime_70 + MaxFrame;
@@ -599,9 +603,9 @@ void __usercall r224_reva_move(int a1@<esi>)
       }
       SceSleep(1u);
     }
-    v4 = pPL;
+    player = pPL;
     pPL->endEvent(pPL, 0);
-    v4->m_Hokan_549 = 0xC;
+    player->m_Hokan_549 = 0xC;
     SubScreenWait(2);
   }
   else
@@ -609,17 +613,17 @@ void __usercall r224_reva_move(int a1@<esi>)
     SceMesSet(0, 0, 1, 0x64, 0x14F - SLOBYTE(cMesCtrl.m_Msg_8[0].m_line_gap_7A) - cMesCtrl.m_Msg_8[0].m_font_h_1D);
   }
 }
-// 826068: using guessed type float flt_826068;
 
 //======================================================================
 // r224_em_die_ck
 // FO: 0x00453750 | RVA: 0x00454350 | VA: 0x00854350 | address: VERIFIED
 // 1.1.0 FO: 0x004549C0 | RVA: 0x004555C0 | VA: 0x008555C0 | code: same
 // address taken by: r224_em_set_exit
+// call: __stdcall
 //======================================================================
-void __stdcall r224_em_die_ck()
+void r224_em_die_ck()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
 
   while ( SceCountEmAlive(0x2B, 0xFFFFFFFF) )
     SceSleep(1u);
@@ -638,22 +642,22 @@ void __stdcall r224_em_die_ck()
 //======================================================================
 uint32_t r224_door_close()
 {
-  cObjScr *ObjPtr; // eax
-  cObjScr *v1; // eax
-  unsigned int v2; // esi
-  double v3; // st7
-  cObjScr *v4; // ecx
-  bool v5; // c0
-  double v6; // st7
-  cObjScr *v7; // ecx
-  bool v8; // c0
-  cObjScr *v9; // eax
-  cObjScr *v10; // eax
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  uint32_t v2;
+  double v3;
+  cObjScr *scrObj2;
+  bool flag;
+  double v6;
+  cObjScr *scrObj3;
+  bool flag2;
+  cObjScr *scrObj4;
+  cObjScr *scrObj5;
 
   ObjPtr = SmdGetObjPtr(0x16);
   dword_87C5F4 = SndCall(6u, 2u, &ObjPtr->pos_94, 0, 0, 0);
-  v1 = SmdGetObjPtr(0x12);
-  dword_87C5F8 = SndCall(6u, 6u, &v1->pos_94, 0, 0, 0);
+  scrObj = SmdGetObjPtr(0x12);
+  dword_87C5F8 = SndCall(6u, 6u, &scrObj->pos_94, 0, 0, 0);
   SceAtDataSet_exec(0, SCE_LEVEL_ANY, 0, r224_door_mes, 0, 1u);
   SceAtSetEnable(0xAu, 1);
   SceAtSetEnable(8u, 1);
@@ -661,33 +665,33 @@ uint32_t r224_door_close()
   {
     v2 = 0;
     v3 = 2767.0;
-    v4 = SmdGetObjPtr(0x16);
-    v5 = v4->pos_94.y > 2767.0;
-    v4->be_flag_4 |= 0x20u;
-    if ( v5 )
-      v3 = v4->pos_94.y - pG->deltaTime_70 * 50.0;
+    scrObj2 = SmdGetObjPtr(0x16);
+    flag = scrObj2->pos_94.y > 2767.0;
+    scrObj2->be_flag_4 |= 0x20u;
+    if ( flag )
+      v3 = scrObj2->pos_94.y - pG->deltaTime_70 * 50.0;
     else
       v2 = 1;
-    v4->pos_94.y = v3;
+    scrObj2->pos_94.y = v3;
     v6 = 1570.0;
-    v7 = SmdGetObjPtr(0x12);
-    v8 = v7->pos_94.y > 1570.0;
-    v7->be_flag_4 |= 0x20u;
-    if ( v8 )
-      v6 = v7->pos_94.y - pG->deltaTime_70 * 150.0;
+    scrObj3 = SmdGetObjPtr(0x12);
+    flag2 = scrObj3->pos_94.y > 1570.0;
+    scrObj3->be_flag_4 |= 0x20u;
+    if ( flag2 )
+      v6 = scrObj3->pos_94.y - pG->deltaTime_70 * 150.0;
     else
       ++v2;
-    v7->pos_94.y = v6;
+    scrObj3->pos_94.y = v6;
     if ( v2 >= 2 )
       break;
     SceSleep(1u);
   }
   SndStop(dword_87C5F4, 0);
   SndStop(dword_87C5F8, 0);
-  v9 = SmdGetObjPtr(0x16);
-  SndCall(6u, 3u, &v9->pos_94, 0, 0, 0);
-  v10 = SmdGetObjPtr(0x12);
-  return SndCall(6u, 7u, &v10->pos_94, 0, 0, 0);
+  scrObj4 = SmdGetObjPtr(0x16);
+  SndCall(6u, 3u, &scrObj4->pos_94, 0, 0, 0);
+  scrObj5 = SmdGetObjPtr(0x12);
+  return SndCall(6u, 7u, &scrObj5->pos_94, 0, 0, 0);
 }
 
 //======================================================================
@@ -696,12 +700,12 @@ uint32_t r224_door_close()
 // 1.1.0 FO: 0x00454C40 | RVA: 0x00455840 | VA: 0x00855840 | code: same
 // address taken by: R224Init
 //======================================================================
-void __cdecl __noreturn r224_str_check()
+void r224_str_check()
 {
-  uint32_t v0; // edi
-  char v1; // bl
-  __int16 *v2; // esi
-  char i; // [esp+Fh] [ebp-1h]
+  uint32_t v0;
+  char v1;
+  int16_t *v2;
+  char i;
 
   for ( i = 0; ; i = 1 )
   {
@@ -713,11 +717,11 @@ void __cdecl __noreturn r224_str_check()
       {
         do
         {
-          v2 = (__int16 *)((char *)EmMgr.m_Array_4 + v0 * EmMgr.m_blockSize_C);
-          if ( *((_BYTE *)v2 + 0x100) == 0x2B
+          v2 = (int16_t *)((char *)EmMgr.m_Array_4 + v0 * EmMgr.m_blockSize_C);
+          if ( *((uint8_t *)v2 + 0x100) == 0x2B
             && cEm::checkStatus((cEm *)((char *)EmMgr.m_Array_4 + v0 * EmMgr.m_blockSize_C), EM_STATUS_ACTIVE)
             && v2[0x192] > 0
-            && (*((_DWORD *)v2 + 1) & 0x201) == 1 )
+            && (*((uint32_t *)v2 + 1) & 0x201) == 1 )
           {
             v1 = 1;
           }
@@ -748,45 +752,45 @@ LABEL_14:
 // 1.1.0 FO: 0x00454D20 | RVA: 0x00455920 | VA: 0x00855920 | code: same
 // called by: r224_em_set
 //======================================================================
-void __cdecl r224_em_set_exit()
+void r224_em_set_exit()
 {
-  cObjScr *ObjPtr; // eax
-  R224_WORK_mb *v1; // ecx
-  cEm *Ptr; // eax
-  cEm *v3; // eax
-  cEm *v4; // eax
-  cEm *v5; // eax
-  R224_WORK_mb *v6; // ecx
-  Vec v7; // [esp+0h] [ebp-1Ch] BYREF
-  Vec v8; // [esp+Ch] [ebp-10h] BYREF
+  cObjScr *ObjPtr;
+  R224_WORK_mb *r224Work;
+  cEm *Ptr;
+  cEm *em;
+  cEm *em2;
+  cEm *em3;
+  R224_WORK_mb *r224Work2;
+  Vec vec2;
+  Vec vec3;
 
   pG->Flags_KEY_LOCK_2_52F4[0] &= ~KYF_ST2_25;
   SndStop(g_R224_work->SndHandleId_11C, 0);
   SndStop(g_R224_work->SndHandleId_120, 0);
   ObjPtr = SmdGetObjPtr(0x16);
-  v1 = g_R224_work;
+  r224Work = g_R224_work;
   ObjPtr->pos_94.y = 7838.0;
-  Ptr = cEmWrap::getPtr(&v1->emWrap_8);
+  Ptr = cEmWrap::getPtr(&r224Work->emWrap_8);
   Ptr->atari_2B4.m_flag_1A |= 0x300u;
-  v3 = cEmWrap::getPtr(&g_R224_work->emWrap_14);
-  v3->atari_2B4.m_flag_1A |= 0x300u;
+  em = cEmWrap::getPtr(&g_R224_work->emWrap_14);
+  em->atari_2B4.m_flag_1A |= 0x300u;
   pG->Flags_ROOM_0_174[0] |= 0x4000000u;
   SceAtDataSet_exec(0, SCE_LEVEL_ANY, 0, r224_door_mes, 0, 1u);
   SceExec(0x14u, r224_em_die_ck, 0, 0, SCE_PRIO_2, 0);
   GamePointBossReset();
-  v4 = cEmWrap::getPtr(&g_R224_work->emWrap_8);
-  v4->atari_2B4.m_flag_1A |= 0x300u;
-  v5 = cEmWrap::getPtr(&g_R224_work->emWrap_14);
-  v6 = g_R224_work;
-  v8.x = 7812.0;
-  v5->atari_2B4.m_flag_1A |= 0x300u;
-  v8.y = 0.0;
-  v8.z = -2048.0;
-  cEmWrap::setPos(&v6->emWrap_8, &v8);
-  v7.x = 12864.0;
-  v7.y = 0.0;
-  v7.z = -4906.0;
-  cEmWrap::setPos(&g_R224_work->emWrap_14, &v7);
+  em2 = cEmWrap::getPtr(&g_R224_work->emWrap_8);
+  em2->atari_2B4.m_flag_1A |= 0x300u;
+  em3 = cEmWrap::getPtr(&g_R224_work->emWrap_14);
+  r224Work2 = g_R224_work;
+  vec3.x = 7812.0;
+  em3->atari_2B4.m_flag_1A |= 0x300u;
+  vec3.y = 0.0;
+  vec3.z = -2048.0;
+  cEmWrap::setPos(&r224Work2->emWrap_8, &vec3);
+  vec2.x = 12864.0;
+  vec2.y = 0.0;
+  vec2.z = -4906.0;
+  cEmWrap::setPos(&g_R224_work->emWrap_14, &vec2);
   cEmWrap::setFlag(&g_R224_work->emWrap_8, 1);
   cEmWrap::setFlag(&g_R224_work->emWrap_14, 1);
   cEmWrap::setNoSuspend(&g_R224_work->emWrap_8, 0);
@@ -804,34 +808,34 @@ void __cdecl r224_em_set_exit()
 //======================================================================
 void r224_em_set()
 {
-  cPlayer *v0; // eax
-  float x; // edx
-  R224_WORK_mb *v2; // ecx
-  float y; // edx
-  cEm *Ptr; // eax
-  R224_WORK_mb *v5; // ecx
-  cEm *v6; // eax
-  cObjScr *ObjPtr; // eax
-  cObjScr *v8; // eax
-  cObjScr *v9; // eax
-  cObjScr *v10; // eax
-  cObjScr *v11; // eax
-  cEm *v12; // eax
-  cEm *v13; // eax
-  float v14; // [esp+0h] [ebp-20h]
-  Vec v15; // [esp+4h] [ebp-1Ch] BYREF
-  Vec newPos; // [esp+10h] [ebp-10h] BYREF
+  cPlayer *player;
+  float x;
+  R224_WORK_mb *r224Work;
+  float y;
+  cEm *Ptr;
+  R224_WORK_mb *r224Work2;
+  cEm *em;
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  cObjScr *scrObj2;
+  cObjScr *scrObj3;
+  cObjScr *scrObj4;
+  cEm *em2;
+  cEm *em3;
+  float pos_y;
+  Vec vec2;
+  Vec newPos;
 
-  v0 = pPL;
+  player = pPL;
   x = pPL->pos_94.x;
   newPos.x = 3000.0;
-  v2 = g_R224_work;
+  r224Work = g_R224_work;
   g_R224_work->field_124.x = x;
   newPos.y = 0.0;
-  y = v0->pos_94.y;
+  y = player->pos_94.y;
   newPos.z = 0.0;
-  v2->field_124.y = y;
-  v2->field_124.z = v0->pos_94.z;
+  r224Work->field_124.y = y;
+  r224Work->field_124.z = player->pos_94.z;
   cModel::setPos(pPL, &newPos);
   SceEventStart(0);
   SceExec(0x14u, r224_cam_task, 0, 0, SCE_PRIO_2, 0);
@@ -842,51 +846,51 @@ void r224_em_set()
   if ( cEmWrap::getPtr(&g_R224_work->emWrap_8) )
   {
     Ptr = cEmWrap::getPtr(&g_R224_work->emWrap_8);
-    v5 = g_R224_work;
+    r224Work2 = g_R224_work;
     Ptr->atari_2B4.m_flag_1A &= 0xFCFFu;
-    v6 = cEmWrap::getPtr(&v5->emWrap_14);
+    em = cEmWrap::getPtr(&r224Work2->emWrap_14);
     newPos.x = 16700.0;
-    v6->atari_2B4.m_flag_1A &= 0xFCFFu;
+    em->atari_2B4.m_flag_1A &= 0xFCFFu;
     newPos.y = 0.0;
     newPos.z = -7320.0;
     cEmWrap::setPos(&g_R224_work->emWrap_8, &newPos);
-    v15.x = 19580.0;
-    v15.y = 0.0;
-    v15.z = -8040.0;
-    cEmWrap::setPos(&g_R224_work->emWrap_14, &v15);
+    vec2.x = 19580.0;
+    vec2.y = 0.0;
+    vec2.z = -8040.0;
+    cEmWrap::setPos(&g_R224_work->emWrap_14, &vec2);
   }
   SceSetEventCancel(1, r224_em_set_exit, 0, 0xFFFFFFFF, 1);
   ObjPtr = SmdGetObjPtr(0x16);
   g_R224_work->SndHandleId_11C = SndCall(6u, 2u, &ObjPtr->pos_94, 0, 0, 0);
-  v8 = SmdGetObjPtr(0x12);
-  g_R224_work->SndHandleId_120 = SndCall(6u, 6u, &v8->pos_94, 0, 0, 0);
+  scrObj = SmdGetObjPtr(0x12);
+  g_R224_work->SndHandleId_120 = SndCall(6u, 6u, &scrObj->pos_94, 0, 0, 0);
   SceAtDataReset(0);
   SceAtSetEnable(8u, 0);
   EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 0x3Eu, ESP_CORE_FLAG_NO_SUSPEND, 3u, 0, 0);
   while ( 1 )
   {
-    v9 = SmdGetObjPtr(0x16);
-    v9->be_flag_4 |= 0x20u;
-    v14 = pG->deltaTime_70 * 100.0 + v9->pos_94.y;
-    v9->pos_94.y = v14;
-    if ( v14 > 7838.0 )
+    scrObj2 = SmdGetObjPtr(0x16);
+    scrObj2->be_flag_4 |= 0x20u;
+    pos_y = pG->deltaTime_70 * 100.0 + scrObj2->pos_94.y;
+    scrObj2->pos_94.y = pos_y;
+    if ( pos_y > 7838.0 )
       break;
     SceSleep(1u);
   }
   SndStop(g_R224_work->SndHandleId_11C, 0);
   SndStop(g_R224_work->SndHandleId_120, 0);
-  v10 = SmdGetObjPtr(0x16);
-  SndCall(6u, 3u, &v10->pos_94, 0, 0, 0);
-  v11 = SmdGetObjPtr(0x12);
-  SndCall(6u, 7u, &v11->pos_94, 0, 0, 0);
+  scrObj3 = SmdGetObjPtr(0x16);
+  SndCall(6u, 3u, &scrObj3->pos_94, 0, 0, 0);
+  scrObj4 = SmdGetObjPtr(0x12);
+  SndCall(6u, 7u, &scrObj4->pos_94, 0, 0, 0);
   cEmWrap::setFlag(&g_R224_work->emWrap_8, 1);
   SceSleep(0xAu);
   cEmWrap::setFlag(&g_R224_work->emWrap_14, 1);
   SceSleep(0x3Cu);
-  v12 = cEmWrap::getPtr(&g_R224_work->emWrap_8);
-  v12->atari_2B4.m_flag_1A |= 0x300u;
-  v13 = cEmWrap::getPtr(&g_R224_work->emWrap_14);
-  v13->atari_2B4.m_flag_1A |= 0x300u;
+  em2 = cEmWrap::getPtr(&g_R224_work->emWrap_8);
+  em2->atari_2B4.m_flag_1A |= 0x300u;
+  em3 = cEmWrap::getPtr(&g_R224_work->emWrap_14);
+  em3->atari_2B4.m_flag_1A |= 0x300u;
   while ( !CameraControl::IsMotionEnd(&CamCtrl) )
     SceSleep(1u);
   SceSetEventCancel(0, 0, 0, 0xFFFFFFFF, 1);
@@ -899,25 +903,25 @@ void r224_em_set()
 // 1.1.0 FO: 0x004553C0 | RVA: 0x00455FC0 | VA: 0x00855FC0 | code: same
 // address taken by: prologSt2
 //======================================================================
-void __cdecl R224Init()
+void R224Init()
 {
-  cObj *v0; // eax
-  R224_WORK_mb *v1; // eax
-  cObj *SmdObjPtr_0; // eax
-  cObj *v3; // eax
-  R224_WORK_mb *v4; // ecx
-  R224_WORK_mb *v5; // ecx
-  cObjScr *ObjPtr; // eax
-  cObjScr *v7; // eax
-  cObjYagura *v8; // esi
-  cObjScr *v9; // eax
-  cObjScr *v10; // eax
-  cObjScr *v11; // eax
-  float v12; // [esp+30h] [ebp-38h]
-  Vec pAng; // [esp+34h] [ebp-34h] BYREF
-  Vec pPos; // [esp+40h] [ebp-28h] BYREF
-  Vec ang; // [esp+4Ch] [ebp-1Ch] BYREF
-  Vec pos; // [esp+58h] [ebp-10h] BYREF
+  cObj *obj;
+  R224_WORK_mb *r224Work;
+  cObj *SmdObjPtr;
+  cObj *obj2;
+  R224_WORK_mb *r224Work2;
+  R224_WORK_mb *r224Work3;
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  cObjYagura *objYagura;
+  cObjScr *scrObj2;
+  cObjScr *scrObj3;
+  cObjScr *scrObj4;
+  float v12;
+  Vec pAng;
+  Vec pPos;
+  Vec ang;
+  Vec pos;
 
   g_R224_work = (R224_WORK_mb *)mem_calloc(0x130u, 0, 0, 1, 0xDu);
   SceAtDataSet_exec(3u, SCE_LEVEL_ANY, 0, r224_toroko, 0, 1u);
@@ -930,35 +934,35 @@ void __cdecl R224Init()
   ang.x = 0.0;
   ang.y = 0.0;
   ang.z = 0.0;
-  v0 = SetObjSmd(
+  obj = SetObjSmd(
          (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x21],
          (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x22],
          &pos,
          &ang,
          0x10u,
          1);
-  g_R224_work->SmdObjPtr_0 = v0;
-  cModel::motionSet(v0, (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x23]), 0xAu, 0, (MOTION_FLAGS_mb)1u, 0);
-  v1 = g_R224_work;
+  g_R224_work->SmdObjPtr_0 = obj;
+  cModel::motionSet(obj, (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x23]), 0xAu, 0, (MOTION_FLAGS_mb)1u, 0);
+  r224Work = g_R224_work;
   g_R224_work->SmdObjPtr_0->Motion_1D8.Seq_speed_C0 = 0.0;
-  SmdObjPtr_0 = v1->SmdObjPtr_0;
-  SmdObjPtr_0->be_flag_4 |= 8u;
-  *(_WORD *)&SmdObjPtr_0->AddAmb_r_139 = 0x503C;
-  SmdObjPtr_0->AddAmb_b_13B = 0x64;
-  v3 = cManager_cObj_::create(&ObjMgr, 2);
-  v4 = g_R224_work;
-  g_R224_work->ObjPtr_ID0x2_4 = v3;
-  v3->pos_94.x = -4413.0;
-  v4->ObjPtr_ID0x2_4->pos_94.y = 0.0;
-  v4->ObjPtr_ID0x2_4->pos_94.z = -543.0;
-  cAtariInfo::init0(&v4->ObjPtr_ID0x2_4->atari_2B4, 0.0, 0.0, 0.0, 0.0, 5100.0, 5100.0, 50000.0, 0, 0x10u, 0);
-  v5 = g_R224_work;
+  SmdObjPtr = r224Work->SmdObjPtr_0;
+  SmdObjPtr->be_flag_4 |= 8u;
+  *(uint16_t *)&SmdObjPtr->AddAmb_r_139 = 0x503C;
+  SmdObjPtr->AddAmb_b_13B = 0x64;
+  obj2 = cManager_cObj_::create(&ObjMgr, 2);
+  r224Work2 = g_R224_work;
+  g_R224_work->ObjPtr_ID0x2_4 = obj2;
+  obj2->pos_94.x = -4413.0;
+  r224Work2->ObjPtr_ID0x2_4->pos_94.y = 0.0;
+  r224Work2->ObjPtr_ID0x2_4->pos_94.z = -543.0;
+  cAtariInfo::init0(&r224Work2->ObjPtr_ID0x2_4->atari_2B4, 0.0, 0.0, 0.0, 0.0, 5100.0, 5100.0, 50000.0, 0, 0x10u, 0);
+  r224Work3 = g_R224_work;
   g_R224_work->ObjPtr_ID0x2_4->atari_2B4.m_flag_1A &= ~0x100u;
-  v5->ObjPtr_ID0x2_4->atari_2B4.m_flag_1A &= ~0x200u;
+  r224Work3->ObjPtr_ID0x2_4->atari_2B4.m_flag_1A &= ~0x200u;
   ObjPtr = SmdGetObjPtr(0x13);
   ObjPtr->be_flag_4 |= 0x20u;
-  v7 = SmdGetObjPtr(0x14);
-  v7->be_flag_4 |= 0x20u;
+  scrObj = SmdGetObjPtr(0x14);
+  scrObj->be_flag_4 |= 0x20u;
   SceAtSetEnable(5u, 0);
   SceAtSetEnable(6u, 0);
   SceAtSetEnable(7u, 1);
@@ -983,34 +987,34 @@ void __cdecl R224Init()
   pAng.x = v12;
   pAng.y = 0.98174775;
   pAng.z = v12;
-  v8 = SetYagura(
+  objYagura = SetYagura(
          (cModelData *)((char *)pG->pRoom_40 + pG->pRoom_40[0x2A]),
          (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x2B],
          &pPos,
          &pAng);
-  if ( v8 )
+  if ( objYagura )
   {
-    cObjYagura::setMotionVib(v8, (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x2C]));
-    v8->be_flag_4 |= 8u;
-    *(_WORD *)&v8->AddAmb_r_139 = 0x281E;
-    v8->AddAmb_b_13B = 0x28;
+    cObjYagura::setMotionVib(objYagura, (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x2C]));
+    objYagura->be_flag_4 |= 8u;
+    *(uint16_t *)&objYagura->AddAmb_r_139 = 0x281E;
+    objYagura->AddAmb_b_13B = 0x28;
   }
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x40000000) != 0 )
   {
-    v9 = SmdGetObjPtr(0x16);
-    v9->be_flag_4 |= 0x20u;
-    v9->pos_94.y = 7838.0;
-    v10 = SmdGetObjPtr(0x12);
-    v10->be_flag_4 |= 0x20u;
-    v10->pos_94.y = 4700.0;
+    scrObj2 = SmdGetObjPtr(0x16);
+    scrObj2->be_flag_4 |= 0x20u;
+    scrObj2->pos_94.y = 7838.0;
+    scrObj3 = SmdGetObjPtr(0x12);
+    scrObj3->be_flag_4 |= 0x20u;
+    scrObj3->pos_94.y = 4700.0;
     SceAtSetEnable(8u, 0);
   }
   else
   {
     EmReadSearch(0x2Bu, 0, 0);
-    v11 = SmdGetObjPtr(0x12);
-    v11->be_flag_4 |= 0x20u;
-    v11->pos_94.y = 4700.0;
+    scrObj4 = SmdGetObjPtr(0x12);
+    scrObj4->be_flag_4 |= 0x20u;
+    scrObj4->pos_94.y = 4700.0;
     SceAtDataSet_exec(9u, SCE_LEVEL_ANY, 0, r224_em_set, 0, 1u);
   }
 }
@@ -1026,6 +1030,4 @@ void dynInit_flt_87C600_plusPi_7001B0()
 {
   flt_87C600 = flt_826064 + 3.141592741012573;
 }
-// 826064: using guessed type float flt_826064;
-// 87C600: using guessed type float flt_87C600;
 

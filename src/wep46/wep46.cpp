@@ -10,9 +10,9 @@
 // 1.1.0 FO: 0x0050A080 | RVA: 0x0050AC80 | VA: 0x0090AC80 | code: same
 // address taken by: prologPl_wep46
 //======================================================================
-void __cdecl Wep46_init(cPlayer *pEm)
+void Wep46_init(cPlayer *pEm)
 {
-  cObjWep *Back; // esi
+  cObjWep *Back;
 
   Back = (cObjWep *)cManager_cObj_::createBack(&ObjMgr, 0x23);
   Back->init(Back, pEm);

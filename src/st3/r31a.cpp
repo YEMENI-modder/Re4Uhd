@@ -43,23 +43,22 @@ float flt_87C27C; // weak | EXE VA 0x00C789FC (1.1.0: 0x00C7C27C) VERIFIED
 // 1.1.0 FO: 0x00408660 | RVA: 0x00409260 | VA: 0x00809260 | code: same
 // address taken by: prologSt3
 //======================================================================
-void __cdecl R31aInit()
+void R31aInit()
 {
-  GLOBAL_WK *v0; // eax
+  GLOBAL_WK *game;
 
   g_R31a_work = (int)mem_calloc(1u, 0, 0, 1, 0xDu);
   Espgen42SetNoWater(1);
   SceAtDataSet_exec(0, SCE_LEVEL_ANY, 0, SceElevator, &stru_81FCF0, 1u);
   SceAtSetActColor(0, ACTCOL_DOOR);
-  v0 = pG;
-  if ( (pG->Flags_SYSTEM_0_54 & SYS_LOAD_GAME) == 0 && pG->prevRoomId_4FB0 == 0x318 )
+  game = pG;
+  if ( (pG->Flags_SYSTEM_0_54 & SYS_LOAD_GAME) == 0 && pG->prevRoomId_4FB0 == ROOM_R318 )
   {
     SceExec(0x14u, SceElevator, &stru_81FC98, 0, SCE_PRIO_2, 0);
-    v0 = pG;
+    game = pG;
   }
-  v0->Flags_SCENARIO_2_52D4[0] |= SCF_R31A_IN;
+  game->Flags_SCENARIO_2_52D4[0] |= SCF_R31A_IN;
 }
-// 87C278: using guessed type int g_R31a_work;
 
 //======================================================================
 // dynInit_flt_87C27C_plusPi_6FFC60
@@ -72,6 +71,4 @@ void dynInit_flt_87C27C_plusPi_6FFC60()
 {
   flt_87C27C = flt_81FD48 + 3.141592741012573;
 }
-// 81FD48: using guessed type float flt_81FD48;
-// 87C27C: using guessed type float flt_87C27C;
 

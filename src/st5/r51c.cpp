@@ -29,22 +29,22 @@ void R51c_executeTrigger_3C70D0()
 // 1.1.0 FO: 0x003C7620 | RVA: 0x003C8220 | VA: 0x007C8220 | code: same
 // called by: R51cEventS00_mb
 //======================================================================
-void __cdecl R51cEventS10_mb()
+void R51cEventS10_mb()
 {
-  GLOBAL_WK *v0; // eax
-  cEm *Ptr; // eax
-  char v2[12]; // [esp+0h] [ebp-Ch] BYREF
+  GLOBAL_WK *game;
+  cEm *Ptr;
+  char v2[12];
 
   cEmWrap::cEmWrap((cEmWrap *)v2);
   SceEventEnd(0);
-  v0 = pG;
+  game = pG;
   if ( (pG->Flags_ROOM_0_174[0] & 0x40000000) != 0 )
   {
     Ptr = cEmWrap::getPtr(&g_R51c_work->emWrap_18);
     ((void (__thiscall *)(cEm *))Ptr->__vftable[1].setNoSuspend)(Ptr);
-    v0 = pG;
+    game = pG;
   }
-  v0->Flags_STATUS_2_5024[0] &= ~STA_ESP_COMPULSION_NOSUSPEND;
+  game->Flags_STATUS_2_5024[0] &= ~STA_ESP_COMPULSION_NOSUSPEND;
   CameraControl::Comeback(&CamCtrl, 0);
   EventMgr::EvtReadExec(&EvtMgr, "event/evd/r51cs10.evd", 0, 0);
   pG->Flags_STATUS_3_5028[0] &= ~STA_SCREEN_STOP_RESERVE;
@@ -64,7 +64,7 @@ void __cdecl R51cEventS10_mb()
 // name: LIKELY (was unnamed in the original listing)
 // address taken by: R51cEventS00_mb
 //======================================================================
-void __cdecl R51c_effects_3C7210()
+void R51c_effects_3C7210()
 {
   SceSleep(0x190u);
   if ( !cEmWrap::isActive(&g_R51c_work->emWrap_C) )
@@ -88,15 +88,15 @@ void __cdecl R51c_effects_3C7210()
 // name: LIKELY (was unnamed in the original listing)
 // address taken by: R51cEventS00_mb
 //======================================================================
-void __cdecl __noreturn R51c_playSound_3C7300()
+void R51c_playSound_3C7300()
 {
-  GLOBAL_WK *v0; // esi
-  int v1; // eax
-  __int64 v2; // [esp+4h] [ebp-1Ch]
-  Vec pos; // [esp+10h] [ebp-10h] BYREF
+  GLOBAL_WK *game;
+  int v1;
+  int64_t v2;
+  Vec pos;
 
   pos.x = 0.0;
-  v0 = pG;
+  game = pG;
   pos.y = 0.0;
   pos.z = 0.0;
   while ( 1 )
@@ -104,11 +104,11 @@ void __cdecl __noreturn R51c_playSound_3C7300()
     if ( (pG->Flags_ROOM_0_174[0] & 0x80000000) != 0 )
       SceExit();
     v1 = ExtraEmList[3 * (Rnd() % 7) + 1];
-    pos.x = (double)v0->Em_list_5410[v1].s_pos_C.x * 10.0;
-    pos.y = (double)v0->Em_list_5410[v1].s_pos_C.y * 10.0;
-    pos.z = 10.0 * (double)v0->Em_list_5410[v1].s_pos_C.z;
+    pos.x = (double)game->Em_list_5410[v1].s_pos_C.x * 10.0;
+    pos.y = (double)game->Em_list_5410[v1].s_pos_C.y * 10.0;
+    pos.z = 10.0 * (double)game->Em_list_5410[v1].s_pos_C.z;
     RoomSeCall(8u, &pos, 0, 0, 0);
-    v2 = (__int64)(fRand0_1() * 60.0);
+    v2 = (int64_t)(fRand0_1() * 60.0);
     SceSleep(v2 + 0x78);
   }
 }
@@ -120,13 +120,13 @@ void __cdecl __noreturn R51c_playSound_3C7300()
 // name: LIKELY (was unnamed in the original listing)
 // address taken by: R51cEventS00_mb
 //======================================================================
-void __cdecl __noreturn R51c_playSound_3C7430()
+void R51c_playSound_3C7430()
 {
-  unsigned int v0; // eax
-  __int16 v1; // si
-  int v2; // esi
-  __int64 v3; // [esp+8h] [ebp-1Ch]
-  Vec pos; // [esp+14h] [ebp-10h] BYREF
+  uint32_t v0;
+  int16_t v1;
+  int v2;
+  int64_t v3;
+  Vec pos;
 
   pos.y = 10348.0;
   SceSleep(1u);
@@ -134,7 +134,7 @@ void __cdecl __noreturn R51c_playSound_3C7430()
     SceExit();
   while ( 1 )
   {
-    v0 = (__int64)(fRand0_1() * 6.0);
+    v0 = (int64_t)(fRand0_1() * 6.0);
     if ( v0 < 3 )
       break;
     if ( v0 <= 4 )
@@ -151,8 +151,8 @@ LABEL_9:
     pos.x = -12000.0 - fRand0_1() * 10000.0;
     pos.z = fRand0_1() * 9000.0 + 24000.0;
     RoomSeCall(v1 + 0x28, &pos, 0, 0, 0);
-    v3 = (__int64)(fRand0_1() * 60.0);
-    if ( (_DWORD)v3 != 0xFFFFFFE2 )
+    v3 = (int64_t)(fRand0_1() * 60.0);
+    if ( (uint32_t)v3 != 0xFFFFFFE2 )
     {
       v2 = v3 + 0x1E;
       do
@@ -176,11 +176,11 @@ LABEL_9:
 // name: LIKELY (was unnamed in the original listing)
 // address taken by: R51cEventS00_mb
 //======================================================================
-void __cdecl __noreturn R51c_playSound_3C7590()
+void R51c_playSound_3C7590()
 {
-  double v0; // st7
-  int v1; // esi
-  Vec pos; // [esp+14h] [ebp-10h] BYREF
+  double v0;
+  int v1;
+  Vec pos;
 
   pos.y = 10348.0;
   SceSleep(1u);
@@ -195,8 +195,8 @@ void __cdecl __noreturn R51c_playSound_3C7590()
       RoomSeCall(0x2Du, &pos, 0, 0, 0);
       v0 = fRand0_1() * 60.0;
     }
-    while ( 3 * (unsigned int)(__int64)v0 == 0xFFFFFFA6 );
-    v1 = 3 * (__int64)v0 + 0x5A;
+    while ( 3 * (uint32_t)(int64_t)v0 == 0xFFFFFFA6 );
+    v1 = 3 * (int64_t)v0 + 0x5A;
     do
     {
       if ( (pG->Flags_ROOM_0_174[0] & 0x80000000) != 0 )
@@ -214,7 +214,7 @@ void __cdecl __noreturn R51c_playSound_3C7590()
 // 1.1.0 FO: 0x003C7BC0 | RVA: 0x003C87C0 | VA: 0x007C87C0 | code: same
 // address taken by: R51cInit
 //======================================================================
-void __cdecl r51cSeFunc00(Vec *pos)
+void r51cSeFunc00(Vec *pos)
 {
   SndCall(6u, 5u, pos, 0, 0, 0);
 }
@@ -225,7 +225,7 @@ void __cdecl r51cSeFunc00(Vec *pos)
 // 1.1.0 FO: 0x003C7BF0 | RVA: 0x003C87F0 | VA: 0x007C87F0 | code: same
 // address taken by: R51cInit
 //======================================================================
-void __cdecl r51cSeFunc01(Vec *pos)
+void r51cSeFunc01(Vec *pos)
 {
   SndCall(6u, 6u, pos, 0, 0, 0);
 }
@@ -236,23 +236,23 @@ void __cdecl r51cSeFunc01(Vec *pos)
 // 1.1.0 FO: 0x003C7C20 | RVA: 0x003C8820 | VA: 0x007C8820 | code: same
 // address taken by: R51cInit
 //======================================================================
-void __noreturn R51cEventS00_mb()
+void R51cEventS00_mb()
 {
-  unsigned int v0; // esi
-  uint32_t v1; // eax
-  uint32_t v2; // eax
-  R51C_WORK_mb *v3; // ecx
-  cEm *v4; // eax
-  cEm *v5; // eax
-  bool v6; // cc
-  cEm *v7; // eax
-  R51C_WORK_mb *v8; // eax
-  cEm *v9; // eax
-  cEm *v10; // eax
-  R51C_WORK_mb *v11; // ecx
-  cEm *Ptr; // eax
-  cEm *v13; // eax
-  int v14; // [esp+Ch] [ebp-4h]
+  uint32_t v0;
+  uint32_t v1;
+  uint32_t v2;
+  R51C_WORK_mb *r51cWork;
+  cEm *em;
+  cEm *em2;
+  bool flag;
+  cEm *em3;
+  R51C_WORK_mb *r51cWork2;
+  cEm *em4;
+  cEm *em5;
+  R51C_WORK_mb *r51cWork3;
+  cEm *Ptr;
+  cEm *em6;
+  int v14;
 
   v0 = 0;
   v14 = 0;
@@ -280,9 +280,9 @@ void __noreturn R51cEventS00_mb()
         goto LABEL_35;
       if ( !cEmWrap::isActive(&g_R51c_work->emWrap_0) )
       {
-        v11 = g_R51c_work;
+        r51cWork3 = g_R51c_work;
         ++g_R51c_work->field_78;
-        cEmWrap::destroy(&v11->emWrap_0);
+        cEmWrap::destroy(&r51cWork3->emWrap_0);
         pG->Flags_STOP_0_170 |= SPF_SCE_AT;
         pG->Flags_STOP_0_170 |= SPF_KEY;
         SceSleep(0x3Cu);
@@ -308,8 +308,8 @@ void __noreturn R51cEventS00_mb()
       }
       if ( v0 == 0x78 )
       {
-        v13 = cEmWrap::getPtr(&g_R51c_work->emWrap_0);
-        v13->flag_3D0 |= 1u;
+        em6 = cEmWrap::getPtr(&g_R51c_work->emWrap_0);
+        em6->flag_3D0 |= 1u;
         pG->Flags_STOP_0_170 &= ~SPF_KEY;
         v0 = 0x79;
         SceSleep(1u);
@@ -334,25 +334,25 @@ LABEL_35:
       if ( !cEmWrap::getPtr(&g_R51c_work->emWrap_18)->hp_324 && !v14 )
       {
         SndRoomStrStop(1);
-        v3 = g_R51c_work;
+        r51cWork = g_R51c_work;
         pG->Flags_STATUS_2_5024[0] |= STA_ESP_COMPULSION_NOSUSPEND;
-        cEmWrap::setNoSuspend(&v3->emWrap_18, 1u);
+        cEmWrap::setNoSuspend(&r51cWork->emWrap_18, 1u);
         SceEventStart(0);
-        v4 = cEmWrap::getPtr(&g_R51c_work->emWrap_18);
-        v4->setNoSuspend(v4, 1);
+        em = cEmWrap::getPtr(&g_R51c_work->emWrap_18);
+        em->setNoSuspend(em, 1);
         CameraControl::clearAttachCamera(&CamCtrl);
-        v5 = cEmWrap::getPtr(&g_R51c_work->emWrap_18);
-        v5->__vftable[1].move(v5);
+        em2 = cEmWrap::getPtr(&g_R51c_work->emWrap_18);
+        em2->__vftable[1].move(em2);
         v14 = 1;
         SceSetEventCancel(1, R51cEventS10_mb, 0, 1, 1);
       }
       if ( cEmWrap::isActive(&g_R51c_work->emWrap_18) )
       {
-        v6 = v0 <= 0x96;
+        flag = v0 <= 0x96;
         if ( v0 != 0x96 )
           goto LABEL_21;
-        v7 = cEmWrap::getPtr(&g_R51c_work->emWrap_18);
-        v7->flag_3D0 |= 1u;
+        em3 = cEmWrap::getPtr(&g_R51c_work->emWrap_18);
+        em3->flag_3D0 |= 1u;
         v0 = 0x97;
         SceSleep(1u);
       }
@@ -370,9 +370,9 @@ LABEL_35:
         goto LABEL_35;
       if ( !cEmWrap::isActive(&g_R51c_work->emWrap_C) )
       {
-        v8 = g_R51c_work;
+        r51cWork2 = g_R51c_work;
         ++g_R51c_work->field_78;
-        cEmWrap::destroy(&v8->emWrap_C);
+        cEmWrap::destroy(&r51cWork2->emWrap_C);
         pG->Flags_STOP_0_170 |= SPF_KEY;
         pG->Flags_STOP_0_170 |= SPF_SCE_AT;
         SceSleep(0x3Cu);
@@ -380,8 +380,8 @@ LABEL_35:
         CameraControl::CutCall(&CamCtrl, 0x1C);
         v0 = 0;
         SceSleep(0xFu);
-        v9 = cEmWrap::getPtr(&g_R51c_work->emWrap_18);
-        RoomSeCall(0, &v9->pos_94, 0, 0, 0);
+        em4 = cEmWrap::getPtr(&g_R51c_work->emWrap_18);
+        RoomSeCall(0, &em4->pos_94, 0, 0, 0);
         while ( cEmWrap::getPtr(&g_R51c_work->emWrap_18)->r_no_1_FD == 0x2F )
         {
           if ( cEmWrap::getPtr(&g_R51c_work->emWrap_18)->r_no_3_FF )
@@ -397,11 +397,11 @@ LABEL_35:
         pG->Flags_STATUS_3_5028[0] |= STA_SCREEN_STOP_RESERVE;
         goto LABEL_34;
       }
-      v6 = v0 <= 0x96;
+      flag = v0 <= 0x96;
       if ( v0 == 0x96 )
       {
-        v10 = cEmWrap::getPtr(&g_R51c_work->emWrap_C);
-        v10->flag_3D0 |= 1u;
+        em5 = cEmWrap::getPtr(&g_R51c_work->emWrap_C);
+        em5->flag_3D0 |= 1u;
         SceExec(0x14u, R51c_playSound_3C7300, 0, 0, SCE_PRIO_2, 0);
         SceExec(0x14u, R51c_playSound_3C7430, 0, 0, SCE_PRIO_2, 0);
         SceExec(0x14u, R51c_playSound_3C7590, 0, 0, SCE_PRIO_2, 0);
@@ -412,7 +412,7 @@ LABEL_35:
       else
       {
 LABEL_21:
-        if ( !v6 )
+        if ( !flag )
           goto LABEL_35;
         ++v0;
         SceSleep(1u);
@@ -427,26 +427,26 @@ LABEL_21:
 // 1.1.0 FO: 0x003C8310 | RVA: 0x003C8F10 | VA: 0x007C8F10 | code: same
 // address taken by: prologSt5
 //======================================================================
-void __cdecl R51cInit()
+void R51cInit()
 {
-  uint32_t *pRoom_40; // eax
+  uint32_t *pRoom;
 
   g_R51c_work = (R51C_WORK_mb *)mem_calloc(0x7Cu, 0, 0, 1, 0xDu);
   EmReadSearch(0x39u, 0, 0);
   EmReadSearch(0x18u, 0, 0);
   SceAtDataSet_exec(0x21u, SCE_LEVEL_ANY, 0, R51c_executeTrigger_3C70D0, 0, 1u);
   SceAtDataSet_exec(0x1Fu, SCE_LEVEL_ANY, 0, R51cEventS00_mb, 0, 1u);
-  pRoom_40 = pG->pRoom_40;
+  pRoom = pG->pRoom_40;
   WireSetMot(
     WireIdR51C_00,
-    (uint32_t)pRoom_40 + pRoom_40[0x23],
-    (uint32_t)pRoom_40 + pRoom_40[0x1F],
-    (uint32_t)pRoom_40 + pRoom_40[0x24],
-    (uint32_t)pRoom_40 + pRoom_40[0x20],
-    (uint32_t)pRoom_40 + pRoom_40[0x25],
-    (uint32_t)pRoom_40 + pRoom_40[0x21],
-    (uint32_t)pRoom_40 + pRoom_40[0x26],
-    (uint32_t)pRoom_40 + pRoom_40[0x22]);
+    (uint32_t)pRoom + pRoom[0x23],
+    (uint32_t)pRoom + pRoom[0x1F],
+    (uint32_t)pRoom + pRoom[0x24],
+    (uint32_t)pRoom + pRoom[0x20],
+    (uint32_t)pRoom + pRoom[0x25],
+    (uint32_t)pRoom + pRoom[0x21],
+    (uint32_t)pRoom + pRoom[0x26],
+    (uint32_t)pRoom + pRoom[0x22]);
   SceAtSetActColor(0x21u, ACTCOL_DOOR);
   EffSetRoomSeFunc(r51cSeFunc00, 0);
   EffSetRoomSeFunc(r51cSeFunc01, 1u);

@@ -15,8 +15,9 @@ float flt_858018; // weak | EXE VA 0x00C54798 (1.1.0: 0x00C58018) VERIFIED
 // FO: 0x001FADD0 | RVA: 0x001FB9D0 | VA: 0x005FB9D0 | address: VERIFIED
 // 1.1.0 FO: 0x001FAF00 | RVA: 0x001FBB00 | VA: 0x005FBB00 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEsp43 *__thiscall cEsp43::cEsp43(cEsp43 *this)
+cEsp43 *cEsp43::cEsp43(cEsp43 *this)
 {
   cEsp::cEsp(this);
   this->__vftable = &cEsp43::`vftable';
@@ -28,10 +29,11 @@ cEsp43 *__thiscall cEsp43::cEsp43(cEsp43 *this)
 // FO: 0x001FAE00 | RVA: 0x001FBA00 | VA: 0x005FBA00 | address: VERIFIED
 // 1.1.0 FO: 0x001FAF30 | RVA: 0x001FBB30 | VA: 0x005FBB30 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEsp43::move(cEsp43 *this)
+void cEsp43::move(cEsp43 *this)
 {
-  uint8_t EstNo; // al
+  uint8_t EstNo;
 
   if ( !this->m_Free.StartFlg )
   {
@@ -67,8 +69,9 @@ LABEL_7:
 // FO: 0x001FAEB0 | RVA: 0x001FBAB0 | VA: 0x005FBAB0 | address: VERIFIED
 // 1.1.0 FO: 0x001FAFE0 | RVA: 0x001FBBE0 | VA: 0x005FBBE0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-BOOL __thiscall cEsp43::SetFreeWork(cEsp43 *this, cEspSeqTbl *pSeq, uint32_t *pRand_seed)
+BOOL cEsp43::SetFreeWork(cEsp43 *this, cEspSeqTbl *pSeq, uint32_t *pRand_seed)
 {
   this->m_Free.EstNo = pSeq->Work8[0];
   return 1;
@@ -80,9 +83,9 @@ BOOL __thiscall cEsp43::SetFreeWork(cEsp43 *this, cEspSeqTbl *pSeq, uint32_t *pR
 // 1.1.0 FO: 0x001FB010 | RVA: 0x001FBC10 | VA: 0x005FBC10 | code: same
 // address taken by: Esp43_Delete_unused
 //======================================================================
-void __cdecl Esp43_Delete_subFunc_unused(cEsp43 *pEsp)
+void Esp43_Delete_subFunc_unused(cEsp43 *pEsp)
 {
-  Vec v; // [esp+4h] [ebp-10h] BYREF
+  Vec v;
 
   if ( pEsp->m_Id_15 == 0x43 )
   {
@@ -92,7 +95,6 @@ void __cdecl Esp43_Delete_subFunc_unused(cEsp43 *pEsp)
       pEsp->m_Free.StartFlg = 1;
   }
 }
-// 858014: using guessed type float flt_858014;
 
 //======================================================================
 // Esp43_Delete_unused
@@ -100,13 +102,12 @@ void __cdecl Esp43_Delete_subFunc_unused(cEsp43 *pEsp)
 // 1.1.0 FO: 0x001FB090 | RVA: 0x001FBC90 | VA: 0x005FBC90 | code: same
 // called by: nobody found
 //======================================================================
-BOOL __cdecl Esp43_Delete_unused(Vec a1, float a2)
+BOOL Esp43_Delete_unused(Vec a1, float a2)
 {
   flt_858014 = a2;
   stru_858008 = a1;
   return EspApplyFunc_unused((void (__cdecl *)(cEsp *))Esp43_Delete_subFunc_unused);
 }
-// 858014: using guessed type float flt_858014;
 
 //======================================================================
 // Esp43_Create
@@ -114,18 +115,18 @@ BOOL __cdecl Esp43_Delete_unused(Vec a1, float a2)
 // 1.1.0 FO: 0x001FB0E0 | RVA: 0x001FBCE0 | VA: 0x005FBCE0 | code: same
 // address taken by: EffSetId
 //======================================================================
-cEsp *__cdecl Esp43_Create()
+cEsp *Esp43_Create()
 {
-  cEsp *v0; // eax
-  cEsp *v1; // esi
+  cEsp *esp;
+  cEsp *esp2;
 
-  v0 = cEsp::operator_new();
-  v1 = v0;
-  if ( !v0 )
+  esp = cEsp::operator_new();
+  esp2 = esp;
+  if ( !esp )
     return 0;
-  cEsp::cEsp(v0);
-  v1->__vftable = &cEsp43::`vftable';
-  return v1;
+  cEsp::cEsp(esp);
+  esp2->__vftable = &cEsp43::`vftable';
+  return esp2;
 }
 
 //======================================================================
@@ -134,8 +135,9 @@ cEsp *__cdecl Esp43_Create()
 // 1.1.0 FO: 0x001FB120 | RVA: 0x001FBD20 | VA: 0x005FBD20 | code: same
 // GameCube name: cEsp43::~cEsp43
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEsp43 *__thiscall cEsp43::cEsp43_dtor(cEsp43 *this, char a2)
+cEsp43 *cEsp43::cEsp43_dtor(cEsp43 *this, char a2)
 {
   cEsp::cEsp_dtor_0(this);
   if ( (a2 & 1) != 0 )
@@ -154,6 +156,4 @@ void dynInit_flt_858018_plusPi_6FD2F0()
 {
   flt_858018 = flt_802CFC + 3.141592741012573;
 }
-// 802CFC: using guessed type float flt_802CFC;
-// 858018: using guessed type float flt_858018;
 

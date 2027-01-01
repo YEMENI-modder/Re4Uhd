@@ -15,10 +15,10 @@ float flt_E7D974; // weak | EXE VA 0x0127A0F4 (1.1.0: 0x0127D974) VERIFIED
 // 1.1.0 FO: 0x005C3280 | RVA: 0x005C3E80 | VA: 0x009C3E80 | code: same
 // address taken by: R242Init
 //======================================================================
-void __cdecl R242EventS00_mb()
+void R242EventS00_mb()
 {
-  Vec ang; // [esp+Ch] [ebp-1Ch] BYREF
-  Vec pos; // [esp+18h] [ebp-10h] BYREF
+  Vec ang;
+  Vec pos;
 
   FadeSet(FADE_NO_SCENARIO, 0, 0xFF000000, 0, 0, 0);
   pG->Flags_SYSTEM_0_54 |= SYS_SCREEN_STOP;
@@ -41,11 +41,11 @@ void __cdecl R242EventS00_mb()
 // 1.1.0 FO: 0x005C3370 | RVA: 0x005C3F70 | VA: 0x009C3F70 | code: same
 // address taken by: R242Init
 //======================================================================
-void __cdecl Evt_R22BS00_Func_R242(Event *pEvent)
+void Evt_R22BS00_Func_R242(Event *pEvent)
 {
-  Event *v1; // esi
+  Event *event;
 
-  v1 = pEvent;
+  event = pEvent;
   if ( pEvent->FuncType_F0 == 1 )
   {
     switch ( pEvent->NowCut_A0 )
@@ -54,13 +54,13 @@ void __cdecl Evt_R22BS00_Func_R242(Event *pEvent)
         pEvent = (Event *)LODWORD(pEvent->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pEvent, 0) )
           FadeSet_0(2, 0x19u, 0);
-        pEvent = (Event *)LODWORD(v1->NowFrame_98);
+        pEvent = (Event *)LODWORD(event->NowFrame_98);
         if ( *(float *)&pEvent >= 2.0 && !dword_E7D970 )
         {
           FadeSet_0(1, 0x14u, 0);
           dword_E7D970 = 1;
         }
-        pEvent = (Event *)LODWORD(v1->NowFrame_98);
+        pEvent = (Event *)LODWORD(event->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pEvent, 0x4E) )
           j_j_FadeSet(2, 0xCu, 0);
         break;
@@ -68,7 +68,7 @@ void __cdecl Evt_R22BS00_Func_R242(Event *pEvent)
         pEvent = (Event *)LODWORD(pEvent->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pEvent, 0) )
           FadeSet_0(2, 0xCu, 0);
-        pEvent = (Event *)LODWORD(v1->NowFrame_98);
+        pEvent = (Event *)LODWORD(event->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pEvent, 0x7B) )
           j_j_FadeSet(2, 6u, 0);
         break;
@@ -76,7 +76,7 @@ void __cdecl Evt_R22BS00_Func_R242(Event *pEvent)
         pEvent = (Event *)LODWORD(pEvent->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pEvent, 0) )
           j_j_FadeSet(2, 0, 0);
-        pEvent = (Event *)LODWORD(v1->NowFrame_98);
+        pEvent = (Event *)LODWORD(event->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pEvent, 6) )
           FadeSet_0(2, 5u, 0);
         break;
@@ -90,7 +90,6 @@ void __cdecl Evt_R22BS00_Func_R242(Event *pEvent)
     }
   }
 }
-// E7D970: using guessed type int dword_E7D970;
 
 //======================================================================
 // R242Init
@@ -98,13 +97,12 @@ void __cdecl Evt_R22BS00_Func_R242(Event *pEvent)
 // 1.1.0 FO: 0x005C3570 | RVA: 0x005C4170 | VA: 0x009C4170 | code: same
 // address taken by: prologSt2
 //======================================================================
-void __cdecl R242Init()
+void R242Init()
 {
   dword_E7D970 = 0;
   EventMgr::SetFunc(&EvtMgr, "evt_r22bs00_func", Evt_R22BS00_Func_R242);
   SceExec(0x14u, R242EventS00_mb, 0, 0, SCE_PRIO_2, 0);
 }
-// E7D970: using guessed type int dword_E7D970;
 
 //======================================================================
 // dynInit_flt_E7D974_plusPi_702B80
@@ -117,6 +115,4 @@ void dynInit_flt_E7D974_plusPi_702B80()
 {
   flt_E7D974 = flt_82EA94 + 3.141592741012573;
 }
-// 82EA94: using guessed type float flt_82EA94;
-// E7D974: using guessed type float flt_E7D974;
 

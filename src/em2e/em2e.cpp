@@ -31,55 +31,56 @@ float flt_850208; // weak | EXE VA 0x00C4C988 (1.1.0: 0x00C50208) VERIFIED
 // FO: 0x000E55F0 | RVA: 0x000E61F0 | VA: 0x004E61F0 | address: VERIFIED
 // 1.1.0 FO: 0x000E56B0 | RVA: 0x000E62B0 | VA: 0x004E62B0 | code: same
 // called by: cEm2e::move
+// call: void __usercall em2eDmCk(cEm2e *a1@<esi>)
 //======================================================================
-void __usercall em2eDmCk(cEm2e *a1@<esi>)
+void em2eDmCk(cEm2e *em2e)
 {
-  double v1; // st4
-  double v2; // st6
-  double v3; // st4
-  double v4; // st5
-  double v5; // st6
-  float v6; // [esp+4h] [ebp-14h]
-  float v7; // [esp+4h] [ebp-14h]
-  Vec v8; // [esp+8h] [ebp-10h] BYREF
+  double pos_x;
+  double v2;
+  double pos_y;
+  double v4;
+  double pos_z;
+  float v6;
+  float atan2fRet;
+  Vec vec2;
 
-  if ( a1->hp_324 > 0 && (pG->Flags_STATUS_1_5020[0] & STA_PL_SE_FOOT) != 0 && (a1->field_408 & 2) == 0 )
+  if ( em2e->hp_324 > 0 && (pG->Flags_STATUS_1_5020[0] & STA_PL_SE_FOOT) != 0 && (em2e->field_408 & 2) == 0 )
   {
-    v1 = pPL->pos_94.x - a1->pos_94.x;
-    v2 = v1 * v1;
-    v3 = pPL->pos_94.y - a1->pos_94.y;
+    pos_x = pPL->pos_94.x - em2e->pos_94.x;
+    v2 = pos_x * pos_x;
+    pos_y = pPL->pos_94.y - em2e->pos_94.y;
     v4 = v2;
-    v5 = pPL->pos_94.z - a1->pos_94.z;
-    v6 = v3 * v3 + v4 + v5 * v5;
+    pos_z = pPL->pos_94.z - em2e->pos_94.z;
+    v6 = pos_y * pos_y + v4 + pos_z * pos_z;
     if ( v6 < 160000.0 )
     {
-      a1->hp_324 = 0;
-      EstSet_0(a1, 0xFFFFFFFF, 0, 0, 0x26u, 0, ESP_CORE_FLAG_NONE, 0, a1, 0);
-      SndCall(8u, 4u, &a1->pos_94, a1->id_100, 0, a1);
-      EmSetDie(a1);
-      *(_DWORD *)&a1->r_no_0_FC = 3;
+      em2e->hp_324 = 0;
+      EstSet_0(em2e, 0xFFFFFFFF, 0, 0, 0x26u, 0, ESP_CORE_FLAG_NONE, 0, em2e, 0);
+      SndCall(8u, 4u, &em2e->pos_94, em2e->id_100, 0, em2e);
+      EmSetDie(em2e);
+      *(uint32_t *)&em2e->r_no_0_FC = 3;
     }
   }
-  if ( a1->m_DmgInfo_328.m_Flag_4 )
+  if ( em2e->m_DmgInfo_328.m_Flag_4 )
   {
-    a1->m_DmgInfo_328.m_Flag_4 = 0;
-    a1->hp_324 = 0;
-    cEm::clearStatus(a1, EM_STATUS_ITEMSET|EM_STATUS_ALERT);
-    if ( (a1->field_408 & 2) != 0 )
+    em2e->m_DmgInfo_328.m_Flag_4 = 0;
+    em2e->hp_324 = 0;
+    cEm::clearStatus(em2e, EM_STATUS_ITEMSET|EM_STATUS_ALERT);
+    if ( (em2e->field_408 & 2) != 0 )
     {
-      v8.x = 0.0;
-      v7 = atan2f(a1->field_414.z, a1->field_414.x);
-      v8.y = v7;
-      v8.z = 0.0;
-      EstSet_0(0, 0xFFFFFFFF, &a1->pos_94, &v8, 0x26u, 1u, ESP_CORE_FLAG_NONE, 0, 0, 0);
+      vec2.x = 0.0;
+      atan2fRet = atan2f(em2e->field_414.z, em2e->field_414.x);
+      vec2.y = atan2fRet;
+      vec2.z = 0.0;
+      EstSet_0(0, 0xFFFFFFFF, &em2e->pos_94, &vec2, 0x26u, 1u, ESP_CORE_FLAG_NONE, 0, 0, 0);
     }
     else
     {
-      EstSet_0(a1, 0xFFFFFFFF, 0, 0, 0x26u, 0, ESP_CORE_FLAG_NONE, 0, a1, 0);
+      EstSet_0(em2e, 0xFFFFFFFF, 0, 0, 0x26u, 0, ESP_CORE_FLAG_NONE, 0, em2e, 0);
     }
-    SndCall(8u, 4u, &a1->pos_94, a1->id_100, 0, a1);
-    EmSetDie(a1);
-    *(_DWORD *)&a1->r_no_0_FC = 3;
+    SndCall(8u, 4u, &em2e->pos_94, em2e->id_100, 0, em2e);
+    EmSetDie(em2e);
+    *(uint32_t *)&em2e->r_no_0_FC = 3;
   }
 }
 
@@ -88,8 +89,9 @@ void __usercall em2eDmCk(cEm2e *a1@<esi>)
 // FO: 0x000E57F0 | RVA: 0x000E63F0 | VA: 0x004E63F0 | address: VERIFIED
 // 1.1.0 FO: 0x000E58B0 | RVA: 0x000E64B0 | VA: 0x004E64B0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEm2e::move(cEm2e *this)
+void cEm2e::move(cEm2e *this)
 {
   em2eDmCk(this);
   em2e_R0_move_tbl[this->r_no_0_FC](this);
@@ -112,9 +114,9 @@ void __thiscall cEm2e::move(cEm2e *this)
 // 1.1.0 FO: 0x000E5940 | RVA: 0x000E6540 | VA: 0x004E6540 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl em2e_R0_Move(cEm2e *a1)
+void em2e_R0_Move(cEm2e *em2e)
 {
-  em2e_R1_move_tbl[a1->r_no_1_FD](a1);
+  em2e_R1_move_tbl[em2e->r_no_1_FD](em2e);
 }
 
 //======================================================================
@@ -123,39 +125,39 @@ void __cdecl em2e_R0_Move(cEm2e *a1)
 // 1.1.0 FO: 0x000E5970 | RVA: 0x000E6570 | VA: 0x004E6570 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl em2e_R1_Wait(cEm2e *a1)
+void em2e_R1_Wait(cEm2e *em2e)
 {
-  uint32_t v1; // eax
+  uint32_t v1;
 
-  if ( a1->r_no_2_FE )
+  if ( em2e->r_no_2_FE )
   {
-    if ( a1->r_no_2_FE != 1 )
+    if ( em2e->r_no_2_FE != 1 )
       goto LABEL_10;
   }
   else
   {
-    a1->field_40C = Rnd() % 0x5A + 0x3C;
-    ++a1->r_no_2_FE;
+    em2e->field_40C = Rnd() % 0x5A + 0x3C;
+    ++em2e->r_no_2_FE;
   }
-  v1 = a1->field_40C;
+  v1 = em2e->field_40C;
   if ( v1 )
   {
-    a1->field_40C = v1 - 1;
+    em2e->field_40C = v1 - 1;
   }
   else if ( (Rnd() & 1) != 0 )
   {
-    *(_DWORD *)&a1->r_no_0_FC = 1;
+    *(uint32_t *)&em2e->r_no_0_FC = 1;
   }
   else
   {
-    *(_DWORD *)&a1->r_no_0_FC = 0x201;
+    *(uint32_t *)&em2e->r_no_0_FC = 0x201;
   }
 LABEL_10:
-  RotMatrix(a1->mat_C, &a1->ang_A0);
-  TransMatrix(a1->mat_C, &a1->pos_94);
-  ScaleMatrix(a1->mat_C, &a1->scale_AC);
-  cModel::partsMatCalc(a1);
-  cModel::partsWorldCalc(a1);
+  RotMatrix(em2e->mat_C, &em2e->ang_A0);
+  TransMatrix(em2e->mat_C, &em2e->pos_94);
+  ScaleMatrix(em2e->mat_C, &em2e->scale_AC);
+  cModel::partsMatCalc(em2e);
+  cModel::partsWorldCalc(em2e);
 }
 
 //======================================================================
@@ -164,9 +166,9 @@ LABEL_10:
 // 1.1.0 FO: 0x000E5A50 | RVA: 0x000E6650 | VA: 0x004E6650 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl em2e_R0_Damage(cEm2e *a1)
+void em2e_R0_Damage(cEm2e *em2e)
 {
-  em2e_R1_die_tbl[a1->r_no_1_FD](a1);
+  em2e_R1_die_tbl[em2e->r_no_1_FD](em2e);
 }
 
 //======================================================================
@@ -175,9 +177,9 @@ void __cdecl em2e_R0_Damage(cEm2e *a1)
 // 1.1.0 FO: 0x000E5A80 | RVA: 0x000E6680 | VA: 0x004E6680 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl em2e_R0_Die(cEm2e *a1)
+void em2e_R0_Die(cEm2e *em2e)
 {
-  em2e_R1_die_tbl[a1->r_no_1_FD](a1);
+  em2e_R1_die_tbl[em2e->r_no_1_FD](em2e);
 }
 
 //======================================================================
@@ -186,17 +188,17 @@ void __cdecl em2e_R0_Die(cEm2e *a1)
 // 1.1.0 FO: 0x000E5AB0 | RVA: 0x000E66B0 | VA: 0x004E66B0 | code: same
 // called by: nobody found
 //======================================================================
-cEm2e *__cdecl em2e_R1_Die_Normal(cEm2e *a1)
+cEm2e *em2e_R1_Die_Normal(cEm2e *em2e)
 {
-  cEm2e *result; // eax
+  cEm2e *result;
 
-  result = a1;
-  if ( !a1->r_no_2_FE )
+  result = em2e;
+  if ( !em2e->r_no_2_FE )
   {
-    a1->atari_2B4.m_flag_1A &= ~0x200u;
-    a1->atari_2B4.m_flag_1A &= ~0x100u;
-    a1->be_flag_4 &= ~2u;
-    ++a1->r_no_2_FE;
+    em2e->atari_2B4.m_flag_1A &= ~0x200u;
+    em2e->atari_2B4.m_flag_1A &= ~0x100u;
+    em2e->be_flag_4 &= ~2u;
+    ++em2e->r_no_2_FE;
   }
   return result;
 }
@@ -206,40 +208,41 @@ cEm2e *__cdecl em2e_R1_Die_Normal(cEm2e *a1)
 // FO: 0x000E5A30 | RVA: 0x000E6630 | VA: 0x004E6630 | address: VERIFIED
 // 1.1.0 FO: 0x000E5AF0 | RVA: 0x000E66F0 | VA: 0x004E66F0 | code: same
 // called by: em2e_R1_Turn, em2e_R1_W_Turn, em2e_R1_W_Walk, em2e_R1_Walk
+// call: void __usercall em2eFootMove(cEm2e *a1@<esi>)
 //======================================================================
-void __usercall em2eFootMove(cEm2e *a1@<esi>)
+void em2eFootMove(cEm2e *em2e)
 {
-  cParts *PartsPtr; // edi
-  cParts *v2; // eax
-  uint32_t v3; // ecx
-  double v4; // st7
-  float v5; // [esp+4h] [ebp-4h]
-  float v6; // [esp+4h] [ebp-4h]
+  cParts *PartsPtr;
+  cParts *part;
+  uint32_t v3;
+  double v4;
+  float v5;
+  float v6;
 
-  PartsPtr = cModel::getPartsPtr(a1, 2);
-  v2 = cModel::getPartsPtr(a1, 3);
-  PartsPtr->ang_A0.y = a1->field_420;
-  v2->ang_A0.y = -a1->field_420;
-  v3 = a1->field_408;
-  v4 = a1->field_420;
+  PartsPtr = cModel::getPartsPtr(em2e, 2);
+  part = cModel::getPartsPtr(em2e, 3);
+  PartsPtr->ang_A0.y = em2e->field_420;
+  part->ang_A0.y = -em2e->field_420;
+  v3 = em2e->field_408;
+  v4 = em2e->field_420;
   if ( (v3 & 1) != 0 )
   {
     v5 = v4 + 0.04908738657832146;
-    a1->field_420 = v5;
+    em2e->field_420 = v5;
     if ( v5 >= 0.1963495463132858 )
     {
-      a1->field_420 = 0.19634955;
-      a1->field_408 = v3 & 0xFFFFFFFE;
+      em2e->field_420 = 0.19634955;
+      em2e->field_408 = v3 & 0xFFFFFFFE;
     }
   }
   else
   {
     v6 = v4 - 0.04908738657832146;
-    a1->field_420 = v6;
+    em2e->field_420 = v6;
     if ( v6 <= -0.1963495463132858 )
     {
-      a1->field_420 = -0.19634955;
-      a1->field_408 = v3 | 1;
+      em2e->field_420 = -0.19634955;
+      em2e->field_408 = v3 | 1;
     }
   }
 }
@@ -250,51 +253,51 @@ void __usercall em2eFootMove(cEm2e *a1@<esi>)
 // 1.1.0 FO: 0x000E5BE0 | RVA: 0x000E67E0 | VA: 0x004E67E0 | code: same
 // called by: em2e_R1_W_Turn, em2e_R1_W_Wait, em2e_R1_W_Walk
 //======================================================================
-void __cdecl em2eSetWallMatrix(cEm2e *a1)
+void em2eSetWallMatrix(cEm2e *em2e)
 {
-  Vec *v1; // esi
-  Vec *p_pos_94; // edi
-  float y; // edx
-  float z; // eax
-  float x; // ecx
-  float v6; // edx
-  float v7; // eax
-  float *v8; // ebx
-  float v9; // [esp+10h] [ebp-80h]
-  float v10; // [esp+10h] [ebp-80h]
-  Vec axb; // [esp+14h] [ebp-7Ch] BYREF
-  Vec ab; // [esp+20h] [ebp-70h] BYREF
-  Vec pCross; // [esp+2Ch] [ebp-64h] BYREF
-  Vec pNorm; // [esp+38h] [ebp-58h] BYREF
-  Vec b; // [esp+44h] [ebp-4Ch] BYREF
-  Vec a; // [esp+50h] [ebp-40h] BYREF
-  float m[3][4]; // [esp+5Ch] [ebp-34h] BYREF
+  Vec *vec2;
+  Vec *p_pos;
+  float y;
+  float z;
+  float x;
+  float v6;
+  float v7;
+  float *mat;
+  float pSVECDotProductRet;
+  float acosRet;
+  Vec axb;
+  Vec ab;
+  Vec pCross;
+  Vec pNorm;
+  Vec b;
+  Vec a;
+  float m[3][4];
 
-  v1 = &a1->field_414;
-  PSVECScale(&a1->field_414, &b, 500.0);
-  PSVECScale(&a1->field_414, &ab, -2000.0);
-  p_pos_94 = &a1->pos_94;
-  PSVECAdd(&a1->pos_94, &b, &b);
-  PSVECAdd(&a1->pos_94, &ab, &ab);
+  vec2 = &em2e->field_414;
+  PSVECScale(&em2e->field_414, &b, 500.0);
+  PSVECScale(&em2e->field_414, &ab, -2000.0);
+  p_pos = &em2e->pos_94;
+  PSVECAdd(&em2e->pos_94, &b, &b);
+  PSVECAdd(&em2e->pos_94, &ab, &ab);
   if ( cSatMgr::hitCheck(&SatMgr, &b, &ab, &pCross, &pNorm, (SAT_TYPE)0, 0) )
   {
     y = pCross.y;
     z = pCross.z;
-    p_pos_94->x = pCross.x;
+    p_pos->x = pCross.x;
     x = pNorm.x;
-    a1->pos_94.y = y;
+    em2e->pos_94.y = y;
     v6 = pNorm.y;
-    a1->pos_94.z = z;
+    em2e->pos_94.z = z;
     v7 = pNorm.z;
-    v1->x = x;
-    a1->field_414.y = v6;
-    a1->field_414.z = v7;
+    vec2->x = x;
+    em2e->field_414.y = v6;
+    em2e->field_414.z = v7;
   }
   a.x = 0.0;
   a.y = 1.0;
-  v8 = a1->mat_C[0];
+  mat = em2e->mat_C[0];
   a.z = 0.0;
-  PSMTXMultVecSR(a1->mat_C, &a, &a);
+  PSMTXMultVecSR(em2e->mat_C, &a, &a);
   if ( 0.0 == a.x && 0.0 == a.y && 0.0 == a.z )
   {
     a.z = 0.0;
@@ -305,24 +308,24 @@ void __cdecl em2eSetWallMatrix(cEm2e *a1)
   {
     PSVECNormalize(&a, &a);
   }
-  PSVECCrossProduct(&a, v1, &axb);
-  v9 = PSVECDotProduct(&a, v1);
-  if ( v9 >= -1.0 )
+  PSVECCrossProduct(&a, vec2, &axb);
+  pSVECDotProductRet = PSVECDotProduct(&a, vec2);
+  if ( pSVECDotProductRet >= -1.0 )
   {
-    if ( v9 > 1.0 )
-      v9 = 1.0;
+    if ( pSVECDotProductRet > 1.0 )
+      pSVECDotProductRet = 1.0;
   }
   else
   {
-    v9 = -1.0;
+    pSVECDotProductRet = -1.0;
   }
-  v10 = acos(v9);
-  if ( v10 > 0.001 )
+  acosRet = acos(pSVECDotProductRet);
+  if ( acosRet > 0.001 )
   {
-    PSMTXRotAxisRad(m, &axb, v10);
-    PSMTXConcat(m, (const float (*)[4])v8, (float (*)[4])v8);
+    PSMTXRotAxisRad(m, &axb, acosRet);
+    PSMTXConcat(m, (const float (*)[4])mat, (float (*)[4])mat);
   }
-  TransMatrix((float (*)[4])v8, p_pos_94);
+  TransMatrix((float (*)[4])mat, p_pos);
 }
 
 //======================================================================
@@ -331,74 +334,74 @@ void __cdecl em2eSetWallMatrix(cEm2e *a1)
 // 1.1.0 FO: 0x000E5E20 | RVA: 0x000E6A20 | VA: 0x004E6A20 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl em2e_R0_Init(cEm2e *a1)
+void em2e_R0_Init(cEm2e *pEm)
 {
-  _DWORD *pFile_380; // eax
-  int v2; // edx
-  float y; // ecx
-  float z; // edx
-  float x; // eax
-  float v6; // ecx
-  float v7; // edx
-  char *v8; // [esp+28h] [ebp-70h]
-  Vec pNorm; // [esp+34h] [ebp-64h] BYREF
-  Vec pCross; // [esp+40h] [ebp-58h] BYREF
-  Vec dst; // [esp+4Ch] [ebp-4Ch] BYREF
-  Vec src; // [esp+58h] [ebp-40h] BYREF
-  float m[3][4]; // [esp+64h] [ebp-34h] BYREF
+  uint32_t *pFile;
+  int v2;
+  float y;
+  float z;
+  float x;
+  float v6;
+  float v7;
+  char *v8;
+  Vec pNorm;
+  Vec pCross;
+  Vec dst;
+  Vec src;
+  float m[3][4];
 
-  pFile_380 = a1->pFile_380;
-  v2 = pFile_380[4];
-  if ( a1->type_101 == 1 )
+  pFile = pEm->pFile_380;
+  v2 = pFile[4];
+  if ( pEm->type_101 == 1 )
   {
-    if ( !cModel::modelInit(a1, (cModelData *)((char *)pFile_380 + v2), (uint32_t)pFile_380 + pFile_380[6]) )
+    if ( !cModel::modelInit(pEm, (cModelData *)((char *)pFile + v2), (uint32_t)pFile + pFile[6]) )
     {
       v8 = "em2e 01() ModelInit failed.";
       goto LABEL_4;
     }
   }
-  else if ( !cModel::modelInit(a1, (cModelData *)((char *)pFile_380 + v2), (uint32_t)pFile_380 + pFile_380[5]) )
+  else if ( !cModel::modelInit(pEm, (cModelData *)((char *)pFile + v2), (uint32_t)pFile + pFile[5]) )
   {
     v8 = "em2e 00() ModelInit failed.";
 LABEL_4:
     cLog::err_nullsubver(0, 0, v8);
-    a1->r_no_0_FC = 0xFF;
+    pEm->r_no_0_FC = 0xFF;
     return;
   }
-  cEm::setStatus(a1, EM_STATUS_LOCKOFF);
-  a1->be_flag_4 &= ~0x1000000u;
-  cEm::setStatus(a1, EM_STATUS_ASHLEY_NO_HELP);
-  cEm::setStatus(a1, EM_STATUS_ITEMSET|EM_STATUS_ALERT);
-  EspDataLoad((uint32_t)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 7), 0x26u, ESP_DATALOAD_MULTI_OK);
+  cEm::setStatus(pEm, EM_STATUS_LOCKOFF);
+  pEm->be_flag_4 &= ~0x1000000u;
+  cEm::setStatus(pEm, EM_STATUS_ASHLEY_NO_HELP);
+  cEm::setStatus(pEm, EM_STATUS_ITEMSET|EM_STATUS_ALERT);
+  EspDataLoad((uint32_t)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 7), 0x26u, ESP_DATALOAD_MULTI_OK);
   dst.x = 0.0;
   dst.y = 0.0;
   dst.z = 0.0;
   src.x = 500.0;
   src.y = 500.0;
   src.z = 500.0;
-  a1->hp_324 = 1;
-  cLightInfo::init2(&a1->LightInfo_164, 0, 1, &dst, &src, 2u);
-  a1->target_offset0_388.x = 0.0;
-  a1->target_offset0_388.y = 0.0;
-  a1->target_offset0_388.z = 0.0;
-  a1->target_offset1_3F8.x = 0.0;
-  a1->target_offset1_3F8.y = 0.0;
-  a1->target_offset1_3F8.z = 0.0;
-  a1->target_parts0_394 = 0;
-  a1->target_parts1_404 = 0;
-  cAtariInfo::init0(&a1->atari_2B4, 0.0, 0.0, 0.0, 150.0, 150.0, 150.0, 300.0, 1, 0x2000u, 0xAu);
-  a1->atari_2B4.m_flag_1A &= ~0x200u;
-  a1->be_flag_4 &= ~0x10u;
-  YarareInit(a1, 0.0, 0.0, 0.0, 100.0, 50.0, 1, 1u);
-  a1->field_408 = 0;
-  a1->field_420 = 0.0;
-  a1->field_414.x = 0.0;
-  a1->field_414.y = 1.0;
-  a1->field_414.z = 0.0;
-  if ( a1->set_395 == 1 )
+  pEm->hp_324 = 1;
+  cLightInfo::init2(&pEm->LightInfo_164, 0, 1, &dst, &src, 2u);
+  pEm->target_offset0_388.x = 0.0;
+  pEm->target_offset0_388.y = 0.0;
+  pEm->target_offset0_388.z = 0.0;
+  pEm->target_offset1_3F8.x = 0.0;
+  pEm->target_offset1_3F8.y = 0.0;
+  pEm->target_offset1_3F8.z = 0.0;
+  pEm->target_parts0_394 = 0;
+  pEm->target_parts1_404 = 0;
+  cAtariInfo::init0(&pEm->atari_2B4, 0.0, 0.0, 0.0, 150.0, 150.0, 150.0, 300.0, 1, 0x2000u, 0xAu);
+  pEm->atari_2B4.m_flag_1A &= ~0x200u;
+  pEm->be_flag_4 &= ~0x10u;
+  YarareInit(pEm, 0.0, 0.0, 0.0, 100.0, 50.0, 1, 1u);
+  pEm->field_408 = 0;
+  pEm->field_420 = 0.0;
+  pEm->field_414.x = 0.0;
+  pEm->field_414.y = 1.0;
+  pEm->field_414.z = 0.0;
+  if ( pEm->set_395 == 1 )
   {
-    PSMTXRotRad(m, 0x79, a1->ang_A0.y);
-    TransMatrix(m, &a1->pos_94);
+    PSMTXRotRad(m, 0x79, pEm->ang_A0.y);
+    TransMatrix(m, &pEm->pos_94);
     src.x = 0.0;
     src.y = 0.0;
     src.z = 0.0;
@@ -411,24 +414,24 @@ LABEL_4:
     {
       y = pCross.y;
       z = pCross.z;
-      a1->pos_94.x = pCross.x;
+      pEm->pos_94.x = pCross.x;
       x = pNorm.x;
-      a1->pos_94.y = y;
+      pEm->pos_94.y = y;
       v6 = pNorm.y;
-      a1->pos_94.z = z;
+      pEm->pos_94.z = z;
       v7 = pNorm.z;
-      a1->field_414.x = x;
-      a1->field_414.y = v6;
-      a1->field_414.z = v7;
+      pEm->field_414.x = x;
+      pEm->field_414.y = v6;
+      pEm->field_414.z = v7;
     }
-    a1->atari_2B4.m_flag_1A &= ~0x100u;
-    *(_DWORD *)&a1->r_no_0_FC = 0x301;
+    pEm->atari_2B4.m_flag_1A &= ~0x100u;
+    *(uint32_t *)&pEm->r_no_0_FC = 0x301;
   }
   else
   {
-    *(_DWORD *)&a1->r_no_0_FC = 1;
+    *(uint32_t *)&pEm->r_no_0_FC = 1;
   }
-  em2e_R1_move_tbl[a1->r_no_1_FD](a1);
+  em2e_R1_move_tbl[pEm->r_no_1_FD](pEm);
 }
 
 //======================================================================
@@ -437,46 +440,46 @@ LABEL_4:
 // 1.1.0 FO: 0x000E61B0 | RVA: 0x000E6DB0 | VA: 0x004E6DB0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl em2e_R1_Walk(cEm2e *a1)
+void em2e_R1_Walk(cEm2e *em2e)
 {
-  uint32_t v1; // eax
-  Vec b; // [esp+Ch] [ebp-10h] BYREF
+  uint32_t v1;
+  Vec b;
 
-  if ( a1->r_no_2_FE )
+  if ( em2e->r_no_2_FE )
   {
-    if ( a1->r_no_2_FE != 1 )
+    if ( em2e->r_no_2_FE != 1 )
       goto LABEL_10;
   }
   else
   {
-    a1->field_40C = Rnd() % 0x3C + 0x1E;
-    ++a1->r_no_2_FE;
+    em2e->field_40C = Rnd() % 0x3C + 0x1E;
+    ++em2e->r_no_2_FE;
   }
   b.x = 0.0;
   b.y = 0.0;
   b.z = 10.0;
-  PSMTXMultVecSR(a1->mat_C, &b, &b);
-  PSVECAdd(&a1->pos_94, &b, &a1->pos_94);
-  em2eFootMove(a1);
-  v1 = a1->field_40C;
+  PSMTXMultVecSR(em2e->mat_C, &b, &b);
+  PSVECAdd(&em2e->pos_94, &b, &em2e->pos_94);
+  em2eFootMove(em2e);
+  v1 = em2e->field_40C;
   if ( v1 )
   {
-    a1->field_40C = v1 - 1;
+    em2e->field_40C = v1 - 1;
   }
   else if ( (Rnd() & 3) != 0 )
   {
-    *(_DWORD *)&a1->r_no_0_FC = 1;
+    *(uint32_t *)&em2e->r_no_0_FC = 1;
   }
   else
   {
-    *(_DWORD *)&a1->r_no_0_FC = 0x201;
+    *(uint32_t *)&em2e->r_no_0_FC = 0x201;
   }
 LABEL_10:
-  RotMatrix(a1->mat_C, &a1->ang_A0);
-  TransMatrix(a1->mat_C, &a1->pos_94);
-  ScaleMatrix(a1->mat_C, &a1->scale_AC);
-  cModel::partsMatCalc(a1);
-  cModel::partsWorldCalc(a1);
+  RotMatrix(em2e->mat_C, &em2e->ang_A0);
+  TransMatrix(em2e->mat_C, &em2e->pos_94);
+  ScaleMatrix(em2e->mat_C, &em2e->scale_AC);
+  cModel::partsMatCalc(em2e);
+  cModel::partsWorldCalc(em2e);
 }
 
 //======================================================================
@@ -485,49 +488,49 @@ LABEL_10:
 // 1.1.0 FO: 0x000E6300 | RVA: 0x000E6F00 | VA: 0x004E6F00 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl em2e_R1_Turn(cEm2e *a1)
+void em2e_R1_Turn(cEm2e *em2e)
 {
-  double y; // st7
-  double v2; // st7
-  uint32_t v3; // eax
+  double y;
+  double v2;
+  uint32_t v3;
 
-  if ( a1->r_no_2_FE )
+  if ( em2e->r_no_2_FE )
   {
-    if ( a1->r_no_2_FE != 1 )
+    if ( em2e->r_no_2_FE != 1 )
       goto LABEL_13;
   }
   else
   {
-    a1->field_40C = Rnd() % 0x2D + 0xF;
-    a1->field_410 = Rnd() & 1;
-    ++a1->r_no_2_FE;
+    em2e->field_40C = Rnd() % 0x2D + 0xF;
+    em2e->field_410 = Rnd() & 1;
+    ++em2e->r_no_2_FE;
   }
-  y = a1->ang_A0.y;
-  if ( a1->field_410 )
+  y = em2e->ang_A0.y;
+  if ( em2e->field_410 )
     v2 = y + 0.04908738657832146;
   else
     v2 = y - 0.04908738657832146;
-  a1->ang_A0.y = v2;
-  em2eFootMove(a1);
-  v3 = a1->field_40C;
+  em2e->ang_A0.y = v2;
+  em2eFootMove(em2e);
+  v3 = em2e->field_40C;
   if ( v3 )
   {
-    a1->field_40C = v3 - 1;
+    em2e->field_40C = v3 - 1;
   }
   else if ( (Rnd() & 3) != 0 )
   {
-    *(_DWORD *)&a1->r_no_0_FC = 1;
+    *(uint32_t *)&em2e->r_no_0_FC = 1;
   }
   else
   {
-    *(_DWORD *)&a1->r_no_0_FC = 0x101;
+    *(uint32_t *)&em2e->r_no_0_FC = 0x101;
   }
 LABEL_13:
-  RotMatrix(a1->mat_C, &a1->ang_A0);
-  TransMatrix(a1->mat_C, &a1->pos_94);
-  ScaleMatrix(a1->mat_C, &a1->scale_AC);
-  cModel::partsMatCalc(a1);
-  cModel::partsWorldCalc(a1);
+  RotMatrix(em2e->mat_C, &em2e->ang_A0);
+  TransMatrix(em2e->mat_C, &em2e->pos_94);
+  ScaleMatrix(em2e->mat_C, &em2e->scale_AC);
+  cModel::partsMatCalc(em2e);
+  cModel::partsWorldCalc(em2e);
 }
 
 //======================================================================
@@ -536,30 +539,30 @@ LABEL_13:
 // 1.1.0 FO: 0x000E6420 | RVA: 0x000E7020 | VA: 0x004E7020 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl em2e_R1_W_Wait(cEm2e *a1)
+void em2e_R1_W_Wait(cEm2e *em2e)
 {
-  uint32_t v1; // eax
+  uint32_t v1;
 
-  a1->field_408 |= 2u;
-  if ( a1->r_no_2_FE )
+  em2e->field_408 |= 2u;
+  if ( em2e->r_no_2_FE )
   {
-    if ( a1->r_no_2_FE != 1 )
+    if ( em2e->r_no_2_FE != 1 )
       goto LABEL_8;
   }
   else
   {
-    a1->field_40C = Rnd() % 0x5A + 0x3C;
-    ++a1->r_no_2_FE;
+    em2e->field_40C = Rnd() % 0x5A + 0x3C;
+    ++em2e->r_no_2_FE;
   }
-  v1 = a1->field_40C;
+  v1 = em2e->field_40C;
   if ( v1 )
-    a1->field_40C = v1 - 1;
+    em2e->field_40C = v1 - 1;
   else
-    *(_DWORD *)&a1->r_no_0_FC = 0x501;
+    *(uint32_t *)&em2e->r_no_0_FC = 0x501;
 LABEL_8:
-  em2eSetWallMatrix(a1);
-  cModel::partsMatCalc(a1);
-  cModel::partsWorldCalc(a1);
+  em2eSetWallMatrix(em2e);
+  cModel::partsMatCalc(em2e);
+  cModel::partsWorldCalc(em2e);
 }
 
 //======================================================================
@@ -568,45 +571,45 @@ LABEL_8:
 // 1.1.0 FO: 0x000E64C0 | RVA: 0x000E70C0 | VA: 0x004E70C0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl em2e_R1_W_Walk(cEm2e *a1)
+void em2e_R1_W_Walk(cEm2e *em2e)
 {
-  uint32_t v1; // eax
-  Vec b; // [esp+8h] [ebp-10h] BYREF
+  uint32_t v1;
+  Vec b;
 
-  a1->field_408 |= 2u;
-  if ( a1->r_no_2_FE )
+  em2e->field_408 |= 2u;
+  if ( em2e->r_no_2_FE )
   {
-    if ( a1->r_no_2_FE != 1 )
+    if ( em2e->r_no_2_FE != 1 )
       goto LABEL_10;
   }
   else
   {
-    a1->field_40C = 0xF;
-    ++a1->r_no_2_FE;
+    em2e->field_40C = 0xF;
+    ++em2e->r_no_2_FE;
   }
   b.x = 0.0;
   b.y = 0.0;
   b.z = 10.0;
-  PSMTXMultVecSR(a1->mat_C, &b, &b);
-  PSVECAdd(&a1->pos_94, &b, &a1->pos_94);
-  em2eFootMove(a1);
-  v1 = a1->field_40C;
+  PSMTXMultVecSR(em2e->mat_C, &b, &b);
+  PSVECAdd(&em2e->pos_94, &b, &em2e->pos_94);
+  em2eFootMove(em2e);
+  v1 = em2e->field_40C;
   if ( v1 )
   {
-    a1->field_40C = v1 - 1;
+    em2e->field_40C = v1 - 1;
   }
   else if ( (Rnd() & 3) != 0 )
   {
-    *(_DWORD *)&a1->r_no_0_FC = 0x301;
+    *(uint32_t *)&em2e->r_no_0_FC = 0x301;
   }
   else
   {
-    *(_DWORD *)&a1->r_no_0_FC = 0x501;
+    *(uint32_t *)&em2e->r_no_0_FC = 0x501;
   }
 LABEL_10:
-  em2eSetWallMatrix(a1);
-  cModel::partsMatCalc(a1);
-  cModel::partsWorldCalc(a1);
+  em2eSetWallMatrix(em2e);
+  cModel::partsMatCalc(em2e);
+  cModel::partsWorldCalc(em2e);
 }
 
 //======================================================================
@@ -615,43 +618,43 @@ LABEL_10:
 // 1.1.0 FO: 0x000E65D0 | RVA: 0x000E71D0 | VA: 0x004E71D0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl em2e_R1_W_Turn(cEm2e *a1)
+void em2e_R1_W_Turn(cEm2e *em2e)
 {
-  double v1; // st7
-  uint32_t v2; // eax
-  float rad; // [esp+Ch] [ebp-38h]
-  float m[3][4]; // [esp+10h] [ebp-34h] BYREF
+  double v1;
+  uint32_t v2;
+  float rad;
+  float m[3][4];
 
-  a1->field_408 |= 2u;
-  if ( a1->r_no_2_FE )
+  em2e->field_408 |= 2u;
+  if ( em2e->r_no_2_FE )
   {
-    if ( a1->r_no_2_FE != 1 )
+    if ( em2e->r_no_2_FE != 1 )
       goto LABEL_11;
   }
   else
   {
-    a1->field_40C = 0xF;
-    a1->field_410 = a1->emListIndex_3A0 & 1;
-    ++a1->r_no_2_FE;
+    em2e->field_40C = 0xF;
+    em2e->field_410 = em2e->emListIndex_3A0 & 1;
+    ++em2e->r_no_2_FE;
   }
-  if ( a1->field_410 )
+  if ( em2e->field_410 )
     v1 = 0.049087387;
   else
     v1 = -0.049087387;
   rad = v1;
   PSMTXRotRad(m, 0x79, rad);
-  PSMTXConcat(a1->mat_C, m, a1->mat_C);
-  TransMatrix(a1->mat_C, &a1->pos_94);
-  em2eFootMove(a1);
-  v2 = a1->field_40C;
+  PSMTXConcat(em2e->mat_C, m, em2e->mat_C);
+  TransMatrix(em2e->mat_C, &em2e->pos_94);
+  em2eFootMove(em2e);
+  v2 = em2e->field_40C;
   if ( v2 )
-    a1->field_40C = v2 - 1;
+    em2e->field_40C = v2 - 1;
   else
-    *(_DWORD *)&a1->r_no_0_FC = 0x401;
+    *(uint32_t *)&em2e->r_no_0_FC = 0x401;
 LABEL_11:
-  em2eSetWallMatrix(a1);
-  cModel::partsMatCalc(a1);
-  cModel::partsWorldCalc(a1);
+  em2eSetWallMatrix(em2e);
+  cModel::partsMatCalc(em2e);
+  cModel::partsWorldCalc(em2e);
 }
 
 //======================================================================
@@ -659,8 +662,9 @@ LABEL_11:
 // FO: 0x000E6630 | RVA: 0x000E7230 | VA: 0x004E7230 | address: VERIFIED
 // 1.1.0 FO: 0x000E66F0 | RVA: 0x000E72F0 | VA: 0x004E72F0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEm2e *__thiscall cEm2e::cEm2e(cEm2e *this)
+cEm2e *cEm2e::cEm2e(cEm2e *this)
 {
   cEm::cEm(this);
   this->__vftable = &cEm2e::`vftable';
@@ -673,8 +677,9 @@ cEm2e *__thiscall cEm2e::cEm2e(cEm2e *this)
 // 1.1.0 FO: 0x000E6710 | RVA: 0x000E7310 | VA: 0x004E7310 | code: same
 // GameCube name: cEm2e::~cEm2e
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEm2e::cEm2e_dtor_0(cEm2e *this)
+void cEm2e::cEm2e_dtor_0(cEm2e *this)
 {
   this->be_flag_4 &= 0xFFFFF9FE;
   this->__vftable = (cEm_vtbl *)&cUnit::`vftable';
@@ -686,8 +691,9 @@ void __thiscall cEm2e::cEm2e_dtor_0(cEm2e *this)
 // 1.1.0 FO: 0x000E6730 | RVA: 0x000E7330 | VA: 0x004E7330 | code: same
 // GameCube name: cEm2e::~cEm2e
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEm2e *__thiscall cEm2e::cEm2e_dtor(cEm2e *this, int a2)
+cEm2e *cEm2e::cEm2e_dtor(cEm2e *this, int a2)
 {
   this->be_flag_4 &= 0xFFFFF9FE;
   this->__vftable = (cEm_vtbl *)&cUnit::`vftable';
@@ -699,14 +705,15 @@ cEm2e *__thiscall cEm2e::cEm2e_dtor(cEm2e *this, int a2)
 // FO: 0x000E6690 | RVA: 0x000E7290 | VA: 0x004E7290 | address: VERIFIED
 // 1.1.0 FO: 0x000E6750 | RVA: 0x000E7350 | VA: 0x004E7350 | code: same
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-cEm2e *__stdcall cEm2e::cEm2e_0(cEm2e *a1)
+cEm2e *cEm2e::cEm2e_0(cEm2e *em2e)
 {
-  if ( !a1 )
+  if ( !em2e )
     return 0;
-  cEm::cEm(a1);
-  a1->__vftable = &cEm2e::`vftable';
-  return a1;
+  cEm::cEm(em2e);
+  em2e->__vftable = &cEm2e::`vftable';
+  return em2e;
 }
 
 //======================================================================
@@ -715,14 +722,14 @@ cEm2e *__stdcall cEm2e::cEm2e_0(cEm2e *a1)
 // 1.1.0 FO: 0x000E6780 | RVA: 0x000E7380 | VA: 0x004E7380 | code: same
 // address taken by: prologEm2e
 //======================================================================
-cEm *__cdecl Em2eInit(cEm2e *a1)
+cEm *Em2eInit(cEm2e *em2e)
 {
-  cEm *result; // eax
+  cEm *result;
 
-  if ( a1 )
+  if ( em2e )
   {
-    result = cEm::cEm(a1);
-    a1->__vftable = &cEm2e::`vftable';
+    result = cEm::cEm(em2e);
+    em2e->__vftable = &cEm2e::`vftable';
   }
   return result;
 }
@@ -749,6 +756,4 @@ void dynInit_flt_850208_plusPi_6FC2B0()
 {
   flt_850208 = flt_7F63E0 + 3.141592741012573;
 }
-// 7F63E0: using guessed type float flt_7F63E0;
-// 850208: using guessed type float flt_850208;
 

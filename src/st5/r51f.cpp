@@ -15,30 +15,30 @@ int dword_81EFD8[6] = { 15, 9, 8, 9, 26, 21 }; // weak | EXE VA 0x00C1B770 (1.1.
 // name: GUESS (was unnamed in the original listing)
 // called by: MovieBrowser::move, MovieBrowser::room_init, MovieBrowser_handleListInput_3CB990, MovieBrowser_handleSelectInput_3CBBC0
 //======================================================================
-ID_UNIT *__cdecl MovieBrowser_updateListUI_3CB110(MovieBrowser *a1, char a2)
+ID_UNIT *MovieBrowser_updateListUI_3CB110(MovieBrowser *movieBrowser, char a2)
 {
-  bool v2; // zf
-  ID_UNIT *v3; // eax
-  ID_UNIT *v4; // eax
-  ID_UNIT *v5; // edi
-  ID_UNIT *v6; // ebx
-  int i; // esi
-  ID_UNIT *v8; // eax
-  uint8_t col0_A_EF; // dl
-  int j; // esi
-  ID_UNIT *v11; // eax
-  int k; // esi
-  ID_UNIT *result; // eax
-  int v14; // [esp+0h] [ebp-1Ch]
-  __int16 v15; // [esp+4h] [ebp-18h]
-  char v16; // [esp+6h] [ebp-16h]
-  int v17; // [esp+8h] [ebp-14h]
-  __int16 v18; // [esp+Ch] [ebp-10h]
-  char v19; // [esp+Eh] [ebp-Eh]
-  int v20; // [esp+10h] [ebp-Ch]
-  __int16 v21; // [esp+14h] [ebp-8h]
+  bool flag;
+  ID_UNIT *unit;
+  ID_UNIT *unit2;
+  ID_UNIT *unit3;
+  ID_UNIT *unit4;
+  int i;
+  ID_UNIT *unit5;
+  uint8_t col0_A;
+  int j;
+  ID_UNIT *unit6;
+  int k;
+  ID_UNIT *result;
+  int v14;
+  int16_t v15;
+  char v16;
+  int v17;
+  int16_t v18;
+  char v19;
+  int v20;
+  int16_t v21;
 
-  v2 = (pSys->flags_EXTRA_4[0] & EXT_GET_TOMPSON) == 0;
+  flag = (pSys->flags_EXTRA_4[0] & EXT_GET_TOMPSON) == 0;
   v17 = 0xF0E0D0C;
   v18 = 0x1110;
   v19 = 5;
@@ -47,49 +47,49 @@ ID_UNIT *__cdecl MovieBrowser_updateListUI_3CB110(MovieBrowser *a1, char a2)
   v14 = 0x26252423;
   v15 = 0x2827;
   v16 = 6;
-  if ( v2 )
+  if ( flag )
   {
-    v3 = IDSystem::unitPtr(&IdSys, 0x11u, IDC_EVENT);
-    v3->be_flag_0 &= ~8u;
+    unit = IDSystem::unitPtr(&IdSys, 0x11u, IDC_EVENT);
+    unit->be_flag_0 &= ~8u;
   }
   else
   {
-    v4 = IDSystem::unitPtr(&IdSys, 0x11u, IDC_EVENT);
-    v4->be_flag_0 |= 8u;
+    unit2 = IDSystem::unitPtr(&IdSys, 0x11u, IDC_EVENT);
+    unit2->be_flag_0 |= 8u;
   }
-  v5 = IDSystem::unitPtr(&IdSys, 0x12u, IDC_EVENT);
-  v6 = IDSystem::unitPtr(&IdSys, 0x13u, IDC_EVENT);
+  unit3 = IDSystem::unitPtr(&IdSys, 0x12u, IDC_EVENT);
+  unit4 = IDSystem::unitPtr(&IdSys, 0x13u, IDC_EVENT);
   for ( i = 0; i < 7; ++i )
   {
-    v8 = IDSystem::unitPtr(&IdSys, *((_BYTE *)&v17 + i), IDC_EVENT);
-    if ( a1->field_8 == i )
+    unit5 = IDSystem::unitPtr(&IdSys, *((uint8_t *)&v17 + i), IDC_EVENT);
+    if ( movieBrowser->field_8 == i )
     {
-      v8->col0_R_EC = v6->col0_R_EC;
-      v8->col0_G_ED = v6->col0_G_ED;
-      v8->col0_B_EE = v6->col0_B_EE;
-      col0_A_EF = v6->col0_A_EF;
+      unit5->col0_R_EC = unit4->col0_R_EC;
+      unit5->col0_G_ED = unit4->col0_G_ED;
+      unit5->col0_B_EE = unit4->col0_B_EE;
+      col0_A = unit4->col0_A_EF;
     }
     else
     {
-      v8->col0_R_EC = v5->col0_R_EC;
-      v8->col0_G_ED = v5->col0_G_ED;
-      v8->col0_B_EE = v5->col0_B_EE;
-      col0_A_EF = v5->col0_A_EF;
+      unit5->col0_R_EC = unit3->col0_R_EC;
+      unit5->col0_G_ED = unit3->col0_G_ED;
+      unit5->col0_B_EE = unit3->col0_B_EE;
+      col0_A = unit3->col0_A_EF;
     }
-    v8->col0_A_EF = col0_A_EF;
+    unit5->col0_A_EF = col0_A;
   }
   for ( j = 0; j < 7; ++j )
   {
-    v11 = IDSystem::unitPtr(&IdSys, *((_BYTE *)&v14 + j), IDC_EVENT);
-    if ( a2 && a1->field_8 == j )
-      v11->be_flag_0 |= 8u;
+    unit6 = IDSystem::unitPtr(&IdSys, *((uint8_t *)&v14 + j), IDC_EVENT);
+    if ( a2 && movieBrowser->field_8 == j )
+      unit6->be_flag_0 |= 8u;
     else
-      v11->be_flag_0 &= ~8u;
+      unit6->be_flag_0 &= ~8u;
   }
   for ( k = 0; k < 6; ++k )
   {
-    result = IDSystem::unitPtr(&IdSys, *((_BYTE *)&v20 + k), IDC_EVENT);
-    if ( a1->field_8 == k )
+    result = IDSystem::unitPtr(&IdSys, *((uint8_t *)&v20 + k), IDC_EVENT);
+    if ( movieBrowser->field_8 == k )
       result->be_flag_0 |= 8u;
     else
       result->be_flag_0 &= ~8u;
@@ -103,23 +103,24 @@ ID_UNIT *__cdecl MovieBrowser_updateListUI_3CB110(MovieBrowser *a1, char a2)
 // 1.1.0 FO: 0x003CB850 | RVA: 0x003CC450 | VA: 0x007CC450 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: MovieBrowser::move, MovieBrowser_handleListInput_3CB990, MovieBrowser_handleSelectInput_3CBBC0
+// call: ID_UNIT *__usercall MovieBrowser_updateCursorUI_3CB300@<eax>(MovieBrowser *a1@<edi>, char a2)
 //======================================================================
-ID_UNIT *__usercall MovieBrowser_updateCursorUI_3CB300@<eax>(MovieBrowser *a1@<edi>, char a2)
+ID_UNIT *MovieBrowser_updateCursorUI_3CB300(MovieBrowser *movieBrowser, char a2)
 {
-  ID_UNIT *result; // eax
-  ID_UNIT *v3; // esi
-  ID_UNIT *v4; // eax
+  ID_UNIT *result;
+  ID_UNIT *unit;
+  ID_UNIT *unit2;
 
   result = IDSystem::unitPtr(&IdSys, 7u, IDC_EVENT);
-  v3 = result;
+  unit = result;
   if ( a2 )
   {
-    v4 = IDSystem::unitPtr(&IdSys, byte_81EF94[3 * (a1->field_14 - a1->field_18) + a1->field_10], IDC_EVENT);
-    v3->pos0_94.x = v4->pos0_94.x;
-    v3->pos0_94.y = v4->pos0_94.y;
-    result = (ID_UNIT *)LODWORD(v4->pos0_94.z);
-    v3->be_flag_0 |= 8u;
-    LODWORD(v3->pos0_94.z) = result;
+    unit2 = IDSystem::unitPtr(&IdSys, byte_81EF94[3 * (movieBrowser->field_14 - movieBrowser->field_18) + movieBrowser->field_10], IDC_EVENT);
+    unit->pos0_94.x = unit2->pos0_94.x;
+    unit->pos0_94.y = unit2->pos0_94.y;
+    result = (ID_UNIT *)LODWORD(unit2->pos0_94.z);
+    unit->be_flag_0 |= 8u;
+    LODWORD(unit->pos0_94.z) = result;
   }
   else
   {
@@ -137,14 +138,14 @@ ID_UNIT *__usercall MovieBrowser_updateCursorUI_3CB300@<eax>(MovieBrowser *a1@<e
 //======================================================================
 void MovieBrowser_resetAnimations_3CB390()
 {
-  int i; // edi
-  ID_UNIT *v1; // esi
+  int i;
+  ID_UNIT *unit;
 
   for ( i = 0; i < 9; ++i )
   {
-    v1 = IDSystem::unitPtr(&IdSys, byte_81EF94[i], IDC_EVENT);
-    IDSystem::setTime(&IdSys, v1, 0);
-    v1->rev_flag_8A &= 0xF0u;
+    unit = IDSystem::unitPtr(&IdSys, byte_81EF94[i], IDC_EVENT);
+    IDSystem::setTime(&IdSys, unit, 0);
+    unit->rev_flag_8A &= 0xF0u;
   }
 }
 
@@ -154,59 +155,60 @@ void MovieBrowser_resetAnimations_3CB390()
 // 1.1.0 FO: 0x003CB930 | RVA: 0x003CC530 | VA: 0x007CC530 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: MovieBrowser::init, MovieBrowser::move, MovieBrowser::room_init, MovieBrowser_handleListInput_3CB990, MovieBrowser_handleSelectInput_3CBBC0
+// call: void __usercall MovieBrowser_initListUI_3CB3E0(MovieBrowser *a1@<edi>, char a2, char a3, char a4)
 //======================================================================
-void __usercall MovieBrowser_initListUI_3CB3E0(MovieBrowser *a1@<edi>, char a2, char a3, char a4)
+void MovieBrowser_initListUI_3CB3E0(MovieBrowser *movieBrowser, char a2, char a3, char a4)
 {
-  uint32_t v4; // ecx
-  int v5; // ebx
-  char *i; // eax
-  ID_UNIT *v7; // esi
-  ID_UNIT *v8; // esi
-  ID_UNIT *v9; // ebx
-  ID_UNIT *v10; // eax
-  uint32_t v11; // ecx
-  double y; // st7
-  double v13; // st5
-  ID_UNIT *v14; // [esp+8h] [ebp-18h]
-  ID_UNIT *v15; // [esp+Ch] [ebp-14h]
-  uint32_t v16; // [esp+14h] [ebp-Ch]
-  int v17; // [esp+1Ch] [ebp-4h]
-  float v18; // [esp+30h] [ebp+10h]
-  float v19; // [esp+30h] [ebp+10h]
+  uint32_t v4;
+  int v5;
+  char *i;
+  ID_UNIT *unit;
+  ID_UNIT *unit2;
+  ID_UNIT *unit3;
+  ID_UNIT *unit4;
+  uint32_t v11;
+  double y;
+  double pos0_y;
+  ID_UNIT *unit5;
+  ID_UNIT *unit6;
+  uint32_t v16;
+  int v17;
+  float v18;
+  float v19;
 
-  v4 = a1->field_18;
+  v4 = movieBrowser->field_18;
   v17 = 3 * v4;
-  v16 = a1->field_10 + 3 * (a1->field_14 - v4);
-  v15 = IDSystem::unitPtr(&IdSys, byte_81EFA0[a1->field_8], IDC_EVENT);
-  v14 = IDSystem::unitPtr(&IdSys, byte_81EFA6, IDC_EVENT);
+  v16 = movieBrowser->field_10 + 3 * (movieBrowser->field_14 - v4);
+  unit6 = IDSystem::unitPtr(&IdSys, byte_81EFA0[movieBrowser->field_8], IDC_EVENT);
+  unit5 = IDSystem::unitPtr(&IdSys, byte_81EFA6, IDC_EVENT);
   v5 = 0;
   for ( i = &byte_81EF94[-v17]; ; i = &byte_81EF94[-v17] )
   {
-    v7 = IDSystem::unitPtr(&IdSys, i[v5 + v17], IDC_EVENT);
+    unit = IDSystem::unitPtr(&IdSys, i[v5 + v17], IDC_EVENT);
     if ( a3 )
     {
-      if ( v5 == v16 && a2 && (signed int)a1->MovieNum < dword_81EFF0[a1->field_8] )
+      if ( v5 == v16 && a2 && (int)movieBrowser->MovieNum < dword_81EFF0[movieBrowser->field_8] )
       {
-        IDSystem::setTime(&IdSys, v7, 0);
-        v7->rev_flag_8A &= 0xF0u;
+        IDSystem::setTime(&IdSys, unit, 0);
+        unit->rev_flag_8A &= 0xF0u;
       }
       else
       {
-        v7->rev_flag_8A |= 0xFu;
+        unit->rev_flag_8A |= 0xFu;
       }
     }
-    v7->tex_flag_8B |= 2u;
+    unit->tex_flag_8B |= 2u;
     if ( a4 )
     {
-      if ( v5 + v17 >= dword_81EFD8[a1->field_8] )
+      if ( v5 + v17 >= dword_81EFD8[movieBrowser->field_8] )
       {
-        v7->texNo_7A = 0;
-        v7->texId_78 = v14->texId_78;
+        unit->texNo_7A = 0;
+        unit->texId_78 = unit5->texId_78;
       }
       else
       {
-        v7->texNo_7A = v5 + v17;
-        v7->texId_78 = v15->texId_78;
+        unit->texNo_7A = v5 + v17;
+        unit->texId_78 = unit6->texId_78;
       }
     }
     if ( ++v5 >= 9 )
@@ -214,30 +216,26 @@ void __usercall MovieBrowser_initListUI_3CB3E0(MovieBrowser *a1@<edi>, char a2, 
   }
   if ( a4 )
   {
-    v8 = IDSystem::unitPtr(&IdSys, 2u, IDC_EVENT);
-    v9 = IDSystem::unitPtr(&IdSys, 3u, IDC_EVENT);
-    v10 = IDSystem::unitPtr(&IdSys, 4u, IDC_EVENT);
-    v11 = a1->field_8;
+    unit2 = IDSystem::unitPtr(&IdSys, 2u, IDC_EVENT);
+    unit3 = IDSystem::unitPtr(&IdSys, 3u, IDC_EVENT);
+    unit4 = IDSystem::unitPtr(&IdSys, 4u, IDC_EVENT);
+    v11 = movieBrowser->field_8;
     if ( dword_81EFA8[v11] <= 3 )
     {
-      v8->be_flag_0 &= ~8u;
+      unit2->be_flag_0 &= ~8u;
     }
     else
     {
       v18 = 3.0 / (double)dword_81EFA8[v11];
-      v8->size0_H_E0 = v18 * (v9->pos0_94.y - v10->pos0_94.y);
-      y = v9->pos0_94.y;
-      v19 = (double)(int)a1->field_18 / (double)dword_81EFA8[a1->field_8];
-      v13 = y - v10->pos0_94.y;
-      v8->be_flag_0 |= 8u;
-      v8->pos0_94.y = y - v19 * v13;
+      unit2->size0_H_E0 = v18 * (unit3->pos0_94.y - unit4->pos0_94.y);
+      y = unit3->pos0_94.y;
+      v19 = (double)(int)movieBrowser->field_18 / (double)dword_81EFA8[movieBrowser->field_8];
+      pos0_y = y - unit4->pos0_94.y;
+      unit2->be_flag_0 |= 8u;
+      unit2->pos0_94.y = y - v19 * pos0_y;
     }
   }
 }
-// 81EFA6: using guessed type char byte_81EFA6;
-// 81EFA8: using guessed type int dword_81EFA8[6];
-// 81EFD8: using guessed type int dword_81EFD8[6];
-// 81EFF0: using guessed type int dword_81EFF0[7];
 
 //======================================================================
 // noxref_3CC750
@@ -245,22 +243,22 @@ void __usercall MovieBrowser_initListUI_3CB3E0(MovieBrowser *a1@<edi>, char a2, 
 // 1.1.0 FO: 0x003CBB50 | RVA: 0x003CC750 | VA: 0x007CC750 | code: same
 // called by: nobody found
 //======================================================================
-ID_UNIT *__cdecl noxref_3CC750(char a1)
+ID_UNIT *noxref_3CC750(char a1)
 {
-  ID_UNIT *v1; // esi
-  ID_UNIT *result; // eax
+  ID_UNIT *unit;
+  ID_UNIT *result;
 
-  v1 = IDSystem::unitPtr(&IdSys, 0, IDC_EVENT);
+  unit = IDSystem::unitPtr(&IdSys, 0, IDC_EVENT);
   result = IDSystem::unitPtr(&IdSys, 1u, IDC_EVENT);
   if ( a1 )
   {
-    v1->rev_flag_8A &= 0xF0u;
+    unit->rev_flag_8A &= 0xF0u;
     result->rev_flag_8A &= 0xF0u;
     return (ID_UNIT *)SndCall(0, 0x1Bu, 0, 0, 0, 0);
   }
   else
   {
-    v1->rev_flag_8A |= 0xFu;
+    unit->rev_flag_8A |= 0xFu;
     result->rev_flag_8A |= 0xFu;
   }
   return result;
@@ -275,12 +273,12 @@ ID_UNIT *__cdecl noxref_3CC750(char a1)
 //======================================================================
 bool MovieBrowser_isAnimDone_3CB680()
 {
-  ID_UNIT *v0; // esi
-  ID_UNIT *v1; // eax
+  ID_UNIT *unit;
+  ID_UNIT *unit2;
 
-  v0 = IDSystem::unitPtr(&IdSys, 0, IDC_EVENT);
-  v1 = IDSystem::unitPtr(&IdSys, 1u, IDC_EVENT);
-  return (v0->anima_state_91 & 1) != 0 && (v1->anima_state_91 & 1) != 0;
+  unit = IDSystem::unitPtr(&IdSys, 0, IDC_EVENT);
+  unit2 = IDSystem::unitPtr(&IdSys, 1u, IDC_EVENT);
+  return (unit->anima_state_91 & 1) != 0 && (unit2->anima_state_91 & 1) != 0;
 }
 
 //======================================================================
@@ -288,8 +286,9 @@ bool MovieBrowser_isAnimDone_3CB680()
 // FO: 0x003CAAD0 | RVA: 0x003CB6D0 | VA: 0x007CB6D0 | address: VERIFIED
 // 1.1.0 FO: 0x003CBC20 | RVA: 0x003CC820 | VA: 0x007CC820 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void *__thiscall THIS_PTR_ADDR_3CC820(void *this)
+void *THIS_PTR_ADDR_3CC820(void *this)
 {
   return this;
 }
@@ -300,10 +299,10 @@ void *__thiscall THIS_PTR_ADDR_3CC820(void *this)
 // 1.1.0 FO: 0x003CCAE0 | RVA: 0x003CD6E0 | VA: 0x007CD6E0 | code: same
 // address taken by: prologSt5
 //======================================================================
-void __cdecl R51fInit()
+void R51fInit()
 {
-  MovieBrowser *v0; // eax
-  AdasReport *v1; // eax
+  MovieBrowser *movieBrowser;
+  AdasReport *adasReport;
 
   if ( pG->glunk_field_15 )
   {
@@ -318,16 +317,16 @@ void __cdecl R51fInit()
   g_R51f_work = (R51F_WORK_mb *)mem_calloc(0x18u, 0, 0, 1, 0xDu);
   if ( (pG->Flags_SYSTEM_0_54 & SYS_INVISIBLE) != 0 )
   {
-    v0 = (MovieBrowser *)operator new(0x20u);
-    g_R51f_work->MovieBrowser_10 = v0;
-    MovieBrowser::read(v0);
+    movieBrowser = (MovieBrowser *)operator new(0x20u);
+    g_R51f_work->MovieBrowser_10 = movieBrowser;
+    MovieBrowser::read(movieBrowser);
     MovieBrowser::room_init(g_R51f_work->MovieBrowser_10);
   }
   if ( (pG->Flags_SYSTEM_0_54 & SYS_SCREEN_SHOT) != 0 )
   {
-    v1 = (AdasReport *)operator new(0x34u);
-    g_R51f_work->AdasReport_14 = v1;
-    AdasReport::read(v1);
+    adasReport = (AdasReport *)operator new(0x34u);
+    g_R51f_work->AdasReport_14 = adasReport;
+    AdasReport::read(adasReport);
     AdasReport::room_init(g_R51f_work->AdasReport_14, 0);
   }
   SceExec(0x14u, R51f_movieBrowserAndReportTask_3CC240, 0, 0, SCE_PRIO_2, 0);

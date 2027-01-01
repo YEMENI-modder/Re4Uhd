@@ -1060,7 +1060,7 @@ IMAGE_PACK_mb,unk_A,0xA,uint8_t,1,GUESS,type not seen
 IMAGE_PACK_mb,field_B,0xB,uint8_t,1,GUESS,type not seen
 ITEM_COMBINATION,item0_id_0,0x0,uint16_t,2,GUESS,type not seen
 ITEM_COMBINATION,item1_id_2,0x2,uint16_t,2,GUESS,type not seen
-ITEM_COMBINATION,result_item_id_4,0x4,uint32_t,4,GUESS,type not seen
+ITEM_COMBINATION,result_item_id_4,0x4,uint16_t,2,VERIFIED,
 ITEM_EXAMINE_INFO,item_id_0,0x0,uint32_t,4,GUESS,type not seen
 ITEM_EXAMINE_INFO,ang_x_4,0x4,float,4,LIKELY,
 ITEM_EXAMINE_INFO,ang_y_8,0x8,float,4,LIKELY,
@@ -4305,7 +4305,7 @@ WEAPON_INFO,weapon_no_3,0x3,uint8_t,1,LIKELY,
 WEAPON_INFO,weapon_type_4,0x4,uint16_t,2,GUESS,type not seen
 WEAPON_INFO,bullet_id_6,0x6,uint16_t,2,GUESS,type not seen
 WEAPON_LEVEL,id_0,0x0,uint16_t,2,GUESS,type not seen
-WEAPON_LEVEL,level_2,0x2,uint16_t,2,GUESS,type not seen
+WEAPON_LEVEL,level_2,0x2,uint8_t[4],4,VERIFIED,"highest level: power, speed, reload, capacity"
 WEIGHT,num_3,0x3,uint8_t,1,VERIFIED,"used as int, no room for it"
 WEIGHT,wht_4,0x4,uint8_t,1,LIKELY,
 WEIGHT,unk_B,0xB,uint8_t,1,MACHINE,no name in the listing

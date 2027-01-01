@@ -19,10 +19,10 @@ float flt_87C1B0; // weak | EXE VA 0x00C78930 (1.1.0: 0x00C7C1B0) VERIFIED
 //======================================================================
 uint32_t R330EventS00End()
 {
-  cEm *v1; // [esp+0h] [ebp-1Ch] BYREF
-  cEm *ppEm; // [esp+4h] [ebp-18h] BYREF
-  cEmWindow *v3; // [esp+8h] [ebp-14h] BYREF
-  Vec newPos; // [esp+Ch] [ebp-10h] BYREF
+  cEm *em;
+  cEm *ppEm;
+  cEmWindow *emWindow;
+  Vec newPos;
 
   if ( getRoomEtcBarred(0xAu, (cEmBarred **)&ppEm, 1) )
   {
@@ -30,11 +30,11 @@ uint32_t R330EventS00End()
     cEmBarred::setLockMode((cEmBarred *)ppEm, 0);
     cEmBarred::setClosed((cEmBarred *)ppEm);
   }
-  if ( getRoomEtcBarred(0xBu, (cEmBarred **)&v1, 1) )
+  if ( getRoomEtcBarred(0xBu, (cEmBarred **)&em, 1) )
   {
-    v1->setNoSuspend(v1, 1);
-    cEmBarred::setLockMode((cEmBarred *)v1, 0);
-    cEmBarred::setClosed((cEmBarred *)v1);
+    em->setNoSuspend(em, 1);
+    cEmBarred::setLockMode((cEmBarred *)em, 0);
+    cEmBarred::setClosed((cEmBarred *)em);
   }
   pPL->endEvent(pPL, 0);
   pPL->setNoSuspend(pPL, 0);
@@ -43,24 +43,24 @@ uint32_t R330EventS00End()
     pSUB->endEvent(pSUB, 0);
     pSUB->setNoSuspend(pSUB, 0);
   }
-  if ( getRoomEtcWindow(1u, &v3, 1) )
-    cEmWindow::SetEnableDamage(v3, 1);
-  if ( getRoomEtcWindow(2u, &v3, 1) )
-    cEmWindow::SetEnableDamage(v3, 1);
-  if ( getRoomEtcWindow(3u, &v3, 1) )
-    cEmWindow::SetEnableDamage(v3, 1);
-  if ( getRoomEtcWindow(4u, &v3, 1) )
-    cEmWindow::SetEnableDamage(v3, 1);
-  if ( getRoomEtcWindow(5u, &v3, 1) )
-    cEmWindow::SetEnableDamage(v3, 1);
-  if ( getRoomEtcWindow(6u, &v3, 1) )
-    cEmWindow::SetEnableDamage(v3, 1);
-  if ( getRoomEtcWindow(7u, &v3, 1) )
-    cEmWindow::SetEnableDamage(v3, 1);
-  if ( getRoomEtcWindow(8u, &v3, 1) )
-    cEmWindow::SetEnableDamage(v3, 1);
-  if ( getRoomEtcWindow(9u, &v3, 1) )
-    cEmWindow::SetEnableDamage(v3, 1);
+  if ( getRoomEtcWindow(1u, &emWindow, 1) )
+    cEmWindow::SetEnableDamage(emWindow, 1);
+  if ( getRoomEtcWindow(2u, &emWindow, 1) )
+    cEmWindow::SetEnableDamage(emWindow, 1);
+  if ( getRoomEtcWindow(3u, &emWindow, 1) )
+    cEmWindow::SetEnableDamage(emWindow, 1);
+  if ( getRoomEtcWindow(4u, &emWindow, 1) )
+    cEmWindow::SetEnableDamage(emWindow, 1);
+  if ( getRoomEtcWindow(5u, &emWindow, 1) )
+    cEmWindow::SetEnableDamage(emWindow, 1);
+  if ( getRoomEtcWindow(6u, &emWindow, 1) )
+    cEmWindow::SetEnableDamage(emWindow, 1);
+  if ( getRoomEtcWindow(7u, &emWindow, 1) )
+    cEmWindow::SetEnableDamage(emWindow, 1);
+  if ( getRoomEtcWindow(8u, &emWindow, 1) )
+    cEmWindow::SetEnableDamage(emWindow, 1);
+  if ( getRoomEtcWindow(9u, &emWindow, 1) )
+    cEmWindow::SetEnableDamage(emWindow, 1);
   newPos.x = 7806.0;
   newPos.y = -4649.0;
   newPos.z = 7377.0;
@@ -82,25 +82,26 @@ uint32_t R330EventS00End()
 // 1.1.0 FO: 0x003F4ED0 | RVA: 0x003F5AD0 | VA: 0x007F5AD0 | code: same
 // GameCube name: EvtTexRenderCamTrans
 // called by: Evt_R330S00_Func
+// call: void __usercall r330_EvtTexRenderCamTrans(Event *a1@<esi>, int a2)
 //======================================================================
-void __usercall r330_EvtTexRenderCamTrans(Event *a1@<esi>, int a2)
+void r330_EvtTexRenderCamTrans(Event *pEvt, int a2)
 {
-  bool Bin; // al
-  bool v3; // al
-  cModel *pMod; // [esp+0h] [ebp-8h] BYREF
-  uint32_t *pDat; // [esp+4h] [ebp-4h] BYREF
+  bool Bin;
+  bool bin;
+  cModel *pMod;
+  uint32_t *pDat;
 
-  if ( Event::GetMod(a1, (uint32_t *)&pMod, "evm9900", 0, 0) )
+  if ( Event::GetMod(pEvt, (uint32_t *)&pMod, "evm9900", 0, 0) )
   {
     TexRenderModAddOt(0, pMod);
     TexRenderModAddOt(1u, pMod);
   }
-  if ( Event::GetMod(a1, (uint32_t *)&pMod, "evm9700", 0, 0) )
+  if ( Event::GetMod(pEvt, (uint32_t *)&pMod, "evm9700", 0, 0) )
   {
     TexRenderModAddOt(0, pMod);
     TexRenderModAddOt(1u, pMod);
   }
-  if ( Event::GetMod(a1, (uint32_t *)&pMod, "evm9800", 0, 0) )
+  if ( Event::GetMod(pEvt, (uint32_t *)&pMod, "evm9800", 0, 0) )
   {
     TexRenderModAddOt(0, pMod);
     TexRenderModAddOt(1u, pMod);
@@ -111,7 +112,7 @@ void __usercall r330_EvtTexRenderCamTrans(Event *a1@<esi>, int a2)
       Bin = EventMgr::GetBin(&EvtMgr, (uint32_t *)&pDat, "event/r330/s00/cam/etc_s00_006.fcv", 0);
       goto LABEL_9;
     case 8:
-      v3 = EventMgr::GetBin(&EvtMgr, (uint32_t *)&pDat, "event/r330/s00/cam/etc_s00_008.fcv", 0);
+      bin = EventMgr::GetBin(&EvtMgr, (uint32_t *)&pDat, "event/r330/s00/cam/etc_s00_008.fcv", 0);
       goto LABEL_16;
     case 0xB:
       if ( EventMgr::GetBin(&EvtMgr, (uint32_t *)&pDat, "event/r330/s00/cam/etc_s00_011.fcv", 0) )
@@ -124,13 +125,13 @@ LABEL_9:
         goto LABEL_17;
       return;
     case 0x17:
-      v3 = EventMgr::GetBin(&EvtMgr, (uint32_t *)&pDat, "event/r330/s00/cam/etc_s00_023.fcv", 0);
+      bin = EventMgr::GetBin(&EvtMgr, (uint32_t *)&pDat, "event/r330/s00/cam/etc_s00_023.fcv", 0);
 LABEL_16:
-      if ( v3 )
+      if ( bin )
       {
 LABEL_17:
-        TexRenderCamAddOt(0, &g_R330_work->EvtCamStruct_108, a1, pDat);
-        TexRenderCamAddOt(1u, &g_R330_work->EvtCamStruct_48C, a1, pDat);
+        TexRenderCamAddOt(0, &g_R330_work->EvtCamStruct_108, pEvt, pDat);
+        TexRenderCamAddOt(1u, &g_R330_work->EvtCamStruct_48C, pEvt, pDat);
       }
       break;
     default:
@@ -143,11 +144,12 @@ LABEL_17:
 // FO: 0x003F3FA0 | RVA: 0x003F4BA0 | VA: 0x007F4BA0 | address: VERIFIED
 // 1.1.0 FO: 0x003F5140 | RVA: 0x003F5D40 | VA: 0x007F5D40 | code: same
 // called by: Evt_R330S00_Func, Evt_R330S00_Func_R352
+// call: __thiscall
 //======================================================================
-void __thiscall idR330::init(_DWORD *this, int a2)
+void idR330::init(uint32_t *this, int a2)
 {
-  uint32_t *pRoom_40; // ecx
-  uint32_t v4; // edx
+  uint32_t *pRoom;
+  uint32_t v4;
 
   *this = a2;
   IdTexRelease((TEX_OWNER)4);
@@ -156,18 +158,18 @@ void __thiscall idR330::init(_DWORD *this, int a2)
   switch ( *this )
   {
     case 0:
-      pRoom_40 = pG->pRoom_40;
-      v4 = pRoom_40[0x22];
+      pRoom = pG->pRoom_40;
+      v4 = pRoom[0x22];
       goto LABEL_7;
     case 1:
-      pRoom_40 = pG->pRoom_40;
-      v4 = pRoom_40[0x20];
+      pRoom = pG->pRoom_40;
+      v4 = pRoom[0x20];
       goto LABEL_7;
     case 2:
-      pRoom_40 = pG->pRoom_40;
-      v4 = pRoom_40[0x21];
+      pRoom = pG->pRoom_40;
+      v4 = pRoom[0x21];
 LABEL_7:
-      IDSystem::set(&IdSys, (ID_FILE_HEADER *)((char *)pRoom_40 + v4), 0xFFu, IDC_EVENT, 0xCu, 6u, 0);
+      IDSystem::set(&IdSys, (ID_FILE_HEADER *)((char *)pRoom + v4), 0xFFu, IDC_EVENT, 0xCu, 6u, 0);
       break;
   }
   *(this + 1) = 0;
@@ -178,36 +180,37 @@ LABEL_7:
 // FO: 0x003F4060 | RVA: 0x003F4C60 | VA: 0x007F4C60 | address: VERIFIED
 // 1.1.0 FO: 0x003F5200 | RVA: 0x003F5E00 | VA: 0x007F5E00 | code: same
 // called by: Evt_R330S00_Func, Evt_R330S00_Func_R352
+// call: __thiscall
 //======================================================================
-ID_UNIT *__thiscall idR330::move(unsigned int *this)
+ID_UNIT *idR330::move(uint32_t *this)
 {
-  int v2; // esi
-  ID_UNIT *v3; // eax
-  unsigned int v4; // edx
-  int v5; // esi
-  int v6; // edi
-  ID_UNIT *v7; // eax
-  ID_UNIT *v8; // eax
-  int v9; // ecx
-  int v10; // esi
-  int i; // ebx
-  ID_UNIT *v12; // eax
-  uint8_t v13; // cl
-  ID_UNIT *v14; // eax
-  int j; // ebx
-  ID_UNIT *v16; // eax
-  uint8_t v17; // cl
-  ID_UNIT *result; // eax
-  unsigned int v19; // [esp+10h] [ebp-20h]
-  int v20; // [esp+14h] [ebp-1Ch]
-  float v21; // [esp+14h] [ebp-1Ch]
-  float markNo; // [esp+18h] [ebp-18h]
-  float markNoa; // [esp+18h] [ebp-18h]
-  char v24; // [esp+1Fh] [ebp-11h]
-  char v25; // [esp+1Fh] [ebp-11h]
-  int v26; // [esp+20h] [ebp-10h]
-  int v27; // [esp+24h] [ebp-Ch]
-  int v28; // [esp+28h] [ebp-8h]
+  int v2;
+  ID_UNIT *unit;
+  uint32_t v4;
+  int v5;
+  int v6;
+  ID_UNIT *unit2;
+  ID_UNIT *unit3;
+  int v9;
+  int v10;
+  int i;
+  ID_UNIT *unit4;
+  uint8_t v13;
+  ID_UNIT *unit5;
+  int j;
+  ID_UNIT *unit6;
+  uint8_t v17;
+  ID_UNIT *result;
+  uint32_t v19;
+  int v20;
+  float v21;
+  float markNo;
+  float markNoa;
+  char v24;
+  char v25;
+  int v26;
+  int v27;
+  int v28;
 
   ++*(this + 1);
   v2 = 0;
@@ -216,38 +219,38 @@ ID_UNIT *__thiscall idR330::move(unsigned int *this)
     switch ( v2 )
     {
       case 0:
-        v3 = IDSystem::unitPtr(&IdSys, 9u, IDC_EVENT);
+        unit = IDSystem::unitPtr(&IdSys, 9u, IDC_EVENT);
         break;
       case 1:
-        v3 = IDSystem::unitPtr(&IdSys, 0x10u, IDC_EVENT);
+        unit = IDSystem::unitPtr(&IdSys, 0x10u, IDC_EVENT);
         break;
       case 2:
-        v3 = IDSystem::unitPtr(&IdSys, 0x11u, IDC_EVENT);
+        unit = IDSystem::unitPtr(&IdSys, 0x11u, IDC_EVENT);
         break;
       case 3:
-        v3 = IDSystem::unitPtr(&IdSys, 0x12u, IDC_EVENT);
+        unit = IDSystem::unitPtr(&IdSys, 0x12u, IDC_EVENT);
         break;
       default:
-        v3 = IDSystem::unitPtr(&IdSys, 0x13u, IDC_EVENT);
+        unit = IDSystem::unitPtr(&IdSys, 0x13u, IDC_EVENT);
         break;
     }
     v4 = *(this + 1) % word_81F8A0[v2];
     v20 = word_81F8A0[v2++];
     v21 = (double)v4 / (double)v20;
-    v3->v0_124 = v21;
-    v3->v1_128 = v21 + 1.0;
+    unit->v0_124 = v21;
+    unit->v1_128 = v21 + 1.0;
   }
   while ( v2 < 5 );
   if ( *this )
   {
     if ( *this == 1 )
     {
-      v7 = IDSystem::unitPtr(&IdSys, 0x14u, IDC_EVENT);
-      markNo = (double)(unsigned __int16)v7->size_time_80 * 0.015625;
-      v5 = (int)(Hermite_1CurveCalc_0(v7->pSizeCurve_138, markNo) * 100.0);
-      v8 = IDSystem::unitPtr(&IdSys, 0x15u, IDC_EVENT);
-      markNoa = (double)(unsigned __int16)v8->size_time_80 * 0.015625;
-      v6 = (int)(Hermite_1CurveCalc_0(v8->pSizeCurve_138, markNoa) * 100.0);
+      unit2 = IDSystem::unitPtr(&IdSys, 0x14u, IDC_EVENT);
+      markNo = (double)(uint16_t)unit2->size_time_80 * 0.015625;
+      v5 = (int)(Hermite_1CurveCalc_0(unit2->pSizeCurve_138, markNo) * 100.0);
+      unit3 = IDSystem::unitPtr(&IdSys, 0x15u, IDC_EVENT);
+      markNoa = (double)(uint16_t)unit3->size_time_80 * 0.015625;
+      v6 = (int)(Hermite_1CurveCalc_0(unit3->pSizeCurve_138, markNoa) * 100.0);
     }
     else if ( *this == 2 )
     {
@@ -274,41 +277,41 @@ ID_UNIT *__thiscall idR330::move(unsigned int *this)
   v24 = 0;
   for ( i = 2; i >= 0; --i )
   {
-    v12 = IDSystem::unitPtr(&IdSys, 3 - i, IDC_EVENT);
+    unit4 = IDSystem::unitPtr(&IdSys, 3 - i, IDC_EVENT);
     if ( v24 || *(&v26 + i) || !i )
     {
-      v13 = *((_BYTE *)&v26 + 4 * i);
-      v12->be_flag_0 |= 8u;
-      v12->tex_flag_8B |= 2u;
+      v13 = *((uint8_t *)&v26 + 4 * i);
+      unit4->be_flag_0 |= 8u;
+      unit4->tex_flag_8B |= 2u;
       v24 = 1;
-      v12->texNo_7A = v13;
+      unit4->texNo_7A = v13;
     }
     else
     {
-      v12->be_flag_0 &= ~8u;
+      unit4->be_flag_0 &= ~8u;
     }
   }
-  v14 = IDSystem::unitPtr(&IdSys, 4u, IDC_EVENT);
-  v14->tex_flag_8B |= 2u;
-  v14->texNo_7A = 0xA;
+  unit5 = IDSystem::unitPtr(&IdSys, 4u, IDC_EVENT);
+  unit5->tex_flag_8B |= 2u;
+  unit5->texNo_7A = 0xA;
   v27 = v6 / 0xA % 0xA;
   v26 = v6 % 0xA;
   v28 = v6 / 0xA / 0xA % 0xA;
   v25 = 0;
   for ( j = 2; j >= 0; --j )
   {
-    v16 = IDSystem::unitPtr(&IdSys, 7 - j, IDC_EVENT);
+    unit6 = IDSystem::unitPtr(&IdSys, 7 - j, IDC_EVENT);
     if ( v25 || *(&v26 + j) || !j )
     {
-      v17 = *((_BYTE *)&v26 + 4 * j);
-      v16->be_flag_0 |= 8u;
-      v16->tex_flag_8B |= 2u;
+      v17 = *((uint8_t *)&v26 + 4 * j);
+      unit6->be_flag_0 |= 8u;
+      unit6->tex_flag_8B |= 2u;
       v25 = 1;
-      v16->texNo_7A = v17;
+      unit6->texNo_7A = v17;
     }
     else
     {
-      v16->be_flag_0 &= ~8u;
+      unit6->be_flag_0 &= ~8u;
     }
   }
   result = IDSystem::unitPtr(&IdSys, 8u, IDC_EVENT);
@@ -316,7 +319,6 @@ ID_UNIT *__thiscall idR330::move(unsigned int *this)
   result->texNo_7A = 0xA;
   return result;
 }
-// 81F8A0: using guessed type __int16 word_81F8A0[8];
 
 //======================================================================
 // idR330::quit
@@ -339,11 +341,11 @@ void idR330::quit()
 //======================================================================
 void R330EventS00Main()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  int v1; // esi
-  uint8_t EmIdFromList; // al
-  cEm *v3; // [esp+0h] [ebp-8h] BYREF
-  cEm *ppEm; // [esp+4h] [ebp-4h] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  int v1;
+  uint8_t EmIdFromList;
+  cEm *em;
+  cEm *ppEm;
 
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x80000000) == 0 )
   {
@@ -355,8 +357,8 @@ void R330EventS00Main()
       SceAtSetEnable(3u, 0);
       if ( getRoomEtcBarred(0xAu, (cEmBarred **)&ppEm, 1) )
         cEmBarred::setLockMode((cEmBarred *)ppEm, 0);
-      if ( getRoomEtcBarred(0xBu, (cEmBarred **)&v3, 1) )
-        cEmBarred::setLockMode((cEmBarred *)v3, 0);
+      if ( getRoomEtcBarred(0xBu, (cEmBarred **)&em, 1) )
+        cEmBarred::setLockMode((cEmBarred *)em, 0);
       SceEventStart(0);
       SceSetEventCancel(1, R330EventS00End, 0, 0xFFFFFFFF, 1);
       pPL->beginEvent(pPL, 0);
@@ -376,8 +378,8 @@ void R330EventS00Main()
       while ( v1 );
       if ( getRoomEtcBarred(0xAu, (cEmBarred **)&ppEm, 1) )
         ppEm->setNoSuspend(ppEm, 0);
-      if ( getRoomEtcBarred(0xBu, (cEmBarred **)&v3, 1) )
-        v3->setNoSuspend(v3, 0);
+      if ( getRoomEtcBarred(0xBu, (cEmBarred **)&em, 1) )
+        em->setNoSuspend(em, 0);
       pPL->endEvent(pPL, 0);
       pPL->setNoSuspend(pPL, 0);
       if ( pSUB )
@@ -390,7 +392,7 @@ void R330EventS00Main()
       EmIdFromList = GetEmIdFromList(0xA0u);
       EventMgr::EvtReadExec(&EvtMgr, "event/evd/r330s00.evd", EmIdFromList, 0);
       SceSetEventCancel(0, 0, 0, 0xFFFFFFFF, 1);
-      R330EventS00End(v3);
+      R330EventS00End(em);
     }
     else
     {
@@ -413,42 +415,42 @@ void R330EventS00Main()
 // 1.1.0 FO: 0x003F58C0 | RVA: 0x003F64C0 | VA: 0x007F64C0 | code: same
 // address taken by: R330Init
 //======================================================================
-void __cdecl Evt_R330S00_Func(Event *pEvent)
+void Evt_R330S00_Func(Event *pEvent)
 {
-  uint32_t FuncType_F0; // eax
-  uint32_t v2; // eax
-  cSmdWork *WorkPtr; // edi
-  cObjScr *ObjPtr; // eax
-  cModel *v5; // esi
-  cSmdWork *v6; // edi
-  cObjScr *v7; // eax
-  cModel *v8; // esi
-  int NowCut_A0; // edi
-  int v10; // eax
-  cObjScr *v11; // eax
-  cObjScr *v12; // edi
-  cObjScr *v13; // eax
-  cObjScr *v14; // edi
-  cObjScr *v15; // eax
-  cObjScr *v16; // eax
-  cObjScr *v17; // eax
-  cObjScr *v18; // eax
-  cEm *v19; // [esp+Ch] [ebp-28h] BYREF
-  cModel *pMod; // [esp+10h] [ebp-24h] BYREF
-  cEm *ppEm; // [esp+14h] [ebp-20h] BYREF
-  Vec newAng; // [esp+18h] [ebp-1Ch] BYREF
-  Vec newPos; // [esp+24h] [ebp-10h] BYREF
+  uint32_t FuncType;
+  uint32_t v2;
+  cSmdWork *WorkPtr;
+  cObjScr *ObjPtr;
+  cModel *model;
+  cSmdWork *smdWork;
+  cObjScr *scrObj;
+  cModel *model2;
+  int NowCut;
+  int v10;
+  cObjScr *scrObj2;
+  cObjScr *pMod2;
+  cObjScr *scrObj3;
+  cObjScr *pMod3;
+  cObjScr *scrObj4;
+  cObjScr *scrObj5;
+  cObjScr *scrObj6;
+  cObjScr *scrObj7;
+  cEm *em;
+  cModel *pMod;
+  cEm *ppEm;
+  Vec newAng;
+  Vec newPos;
 
   newPos.x = 0.0;
-  FuncType_F0 = pEvent->FuncType_F0;
+  FuncType = pEvent->FuncType_F0;
   newPos.y = 0.0;
   newPos.z = 0.0;
   newAng.x = 0.0;
   newAng.y = 0.0;
   newAng.z = 0.0;
-  if ( FuncType_F0 )
+  if ( FuncType )
   {
-    v2 = FuncType_F0 - 1;
+    v2 = FuncType - 1;
     if ( v2 )
     {
       if ( v2 == 1 )
@@ -461,21 +463,21 @@ void __cdecl Evt_R330S00_Func(Event *pEvent)
         EffectEfmDelete(ESP_CORE_FLAG_EVENT_EFFECT|ESP_CORE_FLAG_NO_SUSPEND, 2u, 0);
         WorkPtr = SmdGetWorkPtr(0x28);
         ObjPtr = SmdGetObjPtr(0x28);
-        v5 = ObjPtr;
+        model = ObjPtr;
         if ( ObjPtr && WorkPtr )
         {
           cModel::setPos(ObjPtr, &WorkPtr->Pos_0);
-          cModel::setAng(v5, &WorkPtr->Ang_C);
+          cModel::setAng(model, &WorkPtr->Ang_C);
         }
-        v6 = SmdGetWorkPtr(0x29);
-        v7 = SmdGetObjPtr(0x29);
-        v8 = v7;
-        if ( v7 )
+        smdWork = SmdGetWorkPtr(0x29);
+        scrObj = SmdGetObjPtr(0x29);
+        model2 = scrObj;
+        if ( scrObj )
         {
-          if ( v6 )
+          if ( smdWork )
           {
-            cModel::setPos(v7, &v6->Pos_0);
-            cModel::setAng(v8, &v6->Ang_C);
+            cModel::setPos(scrObj, &smdWork->Pos_0);
+            cModel::setAng(model2, &smdWork->Ang_C);
           }
         }
         SmdSetTrans(0x28, 0);
@@ -494,24 +496,24 @@ void __cdecl Evt_R330S00_Func(Event *pEvent)
         case 0x1D:
           ppEm = (cEm *)LODWORD(pEvent->NowFrame_98);
           if ( FixedFrame::operator==((float *)&ppEm, 0) && Event::GetMod(pEvent, (uint32_t *)&ppEm, "pl0100a", 0, 0) )
-            *(_DWORD *)&ppEm->m_DmgInfo_328.m_Flag_4 |= 0x40u;
+            *(uint32_t *)&ppEm->m_DmgInfo_328.m_Flag_4 |= 0x40u;
           break;
         default:
           ppEm = (cEm *)LODWORD(pEvent->NowFrame_98);
           if ( FixedFrame::operator==((float *)&ppEm, 0) && Event::GetMod(pEvent, (uint32_t *)&ppEm, "pl0100a", 0, 0) )
-            *(_DWORD *)&ppEm->m_DmgInfo_328.m_Flag_4 &= ~0x40u;
+            *(uint32_t *)&ppEm->m_DmgInfo_328.m_Flag_4 &= ~0x40u;
           break;
       }
-      NowCut_A0 = pEvent->NowCut_A0;
-      if ( NowCut_A0 == 9 || NowCut_A0 == 0x14 || NowCut_A0 == 0x19 )
+      NowCut = pEvent->NowCut_A0;
+      if ( NowCut == 9 || NowCut == 0x14 || NowCut == 0x19 )
       {
         ppEm = (cEm *)LODWORD(pEvent->NowFrame_98);
         if ( FixedFrame::operator==((float *)&ppEm, 0) )
         {
-          if ( NowCut_A0 == 0x14 )
+          if ( NowCut == 0x14 )
             v10 = 1;
           else
-            v10 = NowCut_A0 != 0x19 ? 0 : 2;
+            v10 = NowCut != 0x19 ? 0 : 2;
           idR330::init(dword_87C1A4, v10);
           pG->Flags_ROOM_0_174[0] |= 0x80000000;
         }
@@ -539,25 +541,25 @@ void __cdecl Evt_R330S00_Func(Event *pEvent)
             pMod->ot_type_12F = 1;
             pMod->LightInfo_164.EnableMask_50 = 2;
           }
-          v11 = SmdGetObjPtr(0x28);
-          v12 = v11;
-          if ( v11 )
+          scrObj2 = SmdGetObjPtr(0x28);
+          pMod2 = scrObj2;
+          if ( scrObj2 )
           {
-            Event::SetMod(pEvent, "scr0000", (uint32_t)v11, 5u, 0, 2u, 0);
-            cModel::setPos(v12, &newPos);
-            cModel::setAng(v12, &newAng);
-            v12->be_flag_4 |= 0x20u;
-            Event::EspSetModelPtr(pEvent, v12);
+            Event::SetMod(pEvent, "scr0000", (uint32_t)scrObj2, 5u, 0, 2u, 0);
+            cModel::setPos(pMod2, &newPos);
+            cModel::setAng(pMod2, &newAng);
+            pMod2->be_flag_4 |= 0x20u;
+            Event::EspSetModelPtr(pEvent, pMod2);
           }
-          v13 = SmdGetObjPtr(0x29);
-          v14 = v13;
-          if ( v13 )
+          scrObj3 = SmdGetObjPtr(0x29);
+          pMod3 = scrObj3;
+          if ( scrObj3 )
           {
-            Event::SetMod(pEvent, "scr0100", (uint32_t)v13, 5u, 0, 2u, 0);
-            cModel::setPos(v14, &newPos);
-            cModel::setAng(v14, &newAng);
-            v14->be_flag_4 |= 0x20u;
-            Event::EspSetModelPtr(pEvent, v14);
+            Event::SetMod(pEvent, "scr0100", (uint32_t)scrObj3, 5u, 0, 2u, 0);
+            cModel::setPos(pMod3, &newPos);
+            cModel::setAng(pMod3, &newAng);
+            pMod3->be_flag_4 |= 0x20u;
+            Event::EspSetModelPtr(pEvent, pMod3);
           }
         }
       }
@@ -571,14 +573,14 @@ void __cdecl Evt_R330S00_Func(Event *pEvent)
           ppEm = (cEm *)LODWORD(pEvent->NowFrame_98);
           if ( FixedFrame::operator==((float *)&ppEm, 0) )
           {
-            v15 = SmdGetObjPtr(0x22);
-            pMod = v15;
-            if ( v15 )
-              TexRenderModSet(v15, 0, g_R330_work->texBlendTbl_8, g_R330_work->texRenderMgr_0, 1, 1, 1, 1, 1.0);
-            v16 = SmdGetObjPtr(0x23);
-            pMod = v16;
-            if ( v16 )
-              TexRenderModSet(v16, 0, g_R330_work->texBlendTbl_88, g_R330_work->texRenderMgr_4, 1, 1, 1, 1, 1.0);
+            scrObj4 = SmdGetObjPtr(0x22);
+            pMod = scrObj4;
+            if ( scrObj4 )
+              TexRenderModSet(scrObj4, 0, g_R330_work->texBlendTbl_8, g_R330_work->texRenderMgr_0, 1, 1, 1, 1, 1.0);
+            scrObj5 = SmdGetObjPtr(0x23);
+            pMod = scrObj5;
+            if ( scrObj5 )
+              TexRenderModSet(scrObj5, 0, g_R330_work->texBlendTbl_88, g_R330_work->texRenderMgr_4, 1, 1, 1, 1, 1.0);
           }
           if ( pEvent->NowCut_A0 == 6 )
             r330_EvtTexRenderCamTrans(pEvent, 6);
@@ -595,18 +597,18 @@ void __cdecl Evt_R330S00_Func(Event *pEvent)
           ppEm = (cEm *)LODWORD(pEvent->NowFrame_98);
           if ( FixedFrame::operator==((float *)&ppEm, 0) )
           {
-            v17 = SmdGetObjPtr(0x22);
-            pMod = v17;
-            if ( v17 )
+            scrObj6 = SmdGetObjPtr(0x22);
+            pMod = scrObj6;
+            if ( scrObj6 )
             {
-              TexRenderModRes(v17, 0);
+              TexRenderModRes(scrObj6, 0);
               ModelInfoSetTrans(pMod, 0, 1);
             }
-            v18 = SmdGetObjPtr(0x23);
-            pMod = v18;
-            if ( v18 )
+            scrObj7 = SmdGetObjPtr(0x23);
+            pMod = scrObj7;
+            if ( scrObj7 )
             {
-              TexRenderModRes(v18, 0);
+              TexRenderModRes(scrObj7, 0);
               ModelInfoSetTrans(pMod, 0, 1);
             }
           }
@@ -627,11 +629,10 @@ void __cdecl Evt_R330S00_Func(Event *pEvent)
     setRoomEtcDisp(0xBu, 0, 1);
     if ( getRoomEtcBarred(0xAu, (cEmBarred **)&ppEm, 1) )
       cEmBarred::setClose((cEmBarred *)ppEm, 0);
-    if ( getRoomEtcBarred(0xBu, (cEmBarred **)&v19, 1) )
-      cEmBarred::setClose((cEmBarred *)v19, 0);
+    if ( getRoomEtcBarred(0xBu, (cEmBarred **)&em, 1) )
+      cEmBarred::setClose((cEmBarred *)em, 0);
   }
 }
-// 87C1A4: using guessed type _DWORD dword_87C1A4[2];
 
 //======================================================================
 // R330Init
@@ -639,16 +640,16 @@ void __cdecl Evt_R330S00_Func(Event *pEvent)
 // 1.1.0 FO: 0x003F6040 | RVA: 0x003F6C40 | VA: 0x007F6C40 | code: same
 // address taken by: prologSt3
 //======================================================================
-void __cdecl R330Init()
+void R330Init()
 {
-  uint8_t EmIdFromList; // al
-  cEm *v1; // [esp+0h] [ebp-Ch] BYREF
-  cEm *ppEm; // [esp+4h] [ebp-8h] BYREF
-  cEmWindow *v3; // [esp+8h] [ebp-4h] BYREF
+  uint8_t EmIdFromList;
+  cEm *em;
+  cEm *ppEm;
+  cEmWindow *pBarred;
 
   g_R330_work = (R330_WORK_mb *)mem_calloc(0x810u, 0, 0, 1, 0xDu);// 🏠 分配房间R330的work结构体 (0x810字节)
-  if ( getRoomEtcBarred(0xAu, (cEmBarred **)&ppEm, 1) && getRoomEtcBarred(0xBu, (cEmBarred **)&v3, 1) )
-    cEmBarred::setDouble((cEmBarred *)ppEm, (cEmBarred *)v3);
+  if ( getRoomEtcBarred(0xAu, (cEmBarred **)&ppEm, 1) && getRoomEtcBarred(0xBu, (cEmBarred **)&pBarred, 1) )
+    cEmBarred::setDouble((cEmBarred *)ppEm, (cEmBarred *)pBarred);
   EventMgr::SetFunc(&EvtMgr, "evt_r330s00_func", Evt_R330S00_Func);
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x80000000) == 0 )
   {
@@ -657,26 +658,26 @@ void __cdecl R330Init()
     EventMgr::EvtReadAram(&EvtMgr, "event/evd/r330s00.evd", EmIdFromList, 0, EvtReadNoBlock, 0);
     if ( getRoomEtcBarred(0xAu, (cEmBarred **)&ppEm, 1) )
       cEmBarred::setLockMode((cEmBarred *)ppEm, 1u);
-    if ( getRoomEtcBarred(0xBu, (cEmBarred **)&v1, 1) )
-      cEmBarred::setLockMode((cEmBarred *)v1, 1u);
-    if ( getRoomEtcWindow(1u, &v3, 1) )
-      cEmWindow::SetEnableDamage(v3, 0);
-    if ( getRoomEtcWindow(2u, &v3, 1) )
-      cEmWindow::SetEnableDamage(v3, 0);
-    if ( getRoomEtcWindow(3u, &v3, 1) )
-      cEmWindow::SetEnableDamage(v3, 0);
-    if ( getRoomEtcWindow(4u, &v3, 1) )
-      cEmWindow::SetEnableDamage(v3, 0);
-    if ( getRoomEtcWindow(5u, &v3, 1) )
-      cEmWindow::SetEnableDamage(v3, 0);
-    if ( getRoomEtcWindow(6u, &v3, 1) )
-      cEmWindow::SetEnableDamage(v3, 0);
-    if ( getRoomEtcWindow(7u, &v3, 1) )
-      cEmWindow::SetEnableDamage(v3, 0);
-    if ( getRoomEtcWindow(8u, &v3, 1) )
-      cEmWindow::SetEnableDamage(v3, 0);
-    if ( getRoomEtcWindow(9u, &v3, 1) )
-      cEmWindow::SetEnableDamage(v3, 0);
+    if ( getRoomEtcBarred(0xBu, (cEmBarred **)&em, 1) )
+      cEmBarred::setLockMode((cEmBarred *)em, 1u);
+    if ( getRoomEtcWindow(1u, &pBarred, 1) )
+      cEmWindow::SetEnableDamage(pBarred, 0);
+    if ( getRoomEtcWindow(2u, &pBarred, 1) )
+      cEmWindow::SetEnableDamage(pBarred, 0);
+    if ( getRoomEtcWindow(3u, &pBarred, 1) )
+      cEmWindow::SetEnableDamage(pBarred, 0);
+    if ( getRoomEtcWindow(4u, &pBarred, 1) )
+      cEmWindow::SetEnableDamage(pBarred, 0);
+    if ( getRoomEtcWindow(5u, &pBarred, 1) )
+      cEmWindow::SetEnableDamage(pBarred, 0);
+    if ( getRoomEtcWindow(6u, &pBarred, 1) )
+      cEmWindow::SetEnableDamage(pBarred, 0);
+    if ( getRoomEtcWindow(7u, &pBarred, 1) )
+      cEmWindow::SetEnableDamage(pBarred, 0);
+    if ( getRoomEtcWindow(8u, &pBarred, 1) )
+      cEmWindow::SetEnableDamage(pBarred, 0);
+    if ( getRoomEtcWindow(9u, &pBarred, 1) )
+      cEmWindow::SetEnableDamage(pBarred, 0);
   }
   TexRenderInit(&g_R330_work->texRenderMgr_0, 0, (RTX_REPTYPE)1);// 访问g_R330_work的texRenderMgr_0和texRenderMgr_4成员
   TexRenderInit(&g_R330_work->texRenderMgr_4, 0, (RTX_REPTYPE)1);
@@ -689,8 +690,9 @@ void __cdecl R330Init()
 // FO: 0x003F5180 | RVA: 0x003F5D80 | VA: 0x007F5D80 | address: VERIFIED
 // 1.1.0 FO: 0x003F6320 | RVA: 0x003F6F20 | VA: 0x007F6F20 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall get_dword_this_94_3F6F20(_DWORD *this)
+int get_dword_this_94_3F6F20(uint32_t *this)
 {
   return *(this + 0x25);
 }
@@ -706,6 +708,4 @@ void dynInit_flt_87C1B0_plusPi_6FFB60()
 {
   flt_87C1B0 = flt_81F87C + 3.141592741012573;
 }
-// 81F87C: using guessed type float flt_81F87C;
-// 87C1B0: using guessed type float flt_87C1B0;
 

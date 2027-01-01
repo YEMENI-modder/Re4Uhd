@@ -17,14 +17,14 @@ float flt_87C168; // weak | EXE VA 0x00C788E8 (1.1.0: 0x00C7C168) VERIFIED
 //======================================================================
 char R325EventS00()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  ROOM_SAVE_DATA *v1; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
+  ROOM_SAVE_DATA *roomSave;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   if ( (RoomSavePtr->save_flg_4[0] & 0x80000000) == 0 )
   {
-    v1 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-    v1->save_flg_4[0] |= 0x80000000;
+    roomSave = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
+    roomSave->save_flg_4[0] |= 0x80000000;
     SceAtSetEnable(3u, 0);
     LOBYTE(RoomSavePtr) = EventMgr::EvtReadExec(&EvtMgr, "event/evd/r325s00.evd", 0, 0);
   }
@@ -37,24 +37,24 @@ char R325EventS00()
 // 1.1.0 FO: 0x003F0540 | RVA: 0x003F1140 | VA: 0x007F1140 | code: same
 // address taken by: R325Init
 //======================================================================
-void __cdecl Evt_R325S00_Func(Event *pEvent)
+void Evt_R325S00_Func(Event *pEvent)
 {
-  Event *v1; // esi
-  uint32_t FuncType_F0; // eax
-  uint32_t v3; // eax
-  bool v4; // al
-  bool v5; // al
-  int NowCut_A0; // eax
-  int *v7; // eax
-  int *p_ChangeNowCut_10C; // eax
-  uint32_t tplPtr; // [esp+8h] [ebp-8h] BYREF
-  uint32_t pAddr; // [esp+Ch] [ebp-4h] BYREF
+  Event *event2;
+  uint32_t FuncType;
+  uint32_t v3;
+  bool flag;
+  bool flag2;
+  int NowCut;
+  int *p_ChangeNowCut;
+  int *p_ChangeNowCut2;
+  uint32_t tplPtr;
+  uint32_t pAddr;
 
-  v1 = pEvent;
-  FuncType_F0 = pEvent->FuncType_F0;
-  if ( FuncType_F0 )
+  event2 = pEvent;
+  FuncType = pEvent->FuncType_F0;
+  if ( FuncType )
   {
-    v3 = FuncType_F0 - 1;
+    v3 = FuncType - 1;
     if ( v3 )
     {
       if ( v3 == 1 )
@@ -73,22 +73,22 @@ void __cdecl Evt_R325S00_Func(Event *pEvent)
       if ( pEvent->NowCut_A0 == 7 )
       {
         tplPtr = LODWORD(pEvent->NowFrame_98);
-        if ( FixedFrame::operator==((float *)&tplPtr, 0) && Event::GetMod(v1, (uint32_t *)&pEvent, "pl0000", 0, 0) )
+        if ( FixedFrame::operator==((float *)&tplPtr, 0) && Event::GetMod(event2, (uint32_t *)&pEvent, "pl0000", 0, 0) )
           pEvent[2].ChangeNowCut_10C |= 0x40u;
       }
       else
       {
         tplPtr = LODWORD(pEvent->NowFrame_98);
-        if ( FixedFrame::operator==((float *)&tplPtr, 0) && Event::GetMod(v1, (uint32_t *)&pEvent, "pl0000", 0, 0) )
+        if ( FixedFrame::operator==((float *)&tplPtr, 0) && Event::GetMod(event2, (uint32_t *)&pEvent, "pl0000", 0, 0) )
           pEvent[2].ChangeNowCut_10C &= ~0x40u;
       }
-      tplPtr = LODWORD(v1->NowFrame_98);
-      v4 = FixedFrame::operator==((float *)&tplPtr, 0);
-      if ( v1->NowCut_A0 == 4 )
+      tplPtr = LODWORD(event2->NowFrame_98);
+      flag = FixedFrame::operator==((float *)&tplPtr, 0);
+      if ( event2->NowCut_A0 == 4 )
       {
-        if ( v4 )
+        if ( flag )
         {
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0000", 0, 0) )
+          if ( Event::GetMod(event2, (uint32_t *)&pEvent, "pl0000", 0, 0) )
             TexRenderModSet(
               (cModel *)pEvent,
               6u,
@@ -115,9 +115,9 @@ void __cdecl Evt_R325S00_Func(Event *pEvent)
             0);
         }
       }
-      else if ( v4 )
+      else if ( flag )
       {
-        if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0000", 0, 0) )
+        if ( Event::GetMod(event2, (uint32_t *)&pEvent, "pl0000", 0, 0) )
           TexRenderModRes((cModel *)pEvent, 6u);
         EffectEspDelete((ESP_CORE_FLG)(g_R325_work->texRenderMgr_0->m_Core_flg_2A | 0x3001), 0, 0, 0);
         EffectEspgenDelete((ESP_CORE_FLG)(g_R325_work->texRenderMgr_0->m_Core_flg_2A | 0x3001), 0, 0);
@@ -125,20 +125,20 @@ void __cdecl Evt_R325S00_Func(Event *pEvent)
       }
       if ( pG->subCostume_4FCB == 1 )
       {
-        tplPtr = LODWORD(v1->NowFrame_98);
+        tplPtr = LODWORD(event2->NowFrame_98);
         if ( FixedFrame::operator==((float *)&tplPtr, 0) )
         {
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0000", 0, 0) )
+          if ( Event::GetMod(event2, (uint32_t *)&pEvent, "pl0000", 0, 0) )
             ModelInfoSetTrans((cModel *)pEvent, 6u, 0);
         }
       }
-      tplPtr = LODWORD(v1->NowFrame_98);
-      v5 = FixedFrame::operator==((float *)&tplPtr, 0);
-      if ( v1->NowCut_A0 == 7 )
+      tplPtr = LODWORD(event2->NowFrame_98);
+      flag2 = FixedFrame::operator==((float *)&tplPtr, 0);
+      if ( event2->NowCut_A0 == 7 )
       {
-        if ( v5 )
+        if ( flag2 )
         {
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0000", 0, 0) )
+          if ( Event::GetMod(event2, (uint32_t *)&pEvent, "pl0000", 0, 0) )
             TexRenderModSet(
               (cModel *)pEvent,
               7u,
@@ -165,22 +165,22 @@ void __cdecl Evt_R325S00_Func(Event *pEvent)
             0);
         }
       }
-      else if ( v5 )
+      else if ( flag2 )
       {
-        if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0000", 0, 0) )
+        if ( Event::GetMod(event2, (uint32_t *)&pEvent, "pl0000", 0, 0) )
           TexRenderModRes((cModel *)pEvent, 7u);
         EffectEspDelete((ESP_CORE_FLG)(g_R325_work->texRenderMgr_4->m_Core_flg_2A | 0x3001), 0, 0, 0);
         EffectEspgenDelete((ESP_CORE_FLG)(g_R325_work->texRenderMgr_4->m_Core_flg_2A | 0x3001), 0, 0);
         EffectEfmDelete((ESP_CORE_FLG)(g_R325_work->texRenderMgr_4->m_Core_flg_2A | 0x3001), 0, 0);
       }
-      NowCut_A0 = v1->NowCut_A0;
-      if ( NowCut_A0 )
+      NowCut = event2->NowCut_A0;
+      if ( NowCut )
       {
-        if ( NowCut_A0 == 7 )
+        if ( NowCut == 7 )
         {
-          tplPtr = LODWORD(v1->NowFrame_98);
+          tplPtr = LODWORD(event2->NowFrame_98);
           if ( FixedFrame::operator==((float *)&tplPtr, 0)
-            && Event::GetMod(v1, &pAddr, "ev0002", 0, 0)
+            && Event::GetMod(event2, &pAddr, "ev0002", 0, 0)
             && EventMgr::GetBin(&EvtMgr, &tplPtr, "event/model/ev0000/ev0002_red_eye.tpl", 0) )
           {
             cModelInfo::setTplAddr((cModelInfo *)pAddr, tplPtr);
@@ -188,36 +188,36 @@ void __cdecl Evt_R325S00_Func(Event *pEvent)
         }
         else
         {
-          tplPtr = LODWORD(v1->NowFrame_98);
-          if ( FixedFrame::operator==((float *)&tplPtr, 0) && Event::GetMod(v1, &pAddr, "ev0002", 0, 0) )
+          tplPtr = LODWORD(event2->NowFrame_98);
+          if ( FixedFrame::operator==((float *)&tplPtr, 0) && Event::GetMod(event2, &pAddr, "ev0002", 0, 0) )
             cModelInfo::setTplAddr((cModelInfo *)pAddr, g_R325_work->tplDataPtr_8);
         }
       }
       else
       {
-        tplPtr = LODWORD(v1->NowFrame_98);
+        tplPtr = LODWORD(event2->NowFrame_98);
         if ( FixedFrame::operator==((float *)&tplPtr, 0)
-          && Event::GetMod(v1, &pAddr, "ev0002", 0, 0)
+          && Event::GetMod(event2, &pAddr, "ev0002", 0, 0)
           && !Flags_ROOM_CheckBit(0) )
         {
           Flags_ROOM_SetBit(0);
-          g_R325_work->tplDataPtr_8 = *(_DWORD *)(pAddr + 0x10);
+          g_R325_work->tplDataPtr_8 = *(uint32_t *)(pAddr + 0x10);
         }
       }
-      if ( v1->NowCut_A0 == 8 )
+      if ( event2->NowCut_A0 == 8 )
       {
-        tplPtr = LODWORD(v1->NowFrame_98);
+        tplPtr = LODWORD(event2->NowFrame_98);
         if ( FixedFrame::operator==((float *)&tplPtr, 0) )
         {
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0200", 0, 0) )
+          if ( Event::GetMod(event2, (uint32_t *)&pEvent, "pl0200", 0, 0) )
           {
-            p_ChangeNowCut_10C = &pEvent[2].ChangeNowCut_10C;
+            p_ChangeNowCut2 = &pEvent[2].ChangeNowCut_10C;
             if ( pEvent != (Event *)0xFFFFFCD4 )
             {
               if ( LODWORD(pEvent[3].MatCamOya_50[1][3]) )
               {
                 LODWORD(pEvent[3].MatCamOya_50[2][0]) |= 0x4000000u;
-                *(_DWORD *)(p_ChangeNowCut_10C[0x1C] + 4) &= ~2u;
+                *(uint32_t *)(p_ChangeNowCut2[0x1C] + 4) &= ~2u;
               }
             }
           }
@@ -225,18 +225,18 @@ void __cdecl Evt_R325S00_Func(Event *pEvent)
       }
       else
       {
-        tplPtr = LODWORD(v1->NowFrame_98);
+        tplPtr = LODWORD(event2->NowFrame_98);
         if ( FixedFrame::operator==((float *)&tplPtr, 0) )
         {
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0200", 0, 0) )
+          if ( Event::GetMod(event2, (uint32_t *)&pEvent, "pl0200", 0, 0) )
           {
-            v7 = &pEvent[2].ChangeNowCut_10C;
+            p_ChangeNowCut = &pEvent[2].ChangeNowCut_10C;
             if ( pEvent != (Event *)0xFFFFFCD4 )
             {
               if ( LODWORD(pEvent[3].MatCamOya_50[1][3]) )
               {
                 LODWORD(pEvent[3].MatCamOya_50[2][0]) &= ~0x4000000u;
-                *(_DWORD *)(v7[0x1C] + 4) |= 2u;
+                *(uint32_t *)(p_ChangeNowCut[0x1C] + 4) |= 2u;
               }
             }
           }
@@ -257,7 +257,7 @@ void __cdecl Evt_R325S00_Func(Event *pEvent)
 // 1.1.0 FO: 0x003F0DB0 | RVA: 0x003F19B0 | VA: 0x007F19B0 | code: same
 // address taken by: prologSt3
 //======================================================================
-void __cdecl R325Init()
+void R325Init()
 {
   g_R325_work = (R325_WORK_mb *)mem_calloc(0x10Cu, 0, 0, 1, 0xDu);
   EventMgr::SetFunc(&EvtMgr, "evt_r325s00_func", Evt_R325S00_Func);
@@ -282,6 +282,4 @@ void dynInit_flt_87C168_plusPi_6FFAC0()
 {
   flt_87C168 = flt_81F6A0 + 3.141592741012573;
 }
-// 81F6A0: using guessed type float flt_81F6A0;
-// 87C168: using guessed type float flt_87C168;
 

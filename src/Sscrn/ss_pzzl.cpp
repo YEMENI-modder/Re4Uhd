@@ -62,10 +62,11 @@ int dword_87BB20; // weak | EXE VA 0x00C782A0 (1.1.0: 0x00C7BB20) VERIFIED
 // FO: 0x00371660 | RVA: 0x00372260 | VA: 0x00772260 | address: VERIFIED
 // 1.1.0 FO: 0x003726F0 | RVA: 0x003732F0 | VA: 0x007732F0 | code: same
 // called by: SubScreenTask
+// call: __thiscall
 //======================================================================
-SsPzzlInit *__thiscall SsPzzlInit::SsPzzlInit(SsPzzlInit *this)
+SsPzzlInit *SsPzzlInit::SsPzzlInit(SsPzzlInit *this)
 {
-  int i; // eax
+  int i;
 
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
   this->next_C = this;
@@ -76,16 +77,15 @@ SsPzzlInit *__thiscall SsPzzlInit::SsPzzlInit(SsPzzlInit *this)
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&SsPzzlInit::`vftable';
   return this;
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
-// 728790: using guessed type void *SsPzzlInit::`vftable';
 
 //======================================================================
 // SsPzzlInit::init
 // FO: 0x003716C0 | RVA: 0x003722C0 | VA: 0x007722C0 | address: VERIFIED
 // 1.1.0 FO: 0x00372750 | RVA: 0x00373350 | VA: 0x00773350 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall SsPzzlInit::init(SsPzzlInit *this, SUB_SCREEN *a2)
+void SsPzzlInit::init(SsPzzlInit *this, SUB_SCREEN *subScreen)
 {
   this->field_10 = 0;
 }
@@ -96,26 +96,27 @@ void __thiscall SsPzzlInit::init(SsPzzlInit *this, SUB_SCREEN *a2)
 // 1.1.0 FO: 0x00372760 | RVA: 0x00373360 | VA: 0x00773360 | code: same
 // GameCube name: SsPzzlInit::~SsPzzlInit
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall SsPzzlInit::SsPzzlInit_dtor_0(SsPzzlInit *this)
+void SsPzzlInit::SsPzzlInit_dtor_0(SsPzzlInit *this)
 {
-  Widget_SUB_SCREEN **children_8; // [esp-4h] [ebp-4h]
+  Widget_SUB_SCREEN **children;
 
-  children_8 = this->children_8;
+  children = this->children_8;
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
-  Mem_free(children_8);
+  Mem_free(children);
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
 
 //======================================================================
 // SsPzzlMain::SsPzzlMain
 // FO: 0x003716F0 | RVA: 0x003722F0 | VA: 0x007722F0 | address: VERIFIED
 // 1.1.0 FO: 0x00372780 | RVA: 0x00373380 | VA: 0x00773380 | code: same
 // called by: SubScreenTask
+// call: __thiscall
 //======================================================================
-SsPzzlMain *__thiscall SsPzzlMain::SsPzzlMain(SsPzzlMain *this)
+SsPzzlMain *SsPzzlMain::SsPzzlMain(SsPzzlMain *this)
 {
-  int i; // eax
+  int i;
 
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
   this->next_C = this;
@@ -126,8 +127,6 @@ SsPzzlMain *__thiscall SsPzzlMain::SsPzzlMain(SsPzzlMain *this)
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&SsPzzlMain::`vftable';
   return this;
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
-// 7287A8: using guessed type void *SsPzzlMain::`vftable';
 
 //======================================================================
 // SsPzzlMain::SsPzzlMain_dtor_0
@@ -135,16 +134,16 @@ SsPzzlMain *__thiscall SsPzzlMain::SsPzzlMain(SsPzzlMain *this)
 // 1.1.0 FO: 0x003727E0 | RVA: 0x003733E0 | VA: 0x007733E0 | code: same
 // GameCube name: SsPzzlMain::~SsPzzlMain
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall SsPzzlMain::SsPzzlMain_dtor_0(SsPzzlMain *this)
+void SsPzzlMain::SsPzzlMain_dtor_0(SsPzzlMain *this)
 {
-  Widget_SUB_SCREEN **children_8; // [esp-4h] [ebp-4h]
+  Widget_SUB_SCREEN **children;
 
-  children_8 = this->children_8;
+  children = this->children_8;
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
-  Mem_free(children_8);
+  Mem_free(children);
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
 
 //======================================================================
 // SsPzzlInit::SsPzzlInit_dtor
@@ -152,19 +151,19 @@ void __thiscall SsPzzlMain::SsPzzlMain_dtor_0(SsPzzlMain *this)
 // 1.1.0 FO: 0x003738B0 | RVA: 0x003744B0 | VA: 0x007744B0 | code: same
 // GameCube name: SsPzzlInit::~SsPzzlInit
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-SsPzzlInit *__thiscall SsPzzlInit::SsPzzlInit_dtor(SsPzzlInit *this, char a2)
+SsPzzlInit *SsPzzlInit::SsPzzlInit_dtor(SsPzzlInit *this, char a2)
 {
-  Widget_SUB_SCREEN **children_8; // [esp-4h] [ebp-8h]
+  Widget_SUB_SCREEN **children;
 
-  children_8 = this->children_8;
+  children = this->children_8;
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
-  Mem_free(children_8);
+  Mem_free(children);
   if ( (a2 & 1) != 0 )
     operator delete(this);
   return this;
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
 
 //======================================================================
 // SsPzzlMain::SsPzzlMain_dtor
@@ -172,19 +171,19 @@ SsPzzlInit *__thiscall SsPzzlInit::SsPzzlInit_dtor(SsPzzlInit *this, char a2)
 // 1.1.0 FO: 0x003738F0 | RVA: 0x003744F0 | VA: 0x007744F0 | code: same
 // GameCube name: SsPzzlMain::~SsPzzlMain
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-SsPzzlMain *__thiscall SsPzzlMain::SsPzzlMain_dtor(SsPzzlMain *this, char a2)
+SsPzzlMain *SsPzzlMain::SsPzzlMain_dtor(SsPzzlMain *this, char a2)
 {
-  Widget_SUB_SCREEN **children_8; // [esp-4h] [ebp-8h]
+  Widget_SUB_SCREEN **children;
 
-  children_8 = this->children_8;
+  children = this->children_8;
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
-  Mem_free(children_8);
+  Mem_free(children);
   if ( (a2 & 1) != 0 )
     operator delete(this);
   return this;
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
 
 //======================================================================
 // set_pzzlActive_386E40
@@ -193,12 +192,11 @@ SsPzzlMain *__thiscall SsPzzlMain::SsPzzlMain_dtor(SsPzzlMain *this, char a2)
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-char __cdecl set_pzzlActive_386E40(char a1)
+char set_pzzlActive_386E40(char a1)
 {
   pzzlActive = a1;
   return a1;
 }
-// 806F3A: using guessed type char pzzlActive;
 
 //======================================================================
 // compare_386E50
@@ -206,8 +204,9 @@ char __cdecl set_pzzlActive_386E40(char a1)
 // 1.1.0 FO: 0x00387310 | RVA: 0x00387F10 | VA: 0x00787F10 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-bool __thiscall compare_386E50(_BYTE *this)
+bool compare_386E50(uint8_t *this)
 {
   return (*(this + 0x21) & 2) != 0;
 }
@@ -231,8 +230,9 @@ void __thiscall wrap_PSMTXCopy_386E60(char *this, float (*src)[4])
 // 1.1.0 FO: 0x00387340 | RVA: 0x00387F40 | VA: 0x00787F40 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-char *__thiscall ptr_add_386E80(char *this)
+char *ptr_add_386E80(char *this)
 {
   return this + 0xC;
 }
@@ -243,11 +243,10 @@ char *__thiscall ptr_add_386E80(char *this)
 // 1.1.0 FO: 0x00387350 | RVA: 0x00387F50 | VA: 0x00787F50 | code: same
 // called by: nobody found
 //======================================================================
-float __cdecl pzlBoard::gridSize()
+float pzlBoard::gridSize()
 {
   return pzlBoard::m_grid_size;
 }
-// 866C24: using guessed type float pzlBoard::m_grid_size;
 
 //======================================================================
 // pzlBoard::setGridSize
@@ -255,11 +254,10 @@ float __cdecl pzlBoard::gridSize()
 // 1.1.0 FO: 0x00387360 | RVA: 0x00387F60 | VA: 0x00787F60 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pzlBoard::setGridSize(float grid_size)
+void pzlBoard::setGridSize(float grid_size)
 {
   pzlBoard::m_grid_size = grid_size;
 }
-// 866C24: using guessed type float pzlBoard::m_grid_size;
 
 //======================================================================
 // sub_386EC0
@@ -267,8 +265,9 @@ void __cdecl pzlBoard::setGridSize(float grid_size)
 // 1.1.0 FO: 0x00387380 | RVA: 0x00387F80 | VA: 0x00787F80 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall sub_386EC0(unsigned __int8 *this)
+int sub_386EC0(uint8_t *this)
 {
   return this[0xC];
 }
@@ -279,8 +278,9 @@ int __thiscall sub_386EC0(unsigned __int8 *this)
 // 1.1.0 FO: 0x00387390 | RVA: 0x00387F90 | VA: 0x00787F90 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall sub_386ED0(_DWORD *this, int a2)
+int sub_386ED0(uint32_t *this, int a2)
 {
   return *(this + 2) + 0x2C * a2;
 }
@@ -290,8 +290,9 @@ int __thiscall sub_386ED0(_DWORD *this, int a2)
 // FO: 0x003862F0 | RVA: 0x00386EF0 | VA: 0x00786EF0 | address: VERIFIED
 // 1.1.0 FO: 0x003873B0 | RVA: 0x00387FB0 | VA: 0x00787FB0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall get_dword_this_10_387FB0(_DWORD *this)
+int get_dword_this_10_387FB0(uint32_t *this)
 {
   return *(this + 4);
 }
@@ -302,8 +303,9 @@ int __thiscall get_dword_this_10_387FB0(_DWORD *this)
 // 1.1.0 FO: 0x003873C0 | RVA: 0x00387FC0 | VA: 0x00787FC0 | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall wrap_pzlPlayer_selPiece_386F00(pzlPlayer *this, uint32_t loop_flag)
+int wrap_pzlPlayer_selPiece_386F00(pzlPlayer *this, uint32_t loop_flag)
 {
   return pzlPlayer::selPiece(this, this->m_p_active_board_30, loop_flag);
 }
@@ -314,8 +316,9 @@ int __thiscall wrap_pzlPlayer_selPiece_386F00(pzlPlayer *this, uint32_t loop_fla
 // 1.1.0 FO: 0x003873E0 | RVA: 0x00387FE0 | VA: 0x00787FE0 | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-pzlPiece *__thiscall wrap_pzlPlayer_ptrPiece_386F20(pzlPlayer *this)
+pzlPiece *wrap_pzlPlayer_ptrPiece_386F20(pzlPlayer *this)
 {
   return pzlPlayer::ptrPiece(this, this->m_p_active_board_30);
 }
@@ -326,8 +329,9 @@ pzlPiece *__thiscall wrap_pzlPlayer_ptrPiece_386F20(pzlPlayer *this)
 // 1.1.0 FO: 0x003873F0 | RVA: 0x00387FF0 | VA: 0x00787FF0 | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall wrap_pzlPlayer_getPiece_386F30(pzlPlayer *this)
+void wrap_pzlPlayer_getPiece_386F30(pzlPlayer *this)
 {
   pzlPlayer::getPiece(this, this->m_p_active_board_30);
 }
@@ -338,7 +342,7 @@ void __thiscall wrap_pzlPlayer_getPiece_386F30(pzlPlayer *this)
 // 1.1.0 FO: 0x00387400 | RVA: 0x00388000 | VA: 0x00788000 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pzzlClearZ()
+void pzzlClearZ()
 {
   AddOtDirect(OT_TYPE_F, &unk_87BAA8, (OT_FUNC *)clearZbuffer, 2u, 0x1000u, 0.0, 0);
 }
@@ -348,12 +352,13 @@ void __cdecl pzzlClearZ()
 // FO: 0x00386370 | RVA: 0x00386F70 | VA: 0x00786F70 | address: VERIFIED
 // 1.1.0 FO: 0x00387430 | RVA: 0x00388030 | VA: 0x00788030 | code: same
 // called by: nobody found
+// call: int __usercall colorRRGGBBAA@<eax>( uint8_t a1@<al>, uint8_t a2@<cl>, uint8_t a3, uint8_t a4)
 //======================================================================
-int __usercall colorRRGGBBAA@<eax>(
-        unsigned __int8 a1@<al>,
-        unsigned __int8 a2@<cl>,
-        unsigned __int8 a3,
-        unsigned __int8 a4)
+int colorRRGGBBAA(
+        uint8_t a1,
+        uint8_t a2,
+        uint8_t a3,
+        uint8_t a4)
 {
   return a4 | ((a3 | ((a2 | (a1 << 8)) << 8)) << 8);
 }
@@ -363,11 +368,12 @@ int __usercall colorRRGGBBAA@<eax>(
 // FO: 0x003863A0 | RVA: 0x00386FA0 | VA: 0x00786FA0 | address: VERIFIED
 // 1.1.0 FO: 0x00387460 | RVA: 0x00388060 | VA: 0x00788060 | code: same
 // called by: pzzlCursorDisp
+// call: void __usercall drawCursorInit(SUB_SCREEN *a1@<edi>, float *a2@<esi>)
 //======================================================================
-void __usercall drawCursorInit(SUB_SCREEN *a1@<edi>, float *a2@<esi>)
+void drawCursorInit(SUB_SCREEN *subScreen, float *a2)
 {
-  pzlBoard::clearState(a1->puzzlePlayer_2AC->m_board_0, CELL_CHCK);
-  pzlBoard::clearState(a1->puzzlePlayer_2AC->m_space_4, CELL_CHCK);
+  pzlBoard::clearState(subScreen->puzzlePlayer_2AC->m_board_0, CELL_CHCK);
+  pzlBoard::clearState(subScreen->puzzlePlayer_2AC->m_space_4, CELL_CHCK);
   bzero(a2, 0x30u);
   *a2 = 1000.0;
   a2[1] = -1000.0;
@@ -384,46 +390,47 @@ void __usercall drawCursorInit(SUB_SCREEN *a1@<edi>, float *a2@<esi>)
 // FO: 0x00386410 | RVA: 0x00387010 | VA: 0x00787010 | address: VERIFIED
 // 1.1.0 FO: 0x003874D0 | RVA: 0x003880D0 | VA: 0x007880D0 | code: same
 // called by: pieceModelInit, pzzlCursorDisp
+// call: void __usercall drawCursor(pzlBoard *a1@<ecx>, int x, int y, int a4)
 //======================================================================
-void __usercall drawCursor(pzlBoard *a1@<ecx>, int x, int y, int a4)
+void drawCursor(pzlBoard *pzlBoard2, int x, int y, int a4)
 {
-  uint8_t *v5; // eax
-  itemPiece *Piece; // eax
-  itemPiece *i; // eax
-  itemPiece *j; // eax
-  itemPiece *v9; // eax
-  cItem *v10; // edi
-  itemPiece *k; // eax
-  Vec *v12; // esi
-  int v13; // edi
-  Vec *v14; // esi
-  float v15; // [esp+Ch] [ebp-4Ch]
-  float v16; // [esp+10h] [ebp-48h]
-  float v17; // [esp+10h] [ebp-48h]
-  float v18; // [esp+14h] [ebp-44h]
-  float v19; // [esp+18h] [ebp-40h]
-  float v20; // [esp+18h] [ebp-40h]
-  float v21; // [esp+1Ch] [ebp-3Ch]
-  float v22; // [esp+1Ch] [ebp-3Ch]
-  cItem *pItem; // [esp+20h] [ebp-38h]
-  float v24; // [esp+20h] [ebp-38h]
-  float dst[3][4]; // [esp+24h] [ebp-34h] BYREF
+  uint8_t *cellRet;
+  itemPiece *Piece;
+  itemPiece *i;
+  itemPiece *j;
+  itemPiece *itemPiece2;
+  cItem *item;
+  itemPiece *k;
+  Vec *vec2;
+  int v13;
+  Vec *vec3;
+  float v15;
+  float x2;
+  float v17;
+  float v18;
+  float v19;
+  float v20;
+  float v21;
+  float v22;
+  cItem *pItem;
+  float v24;
+  float dst[3][4];
 
-  PSMTXCopy(a1->m_mat_C, dst);
+  PSMTXCopy(pzlBoard2->m_mat_C, dst);
   v15 = pzlBoard::m_grid_size;
-  if ( (pzlBoard::cellState(a1, x, y) & 0x82) == 0 )
+  if ( (pzlBoard::cellState(pzlBoard2, x, y) & 0x82) == 0 )
   {
-    v5 = pzlBoard::cell(a1, x, y);
-    *v5 |= 0x80u;
-    Piece = (itemPiece *)pzlBoard::getPiece(a1, x, y);
+    cellRet = pzlBoard::cell(pzlBoard2, x, y);
+    *cellRet |= 0x80u;
+    Piece = (itemPiece *)pzlBoard::getPiece(pzlBoard2, x, y);
     if ( Piece )
       pItem = Piece->pItem;
     else
       pItem = 0;
     v21 = (float)y;
     v18 = v21;
-    for ( i = (itemPiece *)pzlBoard::getPiece(a1, x, (int)v21); i; i = (itemPiece *)pzlBoard::getPiece(
-                                                                                        a1,
+    for ( i = (itemPiece *)pzlBoard::getPiece(pzlBoard2, x, (int)v21); i; i = (itemPiece *)pzlBoard::getPiece(
+                                                                                        pzlBoard2,
                                                                                         x,
                                                                                         (int)v18) )
     {
@@ -431,8 +438,8 @@ void __usercall drawCursor(pzlBoard *a1@<ecx>, int x, int y, int a4)
         break;
       v18 = v18 + 1.0;
     }
-    for ( j = (itemPiece *)pzlBoard::getPiece(a1, x, (int)v21); j; j = (itemPiece *)pzlBoard::getPiece(
-                                                                                        a1,
+    for ( j = (itemPiece *)pzlBoard::getPiece(pzlBoard2, x, (int)v21); j; j = (itemPiece *)pzlBoard::getPiece(
+                                                                                        pzlBoard2,
                                                                                         x,
                                                                                         (int)v21) )
     {
@@ -441,37 +448,37 @@ void __usercall drawCursor(pzlBoard *a1@<ecx>, int x, int y, int a4)
       v21 = v21 - 1.0;
     }
     v22 = v21 + 1.0;
-    v16 = (float)x;
-    v19 = v16;
-    v9 = (itemPiece *)pzlBoard::getPiece(a1, (int)v16, y);
-    if ( v9 )
+    x2 = (float)x;
+    v19 = x2;
+    itemPiece2 = (itemPiece *)pzlBoard::getPiece(pzlBoard2, (int)x2, y);
+    if ( itemPiece2 )
     {
       do
       {
-        v10 = pItem;
-        if ( pItem != v9->pItem )
+        item = pItem;
+        if ( pItem != itemPiece2->pItem )
           break;
         v19 = v19 - 1.0;
-        v9 = (itemPiece *)pzlBoard::getPiece(a1, (int)v19, y);
+        itemPiece2 = (itemPiece *)pzlBoard::getPiece(pzlBoard2, (int)v19, y);
       }
-      while ( v9 );
+      while ( itemPiece2 );
     }
     else
     {
-      v10 = pItem;
+      item = pItem;
     }
     v20 = v19 + 1.0;
     v24 = (float)x;
-    for ( k = (itemPiece *)pzlBoard::getPiece(a1, (int)v16, y); k; k = (itemPiece *)pzlBoard::getPiece(
-                                                                                        a1,
+    for ( k = (itemPiece *)pzlBoard::getPiece(pzlBoard2, (int)x2, y); k; k = (itemPiece *)pzlBoard::getPiece(
+                                                                                        pzlBoard2,
                                                                                         (int)v24,
                                                                                         y) )
     {
-      if ( v10 != k->pItem )
+      if ( item != k->pItem )
         break;
       v24 = v24 + 1.0;
     }
-    v12 = p1;
+    vec2 = p1;
     p1[0].x = v20;
     p1[0].y = v18;
     p1[0].z = 0.0;
@@ -486,26 +493,23 @@ void __usercall drawCursor(pzlBoard *a1@<ecx>, int x, int y, int a4)
     p1[3].x = v20;
     do
     {
-      v12->x = v12->x * v15;
+      vec2->x = vec2->x * v15;
       v17 = -v15;
-      v12->y = v17 * v12->y;
-      PSMTXMultVec(dst, v12, v12);
-      ++v12;
+      vec2->y = v17 * vec2->y;
+      PSMTXMultVec(dst, vec2, vec2);
+      ++vec2;
     }
-    while ( (int)v12 < (int)&stru_87BAE0 );
+    while ( (int)vec2 < (int)&stru_87BAE0 );
     if ( a4 )
     {
       v13 = 0;
-      v14 = p1;
+      vec3 = p1;
       do
-        ss_Draw_line3d(v14++, &p1[++v13 % 4], dword_81D17C, dword_81D180, 0, 0, word_81D184, word_87BAAC);
-      while ( (int)v14 < (int)&stru_87BAE0 );
+        ss_Draw_line3d(vec3++, &p1[++v13 % 4], dword_81D17C, dword_81D180, 0, 0, word_81D184, word_87BAAC);
+      while ( (int)vec3 < (int)&stru_87BAE0 );
     }
   }
 }
-// 866C24: using guessed type float pzlBoard::m_grid_size;
-// 87BAAC: using guessed type __int16 word_87BAAC;
-// 87BAE0: using guessed type Vec stru_87BAE0;
 
 //======================================================================
 // drawGridLine
@@ -513,125 +517,125 @@ void __usercall drawCursor(pzlBoard *a1@<ecx>, int x, int y, int a4)
 // 1.1.0 FO: 0x00387860 | RVA: 0x00388460 | VA: 0x00788460 | code: same
 // called by: pieceModelInit, pzzlCursorDisp
 //======================================================================
-void __cdecl drawGridLine(SUB_SCREEN *a1)
+void drawGridLine(SUB_SCREEN *subScreen)
 {
-  double v1; // st7
-  pzlBoard *m_board_0; // eax
-  int m_size_x_4; // ecx
-  int m_size_y_5; // eax
-  uint32_t v5; // esi
-  OT_TYPE v6; // di
-  uint16_t v7; // bx
-  double v8; // st6
-  bool v9; // zf
-  double v10; // st7
-  pzlBoard *m_space_4; // eax
-  int v12; // ecx
-  int v13; // eax
-  uint32_t v14; // esi
-  OT_TYPE v15; // di
-  uint16_t v16; // bx
-  double v17; // st6
-  int v18; // [esp+Ch] [ebp-74h]
-  int v19; // [esp+Ch] [ebp-74h]
-  int v20; // [esp+10h] [ebp-70h]
-  int v21; // [esp+10h] [ebp-70h]
-  float v22; // [esp+14h] [ebp-6Ch]
-  int v23; // [esp+18h] [ebp-68h]
-  int v24; // [esp+18h] [ebp-68h]
-  int v25; // [esp+18h] [ebp-68h]
-  int v26; // [esp+18h] [ebp-68h]
-  Vec p1; // [esp+1Ch] [ebp-64h] BYREF
-  Vec p0; // [esp+28h] [ebp-58h] BYREF
-  Vec v29; // [esp+34h] [ebp-4Ch] BYREF
-  Vec src; // [esp+40h] [ebp-40h] BYREF
-  float dst[3][4]; // [esp+4Ch] [ebp-34h] BYREF
+  double v1;
+  pzlBoard *board;
+  int size_x;
+  int size_y;
+  uint32_t col2;
+  OT_TYPE ot_type;
+  uint16_t ot_num;
+  double v8;
+  bool flag;
+  double v10;
+  pzlBoard *space;
+  int size_x2;
+  int v13;
+  uint32_t col3;
+  OT_TYPE ot_type2;
+  uint16_t ot_num2;
+  double v17;
+  int size_x3;
+  int v19;
+  int size_y2;
+  int v21;
+  float v22;
+  int v23;
+  int v24;
+  int v25;
+  int v26;
+  Vec p1;
+  Vec p0;
+  Vec vec2;
+  Vec src;
+  float dst[3][4];
 
   v22 = pzlBoard::m_grid_size;
-  PSMTXCopy(a1->puzzlePlayer_2AC->m_board_0->m_mat_C, dst);
+  PSMTXCopy(subScreen->puzzlePlayer_2AC->m_board_0->m_mat_C, dst);
   v1 = 0.0;
-  m_board_0 = a1->puzzlePlayer_2AC->m_board_0;
-  m_size_x_4 = m_board_0->m_size_x_4;
-  m_size_y_5 = m_board_0->m_size_y_5;
+  board = subScreen->puzzlePlayer_2AC->m_board_0;
+  size_x = board->m_size_x_4;
+  size_y = board->m_size_y_5;
   src.x = 0.0;
   src.y = 0.0;
-  v5 = dword_81D194;
+  col2 = dword_81D194;
   src.z = 0.0;
-  v6 = word_81D190;
-  v7 = word_87BAF0;
-  v20 = m_size_y_5;
-  v29.x = 0.0;
-  v18 = m_size_x_4;
-  v29.z = 0.0;
+  ot_type = word_81D190;
+  ot_num = word_87BAF0;
+  size_y2 = size_y;
+  vec2.x = 0.0;
+  size_x3 = size_x;
+  vec2.z = 0.0;
   v8 = v22;
-  v29.y = 0.0 - (double)m_size_y_5 * v22;
-  if ( m_size_x_4 >= 0 )
+  vec2.y = 0.0 - (double)size_y * v22;
+  if ( size_x >= 0 )
   {
-    v23 = m_size_x_4 + 1;
+    v23 = size_x + 1;
     do
     {
       PSMTXMultVec(dst, &src, &p0);
-      PSMTXMultVec(dst, &v29, &p1);
-      ss_Draw_line3d(&p0, &p1, v5, 6u, 0, 1u, v6, v7);
-      v9 = v23-- == 1;
+      PSMTXMultVec(dst, &vec2, &p1);
+      ss_Draw_line3d(&p0, &p1, col2, 6u, 0, 1u, ot_type, ot_num);
+      flag = v23-- == 1;
       src.x = src.x + v22;
-      v29.x = v29.x + v22;
+      vec2.x = vec2.x + v22;
     }
-    while ( !v9 );
-    m_size_y_5 = v20;
+    while ( !flag );
+    size_y = size_y2;
     v8 = v22;
     v1 = 0.0;
   }
   src.x = v1;
   src.y = src.x;
   src.z = src.x;
-  v29.y = src.x;
-  v29.z = src.x;
-  v29.x = v8 * (double)v18 + 0.0;
-  if ( m_size_y_5 >= 0 )
+  vec2.y = src.x;
+  vec2.z = src.x;
+  vec2.x = v8 * (double)size_x3 + 0.0;
+  if ( size_y >= 0 )
   {
-    v24 = m_size_y_5 + 1;
+    v24 = size_y + 1;
     do
     {
       PSMTXMultVec(dst, &src, &p1);
-      PSMTXMultVec(dst, &v29, &p0);
-      ss_Draw_line3d(&p1, &p0, v5, 6u, 0, 1u, v6, v7);
-      v9 = v24-- == 1;
+      PSMTXMultVec(dst, &vec2, &p0);
+      ss_Draw_line3d(&p1, &p0, col2, 6u, 0, 1u, ot_type, ot_num);
+      flag = v24-- == 1;
       src.y = src.y - v22;
-      v29.y = v29.y - v22;
+      vec2.y = vec2.y - v22;
     }
-    while ( !v9 );
+    while ( !flag );
   }
-  PSMTXCopy(a1->puzzlePlayer_2AC->m_space_4->m_mat_C, dst);
+  PSMTXCopy(subScreen->puzzlePlayer_2AC->m_space_4->m_mat_C, dst);
   v10 = 0.0;
-  m_space_4 = a1->puzzlePlayer_2AC->m_space_4;
-  v12 = m_space_4->m_size_x_4;
-  v13 = m_space_4->m_size_y_5;
+  space = subScreen->puzzlePlayer_2AC->m_space_4;
+  size_x2 = space->m_size_x_4;
+  v13 = space->m_size_y_5;
   src.x = 0.0;
   src.y = 0.0;
-  v14 = dword_81D18C;
+  col3 = dword_81D18C;
   src.z = 0.0;
-  v15 = word_81D188;
-  v16 = word_87BAEC;
+  ot_type2 = word_81D188;
+  ot_num2 = word_87BAEC;
   v21 = v13;
-  v29.x = 0.0;
-  v19 = v12;
-  v29.z = 0.0;
+  vec2.x = 0.0;
+  v19 = size_x2;
+  vec2.z = 0.0;
   v17 = v22;
-  v29.y = 0.0 - (double)v13 * v22;
-  if ( v12 >= 0 )
+  vec2.y = 0.0 - (double)v13 * v22;
+  if ( size_x2 >= 0 )
   {
-    v25 = v12 + 1;
+    v25 = size_x2 + 1;
     do
     {
       PSMTXMultVec(dst, &src, &p1);
-      PSMTXMultVec(dst, &v29, &p0);
-      ss_Draw_line3d(&p1, &p0, v14, 6u, 0, 1u, v15, v16);
-      v9 = v25-- == 1;
+      PSMTXMultVec(dst, &vec2, &p0);
+      ss_Draw_line3d(&p1, &p0, col3, 6u, 0, 1u, ot_type2, ot_num2);
+      flag = v25-- == 1;
       src.x = src.x + v22;
-      v29.x = v29.x + v22;
+      vec2.x = vec2.x + v22;
     }
-    while ( !v9 );
+    while ( !flag );
     v13 = v21;
     v17 = v22;
     v10 = 0.0;
@@ -639,29 +643,24 @@ void __cdecl drawGridLine(SUB_SCREEN *a1)
   src.x = v10;
   src.y = src.x;
   src.z = src.x;
-  v29.y = src.x;
-  v29.z = src.x;
-  v29.x = v17 * (double)v19 + 0.0;
+  vec2.y = src.x;
+  vec2.z = src.x;
+  vec2.x = v17 * (double)v19 + 0.0;
   if ( v13 >= 0 )
   {
     v26 = v13 + 1;
     do
     {
       PSMTXMultVec(dst, &src, &p1);
-      PSMTXMultVec(dst, &v29, &p0);
-      ss_Draw_line3d(&p1, &p0, v14, 6u, 0, 1u, v15, v16);
-      v9 = v26-- == 1;
+      PSMTXMultVec(dst, &vec2, &p0);
+      ss_Draw_line3d(&p1, &p0, col3, 6u, 0, 1u, ot_type2, ot_num2);
+      flag = v26-- == 1;
       src.y = src.y - v22;
-      v29.y = v29.y - v22;
+      vec2.y = vec2.y - v22;
     }
-    while ( !v9 );
+    while ( !flag );
   }
 }
-// 81D188: using guessed type __int16 word_81D188;
-// 81D190: using guessed type __int16 word_81D190;
-// 866C24: using guessed type float pzlBoard::m_grid_size;
-// 87BAEC: using guessed type __int16 word_87BAEC;
-// 87BAF0: using guessed type __int16 word_87BAF0;
 
 //======================================================================
 // puzzleCameraInit
@@ -669,9 +668,9 @@ void __cdecl drawGridLine(SUB_SCREEN *a1)
 // 1.1.0 FO: 0x00387C20 | RVA: 0x00388820 | VA: 0x00788820 | code: same
 // called by: SsShopMain::init
 //======================================================================
-void __cdecl puzzleCameraInit(SUB_SCREEN *a1, CAMERA *a2)
+void puzzleCameraInit(SUB_SCREEN *subScreen, CAMERA *pCam)
 {
-  sscrnCameraInit(a1, a2);
+  sscrnCameraInit(subScreen, pCam);
 }
 
 //======================================================================
@@ -679,40 +678,41 @@ void __cdecl puzzleCameraInit(SUB_SCREEN *a1, CAMERA *a2)
 // FO: 0x00386B70 | RVA: 0x00387770 | VA: 0x00787770 | address: VERIFIED
 // 1.1.0 FO: 0x00387C30 | RVA: 0x00388830 | VA: 0x00788830 | code: same
 // called by: PieceCommand::init, PieceCommand::move, caseModelMove, pieceModelDisp, pzzlEquipDisp
+// call: char __usercall puzzlePos2screenPos@<al>(const Vec *a1@<edi>, Vec *a2@<esi>)
 //======================================================================
-char __usercall puzzlePos2screenPos@<al>(const Vec *a1@<edi>, Vec *a2@<esi>)
+char puzzlePos2screenPos(const Vec *src2, Vec *dst)
 {
-  double v2; // st6
-  double z; // st7
-  double v5; // st7
-  float v6; // [esp+0h] [ebp-3Ch]
-  float v7; // [esp+0h] [ebp-3Ch]
-  float v8; // [esp+4h] [ebp-38h]
-  float v9; // [esp+4h] [ebp-38h]
-  float v10; // [esp+4h] [ebp-38h]
-  float v11; // [esp+4h] [ebp-38h]
-  float inv[3][4]; // [esp+8h] [ebp-34h] BYREF
+  double v2;
+  double z;
+  double v5;
+  float v6;
+  float z2;
+  float v8;
+  float tanRet;
+  float v10;
+  float v11;
+  float inv[3][4];
 
   PSMTXInverse(pG->Camera_74.mat_0, inv);
-  PSMTXMultVec(inv, a1, a2);
+  PSMTXMultVec(inv, src2, dst);
   v2 = ZNEAR;
   if ( ZNEAR < 0.0 )
     v2 = -v2;
   v6 = v2;
-  if ( v6 * -1.0 < a2->z )
+  if ( v6 * -1.0 < dst->z )
     return 0;
-  z = a2->z;
+  z = dst->z;
   if ( z < 0.0 )
     z = -z;
-  v7 = z;
+  z2 = z;
   v8 = pG->Camera_74.CamPoint_A4.Fovy_1C * 0.5 * 0.01745329300562541;
-  v9 = tan(v8);
-  v10 = v9 * v7;
+  tanRet = tan(v8);
+  v10 = tanRet * z2;
   v5 = v10;
   v11 = 1.333333373069763 * v10;
-  a2->x = 320.0 / v11 * a2->x;
-  a2->y = 240.0 / v5 * a2->y;
-  a2->z = a2->z * 0.0;
+  dst->x = 320.0 / v11 * dst->x;
+  dst->y = 240.0 / v5 * dst->y;
+  dst->z = dst->z * 0.0;
   return 1;
 }
 
@@ -721,26 +721,27 @@ char __usercall puzzlePos2screenPos@<al>(const Vec *a1@<edi>, Vec *a2@<esi>)
 // FO: 0x00386CB0 | RVA: 0x003878B0 | VA: 0x007878B0 | address: VERIFIED
 // 1.1.0 FO: 0x00387D70 | RVA: 0x00388970 | VA: 0x00788970 | code: same
 // called by: caseModelMove
+// call: void __usercall screenPos2puzzlePos(Vec *a1@<edi>, Vec *a2)
 //======================================================================
-void __usercall screenPos2puzzlePos(Vec *a1@<edi>, Vec *a2)
+void screenPos2puzzlePos(Vec *vec2, Vec *vec3)
 {
-  double v3; // st7
-  float v4; // [esp+10h] [ebp+8h]
-  float v5; // [esp+10h] [ebp+8h]
-  float v6; // [esp+10h] [ebp+8h]
-  float v7; // [esp+10h] [ebp+8h]
+  double v3;
+  float v4;
+  float tanRet;
+  float Campos_z;
+  float v7;
 
   v4 = pG->Camera_74.CamPoint_A4.Fovy_1C * 0.5 * 3.141592741012573 / 180.0;
-  v5 = tan(v4);
-  v6 = v5 * pG->Camera_74.CamPoint_A4.Campos_0.z;
-  v3 = v6;
-  if ( v6 < 0.0 )
+  tanRet = tan(v4);
+  Campos_z = tanRet * pG->Camera_74.CamPoint_A4.Campos_0.z;
+  v3 = Campos_z;
+  if ( Campos_z < 0.0 )
   {
     v7 = -v3;
     v3 = v7;
   }
-  a1->x = a2->x * v3 / 240.0;
-  a1->y = v3 * a2->y / 240.0;
+  vec2->x = vec3->x * v3 / 240.0;
+  vec2->y = v3 * vec3->y / 240.0;
 }
 
 //======================================================================
@@ -749,75 +750,75 @@ void __usercall screenPos2puzzlePos(Vec *a1@<edi>, Vec *a2)
 // 1.1.0 FO: 0x00387E10 | RVA: 0x00388A10 | VA: 0x00788A10 | code: same
 // called by: pieceModelInit
 //======================================================================
-int __cdecl pieceTblInit(SUB_SCREEN *a1)
+int pieceTblInit(SUB_SCREEN *subScreen)
 {
-  int result; // eax
-  ITEM_PIECE_INFO *v2; // ecx
-  uint16_t item_id_0; // bx
-  int v4; // edi
-  unsigned __int16 v5; // cx
-  int v6; // esi
-  unsigned __int16 v7; // cx
-  int v8; // [esp+0h] [ebp-4h]
+  int result;
+  ITEM_PIECE_INFO *itemPieceInfo;
+  uint16_t item_id;
+  int item_id2;
+  uint16_t v5;
+  int v6;
+  uint16_t v7;
+  int v8;
 
   result = 0;
   v8 = 0;
   if ( piece_info[0].item_id_0 != 0xFFFF )
   {
-    v2 = piece_info;
+    itemPieceInfo = piece_info;
     do
     {
-      item_id_0 = v2->item_id_0;
-      v4 = v2->item_id_0;
-      switch ( v2->item_id_0 )
+      item_id = itemPieceInfo->item_id_0;
+      item_id2 = itemPieceInfo->item_id_0;
+      switch ( itemPieceInfo->item_id_0 )
       {
-        case 0u:
-        case 4u:
-        case 7u:
-        case 0x18u:
-        case 0x1Au:
-        case 0x20u:
-        case 0x6Au:
-        case 0xA0u:
+        case 0:
+        case 4:
+        case 7:
+        case 0x18:
+        case 0x1A:
+        case 0x20:
+        case 0x6A:
+        case 0xA0:
           v5 = 0;
           break;
-        case 1u:
-        case 2u:
-        case 0xEu:
+        case 1:
+        case 2:
+        case 0xE:
           v5 = 1;
           break;
-        case 6u:
-        case 0x19u:
-        case 0x1Cu:
+        case 6:
+        case 0x19:
+        case 0x1C:
           v5 = 6;
           break;
-        case 8u:
-        case 9u:
-        case 0xAu:
+        case 8:
+        case 9:
+        case 0xA:
           v5 = 8;
           break;
-        case 0x12u:
-        case 0x13u:
-        case 0x14u:
-        case 0x15u:
-        case 0x16u:
-        case 0xA8u:
+        case 0x12:
+        case 0x13:
+        case 0x14:
+        case 0x15:
+        case 0x16:
+        case 0xA8:
           v5 = 0x12;
           break;
-        case 0x17u:
-        case 0x35u:
-        case 0x6Du:
+        case 0x17:
+        case 0x35:
+        case 0x6D:
           v5 = 0x35;
           break;
-        case 0x40u:
+        case 0x40:
           v5 = 0x21;
           break;
         default:
-          v5 = v2->item_id_0;
+          v5 = itemPieceInfo->item_id_0;
           break;
       }
       v6 = 2 * v5 + 4;
-      switch ( v4 )
+      switch ( item_id2 )
       {
         case 0x40:
           v7 = 0x21;
@@ -830,15 +831,15 @@ int __cdecl pieceTblInit(SUB_SCREEN *a1)
           v7 = 0x95;
           break;
         default:
-          v7 = item_id_0;
+          v7 = item_id;
           break;
       }
-      piece_info[result].model_50.bin_addr_0 = (uint32_t)&a1->ssPzzlMain_1E0[*(_DWORD *)&a1->ssPzzlMain_1E0[4 * v6]];
-      piece_info[result].model_50.tpl_addr_4 = (uint32_t)&a1->ssPzzlMain_1E0[*(_DWORD *)&a1->ssPzzlMain_1E0[8 * v7 + 0x14]];
+      piece_info[result].model_50.bin_addr_0 = (uint32_t)&subScreen->ssPzzlMain_1E0[*(uint32_t *)&subScreen->ssPzzlMain_1E0[4 * v6]];
+      piece_info[result].model_50.tpl_addr_4 = (uint32_t)&subScreen->ssPzzlMain_1E0[*(uint32_t *)&subScreen->ssPzzlMain_1E0[8 * v7 + 0x14]];
       result = ++v8;
-      v2 = &piece_info[v8];
+      itemPieceInfo = &piece_info[v8];
     }
-    while ( v2->item_id_0 != 0xFFFF );
+    while ( itemPieceInfo->item_id_0 != 0xFFFF );
   }
   return result * 0x58;
 }
@@ -849,13 +850,13 @@ int __cdecl pieceTblInit(SUB_SCREEN *a1)
 // 1.1.0 FO: 0x003880D0 | RVA: 0x00388CD0 | VA: 0x00788CD0 | code: same
 // called by: BuyItemNum::move, PieceCombine::move, PzzlThinking::move, pieceModelDisp
 //======================================================================
-void __cdecl pieceModelOrientation(SUB_SCREEN *a1, itemPiece *p_piece)
+void pieceModelOrientation(SUB_SCREEN *subScreen, itemPiece *p_piece)
 {
-  cMap *pModel; // esi
-  double v3; // st7
-  double v4; // st7
-  double v5; // st7
-  pzlBoard *m_p_active_board_30; // ebx
+  cMap *pModel;
+  double v3;
+  double v4;
+  double v5;
+  pzlBoard *p_active_board;
   void (__thiscall *matUpdate)(cCoord *__hidden); // eax
 
   if ( p_piece )
@@ -912,29 +913,28 @@ LABEL_13:
     }
     if ( (p_piece->m_place_21 & 2) != 0 )
     {
-      m_p_active_board_30 = a1->puzzlePlayer_2AC->m_p_active_board_30;
+      p_active_board = subScreen->puzzlePlayer_2AC->m_p_active_board_30;
     }
-    else if ( pzlBoard::search(a1->puzzlePlayer_2AC->m_board_0, p_piece) )
+    else if ( pzlBoard::search(subScreen->puzzlePlayer_2AC->m_board_0, p_piece) )
     {
-      m_p_active_board_30 = a1->puzzlePlayer_2AC->m_board_0;
+      p_active_board = subScreen->puzzlePlayer_2AC->m_board_0;
     }
-    else if ( pzlBoard::search(a1->puzzlePlayer_2AC->m_space_4, p_piece) )
+    else if ( pzlBoard::search(subScreen->puzzlePlayer_2AC->m_space_4, p_piece) )
     {
-      m_p_active_board_30 = a1->puzzlePlayer_2AC->m_space_4;
+      p_active_board = subScreen->puzzlePlayer_2AC->m_space_4;
     }
     else
     {
-      m_p_active_board_30 = a1->puzzlePlayer_2AC->m_space_4;
+      p_active_board = subScreen->puzzlePlayer_2AC->m_space_4;
     }
     matUpdate = pModel->matUpdate;
     pModel->pos_94.x = (p_piece->m_pos_x_14 + 0.5) * pzlBoard::m_grid_size;
     pModel->pos_94.y = (p_piece->m_pos_y_18 + 0.5) * (pzlBoard::m_grid_size * -1.0);
     matUpdate(pModel);
-    PSMTXConcat(m_p_active_board_30->m_mat_C, pModel->mat_C, pModel->mat_C);
+    PSMTXConcat(p_active_board->m_mat_C, pModel->mat_C, pModel->mat_C);
     cModel::partsWorldCalc(pModel);
   }
 }
-// 866C24: using guessed type float pzlBoard::m_grid_size;
 
 //======================================================================
 // getPieceVertex_maybe
@@ -943,31 +943,31 @@ LABEL_13:
 // GameCube name: getPieceVertex
 // called by: CalculateItemPieceVertex, pieceFrameDisp, pieceModelDisp
 //======================================================================
-void __cdecl getPieceVertex_maybe(cMap *a1, Vec *a2, char a3)
+void getPieceVertex_maybe(cMap *map, Vec *vec2, char a3)
 {
-  cModelInfo *pModelInfo_15C; // eax
-  int v4; // esi
-  double v5; // st7
-  double x; // st5
-  double v7; // st5
-  double y; // st6
-  double v9; // st6
-  Vec *v10; // esi
-  int v11; // edi
-  float v12; // [esp+14h] [ebp-38h]
-  float v13; // [esp+14h] [ebp-38h]
-  float v14; // [esp+14h] [ebp-38h]
-  float v15; // [esp+14h] [ebp-38h]
-  float scale; // [esp+14h] [ebp-38h]
-  Vec b; // [esp+18h] [ebp-34h] BYREF
-  Vec v18; // [esp+24h] [ebp-28h] BYREF
-  Vec a; // [esp+30h] [ebp-1Ch] BYREF
-  Vec src; // [esp+3Ch] [ebp-10h] BYREF
+  cModelInfo *pModelInfo;
+  int v4;
+  double v5;
+  double x;
+  double v7;
+  double y;
+  double v9;
+  Vec *a_b;
+  int v11;
+  float x2;
+  float v13;
+  float y2;
+  float v15;
+  float scale;
+  Vec b;
+  Vec vec3;
+  Vec a;
+  Vec src;
 
-  pModelInfo_15C = a1->pModelInfo_15C;
-  src.x = pModelInfo_15C->boundingBox_38.w_18;
+  pModelInfo = map->pModelInfo_15C;
+  src.x = pModelInfo->boundingBox_38.w_18;
   v4 = 0;
-  src.y = pModelInfo_15C->boundingBox_38.h_1C;
+  src.y = pModelInfo->boundingBox_38.h_1C;
   v5 = 0.0;
   src.z = 0.0;
   while ( 1 )
@@ -984,8 +984,8 @@ void __cdecl getPieceVertex_maybe(cMap *a1, Vec *a2, char a3)
         x = src.x;
         if ( src.x < v5 )
           x = -x;
-        v12 = x;
-        src.x = -1.0 * v12;
+        x2 = x;
+        src.x = -1.0 * x2;
         if ( src.y < v5 )
           src.y = -src.y;
         break;
@@ -998,8 +998,8 @@ void __cdecl getPieceVertex_maybe(cMap *a1, Vec *a2, char a3)
         y = src.y;
         if ( src.y < v5 )
           y = -y;
-        v14 = y;
-        src.y = -1.0 * v14;
+        y2 = y;
+        src.y = -1.0 * y2;
         break;
       case 3:
         if ( src.x < v5 )
@@ -1013,38 +1013,38 @@ void __cdecl getPieceVertex_maybe(cMap *a1, Vec *a2, char a3)
       default:
         break;
     }
-    PSMTXMultVecSR(a1->mat_C, &src, &b);
-    a.x = a1->mat_C[0][3];
-    a.y = a1->mat_C[1][3];
-    a.z = a1->mat_C[2][3];
-    PSVECAdd(&a, &b, &a2[v4++]);
+    PSMTXMultVecSR(map->mat_C, &src, &b);
+    a.x = map->mat_C[0][3];
+    a.y = map->mat_C[1][3];
+    a.z = map->mat_C[2][3];
+    PSVECAdd(&a, &b, &vec2[v4++]);
     if ( v4 >= 4 )
       break;
     v5 = 0.0;
   }
-  if ( !a3 && 0.0 != a1->pos_94.z )
+  if ( !a3 && 0.0 != map->pos_94.z )
   {
-    a.x = a1->mat_C[0][2];
-    a.y = a1->mat_C[1][2];
-    a.z = a1->mat_C[2][2];
-    v18.x = 0.0;
-    v18.y = 0.0;
-    v18.z = 1.0;
-    if ( PSVECDotProduct(&a, &v18) <= 0.0 )
+    a.x = map->mat_C[0][2];
+    a.y = map->mat_C[1][2];
+    a.z = map->mat_C[2][2];
+    vec3.x = 0.0;
+    vec3.y = 0.0;
+    vec3.z = 1.0;
+    if ( PSVECDotProduct(&a, &vec3) <= 0.0 )
     {
-      scale = a1->pos_94.z * -1.0;
+      scale = map->pos_94.z * -1.0;
       PSVECScale(&a, &a, scale);
     }
     else
     {
-      PSVECScale(&a, &a, a1->pos_94.z);
+      PSVECScale(&a, &a, map->pos_94.z);
     }
-    v10 = a2;
+    a_b = vec2;
     v11 = 4;
     do
     {
-      PSVECSubtract(v10, &a, v10);
-      ++v10;
+      PSVECSubtract(a_b, &a, a_b);
+      ++a_b;
       --v11;
     }
     while ( v11 );
@@ -1056,27 +1056,28 @@ void __cdecl getPieceVertex_maybe(cMap *a1, Vec *a2, char a3)
 // FO: 0x00387510 | RVA: 0x00388110 | VA: 0x00788110 | address: VERIFIED
 // 1.1.0 FO: 0x003885D0 | RVA: 0x003891D0 | VA: 0x007891D0 | code: same
 // called by: pieceModelDisp, pieceModelInit, pzzlCursorDisp, pzzlEquipDisp
+// call: void __usercall pieceFrameDisp(int ecx0@<ecx>, cMap *a1, uint8_t a2)
 //======================================================================
-void __usercall pieceFrameDisp(int ecx0@<ecx>, cMap *a1, unsigned __int8 a2)
+void pieceFrameDisp(int ecx0, cMap *map, uint8_t a2)
 {
-  int v4; // ebx
-  Vec *p_b; // edi
-  int i; // esi
-  int v7; // eax
-  int v8; // [esp+10h] [ebp-4Ch]
-  int v9; // [esp+18h] [ebp-44h]
-  Vec a; // [esp+1Ch] [ebp-40h] BYREF
-  Vec b; // [esp+28h] [ebp-34h] BYREF
-  _DWORD v12[3]; // [esp+34h] [ebp-28h] BYREF
-  _DWORD v13[3]; // [esp+40h] [ebp-1Ch] BYREF
-  _DWORD v14[3]; // [esp+4Ch] [ebp-10h] BYREF
+  int v4;
+  Vec *p_b;
+  int i;
+  int v7;
+  int v8;
+  int v9;
+  Vec a;
+  Vec b;
+  uint32_t v12[3];
+  uint32_t argC[3];
+  uint32_t v14[3];
 
-  if ( a1 && a1->pModelInfo_15C )
+  if ( map && map->pModelInfo_15C )
   {
-    getPieceVertex_maybe(a1, &b, 0);
+    getPieceVertex_maybe(map, &b, 0);
     switch ( a2 )
     {
-      case 0u:
+      case 0:
         v4 = 0xFFFFFFFF;
         p_b = &b;
         v9 = 4;
@@ -1111,71 +1112,55 @@ void __usercall pieceFrameDisp(int ecx0@<ecx>, cMap *a1, unsigned __int8 a2)
         }
         while ( v9 );
         break;
-      case 1u:
-        ss_Draw_tile3d(&b, v12, v14, v13, ecx0, dword_87BB0C, dword_81D1A8, (OT_TYPE)word_81D1AC, word_87BB10);
+      case 1:
+        ss_Draw_tile3d(&b, v12, v14, argC, ecx0, dword_87BB0C, dword_81D1A8, (OT_TYPE)word_81D1AC, word_87BB10);
         break;
-      case 2u:
-        ss_Draw_tile3d(&b, v12, v14, v13, ecx0, dword_87BB04, 1, (OT_TYPE)word_81D1A4, word_87BB08);
+      case 2:
+        ss_Draw_tile3d(&b, v12, v14, argC, ecx0, dword_87BB04, 1, (OT_TYPE)word_81D1A4, word_87BB08);
         break;
-      case 3u:
-        ss_Draw_tile3d(&b, v12, v14, v13, ecx0, dword_87BAFC, 1, (OT_TYPE)word_81D1A0, word_87BB00);
+      case 3:
+        ss_Draw_tile3d(&b, v12, v14, argC, ecx0, dword_87BAFC, 1, (OT_TYPE)word_81D1A0, word_87BB00);
         break;
-      case 4u:
-        ss_Draw_tile3d(&b, v12, v14, v13, dword_81D198, dword_87BAF4, 1, (OT_TYPE)word_81D19C, word_87BAF8);
+      case 4:
+        ss_Draw_tile3d(&b, v12, v14, argC, dword_81D198, dword_87BAF4, 1, (OT_TYPE)word_81D19C, word_87BAF8);
         break;
       default:
         return;
     }
   }
 }
-// 81D198: using guessed type int dword_81D198;
-// 81D19C: using guessed type __int16 word_81D19C;
-// 81D1A0: using guessed type __int16 word_81D1A0;
-// 81D1A4: using guessed type __int16 word_81D1A4;
-// 81D1A8: using guessed type int dword_81D1A8;
-// 81D1AC: using guessed type __int16 word_81D1AC;
-// 81D1B8: using guessed type __int16 word_81D1B8;
-// 81D1BC: using guessed type float flt_81D1BC;
-// 87BAF4: using guessed type int dword_87BAF4;
-// 87BAF8: using guessed type __int16 word_87BAF8;
-// 87BAFC: using guessed type int dword_87BAFC;
-// 87BB00: using guessed type __int16 word_87BB00;
-// 87BB04: using guessed type int dword_87BB04;
-// 87BB08: using guessed type __int16 word_87BB08;
-// 87BB0C: using guessed type int dword_87BB0C;
-// 87BB10: using guessed type __int16 word_87BB10;
-// 87BB14: using guessed type __int16 word_87BB14;
 
 //======================================================================
 // CalculateItemPieceVertex
 // FO: 0x003877E0 | RVA: 0x003883E0 | VA: 0x007883E0 | address: VERIFIED
 // 1.1.0 FO: 0x003888A0 | RVA: 0x003894A0 | VA: 0x007894A0 | code: same
 // called by: PieceCommand::init, PieceCommand::move, pzzlEquipDisp
+// call: void __usercall CalculateItemPieceVertex(Vec *ecx0@<ecx>, itemPiece *a1, int a2)
 //======================================================================
-void __usercall CalculateItemPieceVertex(Vec *ecx0@<ecx>, itemPiece *a1, int a2)
+void CalculateItemPieceVertex(Vec *ecx0, itemPiece *itemPiece2, int a2)
 {
-  Vec *p_a; // esi
-  int v4; // edi
-  int v5; // ecx
-  float *p_y; // edx
-  int v7; // eax
-  float v8; // edx
-  float v9; // ecx
-  float v10; // edx
-  int v11; // ecx
-  float *v12; // edx
-  float *v13; // edx
-  float *v14; // edx
-  float v15; // edx
-  float v16; // eax
-  float y; // edx
-  float z; // ecx
-  Vec b; // [esp+14h] [ebp-40h] BYREF
-  Vec v21; // [esp+20h] [ebp-34h] BYREF
-  Vec a; // [esp+2Ch] [ebp-28h] BYREF
+  Vec *p_a;
+  int v4;
+  int v5;
+  float *p_y;
+  int v7;
+  float v8;
+  float v9;
+  float v10;
+  int v11;
+  float *v12;
+  float *v13;
+  float *v14;
+  float v15;
+  float v16;
+  float y;
+  float z;
+  Vec b;
+  Vec vec2;
+  Vec a;
 
-  getPieceVertex_maybe(a1->pModel, &v21, 0);
-  b = v21;
+  getPieceVertex_maybe(itemPiece2->pModel, &vec2, 0);
+  b = vec2;
   p_a = &a;
   v4 = 3;
   do
@@ -1189,8 +1174,8 @@ void __usercall CalculateItemPieceVertex(Vec *ecx0@<ecx>, itemPiece *a1, int a2)
   {
     case 0:
       v5 = 0;
-      p_y = &v21.y;
-      while ( p_y[0xFFFFFFFF] <= (double)b.x || *p_y <= (double)b.y )
+      p_y = &vec2.y;
+      while ( p_y[-1] <= (double)b.x || *p_y <= (double)b.y )
       {
         ++v5;
         p_y += 3;
@@ -1198,19 +1183,19 @@ void __usercall CalculateItemPieceVertex(Vec *ecx0@<ecx>, itemPiece *a1, int a2)
           goto LABEL_26;
       }
       v7 = 3 * v5;
-      v8 = *(&v21.x + 3 * v5);
-      v9 = *(&v21.y + 3 * v5);
+      v8 = *(&vec2.x + 3 * v5);
+      v9 = *(&vec2.y + 3 * v5);
       b.x = v8;
-      v10 = *(&v21.z + v7);
+      v10 = *(&vec2.z + v7);
       b.y = v9;
       b.z = v10;
       break;
     case 1:
       v11 = 0;
-      v12 = &v21.y;
+      v12 = &vec2.y;
       do
       {
-        if ( v12[0xFFFFFFFF] > (double)b.x && *v12 < (double)b.y )
+        if ( v12[-1] > (double)b.x && *v12 < (double)b.y )
           goto LABEL_25;
         ++v11;
         v12 += 3;
@@ -1219,10 +1204,10 @@ void __usercall CalculateItemPieceVertex(Vec *ecx0@<ecx>, itemPiece *a1, int a2)
       break;
     case 2:
       v11 = 0;
-      v13 = &v21.y;
+      v13 = &vec2.y;
       do
       {
-        if ( v13[0xFFFFFFFF] < (double)b.x && *v13 > (double)b.y )
+        if ( v13[-1] < (double)b.x && *v13 > (double)b.y )
           goto LABEL_25;
         ++v11;
         v13 += 3;
@@ -1231,8 +1216,8 @@ void __usercall CalculateItemPieceVertex(Vec *ecx0@<ecx>, itemPiece *a1, int a2)
       break;
     case 3:
       v11 = 0;
-      v14 = &v21.y;
-      while ( v14[0xFFFFFFFF] >= (double)b.x || *v14 >= (double)b.y )
+      v14 = &vec2.y;
+      while ( v14[-1] >= (double)b.x || *v14 >= (double)b.y )
       {
         ++v11;
         v14 += 3;
@@ -1240,9 +1225,9 @@ void __usercall CalculateItemPieceVertex(Vec *ecx0@<ecx>, itemPiece *a1, int a2)
           goto LABEL_26;
       }
 LABEL_25:
-      v15 = *(&v21.y + 3 * v11);
-      v16 = *(&v21.z + 3 * v11);
-      b.x = *(&v21.x + 3 * v11);
+      v15 = *(&vec2.y + 3 * v11);
+      v16 = *(&vec2.z + 3 * v11);
+      b.x = *(&vec2.x + 3 * v11);
       b.y = v15;
       b.z = v16;
       break;
@@ -1263,80 +1248,80 @@ LABEL_26:
 // 1.1.0 FO: 0x00388AD0 | RVA: 0x003896D0 | VA: 0x007896D0 | code: same
 // called by: SsPzzlMain::move, SsShopMain::move, pieceModelInit, sscrn_pzzl_out
 //======================================================================
-int __cdecl pieceModelDisp(SUB_SCREEN *a1)
+int pieceModelDisp(SUB_SCREEN *subScreen)
 {
-  SUB_SCREEN *v1; // edi
-  int i; // esi
-  pzlPlayer *puzzlePlayer_2AC; // ecx
-  int result; // eax
-  itemPiece *v5; // eax
-  pzlBoard *m_space_4; // ecx
-  itemPiece *v7; // ebx
-  cMap *pModel; // esi
-  itemPiece *v9; // eax
-  double v10; // st7
-  Vec *p_a; // esi
-  int v12; // edi
-  int v13; // ecx
-  float *p_y; // edx
-  float v15; // edx
-  float v16; // eax
-  cItem *pItem; // esi
-  ITEM_ID id_0; // ax
-  int v19; // eax
-  pzlPlayer *v20; // ecx
-  int v21; // esi
-  ITEM_INFO v22; // [esp+10h] [ebp-88h] BYREF
-  ITEM_INFO v23; // [esp+18h] [ebp-80h] BYREF
-  ITEM_INFO info; // [esp+20h] [ebp-78h] BYREF
-  SUB_SCREEN *v25; // [esp+28h] [ebp-70h]
-  cMap *a1a; // [esp+2Ch] [ebp-6Ch]
-  ID_CLASS v27; // [esp+30h] [ebp-68h]
-  itemPiece *m_inhand_10; // [esp+34h] [ebp-64h]
-  int no; // [esp+38h] [ebp-60h]
-  int v30; // [esp+3Ch] [ebp-5Ch]
-  Vec v31; // [esp+40h] [ebp-58h] BYREF
-  Vec v32; // [esp+4Ch] [ebp-4Ch] BYREF
-  Vec b; // [esp+58h] [ebp-40h] BYREF
-  Vec v34; // [esp+64h] [ebp-34h] BYREF
-  Vec a; // [esp+70h] [ebp-28h] BYREF
+  SUB_SCREEN *subScreen2;
+  int i;
+  pzlPlayer *puzzlePlayer;
+  int result;
+  itemPiece *itemPiece2;
+  pzlBoard *space;
+  itemPiece *p_piece;
+  cMap *pModel;
+  itemPiece *itemPiece3;
+  double v10;
+  Vec *p_a;
+  int v12;
+  int v13;
+  float *p_y;
+  float v15;
+  float v16;
+  cItem *pItem;
+  ITEM_ID id2;
+  int v19;
+  pzlPlayer *puzzlePlayer2;
+  int v21;
+  ITEM_INFO v22;
+  ITEM_INFO v23;
+  ITEM_INFO info;
+  SUB_SCREEN *subScreen3;
+  cMap *a1a;
+  ID_CLASS classNo;
+  itemPiece *inhand;
+  int no;
+  int v30;
+  Vec vec2;
+  Vec b2;
+  Vec b;
+  Vec vec3;
+  Vec a;
 
-  v1 = a1;
-  v25 = a1;
+  subScreen2 = subScreen;
+  subScreen3 = subScreen;
   for ( i = 0; i < 0x3E; ++i )
     numDisp((ID_CLASS)(i + 0x40), 0, 0, 0);
-  puzzlePlayer_2AC = a1->puzzlePlayer_2AC;
-  m_inhand_10 = (itemPiece *)puzzlePlayer_2AC->m_inhand_10;
+  puzzlePlayer = subScreen->puzzlePlayer_2AC;
+  inhand = (itemPiece *)puzzlePlayer->m_inhand_10;
   no = 0;
-  result = pzlPlayer::pieceNum(puzzlePlayer_2AC);
+  result = pzlPlayer::pieceNum(puzzlePlayer);
   if ( result > 0 )
   {
     v30 = 0x41;
     while ( 1 )
     {
-      v5 = (itemPiece *)pzlPlayer::piecePtr(v1->puzzlePlayer_2AC, no);
-      m_space_4 = v1->puzzlePlayer_2AC->m_space_4;
-      v7 = v5;
-      pModel = v5->pModel;
+      itemPiece2 = (itemPiece *)pzlPlayer::piecePtr(subScreen2->puzzlePlayer_2AC, no);
+      space = subScreen2->puzzlePlayer_2AC->m_space_4;
+      p_piece = itemPiece2;
+      pModel = itemPiece2->pModel;
       a1a = pModel;
-      pModel->ot_type_12F = pzlBoard::search(m_space_4, v5) ? 1 : 3;
-      v9 = m_inhand_10;
-      if ( (v7->m_place_21 & 1) != 0 || m_inhand_10 && m_inhand_10 == v7 )
+      pModel->ot_type_12F = pzlBoard::search(space, itemPiece2) ? 1 : 3;
+      itemPiece3 = inhand;
+      if ( (p_piece->m_place_21 & 1) != 0 || inhand && inhand == p_piece )
         break;
       pModel->be_flag_4 &= ~2u;
 LABEL_43:
-      v20 = v1->puzzlePlayer_2AC;
+      puzzlePlayer2 = subScreen2->puzzlePlayer_2AC;
       v21 = ++no;
-      result = pzlPlayer::pieceNum(v20);
+      result = pzlPlayer::pieceNum(puzzlePlayer2);
       if ( v21 >= result )
         return result;
     }
     pModel->be_flag_4 |= 2u;
-    v27 = v30;
-    if ( v9 && v7 == v9 )
+    classNo = v30;
+    if ( itemPiece3 && p_piece == itemPiece3 )
     {
       v10 = flt_81D1C0;
-      v27 = IDC_NUM_00;
+      classNo = IDC_NUM_00;
       pModel->ot_type_12F = 1;
     }
     else
@@ -1344,9 +1329,9 @@ LABEL_43:
       v10 = 0.0;
     }
     pModel->pos_94.z = v10;
-    pieceModelOrientation(v1, v7);
-    getPieceVertex_maybe(v7->pModel, &v34, 0);
-    b = v34;
+    pieceModelOrientation(subScreen2, p_piece);
+    getPieceVertex_maybe(p_piece->pModel, &vec3, 0);
+    b = vec3;
     p_a = &a;
     v12 = 3;
     do
@@ -1357,27 +1342,27 @@ LABEL_43:
     while ( v12 );
     PSVECScale(&b, &b, 0.25);
     v13 = 0;
-    p_y = &v34.y;
-    while ( p_y[0xFFFFFFFF] <= (double)b.x || *p_y >= (double)b.y )
+    p_y = &vec3.y;
+    while ( p_y[-1] <= (double)b.x || *p_y >= (double)b.y )
     {
       ++v13;
       p_y += 3;
       if ( v13 >= 4 )
         goto LABEL_24;
     }
-    v15 = *(&v34.y + 3 * v13);
-    v16 = *(&v34.z + 3 * v13);
-    b.x = *(&v34.x + 3 * v13);
+    v15 = *(&vec3.y + 3 * v13);
+    v16 = *(&vec3.z + 3 * v13);
+    b.x = *(&vec3.x + 3 * v13);
     b.y = v15;
     b.z = v16;
 LABEL_24:
-    v32 = b;
-    puzzlePos2screenPos(&v32, &v31);
-    pItem = v7->pItem;
-    id_0 = pItem->id_0;
-    if ( pItem->id_0 != 0x52 && id_0 != 0x10 )
+    b2 = b;
+    puzzlePos2screenPos(&b2, &vec2);
+    pItem = p_piece->pItem;
+    id2 = pItem->id_0;
+    if ( pItem->id_0 != 0x52 && id2 != ITEM_BOW_GUN )
     {
-      itemInfo(id_0, &info);
+      itemInfo(id2, &info);
       if ( info.type_2 == 1 || pItem->id_0 == 0x6D )
       {
         switch ( pItem->id_0 )
@@ -1398,7 +1383,7 @@ LABEL_35:
             v19 = pItem->weapon_6[1] >> 3;
             break;
         }
-        numDisp(v27, v19, &v31, 1);
+        numDisp(classNo, v19, &vec2, 1);
       }
       else
       {
@@ -1408,21 +1393,20 @@ LABEL_35:
         itemInfo(pItem->id_0, &v22);
         if ( v22.maxNum_4 == 1 && pItem->num_2 == 1 )
           goto LABEL_38;
-        numDisp(v27, pItem->num_2, &v31, 1);
+        numDisp(classNo, pItem->num_2, &vec2, 1);
       }
       ++v30;
     }
 LABEL_38:
-    if ( m_inhand_10 && m_inhand_10 == v7 )
+    if ( inhand && inhand == p_piece )
       pieceFrameDisp(0, a1a, 4u);
     else
       pieceFrameDisp(0, a1a, 0);
-    v1 = v25;
+    subScreen2 = subScreen3;
     goto LABEL_43;
   }
   return result;
 }
-// 81D1C0: using guessed type float flt_81D1C0;
 
 //======================================================================
 // pieceModelSet
@@ -1430,35 +1414,35 @@ LABEL_38:
 // 1.1.0 FO: 0x00388EE0 | RVA: 0x00389AE0 | VA: 0x00789AE0 | code: same
 // called by: BuyItemNum::move, PieceCombine::move, PzzlThinking::move, SsPzzlMain::init, pieceModelInit
 //======================================================================
-UNIT_BE_FLAG __cdecl pieceModelSet(int a1)
+UNIT_BE_FLAG pieceModelSet(int a1)
 {
-  UNIT_BE_FLAG result; // eax
-  cModel *v2; // esi
-  cModelInfo *pModelInfo_15C; // ecx
-  Vec a4; // [esp+4h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+10h] [ebp-10h] BYREF
+  UNIT_BE_FLAG result;
+  cModel *model;
+  cModelInfo *pModelInfo;
+  Vec vec2;
+  Vec vec3;
 
-  result = (UNIT_BE_FLAG)searchItemModelData(**(_WORD **)(a1 + 0x24), piece_info);
+  result = (UNIT_BE_FLAG)searchItemModelData(**(uint16_t **)(a1 + 0x24), piece_info);
   if ( result )
   {
-    v2 = *(cModel **)(a1 + 0x28);
-    cModel::modelInit(v2, *(cModelData **)result, *(_DWORD *)(result + 4));
-    a5.x = 1000.0;
-    a5.y = 1000.0;
-    a5.z = 0.0;
-    a4.x = 0.0;
-    a4.y = 0.0;
-    a4.z = 0.0;
-    cLightInfo::init2(&v2->LightInfo_164, 0, 0, &a4, &a5, 0x10u);
-    pModelInfo_15C = v2->pModelInfo_15C;
-    v2->CullMode_135 = 2;
-    result = pModelInfo_15C->be_flag_4;
+    model = *(cModel **)(a1 + 0x28);
+    cModel::modelInit(model, *(cModelData **)result, *(uint32_t *)(result + 4));
+    vec3.x = 1000.0;
+    vec3.y = 1000.0;
+    vec3.z = 0.0;
+    vec2.x = 0.0;
+    vec2.y = 0.0;
+    vec2.z = 0.0;
+    cLightInfo::init2(&model->LightInfo_164, 0, 0, &vec2, &vec3, 0x10u);
+    pModelInfo = model->pModelInfo_15C;
+    model->CullMode_135 = 2;
+    result = pModelInfo->be_flag_4;
     if ( (result & 2) != 0 )
     {
       result &= ~2u;
-      pModelInfo_15C->be_flag_4 = result;
+      pModelInfo->be_flag_4 = result;
     }
-    v2->ot_type_12F = 3;
+    model->ot_type_12F = 3;
   }
   return result;
 }
@@ -1469,9 +1453,9 @@ UNIT_BE_FLAG __cdecl pieceModelSet(int a1)
 // 1.1.0 FO: 0x00388FB0 | RVA: 0x00389BB0 | VA: 0x00789BB0 | code: same
 // called by: BuyConfirm::move, SsShopMain::init
 //======================================================================
-ID_UNIT *__cdecl tempSpaceDisp(char a1)
+ID_UNIT *tempSpaceDisp(char a1)
 {
-  ID_UNIT *result; // eax
+  ID_UNIT *result;
 
   result = IDSystem::unitPtr(&IdSub, 0, IDC_SSCRN_NEAR_0);
   if ( a1 )
@@ -1494,10 +1478,11 @@ ID_UNIT *__cdecl tempSpaceDisp(char a1)
 // FO: 0x00387F30 | RVA: 0x00388B30 | VA: 0x00788B30 | address: VERIFIED
 // 1.1.0 FO: 0x00388FF0 | RVA: 0x00389BF0 | VA: 0x00789BF0 | code: same
 // called by: nobody found
+// call: __fastcall
 //======================================================================
-bool __fastcall noxref_389BF0(unsigned __int16 a1)
+bool noxref_389BF0(uint16_t a1)
 {
-  return (unsigned int)a1 - 8 <= 2;
+  return (uint32_t)a1 - 8 <= 2;
 }
 
 //======================================================================
@@ -1505,17 +1490,18 @@ bool __fastcall noxref_389BF0(unsigned __int16 a1)
 // FO: 0x00387F50 | RVA: 0x00388B50 | VA: 0x00788B50 | address: VERIFIED
 // 1.1.0 FO: 0x00389010 | RVA: 0x00389C10 | VA: 0x00789C10 | code: same
 // called by: SsPzzlMain::move
+// call: char __usercall checkWeaponChange@<al>(ITEM_ID a1@<si>, int16_t a2)
 //======================================================================
-char __usercall checkWeaponChange@<al>(ITEM_ID a1@<si>, __int16 a2)
+char checkWeaponChange(ITEM_ID id2, int16_t a2)
 {
-  ITEM_INFO info; // [esp+0h] [ebp-8h] BYREF
+  ITEM_INFO info;
 
-  if ( a1 != ItemMgr.m_wep_id_10 )
+  if ( id2 != ItemMgr.m_wep_id_10 )
     return 1;
   if ( a2 )
   {
-    itemInfo(a1, &info);
-    if ( (info.type_2 == 3 || (unsigned int)a1 - 8 <= 2) && !cItemMgr::bulletNum(&ItemMgr) )
+    itemInfo(id2, &info);
+    if ( (info.type_2 == 3 || (uint32_t)id2 - 8 <= 2) && !cItemMgr::bulletNum(&ItemMgr) )
     {
       cItemMgr::arm(&ItemMgr, 0);
       return 1;
@@ -1529,23 +1515,24 @@ char __usercall checkWeaponChange@<al>(ITEM_ID a1@<si>, __int16 a2)
 // FO: 0x00387FD0 | RVA: 0x00388BD0 | VA: 0x00788BD0 | address: VERIFIED
 // 1.1.0 FO: 0x00389090 | RVA: 0x00389C90 | VA: 0x00789C90 | code: same
 // called by: SsPzzlMain::quit
+// call: void __usercall sscrn_pzzl_out_init(SUB_SCREEN *a1@<esi>)
 //======================================================================
-void __usercall sscrn_pzzl_out_init(SUB_SCREEN *a1@<esi>)
+void sscrn_pzzl_out_init(SUB_SCREEN *subScreen)
 {
-  ID_UNIT *v1; // eax
-  ID_UNIT *v2; // eax
-  ID_UNIT *v3; // eax
+  ID_UNIT *unit;
+  ID_UNIT *unit2;
+  ID_UNIT *unit3;
 
-  v1 = IDSystem::unitPtr(&IdSub, 0xFEu, IDC_SSCRN_BACK_GROUND);
-  v1->rev_flag_8A |= 0xFu;
-  v2 = IDSystem::unitPtr(&IdSub, 0xFDu, IDC_SSCRN_BACK_GROUND);
-  v2->rev_flag_8A |= 0xFu;
-  v3 = IDSystem::unitPtr(&IdSub, 1u, IDC_SSCRN_CKPT_2);
-  v3->rev_flag_8A |= 1u;
-  if ( a1->menu_next_261 == 2 )
+  unit = IDSystem::unitPtr(&IdSub, 0xFEu, IDC_SSCRN_BACK_GROUND);
+  unit->rev_flag_8A |= 0xFu;
+  unit2 = IDSystem::unitPtr(&IdSub, 0xFDu, IDC_SSCRN_BACK_GROUND);
+  unit2->rev_flag_8A |= 0xFu;
+  unit3 = IDSystem::unitPtr(&IdSub, 1u, IDC_SSCRN_CKPT_2);
+  unit3->rev_flag_8A |= 1u;
+  if ( subScreen->menu_next_261 == 2 )
   {
     LifeMeter::frameOut(&Cckpt.m_LifeMeter_0);
-    a1->alpha_flag_265 = 1;
+    subScreen->alpha_flag_265 = 1;
   }
 }
 
@@ -1557,11 +1544,11 @@ void __usercall sscrn_pzzl_out_init(SUB_SCREEN *a1@<esi>)
 //======================================================================
 ID_UNIT *sscrn_pzzl_in_init()
 {
-  ID_UNIT *v0; // eax
-  ID_UNIT *result; // eax
+  ID_UNIT *unit;
+  ID_UNIT *result;
 
-  v0 = IDSystem::unitPtr(&IdSub, 0xFEu, IDC_SSCRN_BACK_GROUND);
-  v0->rev_flag_8A &= 0xF0u;
+  unit = IDSystem::unitPtr(&IdSub, 0xFEu, IDC_SSCRN_BACK_GROUND);
+  unit->rev_flag_8A &= 0xF0u;
   result = IDSystem::unitPtr(&IdSub, 0xFDu, IDC_SSCRN_BACK_GROUND);
   result->rev_flag_8A &= 0xF0u;
   return result;
@@ -1572,19 +1559,20 @@ ID_UNIT *sscrn_pzzl_in_init()
 // FO: 0x00388090 | RVA: 0x00388C90 | VA: 0x00788C90 | address: VERIFIED
 // 1.1.0 FO: 0x00389150 | RVA: 0x00389D50 | VA: 0x00789D50 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall PzzlThinking::init(PzzlThinking *this, SUB_SCREEN *a2)
+void PzzlThinking::init(PzzlThinking *this, SUB_SCREEN *subScreen)
 {
-  ID_UNIT *v2; // eax
-  ID_UNIT *v3; // eax
+  ID_UNIT *unit;
+  ID_UNIT *unit2;
 
   LifeMeter::frameOut(&Cckpt.m_LifeMeter_0);
-  v2 = IDSystem::unitPtr(&IdSub, 0, IDC_SSCRN_PESETA);
-  v2->rev_flag_8A |= 0xFu;
-  v3 = IDSystem::unitPtr(&IdSub, 0, IDC_SSCRN_NEAR_0);
-  v3->be_flag_0 |= 8u;
-  v3->rev_flag_8A &= 0xF0u;
-  idMainMenuFade(a2, 0);
+  unit = IDSystem::unitPtr(&IdSub, 0, IDC_SSCRN_PESETA);
+  unit->rev_flag_8A |= 0xFu;
+  unit2 = IDSystem::unitPtr(&IdSub, 0, IDC_SSCRN_NEAR_0);
+  unit2->be_flag_0 |= 8u;
+  unit2->rev_flag_8A &= 0xF0u;
+  idMainMenuFade(subScreen, 0);
 }
 
 //======================================================================
@@ -1592,25 +1580,26 @@ void __thiscall PzzlThinking::init(PzzlThinking *this, SUB_SCREEN *a2)
 // FO: 0x003880F0 | RVA: 0x00388CF0 | VA: 0x00788CF0 | address: VERIFIED
 // 1.1.0 FO: 0x003891B0 | RVA: 0x00389DB0 | VA: 0x00789DB0 | code: same
 // called by: PieceSelect::move
+// call: char __usercall isTerminable@<al>(SUB_SCREEN *a1@<eax>, uint32_t *a2)
 //======================================================================
-char __usercall isTerminable@<al>(SUB_SCREEN *a1@<eax>, _DWORD *a2)
+char isTerminable(SUB_SCREEN *subScreen, uint32_t *a2)
 {
-  pzlPlayer *puzzlePlayer_2AC; // esi
-  uint8_t PieceNum; // al
-  int v4; // edi
+  pzlPlayer *puzzlePlayer;
+  uint8_t PieceNum;
+  int PieceNum2;
 
-  puzzlePlayer_2AC = a1->puzzlePlayer_2AC;
+  puzzlePlayer = subScreen->puzzlePlayer_2AC;
   *a2 = 0;
-  PieceNum = pzlBoard::getPieceNum(puzzlePlayer_2AC->m_space_4);
-  v4 = PieceNum;
+  PieceNum = pzlBoard::getPieceNum(puzzlePlayer->m_space_4);
+  PieceNum2 = PieceNum;
   if ( PieceNum )
   {
-    if ( pzlBoard::search_0(puzzlePlayer_2AC->m_space_4, 0xCu) )
+    if ( pzlBoard::search_0(puzzlePlayer->m_space_4, ITEM_PARASITE_SAMPLE) )
     {
       *a2 = 1;
       return 0;
     }
-    if ( v4 != 1 || !pzlBoard::search(puzzlePlayer_2AC->m_space_4, puzzlePlayer_2AC->m_extra_14) )
+    if ( PieceNum2 != 1 || !pzlBoard::search(puzzlePlayer->m_space_4, puzzlePlayer->m_extra_14) )
       return 0;
   }
   return 1;
@@ -1645,7 +1634,7 @@ void closeMsgWindow()
 // 1.1.0 FO: 0x00389270 | RVA: 0x00389E70 | VA: 0x00789E70 | code: same
 // called by: PieceCombine::move, PieceCommand::move, PieceSelect::init, PieceSelect::move
 //======================================================================
-void __cdecl openMsgWindow(SUB_SCREEN *a1, uint32_t num)
+void openMsgWindow(SUB_SCREEN *subScreen, uint32_t num)
 {
   MessageControl::Delete(&cMesCtrl, 1);
   MessageControl::Delete(&cMesCtrl, 2);
@@ -1653,7 +1642,7 @@ void __cdecl openMsgWindow(SUB_SCREEN *a1, uint32_t num)
   MessageControl::MesSet(&cMesCtrl, num, dword_81D1C4, dword_81D1C8, 0x11u, 1, 0, 3);
   IDSystem::set(
     &IdSub,
-    (ID_FILE_HEADER *)&a1->cmmnPointer_1D8[*((_DWORD *)a1->cmmnPointer_1D8 + 0xA)],
+    (ID_FILE_HEADER *)&subScreen->cmmnPointer_1D8[*((uint32_t *)subScreen->cmmnPointer_1D8 + 0xA)],
     0xFFu,
     IDC_SSCRN_CONFIRM,
     0x13u,
@@ -1666,13 +1655,14 @@ void __cdecl openMsgWindow(SUB_SCREEN *a1, uint32_t num)
 // FO: 0x00388250 | RVA: 0x00388E50 | VA: 0x00788E50 | address: VERIFIED
 // 1.1.0 FO: 0x00389310 | RVA: 0x00389F10 | VA: 0x00789F10 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall PieceSelect::init(PieceSelect *this, SUB_SCREEN *a2)
+void PieceSelect::init(PieceSelect *this, SUB_SCREEN *subScreen)
 {
-  if ( a2->open_flag_2C == SS_OPEN_NORMAL && (a2->attr_flag_30 & 4) != 0 )
+  if ( subScreen->open_flag_2C == SS_OPEN_NORMAL && (subScreen->attr_flag_30 & 4) != 0 )
   {
-    a2->attr_flag_30 = SS_ATTR_NULL;
-    openMsgWindow(a2, 0x39u);
+    subScreen->attr_flag_30 = SS_ATTR_NULL;
+    openMsgWindow(subScreen, 0x39u);
     this->field_10 = 3;
   }
   else
@@ -1686,12 +1676,13 @@ void __thiscall PieceSelect::init(PieceSelect *this, SUB_SCREEN *a2)
 // FO: 0x003882B0 | RVA: 0x00388EB0 | VA: 0x00788EB0 | address: VERIFIED
 // 1.1.0 FO: 0x00389370 | RVA: 0x00389F70 | VA: 0x00789F70 | code: same
 // called by: PieceCombine::move
+// call: char __usercall remarkMsgCombine@<al>(uint32_t *a1@<edx>, int16_t a2@<di>, int16_t a3@<si>)
 //======================================================================
-char __usercall remarkMsgCombine@<al>(_DWORD *a1@<edx>, __int16 a2@<di>, __int16 a3@<si>)
+char remarkMsgCombine(uint32_t *a1, int16_t a2, int16_t a3)
 {
-  int v3; // ecx
-  __int16 v4; // ax
-  char result; // al
+  int v3;
+  int16_t v4;
+  char result;
 
   v3 = 0;
   while ( 2 )
@@ -1733,8 +1724,9 @@ char __usercall remarkMsgCombine@<al>(_DWORD *a1@<edx>, __int16 a2@<di>, __int16
 // FO: 0x003883F0 | RVA: 0x00388FF0 | VA: 0x00788FF0 | address: VERIFIED
 // 1.1.0 FO: 0x003894B0 | RVA: 0x0038A0B0 | VA: 0x0078A0B0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall PieceCombine::init(PieceCombine *this, SUB_SCREEN *a2)
+void PieceCombine::init(PieceCombine *this, SUB_SCREEN *subScreen)
 {
   this->field_10 = 0;
 }
@@ -1744,8 +1736,9 @@ void __thiscall PieceCombine::init(PieceCombine *this, SUB_SCREEN *a2)
 // FO: 0x00388400 | RVA: 0x00389000 | VA: 0x00789000 | address: VERIFIED
 // 1.1.0 FO: 0x003894C0 | RVA: 0x0038A0C0 | VA: 0x0078A0C0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall CaseChange::init(CaseChange *this, SUB_SCREEN *a2)
+void CaseChange::init(CaseChange *this, SUB_SCREEN *subScreen)
 {
   this->field_14 = (DWORD)IDSystem::unitPtr(&IdSub, 0xFEu, IDC_SSCRN_BACK_GROUND);
   this->field_18 = (DWORD)IDSystem::unitPtr(&IdSub, 0xFDu, IDC_SSCRN_BACK_GROUND);
@@ -1757,53 +1750,54 @@ void __thiscall CaseChange::init(CaseChange *this, SUB_SCREEN *a2)
 // FO: 0x00388460 | RVA: 0x00389060 | VA: 0x00789060 | address: VERIFIED
 // 1.1.0 FO: 0x00389520 | RVA: 0x0038A120 | VA: 0x0078A120 | code: same
 // called by: PieceCommand::init, PieceCommand::move
+// call: int __usercall itemCommandType@<eax>(cItem *a1@<esi>)
 //======================================================================
-int __usercall itemCommandType@<eax>(cItem *a1@<esi>)
+int itemCommandType(cItem *item)
 {
-  int result; // eax
-  ITEM_INFO info; // [esp+0h] [ebp-8h] BYREF
+  int result;
+  ITEM_INFO info;
 
-  itemInfo(a1->id_0, &info);
+  itemInfo(item->id_0, &info);
   switch ( info.type_2 )
   {
-    case 1u:
-    case 3u:
+    case 1:
+    case 3:
       result = 0;
       break;
-    case 2u:
-    case 5u:
-    case 0xCu:
+    case 2:
+    case 5:
+    case 0xC:
 LABEL_3:
       result = 3;
       break;
-    case 4u:
+    case 4:
       result = 7;
       break;
-    case 6u:
-      switch ( a1->id_0 )
+    case 6:
+      switch ( item->id_0 )
       {
-        case 8u:
-        case 9u:
-        case 0xAu:
+        case 8:
+        case 9:
+        case 0xA:
           result = 8;
           break;
-        case 0x19u:
-        case 0x1Cu:
-        case 0xA8u:
+        case 0x19:
+        case 0x1C:
+        case 0xA8:
           goto LABEL_3;
         default:
           goto LABEL_9;
       }
       break;
-    case 9u:
-      result = (unsigned __int16)-a1->weapon_6[0] != 0 ? 6 : 3;
+    case 9:
+      result = (uint16_t)-item->weapon_6[0] != 0 ? 6 : 3;
       break;
-    case 0xEu:
+    case 0xE:
       result = 9;
       break;
     default:
 LABEL_9:
-      result = itemCombineCheck(a1->id_0) + 4;
+      result = itemCombineCheck(item->id_0) + 4;
       break;
   }
   return result;
@@ -1815,178 +1809,179 @@ LABEL_9:
 // 1.1.0 FO: 0x00389730 | RVA: 0x0038A330 | VA: 0x0078A330 | code: same
 // GameCube name: setCommandId
 // called by: PieceCommand::init, SsPzzlMain::init
+// call: ID_UNIT *__usercall setCommandId_0@<eax>(ID_UNIT **a1@<edi>, uint8_t a2, uint8_t *a3, int a4)
 //======================================================================
-ID_UNIT *__usercall setCommandId_0@<eax>(ID_UNIT **a1@<edi>, unsigned __int8 a2, _BYTE *a3, int a4)
+ID_UNIT *setCommandId_0(ID_UNIT **a1, uint8_t a2, uint8_t *a3, int a4)
 {
-  ID_CLASS v4; // esi
-  ID_UNIT *result; // eax
+  ID_CLASS classNo;
+  ID_UNIT *result;
 
-  v4 = (a4 != 0) + 0x1C;
+  classNo = (a4 != 0) + 0x1C;
   result = (ID_UNIT *)a2;
   switch ( a2 )
   {
-    case 0u:
+    case 0:
       *a1 = IDSystem::unitPtr(&IdSub, 0, (ID_CLASS)((a4 != 0) + 0x1C));
-      a1[1] = IDSystem::unitPtr(&IdSub, 1u, v4);
-      a1[2] = IDSystem::unitPtr(&IdSub, 2u, v4);
-      a1[3] = IDSystem::unitPtr(&IdSub, 3u, v4);
-      a1[4] = IDSystem::unitPtr(&IdSub, 0xAu, v4);
-      a1[5] = IDSystem::unitPtr(&IdSub, 0xBu, v4);
+      a1[1] = IDSystem::unitPtr(&IdSub, 1u, classNo);
+      a1[2] = IDSystem::unitPtr(&IdSub, 2u, classNo);
+      a1[3] = IDSystem::unitPtr(&IdSub, 3u, classNo);
+      a1[4] = IDSystem::unitPtr(&IdSub, 0xAu, classNo);
+      a1[5] = IDSystem::unitPtr(&IdSub, 0xBu, classNo);
       *a3 = 3;
-      a1[6] = IDSystem::unitPtr(&IdSub, 4u, v4);
-      a1[7] = IDSystem::unitPtr(&IdSub, 5u, v4);
-      a1[8] = IDSystem::unitPtr(&IdSub, 6u, v4);
-      a1[9] = IDSystem::unitPtr(&IdSub, 7u, v4);
-      a1[0xA] = IDSystem::unitPtr(&IdSub, 8u, v4);
-      result = IDSystem::unitPtr(&IdSub, 9u, v4);
+      a1[6] = IDSystem::unitPtr(&IdSub, 4u, classNo);
+      a1[7] = IDSystem::unitPtr(&IdSub, 5u, classNo);
+      a1[8] = IDSystem::unitPtr(&IdSub, 6u, classNo);
+      a1[9] = IDSystem::unitPtr(&IdSub, 7u, classNo);
+      a1[0xA] = IDSystem::unitPtr(&IdSub, 8u, classNo);
+      result = IDSystem::unitPtr(&IdSub, 9u, classNo);
       a1[0xB] = result;
       break;
-    case 1u:
+    case 1:
       *a1 = IDSystem::unitPtr(&IdSub, 0x10u, (ID_CLASS)((a4 != 0) + 0x1C));
-      a1[1] = IDSystem::unitPtr(&IdSub, 0x11u, v4);
-      a1[2] = IDSystem::unitPtr(&IdSub, 0x12u, v4);
-      a1[3] = IDSystem::unitPtr(&IdSub, 0x13u, v4);
-      a1[4] = IDSystem::unitPtr(&IdSub, 0x1Cu, v4);
-      a1[5] = IDSystem::unitPtr(&IdSub, 0x1Du, v4);
+      a1[1] = IDSystem::unitPtr(&IdSub, 0x11u, classNo);
+      a1[2] = IDSystem::unitPtr(&IdSub, 0x12u, classNo);
+      a1[3] = IDSystem::unitPtr(&IdSub, 0x13u, classNo);
+      a1[4] = IDSystem::unitPtr(&IdSub, 0x1Cu, classNo);
+      a1[5] = IDSystem::unitPtr(&IdSub, 0x1Du, classNo);
       *a3 = 4;
-      a1[6] = IDSystem::unitPtr(&IdSub, 0x14u, v4);
-      a1[7] = IDSystem::unitPtr(&IdSub, 0x15u, v4);
-      a1[8] = IDSystem::unitPtr(&IdSub, 0x16u, v4);
-      a1[9] = IDSystem::unitPtr(&IdSub, 0x17u, v4);
-      a1[0xA] = IDSystem::unitPtr(&IdSub, 0x18u, v4);
-      a1[0xB] = IDSystem::unitPtr(&IdSub, 0x19u, v4);
-      a1[0xC] = IDSystem::unitPtr(&IdSub, 0x1Au, v4);
-      result = IDSystem::unitPtr(&IdSub, 0x1Bu, v4);
+      a1[6] = IDSystem::unitPtr(&IdSub, 0x14u, classNo);
+      a1[7] = IDSystem::unitPtr(&IdSub, 0x15u, classNo);
+      a1[8] = IDSystem::unitPtr(&IdSub, 0x16u, classNo);
+      a1[9] = IDSystem::unitPtr(&IdSub, 0x17u, classNo);
+      a1[0xA] = IDSystem::unitPtr(&IdSub, 0x18u, classNo);
+      a1[0xB] = IDSystem::unitPtr(&IdSub, 0x19u, classNo);
+      a1[0xC] = IDSystem::unitPtr(&IdSub, 0x1Au, classNo);
+      result = IDSystem::unitPtr(&IdSub, 0x1Bu, classNo);
       a1[0xD] = result;
       break;
-    case 2u:
+    case 2:
       *a1 = IDSystem::unitPtr(&IdSub, 0x20u, (ID_CLASS)((a4 != 0) + 0x1C));
-      a1[1] = IDSystem::unitPtr(&IdSub, 0x21u, v4);
-      a1[2] = IDSystem::unitPtr(&IdSub, 0x22u, v4);
-      a1[3] = IDSystem::unitPtr(&IdSub, 0x23u, v4);
-      a1[4] = IDSystem::unitPtr(&IdSub, 0x2Eu, v4);
-      a1[5] = IDSystem::unitPtr(&IdSub, 0x2Fu, v4);
+      a1[1] = IDSystem::unitPtr(&IdSub, 0x21u, classNo);
+      a1[2] = IDSystem::unitPtr(&IdSub, 0x22u, classNo);
+      a1[3] = IDSystem::unitPtr(&IdSub, 0x23u, classNo);
+      a1[4] = IDSystem::unitPtr(&IdSub, 0x2Eu, classNo);
+      a1[5] = IDSystem::unitPtr(&IdSub, 0x2Fu, classNo);
       *a3 = 5;
-      a1[6] = IDSystem::unitPtr(&IdSub, 0x24u, v4);
-      a1[7] = IDSystem::unitPtr(&IdSub, 0x25u, v4);
-      a1[8] = IDSystem::unitPtr(&IdSub, 0x26u, v4);
-      a1[9] = IDSystem::unitPtr(&IdSub, 0x27u, v4);
-      a1[0xA] = IDSystem::unitPtr(&IdSub, 0x28u, v4);
-      a1[0xB] = IDSystem::unitPtr(&IdSub, 0x29u, v4);
-      a1[0xC] = IDSystem::unitPtr(&IdSub, 0x2Au, v4);
-      a1[0xD] = IDSystem::unitPtr(&IdSub, 0x2Bu, v4);
-      a1[0xE] = IDSystem::unitPtr(&IdSub, 0x2Cu, v4);
-      result = IDSystem::unitPtr(&IdSub, 0x2Du, v4);
+      a1[6] = IDSystem::unitPtr(&IdSub, 0x24u, classNo);
+      a1[7] = IDSystem::unitPtr(&IdSub, 0x25u, classNo);
+      a1[8] = IDSystem::unitPtr(&IdSub, 0x26u, classNo);
+      a1[9] = IDSystem::unitPtr(&IdSub, 0x27u, classNo);
+      a1[0xA] = IDSystem::unitPtr(&IdSub, 0x28u, classNo);
+      a1[0xB] = IDSystem::unitPtr(&IdSub, 0x29u, classNo);
+      a1[0xC] = IDSystem::unitPtr(&IdSub, 0x2Au, classNo);
+      a1[0xD] = IDSystem::unitPtr(&IdSub, 0x2Bu, classNo);
+      a1[0xE] = IDSystem::unitPtr(&IdSub, 0x2Cu, classNo);
+      result = IDSystem::unitPtr(&IdSub, 0x2Du, classNo);
       a1[0xF] = result;
       break;
-    case 3u:
+    case 3:
       *a1 = IDSystem::unitPtr(&IdSub, 0x30u, (ID_CLASS)((a4 != 0) + 0x1C));
-      a1[1] = IDSystem::unitPtr(&IdSub, 0x31u, v4);
-      a1[2] = IDSystem::unitPtr(&IdSub, 0x32u, v4);
-      a1[3] = IDSystem::unitPtr(&IdSub, 0x33u, v4);
-      a1[4] = IDSystem::unitPtr(&IdSub, 0x3Au, v4);
-      a1[5] = IDSystem::unitPtr(&IdSub, 0x3Bu, v4);
+      a1[1] = IDSystem::unitPtr(&IdSub, 0x31u, classNo);
+      a1[2] = IDSystem::unitPtr(&IdSub, 0x32u, classNo);
+      a1[3] = IDSystem::unitPtr(&IdSub, 0x33u, classNo);
+      a1[4] = IDSystem::unitPtr(&IdSub, 0x3Au, classNo);
+      a1[5] = IDSystem::unitPtr(&IdSub, 0x3Bu, classNo);
       *a3 = 3;
-      a1[6] = IDSystem::unitPtr(&IdSub, 0x34u, v4);
-      a1[7] = IDSystem::unitPtr(&IdSub, 0x35u, v4);
-      a1[8] = IDSystem::unitPtr(&IdSub, 0x36u, v4);
-      a1[9] = IDSystem::unitPtr(&IdSub, 0x37u, v4);
-      a1[0xA] = IDSystem::unitPtr(&IdSub, 0x38u, v4);
-      result = IDSystem::unitPtr(&IdSub, 0x39u, v4);
+      a1[6] = IDSystem::unitPtr(&IdSub, 0x34u, classNo);
+      a1[7] = IDSystem::unitPtr(&IdSub, 0x35u, classNo);
+      a1[8] = IDSystem::unitPtr(&IdSub, 0x36u, classNo);
+      a1[9] = IDSystem::unitPtr(&IdSub, 0x37u, classNo);
+      a1[0xA] = IDSystem::unitPtr(&IdSub, 0x38u, classNo);
+      result = IDSystem::unitPtr(&IdSub, 0x39u, classNo);
       a1[0xB] = result;
       break;
-    case 4u:
+    case 4:
       *a1 = IDSystem::unitPtr(&IdSub, 0x40u, (ID_CLASS)((a4 != 0) + 0x1C));
-      a1[1] = IDSystem::unitPtr(&IdSub, 0x41u, v4);
-      a1[2] = IDSystem::unitPtr(&IdSub, 0x42u, v4);
-      a1[3] = IDSystem::unitPtr(&IdSub, 0x43u, v4);
-      a1[4] = IDSystem::unitPtr(&IdSub, 0x4Au, v4);
-      a1[5] = IDSystem::unitPtr(&IdSub, 0x4Bu, v4);
+      a1[1] = IDSystem::unitPtr(&IdSub, 0x41u, classNo);
+      a1[2] = IDSystem::unitPtr(&IdSub, 0x42u, classNo);
+      a1[3] = IDSystem::unitPtr(&IdSub, 0x43u, classNo);
+      a1[4] = IDSystem::unitPtr(&IdSub, 0x4Au, classNo);
+      a1[5] = IDSystem::unitPtr(&IdSub, 0x4Bu, classNo);
       *a3 = 3;
-      a1[6] = IDSystem::unitPtr(&IdSub, 0x44u, v4);
-      a1[7] = IDSystem::unitPtr(&IdSub, 0x45u, v4);
-      a1[8] = IDSystem::unitPtr(&IdSub, 0x46u, v4);
-      a1[9] = IDSystem::unitPtr(&IdSub, 0x47u, v4);
-      a1[0xA] = IDSystem::unitPtr(&IdSub, 0x48u, v4);
-      result = IDSystem::unitPtr(&IdSub, 0x49u, v4);
+      a1[6] = IDSystem::unitPtr(&IdSub, 0x44u, classNo);
+      a1[7] = IDSystem::unitPtr(&IdSub, 0x45u, classNo);
+      a1[8] = IDSystem::unitPtr(&IdSub, 0x46u, classNo);
+      a1[9] = IDSystem::unitPtr(&IdSub, 0x47u, classNo);
+      a1[0xA] = IDSystem::unitPtr(&IdSub, 0x48u, classNo);
+      result = IDSystem::unitPtr(&IdSub, 0x49u, classNo);
       a1[0xB] = result;
       break;
-    case 5u:
+    case 5:
       *a1 = IDSystem::unitPtr(&IdSub, 0x50u, (ID_CLASS)((a4 != 0) + 0x1C));
-      a1[1] = IDSystem::unitPtr(&IdSub, 0x51u, v4);
-      a1[2] = IDSystem::unitPtr(&IdSub, 0x52u, v4);
-      a1[3] = IDSystem::unitPtr(&IdSub, 0x53u, v4);
-      a1[4] = IDSystem::unitPtr(&IdSub, 0x5Cu, v4);
-      a1[5] = IDSystem::unitPtr(&IdSub, 0x5Du, v4);
+      a1[1] = IDSystem::unitPtr(&IdSub, 0x51u, classNo);
+      a1[2] = IDSystem::unitPtr(&IdSub, 0x52u, classNo);
+      a1[3] = IDSystem::unitPtr(&IdSub, 0x53u, classNo);
+      a1[4] = IDSystem::unitPtr(&IdSub, 0x5Cu, classNo);
+      a1[5] = IDSystem::unitPtr(&IdSub, 0x5Du, classNo);
       *a3 = 4;
-      a1[6] = IDSystem::unitPtr(&IdSub, 0x54u, v4);
-      a1[7] = IDSystem::unitPtr(&IdSub, 0x55u, v4);
-      a1[8] = IDSystem::unitPtr(&IdSub, 0x56u, v4);
-      a1[9] = IDSystem::unitPtr(&IdSub, 0x57u, v4);
-      a1[0xA] = IDSystem::unitPtr(&IdSub, 0x58u, v4);
-      a1[0xB] = IDSystem::unitPtr(&IdSub, 0x59u, v4);
-      a1[0xC] = IDSystem::unitPtr(&IdSub, 0x5Au, v4);
-      result = IDSystem::unitPtr(&IdSub, 0x5Bu, v4);
+      a1[6] = IDSystem::unitPtr(&IdSub, 0x54u, classNo);
+      a1[7] = IDSystem::unitPtr(&IdSub, 0x55u, classNo);
+      a1[8] = IDSystem::unitPtr(&IdSub, 0x56u, classNo);
+      a1[9] = IDSystem::unitPtr(&IdSub, 0x57u, classNo);
+      a1[0xA] = IDSystem::unitPtr(&IdSub, 0x58u, classNo);
+      a1[0xB] = IDSystem::unitPtr(&IdSub, 0x59u, classNo);
+      a1[0xC] = IDSystem::unitPtr(&IdSub, 0x5Au, classNo);
+      result = IDSystem::unitPtr(&IdSub, 0x5Bu, classNo);
       a1[0xD] = result;
       break;
-    case 6u:
+    case 6:
       *a1 = IDSystem::unitPtr(&IdSub, 0x90u, (ID_CLASS)((a4 != 0) + 0x1C));
-      a1[1] = IDSystem::unitPtr(&IdSub, 0x91u, v4);
-      a1[2] = IDSystem::unitPtr(&IdSub, 0x92u, v4);
-      a1[3] = IDSystem::unitPtr(&IdSub, 0x93u, v4);
-      a1[4] = IDSystem::unitPtr(&IdSub, 0x9Au, v4);
-      a1[5] = IDSystem::unitPtr(&IdSub, 0x9Bu, v4);
+      a1[1] = IDSystem::unitPtr(&IdSub, 0x91u, classNo);
+      a1[2] = IDSystem::unitPtr(&IdSub, 0x92u, classNo);
+      a1[3] = IDSystem::unitPtr(&IdSub, 0x93u, classNo);
+      a1[4] = IDSystem::unitPtr(&IdSub, 0x9Au, classNo);
+      a1[5] = IDSystem::unitPtr(&IdSub, 0x9Bu, classNo);
       *a3 = 3;
-      a1[6] = IDSystem::unitPtr(&IdSub, 0x94u, v4);
-      a1[7] = IDSystem::unitPtr(&IdSub, 0x95u, v4);
-      a1[8] = IDSystem::unitPtr(&IdSub, 0x96u, v4);
-      a1[9] = IDSystem::unitPtr(&IdSub, 0x97u, v4);
-      a1[0xA] = IDSystem::unitPtr(&IdSub, 0x98u, v4);
-      result = IDSystem::unitPtr(&IdSub, 0x99u, v4);
+      a1[6] = IDSystem::unitPtr(&IdSub, 0x94u, classNo);
+      a1[7] = IDSystem::unitPtr(&IdSub, 0x95u, classNo);
+      a1[8] = IDSystem::unitPtr(&IdSub, 0x96u, classNo);
+      a1[9] = IDSystem::unitPtr(&IdSub, 0x97u, classNo);
+      a1[0xA] = IDSystem::unitPtr(&IdSub, 0x98u, classNo);
+      result = IDSystem::unitPtr(&IdSub, 0x99u, classNo);
       a1[0xB] = result;
       break;
-    case 7u:
+    case 7:
       *a1 = IDSystem::unitPtr(&IdSub, 0x60u, (ID_CLASS)((a4 != 0) + 0x1C));
-      a1[1] = IDSystem::unitPtr(&IdSub, 0x61u, v4);
-      a1[2] = IDSystem::unitPtr(&IdSub, 0x62u, v4);
-      a1[3] = IDSystem::unitPtr(&IdSub, 0x63u, v4);
-      a1[4] = IDSystem::unitPtr(&IdSub, 0x68u, v4);
-      a1[5] = IDSystem::unitPtr(&IdSub, 0x69u, v4);
+      a1[1] = IDSystem::unitPtr(&IdSub, 0x61u, classNo);
+      a1[2] = IDSystem::unitPtr(&IdSub, 0x62u, classNo);
+      a1[3] = IDSystem::unitPtr(&IdSub, 0x63u, classNo);
+      a1[4] = IDSystem::unitPtr(&IdSub, 0x68u, classNo);
+      a1[5] = IDSystem::unitPtr(&IdSub, 0x69u, classNo);
       *a3 = 2;
-      a1[6] = IDSystem::unitPtr(&IdSub, 0x64u, v4);
-      a1[7] = IDSystem::unitPtr(&IdSub, 0x65u, v4);
-      a1[8] = IDSystem::unitPtr(&IdSub, 0x66u, v4);
-      result = IDSystem::unitPtr(&IdSub, 0x67u, v4);
+      a1[6] = IDSystem::unitPtr(&IdSub, 0x64u, classNo);
+      a1[7] = IDSystem::unitPtr(&IdSub, 0x65u, classNo);
+      a1[8] = IDSystem::unitPtr(&IdSub, 0x66u, classNo);
+      result = IDSystem::unitPtr(&IdSub, 0x67u, classNo);
       a1[9] = result;
       break;
-    case 8u:
+    case 8:
       *a1 = IDSystem::unitPtr(&IdSub, 0xA0u, (ID_CLASS)((a4 != 0) + 0x1C));
-      a1[1] = IDSystem::unitPtr(&IdSub, 0xA1u, v4);
-      a1[2] = IDSystem::unitPtr(&IdSub, 0xA2u, v4);
-      a1[3] = IDSystem::unitPtr(&IdSub, 0xA3u, v4);
-      a1[4] = IDSystem::unitPtr(&IdSub, 0xACu, v4);
-      a1[5] = IDSystem::unitPtr(&IdSub, 0xADu, v4);
+      a1[1] = IDSystem::unitPtr(&IdSub, 0xA1u, classNo);
+      a1[2] = IDSystem::unitPtr(&IdSub, 0xA2u, classNo);
+      a1[3] = IDSystem::unitPtr(&IdSub, 0xA3u, classNo);
+      a1[4] = IDSystem::unitPtr(&IdSub, 0xACu, classNo);
+      a1[5] = IDSystem::unitPtr(&IdSub, 0xADu, classNo);
       *a3 = 4;
-      a1[6] = IDSystem::unitPtr(&IdSub, 0xA4u, v4);
-      a1[7] = IDSystem::unitPtr(&IdSub, 0xA5u, v4);
-      a1[8] = IDSystem::unitPtr(&IdSub, 0xA6u, v4);
-      a1[9] = IDSystem::unitPtr(&IdSub, 0xA7u, v4);
-      a1[0xA] = IDSystem::unitPtr(&IdSub, 0xA8u, v4);
-      a1[0xB] = IDSystem::unitPtr(&IdSub, 0xA9u, v4);
-      a1[0xC] = IDSystem::unitPtr(&IdSub, 0xAAu, v4);
-      result = IDSystem::unitPtr(&IdSub, 0xABu, v4);
+      a1[6] = IDSystem::unitPtr(&IdSub, 0xA4u, classNo);
+      a1[7] = IDSystem::unitPtr(&IdSub, 0xA5u, classNo);
+      a1[8] = IDSystem::unitPtr(&IdSub, 0xA6u, classNo);
+      a1[9] = IDSystem::unitPtr(&IdSub, 0xA7u, classNo);
+      a1[0xA] = IDSystem::unitPtr(&IdSub, 0xA8u, classNo);
+      a1[0xB] = IDSystem::unitPtr(&IdSub, 0xA9u, classNo);
+      a1[0xC] = IDSystem::unitPtr(&IdSub, 0xAAu, classNo);
+      result = IDSystem::unitPtr(&IdSub, 0xABu, classNo);
       a1[0xD] = result;
       break;
-    case 9u:
+    case 9:
       *a1 = IDSystem::unitPtr(&IdSub, 0xB0u, (ID_CLASS)((a4 != 0) + 0x1C));
-      a1[1] = IDSystem::unitPtr(&IdSub, 0xB1u, v4);
-      a1[2] = IDSystem::unitPtr(&IdSub, 0xB2u, v4);
-      a1[3] = IDSystem::unitPtr(&IdSub, 0xB3u, v4);
-      a1[4] = IDSystem::unitPtr(&IdSub, 0xB6u, v4);
-      a1[5] = IDSystem::unitPtr(&IdSub, 0xB7u, v4);
+      a1[1] = IDSystem::unitPtr(&IdSub, 0xB1u, classNo);
+      a1[2] = IDSystem::unitPtr(&IdSub, 0xB2u, classNo);
+      a1[3] = IDSystem::unitPtr(&IdSub, 0xB3u, classNo);
+      a1[4] = IDSystem::unitPtr(&IdSub, 0xB6u, classNo);
+      a1[5] = IDSystem::unitPtr(&IdSub, 0xB7u, classNo);
       *a3 = 1;
-      a1[6] = IDSystem::unitPtr(&IdSub, 0xB4u, v4);
-      result = IDSystem::unitPtr(&IdSub, 0xB5u, v4);
+      a1[6] = IDSystem::unitPtr(&IdSub, 0xB4u, classNo);
+      result = IDSystem::unitPtr(&IdSub, 0xB5u, classNo);
       a1[7] = result;
       break;
     default:
@@ -2000,10 +1995,11 @@ ID_UNIT *__usercall setCommandId_0@<eax>(ID_UNIT **a1@<edi>, unsigned __int8 a2,
 // FO: 0x00389160 | RVA: 0x00389D60 | VA: 0x00789D60 | address: VERIFIED
 // 1.1.0 FO: 0x0038A220 | RVA: 0x0038AE20 | VA: 0x0078AE20 | code: same
 // called by: SsPzzlMain::init
+// call: __thiscall
 //======================================================================
-PiecePopUp *__thiscall PiecePopUp::PiecePopUp(PiecePopUp *this)
+PiecePopUp *PiecePopUp::PiecePopUp(PiecePopUp *this)
 {
-  int i; // eax
+  int i;
 
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
   this->next_C = this;
@@ -2014,16 +2010,15 @@ PiecePopUp *__thiscall PiecePopUp::PiecePopUp(PiecePopUp *this)
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&PiecePopUp::`vftable';
   return this;
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
-// 7293F4: using guessed type void *PiecePopUp::`vftable';
 
 //======================================================================
 // PiecePopUp::init
 // FO: 0x003891C0 | RVA: 0x00389DC0 | VA: 0x00789DC0 | address: VERIFIED
 // 1.1.0 FO: 0x0038A280 | RVA: 0x0038AE80 | VA: 0x0078AE80 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall PiecePopUp::init(PiecePopUp *this, SUB_SCREEN *a2)
+void PiecePopUp::init(PiecePopUp *this, SUB_SCREEN *subScreen)
 {
   this->field_10 = 0;
 }
@@ -2034,26 +2029,27 @@ void __thiscall PiecePopUp::init(PiecePopUp *this, SUB_SCREEN *a2)
 // 1.1.0 FO: 0x0038A290 | RVA: 0x0038AE90 | VA: 0x0078AE90 | code: same
 // GameCube name: PiecePopUp::~PiecePopUp
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall PiecePopUp::PiecePopUp_dtor_0(PiecePopUp *this)
+void PiecePopUp::PiecePopUp_dtor_0(PiecePopUp *this)
 {
-  Widget_SUB_SCREEN **children_8; // [esp-4h] [ebp-4h]
+  Widget_SUB_SCREEN **children;
 
-  children_8 = this->children_8;
+  children = this->children_8;
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
-  Mem_free(children_8);
+  Mem_free(children);
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
 
 //======================================================================
 // PiecePopDown::PiecePopDown
 // FO: 0x003891F0 | RVA: 0x00389DF0 | VA: 0x00789DF0 | address: VERIFIED
 // 1.1.0 FO: 0x0038A2B0 | RVA: 0x0038AEB0 | VA: 0x0078AEB0 | code: same
 // called by: SsPzzlMain::init
+// call: __thiscall
 //======================================================================
-PiecePopDown *__thiscall PiecePopDown::PiecePopDown(PiecePopDown *this)
+PiecePopDown *PiecePopDown::PiecePopDown(PiecePopDown *this)
 {
-  int i; // eax
+  int i;
 
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
   this->next_C = this;
@@ -2064,16 +2060,15 @@ PiecePopDown *__thiscall PiecePopDown::PiecePopDown(PiecePopDown *this)
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&PiecePopDown::`vftable';
   return this;
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
-// 72940C: using guessed type void *PiecePopDown::`vftable';
 
 //======================================================================
 // PiecePopDown::init
 // FO: 0x00389250 | RVA: 0x00389E50 | VA: 0x00789E50 | address: VERIFIED
 // 1.1.0 FO: 0x0038A310 | RVA: 0x0038AF10 | VA: 0x0078AF10 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall PiecePopDown::init(PiecePopDown *this, SUB_SCREEN *a2)
+void PiecePopDown::init(PiecePopDown *this, SUB_SCREEN *subScreen)
 {
   this->field_10 = 0;
 }
@@ -2084,26 +2079,27 @@ void __thiscall PiecePopDown::init(PiecePopDown *this, SUB_SCREEN *a2)
 // 1.1.0 FO: 0x0038A320 | RVA: 0x0038AF20 | VA: 0x0078AF20 | code: same
 // GameCube name: PiecePopDown::~PiecePopDown
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall PiecePopDown::PiecePopDown_dtor_0(PiecePopDown *this)
+void PiecePopDown::PiecePopDown_dtor_0(PiecePopDown *this)
 {
-  Widget_SUB_SCREEN **children_8; // [esp-4h] [ebp-4h]
+  Widget_SUB_SCREEN **children;
 
-  children_8 = this->children_8;
+  children = this->children_8;
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
-  Mem_free(children_8);
+  Mem_free(children);
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
 
 //======================================================================
 // PzzlThinking::PzzlThinking
 // FO: 0x00389280 | RVA: 0x00389E80 | VA: 0x00789E80 | address: VERIFIED
 // 1.1.0 FO: 0x0038A340 | RVA: 0x0038AF40 | VA: 0x0078AF40 | code: same
 // called by: SsPzzlMain::init, SsShopMain::init
+// call: __thiscall
 //======================================================================
-PzzlThinking *__thiscall PzzlThinking::PzzlThinking(PzzlThinking *this)
+PzzlThinking *PzzlThinking::PzzlThinking(PzzlThinking *this)
 {
-  int i; // eax
+  int i;
 
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
   this->next_C = this;
@@ -2114,8 +2110,6 @@ PzzlThinking *__thiscall PzzlThinking::PzzlThinking(PzzlThinking *this)
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&PzzlThinking::`vftable';
   return this;
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
-// 729424: using guessed type void *PzzlThinking::`vftable';
 
 //======================================================================
 // PzzlThinking::PzzlThinking_dtor_0
@@ -2123,26 +2117,27 @@ PzzlThinking *__thiscall PzzlThinking::PzzlThinking(PzzlThinking *this)
 // 1.1.0 FO: 0x0038A3A0 | RVA: 0x0038AFA0 | VA: 0x0078AFA0 | code: same
 // GameCube name: PzzlThinking::~PzzlThinking
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall PzzlThinking::PzzlThinking_dtor_0(PzzlThinking *this)
+void PzzlThinking::PzzlThinking_dtor_0(PzzlThinking *this)
 {
-  Widget_SUB_SCREEN **children_8; // [esp-4h] [ebp-4h]
+  Widget_SUB_SCREEN **children;
 
-  children_8 = this->children_8;
+  children = this->children_8;
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
-  Mem_free(children_8);
+  Mem_free(children);
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
 
 //======================================================================
 // PieceSelect::PieceSelect
 // FO: 0x00389300 | RVA: 0x00389F00 | VA: 0x00789F00 | address: VERIFIED
 // 1.1.0 FO: 0x0038A3C0 | RVA: 0x0038AFC0 | VA: 0x0078AFC0 | code: same
 // called by: SsPzzlMain::init, SsShopMain::init
+// call: __thiscall
 //======================================================================
-PieceSelect *__thiscall PieceSelect::PieceSelect(PieceSelect *this)
+PieceSelect *PieceSelect::PieceSelect(PieceSelect *this)
 {
-  int i; // eax
+  int i;
 
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
   this->next_C = this;
@@ -2153,8 +2148,6 @@ PieceSelect *__thiscall PieceSelect::PieceSelect(PieceSelect *this)
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&PieceSelect::`vftable';
   return this;
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
-// 72943C: using guessed type void *PieceSelect::`vftable';
 
 //======================================================================
 // PieceSelect::PieceSelect_dtor_0
@@ -2162,26 +2155,27 @@ PieceSelect *__thiscall PieceSelect::PieceSelect(PieceSelect *this)
 // 1.1.0 FO: 0x0038A420 | RVA: 0x0038B020 | VA: 0x0078B020 | code: same
 // GameCube name: PieceSelect::~PieceSelect
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall PieceSelect::PieceSelect_dtor_0(PieceSelect *this)
+void PieceSelect::PieceSelect_dtor_0(PieceSelect *this)
 {
-  Widget_SUB_SCREEN **children_8; // [esp-4h] [ebp-4h]
+  Widget_SUB_SCREEN **children;
 
-  children_8 = this->children_8;
+  children = this->children_8;
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
-  Mem_free(children_8);
+  Mem_free(children);
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
 
 //======================================================================
 // PieceCommand::PieceCommand
 // FO: 0x00389380 | RVA: 0x00389F80 | VA: 0x00789F80 | address: VERIFIED
 // 1.1.0 FO: 0x0038A440 | RVA: 0x0038B040 | VA: 0x0078B040 | code: same
 // called by: SsPzzlMain::init
+// call: __thiscall
 //======================================================================
-PieceCommand *__thiscall PieceCommand::PieceCommand(PieceCommand *this)
+PieceCommand *PieceCommand::PieceCommand(PieceCommand *this)
 {
-  int i; // eax
+  int i;
 
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
   this->next_C = this;
@@ -2192,8 +2186,6 @@ PieceCommand *__thiscall PieceCommand::PieceCommand(PieceCommand *this)
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&PieceCommand::`vftable';
   return this;
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
-// 729454: using guessed type void *PieceCommand::`vftable';
 
 //======================================================================
 // PieceCommand::PieceCommand_dtor_0
@@ -2201,26 +2193,27 @@ PieceCommand *__thiscall PieceCommand::PieceCommand(PieceCommand *this)
 // 1.1.0 FO: 0x0038A4A0 | RVA: 0x0038B0A0 | VA: 0x0078B0A0 | code: same
 // GameCube name: PieceCommand::~PieceCommand
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall PieceCommand::PieceCommand_dtor_0(PieceCommand *this)
+void PieceCommand::PieceCommand_dtor_0(PieceCommand *this)
 {
-  Widget_SUB_SCREEN **children_8; // [esp-4h] [ebp-4h]
+  Widget_SUB_SCREEN **children;
 
-  children_8 = this->children_8;
+  children = this->children_8;
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
-  Mem_free(children_8);
+  Mem_free(children);
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
 
 //======================================================================
 // PieceCombine::PieceCombine
 // FO: 0x00389400 | RVA: 0x0038A000 | VA: 0x0078A000 | address: VERIFIED
 // 1.1.0 FO: 0x0038A4C0 | RVA: 0x0038B0C0 | VA: 0x0078B0C0 | code: same
 // called by: SsPzzlMain::init
+// call: __thiscall
 //======================================================================
-PieceCombine *__thiscall PieceCombine::PieceCombine(PieceCombine *this)
+PieceCombine *PieceCombine::PieceCombine(PieceCombine *this)
 {
-  int i; // eax
+  int i;
 
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
   this->next_C = this;
@@ -2231,8 +2224,6 @@ PieceCombine *__thiscall PieceCombine::PieceCombine(PieceCombine *this)
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&PieceCombine::`vftable';
   return this;
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
-// 72946C: using guessed type void *PieceCombine::`vftable';
 
 //======================================================================
 // PieceCombine::PieceCombine_dtor_0
@@ -2240,26 +2231,27 @@ PieceCombine *__thiscall PieceCombine::PieceCombine(PieceCombine *this)
 // 1.1.0 FO: 0x0038A520 | RVA: 0x0038B120 | VA: 0x0078B120 | code: same
 // GameCube name: PieceCombine::~PieceCombine
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall PieceCombine::PieceCombine_dtor_0(PieceCombine *this)
+void PieceCombine::PieceCombine_dtor_0(PieceCombine *this)
 {
-  Widget_SUB_SCREEN **children_8; // [esp-4h] [ebp-4h]
+  Widget_SUB_SCREEN **children;
 
-  children_8 = this->children_8;
+  children = this->children_8;
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
-  Mem_free(children_8);
+  Mem_free(children);
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
 
 //======================================================================
 // CaseChange::CaseChange
 // FO: 0x00389480 | RVA: 0x0038A080 | VA: 0x0078A080 | address: VERIFIED
 // 1.1.0 FO: 0x0038A540 | RVA: 0x0038B140 | VA: 0x0078B140 | code: same
 // called by: SsPzzlMain::init, SsShopMain::init
+// call: __thiscall
 //======================================================================
-CaseChange *__thiscall CaseChange::CaseChange(CaseChange *this)
+CaseChange *CaseChange::CaseChange(CaseChange *this)
 {
-  int i; // eax
+  int i;
 
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
   this->next_C = this;
@@ -2275,8 +2267,6 @@ CaseChange *__thiscall CaseChange::CaseChange(CaseChange *this)
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&CaseChange::`vftable';
   return this;
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
-// 729484: using guessed type void *CaseChange::`vftable';
 
 //======================================================================
 // CaseChange::CaseChange_dtor_0
@@ -2284,36 +2274,37 @@ CaseChange *__thiscall CaseChange::CaseChange(CaseChange *this)
 // 1.1.0 FO: 0x0038A5B0 | RVA: 0x0038B1B0 | VA: 0x0078B1B0 | code: same
 // GameCube name: CaseChange::~CaseChange
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall CaseChange::CaseChange_dtor_0(CaseChange *this)
+void CaseChange::CaseChange_dtor_0(CaseChange *this)
 {
-  Widget_SUB_SCREEN **children_8; // [esp-4h] [ebp-4h]
+  Widget_SUB_SCREEN **children;
 
-  children_8 = this->children_8;
+  children = this->children_8;
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
-  Mem_free(children_8);
+  Mem_free(children);
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
 
 //======================================================================
 // back2PieceSelect
 // FO: 0x00389510 | RVA: 0x0038A110 | VA: 0x0078A110 | address: VERIFIED
 // 1.1.0 FO: 0x0038A5D0 | RVA: 0x0038B1D0 | VA: 0x0078B1D0 | code: same
 // called by: PieceCombine::quit, PieceCommand::quit, PieceSelect::move, PzzlThinking::quit
+// call: char __usercall back2PieceSelect@<al>(SUB_SCREEN *a1@<esi>)
 //======================================================================
-char __usercall back2PieceSelect@<al>(SUB_SCREEN *a1@<esi>)
+char back2PieceSelect(SUB_SCREEN *subScreen)
 {
-  ID_UNIT *v1; // eax
-  ID_UNIT *v2; // eax
+  ID_UNIT *unit;
+  ID_UNIT *unit2;
 
-  if ( pzlBoard::getPieceNum(a1->puzzlePlayer_2AC->m_space_4) )
+  if ( pzlBoard::getPieceNum(subScreen->puzzlePlayer_2AC->m_space_4) )
     return 0;
   LifeMeter::frameIn(&Cckpt.m_LifeMeter_0);
-  v1 = IDSystem::unitPtr(&IdSub, 0, IDC_SSCRN_PESETA);
-  v1->rev_flag_8A &= 0xF0u;
-  v2 = IDSystem::unitPtr(&IdSub, 0, IDC_SSCRN_NEAR_0);
-  v2->rev_flag_8A |= 0xFu;
-  idMainMenuFade(a1, 1);
+  unit = IDSystem::unitPtr(&IdSub, 0, IDC_SSCRN_PESETA);
+  unit->rev_flag_8A &= 0xF0u;
+  unit2 = IDSystem::unitPtr(&IdSub, 0, IDC_SSCRN_NEAR_0);
+  unit2->rev_flag_8A |= 0xFu;
+  idMainMenuFade(subScreen, 1);
   return 1;
 }
 
@@ -2323,40 +2314,40 @@ char __usercall back2PieceSelect@<al>(SUB_SCREEN *a1@<esi>)
 // 1.1.0 FO: 0x0038A640 | RVA: 0x0038B240 | VA: 0x0078B240 | code: same
 // called by: SsPzzlMain::quit, pieceModelInit, pzzlCursorDisp
 //======================================================================
-void __cdecl pzzlEquipDisp(SUB_SCREEN *a1, char a2)
+void pzzlEquipDisp(SUB_SCREEN *subScreen, char a2)
 {
-  ID_UNIT *v2; // ebx
-  ID_UNIT *v3; // esi
-  ID_UNIT *v4; // edi
-  ID_UNIT *v5; // eax
-  pzlPiece *v6; // eax
-  pzlPlayer *v7; // edi
-  int v8; // esi
-  cItem *v9; // eax
-  itemPiece *v10; // eax
-  itemPiece *v11; // ebx
-  int v12; // eax
-  ID_UNIT *v13; // eax
-  cItem *v14; // [esp-4h] [ebp-98h]
-  ID_UNIT *v15; // [esp+14h] [ebp-80h]
-  ID_UNIT *v16; // [esp+1Ch] [ebp-78h]
-  ID_UNIT *v17; // [esp+20h] [ebp-74h]
-  pzlPlayer *puzzlePlayer_2AC; // [esp+24h] [ebp-70h]
-  ITEM_INFO info; // [esp+28h] [ebp-6Ch] BYREF
-  Vec ecx0; // [esp+30h] [ebp-64h] BYREF
-  Vec v21[4]; // [esp+60h] [ebp-34h] BYREF
+  ID_UNIT *unit;
+  ID_UNIT *unit2;
+  ID_UNIT *unit3;
+  ID_UNIT *unit4;
+  pzlPiece *pzlPiece2;
+  pzlPlayer *pzlPlayer2;
+  int no2;
+  cItem *item;
+  itemPiece *itemPiece2;
+  itemPiece *itemPiece3;
+  int v12;
+  ID_UNIT *unit5;
+  cItem *item2;
+  ID_UNIT *unit6;
+  ID_UNIT *unit7;
+  ID_UNIT *unit8;
+  pzlPlayer *puzzlePlayer;
+  ITEM_INFO info;
+  Vec ecx0;
+  Vec vec2[4];
 
-  puzzlePlayer_2AC = a1->puzzlePlayer_2AC;
-  v2 = IDSystem::unitPtr(&IdSub, 0x30u, IDC_SSCRN_ETC);
-  v3 = IDSystem::unitPtr(&IdSub, 0x31u, IDC_SSCRN_ETC);
-  v3->be_flag_0 &= ~8u;
-  v16 = IDSystem::unitPtr(&IdSub, 0x40u, IDC_SSCRN_ETC);
-  v4 = IDSystem::unitPtr(&IdSub, 0x41u, IDC_SSCRN_ETC);
-  v4->be_flag_0 &= ~8u;
-  v17 = IDSystem::unitPtr(&IdSub, 0x50u, IDC_SSCRN_ETC);
-  v5 = IDSystem::unitPtr(&IdSub, 0x51u, IDC_SSCRN_ETC);
-  v5->be_flag_0 &= ~8u;
-  v15 = v5;
+  puzzlePlayer = subScreen->puzzlePlayer_2AC;
+  unit = IDSystem::unitPtr(&IdSub, 0x30u, IDC_SSCRN_ETC);
+  unit2 = IDSystem::unitPtr(&IdSub, 0x31u, IDC_SSCRN_ETC);
+  unit2->be_flag_0 &= ~8u;
+  unit7 = IDSystem::unitPtr(&IdSub, 0x40u, IDC_SSCRN_ETC);
+  unit3 = IDSystem::unitPtr(&IdSub, 0x41u, IDC_SSCRN_ETC);
+  unit3->be_flag_0 &= ~8u;
+  unit8 = IDSystem::unitPtr(&IdSub, 0x50u, IDC_SSCRN_ETC);
+  unit4 = IDSystem::unitPtr(&IdSub, 0x51u, IDC_SSCRN_ETC);
+  unit4->be_flag_0 &= ~8u;
+  unit6 = unit4;
   itemInfo(ItemMgr.m_wep_id_10, &info);
   if ( info.type_2 == 1 )
     goto LABEL_8;
@@ -2364,77 +2355,77 @@ void __cdecl pzzlEquipDisp(SUB_SCREEN *a1, char a2)
   {
     if ( !cItemMgr::num_1(&ItemMgr, ItemMgr.m_pWep_C) || ItemMgr.m_wep_id_10 != ItemMgr.m_pWep_C->id_0 )
     {
-      v14 = cItemMgr::minimumSearch(&ItemMgr, ItemMgr.m_wep_id_10);
-      v6 = pzlPlayer::piecePtr_0(puzzlePlayer_2AC, v14);
+      item2 = cItemMgr::minimumSearch(&ItemMgr, ItemMgr.m_wep_id_10);
+      pzlPiece2 = pzlPlayer::piecePtr_0(puzzlePlayer, item2);
 LABEL_9:
-      *(_DWORD *)&info.id_0 = v6;
+      *(uint32_t *)&info.id_0 = pzlPiece2;
       goto LABEL_10;
     }
 LABEL_8:
-    v6 = pzlPlayer::piecePtr_0(puzzlePlayer_2AC, ItemMgr.m_pWep_C);
+    pzlPiece2 = pzlPlayer::piecePtr_0(puzzlePlayer, ItemMgr.m_pWep_C);
     goto LABEL_9;
   }
-  *(_DWORD *)&info.id_0 = 0;
+  *(uint32_t *)&info.id_0 = 0;
 LABEL_10:
-  if ( a2 && *(_DWORD *)&info.id_0 )
+  if ( a2 && *(uint32_t *)&info.id_0 )
   {
-    v7 = puzzlePlayer_2AC;
-    if ( *(pzlPiece **)&info.id_0 == puzzlePlayer_2AC->m_inhand_10 )
+    pzlPlayer2 = puzzlePlayer;
+    if ( *(pzlPiece **)&info.id_0 == puzzlePlayer->m_inhand_10 )
     {
-      v2->be_flag_0 &= ~8u;
+      unit->be_flag_0 &= ~8u;
     }
     else
     {
       CalculateItemPieceVertex(&ecx0, *(itemPiece **)&info.id_0, 2);
-      puzzlePos2screenPos(&ecx0, v21);
-      v2->be_flag_0 |= 8u;
-      v2->pos0_94 = v21[0];
+      puzzlePos2screenPos(&ecx0, vec2);
+      unit->be_flag_0 |= 8u;
+      unit->pos0_94 = vec2[0];
       pieceFrameDisp(
-        ((v2->col0_B_EE | ((v2->col0_G_ED | (v2->col0_R_EC << 8)) << 8)) << 8) | 0x20,
-        *(cMap **)(*(_DWORD *)&info.id_0 + 0x28),
+        ((unit->col0_B_EE | ((unit->col0_G_ED | (unit->col0_R_EC << 8)) << 8)) << 8) | 0x20,
+        *(cMap **)(*(uint32_t *)&info.id_0 + 0x28),
         3u);
-      v7 = puzzlePlayer_2AC;
+      pzlPlayer2 = puzzlePlayer;
     }
-    v16->be_flag_0 &= ~8u;
-    v17->be_flag_0 &= ~8u;
-    v8 = 0;
-    *(_DWORD *)&info.id_0 = 0;
+    unit7->be_flag_0 &= ~8u;
+    unit8->be_flag_0 &= ~8u;
+    no2 = 0;
+    *(uint32_t *)&info.id_0 = 0;
     do
     {
-      v9 = cItemMgr::weaponParts(&ItemMgr, ItemMgr.m_pWep_C, v8);
-      if ( !v9 )
+      item = cItemMgr::weaponParts(&ItemMgr, ItemMgr.m_pWep_C, no2);
+      if ( !item )
         break;
-      v10 = (itemPiece *)pzlPlayer::piecePtr_0(v7, v9);
-      v11 = v10;
-      if ( v10 != v7->m_inhand_10 )
+      itemPiece2 = (itemPiece *)pzlPlayer::piecePtr_0(pzlPlayer2, item);
+      itemPiece3 = itemPiece2;
+      if ( itemPiece2 != pzlPlayer2->m_inhand_10 )
       {
-        CalculateItemPieceVertex(&ecx0, v10, 2);
-        puzzlePos2screenPos(&ecx0, v21);
-        v12 = (int)*(&v16 + *(_DWORD *)&info.id_0);
-        *(_BYTE *)v12 |= 8u;
-        *(Vec *)(v12 + 0x94) = v21[0];
+        CalculateItemPieceVertex(&ecx0, itemPiece2, 2);
+        puzzlePos2screenPos(&ecx0, vec2);
+        v12 = (int)*(&unit7 + *(uint32_t *)&info.id_0);
+        *(uint8_t *)v12 |= 8u;
+        *(Vec *)(v12 + 0x94) = vec2[0];
         pieceFrameDisp(
-          ((*(unsigned __int8 *)(v12 + 0xEE)
-          | ((*(unsigned __int8 *)(v12 + 0xED) | (*(unsigned __int8 *)(v12 + 0xEC) << 8)) << 8)) << 8)
+          ((*(uint8_t *)(v12 + 0xEE)
+          | ((*(uint8_t *)(v12 + 0xED) | (*(uint8_t *)(v12 + 0xEC) << 8)) << 8)) << 8)
         | 0x20,
-          v11->pModel,
+          itemPiece3->pModel,
           3u);
-        v7 = puzzlePlayer_2AC;
-        v8 = *(_DWORD *)&info.id_0;
+        pzlPlayer2 = puzzlePlayer;
+        no2 = *(uint32_t *)&info.id_0;
       }
-      *(_DWORD *)&info.id_0 = ++v8;
+      *(uint32_t *)&info.id_0 = ++no2;
     }
-    while ( v8 < 2 );
+    while ( no2 < 2 );
   }
   else
   {
-    v2->be_flag_0 &= ~8u;
-    v3->be_flag_0 &= ~8u;
-    v16->be_flag_0 &= ~8u;
-    v13 = v17;
-    v4->be_flag_0 &= ~8u;
-    v13->be_flag_0 &= ~8u;
-    v15->be_flag_0 &= ~8u;
+    unit->be_flag_0 &= ~8u;
+    unit2->be_flag_0 &= ~8u;
+    unit7->be_flag_0 &= ~8u;
+    unit5 = unit8;
+    unit3->be_flag_0 &= ~8u;
+    unit5->be_flag_0 &= ~8u;
+    unit6->be_flag_0 &= ~8u;
   }
 }
 
@@ -2444,92 +2435,92 @@ LABEL_10:
 // 1.1.0 FO: 0x0038A980 | RVA: 0x0038B580 | VA: 0x0078B580 | code: same
 // called by: SsPzzlMain::move, SsPzzlMain::quit, SsShopMain::move, sscrn_pzzl_out
 //======================================================================
-void __cdecl pzzlCursorDisp(SUB_SCREEN *a1, char a2)
+void pzzlCursorDisp(SUB_SCREEN *subScreen, char a2)
 {
-  ID_UNIT *v2; // ebx
-  ID_UNIT *v3; // eax
-  pzlBoard *m_p_active_board_30; // ecx
-  int8_t m_cur_x_3C; // dl
-  int v6; // esi
-  pzlPiece *v7; // eax
-  int v8; // esi
-  pzlPiece *v9; // eax
-  ID_UNIT *v10; // [esp+Ch] [ebp-48h]
-  ID_UNIT *pParent; // [esp+10h] [ebp-44h]
-  char v12; // [esp+17h] [ebp-3Dh]
-  int v13; // [esp+18h] [ebp-3Ch]
-  int8_t v14; // [esp+1Bh] [ebp-39h]
-  float v15[12]; // [esp+20h] [ebp-34h] BYREF
+  ID_UNIT *unit;
+  ID_UNIT *unit2;
+  pzlBoard *p_active_board;
+  int8_t cur_x;
+  int ecx0;
+  pzlPiece *pzlPiece2;
+  int ecx02;
+  pzlPiece *pzlPiece3;
+  ID_UNIT *pParent2;
+  ID_UNIT *pParent;
+  char v12;
+  int v13;
+  int8_t cur_x2;
+  float v15[12];
 
-  v2 = IDSystem::unitPtr(&IdSub, 0x20u, IDC_SSCRN_ETC);
+  unit = IDSystem::unitPtr(&IdSub, 0x20u, IDC_SSCRN_ETC);
   pParent = IDSystem::unitPtr(&IdSub, 0x21u, IDC_SSCRN_ETC);
-  v3 = IDSystem::unitPtr(&IdSub, 0x22u, IDC_SSCRN_ETC);
-  m_p_active_board_30 = a1->puzzlePlayer_2AC->m_p_active_board_30;
-  m_cur_x_3C = m_p_active_board_30->m_cur_x_3C;
-  LOBYTE(m_p_active_board_30) = m_p_active_board_30->m_cur_y_3D;
-  v2->be_flag_0 &= ~8u;
+  unit2 = IDSystem::unitPtr(&IdSub, 0x22u, IDC_SSCRN_ETC);
+  p_active_board = subScreen->puzzlePlayer_2AC->m_p_active_board_30;
+  cur_x = p_active_board->m_cur_x_3C;
+  LOBYTE(p_active_board) = p_active_board->m_cur_y_3D;
+  unit->be_flag_0 &= ~8u;
   pParent->be_flag_0 &= ~8u;
-  v3->be_flag_0 &= ~8u;
-  v10 = v3;
-  v14 = m_cur_x_3C;
-  v12 = (char)m_p_active_board_30;
+  unit2->be_flag_0 &= ~8u;
+  pParent2 = unit2;
+  cur_x2 = cur_x;
+  v12 = (char)p_active_board;
   if ( a2 )
   {
-    drawCursorInit(a1, v15);
-    v13 = v14;
-    drawCursor(a1->puzzlePlayer_2AC->m_p_active_board_30, v13, v12, 0);
-    if ( a1->cursor_mode_263 == 1 )
+    drawCursorInit(subScreen, v15);
+    v13 = cur_x2;
+    drawCursor(subScreen->puzzlePlayer_2AC->m_p_active_board_30, v13, v12, 0);
+    if ( subScreen->cursor_mode_263 == 1 )
     {
-      if ( (a1->cursor_flag_264 & 3) != 0 )
-        IDSystem::setTime(&IdSub, v2, 0);
-      pzzlEquipDisp(a1, 1);
-      drawCursorInit(a1, v15);
-      drawCursor(a1->puzzlePlayer_2AC->m_p_active_board_30, v13, v12, 1);
-      v8 = (unsigned __int8)(int)v2->col_A_100
-         | (((unsigned __int8)(int)v2->col_B_FC
-           | (((unsigned __int8)(int)v2->col_G_F8 | ((unsigned __int8)(int)v2->col_R_F4 << 8)) << 8)) << 8);
-      v9 = pzlPlayer::ptrPiece(a1->puzzlePlayer_2AC, a1->puzzlePlayer_2AC->m_p_active_board_30);
-      if ( v9 )
-        pieceFrameDisp(v8, (cMap *)v9[1].m_p_data_4, 1u);
+      if ( (subScreen->cursor_flag_264 & 3) != 0 )
+        IDSystem::setTime(&IdSub, unit, 0);
+      pzzlEquipDisp(subScreen, 1);
+      drawCursorInit(subScreen, v15);
+      drawCursor(subScreen->puzzlePlayer_2AC->m_p_active_board_30, v13, v12, 1);
+      ecx02 = (uint8_t)(int)unit->col_A_100
+         | (((uint8_t)(int)unit->col_B_FC
+           | (((uint8_t)(int)unit->col_G_F8 | ((uint8_t)(int)unit->col_R_F4 << 8)) << 8)) << 8);
+      pzlPiece3 = pzlPlayer::ptrPiece(subScreen->puzzlePlayer_2AC, subScreen->puzzlePlayer_2AC->m_p_active_board_30);
+      if ( pzlPiece3 )
+        pieceFrameDisp(ecx02, (cMap *)pzlPiece3[1].m_p_data_4, 1u);
     }
-    else if ( a1->cursor_mode_263 == 2 )
+    else if ( subScreen->cursor_mode_263 == 2 )
     {
-      if ( (a1->cursor_flag_264 & 3) != 0 )
+      if ( (subScreen->cursor_flag_264 & 3) != 0 )
         IDSystem::setTime(&IdSub, pParent, 0);
-      if ( (a1->cursor_flag_264 & 2) != 0 )
-        IDSystem::setTime(&IdSub, v10, 0);
-      pzzlEquipDisp(a1, 1);
-      drawCursorInit(a1, v15);
-      drawCursor(a1->puzzlePlayer_2AC->m_p_active_board_30, v13, v12, 1);
-      v6 = (unsigned __int8)(int)pParent->col_A_100
-         | (((unsigned __int8)(int)pParent->col_B_FC
-           | (((unsigned __int8)(int)pParent->col_G_F8 | ((unsigned __int8)(int)pParent->col_R_F4 << 8)) << 8)) << 8);
-      v7 = pzlPlayer::ptrPiece(a1->puzzlePlayer_2AC, a1->puzzlePlayer_2AC->m_p_active_board_30);
-      if ( v7 )
-        pieceFrameDisp(v6, (cMap *)v7[1].m_p_data_4, 1u);
+      if ( (subScreen->cursor_flag_264 & 2) != 0 )
+        IDSystem::setTime(&IdSub, pParent2, 0);
+      pzzlEquipDisp(subScreen, 1);
+      drawCursorInit(subScreen, v15);
+      drawCursor(subScreen->puzzlePlayer_2AC->m_p_active_board_30, v13, v12, 1);
+      ecx0 = (uint8_t)(int)pParent->col_A_100
+         | (((uint8_t)(int)pParent->col_B_FC
+           | (((uint8_t)(int)pParent->col_G_F8 | ((uint8_t)(int)pParent->col_R_F4 << 8)) << 8)) << 8);
+      pzlPiece2 = pzlPlayer::ptrPiece(subScreen->puzzlePlayer_2AC, subScreen->puzzlePlayer_2AC->m_p_active_board_30);
+      if ( pzlPiece2 )
+        pieceFrameDisp(ecx0, (cMap *)pzlPiece2[1].m_p_data_4, 1u);
       if ( g_p_Item_piece )
         pieceFrameDisp(
-          (unsigned __int8)(int)v10->col_A_100
-        | (((unsigned __int8)(int)v10->col_B_FC
-          | (((unsigned __int8)(int)v10->col_G_F8 | ((unsigned __int8)(int)v10->col_R_F4 << 8)) << 8)) << 8),
+          (uint8_t)(int)pParent2->col_A_100
+        | (((uint8_t)(int)pParent2->col_B_FC
+          | (((uint8_t)(int)pParent2->col_G_F8 | ((uint8_t)(int)pParent2->col_R_F4 << 8)) << 8)) << 8),
           g_p_Item_piece->pModel,
           2u);
     }
     else
     {
-      v2->be_flag_0 &= ~8u;
+      unit->be_flag_0 &= ~8u;
       pParent->be_flag_0 &= ~8u;
-      v10->be_flag_0 &= ~8u;
-      pzzlEquipDisp(a1, 1);
-      drawCursorInit(a1, v15);
-      drawCursor(a1->puzzlePlayer_2AC->m_p_active_board_30, v13, v12, 0);
+      pParent2->be_flag_0 &= ~8u;
+      pzzlEquipDisp(subScreen, 1);
+      drawCursorInit(subScreen, v15);
+      drawCursor(subScreen->puzzlePlayer_2AC->m_p_active_board_30, v13, v12, 0);
     }
-    a1->cursor_flag_264 = 0;
-    drawGridLine(a1);
+    subScreen->cursor_flag_264 = 0;
+    drawGridLine(subScreen);
   }
   else
   {
-    a1->cursor_flag_264 = 0;
+    subScreen->cursor_flag_264 = 0;
   }
 }
 
@@ -2539,46 +2530,46 @@ void __cdecl pzzlCursorDisp(SUB_SCREEN *a1, char a2)
 // 1.1.0 FO: 0x0038AE70 | RVA: 0x0038BA70 | VA: 0x0078BA70 | code: same
 // called by: SsPzzlMain::move, SsShopMain::move, pieceModelInit, sscrn_pzzl_out
 //======================================================================
-char __cdecl caseModelMove(int a1)
+char caseModelMove(int a1)
 {
-  ID_UNIT *v1; // edi
-  cModel *v2; // esi
-  cParts *PartsPtr; // ebx
-  float x; // edx
-  float y; // eax
-  float z; // ecx
-  cModel_vtbl *v7; // edx
-  pzlBoard *m_board_0; // edi
-  float *v9; // esi
-  ID_UNIT *v10; // eax
-  ID_UNIT *v11; // ebx
-  int v12; // ecx
-  char result; // al
-  float v14; // [esp+10h] [ebp-B0h]
-  float v15; // [esp+14h] [ebp-ACh]
-  float v16; // [esp+18h] [ebp-A8h]
-  float v17; // [esp+1Ch] [ebp-A4h]
-  float v18; // [esp+20h] [ebp-A0h]
-  float v19; // [esp+24h] [ebp-9Ch]
-  ID_UNIT *v20; // [esp+28h] [ebp-98h]
-  pzlBoard *m_space_4; // [esp+28h] [ebp-98h]
-  Vec v22; // [esp+2Ch] [ebp-94h] BYREF
-  Vec v23; // [esp+38h] [ebp-88h] BYREF
-  Vec b; // [esp+44h] [ebp-7Ch] BYREF
-  Vec a; // [esp+50h] [ebp-70h] BYREF
-  float v26[3][4]; // [esp+5Ch] [ebp-64h] BYREF
-  float dst[3][4]; // [esp+8Ch] [ebp-34h] BYREF
+  ID_UNIT *unit;
+  cModel *model;
+  cParts *PartsPtr;
+  float x;
+  float y;
+  float z;
+  cModel_vtbl *v7;
+  pzlBoard *board;
+  float *mat;
+  ID_UNIT *unit2;
+  ID_UNIT *unit3;
+  int v12;
+  char result;
+  float v14;
+  float v15;
+  float v16;
+  float v17;
+  float v18;
+  float v19;
+  ID_UNIT *unit4;
+  pzlBoard *space;
+  Vec b2;
+  Vec vec2;
+  Vec b;
+  Vec a;
+  float v26[3][4];
+  float dst[3][4];
 
   b.x = 1280.0;
   b.y = 0.0;
   b.z = 0.0;
-  v1 = IDSystem::unitPtr(&IdSub, 0xFEu, IDC_SSCRN_BACK_GROUND);
-  v20 = IDSystem::unitPtr(&IdSub, 0xFDu, IDC_SSCRN_BACK_GROUND);
+  unit = IDSystem::unitPtr(&IdSub, 0xFEu, IDC_SSCRN_BACK_GROUND);
+  unit4 = IDSystem::unitPtr(&IdSub, 0xFDu, IDC_SSCRN_BACK_GROUND);
   if ( MapMgr.m_nArray_8 > 4 )
-    v2 = (cMap *)((char *)MapMgr.m_Array_4 + 4 * MapMgr.m_blockSize_C);
+    model = (cMap *)((char *)MapMgr.m_Array_4 + 4 * MapMgr.m_blockSize_C);
   else
-    v2 = 0;
-  PartsPtr = cModel::getPartsPtr(v2, 1);
+    model = 0;
+  PartsPtr = cModel::getPartsPtr(model, 1);
   if ( a1 )
   {
     x = -1280.0;
@@ -2587,52 +2578,52 @@ char __cdecl caseModelMove(int a1)
   }
   else
   {
-    x = v1->pos_A0.x;
-    y = v1->pos_A0.y;
-    z = v1->pos_A0.z;
+    x = unit->pos_A0.x;
+    y = unit->pos_A0.y;
+    z = unit->pos_A0.z;
   }
   a.x = x;
   a.z = z;
   a.y = (double)g_case_y_scrn_ofs + y;
-  screenPos2puzzlePos(&v2->pos_94, &a);
-  PSVECScale(&v20->rot_110, &PartsPtr->ang_A0, 0.017453292);
-  v7 = v2->__vftable;
-  v2->pos_94.z = g_case_z_wrld_ofs;
-  v7->matUpdate(v2);
+  screenPos2puzzlePos(&model->pos_94, &a);
+  PSVECScale(&unit4->rot_110, &PartsPtr->ang_A0, 0.017453292);
+  v7 = model->__vftable;
+  model->pos_94.z = g_case_z_wrld_ofs;
+  v7->matUpdate(model);
   pzlBoard::m_grid_size = 100.0;
-  m_board_0 = SubScreenWk.puzzlePlayer_2AC->m_board_0;
-  v9 = v2->mat_C[0];
+  board = SubScreenWk.puzzlePlayer_2AC->m_board_0;
+  mat = model->mat_C[0];
   a.x = (double)SubScreenWk.puzzlePlayer_2AC->m_board_0->m_size_x_4 * -0.5 * 100.0;
   a.y = 100.0 * -0.0;
   a.z = 0.0;
-  PSMTXMultVec((const float (*)[4])v9, &a, &a);
-  PSMTXCopy((const float (*)[4])v9, dst);
-  v17 = *v9;
-  v18 = v9[4];
-  v19 = v9[8];
-  v14 = v9[1];
-  v15 = v9[5];
-  v16 = v9[9];
-  v23.x = v9[2];
-  v23.y = v9[6];
-  v23.z = v9[0xA];
+  PSMTXMultVec((const float (*)[4])mat, &a, &a);
+  PSMTXCopy((const float (*)[4])mat, dst);
+  v17 = *mat;
+  v18 = mat[4];
+  v19 = mat[8];
+  v14 = mat[1];
+  v15 = mat[5];
+  v16 = mat[9];
+  vec2.x = mat[2];
+  vec2.y = mat[6];
+  vec2.z = mat[0xA];
   dst[0][0] = v17;
   dst[1][0] = v18;
   dst[2][0] = v19;
   dst[0][1] = v14;
   dst[1][1] = v15;
   dst[2][1] = v16;
-  dst[0][2] = v23.x;
-  dst[1][2] = v23.y;
-  dst[2][2] = v23.z;
+  dst[0][2] = vec2.x;
+  dst[1][2] = vec2.y;
+  dst[2][2] = vec2.z;
   dst[0][3] = a.x;
   dst[1][3] = a.y;
   dst[2][3] = a.z;
-  PSMTXCopy(dst, m_board_0->m_mat_C);
-  v10 = IDSystem::unitPtr(&IdSub, 0, IDC_SSCRN_NEAR_0);
-  v11 = v10;
-  m_space_4 = SubScreenWk.puzzlePlayer_2AC->m_space_4;
-  if ( a1 || (v10->anima_state_91 & 1) == 0 )
+  PSMTXCopy(dst, board->m_mat_C);
+  unit2 = IDSystem::unitPtr(&IdSub, 0, IDC_SSCRN_NEAR_0);
+  unit3 = unit2;
+  space = SubScreenWk.puzzlePlayer_2AC->m_space_4;
+  if ( a1 || (unit2->anima_state_91 & 1) == 0 )
   {
     dword_87BB18 = 0;
   }
@@ -2643,9 +2634,9 @@ char __cdecl caseModelMove(int a1)
     if ( v12 > 5 )
       return result;
   }
-  screenPos2puzzlePos(&v22, &v11->pos_A0);
+  screenPos2puzzlePos(&b2, &unit3->pos_A0);
   if ( a1 )
-    v22 = b;
+    b2 = b;
   PSMTXCopy(SubScreenWk.puzzlePlayer_2AC->m_board_0->m_mat_C, dst);
   b.x = 0.0;
   b.y = pzlBoard::m_grid_size + pzlBoard::m_grid_size;
@@ -2656,43 +2647,41 @@ char __cdecl caseModelMove(int a1)
   a.z = dst[2][3];
   PSVECAdd(&a, &b, &a);
   PSMTXCopy(dst, v26);
-  v26[0][3] = v22.x;
+  v26[0][3] = b2.x;
   v26[1][3] = a.y;
   v26[2][3] = a.z;
-  PSMTXCopy(v26, m_space_4->m_mat_C);
-  result = puzzlePos2screenPos(&v22, &v23);
-  v11->pos0_94.y = v23.y;
+  PSMTXCopy(v26, space->m_mat_C);
+  result = puzzlePos2screenPos(&b2, &vec2);
+  unit3->pos0_94.y = vec2.y;
   return result;
 }
-// 81D150: using guessed type float g_case_z_wrld_ofs;
-// 866C24: using guessed type float pzlBoard::m_grid_size;
-// 87BB18: using guessed type int dword_87BB18;
 
 //======================================================================
 // SsPzzlInit::move
 // FO: 0x0038A210 | RVA: 0x0038AE10 | VA: 0x0078AE10 | address: VERIFIED
 // 1.1.0 FO: 0x0038B2D0 | RVA: 0x0038BED0 | VA: 0x0078BED0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall SsPzzlInit::move(SsPzzlInit *this, SUB_SCREEN *a2)
+void SsPzzlInit::move(SsPzzlInit *this, SUB_SCREEN *pSscrn)
 {
-  Widget_SUB_SCREEN *v3; // ecx
-  uint32_t mram_size; // [esp+8h] [ebp-Ch] BYREF
-  uint32_t aram_size[2]; // [esp+Ch] [ebp-8h] BYREF
+  Widget_SUB_SCREEN *children;
+  uint32_t mram_size;
+  uint32_t aram_size[2];
 
   switch ( this->field_10 )
   {
-    case 0u:
-      if ( ((unsigned __int8 (__cdecl *)(SUB_SCREEN *))a2->scrn_out_func_48)(a2) == 1 )
+    case 0:
+      if ( ((uint8_t (__cdecl *)(SUB_SCREEN *))pSscrn->scrn_out_func_48)(pSscrn) == 1 )
       {
-        if ( a2->menu_old_262 == 2 )
-          a2->trans_off_41 = 1;
+        if ( pSscrn->menu_old_262 == 2 )
+          pSscrn->trans_off_41 = 1;
         IdSubErase();
         IdNumErase();
         IdFreeBuffer();
         IDSystem::set(
           &IdSub,
-          (ID_FILE_HEADER *)&a2->cmmnPointer_1D8[*((_DWORD *)a2->cmmnPointer_1D8 + 0xC)],
+          (ID_FILE_HEADER *)&pSscrn->cmmnPointer_1D8[*((uint32_t *)pSscrn->cmmnPointer_1D8 + 0xC)],
           0xFFu,
           IDC_SSCRN_0,
           0xCu,
@@ -2702,68 +2691,68 @@ void __thiscall SsPzzlInit::move(SsPzzlInit *this, SUB_SCREEN *a2)
         dword_87BB20 = 0;
       }
       break;
-    case 1u:
+    case 1:
       if ( --dword_87BB20 < 0 )
         this->field_10 = 2;
       break;
-    case 2u:
+    case 2:
       IDSystem::dispSw(&IdSys, IDC_LIFE_METER, 1);
       IDSystem::dispSw(&IdSys, IDC_BLLT_ICON, 1);
       IDSystem::dispSw(&IdSub, IDC_SSCRN_PESETA, 1);
       if ( pG->curPlType_4FC8 > PlayerType_Ashley )
-        sscrnDataFilename(a2, "omk_pzzl.dat");
+        sscrnDataFilename(pSscrn, "omk_pzzl.dat");
       else
-        sscrnDataFilename(a2, "ss_pzzl.dat");
-      dword_87BB1C = DvdReadN(a2->filename_0, (uint32_t)a2->pzzlPointer_1DC, 0, 0, 0, 0x10u);
+        sscrnDataFilename(pSscrn, "ss_pzzl.dat");
+      dword_87BB1C = DvdReadN(pSscrn->filename_0, (uint32_t)pSscrn->pzzlPointer_1DC, 0, 0, 0, 0x10u);
       if ( dword_87BB1C > 0 )
       {
-        if ( a2->menu_old_262 != 2 || a2->open_flag_2C == SS_OPEN_PZZL )
+        if ( pSscrn->menu_old_262 != 2 || pSscrn->open_flag_2C == SS_OPEN_PZZL )
         {
           sscrnModelClear();
         }
         else
         {
-          sscrnModelFree(a2);
-          generalModelAlloc(a2);
+          sscrnModelFree(pSscrn);
+          generalModelAlloc(pSscrn);
           playerModelInit();
-          sscrnLightClear(a2);
+          sscrnLightClear(pSscrn);
           LifeMeter::fix(&Cckpt.m_LifeMeter_0, 1u);
           LifeMeter::frameIn(&Cckpt.m_LifeMeter_0);
         }
-        a2->trans_off_41 = 0;
+        pSscrn->trans_off_41 = 0;
         ++this->field_10;
         goto LABEL_17;
       }
       break;
-    case 3u:
+    case 3:
 LABEL_17:
       if ( cDvd::ReadCheck(&Dvd, dword_87BB1C, &mram_size, aram_size, 0) == 1 )
       {
-        a2->ssPzzlMain_1E0 = a2->pzzlPointer_1DC;
+        pSscrn->ssPzzlMain_1E0 = pSscrn->pzzlPointer_1DC;
         ++this->field_10;
         goto LABEL_19;
       }
       break;
-    case 4u:
+    case 4:
 LABEL_19:
-      if ( a2->open_flag_2C == SS_OPEN_PZZL )
+      if ( pSscrn->open_flag_2C == SS_OPEN_PZZL )
       {
         aram_size[1] = 0xFF000000;
         FadeSet(FADE_NO_SYSTEM, 0xFF000000, 0, 5u, 0, 0x80000000);
       }
       if ( *this->children_8 )
       {
-        this->quit(this, a2);
-        v3 = *this->children_8;
-        this->next_C = v3;
-        v3->init(v3, a2);
+        this->quit(this, pSscrn);
+        children = *this->children_8;
+        this->next_C = children;
+        children->init(children, pSscrn);
         this->next_C->next_C = this->next_C;
       }
       break;
     default:
       break;
   }
-  if ( a2->menu_old_262 == 2 && a2->open_flag_2C != SS_OPEN_PZZL )
+  if ( pSscrn->menu_old_262 == 2 && pSscrn->open_flag_2C != SS_OPEN_PZZL )
   {
     if ( g_pPl )
       g_pPl->invisible_factor2_158 = 0.0;
@@ -2773,64 +2762,64 @@ LABEL_19:
       g_pBl->invisible_factor2_158 = 0.0;
   }
 }
-// 87BB20: using guessed type int dword_87BB20;
 
 //======================================================================
 // SsPzzlMain::move
 // FO: 0x0038A500 | RVA: 0x0038B100 | VA: 0x0078B100 | address: VERIFIED
 // 1.1.0 FO: 0x0038B5C0 | RVA: 0x0038C1C0 | VA: 0x0078C1C0 | code: changed
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall SsPzzlMain::move(SsPzzlMain *this, SUB_SCREEN *a2)
+void SsPzzlMain::move(SsPzzlMain *this, SUB_SCREEN *subScreen)
 {
-  ID_UNIT *v4; // eax
-  pzlPlayer *puzzlePlayer_2AC; // ecx
-  ID_UNIT *v6; // esi
-  pzlPiece *m_inhand_10; // eax
-  int v8; // esi
-  uint16_t v9; // ax
-  DWORD v10; // ecx
-  DWORD v11; // eax
-  int8_t v12; // cl
-  pzlBoard *m_board_0; // eax
-  SsItemExamine *ssItemExamine_38; // esi
-  SsItemExamine *v15; // ecx
-  PieceSelect *pieceSelect_24; // eax
-  int v17; // eax
-  __int16 v18; // si
-  uint8_t v19; // al
-  int px; // [esp+14h] [ebp-8h]
-  ITEM_ID pxa; // [esp+14h] [ebp-8h]
-  unsigned __int16 v22; // [esp+18h] [ebp-4h]
-  DWORD v23; // [esp+18h] [ebp-4h]
-  int a2a; // [esp+24h] [ebp+8h]
-  __int16 a2b; // [esp+24h] [ebp+8h]
+  ID_UNIT *unit;
+  pzlPlayer *puzzlePlayer;
+  ID_UNIT *unit2;
+  pzlPiece *inhand;
+  int py;
+  uint16_t bulletNumRet;
+  DWORD v10;
+  DWORD v11;
+  int8_t v12;
+  pzlBoard *board;
+  SsItemExamine *ssItemExamine;
+  SsItemExamine *ssItemExamine2;
+  PieceSelect *pieceSelect;
+  int v17;
+  int16_t weaponId2WeaponNoRet;
+  uint8_t weaponId2WeaponTypeRet;
+  int px;
+  ITEM_ID pxa;
+  uint16_t num2;
+  DWORD v23;
+  int a2a;
+  int16_t a2b;
 
   if ( !this->ssItemExamine_38 )
     return;
   caseModelMove(this->field_14);
   AddOtDirect(OT_TYPE_F, &unk_87BAA8, (OT_FUNC *)clearZbuffer, 2u, 0x1000u, 0.0, 0);
-  pieceModelDisp(a2);
-  pzzlCursorDisp(a2, 1);
+  pieceModelDisp(subScreen);
+  pzzlCursorDisp(subScreen, 1);
   if ( this->ssItemExamine_38 != this->ssItemExamine_30 )
   {
-    v22 = 0;
+    num2 = 0;
     a2a = 0;
-    v4 = IDSystem::unitPtr(&IdSub, 1u, IDC_SSCRN_CKPT_2);
-    puzzlePlayer_2AC = a2->puzzlePlayer_2AC;
-    v6 = v4;
-    m_inhand_10 = puzzlePlayer_2AC->m_inhand_10;
-    if ( m_inhand_10 )
+    unit = IDSystem::unitPtr(&IdSub, 1u, IDC_SSCRN_CKPT_2);
+    puzzlePlayer = subScreen->puzzlePlayer_2AC;
+    unit2 = unit;
+    inhand = puzzlePlayer->m_inhand_10;
+    if ( inhand )
     {
-      v22 = **(_WORD **)&m_inhand_10[1].be_flag_0;
+      num2 = **(uint16_t **)&inhand[1].be_flag_0;
     }
     else
     {
-      if ( !pzlPlayer::ptrPiece(puzzlePlayer_2AC, puzzlePlayer_2AC->m_p_active_board_30) )
+      if ( !pzlPlayer::ptrPiece(puzzlePlayer, puzzlePlayer->m_p_active_board_30) )
       {
 LABEL_8:
-        px = (int)((v6->pos_A0.x + 320.0) * 0.800000011920929);
-        v8 = cMesCtrl.m_Msg_8[0].m_font_h_1D / (int)0xFFFFFFFE - (int)((240.0 - v6->pos_A0.y) * -0.800000011920929);
+        px = (int)((unit2->pos_A0.x + 320.0) * 0.800000011920929);
+        py = cMesCtrl.m_Msg_8[0].m_font_h_1D / (int)0xFFFFFFFE - (int)((240.0 - unit2->pos_A0.y) * -0.800000011920929);
         if ( !a2a || this->field_14 )
         {
           MessageControl::Delete(&cMesCtrl, 0);
@@ -2840,48 +2829,48 @@ LABEL_8:
           MessageControl::setFontSize(&cMesCtrl, 0, word_81D2B0, word_81D2B4);
           cMesCtrl.m_Msg_8[0].m_char_gap_7C = byte_81D2AC;
           cMesCtrl.m_Msg_8[0].m_line_gap_7A = 0;
-          MessageControl::MesSet(&cMesCtrl, v22, px, v8, 0x20088u, 0, 0, 5);
+          MessageControl::MesSet(&cMesCtrl, num2, px, py, 0x20088u, 0, 0, 5);
         }
         goto LABEL_12;
       }
-      v22 = **(_WORD **)&pzlPlayer::ptrPiece(a2->puzzlePlayer_2AC, a2->puzzlePlayer_2AC->m_p_active_board_30)[1].be_flag_0;
+      num2 = **(uint16_t **)&pzlPlayer::ptrPiece(subScreen->puzzlePlayer_2AC, subScreen->puzzlePlayer_2AC->m_p_active_board_30)[1].be_flag_0;
     }
     a2a = 1;
     goto LABEL_8;
   }
 LABEL_12:
   pxa = ItemMgr.m_wep_id_10;
-  v9 = cItemMgr::bulletNum(&ItemMgr);
+  bulletNumRet = cItemMgr::bulletNum(&ItemMgr);
   v10 = this->field_10;
-  a2b = v9;
-  a2->cursor_mode_263 = 0;
+  a2b = bulletNumRet;
+  subScreen->cursor_mode_263 = 0;
   v11 = this->field_10;
   v23 = v10;
   if ( v11 )
   {
     if ( v11 == 1 )
     {
-      if ( sscrnMainMenu(a2) )
+      if ( sscrnMainMenu(subScreen) )
       {
-        switch ( a2->menu_no_260 )
+        switch ( subScreen->menu_no_260 )
         {
           case 0:
-            Widget_SUB_SCREEN_::transit(this, 1, a2);
+            Widget_SUB_SCREEN_::transit(this, 1, subScreen);
             break;
           case 1:
             this->pieceSelect_24->field_14 = 0;
-            sscrnMainMenuInit(a2, 0);
+            sscrnMainMenuInit(subScreen, 0);
             this->field_10 = 0;
             SndCall(0, 6u, 0, 0, 0, 0);
             break;
           case 2:
-            Widget_SUB_SCREEN_::transit(this, 3, a2);
+            Widget_SUB_SCREEN_::transit(this, 3, subScreen);
             break;
           case 3:
-            Widget_SUB_SCREEN_::transit(this, 4, a2);
+            Widget_SUB_SCREEN_::transit(this, 4, subScreen);
             break;
           case 4:
-            Widget_SUB_SCREEN_::transit(this, 0, a2);
+            Widget_SUB_SCREEN_::transit(this, 0, subScreen);
             break;
           default:
             break;
@@ -2890,70 +2879,67 @@ LABEL_12:
       if ( (Key.btn_trg_20.lo & (LO_KEY_U|LO_KEY_D)) != 0 )
       {
         this->pieceSelect_24->field_14 = 0;
-        sscrnMainMenuInit(a2, 0);
+        sscrnMainMenuInit(subScreen, 0);
         this->field_10 = 0;
-        a2->puzzlePlayer_2AC->m_p_active_board_30 = a2->puzzlePlayer_2AC->m_board_0;
+        subScreen->puzzlePlayer_2AC->m_p_active_board_30 = subScreen->puzzlePlayer_2AC->m_board_0;
         v12 = 0;
-        m_board_0 = a2->puzzlePlayer_2AC->m_board_0;
+        board = subScreen->puzzlePlayer_2AC->m_board_0;
         if ( (Key.btn_trg_20.lo & LO_KEY_U) != 0 )
-          v12 = m_board_0->m_size_y_5 - 1;
-        m_board_0->m_cur_y_3D = v12;
+          v12 = board->m_size_y_5 - 1;
+        board->m_cur_y_3D = v12;
         SndCall(0, 6u, 0, 0, 0, 0);
       }
     }
   }
   else
   {
-    ssItemExamine_38 = this->ssItemExamine_38;
-    ssItemExamine_38->move(ssItemExamine_38, a2);
-    this->ssItemExamine_next_3C = ssItemExamine_38->next_C;
-    pzlPlayer::save(a2->puzzlePlayer_2AC);
-    v15 = this->ssItemExamine_38;
-    pieceSelect_24 = this->pieceSelect_24;
-    if ( v15 == (SsItemExamine *)pieceSelect_24 )
+    ssItemExamine = this->ssItemExamine_38;
+    ssItemExamine->move(ssItemExamine, subScreen);
+    this->ssItemExamine_next_3C = ssItemExamine->next_C;
+    pzlPlayer::save(subScreen->puzzlePlayer_2AC);
+    ssItemExamine2 = this->ssItemExamine_38;
+    pieceSelect = this->pieceSelect_24;
+    if ( ssItemExamine2 == (SsItemExamine *)pieceSelect )
     {
-      v17 = pieceSelect_24->field_14 - 1;
+      v17 = pieceSelect->field_14 - 1;
       if ( v17 )
       {
         if ( v17 == 1 )
         {
           this->field_10 = 1;
-          a2->close_flag_34 |= 1u;
-          sscrnMainMenuInit(a2, 1);
+          subScreen->close_flag_34 |= 1u;
+          sscrnMainMenuInit(subScreen, 1);
         }
-        else if ( a2->open_flag_2C != SS_OPEN_PZZL
-               && this->ssItemExamine_next_3C == v15
-               && !pzlBoard::getPieceNum(a2->puzzlePlayer_2AC->m_space_4)
+        else if ( subScreen->open_flag_2C != SS_OPEN_PZZL
+               && this->ssItemExamine_next_3C == ssItemExamine2
+               && !pzlBoard::getPieceNum(subScreen->puzzlePlayer_2AC->m_space_4)
                && KeyTrgCheck_0(KEY_LB)
                && (pG->Flags_SYSTEM_0_54 & (SYS_OMAKE_ETC_GAME|SYS_OMAKE_ADA_GAME)) == 0 )
         {
-          a2->close_flag_34 = 0;
-          a2->menu_old_262 = 1;
-          Widget_SUB_SCREEN_::transit(this, 1, a2);
+          subScreen->close_flag_34 = 0;
+          subScreen->menu_old_262 = 1;
+          Widget_SUB_SCREEN_::transit(this, 1, subScreen);
         }
       }
       else
       {
-        a2->close_flag_34 |= 1u;
-        Widget_SUB_SCREEN_::transit(this, 0, a2);
+        subScreen->close_flag_34 |= 1u;
+        Widget_SUB_SCREEN_::transit(this, 0, subScreen);
       }
     }
     this->ssItemExamine_38 = (SsItemExamine *)this->ssItemExamine_next_3C;
   }
   if ( checkWeaponChange(pxa, a2b) )
   {
-    v18 = WeaponId2WeaponNo(ItemMgr.m_wep_id_10);
-    v19 = WeaponId2WeaponType(ItemMgr.m_wep_id_10);
-    weaponChangeRequest(v18, v19);
+    weaponId2WeaponNoRet = WeaponId2WeaponNo(ItemMgr.m_wep_id_10);
+    weaponId2WeaponTypeRet = WeaponId2WeaponType(ItemMgr.m_wep_id_10);
+    weaponChangeRequest(weaponId2WeaponNoRet, weaponId2WeaponTypeRet);
   }
   if ( v23 != this->field_10 )
-    a2->cursor_flag_264 |= 2u;
+    subScreen->cursor_flag_264 |= 2u;
   if ( this->field_14 )
     this->field_14 = 0;
 }
-// 81D2AC: using guessed type char byte_81D2AC;
-// 81D2B0: using guessed type __int16 word_81D2B0;
-// 81D2B4: using guessed type __int16 word_81D2B4;
 
 //======================================================================
 // sscrn_pzzl_out
@@ -2961,18 +2947,18 @@ LABEL_12:
 // 1.1.0 FO: 0x0038BA30 | RVA: 0x0038C630 | VA: 0x0078C630 | code: same
 // address taken by: SsPzzlMain::quit
 //======================================================================
-bool __cdecl sscrn_pzzl_out(SUB_SCREEN *a1)
+bool sscrn_pzzl_out(SUB_SCREEN *subScreen)
 {
-  ID_UNIT *v1; // esi
-  ID_UNIT *v2; // eax
+  ID_UNIT *unit;
+  ID_UNIT *unit2;
 
   caseModelMove(0);
   AddOtDirect(OT_TYPE_F, &unk_87BAA8, (OT_FUNC *)clearZbuffer, 2u, 0x1000u, 0.0, 0);
-  pieceModelDisp(a1);
-  pzzlCursorDisp(a1, 1);
-  v1 = IDSystem::unitPtr(&IdSub, 0xFEu, IDC_SSCRN_BACK_GROUND);
-  v2 = IDSystem::unitPtr(&IdSub, 0xFDu, IDC_SSCRN_BACK_GROUND);
-  return (v1->anima_state_91 & 1) != 0 && (v2->anima_state_91 & 4) != 0;
+  pieceModelDisp(subScreen);
+  pzzlCursorDisp(subScreen, 1);
+  unit = IDSystem::unitPtr(&IdSub, 0xFEu, IDC_SSCRN_BACK_GROUND);
+  unit2 = IDSystem::unitPtr(&IdSub, 0xFDu, IDC_SSCRN_BACK_GROUND);
+  return (unit->anima_state_91 & 1) != 0 && (unit2->anima_state_91 & 4) != 0;
 }
 
 //======================================================================
@@ -2980,11 +2966,12 @@ bool __cdecl sscrn_pzzl_out(SUB_SCREEN *a1)
 // FO: 0x0038AA20 | RVA: 0x0038B620 | VA: 0x0078B620 | address: VERIFIED
 // 1.1.0 FO: 0x0038BAE0 | RVA: 0x0038C6E0 | VA: 0x0078C6E0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall PiecePopUp::move(PiecePopUp *this, SUB_SCREEN *a2)
+void PiecePopUp::move(PiecePopUp *this, SUB_SCREEN *subScreen)
 {
-  signed int v3; // eax
-  Widget_SUB_SCREEN *v4; // ecx
+  int v3;
+  Widget_SUB_SCREEN *children;
 
   v3 = this->field_10;
   this->field_10 = v3 + 1;
@@ -2992,10 +2979,10 @@ void __thiscall PiecePopUp::move(PiecePopUp *this, SUB_SCREEN *a2)
   {
     if ( *this->children_8 )
     {
-      this->quit(this, a2);
-      v4 = *this->children_8;
-      this->next_C = v4;
-      v4->init(v4, a2);
+      this->quit(this, subScreen);
+      children = *this->children_8;
+      this->next_C = children;
+      children->init(children, subScreen);
       this->next_C->next_C = this->next_C;
     }
   }
@@ -3006,11 +2993,12 @@ void __thiscall PiecePopUp::move(PiecePopUp *this, SUB_SCREEN *a2)
 // FO: 0x0038AA80 | RVA: 0x0038B680 | VA: 0x0078B680 | address: VERIFIED
 // 1.1.0 FO: 0x0038BB40 | RVA: 0x0038C740 | VA: 0x0078C740 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall PiecePopDown::move(PiecePopDown *this, SUB_SCREEN *a2)
+void PiecePopDown::move(PiecePopDown *this, SUB_SCREEN *subScreen)
 {
-  signed int v3; // eax
-  Widget_SUB_SCREEN *v4; // ecx
+  int v3;
+  Widget_SUB_SCREEN *children;
 
   v3 = this->field_10;
   this->field_10 = v3 + 1;
@@ -3018,10 +3006,10 @@ void __thiscall PiecePopDown::move(PiecePopDown *this, SUB_SCREEN *a2)
   {
     if ( *this->children_8 )
     {
-      this->quit(this, a2);
-      v4 = *this->children_8;
-      this->next_C = v4;
-      v4->init(v4, a2);
+      this->quit(this, subScreen);
+      children = *this->children_8;
+      this->next_C = children;
+      children->init(children, subScreen);
       this->next_C->next_C = this->next_C;
     }
   }
@@ -3032,72 +3020,73 @@ void __thiscall PiecePopDown::move(PiecePopDown *this, SUB_SCREEN *a2)
 // FO: 0x0038AAE0 | RVA: 0x0038B6E0 | VA: 0x0078B6E0 | address: VERIFIED
 // 1.1.0 FO: 0x0038BBA0 | RVA: 0x0038C7A0 | VA: 0x0078C7A0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall PzzlThinking::move(PzzlThinking *this, SUB_SCREEN *a2)
+void PzzlThinking::move(PzzlThinking *this, SUB_SCREEN *subScreen)
 {
-  Widget_SUB_SCREEN *v3; // ecx
-  pzlPiece *v4; // eax
-  itemPiece *v5; // ebx
-  uint16_t v6; // ax
-  Widget_SUB_SCREEN *v7; // ecx
-  int v8; // eax
-  ITEM_INFO info; // [esp+8h] [ebp-8h] BYREF
+  Widget_SUB_SCREEN *children;
+  pzlPiece *pzlPiece2;
+  itemPiece *p_piece;
+  uint16_t call_no;
+  Widget_SUB_SCREEN *children2;
+  int v8;
+  ITEM_INFO info;
 
   if ( (Key.btn_trg_20.lo & 0x80020000) != 0 )
   {
-    if ( pzlPlayer::putPiece(a2->puzzlePlayer_2AC, a2->puzzlePlayer_2AC->m_p_active_board_30) )
+    if ( pzlPlayer::putPiece(subScreen->puzzlePlayer_2AC, subScreen->puzzlePlayer_2AC->m_p_active_board_30) )
     {
       if ( *this->children_8 )
       {
-        this->quit(this, a2);
-        v3 = *this->children_8;
-        this->next_C = v3;
-        v3->init(v3, a2);
+        this->quit(this, subScreen);
+        children = *this->children_8;
+        this->next_C = children;
+        children->init(children, subScreen);
         this->next_C->next_C = this->next_C;
       }
 LABEL_5:
       SndCall(0, 0xCu, 0, 0, 0, 0);
       return;
     }
-    v4 = pzlPlayer::cmbPiece(a2->puzzlePlayer_2AC, a2->puzzlePlayer_2AC->m_p_active_board_30);
-    v5 = (itemPiece *)v4;
-    if ( v4 )
+    pzlPiece2 = pzlPlayer::cmbPiece(subScreen->puzzlePlayer_2AC, subScreen->puzzlePlayer_2AC->m_p_active_board_30);
+    p_piece = (itemPiece *)pzlPiece2;
+    if ( pzlPiece2 )
     {
-      pieceModelSet((int)v4);
-      pieceModelOrientation(a2, v5);
-      pzlPlayer::rehash(a2->puzzlePlayer_2AC);
-      if ( !a2->puzzlePlayer_2AC->m_inhand_10 )
-        Widget_SUB_SCREEN_::transit(this, 0, a2);
-      itemInfo(v5->pItem->id_0, &info);
+      pieceModelSet((int)pzlPiece2);
+      pieceModelOrientation(subScreen, p_piece);
+      pzlPlayer::rehash(subScreen->puzzlePlayer_2AC);
+      if ( !subScreen->puzzlePlayer_2AC->m_inhand_10 )
+        Widget_SUB_SCREEN_::transit(this, 0, subScreen);
+      itemInfo(p_piece->pItem->id_0, &info);
       if ( info.type_2 == 2 )
       {
-        v6 = 0x29;
+        call_no = 0x29;
       }
       else if ( info.type_2 == 6 )
       {
-        v6 = 0x27;
+        call_no = 0x27;
       }
       else
       {
-        v6 = 0x28;
+        call_no = 0x28;
       }
-      SndCall(0, v6, 0, 0, 0, 0);
+      SndCall(0, call_no, 0, 0, 0, 0);
     }
-    else if ( pzlPlayer::chgPiece(a2->puzzlePlayer_2AC, a2->puzzlePlayer_2AC->m_p_active_board_30) )
+    else if ( pzlPlayer::chgPiece(subScreen->puzzlePlayer_2AC, subScreen->puzzlePlayer_2AC->m_p_active_board_30) )
     {
       SndCall(0, 0xDu, 0, 0, 0, 0);
     }
   }
   else if ( Key.btn_trg_20.hi & 0x2000 | Key.btn_trg_20.lo & 0x40000000 )
   {
-    if ( pzlPlayer::relPiece_0(a2->puzzlePlayer_2AC, a2->puzzlePlayer_2AC->m_p_active_board_30) )
+    if ( pzlPlayer::relPiece_0(subScreen->puzzlePlayer_2AC, subScreen->puzzlePlayer_2AC->m_p_active_board_30) )
     {
       if ( *this->children_8 )
       {
-        this->quit(this, a2);
-        v7 = *this->children_8;
-        this->next_C = v7;
-        v7->init(v7, a2);
+        this->quit(this, subScreen);
+        children2 = *this->children_8;
+        this->next_C = children2;
+        children2->init(children2, subScreen);
         this->next_C->next_C = this->next_C;
       }
       goto LABEL_5;
@@ -3105,7 +3094,7 @@ LABEL_5:
   }
   else
   {
-    v8 = pzlPlayer::movePiece(a2->puzzlePlayer_2AC) - 1;
+    v8 = pzlPlayer::movePiece(subScreen->puzzlePlayer_2AC) - 1;
     if ( v8 )
     {
       if ( v8 == 1 )
@@ -3123,10 +3112,11 @@ LABEL_5:
 // FO: 0x0038AD60 | RVA: 0x0038B960 | VA: 0x0078B960 | address: VERIFIED
 // 1.1.0 FO: 0x0038BE20 | RVA: 0x0038CA20 | VA: 0x0078CA20 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall PzzlThinking::quit(PzzlThinking *this, SUB_SCREEN *a2)
+void PzzlThinking::quit(PzzlThinking *this, SUB_SCREEN *subScreen)
 {
-  back2PieceSelect(a2);
+  back2PieceSelect(subScreen);
 }
 
 //======================================================================
@@ -3134,112 +3124,113 @@ void __thiscall PzzlThinking::quit(PzzlThinking *this, SUB_SCREEN *a2)
 // FO: 0x0038AD80 | RVA: 0x0038B980 | VA: 0x0078B980 | address: VERIFIED
 // 1.1.0 FO: 0x0038BE40 | RVA: 0x0038CA40 | VA: 0x0078CA40 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall PieceSelect::move(PieceSelect *this, SUB_SCREEN *a2)
+void PieceSelect::move(PieceSelect *this, SUB_SCREEN *subScreen)
 {
-  SUB_SCREEN *v2; // esi
-  pzlPlayer *puzzlePlayer_2AC; // eax
-  SUB_SCREEN *m_board_0; // ecx
-  pzlBoard *m_space_4; // ebx
-  Widget_SUB_SCREEN *v7; // ecx
-  ID_UNIT *v8; // eax
-  uint8_t PieceNum; // al
-  int v10; // ebx
-  int m_sel_F9; // ebx
-  pzlBoard *v12; // [esp+Ch] [ebp-8h]
-  pzlBoard *v13; // [esp+10h] [ebp-4h]
+  SUB_SCREEN *subScreen2;
+  pzlPlayer *puzzlePlayer;
+  SUB_SCREEN *board;
+  pzlBoard *space;
+  Widget_SUB_SCREEN *widgetSubScreen;
+  ID_UNIT *unit;
+  uint8_t PieceNum;
+  int selPieceRet;
+  int sel;
+  pzlBoard *pzlBoard2;
+  pzlBoard *pzlBoard3;
 
-  v2 = a2;
-  puzzlePlayer_2AC = a2->puzzlePlayer_2AC;
-  a2->cursor_mode_263 = 1;
-  m_board_0 = (SUB_SCREEN *)puzzlePlayer_2AC->m_board_0;
-  a2 = (SUB_SCREEN *)puzzlePlayer_2AC->m_p_active_board_30;
-  if ( a2 == m_board_0 )
-    m_board_0 = (SUB_SCREEN *)puzzlePlayer_2AC->m_space_4;
-  m_space_4 = puzzlePlayer_2AC->m_space_4;
-  v13 = (pzlBoard *)m_board_0;
-  v12 = m_space_4;
-  if ( v2->board_size_2AA != v2->board_next_2AB )
+  subScreen2 = subScreen;
+  puzzlePlayer = subScreen->puzzlePlayer_2AC;
+  subScreen->cursor_mode_263 = 1;
+  board = (SUB_SCREEN *)puzzlePlayer->m_board_0;
+  subScreen = (SUB_SCREEN *)puzzlePlayer->m_p_active_board_30;
+  if ( subScreen == board )
+    board = (SUB_SCREEN *)puzzlePlayer->m_space_4;
+  space = puzzlePlayer->m_space_4;
+  pzlBoard3 = (pzlBoard *)board;
+  pzlBoard2 = space;
+  if ( subScreen2->board_size_2AA != subScreen2->board_next_2AB )
   {
-    if ( *((_DWORD *)this->children_8 + 3) )
+    if ( *((uint32_t *)this->children_8 + 3) )
     {
-      this->quit(this, v2);
-      v7 = (Widget_SUB_SCREEN *)*((_DWORD *)this->children_8 + 3);
-      this->next_C = v7;
-      v7->init(v7, v2);
+      this->quit(this, subScreen2);
+      widgetSubScreen = (Widget_SUB_SCREEN *)*((uint32_t *)this->children_8 + 3);
+      this->next_C = widgetSubScreen;
+      widgetSubScreen->init(widgetSubScreen, subScreen2);
       this->next_C->next_C = this->next_C;
     }
     return;
   }
   switch ( this->field_10 )
   {
-    case 0u:
+    case 0:
       this->field_14 = 0;
       if ( WPadMode != 1 && KeyTrgCheck_0(KEY_SSCRN) )
       {
         this->field_14 = 1;
-        if ( isTerminable(v2, &a2) )
+        if ( isTerminable(subScreen2, &subScreen) )
           return;
         goto LABEL_10;
       }
       if ( KeyTrgCheck_0((KEY_BTNS)0x200040000000uLL) )
       {
-        if ( (v2->open_flag_2C & 4) != 0 )
+        if ( (subScreen2->open_flag_2C & 4) != 0 )
         {
           this->field_14 = 1;
-          if ( isTerminable(v2, &a2) )
+          if ( isTerminable(subScreen2, &subScreen) )
           {
             LifeMeter::frameIn(&Cckpt.m_LifeMeter_0);
-            v8 = IDSystem::unitPtr(&IdSub, 0, IDC_SSCRN_PESETA);
-            v8->rev_flag_8A &= 0xF0u;
+            unit = IDSystem::unitPtr(&IdSub, 0, IDC_SSCRN_PESETA);
+            unit->rev_flag_8A &= 0xF0u;
             return;
           }
 LABEL_10:
           this->field_14 |= 8u;
-          if ( a2 )
+          if ( subScreen )
           {
 LABEL_11:
-            openMsgWindow(v2, 0x3Au);
+            openMsgWindow(subScreen2, 0x3Au);
             this->field_10 = 3;
 LABEL_12:
             SndCall(0, 0x2Au, 0, 0, 0, 0);
             return;
           }
 LABEL_21:
-          openMsgWindow(v2, 0);
+          openMsgWindow(subScreen2, 0);
           this->field_10 = 1;
           goto LABEL_12;
         }
         if ( !*this->children_8 )
         {
           this->field_14 = 2;
-          if ( isTerminable(v2, &a2) )
+          if ( isTerminable(subScreen2, &subScreen) )
           {
-            v2->menu_next_261 = 4;
+            subScreen2->menu_next_261 = 4;
             SndCall(0, 0xAu, 0, 0, 0, 0);
             return;
           }
           this->field_14 |= 8u;
-          if ( a2 )
+          if ( subScreen )
             goto LABEL_11;
           goto LABEL_21;
         }
         this->field_14 = 4;
-        if ( isTerminable(v2, &a2) )
+        if ( isTerminable(subScreen2, &subScreen) )
         {
-          Widget_SUB_SCREEN_::transit(this, 0, v2);
+          Widget_SUB_SCREEN_::transit(this, 0, subScreen2);
         }
         else
         {
           this->field_14 |= 8u;
-          if ( a2 )
+          if ( subScreen )
           {
-            openMsgWindow(v2, 0x3Au);
+            openMsgWindow(subScreen2, 0x3Au);
             this->field_10 = 3;
           }
           else
           {
-            openMsgWindow(v2, 0);
+            openMsgWindow(subScreen2, 0);
             this->field_10 = 1;
           }
           SndCall(0, 9u, 0, 0, 0, 0);
@@ -3247,76 +3238,76 @@ LABEL_21:
       }
       else if ( KeyTrgCheck_0(KEY_OK) )
       {
-        if ( pzlPlayer::ptrPiece(v2->puzzlePlayer_2AC, v2->puzzlePlayer_2AC->m_p_active_board_30)
-          && *((_DWORD *)this->children_8 + 1) )
+        if ( pzlPlayer::ptrPiece(subScreen2->puzzlePlayer_2AC, subScreen2->puzzlePlayer_2AC->m_p_active_board_30)
+          && *((uint32_t *)this->children_8 + 1) )
         {
           g_p_Item_piece = (itemPiece *)pzlPlayer::ptrPiece(
-                                          v2->puzzlePlayer_2AC,
-                                          v2->puzzlePlayer_2AC->m_p_active_board_30);
-          Widget_SUB_SCREEN_::transit(this, 1, v2);
+                                          subScreen2->puzzlePlayer_2AC,
+                                          subScreen2->puzzlePlayer_2AC->m_p_active_board_30);
+          Widget_SUB_SCREEN_::transit(this, 1, subScreen2);
         }
       }
       else if ( KeyTrgCheck_0(KEY_X) )
       {
-        if ( pzlPlayer::ptrPiece(v2->puzzlePlayer_2AC, v2->puzzlePlayer_2AC->m_p_active_board_30) )
+        if ( pzlPlayer::ptrPiece(subScreen2->puzzlePlayer_2AC, subScreen2->puzzlePlayer_2AC->m_p_active_board_30) )
         {
-          pzlPlayer::getPiece(v2->puzzlePlayer_2AC, v2->puzzlePlayer_2AC->m_p_active_board_30);
-          Widget_SUB_SCREEN_::transit(this, 2, v2);
+          pzlPlayer::getPiece(subScreen2->puzzlePlayer_2AC, subScreen2->puzzlePlayer_2AC->m_p_active_board_30);
+          Widget_SUB_SCREEN_::transit(this, 2, subScreen2);
           SndCall(0, 0xDu, 0, 0, 0, 0);
         }
       }
       else
       {
-        PieceNum = pzlBoard::getPieceNum(m_space_4);
-        v10 = pzlPlayer::selPiece(v2->puzzlePlayer_2AC, v2->puzzlePlayer_2AC->m_p_active_board_30, PieceNum == 0);
-        if ( v10 == 5 )
+        PieceNum = pzlBoard::getPieceNum(space);
+        selPieceRet = pzlPlayer::selPiece(subScreen2->puzzlePlayer_2AC, subScreen2->puzzlePlayer_2AC->m_p_active_board_30, PieceNum == 0);
+        if ( selPieceRet == 5 )
         {
-          v2->cursor_flag_264 |= 1u;
+          subScreen2->cursor_flag_264 |= 1u;
           SndCall(0, 6u, 0, 0, 0, 0);
         }
-        switch ( v10 )
+        switch ( selPieceRet )
         {
           case 1:
-            if ( !*this->children_8 && !pzlBoard::getPieceNum(v12) && v2->open_flag_2C != SS_OPEN_PZZL )
+            if ( !*this->children_8 && !pzlBoard::getPieceNum(pzlBoard2) && subScreen2->open_flag_2C != SS_OPEN_PZZL )
               goto LABEL_42;
-            BYTE1(a2->wait_cnt_3C) = a2->filename_0[5] - 1;
+            BYTE1(subScreen->wait_cnt_3C) = subScreen->filename_0[5] - 1;
             SndCall(0, 6u, 0, 0, 0, 0);
             break;
           case 2:
-            if ( *this->children_8 || pzlBoard::getPieceNum(v12) || v2->open_flag_2C == SS_OPEN_PZZL )
+            if ( *this->children_8 || pzlBoard::getPieceNum(pzlBoard2) || subScreen2->open_flag_2C == SS_OPEN_PZZL )
             {
-              BYTE1(a2->wait_cnt_3C) = 0;
+              BYTE1(subScreen->wait_cnt_3C) = 0;
               SndCall(0, 6u, 0, 0, 0, 0);
             }
             else
             {
 LABEL_42:
               this->field_14 = 2;
-              v2->menu_next_261 = 0;
+              subScreen2->menu_next_261 = 0;
               SndCall(0, 0xAu, 0, 0, 0, 0);
             }
             break;
           case 3:
-            if ( pzlBoard::getPieceNum(v13) )
+            if ( pzlBoard::getPieceNum(pzlBoard3) )
             {
-              v2->puzzlePlayer_2AC->m_p_active_board_30 = v13;
-              v2->puzzlePlayer_2AC->m_p_active_board_30->m_cur_x_3C = v2->puzzlePlayer_2AC->m_p_active_board_30->m_size_x_4
+              subScreen2->puzzlePlayer_2AC->m_p_active_board_30 = pzlBoard3;
+              subScreen2->puzzlePlayer_2AC->m_p_active_board_30->m_cur_x_3C = subScreen2->puzzlePlayer_2AC->m_p_active_board_30->m_size_x_4
                                                                     - 1;
             }
             else
             {
-              LOBYTE(a2->wait_cnt_3C) = a2->filename_0[4] - 1;
+              LOBYTE(subScreen->wait_cnt_3C) = subScreen->filename_0[4] - 1;
             }
             goto LABEL_50;
           case 4:
-            if ( pzlBoard::getPieceNum(v13) )
+            if ( pzlBoard::getPieceNum(pzlBoard3) )
             {
-              v2->puzzlePlayer_2AC->m_p_active_board_30 = v13;
-              v2->puzzlePlayer_2AC->m_p_active_board_30->m_cur_x_3C = 0;
+              subScreen2->puzzlePlayer_2AC->m_p_active_board_30 = pzlBoard3;
+              subScreen2->puzzlePlayer_2AC->m_p_active_board_30->m_cur_x_3C = 0;
             }
             else
             {
-              LOBYTE(a2->wait_cnt_3C) = 0;
+              LOBYTE(subScreen->wait_cnt_3C) = 0;
             }
 LABEL_50:
             SndCall(0, 6u, 0, 0, 0, 0);
@@ -3326,43 +3317,43 @@ LABEL_50:
         }
       }
       return;
-    case 1u:
-      m_sel_F9 = cMesCtrl.m_Msg_8[1].m_sel_F9;
+    case 1:
+      sel = cMesCtrl.m_Msg_8[1].m_sel_F9;
       if ( cMesCtrl.m_Msg_8[1].m_sel_F9 )
       {
         closeMsgWindow();
-        if ( m_sel_F9 == 1 )
+        if ( sel == 1 )
         {
-          if ( (v2->open_flag_2C & 4) != 0 && v2->puzzlePlayer_2AC->m_extra_14 )
-            cItemMgr::offboardDump(&ItemMgr, v2->p_get_item_2FC);
+          if ( (subScreen2->open_flag_2C & 4) != 0 && subScreen2->puzzlePlayer_2AC->m_extra_14 )
+            cItemMgr::offboardDump(&ItemMgr, subScreen2->p_get_item_2FC);
           else
             cItemMgr::offboardDump(&ItemMgr, 0);
-          pzlPlayer::rehash(v2->puzzlePlayer_2AC);
-          back2PieceSelect(v2);
+          pzlPlayer::rehash(subScreen2->puzzlePlayer_2AC);
+          back2PieceSelect(subScreen2);
           this->field_10 = 2;
           SndCall(0, 0xDu, 0, 0, 0, 0);
         }
-        else if ( m_sel_F9 == 2 )
+        else if ( sel == 2 )
         {
           goto LABEL_71;
         }
       }
       return;
-    case 2u:
+    case 2:
       this->field_14 &= ~8u;
       if ( this->field_14 == 2 )
       {
-        v2->menu_next_261 = 4;
+        subScreen2->menu_next_261 = 4;
       }
       else if ( this->field_14 == 4 )
       {
-        Widget_SUB_SCREEN_::transit(this, 0, v2);
+        Widget_SUB_SCREEN_::transit(this, 0, subScreen2);
         this->field_10 = 0;
         return;
       }
       this->field_10 = 0;
       return;
-    case 3u:
+    case 3:
       if ( (cMesCtrl.m_Msg_8[1].m_state_10 & 2) != 0 )
       {
         closeMsgWindow();
@@ -3375,42 +3366,42 @@ LABEL_71:
       return;
   }
 }
-// E224B0: using guessed type int WPadMode;
 
 //======================================================================
 // PieceCombine::move
 // FO: 0x0038B5A0 | RVA: 0x0038C1A0 | VA: 0x0078C1A0 | address: VERIFIED
 // 1.1.0 FO: 0x0038C660 | RVA: 0x0038D260 | VA: 0x0078D260 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall PieceCombine::move(PieceCombine *this, SUB_SCREEN *a2)
+void PieceCombine::move(PieceCombine *this, SUB_SCREEN *num2)
 {
-  SUB_SCREEN *v2; // ebx
-  pzlPlayer *puzzlePlayer_2AC; // ecx
-  pzlBoard *m_p_active_board_30; // esi
-  SUB_SCREEN *m_board_0; // eax
-  DWORD v7; // eax
-  Widget_SUB_SCREEN *v8; // ecx
-  itemPiece *v9; // esi
-  itemPiece *m_extra_14; // eax
-  cItem *pItem; // eax
-  cItem *v12; // ecx
-  int v13; // eax
-  uint16_t v14; // ax
-  int v15; // edi
-  SUB_SCREEN *v16; // edi
-  SUB_SCREEN *v17; // edi
-  ITEM_ID v18; // [esp+10h] [ebp-8h]
-  ITEM_ID id_0; // [esp+14h] [ebp-4h]
+  SUB_SCREEN *subScreen;
+  pzlPlayer *puzzlePlayer;
+  pzlBoard *p_active_board;
+  SUB_SCREEN *board;
+  DWORD v7;
+  Widget_SUB_SCREEN *widgetSubScreen;
+  itemPiece *itemPiece2;
+  itemPiece *extra;
+  cItem *pItem;
+  cItem *pItem2;
+  int v13;
+  uint16_t call_no;
+  int selPieceRet;
+  SUB_SCREEN *subScreen2;
+  SUB_SCREEN *subScreen3;
+  ITEM_ID id2;
+  ITEM_ID id3;
 
-  v2 = a2;
-  puzzlePlayer_2AC = a2->puzzlePlayer_2AC;
-  a2->cursor_mode_263 = 2;
-  m_p_active_board_30 = puzzlePlayer_2AC->m_p_active_board_30;
-  m_board_0 = (SUB_SCREEN *)puzzlePlayer_2AC->m_board_0;
-  if ( m_p_active_board_30 == puzzlePlayer_2AC->m_board_0 )
-    m_board_0 = (SUB_SCREEN *)puzzlePlayer_2AC->m_space_4;
-  a2 = m_board_0;
+  subScreen = num2;
+  puzzlePlayer = num2->puzzlePlayer_2AC;
+  num2->cursor_mode_263 = 2;
+  p_active_board = puzzlePlayer->m_p_active_board_30;
+  board = (SUB_SCREEN *)puzzlePlayer->m_board_0;
+  if ( p_active_board == puzzlePlayer->m_board_0 )
+    board = (SUB_SCREEN *)puzzlePlayer->m_space_4;
+  num2 = board;
   v7 = this->field_10;
   if ( v7 )
   {
@@ -3424,67 +3415,67 @@ void __thiscall PieceCombine::move(PieceCombine *this, SUB_SCREEN *a2)
   }
   if ( Key.btn_trg_20.hi & 0x2000 | Key.btn_trg_20.lo & 0x40000000 )
   {
-    pzlPlayer::loadCursor(puzzlePlayer_2AC);
-    g_p_Item_piece = (itemPiece *)pzlPlayer::ptrPiece(v2->puzzlePlayer_2AC, v2->puzzlePlayer_2AC->m_p_active_board_30);
-    if ( *((_DWORD *)this->children_8 + 1) )
+    pzlPlayer::loadCursor(puzzlePlayer);
+    g_p_Item_piece = (itemPiece *)pzlPlayer::ptrPiece(subScreen->puzzlePlayer_2AC, subScreen->puzzlePlayer_2AC->m_p_active_board_30);
+    if ( *((uint32_t *)this->children_8 + 1) )
     {
-      this->quit(this, v2);
-      v8 = (Widget_SUB_SCREEN *)*((_DWORD *)this->children_8 + 1);
-      this->next_C = v8;
-      v8->init(v8, v2);
+      this->quit(this, subScreen);
+      widgetSubScreen = (Widget_SUB_SCREEN *)*((uint32_t *)this->children_8 + 1);
+      this->next_C = widgetSubScreen;
+      widgetSubScreen->init(widgetSubScreen, subScreen);
       this->next_C->next_C = this->next_C;
     }
     return;
   }
   if ( (Key.btn_trg_20.lo & 0x80000000) != 0 )
   {
-    if ( pzlPlayer::ptrPiece(puzzlePlayer_2AC, m_p_active_board_30) )
+    if ( pzlPlayer::ptrPiece(puzzlePlayer, p_active_board) )
     {
-      v9 = (itemPiece *)pzlPlayer::ptrPiece(v2->puzzlePlayer_2AC, v2->puzzlePlayer_2AC->m_p_active_board_30);
-      m_extra_14 = (itemPiece *)v2->puzzlePlayer_2AC->m_extra_14;
-      HIBYTE(a2) = v9 == m_extra_14;
-      if ( g_p_Item_piece == m_extra_14 )
-        HIBYTE(a2) = 1;
-      pItem = v9->pItem;
-      v12 = g_p_Item_piece->pItem;
-      id_0 = pItem->id_0;
-      v18 = v12->id_0;
-      if ( v9 != g_p_Item_piece )
+      itemPiece2 = (itemPiece *)pzlPlayer::ptrPiece(subScreen->puzzlePlayer_2AC, subScreen->puzzlePlayer_2AC->m_p_active_board_30);
+      extra = (itemPiece *)subScreen->puzzlePlayer_2AC->m_extra_14;
+      HIBYTE(num2) = itemPiece2 == extra;
+      if ( g_p_Item_piece == extra )
+        HIBYTE(num2) = 1;
+      pItem = itemPiece2->pItem;
+      pItem2 = g_p_Item_piece->pItem;
+      id3 = pItem->id_0;
+      id2 = pItem2->id_0;
+      if ( itemPiece2 != g_p_Item_piece )
       {
-        if ( cItemMgr::combine(&ItemMgr, pItem, v12, 0) )
+        if ( cItemMgr::combine(&ItemMgr, pItem, pItem2, 0) )
         {
-          if ( HIBYTE(a2) == 1 )
-            pzlPlayer::giveupExtraPiece(v2->puzzlePlayer_2AC);
-          if ( id_0 != v9->pItem->id_0 )
+          if ( HIBYTE(num2) == 1 )
+            pzlPlayer::giveupExtraPiece(subScreen->puzzlePlayer_2AC);
+          if ( id3 != itemPiece2->pItem->id_0 )
           {
-            pieceModelSet((int)v9);
-            pieceModelOrientation(v2, v9);
+            pieceModelSet((int)itemPiece2);
+            pieceModelOrientation(subScreen, itemPiece2);
           }
-          if ( v18 != g_p_Item_piece->pItem->id_0 )
+          if ( id2 != g_p_Item_piece->pItem->id_0 )
           {
             pieceModelSet((int)g_p_Item_piece);
-            pieceModelOrientation(v2, g_p_Item_piece);
+            pieceModelOrientation(subScreen, g_p_Item_piece);
           }
-          pzlPlayer::rehash(v2->puzzlePlayer_2AC);
-          Widget_SUB_SCREEN_::transit(this, 0, v2);
-          v13 = j_j_itemInfo_0(v18) - 2;
+          pzlPlayer::rehash(subScreen->puzzlePlayer_2AC);
+          Widget_SUB_SCREEN_::transit(this, 0, subScreen);
+          v13 = j_j_itemInfo_0(id2) - 2;
           if ( v13 )
           {
             if ( v13 == 4 )
-              v14 = 0x27;
+              call_no = 0x27;
             else
-              v14 = 0x28;
+              call_no = 0x28;
           }
           else
           {
-            v14 = 0x29;
+            call_no = 0x29;
           }
-          SndCall(0, v14, 0, 0, 0, 0);
+          SndCall(0, call_no, 0, 0, 0, 0);
           return;
         }
-        if ( remarkMsgCombine(&a2, v9->pItem->id_0, g_p_Item_piece->pItem->id_0) )
+        if ( remarkMsgCombine(&num2, itemPiece2->pItem->id_0, g_p_Item_piece->pItem->id_0) )
         {
-          openMsgWindow(v2, (uint32_t)a2);
+          openMsgWindow(subScreen, (uint32_t)num2);
           this->field_10 = 1;
         }
       }
@@ -3492,37 +3483,37 @@ void __thiscall PieceCombine::move(PieceCombine *this, SUB_SCREEN *a2)
     SndCall(0, 7u, 0, 0, 0, 0);
     return;
   }
-  v15 = pzlPlayer::selPiece(puzzlePlayer_2AC, m_p_active_board_30, 0);
-  if ( v15 )
+  selPieceRet = pzlPlayer::selPiece(puzzlePlayer, p_active_board, 0);
+  if ( selPieceRet )
   {
-    v2->cursor_flag_264 |= 1u;
+    subScreen->cursor_flag_264 |= 1u;
     SndCall(0, 6u, 0, 0, 0, 0);
   }
-  switch ( v15 )
+  switch ( selPieceRet )
   {
     case 1:
-      m_p_active_board_30->m_cur_y_3D = m_p_active_board_30->m_size_y_5 - 1;
+      p_active_board->m_cur_y_3D = p_active_board->m_size_y_5 - 1;
       break;
     case 2:
-      m_p_active_board_30->m_cur_y_3D = 0;
+      p_active_board->m_cur_y_3D = 0;
       break;
     case 3:
-      v16 = a2;
-      if ( pzlBoard::getPieceNum((pzlBoard *)a2) )
+      subScreen2 = num2;
+      if ( pzlBoard::getPieceNum((pzlBoard *)num2) )
       {
-        v2->puzzlePlayer_2AC->m_p_active_board_30 = (pzlBoard *)v16;
-        m_p_active_board_30 = v2->puzzlePlayer_2AC->m_p_active_board_30;
+        subScreen->puzzlePlayer_2AC->m_p_active_board_30 = (pzlBoard *)subScreen2;
+        p_active_board = subScreen->puzzlePlayer_2AC->m_p_active_board_30;
       }
-      m_p_active_board_30->m_cur_x_3C = m_p_active_board_30->m_size_x_4 - 1;
+      p_active_board->m_cur_x_3C = p_active_board->m_size_x_4 - 1;
       break;
     case 4:
-      v17 = a2;
-      if ( pzlBoard::getPieceNum((pzlBoard *)a2) )
+      subScreen3 = num2;
+      if ( pzlBoard::getPieceNum((pzlBoard *)num2) )
       {
-        v2->puzzlePlayer_2AC->m_p_active_board_30 = (pzlBoard *)v17;
-        m_p_active_board_30 = v2->puzzlePlayer_2AC->m_p_active_board_30;
+        subScreen->puzzlePlayer_2AC->m_p_active_board_30 = (pzlBoard *)subScreen3;
+        p_active_board = subScreen->puzzlePlayer_2AC->m_p_active_board_30;
       }
-      m_p_active_board_30->m_cur_x_3C = 0;
+      p_active_board->m_cur_x_3C = 0;
       break;
     default:
       return;
@@ -3534,10 +3525,11 @@ void __thiscall PieceCombine::move(PieceCombine *this, SUB_SCREEN *a2)
 // FO: 0x0038B9A0 | RVA: 0x0038C5A0 | VA: 0x0078C5A0 | address: VERIFIED
 // 1.1.0 FO: 0x0038CA60 | RVA: 0x0038D660 | VA: 0x0078D660 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall PieceCombine::quit(PieceCombine *this, SUB_SCREEN *a2)
+void PieceCombine::quit(PieceCombine *this, SUB_SCREEN *subScreen)
 {
-  back2PieceSelect(a2);
+  back2PieceSelect(subScreen);
 }
 
 //======================================================================
@@ -3545,25 +3537,26 @@ void __thiscall PieceCombine::quit(PieceCombine *this, SUB_SCREEN *a2)
 // FO: 0x0038B9C0 | RVA: 0x0038C5C0 | VA: 0x0078C5C0 | address: VERIFIED
 // 1.1.0 FO: 0x0038CA80 | RVA: 0x0038D680 | VA: 0x0078D680 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall PieceCommand::init(PieceCommand *this, SUB_SCREEN *a2)
+void PieceCommand::init(PieceCommand *this, SUB_SCREEN *subScreen)
 {
-  pzlPlayer *puzzlePlayer_2AC; // eax
-  int v4; // edi
-  ID_UNIT **p_dword10; // eax
-  int v6; // eax
-  float v7; // [esp+10h] [ebp-30h]
-  float m_pos_y_18; // [esp+1Ch] [ebp-24h]
-  unsigned __int8 v9; // [esp+28h] [ebp-18h]
-  Vec ecx0; // [esp+30h] [ebp-10h] BYREF
+  pzlPlayer *puzzlePlayer;
+  int v4;
+  ID_UNIT **p_dword10;
+  int v6;
+  float v7;
+  float pos_y;
+  uint8_t itemCommandTypeRet;
+  Vec ecx0;
 
-  v9 = itemCommandType(g_p_Item_piece->pItem);
-  puzzlePlayer_2AC = a2->puzzlePlayer_2AC;
-  v7 = (double)puzzlePlayer_2AC->m_p_active_board_30->m_size_y_5 * 0.5;
-  m_pos_y_18 = g_p_Item_piece->m_pos_y_18;
-  this->char97 = !pzlBoard::search(puzzlePlayer_2AC->m_board_0, g_p_Item_piece);
-  this->byte98 = v7 - 0.5 < m_pos_y_18;
-  setCommandId_0(&this->dword10, v9, &this->char94, this->char97);
+  itemCommandTypeRet = itemCommandType(g_p_Item_piece->pItem);
+  puzzlePlayer = subScreen->puzzlePlayer_2AC;
+  v7 = (double)puzzlePlayer->m_p_active_board_30->m_size_y_5 * 0.5;
+  pos_y = g_p_Item_piece->m_pos_y_18;
+  this->char97 = !pzlBoard::search(puzzlePlayer->m_board_0, g_p_Item_piece);
+  this->byte98 = v7 - 0.5 < pos_y;
+  setCommandId_0(&this->dword10, itemCommandTypeRet, &this->char94, this->char97);
   v4 = 0;
   if ( 2 * this->char94 + 6 > 0 )
   {
@@ -3586,7 +3579,7 @@ void __thiscall PieceCommand::init(PieceCommand *this, SUB_SCREEN *a2)
     this->dword10->pos0_94.y = *(float *)(this->dword18 + 0xE0) + this->dword10->pos0_94.y;
   this->dword90 = 0;
   this->field_95 = 1;
-  a2->cmd_menu_no_268 = 0;
+  subScreen->cmd_menu_no_268 = 0;
   SndCall(0, 4u, 0, 0, 0, 0);
 }
 
@@ -3595,63 +3588,64 @@ void __thiscall PieceCommand::init(PieceCommand *this, SUB_SCREEN *a2)
 // FO: 0x0038BBB0 | RVA: 0x0038C7B0 | VA: 0x0078C7B0 | address: VERIFIED
 // 1.1.0 FO: 0x0038CC70 | RVA: 0x0038D870 | VA: 0x0078D870 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall PieceCommand::move(PieceCommand *this, SUB_SCREEN *a2)
+void PieceCommand::move(PieceCommand *this, SUB_SCREEN *subScreen)
 {
-  int v3; // eax
-  int v4; // ecx
-  ID_UNIT **p_dword10; // edx
-  Widget_SUB_SCREEN *v6; // ecx
-  SUB_SCREEN *v7; // esi
-  int cmd_menu_no_268; // eax
-  bool v9; // zf
-  int v10; // eax
-  int v11; // eax
-  int v12; // ecx
-  ID_UNIT **v13; // edx
-  int v14; // ecx
-  ID_UNIT **v15; // edx
-  int v16; // ecx
-  ID_UNIT **v17; // edx
-  pzlPlayer *puzzlePlayer_2AC; // edx
-  pzlPiece *m_extra_14; // eax
-  __int16 v20; // di
-  pzlPiece *v21; // esi
-  pzlPlayer *v22; // ecx
-  cModel *v23; // eax
-  int v24; // ecx
-  ID_UNIT **v25; // edx
-  Widget_SUB_SCREEN *v26; // ecx
-  char v27; // al
-  int8_t v28; // al
-  int v29; // ecx
-  BYTE *v30; // eax
-  _BYTE *v31; // edx
-  ID_CLASS v32; // edi
-  BYTE *v33; // esi
-  ID_UNIT *v34; // eax
-  SUB_SCREEN *v35; // esi
-  int v36; // eax
-  BYTE *v37; // ecx
-  int v38; // edx
-  bool v39; // al
-  DWORD pieceCommand_field_1B8; // eax
-  int v41; // ecx
-  ID_UNIT **v42; // edx
-  BYTE *v43; // ecx
-  int v44; // edx
-  Widget_SUB_SCREEN *v45; // ecx
-  int v46; // esi
-  char v47; // al
-  BYTE *v48; // ebx
-  int v49; // [esp+Ch] [ebp-20h]
-  char v50; // [esp+13h] [ebp-19h]
-  bool v51; // [esp+1Bh] [ebp-11h]
-  char v52; // [esp+1Bh] [ebp-11h]
-  bool v53; // [esp+1Bh] [ebp-11h]
-  Vec ecx0; // [esp+1Ch] [ebp-10h] BYREF
+  int v3;
+  int v4;
+  ID_UNIT **p_dword10;
+  Widget_SUB_SCREEN *children;
+  SUB_SCREEN *subScreen2;
+  int cmd_menu_no;
+  bool flag;
+  int v10;
+  int v11;
+  int v12;
+  ID_UNIT **v13;
+  int v14;
+  ID_UNIT **v15;
+  int v16;
+  ID_UNIT **v17;
+  pzlPlayer *puzzlePlayer;
+  pzlPiece *extra;
+  int16_t v20;
+  pzlPiece *extra2;
+  pzlPlayer *puzzlePlayer2;
+  cModel *model;
+  int v24;
+  ID_UNIT **v25;
+  Widget_SUB_SCREEN *children2;
+  char cmd_menu_no2;
+  int8_t v28;
+  int v29;
+  BYTE *v30;
+  uint8_t *v31;
+  ID_CLASS classNo;
+  BYTE *v33;
+  ID_UNIT *unit;
+  SUB_SCREEN *subScreen3;
+  int v36;
+  BYTE *v37;
+  int v38;
+  bool useRet;
+  DWORD pieceCommand_field;
+  int v41;
+  ID_UNIT **v42;
+  BYTE *v43;
+  int v44;
+  Widget_SUB_SCREEN *children3;
+  int v46;
+  char v47;
+  BYTE *v48;
+  int v49;
+  char v50;
+  bool flag2;
+  char v52;
+  bool flag3;
+  Vec ecx0;
 
-  a2->cursor_mode_263 = 1;
+  subScreen->cursor_mode_263 = 1;
   v3 = this->byte98 != 0;
   if ( this->char97 )
     v3 += 2;
@@ -3678,10 +3672,10 @@ void __thiscall PieceCommand::move(PieceCommand *this, SUB_SCREEN *a2)
         }
         if ( *this->children_8 )
         {
-          this->quit(this, a2);
-          v6 = *this->children_8;
-          this->next_C = v6;
-          v6->init(v6, a2);
+          this->quit(this, subScreen);
+          children = *this->children_8;
+          this->next_C = children;
+          children->init(children, subScreen);
           this->next_C->next_C = this->next_C;
         }
         SndCall(0, 5u, 0, 0, 0, 0);
@@ -3691,17 +3685,17 @@ void __thiscall PieceCommand::move(PieceCommand *this, SUB_SCREEN *a2)
         switch ( itemCommandType(g_p_Item_piece->pItem) )
         {
           case 0:
-            v7 = a2;
-            cmd_menu_no_268 = a2->cmd_menu_no_268;
-            if ( a2->cmd_menu_no_268 )
+            subScreen2 = subScreen;
+            cmd_menu_no = subScreen->cmd_menu_no_268;
+            if ( subScreen->cmd_menu_no_268 )
               goto LABEL_16;
 LABEL_21:
             v11 = 0;
             dword_81D2B8 = 0;
             break;
           case 1:
-            v7 = a2;
-            switch ( a2->cmd_menu_no_268 )
+            subScreen2 = subScreen;
+            switch ( subScreen->cmd_menu_no_268 )
             {
               case 0:
                 goto LABEL_21;
@@ -3718,8 +3712,8 @@ LABEL_21:
             }
             break;
           case 2:
-            v7 = a2;
-            switch ( a2->cmd_menu_no_268 )
+            subScreen2 = subScreen;
+            switch ( subScreen->cmd_menu_no_268 )
             {
               case 0:
                 goto LABEL_21;
@@ -3738,42 +3732,42 @@ LABEL_21:
             }
             break;
           case 3:
-            v7 = a2;
-            cmd_menu_no_268 = a2->cmd_menu_no_268;
-            if ( a2->cmd_menu_no_268 )
+            subScreen2 = subScreen;
+            cmd_menu_no = subScreen->cmd_menu_no_268;
+            if ( subScreen->cmd_menu_no_268 )
               goto LABEL_16;
 LABEL_26:
             v11 = 2;
             dword_81D2B8 = 2;
             break;
           case 4:
-            v7 = a2;
-            cmd_menu_no_268 = a2->cmd_menu_no_268;
-            if ( a2->cmd_menu_no_268 )
+            subScreen2 = subScreen;
+            cmd_menu_no = subScreen->cmd_menu_no_268;
+            if ( subScreen->cmd_menu_no_268 )
               goto LABEL_16;
 LABEL_30:
             v11 = 4;
             dword_81D2B8 = 4;
             break;
           case 6:
-            v7 = a2;
-            cmd_menu_no_268 = a2->cmd_menu_no_268;
-            if ( a2->cmd_menu_no_268 )
+            subScreen2 = subScreen;
+            cmd_menu_no = subScreen->cmd_menu_no_268;
+            if ( subScreen->cmd_menu_no_268 )
             {
 LABEL_16:
-              v10 = cmd_menu_no_268 - 1;
-              v9 = v10 == 0;
+              v10 = cmd_menu_no - 1;
+              flag = v10 == 0;
               goto LABEL_17;
             }
             v11 = 3;
             dword_81D2B8 = 3;
             break;
           case 7:
-            v7 = a2;
-            v10 = a2->cmd_menu_no_268;
-            v9 = v10 == 0;
+            subScreen2 = subScreen;
+            v10 = subScreen->cmd_menu_no_268;
+            flag = v10 == 0;
 LABEL_17:
-            if ( v9 )
+            if ( flag )
               goto LABEL_36;
             if ( v10 != 1 )
               goto LABEL_39;
@@ -3782,8 +3776,8 @@ LABEL_19:
             dword_81D2B8 = 6;
             break;
           case 8:
-            v7 = a2;
-            switch ( a2->cmd_menu_no_268 )
+            subScreen2 = subScreen;
+            switch ( subScreen->cmd_menu_no_268 )
             {
               case 0:
                 goto LABEL_30;
@@ -3802,8 +3796,8 @@ LABEL_19:
             }
             break;
           case 9:
-            v7 = a2;
-            if ( a2->cmd_menu_no_268 )
+            subScreen2 = subScreen;
+            if ( subScreen->cmd_menu_no_268 )
             {
 LABEL_39:
               v11 = dword_81D2B8;
@@ -3816,8 +3810,8 @@ LABEL_36:
             }
             break;
           default:
-            v7 = a2;
-            switch ( a2->cmd_menu_no_268 )
+            subScreen2 = subScreen;
+            switch ( subScreen->cmd_menu_no_268 )
             {
               case 0:
                 goto LABEL_30;
@@ -3848,7 +3842,7 @@ LABEL_36:
             }
             while ( v12 < 2 * this->char94 + 6 );
           }
-          pzlPlayer::saveCursor(v7->puzzlePlayer_2AC);
+          pzlPlayer::saveCursor(subScreen2->puzzlePlayer_2AC);
           v11 = dword_81D2B8;
         }
         switch ( v11 )
@@ -3856,7 +3850,7 @@ LABEL_36:
           case 0:
             if ( pG->curPlType_4FC8 == PlayerType_Ashley )
               goto LABEL_53;
-            if ( (v7->attr_flag_30 & 2) != 0 )
+            if ( (subScreen2->attr_flag_30 & 2) != 0 )
             {
               v14 = 0;
               if ( 2 * this->char94 + 6 > 0 )
@@ -3871,13 +3865,13 @@ LABEL_36:
                 while ( v14 < 2 * this->char94 + 6 );
               }
               this->dword90 = 3;
-              openMsgWindow(v7, 0x27u);
+              openMsgWindow(subScreen2, 0x27u);
               goto LABEL_53;
             }
-            v51 = cItemMgr::arm(&ItemMgr, g_p_Item_piece->pItem);
-            if ( v51 )
+            flag2 = cItemMgr::arm(&ItemMgr, g_p_Item_piece->pItem);
+            if ( flag2 )
             {
-              pzlPlayer::rehash(v7->puzzlePlayer_2AC);
+              pzlPlayer::rehash(subScreen2->puzzlePlayer_2AC);
               v16 = 0;
               if ( 2 * this->char94 + 6 > 0 )
               {
@@ -3893,29 +3887,29 @@ LABEL_36:
             }
             goto LABEL_79;
           case 1:
-            puzzlePlayer_2AC = a2->puzzlePlayer_2AC;
-            m_extra_14 = puzzlePlayer_2AC->m_extra_14;
+            puzzlePlayer = subScreen->puzzlePlayer_2AC;
+            extra = puzzlePlayer->m_extra_14;
             v20 = 0;
-            v21 = 0;
-            if ( m_extra_14 )
+            extra2 = 0;
+            if ( extra )
             {
-              v21 = puzzlePlayer_2AC->m_extra_14;
-              v20 = *(_WORD *)(*(_DWORD *)&m_extra_14[1].be_flag_0 + 2);
+              extra2 = puzzlePlayer->m_extra_14;
+              v20 = *(uint16_t *)(*(uint32_t *)&extra[1].be_flag_0 + 2);
             }
-            v51 = cItemMgr::reload_0(&ItemMgr, g_p_Item_piece->pItem, 1u);
-            v22 = a2->puzzlePlayer_2AC;
-            if ( !v22->m_extra_14 || v20 == *(_WORD *)(*(_DWORD *)&v21[1].be_flag_0 + 2) )
+            flag2 = cItemMgr::reload_0(&ItemMgr, g_p_Item_piece->pItem, 1u);
+            puzzlePlayer2 = subScreen->puzzlePlayer_2AC;
+            if ( !puzzlePlayer2->m_extra_14 || v20 == *(uint16_t *)(*(uint32_t *)&extra2[1].be_flag_0 + 2) )
             {
-              v7 = a2;
+              subScreen2 = subScreen;
             }
             else
             {
-              pzlPlayer::giveupExtraPiece(v22);
-              v7 = a2;
+              pzlPlayer::giveupExtraPiece(puzzlePlayer2);
+              subScreen2 = subScreen;
             }
             goto LABEL_79;
           case 2:
-            Widget_SUB_SCREEN_::transit(this, 1, v7);
+            Widget_SUB_SCREEN_::transit(this, 1, subScreen2);
             SndCall(0, 9u, 0, 0, 0, 0);
             return;
           case 3:
@@ -3924,7 +3918,7 @@ LABEL_36:
               cItemMgr::arm(&ItemMgr, ItemMgr.m_pWep_C);
             goto LABEL_80;
           case 4:
-            if ( pSUB && pSUB->id_100 == 3 && (pG->Flags_SYSTEM_0_54 & SYS_PS2_ADA_GAME) == 0 )
+            if ( pSUB && pSUB->id_100 == EM_ASHLEY && (pG->Flags_SYSTEM_0_54 & SYS_PS2_ADA_GAME) == 0 )
             {
               this->dword90 = 1;
               this->field_96 = 0;
@@ -3933,18 +3927,18 @@ LABEL_36:
             else
             {
               ItemMgr.m_to_whom_12 = 0;
-              v51 = cItemMgr::use(&ItemMgr, g_p_Item_piece->pItem);
-              if ( v51 )
-                v7->pieceCommand_field_350 = 1;
+              flag2 = cItemMgr::use(&ItemMgr, g_p_Item_piece->pItem);
+              if ( flag2 )
+                subScreen2->pieceCommand_field_350 = 1;
 LABEL_79:
-              if ( !v51 )
+              if ( !flag2 )
               {
 LABEL_53:
                 SndCall(0, 7u, 0, 0, 0, 0);
                 goto LABEL_87;
               }
 LABEL_80:
-              pzlPlayer::rehash(v7->puzzlePlayer_2AC);
+              pzlPlayer::rehash(subScreen2->puzzlePlayer_2AC);
               v24 = 0;
               if ( 2 * this->char94 + 6 > 0 )
               {
@@ -3959,23 +3953,23 @@ LABEL_80:
               }
               if ( *this->children_8 )
               {
-                this->quit(this, v7);
-                v26 = *this->children_8;
-                this->next_C = v26;
-                v26->init(v26, v7);
+                this->quit(this, subScreen2);
+                children2 = *this->children_8;
+                this->next_C = children2;
+                children2->init(children2, subScreen2);
                 this->next_C->next_C = this->next_C;
               }
               SndCall(0, 8u, 0, 0, 0, 0);
             }
             break;
           case 5:
-            v7->p_exam_item_244 = g_p_Item_piece->pItem;
+            subScreen2->p_exam_item_244 = g_p_Item_piece->pItem;
             if ( MapMgr.m_nArray_8 > 2 )
-              v23 = (cMap *)((char *)MapMgr.m_Array_4 + 2 * MapMgr.m_blockSize_C);
+              model = (cMap *)((char *)MapMgr.m_Array_4 + 2 * MapMgr.m_blockSize_C);
             else
-              v23 = 0;
-            v7->p_exam_model_248 = v23;
-            Widget_SUB_SCREEN_::transit(this, 2, v7);
+              model = 0;
+            subScreen2->p_exam_model_248 = model;
+            Widget_SUB_SCREEN_::transit(this, 2, subScreen2);
             SndCall(0, 0x1Au, 0, 0, 0, 0);
             return;
           case 6:
@@ -3989,25 +3983,25 @@ LABEL_80:
       }
       else
       {
-        v7 = a2;
+        subScreen2 = subScreen;
 LABEL_87:
         if ( KeyRepCheck(KEY_U) )
         {
-          --v7->cmd_menu_no_268;
+          --subScreen2->cmd_menu_no_268;
         }
         else if ( KeyRepCheck(KEY_D) )
         {
-          ++v7->cmd_menu_no_268;
+          ++subScreen2->cmd_menu_no_268;
         }
-        v27 = v7->cmd_menu_no_268;
-        if ( v27 >= 0 )
-          v28 = v27 > this->char94 - 1 ? 0 : v27;
+        cmd_menu_no2 = subScreen2->cmd_menu_no_268;
+        if ( cmd_menu_no2 >= 0 )
+          v28 = cmd_menu_no2 > this->char94 - 1 ? 0 : cmd_menu_no2;
         else
           v28 = this->char94 - 1;
-        v7->cmd_menu_no_268 = v28;
+        subScreen2->cmd_menu_no_268 = v28;
         if ( KeyRepCheck(KEY_D|KEY_U) )
           SndCall(0, 0xAu, 0, 0, 0, 0);
-        if ( this->field_95 != v7->cmd_menu_no_268 )
+        if ( this->field_95 != subScreen2->cmd_menu_no_268 )
         {
           v29 = 0;
           if ( this->char94 > 0 )
@@ -4015,8 +4009,8 @@ LABEL_87:
             v30 = &this->field_28;
             do
             {
-              v31 = *(_BYTE **)v30;
-              if ( v29 == v7->cmd_menu_no_268 )
+              v31 = *(uint8_t **)v30;
+              if ( v29 == subScreen2->cmd_menu_no_268 )
                 *v31 |= 8u;
               else
                 *v31 &= ~8u;
@@ -4025,12 +4019,12 @@ LABEL_87:
             }
             while ( v29 < this->char94 );
           }
-          this->field_95 = v7->cmd_menu_no_268;
+          this->field_95 = subScreen2->cmd_menu_no_268;
         }
       }
       return;
     case 1:
-      v32 = IDC_SSCRN_CKPT_0;
+      classNo = IDC_SSCRN_CKPT_0;
       v52 = 0;
       if ( dword_81D2B8 == 4 )
       {
@@ -4041,29 +4035,29 @@ LABEL_87:
         v52 = 0x80;
       }
       if ( this->char97 && this->char97 == 1 )
-        v32 = IDC_SSCRN_CKPT_1;
+        classNo = IDC_SSCRN_CKPT_1;
       v49 = 0;
       v33 = &this->field_50;
       do
       {
-        v34 = IDSystem::unitPtr(&IdSub, v52 + v49, v32);
-        *(_DWORD *)v33 = v34;
-        v34->be_flag_0 |= 8u;
-        *(_BYTE *)(*(_DWORD *)v33 + 0x8A) &= 0xF0u;
+        unit = IDSystem::unitPtr(&IdSub, v52 + v49, classNo);
+        *(uint32_t *)v33 = unit;
+        unit->be_flag_0 |= 8u;
+        *(uint8_t *)(*(uint32_t *)v33 + 0x8A) &= 0xF0u;
         v33 += 4;
         ++v49;
       }
       while ( v49 <= 0xA );
-      v35 = a2;
-      v36 = *(_DWORD *)&this->unk_1C[8 * a2->cmd_menu_no_268 + 0xC];
+      subScreen3 = subScreen;
+      v36 = *(uint32_t *)&this->unk_1C[8 * subScreen->cmd_menu_no_268 + 0xC];
       PSVECAdd(
         (const Vec *)(v36 + 0x94),
-        (const Vec *)(*(_DWORD *)(v36 + 0x68) + 0x94),
-        (Vec *)(*(_DWORD *)&this->field_50 + 0x94));
+        (const Vec *)(*(uint32_t *)(v36 + 0x68) + 0x94),
+        (Vec *)(*(uint32_t *)&this->field_50 + 0x94));
       this->dword90 = 2;
       goto LABEL_115;
     case 2:
-      v35 = a2;
+      subScreen3 = subScreen;
 LABEL_115:
       if ( Key.btn_trg_20.hi & 0x2000 | Key.btn_trg_20.lo & 0x40000000 )
       {
@@ -4071,7 +4065,7 @@ LABEL_115:
         v38 = 0xB;
         do
         {
-          *(_BYTE *)(*(_DWORD *)v37 + 0x8A) |= 0xFu;
+          *(uint8_t *)(*(uint32_t *)v37 + 0x8A) |= 0xFu;
           v37 += 4;
           --v38;
         }
@@ -4082,7 +4076,7 @@ LABEL_115:
       }
       if ( (Key.btn_trg_20.lo & 0x80000000) != 0 )
       {
-        v53 = 0;
+        flag3 = 0;
         v50 = 0;
         if ( dword_81D2B8 != 4 )
         {
@@ -4094,7 +4088,7 @@ LABEL_115:
             }
             else
             {
-              v53 = cItemMgr::dumpAll(&ItemMgr, g_p_Item_piece->pItem);
+              flag3 = cItemMgr::dumpAll(&ItemMgr, g_p_Item_piece->pItem);
               SndCall(0, 0xDu, 0, 0, 0, 0);
             }
           }
@@ -4103,32 +4097,32 @@ LABEL_115:
         if ( !this->field_96 )
         {
           ItemMgr.m_to_whom_12 = 0;
-          v39 = cItemMgr::use(&ItemMgr, g_p_Item_piece->pItem);
+          useRet = cItemMgr::use(&ItemMgr, g_p_Item_piece->pItem);
           goto LABEL_127;
         }
         ItemMgr.m_to_whom_12 = 1;
-        pieceCommand_field_1B8 = v35->pieceCommand_field_1B8;
-        if ( pieceCommand_field_1B8 == 0xFFFFFFFF )
+        pieceCommand_field = subScreen3->pieceCommand_field_1B8;
+        if ( pieceCommand_field == 0xFFFFFFFF )
         {
-          v53 = 0;
+          flag3 = 0;
           this->dword90 = 3;
-          openMsgWindow(v35, 0x26u);
+          openMsgWindow(subScreen3, 0x26u);
         }
         else
         {
-          if ( pieceCommand_field_1B8 )
+          if ( pieceCommand_field )
           {
-            if ( pieceCommand_field_1B8 != 1 )
+            if ( pieceCommand_field != 1 )
               goto LABEL_137;
-            v39 = cItemMgr::use(&ItemMgr, g_p_Item_piece->pItem);
+            useRet = cItemMgr::use(&ItemMgr, g_p_Item_piece->pItem);
 LABEL_127:
-            v53 = v39;
-            if ( v39 )
+            flag3 = useRet;
+            if ( useRet )
             {
               if ( ItemMgr.m_to_whom_12 )
-                v35->pieceCommand_field_351 = 1;
+                subScreen3->pieceCommand_field_351 = 1;
               else
-                v35->pieceCommand_field_350 = 1;
+                subScreen3->pieceCommand_field_350 = 1;
               SndCall(0, 8u, 0, 0, 0, 0);
               goto LABEL_138;
             }
@@ -4151,30 +4145,30 @@ LABEL_138:
             v44 = 0xB;
             do
             {
-              *(_BYTE *)(*(_DWORD *)v43 + 0x8A) |= 0xFu;
+              *(uint8_t *)(*(uint32_t *)v43 + 0x8A) |= 0xFu;
               v43 += 4;
               --v44;
             }
             while ( v44 );
-            if ( v53 )
+            if ( flag3 )
             {
-              pzlPlayer::rehash(v35->puzzlePlayer_2AC);
-              if ( !pzlBoard::getPieceNum(v35->puzzlePlayer_2AC->m_space_4) )
-                pzlPlayer::salvCursor(v35->puzzlePlayer_2AC);
+              pzlPlayer::rehash(subScreen3->puzzlePlayer_2AC);
+              if ( !pzlBoard::getPieceNum(subScreen3->puzzlePlayer_2AC->m_space_4) )
+                pzlPlayer::salvCursor(subScreen3->puzzlePlayer_2AC);
             }
             if ( !v50 && *this->children_8 )
             {
-              this->quit(this, v35);
-              v45 = *this->children_8;
-              this->next_C = v45;
-              v45->init(v45, v35);
+              this->quit(this, subScreen3);
+              children3 = *this->children_8;
+              this->next_C = children3;
+              children3->init(children3, subScreen3);
               this->next_C->next_C = this->next_C;
             }
             return;
           }
-          v53 = 0;
+          flag3 = 0;
           this->dword90 = 3;
-          openMsgWindow(v35, 0x25u);
+          openMsgWindow(subScreen3, 0x25u);
         }
         v50 = 1;
         goto LABEL_137;
@@ -4213,24 +4207,24 @@ LABEL_138:
       if ( (cMesCtrl.m_Msg_8[1].m_state_10 & 2) != 0 )
       {
         closeMsgWindow();
-        Widget_SUB_SCREEN_::transit(this, 0, a2);
+        Widget_SUB_SCREEN_::transit(this, 0, subScreen);
       }
       return;
     default:
       return;
   }
 }
-// 81D2B8: using guessed type int dword_81D2B8;
 
 //======================================================================
 // PieceCommand::quit
 // FO: 0x0038CB20 | RVA: 0x0038D720 | VA: 0x0078D720 | address: VERIFIED
 // 1.1.0 FO: 0x0038DBE0 | RVA: 0x0038E7E0 | VA: 0x0078E7E0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall PieceCommand::quit(PieceCommand *this, SUB_SCREEN *a2)
+void PieceCommand::quit(PieceCommand *this, SUB_SCREEN *subScreen)
 {
-  back2PieceSelect(a2);
+  back2PieceSelect(subScreen);
 }
 
 //======================================================================
@@ -4239,19 +4233,19 @@ void __thiscall PieceCommand::quit(PieceCommand *this, SUB_SCREEN *a2)
 // 1.1.0 FO: 0x0038DC00 | RVA: 0x0038E800 | VA: 0x0078E800 | code: same
 // GameCube name: PiecePopUp::~PiecePopUp
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall PiecePopUp::PiecePopUp_dtor(_DWORD *this, char a2)
+uint32_t *PiecePopUp::PiecePopUp_dtor(uint32_t *this, char a2)
 {
-  void *v4; // [esp-4h] [ebp-8h]
+  void *pAddr;
 
-  v4 = (void *)*(this + 2);
+  pAddr = (void *)*(this + 2);
   *this = &Widget<SUB_SCREEN>::`vftable';
-  Mem_free(v4);
+  Mem_free(pAddr);
   if ( (a2 & 1) != 0 )
     operator delete(this);
   return this;
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
 
 //======================================================================
 // PiecePopDown::PiecePopDown_dtor
@@ -4259,19 +4253,19 @@ _DWORD *__thiscall PiecePopUp::PiecePopUp_dtor(_DWORD *this, char a2)
 // 1.1.0 FO: 0x0038DC40 | RVA: 0x0038E840 | VA: 0x0078E840 | code: same
 // GameCube name: PiecePopDown::~PiecePopDown
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall PiecePopDown::PiecePopDown_dtor(_DWORD *this, char a2)
+uint32_t *PiecePopDown::PiecePopDown_dtor(uint32_t *this, char a2)
 {
-  void *v4; // [esp-4h] [ebp-8h]
+  void *pAddr;
 
-  v4 = (void *)*(this + 2);
+  pAddr = (void *)*(this + 2);
   *this = &Widget<SUB_SCREEN>::`vftable';
-  Mem_free(v4);
+  Mem_free(pAddr);
   if ( (a2 & 1) != 0 )
     operator delete(this);
   return this;
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
 
 //======================================================================
 // PzzlThinking::PzzlThinking_dtor
@@ -4279,19 +4273,19 @@ _DWORD *__thiscall PiecePopDown::PiecePopDown_dtor(_DWORD *this, char a2)
 // 1.1.0 FO: 0x0038DC80 | RVA: 0x0038E880 | VA: 0x0078E880 | code: same
 // GameCube name: PzzlThinking::~PzzlThinking
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall PzzlThinking::PzzlThinking_dtor(_DWORD *this, char a2)
+uint32_t *PzzlThinking::PzzlThinking_dtor(uint32_t *this, char a2)
 {
-  void *v4; // [esp-4h] [ebp-8h]
+  void *pAddr;
 
-  v4 = (void *)*(this + 2);
+  pAddr = (void *)*(this + 2);
   *this = &Widget<SUB_SCREEN>::`vftable';
-  Mem_free(v4);
+  Mem_free(pAddr);
   if ( (a2 & 1) != 0 )
     operator delete(this);
   return this;
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
 
 //======================================================================
 // PieceSelect::PieceSelect_dtor
@@ -4299,19 +4293,19 @@ _DWORD *__thiscall PzzlThinking::PzzlThinking_dtor(_DWORD *this, char a2)
 // 1.1.0 FO: 0x0038DCC0 | RVA: 0x0038E8C0 | VA: 0x0078E8C0 | code: same
 // GameCube name: PieceSelect::~PieceSelect
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall PieceSelect::PieceSelect_dtor(_DWORD *this, char a2)
+uint32_t *PieceSelect::PieceSelect_dtor(uint32_t *this, char a2)
 {
-  void *v4; // [esp-4h] [ebp-8h]
+  void *pAddr;
 
-  v4 = (void *)*(this + 2);
+  pAddr = (void *)*(this + 2);
   *this = &Widget<SUB_SCREEN>::`vftable';
-  Mem_free(v4);
+  Mem_free(pAddr);
   if ( (a2 & 1) != 0 )
     operator delete(this);
   return this;
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
 
 //======================================================================
 // PieceCommand::PieceCommand_dtor
@@ -4319,19 +4313,19 @@ _DWORD *__thiscall PieceSelect::PieceSelect_dtor(_DWORD *this, char a2)
 // 1.1.0 FO: 0x0038DD00 | RVA: 0x0038E900 | VA: 0x0078E900 | code: same
 // GameCube name: PieceCommand::~PieceCommand
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-PieceCommand *__thiscall PieceCommand::PieceCommand_dtor(PieceCommand *this, char a2)
+PieceCommand *PieceCommand::PieceCommand_dtor(PieceCommand *this, char a2)
 {
-  Widget_SUB_SCREEN **children_8; // [esp-4h] [ebp-8h]
+  Widget_SUB_SCREEN **children;
 
-  children_8 = this->children_8;
+  children = this->children_8;
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
-  Mem_free(children_8);
+  Mem_free(children);
   if ( (a2 & 1) != 0 )
     operator delete(this);
   return this;
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
 
 //======================================================================
 // PieceCombine::PieceCombine_dtor
@@ -4339,19 +4333,19 @@ PieceCommand *__thiscall PieceCommand::PieceCommand_dtor(PieceCommand *this, cha
 // 1.1.0 FO: 0x0038DD40 | RVA: 0x0038E940 | VA: 0x0078E940 | code: same
 // GameCube name: PieceCombine::~PieceCombine
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall PieceCombine::PieceCombine_dtor(_DWORD *this, char a2)
+uint32_t *PieceCombine::PieceCombine_dtor(uint32_t *this, char a2)
 {
-  void *v4; // [esp-4h] [ebp-8h]
+  void *pAddr;
 
-  v4 = (void *)*(this + 2);
+  pAddr = (void *)*(this + 2);
   *this = &Widget<SUB_SCREEN>::`vftable';
-  Mem_free(v4);
+  Mem_free(pAddr);
   if ( (a2 & 1) != 0 )
     operator delete(this);
   return this;
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
 
 //======================================================================
 // CaseChange::CaseChange_dtor
@@ -4359,19 +4353,19 @@ _DWORD *__thiscall PieceCombine::PieceCombine_dtor(_DWORD *this, char a2)
 // 1.1.0 FO: 0x0038DD80 | RVA: 0x0038E980 | VA: 0x0078E980 | code: same
 // GameCube name: CaseChange::~CaseChange
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall CaseChange::CaseChange_dtor(_DWORD *this, char a2)
+uint32_t *CaseChange::CaseChange_dtor(uint32_t *this, char a2)
 {
-  void *v4; // [esp-4h] [ebp-8h]
+  void *pAddr;
 
-  v4 = (void *)*(this + 2);
+  pAddr = (void *)*(this + 2);
   *this = &Widget<SUB_SCREEN>::`vftable';
-  Mem_free(v4);
+  Mem_free(pAddr);
   if ( (a2 & 1) != 0 )
     operator delete(this);
   return this;
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
 
 //======================================================================
 // pieceModelInit
@@ -4379,21 +4373,21 @@ _DWORD *__thiscall CaseChange::CaseChange_dtor(_DWORD *this, char a2)
 // 1.1.0 FO: 0x0038DDC0 | RVA: 0x0038E9C0 | VA: 0x0078E9C0 | code: same
 // called by: CaseChange::move, SsPzzlMain::init, SsShopMain::init
 //======================================================================
-void __cdecl pieceModelInit(SUB_SCREEN *a1)
+void pieceModelInit(SUB_SCREEN *subScreen)
 {
-  pzlPlayer *puzzlePlayer_2AC; // edi
-  int v2; // ecx
-  uint32_t v3; // edx
-  cMap *v4; // eax
-  cMap *pModel; // eax
-  int i; // ebx
-  pzlPiece *v7; // eax
-  cModel *v8; // edi
-  uint8_t *ssPzzlMain_1E0; // eax
-  int v10; // edx
-  int v11; // eax
-  int v12; // ecx
-  cModel_vtbl *v13; // edx
+  pzlPlayer *puzzlePlayer;
+  int v2;
+  uint32_t v3;
+  cMap *map;
+  cMap *pModel;
+  int i;
+  pzlPiece *pzlPiece2;
+  cModel *model;
+  uint8_t *ssPzzlMain;
+  int v10;
+  int v11;
+  int v12;
+  cModel_vtbl *v13;
   void (__thiscall *matUpdate)(cCoord *__hidden); // eax
   ID_UNIT *v15; // ebx
   ID_UNIT *v16; // eax
@@ -4423,57 +4417,57 @@ void __cdecl pieceModelInit(SUB_SCREEN *a1)
   float v40; // [esp+64h] [ebp-10h]
   float v41; // [esp+68h] [ebp-Ch]
 
-  puzzlePlayer_2AC = a1->puzzlePlayer_2AC;
-  pieceTblInit(a1);
-  if ( puzzlePlayer_2AC->m_piece_max_C )
+  puzzlePlayer = subScreen->puzzlePlayer_2AC;
+  pieceTblInit(subScreen);
+  if ( puzzlePlayer->m_piece_max_C )
   {
     v2 = 0;
     v3 = 5;
     do
     {
       if ( v3 < MapMgr.m_nArray_8 )
-        v4 = (cMap *)((char *)MapMgr.m_Array_4 + MapMgr.m_blockSize_C * v3);
+        map = (cMap *)((char *)MapMgr.m_Array_4 + MapMgr.m_blockSize_C * v3);
       else
-        v4 = 0;
-      puzzlePlayer_2AC->m_piece_8[v2].pModel = v4;
-      pModel = puzzlePlayer_2AC->m_piece_8[v2].pModel;
+        map = 0;
+      puzzlePlayer->m_piece_8[v2].pModel = map;
+      pModel = puzzlePlayer->m_piece_8[v2].pModel;
       pModel->be_flag_4 &= ~2u;
       ++v3;
       ++v2;
     }
-    while ( (int)(v3 - 5) < puzzlePlayer_2AC->m_piece_max_C );
+    while ( (int)(v3 - 5) < puzzlePlayer->m_piece_max_C );
   }
-  for ( i = 0; i < pzlPlayer::pieceNum(puzzlePlayer_2AC); ++i )
+  for ( i = 0; i < pzlPlayer::pieceNum(puzzlePlayer); ++i )
   {
-    v7 = pzlPlayer::piecePtr(puzzlePlayer_2AC, i);
-    pieceModelSet((int)v7);
+    pzlPiece2 = pzlPlayer::piecePtr(puzzlePlayer, i);
+    pieceModelSet((int)pzlPiece2);
   }
   if ( MapMgr.m_nArray_8 > 4 )
-    v8 = (cMap *)((char *)MapMgr.m_Array_4 + 4 * MapMgr.m_blockSize_C);
+    model = (cMap *)((char *)MapMgr.m_Array_4 + 4 * MapMgr.m_blockSize_C);
   else
-    v8 = 0;
-  switch ( a1->board_size_2AA )
+    model = 0;
+  switch ( subScreen->board_size_2AA )
   {
     case 0:
-      ssPzzlMain_1E0 = a1->ssPzzlMain_1E0;
-      v10 = *((_DWORD *)ssPzzlMain_1E0 + 0x196);
+      ssPzzlMain = subScreen->ssPzzlMain_1E0;
+      v10 = *((uint32_t *)ssPzzlMain + 0x196);
       goto LABEL_17;
     case 1:
-      ssPzzlMain_1E0 = a1->ssPzzlMain_1E0;
-      v10 = *((_DWORD *)ssPzzlMain_1E0 + 0x197);
+      ssPzzlMain = subScreen->ssPzzlMain_1E0;
+      v10 = *((uint32_t *)ssPzzlMain + 0x197);
       goto LABEL_17;
     case 2:
-      ssPzzlMain_1E0 = a1->ssPzzlMain_1E0;
-      v10 = *((_DWORD *)ssPzzlMain_1E0 + 0x198);
+      ssPzzlMain = subScreen->ssPzzlMain_1E0;
+      v10 = *((uint32_t *)ssPzzlMain + 0x198);
       goto LABEL_17;
     case 3:
-      ssPzzlMain_1E0 = a1->ssPzzlMain_1E0;
-      v10 = *((_DWORD *)ssPzzlMain_1E0 + 0x199);
+      ssPzzlMain = subScreen->ssPzzlMain_1E0;
+      v10 = *((uint32_t *)ssPzzlMain + 0x199);
 LABEL_17:
       cModel::modelInit(
-        v8,
-        (cModelData *)&ssPzzlMain_1E0[v10],
-        (uint32_t)&ssPzzlMain_1E0[*((_DWORD *)ssPzzlMain_1E0 + 0x195)]);
+        model,
+        (cModelData *)&ssPzzlMain[v10],
+        (uint32_t)&ssPzzlMain[*((uint32_t *)ssPzzlMain + 0x195)]);
       break;
     default:
       break;
@@ -4484,24 +4478,24 @@ LABEL_17:
   a5.x = 1000.0;
   a5.y = 1000.0;
   a5.z = 0.0;
-  cLightInfo::init2(&v8->LightInfo_164, 0, 0, &a4, &a5, 0x10u);
+  cLightInfo::init2(&model->LightInfo_164, 0, 0, &a4, &a5, 0x10u);
   v11 = dword_81D2C0;
   v12 = dword_81D2C4;
-  LODWORD(v8->ang_A0.x) = dword_81D2BC;
-  v13 = v8->__vftable;
-  LODWORD(v8->ang_A0.y) = v11;
+  LODWORD(model->ang_A0.x) = dword_81D2BC;
+  v13 = model->__vftable;
+  LODWORD(model->ang_A0.y) = v11;
   matUpdate = v13->matUpdate;
-  LODWORD(v8->ang_A0.z) = v12;
-  v8->CullMode_135 = 2;
-  matUpdate(v8);
-  v8->ot_type_12F = 3;
+  LODWORD(model->ang_A0.z) = v12;
+  model->CullMode_135 = 2;
+  matUpdate(model);
+  model->ot_type_12F = 3;
   caseModelMove(1);
   AddOtDirect(OT_TYPE_F, &unk_87BAA8, (OT_FUNC *)clearZbuffer, 2u, 0x1000u, 0.0, 0);
-  pieceModelDisp(a1);
+  pieceModelDisp(subScreen);
   v15 = IDSystem::unitPtr(&IdSub, 0x20u, IDC_SSCRN_ETC);
   pParent = IDSystem::unitPtr(&IdSub, 0x21u, IDC_SSCRN_ETC);
   v16 = IDSystem::unitPtr(&IdSub, 0x22u, IDC_SSCRN_ETC);
-  m_p_active_board_30 = a1->puzzlePlayer_2AC->m_p_active_board_30;
+  m_p_active_board_30 = subScreen->puzzlePlayer_2AC->m_p_active_board_30;
   m_cur_x_3C = m_p_active_board_30->m_cur_x_3C;
   LOBYTE(m_p_active_board_30) = m_p_active_board_30->m_cur_y_3D;
   v15->be_flag_0 &= ~8u;
@@ -4510,13 +4504,13 @@ LABEL_17:
   v16->be_flag_0 &= ~8u;
   v30 = m_cur_x_3C;
   v26 = v16;
-  pzlBoard::clearState(a1->puzzlePlayer_2AC->m_board_0, CELL_CHCK);
-  pzlBoard::clearState(a1->puzzlePlayer_2AC->m_space_4, CELL_CHCK);
+  pzlBoard::clearState(subScreen->puzzlePlayer_2AC->m_board_0, CELL_CHCK);
+  pzlBoard::clearState(subScreen->puzzlePlayer_2AC->m_space_4, CELL_CHCK);
   bzero(&v34, 0x30u);
   v34 = 1000.0;
   v35 = -1000.0;
   v36 = -1000.0;
-  v19 = a1->puzzlePlayer_2AC;
+  v19 = subScreen->puzzlePlayer_2AC;
   v37 = -1000.0;
   v38 = -1000.0;
   v39 = 1000.0;
@@ -4524,16 +4518,16 @@ LABEL_17:
   v40 = 1000.0;
   v41 = 1000.0;
   drawCursor(v19->m_p_active_board_30, v29, v28, 0);
-  if ( a1->cursor_mode_263 == 1 )
+  if ( subScreen->cursor_mode_263 == 1 )
   {
-    if ( (a1->cursor_flag_264 & 3) != 0 )
+    if ( (subScreen->cursor_flag_264 & 3) != 0 )
       IDSystem::setTime(&IdSub, v15, 0);
-    pzzlEquipDisp(a1, 1);
-    pzlBoard::clearState(a1->puzzlePlayer_2AC->m_board_0, CELL_CHCK);
-    pzlBoard::clearState(a1->puzzlePlayer_2AC->m_space_4, CELL_CHCK);
+    pzzlEquipDisp(subScreen, 1);
+    pzlBoard::clearState(subScreen->puzzlePlayer_2AC->m_board_0, CELL_CHCK);
+    pzlBoard::clearState(subScreen->puzzlePlayer_2AC->m_space_4, CELL_CHCK);
     bzero(&v34, 0x30u);
     v34 = 1000.0;
-    v24 = a1->puzzlePlayer_2AC;
+    v24 = subScreen->puzzlePlayer_2AC;
     v35 = -1000.0;
     v36 = -1000.0;
     v37 = -1000.0;
@@ -4542,25 +4536,25 @@ LABEL_17:
     v40 = 1000.0;
     v41 = 1000.0;
     drawCursor(v24->m_p_active_board_30, v29, v28, 1);
-    y = (unsigned __int8)(int)v15->col_A_100
-      | (((unsigned __int8)(int)v15->col_B_FC
-        | (((unsigned __int8)(int)v15->col_G_F8 | ((unsigned __int8)(int)v15->col_R_F4 << 8)) << 8)) << 8);
-    v25 = pzlPlayer::ptrPiece(a1->puzzlePlayer_2AC, a1->puzzlePlayer_2AC->m_p_active_board_30);
+    y = (uint8_t)(int)v15->col_A_100
+      | (((uint8_t)(int)v15->col_B_FC
+        | (((uint8_t)(int)v15->col_G_F8 | ((uint8_t)(int)v15->col_R_F4 << 8)) << 8)) << 8);
+    v25 = pzlPlayer::ptrPiece(subScreen->puzzlePlayer_2AC, subScreen->puzzlePlayer_2AC->m_p_active_board_30);
     if ( v25 )
       pieceFrameDisp(y, (cMap *)v25[1].m_p_data_4, 1u);
   }
-  else if ( a1->cursor_mode_263 == 2 )
+  else if ( subScreen->cursor_mode_263 == 2 )
   {
-    if ( (a1->cursor_flag_264 & 3) != 0 )
+    if ( (subScreen->cursor_flag_264 & 3) != 0 )
       IDSystem::setTime(&IdSub, pParent, 0);
-    if ( (a1->cursor_flag_264 & 2) != 0 )
+    if ( (subScreen->cursor_flag_264 & 2) != 0 )
       IDSystem::setTime(&IdSub, v26, 0);
-    pzzlEquipDisp(a1, 1);
-    pzlBoard::clearState(a1->puzzlePlayer_2AC->m_board_0, CELL_CHCK);
-    pzlBoard::clearState(a1->puzzlePlayer_2AC->m_space_4, CELL_CHCK);
+    pzzlEquipDisp(subScreen, 1);
+    pzlBoard::clearState(subScreen->puzzlePlayer_2AC->m_board_0, CELL_CHCK);
+    pzlBoard::clearState(subScreen->puzzlePlayer_2AC->m_space_4, CELL_CHCK);
     bzero(&v34, 0x30u);
     v34 = 1000.0;
-    v21 = a1->puzzlePlayer_2AC;
+    v21 = subScreen->puzzlePlayer_2AC;
     v35 = -1000.0;
     v36 = -1000.0;
     v37 = -1000.0;
@@ -4569,17 +4563,17 @@ LABEL_17:
     v40 = 1000.0;
     v41 = 1000.0;
     drawCursor(v21->m_p_active_board_30, v29, v28, 1);
-    v22 = (unsigned __int8)(int)pParent->col_A_100
-        | (((unsigned __int8)(int)pParent->col_B_FC
-          | (((unsigned __int8)(int)pParent->col_G_F8 | ((unsigned __int8)(int)pParent->col_R_F4 << 8)) << 8)) << 8);
-    v23 = pzlPlayer::ptrPiece(a1->puzzlePlayer_2AC, a1->puzzlePlayer_2AC->m_p_active_board_30);
+    v22 = (uint8_t)(int)pParent->col_A_100
+        | (((uint8_t)(int)pParent->col_B_FC
+          | (((uint8_t)(int)pParent->col_G_F8 | ((uint8_t)(int)pParent->col_R_F4 << 8)) << 8)) << 8);
+    v23 = pzlPlayer::ptrPiece(subScreen->puzzlePlayer_2AC, subScreen->puzzlePlayer_2AC->m_p_active_board_30);
     if ( v23 )
       pieceFrameDisp(v22, (cMap *)v23[1].m_p_data_4, 1u);
     if ( g_p_Item_piece )
       pieceFrameDisp(
-        (unsigned __int8)(int)v26->col_A_100
-      | (((unsigned __int8)(int)v26->col_B_FC
-        | (((unsigned __int8)(int)v26->col_G_F8 | ((unsigned __int8)(int)v26->col_R_F4 << 8)) << 8)) << 8),
+        (uint8_t)(int)v26->col_A_100
+      | (((uint8_t)(int)v26->col_B_FC
+        | (((uint8_t)(int)v26->col_G_F8 | ((uint8_t)(int)v26->col_R_F4 << 8)) << 8)) << 8),
         g_p_Item_piece->pModel,
         2u);
   }
@@ -4588,12 +4582,12 @@ LABEL_17:
     v15->be_flag_0 &= ~8u;
     pParent->be_flag_0 &= ~8u;
     v26->be_flag_0 &= ~8u;
-    pzzlEquipDisp(a1, 1);
-    pzlBoard::clearState(a1->puzzlePlayer_2AC->m_board_0, CELL_CHCK);
-    pzlBoard::clearState(a1->puzzlePlayer_2AC->m_space_4, CELL_CHCK);
+    pzzlEquipDisp(subScreen, 1);
+    pzlBoard::clearState(subScreen->puzzlePlayer_2AC->m_board_0, CELL_CHCK);
+    pzlBoard::clearState(subScreen->puzzlePlayer_2AC->m_space_4, CELL_CHCK);
     bzero(&v34, 0x30u);
     v34 = 1000.0;
-    v20 = a1->puzzlePlayer_2AC;
+    v20 = subScreen->puzzlePlayer_2AC;
     v35 = -1000.0;
     v36 = -1000.0;
     v37 = -1000.0;
@@ -4603,178 +4597,176 @@ LABEL_17:
     v41 = 1000.0;
     drawCursor(v20->m_p_active_board_30, v29, v28, 0);
   }
-  a1->cursor_flag_264 = 0;
-  drawGridLine(a1);
-  v8->be_flag_4 |= 2u;
+  subScreen->cursor_flag_264 = 0;
+  drawGridLine(subScreen);
+  model->be_flag_4 |= 2u;
 }
-// 81D2BC: using guessed type int dword_81D2BC;
-// 81D2C0: using guessed type int dword_81D2C0;
-// 81D2C4: using guessed type int dword_81D2C4;
 
 //======================================================================
 // SsPzzlMain::init
 // FO: 0x0038D580 | RVA: 0x0038E180 | VA: 0x0078E180 | address: VERIFIED
 // 1.1.0 FO: 0x0038E640 | RVA: 0x0038F240 | VA: 0x0078F240 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall SsPzzlMain::init(SsPzzlMain *this, SUB_SCREEN *a2)
+void SsPzzlMain::init(SsPzzlMain *this, SUB_SCREEN *subScreen)
 {
-  PzzlThinking *v3; // eax
-  PzzlThinking *v4; // eax
-  PiecePopUp *v5; // eax
-  PiecePopUp *v6; // eax
-  PiecePopDown *v7; // eax
-  PiecePopDown *v8; // eax
-  PieceSelect *v9; // eax
-  PieceSelect *v10; // eax
-  PieceCombine *v11; // eax
-  PieceCombine *v12; // eax
-  PieceCommand *v13; // eax
-  PieceCommand *v14; // eax
-  SsItemExamine *v15; // eax
-  SsItemExamine *v16; // eax
-  CaseChange *v17; // eax
-  CaseChange *v18; // eax
-  PzzlThinking *pzzlThinking_18; // eax
-  PieceSelect *pieceSelect_24; // eax
-  PieceSelect *v21; // eax
-  PieceSelect *v22; // eax
-  PieceCommand *pieceCommand_28; // eax
-  PieceCommand *v24; // eax
-  PieceCommand *v25; // eax
-  PieceCombine *pieceCombine_2C; // eax
-  PieceCombine *v27; // eax
-  SsItemExamine *ssItemExamine_30; // eax
-  CaseChange *caseChange_34; // eax
-  SUB_SCREEN *v30; // esi
-  ID_UNIT *v31; // eax
-  int i; // edi
-  ID_FILE_HEADER *v33; // ecx
-  int k; // ebx
-  int v35; // edx
-  int m; // ecx
-  _BYTE *v37; // eax
-  int v38; // ebx
-  ID_CLASS v39; // edi
-  ID_UNIT *v40; // eax
-  int n; // ebx
-  ID_UNIT *v42; // eax
-  pzlPlayer *v43; // eax
-  pzlPlayer *v44; // edi
-  pzlPlayer *v45; // ecx
-  pzlPlayer *puzzlePlayer_2AC; // ecx
-  pzlPlayer *v47; // ebx
-  pzlBoard *m_space_4; // eax
-  int m_size_x_4; // ecx
-  int m_size_y_5; // eax
-  pzlPiece *m_extra_14; // edi
-  SsPzzlMain *v52; // edi
-  SsItemExamine *v53; // ecx
-  SsPzzlMain *v54; // edi
-  ID_UNIT *v55; // eax
-  ID_UNIT *v56; // eax
-  uint32_t board_size_2AA; // [esp-4h] [ebp-64h]
-  cItem *m_pNew_18; // [esp-4h] [ebp-64h]
-  pzlBoard *v59; // [esp-4h] [ebp-64h]
-  pzlBoard *v60; // [esp-4h] [ebp-64h]
-  pzlBoard *v61; // [esp-4h] [ebp-64h]
-  int v62[16]; // [esp+Ch] [ebp-54h] BYREF
-  int v63; // [esp+4Ch] [ebp-14h]
-  float v64; // [esp+50h] [ebp-10h]
-  SsPzzlMain *v65; // [esp+54h] [ebp-Ch]
-  int v66; // [esp+58h] [ebp-8h]
-  int j; // [esp+5Ch] [ebp-4h]
+  PzzlThinking *pzzlThinking;
+  PzzlThinking *pzzlThinking2;
+  PiecePopUp *piecePopUp;
+  PiecePopUp *piecePopUp2;
+  PiecePopDown *piecePopDown;
+  PiecePopDown *piecePopDown2;
+  PieceSelect *pieceSelect;
+  PieceSelect *pieceSelect2;
+  PieceCombine *pieceCombine;
+  PieceCombine *pieceCombine2;
+  PieceCommand *pieceCommand;
+  PieceCommand *pieceCommand2;
+  SsItemExamine *ssItemExamine;
+  SsItemExamine *ssItemExamine2;
+  CaseChange *caseChange;
+  CaseChange *caseChange2;
+  PzzlThinking *pzzlThinking3;
+  PieceSelect *pieceSelect3;
+  PieceSelect *pieceSelect4;
+  PieceSelect *pieceSelect5;
+  PieceCommand *pieceCommand3;
+  PieceCommand *pieceCommand4;
+  PieceCommand *pieceCommand5;
+  PieceCombine *pieceCombine3;
+  PieceCombine *pieceCombine4;
+  SsItemExamine *ssItemExamine3;
+  CaseChange *caseChange3;
+  SUB_SCREEN *subScreen2;
+  ID_UNIT *unit;
+  int i;
+  ID_FILE_HEADER *p_cmmnPointer;
+  int k;
+  int v35;
+  int m;
+  uint8_t *v37;
+  int v38;
+  ID_CLASS classNo;
+  ID_UNIT *unit2;
+  int n;
+  ID_UNIT *unit3;
+  pzlPlayer *pzlPlayer2;
+  pzlPlayer *pzlPlayer3;
+  pzlPlayer *pzlPlayer4;
+  pzlPlayer *puzzlePlayer;
+  pzlPlayer *puzzlePlayer2;
+  pzlBoard *space;
+  int size_x;
+  int size_y;
+  pzlPiece *extra;
+  SsPzzlMain *ssPzzlMain;
+  SsItemExamine *pzzlThinking4;
+  SsPzzlMain *ssPzzlMain2;
+  ID_UNIT *unit4;
+  ID_UNIT *unit5;
+  uint32_t board_size;
+  cItem *pNew;
+  pzlBoard *space2;
+  pzlBoard *space3;
+  pzlBoard *space4;
+  int v62[16];
+  int size_y2;
+  float j2;
+  SsPzzlMain *ssPzzlMain3;
+  int size_x2;
+  int j;
 
-  v65 = this;
+  ssPzzlMain3 = this;
   pzzlActive = 1;
-  v3 = (PzzlThinking *)operator new(0x10u);
-  if ( v3 )
-    v4 = PzzlThinking::PzzlThinking(v3);
+  pzzlThinking = (PzzlThinking *)operator new(0x10u);
+  if ( pzzlThinking )
+    pzzlThinking2 = PzzlThinking::PzzlThinking(pzzlThinking);
   else
-    v4 = 0;
-  this->pzzlThinking_18 = v4;
-  v5 = (PiecePopUp *)operator new(0x14u);
-  if ( v5 )
-    v6 = PiecePopUp::PiecePopUp(v5);
+    pzzlThinking2 = 0;
+  this->pzzlThinking_18 = pzzlThinking2;
+  piecePopUp = (PiecePopUp *)operator new(0x14u);
+  if ( piecePopUp )
+    piecePopUp2 = PiecePopUp::PiecePopUp(piecePopUp);
   else
-    v6 = 0;
-  this->piecePopUp_1C = v6;
-  v7 = (PiecePopDown *)operator new(0x14u);
-  if ( v7 )
-    v8 = PiecePopDown::PiecePopDown(v7);
+    piecePopUp2 = 0;
+  this->piecePopUp_1C = piecePopUp2;
+  piecePopDown = (PiecePopDown *)operator new(0x14u);
+  if ( piecePopDown )
+    piecePopDown2 = PiecePopDown::PiecePopDown(piecePopDown);
   else
-    v8 = 0;
-  this->piecePopDown_20 = v8;
-  v9 = (PieceSelect *)operator new(0x18u);
-  if ( v9 )
-    v10 = PieceSelect::PieceSelect(v9);
+    piecePopDown2 = 0;
+  this->piecePopDown_20 = piecePopDown2;
+  pieceSelect = (PieceSelect *)operator new(0x18u);
+  if ( pieceSelect )
+    pieceSelect2 = PieceSelect::PieceSelect(pieceSelect);
   else
-    v10 = 0;
-  this->pieceSelect_24 = v10;
-  v11 = (PieceCombine *)operator new(0x14u);
-  if ( v11 )
-    v12 = PieceCombine::PieceCombine(v11);
+    pieceSelect2 = 0;
+  this->pieceSelect_24 = pieceSelect2;
+  pieceCombine = (PieceCombine *)operator new(0x14u);
+  if ( pieceCombine )
+    pieceCombine2 = PieceCombine::PieceCombine(pieceCombine);
   else
-    v12 = 0;
-  this->pieceCombine_2C = v12;
-  v13 = (PieceCommand *)operator new(0x9Cu);
-  if ( v13 )
-    v14 = PieceCommand::PieceCommand(v13);
+    pieceCombine2 = 0;
+  this->pieceCombine_2C = pieceCombine2;
+  pieceCommand = (PieceCommand *)operator new(0x9Cu);
+  if ( pieceCommand )
+    pieceCommand2 = PieceCommand::PieceCommand(pieceCommand);
   else
-    v14 = 0;
-  this->pieceCommand_28 = v14;
-  v15 = (SsItemExamine *)operator new(0x70u);
-  if ( v15 )
-    v16 = SsItemExamine::SsItemExamine(v15);
+    pieceCommand2 = 0;
+  this->pieceCommand_28 = pieceCommand2;
+  ssItemExamine = (SsItemExamine *)operator new(0x70u);
+  if ( ssItemExamine )
+    ssItemExamine2 = SsItemExamine::SsItemExamine(ssItemExamine);
   else
-    v16 = 0;
-  this->ssItemExamine_30 = v16;
-  v17 = (CaseChange *)operator new(0x30u);
-  if ( v17 )
-    v18 = CaseChange::CaseChange(v17);
+    ssItemExamine2 = 0;
+  this->ssItemExamine_30 = ssItemExamine2;
+  caseChange = (CaseChange *)operator new(0x30u);
+  if ( caseChange )
+    caseChange2 = CaseChange::CaseChange(caseChange);
   else
-    v18 = 0;
-  this->caseChange_34 = v18;
-  pzzlThinking_18 = this->pzzlThinking_18;
-  if ( pzzlThinking_18->maxNumChildren_4 > 0 )
-    *pzzlThinking_18->children_8 = this->pieceSelect_24;
-  pieceSelect_24 = this->pieceSelect_24;
-  if ( pieceSelect_24->maxNumChildren_4 > 1 )
-    *((_DWORD *)pieceSelect_24->children_8 + 1) = this->pieceCommand_28;
-  v21 = this->pieceSelect_24;
-  if ( v21->maxNumChildren_4 > 2 )
-    *((_DWORD *)v21->children_8 + 2) = this->pzzlThinking_18;
-  v22 = this->pieceSelect_24;
-  if ( v22->maxNumChildren_4 > 3 )
-    *((_DWORD *)v22->children_8 + 3) = this->caseChange_34;
-  pieceCommand_28 = this->pieceCommand_28;
-  if ( pieceCommand_28->maxNumChildren_4 > 0 )
-    *pieceCommand_28->children_8 = this->pieceSelect_24;
-  v24 = this->pieceCommand_28;
-  if ( v24->maxNumChildren_4 > 1 )
-    *((_DWORD *)v24->children_8 + 1) = this->pieceCombine_2C;
-  v25 = this->pieceCommand_28;
-  if ( v25->maxNumChildren_4 > 2 )
-    *((_DWORD *)v25->children_8 + 2) = this->ssItemExamine_30;
-  pieceCombine_2C = this->pieceCombine_2C;
-  if ( pieceCombine_2C->maxNumChildren_4 > 0 )
-    *pieceCombine_2C->children_8 = this->pieceSelect_24;
-  v27 = this->pieceCombine_2C;
-  if ( v27->maxNumChildren_4 > 1 )
-    *((_DWORD *)v27->children_8 + 1) = this->pieceCommand_28;
-  ssItemExamine_30 = this->ssItemExamine_30;
-  if ( ssItemExamine_30->maxNumChildren_4 > 0 )
-    *ssItemExamine_30->children_8 = this->pieceSelect_24;
-  caseChange_34 = this->caseChange_34;
-  if ( caseChange_34->maxNumChildren_4 > 0 )
-    *caseChange_34->children_8 = this->pieceSelect_24;
-  v30 = a2;
-  sscrnCameraInit(a2, &pG->Camera_74);
-  IdTexDataLoad((uint32_t)&v30->ssPzzlMain_1E0[*((_DWORD *)v30->ssPzzlMain_1E0 + 0x19A)], (TEX_OWNER)9);
+    caseChange2 = 0;
+  this->caseChange_34 = caseChange2;
+  pzzlThinking3 = this->pzzlThinking_18;
+  if ( pzzlThinking3->maxNumChildren_4 > 0 )
+    *pzzlThinking3->children_8 = this->pieceSelect_24;
+  pieceSelect3 = this->pieceSelect_24;
+  if ( pieceSelect3->maxNumChildren_4 > 1 )
+    *((uint32_t *)pieceSelect3->children_8 + 1) = this->pieceCommand_28;
+  pieceSelect4 = this->pieceSelect_24;
+  if ( pieceSelect4->maxNumChildren_4 > 2 )
+    *((uint32_t *)pieceSelect4->children_8 + 2) = this->pzzlThinking_18;
+  pieceSelect5 = this->pieceSelect_24;
+  if ( pieceSelect5->maxNumChildren_4 > 3 )
+    *((uint32_t *)pieceSelect5->children_8 + 3) = this->caseChange_34;
+  pieceCommand3 = this->pieceCommand_28;
+  if ( pieceCommand3->maxNumChildren_4 > 0 )
+    *pieceCommand3->children_8 = this->pieceSelect_24;
+  pieceCommand4 = this->pieceCommand_28;
+  if ( pieceCommand4->maxNumChildren_4 > 1 )
+    *((uint32_t *)pieceCommand4->children_8 + 1) = this->pieceCombine_2C;
+  pieceCommand5 = this->pieceCommand_28;
+  if ( pieceCommand5->maxNumChildren_4 > 2 )
+    *((uint32_t *)pieceCommand5->children_8 + 2) = this->ssItemExamine_30;
+  pieceCombine3 = this->pieceCombine_2C;
+  if ( pieceCombine3->maxNumChildren_4 > 0 )
+    *pieceCombine3->children_8 = this->pieceSelect_24;
+  pieceCombine4 = this->pieceCombine_2C;
+  if ( pieceCombine4->maxNumChildren_4 > 1 )
+    *((uint32_t *)pieceCombine4->children_8 + 1) = this->pieceCommand_28;
+  ssItemExamine3 = this->ssItemExamine_30;
+  if ( ssItemExamine3->maxNumChildren_4 > 0 )
+    *ssItemExamine3->children_8 = this->pieceSelect_24;
+  caseChange3 = this->caseChange_34;
+  if ( caseChange3->maxNumChildren_4 > 0 )
+    *caseChange3->children_8 = this->pieceSelect_24;
+  subScreen2 = subScreen;
+  sscrnCameraInit(subScreen, &pG->Camera_74);
+  IdTexDataLoad((uint32_t)&subScreen2->ssPzzlMain_1E0[*((uint32_t *)subScreen2->ssPzzlMain_1E0 + 0x19A)], (TEX_OWNER)9);
   if ( !IDSystem::setCk(&IdSub, IDC_SSCRN_0) )
     IDSystem::set(
       &IdSub,
-      (ID_FILE_HEADER *)&v30->cmmnPointer_1D8[*((_DWORD *)v30->cmmnPointer_1D8 + 0xC)],
+      (ID_FILE_HEADER *)&subScreen2->cmmnPointer_1D8[*((uint32_t *)subScreen2->cmmnPointer_1D8 + 0xC)],
       0xFFu,
       IDC_SSCRN_0,
       0xCu,
@@ -4782,27 +4774,27 @@ void __thiscall SsPzzlMain::init(SsPzzlMain *this, SUB_SCREEN *a2)
       0);
   IDSystem::set(
     &IdSub,
-    (ID_FILE_HEADER *)&v30->ssPzzlMain_1E0[*((_DWORD *)v30->ssPzzlMain_1E0 + 0x19B)],
+    (ID_FILE_HEADER *)&subScreen2->ssPzzlMain_1E0[*((uint32_t *)subScreen2->ssPzzlMain_1E0 + 0x19B)],
     0xFFu,
     IDC_SSCRN_NEAR_0,
     0xFu,
     0,
     0);
-  v31 = IDSystem::unitPtr(&IdSub, 0, IDC_SSCRN_NEAR_0);
-  v31->rev_flag_8A |= 0xFu;
-  idMainMenuFade(v30, 1);
+  unit = IDSystem::unitPtr(&IdSub, 0, IDC_SSCRN_NEAR_0);
+  unit->rev_flag_8A |= 0xFu;
+  idMainMenuFade(subScreen2, 1);
   for ( i = 0; i < 0x3E; ++i )
   {
-    v33 = (ID_FILE_HEADER *)&v30->cmmnPointer_1D8[*((_DWORD *)v30->cmmnPointer_1D8 + 8)];
+    p_cmmnPointer = (ID_FILE_HEADER *)&subScreen2->cmmnPointer_1D8[*((uint32_t *)subScreen2->cmmnPointer_1D8 + 8)];
     if ( i )
-      IDSystem::set(&IdNum, v33, 0xFFu, (ID_CLASS)(i + 0x40), 0x13u, 9u, 0);
+      IDSystem::set(&IdNum, p_cmmnPointer, 0xFFu, (ID_CLASS)(i + 0x40), 0x13u, 9u, 0);
     else
-      IDSystem::set(&IdNum, v33, 0xFFu, IDC_NUM_00, 0x13u, 8u, 0);
+      IDSystem::set(&IdNum, p_cmmnPointer, 0xFFu, IDC_NUM_00, 0x13u, 8u, 0);
   }
   numRetain(0x3E);
   IDSystem::set(
     &IdSub,
-    (ID_FILE_HEADER *)&v30->cmmnPointer_1D8[*((_DWORD *)v30->cmmnPointer_1D8 + 0xD)],
+    (ID_FILE_HEADER *)&subScreen2->cmmnPointer_1D8[*((uint32_t *)subScreen2->cmmnPointer_1D8 + 0xD)],
     0xFFu,
     IDC_SSCRN_CKPT_0,
     0x13u,
@@ -4810,7 +4802,7 @@ void __thiscall SsPzzlMain::init(SsPzzlMain *this, SUB_SCREEN *a2)
     0);
   IDSystem::set(
     &IdSub,
-    (ID_FILE_HEADER *)&v30->cmmnPointer_1D8[*((_DWORD *)v30->cmmnPointer_1D8 + 0xE)],
+    (ID_FILE_HEADER *)&subScreen2->cmmnPointer_1D8[*((uint32_t *)subScreen2->cmmnPointer_1D8 + 0xE)],
     0xFFu,
     IDC_SSCRN_CKPT_1,
     0x13u,
@@ -4820,110 +4812,110 @@ void __thiscall SsPzzlMain::init(SsPzzlMain *this, SUB_SCREEN *a2)
   {
     for ( k = 0; k < 0xA; ++k )
     {
-      setCommandId_0((ID_UNIT **)v62, k, (_BYTE *)&a2 + 3, j);
-      v35 = 2 * SHIBYTE(a2) + 6;
+      setCommandId_0((ID_UNIT **)v62, k, (uint8_t *)&subScreen + 3, j);
+      v35 = 2 * SHIBYTE(subScreen) + 6;
       for ( m = 0; m < v35; ++m )
       {
-        v37 = (_BYTE *)v62[m];
+        v37 = (uint8_t *)v62[m];
         v37[0x8A] |= 0xFu;
         *v37 &= ~8u;
       }
     }
     v38 = 0;
-    v39 = (j != 0) + 0x1C;
+    classNo = (j != 0) + 0x1C;
     do
     {
-      v40 = IDSystem::unitPtr(&IdSub, v38 + 0x70, v39);
-      v40->be_flag_0 &= ~8u;
-      v40->rev_flag_8A |= 0xFu;
-      v62[v38++] = (int)v40;
+      unit2 = IDSystem::unitPtr(&IdSub, v38 + 0x70, classNo);
+      unit2->be_flag_0 &= ~8u;
+      unit2->rev_flag_8A |= 0xFu;
+      v62[v38++] = (int)unit2;
     }
     while ( v38 <= 0xA );
     for ( n = 0; n <= 0xA; ++n )
     {
-      v42 = IDSystem::unitPtr(&IdSub, n + 0x80, v39);
-      v42->be_flag_0 &= ~8u;
-      v42->rev_flag_8A |= 0xFu;
-      v62[n] = (int)v42;
+      unit3 = IDSystem::unitPtr(&IdSub, n + 0x80, classNo);
+      unit3->be_flag_0 &= ~8u;
+      unit3->rev_flag_8A |= 0xFu;
+      v62[n] = (int)unit3;
     }
   }
   IDSystem::set(
     &IdSub,
-    (ID_FILE_HEADER *)&v30->cmmnPointer_1D8[*((_DWORD *)v30->cmmnPointer_1D8 + 0x10)],
+    (ID_FILE_HEADER *)&subScreen2->cmmnPointer_1D8[*((uint32_t *)subScreen2->cmmnPointer_1D8 + 0x10)],
     0xFFu,
     IDC_SSCRN_CKPT_2,
     0x13u,
     1u,
     0);
-  sscrnLightCreate(v30, (unsigned __int16 *)&v30->cmmnPointer_1D8[*((_DWORD *)v30->cmmnPointer_1D8 + 0x12)]);
-  if ( v30->menu_old_262 == 2 && v30->open_flag_2C != SS_OPEN_PZZL )
+  sscrnLightCreate(subScreen2, (uint16_t *)&subScreen2->cmmnPointer_1D8[*((uint32_t *)subScreen2->cmmnPointer_1D8 + 0x12)]);
+  if ( subScreen2->menu_old_262 == 2 && subScreen2->open_flag_2C != SS_OPEN_PZZL )
   {
-    v30->alpha_flag_265 = 0;
-    v30->alpha_cnt_266 = 0xA;
+    subScreen2->alpha_flag_265 = 0;
+    subScreen2->alpha_cnt_266 = 0xA;
   }
-  v43 = (pzlPlayer *)operator new(0x34u);
-  v44 = v43;
-  if ( v43 )
+  pzlPlayer2 = (pzlPlayer *)operator new(0x34u);
+  pzlPlayer3 = pzlPlayer2;
+  if ( pzlPlayer2 )
   {
-    memset(v43, 0, sizeof(pzlPlayer));
-    v45 = v44;
+    memset(pzlPlayer2, 0, sizeof(pzlPlayer));
+    pzlPlayer4 = pzlPlayer3;
   }
   else
   {
-    v45 = 0;
+    pzlPlayer4 = 0;
   }
-  board_size_2AA = v30->board_size_2AA;
-  v30->puzzlePlayer_2AC = v45;
-  if ( pzlPlayer::init(v45, board_size_2AA) )
+  board_size = subScreen2->board_size_2AA;
+  subScreen2->puzzlePlayer_2AC = pzlPlayer4;
+  if ( pzlPlayer::init(pzlPlayer4, board_size) )
   {
-    pieceModelInit(v30);
-    MesData.m_Data_4[0] = (MdtHeader_mb *)&v30->cmmnPointer_1D8[*((_DWORD *)v30->cmmnPointer_1D8 + 5)];
+    pieceModelInit(subScreen2);
+    MesData.m_Data_4[0] = (MdtHeader_mb *)&subScreen2->cmmnPointer_1D8[*((uint32_t *)subScreen2->cmmnPointer_1D8 + 5)];
     MesData.m_flag_18[0] = 1;
-    MesData.m_Data_4[2] = (MdtHeader_mb *)&v30->ssPzzlMain_1E0[*((_DWORD *)v30->ssPzzlMain_1E0 + 0x194)];
+    MesData.m_Data_4[2] = (MdtHeader_mb *)&subScreen2->ssPzzlMain_1E0[*((uint32_t *)subScreen2->ssPzzlMain_1E0 + 0x194)];
     MesData.m_flag_18[2] = 1;
-    if ( (v30->open_flag_2C & 4) != 0 )
+    if ( (subScreen2->open_flag_2C & 4) != 0 )
     {
-      cItemMgr::get(&ItemMgr, v30->get_item_id_2F6, v30->get_item_num_2F8);
-      puzzlePlayer_2AC = v30->puzzlePlayer_2AC;
-      m_pNew_18 = ItemMgr.m_pNew_18;
-      v30->p_get_item_2FC = ItemMgr.m_pNew_18;
-      pzlPlayer::appendExtraPiece(puzzlePlayer_2AC, m_pNew_18);
-      pzlPlayer::inHandExtraPiece(v30->puzzlePlayer_2AC);
-      v47 = v30->puzzlePlayer_2AC;
-      v30->get_item_num_2F8 = v30->p_get_item_2FC->num_2;
-      m_space_4 = v47->m_space_4;
-      m_size_x_4 = m_space_4->m_size_x_4;
-      m_size_y_5 = m_space_4->m_size_y_5;
-      m_extra_14 = v47->m_extra_14;
-      v66 = m_size_x_4;
-      v63 = m_size_y_5;
+      cItemMgr::get(&ItemMgr, subScreen2->get_item_id_2F6, subScreen2->get_item_num_2F8);
+      puzzlePlayer = subScreen2->puzzlePlayer_2AC;
+      pNew = ItemMgr.m_pNew_18;
+      subScreen2->p_get_item_2FC = ItemMgr.m_pNew_18;
+      pzlPlayer::appendExtraPiece(puzzlePlayer, pNew);
+      pzlPlayer::inHandExtraPiece(subScreen2->puzzlePlayer_2AC);
+      puzzlePlayer2 = subScreen2->puzzlePlayer_2AC;
+      subScreen2->get_item_num_2F8 = subScreen2->p_get_item_2FC->num_2;
+      space = puzzlePlayer2->m_space_4;
+      size_x = space->m_size_x_4;
+      size_y = space->m_size_y_5;
+      extra = puzzlePlayer2->m_extra_14;
+      size_x2 = size_x;
+      size_y2 = size_y;
       j = 0;
-      if ( m_size_y_5 <= 0 )
+      if ( size_y <= 0 )
       {
 LABEL_79:
-        pzlPiece::orientation(m_extra_14, 1);
+        pzlPiece::orientation(extra, 1);
         j = 0;
-        if ( v63 > 0 )
+        if ( size_y2 > 0 )
         {
           while ( 1 )
           {
-            a2 = 0;
-            if ( v66 > 0 )
+            subScreen = 0;
+            if ( size_x2 > 0 )
               break;
 LABEL_84:
-            if ( ++j >= v63 )
+            if ( ++j >= size_y2 )
               goto LABEL_85;
           }
-          v64 = (float)j;
+          j2 = (float)j;
           while ( 1 )
           {
-            v60 = v47->m_space_4;
-            m_extra_14->m_pos_x_14 = (double)(int)a2 + m_extra_14->m_center_x_C;
-            m_extra_14->m_pos_y_18 = v64 + m_extra_14->m_center_y_10;
-            if ( pzlPlayer::putPiece(v47, v60) )
+            space3 = puzzlePlayer2->m_space_4;
+            extra->m_pos_x_14 = (double)(int)subScreen + extra->m_center_x_C;
+            extra->m_pos_y_18 = j2 + extra->m_center_y_10;
+            if ( pzlPlayer::putPiece(puzzlePlayer2, space3) )
               break;
-            a2 = (SUB_SCREEN *)((char *)a2 + 1);
-            if ( (int)a2 >= v66 )
+            subScreen = (SUB_SCREEN *)((char *)subScreen + 1);
+            if ( (int)subScreen >= size_x2 )
               goto LABEL_84;
           }
         }
@@ -4932,219 +4924,218 @@ LABEL_84:
       {
         while ( 1 )
         {
-          a2 = 0;
-          if ( v66 > 0 )
+          subScreen = 0;
+          if ( size_x2 > 0 )
             break;
 LABEL_78:
-          if ( ++j >= v63 )
+          if ( ++j >= size_y2 )
             goto LABEL_79;
         }
-        v64 = (float)j;
+        j2 = (float)j;
         while ( 1 )
         {
-          v59 = v47->m_space_4;
-          m_extra_14->m_pos_x_14 = (double)(int)a2 + m_extra_14->m_center_x_C;
-          m_extra_14->m_pos_y_18 = v64 + m_extra_14->m_center_y_10;
-          if ( pzlPlayer::putPiece(v47, v59) )
+          space2 = puzzlePlayer2->m_space_4;
+          extra->m_pos_x_14 = (double)(int)subScreen + extra->m_center_x_C;
+          extra->m_pos_y_18 = j2 + extra->m_center_y_10;
+          if ( pzlPlayer::putPiece(puzzlePlayer2, space2) )
             break;
-          a2 = (SUB_SCREEN *)((char *)a2 + 1);
-          if ( (int)a2 >= v66 )
+          subScreen = (SUB_SCREEN *)((char *)subScreen + 1);
+          if ( (int)subScreen >= size_x2 )
             goto LABEL_78;
         }
       }
 LABEL_85:
-      v61 = v47->m_space_4;
-      v47->m_p_active_board_30 = v61;
-      pzlPlayer::getPiece(v47, v61);
-      pieceModelSet((int)v30->puzzlePlayer_2AC->m_extra_14);
-      v52 = v65;
-      v53 = (SsItemExamine *)v65->pzzlThinking_18;
-      v65->ssItemExamine_38 = v53;
-      v53->init(v53, v30);
+      space4 = puzzlePlayer2->m_space_4;
+      puzzlePlayer2->m_p_active_board_30 = space4;
+      pzlPlayer::getPiece(puzzlePlayer2, space4);
+      pieceModelSet((int)subScreen2->puzzlePlayer_2AC->m_extra_14);
+      ssPzzlMain = ssPzzlMain3;
+      pzzlThinking4 = (SsItemExamine *)ssPzzlMain3->pzzlThinking_18;
+      ssPzzlMain3->ssItemExamine_38 = pzzlThinking4;
+      pzzlThinking4->init(pzzlThinking4, subScreen2);
     }
     else
     {
-      if ( (v30->attr_flag_30 & 4) != 0 && pzlBoard::getPieceNum(v30->puzzlePlayer_2AC->m_space_4) )
+      if ( (subScreen2->attr_flag_30 & 4) != 0 && pzlBoard::getPieceNum(subScreen2->puzzlePlayer_2AC->m_space_4) )
       {
-        v54 = v65;
-        v30->puzzlePlayer_2AC->m_p_active_board_30 = v30->puzzlePlayer_2AC->m_space_4;
-        v54->pzzlThinking_18->init(v54->pzzlThinking_18, v30);
-        v54->pieceSelect_24->init(v54->pieceSelect_24, v30);
+        ssPzzlMain2 = ssPzzlMain3;
+        subScreen2->puzzlePlayer_2AC->m_p_active_board_30 = subScreen2->puzzlePlayer_2AC->m_space_4;
+        ssPzzlMain2->pzzlThinking_18->init(ssPzzlMain2->pzzlThinking_18, subScreen2);
+        ssPzzlMain2->pieceSelect_24->init(ssPzzlMain2->pieceSelect_24, subScreen2);
       }
       else
       {
-        v54 = v65;
+        ssPzzlMain2 = ssPzzlMain3;
       }
-      v54->ssItemExamine_38 = (SsItemExamine *)v54->pieceSelect_24;
-      v52 = v65;
+      ssPzzlMain2->ssItemExamine_38 = (SsItemExamine *)ssPzzlMain2->pieceSelect_24;
+      ssPzzlMain = ssPzzlMain3;
     }
-    sscrnMainMenuInit(v30, 0);
-    v52->field_14 = 1;
-    v52->field_10 = 0;
-    v55 = IDSystem::unitPtr(&IdSub, 0xFEu, IDC_SSCRN_BACK_GROUND);
-    v55->rev_flag_8A &= 0xF0u;
-    v56 = IDSystem::unitPtr(&IdSub, 0xFDu, IDC_SSCRN_BACK_GROUND);
-    v56->rev_flag_8A &= 0xF0u;
+    sscrnMainMenuInit(subScreen2, 0);
+    ssPzzlMain->field_14 = 1;
+    ssPzzlMain->field_10 = 0;
+    unit4 = IDSystem::unitPtr(&IdSub, 0xFEu, IDC_SSCRN_BACK_GROUND);
+    unit4->rev_flag_8A &= 0xF0u;
+    unit5 = IDSystem::unitPtr(&IdSub, 0xFDu, IDC_SSCRN_BACK_GROUND);
+    unit5->rev_flag_8A &= 0xF0u;
     SndCall(0, 0x1Eu, 0, 0, 0, 0);
   }
   else
   {
-    operator delete(&v30->puzzlePlayer_2AC->m_board_0);
-    v30->puzzlePlayer_2AC = 0;
+    operator delete(&subScreen2->puzzlePlayer_2AC->m_board_0);
+    subScreen2->puzzlePlayer_2AC = 0;
     OSPanic_nullsub("src\\ss_pzzl.cpp", 0x8D6, aSspzzlmainInit);
   }
 }
-// C842: using guessed type int j_OSPanic_nullsub(_DWORD, _DWORD, const char *, ...);
-// 806F3A: using guessed type char pzzlActive;
 
 //======================================================================
 // SsPzzlMain::quit
 // FO: 0x0038DE10 | RVA: 0x0038EA10 | VA: 0x0078EA10 | address: VERIFIED
 // 1.1.0 FO: 0x0038EED0 | RVA: 0x0038FAD0 | VA: 0x0078FAD0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall SsPzzlMain::quit(SsPzzlMain *this, SUB_SCREEN *a2)
+void SsPzzlMain::quit(SsPzzlMain *this, SUB_SCREEN *subScreen)
 {
-  pzlPlayer *puzzlePlayer_2AC; // eax
-  PzzlThinking *pzzlThinking_18; // ecx
-  PiecePopUp *piecePopUp_1C; // ecx
-  PiecePopDown *piecePopDown_20; // ecx
-  PieceSelect *pieceSelect_24; // ecx
-  PieceCombine *pieceCombine_2C; // ecx
-  PieceCommand *pieceCommand_28; // ecx
-  SsItemExamine *ssItemExamine_30; // ecx
-  CaseChange *caseChange_34; // ecx
+  pzlPlayer *puzzlePlayer;
+  PzzlThinking *pzzlThinking;
+  PiecePopUp *piecePopUp;
+  PiecePopDown *piecePopDown;
+  PieceSelect *pieceSelect;
+  PieceCombine *pieceCombine;
+  PieceCommand *pieceCommand;
+  SsItemExamine *ssItemExamine;
+  CaseChange *caseChange;
 
   pzzlActive = 0;
-  pzzlCursorDisp(a2, 0);
-  pzzlEquipDisp(a2, 0);
-  if ( (a2->open_flag_2C & 4) != 0 )
+  pzzlCursorDisp(subScreen, 0);
+  pzzlEquipDisp(subScreen, 0);
+  if ( (subScreen->open_flag_2C & 4) != 0 )
   {
-    puzzlePlayer_2AC = a2->puzzlePlayer_2AC;
-    if ( puzzlePlayer_2AC->m_extra_14 && pzlBoard::search(puzzlePlayer_2AC->m_space_4, puzzlePlayer_2AC->m_extra_14) )
+    puzzlePlayer = subScreen->puzzlePlayer_2AC;
+    if ( puzzlePlayer->m_extra_14 && pzlBoard::search(puzzlePlayer->m_space_4, puzzlePlayer->m_extra_14) )
     {
-      pzlPlayer::removeExtraPiece(a2->puzzlePlayer_2AC);
-      cItemMgr::dumpAll(&ItemMgr, a2->p_get_item_2FC);
-      if ( a2->p_get_item_2FC == ItemMgr.m_pWep_C )
+      pzlPlayer::removeExtraPiece(subScreen->puzzlePlayer_2AC);
+      cItemMgr::dumpAll(&ItemMgr, subScreen->p_get_item_2FC);
+      if ( subScreen->p_get_item_2FC == ItemMgr.m_pWep_C )
         cItemMgr::arm(&ItemMgr, 0);
-      a2->p_get_item_2FC = 0;
-      a2->item_get_flag_40 = 0;
+      subScreen->p_get_item_2FC = 0;
+      subScreen->item_get_flag_40 = 0;
     }
     else
     {
-      pzlPlayer::save(a2->puzzlePlayer_2AC);
-      a2->item_get_flag_40 = 1;
+      pzlPlayer::save(subScreen->puzzlePlayer_2AC);
+      subScreen->item_get_flag_40 = 1;
     }
   }
-  pzzlThinking_18 = this->pzzlThinking_18;
-  if ( pzzlThinking_18 )
-    pzzlThinking_18->dtor(pzzlThinking_18, 1);
-  piecePopUp_1C = this->piecePopUp_1C;
-  if ( piecePopUp_1C )
-    piecePopUp_1C->dtor(piecePopUp_1C, 1);
-  piecePopDown_20 = this->piecePopDown_20;
-  if ( piecePopDown_20 )
-    piecePopDown_20->dtor(piecePopDown_20, 1);
-  pieceSelect_24 = this->pieceSelect_24;
-  if ( pieceSelect_24 )
-    pieceSelect_24->dtor(pieceSelect_24, 1);
-  pieceCombine_2C = this->pieceCombine_2C;
-  if ( pieceCombine_2C )
-    pieceCombine_2C->dtor(pieceCombine_2C, 1);
-  pieceCommand_28 = this->pieceCommand_28;
-  if ( pieceCommand_28 )
-    pieceCommand_28->dtor(pieceCommand_28, 1);
-  ssItemExamine_30 = this->ssItemExamine_30;
-  if ( ssItemExamine_30 )
-    ssItemExamine_30->dtor(ssItemExamine_30, 1);
-  caseChange_34 = this->caseChange_34;
+  pzzlThinking = this->pzzlThinking_18;
+  if ( pzzlThinking )
+    pzzlThinking->dtor(pzzlThinking, 1);
+  piecePopUp = this->piecePopUp_1C;
+  if ( piecePopUp )
+    piecePopUp->dtor(piecePopUp, 1);
+  piecePopDown = this->piecePopDown_20;
+  if ( piecePopDown )
+    piecePopDown->dtor(piecePopDown, 1);
+  pieceSelect = this->pieceSelect_24;
+  if ( pieceSelect )
+    pieceSelect->dtor(pieceSelect, 1);
+  pieceCombine = this->pieceCombine_2C;
+  if ( pieceCombine )
+    pieceCombine->dtor(pieceCombine, 1);
+  pieceCommand = this->pieceCommand_28;
+  if ( pieceCommand )
+    pieceCommand->dtor(pieceCommand, 1);
+  ssItemExamine = this->ssItemExamine_30;
+  if ( ssItemExamine )
+    ssItemExamine->dtor(ssItemExamine, 1);
+  caseChange = this->caseChange_34;
   this->ssItemExamine_38 = 0;
-  if ( caseChange_34 )
-    caseChange_34->dtor(caseChange_34, 1);
-  pzlPlayer::quit(a2->puzzlePlayer_2AC);
-  operator delete(&a2->puzzlePlayer_2AC->m_board_0);
-  sscrn_pzzl_out_init(a2);
-  a2->scrn_out_func_48 = sscrn_pzzl_out;
+  if ( caseChange )
+    caseChange->dtor(caseChange, 1);
+  pzlPlayer::quit(subScreen->puzzlePlayer_2AC);
+  operator delete(&subScreen->puzzlePlayer_2AC->m_board_0);
+  sscrn_pzzl_out_init(subScreen);
+  subScreen->scrn_out_func_48 = sscrn_pzzl_out;
 }
-// 806F3A: using guessed type char pzzlActive;
 
 //======================================================================
 // CaseChange::move
 // FO: 0x0038DFA0 | RVA: 0x0038EBA0 | VA: 0x0078EBA0 | address: VERIFIED
 // 1.1.0 FO: 0x0038F060 | RVA: 0x0038FC60 | VA: 0x0078FC60 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall CaseChange::move(CaseChange *this, SUB_SCREEN *a2)
+void CaseChange::move(CaseChange *this, SUB_SCREEN *subScreen)
 {
   void (__cdecl *func_start_init_20)(SUB_SCREEN *); // eax
-  unsigned __int8 (__cdecl *func_anima_check_24)(SUB_SCREEN *); // eax
+  uint8_t (__cdecl *func_anima_check_24)(SUB_SCREEN *); // eax
   pzlPlayer *v5; // eax
   pzlPlayer *v6; // ebx
   void (__cdecl *func_end_init_28)(SUB_SCREEN *); // eax
-  unsigned __int8 (__cdecl *func_anima_check_2C)(SUB_SCREEN *); // eax
+  uint8_t (__cdecl *func_anima_check_2C)(SUB_SCREEN *); // eax
   uint32_t board_size_2AA; // [esp-Ch] [ebp-10h]
 
   switch ( this->field_10 )
   {
-    case 0u:
+    case 0:
       func_start_init_20 = (void (__cdecl *)(SUB_SCREEN *))this->func_start_init_20;
       if ( func_start_init_20 )
-        func_start_init_20(a2);
+        func_start_init_20(subScreen);
       ++this->field_10;
       goto LABEL_5;
-    case 1u:
+    case 1:
 LABEL_5:
-      func_anima_check_24 = (unsigned __int8 (__cdecl *)(SUB_SCREEN *))this->func_anima_check_24;
-      if ( !func_anima_check_24 || func_anima_check_24(a2) == 1 )
+      func_anima_check_24 = (uint8_t (__cdecl *)(SUB_SCREEN *))this->func_anima_check_24;
+      if ( !func_anima_check_24 || func_anima_check_24(subScreen) == 1 )
         ++this->field_10;
       return;
-    case 2u:
-      *(_BYTE *)(this->field_14 + 0x8A) |= 0xFu;
-      *(_BYTE *)(this->field_18 + 0x8A) |= 0xFu;
+    case 2:
+      *(uint8_t *)(this->field_14 + 0x8A) |= 0xFu;
+      *(uint8_t *)(this->field_18 + 0x8A) |= 0xFu;
       ++this->field_10;
       return;
-    case 3u:
-      if ( (*(_BYTE *)(this->field_14 + 0x91) & 1) != 0 && (*(_BYTE *)(this->field_18 + 0x91) & 4) != 0 )
+    case 3:
+      if ( (*(uint8_t *)(this->field_14 + 0x91) & 1) != 0 && (*(uint8_t *)(this->field_18 + 0x91) & 4) != 0 )
       {
-        pzlPlayer::quit(a2->puzzlePlayer_2AC);
-        operator delete(&a2->puzzlePlayer_2AC->m_board_0);
-        a2->board_size_2AA = a2->board_next_2AB;
+        pzlPlayer::quit(subScreen->puzzlePlayer_2AC);
+        operator delete(&subScreen->puzzlePlayer_2AC->m_board_0);
+        subScreen->board_size_2AA = subScreen->board_next_2AB;
         v5 = (pzlPlayer *)operator new(0x34u);
         v6 = v5;
         if ( v5 )
           memset(v5, 0, sizeof(pzlPlayer));
         else
           v6 = 0;
-        board_size_2AA = a2->board_size_2AA;
-        a2->puzzlePlayer_2AC = v6;
+        board_size_2AA = subScreen->board_size_2AA;
+        subScreen->puzzlePlayer_2AC = v6;
         if ( !pzlPlayer::init(v6, board_size_2AA) )
-          operator delete(&a2->puzzlePlayer_2AC->m_board_0);
-        pieceModelInit(a2);
+          operator delete(&subScreen->puzzlePlayer_2AC->m_board_0);
+        pieceModelInit(subScreen);
         ++this->field_10;
       }
       return;
-    case 4u:
-      *(_BYTE *)(this->field_14 + 0x8A) &= 0xF0u;
-      *(_BYTE *)(this->field_18 + 0x8A) &= 0xF0u;
+    case 4:
+      *(uint8_t *)(this->field_14 + 0x8A) &= 0xF0u;
+      *(uint8_t *)(this->field_18 + 0x8A) &= 0xF0u;
       ++this->field_10;
       if ( !this->field_1C )
         ++this->field_10;
       return;
-    case 5u:
-      if ( (*(_BYTE *)(this->field_14 + 0x91) & 1) != 0 && (*(_BYTE *)(this->field_18 + 0x91) & 4) != 0 )
+    case 5:
+      if ( (*(uint8_t *)(this->field_14 + 0x91) & 1) != 0 && (*(uint8_t *)(this->field_18 + 0x91) & 4) != 0 )
         this->field_10 = 6;
       return;
-    case 6u:
+    case 6:
       func_end_init_28 = (void (__cdecl *)(SUB_SCREEN *))this->func_end_init_28;
       if ( func_end_init_28 )
-        func_end_init_28(a2);
+        func_end_init_28(subScreen);
       ++this->field_10;
       goto LABEL_25;
-    case 7u:
+    case 7:
 LABEL_25:
-      func_anima_check_2C = (unsigned __int8 (__cdecl *)(SUB_SCREEN *))this->func_anima_check_2C;
-      if ( !func_anima_check_2C || func_anima_check_2C(a2) == 1 )
-        Widget_SUB_SCREEN_::transit(this, 0, a2);
+      func_anima_check_2C = (uint8_t (__cdecl *)(SUB_SCREEN *))this->func_anima_check_2C;
+      if ( !func_anima_check_2C || func_anima_check_2C(subScreen) == 1 )
+        Widget_SUB_SCREEN_::transit(this, 0, subScreen);
       break;
     default:
       return;
@@ -5162,6 +5153,4 @@ void dynInit_flt_87BAA0_plusPi_6FEF20()
 {
   flt_87BAA0 = flt_81D158 + 3.141592741012573;
 }
-// 81D158: using guessed type float flt_81D158;
-// 87BAA0: using guessed type float flt_87BAA0;
 

@@ -14,9 +14,9 @@ CINE_WORK cine_work; // EXE VA 0x00C4D2D8 (1.1.0: 0x00C50B58) LIKELY
 // 1.1.0 FO: 0x0019F230 | RVA: 0x0019FE30 | VA: 0x0059FE30 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl cine_polling(CINE_WORK *cp)
+void cine_polling(CINE_WORK *cp)
 {
-  int8_t v1; // al
+  int8_t v1;
 
   v1 = HIBYTE(pG->Flags_STATUS_0_501C[0]) & STA_SELF_SHADOW;
   if ( cp->old_flag_2 != v1 )
@@ -36,15 +36,15 @@ void __cdecl cine_polling(CINE_WORK *cp)
 // 1.1.0 FO: 0x0019F270 | RVA: 0x0019FE70 | VA: 0x0059FE70 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl cine_on_move(CINE_WORK *cp)
+void cine_on_move(CINE_WORK *cp)
 {
-  float cpa; // [esp+Ch] [ebp+8h]
+  float cpa;
 
   cpa = cp->timer0_4 - 1.0;
   cp->timer0_4 = cpa;
   cp->alpha_1 = (int)((15.0 - cpa) / 15.0 * 255.0);
   if ( cpa <= 0.0 )
-    *(_WORD *)&cp->rno0_0 = 0xFF00;
+    *(uint16_t *)&cp->rno0_0 = 0xFF00;
 }
 
 //======================================================================
@@ -53,15 +53,15 @@ void __cdecl cine_on_move(CINE_WORK *cp)
 // 1.1.0 FO: 0x0019F2F0 | RVA: 0x0019FEF0 | VA: 0x0059FEF0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl cine_off_move(CINE_WORK *cp)
+void cine_off_move(CINE_WORK *cp)
 {
-  float cpa; // [esp+Ch] [ebp+8h]
+  float cpa;
 
   cpa = cp->timer0_4 - 1.0;
   cp->timer0_4 = cpa;
   cp->alpha_1 = (int)(cpa / 15.0 * 255.0);
   if ( cpa <= 0.0 )
-    *(_WORD *)&cp->rno0_0 = 0;
+    *(uint16_t *)&cp->rno0_0 = 0;
 }
 
 //======================================================================
@@ -70,11 +70,11 @@ void __cdecl cine_off_move(CINE_WORK *cp)
 // 1.1.0 FO: 0x0019F360 | RVA: 0x0019FF60 | VA: 0x0059FF60 | code: same
 // called by: WinMain
 //======================================================================
-void __cdecl Draw_cinesco()
+void Draw_cinesco()
 {
-  uint8_t a; // [esp+20h] [ebp-7Ch]
-  float m[4][4]; // [esp+28h] [ebp-74h] BYREF
-  float v2[3][4]; // [esp+68h] [ebp-34h] BYREF
+  uint8_t a;
+  float m[4][4];
+  float mtx2[3][4];
 
   a = cine_work.alpha_1;
   if ( cine_work.alpha_1 )
@@ -85,8 +85,8 @@ void __cdecl Draw_cinesco()
     GXSetDstAlpha(1, 0);
     C_MTXOrtho(m, 0.0, 448.0, 0.0, 512.0, 0.0, -100.0);
     GXSetProjection(m, (GXProjectionType)1);
-    PSMTXIdentity(v2);
-    GXLoadPosMtxImm(v2, 0);
+    PSMTXIdentity(mtx2);
+    GXLoadPosMtxImm(mtx2, 0);
     GXSetCurrentMtx(0);
     GXSetFog((GXFogType)0, 0.0, 0.0, ZNEAR, ZFAR, 0);
     GXSetCullMode((GXCullMode)0);
@@ -138,7 +138,7 @@ void __cdecl Draw_cinesco()
 // 1.1.0 FO: 0x0019F6B0 | RVA: 0x001A02B0 | VA: 0x005A02B0 | code: same
 // called by: systemRestartInit
 //======================================================================
-void __cdecl CinescoInit()
+void CinescoInit()
 {
   bzero(&cine_work, 8u);
 }
@@ -149,7 +149,7 @@ void __cdecl CinescoInit()
 // 1.1.0 FO: 0x0019F6D0 | RVA: 0x001A02D0 | VA: 0x005A02D0 | code: same
 // called by: WinMain
 //======================================================================
-void __cdecl CinescoMove()
+void CinescoMove()
 {
   pG->Flags_STATUS_0_501C[0] |= STA_CINESCO;
   cine_tbl_444[cine_work.rno0_0](&cine_work);

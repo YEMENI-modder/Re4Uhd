@@ -10,15 +10,15 @@
 // 1.1.0 FO: 0x002507C0 | RVA: 0x002513C0 | VA: 0x006513C0 | code: same
 // called by: cLight01::move
 //======================================================================
-void __cdecl Light01_Move(cLight *pLi)
+void Light01_Move(cLight *pLi)
 {
-  int ColFlick; // edi
-  int v2; // edx
-  int v3; // eax
-  int v4; // eax
-  int v5; // eax
-  u8 v6; // dl
-  u8 a; // dl
+  int ColFlick;
+  int v2;
+  int v3;
+  int v4;
+  int v5;
+  u8 v6;
+  u8 a;
 
   if ( pLi->MoveFree_78.Lit01.ColFlick )
   {
@@ -73,8 +73,9 @@ void __cdecl Light01_Move(cLight *pLi)
 // FO: 0x00250760 | RVA: 0x00251360 | VA: 0x00651360 | address: VERIFIED
 // 1.1.0 FO: 0x00250890 | RVA: 0x00251490 | VA: 0x00651490 | code: same
 // called by: cLightMgr::construct, j_j_cLight01::cLight01
+// call: __thiscall
 //======================================================================
-cLight01 *__thiscall cLight01::cLight01(cLight01 *this)
+cLight01 *cLight01::cLight01(cLight01 *this)
 {
   cLight::cLight(this);
   this->__vftable = &cLight01::`vftable';
@@ -87,8 +88,9 @@ cLight01 *__thiscall cLight01::cLight01(cLight01 *this)
 // 1.1.0 FO: 0x002508B0 | RVA: 0x002514B0 | VA: 0x006514B0 | code: same
 // GameCube name: cLight01::~cLight01
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cLight01::cLight01_dtor_0(cLight01 *this)
+void cLight01::cLight01_dtor_0(cLight01 *this)
 {
   this->be_flag_4 &= 0xFFFFF9FE;
   this->__vftable = &cUnit::`vftable';
@@ -100,8 +102,9 @@ void __thiscall cLight01::cLight01_dtor_0(cLight01 *this)
 // 1.1.0 FO: 0x002508D0 | RVA: 0x002514D0 | VA: 0x006514D0 | code: same
 // GameCube name: cLight01::~cLight01
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cLight01 *__thiscall cLight01::cLight01_dtor(cLight01 *this, int a2)
+cLight01 *cLight01::cLight01_dtor(cLight01 *this, int a2)
 {
   this->be_flag_4 &= 0xFFFFF9FE;
   this->__vftable = &cUnit::`vftable';
@@ -113,8 +116,9 @@ cLight01 *__thiscall cLight01::cLight01_dtor(cLight01 *this, int a2)
 // FO: 0x002507C0 | RVA: 0x002513C0 | VA: 0x006513C0 | address: VERIFIED
 // 1.1.0 FO: 0x002508F0 | RVA: 0x002514F0 | VA: 0x006514F0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cLight01::move(cLight01 *this)
+void cLight01::move(cLight01 *this)
 {
   Light01_Move(this);
 }

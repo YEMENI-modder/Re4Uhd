@@ -53,34 +53,35 @@ CLOTH_INFO adaHair; // weak | EXE VA 0x00C630D8 (1.1.0: 0x00C66958) VERIFIED
 // FO: 0x004FF7C0 | RVA: 0x005003C0 | VA: 0x009003C0 | address: VERIFIED
 // 1.1.0 FO: 0x00500A30 | RVA: 0x00501630 | VA: 0x00901630 | code: same
 // called by: PlClothSetAda2_unused, PlClothSetAda3, PlClothSetAda4_unused, cPlAda::initCloth
+// call: void __usercall testHairSetAda2(CLOTH_INFO *a1@<eax>, cEm *pEm)
 //======================================================================
-void __usercall testHairSetAda2(CLOTH_INFO *a1@<eax>, cEm *pEm)
+void testHairSetAda2(CLOTH_INFO *pInfo, cEm *pEm)
 {
-  a1->Gravity_3C = 15.0;
-  a1->Num_0 = 0xE;
-  a1->Rate_40 = 0.75;
-  a1->pCloth_4 = ada2HairP;
-  a1->pLeft_8 = 0;
-  a1->WindSin_48 = 0.0;
-  a1->pRight_C = 0;
-  a1->pUpLeft_10 = 0;
-  a1->Stretchy_4C = 1.0;
-  a1->pUpRight_14 = 0;
-  a1->pParent_18 = ada2HairUp;
-  a1->Move_rate_50 = 0.5;
-  a1->pChild_1C = ada2HairDp;
-  a1->pWindSin_2C = adaHairWindS;
-  a1->pWindRate_30 = adaHairWindR;
-  a1->pMax_28 = adaHairMax;
-  a1->pAtset_34 = adaHairAt;
-  a1->At_num_38 = 6;
-  a1->pGravity_20 = 0;
-  a1->pRate_24 = 0;
-  a1->pEm_at_58 = 0;
-  a1->Bundle_num_44 = 4;
-  a1->Flag_5C = 0x302;
-  a1->pPtbl_54 = 0;
-  PenClothSet(pEm, a1, 100.0);
+  pInfo->Gravity_3C = 15.0;
+  pInfo->Num_0 = 0xE;
+  pInfo->Rate_40 = 0.75;
+  pInfo->pCloth_4 = ada2HairP;
+  pInfo->pLeft_8 = 0;
+  pInfo->WindSin_48 = 0.0;
+  pInfo->pRight_C = 0;
+  pInfo->pUpLeft_10 = 0;
+  pInfo->Stretchy_4C = 1.0;
+  pInfo->pUpRight_14 = 0;
+  pInfo->pParent_18 = ada2HairUp;
+  pInfo->Move_rate_50 = 0.5;
+  pInfo->pChild_1C = ada2HairDp;
+  pInfo->pWindSin_2C = adaHairWindS;
+  pInfo->pWindRate_30 = adaHairWindR;
+  pInfo->pMax_28 = adaHairMax;
+  pInfo->pAtset_34 = adaHairAt;
+  pInfo->At_num_38 = 6;
+  pInfo->pGravity_20 = 0;
+  pInfo->pRate_24 = 0;
+  pInfo->pEm_at_58 = 0;
+  pInfo->Bundle_num_44 = 4;
+  pInfo->Flag_5C = 0x302;
+  pInfo->pPtbl_54 = 0;
+  PenClothSet(pEm, pInfo, 100.0);
 }
 
 //======================================================================
@@ -88,10 +89,11 @@ void __usercall testHairSetAda2(CLOTH_INFO *a1@<eax>, cEm *pEm)
 // FO: 0x004FF890 | RVA: 0x00500490 | VA: 0x00900490 | address: VERIFIED
 // 1.1.0 FO: 0x00500B00 | RVA: 0x00501700 | VA: 0x00901700 | code: same
 // called by: nobody found
+// call: void __usercall testHairMoveAda2(CLOTH_INFO *a1@<eax>, cEm *a2@<ecx>)
 //======================================================================
-void __usercall testHairMoveAda2(CLOTH_INFO *a1@<eax>, cEm *a2@<ecx>)
+void testHairMoveAda2(CLOTH_INFO *pInfo, cEm *pEm)
 {
-  PenClothMove(a2, a1, 1);
+  PenClothMove(pEm, pInfo, 1);
 }
 
 //======================================================================
@@ -99,34 +101,35 @@ void __usercall testHairMoveAda2(CLOTH_INFO *a1@<eax>, cEm *a2@<ecx>)
 // FO: 0x004FF8A0 | RVA: 0x005004A0 | VA: 0x009004A0 | address: VERIFIED
 // 1.1.0 FO: 0x00500B10 | RVA: 0x00501710 | VA: 0x00901710 | code: same
 // called by: PlClothSetAda2_unused, cPlAda::initCloth
+// call: void __usercall testHolsterSetAda2(CLOTH_INFO *a1@<eax>, cEm *pEm)
 //======================================================================
-void __usercall testHolsterSetAda2(CLOTH_INFO *a1@<eax>, cEm *pEm)
+void testHolsterSetAda2(CLOTH_INFO *pInfo, cEm *pEm)
 {
-  a1->Gravity_3C = 15.0;
-  a1->Num_0 = 5;
-  a1->Rate_40 = 0.69999999;
-  a1->pCloth_4 = ada2HolsterP;
-  a1->pLeft_8 = 0;
-  a1->WindSin_48 = 0.0;
-  a1->pRight_C = 0;
-  a1->pUpLeft_10 = 0;
-  a1->Stretchy_4C = 1.0;
-  a1->pUpRight_14 = 0;
-  a1->pParent_18 = ada2HolsterUp;
-  a1->Move_rate_50 = 0.30000001;
-  a1->pChild_1C = ada2HolsterDp;
-  a1->pWindSin_2C = 0;
-  a1->pWindRate_30 = 0;
-  a1->pMax_28 = ada2HolsterMax;
-  a1->pAtset_34 = ada2HolsterAt;
-  a1->At_num_38 = 1;
-  a1->pGravity_20 = 0;
-  a1->pRate_24 = 0;
-  a1->pEm_at_58 = 0;
-  a1->Bundle_num_44 = 0;
-  a1->Flag_5C = 0x302;
-  a1->pPtbl_54 = 0;
-  PenClothSet(pEm, a1, 100.0);
+  pInfo->Gravity_3C = 15.0;
+  pInfo->Num_0 = 5;
+  pInfo->Rate_40 = 0.69999999;
+  pInfo->pCloth_4 = ada2HolsterP;
+  pInfo->pLeft_8 = 0;
+  pInfo->WindSin_48 = 0.0;
+  pInfo->pRight_C = 0;
+  pInfo->pUpLeft_10 = 0;
+  pInfo->Stretchy_4C = 1.0;
+  pInfo->pUpRight_14 = 0;
+  pInfo->pParent_18 = ada2HolsterUp;
+  pInfo->Move_rate_50 = 0.30000001;
+  pInfo->pChild_1C = ada2HolsterDp;
+  pInfo->pWindSin_2C = 0;
+  pInfo->pWindRate_30 = 0;
+  pInfo->pMax_28 = ada2HolsterMax;
+  pInfo->pAtset_34 = ada2HolsterAt;
+  pInfo->At_num_38 = 1;
+  pInfo->pGravity_20 = 0;
+  pInfo->pRate_24 = 0;
+  pInfo->pEm_at_58 = 0;
+  pInfo->Bundle_num_44 = 0;
+  pInfo->Flag_5C = 0x302;
+  pInfo->pPtbl_54 = 0;
+  PenClothSet(pEm, pInfo, 100.0);
 }
 
 //======================================================================
@@ -134,10 +137,11 @@ void __usercall testHolsterSetAda2(CLOTH_INFO *a1@<eax>, cEm *pEm)
 // FO: 0x004FF970 | RVA: 0x00500570 | VA: 0x00900570 | address: VERIFIED
 // 1.1.0 FO: 0x00500BE0 | RVA: 0x005017E0 | VA: 0x009017E0 | code: same
 // called by: nobody found
+// call: void __usercall testHolsterMoveAda2(CLOTH_INFO *a1@<eax>, cEm *a2@<ecx>)
 //======================================================================
-void __usercall testHolsterMoveAda2(CLOTH_INFO *a1@<eax>, cEm *a2@<ecx>)
+void testHolsterMoveAda2(CLOTH_INFO *pInfo, cEm *pEm)
 {
-  PenClothMove(a2, a1, 1);
+  PenClothMove(pEm, pInfo, 1);
 }
 
 //======================================================================
@@ -147,10 +151,10 @@ void __usercall testHolsterMoveAda2(CLOTH_INFO *a1@<eax>, cEm *a2@<ecx>)
 // GameCube name: PlClothSetAda2
 // called by: nobody found
 //======================================================================
-void __cdecl PlClothSetAda2_unused(cEm *a1, int a2, CLOTH_INFO *a3, CLOTH_INFO *a4)
+void PlClothSetAda2_unused(cEm *pEm, int a2, CLOTH_INFO *clothInfo, CLOTH_INFO *clothInfo2)
 {
-  testHairSetAda2(a4, a1);
-  testHolsterSetAda2(a3, a1);
+  testHairSetAda2(clothInfo2, pEm);
+  testHolsterSetAda2(clothInfo, pEm);
 }
 
 //======================================================================
@@ -159,11 +163,11 @@ void __cdecl PlClothSetAda2_unused(cEm *a1, int a2, CLOTH_INFO *a3, CLOTH_INFO *
 // 1.1.0 FO: 0x00500C20 | RVA: 0x00501820 | VA: 0x00901820 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl PlClothMoveAda2(cEm *a1, int a2, CLOTH_INFO *a3, CLOTH_INFO *a4)
+void PlClothMoveAda2(cEm *pEm, int a2, CLOTH_INFO *pInfo, CLOTH_INFO *pInfo2)
 {
-  PenClothMove(a1, a4, 1);
-  PenClothMove(a1, a3, 1);
-  a1->be_flag_4 &= 0xFF1FFFFF;
+  PenClothMove(pEm, pInfo2, 1);
+  PenClothMove(pEm, pInfo, 1);
+  pEm->be_flag_4 &= 0xFF1FFFFF;
 }
 
 //======================================================================
@@ -172,9 +176,9 @@ void __cdecl PlClothMoveAda2(cEm *a1, int a2, CLOTH_INFO *a3, CLOTH_INFO *a4)
 // 1.1.0 FO: 0x00500C60 | RVA: 0x00501860 | VA: 0x00901860 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl PlClothSetAda3(cEm *a1, int a2, int a3, CLOTH_INFO *a4)
+void PlClothSetAda3(cEm *pEm, int a2, int a3, CLOTH_INFO *clothInfo)
 {
-  testHairSetAda2(a4, a1);
+  testHairSetAda2(clothInfo, pEm);
 }
 
 //======================================================================
@@ -183,10 +187,10 @@ void __cdecl PlClothSetAda3(cEm *a1, int a2, int a3, CLOTH_INFO *a4)
 // 1.1.0 FO: 0x00500C80 | RVA: 0x00501880 | VA: 0x00901880 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl PlClothMoveAda3(cEm *a1, int a2, int a3, CLOTH_INFO *a4)
+void PlClothMoveAda3(cEm *pEm, int a2, int a3, CLOTH_INFO *pInfo)
 {
-  PenClothMove(a1, a4, 1);
-  a1->be_flag_4 &= 0xFF1FFFFF;
+  PenClothMove(pEm, pInfo, 1);
+  pEm->be_flag_4 &= 0xFF1FFFFF;
 }
 
 //======================================================================
@@ -195,10 +199,10 @@ void __cdecl PlClothMoveAda3(cEm *a1, int a2, int a3, CLOTH_INFO *a4)
 // 1.1.0 FO: 0x00500CB0 | RVA: 0x005018B0 | VA: 0x009018B0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl PlClothSetAda4_unused(cEm *a1, int a2, CLOTH_INFO *a3, CLOTH_INFO *a4)
+void PlClothSetAda4_unused(cEm *pEm, int a2, CLOTH_INFO *pCloth, CLOTH_INFO *clothInfo)
 {
-  testDressSetAda4(a1, a3);
-  testHairSetAda2(a4, a1);
+  testDressSetAda4(pEm, pCloth);
+  testHairSetAda2(clothInfo, pEm);
 }
 
 //======================================================================
@@ -208,11 +212,11 @@ void __cdecl PlClothSetAda4_unused(cEm *a1, int a2, CLOTH_INFO *a3, CLOTH_INFO *
 // GameCube name: PlClothMoveAda2
 // called by: nobody found
 //======================================================================
-void __cdecl PlClothMoveAda2_unused(cEm *a1, int a2, CLOTH_INFO *a3, CLOTH_INFO *a4)
+void PlClothMoveAda2_unused(cEm *pEm, int a2, CLOTH_INFO *pCloth, CLOTH_INFO *pInfo)
 {
-  testDressMoveAda4(a1, a3, 1);
-  PenClothMove(a1, a4, 1);
-  a1->be_flag_4 &= ~0xE00000u;
+  testDressMoveAda4(pEm, pCloth, 1);
+  PenClothMove(pEm, pInfo, 1);
+  pEm->be_flag_4 &= ~0xE00000u;
 }
 
 //======================================================================
@@ -220,8 +224,9 @@ void __cdecl PlClothMoveAda2_unused(cEm *a1, int a2, CLOTH_INFO *a3, CLOTH_INFO 
 // FO: 0x004FFAB0 | RVA: 0x005006B0 | VA: 0x009006B0 | address: VERIFIED
 // 1.1.0 FO: 0x00500D20 | RVA: 0x00501920 | VA: 0x00901920 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cPlAda::construct2(cPlAda *this)
+void cPlAda::construct2(cPlAda *this)
 {
   if ( pG->plCostume_4FC9 == 1 && (pG->Flags_SYSTEM_0_54 & SYS_OMAKE_ADA_GAME) != 0 )
     EstSet_0(this, 0xFFFFFFFF, 0, 0, 0, 0x59u, ESP_CORE_FLAG_NO_DELETE, 0, 0, 0);
@@ -232,8 +237,9 @@ void __thiscall cPlAda::construct2(cPlAda *this)
 // FO: 0x004FFB00 | RVA: 0x00500700 | VA: 0x00900700 | address: VERIFIED
 // 1.1.0 FO: 0x00500D70 | RVA: 0x00501970 | VA: 0x00901970 | code: same
 // called by: cPlAda::cPlAda
+// call: __thiscall
 //======================================================================
-void __thiscall cPlAda::setMotion(cPlAda *this)
+void cPlAda::setMotion(cPlAda *this)
 {
   this->m_MotTbl_46C[0x5F] = (uint32_t)pG->pOption_50 + pG->pOption_50[0x32];
   this->m_MotTbl_46C[0x60] = (uint32_t)pG->pOption_50 + pG->pOption_50[0x33];
@@ -256,45 +262,46 @@ void __thiscall cPlAda::setMotion(cPlAda *this)
 // FO: 0x004FFD10 | RVA: 0x00500910 | VA: 0x00900910 | address: VERIFIED
 // 1.1.0 FO: 0x00500F80 | RVA: 0x00501B80 | VA: 0x00901B80 | code: same
 // called by: cPlAda::cPlAda
+// call: __thiscall
 //======================================================================
-void __thiscall cPlAda::setModel(cPlAda *this)
+void cPlAda::setModel(cPlAda *this)
 {
-  cModelInfo *v2; // edi
-  cModelInfo *v3; // edi
-  cModelInfo *v4; // edi
-  cModelInfo *v5; // edi
+  cModelInfo *modelInfo;
+  cModelInfo *modelInfo2;
+  cModelInfo *modelInfo3;
+  cModelInfo *modelInfo4;
   void (__thiscall *setFace)(cPlayer *__hidden, FACE_TYPE); // eax
 
   cModel::modelInit(
     this,
     (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[4]),
     (uint32_t)pG->pOption_50 + pG->pOption_50[5]);
-  v2 = cModInfoMgr::create(
+  modelInfo = cModInfoMgr::create(
          &ModInfoMgr,
          (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[6]),
          (uint32_t)pG->pOption_50 + pG->pOption_50[7]);
-  cModel::addModel(this, v2);
-  this->Body_7E4->m_pHead_24 = v2;
-  v3 = cModInfoMgr::create(
+  cModel::addModel(this, modelInfo);
+  this->Body_7E4->m_pHead_24 = modelInfo;
+  modelInfo2 = cModInfoMgr::create(
          &ModInfoMgr,
          (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[8]),
          (uint32_t)pG->pOption_50 + pG->pOption_50[7]);
-  cModel::addModel(this, v3);
-  this->Body_7E4->m_pFace_10 = v3;
+  cModel::addModel(this, modelInfo2);
+  this->Body_7E4->m_pFace_10 = modelInfo2;
   this->Body_7E4->m_ModelFace_8 = (uint32_t)pG->pOption_50 + pG->pOption_50[8];
-  v4 = cModInfoMgr::create(
+  modelInfo3 = cModInfoMgr::create(
          &ModInfoMgr,
          (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[9]),
          (uint32_t)pG->pOption_50 + pG->pOption_50[0xA]);
-  v4->be_flag_4 |= 0x40u;
-  cModel::addModel(this, v4);
-  this->Body_7E4->m_pHair_28 = v4;
-  v5 = cModInfoMgr::create(
+  modelInfo3->be_flag_4 |= 0x40u;
+  cModel::addModel(this, modelInfo3);
+  this->Body_7E4->m_pHair_28 = modelInfo3;
+  modelInfo4 = cModInfoMgr::create(
          &ModInfoMgr,
          (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0xE]),
          (uint32_t)pG->pOption_50 + pG->pOption_50[5]);
-  cModel::addModel(this, v5);
-  this->Body_7E4->m_pKnife_2C = v5;
+  cModel::addModel(this, modelInfo4);
+  this->Body_7E4->m_pKnife_2C = modelInfo4;
   setFace = this->setFace;
   this->TevScaleGroup_12D = 1;
   setFace(this, FACE_NORMAL);
@@ -307,15 +314,16 @@ void __thiscall cPlAda::setModel(cPlAda *this)
 // FO: 0x004FFEA0 | RVA: 0x00500AA0 | VA: 0x00900AA0 | address: VERIFIED
 // 1.1.0 FO: 0x00501110 | RVA: 0x00501D10 | VA: 0x00901D10 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cPlAda::setRightHand(cPlAda *this, int a2)
+void cPlAda::setRightHand(cPlAda *this, int a2)
 {
-  cModelData *m_ModelWepR_C; // esi
-  uint32_t *pOption_50; // edx
-  uint32_t v5; // esi
-  char *v6; // eax
-  cModelInfo *v7; // eax
-  cModelInfo *v8; // ebx
+  cModelData *ModelWepR;
+  uint32_t *pOption;
+  uint32_t v5;
+  char *pOption2;
+  cModelInfo *modelInfo;
+  cModelInfo *modelInfo2;
 
   if ( this->Body_7E4->m_pHandR_1C )
   {
@@ -323,7 +331,7 @@ void __thiscall cPlAda::setRightHand(cPlAda *this, int a2)
     this->Body_7E4->m_pHandR_1C = 0;
     this->Body_7E4->m_ModelHandR_0 = 0;
   }
-  m_ModelWepR_C = (cModelData *)a2;
+  ModelWepR = (cModelData *)a2;
   switch ( a2 )
   {
     case 0:
@@ -335,32 +343,32 @@ void __thiscall cPlAda::setRightHand(cPlAda *this, int a2)
     case 7:
     case 8:
     case 9:
-      pOption_50 = pG->pOption_50;
-      v5 = pOption_50[0x11];
+      pOption = pG->pOption_50;
+      v5 = pOption[0x11];
       goto LABEL_7;
     case 1:
-      m_ModelWepR_C = (cModelData *)this->Body_7E4->m_ModelWepR_C;
+      ModelWepR = (cModelData *)this->Body_7E4->m_ModelWepR_C;
       break;
     case 0xB:
-      pOption_50 = pG->pOption_50;
-      v5 = pOption_50[0x19];
+      pOption = pG->pOption_50;
+      v5 = pOption[0x19];
 LABEL_7:
-      m_ModelWepR_C = (cModelData *)((char *)pOption_50 + v5);
+      ModelWepR = (cModelData *)((char *)pOption + v5);
       break;
     default:
       break;
   }
   if ( pG->plCostume_4FC9 == 3 )
-    v6 = (char *)pG->pOption_50 + pG->pOption_50[0x10];
+    pOption2 = (char *)pG->pOption_50 + pG->pOption_50[0x10];
   else
-    v6 = (char *)pG->pOption_50 + pG->pOption_50[5];
-  v7 = cModInfoMgr::create(&ModInfoMgr, m_ModelWepR_C, (uint32_t)v6);
-  v8 = v7;
-  if ( v7 )
+    pOption2 = (char *)pG->pOption_50 + pG->pOption_50[5];
+  modelInfo = cModInfoMgr::create(&ModInfoMgr, ModelWepR, (uint32_t)pOption2);
+  modelInfo2 = modelInfo;
+  if ( modelInfo )
   {
-    cModel::addModel(this, v7);
-    this->Body_7E4->m_pHandR_1C = v8;
-    this->Body_7E4->m_ModelHandR_0 = (uint32_t)m_ModelWepR_C;
+    cModel::addModel(this, modelInfo);
+    this->Body_7E4->m_pHandR_1C = modelInfo2;
+    this->Body_7E4->m_ModelHandR_0 = (uint32_t)ModelWepR;
   }
 }
 
@@ -369,13 +377,14 @@ LABEL_7:
 // FO: 0x004FFFB0 | RVA: 0x00500BB0 | VA: 0x00900BB0 | address: VERIFIED
 // 1.1.0 FO: 0x00501220 | RVA: 0x00501E20 | VA: 0x00901E20 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cPlAda::setLeftHand(cPlAda *this, uint32_t a2)
+void cPlAda::setLeftHand(cPlAda *this, uint32_t a2)
 {
-  uint32_t oldLhandNo_34; // ecx
-  cModelData *v4; // esi
-  char *v5; // eax
-  cModelInfo *v6; // ebx
+  uint32_t oldLhandNo;
+  cModelData *binPtr;
+  char *pOption;
+  cModelInfo *modelInfo;
 
   if ( this->Body_7E4->m_pHandL_20 )
   {
@@ -383,46 +392,46 @@ void __thiscall cPlAda::setLeftHand(cPlAda *this, uint32_t a2)
     this->Body_7E4->m_pHandL_20 = 0;
     this->Body_7E4->m_ModelHandL_4 = 0;
   }
-  oldLhandNo_34 = a2;
+  oldLhandNo = a2;
   if ( a2 == 0x63 )
-    oldLhandNo_34 = this->Body_7E4->oldLhandNo_34;
-  switch ( oldLhandNo_34 )
+    oldLhandNo = this->Body_7E4->oldLhandNo_34;
+  switch ( oldLhandNo )
   {
-    case 0u:
-      v4 = (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x12]);
+    case 0:
+      binPtr = (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x12]);
       break;
-    case 1u:
-      v4 = (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x13]);
+    case 1:
+      binPtr = (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x13]);
       break;
-    case 2u:
-      v4 = (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x14]);
+    case 2:
+      binPtr = (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x14]);
       break;
-    case 4u:
-      v4 = (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x15]);
+    case 4:
+      binPtr = (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x15]);
       break;
-    case 5u:
-      v4 = (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x16]);
+    case 5:
+      binPtr = (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x16]);
       break;
-    case 7u:
-      v4 = (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x97]);
+    case 7:
+      binPtr = (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x97]);
       break;
-    case 8u:
-      v4 = (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x17]);
+    case 8:
+      binPtr = (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x17]);
       break;
     default:
-      v4 = (cModelData *)oldLhandNo_34;
+      binPtr = (cModelData *)oldLhandNo;
       break;
   }
   this->Body_7E4->oldLhandNo_34 = this->Body_7E4->nowLhandNo_30;
-  this->Body_7E4->nowLhandNo_30 = oldLhandNo_34;
+  this->Body_7E4->nowLhandNo_30 = oldLhandNo;
   if ( pG->plCostume_4FC9 == 3 )
-    v5 = (char *)pG->pOption_50 + pG->pOption_50[0x10];
+    pOption = (char *)pG->pOption_50 + pG->pOption_50[0x10];
   else
-    v5 = (char *)pG->pOption_50 + pG->pOption_50[5];
-  v6 = cModInfoMgr::create(&ModInfoMgr, v4, (uint32_t)v5);
-  cModel::addModel(this, v6);
-  this->Body_7E4->m_pHandL_20 = v6;
-  this->Body_7E4->m_ModelHandL_4 = (uint32_t)v4;
+    pOption = (char *)pG->pOption_50 + pG->pOption_50[5];
+  modelInfo = cModInfoMgr::create(&ModInfoMgr, binPtr, (uint32_t)pOption);
+  cModel::addModel(this, modelInfo);
+  this->Body_7E4->m_pHandL_20 = modelInfo;
+  this->Body_7E4->m_ModelHandL_4 = (uint32_t)binPtr;
 }
 
 //======================================================================
@@ -430,31 +439,32 @@ void __thiscall cPlAda::setLeftHand(cPlAda *this, uint32_t a2)
 // FO: 0x00500150 | RVA: 0x00500D50 | VA: 0x00900D50 | address: VERIFIED
 // 1.1.0 FO: 0x005013C0 | RVA: 0x00501FC0 | VA: 0x00901FC0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cPlAda::setFace(cPlAda *this, FACE_TYPE type)
+void cPlAda::setFace(cPlAda *this, FACE_TYPE type)
 {
-  cModelInfo *m_pFace_10; // ecx
-  uint16_t *v4; // esi
+  cModelInfo *pFace;
+  uint16_t *shape_addr;
 
-  m_pFace_10 = this->Body_7E4->m_pFace_10;
-  v4 = 0;
-  if ( m_pFace_10 )
+  pFace = this->Body_7E4->m_pFace_10;
+  shape_addr = 0;
+  if ( pFace )
   {
     if ( type == FACE_SURPRISE )
     {
-      v4 = (uint16_t *)((char *)pG->pOption_50 + pG->pOption_50[0x62]);
+      shape_addr = (uint16_t *)((char *)pG->pOption_50 + pG->pOption_50[0x62]);
     }
     else if ( type == FACE_SHOUT )
     {
-      v4 = (uint16_t *)((char *)pG->pOption_50 + pG->pOption_50[0x63]);
+      shape_addr = (uint16_t *)((char *)pG->pOption_50 + pG->pOption_50[0x63]);
     }
     else
     {
-      ShapeEnd(m_pFace_10);
+      ShapeEnd(pFace);
       if ( type == FACE_NORMAL )
         return;
     }
-    ShapeSet(this->Body_7E4->m_pFace_10, 0, v4, 2u);
+    ShapeSet(this->Body_7E4->m_pFace_10, 0, shape_addr, 2u);
   }
 }
 
@@ -464,29 +474,30 @@ void __thiscall cPlAda::setFace(cPlAda *this, FACE_TYPE type)
 // 1.1.0 FO: 0x00501450 | RVA: 0x00502050 | VA: 0x00902050 | code: same
 // GameCube name: cPlAda::setHead
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cPlAda::setHead_0(cPlAda *this, int a2)
+void cPlAda::setHead_0(cPlAda *this, int a2)
 {
-  cPlBody *Body_7E4; // eax
-  cModelInfo *v4; // eax
+  cPlBody *Body;
+  cModelInfo *modelInfo;
 
   if ( !a2 )
   {
-    Body_7E4 = this->Body_7E4;
-    if ( Body_7E4->m_pHead_24 )
+    Body = this->Body_7E4;
+    if ( Body->m_pHead_24 )
     {
-      cModel::deleteModelInfo(this, Body_7E4->m_pFace_10);
+      cModel::deleteModelInfo(this, Body->m_pFace_10);
       this->Body_7E4->m_pFace_10 = 0;
       cModel::deleteModelInfo(this, this->Body_7E4->m_pHead_24);
       this->Body_7E4->m_pHead_24 = 0;
       cModel::deleteModelInfo(this, this->Body_7E4->m_pHair_28);
       this->Body_7E4->m_pHair_28 = 0;
-      v4 = cModInfoMgr::create(
+      modelInfo = cModInfoMgr::create(
              &ModInfoMgr,
              (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0xB]),
              (uint32_t)pG->pOption_50 + pG->pOption_50[7]);
-      if ( v4 )
-        cModel::addModel(this, v4);
+      if ( modelInfo )
+        cModel::addModel(this, modelInfo);
     }
   }
 }
@@ -496,18 +507,19 @@ void __thiscall cPlAda::setHead_0(cPlAda *this, int a2)
 // FO: 0x005002B0 | RVA: 0x00500EB0 | VA: 0x00900EB0 | address: VERIFIED
 // 1.1.0 FO: 0x00501520 | RVA: 0x00502120 | VA: 0x00902120 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cPlAda::setHead(cPlAda *this, int a2, _DWORD *a3)
+void cPlAda::setHead(cPlAda *this, int binPtr, uint32_t *tplPtr)
 {
-  cModelInfo *v4; // eax
+  cModelInfo *modelInfo;
 
   if ( this->Body_7E4->m_pHead_24 )
   {
     cModel::deleteModelInfo(this, this->Body_7E4->m_pHead_24);
     this->Body_7E4->m_pHead_24 = 0;
-    v4 = cModInfoMgr::create(&ModInfoMgr, (cModelData *)a2, (uint32_t)a3);
-    if ( v4 )
-      cModel::addModel(this, v4);
+    modelInfo = cModInfoMgr::create(&ModInfoMgr, (cModelData *)binPtr, (uint32_t)tplPtr);
+    if ( modelInfo )
+      cModel::addModel(this, modelInfo);
   }
 }
 
@@ -516,8 +528,9 @@ void __thiscall cPlAda::setHead(cPlAda *this, int a2, _DWORD *a3)
 // FO: 0x00500310 | RVA: 0x00500F10 | VA: 0x00900F10 | address: VERIFIED
 // 1.1.0 FO: 0x00501580 | RVA: 0x00502180 | VA: 0x00902180 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cPlAda::initCloth(cPlAda *this)
+void cPlAda::initCloth(cPlAda *this)
 {
   if ( pG->plCostume_4FC9 == 1 )
   {
@@ -534,16 +547,15 @@ void __thiscall cPlAda::initCloth(cPlAda *this)
     testHolsterSetAda2(&adaDress, this);
   }
 }
-// 8668F8: using guessed type CLOTH_INFO adaDress;
-// 866958: using guessed type CLOTH_INFO adaHair;
 
 //======================================================================
 // cPlAda::moveCloth
 // FO: 0x00500390 | RVA: 0x00500F90 | VA: 0x00900F90 | address: VERIFIED
 // 1.1.0 FO: 0x00501600 | RVA: 0x00502200 | VA: 0x00902200 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cPlAda::moveCloth(cPlAda *this)
+void cPlAda::moveCloth(cPlAda *this)
 {
   if ( pG->plCostume_4FC9 == 1 )
   {
@@ -565,18 +577,17 @@ void __thiscall cPlAda::moveCloth(cPlAda *this)
     this->be_flag_4 &= 0xFF1FFFFF;
   }
 }
-// 8668F8: using guessed type CLOTH_INFO adaDress;
-// 866958: using guessed type CLOTH_INFO adaHair;
 
 //======================================================================
 // cPlAda::cPlAda
 // FO: 0x00500450 | RVA: 0x00501050 | VA: 0x00901050 | address: VERIFIED
 // 1.1.0 FO: 0x005016C0 | RVA: 0x005022C0 | VA: 0x009022C0 | code: same
 // called by: Pl02Init, newPlAda_5011E0
+// call: __thiscall
 //======================================================================
-cPlAda *__thiscall cPlAda::cPlAda(cPlAda *this)
+cPlAda *cPlAda::cPlAda(cPlAda *this)
 {
-  uint32_t *pOption_50; // eax
+  uint32_t *pOption;
 
   cPlayer::cPlayer(this);
   this->__vftable = (cPlayer_vtbl *)&cPlAda::`vftable';
@@ -588,24 +599,23 @@ cPlAda *__thiscall cPlAda::cPlAda(cPlAda *this)
   cPlayer::init1(this);
   cPlAda::setMotion(this);
   WireSetMod((uint32_t)pG->pOption_50 + pG->pOption_50[0x8D], (uint32_t)pG->pOption_50 + pG->pOption_50[0x8E]);
-  pOption_50 = pG->pOption_50;
+  pOption = pG->pOption_50;
   WireSetMot(
     WireIdDefault,
-    (uint32_t)pOption_50 + pOption_50[0x93],
-    (uint32_t)pOption_50 + pOption_50[0x8F],
-    (uint32_t)pOption_50 + pOption_50[0x94],
-    (uint32_t)pOption_50 + pOption_50[0x90],
-    (uint32_t)pOption_50 + pOption_50[0x95],
-    (uint32_t)pOption_50 + pOption_50[0x91],
-    (uint32_t)pOption_50 + pOption_50[0x96],
-    (uint32_t)pOption_50 + pOption_50[0x92]);
+    (uint32_t)pOption + pOption[0x93],
+    (uint32_t)pOption + pOption[0x8F],
+    (uint32_t)pOption + pOption[0x94],
+    (uint32_t)pOption + pOption[0x90],
+    (uint32_t)pOption + pOption[0x95],
+    (uint32_t)pOption + pOption[0x91],
+    (uint32_t)pOption + pOption[0x96],
+    (uint32_t)pOption + pOption[0x92]);
   WireSetMotInit();
   EspDataLoad((uint32_t)pG->pOption_50 + pG->pOption_50[0x1A], 3u, ESP_DATALOAD_MULTI_OK);
   cPlayer::startUp(this);
   this->pFsdTbl_308 = &pl_fs_tbl;
   return this;
 }
-// 7306A4: using guessed type void *cPlAda::`vftable';
 
 //======================================================================
 // cPlAda::cPlAda_dtor_0
@@ -613,10 +623,11 @@ cPlAda *__thiscall cPlAda::cPlAda(cPlAda *this)
 // 1.1.0 FO: 0x00501810 | RVA: 0x00502410 | VA: 0x00902410 | code: same
 // GameCube name: cPlAda::~cPlAda
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cPlAda::cPlAda_dtor_0(cUnit_vtbl **this)
+void cPlAda::cPlAda_dtor_0(cUnit_vtbl **this)
 {
-  *(this + 1) = (cUnit_vtbl *)((unsigned int)*(this + 1) & 0xFFFFF9FE);
+  *(this + 1) = (cUnit_vtbl *)((uint32_t)*(this + 1) & 0xFFFFF9FE);
   *this = &cUnit::`vftable';
 }
 
@@ -626,8 +637,9 @@ void __thiscall cPlAda::cPlAda_dtor_0(cUnit_vtbl **this)
 // 1.1.0 FO: 0x00501830 | RVA: 0x00502430 | VA: 0x00902430 | code: same
 // GameCube name: cPlAda::~cPlAda
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cPlAda *__thiscall cPlAda::cPlAda_dtor(cPlAda *this, int a2)
+cPlAda *cPlAda::cPlAda_dtor(cPlAda *this, int a2)
 {
   this->be_flag_4 &= 0xFFFFF9FE;
   this->__vftable = (cPlayer_vtbl *)&cUnit::`vftable';
@@ -640,11 +652,12 @@ cPlAda *__thiscall cPlAda::cPlAda_dtor(cPlAda *this, int a2)
 // 1.1.0 FO: 0x00501850 | RVA: 0x00502450 | VA: 0x00902450 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-cPlAda *__stdcall newPlAda_5011E0(cPlAda *a1)
+cPlAda *newPlAda_5011E0(cPlAda *plAda)
 {
-  if ( a1 )
-    return cPlAda::cPlAda(a1);
+  if ( plAda )
+    return cPlAda::cPlAda(plAda);
   else
     return 0;
 }
@@ -655,12 +668,12 @@ cPlAda *__stdcall newPlAda_5011E0(cPlAda *a1)
 // 1.1.0 FO: 0x00501870 | RVA: 0x00502470 | VA: 0x00902470 | code: same
 // address taken by: prologPl_ada
 //======================================================================
-cPlAda *__cdecl Pl02Init(cPlAda *a1)
+cPlAda *Pl02Init(cPlAda *plAda)
 {
-  cPlAda *result; // eax
+  cPlAda *result;
 
-  if ( a1 )
-    return cPlAda::cPlAda(a1);
+  if ( plAda )
+    return cPlAda::cPlAda(plAda);
   return result;
 }
 

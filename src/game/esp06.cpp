@@ -14,8 +14,9 @@ float flt_857F88; // weak | EXE VA 0x00C54708 (1.1.0: 0x00C57F88) VERIFIED
 // FO: 0x001E9950 | RVA: 0x001EA550 | VA: 0x005EA550 | address: VERIFIED
 // 1.1.0 FO: 0x001E9A80 | RVA: 0x001EA680 | VA: 0x005EA680 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEsp06 *__thiscall cEsp06::cEsp06(cEsp06 *this)
+cEsp06 *cEsp06::cEsp06(cEsp06 *this)
 {
   cEsp::cEsp(this);
   this->__vftable = &cEsp06::`vftable';
@@ -27,22 +28,23 @@ cEsp06 *__thiscall cEsp06::cEsp06(cEsp06 *this)
 // FO: 0x001E9980 | RVA: 0x001EA580 | VA: 0x005EA580 | address: VERIFIED
 // 1.1.0 FO: 0x001E9AB0 | RVA: 0x001EA6B0 | VA: 0x005EA6B0 | code: same
 // called by: esp06_CommonMove
+// call: BOOL __usercall Esp06GetPathPos@<eax>(cEsp06 *pEsp@<esi>)
 //======================================================================
-BOOL __usercall Esp06GetPathPos@<eax>(cEsp06 *pEsp@<esi>)
+BOOL Esp06GetPathPos(cEsp06 *pEsp)
 {
-  BOOL HasWeight; // eax
-  float dist; // [esp+0h] [ebp-Ch]
-  uint16_t *p_PntNo; // [esp+4h] [ebp-8h]
-  Vec *p_m_Pos_34; // [esp+8h] [ebp-4h]
+  BOOL HasWeight;
+  float dist;
+  uint16_t *p_PntNo;
+  Vec *p_m_Pos;
 
   HasWeight = PathHasWeight(pEsp->m_Free.pPath);
-  p_m_Pos_34 = &pEsp->m_Pos_34;
+  p_m_Pos = &pEsp->m_Pos_34;
   p_PntNo = &pEsp->m_Free.PntNo;
   dist = pEsp->m_Free.Dist;
   if ( HasWeight && pEsp->m_pMod_24 )
-    return PathGetPosEm(pEsp->m_Free.pPath, pEsp->m_pMod_24, dist, p_PntNo, p_m_Pos_34);
+    return PathGetPosEm(pEsp->m_Free.pPath, pEsp->m_pMod_24, dist, p_PntNo, p_m_Pos);
   else
-    return PathGetPos(pEsp->m_Free.pPath, dist, p_PntNo, p_m_Pos_34);
+    return PathGetPos(pEsp->m_Free.pPath, dist, p_PntNo, p_m_Pos);
 }
 
 //======================================================================
@@ -50,27 +52,28 @@ BOOL __usercall Esp06GetPathPos@<eax>(cEsp06 *pEsp@<esi>)
 // FO: 0x001E99F0 | RVA: 0x001EA5F0 | VA: 0x005EA5F0 | address: VERIFIED
 // 1.1.0 FO: 0x001E9B20 | RVA: 0x001EA720 | VA: 0x005EA720 | code: same
 // called by: esp06_Move00, esp06_Move01
+// call: void __usercall esp06_CommonMove(cEsp06 *pEsp@<ecx>)
 //======================================================================
-void __usercall esp06_CommonMove(cEsp06 *pEsp@<ecx>)
+void esp06_CommonMove(cEsp06 *pEsp)
 {
-  cParts *m_pParts_2C; // ecx
-  uint8_t m_Release_time_31; // al
-  uint16_t m_Life_max_B8; // ax
-  uint8_t StopCnt; // al
-  int Flg; // eax
-  double v7; // st7
-  bool v8; // zf
-  double v9; // st7
-  double Dist; // [esp+Ch] [ebp-3Ch]
-  float b[3][4]; // [esp+14h] [ebp-34h] BYREF
+  cParts *pParts;
+  uint8_t Release_time;
+  uint16_t Life_max;
+  uint8_t StopCnt;
+  int Flg;
+  double v7;
+  bool flag;
+  double v9;
+  double Dist;
+  float b[3][4];
 
-  m_pParts_2C = pEsp->m_pParts_2C;
-  if ( m_pParts_2C != pEffParentWorld )
+  pParts = pEsp->m_pParts_2C;
+  if ( pParts != pEffParentWorld )
   {
-    m_Release_time_31 = pEsp->m_Release_time_31;
-    if ( m_Release_time_31 != 0xFF && m_Release_time_31 <= (unsigned int)pEsp->m_Life_time_BA )
+    Release_time = pEsp->m_Release_time_31;
+    if ( Release_time != 0xFF && Release_time <= (uint32_t)pEsp->m_Life_time_BA )
     {
-      PSMTXMultVecSR(m_pParts_2C->mat_C, &pEsp->m_Free.LocalPos, &pEsp->m_Free.LocalPos);
+      PSMTXMultVecSR(pParts->mat_C, &pEsp->m_Free.LocalPos, &pEsp->m_Free.LocalPos);
       PSMTXMultVecSR(pEsp->m_pParts_2C->mat_C, &pEsp->m_Speed_40, &pEsp->m_Speed_40);
       PSMTXMultVecSR(pEsp->m_pParts_2C->mat_C, &pEsp->m_Speed_plus_50, &pEsp->m_Speed_plus_50);
       if ( (pEsp->m_Tool_flg_20 & 1) != 0 )
@@ -101,8 +104,8 @@ void __usercall esp06_CommonMove(cEsp06 *pEsp@<ecx>)
   PSVECAdd(&pEsp->m_Ang_5C, &pEsp->m_Ang_plus_68, &pEsp->m_Ang_5C);
   if ( cEsp::ColorUpdate(pEsp) )
   {
-    m_Life_max_B8 = pEsp->m_Life_max_B8;
-    if ( !m_Life_max_B8 || m_Life_max_B8 > pEsp->m_Life_time_BA )
+    Life_max = pEsp->m_Life_max_B8;
+    if ( !Life_max || Life_max > pEsp->m_Life_time_BA )
     {
       ++pEsp->m_Life_time_BA;
       if ( cEsp::AnmMove(pEsp) )
@@ -134,10 +137,10 @@ LABEL_30:
           }
           pEsp->m_Free.Dist = v7;
           Esp06GetPathPos(pEsp);
-          v8 = pEsp->m_Free.StopFrameRnd == 0;
+          flag = pEsp->m_Free.StopFrameRnd == 0;
           pEsp->m_Free.StopCnt = pEsp->m_Free.StopFrame;
-          if ( !v8 )
-            pEsp->m_Free.StopFrame += Rnd() % (__int16)pEsp->m_Free.StopFrameRnd;
+          if ( !flag )
+            pEsp->m_Free.StopFrame += Rnd() % (int16_t)pEsp->m_Free.StopFrameRnd;
           goto LABEL_30;
         }
         if ( (Flg & 2) != 0 )
@@ -163,7 +166,7 @@ LABEL_11:
 // 1.1.0 FO: 0x001E9ED0 | RVA: 0x001EAAD0 | VA: 0x005EAAD0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl esp06_Move00(cEsp06 *pEsp)
+void esp06_Move00(cEsp06 *pEsp)
 {
   esp06_CommonMove(pEsp);
   pEsp->m_Rno0_18 = 1;
@@ -175,7 +178,7 @@ void __cdecl esp06_Move00(cEsp06 *pEsp)
 // 1.1.0 FO: 0x001E9EF0 | RVA: 0x001EAAF0 | VA: 0x005EAAF0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl esp06_Move01(cEsp06 *pEsp)
+void esp06_Move01(cEsp06 *pEsp)
 {
   esp06_CommonMove(pEsp);
 }
@@ -185,8 +188,9 @@ void __cdecl esp06_Move01(cEsp06 *pEsp)
 // FO: 0x001E9DD0 | RVA: 0x001EA9D0 | VA: 0x005EA9D0 | address: VERIFIED
 // 1.1.0 FO: 0x001E9F00 | RVA: 0x001EAB00 | VA: 0x005EAB00 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEsp06::move(cEsp06 *this)
+void cEsp06::move(cEsp06 *this)
 {
   Esp06MoveTbl_675[this->m_Rno0_18](this);
 }
@@ -196,27 +200,28 @@ void __thiscall cEsp06::move(cEsp06 *this)
 // FO: 0x001E9DF0 | RVA: 0x001EA9F0 | VA: 0x005EA9F0 | address: VERIFIED
 // 1.1.0 FO: 0x001E9F20 | RVA: 0x001EAB20 | VA: 0x005EAB20 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-BOOL __thiscall cEsp06::SetFreeWork(cEsp06 *this, cEspSeqTbl *pSeq, uint32_t *pRand_seed)
+BOOL cEsp06::SetFreeWork(cEsp06 *this, cEspSeqTbl *pSeq, uint32_t *pRand_seed)
 {
-  BOOL result; // eax
-  float *v5; // ebx
-  float y; // ecx
-  float x; // eax
-  float z; // edx
-  double v9; // st7
-  float v10; // ecx
-  float v11; // eax
-  float v12; // edx
-  double Length; // st7
-  double v14; // st7
-  float v15; // [esp+20h] [ebp-44h]
-  float v16; // [esp+20h] [ebp-44h]
-  float v17; // [esp+20h] [ebp-44h]
-  Vec src; // [esp+24h] [ebp-40h] BYREF
-  float m[3][4]; // [esp+30h] [ebp-34h] BYREF
+  BOOL result;
+  float *v5;
+  float y;
+  float x;
+  float z;
+  double v9;
+  float Vec0_y;
+  float Vec0_x;
+  float Vec0_z;
+  double Length;
+  double v14;
+  float v15;
+  float v16;
+  float v17;
+  Vec src;
+  float m[3][4];
 
-  this->m_Free.Owner = (unsigned __int8)pSeq->Work8[0];
+  this->m_Free.Owner = (uint8_t)pSeq->Work8[0];
   this->m_Free.PathId = pSeq->Work8[1];
   this->m_Free.Flg = pSeq->Work8[2];
   this->m_Free.PathSpeed = (float)pSeq->Work32[0];
@@ -264,13 +269,13 @@ LABEL_6:
   v9 = 0.0;
   if ( 0.0 != pSeq->Vec0_D8.x || 0.0 != pSeq->Vec0_D8.y || 0.0 != pSeq->Vec0_D8.z )
   {
-    v10 = pSeq->Vec0_D8.y;
-    v11 = pSeq->Vec0_D8.x;
-    v12 = pSeq->Vec0_D8.z;
+    Vec0_y = pSeq->Vec0_D8.y;
+    Vec0_x = pSeq->Vec0_D8.x;
+    Vec0_z = pSeq->Vec0_D8.z;
     this->m_Free.Flg |= 0x80u;
-    src.x = v11;
-    src.y = v10;
-    src.z = v12;
+    src.x = Vec0_x;
+    src.y = Vec0_y;
+    src.z = Vec0_z;
     PSVECScale(&src, &src, 0.1);
     src.x = src.x + 1.0;
     src.y = src.y + 1.0;
@@ -286,11 +291,11 @@ LABEL_6:
     v14 = v17;
     if ( v17 > 1.0 )
     {
-      v17 = v14 - (double)(unsigned int)(__int64)v14;
+      v17 = v14 - (double)(uint32_t)(int64_t)v14;
       v14 = v17;
     }
     if ( v14 < 0.0 )
-      v17 = v14 + (double)(unsigned int)(__int64)-v14 + 1.0;
+      v17 = v14 + (double)(uint32_t)(int64_t)-v14 + 1.0;
     Length = PathGetLength(this->m_Free.pPath) * v17;
     goto LABEL_25;
   }
@@ -309,18 +314,18 @@ LABEL_25:
 // 1.1.0 FO: 0x001EA3D0 | RVA: 0x001EAFD0 | VA: 0x005EAFD0 | code: same
 // address taken by: EffSetId
 //======================================================================
-cEsp *__cdecl Esp06_Create()
+cEsp *Esp06_Create()
 {
-  cEsp *v0; // eax
-  cEsp *v1; // esi
+  cEsp *esp;
+  cEsp *esp2;
 
-  v0 = cEsp::operator_new();
-  v1 = v0;
-  if ( !v0 )
+  esp = cEsp::operator_new();
+  esp2 = esp;
+  if ( !esp )
     return 0;
-  cEsp::cEsp(v0);
-  v1->__vftable = &cEsp06::`vftable';
-  return v1;
+  cEsp::cEsp(esp);
+  esp2->__vftable = &cEsp06::`vftable';
+  return esp2;
 }
 
 //======================================================================
@@ -329,8 +334,9 @@ cEsp *__cdecl Esp06_Create()
 // 1.1.0 FO: 0x001EA410 | RVA: 0x001EB010 | VA: 0x005EB010 | code: same
 // GameCube name: cEsp06::~cEsp06
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEsp06 *__thiscall cEsp06::cEsp06_dtor(cEsp06 *this, char a2)
+cEsp06 *cEsp06::cEsp06_dtor(cEsp06 *this, char a2)
 {
   cEsp::cEsp_dtor_0(this);
   if ( (a2 & 1) != 0 )
@@ -343,8 +349,9 @@ cEsp06 *__thiscall cEsp06::cEsp06_dtor(cEsp06 *this, char a2)
 // FO: 0x001EA310 | RVA: 0x001EAF10 | VA: 0x005EAF10 | address: VERIFIED
 // 1.1.0 FO: 0x001EA440 | RVA: 0x001EB040 | VA: 0x005EB040 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-ESP06_WK *__thiscall cEsp06::GetpFreeWork(cEsp06 *this)
+ESP06_WK *cEsp06::GetpFreeWork(cEsp06 *this)
 {
   return &this->m_Free;
 }
@@ -360,6 +367,4 @@ void dynInit_flt_857F88_plusPi_6FCFB0()
 {
   flt_857F88 = flt_802590 + 3.141592741012573;
 }
-// 802590: using guessed type float flt_802590;
-// 857F88: using guessed type float flt_857F88;
 

@@ -15,12 +15,13 @@ float flt_8570D0; // weak | EXE VA 0x00C53850 (1.1.0: 0x00C570D0) VERIFIED
 // FO: 0x001AED80 | RVA: 0x001AF980 | VA: 0x005AF980 | address: VERIFIED
 // 1.1.0 FO: 0x001AEEB0 | RVA: 0x001AFAB0 | VA: 0x005AFAB0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEmBox *__thiscall cEmBox::cEmBox_0(cEmBox *this)
+cEmBox *cEmBox::cEmBox_0(cEmBox *this)
 {
   cModel::cModel(this);
   this->m_DmgInfo_328.m_Dist_mb_0 = 0.0;
-  *(_WORD *)&this->m_DmgInfo_328.m_Flag_4 = 0;
+  *(uint16_t *)&this->m_DmgInfo_328.m_Flag_4 = 0;
   this->kindid_12E = 0;
   this->be_flag_4 = UNIT_BE_FLAG_ALIVE|UNIT_BE_FLAG_MOVE;
   this->__vftable = &cEmBox::`vftable';
@@ -33,8 +34,9 @@ cEmBox *__thiscall cEmBox::cEmBox_0(cEmBox *this)
 // 1.1.0 FO: 0x001AEEF0 | RVA: 0x001AFAF0 | VA: 0x005AFAF0 | code: same
 // GameCube name: cEmBox::~cEmBox
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEmBox::cEmBox_dtor_0(cEmBox *this)
+void cEmBox::cEmBox_dtor_0(cEmBox *this)
 {
   this->be_flag_4 &= 0xFFFFF9FE;
   this->__vftable = (cEm_vtbl *)&cUnit::`vftable';
@@ -46,8 +48,9 @@ void __thiscall cEmBox::cEmBox_dtor_0(cEmBox *this)
 // 1.1.0 FO: 0x001AEF10 | RVA: 0x001AFB10 | VA: 0x005AFB10 | code: same
 // GameCube name: cEmBox::~cEmBox
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEmBox *__thiscall cEmBox::cEmBox_dtor(cEmBox *this, int a2)
+cEmBox *cEmBox::cEmBox_dtor(cEmBox *this, int a2)
 {
   this->be_flag_4 &= 0xFFFFF9FE;
   this->__vftable = (cEm_vtbl *)&cUnit::`vftable';
@@ -60,9 +63,9 @@ cEmBox *__thiscall cEmBox::cEmBox_dtor(cEmBox *this, int a2)
 // 1.1.0 FO: 0x001C1D70 | RVA: 0x001C2970 | VA: 0x005C2970 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl emBox_R0_Init(cEmBox *pEm)
+void emBox_R0_Init(cEmBox *pEm)
 {
-  *(_DWORD *)&pEm->r_no_0_FC = 1;
+  *(uint32_t *)&pEm->r_no_0_FC = 1;
 }
 
 //======================================================================
@@ -71,7 +74,7 @@ void __cdecl emBox_R0_Init(cEmBox *pEm)
 // 1.1.0 FO: 0x001C1D90 | RVA: 0x001C2990 | VA: 0x005C2990 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl emBox_R0_Move(cEmBox *pEm)
+void emBox_R0_Move(cEmBox *pEm)
 {
   EmBox_R1_move_tbl[pEm->r_no_1_FD](pEm);
 }
@@ -82,7 +85,7 @@ void __cdecl emBox_R0_Move(cEmBox *pEm)
 // 1.1.0 FO: 0x001C1DC0 | RVA: 0x001C29C0 | VA: 0x005C29C0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl emBox_R1_Set(cEmBox *pEm)
+void emBox_R1_Set(cEmBox *pEm)
 {
   if ( !pEm->r_no_2_FE )
   {
@@ -102,9 +105,9 @@ void __cdecl emBox_R1_Set(cEmBox *pEm)
 // 1.1.0 FO: 0x001C1E40 | RVA: 0x001C2A40 | VA: 0x005C2A40 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl emBox_R1_Break(cEmBox *pEm)
+void emBox_R1_Break(cEmBox *pEm)
 {
-  uint16_t *EtcFlgPtr; // eax
+  uint16_t *EtcFlgPtr;
 
   if ( !pEm->r_no_2_FE )
   {
@@ -126,17 +129,18 @@ void __cdecl emBox_R1_Break(cEmBox *pEm)
 // FO: 0x001C1DA0 | RVA: 0x001C29A0 | VA: 0x005C29A0 | address: VERIFIED
 // 1.1.0 FO: 0x001C1ED0 | RVA: 0x001C2AD0 | VA: 0x005C2AD0 | code: same
 // called by: SetBox
+// call: void __usercall emBoxYarareInit(cEmBox *pEm@<esi>)
 //======================================================================
-void __usercall emBoxYarareInit(cEmBox *pEm@<esi>)
+void emBoxYarareInit(cEmBox *pEm)
 {
-  float height; // [esp+10h] [ebp-14h]
-  float extent; // [esp+14h] [ebp-10h]
-  float extenta; // [esp+14h] [ebp-10h]
-  float v4; // [esp+20h] [ebp-4h]
-  float w; // [esp+20h] [ebp-4h]
-  float v6; // [esp+20h] [ebp-4h]
-  float v7; // [esp+20h] [ebp-4h]
-  float v8; // [esp+20h] [ebp-4h]
+  float height;
+  float extent;
+  float extenta;
+  float v4;
+  float w;
+  float v6;
+  float Size_y;
+  float v8;
 
   v4 = pEm->Size_z_624 * 0.5 + 50.0;
   extent = v4;
@@ -144,8 +148,8 @@ void __usercall emBoxYarareInit(cEmBox *pEm@<esi>)
   YarareInitCube(pEm, 0.0, 0.0, 0.0, w, pEm->Size_y_620, extent, 0, 1u);
   v6 = pEm->Size_z_624 * 0.5 * 0.800000011920929;
   extenta = v6;
-  v7 = 0.800000011920929 * pEm->Size_y_620;
-  height = v7;
+  Size_y = 0.800000011920929 * pEm->Size_y_620;
+  height = Size_y;
   v8 = 0.5 * (pEm->Size_x_61C * 0.5);
   YarareAddCube(pEm, pEm->YarareTbl_414, 0.0, 0.0, 0.0, v8, height, extenta, 0, 1u);
 }
@@ -155,11 +159,12 @@ void __usercall emBoxYarareInit(cEmBox *pEm@<esi>)
 // FO: 0x001C1EB0 | RVA: 0x001C2AB0 | VA: 0x005C2AB0 | address: VERIFIED
 // 1.1.0 FO: 0x001C1FE0 | RVA: 0x001C2BE0 | VA: 0x005C2BE0 | code: same
 // called by: Et01_init, Et02_init, Et11_init, Et1e_init, Et1f_init, Et2e_init, Et2f_init, R004Init
+// call: __thiscall
 //======================================================================
-void __thiscall cEmBox::setEff(cEmBox *this, uint8_t eff_id)
+void cEmBox::setEff(cEmBox *this, uint8_t eff_id)
 {
-  cModelData *Break_bin_640; // ecx
-  uint32_t Break_tpl_644; // eax
+  cModelData *Break_bin;
+  uint32_t Break_tpl;
 
   this->Eff_id_64C = eff_id;
   if ( this->hp_324 <= 0 )
@@ -171,12 +176,12 @@ void __thiscall cEmBox::setEff(cEmBox *this, uint8_t eff_id)
       else
         EstSet_0(0, 0xFFFFFFFF, &this->pos_94, &this->ang_A0, eff_id, 4u, ESP_CORE_FLAG_NO_SUSPEND, 0, this, 0);
     }
-    Break_bin_640 = (cModelData *)this->Break_bin_640;
-    if ( Break_bin_640 )
+    Break_bin = (cModelData *)this->Break_bin_640;
+    if ( Break_bin )
     {
-      Break_tpl_644 = this->Break_tpl_644;
-      if ( Break_tpl_644 )
-        SetEffModel(Break_bin_640, Break_tpl_644, &this->pos_94, &this->ang_A0);
+      Break_tpl = this->Break_tpl_644;
+      if ( Break_tpl )
+        SetEffModel(Break_bin, Break_tpl, &this->pos_94, &this->ang_A0);
     }
   }
 }
@@ -186,8 +191,9 @@ void __thiscall cEmBox::setEff(cEmBox *this, uint8_t eff_id)
 // FO: 0x001C1F80 | RVA: 0x001C2B80 | VA: 0x005C2B80 | address: VERIFIED
 // 1.1.0 FO: 0x001C20B0 | RVA: 0x001C2CB0 | VA: 0x005C2CB0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEmBox::setItem(
+void cEmBox::setItem(
         cEmBox *this,
         uint32_t item_id,
         uint32_t item_num,
@@ -206,20 +212,21 @@ void __thiscall cEmBox::setItem(
 // FO: 0x001C1FC0 | RVA: 0x001C2BC0 | VA: 0x005C2BC0 | address: VERIFIED
 // 1.1.0 FO: 0x001C20F0 | RVA: 0x001C2CF0 | VA: 0x005C2CF0 | code: same
 // called by: emBoxAction
+// call: bool __usercall checkNearOtherBarrel@<al>(cEm *pEm@<edi>)
 //======================================================================
-bool __usercall checkNearOtherBarrel@<al>(cEm *pEm@<edi>)
+bool checkNearOtherBarrel(cEm *pEm)
 {
-  uint32_t v1; // esi
-  cEm *pRet; // [esp+4h] [ebp-4h] BYREF
+  uint32_t no2;
+  cEm *pRet;
 
-  v1 = 0;
-  while ( !getRoomEtc(v1, ETC_WOODBOX_BARREL, (void **)&pRet, 0)
-       && !getRoomEtc(v1, ETC_WOODBOX_BARREL2, (void **)&pRet, 0)
+  no2 = 0;
+  while ( !getRoomEtc(no2, ETC_WOODBOX_BARREL, (void **)&pRet, 0)
+       && !getRoomEtc(no2, ETC_WOODBOX_BARREL2, (void **)&pRet, 0)
        || pEm == pRet
        || pRet->hp_324 <= 0
        || PSVECSquareDistance(&pEm->pos_94, &pRet->pos_94) >= 2250000.0 )
   {
-    if ( ++v1 >= 0x40 )
+    if ( ++no2 >= 0x40 )
       return 0;
   }
   return 1;
@@ -231,11 +238,11 @@ bool __usercall checkNearOtherBarrel@<al>(cEm *pEm@<edi>)
 // 1.1.0 FO: 0x001C2190 | RVA: 0x001C2D90 | VA: 0x005C2D90 | code: changed
 // address taken by: emBoxActEvtCk
 //======================================================================
-void __cdecl emBoxAction(cEmBox *ptr)
+void emBoxAction(cEmBox *ptr)
 {
-  int v1; // edx
-  int v2; // eax
-  int v3; // ecx
+  int v1;
+  int v2;
+  int v3;
 
   if ( ptr->type_101 == 3 || ptr->type_101 == 5 )
   {
@@ -271,8 +278,9 @@ void __cdecl emBoxAction(cEmBox *ptr)
 // FO: 0x001C21C0 | RVA: 0x001C2DC0 | VA: 0x005C2DC0 | address: VERIFIED
 // 1.1.0 FO: 0x001C22F0 | RVA: 0x001C2EF0 | VA: 0x005C2EF0 | code: same
 // called by: nobody found
+// call: void __usercall emBoxSetItem(cEmBox *pEm@<eax>)
 //======================================================================
-void __usercall emBoxSetItem(cEmBox *pEm@<eax>)
+void emBoxSetItem(cEmBox *pEm)
 {
   if ( pEm->Item_id_62C != 0xFFFFFFFF )
     SceAtCreateItemAt(&pEm->pos_94, pEm->Item_id_62C, pEm->Item_num_630, 0xFF, 0xFFFFFFFF, 0, 0xFFFF);
@@ -283,8 +291,9 @@ void __usercall emBoxSetItem(cEmBox *pEm@<eax>)
 // FO: 0x001C2200 | RVA: 0x001C2E00 | VA: 0x005C2E00 | address: VERIFIED
 // 1.1.0 FO: 0x001C2330 | RVA: 0x001C2F30 | VA: 0x005C2F30 | code: same
 // called by: Et2e_init, Et2f_init
+// call: __thiscall
 //======================================================================
-void __thiscall cEmBox::setBreakModel(cEmBox *this, uint32_t bin, uint32_t tpl)
+void cEmBox::setBreakModel(cEmBox *this, uint32_t bin, uint32_t tpl)
 {
   this->Break_bin_640 = bin;
   this->Break_tpl_644 = tpl;
@@ -295,28 +304,29 @@ void __thiscall cEmBox::setBreakModel(cEmBox *this, uint32_t bin, uint32_t tpl)
 // FO: 0x001C2220 | RVA: 0x001C2E20 | VA: 0x005C2E20 | address: VERIFIED
 // 1.1.0 FO: 0x001C2350 | RVA: 0x001C2F50 | VA: 0x005C2F50 | code: same
 // called by: cEmBox::move
+// call: void __usercall emBoxActEvtCk(cEmBox *pEm@<esi>)
 //======================================================================
-void __usercall emBoxActEvtCk(cEmBox *pEm@<esi>)
+void emBoxActEvtCk(cEmBox *pEm)
 {
-  double v1; // st7
-  double v2; // st7
-  double v3; // st7
-  float x; // edx
-  float z; // ecx
-  float v6; // edx
-  WORD curRoomId_4FAC; // ax
-  float v8; // [esp+Ch] [ebp-5Ch]
-  float v9; // [esp+Ch] [ebp-5Ch]
-  Vec dst; // [esp+10h] [ebp-58h] BYREF
-  Vec pos1; // [esp+1Ch] [ebp-4Ch] BYREF
-  Vec pos0; // [esp+28h] [ebp-40h] BYREF
-  float inv[3][4]; // [esp+34h] [ebp-34h] BYREF
+  double v1;
+  double v2;
+  double v3;
+  float x;
+  float z;
+  float pos_z;
+  WORD curRoomId;
+  float mukuRet;
+  float v9;
+  Vec dst;
+  Vec pos1;
+  Vec pos0;
+  float inv[3][4];
 
   if ( pEm->hp_324 > 0 )
   {
-    v8 = Muku(&pPL->pos_94, &pEm->pos_94, pPL->ang_A0.y, 3.1415927);
-    v1 = v8;
-    if ( v8 < 0.0 )
+    mukuRet = Muku(&pPL->pos_94, &pEm->pos_94, pPL->ang_A0.y, 3.1415927);
+    v1 = mukuRet;
+    if ( mukuRet < 0.0 )
     {
       v9 = -v1;
       v1 = v9;
@@ -338,17 +348,17 @@ void __usercall emBoxActEvtCk(cEmBox *pEm@<esi>)
           pos0.x = x;
           pos1.x = pPL->pos_94.x;
           pos1.y = pPL->pos_94.y;
-          v6 = pPL->pos_94.z;
+          pos_z = pPL->pos_94.z;
           pos0.y = pos0.y + 200.0;
           pos1.y = pos0.y;
-          pos1.z = v6;
+          pos1.z = pos_z;
           if ( !cSatMgr::hitCheck(&EatMgr, &pos0, &pos1, 0, 0, (SAT_TYPE)0, 0) )
           {
-            curRoomId_4FAC = pG->curRoomId_4FAC;
-            if ( curRoomId_4FAC == 0x100
-              || curRoomId_4FAC == 0x101
-              || curRoomId_4FAC == 0x103
-              || curRoomId_4FAC == 0x106 )
+            curRoomId = pG->curRoomId_4FAC;
+            if ( curRoomId == ROOM_R100
+              || curRoomId == ROOM_R101
+              || curRoomId == ROOM_R103
+              || curRoomId == ROOM_R106 )
             {
               cActionButton::set(
                 &ActBtn,
@@ -373,18 +383,19 @@ void __usercall emBoxActEvtCk(cEmBox *pEm@<esi>)
 // FO: 0x001C24D0 | RVA: 0x001C30D0 | VA: 0x005C30D0 | address: VERIFIED
 // 1.1.0 FO: 0x001C2600 | RVA: 0x001C3200 | VA: 0x005C3200 | code: same
 // called by: nobody found
+// call: void __usercall emBoxSatClear(cEmBox *pEm@<ecx>)
 //======================================================================
-void __usercall emBoxSatClear(cEmBox *pEm@<ecx>)
+void emBoxSatClear(cEmBox *pEm)
 {
-  cSat *pSat_638; // eax
-  cSat *pEat_63C; // eax
+  cSat *pSat;
+  cSat *pEat;
 
-  pSat_638 = pEm->pSat_638;
-  if ( pSat_638 )
-    pSat_638->m_Flag_2A &= ~4u;
-  pEat_63C = pEm->pEat_63C;
-  if ( pEat_63C )
-    pEat_63C->m_Flag_2A &= ~4u;
+  pSat = pEm->pSat_638;
+  if ( pSat )
+    pSat->m_Flag_2A &= ~4u;
+  pEat = pEm->pEat_63C;
+  if ( pEat )
+    pEat->m_Flag_2A &= ~4u;
 }
 
 //======================================================================
@@ -393,149 +404,149 @@ void __usercall emBoxSatClear(cEmBox *pEm@<ecx>)
 // 1.1.0 FO: 0x001C2630 | RVA: 0x001C3230 | VA: 0x005C3230 | code: same
 // called by: Et01_init, Et02_init, Et11_init, Et1e_init, Et1f_init, Et2e_init, Et2f_init, R004Init
 //======================================================================
-cEmBox *__cdecl SetBox(uint32_t bin, uint32_t tpl, Vec *pPos, Vec *pAng, uint8_t type, uint8_t etc_no)
+cEmBox *SetBox(uint32_t bin, uint32_t tpl, Vec *pPos, Vec *pAng, uint8_t type, uint8_t etc_no)
 {
-  cEmBox *v6; // esi
-  double v8; // st7
-  double v9; // st6
-  double v10; // st7
-  cAtariInfo *p_atari_2B4; // ecx
-  __int16 v12; // ax
-  uint16_t *EtcFlgPtr; // eax
-  float v14; // [esp+0h] [ebp-54h]
-  float oxa; // [esp+0h] [ebp-54h]
-  float ox; // [esp+8h] [ebp-4Ch]
-  float oza; // [esp+8h] [ebp-4Ch]
-  float ozb; // [esp+8h] [ebp-4Ch]
-  float ra; // [esp+14h] [ebp-40h]
-  float a3; // [esp+1Ch] [ebp-38h]
-  float y; // [esp+20h] [ebp-34h]
-  float z; // [esp+24h] [ebp-30h]
-  Vec a4; // [esp+38h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+44h] [ebp-10h] BYREF
+  cEmBox *emBox;
+  double v8;
+  double v9;
+  double v10;
+  cAtariInfo *p_atari;
+  int16_t v12;
+  uint16_t *EtcFlgPtr;
+  float ox2;
+  float oxa;
+  float ox;
+  float oza;
+  float ozb;
+  float ra;
+  float a3;
+  float y;
+  float z;
+  Vec vec2;
+  Vec vec3;
 
-  v6 = (cEmBox *)cManager_cEm_::create(&EmMgr, 0x53u);
-  if ( !v6 )
+  emBox = (cEmBox *)cManager_cEm_::create(&EmMgr, 0x53u);
+  if ( !emBox )
     return 0;
   if ( pPos )
-    v6->pos_94 = *pPos;
+    emBox->pos_94 = *pPos;
   if ( pAng )
-    v6->ang_A0 = *pAng;
-  if ( !cModel::modelInit(v6, (cModelData *)bin, tpl) )
+    emBox->ang_A0 = *pAng;
+  if ( !cModel::modelInit(emBox, (cModelData *)bin, tpl) )
   {
     cLog::err_nullsubver(0, 0, "SetBox() failed.");
-    cEmMgr::destroy(&EmMgr, v6);
+    cEmMgr::destroy(&EmMgr, emBox);
     return 0;
   }
-  v6->type_101 = type;
+  emBox->type_101 = type;
   switch ( type )
   {
-    case 3u:
-    case 5u:
-      EtcSetAddAmb(v6, ETC_AMB_BARREL);
+    case 3:
+    case 5:
+      EtcSetAddAmb(emBox, ETC_AMB_BARREL);
       break;
-    case 4u:
-      EtcSetAddAmb(v6, ETC_AMB_NEST);
+    case 4:
+      EtcSetAddAmb(emBox, ETC_AMB_NEST);
       break;
-    case 6u:
-    case 7u:
-      EtcSetAddAmb(v6, ETC_AMB_TUBO);
+    case 6:
+    case 7:
+      EtcSetAddAmb(emBox, ETC_AMB_TUBO);
       break;
     default:
-      EtcSetAddAmb(v6, ETC_AMB_BOX);
+      EtcSetAddAmb(emBox, ETC_AMB_BOX);
       break;
   }
   v8 = 300.0;
-  v6->Eff_id_64C = 0xFF;
-  switch ( v6->type_101 )
+  emBox->Eff_id_64C = 0xFF;
+  switch ( emBox->type_101 )
   {
-    case 1u:
-      cEm::setTarget(v6, 0, 0.0, 300.0, 0.0);
-      v6->Size_x_61C = 450.0;
-      v6->Size_y_620 = 600.0;
-      v6->Size_z_624 = 1000.0;
+    case 1:
+      cEm::setTarget(emBox, 0, 0.0, 300.0, 0.0);
+      emBox->Size_x_61C = 450.0;
+      emBox->Size_y_620 = 600.0;
+      emBox->Size_z_624 = 1000.0;
       v8 = 300.0;
       v9 = 0.0;
       break;
-    case 2u:
+    case 2:
       z = 0.0;
       v10 = 0.0;
       y = 300.0;
       goto LABEL_17;
-    case 3u:
-      cEm::setTarget(v6, 0, 0.0, 800.0, 0.0);
-      v6->Size_x_61C = 660.0;
-      v6->Size_y_620 = 1250.0;
-      v6->Size_z_624 = 660.0;
+    case 3:
+      cEm::setTarget(emBox, 0, 0.0, 800.0, 0.0);
+      emBox->Size_x_61C = 660.0;
+      emBox->Size_y_620 = 1250.0;
+      emBox->Size_z_624 = 660.0;
       v8 = 300.0;
       v9 = 0.0;
       break;
-    case 4u:
+    case 4:
       v10 = 0.0;
       z = 0.0;
       y = 0.0;
 LABEL_17:
       a3 = v10;
-      cEm::setTarget(v6, 0, a3, y, z);
-      v6->Size_x_61C = 200.0;
-      v6->Size_y_620 = 350.0;
-      v6->Size_z_624 = 550.0;
+      cEm::setTarget(emBox, 0, a3, y, z);
+      emBox->Size_x_61C = 200.0;
+      emBox->Size_y_620 = 350.0;
+      emBox->Size_z_624 = 550.0;
       v8 = 300.0;
       v9 = 0.0;
       break;
-    case 5u:
-      cEm::setTarget(v6, 0, 0.0, 300.0, 0.0);
-      v6->Size_x_61C = 1200.0;
-      v6->Size_y_620 = 650.0;
-      v6->Size_z_624 = 600.0;
+    case 5:
+      cEm::setTarget(emBox, 0, 0.0, 300.0, 0.0);
+      emBox->Size_x_61C = 1200.0;
+      emBox->Size_y_620 = 650.0;
+      emBox->Size_z_624 = 600.0;
       v8 = 300.0;
       v9 = 0.0;
       break;
-    case 6u:
-      cEm::setTarget(v6, 0, 0.0, 250.0, 0.0);
-      v6->Size_x_61C = 250.0;
-      v6->Size_y_620 = 500.0;
-      v6->Size_z_624 = 250.0;
+    case 6:
+      cEm::setTarget(emBox, 0, 0.0, 250.0, 0.0);
+      emBox->Size_x_61C = 250.0;
+      emBox->Size_y_620 = 500.0;
+      emBox->Size_z_624 = 250.0;
       v8 = 300.0;
       v9 = 0.0;
       break;
-    case 7u:
-      cEm::setTarget(v6, 0, 0.0, 1000.0, 0.0);
-      v6->target_offset1_3F8.x = 0.0;
-      v6->target_parts1_404 = 0;
-      v6->target_offset1_3F8.y = 600.0;
-      v6->target_offset1_3F8.z = 0.0;
-      v6->Size_x_61C = 550.0;
-      v6->Size_y_620 = 1450.0;
-      v6->Size_z_624 = 550.0;
+    case 7:
+      cEm::setTarget(emBox, 0, 0.0, 1000.0, 0.0);
+      emBox->target_offset1_3F8.x = 0.0;
+      emBox->target_parts1_404 = 0;
+      emBox->target_offset1_3F8.y = 600.0;
+      emBox->target_offset1_3F8.z = 0.0;
+      emBox->Size_x_61C = 550.0;
+      emBox->Size_y_620 = 1450.0;
+      emBox->Size_z_624 = 550.0;
       v9 = 0.0;
       v8 = 300.0;
       break;
     default:
-      v6->target_parts0_394 = 0;
-      v6->target_offset0_388.x = 0.0;
-      v6->target_parts1_404 = 0;
-      v6->target_offset0_388.y = 150.0;
-      v6->target_offset0_388.z = 0.0;
-      v6->target_offset1_3F8.x = 0.0;
-      v6->target_offset1_3F8.z = 0.0;
+      emBox->target_parts0_394 = 0;
+      emBox->target_offset0_388.x = 0.0;
+      emBox->target_parts1_404 = 0;
+      emBox->target_offset0_388.y = 150.0;
+      emBox->target_offset0_388.z = 0.0;
+      emBox->target_offset1_3F8.x = 0.0;
+      emBox->target_offset1_3F8.z = 0.0;
       v9 = 0.0;
-      v6->target_offset1_3F8.y = 150.0;
-      v6->Size_x_61C = 200.0;
-      v6->Size_y_620 = 350.0;
-      v6->Size_z_624 = 550.0;
+      emBox->target_offset1_3F8.y = 150.0;
+      emBox->Size_x_61C = 200.0;
+      emBox->Size_y_620 = 350.0;
+      emBox->Size_z_624 = 550.0;
       break;
   }
-  v6->pSat_638 = 0;
-  v6->pEat_63C = 0;
-  v6->type_101 = type;
-  p_atari_2B4 = &v6->atari_2B4;
+  emBox->pSat_638 = 0;
+  emBox->pEat_63C = 0;
+  emBox->type_101 = type;
+  p_atari = &emBox->atari_2B4;
   if ( type == 3 )
   {
     ozb = v9;
     oxa = v9;
-    cAtariInfo::init0(p_atari_2B4, oxa, 750.0, ozb, 350.0, 350.0, 350.0, 750.0, 1, 0x2000u, 0xAu);
-    cAtariInfo::setPriority(&v6->atari_2B4, PRI_LV3);
+    cAtariInfo::init0(p_atari, oxa, 750.0, ozb, 350.0, 350.0, 350.0, 750.0, 1, 0x2000u, 0xAu);
+    cAtariInfo::setPriority(&emBox->atari_2B4, PRI_LV3);
     v12 = 0xFEFF;
   }
   else
@@ -544,51 +555,51 @@ LABEL_17:
     {
       ra = v8;
       oza = v9;
-      v14 = v9;
-      cAtariInfo::init0(p_atari_2B4, v14, 750.0, oza, ra, ra, ra, 750.0, 1, 0x2000u, 0xAu);
-      cAtariInfo::setPriority(&v6->atari_2B4, PRI_LV3);
-      v6->atari_2B4.m_flag_1A &= ~0x100u;
+      ox2 = v9;
+      cAtariInfo::init0(p_atari, ox2, 750.0, oza, ra, ra, ra, 750.0, 1, 0x2000u, 0xAu);
+      cAtariInfo::setPriority(&emBox->atari_2B4, PRI_LV3);
+      emBox->atari_2B4.m_flag_1A &= ~0x100u;
       goto LABEL_32;
     }
     ox = v9;
-    cAtariInfo::init0(p_atari_2B4, ox, ox, ox, 700.0, 400.0, 500.0, 500.0, 0, 2u, 0);
-    cAtariInfo::setPriority(&v6->atari_2B4, PRI_LV3);
+    cAtariInfo::init0(p_atari, ox, ox, ox, 700.0, 400.0, 500.0, 500.0, 0, 2u, 0);
+    cAtariInfo::setPriority(&emBox->atari_2B4, PRI_LV3);
     v12 = 0xFCFF;
   }
-  v6->atari_2B4.m_flag_1A &= v12;
+  emBox->atari_2B4.m_flag_1A &= v12;
 LABEL_32:
-  emBoxYarareInit(v6);
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 1000.0;
-  a5.y = 1000.0;
-  a5.z = 0.0;
-  *(_DWORD *)&v6->hp_324 = 0x3E803E8;
-  cLightInfo::init2(&v6->LightInfo_164, 0, 1, &a4, &a5, 0x10u);
-  cEm::setStatus(v6, EM_STATUS_LOCKOFF);
-  cEm::setStatus(v6, EM_STATUS_ASHLEY_NO_HELP);
-  v6->be_flag_4 &= 0xFEFFFFEF;
-  v6->Be_flg_408 = 0;
-  v6->Break_bin_640 = 0;
-  v6->Break_tpl_644 = 0;
-  v6->Item_id_62C = 0xFFFFFFFF;
-  v6->Item_num_630 = 0;
-  v6->Etc_no_64D = etc_no;
+  emBoxYarareInit(emBox);
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 1000.0;
+  vec3.y = 1000.0;
+  vec3.z = 0.0;
+  *(uint32_t *)&emBox->hp_324 = 0x3E803E8;
+  cLightInfo::init2(&emBox->LightInfo_164, 0, 1, &vec2, &vec3, 0x10u);
+  cEm::setStatus(emBox, EM_STATUS_LOCKOFF);
+  cEm::setStatus(emBox, EM_STATUS_ASHLEY_NO_HELP);
+  emBox->be_flag_4 &= 0xFEFFFFEF;
+  emBox->Be_flg_408 = 0;
+  emBox->Break_bin_640 = 0;
+  emBox->Break_tpl_644 = 0;
+  emBox->Item_id_62C = 0xFFFFFFFF;
+  emBox->Item_num_630 = 0;
+  emBox->Etc_no_64D = etc_no;
   EtcFlgPtr = GetEtcFlgPtr(etc_no, pG->curRoomId_4FAC);
-  if ( EtcFlgPtr && (*(_BYTE *)EtcFlgPtr & 1) != 0 )
-    v6->hp_324 = 0;
-  if ( v6->hp_324 > 0 )
+  if ( EtcFlgPtr && (*(uint8_t *)EtcFlgPtr & 1) != 0 )
+    emBox->hp_324 = 0;
+  if ( emBox->hp_324 > 0 )
   {
-    *(_DWORD *)&v6->r_no_0_FC = 1;
-    cEm::setStatus(v6, EM_STATUS_ACTIVE);
+    *(uint32_t *)&emBox->r_no_0_FC = 1;
+    cEm::setStatus(emBox, EM_STATUS_ACTIVE);
   }
   else
   {
-    *(_DWORD *)&v6->r_no_0_FC = 0x101;
-    cEm::clearStatus(v6, EM_STATUS_ACTIVE);
+    *(uint32_t *)&emBox->r_no_0_FC = 0x101;
+    cEm::clearStatus(emBox, EM_STATUS_ACTIVE);
   }
-  return v6;
+  return emBox;
 }
 
 //======================================================================
@@ -596,25 +607,26 @@ LABEL_32:
 // FO: 0x001C2CA0 | RVA: 0x001C38A0 | VA: 0x005C38A0 | address: VERIFIED
 // 1.1.0 FO: 0x001C2DD0 | RVA: 0x001C39D0 | VA: 0x005C39D0 | code: same
 // called by: cEmBox::setBreak, emBoxDmCk
+// call: void __usercall emBoxSetBreak(cEmBox *pEm@<esi>, int type@<ecx>)
 //======================================================================
-void __usercall emBoxSetBreak(cEmBox *pEm@<esi>, int type@<ecx>)
+void emBoxSetBreak(cEmBox *pEm, int type)
 {
-  int Eff_id_64C; // eax
-  int v3; // ecx
-  int v4; // ecx
-  cModelData *Break_bin_640; // ecx
-  uint32_t Break_tpl_644; // eax
-  Vec *p_pos_94; // edi
-  cSat *pSat_638; // eax
-  cSat *pEat_63C; // eax
-  uint16_t v10; // [esp-14h] [ebp-1Ch]
-  Vec *v11; // [esp-10h] [ebp-18h]
-  cEmBox *v12; // [esp-4h] [ebp-Ch]
+  int Eff_id;
+  int v3;
+  int v4;
+  cModelData *Break_bin;
+  uint32_t Break_tpl;
+  Vec *p_pos;
+  cSat *pSat;
+  cSat *pEat;
+  uint16_t call_no;
+  Vec *p_pos2;
+  cEmBox *emBox;
 
   pEm->be_flag_4 &= ~2u;
   pEm->hp_324 = 0;
-  Eff_id_64C = pEm->Eff_id_64C;
-  if ( (_BYTE)Eff_id_64C != 0xFF )
+  Eff_id = pEm->Eff_id_64C;
+  if ( (uint8_t)Eff_id != 0xFF )
   {
     if ( pEm->type_101 == 4 )
     {
@@ -623,7 +635,7 @@ void __usercall emBoxSetBreak(cEmBox *pEm@<esi>, int type@<ecx>)
         0xFFFFFFFF,
         &pEm->pos_94,
         &pEm->ang_A0,
-        (unsigned __int8)Eff_id_64C,
+        (uint8_t)Eff_id,
         0,
         ESP_CORE_FLAG_NO_SUSPEND,
         0,
@@ -643,7 +655,7 @@ void __usercall emBoxSetBreak(cEmBox *pEm@<esi>, int type@<ecx>)
             0xFFFFFFFF,
             &pEm->pos_94,
             &pEm->ang_A0,
-            (unsigned __int8)Eff_id_64C,
+            (uint8_t)Eff_id,
             7u,
             ESP_CORE_FLAG_NO_SUSPEND,
             0,
@@ -659,7 +671,7 @@ void __usercall emBoxSetBreak(cEmBox *pEm@<esi>, int type@<ecx>)
             0xFFFFFFFF,
             &pEm->pos_94,
             &pEm->ang_A0,
-            (unsigned __int8)Eff_id_64C,
+            (uint8_t)Eff_id,
             5u,
             ESP_CORE_FLAG_NO_SUSPEND,
             0,
@@ -676,7 +688,7 @@ void __usercall emBoxSetBreak(cEmBox *pEm@<esi>, int type@<ecx>)
           0xFFFFFFFF,
           &pEm->pos_94,
           &pEm->ang_A0,
-          (unsigned __int8)Eff_id_64C,
+          (uint8_t)Eff_id,
           6u,
           ESP_CORE_FLAG_NO_SUSPEND,
           0,
@@ -698,7 +710,7 @@ void __usercall emBoxSetBreak(cEmBox *pEm@<esi>, int type@<ecx>)
           0xFFFFFFFF,
           &pEm->pos_94,
           &pEm->ang_A0,
-          (unsigned __int8)Eff_id_64C,
+          (uint8_t)Eff_id,
           2u,
           ESP_CORE_FLAG_NO_SUSPEND,
           0,
@@ -714,7 +726,7 @@ void __usercall emBoxSetBreak(cEmBox *pEm@<esi>, int type@<ecx>)
           0xFFFFFFFF,
           &pEm->pos_94,
           &pEm->ang_A0,
-          (unsigned __int8)Eff_id_64C,
+          (uint8_t)Eff_id,
           0,
           ESP_CORE_FLAG_NO_SUSPEND,
           0,
@@ -742,7 +754,7 @@ LABEL_14:
         0xFFFFFFFF,
         &pEm->pos_94,
         &pEm->ang_A0,
-        (unsigned __int8)Eff_id_64C,
+        (uint8_t)Eff_id,
         1u,
         ESP_CORE_FLAG_NO_SUSPEND,
         0,
@@ -753,52 +765,52 @@ LABEL_14:
     }
   }
 LABEL_27:
-  Break_bin_640 = (cModelData *)pEm->Break_bin_640;
-  if ( Break_bin_640 )
+  Break_bin = (cModelData *)pEm->Break_bin_640;
+  if ( Break_bin )
   {
-    Break_tpl_644 = pEm->Break_tpl_644;
-    if ( Break_tpl_644 )
-      SetEffModel(Break_bin_640, Break_tpl_644, &pEm->pos_94, &pEm->ang_A0);
+    Break_tpl = pEm->Break_tpl_644;
+    if ( Break_tpl )
+      SetEffModel(Break_bin, Break_tpl, &pEm->pos_94, &pEm->ang_A0);
   }
   switch ( pEm->type_101 )
   {
-    case 3u:
-    case 5u:
-      v12 = pEm;
-      p_pos_94 = &pEm->pos_94;
-      v11 = &pEm->pos_94;
-      v10 = 0x3C;
+    case 3:
+    case 5:
+      emBox = pEm;
+      p_pos = &pEm->pos_94;
+      p_pos2 = &pEm->pos_94;
+      call_no = 0x3C;
       goto LABEL_36;
-    case 4u:
-      p_pos_94 = &pEm->pos_94;
+    case 4:
+      p_pos = &pEm->pos_94;
       SndCall(6u, 0x34u, &pEm->pos_94, 0, 0, pEm);
       break;
-    case 6u:
-      p_pos_94 = &pEm->pos_94;
+    case 6:
+      p_pos = &pEm->pos_94;
       SndCall(6u, 0x5Au, &pEm->pos_94, 0, 0, pEm);
       break;
-    case 7u:
-      p_pos_94 = &pEm->pos_94;
+    case 7:
+      p_pos = &pEm->pos_94;
       SndCall(6u, 0x57u, &pEm->pos_94, 0, 0, pEm);
       break;
     default:
-      v12 = pEm;
-      p_pos_94 = &pEm->pos_94;
-      v11 = &pEm->pos_94;
-      v10 = 0x1A;
+      emBox = pEm;
+      p_pos = &pEm->pos_94;
+      p_pos2 = &pEm->pos_94;
+      call_no = 0x1A;
 LABEL_36:
-      SndCall(1u, v10, v11, 0, 0, v12);
+      SndCall(1u, call_no, p_pos2, 0, 0, emBox);
       break;
   }
-  pSat_638 = pEm->pSat_638;
-  if ( pSat_638 )
-    pSat_638->m_Flag_2A &= ~4u;
-  pEat_63C = pEm->pEat_63C;
-  if ( pEat_63C )
-    pEat_63C->m_Flag_2A &= ~4u;
+  pSat = pEm->pSat_638;
+  if ( pSat )
+    pSat->m_Flag_2A &= ~4u;
+  pEat = pEm->pEat_63C;
+  if ( pEat )
+    pEat->m_Flag_2A &= ~4u;
   if ( pEm->Item_id_62C != 0xFFFFFFFF )
-    SceAtCreateItemAt(p_pos_94, pEm->Item_id_62C, pEm->Item_num_630, 0xFF, 0xFFFFFFFF, 0, 0xFFFF);
-  *(_DWORD *)&pEm->r_no_0_FC = 0x101;
+    SceAtCreateItemAt(p_pos, pEm->Item_id_62C, pEm->Item_num_630, 0xFF, 0xFFFFFFFF, 0, 0xFFFF);
+  *(uint32_t *)&pEm->r_no_0_FC = 0x101;
 }
 
 //======================================================================
@@ -806,8 +818,9 @@ LABEL_36:
 // FO: 0x001C3080 | RVA: 0x001C3C80 | VA: 0x005C3C80 | address: VERIFIED
 // 1.1.0 FO: 0x001C31B0 | RVA: 0x001C3DB0 | VA: 0x005C3DB0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEmBox::setBreak(cEmBox *this, Vec *pPos)
+void cEmBox::setBreak(cEmBox *this, Vec *pPos)
 {
   emBoxSetBreak(this, 0);
 }
@@ -817,102 +830,103 @@ void __thiscall cEmBox::setBreak(cEmBox *this, Vec *pPos)
 // FO: 0x001C30A0 | RVA: 0x001C3CA0 | VA: 0x005C3CA0 | address: VERIFIED
 // 1.1.0 FO: 0x001C31D0 | RVA: 0x001C3DD0 | VA: 0x005C3DD0 | code: same
 // called by: cEmBox::move
+// call: void __usercall emBoxDmCk(cEmBox *pEm@<ecx>)
 //======================================================================
-void __usercall emBoxDmCk(cEmBox *pEm@<ecx>)
+void emBoxDmCk(cEmBox *pEm)
 {
-  uint8_t m_Wep_6; // al
-  int v3; // ecx
-  int v4; // ecx
-  uint8_t Eff_id_64C; // al
-  Vec pFrom; // [esp+4h] [ebp-10h] BYREF
+  uint8_t Wep;
+  int dm_val;
+  int type2;
+  uint8_t Eff_id;
+  Vec pFrom;
 
   if ( pEm->hp_324 <= 0 )
   {
 LABEL_4:
     if ( pEm->m_DmgInfo_328.m_Flag_4 )
     {
-      m_Wep_6 = pEm->m_DmgInfo_328.m_Wep_6;
+      Wep = pEm->m_DmgInfo_328.m_Wep_6;
       pEm->m_DmgInfo_328.m_Flag_4 = 0;
-      if ( m_Wep_6 != 0x14
-        && m_Wep_6 != 0x16
-        && m_Wep_6 != 0x17
-        && m_Wep_6 != 0x2A
-        && m_Wep_6 != 0xE
-        && m_Wep_6 != 0x19
-        && m_Wep_6 != 0x1F
-        && m_Wep_6 != 0x20 )
+      if ( Wep != 0x14
+        && Wep != 0x16
+        && Wep != 0x17
+        && Wep != 0x2A
+        && Wep != 0xE
+        && Wep != 0x19
+        && Wep != 0x1F
+        && Wep != 0x20 )
       {
-        switch ( m_Wep_6 )
+        switch ( Wep )
         {
-          case 0xBu:
-          case 0xCu:
-          case 0x1Bu:
-          case 0x1Du:
-          case 0x27u:
+          case 0xB:
+          case 0xC:
+          case 0x1B:
+          case 0x1D:
+          case 0x27:
             pEm->m_DmgInfo_328.m_Timer_5 = 0;
             break;
           default:
             break;
         }
-        switch ( m_Wep_6 )
+        switch ( Wep )
         {
-          case 5u:
-          case 6u:
-          case 0xDu:
-          case 0xFu:
-          case 0x12u:
-          case 0x13u:
-          case 0x29u:
-          case 0x2Cu:
-          case 0x2Du:
-            v3 = 0x270F;
+          case 5:
+          case 6:
+          case 0xD:
+          case 0xF:
+          case 0x12:
+          case 0x13:
+          case 0x29:
+          case 0x2C:
+          case 0x2D:
+            dm_val = 0x270F;
             break;
-          case 7u:
-          case 8u:
-          case 0x21u:
-            v3 = 0x270F;
+          case 7:
+          case 8:
+          case 0x21:
+            dm_val = 0x270F;
             if ( pEm->l_pl_378 > 36000000.0 )
               goto LABEL_17;
             break;
           default:
 LABEL_17:
-            v3 = 0x3E8;
+            dm_val = 0x3E8;
             break;
         }
-        LifeDownSet(pEm, v3, 0);
+        LifeDownSet(pEm, dm_val, 0);
         if ( pEm->hp_324 <= 0 )
         {
           switch ( pEm->m_DmgInfo_328.m_Wep_6 )
           {
-            case 5u:
-            case 6u:
-            case 0xDu:
-            case 0xEu:
-            case 0xFu:
-            case 0x12u:
-            case 0x13u:
-            case 0x29u:
-            case 0x2Cu:
-            case 0x2Du:
-              v4 = 2;
+            case 5:
+            case 6:
+            case 0xD:
+            case 0xE:
+            case 0xF:
+            case 0x12:
+            case 0x13:
+            case 0x29:
+            case 0x2C:
+            case 0x2D:
+              type2 = 2;
               break;
-            case 7u:
-            case 8u:
-            case 0x21u:
+            case 7:
+            case 8:
+            case 0x21:
               if ( pEm->m_DmgInfo_328.m_Dist_mb_14 > 36000000.0 )
                 goto LABEL_24;
-              v4 = 1;
+              type2 = 1;
               break;
             default:
 LABEL_24:
-              v4 = 0;
+              type2 = 0;
               break;
           }
-          emBoxSetBreak(pEm, v4);
+          emBoxSetBreak(pEm, type2);
         }
-        Eff_id_64C = pEm->Eff_id_64C;
-        if ( Eff_id_64C != 0xFF && pEm->type_101 != 4 )
-          EmDmBloodSet2(pEm, Eff_id_64C, 3u, 0, ESP_CORE_FLAG_NONE, 0);
+        Eff_id = pEm->Eff_id_64C;
+        if ( Eff_id != 0xFF && pEm->type_101 != 4 )
+          EmDmBloodSet2(pEm, Eff_id, 3u, 0, ESP_CORE_FLAG_NONE, 0);
       }
     }
   }
@@ -937,16 +951,17 @@ LABEL_24:
 // FO: 0x001C3380 | RVA: 0x001C3F80 | VA: 0x005C3F80 | address: VERIFIED
 // 1.1.0 FO: 0x001C34B0 | RVA: 0x001C40B0 | VA: 0x005C40B0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEmBox::move(cEmBox *this)
+void cEmBox::move(cEmBox *this)
 {
-  int r_no_0_FC; // eax
+  int r_no_0;
 
   emBoxDmCk(this);
-  r_no_0_FC = this->r_no_0_FC;
+  r_no_0 = this->r_no_0_FC;
   this->be_flag_4 &= ~0x4000u;
-  EmBox_R0_move_tbl[r_no_0_FC](this);
-  if ( pG->curRoomId_4FAC == 0x227 )
+  EmBox_R0_move_tbl[r_no_0](this);
+  if ( pG->curRoomId_4FAC == ROOM_R227 )
     EmAtCheck(this);
   cAtariInfo::move(&this->atari_2B4);
   emBoxActEvtCk(this);
@@ -963,6 +978,4 @@ void dynInit_flt_8570D0_plusPi_6FCCF0()
 {
   flt_8570D0 = flt_8014D0 + 3.141592741012573;
 }
-// 8014D0: using guessed type float flt_8014D0;
-// 8570D0: using guessed type float flt_8570D0;
 

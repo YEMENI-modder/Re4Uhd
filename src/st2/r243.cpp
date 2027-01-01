@@ -19,8 +19,9 @@ float flt_E7D990; // weak | EXE VA 0x0127A110 (1.1.0: 0x0127D990) VERIFIED
 // FO: 0x005C21B0 | RVA: 0x005C2DB0 | VA: 0x009C2DB0 | address: VERIFIED
 // 1.1.0 FO: 0x005C35D0 | RVA: 0x005C41D0 | VA: 0x009C41D0 | code: same
 // called by: nobody found
+// call: void __usercall r243_openShelf_main_mb(bool openedFlag@<cl>, int a2@<eax>)
 //======================================================================
-void __usercall r243_openShelf_main_mb(bool openedFlag@<cl>, int a2@<eax>)
+void r243_openShelf_main_mb(bool openedFlag, int a2)
 {
   if ( a2 )
   {
@@ -39,7 +40,7 @@ void __usercall r243_openShelf_main_mb(bool openedFlag@<cl>, int a2@<eax>)
 // 1.1.0 FO: 0x005C3620 | RVA: 0x005C4220 | VA: 0x009C4220 | code: same
 // address taken by: R243Init
 //======================================================================
-void __cdecl r243_openShelf_mb(int a1)
+void r243_openShelf_mb(int a1)
 {
   if ( a1 )
   {
@@ -58,7 +59,7 @@ void __cdecl r243_openShelf_mb(int a1)
 // 1.1.0 FO: 0x005C3670 | RVA: 0x005C4270 | VA: 0x009C4270 | code: same
 // address taken by: R243Init
 //======================================================================
-void __cdecl r243_openedShelf_mb(int a1)
+void r243_openedShelf_mb(int a1)
 {
   if ( a1 )
   {
@@ -77,44 +78,44 @@ void __cdecl r243_openedShelf_mb(int a1)
 // 1.1.0 FO: 0x005C36C0 | RVA: 0x005C42C0 | VA: 0x009C42C0 | code: same
 // address taken by: r243_initCargoElv_mb
 //======================================================================
-void __cdecl r243_checkBox0Fall_mb()
+void r243_checkBox0Fall_mb()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  R243_WORK_mb *v1; // ecx
-  cEmRack *v2; // edx
-  float y; // [esp+0h] [ebp-8h]
-  float v4; // [esp+4h] [ebp-4h]
+  ROOM_SAVE_DATA *RoomSavePtr;
+  R243_WORK_mb *r243Work;
+  cEmRack *emRackPtr;
+  float y;
+  float v4;
 
   SceSleep(1u);
   while ( SceAtCheckHitModel(0xEu, g_R243_work->emRackPtr_68[0]) )
     SceSleep(1u);
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x40000000u;
-  v1 = g_R243_work;
+  r243Work = g_R243_work;
   for ( g_R243_work->emRackPtr_68[0]->childParts_F4->ang_A0.x = g_R243_work->emRackPtr_68[0]->childParts_F4->ang_A0.x
                                                               - 0.03490658476948738;
-        v1->emRackPtr_68[0]->childParts_F4->ang_A0.x >= -0.52359879;
+        r243Work->emRackPtr_68[0]->childParts_F4->ang_A0.x >= -0.52359879;
         g_R243_work->emRackPtr_68[0]->childParts_F4->ang_A0.x = g_R243_work->emRackPtr_68[0]->childParts_F4->ang_A0.x
                                                               - 0.03490658476948738 )
   {
     SceSleep(1u);
-    v1 = g_R243_work;
+    r243Work = g_R243_work;
   }
-  y = v1->emRackPtr_68[0]->pos_94.y;
+  y = r243Work->emRackPtr_68[0]->pos_94.y;
   v4 = 0.0;
   while ( 1 )
   {
-    if ( v1->emRackPtr_68[0]->childParts_F4->ang_A0.x > -1.570796370506287 )
-      v1->emRackPtr_68[0]->childParts_F4->ang_A0.x = v1->emRackPtr_68[0]->childParts_F4->ang_A0.x - 0.03490658476948738;
-    v1->emRackPtr_68[0]->pos_94.y = v1->emRackPtr_68[0]->pos_94.y - v4;
-    v2 = v1->emRackPtr_68[0];
+    if ( r243Work->emRackPtr_68[0]->childParts_F4->ang_A0.x > -1.570796370506287 )
+      r243Work->emRackPtr_68[0]->childParts_F4->ang_A0.x = r243Work->emRackPtr_68[0]->childParts_F4->ang_A0.x - 0.03490658476948738;
+    r243Work->emRackPtr_68[0]->pos_94.y = r243Work->emRackPtr_68[0]->pos_94.y - v4;
+    emRackPtr = r243Work->emRackPtr_68[0];
     v4 = v4 + 20.0;
-    if ( y - v2->pos_94.y > 10000.0 )
+    if ( y - emRackPtr->pos_94.y > 10000.0 )
       break;
     SceSleep(1u);
-    v1 = g_R243_work;
+    r243Work = g_R243_work;
   }
-  cEmRack::setBreak(v2, &v2->pos_94);
+  cEmRack::setBreak(emRackPtr, &emRackPtr->pos_94);
 }
 
 //======================================================================
@@ -123,44 +124,44 @@ void __cdecl r243_checkBox0Fall_mb()
 // 1.1.0 FO: 0x005C38C0 | RVA: 0x005C44C0 | VA: 0x009C44C0 | code: same
 // address taken by: r243_initCargoElv_mb
 //======================================================================
-void __cdecl r243_checkBox1Fall_mb()
+void r243_checkBox1Fall_mb()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  R243_WORK_mb *v1; // ecx
-  cEmRack *v2; // edx
-  float y; // [esp+0h] [ebp-8h]
-  float v4; // [esp+4h] [ebp-4h]
+  ROOM_SAVE_DATA *RoomSavePtr;
+  R243_WORK_mb *r243Work;
+  cEmRack *emRackPtr;
+  float y;
+  float v4;
 
   SceSleep(1u);
   while ( SceAtCheckHitModel(0xEu, g_R243_work->emRackPtr_68[1]) )
     SceSleep(1u);
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x20000000u;
-  v1 = g_R243_work;
+  r243Work = g_R243_work;
   for ( g_R243_work->emRackPtr_68[1]->childParts_F4->ang_A0.z = g_R243_work->emRackPtr_68[1]->childParts_F4->ang_A0.z
                                                               + 0.03490658476948738;
-        v1->emRackPtr_68[1]->childParts_F4->ang_A0.z <= 0.52359879;
+        r243Work->emRackPtr_68[1]->childParts_F4->ang_A0.z <= 0.52359879;
         g_R243_work->emRackPtr_68[1]->childParts_F4->ang_A0.z = g_R243_work->emRackPtr_68[1]->childParts_F4->ang_A0.z
                                                               + 0.03490658476948738 )
   {
     SceSleep(1u);
-    v1 = g_R243_work;
+    r243Work = g_R243_work;
   }
-  y = v1->emRackPtr_68[1]->pos_94.y;
+  y = r243Work->emRackPtr_68[1]->pos_94.y;
   v4 = 0.0;
   while ( 1 )
   {
-    if ( v1->emRackPtr_68[1]->childParts_F4->ang_A0.z < 1.570796370506287 )
-      v1->emRackPtr_68[1]->childParts_F4->ang_A0.z = v1->emRackPtr_68[1]->childParts_F4->ang_A0.z + 0.03490658476948738;
-    v1->emRackPtr_68[1]->pos_94.y = v1->emRackPtr_68[1]->pos_94.y - v4;
-    v2 = v1->emRackPtr_68[1];
+    if ( r243Work->emRackPtr_68[1]->childParts_F4->ang_A0.z < 1.570796370506287 )
+      r243Work->emRackPtr_68[1]->childParts_F4->ang_A0.z = r243Work->emRackPtr_68[1]->childParts_F4->ang_A0.z + 0.03490658476948738;
+    r243Work->emRackPtr_68[1]->pos_94.y = r243Work->emRackPtr_68[1]->pos_94.y - v4;
+    emRackPtr = r243Work->emRackPtr_68[1];
     v4 = v4 + 20.0;
-    if ( y - v2->pos_94.y > 10000.0 )
+    if ( y - emRackPtr->pos_94.y > 10000.0 )
       break;
     SceSleep(1u);
-    v1 = g_R243_work;
+    r243Work = g_R243_work;
   }
-  cEmRack::setBreak(v2, &v2->pos_94);
+  cEmRack::setBreak(emRackPtr, &emRackPtr->pos_94);
 }
 
 //======================================================================
@@ -171,25 +172,25 @@ void __cdecl r243_checkBox1Fall_mb()
 //======================================================================
 int r243_initEmFall_mb()
 {
-  R243_WORK_mb *v0; // ecx
+  R243_WORK_mb *r243Work;
 
-  v0 = g_R243_work;
+  r243Work = g_R243_work;
   g_R243_work->emFall_8C[0] = 0;
-  v0->emFall_8C[1] = 0;
-  v0->emFall_8C[2] = 0;
-  v0->emFall_8C[3] = 0;
-  v0->emFall_8C[4] = 0;
-  v0->emFall_8C[5] = 0;
-  v0->emFall_8C[6] = 0;
-  v0->emFall_8C[7] = 0;
-  v0->emFall_8C[8] = 0;
-  v0->emFall_8C[9] = 0;
-  v0->emFall_8C[0xA] = 0;
-  v0->emFall_8C[0xB] = 0;
-  v0->emFall_8C[0xC] = 0;
-  v0->emFall_8C[0xD] = 0;
-  v0->emFall_8C[0xE] = 0;
-  v0->emFall_8C[0xF] = 0;
+  r243Work->emFall_8C[1] = 0;
+  r243Work->emFall_8C[2] = 0;
+  r243Work->emFall_8C[3] = 0;
+  r243Work->emFall_8C[4] = 0;
+  r243Work->emFall_8C[5] = 0;
+  r243Work->emFall_8C[6] = 0;
+  r243Work->emFall_8C[7] = 0;
+  r243Work->emFall_8C[8] = 0;
+  r243Work->emFall_8C[9] = 0;
+  r243Work->emFall_8C[0xA] = 0;
+  r243Work->emFall_8C[0xB] = 0;
+  r243Work->emFall_8C[0xC] = 0;
+  r243Work->emFall_8C[0xD] = 0;
+  r243Work->emFall_8C[0xE] = 0;
+  r243Work->emFall_8C[0xF] = 0;
   return 0;
 }
 
@@ -198,26 +199,27 @@ int r243_initEmFall_mb()
 // FO: 0x005C2730 | RVA: 0x005C3330 | VA: 0x009C3330 | address: VERIFIED
 // 1.1.0 FO: 0x005C3B50 | RVA: 0x005C4750 | VA: 0x009C4750 | code: same
 // called by: r243_setEmOnElv2_mb
+// call: void __usercall r243_setEmFall_mb(cEm *a1@<esi>)
 //======================================================================
-void __usercall r243_setEmFall_mb(cEm *a1@<esi>)
+void r243_setEmFall_mb(cEm *em)
 {
-  int v1; // eax
-  cEm **i; // ecx
-  __int16 v3[6]; // [esp+0h] [ebp-Ch] BYREF
+  int v1;
+  cEm **i;
+  int16_t v3[6];
 
-  if ( a1 )
+  if ( em )
   {
     cEmWrap::cEmWrap((cEmWrap *)v3);
-    cEmWrap::setPtr_0((cEmWrap *)v3, a1, 1);
+    cEmWrap::setPtr_0((cEmWrap *)v3, em, 1);
     if ( cEmWrap::isAlive((cEmWrap *)v3) )
     {
       v1 = 0;
       for ( i = g_R243_work->emFall_8C; *i; ++i )
       {
-        if ( (unsigned int)++v1 >= 0x10 )
+        if ( (uint32_t)++v1 >= 0x10 )
           return;
       }
-      g_R243_work->emFall_8C[v1] = a1;
+      g_R243_work->emFall_8C[v1] = em;
     }
   }
 }
@@ -228,10 +230,10 @@ void __usercall r243_setEmFall_mb(cEm *a1@<esi>)
 // 1.1.0 FO: 0x005C3BC0 | RVA: 0x005C47C0 | VA: 0x009C47C0 | code: same
 // address taken by: r243_setEmOnElv1_mb
 //======================================================================
-void __cdecl __noreturn r243_checkEmFall_mb()
+void r243_checkEmFall_mb()
 {
-  unsigned int i; // esi
-  __int16 v1[6]; // [esp+4h] [ebp-Ch] BYREF
+  uint32_t i;
+  int16_t v1[6];
 
   while ( 1 )
   {
@@ -256,15 +258,16 @@ void __cdecl __noreturn r243_checkEmFall_mb()
 // FO: 0x005C2890 | RVA: 0x005C3490 | VA: 0x009C3490 | address: VERIFIED
 // 1.1.0 FO: 0x005C3CB0 | RVA: 0x005C48B0 | VA: 0x009C48B0 | code: same
 // called by: nobody found
+// call: char __usercall r243_resetEmOnElv2_mb@<al>(cEmWrap *a1@<esi>)
 //======================================================================
-char __usercall r243_resetEmOnElv2_mb@<al>(cEmWrap *a1@<esi>)
+char r243_resetEmOnElv2_mb(cEmWrap *emWrap)
 {
-  int v1; // eax
+  int v1;
 
-  LOBYTE(v1) = cEmWrap::ckResetEnable(a1);
+  LOBYTE(v1) = cEmWrap::ckResetEnable(emWrap);
   if ( !v1 )
     return 0;
-  cEmWrap::setReset_0(a1);
+  cEmWrap::setReset_0(emWrap);
   ++g_R243_work->unkCounter_88;
   SceSleep(0x1Eu);
   return 1;
@@ -277,35 +280,35 @@ char __usercall r243_resetEmOnElv2_mb@<al>(cEmWrap *a1@<esi>)
 // 1.1.0 FO: 0x005C3CF0 | RVA: 0x005C48F0 | VA: 0x009C48F0 | code: same
 // called by: call_r243_moveElv_mb_5C35B0, r243_initCargoElv_mb, r243_operateElv_mb
 //======================================================================
-R243_WORK_mb *__cdecl r243_moveElv_mb(float a1)
+R243_WORK_mb *r243_moveElv_mb(float a1)
 {
-  R243_WORK_mb *v1; // eax
-  R243_WORK_mb *result; // eax
-  cEmBox *v3; // ecx
-  double v4; // st7
-  cEmBox *v5; // ecx
-  cEmBox *v6; // ecx
-  float v7; // [esp+0h] [ebp-4h]
-  float v8; // [esp+0h] [ebp-4h]
+  R243_WORK_mb *r243Work;
+  R243_WORK_mb *result;
+  cEmBox *emBoxPtr;
+  double v4;
+  cEmBox *emBoxPtr2;
+  cEmBox *emBoxPtr3;
+  float v7;
+  float SmdObj_0xD6_posY;
 
-  v1 = g_R243_work;
+  r243Work = g_R243_work;
   v7 = g_R243_work->elevatorHeight_mb_58 + a1;
   g_R243_work->SmdObjPtr_0xE3_50->pos_94.y = v7;
-  v8 = a1 + v1->SmdObj_0xD6_posY_5C;
-  v1->SmdObjPtr_0xD6_54->pos_94.y = v8;
-  cSat::setMatrix(v1->satPtr_60, v1->SmdObjPtr_0xE3_50->mat_C);
+  SmdObj_0xD6_posY = a1 + r243Work->SmdObj_0xD6_posY_5C;
+  r243Work->SmdObjPtr_0xD6_54->pos_94.y = SmdObj_0xD6_posY;
+  cSat::setMatrix(r243Work->satPtr_60, r243Work->SmdObjPtr_0xE3_50->mat_C);
   cSat::setMatrix(g_R243_work->satPtr_64, g_R243_work->SmdObjPtr_0xE3_50->mat_C);
   result = g_R243_work;
-  v3 = g_R243_work->emBoxPtr_70[0];
+  emBoxPtr = g_R243_work->emBoxPtr_70[0];
   v4 = a1;
-  if ( v3 )
-    v3->pos_94.y = g_R243_work->emBox_posY_7C[0] + a1;
-  v5 = result->emBoxPtr_70[1];
-  if ( v5 )
-    v5->pos_94.y = result->emBox_posY_7C[1] + v4;
-  v6 = result->emBoxPtr_70[2];
-  if ( v6 )
-    v6->pos_94.y = v4 + result->emBox_posY_7C[2];
+  if ( emBoxPtr )
+    emBoxPtr->pos_94.y = g_R243_work->emBox_posY_7C[0] + a1;
+  emBoxPtr2 = result->emBoxPtr_70[1];
+  if ( emBoxPtr2 )
+    emBoxPtr2->pos_94.y = result->emBox_posY_7C[1] + v4;
+  emBoxPtr3 = result->emBoxPtr_70[2];
+  if ( emBoxPtr3 )
+    emBoxPtr3->pos_94.y = v4 + result->emBox_posY_7C[2];
   return result;
 }
 
@@ -316,7 +319,7 @@ R243_WORK_mb *__cdecl r243_moveElv_mb(float a1)
 // name: LIKELY (was unnamed in the original listing)
 // address taken by: r243_initCargoElv_mb
 //======================================================================
-void __cdecl call_r243_moveElv_mb_5C35B0()
+void call_r243_moveElv_mb_5C35B0()
 {
   SceSleep(1u);
   r243_moveElv_mb(15015.0);
@@ -329,47 +332,48 @@ void __cdecl call_r243_moveElv_mb_5C35B0()
 // FO: 0x005C29F0 | RVA: 0x005C35F0 | VA: 0x009C35F0 | address: VERIFIED
 // 1.1.0 FO: 0x005C3E10 | RVA: 0x005C4A10 | VA: 0x009C4A10 | code: same
 // address taken by: r243_initGondola_mb
+// call: void __usercall r243_execGondola_mb(int a1@<esi>, int a2)
 //======================================================================
-void __usercall r243_execGondola_mb(int a1@<esi>, int a2)
+void r243_execGondola_mb(int a1, int a2)
 {
-  cSceObj *p_sceObj_CC; // ecx
-  cPlayer *v3; // ecx
-  unsigned int v4; // eax
-  cModel **models_8; // edx
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  unsigned int v7; // eax
-  cModel **v8; // ecx
-  Vec newAng; // [esp+0h] [ebp-10h] BYREF
+  cSceObj *p_sceObj;
+  cPlayer *player;
+  uint32_t v4;
+  cModel **models;
+  ROOM_SAVE_DATA *RoomSavePtr;
+  uint32_t v7;
+  cModel **models2;
+  Vec newAng;
 
   SceEventStart(0);
-  p_sceObj_CC = &g_R243_work->sceObj_CC;
+  p_sceObj = &g_R243_work->sceObj_CC;
   if ( a2 )
   {
-    cSceObj::setReverse(p_sceObj_CC, 1);
+    cSceObj::setReverse(p_sceObj, 1);
     CameraControl::CutCall(&CamCtrl, 4);
   }
   else
   {
-    cSceObj::setReverse(p_sceObj_CC, 0);
+    cSceObj::setReverse(p_sceObj, 0);
     CameraControl::CutCall(&CamCtrl, 3);
   }
-  v3 = pPL;
+  player = pPL;
   if ( pPL )
   {
     v4 = 0;
-    models_8 = g_R243_work->sceObj_CC.models_8;
-    while ( *models_8 )
+    models = g_R243_work->sceObj_CC.models_8;
+    while ( *models )
     {
       ++v4;
-      ++models_8;
+      ++models;
       if ( v4 >= 4 )
         goto LABEL_10;
     }
     g_R243_work->sceObj_CC.models_8[v4] = pPL;
-    v3 = pPL;
+    player = pPL;
   }
 LABEL_10:
-  ((void (__thiscall *)(cPlayer *, int, int))v3->setNoSuspend)(v3, 1, a1);
+  ((void (__thiscall *)(cPlayer *, int, int))player->setNoSuspend)(player, 1, a1);
   newAng.x = 0.0;
   newAng.y = -1.5700001;
   newAng.z = 0.0;
@@ -386,11 +390,11 @@ LABEL_10:
   if ( pPL )
   {
     v7 = 0;
-    v8 = g_R243_work->sceObj_CC.models_8;
-    while ( *v8 != pPL )
+    models2 = g_R243_work->sceObj_CC.models_8;
+    while ( *models2 != pPL )
     {
       ++v7;
-      ++v8;
+      ++models2;
       if ( v7 >= 4 )
         goto LABEL_18;
     }
@@ -408,20 +412,20 @@ LABEL_18:
 // 1.1.0 FO: 0x005C4020 | RVA: 0x005C4C20 | VA: 0x009C4C20 | code: same
 // address taken by: R243Init
 //======================================================================
-void __cdecl r243_execEvent00_mb()
+void r243_execEvent00_mb()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  cObjScr *ObjPtr; // eax
-  cObjScr *v2; // eax
-  char *v3; // eax
-  cObjScr *v4; // eax
-  cObjScr *v5; // eax
-  Event *v6; // [esp+8h] [ebp-2Ch] BYREF
-  Event *ppEvt; // [esp+Ch] [ebp-28h] BYREF
-  GXColor e_col; // [esp+10h] [ebp-24h]
-  GXColor v9; // [esp+14h] [ebp-20h]
-  Vec pos; // [esp+18h] [ebp-1Ch] BYREF
-  Vec ang; // [esp+24h] [ebp-10h] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  char *nameChangeRet;
+  cObjScr *scrObj2;
+  cObjScr *scrObj3;
+  Event *event;
+  Event *ppEvt;
+  GXColor e_col;
+  GXColor v9;
+  Vec pos;
+  Vec ang;
 
   e_col = (GXColor)0xFF000000;
   v9 = 0;
@@ -436,9 +440,9 @@ void __cdecl r243_execEvent00_mb()
   ObjPtr = SmdGetObjPtr(0x9A);
   if ( ObjPtr )
     ObjPtr->be_flag_4 &= ~2u;
-  v2 = SmdGetObjPtr(0x9B);
-  if ( v2 )
-    v2->be_flag_4 &= ~2u;
+  scrObj = SmdGetObjPtr(0x9B);
+  if ( scrObj )
+    scrObj->be_flag_4 &= ~2u;
   if ( cDataUnit::waitLoadOk(g_R243_work->dataUnitPtr_r227s00_0) )
   {
     EventMgr::SetEvt(&EvtMgr, (EvdHead *)g_R243_work->dataUnitPtr_r227s00_0->m_addr_10, &ppEvt);
@@ -457,11 +461,11 @@ void __cdecl r243_execEvent00_mb()
     cDataUnit::setCommand(g_R243_work->dataUnitPtr_r227s00_0, CMND_DEL_DATA, 0, 0);
     if ( !dword_E7D980 && cDataUnit::waitLoadOk(g_R243_work->dataUnitPtr_r227s01_4) )
     {
-      v3 = EventMgr::NameChange(&EvtMgr, "evd/r227s01.evd");
-      __GXLoadImagePack(((unsigned __int8)((v3[4] == 0x73) + 0xD) << 0x18) + 0x227010, 0);
+      nameChangeRet = EventMgr::NameChange(&EvtMgr, "evd/r227s01.evd");
+      __GXLoadImagePack(((uint8_t)((nameChangeRet[4] == 0x73) + 0xD) << 0x18) + 0x227010, 0);
       cDataUnit::setCommand(g_R243_work->dataUnitPtr_r227s01_4, CMND_MRAM_LOAD, 0, 1u);
-      if ( EventMgr::SetEvt(&EvtMgr, (EvdHead *)g_R243_work->dataUnitPtr_r227s01_4->m_addr_10, &v6) )
-        v6->StatusFlag_44 |= 0x800u;
+      if ( EventMgr::SetEvt(&EvtMgr, (EvdHead *)g_R243_work->dataUnitPtr_r227s01_4->m_addr_10, &event) )
+        event->StatusFlag_44 |= 0x800u;
       while ( EventMgr::IsAliveEvt(&EvtMgr, EvtMgr.NowExeEvtName_1C, 0, AliveEvtTypeNormal) )
         SceSleep(1u);
       v9 = (GXColor)0xFF000000;
@@ -469,12 +473,12 @@ void __cdecl r243_execEvent00_mb()
       FadeSet(FADE_NO_SCENARIO, 0, 0xFF000000, 0, 0, 0);
     }
   }
-  v4 = SmdGetObjPtr(0x9A);
-  if ( v4 )
-    v4->be_flag_4 |= 2u;
-  v5 = SmdGetObjPtr(0x9B);
-  if ( v5 )
-    v5->be_flag_4 |= 2u;
+  scrObj2 = SmdGetObjPtr(0x9A);
+  if ( scrObj2 )
+    scrObj2->be_flag_4 |= 2u;
+  scrObj3 = SmdGetObjPtr(0x9B);
+  if ( scrObj3 )
+    scrObj3->be_flag_4 |= 2u;
   pG->Flags_SYSTEM_0_54 &= ~SYS_SCREEN_STOP;
   GXCommandQueue_EnqueueCmd(0xD227010);
   GXCommandQueue_EnqueueCmd(0xE227010);
@@ -494,7 +498,6 @@ void __cdecl r243_execEvent00_mb()
   MovDemoSet(0);
   SceAtExecRoomJump(0x51Fu, &pos, &ang, 0, 2);
 }
-// E7D980: using guessed type int dword_E7D980;
 
 //======================================================================
 // Evt_R227S00_Func_R243
@@ -502,30 +505,30 @@ void __cdecl r243_execEvent00_mb()
 // 1.1.0 FO: 0x005C4420 | RVA: 0x005C5020 | VA: 0x009C5020 | code: same
 // address taken by: R243Init
 //======================================================================
-void __cdecl Evt_R227S00_Func_R243(Event *pEvent)
+void Evt_R227S00_Func_R243(Event *pEvent)
 {
-  Event *v1; // esi
-  int NowCut_A0; // eax
-  int v3; // eax
-  uint32_t pAddr; // [esp+4h] [ebp-4h] BYREF
+  Event *event2;
+  int NowCut;
+  int NowCut2;
+  uint32_t pAddr;
 
-  v1 = pEvent;
+  event2 = pEvent;
   if ( pEvent->FuncType_F0 != 1 )
   {
     if ( pEvent->FuncType_F0 == 3 && (pEvent->StatusFlag_44 & 0x4000) == 0 )
       dword_E7D980 = 1;
     return;
   }
-  NowCut_A0 = pEvent->NowCut_A0;
-  if ( NowCut_A0 )
+  NowCut = pEvent->NowCut_A0;
+  if ( NowCut )
   {
-    if ( NowCut_A0 == 0xB )
+    if ( NowCut == 0xB )
     {
       pG->Flags_STOP_0_170 &= ~SPF_ACTBTN;
       if ( (pG->Flags_ROOM_0_174[0] & 0x80000000) != 0
-        || (pEvent = (Event *)LODWORD(v1->NowFrame_98), *(float *)&pEvent > 30.0) )
+        || (pEvent = (Event *)LODWORD(event2->NowFrame_98), *(float *)&pEvent > 30.0) )
       {
-        Event::CancelSet(v1);
+        Event::CancelSet(event2);
       }
     }
   }
@@ -534,12 +537,12 @@ void __cdecl Evt_R227S00_Func_R243(Event *pEvent)
     pEvent = (Event *)LODWORD(pEvent->NowFrame_98);
     if ( FixedFrame::operator==((float *)&pEvent, 0) )
     {
-      if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evm5100", 0, 0) )
+      if ( Event::GetMod(event2, (uint32_t *)&pEvent, "evm5100", 0, 0) )
         LOBYTE(pEvent[1].MaxCut_A4) = 0x20;
-      if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evmd900", 0, 0) )
+      if ( Event::GetMod(event2, (uint32_t *)&pEvent, "evmd900", 0, 0) )
         LOBYTE(pEvent[1].MaxCut_A4) = 0x10;
     }
-    pEvent = (Event *)LODWORD(v1->NowFrame_98);
+    pEvent = (Event *)LODWORD(event2->NowFrame_98);
     if ( *(float *)&pEvent >= 2.0 && !dword_E7D98C )
     {
       FadeSet_0(1, 0x14u, 0);
@@ -547,11 +550,11 @@ void __cdecl Evt_R227S00_Func_R243(Event *pEvent)
     }
     SmdSetTrans(0xA, 0);
   }
-  if ( v1->NowCut_A0 == 0xB )
+  if ( event2->NowCut_A0 == 0xB )
   {
-    pEvent = (Event *)LODWORD(v1->NowFrame_98);
+    pEvent = (Event *)LODWORD(event2->NowFrame_98);
     if ( FixedFrame::operator==((float *)&pEvent, 0)
-      && Event::GetMod(v1, &pAddr, "evm3300", 0, 0)
+      && Event::GetMod(event2, &pAddr, "evm3300", 0, 0)
       && EventMgr::GetBin(&EvtMgr, (uint32_t *)&pEvent, "event/model/evm3300/evm330a.tpl", 0) )
     {
       goto LABEL_27;
@@ -559,20 +562,20 @@ void __cdecl Evt_R227S00_Func_R243(Event *pEvent)
   }
   else
   {
-    pEvent = (Event *)LODWORD(v1->NowFrame_98);
+    pEvent = (Event *)LODWORD(event2->NowFrame_98);
     if ( FixedFrame::operator==((float *)&pEvent, 0)
-      && Event::GetMod(v1, &pAddr, "evm3300", 0, 0)
+      && Event::GetMod(event2, &pAddr, "evm3300", 0, 0)
       && EventMgr::GetBin(&EvtMgr, (uint32_t *)&pEvent, "event/model/evm3300/evm3300.tpl", 0) )
     {
 LABEL_27:
       cModelInfo::setTplAddr(*(cModelInfo **)(pAddr + 0x15C), (uint32_t)pEvent);
     }
   }
-  v3 = v1->NowCut_A0;
-  if ( v3 == 6 || v3 == 0xB )
+  NowCut2 = event2->NowCut_A0;
+  if ( NowCut2 == 6 || NowCut2 == 0xB )
   {
-    pEvent = (Event *)LODWORD(v1->NowFrame_98);
-    if ( FixedFrame::operator==((float *)&pEvent, 0) && Event::GetMod(v1, (uint32_t *)&pEvent, "pl0000", 0, 0) )
+    pEvent = (Event *)LODWORD(event2->NowFrame_98);
+    if ( FixedFrame::operator==((float *)&pEvent, 0) && Event::GetMod(event2, (uint32_t *)&pEvent, "pl0000", 0, 0) )
     {
       ModelInfoSetTrans((cModel *)pEvent, 2u, 0);
       ModelInfoSetTrans((cModel *)pEvent, 6u, 0);
@@ -580,16 +583,14 @@ LABEL_27:
   }
   else
   {
-    pEvent = (Event *)LODWORD(v1->NowFrame_98);
-    if ( FixedFrame::operator==((float *)&pEvent, 0) && Event::GetMod(v1, (uint32_t *)&pEvent, "pl0000", 0, 0) )
+    pEvent = (Event *)LODWORD(event2->NowFrame_98);
+    if ( FixedFrame::operator==((float *)&pEvent, 0) && Event::GetMod(event2, (uint32_t *)&pEvent, "pl0000", 0, 0) )
     {
       ModelInfoSetTrans((cModel *)pEvent, 2u, 1);
       ModelInfoSetTrans((cModel *)pEvent, 6u, 1);
     }
   }
 }
-// E7D980: using guessed type int dword_E7D980;
-// E7D98C: using guessed type int dword_E7D98C;
 
 //======================================================================
 // Evt_R227S01_Func_R243
@@ -597,23 +598,23 @@ LABEL_27:
 // 1.1.0 FO: 0x005C4770 | RVA: 0x005C5370 | VA: 0x009C5370 | code: same
 // address taken by: R243Init
 //======================================================================
-void __cdecl Evt_R227S01_Func_R243(Event *pEvent)
+void Evt_R227S01_Func_R243(Event *pEvent)
 {
-  uint32_t FuncType_F0; // eax
-  uint32_t v2; // eax
-  cSmdWork *WorkPtr; // esi
-  cObjScr *ObjPtr; // eax
-  int NowCut_A0; // eax
-  cObjScr *v6; // eax
-  uint32_t addr; // [esp+4h] [ebp-24h] BYREF
-  cModel *pMod; // [esp+8h] [ebp-20h] BYREF
-  Vec newPos; // [esp+Ch] [ebp-1Ch] BYREF
-  Vec newAng; // [esp+18h] [ebp-10h] BYREF
+  uint32_t FuncType;
+  uint32_t v2;
+  cSmdWork *WorkPtr;
+  cObjScr *ObjPtr;
+  int NowCut;
+  cObjScr *scrObj;
+  uint32_t addr;
+  cModel *pMod;
+  Vec newPos;
+  Vec newAng;
 
   newPos.x = 0.0;
-  FuncType_F0 = pEvent->FuncType_F0;
+  FuncType = pEvent->FuncType_F0;
   newPos.y = 0.0;
-  v2 = FuncType_F0 - 1;
+  v2 = FuncType - 1;
   newPos.z = 0.0;
   newAng.x = 0.0;
   newAng.y = 0.0;
@@ -639,10 +640,10 @@ void __cdecl Evt_R227S01_Func_R243(Event *pEvent)
   }
   else
   {
-    NowCut_A0 = pEvent->NowCut_A0;
-    if ( NowCut_A0 )
+    NowCut = pEvent->NowCut_A0;
+    if ( NowCut )
     {
-      if ( NowCut_A0 == 5 )
+      if ( NowCut == 5 )
       {
         pMod = (cModel *)LODWORD(pEvent->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pMod, 0) )
@@ -652,7 +653,7 @@ void __cdecl Evt_R227S01_Func_R243(Event *pEvent)
             Event::SetMod(pEvent, "scr0000", addr, 5u, 0, 2u, 0);
             cModel::setPos((cModel *)addr, &newPos);
             cModel::setAng((cModel *)addr, &newAng);
-            *(_DWORD *)(addr + 4) |= 0x20u;
+            *(uint32_t *)(addr + 4) |= 0x20u;
           }
         }
       }
@@ -664,11 +665,11 @@ void __cdecl Evt_R227S01_Func_R243(Event *pEvent)
       {
         SmdSetTrans(0xA, 0);
         SmdSetTrans(0xF8, 1);
-        v6 = SmdGetObjPtr(0xF8);
-        addr = (uint32_t)v6;
-        if ( v6 )
+        scrObj = SmdGetObjPtr(0xF8);
+        addr = (uint32_t)scrObj;
+        if ( scrObj )
         {
-          Event::SetMod(pEvent, "scr0000", (uint32_t)v6, 5u, 0, 2u, 0);
+          Event::SetMod(pEvent, "scr0000", (uint32_t)scrObj, 5u, 0, 2u, 0);
           Event::EspSetModelPtr(pEvent, (cModel *)addr);
         }
         if ( Event::GetMod(pEvent, (uint32_t *)&pMod, "evm5100", 0, 0) )
@@ -702,17 +703,17 @@ void __cdecl Evt_R227S01_Func_R243(Event *pEvent)
 // 1.1.0 FO: 0x005C4A50 | RVA: 0x005C5650 | VA: 0x009C5650 | code: same
 // address taken by: R243Init
 //======================================================================
-void __cdecl Evt_R227S02_Func_R243(Event *pEvent)
+void Evt_R227S02_Func_R243(Event *pEvent)
 {
-  Event *v1; // esi
+  Event *event;
 
-  v1 = pEvent;
+  event = pEvent;
   if ( pEvent->FuncType_F0 == 1 )
   {
     if ( pEvent->NowCut_A0 < 2u )
     {
       pEvent = (Event *)LODWORD(pEvent->NowFrame_98);
-      if ( FixedFrame::operator==((float *)&pEvent, 0) && Event::GetMod(v1, (uint32_t *)&pEvent, "pl0000", 0, 0) )
+      if ( FixedFrame::operator==((float *)&pEvent, 0) && Event::GetMod(event, (uint32_t *)&pEvent, "pl0000", 0, 0) )
       {
         ModelInfoSetTrans((cModel *)pEvent, 2u, 0);
         ModelInfoSetTrans((cModel *)pEvent, 6u, 0);
@@ -723,7 +724,7 @@ void __cdecl Evt_R227S02_Func_R243(Event *pEvent)
       pEvent = (Event *)LODWORD(pEvent->NowFrame_98);
       if ( FixedFrame::operator==((float *)&pEvent, 0) )
       {
-        if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0000", 0, 0) )
+        if ( Event::GetMod(event, (uint32_t *)&pEvent, "pl0000", 0, 0) )
         {
           ModelInfoSetTrans((cModel *)pEvent, 2u, 1);
           ModelInfoSetTrans((cModel *)pEvent, 6u, 1);
@@ -741,8 +742,8 @@ void __cdecl Evt_R227S02_Func_R243(Event *pEvent)
 //======================================================================
 int r243_checkEmNumOnElv_mb()
 {
-  uint32_t v0; // esi
-  int i; // edi
+  uint32_t v0;
+  int i;
 
   v0 = 0;
   for ( i = 0; v0 < EmMgr.m_nArray_8; ++v0 )
@@ -759,30 +760,30 @@ int r243_checkEmNumOnElv_mb()
 // 1.1.0 FO: 0x005C4BA0 | RVA: 0x005C57A0 | VA: 0x009C57A0 | code: same
 // address taken by: r243_setEmOnElv1_mb
 //======================================================================
-void __cdecl r243_setEmOnElv2_mb()
+void r243_setEmOnElv2_mb()
 {
-  cEm *Ptr; // eax
-  cEm *v1; // eax
-  uint32_t v2; // esi
-  unsigned int v3; // edi
-  int v4; // esi
-  int v5; // edi
-  int v6; // eax
-  int v7; // eax
-  cEm *v8; // eax
-  cEm *v9; // eax
-  uint32_t v10; // esi
-  unsigned int v11; // edi
-  int v12; // esi
-  int v13; // edi
-  int v14; // eax
-  int v15; // eax
-  int v16; // eax
-  int v17; // eax
-  cEmWrap v18; // [esp+Ch] [ebp-30h] BYREF
-  cEmWrap v19; // [esp+18h] [ebp-24h] BYREF
-  cEmWrap v20; // [esp+24h] [ebp-18h] BYREF
-  cEmWrap v21; // [esp+30h] [ebp-Ch] BYREF
+  cEm *Ptr;
+  cEm *em;
+  uint32_t v2;
+  uint32_t v3;
+  int v4;
+  int v5;
+  int v6;
+  int v7;
+  cEm *em2;
+  cEm *em3;
+  uint32_t v10;
+  uint32_t v11;
+  int v12;
+  int v13;
+  int v14;
+  int v15;
+  int v16;
+  int v17;
+  cEmWrap v18;
+  cEmWrap v19;
+  cEmWrap v20;
+  cEmWrap v21;
 
   cEmWrap::cEmWrap(&v21);
   cEmWrap::cEmWrap(&v20);
@@ -794,8 +795,8 @@ void __cdecl r243_setEmOnElv2_mb()
   cEmWrap::setFlag(&v20, 1);
   Ptr = cEmWrap::getPtr(&v21);
   r243_setEmFall_mb(Ptr);
-  v1 = cEmWrap::getPtr(&v20);
-  r243_setEmFall_mb(v1);
+  em = cEmWrap::getPtr(&v20);
+  r243_setEmFall_mb(em);
   g_R243_work->unkCounter_88 = 2;
   while ( 1 )
   {
@@ -846,10 +847,10 @@ LABEL_15:
   cEmWrap::setEm(&v18, 0x84u, 0xFFFFFFFF, 1, 1, 1);
   cEmWrap::setFlag(&v19, 1);
   cEmWrap::setFlag(&v18, 1);
-  v8 = cEmWrap::getPtr(&v19);
-  r243_setEmFall_mb(v8);
-  v9 = cEmWrap::getPtr(&v18);
-  r243_setEmFall_mb(v9);
+  em2 = cEmWrap::getPtr(&v19);
+  r243_setEmFall_mb(em2);
+  em3 = cEmWrap::getPtr(&v18);
+  r243_setEmFall_mb(em3);
   g_R243_work->unkCounter_88 += 2;
   while ( 1 )
   {
@@ -930,12 +931,12 @@ LABEL_37:
 // 1.1.0 FO: 0x005C4FE0 | RVA: 0x005C5BE0 | VA: 0x009C5BE0 | code: same
 // address taken by: r243_operateElv_mb
 //======================================================================
-void __cdecl r243_setEmOnElv1_mb()
+void r243_setEmOnElv1_mb()
 {
-  char v0[12]; // [esp+0h] [ebp-30h] BYREF
-  char v1[12]; // [esp+Ch] [ebp-24h] BYREF
-  char v2[12]; // [esp+18h] [ebp-18h] BYREF
-  char v3[12]; // [esp+24h] [ebp-Ch] BYREF
+  char v0[12];
+  char v1[12];
+  char v2[12];
+  char v3[12];
 
   SceSleep(0x1Eu);
   cEmWrap::cEmWrap((cEmWrap *)v3);
@@ -960,30 +961,30 @@ void __cdecl r243_setEmOnElv1_mb()
 //======================================================================
 bool r243_checkElvMovePermit_mb()
 {
-  cEmBox *v1; // eax
-  int v2; // esi
-  cEmBox *v3; // eax
-  cEmBox *v4; // eax
+  cEmBox *emBoxPtr;
+  int v2;
+  cEmBox *emBoxPtr2;
+  cEmBox *emBoxPtr3;
 
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x40000000) == 0
     || (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x20000000) == 0 )
   {
     return 0;
   }
-  v1 = g_R243_work->emBoxPtr_70[0];
+  emBoxPtr = g_R243_work->emBoxPtr_70[0];
   v2 = 0;
-  if ( v1 )
-    v2 = v1->hp_324 > 0;
-  v3 = g_R243_work->emBoxPtr_70[1];
-  if ( v3 && v3->hp_324 > 0 )
+  if ( emBoxPtr )
+    v2 = emBoxPtr->hp_324 > 0;
+  emBoxPtr2 = g_R243_work->emBoxPtr_70[1];
+  if ( emBoxPtr2 && emBoxPtr2->hp_324 > 0 )
     ++v2;
-  v4 = g_R243_work->emBoxPtr_70[2];
-  if ( v4 )
+  emBoxPtr3 = g_R243_work->emBoxPtr_70[2];
+  if ( emBoxPtr3 )
   {
-    if ( v4->hp_324 > 0 )
+    if ( emBoxPtr3->hp_324 > 0 )
       ++v2;
   }
-  return (unsigned int)(v2 + 2 * r243_checkEmNumOnElv_mb()) < 4;
+  return (uint32_t)(v2 + 2 * r243_checkEmNumOnElv_mb()) < 4;
 }
 
 //======================================================================
@@ -991,12 +992,13 @@ bool r243_checkElvMovePermit_mb()
 // FO: 0x005C3D50 | RVA: 0x005C4950 | VA: 0x009C4950 | address: VERIFIED
 // 1.1.0 FO: 0x005C5170 | RVA: 0x005C5D70 | VA: 0x009C5D70 | code: same
 // address taken by: r243_initCargoElv_mb
+// call: __thiscall
 //======================================================================
-void __thiscall r243_operateElv_mb(void *this)
+void r243_operateElv_mb(void *this)
 {
-  uint32_t v1; // edx
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  float v3; // [esp+8h] [ebp-4h]
+  uint32_t id2;
+  ROOM_SAVE_DATA *RoomSavePtr;
+  float v3;
 
   SceAtSetEnable(3u, 0);
   SceMesSet(0, 0, 1, 0x64, 0x14F - SLOBYTE(cMesCtrl.m_Msg_8[0].m_line_gap_7A) - cMesCtrl.m_Msg_8[0].m_font_h_1D);
@@ -1044,9 +1046,9 @@ LABEL_5:
         SceSleep(1u);
       }
       r243_moveElv_mb(15015.0);
-      v1 = dword_E7D988;
+      id2 = dword_E7D988;
       pG->Flags_STATUS_2_5024[0] &= ~STA_MAP_CK_UNLIMIT;
-      SndStop(v1, 0);
+      SndStop(id2, 0);
       SndCall(6u, 0xAu, &g_R243_work->SmdObjPtr_0xE3_50->pos_94, 0, 0, 0);
       QuakeExec(0, 0, 0xA, 20.0, 2u);
       RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
@@ -1065,33 +1067,33 @@ LABEL_5:
 //======================================================================
 cObjScr *r243_initCargoElv_mb()
 {
-  cObjScr *result; // eax
-  R243_WORK_mb *v1; // ecx
-  cObj *SmdObjPtr_0xE3_50; // edx
-  R243_WORK_mb *v3; // eax
-  cObj *SmdObjPtr_0xD6_54; // edx
-  cSat *v5; // eax
-  cObj *v6; // edx
-  R243_WORK_mb *v7; // eax
-  unsigned int i; // esi
-  bool v9; // zf
-  Vec pPos; // [esp+18h] [ebp-1Ch] BYREF
-  Vec pAng; // [esp+24h] [ebp-10h] BYREF
+  cObjScr *result;
+  R243_WORK_mb *r243Work;
+  cObj *SmdObjPtr_0xE3;
+  R243_WORK_mb *r243Work2;
+  cObj *SmdObjPtr_0xD6;
+  cSat *sat;
+  cObj *SmdObjPtr_0xE32;
+  R243_WORK_mb *r243Work3;
+  uint32_t i;
+  bool flag;
+  Vec pPos;
+  Vec pAng;
 
   g_R243_work->SmdObjPtr_0xE3_50 = SmdGetObjPtr(0xE3);
   result = SmdGetObjPtr(0xD6);
-  v1 = g_R243_work;
-  SmdObjPtr_0xE3_50 = g_R243_work->SmdObjPtr_0xE3_50;
+  r243Work = g_R243_work;
+  SmdObjPtr_0xE3 = g_R243_work->SmdObjPtr_0xE3_50;
   g_R243_work->SmdObjPtr_0xD6_54 = result;
-  if ( SmdObjPtr_0xE3_50 && result )
+  if ( SmdObjPtr_0xE3 && result )
   {
-    SmdObjPtr_0xE3_50->be_flag_4 |= 0x20u;
-    v1->SmdObjPtr_0xD6_54->be_flag_4 |= 0x20u;
-    SceAtSetParent_0(0x13u, v1->SmdObjPtr_0xE3_50, 0);
-    v3 = g_R243_work;
-    SmdObjPtr_0xD6_54 = g_R243_work->SmdObjPtr_0xD6_54;
+    SmdObjPtr_0xE3->be_flag_4 |= 0x20u;
+    r243Work->SmdObjPtr_0xD6_54->be_flag_4 |= 0x20u;
+    SceAtSetParent_0(0x13u, r243Work->SmdObjPtr_0xE3_50, 0);
+    r243Work2 = g_R243_work;
+    SmdObjPtr_0xD6 = g_R243_work->SmdObjPtr_0xD6_54;
     g_R243_work->elevatorHeight_mb_58 = g_R243_work->SmdObjPtr_0xE3_50->pos_94.y;
-    v3->SmdObj_0xD6_posY_5C = SmdObjPtr_0xD6_54->pos_94.y;
+    r243Work2->SmdObj_0xD6_posY_5C = SmdObjPtr_0xD6->pos_94.y;
     pPos.x = 0.0;
     pPos.y = 0.0;
     pPos.z = 0.0;
@@ -1105,10 +1107,10 @@ cObjScr *r243_initCargoElv_mb()
                                &pPos,
                                &pAng,
                                1u);
-    v5 = cSatMgr::create(&EatMgr, (cSatFile *)((char *)pG->pRoom_40 + pG->pRoom_40[0x12]), 0, &pPos, &pAng, 1u);
-    v6 = g_R243_work->SmdObjPtr_0xE3_50;
-    g_R243_work->satPtr_64 = v5;
-    SceAtSetParent_0(0xAu, v6, 0);
+    sat = cSatMgr::create(&EatMgr, (cSatFile *)((char *)pG->pRoom_40 + pG->pRoom_40[0x12]), 0, &pPos, &pAng, 1u);
+    SmdObjPtr_0xE32 = g_R243_work->SmdObjPtr_0xE3_50;
+    g_R243_work->satPtr_64 = sat;
+    SceAtSetParent_0(0xAu, SmdObjPtr_0xE32, 0);
     SceAtSetParent_0(0xBu, g_R243_work->SmdObjPtr_0xE3_50, 0);
     SceAtSetParent_0(0xCu, g_R243_work->SmdObjPtr_0xE3_50, 0);
     SceAtSetParent_0(0xDu, g_R243_work->SmdObjPtr_0xE3_50, 0);
@@ -1147,12 +1149,12 @@ cObjScr *r243_initCargoElv_mb()
       cEmRack::setRange(g_R243_work->emRackPtr_68[1], 0.0, 0.0, 0.0, 3000.0);
       SceExec(0x14u, r243_checkBox1Fall_mb, 0, 0, SCE_PRIO_2, 0);
     }
-    v7 = g_R243_work;
+    r243Work3 = g_R243_work;
     for ( i = 0x70; i < 0x7C; i += 4 )
     {
-      v9 = !getRoomEtcBox(*(_DWORD *)((char *)&unk_82EAB4 + i - 0x70), (cEmBox **)((char *)v7 + i), 1);
-      v7 = g_R243_work;
-      if ( !v9 )
+      flag = !getRoomEtcBox(*(uint32_t *)((char *)&unk_82EAB4 + i - 0x70), (cEmBox **)((char *)r243Work3 + i), 1);
+      r243Work3 = g_R243_work;
+      if ( !flag )
         *(float *)&g_R243_work->unk_C[i] = *(float *)&(*(cDataUnit **)((char *)&g_R243_work->dataUnitPtr_r227s00_0 + i))[1].m_name_2C[0x1C];
     }
     return (cObjScr *)r243_initEmFall_mb();
@@ -1168,21 +1170,21 @@ cObjScr *r243_initCargoElv_mb()
 //======================================================================
 void r243_initGondola_mb()
 {
-  cObjScr *ObjPtr; // esi
-  Vec a3; // [esp+10h] [ebp-10h] BYREF
+  cObjScr *ObjPtr;
+  Vec vec2;
 
   SceAtDataSet_exec(5u, SCE_LEVEL_ANY, 0, r243_execGondola_mb, 0, 1u);
   SceAtDataSet_exec(6u, SCE_LEVEL_ANY, 0, r243_execGondola_mb, (void *)1, 1u);
   ObjPtr = SmdGetObjPtr(0xA2);
   if ( ObjPtr )
   {
-    a3.x = 0.0;
-    a3.y = 6850.0;
-    a3.z = 0.0;
-    cSceObj::initMove1_pos(&g_R243_work->sceObj_CC, ObjPtr, 0x8C, &a3, 20.0, 20.0);
+    vec2.x = 0.0;
+    vec2.y = 6850.0;
+    vec2.z = 0.0;
+    cSceObj::initMove1_pos(&g_R243_work->sceObj_CC, ObjPtr, 0x8C, &vec2, 20.0, 20.0);
     cSceObj::setVibration(&g_R243_work->sceObj_CC, 0xA, 0xA, 2.0, 0.5, 2.0);
     ObjPtr->be_flag_4 |= 0x20u;
-    if ( pG->prevRoomId_4FB0 == 0x228 || (pG->Flags_SYSTEM_0_54 & SYS_LOAD_GAME) != 0 )
+    if ( pG->prevRoomId_4FB0 == ROOM_R228 || (pG->Flags_SYSTEM_0_54 & SYS_LOAD_GAME) != 0 )
       cSceObj::setReverse(&g_R243_work->sceObj_CC, 1);
   }
 }
@@ -1193,25 +1195,25 @@ void r243_initGondola_mb()
 // 1.1.0 FO: 0x005C5A90 | RVA: 0x005C6690 | VA: 0x009C6690 | code: same
 // address taken by: prologSt2
 //======================================================================
-void __cdecl R243Init()
+void R243Init()
 {
-  cEmSwitch *emSwitchPtr_4C; // ecx
-  char *v1; // eax
-  cDataUnit *v2; // eax
-  char *v3; // eax
-  cDataUnit *v4; // eax
-  char *v5; // eax
-  cDataUnit *v6; // eax
-  char *v7; // eax
+  cEmSwitch *emSwitchPtr;
+  char *nameChangeRet;
+  cDataUnit *dataUnit;
+  char *nameChangeRet2;
+  cDataUnit *dataUnit2;
+  char *nameChangeRet3;
+  cDataUnit *dataUnit3;
+  char *nameChangeRet4;
 
   dword_E7D98C = 0;
   dword_E7D980 = 0;
   g_R243_work = (R243_WORK_mb *)mem_calloc(0x1C4u, 0, 0, 1, 0xDu);
   getRoomEtcSwitch(4u, &g_R243_work->emSwitchPtr_4C, 1);
-  emSwitchPtr_4C = g_R243_work->emSwitchPtr_4C;
-  if ( emSwitchPtr_4C )
+  emSwitchPtr = g_R243_work->emSwitchPtr_4C;
+  if ( emSwitchPtr )
   {
-    cEmSwitch::setAutoOpen(emSwitchPtr_4C);
+    cEmSwitch::setAutoOpen(emSwitchPtr);
     cEmSwitch::setBarrel(g_R243_work->emSwitchPtr_4C);
   }
   if ( (Rnd() & 0x80u) == 0 )
@@ -1222,20 +1224,20 @@ void __cdecl R243Init()
   EventMgr::SetFunc(&EvtMgr, "evt_r227s00_func", Evt_R227S00_Func_R243);
   EventMgr::SetFunc(&EvtMgr, "evt_r227s01_func", Evt_R227S01_Func_R243);
   EventMgr::SetFunc(&EvtMgr, "evt_r227s02_func", Evt_R227S02_Func_R243);
-  v1 = EventMgr::NameChange(&EvtMgr, "evd/r227s00.evd");
-  v2 = cDataCtrl::setData(&DC, v1);
-  g_R243_work->dataUnitPtr_r227s00_0 = v2;
-  cDataUnit::setCommand(v2, CMND_MRAM_LOAD, 0, 0);
-  v3 = EventMgr::NameChange(&EvtMgr, "evd/r227s01.evd");
-  v4 = cDataCtrl::setData(&DC, v3);
-  g_R243_work->dataUnitPtr_r227s01_4 = v4;
-  cDataUnit::setCommand(v4, CMND_ARAM_LOAD, 0, 0);
-  v5 = EventMgr::NameChange(&EvtMgr, "evd/r227s02.evd");
-  v6 = cDataCtrl::setData(&DC, v5);
-  g_R243_work->dataUnitPtr_r227s02_8 = v6;
-  cDataUnit::setCommand(v6, CMND_ARAM_LOAD, 0, 0);
-  v7 = EventMgr::NameChange(&EvtMgr, "evd/r227s00.evd");
-  __GXLoadImagePack(((unsigned __int8)((v7[4] == 0x73) + 0xD) << 0x18) + 0x227000, 0);
+  nameChangeRet = EventMgr::NameChange(&EvtMgr, "evd/r227s00.evd");
+  dataUnit = cDataCtrl::setData(&DC, nameChangeRet);
+  g_R243_work->dataUnitPtr_r227s00_0 = dataUnit;
+  cDataUnit::setCommand(dataUnit, CMND_MRAM_LOAD, 0, 0);
+  nameChangeRet2 = EventMgr::NameChange(&EvtMgr, "evd/r227s01.evd");
+  dataUnit2 = cDataCtrl::setData(&DC, nameChangeRet2);
+  g_R243_work->dataUnitPtr_r227s01_4 = dataUnit2;
+  cDataUnit::setCommand(dataUnit2, CMND_ARAM_LOAD, 0, 0);
+  nameChangeRet3 = EventMgr::NameChange(&EvtMgr, "evd/r227s02.evd");
+  dataUnit3 = cDataCtrl::setData(&DC, nameChangeRet3);
+  g_R243_work->dataUnitPtr_r227s02_8 = dataUnit3;
+  cDataUnit::setCommand(dataUnit3, CMND_ARAM_LOAD, 0, 0);
+  nameChangeRet4 = EventMgr::NameChange(&EvtMgr, "evd/r227s00.evd");
+  __GXLoadImagePack(((uint8_t)((nameChangeRet4[4] == 0x73) + 0xD) << 0x18) + 0x227000, 0);
   r243_initGondola_mb();
   r243_initCargoElv_mb();
   PlRegistMotion(
@@ -1254,8 +1256,6 @@ void __cdecl R243Init()
   SceSetItemEvent(0x11, 0x86, 4u, 9, r243_openShelf_mb, r243_openedShelf_mb, 0, 0);
   SceSetItemEvent(0x12, 0x85, 5u, 0xA, r243_openShelf_mb, r243_openedShelf_mb, (void *)1, 0);
 }
-// E7D980: using guessed type int dword_E7D980;
-// E7D98C: using guessed type int dword_E7D98C;
 
 //======================================================================
 // dynInit_flt_E7D990_plusPi_702BA0
@@ -1268,6 +1268,4 @@ void dynInit_flt_E7D990_plusPi_702BA0()
 {
   flt_E7D990 = flt_82EAC4 + 3.141592741012573;
 }
-// 82EAC4: using guessed type float flt_82EAC4;
-// E7D990: using guessed type float flt_E7D990;
 

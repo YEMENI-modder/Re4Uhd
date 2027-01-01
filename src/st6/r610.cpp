@@ -14,20 +14,20 @@ float flt_87BC38; // weak | EXE VA 0x00C783B8 (1.1.0: 0x00C7BC38) VERIFIED
 // 1.1.0 FO: 0x0039BA90 | RVA: 0x0039C690 | VA: 0x0079C690 | code: same
 // address taken by: prologSt6
 //======================================================================
-void __cdecl R610Init()
+void R610Init()
 {
-  R610_WORK_mb *R610_workPtr; // eax
-  cObjScr *R610_obj1; // esi
-  cObjScr *ObjPtr; // ebx
-  R610_WORK_mb *v3; // ecx
-  cSat *Sat_4; // eax
-  cSat *Sat_8; // eax
-  cSat *Eat_10; // eax
-  uint32_t v7; // eax
-  Vec newAng; // [esp+Ch] [ebp-34h] BYREF
-  Vec newPos; // [esp+18h] [ebp-28h] BYREF
-  Vec pAng; // [esp+24h] [ebp-1Ch] BYREF
-  Vec pPos; // [esp+30h] [ebp-10h] BYREF
+  R610_WORK_mb *R610_workPtr;
+  cObjScr *R610_obj1;
+  cObjScr *ObjPtr;
+  R610_WORK_mb *r610Work;
+  cSat *Sat;
+  cSat *Sat2;
+  cSat *Eat;
+  uint32_t v7;
+  Vec newAng;
+  Vec newPos;
+  Vec pAng;
+  Vec pPos;
 
   R610_workPtr = (R610_WORK_mb *)mem_calloc(0x18u, 0, 0, 1, 0xDu);
   pPos.x = 0.0;
@@ -80,19 +80,19 @@ void __cdecl R610Init()
     newAng.z = 1.5707964;
     cModel::setAng(ObjPtr, &newAng);
   }
-  v3 = g_R610_work;
-  Sat_4 = g_R610_work->Sat_4;
-  if ( Sat_4 )
-    Sat_4->m_Flag_2A |= 4u;
-  Sat_8 = v3->Sat_8;
-  if ( Sat_8 )
-    Sat_8->m_Flag_2A |= 4u;
-  Eat_10 = v3->Eat_10;
-  if ( Eat_10 )
-    Eat_10->m_Flag_2A |= 4u;
-  v7 = v3->field_14;
+  r610Work = g_R610_work;
+  Sat = g_R610_work->Sat_4;
+  if ( Sat )
+    Sat->m_Flag_2A |= 4u;
+  Sat2 = r610Work->Sat_8;
+  if ( Sat2 )
+    Sat2->m_Flag_2A |= 4u;
+  Eat = r610Work->Eat_10;
+  if ( Eat )
+    Eat->m_Flag_2A |= 4u;
+  v7 = r610Work->field_14;
   if ( v7 )
-    *(_BYTE *)(v7 + 0x2A) |= 4u;
+    *(uint8_t *)(v7 + 0x2A) |= 4u;
 }
 
 //======================================================================
@@ -106,6 +106,4 @@ void dynInit_flt_87BC38_plusPi_6FF1C0()
 {
   flt_87BC38 = flt_81E214 + 3.141592741012573;
 }
-// 81E214: using guessed type float flt_81E214;
-// 87BC38: using guessed type float flt_87BC38;
 

@@ -16,22 +16,22 @@ float flt_E7D8B4; // weak | EXE VA 0x0127A034 (1.1.0: 0x0127D8B4) VERIFIED
 // 1.1.0 FO: 0x005B8E30 | RVA: 0x005B9A30 | VA: 0x009B9A30 | code: same
 // address taken by: R235Init
 //======================================================================
-void __cdecl Evt_R206S00_Func_R235(Event *pEvent)
+void Evt_R206S00_Func_R235(Event *pEvent)
 {
-  Event *v1; // esi
-  uint32_t FuncType_F0; // eax
-  uint32_t v3; // eax
-  uint32_t tplPtr; // [esp+8h] [ebp-8h] BYREF
-  uint32_t pAddr; // [esp+Ch] [ebp-4h] BYREF
+  Event *event2;
+  uint32_t FuncType;
+  uint32_t v3;
+  uint32_t tplPtr;
+  uint32_t pAddr;
 
-  v1 = pEvent;
-  FuncType_F0 = pEvent->FuncType_F0;
-  if ( !FuncType_F0 )
+  event2 = pEvent;
+  FuncType = pEvent->FuncType_F0;
+  if ( !FuncType )
   {
     setRoomEtcDisp(0x11u, 0, 1);
     return;
   }
-  v3 = FuncType_F0 - 1;
+  v3 = FuncType - 1;
   if ( v3 )
   {
     if ( v3 == 1 )
@@ -59,20 +59,20 @@ void __cdecl Evt_R206S00_Func_R235(Event *pEvent)
         SmdSetTrans(8, 0);
       break;
   }
-  if ( v1->NowCut_A0 == 0xF || v1->NowCut_A0 == 0x11 )
+  if ( event2->NowCut_A0 == 0xF || event2->NowCut_A0 == 0x11 )
   {
-    if ( Event::GetMod(v1, (uint32_t *)&pEvent, "obm5500", 0, 0) )
+    if ( Event::GetMod(event2, (uint32_t *)&pEvent, "obm5500", 0, 0) )
       ModelInfoSetTrans((cModel *)pEvent, 1u, 0);
   }
-  else if ( Event::GetMod(v1, (uint32_t *)&pEvent, "obm5500", 0, 0) )
+  else if ( Event::GetMod(event2, (uint32_t *)&pEvent, "obm5500", 0, 0) )
   {
     ModelInfoSetTrans((cModel *)pEvent, 1u, 1);
   }
-  if ( v1->NowCut_A0 >= 0xD )
+  if ( event2->NowCut_A0 >= 0xD )
   {
-    tplPtr = LODWORD(v1->NowFrame_98);
+    tplPtr = LODWORD(event2->NowFrame_98);
     if ( FixedFrame::operator==((float *)&tplPtr, 0)
-      && Event::GetMod(v1, &pAddr, "ev0401", 0, 0)
+      && Event::GetMod(event2, &pAddr, "ev0401", 0, 0)
       && EventMgr::GetBin(&EvtMgr, &tplPtr, "event/model/ev0400/ev0401_blood.tpl", 0) )
     {
       goto LABEL_24;
@@ -80,16 +80,16 @@ void __cdecl Evt_R206S00_Func_R235(Event *pEvent)
   }
   else
   {
-    tplPtr = LODWORD(v1->NowFrame_98);
+    tplPtr = LODWORD(event2->NowFrame_98);
     if ( FixedFrame::operator==((float *)&tplPtr, 0)
-      && Event::GetMod(v1, &pAddr, "ev0401", 0, 0)
+      && Event::GetMod(event2, &pAddr, "ev0401", 0, 0)
       && EventMgr::GetBin(&EvtMgr, &tplPtr, "event/model/ev0400/ev0401.tpl", 0) )
     {
 LABEL_24:
       cModelInfo::setTplAddr((cModelInfo *)pAddr, tplPtr);
     }
   }
-  switch ( v1->NowCut_A0 )
+  switch ( event2->NowCut_A0 )
   {
     case 5:
     case 7:
@@ -97,10 +97,10 @@ LABEL_24:
     case 0xC:
     case 0xE:
     case 0xF:
-      tplPtr = LODWORD(v1->NowFrame_98);
+      tplPtr = LODWORD(event2->NowFrame_98);
       if ( FixedFrame::operator==((float *)&tplPtr, 0) )
       {
-        if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evmc800", 0, 0) )
+        if ( Event::GetMod(event2, (uint32_t *)&pEvent, "evmc800", 0, 0) )
         {
           pEvent[1].Name_18[7] = 1;
           TexRenderModSet(
@@ -131,10 +131,10 @@ LABEL_24:
       }
       break;
     default:
-      tplPtr = LODWORD(v1->NowFrame_98);
+      tplPtr = LODWORD(event2->NowFrame_98);
       if ( FixedFrame::operator==((float *)&tplPtr, 0) )
       {
-        if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evmc800", 0, 0) )
+        if ( Event::GetMod(event2, (uint32_t *)&pEvent, "evmc800", 0, 0) )
           TexRenderModRes((cModel *)pEvent, 0);
         EffectEspDelete((ESP_CORE_FLG)(g_R235_work->texRenderMgr_CC->m_Core_flg_2A | 0x3001), 2u, 0, 0);
         EffectEspgenDelete((ESP_CORE_FLG)(g_R235_work->texRenderMgr_CC->m_Core_flg_2A | 0x3001), 2u, 0);
@@ -150,15 +150,15 @@ LABEL_24:
 // 1.1.0 FO: 0x005B92D0 | RVA: 0x005B9ED0 | VA: 0x009B9ED0 | code: same
 // address taken by: R235Init
 //======================================================================
-void __cdecl Evt_R206S10_Func_R235(Event *pEvent)
+void Evt_R206S10_Func_R235(Event *pEvent)
 {
-  uint32_t FuncType_F0; // eax
-  uint32_t v2; // eax
+  uint32_t FuncType;
+  uint32_t v2;
 
-  FuncType_F0 = pEvent->FuncType_F0;
-  if ( FuncType_F0 )
+  FuncType = pEvent->FuncType_F0;
+  if ( FuncType )
   {
-    v2 = FuncType_F0 - 1;
+    v2 = FuncType - 1;
     if ( v2 )
     {
       if ( v2 == 1 )
@@ -178,7 +178,6 @@ void __cdecl Evt_R206S10_Func_R235(Event *pEvent)
     setRoomEtcDisp(0x11u, 0, 1);
   }
 }
-// E7D8B0: using guessed type int dword_E7D8B0;
 
 //======================================================================
 // Evt_R206S20_Func_R235
@@ -186,7 +185,7 @@ void __cdecl Evt_R206S10_Func_R235(Event *pEvent)
 // 1.1.0 FO: 0x005B9390 | RVA: 0x005B9F90 | VA: 0x009B9F90 | code: same
 // address taken by: R235Init
 //======================================================================
-void __cdecl Evt_R206S20_Func_R235(Event *pEvent)
+void Evt_R206S20_Func_R235(Event *pEvent)
 {
   if ( pEvent->FuncType_F0 == 1 )
   {
@@ -209,10 +208,10 @@ void __cdecl Evt_R206S20_Func_R235(Event *pEvent)
 // 1.1.0 FO: 0x005B9400 | RVA: 0x005BA000 | VA: 0x009BA000 | code: same
 // address taken by: R235Init
 //======================================================================
-void __cdecl R235EventS10_mb()
+void R235EventS10_mb()
 {
-  Vec ang; // [esp+Ch] [ebp-1Ch] BYREF
-  Vec pos; // [esp+18h] [ebp-10h] BYREF
+  Vec ang;
+  Vec pos;
 
   FadeSet(FADE_NO_SCENARIO, 0, 0xFF000000, 0, 0, 0);
   SceSleep(1u);
@@ -234,7 +233,7 @@ void __cdecl R235EventS10_mb()
 // 1.1.0 FO: 0x005B94D0 | RVA: 0x005BA0D0 | VA: 0x009BA0D0 | code: same
 // address taken by: prologSt2
 //======================================================================
-void __cdecl R235Init()
+void R235Init()
 {
   dword_E7D8B0 = 0;
   g_R235_work = (R235_WORK_mb *)mem_calloc(0x4D4u, 0, 0, 1, 0xDu);
@@ -243,7 +242,6 @@ void __cdecl R235Init()
   EventMgr::SetFunc(&EvtMgr, "evt_r206s20_func", Evt_R206S20_Func_R235);
   SceExec(0x14u, R235EventS10_mb, 0, 0, SCE_PRIO_2, 0);
 }
-// E7D8B0: using guessed type int dword_E7D8B0;
 
 //======================================================================
 // dynInit_flt_E7D8B4_plusPi_702A20
@@ -256,6 +254,4 @@ void dynInit_flt_E7D8B4_plusPi_702A20()
 {
   flt_E7D8B4 = flt_82E8AC + 3.141592741012573;
 }
-// 82E8AC: using guessed type float flt_82E8AC;
-// E7D8B4: using guessed type float flt_E7D8B4;
 

@@ -12,13 +12,14 @@ const Vec stru_73233C = { -1500.0, 0.0, 0.0 }; // idb | EXE VA 0x00B30EDC (1.1.0
 // FO: 0x00510F70 | RVA: 0x00511B70 | VA: 0x00911B70 | address: VERIFIED
 // 1.1.0 FO: 0x005121E0 | RVA: 0x00512DE0 | VA: 0x00912DE0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall cObjBow::moveReady(int this)
+int cObjBow::moveReady(int this)
 {
-  cModel *v2; // ecx
-  int result; // eax
+  cModel *model;
+  int result;
 
-  if ( !*(_BYTE *)(this + 0x353) )
+  if ( !*(uint8_t *)(this + 0x353) )
   {
     MotionSetCore(
       (cModel *)this,
@@ -29,23 +30,23 @@ int __thiscall cObjBow::moveReady(int this)
       (MOTION_FLAGS_mb)0,
       0.0,
       0);
-    v2 = *(cModel **)(this + 0x370);
-    if ( v2 )
-      cModel::motionSet(v2, (uint16_t *)((char *)pG->pOption_50 + pG->pOption_50[0x8C]), 0, 0, (MOTION_FLAGS_mb)1u, 0);
-    *(_BYTE *)(this + 0x353) = 1;
+    model = *(cModel **)(this + 0x370);
+    if ( model )
+      cModel::motionSet(model, (uint16_t *)((char *)pG->pOption_50 + pG->pOption_50[0x8C]), 0, 0, (MOTION_FLAGS_mb)1u, 0);
+    *(uint8_t *)(this + 0x353) = 1;
   }
   if ( MotionCheckCrossFrame((MOTION_INFO *)(this + 0x1D8), 10.0) )
   {
-    SndCall(2u, 0, (Vec *)(*(_DWORD *)(this + 0xF4) + 0x70), 0, 0, 0);
+    SndCall(2u, 0, (Vec *)(*(uint32_t *)(this + 0xF4) + 0x70), 0, 0, 0);
     if ( cItemMgr::bulletNum(&ItemMgr) )
     {
       if ( LODWORD(pPL[1].mat_C[0][0]) )
-        *(_DWORD *)(LODWORD(pPL[1].mat_C[0][0]) + 4) |= 8u;
+        *(uint32_t *)(LODWORD(pPL[1].mat_C[0][0]) + 4) |= 8u;
     }
   }
   result = MotionGetState((cModel *)this);
   if ( result )
-    *(_WORD *)(this + 0x352) = 0;
+    *(uint16_t *)(this + 0x352) = 0;
   return result;
 }
 
@@ -55,11 +56,12 @@ int __thiscall cObjBow::moveReady(int this)
 // 1.1.0 FO: 0x00512300 | RVA: 0x00512F00 | VA: 0x00912F00 | code: same
 // GameCube name: cObjBow::setDispAllow
 // called by: wep28_r3_fire10, wep28_r3_ready10
+// call: __thiscall
 //======================================================================
-cParts *__thiscall cModel_SetPartScale(cModel *pModel, char enableScale)
+cParts *cModel_SetPartScale(cModel *pModel, char enableScale)
 {
-  cParts *result; // eax
-  double v3; // st7
+  cParts *result;
+  double v3;
 
   result = cModel::getPartsPtr(pModel, 4);
   if ( enableScale == 1 )
@@ -77,38 +79,39 @@ cParts *__thiscall cModel_SetPartScale(cModel *pModel, char enableScale)
 // FO: 0x005110D0 | RVA: 0x00511CD0 | VA: 0x00911CD0 | address: VERIFIED
 // 1.1.0 FO: 0x00512340 | RVA: 0x00512F40 | VA: 0x00912F40 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cObjBow::setMotion(void *this, cPlayer *a2)
+void cObjBow::setMotion(void *this, cPlayer *player)
 {
-  *a2->m_MotTbl_46C = (uint32_t)pG->pWep_44 + pG->pWep_44[0xA];
-  a2->m_MotTbl_46C[2] = (uint32_t)pG->pWep_44 + pG->pWep_44[0xB];
-  a2->m_MotTbl_46C[3] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x11];
-  a2->m_MotTbl_46C[6] = (uint32_t)pG->pWep_44 + pG->pWep_44[0xD];
-  a2->m_MotTbl_46C[7] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x13];
-  a2->m_MotTbl_46C[8] = (uint32_t)pG->pWep_44 + pG->pWep_44[0xC];
-  a2->m_MotTbl_46C[9] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x12];
-  a2->m_MotTbl_46C[0xB] = (uint32_t)pG->pWep_44 + pG->pWep_44[0xE];
-  a2->m_MotTbl_46C[0xC] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x14];
-  a2->m_MotTbl_46C[0xD] = (uint32_t)pG->pWep_44 + pG->pWep_44[0xF];
-  a2->m_MotTbl_46C[0xE] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x15];
-  a2->m_MotTbl_46C[0xF] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x10];
-  a2->m_MotTbl_46C[0x10] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x16];
-  a2->m_MotTbl_46C[0x39] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x19];
-  a2->m_MotTbl_46C[0x3A] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x1A];
-  a2->m_MotTbl_46C[0x3D] = (uint32_t)pG->pOption_50 + pG->pOption_50[0x5D];
-  a2->m_MotTbl_46C[0x41] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x1B];
-  a2->m_MotTbl_46C[0x42] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x1C];
-  a2->m_MotTbl_46C[0x3F] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x17];
-  a2->m_MotTbl_46C[0x40] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x18];
-  (*(void (__thiscall **)(void *))(*(_DWORD *)this + 0x40))(this);
+  *player->m_MotTbl_46C = (uint32_t)pG->pWep_44 + pG->pWep_44[0xA];
+  player->m_MotTbl_46C[2] = (uint32_t)pG->pWep_44 + pG->pWep_44[0xB];
+  player->m_MotTbl_46C[3] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x11];
+  player->m_MotTbl_46C[6] = (uint32_t)pG->pWep_44 + pG->pWep_44[0xD];
+  player->m_MotTbl_46C[7] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x13];
+  player->m_MotTbl_46C[8] = (uint32_t)pG->pWep_44 + pG->pWep_44[0xC];
+  player->m_MotTbl_46C[9] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x12];
+  player->m_MotTbl_46C[0xB] = (uint32_t)pG->pWep_44 + pG->pWep_44[0xE];
+  player->m_MotTbl_46C[0xC] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x14];
+  player->m_MotTbl_46C[0xD] = (uint32_t)pG->pWep_44 + pG->pWep_44[0xF];
+  player->m_MotTbl_46C[0xE] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x15];
+  player->m_MotTbl_46C[0xF] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x10];
+  player->m_MotTbl_46C[0x10] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x16];
+  player->m_MotTbl_46C[0x39] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x19];
+  player->m_MotTbl_46C[0x3A] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x1A];
+  player->m_MotTbl_46C[0x3D] = (uint32_t)pG->pOption_50 + pG->pOption_50[0x5D];
+  player->m_MotTbl_46C[0x41] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x1B];
+  player->m_MotTbl_46C[0x42] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x1C];
+  player->m_MotTbl_46C[0x3F] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x17];
+  player->m_MotTbl_46C[0x40] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x18];
+  (*(void (__thiscall **)(void *))(*(uint32_t *)this + 0x40))(this);
   if ( cItemMgr::bulletNum(&ItemMgr) )
   {
     if ( LODWORD(pPL[1].mat_C[0][0]) )
-      *(_DWORD *)(LODWORD(pPL[1].mat_C[0][0]) + 4) |= 8u;
+      *(uint32_t *)(LODWORD(pPL[1].mat_C[0][0]) + 4) |= 8u;
   }
   else if ( LODWORD(pPL[1].mat_C[0][0]) )
   {
-    *(_DWORD *)(LODWORD(pPL[1].mat_C[0][0]) + 4) &= ~8u;
+    *(uint32_t *)(LODWORD(pPL[1].mat_C[0][0]) + 4) &= ~8u;
   }
 }
 
@@ -120,12 +123,12 @@ void __thiscall cObjBow::setMotion(void *this, cPlayer *a2)
 //======================================================================
 int cObjBow::setHand()
 {
-  cPlayer *v0; // esi
+  cPlayer *player;
 
-  v0 = pPL;
+  player = pPL;
   cPlBody::initWepHand(pPL->Body_7E4, (uint32_t)pG->pWep_44 + pG->pWep_44[7]);
-  v0->setRightHand(v0, 0);
-  return ((int (__thiscall *)(cPlayer *, int))v0->setLeftHand)(v0, 7);
+  player->setRightHand(player, 0);
+  return ((int (__thiscall *)(cPlayer *, int))player->setLeftHand)(player, 7);
 }
 
 //======================================================================
@@ -133,40 +136,40 @@ int cObjBow::setHand()
 // FO: 0x00511400 | RVA: 0x00512000 | VA: 0x00912000 | address: VERIFIED
 // 1.1.0 FO: 0x00512670 | RVA: 0x00513270 | VA: 0x00913270 | code: same
 // called by: cObjBow::moveFire
+// call: __thiscall
 //======================================================================
-cEmMine *__thiscall cObjBow::setAllow(cModel *this)
+cEmMine *cObjBow::setAllow(cModel *this)
 {
-  cParts *PartsPtr; // esi
-  Vec *p_world_70; // esi
-  cParts *v4; // eax
-  Vec a; // [esp+Ch] [ebp-34h] BYREF
-  Vec a_b; // [esp+18h] [ebp-28h] BYREF
-  Vec dst; // [esp+24h] [ebp-1Ch] BYREF
-  Vec b; // [esp+30h] [ebp-10h] BYREF
+  cParts *PartsPtr;
+  Vec *p_world;
+  cParts *part;
+  Vec a;
+  Vec a_b;
+  Vec dst;
+  Vec b;
 
   PartsPtr = cModel::getPartsPtr(pPL, 0xA);
   PSMTXMultVecSR(PartsPtr->mat_C, &stru_73233C, &dst);
-  p_world_70 = &PartsPtr->world_70;
+  p_world = &PartsPtr->world_70;
   if ( WPadMode == 1 && GetPlWepWiiSightPos(&a_b, pPL, pG->weapon_no_4FC0, 0xA, 3, 0) )
   {
-    PSVECSubtract(&a_b, p_world_70, &a_b);
+    PSVECSubtract(&a_b, p_world, &a_b);
     CalcPlWepAimVecLimit(&dst, &dst, &a_b, 0.2617994);
   }
-  v4 = cModel::getPartsPtr(pPL, 0);
-  if ( cSatMgr::hitCheck(&EatMgr, &v4->world_70, p_world_70, &a, &b, (SAT_TYPE)0, 0) )
+  part = cModel::getPartsPtr(pPL, 0);
+  if ( cSatMgr::hitCheck(&EatMgr, &part->world_70, p_world, &a, &b, (SAT_TYPE)0, 0) )
   {
     PSVECScale(&b, &b, 2000.0);
-    PSVECAdd(&a, &b, p_world_70);
-    cModel::setPos(this, p_world_70);
+    PSVECAdd(&a, &b, p_world);
+    cModel::setPos(this, p_world);
   }
   return SetMine(
            (uint32_t)pG->pOption_50 + pG->pOption_50[0x89],
            (uint32_t)pG->pOption_50 + pG->pOption_50[0x8A],
-           p_world_70,
+           p_world,
            &dst,
            2u);
 }
-// E224B0: using guessed type int WPadMode;
 
 //======================================================================
 // cObjBow::keyKamae
@@ -186,22 +189,23 @@ bool cObjBow::keyKamae()
 // FO: 0x005115E0 | RVA: 0x005121E0 | VA: 0x009121E0 | address: VERIFIED
 // 1.1.0 FO: 0x00512850 | RVA: 0x00513450 | VA: 0x00913450 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cObjBow::interrupt(cObjWep *this)
+void cObjBow::interrupt(cObjWep *this)
 {
-  cParts *PartsPtr; // eax
-  cObjWep *v3; // ecx
+  cParts *PartsPtr;
+  cObjWep *wepObj;
 
   cObjWep::interrupt(this);
   PartsPtr = cModel::getPartsPtr(this, 4);
   PartsPtr->scale_AC.x = 0.0;
   PartsPtr->scale_AC.y = 0.0;
   PartsPtr->scale_AC.z = 0.0;
-  v3 = (cObjWep *)*((_DWORD *)this + 0xDC);
-  if ( v3 )
-    cObjWep::setDisp(v3, 1, 0);
+  wepObj = (cObjWep *)*((uint32_t *)this + 0xDC);
+  if ( wepObj )
+    cObjWep::setDisp(wepObj, 1, 0);
   cObjWep::resetMotion(this);
-  *(_WORD *)&this->r_no_0_352 = 0;
+  *(uint16_t *)&this->r_no_0_352 = 0;
 }
 
 //======================================================================
@@ -209,12 +213,13 @@ void __thiscall cObjBow::interrupt(cObjWep *this)
 // FO: 0x00511650 | RVA: 0x00512250 | VA: 0x00912250 | address: VERIFIED
 // 1.1.0 FO: 0x005128C0 | RVA: 0x005134C0 | VA: 0x009134C0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cObjAllow::init(cObjWep *this, cModel *pMod)
+void cObjAllow::init(cObjWep *this, cModel *pMod)
 {
-  float v3; // [esp+34h] [ebp-20h]
-  Vec a4; // [esp+38h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+44h] [ebp-10h] BYREF
+  float v3;
+  Vec vec2;
+  Vec vec3;
 
   if ( cModel::modelInit(
          this,
@@ -222,14 +227,14 @@ void __thiscall cObjAllow::init(cObjWep *this, cModel *pMod)
          (uint32_t)pG->pOption_50 + pG->pOption_50[0x8A]) )
   {
     cAtariInfo::init0(&this->atari_2B4, 0.0, 100.0, 0.0, 0.0, 100.0, 100.0, 100.0, 1, 0, 0);
-    a4.x = 0.0;
-    a4.y = 0.0;
-    a4.z = 0.0;
-    a5.x = 500.0;
+    vec2.x = 0.0;
+    vec2.y = 0.0;
+    vec2.z = 0.0;
+    vec3.x = 500.0;
     this->atari_2B4.m_flag_1A &= 0xFCFFu;
-    a5.y = 0.0;
-    a5.z = 0.0;
-    cLightInfo::init2(&this->LightInfo_164, 1u, 1, &a4, &a5, 1u);
+    vec3.y = 0.0;
+    vec3.z = 0.0;
+    cLightInfo::init2(&this->LightInfo_164, 1u, 1, &vec2, &vec3, 1u);
     this->pos_94.x = -850.0;
     this->pos_94.y = 5.0;
     this->pos_94.z = 24.0;
@@ -253,7 +258,7 @@ void __thiscall cObjAllow::init(cObjWep *this, cModel *pMod)
 //======================================================================
 cPlayer *epilogPl_wep28()
 {
-  cPlayer *result; // eax
+  cPlayer *result;
 
   result = pPL;
   if ( LODWORD(pPL[1].mat_C[0][0]) )
@@ -271,33 +276,34 @@ cPlayer *epilogPl_wep28()
 // FO: 0x00511850 | RVA: 0x00512450 | VA: 0x00912450 | address: VERIFIED
 // 1.1.0 FO: 0x00512AC0 | RVA: 0x005136C0 | VA: 0x009136C0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall cObjBow::moveFire(int this)
+int cObjBow::moveFire(int this)
 {
-  uint16_t *v2; // eax
-  cParts *PartsPtr; // eax
-  int result; // eax
+  uint16_t *pMot;
+  cParts *PartsPtr;
+  int result;
 
-  if ( !*(_BYTE *)(this + 0x353) )
+  if ( !*(uint8_t *)(this + 0x353) )
   {
     if ( cItemMgr::bulletNum(&ItemMgr) )
-      v2 = (uint16_t *)((char *)pG->pWep_44 + pG->pWep_44[0x2F]);
+      pMot = (uint16_t *)((char *)pG->pWep_44 + pG->pWep_44[0x2F]);
     else
-      v2 = (uint16_t *)((char *)pG->pWep_44 + pG->pWep_44[0x2C]);
-    MotionSetCore((cModel *)this, (MOTION_INFO *)(this + 0x1D8), v2, 0, 0, (MOTION_FLAGS_mb)0, 0.0, 0);
+      pMot = (uint16_t *)((char *)pG->pWep_44 + pG->pWep_44[0x2C]);
+    MotionSetCore((cModel *)this, (MOTION_INFO *)(this + 0x1D8), pMot, 0, 0, (MOTION_FLAGS_mb)0, 0.0, 0);
     PartsPtr = cModel::getPartsPtr((cModel *)this, 4);
     PartsPtr->scale_AC.x = 0.0;
     PartsPtr->scale_AC.y = 0.0;
     PartsPtr->scale_AC.z = 0.0;
     cObjBow::setAllow((cModel *)this);
     if ( !cItemMgr::bulletNum(&ItemMgr) && LODWORD(pPL[1].mat_C[0][0]) )
-      *(_DWORD *)(LODWORD(pPL[1].mat_C[0][0]) + 4) &= ~8u;
-    SndCall(2u, 1u, (Vec *)(*(_DWORD *)(this + 0xF4) + 0x70), 0, 0, 0);
-    *(_BYTE *)(this + 0x353) = 1;
+      *(uint32_t *)(LODWORD(pPL[1].mat_C[0][0]) + 4) &= ~8u;
+    SndCall(2u, 1u, (Vec *)(*(uint32_t *)(this + 0xF4) + 0x70), 0, 0, 0);
+    *(uint8_t *)(this + 0x353) = 1;
   }
   result = MotionGetState((cModel *)this);
   if ( result )
-    *(_WORD *)(this + 0x352) = 0;
+    *(uint16_t *)(this + 0x352) = 0;
   return result;
 }
 
@@ -306,24 +312,25 @@ int __thiscall cObjBow::moveFire(int this)
 // FO: 0x00511970 | RVA: 0x00512570 | VA: 0x00912570 | address: VERIFIED
 // 1.1.0 FO: 0x00512BE0 | RVA: 0x005137E0 | VA: 0x009137E0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall cObjBow::moveDown(int this)
+int cObjBow::moveDown(int this)
 {
-  cParts *PartsPtr; // eax
-  int result; // eax
+  cParts *PartsPtr;
+  int result;
 
-  if ( !*(_BYTE *)(this + 0x353) )
+  if ( !*(uint8_t *)(this + 0x353) )
   {
     PartsPtr = cModel::getPartsPtr((cModel *)this, 4);
     PartsPtr->scale_AC.x = 0.0;
     PartsPtr->scale_AC.y = 0.0;
     PartsPtr->scale_AC.z = 0.0;
     cObjWep::resetMotion((cObjWep *)this);
-    *(_BYTE *)(this + 0x353) = 1;
+    *(uint8_t *)(this + 0x353) = 1;
   }
   result = MotionGetState((cModel *)this);
   if ( result )
-    *(_WORD *)(this + 0x352) = 0;
+    *(uint16_t *)(this + 0x352) = 0;
   return result;
 }
 
@@ -332,14 +339,15 @@ int __thiscall cObjBow::moveDown(int this)
 // FO: 0x005119D0 | RVA: 0x005125D0 | VA: 0x009125D0 | address: VERIFIED
 // 1.1.0 FO: 0x00512C40 | RVA: 0x00513840 | VA: 0x00913840 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cObjBow::init(cObjWep *this, cModel *a2)
+void cObjBow::init(cObjWep *this, cModel *model)
 {
-  cParts *PartsPtr; // eax
-  cParts *childParts_F4; // edx
-  cParts *v5; // eax
-  Vec a4; // [esp+34h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+40h] [ebp-10h] BYREF
+  cParts *PartsPtr;
+  cParts *childParts;
+  cParts *part;
+  Vec vec2;
+  Vec vec3;
 
   if ( cModel::modelInit(
          this,
@@ -348,25 +356,25 @@ void __thiscall cObjBow::init(cObjWep *this, cModel *a2)
   {
     cAtariInfo::init0(&this->atari_2B4, 0.0, 100.0, 0.0, 0.0, 100.0, 100.0, 100.0, 1, 0, 0);
     this->atari_2B4.m_flag_1A &= 0xFCFFu;
-    PartsPtr = cModel::getPartsPtr(a2, 0x10);
-    childParts_F4 = this->childParts_F4;
-    a4.x = 0.0;
-    a4.y = 0.0;
-    childParts_F4->pParent_6C = PartsPtr;
-    a4.z = 0.0;
-    a5.x = 500.0;
-    a5.y = 0.0;
-    a5.z = 0.0;
-    cLightInfo::init2(&this->LightInfo_164, 1u, 1, &a4, &a5, 1u);
-    this->m_pParent_34C = a2;
+    PartsPtr = cModel::getPartsPtr(model, 0x10);
+    childParts = this->childParts_F4;
+    vec2.x = 0.0;
+    vec2.y = 0.0;
+    childParts->pParent_6C = PartsPtr;
+    vec2.z = 0.0;
+    vec3.x = 500.0;
+    vec3.y = 0.0;
+    vec3.z = 0.0;
+    cLightInfo::init2(&this->LightInfo_164, 1u, 1, &vec2, &vec3, 1u);
+    this->m_pParent_34C = model;
     this->motionDataBackup_32C = (uint16_t *)((char *)pG->pWep_44 + pG->pWep_44[0x2D]);
     this->motionData_330 = (uint16_t *)((char *)pG->pWep_44 + pG->pWep_44[0x2D]);
     cObjWep::resetMotion(this);
-    v5 = cModel::getPartsPtr(this, 4);
-    v5->scale_AC.x = 0.0;
-    v5->scale_AC.y = 0.0;
-    v5->scale_AC.z = 0.0;
-    *((_DWORD *)this + 0xDC) = 0;
+    part = cModel::getPartsPtr(this, 4);
+    part->scale_AC.x = 0.0;
+    part->scale_AC.y = 0.0;
+    part->scale_AC.z = 0.0;
+    *((uint32_t *)this + 0xDC) = 0;
     this->bureX_334 = 0.10000737;
     this->bureY_338 = 0.049916416;
     this->bureSpeedX_33C = 0.0049986229;
@@ -383,8 +391,9 @@ void __thiscall cObjBow::init(cObjWep *this, cModel *a2)
 // FO: 0x00511BC0 | RVA: 0x005127C0 | VA: 0x009127C0 | address: VERIFIED
 // 1.1.0 FO: 0x00512E30 | RVA: 0x00513A30 | VA: 0x00913A30 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cObjWep *__thiscall cObjBow::cObjBow_0(cObjWep *this)
+cObjWep *cObjBow::cObjBow_0(cObjWep *this)
 {
   cObjWep::cObjWep(this);
   this->__vftable = &cObjBow::`vftable';
@@ -396,8 +405,9 @@ cObjWep *__thiscall cObjBow::cObjBow_0(cObjWep *this)
 // FO: 0x00511BE0 | RVA: 0x005127E0 | VA: 0x009127E0 | address: VERIFIED
 // 1.1.0 FO: 0x00512E50 | RVA: 0x00513A50 | VA: 0x00913A50 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cObjWep *__thiscall cObjAllow::cObjAllow_0(cObjWep *this)
+cObjWep *cObjAllow::cObjAllow_0(cObjWep *this)
 {
   cObjWep::cObjWep(this);
   this->__vftable = &cObjAllow::`vftable';
@@ -410,10 +420,11 @@ cObjWep *__thiscall cObjAllow::cObjAllow_0(cObjWep *this)
 // 1.1.0 FO: 0x00512E70 | RVA: 0x00513A70 | VA: 0x00913A70 | code: same
 // GameCube name: cObjBow::~cObjBow
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cObjBow::cObjBow_dtor_0(cUnit_vtbl **this)
+void cObjBow::cObjBow_dtor_0(cUnit_vtbl **this)
 {
-  *(this + 1) = (cUnit_vtbl *)((unsigned int)*(this + 1) & 0xFFFFF9FE);
+  *(this + 1) = (cUnit_vtbl *)((uint32_t)*(this + 1) & 0xFFFFF9FE);
   *this = &cUnit::`vftable';
 }
 
@@ -423,10 +434,11 @@ void __thiscall cObjBow::cObjBow_dtor_0(cUnit_vtbl **this)
 // 1.1.0 FO: 0x00512E90 | RVA: 0x00513A90 | VA: 0x00913A90 | code: same
 // GameCube name: cObjAllow::~cObjAllow
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cObjAllow::cObjAllow_dtor_0(cUnit_vtbl **this)
+void cObjAllow::cObjAllow_dtor_0(cUnit_vtbl **this)
 {
-  *(this + 1) = (cUnit_vtbl *)((unsigned int)*(this + 1) & 0xFFFFF9FE);
+  *(this + 1) = (cUnit_vtbl *)((uint32_t)*(this + 1) & 0xFFFFF9FE);
   *this = &cUnit::`vftable';
 }
 
@@ -436,28 +448,28 @@ void __thiscall cObjAllow::cObjAllow_dtor_0(cUnit_vtbl **this)
 // 1.1.0 FO: 0x00512EB0 | RVA: 0x00513AB0 | VA: 0x00913AB0 | code: same
 // address taken by: prologPl_wep28
 //======================================================================
-void __cdecl Wep28_init(cPlayer *pEm)
+void Wep28_init(cPlayer *pEm)
 {
-  cObjWep *Back; // eax
-  cObjWep *v2; // esi
-  cObjWep *v3; // eax
-  cObjWep *v4; // esi
+  cObjWep *Back;
+  cObjWep *wepObj;
+  cObjWep *wepObj2;
+  cObjWep *wepObj3;
 
   Back = (cObjWep *)cManager_cObj_::createBack(&ObjMgr, 0x11);
-  v2 = Back;
+  wepObj = Back;
   if ( Back )
   {
     pEm->Wep_7D8->m_pWep_34 = Back;
     Back->init(Back, pEm);
-    v2->setMotion(v2, pEm);
-    v3 = (cObjWep *)cManager_cObj_::createBack(&ObjMgr, 0x10);
-    v4 = v3;
-    if ( v3 )
+    wepObj->setMotion(wepObj, pEm);
+    wepObj2 = (cObjWep *)cManager_cObj_::createBack(&ObjMgr, 0x10);
+    wepObj3 = wepObj2;
+    if ( wepObj2 )
     {
-      pEm->Wep_7D8->m_pWepHand_38 = v3;
-      v3->init(v3, pEm);
-      cObjWep::setDisp(v4, 1, 0);
-      pEm->Wep_7D8->m_pWep_34[1].__vftable = (cObjWep_vtbl *)v4;
+      pEm->Wep_7D8->m_pWepHand_38 = wepObj2;
+      wepObj2->init(wepObj2, pEm);
+      cObjWep::setDisp(wepObj3, 1, 0);
+      pEm->Wep_7D8->m_pWep_34[1].__vftable = (cObjWep_vtbl *)wepObj3;
       EspDataLoad((uint32_t)pG->pWep_44 + pG->pWep_44[4], 0x53u, ESP_DATALOAD_MULTI_ERROR);
     }
     else
@@ -476,14 +488,15 @@ void __cdecl Wep28_init(cPlayer *pEm)
 // FO: 0x00511D30 | RVA: 0x00512930 | VA: 0x00912930 | address: VERIFIED
 // 1.1.0 FO: 0x00512FA0 | RVA: 0x00513BA0 | VA: 0x00913BA0 | code: same
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-cObjWep *__stdcall cObjBow::cObjBow(cObjWep *a1)
+cObjWep *cObjBow::cObjBow(cObjWep *wepObj)
 {
-  if ( !a1 )
+  if ( !wepObj )
     return 0;
-  cObjWep::cObjWep(a1);
-  a1->__vftable = &cObjBow::`vftable';
-  return a1;
+  cObjWep::cObjWep(wepObj);
+  wepObj->__vftable = &cObjBow::`vftable';
+  return wepObj;
 }
 
 //======================================================================
@@ -491,14 +504,15 @@ cObjWep *__stdcall cObjBow::cObjBow(cObjWep *a1)
 // FO: 0x00511D60 | RVA: 0x00512960 | VA: 0x00912960 | address: VERIFIED
 // 1.1.0 FO: 0x00512FD0 | RVA: 0x00513BD0 | VA: 0x00913BD0 | code: same
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-cObjWep *__stdcall cObjAllow::cObjAllow(cObjWep *a1)
+cObjWep *cObjAllow::cObjAllow(cObjWep *wepObj)
 {
-  if ( !a1 )
+  if ( !wepObj )
     return 0;
-  cObjWep::cObjWep(a1);
-  a1->__vftable = &cObjAllow::`vftable';
-  return a1;
+  cObjWep::cObjWep(wepObj);
+  wepObj->__vftable = &cObjAllow::`vftable';
+  return wepObj;
 }
 
 //======================================================================
@@ -507,10 +521,11 @@ cObjWep *__stdcall cObjAllow::cObjAllow(cObjWep *a1)
 // 1.1.0 FO: 0x00513000 | RVA: 0x00513C00 | VA: 0x00913C00 | code: same
 // GameCube name: cObjBow::~cObjBow
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cUnit_vtbl **__thiscall cObjBow::cObjBow_dtor(cUnit_vtbl **this, int a2)
+cUnit_vtbl **cObjBow::cObjBow_dtor(cUnit_vtbl **this, int a2)
 {
-  *(this + 1) = (cUnit_vtbl *)((unsigned int)*(this + 1) & 0xFFFFF9FE);
+  *(this + 1) = (cUnit_vtbl *)((uint32_t)*(this + 1) & 0xFFFFF9FE);
   *this = &cUnit::`vftable';
   return this;
 }
@@ -521,10 +536,11 @@ cUnit_vtbl **__thiscall cObjBow::cObjBow_dtor(cUnit_vtbl **this, int a2)
 // 1.1.0 FO: 0x00513020 | RVA: 0x00513C20 | VA: 0x00913C20 | code: same
 // GameCube name: cObjAllow::~cObjAllow
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cUnit_vtbl **__thiscall cObjAllow::cObjAllow_dtor(cUnit_vtbl **this, int a2)
+cUnit_vtbl **cObjAllow::cObjAllow_dtor(cUnit_vtbl **this, int a2)
 {
-  *(this + 1) = (cUnit_vtbl *)((unsigned int)*(this + 1) & 0xFFFFF9FE);
+  *(this + 1) = (cUnit_vtbl *)((uint32_t)*(this + 1) & 0xFFFFF9FE);
   *this = &cUnit::`vftable';
   return this;
 }
@@ -535,7 +551,7 @@ cUnit_vtbl **__thiscall cObjAllow::cObjAllow_dtor(cUnit_vtbl **this, int a2)
 // 1.1.0 FO: 0x00513040 | RVA: 0x00513C40 | VA: 0x00913C40 | code: same
 // address taken by: prologPl_wep28
 //======================================================================
-void __cdecl ObjKlauBow_init(cObj *pObj)
+void ObjKlauBow_init(cObj *pObj)
 {
   if ( pObj )
   {
@@ -550,7 +566,7 @@ void __cdecl ObjKlauBow_init(cObj *pObj)
 // 1.1.0 FO: 0x00513070 | RVA: 0x00513C70 | VA: 0x00913C70 | code: same
 // address taken by: prologPl_wep28
 //======================================================================
-void __cdecl ObjKlauAllow_init(cObj *pObj)
+void ObjKlauAllow_init(cObj *pObj)
 {
   if ( pObj )
   {

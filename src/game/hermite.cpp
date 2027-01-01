@@ -14,10 +14,10 @@ float flt_859778; // weak | EXE VA 0x00C55EF8 (1.1.0: 0x00C59778) VERIFIED
 // 1.1.0 FO: 0x00240260 | RVA: 0x00240E60 | VA: 0x00640E60 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl Hermite_1Clear(HERMITE_1_PTR *pCurve)
+void Hermite_1Clear(HERMITE_1_PTR *pCurve)
 {
-  int v1; // esi
-  HERMITE_1_POINT *Point_4; // edi
+  int v1;
+  HERMITE_1_POINT *Point;
 
   v1 = 0;
   if ( pCurve->nPoint_0 <= 0 )
@@ -26,12 +26,12 @@ void __cdecl Hermite_1Clear(HERMITE_1_PTR *pCurve)
   }
   else
   {
-    Point_4 = pCurve->Point_4;
+    Point = pCurve->Point_4;
     do
     {
-      bzero(Point_4, 0x10u);
+      bzero(Point, 0x10u);
       ++v1;
-      ++Point_4;
+      ++Point;
     }
     while ( v1 < pCurve->nPoint_0 );
     pCurve->nPoint_0 = 0;
@@ -44,7 +44,7 @@ void __cdecl Hermite_1Clear(HERMITE_1_PTR *pCurve)
 // 1.1.0 FO: 0x002402B0 | RVA: 0x00240EB0 | VA: 0x00640EB0 | code: same
 // called by: nobody found
 //======================================================================
-bool __cdecl Hermite_1CurveRight(HERMITE_1_PTR *pCurve, float frame)
+bool Hermite_1CurveRight(HERMITE_1_PTR *pCurve, float frame)
 {
   return pCurve
       && pCurve->nPoint_0 > 0
@@ -57,53 +57,54 @@ bool __cdecl Hermite_1CurveRight(HERMITE_1_PTR *pCurve, float frame)
 // FO: 0x002401D0 | RVA: 0x00240DD0 | VA: 0x00640DD0 | address: VERIFIED
 // 1.1.0 FO: 0x00240300 | RVA: 0x00240F00 | VA: 0x00640F00 | code: same
 // called by: nobody found
+// call: void __usercall Hermite_1Scale(HERMITE_1_PTR *result@<eax>, HERMITE_1_PTR *pScurve, float Hscale, float Vscale)
 //======================================================================
-void __usercall Hermite_1Scale(HERMITE_1_PTR *result@<eax>, HERMITE_1_PTR *pScurve, float Hscale, float Vscale)
+void Hermite_1Scale(HERMITE_1_PTR *result, HERMITE_1_PTR *pScurve, float Hscale, float Vscale)
 {
-  int v5; // edx
-  double v6; // st7
-  float *dQ_8; // eax
-  double v8; // st6
-  double v9; // st5
-  int v10; // edx
-  double v11; // st7
-  float *v12; // eax
-  double Q_4; // st6
-  double v14; // st5
-  float pScurvea; // [esp+8h] [ebp+8h]
+  int v5;
+  double Hscale2;
+  float *dQ;
+  double pScurvea2;
+  double v9;
+  int v10;
+  double Vscale2;
+  float *dQ2;
+  double Q_4;
+  double v14;
+  float pScurvea;
 
   v5 = 0;
   pScurvea = pScurve->Point_4[0].T_0;
   if ( pScurve->nPoint_0 > 0 )
   {
-    v6 = Hscale;
-    dQ_8 = pScurve->Point_4[0].dQ_8;
-    v8 = pScurvea;
+    Hscale2 = Hscale;
+    dQ = pScurve->Point_4[0].dQ_8;
+    pScurvea2 = pScurvea;
     do
     {
       ++v5;
-      v9 = dQ_8[0xFFFFFFFE] - v8;
-      dQ_8 += 4;
-      dQ_8[0xFFFFFFFA] = v9 * v6 + v8;
-      dQ_8[0xFFFFFFFC] = dQ_8[0xFFFFFFFC] / v6;
-      dQ_8[0xFFFFFFFD] = dQ_8[0xFFFFFFFD] / v6;
+      v9 = dQ[-2] - pScurvea2;
+      dQ += 4;
+      dQ[-6] = v9 * Hscale2 + pScurvea2;
+      dQ[-4] = dQ[-4] / Hscale2;
+      dQ[-3] = dQ[-3] / Hscale2;
     }
     while ( v5 < pScurve->nPoint_0 );
   }
   v10 = 0;
   if ( pScurve->nPoint_0 > 0 )
   {
-    v11 = Vscale;
-    v12 = pScurve->Point_4[0].dQ_8;
+    Vscale2 = Vscale;
+    dQ2 = pScurve->Point_4[0].dQ_8;
     Q_4 = pScurve->Point_4[0].Q_4;
     do
     {
       ++v10;
-      v14 = v12[0xFFFFFFFF] - Q_4;
-      v12 += 4;
-      v12[0xFFFFFFFB] = v14 * v11 + Q_4;
-      v12[0xFFFFFFFC] = v11 * v12[0xFFFFFFFC];
-      v12[0xFFFFFFFD] = v12[0xFFFFFFFD] * v11;
+      v14 = dQ2[-1] - Q_4;
+      dQ2 += 4;
+      dQ2[-5] = v14 * Vscale2 + Q_4;
+      dQ2[-4] = Vscale2 * dQ2[-4];
+      dQ2[-3] = dQ2[-3] * Vscale2;
     }
     while ( v10 < pScurve->nPoint_0 );
   }
@@ -115,32 +116,32 @@ void __usercall Hermite_1Scale(HERMITE_1_PTR *result@<eax>, HERMITE_1_PTR *pScur
 // 1.1.0 FO: 0x002403B0 | RVA: 0x00240FB0 | VA: 0x00640FB0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl Hermite_1Trans(HERMITE_1_PTR *pScurve, float Xoffset, float Yoffset)
+void Hermite_1Trans(HERMITE_1_PTR *pScurve, float Xoffset, float Yoffset)
 {
-  HERMITE_1_POINT *Point_4; // ecx
-  int v5; // edx
-  double v6; // st6
-  float *p_Q_4; // ecx
-  int v8; // edx
-  double v9; // st6
-  float pScurvea; // [esp+8h] [ebp+8h]
-  float pScurveb; // [esp+8h] [ebp+8h]
+  HERMITE_1_POINT *Point;
+  int v5;
+  double v6;
+  float *p_Q;
+  int v8;
+  double v9;
+  float pScurvea;
+  float pScurveb;
 
-  Point_4 = pScurve->Point_4;
+  Point = pScurve->Point_4;
   v5 = 0;
-  for ( pScurvea = Xoffset - pScurve->Point_4[0].T_0; v5 < pScurve->nPoint_0; Point_4[0xFFFFFFFF].T_0 = v6 )
+  for ( pScurvea = Xoffset - pScurve->Point_4[0].T_0; v5 < pScurve->nPoint_0; Point[-1].T_0 = v6 )
   {
     ++v5;
-    v6 = Point_4->T_0 + pScurvea;
-    ++Point_4;
+    v6 = Point->T_0 + pScurvea;
+    ++Point;
   }
-  p_Q_4 = &pScurve->Point_4[0].Q_4;
+  p_Q = &pScurve->Point_4[0].Q_4;
   v8 = 0;
-  for ( pScurveb = Yoffset - pScurve->Point_4[0].Q_4; v8 < pScurve->nPoint_0; p_Q_4[0xFFFFFFFC] = v9 )
+  for ( pScurveb = Yoffset - pScurve->Point_4[0].Q_4; v8 < pScurve->nPoint_0; p_Q[-4] = v9 )
   {
     ++v8;
-    v9 = *p_Q_4 + pScurveb;
-    p_Q_4 += 4;
+    v9 = *p_Q + pScurveb;
+    p_Q += 4;
   }
 }
 
@@ -150,95 +151,95 @@ void __cdecl Hermite_1Trans(HERMITE_1_PTR *pScurve, float Xoffset, float Yoffset
 // 1.1.0 FO: 0x00240420 | RVA: 0x00241020 | VA: 0x00641020 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl Hermite_1Reverse(HERMITE_1_PTR *pScurve)
+void Hermite_1Reverse(HERMITE_1_PTR *pScurve)
 {
-  int nPoint_0; // edi
-  uint32_t v3; // esi
-  char *v4; // eax
-  char *v5; // edx
-  HERMITE_1_POINT *Point_4; // ecx
-  int v7; // eax
-  double T_0; // st7
-  double v9; // st6
-  float *v10; // edx
-  unsigned int v11; // esi
-  float *p_Q_4; // ecx
-  double v13; // st5
-  int v14; // edi
-  float *v15; // edx
-  float *v16; // ecx
-  int v17; // [esp+10h] [ebp-4h]
-  char *addr; // [esp+1Ch] [ebp+8h]
+  int nPoint;
+  uint32_t nPoint2;
+  char *debugAllocRet;
+  char *v5;
+  HERMITE_1_POINT *Point;
+  int v7;
+  double T_0;
+  double v9;
+  float *v10;
+  uint32_t v11;
+  float *p_Q;
+  double v13;
+  int v14;
+  float *p_Q2;
+  float *v16;
+  int nPoint3;
+  char *addr;
 
-  nPoint_0 = pScurve->nPoint_0;
-  v3 = 0x10 * pScurve->nPoint_0;
-  v4 = (char *)Debug_alloc(v3, 1);
-  addr = v4;
-  if ( nPoint_0 > 0 )
+  nPoint = pScurve->nPoint_0;
+  nPoint2 = 0x10 * pScurve->nPoint_0;
+  debugAllocRet = (char *)Debug_alloc(nPoint2, 1);
+  addr = debugAllocRet;
+  if ( nPoint > 0 )
   {
-    v5 = v4;
-    Point_4 = pScurve->Point_4;
-    v17 = nPoint_0;
+    v5 = debugAllocRet;
+    Point = pScurve->Point_4;
+    nPoint3 = nPoint;
     do
     {
-      *(float *)v5 = Point_4->T_0;
-      *((_DWORD *)v5 + 1) = LODWORD(Point_4->Q_4);
-      *((_DWORD *)v5 + 2) = LODWORD(Point_4->dQ_8[0]);
-      *((_DWORD *)v5 + 3) = LODWORD(Point_4->dQ_8[1]);
-      ++Point_4;
+      *(float *)v5 = Point->T_0;
+      *((uint32_t *)v5 + 1) = LODWORD(Point->Q_4);
+      *((uint32_t *)v5 + 2) = LODWORD(Point->dQ_8[0]);
+      *((uint32_t *)v5 + 3) = LODWORD(Point->dQ_8[1]);
+      ++Point;
       v5 += 0x10;
-      --v17;
+      --nPoint3;
     }
-    while ( v17 );
+    while ( nPoint3 );
   }
   v7 = 0;
   T_0 = pScurve->Point_4[0].T_0;
-  v9 = *(float *)((char *)pScurve + v3 - 0xC);
-  if ( nPoint_0 >= 4 )
+  v9 = *(float *)((char *)pScurve + nPoint2 - 0xC);
+  if ( nPoint >= 4 )
   {
-    v10 = (float *)&addr[v3 - 0xC];
-    v11 = ((unsigned int)(nPoint_0 - 4) >> 2) + 1;
-    p_Q_4 = &pScurve->Point_4[0].Q_4;
+    v10 = (float *)&addr[nPoint2 - 0xC];
+    v11 = ((uint32_t)(nPoint - 4) >> 2) + 1;
+    p_Q = &pScurve->Point_4[0].Q_4;
     v7 = 4 * v11;
     do
     {
-      p_Q_4 += 0x10;
-      v13 = v9 - v10[0xFFFFFFFF];
+      p_Q += 0x10;
+      v13 = v9 - v10[-1];
       v10 += 0xFFFFFFF0;
       --v11;
-      p_Q_4[0xFFFFFFEF] = v13 + T_0;
-      p_Q_4[0xFFFFFFF0] = v10[0x10];
-      p_Q_4[0xFFFFFFF1] = -v10[0x12];
-      p_Q_4[0xFFFFFFF2] = -v10[0x11];
-      p_Q_4[0xFFFFFFF3] = v9 - v10[0xB] + T_0;
-      p_Q_4[0xFFFFFFF4] = v10[0xC];
-      p_Q_4[0xFFFFFFF5] = -v10[0xE];
-      p_Q_4[0xFFFFFFF6] = -v10[0xD];
-      p_Q_4[0xFFFFFFF7] = v9 - v10[7] + T_0;
-      p_Q_4[0xFFFFFFF8] = v10[8];
-      p_Q_4[0xFFFFFFF9] = -v10[0xA];
-      p_Q_4[0xFFFFFFFA] = -v10[9];
-      p_Q_4[0xFFFFFFFB] = v9 - v10[3] + T_0;
-      p_Q_4[0xFFFFFFFC] = v10[4];
-      p_Q_4[0xFFFFFFFD] = -v10[6];
-      p_Q_4[0xFFFFFFFE] = -v10[5];
+      p_Q[-17] = v13 + T_0;
+      p_Q[-16] = v10[0x10];
+      p_Q[-15] = -v10[0x12];
+      p_Q[-14] = -v10[0x11];
+      p_Q[-13] = v9 - v10[0xB] + T_0;
+      p_Q[-12] = v10[0xC];
+      p_Q[-11] = -v10[0xE];
+      p_Q[-10] = -v10[0xD];
+      p_Q[-9] = v9 - v10[7] + T_0;
+      p_Q[-8] = v10[8];
+      p_Q[-7] = -v10[0xA];
+      p_Q[-6] = -v10[9];
+      p_Q[-5] = v9 - v10[3] + T_0;
+      p_Q[-4] = v10[4];
+      p_Q[-3] = -v10[6];
+      p_Q[-2] = -v10[5];
     }
     while ( v11 );
   }
-  if ( v7 < nPoint_0 )
+  if ( v7 < nPoint )
   {
-    v14 = nPoint_0 - v7;
-    v15 = &pScurve->Point_4[v7].Q_4;
+    v14 = nPoint - v7;
+    p_Q2 = &pScurve->Point_4[v7].Q_4;
     v16 = (float *)&addr[0x10 * v14 - 0xC];
     do
     {
       v16 += 0xFFFFFFFC;
-      v15 += 4;
+      p_Q2 += 4;
       --v14;
-      v15[0xFFFFFFFB] = v9 - v16[3] + T_0;
-      v15[0xFFFFFFFC] = v16[4];
-      v15[0xFFFFFFFD] = -v16[6];
-      v15[0xFFFFFFFE] = -v16[5];
+      p_Q2[-5] = v9 - v16[3] + T_0;
+      p_Q2[-4] = v16[4];
+      p_Q2[-3] = -v16[6];
+      p_Q2[-2] = -v16[5];
     }
     while ( v14 );
   }
@@ -251,42 +252,42 @@ void __cdecl Hermite_1Reverse(HERMITE_1_PTR *pScurve)
 // 1.1.0 FO: 0x002405F0 | RVA: 0x002411F0 | VA: 0x006411F0 | code: same
 // called by: PathGetMatEm
 //======================================================================
-void __cdecl Hermite_1(HERMITE_1_POINT *pH0, HERMITE_1_POINT *pH1, float t, float *pP)
+void Hermite_1(HERMITE_1_POINT *pH0, HERMITE_1_POINT *pH1, float t, float *pP)
 {
-  double v6; // st7
-  double v7; // st6
-  double v8; // st5
-  double v9; // st4
-  double v10; // st3
-  double v11; // st4
-  double v12; // st7
-  float pH0a; // [esp+8h] [ebp+8h]
-  float pH1a; // [esp+Ch] [ebp+Ch]
-  float pH1b; // [esp+Ch] [ebp+Ch]
-  float pH1c; // [esp+Ch] [ebp+Ch]
-  float pH1d; // [esp+Ch] [ebp+Ch]
-  float pH1e; // [esp+Ch] [ebp+Ch]
-  float pH1f; // [esp+Ch] [ebp+Ch]
-  float pH1g; // [esp+Ch] [ebp+Ch]
-  float pH1h; // [esp+Ch] [ebp+Ch]
-  float ta; // [esp+10h] [ebp+10h]
+  double pH1a2;
+  double pH1b2;
+  double pH1c2;
+  double pH1d2;
+  double v10;
+  double pH1e2;
+  double v12;
+  float pH0a;
+  float pH1a;
+  float pH1b;
+  float pH1c;
+  float pH1d;
+  float pH1e;
+  float pH1f;
+  float pH1g;
+  float pH1h;
+  float ta;
 
   pH1a = pH1->T_0 - pH0->T_0;
-  v6 = pH1a;
+  pH1a2 = pH1a;
   pH1b = (t - pH0->T_0) / pH1a;
-  v7 = pH1b;
+  pH1b2 = pH1b;
   pH1c = pH1b * pH1b;
-  v8 = pH1c;
-  pH1d = pH1c * v7;
-  v9 = pH1d;
-  pH0a = pH1d - v8;
-  pH1e = v8 * 3.0;
-  v10 = v9;
-  v11 = pH1e;
+  pH1c2 = pH1c;
+  pH1d = pH1c * pH1b2;
+  pH1d2 = pH1d;
+  pH0a = pH1d - pH1c2;
+  pH1e = pH1c2 * 3.0;
+  v10 = pH1d2;
+  pH1e2 = pH1e;
   pH1f = v10 + v10;
-  ta = v11 - pH1f;
-  pH1g = v7 + pH0a - v8;
-  v12 = v6 * (pH0a * pH1->dQ_8[1] + pH1g * pH0->dQ_8[0]);
+  ta = pH1e2 - pH1f;
+  pH1g = pH1b2 + pH0a - pH1c2;
+  v12 = pH1a2 * (pH0a * pH1->dQ_8[1] + pH1g * pH0->dQ_8[0]);
   pH1h = 1.0 - ta;
   *pP = v12 + ta * pH1->Q_4 + pH1h * pH0->Q_4;
 }
@@ -297,34 +298,34 @@ void __cdecl Hermite_1(HERMITE_1_POINT *pH0, HERMITE_1_POINT *pH1, float t, floa
 // 1.1.0 FO: 0x002406C0 | RVA: 0x002412C0 | VA: 0x006412C0 | code: same
 // called by: PathGetMatEm
 //======================================================================
-void __cdecl Hermite_1_dt(HERMITE_1_POINT *pH0, HERMITE_1_POINT *pH1, float t, float *pT)
+void Hermite_1_dt(HERMITE_1_POINT *pH0, HERMITE_1_POINT *pH1, float t, float *pT)
 {
-  double v6; // st7
-  double v7; // st6
-  double v8; // st5
-  double v9; // st6
-  float pH0a; // [esp+8h] [ebp+8h]
-  float pH1a; // [esp+Ch] [ebp+Ch]
-  float pH1b; // [esp+Ch] [ebp+Ch]
-  float pH1c; // [esp+Ch] [ebp+Ch]
-  float pH1d; // [esp+Ch] [ebp+Ch]
-  float pH1e; // [esp+Ch] [ebp+Ch]
-  float pH1f; // [esp+Ch] [ebp+Ch]
-  float pH1g; // [esp+Ch] [ebp+Ch]
+  double pH1a2;
+  double pH1b2;
+  double pH1e2;
+  double pH1f2;
+  float pH0a;
+  float pH1a;
+  float pH1b;
+  float pH1c;
+  float pH1d;
+  float pH1e;
+  float pH1f;
+  float pH1g;
 
   pH1a = pH1->T_0 - pH0->T_0;
-  v6 = pH1a;
+  pH1a2 = pH1a;
   pH1b = (t - pH0->T_0) / pH1a;
-  v7 = pH1b;
-  pH0a = v7 + v7;
-  pH1c = v7 * v7;
+  pH1b2 = pH1b;
+  pH0a = pH1b2 + pH1b2;
+  pH1c = pH1b2 * pH1b2;
   pH1d = pH1c * 3.0;
   pH1e = pH1d - pH0a;
-  v8 = pH1e;
+  pH1e2 = pH1e;
   pH1f = pH1e - pH0a + 1.0;
-  v9 = pH1f;
-  pH1g = pH1f + v8 - 1.0;
-  *pT = v6 * (v9 * pH0->dQ_8[0] + v8 * pH1->dQ_8[1]) + pH1->Q_4 * -pH1g + pH1g * pH0->Q_4;
+  pH1f2 = pH1f;
+  pH1g = pH1f + pH1e2 - 1.0;
+  *pT = pH1a2 * (pH1f2 * pH0->dQ_8[0] + pH1e2 * pH1->dQ_8[1]) + pH1->Q_4 * -pH1g + pH1g * pH0->Q_4;
 }
 
 //======================================================================
@@ -334,29 +335,29 @@ void __cdecl Hermite_1_dt(HERMITE_1_POINT *pH0, HERMITE_1_POINT *pH1, float t, f
 // GameCube name: Hermite_1CurveCalc
 // called by: Hermite_1CurveCalc, UpdateHermiteCurveAlpha, idR330::move, idSysMove00, idSysMove01, idSysMove02, idSysMove03
 //======================================================================
-float __cdecl Hermite_1CurveCalc_0(HERMITE_1_PTR *pCurve, float frame)
+float Hermite_1CurveCalc_0(HERMITE_1_PTR *pCurve, float frame)
 {
-  int v2; // edx
-  double v3; // st7
-  float *i; // ecx
-  double v6; // st6
-  double v7; // st7
-  double v8; // st6
-  double v9; // st5
-  double v10; // st4
-  double v11; // st3
-  double v12; // st4
-  double v13; // st7
-  float v15; // [esp+4h] [ebp-8h]
-  float v16; // [esp+8h] [ebp-4h]
-  float v17; // [esp+14h] [ebp+8h]
-  float pCurveb; // [esp+14h] [ebp+8h]
-  float pCurvec; // [esp+14h] [ebp+8h]
-  float pCurved; // [esp+14h] [ebp+8h]
-  float pCurvee; // [esp+14h] [ebp+8h]
-  float pCurvef; // [esp+14h] [ebp+8h]
-  float pCurveg; // [esp+14h] [ebp+8h]
-  float pCurveh; // [esp+14h] [ebp+8h]
+  int v2;
+  double frame2;
+  float *i;
+  double v6;
+  double v7;
+  double pCurveb2;
+  double pCurvec2;
+  double pCurved2;
+  double v11;
+  double pCurvee2;
+  double v13;
+  float v15;
+  float v16;
+  float v17;
+  float pCurveb;
+  float pCurvec;
+  float pCurved;
+  float pCurvee;
+  float pCurvef;
+  float pCurveg;
+  float pCurveh;
 
   v2 = 0;
   if ( pCurve->nPoint_0 - 1 <= 0 )
@@ -365,31 +366,31 @@ float __cdecl Hermite_1CurveCalc_0(HERMITE_1_PTR *pCurve, float frame)
   }
   else
   {
-    v3 = frame;
-    for ( i = (float *)&pCurve[1].nPoint_0; i[0xFFFFFFFC] > v3 || *i < v3; i += 4 )
+    frame2 = frame;
+    for ( i = (float *)&pCurve[1].nPoint_0; i[-4] > frame2 || *i < frame2; i += 4 )
     {
       if ( ++v2 >= pCurve->nPoint_0 - 1 )
         return 0.0;
     }
-    v17 = *i - i[0xFFFFFFFC];
-    v6 = (v3 - i[0xFFFFFFFC]) / v17;
+    v17 = *i - i[-4];
+    v6 = (frame2 - i[-4]) / v17;
     v7 = v17;
     pCurveb = v6;
-    v8 = pCurveb;
+    pCurveb2 = pCurveb;
     pCurvec = pCurveb * pCurveb;
-    v9 = pCurvec;
-    pCurved = pCurvec * v8;
-    v10 = pCurved;
-    v16 = pCurved - v9;
-    pCurvee = v9 * 3.0;
-    v11 = v10;
-    v12 = pCurvee;
+    pCurvec2 = pCurvec;
+    pCurved = pCurvec * pCurveb2;
+    pCurved2 = pCurved;
+    v16 = pCurved - pCurvec2;
+    pCurvee = pCurvec2 * 3.0;
+    v11 = pCurved2;
+    pCurvee2 = pCurvee;
     pCurvef = v11 + v11;
-    v15 = v12 - pCurvef;
-    pCurveg = v8 + v16 - v9;
-    v13 = v7 * (v16 * i[3] + pCurveg * i[0xFFFFFFFE]);
+    v15 = pCurvee2 - pCurvef;
+    pCurveg = pCurveb2 + v16 - pCurvec2;
+    v13 = v7 * (v16 * i[3] + pCurveg * i[-2]);
     pCurveh = 1.0 - v15;
-    return v13 + v15 * i[1] + pCurveh * i[0xFFFFFFFD];
+    return v13 + v15 * i[1] + pCurveh * i[-3];
   }
 }
 
@@ -399,7 +400,7 @@ float __cdecl Hermite_1CurveCalc_0(HERMITE_1_PTR *pCurve, float frame)
 // 1.1.0 FO: 0x002408A0 | RVA: 0x002414A0 | VA: 0x006414A0 | code: same
 // called by: Event::FocusMove, Event::FogMove
 //======================================================================
-bool __cdecl Hermite_1CurveCalc(HERMITE_1_PTR *pCurve, float frame, float *pS)
+bool Hermite_1CurveCalc(HERMITE_1_PTR *pCurve, float frame, float *pS)
 {
   if ( !pS
     || !pCurve
@@ -419,7 +420,7 @@ bool __cdecl Hermite_1CurveCalc(HERMITE_1_PTR *pCurve, float frame, float *pS)
 // 1.1.0 FO: 0x00240910 | RVA: 0x00241510 | VA: 0x00641510 | code: same
 // called by: nobody found
 //======================================================================
-float __cdecl tanf(float a1)
+float tanf(float a1)
 {
   return tan(a1);
 }
@@ -430,8 +431,9 @@ float __cdecl tanf(float a1)
 // 1.1.0 FO: 0x00240930 | RVA: 0x00241530 | VA: 0x00641530 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_WORD *__thiscall zeroInit_241400(_WORD *this)
+uint16_t *zeroInit_241400(uint16_t *this)
 {
   *this = 0;
   return this;
@@ -442,8 +444,9 @@ _WORD *__thiscall zeroInit_241400(_WORD *this)
 // FO: 0x00240810 | RVA: 0x00241410 | VA: 0x00641410 | address: VERIFIED
 // 1.1.0 FO: 0x00240940 | RVA: 0x00241540 | VA: 0x00641540 | code: same
 // called by: idSysMove00, idSysMove03
+// call: __thiscall
 //======================================================================
-_WORD *__thiscall FixedFrame16::operator=(_WORD *this, float a2)
+uint16_t *FixedFrame16::operator=(uint16_t *this, float a2)
 {
   *this = (int)(a2 * 64.0);
   return this;
@@ -455,8 +458,9 @@ _WORD *__thiscall FixedFrame16::operator=(_WORD *this, float a2)
 // 1.1.0 FO: 0x00240990 | RVA: 0x00241590 | VA: 0x00641590 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-bool __thiscall compare_241460(unsigned __int16 *this, int a2)
+bool compare_241460(uint16_t *this, int a2)
 {
   return *this <= a2 << 6;
 }
@@ -471,7 +475,6 @@ char QTEactive_Get_maybe()
 {
   return QTEactive;
 }
-// 863A58: using guessed type char QTEactive;
 
 //======================================================================
 // iLastUsedController_Get_maybe
@@ -494,7 +497,6 @@ int lastUsedControllerID_Get_maybe()
 {
   return lastUsedControllerID;
 }
-// 863A5C: using guessed type int lastUsedControllerID;
 
 //======================================================================
 // dynInit_flt_859778_plusPi_6FD990
@@ -507,6 +509,4 @@ void dynInit_flt_859778_plusPi_6FD990()
 {
   flt_859778 = flt_8069A8 + 3.141592741012573;
 }
-// 8069A8: using guessed type float flt_8069A8;
-// 859778: using guessed type float flt_859778;
 

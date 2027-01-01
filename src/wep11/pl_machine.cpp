@@ -35,7 +35,7 @@ float flt_87D534; // weak | EXE VA 0x00C79CB4 (1.1.0: 0x00C7D534) VERIFIED
 // 1.1.0 FO: 0x0051EEF0 | RVA: 0x0051FAF0 | VA: 0x0091FAF0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl wep11_r3_set10(cPlayer *pEm)
+void wep11_r3_set10(cPlayer *pEm)
 {
   cModel::motionMove(pEm);
 }
@@ -46,7 +46,7 @@ void __cdecl wep11_r3_set10(cPlayer *pEm)
 // 1.1.0 FO: 0x0051EF00 | RVA: 0x0051FB00 | VA: 0x0091FB00 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl wep11_r3_set40(cPlayer *pEm)
+void wep11_r3_set40(cPlayer *pEm)
 {
   if ( cModel::motionMove(pEm) || (Key.btn_on_18.lo & 0x10F) != 0 )
     pEm->r_no_3_FF = 0;
@@ -58,26 +58,26 @@ void __cdecl wep11_r3_set40(cPlayer *pEm)
 // 1.1.0 FO: 0x0051EF40 | RVA: 0x0051FB40 | VA: 0x0091FB40 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl wep11_r3_ready00(cPlayer *pEm)
+void wep11_r3_ready00(cPlayer *pEm)
 {
-  double v2; // st6
-  cParts *PartsPtr; // eax
-  char *v4; // eax
-  GLOBAL_WK *v5; // edx
-  bool v6; // zf
-  cParts *v7; // eax
-  char *v8; // eax
-  double Mot_frame_24; // st7
-  uint32_t *m_MotTbl_46C; // edx
-  uint32_t v11; // edi
-  bool v12; // zf
-  float pEma; // [esp+1Ch] [ebp+8h]
-  float pEmb; // [esp+1Ch] [ebp+8h]
-  float pEmc; // [esp+1Ch] [ebp+8h]
+  double v2;
+  cParts *PartsPtr;
+  char *pWep;
+  GLOBAL_WK *game;
+  bool flag;
+  cParts *part;
+  char *pWep2;
+  double Mot_frame;
+  uint32_t *MotTbl;
+  uint32_t mot0;
+  bool flag2;
+  float pEma;
+  float pEmb;
+  float pEmc;
 
-  v6 = PlKnifeToWepReady == 0;
+  flag = PlKnifeToWepReady == 0;
   pEm->m_Work1_42C = 0;
-  if ( v6 )
+  if ( flag )
   {
     pEm->Wep_7D8->m_CenterY_2C = 0.0;
     pEm->m_Fwork0_448 = 0.0;
@@ -102,33 +102,33 @@ void __cdecl wep11_r3_ready00(cPlayer *pEm)
       wep_pitch.z = 0.0;
     }
     cPlNeck::init(pEm->Neck_7DC, 0, 0, 0);
-    if ( pG->weapon_no_4FC0 == 0xB )
+    if ( pG->weapon_no_4FC0 == WEP_TMP )
     {
       PartsPtr = cModel::getPartsPtr(pEm, 0xA);
       SndCall(2u, 9u, &PartsPtr->world_70, 0, 0, 0);
     }
     cPlWep::lockInit(pEm->Wep_7D8);
     flt_87D534 = 0.0;
-    v4 = (char *)pG->pWep_44 + pG->pWep_44[0x1A];
+    pWep = (char *)pG->pWep_44 + pG->pWep_44[0x1A];
     if ( WPadMode == 1 )
     {
       pEm->field_320 = 0;
-      v5 = pG;
+      game = pG;
       if ( pG->curPlType_4FC8 )
-        v6 = pG->curPlType_4FC8 == PlayerType_Ada;
+        flag = pG->curPlType_4FC8 == PlayerType_Ada;
       else
-        v6 = pG->subCostume_4FCB == 2;
-      if ( v6 )
+        flag = pG->subCostume_4FCB == 2;
+      if ( flag )
       {
         pEm->field_320 = 1;
-        v5 = pG;
+        game = pG;
       }
       cMot3::set(
         &mot3,
         pEm,
-        (uint32_t)v4,
-        (uint32_t)v5->pWep_44 + v5->pWep_44[0x1F],
-        (uint32_t)v5->pWep_44 + v5->pWep_44[0x21],
+        (uint32_t)pWep,
+        (uint32_t)game->pWep_44 + game->pWep_44[0x1F],
+        (uint32_t)game->pWep_44 + game->pWep_44[0x21],
         0,
         3u,
         PUSH,
@@ -137,7 +137,7 @@ void __cdecl wep11_r3_ready00(cPlayer *pEm)
     }
     else
     {
-      cMot3::set(&mot3, pEm, (uint32_t)v4, (uint32_t)v4, (uint32_t)v4, 0, 3u, PUSH, (MOTION_FLAGS_mb)4u, 0);
+      cMot3::set(&mot3, pEm, (uint32_t)pWep, (uint32_t)pWep, (uint32_t)pWep, 0, 3u, PUSH, (MOTION_FLAGS_mb)4u, 0);
     }
     cMot3::move(&mot3, m3r.m_Val0_0);
     pEm->r_no_3_FF = 1;
@@ -158,43 +158,43 @@ void __cdecl wep11_r3_ready00(cPlayer *pEm)
       wep_pitch.z = 0.0;
     }
     cPlNeck::init(pEm->Neck_7DC, 0, 0, 0);
-    if ( pG->weapon_no_4FC0 == 0xB )
+    if ( pG->weapon_no_4FC0 == WEP_TMP )
     {
-      v7 = cModel::getPartsPtr(pEm, 0xA);
-      SndCall(2u, 9u, &v7->world_70, 0, 0, 0);
+      part = cModel::getPartsPtr(pEm, 0xA);
+      SndCall(2u, 9u, &part->world_70, 0, 0, 0);
     }
     cPlWep::lockInit(pEm->Wep_7D8);
     flt_87D534 = 0.0;
     if ( WPadMode == 1 )
     {
-      Mot_frame_24 = pEm->Motion_1D8.Mot_frame_24;
-      m_MotTbl_46C = pEm->m_MotTbl_46C;
-      v11 = m_MotTbl_46C[0x57];
+      Mot_frame = pEm->Motion_1D8.Mot_frame_24;
+      MotTbl = pEm->m_MotTbl_46C;
+      mot0 = MotTbl[0x57];
       pEm->field_320 = 0;
       if ( pG->curPlType_4FC8 )
-        v12 = pG->curPlType_4FC8 == PlayerType_Ada;
+        flag2 = pG->curPlType_4FC8 == PlayerType_Ada;
       else
-        v12 = pG->subCostume_4FCB == 2;
-      if ( v12 )
+        flag2 = pG->subCostume_4FCB == 2;
+      if ( flag2 )
         pEm->field_320 = 1;
       flt_87D534 = 7.0;
       pEm->field_320 = 1;
       cMot3::set(
         &mot3,
         pEm,
-        v11,
+        mot0,
         (uint32_t)pG->pWep_44 + pG->pWep_44[0x1F],
         (uint32_t)pG->pWep_44 + pG->pWep_44[0x21],
-        m_MotTbl_46C[0x58],
+        MotTbl[0x58],
         8u,
         PUSH,
         (MOTION_FLAGS_mb)4u,
-        (unsigned __int16)(int)Mot_frame_24);
+        (uint16_t)(int)Mot_frame);
     }
     else
     {
-      v8 = (char *)pG->pWep_44 + pG->pWep_44[0x1A];
-      cMot3::set(&mot3, pEm, (uint32_t)v8, (uint32_t)v8, (uint32_t)v8, 0, 3u, PUSH, (MOTION_FLAGS_mb)4u, 0);
+      pWep2 = (char *)pG->pWep_44 + pG->pWep_44[0x1A];
+      cMot3::set(&mot3, pEm, (uint32_t)pWep2, (uint32_t)pWep2, (uint32_t)pWep2, 0, 3u, PUSH, (MOTION_FLAGS_mb)4u, 0);
     }
     cMot3::move(&mot3, m3r.m_Val0_0);
     cModel::motionMove(pEm);
@@ -202,10 +202,6 @@ void __cdecl wep11_r3_ready00(cPlayer *pEm)
     byte_87D530 = 0;
   }
 }
-// 8666DC: using guessed type char PlKnifeToWepReady;
-// 87D530: using guessed type char byte_87D530;
-// 87D534: using guessed type float flt_87D534;
-// E224B0: using guessed type int WPadMode;
 
 //======================================================================
 // wep11_r3_ready10
@@ -213,20 +209,20 @@ void __cdecl wep11_r3_ready00(cPlayer *pEm)
 // 1.1.0 FO: 0x0051F380 | RVA: 0x0051FF80 | VA: 0x0091FF80 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl wep11_r3_ready10(cPlayer *pEm)
+void wep11_r3_ready10(cPlayer *pEm)
 {
-  cPlWep *Wep_7D8; // eax
-  cParts *PartsPtr; // eax
-  float v4; // [esp+Ch] [ebp-4h]
-  float pEma; // [esp+18h] [ebp+8h]
+  cPlWep *Wep;
+  cParts *PartsPtr;
+  float v4;
+  float pEma;
 
   v4 = 5.0;
   if ( pEm->Motion_1D8.Seq_frame_B8 <= 3.0 )
   {
-    Wep_7D8 = pEm->Wep_7D8;
-    pEma = Wep_7D8->m_CamAdjY_30 / (4.0 - pEm->Motion_1D8.Seq_frame_B8);
+    Wep = pEm->Wep_7D8;
+    pEma = Wep->m_CamAdjY_30 / (4.0 - pEm->Motion_1D8.Seq_frame_B8);
     pEm->ang_A0.y = pEma + pEm->ang_A0.y;
-    Wep_7D8->m_CamAdjY_30 = Wep_7D8->m_CamAdjY_30 - pEma;
+    Wep->m_CamAdjY_30 = Wep->m_CamAdjY_30 - pEma;
   }
   if ( MotionCheckCrossFrame(&pEm->Motion_1D8, 2.0) )
   {
@@ -237,7 +233,7 @@ void __cdecl wep11_r3_ready10(cPlayer *pEm)
     v4 = flt_87D534 + 5.0;
   if ( v4 <= (double)pEm->Motion_1D8.Seq_frame_B8 )
   {
-    *(_DWORD *)&pEm->r_no_0_FC = 0x4010600;
+    *(uint32_t *)&pEm->r_no_0_FC = 0x4010600;
     pEm->m_Work0_428 = 0;
   }
   MotionMove(pEm, 0);
@@ -246,8 +242,6 @@ void __cdecl wep11_r3_ready10(cPlayer *pEm)
   if ( WPadMode != 1 )
     cPlWaist::set(pEm->Waist_7E0, 0.0, 0.40000001);
 }
-// 87D534: using guessed type float flt_87D534;
-// E224B0: using guessed type int WPadMode;
 
 //======================================================================
 // wep11_r3_ready20
@@ -255,15 +249,15 @@ void __cdecl wep11_r3_ready10(cPlayer *pEm)
 // 1.1.0 FO: 0x0051F520 | RVA: 0x00520120 | VA: 0x00920120 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl wep11_r3_ready20(cPlayer *pEm)
+void wep11_r3_ready20(cPlayer *pEm)
 {
-  cParts *PartsPtr; // eax
+  cParts *PartsPtr;
 
   if ( MotionMove(pEm, 0) )
   {
     PartsPtr = cModel::getPartsPtr(pEm, 0x14);
     SndCall(5u, 0, &PartsPtr->world_70, 0, 0, 0);
-    *(_DWORD *)&pEm->r_no_0_FC = 0x10600;
+    *(uint32_t *)&pEm->r_no_0_FC = 0x10600;
     pEm->m_Work0_428 = 0;
   }
   m3r.m_Val0_0 = m3r.m_Delay_8 * m3r.m_Val0_0 + (1.0 - m3r.m_Delay_8) * m3r.m_Val1_4;
@@ -271,7 +265,6 @@ void __cdecl wep11_r3_ready20(cPlayer *pEm)
   if ( WPadMode != 1 )
     cPlWaist::set(pEm->Waist_7E0, 0.0, 0.40000001);
 }
-// E224B0: using guessed type int WPadMode;
 
 //======================================================================
 // wep11_r3_set00
@@ -279,7 +272,7 @@ void __cdecl wep11_r3_ready20(cPlayer *pEm)
 // 1.1.0 FO: 0x0051F600 | RVA: 0x00520200 | VA: 0x00920200 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl wep11_r3_set00(cPlayer *pEm)
+void wep11_r3_set00(cPlayer *pEm)
 {
   cMot3::set(
     &mot3,
@@ -303,16 +296,16 @@ void __cdecl wep11_r3_set00(cPlayer *pEm)
 // 1.1.0 FO: 0x0051F690 | RVA: 0x00520290 | VA: 0x00920290 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl wep11_r3_fire00(cPlayer *pEm)
+void wep11_r3_fire00(cPlayer *pEm)
 {
-  cParts *v1; // eax
-  const float *v2; // edi
-  uint32_t *pWep_44; // eax
-  cParts *PartsPtr; // eax
-  const float *v5; // edi
-  cPlWep *Wep_7D8; // ecx
-  float ang_x; // [esp+10h] [ebp-14h] BYREF
-  Vec a; // [esp+14h] [ebp-10h] BYREF
+  cParts *part;
+  const float *mat;
+  uint32_t *pWep;
+  cParts *PartsPtr;
+  const float *mat2;
+  cPlWep *Wep;
+  float ang_x;
+  Vec a;
 
   cObjWep::trigger(pEm->Wep_7D8->m_pWep_34);
   if ( pEm->m_Work7_444 )
@@ -334,14 +327,14 @@ void __cdecl wep11_r3_fire00(cPlayer *pEm)
     cModel::partsWorldCalc(pEm);
     PartsPtr = cModel::getPartsPtr(pEm, 0xA);
     stru_87D524.x = 0.0;
-    v5 = PartsPtr->mat_C[0];
+    mat2 = PartsPtr->mat_C[0];
     stru_87D524.y = -24.0;
     stru_87D524.z = 38.330002;
     PSMTXMultVec(PartsPtr->mat_C, &stru_87D524, &stru_87D524);
     stru_87D518.x = -50000.0;
     stru_87D518.y = fRand1_1() * 200.0;
     stru_87D518.z = fRand1_1() * 200.0;
-    PSMTXMultVecSR((const float (*)[4])v5, &stru_87D518, &stru_87D518);
+    PSMTXMultVecSR((const float (*)[4])mat2, &stru_87D518, &stru_87D518);
     if ( WPadMode == 1 && GetPlWepWiiSightPos(&a, pEm, pG->weapon_no_4FC0, 0xA, 3, 0) )
     {
       PSVECSubtract(&a, &stru_87D524, &a);
@@ -354,16 +347,16 @@ void __cdecl wep11_r3_fire00(cPlayer *pEm)
   {
     cPlBody::waistMove(pEm->Body_7E4, 0);
     cModel::partsWorldCalc(pEm);
-    v1 = cModel::getPartsPtr(pEm, 0xA);
+    part = cModel::getPartsPtr(pEm, 0xA);
     stru_87D524.x = 0.0;
-    v2 = v1->mat_C[0];
+    mat = part->mat_C[0];
     stru_87D524.y = -24.0;
     stru_87D524.z = 38.330002;
-    PSMTXMultVec(v1->mat_C, &stru_87D524, &stru_87D524);
+    PSMTXMultVec(part->mat_C, &stru_87D524, &stru_87D524);
     stru_87D518.x = -50000.0;
     stru_87D518.y = fRand1_1() * 200.0;
     stru_87D518.z = fRand1_1() * 200.0;
-    PSMTXMultVecSR((const float (*)[4])v2, &stru_87D518, &stru_87D518);
+    PSMTXMultVecSR((const float (*)[4])mat, &stru_87D518, &stru_87D518);
     if ( WPadMode == 1 && GetPlWepWiiSightPos(&a, pEm, pG->weapon_no_4FC0, 0xA, 3, 0) )
     {
       PSVECSubtract(&a, &stru_87D524, &a);
@@ -371,13 +364,13 @@ void __cdecl wep11_r3_fire00(cPlayer *pEm)
     }
     PSVECAdd(&stru_87D524, &stru_87D518, &stru_87D518);
     PlWepHitCheck2(pEm, &stru_87D524, &stru_87D518, pG->weapon_no_4FC0, 0, 6000.0);
-    pWep_44 = pG->pWep_44;
+    pWep = pG->pWep_44;
     cMot3::set(
       &mot3,
       pEm,
-      (uint32_t)pWep_44 + pWep_44[0x1C],
-      (uint32_t)pWep_44 + pWep_44[0x20],
-      (uint32_t)pWep_44 + pWep_44[0x22],
+      (uint32_t)pWep + pWep[0x1C],
+      (uint32_t)pWep + pWep[0x20],
+      (uint32_t)pWep + pWep[0x22],
       0,
       0,
       PUSH,
@@ -386,9 +379,9 @@ void __cdecl wep11_r3_fire00(cPlayer *pEm)
     cMot3::move(&mot3, m3r.m_Val0_0);
     MotionMove(pEm, 0);
   }
-  Wep_7D8 = pEm->Wep_7D8;
+  Wep = pEm->Wep_7D8;
   pEm->m_Work7_444 = 1;
-  *(_WORD *)&Wep_7D8->m_pWep_34->r_no_0_352 = 3;
+  *(uint16_t *)&Wep->m_pWep_34->r_no_0_352 = 3;
   LODWORD(pEm->m_Work5_43C) = 1;
   pEm->m_Work4_mb_438 = 1;
   ang_x = m3r.m_Val0_0;
@@ -399,7 +392,6 @@ void __cdecl wep11_r3_fire00(cPlayer *pEm)
   cObjWep::drawLaserSight(pEm->Wep_7D8->m_pWep_34, 1, 0, 0);
   pEm->r_no_3_FF = 1;
 }
-// E224B0: using guessed type int WPadMode;
 
 //======================================================================
 // wep11_r3_fire10
@@ -407,9 +399,9 @@ void __cdecl wep11_r3_fire00(cPlayer *pEm)
 // 1.1.0 FO: 0x0051FB70 | RVA: 0x00520770 | VA: 0x00920770 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl wep11_r3_fire10(cPlayer *pEm)
+void wep11_r3_fire10(cPlayer *pEm)
 {
-  cParts *PartsPtr; // eax
+  cParts *PartsPtr;
 
   cModel::motionMove(pEm);
   cObjWep::drawLaserSight(pEm->Wep_7D8->m_pWep_34, 1, 1, 0);
@@ -427,24 +419,24 @@ void __cdecl wep11_r3_fire10(cPlayer *pEm)
         {
           PartsPtr = cModel::getPartsPtr(pEm, 4);
           SndCall(2u, 0x17u, &PartsPtr->world_70, 0, 0, 0);
-          *(_DWORD *)&pEm->r_no_0_FC = 0x10600;
+          *(uint32_t *)&pEm->r_no_0_FC = 0x10600;
         }
         pEm->m_Work0_428 = 1;
       }
       else
       {
         pEm->m_Work0_428 = 0;
-        *(_DWORD *)&pEm->r_no_0_FC = 0x10600;
+        *(uint32_t *)&pEm->r_no_0_FC = 0x10600;
       }
     }
     else if ( (pEm->stat_468 & 0x40) != 0 )
     {
       pEm->field_320 = 0;
-      *(_DWORD *)&pEm->r_no_0_FC = 0x1100;
+      *(uint32_t *)&pEm->r_no_0_FC = 0x1100;
     }
     else
     {
-      *(_DWORD *)&pEm->r_no_0_FC = 0x30600;
+      *(uint32_t *)&pEm->r_no_0_FC = 0x30600;
       pEm->field_320 = 0;
     }
   }
@@ -456,7 +448,7 @@ void __cdecl wep11_r3_fire10(cPlayer *pEm)
 // 1.1.0 FO: 0x0051FCA0 | RVA: 0x005208A0 | VA: 0x009208A0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl wep11_r2_down(cPlayer *pEm)
+void wep11_r2_down(cPlayer *pEm)
 {
   if ( dmMotCk() )
   {
@@ -469,12 +461,12 @@ void __cdecl wep11_r2_down(cPlayer *pEm)
       (MOTION_FLAGS_mb)5u,
       0.0,
       0);
-    *(_DWORD *)&pEm->r_no_0_FC = 0x20000;
+    *(uint32_t *)&pEm->r_no_0_FC = 0x20000;
   }
   else
   {
     pEm->m_Frame_544 = 0.0;
-    *(_DWORD *)&pEm->r_no_0_FC = 0x1000000;
+    *(uint32_t *)&pEm->r_no_0_FC = 0x1000000;
     pEm->m_Hokan_549 = 0xF;
   }
   cModel::motionMove(pEm);
@@ -487,7 +479,6 @@ void __cdecl wep11_r2_down(cPlayer *pEm)
     cPlWaist::set(pEm->Waist_7E0, 0.0, 0.40000001);
   }
 }
-// E224B0: using guessed type int WPadMode;
 
 //======================================================================
 // wep11_r2_reload
@@ -495,71 +486,71 @@ void __cdecl wep11_r2_down(cPlayer *pEm)
 // 1.1.0 FO: 0x0051FD80 | RVA: 0x00520980 | VA: 0x00920980 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl wep11_r2_reload(cPlayer *pEm)
+void wep11_r2_reload(cPlayer *pEm)
 {
-  uint32_t *pWep_44; // ecx
-  uint32_t v2; // edi
-  uint16_t *v3; // edi
-  cObjWep *m_pWep_34; // eax
-  cPlWep *Wep_7D8; // edx
-  cPlWep *v6; // edx
-  cObjWep *v7; // edx
-  cPlWep *v8; // edx
-  cObjWep *v9; // edx
-  uint32_t *v10; // edx
-  uint32_t v11; // edi
-  uint16_t *v12; // edi
-  cObjWep *v13; // eax
-  cPlWep *v14; // ecx
-  float r0; // [esp+4h] [ebp-14h]
+  uint32_t *pWep;
+  uint32_t v2;
+  uint16_t *pMot;
+  cObjWep *pWep2;
+  cPlWep *Wep;
+  cPlWep *Wep2;
+  cObjWep *pWep3;
+  cPlWep *Wep3;
+  cObjWep *pWep4;
+  uint32_t *pWep5;
+  uint32_t v11;
+  uint16_t *pMot2;
+  cObjWep *pWep6;
+  cPlWep *Wep4;
+  float r0;
 
   if ( WPadMode == 1 )
   {
     switch ( pEm->r_no_3_FF )
     {
-      case 0u:
+      case 0:
         if ( pG->weapon_lv_reload_4FCA == 1 )
         {
-          pWep_44 = pG->pWep_44;
-          v2 = pWep_44[0x23];
+          pWep = pG->pWep_44;
+          v2 = pWep[0x23];
         }
         else
         {
           if ( pG->weapon_lv_reload_4FCA == 2 )
           {
-            v3 = (uint16_t *)((char *)pG->pWep_44 + pG->pWep_44[0x24]);
+            pMot = (uint16_t *)((char *)pG->pWep_44 + pG->pWep_44[0x24]);
             goto LABEL_9;
           }
-          pWep_44 = pG->pWep_44;
-          v2 = pWep_44[0x1E];
+          pWep = pG->pWep_44;
+          v2 = pWep[0x1E];
         }
-        v3 = (uint16_t *)((char *)pWep_44 + v2);
+        pMot = (uint16_t *)((char *)pWep + v2);
 LABEL_9:
-        if ( pG->subCostume_4FCB == 2 && pG->curPlType_4FC8 == PlayerType_Leon && pG->weapon_no_4FC0 == 0xC )
+        if ( pG->subCostume_4FCB == 2 && pG->curPlType_4FC8 == PlayerType_Leon && pG->weapon_no_4FC0 == WEP_CHICAGO_TYPEWRITER )
         {
           ++pEm->Wep_7D8->m_pWep_34->m_EtcTimer_356;
-          m_pWep_34 = pEm->Wep_7D8->m_pWep_34;
-          if ( (char)m_pWep_34->m_EtcTimer_356 < 4 )
+          pWep2 = pEm->Wep_7D8->m_pWep_34;
+          if ( (char)pWep2->m_EtcTimer_356 < 4 )
           {
-            v3 = (uint16_t *)((char *)pG->pWep_44 + pG->pWep_44[0x23]);
+            pMot = (uint16_t *)((char *)pG->pWep_44 + pG->pWep_44[0x23]);
             pEm->Wep_7D8->m_pWep_34->SndIdStr_36C = SndStrPlayBlock(1, 0x10B, 0.0);
           }
           else
           {
-            m_pWep_34->m_EtcTimer_356 = 0;
-            v3 = (uint16_t *)((char *)pG->pWep_44 + pG->pWep_44[0x24]);
+            pWep2->m_EtcTimer_356 = 0;
+            pMot = (uint16_t *)((char *)pG->pWep_44 + pG->pWep_44[0x24]);
             pEm->Wep_7D8->m_pWep_34->SndIdStr_36C = SndStrPlayBlock(1, 0x10A, 0.0);
           }
         }
-        MotionSetCore(pEm, &pEm->Motion_1D8, v3, 0, 3u, (MOTION_FLAGS_mb)5u, 0.0, 0);
+        MotionSetCore(pEm, &pEm->Motion_1D8, pMot, 0, 3u, (MOTION_FLAGS_mb)5u, 0.0, 0);
         MotionMove(pEm, 0);
         pEm->Wep_7D8->m_WepUd_24 = 1;
-        Wep_7D8 = pEm->Wep_7D8;
+        Wep = pEm->Wep_7D8;
         pEm->r_no_3_FF = 1;
-        *(_WORD *)&Wep_7D8->m_pWep_34->r_no_0_352 = 5;
+        *(uint16_t *)&Wep->m_pWep_34->r_no_0_352 = 5;
         break;
-      case 1u:
-        if ( pG->subCostume_4FCB == 2 && pG->curPlType_4FC8 == PlayerType_Leon && pG->weapon_no_4FC0 == 0xC )
+      case 1:
+        if ( pG->subCostume_4FCB == 2 && pG->curPlType_4FC8 == PlayerType_Leon && pG->weapon_no_4FC0 == WEP_CHICAGO_TYPEWRITER )
           goto LABEL_29;
         r0 = GetWeaponReloadTime();
         if ( !MotionCheckCrossFrame(&pEm->Motion_1D8, r0) )
@@ -571,19 +562,19 @@ LABEL_9:
         }
         if ( (pEm->stat_468 & 0x40) == 0 )
           goto LABEL_64;
-        if ( pG->subCostume_4FCB == 2 && pG->curPlType_4FC8 == PlayerType_Leon && pG->weapon_no_4FC0 == 0xC )
+        if ( pG->subCostume_4FCB == 2 && pG->curPlType_4FC8 == PlayerType_Leon && pG->weapon_no_4FC0 == WEP_CHICAGO_TYPEWRITER )
         {
-          v6 = pEm->Wep_7D8;
-          if ( v6->m_pWep_34->SndIdStr_36C )
+          Wep2 = pEm->Wep_7D8;
+          if ( Wep2->m_pWep_34->SndIdStr_36C )
           {
-            SndStrStopBlock(v6->m_pWep_34->SndIdStr_36C);
+            SndStrStopBlock(Wep2->m_pWep_34->SndIdStr_36C);
             pEm->Wep_7D8->m_pWep_34->SndIdStr_36C = 0;
           }
         }
         pEm->field_320 = 0;
-        *(_DWORD *)&pEm->r_no_0_FC = 0x1100;
+        *(uint32_t *)&pEm->r_no_0_FC = 0x1100;
         return;
-      case 2u:
+      case 2:
         cMot3::set(
           &mot3,
           pEm,
@@ -598,25 +589,25 @@ LABEL_9:
         pEm->m_Work0_428 = 0;
         pEm->r_no_3_FF = 4;
         goto LABEL_32;
-      case 3u:
+      case 3:
         if ( MotionMove(pEm, 0) )
         {
-          if ( pG->subCostume_4FCB == 2 && pG->curPlType_4FC8 == PlayerType_Leon && pG->weapon_no_4FC0 == 0xC )
+          if ( pG->subCostume_4FCB == 2 && pG->curPlType_4FC8 == PlayerType_Leon && pG->weapon_no_4FC0 == WEP_CHICAGO_TYPEWRITER )
           {
-            v7 = pEm->Wep_7D8->m_pWep_34;
-            if ( v7->SndIdStr_36C )
+            pWep3 = pEm->Wep_7D8->m_pWep_34;
+            if ( pWep3->SndIdStr_36C )
             {
-              SndStrStopBlock(v7->SndIdStr_36C);
+              SndStrStopBlock(pWep3->SndIdStr_36C);
               pEm->Wep_7D8->m_pWep_34->SndIdStr_36C = 0;
             }
           }
-          *(_DWORD *)&pEm->r_no_0_FC = 0;
+          *(uint32_t *)&pEm->r_no_0_FC = 0;
         }
         return;
-      case 4u:
+      case 4:
 LABEL_32:
         if ( ++pEm->m_Work0_428 >= 9 )
-          *(_DWORD *)&pEm->r_no_0_FC = 0x10600;
+          *(uint32_t *)&pEm->r_no_0_FC = 0x10600;
         cMot3::move(&mot3, m3r.m_Val0_0);
         cModel::motionMove(pEm);
         PlWepLockCtrlUsePoint(pEm);
@@ -630,7 +621,7 @@ LABEL_32:
   {
     if ( pEm->r_no_3_FF == 1 )
     {
-      if ( pG->subCostume_4FCB == 2 && pG->curPlType_4FC8 == PlayerType_Leon && pG->weapon_no_4FC0 == 0xC
+      if ( pG->subCostume_4FCB == 2 && pG->curPlType_4FC8 == PlayerType_Leon && pG->weapon_no_4FC0 == WEP_CHICAGO_TYPEWRITER
         || !MotionCheckCrossFrame(&pEm->Motion_1D8, PlReloadEndTbl[pG->weapon_no_4FC0][pG->weapon_lv_reload_4FCA])
         || joyKamae() )
       {
@@ -638,21 +629,21 @@ LABEL_29:
         if ( MotionMove(pEm, 0) )
         {
           pEm->m_Work0_428 = 0;
-          *(_DWORD *)&pEm->r_no_0_FC = 0x10600;
+          *(uint32_t *)&pEm->r_no_0_FC = 0x10600;
         }
       }
       else if ( (pEm->stat_468 & 0x40) != 0 )
       {
-        if ( pG->subCostume_4FCB == 2 && pG->curPlType_4FC8 == PlayerType_Leon && pG->weapon_no_4FC0 == 0xC )
+        if ( pG->subCostume_4FCB == 2 && pG->curPlType_4FC8 == PlayerType_Leon && pG->weapon_no_4FC0 == WEP_CHICAGO_TYPEWRITER )
         {
-          v9 = pEm->Wep_7D8->m_pWep_34;
-          if ( v9->SndIdStr_36C )
+          pWep4 = pEm->Wep_7D8->m_pWep_34;
+          if ( pWep4->SndIdStr_36C )
           {
-            SndStrStopBlock(v9->SndIdStr_36C);
+            SndStrStopBlock(pWep4->SndIdStr_36C);
             pEm->Wep_7D8->m_pWep_34->SndIdStr_36C = 0;
           }
         }
-        *(_DWORD *)&pEm->r_no_0_FC = 0x1100;
+        *(uint32_t *)&pEm->r_no_0_FC = 0x1100;
       }
       else
       {
@@ -662,60 +653,59 @@ LABEL_64:
     }
     else if ( pEm->r_no_3_FF == 3 && MotionMove(pEm, 0) )
     {
-      if ( pG->subCostume_4FCB == 2 && pG->curPlType_4FC8 == PlayerType_Leon && pG->weapon_no_4FC0 == 0xC )
+      if ( pG->subCostume_4FCB == 2 && pG->curPlType_4FC8 == PlayerType_Leon && pG->weapon_no_4FC0 == WEP_CHICAGO_TYPEWRITER )
       {
-        v8 = pEm->Wep_7D8;
-        if ( v8->m_pWep_34->SndIdStr_36C )
+        Wep3 = pEm->Wep_7D8;
+        if ( Wep3->m_pWep_34->SndIdStr_36C )
         {
-          SndStrStopBlock(v8->m_pWep_34->SndIdStr_36C);
+          SndStrStopBlock(Wep3->m_pWep_34->SndIdStr_36C);
           pEm->Wep_7D8->m_pWep_34->SndIdStr_36C = 0;
         }
       }
-      *(_DWORD *)&pEm->r_no_0_FC = 0;
+      *(uint32_t *)&pEm->r_no_0_FC = 0;
     }
     return;
   }
   if ( pG->weapon_lv_reload_4FCA == 1 )
   {
-    v10 = pG->pWep_44;
-    v11 = v10[0x23];
+    pWep5 = pG->pWep_44;
+    v11 = pWep5[0x23];
   }
   else
   {
     if ( pG->weapon_lv_reload_4FCA == 2 )
     {
-      v12 = (uint16_t *)((char *)pG->pWep_44 + pG->pWep_44[0x24]);
+      pMot2 = (uint16_t *)((char *)pG->pWep_44 + pG->pWep_44[0x24]);
       goto LABEL_71;
     }
-    v10 = pG->pWep_44;
-    v11 = v10[0x1E];
+    pWep5 = pG->pWep_44;
+    v11 = pWep5[0x1E];
   }
-  v12 = (uint16_t *)((char *)v10 + v11);
+  pMot2 = (uint16_t *)((char *)pWep5 + v11);
 LABEL_71:
-  if ( pG->subCostume_4FCB == 2 && pG->curPlType_4FC8 == PlayerType_Leon && pG->weapon_no_4FC0 == 0xC )
+  if ( pG->subCostume_4FCB == 2 && pG->curPlType_4FC8 == PlayerType_Leon && pG->weapon_no_4FC0 == WEP_CHICAGO_TYPEWRITER )
   {
     ++pEm->Wep_7D8->m_pWep_34->m_EtcTimer_356;
-    v13 = pEm->Wep_7D8->m_pWep_34;
-    if ( (char)v13->m_EtcTimer_356 < 4 )
+    pWep6 = pEm->Wep_7D8->m_pWep_34;
+    if ( (char)pWep6->m_EtcTimer_356 < 4 )
     {
-      v12 = (uint16_t *)((char *)pG->pWep_44 + pG->pWep_44[0x23]);
+      pMot2 = (uint16_t *)((char *)pG->pWep_44 + pG->pWep_44[0x23]);
       pEm->Wep_7D8->m_pWep_34->SndIdStr_36C = SndStrPlayBlock(1, 0x10B, 0.0);
     }
     else
     {
-      v13->m_EtcTimer_356 = 0;
-      v12 = (uint16_t *)((char *)pG->pWep_44 + pG->pWep_44[0x24]);
+      pWep6->m_EtcTimer_356 = 0;
+      pMot2 = (uint16_t *)((char *)pG->pWep_44 + pG->pWep_44[0x24]);
       pEm->Wep_7D8->m_pWep_34->SndIdStr_36C = SndStrPlayBlock(1, 0x10A, 0.0);
     }
   }
-  MotionSetCore(pEm, &pEm->Motion_1D8, v12, 0, 3u, (MOTION_FLAGS_mb)5u, 0.0, 0);
+  MotionSetCore(pEm, &pEm->Motion_1D8, pMot2, 0, 3u, (MOTION_FLAGS_mb)5u, 0.0, 0);
   MotionMove(pEm, 0);
   pEm->Wep_7D8->m_WepUd_24 = 1;
-  v14 = pEm->Wep_7D8;
+  Wep4 = pEm->Wep_7D8;
   pEm->r_no_3_FF = 1;
-  *(_WORD *)&v14->m_pWep_34->r_no_0_352 = 5;
+  *(uint16_t *)&Wep4->m_pWep_34->r_no_0_352 = 5;
 }
-// E224B0: using guessed type int WPadMode;
 
 //======================================================================
 // wep11_r2_ready
@@ -723,18 +713,18 @@ LABEL_71:
 // 1.1.0 FO: 0x00520500 | RVA: 0x00521100 | VA: 0x00921100 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl wep11_r2_ready(cPlayer *pEm)
+void wep11_r2_ready(cPlayer *pEm)
 {
-  cParts *PartsPtr; // eax
-  Vec pCross; // [esp+8h] [ebp-1Ch] BYREF
-  Vec src; // [esp+14h] [ebp-10h] BYREF
+  cParts *PartsPtr;
+  Vec pCross;
+  Vec src;
 
   wep11_r3_ready_tbl[pEm->r_no_3_FF](pEm);
   if ( WPadMode == 1 )
     PlWepLockCtrlUsePoint(pEm);
   if ( joyKamae() )
   {
-    if ( pG->curPlType_4FC8 == PlayerType_Ada && pG->weapon_no_4FC0 == 0xC
+    if ( pG->curPlType_4FC8 == PlayerType_Ada && pG->weapon_no_4FC0 == WEP_CHICAGO_TYPEWRITER
       || !cPlayer::keyReload(pEm)
       || !pEm->Wep_7D8->m_pWep_34->reloadable(pEm->Wep_7D8->m_pWep_34) )
     {
@@ -749,16 +739,16 @@ void __cdecl wep11_r2_ready(cPlayer *pEm)
     else
     {
       pEm->Wep_7D8->m_Flag_26 |= 1u;
-      *(_DWORD *)&pEm->r_no_0_FC = 0x40600;
+      *(uint32_t *)&pEm->r_no_0_FC = 0x40600;
       pEm->m_Work0_428 = 1;
     }
   }
   else
   {
     if ( (pEm->stat_468 & 0x40) != 0 )
-      *(_DWORD *)&pEm->r_no_0_FC = 0x1100;
+      *(uint32_t *)&pEm->r_no_0_FC = 0x1100;
     else
-      *(_DWORD *)&pEm->r_no_0_FC = 0;
+      *(uint32_t *)&pEm->r_no_0_FC = 0;
     pEm->field_320 = 0;
     if ( WPadMode == 1 )
     {
@@ -767,7 +757,6 @@ void __cdecl wep11_r2_ready(cPlayer *pEm)
     }
   }
 }
-// E224B0: using guessed type int WPadMode;
 
 //======================================================================
 // wep11_r2_set
@@ -775,10 +764,10 @@ void __cdecl wep11_r2_ready(cPlayer *pEm)
 // 1.1.0 FO: 0x005206C0 | RVA: 0x005212C0 | VA: 0x009212C0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl wep11_r2_set(cPlayer *pEm)
+void wep11_r2_set(cPlayer *pEm)
 {
-  GLOBAL_WK *v1; // eax
-  cParts *PartsPtr; // eax
+  GLOBAL_WK *game;
+  cParts *PartsPtr;
 
   wep11_r3_set_tbl[pEm->r_no_3_FF](pEm);
   PlWepLockCtrl(pEm, 0);
@@ -786,9 +775,9 @@ void __cdecl wep11_r2_set(cPlayer *pEm)
   if ( !joyKamae() )
   {
     if ( (pEm->stat_468 & 0x40) != 0 )
-      *(_DWORD *)&pEm->r_no_0_FC = 0x1100;
+      *(uint32_t *)&pEm->r_no_0_FC = 0x1100;
     else
-      *(_DWORD *)&pEm->r_no_0_FC = 0x30600;
+      *(uint32_t *)&pEm->r_no_0_FC = 0x30600;
     pEm->field_320 = 0;
     if ( WPadMode == 1 )
     {
@@ -804,17 +793,17 @@ void __cdecl wep11_r2_set(cPlayer *pEm)
 LABEL_9:
       pEm->m_Work6_440 = 0;
       pEm->m_Work7_444 = 0;
-      *(_DWORD *)&pEm->r_no_0_FC = 0x20600;
+      *(uint32_t *)&pEm->r_no_0_FC = 0x20600;
       PlWepLockRandInit();
       return;
     }
     if ( pEm->Wep_7D8->m_pWep_34->reloadable(pEm->Wep_7D8->m_pWep_34) )
     {
-      v1 = pG;
-      if ( pG->curPlType_4FC8 != PlayerType_Ada || pG->weapon_no_4FC0 != 0xC )
+      game = pG;
+      if ( pG->curPlType_4FC8 != PlayerType_Ada || pG->weapon_no_4FC0 != WEP_CHICAGO_TYPEWRITER )
       {
         pEm->Wep_7D8->m_Flag_26 |= 1u;
-        *(_DWORD *)&pEm->r_no_0_FC = 0x40600;
+        *(uint32_t *)&pEm->r_no_0_FC = 0x40600;
         return;
       }
       goto LABEL_18;
@@ -826,18 +815,17 @@ LABEL_9:
   {
     goto LABEL_9;
   }
-  v1 = pG;
+  game = pG;
 LABEL_18:
-  if ( (v1->curPlType_4FC8 != PlayerType_Ada || v1->weapon_no_4FC0 != 0xC)
+  if ( (game->curPlType_4FC8 != PlayerType_Ada || game->weapon_no_4FC0 != WEP_CHICAGO_TYPEWRITER)
     && cPlayer::keyReload(pEm)
     && pEm->Wep_7D8->m_pWep_34->reloadable(pEm->Wep_7D8->m_pWep_34) )
   {
     pEm->Wep_7D8->m_Flag_26 |= 1u;
     pEm->m_Work0_428 = 1;
-    *(_DWORD *)&pEm->r_no_0_FC = 0x40600;
+    *(uint32_t *)&pEm->r_no_0_FC = 0x40600;
   }
 }
-// E224B0: using guessed type int WPadMode;
 
 //======================================================================
 // wep11_r2_fire
@@ -845,7 +833,7 @@ LABEL_18:
 // 1.1.0 FO: 0x005208C0 | RVA: 0x005214C0 | VA: 0x009214C0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl wep11_r2_fire(cPlayer *pEm)
+void wep11_r2_fire(cPlayer *pEm)
 {
   PlWepLockCtrl(pEm, 0);
   wep11_r3_fire_tbl[pEm->r_no_3_FF](pEm);
@@ -857,13 +845,11 @@ void __cdecl wep11_r2_fire(cPlayer *pEm)
 // 1.1.0 FO: 0x005208F0 | RVA: 0x005214F0 | VA: 0x009214F0 | code: same
 // address taken by: prologPl_wep11, prologPl_wep12, prologPl_wep27, prologPl_wep29, prologPl_wep39, prologPl_wep49
 //======================================================================
-void __cdecl PlMachineMove(cPlayer *pEm)
+void PlMachineMove(cPlayer *pEm)
 {
   wep11_r2_move_tbl[pEm->r_no_2_FE](pEm);
   cPlWep::lockMove(pEm->Wep_7D8);
   if ( WPadMode == 1 )
     PlKnifeToWepReady = 0;
 }
-// 8666DC: using guessed type char PlKnifeToWepReady;
-// E224B0: using guessed type int WPadMode;
 

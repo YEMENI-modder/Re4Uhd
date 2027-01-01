@@ -13,10 +13,11 @@ float flt_87C120; // weak | EXE VA 0x00C788A0 (1.1.0: 0x00C7C120) VERIFIED
 // FO: 0x003E5840 | RVA: 0x003E6440 | VA: 0x007E6440 | address: VERIFIED
 // 1.1.0 FO: 0x003E69E0 | RVA: 0x003E75E0 | VA: 0x007E75E0 | code: same
 // called by: nobody found
+// call: int __usercall st4_set@<eax>(int a1@<eax>, void (__stdcall *a2)()@<ecx>, void (__stdcall *a3)())
 //======================================================================
-int __usercall st4_set@<eax>(int a1@<eax>, void (__stdcall *a2)()@<ecx>, void (__stdcall *a3)())
+int st4_set(int a1, void (*a2)(), void (*a3)())
 {
-  int result; // eax
+  int result;
 
   result = a1;
   St4_data_tbl[result].pInit_4 = a2;
@@ -30,7 +31,7 @@ int __usercall st4_set@<eax>(int a1@<eax>, void (__stdcall *a2)()@<ecx>, void (_
 // 1.1.0 FO: 0x003E6A10 | RVA: 0x003E7610 | VA: 0x007E7610 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl prologSt4()
+void prologSt4()
 {
   St4_data_tbl[0].pInit_4 = R400Init;
   St4_data_tbl[0].pMain_8 = R400Main;
@@ -80,8 +81,9 @@ void unresolvedSt4()
 // FO: 0x003E5A30 | RVA: 0x003E6630 | VA: 0x007E6630 | address: VERIFIED
 // 1.1.0 FO: 0x003E6BD0 | RVA: 0x003E77D0 | VA: 0x007E77D0 | code: same
 // called by: R405Init
+// call: __stdcall
 //======================================================================
-void __stdcall st4_initAdaGame()
+void st4_initAdaGame()
 {
   if ( (pG->Flags_SCENARIO_2_52D4[0] & SCF_R405_ADA_GAME_INIT) == 0 )
     pG->Flags_SCENARIO_2_52D4[0] |= SCF_R405_ADA_GAME_INIT;
@@ -96,7 +98,7 @@ void __stdcall st4_initAdaGame()
 //======================================================================
 void st4_startAdaCountdown_3E6650()
 {
-  signed int Free; // eax
+  int Free;
 
   if ( (pG->Flags_SCENARIO_1_52D0[0] & SCF_ADA_COUNT_DOWN_START) != 0 )
   {
@@ -131,9 +133,9 @@ void st4_startAdaCountdown_3E6650()
 //======================================================================
 void st4_updateAdaCountdown_3E6750()
 {
-  int ces; // [esp+0h] [ebp-Ch] BYREF
-  int sec; // [esp+4h] [ebp-8h] BYREF
-  int min; // [esp+8h] [ebp-4h] BYREF
+  int ces;
+  int sec;
+  int min;
 
   if ( (pG->Flags_SCENARIO_1_52D0[0] & SCF_ADA_COUNT_DOWN_START) != 0 )
   {
@@ -158,6 +160,4 @@ void dynInit_flt_87C120_plusPi_6FFA60()
 {
   flt_87C120 = flt_81F480 + 3.141592741012573;
 }
-// 81F480: using guessed type float flt_81F480;
-// 87C120: using guessed type float flt_87C120;
 

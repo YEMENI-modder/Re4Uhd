@@ -32,12 +32,13 @@ float flt_8571E8; // weak | EXE VA 0x00C53968 (1.1.0: 0x00C571E8) VERIFIED
 // FO: 0x001AF080 | RVA: 0x001AFC80 | VA: 0x005AFC80 | address: VERIFIED
 // 1.1.0 FO: 0x001AF1B0 | RVA: 0x001AFDB0 | VA: 0x005AFDB0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEmRock *__thiscall cEmRock::cEmRock_0(cEmRock *this)
+cEmRock *cEmRock::cEmRock_0(cEmRock *this)
 {
   cModel::cModel(this);
   this->m_DmgInfo_328.m_Dist_mb_0 = 0.0;
-  *(_WORD *)&this->m_DmgInfo_328.m_Flag_4 = 0;
+  *(uint16_t *)&this->m_DmgInfo_328.m_Flag_4 = 0;
   this->kindid_12E = 0;
   this->be_flag_4 = UNIT_BE_FLAG_ALIVE|UNIT_BE_FLAG_MOVE;
   this->__vftable = &cEmRock::`vftable';
@@ -50,8 +51,9 @@ cEmRock *__thiscall cEmRock::cEmRock_0(cEmRock *this)
 // 1.1.0 FO: 0x001AF1F0 | RVA: 0x001AFDF0 | VA: 0x005AFDF0 | code: same
 // GameCube name: cEmRock::~cEmRock
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEmRock::cEmRock_dtor_0(cEmRock *this)
+void cEmRock::cEmRock_dtor_0(cEmRock *this)
 {
   this->be_flag_4 &= 0xFFFFF9FE;
   this->__vftable = (cEm_vtbl *)&cUnit::`vftable';
@@ -63,8 +65,9 @@ void __thiscall cEmRock::cEmRock_dtor_0(cEmRock *this)
 // 1.1.0 FO: 0x001AF210 | RVA: 0x001AFE10 | VA: 0x005AFE10 | code: same
 // GameCube name: cEmRock::~cEmRock
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEmRock *__thiscall cEmRock::cEmRock_dtor(cEmRock *this, int a2)
+cEmRock *cEmRock::cEmRock_dtor(cEmRock *this, int a2)
 {
   this->be_flag_4 &= 0xFFFFF9FE;
   this->__vftable = (cEm_vtbl *)&cUnit::`vftable';
@@ -76,8 +79,9 @@ cEmRock *__thiscall cEmRock::cEmRock_dtor(cEmRock *this, int a2)
 // FO: 0x001D4B30 | RVA: 0x001D5730 | VA: 0x005D5730 | address: VERIFIED
 // 1.1.0 FO: 0x001D4C60 | RVA: 0x001D5860 | VA: 0x005D5860 | code: same
 // called by: nobody found
+// call: void __usercall emRockDmCk(cEmRock *pEm@<eax>)
 //======================================================================
-void __usercall emRockDmCk(cEmRock *pEm@<eax>)
+void emRockDmCk(cEmRock *pEm)
 {
   if ( pEm->m_DmgInfo_328.m_Flag_4 )
     pEm->m_DmgInfo_328.m_Flag_4 = 0;
@@ -89,9 +93,9 @@ void __usercall emRockDmCk(cEmRock *pEm@<eax>)
 // 1.1.0 FO: 0x001D4C80 | RVA: 0x001D5880 | VA: 0x005D5880 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl emRock_R0_Init(cEmRock *pEm)
+void emRock_R0_Init(cEmRock *pEm)
 {
-  *(_DWORD *)&pEm->r_no_0_FC = 1;
+  *(uint32_t *)&pEm->r_no_0_FC = 1;
 }
 
 //======================================================================
@@ -100,7 +104,7 @@ void __cdecl emRock_R0_Init(cEmRock *pEm)
 // 1.1.0 FO: 0x001D4CA0 | RVA: 0x001D58A0 | VA: 0x005D58A0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl emRock_R0_Move(cEmRock *pEm)
+void emRock_R0_Move(cEmRock *pEm)
 {
   EmRock_R1_move_tbl[pEm->r_no_1_FD](pEm);
 }
@@ -111,7 +115,7 @@ void __cdecl emRock_R0_Move(cEmRock *pEm)
 // 1.1.0 FO: 0x001D4CD0 | RVA: 0x001D58D0 | VA: 0x005D58D0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl emRock_R1_Lost(cEmRock *pEm)
+void emRock_R1_Lost(cEmRock *pEm)
 {
   if ( pEm->r_no_2_FE )
   {
@@ -140,25 +144,25 @@ void __cdecl emRock_R1_Lost(cEmRock *pEm)
 // 1.1.0 FO: 0x001D4DA0 | RVA: 0x001D59A0 | VA: 0x005D59A0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl emRock_R1_Parent(cEmRock *pEm)
+void emRock_R1_Parent(cEmRock *pEm)
 {
-  cEm *pEm_oya_434; // ebx
-  float *v2; // edi
-  cParts *PartsPtr; // eax
-  Vec src; // [esp+Ch] [ebp-58h] BYREF
-  Vec unit; // [esp+18h] [ebp-4Ch] BYREF
-  Vec v6; // [esp+24h] [ebp-40h] BYREF
-  float ab[3][4]; // [esp+30h] [ebp-34h] BYREF
+  cEm *pEm_oya;
+  float *mat;
+  cParts *PartsPtr;
+  Vec src;
+  Vec unit;
+  Vec vec2;
+  float ab[3][4];
 
-  pEm_oya_434 = pEm->pEm_oya_434;
-  v2 = pEm->mat_C[0];
+  pEm_oya = pEm->pEm_oya_434;
+  mat = pEm->mat_C[0];
   RotMatrix(pEm->mat_C, &pEm->ang_A0);
   TransMatrix(pEm->mat_C, &pEm->pos_94);
   ScaleMatrix(pEm->mat_C, &pEm->scale_AC);
-  if ( pEm_oya_434 && pEm_oya_434->childParts_F4 )
+  if ( pEm_oya && pEm_oya->childParts_F4 )
   {
-    PartsPtr = cModel::getPartsPtr(pEm_oya_434, pEm->oya_parts_43C);
-    PSMTXConcat(PartsPtr->mat_C, (const float (*)[4])v2, ab);
+    PartsPtr = cModel::getPartsPtr(pEm_oya, pEm->oya_parts_43C);
+    PSMTXConcat(PartsPtr->mat_C, (const float (*)[4])mat, ab);
     if ( (pEm->Be_flg_408 & 1) == 0 )
     {
       src.x = ab[0][0];
@@ -167,29 +171,29 @@ void __cdecl emRock_R1_Parent(cEmRock *pEm)
       unit.x = ab[0][1];
       unit.y = ab[1][1];
       unit.z = ab[2][1];
-      v6.x = ab[0][2];
-      v6.y = ab[1][2];
-      v6.z = ab[2][2];
+      vec2.x = ab[0][2];
+      vec2.y = ab[1][2];
+      vec2.z = ab[2][2];
       if ( 0.0 == ab[0][0] && 0.0 == ab[1][0] && 0.0 == ab[2][0] )
         src.x = 1.0;
       PSVECNormalize(&src, &src);
       if ( 0.0 == unit.x && 0.0 == unit.y && 0.0 == unit.z )
         unit.y = 1.0;
       PSVECNormalize(&unit, &unit);
-      if ( 0.0 != v6.x || 0.0 != v6.y )
+      if ( 0.0 != vec2.x || 0.0 != vec2.y )
         goto LABEL_18;
-      if ( 0.0 == v6.z )
-        v6.z = 1.0;
-      if ( 0.0 == v6.z )
+      if ( 0.0 == vec2.z )
+        vec2.z = 1.0;
+      if ( 0.0 == vec2.z )
       {
-        v6.z = 0.0;
-        v6.y = 0.0;
-        v6.x = 0.0;
+        vec2.z = 0.0;
+        vec2.y = 0.0;
+        vec2.x = 0.0;
       }
       else
       {
 LABEL_18:
-        PSVECNormalize(&v6, &v6);
+        PSVECNormalize(&vec2, &vec2);
       }
       ab[0][0] = src.x;
       ab[1][0] = src.y;
@@ -197,11 +201,11 @@ LABEL_18:
       ab[0][1] = unit.x;
       ab[1][1] = unit.y;
       ab[2][1] = unit.z;
-      ab[0][2] = v6.x;
-      ab[1][2] = v6.y;
-      ab[2][2] = v6.z;
+      ab[0][2] = vec2.x;
+      ab[1][2] = vec2.y;
+      ab[2][2] = vec2.z;
     }
-    PSMTXCopy(ab, (float (*)[4])v2);
+    PSMTXCopy(ab, (float (*)[4])mat);
   }
   if ( pEm->Motion_1D8.fcvDataPtr_0 )
   {
@@ -221,14 +225,14 @@ LABEL_18:
 // 1.1.0 FO: 0x001D50A0 | RVA: 0x001D5CA0 | VA: 0x005D5CA0 | code: same
 // address taken by: plemDropEscAction
 //======================================================================
-void __cdecl plemDropEscape(cPlayer *pEm)
+void plemDropEscape(cPlayer *pEm)
 {
-  cEm *pEmCatch_3C0; // eax
-  cParts *PartsPtr; // eax
-  cParts *v3; // eax
+  cEm *pEmCatch;
+  cParts *PartsPtr;
+  cParts *part;
 
-  pEmCatch_3C0 = pEm->pEmCatch_3C0;
-  pEm->pFile_380 = pEmCatch_3C0->pFile_380;
+  pEmCatch = pEm->pEmCatch_3C0;
+  pEm->pFile_380 = pEmCatch->pFile_380;
   if ( pEm->r_no_2_FE )
   {
     if ( pEm->r_no_2_FE != 1 )
@@ -242,7 +246,7 @@ void __cdecl plemDropEscape(cPlayer *pEm)
     MotionSetCore(
       pEm,
       &pEm->Motion_1D8,
-      (uint16_t *)LODWORD(pEmCatch_3C0[1].l_mat_3C[1][1]),
+      (uint16_t *)LODWORD(pEmCatch[1].l_mat_3C[1][1]),
       0,
       3u,
       (MOTION_FLAGS_mb)1u,
@@ -251,8 +255,8 @@ void __cdecl plemDropEscape(cPlayer *pEm)
     EstSet_0(pEm, 0xFFFFFFFF, 0, 0, 3u, 0x14u, ESP_CORE_FLAG_NONE, 0, pEm, 0);
     PartsPtr = cModel::getPartsPtr(pEm, 4);
     SndCall(1u, 0x43u, &PartsPtr->world_70, 0, 0, pEm);
-    v3 = cModel::getPartsPtr(pEm, 4);
-    SndCall(1u, 0x44u, &v3->world_70, 0, 0, pEm);
+    part = cModel::getPartsPtr(pEm, 4);
+    SndCall(1u, 0x44u, &part->world_70, 0, 0, pEm);
     pPL->m_DmgInfo_328.m_Timer_5 = 0x1E;
     ++pEm->r_no_2_FE;
   }
@@ -273,13 +277,14 @@ void __cdecl plemDropEscape(cPlayer *pEm)
 // FO: 0x001D5160 | RVA: 0x001D5D60 | VA: 0x005D5D60 | address: VERIFIED
 // 1.1.0 FO: 0x001D5290 | RVA: 0x001D5E90 | VA: 0x005D5E90 | code: same
 // called by: emRock_R1_Roll
+// call: BOOL __usercall emRockRollHitCk@<eax>(cEmRock *pEm@<edx>)
 //======================================================================
-BOOL __usercall emRockRollHitCk@<eax>(cEmRock *pEm@<edx>)
+BOOL emRockRollHitCk(cEmRock *pEm)
 {
-  double v2; // st4
-  double v3; // st6
-  double v4; // st4
-  float v5; // [esp+8h] [ebp-4h]
+  double pos_x;
+  double v3;
+  double pos_z;
+  float v5;
 
   if ( pG->playerHpCur_4FB4 <= 0 )
     return 0;
@@ -287,10 +292,10 @@ BOOL __usercall emRockRollHitCk@<eax>(cEmRock *pEm@<edx>)
     return 0;
   if ( pPL->m_DmgInfo_328.m_Timer_5 )
     return 0;
-  v2 = pEm->pos_94.x - pPL->pos_94.x;
-  v3 = v2 * v2;
-  v4 = pEm->pos_94.z - pPL->pos_94.z;
-  v5 = v4 * v4 + v3;
+  pos_x = pEm->pos_94.x - pPL->pos_94.x;
+  v3 = pos_x * pos_x;
+  pos_z = pEm->pos_94.z - pPL->pos_94.z;
+  v5 = pos_z * pos_z + v3;
   if ( v5 > pEm->Radius_418 * pEm->Radius_418 )
     return 0;
   VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 0xBu, 1u);
@@ -306,8 +311,9 @@ BOOL __usercall emRockRollHitCk@<eax>(cEmRock *pEm@<edx>)
 // FO: 0x001D5280 | RVA: 0x001D5E80 | VA: 0x005D5E80 | address: VERIFIED
 // 1.1.0 FO: 0x001D53B0 | RVA: 0x001D5FB0 | VA: 0x005D5FB0 | code: same
 // called by: cCatapult214::setRock, cCatapult::setRock, em2b_R1_GetRock, r202_setRock, r214_setRock
+// call: __thiscall
 //======================================================================
-void __thiscall cEmRock::setParent(cEmRock *this, cEm *pEm, uint32_t oya_parts, uint32_t mode)
+void cEmRock::setParent(cEmRock *this, cEm *pEm, uint32_t oya_parts, uint32_t mode)
 {
   this->oya_parts_43C = oya_parts;
   this->pEm_oya_434 = pEm;
@@ -316,7 +322,7 @@ void __thiscall cEmRock::setParent(cEmRock *this, cEm *pEm, uint32_t oya_parts, 
   else
     this->Be_flg_408 &= ~1u;
   this->atari_2B4.m_flag_1A &= ~0x200u;
-  *(_DWORD *)&this->r_no_0_FC = 0x201;
+  *(uint32_t *)&this->r_no_0_FC = 0x201;
 }
 
 //======================================================================
@@ -324,8 +330,9 @@ void __thiscall cEmRock::setParent(cEmRock *this, cEm *pEm, uint32_t oya_parts, 
 // FO: 0x001D52E0 | RVA: 0x001D5EE0 | VA: 0x005D5EE0 | address: VERIFIED
 // 1.1.0 FO: 0x001D5410 | RVA: 0x001D6010 | VA: 0x005D6010 | code: same
 // called by: em2b_R1_Dm_Face, em2b_R1_ThrowRock
+// call: __thiscall
 //======================================================================
-void __thiscall cEmRock::setSeFall(cEmRock *this, uint8_t se_id, uint8_t se_no, uint8_t em_id)
+void cEmRock::setSeFall(cEmRock *this, uint8_t se_id, uint8_t se_no, uint8_t em_id)
 {
   this->se_id_fall_490 = se_id;
   this->se_no_fall_491 = se_no;
@@ -338,8 +345,9 @@ void __thiscall cEmRock::setSeFall(cEmRock *this, uint8_t se_id, uint8_t se_no, 
 // FO: 0x001D5320 | RVA: 0x001D5F20 | VA: 0x005D5F20 | address: VERIFIED
 // 1.1.0 FO: 0x001D5450 | RVA: 0x001D6050 | VA: 0x005D6050 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEmRock::setSeDamage(cEmRock *this, uint8_t se_id, uint8_t se_no, uint8_t em_id)
+void cEmRock::setSeDamage(cEmRock *this, uint8_t se_id, uint8_t se_no, uint8_t em_id)
 {
   this->se_id_dm_498 = se_id;
   this->se_no_dm_499 = se_no;
@@ -351,8 +359,9 @@ void __thiscall cEmRock::setSeDamage(cEmRock *this, uint8_t se_id, uint8_t se_no
 // FO: 0x001D5350 | RVA: 0x001D5F50 | VA: 0x005D5F50 | address: VERIFIED
 // 1.1.0 FO: 0x001D5480 | RVA: 0x001D6080 | VA: 0x005D6080 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEmRock::setSeHit(cEmRock *this, uint8_t se_id, uint8_t se_no, uint8_t em_id)
+void cEmRock::setSeHit(cEmRock *this, uint8_t se_id, uint8_t se_no, uint8_t em_id)
 {
   this->se_id_hit_495 = se_id;
   this->se_no_hit_496 = se_no;
@@ -364,8 +373,9 @@ void __thiscall cEmRock::setSeHit(cEmRock *this, uint8_t se_id, uint8_t se_no, u
 // FO: 0x001D5380 | RVA: 0x001D5F80 | VA: 0x005D5F80 | address: VERIFIED
 // 1.1.0 FO: 0x001D54B0 | RVA: 0x001D60B0 | VA: 0x005D60B0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEmRock::setSeHitWall(cEmRock *this, uint8_t se_id, uint8_t se_no, uint8_t em_id)
+void cEmRock::setSeHitWall(cEmRock *this, uint8_t se_id, uint8_t se_no, uint8_t em_id)
 {
   this->se_id_hit_w_49F = se_id;
   this->se_no_hit_w_4A0 = se_no;
@@ -377,8 +387,9 @@ void __thiscall cEmRock::setSeHitWall(cEmRock *this, uint8_t se_id, uint8_t se_n
 // FO: 0x001D53B0 | RVA: 0x001D5FB0 | VA: 0x005D5FB0 | address: VERIFIED
 // 1.1.0 FO: 0x001D54E0 | RVA: 0x001D60E0 | VA: 0x005D60E0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEmRock::setSeThrow(cEmRock *this, uint8_t se_id, uint8_t se_no, uint8_t em_id, uint8_t wait)
+void cEmRock::setSeThrow(cEmRock *this, uint8_t se_id, uint8_t se_no, uint8_t em_id, uint8_t wait)
 {
   this->se_id_throw_49B = se_id;
   this->se_no_throw_49C = se_no;
@@ -391,8 +402,9 @@ void __thiscall cEmRock::setSeThrow(cEmRock *this, uint8_t se_id, uint8_t se_no,
 // FO: 0x001D53F0 | RVA: 0x001D5FF0 | VA: 0x005D5FF0 | address: VERIFIED
 // 1.1.0 FO: 0x001D5520 | RVA: 0x001D6120 | VA: 0x005D6120 | code: same
 // called by: em2b_R1_Dm_Face, em2b_R1_ThrowRock
+// call: __thiscall
 //======================================================================
-void __thiscall cEmRock::setEffFall(cEmRock *this, uint8_t eff_id, uint8_t est_id)
+void cEmRock::setEffFall(cEmRock *this, uint8_t eff_id, uint8_t est_id)
 {
   this->eff_id_fall_4A2 = eff_id;
   this->est_id_fall_4A3 = est_id;
@@ -403,8 +415,9 @@ void __thiscall cEmRock::setEffFall(cEmRock *this, uint8_t eff_id, uint8_t est_i
 // FO: 0x001D5410 | RVA: 0x001D6010 | VA: 0x005D6010 | address: VERIFIED
 // 1.1.0 FO: 0x001D5540 | RVA: 0x001D6140 | VA: 0x005D6140 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEmRock::setEffDamage(cEmRock *this, uint8_t eff_id, uint8_t est_id)
+void cEmRock::setEffDamage(cEmRock *this, uint8_t eff_id, uint8_t est_id)
 {
   this->eff_id_dm_4A6 = eff_id;
   this->est_id_dm_4A7 = est_id;
@@ -415,8 +428,9 @@ void __thiscall cEmRock::setEffDamage(cEmRock *this, uint8_t eff_id, uint8_t est
 // FO: 0x001D5430 | RVA: 0x001D6030 | VA: 0x005D6030 | address: VERIFIED
 // 1.1.0 FO: 0x001D5560 | RVA: 0x001D6160 | VA: 0x005D6160 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEmRock::setEffHit(cEmRock *this, uint8_t eff_id, uint8_t est_id)
+void cEmRock::setEffHit(cEmRock *this, uint8_t eff_id, uint8_t est_id)
 {
   this->eff_id_hit_4A4 = eff_id;
   this->est_id_hit_4A5 = est_id;
@@ -427,8 +441,9 @@ void __thiscall cEmRock::setEffHit(cEmRock *this, uint8_t eff_id, uint8_t est_id
 // FO: 0x001D5450 | RVA: 0x001D6050 | VA: 0x005D6050 | address: VERIFIED
 // 1.1.0 FO: 0x001D5580 | RVA: 0x001D6180 | VA: 0x005D6180 | code: same
 // called by: cCatapult214::move, cCatapult::move
+// call: __thiscall
 //======================================================================
-void __thiscall cEmRock::setEffAlways(cEmRock *this, uint8_t eff_id, uint8_t est_id)
+void cEmRock::setEffAlways(cEmRock *this, uint8_t eff_id, uint8_t est_id)
 {
   EstSet_0(this, 0xFFFFFFFF, 0, 0, eff_id, est_id, ESP_CORE_FLAG_NONE, this->EffKindId_4A8, this, 0);
 }
@@ -438,8 +453,9 @@ void __thiscall cEmRock::setEffAlways(cEmRock *this, uint8_t eff_id, uint8_t est
 // FO: 0x001D5490 | RVA: 0x001D6090 | VA: 0x005D6090 | address: VERIFIED
 // 1.1.0 FO: 0x001D55C0 | RVA: 0x001D61C0 | VA: 0x005D61C0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEmRock::setYarare(cEmRock *this, float r, float h, Vec *pOfs)
+void cEmRock::setYarare(cEmRock *this, float r, float h, Vec *pOfs)
 {
   if ( pOfs )
     YarareInit(this, pOfs->x, pOfs->y, pOfs->z, r, h, 0, 1u);
@@ -453,8 +469,9 @@ void __thiscall cEmRock::setYarare(cEmRock *this, float r, float h, Vec *pOfs)
 // FO: 0x001D5530 | RVA: 0x001D6130 | VA: 0x005D6130 | address: VERIFIED
 // 1.1.0 FO: 0x001D5660 | RVA: 0x001D6260 | VA: 0x005D6260 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEmRock::setYarareCube(cEmRock *this, float w, float h, float d, Vec *pOfs)
+void cEmRock::setYarareCube(cEmRock *this, float w, float h, float d, Vec *pOfs)
 {
   if ( pOfs )
     YarareInitCube(this, pOfs->x, pOfs->y, pOfs->z, w, h, d, 0, 1u);
@@ -468,8 +485,9 @@ void __thiscall cEmRock::setYarareCube(cEmRock *this, float w, float h, float d,
 // FO: 0x001D55E0 | RVA: 0x001D61E0 | VA: 0x005D61E0 | address: VERIFIED
 // 1.1.0 FO: 0x001D5710 | RVA: 0x001D6310 | VA: 0x005D6310 | code: same
 // called by: r202_setRock, r214_setRock
+// call: __thiscall
 //======================================================================
-void __thiscall cEmRock::setTransMode(cEmRock *this, uint32_t mode)
+void cEmRock::setTransMode(cEmRock *this, uint32_t mode)
 {
   if ( mode )
     this->Be_flg_408 &= ~2u;
@@ -482,8 +500,9 @@ void __thiscall cEmRock::setTransMode(cEmRock *this, uint32_t mode)
 // FO: 0x001D5610 | RVA: 0x001D6210 | VA: 0x005D6210 | address: VERIFIED
 // 1.1.0 FO: 0x001D5740 | RVA: 0x001D6340 | VA: 0x005D6340 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEm *__thiscall cEmRock::ckThrowParent(cEmRock *this)
+cEm *cEmRock::ckThrowParent(cEmRock *this)
 {
   if ( this->r_no_1_FD == 4 )
     return this->pEm_old_428;
@@ -497,47 +516,47 @@ cEm *__thiscall cEmRock::ckThrowParent(cEmRock *this)
 // 1.1.0 FO: 0x001D5760 | RVA: 0x001D6360 | VA: 0x005D6360 | code: same
 // called by: emRock_R1_Fall, emRock_R1_Roll, emRock_R1_Throw, emRock_R1_Throw2
 //======================================================================
-void __cdecl emRockAtkScrCk(cEmRock *pEm)
+void emRockAtkScrCk(cEmRock *pEm)
 {
-  GLOBAL_WK *v1; // edi
-  int v2; // esi
-  EMINFO_DATA *pEmi_4F30; // ecx
-  uint8_t Work1_2; // dl
-  uint8_t *p_Work1_2; // ebx
-  double v6; // st6
-  double v7; // st5
-  int Work0_1; // eax
-  int v9; // eax
-  int v10; // eax
-  float v11; // [esp+8h] [ebp-8h]
-  signed int i; // [esp+Ch] [ebp-4h]
+  GLOBAL_WK *game;
+  int v2;
+  EMINFO_DATA *pEmi;
+  uint8_t Work1;
+  uint8_t *p_Work1;
+  double pos_x;
+  double pos_z;
+  int Work0;
+  int v9;
+  int v10;
+  float v11;
+  int i;
 
-  v1 = pG;
+  game = pG;
   v2 = 0;
   if ( pG->pEmi_4F30 )
   {
-    pEmi_4F30 = pG->pEmi_4F30;
-    for ( i = 0; i < (signed int)pEmi_4F30->Num_0; ++i )
+    pEmi = pG->pEmi_4F30;
+    for ( i = 0; i < (int)pEmi->Num_0; ++i )
     {
-      if ( pEmi_4F30->Data_8[v2].WorkType_0 == 3 )
+      if ( pEmi->Data_8[v2].WorkType_0 == 3 )
       {
-        Work1_2 = pEmi_4F30->Data_8[v2].Work1_2;
-        p_Work1_2 = &pEmi_4F30->Data_8[v2].Work1_2;
-        if ( Work1_2 != 3 )
+        Work1 = pEmi->Data_8[v2].Work1_2;
+        p_Work1 = &pEmi->Data_8[v2].Work1_2;
+        if ( Work1 != 3 )
         {
-          v6 = pEmi_4F30->Data_8[v2].Pos_4.x - pEm->pos_94.x;
-          v7 = pEmi_4F30->Data_8[v2].Pos_4.z - pEm->pos_94.z;
-          v11 = v7 * v7 + v6 * v6;
+          pos_x = pEmi->Data_8[v2].Pos_4.x - pEm->pos_94.x;
+          pos_z = pEmi->Data_8[v2].Pos_4.z - pEm->pos_94.z;
+          v11 = pos_z * pos_z + pos_x * pos_x;
           if ( v11 <= 9000000.0 )
           {
-            if ( HIBYTE(v1->curRoomId_4FAC) == 1 && LOBYTE(v1->curRoomId_4FAC) == 0x19 )
+            if ( HIBYTE(game->curRoomId_4FAC) == 1 && LOBYTE(game->curRoomId_4FAC) == 0x19 )
             {
-              Work0_1 = pEmi_4F30->Data_8[v2].Work0_1;
-              if ( Work1_2 )
+              Work0 = pEmi->Data_8[v2].Work0_1;
+              if ( Work1 )
               {
-                if ( pEmi_4F30->Data_8[v2].Work0_1 )
+                if ( pEmi->Data_8[v2].Work0_1 )
                 {
-                  v10 = Work0_1 - 1;
+                  v10 = Work0 - 1;
                   if ( v10 )
                   {
                     if ( v10 == 1 )
@@ -553,9 +572,9 @@ void __cdecl emRockAtkScrCk(cEmRock *pEm)
                   Flags_ROOM_SetBit(0);
                 }
               }
-              else if ( pEmi_4F30->Data_8[v2].Work0_1 )
+              else if ( pEmi->Data_8[v2].Work0_1 )
               {
-                v9 = Work0_1 - 1;
+                v9 = Work0 - 1;
                 if ( v9 )
                 {
                   if ( v9 == 1 )
@@ -576,12 +595,12 @@ void __cdecl emRockAtkScrCk(cEmRock *pEm)
                 Flags_ROOM_SetBit(3u);
               }
             }
-            *p_Work1_2 = 3;
-            v1 = pG;
+            *p_Work1 = 3;
+            game = pG;
           }
         }
       }
-      pEmi_4F30 = v1->pEmi_4F30;
+      pEmi = game->pEmi_4F30;
       ++v2;
     }
   }
@@ -592,24 +611,25 @@ void __cdecl emRockAtkScrCk(cEmRock *pEm)
 // FO: 0x001D57A0 | RVA: 0x001D63A0 | VA: 0x005D63A0 | address: VERIFIED
 // 1.1.0 FO: 0x001D58D0 | RVA: 0x001D64D0 | VA: 0x005D64D0 | code: same
 // called by: emRock_R1_Roll
+// call: BOOL __usercall emRockSetRollRoute@<eax>(cEmRock *pEm@<esi>)
 //======================================================================
-BOOL __usercall emRockSetRollRoute@<eax>(cEmRock *pEm@<esi>)
+BOOL emRockSetRollRoute(cEmRock *pEm)
 {
-  BOOL result; // eax
-  EMINFO_DATA *pEmi_4F30; // edx
-  int Num_0; // ecx
-  EMINFO_WK *i; // edx
+  BOOL result;
+  EMINFO_DATA *pEmi;
+  int Num;
+  EMINFO_WK *i;
 
   result = 0;
   if ( pG->pEmi_4F30 )
   {
-    pEmi_4F30 = pG->pEmi_4F30;
-    Num_0 = pEmi_4F30->Num_0;
-    if ( (int)pEmi_4F30->Num_0 <= 0 )
+    pEmi = pG->pEmi_4F30;
+    Num = pEmi->Num_0;
+    if ( (int)pEmi->Num_0 <= 0 )
       return 0;
-    for ( i = pEmi_4F30->Data_8; i->WorkType_0 != 6; ++i )
+    for ( i = pEmi->Data_8; i->WorkType_0 != 6; ++i )
     {
-      if ( ++result >= Num_0 )
+      if ( ++result >= Num )
         return 0;
     }
     if ( result == 0xFFFFFFFF )
@@ -631,55 +651,56 @@ BOOL __usercall emRockSetRollRoute@<eax>(cEmRock *pEm@<esi>)
 // FO: 0x001D5820 | RVA: 0x001D6420 | VA: 0x005D6420 | address: VERIFIED
 // 1.1.0 FO: 0x001D5950 | RVA: 0x001D6550 | VA: 0x005D6550 | code: same
 // called by: emRock_R1_Roll
+// call: BOOL __usercall emRockSetRollSpd@<eax>(cEmRock *pEm@<esi>)
 //======================================================================
-BOOL __usercall emRockSetRollSpd@<eax>(cEmRock *pEm@<esi>)
+BOOL emRockSetRollSpd(cEmRock *pEm)
 {
-  EMINFO_WK *pRoute_4B0; // ecx
-  double v3; // st4
-  double v4; // st7
-  double v5; // st4
-  double v6; // st5
-  double v7; // st7
-  EMINFO_DATA *pEmi_4F30; // edx
-  signed int Num_0; // ecx
-  signed int v10; // eax
-  EMINFO_WK *i; // edx
-  double v12; // st7
-  float v13; // [esp+8h] [ebp-18h]
-  float v14; // [esp+8h] [ebp-18h]
-  float v15; // [esp+8h] [ebp-18h]
-  float v16; // [esp+Ch] [ebp-14h]
-  float scale; // [esp+Ch] [ebp-14h]
-  Vec src; // [esp+10h] [ebp-10h] BYREF
+  EMINFO_WK *pRoute;
+  double pos_z;
+  double v4;
+  double pos_x;
+  double v6;
+  double v7;
+  EMINFO_DATA *pEmi;
+  int Num;
+  int v10;
+  EMINFO_WK *i;
+  double v12;
+  float v13;
+  float throw_v_x;
+  float v15;
+  float sqrtfRet;
+  float scale;
+  Vec src;
 
   if ( !pG->pEmi_4F30 )
     return 1;
-  pRoute_4B0 = pEm->pRoute_4B0;
-  v3 = pRoute_4B0->Pos_4.z - pEm->pos_94.z;
-  v4 = v3 * v3;
-  v5 = pRoute_4B0->Pos_4.x - pEm->pos_94.x;
+  pRoute = pEm->pRoute_4B0;
+  pos_z = pRoute->Pos_4.z - pEm->pos_94.z;
+  v4 = pos_z * pos_z;
+  pos_x = pRoute->Pos_4.x - pEm->pos_94.x;
   v6 = v4;
   v7 = pG->deltaTime_70 * 500.0;
-  v13 = v5 * v5 + v6;
+  v13 = pos_x * pos_x + v6;
   if ( v13 < v7 * v7 )
   {
-    pEmi_4F30 = pG->pEmi_4F30;
-    Num_0 = pEmi_4F30->Num_0;
+    pEmi = pG->pEmi_4F30;
+    Num = pEmi->Num_0;
     v10 = pEm->Rock_route_4AC + 1;
-    if ( v10 >= (signed int)pEmi_4F30->Num_0 )
+    if ( v10 >= (int)pEmi->Num_0 )
       return 1;
-    for ( i = &pEmi_4F30->Data_8[v10]; i->WorkType_0 != 6; ++i )
+    for ( i = &pEmi->Data_8[v10]; i->WorkType_0 != 6; ++i )
     {
-      if ( ++v10 >= Num_0 )
+      if ( ++v10 >= Num )
         return 1;
     }
     if ( v10 == 0xFFFFFFFF )
       return 1;
     pEm->Rock_route_4AC = v10;
-    pRoute_4B0 = &pG->pEmi_4F30->Data_8[v10];
-    pEm->pRoute_4B0 = pRoute_4B0;
+    pRoute = &pG->pEmi_4F30->Data_8[v10];
+    pEm->pRoute_4B0 = pRoute;
   }
-  PSVECSubtract(&pRoute_4B0->Pos_4, &pEm->pos_94, &src);
+  PSVECSubtract(&pRoute->Pos_4, &pEm->pos_94, &src);
   src.y = 0.0;
   if ( 0.0 == src.x && 0.0 == src.z )
   {
@@ -691,8 +712,8 @@ BOOL __usercall emRockSetRollSpd@<eax>(cEmRock *pEm@<esi>)
   {
     PSVECNormalize(&src, &src);
   }
-  v14 = pEm->throw_v_484.z * pEm->throw_v_484.z + pEm->throw_v_484.x * pEm->throw_v_484.x;
-  v16 = SQRTF(v14);
+  throw_v_x = pEm->throw_v_484.z * pEm->throw_v_484.z + pEm->throw_v_484.x * pEm->throw_v_484.x;
+  sqrtfRet = SQRTF(throw_v_x);
   if ( pEm->First_bound_4B5 )
   {
     v15 = 1.3;
@@ -704,7 +725,7 @@ BOOL __usercall emRockSetRollSpd@<eax>(cEmRock *pEm@<esi>)
   {
     v12 = pG->deltaTime_70 * 3.0;
   }
-  scale = v12 + v16;
+  scale = v12 + sqrtfRet;
   if ( scale < 50.0 )
     scale = 50.0;
   if ( scale > 500.0 )
@@ -721,18 +742,18 @@ BOOL __usercall emRockSetRollSpd@<eax>(cEmRock *pEm@<esi>)
 // 1.1.0 FO: 0x001D5BF0 | RVA: 0x001D67F0 | VA: 0x005D67F0 | code: same
 // called by: emRock_R1_Set
 //======================================================================
-BOOL __cdecl emRockRollStartCk()
+BOOL emRockRollStartCk()
 {
-  EMINFO_DATA *pEmi_4F30; // ecx
-  int Num_0; // edx
-  int v3; // eax
-  EMINFO_WK *i; // ecx
-  double v5; // st4
-  double v6; // st6
-  double v7; // st4
-  double v8; // st5
-  double v9; // st6
-  float v10; // [esp+0h] [ebp-4h]
+  EMINFO_DATA *pEmi;
+  int Num;
+  int v3;
+  EMINFO_WK *i;
+  double pos_x;
+  double v6;
+  double pos_y;
+  double v8;
+  double pos_z;
+  float v10;
 
   if ( !pG->pEmi_4F30 || pG->playerHpCur_4FB4 <= 0 )
     return 0;
@@ -740,22 +761,22 @@ BOOL __cdecl emRockRollStartCk()
     return 0;
   if ( pPL->m_DmgInfo_328.m_Timer_5 )
     return 0;
-  pEmi_4F30 = pG->pEmi_4F30;
-  Num_0 = pEmi_4F30->Num_0;
+  pEmi = pG->pEmi_4F30;
+  Num = pEmi->Num_0;
   v3 = 0;
-  if ( (int)pEmi_4F30->Num_0 <= 0 )
+  if ( (int)pEmi->Num_0 <= 0 )
     return 0;
-  for ( i = pEmi_4F30->Data_8; i->WorkType_0 != 8; ++i )
+  for ( i = pEmi->Data_8; i->WorkType_0 != 8; ++i )
   {
-    if ( ++v3 >= Num_0 )
+    if ( ++v3 >= Num )
       return 0;
   }
-  v5 = i->Pos_4.x - pPL->pos_94.x;
-  v6 = v5 * v5;
-  v7 = i->Pos_4.y - pPL->pos_94.y;
+  pos_x = i->Pos_4.x - pPL->pos_94.x;
+  v6 = pos_x * pos_x;
+  pos_y = i->Pos_4.y - pPL->pos_94.y;
   v8 = v6;
-  v9 = i->Pos_4.z - pPL->pos_94.z;
-  v10 = v7 * v7 + v8 + v9 * v9;
+  pos_z = i->Pos_4.z - pPL->pos_94.z;
+  v10 = pos_y * pos_y + v8 + pos_z * pos_z;
   return v10 <= 9000000.0;
 }
 
@@ -764,8 +785,9 @@ BOOL __cdecl emRockRollStartCk()
 // FO: 0x001D5BA0 | RVA: 0x001D67A0 | VA: 0x005D67A0 | address: VERIFIED
 // 1.1.0 FO: 0x001D5CD0 | RVA: 0x001D68D0 | VA: 0x005D68D0 | code: same
 // called by: R10aInit, r106_setRollingStone, r128_setRollingStone
+// call: __thiscall
 //======================================================================
-void __thiscall cEmRock::setPlMotion(cEmRock *this, uint16_t **pTbl)
+void cEmRock::setPlMotion(cEmRock *this, uint16_t **pTbl)
 {
   this->Mot_tbl_4BC[0] = *pTbl;
   this->Mot_tbl_4BC[1] = pTbl[1];
@@ -790,8 +812,9 @@ void __thiscall cEmRock::setPlMotion(cEmRock *this, uint16_t **pTbl)
 // FO: 0x001D5C60 | RVA: 0x001D6860 | VA: 0x005D6860 | address: VERIFIED
 // 1.1.0 FO: 0x001D5D90 | RVA: 0x001D6990 | VA: 0x005D6990 | code: same
 // called by: R10aInit, r106_setRollingStone, r128_setRollingStone
+// call: __thiscall
 //======================================================================
-void __thiscall cEmRock::setScale(cEmRock *this, float mag)
+void cEmRock::setScale(cEmRock *this, float mag)
 {
   this->scale_AC.z = mag;
   this->scale_AC.y = mag;
@@ -804,8 +827,9 @@ void __thiscall cEmRock::setScale(cEmRock *this, float mag)
 // FO: 0x001D5CA0 | RVA: 0x001D68A0 | VA: 0x005D68A0 | address: VERIFIED
 // 1.1.0 FO: 0x001D5DD0 | RVA: 0x001D69D0 | VA: 0x005D69D0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEmRock::setGravity(cEmRock *this, float g)
+void cEmRock::setGravity(cEmRock *this, float g)
 {
   this->Gravity_41C = g;
 }
@@ -816,19 +840,19 @@ void __thiscall cEmRock::setGravity(cEmRock *this, float g)
 // 1.1.0 FO: 0x001D5DF0 | RVA: 0x001D69F0 | VA: 0x005D69F0 | code: same
 // called by: plemRockEscape
 //======================================================================
-int __cdecl plemRockSetEscapeRoute()
+int plemRockSetEscapeRoute()
 {
-  EMINFO_DATA *pEmi_4F30; // ecx
-  int result; // eax
-  EMINFO_WK *i; // ecx
+  EMINFO_DATA *pEmi;
+  int result;
+  EMINFO_WK *i;
 
   if ( !pG->pEmi_4F30 )
     return 0xFFFFFFFF;
-  pEmi_4F30 = pG->pEmi_4F30;
-  result = pEmi_4F30->Num_0 - 1;
+  pEmi = pG->pEmi_4F30;
+  result = pEmi->Num_0 - 1;
   if ( result < 0 )
     return 0xFFFFFFFF;
-  for ( i = &pEmi_4F30->Data_8[result]; i->WorkType_0 != 6; i += 0xFFFFFFFF )
+  for ( i = &pEmi->Data_8[result]; i->WorkType_0 != 6; i += 0xFFFFFFFF )
   {
     if ( --result < 0 )
       return 0xFFFFFFFF;
@@ -841,33 +865,34 @@ int __cdecl plemRockSetEscapeRoute()
 // FO: 0x001D5D00 | RVA: 0x001D6900 | VA: 0x005D6900 | address: VERIFIED
 // 1.1.0 FO: 0x001D5E30 | RVA: 0x001D6A30 | VA: 0x005D6A30 | code: same
 // called by: plemRockEscape
+// call: BOOL __usercall plemRockEscapeCk@<eax>(cPlayer *pEm@<edi>)
 //======================================================================
-BOOL __usercall plemRockEscapeCk@<eax>(cPlayer *pEm@<edi>)
+BOOL plemRockEscapeCk(cPlayer *pEm)
 {
-  BOOL result; // eax
-  EMINFO_DATA *pEmi_4F30; // esi
-  EMINFO_WK *i; // edx
-  BOOL v4; // eax
-  double v5; // st6
-  double v6; // st5
-  float v7; // [esp+0h] [ebp-4h]
+  BOOL result;
+  EMINFO_DATA *pEmi;
+  EMINFO_WK *i;
+  BOOL v4;
+  double v5;
+  double v6;
+  float v7;
 
   result = 0;
   if ( pG->pEmi_4F30 )
   {
-    pEmi_4F30 = pG->pEmi_4F30;
-    if ( (int)pEmi_4F30->Num_0 <= 0 )
+    pEmi = pG->pEmi_4F30;
+    if ( (int)pEmi->Num_0 <= 0 )
       return 0;
-    for ( i = pEmi_4F30->Data_8; i->WorkType_0 != 7; ++i )
+    for ( i = pEmi->Data_8; i->WorkType_0 != 7; ++i )
     {
-      if ( ++result >= (signed int)pEmi_4F30->Num_0 )
+      if ( ++result >= (int)pEmi->Num_0 )
         return 0;
     }
     if ( result == 0xFFFFFFFF )
       return 0;
     v4 = result << 6;
-    v5 = pEm->pos_94.x - *(float *)((char *)&pEmi_4F30->Data_8[0].Pos_4.x + v4);
-    v6 = pEm->pos_94.z - *(float *)((char *)&pEmi_4F30->Data_8[0].Pos_4.z + v4);
+    v5 = pEm->pos_94.x - *(float *)((char *)&pEmi->Data_8[0].Pos_4.x + v4);
+    v6 = pEm->pos_94.z - *(float *)((char *)&pEmi->Data_8[0].Pos_4.z + v4);
     v7 = v6 * v6 + v5 * v5;
     if ( v7 > 9000000.0 )
     {
@@ -875,7 +900,7 @@ BOOL __usercall plemRockEscapeCk@<eax>(cPlayer *pEm@<edi>)
     }
     else
     {
-      LODWORD(pEm->m_Work5_43C) = *(&pEmi_4F30->Data_8[0].Work0_1 + v4);
+      LODWORD(pEm->m_Work5_43C) = *(&pEmi->Data_8[0].Work0_1 + v4);
       return 1;
     }
   }
@@ -888,7 +913,7 @@ BOOL __usercall plemRockEscapeCk@<eax>(cPlayer *pEm@<edi>)
 // 1.1.0 FO: 0x001D5EE0 | RVA: 0x001D6AE0 | VA: 0x005D6AE0 | code: same
 // address taken by: plemRockEscape
 //======================================================================
-void __cdecl plemRockEscAction(cEmRock *ptr)
+void plemRockEscAction(cEmRock *ptr)
 {
   ptr->Act_ck_4B6 = 1;
   ++ptr->r_no_2_FE;
@@ -900,24 +925,24 @@ void __cdecl plemRockEscAction(cEmRock *ptr)
 // 1.1.0 FO: 0x001D5F00 | RVA: 0x001D6B00 | VA: 0x005D6B00 | code: same
 // called by: plemRockEscape
 //======================================================================
-void __cdecl plemRockEscapeCamMove(cEm *pEm, float rate)
+void plemRockEscapeCamMove(cEm *pEm, float rate)
 {
-  GLOBAL_WK *v2; // esi
-  float v3; // [esp+Ch] [ebp-44h]
-  float scale; // [esp+Ch] [ebp-44h]
-  float v5; // [esp+Ch] [ebp-44h]
-  Vec a; // [esp+10h] [ebp-40h] BYREF
-  Vec dst; // [esp+1Ch] [ebp-34h] BYREF
-  Vec pos2; // [esp+28h] [ebp-28h] BYREF
-  Vec b; // [esp+34h] [ebp-1Ch] BYREF
-  Vec src; // [esp+40h] [ebp-10h] BYREF
+  GLOBAL_WK *game;
+  float src2;
+  float scale;
+  float src3;
+  Vec a;
+  Vec dst;
+  Vec pos2;
+  Vec b;
+  Vec src;
 
-  v2 = pG;
+  game = pG;
   emRockCam.CamPoint_A4.Fovy_1C = 27.0;
   PSMTXMultVec(pEm->mat_C, &emRock_campos_1680, &dst);
   PSMTXMultVec(pEm->mat_C, &emRock_target_1681, &pos2);
-  PosToPos(&v2->Camera_74.CamPoint_A4.Target_C, &pos2, &emRockCam.CamPoint_A4.Target_C, rate);
-  PosToPos(&v2->Camera_74.CamPoint_A4.Campos_0, &dst, &emRockCam.CamPoint_A4.Campos_0, rate);
+  PosToPos(&game->Camera_74.CamPoint_A4.Target_C, &pos2, &emRockCam.CamPoint_A4.Target_C, rate);
+  PosToPos(&game->Camera_74.CamPoint_A4.Campos_0, &dst, &emRockCam.CamPoint_A4.Campos_0, rate);
   b.x = fRand1_1() * 10.0;
   b.y = fRand1_1() * 10.0;
   b.z = fRand1_1() * 10.0;
@@ -933,8 +958,8 @@ void __cdecl plemRockEscapeCamMove(cEm *pEm, float rate)
          0) )
   {
     PSVECSubtract(&a, &emRockCam.CamPoint_A4.Target_C, &src);
-    v3 = src.y * src.y + src.x * src.x + src.z * src.z;
-    scale = SQRTF(v3) - 250.0;
+    src2 = src.y * src.y + src.x * src.x + src.z * src.z;
+    scale = SQRTF(src2) - 250.0;
     if ( 0.0 == src.x && 0.0 == src.y && 0.0 == src.z )
     {
       src.z = 0.0;
@@ -951,13 +976,13 @@ void __cdecl plemRockEscapeCamMove(cEm *pEm, float rate)
   emRockCam.Up_C4.x = 0.0;
   emRockCam.Up_C4.y = 1.0;
   emRockCam.Up_C4.z = 0.0;
-  v5 = (emRockCam.CamPoint_A4.Campos_0.y - emRockCam.CamPoint_A4.Target_C.y)
+  src3 = (emRockCam.CamPoint_A4.Campos_0.y - emRockCam.CamPoint_A4.Target_C.y)
      * (emRockCam.CamPoint_A4.Campos_0.y - emRockCam.CamPoint_A4.Target_C.y)
      + (emRockCam.CamPoint_A4.Campos_0.x - emRockCam.CamPoint_A4.Target_C.x)
      * (emRockCam.CamPoint_A4.Campos_0.x - emRockCam.CamPoint_A4.Target_C.x)
      + (emRockCam.CamPoint_A4.Campos_0.z - emRockCam.CamPoint_A4.Target_C.z)
      * (emRockCam.CamPoint_A4.Campos_0.z - emRockCam.CamPoint_A4.Target_C.z);
-  emRockCam.cam_field_F4 = SQRTF(v5);
+  emRockCam.cam_field_F4 = SQRTF(src3);
   CameraSetOrientationUp(&emRockCam);
   CamCtrl.m_pExtraCamera_250 = &emRockCam;
 }
@@ -968,18 +993,18 @@ void __cdecl plemRockEscapeCamMove(cEm *pEm, float rate)
 // 1.1.0 FO: 0x001D61E0 | RVA: 0x001D6DE0 | VA: 0x005D6DE0 | code: same
 // called by: plemRockEscape
 //======================================================================
-void __cdecl plemRockEscapeCamMove2(cEm *pEm, uint32_t mode)
+void plemRockEscapeCamMove2(cEm *pEm, uint32_t mode)
 {
-  CAMERA *p_Camera_74; // edi
-  double v3; // st7
-  double v4; // st7
-  float src; // [esp+Ch] [ebp-2Ch]
-  Vec dst; // [esp+10h] [ebp-28h] BYREF
-  Vec pos2; // [esp+1Ch] [ebp-1Ch] BYREF
-  Vec b; // [esp+28h] [ebp-10h] BYREF
+  CAMERA *p_Camera;
+  double v3;
+  double v4;
+  float src;
+  Vec dst;
+  Vec pos2;
+  Vec b;
 
   emRockCam.CamPoint_A4.Fovy_1C = 50.0;
-  p_Camera_74 = &pG->Camera_74;
+  p_Camera = &pG->Camera_74;
   if ( mode )
   {
     emRock_campos_1685.x = 30.0;
@@ -998,8 +1023,8 @@ void __cdecl plemRockEscapeCamMove2(cEm *pEm, uint32_t mode)
   emRock_campos_1685.y = v4;
   PSMTXMultVec(pEm->mat_C, &emRock_campos_1685, &dst);
   PSMTXMultVec(pEm->mat_C, &emRock_target_1686, &pos2);
-  PosToPos(&p_Camera_74->CamPoint_A4.Target_C, &pos2, &emRockCam.CamPoint_A4.Target_C, 1.0);
-  PosToPos(&p_Camera_74->CamPoint_A4.Campos_0, &dst, &emRockCam.CamPoint_A4.Campos_0, 1.0);
+  PosToPos(&p_Camera->CamPoint_A4.Target_C, &pos2, &emRockCam.CamPoint_A4.Target_C, 1.0);
+  PosToPos(&p_Camera->CamPoint_A4.Campos_0, &dst, &emRockCam.CamPoint_A4.Campos_0, 1.0);
   b.x = fRand1_1() * 10.0;
   b.y = fRand1_1() * 10.0;
   b.z = fRand1_1() * 10.0;
@@ -1024,17 +1049,18 @@ void __cdecl plemRockEscapeCamMove2(cEm *pEm, uint32_t mode)
 // FO: 0x001D62E0 | RVA: 0x001D6EE0 | VA: 0x005D6EE0 | address: VERIFIED
 // 1.1.0 FO: 0x001D6410 | RVA: 0x001D7010 | VA: 0x005D7010 | code: same
 // called by: plemDropDie
+// call: void __usercall plemRockDropDieCamMove(cEmRock *pEm@<ecx>)
 //======================================================================
-void __usercall plemRockDropDieCamMove(cEmRock *pEm@<ecx>)
+void plemRockDropDieCamMove(cEmRock *pEm)
 {
-  GLOBAL_WK *v1; // edi
-  double v3; // st6
-  cParts *PartsPtr; // eax
-  float v5; // [esp+10h] [ebp-14h]
-  Vec src; // [esp+14h] [ebp-10h] BYREF
+  GLOBAL_WK *game;
+  double v3;
+  cParts *PartsPtr;
+  float src2;
+  Vec src;
 
   emRockCam.CamPoint_A4.Fovy_1C = 50.0;
-  v1 = pG;
+  game = pG;
   if ( Muku(&pEm->pos_94, &pPL->pos_94, pEm->ang_A0.y, 3.1415927) >= 0.0 )
     v3 = 10000.0;
   else
@@ -1044,18 +1070,18 @@ void __usercall plemRockDropDieCamMove(cEmRock *pEm@<ecx>)
   src.z = 0.0;
   PSMTXMultVec(pEm->mat_C, &src, &src);
   PartsPtr = cModel::getPartsPtr(pPL, 0);
-  PosToPos(&v1->Camera_74.CamPoint_A4.Target_C, &PartsPtr->world_70, &emRockCam.CamPoint_A4.Target_C, 0.1);
-  PosToPos(&v1->Camera_74.CamPoint_A4.Campos_0, &src, &emRockCam.CamPoint_A4.Campos_0, 0.1);
+  PosToPos(&game->Camera_74.CamPoint_A4.Target_C, &PartsPtr->world_70, &emRockCam.CamPoint_A4.Target_C, 0.1);
+  PosToPos(&game->Camera_74.CamPoint_A4.Campos_0, &src, &emRockCam.CamPoint_A4.Campos_0, 0.1);
   emRockCam.Up_C4.x = 0.0;
   emRockCam.Up_C4.y = 1.0;
   emRockCam.Up_C4.z = 0.0;
-  v5 = (emRockCam.CamPoint_A4.Campos_0.y - emRockCam.CamPoint_A4.Target_C.y)
+  src2 = (emRockCam.CamPoint_A4.Campos_0.y - emRockCam.CamPoint_A4.Target_C.y)
      * (emRockCam.CamPoint_A4.Campos_0.y - emRockCam.CamPoint_A4.Target_C.y)
      + (emRockCam.CamPoint_A4.Campos_0.x - emRockCam.CamPoint_A4.Target_C.x)
      * (emRockCam.CamPoint_A4.Campos_0.x - emRockCam.CamPoint_A4.Target_C.x)
      + (emRockCam.CamPoint_A4.Campos_0.z - emRockCam.CamPoint_A4.Target_C.z)
      * (emRockCam.CamPoint_A4.Campos_0.z - emRockCam.CamPoint_A4.Target_C.z);
-  emRockCam.cam_field_F4 = SQRTF(v5);
+  emRockCam.cam_field_F4 = SQRTF(src2);
   CameraSetOrientationUp(&emRockCam);
   CamCtrl.m_pExtraCamera_250 = &emRockCam;
 }
@@ -1065,28 +1091,29 @@ void __usercall plemRockDropDieCamMove(cEmRock *pEm@<ecx>)
 // FO: 0x001D64B0 | RVA: 0x001D70B0 | VA: 0x005D70B0 | address: VERIFIED
 // 1.1.0 FO: 0x001D65E0 | RVA: 0x001D71E0 | VA: 0x005D71E0 | code: same
 // called by: plemDropFind, plemRockEscape
+// call: void __usercall emRockPushCamMove(cEmRock *pEm@<ecx>)
 //======================================================================
-void __usercall emRockPushCamMove(cEmRock *pEm@<ecx>)
+void emRockPushCamMove(cEmRock *pEm)
 {
-  Vec *p_Target_C; // esi
-  char curRoomId_4FAC; // al
-  double v3; // st7
-  cParts *PartsPtr; // eax
-  _BYTE v5[12]; // [esp+8h] [ebp-10h]
-  float src; // [esp+14h] [ebp-4h]
+  Vec *p_Target;
+  char curRoomId;
+  double v3;
+  cParts *PartsPtr;
+  uint8_t v5[12];
+  float src;
 
   emRockCam.CamPoint_A4.Fovy_1C = 50.0;
-  p_Target_C = &pG->Camera_74.CamPoint_A4.Target_C;
-  curRoomId_4FAC = pG->curRoomId_4FAC;
-  if ( curRoomId_4FAC )
+  p_Target = &pG->Camera_74.CamPoint_A4.Target_C;
+  curRoomId = pG->curRoomId_4FAC;
+  if ( curRoomId )
   {
-    if ( curRoomId_4FAC == 6 )
+    if ( curRoomId == 6 )
     {
       *(float *)v5 = 15434.0;
       *(float *)&v5[4] = 4482.0;
       v3 = -7368.0;
     }
-    else if ( curRoomId_4FAC == 0xA )
+    else if ( curRoomId == 0xA )
     {
       *(float *)v5 = -51287.0;
       *(float *)&v5[4] = 15308.0;
@@ -1107,7 +1134,7 @@ void __usercall emRockPushCamMove(cEmRock *pEm@<ecx>)
   }
   *(float *)&v5[8] = v3;
   PartsPtr = cModel::getPartsPtr(pEm, 0);
-  PosToPos(p_Target_C, &PartsPtr->world_70, &emRockCam.CamPoint_A4.Target_C, 1.0);
+  PosToPos(p_Target, &PartsPtr->world_70, &emRockCam.CamPoint_A4.Target_C, 1.0);
   emRockCam.Up_C4.x = 0.0;
   emRockCam.Up_C4.y = 1.0;
   emRockCam.CamPoint_A4.Campos_0 = *(Vec *)v5;
@@ -1126,17 +1153,17 @@ void __usercall emRockPushCamMove(cEmRock *pEm@<ecx>)
 // 1.1.0 FO: 0x001D6780 | RVA: 0x001D7380 | VA: 0x005D7380 | code: same
 // called by: plemRockEscape
 //======================================================================
-void __cdecl emRockPushCamMove2()
+void emRockPushCamMove2()
 {
-  char curRoomId_4FAC; // al
-  double v1; // st7
-  _BYTE v2[12]; // [esp+4h] [ebp-1Ch]
-  _BYTE v3[12]; // [esp+10h] [ebp-10h]
-  float src; // [esp+1Ch] [ebp-4h]
+  char curRoomId;
+  double v1;
+  uint8_t v2[12];
+  uint8_t v3[12];
+  float src;
 
   emRockCam.CamPoint_A4.Fovy_1C = 27.0;
-  curRoomId_4FAC = pG->curRoomId_4FAC;
-  if ( curRoomId_4FAC == 6 )
+  curRoomId = pG->curRoomId_4FAC;
+  if ( curRoomId == 6 )
   {
     *(float *)v3 = 32002.0;
     *(float *)&v3[4] = -6025.0;
@@ -1145,7 +1172,7 @@ void __cdecl emRockPushCamMove2()
     *(float *)&v2[4] = -3769.0;
     v1 = 2875.0;
   }
-  else if ( curRoomId_4FAC == 0xA )
+  else if ( curRoomId == 0xA )
   {
     *(float *)v3 = -34645.0;
     *(float *)&v3[4] = 4086.0;
@@ -1183,7 +1210,7 @@ void __cdecl emRockPushCamMove2()
 // 1.1.0 FO: 0x001D6940 | RVA: 0x001D7540 | VA: 0x005D7540 | code: same
 // called by: plemDropDie, plemDropFind
 //======================================================================
-void __cdecl emRockDropCamMove()
+void emRockDropCamMove()
 {
   emRockCam.CamPoint_A4.Fovy_1C = 50.0;
   emRockCam.CamPoint_A4.Campos_0.x = -5217.8101;
@@ -1205,47 +1232,48 @@ void __cdecl emRockDropCamMove()
 // FO: 0x001D6910 | RVA: 0x001D7510 | VA: 0x005D7510 | address: VERIFIED
 // 1.1.0 FO: 0x001D6A40 | RVA: 0x001D7640 | VA: 0x005D7640 | code: same
 // called by: emRock_R1_Fall, emRock_R1_Throw
+// call: BOOL __usercall emRockAtkCk@<eax>(cEmRock *pEm@<esi>, ATK_INFO *pAtk, uint32_t type)
 //======================================================================
-BOOL __usercall emRockAtkCk@<eax>(cEmRock *pEm@<esi>, ATK_INFO *pAtk, uint32_t type)
+BOOL emRockAtkCk(cEmRock *pEm, ATK_INFO *pAtk, uint32_t type)
 {
-  BOOL result; // eax
-  PL_DM_TYPE dm_type_4; // edx
-  int v5; // ecx
-  int v6; // edx
-  uint8_t se_id_hit_495; // al
-  uint8_t se_no_hit_496; // cl
-  uint8_t eff_id_hit_4A4; // cl
-  ATK_INFO pAtka; // [esp+Ch] [ebp-14h] BYREF
+  BOOL result;
+  PL_DM_TYPE dm_type;
+  int v5;
+  int v6;
+  uint8_t se_id_hit;
+  uint8_t se_no_hit;
+  uint8_t eff_id_hit;
+  ATK_INFO pAtka;
 
   result = (BOOL)pAtk;
   if ( pAtk )
   {
-    dm_type_4 = pAtk->dm_type_4;
+    dm_type = pAtk->dm_type_4;
     pAtka.radius_0 = pEm->Radius_418;
-    v5 = *(_DWORD *)&pAtk->power_8;
-    pAtka.dm_type_4 = dm_type_4;
-    v6 = *(_DWORD *)&pAtk->dm_cnt_C;
-    *(_DWORD *)&pAtka.power_8 = v5;
-    *(_DWORD *)&pAtka.dm_cnt_C = v6;
+    v5 = *(uint32_t *)&pAtk->power_8;
+    pAtka.dm_type_4 = dm_type;
+    v6 = *(uint32_t *)&pAtk->dm_cnt_C;
+    *(uint32_t *)&pAtka.power_8 = v5;
+    *(uint32_t *)&pAtka.dm_cnt_C = v6;
     if ( EmAtkHitCk(&pAtka, &pEm->pos_94, &pEm->pos_old_110, 1u) )
     {
       VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 7u, 1u);
-      se_id_hit_495 = pEm->se_id_hit_495;
-      if ( se_id_hit_495 != 0xFF )
+      se_id_hit = pEm->se_id_hit_495;
+      if ( se_id_hit != 0xFF )
       {
-        se_no_hit_496 = pEm->se_no_hit_496;
-        if ( se_no_hit_496 != 0xFF )
-          SndCall(se_id_hit_495, se_no_hit_496, &pEm->pos_94, pEm->em_id_hit_497, 0, pEm);
+        se_no_hit = pEm->se_no_hit_496;
+        if ( se_no_hit != 0xFF )
+          SndCall(se_id_hit, se_no_hit, &pEm->pos_94, pEm->em_id_hit_497, 0, pEm);
       }
       SndStop(pEm->seid_throw_440, 0);
       QuakeExec(0, 0, 5, 22.0, 2u);
       if ( type )
         PlSetDamage(8, 0, 0);
-      eff_id_hit_4A4 = pEm->eff_id_hit_4A4;
-      if ( eff_id_hit_4A4 == 0xFF || pEm->est_id_hit_4A5 == 0xFF )
+      eff_id_hit = pEm->eff_id_hit_4A4;
+      if ( eff_id_hit == 0xFF || pEm->est_id_hit_4A5 == 0xFF )
         EmPlBloodSet2(pEm, &pEm->pos_94, 1u, 0xFFu, 0xFFu);
       else
-        EmPlBloodSet2(pEm, &pEm->pos_94, 1u, eff_id_hit_4A4, pEm->est_id_hit_4A5);
+        EmPlBloodSet2(pEm, &pEm->pos_94, 1u, eff_id_hit, pEm->est_id_hit_4A5);
       return 1;
     }
     else
@@ -1261,8 +1289,9 @@ BOOL __usercall emRockAtkCk@<eax>(cEmRock *pEm@<esi>, ATK_INFO *pAtk, uint32_t t
 // FO: 0x001D6AB0 | RVA: 0x001D76B0 | VA: 0x005D76B0 | address: VERIFIED
 // 1.1.0 FO: 0x001D6BE0 | RVA: 0x001D77E0 | VA: 0x005D77E0 | code: same
 // called by: r11e_move_sasaeki1
+// call: __thiscall
 //======================================================================
-void __thiscall cEmRock::setDropMot(
+void cEmRock::setDropMot(
         cEmRock *this,
         uint16_t *mot_wait,
         uint16_t *mot_drop,
@@ -1273,7 +1302,7 @@ void __thiscall cEmRock::setDropMot(
   this->Mot_drop_44C = mot_drop;
   this->Mot_pldie_450 = mot_pldie;
   this->Mot_subdie_454 = mot_subdie;
-  *(_DWORD *)&this->r_no_0_FC = 0x701;
+  *(uint32_t *)&this->r_no_0_FC = 0x701;
 }
 
 //======================================================================
@@ -1281,8 +1310,9 @@ void __thiscall cEmRock::setDropMot(
 // FO: 0x001D6B00 | RVA: 0x001D7700 | VA: 0x005D7700 | address: VERIFIED
 // 1.1.0 FO: 0x001D6C30 | RVA: 0x001D7830 | VA: 0x005D7830 | code: same
 // called by: R300Init, R335Init
+// call: __thiscall
 //======================================================================
-void __thiscall cEmRock::setDropMot2(
+void cEmRock::setDropMot2(
         cEmRock *this,
         uint16_t *mot_drop,
         uint16_t *mot_pldie,
@@ -1299,7 +1329,7 @@ void __thiscall cEmRock::setDropMot2(
   this->Mot_tbl_4BC[0xD] = mot_push1;
   this->Mot_tbl_4BC[0xE] = mot_push2;
   this->Mot_tbl_4BC[0xF] = mot_push3;
-  *(_DWORD *)&this->r_no_0_FC = 0x801;
+  *(uint32_t *)&this->r_no_0_FC = 0x801;
 }
 
 //======================================================================
@@ -1308,12 +1338,12 @@ void __thiscall cEmRock::setDropMot2(
 // 1.1.0 FO: 0x001D6CA0 | RVA: 0x001D78A0 | VA: 0x005D78A0 | code: same
 // address taken by: emRockDropHitCk, emRock_R1_Drop2
 //======================================================================
-void __cdecl plemDropDie(cPlayer *pEm)
+void plemDropDie(cPlayer *pEm)
 {
-  cEm *pEmCatch_3C0; // eax
+  cEm *pEmCatch;
 
-  pEmCatch_3C0 = pEm->pEmCatch_3C0;
-  pEm->pFile_380 = pEmCatch_3C0->pFile_380;
+  pEmCatch = pEm->pEmCatch_3C0;
+  pEm->pFile_380 = pEmCatch->pFile_380;
   if ( pEm->r_no_2_FE )
   {
     if ( pEm->r_no_2_FE != 1 )
@@ -1327,7 +1357,7 @@ void __cdecl plemDropDie(cPlayer *pEm)
     MotionSetCore(
       pEm,
       &pEm->Motion_1D8,
-      (uint16_t *)LODWORD(pEmCatch_3C0[1].l_mat_3C[0][3]),
+      (uint16_t *)LODWORD(pEmCatch[1].l_mat_3C[0][3]),
       0,
       3u,
       (MOTION_FLAGS_mb)1u,
@@ -1352,39 +1382,39 @@ void __cdecl plemDropDie(cPlayer *pEm)
 // 1.1.0 FO: 0x001D6DA0 | RVA: 0x001D79A0 | VA: 0x005D79A0 | code: same
 // address taken by: emRockDropHitCkSub
 //======================================================================
-void __cdecl subemDropDie()
+void subemDropDie()
 {
-  cSubChar *v0; // esi
-  cEm *pEmCatch_3C0; // eax
+  cSubChar *partner;
+  cEm *pEmCatch;
 
-  v0 = pSUB;
-  pEmCatch_3C0 = pSUB->pEmCatch_3C0;
-  pSUB->pFile_380 = pEmCatch_3C0->pFile_380;
-  if ( v0->r_no_2_FE )
+  partner = pSUB;
+  pEmCatch = pSUB->pEmCatch_3C0;
+  pSUB->pFile_380 = pEmCatch->pFile_380;
+  if ( partner->r_no_2_FE )
   {
-    if ( v0->r_no_2_FE != 1 )
+    if ( partner->r_no_2_FE != 1 )
     {
-      v0->pFile_380 = v0->pFile2_384;
+      partner->pFile_380 = partner->pFile2_384;
       return;
     }
   }
   else
   {
     MotionSetCore(
-      v0,
-      &v0->Motion_1D8,
-      (uint16_t *)LODWORD(pEmCatch_3C0[1].l_mat_3C[1][0]),
+      partner,
+      &partner->Motion_1D8,
+      (uint16_t *)LODWORD(pEmCatch[1].l_mat_3C[1][0]),
       0,
       3u,
       (MOTION_FLAGS_mb)1u,
       0.0,
       0);
     pG->subHpCur_4FB8 = 0;
-    SndCall(8u, 9u, &v0->pos_94, 0, 0, 0);
-    ++v0->r_no_2_FE;
+    SndCall(8u, 9u, &partner->pos_94, 0, 0, 0);
+    ++partner->r_no_2_FE;
   }
-  MotionMove(v0, 0);
-  v0->pFile_380 = v0->pFile2_384;
+  MotionMove(partner, 0);
+  partner->pFile_380 = partner->pFile2_384;
 }
 
 //======================================================================
@@ -1392,10 +1422,11 @@ void __cdecl subemDropDie()
 // FO: 0x001D6D40 | RVA: 0x001D7940 | VA: 0x005D7940 | address: VERIFIED
 // 1.1.0 FO: 0x001D6E70 | RVA: 0x001D7A70 | VA: 0x005D7A70 | code: same
 // called by: em2bDashScrCk
+// call: __thiscall
 //======================================================================
-void __thiscall cEmRock::setBreakR11E(cEmRock *this)
+void cEmRock::setBreakR11E(cEmRock *this)
 {
-  cParts *PartsPtr; // eax
+  cParts *PartsPtr;
 
   PartsPtr = cModel::getPartsPtr(this, 0);
   EstSet_0(0, 0xFFFFFFFF, &PartsPtr->world_70, 0, 1u, 2u, ESP_CORE_FLAG_NONE, 0, 0, 0);
@@ -1403,7 +1434,7 @@ void __thiscall cEmRock::setBreakR11E(cEmRock *this)
   this->be_flag_4 &= ~2u;
   this->atari_2B4.m_flag_1A &= ~0x200u;
   this->hp_324 = 0;
-  *(_DWORD *)&this->r_no_0_FC = 0x101;
+  *(uint32_t *)&this->r_no_0_FC = 0x101;
   EffectEspgenDelete(ESP_CORE_FLAG_NONE, this->EffKindId_4A8, this);
 }
 
@@ -1413,9 +1444,9 @@ void __thiscall cEmRock::setBreakR11E(cEmRock *this)
 // 1.1.0 FO: 0x001D6F10 | RVA: 0x001D7B10 | VA: 0x005D7B10 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl emRock_R1_Set(cEmRock *pEm)
+void emRock_R1_Set(cEmRock *pEm)
 {
-  uint8_t r_no_2_FE; // al
+  uint8_t r_no_2;
 
   if ( pEm->Motion_1D8.fcvDataPtr_0 )
   {
@@ -1429,16 +1460,16 @@ void __cdecl emRock_R1_Set(cEmRock *pEm)
     cModel::partsMatCalc(pEm);
   }
   cModel::partsWorldCalc(pEm);
-  r_no_2_FE = pEm->r_no_2_FE;
-  if ( r_no_2_FE )
+  r_no_2 = pEm->r_no_2_FE;
+  if ( r_no_2 )
   {
-    if ( r_no_2_FE == 1 && !pEm->Roll_flag_4B4 && pEm->type_101 == 1 )
+    if ( r_no_2 == 1 && !pEm->Roll_flag_4B4 && pEm->type_101 == 1 )
     {
       if ( emRockRollStartCk() )
       {
         pEm->Roll_flag_4B4 = 1;
         pEm->flag_3D0 |= 1u;
-        *(_DWORD *)&pEm->r_no_0_FC = 0x601;
+        *(uint32_t *)&pEm->r_no_0_FC = 0x601;
       }
     }
   }
@@ -1454,28 +1485,28 @@ void __cdecl emRock_R1_Set(cEmRock *pEm)
 // 1.1.0 FO: 0x001D6FF0 | RVA: 0x001D7BF0 | VA: 0x005D7BF0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl emRock_R1_Fall(cEmRock *pEm)
+void emRock_R1_Fall(cEmRock *pEm)
 {
-  Vec *p_pos_94; // edi
-  ATK_INFO *pAtk_4FC; // eax
-  double v3; // st4
-  double v4; // st6
-  double v5; // st4
-  double v6; // st5
-  double v7; // st6
-  double v8; // st7
-  float scale; // [esp+8h] [ebp-88h]
-  float v10; // [esp+18h] [ebp-78h]
-  float v11; // [esp+1Ch] [ebp-74h]
-  float v12; // [esp+1Ch] [ebp-74h]
-  float v13; // [esp+1Ch] [ebp-74h]
-  float v14; // [esp+1Ch] [ebp-74h]
-  Vec b; // [esp+20h] [ebp-70h] BYREF
-  Vec a_b; // [esp+2Ch] [ebp-64h] BYREF
-  Vec a; // [esp+38h] [ebp-58h] BYREF
-  Vec pNorm; // [esp+44h] [ebp-4Ch] BYREF
-  Vec src; // [esp+50h] [ebp-40h] BYREF
-  float m[3][4]; // [esp+5Ch] [ebp-34h] BYREF
+  Vec *p_pos;
+  ATK_INFO *pAtk2;
+  double pos_old_x;
+  double v4;
+  double pos_old_y;
+  double v6;
+  double pos_old_z;
+  double v8;
+  float scale;
+  float rad;
+  float atan2fRet;
+  float src2;
+  float sqrtfRet;
+  float acosfRet;
+  Vec b;
+  Vec a_b;
+  Vec a;
+  Vec pNorm;
+  Vec src;
+  float m[3][4];
 
   if ( pEm->r_no_2_FE )
   {
@@ -1494,7 +1525,7 @@ void __cdecl emRock_R1_Fall(cEmRock *pEm)
     pEm->pos_94.y = pEm->mat_C[1][3];
     pEm->pos_94.z = pEm->mat_C[2][3];
     Matrix2AxisAngle(pEm->mat_C, &pEm->ang_A0);
-    *(_DWORD *)&pEm->r_no_0_FC = 0x101;
+    *(uint32_t *)&pEm->r_no_0_FC = 0x101;
     EstSet_0(0, 0xFFFFFFFF, &pEm->pos_94, 0, 1u, 8u, ESP_CORE_FLAG_NONE, 0, 0, 0);
   }
   else
@@ -1504,7 +1535,7 @@ void __cdecl emRock_R1_Fall(cEmRock *pEm)
 LABEL_8:
   pEm->throw_v_484.y = pEm->throw_v_484.y - pG->deltaTime_70 * pEm->Gravity_41C;
   PSVECScale(&pEm->throw_v_484, &b, pG->deltaTime_70);
-  p_pos_94 = &pEm->pos_94;
+  p_pos = &pEm->pos_94;
   PSVECAdd(&pEm->pos_94, &b, &pEm->pos_94);
   pNorm.x = 0.0;
   pNorm.y = 0.0;
@@ -1512,22 +1543,22 @@ LABEL_8:
   cSatMgr::adjust(&EatMgr, &pNorm, &pEm->pos_old_110, &pEm->pos_94, pEm->Radius_418, 0x2001u, 0);
   if ( 0.0 == pNorm.x && 0.0 == pNorm.y && pNorm.z == 0.0 )
   {
-    pAtk_4FC = pEm->pAtk_4FC;
-    if ( pAtk_4FC )
-      emRockAtkCk(pEm, pAtk_4FC, 0);
+    pAtk2 = pEm->pAtk_4FC;
+    if ( pAtk2 )
+      emRockAtkCk(pEm, pAtk2, 0);
     PSVECSubtract(&pEm->pos_94, &pEm->pos_old_110, &a_b);
-    v11 = atan2f(a_b.z, a_b.x);
-    PSMTXRotRad(m, 0x79, v11);
-    v3 = p_pos_94->x - pEm->pos_old_110.x;
-    v4 = v3 * v3;
-    v5 = pEm->pos_94.y - pEm->pos_old_110.y;
+    atan2fRet = atan2f(a_b.z, a_b.x);
+    PSMTXRotRad(m, 0x79, atan2fRet);
+    pos_old_x = p_pos->x - pEm->pos_old_110.x;
+    v4 = pos_old_x * pos_old_x;
+    pos_old_y = pEm->pos_94.y - pEm->pos_old_110.y;
     v6 = v4;
-    v7 = pEm->pos_94.z - pEm->pos_old_110.z;
-    v12 = v5 * v5 + v6 + v7 * v7;
-    v13 = SQRTF(v12);
-    if ( v13 > 500.0 )
-      v13 = 500.0;
-    v10 = v13 * 0.002000000094994903 * 0.6283185482025146;
+    pos_old_z = pEm->pos_94.z - pEm->pos_old_110.z;
+    src2 = pos_old_y * pos_old_y + v6 + pos_old_z * pos_old_z;
+    sqrtfRet = SQRTF(src2);
+    if ( sqrtfRet > 500.0 )
+      sqrtfRet = 500.0;
+    rad = sqrtfRet * 0.002000000094994903 * 0.6283185482025146;
     a.x = 0.0;
     a.y = 1.0;
     src.z = 1.0;
@@ -1546,11 +1577,11 @@ LABEL_8:
       PSVECNormalize(&src, &src);
     }
     scale = PSVECDotProduct(&a, &src);
-    v14 = acosf(scale);
-    if ( v14 > 0.0099999998 && v14 < 3.131592750549316 )
+    acosfRet = acosf(scale);
+    if ( acosfRet > 0.0099999998 && acosfRet < 3.131592750549316 )
     {
       PSVECCrossProduct(&a, &src, &a);
-      PSMTXRotAxisRad(m, &a, v10);
+      PSMTXRotAxisRad(m, &a, rad);
       PSMTXConcat(m, pEm->mat_C, pEm->mat_C);
     }
     TransMatrix(pEm->mat_C, &pEm->pos_94);
@@ -1561,11 +1592,11 @@ LABEL_8:
   {
     v8 = pEm->mat_C[0][3];
     pEm->be_flag_4 &= ~2u;
-    p_pos_94->x = v8;
+    p_pos->x = v8;
     pEm->pos_94.y = pEm->mat_C[1][3];
     pEm->pos_94.z = pEm->mat_C[2][3];
     Matrix2AxisAngle(pEm->mat_C, &pEm->ang_A0);
-    *(_DWORD *)&pEm->r_no_0_FC = 0x101;
+    *(uint32_t *)&pEm->r_no_0_FC = 0x101;
     EstSet_0(0, 0xFFFFFFFF, &pEm->pos_94, 0, 1u, 8u, ESP_CORE_FLAG_NONE, 0, 0, 0);
   }
 }
@@ -1576,40 +1607,40 @@ LABEL_8:
 // 1.1.0 FO: 0x001D7490 | RVA: 0x001D8090 | VA: 0x005D8090 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl emRock_R1_Throw(cEmRock *pEm)
+void emRock_R1_Throw(cEmRock *pEm)
 {
-  double v1; // st7
-  int throw_se_wait_49E; // eax
-  uint8_t se_id_throw_49B; // cl
-  uint8_t se_no_throw_49C; // al
-  Vec *p_pos_94; // edi
-  double v6; // st7
-  uint8_t se_id_fall_490; // cl
-  uint8_t se_no_fall_491; // al
-  float z; // ecx
-  float y; // eax
-  ATK_INFO *pAtk_4FC; // eax
-  double v12; // st4
-  double v13; // st6
-  double v14; // st4
-  double v15; // st5
-  double v16; // st6
-  float v17; // [esp+18h] [ebp-84h]
-  float v18; // [esp+1Ch] [ebp-80h]
-  float v19; // [esp+1Ch] [ebp-80h]
-  float scale; // [esp+1Ch] [ebp-80h]
-  float v21; // [esp+1Ch] [ebp-80h]
-  float v22; // [esp+1Ch] [ebp-80h]
-  float v23; // [esp+1Ch] [ebp-80h]
-  float v24; // [esp+1Ch] [ebp-80h]
-  float v25; // [esp+1Ch] [ebp-80h]
-  Vec b; // [esp+20h] [ebp-7Ch] BYREF
-  Vec a_b; // [esp+2Ch] [ebp-70h] BYREF
-  Vec a2; // [esp+38h] [ebp-64h] BYREF
-  Vec a; // [esp+44h] [ebp-58h] BYREF
-  Vec pNorm; // [esp+50h] [ebp-4Ch] BYREF
-  Vec src; // [esp+5Ch] [ebp-40h] BYREF
-  float m[3][4]; // [esp+68h] [ebp-34h] BYREF
+  double v1;
+  int throw_se_wait;
+  uint8_t se_id_throw;
+  uint8_t se_no_throw;
+  Vec *p_pos;
+  double v6;
+  uint8_t se_id_fall;
+  uint8_t se_no_fall;
+  float z;
+  float y;
+  ATK_INFO *pAtk2;
+  double pos_old_x;
+  double v13;
+  double pos_old_y;
+  double v15;
+  double pos_old_z;
+  float rad;
+  float throw_se_wait2;
+  float rootSumSquare3Ret;
+  float scale;
+  float atan2fRet;
+  float src2;
+  float sqrtfRet;
+  float pSVECDotProductRet;
+  float acosRet;
+  Vec b;
+  Vec a_b;
+  Vec vec2;
+  Vec a;
+  Vec pNorm;
+  Vec src;
+  float m[3][4];
 
   if ( pEm->r_no_2_FE )
   {
@@ -1625,20 +1656,20 @@ void __cdecl emRock_R1_Throw(cEmRock *pEm)
   }
   if ( pEm->Timer_40C <= 0.0 )
   {
-    throw_se_wait_49E = pEm->throw_se_wait_49E;
-    v18 = (float)throw_se_wait_49E;
-    pEm->Timer_40C = v18;
+    throw_se_wait = pEm->throw_se_wait_49E;
+    throw_se_wait2 = (float)throw_se_wait;
+    pEm->Timer_40C = throw_se_wait2;
     v1 = 0.0;
-    if ( throw_se_wait_49E > 1 )
-      pEm->Timer_40C = 1.0 - pG->deltaTime_70 + v18;
-    se_id_throw_49B = pEm->se_id_throw_49B;
-    if ( se_id_throw_49B != 0xFF )
+    if ( throw_se_wait > 1 )
+      pEm->Timer_40C = 1.0 - pG->deltaTime_70 + throw_se_wait2;
+    se_id_throw = pEm->se_id_throw_49B;
+    if ( se_id_throw != 0xFF )
     {
-      se_no_throw_49C = pEm->se_no_throw_49C;
-      if ( se_no_throw_49C != 0xFF )
+      se_no_throw = pEm->se_no_throw_49C;
+      if ( se_no_throw != 0xFF )
       {
         v1 = 0.0;
-        pEm->seid_throw_440 = SndCall(se_id_throw_49B, se_no_throw_49C, &pEm->pos_94, pEm->em_id_throw_49D, 0, pEm);
+        pEm->seid_throw_440 = SndCall(se_id_throw, se_no_throw, &pEm->pos_94, pEm->em_id_throw_49D, 0, pEm);
       }
     }
   }
@@ -1653,7 +1684,7 @@ void __cdecl emRock_R1_Throw(cEmRock *pEm)
     pEm->pos_94.y = pEm->mat_C[1][3];
     pEm->pos_94.z = pEm->mat_C[2][3];
     Matrix2AxisAngle(pEm->mat_C, &pEm->ang_A0);
-    *(_DWORD *)&pEm->r_no_0_FC = 0x101;
+    *(uint32_t *)&pEm->r_no_0_FC = 0x101;
     EstSet_0(0, 0xFFFFFFFF, &pEm->pos_94, 0, 1u, 8u, ESP_CORE_FLAG_NONE, 0, 0, 0);
   }
   else
@@ -1663,7 +1694,7 @@ void __cdecl emRock_R1_Throw(cEmRock *pEm)
 LABEL_15:
   pEm->throw_v_484.y = pEm->throw_v_484.y - pG->deltaTime_70 * pEm->Gravity_41C;
   PSVECScale(&pEm->throw_v_484, &b, pG->deltaTime_70);
-  p_pos_94 = &pEm->pos_94;
+  p_pos = &pEm->pos_94;
   PSVECAdd(&pEm->pos_94, &b, &pEm->pos_94);
   pNorm.x = 0.0;
   pNorm.y = 0.0;
@@ -1671,60 +1702,60 @@ LABEL_15:
   cSatMgr::adjust(&EatMgr, &pNorm, &pEm->pos_old_110, &pEm->pos_94, pEm->Radius_418, 0x2001u, 0);
   if ( 0.0 != pNorm.x || 0.0 != pNorm.y || pNorm.z != 0.0 )
   {
-    v19 = RootSumSquare3(&pEm->throw_v_484);
+    rootSumSquare3Ret = RootSumSquare3(&pEm->throw_v_484);
     C_VECReflect(&pEm->throw_v_484, &pNorm, &a_b);
-    scale = v19 * 0.9900000095367432;
+    scale = rootSumSquare3Ret * 0.9900000095367432;
     PSVECScale(&a_b, &pEm->throw_v_484, scale);
     if ( pNorm.y < 0.5 )
     {
       v6 = pEm->mat_C[0][3];
       pEm->be_flag_4 &= ~2u;
-      p_pos_94->x = v6;
+      p_pos->x = v6;
       pEm->pos_94.y = pEm->mat_C[1][3];
       pEm->pos_94.z = pEm->mat_C[2][3];
       Matrix2AxisAngle(pEm->mat_C, &pEm->ang_A0);
-      *(_DWORD *)&pEm->r_no_0_FC = 0x101;
+      *(uint32_t *)&pEm->r_no_0_FC = 0x101;
       EstSet_0(0, 0xFFFFFFFF, &pEm->pos_94, 0, 1u, 8u, ESP_CORE_FLAG_NONE, 0, 0, 0);
       return;
     }
     if ( pEm->throw_v_484.y > 50.0 )
     {
-      se_id_fall_490 = pEm->se_id_fall_490;
-      if ( se_id_fall_490 != 0xFF )
+      se_id_fall = pEm->se_id_fall_490;
+      if ( se_id_fall != 0xFF )
       {
-        se_no_fall_491 = pEm->se_no_fall_491;
-        if ( se_no_fall_491 != 0xFF )
-          SndCall(se_id_fall_490, se_no_fall_491, &pEm->pos_94, pEm->em_id_fall_492, 0, pEm);
+        se_no_fall = pEm->se_no_fall_491;
+        if ( se_no_fall != 0xFF )
+          SndCall(se_id_fall, se_no_fall, &pEm->pos_94, pEm->em_id_fall_492, 0, pEm);
       }
       if ( pEm->eff_id_fall_4A2 != 0xFF && pEm->est_id_fall_4A3 != 0xFF )
       {
         z = pEm->pos_94.z;
         y = pEm->pos_94.y;
-        a2.x = p_pos_94->x;
-        a2.z = z;
-        a2.y = y;
-        a2.y = cSatMgr::getFloor(&EatMgr, &a2, 0, 600.0, 100000.0, 0);
-        EstSet_0(0, 0xFFFFFFFF, &a2, 0, pEm->eff_id_fall_4A2, pEm->est_id_fall_4A3, ESP_CORE_FLAG_NONE, 0, 0, 0);
+        vec2.x = p_pos->x;
+        vec2.z = z;
+        vec2.y = y;
+        vec2.y = cSatMgr::getFloor(&EatMgr, &vec2, 0, 600.0, 100000.0, 0);
+        EstSet_0(0, 0xFFFFFFFF, &vec2, 0, pEm->eff_id_fall_4A2, pEm->est_id_fall_4A3, ESP_CORE_FLAG_NONE, 0, 0, 0);
       }
       QuakeExec(0, 0, 5, 22.0, 2u);
     }
   }
-  pAtk_4FC = pEm->pAtk_4FC;
-  if ( pAtk_4FC )
-    emRockAtkCk(pEm, pAtk_4FC, 1u);
+  pAtk2 = pEm->pAtk_4FC;
+  if ( pAtk2 )
+    emRockAtkCk(pEm, pAtk2, 1u);
   PSVECSubtract(&pEm->pos_94, &pEm->pos_old_110, &a_b);
-  v21 = atan2f(a_b.z, a_b.x);
-  PSMTXRotRad(m, 0x79, v21);
-  v12 = p_pos_94->x - pEm->pos_old_110.x;
-  v13 = v12 * v12;
-  v14 = pEm->pos_94.y - pEm->pos_old_110.y;
+  atan2fRet = atan2f(a_b.z, a_b.x);
+  PSMTXRotRad(m, 0x79, atan2fRet);
+  pos_old_x = p_pos->x - pEm->pos_old_110.x;
+  v13 = pos_old_x * pos_old_x;
+  pos_old_y = pEm->pos_94.y - pEm->pos_old_110.y;
   v15 = v13;
-  v16 = pEm->pos_94.z - pEm->pos_old_110.z;
-  v22 = v14 * v14 + v15 + v16 * v16;
-  v23 = SQRTF(v22);
-  if ( v23 > 500.0 )
-    v23 = 500.0;
-  v17 = v23 * 0.002000000094994903 * 0.6283185482025146;
+  pos_old_z = pEm->pos_94.z - pEm->pos_old_110.z;
+  src2 = pos_old_y * pos_old_y + v15 + pos_old_z * pos_old_z;
+  sqrtfRet = SQRTF(src2);
+  if ( sqrtfRet > 500.0 )
+    sqrtfRet = 500.0;
+  rad = sqrtfRet * 0.002000000094994903 * 0.6283185482025146;
   a.x = 0.0;
   a.y = 1.0;
   src.z = 1.0;
@@ -1742,21 +1773,21 @@ LABEL_15:
   {
     PSVECNormalize(&src, &src);
   }
-  v24 = PSVECDotProduct(&a, &src);
-  if ( v24 >= -1.0 )
+  pSVECDotProductRet = PSVECDotProduct(&a, &src);
+  if ( pSVECDotProductRet >= -1.0 )
   {
-    if ( v24 > 1.0 )
-      v24 = 1.0;
+    if ( pSVECDotProductRet > 1.0 )
+      pSVECDotProductRet = 1.0;
   }
   else
   {
-    v24 = -1.0;
+    pSVECDotProductRet = -1.0;
   }
-  v25 = acos(v24);
-  if ( v25 > 0.0099999998 && v25 < 3.131592750549316 )
+  acosRet = acos(pSVECDotProductRet);
+  if ( acosRet > 0.0099999998 && acosRet < 3.131592750549316 )
   {
     PSVECCrossProduct(&a, &src, &a);
-    PSMTXRotAxisRad(m, &a, v17);
+    PSMTXRotAxisRad(m, &a, rad);
     PSMTXConcat(m, pEm->mat_C, pEm->mat_C);
   }
   TransMatrix(pEm->mat_C, &pEm->pos_94);
@@ -1770,34 +1801,34 @@ LABEL_15:
 // 1.1.0 FO: 0x001D7BC0 | RVA: 0x001D87C0 | VA: 0x005D87C0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl emRock_R1_Throw2(cEmRock *pEm)
+void emRock_R1_Throw2(cEmRock *pEm)
 {
-  int throw_se_wait_49E; // eax
-  uint8_t se_id_throw_49B; // cl
-  uint8_t se_no_throw_49C; // al
-  Vec *p_pos_94; // edi
-  double v5; // st4
-  double v6; // st6
-  double v7; // st4
-  double v8; // st5
-  double v9; // st6
-  ATK_INFO *pAtk_4FC; // eax
-  float z; // ecx
-  float x; // edx
-  float scale; // [esp+8h] [ebp-94h]
-  float v14; // [esp+18h] [ebp-84h]
-  float v15; // [esp+1Ch] [ebp-80h]
-  float v16; // [esp+1Ch] [ebp-80h]
-  float v17; // [esp+1Ch] [ebp-80h]
-  float v18; // [esp+1Ch] [ebp-80h]
-  float v19; // [esp+1Ch] [ebp-80h]
-  Vec b; // [esp+20h] [ebp-7Ch] BYREF
-  Vec a_b; // [esp+2Ch] [ebp-70h] BYREF
-  Vec pPos; // [esp+38h] [ebp-64h] BYREF
-  Vec a; // [esp+44h] [ebp-58h] BYREF
-  Vec pNorm; // [esp+50h] [ebp-4Ch] BYREF
-  Vec src; // [esp+5Ch] [ebp-40h] BYREF
-  float m[3][4]; // [esp+68h] [ebp-34h] BYREF
+  int throw_se_wait;
+  uint8_t se_id_throw;
+  uint8_t se_no_throw;
+  Vec *p_pos;
+  double pos_old_x;
+  double v6;
+  double pos_old_y;
+  double v8;
+  double pos_old_z;
+  ATK_INFO *pAtk2;
+  float z;
+  float x;
+  float scale;
+  float rad;
+  float throw_se_wait2;
+  float atan2fRet;
+  float src2;
+  float sqrtfRet;
+  float acosfRet;
+  Vec b;
+  Vec a_b;
+  Vec pPos;
+  Vec a;
+  Vec pNorm;
+  Vec src;
+  float m[3][4];
 
   if ( pEm->r_no_2_FE )
   {
@@ -1816,17 +1847,17 @@ void __cdecl emRock_R1_Throw2(cEmRock *pEm)
   }
   if ( pEm->Timer_40C <= 0.0 )
   {
-    throw_se_wait_49E = pEm->throw_se_wait_49E;
-    v15 = (float)throw_se_wait_49E;
-    pEm->Timer_40C = v15;
-    if ( throw_se_wait_49E > 1 )
-      pEm->Timer_40C = v15 + 1.0 - pG->deltaTime_70;
-    se_id_throw_49B = pEm->se_id_throw_49B;
-    if ( se_id_throw_49B != 0xFF )
+    throw_se_wait = pEm->throw_se_wait_49E;
+    throw_se_wait2 = (float)throw_se_wait;
+    pEm->Timer_40C = throw_se_wait2;
+    if ( throw_se_wait > 1 )
+      pEm->Timer_40C = throw_se_wait2 + 1.0 - pG->deltaTime_70;
+    se_id_throw = pEm->se_id_throw_49B;
+    if ( se_id_throw != 0xFF )
     {
-      se_no_throw_49C = pEm->se_no_throw_49C;
-      if ( se_no_throw_49C != 0xFF )
-        pEm->seid_throw_440 = SndCall(se_id_throw_49B, se_no_throw_49C, &pEm->pos_94, pEm->em_id_throw_49D, 0, pEm);
+      se_no_throw = pEm->se_no_throw_49C;
+      if ( se_no_throw != 0xFF )
+        pEm->seid_throw_440 = SndCall(se_id_throw, se_no_throw, &pEm->pos_94, pEm->em_id_throw_49D, 0, pEm);
     }
   }
   else
@@ -1839,7 +1870,7 @@ void __cdecl emRock_R1_Throw2(cEmRock *pEm)
     pEm->pos_94.y = pEm->mat_C[1][3];
     pEm->pos_94.z = pEm->mat_C[2][3];
     Matrix2AxisAngle(pEm->mat_C, &pEm->ang_A0);
-    *(_DWORD *)&pEm->r_no_0_FC = 0x101;
+    *(uint32_t *)&pEm->r_no_0_FC = 0x101;
   }
   else
   {
@@ -1848,7 +1879,7 @@ void __cdecl emRock_R1_Throw2(cEmRock *pEm)
 LABEL_15:
   pEm->throw_v_484.y = pEm->throw_v_484.y - pG->deltaTime_70 * pEm->Gravity_41C;
   PSVECScale(&pEm->throw_v_484, &b, pG->deltaTime_70);
-  p_pos_94 = &pEm->pos_94;
+  p_pos = &pEm->pos_94;
   PSVECAdd(&pEm->pos_94, &b, &pEm->pos_94);
   pNorm.x = 0.0;
   pNorm.y = 0.0;
@@ -1857,18 +1888,18 @@ LABEL_15:
   if ( 0.0 == pNorm.x && 0.0 == pNorm.y && pNorm.z == 0.0 )
   {
     PSVECSubtract(&pEm->pos_94, &pEm->pos_old_110, &a_b);
-    v16 = atan2f(a_b.z, a_b.x);
-    PSMTXRotRad(m, 0x79, v16);
-    v5 = p_pos_94->x - pEm->pos_old_110.x;
-    v6 = v5 * v5;
-    v7 = pEm->pos_94.y - pEm->pos_old_110.y;
+    atan2fRet = atan2f(a_b.z, a_b.x);
+    PSMTXRotRad(m, 0x79, atan2fRet);
+    pos_old_x = p_pos->x - pEm->pos_old_110.x;
+    v6 = pos_old_x * pos_old_x;
+    pos_old_y = pEm->pos_94.y - pEm->pos_old_110.y;
     v8 = v6;
-    v9 = pEm->pos_94.z - pEm->pos_old_110.z;
-    v17 = v7 * v7 + v8 + v9 * v9;
-    v18 = SQRTF(v17);
-    if ( v18 > 500.0 )
-      v18 = 500.0;
-    v14 = v18 * 0.002000000094994903 * 0.6283185482025146;
+    pos_old_z = pEm->pos_94.z - pEm->pos_old_110.z;
+    src2 = pos_old_y * pos_old_y + v8 + pos_old_z * pos_old_z;
+    sqrtfRet = SQRTF(src2);
+    if ( sqrtfRet > 500.0 )
+      sqrtfRet = 500.0;
+    rad = sqrtfRet * 0.002000000094994903 * 0.6283185482025146;
     a.x = 0.0;
     a.y = 1.0;
     src.z = 1.0;
@@ -1887,11 +1918,11 @@ LABEL_15:
       PSVECNormalize(&src, &src);
     }
     scale = PSVECDotProduct(&a, &src);
-    v19 = acosf(scale);
-    if ( v19 > 0.0099999998 && v19 < 3.131592750549316 )
+    acosfRet = acosf(scale);
+    if ( acosfRet > 0.0099999998 && acosfRet < 3.131592750549316 )
     {
       PSVECCrossProduct(&a, &src, &a);
-      PSMTXRotAxisRad(m, &a, v14);
+      PSMTXRotAxisRad(m, &a, rad);
       PSMTXConcat(m, pEm->mat_C, pEm->mat_C);
     }
     TransMatrix(pEm->mat_C, &pEm->pos_94);
@@ -1902,13 +1933,13 @@ LABEL_15:
   {
     RootSumSquare3(&pEm->throw_v_484);
     C_VECReflect(&pEm->throw_v_484, &pNorm, &a_b);
-    pAtk_4FC = pEm->pAtk_4FC;
+    pAtk2 = pEm->pAtk_4FC;
     if ( pG->playerHpCur_4FB4 <= 0x1F4 )
-      pAtk_4FC->flag_A &= ~4u;
+      pAtk2->flag_A &= ~4u;
     else
-      pAtk_4FC->flag_A |= 4u;
+      pAtk2->flag_A |= 4u;
     z = pEm->pos_94.z;
-    x = p_pos_94->x;
+    x = p_pos->x;
     pPos.y = pEm->pos_94.y;
     pPos.x = x;
     pPos.y = pPos.y + 1000.0;
@@ -1921,7 +1952,7 @@ LABEL_15:
       EstSet_0(0, 0xFFFFFFFF, &pEm->pos_94, 0, 1u, 1u, ESP_CORE_FLAG_NONE, 0, 0, 0);
     SndCall(6u, 0x4Au, &pEm->pos_94, 0, 0, pEm);
     pEm->be_flag_4 &= ~2u;
-    *(_DWORD *)&pEm->r_no_0_FC = 0x101;
+    *(uint32_t *)&pEm->r_no_0_FC = 0x101;
   }
 }
 
@@ -1931,7 +1962,7 @@ LABEL_15:
 // 1.1.0 FO: 0x001D81F0 | RVA: 0x001D8DF0 | VA: 0x005D8DF0 | code: same
 // address taken by: emRock_R1_Drop2
 //======================================================================
-void __cdecl plemDropEscAction(cEmRock *pEm)
+void plemDropEscAction(cEmRock *pEm)
 {
   pEm->Act_ck_4B6 = 1;
   pPL->m_DmgInfo_328.m_Timer_5 = 2;
@@ -1944,18 +1975,18 @@ void __cdecl plemDropEscAction(cEmRock *pEm)
 // 1.1.0 FO: 0x001D8230 | RVA: 0x001D8E30 | VA: 0x005D8E30 | code: same
 // address taken by: emRock_R1_Drop2
 //======================================================================
-void __cdecl plemDropFind(cPlayer *pEm)
+void plemDropFind(cPlayer *pEm)
 {
-  cEm *pEmCatch_3C0; // ecx
-  int r_no_2_FE; // eax
+  cEm *pEmCatch;
+  int r_no_2;
 
-  pEmCatch_3C0 = pEm->pEmCatch_3C0;
-  pEm->pFile_380 = pEmCatch_3C0->pFile_380;
-  r_no_2_FE = pEm->r_no_2_FE;
+  pEmCatch = pEm->pEmCatch_3C0;
+  pEm->pFile_380 = pEmCatch->pFile_380;
+  r_no_2 = pEm->r_no_2_FE;
   pEm->m_DmgInfo_328.m_Timer_5 = 2;
-  if ( r_no_2_FE )
+  if ( r_no_2 )
   {
-    if ( r_no_2_FE != 1 )
+    if ( r_no_2 != 1 )
     {
 LABEL_3:
       pEm->pFile_380 = pEm->pFile2_384;
@@ -1978,7 +2009,7 @@ LABEL_3:
     MotionSetCore(
       pEm,
       &pEm->Motion_1D8,
-      (uint16_t *)LODWORD(pEmCatch_3C0[1].l_mat_3C[1][2]),
+      (uint16_t *)LODWORD(pEmCatch[1].l_mat_3C[1][2]),
       0,
       3u,
       (MOTION_FLAGS_mb)1u,
@@ -1998,37 +2029,38 @@ LABEL_3:
 // FO: 0x001D8240 | RVA: 0x001D8E40 | VA: 0x005D8E40 | address: VERIFIED
 // 1.1.0 FO: 0x001D8370 | RVA: 0x001D8F70 | VA: 0x005D8F70 | code: same
 // called by: em2b_R1_Dm_Face
+// call: __thiscall
 //======================================================================
-void __thiscall cEmRock::setFall(cEmRock *this, ATK_INFO *pAtk)
+void cEmRock::setFall(cEmRock *this, ATK_INFO *pAtk)
 {
-  Vec *p_pos_94; // edi
-  float *v4; // ebx
-  float y; // ecx
-  float z; // edx
-  cEm *pEm_oya_434; // eax
-  double Radius_418; // st7
-  float m[3][4]; // [esp+2Ch] [ebp-34h] BYREF
+  Vec *p_pos;
+  float *mat;
+  float y;
+  float z;
+  cEm *pEm_oya;
+  double Radius;
+  float m[3][4];
 
   this->throw_v_484.x = 0.0;
   this->throw_v_484.y = 0.0;
-  p_pos_94 = &this->pos_94;
+  p_pos = &this->pos_94;
   this->throw_v_484.z = 0.0;
   this->pos_94.x = this->mat_C[0][3];
-  v4 = this->mat_C[0];
+  mat = this->mat_C[0];
   this->pos_94.y = this->mat_C[1][3];
   this->pos_94.z = this->mat_C[2][3];
   RotMatrix(this->mat_C, &this->ang_A0);
   PSMTXRotRad(m, 0x7A, 1.5707964);
-  PSMTXConcat((const float (*)[4])v4, m, (float (*)[4])v4);
-  TransMatrix((float (*)[4])v4, p_pos_94);
-  y = p_pos_94->y;
-  z = p_pos_94->z;
-  this->pos_old_110.x = p_pos_94->x;
+  PSMTXConcat((const float (*)[4])mat, m, (float (*)[4])mat);
+  TransMatrix((float (*)[4])mat, p_pos);
+  y = p_pos->y;
+  z = p_pos->z;
+  this->pos_old_110.x = p_pos->x;
   this->pos_old_110.y = y;
   this->pos_old_110.z = z;
-  pEm_oya_434 = this->pEm_oya_434;
-  if ( pEm_oya_434 )
-    this->pEm_old_428 = pEm_oya_434;
+  pEm_oya = this->pEm_oya_434;
+  if ( pEm_oya )
+    this->pEm_old_428 = pEm_oya;
   this->pEm_oya_434 = 0;
   this->hp_324 = 1;
   YarareInitCube(this, 0.0, -400.0, 0.0, 400.0, 800.0, 400.0, 0, 1u);
@@ -2039,11 +2071,11 @@ void __thiscall cEmRock::setFall(cEmRock *this, ATK_INFO *pAtk)
   }
   else
   {
-    Radius_418 = this->Radius_418;
+    Radius = this->Radius_418;
     this->pAtk_4FC = emRockAtk;
-    emRockAtk[0].radius_0 = Radius_418;
+    emRockAtk[0].radius_0 = Radius;
   }
-  *(_DWORD *)&this->r_no_0_FC = 0x301;
+  *(uint32_t *)&this->r_no_0_FC = 0x301;
 }
 
 //======================================================================
@@ -2051,22 +2083,23 @@ void __thiscall cEmRock::setFall(cEmRock *this, ATK_INFO *pAtk)
 // FO: 0x001D83E0 | RVA: 0x001D8FE0 | VA: 0x005D8FE0 | address: VERIFIED
 // 1.1.0 FO: 0x001D8510 | RVA: 0x001D9110 | VA: 0x005D9110 | code: same
 // called by: em2b_R1_ThrowRock
+// call: __thiscall
 //======================================================================
-void __thiscall cEmRock::setThrow(cEmRock *this, Vec *pSpd, ATK_INFO *pAtk)
+void cEmRock::setThrow(cEmRock *this, Vec *pSpd, ATK_INFO *pAtk)
 {
-  float y; // edx
-  float z; // eax
-  double v6; // st7
-  cEm *pEm_oya_434; // eax
-  double x; // st7
-  double v9; // st6
-  float v10; // eax
-  float v11; // ecx
-  cEm *v12; // eax
-  double Radius_418; // st7
-  float v14; // [esp+24h] [ebp-44h]
-  Vec src; // [esp+28h] [ebp-40h] BYREF
-  float m[3][4]; // [esp+34h] [ebp-34h] BYREF
+  float y;
+  float z;
+  double fRand1Ret;
+  cEm *pEm_oya;
+  double x;
+  double v9;
+  float pos_y;
+  float pos_z;
+  cEm *pEm_oya2;
+  double Radius;
+  float atan2fRet;
+  Vec src;
+  float m[3][4];
 
   if ( pSpd )
   {
@@ -2080,11 +2113,11 @@ void __thiscall cEmRock::setThrow(cEmRock *this, Vec *pSpd, ATK_INFO *pAtk)
   {
     src.x = fRand1_1() * 10.0 + 20.0;
     src.y = fRand1_1() * 10.0 + 75.0;
-    v6 = fRand1_1();
-    pEm_oya_434 = this->pEm_oya_434;
-    src.z = v6 * 10.0 + 350.0;
-    if ( pEm_oya_434 )
-      PSMTXMultVecSR(pEm_oya_434->mat_C, &src, &src);
+    fRand1Ret = fRand1_1();
+    pEm_oya = this->pEm_oya_434;
+    src.z = fRand1Ret * 10.0 + 350.0;
+    if ( pEm_oya )
+      PSMTXMultVecSR(pEm_oya->mat_C, &src, &src);
     else
       PSMTXMultVecSR(this->mat_C, &src, &src);
   }
@@ -2094,8 +2127,8 @@ void __thiscall cEmRock::setThrow(cEmRock *this, Vec *pSpd, ATK_INFO *pAtk)
   v9 = src.z;
   this->throw_v_484.z = src.z;
   this->ang_A0.x = 0.0;
-  v14 = atan2f(v9, x);
-  this->ang_A0.y = v14;
+  atan2fRet = atan2f(v9, x);
+  this->ang_A0.y = atan2fRet;
   this->ang_A0.z = 0.0;
   this->pos_94.x = this->mat_C[0][3];
   this->pos_94.y = this->mat_C[1][3];
@@ -2104,14 +2137,14 @@ void __thiscall cEmRock::setThrow(cEmRock *this, Vec *pSpd, ATK_INFO *pAtk)
   PSMTXRotRad(m, 0x7A, 1.5707964);
   PSMTXConcat(this->mat_C, m, this->mat_C);
   TransMatrix(this->mat_C, &this->pos_94);
-  v10 = this->pos_94.y;
-  v11 = this->pos_94.z;
+  pos_y = this->pos_94.y;
+  pos_z = this->pos_94.z;
   this->pos_old_110.x = this->pos_94.x;
-  this->pos_old_110.y = v10;
-  this->pos_old_110.z = v11;
-  v12 = this->pEm_oya_434;
-  if ( v12 )
-    this->pEm_old_428 = v12;
+  this->pos_old_110.y = pos_y;
+  this->pos_old_110.z = pos_z;
+  pEm_oya2 = this->pEm_oya_434;
+  if ( pEm_oya2 )
+    this->pEm_old_428 = pEm_oya2;
   this->pEm_oya_434 = 0;
   this->hp_324 = 1;
   YarareInitCube(this, 0.0, -400.0, 0.0, 400.0, 800.0, 400.0, 0, 1u);
@@ -2122,11 +2155,11 @@ void __thiscall cEmRock::setThrow(cEmRock *this, Vec *pSpd, ATK_INFO *pAtk)
   }
   else
   {
-    Radius_418 = this->Radius_418;
+    Radius = this->Radius_418;
     this->pAtk_4FC = emRockAtk;
-    emRockAtk[0].radius_0 = Radius_418;
+    emRockAtk[0].radius_0 = Radius;
   }
-  *(_DWORD *)&this->r_no_0_FC = 0x401;
+  *(uint32_t *)&this->r_no_0_FC = 0x401;
 }
 
 //======================================================================
@@ -2134,22 +2167,23 @@ void __thiscall cEmRock::setThrow(cEmRock *this, Vec *pSpd, ATK_INFO *pAtk)
 // FO: 0x001D8650 | RVA: 0x001D9250 | VA: 0x005D9250 | address: VERIFIED
 // 1.1.0 FO: 0x001D8780 | RVA: 0x001D9380 | VA: 0x005D9380 | code: same
 // called by: cCatapult214::throwRock, cCatapult::throwRock
+// call: __thiscall
 //======================================================================
-void __thiscall cEmRock::setThrow2(cEmRock *this, Vec *pSpd, ATK_INFO *pAtk)
+void cEmRock::setThrow2(cEmRock *this, Vec *pSpd, ATK_INFO *pAtk)
 {
-  float y; // edx
-  float z; // eax
-  double v6; // st7
-  cEm *pEm_oya_434; // eax
-  double x; // st7
-  double v9; // st6
-  float v10; // eax
-  float v11; // ecx
-  cEm *v12; // eax
-  double Radius_418; // st7
-  float v14; // [esp+24h] [ebp-44h]
-  Vec src; // [esp+28h] [ebp-40h] BYREF
-  float m[3][4]; // [esp+34h] [ebp-34h] BYREF
+  float y;
+  float z;
+  double fRand1Ret;
+  cEm *pEm_oya;
+  double x;
+  double v9;
+  float pos_y;
+  float pos_z;
+  cEm *pEm_oya2;
+  double Radius;
+  float atan2fRet;
+  Vec src;
+  float m[3][4];
 
   if ( pSpd )
   {
@@ -2163,11 +2197,11 @@ void __thiscall cEmRock::setThrow2(cEmRock *this, Vec *pSpd, ATK_INFO *pAtk)
   {
     src.x = fRand1_1() * 10.0 + 20.0;
     src.y = fRand1_1() * 10.0 + 75.0;
-    v6 = fRand1_1();
-    pEm_oya_434 = this->pEm_oya_434;
-    src.z = v6 * 10.0 + 350.0;
-    if ( pEm_oya_434 )
-      PSMTXMultVecSR(pEm_oya_434->mat_C, &src, &src);
+    fRand1Ret = fRand1_1();
+    pEm_oya = this->pEm_oya_434;
+    src.z = fRand1Ret * 10.0 + 350.0;
+    if ( pEm_oya )
+      PSMTXMultVecSR(pEm_oya->mat_C, &src, &src);
     else
       PSMTXMultVecSR(this->mat_C, &src, &src);
   }
@@ -2177,8 +2211,8 @@ void __thiscall cEmRock::setThrow2(cEmRock *this, Vec *pSpd, ATK_INFO *pAtk)
   v9 = src.z;
   this->throw_v_484.z = src.z;
   this->ang_A0.x = 0.0;
-  v14 = atan2f(v9, x);
-  this->ang_A0.y = v14;
+  atan2fRet = atan2f(v9, x);
+  this->ang_A0.y = atan2fRet;
   this->ang_A0.z = 0.0;
   this->pos_94.x = this->mat_C[0][3];
   this->pos_94.y = this->mat_C[1][3];
@@ -2187,14 +2221,14 @@ void __thiscall cEmRock::setThrow2(cEmRock *this, Vec *pSpd, ATK_INFO *pAtk)
   PSMTXRotRad(m, 0x7A, 1.5707964);
   PSMTXConcat(this->mat_C, m, this->mat_C);
   TransMatrix(this->mat_C, &this->pos_94);
-  v10 = this->pos_94.y;
-  v11 = this->pos_94.z;
+  pos_y = this->pos_94.y;
+  pos_z = this->pos_94.z;
   this->pos_old_110.x = this->pos_94.x;
-  this->pos_old_110.y = v10;
-  this->pos_old_110.z = v11;
-  v12 = this->pEm_oya_434;
-  if ( v12 )
-    this->pEm_old_428 = v12;
+  this->pos_old_110.y = pos_y;
+  this->pos_old_110.z = pos_z;
+  pEm_oya2 = this->pEm_oya_434;
+  if ( pEm_oya2 )
+    this->pEm_old_428 = pEm_oya2;
   this->pEm_oya_434 = 0;
   this->hp_324 = 1;
   YarareInitCube(this, 0.0, -400.0, 0.0, 400.0, 800.0, 400.0, 0, 1u);
@@ -2205,11 +2239,11 @@ void __thiscall cEmRock::setThrow2(cEmRock *this, Vec *pSpd, ATK_INFO *pAtk)
   }
   else
   {
-    Radius_418 = this->Radius_418;
+    Radius = this->Radius_418;
     this->pAtk_4FC = emRockAtk;
-    emRockAtk[0].radius_0 = Radius_418;
+    emRockAtk[0].radius_0 = Radius;
   }
-  *(_DWORD *)&this->r_no_0_FC = 0x501;
+  *(uint32_t *)&this->r_no_0_FC = 0x501;
 }
 
 //======================================================================
@@ -2218,54 +2252,54 @@ void __thiscall cEmRock::setThrow2(cEmRock *this, Vec *pSpd, ATK_INFO *pAtk)
 // 1.1.0 FO: 0x001D89F0 | RVA: 0x001D95F0 | VA: 0x005D95F0 | code: same
 // address taken by: emRock_R1_Roll
 //======================================================================
-void __cdecl plemRockEscape(cPlayer *pEm)
+void plemRockEscape(cPlayer *pEm)
 {
-  cEm *pEmCatch_3C0; // esi
-  char curRoomId_4FAC; // al
-  double v3; // st7
-  uint8_t v4; // al
-  uint8_t dynamicDifficultyLevel_4F98; // al
-  int v6; // ecx
-  double v7; // st7
-  int32_t v8; // eax
-  uint16_t *z_low; // ecx
-  double v10; // st6
-  int32_t m_Work3_434; // eax
-  cParts *PartsPtr; // eax
-  cParts *v13; // eax
-  bool v14; // c0
-  float v15; // [esp+14h] [ebp-1Ch]
-  float v16; // [esp+14h] [ebp-1Ch]
-  uint16_t *pMot; // [esp+18h] [ebp-18h]
-  float pMota; // [esp+18h] [ebp-18h]
-  float pMotb; // [esp+18h] [ebp-18h]
-  float v20; // [esp+1Ch] [ebp-14h]
-  float v21; // [esp+1Ch] [ebp-14h]
-  int v22; // [esp+1Ch] [ebp-14h]
-  float v23; // [esp+1Ch] [ebp-14h]
-  float v24; // [esp+1Ch] [ebp-14h]
-  float v25; // [esp+1Ch] [ebp-14h]
-  Vec a2; // [esp+20h] [ebp-10h] BYREF
+  cEm *pEmCatch;
+  char curRoomId;
+  double v3;
+  uint8_t rndRet;
+  uint8_t dynamicDifficultyLevel;
+  int v6;
+  double v7;
+  int32_t v8;
+  uint16_t *z_low;
+  double v10;
+  int32_t Work3;
+  cParts *PartsPtr;
+  cParts *part;
+  bool flag;
+  float v15;
+  float v16;
+  uint16_t *pMot;
+  float pMota;
+  float pMotb;
+  float v20;
+  float Fwork0;
+  int v22;
+  float v23;
+  float v24;
+  float start_seq_frame;
+  Vec vec2;
 
-  pEmCatch_3C0 = pEm->pEmCatch_3C0;
-  pEm->pFile_380 = pEmCatch_3C0->pFile_380;
-  pMot = (uint16_t *)LODWORD(pEmCatch_3C0[1].r_scale_B8.y);
+  pEmCatch = pEm->pEmCatch_3C0;
+  pEm->pFile_380 = pEmCatch->pFile_380;
+  pMot = (uint16_t *)LODWORD(pEmCatch[1].r_scale_B8.y);
   switch ( pEm->r_no_2_FE )
   {
-    case 0u:
+    case 0:
       pEm->m_Work0_408 = 85.0;
       pEm->m_Work0_408 = 1.0 - pG->deltaTime_70 + 85.0;
       Cockpit::lifeMeterDisp(&Cckpt, 0);
       cPlWep::setTrans(pEm->Wep_7D8, 0, 0);
-      curRoomId_4FAC = pG->curRoomId_4FAC;
-      if ( curRoomId_4FAC == 6 )
+      curRoomId = pG->curRoomId_4FAC;
+      if ( curRoomId == 6 )
       {
         pPL->pos_94.x = 28428.0;
         pPL->pos_94.y = -5465.0;
         pPL->pos_94.z = 2765.0;
         v3 = -1.99;
       }
-      else if ( curRoomId_4FAC == 0xA )
+      else if ( curRoomId == 0xA )
       {
         pPL->pos_94.x = -38340.0;
         pPL->pos_94.y = 5111.0;
@@ -2282,7 +2316,7 @@ void __cdecl plemRockEscape(cPlayer *pEm)
       ++pEm->r_no_2_FE;
       pEm->ang_A0.y = v3;
       goto LABEL_8;
-    case 1u:
+    case 1:
 LABEL_8:
       pEm->m_DmgInfo_328.m_Timer_5 = 0x1E;
       if ( pEm->m_Work0_408 <= 0.0 )
@@ -2309,8 +2343,8 @@ LABEL_8:
         MotionSetCore(
           pEm,
           &pEm->Motion_1D8,
-          (uint16_t *)LODWORD(pEmCatch_3C0[1].scale_AC.z),
-          (uint16_t *)LODWORD(pEmCatch_3C0[1].r_scale_B8.x),
+          (uint16_t *)LODWORD(pEmCatch[1].scale_AC.z),
+          (uint16_t *)LODWORD(pEmCatch[1].r_scale_B8.x),
           0,
           (MOTION_FLAGS_mb)1u,
           0.0,
@@ -2321,12 +2355,12 @@ LABEL_8:
         MotionMove(pEm, 0);
       }
       break;
-    case 2u:
+    case 2:
       MotionSetCore(
         pEm,
         &pEm->Motion_1D8,
-        (uint16_t *)LODWORD(pEmCatch_3C0[1].r_scale_B8.y),
-        (uint16_t *)LODWORD(pEmCatch_3C0[1].r_scale_B8.z),
+        (uint16_t *)LODWORD(pEmCatch[1].r_scale_B8.y),
+        (uint16_t *)LODWORD(pEmCatch[1].r_scale_B8.z),
         0xAu,
         (MOTION_FLAGS_mb)5u,
         0.0,
@@ -2338,38 +2372,38 @@ LABEL_8:
       pEm->m_Work4_418 = 0.0;
       pEm->m_Work5_43C = 0.0;
       pEm->m_Work6_440 = 0;
-      v4 = Rnd();
+      rndRet = Rnd();
       pEm->m_Fwork0_448 = 0.1;
-      pEm->m_Work7_444 = v4 & 1;
-      BYTE2(pEmCatch_3C0[1].scale_AC.x) = 0;
+      pEm->m_Work7_444 = rndRet & 1;
+      BYTE2(pEmCatch[1].scale_AC.x) = 0;
       ++pEm->r_no_2_FE;
       goto LABEL_13;
-    case 3u:
+    case 3:
 LABEL_13:
       plemRockEscapeCamMove(pEm, pEm->m_Fwork0_448);
-      v21 = pG->deltaTime_70 * 0.05000000074505806 + pEm->m_Fwork0_448;
-      pEm->m_Fwork0_448 = v21;
-      if ( v21 > 1.0 )
+      Fwork0 = pG->deltaTime_70 * 0.05000000074505806 + pEm->m_Fwork0_448;
+      pEm->m_Fwork0_448 = Fwork0;
+      if ( Fwork0 > 1.0 )
         pEm->m_Fwork0_448 = 1.0;
-      dynamicDifficultyLevel_4F98 = pG->dynamicDifficultyLevel_4F98;
+      dynamicDifficultyLevel = pG->dynamicDifficultyLevel_4F98;
       v6 = 8;
       v22 = 8;
-      if ( dynamicDifficultyLevel_4F98 < 2u )
+      if ( dynamicDifficultyLevel < 2u )
       {
         v6 = 0xC;
         v22 = 0xC;
       }
-      if ( dynamicDifficultyLevel_4F98 < 4u )
+      if ( dynamicDifficultyLevel < 4u )
       {
         v6 = 0xA;
         v22 = 0xA;
       }
-      if ( dynamicDifficultyLevel_4F98 > 6u )
+      if ( dynamicDifficultyLevel > 6u )
       {
         v6 = 7;
         v22 = 7;
       }
-      if ( dynamicDifficultyLevel_4F98 >= 0xAu )
+      if ( dynamicDifficultyLevel >= 0xAu )
       {
         v6 = 5;
         v22 = 5;
@@ -2397,38 +2431,38 @@ LABEL_13:
         switch ( v8 )
         {
           case 1:
-            z_low = (uint16_t *)LODWORD(pEmCatch_3C0[1].mtx_C4[0][0]);
+            z_low = (uint16_t *)LODWORD(pEmCatch[1].mtx_C4[0][0]);
             break;
           case 2:
-            z_low = (uint16_t *)LODWORD(pEmCatch_3C0[1].mtx_C4[0][1]);
+            z_low = (uint16_t *)LODWORD(pEmCatch[1].mtx_C4[0][1]);
             break;
           case 3:
-            z_low = (uint16_t *)LODWORD(pEmCatch_3C0[1].mtx_C4[0][2]);
+            z_low = (uint16_t *)LODWORD(pEmCatch[1].mtx_C4[0][2]);
             break;
           case 4:
-            z_low = (uint16_t *)LODWORD(pEmCatch_3C0[1].mtx_C4[0][3]);
+            z_low = (uint16_t *)LODWORD(pEmCatch[1].mtx_C4[0][3]);
             break;
           case 5:
-            z_low = (uint16_t *)LODWORD(pEmCatch_3C0[1].mtx_C4[1][0]);
+            z_low = (uint16_t *)LODWORD(pEmCatch[1].mtx_C4[1][0]);
             break;
           case 6:
-            z_low = (uint16_t *)LODWORD(pEmCatch_3C0[1].mtx_C4[1][1]);
+            z_low = (uint16_t *)LODWORD(pEmCatch[1].mtx_C4[1][1]);
             break;
           case 7:
-            z_low = (uint16_t *)LODWORD(pEmCatch_3C0[1].mtx_C4[1][2]);
+            z_low = (uint16_t *)LODWORD(pEmCatch[1].mtx_C4[1][2]);
             break;
           default:
-            z_low = (uint16_t *)LODWORD(pEmCatch_3C0[1].r_scale_B8.z);
+            z_low = (uint16_t *)LODWORD(pEmCatch[1].r_scale_B8.z);
             break;
         }
         v15 = (float)*z_low;
         v24 = pEm->Motion_1D8.Seq_frame_B8 / (double)pEm->Motion_1D8.Seq_frame_num_BC;
         v10 = v15;
         v16 = v24 * v15;
-        v25 = v16 + pG->deltaTime_70;
-        if ( v25 >= v10 )
-          v25 = v7;
-        MotionSetCore(pEm, &pEm->Motion_1D8, pMot, z_low, pEm->Motion_1D8.Hokan_cnt_C5, (MOTION_FLAGS_mb)5u, v25, 0);
+        start_seq_frame = v16 + pG->deltaTime_70;
+        if ( start_seq_frame >= v10 )
+          start_seq_frame = v7;
+        MotionSetCore(pEm, &pEm->Motion_1D8, pMot, z_low, pEm->Motion_1D8.Hokan_cnt_C5, (MOTION_FLAGS_mb)5u, start_seq_frame, 0);
       }
       if ( KeyTrgCheck(KEY_A) )
       {
@@ -2440,12 +2474,12 @@ LABEL_13:
           pEm->m_Work0_408 = 1.0 - pG->deltaTime_70 + 159.0;
         }
       }
-      m_Work3_434 = pEm->m_Work3_434;
-      if ( m_Work3_434 != 0xFFFFFFFF )
+      Work3 = pEm->m_Work3_434;
+      if ( Work3 != 0xFFFFFFFF )
       {
-        RouteCkToPos(pEm, &pG->pEmi_4F30->Data_8[m_Work3_434].Pos_4, &a2, 0, 0);
+        RouteCkToPos(pEm, &pG->pEmi_4F30->Data_8[Work3].Pos_4, &vec2, 0, 0);
         pMota = pG->deltaTime_70 * 0.02454369328916073;
-        pMotb = Muku(&pEm->pos_94, &a2, pEm->ang_A0.y, pMota) + pEm->ang_A0.y;
+        pMotb = Muku(&pEm->pos_94, &vec2, pEm->ang_A0.y, pMota) + pEm->ang_A0.y;
         pEm->ang_A0.y = pMotb;
         pEm->ang_A0.y = LIMIT_ANGLE(pMotb);
       }
@@ -2457,7 +2491,7 @@ LABEL_13:
         if ( !pEm->m_Work6_440 )
           goto LABEL_53;
       }
-      if ( !BYTE2(pEmCatch_3C0[1].scale_AC.x) )
+      if ( !BYTE2(pEmCatch[1].scale_AC.x) )
         cActionButton::setWii(
           &ActBtn,
           ACT_GUARD,
@@ -2483,11 +2517,11 @@ LABEL_53:
           ACT_FUNC_NORMAL,
           0);
       break;
-    case 4u:
+    case 4:
       MotionSetCore(
         pEm,
         &pEm->Motion_1D8,
-        (uint16_t *)LODWORD(pEmCatch_3C0[1].mtx_C4[1][3]),
+        (uint16_t *)LODWORD(pEmCatch[1].mtx_C4[1][3]),
         0,
         3u,
         (MOTION_FLAGS_mb)(LODWORD(pEm->m_Work5_43C) != 0 ? 0x41 : 1),
@@ -2497,11 +2531,11 @@ LABEL_53:
       pEm->m_Work0_408 = 1.0 - pG->deltaTime_70 + 20.0;
       PartsPtr = cModel::getPartsPtr(pEm, 4);
       SndCall(1u, 0x48u, &PartsPtr->world_70, 0, 0, pEm);
-      v13 = cModel::getPartsPtr(pEm, 4);
-      SndCall(1u, 0x11u, &v13->world_70, 0, 0, pEm);
+      part = cModel::getPartsPtr(pEm, 4);
+      SndCall(1u, 0x11u, &part->world_70, 0, 0, pEm);
       ++pEm->r_no_2_FE;
       goto LABEL_55;
-    case 5u:
+    case 5:
 LABEL_55:
       if ( pEm->m_Work0_408 <= 0.0 )
       {
@@ -2512,9 +2546,9 @@ LABEL_55:
         pEm->m_Work0_408 = pEm->m_Work0_408 - pG->deltaTime_70;
         plemRockEscapeCamMove(pEm, 1.0);
       }
-      v14 = pEm->Motion_1D8.Seq_frame_B8 > 11.7;
+      flag = pEm->Motion_1D8.Seq_frame_B8 > 11.7;
       pEm->m_DmgInfo_328.m_Timer_5 = 0x78;
-      if ( v14 && pEm->Motion_1D8.Seq_frame_B8 < 12.3 )
+      if ( flag && pEm->Motion_1D8.Seq_frame_B8 < 12.3 )
       {
         EstSet_0(0, 0xFFFFFFFF, &pEm->pos_94, 0, 3u, 0x13u, ESP_CORE_FLAG_NONE, 0, 0, 0);
         SndCall(5u, 5u, &pEm->pos_94, 0, 0, pEm);
@@ -2540,26 +2574,26 @@ LABEL_55:
 // 1.1.0 FO: 0x001D9420 | RVA: 0x001DA020 | VA: 0x005DA020 | code: same
 // called by: emRock_R1_Roll
 //======================================================================
-void __cdecl emRockRunDownCk(cEmRock *pEm)
+void emRockRunDownCk(cEmRock *pEm)
 {
-  uint32_t v1; // edi
-  cParts *i; // ebx
-  float *v3; // esi
-  double v4; // st5
-  double v5; // st3
-  double v6; // st6
-  double v7; // st3
-  double v8; // st5
-  float v9; // [esp+Ch] [ebp-Ch]
-  float v10; // [esp+14h] [ebp-4h]
+  uint32_t v1;
+  cParts *i;
+  float *v3;
+  double v4;
+  double v5;
+  double v6;
+  double v7;
+  double v8;
+  float v9;
+  float v10;
 
   v1 = 0;
   for ( i = cModel::getPartsPtr(pEm, 0); v1 < EmMgr.m_nArray_8; ++v1 )
   {
     v3 = (float *)((char *)EmMgr.m_Array_4 + v1 * EmMgr.m_blockSize_C);
-    if ( ((_DWORD)v3[1] & 0x201) == 1
-      && IsGanado(*((unsigned __int8 *)v3 + 0x100))
-      && *((__int16 *)v3 + 0x192) > 0
+    if ( ((uint32_t)v3[1] & 0x201) == 1
+      && IsGanado(*((uint8_t *)v3 + 0x100))
+      && *((int16_t *)v3 + 0x192) > 0
       && v3 != (float *)pEm )
     {
       v9 = v3[0x26] + 1000.0;
@@ -2571,8 +2605,8 @@ void __cdecl emRockRunDownCk(cEmRock *pEm)
       v8 = pEm->Radius_418 * 1.5;
       if ( v10 < v8 * v8 )
       {
-        *((_WORD *)v3 + 0x192) = 0;
-        *((_DWORD *)v3 + 0x3F) = 0x403;
+        *((uint16_t *)v3 + 0x192) = 0;
+        *((uint32_t *)v3 + 0x3F) = 0x403;
       }
     }
   }
@@ -2583,44 +2617,45 @@ void __cdecl emRockRunDownCk(cEmRock *pEm)
 // FO: 0x001D9450 | RVA: 0x001DA050 | VA: 0x005DA050 | address: VERIFIED
 // 1.1.0 FO: 0x001D9580 | RVA: 0x001DA180 | VA: 0x005DA180 | code: same
 // called by: emRock_R1_Drop2, emRock_R1_Roll
+// call: void __usercall emRockPushCk(cEmRock *pEm, uint32_t frame@<edi>)
 //======================================================================
-void __usercall emRockPushCk(cEmRock *pEm, uint32_t frame@<edi>)
+void emRockPushCk(cEmRock *pEm, uint32_t frame)
 {
-  uint32_t v2; // eax
-  cModel *v4; // esi
-  double v5; // st7
-  uint16_t *v6; // eax
-  float start_seq_frame; // [esp+0h] [ebp-18h]
-  uint32_t i; // [esp+14h] [ebp-4h]
-  cEmRock *pEma; // [esp+20h] [ebp+8h]
+  uint32_t v2;
+  cModel *pEm2;
+  double frame2;
+  uint16_t *Mot_tbl;
+  float start_seq_frame;
+  uint32_t i;
+  cEmRock *pEma;
 
   v2 = 0;
   pEma = 0;
   for ( i = 0; v2 < EmMgr.m_nArray_8; i = v2 )
   {
-    v4 = (cEm *)((char *)EmMgr.m_Array_4 + v2 * EmMgr.m_blockSize_C);
-    if ( (v4->be_flag_4 & 0x201) == 1 && IsGanado(v4->id_100) && BYTE1(v4[1].world_70.x) == 0x1C )
+    pEm2 = (cEm *)((char *)EmMgr.m_Array_4 + v2 * EmMgr.m_blockSize_C);
+    if ( (pEm2->be_flag_4 & 0x201) == 1 && IsGanado(pEm2->id_100) && BYTE1(pEm2[1].world_70.x) == 0x1C )
     {
       if ( pEma == (cEmRock *)1 )
       {
-        v5 = (double)frame;
-        v6 = pEm->Mot_tbl_4BC[0xE];
+        frame2 = (double)frame;
+        Mot_tbl = pEm->Mot_tbl_4BC[0xE];
       }
       else
       {
-        v5 = (double)frame;
+        frame2 = (double)frame;
         if ( pEma == (cEmRock *)2 )
-          v6 = pEm->Mot_tbl_4BC[0xF];
+          Mot_tbl = pEm->Mot_tbl_4BC[0xF];
         else
-          v6 = pEm->Mot_tbl_4BC[0xD];
+          Mot_tbl = pEm->Mot_tbl_4BC[0xD];
       }
-      start_seq_frame = v5;
-      MotionSetCore(v4, &v4->Motion_1D8, v6, 0, 3u, (MOTION_FLAGS_mb)1u, start_seq_frame, 0);
+      start_seq_frame = frame2;
+      MotionSetCore(pEm2, &pEm2->Motion_1D8, Mot_tbl, 0, 3u, (MOTION_FLAGS_mb)1u, start_seq_frame, 0);
       pEma = (cEmRock *)((char *)pEma + 1);
-      if ( (unsigned int)pEma > 2 )
+      if ( (uint32_t)pEma > 2 )
         pEma = 0;
-      LODWORD(v4[1].scale_AC.x) |= 1u;
-      v4->be_flag_4 |= 2u;
+      LODWORD(pEm2[1].scale_AC.x) |= 1u;
+      pEm2->be_flag_4 |= 2u;
     }
     v2 = i + 1;
   }
@@ -2631,16 +2666,17 @@ void __usercall emRockPushCk(cEmRock *pEm, uint32_t frame@<edi>)
 // FO: 0x001D95A0 | RVA: 0x001DA1A0 | VA: 0x005DA1A0 | address: VERIFIED
 // 1.1.0 FO: 0x001D96D0 | RVA: 0x001DA2D0 | VA: 0x005DA2D0 | code: same
 // called by: emRock_R1_Drop
+// call: BOOL __usercall emRockDropHitCk@<eax>(cEmRock *pEm@<esi>)
 //======================================================================
-BOOL __usercall emRockDropHitCk@<eax>(cEmRock *pEm@<esi>)
+BOOL emRockDropHitCk(cEmRock *pEm)
 {
-  cParts *PartsPtr; // eax
-  double v3; // st5
-  double v4; // st3
-  double v5; // st6
-  double v6; // st3
-  double v7; // st7
-  float v8; // [esp+0h] [ebp-4h]
+  cParts *PartsPtr;
+  double pos_z;
+  double pos_x;
+  double v5;
+  double pos_y;
+  double v7;
+  float v8;
 
   if ( pG->playerHpCur_4FB4 <= 0 )
     return 0;
@@ -2651,12 +2687,12 @@ BOOL __usercall emRockDropHitCk@<eax>(cEmRock *pEm@<esi>)
   if ( !pEm->Mot_pldie_450 )
     return 0;
   PartsPtr = cModel::getPartsPtr(pEm, 0);
-  v3 = PartsPtr->world_70.z - pPL->pos_94.z;
-  v4 = PartsPtr->world_70.x - pPL->pos_94.x;
-  v5 = v4 * v4;
-  v6 = PartsPtr->world_70.y - pPL->pos_94.y;
+  pos_z = PartsPtr->world_70.z - pPL->pos_94.z;
+  pos_x = PartsPtr->world_70.x - pPL->pos_94.x;
+  v5 = pos_x * pos_x;
+  pos_y = PartsPtr->world_70.y - pPL->pos_94.y;
   v7 = pEm->Radius_418 + 1000.0;
-  v8 = v6 * v6 + v5 + v3 * v3;
+  v8 = pos_y * pos_y + v5 + pos_z * pos_z;
   if ( v8 > v7 * v7 )
     return 0;
   SetPlDamage(pEm, plemDropDie);
@@ -2668,16 +2704,17 @@ BOOL __usercall emRockDropHitCk@<eax>(cEmRock *pEm@<esi>)
 // FO: 0x001D9680 | RVA: 0x001DA280 | VA: 0x005DA280 | address: VERIFIED
 // 1.1.0 FO: 0x001D97B0 | RVA: 0x001DA3B0 | VA: 0x005DA3B0 | code: same
 // called by: emRock_R1_Drop
+// call: BOOL __usercall emRockDropHitCkSub@<eax>(cEmRock *pEm@<esi>)
 //======================================================================
-BOOL __usercall emRockDropHitCkSub@<eax>(cEmRock *pEm@<esi>)
+BOOL emRockDropHitCkSub(cEmRock *pEm)
 {
-  cParts *PartsPtr; // eax
-  double v3; // st5
-  double v4; // st3
-  double v5; // st6
-  double v6; // st3
-  double v7; // st7
-  float v8; // [esp+0h] [ebp-4h]
+  cParts *PartsPtr;
+  double pos_z;
+  double pos_x;
+  double v5;
+  double pos_y;
+  double v7;
+  float v8;
 
   if ( !pSUB )
     return 0;
@@ -2692,12 +2729,12 @@ BOOL __usercall emRockDropHitCkSub@<eax>(cEmRock *pEm@<esi>)
   if ( pG->subCostume_4FCB == 2 )
     return 0;
   PartsPtr = cModel::getPartsPtr(pEm, 0);
-  v3 = PartsPtr->world_70.z - pSUB->pos_94.z;
-  v4 = PartsPtr->world_70.x - pSUB->pos_94.x;
-  v5 = v4 * v4;
-  v6 = PartsPtr->world_70.y - pSUB->pos_94.y;
+  pos_z = PartsPtr->world_70.z - pSUB->pos_94.z;
+  pos_x = PartsPtr->world_70.x - pSUB->pos_94.x;
+  v5 = pos_x * pos_x;
+  pos_y = PartsPtr->world_70.y - pSUB->pos_94.y;
   v7 = pEm->Radius_418 + 1000.0;
-  v8 = v6 * v6 + v5 + v3 * v3;
+  v8 = pos_y * pos_y + v5 + pos_z * pos_z;
   if ( v8 > v7 * v7 )
     return 0;
   SetSubDamage(pEm, subemDropDie);
@@ -2710,18 +2747,18 @@ BOOL __usercall emRockDropHitCkSub@<eax>(cEmRock *pEm@<esi>)
 // 1.1.0 FO: 0x001D98A0 | RVA: 0x001DA4A0 | VA: 0x005DA4A0 | code: same
 // called by: emRock_R1_Drop
 //======================================================================
-BOOL __cdecl emRockDropHitCkEm2b(cEmRock *pEm)
+BOOL emRockDropHitCkEm2b(cEmRock *pEm)
 {
-  int v1; // ebx
-  cParts *PartsPtr; // edi
-  cEmRock *v3; // esi
-  cParts *v4; // eax
-  double v5; // st5
-  double v6; // st3
-  double v7; // st6
-  double v8; // st3
-  double v9; // st5
-  float v11; // [esp+Ch] [ebp-4h]
+  int v1;
+  cParts *PartsPtr;
+  cEmRock *emRock;
+  cParts *part;
+  double world_z;
+  double world_x;
+  double v7;
+  double world_y;
+  double v9;
+  float v11;
 
   v1 = 0;
   PartsPtr = cModel::getPartsPtr(pEm, 0);
@@ -2729,15 +2766,15 @@ BOOL __cdecl emRockDropHitCkEm2b(cEmRock *pEm)
     return 0;
   while ( 1 )
   {
-    v3 = (cEmRock *)((char *)EmMgr.m_Array_4 + v1 * EmMgr.m_blockSize_C);
-    if ( (v3->be_flag_4 & 0x201) == 1 && v3->id_100 == 0x2B && v3->hp_324 > 0 && v3 != pEm )
+    emRock = (cEmRock *)((char *)EmMgr.m_Array_4 + v1 * EmMgr.m_blockSize_C);
+    if ( (emRock->be_flag_4 & 0x201) == 1 && emRock->id_100 == EM_EL_GIGANTE && emRock->hp_324 > 0 && emRock != pEm )
     {
-      v4 = cModel::getPartsPtr((cModel *)((char *)EmMgr.m_Array_4 + v1 * EmMgr.m_blockSize_C), 2);
-      v5 = v4->world_70.z - PartsPtr->world_70.z;
-      v6 = v4->world_70.x - PartsPtr->world_70.x;
-      v7 = v6 * v6;
-      v8 = v4->world_70.y - PartsPtr->world_70.y;
-      v11 = v8 * v8 + v7 + v5 * v5;
+      part = cModel::getPartsPtr((cModel *)((char *)EmMgr.m_Array_4 + v1 * EmMgr.m_blockSize_C), 2);
+      world_z = part->world_70.z - PartsPtr->world_70.z;
+      world_x = part->world_70.x - PartsPtr->world_70.x;
+      v7 = world_x * world_x;
+      world_y = part->world_70.y - PartsPtr->world_70.y;
+      v11 = world_y * world_y + v7 + world_z * world_z;
       v9 = pEm->Radius_418 + 2000.0;
       if ( v11 < v9 * v9 )
         break;
@@ -2745,8 +2782,8 @@ BOOL __cdecl emRockDropHitCkEm2b(cEmRock *pEm)
     if ( ++v1 >= EmMgr.m_nArray_8 )
       return 0;
   }
-  if ( (v3->flag_3D0 & 8) == 0 )
-    *(_DWORD *)&v3->r_no_0_FC = 0x402;
+  if ( (emRock->flag_3D0 & 8) == 0 )
+    *(uint32_t *)&emRock->r_no_0_FC = 0x402;
   return 1;
 }
 
@@ -2756,33 +2793,33 @@ BOOL __cdecl emRockDropHitCkEm2b(cEmRock *pEm)
 // 1.1.0 FO: 0x001D99B0 | RVA: 0x001DA5B0 | VA: 0x005DA5B0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl emRock_R1_Roll(cEmRock *pEm)
+void emRock_R1_Roll(cEmRock *pEm)
 {
-  double v1; // st7
-  Vec *p_pos_94; // edi
-  double v3; // st7
-  float *p_Roll_wait_444; // ecx
-  float y; // edx
-  float z; // eax
-  double v7; // st4
-  double v8; // st6
-  double v9; // st4
-  double v10; // st5
-  double v11; // st6
-  float v12; // [esp+18h] [ebp-78h]
-  float v13; // [esp+1Ch] [ebp-74h]
-  float v14; // [esp+1Ch] [ebp-74h]
-  float v15; // [esp+1Ch] [ebp-74h]
-  float v16; // [esp+1Ch] [ebp-74h]
-  float v17; // [esp+1Ch] [ebp-74h]
-  float v18; // [esp+1Ch] [ebp-74h]
-  float v19; // [esp+1Ch] [ebp-74h]
-  Vec b; // [esp+20h] [ebp-70h] BYREF
-  Vec a_b; // [esp+2Ch] [ebp-64h] BYREF
-  Vec pOfs; // [esp+38h] [ebp-58h] BYREF
-  Vec a; // [esp+44h] [ebp-4Ch] BYREF
-  Vec src; // [esp+50h] [ebp-40h] BYREF
-  float m[3][4]; // [esp+5Ch] [ebp-34h] BYREF
+  double v1;
+  Vec *p_pos;
+  double ang_y;
+  float *p_Roll_wait;
+  float y;
+  float z;
+  double pos_old_x;
+  double v8;
+  double pos_old_y;
+  double v10;
+  double pos_old_z;
+  float rad;
+  float v13;
+  float v14;
+  float atan2fRet;
+  float src2;
+  float sqrtfRet;
+  float pSVECDotProductRet;
+  float acosRet;
+  Vec b;
+  Vec a_b;
+  Vec pOfs;
+  Vec a;
+  Vec src;
+  float m[3][4];
 
   v1 = 0.0;
   if ( pEm->r_no_2_FE )
@@ -2792,7 +2829,7 @@ void __cdecl emRock_R1_Roll(cEmRock *pEm)
 LABEL_3:
       pEm->throw_v_484.y = pEm->throw_v_484.y - pG->deltaTime_70 * 10.0;
       PSVECScale(&pEm->throw_v_484, &b, pG->deltaTime_70);
-      p_pos_94 = &pEm->pos_94;
+      p_pos = &pEm->pos_94;
       PSVECAdd(&pEm->pos_94, &b, &pEm->pos_94);
       if ( pEm->Bound_wait_430 <= 0.0 )
       {
@@ -2806,7 +2843,7 @@ LABEL_3:
           {
             y = pEm->pos_94.y;
             z = pEm->pos_94.z;
-            pOfs.x = p_pos_94->x;
+            pOfs.x = p_pos->x;
             pOfs.y = y;
             pOfs.y = y - pEm->Radius_418;
             pOfs.z = z;
@@ -2828,18 +2865,18 @@ LABEL_3:
       emRockRollHitCk(pEm);
       emRockRunDownCk(pEm);
       PSVECSubtract(&pEm->pos_94, &pEm->pos_old_110, &a_b);
-      v15 = atan2f(a_b.z, a_b.x);
-      PSMTXRotRad(m, 0x79, v15);
-      v7 = p_pos_94->x - pEm->pos_old_110.x;
-      v8 = v7 * v7;
-      v9 = pEm->pos_94.y - pEm->pos_old_110.y;
+      atan2fRet = atan2f(a_b.z, a_b.x);
+      PSMTXRotRad(m, 0x79, atan2fRet);
+      pos_old_x = p_pos->x - pEm->pos_old_110.x;
+      v8 = pos_old_x * pos_old_x;
+      pos_old_y = pEm->pos_94.y - pEm->pos_old_110.y;
       v10 = v8;
-      v11 = pEm->pos_94.z - pEm->pos_old_110.z;
-      v16 = v9 * v9 + v10 + v11 * v11;
-      v17 = SQRTF(v16);
-      if ( v17 > 500.0 )
-        v17 = 500.0;
-      v12 = v17 * 0.002000000094994903 * 0.3141592741012573;
+      pos_old_z = pEm->pos_94.z - pEm->pos_old_110.z;
+      src2 = pos_old_y * pos_old_y + v10 + pos_old_z * pos_old_z;
+      sqrtfRet = SQRTF(src2);
+      if ( sqrtfRet > 500.0 )
+        sqrtfRet = 500.0;
+      rad = sqrtfRet * 0.002000000094994903 * 0.3141592741012573;
       a.x = 0.0;
       a.y = 1.0;
       src.z = 1.0;
@@ -2857,21 +2894,21 @@ LABEL_3:
       {
         PSVECNormalize(&src, &src);
       }
-      v18 = PSVECDotProduct(&a, &src);
-      if ( v18 >= -1.0 )
+      pSVECDotProductRet = PSVECDotProduct(&a, &src);
+      if ( pSVECDotProductRet >= -1.0 )
       {
-        if ( v18 > 1.0 )
-          v18 = 1.0;
+        if ( pSVECDotProductRet > 1.0 )
+          pSVECDotProductRet = 1.0;
       }
       else
       {
-        v18 = -1.0;
+        pSVECDotProductRet = -1.0;
       }
-      v19 = acos(v18);
-      if ( v19 > 0.0099999998 && v19 < 3.131592750549316 )
+      acosRet = acos(pSVECDotProductRet);
+      if ( acosRet > 0.0099999998 && acosRet < 3.131592750549316 )
       {
         PSVECCrossProduct(&a, &src, &a);
-        PSMTXRotAxisRad(m, &a, v12);
+        PSMTXRotAxisRad(m, &a, rad);
         PSMTXConcat(m, pEm->mat_C, pEm->mat_C);
       }
       TransMatrix(pEm->mat_C, &pEm->pos_94);
@@ -2889,7 +2926,7 @@ LABEL_3:
       pEm->pos_94.y = pEm->mat_C[1][3];
       pEm->pos_94.z = pEm->mat_C[2][3];
       Matrix2AxisAngle(pEm->mat_C, &pEm->ang_A0);
-      *(_DWORD *)&pEm->r_no_0_FC = 1;
+      *(uint32_t *)&pEm->r_no_0_FC = 1;
       return;
     }
     switch ( LOBYTE(pG->curRoomId_4FAC) )
@@ -2905,9 +2942,9 @@ LABEL_3:
         break;
     }
     emRockPushCk(pEm, 0);
-    v3 = pEm->ang_A0.y;
+    ang_y = pEm->ang_A0.y;
     pEm->atari_2B4.m_flag_1A &= ~0x200u;
-    pPL->ang_A0.y = v3;
+    pPL->ang_A0.y = ang_y;
     SetPlDamage(pEm, plemRockEscape);
     v1 = 0.0;
     pEm->throw_v_484.x = 0.0;
@@ -2928,7 +2965,7 @@ LABEL_3:
     }
     ++pEm->r_no_2_FE;
   }
-  p_Roll_wait_444 = &pEm->Roll_wait_444;
+  p_Roll_wait = &pEm->Roll_wait_444;
   if ( v1 >= pEm->Roll_wait_444 )
   {
     if ( emRockSetRollSpd(pEm) )
@@ -2937,13 +2974,13 @@ LABEL_3:
       SndCall(6u, 6u, &pEm->pos_94, 0, 0, pEm);
       EstSet_0(0, 0xFFFFFFFF, &pEm->pos_94, 0, 1u, 0x1Fu, ESP_CORE_FLAG_NONE, 0, 0, 0);
       pEm->be_flag_4 &= ~2u;
-      *(_DWORD *)&pEm->r_no_0_FC = 0x101;
+      *(uint32_t *)&pEm->r_no_0_FC = 0x101;
       return;
     }
     goto LABEL_3;
   }
-  *p_Roll_wait_444 = *p_Roll_wait_444 - pG->deltaTime_70;
-  if ( FixedFrame::operator==(p_Roll_wait_444, 0) )
+  *p_Roll_wait = *p_Roll_wait - pG->deltaTime_70;
+  if ( FixedFrame::operator==(p_Roll_wait, 0) )
     pEm->Seid_4B8 = SndCall(6u, 5u, &pEm->pos_94, 0, 0, pEm);
 }
 // 1DA5B0: could not find valid save-restore pair for ebx
@@ -2954,18 +2991,18 @@ LABEL_3:
 // 1.1.0 FO: 0x001DA0F0 | RVA: 0x001DACF0 | VA: 0x005DACF0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl emRock_R1_Drop(cEmRock *pEm)
+void emRock_R1_Drop(cEmRock *pEm)
 {
-  cParts *PartsPtr; // eax
+  cParts *PartsPtr;
 
   switch ( pEm->r_no_2_FE )
   {
-    case 0u:
+    case 0:
       pEm->atari_2B4.m_flag_1A &= ~0x200u;
       MotionSetCore(pEm, &pEm->Motion_1D8, pEm->Mot_wait_448, 0, 0, (MOTION_FLAGS_mb)1u, 0.0, 0);
       ++pEm->r_no_2_FE;
       goto LABEL_3;
-    case 1u:
+    case 1:
 LABEL_3:
       MotionMove(pEm, 0);
       if ( (pEm->flag_3D0 & 1) == 0 )
@@ -2989,7 +3026,7 @@ LABEL_6:
         pEm->be_flag_4 &= ~2u;
         pEm->atari_2B4.m_flag_1A &= ~0x200u;
         pEm->hp_324 = 0;
-        *(_DWORD *)&pEm->r_no_0_FC = 0x101;
+        *(uint32_t *)&pEm->r_no_0_FC = 0x101;
         EffectEspgenDelete(ESP_CORE_FLAG_NONE, pEm->EffKindId_4A8, pEm);
         PartsPtr = cModel::getPartsPtr(pEm, 0);
         EstSet_0(0, 0xFFFFFFFF, &PartsPtr->world_70, 0, 1u, 1u, ESP_CORE_FLAG_NONE, 0, 0, 0);
@@ -3010,9 +3047,9 @@ LABEL_13:
         cModel::partsWorldCalc(pEm);
       }
       return;
-    case 2u:
+    case 2:
       goto LABEL_5;
-    case 3u:
+    case 3:
       goto LABEL_6;
     default:
       goto LABEL_13;
@@ -3025,22 +3062,22 @@ LABEL_13:
 // 1.1.0 FO: 0x001DA3A0 | RVA: 0x001DAFA0 | VA: 0x005DAFA0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl emRock_R1_Drop2(cEmRock *pEm)
+void emRock_R1_Drop2(cEmRock *pEm)
 {
-  uint8_t r_no_2_FE; // al
-  Vec *p_pos_94; // eax
-  float *p_Timer_40C; // ecx
-  ActionButton::DISP_FLAG v4; // al
-  ActionButton::DISP_FLAG v5; // cl
+  uint8_t r_no_2;
+  Vec *p_pos;
+  float *p_Timer;
+  ActionButton::DISP_FLAG dispFlag2;
+  ActionButton::DISP_FLAG dispFlagWii;
 
-  r_no_2_FE = pEm->r_no_2_FE;
-  switch ( r_no_2_FE )
+  r_no_2 = pEm->r_no_2_FE;
+  switch ( r_no_2 )
   {
-    case 0u:
+    case 0:
       pEm->atari_2B4.m_flag_1A &= ~0x200u;
-      pEm->r_no_2_FE = r_no_2_FE + 1;
+      pEm->r_no_2_FE = r_no_2 + 1;
       goto LABEL_3;
-    case 1u:
+    case 1:
 LABEL_3:
       MotionSetCore(pEm, &pEm->Motion_1D8, pEm->Mot_drop_44C, 0, 0, (MOTION_FLAGS_mb)1u, 0.0, 0);
       MotionMove(pEm, 0);
@@ -3053,11 +3090,11 @@ LABEL_6:
       pEm->Timer_40C = 1.0 - pG->deltaTime_70 + 25.0;
       emRockPushCk(pEm, 0x32u);
       pPL->ang_A0.y = -0.1;
-      p_pos_94 = &pPL->pos_94;
+      p_pos = &pPL->pos_94;
       pPL->pos_94.x = -4924.0;
       pPL->pos_94.y = -11950.0;
       pPL->pos_94.z = -14770.0;
-      cModel::setPos(pPL, p_pos_94);
+      cModel::setPos(pPL, p_pos);
       pPL->m_DmgInfo_328.m_Timer_5 = 2;
       SetPlDamage(pEm, plemDropFind);
       ++pEm->r_no_2_FE;
@@ -3069,11 +3106,11 @@ LABEL_7:
       else
         pEm->Timer_40C = pEm->Timer_40C - pG->deltaTime_70;
       goto LABEL_9;
-    case 2u:
+    case 2:
       goto LABEL_6;
-    case 3u:
+    case 3:
       goto LABEL_7;
-    case 4u:
+    case 4:
       MotionSetCore(pEm, &pEm->Motion_1D8, pEm->Mot_drop_44C, 0, 0, (MOTION_FLAGS_mb)1u, 0.0, 0);
       EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 5u, ESP_CORE_FLAG_NONE, 0, 0, 0);
       SndCall(6u, 4u, &pEm->pos_94, 0, 0, pEm);
@@ -3083,21 +3120,21 @@ LABEL_7:
       pEm->Act_ck_4B6 = 0;
       ++pEm->r_no_2_FE;
       goto LABEL_12;
-    case 5u:
+    case 5:
 LABEL_12:
       if ( MotionMove(pEm, 0) )
       {
         SndCall(6u, 5u, &pEm->pos_94, 0, 0, pEm);
         pEm->be_flag_4 &= ~2u;
-        *(_DWORD *)&pEm->r_no_0_FC = 0x101;
+        *(uint32_t *)&pEm->r_no_0_FC = 0x101;
         cModel::partsWorldCalc(pEm);
         return;
       }
-      p_Timer_40C = &pEm->Timer_40C;
+      p_Timer = &pEm->Timer_40C;
       if ( pEm->Timer_40C <= 0.0 )
         goto LABEL_9;
-      *p_Timer_40C = *p_Timer_40C - pG->deltaTime_70;
-      if ( !FixedFrame::operator==(p_Timer_40C, 0) )
+      *p_Timer = *p_Timer - pG->deltaTime_70;
+      if ( !FixedFrame::operator==(p_Timer, 0) )
         goto LABEL_19;
       if ( pEm->Act_ck_4B6 )
         goto LABEL_9;
@@ -3108,13 +3145,13 @@ LABEL_19:
         {
           if ( pEm->TmpU32_414 == 1 )
           {
-            v4 = DISP_A_B;
-            v5 = DISP_A_B;
+            dispFlag2 = DISP_A_B;
+            dispFlagWii = DISP_A_B;
           }
           else
           {
-            v4 = DISP_L_R;
-            v5 = DISP_0x12;
+            dispFlag2 = DISP_L_R;
+            dispFlagWii = DISP_0x12;
           }
           cActionButton::setWii(
             &ActBtn,
@@ -3123,8 +3160,8 @@ LABEL_19:
             plemDropEscAction,
             (int)pEm,
             ACTCTR_EXACT_KEY|ACTCTR_ENFORCE_EXEC,
-            v4,
-            v5,
+            dispFlag2,
+            dispFlagWii,
             ACT_FUNC_NORMAL,
             0);
         }
@@ -3147,20 +3184,21 @@ LABEL_9:
 // FO: 0x001DA6B0 | RVA: 0x001DB2B0 | VA: 0x005DB2B0 | address: VERIFIED
 // 1.1.0 FO: 0x001DA7E0 | RVA: 0x001DB3E0 | VA: 0x005DB3E0 | code: same
 // called by: nobody found
+// call: void __usercall emRockSatClear(cEmRock *pEm@<ecx>)
 //======================================================================
-void __usercall emRockSatClear(cEmRock *pEm@<ecx>)
+void emRockSatClear(cEmRock *pEm)
 {
-  cSat *pEat_604; // eax
-  cSat *pcsat_608; // eax
+  cSat *pEat;
+  cSat *pcsat;
 
-  if ( pG->curRoomId_4FAC == 0x11E && pEm->type_101 == 3 )
+  if ( pG->curRoomId_4FAC == ROOM_R11E && pEm->type_101 == 3 )
   {
-    pEat_604 = pEm->pEat_604;
-    if ( pEat_604 )
-      pEat_604->m_Flag_2A &= ~4u;
-    pcsat_608 = pEm->pcsat_608;
-    if ( pcsat_608 )
-      pcsat_608->m_Flag_2A &= ~4u;
+    pEat = pEm->pEat_604;
+    if ( pEat )
+      pEat->m_Flag_2A &= ~4u;
+    pcsat = pEm->pcsat_608;
+    if ( pcsat )
+      pcsat->m_Flag_2A &= ~4u;
   }
 }
 
@@ -3169,47 +3207,48 @@ void __usercall emRockSatClear(cEmRock *pEm@<ecx>)
 // FO: 0x001DA700 | RVA: 0x001DB300 | VA: 0x005DB300 | address: VERIFIED
 // 1.1.0 FO: 0x001DA830 | RVA: 0x001DB430 | VA: 0x005DB430 | code: same
 // called by: cEmRock::move
+// call: void __usercall emRockSatSet(cEmRock *pEm@<esi>)
 //======================================================================
-void __usercall emRockSatSet(cEmRock *pEm@<esi>)
+void emRockSatSet(cEmRock *pEm)
 {
-  cSat *pEat_604; // eax
-  cSat *pcsat_608; // eax
-  cParts *PartsPtr; // eax
-  float z; // edx
-  cSat *v5; // eax
-  cSat *v6; // eax
-  Vec pAng; // [esp+0h] [ebp-1Ch] BYREF
-  Vec pPos; // [esp+Ch] [ebp-10h] BYREF
+  cSat *pEat;
+  cSat *pcsat;
+  cParts *PartsPtr;
+  float z;
+  cSat *pEat2;
+  cSat *pcsat2;
+  Vec pAng;
+  Vec pPos;
 
-  if ( pG->curRoomId_4FAC == 0x11E && pEm->type_101 == 3 )
+  if ( pG->curRoomId_4FAC == ROOM_R11E && pEm->type_101 == 3 )
   {
-    pEat_604 = pEm->pEat_604;
-    if ( pEat_604 )
-      pEat_604->m_Flag_2A &= ~4u;
-    pcsat_608 = pEm->pcsat_608;
-    if ( pcsat_608 )
-      pcsat_608->m_Flag_2A &= ~4u;
+    pEat = pEm->pEat_604;
+    if ( pEat )
+      pEat->m_Flag_2A &= ~4u;
+    pcsat = pEm->pcsat_608;
+    if ( pcsat )
+      pcsat->m_Flag_2A &= ~4u;
     if ( (pEm->be_flag_4 & 2) != 0 )
     {
       PartsPtr = cModel::getPartsPtr(pEm, 0);
       pPos.x = PartsPtr->world_70.x;
       pPos.y = PartsPtr->world_70.y;
       z = PartsPtr->world_70.z;
-      v5 = pEm->pEat_604;
+      pEat2 = pEm->pEat_604;
       pPos.z = z;
       pPos.y = pPos.y - 2800.0;
       pAng.x = 0.0;
       pAng.y = 0.0;
       pAng.z = 0.0;
-      if ( v5 )
+      if ( pEat2 )
       {
-        v5->m_Flag_2A |= 4u;
+        pEat2->m_Flag_2A |= 4u;
         cSat::setCoord(pEm->pEat_604, &pPos, &pAng);
       }
-      v6 = pEm->pcsat_608;
-      if ( v6 )
+      pcsat2 = pEm->pcsat_608;
+      if ( pcsat2 )
       {
-        v6->m_Flag_2A |= 4u;
+        pcsat2->m_Flag_2A |= 4u;
         cSat::setCoord(pEm->pcsat_608, &pPos, &pAng);
       }
       else
@@ -3232,26 +3271,26 @@ void __usercall emRockSatSet(cEmRock *pEm@<esi>)
 // 1.1.0 FO: 0x001DA990 | RVA: 0x001DB590 | VA: 0x005DB590 | code: same
 // called by: R10aInit, R300Init, R335Init, em2b_R1_GetRock, r106_setRollingStone, r11e_move_sasaeki1, r128_setRollingStone, r202_setRock (+1 more)
 //======================================================================
-cEmRock *__cdecl SetRock(cModelData *bin, uint32_t tpl, Vec *pPos, Vec *pAng, uint8_t type)
+cEmRock *SetRock(cModelData *bin, uint32_t tpl, Vec *pPos, Vec *pAng, uint8_t type)
 {
-  cEmRock *Back; // esi
-  double v7; // st7
-  double v8; // st6
-  double v9; // st7
-  double v10; // st6
-  double v11; // st7
-  float ox; // [esp+0h] [ebp-5Ch]
-  float oy; // [esp+4h] [ebp-58h]
-  float oz; // [esp+8h] [ebp-54h]
-  float rs; // [esp+Ch] [ebp-50h]
-  float ro; // [esp+10h] [ebp-4Ch]
-  float ra; // [esp+14h] [ebp-48h]
-  float h; // [esp+18h] [ebp-44h]
-  float tex_addr; // [esp+38h] [ebp-24h]
-  float v20; // [esp+3Ch] [ebp-20h]
-  float v21; // [esp+3Ch] [ebp-20h]
-  Vec a4; // [esp+40h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+4Ch] [ebp-10h] BYREF
+  cEmRock *Back;
+  double v7;
+  double v8;
+  double v9;
+  double v10;
+  double v11;
+  float ox;
+  float oy;
+  float oz;
+  float rs;
+  float ro;
+  float ra;
+  float h;
+  float tex_addr;
+  float v20;
+  float v21;
+  Vec vec2;
+  Vec vec3;
 
   Back = (cEmRock *)cManager_cEm_::createBack(&EmMgr, 0x5Au);
   if ( !Back )
@@ -3301,17 +3340,17 @@ cEmRock *__cdecl SetRock(cModelData *bin, uint32_t tpl, Vec *pPos, Vec *pAng, ui
   oy = v10;
   ox = v9;
   cAtariInfo::init0(&Back->atari_2B4, ox, oy, oz, rs, ro, ra, h, 0, 0x2000u, 0xAu);
-  a4.x = 0.0;
-  a4.y = 0.0;
-  *(_DWORD *)&Back->hp_324 = 0x3E803E8;
-  a4.z = 0.0;
-  a5.x = 10000.0;
-  a5.y = 10000.0;
-  a5.z = 10000.0;
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  *(uint32_t *)&Back->hp_324 = 0x3E803E8;
+  vec2.z = 0.0;
+  vec3.x = 10000.0;
+  vec3.y = 10000.0;
+  vec3.z = 10000.0;
   if ( type == 1 || type == 3 )
-    cLightInfo::init2(&Back->LightInfo_164, 0, 1, &a4, &a5, 8u);
+    cLightInfo::init2(&Back->LightInfo_164, 0, 1, &vec2, &vec3, 8u);
   else
-    cLightInfo::init2(&Back->LightInfo_164, 0, 1, &a4, &a5, 0x10u);
+    cLightInfo::init2(&Back->LightInfo_164, 0, 1, &vec2, &vec3, 0x10u);
   Back->target_offset0_388.x = 0.0;
   Back->target_offset0_388.y = 0.0;
   Back->target_offset0_388.z = 0.0;
@@ -3332,15 +3371,15 @@ cEmRock *__cdecl SetRock(cModelData *bin, uint32_t tpl, Vec *pPos, Vec *pAng, ui
   Back->pEm_old_428 = 0;
   Back->pAtk_4FC = 0;
   Back->Catch_ck_4A9 = 0;
-  *(_DWORD *)&Back->se_id_fall_490 = 0xFFFF;
-  *(_DWORD *)&Back->fall_type_494 = 0xFFFF00;
-  *(_DWORD *)&Back->se_id_dm_498 = 0xFF00FFFF;
-  *(_WORD *)&Back->se_no_throw_49C = 0xFF;
+  *(uint32_t *)&Back->se_id_fall_490 = 0xFFFF;
+  *(uint32_t *)&Back->fall_type_494 = 0xFFFF00;
+  *(uint32_t *)&Back->se_id_dm_498 = 0xFF00FFFF;
+  *(uint16_t *)&Back->se_no_throw_49C = 0xFF;
   Back->throw_se_wait_49E = 4;
   Back->seid_throw_440 = 0;
-  *(_DWORD *)&Back->se_id_hit_w_49F = 0xFF00FFFF;
-  *(_WORD *)&Back->eff_id_dm_4A6 = 0xFFFF;
-  *(_WORD *)&Back->est_id_fall_4A3 = 0xFFFF;
+  *(uint32_t *)&Back->se_id_hit_w_49F = 0xFF00FFFF;
+  *(uint16_t *)&Back->eff_id_dm_4A6 = 0xFFFF;
+  *(uint16_t *)&Back->est_id_fall_4A3 = 0xFFFF;
   Back->est_id_hit_4A5 = 0xFF;
   if ( Back->type_101 == 3 )
     v11 = 2000.0;
@@ -3370,7 +3409,7 @@ cEmRock *__cdecl SetRock(cModelData *bin, uint32_t tpl, Vec *pPos, Vec *pAng, ui
   Back->EffKindId_4A8 = 0x4E;
   cEm::setStatus(Back, EM_STATUS_ACTIVE);
   Back->flag_3D0 &= ~1u;
-  *(_DWORD *)&Back->r_no_0_FC = 1;
+  *(uint32_t *)&Back->r_no_0_FC = 1;
   EmRock_R1_move_tbl[0](Back);
   return Back;
 }
@@ -3381,10 +3420,11 @@ cEmRock *__cdecl SetRock(cModelData *bin, uint32_t tpl, Vec *pPos, Vec *pAng, ui
 // FO: 0x001DACE0 | RVA: 0x001DB8E0 | VA: 0x005DB8E0 | address: VERIFIED
 // 1.1.0 FO: 0x001DAE10 | RVA: 0x001DBA10 | VA: 0x005DBA10 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEmRock::move(cEmRock *this)
+void cEmRock::move(cEmRock *this)
 {
-  cEm *pEm_oya_434; // eax
+  cEm *pEm_oya;
 
   if ( this->m_DmgInfo_328.m_Flag_4 )
     this->m_DmgInfo_328.m_Flag_4 = 0;
@@ -3392,10 +3432,10 @@ void __thiscall cEmRock::move(cEmRock *this)
   if ( (this->be_flag_4 & 0x201) == 1 )
   {
     cAtariInfo::move(&this->atari_2B4);
-    pEm_oya_434 = this->pEm_oya_434;
-    if ( pEm_oya_434 )
+    pEm_oya = this->pEm_oya_434;
+    if ( pEm_oya )
     {
-      this->invisible_factor_154 = pEm_oya_434->invisible_factor_154;
+      this->invisible_factor_154 = pEm_oya->invisible_factor_154;
       this->invisible_factor2_158 = this->pEm_oya_434->invisible_factor2_158;
       if ( (this->pEm_oya_434->be_flag_4 & 2) != 0 )
         this->be_flag_4 |= 2u;
@@ -3419,6 +3459,4 @@ void dynInit_flt_8571E8_plusPi_6FCDF0()
 {
   flt_8571E8 = flt_80176C + 3.141592741012573;
 }
-// 80176C: using guessed type float flt_80176C;
-// 8571E8: using guessed type float flt_8571E8;
 

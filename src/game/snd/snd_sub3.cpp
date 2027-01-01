@@ -59,9 +59,9 @@ float flt_E7D5E4; // weak | EXE VA 0x01279D64 (1.1.0: 0x0127D5E4) VERIFIED
 // 1.1.0 FO: 0x0057E1E0 | RVA: 0x0057EDE0 | VA: 0x0097EDE0 | code: same
 // called by: SndBlkInit
 //======================================================================
-SND_IBLK *__cdecl Snd_iss_blk_init(int a1, uint32_t *a2)
+SND_IBLK *Snd_iss_blk_init(int a1, uint32_t *a2)
 {
-  SND_IBLK *result; // eax
+  SND_IBLK *result;
 
   result = &Snd_iss_blk[a1];
   result->sit_num_0 = *a2;
@@ -78,7 +78,7 @@ SND_IBLK *__cdecl Snd_iss_blk_init(int a1, uint32_t *a2)
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-SND_IBLK *__cdecl Snd_getIssBlk_57DA40(unsigned __int16 a1)
+SND_IBLK *Snd_getIssBlk_57DA40(uint16_t a1)
 {
   return &Snd_iss_blk[a1];
 }
@@ -89,13 +89,13 @@ SND_IBLK *__cdecl Snd_getIssBlk_57DA40(unsigned __int16 a1)
 // 1.1.0 FO: 0x0057E240 | RVA: 0x0057EE40 | VA: 0x0097EE40 | code: same
 // called by: SndBgm_request_56B210, SndCall, SndEventEnd, footSeCheck, seRandomCheck, sndSurroundCalc
 //======================================================================
-SND_SIT *__cdecl Snd_get_sit_adrs(uint16_t blk_no, uint16_t req_no)
+SND_SIT *Snd_get_sit_adrs(uint16_t blk_no, uint16_t req_no)
 {
-  SND_SIT *sit_adrs_4; // ecx
+  SND_SIT *sit_adrs;
 
-  sit_adrs_4 = Snd_iss_blk[blk_no].sit_adrs_4;
-  if ( sit_adrs_4 )
-    return &sit_adrs_4[req_no];
+  sit_adrs = Snd_iss_blk[blk_no].sit_adrs_4;
+  if ( sit_adrs )
+    return &sit_adrs[req_no];
   else
     return 0;
 }
@@ -106,9 +106,9 @@ SND_SIT *__cdecl Snd_get_sit_adrs(uint16_t blk_no, uint16_t req_no)
 // 1.1.0 FO: 0x0057E270 | RVA: 0x0057EE70 | VA: 0x0097EE70 | code: same
 // called by: Snd_str_prepare, Snd_str_prepare_0
 //======================================================================
-uint32_t __cdecl Snd_get_rit_adrs(unsigned __int16 a1, unsigned __int16 a2)
+uint32_t Snd_get_rit_adrs(uint16_t a1, uint16_t a2)
 {
-  return Snd_str_blk[a1].rit_adrs_4 + 0x10 * a2;// data read from bio4str.hed
+  return Snd_str_blk[a1].rit_adrs_4 + 0x10 * a2;
 }
 
 //======================================================================
@@ -117,10 +117,10 @@ uint32_t __cdecl Snd_get_rit_adrs(unsigned __int16 a1, unsigned __int16 a2)
 // 1.1.0 FO: 0x0057E2A0 | RVA: 0x0057EEA0 | VA: 0x0097EEA0 | code: same
 // called by: Snd_str_prepare, Snd_str_prepare_0
 //======================================================================
-uint32_t __cdecl Snd_get_shd_adrs(unsigned __int16 a1, unsigned __int16 a2)
+uint32_t Snd_get_shd_adrs(uint16_t a1, uint16_t a2)
 {
   return Snd_str_blk[a1].sbh_adrs_8
-       + *(_DWORD *)(Snd_str_blk[a1].sbh_adrs_8 + 4 * *(__int16 *)(Snd_str_blk[a1].rit_adrs_4 + 0x10 * a2));
+       + *(uint32_t *)(Snd_str_blk[a1].sbh_adrs_8 + 4 * *(int16_t *)(Snd_str_blk[a1].rit_adrs_4 + 0x10 * a2));
 }
 
 //======================================================================
@@ -129,14 +129,14 @@ uint32_t __cdecl Snd_get_shd_adrs(unsigned __int16 a1, unsigned __int16 a2)
 // 1.1.0 FO: 0x0057E2D0 | RVA: 0x0057EED0 | VA: 0x0097EED0 | code: same
 // called by: SndCall, emSeCheck, footSeCheck, sndExistCheck, wepSeCheck
 //======================================================================
-int __cdecl Snd_iss_get_sit_type(unsigned __int16 a1, unsigned __int16 a2)
+int Snd_iss_get_sit_type(uint16_t a1, uint16_t a2)
 {
-  SND_SIT *sit_adrs_4; // ecx
-  SND_SIT *v3; // eax
-  uint16_t flag; // ax
+  SND_SIT *sit_adrs;
+  SND_SIT *v3;
+  uint16_t flag;
 
-  sit_adrs_4 = Snd_iss_blk[a1].sit_adrs_4;
-  if ( sit_adrs_4 && (v3 = &sit_adrs_4[a2]) != 0 && (flag = v3->flag, (flag & 0x8000) == 0) )
+  sit_adrs = Snd_iss_blk[a1].sit_adrs_4;
+  if ( sit_adrs && (v3 = &sit_adrs[a2]) != 0 && (flag = v3->flag, (flag & 0x8000) == 0) )
     return flag & 7;
   else
     return 0x8000;
@@ -148,16 +148,16 @@ int __cdecl Snd_iss_get_sit_type(unsigned __int16 a1, unsigned __int16 a2)
 // 1.1.0 FO: 0x0057E320 | RVA: 0x0057EF20 | VA: 0x0097EF20 | code: same
 // called by: SndCall
 //======================================================================
-int8_t __cdecl Snd_iss_get_sit_span(unsigned __int16 a1, unsigned __int16 a2)
+int8_t Snd_iss_get_sit_span(uint16_t a1, uint16_t a2)
 {
-  SND_SIT *sit_adrs_4; // ecx
-  SND_SIT *v3; // eax
-  int8_t result; // al
+  SND_SIT *sit_adrs;
+  SND_SIT *v3;
+  int8_t result;
 
-  sit_adrs_4 = Snd_iss_blk[a1].sit_adrs_4;
-  if ( !sit_adrs_4 )
+  sit_adrs = Snd_iss_blk[a1].sit_adrs_4;
+  if ( !sit_adrs )
     return 0x7F;
-  v3 = &sit_adrs_4[a2];
+  v3 = &sit_adrs[a2];
   if ( !v3 )
     return 0x7F;
   result = v3->span;
@@ -171,30 +171,31 @@ int8_t __cdecl Snd_iss_get_sit_span(unsigned __int16 a1, unsigned __int16 a2)
 // FO: 0x0057CF90 | RVA: 0x0057DB90 | VA: 0x0097DB90 | address: VERIFIED
 // 1.1.0 FO: 0x0057E370 | RVA: 0x0057EF70 | VA: 0x0097EF70 | code: same
 // called by: Snd_iss_get_sit_pan
+// call: char __usercall get_dls_vol_pan@<al>(uint16_t a1@<ax>, uint16_t a2@<dx>, int a3@<esi>)
 //======================================================================
-char __usercall get_dls_vol_pan@<al>(unsigned __int16 a1@<ax>, unsigned __int16 a2@<dx>, int a3@<esi>)
+char get_dls_vol_pan(uint16_t a1, uint16_t a2, int a3)
 {
-  int v3; // eax
-  SND_SIT *sit_adrs_4; // ecx
-  _DWORD *wt_adrs_8; // eax
-  int v6; // edx
+  int v3;
+  SND_SIT *sit_adrs;
+  uint32_t *wt_adrs;
+  int v6;
 
   v3 = a1;
-  sit_adrs_4 = Snd_iss_blk[v3].sit_adrs_4;
-  if ( sit_adrs_4 )
-    sit_adrs_4 += a2;
-  wt_adrs_8 = (_DWORD *)Snd_iss_blk[v3].wt_adrs_8;
-  if ( !wt_adrs_8 || !sit_adrs_4 )
+  sit_adrs = Snd_iss_blk[v3].sit_adrs_4;
+  if ( sit_adrs )
+    sit_adrs += a2;
+  wt_adrs = (uint32_t *)Snd_iss_blk[v3].wt_adrs_8;
+  if ( !wt_adrs || !sit_adrs )
     return a3 != 0 ? 0x40 : 0;
-  v6 = wt_adrs_8[2]
+  v6 = wt_adrs[2]
      + 0x18
-     * *(unsigned __int16 *)((char *)&wt_adrs_8[0x40 * HIBYTE(sit_adrs_4->note)]
-                           + 2 * (unsigned __int8)sit_adrs_4->note
-                           + wt_adrs_8[1]);
+     * *(uint16_t *)((char *)&wt_adrs[0x40 * HIBYTE(sit_adrs->note)]
+                           + 2 * (uint8_t)sit_adrs->note
+                           + wt_adrs[1]);
   if ( a3 )
-    return *((_BYTE *)&wt_adrs_8[0x14 * *(_DWORD *)((char *)wt_adrs_8 + v6 + 0x10) + 0x13] + wt_adrs_8[3]);
+    return *((uint8_t *)&wt_adrs[0x14 * *(uint32_t *)((char *)wt_adrs + v6 + 0x10) + 0x13] + wt_adrs[3]);
   else
-    return Snd_vol_ax_to_syn(*(_DWORD *)((char *)wt_adrs_8 + v6 + 4) / 0x10000);
+    return Snd_vol_ax_to_syn(*(uint32_t *)((char *)wt_adrs + v6 + 4) / 0x10000);
 }
 
 //======================================================================
@@ -203,37 +204,37 @@ char __usercall get_dls_vol_pan@<al>(unsigned __int16 a1@<ax>, unsigned __int16 
 // 1.1.0 FO: 0x0057E420 | RVA: 0x0057F020 | VA: 0x0097F020 | code: same
 // called by: SndCall, Snd_iss_get_sit_svol, sndSurroundCalc
 //======================================================================
-int8_t __cdecl Snd_iss_get_sit_vol(unsigned __int16 a1, unsigned __int16 a2)
+int8_t Snd_iss_get_sit_vol(uint16_t a1, uint16_t a2)
 {
-  SND_SIT *sit_adrs_4; // eax
-  SND_SIT *v3; // edx
-  SND_SIT *v4; // eax
-  uint32_t wt_adrs_8; // ecx
-  unsigned int note; // eax
-  int8_t result; // al
+  SND_SIT *sit_adrs;
+  SND_SIT *v3;
+  SND_SIT *v4;
+  uint32_t wt_adrs;
+  uint32_t note;
+  int8_t result;
 
-  sit_adrs_4 = Snd_iss_blk[a1].sit_adrs_4;
-  if ( !sit_adrs_4 )
+  sit_adrs = Snd_iss_blk[a1].sit_adrs_4;
+  if ( !sit_adrs )
   {
     v4 = 0;
     goto LABEL_5;
   }
-  v3 = &sit_adrs_4[a2];
+  v3 = &sit_adrs[a2];
   if ( !v3 )
   {
-    v4 = &sit_adrs_4[a2];
+    v4 = &sit_adrs[a2];
 LABEL_5:
-    wt_adrs_8 = Snd_iss_blk[a1].wt_adrs_8;
-    if ( wt_adrs_8 && v4 )
+    wt_adrs = Snd_iss_blk[a1].wt_adrs_8;
+    if ( wt_adrs && v4 )
     {
       note = v4->note;
       return Snd_vol_ax_to_syn(
-               *(_DWORD *)(*(_DWORD *)(wt_adrs_8 + 8)
+               *(uint32_t *)(*(uint32_t *)(wt_adrs + 8)
                          + 0x18
-                         * *(unsigned __int16 *)(*(_DWORD *)(wt_adrs_8 + 4)
-                                               + 2 * ((unsigned __int8)note + (note >> 8 << 7))
-                                               + wt_adrs_8)
-                         + wt_adrs_8
+                         * *(uint16_t *)(*(uint32_t *)(wt_adrs + 4)
+                                               + 2 * ((uint8_t)note + (note >> 8 << 7))
+                                               + wt_adrs)
+                         + wt_adrs
                          + 4)
              / 0x10000);
     }
@@ -242,17 +243,17 @@ LABEL_5:
   result = v3->vol;
   if ( result >= 0 )
     return result;
-  wt_adrs_8 = Snd_iss_blk[a1].wt_adrs_8;
-  if ( wt_adrs_8 )
+  wt_adrs = Snd_iss_blk[a1].wt_adrs_8;
+  if ( wt_adrs )
   {
     note = v3->note;
     return Snd_vol_ax_to_syn(
-             *(_DWORD *)(*(_DWORD *)(wt_adrs_8 + 8)
+             *(uint32_t *)(*(uint32_t *)(wt_adrs + 8)
                        + 0x18
-                       * *(unsigned __int16 *)(*(_DWORD *)(wt_adrs_8 + 4)
-                                             + 2 * ((unsigned __int8)note + (note >> 8 << 7))
-                                             + wt_adrs_8)
-                       + wt_adrs_8
+                       * *(uint16_t *)(*(uint32_t *)(wt_adrs + 4)
+                                             + 2 * ((uint8_t)note + (note >> 8 << 7))
+                                             + wt_adrs)
+                       + wt_adrs
                        + 4)
            / 0x10000);
   }
@@ -267,16 +268,16 @@ LABEL_5:
 // 1.1.0 FO: 0x0057E500 | RVA: 0x0057F100 | VA: 0x0097F100 | code: same
 // called by: SndCall, sndSurroundCalc
 //======================================================================
-char __cdecl Snd_iss_get_sit_svol(unsigned __int16 a1, unsigned __int16 a2)
+char Snd_iss_get_sit_svol(uint16_t a1, uint16_t a2)
 {
-  SND_SIT *sit_adrs_4; // ecx
-  SND_SIT *v3; // eax
-  char result; // al
+  SND_SIT *sit_adrs;
+  SND_SIT *v3;
+  char result;
 
-  sit_adrs_4 = Snd_iss_blk[a1].sit_adrs_4;
-  if ( !sit_adrs_4 )
+  sit_adrs = Snd_iss_blk[a1].sit_adrs_4;
+  if ( !sit_adrs )
     return Snd_iss_get_sit_vol(a1, a2);
-  v3 = &sit_adrs_4[a2];
+  v3 = &sit_adrs[a2];
   if ( !v3 )
     return Snd_iss_get_sit_vol(a1, a2);
   result = v3->svol;
@@ -291,36 +292,36 @@ char __cdecl Snd_iss_get_sit_svol(unsigned __int16 a1, unsigned __int16 a2)
 // 1.1.0 FO: 0x0057E550 | RVA: 0x0057F150 | VA: 0x0097F150 | code: same
 // called by: SndCall
 //======================================================================
-int8_t __cdecl Snd_iss_get_sit_pan(unsigned __int16 a1, unsigned __int16 a2)
+int8_t Snd_iss_get_sit_pan(uint16_t a1, uint16_t a2)
 {
-  SND_SIT *sit_adrs_4; // ecx
-  SND_SIT *v3; // edi
-  SND_SIT *v4; // ecx
-  _DWORD *wt_adrs_8; // eax
-  int8_t result; // al
+  SND_SIT *sit_adrs;
+  SND_SIT *v3;
+  SND_SIT *v4;
+  uint32_t *wt_adrs;
+  int8_t result;
 
-  sit_adrs_4 = Snd_iss_blk[a1].sit_adrs_4;
-  if ( !sit_adrs_4 )
+  sit_adrs = Snd_iss_blk[a1].sit_adrs_4;
+  if ( !sit_adrs )
   {
     v4 = 0;
     goto LABEL_5;
   }
-  v3 = &sit_adrs_4[a2];
+  v3 = &sit_adrs[a2];
   if ( !v3 )
   {
-    v4 = &sit_adrs_4[a2];
+    v4 = &sit_adrs[a2];
 LABEL_5:
-    wt_adrs_8 = (_DWORD *)Snd_iss_blk[a1].wt_adrs_8;
-    if ( wt_adrs_8 && v4 )
-      return *((_BYTE *)&wt_adrs_8[0x14
-                                 * *(_DWORD *)((char *)&wt_adrs_8[6
-                                                                * *(unsigned __int16 *)((char *)&wt_adrs_8[0x40 * HIBYTE(v4->note)]
-                                                                                      + 2 * (unsigned __int8)v4->note
-                                                                                      + wt_adrs_8[1])
+    wt_adrs = (uint32_t *)Snd_iss_blk[a1].wt_adrs_8;
+    if ( wt_adrs && v4 )
+      return *((uint8_t *)&wt_adrs[0x14
+                                 * *(uint32_t *)((char *)&wt_adrs[6
+                                                                * *(uint16_t *)((char *)&wt_adrs[0x40 * HIBYTE(v4->note)]
+                                                                                      + 2 * (uint8_t)v4->note
+                                                                                      + wt_adrs[1])
                                                                 + 4]
-                                             + wt_adrs_8[2])
+                                             + wt_adrs[2])
                                  + 0x13]
-             + wt_adrs_8[3]);
+             + wt_adrs[3]);
     else
       return 0x40;
   }
@@ -338,26 +339,26 @@ LABEL_5:
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-HRESULT __cdecl XAudio2_create_57DE50(_DWORD *a1, LPVOID ppv, int a3)
+HRESULT XAudio2_create_57DE50(uint32_t *a1, LPVOID ppv, int a3)
 {
-  LPVOID v3; // ebx
-  const IID *v4; // eax
-  HRESULT result; // eax
-  HRESULT v6; // esi
+  LPVOID ppv2;
+  const IID *v4;
+  HRESULT result;
+  HRESULT result2;
 
-  v3 = ppv;
+  ppv2 = ppv;
   v4 = &CLSID_XAudio2_Debug;
-  if ( ((unsigned __int8)ppv & 1) == 0 )
+  if ( ((uint8_t)ppv & 1) == 0 )
     v4 = &CLSID_XAudio2;
   result = CoCreateInstance(v4, 0, 1u, &IID_IXAudio2, &ppv);
   if ( result >= 0 )
   {
-    result = (*(int (__stdcall **)(LPVOID, LPVOID, int))(*(_DWORD *)ppv + 0x14))(ppv, v3, a3);
-    v6 = result;
+    result = (*(int (__stdcall **)(LPVOID, LPVOID, int))(*(uint32_t *)ppv + 0x14))(ppv, ppv2, a3);
+    result2 = result;
     if ( result < 0 )
     {
-      (*(void (__stdcall **)(LPVOID))(*(_DWORD *)ppv + 8))(ppv);
-      return v6;
+      (*(void (__stdcall **)(LPVOID))(*(uint32_t *)ppv + 8))(ppv);
+      return result2;
     }
     else
     {
@@ -384,8 +385,9 @@ GX_D3DState *get_p_g_D3DState_57DED0()
 // FO: 0x0057D2E0 | RVA: 0x0057DEE0 | VA: 0x0097DEE0 | address: VERIFIED
 // 1.1.0 FO: 0x0057E6C0 | RVA: 0x0057F2C0 | VA: 0x0097F2C0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void *__thiscall THIS_PTR_ADDR_57F2C0(void *this)
+void *THIS_PTR_ADDR_57F2C0(void *this)
 {
   return this;
 }
@@ -398,9 +400,9 @@ void *__thiscall THIS_PTR_ADDR_57F2C0(void *this)
 //======================================================================
 int ADXPC_Init()
 {
-  char Source[4]; // [esp+0h] [ebp-4h] BYREF
+  char Source[4];
 
-  *(_DWORD *)Source = "BIO4";
+  *(uint32_t *)Source = "BIO4";
   ADXPC_SetupFileSystem((LPCSTR *)Source);
   ADXM_SetupFramework(0, 0);
   return ADXFIC_Create((CHAR *)"BIO4", 0xFFFFFFFF, 0, 0);
@@ -414,17 +416,17 @@ int ADXPC_Init()
 //======================================================================
 void usrScrShaderInit::CreateVertexShader()
 {
-  IDirect3DDevice9 *v0; // esi
-  char *v1; // eax
-  struct IDirect3DDevice9Vtbl *lpVtbl; // edi
-  int v3; // eax
-  struct IDirect3DDevice9Vtbl *v4; // edi
-  int v5; // eax
-  int ppErrorMsgs; // [esp+Ch] [ebp-24h] BYREF
-  int ppShader; // [esp+10h] [ebp-20h] BYREF
-  _DWORD v8[6]; // [esp+14h] [ebp-1Ch] BYREF
+  IDirect3DDevice9 *d3dLockDeviceRet;
+  char *v1;
+  struct IDirect3DDevice9Vtbl *lpVtbl;
+  int v3;
+  struct IDirect3DDevice9Vtbl *v4;
+  int v5;
+  int ppErrorMsgs;
+  int ppShader;
+  uint32_t v8[6];
 
-  v0 = D3D_LockDevice();
+  d3dLockDeviceRet = D3D_LockDevice();
   v8[0] = 0;
   v8[1] = 2;
   v8[2] = 0xC0000;
@@ -435,35 +437,34 @@ void usrScrShaderInit::CreateVertexShader()
   ppErrorMsgs = 0;
   if ( D3DXCompileShader(off_82DFA4, strlen(off_82DFA4), 0, 0, "main", "vs_3_0", 0, &ppShader, &ppErrorMsgs, 0) < 0 )
     goto LABEL_2;
-  lpVtbl = v0->lpVtbl;
-  v3 = (*(int (__cdecl **)(int, void *))(*(_DWORD *)ppShader + 0xC))(ppShader, &unk_E7C56C);
-  if ( ((int (__cdecl *)(IDirect3DDevice9 *, int))lpVtbl->CreateVertexShader)(v0, v3) < 0 )
+  lpVtbl = d3dLockDeviceRet->lpVtbl;
+  v3 = (*(int (__cdecl **)(int, void *))(*(uint32_t *)ppShader + 0xC))(ppShader, &unk_E7C56C);
+  if ( ((int (__cdecl *)(IDirect3DDevice9 *, int))lpVtbl->CreateVertexShader)(d3dLockDeviceRet, v3) < 0 )
   {
     OSReport("usrScrShaderInit:CreateVertexShader");
     exit(1);
   }
-  (*(void (__cdecl **)(int))(*(_DWORD *)ppShader + 8))(ppShader);
+  (*(void (__cdecl **)(int))(*(uint32_t *)ppShader + 8))(ppShader);
   ppShader = 0;
   if ( D3DXCompileShader(off_82DFA8, strlen(off_82DFA8), 0, 0, "main", "ps_3_0", 0, &ppShader, &ppErrorMsgs, 0) < 0 )
   {
 LABEL_2:
     if ( ppErrorMsgs )
-      v1 = (char *)(*(int (__cdecl **)(int))(*(_DWORD *)ppErrorMsgs + 0xC))(ppErrorMsgs);
+      v1 = (char *)(*(int (__cdecl **)(int))(*(uint32_t *)ppErrorMsgs + 0xC))(ppErrorMsgs);
     else
       v1 = &NullStr;
     OSReport(v1);
     exit(1);
   }
-  v4 = v0->lpVtbl;
-  v5 = (*(int (__cdecl **)(int, IDirect3DPixelShader9 **))(*(_DWORD *)ppShader + 0xC))(ppShader, &dword_E7C568);
-  ((void (__cdecl *)(IDirect3DDevice9 *, int))v4->CreatePixelShader)(v0, v5);
-  (*(void (__cdecl **)(int))(*(_DWORD *)ppShader + 8))(ppShader);
+  v4 = d3dLockDeviceRet->lpVtbl;
+  v5 = (*(int (__cdecl **)(int, IDirect3DPixelShader9 **))(*(uint32_t *)ppShader + 0xC))(ppShader, &dword_E7C568);
+  ((void (__cdecl *)(IDirect3DDevice9 *, int))v4->CreatePixelShader)(d3dLockDeviceRet, v5);
+  (*(void (__cdecl **)(int))(*(uint32_t *)ppShader + 8))(ppShader);
   ppShader = 0;
-  ((void (__cdecl *)(IDirect3DDevice9 *, _DWORD *, void *))v0->lpVtbl->CreateVertexDeclaration)(v0, v8, &unk_E7C570);
+  ((void (__cdecl *)(IDirect3DDevice9 *, uint32_t *, void *))d3dLockDeviceRet->lpVtbl->CreateVertexDeclaration)(d3dLockDeviceRet, v8, &unk_E7C570);
   dword_E7C574 = 0;
   D3D_UnlockDevice();
 }
-// E7C574: using guessed type int dword_E7C574;
 
 //======================================================================
 // XAudio2_Init
@@ -473,8 +474,8 @@ LABEL_2:
 //======================================================================
 int XAudio2_Init()
 {
-  int v0; // esi
-  IXAudio2 *ppv; // [esp+38h] [ebp-4h] BYREF
+  int v0;
+  IXAudio2 *ppv;
 
   if ( CoCreateInstance(&CLSID_XAudio2, 0, 1u, &IID_IXAudio2, (LPVOID *)&ppv) < 0 )
     goto LABEL_6;
@@ -495,7 +496,7 @@ LABEL_6:
     Sleep(0xFFFFFFFF);
   }
   ADXXAUDIO2_SetupSound((int)g_XAudio2, g_XAudio2MasteringVoice);
-  return ((int (__stdcall *)(IXAudio2MasteringVoice *, _DWORD, _DWORD))g_XAudio2MasteringVoice->SetVolume)(
+  return ((int (__stdcall *)(IXAudio2MasteringVoice *, uint32_t, uint32_t))g_XAudio2MasteringVoice->SetVolume)(
            g_XAudio2MasteringVoice,
            2.0,
            0);
@@ -507,20 +508,14 @@ LABEL_6:
 // 1.1.0 FO: 0x0057EA20 | RVA: 0x0057F620 | VA: 0x0097F620 | code: same
 // called by: cSofdec::initApp
 //======================================================================
-int __cdecl cSofdec::SetupResolution(int a1, int a2)
+int cSofdec::SetupResolution(int a1, int a2)
 {
   dword_E7C544 = a2;
   dword_E7C540 = a1;
-  dword_E7C57C = (__int64)(flt_CECB74 * (double)Rmode.efbHeight);
-  dword_E7C578 = (__int64)(flt_CECB78 * (double)Rmode.fbWidth);
+  dword_E7C57C = (int64_t)(flt_CECB74 * (double)Rmode.efbHeight);
+  dword_E7C578 = (int64_t)(flt_CECB78 * (double)Rmode.fbWidth);
   return 0xC00;
 }
-// CECB74: using guessed type float flt_CECB74;
-// CECB78: using guessed type float flt_CECB78;
-// E7C540: using guessed type int dword_E7C540;
-// E7C544: using guessed type int dword_E7C544;
-// E7C578: using guessed type int dword_E7C578;
-// E7C57C: using guessed type int dword_E7C57C;
 
 //======================================================================
 // CleanupD3DResources
@@ -530,43 +525,43 @@ int __cdecl cSofdec::SetupResolution(int a1, int a2)
 //======================================================================
 void CleanupD3DResources()
 {
-  _DWORD *pResourceArray; // esi
-  int v1; // eax
-  int v2; // eax
-  int v3; // eax
-  int v4; // eax
+  uint32_t *pResourceArray;
+  int v1;
+  int v2;
+  int v3;
+  int v4;
 
   D3D_LockDevice();
   pResourceArray = &unk_E7C5B0;
   do
   {
-    v1 = pResourceArray[0xFFFFFFFF];
+    v1 = pResourceArray[-1];
     if ( v1 )
     {
-      (*(void (__stdcall **)(_DWORD))(*(_DWORD *)v1 + 8))(pResourceArray[0xFFFFFFFF]);
-      pResourceArray[0xFFFFFFFF] = 0;
+      (*(void (__stdcall **)(uint32_t))(*(uint32_t *)v1 + 8))(pResourceArray[-1]);
+      pResourceArray[-1] = 0;
     }
     if ( *pResourceArray )
     {
-      (*(void (__stdcall **)(_DWORD))(*(_DWORD *)*pResourceArray + 8))(*pResourceArray);
+      (*(void (__stdcall **)(uint32_t))(*(uint32_t *)*pResourceArray + 8))(*pResourceArray);
       *pResourceArray = 0;
     }
     v2 = pResourceArray[1];
     if ( v2 )
     {
-      (*(void (__stdcall **)(_DWORD))(*(_DWORD *)v2 + 8))(pResourceArray[1]);
+      (*(void (__stdcall **)(uint32_t))(*(uint32_t *)v2 + 8))(pResourceArray[1]);
       pResourceArray[1] = 0;
     }
     v3 = pResourceArray[2];
     if ( v3 )
     {
-      (*(void (__stdcall **)(_DWORD))(*(_DWORD *)v3 + 8))(pResourceArray[2]);
+      (*(void (__stdcall **)(uint32_t))(*(uint32_t *)v3 + 8))(pResourceArray[2]);
       pResourceArray[2] = 0;
     }
     v4 = pResourceArray[3];
     if ( v4 )
     {
-      (*(void (__stdcall **)(_DWORD))(*(_DWORD *)v4 + 8))(pResourceArray[3]);
+      (*(void (__stdcall **)(uint32_t))(*(uint32_t *)v4 + 8))(pResourceArray[3]);
       pResourceArray[3] = 0;
     }
     pResourceArray += 0xE;
@@ -574,7 +569,6 @@ void CleanupD3DResources()
   while ( (int)pResourceArray < (int)dword_E7C658 );
   D3D_UnlockDevice();
 }
-// E7C658: using guessed type _DWORD dword_E7C658[242];
 
 //======================================================================
 // sub_57E3A0
@@ -582,28 +576,29 @@ void CleanupD3DResources()
 // 1.1.0 FO: 0x0057EB80 | RVA: 0x0057F780 | VA: 0x0097F780 | code: same
 // name: UNKNOWN
 // called by: InitializeSofdecSystem, Sofdec_uploadFrameTextures_57EB30
+// call: int __usercall sub_57E3A0@<eax>(int result@<eax>, uint32_t a2@<ecx>, uint32_t a3)
 //======================================================================
-int __usercall sub_57E3A0@<eax>(int result@<eax>, unsigned int a2@<ecx>, unsigned int a3)
+int sub_57E3A0(int result, uint32_t a2, uint32_t a3)
 {
-  unsigned int v3; // ebx
-  unsigned int v4; // edi
-  unsigned int v5; // edx
-  unsigned int v6; // esi
-  unsigned int v7; // ecx
-  double v8; // st7
-  double v9; // st7
-  float v10; // [esp+Ch] [ebp-10h]
-  float v11; // [esp+Ch] [ebp-10h]
-  float v12; // [esp+10h] [ebp-Ch]
-  float v13; // [esp+10h] [ebp-Ch]
-  float v14; // [esp+14h] [ebp-8h]
-  float v15; // [esp+14h] [ebp-8h]
-  unsigned int v16; // [esp+18h] [ebp-4h]
-  float v17; // [esp+24h] [ebp+8h]
-  float v18; // [esp+24h] [ebp+8h]
+  uint32_t v3;
+  uint32_t v4;
+  uint32_t v5;
+  uint32_t v6;
+  uint32_t v7;
+  double v8;
+  double v9;
+  float v10;
+  float v11;
+  float v12;
+  float v13;
+  float v14;
+  float v15;
+  uint32_t v16;
+  float v17;
+  float v18;
 
   v3 = a3;
-  v4 = *(_DWORD *)(result + 0x18);
+  v4 = *(uint32_t *)(result + 0x18);
   if ( a2 <= v4 )
   {
     v16 = a2;
@@ -611,17 +606,17 @@ int __usercall sub_57E3A0@<eax>(int result@<eax>, unsigned int a2@<ecx>, unsigne
   }
   else
   {
-    v16 = *(_DWORD *)(result + 0x18);
+    v16 = *(uint32_t *)(result + 0x18);
     v5 = 0;
   }
-  v6 = *(_DWORD *)(result + 0x1C);
+  v6 = *(uint32_t *)(result + 0x1C);
   if ( a3 <= v6 )
   {
     v7 = (v6 - a3) >> 1;
   }
   else
   {
-    v3 = *(_DWORD *)(result + 0x1C);
+    v3 = *(uint32_t *)(result + 0x1C);
     v7 = 0;
   }
   v17 = (double)v5 - 0.5;
@@ -662,28 +657,29 @@ int __usercall sub_57E3A0@<eax>(int result@<eax>, unsigned int a2@<ecx>, unsigne
 // FO: 0x0057D990 | RVA: 0x0057E590 | VA: 0x0097E590 | address: VERIFIED
 // 1.1.0 FO: 0x0057ED70 | RVA: 0x0057F970 | VA: 0x0097F970 | code: same
 // called by: cSofdec::InitAllD3DTexture_maybe
+// call: HRESULT __usercall cSofdec::InitD3DTexture_maybe@<eax>( int a1@<esi>, UINT a2, UINT a3, uint8_t a4, IDirect3DTexture9 **a5)
 //======================================================================
-HRESULT __usercall cSofdec::InitD3DTexture_maybe@<eax>(
-        int a1@<esi>,
+HRESULT cSofdec::InitD3DTexture_maybe(
+        int a1,
         UINT a2,
         UINT a3,
-        unsigned __int8 a4,
+        uint8_t a4,
         IDirect3DTexture9 **a5)
 {
-  UINT v5; // ebx
-  IDirect3DDevice9 *v6; // edi
-  HRESULT result; // eax
-  char *v8; // esi
-  size_t v9; // eax
-  size_t Size[2]; // [esp+8h] [ebp-Ch] BYREF
-  IDirect3DTexture9 *v11; // [esp+10h] [ebp-4h] BYREF
+  UINT v5;
+  IDirect3DDevice9 *d3dLockDeviceRet;
+  HRESULT result;
+  char *v8;
+  size_t Size2;
+  size_t Size[2];
+  IDirect3DTexture9 *v11;
 
   v5 = a3;
-  v6 = D3D_LockDevice();
-  result = v6->lpVtbl->CreateTexture(v6, a2, a3, 1, 0, D3DFMT_L8, D3DPOOL_MANAGED, &v11, 0);
+  d3dLockDeviceRet = D3D_LockDevice();
+  result = d3dLockDeviceRet->lpVtbl->CreateTexture(d3dLockDeviceRet, a2, a3, 1, 0, D3DFMT_L8, D3DPOOL_MANAGED, &v11, 0);
   if ( result >= 0 )
   {
-    ((void (__stdcall *)(IDirect3DTexture9 *, _DWORD, size_t *, _DWORD, _DWORD, int))v11->lpVtbl->LockRect)(
+    ((void (__stdcall *)(IDirect3DTexture9 *, uint32_t, size_t *, uint32_t, uint32_t, int))v11->lpVtbl->LockRect)(
       v11,
       0,
       Size,
@@ -693,11 +689,11 @@ HRESULT __usercall cSofdec::InitD3DTexture_maybe@<eax>(
     v8 = (char *)Size[1];
     if ( a3 )
     {
-      v9 = Size[0];
+      Size2 = Size[0];
       do
       {
-        memset(v8, a4, v9);
-        v9 = Size[0];
+        memset(v8, a4, Size2);
+        Size2 = Size[0];
         v8 += Size[0];
         --v5;
       }
@@ -717,16 +713,16 @@ HRESULT __usercall cSofdec::InitD3DTexture_maybe@<eax>(
 // 1.1.0 FO: 0x0057EE30 | RVA: 0x0057FA30 | VA: 0x0097FA30 | code: same
 // called by: Sofdec_uploadFrameTextures_57EB30
 //======================================================================
-int __cdecl UploadTextureData(int a1, int a2, int a3, char *Src)
+int UploadTextureData(int a1, int a2, int a3, char *Src)
 {
-  int textureInterface; // ebx
-  char *destPtr; // esi
-  int rowCount; // ebx
-  size_t v8; // eax
-  size_t Size[2]; // [esp+Ch] [ebp-8h] BYREF
+  int textureInterface;
+  char *destPtr;
+  int rowCount;
+  size_t v8;
+  size_t Size[2];
 
   textureInterface = a1;
-  (*(void (__stdcall **)(int, _DWORD, size_t *, _DWORD, _DWORD))(*(_DWORD *)a1 + 0x4C))(a1, 0, Size, 0, 0);
+  (*(void (__stdcall **)(int, uint32_t, size_t *, uint32_t, uint32_t))(*(uint32_t *)a1 + 0x4C))(a1, 0, Size, 0, 0);
   destPtr = (char *)Size[1];
   if ( a3 )
   {
@@ -743,7 +739,7 @@ int __cdecl UploadTextureData(int a1, int a2, int a3, char *Src)
     while ( rowCount );
     textureInterface = a1;
   }
-  return (*(int (__stdcall **)(int, _DWORD))(*(_DWORD *)textureInterface + 0x50))(textureInterface, 0);
+  return (*(int (__stdcall **)(int, uint32_t))(*(uint32_t *)textureInterface + 0x50))(textureInterface, 0);
 }
 
 //======================================================================
@@ -754,124 +750,123 @@ int __cdecl UploadTextureData(int a1, int a2, int a3, char *Src)
 //======================================================================
 void D3D_Shader3C_Continued()
 {
-  IDirect3DDevice9 *v0; // esi
-  bool v1; // zf
-  int *v2; // ecx
-  GX_D3DState *v3; // edi
-  IDirect3DPixelShader9 *v4; // ebx
-  IDirect3DBaseTexture9 *v5; // edi
-  GX_D3DState *v6; // ebx
-  GX_D3DState *v7; // edi
-  IDirect3DTexture9 *v8; // edi
-  GX_D3DState *v9; // ebx
-  GX_D3DState *v10; // edi
-  IDirect3DTexture9 *v11; // edi
-  GX_D3DState *v12; // ebx
-  GX_D3DState *v13; // edi
-  GX_D3DState *v14; // edi
-  GX_D3DState *v15; // edi
-  GX_D3DState *v16; // edi
-  int v17; // [esp+8h] [ebp-1Ch] BYREF
-  int v18; // [esp+Ch] [ebp-18h] BYREF
-  int v19; // [esp+10h] [ebp-14h] BYREF
-  int v20; // [esp+14h] [ebp-10h] BYREF
-  int v21; // [esp+18h] [ebp-Ch] BYREF
-  BOOL v22; // [esp+1Ch] [ebp-8h] BYREF
-  int *v23; // [esp+20h] [ebp-4h]
+  IDirect3DDevice9 *d3dLockDeviceRet;
+  bool flag;
+  int *v2;
+  GX_D3DState *gxD3DState;
+  IDirect3DPixelShader9 *v4;
+  IDirect3DBaseTexture9 *v5;
+  GX_D3DState *gxD3DState2;
+  GX_D3DState *gxD3DState3;
+  IDirect3DTexture9 *v8;
+  GX_D3DState *gxD3DState4;
+  GX_D3DState *gxD3DState5;
+  IDirect3DTexture9 *v11;
+  GX_D3DState *gxD3DState6;
+  GX_D3DState *gxD3DState7;
+  GX_D3DState *gxD3DState8;
+  GX_D3DState *gxD3DState9;
+  GX_D3DState *gxD3DState10;
+  int v17;
+  int v18;
+  int v19;
+  int v20;
+  int v21;
+  BOOL v22;
+  int *v23;
 
   v21 = 0;
   v19 = 0;
   v18 = 0;
   v17 = 0;
   v20 = 0;
-  v0 = D3D_LockDevice();
-  v1 = dword_E7C588[0xE * dword_E7C584] == 2;
+  d3dLockDeviceRet = D3D_LockDevice();
+  flag = dword_E7C588[0xE * dword_E7C584] == 2;
   v2 = &dword_E7C588[0xE * dword_E7C584];
   v23 = v2;
-  v22 = v1;
-  v3 = p_g_D3DState;
+  v22 = flag;
+  gxD3DState = p_g_D3DState;
   v4 = dword_E7C568;
   if ( dword_E7C568 != p_g_D3DState->CurPixelShader_8 )
   {
     g_IDirect3DDevice9->lpVtbl->SetPixelShader(g_IDirect3DDevice9, dword_E7C568);
     v2 = v23;
-    v3->CurPixelShader_8 = v4;
+    gxD3DState->CurPixelShader_8 = v4;
   }
   v5 = (IDirect3DBaseTexture9 *)v2[9];
-  v6 = p_g_D3DState;
+  gxD3DState2 = p_g_D3DState;
   if ( v5 != (IDirect3DBaseTexture9 *)p_g_D3DState->CurTexture_C[0] )
   {
     g_IDirect3DDevice9->lpVtbl->SetTexture(g_IDirect3DDevice9, 0, v5);
-    v6->CurTexture_C[0] = (IDirect3DTexture9 *)v5;
+    gxD3DState2->CurTexture_C[0] = (IDirect3DTexture9 *)v5;
   }
-  v7 = p_g_D3DState;
+  gxD3DState3 = p_g_D3DState;
   if ( p_g_D3DState->CurSampMagFilter_77C != 2 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 0, D3DSAMP_MAGFILTER, 2);
-    v7->CurSampMagFilter_77C = 2;
+    gxD3DState3->CurSampMagFilter_77C = 2;
   }
   v8 = (IDirect3DTexture9 *)v23[0xA];
-  v9 = p_g_D3DState;
+  gxD3DState4 = p_g_D3DState;
   if ( v8 != p_g_D3DState->CurTexture_C[1] )
   {
     g_IDirect3DDevice9->lpVtbl->SetTexture(g_IDirect3DDevice9, 1, (IDirect3DBaseTexture9 *)v23[0xA]);
-    v9->CurTexture_C[1] = v8;
+    gxD3DState4->CurTexture_C[1] = v8;
   }
-  v10 = p_g_D3DState;
+  gxD3DState5 = p_g_D3DState;
   if ( p_g_D3DState->Sampler1MagFilter_7B4 != 2 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 1, D3DSAMP_MAGFILTER, 2);
-    v10->Sampler1MagFilter_7B4 = 2;
+    gxD3DState5->Sampler1MagFilter_7B4 = 2;
   }
   v11 = (IDirect3DTexture9 *)v23[0xB];
-  v12 = p_g_D3DState;
+  gxD3DState6 = p_g_D3DState;
   if ( v11 != p_g_D3DState->CurTexture_C[2] )
   {
     g_IDirect3DDevice9->lpVtbl->SetTexture(g_IDirect3DDevice9, 2, (IDirect3DBaseTexture9 *)v23[0xB]);
-    v12->CurTexture_C[2] = v11;
+    gxD3DState6->CurTexture_C[2] = v11;
   }
-  v13 = p_g_D3DState;
+  gxD3DState7 = p_g_D3DState;
   if ( p_g_D3DState->Sampler2MagFilter_7EC != 2 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 2, D3DSAMP_MAGFILTER, 2);
-    v13->Sampler2MagFilter_7EC = 2;
+    gxD3DState7->Sampler2MagFilter_7EC = 2;
   }
-  v14 = p_g_D3DState;
+  gxD3DState8 = p_g_D3DState;
   if ( p_g_D3DState->CurSampMinFilter_780 != 2 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 0, D3DSAMP_MINFILTER, 2);
-    v14->CurSampMinFilter_780 = 2;
+    gxD3DState8->CurSampMinFilter_780 = 2;
   }
-  v15 = p_g_D3DState;
+  gxD3DState9 = p_g_D3DState;
   if ( p_g_D3DState->Sampler1MinFilter_7B8 != 2 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 1, D3DSAMP_MINFILTER, 2);
-    v15->Sampler1MinFilter_7B8 = 2;
+    gxD3DState9->Sampler1MinFilter_7B8 = 2;
   }
-  v16 = p_g_D3DState;
+  gxD3DState10 = p_g_D3DState;
   if ( p_g_D3DState->Sampler2MinFilter_7F0 != 2 )
   {
     g_IDirect3DDevice9->lpVtbl->SetSamplerState(g_IDirect3DDevice9, 2, D3DSAMP_MINFILTER, 2);
-    v16->Sampler2MinFilter_7F0 = 2;
+    gxD3DState10->Sampler2MinFilter_7F0 = 2;
   }
-  v0->lpVtbl->SetPixelShaderConstantB(v0, 0, &v22, 1);
-  v0->lpVtbl->SetPixelShaderConstantB(v0, 1, &v21, 1);
-  v0->lpVtbl->SetPixelShaderConstantB(v0, 2, &v20, 1);
-  v0->lpVtbl->SetPixelShaderConstantB(v0, 3, &v19, 1);
-  v0->lpVtbl->SetPixelShaderConstantB(v0, 4, &v18, 1);
-  v0->lpVtbl->SetPixelShaderConstantB(v0, 5, &v17, 1);
+  d3dLockDeviceRet->lpVtbl->SetPixelShaderConstantB(d3dLockDeviceRet, 0, &v22, 1);
+  d3dLockDeviceRet->lpVtbl->SetPixelShaderConstantB(d3dLockDeviceRet, 1, &v21, 1);
+  d3dLockDeviceRet->lpVtbl->SetPixelShaderConstantB(d3dLockDeviceRet, 2, &v20, 1);
+  d3dLockDeviceRet->lpVtbl->SetPixelShaderConstantB(d3dLockDeviceRet, 3, &v19, 1);
+  d3dLockDeviceRet->lpVtbl->SetPixelShaderConstantB(d3dLockDeviceRet, 4, &v18, 1);
+  d3dLockDeviceRet->lpVtbl->SetPixelShaderConstantB(d3dLockDeviceRet, 5, &v17, 1);
   D3D_UnlockDevice();
 }
-// E7C584: using guessed type int dword_E7C584;
-// E7C588: using guessed type int dword_E7C588[];
 
 //======================================================================
 // THIS_PTR_ADDR_57FDD0
 // FO: 0x0057DDF0 | RVA: 0x0057E9F0 | VA: 0x0097E9F0 | address: VERIFIED
 // 1.1.0 FO: 0x0057F1D0 | RVA: 0x0057FDD0 | VA: 0x0097FDD0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void *__thiscall THIS_PTR_ADDR_57FDD0(void *this)
+void *THIS_PTR_ADDR_57FDD0(void *this)
 {
   return this;
 }
@@ -882,14 +877,14 @@ void *__thiscall THIS_PTR_ADDR_57FDD0(void *this)
 // 1.1.0 FO: 0x0057F1E0 | RVA: 0x0057FDE0 | VA: 0x0097FDE0 | code: same
 // called by: InitializeSofdecSystem, Sofdec_uploadFrameTextures_57EB30
 //======================================================================
-HRESULT __cdecl cSofdec::InitAllD3DTexture_maybe(_DWORD *a1, UINT a2, UINT a3)
+HRESULT cSofdec::InitAllD3DTexture_maybe(uint32_t *a1, UINT a2, UINT a3)
 {
-  UINT v3; // edi
-  UINT v4; // ebx
-  IDirect3DTexture9 **i; // esi
-  bool v6; // zf
-  HRESULT result; // eax
-  int v8; // [esp+Ch] [ebp-4h]
+  UINT v3;
+  UINT v4;
+  IDirect3DTexture9 **i;
+  bool flag;
+  HRESULT result;
+  int v8;
 
   v3 = a2 >> 1;
   v4 = a3 >> 1;
@@ -899,10 +894,10 @@ HRESULT __cdecl cSofdec::InitAllD3DTexture_maybe(_DWORD *a1, UINT a2, UINT a3)
     if ( !*i )
     {
       memset(i + 0xFFFFFFF7, 0, 0x38u);
-      v6 = *i == 0;
-      i[0xFFFFFFF8] = (IDirect3DTexture9 *)a2;
-      i[0xFFFFFFF9] = (IDirect3DTexture9 *)a3;
-      if ( v6 )
+      flag = *i == 0;
+      i[-8] = (IDirect3DTexture9 *)a2;
+      i[-7] = (IDirect3DTexture9 *)a3;
+      if ( flag )
       {
         result = cSofdec::InitD3DTexture_maybe((int)i, a2, a3, 0x10u, i);
         if ( result < 0 )
@@ -921,7 +916,7 @@ HRESULT __cdecl cSofdec::InitAllD3DTexture_maybe(_DWORD *a1, UINT a2, UINT a3)
       if ( result < 0 )
         break;
     }
-    if ( (unsigned int)++v8 >= 3 )
+    if ( (uint32_t)++v8 >= 3 )
     {
       a1[9] = 0;
       a1[8] = 1;
@@ -943,9 +938,6 @@ int InitializeSofdecSystem()
   cSofdec::InitAllD3DTexture_maybe(dword_E7C560, dword_E7C540, dword_E7C544);
   return sub_57E3A0((int)dword_E7C560, dword_E7C540, dword_E7C544);
 }
-// E7C540: using guessed type int dword_E7C540;
-// E7C544: using guessed type int dword_E7C544;
-// E7C560: using guessed type _DWORD dword_E7C560[2];
 
 //======================================================================
 // Sofdec_uploadFrameTextures_57EB30
@@ -953,20 +945,21 @@ int InitializeSofdecSystem()
 // 1.1.0 FO: 0x0057F310 | RVA: 0x0057FF10 | VA: 0x0097FF10 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: D3D_Lock_And_Process
+// call: int __usercall Sofdec_uploadFrameTextures_57EB30@<eax>(int a1@<eax>, int *a2@<ecx>)
 //======================================================================
-int __usercall Sofdec_uploadFrameTextures_57EB30@<eax>(int a1@<eax>, int *a2@<ecx>)
+int Sofdec_uploadFrameTextures_57EB30(int a1, int *a2)
 {
-  unsigned int v2; // edx
-  unsigned int v3; // edi
-  _DWORD *v4; // esi
-  int result; // eax
-  int v6; // edi
-  void *Src[6]; // [esp+8h] [ebp-18h] BYREF
+  uint32_t v2;
+  uint32_t v3;
+  uint32_t *v4;
+  int result;
+  int v6;
+  void *Src[6];
 
-  v2 = (*(_DWORD *)(a1 + 0x24) + 1) % 3u;
-  *(_DWORD *)(a1 + 0x24) = v2;
+  v2 = (*(uint32_t *)(a1 + 0x24) + 1) % 3u;
+  *(uint32_t *)(a1 + 0x24) = v2;
   v3 = a2[4];
-  v4 = (_DWORD *)(a1 + 0x38 * v2 + 0x28);
+  v4 = (uint32_t *)(a1 + 0x38 * v2 + 0x28);
   *v4 = a2[0x16];
   result = mwPlyCalcYccPlane(*a2, a2[3], a2[4], Src);
   if ( !v4[9] || !v4[0xA] || !v4[0xB] )
@@ -983,10 +976,6 @@ int __usercall Sofdec_uploadFrameTextures_57EB30@<eax>(int a1@<eax>, int *a2@<ec
   }
   return result;
 }
-// CECB14: using guessed type int g_D3D_DeviceLost;
-// E7C540: using guessed type int dword_E7C540;
-// E7C544: using guessed type int dword_E7C544;
-// E7C560: using guessed type _DWORD dword_E7C560[2];
 
 //======================================================================
 // D3D_Lock_And_Process
@@ -995,13 +984,12 @@ int __usercall Sofdec_uploadFrameTextures_57EB30@<eax>(int a1@<eax>, int *a2@<ec
 // name: LIKELY (was unnamed in the original listing)
 // called by: cSofdec::loadMvFrmFx
 //======================================================================
-void __cdecl D3D_Lock_And_Process(int a1, int *a2)
+void D3D_Lock_And_Process(int a1, int *a2)
 {
   D3D_LockDevice();
   Sofdec_uploadFrameTextures_57EB30((int)dword_E7C560, a2);
   D3D_UnlockDevice();
 }
-// E7C560: using guessed type _DWORD dword_E7C560[2];
 
 //======================================================================
 // D3D_createTextureFromMemory_57EC70
@@ -1009,23 +997,24 @@ void __cdecl D3D_Lock_And_Process(int a1, int *a2)
 // 1.1.0 FO: 0x0057F450 | RVA: 0x00580050 | VA: 0x00980050 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: PTC_LoadImageVer3
+// call: HRESULT __usercall D3D_createTextureFromMemory_57EC70@<eax>(LPDIRECT3DTEXTURE9 *a1@<ecx>, uint32_t *a2@<edi>, LPCVOID pSrcData, UINT SrcDataSize)
 //======================================================================
-HRESULT __usercall D3D_createTextureFromMemory_57EC70@<eax>(LPDIRECT3DTEXTURE9 *a1@<ecx>, _DWORD *a2@<edi>, LPCVOID pSrcData, UINT SrcDataSize)
+HRESULT D3D_createTextureFromMemory_57EC70(LPDIRECT3DTEXTURE9 *a1, uint32_t *a2, LPCVOID pSrcData, UINT SrcDataSize)
 {
-  IDirect3DDevice9 *v5; // eax
-  HRESULT v6; // ebx
-  int v7; // eax
-  int v8; // edx
-  _DWORD v10[8]; // [esp+8h] [ebp-24h] BYREF
+  IDirect3DDevice9 *d3dLockDeviceRet;
+  HRESULT v6;
+  int v7;
+  int v8;
+  uint32_t v10[8];
 
   if ( *a1 )
   {
     (*a1)->lpVtbl->Release(*a1);
     *a1 = 0;
   }
-  v5 = D3D_LockDevice();
+  d3dLockDeviceRet = D3D_LockDevice();
   v6 = D3DXCreateTextureFromFileInMemoryEx(
-         v5,
+         d3dLockDeviceRet,
          pSrcData,
          SrcDataSize,
          0xFFFFFFFE,
@@ -1055,34 +1044,34 @@ HRESULT __usercall D3D_createTextureFromMemory_57EC70@<eax>(LPDIRECT3DTEXTURE9 *
 // 1.1.0 FO: 0x0057F500 | RVA: 0x00580100 | VA: 0x00980100 | code: same
 // called by: LoadLanguageOptions
 //======================================================================
-unsigned int __cdecl Sound_System_580100(const char *a1)
+uint32_t Sound_System_580100(const char *a1)
 {
-  char *v1; // esi
-  char *v3; // ecx
-  int *v4; // eax
-  int *v5; // ebx
-  LPDIRECT3DTEXTURE9 *v6; // esi
-  LPDIRECT3DTEXTURE9 v7; // eax
-  char *v8; // edi
-  IDirect3DDevice9 *v9; // eax
-  struct IDirect3DTexture9 *v10; // ecx
-  struct IDirect3DTexture9 *v11; // edx
-  UINT v12; // [esp-38h] [ebp-B0h]
-  DVDFileInfo fileInfo; // [esp+8h] [ebp-70h] BYREF
-  UINT SrcDataSize; // [esp+4Ch] [ebp-2Ch]
-  void *Block; // [esp+50h] [ebp-28h]
-  _DWORD v16[8]; // [esp+54h] [ebp-24h] BYREF
+  char *hapAllocMemRet;
+  char *v3;
+  int *v4;
+  int *v5;
+  LPDIRECT3DTEXTURE9 *v6;
+  LPDIRECT3DTEXTURE9 v7;
+  char *v8;
+  IDirect3DDevice9 *d3dLockDeviceRet;
+  struct IDirect3DTexture9 *v10;
+  struct IDirect3DTexture9 *v11;
+  UINT SrcDataSize2;
+  DVDFileInfo fileInfo;
+  UINT SrcDataSize;
+  void *Block;
+  uint32_t v16[8];
 
   LFS_OpenFile(a1, &fileInfo);
-  v1 = (char *)Hap_AllocMem(fileInfo.length_34, "src\\Hap\\XBOX360\\nyOption\\nhoption.cpp", 0xE0);
-  Block = v1;
-  if ( v1 )
+  hapAllocMemRet = (char *)Hap_AllocMem(fileInfo.length_34, "src\\Hap\\XBOX360\\nyOption\\nhoption.cpp", 0xE0);
+  Block = hapAllocMemRet;
+  if ( hapAllocMemRet )
   {
     OSReport("PTC_LoadImageVer3()  [%s]\n", a1);
-    if ( LFS_ReadFile(&fileInfo, v1) )
+    if ( LFS_ReadFile(&fileInfo, hapAllocMemRet) )
     {
       DVDClose(&fileInfo);
-      v3 = v1;
+      v3 = hapAllocMemRet;
       v4 = dword_E7D1E0;
       do
       {
@@ -1095,19 +1084,19 @@ unsigned int __cdecl Sound_System_580100(const char *a1)
       do
       {
         v7 = *v6;
-        v8 = (char *)Block + *(_DWORD *)(*v5 + 8);
-        SrcDataSize = *(_DWORD *)(*v5 + 4);
+        v8 = (char *)Block + *(uint32_t *)(*v5 + 8);
+        SrcDataSize = *(uint32_t *)(*v5 + 4);
         if ( v7 )
         {
           v7->lpVtbl->Release(v7);
           *v6 = 0;
         }
-        v12 = SrcDataSize;
-        v9 = D3D_LockDevice();
+        SrcDataSize2 = SrcDataSize;
+        d3dLockDeviceRet = D3D_LockDevice();
         D3DXCreateTextureFromFileInMemoryEx(
-          v9,
+          d3dLockDeviceRet,
           v8,
-          v12,
+          SrcDataSize2,
           0xFFFFFFFE,
           0xFFFFFFFE,
           0,
@@ -1149,9 +1138,6 @@ unsigned int __cdecl Sound_System_580100(const char *a1)
     return 0x80004005;
   }
 }
-// E7D1E0: using guessed type int dword_E7D1E0[12];
-// E7D210: using guessed type int dword_E7D210[6];
-// E7D3D8: using guessed type float flt_E7D3D8;
 
 //======================================================================
 // LoadLanguageOptions_helper_57EF10
@@ -1162,20 +1148,20 @@ unsigned int __cdecl Sound_System_580100(const char *a1)
 //======================================================================
 char *LoadLanguageOptions_helper_57EF10()
 {
-  int v0; // ecx
-  char *result; // eax
+  int v0;
+  char *result;
 
   v0 = 0;
   result = byte_E7CDC6;
   do
   {
     *(float *)(result + 6) = 1.0;
-    *(_DWORD *)(result + 0xE) = v0;
+    *(uint32_t *)(result + 0xE) = v0;
     *(float *)(result + 2) = 1.0;
     result[1] = 0xFF;
     *result = 0xFF;
-    result[0xFFFFFFFF] = 0xFF;
-    result[0xFFFFFFFE] = 0xFF;
+    result[-1] = 0xFF;
+    result[-2] = 0xFF;
     result += 0x50;
     ++v0;
   }
@@ -1189,17 +1175,18 @@ char *LoadLanguageOptions_helper_57EF10()
 // 1.1.0 FO: 0x0057F730 | RVA: 0x00580330 | VA: 0x00980330 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: RenderTexturedQuad, RenderUISprite
+// call: void __usercall uses_C_MTXOrtho_GXSetProjection_57EF50(float (*a1)[4]@<esi>)
 //======================================================================
-void __usercall uses_C_MTXOrtho_GXSetProjection_57EF50(float (*a1)[4]@<esi>)
+void uses_C_MTXOrtho_GXSetProjection_57EF50(float (*a1)[4])
 {
-  float b; // [esp+4h] [ebp-84h]
-  float l; // [esp+8h] [ebp-80h]
-  float t; // [esp+18h] [ebp-70h]
-  float r; // [esp+1Ch] [ebp-6Ch]
-  Point3d camPos; // [esp+20h] [ebp-68h] BYREF
-  Vec camUp; // [esp+2Ch] [ebp-5Ch] BYREF
-  Point3d target; // [esp+38h] [ebp-50h] BYREF
-  float m[4][4]; // [esp+44h] [ebp-44h] BYREF
+  float b;
+  float l;
+  float t;
+  float r;
+  Point3d camPos;
+  Vec camUp;
+  Point3d target;
+  float m[4][4];
 
   camUp.x = 0.0;
   camUp.y = 1.0;
@@ -1224,34 +1211,35 @@ void __usercall uses_C_MTXOrtho_GXSetProjection_57EF50(float (*a1)[4]@<esi>)
 // FO: 0x0057E450 | RVA: 0x0057F050 | VA: 0x0097F050 | address: VERIFIED
 // 1.1.0 FO: 0x0057F830 | RVA: 0x00580430 | VA: 0x00980430 | code: same
 // called by: uses_GXSetBlendMode_GXSetCullMode_57F7E0
+// call: void __usercall RenderUISprite(int a1@<edi>)
 //======================================================================
-void __usercall RenderUISprite(int a1@<edi>)
+void RenderUISprite(int a1)
 {
-  double v1; // st7
-  s16 v2; // bx
-  double v3; // st6
-  s16 v4; // si
-  int v5; // eax
-  s16 v6; // si
-  double v7; // st7
-  s16 v8; // si
-  f32 yT; // [esp+4h] [ebp-80h]
-  float zT; // [esp+8h] [ebp-7Ch]
-  __int16 v11; // [esp+14h] [ebp-70h]
-  __int16 x; // [esp+18h] [ebp-6Ch]
-  s16 xa; // [esp+18h] [ebp-6Ch]
-  s16 xb; // [esp+18h] [ebp-6Ch]
-  f32 v15; // [esp+1Ch] [ebp-68h]
-  f32 v16; // [esp+1Ch] [ebp-68h]
-  f32 v17; // [esp+1Ch] [ebp-68h]
-  float v18; // [esp+1Ch] [ebp-68h]
-  float ab[3][4]; // [esp+20h] [ebp-64h] BYREF
-  float m[3][4]; // [esp+50h] [ebp-34h] BYREF
+  double v1;
+  s16 v2;
+  double v3;
+  s16 v4;
+  int v5;
+  s16 v6;
+  double v7;
+  s16 v8;
+  f32 yT;
+  float zT;
+  int16_t v11;
+  int16_t x;
+  s16 xa;
+  s16 xb;
+  f32 v15;
+  f32 v16;
+  f32 v17;
+  float v18;
+  float ab[3][4];
+  float m[3][4];
 
   SetupOrthographicCamera(flt_E7D160);
-  v1 = (double)(unsigned int)dword_E7D22C[9 * *(_DWORD *)(a1 + 0x34)] * 0.5;
+  v1 = (double)(uint32_t)dword_E7D22C[9 * *(uint32_t *)(a1 + 0x34)] * 0.5;
   v2 = (int)(v1 * -0.5 + *(float *)a1);
-  v3 = (double)(unsigned int)dword_E7D230[9 * *(_DWORD *)(a1 + 0x34)] * 0.4900000095367432;
+  v3 = (double)(uint32_t)dword_E7D230[9 * *(uint32_t *)(a1 + 0x34)] * 0.4900000095367432;
   v4 = (int)(-0.5 * v3 + *(float *)(a1 + 4));
   x = (int)v1;
   v11 = (int)v3;
@@ -1260,27 +1248,27 @@ void __usercall RenderUISprite(int a1@<edi>)
   PSMTXConcat(flt_E7D160, m, ab);
   GXLoadPosMtxImm(ab, 0);
   GXSetCurrentMtx(0);
-  GXEnqueueTexture_xref((int)(&dword_E7D228)[9 * *(_DWORD *)(a1 + 0x34)]);
+  GXEnqueueTexture_xref((int)(&dword_E7D228)[9 * *(uint32_t *)(a1 + 0x34)]);
   GXBegin(GX_TRIANGLEFAN, GX_VTXFMT0, 4u);
-  v5 = *(_DWORD *)(a1 + 0x34);
+  v5 = *(uint32_t *)(a1 + 0x34);
   if ( v5 == 7 || v5 == 9 || v5 == 2 )
   {
     GXPosition3s16(v2, v4, 0);
-    GXColor4u8(*(_BYTE *)(a1 + 0x24), *(_BYTE *)(a1 + 0x25), *(_BYTE *)(a1 + 0x26), *(_BYTE *)(a1 + 0x27));
+    GXColor4u8(*(uint8_t *)(a1 + 0x24), *(uint8_t *)(a1 + 0x25), *(uint8_t *)(a1 + 0x26), *(uint8_t *)(a1 + 0x27));
     v15 = (double)(pSys->pad_type_B + 1) / 3.0;
     GXTexCoord2f32(0.0, v15);
     xb = v2 + x;
     GXPosition3s16(xb, v4, 0);
-    GXColor4u8(*(_BYTE *)(a1 + 0x24), *(_BYTE *)(a1 + 0x25), *(_BYTE *)(a1 + 0x26), *(_BYTE *)(a1 + 0x27));
+    GXColor4u8(*(uint8_t *)(a1 + 0x24), *(uint8_t *)(a1 + 0x25), *(uint8_t *)(a1 + 0x26), *(uint8_t *)(a1 + 0x27));
     v16 = (double)(pSys->pad_type_B + 1) / 3.0;
     GXTexCoord2f32(1.0, v16);
     v8 = v11 + v4;
     GXPosition3s16(v2, v8, 0);
-    GXColor4u8(*(_BYTE *)(a1 + 0x24), *(_BYTE *)(a1 + 0x25), *(_BYTE *)(a1 + 0x26), *(_BYTE *)(a1 + 0x27));
+    GXColor4u8(*(uint8_t *)(a1 + 0x24), *(uint8_t *)(a1 + 0x25), *(uint8_t *)(a1 + 0x26), *(uint8_t *)(a1 + 0x27));
     v17 = (double)pSys->pad_type_B / 3.0;
     GXTexCoord2f32(0.0, v17);
     GXPosition3s16(xb, v8, 0);
-    GXColor4u8(*(_BYTE *)(a1 + 0x24), *(_BYTE *)(a1 + 0x25), *(_BYTE *)(a1 + 0x26), *(_BYTE *)(a1 + 0x27));
+    GXColor4u8(*(uint8_t *)(a1 + 0x24), *(uint8_t *)(a1 + 0x25), *(uint8_t *)(a1 + 0x26), *(uint8_t *)(a1 + 0x27));
     v18 = (double)pSys->pad_type_B / 3.0;
     zT = v18;
     v7 = 1.0;
@@ -1296,18 +1284,18 @@ void __usercall RenderUISprite(int a1@<edi>)
       *(float *)(a1 + 0x14) = 1.0;
     }
     GXPosition3s16(v2, v4, 0);
-    GXColor4u8(*(_BYTE *)(a1 + 0x24), *(_BYTE *)(a1 + 0x25), *(_BYTE *)(a1 + 0x26), *(_BYTE *)(a1 + 0x27));
+    GXColor4u8(*(uint8_t *)(a1 + 0x24), *(uint8_t *)(a1 + 0x25), *(uint8_t *)(a1 + 0x26), *(uint8_t *)(a1 + 0x27));
     GXTexCoord2f32(*(float *)(a1 + 0xC), *(float *)(a1 + 0x18));
     xa = v2 + x;
     GXPosition3s16(xa, v4, 0);
-    GXColor4u8(*(_BYTE *)(a1 + 0x24), *(_BYTE *)(a1 + 0x25), *(_BYTE *)(a1 + 0x26), *(_BYTE *)(a1 + 0x27));
+    GXColor4u8(*(uint8_t *)(a1 + 0x24), *(uint8_t *)(a1 + 0x25), *(uint8_t *)(a1 + 0x26), *(uint8_t *)(a1 + 0x27));
     GXTexCoord2f32(*(float *)(a1 + 0x14), *(float *)(a1 + 0x18));
     v6 = v11 + v4;
     GXPosition3s16(v2, v6, 0);
-    GXColor4u8(*(_BYTE *)(a1 + 0x24), *(_BYTE *)(a1 + 0x25), *(_BYTE *)(a1 + 0x26), *(_BYTE *)(a1 + 0x27));
+    GXColor4u8(*(uint8_t *)(a1 + 0x24), *(uint8_t *)(a1 + 0x25), *(uint8_t *)(a1 + 0x26), *(uint8_t *)(a1 + 0x27));
     GXTexCoord2f32(*(float *)(a1 + 0xC), *(float *)(a1 + 0x10));
     GXPosition3s16(xa, v6, 0);
-    GXColor4u8(*(_BYTE *)(a1 + 0x24), *(_BYTE *)(a1 + 0x25), *(_BYTE *)(a1 + 0x26), *(_BYTE *)(a1 + 0x27));
+    GXColor4u8(*(uint8_t *)(a1 + 0x24), *(uint8_t *)(a1 + 0x25), *(uint8_t *)(a1 + 0x26), *(uint8_t *)(a1 + 0x27));
     zT = *(float *)(a1 + 0x10);
     v7 = *(float *)(a1 + 0x14);
   }
@@ -1315,8 +1303,6 @@ void __usercall RenderUISprite(int a1@<edi>)
   GXTexCoord2f32(yT, zT);
   GXEnd(0x3D);
 }
-// E7D22C: using guessed type int dword_E7D22C[];
-// E7D230: using guessed type int dword_E7D230[106];
 
 //======================================================================
 // SetupFadeTransition
@@ -1324,12 +1310,12 @@ void __usercall RenderUISprite(int a1@<edi>)
 // 1.1.0 FO: 0x0057FD00 | RVA: 0x00580900 | VA: 0x00980900 | code: same
 // called by: OptionScreen::init, OptionScreen_HandleInput, UI_initRenderParam, back_to_top_menu, controllerMenu_createTexts_34E280, gamepad_menu, keyboard_remap_menu, mouse_menu (+1 more)
 //======================================================================
-int __cdecl SetupFadeTransition(int fadeObject, int fadeType, int duration, char startAlpha, char endAlpha)
+int SetupFadeTransition(int fadeObject, int fadeType, int duration, char startAlpha, char endAlpha)
 {
-  char finalStartAlpha; // dl
-  char finalEndAlpha; // al
-  int frameDuration; // esi
-  int result; // eax
+  char finalStartAlpha;
+  char finalEndAlpha;
+  int frameDuration;
+  int result;
 
   finalStartAlpha = startAlpha;
   finalEndAlpha = endAlpha;
@@ -1346,15 +1332,15 @@ int __cdecl SetupFadeTransition(int fadeObject, int fadeType, int duration, char
       finalEndAlpha = 0;
     }
   }
-  *(_BYTE *)(fadeObject + 0x3D) = finalEndAlpha;
-  *(_DWORD *)(fadeObject + 0x44) = duration;
-  *(_DWORD *)(fadeObject + 0x38) = fadeType;
-  frameDuration = *(unsigned __int8 *)(fadeObject + 0x44);
-  *(_BYTE *)(fadeObject + 0x27) = finalStartAlpha;
-  *(_BYTE *)(fadeObject + 0x3C) = finalStartAlpha;
-  result = (unsigned __int8)(finalEndAlpha - finalStartAlpha) / frameDuration;
-  *(_DWORD *)(fadeObject + 0x48) = 0;
-  *(_BYTE *)(fadeObject + 0x4C) = result;
+  *(uint8_t *)(fadeObject + 0x3D) = finalEndAlpha;
+  *(uint32_t *)(fadeObject + 0x44) = duration;
+  *(uint32_t *)(fadeObject + 0x38) = fadeType;
+  frameDuration = *(uint8_t *)(fadeObject + 0x44);
+  *(uint8_t *)(fadeObject + 0x27) = finalStartAlpha;
+  *(uint8_t *)(fadeObject + 0x3C) = finalStartAlpha;
+  result = (uint8_t)(finalEndAlpha - finalStartAlpha) / frameDuration;
+  *(uint32_t *)(fadeObject + 0x48) = 0;
+  *(uint8_t *)(fadeObject + 0x4C) = result;
   return result;
 }
 
@@ -1364,33 +1350,33 @@ int __cdecl SetupFadeTransition(int fadeObject, int fadeType, int duration, char
 // 1.1.0 FO: 0x0057FD70 | RVA: 0x00580970 | VA: 0x00980970 | code: same
 // called by: SetupOptionScreenUI, UI_initRenderParam, controllerMenu_createTexts_34E280, gamepad_menu, keyboard_remap_menu, mouse_menu, uses_UI_getRenderParam1_SetupFadeTransition_33EC70
 //======================================================================
-int __cdecl UpdateValueAnimation(int a1)
+int UpdateValueAnimation(int a1)
 {
-  int result; // eax
-  int animationType; // ecx
-  char targetValue; // cl
+  int result;
+  int animationType;
+  char targetValue;
 
   result = a1;
-  animationType = *(_DWORD *)(a1 + 0x38);
+  animationType = *(uint32_t *)(a1 + 0x38);
   if ( animationType )
   {
-    if ( ++*(_DWORD *)(a1 + 0x48) < *(_DWORD *)(a1 + 0x44) )
+    if ( ++*(uint32_t *)(a1 + 0x48) < *(uint32_t *)(a1 + 0x44) )
     {
       if ( animationType == 1 )
       {
-        *(_BYTE *)(a1 + 0x27) += *(_BYTE *)(a1 + 0x4C);
+        *(uint8_t *)(a1 + 0x27) += *(uint8_t *)(a1 + 0x4C);
       }
       else if ( animationType == 2 )
       {
-        *(_BYTE *)(a1 + 0x27) -= *(_BYTE *)(a1 + 0x4C);
+        *(uint8_t *)(a1 + 0x27) -= *(uint8_t *)(a1 + 0x4C);
       }
     }
     else
     {
-      targetValue = *(_BYTE *)(a1 + 0x3D);
-      *(_DWORD *)(a1 + 0x48) = 0;
-      *(_BYTE *)(a1 + 0x27) = targetValue;
-      *(_DWORD *)(a1 + 0x38) = 0;
+      targetValue = *(uint8_t *)(a1 + 0x3D);
+      *(uint32_t *)(a1 + 0x48) = 0;
+      *(uint8_t *)(a1 + 0x27) = targetValue;
+      *(uint32_t *)(a1 + 0x38) = 0;
     }
   }
   return result;
@@ -1403,9 +1389,9 @@ int __cdecl UpdateValueAnimation(int a1)
 // name: UNKNOWN
 // called by: nobody found
 //======================================================================
-int __cdecl sub_57F5F0(char a1, char a2, unsigned __int8 a3)
+int sub_57F5F0(char a1, char a2, uint8_t a3)
 {
-  return (unsigned __int8)(a2 - a1) / (int)a3;
+  return (uint8_t)(a2 - a1) / (int)a3;
 }
 
 //======================================================================
@@ -1415,30 +1401,30 @@ int __cdecl sub_57F5F0(char a1, char a2, unsigned __int8 a3)
 // name: UNKNOWN
 // called by: nobody found
 //======================================================================
-int __cdecl sub_57F610(int a1, int a2, int a3, int a4, int a5)
+int sub_57F610(int a1, int a2, int a3, int a4, int a5)
 {
-  int result; // eax
+  int result;
 
-  *(_BYTE *)(a1 + 0x3D) = a5;
-  *(_BYTE *)(a1 + 0x27) = a4;
-  *(_BYTE *)(a1 + 0x3C) = a4;
-  *(_DWORD *)(a1 + 0x44) = a3;
-  *(_DWORD *)(a1 + 0x38) = a2;
-  *(_BYTE *)(a1 + 0x24) = HIBYTE(a4);
-  *(_BYTE *)(a1 + 0x3E) = HIBYTE(a4);
-  *(_BYTE *)(a1 + 0x25) = BYTE2(a4);
-  *(_BYTE *)(a1 + 0x40) = BYTE2(a4);
-  *(_BYTE *)(a1 + 0x26) = BYTE1(a4);
-  *(_BYTE *)(a1 + 0x42) = BYTE1(a4);
-  *(_BYTE *)(a1 + 0x3F) = HIBYTE(a5);
-  *(_BYTE *)(a1 + 0x41) = BYTE2(a5);
-  *(_BYTE *)(a1 + 0x43) = BYTE1(a5);
-  *(_DWORD *)(a1 + 0x48) = 0;
-  *(_BYTE *)(a1 + 0x4C) = (unsigned __int8)(a5 - a4) / (__int16)(unsigned __int8)a3;
-  *(_BYTE *)(a1 + 0x4D) = (unsigned __int8)(HIBYTE(a5) - HIBYTE(a4)) / (__int16)(unsigned __int8)a3;
-  *(_BYTE *)(a1 + 0x4E) = (unsigned __int8)(BYTE2(a5) - BYTE2(a4)) / (__int16)(unsigned __int8)a3;
-  result = (unsigned __int8)(BYTE1(a5) - BYTE1(a4)) / (int)(unsigned __int8)a3;
-  *(_BYTE *)(a1 + 0x4F) = result;
+  *(uint8_t *)(a1 + 0x3D) = a5;
+  *(uint8_t *)(a1 + 0x27) = a4;
+  *(uint8_t *)(a1 + 0x3C) = a4;
+  *(uint32_t *)(a1 + 0x44) = a3;
+  *(uint32_t *)(a1 + 0x38) = a2;
+  *(uint8_t *)(a1 + 0x24) = HIBYTE(a4);
+  *(uint8_t *)(a1 + 0x3E) = HIBYTE(a4);
+  *(uint8_t *)(a1 + 0x25) = BYTE2(a4);
+  *(uint8_t *)(a1 + 0x40) = BYTE2(a4);
+  *(uint8_t *)(a1 + 0x26) = BYTE1(a4);
+  *(uint8_t *)(a1 + 0x42) = BYTE1(a4);
+  *(uint8_t *)(a1 + 0x3F) = HIBYTE(a5);
+  *(uint8_t *)(a1 + 0x41) = BYTE2(a5);
+  *(uint8_t *)(a1 + 0x43) = BYTE1(a5);
+  *(uint32_t *)(a1 + 0x48) = 0;
+  *(uint8_t *)(a1 + 0x4C) = (uint8_t)(a5 - a4) / (int16_t)(uint8_t)a3;
+  *(uint8_t *)(a1 + 0x4D) = (uint8_t)(HIBYTE(a5) - HIBYTE(a4)) / (int16_t)(uint8_t)a3;
+  *(uint8_t *)(a1 + 0x4E) = (uint8_t)(BYTE2(a5) - BYTE2(a4)) / (int16_t)(uint8_t)a3;
+  result = (uint8_t)(BYTE1(a5) - BYTE1(a4)) / (int)(uint8_t)a3;
+  *(uint8_t *)(a1 + 0x4F) = result;
   return result;
 }
 
@@ -1449,54 +1435,54 @@ int __cdecl sub_57F610(int a1, int a2, int a3, int a4, int a5)
 // name: UNKNOWN
 // called by: nobody found
 //======================================================================
-int __cdecl sub_57F710(int a1)
+int sub_57F710(int a1)
 {
-  int result; // eax
-  int v2; // ecx
-  char v3; // dl
-  char v4; // cl
-  char v5; // dl
-  char v6; // dl
-  char v7; // dl
-  char v8; // dl
-  char v9; // dl
+  int result;
+  int v2;
+  char v3;
+  char v4;
+  char v5;
+  char v6;
+  char v7;
+  char v8;
+  char v9;
 
   result = a1;
-  v2 = *(_DWORD *)(a1 + 0x38);
+  v2 = *(uint32_t *)(a1 + 0x38);
   if ( v2 )
   {
-    if ( ++*(_DWORD *)(a1 + 0x48) < *(_DWORD *)(a1 + 0x44) )
+    if ( ++*(uint32_t *)(a1 + 0x48) < *(uint32_t *)(a1 + 0x44) )
     {
       if ( v2 == 1 )
       {
-        v6 = *(_BYTE *)(a1 + 0x4D);
-        *(_BYTE *)(a1 + 0x27) += *(_BYTE *)(a1 + 0x4C);
-        *(_BYTE *)(a1 + 0x24) += v6;
-        v7 = *(_BYTE *)(a1 + 0x4F);
-        *(_BYTE *)(a1 + 0x25) += *(_BYTE *)(a1 + 0x4E);
-        *(_BYTE *)(a1 + 0x26) += v7;
+        v6 = *(uint8_t *)(a1 + 0x4D);
+        *(uint8_t *)(a1 + 0x27) += *(uint8_t *)(a1 + 0x4C);
+        *(uint8_t *)(a1 + 0x24) += v6;
+        v7 = *(uint8_t *)(a1 + 0x4F);
+        *(uint8_t *)(a1 + 0x25) += *(uint8_t *)(a1 + 0x4E);
+        *(uint8_t *)(a1 + 0x26) += v7;
       }
       else if ( v2 == 2 )
       {
-        v8 = *(_BYTE *)(a1 + 0x4D);
-        *(_BYTE *)(a1 + 0x27) -= *(_BYTE *)(a1 + 0x4C);
-        *(_BYTE *)(a1 + 0x24) -= v8;
-        v9 = *(_BYTE *)(a1 + 0x4F);
-        *(_BYTE *)(a1 + 0x25) -= *(_BYTE *)(a1 + 0x4E);
-        *(_BYTE *)(a1 + 0x26) -= v9;
+        v8 = *(uint8_t *)(a1 + 0x4D);
+        *(uint8_t *)(a1 + 0x27) -= *(uint8_t *)(a1 + 0x4C);
+        *(uint8_t *)(a1 + 0x24) -= v8;
+        v9 = *(uint8_t *)(a1 + 0x4F);
+        *(uint8_t *)(a1 + 0x25) -= *(uint8_t *)(a1 + 0x4E);
+        *(uint8_t *)(a1 + 0x26) -= v9;
       }
     }
     else
     {
-      v3 = *(_BYTE *)(a1 + 0x3F);
-      *(_BYTE *)(a1 + 0x27) = *(_BYTE *)(a1 + 0x3D);
-      v4 = *(_BYTE *)(a1 + 0x41);
-      *(_BYTE *)(a1 + 0x24) = v3;
-      v5 = *(_BYTE *)(a1 + 0x43);
-      *(_DWORD *)(a1 + 0x48) = 0;
-      *(_BYTE *)(a1 + 0x25) = v4;
-      *(_BYTE *)(a1 + 0x26) = v5;
-      *(_DWORD *)(a1 + 0x38) = 0;
+      v3 = *(uint8_t *)(a1 + 0x3F);
+      *(uint8_t *)(a1 + 0x27) = *(uint8_t *)(a1 + 0x3D);
+      v4 = *(uint8_t *)(a1 + 0x41);
+      *(uint8_t *)(a1 + 0x24) = v3;
+      v5 = *(uint8_t *)(a1 + 0x43);
+      *(uint32_t *)(a1 + 0x48) = 0;
+      *(uint8_t *)(a1 + 0x25) = v4;
+      *(uint8_t *)(a1 + 0x26) = v5;
+      *(uint32_t *)(a1 + 0x38) = 0;
     }
   }
   return result;
@@ -1508,11 +1494,10 @@ int __cdecl sub_57F710(int a1)
 // 1.1.0 FO: 0x0057FFA0 | RVA: 0x00580BA0 | VA: 0x00980BA0 | code: same
 // called by: KeyboardRemapHandler, OptionScreen_HandleInput, UI_initRenderParam, controllerMenu_createTexts_34E280, controller_menu, gamepad_menu, graphics_menu, keyboard_remap_menu (+4 more)
 //======================================================================
-float *__cdecl UI_getRenderParam1(int a1)
+float *UI_getRenderParam1(int a1)
 {
   return &UI_RenderParam1[0x14 * a1];
 }
-// E7CDA0: using guessed type float UI_RenderParam1[];
 
 //======================================================================
 // uses_GXSetBlendMode_GXSetCullMode_57F7E0
@@ -1523,7 +1508,7 @@ float *__cdecl UI_getRenderParam1(int a1)
 //======================================================================
 void callcnv_33 uses_GXSetBlendMode_GXSetCullMode_57F7E0(void *a1)
 {
-  float m[3][4]; // [esp+4h] [ebp-34h] BYREF
+  float m[3][4];
 
   GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
   GXSetCullMode((GXCullMode)0);
@@ -1545,37 +1530,37 @@ void callcnv_33 uses_GXSetBlendMode_GXSetCullMode_57F7E0(void *a1)
 //======================================================================
 int LoadLanguageOptions()
 {
-  char *GameFolder; // [esp-Ch] [ebp-110h]
-  const char *v2; // [esp-4h] [ebp-108h]
-  char Buffer[256]; // [esp+0h] [ebp-104h] BYREF
+  char *GameFolder;
+  const char *v2;
+  char Buffer[256];
 
   LoadLanguageOptions_helper_57EF10();
   memset(Buffer, 0, sizeof(Buffer));
   switch ( pSys->language_8 )
   {
-    case 0u:
+    case 0:
       v2 = "jpn_option.fix";
       goto LABEL_12;
-    case 1u:
-    case 2u:
+    case 1:
+    case 2:
       v2 = "eng_option.fix";
       goto LABEL_12;
-    case 3u:
+    case 3:
       v2 = "ger_option.fix";
       goto LABEL_12;
-    case 4u:
+    case 4:
       v2 = "fra_option.fix";
       goto LABEL_12;
-    case 5u:
+    case 5:
       v2 = "spa_option.fix";
       goto LABEL_12;
-    case 6u:
+    case 6:
       v2 = "cht_option.fix";
       goto LABEL_12;
-    case 7u:
+    case 7:
       v2 = "chs_option.fix";
       goto LABEL_12;
-    case 8u:
+    case 8:
       v2 = "ita_option.fix";
 LABEL_12:
       GameFolder = GetGameFolder();
@@ -1596,14 +1581,14 @@ LABEL_12:
 //======================================================================
 void CleanupObjectArray()
 {
-  void **pObjectPtr; // esi
+  void **pObjectPtr;
 
   pObjectPtr = (void **)&dword_E7D228;
   do
   {
     if ( *pObjectPtr )
     {
-      (*(void (__stdcall **)(void *))(*(_DWORD *)*pObjectPtr + 8))(*pObjectPtr);
+      (*(void (__stdcall **)(void *))(*(uint32_t *)*pObjectPtr + 8))(*pObjectPtr);
       *pObjectPtr = 0;
     }
     if ( pObjectPtr[8] )
@@ -1615,7 +1600,6 @@ void CleanupObjectArray()
   }
   while ( (int)pObjectPtr < (int)&flt_E7D3D8 );
 }
-// E7D3D8: using guessed type float flt_E7D3D8;
 
 //======================================================================
 // GetAudioState
@@ -1628,7 +1612,6 @@ int GetAudioState()
 {
   return dword_E7CB1C;
 }
-// E7CB1C: using guessed type int dword_E7CB1C;
 
 //======================================================================
 // Sound_Manager_580E40
@@ -1637,9 +1620,9 @@ int GetAudioState()
 // name: LIKELY (was unnamed in the original listing)
 // called by: OptionScreen_HandleInput
 //======================================================================
-int __cdecl Sound_Manager_580E40(int a1, char a2, char a3, char a4, char a5)
+int Sound_Manager_580E40(int a1, char a2, char a3, char a4, char a5)
 {
-  int result; // eax
+  int result;
 
   result = 0x50 * a1;
   byte_E7CDC4[result] = a2;
@@ -1667,10 +1650,6 @@ void __cdecl UI_SetRenderParams(int elementId, int offsetX, int offsetY, uint16_
   UI_RenderScaleY[v6] = scaleY;
   AddOtDirect(OT_TYPE_13, &UI_RenderParam1[0x14 * elementId], SetupUIRendering, a4, 0x1000u, 0.0, 0);
 }
-// E7CDA0: using guessed type float UI_RenderParam1[];
-// E7CDA4: using guessed type float UI_RenderParam2[];
-// E7CDC8: using guessed type float UI_RenderScaleX[];
-// E7CDCC: using guessed type float UI_RenderScaleY[];
 
 //======================================================================
 // LoadTextureFromFile
@@ -1778,7 +1757,6 @@ unsigned int __cdecl LoadTextureFromFile(const char *filename, int textureCount)
     return 0x80004005;
   }
 }
-// E7D1E0: using guessed type int dword_E7D1E0[12];
 
 //======================================================================
 // noxref_581100
@@ -1822,13 +1800,14 @@ char *__usercall noxref_581100@<eax>(char *result@<eax>, int a2@<ecx>)
 // FO: 0x0057F160 | RVA: 0x0057FD60 | VA: 0x0097FD60 | address: VERIFIED
 // 1.1.0 FO: 0x00580570 | RVA: 0x00581170 | VA: 0x00981170 | code: same
 // called by: nobody found
+// call: char *__usercall noxref_581170@<eax>(char *result@<eax>, int a2@<ecx>)
 //======================================================================
-char *__usercall noxref_581170@<eax>(char *result@<eax>, int a2@<ecx>)
+char *noxref_581170(char *result, int a2)
 {
-  char *v2; // edi
-  int v3; // esi
+  char *result2;
+  int v3;
 
-  v2 = result;
+  result2 = result;
   if ( (int)result > 0 )
   {
     v3 = a2 + 0x25;
@@ -1836,19 +1815,18 @@ char *__usercall noxref_581170@<eax>(char *result@<eax>, int a2@<ecx>)
     {
       result = (char *)memset((void *)(v3 - 0x25), 0, 0x50u);
       *(float *)(v3 + 7) = 1.0;
-      *(_WORD *)v3 = 0;
+      *(uint16_t *)v3 = 0;
       *(float *)(v3 + 3) = 1.0;
-      *(_BYTE *)(v3 - 1) = 0;
-      *(_BYTE *)(v3 + 2) = 0xFF;
-      *(_DWORD *)(v3 + 0xF) = dword_E7CAF8;
+      *(uint8_t *)(v3 - 1) = 0;
+      *(uint8_t *)(v3 + 2) = 0xFF;
+      *(uint32_t *)(v3 + 0xF) = dword_E7CAF8;
       v3 += 0x50;
-      --v2;
+      --result2;
     }
-    while ( v2 );
+    while ( result2 );
   }
   return result;
 }
-// E7CAF8: using guessed type _DWORD dword_E7CAF8[9];
 
 //======================================================================
 // RenderTexturedQuad
@@ -1921,9 +1899,9 @@ void __usercall RenderTexturedQuad(int spriteData@<edi>)
 // name: GUESS (was unnamed in the original listing)
 // address taken by: AddOrderTableEntry
 //======================================================================
-void __cdecl uses_GXSetBlendMode_GXSetCullMode_580080(void *a1)
+void uses_GXSetBlendMode_GXSetCullMode_580080(void *a1)
 {
-  float m[3][4]; // [esp+4h] [ebp-34h] BYREF
+  float m[3][4];
 
   GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
   GXSetCullMode((GXCullMode)0);
@@ -1945,12 +1923,12 @@ void __cdecl uses_GXSetBlendMode_GXSetCullMode_580080(void *a1)
 //======================================================================
 int LoadLanguageAdjustTextures()
 {
-  LPDIRECT3DTEXTURE9 *v0; // edi
-  char *v1; // esi
-  char *GameFolder; // [esp+0h] [ebp-114h]
-  const char *v4; // [esp+8h] [ebp-10Ch]
-  int v5; // [esp+Ch] [ebp-108h]
-  char Buffer[256]; // [esp+10h] [ebp-104h] BYREF
+  LPDIRECT3DTEXTURE9 *v0;
+  char *v1;
+  char *GameFolder;
+  const char *v4;
+  int v5;
+  char Buffer[256];
 
   v0 = &dword_E7CA20;
   v1 = (char *)&unk_E7CBE7;
@@ -1959,12 +1937,12 @@ int LoadLanguageAdjustTextures()
   {
     memset(v1 + 0xFFFFFFD9, 0, 0x50u);
     *(float *)(v1 + 5) = 1.0;
-    *(_DWORD *)(v1 + 0xD) = v0;
+    *(uint32_t *)(v1 + 0xD) = v0;
     *(float *)(v1 + 1) = 1.0;
     *v1 = 0xFF;
-    v1[0xFFFFFFFF] = 0xFF;
-    v1[0xFFFFFFFE] = 0xFF;
-    v1[0xFFFFFFFD] = 0xFF;
+    v1[-1] = 0xFF;
+    v1[-2] = 0xFF;
+    v1[-3] = 0xFF;
     v0 += 9;
     v1 += 0x50;
     --v5;
@@ -1973,25 +1951,25 @@ int LoadLanguageAdjustTextures()
   memset(Buffer, 0, sizeof(Buffer));
   switch ( pSys->language_8 )
   {
-    case 0u:
-    case 6u:
-    case 7u:
+    case 0:
+    case 6:
+    case 7:
       v4 = "jpn_adjust.fix";
       goto LABEL_12;
-    case 1u:
-    case 2u:
+    case 1:
+    case 2:
       v4 = "eng_adjust.fix";
       goto LABEL_12;
-    case 3u:
+    case 3:
       v4 = "ger_adjust.fix";
       goto LABEL_12;
-    case 4u:
+    case 4:
       v4 = "fra_adjust.fix";
       goto LABEL_12;
-    case 5u:
+    case 5:
       v4 = "spa_adjust.fix";
       goto LABEL_12;
-    case 8u:
+    case 8:
       v4 = "ita_adjust.fix";
 LABEL_12:
       GameFolder = GetGameFolder();
@@ -2012,26 +1990,25 @@ LABEL_12:
 //======================================================================
 void cleanupObjectArray36()
 {
-  char *pCurrentObj; // esi
+  char *pCurrentObj;
 
   pCurrentObj = (char *)&dword_E7CA20;
   do
   {
-    if ( *(_DWORD *)pCurrentObj )
+    if ( *(uint32_t *)pCurrentObj )
     {
-      (*(void (__stdcall **)(_DWORD))(**(_DWORD **)pCurrentObj + 8))(*(_DWORD *)pCurrentObj);
-      *(_DWORD *)pCurrentObj = 0;
+      (*(void (__stdcall **)(uint32_t))(**(uint32_t **)pCurrentObj + 8))(*(uint32_t *)pCurrentObj);
+      *(uint32_t *)pCurrentObj = 0;
     }
-    if ( *((_DWORD *)pCurrentObj + 8) )
+    if ( *((uint32_t *)pCurrentObj + 8) )
     {
       LFS_memFree(*((void **)pCurrentObj + 8));
-      *((_DWORD *)pCurrentObj + 8) = 0;
+      *((uint32_t *)pCurrentObj + 8) = 0;
     }
     pCurrentObj += 36;                          // 每个对象36字节，遍历清理
   }
   while ( (int)pCurrentObj < (int)dword_E7CAF8 );
 }
-// E7CAF8: using guessed type _DWORD dword_E7CAF8[9];
 
 //======================================================================
 // AddOrderTableEntry
@@ -2039,7 +2016,7 @@ void cleanupObjectArray36()
 // 1.1.0 FO: 0x00580B20 | RVA: 0x00581720 | VA: 0x00981720 | code: same
 // called by: SetupOptionScreenUI
 //======================================================================
-void __cdecl AddOrderTableEntry(int entryIndex, uint16_t depth)
+void AddOrderTableEntry(int entryIndex, uint16_t depth)
 {
   AddOtDirect(OT_TYPE_13, (char *)&unk_E7CBC0 + 0x50 * entryIndex, uses_GXSetBlendMode_GXSetCullMode_580080, depth, 0x1000u, 0.0, 0);
 }
@@ -2051,7 +2028,7 @@ void __cdecl AddOrderTableEntry(int entryIndex, uint16_t depth)
 // name: LIKELY (was unnamed in the original listing)
 // called by: OptionScreen::init, SetupOptionScreenUI, back_to_top_menu
 //======================================================================
-char *__cdecl GetUIElementByIndex(int a1)
+char *GetUIElementByIndex(int a1)
 {
   return (char *)&unk_E7CBC0 + 0x50 * a1;
 }
@@ -2062,21 +2039,21 @@ char *__cdecl GetUIElementByIndex(int a1)
 // 1.1.0 FO: 0x00580B90 | RVA: 0x00581790 | VA: 0x00981790 | code: changed
 // called by: LoadJapaneseUITextures, Sound_System_580100
 //======================================================================
-unsigned int __cdecl PTC_LoadImageVer3(const char *a1)
+uint32_t PTC_LoadImageVer3(const char *a1)
 {
-  void *v1; // esi
-  DVDFileInfo fileInfo; // [esp+8h] [ebp-44h] BYREF
+  void *hapAllocMemRet;
+  DVDFileInfo fileInfo;
 
   LFS_OpenFile(a1, &fileInfo);
-  v1 = Hap_AllocMem(fileInfo.length_34, "src\\Hap\\XBOX360\\nyOption\\nhoption.cpp", 0x512);
-  if ( v1 )
+  hapAllocMemRet = Hap_AllocMem(fileInfo.length_34, "src\\Hap\\XBOX360\\nyOption\\nhoption.cpp", 0x512);
+  if ( hapAllocMemRet )
   {
     OSReport("PTC_LoadImageVer3()  [%s]\n", a1);
-    if ( LFS_ReadFile(&fileInfo, v1) )
+    if ( LFS_ReadFile(&fileInfo, hapAllocMemRet) )
     {
       DVDClose(&fileInfo);
-      D3D_createTextureFromMemory_57EC70((LPDIRECT3DTEXTURE9 *)dword_E7CAF8, dword_E7CAF8, v1, fileInfo.length_34);
-      Hap_FreeMem(v1);
+      D3D_createTextureFromMemory_57EC70((LPDIRECT3DTEXTURE9 *)dword_E7CAF8, dword_E7CAF8, hapAllocMemRet, fileInfo.length_34);
+      Hap_FreeMem(hapAllocMemRet);
       return 0;
     }
     else
@@ -2095,7 +2072,6 @@ unsigned int __cdecl PTC_LoadImageVer3(const char *a1)
     return 0x80004005;
   }
 }
-// E7CAF8: using guessed type _DWORD dword_E7CAF8[9];
 
 //======================================================================
 // LoadJapaneseUITextures
@@ -2105,10 +2081,10 @@ unsigned int __cdecl PTC_LoadImageVer3(const char *a1)
 //======================================================================
 void *LoadJapaneseUITextures()
 {
-  char *GameFolder; // eax
-  char *v1; // esi
-  void *result; // eax
-  char Buffer[256]; // [esp+8h] [ebp-104h] BYREF
+  char *GameFolder;
+  char *v1;
+  void *result;
+  char Buffer[256];
 
   memset(Buffer, 0, sizeof(Buffer));
   GameFolder = GetGameFolder();
@@ -2119,17 +2095,16 @@ void *LoadJapaneseUITextures()
   {
     result = memset(v1 - 38, 0, 0x50u);
     *(float *)(v1 + 6) = 1.0;
-    *(_WORD *)(v1 + 0xFFFFFFFF) = 0;
+    *(uint16_t *)(v1 + 0xFFFFFFFF) = 0;
     *(float *)(v1 + 2) = 1.0;
-    v1[0xFFFFFFFE] = 0;
+    v1[-2] = 0;
     v1[1] = 0xFF;
-    *(_DWORD *)(v1 + 0xE) = dword_E7CAF8;
+    *(uint32_t *)(v1 + 0xE) = dword_E7CAF8;
     v1 += 0x50;
   }
   while ( (int)v1 < (int)&unk_E7CBE6 );
   return result;
 }
-// E7CAF8: using guessed type _DWORD dword_E7CAF8[9];
 
 //======================================================================
 // uses_C_MTXOrtho_GXSetProjection_580590
@@ -2137,29 +2112,30 @@ void *LoadJapaneseUITextures()
 // 1.1.0 FO: 0x00580D70 | RVA: 0x00581970 | VA: 0x00981970 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: uses_GXSetBlendMode_GXSetCullMode_580960
+// call: void __usercall uses_C_MTXOrtho_GXSetProjection_580590(int a1@<esi>)
 //======================================================================
-void __usercall uses_C_MTXOrtho_GXSetProjection_580590(int a1@<esi>)
+void uses_C_MTXOrtho_GXSetProjection_580590(int a1)
 {
-  int v1; // edi
-  double v2; // st7
-  s16 v3; // bx
-  double v4; // st6
-  float b; // [esp+4h] [ebp-F0h]
-  float l; // [esp+8h] [ebp-ECh]
-  float t; // [esp+20h] [ebp-D4h]
-  s16 v8; // [esp+24h] [ebp-D0h]
-  float y; // [esp+28h] [ebp-CCh]
-  Point3d target; // [esp+2Ch] [ebp-C8h] BYREF
-  Point3d camPos; // [esp+38h] [ebp-BCh] BYREF
-  Vec camUp; // [esp+44h] [ebp-B0h] BYREF
-  float v13[4][4]; // [esp+50h] [ebp-A4h] BYREF
-  float ab[3][4]; // [esp+90h] [ebp-64h] BYREF
-  float m[3][4]; // [esp+C0h] [ebp-34h] BYREF
+  int v1;
+  double v2;
+  s16 v3;
+  double v4;
+  float b;
+  float l;
+  float t;
+  s16 v8;
+  float y;
+  Point3d target;
+  Point3d camPos;
+  Vec camUp;
+  float mtx2[4][4];
+  float ab[3][4];
+  float m[3][4];
 
   camUp.x = 0.0;
   camUp.y = 1.0;
   camUp.z = 0.0;
-  v1 = *(_DWORD *)(a1 + 0x34);
+  v1 = *(uint32_t *)(a1 + 0x34);
   camPos.x = 0.0;
   camPos.y = 0.0;
   camPos.z = 400.0;
@@ -2170,33 +2146,33 @@ void __usercall uses_C_MTXOrtho_GXSetProjection_580590(int a1@<esi>)
   y = 0.5 * (double)Rmode.viWidth;
   l = -y;
   b = -t;
-  C_MTXOrtho(v13, t, b, l, y, 400.0, 3000.0);
-  GXSetProjection(v13, (GXProjectionType)1);
+  C_MTXOrtho(mtx2, t, b, l, y, 400.0, 3000.0);
+  GXSetProjection(mtx2, (GXProjectionType)1);
   C_MTXLookAt(flt_E7D160, &camPos, &camUp, &target);
-  v2 = (double)*(unsigned int *)(v1 + 4) * 0.5;
+  v2 = (double)*(uint32_t *)(v1 + 4) * 0.5;
   v3 = (int)(v2 * -0.5 + *(float *)a1);
-  v4 = (double)*(unsigned int *)(v1 + 8) * 0.4900000095367432;
+  v4 = (double)*(uint32_t *)(v1 + 8) * 0.4900000095367432;
   LOWORD(y) = (int)(-0.5 * v4 + *(float *)(a1 + 4));
   PSMTXTrans(m, 0.0, 0.0, 0.0);
   PSMTXScale(m, *(float *)(a1 + 0x28), *(float *)(a1 + 0x2C), 1.0);
   PSMTXConcat(flt_E7D160, m, ab);
   GXLoadPosMtxImm(ab, 0);
   GXSetCurrentMtx(0);
-  GXEnqueueTexture_xref(*(_DWORD *)v1);
+  GXEnqueueTexture_xref(*(uint32_t *)v1);
   GXBegin(GX_QUADS, GX_VTXFMT0, 4u);
   GXPosition3s16(v3, SLOWORD(y), 0);
-  GXColor4u8(*(_BYTE *)(a1 + 0x24), *(_BYTE *)(a1 + 0x25), *(_BYTE *)(a1 + 0x26), *(_BYTE *)(a1 + 0x27));
+  GXColor4u8(*(uint8_t *)(a1 + 0x24), *(uint8_t *)(a1 + 0x25), *(uint8_t *)(a1 + 0x26), *(uint8_t *)(a1 + 0x27));
   GXTexCoord2f32(0.0, 1.0);
   LOWORD(v1) = v3 + (int)v2;
   GXPosition3s16(v1, SLOWORD(y), 0);
-  GXColor4u8(*(_BYTE *)(a1 + 0x24), *(_BYTE *)(a1 + 0x25), *(_BYTE *)(a1 + 0x26), *(_BYTE *)(a1 + 0x27));
+  GXColor4u8(*(uint8_t *)(a1 + 0x24), *(uint8_t *)(a1 + 0x25), *(uint8_t *)(a1 + 0x26), *(uint8_t *)(a1 + 0x27));
   GXTexCoord2f32(1.0, 1.0);
   v8 = (int)v4 + LOWORD(y);
   GXPosition3s16(v3, v8, 0);
-  GXColor4u8(*(_BYTE *)(a1 + 0x24), *(_BYTE *)(a1 + 0x25), *(_BYTE *)(a1 + 0x26), *(_BYTE *)(a1 + 0x27));
+  GXColor4u8(*(uint8_t *)(a1 + 0x24), *(uint8_t *)(a1 + 0x25), *(uint8_t *)(a1 + 0x26), *(uint8_t *)(a1 + 0x27));
   GXTexCoord2f32(0.0, 0.0);
   GXPosition3s16(v1, v8, 0);
-  GXColor4u8(*(_BYTE *)(a1 + 0x24), *(_BYTE *)(a1 + 0x25), *(_BYTE *)(a1 + 0x26), *(_BYTE *)(a1 + 0x27));
+  GXColor4u8(*(uint8_t *)(a1 + 0x24), *(uint8_t *)(a1 + 0x25), *(uint8_t *)(a1 + 0x26), *(uint8_t *)(a1 + 0x27));
   GXTexCoord2f32(1.0, 0.0);
   GXEnd(0x3D);
 }
@@ -2208,9 +2184,9 @@ void __usercall uses_C_MTXOrtho_GXSetProjection_580590(int a1@<esi>)
 // name: GUESS (was unnamed in the original listing)
 // address taken by: UI_drawTwoPanels_580A10
 //======================================================================
-void __cdecl uses_GXSetBlendMode_GXSetCullMode_580960(void *a1)
+void uses_GXSetBlendMode_GXSetCullMode_580960(void *a1)
 {
-  float m[3][4]; // [esp+4h] [ebp-34h] BYREF
+  float m[3][4];
 
   GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
   GXSetCullMode((GXCullMode)0);
@@ -2242,12 +2218,6 @@ void UI_drawTwoPanels_580A10()
   AddOtDirect(OT_TYPE_13, &flt_E7CB20, uses_GXSetBlendMode_GXSetCullMode_580960, 0, 0x1000u, 0.0, 0);
   AddOtDirect(OT_TYPE_13, &flt_E7CB70, uses_GXSetBlendMode_GXSetCullMode_580960, 0, 0x1000u, 0.0, 0);
 }
-// E7CB20: using guessed type float flt_E7CB20;
-// E7CB24: using guessed type float flt_E7CB24;
-// E7CB48: using guessed type float flt_E7CB48;
-// E7CB70: using guessed type float flt_E7CB70;
-// E7CB74: using guessed type float flt_E7CB74;
-// E7CB98: using guessed type float flt_E7CB98;
 
 //======================================================================
 // MovDemoSet
@@ -2255,12 +2225,11 @@ void UI_drawTwoPanels_580A10()
 // 1.1.0 FO: 0x005812B0 | RVA: 0x00581EB0 | VA: 0x00981EB0 | code: same
 // called by: MovieBrowser::quit, MovieBrowserExec, R121Event, R122EventS40, R129EventS00_mb, R12aEventS20_mb, R12bEventS00_mb, R12cEventS10_mb (+67 more)
 //======================================================================
-int __cdecl MovDemoSet(int a1)
+int MovDemoSet(int a1)
 {
   g_MovDemoActive = a1;
   return a1;
 }
-// E7D5D0: using guessed type int g_MovDemoActive;
 
 //======================================================================
 // MovDemoGet
@@ -2272,7 +2241,6 @@ int MovDemoGet()
 {
   return g_MovDemoActive;
 }
-// E7D5D0: using guessed type int g_MovDemoActive;
 
 //======================================================================
 // MovDemoRoomSet
@@ -2280,12 +2248,11 @@ int MovDemoGet()
 // 1.1.0 FO: 0x005812D0 | RVA: 0x00581ED0 | VA: 0x00981ED0 | code: same
 // called by: MovieBrowserExec, R121Event
 //======================================================================
-__int16 __cdecl MovDemoRoomSet(__int16 a1)
+int16_t MovDemoRoomSet(int16_t a1)
 {
   g_MovDemoRoom = a1;
   return a1;
 }
-// E7D5D4: using guessed type __int16 g_MovDemoRoom;
 
 //======================================================================
 // MovDemoRoomGet
@@ -2293,11 +2260,10 @@ __int16 __cdecl MovDemoRoomSet(__int16 a1)
 // 1.1.0 FO: 0x005812F0 | RVA: 0x00581EF0 | VA: 0x00981EF0 | code: same
 // called by: ScenarioRoomInit, cRoomData::execInitFunc, cRoomData::execMainFunc, readEmList
 //======================================================================
-__int16 MovDemoRoomGet()
+int16_t MovDemoRoomGet()
 {
   return g_MovDemoRoom;
 }
-// E7D5D4: using guessed type __int16 g_MovDemoRoom;
 
 //======================================================================
 // MovDemoCancelSet
@@ -2305,12 +2271,11 @@ __int16 MovDemoRoomGet()
 // 1.1.0 FO: 0x00581300 | RVA: 0x00581F00 | VA: 0x00981F00 | code: same
 // called by: Event::RunEvtCancel
 //======================================================================
-int __cdecl MovDemoCancelSet(int a1)
+int MovDemoCancelSet(int a1)
 {
   g_MovDemoCancel = a1;
   return a1;
 }
-// E7D5D8: using guessed type int g_MovDemoCancel;
 
 //======================================================================
 // MovDemoCancelGet
@@ -2322,7 +2287,6 @@ int MovDemoCancelGet()
 {
   return g_MovDemoCancel;
 }
-// E7D5D8: using guessed type int g_MovDemoCancel;
 
 //======================================================================
 // R121Event
@@ -2332,18 +2296,18 @@ int MovDemoCancelGet()
 //======================================================================
 void R121Event()
 {
-  GLOBAL_WK *v0; // eax
-  Vec v1; // [esp+Ch] [ebp-34h] BYREF
-  Vec v2; // [esp+18h] [ebp-28h] BYREF
-  Vec pos; // [esp+24h] [ebp-1Ch] BYREF
-  Vec ang; // [esp+30h] [ebp-10h] BYREF
+  GLOBAL_WK *game;
+  Vec vec2;
+  Vec vec3;
+  Vec pos;
+  Vec ang;
 
-  v2.x = 0.0;
-  v2.y = 0.0;
-  v2.z = 0.0;
-  v1.x = 0.0;
-  v1.y = 0.0;
-  v1.z = 0.0;
+  vec3.x = 0.0;
+  vec3.y = 0.0;
+  vec3.z = 0.0;
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
   SceEventStart(0);
   SceSleep(1u);
   SceEventEnd(0);
@@ -2353,18 +2317,18 @@ void R121Event()
   SceSleep(1u);
   dword_CED694 = 1;
   EventMgr::EvtReadExec(&EvtMgr, "event/evd/r120s00.evd", 0, 0);
-  v0 = pG;
+  game = pG;
   dword_CED694 = 0;
   if ( (pG->Flags_SCENARIO_1_52D0[0] & SCF_R120_EVENT_CANCEL) == 0 )
   {
     EventMgr::EvtReadExec(&EvtMgr, "event/evd/r120s01.evd", 0, 0);
-    v0 = pG;
+    game = pG;
   }
-  v0->Flags_SYSTEM_0_54 |= SYS_SCREEN_STOP;
+  game->Flags_SYSTEM_0_54 |= SYS_SCREEN_STOP;
   if ( (pG->Flags_SCENARIO_1_52D0[0] & SCF_R120_EVENT_CANCEL) != 0 )
   {
     MovDemoSet(0);
-    SceAtExecRoomJump(0x51Fu, &v2, &v1, 0, 2);
+    SceAtExecRoomJump(0x51Fu, &vec3, &vec2, 0, 2);
   }
   else
   {
@@ -2380,48 +2344,48 @@ void R121Event()
     SceAtExecRoomJump(0x100u, &pos, &ang, 0, 2);
   }
 }
-// CED694: using guessed type int dword_CED694;
 
 //======================================================================
 // R121_EventCarInit_mb
 // FO: 0x005800D0 | RVA: 0x00580CD0 | VA: 0x00980CD0 | address: VERIFIED
 // 1.1.0 FO: 0x005814F0 | RVA: 0x005820F0 | VA: 0x009820F0 | code: same
 // called by: Evt_R100S40_Func_R121, Evt_R120S00_Func_R121, Evt_R120S01_Func_R121
+// call: void __usercall R121_EventCarInit_mb(Event *a1@<esi>)
 //======================================================================
-void __usercall R121_EventCarInit_mb(Event *a1@<esi>)
+void R121_EventCarInit_mb(Event *event)
 {
-  uint32_t v1; // ecx
-  cParts *PartsPtr; // eax
-  cParts *v3; // eax
-  cParts *v4; // eax
-  cParts *v5; // eax
-  cParts *v6; // eax
-  cParts *v7; // eax
-  cParts *v8; // eax
-  uint32_t pAddr; // [esp+0h] [ebp-4h] BYREF
+  uint32_t v1;
+  cParts *PartsPtr;
+  cParts *part;
+  cParts *part2;
+  cParts *part3;
+  cParts *part4;
+  cParts *part5;
+  cParts *part6;
+  uint32_t pAddr;
 
   pAddr = v1;
-  if ( Event::GetMod(a1, &pAddr, "pl0000", 0, 0) )
+  if ( Event::GetMod(event, &pAddr, "pl0000", 0, 0) )
   {
-    *(_DWORD *)(pAddr + 4) |= 0x100000u;
-    *(_BYTE *)(pAddr + 0x12F) = 1;
+    *(uint32_t *)(pAddr + 4) |= 0x100000u;
+    *(uint8_t *)(pAddr + 0x12F) = 1;
   }
-  if ( Event::GetMod(a1, &pAddr, "pl0700", 0, 0) )
+  if ( Event::GetMod(event, &pAddr, "pl0700", 0, 0) )
   {
-    *(_DWORD *)(pAddr + 4) |= 0x10u;
-    *(_DWORD *)(pAddr + 4) |= 0x4000000u;
-    *(_DWORD *)(pAddr + 4) |= 0x1000000u;
+    *(uint32_t *)(pAddr + 4) |= 0x10u;
+    *(uint32_t *)(pAddr + 4) |= 0x4000000u;
+    *(uint32_t *)(pAddr + 4) |= 0x1000000u;
   }
-  if ( Event::GetMod(a1, &pAddr, "pl0700a", 0, 0) )
+  if ( Event::GetMod(event, &pAddr, "pl0700a", 0, 0) )
   {
-    *(_DWORD *)(pAddr + 4) |= 0x10u;
-    *(_DWORD *)(pAddr + 4) |= 0x4000000u;
-    *(_DWORD *)(pAddr + 4) |= 0x1000000u;
+    *(uint32_t *)(pAddr + 4) |= 0x10u;
+    *(uint32_t *)(pAddr + 4) |= 0x4000000u;
+    *(uint32_t *)(pAddr + 4) |= 0x1000000u;
   }
-  if ( Event::GetMod(a1, &pAddr, "obm1a00", 0, 0) )
+  if ( Event::GetMod(event, &pAddr, "obm1a00", 0, 0) )
   {
-    *(_DWORD *)(pAddr + 4) |= 0x10u;
-    *(_BYTE *)(pAddr + 0x12F) = 4;
+    *(uint32_t *)(pAddr + 4) |= 0x10u;
+    *(uint8_t *)(pAddr + 0x12F) = 4;
     PartsPtr = cModel::getPartsPtr((cModel *)pAddr, 0x12);
     if ( PartsPtr )
     {
@@ -2429,84 +2393,84 @@ void __usercall R121_EventCarInit_mb(Event *a1@<esi>)
       PartsPtr->scale_AC.y = 0.0;
       PartsPtr->scale_AC.z = 0.0;
     }
-    v3 = cModel::getPartsPtr((cModel *)pAddr, 0x13);
-    if ( v3 )
+    part = cModel::getPartsPtr((cModel *)pAddr, 0x13);
+    if ( part )
     {
-      v3->scale_AC.x = 0.0;
-      v3->scale_AC.y = 0.0;
-      v3->scale_AC.z = 0.0;
+      part->scale_AC.x = 0.0;
+      part->scale_AC.y = 0.0;
+      part->scale_AC.z = 0.0;
     }
-    v4 = cModel::getPartsPtr((cModel *)pAddr, 0x14);
-    if ( v4 )
+    part2 = cModel::getPartsPtr((cModel *)pAddr, 0x14);
+    if ( part2 )
     {
-      v4->scale_AC.x = 0.0;
-      v4->scale_AC.y = 0.0;
-      v4->scale_AC.z = 0.0;
+      part2->scale_AC.x = 0.0;
+      part2->scale_AC.y = 0.0;
+      part2->scale_AC.z = 0.0;
     }
-    v5 = cModel::getPartsPtr((cModel *)pAddr, 0x15);
-    if ( v5 )
+    part3 = cModel::getPartsPtr((cModel *)pAddr, 0x15);
+    if ( part3 )
     {
-      v5->scale_AC.x = 0.0;
-      v5->scale_AC.y = 0.0;
-      v5->scale_AC.z = 0.0;
+      part3->scale_AC.x = 0.0;
+      part3->scale_AC.y = 0.0;
+      part3->scale_AC.z = 0.0;
     }
-    v6 = cModel::getPartsPtr((cModel *)pAddr, 0x16);
-    if ( v6 )
+    part4 = cModel::getPartsPtr((cModel *)pAddr, 0x16);
+    if ( part4 )
     {
-      v6->scale_AC.x = 0.0;
-      v6->scale_AC.y = 0.0;
-      v6->scale_AC.z = 0.0;
+      part4->scale_AC.x = 0.0;
+      part4->scale_AC.y = 0.0;
+      part4->scale_AC.z = 0.0;
     }
-    v7 = cModel::getPartsPtr((cModel *)pAddr, 0x17);
-    if ( v7 )
+    part5 = cModel::getPartsPtr((cModel *)pAddr, 0x17);
+    if ( part5 )
     {
-      v7->scale_AC.x = 0.0;
-      v7->scale_AC.y = 0.0;
-      v7->scale_AC.z = 0.0;
+      part5->scale_AC.x = 0.0;
+      part5->scale_AC.y = 0.0;
+      part5->scale_AC.z = 0.0;
     }
-    v8 = cModel::getPartsPtr((cModel *)pAddr, 0xF);
-    if ( v8 )
+    part6 = cModel::getPartsPtr((cModel *)pAddr, 0xF);
+    if ( part6 )
     {
-      v8->scale_AC.x = 0.0;
-      v8->scale_AC.y = 0.0;
-      v8->scale_AC.z = 0.0;
+      part6->scale_AC.x = 0.0;
+      part6->scale_AC.y = 0.0;
+      part6->scale_AC.z = 0.0;
     }
   }
-  if ( Event::GetMod(a1, &pAddr, "obm3000a", 0, 0) )
+  if ( Event::GetMod(event, &pAddr, "obm3000a", 0, 0) )
   {
-    *(_BYTE *)(pAddr + 0x12F) = 1;
-    *(_BYTE *)(pAddr + 0x12C) = 1;
-    *(_BYTE *)(pAddr + 0x1B4) = 2;
+    *(uint8_t *)(pAddr + 0x12F) = 1;
+    *(uint8_t *)(pAddr + 0x12C) = 1;
+    *(uint8_t *)(pAddr + 0x1B4) = 2;
   }
-  if ( Event::GetMod(a1, &pAddr, "obm3000b", 0, 0) )
+  if ( Event::GetMod(event, &pAddr, "obm3000b", 0, 0) )
   {
-    *(_BYTE *)(pAddr + 0x12F) = 1;
-    *(_BYTE *)(pAddr + 0x12C) = 1;
-    *(_BYTE *)(pAddr + 0x1B4) = 2;
+    *(uint8_t *)(pAddr + 0x12F) = 1;
+    *(uint8_t *)(pAddr + 0x12C) = 1;
+    *(uint8_t *)(pAddr + 0x1B4) = 2;
   }
-  if ( Event::GetMod(a1, &pAddr, "obm3000c", 0, 0) )
+  if ( Event::GetMod(event, &pAddr, "obm3000c", 0, 0) )
   {
-    *(_BYTE *)(pAddr + 0x12F) = 1;
-    *(_BYTE *)(pAddr + 0x12C) = 1;
-    *(_BYTE *)(pAddr + 0x1B4) = 2;
+    *(uint8_t *)(pAddr + 0x12F) = 1;
+    *(uint8_t *)(pAddr + 0x12C) = 1;
+    *(uint8_t *)(pAddr + 0x1B4) = 2;
   }
-  if ( Event::GetMod(a1, &pAddr, "obm3000d", 0, 0) )
+  if ( Event::GetMod(event, &pAddr, "obm3000d", 0, 0) )
   {
-    *(_BYTE *)(pAddr + 0x12F) = 1;
-    *(_BYTE *)(pAddr + 0x12C) = 1;
-    *(_BYTE *)(pAddr + 0x1B4) = 2;
+    *(uint8_t *)(pAddr + 0x12F) = 1;
+    *(uint8_t *)(pAddr + 0x12C) = 1;
+    *(uint8_t *)(pAddr + 0x1B4) = 2;
   }
-  if ( Event::GetMod(a1, &pAddr, "obm3000e", 0, 0) )
+  if ( Event::GetMod(event, &pAddr, "obm3000e", 0, 0) )
   {
-    *(_BYTE *)(pAddr + 0x12F) = 1;
-    *(_BYTE *)(pAddr + 0x12C) = 1;
-    *(_BYTE *)(pAddr + 0x1B4) = 2;
+    *(uint8_t *)(pAddr + 0x12F) = 1;
+    *(uint8_t *)(pAddr + 0x12C) = 1;
+    *(uint8_t *)(pAddr + 0x1B4) = 2;
   }
-  if ( Event::GetMod(a1, &pAddr, "obm3000f", 0, 0) )
+  if ( Event::GetMod(event, &pAddr, "obm3000f", 0, 0) )
   {
-    *(_BYTE *)(pAddr + 0x12F) = 1;
-    *(_BYTE *)(pAddr + 0x12C) = 1;
-    *(_BYTE *)(pAddr + 0x1B4) = 2;
+    *(uint8_t *)(pAddr + 0x12F) = 1;
+    *(uint8_t *)(pAddr + 0x12C) = 1;
+    *(uint8_t *)(pAddr + 0x1B4) = 2;
   }
 }
 // 5820F3: variable 'v1' is possibly undefined
@@ -2516,20 +2480,21 @@ void __usercall R121_EventCarInit_mb(Event *a1@<esi>)
 // FO: 0x00580480 | RVA: 0x00581080 | VA: 0x00981080 | address: VERIFIED
 // 1.1.0 FO: 0x005818A0 | RVA: 0x005824A0 | VA: 0x009824A0 | code: same
 // called by: Evt_R120S00_Func_R121, Evt_R120S01_Func_R121
+// call: char __usercall EvtTexRenderCamTrans_0@<al>(cModel *a1@<ecx>, Event *a2@<esi>)
 //======================================================================
-char __usercall EvtTexRenderCamTrans_0@<al>(cModel *a1@<ecx>, Event *a2@<esi>)
+char EvtTexRenderCamTrans_0(cModel *model, Event *event)
 {
-  char result; // al
-  cModel *pMod; // [esp+0h] [ebp-4h] BYREF
+  char result;
+  cModel *pMod;
 
-  pMod = a1;
-  if ( Event::GetMod(a2, (uint32_t *)&pMod, "obm3010f", 0, 0) )
+  pMod = model;
+  if ( Event::GetMod(event, (uint32_t *)&pMod, "obm3010f", 0, 0) )
   {
     pMod->be_flag_4 |= 2u;
     TexRenderModAddOtMirror(0x10, pMod);
     pMod->be_flag_4 &= ~2u;
   }
-  result = Event::GetMod(a2, (uint32_t *)&pMod, "pl0010", 0, 0);
+  result = Event::GetMod(event, (uint32_t *)&pMod, "pl0010", 0, 0);
   if ( result == 1 )
   {
     pMod->be_flag_4 |= 2u;
@@ -2546,19 +2511,19 @@ char __usercall EvtTexRenderCamTrans_0@<al>(cModel *a1@<ecx>, Event *a2@<esi>)
 // 1.1.0 FO: 0x00581930 | RVA: 0x00582530 | VA: 0x00982530 | code: same
 // address taken by: R121Init
 //======================================================================
-void __cdecl Evt_R100S40_Func_R121(Event *pEvent)
+void Evt_R100S40_Func_R121(Event *pEvent)
 {
-  Event *v1; // esi
+  Event *event;
 
-  v1 = pEvent;
+  event = pEvent;
   if ( pEvent->FuncType_F0 == 1 )
   {
     pG->Flags_STATUS_1_5020[0] |= STA_CAMERA_IN_ROOM;
-    if ( !v1->NowCut_A0 )
+    if ( !event->NowCut_A0 )
     {
-      pEvent = (Event *)LODWORD(v1->NowFrame_98);
+      pEvent = (Event *)LODWORD(event->NowFrame_98);
       if ( FixedFrame::operator==((float *)&pEvent, 0) )
-        R121_EventCarInit_mb(v1);
+        R121_EventCarInit_mb(event);
     }
   }
   else if ( pEvent->FuncType_F0 == 3 )
@@ -2573,35 +2538,35 @@ void __cdecl Evt_R100S40_Func_R121(Event *pEvent)
 // 1.1.0 FO: 0x005819B0 | RVA: 0x005825B0 | VA: 0x009825B0 | code: same
 // address taken by: R121Init
 //======================================================================
-void __cdecl Evt_R120S00_Func_R121(Event *pEvent)
+void Evt_R120S00_Func_R121(Event *pEvent)
 {
-  cModel *v1; // ecx
-  Event *v2; // esi
-  int i; // esi
-  int j; // esi
-  int k; // esi
-  int m; // esi
-  int n; // esi
-  int ii; // esi
-  cLight *KindLight; // eax
-  cLight *v10; // edi
-  int NowCut_A0; // eax
-  int v12; // eax
-  int v13; // eax
-  int v14; // eax
-  bool Mod; // al
-  int jj; // esi
-  int kk; // esi
-  int mm; // esi
-  int nn; // esi
-  int i1; // esi
-  int i2; // esi
-  uint32_t pAddr; // [esp+4h] [ebp-4h] BYREF
+  cModel *model;
+  Event *event;
+  int i;
+  int j;
+  int k;
+  int m;
+  int n;
+  int ii;
+  cLight *KindLight;
+  cLight *light;
+  int NowCut;
+  int v12;
+  int NowCut2;
+  int v14;
+  bool Mod;
+  int jj;
+  int kk;
+  int mm;
+  int nn;
+  int i1;
+  int i2;
+  uint32_t pAddr;
 
-  v2 = pEvent;
+  event = pEvent;
   switch ( pEvent->FuncType_F0 )
   {
-    case 0u:
+    case 0:
       for ( i = 0x1C; i <= 0x1F; ++i )
         SmdSetTrans(i, 0);
       for ( j = 0x25; j <= 0x29; ++j )
@@ -2616,50 +2581,50 @@ void __cdecl Evt_R120S00_Func_R121(Event *pEvent)
         SmdSetTrans(ii, 0);
       IDSystem::dispSw(&IdSys, IDC_LIFE_METER, 0);
       return;
-    case 1u:
+    case 1:
       if ( pEvent->NowCut_A0 == 1 || pEvent->NowCut_A0 == 8 )
       {
         pAddr = LODWORD(pEvent->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pAddr, 0) )
         {
-          if ( Event::GetMod(v2, &pAddr, "obm3000c", 0, 0) )
+          if ( Event::GetMod(event, &pAddr, "obm3000c", 0, 0) )
           {
             KindLight = cLightMgr::getKindLight(&LightMgr, 1u);
-            v10 = KindLight;
+            light = KindLight;
             if ( KindLight )
             {
               cLight::setParent(KindLight, (cModel *)pAddr);
-              cLight::setTrans(v10, 1);
+              cLight::setTrans(light, 1);
             }
           }
         }
       }
-      if ( !v2->NowCut_A0 )
-        EvtTexRenderCamTrans_0(v1, v2);
-      NowCut_A0 = v2->NowCut_A0;
-      if ( NowCut_A0 )
+      if ( !event->NowCut_A0 )
+        EvtTexRenderCamTrans_0(model, event);
+      NowCut = event->NowCut_A0;
+      if ( NowCut )
       {
-        v12 = NowCut_A0 - 1;
+        v12 = NowCut - 1;
         if ( v12 )
         {
           if ( v12 == 7 )
           {
-            pAddr = LODWORD(v2->NowFrame_98);
+            pAddr = LODWORD(event->NowFrame_98);
             if ( FixedFrame::operator==((float *)&pAddr, 0x32) )
               j_j_FadeSet(2, 0x3Cu, 0);
           }
         }
         else
         {
-          pAddr = LODWORD(v2->NowFrame_98);
+          pAddr = LODWORD(event->NowFrame_98);
           if ( FixedFrame::operator==((float *)&pAddr, 0) )
           {
-            if ( Event::GetMod(v2, (uint32_t *)&pEvent, "pl0010", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "pl0010", 0, 0) )
             {
               pEvent->be_flag_4 &= ~0x20u;
               pEvent->be_flag_4 &= ~2u;
             }
-            if ( Event::GetMod(v2, (uint32_t *)&pEvent, "obm3010f", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "obm3010f", 0, 0) )
             {
               pEvent->be_flag_4 &= ~0x20u;
               pEvent->be_flag_4 &= ~2u;
@@ -2669,54 +2634,54 @@ void __cdecl Evt_R120S00_Func_R121(Event *pEvent)
       }
       else
       {
-        pAddr = LODWORD(v2->NowFrame_98);
+        pAddr = LODWORD(event->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pAddr, 0) )
         {
           j_j_FadeSet(2, 0, 0);
-          if ( Event::GetMod(v2, (uint32_t *)&pEvent, "pl0010", 0, 0) )
+          if ( Event::GetMod(event, (uint32_t *)&pEvent, "pl0010", 0, 0) )
           {
             pEvent->be_flag_4 |= 0x100000u;
             pEvent[1].Name_18[7] = 4;
             Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
             LOBYTE(pEvent[1].MaxCut_A4) = 0x20;
           }
-          if ( Event::GetMod(v2, (uint32_t *)&pEvent, "obm3010f", 0, 0) )
+          if ( Event::GetMod(event, (uint32_t *)&pEvent, "obm3010f", 0, 0) )
           {
             pEvent[1].Name_18[7] = 1;
             pEvent[1].Name_18[4] = 1;
             Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
           }
-          R121_EventCarInit_mb(v2);
-          if ( Event::GetMod(v2, (uint32_t *)&pEvent, "pl0010", 0, 0) )
+          R121_EventCarInit_mb(event);
+          if ( Event::GetMod(event, (uint32_t *)&pEvent, "pl0010", 0, 0) )
             pEvent->be_flag_4 |= 2u;
-          if ( Event::GetMod(v2, (uint32_t *)&pEvent, "obm3010f", 0, 0) )
+          if ( Event::GetMod(event, (uint32_t *)&pEvent, "obm3010f", 0, 0) )
             pEvent->be_flag_4 |= 2u;
-          if ( Event::GetMod(v2, (uint32_t *)&pEvent, "obm1a00", 0, 0) )
+          if ( Event::GetMod(event, (uint32_t *)&pEvent, "obm1a00", 0, 0) )
           {
             pEvent->be_flag_4 &= ~0x10u;
             pEvent->be_flag_4 |= 0x80u;
           }
         }
-        pAddr = LODWORD(v2->NowFrame_98);
+        pAddr = LODWORD(event->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pAddr, 0x78) )
           FadeSet_0(2, 0x3Cu, 0);
       }
-      v13 = v2->NowCut_A0;
-      if ( v13 )
+      NowCut2 = event->NowCut_A0;
+      if ( NowCut2 )
       {
-        v14 = v13 - 2;
+        v14 = NowCut2 - 2;
         if ( v14 && v14 != 4 )
         {
-          pAddr = LODWORD(v2->NowFrame_98);
+          pAddr = LODWORD(event->NowFrame_98);
           if ( FixedFrame::operator==((float *)&pAddr, 0) )
           {
-            if ( Event::GetMod(v2, (uint32_t *)&pEvent, "obm3000a", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "obm3000a", 0, 0) )
             {
               Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
               pEvent->be_flag_4 |= 2u;
               pEvent->be_flag_4 |= 0x20u;
             }
-            if ( Event::GetMod(v2, (uint32_t *)&pEvent, "obm3000f", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "obm3000f", 0, 0) )
             {
               Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
               pEvent->be_flag_4 |= 2u;
@@ -2725,18 +2690,18 @@ void __cdecl Evt_R120S00_Func_R121(Event *pEvent)
           }
           return;
         }
-        pAddr = LODWORD(v2->NowFrame_98);
+        pAddr = LODWORD(event->NowFrame_98);
         if ( !FixedFrame::operator==((float *)&pAddr, 0) )
           return;
-        Mod = Event::GetMod(v2, (uint32_t *)&pEvent, "obm3000a", 0, 0);
+        Mod = Event::GetMod(event, (uint32_t *)&pEvent, "obm3000a", 0, 0);
       }
       else
       {
-        pAddr = LODWORD(v2->NowFrame_98);
+        pAddr = LODWORD(event->NowFrame_98);
         if ( !FixedFrame::operator==((float *)&pAddr, 0) )
           return;
         Flags_DISP_SetBit(DPF_SCR_IDX);
-        Mod = Event::GetMod(v2, (uint32_t *)&pEvent, "obm3000f", 0, 0);
+        Mod = Event::GetMod(event, (uint32_t *)&pEvent, "obm3000f", 0, 0);
       }
       if ( Mod )
       {
@@ -2744,7 +2709,7 @@ void __cdecl Evt_R120S00_Func_R121(Event *pEvent)
         pEvent->be_flag_4 &= ~2u;
       }
       return;
-    case 2u:
+    case 2:
       for ( jj = 0x1C; jj <= 0x1F; ++jj )
         SmdSetTrans(jj, 1);
       for ( kk = 0x25; kk <= 0x29; ++kk )
@@ -2759,7 +2724,7 @@ void __cdecl Evt_R120S00_Func_R121(Event *pEvent)
         SmdSetTrans(i2, 1);
       pG->Flags_DISP_0_58 &= ~DPF_SCR;
       return;
-    case 3u:
+    case 3:
       pG->Flags_SCENARIO_1_52D0[0] |= SCF_R120_EVENT_CANCEL;
       return;
     default:
@@ -2774,30 +2739,30 @@ void __cdecl Evt_R120S00_Func_R121(Event *pEvent)
 // 1.1.0 FO: 0x00582000 | RVA: 0x00582C00 | VA: 0x00982C00 | code: same
 // address taken by: R121Init
 //======================================================================
-void __cdecl Evt_R120S01_Func_R121(Event *pEvent)
+void Evt_R120S01_Func_R121(Event *pEvent)
 {
-  Event *v1; // esi
-  int i; // esi
-  int j; // esi
-  int k; // esi
-  int m; // esi
-  int n; // esi
-  int ii; // esi
-  int jj; // esi
-  int v9; // eax
-  cModel *v10; // ecx
-  int kk; // esi
-  int mm; // esi
-  int nn; // esi
-  int i1; // esi
-  int i2; // esi
-  int i3; // esi
-  float NowFrame_98; // [esp+4h] [ebp-4h] BYREF
+  Event *event;
+  int i;
+  int j;
+  int k;
+  int m;
+  int n;
+  int ii;
+  int jj;
+  int v9;
+  cModel *model;
+  int kk;
+  int mm;
+  int nn;
+  int i1;
+  int i2;
+  int i3;
+  float NowFrame;
 
-  v1 = pEvent;
+  event = pEvent;
   switch ( pEvent->FuncType_F0 )
   {
-    case 0u:
+    case 0:
       for ( i = 0x1C; i <= 0x1F; ++i )
         SmdSetTrans(i, 0);
       for ( j = 0x25; j <= 0x29; ++j )
@@ -2813,45 +2778,45 @@ void __cdecl Evt_R120S01_Func_R121(Event *pEvent)
       for ( jj = 0x17; jj <= 0x1A; ++jj )
         SmdSetTrans(jj, 0);
       return;
-    case 1u:
+    case 1:
       if ( pEvent->NowCut_A0 == 3 )
       {
-        NowFrame_98 = pEvent->NowFrame_98;
-        if ( !FixedFrame::operator==(&NowFrame_98, 0) )
+        NowFrame = pEvent->NowFrame_98;
+        if ( !FixedFrame::operator==(&NowFrame, 0) )
           goto LABEL_46;
-        if ( Event::GetMod(v1, (uint32_t *)&pEvent, "obm3000a", 0, 0) )
+        if ( Event::GetMod(event, (uint32_t *)&pEvent, "obm3000a", 0, 0) )
         {
           Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
           pEvent->be_flag_4 &= ~2u;
         }
-        if ( !Event::GetMod(v1, (uint32_t *)&pEvent, "obm3000e", 0, 0) )
+        if ( !Event::GetMod(event, (uint32_t *)&pEvent, "obm3000e", 0, 0) )
           goto LABEL_46;
         goto LABEL_45;
       }
       v9 = pEvent->NowCut_A0 - 5;
       if ( pEvent->NowCut_A0 != 5 )
       {
-        NowFrame_98 = pEvent->NowFrame_98;
+        NowFrame = pEvent->NowFrame_98;
         if ( v9 != 9 )
         {
-          if ( FixedFrame::operator==(&NowFrame_98, 0) )
+          if ( FixedFrame::operator==(&NowFrame, 0) )
           {
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "obm3000a", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "obm3000a", 0, 0) )
             {
               Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
               pEvent->be_flag_4 |= 2u;
             }
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "obm3000b", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "obm3000b", 0, 0) )
             {
               Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
               pEvent->be_flag_4 |= 2u;
             }
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "obm3000e", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "obm3000e", 0, 0) )
             {
               Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
               pEvent->be_flag_4 |= 2u;
             }
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "obm3000f", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "obm3000f", 0, 0) )
             {
               Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
               pEvent->be_flag_4 |= 2u;
@@ -2859,121 +2824,121 @@ void __cdecl Evt_R120S01_Func_R121(Event *pEvent)
           }
           goto LABEL_46;
         }
-        if ( !FixedFrame::operator==(&NowFrame_98, 0) )
+        if ( !FixedFrame::operator==(&NowFrame, 0) )
           goto LABEL_46;
-        if ( Event::GetMod(v1, (uint32_t *)&pEvent, "obm3000a", 0, 0) )
+        if ( Event::GetMod(event, (uint32_t *)&pEvent, "obm3000a", 0, 0) )
         {
           Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
           pEvent->be_flag_4 &= ~2u;
         }
-        if ( Event::GetMod(v1, (uint32_t *)&pEvent, "obm3000b", 0, 0) )
+        if ( Event::GetMod(event, (uint32_t *)&pEvent, "obm3000b", 0, 0) )
         {
           Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
           pEvent->be_flag_4 &= ~2u;
         }
-        if ( Event::GetMod(v1, (uint32_t *)&pEvent, "obm3000e", 0, 0) )
+        if ( Event::GetMod(event, (uint32_t *)&pEvent, "obm3000e", 0, 0) )
         {
           Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
           pEvent->be_flag_4 &= ~2u;
         }
-        if ( !Event::GetMod(v1, (uint32_t *)&pEvent, "obm3000f", 0, 0) )
+        if ( !Event::GetMod(event, (uint32_t *)&pEvent, "obm3000f", 0, 0) )
           goto LABEL_46;
 LABEL_45:
         Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
         pEvent->be_flag_4 &= ~2u;
         goto LABEL_46;
       }
-      NowFrame_98 = pEvent->NowFrame_98;
-      if ( FixedFrame::operator==(&NowFrame_98, 0) && Event::GetMod(v1, (uint32_t *)&pEvent, "obm3000f", 0, 0) )
+      NowFrame = pEvent->NowFrame_98;
+      if ( FixedFrame::operator==(&NowFrame, 0) && Event::GetMod(event, (uint32_t *)&pEvent, "obm3000f", 0, 0) )
         goto LABEL_45;
 LABEL_46:
-      switch ( v1->NowCut_A0 )
+      switch ( event->NowCut_A0 )
       {
         case 0:
-          NowFrame_98 = v1->NowFrame_98;
-          if ( FixedFrame::operator==(&NowFrame_98, 0) )
+          NowFrame = event->NowFrame_98;
+          if ( FixedFrame::operator==(&NowFrame, 0) )
           {
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0010", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "pl0010", 0, 0) )
             {
               pEvent->be_flag_4 |= 0x100000u;
               pEvent[1].Name_18[7] = 4;
               Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
               LOBYTE(pEvent[1].MaxCut_A4) = 0x20;
             }
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "obm3010f", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "obm3010f", 0, 0) )
             {
               pEvent[1].Name_18[7] = 1;
               pEvent[1].Name_18[4] = 1;
               Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
             }
-            R121_EventCarInit_mb(v1);
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0010", 0, 0) )
+            R121_EventCarInit_mb(event);
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "pl0010", 0, 0) )
             {
               Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
               pEvent->be_flag_4 &= ~2u;
             }
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "obm3010f", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "obm3010f", 0, 0) )
             {
               Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
               pEvent->be_flag_4 &= ~2u;
             }
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evm0000", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "evm0000", 0, 0) )
               LOBYTE(pEvent[1].MaxCut_A4) = 0x20;
             FadeSet_0(2, 0x96u, 0);
           }
           break;
         case 2:
-          NowFrame_98 = v1->NowFrame_98;
-          if ( FixedFrame::operator==(&NowFrame_98, 0) )
+          NowFrame = event->NowFrame_98;
+          if ( FixedFrame::operator==(&NowFrame, 0) )
           {
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0010", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "pl0010", 0, 0) )
             {
               Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
               pEvent->be_flag_4 |= 2u;
             }
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "obm3010f", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "obm3010f", 0, 0) )
             {
               Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
               pEvent->be_flag_4 |= 2u;
             }
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "obm3000f", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "obm3000f", 0, 0) )
               goto LABEL_65;
           }
           break;
         case 3:
-          NowFrame_98 = v1->NowFrame_98;
-          if ( FixedFrame::operator==(&NowFrame_98, 0) )
+          NowFrame = event->NowFrame_98;
+          if ( FixedFrame::operator==(&NowFrame, 0) )
           {
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0010", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "pl0010", 0, 0) )
             {
               Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
               pEvent->be_flag_4 &= ~2u;
             }
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "obm3010f", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "obm3010f", 0, 0) )
             {
               Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
               pEvent->be_flag_4 &= ~2u;
             }
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "obm3000f", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "obm3000f", 0, 0) )
               goto LABEL_72;
           }
           break;
         case 6:
-          NowFrame_98 = v1->NowFrame_98;
-          if ( FixedFrame::operator==(&NowFrame_98, 0) )
+          NowFrame = event->NowFrame_98;
+          if ( FixedFrame::operator==(&NowFrame, 0) )
           {
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0010", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "pl0010", 0, 0) )
             {
               Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
               pEvent->be_flag_4 |= 2u;
             }
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "obm3010f", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "obm3010f", 0, 0) )
             {
               Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
               pEvent->be_flag_4 |= 2u;
               pEvent[1].ModTbl_48.entries_4[2].name_0[0x17] = 0xC0;
             }
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "obm3000f", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "obm3000f", 0, 0) )
             {
 LABEL_65:
               Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
@@ -2982,21 +2947,21 @@ LABEL_65:
           }
           break;
         case 7:
-          NowFrame_98 = v1->NowFrame_98;
-          if ( FixedFrame::operator==(&NowFrame_98, 0) )
+          NowFrame = event->NowFrame_98;
+          if ( FixedFrame::operator==(&NowFrame, 0) )
           {
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0010", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "pl0010", 0, 0) )
             {
               Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
               pEvent->be_flag_4 &= ~2u;
             }
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "obm3010f", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "obm3010f", 0, 0) )
             {
               Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
               pEvent->be_flag_4 &= ~2u;
               pEvent[1].ModTbl_48.entries_4[2].name_0[0x17] = 0xFF;
             }
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "obm3000f", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "obm3000f", 0, 0) )
             {
 LABEL_72:
               Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
@@ -3005,17 +2970,17 @@ LABEL_72:
           }
           break;
         case 0xE:
-          NowFrame_98 = v1->NowFrame_98;
-          if ( FixedFrame::operator==(&NowFrame_98, 0x172) )
+          NowFrame = event->NowFrame_98;
+          if ( FixedFrame::operator==(&NowFrame, 0x172) )
             j_j_FadeSet(2, 0xD7u, 0);
           break;
         default:
           break;
       }
-      if ( v1->NowCut_A0 == 2 || v1->NowCut_A0 == 6 )
-        EvtTexRenderCamTrans_0(v10, v1);
+      if ( event->NowCut_A0 == 2 || event->NowCut_A0 == 6 )
+        EvtTexRenderCamTrans_0(model, event);
       return;
-    case 2u:
+    case 2:
       for ( kk = 0x1C; kk <= 0x1F; ++kk )
         SmdSetTrans(kk, 1);
       for ( mm = 0x25; mm <= 0x29; ++mm )
@@ -3031,7 +2996,7 @@ LABEL_72:
       pG->Flags_DISP_0_58 &= ~DPF_SCR;
       pG->Flags_SYSTEM_0_54 |= SYS_SCREEN_STOP;
       return;
-    case 3u:
+    case 3:
       pG->Flags_SCENARIO_1_52D0[0] |= SCF_R120_EVENT_CANCEL;
       return;
     default:
@@ -3045,60 +3010,61 @@ LABEL_72:
 // FO: 0x00581740 | RVA: 0x00582340 | VA: 0x00982340 | address: VERIFIED
 // 1.1.0 FO: 0x00582B60 | RVA: 0x00583760 | VA: 0x00983760 | code: same
 // called by: r122_EventBrige_mb, r122_MesCar00_mb, r122_MesCar01_mb
+// call: int __usercall r122_readEvent_mb@<eax>(int a1@<esi>, int a2, uint32_t **a3)
 //======================================================================
-int __usercall r122_readEvent_mb@<eax>(int a1@<esi>, int a2, uint32_t **a3)
+int r122_readEvent_mb(int a1, int a2, uint32_t **a3)
 {
-  R122_WORK_mb *v3; // eax
-  cDataUnit **v4; // edi
-  char *v5; // eax
-  cDataUnit *v6; // ecx
-  MODULE_DAT *v8; // edi
-  cDataUnit *v9; // ecx
-  uint32_t m_size_24; // eax
-  char *v11; // eax
+  R122_WORK_mb *r122Work;
+  cDataUnit **p_dataUnits;
+  char *nameChangeRet;
+  cDataUnit *dataUnit;
+  MODULE_DAT *moduleDat;
+  cDataUnit *dataUnits;
+  uint32_t size2;
+  char *nameChangeRet2;
 
   if ( a3 )
     *a3 = 0;
-  v3 = g_R122_work;
-  v4 = &g_R122_work->dataUnits_40[a1];
-  if ( !*v4 )
+  r122Work = g_R122_work;
+  p_dataUnits = &g_R122_work->dataUnits_40[a1];
+  if ( !*p_dataUnits )
   {
-    v4 = &g_R122_work->dataUnits_40[a1];
-    v5 = EventMgr::NameChange(&EvtMgr, (&off_82E06C)[a1]);
-    *v4 = cDataCtrl::setData(&DC, v5);
-    v3 = g_R122_work;
+    p_dataUnits = &g_R122_work->dataUnits_40[a1];
+    nameChangeRet = EventMgr::NameChange(&EvtMgr, (&off_82E06C)[a1]);
+    *p_dataUnits = cDataCtrl::setData(&DC, nameChangeRet);
+    r122Work = g_R122_work;
   }
-  v6 = *v4;
-  if ( !*v4 )
+  dataUnit = *p_dataUnits;
+  if ( !*p_dataUnits )
     return 0;
   if ( a2 )
   {
     if ( !a1 || a1 == 4 || a1 == 9 )
     {
       EspEmDataSwapPush(0x12u);
-      v8 = SearchEmModule(0x12u);
-      if ( !v8 )
+      moduleDat = SearchEmModule(0x12u);
+      if ( !moduleDat )
         return 0;
-      v9 = g_R122_work->dataUnits_40[a1];
-      m_size_24 = v9->m_size_24;
-      if ( m_size_24 > v8->DataSize_8C )
+      dataUnits = g_R122_work->dataUnits_40[a1];
+      size2 = dataUnits->m_size_24;
+      if ( size2 > moduleDat->DataSize_8C )
       {
-        cLog::err_nullsubver(0, 0, "readEvent() : event size too large!![%d]>[%d]", m_size_24, v8->DataSize_8C);
+        cLog::err_nullsubver(0, 0, "readEvent() : event size too large!![%d]>[%d]", size2, moduleDat->DataSize_8C);
         return 0;
       }
-      if ( !cDataUnit::waitLoadOk(v9) )
+      if ( !cDataUnit::waitLoadOk(dataUnits) )
       {
         cDataUnit::setCommand(g_R122_work->dataUnits_40[a1], CMND_CLEAR_DATA, 0, 0);
         cLog::err_nullsubver(0, 0, "r100::readEvent() : out of memory");
         return 0;
       }
-      MemorySwap(v8->pData_84, g_R122_work->dataUnits_40[a1]->m_addr_10, g_R122_work->dataUnits_40[a1]->m_size_24);
+      MemorySwap(moduleDat->pData_84, g_R122_work->dataUnits_40[a1]->m_addr_10, g_R122_work->dataUnits_40[a1]->m_size_24);
       if ( a3 )
-        *a3 = v8->pData_84;
+        *a3 = moduleDat->pData_84;
     }
     else
     {
-      cDataUnit::setCommand(v6, CMND_MRAM_LOAD, 0, 1u);
+      cDataUnit::setCommand(dataUnit, CMND_MRAM_LOAD, 0, 1u);
       if ( !cDataUnit::waitUseOk(g_R122_work->dataUnits_40[a1]) )
       {
         cDataUnit::setCommand(g_R122_work->dataUnits_40[a1], CMND_CLEAR_DATA, 0, 0);
@@ -3115,19 +3081,19 @@ int __usercall r122_readEvent_mb@<eax>(int a1@<esi>, int a2, uint32_t **a3)
       if ( a3 )
         *a3 = (uint32_t *)g_R122_work->dataUnits_40[a1]->m_addr_10;
     }
-    v11 = EventMgr::NameChange(&EvtMgr, (&off_82E06C)[a1]);
+    nameChangeRet2 = EventMgr::NameChange(&EvtMgr, (&off_82E06C)[a1]);
     __GXLoadImagePack(
       0x10
-    * (((unsigned __int8)((v11[4] == 0x73) + 0xD) << 0x14) + ((v11[0xA] - 0x30) | (0x10 * ((v11[9] - 0x30) | 0x1000)))),
+    * (((uint8_t)((nameChangeRet2[4] == 0x73) + 0xD) << 0x14) + ((nameChangeRet2[0xA] - 0x30) | (0x10 * ((nameChangeRet2[9] - 0x30) | 0x1000)))),
       0);
     return 1;
   }
   else
   {
     if ( a1 == 9 )
-      cDataUnit::setCommand(v3->dataUnit_64, CMND_ARAM_LOAD, 0, 1u);
+      cDataUnit::setCommand(r122Work->dataUnit_64, CMND_ARAM_LOAD, 0, 1u);
     else
-      cDataUnit::setCommand(v6, CMND_ARAM_LOAD, 0, 0);
+      cDataUnit::setCommand(dataUnit, CMND_ARAM_LOAD, 0, 0);
     return 1;
   }
 }
@@ -3137,20 +3103,21 @@ int __usercall r122_readEvent_mb@<eax>(int a1@<esi>, int a2, uint32_t **a3)
 // FO: 0x00581A10 | RVA: 0x00582610 | VA: 0x00982610 | address: VERIFIED
 // 1.1.0 FO: 0x00582E30 | RVA: 0x00583A30 | VA: 0x00983A30 | code: same
 // called by: nobody found
+// call: void __usercall r122_freeEvent(int a1@<esi>, int a2)
 //======================================================================
-void __usercall r122_freeEvent(int a1@<esi>, int a2)
+void r122_freeEvent(int a1, int a2)
 {
-  MODULE_DAT *v2; // eax
+  MODULE_DAT *moduleDat;
 
   if ( g_R122_work->dataUnits_40[a1] )
   {
-    GXCommandQueue_EnqueueCmd(0x10 * ((unsigned __int8)byte_7ACF44[a1] | 0xD10000));
-    GXCommandQueue_EnqueueCmd(0x10 * ((unsigned __int8)byte_7ACF44[a1] | 0xE10000));
+    GXCommandQueue_EnqueueCmd(0x10 * ((uint8_t)byte_7ACF44[a1] | 0xD10000));
+    GXCommandQueue_EnqueueCmd(0x10 * ((uint8_t)byte_7ACF44[a1] | 0xE10000));
     if ( a2 && (!a1 || a1 == 4 || a1 == 9) )
     {
-      v2 = SearchEmModule(0x12u);
-      if ( v2 )
-        MemorySwap(v2->pData_84, g_R122_work->dataUnits_40[a1]->m_addr_10, g_R122_work->dataUnits_40[a1]->m_size_24);
+      moduleDat = SearchEmModule(0x12u);
+      if ( moduleDat )
+        MemorySwap(moduleDat->pData_84, g_R122_work->dataUnits_40[a1]->m_addr_10, g_R122_work->dataUnits_40[a1]->m_size_24);
       EspEmDataSwapPop(0x12u);
     }
     cDataUnit::setCommand(g_R122_work->dataUnits_40[a1], CMND_CLEAR_DATA, 0, 0);
@@ -3166,17 +3133,17 @@ void __usercall r122_freeEvent(int a1@<esi>, int a2)
 //======================================================================
 void r122_GakeEvent_mb()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  cDataUnit **v1; // esi
-  char *v2; // eax
-  cDataUnit *v3; // eax
-  MODULE_DAT *v4; // esi
-  cDataUnit *v5; // ecx
-  uint32_t m_size_24; // eax
-  EvdHead *pData_84; // esi
-  char *v8; // eax
-  MODULE_DAT *v9; // eax
-  Vec newPos; // [esp+4h] [ebp-10h] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  cDataUnit **p_dataUnits;
+  char *nameChangeRet;
+  cDataUnit *dataUnit;
+  MODULE_DAT *moduleDat;
+  cDataUnit *dataUnits;
+  uint32_t size2;
+  EvdHead *pData2;
+  char *nameChangeRet2;
+  MODULE_DAT *moduleDat2;
+  Vec newPos;
 
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x20000) != 0 )
   {
@@ -3211,40 +3178,40 @@ void r122_GakeEvent_mb()
     g_R122_work->objSmdPtr_28[0]->setNoSuspend(g_R122_work->objSmdPtr_28[0], 1);
     g_R122_work->objSmdPtr_28[1]->setNoSuspend(g_R122_work->objSmdPtr_28[1], 1);
     if ( g_R122_work->dataUnits_40[4]
-      || (v1 = &g_R122_work->dataUnits_40[4],
-          v2 = EventMgr::NameChange(&EvtMgr, off_82E07C),
-          v3 = cDataCtrl::setData(&DC, v2),
-          (*v1 = v3) != 0) )
+      || (p_dataUnits = &g_R122_work->dataUnits_40[4],
+          nameChangeRet = EventMgr::NameChange(&EvtMgr, off_82E07C),
+          dataUnit = cDataCtrl::setData(&DC, nameChangeRet),
+          (*p_dataUnits = dataUnit) != 0) )
     {
       EspEmDataSwapPush(0x12u);
-      v4 = SearchEmModule(0x12u);
-      if ( v4 )
+      moduleDat = SearchEmModule(0x12u);
+      if ( moduleDat )
       {
-        v5 = g_R122_work->dataUnits_40[4];
-        m_size_24 = v5->m_size_24;
-        if ( m_size_24 <= v4->DataSize_8C )
+        dataUnits = g_R122_work->dataUnits_40[4];
+        size2 = dataUnits->m_size_24;
+        if ( size2 <= moduleDat->DataSize_8C )
         {
-          if ( cDataUnit::waitLoadOk(v5) )
+          if ( cDataUnit::waitLoadOk(dataUnits) )
           {
-            MemorySwap(v4->pData_84, g_R122_work->dataUnits_40[4]->m_addr_10, g_R122_work->dataUnits_40[4]->m_size_24);
-            pData_84 = (EvdHead *)v4->pData_84;
-            v8 = EventMgr::NameChange(&EvtMgr, off_82E07C);
+            MemorySwap(moduleDat->pData_84, g_R122_work->dataUnits_40[4]->m_addr_10, g_R122_work->dataUnits_40[4]->m_size_24);
+            pData2 = (EvdHead *)moduleDat->pData_84;
+            nameChangeRet2 = EventMgr::NameChange(&EvtMgr, off_82E07C);
             __GXLoadImagePack(
               0x10
-            * (((unsigned __int8)((v8[4] == 0x73) + 0xD) << 0x14)
-             + ((v8[0xA] - 0x30) | (0x10 * ((v8[9] - 0x30) | 0x1000)))),
+            * (((uint8_t)((nameChangeRet2[4] == 0x73) + 0xD) << 0x14)
+             + ((nameChangeRet2[0xA] - 0x30) | (0x10 * ((nameChangeRet2[9] - 0x30) | 0x1000)))),
               0);
-            EventMgr::SetEvt(&EvtMgr, pData_84, 0);
+            EventMgr::SetEvt(&EvtMgr, pData2, 0);
             while ( EventMgr::IsAliveEvt(&EvtMgr, EvtMgr.NowExeEvtName_1C, 0, AliveEvtTypeNormal) )
               SceSleep(1u);
             if ( g_R122_work->dataUnits_40[4] )
             {
               GXCommandQueue_EnqueueCmd(0xD100300);
               GXCommandQueue_EnqueueCmd(0xE100300);
-              v9 = SearchEmModule(0x12u);
-              if ( v9 )
+              moduleDat2 = SearchEmModule(0x12u);
+              if ( moduleDat2 )
                 MemorySwap(
-                  v9->pData_84,
+                  moduleDat2->pData_84,
                   g_R122_work->dataUnits_40[4]->m_addr_10,
                   g_R122_work->dataUnits_40[4]->m_size_24);
               EspEmDataSwapPop(0x12u);
@@ -3259,7 +3226,7 @@ void r122_GakeEvent_mb()
         }
         else
         {
-          cLog::err_nullsubver(0, 0, "readEvent() : event size too large!![%d]>[%d]", m_size_24, v4->DataSize_8C);
+          cLog::err_nullsubver(0, 0, "readEvent() : event size too large!![%d]>[%d]", size2, moduleDat->DataSize_8C);
         }
       }
     }
@@ -3275,11 +3242,11 @@ void r122_GakeEvent_mb()
 // 1.1.0 FO: 0x00583390 | RVA: 0x00583F90 | VA: 0x00983F90 | code: same
 // address taken by: R122Init
 //======================================================================
-void __cdecl R122EventS40()
+void R122EventS40()
 {
-  cObjScr *ObjPtr; // eax
-  Vec ang; // [esp+Ch] [ebp-1Ch] BYREF
-  Vec pos; // [esp+18h] [ebp-10h] BYREF
+  cObjScr *ObjPtr;
+  Vec ang;
+  Vec pos;
 
   SceEventStart(0);
   FadeSet(FADE_NO_SCENARIO, 0, 0xFF000000, 0, 0, 0);
@@ -3309,15 +3276,16 @@ void __cdecl R122EventS40()
 // FO: 0x005820B0 | RVA: 0x00582CB0 | VA: 0x00982CB0 | address: VERIFIED
 // 1.1.0 FO: 0x005834D0 | RVA: 0x005840D0 | VA: 0x009840D0 | code: same
 // address taken by: R122Init
+// call: __thiscall
 //======================================================================
-void __thiscall r122_DoorCk_mb(cEmDoor *this)
+void r122_DoorCk_mb(cEmDoor *this)
 {
-  int v1; // ebx
-  cEm *v2; // ecx
-  cEm *v3; // esi
-  cEm *v4; // edi
-  int v5; // esi
-  cEm *ppEm; // [esp+0h] [ebp-4h] BYREF
+  int v1;
+  cEm *em;
+  cEm *em2;
+  cEm *em3;
+  int v5;
+  cEm *ppEm;
 
   ppEm = this;
   if ( getRoomEtcDoor(2u, (cEmDoor **)&ppEm, 1) )
@@ -3339,20 +3307,20 @@ void __thiscall r122_DoorCk_mb(cEmDoor *this)
       }
       if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x200000) != 0 )
       {
-        v2 = g_R122_work->em_8[0];
-        v3 = g_R122_work->em_8[1];
-        v4 = g_R122_work->em_8[2];
+        em = g_R122_work->em_8[0];
+        em2 = g_R122_work->em_8[1];
+        em3 = g_R122_work->em_8[2];
         if ( pG->gameDifficulty_847C > DIFFICULTY_EASY
-          && v2 != errEm
-          && ((int (__thiscall *)(cEm *))v2->__vftable[1].endEvent)(v2) )
+          && em != errEm
+          && ((int (__thiscall *)(cEm *))em->__vftable[1].endEvent)(em) )
         {
           v1 = 1;
         }
-        if ( v3 != errEm && ((int (__thiscall *)(cEm *))v3->__vftable[1].endEvent)(v3) )
+        if ( em2 != errEm && ((int (__thiscall *)(cEm *))em2->__vftable[1].endEvent)(em2) )
           v1 = 1;
-        if ( v4 != errEm )
+        if ( em3 != errEm )
         {
-          if ( ((int (__thiscall *)(cEm *))v4->__vftable[1].endEvent)(v4) )
+          if ( ((int (__thiscall *)(cEm *))em3->__vftable[1].endEvent)(em3) )
             v1 = 1;
         }
       }
@@ -3378,41 +3346,41 @@ void __thiscall r122_DoorCk_mb(cEmDoor *this)
 // 1.1.0 FO: 0x00583730 | RVA: 0x00584330 | VA: 0x00984330 | code: same
 // address taken by: R122Init
 //======================================================================
-void __cdecl r122_WindowBreakCk_mb()
+void r122_WindowBreakCk_mb()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  R122_WORK_mb *v1; // eax
-  cEm *v2; // ecx
-  cEmWindow *v3; // [esp+0h] [ebp-8h] BYREF
-  cEmWindow *ppEm; // [esp+4h] [ebp-4h] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  R122_WORK_mb *r122Work;
+  cEm *em;
+  cEmWindow *emWindow;
+  cEmWindow *ppEm;
 
-  if ( getRoomEtcWindow(0, &ppEm, 1) && getRoomEtcWindow(1u, &v3, 1) )
+  if ( getRoomEtcWindow(0, &ppEm, 1) && getRoomEtcWindow(1u, &emWindow, 1) )
   {
     while ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x200000) == 0 )
     {
       cEmWindow::SetEnableFence(ppEm, 0, TargetAll);
-      cEmWindow::SetEnableFence(v3, 0, TargetAll);
+      cEmWindow::SetEnableFence(emWindow, 0, TargetAll);
       SceSleep(1u);
     }
     cEmWindow::SetEnableFence(ppEm, 1, TargetAll);
-    cEmWindow::SetEnableFence(v3, 1, TargetAll);
+    cEmWindow::SetEnableFence(emWindow, 1, TargetAll);
     while ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x8000000) == 0 )
     {
       if ( (pG->Flags_ROOM_0_174[2] & 0x80000000) == 0 )
       {
         RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
         RoomSavePtr->save_flg_4[0] |= 0x8000000u;
-        v1 = g_R122_work;
+        r122Work = g_R122_work;
         if ( pG->gameDifficulty_847C > DIFFICULTY_EASY )
         {
-          v2 = g_R122_work->em_8[0];
-          if ( v2 != errEm )
-            v2->flag_3D0 |= 0x80u;
+          em = g_R122_work->em_8[0];
+          if ( em != errEm )
+            em->flag_3D0 |= 0x80u;
         }
-        if ( v1->em_8[1] != errEm )
-          v1->em_8[1]->flag_3D0 |= 0x80u;
-        if ( v1->em_8[2] != errEm )
-          v1->em_8[2]->flag_3D0 |= 0x80u;
+        if ( r122Work->em_8[1] != errEm )
+          r122Work->em_8[1]->flag_3D0 |= 0x80u;
+        if ( r122Work->em_8[2] != errEm )
+          r122Work->em_8[2]->flag_3D0 |= 0x80u;
         return;
       }
       SceSleep(1u);
@@ -3431,8 +3399,6 @@ void dynInit_flt_E7C550_plusPi_7025E0()
 {
   flt_E7C550 = flt_82DFB0 + 3.141592741012573;
 }
-// 82DFB0: using guessed type float flt_82DFB0;
-// E7C550: using guessed type float flt_E7C550;
 
 //======================================================================
 // dynInit_flt_E7D3D8_plusPi_702600
@@ -3445,8 +3411,6 @@ void dynInit_flt_E7D3D8_plusPi_702600()
 {
   flt_E7D3D8 = flt_82DFF4 + 3.141592741012573;
 }
-// 82DFF4: using guessed type float flt_82DFF4;
-// E7D3D8: using guessed type float flt_E7D3D8;
 
 //======================================================================
 // dynInit_flt_E7D5E4_plusPi_702620
@@ -3459,6 +3423,4 @@ void dynInit_flt_E7D5E4_plusPi_702620()
 {
   flt_E7D5E4 = flt_82E048 + 3.141592741012573;
 }
-// 82E048: using guessed type float flt_82E048;
-// E7D5E4: using guessed type float flt_E7D5E4;
 

@@ -44,16 +44,17 @@ float flt_865F78; // weak | EXE VA 0x00C626F8 (1.1.0: 0x00C65F78) VERIFIED
 // FO: 0x00269E10 | RVA: 0x0026AA10 | VA: 0x0066AA10 | address: VERIFIED
 // 1.1.0 FO: 0x0026A080 | RVA: 0x0026AC80 | VA: 0x0066AC80 | code: same
 // called by: Obj09HitCheck
+// call: void __usercall AddForce(cObj09 *a2@<esi>, Vec *pos, Vec *f@<edi>)
 //======================================================================
-void __usercall AddForce(cObj09 *a2@<esi>, Vec *pos, Vec *f@<edi>)
+void AddForce(cObj09 *obj09, Vec *pos, Vec *f)
 {
-  Vec b; // [esp+0h] [ebp-1Ch] BYREF
-  Vec a; // [esp+Ch] [ebp-10h] BYREF
+  Vec b;
+  Vec a;
 
-  PSVECSubtract(pos, &a2->X_35C, &a);
+  PSVECSubtract(pos, &obj09->X_35C, &a);
   PSVECCrossProduct(&a, f, &b);
-  PSVECAdd(&a2->F_3BC, f, &a2->F_3BC);
-  PSVECAdd(&a2->Tq_3C8, &b, &a2->Tq_3C8);
+  PSVECAdd(&obj09->F_3BC, f, &obj09->F_3BC);
+  PSVECAdd(&obj09->Tq_3C8, &b, &obj09->Tq_3C8);
 }
 
 //======================================================================
@@ -61,8 +62,9 @@ void __usercall AddForce(cObj09 *a2@<esi>, Vec *pos, Vec *f@<edi>)
 // FO: 0x00269E90 | RVA: 0x0026AA90 | VA: 0x0066AA90 | address: VERIFIED
 // 1.1.0 FO: 0x0026A100 | RVA: 0x0026AD00 | VA: 0x0066AD00 | code: same
 // called by: nobody found
+// call: void __usercall dwdt(float *result@<eax>, float *a3@<esi>, float *a4, float *pRet@<edx>)
 //======================================================================
-void __usercall dwdt(float *result@<eax>, float *a3@<esi>, float *a4, float *pRet@<edx>)
+void dwdt(float *result, float *a3, float *a4, float *pRet)
 {
   *pRet = ((result[1] - result[2]) * a4[1] * a4[2] + *a3) / *result;
   pRet[1] = ((result[2] - *result) * a4[2] * *a4 + a3[1]) / result[1];
@@ -74,42 +76,43 @@ void __usercall dwdt(float *result@<eax>, float *a3@<esi>, float *a4, float *pRe
 // FO: 0x00269EE0 | RVA: 0x0026AAE0 | VA: 0x0066AAE0 | address: VERIFIED
 // 1.1.0 FO: 0x0026A150 | RVA: 0x0026AD50 | VA: 0x0066AD50 | code: same
 // called by: Calc
+// call: void __usercall CalcVel(cObj09 *pObj@<esi>, float dt)
 //======================================================================
-void __usercall CalcVel(cObj09 *pObj@<esi>, float dt)
+void CalcVel(cObj09 *pObj, float dt)
 {
-  Vec *p_wg_3D4; // edi
-  float scale; // [esp+Ch] [ebp-74h]
-  Vec b; // [esp+10h] [ebp-70h] BYREF
-  Vec src; // [esp+1Ch] [ebp-64h] BYREF
-  Vec dst; // [esp+28h] [ebp-58h] BYREF
-  Vec ab; // [esp+34h] [ebp-4Ch] BYREF
-  Vec v8; // [esp+40h] [ebp-40h] BYREF
-  float inv[3][4]; // [esp+4Ch] [ebp-34h] BYREF
+  Vec *p_wg;
+  float scale;
+  Vec b;
+  Vec src;
+  Vec dst;
+  Vec ab;
+  Vec vec2;
+  float inv[3][4];
 
   scale = dt / pObj->m_33C;
   PSVECScale(&pObj->F_3BC, &b, scale);
   PSVECAdd(&pObj->V_398, &b, &pObj->V_398);
   PSMTXInverse(pObj->R_368, inv);
-  PSMTXMultVec(inv, &pObj->Tq_3C8, &v8);
-  p_wg_3D4 = &pObj->wg_3D4;
-  src.x = ((pObj->Ig_340.y - pObj->Ig_340.z) * pObj->wg_3D4.y * pObj->wg_3D4.z + v8.x) / pObj->Ig_340.x;
-  src.y = ((pObj->Ig_340.z - pObj->Ig_340.x) * pObj->wg_3D4.z * pObj->wg_3D4.x + v8.y) / pObj->Ig_340.y;
-  src.z = ((pObj->Ig_340.x - pObj->Ig_340.y) * pObj->wg_3D4.x * pObj->wg_3D4.y + v8.z) / pObj->Ig_340.z;
+  PSMTXMultVec(inv, &pObj->Tq_3C8, &vec2);
+  p_wg = &pObj->wg_3D4;
+  src.x = ((pObj->Ig_340.y - pObj->Ig_340.z) * pObj->wg_3D4.y * pObj->wg_3D4.z + vec2.x) / pObj->Ig_340.x;
+  src.y = ((pObj->Ig_340.z - pObj->Ig_340.x) * pObj->wg_3D4.z * pObj->wg_3D4.x + vec2.y) / pObj->Ig_340.y;
+  src.z = ((pObj->Ig_340.x - pObj->Ig_340.y) * pObj->wg_3D4.x * pObj->wg_3D4.y + vec2.z) / pObj->Ig_340.z;
   PSVECScale(&src, &src, dt);
   PSVECScale(&src, &ab, 0.5);
   PSVECAdd(&pObj->wg_3D4, &ab, &ab);
-  dst.x = ((pObj->Ig_340.y - pObj->Ig_340.z) * ab.y * ab.z + v8.x) / pObj->Ig_340.x;
-  dst.y = (ab.z * (pObj->Ig_340.z - pObj->Ig_340.x) * ab.x + v8.y) / pObj->Ig_340.y;
-  dst.z = (ab.x * (pObj->Ig_340.x - pObj->Ig_340.y) * ab.y + v8.z) / pObj->Ig_340.z;
+  dst.x = ((pObj->Ig_340.y - pObj->Ig_340.z) * ab.y * ab.z + vec2.x) / pObj->Ig_340.x;
+  dst.y = (ab.z * (pObj->Ig_340.z - pObj->Ig_340.x) * ab.x + vec2.y) / pObj->Ig_340.y;
+  dst.z = (ab.x * (pObj->Ig_340.x - pObj->Ig_340.y) * ab.y + vec2.z) / pObj->Ig_340.z;
   PSVECScale(&dst, &dst, dt);
   PSVECAdd(&pObj->wg_3D4, &dst, &pObj->wg_3D4);
   if ( PSVECMag(&pObj->wg_3D4) > 16.0 )
   {
-    if ( 0.0 == p_wg_3D4->x && 0.0 == pObj->wg_3D4.y && 0.0 == pObj->wg_3D4.z )
+    if ( 0.0 == p_wg->x && 0.0 == pObj->wg_3D4.y && 0.0 == pObj->wg_3D4.z )
     {
       pObj->wg_3D4.z = 0.0;
       pObj->wg_3D4.y = 0.0;
-      p_wg_3D4->x = 0.0;
+      p_wg->x = 0.0;
     }
     else
     {
@@ -131,25 +134,26 @@ void __usercall CalcVel(cObj09 *pObj@<esi>, float dt)
 // FO: 0x0026A1D0 | RVA: 0x0026ADD0 | VA: 0x0066ADD0 | address: VERIFIED
 // 1.1.0 FO: 0x0026A440 | RVA: 0x0026B040 | VA: 0x0066B040 | code: same
 // called by: cObj09::move
+// call: void __usercall Calc(cObj09 *pObj@<ecx>, float dt)
 //======================================================================
-void __usercall Calc(cObj09 *pObj@<ecx>, float dt)
+void Calc(cObj09 *pObj, float dt)
 {
-  Vec b; // [esp+Ch] [ebp-94h] BYREF
-  Vec dst; // [esp+18h] [ebp-88h] BYREF
-  Vec v5; // [esp+24h] [ebp-7Ch] BYREF
-  Vec a; // [esp+30h] [ebp-70h] BYREF
-  _DWORD ab[13]; // [esp+3Ch] [ebp-64h] BYREF
-  float src_4; // [esp+70h] [ebp-30h]
-  float src_8; // [esp+74h] [ebp-2Ch]
-  float src_12; // [esp+78h] [ebp-28h]
-  float v11; // [esp+7Ch] [ebp-24h]
-  float v12; // [esp+80h] [ebp-20h]
-  float v13; // [esp+84h] [ebp-1Ch]
-  float v14; // [esp+88h] [ebp-18h]
-  float x; // [esp+8Ch] [ebp-14h]
-  float y; // [esp+90h] [ebp-10h]
-  float z; // [esp+94h] [ebp-Ch]
-  float v18; // [esp+98h] [ebp-8h]
+  Vec b;
+  Vec dst;
+  Vec vec2;
+  Vec a;
+  uint32_t ab[13];
+  float src_4;
+  float src_8;
+  float src_12;
+  float v11;
+  float v12;
+  float v13;
+  float v14;
+  float x;
+  float y;
+  float z;
+  float v18;
 
   CalcVel(pObj, dt);
   PSVECScale(&pObj->V_398, &b, dt);
@@ -199,10 +203,10 @@ void __usercall Calc(cObj09 *pObj@<ecx>, float dt)
   a.x = v11;
   a.y = v12;
   a.z = v13;
-  v5.x = x;
-  v5.y = y;
-  v5.z = z;
-  PSVECCrossProduct(&a, &v5, &a);
+  vec2.x = x;
+  vec2.y = y;
+  vec2.z = z;
+  PSVECCrossProduct(&a, &vec2, &a);
   if ( 0.0 == a.x && 0.0 == a.y && 0.0 == a.z )
   {
     a.z = 0.0;
@@ -219,10 +223,10 @@ void __usercall Calc(cObj09 *pObj@<ecx>, float dt)
   a.x = x;
   a.y = y;
   a.z = z;
-  v5.x = *(float *)&ab[0xC];
-  v5.y = src_4;
-  v5.z = src_8;
-  PSVECCrossProduct(&a, &v5, &a);
+  vec2.x = *(float *)&ab[0xC];
+  vec2.y = src_4;
+  vec2.z = src_8;
+  PSVECCrossProduct(&a, &vec2, &a);
   v11 = a.x;
   v12 = a.y;
   v13 = a.z;
@@ -235,105 +239,105 @@ void __usercall Calc(cObj09 *pObj@<ecx>, float dt)
 // 1.1.0 FO: 0x0026A7B0 | RVA: 0x0026B3B0 | VA: 0x0066B3B0 | code: same
 // called by: cObj09::move
 //======================================================================
-void __cdecl Obj09HitCheck(cObj09 *pObj)
+void Obj09HitCheck(cObj09 *pObj)
 {
-  cEffectCore *p_Eff_core_32C; // esi
-  float *p_y; // edi
-  double x; // st7
-  double v4; // st6
-  double v5; // st7
-  double v6; // st6
-  double v7; // st6
-  double v8; // st7
-  double v9; // st7
-  double v10; // st7
-  double v11; // st7
-  double v12; // st7
-  double v13; // st7
-  Vec *ab; // [esp+10h] [ebp-118h]
-  Vec *a; // [esp+14h] [ebp-114h]
-  float aa; // [esp+14h] [ebp-114h]
-  float v17; // [esp+18h] [ebp-110h]
-  float *v18; // [esp+1Ch] [ebp-10Ch]
-  float v19; // [esp+1Ch] [ebp-10Ch]
-  Vec *v20; // [esp+20h] [ebp-108h]
-  float v21; // [esp+24h] [ebp-104h]
-  float v22; // [esp+24h] [ebp-104h]
-  float v23; // [esp+24h] [ebp-104h]
-  float v24; // [esp+24h] [ebp-104h]
-  float v25; // [esp+24h] [ebp-104h]
-  float v26; // [esp+24h] [ebp-104h]
-  float v27; // [esp+28h] [ebp-100h]
-  float v28; // [esp+28h] [ebp-100h]
-  float v29; // [esp+2Ch] [ebp-FCh]
-  float v30; // [esp+2Ch] [ebp-FCh]
-  float v31; // [esp+2Ch] [ebp-FCh]
-  float v32; // [esp+2Ch] [ebp-FCh]
-  float v33; // [esp+2Ch] [ebp-FCh]
-  float v34; // [esp+2Ch] [ebp-FCh]
-  float v35; // [esp+2Ch] [ebp-FCh]
-  float v36; // [esp+2Ch] [ebp-FCh]
-  float v37; // [esp+2Ch] [ebp-FCh]
-  float v38; // [esp+2Ch] [ebp-FCh]
-  float v39; // [esp+2Ch] [ebp-FCh]
-  float v40; // [esp+30h] [ebp-F8h]
-  float v41; // [esp+30h] [ebp-F8h]
-  float v42; // [esp+30h] [ebp-F8h]
-  float v43; // [esp+30h] [ebp-F8h]
-  float v44; // [esp+30h] [ebp-F8h]
-  float v45; // [esp+30h] [ebp-F8h]
-  float scale; // [esp+30h] [ebp-F8h]
-  float v47; // [esp+30h] [ebp-F8h]
-  float v48; // [esp+30h] [ebp-F8h]
-  float v49; // [esp+30h] [ebp-F8h]
-  Vec v50; // [esp+34h] [ebp-F4h] BYREF
-  Vec v51; // [esp+40h] [ebp-E8h] BYREF
-  Vec a3; // [esp+4Ch] [ebp-DCh] BYREF
-  Vec b; // [esp+58h] [ebp-D0h] BYREF
-  Vec v54; // [esp+64h] [ebp-C4h] BYREF
-  Vec v55; // [esp+70h] [ebp-B8h] BYREF
-  Vec dst; // [esp+7Ch] [ebp-ACh] BYREF
-  Vec src; // [esp+88h] [ebp-A0h] BYREF
-  float m[3][4]; // [esp+94h] [ebp-94h] BYREF
-  float inv[3][4]; // [esp+C4h] [ebp-64h] BYREF
-  float v60[3][4]; // [esp+F4h] [ebp-34h] BYREF
+  cEffectCore *p_Eff_core;
+  float *p_y;
+  double x;
+  double v4;
+  double v5;
+  double v6;
+  double v7;
+  double v8;
+  double v9;
+  double v10;
+  double v11;
+  double v12;
+  double v13;
+  Vec *ab;
+  Vec *a;
+  float aa;
+  float v17;
+  float *v18;
+  float scale2;
+  Vec *p_Eff_core2;
+  float size_y;
+  float v22;
+  float size_y2;
+  float size_z;
+  float pSVECMagRet;
+  float v26;
+  float v27;
+  float v28;
+  float size_x;
+  float v30;
+  float v31;
+  float size_x2;
+  float v33;
+  float size_y3;
+  float v35;
+  float v36;
+  float v37;
+  float v38;
+  float v39;
+  float size_x3;
+  float size_z2;
+  float v42;
+  float size_z3;
+  float pSVECMagRet2;
+  float v45;
+  float scale;
+  float scale3;
+  float pSVECDotProductRet;
+  float scale4;
+  Vec vec2;
+  Vec vec3;
+  Vec vec4;
+  Vec b;
+  Vec vec5;
+  Vec vec6;
+  Vec dst;
+  Vec src;
+  float m[3][4];
+  float inv[3][4];
+  float dst2[3][4];
 
   if ( pObj->id_100 == 9 && pObj != pObj_ck )
   {
-    p_Eff_core_32C = &pObj_ck->Eff_core_32C;
-    v20 = (Vec *)&pObj_ck->Eff_core_32C;
+    p_Eff_core = &pObj_ck->Eff_core_32C;
+    p_Eff_core2 = (Vec *)&pObj_ck->Eff_core_32C;
     PSMTXCopy(pObj->R_368, m);
     ab = &pObj->X_35C;
     TransMatrix(m, &pObj->X_35C);
     PSMTXInverse(m, inv);
-    PSMTXCopy((const float (*)[4])&p_Eff_core_32C[3].cEffectCore_field_C, v60);
-    a = (Vec *)&p_Eff_core_32C[3];
-    TransMatrix(v60, (Vec *)&p_Eff_core_32C[3]);
+    PSMTXCopy((const float (*)[4])&p_Eff_core[3].cEffectCore_field_C, dst2);
+    a = (Vec *)&p_Eff_core[3];
+    TransMatrix(dst2, (Vec *)&p_Eff_core[3]);
     v17 = 0.0;
     p_y = &pos_tbl[0].y;
-    v55.z = 0.0;
-    v55.y = 0.0;
+    vec6.z = 0.0;
+    vec6.y = 0.0;
     v18 = &pos_tbl[0].y;
-    v55.x = 0.0;
+    vec6.x = 0.0;
     while ( 1 )
     {
-      v51.x = p_y[0xFFFFFFFF] * *(float *)&p_Eff_core_32C[8].Call_no_4;
-      v51.y = *p_y * *(float *)&p_Eff_core_32C[8].Core_pEm_8;
-      v51.z = p_y[1] * *(float *)&p_Eff_core_32C[8].cEffectCore_field_C;
-      PSMTXMultVec(v60, &v51, &a3);
-      PSMTXMultVec(v60, &v55, &v55);
-      PSMTXMultVec(inv, &a3, &v54);
-      PSMTXMultVec(inv, &v55, &v55);
-      v40 = -pObj->size_3B0.x;
-      x = v54.x;
-      v4 = v40;
-      if ( v40 * 0.5 < v54.x && pObj->size_3B0.x * 0.5 > x )
+      vec3.x = p_y[-1] * *(float *)&p_Eff_core[8].Call_no_4;
+      vec3.y = *p_y * *(float *)&p_Eff_core[8].Core_pEm_8;
+      vec3.z = p_y[1] * *(float *)&p_Eff_core[8].cEffectCore_field_C;
+      PSMTXMultVec(dst2, &vec3, &vec4);
+      PSMTXMultVec(dst2, &vec6, &vec6);
+      PSMTXMultVec(inv, &vec4, &vec5);
+      PSMTXMultVec(inv, &vec6, &vec6);
+      size_x3 = -pObj->size_3B0.x;
+      x = vec5.x;
+      v4 = size_x3;
+      if ( size_x3 * 0.5 < vec5.x && pObj->size_3B0.x * 0.5 > x )
       {
-        v21 = -pObj->size_3B0.y;
-        if ( v21 * 0.5 < v54.y && pObj->size_3B0.y * 0.5 > v54.y )
+        size_y = -pObj->size_3B0.y;
+        if ( size_y * 0.5 < vec5.y && pObj->size_3B0.y * 0.5 > vec5.y )
         {
-          v41 = -pObj->size_3B0.z;
-          if ( v41 * 0.5 < v54.z && v54.z < 0.5 * pObj->size_3B0.z )
+          size_z2 = -pObj->size_3B0.z;
+          if ( size_z2 * 0.5 < vec5.z && vec5.z < 0.5 * pObj->size_3B0.z )
             break;
         }
       }
@@ -344,8 +348,8 @@ LABEL_62:
       {
         if ( 0.0 != v17 )
         {
-          v19 = v17 * obj_hosei_ratio;
-          PSVECScale(&src, &b, v19);
+          scale2 = v17 * obj_hosei_ratio;
+          PSVECScale(&src, &b, scale2);
           PSVECAdd(a, &b, a);
           aa = -obj_hosei_ratio * v17;
           PSVECScale(&src, &b, aa);
@@ -355,8 +359,8 @@ LABEL_62:
       }
     }
     v27 = 1.0e16;
-    v29 = -pObj->size_3B0.x;
-    if ( (x - v29) * (v55.x - v29) < 0.0 )
+    size_x = -pObj->size_3B0.x;
+    if ( (x - size_x) * (vec6.x - size_x) < 0.0 )
     {
       v30 = x - v4;
       v31 = fabsf(v30);
@@ -367,12 +371,12 @@ LABEL_62:
         src.z = 0.0;
         v5 = 0.0;
         v27 = v31;
-        v6 = v54.x;
+        v6 = vec5.x;
 LABEL_15:
-        if ( (v6 - pObj->size_3B0.x) * (v55.x - pObj->size_3B0.x) < 0.0 )
+        if ( (v6 - pObj->size_3B0.x) * (vec6.x - pObj->size_3B0.x) < 0.0 )
         {
-          v32 = v6 - pObj->size_3B0.x;
-          v33 = fabsf(v32);
+          size_x2 = v6 - pObj->size_3B0.x;
+          v33 = fabsf(size_x2);
           if ( v27 <= (double)v33 )
           {
             v5 = 0.0;
@@ -386,10 +390,10 @@ LABEL_15:
             v27 = v33;
           }
         }
-        v34 = -pObj->size_3B0.y;
-        if ( (v54.y - v34) * (v55.y - v34) < 0.0 )
+        size_y3 = -pObj->size_3B0.y;
+        if ( (vec5.y - size_y3) * (vec6.y - size_y3) < 0.0 )
         {
-          v22 = v54.y - v21;
+          v22 = vec5.y - size_y;
           v35 = fabsf(v22);
           if ( v27 <= (double)v35 )
           {
@@ -404,10 +408,10 @@ LABEL_15:
             v27 = v35;
           }
         }
-        if ( (v54.y - pObj->size_3B0.y) * (v55.y - pObj->size_3B0.y) < 0.0 )
+        if ( (vec5.y - pObj->size_3B0.y) * (vec6.y - pObj->size_3B0.y) < 0.0 )
         {
-          v23 = v54.y - pObj->size_3B0.y;
-          v36 = fabsf(v23);
+          size_y2 = vec5.y - pObj->size_3B0.y;
+          v36 = fabsf(size_y2);
           if ( v27 <= (double)v36 )
           {
             v5 = 0.0;
@@ -421,10 +425,10 @@ LABEL_15:
             v27 = v36;
           }
         }
-        v24 = -pObj->size_3B0.z;
-        if ( (v54.z - v24) * (v55.z - v24) < 0.0 )
+        size_z = -pObj->size_3B0.z;
+        if ( (vec5.z - size_z) * (vec6.z - size_z) < 0.0 )
         {
-          v42 = v54.z - v41;
+          v42 = vec5.z - size_z2;
           v37 = fabsf(v42);
           if ( v27 <= (double)v37 )
           {
@@ -439,10 +443,10 @@ LABEL_15:
             v27 = v37;
           }
         }
-        if ( (v54.z - pObj->size_3B0.z) * (v55.z - pObj->size_3B0.z) < 0.0 )
+        if ( (vec5.z - pObj->size_3B0.z) * (vec6.z - pObj->size_3B0.z) < 0.0 )
         {
-          v43 = v54.z - pObj->size_3B0.z;
-          v38 = fabsf(v43);
+          size_z3 = vec5.z - pObj->size_3B0.z;
+          v38 = fabsf(size_z3);
           if ( v27 <= (double)v38 )
           {
             v5 = 0.0;
@@ -471,11 +475,11 @@ LABEL_15:
         v39 = v8;
         if ( v17 < v8 )
           v17 = v8;
-        v44 = PSVECMag(&pObj->size_3B0);
-        v25 = PSVECMag((const Vec *)&p_Eff_core_32C[8].Call_no_4);
-        v9 = v44;
-        if ( v25 > (double)v44 )
-          v9 = v25;
+        pSVECMagRet2 = PSVECMag(&pObj->size_3B0);
+        pSVECMagRet = PSVECMag((const Vec *)&p_Eff_core[8].Call_no_4);
+        v9 = pSVECMagRet2;
+        if ( pSVECMagRet > (double)pSVECMagRet2 )
+          v9 = pSVECMagRet;
         v45 = v9;
         if ( v45 * obj_max_ratio < v27 )
         {
@@ -483,12 +487,12 @@ LABEL_15:
           if ( 0.0 == src.x && 0.0 == src.y && 0.0 == src.z )
             src.y = 1.0;
           PSVECNormalize(&src, &src);
-          v10 = *(float *)&p_Eff_core_32C[1].Core_flg_0 * 2.0;
+          v10 = *(float *)&p_Eff_core[1].Core_flg_0 * 2.0;
           if ( pObj->m_33C <= v10 )
           {
             v11 = 2.0 * pObj->m_33C;
-            if ( *(float *)&p_Eff_core_32C[1].Core_flg_0 <= v11 )
-              v11 = *(float *)&p_Eff_core_32C[1].Core_flg_0 + pObj->m_33C;
+            if ( *(float *)&p_Eff_core[1].Core_flg_0 <= v11 )
+              v11 = *(float *)&p_Eff_core[1].Core_flg_0 + pObj->m_33C;
             v26 = v11;
           }
           else
@@ -500,113 +504,112 @@ LABEL_15:
           AddForce(pObj_ck, a, &dst);
           PSVECScale(&dst, &dst, -1.0);
           AddForce(pObj, ab, &dst);
-          p_Eff_core_32C = (cEffectCore *)v20;
+          p_Eff_core = (cEffectCore *)p_Eff_core2;
         }
         if ( obj_max_dist < (double)v27 )
           v39 = obj_max_dist;
-        v12 = *(float *)&p_Eff_core_32C[1].Core_flg_0 * 2.0;
+        v12 = *(float *)&p_Eff_core[1].Core_flg_0 * 2.0;
         if ( pObj->m_33C <= v12 )
         {
           v13 = 2.0 * pObj->m_33C;
-          if ( *(float *)&p_Eff_core_32C[1].Core_flg_0 <= v13 )
-            v13 = *(float *)&p_Eff_core_32C[1].Core_flg_0 + pObj->m_33C;
+          if ( *(float *)&p_Eff_core[1].Core_flg_0 <= v13 )
+            v13 = *(float *)&p_Eff_core[1].Core_flg_0 + pObj->m_33C;
           v28 = v13;
         }
         else
         {
           v28 = v12;
         }
-        v47 = v28 * sprg * v39;
-        PSVECScale(&src, &dst, v47);
-        AddForce(pObj_ck, &a3, &dst);
+        scale3 = v28 * sprg * v39;
+        PSVECScale(&src, &dst, scale3);
+        AddForce(pObj_ck, &vec4, &dst);
         PSVECScale(&dst, &dst, -1.0);
-        AddForce(pObj, &a3, &dst);
-        PSVECCrossProduct(v20 + 0xA, &v51, &b);
-        PSVECAdd(v20 + 9, &b, &b);
-        v48 = PSVECDotProduct(&src, &b);
-        PSVECScale(&src, &v50, v48);
-        v49 = v28 * dmp_ratio * v48;
-        PSVECScale(&src, &dst, v49);
-        AddForce(pObj_ck, &a3, &dst);
+        AddForce(pObj, &vec4, &dst);
+        PSVECCrossProduct(p_Eff_core2 + 0xA, &vec3, &b);
+        PSVECAdd(p_Eff_core2 + 9, &b, &b);
+        pSVECDotProductRet = PSVECDotProduct(&src, &b);
+        PSVECScale(&src, &vec2, pSVECDotProductRet);
+        scale4 = v28 * dmp_ratio * pSVECDotProductRet;
+        PSVECScale(&src, &dst, scale4);
+        AddForce(pObj_ck, &vec4, &dst);
         PSVECScale(&dst, &dst, -1.0);
-        AddForce(pObj, &a3, &dst);
+        AddForce(pObj, &vec4, &dst);
         PSVECScale(&pObj->V_398, &pObj->V_398, hit_v_dmp_rate);
-        PSVECScale(v20 + 9, v20 + 9, hit_v_dmp_rate);
+        PSVECScale(p_Eff_core2 + 9, p_Eff_core2 + 9, hit_v_dmp_rate);
         PSVECScale(&pObj->wg_3D4, &pObj->wg_3D4, hit_w_dmp_rate);
-        PSVECScale(v20 + 0xE, v20 + 0xE, hit_w_dmp_rate);
-        p_Eff_core_32C = (cEffectCore *)v20;
+        PSVECScale(p_Eff_core2 + 0xE, p_Eff_core2 + 0xE, hit_w_dmp_rate);
+        p_Eff_core = (cEffectCore *)p_Eff_core2;
         p_y = v18;
         goto LABEL_62;
       }
-      x = v54.x;
+      x = vec5.x;
     }
     v6 = x;
     v5 = 0.0;
     goto LABEL_15;
   }
 }
-// 807984: using guessed type float obj_move_pow;
-// 8079EC: using guessed type float flt_8079EC;
 
 //======================================================================
 // lu
 // FO: 0x0026B2C0 | RVA: 0x0026BEC0 | VA: 0x0066BEC0 | address: VERIFIED
 // 1.1.0 FO: 0x0026B530 | RVA: 0x0026C130 | VA: 0x0066C130 | code: changed
 // called by: LinerEquation3, calcPointHit
+// call: double __usercall lu@<st0>(int a1@<edx>, int a2@<edi>)
 //======================================================================
-double __usercall lu@<st0>(int a1@<edx>, int a2@<edi>)
+double lu(int a1, int a2)
 {
-  double v2; // st7
-  double v3; // st6
-  int v4; // esi
-  int v5; // ecx
-  double v6; // rt0
-  double v7; // rt1
-  double v8; // st6
-  double v9; // st7
-  double v10; // st5
-  double v11; // st5
-  double v12; // st5
-  double v13; // st4
-  int v14; // esi
-  int v15; // ebx
-  int v16; // edx
-  double v17; // st5
-  int v18; // edx
-  double v19; // st5
-  int v20; // edx
-  double v21; // st5
-  int v22; // edx
-  double v23; // st5
-  int v24; // edx
-  double v25; // st5
-  int v26; // eax
-  double v27; // st5
-  int v28; // eax
-  int v29; // ebx
-  double v30; // st4
-  double v31; // st4
-  int v32; // esi
-  unsigned int v33; // edx
-  int v34; // eax
-  double v35; // st3
-  float *v36; // edx
-  int v37; // ebx
-  int v38; // eax
-  double v39; // st3
-  int v41; // [esp+4h] [ebp-30h]
-  int v42; // [esp+8h] [ebp-2Ch]
-  int v43; // [esp+Ch] [ebp-28h]
-  float v44; // [esp+10h] [ebp-24h]
-  float *v45; // [esp+14h] [ebp-20h]
-  unsigned int v46; // [esp+14h] [ebp-20h]
-  int *v47; // [esp+18h] [ebp-1Ch]
-  int v48; // [esp+18h] [ebp-1Ch]
-  float v49; // [esp+1Ch] [ebp-18h]
-  float v50; // [esp+1Ch] [ebp-18h]
-  int v51; // [esp+1Ch] [ebp-18h]
-  float v52; // [esp+20h] [ebp-14h]
-  float v53[3]; // [esp+24h] [ebp-10h] BYREF
+  double v2;
+  double v3;
+  int v4;
+  int v5;
+  double v6;
+  double v7;
+  double v8;
+  double v9;
+  double v10;
+  double v11;
+  double v12;
+  double v13;
+  int v14;
+  int v15;
+  int v16;
+  double v17;
+  int v18;
+  double v19;
+  int v20;
+  double v21;
+  int v22;
+  double v23;
+  int v24;
+  double v25;
+  int v26;
+  double v27;
+  int v28;
+  int v29;
+  double v30;
+  double v31;
+  int v32;
+  uint32_t v33;
+  int v34;
+  double v35;
+  float *v36;
+  int v37;
+  int v38;
+  double v39;
+  int v41;
+  int v42;
+  int v43;
+  float v44;
+  float *v45;
+  uint32_t v46;
+  int *v47;
+  int v48;
+  float v49;
+  float v50;
+  int v51;
+  float v52;
+  float v53[3];
 
   v2 = 0.0;
   v44 = 0.0;
@@ -620,15 +623,15 @@ double __usercall lu@<st0>(int a1@<edx>, int a2@<edi>)
     v7 = v3;
     v8 = v2;
     v9 = v7;
-    *(_DWORD *)((char *)&v53[v4] + a1 - (_DWORD)v53) = v4;
+    *(uint32_t *)((char *)&v53[v4] + a1 - (uint32_t)v53) = v4;
     v49 = v8;
-    v10 = v45[0xFFFFFFFE];
+    v10 = v45[-2];
     if ( v10 < v8 )
       v10 = -v10;
     v52 = v10;
     if ( v52 > v8 )
       v49 = v52;
-    v11 = v45[0xFFFFFFFF];
+    v11 = v45[-1];
     if ( v11 < v8 )
       v11 = -v11;
     v52 = v11;
@@ -663,7 +666,7 @@ double __usercall lu@<st0>(int a1@<edx>, int a2@<edi>)
             v47 = (int *)(a1 + 4 * v14 + 8);
             do
             {
-              v16 = v47[0xFFFFFFFE];
+              v16 = v47[-2];
               v52 = *(float *)(a2 + 4 * (v16 + v14 + 2 * v16));
               v17 = v52;
               if ( v52 < v8 )
@@ -675,7 +678,7 @@ double __usercall lu@<st0>(int a1@<edx>, int a2@<edi>)
                 v50 = v52;
                 v5 = v15;
               }
-              v18 = v47[0xFFFFFFFF];
+              v18 = v47[-1];
               v52 = *(float *)(a2 + 4 * (v18 + v14 + 2 * v18));
               v19 = v52;
               if ( v52 < v8 )
@@ -719,7 +722,7 @@ double __usercall lu@<st0>(int a1@<edx>, int a2@<edi>)
           }
           for ( ; v15 < 3; ++v15 )
           {
-            v24 = *(_DWORD *)(a1 + 4 * v15);
+            v24 = *(uint32_t *)(a1 + 4 * v15);
             v52 = *(float *)(a2 + 4 * (v24 + v14 + 2 * v24));
             v25 = v52;
             if ( v52 < v8 )
@@ -734,12 +737,12 @@ double __usercall lu@<st0>(int a1@<edx>, int a2@<edi>)
             a1 = v43;
           }
         }
-        v26 = *(_DWORD *)(a1 + 4 * v5);
+        v26 = *(uint32_t *)(a1 + 4 * v5);
         if ( v5 != v14 )
         {
-          *(_DWORD *)(a1 + 4 * v5) = *(_DWORD *)(a1 + 4 * v14);
+          *(uint32_t *)(a1 + 4 * v5) = *(uint32_t *)(a1 + 4 * v14);
           v44 = -v44;
-          *(_DWORD *)(a1 + 4 * v14) = v26;
+          *(uint32_t *)(a1 + 4 * v14) = v26;
         }
         v41 = 3 * v26;
         v27 = *(float *)(a2 + 4 * (v14 + 3 * v26));
@@ -753,7 +756,7 @@ double __usercall lu@<st0>(int a1@<edx>, int a2@<edi>)
         {
           do
           {
-            v29 = 3 * *(_DWORD *)(a1 + 4 * v48);
+            v29 = 3 * *(uint32_t *)(a1 + 4 * v48);
             v5 = v51;
             v52 = *(float *)(a2 + 4 * (v29 + v14)) / v27;
             v30 = v52;
@@ -793,7 +796,7 @@ double __usercall lu@<st0>(int a1@<edx>, int a2@<edi>)
                 v37 += 4;
                 ++v36;
                 --v38;
-                v36[0xFFFFFFFF] = v39 - *(float *)(v37 - 4) * v31;
+                v36[-1] = v39 - *(float *)(v37 - 4) * v31;
               }
               while ( v38 );
               a1 = v43;
@@ -822,41 +825,42 @@ double __usercall lu@<st0>(int a1@<edx>, int a2@<edi>)
 // FO: 0x0026B7C0 | RVA: 0x0026C3C0 | VA: 0x0066C3C0 | address: VERIFIED
 // 1.1.0 FO: 0x0026BA40 | RVA: 0x0026C640 | VA: 0x0066C640 | code: same
 // called by: LinerEquation3, calcPointHit
+// call: int __usercall solve@<eax>(int a1@<eax>, int a2, int a3, float *a4)
 //======================================================================
-int __usercall solve@<eax>(int a1@<eax>, int a2, int a3, float *a4)
+int solve(int a1, int a2, int a3, float *a4)
 {
-  int v4; // edi
-  float *v5; // edx
-  int v6; // eax
-  int v7; // ebx
-  int v8; // esi
-  int v9; // eax
-  float *v10; // edx
-  int v11; // esi
-  int v12; // ebx
-  int v13; // edi
-  int v14; // ecx
-  float *v15; // edx
-  unsigned int v16; // eax
-  double v17; // st6
-  int v18; // eax
-  double v19; // st7
-  int result; // eax
-  float *v21; // [esp+Ch] [ebp-10h]
-  int i; // [esp+10h] [ebp-Ch]
-  int v23; // [esp+14h] [ebp-8h]
-  float v24; // [esp+18h] [ebp-4h]
-  float v25; // [esp+18h] [ebp-4h]
-  float v26; // [esp+18h] [ebp-4h]
-  float v27; // [esp+18h] [ebp-4h]
-  float v28; // [esp+18h] [ebp-4h]
+  int v4;
+  float *v5;
+  int v6;
+  int v7;
+  int v8;
+  int v9;
+  float *v10;
+  int v11;
+  int v12;
+  int v13;
+  int v14;
+  float *v15;
+  uint32_t v16;
+  double v17;
+  int v18;
+  double v19;
+  int result;
+  float *v21;
+  int i;
+  int v23;
+  float v24;
+  float v25;
+  float v26;
+  float v27;
+  float v28;
 
   v4 = 0;
   v5 = a4;
-  v6 = a1 - (_DWORD)a4;
+  v6 = a1 - (uint32_t)a4;
   for ( i = v6; ; v6 = i )
   {
-    v7 = *(_DWORD *)((char *)v5 + v6);
+    v7 = *(uint32_t *)((char *)v5 + v6);
     v8 = 0;
     v24 = *(float *)(a3 + 4 * v7);
     if ( v4 > 0 )
@@ -881,7 +885,7 @@ int __usercall solve@<eax>(int a1@<eax>, int a2, int a3, float *a4)
   v23 = 0;
   do
   {
-    v12 = *(_DWORD *)((char *)v10 + i);
+    v12 = *(uint32_t *)((char *)v10 + i);
     v25 = *v10;
     v13 = v11;
     if ( v11 < 3 )
@@ -895,13 +899,13 @@ int __usercall solve@<eax>(int a1@<eax>, int a2, int a3, float *a4)
         do
         {
           v14 += 0x10;
-          v17 = v15[0xFFFFFFFE];
+          v17 = v15[-2];
           v15 += 4;
           --v16;
           v26 = v25 - v17 * *(float *)(v14 - 0x10);
-          v27 = v26 - *(float *)(v14 - 0xC) * v15[0xFFFFFFFB];
-          v28 = v27 - *(float *)(v14 - 8) * v15[0xFFFFFFFC];
-          v25 = v28 - *(float *)(v14 - 4) * v15[0xFFFFFFFD];
+          v27 = v26 - *(float *)(v14 - 0xC) * v15[-5];
+          v28 = v27 - *(float *)(v14 - 8) * v15[-4];
+          v25 = v28 - *(float *)(v14 - 4) * v15[-3];
         }
         while ( v16 );
         v10 = v21;
@@ -937,18 +941,18 @@ int __usercall solve@<eax>(int a1@<eax>, int a2, int a3, float *a4)
 // 1.1.0 FO: 0x0026BC70 | RVA: 0x0026C870 | VA: 0x0066C870 | code: changed
 // called by: nobody found
 //======================================================================
-double __cdecl LinerEquation3(int a1, int a2, float *a3)
+double LinerEquation3(int a1, int a2, float *a3)
 {
-  double result; // st7
-  float v4; // [esp+8h] [ebp-14h]
-  _BYTE v5[12]; // [esp+Ch] [ebp-10h] BYREF
+  double result;
+  float luRet;
+  uint8_t v5[12];
 
-  v4 = lu((int)v5, a1);
-  result = v4;
-  if ( 0.0 != v4 )
+  luRet = lu((int)v5, a1);
+  result = luRet;
+  if ( 0.0 != luRet )
   {
     solve((int)v5, a1, a2, a3);
-    return v4;
+    return luRet;
   }
   return result;
 }
@@ -958,81 +962,82 @@ double __cdecl LinerEquation3(int a1, int a2, float *a3)
 // FO: 0x0026BA60 | RVA: 0x0026C660 | VA: 0x0066C660 | address: VERIFIED
 // 1.1.0 FO: 0x0026BCE0 | RVA: 0x0026C8E0 | VA: 0x0066C8E0 | code: changed
 // called by: cObj09::move
+// call: void __usercall calcPointHit( const Vec *a1@<edx>, const Vec *a2@<ecx>, int a3@<esi>, const Vec *a4, const Vec *a5, Vec *a6)
 //======================================================================
-void __usercall calcPointHit(
-        const Vec *a1@<edx>,
-        const Vec *a2@<ecx>,
-        int a3@<esi>,
-        const Vec *a4,
-        const Vec *a5,
-        Vec *a6)
+void calcPointHit(
+        const Vec *src2,
+        const Vec *vec2,
+        int obj09,
+        const Vec *vec3,
+        const Vec *vec4,
+        Vec *vec5)
 {
-  double v7; // st7
-  double v8; // st7
-  float scale; // [esp+0h] [ebp-A8h]
-  float v10; // [esp+Ch] [ebp-9Ch]
-  float v11; // [esp+Ch] [ebp-9Ch]
-  float v13; // [esp+14h] [ebp-94h]
-  float v14; // [esp+14h] [ebp-94h]
-  float v15; // [esp+14h] [ebp-94h]
-  float v16; // [esp+18h] [ebp-90h]
-  float v17; // [esp+18h] [ebp-90h]
-  float v18; // [esp+1Ch] [ebp-8Ch]
-  float v19; // [esp+1Ch] [ebp-8Ch]
-  float v20; // [esp+1Ch] [ebp-8Ch]
-  float v21; // [esp+1Ch] [ebp-8Ch]
-  float v22; // [esp+1Ch] [ebp-8Ch]
-  float v23; // [esp+1Ch] [ebp-8Ch]
-  float v24; // [esp+1Ch] [ebp-8Ch]
-  float v25; // [esp+1Ch] [ebp-8Ch]
-  Vec a; // [esp+20h] [ebp-88h] BYREF
-  Vec dst; // [esp+2Ch] [ebp-7Ch] BYREF
-  Vec a_b; // [esp+38h] [ebp-70h] BYREF
-  Vec ab; // [esp+44h] [ebp-64h] BYREF
-  Vec axb; // [esp+50h] [ebp-58h] BYREF
-  Vec src; // [esp+5Ch] [ebp-4Ch] BYREF
-  Vec b; // [esp+68h] [ebp-40h] BYREF
-  Vec v; // [esp+74h] [ebp-34h] BYREF
-  float v34; // [esp+80h] [ebp-28h] BYREF
-  float v35; // [esp+84h] [ebp-24h]
-  float v36; // [esp+88h] [ebp-20h]
-  float v37; // [esp+8Ch] [ebp-1Ch]
-  float v38; // [esp+90h] [ebp-18h]
-  float v39; // [esp+94h] [ebp-14h]
-  float v40; // [esp+98h] [ebp-10h]
-  float v41; // [esp+9Ch] [ebp-Ch]
-  float v42; // [esp+A0h] [ebp-8h]
+  double v7;
+  double v8;
+  float scale;
+  float v10;
+  float v11;
+  float v13;
+  float pSVECMagRet;
+  float src3;
+  float scale2;
+  float v17;
+  float pSVECDotProductRet;
+  float scale3;
+  float scale4;
+  float pSVECDotProductRet2;
+  float pSVECMagRet2;
+  float scale5;
+  float v24;
+  float luRet;
+  Vec a;
+  Vec dst;
+  Vec a_b;
+  Vec ab;
+  Vec axb;
+  Vec src;
+  Vec b;
+  Vec v;
+  float v34;
+  float v35;
+  float v36;
+  float v37;
+  float v38;
+  float v39;
+  float v40;
+  float v41;
+  float v42;
 
-  PSVECSubtract(a2, a6, &v);
-  v18 = PSVECDotProduct(a1, &v);
+  PSVECSubtract(vec2, vec5, &v);
+  pSVECDotProductRet = PSVECDotProduct(src2, &v);
   if ( 0.0 == v.x && 0.0 == v.y && 0.0 == v.z )
     v.y = 1.0;
   PSVECNormalize(&v, &v);
-  PSVECScale(&v, &v, v18);
-  v19 = PSVECMag(&v);
-  PSVECScale(a1, &b, v19);
-  PSVECAdd(a4 + 4, &b, (Vec *)&a4[4]);
-  if ( max_in_dist < (double)v19 )
-    v19 = max_in_dist;
-  v20 = a4[1].y * sprg * v19;
-  PSVECScale(a1, &v, v20);
-  PSVECSubtract(a2, (const Vec *)(a3 + 0x35C), &b);
+  PSVECScale(&v, &v, pSVECDotProductRet);
+  scale3 = PSVECMag(&v);
+  PSVECScale(src2, &b, scale3);
+  PSVECAdd(vec3 + 4, &b, (Vec *)&vec3[4]);
+  if ( max_in_dist < (double)scale3 )
+    scale3 = max_in_dist;
+  scale4 = vec3[1].y * sprg * scale3;
+  PSVECScale(src2, &v, scale4);
+  PSVECSubtract(vec2, (const Vec *)(obj09 + 0x35C), &b);
   PSVECCrossProduct(&b, &v, &axb);
-  PSVECAdd((const Vec *)(a3 + 0x3BC), &v, (Vec *)(a3 + 0x3BC));
-  PSVECAdd((const Vec *)(a3 + 0x3C8), &axb, (Vec *)(a3 + 0x3C8));
-  PSVECCrossProduct(a4 + 0xA, a5, &ab);
-  PSVECAdd(a4 + 9, &ab, &ab);
-  v21 = PSVECDotProduct(a1, &ab);
-  PSVECScale(a1, &dst, v21);
-  v16 = a4[1].y * dmp_ratio * v21;
-  PSVECScale(a1, &v, v16);
-  PSVECSubtract(a2, (const Vec *)(a3 + 0x35C), &b);
+  PSVECAdd((const Vec *)(obj09 + 0x3BC), &v, (Vec *)(obj09 + 0x3BC));
+  PSVECAdd((const Vec *)(obj09 + 0x3C8), &axb, (Vec *)(obj09 + 0x3C8));
+  PSVECCrossProduct(vec3 + 0xA, vec4, &ab);
+  PSVECAdd(vec3 + 9, &ab, &ab);
+  pSVECDotProductRet2 = PSVECDotProduct(src2, &ab);
+  PSVECScale(src2, &dst, pSVECDotProductRet2);
+  scale2 = vec3[1].y * dmp_ratio * pSVECDotProductRet2;
+  PSVECScale(src2, &v, scale2);
+  PSVECSubtract(vec2, (const Vec *)(obj09 + 0x35C), &b);
   PSVECCrossProduct(&b, &v, &axb);
-  PSVECAdd((const Vec *)(a3 + 0x3BC), &v, (Vec *)(a3 + 0x3BC));
-  PSVECAdd((const Vec *)(a3 + 0x3C8), &axb, (Vec *)(a3 + 0x3C8));
+  PSVECAdd((const Vec *)(obj09 + 0x3BC), &v, (Vec *)(obj09 + 0x3BC));
+  PSVECAdd((const Vec *)(obj09 + 0x3C8), &axb, (Vec *)(obj09 + 0x3C8));
   PSVECSubtract(&ab, &dst, &src);
-  v22 = PSVECMag(&dst);
-  v23 = a4[1].y * frc_ratio_687 * v22;
+  pSVECMagRet2 = PSVECMag(&dst);
+  scale5 = vec3[1].y * frc_ratio_687 * pSVECMagRet2;
   if ( 0.0 == src.x && 0.0 == src.y && 0.0 == src.z )
   {
     v.z = 0.0;
@@ -1043,12 +1048,12 @@ void __usercall calcPointHit(
   {
     PSVECNormalize(&src, &v);
   }
-  PSVECScale(&v, &v, v23);
-  PSVECSubtract(a2, a4 + 4, &a_b);
-  v24 = 1.0 / a4[1].z;
-  v17 = 1.0 / a4[2].x;
-  v10 = 1.0 / a4[2].y;
-  v13 = 1.0 / a4[1].y;
+  PSVECScale(&v, &v, scale5);
+  PSVECSubtract(vec2, vec3 + 4, &a_b);
+  v24 = 1.0 / vec3[1].z;
+  v17 = 1.0 / vec3[2].x;
+  v10 = 1.0 / vec3[2].y;
+  v13 = 1.0 / vec3[1].y;
   v34 = a_b.y * v10 * a_b.y + a_b.z * v17 * a_b.z + v13;
   v35 = -v10 * a_b.x * a_b.y;
   v36 = -v17 * a_b.x * a_b.z;
@@ -1061,27 +1066,27 @@ void __usercall calcPointHit(
   axb.x = -src.x * 2.0;
   axb.y = -src.y * 2.0;
   axb.z = 2.0 * -src.z;
-  v25 = lu((int)&a, (int)&v34);
+  luRet = lu((int)&a, (int)&v34);
   v7 = 0.0;
-  if ( 0.0 != v25 )
+  if ( 0.0 != luRet )
   {
     solve((int)&a, (int)&v34, (int)&axb, &b.x);
     v7 = 0.0;
   }
-  if ( v7 == v25 )
+  if ( v7 == luRet )
     goto LABEL_19;
   v.x = b.x;
   v.y = b.y;
   v.z = b.z;
-  v14 = PSVECMag(&v);
-  v11 = PSVECMag(&dst) * MUE * a4[1].y;
-  v8 = v14;
-  if ( v11 < (double)v14 )
+  pSVECMagRet = PSVECMag(&v);
+  v11 = PSVECMag(&dst) * MUE * vec3[1].y;
+  v8 = pSVECMagRet;
+  if ( v11 < (double)pSVECMagRet )
   {
     if ( v8 > 0.0 )
     {
-      v15 = v11 / v8;
-      scale = SQRTF(v15);
+      src3 = v11 / v8;
+      scale = SQRTF(src3);
       PSVECScale(&v, &v, scale);
       goto LABEL_20;
     }
@@ -1092,145 +1097,145 @@ LABEL_19:
     v.x = v7;
   }
 LABEL_20:
-  PSVECSubtract(a2, (const Vec *)(a3 + 0x35C), &a);
+  PSVECSubtract(vec2, (const Vec *)(obj09 + 0x35C), &a);
   PSVECCrossProduct(&a, &v, &b);
-  PSVECAdd((const Vec *)(a3 + 0x3BC), &v, (Vec *)(a3 + 0x3BC));
-  PSVECAdd((const Vec *)(a3 + 0x3C8), &b, (Vec *)(a3 + 0x3C8));
+  PSVECAdd((const Vec *)(obj09 + 0x3BC), &v, (Vec *)(obj09 + 0x3BC));
+  PSVECAdd((const Vec *)(obj09 + 0x3C8), &b, (Vec *)(obj09 + 0x3C8));
 }
-// 807A28: using guessed type float frc_ratio_687;
 
 //======================================================================
 // cObj09::move
 // FO: 0x0026C140 | RVA: 0x0026CD40 | VA: 0x0066CD40 | address: VERIFIED
 // 1.1.0 FO: 0x0026C3C0 | RVA: 0x0026CFC0 | VA: 0x0066CFC0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cObj09::move(cObj09 *this)
+void cObj09::move(cObj09 *this)
 {
-  cEffectCore *p_Eff_core_32C; // edi
-  cObj *m_pAlive_14; // esi
-  float v3; // ecx
-  float v4; // edx
-  cEffectCore *v5; // ebx
-  Vec *v6; // esi
-  double v7; // st7
-  float v8; // ecx
-  float v9; // edx
-  float v10; // eax
-  double v11; // st7
-  float z; // edx
-  double v13; // st7
-  float v14; // edx
-  float v15; // eax
-  float v16; // eax
-  float v17; // ecx
-  float v18; // eax
-  float v19; // ecx
-  float v20; // ecx
-  float v21; // edx
-  float v22; // eax
-  float v23; // ecx
-  Vec *p_cEffectCore_field_C; // esi
-  uint32_t *p_Call_no_4; // edi
-  uint32_t v26; // ecx
-  void *v27; // edx
-  uint32_t Call_no_4; // ecx
-  void *Core_pEm_8; // edx
-  Vec *v30; // [esp-10h] [ebp-B0h]
-  cObj09 *scale; // [esp+0h] [ebp-A0h]
-  float *m; // [esp+10h] [ebp-90h]
-  float Ret; // [esp+18h] [ebp-88h] BYREF
-  float v35; // [esp+1Ch] [ebp-84h]
-  Vec *dst; // [esp+20h] [ebp-80h]
-  Vec pCross; // [esp+24h] [ebp-7Ch] BYREF
-  Vec pNorm; // [esp+30h] [ebp-70h] BYREF
-  Vec ab; // [esp+3Ch] [ebp-64h] BYREF
-  Vec pos0; // [esp+48h] [ebp-58h] BYREF
-  Vec a_b; // [esp+54h] [ebp-4Ch] BYREF
-  Vec axb; // [esp+60h] [ebp-40h] BYREF
-  Vec a; // [esp+6Ch] [ebp-34h] BYREF
-  Vec src; // [esp+78h] [ebp-28h] BYREF
-  Vec v; // [esp+84h] [ebp-1Ch] BYREF
-  Vec b; // [esp+90h] [ebp-10h] BYREF
+  cEffectCore *p_Eff_core;
+  cObj *pAlive;
+  float v3;
+  float v4;
+  cEffectCore *vec2;
+  Vec *vec3;
+  double v7;
+  float v8;
+  float v9;
+  float v10;
+  double pSVECMagRet;
+  float z;
+  double v13;
+  float v14;
+  float v15;
+  float v16;
+  float v17;
+  float v18;
+  float v19;
+  float v20;
+  float v21;
+  float v22;
+  float v23;
+  Vec *p_cEffectCore_field;
+  uint32_t *p_Call_no;
+  uint32_t v26;
+  void *v27;
+  uint32_t Call_no;
+  void *Core_pEm;
+  Vec *pos12;
+  cObj09 *scale;
+  float *m;
+  float Ret;
+  float pSVECMagRet2;
+  Vec *dst;
+  Vec pCross;
+  Vec pNorm;
+  Vec ab;
+  Vec pos0;
+  Vec a_b;
+  Vec axb;
+  Vec a;
+  Vec src;
+  Vec v;
+  Vec b;
 
-  p_Eff_core_32C = &this->Eff_core_32C;
+  p_Eff_core = &this->Eff_core_32C;
   if ( this->X_35C.y < -10000.0 )
   {
     this->X_35C.x = 8000.0;
     this->X_35C.y = 10000.0;
     this->X_35C.z = 8000.0;
   }
-  m_pAlive_14 = ObjMgr.m_pAlive_14;
+  pAlive = ObjMgr.m_pAlive_14;
   pObj_ck = this;
-  while ( m_pAlive_14 )
+  while ( pAlive )
   {
-    scale = (cObj09 *)m_pAlive_14;
-    m_pAlive_14 = (cObj *)m_pAlive_14->pNext_8;
+    scale = (cObj09 *)pAlive;
+    pAlive = (cObj *)pAlive->pNext_8;
     Obj09HitCheck(scale);
   }
-  v3 = *(float *)&p_Eff_core_32C[3].Call_no_4;
-  v4 = *(float *)&p_Eff_core_32C[3].Core_pEm_8;
-  v5 = p_Eff_core_32C + 3;
-  pos0.x = *(float *)&p_Eff_core_32C[3].Core_flg_0;
-  *(float *)&v6 = COERCE_FLOAT((Vec *)&pos_tbl[0].y);
-  v35 = 0.0;
+  v3 = *(float *)&p_Eff_core[3].Call_no_4;
+  v4 = *(float *)&p_Eff_core[3].Core_pEm_8;
+  vec2 = p_Eff_core + 3;
+  pos0.x = *(float *)&p_Eff_core[3].Core_flg_0;
+  *(float *)&vec3 = COERCE_FLOAT((Vec *)&pos_tbl[0].y);
+  pSVECMagRet2 = 0.0;
   pos0.y = v3;
   pos0.z = v4;
-  m = (float *)&p_Eff_core_32C[3].cEffectCore_field_C;
+  m = (float *)&p_Eff_core[3].cEffectCore_field_C;
   *(float *)&dst = COERCE_FLOAT((Vec *)&pos_tbl[0].y);
   do
   {
-    a.x = v6[0xFFFFFFFF].z * *(float *)&p_Eff_core_32C[8].Call_no_4;
-    a.y = *(float *)&p_Eff_core_32C[8].Core_pEm_8 * v6->x;
-    a.z = v6->y * *(float *)&p_Eff_core_32C[8].cEffectCore_field_C;
+    a.x = vec3[-1].z * *(float *)&p_Eff_core[8].Call_no_4;
+    a.y = *(float *)&p_Eff_core[8].Core_pEm_8 * vec3->x;
+    a.z = vec3->y * *(float *)&p_Eff_core[8].cEffectCore_field_C;
     PSMTXMultVecSR((const float (*)[4])m, &a, &a);
-    PSVECAdd(&a, (const Vec *)&p_Eff_core_32C[3], &ab);
+    PSVECAdd(&a, (const Vec *)&p_Eff_core[3], &ab);
     if ( cSatMgr::hitCheck(&SatMgr, &pos0, &ab, &pCross, &pNorm, (SAT_TYPE)0, 0) )
     {
-      calcPointHit(&pNorm, &pCross, (int)this, (const Vec *)p_Eff_core_32C, &a, &ab);
-      if ( ++LODWORD(v35) > 4u )
+      calcPointHit(&pNorm, &pCross, (int)this, (const Vec *)p_Eff_core, &a, &ab);
+      if ( ++LODWORD(pSVECMagRet2) > 4u )
         break;
-      v6 = dst;
+      vec3 = dst;
     }
-    dst = ++v6;
+    dst = ++vec3;
   }
-  while ( (int)v6 < (int)&flt_8079EC );
-  *(float *)&p_Eff_core_32C[7].Core_flg_0 = *(float *)&p_Eff_core_32C[7].Core_flg_0 - grav;
-  if ( GetWaterHeight((Vec *)&p_Eff_core_32C[3], &Ret) && Ret > (double)*(float *)&p_Eff_core_32C[3].Call_no_4 )
+  while ( (int)vec3 < (int)&flt_8079EC );
+  *(float *)&p_Eff_core[7].Core_flg_0 = *(float *)&p_Eff_core[7].Core_flg_0 - grav;
+  if ( GetWaterHeight((Vec *)&p_Eff_core[3], &Ret) && Ret > (double)*(float *)&p_Eff_core[3].Call_no_4 )
   {
-    *(float *)&dst = grav * 1.200000047683716 + *(float *)&p_Eff_core_32C[7].Core_flg_0;
+    *(float *)&dst = grav * 1.200000047683716 + *(float *)&p_Eff_core[7].Core_flg_0;
     v7 = *(float *)&dst;
-    *(float *)&p_Eff_core_32C[7].Core_flg_0 = *(float *)&dst;
+    *(float *)&p_Eff_core[7].Core_flg_0 = *(float *)&dst;
     *(float *)&dst = -v7 * 0.000001999999994950485;
-    AddWaterPower((Vec *)&p_Eff_core_32C[3], *(float *)&dst);
-    *(float *)&dst = PSVECMag((const Vec *)&p_Eff_core_32C[6].cEffectCore_field_C) * 0.000009999999747378752;
-    AddWaterPower((Vec *)&p_Eff_core_32C[3], *(float *)&dst);
-    *(float *)&p_Eff_core_32C[7].Core_flg_0 = *(float *)&p_Eff_core_32C[7].Core_flg_0 * 0.5;
-    PSVECScale((const Vec *)&p_Eff_core_32C[0xA].Core_pEm_8, (Vec *)&p_Eff_core_32C[0xA].Core_pEm_8, 0.92000002);
-    v8 = *(float *)&v5->Core_flg_0;
-    v9 = *(float *)&p_Eff_core_32C[3].Call_no_4;
-    v10 = *(float *)&p_Eff_core_32C[3].Core_pEm_8;
-    *(float *)&dst = *(float *)&p_Eff_core_32C[1].Core_flg_0 * water_regist_697;
+    AddWaterPower((Vec *)&p_Eff_core[3], *(float *)&dst);
+    *(float *)&dst = PSVECMag((const Vec *)&p_Eff_core[6].cEffectCore_field_C) * 0.000009999999747378752;
+    AddWaterPower((Vec *)&p_Eff_core[3], *(float *)&dst);
+    *(float *)&p_Eff_core[7].Core_flg_0 = *(float *)&p_Eff_core[7].Core_flg_0 * 0.5;
+    PSVECScale((const Vec *)&p_Eff_core[0xA].Core_pEm_8, (Vec *)&p_Eff_core[0xA].Core_pEm_8, 0.92000002);
+    v8 = *(float *)&vec2->Core_flg_0;
+    v9 = *(float *)&p_Eff_core[3].Call_no_4;
+    v10 = *(float *)&p_Eff_core[3].Core_pEm_8;
+    *(float *)&dst = *(float *)&p_Eff_core[1].Core_flg_0 * water_regist_697;
     src.x = v8;
     src.y = v9;
     src.z = v10;
-    PSVECScale((const Vec *)&p_Eff_core_32C[6].cEffectCore_field_C, &b, *(float *)&dst);
-    v11 = PSVECMag((const Vec *)&p_Eff_core_32C[8].Call_no_4);
-    src.x = v11 + src.x;
-    PSVECSubtract(&src, (const Vec *)&p_Eff_core_32C[3], &a_b);
+    PSVECScale((const Vec *)&p_Eff_core[6].cEffectCore_field_C, &b, *(float *)&dst);
+    pSVECMagRet = PSVECMag((const Vec *)&p_Eff_core[8].Call_no_4);
+    src.x = pSVECMagRet + src.x;
+    PSVECSubtract(&src, (const Vec *)&p_Eff_core[3], &a_b);
     PSVECCrossProduct(&a_b, &b, &axb);
-    PSVECAdd((const Vec *)&p_Eff_core_32C[9], &b, (Vec *)&p_Eff_core_32C[9]);
-    PSVECAdd((const Vec *)&p_Eff_core_32C[9].cEffectCore_field_C, &axb, (Vec *)&p_Eff_core_32C[9].cEffectCore_field_C);
+    PSVECAdd((const Vec *)&p_Eff_core[9], &b, (Vec *)&p_Eff_core[9]);
+    PSVECAdd((const Vec *)&p_Eff_core[9].cEffectCore_field_C, &axb, (Vec *)&p_Eff_core[9].cEffectCore_field_C);
   }
   v.x = pPL->pos_94.x;
   v.y = pPL->pos_94.y;
   z = pPL->pos_94.z;
   v.y = v.y + 1000.0;
   v.z = z;
-  PSVECSubtract((const Vec *)&p_Eff_core_32C[3], &v, &v);
-  v35 = PSVECMag(&v);
+  PSVECSubtract((const Vec *)&p_Eff_core[3], &v, &v);
+  pSVECMagRet2 = PSVECMag(&v);
   v13 = 0.0;
-  if ( v35 < 500.0 )
+  if ( pSVECMagRet2 < 500.0 )
   {
     if ( 0.0 == v.x && 0.0 == v.y && 0.0 == v.z )
     {
@@ -1242,15 +1247,15 @@ void __thiscall cObj09::move(cObj09 *this)
     {
       PSVECNormalize(&v, &b);
     }
-    *(float *)&dst = (v35 - 500.0) * pl_pow_mul_698 * *(float *)&p_Eff_core_32C[1].Core_flg_0;
+    *(float *)&dst = (pSVECMagRet2 - 500.0) * pl_pow_mul_698 * *(float *)&p_Eff_core[1].Core_flg_0;
     PSVECScale(&b, &b, *(float *)&dst);
-    PSVECSubtract((const Vec *)&p_Eff_core_32C[3], (const Vec *)&p_Eff_core_32C[3], &axb);
+    PSVECSubtract((const Vec *)&p_Eff_core[3], (const Vec *)&p_Eff_core[3], &axb);
     PSVECCrossProduct(&axb, &b, &a_b);
-    PSVECAdd((const Vec *)&p_Eff_core_32C[9], &b, (Vec *)&p_Eff_core_32C[9]);
-    PSVECAdd((const Vec *)&p_Eff_core_32C[9].cEffectCore_field_C, &a_b, (Vec *)&p_Eff_core_32C[9].cEffectCore_field_C);
+    PSVECAdd((const Vec *)&p_Eff_core[9], &b, (Vec *)&p_Eff_core[9]);
+    PSVECAdd((const Vec *)&p_Eff_core[9].cEffectCore_field_C, &a_b, (Vec *)&p_Eff_core[9].cEffectCore_field_C);
     v13 = 0.0;
   }
-  if ( pl_spd_dist_699 > (double)v35 )
+  if ( pl_spd_dist_699 > (double)pSVECMagRet2 )
   {
     if ( v13 == v.x && v13 == v.y && v13 == v.z )
     {
@@ -1263,90 +1268,84 @@ void __thiscall cObj09::move(cObj09 *this)
       PSVECNormalize(&v, &b);
     }
     PSVECSubtract(&pPL->childParts_F4->cEm::cModel::world_70, &pPL->childParts_F4->world_old2_88, &src);
-    *(float *)&dst = (v35 - pl_spd_dist_699) * pl_spd_mul_700 * *(float *)&p_Eff_core_32C[1].Core_flg_0;
+    *(float *)&dst = (pSVECMagRet2 - pl_spd_dist_699) * pl_spd_mul_700 * *(float *)&p_Eff_core[1].Core_flg_0;
     PSVECScale(&src, &src, *(float *)&dst);
-    *(float *)&dst = (v35 - pl_spd_dist_699) * pl_spd_mul2_701 * *(float *)&p_Eff_core_32C[1].Core_flg_0;
+    *(float *)&dst = (pSVECMagRet2 - pl_spd_dist_699) * pl_spd_mul2_701 * *(float *)&p_Eff_core[1].Core_flg_0;
     PSVECScale(&b, &b, *(float *)&dst);
     PSVECAdd(&src, &b, &src);
-    PSVECSubtract((const Vec *)&p_Eff_core_32C[3], (const Vec *)&p_Eff_core_32C[3], &axb);
+    PSVECSubtract((const Vec *)&p_Eff_core[3], (const Vec *)&p_Eff_core[3], &axb);
     PSVECCrossProduct(&axb, &src, &a_b);
-    PSVECAdd((const Vec *)&p_Eff_core_32C[9], &src, (Vec *)&p_Eff_core_32C[9]);
-    PSVECAdd((const Vec *)&p_Eff_core_32C[9].cEffectCore_field_C, &a_b, (Vec *)&p_Eff_core_32C[9].cEffectCore_field_C);
+    PSVECAdd((const Vec *)&p_Eff_core[9], &src, (Vec *)&p_Eff_core[9]);
+    PSVECAdd((const Vec *)&p_Eff_core[9].cEffectCore_field_C, &a_b, (Vec *)&p_Eff_core[9].cEffectCore_field_C);
   }
-  if ( GetSandHeight((Vec *)&p_Eff_core_32C[3], &Ret) && Ret > (double)*(float *)&p_Eff_core_32C[3].Call_no_4 )
+  if ( GetSandHeight((Vec *)&p_Eff_core[3], &Ret) && Ret > (double)*(float *)&p_Eff_core[3].Call_no_4 )
   {
-    v14 = *(float *)&p_Eff_core_32C[3].Call_no_4;
-    v15 = *(float *)&p_Eff_core_32C[3].Core_pEm_8;
-    b.x = *(float *)&v5->Core_flg_0;
+    v14 = *(float *)&p_Eff_core[3].Call_no_4;
+    v15 = *(float *)&p_Eff_core[3].Core_pEm_8;
+    b.x = *(float *)&vec2->Core_flg_0;
     b.y = v14;
     b.x = b.x + 150.0;
     b.z = v15;
     AddSandPower(&b, -2.0);
-    v16 = *(float *)&p_Eff_core_32C[3].Call_no_4;
-    v17 = *(float *)&p_Eff_core_32C[3].Core_pEm_8;
-    b.x = *(float *)&v5->Core_flg_0;
+    v16 = *(float *)&p_Eff_core[3].Call_no_4;
+    v17 = *(float *)&p_Eff_core[3].Core_pEm_8;
+    b.x = *(float *)&vec2->Core_flg_0;
     b.y = v16;
     b.x = b.x - 150.0;
     b.z = v17;
     AddSandPower(&b, -2.0);
-    v18 = *(float *)&v5->Core_flg_0;
-    v19 = *(float *)&p_Eff_core_32C[3].Call_no_4;
-    LODWORD(b.z) = p_Eff_core_32C[3].Core_pEm_8;
+    v18 = *(float *)&vec2->Core_flg_0;
+    v19 = *(float *)&p_Eff_core[3].Call_no_4;
+    LODWORD(b.z) = p_Eff_core[3].Core_pEm_8;
     b.x = v18;
     b.z = b.z + 150.0;
     b.y = v19;
     AddSandPower(&b, -2.0);
-    v20 = *(float *)&v5->Core_flg_0;
-    v21 = *(float *)&p_Eff_core_32C[3].Call_no_4;
-    LODWORD(b.z) = p_Eff_core_32C[3].Core_pEm_8;
+    v20 = *(float *)&vec2->Core_flg_0;
+    v21 = *(float *)&p_Eff_core[3].Call_no_4;
+    LODWORD(b.z) = p_Eff_core[3].Core_pEm_8;
     b.x = v20;
     b.z = b.z - 150.0;
     b.y = v21;
     AddSandPower(&b, -2.0);
-    v22 = *(float *)&p_Eff_core_32C[3].Call_no_4;
-    v23 = *(float *)&p_Eff_core_32C[3].Core_pEm_8;
-    b.x = *(float *)&v5->Core_flg_0;
+    v22 = *(float *)&p_Eff_core[3].Call_no_4;
+    v23 = *(float *)&p_Eff_core[3].Core_pEm_8;
+    b.x = *(float *)&vec2->Core_flg_0;
     b.y = v22;
     b.z = v23;
     AddSandPower(&b, -2.0);
   }
   Calc(this, 0.033333335);
-  p_cEffectCore_field_C = (Vec *)&p_Eff_core_32C[6].cEffectCore_field_C;
+  p_cEffectCore_field = (Vec *)&p_Eff_core[6].cEffectCore_field_C;
   PSVECScale(
-    (const Vec *)&p_Eff_core_32C[6].cEffectCore_field_C,
-    (Vec *)&p_Eff_core_32C[6].cEffectCore_field_C,
+    (const Vec *)&p_Eff_core[6].cEffectCore_field_C,
+    (Vec *)&p_Eff_core[6].cEffectCore_field_C,
     spd_reg);
-  dst = (Vec *)&p_Eff_core_32C[0xA].Core_pEm_8;
-  PSVECScale((const Vec *)&p_Eff_core_32C[0xA].Core_pEm_8, (Vec *)&p_Eff_core_32C[0xA].Core_pEm_8, rot_reg);
-  v30 = (Vec *)&p_Eff_core_32C[3];
-  p_Call_no_4 = &p_Eff_core_32C[2].Call_no_4;
-  if ( cSatMgr::hitCheck(&SatMgr, (Vec *)p_Call_no_4, v30, 0, 0, (SAT_TYPE)0, 0) )
+  dst = (Vec *)&p_Eff_core[0xA].Core_pEm_8;
+  PSVECScale((const Vec *)&p_Eff_core[0xA].Core_pEm_8, (Vec *)&p_Eff_core[0xA].Core_pEm_8, rot_reg);
+  pos12 = (Vec *)&p_Eff_core[3];
+  p_Call_no = &p_Eff_core[2].Call_no_4;
+  if ( cSatMgr::hitCheck(&SatMgr, (Vec *)p_Call_no, pos12, 0, 0, (SAT_TYPE)0, 0) )
   {
-    v26 = p_Call_no_4[1];
-    v27 = (void *)p_Call_no_4[2];
-    *(_DWORD *)&v5->Core_flg_0 = *p_Call_no_4;
-    v5->Call_no_4 = v26;
-    v5->Core_pEm_8 = v27;
-    PSVECScale(p_cEffectCore_field_C, p_cEffectCore_field_C, 0.60000002);
+    v26 = p_Call_no[1];
+    v27 = (void *)p_Call_no[2];
+    *(uint32_t *)&vec2->Core_flg_0 = *p_Call_no;
+    vec2->Call_no_4 = v26;
+    vec2->Core_pEm_8 = v27;
+    PSVECScale(p_cEffectCore_field, p_cEffectCore_field, 0.60000002);
     PSVECScale(dst, dst, 0.60000002);
   }
-  Call_no_4 = v5->Call_no_4;
-  Core_pEm_8 = v5->Core_pEm_8;
-  *p_Call_no_4 = *(_DWORD *)&v5->Core_flg_0;
-  p_Call_no_4[1] = Call_no_4;
-  p_Call_no_4[2] = (uint32_t)Core_pEm_8;
+  Call_no = vec2->Call_no_4;
+  Core_pEm = vec2->Core_pEm_8;
+  *p_Call_no = *(uint32_t *)&vec2->Core_flg_0;
+  p_Call_no[1] = Call_no;
+  p_Call_no[2] = (uint32_t)Core_pEm;
   PSMTXCopy((const float (*)[4])m, this->mat_C);
-  TransMatrix(this->mat_C, (Vec *)v5);
+  TransMatrix(this->mat_C, (Vec *)vec2);
   ScaleMatrix(this->mat_C, &this->scale_AC);
   cModel::partsMatCalc(this);
   cModel::partsWorldCalc(this);
 }
-// 8079EC: using guessed type float flt_8079EC;
-// 807A2C: using guessed type float pl_spd_mul2_701;
-// 807A30: using guessed type float pl_spd_mul_700;
-// 807A34: using guessed type float pl_spd_dist_699;
-// 807A38: using guessed type float pl_pow_mul_698;
-// 807A3C: using guessed type float water_regist_697;
 
 //======================================================================
 // dynInit_flt_865F78_plusPi_6FDDE0
@@ -1359,6 +1358,4 @@ void dynInit_flt_865F78_plusPi_6FDDE0()
 {
   flt_865F78 = flt_8079EC + 3.141592741012573;
 }
-// 8079EC: using guessed type float flt_8079EC;
-// 865F78: using guessed type float flt_865F78;
 

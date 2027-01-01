@@ -77,16 +77,16 @@ __int16 timer_1402; // weak | EXE VA 0x00C69764 (1.1.0: 0x00C6CFF4) VERIFIED
 // 1.1.0 FO: 0x002CE5A0 | RVA: 0x002CF1A0 | VA: 0x006CF1A0 | code: same
 // called by: R20cInit, R20fInit, readEmList
 //======================================================================
-int __cdecl checkEmListNo(uint16_t room_no)
+int checkEmListNo(uint16_t room_no)
 {
-  Flags_SYSTEM_0 Flags_SYSTEM_0_54; // eax
-  int result; // eax
+  Flags_SYSTEM_0 flagsSystem;
+  int result;
 
-  Flags_SYSTEM_0_54 = pG->Flags_SYSTEM_0_54;
-  if ( (Flags_SYSTEM_0_54 & SYS_OMAKE_ADA_GAME) != 0 )
+  flagsSystem = pG->Flags_SYSTEM_0_54;
+  if ( (flagsSystem & SYS_OMAKE_ADA_GAME) != 0 )
     return 0xA;
-  if ( (Flags_SYSTEM_0_54 & SYS_OMAKE_ETC_GAME) != 0 )
-    return (0xC00000001LL - (unsigned __int64)((unsigned int)room_no - 0x403)) >> 0x20;
+  if ( (flagsSystem & SYS_OMAKE_ETC_GAME) != 0 )
+    return (0xC00000001LL - (uint64_t)((uint32_t)room_no - 0x403)) >> 0x20;
   switch ( HIBYTE(room_no) )
   {
     case 1:
@@ -120,12 +120,12 @@ int __cdecl checkEmListNo(uint16_t room_no)
         {
           switch ( room_no )
           {
-            case 0x201u:
-            case 0x202u:
-            case 0x203u:
-            case 0x204u:
-            case 0x207u:
-            case 0x208u:
+            case 0x201:
+            case 0x202:
+            case 0x203:
+            case 0x204:
+            case 0x207:
+            case 0x208:
               result = (Flags_SCENARIO_CheckBit(SCF_R204_ASHLEY_SPLIT_IDX) != 0) + 2;
               break;
             default:
@@ -148,7 +148,7 @@ int __cdecl checkEmListNo(uint16_t room_no)
     case 4:
       if ( room_no >= 0x405u )
         return 0xA;
-      result = (0xC00000001LL - (unsigned __int64)((unsigned int)room_no - 0x403)) >> 0x20;
+      result = (0xC00000001LL - (uint64_t)((uint32_t)room_no - 0x403)) >> 0x20;
       break;
     case 5:
       if ( room_no >= 0x504u )
@@ -196,8 +196,9 @@ LABEL_40:
 // FO: 0x002CE100 | RVA: 0x002CED00 | VA: 0x006CED00 | address: VERIFIED
 // 1.1.0 FO: 0x002CE860 | RVA: 0x002CF460 | VA: 0x006CF460 | code: same
 // called by: nobody found
+// call: const char *__usercall getEmListName@<eax>(uint32_t a1@<eax>)
 //======================================================================
-const char *__usercall getEmListName@<eax>(unsigned int a1@<eax>)
+const char *getEmListName(uint32_t a1)
 {
   if ( a1 < 0x13 )
     return emlist_name[a1];
@@ -211,11 +212,11 @@ const char *__usercall getEmListName@<eax>(unsigned int a1@<eax>)
 // 1.1.0 FO: 0x002CE880 | RVA: 0x002CF480 | VA: 0x006CF480 | code: same
 // called by: nobody found
 //======================================================================
-char *__cdecl getEmListDbgName(int list_no)
+char *getEmListDbgName(int list_no)
 {
   if ( list_no < 0 )
     return "?????";
-  if ( (unsigned int)list_no < 0x13 )
+  if ( (uint32_t)list_no < 0x13 )
     return emlist_dbg_name[list_no];
   return "...no string";
 }
@@ -226,7 +227,7 @@ char *__cdecl getEmListDbgName(int list_no)
 // 1.1.0 FO: 0x002CE8B0 | RVA: 0x002CF4B0 | VA: 0x006CF4B0 | code: same
 // called by: nobody found
 //======================================================================
-int __cdecl getEmListNum()
+int getEmListNum()
 {
   return 0x13;
 }
@@ -237,37 +238,37 @@ int __cdecl getEmListNum()
 // 1.1.0 FO: 0x002CE8C0 | RVA: 0x002CF4C0 | VA: 0x006CF4C0 | code: same
 // called by: R204Init, StageSet
 //======================================================================
-void __cdecl readEmList(uint32_t proc)
+void readEmList(uint32_t proc)
 {
-  GLOBAL_WK *v1; // esi
-  int v2; // ebx
-  int curEmListNumber_4FB3; // eax
-  char *v4; // eax
-  int v5; // esi
-  uint32_t mram_size; // [esp+8h] [ebp-4h] BYREF
+  GLOBAL_WK *game;
+  int checkEmListNoRet;
+  int curEmListNumber;
+  char *fname;
+  int dvdReadNRet;
+  uint32_t mram_size;
 
-  v1 = pG;
-  v2 = checkEmListNo(pG->curRoomId_4FAC);
-  if ( v2 >= 0 )
+  game = pG;
+  checkEmListNoRet = checkEmListNo(pG->curRoomId_4FAC);
+  if ( checkEmListNoRet >= 0 )
   {
-    curEmListNumber_4FB3 = v1->curEmListNumber_4FB3;
-    if ( v2 <= curEmListNumber_4FB3
-      && (v1->Flags_SYSTEM_0_54 & SYS_NEW_GAME) == 0
-      && v1->SaveKind_8480 != 3
-      && ((v1->Flags_DEBUG_2_68 & DBG_ROOMJMP) == 0 || curEmListNumber_4FB3 == v2) )
+    curEmListNumber = game->curEmListNumber_4FB3;
+    if ( checkEmListNoRet <= curEmListNumber
+      && (game->Flags_SYSTEM_0_54 & SYS_NEW_GAME) == 0
+      && game->SaveKind_8480 != 3
+      && ((game->Flags_DEBUG_2_68 & DBG_ROOMJMP) == 0 || curEmListNumber == checkEmListNoRet) )
     {
       if ( MovDemoGet() != 1 || MovDemoRoomGet() == 0x27 )
         return;
-      v1 = pG;
+      game = pG;
     }
-    v4 = "...no string";
-    if ( (unsigned int)v2 < 0x13 )
-      v4 = emlist_name[v2];
-    v1->curEmListNumber_4FB3 = v2;
-    if ( v4 )
+    fname = "...no string";
+    if ( (uint32_t)checkEmListNoRet < 0x13 )
+      fname = emlist_name[checkEmListNoRet];
+    game->curEmListNumber_4FB3 = checkEmListNoRet;
+    if ( fname )
     {
-      v5 = DvdReadN(v4, MEM_SWAP_ADDR, 0, 0, 0, proc | 0x10);
-      while ( cDvd::ReadCheck(&Dvd, v5, &mram_size, 0, 0) != 1 )
+      dvdReadNRet = DvdReadN(fname, MEM_SWAP_ADDR, 0, 0, 0, proc | 0x10);
+      while ( cDvd::ReadCheck(&Dvd, dvdReadNRet, &mram_size, 0, 0) != 1 )
         TaskSleep(1u);
       if ( mram_size )
         memcpy(pG->Em_list_5410, (const void *)MEM_SWAP_ADDR, sizeof(pG->Em_list_5410));
@@ -283,18 +284,18 @@ void __cdecl readEmList(uint32_t proc)
 // 1.1.0 FO: 0x002CEA50 | RVA: 0x002CF650 | VA: 0x006CF650 | code: same
 // called by: markCoinDisp, markCoinExist
 //======================================================================
-bool __cdecl checkSubMissionTarget(uint32_t stage_no, uint32_t target_no)
+bool checkSubMissionTarget(uint32_t stage_no, uint32_t target_no)
 {
-  uint16_t *EtcFlgPtr; // edi
-  uint16_t *v3; // eax
-  bool result; // al
+  uint16_t *EtcFlgPtr;
+  uint16_t *etcFlgPtr;
+  bool result;
 
   result = 0;
   if ( stage_no == 1 )
   {
     EtcFlgPtr = GetEtcFlgPtr(st1_target_tbl[target_no].target_no_4, st1_target_tbl[target_no].room_no1_0);
-    v3 = GetEtcFlgPtr(st1_target_tbl[target_no].target_no_4, st1_target_tbl[target_no].room_no2_2);
-    if ( (*(_BYTE *)EtcFlgPtr & 1) == 0 && (*(_BYTE *)v3 & 1) == 0 )
+    etcFlgPtr = GetEtcFlgPtr(st1_target_tbl[target_no].target_no_4, st1_target_tbl[target_no].room_no2_2);
+    if ( (*(uint8_t *)EtcFlgPtr & 1) == 0 && (*(uint8_t *)etcFlgPtr & 1) == 0 )
       return 1;
   }
   return result;
@@ -306,27 +307,27 @@ bool __cdecl checkSubMissionTarget(uint32_t stage_no, uint32_t target_no)
 // 1.1.0 FO: 0x002CEAC0 | RVA: 0x002CF6C0 | VA: 0x006CF6C0 | code: same
 // called by: SubMissionCheck
 //======================================================================
-void __cdecl subMissionSt1()
+void subMissionSt1()
 {
-  unsigned int v0; // esi
-  uint16_t *EtcFlgPtr; // ebx
-  uint16_t *v2; // edi
-  __int16 v3; // bx
-  int v4; // esi
-  ID_UNIT *v5; // ebx
-  float x; // ecx
-  float z; // edx
-  int v8; // edi
-  double y; // st7
-  int i; // ebx
-  ID_UNIT *v11; // eax
-  uint8_t v12; // dl
-  Vec v13; // [esp-10h] [ebp-3Ch]
-  uint32_t val; // [esp+Ch] [ebp-20h]
-  int v15; // [esp+10h] [ebp-1Ch]
-  cEm *ppEm; // [esp+14h] [ebp-18h] BYREF
-  char v17; // [esp+1Bh] [ebp-11h]
-  Vec pos2d; // [esp+1Ch] [ebp-10h] BYREF
+  uint32_t v0;
+  uint16_t *EtcFlgPtr;
+  uint16_t *etcFlgPtr;
+  int16_t v3;
+  int v4;
+  ID_UNIT *unit;
+  float x;
+  float z;
+  int v8;
+  double y;
+  int i;
+  ID_UNIT *unit2;
+  uint8_t v12;
+  Vec pos3d;
+  uint32_t val;
+  int v15;
+  cEm *ppEm;
+  char v17;
+  Vec pos2d;
 
   if ( MovDemoGet() != 1 )
   {
@@ -335,11 +336,11 @@ void __cdecl subMissionSt1()
     do
     {
       EtcFlgPtr = GetEtcFlgPtr(st1_target_tbl[v0].target_no_4, st1_target_tbl[v0].room_no1_0);
-      v2 = GetEtcFlgPtr(st1_target_tbl[v0].target_no_4, st1_target_tbl[v0].room_no2_2);
-      if ( (*EtcFlgPtr & 1) != 0 || (*(_BYTE *)v2 & 1) != 0 )
+      etcFlgPtr = GetEtcFlgPtr(st1_target_tbl[v0].target_no_4, st1_target_tbl[v0].room_no2_2);
+      if ( (*EtcFlgPtr & 1) != 0 || (*(uint8_t *)etcFlgPtr & 1) != 0 )
       {
         *EtcFlgPtr |= 1u;
-        *v2 |= 1u;
+        *etcFlgPtr |= 1u;
       }
       v3 = *EtcFlgPtr & 1;
       if ( v3 )
@@ -353,7 +354,7 @@ void __cdecl subMissionSt1()
           ppEm->be_flag_4 &= ~2u;
         }
         if ( pG->curRoomId_4FAC == st1_target_tbl[v0].room_no2_2
-          && (*(_BYTE *)v2 & 1) == 0
+          && (*(uint8_t *)etcFlgPtr & 1) == 0
           && getRoomEtcItem(st1_target_tbl[v0].target_no_4, (cEmItem **)&ppEm, 1) )
         {
           ppEm->be_flag_4 &= ~2u;
@@ -388,27 +389,27 @@ void __cdecl subMissionSt1()
         0x13u,
         5u,
         0);
-      v5 = IDSystem::unitPtr(&IdSys, 0, IDC_SUB_MISSION);
+      unit = IDSystem::unitPtr(&IdSys, 0, IDC_SUB_MISSION);
       x = pG->coin_pos_4F84.x;
       pos2d.y = pG->coin_pos_4F84.y;
       z = pG->coin_pos_4F84.z;
       pos2d.y = pos2d.y - flt_814A98;
-      v13.x = x;
-      *(_QWORD *)&v13.y = __PAIR64__(LODWORD(z), LODWORD(pos2d.y));
-      if ( GetScreenPos(v13, &pos2d) )
-        v5->be_flag_0 |= 8u;
+      pos3d.x = x;
+      *(uint64_t *)&pos3d.y = __PAIR64__(LODWORD(z), LODWORD(pos2d.y));
+      if ( GetScreenPos(pos3d, &pos2d) )
+        unit->be_flag_0 |= 8u;
       else
-        v5->be_flag_0 &= ~8u;
+        unit->be_flag_0 &= ~8u;
       v8 = 0;
       *(float *)&ppEm = pos2d.x - 256.0;
       pos2d.x = *(float *)&ppEm * 1.25;
       y = pos2d.y;
-      v5->pos0_94.x = pos2d.x;
+      unit->pos0_94.x = pos2d.x;
       *(float *)&ppEm = y - 224.0;
       pos2d.y = *(float *)&ppEm * -0.8035714030265808;
-      v5->pos0_94.y = pos2d.y;
+      unit->pos0_94.y = pos2d.y;
       pos2d.z = 0.0;
-      v5->pos0_94.z = 0.0;
+      unit->pos0_94.z = 0.0;
       do
       {
         if ( v8 )
@@ -429,11 +430,11 @@ void __cdecl subMissionSt1()
         v4 = v4 / 0xA / 0xA;
         for ( i = 0; i < 2; ++i )
         {
-          v11 = IDSystem::unitPtr(&IdSys, v17 + i, IDC_SUB_MISSION);
-          v12 = *((_BYTE *)&v15 + 4 * i);
-          v11->be_flag_0 |= 8u;
-          v11->tex_flag_8B |= 2u;
-          v11->texNo_7A = v12;
+          unit2 = IDSystem::unitPtr(&IdSys, v17 + i, IDC_SUB_MISSION);
+          v12 = *((uint8_t *)&v15 + 4 * i);
+          unit2->be_flag_0 |= 8u;
+          unit2->tex_flag_8B |= 2u;
+          unit2->texNo_7A = v12;
         }
         ++v8;
       }
@@ -443,8 +444,6 @@ void __cdecl subMissionSt1()
       IDSystem::kill(&IdSys, 0xFFu, IDC_SUB_MISSION);
   }
 }
-// 814A98: using guessed type float flt_814A98;
-// 86CFF4: using guessed type __int16 timer_1402;
 
 //======================================================================
 // SubMissionCheck
@@ -452,7 +451,7 @@ void __cdecl subMissionSt1()
 // 1.1.0 FO: 0x002CEF00 | RVA: 0x002CFB00 | VA: 0x006CFB00 | code: same
 // called by: ScenarioMove, scenarioLoopAfterInit
 //======================================================================
-void __cdecl SubMissionCheck()
+void SubMissionCheck()
 {
   if ( HIBYTE(pG->curRoomId_4FAC) == 1 )
     subMissionSt1();
@@ -464,13 +463,13 @@ void __cdecl SubMissionCheck()
 // 1.1.0 FO: 0x002CEF20 | RVA: 0x002CFB20 | VA: 0x006CFB20 | code: same
 // called by: gameStageInit
 //======================================================================
-void __cdecl StageSet()
+void StageSet()
 {
-  GLOBAL_WK *v0; // ecx
-  char v1; // bl
-  GLOBAL_WK *v2; // eax
+  GLOBAL_WK *game;
+  char v1;
+  GLOBAL_WK *game2;
 
-  v0 = pG;
+  game = pG;
   v1 = 0;
   if ( (pG->Flags_SYSTEM_0_54 & (SYS_LOAD_GAME|SYS_NEW_GAME|SYS_CONTINUE)) != 0
     || HIBYTE(pG->prevRoomId_4FB0) != HIBYTE(pG->curRoomId_4FAC) )
@@ -481,19 +480,19 @@ void __cdecl StageSet()
     MemDestroyHeap(4u);
     MemReplaceHeap(1u, 2u);
     MemSetCurrentHeap(2u);
-    v2 = pG;
+    game2 = pG;
     if ( (pG->Flags_DEBUG_3_6C & DBG_DOOR_SET_MODE) == 0 )
     {
       MemReplaceHeap(6u, 7u);
       MemSetCurrentDbgHeap(7u);
-      v2 = pG;
+      game2 = pG;
     }
-    if ( HIBYTE(v2->curRoomId_4FAC) == 1 )
-      v2->Flags_SCENARIO_0_52CC[0] |= SCF_ST1_MAP_DAY;
+    if ( HIBYTE(game2->curRoomId_4FAC) == 1 )
+      game2->Flags_SCENARIO_0_52CC[0] |= SCF_ST1_MAP_DAY;
     TaskSleep(1u);
-    v0 = pG;
+    game = pG;
   }
-  if ( cRoomData::checkRelRead(&RoomData, v0->curRoomId_4FAC) || v1 == 1 )
+  if ( cRoomData::checkRelRead(&RoomData, game->curRoomId_4FAC) || v1 == 1 )
   {
     cRoomData::stopRelData(&RoomData);
     RoomData.m_RelNo_24 = 0;

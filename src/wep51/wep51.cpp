@@ -24,7 +24,7 @@ char byte_87D390; // weak | EXE VA 0x00C79B10 (1.1.0: 0x00C7D390) VERIFIED
 // 1.1.0 FO: 0x00504B20 | RVA: 0x00505720 | VA: 0x00905720 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl wep51_r3_set20(cPlayer *pEm)
+void wep51_r3_set20(cPlayer *pEm)
 {
   if ( (Key.btn_on_18.lo & 4) == 0 )
     pEm->r_no_3_FF = 0;
@@ -37,7 +37,7 @@ void __cdecl wep51_r3_set20(cPlayer *pEm)
 // 1.1.0 FO: 0x00504B50 | RVA: 0x00505750 | VA: 0x00905750 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl wep51_r3_set30(cPlayer *pEm)
+void wep51_r3_set30(cPlayer *pEm)
 {
   if ( (Key.btn_on_18.lo & 8) == 0 )
     pEm->r_no_3_FF = 0;
@@ -50,11 +50,11 @@ void __cdecl wep51_r3_set30(cPlayer *pEm)
 // 1.1.0 FO: 0x00504B80 | RVA: 0x00505780 | VA: 0x00905780 | code: same
 // called by: cObjLaser::interrupt, cObjLaser::setHand
 //======================================================================
-void __cdecl wep51changeRightHand(cPlayer *a1, uint32_t addr)
+void wep51changeRightHand(cPlayer *player, uint32_t addr)
 {
-  a1->setRightHand(a1, 0);
-  cPlBody::initWepHand(a1->Body_7E4, addr);
-  a1->setRightHand(a1, 1);
+  player->setRightHand(player, 0);
+  cPlBody::initWepHand(player->Body_7E4, addr);
+  player->setRightHand(player, 1);
 }
 
 //======================================================================
@@ -63,27 +63,27 @@ void __cdecl wep51changeRightHand(cPlayer *a1, uint32_t addr)
 // 1.1.0 FO: 0x00504BC0 | RVA: 0x005057C0 | VA: 0x009057C0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl wep51_r3_ready00(cPlayer *pEm)
+void wep51_r3_ready00(cPlayer *pEm)
 {
-  cPlWep *Wep_7D8; // eax
-  double v3; // st6
-  char *v4; // edi
-  uint32_t *m_MotTbl_46C; // ecx
-  uint32_t *pWep_44; // edi
-  uint32_t v7; // eax
-  uint32_t *v8; // eax
-  uint32_t v9; // [esp-10h] [ebp-28h]
-  uint32_t v10; // [esp-Ch] [ebp-24h]
-  uint32_t v11; // [esp-8h] [ebp-20h]
-  uint32_t Hokan_cnt_C5; // [esp-4h] [ebp-1Ch]
-  int Mot_frame_24; // [esp+8h] [ebp-10h]
-  float a1a; // [esp+20h] [ebp+8h]
-  float a1b; // [esp+20h] [ebp+8h]
-  float a1c; // [esp+20h] [ebp+8h]
+  cPlWep *Wep;
+  double v3;
+  char *pWep;
+  uint32_t *MotTbl;
+  uint32_t *pWep2;
+  uint32_t mot0;
+  uint32_t *pWep3;
+  uint32_t mot1;
+  uint32_t mot2;
+  uint32_t seq;
+  uint32_t Hokan_cnt;
+  int Mot_frame;
+  float a1a;
+  float a1b;
+  float a1c;
 
-  Wep_7D8 = pEm->Wep_7D8;
+  Wep = pEm->Wep_7D8;
   pEm->m_Work1_42C = 0;
-  Wep_7D8->m_CenterY_2C = 0.0;
+  Wep->m_CenterY_2C = 0.0;
   a1a = CameraControl::getCameraPitch(&CamCtrl);
   v3 = a1a;
   if ( a1a > 0.0 )
@@ -104,35 +104,35 @@ void __cdecl wep51_r3_ready00(cPlayer *pEm)
   }
   pEm->m_Fwork0_448 = 0.0;
   pEm->Wep_7D8->m_CamAdjY_30 = CameraControl::getCameraDirection(&CamCtrl);
-  v4 = (char *)pG->pWep_44 + pG->pWep_44[0xA];
+  pWep = (char *)pG->pWep_44 + pG->pWep_44[0xA];
   pEm->setRightHand(pEm, 0);
-  cPlBody::initWepHand(pEm->Body_7E4, (uint32_t)v4);
+  cPlBody::initWepHand(pEm->Body_7E4, (uint32_t)pWep);
   pEm->setRightHand(pEm, 1);
   cPlNeck::init(pEm->Neck_7DC, 0, 0, 0);
   if ( WPadMode == 1 )
   {
     if ( PlKnifeToWepReady )
     {
-      m_MotTbl_46C = pEm->m_MotTbl_46C;
-      pWep_44 = pG->pWep_44;
-      Mot_frame_24 = (unsigned __int16)(int)pEm->Motion_1D8.Mot_frame_24;
-      Hokan_cnt_C5 = pEm->Motion_1D8.Hokan_cnt_C5;
-      v11 = m_MotTbl_46C[0x58];
-      v10 = (uint32_t)pWep_44 + pWep_44[0x16];
-      v7 = m_MotTbl_46C[0x57];
-      v9 = (uint32_t)pWep_44 + pWep_44[0x15];
+      MotTbl = pEm->m_MotTbl_46C;
+      pWep2 = pG->pWep_44;
+      Mot_frame = (uint16_t)(int)pEm->Motion_1D8.Mot_frame_24;
+      Hokan_cnt = pEm->Motion_1D8.Hokan_cnt_C5;
+      seq = MotTbl[0x58];
+      mot2 = (uint32_t)pWep2 + pWep2[0x16];
+      mot0 = MotTbl[0x57];
+      mot1 = (uint32_t)pWep2 + pWep2[0x15];
     }
     else
     {
-      v8 = pG->pWep_44;
-      Mot_frame_24 = 0;
-      Hokan_cnt_C5 = 3;
-      v11 = 0;
-      v10 = (uint32_t)v8 + v8[0x16];
-      v9 = (uint32_t)v8 + v8[0x15];
-      v7 = (uint32_t)v8 + v8[0x12];
+      pWep3 = pG->pWep_44;
+      Mot_frame = 0;
+      Hokan_cnt = 3;
+      seq = 0;
+      mot2 = (uint32_t)pWep3 + pWep3[0x16];
+      mot1 = (uint32_t)pWep3 + pWep3[0x15];
+      mot0 = (uint32_t)pWep3 + pWep3[0x12];
     }
-    cMot3::set(&mot3, pEm, v7, v9, v10, v11, Hokan_cnt_C5, PUSH, (MOTION_FLAGS_mb)0x100u, Mot_frame_24);
+    cMot3::set(&mot3, pEm, mot0, mot1, mot2, seq, Hokan_cnt, PUSH, (MOTION_FLAGS_mb)0x100u, Mot_frame);
   }
   else
   {
@@ -155,12 +155,9 @@ void __cdecl wep51_r3_ready00(cPlayer *pEm)
   byte_87D390 = 0;
   m3r.m_Delay_8 = 0.0;
   if ( WPadMode != 1 || !PlKnifeToWepReady )
-    *(_WORD *)&pEm->Wep_7D8->m_pWep_34->r_no_0_352 = 1;
+    *(uint16_t *)&pEm->Wep_7D8->m_pWep_34->r_no_0_352 = 1;
   pEm->r_no_3_FF = 1;
 }
-// 8666DC: using guessed type char PlKnifeToWepReady;
-// 87D390: using guessed type char byte_87D390;
-// E224B0: using guessed type int WPadMode;
 
 //======================================================================
 // wep51_r3_ready10
@@ -168,18 +165,18 @@ void __cdecl wep51_r3_ready00(cPlayer *pEm)
 // 1.1.0 FO: 0x00504E60 | RVA: 0x00505A60 | VA: 0x00905A60 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl wep51_r3_ready10(cPlayer *pEm)
+void wep51_r3_ready10(cPlayer *pEm)
 {
-  cPlWep *Wep_7D8; // eax
-  cParts *PartsPtr; // eax
-  float v4; // [esp+14h] [ebp+8h]
+  cPlWep *Wep;
+  cParts *PartsPtr;
+  float v4;
 
   if ( pEm->Motion_1D8.Seq_frame_B8 < 4.0 )
   {
-    Wep_7D8 = pEm->Wep_7D8;
-    v4 = Wep_7D8->m_CamAdjY_30 / (4.0 - pEm->Motion_1D8.Seq_frame_B8);
+    Wep = pEm->Wep_7D8;
+    v4 = Wep->m_CamAdjY_30 / (4.0 - pEm->Motion_1D8.Seq_frame_B8);
     pEm->ang_A0.y = v4 + pEm->ang_A0.y;
-    Wep_7D8->m_CamAdjY_30 = Wep_7D8->m_CamAdjY_30 - v4;
+    Wep->m_CamAdjY_30 = Wep->m_CamAdjY_30 - v4;
   }
   m3r.m_Val0_0 = m3r.m_Delay_8 * m3r.m_Val0_0 + (1.0 - m3r.m_Delay_8) * m3r.m_Val1_4;
   cMot3::move(&mot3, m3r.m_Val0_0);
@@ -189,10 +186,9 @@ void __cdecl wep51_r3_ready10(cPlayer *pEm)
   {
     PartsPtr = cModel::getPartsPtr(pEm, 0xA);
     SndCall(2u, 9u, &PartsPtr->world_70, 0, 0, 0);
-    *(_DWORD *)&pEm->r_no_0_FC = 0x10600;
+    *(uint32_t *)&pEm->r_no_0_FC = 0x10600;
   }
 }
-// E224B0: using guessed type int WPadMode;
 
 //======================================================================
 // wep51_r3_ready20
@@ -200,15 +196,15 @@ void __cdecl wep51_r3_ready10(cPlayer *pEm)
 // 1.1.0 FO: 0x00504F80 | RVA: 0x00505B80 | VA: 0x00905B80 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl wep51_r3_ready20(cPlayer *pEm)
+void wep51_r3_ready20(cPlayer *pEm)
 {
-  cParts *PartsPtr; // eax
+  cParts *PartsPtr;
 
   if ( cModel::motionMove(pEm) )
   {
     PartsPtr = cModel::getPartsPtr(pEm, 0x14);
     SndCall(5u, 0, &PartsPtr->world_70, 0, 0, 0);
-    *(_DWORD *)&pEm->r_no_0_FC = 0x10600;
+    *(uint32_t *)&pEm->r_no_0_FC = 0x10600;
   }
   m3r.m_Val0_0 = m3r.m_Delay_8 * m3r.m_Val0_0 + (1.0 - m3r.m_Delay_8) * m3r.m_Val1_4;
   cMot3::move(&mot3, m3r.m_Val0_0);
@@ -221,9 +217,9 @@ void __cdecl wep51_r3_ready20(cPlayer *pEm)
 // 1.1.0 FO: 0x00505040 | RVA: 0x00505C40 | VA: 0x00905C40 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl wep51_r3_set00(cPlayer *pEm)
+void wep51_r3_set00(cPlayer *pEm)
 {
-  *(_WORD *)&pEm->Wep_7D8->m_pWep_34->r_no_0_352 = 2;
+  *(uint16_t *)&pEm->Wep_7D8->m_pWep_34->r_no_0_352 = 2;
   cMot3::set(
     &mot3,
     pEm,
@@ -246,7 +242,7 @@ void __cdecl wep51_r3_set00(cPlayer *pEm)
 // 1.1.0 FO: 0x005050D0 | RVA: 0x00505CD0 | VA: 0x00905CD0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl wep51_r3_set10(cPlayer *pEm)
+void wep51_r3_set10(cPlayer *pEm)
 {
   if ( (pEm->Wep_7D8->m_pWep_34->etcflag_355 & 8) == 0 )
     PlWepLockCtrl(pEm, 0);
@@ -259,14 +255,14 @@ void __cdecl wep51_r3_set10(cPlayer *pEm)
 // 1.1.0 FO: 0x00505110 | RVA: 0x00505D10 | VA: 0x00905D10 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl wep51_r3_set40(cPlayer *pEm)
+void wep51_r3_set40(cPlayer *pEm)
 {
-  cObjWep *m_pWep_34; // edi
+  cObjWep *pWep;
 
-  m_pWep_34 = pEm->Wep_7D8->m_pWep_34;
+  pWep = pEm->Wep_7D8->m_pWep_34;
   if ( MotionMove(pEm, 0) || (Key.btn_on_18.lo & 0x10F) != 0 )
     pEm->r_no_3_FF = 0;
-  if ( (m_pWep_34->etcflag_355 & 8) == 0 )
+  if ( (pWep->etcflag_355 & 8) == 0 )
     PlWepLockCtrl(pEm, 0);
 }
 
@@ -276,23 +272,23 @@ void __cdecl wep51_r3_set40(cPlayer *pEm)
 // 1.1.0 FO: 0x00505180 | RVA: 0x00505D80 | VA: 0x00905D80 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl wep51_r3_fire00(cPlayer *pEm)
+void wep51_r3_fire00(cPlayer *pEm)
 {
-  cPlayer *v1; // esi
-  cObjWep *m_pWep_34; // edi
-  uint32_t *pWep_44; // eax
+  cPlayer *player;
+  cObjWep *pWep;
+  uint32_t *pWep2;
 
-  v1 = pEm;
-  m_pWep_34 = pEm->Wep_7D8->m_pWep_34;
-  cObjWep::trigger(m_pWep_34);
-  pWep_44 = pG->pWep_44;
-  if ( (m_pWep_34->etcflag_355 & 4) != 0 )
+  player = pEm;
+  pWep = pEm->Wep_7D8->m_pWep_34;
+  cObjWep::trigger(pWep);
+  pWep2 = pG->pWep_44;
+  if ( (pWep->etcflag_355 & 4) != 0 )
     cMot3::set(
       &mot3,
-      v1,
-      (uint32_t)pWep_44 + pWep_44[0x2D],
-      (uint32_t)pWep_44 + pWep_44[0x2E],
-      (uint32_t)pWep_44 + pWep_44[0x2F],
+      player,
+      (uint32_t)pWep2 + pWep2[0x2D],
+      (uint32_t)pWep2 + pWep2[0x2E],
+      (uint32_t)pWep2 + pWep2[0x2F],
       0,
       0,
       PUSH,
@@ -301,25 +297,25 @@ void __cdecl wep51_r3_fire00(cPlayer *pEm)
   else
     cMot3::set(
       &mot3,
-      v1,
-      (uint32_t)pWep_44 + pWep_44[0x2A],
-      (uint32_t)pWep_44 + pWep_44[0x2B],
-      (uint32_t)pWep_44 + pWep_44[0x2C],
+      player,
+      (uint32_t)pWep2 + pWep2[0x2A],
+      (uint32_t)pWep2 + pWep2[0x2B],
+      (uint32_t)pWep2 + pWep2[0x2C],
       0,
       0,
       PUSH,
       (MOTION_FLAGS_mb)0,
       0);
   cMot3::move(&mot3, m3r.m_Val0_0);
-  cModel::motionMove(v1);
-  *(_WORD *)&v1->Wep_7D8->m_pWep_34->r_no_0_352 = 3;
+  cModel::motionMove(player);
+  *(uint16_t *)&player->Wep_7D8->m_pWep_34->r_no_0_352 = 3;
   pEm = (cPlayer *)LODWORD(m3r.m_Val0_0);
-  PlWepLockRand(v1, 2u, (float *)&pEm, &v1->m_Fwork0_448);
+  PlWepLockRand(player, 2u, (float *)&pEm, &player->m_Fwork0_448);
   m3r.m_Val1_4 = *(float *)&pEm;
   if ( 0.0 == m3r.m_Delay_8 )
     m3r.m_Val0_0 = *(float *)&pEm;
-  v1->stat_468 &= ~0x20u;
-  ++v1->r_no_3_FF;
+  player->stat_468 &= ~0x20u;
+  ++player->r_no_3_FF;
 }
 
 //======================================================================
@@ -328,7 +324,7 @@ void __cdecl wep51_r3_fire00(cPlayer *pEm)
 // 1.1.0 FO: 0x005052D0 | RVA: 0x00505ED0 | VA: 0x00905ED0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl wep51_r3_fire10(cPlayer *pEm)
+void wep51_r3_fire10(cPlayer *pEm)
 {
   cModel::motionMove(pEm);
   if ( WPadMode == 1
@@ -341,10 +337,9 @@ void __cdecl wep51_r3_fire10(cPlayer *pEm)
   if ( (double)(pEm->Motion_1D8.Seq_frame_num_BC - 1) <= pEm->Motion_1D8.Seq_frame_B8
     || pEm->Motion_1D8.Seq_frame_B8 >= 31.0 && !joyKamae() )
   {
-    *(_DWORD *)&pEm->r_no_0_FC = 0x10600;
+    *(uint32_t *)&pEm->r_no_0_FC = 0x10600;
   }
 }
-// E224B0: using guessed type int WPadMode;
 
 //======================================================================
 // wep51_r2_down
@@ -352,10 +347,10 @@ void __cdecl wep51_r3_fire10(cPlayer *pEm)
 // 1.1.0 FO: 0x005053A0 | RVA: 0x00505FA0 | VA: 0x00905FA0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl wep51_r2_down(cPlayer *pEm)
+void wep51_r2_down(cPlayer *pEm)
 {
-  char *v1; // edi
-  double y; // [esp+14h] [ebp-8h]
+  char *pWep;
+  double y;
 
   if ( (pEm->Wep_7D8->m_pWep_34->etcflag_355 & 8) != 0 )
   {
@@ -366,20 +361,20 @@ void __cdecl wep51_r2_down(cPlayer *pEm)
   if ( dmMotCk() )
   {
     cModel::motionSet(pEm, (uint16_t *)((char *)pG->pWep_44 + pG->pWep_44[0x14]), 7u, 0, (MOTION_FLAGS_mb)1u, 0);
-    *(_DWORD *)&pEm->r_no_0_FC = 0x20000;
+    *(uint32_t *)&pEm->r_no_0_FC = 0x20000;
   }
   else
   {
-    *(_DWORD *)&pEm->r_no_0_FC = 0x1000000;
+    *(uint32_t *)&pEm->r_no_0_FC = 0x1000000;
     pEm->m_Frame_544 = 0.0;
     pEm->m_Hokan_549 = 0xF;
   }
   cModel::motionMove(pEm);
-  *(_WORD *)&pEm->Wep_7D8->m_pWep_34->r_no_0_352 = 4;
+  *(uint16_t *)&pEm->Wep_7D8->m_pWep_34->r_no_0_352 = 4;
   pEm->Wep_7D8->m_pWep_34->atari_2B4.m_flag_1A &= ~0x200u;
-  v1 = (char *)pG->pWep_44 + pG->pWep_44[9];
+  pWep = (char *)pG->pWep_44 + pG->pWep_44[9];
   pEm->setRightHand(pEm, 0);
-  cPlBody::initWepHand(pEm->Body_7E4, (uint32_t)v1);
+  cPlBody::initWepHand(pEm->Body_7E4, (uint32_t)pWep);
   pEm->setRightHand(pEm, 1);
   if ( WPadMode == 1 )
   {
@@ -393,7 +388,6 @@ void __cdecl wep51_r2_down(cPlayer *pEm)
     pEm->ang_A0.y = y - cPlWaist::set(pEm->Waist_7E0, 0.0, 0.40000001);
   }
 }
-// E224B0: using guessed type int WPadMode;
 
 //======================================================================
 // wep51_r2_ready
@@ -401,12 +395,12 @@ void __cdecl wep51_r2_down(cPlayer *pEm)
 // 1.1.0 FO: 0x00505540 | RVA: 0x00506140 | VA: 0x00906140 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl wep51_r2_ready(cPlayer *pEm)
+void wep51_r2_ready(cPlayer *pEm)
 {
-  char *v1; // edi
-  cParts *PartsPtr; // eax
-  Vec pCross; // [esp+8h] [ebp-1Ch] BYREF
-  Vec src; // [esp+14h] [ebp-10h] BYREF
+  char *pWep;
+  cParts *PartsPtr;
+  Vec pCross;
+  Vec src;
 
   pG->Flags_STATUS_2_5024[0] |= STA_RIFLE_READY;
   wep51_r3_ready_tbl[pEm->r_no_3_FF](pEm);
@@ -415,14 +409,14 @@ void __cdecl wep51_r2_ready(cPlayer *pEm)
   if ( !joyKamae() && pEm->r_no_3_FF != 3 )
   {
     if ( (pEm->stat_468 & 0x40) != 0 )
-      *(_DWORD *)&pEm->r_no_0_FC = 0x1100;
+      *(uint32_t *)&pEm->r_no_0_FC = 0x1100;
     else
-      *(_DWORD *)&pEm->r_no_0_FC = 0;
-    *(_WORD *)&pEm->Wep_7D8->m_pWep_34->r_no_0_352 = 4;
+      *(uint32_t *)&pEm->r_no_0_FC = 0;
+    *(uint16_t *)&pEm->Wep_7D8->m_pWep_34->r_no_0_352 = 4;
     pEm->Wep_7D8->m_pWep_34->atari_2B4.m_flag_1A &= ~0x200u;
-    v1 = (char *)pG->pWep_44 + pG->pWep_44[9];
+    pWep = (char *)pG->pWep_44 + pG->pWep_44[9];
     pEm->setRightHand(pEm, 0);
-    cPlBody::initWepHand(pEm->Body_7E4, (uint32_t)v1);
+    cPlBody::initWepHand(pEm->Body_7E4, (uint32_t)pWep);
     pEm->setRightHand(pEm, 1);
     if ( WPadMode == 1 )
     {
@@ -438,7 +432,6 @@ void __cdecl wep51_r2_ready(cPlayer *pEm)
   cSatMgr::hitCheck(&SatMgr, &PartsPtr->world_70, &src, &pCross, 0, (SAT_TYPE)0, 0);
   CamCtrlShoulderSetAim(&pCross);
 }
-// E224B0: using guessed type int WPadMode;
 
 //======================================================================
 // wep51_r2_set
@@ -446,37 +439,37 @@ void __cdecl wep51_r2_ready(cPlayer *pEm)
 // 1.1.0 FO: 0x005056F0 | RVA: 0x005062F0 | VA: 0x009062F0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl wep51_r2_set(cPlayer *pEm)
+void wep51_r2_set(cPlayer *pEm)
 {
-  cObjWep *m_pWep_34; // edi
-  uint8_t etcflag_355; // al
-  char *v3; // edi
-  uint8_t v4; // al
-  bool a4; // [esp+Ch] [ebp-4h]
+  cObjWep *pWep;
+  uint8_t etcflag;
+  char *pWep2;
+  uint8_t etcflag2;
+  bool flag;
 
   wep51_r3_set_tbl[pEm->r_no_3_FF](pEm);
-  m_pWep_34 = pEm->Wep_7D8->m_pWep_34;
-  etcflag_355 = m_pWep_34->etcflag_355;
-  a4 = (etcflag_355 & 4) != 0;
-  if ( (etcflag_355 & 8) != 0 )
-    cPlayer::setLaserSight(pEm, 0, 0, a4);
+  pWep = pEm->Wep_7D8->m_pWep_34;
+  etcflag = pWep->etcflag_355;
+  flag = (etcflag & 4) != 0;
+  if ( (etcflag & 8) != 0 )
+    cPlayer::setLaserSight(pEm, 0, 0, flag);
   else
-    cPlayer::setLaserSight(pEm, 1, 0, a4);
+    cPlayer::setLaserSight(pEm, 1, 0, flag);
   if ( joyKamae() )
   {
-    v4 = m_pWep_34->etcflag_355;
-    if ( (v4 & 0x10) != 0 )
+    etcflag2 = pWep->etcflag_355;
+    if ( (etcflag2 & 0x10) != 0 )
     {
-      if ( (v4 & 2) != 0 )
+      if ( (etcflag2 & 2) != 0 )
       {
-        m_pWep_34[1].mat_C[0][0] = pG->deltaTime_70 + m_pWep_34[1].mat_C[0][0];
-        if ( (double)SLODWORD(m_pWep_34[1].mat_C[0][1]) <= m_pWep_34[1].mat_C[0][0] )
+        pWep[1].mat_C[0][0] = pG->deltaTime_70 + pWep[1].mat_C[0][0];
+        if ( (double)SLODWORD(pWep[1].mat_C[0][1]) <= pWep[1].mat_C[0][0] )
         {
-          FixedFrame::operator=(m_pWep_34[1].mat_C[0], LODWORD(m_pWep_34[1].mat_C[0][1]));
-          m_pWep_34->etcflag_355 |= 4u;
+          FixedFrame::operator=(pWep[1].mat_C[0], LODWORD(pWep[1].mat_C[0][1]));
+          pWep->etcflag_355 |= 4u;
           if ( (pG->weapon_type_4FC1 & 1) != 0 )
           {
-            m_pWep_34->etcflag_355 |= 8u;
+            pWep->etcflag_355 |= 8u;
             CameraControl::startScope(&CamCtrl, 0, 0);
             CameraMove();
             pEm->stat_468 |= 0x10u;
@@ -484,8 +477,8 @@ void __cdecl wep51_r2_set(cPlayer *pEm)
         }
         if ( joyFireOff() )
         {
-          *(_DWORD *)&pEm->r_no_0_FC = 0x20600;
-          if ( (m_pWep_34->etcflag_355 & 8) != 0 )
+          *(uint32_t *)&pEm->r_no_0_FC = 0x20600;
+          if ( (pWep->etcflag_355 & 8) != 0 )
           {
             CameraControl::endScope(&CamCtrl);
             CameraMove();
@@ -493,10 +486,10 @@ void __cdecl wep51_r2_set(cPlayer *pEm)
           }
         }
       }
-      else if ( joyFireOn() && (m_pWep_34->etcflag_355 & 2) == 0 )
+      else if ( joyFireOn() && (pWep->etcflag_355 & 2) == 0 )
       {
-        m_pWep_34->etcflag_355 |= 2u;
-        m_pWep_34[1].mat_C[0][0] = 0.0;
+        pWep->etcflag_355 |= 2u;
+        pWep[1].mat_C[0][0] = 0.0;
         cMot3::set(
           &mot3,
           pEm,
@@ -518,14 +511,14 @@ void __cdecl wep51_r2_set(cPlayer *pEm)
   else
   {
     if ( (pEm->stat_468 & 0x40) != 0 )
-      *(_DWORD *)&pEm->r_no_0_FC = 0x1100;
+      *(uint32_t *)&pEm->r_no_0_FC = 0x1100;
     else
-      *(_DWORD *)&pEm->r_no_0_FC = 0x30600;
-    *(_WORD *)&pEm->Wep_7D8->m_pWep_34->r_no_0_352 = 4;
+      *(uint32_t *)&pEm->r_no_0_FC = 0x30600;
+    *(uint16_t *)&pEm->Wep_7D8->m_pWep_34->r_no_0_352 = 4;
     pEm->Wep_7D8->m_pWep_34->atari_2B4.m_flag_1A &= ~0x200u;
-    v3 = (char *)pG->pWep_44 + pG->pWep_44[9];
+    pWep2 = (char *)pG->pWep_44 + pG->pWep_44[9];
     pEm->setRightHand(pEm, 0);
-    cPlBody::initWepHand(pEm->Body_7E4, (uint32_t)v3);
+    cPlBody::initWepHand(pEm->Body_7E4, (uint32_t)pWep2);
     pEm->setRightHand(pEm, 1);
     if ( WPadMode == 1 )
     {
@@ -534,7 +527,6 @@ void __cdecl wep51_r2_set(cPlayer *pEm)
     }
   }
 }
-// E224B0: using guessed type int WPadMode;
 
 //======================================================================
 // wep51_r2_fire
@@ -542,7 +534,7 @@ void __cdecl wep51_r2_set(cPlayer *pEm)
 // 1.1.0 FO: 0x00505990 | RVA: 0x00506590 | VA: 0x00906590 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl wep51_r2_fire(cPlayer *pEm)
+void wep51_r2_fire(cPlayer *pEm)
 {
   wep51_r3_fire_tbl[pEm->r_no_3_FF](pEm);
 }
@@ -553,15 +545,13 @@ void __cdecl wep51_r2_fire(cPlayer *pEm)
 // 1.1.0 FO: 0x005059C0 | RVA: 0x005065C0 | VA: 0x009065C0 | code: same
 // address taken by: prologPl_wep51
 //======================================================================
-void __cdecl Wep51_move(cPlayer *pEm)
+void Wep51_move(cPlayer *pEm)
 {
   wep51_r2_move_tbl[pEm->r_no_2_FE](pEm);
   cPlWep::lockMove(pEm->Wep_7D8);
   if ( WPadMode == 1 )
     PlKnifeToWepReady = 0;
 }
-// 8666DC: using guessed type char PlKnifeToWepReady;
-// E224B0: using guessed type int WPadMode;
 
 //======================================================================
 // noxref_506630
@@ -569,9 +559,9 @@ void __cdecl Wep51_move(cPlayer *pEm)
 // 1.1.0 FO: 0x00505A30 | RVA: 0x00506630 | VA: 0x00906630 | code: same
 // called by: nobody found
 //======================================================================
-cObj *__cdecl noxref_506630(uint32_t a1)
+cObj *noxref_506630(uint32_t a1)
 {
-  cObj *Back; // esi
+  cObj *Back;
 
   Back = cManager_cObj_::createBack(&ObjMgr, 0x42);
   Back->__vftable[2].endEvent(Back, a1);
@@ -584,9 +574,9 @@ cObj *__cdecl noxref_506630(uint32_t a1)
 // 1.1.0 FO: 0x00505A60 | RVA: 0x00506660 | VA: 0x00906660 | code: same
 // address taken by: prologPl_wep51
 //======================================================================
-void __cdecl Wep51_init(cPlayer *pEm)
+void Wep51_init(cPlayer *pEm)
 {
-  cObjWep *Back; // esi
+  cObjWep *Back;
 
   Back = (cObjWep *)cManager_cObj_::createBack(&ObjMgr, 0x42);
   Back->init(Back, pEm);

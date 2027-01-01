@@ -45,9 +45,9 @@ char byte_87CE25; // weak | EXE VA 0x00C795A5 (1.1.0: 0x00C7CE25) VERIFIED
 //======================================================================
 void r205_Em105AppearCheck()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  R205_WORK_mb *v1; // ecx
-  Vec pPos; // [esp+0h] [ebp-10h] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  R205_WORK_mb *r205Work;
+  Vec pPos;
 
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x20000000) == 0 )
   {
@@ -55,9 +55,9 @@ void r205_Em105AppearCheck()
     if ( g_R205_work->field_B8 == 1 )
     {
       RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-      v1 = g_R205_work;
+      r205Work = g_R205_work;
       RoomSavePtr->save_flg_4[0] |= 0x20000000u;
-      cEmWrap::setEm(&v1->emWrappers_58[1].emWrap_4, 0x69u, 0xFFFFFFFF, 1, 1, 1);
+      cEmWrap::setEm(&r205Work->emWrappers_58[1].emWrap_4, 0x69u, 0xFFFFFFFF, 1, 1, 1);
       cEmWrap::setFlag(&g_R205_work->emWrappers_58[1].emWrap_4, 1);
       cEmWrap::getPos(&g_R205_work->emWrappers_58[1].emWrap_4, &pPos);
       cEmDoor::setOpen(g_R205_work->emDoor_EC, &pPos, 0, 0, 0);
@@ -72,10 +72,10 @@ void r205_Em105AppearCheck()
 // 1.1.0 FO: 0x00477CE0 | RVA: 0x004788E0 | VA: 0x008788E0 | code: same
 // called by: R205Main
 //======================================================================
-void __cdecl r205_Em106AppearCheck()
+void r205_Em106AppearCheck()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  R205_WORK_mb *v1; // ecx
+  ROOM_SAVE_DATA *RoomSavePtr;
+  R205_WORK_mb *r205Work;
 
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x10000000) == 0
     && (pG->Flags_ROOM_0_174[2] & 0x80000000) != 0
@@ -83,9 +83,9 @@ void __cdecl r205_Em106AppearCheck()
     && g_R205_work->field_C8 == 1 )
   {
     RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-    v1 = g_R205_work;
+    r205Work = g_R205_work;
     RoomSavePtr->save_flg_4[0] |= 0x10000000u;
-    cEmWrap::setEm(&v1->emWrappers_58[2].emWrap_4, 0x6Au, 0xFFFFFFFF, 1, 1, 1);
+    cEmWrap::setEm(&r205Work->emWrappers_58[2].emWrap_4, 0x6Au, 0xFFFFFFFF, 1, 1, 1);
   }
 }
 
@@ -95,11 +95,11 @@ void __cdecl r205_Em106AppearCheck()
 // 1.1.0 FO: 0x00477D80 | RVA: 0x00478980 | VA: 0x00878980 | code: same
 // called by: R205Main
 //======================================================================
-void __cdecl r205_Em111AppearCheck()
+void r205_Em111AppearCheck()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  R205_WORK_mb *v1; // ecx
-  Vec pPos; // [esp+0h] [ebp-10h] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  R205_WORK_mb *r205Work;
+  Vec pPos;
 
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x1000000) == 0 )
   {
@@ -109,9 +109,9 @@ void __cdecl r205_Em111AppearCheck()
       && g_R205_work->field_B8 == 1 )
     {
       RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-      v1 = g_R205_work;
+      r205Work = g_R205_work;
       RoomSavePtr->save_flg_4[0] |= 0x1000000u;
-      cEmWrap::setEm(&v1->emWrappers_58[5].emWrap_4, 0x6Fu, 0xFFFFFFFF, 1, 1, 1);
+      cEmWrap::setEm(&r205Work->emWrappers_58[5].emWrap_4, 0x6Fu, 0xFFFFFFFF, 1, 1, 1);
       cEmWrap::setFlag(&g_R205_work->emWrappers_58[5].emWrap_4, 1);
       cEmWrap::getPos(&g_R205_work->emWrappers_58[5].emWrap_4, &pPos);
       cEmDoor::setOpen(g_R205_work->emDoor_E8, &pPos, 0, 0, 0);
@@ -128,13 +128,13 @@ void __cdecl r205_Em111AppearCheck()
 //======================================================================
 void r205_Em88Appear()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  R205_WORK_mb *v1; // ecx
+  ROOM_SAVE_DATA *RoomSavePtr;
+  R205_WORK_mb *r205Work;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-  v1 = g_R205_work;
+  r205Work = g_R205_work;
   RoomSavePtr->save_flg_4[0] |= 0x800000u;
-  cEmWrap::setEm(&v1->emWrappers_58[5].emWrap_4, 0x58u, 0xFFFFFFFF, 1, 1, 1);
+  cEmWrap::setEm(&r205Work->emWrappers_58[5].emWrap_4, 0x58u, 0xFFFFFFFF, 1, 1, 1);
   cEmWrap::setFlag(&g_R205_work->emWrappers_58[5].emWrap_4, 1);
 }
 
@@ -144,25 +144,25 @@ void r205_Em88Appear()
 // 1.1.0 FO: 0x00477F50 | RVA: 0x00478B50 | VA: 0x00878B50 | code: same
 // called by: r205_Em107AppearCheck, r205_Em110AppearCheck
 //======================================================================
-int __cdecl r205_AtHitCheckEmNum(uint32_t at_no, uint32_t a2)
+int r205_AtHitCheckEmNum(uint32_t at_no, uint32_t at_no2)
 {
-  int v2; // ebx
-  unsigned int i; // edi
-  cEmWrap *p_emWrap_4; // esi
-  cEm *Ptr; // eax
-  cEm *v6; // eax
+  int v2;
+  uint32_t i;
+  cEmWrap *p_emWrap;
+  cEm *Ptr;
+  cEm *em;
 
   v2 = 0;
   for ( i = 0; i < 9; ++i )
   {
     if ( !g_R205_work->emWrappers_58[i].field_0 )
     {
-      p_emWrap_4 = &g_R205_work->emWrappers_58[i].emWrap_4;
-      if ( cEmWrap::isAlive(p_emWrap_4) )
+      p_emWrap = &g_R205_work->emWrappers_58[i].emWrap_4;
+      if ( cEmWrap::isAlive(p_emWrap) )
       {
-        Ptr = cEmWrap::getPtr(p_emWrap_4);
+        Ptr = cEmWrap::getPtr(p_emWrap);
         if ( SceAtCheckHitModel(at_no, Ptr)
-          || a2 != 0xFFFFFFFF && (v6 = cEmWrap::getPtr(p_emWrap_4), SceAtCheckHitModel(a2, v6)) )
+          || at_no2 != 0xFFFFFFFF && (em = cEmWrap::getPtr(p_emWrap), SceAtCheckHitModel(at_no2, em)) )
         {
           ++v2;
         }
@@ -177,34 +177,35 @@ int __cdecl r205_AtHitCheckEmNum(uint32_t at_no, uint32_t a2)
 // FO: 0x00476D80 | RVA: 0x00477980 | VA: 0x00877980 | address: VERIFIED
 // 1.1.0 FO: 0x00477FF0 | RVA: 0x00478BF0 | VA: 0x00878BF0 | code: same
 // address taken by: R205Init
+// call: void __usercall __noreturn r205_PendulumMove(int a1@<edi>)
 //======================================================================
-void __usercall __noreturn r205_PendulumMove(int a1@<edi>)
+void r205_PendulumMove(int a1)
 {
-  R205_WORK_mb *v1; // ecx
-  int v2; // edi
-  int v3; // ebx
-  unsigned int i; // esi
-  uint32_t v5; // eax
-  R205_WORK_mb *v6; // ecx
-  cEm *v7; // eax
-  int v8; // eax
-  double v9; // st7
-  double v10; // st7
-  uint32_t v11; // edx
-  int v12; // eax
-  int v13; // eax
-  int v14; // eax
-  Vec *v15; // [esp-14h] [ebp-44h]
-  int v16; // [esp-4h] [ebp-34h]
-  float x; // [esp+8h] [ebp-28h]
-  float v18; // [esp+10h] [ebp-20h]
-  int v19; // [esp+14h] [ebp-1Ch]
-  float v20; // [esp+18h] [ebp-18h]
-  int v21; // [esp+1Ch] [ebp-14h]
-  int v22; // [esp+20h] [ebp-10h]
-  int v23; // [esp+24h] [ebp-Ch]
-  int v24; // [esp+28h] [ebp-8h]
-  int savedregs; // [esp+30h] [ebp+0h] BYREF
+  R205_WORK_mb *r205Work;
+  int v2;
+  int v3;
+  uint32_t i;
+  uint32_t ckStatusRet;
+  R205_WORK_mb *r205Work2;
+  cEm *pEm;
+  int v8;
+  double v9;
+  double v10;
+  uint32_t at_no;
+  int v12;
+  int v13;
+  int v14;
+  Vec *pos3;
+  int v16;
+  float x;
+  float v18;
+  int v19;
+  float v20;
+  int v21;
+  int v22;
+  int v23;
+  int v24;
+  int savedregs;
 
   x = g_R205_work->objSmd_38->pos_94.x;
   v16 = a1;
@@ -216,45 +217,45 @@ void __usercall __noreturn r205_PendulumMove(int a1@<edi>)
   SceSleep(5u);
   while ( 1 )
   {
-    v1 = g_R205_work;
+    r205Work = g_R205_work;
     v2 = 0;
     v3 = 0;
     for ( i = 0x38; i < 0x48; i += 4 )
     {
-      v5 = cEmHit::ckStatus(*(cEmHit **)&v1->unk_C[i + 4]);
-      v6 = g_R205_work;
-      if ( v5 == 1 )
+      ckStatusRet = cEmHit::ckStatus(*(cEmHit **)&r205Work->unk_C[i + 4]);
+      r205Work2 = g_R205_work;
+      if ( ckStatusRet == 1 )
       {
-        v7 = *(cEm **)&g_R205_work->unk_C[i + 4];
-        switch ( v7->m_DmgInfo_328.m_Wep_6 )
+        pEm = *(cEm **)&g_R205_work->unk_C[i + 4];
+        switch ( pEm->m_DmgInfo_328.m_Wep_6 )
         {
-          case 1u:
-          case 2u:
-          case 3u:
-          case 4u:
-          case 5u:
-          case 6u:
-          case 0x11u:
-          case 0x26u:
-          case 0x2Bu:
-            EmDmBloodSet2(v7, 1u, 0x12u, 0, ESP_CORE_FLAG_NONE, 0);
+          case 1:
+          case 2:
+          case 3:
+          case 4:
+          case 5:
+          case 6:
+          case 0x11:
+          case 0x26:
+          case 0x2B:
+            EmDmBloodSet2(pEm, 1u, 0x12u, 0, ESP_CORE_FLAG_NONE, 0);
             goto LABEL_7;
-          case 7u:
-          case 8u:
-          case 0x21u:
-            EmDmBloodSet2(v7, 1u, 0x13u, 0, ESP_CORE_FLAG_NONE, 0);
+          case 7:
+          case 8:
+          case 0x21:
+            EmDmBloodSet2(pEm, 1u, 0x13u, 0, ESP_CORE_FLAG_NONE, 0);
 LABEL_7:
-            v6 = g_R205_work;
+            r205Work2 = g_R205_work;
             break;
           default:
             break;
         }
       }
-      v8 = *(_DWORD *)&v6->unk_4[v3 + 4];
-      *(float *)&v6->unk_C[v3] = *(float *)&v6->unk_C[v3 + 4];
+      v8 = *(uint32_t *)&r205Work2->unk_4[v3 + 4];
+      *(float *)&r205Work2->unk_C[v3] = *(float *)&r205Work2->unk_C[v3 + 4];
       v20 = *(float *)(v8 + 0xA8);
       v9 = v20;
-      *(float *)&v6->unk_C[v3 + 4] = v20;
+      *(float *)&r205Work2->unk_C[v3 + 4] = v20;
       v18 = v9;
       v10 = v18;
       if ( v18 >= 0.0 )
@@ -263,42 +264,42 @@ LABEL_7:
         v20 = -v10;
       if ( v20 > 0.800000011920929 )
       {
-        *((_BYTE *)&v19 + v2) = 0;
+        *((uint8_t *)&v19 + v2) = 0;
       }
-      else if ( !*((_BYTE *)&v19 + v2) )
+      else if ( !*((uint8_t *)&v19 + v2) )
       {
-        v15 = (Vec *)(*(_DWORD *)(*(_DWORD *)&v6->unk_C[i + 4] + 0xF4) + 0x70);
-        *((_BYTE *)&v19 + v2) = 1;
-        RoomSeCall(v2 + 0xC, v15, 0, 0, 0);
+        pos3 = (Vec *)(*(uint32_t *)(*(uint32_t *)&r205Work2->unk_C[i + 4] + 0xF4) + 0x70);
+        *((uint8_t *)&v19 + v2) = 1;
+        RoomSeCall(v2 + 0xC, pos3, 0, 0, 0);
         v10 = v18;
       }
       if ( v10 < 0.0 )
         v10 = -v10;
       v20 = v10;
-      v11 = *(int *)((char *)&savedregs + 0xFFFFFFA4 + i + 0x10);
+      at_no = *(int *)((char *)&savedregs + 0xFFFFFFA4 + i + 0x10);
       if ( v20 > 0.4000000059604645 )
       {
-        SceAtSetEnable(v11, 0);
-        v1 = g_R205_work;
+        SceAtSetEnable(at_no, 0);
+        r205Work = g_R205_work;
         v14 = *(int *)((char *)&g_R205_work->texRenderMgr_0 + i);
         if ( v14 )
-          *(_DWORD *)(v14 + 4) &= ~2u;
+          *(uint32_t *)(v14 + 4) &= ~2u;
       }
       else
       {
-        SceAtSetEnable(v11, 1);
-        v1 = g_R205_work;
+        SceAtSetEnable(at_no, 1);
+        r205Work = g_R205_work;
         v12 = *(int *)((char *)&g_R205_work->texRenderMgr_0 + i);
         if ( v12 )
         {
-          *(_DWORD *)(v12 + 4) |= 2u;
-          v13 = *(int *)((char *)&v1->texRenderMgr_0 + i);
+          *(uint32_t *)(v12 + 4) |= 2u;
+          v13 = *(int *)((char *)&r205Work->texRenderMgr_0 + i);
           v20 = v18 / 0.1000000014901161 * 700.0 + x;
           *(float *)(v13 + 0x94) = v20;
-          (*(void (__thiscall **)(_DWORD, int))(**(_DWORD **)((char *)&v1->texRenderMgr_0 + i) + 0xC))(
-            *(TexRenderMng **)((char *)&v1->texRenderMgr_0 + i),
+          (*(void (__thiscall **)(uint32_t, int))(**(uint32_t **)((char *)&r205Work->texRenderMgr_0 + i) + 0xC))(
+            *(TexRenderMng **)((char *)&r205Work->texRenderMgr_0 + i),
             v16);
-          v1 = g_R205_work;
+          r205Work = g_R205_work;
         }
       }
       ++v2;
@@ -314,31 +315,31 @@ LABEL_7:
 // 1.1.0 FO: 0x004782A0 | RVA: 0x00478EA0 | VA: 0x00878EA0 | code: same
 // address taken by: R205Init
 //======================================================================
-void __cdecl r205_ExecDieDemo(int a1)
+void r205_ExecDieDemo(int a1)
 {
-  GLOBAL_WK *v1; // eax
-  MOTION_FLAGS_mb v2; // bx
-  Vec *p_world_70; // esi
-  cParts *PartsPtr; // esi
-  GLOBAL_WK *v5; // ecx
-  double v6; // st7
-  cParts *v7; // eax
-  double v8; // st7
-  cParts *v9; // eax
-  float v10; // [esp+Ch] [ebp-104h]
-  float v11; // [esp+Ch] [ebp-104h]
-  float v12; // [esp+10h] [ebp-100h]
-  float v13; // [esp+10h] [ebp-100h]
-  CAMERA pCam; // [esp+14h] [ebp-FCh] BYREF
+  GLOBAL_WK *game;
+  MOTION_FLAGS_mb stat;
+  Vec *p_world;
+  cParts *PartsPtr;
+  GLOBAL_WK *game2;
+  double v6;
+  cParts *part;
+  double deltaTime;
+  cParts *part2;
+  float v10;
+  float deltaTime2;
+  float v12;
+  float v13;
+  CAMERA pCam;
 
-  v1 = pG;
-  v2 = 1;
+  game = pG;
+  stat = 1;
   if ( (pG->Flags_ROOM_0_174[0] & 0x40000000) != 0 )
   {
     SceExit();
-    v1 = pG;
+    game = pG;
   }
-  v1->Flags_ROOM_0_174[0] |= 0x40000000u;
+  game->Flags_ROOM_0_174[0] |= 0x40000000u;
   pG->Flags_SYSTEM_0_54 |= SYS_START_EVT_SKIP;
   pPL->beginEvent(pPL, 0);
   pPL->m_DmgInfo_328.m_Timer_5 = 0x80;
@@ -355,18 +356,18 @@ void __cdecl r205_ExecDieDemo(int a1)
     if ( v12 <= 0.0 )
       goto LABEL_9;
   }
-  v2 = 0x41;
+  stat = 0x41;
 LABEL_9:
-  cModel::motionSet(pPL, (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x20]), 3u, 0, v2, 0);
-  p_world_70 = &cModel::getPartsPtr(pPL, 2)->world_70;
-  RoomSeCall(0, p_world_70, 0, 0, 0);
-  PlSeCall(9u, p_world_70, 0, 0, 0);
+  cModel::motionSet(pPL, (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x20]), 3u, 0, stat, 0);
+  p_world = &cModel::getPartsPtr(pPL, 2)->world_70;
+  RoomSeCall(0, p_world, 0, 0, 0);
+  PlSeCall(9u, p_world, 0, 0, 0);
   qmemcpy(&pCam, &pG->Camera_74, sizeof(pCam));
   v13 = 0.0;
   PartsPtr = cModel::getPartsPtr(pPL, idx);
   while ( (MotionGetState(pPL) & 4) == 0 )
   {
-    v5 = pG;
+    game2 = pG;
     if ( (pG->Flags_ROOM_0_174[0] & 0x20000000) != 0 )
       break;
     v10 = pG->deltaTime_70 + 2.0;
@@ -377,25 +378,25 @@ LABEL_9:
     else
     {
       v6 = v13;
-      v11 = 2.0 - pG->deltaTime_70;
-      if ( v11 < (double)v13 )
+      deltaTime2 = 2.0 - pG->deltaTime_70;
+      if ( deltaTime2 < (double)v13 )
       {
-        v7 = cModel::getPartsPtr(pPL, 2);
-        EstSet_0(pPL, 0xFFFFFFFF, &v7->world_70, 0, 1u, 0x10u, ESP_CORE_FLAG_NONE, 0, pPL, 0);
+        part = cModel::getPartsPtr(pPL, 2);
+        EstSet_0(pPL, 0xFFFFFFFF, &part->world_70, 0, 1u, 0x10u, ESP_CORE_FLAG_NONE, 0, pPL, 0);
         v6 = v13;
-        v5 = pG;
+        game2 = pG;
       }
     }
-    v8 = v6 + v5->deltaTime_70;
+    deltaTime = v6 + game2->deltaTime_70;
     pCam.CamPoint_A4.Target_C = PartsPtr->world_70;
-    v13 = v8;
+    v13 = deltaTime;
     CameraSetOrientationUp(&pCam);
     CamCtrl.m_pExtraCamera_250 = &pCam;
     SceSleep(1u);
   }
-  v9 = cModel::getPartsPtr(pPL, 2);
-  RoomSeCall(1u, &v9->world_70, 0, 0, 0);
-  cModel::motionSet(pPL, (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x21]), 3u, 0, v2, 0);
+  part2 = cModel::getPartsPtr(pPL, 2);
+  RoomSeCall(1u, &part2->world_70, 0, 0, 0);
+  cModel::motionSet(pPL, (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x21]), 3u, 0, stat, 0);
   EstSet_0(pPL, 0xFFFFFFFF, 0, 0, 1u, 0x11u, ESP_CORE_FLAG_NONE, 0, pPL, 0);
   DiedemoExec(0x19, 0);
   CameraControl::Disable(&CamCtrl);
@@ -412,10 +413,10 @@ LABEL_9:
 // 1.1.0 FO: 0x00478680 | RVA: 0x00479280 | VA: 0x00879280 | code: same
 // called by: r205_DrainEvent
 //======================================================================
-void __cdecl r205_DrainEventEnd()
+void r205_DrainEventEnd()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  R205_WORK_mb *v1; // ecx
+  ROOM_SAVE_DATA *RoomSavePtr;
+  R205_WORK_mb *r205Work;
 
   EffectEspDelete(ESP_CORE_FLAG_NO_SUSPEND, 3u, 0, 0);
   EffectEspgenDelete(ESP_CORE_FLAG_NO_SUSPEND, 3u, 0);
@@ -423,9 +424,9 @@ void __cdecl r205_DrainEventEnd()
   CameraControl::Comeback(&CamCtrl, 0);
   SceEventEnd(0);
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-  v1 = g_R205_work;
+  r205Work = g_R205_work;
   RoomSavePtr->save_flg_4[0] |= 0x40000000u;
-  cEmWrap::setEm(&v1->emWrappers_58[0].emWrap_4, 0x68u, 0xFFFFFFFF, 1, 1, 1);
+  cEmWrap::setEm(&r205Work->emWrappers_58[0].emWrap_4, 0x68u, 0xFFFFFFFF, 1, 1, 1);
   SceAtSetEnable(0x11u, 1);
   SndRoomStrVolReset(0x15E);
   SceAtSetEnable(0x15u, 0);
@@ -438,11 +439,11 @@ void __cdecl r205_DrainEventEnd()
 // 1.1.0 FO: 0x00478750 | RVA: 0x00479350 | VA: 0x00879350 | code: same
 // address taken by: R205Init
 //======================================================================
-void __cdecl __noreturn r205_StrCheck()
+void r205_StrCheck()
 {
-  char i; // bl
-  char PL; // al
-  char v2[12]; // [esp+4h] [ebp-Ch] BYREF
+  char i;
+  char PL;
+  char v2[12];
 
   cEmWrap::cEmWrap((cEmWrap *)v2);
   for ( i = 0; ; i = 1 )
@@ -475,17 +476,17 @@ LABEL_8:
 //======================================================================
 void r205_setTexRender()
 {
-  R205_WORK_mb *v0; // eax
-  cObjScr *ObjPtr; // esi
+  R205_WORK_mb *r205Work;
+  cObjScr *ObjPtr;
 
   if ( GetTexRenderMgr(&g_R205_work->texRenderMgr_0) )
   {
-    v0 = g_R205_work;
-    *(_WORD *)&stru_87CE20.num_0 = 1;
+    r205Work = g_R205_work;
+    *(uint16_t *)&stru_87CE20.num_0 = 1;
     byte_87CE24 = 0xF7;
     byte_87CE25 = g_R205_work->texRenderMgr_0->m_Tex_no_28;
     g_R205_work->texRenderMgr_0->m_Rep_type_34 = 1;
-    EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 1u, (ESP_CORE_FLG)(v0->texRenderMgr_0->m_Core_flg_2A | 1), 0, 0, 0);
+    EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 1u, (ESP_CORE_FLG)(r205Work->texRenderMgr_0->m_Core_flg_2A | 1), 0, 0, 0);
   }
   else
   {
@@ -495,11 +496,9 @@ void r205_setTexRender()
   cModelInfo::setTexBlendTbl(ObjPtr->pModelInfo_15C, &stru_87CE20);
   cModelInfo::setBlendRatio(ObjPtr->pModelInfo_15C, 0xFFu);
   cModelInfo::setBlendType(ObjPtr->pModelInfo_15C, TEXANM_BLND_ALPHA);
-  *(_WORD *)&ObjPtr->Shader_type_136 = 0x502;
+  *(uint16_t *)&ObjPtr->Shader_type_136 = 0x502;
   ObjPtr->Refract_ratio_138 = 0x40;
 }
-// 87CE24: using guessed type char byte_87CE24;
-// 87CE25: using guessed type char byte_87CE25;
 
 //======================================================================
 // r205_RoomExitFunc
@@ -518,7 +517,7 @@ bool r205_RoomExitFunc()
 // 1.1.0 FO: 0x00478900 | RVA: 0x00479500 | VA: 0x00879500 | code: same
 // address taken by: R205Init
 //======================================================================
-void __cdecl r205_TreasureBoxOpen(int smdId0)
+void r205_TreasureBoxOpen(int smdId0)
 {
   OpenBoxMain(OpenBoxUpXM, 0, 0x5B, smdId0, 0xFFFFFFFF, 0xFFFFFFFF);
 }
@@ -529,7 +528,7 @@ void __cdecl r205_TreasureBoxOpen(int smdId0)
 // 1.1.0 FO: 0x00478930 | RVA: 0x00479530 | VA: 0x00879530 | code: same
 // address taken by: R205Init
 //======================================================================
-void __cdecl r205_TreasureBoxOpened(int smdId0)
+void r205_TreasureBoxOpened(int smdId0)
 {
   OpenBoxMain(OpenBoxUpXM, 1, 0x5B, smdId0, 0xFFFFFFFF, 0xFFFFFFFF);
 }
@@ -542,7 +541,7 @@ void __cdecl r205_TreasureBoxOpened(int smdId0)
 //======================================================================
 bool r205_ContinuePointSet()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x80000u;
@@ -555,21 +554,21 @@ bool r205_ContinuePointSet()
 // 1.1.0 FO: 0x004789A0 | RVA: 0x004795A0 | VA: 0x008795A0 | code: same
 // called by: R205Main
 //======================================================================
-void __cdecl r205_Em107AppearCheck()
+void r205_Em107AppearCheck()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  R205_WORK_mb *v1; // ecx
+  ROOM_SAVE_DATA *RoomSavePtr;
+  R205_WORK_mb *r205Work;
 
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x8000000) == 0
     && (pG->Flags_ROOM_0_174[2] & 0x40000000) != 0
     && (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x20000000) != 0
     && (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x1000000) != 0
-    && (unsigned int)r205_AtHitCheckEmNum(0xDu, 0xEu) <= 1 )
+    && (uint32_t)r205_AtHitCheckEmNum(0xDu, 0xEu) <= 1 )
   {
     RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-    v1 = g_R205_work;
+    r205Work = g_R205_work;
     RoomSavePtr->save_flg_4[0] |= 0x8000000u;
-    cEmWrap::setEm(&v1->emWrappers_58[3].emWrap_4, 0x6Bu, 0xFFFFFFFF, 1, 1, 1);
+    cEmWrap::setEm(&r205Work->emWrappers_58[3].emWrap_4, 0x6Bu, 0xFFFFFFFF, 1, 1, 1);
   }
 }
 
@@ -579,20 +578,20 @@ void __cdecl r205_Em107AppearCheck()
 // 1.1.0 FO: 0x00478AA0 | RVA: 0x004796A0 | VA: 0x008796A0 | code: same
 // called by: R205Main
 //======================================================================
-void __cdecl r205_Em110AppearCheck()
+void r205_Em110AppearCheck()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  R205_WORK_mb *v1; // ecx
+  ROOM_SAVE_DATA *RoomSavePtr;
+  R205_WORK_mb *r205Work;
 
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x2000000) == 0
     && (pG->Flags_ROOM_0_174[2] & 0x20000000) != 0
     && (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x80000000) != 0
-    && (unsigned int)r205_AtHitCheckEmNum(0xCu, 0xFFFFFFFF) <= 1 )
+    && (uint32_t)r205_AtHitCheckEmNum(0xCu, 0xFFFFFFFF) <= 1 )
   {
     RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-    v1 = g_R205_work;
+    r205Work = g_R205_work;
     RoomSavePtr->save_flg_4[0] |= 0x2000000u;
-    cEmWrap::setEm(&v1->emWrappers_58[4].emWrap_4, 0x6Eu, 0xFFFFFFFF, 1, 1, 1);
+    cEmWrap::setEm(&r205Work->emWrappers_58[4].emWrap_4, 0x6Eu, 0xFFFFFFFF, 1, 1, 1);
   }
 }
 
@@ -604,7 +603,7 @@ void __cdecl r205_Em110AppearCheck()
 //======================================================================
 void r205_DrainEvent()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
 
   SceEventStart(0);
   CameraControl::CutCall(&CamCtrl, 2);
@@ -645,21 +644,21 @@ void r205_DrainEvent()
 // called by: r205_setTexRender
 // address taken by: prologSt2
 //======================================================================
-void __cdecl R205Init()
+void R205Init()
 {
-  unsigned int v0; // edi
-  cObjScr *ObjPtr; // eax
-  R205_WORK_mb *v2; // ecx
-  bool v3; // zf
-  R205_WORK_mb *v4; // eax
-  R205_WORK_mb *v5; // eax
-  int v6; // esi
-  uint16_t curRoomId_4FAC; // bx
-  int v8; // edi
-  unsigned int v9; // esi
-  TexRenderMng *v10; // eax
-  R205_WORK_mb *v11; // ecx
-  Vec pPos; // [esp+2Ch] [ebp-10h] BYREF
+  uint32_t v0;
+  cObjScr *ObjPtr;
+  R205_WORK_mb *r205Work;
+  bool flag;
+  R205_WORK_mb *r205Work2;
+  R205_WORK_mb *r205Work3;
+  int v6;
+  uint16_t curRoomId;
+  int v8;
+  uint32_t v9;
+  TexRenderMng *texRenderMng;
+  R205_WORK_mb *r205Work4;
+  Vec pPos;
 
   pG->Flags_STATUS_1_5020[0] |= STA_ROOM_RAIN;
   v0 = 0;
@@ -688,9 +687,9 @@ void __cdecl R205Init()
   g_R205_work->objSmd_20 = SmdGetObjPtr(7);
   g_R205_work->objSmd_2C = SmdGetObjPtr(8);
   ObjPtr = SmdGetObjPtr(0x6B);
-  v2 = g_R205_work;
+  r205Work = g_R205_work;
   g_R205_work->objSmd_38 = ObjPtr;
-  v2->field_3C = 0;
+  r205Work->field_3C = 0;
   g_R205_work->objSmd_40 = SmdGetObjPtr(0x6C);
   g_R205_work->objSmd_44 = SmdGetObjPtr(0x6D);
   SceExec(0x14u, r205_PendulumMove, 0, 0, SCE_PRIO_2, 0);
@@ -699,30 +698,30 @@ void __cdecl R205Init()
   SceAtDataSet_exec(0xBu, SCE_LEVEL_ANY, 0, r205_ExecDieDemo, &g_R205_work->objSmd_20, 1u);
   SceAtDataSet_exec(0x12u, SCE_LEVEL_ANY, 0, r205_ExecDieDemo, &g_R205_work->objSmd_2C, 1u);
   EmReadSearch(0x2Du, 0, 0);
-  v3 = cEmWrap::setEm(&g_R205_work->emWrap_BC, 0x6Cu, 0xFFFFFFFF, 0, 1, 1) == 0;
-  v4 = g_R205_work;
-  if ( v3 )
+  flag = cEmWrap::setEm(&g_R205_work->emWrap_BC, 0x6Cu, 0xFFFFFFFF, 0, 1, 1) == 0;
+  r205Work2 = g_R205_work;
+  if ( flag )
     g_R205_work->field_B8 = 1;
   if ( pG->languageId_4FA3 )
   {
-    v3 = cEmWrap::setEm(&v4->emWrap_CC, 0x6Du, 0xFFFFFFFF, 0, 1, 1) == 0;
-    v5 = g_R205_work;
-    if ( v3 )
+    flag = cEmWrap::setEm(&r205Work2->emWrap_CC, 0x6Du, 0xFFFFFFFF, 0, 1, 1) == 0;
+    r205Work3 = g_R205_work;
+    if ( flag )
       g_R205_work->field_C8 = 1;
-    if ( !cEmWrap::setEm(&v5->emWrap_DC, 0x57u, 0xFFFFFFFF, 0, 1, 1) )
+    if ( !cEmWrap::setEm(&r205Work3->emWrap_DC, 0x57u, 0xFFFFFFFF, 0, 1, 1) )
       g_R205_work->field_D8 = 1;
   }
   do
   {
     v6 = dword_826994[v0];
-    curRoomId_4FAC = pG->curRoomId_4FAC;
+    curRoomId = pG->curRoomId_4FAC;
     if ( v6 >= 0x20 )
     {
       OSReport("HALT %s(%d)\n", "c:\\dev\\bio4_pc\\project\\bio4pc\\src\\flag_rsf.h", 0x19);
       MEMORY[0x11111111] = 0;
     }
     if ( ((0x80000000 >> (v6 & 0x1F))
-        & cRoomData::getRoomSavePtr(&RoomData, curRoomId_4FAC)->save_flg_4[(unsigned int)v6 >> 5]) != 0
+        & cRoomData::getRoomSavePtr(&RoomData, curRoomId)->save_flg_4[(uint32_t)v6 >> 5]) != 0
       && !cEmWrap::setEm(
             &g_R205_work->emWrappers_58[dword_8269CC[v0]].emWrap_4,
             dword_8269B0[v0],
@@ -756,15 +755,15 @@ void __cdecl R205Init()
   pPos.z = 0.0;
   do
   {
-    v10 = (TexRenderMng *)SetEmHit(
+    texRenderMng = (TexRenderMng *)SetEmHit(
                             (uint32_t)pG->pCore_48 + pG->pCore_48[8],
                             (uint32_t)pG->pCore_48 + pG->pCore_48[9],
                             &pPos,
                             0,
                             1u);
-    v11 = g_R205_work;
-    *(TexRenderMng **)((char *)&g_R205_work->texRenderMgr_0 + v9) = v10;
-    cEmHit::setParent((cEmHit *)v10, *(cEm **)&v11->unk_4[v8 + 4], 0, 0);
+    r205Work4 = g_R205_work;
+    *(TexRenderMng **)((char *)&g_R205_work->texRenderMgr_0 + v9) = texRenderMng;
+    cEmHit::setParent((cEmHit *)texRenderMng, *(cEm **)&r205Work4->unk_4[v8 + 4], 0, 0);
     YarareInitCube(
       *(cEm **)((char *)&g_R205_work->texRenderMgr_0 + v9),
       0.0,
@@ -783,9 +782,6 @@ void __cdecl R205Init()
   SceAtSetDoorFunc(0, r205_RoomExitFunc, 0);
   SceSetItemEvent(5, 0x8E, 0xBu, 0xB, r205_TreasureBoxOpen, r205_TreasureBoxOpened, (void *)0x8B, 0);
 }
-// 826994: using guessed type int dword_826994[];
-// 8269B0: using guessed type int dword_8269B0[];
-// 8269CC: using guessed type int dword_8269CC[];
 
 //======================================================================
 // R205Main
@@ -793,21 +789,21 @@ void __cdecl R205Init()
 // 1.1.0 FO: 0x00479380 | RVA: 0x00479F80 | VA: 0x00879F80 | code: same
 // address taken by: prologSt2
 //======================================================================
-void __cdecl R205Main()
+void R205Main()
 {
-  unsigned int i; // edi
-  R205_WORK_innerStruct58 *v1; // esi
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  uint32_t i;
+  R205_WORK_innerStruct58 *p_emWrappers;
+  ROOM_SAVE_DATA *RoomSavePtr;
 
   pPL->ot_type_12F = 5;
   for ( i = 0; i < 9; ++i )
   {
-    v1 = &g_R205_work->emWrappers_58[i];
-    if ( !v1->field_0
+    p_emWrappers = &g_R205_work->emWrappers_58[i];
+    if ( !p_emWrappers->field_0
       && cEmWrap::isAlive(&g_R205_work->emWrappers_58[i].emWrap_4)
-      && !cEmWrap::isActive(&v1->emWrap_4) )
+      && !cEmWrap::isActive(&p_emWrappers->emWrap_4) )
     {
-      v1->field_0 = 1;
+      p_emWrappers->field_0 = 1;
     }
   }
   if ( SceAtHitCheck(0xCu) )
@@ -856,6 +852,4 @@ void dynInit_flt_87CE18_plusPi_7004C0()
 {
   flt_87CE18 = flt_8269F4 + 3.141592741012573;
 }
-// 8269F4: using guessed type float flt_8269F4;
-// 87CE18: using guessed type float flt_87CE18;
 

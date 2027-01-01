@@ -9,15 +9,16 @@
 // FO: 0x00268C80 | RVA: 0x00269880 | VA: 0x00669880 | address: VERIFIED
 // 1.1.0 FO: 0x00268EF0 | RVA: 0x00269AF0 | VA: 0x00669AF0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cObjBox::move(cObjBox *this)
+void cObjBox::move(cObjBox *this)
 {
-  float *v2; // edi
+  float *mat;
 
-  v2 = this->mat_C[0];
+  mat = this->mat_C[0];
   RotMatrix(this->mat_C, &this->ang_A0);
-  TransMatrix((float (*)[4])v2, &this->pos_94);
-  ScaleMatrix((float (*)[4])v2, &this->scale_AC);
+  TransMatrix((float (*)[4])mat, &this->pos_94);
+  ScaleMatrix((float (*)[4])mat, &this->scale_AC);
   cModel::partsMatCalc(this);
   cModel::partsWorldCalc(this);
 }
@@ -27,8 +28,9 @@ void __thiscall cObjBox::move(cObjBox *this)
 // FO: 0x00268CE0 | RVA: 0x002698E0 | VA: 0x006698E0 | address: VERIFIED
 // 1.1.0 FO: 0x00268F50 | RVA: 0x00269B50 | VA: 0x00669B50 | code: same
 // called by: cObjMgr::construct, j_j_cObjBox::cObjBox
+// call: __thiscall
 //======================================================================
-cObjBox *__thiscall cObjBox::cObjBox(cObjBox *this)
+cObjBox *cObjBox::cObjBox(cObjBox *this)
 {
   cObj::cObj(this);
   this->__vftable = &cObjBox::`vftable';
@@ -41,8 +43,9 @@ cObjBox *__thiscall cObjBox::cObjBox(cObjBox *this)
 // 1.1.0 FO: 0x00268F70 | RVA: 0x00269B70 | VA: 0x00669B70 | code: same
 // GameCube name: cObjBox::~cObjBox
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cObjBox::cObjBox_dtor_0(cObjBox *this)
+void cObjBox::cObjBox_dtor_0(cObjBox *this)
 {
   this->be_flag_4 &= 0xFFFFF9FE;
   this->__vftable = (cModel_vtbl *)&cUnit::`vftable';
@@ -54,8 +57,9 @@ void __thiscall cObjBox::cObjBox_dtor_0(cObjBox *this)
 // 1.1.0 FO: 0x00268F90 | RVA: 0x00269B90 | VA: 0x00669B90 | code: same
 // GameCube name: cObjBox::~cObjBox
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cObjBox *__thiscall cObjBox::cObjBox_dtor(cObjBox *this, int a2)
+cObjBox *cObjBox::cObjBox_dtor(cObjBox *this, int a2)
 {
   this->be_flag_4 &= 0xFFFFF9FE;
   this->__vftable = (cModel_vtbl *)&cUnit::`vftable';

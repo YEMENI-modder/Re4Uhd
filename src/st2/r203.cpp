@@ -24,7 +24,7 @@ float flt_87CF6C; // weak | EXE VA 0x00C796EC (1.1.0: 0x00C7CF6C) VERIFIED
 void r203_LockDoor()
 {
   SceUpCut(0, 0xFFFFFFFF, 3, UP_CUT_ATTR_CUT_FIX);
-  if ( cItemMgr::num_0(&ItemMgr, 0xA7u) )
+  if ( cItemMgr::num_0(&ItemMgr, ITEM_KEY_TO_201) )
     SubScreenOpen(SS_OPEN_ITEM, SS_ATTR_EVENT);
   else
     CameraControl::Comeback(&CamCtrl, 0);
@@ -36,9 +36,9 @@ void r203_LockDoor()
 // 1.1.0 FO: 0x0049C800 | RVA: 0x0049D400 | VA: 0x0089D400 | code: same
 // address taken by: R203Init
 //======================================================================
-void __cdecl r209_CheckUseKey()
+void r209_CheckUseKey()
 {
-  while ( !cItemMgr::check(&ItemMgr, 0xA7u) )
+  while ( !cItemMgr::check(&ItemMgr, ITEM_KEY_TO_201) )
     SceSleep(1u);
   SceAtDataReset(1u);
   pG->Flags_KEY_LOCK_0_52EC[0] |= KYF_R203_TO_R201_DOOR;
@@ -51,27 +51,27 @@ void __cdecl r209_CheckUseKey()
 // 1.1.0 FO: 0x0049C870 | RVA: 0x0049D470 | VA: 0x0089D470 | code: same
 // address taken by: R203Init
 //======================================================================
-void __cdecl r203_GanadoEscape()
+void r203_GanadoEscape()
 {
-  Vec v0; // [esp+0h] [ebp-28h] BYREF
-  Vec v1; // [esp+Ch] [ebp-1Ch] BYREF
-  Vec v2; // [esp+18h] [ebp-10h]
+  Vec vec2;
+  Vec vec3;
+  Vec vec4;
 
-  v0.x = -42953.0;
-  v0.y = 4155.0;
-  v0.z = -15051.0;
-  v1.x = -50199.0;
-  v1.y = 4155.0;
-  v1.z = -19637.0;
-  v2.x = -48575.0;
-  v2.y = 4155.0;
-  v2.z = -7620.0;
+  vec2.x = -42953.0;
+  vec2.y = 4155.0;
+  vec2.z = -15051.0;
+  vec3.x = -50199.0;
+  vec3.y = 4155.0;
+  vec3.z = -19637.0;
+  vec4.x = -48575.0;
+  vec4.y = 4155.0;
+  vec4.z = -7620.0;
   while ( !cEmWrap::ckFindPL(&g_R203_work->emWrap_30[2]) )
     SceSleep(1u);
-  cEmWrap::setGoto(&g_R203_work->emWrap_30[2], &v0, 1);
+  cEmWrap::setGoto(&g_R203_work->emWrap_30[2], &vec2, 1);
   while ( cEmWrap::ckGoto(&g_R203_work->emWrap_30[2]) == 1 )
     SceSleep(1u);
-  cEmWrap::setGoto(&g_R203_work->emWrap_30[2], &v1, 1);
+  cEmWrap::setGoto(&g_R203_work->emWrap_30[2], &vec3, 1);
   SceSleep(0x96u);
   if ( (pG->Flags_ROOM_0_174[2] & 0x80000000) == 0 )
   {
@@ -89,30 +89,30 @@ void __cdecl r203_GanadoEscape()
 //======================================================================
 void r203_GetKeyItem()
 {
-  unsigned int v0; // esi
-  unsigned int v1; // ebx
-  unsigned int v2; // edi
-  cEm *Ptr; // eax
-  unsigned int i; // esi
-  int v5; // edi
-  _DWORD v6[9]; // [esp+4h] [ebp-68h]
-  Vec v7[2]; // [esp+28h] [ebp-44h] BYREF
-  int v8; // [esp+40h] [ebp-2Ch]
-  _DWORD v9[9]; // [esp+44h] [ebp-28h]
+  uint32_t v0;
+  uint32_t v1;
+  uint32_t v2;
+  cEm *Ptr;
+  uint32_t i;
+  int v5;
+  uint32_t v6[9];
+  Vec vec2[2];
+  int v8;
+  uint32_t v9[9];
 
-  v7[0].x = -61082.0;
-  v7[0].y = 4189.0;
+  vec2[0].x = -61082.0;
+  vec2[0].y = 4189.0;
   v0 = 0;
   v1 = 5;
-  v7[0].z = 1275.0;
+  vec2[0].z = 1275.0;
   v8 = 9;
-  v7[1].x = -65049.0;
+  vec2[1].x = -65049.0;
   v9[0] = 0x4B;
   v9[1] = 0xA;
-  v7[1].y = 3156.0;
+  vec2[1].y = 3156.0;
   v9[2] = 0x4C;
   v9[3] = 0xB;
-  v7[1].z = 8665.0;
+  vec2[1].z = 8665.0;
   v9[4] = 0x4D;
   v9[5] = 0xC;
   v9[6] = 0x4E;
@@ -144,7 +144,7 @@ void r203_GetKeyItem()
   {
     v5 = v9[2 * i - 1];
     cEmWrap::setEm(&g_R203_work->emWrap_0[v5], v9[2 * i], 2, 0, 1, 0);
-    cEmWrap::setGoto(&g_R203_work->emWrap_0[v5], &v7[i & 1], 0xD);
+    cEmWrap::setGoto(&g_R203_work->emWrap_0[v5], &vec2[i & 1], 0xD);
   }
 }
 
@@ -154,33 +154,33 @@ void r203_GetKeyItem()
 // 1.1.0 FO: 0x0049CC20 | RVA: 0x0049D820 | VA: 0x0089D820 | code: same
 // address taken by: R203Init
 //======================================================================
-void __cdecl r203_GanadoWandering(int a1)
+void r203_GanadoWandering(int a1)
 {
-  int v1; // edi
-  cEmWrap *v2; // esi
-  R203_WORK_mb *v3; // ecx
-  bool v4; // sf
-  char v5; // al
-  char v6; // [esp+Fh] [ebp-1h]
+  int v1;
+  cEmWrap *p_emWrap;
+  R203_WORK_mb *r203Work;
+  bool flag;
+  char v5;
+  char v6;
 
   v6 = 1;
   g_R203_work->field_24[a1] = a1;
   v1 = a1;
   do
   {
-    v2 = &g_R203_work->emWrap_0[v1];
+    p_emWrap = &g_R203_work->emWrap_0[v1];
     if ( cEmWrap::ckFindPL(&g_R203_work->emWrap_0[v1]) )
     {
       v6 = 0;
     }
-    else if ( cEmWrap::isActive(v2) )
+    else if ( cEmWrap::isActive(p_emWrap) )
     {
-      if ( cEmWrap::ckGoto(v2) != 6 )
+      if ( cEmWrap::ckGoto(p_emWrap) != 6 )
       {
-        v3 = g_R203_work;
-        v4 = (++g_R203_work->field_24[a1] & 0x80u) != 0;
-        v5 = v3->field_24[a1];
-        if ( v4 )
+        r203Work = g_R203_work;
+        flag = (++g_R203_work->field_24[a1] & 0x80u) != 0;
+        v5 = r203Work->field_24[a1];
+        if ( flag )
         {
           v5 = 2;
         }
@@ -188,8 +188,8 @@ void __cdecl r203_GanadoWandering(int a1)
         {
           v5 = 0;
         }
-        v3->field_24[a1] = v5;
-        cEmWrap::setGoto(v2, &stru_8271F4[v5], 6);
+        r203Work->field_24[a1] = v5;
+        cEmWrap::setGoto(p_emWrap, &stru_8271F4[v5], 6);
       }
     }
     else
@@ -209,50 +209,50 @@ void __cdecl r203_GanadoWandering(int a1)
 //======================================================================
 bool r203_EventMeetAgain()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  MODULE_DAT *v1; // esi
-  char *v2; // eax
-  cPlayer *v3; // esi
-  cSubChar *v4; // esi
-  Vec newPos; // [esp+0h] [ebp-1Ch] BYREF
-  Vec newAng; // [esp+Ch] [ebp-10h] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  MODULE_DAT *moduleDat;
+  char *nameChangeRet;
+  cPlayer *player;
+  cSubChar *partner;
+  Vec newPos;
+  Vec newAng;
 
   newPos.x = -27823.0;
   newPos.y = 4155.0;
   newPos.z = -7863.0;
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x10000000u;
-  v1 = SearchEmModule(0x11u);
+  moduleDat = SearchEmModule(0x11u);
   SceEventStart(0);
   pG->Flags_SYSTEM_0_54 |= SYS_SCREEN_STOP;
   SceSleep(1u);
   if ( cDataUnit::waitLoadOk(g_R203_work->dataUnit_r203s00_A8) )
   {
-    v2 = EventMgr::NameChange(&EvtMgr, "evd/r203s00.evd");
-    __GXLoadImagePack(((unsigned __int8)((v2[4] == 0x73) + 0xD) << 0x18) + 0x203000, 0);
-    MemorySwap(v1->pData_84, g_R203_work->dataUnit_r203s00_A8->m_addr_10, g_R203_work->dataUnit_r203s00_A8->m_size_24);
-    EventMgr::SetEvt(&EvtMgr, (EvdHead *)v1->pData_84, 0);
+    nameChangeRet = EventMgr::NameChange(&EvtMgr, "evd/r203s00.evd");
+    __GXLoadImagePack(((uint8_t)((nameChangeRet[4] == 0x73) + 0xD) << 0x18) + 0x203000, 0);
+    MemorySwap(moduleDat->pData_84, g_R203_work->dataUnit_r203s00_A8->m_addr_10, g_R203_work->dataUnit_r203s00_A8->m_size_24);
+    EventMgr::SetEvt(&EvtMgr, (EvdHead *)moduleDat->pData_84, 0);
     while ( EventMgr::IsAliveEvt(&EvtMgr, EvtMgr.NowExeEvtName_1C, 0, AliveEvtTypeNormal) )
       SceSleep(1u);
-    MemorySwap(v1->pData_84, g_R203_work->dataUnit_r203s00_A8->m_addr_10, g_R203_work->dataUnit_r203s00_A8->m_size_24);
+    MemorySwap(moduleDat->pData_84, g_R203_work->dataUnit_r203s00_A8->m_addr_10, g_R203_work->dataUnit_r203s00_A8->m_size_24);
     GXCommandQueue_EnqueueCmd(0xD203000);
     GXCommandQueue_EnqueueCmd(0xE203000);
     cDataUnit::setCommand(g_R203_work->dataUnit_r203s00_A8, CMND_DEL_DATA, 0, 0);
   }
-  v3 = pPL;
+  player = pPL;
   cModel::setPos(pPL, &newPos);
   newAng.x = 0.0;
   newAng.y = -2.45;
   newAng.z = 0.0;
-  cModel::setAng(v3, &newAng);
+  cModel::setAng(player, &newAng);
   if ( pSUB )
   {
-    v4 = pSUB;
+    partner = pSUB;
     cModel::setPos(pSUB, &pPL->pos_94);
     newAng.x = 0.0;
     newAng.y = -2.45;
     newAng.z = 0.0;
-    cModel::setAng(v4, &newAng);
+    cModel::setAng(partner, &newAng);
     SubCharCtrl(SCC_CHASE, 0);
   }
   CameraControl::Comeback(&CamCtrl, 0);
@@ -266,7 +266,7 @@ bool r203_EventMeetAgain()
 // 1.1.0 FO: 0x0049CFB0 | RVA: 0x0049DBB0 | VA: 0x0089DBB0 | code: same
 // address taken by: R203Init
 //======================================================================
-void __cdecl r203_TreasureBoxOpen(int smdId0)
+void r203_TreasureBoxOpen(int smdId0)
 {
   OpenBoxMain(OpenBoxUpZP, 0, 0x5B, smdId0, 0xFFFFFFFF, 0xFFFFFFFF);
 }
@@ -277,7 +277,7 @@ void __cdecl r203_TreasureBoxOpen(int smdId0)
 // 1.1.0 FO: 0x0049CFE0 | RVA: 0x0049DBE0 | VA: 0x0089DBE0 | code: same
 // address taken by: R203Init
 //======================================================================
-void __cdecl r203_TreasureBoxOpened(int smdId0)
+void r203_TreasureBoxOpened(int smdId0)
 {
   OpenBoxMain(OpenBoxUpZP, 1, 0x5B, smdId0, 0xFFFFFFFF, 0xFFFFFFFF);
 }
@@ -310,17 +310,17 @@ void r203_ShelfOpened()
 // 1.1.0 FO: 0x0049D050 | RVA: 0x0049DC50 | VA: 0x0089DC50 | code: same
 // address taken by: R203Init
 //======================================================================
-void __cdecl Evt_R203S00_Func(Event *pEvent)
+void Evt_R203S00_Func(Event *pEvent)
 {
-  Event *v1; // esi
+  Event *event;
 
-  v1 = pEvent;
+  event = pEvent;
   if ( pEvent->FuncType_F0 == 1 && !pEvent->NowCut_A0 )
   {
     pEvent = (Event *)LODWORD(pEvent->NowFrame_98);
     if ( FixedFrame::operator==((float *)&pEvent, 0) )
     {
-      if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0400", 0, 0) )
+      if ( Event::GetMod(event, (uint32_t *)&pEvent, "pl0400", 0, 0) )
         LOBYTE(pEvent[1].MaxCut_A4) = 2;
     }
   }
@@ -332,13 +332,13 @@ void __cdecl Evt_R203S00_Func(Event *pEvent)
 // 1.1.0 FO: 0x0049D0C0 | RVA: 0x0049DCC0 | VA: 0x0089DCC0 | code: same
 // address taken by: R203Init
 //======================================================================
-void __cdecl __noreturn r203_StreamCheck()
+void r203_StreamCheck()
 {
-  uint32_t v0; // edi
-  char v1; // bl
-  __int16 *v2; // esi
-  char v3; // al
-  char i; // [esp+Fh] [ebp-1h]
+  uint32_t v0;
+  char v1;
+  int16_t *v2;
+  char v3;
+  char i;
 
   for ( i = 0; ; i = 1 )
   {
@@ -350,14 +350,14 @@ void __cdecl __noreturn r203_StreamCheck()
       {
         do
         {
-          v2 = (__int16 *)((char *)EmMgr.m_Array_4 + v0 * EmMgr.m_blockSize_C);
-          v3 = *((_BYTE *)v2 + 0x100);
-          if ( (unsigned __int8)v3 >= 0x10u
-            && (unsigned __int8)v3 <= 0x20u
+          v2 = (int16_t *)((char *)EmMgr.m_Array_4 + v0 * EmMgr.m_blockSize_C);
+          v3 = *((uint8_t *)v2 + 0x100);
+          if ( (uint8_t)v3 >= 0x10u
+            && (uint8_t)v3 <= 0x20u
             && cEm::checkStatus((cEm *)((char *)EmMgr.m_Array_4 + v0 * EmMgr.m_blockSize_C), EM_STATUS_ACTIVE)
             && v2[0x192] > 0
-            && (*((_DWORD *)v2 + 1) & 0x201) == 1
-            && (*(int (__thiscall **)(__int16 *))(*(_DWORD *)v2 + 0x2C))(v2)
+            && (*((uint32_t *)v2 + 1) & 0x201) == 1
+            && (*(int (__thiscall **)(int16_t *))(*(uint32_t *)v2 + 0x2C))(v2)
             && *((float *)v2 + 0xDE) < 900000000.0 )
           {
             v1 = 1;
@@ -389,13 +389,13 @@ LABEL_17:
 // 1.1.0 FO: 0x0049D1D0 | RVA: 0x0049DDD0 | VA: 0x0089DDD0 | code: same
 // address taken by: prologSt2
 //======================================================================
-void __cdecl R203Init()
+void R203Init()
 {
-  unsigned int i; // esi
-  char *v1; // eax
-  cDataUnit *v2; // eax
-  cEm *ppEm; // [esp+4h] [ebp-50h] BYREF
-  int v4[18]; // [esp+8h] [ebp-4Ch]
+  uint32_t i;
+  char *nameChangeRet;
+  cDataUnit *dataUnit;
+  cEm *ppEm;
+  int v4[18];
 
   v4[0] = 0;
   v4[1] = 0x44;
@@ -461,10 +461,10 @@ void __cdecl R203Init()
       SubCharInit(1u, &pPL->pos_94, pPL->ang_A0.y);
       SubCharCtrl(SCC_CHASE, 0);
     }
-    v1 = EventMgr::NameChange(&EvtMgr, "evd/r203s00.evd");
-    v2 = cDataCtrl::setData(&DC, v1);
-    g_R203_work->dataUnit_r203s00_A8 = v2;
-    cDataUnit::setCommand(v2, CMND_ARAM_LOAD, 0, 0);
+    nameChangeRet = EventMgr::NameChange(&EvtMgr, "evd/r203s00.evd");
+    dataUnit = cDataCtrl::setData(&DC, nameChangeRet);
+    g_R203_work->dataUnit_r203s00_A8 = dataUnit;
+    cDataUnit::setCommand(dataUnit, CMND_ARAM_LOAD, 0, 0);
     SceAtDataSet_exec(3u, SCE_LEVEL_ANY, 0, r203_EventMeetAgain, 0, 1u);
     EventMgr::SetFunc(&EvtMgr, "evt_r203s00_func", Evt_R203S00_Func);
   }
@@ -484,6 +484,4 @@ void dynInit_flt_87CF6C_plusPi_700730()
 {
   flt_87CF6C = flt_82721C + 3.141592741012573;
 }
-// 82721C: using guessed type float flt_82721C;
-// 87CF6C: using guessed type float flt_87CF6C;
 

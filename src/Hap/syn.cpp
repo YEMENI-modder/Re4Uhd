@@ -10,17 +10,17 @@
 // 1.1.0 FO: 0x00579F90 | RVA: 0x0057AB90 | VA: 0x0097AB90 | code: same
 // called by: SndSePlay, SndSeqPlay, Snd_midi_sequencer, Snd_stream_player, axv_work_update_vol_pan, seq_play_update, seq_player, noxref_5798A0
 //======================================================================
-void __cdecl SYNSetMasterVolume(int a1, __int16 a2, float a3)
+void SYNSetMasterVolume(int a1, int16_t a2, float a3)
 {
-  IXACT3Cue *Cue_8; // eax
-  unsigned __int16 v4; // ax
+  IXACT3Cue *Cue;
+  uint16_t v4;
 
   if ( g_xact_cue_mb[a1].field_C == 1 && g_xact_cue_mb[a1].snd_id_mb_10 == a2 )
   {
-    Cue_8 = g_xact_cue_mb[a1].Cue_8;
-    if ( Cue_8 )
+    Cue = g_xact_cue_mb[a1].Cue_8;
+    if ( Cue )
     {
-      v4 = Cue_8->GetVariableIndex(Cue_8, "bio4_volume");
+      v4 = Cue->GetVariableIndex(Cue, "bio4_volume");
       if ( v4 != 0xFFFF )
         g_xact_cue_mb[a1].Cue_8->SetVariable(g_xact_cue_mb[a1].Cue_8, v4, a3);
     }
@@ -33,17 +33,17 @@ void __cdecl SYNSetMasterVolume(int a1, __int16 a2, float a3)
 // 1.1.0 FO: 0x0057A010 | RVA: 0x0057AC10 | VA: 0x0097AC10 | code: same
 // called by: SndStreamPlay
 //======================================================================
-void __cdecl SYNSetMasterVolume_0(int a1, int a2, __int16 a3, float a4)
+void SYNSetMasterVolume_0(int a1, int a2, int16_t a3, float a4)
 {
-  IXACT3Cue *Cue_8; // eax
-  unsigned __int16 v5; // ax
+  IXACT3Cue *Cue;
+  uint16_t v5;
 
   if ( g_xact_cue_mb[a1].field_C == 1 && g_xact_cue_mb[a1].snd_id_mb_10 == a3 && g_xact_cue_mb[a1].field_14 == a2 )
   {
-    Cue_8 = g_xact_cue_mb[a1].Cue_8;
-    if ( Cue_8 )
+    Cue = g_xact_cue_mb[a1].Cue_8;
+    if ( Cue )
     {
-      v5 = Cue_8->GetVariableIndex(Cue_8, "bio4_volume");
+      v5 = Cue->GetVariableIndex(Cue, "bio4_volume");
       if ( v5 != 0xFFFF )
         g_xact_cue_mb[a1].Cue_8->SetVariable(g_xact_cue_mb[a1].Cue_8, v5, a4);
     }
@@ -57,17 +57,13 @@ void __cdecl SYNSetMasterVolume_0(int a1, int a2, __int16 a3, float a4)
 // name: LIKELY (was unnamed in the original listing)
 // called by: efx_req_set_new
 //======================================================================
-void __cdecl Set_Four_Global_Floats(float a1, float a2, float a3, float a4)
+void Set_Four_Global_Floats(float a1, float a2, float a3, float a4)
 {
   flt_E7C198 = a1;
   flt_E7C1A0 = a2;
   flt_E7C190 = a3;
   flt_E7C194 = a4;
 }
-// E7C190: using guessed type float flt_E7C190;
-// E7C194: using guessed type float flt_E7C194;
-// E7C198: using guessed type float flt_E7C198;
-// E7C1A0: using guessed type float flt_E7C1A0;
 
 //======================================================================
 // XactCue_get_579920
@@ -76,7 +72,7 @@ void __cdecl Set_Four_Global_Floats(float a1, float a2, float a3, float a4)
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-SND_XACT_CUE *__cdecl XactCue_get_579920(int a1)
+SND_XACT_CUE *XactCue_get_579920(int a1)
 {
   return &g_xact_cue_mb[a1];
 }
@@ -90,7 +86,7 @@ SND_XACT_CUE *__cdecl XactCue_get_579920(int a1)
 //======================================================================
 SND_XACT_CUE *XactCue_clearAll_579940()
 {
-  SND_XACT_CUE *result; // eax
+  SND_XACT_CUE *result;
 
   result = g_xact_cue_mb;
   do
@@ -106,7 +102,6 @@ SND_XACT_CUE *XactCue_clearAll_579940()
   while ( (int)result < (int)&flt_E7C190 );
   return result;
 }
-// E7C190: using guessed type float flt_E7C190;
 
 //======================================================================
 // StopAudioCue
@@ -115,68 +110,68 @@ SND_XACT_CUE *XactCue_clearAll_579940()
 // name: LIKELY (was unnamed in the original listing)
 // called by: SndFileToLoad, SndSeObjInit, SndSeObjInit_0
 //======================================================================
-uint16_t *__cdecl StopAudioCue(__int16 a1)
+uint16_t *StopAudioCue(int16_t a1)
 {
-  uint16_t *result; // eax
+  uint16_t *result;
 
   result = &g_xact_cue_mb[0].blk_no_mb_4;
   do
   {
-    if ( *((_DWORD *)result + 2) && *result == a1 )
+    if ( *((uint32_t *)result + 2) && *result == a1 )
     {
       *result = 0xFFFF;
-      *((_DWORD *)result + 0xFFFFFFFF) = 0xFFFFFFFF;
+      *((uint32_t *)result + 0xFFFFFFFF) = 0xFFFFFFFF;
       result[6] = 0;
-      *((_DWORD *)result + 2) = 0;
-      *((_DWORD *)result + 4) = 0xFFFFFFFF;
-      *((_DWORD *)result + 1) = 0;
+      *((uint32_t *)result + 2) = 0;
+      *((uint32_t *)result + 4) = 0xFFFFFFFF;
+      *((uint32_t *)result + 1) = 0;
     }
-    if ( *((_DWORD *)result + 8) && result[0xC] == a1 )
+    if ( *((uint32_t *)result + 8) && result[0xC] == a1 )
     {
       result[0xC] = 0xFFFF;
-      *((_DWORD *)result + 5) = 0xFFFFFFFF;
+      *((uint32_t *)result + 5) = 0xFFFFFFFF;
       result[0x12] = 0;
-      *((_DWORD *)result + 8) = 0;
-      *((_DWORD *)result + 0xA) = 0xFFFFFFFF;
-      *((_DWORD *)result + 7) = 0;
+      *((uint32_t *)result + 8) = 0;
+      *((uint32_t *)result + 0xA) = 0xFFFFFFFF;
+      *((uint32_t *)result + 7) = 0;
     }
-    if ( *((_DWORD *)result + 0xE) && result[0x18] == a1 )
+    if ( *((uint32_t *)result + 0xE) && result[0x18] == a1 )
     {
       result[0x18] = 0xFFFF;
-      *((_DWORD *)result + 0xB) = 0xFFFFFFFF;
+      *((uint32_t *)result + 0xB) = 0xFFFFFFFF;
       result[0x1E] = 0;
-      *((_DWORD *)result + 0xE) = 0;
-      *((_DWORD *)result + 0x10) = 0xFFFFFFFF;
-      *((_DWORD *)result + 0xD) = 0;
+      *((uint32_t *)result + 0xE) = 0;
+      *((uint32_t *)result + 0x10) = 0xFFFFFFFF;
+      *((uint32_t *)result + 0xD) = 0;
     }
-    if ( *((_DWORD *)result + 0x14) && result[0x24] == a1 )
+    if ( *((uint32_t *)result + 0x14) && result[0x24] == a1 )
     {
       result[0x24] = 0xFFFF;
-      *((_DWORD *)result + 0x11) = 0xFFFFFFFF;
+      *((uint32_t *)result + 0x11) = 0xFFFFFFFF;
       result[0x2A] = 0;
-      *((_DWORD *)result + 0x14) = 0;
-      *((_DWORD *)result + 0x16) = 0xFFFFFFFF;
-      *((_DWORD *)result + 0x13) = 0;
+      *((uint32_t *)result + 0x14) = 0;
+      *((uint32_t *)result + 0x16) = 0xFFFFFFFF;
+      *((uint32_t *)result + 0x13) = 0;
     }
-    if ( *((_DWORD *)result + 0x1A) && result[0x30] == a1 )
+    if ( *((uint32_t *)result + 0x1A) && result[0x30] == a1 )
     {
       result[0x30] = 0xFFFF;
-      *((_DWORD *)result + 0x17) = 0xFFFFFFFF;
+      *((uint32_t *)result + 0x17) = 0xFFFFFFFF;
       result[0x36] = 0;
-      *((_DWORD *)result + 0x1A) = 0;
-      *((_DWORD *)result + 0x1C) = 0xFFFFFFFF;
-      *((_DWORD *)result + 0x19) = 0;
+      *((uint32_t *)result + 0x1A) = 0;
+      *((uint32_t *)result + 0x1C) = 0xFFFFFFFF;
+      *((uint32_t *)result + 0x19) = 0;
     }
-    if ( *((_DWORD *)result + 0x20) )
+    if ( *((uint32_t *)result + 0x20) )
     {
       if ( result[0x3C] == a1 )
       {
         result[0x3C] = 0xFFFF;
-        *((_DWORD *)result + 0x1D) = 0xFFFFFFFF;
+        *((uint32_t *)result + 0x1D) = 0xFFFFFFFF;
         result[0x42] = 0;
-        *((_DWORD *)result + 0x20) = 0;
-        *((_DWORD *)result + 0x22) = 0xFFFFFFFF;
-        *((_DWORD *)result + 0x1F) = 0;
+        *((uint32_t *)result + 0x20) = 0;
+        *((uint32_t *)result + 0x22) = 0xFFFFFFFF;
+        *((uint32_t *)result + 0x1F) = 0;
       }
     }
     result += 0x48;
@@ -184,7 +179,6 @@ uint16_t *__cdecl StopAudioCue(__int16 a1)
   while ( (int)result < (int)&flt_E7C194 );
   return result;
 }
-// E7C194: using guessed type float flt_E7C194;
 
 //======================================================================
 // CheckSoundCueFinished
@@ -192,22 +186,22 @@ uint16_t *__cdecl StopAudioCue(__int16 a1)
 // 1.1.0 FO: 0x0057A2D0 | RVA: 0x0057AED0 | VA: 0x0097AED0 | code: same
 // called by: Sound_UpdateStreamState, se_ctrl_pause_on, se_ctrl_pause_on2, noxref_57C720
 //======================================================================
-int __cdecl CheckSoundCueFinished(int a1)
+int CheckSoundCueFinished(int a1)
 {
-  IXACT3Cue *pCue; // ecx
+  IXACT3Cue *pCue;
 
   pCue = g_xact_cue_mb[a1].Cue_8;
   if ( !pCue
     || g_xact_cue_mb[a1].field_14 == 0xFFFFFFFF && g_xact_cue_mb[a1].field_C == 1
     || !g_xact_cue_mb[a1].field_C
-    || pCue->GetState(pCue, (unsigned int *)&a1)
+    || pCue->GetState(pCue, (uint32_t *)&a1)
     || a1 == 0xFFFFFFFF )
   {
     return 1;
   }
   else
   {
-    return ((unsigned __int8)a1 >> 5) & 1;
+    return ((uint8_t)a1 >> 5) & 1;
   }
 }
 

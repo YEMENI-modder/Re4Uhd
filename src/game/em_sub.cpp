@@ -17,7 +17,7 @@ float flt_8570C0; // weak | EXE VA 0x00C53840 (1.1.0: 0x00C570C0) VERIFIED
 // 1.1.0 FO: 0x001B2050 | RVA: 0x001B2C50 | VA: 0x005B2C50 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl Em_R0_Scenario(cEm *pEm)
+void Em_R0_Scenario(cEm *pEm)
 {
   MotionMove(pEm, 0);
 }
@@ -27,35 +27,36 @@ void __cdecl Em_R0_Scenario(cEm *pEm)
 // FO: 0x001B1F40 | RVA: 0x001B2B40 | VA: 0x005B2B40 | address: VERIFIED
 // 1.1.0 FO: 0x001B2070 | RVA: 0x001B2C70 | VA: 0x005B2C70 | code: same
 // called by: EmDmBloodSet, EmDmBloodSet2, EmDmBloodSet3, EmPlBloodSet2, R213ChainDamageCheck, R213SuMove, R238SuMove, cObjRobo::R0WaitGondola (+14 more)
+// does: Calculates where and from which direction an enemy was hit.
 //======================================================================
-BOOL __cdecl EmGetDmPos(cEm *pEm, Vec *pPos, Vec *pAng)
+BOOL EmGetDmPos(cEm *pEm, Vec *pPos, Vec *pAng)
 {
-  YARARE_INFO *m_pDamageYarare_18; // esi
-  uint16_t flag_24; // ax
-  int v6; // edi
-  int16_t parts_no_26; // ax
-  char *PartsPtr; // eax
-  double height_1C; // st7
-  const float *v10; // edi
-  double x; // st7
-  int v12; // [esp+14h] [ebp-B8h]
-  float scale; // [esp+1Ch] [ebp-B0h]
-  Vec ab; // [esp+20h] [ebp-ACh] BYREF
-  Vec v; // [esp+2Ch] [ebp-A0h] BYREF
-  Vec b; // [esp+38h] [ebp-94h] BYREF
-  Vec v17; // [esp+44h] [ebp-88h] BYREF
-  Vec a; // [esp+50h] [ebp-7Ch] BYREF
-  Vec src; // [esp+5Ch] [ebp-70h] BYREF
-  float inv[3][4]; // [esp+68h] [ebp-64h] BYREF
-  float dst[3][4]; // [esp+98h] [ebp-34h] BYREF
+  YARARE_INFO *pDamageYarare;
+  uint16_t flag;
+  int v6;
+  int16_t parts_no;
+  char *PartsPtr;
+  double height;
+  const float *v10;
+  double x;
+  int v12;
+  float scale;
+  Vec ab;
+  Vec v;
+  Vec b;
+  Vec vec2;
+  Vec a;
+  Vec src;
+  float inv[3][4];
+  float dst[3][4];
 
-  m_pDamageYarare_18 = pEm->m_DmgInfo_328.m_pDamageYarare_18;
-  if ( !m_pDamageYarare_18 )
+  pDamageYarare = pEm->m_DmgInfo_328.m_pDamageYarare_18;
+  if ( !pDamageYarare )
     return 0;
-  flag_24 = m_pDamageYarare_18->flag_24;
-  if ( (flag_24 & 0x4000) != 0 )
+  flag = pDamageYarare->flag_24;
+  if ( (flag & 0x4000) != 0 )
   {
-    *pPos = m_pDamageYarare_18->cross_C;
+    *pPos = pDamageYarare->cross_C;
     pAng->x = 0.0;
     pAng->y = GetXZAngle(pPos, &pEm->m_DmgInfo_328.m_PosFrom_8);
     pAng->z = 0.0;
@@ -63,9 +64,9 @@ BOOL __cdecl EmGetDmPos(cEm *pEm, Vec *pPos, Vec *pAng)
   }
   else
   {
-    if ( (flag_24 & 6) != 0 )
+    if ( (flag & 6) != 0 )
     {
-      v6 = ~(_BYTE)flag_24 & 2;
+      v6 = ~(uint8_t)flag & 2;
       v12 = v6;
     }
     else
@@ -73,24 +74,24 @@ BOOL __cdecl EmGetDmPos(cEm *pEm, Vec *pPos, Vec *pAng)
       v12 = 1;
       v6 = 1;
     }
-    parts_no_26 = m_pDamageYarare_18->parts_no_26;
-    if ( parts_no_26 )
-      PartsPtr = (char *)cModel::getPartsPtr(pEm, parts_no_26 - 1);
+    parts_no = pDamageYarare->parts_no_26;
+    if ( parts_no )
+      PartsPtr = (char *)cModel::getPartsPtr(pEm, parts_no - 1);
     else
       PartsPtr = (char *)pEm;
-    b = m_pDamageYarare_18->offset_0;
-    a = m_pDamageYarare_18->offset_0;
-    height_1C = m_pDamageYarare_18->height_1C;
+    b = pDamageYarare->offset_0;
+    a = pDamageYarare->offset_0;
+    height = pDamageYarare->height_1C;
     if ( v6 )
     {
       if ( v6 == 2 )
-        a.z = height_1C + a.z;
+        a.z = height + a.z;
       else
-        a.y = height_1C + a.y;
+        a.y = height + a.y;
     }
     else
     {
-      a.x = height_1C + a.x;
+      a.x = height + a.x;
     }
     v10 = (const float *)(PartsPtr + 0xC);
     PSMTXMultVec((const float (*)[4])(PartsPtr + 0xC), &a, &a);
@@ -99,61 +100,61 @@ BOOL __cdecl EmGetDmPos(cEm *pEm, Vec *pPos, Vec *pAng)
     PSVECScale(&ab, &ab, 0.5);
     v.x = 0.0;
     v.y = 0.0;
-    v.z = m_pDamageYarare_18->radius_18;
+    v.z = pDamageYarare->radius_18;
     PSMTXMultVecSR((const float (*)[4])v10, &v, &v);
     scale = PSVECMag(&v);
     PSMTXCopy((const float (*)[4])v10, dst);
     TransMatrix(dst, &b);
     if ( !PSMTXInverse(dst, inv) )
       PSMTXIdentity(inv);
-    PSMTXMultVec(inv, &pEm->m_DmgInfo_328.m_PosFrom_8, &v17);
+    PSMTXMultVec(inv, &pEm->m_DmgInfo_328.m_PosFrom_8, &vec2);
     if ( v12 )
     {
-      x = v17.x;
-      src.x = v17.x;
+      x = vec2.x;
+      src.x = vec2.x;
       if ( v12 == 2 )
       {
-        src.y = v17.y;
+        src.y = vec2.y;
         src.z = 0.0;
-        if ( 0.0 == x && v17.y == 0.0 )
+        if ( 0.0 == x && vec2.y == 0.0 )
           src.x = 1.0;
         PSVECNormalize(&src, &src);
         PSVECScale(&src, &src, scale);
-        src.z = v17.z;
-        if ( v17.z < 0.0 )
+        src.z = vec2.z;
+        if ( vec2.z < 0.0 )
           src.z = 0.0;
-        if ( m_pDamageYarare_18->height_1C < (double)v17.z )
-          src.z = m_pDamageYarare_18->height_1C;
+        if ( pDamageYarare->height_1C < (double)vec2.z )
+          src.z = pDamageYarare->height_1C;
       }
       else
       {
         src.y = 0.0;
-        src.z = v17.z;
-        if ( 0.0 == x && 0.0 == v17.z )
+        src.z = vec2.z;
+        if ( 0.0 == x && 0.0 == vec2.z )
           src.x = 1.0;
         PSVECNormalize(&src, &src);
         PSVECScale(&src, &src, scale);
-        src.y = v17.y;
-        if ( v17.y < 0.0 )
+        src.y = vec2.y;
+        if ( vec2.y < 0.0 )
           src.y = 0.0;
-        if ( m_pDamageYarare_18->height_1C < (double)v17.y )
-          src.y = m_pDamageYarare_18->height_1C;
+        if ( pDamageYarare->height_1C < (double)vec2.y )
+          src.y = pDamageYarare->height_1C;
       }
     }
     else
     {
       src.x = 0.0;
-      src.y = v17.y;
-      src.z = v17.z;
-      if ( 0.0 == v17.y && v17.z == 0.0 )
+      src.y = vec2.y;
+      src.z = vec2.z;
+      if ( 0.0 == vec2.y && vec2.z == 0.0 )
         src.y = 1.0;
       PSVECNormalize(&src, &src);
       PSVECScale(&src, &src, scale);
-      src.x = v17.x;
-      if ( v17.x < 0.0 )
+      src.x = vec2.x;
+      if ( vec2.x < 0.0 )
         src.x = 0.0;
-      if ( m_pDamageYarare_18->height_1C < (double)v17.x )
-        src.x = m_pDamageYarare_18->height_1C;
+      if ( pDamageYarare->height_1C < (double)vec2.x )
+        src.x = pDamageYarare->height_1C;
     }
     PSMTXMultVec(dst, &src, pPos);
     pAng->x = 0.0;
@@ -169,34 +170,34 @@ BOOL __cdecl EmGetDmPos(cEm *pEm, Vec *pPos, Vec *pAng)
 // 1.1.0 FO: 0x001B25A0 | RVA: 0x001B31A0 | VA: 0x005B31A0 | code: same
 // called by: nobody found
 //======================================================================
-BOOL __cdecl EmGetDmPosPL(cEm *pEm, Vec *pPos, Vec *pAng)
+BOOL EmGetDmPosPL(cEm *pEm, Vec *pPos, Vec *pAng)
 {
-  YARARE_INFO *m_pDamageYarare_18; // esi
-  uint16_t flag_24; // ax
-  int v6; // edi
-  int16_t parts_no_26; // ax
-  char *PartsPtr; // eax
-  double height_1C; // st7
-  const float *v10; // edi
-  double x; // st7
-  int v12; // [esp+14h] [ebp-B8h]
-  float scale; // [esp+1Ch] [ebp-B0h]
-  Vec ab; // [esp+20h] [ebp-ACh] BYREF
-  Vec v; // [esp+2Ch] [ebp-A0h] BYREF
-  Vec b; // [esp+38h] [ebp-94h] BYREF
-  Vec v17; // [esp+44h] [ebp-88h] BYREF
-  Vec a; // [esp+50h] [ebp-7Ch] BYREF
-  Vec src; // [esp+5Ch] [ebp-70h] BYREF
-  float inv[3][4]; // [esp+68h] [ebp-64h] BYREF
-  float dst[3][4]; // [esp+98h] [ebp-34h] BYREF
+  YARARE_INFO *pDamageYarare;
+  uint16_t flag;
+  int v6;
+  int16_t parts_no;
+  char *PartsPtr;
+  double height;
+  const float *v10;
+  double x;
+  int v12;
+  float scale;
+  Vec ab;
+  Vec v;
+  Vec b;
+  Vec vec2;
+  Vec a;
+  Vec src;
+  float inv[3][4];
+  float dst[3][4];
 
-  m_pDamageYarare_18 = pEm->m_DmgInfo_328.m_pDamageYarare_18;
-  if ( !m_pDamageYarare_18 )
+  pDamageYarare = pEm->m_DmgInfo_328.m_pDamageYarare_18;
+  if ( !pDamageYarare )
     return 0;
-  flag_24 = m_pDamageYarare_18->flag_24;
-  if ( (flag_24 & 0x4000) != 0 )
+  flag = pDamageYarare->flag_24;
+  if ( (flag & 0x4000) != 0 )
   {
-    *pPos = m_pDamageYarare_18->cross_C;
+    *pPos = pDamageYarare->cross_C;
     pAng->x = 0.0;
     pAng->y = GetXZAngle(pPos, &pEm->m_DmgInfo_328.m_PosFrom_8);
     pAng->z = 0.0;
@@ -204,9 +205,9 @@ BOOL __cdecl EmGetDmPosPL(cEm *pEm, Vec *pPos, Vec *pAng)
   }
   else
   {
-    if ( (flag_24 & 6) != 0 )
+    if ( (flag & 6) != 0 )
     {
-      v6 = ~(_BYTE)flag_24 & 2;
+      v6 = ~(uint8_t)flag & 2;
       v12 = v6;
     }
     else
@@ -214,24 +215,24 @@ BOOL __cdecl EmGetDmPosPL(cEm *pEm, Vec *pPos, Vec *pAng)
       v12 = 1;
       v6 = 1;
     }
-    parts_no_26 = m_pDamageYarare_18->parts_no_26;
-    if ( parts_no_26 )
-      PartsPtr = (char *)cModel::getPartsPtr(pEm, parts_no_26 - 1);
+    parts_no = pDamageYarare->parts_no_26;
+    if ( parts_no )
+      PartsPtr = (char *)cModel::getPartsPtr(pEm, parts_no - 1);
     else
       PartsPtr = (char *)pEm;
-    b = m_pDamageYarare_18->offset_0;
-    a = m_pDamageYarare_18->offset_0;
-    height_1C = m_pDamageYarare_18->height_1C;
+    b = pDamageYarare->offset_0;
+    a = pDamageYarare->offset_0;
+    height = pDamageYarare->height_1C;
     if ( v6 )
     {
       if ( v6 == 2 )
-        a.z = height_1C + a.z;
+        a.z = height + a.z;
       else
-        a.y = height_1C + a.y;
+        a.y = height + a.y;
     }
     else
     {
-      a.x = height_1C + a.x;
+      a.x = height + a.x;
     }
     v10 = (const float *)(PartsPtr + 0xC);
     PSMTXMultVec((const float (*)[4])(PartsPtr + 0xC), &a, &a);
@@ -240,61 +241,61 @@ BOOL __cdecl EmGetDmPosPL(cEm *pEm, Vec *pPos, Vec *pAng)
     PSVECScale(&ab, &ab, 0.5);
     v.x = 0.0;
     v.y = 0.0;
-    v.z = m_pDamageYarare_18->radius_18;
+    v.z = pDamageYarare->radius_18;
     PSMTXMultVecSR((const float (*)[4])v10, &v, &v);
     scale = PSVECMag(&v);
     PSMTXCopy((const float (*)[4])v10, dst);
     TransMatrix(dst, &b);
     if ( !PSMTXInverse(dst, inv) )
       PSMTXIdentity(inv);
-    PSMTXMultVec(inv, &pEm->m_DmgInfo_328.m_PosFrom_8, &v17);
+    PSMTXMultVec(inv, &pEm->m_DmgInfo_328.m_PosFrom_8, &vec2);
     if ( v12 )
     {
-      x = v17.x;
-      src.x = v17.x;
+      x = vec2.x;
+      src.x = vec2.x;
       if ( v12 == 2 )
       {
-        src.y = v17.y;
+        src.y = vec2.y;
         src.z = 0.0;
-        if ( 0.0 == x && v17.y == 0.0 )
+        if ( 0.0 == x && vec2.y == 0.0 )
           src.x = 1.0;
         PSVECNormalize(&src, &src);
         PSVECScale(&src, &src, scale);
-        src.z = v17.z;
-        if ( v17.z < 0.0 )
+        src.z = vec2.z;
+        if ( vec2.z < 0.0 )
           src.z = 0.0;
-        if ( m_pDamageYarare_18->height_1C < (double)v17.z )
-          src.z = m_pDamageYarare_18->height_1C;
+        if ( pDamageYarare->height_1C < (double)vec2.z )
+          src.z = pDamageYarare->height_1C;
       }
       else
       {
         src.y = 0.0;
-        src.z = v17.z;
-        if ( 0.0 == x && 0.0 == v17.z )
+        src.z = vec2.z;
+        if ( 0.0 == x && 0.0 == vec2.z )
           src.x = 1.0;
         PSVECNormalize(&src, &src);
         PSVECScale(&src, &src, scale);
-        src.y = v17.y;
-        if ( v17.y < 0.0 )
+        src.y = vec2.y;
+        if ( vec2.y < 0.0 )
           src.y = 0.0;
-        if ( m_pDamageYarare_18->height_1C < (double)v17.y )
-          src.y = m_pDamageYarare_18->height_1C;
+        if ( pDamageYarare->height_1C < (double)vec2.y )
+          src.y = pDamageYarare->height_1C;
       }
     }
     else
     {
       src.x = 0.0;
-      src.y = v17.y;
-      src.z = v17.z;
-      if ( 0.0 == v17.y && v17.z == 0.0 )
+      src.y = vec2.y;
+      src.z = vec2.z;
+      if ( 0.0 == vec2.y && vec2.z == 0.0 )
         src.y = 1.0;
       PSVECNormalize(&src, &src);
       PSVECScale(&src, &src, scale);
-      src.x = v17.x;
-      if ( v17.x < 0.0 )
+      src.x = vec2.x;
+      if ( vec2.x < 0.0 )
         src.x = 0.0;
-      if ( m_pDamageYarare_18->height_1C < (double)v17.x )
-        src.x = m_pDamageYarare_18->height_1C;
+      if ( pDamageYarare->height_1C < (double)vec2.x )
+        src.x = pDamageYarare->height_1C;
     }
     PSMTXMultVec(dst, &src, pPos);
     pAng->x = 0.0;
@@ -309,30 +310,31 @@ BOOL __cdecl EmGetDmPosPL(cEm *pEm, Vec *pPos, Vec *pAng)
 // FO: 0x001B29A0 | RVA: 0x001B35A0 | VA: 0x005B35A0 | address: VERIFIED
 // 1.1.0 FO: 0x001B2AD0 | RVA: 0x001B36D0 | VA: 0x005B36D0 | code: same
 // called by: em09DmCk, em30DmCk, em34DmCk
+// does: Creates the blood effect for a hit, depending on the weapon.
 //======================================================================
-void __cdecl EmDmBloodSet(cEm *pEm)
+void EmDmBloodSet(cEm *pEm)
 {
-  Vec pAng; // [esp+4h] [ebp-28h] BYREF
-  Vec pPos; // [esp+10h] [ebp-1Ch] BYREF
-  Vec pOfs; // [esp+1Ch] [ebp-10h] BYREF
+  Vec pAng;
+  Vec pPos;
+  Vec pOfs;
 
   if ( EmGetDmPos(pEm, &pPos, &pAng) )
   {
     switch ( pEm->m_DmgInfo_328.m_Wep_6 )
     {
-      case 1u:
-      case 2u:
-      case 3u:
-      case 4u:
-      case 0xBu:
-      case 0xCu:
-      case 0x10u:
-      case 0x11u:
-      case 0x1Bu:
-      case 0x1Du:
-      case 0x26u:
-      case 0x27u:
-      case 0x2Bu:
+      case 1:
+      case 2:
+      case 3:
+      case 4:
+      case 0xB:
+      case 0xC:
+      case 0x10:
+      case 0x11:
+      case 0x1B:
+      case 0x1D:
+      case 0x26:
+      case 0x27:
+      case 0x2B:
         EstSet_0(0, 0xFFFFFFFF, &pPos, &pAng, 0, 0, ESP_CORE_FLAG_NONE, 0, 0, 0);
         if ( (Rnd() & 1) != 0 )
         {
@@ -374,7 +376,7 @@ void __cdecl EmDmBloodSet(cEm *pEm)
 // 1.1.0 FO: 0x001B2E20 | RVA: 0x001B3A20 | VA: 0x005B3A20 | code: same
 // called by: Obj41DmCk, PlWepHitCheck2, R213ChainDamageCheck, R213SuMove, R238SuMove, R334_calcWeaponDamage_4253D0, R51e_LeonVsSaddler_setup_3C8CC0, cEmTree::move (+58 more)
 //======================================================================
-void __cdecl EmDmBloodSet2(
+void EmDmBloodSet2(
         cEm *pEm,
         uint32_t est_id,
         uint32_t est_no,
@@ -382,8 +384,8 @@ void __cdecl EmDmBloodSet2(
         ESP_CORE_FLG esp_core_flg,
         uint32_t core_kind)
 {
-  Vec pAng; // [esp+4h] [ebp-1Ch] BYREF
-  Vec pPos; // [esp+10h] [ebp-10h] BYREF
+  Vec pAng;
+  Vec pPos;
 
   if ( EmGetDmPos(pEm, &pPos, &pAng) )
   {
@@ -403,7 +405,7 @@ void __cdecl EmDmBloodSet2(
 // 1.1.0 FO: 0x001B2EE0 | RVA: 0x001B3AE0 | VA: 0x005B3AE0 | code: same
 // called by: cEmWindow::DmCk
 //======================================================================
-void __cdecl EmDmBloodSet3(
+void EmDmBloodSet3(
         cEm *pEm,
         uint32_t est_id,
         uint32_t est_no,
@@ -411,8 +413,8 @@ void __cdecl EmDmBloodSet3(
         ESP_CORE_FLG esp_core_flg,
         uint32_t core_kind)
 {
-  Vec pAng; // [esp+4h] [ebp-1Ch] BYREF
-  Vec pPos; // [esp+10h] [ebp-10h] BYREF
+  Vec pAng;
+  Vec pPos;
 
   if ( EmGetDmPos(pEm, &pPos, &pAng) )
   {
@@ -432,45 +434,45 @@ void __cdecl EmDmBloodSet3(
 // 1.1.0 FO: 0x001B2FB0 | RVA: 0x001B3BB0 | VA: 0x005B3BB0 | code: same
 // called by: em29AtkCk, em29_R1_AtkRush, em34AtkCk, em35AtkCk, em35_R1_br_Critical
 //======================================================================
-void __cdecl EmPlBloodSet(cEm *pEm, Vec *pPos, uint32_t type, uint8_t eff_id, uint8_t est_id)
+void EmPlBloodSet(cEm *pEm, Vec *pPos, uint32_t type, uint8_t eff_id, uint8_t est_id)
 {
-  YARARE_INFO *p_yarare_344; // esi
-  cParts *PartsPtr; // eax
-  double y; // st7
-  double v8; // st7
-  double v9; // st7
-  float v10; // [esp+8h] [ebp-6Ch]
-  float v11; // [esp+Ch] [ebp-68h]
-  Vec vec; // [esp+10h] [ebp-64h] BYREF
-  Vec v; // [esp+1Ch] [ebp-58h] BYREF
-  Vec a2; // [esp+28h] [ebp-4Ch] BYREF
-  Vec src; // [esp+34h] [ebp-40h] BYREF
-  float m[3][4]; // [esp+40h] [ebp-34h] BYREF
+  YARARE_INFO *p_yarare;
+  cParts *PartsPtr;
+  double y;
+  double v8;
+  double v9;
+  float pSVECMagRet;
+  float v11;
+  Vec vec;
+  Vec v;
+  Vec vec2;
+  Vec src;
+  float m[3][4];
 
-  p_yarare_344 = &pPL->yarare_344;
+  p_yarare = &pPL->yarare_344;
   PartsPtr = cModel::getPartsPtr(pPL, 0);
   y = pPos->y;
   vec = PartsPtr->world_70;
   v11 = y - vec.y;
-  v8 = p_yarare_344->height_1C * 0.5;
+  v8 = p_yarare->height_1C * 0.5;
   if ( v11 > v8 )
     v11 = v8;
-  v9 = -(p_yarare_344->height_1C * 0.699999988079071);
+  v9 = -(p_yarare->height_1C * 0.699999988079071);
   if ( v11 < v9 )
     v11 = v9;
   v.x = 0.0;
   v.y = 0.0;
-  v.z = p_yarare_344->radius_18;
+  v.z = p_yarare->radius_18;
   PSMTXMultVecSR(PartsPtr->mat_C, &v, &v);
-  v10 = PSVECMag(&v);
-  a2.x = 0.0;
-  a2.y = GetXZAngle(&vec, pPos);
-  a2.z = 0.0;
-  RotMatrix(m, &a2);
+  pSVECMagRet = PSVECMag(&v);
+  vec2.x = 0.0;
+  vec2.y = GetXZAngle(&vec, pPos);
+  vec2.z = 0.0;
+  RotMatrix(m, &vec2);
   TransMatrix(m, &vec);
   src.x = 0.0;
   src.y = v11;
-  src.z = v10 * 0.5;
+  src.z = pSVECMagRet * 0.5;
   src.y = fRand1_1() * 50.0 + v11;
   src.x = fRand1_1() * 50.0 + src.x;
   PSMTXMultVec(m, &src, &src);
@@ -478,17 +480,17 @@ void __cdecl EmPlBloodSet(cEm *pEm, Vec *pPos, uint32_t type, uint8_t eff_id, ui
   {
     if ( type == 1 )
     {
-      EstSet_0(0, 0xFFFFFFFF, &src, &a2, 0, 1u, ESP_CORE_FLAG_NONE, 0, 0, 0);
-      EstSet_0(0, 0xFFFFFFFF, &src, &a2, 0, 2u, ESP_CORE_FLAG_NONE, 0, 0, 0);
+      EstSet_0(0, 0xFFFFFFFF, &src, &vec2, 0, 1u, ESP_CORE_FLAG_NONE, 0, 0, 0);
+      EstSet_0(0, 0xFFFFFFFF, &src, &vec2, 0, 2u, ESP_CORE_FLAG_NONE, 0, 0, 0);
     }
     else
     {
-      EstSet_0(0, 0xFFFFFFFF, &src, &a2, 0, 0, ESP_CORE_FLAG_NONE, 0, 0, 0);
+      EstSet_0(0, 0xFFFFFFFF, &src, &vec2, 0, 0, ESP_CORE_FLAG_NONE, 0, 0, 0);
     }
   }
   else
   {
-    EstSet_0(0, 0xFFFFFFFF, &src, &a2, eff_id, est_id, ESP_CORE_FLAG_NONE, 0, 0, 0);
+    EstSet_0(0, 0xFFFFFFFF, &src, &vec2, eff_id, est_id, ESP_CORE_FLAG_NONE, 0, 0, 0);
   }
 }
 
@@ -498,10 +500,10 @@ void __cdecl EmPlBloodSet(cEm *pEm, Vec *pPos, uint32_t type, uint8_t eff_id, ui
 // 1.1.0 FO: 0x001B3210 | RVA: 0x001B3E10 | VA: 0x005B3E10 | code: same
 // called by: Obj41AtkCk, cEm4e_gatlingGunFire, em09AtkCk, em10AtkCk, em10GatlingHitCk, em24AtkCk, em25AtkCk, em26AtkCk (+30 more)
 //======================================================================
-void __cdecl EmPlBloodSet2(cEm *pEm, Vec *pPos, uint32_t type, uint8_t eff_id, uint8_t est_id)
+void EmPlBloodSet2(cEm *pEm, Vec *pPos, uint32_t type, uint8_t eff_id, uint8_t est_id)
 {
-  Vec pPosa; // [esp+0h] [ebp-1Ch] BYREF
-  Vec pAng; // [esp+Ch] [ebp-10h] BYREF
+  Vec pPosa;
+  Vec pAng;
 
   if ( EmGetDmPos(pPL, &pPosa, &pAng) )
   {
@@ -530,54 +532,54 @@ void __cdecl EmPlBloodSet2(cEm *pEm, Vec *pPos, uint32_t type, uint8_t eff_id, u
 // 1.1.0 FO: 0x001B3330 | RVA: 0x001B3F30 | VA: 0x005B3F30 | code: same
 // called by: em10AtkCk, em25AtkCk, em29AtkCk, em2cAtkCk, em2dAtkCk, em32AtkCk2, em34AtkCk, em35AtkCk (+11 more)
 //======================================================================
-void __cdecl EmSubBloodSet(cEm *pEm, Vec *pPos, uint32_t type, uint8_t eff_id, uint8_t est_id)
+void EmSubBloodSet(cEm *pEm, Vec *pPos, uint32_t type, uint8_t eff_id, uint8_t est_id)
 {
-  YARARE_INFO *p_yarare_344; // esi
-  cParts *PartsPtr; // eax
-  double v7; // st7
-  double v8; // st7
-  float v9; // [esp+4h] [ebp-5Ch]
-  Vec dst; // [esp+8h] [ebp-58h] BYREF
-  Vec a2; // [esp+14h] [ebp-4Ch] BYREF
-  Vec src; // [esp+20h] [ebp-40h] BYREF
-  float m[3][4]; // [esp+2Ch] [ebp-34h] BYREF
+  YARARE_INFO *p_yarare;
+  cParts *PartsPtr;
+  double v7;
+  double v8;
+  float v9;
+  Vec dst;
+  Vec vec2;
+  Vec src;
+  float m[3][4];
 
   if ( pSUB && pG->subCostume_4FCB != 2 )
   {
-    p_yarare_344 = &pSUB->yarare_344;
+    p_yarare = &pSUB->yarare_344;
     PartsPtr = cModel::getPartsPtr(pSUB, 0);
-    PSMTXMultVec(PartsPtr->mat_C, &p_yarare_344->offset_0, &dst);
+    PSMTXMultVec(PartsPtr->mat_C, &p_yarare->offset_0, &dst);
     v9 = pPos->y - dst.y;
-    v7 = p_yarare_344->height_1C * 0.699999988079071;
+    v7 = p_yarare->height_1C * 0.699999988079071;
     if ( v9 > v7 )
       v9 = v7;
     v8 = -v7;
     if ( v9 < v8 )
       v9 = v8;
-    a2.x = 0.0;
-    a2.y = GetXZAngle(&dst, pPos);
-    a2.z = 0.0;
-    RotMatrix(m, &a2);
+    vec2.x = 0.0;
+    vec2.y = GetXZAngle(&dst, pPos);
+    vec2.z = 0.0;
+    RotMatrix(m, &vec2);
     TransMatrix(m, &dst);
     src.x = 0.0;
     src.y = v9;
-    src.z = p_yarare_344->radius_18 * 0.5;
+    src.z = p_yarare->radius_18 * 0.5;
     PSMTXMultVec(m, &src, &src);
     if ( eff_id == 0xFF || est_id == 0xFF )
     {
       if ( type == 1 )
       {
-        EstSet_0(0, 0xFFFFFFFF, &src, &a2, 0, 1u, ESP_CORE_FLAG_NONE, 0, 0, 0);
-        EstSet_0(0, 0xFFFFFFFF, &src, &a2, 0, 2u, ESP_CORE_FLAG_NONE, 0, 0, 0);
+        EstSet_0(0, 0xFFFFFFFF, &src, &vec2, 0, 1u, ESP_CORE_FLAG_NONE, 0, 0, 0);
+        EstSet_0(0, 0xFFFFFFFF, &src, &vec2, 0, 2u, ESP_CORE_FLAG_NONE, 0, 0, 0);
       }
       else
       {
-        EstSet_0(0, 0xFFFFFFFF, &src, &a2, 0, 0, ESP_CORE_FLAG_NONE, 0, 0, 0);
+        EstSet_0(0, 0xFFFFFFFF, &src, &vec2, 0, 0, ESP_CORE_FLAG_NONE, 0, 0, 0);
       }
     }
     else
     {
-      EstSet_0(0, 0xFFFFFFFF, &src, &a2, eff_id, est_id, ESP_CORE_FLAG_NONE, 0, 0, 0);
+      EstSet_0(0, 0xFFFFFFFF, &src, &vec2, eff_id, est_id, ESP_CORE_FLAG_NONE, 0, 0, 0);
     }
   }
 }
@@ -587,28 +589,29 @@ void __cdecl EmSubBloodSet(cEm *pEm, Vec *pPos, uint32_t type, uint8_t eff_id, u
 // FO: 0x001B3410 | RVA: 0x001B4010 | VA: 0x005B4010 | address: VERIFIED
 // 1.1.0 FO: 0x001B3540 | RVA: 0x001B4140 | VA: 0x005B4140 | code: same
 // called by: emLineCapsuleCk
+// does: Tells whether a line segment touches a sphere.
 //======================================================================
-BOOL __cdecl emLineSphereCk(Vec *pPos, Vec *pPos2, Vec *pCenter, float r)
+BOOL emLineSphereCk(Vec *pPos, Vec *pPos2, Vec *pCenter, float r)
 {
-  double v4; // st7
-  double v6; // st6
-  double v7; // st4
-  double v8; // rtt
-  double v9; // st7
-  double v10; // st4
-  double v11; // st6
-  double v12; // st4
-  double v13; // st5
-  double v14; // st6
-  float v15; // [esp+18h] [ebp-30h]
-  float scale; // [esp+18h] [ebp-30h]
-  float v17; // [esp+18h] [ebp-30h]
-  float v18; // [esp+1Ch] [ebp-2Ch]
-  float v19; // [esp+1Ch] [ebp-2Ch]
-  float v20; // [esp+1Ch] [ebp-2Ch]
-  Vec a_b; // [esp+20h] [ebp-28h] BYREF
-  Vec src; // [esp+2Ch] [ebp-1Ch] BYREF
-  Vec b; // [esp+38h] [ebp-10h] BYREF
+  double v4;
+  double v6;
+  double v7;
+  double v8;
+  double v9;
+  double v10;
+  double v11;
+  double v12;
+  double v13;
+  double v14;
+  float v15;
+  float scale;
+  float v17;
+  float v18;
+  float v19;
+  float pSVECDotProductRet;
+  Vec a_b;
+  Vec src;
+  Vec b;
 
   b.x = pPos->x - pCenter->x;
   b.y = pPos->y - pCenter->y;
@@ -629,9 +632,9 @@ BOOL __cdecl emLineSphereCk(Vec *pPos, Vec *pPos2, Vec *pCenter, float r)
   v7 = pPos->y - pPos2->y;
   v8 = pPos->z - pPos2->z;
   v15 = v7 * v7 + v6 * v6 + v8 * v8;
-  v20 = PSVECDotProduct(&src, &a_b);
-  v9 = v20;
-  if ( v20 < 0.0 )
+  pSVECDotProductRet = PSVECDotProduct(&src, &a_b);
+  v9 = pSVECDotProductRet;
+  if ( pSVECDotProductRet < 0.0 )
     return 0;
   if ( v15 <= v9 )
     return 0;
@@ -653,91 +656,91 @@ BOOL __cdecl emLineSphereCk(Vec *pPos, Vec *pPos2, Vec *pCenter, float r)
 // 1.1.0 FO: 0x001B3760 | RVA: 0x001B4360 | VA: 0x005B4360 | code: same
 // called by: ComnHitCheck, EmHitCheck, emLineAtCk, emLineAtCk2, hit_check_sight_island
 //======================================================================
-BOOL __cdecl emLineCapsuleCrossCk(Vec *pPos, Vec *pPos2, Vec *pTop, Vec *pBtm, Vec *pCross, float r)
+BOOL emLineCapsuleCrossCk(Vec *pPos, Vec *pPos2, Vec *pTop, Vec *pBtm, Vec *pCross, float r)
 {
-  double v6; // st7
-  double v7; // st6
-  double v8; // st5
-  float z; // edx
-  double v11; // st2
-  double v12; // st4
-  double v13; // st2
-  double v14; // st3
-  double v15; // st4
-  double v16; // st3
-  double v17; // st5
-  double v18; // st3
-  double v19; // st4
-  double v20; // st5
-  float y; // edx
-  float v22; // eax
-  float v23; // ecx
-  double v24; // st7
-  bool v25; // c0
-  double v26; // st7
-  float v27; // eax
-  float v28; // ecx
-  double v29; // [esp+14h] [ebp-DCh]
-  float v30; // [esp+18h] [ebp-D8h]
-  float v31; // [esp+18h] [ebp-D8h]
-  float vec; // [esp+1Ch] [ebp-D4h]
-  float v33; // [esp+20h] [ebp-D0h]
-  float v34; // [esp+20h] [ebp-D0h]
-  float pCenterb; // [esp+28h] [ebp-C8h]
-  float pCenterc; // [esp+28h] [ebp-C8h]
-  float pCenterd; // [esp+28h] [ebp-C8h]
-  float pCentere; // [esp+28h] [ebp-C8h]
-  float pCenter; // [esp+28h] [ebp-C8h]
-  float pCenterf; // [esp+28h] [ebp-C8h]
-  float pCentera; // [esp+28h] [ebp-C8h]
-  float pCenterg; // [esp+28h] [ebp-C8h]
-  float pCenterh; // [esp+28h] [ebp-C8h]
-  float pCenteri; // [esp+28h] [ebp-C8h]
-  float pCenterj; // [esp+28h] [ebp-C8h]
-  float pCenterk; // [esp+28h] [ebp-C8h]
-  Vec dst; // [esp+2Ch] [ebp-C4h] BYREF
-  Vec src; // [esp+38h] [ebp-B8h] BYREF
-  Vec a; // [esp+44h] [ebp-ACh] BYREF
-  Vec v50; // [esp+50h] [ebp-A0h] BYREF
-  Vec v51; // [esp+5Ch] [ebp-94h] BYREF
-  Vec axb; // [esp+68h] [ebp-88h] BYREF
-  Vec b; // [esp+74h] [ebp-7Ch] BYREF
-  Vec ab; // [esp+80h] [ebp-70h] BYREF
-  float v55[3][4]; // [esp+8Ch] [ebp-64h] BYREF
-  float m[3][4]; // [esp+BCh] [ebp-34h] BYREF
+  double v6;
+  double v7;
+  double v8;
+  float z;
+  double v11;
+  double v12;
+  double v13;
+  double v14;
+  double v15;
+  double v16;
+  double v17;
+  double v18;
+  double v19;
+  double v20;
+  float y;
+  float v22;
+  float v23;
+  double pCenterj2;
+  bool flag;
+  double v26;
+  float v27;
+  float v28;
+  double v29;
+  float pSVECDotProductRet;
+  float acosRet;
+  float vec;
+  float src2;
+  float sqrtfRet;
+  float pCenterb;
+  float pCenterc;
+  float pCenterd;
+  float pCentere;
+  float pCenter;
+  float pCenterf;
+  float pCentera;
+  float pCenterg;
+  float pCenterh;
+  float pCenteri;
+  float pCenterj;
+  float pCenterk;
+  Vec dst;
+  Vec src;
+  Vec a;
+  Vec vec2;
+  Vec vec3;
+  Vec axb;
+  Vec b;
+  Vec ab;
+  float v55[3][4];
+  float m[3][4];
 
   PSMTXIdentity(v55);
   PSVECSubtract(pTop, pBtm, &ab);
-  v33 = ab.y * ab.y + ab.x * ab.x + ab.z * ab.z;
-  v34 = SQRTF(v33);
+  src2 = ab.y * ab.y + ab.x * ab.x + ab.z * ab.z;
+  sqrtfRet = SQRTF(src2);
   if ( 0.0 == ab.x && 0.0 == ab.y && 0.0 == ab.z )
     ab.y = 1.0;
   PSVECNormalize(&ab, &ab);
   axb.x = 0.0;
   axb.y = 1.0;
   axb.z = 0.0;
-  v30 = PSVECDotProduct(&ab, &axb);
-  if ( v30 >= -1.0 )
+  pSVECDotProductRet = PSVECDotProduct(&ab, &axb);
+  if ( pSVECDotProductRet >= -1.0 )
   {
-    if ( v30 > 1.0 )
-      v30 = 1.0;
+    if ( pSVECDotProductRet > 1.0 )
+      pSVECDotProductRet = 1.0;
   }
   else
   {
-    v30 = -1.0;
+    pSVECDotProductRet = -1.0;
   }
-  v31 = acos(v30);
-  if ( v31 > 0.0099999998 && v31 < 3.131592750549316 )
+  acosRet = acos(pSVECDotProductRet);
+  if ( acosRet > 0.0099999998 && acosRet < 3.131592750549316 )
   {
     PSVECCrossProduct(&axb, &ab, &axb);
-    PSMTXRotAxisRad(m, &axb, v31);
+    PSMTXRotAxisRad(m, &axb, acosRet);
     PSMTXConcat(m, v55, v55);
   }
   TransMatrix(v55, pBtm);
   if ( !PSMTXInverse(v55, m) )
     PSMTXIdentity(m);
   PSMTXMultVec(m, pPos, &b);
-  PSMTXMultVec(m, pPos2, &v50);
+  PSMTXMultVec(m, pPos2, &vec2);
   v6 = pPos->y - pTop->y;
   v7 = pPos->x - pTop->x;
   v8 = pPos->z - pTop->z;
@@ -751,7 +754,7 @@ BOOL __cdecl emLineCapsuleCrossCk(Vec *pPos, Vec *pPos2, Vec *pTop, Vec *pBtm, V
         v15 = pPos->z - pBtm->z,
         pCenterc = v13 * v13 + v14 + v15 * v15,
         pCenterc < v29)
-    || b.y > 0.0 && v34 > (double)b.y && (pCenterd = b.z * b.z + b.x * b.x, pCenterd < v29) )
+    || b.y > 0.0 && sqrtfRet > (double)b.y && (pCenterd = b.z * b.z + b.x * b.x, pCenterd < v29) )
   {
     pCross->x = pPos->x;
     pCross->y = pPos->y;
@@ -768,35 +771,35 @@ LABEL_16:
   pCentere = v18 * v18 + v19 + v20 * v20;
   if ( pCentere <= 0.1000000014901161 )
     return 0;
-  if ( LineSphereCrossCk(pPos, pPos2, pTop, r, &v51) )
+  if ( LineSphereCrossCk(pPos, pPos2, pTop, r, &vec3) )
   {
-    PSMTXMultVec(m, &v51, &ab);
-    if ( ab.y < 0.0 || v34 < (double)ab.y )
+    PSMTXMultVec(m, &vec3, &ab);
+    if ( ab.y < 0.0 || sqrtfRet < (double)ab.y )
     {
-      y = v51.y;
-      v22 = v51.z;
-      pCross->x = v51.x;
+      y = vec3.y;
+      v22 = vec3.z;
+      pCross->x = vec3.x;
       pCross->y = y;
       pCross->z = v22;
       return 1;
     }
   }
-  if ( LineSphereCrossCk(pPos, pPos2, pBtm, r, &v51) )
+  if ( LineSphereCrossCk(pPos, pPos2, pBtm, r, &vec3) )
   {
-    PSMTXMultVec(m, &v51, &ab);
-    if ( ab.y < 0.0 || v34 < (double)ab.y )
+    PSMTXMultVec(m, &vec3, &ab);
+    if ( ab.y < 0.0 || sqrtfRet < (double)ab.y )
     {
-      v23 = v51.y;
-      z = v51.z;
-      pCross->x = v51.x;
+      v23 = vec3.y;
+      z = vec3.z;
+      pCross->x = vec3.x;
       pCross->y = v23;
       goto LABEL_16;
     }
   }
-  pCenter = (b.z - v50.z) * (b.z - v50.z) + (b.x - v50.x) * (b.x - v50.x);
+  pCenter = (b.z - vec2.z) * (b.z - vec2.z) + (b.x - vec2.x) * (b.x - vec2.x);
   if ( pCenter > 0.1000000014901161 )
   {
-    PSVECSubtract(&v50, &b, &src);
+    PSVECSubtract(&vec2, &b, &src);
     PSVECScale(&b, &dst, -1.0);
     vec = dst.z * src.z + dst.x * src.x;
     pCenterf = vec / pCenter;
@@ -812,11 +815,11 @@ LABEL_16:
       PSVECScale(&ab, &ab, pCenteri);
       PSVECAdd(&ab, &a, &ab);
       pCenterj = (b.z - ab.z) * (b.z - ab.z) + (b.y - ab.y) * (b.y - ab.y) + (b.x - ab.x) * (b.x - ab.x);
-      v24 = pCenterj;
-      pCenterk = (b.z - v50.z) * (b.z - v50.z) + (b.x - v50.x) * (b.x - v50.x) + (b.y - v50.y) * (b.y - v50.y);
-      v25 = pCenterk < v24;
+      pCenterj2 = pCenterj;
+      pCenterk = (b.z - vec2.z) * (b.z - vec2.z) + (b.x - vec2.x) * (b.x - vec2.x) + (b.y - vec2.y) * (b.y - vec2.y);
+      flag = pCenterk < pCenterj2;
       v26 = ab.y;
-      if ( !v25 && v26 >= 0.0 && v34 >= v26 )
+      if ( !flag && v26 >= 0.0 && sqrtfRet >= v26 )
       {
         PSMTXMultVec(v55, &ab, &b);
         PSVECSubtract(pPos, &b, &ab);
@@ -847,61 +850,61 @@ LABEL_16:
 // 1.1.0 FO: 0x001B4070 | RVA: 0x001B4C70 | VA: 0x005B4C70 | code: same
 // called by: ComnHitCheck, EmHitCheck, emLineAtCk, emLineAtCk2
 //======================================================================
-BOOL __cdecl emLineCubeCrossCk(Vec *pPos, Vec *pPos2, Mtx m, Vec *pOfs, Vec *pCross, float w, float h, float z)
+BOOL emLineCubeCrossCk(Vec *pPos, Vec *pPos2, Mtx m, Vec *pOfs, Vec *pCross, float w, float h, float z)
 {
-  double x; // st7
-  double v9; // st6
-  double v10; // st5
-  double v11; // st4
-  double y; // st3
-  double v13; // st7
-  double v14; // st1
-  bool v15; // c0
-  bool v16; // c3
-  double v17; // st7
-  bool v18; // c0
-  bool v19; // c3
-  double v20; // st6
-  double v21; // st3
-  double v22; // st3
-  double v23; // st4
-  double v24; // st2
-  double v25; // st6
-  double v26; // st3
-  double v27; // st5
-  double v28; // st5
-  double v29; // st3
-  double v30; // st3
-  double v31; // st6
-  double v32; // st3
-  bool v33; // c0
-  bool v34; // c3
-  double v35; // st3
-  double v37; // rt0
-  double v38; // st3
-  double v39; // st2
-  double v40; // st3
-  double v41; // st6
-  double v42; // st5
-  double v43; // st7
-  float v44; // [esp+10h] [ebp-ACh]
-  float v45; // [esp+10h] [ebp-ACh]
-  float v46; // [esp+10h] [ebp-ACh]
-  float v47; // [esp+14h] [ebp-A8h]
-  float v48; // [esp+14h] [ebp-A8h]
-  float v49; // [esp+14h] [ebp-A8h]
-  float v50; // [esp+18h] [ebp-A4h]
-  float v51; // [esp+18h] [ebp-A4h]
-  float v52; // [esp+18h] [ebp-A4h]
-  float v53; // [esp+18h] [ebp-A4h]
-  float v54; // [esp+18h] [ebp-A4h]
-  Vec vec; // [esp+1Ch] [ebp-A0h] BYREF
-  Vec a_b; // [esp+28h] [ebp-94h] BYREF
-  Vec v57; // [esp+34h] [ebp-88h] BYREF
-  Vec a; // [esp+40h] [ebp-7Ch] BYREF
-  Vec b; // [esp+4Ch] [ebp-70h] BYREF
-  float inv[3][4]; // [esp+58h] [ebp-64h] BYREF
-  float dst[3][4]; // [esp+88h] [ebp-34h] BYREF
+  double x;
+  double v9;
+  double v10;
+  double v11;
+  double y;
+  double v13;
+  double w2;
+  bool flag;
+  bool flag2;
+  double w3;
+  bool flag3;
+  bool flag4;
+  double v20;
+  double v21;
+  double v22;
+  double y2;
+  double z2;
+  double v25;
+  double v26;
+  double v27;
+  double v28;
+  double v29;
+  double v30;
+  double v31;
+  double h2;
+  bool flag5;
+  bool flag6;
+  double v35;
+  double y3;
+  double v38;
+  double v39;
+  double v40;
+  double v41;
+  double v42;
+  double v43;
+  float v44;
+  float v45;
+  float v46;
+  float v47;
+  float v48;
+  float v49;
+  float v50;
+  float v51;
+  float v52;
+  float v53;
+  float v54;
+  Vec vec;
+  Vec a_b;
+  Vec vec2;
+  Vec a;
+  Vec b;
+  float inv[3][4];
+  float dst[3][4];
 
   PSMTXMultVec(m, pOfs, &vec);
   PSMTXCopy(m, dst);
@@ -918,18 +921,18 @@ BOOL __cdecl emLineCubeCrossCk(Vec *pPos, Vec *pPos2, Mtx m, Vec *pOfs, Vec *pCr
   if ( 0.0 == a_b.x )
     goto LABEL_16;
   v13 = b.x;
-  v14 = w;
+  w2 = w;
   if ( a_b.x < 0.0 )
   {
-    v15 = v14 < v13;
-    v16 = v14 == v13;
-    v17 = w;
-    if ( v15 || v16 )
+    flag = w2 < v13;
+    flag2 = w2 == v13;
+    w3 = w;
+    if ( flag || flag2 )
     {
-      v18 = a.x < v17;
-      v19 = a.x == v17;
+      flag3 = a.x < w3;
+      flag4 = a.x == w3;
       x = a_b.x;
-      if ( !v18 && !v19 )
+      if ( !flag3 && !flag4 )
         goto LABEL_16;
       v20 = a_b.y;
       v21 = w;
@@ -939,7 +942,7 @@ LABEL_15:
     x = a_b.x;
     goto LABEL_16;
   }
-  v50 = -v14;
+  v50 = -w2;
   if ( v50 < v13 || a.x < (double)v50 )
     goto LABEL_15;
   v20 = a_b.y;
@@ -962,11 +965,11 @@ LABEL_9:
 LABEL_16:
   if ( v9 != v11 )
   {
-    v23 = y;
-    v24 = z;
+    y2 = y;
+    z2 = z;
     if ( a_b.z >= v9 )
     {
-      v52 = -v24;
+      v52 = -z2;
       if ( v52 >= v10 && a.z >= (double)v52 )
       {
         v26 = v52;
@@ -974,8 +977,8 @@ LABEL_16:
 LABEL_24:
         v27 = v10 - v26;
         v45 = b.x - x * v27 / v25;
-        v53 = b.y - v27 * v23 / v25;
-        v28 = v23;
+        v53 = b.y - v27 * y2 / v25;
+        v28 = y2;
         if ( v45 < -w )
         {
           v30 = v25;
@@ -1003,7 +1006,7 @@ LABEL_24:
         goto LABEL_31;
       }
     }
-    else if ( v24 <= v10 && a.z <= v24 )
+    else if ( z2 <= v10 && a.z <= z2 )
     {
       v25 = a_b.z;
       v26 = z;
@@ -1016,9 +1019,9 @@ LABEL_31:
     return 0;
   if ( y >= v9 )
   {
-    v37 = y;
+    y3 = y;
     v38 = v9;
-    v31 = v37;
+    v31 = y3;
     v54 = v38;
     if ( b.y > v38 )
       return 0;
@@ -1030,14 +1033,14 @@ LABEL_31:
   else
   {
     v31 = y;
-    v32 = h;
+    h2 = h;
     v54 = h;
     if ( b.y < (double)h )
       return 0;
-    v33 = a.y < v32;
-    v34 = a.y == v32;
+    flag5 = a.y < h2;
+    flag6 = a.y == h2;
     v35 = b.y;
-    if ( !v33 && !v34 )
+    if ( !flag5 && !flag6 )
       return 0;
   }
   v40 = v35 - v54;
@@ -1055,10 +1058,10 @@ LABEL_31:
       v42 = v46;
       v43 = v49;
 LABEL_43:
-      v57.x = v42;
-      v57.y = v41;
-      v57.z = v43;
-      PSMTXMultVec(dst, &v57, pCross);
+      vec2.x = v42;
+      vec2.y = v41;
+      vec2.z = v43;
+      PSMTXMultVec(dst, &vec2, pCross);
       return 1;
     }
     return 0;
@@ -1072,36 +1075,36 @@ LABEL_43:
 // 1.1.0 FO: 0x001B4630 | RVA: 0x001B5230 | VA: 0x005B5230 | code: same
 // called by: nobody found
 //======================================================================
-BOOL __cdecl emLinePolyCrossCk(Vec *pPos, Vec *pPos2, Vec *pRect, Vec *pCross)
+BOOL emLinePolyCrossCk(Vec *pPos, Vec *pPos2, Vec *pRect, Vec *pCross)
 {
-  const Vec *v4; // edi
-  float y; // edx
-  float z; // ecx
-  double v8; // [esp+18h] [ebp-50h]
-  float v9; // [esp+1Ch] [ebp-4Ch]
-  float v10; // [esp+1Ch] [ebp-4Ch]
-  double v11; // [esp+20h] [ebp-48h]
-  float v12; // [esp+24h] [ebp-44h]
-  float scale; // [esp+24h] [ebp-44h]
-  Vec v14; // [esp+28h] [ebp-40h] BYREF
-  Vec v15; // [esp+34h] [ebp-34h] BYREF
-  Vec a_b; // [esp+40h] [ebp-28h] BYREF
-  Vec a; // [esp+4Ch] [ebp-1Ch] BYREF
-  Vec axb; // [esp+58h] [ebp-10h] BYREF
+  const Vec *vec2;
+  float y;
+  float z;
+  double pSVECDotProductRet;
+  float v9;
+  float v10;
+  double pSVECDotProductRet2;
+  float v12;
+  float scale;
+  Vec vec3;
+  Vec vec4;
+  Vec a_b;
+  Vec a;
+  Vec axb;
 
-  v4 = pRect + 1;
+  vec2 = pRect + 1;
   PSVECSubtract(pRect + 2, pRect + 1, &a_b);
-  PSVECSubtract(pRect, pRect + 1, &v15);
-  PSVECCrossProduct(&a_b, &v15, &axb);
+  PSVECSubtract(pRect, pRect + 1, &vec4);
+  PSVECCrossProduct(&a_b, &vec4, &axb);
   if ( 0.0 == axb.x && 0.0 == axb.y && 0.0 == axb.z )
     return 0;
   PSVECNormalize(&axb, &axb);
-  v11 = PSVECDotProduct(&axb, pPos);
-  v12 = v11 - PSVECDotProduct(&axb, pRect);
+  pSVECDotProductRet2 = PSVECDotProduct(&axb, pPos);
+  v12 = pSVECDotProductRet2 - PSVECDotProduct(&axb, pRect);
   if ( v12 <= 0.0 )
     return 0;
-  v8 = PSVECDotProduct(&axb, pPos2);
-  v9 = v8 - PSVECDotProduct(&axb, pRect);
+  pSVECDotProductRet = PSVECDotProduct(&axb, pPos2);
+  v9 = pSVECDotProductRet - PSVECDotProduct(&axb, pRect);
   if ( v9 >= 0.0 )
     return 0;
   PSVECSubtract(pPos, pPos2, &a);
@@ -1109,25 +1112,25 @@ BOOL __cdecl emLinePolyCrossCk(Vec *pPos, Vec *pPos2, Vec *pRect, Vec *pCross)
   scale = v10 / (v12 + v10);
   PSVECScale(&a, &a, scale);
   PSVECAdd(&a, pPos2, &a);
-  PSVECSubtract(&a, v4, &a_b);
-  PSVECSubtract(pRect, v4, &v15);
-  PSVECCrossProduct(&a_b, &v15, &v14);
-  if ( PSVECDotProduct(&axb, &v14) < 0.0 )
+  PSVECSubtract(&a, vec2, &a_b);
+  PSVECSubtract(pRect, vec2, &vec4);
+  PSVECCrossProduct(&a_b, &vec4, &vec3);
+  if ( PSVECDotProduct(&axb, &vec3) < 0.0 )
     return 0;
   PSVECSubtract(&a, pRect + 2, &a_b);
-  PSVECSubtract(v4, pRect + 2, &v15);
-  PSVECCrossProduct(&a_b, &v15, &v14);
-  if ( PSVECDotProduct(&axb, &v14) < 0.0 )
+  PSVECSubtract(vec2, pRect + 2, &vec4);
+  PSVECCrossProduct(&a_b, &vec4, &vec3);
+  if ( PSVECDotProduct(&axb, &vec3) < 0.0 )
     return 0;
   PSVECSubtract(&a, pRect + 3, &a_b);
-  PSVECSubtract(pRect + 2, pRect + 3, &v15);
-  PSVECCrossProduct(&a_b, &v15, &v14);
-  if ( PSVECDotProduct(&axb, &v14) < 0.0 )
+  PSVECSubtract(pRect + 2, pRect + 3, &vec4);
+  PSVECCrossProduct(&a_b, &vec4, &vec3);
+  if ( PSVECDotProduct(&axb, &vec3) < 0.0 )
     return 0;
   PSVECSubtract(&a, pRect, &a_b);
-  PSVECSubtract(pRect + 3, pRect, &v15);
-  PSVECCrossProduct(&a_b, &v15, &v14);
-  if ( PSVECDotProduct(&axb, &v14) < 0.0 )
+  PSVECSubtract(pRect + 3, pRect, &vec4);
+  PSVECCrossProduct(&a_b, &vec4, &vec3);
+  if ( PSVECDotProduct(&axb, &vec3) < 0.0 )
     return 0;
   y = a.y;
   pCross->x = a.x;
@@ -1143,75 +1146,75 @@ BOOL __cdecl emLinePolyCrossCk(Vec *pPos, Vec *pPos2, Vec *pRect, Vec *pCross)
 // 1.1.0 FO: 0x001B49D0 | RVA: 0x001B55D0 | VA: 0x005B55D0 | code: same
 // called by: pl0fCrashCk
 //======================================================================
-YARARE_INFO *__cdecl EmYarareContactCk(cEm *pEm, Vec *pPos, float radius, Vec *pCross)
+YARARE_INFO *EmYarareContactCk(cEm *pEm, Vec *pPos, float radius, Vec *pCross)
 {
-  cEm *v4; // ecx
-  YARARE_INFO *p_yarare_344; // esi
-  uint16_t flag_24; // ax
-  double height_1C; // st7
-  uint16_t v9; // ax
-  int16_t parts_no_26; // ax
-  cParts *PartsPtr; // eax
-  const float *v12; // edi
-  int v13; // edi
-  bool v14; // sf
-  int v15; // edi
-  double v16; // st6
-  int v17; // edi
-  float y; // edx
-  float z; // ecx
-  float v20; // ecx
-  float v21; // edx
-  float v22; // edx
-  float v23; // ecx
-  float v24; // [esp+24h] [ebp-3Ch]
-  float v25; // [esp+28h] [ebp-38h]
-  float scale; // [esp+28h] [ebp-38h]
-  Vec a; // [esp+2Ch] [ebp-34h] BYREF
-  Vec src; // [esp+38h] [ebp-28h] BYREF
-  Vec dst; // [esp+44h] [ebp-1Ch] BYREF
-  Vec b; // [esp+50h] [ebp-10h] BYREF
+  cEm *em;
+  YARARE_INFO *p_yarare;
+  uint16_t flag;
+  double height;
+  uint16_t flag2;
+  int16_t parts_no;
+  cParts *PartsPtr;
+  const float *mat;
+  int v13;
+  bool flag3;
+  int v15;
+  double v16;
+  int v17;
+  float y;
+  float z;
+  float v20;
+  float v21;
+  float v22;
+  float v23;
+  float pSVECMagRet;
+  float rootSumSquare3Ret;
+  float scale;
+  Vec a;
+  Vec src;
+  Vec dst;
+  Vec b;
 
-  v4 = pEm;
+  em = pEm;
   if ( pEm->hp_324 <= 0 )
     return 0;
-  p_yarare_344 = &pEm->yarare_344;
+  p_yarare = &pEm->yarare_344;
   if ( pEm == (cEm *)0xFFFFFCBC )
     return 0;
   while ( 1 )
   {
-    flag_24 = p_yarare_344->flag_24;
-    if ( (flag_24 & 1) == 0 || (flag_24 & 8) != 0 )
+    flag = p_yarare->flag_24;
+    if ( (flag & 1) == 0 || (flag & 8) != 0 )
       goto LABEL_28;
-    src = p_yarare_344->offset_0;
-    dst = p_yarare_344->offset_0;
-    height_1C = p_yarare_344->height_1C;
-    v9 = p_yarare_344->flag_24;
-    if ( (v9 & 6) != 0 )
+    src = p_yarare->offset_0;
+    dst = p_yarare->offset_0;
+    height = p_yarare->height_1C;
+    flag2 = p_yarare->flag_24;
+    if ( (flag2 & 6) != 0 )
     {
-      if ( (v9 & 2) != 0 )
-        dst.x = height_1C + dst.x;
+      if ( (flag2 & 2) != 0 )
+        dst.x = height + dst.x;
       else
-        dst.z = height_1C + dst.z;
+        dst.z = height + dst.z;
     }
     else
     {
-      dst.y = height_1C + dst.y;
+      dst.y = height + dst.y;
     }
-    parts_no_26 = p_yarare_344->parts_no_26;
-    if ( parts_no_26 )
-      PartsPtr = cModel::getPartsPtr(v4, parts_no_26 - 1);
+    parts_no = p_yarare->parts_no_26;
+    if ( parts_no )
+      PartsPtr = cModel::getPartsPtr(em, parts_no - 1);
     else
-      PartsPtr = (cParts *)v4;
-    v12 = PartsPtr->mat_C[0];
+      PartsPtr = (cParts *)em;
+    mat = PartsPtr->mat_C[0];
     PSMTXMultVec(PartsPtr->mat_C, &src, &src);
-    PSMTXMultVec((const float (*)[4])v12, &dst, &dst);
+    PSMTXMultVec((const float (*)[4])mat, &dst, &dst);
     b.x = 0.0;
     b.y = 0.0;
-    b.z = p_yarare_344->radius_18;
-    PSMTXMultVecSR((const float (*)[4])v12, &b, &b);
-    v24 = PSVECMag(&b);
-    if ( SphereHitCk(pPos, &dst, radius, v24) )
+    b.z = p_yarare->radius_18;
+    PSMTXMultVecSR((const float (*)[4])mat, &b, &b);
+    pSVECMagRet = PSVECMag(&b);
+    if ( SphereHitCk(pPos, &dst, radius, pSVECMagRet) )
     {
       if ( pCross )
       {
@@ -1221,9 +1224,9 @@ YARARE_INFO *__cdecl EmYarareContactCk(cEm *pEm, Vec *pPos, float radius, Vec *p
         pCross->y = y;
         pCross->z = z;
       }
-      return p_yarare_344;
+      return p_yarare;
     }
-    if ( SphereHitCk(pPos, &src, radius, v24) )
+    if ( SphereHitCk(pPos, &src, radius, pSVECMagRet) )
     {
       if ( pCross )
       {
@@ -1233,17 +1236,17 @@ YARARE_INFO *__cdecl EmYarareContactCk(cEm *pEm, Vec *pPos, float radius, Vec *p
         pCross->y = v20;
         pCross->z = v21;
       }
-      return p_yarare_344;
+      return p_yarare;
     }
     PSVECSubtract(&dst, &src, &b);
-    v25 = RootSumSquare3(&b);
-    v13 = (__int64)(v25 / (v24 + v24));
-    v14 = v13 + 2 < 0;
+    rootSumSquare3Ret = RootSumSquare3(&b);
+    v13 = (int64_t)(rootSumSquare3Ret / (pSVECMagRet + pSVECMagRet));
+    flag3 = v13 + 2 < 0;
     v15 = v13 + 2;
     v16 = (double)v15;
-    if ( v14 )
+    if ( flag3 )
       v16 = v16 + 4294967300.0;
-    scale = v25 / v16;
+    scale = rootSumSquare3Ret / v16;
     if ( scale >= 0.0099999998 )
     {
       if ( 0.0 == b.x && 0.0 == b.y && 0.0 == b.z )
@@ -1263,17 +1266,17 @@ YARARE_INFO *__cdecl EmYarareContactCk(cEm *pEm, Vec *pPos, float radius, Vec *p
         break;
     }
 LABEL_27:
-    v4 = pEm;
+    em = pEm;
 LABEL_28:
-    p_yarare_344 = p_yarare_344->nextInfo_30;
-    if ( !p_yarare_344 )
+    p_yarare = p_yarare->nextInfo_30;
+    if ( !p_yarare )
       return 0;
   }
   while ( 1 )
   {
     --v17;
     PSVECAdd(&a, &b, &a);
-    if ( SphereHitCk(pPos, &a, radius, v24) )
+    if ( SphereHitCk(pPos, &a, radius, pSVECMagRet) )
       break;
     if ( !v17 )
       goto LABEL_27;
@@ -1286,7 +1289,7 @@ LABEL_28:
     pCross->y = v22;
     pCross->z = v23;
   }
-  return p_yarare_344;
+  return p_yarare;
 }
 
 //======================================================================
@@ -1295,7 +1298,7 @@ LABEL_28:
 // 1.1.0 FO: 0x001B4DB0 | RVA: 0x001B59B0 | VA: 0x005B59B0 | code: same
 // address taken by: EmSceMotSet
 //======================================================================
-void __cdecl emSceMotMove(cEm *pEm)
+void emSceMotMove(cEm *pEm)
 {
   cEm::setStatus(pEm, EM_STATUS_IK_OFF);
   MotionMove(pEm, 0);
@@ -1307,12 +1310,12 @@ void __cdecl emSceMotMove(cEm *pEm)
 // 1.1.0 FO: 0x001B4DE0 | RVA: 0x001B59E0 | VA: 0x005B59E0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl EmSceMotSet(cEm *pEm, uint16_t *mot, uint32_t frame, uint32_t hokan)
+void EmSceMotSet(cEm *pEm, uint16_t *mot, uint32_t frame, uint32_t hokan)
 {
-  float x; // eax
-  float y; // ecx
-  float z; // edx
-  float start_seq_frame; // [esp+0h] [ebp-14h]
+  float x;
+  float y;
+  float z;
+  float start_seq_frame;
 
   pEm->pos_94.x = 0.0;
   pEm->pos_94.y = 0.0;
@@ -1329,7 +1332,7 @@ void __cdecl EmSceMotSet(cEm *pEm, uint16_t *mot, uint32_t frame, uint32_t hokan
   PartsWorldPosCalc(pEm);
   pEm->sce_func_398 = (int (__cdecl *)(cEm *))emSceMotMove;
   cEm::setStatus(pEm, EM_STATUS_IK_OFF);
-  *(_DWORD *)&pEm->r_no_0_FC = 4;
+  *(uint32_t *)&pEm->r_no_0_FC = 4;
   start_seq_frame = (float)frame;
   MotionSetCore(pEm, &pEm->Motion_1D8, mot, 0, hokan, (MOTION_FLAGS_mb)1u, start_seq_frame, 0);
   MotionGetPosition(pEm, &pEm->pos_94, &pEm->ang_A0);
@@ -1341,7 +1344,7 @@ void __cdecl EmSceMotSet(cEm *pEm, uint16_t *mot, uint32_t frame, uint32_t hokan
 // 1.1.0 FO: 0x001B4ED0 | RVA: 0x001B5AD0 | VA: 0x005B5AD0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl EmScenario(cEm *pEm)
+void EmScenario(cEm *pEm)
 {
   int (__cdecl *sce_func_398)(cEm *); // eax
 
@@ -1355,32 +1358,33 @@ void __cdecl EmScenario(cEm *pEm)
 // FO: 0x001B4DC0 | RVA: 0x001B59C0 | VA: 0x005B59C0 | address: VERIFIED
 // 1.1.0 FO: 0x001B4EF0 | RVA: 0x001B5AF0 | VA: 0x005B5AF0 | code: same
 // called by: EmAtkHitCk, EmAtkSetDamagePL, LifeDownSet, PlBombHitCk, PlSetDamage, cPlayer::setDamage, cSubChar::damageCheck, cSubChar::dmgCheck (+61 more)
+// does: Main damage function: takes life from an enemy, Ashley or the player, with adaptive difficulty and armor applied.
 //======================================================================
-int __cdecl LifeDownSet2(cEm *pEm, int dm_val, int rnd, uint32_t flag)
+int LifeDownSet2(cEm *pEm, int dm_val, int rnd, uint32_t flag)
 {
-  int v4; // esi
-  int v5; // edi
-  int v6; // eax
-  uint8_t id_100; // bl
-  GLOBAL_WK *v10; // esi
-  int v11; // edi
-  char v12; // bl
-  bool v13; // zf
-  GLOBAL_WK *v14; // eax
-  GLOBAL_WK *v15; // esi
-  int v16; // edi
-  GLOBAL_WK *v17; // eax
-  uint8_t dynamicDifficultyLevel_4F98; // al
-  double v19; // st7
-  int16_t hp_324; // ax
-  int v21; // edi
-  uint8_t v22; // al
-  float pEma; // [esp+14h] [ebp+8h]
-  float pEmb; // [esp+14h] [ebp+8h]
-  float pEmd; // [esp+14h] [ebp+8h]
-  float pEmc; // [esp+14h] [ebp+8h]
-  float rndb; // [esp+1Ch] [ebp+10h]
-  int rnda; // [esp+1Ch] [ebp+10h]
+  int v4;
+  int v5;
+  int v6;
+  uint8_t id2;
+  GLOBAL_WK *game;
+  int v11;
+  char v12;
+  bool flag2;
+  GLOBAL_WK *game2;
+  GLOBAL_WK *game3;
+  int v16;
+  GLOBAL_WK *game4;
+  uint8_t dynamicDifficultyLevel;
+  double v19;
+  int16_t hp;
+  int hp2;
+  uint8_t id3;
+  float pEma;
+  float pEmb;
+  float pEmd;
+  float pEmc;
+  float rndb;
+  int rnda;
 
   v4 = Rnd() << 8;
   v5 = dm_val;
@@ -1390,82 +1394,82 @@ int __cdecl LifeDownSet2(cEm *pEm, int dm_val, int rnd, uint32_t flag)
     v5 = v6 % (2 * rnd) - rnd + dm_val;
     dm_val = v5;
   }
-  id_100 = pEm->id_100;
-  if ( id_100 )
+  id2 = pEm->id_100;
+  if ( id2 )
   {
-    if ( id_100 > 0xDu )
+    if ( id2 > 0xDu )
     {
       if ( pEm->hp_324 <= 0 )
         return 0;
-      switch ( id_100 )
+      switch ( id2 )
       {
-        case 0x10u:
-        case 0x11u:
-        case 0x12u:
-        case 0x13u:
-        case 0x14u:
-        case 0x15u:
-        case 0x16u:
-        case 0x17u:
-        case 0x18u:
-        case 0x19u:
-        case 0x1Au:
-        case 0x1Bu:
-        case 0x1Cu:
-        case 0x1Du:
-        case 0x1Eu:
-        case 0x1Fu:
-        case 0x20u:
-        case 0x21u:
-        case 0x22u:
-        case 0x23u:
-        case 0x24u:
-        case 0x25u:
-        case 0x26u:
-        case 0x28u:
-        case 0x29u:
-        case 0x2Au:
-        case 0x2Bu:
-        case 0x2Cu:
-        case 0x2Du:
-        case 0x2Fu:
-        case 0x30u:
-        case 0x31u:
-        case 0x32u:
-        case 0x34u:
-        case 0x35u:
-        case 0x36u:
-        case 0x37u:
-        case 0x38u:
-        case 0x39u:
-        case 0x3Au:
-        case 0x3Cu:
-        case 0x3Fu:
-        case 0x40u:
-        case 0x41u:
-        case 0x42u:
-        case 0x43u:
-        case 0x44u:
-        case 0x45u:
-        case 0x46u:
-        case 0x47u:
-        case 0x48u:
-        case 0x49u:
-        case 0x4Au:
-        case 0x4Bu:
-        case 0x4Cu:
-        case 0x4Du:
-        case 0x4Eu:
-        case 0x4Fu:
-          dynamicDifficultyLevel_4F98 = pG->dynamicDifficultyLevel_4F98;
-          if ( dynamicDifficultyLevel_4F98 <= 5u )
-            v19 = 2.0 - (double)dynamicDifficultyLevel_4F98 * 0.2000000029802322;
+        case 0x10:
+        case 0x11:
+        case 0x12:
+        case 0x13:
+        case 0x14:
+        case 0x15:
+        case 0x16:
+        case 0x17:
+        case 0x18:
+        case 0x19:
+        case 0x1A:
+        case 0x1B:
+        case 0x1C:
+        case 0x1D:
+        case 0x1E:
+        case 0x1F:
+        case 0x20:
+        case 0x21:
+        case 0x22:
+        case 0x23:
+        case 0x24:
+        case 0x25:
+        case 0x26:
+        case 0x28:
+        case 0x29:
+        case 0x2A:
+        case 0x2B:
+        case 0x2C:
+        case 0x2D:
+        case 0x2F:
+        case 0x30:
+        case 0x31:
+        case 0x32:
+        case 0x34:
+        case 0x35:
+        case 0x36:
+        case 0x37:
+        case 0x38:
+        case 0x39:
+        case 0x3A:
+        case 0x3C:
+        case 0x3F:
+        case 0x40:
+        case 0x41:
+        case 0x42:
+        case 0x43:
+        case 0x44:
+        case 0x45:
+        case 0x46:
+        case 0x47:
+        case 0x48:
+        case 0x49:
+        case 0x4A:
+        case 0x4B:
+        case 0x4C:
+        case 0x4D:
+        case 0x4E:
+        case 0x4F:
+          dynamicDifficultyLevel = pG->dynamicDifficultyLevel_4F98;
+          if ( dynamicDifficultyLevel <= 5u )
+            v19 = 2.0 - (double)dynamicDifficultyLevel * 0.2000000029802322;
           else
-            v19 = 1.0 - (double)(dynamicDifficultyLevel_4F98 - 5) * 0.02999999932944775;
+            v19 = 1.0 - (double)(dynamicDifficultyLevel - 5) * 0.02999999932944775;
           pEmd = v19;
           pEmc = (double)dm_val * pEmd;
           v5 = (int)pEmc;
-          if ( id_100 >= 0x10u && id_100 < 0x50u && (int)pEmc > 0x64 )
+          if ( id2 >= 0x10u && id2 < 0x50u && (int)pEmc > 0x64 )
             GameAddPoint(LVADD_EM_DAMAGE);
           break;
         default:
@@ -1476,19 +1480,19 @@ int __cdecl LifeDownSet2(cEm *pEm, int dm_val, int rnd, uint32_t flag)
       pEm->hp_324 -= v5;
       if ( pEm->hp_324 <= 0 && (flag & 1) != 0 )
         pEm->hp_324 = 1;
-      hp_324 = pEm->hp_324;
-      v21 = hp_324;
-      if ( hp_324 <= 0 )
+      hp = pEm->hp_324;
+      hp2 = hp;
+      if ( hp <= 0 )
       {
-        v22 = pEm->id_100;
-        if ( v22 >= 0x10u && v22 < 0x50u )
+        id3 = pEm->id_100;
+        if ( id3 >= 0x10u && id3 < 0x50u )
           GameAddPoint(LVADD_EM_DIE);
       }
-      return v21;
+      return hp2;
     }
     else
     {
-      v15 = pG;
+      game3 = pG;
       if ( pG->subHpCur_4FB8 <= 0 )
         return 0;
       rndb = (double)pG->dynamicDifficultyLevel_4F98 * 0.1000000014901161 + 0.5;
@@ -1496,7 +1500,7 @@ int __cdecl LifeDownSet2(cEm *pEm, int dm_val, int rnd, uint32_t flag)
       v16 = (int)*(float *)&rnda;
       if ( pG->gameDifficulty_847C <= DIFFICULTY_VERYEASY )
         v16 = (int)((double)(int)*(float *)&rnda * 0.25);
-      if ( id_100 == 3 && pG->subCostume_4FCB == 2 )
+      if ( id2 == 3 && pG->subCostume_4FCB == 2 )
       {
         v16 = 0;
       }
@@ -1506,31 +1510,31 @@ int __cdecl LifeDownSet2(cEm *pEm, int dm_val, int rnd, uint32_t flag)
           GameAddPoint(LVADD_PL_DAMAGE);
         else
           GameAddPoint(LVADD_PL_BIG_DAMAGE);
-        v15 = pG;
+        game3 = pG;
       }
-      if ( v15->subHpCur_4FB8 < v16 )
-        LOWORD(v16) = v15->subHpCur_4FB8;
-      v15->subHpCur_4FB8 -= v16;
-      v17 = pG;
+      if ( game3->subHpCur_4FB8 < v16 )
+        LOWORD(v16) = game3->subHpCur_4FB8;
+      game3->subHpCur_4FB8 -= v16;
+      game4 = pG;
       if ( pG->subHpCur_4FB8 <= 0 )
       {
         if ( (flag & 1) != 0 )
         {
           pG->subHpCur_4FB8 = 1;
-          v17 = pG;
+          game4 = pG;
         }
-        if ( v17->subHpCur_4FB8 < 0 )
+        if ( game4->subHpCur_4FB8 < 0 )
         {
-          v17->subHpCur_4FB8 = 0;
-          v17 = pG;
+          game4->subHpCur_4FB8 = 0;
+          game4 = pG;
         }
       }
-      if ( pEm->id_100 == 3 && v17->subCostume_4FCB == 2 )
+      if ( pEm->id_100 == EM_ASHLEY && game4->subCostume_4FCB == 2 )
       {
-        v17->subHpCur_4FB8 = v17->subHpMax_4FBA;
-        v17 = pG;
+        game4->subHpCur_4FB8 = game4->subHpMax_4FBA;
+        game4 = pG;
       }
-      return v17->subHpCur_4FB8;
+      return game4->subHpCur_4FB8;
     }
   }
   else
@@ -1540,7 +1544,7 @@ int __cdecl LifeDownSet2(cEm *pEm, int dm_val, int rnd, uint32_t flag)
     pEma = (double)pG->dynamicDifficultyLevel_4F98 * 0.1000000014901161 + 0.5;
     if ( PlIsArmor() )
       pEma = pEma * 0.699999988079071;
-    v10 = pG;
+    game = pG;
     if ( !pSys->language_8 && (pG->Flags_SYSTEM_0_54 & SYS_OMAKE_ETC_GAME) != 0 )
       pEma = pEma * 0.800000011920929;
     pEmb = (double)dm_val * pEma;
@@ -1557,42 +1561,42 @@ int __cdecl LifeDownSet2(cEm *pEm, int dm_val, int rnd, uint32_t flag)
         GameAddPoint(LVADD_PL_DAMAGE);
       else
         GameAddPoint(LVADD_PL_BIG_DAMAGE);
-      v10 = pG;
+      game = pG;
     }
-    if ( v10->dynamicDifficultyLevel_4F98 >= 3u || v10->playerHpCur_4FB4 <= 0x12C )
+    if ( game->dynamicDifficultyLevel_4F98 >= 3u || game->playerHpCur_4FB4 <= 0x12C )
       v12 = flag;
     else
       v12 = flag | 1;
-    if ( v10->playerHpCur_4FB4 > 0x12C )
+    if ( game->playerHpCur_4FB4 > 0x12C )
     {
-      v13 = (Rnd() & 3) == 0;
-      v10 = pG;
-      if ( v13 )
+      flag2 = (Rnd() & 3) == 0;
+      game = pG;
+      if ( flag2 )
         v12 |= 1u;
     }
-    if ( v10->playerHpCur_4FB4 < v11 )
-      LOWORD(v11) = v10->playerHpCur_4FB4;
-    v10->playerHpCur_4FB4 -= v11;
-    v14 = pG;
+    if ( game->playerHpCur_4FB4 < v11 )
+      LOWORD(v11) = game->playerHpCur_4FB4;
+    game->playerHpCur_4FB4 -= v11;
+    game2 = pG;
     if ( pG->playerHpCur_4FB4 <= 0 )
     {
       if ( (v12 & 1) != 0 )
       {
         pG->playerHpCur_4FB4 = 1;
-        v14 = pG;
+        game2 = pG;
       }
-      if ( v14->playerHpCur_4FB4 < 0 )
+      if ( game2->playerHpCur_4FB4 < 0 )
       {
-        v14->playerHpCur_4FB4 = 0;
-        v14 = pG;
+        game2->playerHpCur_4FB4 = 0;
+        game2 = pG;
       }
     }
-    if ( v14->curPlType_4FC8 == PlayerType_Ashley && v14->subCostume_4FCB == 2 )
+    if ( game2->curPlType_4FC8 == PlayerType_Ashley && game2->subCostume_4FCB == 2 )
     {
-      v14->playerHpCur_4FB4 = v14->playerHpMax_4FB6;
-      v14 = pG;
+      game2->playerHpCur_4FB4 = game2->playerHpMax_4FB6;
+      game2 = pG;
     }
-    return v14->playerHpCur_4FB4;
+    return game2->playerHpCur_4FB4;
   }
 }
 
@@ -1601,34 +1605,35 @@ int __cdecl LifeDownSet2(cEm *pEm, int dm_val, int rnd, uint32_t flag)
 // FO: 0x001B5320 | RVA: 0x001B5F20 | VA: 0x005B5F20 | address: VERIFIED
 // 1.1.0 FO: 0x001B5450 | RVA: 0x001B6050 | VA: 0x005B6050 | code: same
 // called by: EmAtkHitCk, EmAtkSetDamagePL, PlBombHitCk, PlSetDamage_0, R334_bullCrashSequence_425630, R334_killPlayer_4255E0, cWepItem::hitCkPl, em10AtkCk (+29 more)
+// does: Damages the player, then starts the hit reaction or the death.
 //======================================================================
-void __cdecl PlSetDamage(int damage_type, int damage_val, uint32_t flag)
+void PlSetDamage(int damage_type, int damage_val, uint32_t flag)
 {
-  int v3; // ecx
-  cPlayer *v4; // eax
+  int damage_type2;
+  cPlayer *player;
 
   cDmgInfo::set(&pPL->m_DmgInfo_328, 0, 0x1Eu);
   pPL->pFile_380 = pPL->pFile2_384;
   if ( damage_val )
     LifeDownSet2(pPL, damage_val, 0, flag);
-  v3 = damage_type;
+  damage_type2 = damage_type;
   if ( pG->playerHpCur_4FB4 > 0 )
     goto LABEL_9;
   if ( damage_type == 8 )
-    v3 = 7;
-  if ( v3 == 6 || v3 == 7 )
+    damage_type2 = 7;
+  if ( damage_type2 == 6 || damage_type2 == 7 )
   {
 LABEL_9:
-    cPlayer::setDamage(pPL, v3, 0, 0, 0xFFu, 123.0);
+    cPlayer::setDamage(pPL, damage_type2, 0, 0, 0xFFu, 123.0);
   }
   else
   {
     pG->playerHpCur_4FB4 = 0;
     pPL->m_DmgInfo_328.m_Timer_5 = 0x80;
-    v4 = pPL;
+    player = pPL;
     pPL->r_no_0_FC = 2;
-    *(_WORD *)&v4->r_no_1_FD = 0;
-    v4->r_no_3_FF = 0;
+    *(uint16_t *)&player->r_no_1_FD = 0;
+    player->r_no_3_FF = 0;
   }
 }
 // 1B60B7: conditional instruction was optimized away because ax.2<1
@@ -1640,9 +1645,9 @@ LABEL_9:
 // GameCube name: PlSetDamage
 // called by: nobody found
 //======================================================================
-void __cdecl PlSetDamage_0(Vec *pos, int damage_type, int damage_val, uint32_t flag)
+void PlSetDamage_0(Vec *pos, int damage_type, int damage_val, uint32_t flag)
 {
-  BOOL v4; // edx
+  BOOL v4;
 
   v4 = Front_check_0(pPL, pos, 1.5707964) == 0;
   PlSetDamage(v4 + 2 * damage_type, damage_val, flag);
@@ -1653,16 +1658,17 @@ void __cdecl PlSetDamage_0(Vec *pos, int damage_type, int damage_val, uint32_t f
 // FO: 0x001B5470 | RVA: 0x001B6070 | VA: 0x005B6070 | address: VERIFIED
 // 1.1.0 FO: 0x001B55A0 | RVA: 0x001B61A0 | VA: 0x005B61A0 | code: same
 // called by: cEm4e_gatlingGunFire, em10GatlingHitCk, em39GunHitCk, em3aGunHitCk, em3f_attackLineHitCheck_16F2E0, emTree_R1_Shot, emWep_R1_Shot, emWep_R1_ShotArrow (+1 more)
+// does: Applies an enemy attack to the player and chooses the reaction from the hit height and direction.
 //======================================================================
-void __cdecl EmAtkSetDamagePL(YARARE_INFO *pAt, ATK_INFO *pAtk, Vec *pPos, Vec *pPos2)
+void EmAtkSetDamagePL(YARARE_INFO *pAt, ATK_INFO *pAtk, Vec *pPos, Vec *pPos2)
 {
-  double z; // st7
-  double v5; // st6
-  double v6; // st5
-  int v7; // edi
-  float v8; // [esp+8h] [ebp-20h]
-  Vec b; // [esp+Ch] [ebp-1Ch] BYREF
-  Vec a; // [esp+18h] [ebp-10h] BYREF
+  double z;
+  double v5;
+  double v6;
+  int damage_type;
+  float pos_y;
+  Vec b;
+  Vec a;
 
   z = pPos->z;
   pPL->m_DmgInfo_328.m_pDamageYarare_18 = pAt;
@@ -1676,21 +1682,21 @@ void __cdecl EmAtkSetDamagePL(YARARE_INFO *pAt, ATK_INFO *pAtk, Vec *pPos, Vec *
   a.y = 0.0;
   a.z = 1.0;
   RotVector(&a, &pPL->ang_A0, &a);
-  v7 = PSVECDotProduct(&a, &b) >= 0.0;
-  v8 = pPos->y - pPL->pos_94.y;
-  if ( v8 >= 800.0 )
+  damage_type = PSVECDotProduct(&a, &b) >= 0.0;
+  pos_y = pPos->y - pPL->pos_94.y;
+  if ( pos_y >= 800.0 )
   {
-    if ( v8 < 1300.0 )
-      v7 += 2;
+    if ( pos_y < 1300.0 )
+      damage_type += 2;
   }
   else
   {
-    v7 += 4;
+    damage_type += 4;
   }
   LifeDownSet2(pPL, pAtk->power_8, 0, (pAtk->flag_A & 4) != 0);
   if ( (pAtk->flag_A & 8) != 0 )
     pG->playerHpCur_4FB4 = 0;
-  PlSetDamage(v7, 0, 0);
+  PlSetDamage(damage_type, 0, 0);
 }
 
 //======================================================================
@@ -1698,8 +1704,9 @@ void __cdecl EmAtkSetDamagePL(YARARE_INFO *pAt, ATK_INFO *pAtk, Vec *pPos, Vec *
 // FO: 0x001B5600 | RVA: 0x001B6200 | VA: 0x005B6200 | address: VERIFIED
 // 1.1.0 FO: 0x001B5730 | RVA: 0x001B6330 | VA: 0x005B6330 | code: same
 // called by: emWep_R1_Shot, emWep_R1_ShotArrow
+// does: Applies an enemy attack to the partner.
 //======================================================================
-void __cdecl EmAtkSetDamageSub(YARARE_INFO *pAt, ATK_INFO *pAtk, Vec *pPos, Vec *pPos2)
+void EmAtkSetDamageSub(YARARE_INFO *pAt, ATK_INFO *pAtk, Vec *pPos, Vec *pPos2)
 {
   if ( pSUB )
     cDmgInfo::set_0(&pSUB->m_DmgInfo_328, 0, 0xAu, 0x18u, pPos, pAt->len_28, pAt);
@@ -1710,49 +1717,50 @@ void __cdecl EmAtkSetDamageSub(YARARE_INFO *pAt, ATK_INFO *pAtk, Vec *pPos, Vec 
 // FO: 0x001B5640 | RVA: 0x001B6240 | VA: 0x005B6240 | address: VERIFIED
 // 1.1.0 FO: 0x001B5770 | RVA: 0x001B6370 | VA: 0x005B6370 | code: same
 // called by: em10_R1_Backhold, em10_R1_Bombhold, em10_R1_C_SawCriHit, em10_R1_C_SawHit, em10_R1_ClawCriHit, em10_R1_Dm_NeckBreak, em10_R1_NeckHang, em10_R1_NeckHang_Ashley (+17 more)
+// does: Starts an enemy grab: turns both characters into position and gives the player to function `ft`.
 //======================================================================
-void __cdecl EmCatchPLSet(
+void EmCatchPLSet(
         cEm *pEm,
         float pl_dir,
         uint32_t mode,
         float x,
         float y,
         float z,
-        void (__cdecl *ft)(cPlayer *a1))
+        void (*ft)(cPlayer *a1))
 {
-  float v7; // ecx
-  float v8; // edx
-  float v9; // edx
-  float v10; // eax
-  float v11; // ecx
-  float v12; // edx
-  float v13; // [esp+18h] [ebp-50h]
-  float v14; // [esp+18h] [ebp-50h]
-  float v15; // [esp+18h] [ebp-50h]
-  float v16; // [esp+18h] [ebp-50h]
-  float v17; // [esp+18h] [ebp-50h]
-  float v18; // [esp+18h] [ebp-50h]
-  float v19; // [esp+18h] [ebp-50h]
-  float v20; // [esp+18h] [ebp-50h]
-  float v21; // [esp+18h] [ebp-50h]
-  float v22; // [esp+18h] [ebp-50h]
-  Vec a; // [esp+1Ch] [ebp-4Ch] BYREF
-  Vec src; // [esp+28h] [ebp-40h] BYREF
-  float m[3][4]; // [esp+34h] [ebp-34h] BYREF
+  float v7;
+  float v8;
+  float v9;
+  float v10;
+  float pos_y;
+  float pos_z;
+  float ang_y;
+  float v14;
+  float limitAngleRet;
+  float ang_y2;
+  float v17;
+  float v18;
+  float limitAngleRet2;
+  float muku2Ret;
+  float ang_y3;
+  float limitAngleRet3;
+  Vec a;
+  Vec src;
+  float m[3][4];
 
-  v13 = pEm->ang_A0.y;
-  v14 = Muku(&pEm->pos_94, &pPL->pos_94, v13, 3.1415927) + v13;
-  v15 = LIMIT_ANGLE(v14);
-  pEm->Catch_dir_3BC = Muku2(pEm->ang_A0.y, v15, 3.1415927);
-  v16 = pPL->ang_A0.y;
-  v17 = Muku(&pPL->pos_94, &pEm->pos_94, v16, 3.1415927) + v16;
+  ang_y = pEm->ang_A0.y;
+  v14 = Muku(&pEm->pos_94, &pPL->pos_94, ang_y, 3.1415927) + ang_y;
+  limitAngleRet = LIMIT_ANGLE(v14);
+  pEm->Catch_dir_3BC = Muku2(pEm->ang_A0.y, limitAngleRet, 3.1415927);
+  ang_y2 = pPL->ang_A0.y;
+  v17 = Muku(&pPL->pos_94, &pEm->pos_94, ang_y2, 3.1415927) + ang_y2;
   v18 = v17 + pl_dir;
-  v19 = LIMIT_ANGLE(v18);
-  v20 = Muku2(pPL->ang_A0.y, v19, 3.1415927);
-  pPL->Catch_dir_3BC = v20;
-  v21 = v20 + pPL->ang_A0.y;
-  v22 = LIMIT_ANGLE(v21);
-  PSMTXRotRad(m, 0x79, v22);
+  limitAngleRet2 = LIMIT_ANGLE(v18);
+  muku2Ret = Muku2(pPL->ang_A0.y, limitAngleRet2, 3.1415927);
+  pPL->Catch_dir_3BC = muku2Ret;
+  ang_y3 = muku2Ret + pPL->ang_A0.y;
+  limitAngleRet3 = LIMIT_ANGLE(ang_y3);
+  PSMTXRotRad(m, 0x79, limitAngleRet3);
   TransMatrix(m, &pPL->pos_94);
   a.x = x;
   a.y = y;
@@ -1789,11 +1797,11 @@ void __cdecl EmCatchPLSet(
     pEm->motionMove2Vec_3A4.y = v7;
     pEm->motionMove2Vec_3A4.z = v8;
   }
-  v11 = pEm->pos_94.y;
-  v12 = pEm->pos_94.z;
+  pos_y = pEm->pos_94.y;
+  pos_z = pEm->pos_94.z;
   pEm->Catch_at_adj_3B0.x = pEm->pos_94.x;
-  pEm->Catch_at_adj_3B0.y = v11;
-  pEm->Catch_at_adj_3B0.z = v12;
+  pEm->Catch_at_adj_3B0.y = pos_y;
+  pEm->Catch_at_adj_3B0.z = pos_z;
   pPL->Catch_at_adj_3B0 = pPL->pos_94;
   pEm->pEmCatch_3C0 = pPL;
   pPL->pEmCatch_3C0 = pEm;
@@ -1807,20 +1815,20 @@ void __cdecl EmCatchPLSet(
 // 1.1.0 FO: 0x001B5B50 | RVA: 0x001B6750 | VA: 0x005B6750 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl EmCatchPLSet2(cEm *pEm, float x, float y, float z)
+void EmCatchPLSet2(cEm *pEm, float x, float y, float z)
 {
-  float v4; // [esp+14h] [ebp-44h]
-  float v5; // [esp+14h] [ebp-44h]
-  float v6; // [esp+14h] [ebp-44h]
-  float rad; // [esp+14h] [ebp-44h]
-  Vec b; // [esp+18h] [ebp-40h] BYREF
-  float m[3][4]; // [esp+24h] [ebp-34h] BYREF
+  float ang_y;
+  float v5;
+  float limitAngleRet;
+  float rad;
+  Vec b;
+  float m[3][4];
 
-  v4 = pEm->ang_A0.y;
-  v5 = Muku(&pEm->pos_94, &pPL->pos_94, v4, 3.1415927) + v4;
-  v6 = LIMIT_ANGLE(v5);
-  pEm->Catch_dir_3BC = Muku2(pEm->ang_A0.y, v6, 3.1415927);
-  rad = LIMIT_ANGLE(v6);
+  ang_y = pEm->ang_A0.y;
+  v5 = Muku(&pEm->pos_94, &pPL->pos_94, ang_y, 3.1415927) + ang_y;
+  limitAngleRet = LIMIT_ANGLE(v5);
+  pEm->Catch_dir_3BC = Muku2(pEm->ang_A0.y, limitAngleRet, 3.1415927);
+  rad = LIMIT_ANGLE(limitAngleRet);
   PSMTXRotRad(m, 0x79, rad);
   TransMatrix(m, &pEm->pos_94);
   b.x = x;
@@ -1836,7 +1844,7 @@ void __cdecl EmCatchPLSet2(cEm *pEm, float x, float y, float z)
 // 1.1.0 FO: 0x001B5CA0 | RVA: 0x001B68A0 | VA: 0x005B68A0 | code: same
 // called by: em10_R1_NeckHang_Luis, em10_R1_TakeAway, em2a_R1_Trap1BiteSub
 //======================================================================
-void __cdecl EmCatchSubSet(
+void EmCatchSubSet(
         cEm *pEm,
         cEm *pSub,
         float pl_dir,
@@ -1844,42 +1852,42 @@ void __cdecl EmCatchSubSet(
         float x,
         float y,
         float z,
-        void (__cdecl *ft)())
+        void (*ft)())
 {
-  float v8; // ecx
-  float v9; // edx
-  float v10; // eax
-  float v11; // eax
-  float v12; // ecx
-  float v13; // edx
-  float v14; // eax
-  float v15; // edx
-  float v16; // eax
-  float v17; // [esp+1Ch] [ebp-50h]
-  float v18; // [esp+1Ch] [ebp-50h]
-  float v19; // [esp+1Ch] [ebp-50h]
-  float v20; // [esp+1Ch] [ebp-50h]
-  float v21; // [esp+1Ch] [ebp-50h]
-  float v22; // [esp+1Ch] [ebp-50h]
-  float v23; // [esp+1Ch] [ebp-50h]
-  float v24; // [esp+1Ch] [ebp-50h]
-  float v25; // [esp+1Ch] [ebp-50h]
-  Vec a; // [esp+20h] [ebp-4Ch] BYREF
-  Vec src; // [esp+2Ch] [ebp-40h] BYREF
-  float m[3][4]; // [esp+38h] [ebp-34h] BYREF
+  float v8;
+  float v9;
+  float v10;
+  float v11;
+  float v12;
+  float pos_y;
+  float pos_z;
+  float pos_y2;
+  float pos_z2;
+  float ang_y;
+  float v18;
+  float limitAngleRet;
+  float ang_y2;
+  float v21;
+  float v22;
+  float limitAngleRet2;
+  float ang_y3;
+  float limitAngleRet3;
+  Vec a;
+  Vec src;
+  float m[3][4];
 
-  v17 = pEm->ang_A0.y;
-  v18 = Muku(&pEm->pos_94, &pSub->pos_94, v17, 3.1415927) + v17;
-  v19 = LIMIT_ANGLE(v18);
-  pEm->Catch_dir_3BC = Muku2(pEm->ang_A0.y, v19, 3.1415927);
-  v20 = pSub->ang_A0.y;
-  v21 = Muku(&pSub->pos_94, &pEm->pos_94, v20, 3.1415927) + v20;
+  ang_y = pEm->ang_A0.y;
+  v18 = Muku(&pEm->pos_94, &pSub->pos_94, ang_y, 3.1415927) + ang_y;
+  limitAngleRet = LIMIT_ANGLE(v18);
+  pEm->Catch_dir_3BC = Muku2(pEm->ang_A0.y, limitAngleRet, 3.1415927);
+  ang_y2 = pSub->ang_A0.y;
+  v21 = Muku(&pSub->pos_94, &pEm->pos_94, ang_y2, 3.1415927) + ang_y2;
   v22 = v21 + pl_dir;
-  v23 = LIMIT_ANGLE(v22);
-  pSub->Catch_dir_3BC = Muku2(pSub->ang_A0.y, v23, 3.1415927);
-  v24 = pEm->Catch_dir_3BC + pEm->ang_A0.y;
-  v25 = LIMIT_ANGLE(v24);
-  PSMTXRotRad(m, 0x79, v25);
+  limitAngleRet2 = LIMIT_ANGLE(v22);
+  pSub->Catch_dir_3BC = Muku2(pSub->ang_A0.y, limitAngleRet2, 3.1415927);
+  ang_y3 = pEm->Catch_dir_3BC + pEm->ang_A0.y;
+  limitAngleRet3 = LIMIT_ANGLE(ang_y3);
+  PSMTXRotRad(m, 0x79, limitAngleRet3);
   TransMatrix(m, &pEm->pos_94);
   a.x = x;
   a.y = y;
@@ -1918,16 +1926,16 @@ void __cdecl EmCatchSubSet(
     pEm->motionMove2Vec_3A4.y = v9;
     pEm->motionMove2Vec_3A4.z = v10;
   }
-  v13 = pEm->pos_94.y;
-  v14 = pEm->pos_94.z;
+  pos_y = pEm->pos_94.y;
+  pos_z = pEm->pos_94.z;
   pEm->Catch_at_adj_3B0.x = pEm->pos_94.x;
-  pEm->Catch_at_adj_3B0.y = v13;
-  pEm->Catch_at_adj_3B0.z = v14;
-  v15 = pSub->pos_94.y;
-  v16 = pSub->pos_94.z;
+  pEm->Catch_at_adj_3B0.y = pos_y;
+  pEm->Catch_at_adj_3B0.z = pos_z;
+  pos_y2 = pSub->pos_94.y;
+  pos_z2 = pSub->pos_94.z;
   pSub->Catch_at_adj_3B0.x = pSub->pos_94.x;
-  pSub->Catch_at_adj_3B0.y = v15;
-  pSub->Catch_at_adj_3B0.z = v16;
+  pSub->Catch_at_adj_3B0.y = pos_y2;
+  pSub->Catch_at_adj_3B0.z = pos_z2;
   pEm->pEmCatch_3C0 = pSub;
   pSub->pEmCatch_3C0 = pEm;
   pSub->pFile_380 = pEm->pFile_380;
@@ -1940,16 +1948,16 @@ void __cdecl EmCatchSubSet(
 // 1.1.0 FO: 0x001B6030 | RVA: 0x001B6C30 | VA: 0x005B6C30 | code: same
 // called by: em10_R1_Backhold, em10_R1_Bombhold, em10_R1_C_SawCriHit, em10_R1_C_SawHit, em10_R1_ClawCriHit, em10_R1_Dm_NeckBreak, em10_R1_NeckHang, em10_R1_NeckHang_Ashley (+47 more)
 //======================================================================
-uint32_t __cdecl EmCatchMotionMove(cEm *pEm, float rot_rate, float pos_rate)
+uint32_t EmCatchMotionMove(cEm *pEm, float rot_rate, float pos_rate)
 {
-  uint32_t v4; // eax
-  float v5; // ecx
-  float z; // edx
-  float y; // [esp+10h] [ebp-18h]
-  float v9; // [esp+10h] [ebp-18h]
-  float v10; // [esp+14h] [ebp-14h]
-  uint32_t v11; // [esp+14h] [ebp-14h]
-  Vec b; // [esp+18h] [ebp-10h] BYREF
+  uint32_t motionMoveRet;
+  float pos_y;
+  float z;
+  float y;
+  float v9;
+  float Catch_dir;
+  uint32_t v11;
+  Vec b;
 
   PSVECSubtract(&pEm->pEmCatch_3C0->pos_94, &pEm->pEmCatch_3C0->Catch_at_adj_3B0, &b);
   b.y = 0.0;
@@ -1959,12 +1967,12 @@ uint32_t __cdecl EmCatchMotionMove(cEm *pEm, float rot_rate, float pos_rate)
   PSVECAdd(&pEm->pos_94, &b, &pEm->pos_94);
   PSVECSubtract(&pEm->motionMove2Vec_3A4, &b, &pEm->motionMove2Vec_3A4);
   y = pEm->ang_A0.y;
-  v10 = pEm->ang_A0.y + pEm->Catch_dir_3BC;
-  pEm->ang_A0.y = v10;
-  pEm->ang_A0.y = LIMIT_ANGLE(v10);
-  v4 = MotionMove(pEm, 0);
+  Catch_dir = pEm->ang_A0.y + pEm->Catch_dir_3BC;
+  pEm->ang_A0.y = Catch_dir;
+  pEm->ang_A0.y = LIMIT_ANGLE(Catch_dir);
+  motionMoveRet = MotionMove(pEm, 0);
   pEm->ang_A0.y = y;
-  v11 = v4;
+  v11 = motionMoveRet;
   v9 = pEm->Catch_dir_3BC * rot_rate;
   pEm->ang_A0.y = pEm->ang_A0.y + v9;
   pEm->Catch_dir_3BC = pEm->Catch_dir_3BC - v9;
@@ -1972,10 +1980,10 @@ uint32_t __cdecl EmCatchMotionMove(cEm *pEm, float rot_rate, float pos_rate)
   RotMatrix(pEm->mat_C, &pEm->ang_A0);
   TransMatrix(pEm->mat_C, &pEm->pos_94);
   ScaleMatrix(pEm->mat_C, &pEm->scale_AC);
-  v5 = pEm->pos_94.y;
+  pos_y = pEm->pos_94.y;
   z = pEm->pos_94.z;
   pEm->Catch_at_adj_3B0.x = pEm->pos_94.x;
-  pEm->Catch_at_adj_3B0.y = v5;
+  pEm->Catch_at_adj_3B0.y = pos_y;
   pEm->Catch_at_adj_3B0.z = z;
   return v11;
 }
@@ -1986,26 +1994,26 @@ uint32_t __cdecl EmCatchMotionMove(cEm *pEm, float rot_rate, float pos_rate)
 // 1.1.0 FO: 0x001B61F0 | RVA: 0x001B6DF0 | VA: 0x005B6DF0 | code: same
 // called by: nobody found
 //======================================================================
-uint32_t __cdecl EmCatchMotionMove2(cEm *pEm, float rot_rate, float pos_rate)
+uint32_t EmCatchMotionMove2(cEm *pEm, float rot_rate, float pos_rate)
 {
-  uint32_t v4; // eax
-  float y; // [esp+10h] [ebp-18h]
-  float v7; // [esp+10h] [ebp-18h]
-  float v8; // [esp+14h] [ebp-14h]
-  uint32_t v9; // [esp+14h] [ebp-14h]
-  Vec b; // [esp+18h] [ebp-10h] BYREF
+  uint32_t motionMoveRet;
+  float y;
+  float v7;
+  float Catch_dir;
+  uint32_t v9;
+  Vec b;
 
   PSVECScale(&pEm->motionMove2Vec_3A4, &b, pos_rate);
   b.y = 0.0;
   PSVECAdd(&pEm->pos_94, &b, &pEm->pos_94);
   PSVECSubtract(&pEm->motionMove2Vec_3A4, &b, &pEm->motionMove2Vec_3A4);
   y = pEm->ang_A0.y;
-  v8 = pEm->ang_A0.y + pEm->Catch_dir_3BC;
-  pEm->ang_A0.y = v8;
-  pEm->ang_A0.y = LIMIT_ANGLE(v8);
-  v4 = MotionMove(pEm, 0);
+  Catch_dir = pEm->ang_A0.y + pEm->Catch_dir_3BC;
+  pEm->ang_A0.y = Catch_dir;
+  pEm->ang_A0.y = LIMIT_ANGLE(Catch_dir);
+  motionMoveRet = MotionMove(pEm, 0);
   pEm->ang_A0.y = y;
-  v9 = v4;
+  v9 = motionMoveRet;
   v7 = pEm->Catch_dir_3BC * rot_rate;
   pEm->ang_A0.y = pEm->ang_A0.y + v7;
   pEm->Catch_dir_3BC = pEm->Catch_dir_3BC - v7;
@@ -2021,29 +2029,30 @@ uint32_t __cdecl EmCatchMotionMove2(cEm *pEm, float rot_rate, float pos_rate)
 // FO: 0x001B6220 | RVA: 0x001B6E20 | VA: 0x005B6E20 | address: VERIFIED
 // 1.1.0 FO: 0x001B6350 | RVA: 0x001B6F50 | VA: 0x005B6F50 | code: same
 // called by: RandomItemCk, cObjLuisItem::move
+// does: Scores how much ammo the player has. RandomItemCk uses it to decide drops.
 //======================================================================
-uint32_t __cdecl GetBulletPoint()
+uint32_t GetBulletPoint()
 {
-  uint32_t v0; // esi
-  uint16_t v1; // ax
-  uint16_t v2; // ax
-  uint16_t v3; // ax
-  bool v4; // zf
-  uint32_t result; // eax
+  uint32_t v0;
+  uint16_t bulletNumTotalRet;
+  uint16_t bulletNumTotalRet2;
+  uint16_t bulletNumTotalRet3;
+  bool flag;
+  uint32_t result;
 
   v0 = 0;
-  v1 = cItemMgr::bulletNumTotal(&ItemMgr, 4u);
-  if ( v1 )
-    v0 = (v1 >> 1) + 1;
-  v2 = cItemMgr::bulletNumTotal(&ItemMgr, 0x18u);
-  if ( v2 )
-    v0 += 4 * v2;
-  v3 = cItemMgr::bulletNumTotal(&ItemMgr, 0x20u);
-  if ( v3 )
-    v0 += v3 / 3u + 1;
-  v4 = cItemMgr::bulletNumTotal(&ItemMgr, 0x72u) == 0;
+  bulletNumTotalRet = cItemMgr::bulletNumTotal(&ItemMgr, ITEM_BULLET_9MM_H);
+  if ( bulletNumTotalRet )
+    v0 = (bulletNumTotalRet >> 1) + 1;
+  bulletNumTotalRet2 = cItemMgr::bulletNumTotal(&ItemMgr, ITEM_BULLET_12GG);
+  if ( bulletNumTotalRet2 )
+    v0 += 4 * bulletNumTotalRet2;
+  bulletNumTotalRet3 = cItemMgr::bulletNumTotal(&ItemMgr, ITEM_BULLET_9MM_M);
+  if ( bulletNumTotalRet3 )
+    v0 += bulletNumTotalRet3 / 3u + 1;
+  flag = cItemMgr::bulletNumTotal(&ItemMgr, ITEM_BULLET_ARROW) == 0;
   result = v0 + 5;
-  if ( v4 )
+  if ( flag )
     return v0;
   return result;
 }
@@ -2054,32 +2063,32 @@ uint32_t __cdecl GetBulletPoint()
 // 1.1.0 FO: 0x001B63E0 | RVA: 0x001B6FE0 | VA: 0x005B6FE0 | code: same
 // called by: RandomItemCk
 //======================================================================
-BOOL __cdecl GetDropBulletR11C(uint32_t *ret_id, uint32_t *ret_num)
+BOOL GetDropBulletR11C(uint32_t *ret_id, uint32_t *ret_num)
 {
-  unsigned int v2; // esi
-  int v3; // ebx
-  int v4; // edi
-  char curRoomId_4FAC_high; // al
-  unsigned int v6; // eax
-  uint32_t v7; // ecx
-  bool v8; // cf
-  unsigned int v10; // esi
-  unsigned int v11; // eax
-  uint32_t v12; // ecx
-  bool v13; // cf
-  int v14; // edx
-  uint32_t v15; // eax
-  unsigned int v16; // [esp+Ch] [ebp-14h]
-  unsigned int v17; // [esp+10h] [ebp-10h]
-  unsigned int v18; // [esp+14h] [ebp-Ch]
-  unsigned int v19; // [esp+18h] [ebp-8h]
-  unsigned int v20; // [esp+1Ch] [ebp-4h]
+  uint32_t v2;
+  int v3;
+  int v4;
+  char curRoomId_4FAC_high;
+  uint32_t v6;
+  uint32_t v7;
+  bool flag;
+  uint32_t v10;
+  uint32_t v11;
+  uint32_t v12;
+  bool flag2;
+  int v14;
+  uint32_t v15;
+  uint32_t bulletNumTotalRet;
+  uint32_t bulletNumTotalRet2;
+  uint32_t v18;
+  uint32_t v19;
+  uint32_t bulletNumTotalRet3;
 
-  v17 = cItemMgr::bulletNumTotal(&ItemMgr, 4u);
-  v20 = cItemMgr::bulletNumTotal(&ItemMgr, 0x18u);
-  v16 = cItemMgr::bulletNumTotal(&ItemMgr, 0x20u);
-  cItemMgr::bulletNumTotal(&ItemMgr, 0x46u);
-  cItemMgr::bulletNumTotal(&ItemMgr, 0);
+  bulletNumTotalRet2 = cItemMgr::bulletNumTotal(&ItemMgr, ITEM_BULLET_9MM_H);
+  bulletNumTotalRet3 = cItemMgr::bulletNumTotal(&ItemMgr, ITEM_BULLET_12GG);
+  bulletNumTotalRet = cItemMgr::bulletNumTotal(&ItemMgr, ITEM_BULLET_9MM_M);
+  cItemMgr::bulletNumTotal(&ItemMgr, ITEM_BULLET_MINE_A);
+  cItemMgr::bulletNumTotal(&ItemMgr, ITEM_BULLET_45IN_H);
   if ( pG->gameDifficulty_847C == DIFFICULTY_VERYEASY )
   {
     v2 = 0xC8;
@@ -2101,25 +2110,25 @@ BOOL __cdecl GetDropBulletR11C(uint32_t *ret_id, uint32_t *ret_num)
     }
   }
   v3 = 0;
-  if ( !cItemMgr::num_0(&ItemMgr, 0x37u)
-    && !cItemMgr::num_0(&ItemMgr, 0x2Cu)
-    && !cItemMgr::num_0(&ItemMgr, 0x47u)
-    && !cItemMgr::num_0(&ItemMgr, 0x53u)
-    && !cItemMgr::num_0(&ItemMgr, 0x10u)
-    && !cItemMgr::num_0(&ItemMgr, 0x2Du)
-    && !cItemMgr::num_0(&ItemMgr, 0x94u)
-    && !cItemMgr::num_0(&ItemMgr, 0x2Eu)
-    && !cItemMgr::num_0(&ItemMgr, 0x2Fu)
-    && !cItemMgr::num_0(&ItemMgr, 0x30u)
-    && !cItemMgr::num_0(&ItemMgr, 0x32u)
-    && !cItemMgr::num_0(&ItemMgr, 0x32u)
-    && !cItemMgr::num_0(&ItemMgr, 0x3Eu)
-    && !cItemMgr::num_0(&ItemMgr, 0x34u)
-    && !cItemMgr::num_0(&ItemMgr, 0x53u)
-    && !cItemMgr::num_0(&ItemMgr, 0x29u)
-    && !cItemMgr::num_0(&ItemMgr, 0x2Au)
-    && !cItemMgr::num_0(&ItemMgr, 0x36u)
-    && !cItemMgr::num_0(&ItemMgr, 0xABu) )
+  if ( !cItemMgr::num_0(&ItemMgr, ITEM_SW500)
+    && !cItemMgr::num_0(&ItemMgr, ITEM_SHOTGUN)
+    && !cItemMgr::num_0(&ItemMgr, ITEM_ADA_SHOT_GUN)
+    && !cItemMgr::num_0(&ItemMgr, ITEM_ADA_MACHINE_GUN)
+    && !cItemMgr::num_0(&ItemMgr, ITEM_BOW_GUN)
+    && !cItemMgr::num_0(&ItemMgr, ITEM_STRIKER)
+    && !cItemMgr::num_0(&ItemMgr, ITEM_RIOT_GUN)
+    && !cItemMgr::num_0(&ItemMgr, ITEM_S_FIELD)
+    && !cItemMgr::num_0(&ItemMgr, ITEM_HK_SNIPER)
+    && !cItemMgr::num_0(&ItemMgr, ITEM_STYER)
+    && !cItemMgr::num_0(&ItemMgr, ITEM_STYER_ST)
+    && !cItemMgr::num_0(&ItemMgr, ITEM_STYER_ST)
+    && !cItemMgr::num_0(&ItemMgr, ITEM_KRAUSER_MACHINE_GUN)
+    && !cItemMgr::num_0(&ItemMgr, ITEM_THOMPSON)
+    && !cItemMgr::num_0(&ItemMgr, ITEM_ADA_MACHINE_GUN)
+    && !cItemMgr::num_0(&ItemMgr, ITEM_CIVILIAN)
+    && !cItemMgr::num_0(&ItemMgr, ITEM_GOV)
+    && !cItemMgr::num_0(&ItemMgr, ITEM_MINE)
+    && !cItemMgr::num_0(&ItemMgr, ITEM_MINE_SC) )
   {
     v2 = 0x3E7;
     v3 = 1;
@@ -2134,11 +2143,11 @@ BOOL __cdecl GetDropBulletR11C(uint32_t *ret_id, uint32_t *ret_num)
   }
   Rnd();
   if ( pG->gameDifficulty_847C <= DIFFICULTY_EASY
-    && v20 < v19
-    && (cItemMgr::num_0(&ItemMgr, 0x2Cu)
-     || cItemMgr::num_0(&ItemMgr, 0x47u)
-     || cItemMgr::num_0(&ItemMgr, 0x2Du)
-     || cItemMgr::num_0(&ItemMgr, 0x94u))
+    && bulletNumTotalRet3 < v19
+    && (cItemMgr::num_0(&ItemMgr, ITEM_SHOTGUN)
+     || cItemMgr::num_0(&ItemMgr, ITEM_ADA_SHOT_GUN)
+     || cItemMgr::num_0(&ItemMgr, ITEM_STRIKER)
+     || cItemMgr::num_0(&ItemMgr, ITEM_RIOT_GUN))
     && (Rnd() & 0xFu) >= 0xC )
   {
     v6 = Rnd() & 0x1F;
@@ -2147,7 +2156,7 @@ BOOL __cdecl GetDropBulletR11C(uint32_t *ret_id, uint32_t *ret_num)
       v7 = 2;
       if ( v6 >= 8 )
         v7 = 3;
-      v8 = v6 < 0x1A;
+      flag = v6 < 0x1A;
     }
     else
     {
@@ -2156,22 +2165,22 @@ BOOL __cdecl GetDropBulletR11C(uint32_t *ret_id, uint32_t *ret_num)
       {
         if ( v6 >= 4 )
           v7 = 3;
-        v8 = v6 < 0x16;
+        flag = v6 < 0x16;
       }
       else
       {
         if ( v6 >= 0xD )
           v7 = 3;
-        v8 = v6 < 0x1F;
+        flag = v6 < 0x1F;
       }
     }
-    if ( !v8 && v20 < 0xA )
+    if ( !flag && bulletNumTotalRet3 < 0xA )
       v7 = 5;
     *ret_id = 0x18;
     *ret_num = v7;
     return 1;
   }
-  else if ( v17 < v2 >> 1 || v17 < v2 && Rnd() % 0xA >= 5 )
+  else if ( bulletNumTotalRet2 < v2 >> 1 || bulletNumTotalRet2 < v2 && Rnd() % 0xA >= 5 )
   {
     *ret_id = 4;
     if ( HIBYTE(pG->curRoomId_4FAC) >= 2u )
@@ -2190,13 +2199,13 @@ BOOL __cdecl GetDropBulletR11C(uint32_t *ret_id, uint32_t *ret_num)
   else
   {
     v10 = Rnd() % 0x64;
-    if ( (v20 < v19 || (Rnd() & 0x1F) == 5)
+    if ( (bulletNumTotalRet3 < v19 || (Rnd() & 0x1F) == 5)
       && v10 < 0x28
-      && v20 < v19
-      && (cItemMgr::num_0(&ItemMgr, 0x2Cu)
-       || cItemMgr::num_0(&ItemMgr, 0x47u)
-       || cItemMgr::num_0(&ItemMgr, 0x2Du)
-       || cItemMgr::num_0(&ItemMgr, 0x94u)) )
+      && bulletNumTotalRet3 < v19
+      && (cItemMgr::num_0(&ItemMgr, ITEM_SHOTGUN)
+       || cItemMgr::num_0(&ItemMgr, ITEM_ADA_SHOT_GUN)
+       || cItemMgr::num_0(&ItemMgr, ITEM_STRIKER)
+       || cItemMgr::num_0(&ItemMgr, ITEM_RIOT_GUN)) )
     {
       v11 = Rnd() & 0x1F;
       if ( v4 == 1 )
@@ -2204,7 +2213,7 @@ BOOL __cdecl GetDropBulletR11C(uint32_t *ret_id, uint32_t *ret_num)
         v12 = 2;
         if ( v11 >= 8 )
           v12 = 3;
-        v13 = v11 < 0x1A;
+        flag2 = v11 < 0x1A;
       }
       else
       {
@@ -2213,38 +2222,38 @@ BOOL __cdecl GetDropBulletR11C(uint32_t *ret_id, uint32_t *ret_num)
         {
           if ( v11 >= 4 )
             v12 = 3;
-          v13 = v11 < 0x16;
+          flag2 = v11 < 0x16;
         }
         else
         {
           if ( v11 >= 0xD )
             v12 = 3;
-          v13 = v11 < 0x1F;
+          flag2 = v11 < 0x1F;
         }
       }
-      if ( !v13 && v20 < 0xA )
+      if ( !flag2 && bulletNumTotalRet3 < 0xA )
         v12 = 5;
       *ret_id = 0x18;
       *ret_num = v12;
       return 1;
     }
-    else if ( v10 - 0x19 <= 7 && (cItemMgr::num_0(&ItemMgr, 0x2Eu) || cItemMgr::num_0(&ItemMgr, 0x2Fu)) )
+    else if ( v10 - 0x19 <= 7 && (cItemMgr::num_0(&ItemMgr, ITEM_S_FIELD) || cItemMgr::num_0(&ItemMgr, ITEM_HK_SNIPER)) )
     {
       v14 = Rnd() % 0xA;
       *ret_id = 7;
       *ret_num = (v14 >= 9) + 2;
       return 1;
     }
-    else if ( (v16 < v18 || (Rnd() & 0x1F) == 5)
+    else if ( (bulletNumTotalRet < v18 || (Rnd() & 0x1F) == 5)
            && v10 - 0x23 <= 0x27
-           && v16 < v18
-           && (cItemMgr::num_0(&ItemMgr, 0x30u)
-            || cItemMgr::num_0(&ItemMgr, 0x32u)
-            || cItemMgr::num_0(&ItemMgr, 0x32u)
-            || cItemMgr::num_0(&ItemMgr, 0x53u)
-            || cItemMgr::num_0(&ItemMgr, 0x3Eu)) )
+           && bulletNumTotalRet < v18
+           && (cItemMgr::num_0(&ItemMgr, ITEM_STYER)
+            || cItemMgr::num_0(&ItemMgr, ITEM_STYER_ST)
+            || cItemMgr::num_0(&ItemMgr, ITEM_STYER_ST)
+            || cItemMgr::num_0(&ItemMgr, ITEM_ADA_MACHINE_GUN)
+            || cItemMgr::num_0(&ItemMgr, ITEM_KRAUSER_MACHINE_GUN)) )
     {
-      if ( Rnd() % 0xA < 5 || (v15 = 0x32, v16 >= 0x96) )
+      if ( Rnd() % 0xA < 5 || (v15 = 0x32, bulletNumTotalRet >= 0x96) )
         v15 = 0x1E;
       *ret_id = 0x20;
       *ret_num = v15;
@@ -2262,60 +2271,61 @@ BOOL __cdecl GetDropBulletR11C(uint32_t *ret_id, uint32_t *ret_num)
 // FO: 0x001B6A80 | RVA: 0x001B7680 | VA: 0x005B7680 | address: VERIFIED
 // 1.1.0 FO: 0x001B6BB0 | RVA: 0x001B77B0 | VA: 0x005B77B0 | code: same
 // called by: RandomItemCk
+// does: Chooses a random ammo drop (item and amount), with separate rules for Ada's scenario and Mercenaries.
 //======================================================================
-BOOL __cdecl GetDropBullet(uint32_t *ret_id, uint32_t *ret_num)
+BOOL GetDropBullet(uint32_t *ret_id, uint32_t *ret_num)
 {
-  Flags_SYSTEM_0 Flags_SYSTEM_0_54; // eax
-  unsigned int v3; // edx
-  BOOL result; // eax
-  int v5; // edx
-  int v6; // edx
-  unsigned int v7; // ebx
-  int v8; // edx
-  int v9; // edx
-  uint8_t v10; // al
-  uint8_t v11; // al
-  int v12; // edx
-  unsigned int v13; // esi
-  int v14; // ebx
-  int v15; // edi
-  unsigned __int8 curRoomId_4FAC_high; // al
-  unsigned int v17; // eax
-  uint32_t v18; // ecx
-  bool v19; // cf
-  bool v20; // cf
-  int v21; // edx
-  unsigned int v22; // esi
-  unsigned int v23; // eax
-  uint32_t v24; // ecx
-  bool v25; // cf
-  uint32_t v26; // eax
-  int v27; // edx
-  int v28; // edx
-  uint32_t v29; // esi
-  unsigned int v30; // esi
-  unsigned __int8 v31; // bl
-  unsigned __int8 v32; // bl
-  uint32_t v33; // eax
-  int v34; // edx
-  int v35; // edx
-  int v36; // edx
-  unsigned int v37; // eax
-  bool v38; // cf
-  unsigned int v39; // [esp+0h] [ebp-2Ch]
-  int v40; // [esp+4h] [ebp-28h]
-  unsigned int v41; // [esp+8h] [ebp-24h]
-  unsigned int v42; // [esp+Ch] [ebp-20h]
-  unsigned int v43; // [esp+10h] [ebp-1Ch]
-  unsigned int v44; // [esp+14h] [ebp-18h]
-  unsigned int v45; // [esp+18h] [ebp-14h]
-  unsigned int v46; // [esp+1Ch] [ebp-10h]
-  unsigned int v47; // [esp+20h] [ebp-Ch]
-  unsigned int v48; // [esp+24h] [ebp-8h]
-  unsigned int v49; // [esp+28h] [ebp-4h]
+  Flags_SYSTEM_0 flagsSystem;
+  uint32_t v3;
+  BOOL result;
+  int v5;
+  int v6;
+  uint32_t v7;
+  int v8;
+  int v9;
+  uint8_t rndRet;
+  uint8_t rndRet2;
+  int v12;
+  uint32_t v13;
+  int v14;
+  int v15;
+  uint8_t curRoomId_4FAC_high;
+  uint32_t v17;
+  uint32_t v18;
+  bool flag;
+  bool flag2;
+  int v21;
+  uint32_t v22;
+  uint32_t v23;
+  uint32_t v24;
+  bool flag3;
+  uint32_t v26;
+  int v27;
+  int v28;
+  uint32_t v29;
+  uint32_t v30;
+  uint8_t v31;
+  uint8_t v32;
+  uint32_t v33;
+  int v34;
+  int v35;
+  int v36;
+  uint32_t v37;
+  bool flag4;
+  uint32_t bulletNumTotalRet;
+  int v40;
+  uint32_t bulletNumTotalRet2;
+  uint32_t v42;
+  uint32_t bulletNumTotalRet3;
+  uint32_t v44;
+  uint32_t bulletNumTotalRet4;
+  uint32_t v46;
+  uint32_t v47;
+  uint32_t v48;
+  uint32_t bulletNumTotalRet5;
 
-  Flags_SYSTEM_0_54 = pG->Flags_SYSTEM_0_54;
-  if ( (Flags_SYSTEM_0_54 & SYS_OMAKE_ADA_GAME) != 0 )
+  flagsSystem = pG->Flags_SYSTEM_0_54;
+  if ( (flagsSystem & SYS_OMAKE_ADA_GAME) != 0 )
   {
     v3 = Rnd() % 0x64;
     if ( v3 >= 0x32 )
@@ -2351,7 +2361,7 @@ LABEL_5:
       return 1;
     }
   }
-  if ( (Flags_SYSTEM_0_54 & SYS_OMAKE_ETC_GAME) != 0 )
+  if ( (flagsSystem & SYS_OMAKE_ETC_GAME) != 0 )
   {
     v7 = Rnd() % 0x64;
     switch ( pG->curPlType_4FC8 )
@@ -2404,9 +2414,9 @@ LABEL_5:
         {
           if ( v7 < 0x46 )
           {
-            v10 = Rnd();
+            rndRet = Rnd();
             *ret_id = 0;
-            *ret_num = 2 * (v10 % 0xA >= 8) + 3;
+            *ret_num = 2 * (rndRet % 0xA >= 8) + 3;
           }
           if ( v7 >= 0x50 )
           {
@@ -2428,9 +2438,9 @@ LABEL_5:
           }
           else
           {
-            v11 = Rnd();
+            rndRet2 = Rnd();
             *ret_id = 7;
-            *ret_num = (v11 % 0xA >= 8) + 2;
+            *ret_num = (rndRet2 % 0xA >= 8) + 2;
             result = 1;
           }
         }
@@ -2477,11 +2487,11 @@ LABEL_44:
     }
     return result;
   }
-  v41 = cItemMgr::bulletNumTotal(&ItemMgr, 4u);
-  v49 = cItemMgr::bulletNumTotal(&ItemMgr, 0x18u);
-  v45 = cItemMgr::bulletNumTotal(&ItemMgr, 0x20u);
-  v43 = cItemMgr::bulletNumTotal(&ItemMgr, 0x46u);
-  v39 = cItemMgr::bulletNumTotal(&ItemMgr, 0);
+  bulletNumTotalRet2 = cItemMgr::bulletNumTotal(&ItemMgr, ITEM_BULLET_9MM_H);
+  bulletNumTotalRet5 = cItemMgr::bulletNumTotal(&ItemMgr, ITEM_BULLET_12GG);
+  bulletNumTotalRet4 = cItemMgr::bulletNumTotal(&ItemMgr, ITEM_BULLET_9MM_M);
+  bulletNumTotalRet3 = cItemMgr::bulletNumTotal(&ItemMgr, ITEM_BULLET_MINE_A);
+  bulletNumTotalRet = cItemMgr::bulletNumTotal(&ItemMgr, ITEM_BULLET_45IN_H);
   if ( pG->gameDifficulty_847C == DIFFICULTY_VERYEASY )
   {
     v47 = 0xC8;
@@ -2519,25 +2529,25 @@ LABEL_44:
   }
   v14 = 0;
   v40 = 0;
-  if ( !cItemMgr::num_0(&ItemMgr, 0x37u)
-    && !cItemMgr::num_0(&ItemMgr, 0x2Cu)
-    && !cItemMgr::num_0(&ItemMgr, 0x47u)
-    && !cItemMgr::num_0(&ItemMgr, 0x53u)
-    && !cItemMgr::num_0(&ItemMgr, 0x10u)
-    && !cItemMgr::num_0(&ItemMgr, 0x2Du)
-    && !cItemMgr::num_0(&ItemMgr, 0x94u)
-    && !cItemMgr::num_0(&ItemMgr, 0x2Eu)
-    && !cItemMgr::num_0(&ItemMgr, 0x2Fu)
-    && !cItemMgr::num_0(&ItemMgr, 0x30u)
-    && !cItemMgr::num_0(&ItemMgr, 0x32u)
-    && !cItemMgr::num_0(&ItemMgr, 0x32u)
-    && !cItemMgr::num_0(&ItemMgr, 0x3Eu)
-    && !cItemMgr::num_0(&ItemMgr, 0x34u)
-    && !cItemMgr::num_0(&ItemMgr, 0x53u)
-    && !cItemMgr::num_0(&ItemMgr, 0x29u)
-    && !cItemMgr::num_0(&ItemMgr, 0x2Au)
-    && !cItemMgr::num_0(&ItemMgr, 0x36u)
-    && !cItemMgr::num_0(&ItemMgr, 0xABu) )
+  if ( !cItemMgr::num_0(&ItemMgr, ITEM_SW500)
+    && !cItemMgr::num_0(&ItemMgr, ITEM_SHOTGUN)
+    && !cItemMgr::num_0(&ItemMgr, ITEM_ADA_SHOT_GUN)
+    && !cItemMgr::num_0(&ItemMgr, ITEM_ADA_MACHINE_GUN)
+    && !cItemMgr::num_0(&ItemMgr, ITEM_BOW_GUN)
+    && !cItemMgr::num_0(&ItemMgr, ITEM_STRIKER)
+    && !cItemMgr::num_0(&ItemMgr, ITEM_RIOT_GUN)
+    && !cItemMgr::num_0(&ItemMgr, ITEM_S_FIELD)
+    && !cItemMgr::num_0(&ItemMgr, ITEM_HK_SNIPER)
+    && !cItemMgr::num_0(&ItemMgr, ITEM_STYER)
+    && !cItemMgr::num_0(&ItemMgr, ITEM_STYER_ST)
+    && !cItemMgr::num_0(&ItemMgr, ITEM_STYER_ST)
+    && !cItemMgr::num_0(&ItemMgr, ITEM_KRAUSER_MACHINE_GUN)
+    && !cItemMgr::num_0(&ItemMgr, ITEM_THOMPSON)
+    && !cItemMgr::num_0(&ItemMgr, ITEM_ADA_MACHINE_GUN)
+    && !cItemMgr::num_0(&ItemMgr, ITEM_CIVILIAN)
+    && !cItemMgr::num_0(&ItemMgr, ITEM_GOV)
+    && !cItemMgr::num_0(&ItemMgr, ITEM_MINE)
+    && !cItemMgr::num_0(&ItemMgr, ITEM_MINE_SC) )
   {
     v14 = 1;
     v47 = 0x3E7;
@@ -2553,14 +2563,14 @@ LABEL_44:
     if ( curRoomId_4FAC_high >= 5u )
       v15 = 2;
   }
-  if ( (unsigned int)(Rnd() % 0x64) > 0x3C )
+  if ( (uint32_t)(Rnd() % 0x64) > 0x3C )
   {
     if ( pG->gameDifficulty_847C <= DIFFICULTY_EASY
-      && v49 < v13
-      && (cItemMgr::num_0(&ItemMgr, 0x2Cu)
-       || cItemMgr::num_0(&ItemMgr, 0x47u)
-       || cItemMgr::num_0(&ItemMgr, 0x2Du)
-       || cItemMgr::num_0(&ItemMgr, 0x94u))
+      && bulletNumTotalRet5 < v13
+      && (cItemMgr::num_0(&ItemMgr, ITEM_SHOTGUN)
+       || cItemMgr::num_0(&ItemMgr, ITEM_ADA_SHOT_GUN)
+       || cItemMgr::num_0(&ItemMgr, ITEM_STRIKER)
+       || cItemMgr::num_0(&ItemMgr, ITEM_RIOT_GUN))
       && (Rnd() & 0xFu) >= 0xC )
     {
       v17 = Rnd() & 0x1F;
@@ -2569,7 +2579,7 @@ LABEL_44:
         v18 = 2;
         if ( v17 >= 8 )
           v18 = 3;
-        v19 = v17 < 0x1A;
+        flag = v17 < 0x1A;
       }
       else
       {
@@ -2578,27 +2588,27 @@ LABEL_44:
         {
           if ( v17 >= 4 )
             v18 = 3;
-          v19 = v17 < 0x16;
+          flag = v17 < 0x16;
         }
         else
         {
           if ( v17 >= 0xD )
             v18 = 3;
-          v19 = v17 < 0x1F;
+          flag = v17 < 0x1F;
         }
       }
-      if ( v19 )
+      if ( flag )
         goto LABEL_227;
-      v20 = v49 < 0xA;
+      flag2 = bulletNumTotalRet5 < 0xA;
 LABEL_225:
-      if ( v20 )
+      if ( flag2 )
         v18 = 5;
 LABEL_227:
       *ret_id = 0x18;
       *ret_num = v18;
       return 1;
     }
-    if ( v41 < v47 >> 1 || v41 < v47 && Rnd() % 0xA >= 5 )
+    if ( bulletNumTotalRet2 < v47 >> 1 || bulletNumTotalRet2 < v47 && Rnd() % 0xA >= 5 )
     {
       *ret_id = 4;
       if ( HIBYTE(pG->curRoomId_4FAC) >= 2u )
@@ -2614,7 +2624,7 @@ LABEL_227:
       goto LABEL_230;
     }
   }
-  if ( cItemMgr::num_0(&ItemMgr, 0x37u) && Rnd() % 0x64 >= 0x50 )
+  if ( cItemMgr::num_0(&ItemMgr, ITEM_SW500) && Rnd() % 0x64 >= 0x50 )
   {
     v21 = Rnd() % 0xA;
     *ret_id = 0x1A;
@@ -2622,13 +2632,13 @@ LABEL_227:
     return 1;
   }
   v22 = Rnd() % 0x64;
-  if ( (v49 < v48 || (Rnd() & 0x1F) == 5)
+  if ( (bulletNumTotalRet5 < v48 || (Rnd() & 0x1F) == 5)
     && v22 < 0x14
-    && v49 < v48
-    && (cItemMgr::num_0(&ItemMgr, 0x2Cu)
-     || cItemMgr::num_0(&ItemMgr, 0x47u)
-     || cItemMgr::num_0(&ItemMgr, 0x2Du)
-     || cItemMgr::num_0(&ItemMgr, 0x94u)) )
+    && bulletNumTotalRet5 < v48
+    && (cItemMgr::num_0(&ItemMgr, ITEM_SHOTGUN)
+     || cItemMgr::num_0(&ItemMgr, ITEM_ADA_SHOT_GUN)
+     || cItemMgr::num_0(&ItemMgr, ITEM_STRIKER)
+     || cItemMgr::num_0(&ItemMgr, ITEM_RIOT_GUN)) )
   {
     v23 = Rnd() & 0x1F;
     if ( v15 == 1 )
@@ -2636,7 +2646,7 @@ LABEL_227:
       v24 = 2;
       if ( v23 >= 8 )
         v24 = 3;
-      v25 = v23 < 0x1A;
+      flag3 = v23 < 0x1A;
     }
     else
     {
@@ -2645,22 +2655,22 @@ LABEL_227:
       {
         if ( v23 >= 4 )
           v24 = 3;
-        v25 = v23 < 0x16;
+        flag3 = v23 < 0x16;
       }
       else
       {
         if ( v23 >= 0xD )
           v24 = 3;
-        v25 = v23 < 0x1F;
+        flag3 = v23 < 0x1F;
       }
     }
-    if ( !v25 && v49 < 0xA )
+    if ( !flag3 && bulletNumTotalRet5 < 0xA )
       v24 = 5;
     *ret_id = 0x18;
     *ret_num = v24;
     return 1;
   }
-  if ( v22 - 0x19 <= 7 && (cItemMgr::num_0(&ItemMgr, 0x2Eu) || cItemMgr::num_0(&ItemMgr, 0x2Fu)) )
+  if ( v22 - 0x19 <= 7 && (cItemMgr::num_0(&ItemMgr, ITEM_S_FIELD) || cItemMgr::num_0(&ItemMgr, ITEM_HK_SNIPER)) )
   {
 LABEL_199:
     v35 = Rnd() % 0xA;
@@ -2668,24 +2678,24 @@ LABEL_199:
     *ret_num = (v35 >= 9) + 2;
     return 1;
   }
-  if ( (v45 < v46 || (Rnd() & 0x1F) == 5)
+  if ( (bulletNumTotalRet4 < v46 || (Rnd() & 0x1F) == 5)
     && v22 - 0x23 <= 0x13
-    && v45 < v46
-    && (cItemMgr::num_0(&ItemMgr, 0x30u)
-     || cItemMgr::num_0(&ItemMgr, 0x32u)
-     || cItemMgr::num_0(&ItemMgr, 0x32u)
-     || cItemMgr::num_0(&ItemMgr, 0x53u)
-     || cItemMgr::num_0(&ItemMgr, 0x3Eu)) )
+    && bulletNumTotalRet4 < v46
+    && (cItemMgr::num_0(&ItemMgr, ITEM_STYER)
+     || cItemMgr::num_0(&ItemMgr, ITEM_STYER_ST)
+     || cItemMgr::num_0(&ItemMgr, ITEM_STYER_ST)
+     || cItemMgr::num_0(&ItemMgr, ITEM_ADA_MACHINE_GUN)
+     || cItemMgr::num_0(&ItemMgr, ITEM_KRAUSER_MACHINE_GUN)) )
   {
-    if ( Rnd() % 0xA < 5 || (v26 = 0x32, v45 >= 0x96) )
+    if ( Rnd() % 0xA < 5 || (v26 = 0x32, bulletNumTotalRet4 >= 0x96) )
       v26 = 0x1E;
     *ret_id = 0x20;
     *ret_num = v26;
     return 1;
   }
-  if ( (v39 < v42 || (Rnd() & 0x3F) == 5)
+  if ( (bulletNumTotalRet < v42 || (Rnd() & 0x3F) == 5)
     && v22 - 0x43 <= 2
-    && (cItemMgr::num_0(&ItemMgr, 0x29u) || cItemMgr::num_0(&ItemMgr, 0x2Au)) )
+    && (cItemMgr::num_0(&ItemMgr, ITEM_CIVILIAN) || cItemMgr::num_0(&ItemMgr, ITEM_GOV)) )
   {
 LABEL_203:
     v36 = Rnd() % 0xA;
@@ -2693,10 +2703,10 @@ LABEL_203:
     *ret_num = 2 * (v36 >= 9) + 3;
     return 1;
   }
-  if ( (v43 < v44 || (Rnd() & 0x3F) == 5)
+  if ( (bulletNumTotalRet3 < v44 || (Rnd() & 0x3F) == 5)
     && v22 - 0x46 <= 9
-    && v43 < v44
-    && (cItemMgr::num_0(&ItemMgr, 0x36u) || cItemMgr::num_0(&ItemMgr, 0xABu)) )
+    && bulletNumTotalRet3 < v44
+    && (cItemMgr::num_0(&ItemMgr, ITEM_MINE) || cItemMgr::num_0(&ItemMgr, ITEM_MINE_SC)) )
   {
     v27 = Rnd() % 0xA;
     *ret_id = 0x46;
@@ -2717,7 +2727,7 @@ LABEL_203:
       {
         v29 = 0xE;
 LABEL_170:
-        if ( (pG->Flags_SYSTEM_0_54 & SYS_PS2_ADA_GAME) != 0 && cItemMgr::num_0(&ItemMgr, 0x10u) && Rnd() % 0x64 < 0x4B )
+        if ( (pG->Flags_SYSTEM_0_54 & SYS_PS2_ADA_GAME) != 0 && cItemMgr::num_0(&ItemMgr, ITEM_BOW_GUN) && Rnd() % 0x64 < 0x4B )
         {
           *ret_id = 0x11;
           *ret_num = 1;
@@ -2734,13 +2744,13 @@ LABEL_170:
     v29 = 1;
     goto LABEL_170;
   }
-  v30 = v49;
+  v30 = bulletNumTotalRet5;
   v31 = 4 * (pG->gameDifficulty_847C > DIFFICULTY_EASY) + 5;
-  if ( v49 < v48
-    && (cItemMgr::num_0(&ItemMgr, 0x2Cu)
-     || cItemMgr::num_0(&ItemMgr, 0x47u)
-     || cItemMgr::num_0(&ItemMgr, 0x2Du)
-     || cItemMgr::num_0(&ItemMgr, 0x94u))
+  if ( bulletNumTotalRet5 < v48
+    && (cItemMgr::num_0(&ItemMgr, ITEM_SHOTGUN)
+     || cItemMgr::num_0(&ItemMgr, ITEM_ADA_SHOT_GUN)
+     || cItemMgr::num_0(&ItemMgr, ITEM_STRIKER)
+     || cItemMgr::num_0(&ItemMgr, ITEM_RIOT_GUN))
     && Rnd() % 0xA >= v31 )
   {
 LABEL_212:
@@ -2750,7 +2760,7 @@ LABEL_212:
       v18 = 2;
       if ( v37 >= 8 )
         v18 = 3;
-      v38 = v37 < 0x1A;
+      flag4 = v37 < 0x1A;
     }
     else
     {
@@ -2759,56 +2769,56 @@ LABEL_212:
       {
         if ( v37 >= 4 )
           v18 = 3;
-        v38 = v37 < 0x16;
+        flag4 = v37 < 0x16;
       }
       else
       {
         if ( v37 >= 0xD )
           v18 = 3;
-        v38 = v37 < 0x1F;
+        flag4 = v37 < 0x1F;
       }
     }
-    if ( v38 )
+    if ( flag4 )
       goto LABEL_227;
-    v20 = v30 < 0xA;
+    flag2 = v30 < 0xA;
     goto LABEL_225;
   }
   v32 = 4 * (pG->gameDifficulty_847C > DIFFICULTY_EASY) + 5;
-  if ( v45 >= v46
-    || !cItemMgr::num_0(&ItemMgr, 0x30u)
-    && !cItemMgr::num_0(&ItemMgr, 0x32u)
-    && !cItemMgr::num_0(&ItemMgr, 0x32u)
-    && !cItemMgr::num_0(&ItemMgr, 0x53u)
-    && !cItemMgr::num_0(&ItemMgr, 0x3Eu)
+  if ( bulletNumTotalRet4 >= v46
+    || !cItemMgr::num_0(&ItemMgr, ITEM_STYER)
+    && !cItemMgr::num_0(&ItemMgr, ITEM_STYER_ST)
+    && !cItemMgr::num_0(&ItemMgr, ITEM_STYER_ST)
+    && !cItemMgr::num_0(&ItemMgr, ITEM_ADA_MACHINE_GUN)
+    && !cItemMgr::num_0(&ItemMgr, ITEM_KRAUSER_MACHINE_GUN)
     || Rnd() % 0xA < v32 )
   {
-    if ( cItemMgr::num_0(&ItemMgr, 0x36u) && v43 < v44 && Rnd() % 0xA >= 8 )
+    if ( cItemMgr::num_0(&ItemMgr, ITEM_MINE) && bulletNumTotalRet3 < v44 && Rnd() % 0xA >= 8 )
     {
       v34 = Rnd() % 0xA;
       *ret_id = 0x46;
       *ret_num = 2 * (v34 >= 8) + 3;
       return 1;
     }
-    if ( (cItemMgr::num_0(&ItemMgr, 0x2Eu) || cItemMgr::num_0(&ItemMgr, 0x2Fu)) && Rnd() % 0x64 >= 0x5C )
+    if ( (cItemMgr::num_0(&ItemMgr, ITEM_S_FIELD) || cItemMgr::num_0(&ItemMgr, ITEM_HK_SNIPER)) && Rnd() % 0x64 >= 0x5C )
       goto LABEL_199;
-    if ( (cItemMgr::num_0(&ItemMgr, 0x29u) || cItemMgr::num_0(&ItemMgr, 0x2Au)) && Rnd() % 0x64 > 0x60 )
+    if ( (cItemMgr::num_0(&ItemMgr, ITEM_CIVILIAN) || cItemMgr::num_0(&ItemMgr, ITEM_GOV)) && Rnd() % 0x64 > 0x60 )
       goto LABEL_203;
-    if ( (unsigned int)(Rnd() % 0x64) > 0x3C )
+    if ( (uint32_t)(Rnd() % 0x64) > 0x3C )
     {
       if ( pG->gameDifficulty_847C <= DIFFICULTY_EASY )
       {
-        v30 = v49;
-        if ( v49 < v48
-          && (cItemMgr::num_0(&ItemMgr, 0x2Cu)
-           || cItemMgr::num_0(&ItemMgr, 0x47u)
-           || cItemMgr::num_0(&ItemMgr, 0x2Du)
-           || cItemMgr::num_0(&ItemMgr, 0x94u))
+        v30 = bulletNumTotalRet5;
+        if ( bulletNumTotalRet5 < v48
+          && (cItemMgr::num_0(&ItemMgr, ITEM_SHOTGUN)
+           || cItemMgr::num_0(&ItemMgr, ITEM_ADA_SHOT_GUN)
+           || cItemMgr::num_0(&ItemMgr, ITEM_STRIKER)
+           || cItemMgr::num_0(&ItemMgr, ITEM_RIOT_GUN))
           && (Rnd() & 0xFu) >= 0xC )
         {
           goto LABEL_212;
         }
       }
-      if ( v41 < v47 )
+      if ( bulletNumTotalRet2 < v47 )
       {
         *ret_id = 4;
         if ( HIBYTE(pG->curRoomId_4FAC) >= 2u )
@@ -2825,7 +2835,7 @@ LABEL_230:
     }
     return 0;
   }
-  if ( Rnd() % 0xA < 5 || (v33 = 0x32, v45 >= 0x96) )
+  if ( Rnd() % 0xA < 5 || (v33 = 0x32, bulletNumTotalRet4 >= 0x96) )
     v33 = 0x1E;
   *ret_id = 0x20;
   *ret_num = v33;
@@ -2837,23 +2847,24 @@ LABEL_230:
 // FO: 0x001B7F20 | RVA: 0x001B8B20 | VA: 0x005B8B20 | address: VERIFIED
 // 1.1.0 FO: 0x001B8050 | RVA: 0x001B8C50 | VA: 0x005B8C50 | code: same
 // called by: RandomItemCk, cObjLuisItem::move
+// does: Scores how many healing items the player has. RandomItemCk uses it to decide drops.
 //======================================================================
-uint32_t __cdecl GetRecoveryPoint()
+uint32_t GetRecoveryPoint()
 {
-  int v0; // esi
-  int v1; // esi
-  int v2; // esi
-  int v3; // esi
-  int v4; // esi
-  int v5; // esi
+  int numRet;
+  int v1;
+  int v2;
+  int v3;
+  int v4;
+  int v5;
 
-  v0 = cItemMgr::num_0(&ItemMgr, 6u);
-  v1 = cItemMgr::num_0(&ItemMgr, 5u) + v0;
-  v2 = cItemMgr::num_0(&ItemMgr, 0x12u) + v1;
-  v3 = cItemMgr::num_0(&ItemMgr, 0x13u) + v2;
-  v4 = cItemMgr::num_0(&ItemMgr, 0x15u) + v3;
-  v5 = cItemMgr::num_0(&ItemMgr, 0x14u) + v4;
-  return v5 + 2 * cItemMgr::num_0(&ItemMgr, 0x16u);
+  numRet = cItemMgr::num_0(&ItemMgr, ITEM_HERB_G);
+  v1 = cItemMgr::num_0(&ItemMgr, ITEM_SPRAY) + numRet;
+  v2 = cItemMgr::num_0(&ItemMgr, ITEM_HERB_G_G) + v1;
+  v3 = cItemMgr::num_0(&ItemMgr, ITEM_HERB_G_G_G) + v2;
+  v4 = cItemMgr::num_0(&ItemMgr, ITEM_HERB_G_R_Y) + v3;
+  v5 = cItemMgr::num_0(&ItemMgr, ITEM_HERB_G_R) + v4;
+  return v5 + 2 * cItemMgr::num_0(&ItemMgr, ITEM_HERB_G_Y);
 }
 
 //======================================================================
@@ -2862,28 +2873,28 @@ uint32_t __cdecl GetRecoveryPoint()
 // 1.1.0 FO: 0x001B80F0 | RVA: 0x001B8CF0 | VA: 0x005B8CF0 | code: same
 // called by: cEm10::setLost, em10DmCk, em10DmSetWep02, em10DmSetWep23, em10DmSetWep46_mb, em10LostHead, em10_R1_Bombhold, em10_R1_Die_Bomb (+19 more)
 //======================================================================
-void __cdecl EmReserveDropItem(cEm *pEm)
+void EmReserveDropItem(cEm *pEm)
 {
-  cEm *v1; // esi
-  uint32_t Item_id_3DE; // eax
-  uint16_t v3; // dx
-  uint32_t ret_num; // [esp+4h] [ebp-4h] BYREF
+  cEm *em;
+  uint32_t Item_id;
+  uint16_t ret_num2;
+  uint32_t ret_num;
 
-  v1 = pEm;
-  Item_id_3DE = pEm->Item_id_3DE;
-  if ( (_WORD)Item_id_3DE != 0xFFFF
+  em = pEm;
+  Item_id = pEm->Item_id_3DE;
+  if ( (uint16_t)Item_id != 0xFFFF
     && (pEm->be_flag_4 & 0x10000) == 0
-    && (_WORD)Item_id_3DE
-    && SceAtCheckSystemItemSet(Item_id_3DE, (uint32_t *)&pEm, &ret_num, &vecZero, &vecZero) )
+    && (uint16_t)Item_id
+    && SceAtCheckSystemItemSet(Item_id, (uint32_t *)&pEm, &ret_num, &vecZero, &vecZero) )
   {
-    if ( (cEm *)v1->Item_id_3DE != pEm )
+    if ( (cEm *)em->Item_id_3DE != pEm )
     {
-      v3 = ret_num;
-      v1->Item_id_3DE = (unsigned __int16)pEm;
-      v1->Item_num_3E0 = v3;
+      ret_num2 = ret_num;
+      em->Item_id_3DE = (uint16_t)pEm;
+      em->Item_num_3E0 = ret_num2;
     }
-    SceAtItemFlgOn(v1->Item_flg_3E2, v1->Auto_item_flg_3E4);
-    SceAtReserveItemAt(v1, &v1->pos_94, v1->Item_id_3DE, v1->Item_num_3E0, v1->Item_eff_3D9, 0xFFFFFFFF);
+    SceAtItemFlgOn(em->Item_flg_3E2, em->Auto_item_flg_3E4);
+    SceAtReserveItemAt(em, &em->pos_94, em->Item_id_3DE, em->Item_num_3E0, em->Item_eff_3D9, 0xFFFFFFFF);
   }
 }
 
@@ -2892,124 +2903,125 @@ void __cdecl EmReserveDropItem(cEm *pEm)
 // FO: 0x001B80A0 | RVA: 0x001B8CA0 | VA: 0x005B8CA0 | address: VERIFIED
 // 1.1.0 FO: 0x001B81D0 | RVA: 0x001B8DD0 | VA: 0x005B8DD0 | code: same
 // called by: RandomItemSet, SceAtCheckSystemItemSet
+// does: Decides whether a dead enemy drops a random item, and which one, from the enemy type, difficulty, ammo and healing score.
 //======================================================================
-BOOL __cdecl RandomItemCk(uint8_t em_id, uint32_t *ret_id, uint32_t *ret_num, uint32_t ctrl_flag)
+BOOL RandomItemCk(uint8_t em_id, uint32_t *ret_id, uint32_t *ret_num, uint32_t ctrl_flag)
 {
-  unsigned __int8 v4; // bl
-  uint32_t RecoveryPoint; // eax
-  GLOBAL_WK *v6; // esi
-  GAME_DIFFICULTY gameDifficulty_847C; // al
-  int v8; // ecx
-  int v9; // esi
-  int v10; // esi
-  int v11; // esi
-  uint32_t v12; // esi
-  int v13; // esi
-  BOOL result; // eax
-  int v15; // esi
-  int v16; // esi
-  int v17; // esi
-  unsigned int v18; // edi
-  unsigned __int8 v19; // al
-  unsigned __int8 curRoomId_4FAC_high; // al
-  uint8_t v21; // al
-  uint8_t dynamicDifficultyLevel_4F98; // al
-  int v23; // kr00_4
-  unsigned int v24; // ecx
-  uint32_t v25; // esi
-  uint32_t v26; // eax
-  uint8_t v27; // al
-  bool v28; // cf
-  uint32_t v29; // esi
-  int v30; // esi
-  __int16 v31; // dx
-  uint32_t v32; // eax
-  Flags_SYSTEM_0 Flags_SYSTEM_0_54; // eax
-  int v34; // esi
-  int v35; // esi
-  int v36; // esi
-  uint32_t v37; // esi
-  int v38; // esi
-  int v39; // esi
-  int v40; // esi
-  uint32_t v41; // esi
-  int v42; // esi
-  int v43; // esi
-  int v44; // esi
-  uint32_t v45; // [esp+10h] [ebp-8h]
-  uint32_t BulletPoint; // [esp+14h] [ebp-4h]
+  uint8_t v4;
+  uint32_t RecoveryPoint;
+  GLOBAL_WK *game;
+  GAME_DIFFICULTY gameDifficulty;
+  int v8;
+  int v9;
+  int v10;
+  int v11;
+  uint32_t v12;
+  int v13;
+  BOOL result;
+  int v15;
+  int v16;
+  int v17;
+  uint32_t BulletPoint2;
+  uint8_t v19;
+  uint8_t curRoomId_4FAC_high;
+  uint8_t rndRet;
+  uint8_t dynamicDifficultyLevel;
+  int v23;
+  uint32_t v24;
+  uint32_t v25;
+  uint32_t v26;
+  uint8_t rndRet2;
+  bool flag;
+  uint32_t v29;
+  int v30;
+  int16_t v31;
+  uint32_t v32;
+  Flags_SYSTEM_0 flagsSystem;
+  int v34;
+  int v35;
+  int v36;
+  uint32_t v37;
+  int v38;
+  int v39;
+  int v40;
+  uint32_t v41;
+  int v42;
+  int v43;
+  int v44;
+  uint32_t RecoveryPoint2;
+  uint32_t BulletPoint;
 
   v4 = Rnd() % 0x64;
   BulletPoint = GetBulletPoint();
   RecoveryPoint = GetRecoveryPoint();
-  v6 = pG;
-  v45 = RecoveryPoint;
-  gameDifficulty_847C = pG->gameDifficulty_847C;
-  if ( gameDifficulty_847C == DIFFICULTY_VERYEASY )
+  game = pG;
+  RecoveryPoint2 = RecoveryPoint;
+  gameDifficulty = pG->gameDifficulty_847C;
+  if ( gameDifficulty == DIFFICULTY_VERYEASY )
   {
     BulletPoint >>= 1;
-    v45 >>= 1;
+    RecoveryPoint2 >>= 1;
   }
   v8 = em_id - 0x10;
   switch ( em_id )
   {
-    case 0x10u:
-    case 0x11u:
-    case 0x12u:
-    case 0x13u:
-    case 0x14u:
-    case 0x15u:
-    case 0x16u:
-    case 0x17u:
-    case 0x18u:
-    case 0x19u:
-    case 0x1Au:
-    case 0x1Bu:
-    case 0x1Cu:
-    case 0x1Du:
-    case 0x1Eu:
-    case 0x1Fu:
-    case 0x20u:
-    case 0x22u:
-    case 0x36u:
-    case 0x40u:
-    case 0x41u:
-    case 0x42u:
-    case 0x43u:
-    case 0x44u:
-    case 0x45u:
-    case 0x46u:
-    case 0x47u:
-    case 0x48u:
-    case 0x49u:
-    case 0x4Au:
-    case 0x4Cu:
-    case 0x4Du:
-    case 0x4Fu:
-      if ( gameDifficulty_847C <= DIFFICULTY_EASY
+    case 0x10:
+    case 0x11:
+    case 0x12:
+    case 0x13:
+    case 0x14:
+    case 0x15:
+    case 0x16:
+    case 0x17:
+    case 0x18:
+    case 0x19:
+    case 0x1A:
+    case 0x1B:
+    case 0x1C:
+    case 0x1D:
+    case 0x1E:
+    case 0x1F:
+    case 0x20:
+    case 0x22:
+    case 0x36:
+    case 0x40:
+    case 0x41:
+    case 0x42:
+    case 0x43:
+    case 0x44:
+    case 0x45:
+    case 0x46:
+    case 0x47:
+    case 0x48:
+    case 0x49:
+    case 0x4A:
+    case 0x4C:
+    case 0x4D:
+    case 0x4F:
+      if ( gameDifficulty <= DIFFICULTY_EASY
         || HIBYTE(pG->curRoomId_4FAC) < 2u
         || (LOBYTE(v8) = 0x14, (pG->Flags_SYSTEM_0_54 & SYS_PS2_ADA_GAME) != 0) )
       {
         LOBYTE(v8) = 0x11;
       }
-      if ( v4 >= (unsigned __int8)v8 )
+      if ( v4 >= (uint8_t)v8 )
         goto LABEL_16;
       if ( (pG->Flags_SYSTEM_0_54 & (SYS_OMAKE_ADA_GAME|SYS_OMAKE_ETC_GAME)) != 0 )
         return 0;
       switch ( em_id )
       {
-        case 0x11u:
-        case 0x14u:
-        case 0x19u:
-        case 0x1Au:
-        case 0x1Bu:
-        case 0x1Cu:
-        case 0x1Du:
-        case 0x1Eu:
-        case 0x1Fu:
-        case 0x20u:
-        case 0x22u:
-        case 0x36u:
+        case 0x11:
+        case 0x14:
+        case 0x19:
+        case 0x1A:
+        case 0x1B:
+        case 0x1C:
+        case 0x1D:
+        case 0x1E:
+        case 0x1F:
+        case 0x20:
+        case 0x22:
+        case 0x36:
           v9 = Rnd() % 6;
           v10 = Rnd() % 6 + v9;
           v11 = Rnd() % 6 + v10;
@@ -3029,7 +3041,7 @@ BOOL __cdecl RandomItemCk(uint8_t em_id, uint32_t *ret_id, uint32_t *ret_num, ui
       *ret_id = 0x78;
       *ret_num = v12;
       return 1;
-    case 0x23u:
+    case 0x23:
       v29 = 2 * (5 * (Rnd() % 3) + 0xA);
       if ( (Rnd() & 3) == 0 )
       {
@@ -3042,18 +3054,18 @@ BOOL __cdecl RandomItemCk(uint8_t em_id, uint32_t *ret_id, uint32_t *ret_num, ui
       *ret_id = 0x78;
       *ret_num = v29;
       return 1;
-    case 0x25u:
+    case 0x25:
 LABEL_16:
       if ( (pG->Flags_SYSTEM_0_54 & (SYS_OMAKE_ADA_GAME|SYS_PS2_ADA_GAME)) != 0 )
       {
         if ( v4 < 0x2Fu )
           goto LABEL_29;
-        v18 = BulletPoint;
+        BulletPoint2 = BulletPoint;
       }
       else
       {
-        v18 = BulletPoint;
-        if ( gameDifficulty_847C > DIFFICULTY_EASY )
+        BulletPoint2 = BulletPoint;
+        if ( gameDifficulty > DIFFICULTY_EASY )
         {
           if ( BulletPoint <= 0xAF )
           {
@@ -3077,18 +3089,18 @@ LABEL_16:
       v26 = No_drop_cnt;
       if ( No_drop_cnt >= 3 )
       {
-        v27 = Rnd();
+        rndRet2 = Rnd();
         v8 = 0xA;
-        v6 = pG;
-        if ( v27 % 0xA >= 5 )
+        game = pG;
+        if ( rndRet2 % 0xA >= 5 )
           goto LABEL_29;
         v26 = No_drop_cnt;
       }
-      if ( v18 >= 0x50 )
-        v28 = v26 < 6;
+      if ( BulletPoint2 >= 0x50 )
+        flag = v26 < 6;
       else
-        v28 = v26 < 4;
-      if ( v28 && (ctrl_flag & 1) == 0 )
+        flag = v26 < 4;
+      if ( flag && (ctrl_flag & 1) == 0 )
       {
         No_drop_cnt = v26 + 1;
         return 0;
@@ -3096,39 +3108,39 @@ LABEL_16:
 LABEL_29:
       No_drop_cnt = 0;
 LABEL_30:
-      if ( v6->curPlType_4FC8 == PlayerType_Ashley || BulletPoint >= 0x1E )
+      if ( game->curPlType_4FC8 == PlayerType_Ashley || BulletPoint >= 0x1E )
         goto LABEL_35;
-      v21 = Rnd();
+      rndRet = Rnd();
       v8 = 0xA;
-      if ( v21 % 0xA >= 5 && GetDropBullet(ret_id, ret_num) )
+      if ( rndRet % 0xA >= 5 && GetDropBullet(ret_id, ret_num) )
         return 1;
-      v6 = pG;
+      game = pG;
 LABEL_35:
-      if ( v6->curRoomId_4FAC != 0x11C )
+      if ( game->curRoomId_4FAC != ROOM_R11C )
         goto LABEL_38;
       if ( GetDropBulletR11C(ret_id, ret_num) )
         return 1;
-      v6 = pG;
+      game = pG;
 LABEL_38:
       v23 = v8;
-      dynamicDifficultyLevel_4F98 = v6->dynamicDifficultyLevel_4F98;
+      dynamicDifficultyLevel = game->dynamicDifficultyLevel_4F98;
       v24 = 1;
-      if ( dynamicDifficultyLevel_4F98 < 4u )
+      if ( dynamicDifficultyLevel < 4u )
         v24 = 3;
-      if ( dynamicDifficultyLevel_4F98 < 2u )
+      if ( dynamicDifficultyLevel < 2u )
         v24 = 5;
-      if ( dynamicDifficultyLevel_4F98 > 6u )
+      if ( dynamicDifficultyLevel > 6u )
         v24 = 0;
-      if ( v45 <= v24 )
+      if ( RecoveryPoint2 <= v24 )
       {
-        if ( !v45 )
+        if ( !RecoveryPoint2 )
           ++No_drop_cnt2;
         if ( Rnd() % 0xA >= 8 || No_drop_cnt2 >= 3 )
         {
           if ( pG->playerHpCur_4FB4 > 0x1F4 )
           {
             v25 = 6;
-            if ( cItemMgr::num_0(&ItemMgr, 6u) && Rnd() % 0x64 >= 0x4B )
+            if ( cItemMgr::num_0(&ItemMgr, ITEM_HERB_G) && Rnd() % 0x64 >= 0x4B )
               v25 = 0x19;
           }
           else
@@ -3148,14 +3160,14 @@ LABEL_85:
           }
           return 0;
         }
-        v6 = pG;
+        game = pG;
       }
-      if ( v6->curPlType_4FC8 == PlayerType_Ashley )
+      if ( game->curPlType_4FC8 == PlayerType_Ashley )
         return 0;
       if ( GetDropBullet(ret_id, ret_num) )
         return 1;
-      Flags_SYSTEM_0_54 = pG->Flags_SYSTEM_0_54;
-      if ( (Flags_SYSTEM_0_54 & SYS_OMAKE_ADA_GAME) != 0 || (Flags_SYSTEM_0_54 & SYS_OMAKE_ETC_GAME) != 0 )
+      flagsSystem = pG->Flags_SYSTEM_0_54;
+      if ( (flagsSystem & SYS_OMAKE_ADA_GAME) != 0 || (flagsSystem & SYS_OMAKE_ETC_GAME) != 0 )
         return 0;
       if ( em_id == 0x2D )
       {
@@ -3219,18 +3231,18 @@ LABEL_85:
           case 0x3F:
             switch ( em_id )
             {
-              case 0x11u:
-              case 0x14u:
-              case 0x19u:
-              case 0x1Au:
-              case 0x1Bu:
-              case 0x1Cu:
-              case 0x1Du:
-              case 0x1Eu:
-              case 0x1Fu:
-              case 0x20u:
-              case 0x22u:
-              case 0x36u:
+              case 0x11:
+              case 0x14:
+              case 0x19:
+              case 0x1A:
+              case 0x1B:
+              case 0x1C:
+              case 0x1D:
+              case 0x1E:
+              case 0x1F:
+              case 0x20:
+              case 0x22:
+              case 0x36:
                 v38 = Rnd() % 6;
                 v39 = Rnd() % 6 + v38;
                 v40 = Rnd() % 6 + v39;
@@ -3262,21 +3274,21 @@ LABEL_103:
         }
       }
       return result;
-    case 0x2Du:
+    case 0x2D:
       if ( v4 <= 0x3Cu )
         goto LABEL_30;
       v31 = Rnd() % 0x64;
       v32 = 0xB9;
-      if ( (unsigned __int8)v31 < 0x32u )
+      if ( (uint8_t)v31 < 0x32u )
         v32 = 0xBA;
-      if ( (unsigned __int8)v31 < 0xDu )
+      if ( (uint8_t)v31 < 0xDu )
         v32 = 0xBB;
       *ret_id = v32;
       *ret_num = 1;
       return 1;
-    case 0x3Au:
+    case 0x3A:
       goto LABEL_30;
-    case 0x3Cu:
+    case 0x3C:
       if ( v4 <= 0x28u )
         goto LABEL_30;
       return 0;
@@ -3291,22 +3303,23 @@ LABEL_103:
 // FO: 0x001B8C70 | RVA: 0x001B9870 | VA: 0x005B9870 | address: VERIFIED
 // 1.1.0 FO: 0x001B8DA0 | RVA: 0x001B99A0 | VA: 0x005B99A0 | code: same
 // called by: em10FootSe, em10SetDashMotion, em10SetDmWaterEff, em10SetWalkMotion, em10SetWaterEff, em10_R1_DashCatch, em10_R1_Die_Lost, em10_R1_Dm_Blow (+16 more)
+// does: Tells whether an enemy is standing in water.
 //======================================================================
-BOOL __cdecl CheckInWater(cEm *pEm, uint32_t parts_no)
+BOOL CheckInWater(cEm *pEm, uint32_t parts_no)
 {
-  cEm *v2; // esi
-  BOOL result; // eax
-  float v4; // [esp+4h] [ebp-4h]
+  cEm *em;
+  BOOL result;
+  float v4;
 
-  v2 = pEm;
+  em = pEm;
   result = 0;
   if ( GetWaterHeight(&pEm->pos_94, (float *)&pEm) )
   {
-    if ( *(float *)&pEm >= (double)v2->pos_94.y )
+    if ( *(float *)&pEm >= (double)em->pos_94.y )
     {
       if ( !parts_no )
         return 1;
-      v4 = cModel::getPartsPtr(v2, parts_no)->world_70.y + 300.0;
+      v4 = cModel::getPartsPtr(em, parts_no)->world_70.y + 300.0;
       if ( *(float *)&pEm <= (double)v4 )
         return 1;
     }
@@ -3319,20 +3332,21 @@ BOOL __cdecl CheckInWater(cEm *pEm, uint32_t parts_no)
 // FO: 0x001B8D00 | RVA: 0x001B9900 | VA: 0x005B9900 | address: VERIFIED
 // 1.1.0 FO: 0x001B8E30 | RVA: 0x001B9A30 | VA: 0x005B9A30 | code: same
 // called by: emBoxAtCk, emLineAtCk, emLineAtCk2, emSphereAtCk
+// does: Tells whether a weapon number is a handgun.
 //======================================================================
-BOOL __cdecl HandgunCk(uint16_t wep_no)
+BOOL HandgunCk(uint16_t wep_no)
 {
-  BOOL result; // eax
+  BOOL result;
 
   switch ( wep_no )
   {
-    case 1u:
-    case 2u:
-    case 3u:
-    case 4u:
-    case 0x11u:
-    case 0x26u:
-    case 0x2Bu:
+    case WEP_PUNISHER_FN57:
+    case WEP_HANDGUN:
+    case WEP_RED9:
+    case WEP_BLACKTAIL:
+    case WEP_MATILDA:
+    case 0x26:
+    case 0x2B:
       result = 1;
       break;
     default:
@@ -3347,20 +3361,21 @@ BOOL __cdecl HandgunCk(uint16_t wep_no)
 // FO: 0x001B8D80 | RVA: 0x001B9980 | VA: 0x005B9980 | address: VERIFIED
 // 1.1.0 FO: 0x001B8EB0 | RVA: 0x001B9AB0 | VA: 0x005B9AB0 | code: same
 // called by: em2c_R1_C_Wait, em2c_R1_Dash, em2c_R1_HideAtk, em2c_R1_HideWait, em2c_R1_T_Hide, em2c_R1_T_Wait, em2c_R1_Walk, em2dRouteCk (+22 more)
+// does: Predicts where the player will be after `frame` frames.
 //======================================================================
-void __cdecl GetPlPos(Vec *pPos, float frame, cEm *pEm)
+void GetPlPos(Vec *pPos, float frame, cEm *pEm)
 {
-  cEm *v3; // esi
-  cParts *PartsPtr; // eax
-  Vec b; // [esp+Ch] [ebp-10h] BYREF
+  cEm *em;
+  cParts *PartsPtr;
+  Vec b;
 
-  v3 = pEm;
+  em = pEm;
   if ( !pEm )
-    v3 = pPL;
-  PartsPtr = cModel::getPartsPtr(v3, 0);
+    em = pPL;
+  PartsPtr = cModel::getPartsPtr(em, 0);
   PSVECSubtract(&PartsPtr->world_70, &PartsPtr->world_old2_88, &b);
   PSVECScale(&b, &b, frame);
-  PSVECAdd(&v3->pos_94, &b, pPos);
+  PSVECAdd(&em->pos_94, &b, pPos);
 }
 
 //======================================================================
@@ -3369,7 +3384,7 @@ void __cdecl GetPlPos(Vec *pPos, float frame, cEm *pEm)
 // 1.1.0 FO: 0x001B8F50 | RVA: 0x001B9B50 | VA: 0x005B9B50 | code: same
 // called by: R30fInit, R30f_ride, R334Init_unused, R334_adjustObjPos_42B700, R334_ride_mb, adjust_func
 //======================================================================
-void __cdecl adjust_add_set(Vec add)
+void adjust_add_set(Vec add)
 {
   adjust_add = add;
 }
@@ -3379,35 +3394,36 @@ void __cdecl adjust_add_set(Vec add)
 // FO: 0x001B8E50 | RVA: 0x001B9A50 | VA: 0x005B9A50 | address: VERIFIED
 // 1.1.0 FO: 0x001B8F80 | RVA: 0x001B9B80 | VA: 0x005B9B80 | code: same
 // called by: GetWepTargetList
+// call: YARARE_INFO *__usercall emBoxAtCk@<eax>(cEm *pEm@<ecx>, Vec *pBox, Vec *pPos@<edx>, uint16_t wep_no)
 //======================================================================
-YARARE_INFO *__usercall emBoxAtCk@<eax>(cEm *pEm@<ecx>, Vec *pBox, Vec *pPos@<edx>, uint16_t wep_no)
+YARARE_INFO *emBoxAtCk(cEm *pEm, Vec *pBox, Vec *pPos, uint16_t wep_no)
 {
-  cEm *v4; // edi
-  YARARE_INFO *result; // eax
-  YARARE_INFO *p_yarare_344; // esi
-  uint16_t flag_24; // ax
-  double height_1C; // st7
-  uint16_t v10; // ax
-  int16_t parts_no_26; // ax
-  cParts *PartsPtr; // eax
-  const float *v13; // edi
-  uint32_t v14; // eax
-  float v17; // [esp+18h] [ebp-B8h]
-  float v18; // [esp+1Ch] [ebp-B4h]
-  YARARE_INFO *v19; // [esp+1Ch] [ebp-B4h]
-  float v20; // [esp+20h] [ebp-B0h]
-  float v21; // [esp+20h] [ebp-B0h]
-  float v22; // [esp+20h] [ebp-B0h]
-  Vec dst; // [esp+24h] [ebp-ACh] BYREF
-  Vec b; // [esp+30h] [ebp-A0h] BYREF
-  Vec ab; // [esp+3Ch] [ebp-94h] BYREF
-  Vec src; // [esp+48h] [ebp-88h] BYREF
-  Vec a; // [esp+54h] [ebp-7Ch] BYREF
-  Vec axb; // [esp+60h] [ebp-70h] BYREF
-  float m[3][4]; // [esp+6Ch] [ebp-64h] BYREF
-  float inv[3][4]; // [esp+9Ch] [ebp-34h] BYREF
+  cEm *em;
+  YARARE_INFO *result;
+  YARARE_INFO *p_yarare;
+  uint16_t flag;
+  double height;
+  uint16_t flag2;
+  int16_t parts_no;
+  cParts *PartsPtr;
+  const float *mat;
+  uint32_t mask;
+  float v17;
+  float acosRet;
+  YARARE_INFO *yarareInfo;
+  float pSVECDotProductRet;
+  float pSVECMagRet;
+  float v22;
+  Vec dst;
+  Vec b;
+  Vec ab;
+  Vec src;
+  Vec a;
+  Vec axb;
+  float m[3][4];
+  float inv[3][4];
 
-  v4 = pEm;
+  em = pEm;
   PSVECAdd(pBox + 2, pBox + 3, &ab);
   PSVECAdd(pBox + 6, &ab, &ab);
   PSVECAdd(pBox + 7, &ab, &ab);
@@ -3427,20 +3443,20 @@ YARARE_INFO *__usercall emBoxAtCk@<eax>(cEm *pEm@<ecx>, Vec *pBox, Vec *pPos@<ed
   axb.x = 0.0;
   axb.y = 1.0;
   axb.z = 0.0;
-  v20 = PSVECDotProduct(&axb, &src);
-  if ( v20 >= -1.0 )
+  pSVECDotProductRet = PSVECDotProduct(&axb, &src);
+  if ( pSVECDotProductRet >= -1.0 )
   {
-    if ( v20 > 1.0 )
-      v20 = 1.0;
+    if ( pSVECDotProductRet > 1.0 )
+      pSVECDotProductRet = 1.0;
   }
   else
   {
-    v20 = -1.0;
+    pSVECDotProductRet = -1.0;
   }
-  v18 = acos(v20);
-  if ( v18 > 0.0 )
+  acosRet = acos(pSVECDotProductRet);
+  if ( acosRet > 0.0 )
   {
-    if ( v18 >= 3.141592741012573 )
+    if ( acosRet >= 3.141592741012573 )
     {
       PSMTXRotRad(m, 0x79, 3.1415927);
       PSMTXConcat(inv, m, inv);
@@ -3448,7 +3464,7 @@ YARARE_INFO *__usercall emBoxAtCk@<eax>(cEm *pEm@<ecx>, Vec *pBox, Vec *pPos@<ed
     else
     {
       PSVECCrossProduct(&axb, &src, &axb);
-      PSMTXRotAxisRad(m, &axb, v18);
+      PSMTXRotAxisRad(m, &axb, acosRet);
       PSMTXConcat(m, inv, inv);
     }
   }
@@ -3458,71 +3474,71 @@ YARARE_INFO *__usercall emBoxAtCk@<eax>(cEm *pEm@<ecx>, Vec *pBox, Vec *pPos@<ed
   if ( !PSMTXInverse(m, inv) )
     PSMTXIdentity(inv);
   result = 0;
-  p_yarare_344 = &v4->yarare_344;
+  p_yarare = &em->yarare_344;
   v17 = 1.0e16;
-  v19 = 0;
-  if ( v4 != (cEm *)0xFFFFFCBC )
+  yarareInfo = 0;
+  if ( em != (cEm *)0xFFFFFCBC )
   {
     do
     {
-      flag_24 = p_yarare_344->flag_24;
-      if ( (flag_24 & 1) != 0 && ((flag_24 & 0x10) == 0 || !HandgunCk(wep_no)) )
+      flag = p_yarare->flag_24;
+      if ( (flag & 1) != 0 && ((flag & 0x10) == 0 || !HandgunCk(wep_no)) )
       {
-        b = p_yarare_344->offset_0;
-        a = p_yarare_344->offset_0;
-        height_1C = p_yarare_344->height_1C;
-        v10 = p_yarare_344->flag_24;
-        if ( (v10 & 6) != 0 )
+        b = p_yarare->offset_0;
+        a = p_yarare->offset_0;
+        height = p_yarare->height_1C;
+        flag2 = p_yarare->flag_24;
+        if ( (flag2 & 6) != 0 )
         {
-          if ( (v10 & 2) != 0 )
-            a.x = height_1C + a.x;
+          if ( (flag2 & 2) != 0 )
+            a.x = height + a.x;
           else
-            a.z = height_1C + a.z;
+            a.z = height + a.z;
         }
         else
         {
-          a.y = height_1C + a.y;
+          a.y = height + a.y;
         }
-        parts_no_26 = p_yarare_344->parts_no_26;
-        if ( parts_no_26 )
-          PartsPtr = cModel::getPartsPtr(v4, parts_no_26 - 1);
+        parts_no = p_yarare->parts_no_26;
+        if ( parts_no )
+          PartsPtr = cModel::getPartsPtr(em, parts_no - 1);
         else
-          PartsPtr = (cParts *)v4;
-        v13 = PartsPtr->mat_C[0];
+          PartsPtr = (cParts *)em;
+        mat = PartsPtr->mat_C[0];
         PSMTXMultVec(PartsPtr->mat_C, &a, &a);
-        PSMTXMultVec((const float (*)[4])v13, &b, &b);
+        PSMTXMultVec((const float (*)[4])mat, &b, &b);
         PSVECAdd(&a, &b, &dst);
         PSVECScale(&dst, &dst, 0.5);
         axb.x = 0.0;
         axb.y = 0.0;
-        axb.z = p_yarare_344->radius_18;
-        PSMTXMultVecSR((const float (*)[4])v13, &axb, &axb);
-        v21 = PSVECMag(&axb);
-        if ( AtBoxCapsuleCk3(pBox, &a, &b, v21) )
+        axb.z = p_yarare->radius_18;
+        PSMTXMultVecSR((const float (*)[4])mat, &axb, &axb);
+        pSVECMagRet = PSVECMag(&axb);
+        if ( AtBoxCapsuleCk3(pBox, &a, &b, pSVECMagRet) )
         {
           PSMTXMultVec(inv, &dst, &axb);
           v22 = axb.z * axb.z + axb.x * axb.x;
           if ( v17 >= (double)v22 )
           {
-            v14 = 0;
-            if ( wep_no != 0x10 )
-              v14 = 0x400000;
-            if ( !cSatMgr::hitCheck(&EatMgr, pPos, &dst, 0, 0, (SAT_TYPE)0, v14) )
+            mask = 0;
+            if ( wep_no != WEP_KNIFE )
+              mask = 0x400000;
+            if ( !cSatMgr::hitCheck(&EatMgr, pPos, &dst, 0, 0, (SAT_TYPE)0, mask) )
             {
               PSVECSubtract(&dst, pPos, &axb);
-              v19 = p_yarare_344;
-              p_yarare_344->len_28 = axb.z * axb.z + axb.x * axb.x + axb.y * axb.y;
-              p_yarare_344->c_dis_2C = v22;
+              yarareInfo = p_yarare;
+              p_yarare->len_28 = axb.z * axb.z + axb.x * axb.x + axb.y * axb.y;
+              p_yarare->c_dis_2C = v22;
               v17 = v22;
             }
           }
         }
-        v4 = pEm;
+        em = pEm;
       }
-      p_yarare_344 = p_yarare_344->nextInfo_30;
+      p_yarare = p_yarare->nextInfo_30;
     }
-    while ( p_yarare_344 );
-    return v19;
+    while ( p_yarare );
+    return yarareInfo;
   }
   return result;
 }
@@ -3533,84 +3549,84 @@ YARARE_INFO *__usercall emBoxAtCk@<eax>(cEm *pEm@<ecx>, Vec *pBox, Vec *pPos@<ed
 // 1.1.0 FO: 0x001B9510 | RVA: 0x001BA110 | VA: 0x005BA110 | code: same
 // called by: EmAtkLineHitCk, EmAtkLineHitCkSub, GetWepTargetList2, doorHitCheck, emWepShotHitVaseCk, emWepShotHitWindowCk
 //======================================================================
-YARARE_INFO *__cdecl emLineAtCk(cEm *pEm, Vec *pPos, Vec *pPos2, float hit_len, uint16_t wep_no)
+YARARE_INFO *emLineAtCk(cEm *pEm, Vec *pPos, Vec *pPos2, float hit_len, uint16_t wep_no)
 {
-  cEm *v5; // edi
-  YARARE_INFO *result; // eax
-  YARARE_INFO *p_yarare_344; // esi
-  uint16_t flag_24; // ax
-  int16_t parts_no_26; // ax
-  cParts *PartsPtr; // eax
-  BOOL v11; // eax
-  double height_1C; // st7
-  uint16_t v13; // cx
-  const float *v14; // edi
-  YARARE_INFO *v16; // [esp+24h] [ebp-48h]
-  float v17; // [esp+28h] [ebp-44h]
-  float v18; // [esp+28h] [ebp-44h]
-  Vec ab; // [esp+2Ch] [ebp-40h] BYREF
-  Vec pCross; // [esp+38h] [ebp-34h] BYREF
-  Vec b; // [esp+44h] [ebp-28h] BYREF
-  Vec a; // [esp+50h] [ebp-1Ch] BYREF
-  Vec v; // [esp+5Ch] [ebp-10h] BYREF
+  cEm *em;
+  YARARE_INFO *result;
+  YARARE_INFO *p_yarare;
+  uint16_t flag;
+  int16_t parts_no;
+  cParts *PartsPtr;
+  BOOL v11;
+  double height;
+  uint16_t flag2;
+  const float *mat;
+  YARARE_INFO *yarareInfo;
+  float pSVECMagRet;
+  float v18;
+  Vec ab;
+  Vec pCross;
+  Vec b;
+  Vec a;
+  Vec v;
 
-  v5 = pEm;
+  em = pEm;
   result = 0;
-  p_yarare_344 = &pEm->yarare_344;
-  v16 = 0;
+  p_yarare = &pEm->yarare_344;
+  yarareInfo = 0;
   if ( pEm != (cEm *)0xFFFFFCBC )
   {
     do
     {
-      flag_24 = p_yarare_344->flag_24;
-      if ( (flag_24 & 1) != 0 && ((flag_24 & 0x10) == 0 || !HandgunCk(wep_no)) )
+      flag = p_yarare->flag_24;
+      if ( (flag & 1) != 0 && ((flag & 0x10) == 0 || !HandgunCk(wep_no)) )
       {
-        parts_no_26 = p_yarare_344->parts_no_26;
-        if ( parts_no_26 )
-          PartsPtr = cModel::getPartsPtr(v5, parts_no_26 - 1);
+        parts_no = p_yarare->parts_no_26;
+        if ( parts_no )
+          PartsPtr = cModel::getPartsPtr(em, parts_no - 1);
         else
-          PartsPtr = (cParts *)v5;
-        if ( (p_yarare_344->flag_24 & 8) != 0 )
+          PartsPtr = (cParts *)em;
+        if ( (p_yarare->flag_24 & 8) != 0 )
         {
           v11 = emLineCubeCrossCk(
                   pPos,
                   pPos2,
                   PartsPtr->mat_C,
-                  &p_yarare_344->offset_0,
+                  &p_yarare->offset_0,
                   &pCross,
-                  p_yarare_344->radius_18,
-                  p_yarare_344->height_1C,
-                  p_yarare_344->extent_20);
+                  p_yarare->radius_18,
+                  p_yarare->height_1C,
+                  p_yarare->extent_20);
         }
         else
         {
-          b = p_yarare_344->offset_0;
-          a = p_yarare_344->offset_0;
-          height_1C = p_yarare_344->height_1C;
-          v13 = p_yarare_344->flag_24;
-          if ( (v13 & 6) != 0 )
+          b = p_yarare->offset_0;
+          a = p_yarare->offset_0;
+          height = p_yarare->height_1C;
+          flag2 = p_yarare->flag_24;
+          if ( (flag2 & 6) != 0 )
           {
-            if ( (v13 & 2) != 0 )
-              a.x = height_1C + a.x;
+            if ( (flag2 & 2) != 0 )
+              a.x = height + a.x;
             else
-              a.z = height_1C + a.z;
+              a.z = height + a.z;
           }
           else
           {
-            a.y = height_1C + a.y;
+            a.y = height + a.y;
           }
-          v14 = PartsPtr->mat_C[0];
+          mat = PartsPtr->mat_C[0];
           PSMTXMultVec(PartsPtr->mat_C, &a, &a);
-          PSMTXMultVec((const float (*)[4])v14, &b, &b);
+          PSMTXMultVec((const float (*)[4])mat, &b, &b);
           PSVECAdd(&a, &b, &ab);
           PSVECScale(&ab, &ab, 0.5);
           v.x = 0.0;
           v.y = 0.0;
-          v.z = p_yarare_344->radius_18;
-          PSMTXMultVecSR((const float (*)[4])v14, &v, &v);
-          v17 = PSVECMag(&v);
-          v11 = emLineCapsuleCrossCk(pPos, pPos2, &a, &b, &pCross, v17);
-          v5 = pEm;
+          v.z = p_yarare->radius_18;
+          PSMTXMultVecSR((const float (*)[4])mat, &v, &v);
+          pSVECMagRet = PSVECMag(&v);
+          v11 = emLineCapsuleCrossCk(pPos, pPos2, &a, &b, &pCross, pSVECMagRet);
+          em = pEm;
         }
         if ( v11 )
         {
@@ -3619,18 +3635,18 @@ YARARE_INFO *__cdecl emLineAtCk(cEm *pEm, Vec *pPos, Vec *pPos2, float hit_len, 
           if ( hit_len >= (double)v18 )
           {
             PSVECSubtract(&pCross, pPos, &v);
-            v16 = p_yarare_344;
-            p_yarare_344->len_28 = v.y * v.y + v.x * v.x + v.z * v.z;
-            p_yarare_344->c_dis_2C = v18;
-            p_yarare_344->cross_C = pCross;
+            yarareInfo = p_yarare;
+            p_yarare->len_28 = v.y * v.y + v.x * v.x + v.z * v.z;
+            p_yarare->c_dis_2C = v18;
+            p_yarare->cross_C = pCross;
             hit_len = v18;
           }
         }
       }
-      p_yarare_344 = p_yarare_344->nextInfo_30;
+      p_yarare = p_yarare->nextInfo_30;
     }
-    while ( p_yarare_344 );
-    return v16;
+    while ( p_yarare );
+    return yarareInfo;
   }
   return result;
 }
@@ -3641,107 +3657,107 @@ YARARE_INFO *__cdecl emLineAtCk(cEm *pEm, Vec *pPos, Vec *pPos2, float hit_len, 
 // 1.1.0 FO: 0x001B97E0 | RVA: 0x001BA3E0 | VA: 0x005BA3E0 | code: same
 // called by: GetWepTargetPos, cObjLaser::setBulletSub, lockOn_searchTarget_maybe_284B30
 //======================================================================
-YARARE_INFO *__cdecl emLineAtCk2(cEm *pEm, Vec *pPos, Vec *pPos2, float hit_len, Vec *pCross, uint16_t wep_no)
+YARARE_INFO *emLineAtCk2(cEm *pEm, Vec *pPos, Vec *pPos2, float hit_len, Vec *pCross, uint16_t wep_no)
 {
-  cEm *v6; // edi
-  YARARE_INFO *result; // eax
-  YARARE_INFO *p_yarare_344; // esi
-  uint16_t flag_24; // ax
-  int16_t parts_no_26; // ax
-  cParts *PartsPtr; // eax
-  BOOL v12; // eax
-  double height_1C; // st7
-  uint16_t v14; // cx
-  const float *v15; // edi
-  float y; // edx
-  float z; // ecx
-  YARARE_INFO *v19; // [esp+28h] [ebp-48h]
-  float v20; // [esp+2Ch] [ebp-44h]
-  float v21; // [esp+2Ch] [ebp-44h]
-  Vec ab; // [esp+30h] [ebp-40h] BYREF
-  Vec v23; // [esp+3Ch] [ebp-34h] BYREF
-  Vec b; // [esp+48h] [ebp-28h] BYREF
-  Vec v; // [esp+54h] [ebp-1Ch] BYREF
-  Vec a; // [esp+60h] [ebp-10h] BYREF
+  cEm *em;
+  YARARE_INFO *result;
+  YARARE_INFO *p_yarare;
+  uint16_t flag;
+  int16_t parts_no;
+  cParts *PartsPtr;
+  BOOL v12;
+  double height;
+  uint16_t flag2;
+  const float *mat;
+  float y;
+  float z;
+  YARARE_INFO *yarareInfo;
+  float pSVECMagRet;
+  float v21;
+  Vec ab;
+  Vec vec2;
+  Vec b;
+  Vec v;
+  Vec a;
 
-  v6 = pEm;
+  em = pEm;
   result = 0;
-  p_yarare_344 = &pEm->yarare_344;
-  v19 = 0;
+  p_yarare = &pEm->yarare_344;
+  yarareInfo = 0;
   if ( pEm != (cEm *)0xFFFFFCBC )
   {
     do
     {
-      flag_24 = p_yarare_344->flag_24;
-      if ( (flag_24 & 1) != 0 && ((flag_24 & 0x10) == 0 || !HandgunCk(wep_no)) )
+      flag = p_yarare->flag_24;
+      if ( (flag & 1) != 0 && ((flag & 0x10) == 0 || !HandgunCk(wep_no)) )
       {
-        parts_no_26 = p_yarare_344->parts_no_26;
-        if ( parts_no_26 )
-          PartsPtr = cModel::getPartsPtr(v6, parts_no_26 - 1);
+        parts_no = p_yarare->parts_no_26;
+        if ( parts_no )
+          PartsPtr = cModel::getPartsPtr(em, parts_no - 1);
         else
-          PartsPtr = (cParts *)v6;
-        if ( (p_yarare_344->flag_24 & 8) != 0 )
+          PartsPtr = (cParts *)em;
+        if ( (p_yarare->flag_24 & 8) != 0 )
         {
           v12 = emLineCubeCrossCk(
                   pPos,
                   pPos2,
                   PartsPtr->mat_C,
-                  &p_yarare_344->offset_0,
-                  &v23,
-                  p_yarare_344->radius_18,
-                  p_yarare_344->height_1C,
-                  p_yarare_344->extent_20);
+                  &p_yarare->offset_0,
+                  &vec2,
+                  p_yarare->radius_18,
+                  p_yarare->height_1C,
+                  p_yarare->extent_20);
         }
         else
         {
-          b = p_yarare_344->offset_0;
-          a = p_yarare_344->offset_0;
-          height_1C = p_yarare_344->height_1C;
-          v14 = p_yarare_344->flag_24;
-          if ( (v14 & 6) != 0 )
+          b = p_yarare->offset_0;
+          a = p_yarare->offset_0;
+          height = p_yarare->height_1C;
+          flag2 = p_yarare->flag_24;
+          if ( (flag2 & 6) != 0 )
           {
-            if ( (v14 & 2) != 0 )
-              a.x = height_1C + a.x;
+            if ( (flag2 & 2) != 0 )
+              a.x = height + a.x;
             else
-              a.z = height_1C + a.z;
+              a.z = height + a.z;
           }
           else
           {
-            a.y = height_1C + a.y;
+            a.y = height + a.y;
           }
-          v15 = PartsPtr->mat_C[0];
+          mat = PartsPtr->mat_C[0];
           PSMTXMultVec(PartsPtr->mat_C, &a, &a);
-          PSMTXMultVec((const float (*)[4])v15, &b, &b);
+          PSMTXMultVec((const float (*)[4])mat, &b, &b);
           PSVECAdd(&a, &b, &ab);
           PSVECScale(&ab, &ab, 0.5);
           v.x = 0.0;
           v.y = 0.0;
-          v.z = p_yarare_344->radius_18;
-          PSMTXMultVecSR((const float (*)[4])v15, &v, &v);
-          v20 = PSVECMag(&v);
-          v12 = emLineCapsuleCrossCk(pPos, pPos2, &a, &b, &v23, v20);
-          v6 = pEm;
+          v.z = p_yarare->radius_18;
+          PSMTXMultVecSR((const float (*)[4])mat, &v, &v);
+          pSVECMagRet = PSVECMag(&v);
+          v12 = emLineCapsuleCrossCk(pPos, pPos2, &a, &b, &vec2, pSVECMagRet);
+          em = pEm;
         }
         if ( v12 )
         {
-          PSVECSubtract(pPos, &v23, &v);
+          PSVECSubtract(pPos, &vec2, &v);
           v21 = v.z * v.z + v.x * v.x;
           if ( hit_len >= (double)v21 )
           {
             hit_len = v.z * v.z + v.x * v.x;
-            y = v23.y;
-            pCross->x = v23.x;
-            z = v23.z;
+            y = vec2.y;
+            pCross->x = vec2.x;
+            z = vec2.z;
             pCross->y = y;
             pCross->z = z;
-            v19 = p_yarare_344;
+            yarareInfo = p_yarare;
           }
         }
       }
-      p_yarare_344 = p_yarare_344->nextInfo_30;
+      p_yarare = p_yarare->nextInfo_30;
     }
-    while ( p_yarare_344 );
-    return v19;
+    while ( p_yarare );
+    return yarareInfo;
   }
   return result;
 }
@@ -3752,27 +3768,27 @@ YARARE_INFO *__cdecl emLineAtCk2(cEm *pEm, Vec *pPos, Vec *pPos2, float hit_len,
 // 1.1.0 FO: 0x001B9A70 | RVA: 0x001BA670 | VA: 0x005BA670 | code: same
 // called by: nobody found
 //======================================================================
-BOOL __cdecl emLineCapsuleCk(Vec *pPos, Vec *pPos2, Vec *pPosTop, Vec *pPosBot, float r)
+BOOL emLineCapsuleCk(Vec *pPos, Vec *pPos2, Vec *pPosTop, Vec *pPosBot, float r)
 {
-  double v6; // st7
-  unsigned int v7; // esi
-  float y; // eax
-  float z; // ecx
-  unsigned int v10; // esi
-  float v11; // [esp+1Ch] [ebp-20h]
-  float scale; // [esp+1Ch] [ebp-20h]
-  Vec a; // [esp+20h] [ebp-1Ch] BYREF
-  Vec b; // [esp+2Ch] [ebp-10h] BYREF
+  double v6;
+  uint32_t v7;
+  float y;
+  float z;
+  uint32_t v10;
+  float rootSumSquare3Ret;
+  float scale;
+  Vec a;
+  Vec b;
 
   if ( emLineSphereCk(pPos, pPos2, pPosTop, r) || emLineSphereCk(pPos, pPos2, pPosBot, r) )
     return 1;
   PSVECSubtract(pPosTop, pPosBot, &b);
-  v11 = RootSumSquare3(&b);
+  rootSumSquare3Ret = RootSumSquare3(&b);
   v6 = r + r;
-  if ( v11 < v6 )
+  if ( rootSumSquare3Ret < v6 )
     return 0;
-  v7 = (__int64)(v11 / v6) + 1;
-  scale = v11 / (double)v7;
+  v7 = (int64_t)(rootSumSquare3Ret / v6) + 1;
+  scale = rootSumSquare3Ret / (double)v7;
   if ( 0.0 == b.x && 0.0 == b.y && 0.0 == b.z )
   {
     b.z = 0.0;
@@ -3811,66 +3827,67 @@ BOOL __cdecl emLineCapsuleCk(Vec *pPos, Vec *pPos2, Vec *pPosTop, Vec *pPosBot, 
 // FO: 0x001B9B50 | RVA: 0x001BA750 | VA: 0x005BA750 | address: VERIFIED
 // 1.1.0 FO: 0x001B9C80 | RVA: 0x001BA880 | VA: 0x005BA880 | code: same
 // called by: EmAtkHitCk2, EmAtkHitSubCk2, GetWepTargetListBomb
+// call: YARARE_INFO *__usercall emSphereAtCk@<eax>( cEm *pEm@<edx>, Vec *pPos, const Vec *pPosOld@<ecx>, float radius, float height, uint16_t wep_no)
 //======================================================================
-YARARE_INFO *__usercall emSphereAtCk@<eax>(
-        cEm *pEm@<edx>,
+YARARE_INFO *emSphereAtCk(
+        cEm *pEm,
         Vec *pPos,
-        const Vec *pPosOld@<ecx>,
+        const Vec *pPosOld,
         float radius,
         float height,
         uint16_t wep_no)
 {
-  double v6; // st7
-  cEm *v7; // edi
-  double v8; // st6
-  double v9; // st5
-  double v10; // st6
-  YARARE_INFO *result; // eax
-  YARARE_INFO *p_yarare_344; // esi
-  uint16_t flag_24; // ax
-  double height_1C; // st7
-  uint16_t v15; // ax
-  int16_t parts_no_26; // ax
-  cParts *v17; // eax
-  const float *v18; // edi
-  double v19; // st7
-  int v20; // eax
-  double y; // st6
-  double v22; // st7
-  bool v23; // c0
-  bool v24; // c3
-  double v25; // st7
-  double v26; // st4
-  double v27; // st6
-  double v28; // st4
-  double v29; // st5
-  double v30; // st6
-  float v32; // [esp+20h] [ebp-B4h]
-  YARARE_INFO *v33; // [esp+24h] [ebp-B0h]
-  float v34; // [esp+28h] [ebp-ACh]
-  float len_28; // [esp+2Ch] [ebp-A8h]
-  float v36; // [esp+30h] [ebp-A4h]
-  float v37; // [esp+30h] [ebp-A4h]
-  float v38; // [esp+30h] [ebp-A4h]
-  float v39; // [esp+30h] [ebp-A4h]
-  float v40; // [esp+30h] [ebp-A4h]
-  float v41; // [esp+30h] [ebp-A4h]
-  Vec b; // [esp+34h] [ebp-A0h] BYREF
-  Vec ab; // [esp+40h] [ebp-94h] BYREF
-  Vec src; // [esp+4Ch] [ebp-88h] BYREF
-  Vec a; // [esp+58h] [ebp-7Ch] BYREF
-  Vec v; // [esp+64h] [ebp-70h] BYREF
-  Vec dst; // [esp+70h] [ebp-64h] BYREF
-  Vec v48; // [esp+7Ch] [ebp-58h] BYREF
-  Vec v49; // [esp+88h] [ebp-4Ch] BYREF
-  Vec v50; // [esp+94h] [ebp-40h] BYREF
-  Vec v51; // [esp+A0h] [ebp-34h] BYREF
-  Vec v52; // [esp+ACh] [ebp-28h] BYREF
-  Vec v53; // [esp+B8h] [ebp-1Ch] BYREF
-  Vec v54; // [esp+C4h] [ebp-10h] BYREF
+  double v6;
+  cEm *em;
+  double v8;
+  double v9;
+  double v10;
+  YARARE_INFO *result;
+  YARARE_INFO *p_yarare;
+  uint16_t flag;
+  double height2;
+  uint16_t flag2;
+  int16_t parts_no;
+  cParts *part;
+  const float *mat;
+  double v19;
+  int v20;
+  double y;
+  double radius2;
+  bool flag3;
+  bool flag4;
+  double v25;
+  double v26;
+  double v27;
+  double v28;
+  double v29;
+  double v30;
+  float v32;
+  YARARE_INFO *yarareInfo;
+  float v34;
+  float len;
+  float radius3;
+  float extent;
+  float pSVECMagRet;
+  float v39;
+  float pSVECDotProductRet;
+  float v41;
+  Vec b;
+  Vec ab;
+  Vec src;
+  Vec a;
+  Vec v;
+  Vec dst;
+  Vec vec2;
+  Vec vec3;
+  Vec vec4;
+  Vec vec5;
+  Vec vec6;
+  Vec vec7;
+  Vec vec8;
 
   v6 = pPos->y - pPosOld->y;
-  v7 = pEm;
+  em = pEm;
   v8 = pPos->x - pPosOld->x;
   v9 = v8 * v8;
   v10 = pPos->z - pPosOld->z;
@@ -3894,86 +3911,86 @@ YARARE_INFO *__usercall emSphereAtCk@<eax>(
     }
   }
   result = 0;
-  len_28 = 1.0e16;
-  p_yarare_344 = &v7->yarare_344;
-  v33 = 0;
+  len = 1.0e16;
+  p_yarare = &em->yarare_344;
+  yarareInfo = 0;
   v32 = -3.1415927;
-  if ( v7 != (cEm *)0xFFFFFCBC )
+  if ( em != (cEm *)0xFFFFFCBC )
   {
     while ( 1 )
     {
-      flag_24 = p_yarare_344->flag_24;
-      if ( (flag_24 & 1) != 0 && ((flag_24 & 0x10) == 0 || !HandgunCk(wep_no)) )
+      flag = p_yarare->flag_24;
+      if ( (flag & 1) != 0 && ((flag & 0x10) == 0 || !HandgunCk(wep_no)) )
       {
-        b = p_yarare_344->offset_0;
-        a = p_yarare_344->offset_0;
-        height_1C = p_yarare_344->height_1C;
-        v15 = p_yarare_344->flag_24;
-        if ( (v15 & 6) != 0 )
+        b = p_yarare->offset_0;
+        a = p_yarare->offset_0;
+        height2 = p_yarare->height_1C;
+        flag2 = p_yarare->flag_24;
+        if ( (flag2 & 6) != 0 )
         {
-          if ( (v15 & 2) != 0 )
-            a.x = height_1C + a.x;
+          if ( (flag2 & 2) != 0 )
+            a.x = height2 + a.x;
           else
-            a.z = height_1C + a.z;
+            a.z = height2 + a.z;
         }
         else
         {
-          a.y = height_1C + a.y;
+          a.y = height2 + a.y;
         }
-        parts_no_26 = p_yarare_344->parts_no_26;
-        v17 = parts_no_26 ? cModel::getPartsPtr(v7, parts_no_26 - 1) : (cParts *)v7;
-        v18 = v17->mat_C[0];
-        PSMTXMultVec(v17->mat_C, &a, &a);
-        PSMTXMultVec((const float (*)[4])v18, &b, &b);
+        parts_no = p_yarare->parts_no_26;
+        part = parts_no ? cModel::getPartsPtr(em, parts_no - 1) : (cParts *)em;
+        mat = part->mat_C[0];
+        PSMTXMultVec(part->mat_C, &a, &a);
+        PSMTXMultVec((const float (*)[4])mat, &b, &b);
         PSVECAdd(&a, &b, &ab);
         PSVECScale(&ab, &ab, 0.5);
-        if ( (p_yarare_344->flag_24 & 8) != 0 )
+        if ( (p_yarare->flag_24 & 8) != 0 )
         {
-          v36 = -p_yarare_344->radius_18;
-          v19 = v36;
-          dst.x = v36;
+          radius3 = -p_yarare->radius_18;
+          v19 = radius3;
+          dst.x = radius3;
           dst.y = 0.0;
-          v37 = -p_yarare_344->extent_20;
-          dst.z = v37;
-          v48.x = p_yarare_344->radius_18;
-          v48.y = 0.0;
-          v49.y = 0.0;
-          v48.z = v37;
-          v49.x = v19;
-          v49.z = p_yarare_344->extent_20;
-          v50.x = p_yarare_344->radius_18;
-          v50.y = 0.0;
-          v50.z = p_yarare_344->extent_20;
-          v51.x = v49.x;
-          v51.y = p_yarare_344->height_1C;
-          v51.z = v37;
-          v52.x = p_yarare_344->radius_18;
-          v52.y = p_yarare_344->height_1C;
-          v52.z = v37;
-          v53.x = v19;
-          v53.y = p_yarare_344->height_1C;
-          v53.z = p_yarare_344->extent_20;
-          v54.x = p_yarare_344->radius_18;
-          v54.y = p_yarare_344->height_1C;
-          v54.z = p_yarare_344->extent_20;
-          PSMTXMultVec((const float (*)[4])v18, &dst, &dst);
-          PSMTXMultVec((const float (*)[4])v18, &v48, &v48);
-          PSMTXMultVec((const float (*)[4])v18, &v49, &v49);
-          PSMTXMultVec((const float (*)[4])v18, &v50, &v50);
-          PSMTXMultVec((const float (*)[4])v18, &v51, &v51);
-          PSMTXMultVec((const float (*)[4])v18, &v52, &v52);
-          PSMTXMultVec((const float (*)[4])v18, &v53, &v53);
-          PSMTXMultVec((const float (*)[4])v18, &v54, &v54);
+          extent = -p_yarare->extent_20;
+          dst.z = extent;
+          vec2.x = p_yarare->radius_18;
+          vec2.y = 0.0;
+          vec3.y = 0.0;
+          vec2.z = extent;
+          vec3.x = v19;
+          vec3.z = p_yarare->extent_20;
+          vec4.x = p_yarare->radius_18;
+          vec4.y = 0.0;
+          vec4.z = p_yarare->extent_20;
+          vec5.x = vec3.x;
+          vec5.y = p_yarare->height_1C;
+          vec5.z = extent;
+          vec6.x = p_yarare->radius_18;
+          vec6.y = p_yarare->height_1C;
+          vec6.z = extent;
+          vec7.x = v19;
+          vec7.y = p_yarare->height_1C;
+          vec7.z = p_yarare->extent_20;
+          vec8.x = p_yarare->radius_18;
+          vec8.y = p_yarare->height_1C;
+          vec8.z = p_yarare->extent_20;
+          PSMTXMultVec((const float (*)[4])mat, &dst, &dst);
+          PSMTXMultVec((const float (*)[4])mat, &vec2, &vec2);
+          PSMTXMultVec((const float (*)[4])mat, &vec3, &vec3);
+          PSMTXMultVec((const float (*)[4])mat, &vec4, &vec4);
+          PSMTXMultVec((const float (*)[4])mat, &vec5, &vec5);
+          PSMTXMultVec((const float (*)[4])mat, &vec6, &vec6);
+          PSMTXMultVec((const float (*)[4])mat, &vec7, &vec7);
+          PSMTXMultVec((const float (*)[4])mat, &vec8, &vec8);
           v20 = At_box_sphere_ck(&dst, pPos, radius);
         }
         else
         {
           v.x = 0.0;
           v.y = 0.0;
-          v.z = p_yarare_344->radius_18;
-          PSMTXMultVecSR((const float (*)[4])v18, &v, &v);
-          v38 = PSVECMag(&v);
-          v20 = AtSphereCapsuleCk(&pPos->x, radius, &a, &b, v38);
+          v.z = p_yarare->radius_18;
+          PSMTXMultVecSR((const float (*)[4])mat, &v, &v);
+          pSVECMagRet = PSVECMag(&v);
+          v20 = AtSphereCapsuleCk(&pPos->x, radius, &a, &b, pSVECMagRet);
         }
         if ( v20 )
         {
@@ -3989,14 +4006,14 @@ YARARE_INFO *__usercall emSphereAtCk@<eax>(
               v39 = v.y;
             else
               v39 = -y;
-            v22 = height + p_yarare_344->radius_18;
-            v23 = v39 < v22;
-            v24 = v39 == v22;
+            radius2 = height + p_yarare->radius_18;
+            flag3 = v39 < radius2;
+            flag4 = v39 == radius2;
             v25 = 0.0;
-            if ( !v23 && !v24 )
+            if ( !flag3 && !flag4 )
               goto LABEL_31;
           }
-          p_yarare_344->len_28 = y * y + v.x * v.x + v.z * v.z;
+          p_yarare->len_28 = y * y + v.x * v.x + v.z * v.z;
           if ( v25 >= v34 )
           {
             v26 = pPos->x - ab.x;
@@ -4005,11 +4022,11 @@ YARARE_INFO *__usercall emSphereAtCk@<eax>(
             v29 = v27;
             v30 = pPos->z - ab.z;
             v41 = v28 * v28 + v29 + v30 * v30;
-            p_yarare_344->len_28 = v41;
-            if ( len_28 > (double)v41 )
+            p_yarare->len_28 = v41;
+            if ( len > (double)v41 )
             {
-              len_28 = v28 * v28 + v29 + v30 * v30;
-              v33 = p_yarare_344;
+              len = v28 * v28 + v29 + v30 * v30;
+              yarareInfo = p_yarare;
             }
           }
           else
@@ -4024,21 +4041,21 @@ YARARE_INFO *__usercall emSphereAtCk@<eax>(
             {
               PSVECNormalize(&v, &v);
             }
-            v40 = PSVECDotProduct(&src, &v);
-            if ( v32 <= (double)v40 || v40 >= 0.60000002 && len_28 > (double)p_yarare_344->len_28 )
+            pSVECDotProductRet = PSVECDotProduct(&src, &v);
+            if ( v32 <= (double)pSVECDotProductRet || pSVECDotProductRet >= 0.60000002 && len > (double)p_yarare->len_28 )
             {
-              v32 = v40;
-              v33 = p_yarare_344;
-              len_28 = p_yarare_344->len_28;
+              v32 = pSVECDotProductRet;
+              yarareInfo = p_yarare;
+              len = p_yarare->len_28;
             }
           }
         }
       }
 LABEL_31:
-      p_yarare_344 = p_yarare_344->nextInfo_30;
-      if ( !p_yarare_344 )
-        return v33;
-      v7 = pEm;
+      p_yarare = p_yarare->nextInfo_30;
+      if ( !p_yarare )
+        return yarareInfo;
+      em = pEm;
     }
   }
   return result;
@@ -4049,56 +4066,57 @@ LABEL_31:
 // FO: 0x001BA1D0 | RVA: 0x001BADD0 | VA: 0x005BADD0 | address: VERIFIED
 // 1.1.0 FO: 0x001BA300 | RVA: 0x001BAF00 | VA: 0x005BAF00 | code: same
 // called by: PlWepHitCheck, obj08ToEmHitCk
+// does: Builds the list of enemies inside a shot's box, sorted for hit processing.
 //======================================================================
-uint32_t __cdecl GetWepTargetList(Vec *pBox, Vec *pPos, TARGET_WK *pTbl, uint32_t num, uint16_t wep_no)
+uint32_t GetWepTargetList(Vec *pBox, Vec *pPos, TARGET_WK *pTbl, uint32_t num, uint16_t wep_no)
 {
-  uint32_t v5; // esi
-  uint32_t v6; // ecx
-  cEm *v7; // ebx
-  UNIT_BE_FLAG be_flag_4; // eax
-  char id_100; // al
-  YARARE_INFO *v10; // edx
-  uint32_t v11; // ecx
-  int v12; // esi
-  char *v13; // ecx
-  int v14; // ebx
-  YARARE_INFO **p_yarare_4; // edx
-  double c_dis_2C; // st6
-  bool v17; // c0
-  bool v18; // c3
-  double v19; // st6
-  bool v20; // c0
-  bool v21; // c3
-  double v22; // st6
-  bool v23; // c0
-  bool v24; // c3
-  double v25; // st6
-  bool v26; // c0
-  bool v27; // c3
-  YARARE_INFO **v28; // edx
-  YARARE_INFO *v29; // ebx
-  double v30; // st6
-  bool v31; // c0
-  bool v32; // c3
-  YARARE_INFO *yarare_4; // ecx
-  char v34; // fps^1
-  double v35; // st6
-  bool v36; // c0
-  char v37; // c2
-  bool v38; // c3
-  char v39; // ah
-  double v40; // st6
-  bool v41; // c0
-  bool v42; // c3
-  double v43; // st7
-  double v44; // st6
-  uint32_t v46; // [esp+4h] [ebp-28h]
-  YARARE_INFO *v47; // [esp+8h] [ebp-24h]
-  uint32_t v48; // [esp+1Ch] [ebp-10h]
-  cEm *v49; // [esp+20h] [ebp-Ch]
-  uint32_t v50; // [esp+24h] [ebp-8h]
-  int v51; // [esp+24h] [ebp-8h]
-  float len_28; // [esp+28h] [ebp-4h]
+  uint32_t v5;
+  uint32_t v6;
+  cEm *em;
+  UNIT_BE_FLAG be_flag;
+  char id2;
+  YARARE_INFO *yarareInfo;
+  uint32_t v11;
+  int v12;
+  char *v13;
+  int v14;
+  YARARE_INFO **p_yarare;
+  double c_dis;
+  bool flag;
+  bool flag2;
+  double v19;
+  bool flag3;
+  bool flag4;
+  double v22;
+  bool flag5;
+  bool flag6;
+  double v25;
+  bool flag7;
+  bool flag8;
+  YARARE_INFO **p_yarare2;
+  YARARE_INFO *yarareInfo2;
+  double v30;
+  bool flag9;
+  bool flag10;
+  YARARE_INFO *yarare;
+  char v34;
+  double c_dis2;
+  bool flag11;
+  char v37;
+  bool flag12;
+  char v39;
+  double c_dis3;
+  bool flag13;
+  bool flag14;
+  double v43;
+  double v44;
+  uint32_t v46;
+  YARARE_INFO *yarareInfo3;
+  uint32_t v48;
+  cEm *pEm;
+  uint32_t v50;
+  int v51;
+  float len;
 
   v5 = 0;
   v6 = 0;
@@ -4108,38 +4126,38 @@ uint32_t __cdecl GetWepTargetList(Vec *pBox, Vec *pPos, TARGET_WK *pTbl, uint32_
     return v5;
   do
   {
-    v49 = (cEm *)((char *)EmMgr.m_Array_4 + v6 * EmMgr.m_blockSize_C);
-    v7 = v49;
-    be_flag_4 = v49->be_flag_4;
-    if ( (be_flag_4 & 1) == 0 )
+    pEm = (cEm *)((char *)EmMgr.m_Array_4 + v6 * EmMgr.m_blockSize_C);
+    em = pEm;
+    be_flag = pEm->be_flag_4;
+    if ( (be_flag & 1) == 0 )
       goto LABEL_67;
-    if ( (be_flag_4 & 0x20) == 0 )
+    if ( (be_flag & 0x20) == 0 )
       goto LABEL_67;
-    id_100 = v49->id_100;
-    if ( (unsigned __int8)id_100 < 0x10u && id_100 != 3 && id_100 != 4 )
+    id2 = pEm->id_100;
+    if ( (uint8_t)id2 < 0x10u && id2 != 3 && id2 != 4 )
       goto LABEL_67;
-    if ( v49->hp_324 <= 0
-      || v49->m_DmgInfo_328.m_Flag_4
-      || v49->m_DmgInfo_328.m_Timer_5
-      || wep_no == 0xE && id_100 == 0x5F )
+    if ( pEm->hp_324 <= 0
+      || pEm->m_DmgInfo_328.m_Flag_4
+      || pEm->m_DmgInfo_328.m_Timer_5
+      || wep_no == WEP_MINE_THROWER && id2 == 0x5F )
     {
       goto LABEL_67;
     }
-    v10 = emBoxAtCk(v49, pBox, pPos, wep_no);
-    v47 = v10;
-    if ( !v10 )
+    yarareInfo = emBoxAtCk(pEm, pBox, pPos, wep_no);
+    yarareInfo3 = yarareInfo;
+    if ( !yarareInfo )
       goto LABEL_67;
-    v10->flag_24 &= ~0x4000u;
+    yarareInfo->flag_24 &= ~0x4000u;
     if ( v5 < num )
     {
-      pTbl[v5].yarare_4 = v10;
-      pTbl[v5++].em_0 = v49;
+      pTbl[v5].yarare_4 = yarareInfo;
+      pTbl[v5++].em_0 = pEm;
       v48 = v5;
       goto LABEL_67;
     }
     v11 = 1;
     v12 = 0;
-    len_28 = pTbl->yarare_4->len_28;
+    len = pTbl->yarare_4->len_28;
     v50 = 1;
     if ( num <= 1 )
       goto LABEL_59;
@@ -4147,90 +4165,90 @@ uint32_t __cdecl GetWepTargetList(Vec *pBox, Vec *pPos, TARGET_WK *pTbl, uint32_
     {
       v13 = 0;
       v14 = 3;
-      p_yarare_4 = &pTbl[2].yarare_4;
+      p_yarare = &pTbl[2].yarare_4;
       while ( 1 )
       {
-        c_dis_2C = (*(YARARE_INFO **)((char *)&pTbl->yarare_4 + (_DWORD)v13))->c_dis_2C;
-        v17 = c_dis_2C < 250000.0;
-        v18 = c_dis_2C == 250000.0;
-        if ( p_yarare_4[0xFFFFFFFE]->c_dis_2C > 250000.0 )
+        c_dis = (*(YARARE_INFO **)((char *)&pTbl->yarare_4 + (uint32_t)v13))->c_dis_2C;
+        flag = c_dis < 250000.0;
+        flag2 = c_dis == 250000.0;
+        if ( p_yarare[-2]->c_dis_2C > 250000.0 )
         {
-          if ( !v17 && !v18
-            || p_yarare_4[0xFFFFFFFE]->c_dis_2C >= (double)(*(YARARE_INFO **)((char *)&pTbl->yarare_4 + (_DWORD)v13))->c_dis_2C )
+          if ( !flag && !flag2
+            || p_yarare[-2]->c_dis_2C >= (double)(*(YARARE_INFO **)((char *)&pTbl->yarare_4 + (uint32_t)v13))->c_dis_2C )
           {
 LABEL_24:
             v12 = v50;
-            len_28 = p_yarare_4[0xFFFFFFFE]->len_28;
-            v13 = (char *)p_yarare_4 + 0xFFFFFFF4 - (_DWORD)pTbl;
+            len = p_yarare[-2]->len_28;
+            v13 = (char *)p_yarare + 0xFFFFFFF4 - (uint32_t)pTbl;
           }
         }
-        else if ( (v17 || v18) && len_28 <= (double)p_yarare_4[0xFFFFFFFE]->len_28 )
+        else if ( (flag || flag2) && len <= (double)p_yarare[-2]->len_28 )
         {
           goto LABEL_24;
         }
-        v19 = (*(YARARE_INFO **)((char *)&pTbl->yarare_4 + (_DWORD)v13))->c_dis_2C;
-        v20 = v19 < 250000.0;
-        v21 = v19 == 250000.0;
-        if ( (*p_yarare_4)->c_dis_2C > 250000.0 )
+        v19 = (*(YARARE_INFO **)((char *)&pTbl->yarare_4 + (uint32_t)v13))->c_dis_2C;
+        flag3 = v19 < 250000.0;
+        flag4 = v19 == 250000.0;
+        if ( (*p_yarare)->c_dis_2C > 250000.0 )
         {
-          if ( !v20 && !v21
-            || (*p_yarare_4)->c_dis_2C >= (double)(*(YARARE_INFO **)((char *)&pTbl->yarare_4 + (_DWORD)v13))->c_dis_2C )
+          if ( !flag3 && !flag4
+            || (*p_yarare)->c_dis_2C >= (double)(*(YARARE_INFO **)((char *)&pTbl->yarare_4 + (uint32_t)v13))->c_dis_2C )
           {
 LABEL_31:
-            len_28 = (*p_yarare_4)->len_28;
-            v13 = (char *)p_yarare_4 + 0xFFFFFFFC - (_DWORD)pTbl;
+            len = (*p_yarare)->len_28;
+            v13 = (char *)p_yarare + 0xFFFFFFFC - (uint32_t)pTbl;
             v12 = v14 - 1;
           }
         }
-        else if ( (v20 || v21) && len_28 <= (double)(*p_yarare_4)->len_28 )
+        else if ( (flag3 || flag4) && len <= (double)(*p_yarare)->len_28 )
         {
           goto LABEL_31;
         }
-        v22 = (*(YARARE_INFO **)((char *)&pTbl->yarare_4 + (_DWORD)v13))->c_dis_2C;
-        v23 = v22 < 250000.0;
-        v24 = v22 == 250000.0;
-        if ( p_yarare_4[2]->c_dis_2C > 250000.0 )
+        v22 = (*(YARARE_INFO **)((char *)&pTbl->yarare_4 + (uint32_t)v13))->c_dis_2C;
+        flag5 = v22 < 250000.0;
+        flag6 = v22 == 250000.0;
+        if ( p_yarare[2]->c_dis_2C > 250000.0 )
         {
-          if ( !v23 && !v24
-            || p_yarare_4[2]->c_dis_2C >= (double)(*(YARARE_INFO **)((char *)&pTbl->yarare_4 + (_DWORD)v13))->c_dis_2C )
+          if ( !flag5 && !flag6
+            || p_yarare[2]->c_dis_2C >= (double)(*(YARARE_INFO **)((char *)&pTbl->yarare_4 + (uint32_t)v13))->c_dis_2C )
           {
 LABEL_38:
-            len_28 = p_yarare_4[2]->len_28;
-            v13 = (char *)p_yarare_4 + 4 - (_DWORD)pTbl;
+            len = p_yarare[2]->len_28;
+            v13 = (char *)p_yarare + 4 - (uint32_t)pTbl;
             v12 = v14;
           }
         }
-        else if ( (v23 || v24) && len_28 <= (double)p_yarare_4[2]->len_28 )
+        else if ( (flag5 || flag6) && len <= (double)p_yarare[2]->len_28 )
         {
           goto LABEL_38;
         }
-        v25 = (*(YARARE_INFO **)((char *)&pTbl->yarare_4 + (_DWORD)v13))->c_dis_2C;
-        v26 = v25 < 250000.0;
-        v27 = v25 == 250000.0;
-        if ( p_yarare_4[4]->c_dis_2C > 250000.0 )
+        v25 = (*(YARARE_INFO **)((char *)&pTbl->yarare_4 + (uint32_t)v13))->c_dis_2C;
+        flag7 = v25 < 250000.0;
+        flag8 = v25 == 250000.0;
+        if ( p_yarare[4]->c_dis_2C > 250000.0 )
         {
-          if ( (v26 || v27)
-            && p_yarare_4[4]->c_dis_2C < (double)(*(YARARE_INFO **)((char *)&pTbl->yarare_4 + (_DWORD)v13))->c_dis_2C )
+          if ( (flag7 || flag8)
+            && p_yarare[4]->c_dis_2C < (double)(*(YARARE_INFO **)((char *)&pTbl->yarare_4 + (uint32_t)v13))->c_dis_2C )
           {
             goto LABEL_46;
           }
         }
-        else if ( !v26 && !v27 || len_28 > (double)p_yarare_4[4]->len_28 )
+        else if ( !flag7 && !flag8 || len > (double)p_yarare[4]->len_28 )
         {
           goto LABEL_46;
         }
-        len_28 = p_yarare_4[4]->len_28;
-        v13 = (char *)p_yarare_4 + 0xC - (_DWORD)pTbl;
+        len = p_yarare[4]->len_28;
+        v13 = (char *)p_yarare + 0xC - (uint32_t)pTbl;
         v12 = v14 + 1;
 LABEL_46:
         v50 += 4;
         v14 += 4;
-        p_yarare_4 += 8;
+        p_yarare += 8;
         if ( v50 >= num - 3 )
         {
           v11 = v50;
-          v10 = v47;
-          v7 = v49;
+          yarareInfo = yarareInfo3;
+          em = pEm;
           break;
         }
       }
@@ -4238,61 +4256,61 @@ LABEL_46:
     if ( v11 >= num )
       goto LABEL_59;
     v51 = 8 * v12;
-    v28 = &pTbl[v11].yarare_4;
+    p_yarare2 = &pTbl[v11].yarare_4;
     do
     {
-      v29 = *v28;
+      yarareInfo2 = *p_yarare2;
       v30 = (*(YARARE_INFO **)((char *)&pTbl->yarare_4 + v51))->c_dis_2C;
-      v31 = v30 < 250000.0;
-      v32 = v30 == 250000.0;
-      if ( (*v28)->c_dis_2C > 250000.0 )
+      flag9 = v30 < 250000.0;
+      flag10 = v30 == 250000.0;
+      if ( (*p_yarare2)->c_dis_2C > 250000.0 )
       {
-        if ( !v31 && !v32 || v29->c_dis_2C >= (double)(*(YARARE_INFO **)((char *)&pTbl->yarare_4 + v51))->c_dis_2C )
+        if ( !flag9 && !flag10 || yarareInfo2->c_dis_2C >= (double)(*(YARARE_INFO **)((char *)&pTbl->yarare_4 + v51))->c_dis_2C )
         {
 LABEL_56:
-          len_28 = v29->len_28;
-          v51 = (int)v28 + 0xFFFFFFFC - (_DWORD)pTbl;
+          len = yarareInfo2->len_28;
+          v51 = (int)p_yarare2 + 0xFFFFFFFC - (uint32_t)pTbl;
           v12 = v11;
         }
       }
-      else if ( (v31 || v32) && len_28 <= (double)v29->len_28 )
+      else if ( (flag9 || flag10) && len <= (double)yarareInfo2->len_28 )
       {
         goto LABEL_56;
       }
       ++v11;
-      v28 += 2;
+      p_yarare2 += 2;
     }
     while ( v11 < num );
-    v10 = v47;
-    v7 = v49;
+    yarareInfo = yarareInfo3;
+    em = pEm;
 LABEL_59:
-    yarare_4 = pTbl[v12].yarare_4;
-    v35 = yarare_4->c_dis_2C;
-    v36 = v35 < 250000.0;
+    yarare = pTbl[v12].yarare_4;
+    c_dis2 = yarare->c_dis_2C;
+    flag11 = c_dis2 < 250000.0;
     v37 = 0;
-    v38 = v35 == 250000.0;
+    flag12 = c_dis2 == 250000.0;
     v39 = v34;
-    v40 = v10->c_dis_2C;
-    v41 = v40 < 250000.0;
-    v42 = v40 == 250000.0;
+    c_dis3 = yarareInfo->c_dis_2C;
+    flag13 = c_dis3 < 250000.0;
+    flag14 = c_dis3 == 250000.0;
     if ( __SETP__(v39 & 0x41, 0) )
     {
-      if ( !v41 && !v42 )
+      if ( !flag13 && !flag14 )
         goto LABEL_65;
-      v43 = yarare_4->c_dis_2C;
-      v44 = v10->c_dis_2C;
+      v43 = yarare->c_dis_2C;
+      v44 = yarareInfo->c_dis_2C;
 LABEL_64:
       if ( v44 <= v43 )
       {
 LABEL_65:
-        pTbl[v12].em_0 = v7;
-        pTbl[v12].yarare_4 = v10;
+        pTbl[v12].em_0 = em;
+        pTbl[v12].yarare_4 = yarareInfo;
       }
     }
-    else if ( v41 || v42 )
+    else if ( flag13 || flag14 )
     {
-      v43 = yarare_4->len_28;
-      v44 = v10->len_28;
+      v43 = yarare->len_28;
+      v44 = yarareInfo->len_28;
       goto LABEL_64;
     }
     v5 = v48;
@@ -4311,7 +4329,7 @@ LABEL_67:
 // 1.1.0 FO: 0x001BA7C0 | RVA: 0x001BB3C0 | VA: 0x005BB3C0 | code: same
 // called by: PlWepHitCheck2, emMineHitCk, isTarget, obj1bHitCk
 //======================================================================
-uint32_t __cdecl GetWepTargetList2(
+uint32_t GetWepTargetList2(
         Vec *pPos,
         Vec *pPos2,
         TARGET_WK *pTbl,
@@ -4322,77 +4340,77 @@ uint32_t __cdecl GetWepTargetList2(
         uint16_t wep_no,
         uint32_t flag)
 {
-  uint32_t v9; // eax
-  uint32_t v10; // eax
-  double v11; // st4
-  double v12; // st7
-  double v13; // st4
-  double v14; // st5
-  uint32_t m_nArray_8; // ecx
-  YARARE_INFO *v16; // edi
-  cEm *v17; // esi
-  char id_100; // al
-  cParts *PartsPtr; // eax
-  YARARE_INFO *v20; // eax
-  uint32_t v21; // ebx
-  bool v22; // cf
-  cEm *v23; // esi
-  UNIT_BE_FLAG be_flag_4; // eax
-  unsigned __int8 v25; // al
-  char v26; // al
-  char v27; // cl
-  uint16_t v28; // di
-  cParts *v29; // eax
-  char v30; // al
-  YARARE_INFO *v31; // ecx
-  signed int v32; // edx
-  signed int v33; // edi
-  YARARE_INFO **p_yarare_4; // ecx
-  char *v35; // esi
-  signed int v36; // ebx
-  YARARE_INFO **v37; // ecx
-  unsigned int v38; // esi
-  YARARE_INFO **v39; // edx
-  YARARE_INFO *v40; // edi
-  YARARE_INFO *v41; // ebx
-  YARARE_INFO *v42; // eax
-  YARARE_INFO *v43; // edi
-  YARARE_INFO *v44; // eax
-  YARARE_INFO *v45; // edi
-  YARARE_INFO *v46; // ebx
-  YARARE_INFO *v47; // eax
-  YARARE_INFO *v48; // edi
-  YARARE_INFO *v49; // ebx
-  YARARE_INFO *v50; // eax
-  YARARE_INFO **v51; // edx
-  int v52; // ebx
-  YARARE_INFO *v53; // esi
-  YARARE_INFO *v54; // eax
-  uint32_t result; // eax
-  YARARE_INFO *v56; // [esp+24h] [ebp-6Ch]
-  float rad; // [esp+28h] [ebp-68h]
-  cEm *v58; // [esp+28h] [ebp-68h]
-  float v59; // [esp+30h] [ebp-60h]
-  YARARE_INFO *v60; // [esp+30h] [ebp-60h]
-  cEm *v61; // [esp+34h] [ebp-5Ch]
-  int v62; // [esp+34h] [ebp-5Ch]
-  int v63; // [esp+38h] [ebp-58h]
-  uint32_t v64; // [esp+38h] [ebp-58h]
-  uint16_t wep_noa[2]; // [esp+3Ch] [ebp-54h]
-  signed int v66; // [esp+40h] [ebp-50h]
-  float hit_len; // [esp+44h] [ebp-4Ch]
-  int v68; // [esp+44h] [ebp-4Ch]
-  int b; // [esp+48h] [ebp-48h]
-  Vec a_b; // [esp+50h] [ebp-40h] BYREF
-  float m[3][4]; // [esp+5Ch] [ebp-34h] BYREF
+  uint32_t mask;
+  uint32_t hitCheckRet;
+  double v11;
+  double v12;
+  double v13;
+  double v14;
+  uint32_t nArray;
+  YARARE_INFO *yarareInfo;
+  cEm *pEm;
+  char id2;
+  cParts *PartsPtr;
+  YARARE_INFO *yarareInfo2;
+  uint32_t v21;
+  bool flag2;
+  cEm *pEm2;
+  UNIT_BE_FLAG be_flag;
+  uint8_t id3;
+  char id4;
+  char id5;
+  uint16_t wep_no2;
+  cParts *part;
+  char id6;
+  YARARE_INFO *yarareInfo3;
+  int v32;
+  int v33;
+  YARARE_INFO **p_yarare;
+  char *v35;
+  int v36;
+  YARARE_INFO **p_yarare2;
+  uint32_t v38;
+  YARARE_INFO **v39;
+  YARARE_INFO *yarareInfo4;
+  YARARE_INFO *yarareInfo5;
+  YARARE_INFO *yarareInfo6;
+  YARARE_INFO *yarareInfo7;
+  YARARE_INFO *yarareInfo8;
+  YARARE_INFO *yarareInfo9;
+  YARARE_INFO *yarareInfo10;
+  YARARE_INFO *yarareInfo11;
+  YARARE_INFO *yarareInfo12;
+  YARARE_INFO *yarareInfo13;
+  YARARE_INFO *yarareInfo14;
+  YARARE_INFO **p_yarare3;
+  int v52;
+  YARARE_INFO *yarareInfo15;
+  YARARE_INFO *yarareInfo16;
+  uint32_t result;
+  YARARE_INFO *yarareInfo17;
+  float rad;
+  cEm *em;
+  float hit_len2;
+  YARARE_INFO *yarareInfo18;
+  cEm *em2;
+  int v62;
+  int v63;
+  uint32_t v64;
+  uint16_t wep_noa[2];
+  int v66;
+  float hit_len;
+  int v68;
+  int b;
+  Vec a_b;
+  float m[3][4];
 
-  v9 = 0;
+  mask = 0;
   v66 = 0;
-  if ( wep_no != 0x10 )
-    v9 = 0x400000;
-  v10 = cSatMgr::hitCheck(&EatMgr, pPos, pPos2, pCross, pNorm, (SAT_TYPE)0, v9);
-  *attr = v10;
-  if ( v10 )
+  if ( wep_no != WEP_KNIFE )
+    mask = 0x400000;
+  hitCheckRet = cSatMgr::hitCheck(&EatMgr, pPos, pPos2, pCross, pNorm, (SAT_TYPE)0, mask);
+  *attr = hitCheckRet;
+  if ( hitCheckRet )
   {
     v11 = pPos->y - pCross->y;
     v12 = v11 * v11;
@@ -4421,29 +4439,29 @@ uint32_t __cdecl GetWepTargetList2(
   TransMatrix(m, pPos);
   if ( !PSMTXInverse(m, m) )
     PSMTXIdentity(m);
-  m_nArray_8 = EmMgr.m_nArray_8;
-  v16 = 0;
-  v56 = 0;
-  v58 = 0;
+  nArray = EmMgr.m_nArray_8;
+  yarareInfo = 0;
+  yarareInfo17 = 0;
+  em = 0;
   v63 = 0;
   if ( (int)EmMgr.m_nArray_8 > 0 )
   {
     do
     {
-      if ( v63 < m_nArray_8 )
-        v17 = (cEm *)((char *)EmMgr.m_Array_4 + v63 * EmMgr.m_blockSize_C);
+      if ( v63 < nArray )
+        pEm = (cEm *)((char *)EmMgr.m_Array_4 + v63 * EmMgr.m_blockSize_C);
       else
-        v17 = 0;
-      if ( (v17->be_flag_4 & 0x201) == 1 )
+        pEm = 0;
+      if ( (pEm->be_flag_4 & 0x201) == 1 )
       {
-        id_100 = v17->id_100;
-        if ( (id_100 == 0x51
-           || id_100 == 0x5E
-           || (v17->be_flag_4 & 0x40000000) != 0 && (pG->curRoomId_4FAC != 0x22C || id_100 != 0x18))
-          && v17->hp_324 > 0 )
+        id2 = pEm->id_100;
+        if ( (id2 == 0x51
+           || id2 == 0x5E
+           || (pEm->be_flag_4 & 0x40000000) != 0 && (pG->curRoomId_4FAC != ROOM_R22C || id2 != 0x18))
+          && pEm->hp_324 > 0 )
         {
-          PartsPtr = cModel::getPartsPtr(v17, 0);
-          switch ( v17->id_100 )
+          PartsPtr = cModel::getPartsPtr(pEm, 0);
+          switch ( pEm->id_100 )
           {
             case '+':
             case '/':
@@ -4459,14 +4477,14 @@ uint32_t __cdecl GetWepTargetList2(
               if ( a_b.z >= -10000.0 && a_b.x <= 10000.0 && a_b.x >= -10000.0 )
               {
 LABEL_26:
-                v20 = emLineAtCk(v17, pPos, pPos2, hit_len, wep_no);
-                if ( v20 )
+                yarareInfo2 = emLineAtCk(pEm, pPos, pPos2, hit_len, wep_no);
+                if ( yarareInfo2 )
                 {
-                  v20->flag_24 |= 0x4000u;
-                  if ( !v16 || v16->len_28 >= (double)v20->len_28 )
+                  yarareInfo2->flag_24 |= 0x4000u;
+                  if ( !yarareInfo || yarareInfo->len_28 >= (double)yarareInfo2->len_28 )
                   {
-                    v16 = v20;
-                    v58 = v17;
+                    yarareInfo = yarareInfo2;
+                    em = pEm;
                   }
                 }
               }
@@ -4474,14 +4492,14 @@ LABEL_26:
           }
         }
       }
-      m_nArray_8 = EmMgr.m_nArray_8;
+      nArray = EmMgr.m_nArray_8;
       ++v63;
     }
     while ( v63 < (int)EmMgr.m_nArray_8 );
-    v56 = v16;
-    if ( v16 )
+    yarareInfo17 = yarareInfo;
+    if ( yarareInfo )
     {
-      if ( (v16->flag_24 & 0x20) != 0 )
+      if ( (yarareInfo->flag_24 & 0x20) != 0 )
       {
         if ( num < 0x14 )
           ++num;
@@ -4491,7 +4509,7 @@ LABEL_26:
         pNorm->x = 0.0;
         pNorm->y = 0.0;
         pNorm->z = 0.0;
-        hit_len = v16->len_28;
+        hit_len = yarareInfo->len_28;
       }
     }
   }
@@ -4499,126 +4517,126 @@ LABEL_26:
   v64 = 0;
   if ( (int)EmMgr.m_nArray_8 > 0 )
   {
-    v22 = EmMgr.m_nArray_8 != 0;
+    flag2 = EmMgr.m_nArray_8 != 0;
     do
     {
-      if ( v22 )
-        v23 = (cEm *)((char *)EmMgr.m_Array_4 + v21 * EmMgr.m_blockSize_C);
+      if ( flag2 )
+        pEm2 = (cEm *)((char *)EmMgr.m_Array_4 + v21 * EmMgr.m_blockSize_C);
       else
-        v23 = 0;
-      be_flag_4 = v23->be_flag_4;
-      v61 = v23;
-      if ( (be_flag_4 & 1) != 0 && (be_flag_4 & 0x20) != 0 )
+        pEm2 = 0;
+      be_flag = pEm2->be_flag_4;
+      em2 = pEm2;
+      if ( (be_flag & 1) != 0 && (be_flag & 0x20) != 0 )
       {
-        v25 = v23->id_100;
-        if ( v25 >= 0x10u || v25 == 3 || v25 == 4 )
+        id3 = pEm2->id_100;
+        if ( id3 >= 0x10u || id3 == 3 || id3 == 4 )
         {
-          if ( wep_no == 0x2E )
+          if ( wep_no == WEP_NEW_WEAPON_SC )
           {
-            switch ( v25 )
+            switch ( id3 )
             {
-              case 0x10u:
-              case 0x11u:
-              case 0x12u:
-              case 0x13u:
-              case 0x14u:
-              case 0x15u:
-              case 0x16u:
-              case 0x17u:
-              case 0x19u:
-              case 0x1Au:
-              case 0x1Bu:
-              case 0x1Cu:
-              case 0x1Du:
-              case 0x1Eu:
-              case 0x1Fu:
-              case 0x20u:
-              case 0x22u:
-              case 0x23u:
-              case 0x24u:
-              case 0x25u:
-              case 0x26u:
-              case 0x27u:
-              case 0x28u:
-              case 0x29u:
-              case 0x2Au:
-              case 0x2Bu:
-              case 0x2Cu:
-              case 0x2Du:
-              case 0x2Eu:
-              case 0x31u:
-              case 0x32u:
-              case 0x35u:
-              case 0x36u:
-              case 0x38u:
-              case 0x39u:
-              case 0x3Au:
-              case 0x3Bu:
-              case 0x3Cu:
-              case 0x40u:
-              case 0x41u:
-              case 0x42u:
-              case 0x43u:
-              case 0x44u:
-              case 0x45u:
-              case 0x46u:
-              case 0x47u:
-              case 0x48u:
-              case 0x49u:
-              case 0x4Au:
-              case 0x4Cu:
-              case 0x4Du:
-              case 0x4Fu:
-              case 0x50u:
-              case 0x51u:
-              case 0x52u:
-              case 0x53u:
-              case 0x54u:
-              case 0x55u:
-              case 0x56u:
-              case 0x57u:
-              case 0x58u:
-              case 0x59u:
-              case 0x5Au:
-              case 0x5Bu:
-              case 0x5Cu:
-              case 0x5Eu:
-              case 0x5Fu:
-              case 0x60u:
-              case 0x61u:
+              case 0x10:
+              case 0x11:
+              case 0x12:
+              case 0x13:
+              case 0x14:
+              case 0x15:
+              case 0x16:
+              case 0x17:
+              case 0x19:
+              case 0x1A:
+              case 0x1B:
+              case 0x1C:
+              case 0x1D:
+              case 0x1E:
+              case 0x1F:
+              case 0x20:
+              case 0x22:
+              case 0x23:
+              case 0x24:
+              case 0x25:
+              case 0x26:
+              case 0x27:
+              case 0x28:
+              case 0x29:
+              case 0x2A:
+              case 0x2B:
+              case 0x2C:
+              case 0x2D:
+              case 0x2E:
+              case 0x31:
+              case 0x32:
+              case 0x35:
+              case 0x36:
+              case 0x38:
+              case 0x39:
+              case 0x3A:
+              case 0x3B:
+              case 0x3C:
+              case 0x40:
+              case 0x41:
+              case 0x42:
+              case 0x43:
+              case 0x44:
+              case 0x45:
+              case 0x46:
+              case 0x47:
+              case 0x48:
+              case 0x49:
+              case 0x4A:
+              case 0x4C:
+              case 0x4D:
+              case 0x4F:
+              case 0x50:
+              case 0x51:
+              case 0x52:
+              case 0x53:
+              case 0x54:
+              case 0x55:
+              case 0x56:
+              case 0x57:
+              case 0x58:
+              case 0x59:
+              case 0x5A:
+              case 0x5B:
+              case 0x5C:
+              case 0x5E:
+              case 0x5F:
+              case 0x60:
+              case 0x61:
                 goto LABEL_49;
-              case 0x5Du:
-                if ( v23->type_101 == 4 )
+              case 0x5D:
+                if ( pEm2->type_101 == 4 )
                   goto LABEL_97;
 LABEL_49:
-                if ( !IsGanado(v25) || v23->type_101 != 6 )
+                if ( !IsGanado(id3) || pEm2->type_101 != 6 )
                   break;
                 goto LABEL_97;
               default:
                 goto LABEL_97;
             }
           }
-          if ( (flag & 1) == 0 || (v26 = v23->id_100, v26 != 3) && v26 != 4 )
+          if ( (flag & 1) == 0 || (id4 = pEm2->id_100, id4 != 3) && id4 != 4 )
           {
-            v27 = v23->id_100;
-            switch ( v27 )
+            id5 = pEm2->id_100;
+            switch ( id5 )
             {
               case 'Q':
               case '^':
                 break;
               case 'R':
               case '_':
-                v28 = wep_no;
-                if ( wep_no != 0xE )
+                wep_no2 = wep_no;
+                if ( wep_no != WEP_MINE_THROWER )
                   goto LABEL_58;
                 break;
               default:
-                v28 = wep_no;
+                wep_no2 = wep_no;
 LABEL_58:
-                if ( v23->hp_324 > 0 && (v27 == 0x60 || !v23->m_DmgInfo_328.m_Flag_4 && !v23->m_DmgInfo_328.m_Timer_5) )
+                if ( pEm2->hp_324 > 0 && (id5 == 0x60 || !pEm2->m_DmgInfo_328.m_Flag_4 && !pEm2->m_DmgInfo_328.m_Timer_5) )
                 {
-                  v29 = cModel::getPartsPtr(v23, 0);
-                  switch ( v23->id_100 )
+                  part = cModel::getPartsPtr(pEm2, 0);
+                  switch ( pEm2->id_100 )
                   {
                     case '+':
                     case '/':
@@ -4630,23 +4648,23 @@ LABEL_58:
                     case ']':
                       goto LABEL_66;
                     default:
-                      PSMTXMultVec(m, &v29->world_70, &a_b);
+                      PSMTXMultVec(m, &part->world_70, &a_b);
                       if ( a_b.z >= -10000.0 && a_b.x <= 10000.0 && a_b.x >= -10000.0 )
                       {
 LABEL_66:
-                        v59 = hit_len;
-                        if ( v28 == 0x10 )
+                        hit_len2 = hit_len;
+                        if ( wep_no2 == 0x10 )
                         {
-                          v30 = v23->id_100;
-                          if ( v30 == 0x53 || v30 == 0x5C )
-                            v59 = 1.0e16;
+                          id6 = pEm2->id_100;
+                          if ( id6 == 0x53 || id6 == 0x5C )
+                            hit_len2 = 1.0e16;
                         }
-                        v31 = emLineAtCk(v23, pPos, pPos2, v59, v28);
-                        v60 = v31;
-                        if ( v31 )
+                        yarareInfo3 = emLineAtCk(pEm2, pPos, pPos2, hit_len2, wep_no2);
+                        yarareInfo18 = yarareInfo3;
+                        if ( yarareInfo3 )
                         {
-                          v31->flag_24 |= 0x4000u;
-                          if ( (v31->flag_24 & 0x20) != 0 && num < 0x14 )
+                          yarareInfo3->flag_24 |= 0x4000u;
+                          if ( (yarareInfo3->flag_24 & 0x20) != 0 && num < 0x14 )
                             ++num;
                           if ( v66 >= (int)num )
                           {
@@ -4656,40 +4674,40 @@ LABEL_66:
                             {
                               if ( (int)(num - 1) >= 4 )
                               {
-                                p_yarare_4 = &pTbl[2].yarare_4;
+                                p_yarare = &pTbl[2].yarare_4;
                                 v35 = 0;
                                 do
                                 {
-                                  if ( p_yarare_4[0xFFFFFFFE]->len_28 >= (double)(*(YARARE_INFO **)((char *)&pTbl->yarare_4
-                                                                                                  + (_DWORD)v35))->len_28 )
+                                  if ( p_yarare[-2]->len_28 >= (double)(*(YARARE_INFO **)((char *)&pTbl->yarare_4
+                                                                                                  + (uint32_t)v35))->len_28 )
                                   {
                                     v33 = v32;
-                                    v35 = (char *)p_yarare_4 + 0xFFFFFFF4 - (_DWORD)pTbl;
+                                    v35 = (char *)p_yarare + 0xFFFFFFF4 - (uint32_t)pTbl;
                                   }
-                                  if ( (*p_yarare_4)->len_28 >= (double)(*(YARARE_INFO **)((char *)&pTbl->yarare_4
-                                                                                         + (_DWORD)v35))->len_28 )
+                                  if ( (*p_yarare)->len_28 >= (double)(*(YARARE_INFO **)((char *)&pTbl->yarare_4
+                                                                                         + (uint32_t)v35))->len_28 )
                                   {
                                     v33 = v32 + 1;
-                                    v35 = (char *)p_yarare_4 + 0xFFFFFFFC - (_DWORD)pTbl;
+                                    v35 = (char *)p_yarare + 0xFFFFFFFC - (uint32_t)pTbl;
                                   }
-                                  if ( p_yarare_4[2]->len_28 >= (double)(*(YARARE_INFO **)((char *)&pTbl->yarare_4
-                                                                                         + (_DWORD)v35))->len_28 )
+                                  if ( p_yarare[2]->len_28 >= (double)(*(YARARE_INFO **)((char *)&pTbl->yarare_4
+                                                                                         + (uint32_t)v35))->len_28 )
                                   {
                                     v33 = v32 + 2;
-                                    v35 = (char *)p_yarare_4 + 4 - (_DWORD)pTbl;
+                                    v35 = (char *)p_yarare + 4 - (uint32_t)pTbl;
                                   }
-                                  if ( p_yarare_4[4]->len_28 >= (double)(*(YARARE_INFO **)((char *)&pTbl->yarare_4
-                                                                                         + (_DWORD)v35))->len_28 )
+                                  if ( p_yarare[4]->len_28 >= (double)(*(YARARE_INFO **)((char *)&pTbl->yarare_4
+                                                                                         + (uint32_t)v35))->len_28 )
                                   {
                                     v33 = v32 + 3;
-                                    v35 = (char *)p_yarare_4 + 0xC - (_DWORD)pTbl;
+                                    v35 = (char *)p_yarare + 0xC - (uint32_t)pTbl;
                                   }
                                   v32 += 4;
-                                  p_yarare_4 += 8;
+                                  p_yarare += 8;
                                 }
                                 while ( v32 < (int)(num - 3) );
-                                v31 = v60;
-                                v23 = v61;
+                                yarareInfo3 = yarareInfo18;
+                                pEm2 = em2;
                                 v21 = v64;
                               }
                               if ( v32 < (int)num )
@@ -4706,19 +4724,19 @@ LABEL_66:
                                 }
                                 while ( v32 < (int)num );
                                 v21 = v64;
-                                v31 = v60;
+                                yarareInfo3 = yarareInfo18;
                               }
                             }
-                            if ( v31->len_28 < (double)pTbl[v33].yarare_4->len_28 )
+                            if ( yarareInfo3->len_28 < (double)pTbl[v33].yarare_4->len_28 )
                             {
-                              pTbl[v33].yarare_4 = v31;
-                              pTbl[v33].em_0 = v23;
+                              pTbl[v33].yarare_4 = yarareInfo3;
+                              pTbl[v33].em_0 = pEm2;
                             }
                           }
                           else
                           {
-                            pTbl[v66].yarare_4 = v31;
-                            pTbl[v66++].em_0 = v23;
+                            pTbl[v66].yarare_4 = yarareInfo3;
+                            pTbl[v66++].em_0 = pEm2;
                           }
                         }
                       }
@@ -4732,66 +4750,66 @@ LABEL_66:
       }
 LABEL_97:
       v64 = ++v21;
-      v22 = v21 < EmMgr.m_nArray_8;
+      flag2 = v21 < EmMgr.m_nArray_8;
     }
     while ( (int)v21 < (int)EmMgr.m_nArray_8 );
   }
   if ( v66 - 1 > 0 )
   {
     v68 = 1;
-    v37 = &pTbl->yarare_4;
+    p_yarare2 = &pTbl->yarare_4;
     b = v66 - 1;
     v62 = v66 - 1;
     do
     {
-      *(_DWORD *)wep_noa = v68;
+      *(uint32_t *)wep_noa = v68;
       if ( v68 < v66 )
       {
         if ( b >= 4 )
         {
-          v38 = ((unsigned int)(v66 - v68 - 4) >> 2) + 1;
-          v39 = v37 + 4;
-          *(_DWORD *)wep_noa = v68 + 4 * v38;
+          v38 = ((uint32_t)(v66 - v68 - 4) >> 2) + 1;
+          v39 = p_yarare2 + 4;
+          *(uint32_t *)wep_noa = v68 + 4 * v38;
           do
           {
-            v40 = *v37;
-            v41 = v39[0xFFFFFFFE];
-            if ( v41->len_28 < (double)(*v37)->len_28 )
+            yarareInfo4 = *p_yarare2;
+            yarareInfo5 = v39[-2];
+            if ( yarareInfo5->len_28 < (double)(*p_yarare2)->len_28 )
             {
-              v42 = v37[0xFFFFFFFF];
-              *v37 = v41;
-              v37[0xFFFFFFFF] = v39[0xFFFFFFFD];
-              v39[0xFFFFFFFE] = v40;
-              v39[0xFFFFFFFD] = v42;
+              yarareInfo6 = p_yarare2[-1];
+              *p_yarare2 = yarareInfo5;
+              p_yarare2[-1] = v39[-3];
+              v39[-2] = yarareInfo4;
+              v39[-3] = yarareInfo6;
             }
-            v43 = *v37;
-            if ( (*v39)->len_28 < (double)(*v37)->len_28 )
+            yarareInfo7 = *p_yarare2;
+            if ( (*v39)->len_28 < (double)(*p_yarare2)->len_28 )
             {
-              v44 = v37[0xFFFFFFFF];
-              *v37 = *v39;
-              v37[0xFFFFFFFF] = v39[0xFFFFFFFF];
-              *v39 = v43;
-              v39[0xFFFFFFFF] = v44;
+              yarareInfo8 = p_yarare2[-1];
+              *p_yarare2 = *v39;
+              p_yarare2[-1] = v39[-1];
+              *v39 = yarareInfo7;
+              v39[-1] = yarareInfo8;
             }
-            v45 = *v37;
-            v46 = v39[2];
-            if ( v46->len_28 < (double)(*v37)->len_28 )
+            yarareInfo9 = *p_yarare2;
+            yarareInfo10 = v39[2];
+            if ( yarareInfo10->len_28 < (double)(*p_yarare2)->len_28 )
             {
-              v47 = v37[0xFFFFFFFF];
-              *v37 = v46;
-              v37[0xFFFFFFFF] = v39[1];
-              v39[2] = v45;
-              v39[1] = v47;
+              yarareInfo11 = p_yarare2[-1];
+              *p_yarare2 = yarareInfo10;
+              p_yarare2[-1] = v39[1];
+              v39[2] = yarareInfo9;
+              v39[1] = yarareInfo11;
             }
-            v48 = *v37;
-            v49 = v39[4];
-            if ( v49->len_28 < (double)(*v37)->len_28 )
+            yarareInfo12 = *p_yarare2;
+            yarareInfo13 = v39[4];
+            if ( yarareInfo13->len_28 < (double)(*p_yarare2)->len_28 )
             {
-              v50 = v37[0xFFFFFFFF];
-              *v37 = v49;
-              v37[0xFFFFFFFF] = v39[3];
-              v39[4] = v48;
-              v39[3] = v50;
+              yarareInfo14 = p_yarare2[-1];
+              *p_yarare2 = yarareInfo13;
+              p_yarare2[-1] = v39[3];
+              v39[4] = yarareInfo12;
+              v39[3] = yarareInfo14;
             }
             v39 += 8;
             --v38;
@@ -4800,20 +4818,20 @@ LABEL_97:
         }
         if ( *(int *)wep_noa < v66 )
         {
-          v51 = &pTbl[*(_DWORD *)wep_noa].yarare_4;
-          v52 = v66 - *(_DWORD *)wep_noa;
+          p_yarare3 = &pTbl[*(uint32_t *)wep_noa].yarare_4;
+          v52 = v66 - *(uint32_t *)wep_noa;
           do
           {
-            v53 = *v37;
-            if ( (*v51)->len_28 < (double)(*v37)->len_28 )
+            yarareInfo15 = *p_yarare2;
+            if ( (*p_yarare3)->len_28 < (double)(*p_yarare2)->len_28 )
             {
-              v54 = v37[0xFFFFFFFF];
-              *v37 = *v51;
-              v37[0xFFFFFFFF] = v51[0xFFFFFFFF];
-              *v51 = v53;
-              v51[0xFFFFFFFF] = v54;
+              yarareInfo16 = p_yarare2[-1];
+              *p_yarare2 = *p_yarare3;
+              p_yarare2[-1] = p_yarare3[-1];
+              *p_yarare3 = yarareInfo15;
+              p_yarare3[-1] = yarareInfo16;
             }
-            v51 += 2;
+            p_yarare3 += 2;
             --v52;
           }
           while ( v52 );
@@ -4821,13 +4839,13 @@ LABEL_97:
       }
       --b;
       ++v68;
-      v37 += 2;
+      p_yarare2 += 2;
       --v62;
     }
     while ( v62 );
   }
   result = v66;
-  if ( !v56 )
+  if ( !yarareInfo17 )
   {
 LABEL_122:
     if ( !result )
@@ -4836,8 +4854,8 @@ LABEL_122:
   }
   if ( v66 <= (int)(num - 1) || !v66 )
   {
-    pTbl[v66].yarare_4 = v56;
-    pTbl[v66].em_0 = v58;
+    pTbl[v66].yarare_4 = yarareInfo17;
+    pTbl[v66].em_0 = em;
     result = v66 + 1;
     goto LABEL_122;
   }
@@ -4853,21 +4871,22 @@ LABEL_123:
 // FO: 0x001BB160 | RVA: 0x001BBD60 | VA: 0x005BBD60 | address: VERIFIED
 // 1.1.0 FO: 0x001BB290 | RVA: 0x001BBE90 | VA: 0x005BBE90 | code: same
 // called by: GetWepTargetListBomb, emBarHitCk
+// does: Checks whether the player is inside his own explosion.
 //======================================================================
-BOOL __cdecl PlBombHitCk(Vec *pPos, float radius)
+BOOL PlBombHitCk(Vec *pPos, float radius)
 {
-  cParts *PartsPtr; // eax
-  Vec *p_world_70; // edx
-  double v4; // st4
-  double v5; // st6
-  double v6; // st4
-  double v7; // st5
-  double v8; // st6
-  double v9; // st7
-  uint8_t weapon_no_4FC0; // al
-  double v12; // st6
-  float v13; // [esp+0h] [ebp-4h]
-  float v14; // [esp+0h] [ebp-4h]
+  cParts *PartsPtr;
+  Vec *p_world;
+  double world_x;
+  double v5;
+  double world_y;
+  double v7;
+  double world_z;
+  double v9;
+  uint8_t weapon_no;
+  double v12;
+  float v13;
+  float v14;
 
   if ( pG->playerHpCur_4FB4 <= 0 )
     return 0;
@@ -4876,22 +4895,22 @@ BOOL __cdecl PlBombHitCk(Vec *pPos, float radius)
   if ( pPL->m_DmgInfo_328.m_Timer_5 )
     return 0;
   PartsPtr = cModel::getPartsPtr(pPL, 0);
-  p_world_70 = &PartsPtr->world_70;
-  v4 = pPos->x - PartsPtr->world_70.x;
-  v5 = v4 * v4;
-  v6 = pPos->y - PartsPtr->world_70.y;
+  p_world = &PartsPtr->world_70;
+  world_x = pPos->x - PartsPtr->world_70.x;
+  v5 = world_x * world_x;
+  world_y = pPos->y - PartsPtr->world_70.y;
   v7 = v5;
-  v8 = pPos->z - PartsPtr->world_70.z;
-  v13 = v6 * v6 + v7 + v8 * v8;
+  world_z = pPos->z - PartsPtr->world_70.z;
+  v13 = world_y * world_y + v7 + world_z * world_z;
   v9 = v13;
   if ( v13 > 36000000.0 || (radius + 300.0) * (radius + 300.0) < v9 )
     return 0;
-  weapon_no_4FC0 = pG->weapon_no_4FC0;
-  if ( weapon_no_4FC0 == 0xD && pG->weapon_type_4FC1 == 2 )
+  weapon_no = pG->weapon_no_4FC0;
+  if ( weapon_no == WEP_ROCKET_LAUNCHER_SPECIAL && pG->weapon_type_4FC1 == 2 )
   {
     v12 = 1500.0;
   }
-  else if ( weapon_no_4FC0 == 0x30 )
+  else if ( weapon_no == WEP_BOWGUN )
   {
     v12 = 1500.0;
   }
@@ -4905,7 +4924,7 @@ BOOL __cdecl PlBombHitCk(Vec *pPos, float radius)
     PlSetDamage(9, 0, 0);
     return 1;
   }
-  if ( cSatMgr::hitCheck(&EatMgr, pPos, p_world_70, 0, 0, (SAT_TYPE)0, 0x400000u) )
+  if ( cSatMgr::hitCheck(&EatMgr, pPos, p_world, 0, 0, (SAT_TYPE)0, 0x400000u) )
     return 0;
   LifeDownSet2(pPL, 0x4B0, 0, pG->playerHpCur_4FB4 > 0x1F4);
   PlSetDamage(8, 0, 0);
@@ -4919,45 +4938,45 @@ BOOL __cdecl PlBombHitCk(Vec *pPos, float radius)
 // 1.1.0 FO: 0x001BB450 | RVA: 0x001BC050 | VA: 0x005BC050 | code: same
 // called by: cObjMine::setBullet, cObjWep::drawLaserSight, em39MarkerMove
 //======================================================================
-uint32_t __cdecl GetWepTargetPos(Vec *pPos, Vec *pPos2, uint32_t mode, uint32_t wep_no, cEm **ppEm, uint32_t *pAttr)
+uint32_t GetWepTargetPos(Vec *pPos, Vec *pPos2, uint32_t mode, uint32_t wep_no, cEm **ppEm, uint32_t *pAttr)
 {
-  uint32_t v6; // eax
-  float y; // edx
-  float z; // eax
-  double v9; // st6
-  double v10; // st4
-  double v11; // st5
-  double v12; // st6
-  cEm *i; // esi
-  bool v14; // cc
-  cParts *PartsPtr; // eax
-  YARARE_INFO *v16; // ecx
-  double v17; // st4
-  double v18; // st6
-  double v19; // st4
-  double v20; // st5
-  double v21; // st6
-  float v22; // eax
-  float v23; // edx
-  bool v24; // zf
-  Vec v26; // [esp+1Ch] [ebp-68h] BYREF
-  float v27; // [esp+28h] [ebp-5Ch]
-  float hit_len; // [esp+2Ch] [ebp-58h]
-  float rad; // [esp+30h] [ebp-54h]
-  uint32_t v30; // [esp+34h] [ebp-50h]
-  Vec pCross; // [esp+38h] [ebp-4Ch] BYREF
-  Vec a_b; // [esp+44h] [ebp-40h] BYREF
-  float m[3][4]; // [esp+50h] [ebp-34h] BYREF
+  uint32_t hitCheckRet;
+  float y;
+  float z;
+  double v9;
+  double v10;
+  double v11;
+  double v12;
+  cEm *i;
+  bool flag;
+  cParts *PartsPtr;
+  YARARE_INFO *yarareInfo;
+  double v17;
+  double v18;
+  double v19;
+  double v20;
+  double v21;
+  float v22;
+  float v23;
+  bool flag2;
+  Vec vec2;
+  float v27;
+  float hit_len;
+  float rad;
+  uint32_t v30;
+  Vec pCross;
+  Vec a_b;
+  float m[3][4];
 
   v30 = 0;
   if ( ppEm )
     *ppEm = 0;
-  v6 = cSatMgr::hitCheck(&EatMgr, pPos, pPos2, &pCross, 0, (SAT_TYPE)0, 0x400000u);
-  if ( v6 )
+  hitCheckRet = cSatMgr::hitCheck(&EatMgr, pPos, pPos2, &pCross, 0, (SAT_TYPE)0, 0x400000u);
+  if ( hitCheckRet )
   {
     v30 = 1;
     if ( pAttr )
-      *pAttr = v6;
+      *pAttr = hitCheckRet;
     y = pCross.y;
     z = pCross.z;
     pPos2->x = pCross.x;
@@ -4991,15 +5010,15 @@ uint32_t __cdecl GetWepTargetPos(Vec *pPos, Vec *pPos2, uint32_t mode, uint32_t 
       {
         if ( i == EmMgr.m_Array_4 )
         {
-          v14 = pG->playerHpCur_4FB4 <= 0;
+          flag = pG->playerHpCur_4FB4 <= 0;
           goto LABEL_20;
         }
       }
       else if ( i != EmMgr.m_Array_4 )
       {
-        v14 = i->hp_324 <= 0;
+        flag = i->hp_324 <= 0;
 LABEL_20:
-        if ( !v14 )
+        if ( !flag )
         {
           PartsPtr = cModel::getPartsPtr(i, 0);
           switch ( i->id_100 )
@@ -5018,28 +5037,28 @@ LABEL_20:
               if ( a_b.z >= -10000.0 && a_b.x <= 10000.0 && a_b.x >= -10000.0 )
               {
 LABEL_25:
-                v16 = emLineAtCk2(i, pPos, pPos2, hit_len, &v26, 0);
-                if ( v16 )
+                yarareInfo = emLineAtCk2(i, pPos, pPos2, hit_len, &vec2, 0);
+                if ( yarareInfo )
                 {
-                  v17 = pPos->x - v26.x;
+                  v17 = pPos->x - vec2.x;
                   v18 = v17 * v17;
-                  v19 = pPos->y - v26.y;
+                  v19 = pPos->y - vec2.y;
                   v20 = v18;
-                  v21 = pPos->z - v26.z;
+                  v21 = pPos->z - vec2.z;
                   rad = v19 * v19 + v20 + v21 * v21;
                   if ( v27 >= (double)rad )
                   {
                     v27 = rad;
-                    v22 = v26.y;
-                    pPos2->x = v26.x;
-                    v23 = v26.z;
+                    v22 = vec2.y;
+                    pPos2->x = vec2.x;
+                    v23 = vec2.z;
                     pPos2->y = v22;
                     pPos2->z = v23;
                     if ( ppEm )
                       *ppEm = i;
-                    v24 = (v16->flag_24 & 0x40) == 0;
+                    flag2 = (yarareInfo->flag_24 & 0x40) == 0;
                     v30 = 2;
-                    if ( !v24 )
+                    if ( !flag2 )
                       v30 = 3;
                   }
                 }
@@ -5058,8 +5077,9 @@ LABEL_25:
 // FO: 0x001BB6B0 | RVA: 0x001BC2B0 | VA: 0x005BC2B0 | address: VERIFIED
 // 1.1.0 FO: 0x001BB7E0 | RVA: 0x001BC3E0 | VA: 0x005BC3E0 | code: same
 // called by: Sub_dm_bull, em09DmCk, em10CsawHitCk, em10DmCk, em10_R1_Dm_FS, em10_R1_Dm_Frame, em10_R1_Dm_KneeKick, em22_R1_Dm_Blow (+30 more)
+// does: Short form of LifeDownSet2 with no flags.
 //======================================================================
-int __cdecl LifeDownSet(cEm *pEm, int dm_val, int rnd)
+int LifeDownSet(cEm *pEm, int dm_val, int rnd)
 {
   return LifeDownSet2(pEm, dm_val, rnd, 0);
 }
@@ -5070,16 +5090,16 @@ int __cdecl LifeDownSet(cEm *pEm, int dm_val, int rnd)
 // 1.1.0 FO: 0x001BB810 | RVA: 0x001BC410 | VA: 0x005BC410 | code: same
 // called by: EmAtkHitCk, em3f_attackLineHitCheck_16F2E0
 //======================================================================
-int __cdecl EmAtkHitCk2(ATK_INFO *pAtk, Vec *pPos, Vec *pPosOld)
+int EmAtkHitCk2(ATK_INFO *pAtk, Vec *pPos, Vec *pPosOld)
 {
-  cParts *PartsPtr; // eax
-  YARARE_INFO *v5; // eax
-  double v6; // st6
-  double v7; // st5
-  int v8; // ecx
-  float v9; // [esp+18h] [ebp-20h]
-  Vec b; // [esp+1Ch] [ebp-1Ch] BYREF
-  Vec a; // [esp+28h] [ebp-10h] BYREF
+  cParts *PartsPtr;
+  YARARE_INFO *yarareInfo;
+  double v6;
+  double v7;
+  int v8;
+  float pos_y;
+  Vec b;
+  Vec a;
 
   if ( pG->playerHpCur_4FB4 <= 0 )
     return 0;
@@ -5090,11 +5110,11 @@ int __cdecl EmAtkHitCk2(ATK_INFO *pAtk, Vec *pPos, Vec *pPosOld)
   PartsPtr = cModel::getPartsPtr(pPL, 0);
   if ( cSatMgr::hitCheck(&EatMgr, &PartsPtr->world_70, pPos, 0, 0, (SAT_TYPE)0, 0) )
     return 0;
-  v5 = emSphereAtCk(pPL, pPos, pPosOld, pAtk->radius_0, pAtk->radius_0, 0x18u);
-  if ( !v5 )
+  yarareInfo = emSphereAtCk(pPL, pPos, pPosOld, pAtk->radius_0, pAtk->radius_0, 0x18u);
+  if ( !yarareInfo )
     return 0;
-  v5->flag_24 &= ~0x4000u;
-  pPL->m_DmgInfo_328.m_pDamageYarare_18 = v5;
+  yarareInfo->flag_24 &= ~0x4000u;
+  pPL->m_DmgInfo_328.m_pDamageYarare_18 = yarareInfo;
   v6 = pPos->x - pPosOld->x;
   v7 = pPos->z - pPosOld->z;
   if ( v7 * v7 + v6 * v6 >= 10000.0 )
@@ -5106,10 +5126,10 @@ int __cdecl EmAtkHitCk2(ATK_INFO *pAtk, Vec *pPos, Vec *pPosOld)
   a.z = 1.0;
   RotVector(&a, &pPL->ang_A0, &a);
   v8 = PSVECDotProduct(&a, &b) >= 0.0;
-  v9 = pPos->y - pPL->pos_94.y;
-  if ( v9 < 800.0 )
+  pos_y = pPos->y - pPL->pos_94.y;
+  if ( pos_y < 800.0 )
     return v8 + 5;
-  if ( v9 < 1300.0 )
+  if ( pos_y < 1300.0 )
     v8 += 2;
   return v8 + 1;
 }
@@ -5120,28 +5140,28 @@ int __cdecl EmAtkHitCk2(ATK_INFO *pAtk, Vec *pPos, Vec *pPosOld)
 // 1.1.0 FO: 0x001BBA20 | RVA: 0x001BC620 | VA: 0x005BC620 | code: same
 // called by: R318EventLaserMove, cEm4e_gatlingGunFire, em10GatlingHitCk, em39GunHitCk, em3aGunHitCk, em3f_attackLineHitCheck_16F2E0, emTree_R1_Shot, emWep_R1_Shot (+4 more)
 //======================================================================
-YARARE_INFO *__cdecl EmAtkLineHitCk(Vec *pPos, Vec *pPos2, Vec *pCross, Vec *pNorm, uint32_t *pAttr)
+YARARE_INFO *EmAtkLineHitCk(Vec *pPos, Vec *pPos2, Vec *pCross, Vec *pNorm, uint32_t *pAttr)
 {
-  uint32_t v5; // eax
-  Vec *v6; // edi
-  double v7; // st4
-  double v8; // st6
-  double v9; // st4
-  double v10; // st5
-  double v11; // st6
-  cPlayer *v12; // esi
-  UNIT_BE_FLAG be_flag_4; // eax
-  cParts *PartsPtr; // eax
-  YARARE_INFO *result; // eax
-  float hit_len; // [esp+18h] [ebp-48h]
-  float rad; // [esp+1Ch] [ebp-44h]
-  Vec a_b; // [esp+20h] [ebp-40h] BYREF
-  float m[3][4]; // [esp+2Ch] [ebp-34h] BYREF
+  uint32_t hitCheckRet;
+  Vec *vec2;
+  double v7;
+  double v8;
+  double v9;
+  double v10;
+  double v11;
+  cPlayer *player;
+  UNIT_BE_FLAG be_flag;
+  cParts *PartsPtr;
+  YARARE_INFO *result;
+  float hit_len;
+  float rad;
+  Vec a_b;
+  float m[3][4];
 
-  v5 = cSatMgr::hitCheck(&EatMgr, pPos, pPos2, pCross, pNorm, (SAT_TYPE)0, 0x400000u);
-  if ( v5 )
+  hitCheckRet = cSatMgr::hitCheck(&EatMgr, pPos, pPos2, pCross, pNorm, (SAT_TYPE)0, 0x400000u);
+  if ( hitCheckRet )
   {
-    v6 = pPos;
+    vec2 = pPos;
     v7 = pPos->x - pCross->x;
     v8 = v7 * v7;
     v9 = pPos->y - pCross->y;
@@ -5156,21 +5176,21 @@ YARARE_INFO *__cdecl EmAtkLineHitCk(Vec *pPos, Vec *pPos2, Vec *pCross, Vec *pNo
     pNorm->x = 0.0;
     pNorm->y = 0.0;
     pNorm->z = 0.0;
-    v6 = pPos;
+    vec2 = pPos;
   }
   if ( pAttr )
-    *pAttr = v5;
-  v12 = pPL;
-  be_flag_4 = pPL->be_flag_4;
-  if ( (be_flag_4 & 1) == 0
-    || (be_flag_4 & 0x20) == 0
+    *pAttr = hitCheckRet;
+  player = pPL;
+  be_flag = pPL->be_flag_4;
+  if ( (be_flag & 1) == 0
+    || (be_flag & 0x20) == 0
     || pG->playerHpCur_4FB4 <= 0
     || pPL->m_DmgInfo_328.m_Flag_4
     || pPL->m_DmgInfo_328.m_Timer_5 )
   {
     return 0;
   }
-  PSVECSubtract(pPos2, v6, &a_b);
+  PSVECSubtract(pPos2, vec2, &a_b);
   if ( a_b.z == a_b.x )
   {
     PSMTXIdentity(m);
@@ -5180,10 +5200,10 @@ YARARE_INFO *__cdecl EmAtkLineHitCk(Vec *pPos, Vec *pPos2, Vec *pCross, Vec *pNo
     rad = atan2f(a_b.z, a_b.x);
     PSMTXRotRad(m, 0x79, rad);
   }
-  TransMatrix(m, v6);
+  TransMatrix(m, vec2);
   if ( !PSMTXInverse(m, m) )
     PSMTXIdentity(m);
-  PartsPtr = cModel::getPartsPtr(v12, 0);
+  PartsPtr = cModel::getPartsPtr(player, 0);
   PSMTXMultVec(m, &PartsPtr->world_70, &a_b);
   if ( a_b.z < -10000.0 )
     return 0;
@@ -5191,7 +5211,7 @@ YARARE_INFO *__cdecl EmAtkLineHitCk(Vec *pPos, Vec *pPos2, Vec *pCross, Vec *pNo
     return 0;
   if ( a_b.x < -10000.0 )
     return 0;
-  result = emLineAtCk(v12, v6, pPos2, hit_len, 0x18u);
+  result = emLineAtCk(player, vec2, pPos2, hit_len, 0x18u);
   if ( !result )
     return 0;
   result->flag_24 |= 0x4000u;
@@ -5204,28 +5224,28 @@ YARARE_INFO *__cdecl EmAtkLineHitCk(Vec *pPos, Vec *pPos2, Vec *pCross, Vec *pNo
 // 1.1.0 FO: 0x001BBC90 | RVA: 0x001BC890 | VA: 0x005BC890 | code: same
 // called by: emWep_R1_Shot, emWep_R1_ShotArrow
 //======================================================================
-YARARE_INFO *__cdecl EmAtkLineHitCkSub(Vec *pPos, Vec *pPos2, Vec *pCross, Vec *pNorm)
+YARARE_INFO *EmAtkLineHitCkSub(Vec *pPos, Vec *pPos2, Vec *pCross, Vec *pNorm)
 {
-  Vec *v4; // ebx
-  double v5; // st4
-  double v6; // st6
-  double v7; // st4
-  double v8; // st5
-  double v9; // st6
-  cSubChar *v10; // esi
-  UNIT_BE_FLAG be_flag_4; // eax
-  cParts *PartsPtr; // eax
-  YARARE_INFO *result; // eax
-  float hit_len; // [esp+14h] [ebp-48h]
-  float b; // [esp+18h] [ebp-44h]
-  Vec a_b; // [esp+1Ch] [ebp-40h] BYREF
-  float m[3][4]; // [esp+28h] [ebp-34h] BYREF
+  Vec *vec2;
+  double v5;
+  double v6;
+  double v7;
+  double v8;
+  double v9;
+  cSubChar *partner;
+  UNIT_BE_FLAG be_flag;
+  cParts *PartsPtr;
+  YARARE_INFO *result;
+  float hit_len;
+  float b;
+  Vec a_b;
+  float m[3][4];
 
   if ( !pSUB )
     return 0;
   if ( cSatMgr::hitCheck(&EatMgr, pPos, pPos2, pCross, pNorm, (SAT_TYPE)0, 0x400000u) )
   {
-    v4 = pPos;
+    vec2 = pPos;
     v5 = pPos->x - pCross->x;
     v6 = v5 * v5;
     v7 = pPos->y - pCross->y;
@@ -5240,19 +5260,19 @@ YARARE_INFO *__cdecl EmAtkLineHitCkSub(Vec *pPos, Vec *pPos2, Vec *pCross, Vec *
     pNorm->x = 0.0;
     pNorm->y = 0.0;
     pNorm->z = 0.0;
-    v4 = pPos;
+    vec2 = pPos;
   }
-  v10 = pSUB;
-  be_flag_4 = pSUB->be_flag_4;
-  if ( (be_flag_4 & 1) == 0
-    || (be_flag_4 & 0x20) == 0
+  partner = pSUB;
+  be_flag = pSUB->be_flag_4;
+  if ( (be_flag & 1) == 0
+    || (be_flag & 0x20) == 0
     || pG->subHpCur_4FB8 <= 0
     || pSUB->m_DmgInfo_328.m_Flag_4
     || pSUB->m_DmgInfo_328.m_Timer_5 )
   {
     return 0;
   }
-  PSVECSubtract(pPos2, v4, &a_b);
+  PSVECSubtract(pPos2, vec2, &a_b);
   if ( a_b.z == a_b.x )
   {
     PSMTXIdentity(m);
@@ -5262,10 +5282,10 @@ YARARE_INFO *__cdecl EmAtkLineHitCkSub(Vec *pPos, Vec *pPos2, Vec *pCross, Vec *
     b = atan2f(a_b.z, a_b.x);
     PSMTXRotRad(m, 0x79, b);
   }
-  TransMatrix(m, v4);
+  TransMatrix(m, vec2);
   if ( !PSMTXInverse(m, m) )
     PSMTXIdentity(m);
-  PartsPtr = cModel::getPartsPtr(v10, 0);
+  PartsPtr = cModel::getPartsPtr(partner, 0);
   PSMTXMultVec(m, &PartsPtr->world_70, &a_b);
   if ( a_b.z < -10000.0 )
     return 0;
@@ -5273,7 +5293,7 @@ YARARE_INFO *__cdecl EmAtkLineHitCkSub(Vec *pPos, Vec *pPos2, Vec *pCross, Vec *
     return 0;
   if ( a_b.x < -10000.0 )
     return 0;
-  result = emLineAtCk(v10, v4, pPos2, hit_len, 0x18u);
+  result = emLineAtCk(partner, vec2, pPos2, hit_len, 0x18u);
   if ( !result )
     return 0;
   result->flag_24 |= 0x4000u;
@@ -5286,10 +5306,10 @@ YARARE_INFO *__cdecl EmAtkLineHitCkSub(Vec *pPos, Vec *pPos2, Vec *pCross, Vec *
 // 1.1.0 FO: 0x001BBF00 | RVA: 0x001BCB00 | VA: 0x005BCB00 | code: same
 // called by: EmAtkHitCk, em10TorchFrameAtkCkSub
 //======================================================================
-YARARE_INFO *__cdecl EmAtkHitSubCk2(ATK_INFO *pAtk, Vec *pPos, Vec *pPosOld)
+YARARE_INFO *EmAtkHitSubCk2(ATK_INFO *pAtk, Vec *pPos, Vec *pPosOld)
 {
-  YARARE_INFO *result; // eax
-  cParts *PartsPtr; // eax
+  YARARE_INFO *result;
+  cParts *PartsPtr;
 
   if ( !pSUB || pSUB->hp_324 <= 0 || pSUB->m_DmgInfo_328.m_Flag_4 || pSUB->m_DmgInfo_328.m_Timer_5 )
     return 0;
@@ -5309,26 +5329,26 @@ YARARE_INFO *__cdecl EmAtkHitSubCk2(ATK_INFO *pAtk, Vec *pPos, Vec *pPosOld)
 // 1.1.0 FO: 0x001BBFB0 | RVA: 0x001BCBB0 | VA: 0x005BCBB0 | code: same
 // called by: cSubChar::windowCheck, em10WindowCk2
 //======================================================================
-BOOL __cdecl EmRackCk(cEm *pEm, Vec *pPos, float dir)
+BOOL EmRackCk(cEm *pEm, Vec *pPos, float dir)
 {
-  uint32_t v3; // edi
-  double v4; // st7
-  char *v5; // ecx
-  double v6; // st3
-  double v7; // st5
-  double v8; // st3
-  double v9; // st4
-  double v10; // st5
-  const float *v11; // esi
-  double v12; // st7
-  double v14; // st7
-  float v15; // [esp+10h] [ebp-4Ch]
-  float v16; // [esp+14h] [ebp-48h]
-  float v17; // [esp+14h] [ebp-48h]
-  float v18; // [esp+18h] [ebp-44h]
-  float v19; // [esp+18h] [ebp-44h]
-  Vec src; // [esp+1Ch] [ebp-40h] BYREF
-  float m[3][4]; // [esp+28h] [ebp-34h] BYREF
+  uint32_t v3;
+  double v4;
+  char *blockSize;
+  double v6;
+  double v7;
+  double v8;
+  double v9;
+  double v10;
+  const float *v11;
+  double v12;
+  double v14;
+  float v15;
+  float v16;
+  float v17;
+  float v18;
+  float v19;
+  Vec src;
+  float m[3][4];
 
   PSMTXRotRad(m, 0x79, dir);
   TransMatrix(m, pPos);
@@ -5340,24 +5360,24 @@ BOOL __cdecl EmRackCk(cEm *pEm, Vec *pPos, float dir)
     v4 = 50.0;
     do
     {
-      v5 = (char *)EmMgr.m_Array_4 + v3 * EmMgr.m_blockSize_C;
-      if ( (*((_DWORD *)v5 + 1) & 0x201) == 1 && v5[0x100] == 0x55 && *((__int16 *)v5 + 0x192) > 0 )
+      blockSize = (char *)EmMgr.m_Array_4 + v3 * EmMgr.m_blockSize_C;
+      if ( (*((uint32_t *)blockSize + 1) & 0x201) == 1 && blockSize[0x100] == 0x55 && *((int16_t *)blockSize + 0x192) > 0 )
       {
-        v6 = pEm->pos_94.x - *((float *)v5 + 0x25);
+        v6 = pEm->pos_94.x - *((float *)blockSize + 0x25);
         v7 = v6 * v6;
-        v8 = pEm->pos_94.y - *((float *)v5 + 0x26);
+        v8 = pEm->pos_94.y - *((float *)blockSize + 0x26);
         v9 = v7;
-        v10 = pEm->pos_94.z - *((float *)v5 + 0x27);
+        v10 = pEm->pos_94.z - *((float *)blockSize + 0x27);
         v16 = v8 * v8 + v9 + v10 * v10;
         if ( v16 <= 25000000.0 )
         {
-          v11 = (const float *)(v5 + 0xC);
-          v18 = *((float *)v5 + 0x105) + v4;
-          v15 = v4 + *((float *)v5 + 0x107);
+          v11 = (const float *)(blockSize + 0xC);
+          v18 = *((float *)blockSize + 0x105) + v4;
+          v15 = v4 + *((float *)blockSize + 0x107);
           src.x = v18;
           src.y = 0.0;
           src.z = v15;
-          PSMTXMultVec((const float (*)[4])(v5 + 0xC), &src, &src);
+          PSMTXMultVec((const float (*)[4])(blockSize + 0xC), &src, &src);
           PSMTXMultVec(m, &src, &src);
           if ( src.x < 400.0 && src.x > -400.0 && src.z < 2000.0 && src.z > 0.0 && src.y < 1000.0 && src.y > -1000.0 )
             return 0;
@@ -5430,23 +5450,23 @@ BOOL __cdecl EmRackCk(cEm *pEm, Vec *pPos, float dir)
 // 1.1.0 FO: 0x001BC590 | RVA: 0x001BD190 | VA: 0x005BD190 | code: same
 // called by: EmSetDropItem, RandomItemSet
 //======================================================================
-BOOL __cdecl TrolleyItemSetCk(Vec *pPos, ITEM_ID item_id, uint32_t item_num)
+BOOL TrolleyItemSetCk(Vec *pPos, ITEM_ID item_id, uint32_t item_num)
 {
-  int v4; // edi
-  cModel *v5; // esi
-  uint8_t pParts_no; // [esp+7h] [ebp-11h] BYREF
-  Vec pos; // [esp+8h] [ebp-10h] BYREF
+  int v4;
+  cModel *pParent;
+  uint8_t pParts_no;
+  Vec pos;
 
-  if ( pG->curRoomId_4FAC != 0x21B )
+  if ( pG->curRoomId_4FAC != ROOM_R21B )
     return 0;
   v4 = 0;
   if ( !ObjMgr.m_nArray_8 )
     return 0;
   while ( 1 )
   {
-    v5 = (cObj *)((char *)ObjMgr.m_Array_4 + v4 * ObjMgr.m_blockSize_C);
-    if ( (v5->be_flag_4 & 0x201) == 1
-      && v5->id_100 == 0x3B
+    pParent = (cObj *)((char *)ObjMgr.m_Array_4 + v4 * ObjMgr.m_blockSize_C);
+    if ( (pParent->be_flag_4 & 0x201) == 1
+      && pParent->id_100 == 0x3B
       && cObjTrolley::ckTrolleyRide(
            (cObjTrolley *)((char *)ObjMgr.m_Array_4 + v4 * ObjMgr.m_blockSize_C),
            pPos,
@@ -5458,7 +5478,7 @@ BOOL __cdecl TrolleyItemSetCk(Vec *pPos, ITEM_ID item_id, uint32_t item_num)
     if ( ++v4 >= ObjMgr.m_nArray_8 )
       return 0;
   }
-  SceAtCreateItemAt(&pos, item_id, item_num, 0xFF, 0xFFFFFFFF, v5, pParts_no);
+  SceAtCreateItemAt(&pos, item_id, item_num, 0xFF, 0xFFFFFFFF, pParent, pParts_no);
   return 1;
 }
 
@@ -5468,25 +5488,25 @@ BOOL __cdecl TrolleyItemSetCk(Vec *pPos, ITEM_ID item_id, uint32_t item_num)
 // 1.1.0 FO: 0x001BC6A0 | RVA: 0x001BD2A0 | VA: 0x005BD2A0 | code: same
 // called by: EmSetDropItem, RandomItemSet
 //======================================================================
-BOOL __cdecl BullItemSetCk(Vec *pPos, ITEM_ID item_id, uint32_t item_num)
+BOOL BullItemSetCk(Vec *pPos, ITEM_ID item_id, uint32_t item_num)
 {
-  WORD curRoomId_4FAC; // ax
-  int v5; // edi
-  cModel *v6; // esi
-  uint8_t pParts_no; // [esp+7h] [ebp-11h] BYREF
-  Vec pos; // [esp+8h] [ebp-10h] BYREF
+  WORD curRoomId;
+  int v5;
+  cModel *pParent;
+  uint8_t pParts_no;
+  Vec pos;
 
-  curRoomId_4FAC = pG->curRoomId_4FAC;
-  if ( curRoomId_4FAC != 0x30F && curRoomId_4FAC != 0x334 )
+  curRoomId = pG->curRoomId_4FAC;
+  if ( curRoomId != ROOM_R30F && curRoomId != ROOM_R334 )
     return 0;
   v5 = 0;
   if ( !ObjMgr.m_nArray_8 )
     return 0;
   while ( 1 )
   {
-    v6 = (cObj *)((char *)ObjMgr.m_Array_4 + v5 * ObjMgr.m_blockSize_C);
-    if ( (v6->be_flag_4 & 0x201) == 1
-      && v6->id_100 == 0x3E
+    pParent = (cObj *)((char *)ObjMgr.m_Array_4 + v5 * ObjMgr.m_blockSize_C);
+    if ( (pParent->be_flag_4 & 0x201) == 1
+      && pParent->id_100 == 0x3E
       && cObjBull::ckBullRide(
            (cObjBull *)((char *)ObjMgr.m_Array_4 + v5 * ObjMgr.m_blockSize_C),
            pPos,
@@ -5498,7 +5518,7 @@ BOOL __cdecl BullItemSetCk(Vec *pPos, ITEM_ID item_id, uint32_t item_num)
     if ( ++v5 >= ObjMgr.m_nArray_8 )
       return 0;
   }
-  SceAtCreateItemAt(&pos, item_id, item_num, 0xFF, 0xFFFFFFFF, v6, pParts_no);
+  SceAtCreateItemAt(&pos, item_id, item_num, 0xFF, 0xFFFFFFFF, pParent, pParts_no);
   return 1;
 }
 
@@ -5508,30 +5528,30 @@ BOOL __cdecl BullItemSetCk(Vec *pPos, ITEM_ID item_id, uint32_t item_num)
 // 1.1.0 FO: 0x001BC7D0 | RVA: 0x001BD3D0 | VA: 0x005BD3D0 | code: same
 // called by: cSubWep::addSpeed
 //======================================================================
-BOOL __cdecl VehicleAdjust(Vec *pPos)
+BOOL VehicleAdjust(Vec *pPos)
 {
-  cObjTrolley *pNext_8; // esi
-  WORD curRoomId_4FAC; // ax
-  cObjBull *m_pAlive_14; // esi
-  float v5; // ecx
-  float v6; // edx
-  float y; // edx
-  float z; // eax
-  Vec pPos2; // [esp+8h] [ebp-10h] BYREF
+  cObjTrolley *pNext;
+  WORD curRoomId;
+  cObjBull *pAlive;
+  float v5;
+  float v6;
+  float y;
+  float z;
+  Vec pPos2;
 
-  if ( pG->curRoomId_4FAC != 0x21B || (pNext_8 = (cObjTrolley *)ObjMgr.m_pAlive_14) == 0 )
+  if ( pG->curRoomId_4FAC != ROOM_R21B || (pNext = (cObjTrolley *)ObjMgr.m_pAlive_14) == 0 )
   {
 LABEL_6:
-    curRoomId_4FAC = pG->curRoomId_4FAC;
-    if ( curRoomId_4FAC == 0x30F || curRoomId_4FAC == 0x334 )
+    curRoomId = pG->curRoomId_4FAC;
+    if ( curRoomId == ROOM_R30F || curRoomId == ROOM_R334 )
     {
-      m_pAlive_14 = (cObjBull *)ObjMgr.m_pAlive_14;
+      pAlive = (cObjBull *)ObjMgr.m_pAlive_14;
       if ( ObjMgr.m_pAlive_14 )
       {
-        while ( m_pAlive_14->id_100 != 0x3E || !cObjBull::ckBullRideAdjust(m_pAlive_14, pPos, &pPos2) )
+        while ( pAlive->id_100 != 0x3E || !cObjBull::ckBullRideAdjust(pAlive, pPos, &pPos2) )
         {
-          m_pAlive_14 = (cObjBull *)m_pAlive_14->pNext_8;
-          if ( !m_pAlive_14 )
+          pAlive = (cObjBull *)pAlive->pNext_8;
+          if ( !pAlive )
             goto LABEL_12;
         }
         y = pPos2.y;
@@ -5546,10 +5566,10 @@ LABEL_12:
     }
     return 0;
   }
-  while ( pNext_8->id_100 != 0x3B || !cObjTrolley::ckTrolleyRideAdjust(pNext_8, pPos, &pPos2) )
+  while ( pNext->id_100 != 0x3B || !cObjTrolley::ckTrolleyRideAdjust(pNext, pPos, &pPos2) )
   {
-    pNext_8 = (cObjTrolley *)pNext_8->pNext_8;
-    if ( !pNext_8 )
+    pNext = (cObjTrolley *)pNext->pNext_8;
+    if ( !pNext )
       goto LABEL_6;
   }
   v5 = pPos2.y;
@@ -5566,7 +5586,7 @@ LABEL_12:
 // 1.1.0 FO: 0x001BC920 | RVA: 0x001BD520 | VA: 0x005BD520 | code: same
 // called by: PlWepHitCheck2, PlWepHitCheck3, cObjLaser::setBulletSub
 //======================================================================
-uint32_t __cdecl GetWepTargetListBomb(
+uint32_t GetWepTargetListBomb(
         Vec *pPos,
         float radius,
         TARGET_WK *pTbl,
@@ -5574,73 +5594,73 @@ uint32_t __cdecl GetWepTargetListBomb(
         uint16_t wep_no,
         uint32_t flag)
 {
-  double v6; // st7
-  uint16_t v7; // di
-  uint32_t v8; // edx
-  uint32_t v9; // eax
-  bool v10; // cf
-  cParts *v11; // ebx
-  UNIT_BE_FLAG be_flag_4; // eax
-  unsigned __int8 v13; // al
-  double v14; // st6
-  YARARE_INFO *v15; // eax
-  YARARE_INFO *v16; // esi
-  uint16_t flag_24; // ax
-  int v18; // edi
-  int16_t parts_no_26; // ax
-  cParts *v20; // eax
-  double height_1C; // st7
-  const float *v22; // edi
-  uint32_t v23; // ecx
-  double v24; // st5
-  double v25; // st3
-  double v26; // st6
-  double v27; // st3
-  char v28; // al
-  signed int v29; // edx
-  signed int v30; // edi
-  char *v31; // esi
-  YARARE_INFO **p_yarare_4; // ecx
-  signed int v33; // ebx
-  YARARE_INFO **v34; // ecx
-  unsigned int v35; // esi
-  YARARE_INFO **v36; // edx
-  YARARE_INFO *v37; // edi
-  YARARE_INFO *v38; // ebx
-  YARARE_INFO *v39; // eax
-  YARARE_INFO *v40; // edi
-  YARARE_INFO *v41; // eax
-  YARARE_INFO *v42; // edi
-  YARARE_INFO *v43; // ebx
-  YARARE_INFO *v44; // eax
-  YARARE_INFO *v45; // edi
-  YARARE_INFO *v46; // ebx
-  YARARE_INFO *v47; // eax
-  YARARE_INFO **v48; // edx
-  int v49; // ebx
-  YARARE_INFO *v50; // esi
-  YARARE_INFO *v51; // eax
-  YARARE_INFO *v53; // [esp+18h] [ebp-54h]
-  uint32_t v54; // [esp+28h] [ebp-44h]
-  uint32_t v55; // [esp+28h] [ebp-44h]
-  float height; // [esp+2Ch] [ebp-40h]
-  float v57; // [esp+2Ch] [ebp-40h]
-  cParts *v58; // [esp+30h] [ebp-3Ch]
-  signed int v59; // [esp+30h] [ebp-3Ch]
-  signed int v60; // [esp+34h] [ebp-38h]
-  int v61; // [esp+3Ch] [ebp-30h]
-  float v62; // [esp+40h] [ebp-2Ch]
-  int v63; // [esp+40h] [ebp-2Ch]
-  Vec b; // [esp+44h] [ebp-28h] BYREF
-  Vec ab; // [esp+50h] [ebp-1Ch] BYREF
-  Vec a; // [esp+5Ch] [ebp-10h] BYREF
+  double radius2;
+  uint16_t wep_no2;
+  uint32_t v8;
+  uint32_t v9;
+  bool flag2;
+  cParts *pEm;
+  UNIT_BE_FLAG be_flag;
+  uint8_t id2;
+  double v14;
+  YARARE_INFO *yarareInfo;
+  YARARE_INFO *yarareInfo2;
+  uint16_t flag3;
+  int v18;
+  int16_t parts_no;
+  cParts *part;
+  double height2;
+  const float *mat;
+  uint32_t mask;
+  double v24;
+  double v25;
+  double v26;
+  double v27;
+  char v28;
+  int v29;
+  int v30;
+  char *v31;
+  YARARE_INFO **p_yarare;
+  int v33;
+  YARARE_INFO **p_yarare2;
+  uint32_t v35;
+  YARARE_INFO **v36;
+  YARARE_INFO *yarareInfo3;
+  YARARE_INFO *yarareInfo4;
+  YARARE_INFO *yarareInfo5;
+  YARARE_INFO *yarareInfo6;
+  YARARE_INFO *yarareInfo7;
+  YARARE_INFO *yarareInfo8;
+  YARARE_INFO *yarareInfo9;
+  YARARE_INFO *yarareInfo10;
+  YARARE_INFO *yarareInfo11;
+  YARARE_INFO *yarareInfo12;
+  YARARE_INFO *yarareInfo13;
+  YARARE_INFO **p_yarare3;
+  int v49;
+  YARARE_INFO *yarareInfo14;
+  YARARE_INFO *yarareInfo15;
+  YARARE_INFO *yarareInfo16;
+  uint32_t v54;
+  uint32_t v55;
+  float height;
+  float v57;
+  cParts *part2;
+  int v59;
+  int v60;
+  int v61;
+  float radius3;
+  int v63;
+  Vec b;
+  Vec ab;
+  Vec a;
 
-  v6 = radius;
-  v7 = wep_no;
-  if ( wep_no == 0xD || wep_no > 0x11u && wep_no <= 0x13u )
+  radius2 = radius;
+  wep_no2 = wep_no;
+  if ( wep_no == WEP_ROCKET_LAUNCHER_SPECIAL || wep_no > WEP_MATILDA && wep_no <= WEP_HAND_GRENADE )
   {
     PlBombHitCk(pPos, radius);
-    v6 = radius;
+    radius2 = radius;
   }
   v8 = 0;
   v9 = 0;
@@ -5648,186 +5668,186 @@ uint32_t __cdecl GetWepTargetListBomb(
   v54 = 0;
   if ( (int)EmMgr.m_nArray_8 > 0 )
   {
-    v10 = EmMgr.m_nArray_8 != 0;
+    flag2 = EmMgr.m_nArray_8 != 0;
     do
     {
-      if ( v10 )
-        v11 = (cParts *)((char *)EmMgr.m_Array_4 + v9 * EmMgr.m_blockSize_C);
+      if ( flag2 )
+        pEm = (cParts *)((char *)EmMgr.m_Array_4 + v9 * EmMgr.m_blockSize_C);
       else
-        v11 = 0;
-      be_flag_4 = v11->be_flag_4;
-      v58 = v11;
-      if ( (be_flag_4 & 1) != 0 && (be_flag_4 & 0x20) != 0 )
+        pEm = 0;
+      be_flag = pEm->be_flag_4;
+      part2 = pEm;
+      if ( (be_flag & 1) != 0 && (be_flag & 0x20) != 0 )
       {
-        v13 = LOBYTE(v11->mat_F8[0][2]);
-        if ( (v13 >= 0x10u || v13 == 3 || v13 == 4)
-          && SLOWORD(v11[1].cloth_unk_dist_14C) > 0
-          && !LOBYTE(v11[1].field_150.y)
-          && !BYTE1(v11[1].field_150.y)
-          && (v7 != 0xE || v13 != 0x5F)
-          && ((flag & 1) == 0 || v13 != 3 && v13 != 4)
-          && (v7 != 0x14 && v7 != 0x17 || v13 != 3) )
+        id2 = LOBYTE(pEm->mat_F8[0][2]);
+        if ( (id2 >= 0x10u || id2 == 3 || id2 == 4)
+          && SLOWORD(pEm[1].cloth_unk_dist_14C) > 0
+          && !LOBYTE(pEm[1].field_150.y)
+          && !BYTE1(pEm[1].field_150.y)
+          && (wep_no2 != 0xE || id2 != 0x5F)
+          && ((flag & 1) == 0 || id2 != 3 && id2 != 4)
+          && (wep_no2 != 0x14 && wep_no2 != 0x17 || id2 != 3) )
         {
-          if ( v7 == 0x2E )
+          if ( wep_no2 == 0x2E )
           {
-            switch ( v13 )
+            switch ( id2 )
             {
-              case 0x10u:
-              case 0x11u:
-              case 0x12u:
-              case 0x13u:
-              case 0x14u:
-              case 0x15u:
-              case 0x16u:
-              case 0x17u:
-              case 0x19u:
-              case 0x1Au:
-              case 0x1Bu:
-              case 0x1Cu:
-              case 0x1Du:
-              case 0x1Eu:
-              case 0x1Fu:
-              case 0x20u:
-              case 0x22u:
-              case 0x23u:
-              case 0x24u:
-              case 0x25u:
-              case 0x26u:
-              case 0x27u:
-              case 0x28u:
-              case 0x29u:
-              case 0x2Au:
-              case 0x2Bu:
-              case 0x2Cu:
-              case 0x2Du:
-              case 0x2Eu:
-              case 0x31u:
-              case 0x32u:
-              case 0x35u:
-              case 0x36u:
-              case 0x38u:
-              case 0x39u:
-              case 0x3Au:
-              case 0x3Bu:
-              case 0x3Cu:
-              case 0x40u:
-              case 0x41u:
-              case 0x42u:
-              case 0x43u:
-              case 0x44u:
-              case 0x45u:
-              case 0x46u:
-              case 0x47u:
-              case 0x48u:
-              case 0x49u:
-              case 0x4Au:
-              case 0x4Cu:
-              case 0x4Du:
-              case 0x4Fu:
-              case 0x50u:
-              case 0x51u:
-              case 0x52u:
-              case 0x53u:
-              case 0x54u:
-              case 0x55u:
-              case 0x56u:
-              case 0x57u:
-              case 0x58u:
-              case 0x59u:
-              case 0x5Au:
-              case 0x5Bu:
-              case 0x5Cu:
-              case 0x5Eu:
-              case 0x5Fu:
-              case 0x60u:
-              case 0x61u:
+              case 0x10:
+              case 0x11:
+              case 0x12:
+              case 0x13:
+              case 0x14:
+              case 0x15:
+              case 0x16:
+              case 0x17:
+              case 0x19:
+              case 0x1A:
+              case 0x1B:
+              case 0x1C:
+              case 0x1D:
+              case 0x1E:
+              case 0x1F:
+              case 0x20:
+              case 0x22:
+              case 0x23:
+              case 0x24:
+              case 0x25:
+              case 0x26:
+              case 0x27:
+              case 0x28:
+              case 0x29:
+              case 0x2A:
+              case 0x2B:
+              case 0x2C:
+              case 0x2D:
+              case 0x2E:
+              case 0x31:
+              case 0x32:
+              case 0x35:
+              case 0x36:
+              case 0x38:
+              case 0x39:
+              case 0x3A:
+              case 0x3B:
+              case 0x3C:
+              case 0x40:
+              case 0x41:
+              case 0x42:
+              case 0x43:
+              case 0x44:
+              case 0x45:
+              case 0x46:
+              case 0x47:
+              case 0x48:
+              case 0x49:
+              case 0x4A:
+              case 0x4C:
+              case 0x4D:
+              case 0x4F:
+              case 0x50:
+              case 0x51:
+              case 0x52:
+              case 0x53:
+              case 0x54:
+              case 0x55:
+              case 0x56:
+              case 0x57:
+              case 0x58:
+              case 0x59:
+              case 0x5A:
+              case 0x5B:
+              case 0x5C:
+              case 0x5E:
+              case 0x5F:
+              case 0x60:
+              case 0x61:
                 goto LABEL_29;
-              case 0x5Du:
-                if ( BYTE1(v11->mat_F8[0][2]) == 4 )
+              case 0x5D:
+                if ( BYTE1(pEm->mat_F8[0][2]) == 4 )
                   goto LABEL_86;
 LABEL_29:
-                if ( IsGanado(v13) && BYTE1(v11->mat_F8[0][2]) == 6 )
+                if ( IsGanado(id2) && BYTE1(pEm->mat_F8[0][2]) == 6 )
                   goto LABEL_85;
-                v6 = radius;
+                radius2 = radius;
                 break;
               default:
                 goto LABEL_86;
             }
           }
-          switch ( LOBYTE(v11->mat_F8[0][2]) )
+          switch ( LOBYTE(pEm->mat_F8[0][2]) )
           {
             case 3:
-              v62 = v6;
+              radius3 = radius2;
               v14 = 3000.0;
               goto LABEL_35;
             case 4:
-              v62 = v6;
+              radius3 = radius2;
               v14 = 1500.0;
 LABEL_35:
-              if ( v14 < v6 )
-                v62 = v14;
+              if ( v14 < radius2 )
+                radius3 = v14;
               break;
             default:
-              v62 = v6;
+              radius3 = radius2;
               break;
           }
-          height = v62;
-          switch ( v7 )
+          height = radius3;
+          switch ( wep_no2 )
           {
-            case 0xDu:
-            case 0x12u:
-            case 0x13u:
-            case 0x2Du:
-              if ( v62 > 2000.0 )
+            case 0xD:
+            case 0x12:
+            case 0x13:
+            case 0x2D:
+              if ( radius3 > 2000.0 )
                 height = 2000.0;
               break;
             default:
               break;
           }
-          v15 = emSphereAtCk((cEm *)v11, pPos, pPos, v62, height, v7);
-          v16 = v15;
-          v53 = v15;
-          if ( v15 )
+          yarareInfo = emSphereAtCk((cEm *)pEm, pPos, pPos, radius3, height, wep_no2);
+          yarareInfo2 = yarareInfo;
+          yarareInfo16 = yarareInfo;
+          if ( yarareInfo )
           {
-            v15->flag_24 &= ~0x4000u;
-            flag_24 = v15->flag_24;
-            v18 = (flag_24 & 6) != 0 ? ~(_BYTE)flag_24 & 2 : 1;
-            parts_no_26 = v16->parts_no_26;
-            v20 = parts_no_26 ? cModel::getPartsPtr((cModel *)v11, parts_no_26 - 1) : v11;
-            b = v16->offset_0;
-            a = v16->offset_0;
-            height_1C = v16->height_1C;
+            yarareInfo->flag_24 &= ~0x4000u;
+            flag3 = yarareInfo->flag_24;
+            v18 = (flag3 & 6) != 0 ? ~(uint8_t)flag3 & 2 : 1;
+            parts_no = yarareInfo2->parts_no_26;
+            part = parts_no ? cModel::getPartsPtr((cModel *)pEm, parts_no - 1) : pEm;
+            b = yarareInfo2->offset_0;
+            a = yarareInfo2->offset_0;
+            height2 = yarareInfo2->height_1C;
             if ( v18 )
             {
               if ( v18 == 2 )
-                a.z = height_1C + a.z;
+                a.z = height2 + a.z;
               else
-                a.y = height_1C + a.y;
+                a.y = height2 + a.y;
             }
             else
             {
-              a.x = height_1C + a.x;
+              a.x = height2 + a.x;
             }
-            v22 = v20->mat_C[0];
-            PSMTXMultVec(v20->mat_C, &a, &a);
-            PSMTXMultVec((const float (*)[4])v22, &b, &b);
+            mat = part->mat_C[0];
+            PSMTXMultVec(part->mat_C, &a, &a);
+            PSMTXMultVec((const float (*)[4])mat, &b, &b);
             PSVECAdd(&a, &b, &ab);
             PSVECScale(&ab, &ab, 0.5);
-            if ( (flag & 0x10) != 0 || SLOBYTE(v16->flag_24) < 0 )
+            if ( (flag & 0x10) != 0 || SLOBYTE(yarareInfo2->flag_24) < 0 )
               goto LABEL_62;
-            v23 = 0;
-            if ( wep_no != 0x10 )
-              v23 = 0x400000;
+            mask = 0;
+            if ( wep_no != WEP_KNIFE )
+              mask = 0x400000;
             if ( (v24 = pPos->z - ab.z,
                   v25 = pPos->x - ab.x,
                   v26 = v25 * v25,
                   v27 = pPos->y - ab.y,
                   v57 = v27 * v27 + v26 + v24 * v24,
-                  v57 <= v62 * 0.300000011920929 * (v62 * 0.300000011920929))
-              && (v28 = LOBYTE(v11->mat_F8[0][2]), v28 != 3)
+                  v57 <= radius3 * 0.300000011920929 * (radius3 * 0.300000011920929))
+              && (v28 = LOBYTE(pEm->mat_F8[0][2]), v28 != 3)
               && v28 != 4
               && v28 != 0x39
-              || !cSatMgr::hitCheck(&EatMgr, pPos, &ab, 0, 0, (SAT_TYPE)0, v23) )
+              || !cSatMgr::hitCheck(&EatMgr, pPos, &ab, 0, 0, (SAT_TYPE)0, mask) )
             {
 LABEL_62:
               if ( v60 >= (int)num )
@@ -5839,35 +5859,35 @@ LABEL_62:
                   if ( (int)(num - 1) >= 4 )
                   {
                     v31 = 0;
-                    p_yarare_4 = &pTbl[2].yarare_4;
+                    p_yarare = &pTbl[2].yarare_4;
                     do
                     {
-                      if ( p_yarare_4[0xFFFFFFFE]->len_28 >= (double)(*(YARARE_INFO **)((char *)&pTbl->yarare_4
-                                                                                      + (_DWORD)v31))->len_28 )
+                      if ( p_yarare[-2]->len_28 >= (double)(*(YARARE_INFO **)((char *)&pTbl->yarare_4
+                                                                                      + (uint32_t)v31))->len_28 )
                       {
                         v30 = v29;
-                        v31 = (char *)p_yarare_4 + 0xFFFFFFF4 - (_DWORD)pTbl;
+                        v31 = (char *)p_yarare + 0xFFFFFFF4 - (uint32_t)pTbl;
                       }
-                      if ( (*p_yarare_4)->len_28 >= (double)(*(YARARE_INFO **)((char *)&pTbl->yarare_4 + (_DWORD)v31))->len_28 )
+                      if ( (*p_yarare)->len_28 >= (double)(*(YARARE_INFO **)((char *)&pTbl->yarare_4 + (uint32_t)v31))->len_28 )
                       {
                         v30 = v29 + 1;
-                        v31 = (char *)p_yarare_4 + 0xFFFFFFFC - (_DWORD)pTbl;
+                        v31 = (char *)p_yarare + 0xFFFFFFFC - (uint32_t)pTbl;
                       }
-                      if ( p_yarare_4[2]->len_28 >= (double)(*(YARARE_INFO **)((char *)&pTbl->yarare_4 + (_DWORD)v31))->len_28 )
+                      if ( p_yarare[2]->len_28 >= (double)(*(YARARE_INFO **)((char *)&pTbl->yarare_4 + (uint32_t)v31))->len_28 )
                       {
                         v30 = v29 + 2;
-                        v31 = (char *)p_yarare_4 + 4 - (_DWORD)pTbl;
+                        v31 = (char *)p_yarare + 4 - (uint32_t)pTbl;
                       }
-                      if ( p_yarare_4[4]->len_28 >= (double)(*(YARARE_INFO **)((char *)&pTbl->yarare_4 + (_DWORD)v31))->len_28 )
+                      if ( p_yarare[4]->len_28 >= (double)(*(YARARE_INFO **)((char *)&pTbl->yarare_4 + (uint32_t)v31))->len_28 )
                       {
                         v30 = v29 + 3;
-                        v31 = (char *)p_yarare_4 + 0xC - (_DWORD)pTbl;
+                        v31 = (char *)p_yarare + 0xC - (uint32_t)pTbl;
                       }
                       v29 += 4;
-                      p_yarare_4 += 8;
+                      p_yarare += 8;
                     }
                     while ( v29 < (int)(num - 3) );
-                    v16 = v53;
+                    yarareInfo2 = yarareInfo16;
                   }
                   if ( v29 < (int)num )
                   {
@@ -5882,31 +5902,31 @@ LABEL_62:
                       ++v29;
                     }
                     while ( v29 < (int)num );
-                    v11 = v58;
+                    pEm = part2;
                   }
                 }
-                if ( v16->len_28 < (double)pTbl[v30].yarare_4->len_28 )
+                if ( yarareInfo2->len_28 < (double)pTbl[v30].yarare_4->len_28 )
                 {
-                  pTbl[v30].yarare_4 = v16;
-                  pTbl[v30].em_0 = (cEm *)v11;
+                  pTbl[v30].yarare_4 = yarareInfo2;
+                  pTbl[v30].em_0 = (cEm *)pEm;
                 }
               }
               else
               {
-                pTbl[v60].yarare_4 = v16;
-                pTbl[v60++].em_0 = (cEm *)v11;
+                pTbl[v60].yarare_4 = yarareInfo2;
+                pTbl[v60++].em_0 = (cEm *)pEm;
               }
             }
           }
 LABEL_85:
-          v6 = radius;
-          v7 = wep_no;
+          radius2 = radius;
+          wep_no2 = wep_no;
         }
       }
 LABEL_86:
       v9 = v54 + 1;
       v54 = v9;
-      v10 = v9 < EmMgr.m_nArray_8;
+      flag2 = v9 < EmMgr.m_nArray_8;
     }
     while ( (int)v9 < (int)EmMgr.m_nArray_8 );
     v8 = v60;
@@ -5914,7 +5934,7 @@ LABEL_86:
   if ( (int)(v8 - 1) <= 0 )
     return v8;
   v61 = 1;
-  v34 = &pTbl->yarare_4;
+  p_yarare2 = &pTbl->yarare_4;
   v63 = v8 - 1;
   v55 = v8 - 1;
   do
@@ -5924,49 +5944,49 @@ LABEL_86:
     {
       if ( v63 >= 4 )
       {
-        v35 = ((unsigned int)(v60 - v61 - 4) >> 2) + 1;
-        v36 = v34 + 4;
+        v35 = ((uint32_t)(v60 - v61 - 4) >> 2) + 1;
+        v36 = p_yarare2 + 4;
         v59 = v61 + 4 * v35;
         do
         {
-          v37 = *v34;
-          v38 = v36[0xFFFFFFFE];
-          if ( v38->len_28 < (double)(*v34)->len_28 )
+          yarareInfo3 = *p_yarare2;
+          yarareInfo4 = v36[-2];
+          if ( yarareInfo4->len_28 < (double)(*p_yarare2)->len_28 )
           {
-            v39 = v34[0xFFFFFFFF];
-            *v34 = v38;
-            v34[0xFFFFFFFF] = v36[0xFFFFFFFD];
-            v36[0xFFFFFFFE] = v37;
-            v36[0xFFFFFFFD] = v39;
+            yarareInfo5 = p_yarare2[-1];
+            *p_yarare2 = yarareInfo4;
+            p_yarare2[-1] = v36[-3];
+            v36[-2] = yarareInfo3;
+            v36[-3] = yarareInfo5;
           }
-          v40 = *v34;
-          if ( (*v36)->len_28 < (double)(*v34)->len_28 )
+          yarareInfo6 = *p_yarare2;
+          if ( (*v36)->len_28 < (double)(*p_yarare2)->len_28 )
           {
-            v41 = v34[0xFFFFFFFF];
-            *v34 = *v36;
-            v34[0xFFFFFFFF] = v36[0xFFFFFFFF];
-            *v36 = v40;
-            v36[0xFFFFFFFF] = v41;
+            yarareInfo7 = p_yarare2[-1];
+            *p_yarare2 = *v36;
+            p_yarare2[-1] = v36[-1];
+            *v36 = yarareInfo6;
+            v36[-1] = yarareInfo7;
           }
-          v42 = *v34;
-          v43 = v36[2];
-          if ( v43->len_28 < (double)(*v34)->len_28 )
+          yarareInfo8 = *p_yarare2;
+          yarareInfo9 = v36[2];
+          if ( yarareInfo9->len_28 < (double)(*p_yarare2)->len_28 )
           {
-            v44 = v34[0xFFFFFFFF];
-            *v34 = v43;
-            v34[0xFFFFFFFF] = v36[1];
-            v36[2] = v42;
-            v36[1] = v44;
+            yarareInfo10 = p_yarare2[-1];
+            *p_yarare2 = yarareInfo9;
+            p_yarare2[-1] = v36[1];
+            v36[2] = yarareInfo8;
+            v36[1] = yarareInfo10;
           }
-          v45 = *v34;
-          v46 = v36[4];
-          if ( v46->len_28 < (double)(*v34)->len_28 )
+          yarareInfo11 = *p_yarare2;
+          yarareInfo12 = v36[4];
+          if ( yarareInfo12->len_28 < (double)(*p_yarare2)->len_28 )
           {
-            v47 = v34[0xFFFFFFFF];
-            *v34 = v46;
-            v34[0xFFFFFFFF] = v36[3];
-            v36[4] = v45;
-            v36[3] = v47;
+            yarareInfo13 = p_yarare2[-1];
+            *p_yarare2 = yarareInfo12;
+            p_yarare2[-1] = v36[3];
+            v36[4] = yarareInfo11;
+            v36[3] = yarareInfo13;
           }
           v36 += 8;
           --v35;
@@ -5975,20 +5995,20 @@ LABEL_86:
       }
       if ( v59 < v60 )
       {
-        v48 = &pTbl[v59].yarare_4;
+        p_yarare3 = &pTbl[v59].yarare_4;
         v49 = v60 - v59;
         do
         {
-          v50 = *v34;
-          if ( (*v48)->len_28 < (double)(*v34)->len_28 )
+          yarareInfo14 = *p_yarare2;
+          if ( (*p_yarare3)->len_28 < (double)(*p_yarare2)->len_28 )
           {
-            v51 = v34[0xFFFFFFFF];
-            *v34 = *v48;
-            v34[0xFFFFFFFF] = v48[0xFFFFFFFF];
-            *v48 = v50;
-            v48[0xFFFFFFFF] = v51;
+            yarareInfo15 = p_yarare2[-1];
+            *p_yarare2 = *p_yarare3;
+            p_yarare2[-1] = p_yarare3[-1];
+            *p_yarare3 = yarareInfo14;
+            p_yarare3[-1] = yarareInfo15;
           }
-          v48 += 2;
+          p_yarare3 += 2;
           --v49;
         }
         while ( v49 );
@@ -5996,7 +6016,7 @@ LABEL_86:
     }
     --v63;
     ++v61;
-    v34 += 2;
+    p_yarare2 += 2;
     --v55;
   }
   while ( v55 );
@@ -6008,29 +6028,30 @@ LABEL_86:
 // FO: 0x001BD0F0 | RVA: 0x001BDCF0 | VA: 0x005BDCF0 | address: VERIFIED
 // 1.1.0 FO: 0x001BD220 | RVA: 0x001BDE20 | VA: 0x005BDE20 | code: same
 // called by: Obj41AtkCk, cObj12::throwMove, em09AtkCk, em10AtkCk, em10CsawHitCk, em24AtkCk, em25AtkCk, em26AtkCk (+38 more)
+// does: Tests an enemy attack against the player and the partner. Returns bit 1 for the player, 2 for the partner.
 //======================================================================
-int __cdecl EmAtkHitCk(ATK_INFO *pAtk, Vec *pPos, Vec *pPosOld, uint32_t flag)
+int EmAtkHitCk(ATK_INFO *pAtk, Vec *pPos, Vec *pPosOld, uint32_t flag)
 {
-  int v4; // edi
-  int v5; // ebx
-  YARARE_INFO *v6; // eax
+  int v4;
+  int emAtkHitCk2Ret;
+  YARARE_INFO *yarareInfo;
 
   v4 = 0;
-  v5 = EmAtkHitCk2(pAtk, pPos, pPosOld);
-  if ( v5 )
+  emAtkHitCk2Ret = EmAtkHitCk2(pAtk, pPos, pPosOld);
+  if ( emAtkHitCk2Ret )
   {
     LifeDownSet2(pPL, pAtk->power_8, 0, (pAtk->flag_A & 4) != 0);
     if ( (pAtk->flag_A & 8) != 0 )
       pG->playerHpCur_4FB4 = 0;
-    PlSetDamage(v5 - 1, 0, 0);
+    PlSetDamage(emAtkHitCk2Ret - 1, 0, 0);
     v4 = 1;
   }
   if ( !flag )
   {
-    v6 = EmAtkHitSubCk2(pAtk, pPos, pPosOld);
-    if ( v6 )
+    yarareInfo = EmAtkHitSubCk2(pAtk, pPos, pPosOld);
+    if ( yarareInfo )
     {
-      cDmgInfo::set_0(&pSUB->m_DmgInfo_328, 0, 0xAu, 0x18u, pPosOld, v6->len_28, v6);
+      cDmgInfo::set_0(&pSUB->m_DmgInfo_328, 0, 0xAu, 0x18u, pPosOld, yarareInfo->len_28, yarareInfo);
       return v4 | 2;
     }
   }
@@ -6042,21 +6063,22 @@ int __cdecl EmAtkHitCk(ATK_INFO *pAtk, Vec *pPos, Vec *pPosOld, uint32_t flag)
 // FO: 0x001BD1D0 | RVA: 0x001BDDD0 | VA: 0x005BDDD0 | address: VERIFIED
 // 1.1.0 FO: 0x001BD300 | RVA: 0x001BDF00 | VA: 0x005BDF00 | code: same
 // called by: EmSetDropItem
+// does: Drops the random item chosen by RandomItemCk.
 //======================================================================
-void __cdecl RandomItemSet(cEm *pEm)
+void RandomItemSet(cEm *pEm)
 {
-  cEm *v1; // esi
-  Vec *p_pos_94; // esi
-  ITEM_ID item_id[2]; // [esp+4h] [ebp-4h] BYREF
+  cEm *em;
+  Vec *p_pos;
+  ITEM_ID item_id[2];
 
-  v1 = pEm;
+  em = pEm;
   if ( RandomItemCk(pEm->id_100, (uint32_t *)item_id, (uint32_t *)&pEm, 0) )
   {
-    p_pos_94 = &v1->pos_94;
-    if ( !TrolleyItemSetCk(p_pos_94, item_id[0], (uint32_t)pEm)
-      && !BullItemSetCk(p_pos_94, item_id[0], (uint32_t)pEm) )
+    p_pos = &em->pos_94;
+    if ( !TrolleyItemSetCk(p_pos, item_id[0], (uint32_t)pEm)
+      && !BullItemSetCk(p_pos, item_id[0], (uint32_t)pEm) )
     {
-      SceAtCreateItemAt(p_pos_94, item_id[0], (uint32_t)pEm, 0xFF, 0xFFFFFFFF, 0, 0xFFFF);
+      SceAtCreateItemAt(p_pos, item_id[0], (uint32_t)pEm, 0xFF, 0xFFFFFFFF, 0, 0xFFFF);
     }
   }
 }
@@ -6066,34 +6088,35 @@ void __cdecl RandomItemSet(cEm *pEm)
 // FO: 0x001BD270 | RVA: 0x001BDE70 | VA: 0x005BDE70 | address: VERIFIED
 // 1.1.0 FO: 0x001BD3A0 | RVA: 0x001BDFA0 | VA: 0x005BDFA0 | code: same
 // called by: em10_R1_Die_Bomb, em10_R1_Die_Cramp, em10_R1_Die_Normal, em22_R1_Die_Lost, em23_R1_Die_Normal, em25_R1_Die_Big, em25_R1_Die_Normal, em26_R1_Die_Normal (+13 more)
+// does: Drops the fixed item of an enemy, once.
 //======================================================================
-void __cdecl EmSetDropItem(cEm *pEm)
+void EmSetDropItem(cEm *pEm)
 {
-  uint16_t Item_id_3DE; // cx
-  UNIT_BE_FLAG be_flag_4; // eax
-  uint32_t v3; // ecx
-  uint32_t ret_id; // [esp+4h] [ebp-18h] BYREF
-  uint32_t ret_num; // [esp+8h] [ebp-14h] BYREF
-  Vec ang; // [esp+Ch] [ebp-10h] BYREF
+  uint16_t Item_id;
+  UNIT_BE_FLAG be_flag;
+  uint32_t Item_id2;
+  uint32_t ret_id;
+  uint32_t ret_num;
+  Vec ang;
 
-  Item_id_3DE = pEm->Item_id_3DE;
-  if ( Item_id_3DE != 0xFFFF )
+  Item_id = pEm->Item_id_3DE;
+  if ( Item_id != 0xFFFF )
   {
-    be_flag_4 = pEm->be_flag_4;
-    if ( (be_flag_4 & 0x10000) == 0 )
+    be_flag = pEm->be_flag_4;
+    if ( (be_flag & 0x10000) == 0 )
     {
-      pEm->be_flag_4 = be_flag_4 | 0x10000;
-      if ( Item_id_3DE )
+      pEm->be_flag_4 = be_flag | 0x10000;
+      if ( Item_id )
       {
         if ( !sceAtItemFindFlgCk(pEm->Item_flg_3E2, pEm->Auto_item_flg_3E4) )
         {
           SceAtItemFlgOn(pEm->Item_flg_3E2, pEm->Auto_item_flg_3E4);
           SceAtItemFindFlgOn(pEm->Item_flg_3E2, pEm->Auto_item_flg_3E4);
-          v3 = pEm->Item_id_3DE;
+          Item_id2 = pEm->Item_id_3DE;
           ang.x = 0.0;
           ang.y = pEm->ang_A0.y;
           ang.z = 1.0;
-          if ( SceAtCheckSystemItemSet(v3, &ret_id, &ret_num, &pEm->pos_94, &ang) )
+          if ( SceAtCheckSystemItemSet(Item_id2, &ret_id, &ret_num, &pEm->pos_94, &ang) )
           {
             if ( pEm->Item_id_3DE != ret_id )
             {
@@ -6135,6 +6158,4 @@ void dynInit_flt_8570C0_plusPi_6FCC90()
 {
   flt_8570C0 = flt_80141C + 3.141592741012573;
 }
-// 80141C: using guessed type float flt_80141C;
-// 8570C0: using guessed type float flt_8570C0;
 

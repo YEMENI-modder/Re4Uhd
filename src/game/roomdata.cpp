@@ -26,8 +26,9 @@ float flt_867598; // weak | EXE VA 0x00C63D0C (1.1.0: 0x00C67598) VERIFIED
 // FO: 0x002AF2B0 | RVA: 0x002AFEB0 | VA: 0x006AFEB0 | address: VERIFIED
 // 1.1.0 FO: 0x002AF910 | RVA: 0x002B0510 | VA: 0x006B0510 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-uint16_t __thiscall cRoomData::getSaveNum(cRoomData *this)
+uint16_t cRoomData::getSaveNum(cRoomData *this)
 {
   return this->m_SaveNum[0];
 }
@@ -37,8 +38,10 @@ uint16_t __thiscall cRoomData::getSaveNum(cRoomData *this)
 // FO: 0x002AF2D0 | RVA: 0x002AFED0 | VA: 0x006AFED0 | address: VERIFIED
 // 1.1.0 FO: 0x002AF930 | RVA: 0x002B0530 | VA: 0x006B0530 | code: same
 // called by: cGameSave::save
+// does: Copies the saved state of the rooms into the save data.
+// call: __thiscall
 //======================================================================
-void __thiscall cRoomData::save(cRoomData *this, ROOM_SAVE_HEAD *p)
+void cRoomData::save(cRoomData *this, ROOM_SAVE_HEAD *p)
 {
   memcpy(p, this->m_pRoomSaveHead_1C, 0xD8 * this->m_SaveNum[0] + 0x10);
 }
@@ -48,44 +51,46 @@ void __thiscall cRoomData::save(cRoomData *this, ROOM_SAVE_HEAD *p)
 // FO: 0x002AF300 | RVA: 0x002AFF00 | VA: 0x006AFF00 | address: VERIFIED
 // 1.1.0 FO: 0x002AF960 | RVA: 0x002B0560 | VA: 0x006B0560 | code: same
 // called by: cGameSave::load
+// does: Restores the saved state of the rooms.
+// call: __thiscall
 //======================================================================
-void __thiscall cRoomData::load(cRoomData *this, ROOM_SAVE_HEAD *p)
+void cRoomData::load(cRoomData *this, ROOM_SAVE_HEAD *p)
 {
-  cRoomData *v2; // eax
-  ROOM_SAVE_DATA *data_10; // ebx
-  int v4; // ecx
-  int v5; // edi
-  ROOM_SAVE_DATA *m_pRoomSaveData_20; // edx
-  ROOM_SAVE_DATA *v7; // eax
-  int v9; // [esp+8h] [ebp-4h]
+  cRoomData *roomData;
+  ROOM_SAVE_DATA *data2;
+  int v4;
+  int v5;
+  ROOM_SAVE_DATA *pRoomSaveData;
+  ROOM_SAVE_DATA *roomSave;
+  int v9;
 
-  v2 = this;
-  data_10 = p->data_10;
+  roomData = this;
+  data2 = p->data_10;
   v9 = 0;
   if ( p->room_num_4 )
   {
     while ( 1 )
     {
-      v4 = v2->m_SaveNum[0];
+      v4 = roomData->m_SaveNum[0];
       v5 = 0;
-      if ( v2->m_SaveNum[0] )
+      if ( roomData->m_SaveNum[0] )
       {
-        m_pRoomSaveData_20 = v2->m_pRoomSaveData_20;
-        v7 = m_pRoomSaveData_20;
-        while ( data_10->RoomNo_0 != v7->RoomNo_0 )
+        pRoomSaveData = roomData->m_pRoomSaveData_20;
+        roomSave = pRoomSaveData;
+        while ( data2->RoomNo_0 != roomSave->RoomNo_0 )
         {
           ++v5;
-          ++v7;
+          ++roomSave;
           if ( v5 >= v4 )
             goto LABEL_10;
         }
-        qmemcpy(&m_pRoomSaveData_20[v5], data_10, sizeof(ROOM_SAVE_DATA));
+        qmemcpy(&pRoomSaveData[v5], data2, sizeof(ROOM_SAVE_DATA));
       }
 LABEL_10:
-      ++data_10;
+      ++data2;
       if ( ++v9 >= p->room_num_4 )
         break;
-      v2 = this;
+      roomData = this;
     }
   }
 }
@@ -95,42 +100,43 @@ LABEL_10:
 // FO: 0x002AF3A0 | RVA: 0x002AFFA0 | VA: 0x006AFFA0 | address: VERIFIED
 // 1.1.0 FO: 0x002AFA00 | RVA: 0x002B0600 | VA: 0x006B0600 | code: same
 // called by: cGameSave::load, cRoomData::clear_0
+// call: __thiscall
 //======================================================================
-void __thiscall cRoomData::clear(cRoomData *this, ROOM_SAVE_HEAD *p)
+void cRoomData::clear(cRoomData *this, ROOM_SAVE_HEAD *p)
 {
-  ROOM_SAVE_HEAD *v2; // ebx
-  int v4; // esi
-  ROOM_SAVE_DATA *m_pRoomSaveData_20; // eax
-  ROOM_SAVE_DATA *v6; // eax
-  unsigned int v7; // esi
-  uint16_t RoomNo_0; // bx
-  uint32_t i; // [esp+8h] [ebp-8h]
-  ROOM_SAVE_DATA *data_10; // [esp+Ch] [ebp-4h]
+  ROOM_SAVE_HEAD *roomSaveHead;
+  int v4;
+  ROOM_SAVE_DATA *pRoomSaveData;
+  ROOM_SAVE_DATA *pRoomSaveData2;
+  uint32_t v7;
+  uint16_t RoomNo;
+  uint32_t i;
+  ROOM_SAVE_DATA *data2;
 
-  v2 = p;
-  data_10 = p->data_10;
-  for ( i = 0; i < v2->room_num_4; ++i )
+  roomSaveHead = p;
+  data2 = p->data_10;
+  for ( i = 0; i < roomSaveHead->room_num_4; ++i )
   {
     v4 = 0;
     if ( this->m_SaveNum[0] )
     {
-      m_pRoomSaveData_20 = this->m_pRoomSaveData_20;
-      while ( data_10->RoomNo_0 != m_pRoomSaveData_20->RoomNo_0 )
+      pRoomSaveData = this->m_pRoomSaveData_20;
+      while ( data2->RoomNo_0 != pRoomSaveData->RoomNo_0 )
       {
         ++v4;
-        ++m_pRoomSaveData_20;
+        ++pRoomSaveData;
         if ( v4 >= this->m_SaveNum[0] )
           goto LABEL_8;
       }
-      v6 = this->m_pRoomSaveData_20;
+      pRoomSaveData2 = this->m_pRoomSaveData_20;
       v7 = v4;
-      RoomNo_0 = v6[v7].RoomNo_0;
-      bzero(&v6[v7], 0xD8u);
-      this->m_pRoomSaveData_20[v7].RoomNo_0 = RoomNo_0;
-      v2 = p;
+      RoomNo = pRoomSaveData2[v7].RoomNo_0;
+      bzero(&pRoomSaveData2[v7], 0xD8u);
+      this->m_pRoomSaveData_20[v7].RoomNo_0 = RoomNo;
+      roomSaveHead = p;
     }
 LABEL_8:
-    ++data_10;
+    ++data2;
   }
 }
 
@@ -140,8 +146,9 @@ LABEL_8:
 // 1.1.0 FO: 0x002AFAB0 | RVA: 0x002B06B0 | VA: 0x006B06B0 | code: same
 // GameCube name: cRoomData::clear
 // called by: MovieBrowserExec, R121Event
+// call: __thiscall
 //======================================================================
-void __thiscall cRoomData::clear_0(cRoomData *this)
+void cRoomData::clear_0(cRoomData *this)
 {
   if ( this->m_pRoomSaveHead_1C )
     cRoomData::clear(this, this->m_pRoomSaveHead_1C);
@@ -152,10 +159,11 @@ void __thiscall cRoomData::clear_0(cRoomData *this)
 // FO: 0x002AF470 | RVA: 0x002B0070 | VA: 0x006B0070 | address: VERIFIED
 // 1.1.0 FO: 0x002AFAD0 | RVA: 0x002B06D0 | VA: 0x006B06D0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-BOOL __thiscall cRoomData::checkRoomRange(cRoomData *this, uint8_t stage, uint8_t room)
+BOOL cRoomData::checkRoomRange(cRoomData *this, uint8_t stage, uint8_t room)
 {
-  return stage < 0xAu && room < (unsigned int)Room_data_tbl[stage].tbl_size_4 && Room_data_tbl[stage].pData_0;
+  return stage < 0xAu && room < (uint32_t)Room_data_tbl[stage].tbl_size_4 && Room_data_tbl[stage].pData_0;
 }
 
 //======================================================================
@@ -163,23 +171,24 @@ BOOL __thiscall cRoomData::checkRoomRange(cRoomData *this, uint8_t stage, uint8_
 // FO: 0x002AF4C0 | RVA: 0x002B00C0 | VA: 0x006B00C0 | address: VERIFIED
 // 1.1.0 FO: 0x002AFB20 | RVA: 0x002B0720 | VA: 0x006B0720 | code: same
 // called by: StageSet
+// call: __thiscall
 //======================================================================
-bool __thiscall cRoomData::checkRelRead(cRoomData *this, uint16_t room_no)
+bool cRoomData::checkRelRead(cRoomData *this, uint16_t room_no)
 {
-  ROOM_DATA *pData_0; // edx
-  uint16_t rel_file_2; // ax
-  bool result; // al
+  ROOM_DATA *pData2;
+  uint16_t rel_file;
+  bool result;
 
   result = 0;
-  if ( HIBYTE(room_no) < 0xAu && (unsigned __int8)room_no < (unsigned int)Room_data_tbl[HIBYTE(room_no)].tbl_size_4 )
+  if ( HIBYTE(room_no) < 0xAu && (uint8_t)room_no < (uint32_t)Room_data_tbl[HIBYTE(room_no)].tbl_size_4 )
   {
-    pData_0 = Room_data_tbl[HIBYTE(room_no)].pData_0;
-    if ( pData_0 )
+    pData2 = Room_data_tbl[HIBYTE(room_no)].pData_0;
+    if ( pData2 )
     {
-      rel_file_2 = pData_0[(unsigned __int8)room_no].rel_file_2;
-      if ( rel_file_2 )
+      rel_file = pData2[(uint8_t)room_no].rel_file_2;
+      if ( rel_file )
       {
-        if ( rel_file_2 != this->m_RelNo_24 )
+        if ( rel_file != this->m_RelNo_24 )
           return 1;
       }
     }
@@ -193,10 +202,11 @@ bool __thiscall cRoomData::checkRelRead(cRoomData *this, uint16_t room_no)
 // 1.1.0 FO: 0x002AFB90 | RVA: 0x002B0790 | VA: 0x006B0790 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_WORD *__thiscall bitset_set_2B0130(_WORD *this, unsigned int a2)
+uint16_t *bitset_set_2B0130(uint16_t *this, uint32_t a2)
 {
-  _WORD *result; // eax
+  uint16_t *result;
 
   result = this;
   if ( a2 < 0x10 )
@@ -210,10 +220,11 @@ _WORD *__thiscall bitset_set_2B0130(_WORD *this, unsigned int a2)
 // 1.1.0 FO: 0x002AFBC0 | RVA: 0x002B07C0 | VA: 0x006B07C0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_WORD *__thiscall bitset_clear_2B0160(_WORD *this, unsigned int a2)
+uint16_t *bitset_clear_2B0160(uint16_t *this, uint32_t a2)
 {
-  _WORD *result; // eax
+  uint16_t *result;
 
   result = this;
   if ( a2 < 0x10 )
@@ -227,8 +238,9 @@ _WORD *__thiscall bitset_clear_2B0160(_WORD *this, unsigned int a2)
 // 1.1.0 FO: 0x002AFBF0 | RVA: 0x002B07F0 | VA: 0x006B07F0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall bitset_test_2B0190(unsigned __int16 *this, unsigned int a2)
+int bitset_test_2B0190(uint16_t *this, uint32_t a2)
 {
   if ( a2 < 0x10 )
     return *this & (1 << a2);
@@ -242,8 +254,9 @@ int __thiscall bitset_test_2B0190(unsigned __int16 *this, unsigned int a2)
 // 1.1.0 FO: 0x002AFC20 | RVA: 0x002B0820 | VA: 0x006B0820 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall clear1Fields_2B01C0(_WORD *this)
+int clear1Fields_2B01C0(uint16_t *this)
 {
   *this = 0;
   return 0;
@@ -254,22 +267,24 @@ int __thiscall clear1Fields_2B01C0(_WORD *this)
 // FO: 0x002AF5D0 | RVA: 0x002B01D0 | VA: 0x006B01D0 | address: VERIFIED
 // 1.1.0 FO: 0x002AFC30 | RVA: 0x002B0830 | VA: 0x006B0830 | code: same
 // called by: systemRestartInit
+// does: Counts the rooms in Room_data_tbl and allocates their saved state.
+// call: __thiscall
 //======================================================================
-void __thiscall cRoomData::init(cRoomData *this)
+void cRoomData::init(cRoomData *this)
 {
-  unsigned int v2; // ecx
-  unsigned int v3; // eax
-  int v4; // edx
-  int v5; // edi
-  uint16_t v6; // ax
-  uint16_t v7; // ax
-  ROOM_SAVE_HEAD *v8; // eax
-  int v9; // ecx
-  unsigned int i; // ecx
-  unsigned __int8 v11; // dl
-  int v12; // eax
-  int v13; // [esp+Ch] [ebp-8h]
-  int v14; // [esp+10h] [ebp-4h]
+  uint32_t v2;
+  uint32_t v3;
+  int v4;
+  int v5;
+  uint16_t v6;
+  uint16_t v7;
+  ROOM_SAVE_HEAD *roomSaveHead;
+  int v9;
+  uint32_t i;
+  uint8_t v11;
+  int v12;
+  int v13;
+  int v14;
 
   v2 = 0;
   v3 = 0;
@@ -284,14 +299,14 @@ void __thiscall cRoomData::init(cRoomData *this)
     ++v3;
   }
   while ( v3 < 0xA );
-  *(_DWORD *)this->m_SaveNum = 0;
+  *(uint32_t *)this->m_SaveNum = 0;
   this->m_SaveNum[2] = 0;
   do
   {
     v4 = 0;
     v5 = 0;
-    while ( (unsigned __int8)v4 < (unsigned int)Room_data_tbl[(unsigned __int8)v2].tbl_size_4
-         && Room_data_tbl[(unsigned __int8)v2].pData_0 )
+    while ( (uint8_t)v4 < (uint32_t)Room_data_tbl[(uint8_t)v2].tbl_size_4
+         && Room_data_tbl[(uint8_t)v2].pData_0 )
     {
       if ( Room_data_tbl[v2].pData_0[v5].save_flg_0 != 1 )
         goto LABEL_19;
@@ -323,10 +338,10 @@ LABEL_19:
     ++v2;
   }
   while ( v2 < 0xA );
-  v8 = (ROOM_SAVE_HEAD *)mem_calloc(0xD8 * this->m_SaveNum[0] + 0x10, 0, 0, 1, 0xDu);
+  roomSaveHead = (ROOM_SAVE_HEAD *)mem_calloc(0xD8 * this->m_SaveNum[0] + 0x10, 0, 0, 1, 0xDu);
   v9 = 0xD8 * this->m_SaveNum[0] + 0x10;
-  this->m_pRoomSaveHead_1C = v8;
-  v8->data_size_0 = v9;
+  this->m_pRoomSaveHead_1C = roomSaveHead;
+  roomSaveHead->data_size_0 = v9;
   this->m_pRoomSaveHead_1C->room_num_4 = this->m_SaveNum[0];
   this->m_pRoomSaveData_20 = this->m_pRoomSaveHead_1C->data_10;
   v14 = 0;
@@ -335,8 +350,8 @@ LABEL_19:
     v11 = 0;
     v12 = v14;
     v13 = 0;
-    while ( v11 < (unsigned int)Room_data_tbl[(unsigned __int8)i].tbl_size_4
-         && Room_data_tbl[(unsigned __int8)i].pData_0 )
+    while ( v11 < (uint32_t)Room_data_tbl[(uint8_t)i].tbl_size_4
+         && Room_data_tbl[(uint8_t)i].pData_0 )
     {
       if ( Room_data_tbl[i].pData_0[v13].save_flg_0 == 1 )
       {
@@ -357,36 +372,38 @@ LABEL_19:
 // FO: 0x002AF7C0 | RVA: 0x002B03C0 | VA: 0x006B03C0 | address: VERIFIED
 // 1.1.0 FO: 0x002AFE20 | RVA: 0x002B0A20 | VA: 0x006B0A20 | code: same
 // called by: EmReset::init, EmReset::set, Evt_R119S00_Func, Evt_R119S00_Func_R131, Evt_R119S00_Func_R132, Evt_R206S00_Func_R50C, Evt_R30AS00_Func_R512, Evt_R317S03_Func (+1084 more)
+// does: Returns the saved state of a room, or 0 if the room has none.
+// call: __thiscall
 //======================================================================
-ROOM_SAVE_DATA *__thiscall cRoomData::getRoomSavePtr(cRoomData *this, uint16_t room_no)
+ROOM_SAVE_DATA *cRoomData::getRoomSavePtr(cRoomData *this, uint16_t room_no)
 {
-  ROOM_DATA *pData_0; // eax
-  int v3; // ebx
-  int v4; // edi
-  int v5; // eax
-  int v6; // esi
-  int v8; // [esp+Ch] [ebp-4h]
-  int room_noa; // [esp+18h] [ebp+8h]
+  ROOM_DATA *pData2;
+  int v3;
+  int v4;
+  int v5;
+  int v6;
+  int v8;
+  int room_noa;
 
   if ( HIBYTE(room_no) >= 0xAu )
     return 0;
   v8 = HIBYTE(room_no);
-  if ( (unsigned __int8)room_no >= (unsigned int)Room_data_tbl[HIBYTE(room_no)].tbl_size_4 )
+  if ( (uint8_t)room_no >= (uint32_t)Room_data_tbl[HIBYTE(room_no)].tbl_size_4 )
     return 0;
-  pData_0 = Room_data_tbl[HIBYTE(room_no)].pData_0;
+  pData2 = Room_data_tbl[HIBYTE(room_no)].pData_0;
   v3 = 0;
-  if ( !pData_0 )
+  if ( !pData2 )
     return 0;
-  v4 = (unsigned __int8)room_no;
-  if ( !pData_0[(unsigned __int8)room_no].save_flg_0 )
+  v4 = (uint8_t)room_no;
+  if ( !pData2[(uint8_t)room_no].save_flg_0 )
     return 0;
   room_noa = 0;
   while ( 2 )
   {
     v5 = 0;
     v6 = 0;
-    while ( (unsigned __int8)v5 < (unsigned int)Room_data_tbl[(unsigned __int8)v3].tbl_size_4
-         && Room_data_tbl[(unsigned __int8)v3].pData_0 )
+    while ( (uint8_t)v5 < (uint32_t)Room_data_tbl[(uint8_t)v3].tbl_size_4
+         && Room_data_tbl[(uint8_t)v3].pData_0 )
     {
       if ( Room_data_tbl[v3].pData_0[v6].save_flg_0 == 1 )
       {
@@ -397,7 +414,7 @@ ROOM_SAVE_DATA *__thiscall cRoomData::getRoomSavePtr(cRoomData *this, uint16_t r
       ++v5;
       ++v6;
     }
-    if ( (unsigned int)++v3 < 0xA )
+    if ( (uint32_t)++v3 < 0xA )
       continue;
     break;
   }
@@ -410,25 +427,27 @@ ROOM_SAVE_DATA *__thiscall cRoomData::getRoomSavePtr(cRoomData *this, uint16_t r
 // FO: 0x002AF8C0 | RVA: 0x002B04C0 | VA: 0x006B04C0 | address: VERIFIED
 // 1.1.0 FO: 0x002AFF20 | RVA: 0x002B0B20 | VA: 0x006B0B20 | code: same
 // called by: ScenarioRoomInit
+// does: Runs the init function of a room (from Room_data_tbl). This is where each room's own code starts.
+// call: __thiscall
 //======================================================================
-void __thiscall cRoomData::execInitFunc(cRoomData *this, uint16_t room_no)
+void cRoomData::execInitFunc(cRoomData *this, uint16_t room_no)
 {
-  unsigned __int8 v2; // dl
-  ROOM_DATA *pData_0; // ecx
-  void (*pInit_4)(void); // eax
+  uint8_t v2;
+  ROOM_DATA *pData2;
+  void (*pInit)(void);
 
   if ( MovDemoGet() == 1 )
     v2 = MovDemoRoomGet();
   else
     v2 = room_no;
-  if ( HIBYTE(room_no) < 0xAu && (unsigned __int8)room_no < (unsigned int)Room_data_tbl[HIBYTE(room_no)].tbl_size_4 )
+  if ( HIBYTE(room_no) < 0xAu && (uint8_t)room_no < (uint32_t)Room_data_tbl[HIBYTE(room_no)].tbl_size_4 )
   {
-    pData_0 = Room_data_tbl[HIBYTE(room_no)].pData_0;
-    if ( pData_0 )
+    pData2 = Room_data_tbl[HIBYTE(room_no)].pData_0;
+    if ( pData2 )
     {
-      pInit_4 = pData_0[v2].pInit_4;
-      if ( pInit_4 )
-        pInit_4();
+      pInit = pData2[v2].pInit_4;
+      if ( pInit )
+        pInit();
     }
   }
 }
@@ -438,25 +457,27 @@ void __thiscall cRoomData::execInitFunc(cRoomData *this, uint16_t room_no)
 // FO: 0x002AF940 | RVA: 0x002B0540 | VA: 0x006B0540 | address: VERIFIED
 // 1.1.0 FO: 0x002AFFA0 | RVA: 0x002B0BA0 | VA: 0x006B0BA0 | code: same
 // called by: ScenarioMove
+// does: Runs the per-frame function of a room (from Room_data_tbl).
+// call: __thiscall
 //======================================================================
-void __thiscall cRoomData::execMainFunc(cRoomData *this, uint16_t room_no)
+void cRoomData::execMainFunc(cRoomData *this, uint16_t room_no)
 {
-  unsigned __int8 v2; // dl
-  ROOM_DATA *pData_0; // ecx
-  void (*pMain_8)(void); // eax
+  uint8_t v2;
+  ROOM_DATA *pData2;
+  void (*pMain)(void);
 
   if ( MovDemoGet() == 1 )
     v2 = MovDemoRoomGet();
   else
     v2 = room_no;
-  if ( HIBYTE(room_no) < 0xAu && (unsigned __int8)room_no < (unsigned int)Room_data_tbl[HIBYTE(room_no)].tbl_size_4 )
+  if ( HIBYTE(room_no) < 0xAu && (uint8_t)room_no < (uint32_t)Room_data_tbl[HIBYTE(room_no)].tbl_size_4 )
   {
-    pData_0 = Room_data_tbl[HIBYTE(room_no)].pData_0;
-    if ( pData_0 )
+    pData2 = Room_data_tbl[HIBYTE(room_no)].pData_0;
+    if ( pData2 )
     {
-      pMain_8 = pData_0[v2].pMain_8;
-      if ( pMain_8 )
-        pMain_8();
+      pMain = pData2[v2].pMain_8;
+      if ( pMain )
+        pMain();
     }
   }
 }
@@ -466,56 +487,58 @@ void __thiscall cRoomData::execMainFunc(cRoomData *this, uint16_t room_no)
 // FO: 0x002AF9C0 | RVA: 0x002B05C0 | VA: 0x006B05C0 | address: VERIFIED
 // 1.1.0 FO: 0x002B0020 | RVA: 0x002B0C20 | VA: 0x006B0C20 | code: same
 // called by: StageSet
+// does: Loads and links the REL module of a room.
+// call: __thiscall
 //======================================================================
-void __thiscall cRoomData::linkRelData(cRoomData *this, uint16_t room_no)
+void cRoomData::linkRelData(cRoomData *this, uint16_t room_no)
 {
-  ROOM_DATA *pData_0; // ecx
-  uint16_t rel_file_2; // ax
-  OSModuleHeader **p_m_pModule_10; // esi
-  int v6; // ebx
-  int v7; // eax
-  uint32_t bssSize_20; // eax
+  ROOM_DATA *pData2;
+  uint16_t rel_file;
+  OSModuleHeader **p_m_pModule;
+  int dvdReadRet;
+  int readCheckRet;
+  uint32_t bssSize;
 
-  if ( HIBYTE(room_no) < 0xAu && (unsigned __int8)room_no < (unsigned int)Room_data_tbl[HIBYTE(room_no)].tbl_size_4 )
+  if ( HIBYTE(room_no) < 0xAu && (uint8_t)room_no < (uint32_t)Room_data_tbl[HIBYTE(room_no)].tbl_size_4 )
   {
-    pData_0 = Room_data_tbl[HIBYTE(room_no)].pData_0;
-    if ( pData_0 )
+    pData2 = Room_data_tbl[HIBYTE(room_no)].pData_0;
+    if ( pData2 )
     {
-      rel_file_2 = pData_0[(unsigned __int8)room_no].rel_file_2;
-      if ( rel_file_2 )
+      rel_file = pData2[(uint8_t)room_no].rel_file_2;
+      if ( rel_file )
       {
-        this->m_RelNo_24 = rel_file_2;
-        p_m_pModule_10 = &this->m_pModule_10;
-        v6 = DvdRead(rel_file_2, 0, 0, 0, 0, 0x104u);
-        v7 = cDvd::ReadCheck(&Dvd, v6, 0, 0, (uint32_t *)&this->m_pModule_10);
-        if ( v7 == 1 )
+        this->m_RelNo_24 = rel_file;
+        p_m_pModule = &this->m_pModule_10;
+        dvdReadRet = DvdRead(rel_file, 0, 0, 0, 0, 0x104u);
+        readCheckRet = cDvd::ReadCheck(&Dvd, dvdReadRet, 0, 0, (uint32_t *)&this->m_pModule_10);
+        if ( readCheckRet == 1 )
         {
 LABEL_8:
           this->m_CtrlFlag_C &= ~1u;
-          bssSize_20 = (*p_m_pModule_10)->bssSize_20;
-          if ( bssSize_20 )
+          bssSize = (*p_m_pModule)->bssSize_20;
+          if ( bssSize )
           {
-            this->m_pModule_bss_14 = mem_alloc(bssSize_20, 0, 0, 1, 0xDu);
-            this->m_pModule_bss_bak_18 = mem_alloc((*p_m_pModule_10)->bssSize_20, 0, 0, 1, 0xDu);
+            this->m_pModule_bss_14 = mem_alloc(bssSize, 0, 0, 1, 0xDu);
+            this->m_pModule_bss_bak_18 = mem_alloc((*p_m_pModule)->bssSize_20, 0, 0, 1, 0xDu);
           }
           else
           {
             this->m_pModule_bss_14 = 0;
           }
-          DLL_Link(*p_m_pModule_10, (uint32_t *)this->m_pModule_bss_14, 1, this->m_RelNo_24);
-          (*p_m_pModule_10)->prolog_34();
+          DLL_Link(*p_m_pModule, (uint32_t *)this->m_pModule_bss_14, 1, this->m_RelNo_24);
+          (*p_m_pModule)->prolog_34();
         }
         else
         {
-          while ( v7 >= 0 )
+          while ( readCheckRet >= 0 )
           {
             TaskSleep(1u);
-            v7 = cDvd::ReadCheck(&Dvd, v6, 0, 0, (uint32_t *)&this->m_pModule_10);
-            if ( v7 == 1 )
+            readCheckRet = cDvd::ReadCheck(&Dvd, dvdReadRet, 0, 0, (uint32_t *)&this->m_pModule_10);
+            if ( readCheckRet == 1 )
               goto LABEL_8;
           }
           cLog::err_nullsubver(0, 0, "cRoomData::readRelData(): RelDataReadError! %s", FileTbl[this->m_RelNo_24].path);
-          *p_m_pModule_10 = 0;
+          *p_m_pModule = 0;
           this->m_RelNo_24 = 0;
         }
       }
@@ -528,10 +551,12 @@ LABEL_8:
 // FO: 0x002AFB60 | RVA: 0x002B0760 | VA: 0x006B0760 | address: VERIFIED
 // 1.1.0 FO: 0x002B01C0 | RVA: 0x002B0DC0 | VA: 0x006B0DC0 | code: same
 // called by: nobody found
+// does: Unlinks and frees the REL module of the room.
+// call: __thiscall
 //======================================================================
-void __thiscall cRoomData::unlinkRelData(cRoomData *this)
+void cRoomData::unlinkRelData(cRoomData *this)
 {
-  void *m_pModule_bss_14; // eax
+  void *pModule_bss2;
 
   if ( (this->m_CtrlFlag_C & 1) == 0 )
   {
@@ -539,11 +564,11 @@ void __thiscall cRoomData::unlinkRelData(cRoomData *this)
     {
       DLL_Unlink(this->m_pModule_10);
       Mem_free(this->m_pModule_10);
-      m_pModule_bss_14 = this->m_pModule_bss_14;
+      pModule_bss2 = this->m_pModule_bss_14;
       this->m_pModule_10 = 0;
-      if ( m_pModule_bss_14 )
+      if ( pModule_bss2 )
       {
-        Mem_free(m_pModule_bss_14);
+        Mem_free(pModule_bss2);
         Mem_free(this->m_pModule_bss_bak_18);
         this->m_pModule_bss_14 = 0;
         this->m_pModule_bss_bak_18 = 0;
@@ -558,17 +583,18 @@ void __thiscall cRoomData::unlinkRelData(cRoomData *this)
 // FO: 0x002AFBD0 | RVA: 0x002B07D0 | VA: 0x006B07D0 | address: VERIFIED
 // 1.1.0 FO: 0x002B0230 | RVA: 0x002B0E30 | VA: 0x006B0E30 | code: same
 // called by: StageSet, SubScreenExec, systemSoftReset
+// call: __thiscall
 //======================================================================
-void __thiscall cRoomData::stopRelData(cRoomData *this)
+void cRoomData::stopRelData(cRoomData *this)
 {
-  void *m_pModule_bss_14; // eax
+  void *pModule_bss2;
 
   if ( (this->m_CtrlFlag_C & 1) == 0 && this->m_pModule_10 )
   {
     this->m_CtrlFlag_C |= 1u;
-    m_pModule_bss_14 = this->m_pModule_bss_14;
-    if ( m_pModule_bss_14 )
-      memcpy(this->m_pModule_bss_bak_18, m_pModule_bss_14, this->m_pModule_10->bssSize_20);
+    pModule_bss2 = this->m_pModule_bss_14;
+    if ( pModule_bss2 )
+      memcpy(this->m_pModule_bss_bak_18, pModule_bss2, this->m_pModule_10->bssSize_20);
     DLL_Unlink(this->m_pModule_10);
   }
 }
@@ -578,18 +604,19 @@ void __thiscall cRoomData::stopRelData(cRoomData *this)
 // FO: 0x002AFC20 | RVA: 0x002B0820 | VA: 0x006B0820 | address: VERIFIED
 // 1.1.0 FO: 0x002B0280 | RVA: 0x002B0E80 | VA: 0x006B0E80 | code: same
 // called by: SubScreenExitCore
+// call: __thiscall
 //======================================================================
-void __thiscall cRoomData::restartRelData(cRoomData *this)
+void cRoomData::restartRelData(cRoomData *this)
 {
-  void *m_pModule_bss_14; // eax
+  void *pModule_bss2;
 
   if ( (this->m_CtrlFlag_C & 1) != 0 && this->m_pModule_10 )
   {
     this->m_CtrlFlag_C &= ~1u;
     DLL_Link(this->m_pModule_10, (uint32_t *)this->m_pModule_bss_14, 1, this->m_RelNo_24);
-    m_pModule_bss_14 = this->m_pModule_bss_14;
-    if ( m_pModule_bss_14 )
-      memcpy(m_pModule_bss_14, this->m_pModule_bss_bak_18, this->m_pModule_10->bssSize_20);
+    pModule_bss2 = this->m_pModule_bss_14;
+    if ( pModule_bss2 )
+      memcpy(pModule_bss2, this->m_pModule_bss_bak_18, this->m_pModule_10->bssSize_20);
   }
 }
 
@@ -598,11 +625,13 @@ void __thiscall cRoomData::restartRelData(cRoomData *this)
 // FO: 0x002AFC80 | RVA: 0x002B0880 | VA: 0x006B0880 | address: VERIFIED
 // 1.1.0 FO: 0x002B02E0 | RVA: 0x002B0EE0 | VA: 0x006B0EE0 | code: same
 // called by: MerchantRoomInit, MerchantRoomInit_Ada, R11cInit, R135Init, mapColor
+// does: Tells whether a room (part) was visited before.
+// call: __thiscall
 //======================================================================
-uint8_t __thiscall cRoomData::checkPassed(cRoomData *this, uint16_t room_no, uint8_t part_no)
+uint8_t cRoomData::checkPassed(cRoomData *this, uint16_t room_no, uint8_t part_no)
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  int v4; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
+  int v4;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(this, room_no);
   if ( RoomSavePtr )
@@ -617,10 +646,12 @@ uint8_t __thiscall cRoomData::checkPassed(cRoomData *this, uint16_t room_no, uin
 // FO: 0x002AFCC0 | RVA: 0x002B08C0 | VA: 0x006B08C0 | address: VERIFIED
 // 1.1.0 FO: 0x002B0320 | RVA: 0x002B0F20 | VA: 0x006B0F20 | code: same
 // called by: gameRoomInit
+// does: Marks a room (part) as visited.
+// call: __thiscall
 //======================================================================
-void __thiscall cRoomData::setPassed(cRoomData *this, uint16_t room_no, uint8_t part_no)
+void cRoomData::setPassed(cRoomData *this, uint16_t room_no, uint8_t part_no)
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(this, room_no);
   if ( RoomSavePtr )
@@ -633,8 +664,9 @@ void __thiscall cRoomData::setPassed(cRoomData *this, uint16_t room_no, uint8_t 
 // 1.1.0 FO: 0x002B0350 | RVA: 0x002B0F50 | VA: 0x006B0F50 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_WORD *__thiscall zeroInit_2B08F0(_WORD *this)
+uint16_t *zeroInit_2B08F0(uint16_t *this)
 {
   *this = 0;
   return this;
@@ -646,8 +678,9 @@ _WORD *__thiscall zeroInit_2B08F0(_WORD *this)
 // 1.1.0 FO: 0x002B0360 | RVA: 0x002B0F60 | VA: 0x006B0F60 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_WORD *__thiscall clear1Fields_2B0900(_WORD *this)
+uint16_t *clear1Fields_2B0900(uint16_t *this)
 {
   *(this + 6) = 0;
   return this;
@@ -659,7 +692,7 @@ _WORD *__thiscall clear1Fields_2B0900(_WORD *this)
 // 1.1.0 FO: 0x002B0370 | RVA: 0x002B0F70 | VA: 0x006B0F70 | code: same
 // called by: Em21RouteCk, Em22RouteCk, em10RouteCk, em25RouteCk, em29RouteCk, em2dRouteCk, em3cRouteCk
 //======================================================================
-bool __cdecl RouteCkTiming(cEm *pEm)
+bool RouteCkTiming(cEm *pEm)
 {
   return pEm != pEm10Rck;
 }
@@ -675,6 +708,4 @@ void dynInit_flt_867598_plusPi_6FE200()
 {
   flt_867598 = flt_814488 + 3.141592741012573;
 }
-// 814488: using guessed type float flt_814488;
-// 867598: using guessed type float flt_867598;
 

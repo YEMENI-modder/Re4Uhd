@@ -9,8 +9,9 @@
 // FO: 0x004E8240 | RVA: 0x004E8E40 | VA: 0x008E8E40 | address: VERIFIED
 // 1.1.0 FO: 0x004E94B0 | RVA: 0x004EA0B0 | VA: 0x008EA0B0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cSubChar *__thiscall cSubAda::cSubAda_unused(cSubChar *this)
+cSubChar *cSubAda::cSubAda_unused(cSubChar *this)
 {
   cSubChar::cSubChar(this);
   this->hp_324 = 0x4B0;
@@ -18,20 +19,20 @@ cSubChar *__thiscall cSubAda::cSubAda_unused(cSubChar *this)
   this->State_30C.m_LightFlag_4 |= 1u;
   return this;
 }
-// 730084: using guessed type void *cSubAda::`vftable';
 
 //======================================================================
 // cSubAda::modelSet
 // FO: 0x004E8280 | RVA: 0x004E8E80 | VA: 0x008E8E80 | address: VERIFIED
 // 1.1.0 FO: 0x004E94F0 | RVA: 0x004EA0F0 | VA: 0x008EA0F0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cSubAda::modelSet(cSubAda *this)
+void cSubAda::modelSet(cSubAda *this)
 {
   if ( !cModel::modelInit(
           this,
-          (cModelData *)((char *)this->pEm_408->pFile_380 + *((_DWORD *)this->pEm_408->pFile_380 + 4)),
-          (uint32_t)this->pEm_408->pFile_380 + *((_DWORD *)this->pEm_408->pFile_380 + 5)) )
+          (cModelData *)((char *)this->pEm_408->pFile_380 + *((uint32_t *)this->pEm_408->pFile_380 + 4)),
+          (uint32_t)this->pEm_408->pFile_380 + *((uint32_t *)this->pEm_408->pFile_380 + 5)) )
     cLog::err_nullsubver(0, 0, "cSubChar::modelSet() failed.");
   this->setHand(this, 0);
 }
@@ -41,18 +42,18 @@ void __thiscall cSubAda::modelSet(cSubAda *this)
 // FO: 0x004E8300 | RVA: 0x004E8F00 | VA: 0x008E8F00 | address: VERIFIED
 // 1.1.0 FO: 0x004E9570 | RVA: 0x004EA170 | VA: 0x008EA170 | code: same
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-cSubChar *__stdcall cSubAda::cSubAda_0_unused(cSubChar *a1)
+cSubChar *cSubAda::cSubAda_0_unused(cSubChar *partner)
 {
-  if ( !a1 )
+  if ( !partner )
     return 0;
-  cSubChar::cSubChar(a1);
-  a1->hp_324 = 0x4B0;
-  a1->__vftable = (cSubChar_vtbl *)&cSubAda::`vftable';
-  a1->State_30C.m_LightFlag_4 |= 1u;
-  return a1;
+  cSubChar::cSubChar(partner);
+  partner->hp_324 = 0x4B0;
+  partner->__vftable = (cSubChar_vtbl *)&cSubAda::`vftable';
+  partner->State_30C.m_LightFlag_4 |= 1u;
+  return partner;
 }
-// 730084: using guessed type void *cSubAda::`vftable';
 
 //======================================================================
 // Pl12Init
@@ -60,35 +61,35 @@ cSubChar *__stdcall cSubAda::cSubAda_0_unused(cSubChar *a1)
 // 1.1.0 FO: 0x004E95C0 | RVA: 0x004EA1C0 | VA: 0x008EA1C0 | code: same
 // address taken by: prologPl12
 //======================================================================
-void __cdecl Pl12Init(cSubChar *a1)
+void Pl12Init(cSubChar *partner)
 {
-  cSubChar *v1; // esi
+  cSubChar *partner2;
 
-  v1 = a1;
-  if ( a1 )
+  partner2 = partner;
+  if ( partner )
   {
-    cSubChar::cSubChar(a1);
-    a1->__vftable = (cSubChar_vtbl *)&cSubAda::`vftable';
-    a1->hp_324 = 0x4B0;
-    a1->State_30C.m_LightFlag_4 |= 1u;
+    cSubChar::cSubChar(partner);
+    partner->__vftable = (cSubChar_vtbl *)&cSubAda::`vftable';
+    partner->hp_324 = 0x4B0;
+    partner->State_30C.m_LightFlag_4 |= 1u;
   }
   else
   {
-    v1 = 0;
+    partner2 = 0;
   }
-  v1->modelSet(v1);
-  cSubChar::init(v1);
+  partner2->modelSet(partner2);
+  cSubChar::init(partner2);
   pG->Flags_STATUS_1_5020[0] &= ~STA_CRITICAL;
 }
-// 730084: using guessed type void *cSubAda::`vftable';
 
 //======================================================================
 // cSubAda::cSubAda_dtor
 // FO: 0x004E83C0 | RVA: 0x004E8FC0 | VA: 0x008E8FC0 | address: VERIFIED
 // 1.1.0 FO: 0x004E9630 | RVA: 0x004EA230 | VA: 0x008EA230 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cSubChar *__thiscall cSubAda::cSubAda_dtor(cSubChar *this, int a2)
+cSubChar *cSubAda::cSubAda_dtor(cSubChar *this, int a2)
 {
   cSubChar::cSubChar_dtor_0(this);
   return this;

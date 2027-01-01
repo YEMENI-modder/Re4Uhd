@@ -16,11 +16,11 @@ float flt_E7DBA0; // weak | EXE VA 0x0127A320 (1.1.0: 0x0127DBA0) VERIFIED
 // 1.1.0 FO: 0x005D8090 | RVA: 0x005D8C90 | VA: 0x009D8C90 | code: same
 // address taken by: R350Init
 //======================================================================
-void __cdecl R350EventS00_mb()
+void R350EventS00_mb()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  Vec ang; // [esp+Ch] [ebp-1Ch] BYREF
-  Vec pos; // [esp+18h] [ebp-10h] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  Vec ang;
+  Vec pos;
 
   FadeSet(FADE_NO_SCENARIO, 0, 0xFF000000, 0, 0, 0);
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
@@ -44,25 +44,25 @@ void __cdecl R350EventS00_mb()
 // 1.1.0 FO: 0x005D8190 | RVA: 0x005D8D90 | VA: 0x009D8D90 | code: same
 // address taken by: R350Init
 //======================================================================
-void __cdecl Evt_R325S00_Func_R350(Event *pEvent)
+void Evt_R325S00_Func_R350(Event *pEvent)
 {
-  Event *v1; // esi
-  uint32_t FuncType_F0; // eax
-  uint32_t v3; // eax
-  int NowCut_A0; // eax
-  bool v5; // al
-  bool v6; // al
-  int v7; // eax
-  int *v8; // eax
-  int *p_ChangeNowCut_10C; // eax
-  uint32_t tplPtr; // [esp+8h] [ebp-8h] BYREF
-  uint32_t pAddr; // [esp+Ch] [ebp-4h] BYREF
+  Event *event2;
+  uint32_t FuncType;
+  uint32_t v3;
+  int NowCut;
+  bool flag;
+  bool flag2;
+  int NowCut2;
+  int *p_ChangeNowCut;
+  int *p_ChangeNowCut2;
+  uint32_t tplPtr;
+  uint32_t pAddr;
 
-  v1 = pEvent;
-  FuncType_F0 = pEvent->FuncType_F0;
-  if ( FuncType_F0 )
+  event2 = pEvent;
+  FuncType = pEvent->FuncType_F0;
+  if ( FuncType )
   {
-    v3 = FuncType_F0 - 1;
+    v3 = FuncType - 1;
     if ( v3 )
     {
       if ( v3 == 1 )
@@ -78,19 +78,19 @@ void __cdecl Evt_R325S00_Func_R350(Event *pEvent)
     }
     else
     {
-      NowCut_A0 = pEvent->NowCut_A0;
-      if ( NowCut_A0 )
+      NowCut = pEvent->NowCut_A0;
+      if ( NowCut )
       {
-        if ( NowCut_A0 == 7 )
+        if ( NowCut == 7 )
         {
           tplPtr = LODWORD(pEvent->NowFrame_98);
-          if ( FixedFrame::operator==((float *)&tplPtr, 0) && Event::GetMod(v1, (uint32_t *)&pEvent, "pl0000", 0, 0) )
+          if ( FixedFrame::operator==((float *)&tplPtr, 0) && Event::GetMod(event2, (uint32_t *)&pEvent, "pl0000", 0, 0) )
             pEvent[2].ChangeNowCut_10C |= 0x40u;
         }
         else
         {
           tplPtr = LODWORD(pEvent->NowFrame_98);
-          if ( FixedFrame::operator==((float *)&tplPtr, 0) && Event::GetMod(v1, (uint32_t *)&pEvent, "pl0000", 0, 0) )
+          if ( FixedFrame::operator==((float *)&tplPtr, 0) && Event::GetMod(event2, (uint32_t *)&pEvent, "pl0000", 0, 0) )
             pEvent[2].ChangeNowCut_10C &= ~0x40u;
         }
       }
@@ -103,13 +103,13 @@ void __cdecl Evt_R325S00_Func_R350(Event *pEvent)
           dword_E7DB9C = 1;
         }
       }
-      tplPtr = LODWORD(v1->NowFrame_98);
-      v5 = FixedFrame::operator==((float *)&tplPtr, 0);
-      if ( v1->NowCut_A0 == 4 )
+      tplPtr = LODWORD(event2->NowFrame_98);
+      flag = FixedFrame::operator==((float *)&tplPtr, 0);
+      if ( event2->NowCut_A0 == 4 )
       {
-        if ( v5 )
+        if ( flag )
         {
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0000", 0, 0) )
+          if ( Event::GetMod(event2, (uint32_t *)&pEvent, "pl0000", 0, 0) )
             TexRenderModSet(
               (cModel *)pEvent,
               6u,
@@ -136,9 +136,9 @@ void __cdecl Evt_R325S00_Func_R350(Event *pEvent)
             0);
         }
       }
-      else if ( v5 )
+      else if ( flag )
       {
-        if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0000", 0, 0) )
+        if ( Event::GetMod(event2, (uint32_t *)&pEvent, "pl0000", 0, 0) )
           TexRenderModRes((cModel *)pEvent, 6u);
         EffectEspDelete((ESP_CORE_FLG)(g_R350_work->texRenderMgr_0->m_Core_flg_2A | 0x3001), 0, 0, 0);
         EffectEspgenDelete((ESP_CORE_FLG)(g_R350_work->texRenderMgr_0->m_Core_flg_2A | 0x3001), 0, 0);
@@ -146,20 +146,20 @@ void __cdecl Evt_R325S00_Func_R350(Event *pEvent)
       }
       if ( pG->subCostume_4FCB == 1 )
       {
-        tplPtr = LODWORD(v1->NowFrame_98);
+        tplPtr = LODWORD(event2->NowFrame_98);
         if ( FixedFrame::operator==((float *)&tplPtr, 0) )
         {
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0000", 0, 0) )
+          if ( Event::GetMod(event2, (uint32_t *)&pEvent, "pl0000", 0, 0) )
             ModelInfoSetTrans((cModel *)pEvent, 6u, 0);
         }
       }
-      tplPtr = LODWORD(v1->NowFrame_98);
-      v6 = FixedFrame::operator==((float *)&tplPtr, 0);
-      if ( v1->NowCut_A0 == 7 )
+      tplPtr = LODWORD(event2->NowFrame_98);
+      flag2 = FixedFrame::operator==((float *)&tplPtr, 0);
+      if ( event2->NowCut_A0 == 7 )
       {
-        if ( v6 )
+        if ( flag2 )
         {
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0000", 0, 0) )
+          if ( Event::GetMod(event2, (uint32_t *)&pEvent, "pl0000", 0, 0) )
             TexRenderModSet(
               (cModel *)pEvent,
               7u,
@@ -186,22 +186,22 @@ void __cdecl Evt_R325S00_Func_R350(Event *pEvent)
             0);
         }
       }
-      else if ( v6 )
+      else if ( flag2 )
       {
-        if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0000", 0, 0) )
+        if ( Event::GetMod(event2, (uint32_t *)&pEvent, "pl0000", 0, 0) )
           TexRenderModRes((cModel *)pEvent, 7u);
         EffectEspDelete((ESP_CORE_FLG)(g_R350_work->texRenderMgr_4->m_Core_flg_2A | 0x3001), 0, 0, 0);
         EffectEspgenDelete((ESP_CORE_FLG)(g_R350_work->texRenderMgr_4->m_Core_flg_2A | 0x3001), 0, 0);
         EffectEfmDelete((ESP_CORE_FLG)(g_R350_work->texRenderMgr_4->m_Core_flg_2A | 0x3001), 0, 0);
       }
-      v7 = v1->NowCut_A0;
-      if ( v7 )
+      NowCut2 = event2->NowCut_A0;
+      if ( NowCut2 )
       {
-        if ( v7 == 7 )
+        if ( NowCut2 == 7 )
         {
-          tplPtr = LODWORD(v1->NowFrame_98);
+          tplPtr = LODWORD(event2->NowFrame_98);
           if ( FixedFrame::operator==((float *)&tplPtr, 0)
-            && Event::GetMod(v1, &pAddr, "ev0002", 0, 0)
+            && Event::GetMod(event2, &pAddr, "ev0002", 0, 0)
             && EventMgr::GetBin(&EvtMgr, &tplPtr, "event/model/ev0000/ev0002_red_eye.tpl", 0) )
           {
             cModelInfo::setTplAddr((cModelInfo *)pAddr, tplPtr);
@@ -209,36 +209,36 @@ void __cdecl Evt_R325S00_Func_R350(Event *pEvent)
         }
         else
         {
-          tplPtr = LODWORD(v1->NowFrame_98);
-          if ( FixedFrame::operator==((float *)&tplPtr, 0) && Event::GetMod(v1, &pAddr, "ev0002", 0, 0) )
+          tplPtr = LODWORD(event2->NowFrame_98);
+          if ( FixedFrame::operator==((float *)&tplPtr, 0) && Event::GetMod(event2, &pAddr, "ev0002", 0, 0) )
             cModelInfo::setTplAddr((cModelInfo *)pAddr, g_R350_work->tplDataPtr_8);
         }
       }
       else
       {
-        tplPtr = LODWORD(v1->NowFrame_98);
+        tplPtr = LODWORD(event2->NowFrame_98);
         if ( FixedFrame::operator==((float *)&tplPtr, 0)
-          && Event::GetMod(v1, &pAddr, "ev0002", 0, 0)
+          && Event::GetMod(event2, &pAddr, "ev0002", 0, 0)
           && !Flags_ROOM_CheckBit(0) )
         {
           Flags_ROOM_SetBit(0);
-          g_R350_work->tplDataPtr_8 = *(_DWORD *)(pAddr + 0x10);
+          g_R350_work->tplDataPtr_8 = *(uint32_t *)(pAddr + 0x10);
         }
       }
-      if ( v1->NowCut_A0 == 8 )
+      if ( event2->NowCut_A0 == 8 )
       {
-        tplPtr = LODWORD(v1->NowFrame_98);
+        tplPtr = LODWORD(event2->NowFrame_98);
         if ( FixedFrame::operator==((float *)&tplPtr, 0) )
         {
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0200", 0, 0) )
+          if ( Event::GetMod(event2, (uint32_t *)&pEvent, "pl0200", 0, 0) )
           {
-            p_ChangeNowCut_10C = &pEvent[2].ChangeNowCut_10C;
+            p_ChangeNowCut2 = &pEvent[2].ChangeNowCut_10C;
             if ( *(float *)&pEvent != NAN )
             {
               if ( LODWORD(pEvent[3].MatCamOya_50[1][3]) )
               {
                 LODWORD(pEvent[3].MatCamOya_50[2][0]) |= 0x4000000u;
-                *(_DWORD *)(p_ChangeNowCut_10C[0x1C] + 4) &= ~2u;
+                *(uint32_t *)(p_ChangeNowCut2[0x1C] + 4) &= ~2u;
               }
             }
           }
@@ -246,18 +246,18 @@ void __cdecl Evt_R325S00_Func_R350(Event *pEvent)
       }
       else
       {
-        tplPtr = LODWORD(v1->NowFrame_98);
+        tplPtr = LODWORD(event2->NowFrame_98);
         if ( FixedFrame::operator==((float *)&tplPtr, 0) )
         {
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0200", 0, 0) )
+          if ( Event::GetMod(event2, (uint32_t *)&pEvent, "pl0200", 0, 0) )
           {
-            v8 = &pEvent[2].ChangeNowCut_10C;
+            p_ChangeNowCut = &pEvent[2].ChangeNowCut_10C;
             if ( *(float *)&pEvent != NAN )
             {
               if ( LODWORD(pEvent[3].MatCamOya_50[1][3]) )
               {
                 LODWORD(pEvent[3].MatCamOya_50[2][0]) &= ~0x4000000u;
-                *(_DWORD *)(v8[0x1C] + 4) |= 2u;
+                *(uint32_t *)(p_ChangeNowCut[0x1C] + 4) |= 2u;
               }
             }
           }
@@ -271,7 +271,6 @@ void __cdecl Evt_R325S00_Func_R350(Event *pEvent)
     pG->Flags_ROOM_0_174[0] &= ~0x80000000;
   }
 }
-// E7DB9C: using guessed type int dword_E7DB9C;
 
 //======================================================================
 // R350Init
@@ -279,7 +278,7 @@ void __cdecl Evt_R325S00_Func_R350(Event *pEvent)
 // 1.1.0 FO: 0x005D8A50 | RVA: 0x005D9650 | VA: 0x009D9650 | code: same
 // address taken by: prologSt3
 //======================================================================
-void __cdecl R350Init()
+void R350Init()
 {
   dword_E7DB9C = 0;
   g_R350_work = (R350_WORK_mb *)mem_calloc(0x10Cu, 0, 0, 1, 0xDu);
@@ -289,7 +288,6 @@ void __cdecl R350Init()
   TexRenderInit(&g_R350_work->texRenderMgr_0, 0xE0u, (RTX_REPTYPE)2);
   TexRenderInit(&g_R350_work->texRenderMgr_4, 0xE0u, (RTX_REPTYPE)2);
 }
-// E7DB9C: using guessed type int dword_E7DB9C;
 
 //======================================================================
 // dynInit_flt_E7DBA0_plusPi_702EC0
@@ -302,6 +300,4 @@ void dynInit_flt_E7DBA0_plusPi_702EC0()
 {
   flt_E7DBA0 = flt_82EFD0 + 3.141592741012573;
 }
-// 82EFD0: using guessed type float flt_82EFD0;
-// E7DBA0: using guessed type float flt_E7DBA0;
 

@@ -36,7 +36,7 @@ PVOID __pInvalidArgHandler; // idb | EXE VA 0x01457FFC (1.1.0: 0x0145B87C) LIKEL
 // 1.1.0 FO: 0x0066AB4D | RVA: 0x0066B74D | VA: 0x00A6B74D | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl noxref_66B74D(char a1)
+void noxref_66B74D(char a1)
 {
   _Mtxlock(&mtx[a1 & 3]);
 }
@@ -47,7 +47,7 @@ void __cdecl noxref_66B74D(char a1)
 // 1.1.0 FO: 0x0066AB69 | RVA: 0x0066B769 | VA: 0x00A6B769 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl noxref_66B769(char a1)
+void noxref_66B769(char a1)
 {
   _Mtxunlock(&mtx[a1 & 3]);
 }
@@ -62,7 +62,6 @@ int std::locale::_Getgloballocale()
 {
   return global_locale;
 }
-// 105B7D0: using guessed type int global_locale;
 
 //======================================================================
 // compare_66A440
@@ -70,8 +69,9 @@ int std::locale::_Getgloballocale()
 // 1.1.0 FO: 0x0066ACF0 | RVA: 0x0066B8F0 | VA: 0x00A6B8F0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: bool __usercall compare_66A440@<al>(int a1@<eax>, uint32_t *a2@<ecx>)
 //======================================================================
-bool __usercall compare_66A440@<al>(int a1@<eax>, _DWORD *a2@<ecx>)
+bool compare_66A440(int a1, uint32_t *a2)
 {
   return *a2 == a1;
 }
@@ -82,29 +82,29 @@ bool __usercall compare_66A440@<al>(int a1@<eax>, _DWORD *a2@<ecx>)
 // 1.1.0 FO: 0x0066B009 | RVA: 0x0066BC09 | VA: 0x00A6BC09 | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall std_error_category_vf0_66A759(_DWORD *this, char a2)
+uint32_t *std_error_category_vf0_66A759(uint32_t *this, char a2)
 {
   *this = &std::error_category::`vftable';
   if ( (a2 & 1) != 0 )
     operator delete(this);
   return this;
 }
-// 7BB6D8: using guessed type void *std::error_category::`vftable';
 
 //======================================================================
 // noxref_66BCD4
 // FO: 0x00669C24 | RVA: 0x0066A824 | VA: 0x00A6A824 | address: VERIFIED
 // 1.1.0 FO: 0x0066B0D4 | RVA: 0x0066BCD4 | VA: 0x00A6BCD4 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-std::exception *__thiscall noxref_66BCD4(std::exception *this, char *a2)
+std::exception *noxref_66BCD4(std::exception *this, char *a2)
 {
   std::exception::exception(this, (const char **)&a2);
-  *(_DWORD *)this = &std::bad_alloc::`vftable';
+  *(uint32_t *)this = &std::bad_alloc::`vftable';
   return this;
 }
-// 7BB718: using guessed type void *std::bad_alloc::`vftable';
 
 //======================================================================
 // std_bad_alloc_dtor_66A842
@@ -112,13 +112,13 @@ std::exception *__thiscall noxref_66BCD4(std::exception *this, char *a2)
 // 1.1.0 FO: 0x0066B0F2 | RVA: 0x0066BCF2 | VA: 0x00A6BCF2 | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall std_bad_alloc_dtor_66A842(void **this)
+void std_bad_alloc_dtor_66A842(void **this)
 {
   *this = &std::bad_alloc::`vftable';
   std_exception_dtor_67426D(this);
 }
-// 7BB718: using guessed type void *std::bad_alloc::`vftable';
 
 //======================================================================
 // std_bad_alloc_vf0_66A84D
@@ -126,8 +126,9 @@ void __thiscall std_bad_alloc_dtor_66A842(void **this)
 // 1.1.0 FO: 0x0066B0FD | RVA: 0x0066BCFD | VA: 0x00A6BCFD | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void **__thiscall std_bad_alloc_vf0_66A84D(void **this, char a2)
+void **std_bad_alloc_vf0_66A84D(void **this, char a2)
 {
   *this = &std::bad_alloc::`vftable';
   std_exception_dtor_67426D(this);
@@ -135,7 +136,6 @@ void **__thiscall std_bad_alloc_vf0_66A84D(void **this, char a2)
     operator delete(this);
   return this;
 }
-// 7BB718: using guessed type void *std::bad_alloc::`vftable';
 
 //======================================================================
 // std__Generic_error_category_vf1_66A874
@@ -143,8 +143,9 @@ void **__thiscall std_bad_alloc_vf0_66A84D(void **this, char a2)
 // 1.1.0 FO: 0x0066B124 | RVA: 0x0066BD24 | VA: 0x00A6BD24 | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall std__Generic_error_category_vf1_66A874(_DWORD *this)
+int std__Generic_error_category_vf1_66A874(uint32_t *this)
 {
   return *(this + 1);
 }
@@ -155,8 +156,9 @@ int __thiscall std__Generic_error_category_vf1_66A874(_DWORD *this)
 // 1.1.0 FO: 0x0066B13F | RVA: 0x0066BD3F | VA: 0x00A6BD3F | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall std__Iostream_error_category_vf1_66A88F(_DWORD *this)
+int std__Iostream_error_category_vf1_66A88F(uint32_t *this)
 {
   return *(this + 1);
 }
@@ -167,8 +169,9 @@ int __thiscall std__Iostream_error_category_vf1_66A88F(_DWORD *this)
 // 1.1.0 FO: 0x0066B161 | RVA: 0x0066BD61 | VA: 0x00A6BD61 | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall std__System_error_category_vf1_66A8B1(_DWORD *this)
+int std__System_error_category_vf1_66A8B1(uint32_t *this)
 {
   return *(this + 2);
 }
@@ -183,7 +186,6 @@ void **noxref_66BD80()
 {
   return &off_835CC8;
 }
-// 835CC8: using guessed type void *off_835CC8;
 
 //======================================================================
 // std::iostream_category
@@ -195,7 +197,6 @@ void **std::iostream_category()
 {
   return &Iostream_object;
 }
-// 835CD0: using guessed type void *Iostream_object;
 
 //======================================================================
 // std_bad_alloc_ctor_66A8E2
@@ -203,14 +204,14 @@ void **std::iostream_category()
 // 1.1.0 FO: 0x0066B192 | RVA: 0x0066BD92 | VA: 0x00A6BD92 | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-std::exception *__thiscall std_bad_alloc_ctor_66A8E2(std::exception *this, struct exception *a2)
+std::exception *std_bad_alloc_ctor_66A8E2(std::exception *this, struct exception *a2)
 {
   std::exception::exception(this, a2);
-  *(_DWORD *)this = &std::bad_alloc::`vftable';
+  *(uint32_t *)this = &std::bad_alloc::`vftable';
   return this;
 }
-// 7BB718: using guessed type void *std::bad_alloc::`vftable';
 
 //======================================================================
 // std__Generic_error_category_vf0_66A8FF
@@ -218,15 +219,15 @@ std::exception *__thiscall std_bad_alloc_ctor_66A8E2(std::exception *this, struc
 // 1.1.0 FO: 0x0066B1AF | RVA: 0x0066BDAF | VA: 0x00A6BDAF | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall std__Generic_error_category_vf0_66A8FF(_DWORD *this, char a2)
+uint32_t *std__Generic_error_category_vf0_66A8FF(uint32_t *this, char a2)
 {
   *this = &std::error_category::`vftable';
   if ( (a2 & 1) != 0 )
     operator delete(this);
   return this;
 }
-// 7BB6D8: using guessed type void *std::error_category::`vftable';
 
 //======================================================================
 // std__Iostream_error_category_vf0_66A921
@@ -234,15 +235,15 @@ _DWORD *__thiscall std__Generic_error_category_vf0_66A8FF(_DWORD *this, char a2)
 // 1.1.0 FO: 0x0066B1D1 | RVA: 0x0066BDD1 | VA: 0x00A6BDD1 | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall std__Iostream_error_category_vf0_66A921(_DWORD *this, char a2)
+uint32_t *std__Iostream_error_category_vf0_66A921(uint32_t *this, char a2)
 {
   *this = &std::error_category::`vftable';
   if ( (a2 & 1) != 0 )
     operator delete(this);
   return this;
 }
-// 7BB6D8: using guessed type void *std::error_category::`vftable';
 
 //======================================================================
 // std__System_error_category_vf0_66A943
@@ -250,85 +251,85 @@ _DWORD *__thiscall std__Iostream_error_category_vf0_66A921(_DWORD *this, char a2
 // 1.1.0 FO: 0x0066B1F3 | RVA: 0x0066BDF3 | VA: 0x00A6BDF3 | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall std__System_error_category_vf0_66A943(_DWORD *this, char a2)
+uint32_t *std__System_error_category_vf0_66A943(uint32_t *this, char a2)
 {
   *this = &std::error_category::`vftable';
   if ( (a2 & 1) != 0 )
     operator delete(this);
   return this;
 }
-// 7BB6D8: using guessed type void *std::error_category::`vftable';
 
 //======================================================================
 // noxref_66BF66
 // FO: 0x00669EB6 | RVA: 0x0066AAB6 | VA: 0x00A6AAB6 | address: VERIFIED
 // 1.1.0 FO: 0x0066B366 | RVA: 0x0066BF66 | VA: 0x00A6BF66 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-std::exception *__thiscall noxref_66BF66(std::exception *this, char *a2)
+std::exception *noxref_66BF66(std::exception *this, char *a2)
 {
   std::exception::exception(this, (const char **)&a2);
-  *(_DWORD *)this = &std::logic_error::`vftable';
+  *(uint32_t *)this = &std::logic_error::`vftable';
   return this;
 }
-// 7BB794: using guessed type void *std::logic_error::`vftable';
 
 //======================================================================
 // noxref_66BF89
 // FO: 0x00669ED9 | RVA: 0x0066AAD9 | VA: 0x00A6AAD9 | address: VERIFIED
 // 1.1.0 FO: 0x0066B389 | RVA: 0x0066BF89 | VA: 0x00A6BF89 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-std::exception *__thiscall noxref_66BF89(std::exception *this, char *a2)
+std::exception *noxref_66BF89(std::exception *this, char *a2)
 {
   std::exception::exception(this, (const char **)&a2);
-  *(_DWORD *)this = &std::invalid_argument::`vftable';
+  *(uint32_t *)this = &std::invalid_argument::`vftable';
   return this;
 }
-// 7BB7A0: using guessed type void *std::invalid_argument::`vftable';
 
 //======================================================================
 // noxref_66BFB2
 // FO: 0x00669F02 | RVA: 0x0066AB02 | VA: 0x00A6AB02 | address: VERIFIED
 // 1.1.0 FO: 0x0066B3B2 | RVA: 0x0066BFB2 | VA: 0x00A6BFB2 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-std::exception *__thiscall noxref_66BFB2(std::exception *this, char *a2)
+std::exception *noxref_66BFB2(std::exception *this, char *a2)
 {
   std::exception::exception(this, (const char **)&a2);
-  *(_DWORD *)this = &std::length_error::`vftable';
+  *(uint32_t *)this = &std::length_error::`vftable';
   return this;
 }
-// 7BB7AC: using guessed type void *std::length_error::`vftable';
 
 //======================================================================
 // noxref_66BFDB
 // FO: 0x00669F2B | RVA: 0x0066AB2B | VA: 0x00A6AB2B | address: VERIFIED
 // 1.1.0 FO: 0x0066B3DB | RVA: 0x0066BFDB | VA: 0x00A6BFDB | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-std::exception *__thiscall noxref_66BFDB(std::exception *this, char *a2)
+std::exception *noxref_66BFDB(std::exception *this, char *a2)
 {
   std::exception::exception(this, (const char **)&a2);
-  *(_DWORD *)this = &std::out_of_range::`vftable';
+  *(uint32_t *)this = &std::out_of_range::`vftable';
   return this;
 }
-// 7BB7B8: using guessed type void *std::out_of_range::`vftable';
 
 //======================================================================
 // noxref_66C004
 // FO: 0x00669F54 | RVA: 0x0066AB54 | VA: 0x00A6AB54 | address: VERIFIED
 // 1.1.0 FO: 0x0066B404 | RVA: 0x0066C004 | VA: 0x00A6C004 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-std::exception *__thiscall noxref_66C004(std::exception *this, char *a2)
+std::exception *noxref_66C004(std::exception *this, char *a2)
 {
   std::exception::exception(this, (const char **)&a2);
-  *(_DWORD *)this = &std::overflow_error::`vftable';
+  *(uint32_t *)this = &std::overflow_error::`vftable';
   return this;
 }
-// 7BB7C4: using guessed type void *std::overflow_error::`vftable';
 
 //======================================================================
 // std_logic_error_ctor_66ABAD
@@ -336,14 +337,14 @@ std::exception *__thiscall noxref_66C004(std::exception *this, char *a2)
 // 1.1.0 FO: 0x0066B45D | RVA: 0x0066C05D | VA: 0x00A6C05D | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-std::exception *__thiscall std_logic_error_ctor_66ABAD(std::exception *this, struct exception *a2)
+std::exception *std_logic_error_ctor_66ABAD(std::exception *this, struct exception *a2)
 {
   std::exception::exception(this, a2);
-  *(_DWORD *)this = &std::logic_error::`vftable';
+  *(uint32_t *)this = &std::logic_error::`vftable';
   return this;
 }
-// 7BB794: using guessed type void *std::logic_error::`vftable';
 
 //======================================================================
 // std_length_error_ctor_66ABFA
@@ -351,14 +352,14 @@ std::exception *__thiscall std_logic_error_ctor_66ABAD(std::exception *this, str
 // 1.1.0 FO: 0x0066B4AA | RVA: 0x0066C0AA | VA: 0x00A6C0AA | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-std::exception *__thiscall std_length_error_ctor_66ABFA(std::exception *this, struct exception *a2)
+std::exception *std_length_error_ctor_66ABFA(std::exception *this, struct exception *a2)
 {
   std::exception::exception(this, a2);
-  *(_DWORD *)this = &std::length_error::`vftable';
+  *(uint32_t *)this = &std::length_error::`vftable';
   return this;
 }
-// 7BB7AC: using guessed type void *std::length_error::`vftable';
 
 //======================================================================
 // std_out_of_range_ctor_66AC47
@@ -366,14 +367,14 @@ std::exception *__thiscall std_length_error_ctor_66ABFA(std::exception *this, st
 // 1.1.0 FO: 0x0066B4F7 | RVA: 0x0066C0F7 | VA: 0x00A6C0F7 | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-std::exception *__thiscall std_out_of_range_ctor_66AC47(std::exception *this, struct exception *a2)
+std::exception *std_out_of_range_ctor_66AC47(std::exception *this, struct exception *a2)
 {
   std::exception::exception(this, a2);
-  *(_DWORD *)this = &std::out_of_range::`vftable';
+  *(uint32_t *)this = &std::out_of_range::`vftable';
   return this;
 }
-// 7BB7B8: using guessed type void *std::out_of_range::`vftable';
 
 //======================================================================
 // std_runtime_error_ctor_66AC94
@@ -381,14 +382,14 @@ std::exception *__thiscall std_out_of_range_ctor_66AC47(std::exception *this, st
 // 1.1.0 FO: 0x0066B544 | RVA: 0x0066C144 | VA: 0x00A6C144 | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-std::exception *__thiscall std_runtime_error_ctor_66AC94(std::exception *this, struct exception *a2)
+std::exception *std_runtime_error_ctor_66AC94(std::exception *this, struct exception *a2)
 {
   std::exception::exception(this, a2);
-  *(_DWORD *)this = &std::runtime_error::`vftable';
+  *(uint32_t *)this = &std::runtime_error::`vftable';
   return this;
 }
-// 70F1E4: using guessed type void *std::runtime_error::`vftable';
 
 //======================================================================
 // std_logic_error_vf0_66ACE1
@@ -396,8 +397,9 @@ std::exception *__thiscall std_runtime_error_ctor_66AC94(std::exception *this, s
 // 1.1.0 FO: 0x0066B591 | RVA: 0x0066C191 | VA: 0x00A6C191 | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void **__thiscall std_logic_error_vf0_66ACE1(void **this, char a2)
+void **std_logic_error_vf0_66ACE1(void **this, char a2)
 {
   std_exception_dtor_67426D(this);
   if ( (a2 & 1) != 0 )
@@ -411,8 +413,9 @@ void **__thiscall std_logic_error_vf0_66ACE1(void **this, char a2)
 // 1.1.0 FO: 0x0066B5B2 | RVA: 0x0066C1B2 | VA: 0x00A6C1B2 | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void **__thiscall std_invalid_argument_vf0_66AD02(void **this, char a2)
+void **std_invalid_argument_vf0_66AD02(void **this, char a2)
 {
   std_exception_dtor_67426D(this);
   if ( (a2 & 1) != 0 )
@@ -426,8 +429,9 @@ void **__thiscall std_invalid_argument_vf0_66AD02(void **this, char a2)
 // 1.1.0 FO: 0x0066B5D3 | RVA: 0x0066C1D3 | VA: 0x00A6C1D3 | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void **__thiscall std_length_error_vf0_66AD23(void **this, char a2)
+void **std_length_error_vf0_66AD23(void **this, char a2)
 {
   std_exception_dtor_67426D(this);
   if ( (a2 & 1) != 0 )
@@ -441,8 +445,9 @@ void **__thiscall std_length_error_vf0_66AD23(void **this, char a2)
 // 1.1.0 FO: 0x0066B5F4 | RVA: 0x0066C1F4 | VA: 0x00A6C1F4 | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void **__thiscall std_out_of_range_vf0_66AD44(void **this, char a2)
+void **std_out_of_range_vf0_66AD44(void **this, char a2)
 {
   std_exception_dtor_67426D(this);
   if ( (a2 & 1) != 0 )
@@ -456,8 +461,9 @@ void **__thiscall std_out_of_range_vf0_66AD44(void **this, char a2)
 // 1.1.0 FO: 0x0066B615 | RVA: 0x0066C215 | VA: 0x00A6C215 | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void **__thiscall std_overflow_error_vf0_66AD65(void **this, char a2)
+void **std_overflow_error_vf0_66AD65(void **this, char a2)
 {
   std_exception_dtor_67426D(this);
   if ( (a2 & 1) != 0 )
@@ -471,14 +477,14 @@ void **__thiscall std_overflow_error_vf0_66AD65(void **this, char a2)
 // 1.1.0 FO: 0x0066B636 | RVA: 0x0066C236 | VA: 0x00A6C236 | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-std::exception *__thiscall std_invalid_argument_ctor_66AD86(std::exception *this, struct exception *a2)
+std::exception *std_invalid_argument_ctor_66AD86(std::exception *this, struct exception *a2)
 {
   std::exception::exception(this, a2);
-  *(_DWORD *)this = &std::invalid_argument::`vftable';
+  *(uint32_t *)this = &std::invalid_argument::`vftable';
   return this;
 }
-// 7BB7A0: using guessed type void *std::invalid_argument::`vftable';
 
 //======================================================================
 // std_overflow_error_ctor_66ADA3
@@ -486,22 +492,23 @@ std::exception *__thiscall std_invalid_argument_ctor_66AD86(std::exception *this
 // 1.1.0 FO: 0x0066B653 | RVA: 0x0066C253 | VA: 0x00A6C253 | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-std::exception *__thiscall std_overflow_error_ctor_66ADA3(std::exception *this, struct exception *a2)
+std::exception *std_overflow_error_ctor_66ADA3(std::exception *this, struct exception *a2)
 {
   std::exception::exception(this, a2);
-  *(_DWORD *)this = &std::overflow_error::`vftable';
+  *(uint32_t *)this = &std::overflow_error::`vftable';
   return this;
 }
-// 7BB7C4: using guessed type void *std::overflow_error::`vftable';
 
 //======================================================================
 // std::_Mutex::_Lock
 // FO: 0x0066A303 | RVA: 0x0066AF03 | VA: 0x00A6AF03 | address: VERIFIED
 // 1.1.0 FO: 0x0066B7B3 | RVA: 0x0066C3B3 | VA: 0x00A6C3B3 | code: same
 // called by: std::streambuf::~streambuf
+// call: __thiscall
 //======================================================================
-void __thiscall std::_Mutex::_Lock(LPCRITICAL_SECTION *this)
+void std::_Mutex::_Lock(LPCRITICAL_SECTION *this)
 {
   _Mtxlock(*this);
 }
@@ -511,8 +518,9 @@ void __thiscall std::_Mutex::_Lock(LPCRITICAL_SECTION *this)
 // FO: 0x0066A30C | RVA: 0x0066AF0C | VA: 0x00A6AF0C | address: VERIFIED
 // 1.1.0 FO: 0x0066B7BC | RVA: 0x0066C3BC | VA: 0x00A6C3BC | code: same
 // called by: std::streambuf::~streambuf
+// call: __thiscall
 //======================================================================
-void __thiscall std::_Mutex::_Unlock(LPCRITICAL_SECTION *this)
+void std::_Mutex::_Unlock(LPCRITICAL_SECTION *this)
 {
   _Mtxunlock(*this);
 }
@@ -523,7 +531,7 @@ void __thiscall std::_Mutex::_Unlock(LPCRITICAL_SECTION *this)
 // 1.1.0 FO: 0x0066B7FC | RVA: 0x0066C3FC | VA: 0x00A6C3FC | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl noxref_66C3FC(LPCRITICAL_SECTION *a1)
+void noxref_66C3FC(LPCRITICAL_SECTION *a1)
 {
   _Mtxlock(*a1);
 }
@@ -534,7 +542,7 @@ void __cdecl noxref_66C3FC(LPCRITICAL_SECTION *a1)
 // 1.1.0 FO: 0x0066B80E | RVA: 0x0066C40E | VA: 0x00A6C40E | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl noxref_66C40E(LPCRITICAL_SECTION *a1)
+void noxref_66C40E(LPCRITICAL_SECTION *a1)
 {
   _Mtxunlock(*a1);
 }
@@ -545,7 +553,7 @@ void __cdecl noxref_66C40E(LPCRITICAL_SECTION *a1)
 // 1.1.0 FO: 0x0066B820 | RVA: 0x0066C420 | VA: 0x00A6C420 | code: same
 // called by: std::_Xfiopen
 //======================================================================
-FILE *__cdecl std::_Xfsopen(char *FileName, int a2, int ShFlag)
+FILE *std::_Xfsopen(char *FileName, int a2, int ShFlag)
 {
   return _fsopen(FileName, mods[a2], ShFlag);
 }
@@ -557,7 +565,7 @@ FILE *__cdecl std::_Xfsopen(char *FileName, int a2, int ShFlag)
 // name: CERTAIN (was unnamed in the original listing)
 // called by: crt_fclose_66B056
 //======================================================================
-FILE *__cdecl wrap__wfsopen_66AF8F(wchar_t *FileName, int a2, int ShFlag)
+FILE *wrap__wfsopen_66AF8F(wchar_t *FileName, int a2, int ShFlag)
 {
   return _wfsopen(FileName, (&off_7BB848)[a2], ShFlag);
 }
@@ -568,15 +576,15 @@ FILE *__cdecl wrap__wfsopen_66AF8F(wchar_t *FileName, int a2, int ShFlag)
 // 1.1.0 FO: 0x0066B85E | RVA: 0x0066C45E | VA: 0x00A6C45E | code: same
 // called by: std::_Fiopen
 //======================================================================
-_iobuf *__cdecl std::_Xfiopen<char>(const char *filename, int mode, int prot)
+_iobuf *std::_Xfiopen<char>(const char *filename, int mode, int prot)
 {
-  int v3; // ecx
-  int v4; // eax
-  unsigned int v5; // ecx
-  int v6; // esi
-  FILE *v8; // eax
-  FILE *v9; // eax
-  _iobuf *v10; // esi
+  int v3;
+  int v4;
+  uint32_t v5;
+  int v6;
+  FILE *_XfsopenRet;
+  FILE *_XfsopenRet2;
+  _iobuf *v10;
 
   v3 = mode;
   v4 = 1;
@@ -597,25 +605,24 @@ _iobuf *__cdecl std::_Xfiopen<char>(const char *filename, int mode, int prot)
     return 0;
   if ( (mode & 0x80) != 0 && (v5 & 0xA) != 0 )
   {
-    v8 = std::_Xfsopen((char *)filename, 0, prot);
-    if ( v8 )
+    _XfsopenRet = std::_Xfsopen((char *)filename, 0, prot);
+    if ( _XfsopenRet )
     {
-      fclose(v8);
+      fclose(_XfsopenRet);
       return 0;
     }
   }
-  v9 = std::_Xfsopen((char *)filename, v6, prot);
-  v10 = v9;
-  if ( !v9 )
+  _XfsopenRet2 = std::_Xfsopen((char *)filename, v6, prot);
+  v10 = _XfsopenRet2;
+  if ( !_XfsopenRet2 )
     return 0;
-  if ( (mode & 4) != 0 && fseek(v9, 0, 2) )
+  if ( (mode & 4) != 0 && fseek(_XfsopenRet2, 0, 2) )
   {
     fclose(v10);
     return 0;
   }
   return v10;
 }
-// 7BB8DC: using guessed type int dword_7BB8DC[14];
 
 //======================================================================
 // crt_fclose_66B056
@@ -624,15 +631,15 @@ _iobuf *__cdecl std::_Xfiopen<char>(const char *filename, int mode, int prot)
 // name: GUESS (was unnamed in the original listing)
 // called by: noxref_66C5B9, noxref_66C5C4
 //======================================================================
-FILE *__cdecl crt_fclose_66B056(wchar_t *FileName, int a2, int ShFlag)
+FILE *crt_fclose_66B056(wchar_t *FileName, int a2, int ShFlag)
 {
-  int v3; // ecx
-  int v4; // eax
-  unsigned int v5; // ecx
-  int v6; // esi
-  FILE *v8; // eax
-  FILE *v9; // eax
-  FILE *v10; // esi
+  int v3;
+  int v4;
+  uint32_t v5;
+  int v6;
+  FILE *wrapWfsopen66af8fRet;
+  FILE *wrapWfsopen66af8fRet2;
+  FILE *v10;
 
   v3 = a2;
   v4 = 1;
@@ -653,26 +660,24 @@ FILE *__cdecl crt_fclose_66B056(wchar_t *FileName, int a2, int ShFlag)
     return 0;
   if ( (a2 & 0x80) != 0 && (v5 & 0xA) != 0 )
   {
-    v8 = wrap__wfsopen_66AF8F(FileName, 0, ShFlag);
-    if ( v8 )
+    wrapWfsopen66af8fRet = wrap__wfsopen_66AF8F(FileName, 0, ShFlag);
+    if ( wrapWfsopen66af8fRet )
     {
-      fclose(v8);
+      fclose(wrapWfsopen66af8fRet);
       return 0;
     }
   }
-  v9 = wrap__wfsopen_66AF8F(FileName, v6, ShFlag);
-  v10 = v9;
-  if ( !v9 )
+  wrapWfsopen66af8fRet2 = wrap__wfsopen_66AF8F(FileName, v6, ShFlag);
+  v10 = wrapWfsopen66af8fRet2;
+  if ( !wrapWfsopen66af8fRet2 )
     return 0;
-  if ( (a2 & 4) != 0 && fseek(v9, 0, 2) )
+  if ( (a2 & 4) != 0 && fseek(wrapWfsopen66af8fRet2, 0, 2) )
   {
     fclose(v10);
     return 0;
   }
   return v10;
 }
-// 7BB914: using guessed type int dword_7BB914[];
-// 7BB918: using guessed type int dword_7BB918[14];
 
 //======================================================================
 // std::_Fiopen
@@ -680,7 +685,7 @@ FILE *__cdecl crt_fclose_66B056(wchar_t *FileName, int a2, int ShFlag)
 // 1.1.0 FO: 0x0066B9AE | RVA: 0x0066C5AE | VA: 0x00A6C5AE | code: same
 // called by: ReadStreamData
 //======================================================================
-_iobuf *__cdecl std::_Fiopen(const char *filename, int mode, int prot)
+_iobuf *std::_Fiopen(const char *filename, int mode, int prot)
 {
   return std::_Xfiopen<char>(filename, mode, prot);
 }
@@ -691,7 +696,7 @@ _iobuf *__cdecl std::_Fiopen(const char *filename, int mode, int prot)
 // 1.1.0 FO: 0x0066B9B9 | RVA: 0x0066C5B9 | VA: 0x00A6C5B9 | code: same
 // called by: nobody found
 //======================================================================
-FILE *__cdecl noxref_66C5B9(wchar_t *FileName, int a2, int ShFlag)
+FILE *noxref_66C5B9(wchar_t *FileName, int a2, int ShFlag)
 {
   return crt_fclose_66B056(FileName, a2, ShFlag);
 }
@@ -702,7 +707,7 @@ FILE *__cdecl noxref_66C5B9(wchar_t *FileName, int a2, int ShFlag)
 // 1.1.0 FO: 0x0066B9C4 | RVA: 0x0066C5C4 | VA: 0x00A6C5C4 | code: same
 // called by: nobody found
 //======================================================================
-FILE *__cdecl noxref_66C5C4(wchar_t *FileName, int a2, int ShFlag)
+FILE *noxref_66C5C4(wchar_t *FileName, int a2, int ShFlag)
 {
   return crt_fclose_66B056(FileName, a2, ShFlag);
 }
@@ -713,7 +718,7 @@ FILE *__cdecl noxref_66C5C4(wchar_t *FileName, int a2, int ShFlag)
 // 1.1.0 FO: 0x0066BA3A | RVA: 0x0066C63A | VA: 0x00A6C63A | code: same
 // called by: MPEG_initMacroblockTables_helper_652580, std::_Mutex::_Unlock, noxref_66B769, noxref_66C40E
 //======================================================================
-void __cdecl _Mtxunlock(LPCRITICAL_SECTION lpCriticalSection)
+void _Mtxunlock(LPCRITICAL_SECTION lpCriticalSection)
 {
   LeaveCriticalSection(lpCriticalSection);
 }
@@ -724,13 +729,13 @@ void __cdecl _Mtxunlock(LPCRITICAL_SECTION lpCriticalSection)
 // 1.1.0 FO: 0x0066BABB | RVA: 0x0066C6BB | VA: 0x00A6C6BB | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: type_info_vf0_66B21B
+// call: __thiscall
 //======================================================================
-void __thiscall call_type_info__Type_info_dtor_66B20B(struct type_info *this)
+void call_type_info__Type_info_dtor_66B20B(struct type_info *this)
 {
   this->__vftable = (type_info_vtbl *)&type_info::`vftable';
   type_info::_Type_info_dtor(this);
 }
-// 7BB954: using guessed type void *type_info::`vftable';
 
 //======================================================================
 // type_info_vf0_66B21B
@@ -738,8 +743,9 @@ void __thiscall call_type_info__Type_info_dtor_66B20B(struct type_info *this)
 // 1.1.0 FO: 0x0066BACB | RVA: 0x0066C6CB | VA: 0x00A6C6CB | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-struct type_info *__thiscall type_info_vf0_66B21B(struct type_info *this, char a2)
+struct type_info *type_info_vf0_66B21B(struct type_info *this, char a2)
 {
   call_type_info__Type_info_dtor_66B20B(this);
   if ( (a2 & 1) != 0 )
@@ -752,8 +758,9 @@ struct type_info *__thiscall type_info_vf0_66B21B(struct type_info *this, char a
 // FO: 0x0066A650 | RVA: 0x0066B250 | VA: 0x00A6B250 | address: VERIFIED
 // 1.1.0 FO: 0x0066BB00 | RVA: 0x0066C700 | VA: 0x00A6C700 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall noxref_66C700(struct type_info *this)
+void noxref_66C700(struct type_info *this)
 {
   type_info::_Type_info_dtor(this);
 }
@@ -764,8 +771,9 @@ void __thiscall noxref_66C700(struct type_info *this)
 // 1.1.0 FO: 0x0066BB6F | RVA: 0x0066C76F | VA: 0x00A6C76F | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: std_bad_exception_vf0_6871E7
+// call: __thiscall
 //======================================================================
-char *__thiscall ptr_add_66B2BF(char *this)
+char *ptr_add_66B2BF(char *this)
 {
   return this + 8;
 }
@@ -777,7 +785,7 @@ char *__thiscall ptr_add_66B2BF(char *this)
 // name: CERTAIN (was unnamed in the original listing)
 // called by: call_DecodePointer_66DE40
 //======================================================================
-void *__cdecl set___pInvalidArgHandler_66B2D3(void *a1)
+void *set___pInvalidArgHandler_66B2D3(void *a1)
 {
   __pInvalidArgHandler = a1;
   return a1;
@@ -789,12 +797,12 @@ void *__cdecl set___pInvalidArgHandler_66B2D3(void *a1)
 // 1.1.0 FO: 0x0066BCBB | RVA: 0x0066C8BB | VA: 0x00A6C8BB | code: same
 // called by: nobody found
 //======================================================================
-PVOID __cdecl noxref_66C8BB(PVOID Ptr)
+PVOID noxref_66C8BB(PVOID Ptr)
 {
-  PVOID v1; // esi
+  PVOID decodePointerRet;
 
-  v1 = DecodePointer(__pInvalidArgHandler);
+  decodePointerRet = DecodePointer(__pInvalidArgHandler);
   __pInvalidArgHandler = EncodePointer(Ptr);
-  return v1;
+  return decodePointerRet;
 }
 

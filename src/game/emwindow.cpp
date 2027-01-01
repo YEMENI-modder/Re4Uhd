@@ -422,12 +422,13 @@ float flt_857230; // weak | EXE VA 0x00C539B0 (1.1.0: 0x00C57230) VERIFIED
 // FO: 0x001AEE80 | RVA: 0x001AFA80 | VA: 0x005AFA80 | address: VERIFIED
 // 1.1.0 FO: 0x001AEFB0 | RVA: 0x001AFBB0 | VA: 0x005AFBB0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEmWindow *__thiscall cEmWindow::cEmWindow_0(cEmWindow *this)
+cEmWindow *cEmWindow::cEmWindow_0(cEmWindow *this)
 {
   cModel::cModel(this);
   this->m_DmgInfo_328.m_Dist_mb_0 = 0.0;
-  *(_WORD *)&this->m_DmgInfo_328.m_Flag_4 = 0;
+  *(uint16_t *)&this->m_DmgInfo_328.m_Flag_4 = 0;
   this->kindid_12E = 0;
   this->be_flag_4 = UNIT_BE_FLAG_ALIVE|UNIT_BE_FLAG_MOVE;
   this->__vftable = &cEmWindow::`vftable';
@@ -440,8 +441,9 @@ cEmWindow *__thiscall cEmWindow::cEmWindow_0(cEmWindow *this)
 // 1.1.0 FO: 0x001AEFF0 | RVA: 0x001AFBF0 | VA: 0x005AFBF0 | code: same
 // GameCube name: cEmWindow::~cEmWindow
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEmWindow::cEmWindow_dtor_0(cEmWindow *this)
+void cEmWindow::cEmWindow_dtor_0(cEmWindow *this)
 {
   this->be_flag_4 &= 0xFFFFF9FE;
   this->__vftable = (cEm_vtbl *)&cUnit::`vftable';
@@ -453,8 +455,9 @@ void __thiscall cEmWindow::cEmWindow_dtor_0(cEmWindow *this)
 // 1.1.0 FO: 0x001AF010 | RVA: 0x001AFC10 | VA: 0x005AFC10 | code: same
 // GameCube name: cEmWindow::~cEmWindow
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEmWindow *__thiscall cEmWindow::cEmWindow_dtor(cEmWindow *this, int a2)
+cEmWindow *cEmWindow::cEmWindow_dtor(cEmWindow *this, int a2)
 {
   this->be_flag_4 &= 0xFFFFF9FE;
   this->__vftable = (cEm_vtbl *)&cUnit::`vftable';
@@ -467,13 +470,13 @@ cEmWindow *__thiscall cEmWindow::cEmWindow_dtor(cEmWindow *this, int a2)
 // 1.1.0 FO: 0x001E1E60 | RVA: 0x001E2A60 | VA: 0x005E2A60 | code: same
 // called by: windowCheck
 //======================================================================
-bool __cdecl GetWindowSize(Vec *pSize, cEmWindow *pEm)
+bool GetWindowSize(Vec *pSize, cEmWindow *pEm)
 {
   if ( pSize )
   {
     if ( pEm )
     {
-      if ( pEm->id_100 == 0x56 )
+      if ( pEm->id_100 == EM_WINDOW )
       {
         pSize->x = WindowData[pEm->type_101].Size_28.x;
         pSize->y = WindowData[pEm->type_101].Size_28.y;
@@ -504,18 +507,19 @@ bool __cdecl GetWindowSize(Vec *pSize, cEmWindow *pEm)
 // FO: 0x001E1DF0 | RVA: 0x001E29F0 | VA: 0x005E29F0 | address: VERIFIED
 // 1.1.0 FO: 0x001E1F20 | RVA: 0x001E2B20 | VA: 0x005E2B20 | code: same
 // called by: cEmWindow::init
+// call: __thiscall
 //======================================================================
-void __thiscall cEmWindow::CalFloor(cEmWindow *this)
+void cEmWindow::CalFloor(cEmWindow *this)
 {
-  Vec *p_ang_A0; // edi
-  Vec pCross; // [esp+8h] [ebp-28h] BYREF
-  Vec pos1; // [esp+14h] [ebp-1Ch] BYREF
-  Vec a; // [esp+20h] [ebp-10h] BYREF
+  Vec *p_ang;
+  Vec pCross;
+  Vec pos1;
+  Vec a;
 
   a.x = 0.0;
   a.y = 0.0;
   a.z = 2000.0;
-  p_ang_A0 = &this->ang_A0;
+  p_ang = &this->ang_A0;
   RotVector(&a, &this->ang_A0, &a);
   PSVECAdd(&a, &this->pos_94, &a);
   pos1.x = a.x;
@@ -527,7 +531,7 @@ void __thiscall cEmWindow::CalFloor(cEmWindow *this)
   a.x = 0.0;
   a.y = 0.0;
   a.z = -2000.0;
-  RotVector(&a, p_ang_A0, &a);
+  RotVector(&a, p_ang, &a);
   PSVECAdd(&a, &this->pos_94, &a);
   pos1.x = a.x;
   pos1.y = a.y - 320000.0;
@@ -545,8 +549,9 @@ LABEL_2:
 // FO: 0x001E1F90 | RVA: 0x001E2B90 | VA: 0x005E2B90 | address: VERIFIED
 // 1.1.0 FO: 0x001E20C0 | RVA: 0x001E2CC0 | VA: 0x005E2CC0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-uint8_t __thiscall cEmWindow::GetFloor(cEmWindow *this)
+uint8_t cEmWindow::GetFloor(cEmWindow *this)
 {
   return this->floorVal_6C4;
 }
@@ -556,8 +561,9 @@ uint8_t __thiscall cEmWindow::GetFloor(cEmWindow *this)
 // FO: 0x001E1FA0 | RVA: 0x001E2BA0 | VA: 0x005E2BA0 | address: VERIFIED
 // 1.1.0 FO: 0x001E20D0 | RVA: 0x001E2CD0 | VA: 0x005E2CD0 | code: same
 // called by: cSubChar::windowCheck, windowCheck
+// call: __thiscall
 //======================================================================
-uint8_t __thiscall cEmWindow::ChkBreakDir(cEmWindow *this, Vec *pPos)
+uint8_t cEmWindow::ChkBreakDir(cEmWindow *this, Vec *pPos)
 {
   if ( Front_check_0(this, pPos, 1.5707964) )
     return 1;
@@ -570,16 +576,17 @@ uint8_t __thiscall cEmWindow::ChkBreakDir(cEmWindow *this, Vec *pPos)
 // FO: 0x001E1FF0 | RVA: 0x001E2BF0 | VA: 0x005E2BF0 | address: VERIFIED
 // 1.1.0 FO: 0x001E2120 | RVA: 0x001E2D20 | VA: 0x005E2D20 | code: same
 // called by: ChkWindow, EtXX_init, cObjLadder::breakWindow, cPlayer::actionSelect, cSubChar::windowCheck
+// call: __thiscall
 //======================================================================
-uint16_t __thiscall cEmWindow::ChkStatus(cEmWindow *this)
+uint16_t cEmWindow::ChkStatus(cEmWindow *this)
 {
-  uint8_t Etc; // al
-  uint16_t *EtcFlgPtr; // eax
-  uint16_t curRoomId_4FAC; // [esp-4h] [ebp-4h]
+  uint8_t Etc;
+  uint16_t *EtcFlgPtr;
+  uint16_t curRoomId;
 
-  curRoomId_4FAC = pG->curRoomId_4FAC;
+  curRoomId = pG->curRoomId_4FAC;
   Etc = cEmObj::getEtc(this);
-  EtcFlgPtr = GetEtcFlgPtr(Etc, curRoomId_4FAC);
+  EtcFlgPtr = GetEtcFlgPtr(Etc, curRoomId);
   if ( EtcFlgPtr )
     return *EtcFlgPtr;
   else
@@ -591,16 +598,17 @@ uint16_t __thiscall cEmWindow::ChkStatus(cEmWindow *this)
 // FO: 0x001E2030 | RVA: 0x001E2C30 | VA: 0x005E2C30 | address: VERIFIED
 // 1.1.0 FO: 0x001E2160 | RVA: 0x001E2D60 | VA: 0x005E2D60 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEmWindow::SetStatus(cEmWindow *this, uint16_t flag)
+void cEmWindow::SetStatus(cEmWindow *this, uint16_t flag)
 {
-  uint8_t Etc; // al
-  uint16_t *EtcFlgPtr; // eax
-  uint16_t curRoomId_4FAC; // [esp-4h] [ebp-4h]
+  uint8_t Etc;
+  uint16_t *EtcFlgPtr;
+  uint16_t curRoomId;
 
-  curRoomId_4FAC = pG->curRoomId_4FAC;
+  curRoomId = pG->curRoomId_4FAC;
   Etc = cEmObj::getEtc(this);
-  EtcFlgPtr = GetEtcFlgPtr(Etc, curRoomId_4FAC);
+  EtcFlgPtr = GetEtcFlgPtr(Etc, curRoomId);
   if ( EtcFlgPtr )
     *EtcFlgPtr |= flag;
 }
@@ -610,8 +618,9 @@ void __thiscall cEmWindow::SetStatus(cEmWindow *this, uint16_t flag)
 // FO: 0x001E2070 | RVA: 0x001E2C70 | VA: 0x005E2C70 | address: VERIFIED
 // 1.1.0 FO: 0x001E21A0 | RVA: 0x001E2DA0 | VA: 0x005E2DA0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-bool __thiscall cEmWindow::SetChangeModel(cEmWindow *this, cModelData *bin, _DWORD *tpl)
+bool cEmWindow::SetChangeModel(cEmWindow *this, cModelData *bin, uint32_t *tpl)
 {
   if ( cModel::modelInit(this, bin, (uint32_t)tpl) )
     return 1;
@@ -624,34 +633,35 @@ bool __thiscall cEmWindow::SetChangeModel(cEmWindow *this, cModelData *bin, _DWO
 // FO: 0x001E20B0 | RVA: 0x001E2CB0 | VA: 0x005E2CB0 | address: VERIFIED
 // 1.1.0 FO: 0x001E21E0 | RVA: 0x001E2DE0 | VA: 0x005E2DE0 | code: same
 // called by: cEmWindow::SetBreakAll
+// call: __thiscall
 //======================================================================
-void __thiscall cEmWindow::SetBreakEsp(cEmWindow *this, int dir_type, int break_size, EspBreakType breakType)
+void cEmWindow::SetBreakEsp(cEmWindow *this, int dir_type, int break_size, EspBreakType breakType)
 {
-  int v4; // ebx
-  int v6; // edi
-  int v7; // edi
-  uint8_t Eff; // [esp+Fh] [ebp-5Dh]
-  Vec src; // [esp+10h] [ebp-5Ch] BYREF
-  Vec pAng; // [esp+1Ch] [ebp-50h] BYREF
-  _DWORD v11[8]; // [esp+28h] [ebp-44h]
-  EST_ID id[4]; // [esp+48h] [ebp-24h]
-  int v13; // [esp+4Ch] [ebp-20h]
-  int v14; // [esp+50h] [ebp-1Ch]
-  int v15; // [esp+54h] [ebp-18h]
-  int v16; // [esp+58h] [ebp-14h]
-  int v17; // [esp+5Ch] [ebp-10h]
-  int v18; // [esp+60h] [ebp-Ch]
-  int v19; // [esp+64h] [ebp-8h]
+  int dir_type2;
+  int break_size2;
+  int id2;
+  uint8_t Eff;
+  Vec src;
+  Vec pAng;
+  uint32_t v11[8];
+  EST_ID id[4];
+  int v13;
+  int v14;
+  int v15;
+  int v16;
+  int v17;
+  int v18;
+  int v19;
 
-  v4 = dir_type;
-  *(_DWORD *)id = 6;
+  dir_type2 = dir_type;
+  *(uint32_t *)id = 6;
   v16 = 6;
   v11[0] = 6;
   v15 = 1;
   v19 = 1;
   v11[3] = 1;
   v11[7] = 1;
-  v6 = break_size;
+  break_size2 = break_size;
   v13 = 0;
   v14 = 7;
   v17 = 0;
@@ -664,26 +674,26 @@ void __thiscall cEmWindow::SetBreakEsp(cEmWindow *this, int dir_type, int break_
   Eff = cEmObj::getEff(this);
   if ( break_size >= 2 )
   {
-    v6 = 1;
+    break_size2 = 1;
     cLog::err_nullsubver(0, 0, "EmWindow : break_size limit over");
   }
   if ( breakType )
   {
     if ( dir_type >= 3 )
     {
-      v4 = 0;
+      dir_type2 = 0;
       cLog::err_nullsubver(0, 0, "EmWindow : espid faild!");
     }
-    v7 = v11[2 * v4 + v6];
+    id2 = v11[2 * dir_type2 + break_size2];
   }
   else
   {
     if ( dir_type >= 4 )
     {
-      v4 = 0;
+      dir_type2 = 0;
       cLog::err_nullsubver(0, 0, "EmWindow : espid faild!");
     }
-    v7 = *(_DWORD *)&id[8 * v4 + 4 * v6];
+    id2 = *(uint32_t *)&id[8 * dir_type2 + 4 * break_size2];
   }
   src.x = 0.0;
   src.y = 0.0;
@@ -695,7 +705,7 @@ void __thiscall cEmWindow::SetBreakEsp(cEmWindow *this, int dir_type, int break_
   pAng.x = this->ang_A0.x + pAng.x;
   pAng.y = this->ang_A0.y + pAng.y;
   pAng.z = this->ang_A0.z + pAng.z;
-  EstSet_0(0, 0xFFFFFFFF, &src, &pAng, Eff, v7, ESP_CORE_FLAG_NO_DELETE|ESP_CORE_FLAG_NO_SUSPEND, 0, 0, 0);
+  EstSet_0(0, 0xFFFFFFFF, &src, &pAng, Eff, id2, ESP_CORE_FLAG_NO_DELETE|ESP_CORE_FLAG_NO_SUSPEND, 0, 0, 0);
 }
 
 //======================================================================
@@ -703,18 +713,19 @@ void __thiscall cEmWindow::SetBreakEsp(cEmWindow *this, int dir_type, int break_
 // FO: 0x001E2260 | RVA: 0x001E2E60 | VA: 0x005E2E60 | address: VERIFIED
 // 1.1.0 FO: 0x001E2390 | RVA: 0x001E2F90 | VA: 0x005E2F90 | code: same
 // called by: R11fInit, R137Init
+// call: __thiscall
 //======================================================================
-void __thiscall cEmWindow::SetEtcFlag(cEmWindow *this, EtfWindow flag, bool boolType)
+void cEmWindow::SetEtcFlag(cEmWindow *this, EtfWindow flag, bool boolType)
 {
-  uint32_t *v3; // eax
-  unsigned int v4; // edx
+  uint32_t *p_flags;
+  uint32_t v4;
 
-  v3 = &this->flags_66C[flag >> 5];
+  p_flags = &this->flags_66C[flag >> 5];
   v4 = 0x80000000 >> (flag & 0x1F);
   if ( boolType )
-    *v3 |= v4;
+    *p_flags |= v4;
   else
-    *v3 &= ~v4;
+    *p_flags &= ~v4;
 }
 
 //======================================================================
@@ -722,8 +733,9 @@ void __thiscall cEmWindow::SetEtcFlag(cEmWindow *this, EtfWindow flag, bool bool
 // FO: 0x001E22A0 | RVA: 0x001E2EA0 | VA: 0x005E2EA0 | address: VERIFIED
 // 1.1.0 FO: 0x001E23D0 | RVA: 0x001E2FD0 | VA: 0x005E2FD0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-bool __thiscall cEmWindow::ChkEtcFlag(cEmWindow *this, EtfWindow flag)
+bool cEmWindow::ChkEtcFlag(cEmWindow *this, EtfWindow flag)
 {
   return ((0x80000000 >> (flag & 0x1F)) & this->flags_66C[flag >> 5]) != 0;
 }
@@ -733,10 +745,11 @@ bool __thiscall cEmWindow::ChkEtcFlag(cEmWindow *this, EtfWindow flag)
 // FO: 0x001E22D0 | RVA: 0x001E2ED0 | VA: 0x005E2ED0 | address: VERIFIED
 // 1.1.0 FO: 0x001E2400 | RVA: 0x001E3000 | VA: 0x005E3000 | code: same
 // called by: R105Init, R11fInit, R12bInit, R12cInit, R137Init, R307Init, R40bInit, R506_setObjectVisible_3A9B30 (+7 more)
+// call: __thiscall
 //======================================================================
-bool __thiscall cEmWindow::SetEnableFence(cEmWindow *this, bool flag, EnableFenceFlag enableFlag)
+bool cEmWindow::SetEnableFence(cEmWindow *this, bool flag, EnableFenceFlag enableFlag)
 {
-  bool result; // al
+  bool result;
 
   if ( enableFlag <= TargetPl )
   {
@@ -760,8 +773,9 @@ bool __thiscall cEmWindow::SetEnableFence(cEmWindow *this, bool flag, EnableFenc
 // FO: 0x001E2350 | RVA: 0x001E2F50 | VA: 0x005E2F50 | address: VERIFIED
 // 1.1.0 FO: 0x001E2480 | RVA: 0x001E3080 | VA: 0x005E3080 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-bool __thiscall cEmWindow::ChkEnableFence(cEmWindow *this, EnableFenceFlag enableFlag)
+bool cEmWindow::ChkEnableFence(cEmWindow *this, EnableFenceFlag enableFlag)
 {
   if ( enableFlag == TargetPl )
     return (this->flags_66C[0] & 0x40000000) == 0;
@@ -776,7 +790,7 @@ bool __thiscall cEmWindow::ChkEnableFence(cEmWindow *this, EnableFenceFlag enabl
 // 1.1.0 FO: 0x001E24D0 | RVA: 0x001E30D0 | VA: 0x005E30D0 | code: same
 // called by: cSubChar::windowCheck, em10WindowCk2, windowCheck
 //======================================================================
-bool __cdecl ChkWindow(
+bool ChkWindow(
         cModel *pModTar,
         Vec *pos0,
         Vec *pos1,
@@ -786,12 +800,12 @@ bool __cdecl ChkWindow(
         Vec *pCenter,
         cEmWindow **o_pEm)
 {
-  SCE_AT_DATA_FIELD_INFO *v9; // eax
-  cEmWindow *pParent_4; // esi
-  uint8_t id_100; // al
-  uint8_t v12; // al
-  Vec *v13; // eax
-  double v14; // st7
+  SCE_AT_DATA_FIELD_INFO *sceAtDataFieldInfo;
+  cEmWindow *pParent;
+  uint8_t id2;
+  uint8_t id3;
+  Vec *vec2;
+  double v14;
 
   if ( o_pEm )
     *o_pEm = 0;
@@ -800,54 +814,54 @@ bool __cdecl ChkWindow(
     cLog::err_nullsubver(0, 0, "SceAtCheck : param error");
     return 0;
   }
-  v9 = SceAtCheckFieldInfo(pos1);
-  if ( !v9 || v9->id_0 != field_id )
+  sceAtDataFieldInfo = SceAtCheckFieldInfo(pos1);
+  if ( !sceAtDataFieldInfo || sceAtDataFieldInfo->id_0 != field_id )
     return 0;
-  pParent_4 = (cEmWindow *)v9->pParent_4;
-  if ( !pParent_4 )
+  pParent = (cEmWindow *)sceAtDataFieldInfo->pParent_4;
+  if ( !pParent )
   {
     cLog::err_nullsubver(0, 0, "SceAtCheck : failed");
     return 0;
   }
-  if ( pParent_4->id_100 != 0x56 )
+  if ( pParent->id_100 != EM_WINDOW )
     return 0;
-  id_100 = pModTar->id_100;
-  if ( id_100 >= 0x10u )
+  id2 = pModTar->id_100;
+  if ( id2 >= 0x10u )
   {
-    if ( (pParent_4->flags_66C[0] & 0x20000000) != 0 )
+    if ( (pParent->flags_66C[0] & 0x20000000) != 0 )
       return 0;
   }
-  else if ( (pParent_4->flags_66C[0] & 0x40000000) != 0 )
+  else if ( (pParent->flags_66C[0] & 0x40000000) != 0 )
   {
     return 0;
   }
-  if ( !id_100 && (cEmWindow::ChkStatus(pParent_4) & 1) == 0 && pParent_4->type_101 == 1 )
+  if ( !id2 && (cEmWindow::ChkStatus(pParent) & 1) == 0 && pParent->type_101 == 1 )
     return 0;
-  v12 = pModTar->id_100;
-  if ( v12 != 3 && v12 < 0x10u && !LadderNearCk(&pParent_4->pos_94) )
+  id3 = pModTar->id_100;
+  if ( id3 != 3 && id3 < 0x10u && !LadderNearCk(&pParent->pos_94) )
     return 0;
-  if ( Front_check_0(pParent_4, pos0, 1.5707964) || Front_check_0(pParent_4, pos1, 1.5707964) != 1 )
+  if ( Front_check_0(pParent, pos0, 1.5707964) || Front_check_0(pParent, pos1, 1.5707964) != 1 )
   {
-    if ( Front_check_0(pParent_4, pos0, 1.5707964) != 1 || Front_check_0(pParent_4, pos1, 1.5707964) )
+    if ( Front_check_0(pParent, pos0, 1.5707964) != 1 || Front_check_0(pParent, pos1, 1.5707964) )
       return 0;
-    v13 = pNorm;
+    vec2 = pNorm;
     pNorm->x = 0.0;
     pNorm->y = 0.0;
     v14 = 1.0;
   }
   else
   {
-    v13 = pNorm;
+    vec2 = pNorm;
     pNorm->x = 0.0;
     pNorm->y = 0.0;
     v14 = -1.0;
   }
-  v13->z = v14;
-  RotVector(v13, &pParent_4->ang_A0, v13);
-  *pCenter = pParent_4->pos_94;
+  vec2->z = v14;
+  RotVector(vec2, &pParent->ang_A0, vec2);
+  *pCenter = pParent->pos_94;
   if ( o_pEm )
-    *o_pEm = pParent_4;
-  *etc_flag = cEmWindow::ChkStatus(pParent_4);
+    *o_pEm = pParent;
+  *etc_flag = cEmWindow::ChkStatus(pParent);
   return 1;
 }
 
@@ -856,47 +870,48 @@ bool __cdecl ChkWindow(
 // FO: 0x001E25C0 | RVA: 0x001E31C0 | VA: 0x005E31C0 | address: VERIFIED
 // 1.1.0 FO: 0x001E26F0 | RVA: 0x001E32F0 | VA: 0x005E32F0 | code: same
 // called by: SetWindow
+// call: __thiscall
 //======================================================================
-uint32_t __thiscall cEmWindow::init(
+uint32_t cEmWindow::init(
         cEmWindow *this,
         cModelData *bin,
-        _DWORD *tpl,
+        uint32_t *tpl,
         Vec *pPos,
         Vec *pAng,
         uint8_t type,
         uint8_t etc_no,
         uint8_t *dat_addr)
 {
-  int type_101; // eax
-  double v11; // st7
-  double v12; // st6
-  double v13; // st7
-  uint32_t v14; // edi
-  double x; // st7
-  int v16; // eax
-  cEm_vtbl *v17; // edx
-  uint32_t v18; // edi
-  uint32_t v19; // edi
-  float a2a; // [esp+10h] [ebp-88h]
-  float a3a; // [esp+14h] [ebp-84h]
-  float hit_dir_ang; // [esp+18h] [ebp-80h]
-  uint32_t v23; // [esp+20h] [ebp-78h]
-  uint32_t v24; // [esp+28h] [ebp-70h]
-  SCE_AT_DATA_FIELD_INFO *a12; // [esp+38h] [ebp-60h] BYREF
-  float v26; // [esp+3Ch] [ebp-5Ch]
-  Vec a4; // [esp+40h] [ebp-58h] BYREF
-  Vec pOfs; // [esp+4Ch] [ebp-4Ch] BYREF
-  Vec a5; // [esp+58h] [ebp-40h] BYREF
-  Vec pos; // [esp+64h] [ebp-34h] BYREF
-  float v31; // [esp+70h] [ebp-28h]
-  float v32; // [esp+74h] [ebp-24h]
-  float v33; // [esp+78h] [ebp-20h]
-  float v34; // [esp+7Ch] [ebp-1Ch]
-  float v35; // [esp+80h] [ebp-18h]
-  float v36; // [esp+84h] [ebp-14h]
-  float v37; // [esp+88h] [ebp-10h]
-  float v38; // [esp+8Ch] [ebp-Ch]
-  float v39; // [esp+90h] [ebp-8h]
+  int type2;
+  double v11;
+  double v12;
+  double v13;
+  uint32_t atariType;
+  double x;
+  int type3;
+  cEm_vtbl *v17;
+  uint32_t sceAtCreateFieldAtRet;
+  uint32_t sceAtCreateFieldAtRet2;
+  float a2a;
+  float a3a;
+  float hit_dir_ang;
+  uint32_t attr;
+  uint32_t atariType2;
+  SCE_AT_DATA_FIELD_INFO *sceAtDataFieldInfo;
+  float hit_dir_ang2;
+  Vec vec2;
+  Vec pOfs;
+  Vec vec3;
+  Vec pos;
+  float v31;
+  float v32;
+  float v33;
+  float v34;
+  float v35;
+  float v36;
+  float v37;
+  float v38;
+  float v39;
 
   if ( cModel::modelInit(this, bin, (uint32_t)tpl) )
   {
@@ -915,73 +930,73 @@ uint32_t __thiscall cEmWindow::init(
     if ( WindowData[type].FenceFlag_0 == FenceFlagFalse )
       this->flags_66C[0] |= 0x60000000u;
     EtcSetAddAmb(this, WindowData[this->type_101].AmbKind_40);
-    if ( (unsigned __int8)(this->type_101 - 0xD) <= 1u )
+    if ( (uint8_t)(this->type_101 - 0xD) <= 1u )
       this->pModelInfo_15C->blendSetNum_E0 = 2;
-    a4.x = 0.0;
-    a4.y = 0.0;
-    a4.z = 0.0;
-    a5.x = 2000.0;
-    a5.y = 2000.0;
-    a5.z = 2000.0;
-    cLightInfo::init2(&this->LightInfo_164, 0, 1, &a4, &a5, 0x10u);
-    type_101 = this->type_101;
-    if ( WindowData[type_101].AtariMarginFlag_3C == AtariMarginOn )
+    vec2.x = 0.0;
+    vec2.y = 0.0;
+    vec2.z = 0.0;
+    vec3.x = 2000.0;
+    vec3.y = 2000.0;
+    vec3.z = 2000.0;
+    cLightInfo::init2(&this->LightInfo_164, 0, 1, &vec2, &vec3, 0x10u);
+    type2 = this->type_101;
+    if ( WindowData[type2].AtariMarginFlag_3C == AtariMarginOn )
     {
-      v26 = 200.0;
+      hit_dir_ang2 = 200.0;
       v11 = 0.0;
     }
     else
     {
       v11 = 0.0;
-      v26 = 0.0;
+      hit_dir_ang2 = 0.0;
     }
-    v12 = v26;
-    a5.x = (WindowData[type_101].Size_28.x + v12 + v12) * 0.5;
-    a5.y = v12 + v12 + WindowData[type_101].Size_28.y;
-    a5.z = WindowData[type_101].Size_28.z * 0.5;
+    v12 = hit_dir_ang2;
+    vec3.x = (WindowData[type2].Size_28.x + v12 + v12) * 0.5;
+    vec3.y = v12 + v12 + WindowData[type2].Size_28.y;
+    vec3.z = WindowData[type2].Size_28.z * 0.5;
     pOfs.x = v11;
     pOfs.z = pOfs.x;
-    if ( WindowData[type_101].OfsFlag_34 == OfsCenter )
-      v13 = -(0.5 * WindowData[type_101].Size_28.y) - v26;
+    if ( WindowData[type2].OfsFlag_34 == OfsCenter )
+      v13 = -(0.5 * WindowData[type2].Size_28.y) - hit_dir_ang2;
     else
       v13 = -v12;
     pOfs.y = v13;
-    if ( WindowData[type_101].AtariType_38 == AtariTypeCube )
+    if ( WindowData[type2].AtariType_38 == AtariTypeCube )
     {
-      v14 = 0;
-      if ( WindowData[type_101].FenceFlag_0 == FenceFlagTrue )
-        cEmObj::setSat(this, a5.x, a5.y, a5.z, &pOfs, 0x40u, 0, 0);
-      v24 = 0;
-      v23 = 0x400000;
-      hit_dir_ang = a5.z;
-      a3a = a5.y;
-      x = a5.x;
+      atariType = 0;
+      if ( WindowData[type2].FenceFlag_0 == FenceFlagTrue )
+        cEmObj::setSat(this, vec3.x, vec3.y, vec3.z, &pOfs, 0x40u, 0, 0);
+      atariType2 = 0;
+      attr = 0x400000;
+      hit_dir_ang = vec3.z;
+      a3a = vec3.y;
+      x = vec3.x;
     }
     else
     {
-      v14 = 1;
-      if ( WindowData[type_101].FenceFlag_0 == FenceFlagTrue )
-        cEmObj::setSat(this, a5.x, a5.y, a5.z, &pOfs, 0x40u, 0, 1u);
-      v24 = 1;
-      v23 = 0;
-      v26 = a5.z * 0.699999988079071;
-      hit_dir_ang = v26;
-      a3a = a5.y;
-      v26 = 0.699999988079071 * a5.x;
-      x = v26;
+      atariType = 1;
+      if ( WindowData[type2].FenceFlag_0 == FenceFlagTrue )
+        cEmObj::setSat(this, vec3.x, vec3.y, vec3.z, &pOfs, 0x40u, 0, 1u);
+      atariType2 = 1;
+      attr = 0;
+      hit_dir_ang2 = vec3.z * 0.699999988079071;
+      hit_dir_ang = hit_dir_ang2;
+      a3a = vec3.y;
+      hit_dir_ang2 = 0.699999988079071 * vec3.x;
+      x = hit_dir_ang2;
     }
     a2a = x;
-    cEmObj::setEat(this, a2a, a3a, hit_dir_ang, &pOfs, v23, 0, v24);
-    a5.z = (WindowData[this->type_101].Size_28.z + 50.0) * 0.5;
-    cEmObj::setYarare(this, 0, a5.x, a5.y, a5.z, &pOfs, 0x21u, v14);
+    cEmObj::setEat(this, a2a, a3a, hit_dir_ang, &pOfs, attr, 0, atariType2);
+    vec3.z = (WindowData[this->type_101].Size_28.z + 50.0) * 0.5;
+    cEmObj::setYarare(this, 0, vec3.x, vec3.y, vec3.z, &pOfs, 0x21u, atariType);
     this->be_flag_4 &= ~0x1000000u;
-    *(_DWORD *)&this->hp_324 = 0x3E803E8;
+    *(uint32_t *)&this->hp_324 = 0x3E803E8;
     cEm::setStatus(this, EM_STATUS_LOCKOFF);
     cEm::setStatus(this, EM_STATUS_ASHLEY_NO_HELP);
     cAtariInfo::setPriority(&this->atari_2B4, PRI_LV3);
     this->atari_2B4.m_flag_1A &= 0xFCFFu;
     this->target_offset0_388.x = 0.0;
-    v16 = this->type_101;
+    type3 = this->type_101;
     this->target_offset0_388.y = 0.0;
     this->be_flag_4 &= ~0x10u;
     this->target_offset0_388.z = 0.0;
@@ -991,7 +1006,7 @@ uint32_t __thiscall cEmWindow::init(
     this->target_offset1_3F8.z = 0.0;
     this->target_parts1_404 = 0;
     v17 = this->__vftable;
-    this->ot_type_12F = WindowData[v16].OtType_44;
+    this->ot_type_12F = WindowData[type3].OtType_44;
     v17->setNoSuspend(this, 1);
     if ( WindowData[this->type_101].FenceFlag_0 == FenceFlagTrue )
     {
@@ -1008,14 +1023,14 @@ uint32_t __thiscall cEmWindow::init(
       v38 = -2000.0;
       v36 = 1000.0;
       v39 = -1000.0;
-      v26 = 3.141592741012573 * 0.0 / 180.0;
-      v18 = SceAtCreateFieldAt(this, &pos, 3000.0, 3, 0, 0, SCE_PRIO_5, v26, 1.3962635, ACT_TALK, FIELD_WINDOW, &a12);
-      if ( v18 == 0xFFFFFFFF )
+      hit_dir_ang2 = 3.141592741012573 * 0.0 / 180.0;
+      sceAtCreateFieldAtRet = SceAtCreateFieldAt(this, &pos, 3000.0, 3, 0, 0, SCE_PRIO_5, hit_dir_ang2, 1.3962635, ACT_TALK, FIELD_WINDOW, &sceAtDataFieldInfo);
+      if ( sceAtCreateFieldAtRet == 0xFFFFFFFF )
         cLog::err_nullsubver(0, 0, "move : SceAt no create");
       pos.x = 500.0;
       pos.y = -2000.0;
       pos.z = -1000.0;
-      this->sceAtNo0_678 = v18;
+      this->sceAtNo0_678 = sceAtCreateFieldAtRet;
       v31 = 500.0;
       v32 = -2000.0;
       v33 = 1000.0;
@@ -1025,7 +1040,7 @@ uint32_t __thiscall cEmWindow::init(
       v38 = -2000.0;
       v36 = 1000.0;
       v39 = -1000.0;
-      v19 = SceAtCreateFieldAt(
+      sceAtCreateFieldAtRet2 = SceAtCreateFieldAt(
               this,
               &pos,
               3000.0,
@@ -1037,10 +1052,10 @@ uint32_t __thiscall cEmWindow::init(
               1.3962635,
               ACT_TALK,
               FIELD_WINDOW,
-              &a12);
-      if ( v19 == 0xFFFFFFFF )
+              &sceAtDataFieldInfo);
+      if ( sceAtCreateFieldAtRet2 == 0xFFFFFFFF )
         cLog::err_nullsubver(0, 0, "move : SceAt no create");
-      this->sceAtNo1_678 = v19;
+      this->sceAtNo1_678 = sceAtCreateFieldAtRet2;
     }
     return 1;
   }
@@ -1057,59 +1072,60 @@ uint32_t __thiscall cEmWindow::init(
 // FO: 0x001E2C40 | RVA: 0x001E3840 | VA: 0x005E3840 | address: VERIFIED
 // 1.1.0 FO: 0x001E2D70 | RVA: 0x001E3970 | VA: 0x005E3970 | code: same
 // called by: cEmWindow::SetShake
+// call: __thiscall
 //======================================================================
-bool __thiscall cEmWindow::ckObj(cEmWindow *this)
+bool cEmWindow::ckObj(cEmWindow *this)
 {
-  cEmWindow *v1; // edi
-  uint32_t i; // ebx
-  char *v3; // esi
-  double v4; // st6
-  double v5; // st5
-  double v6; // st7
-  double v8; // st7
-  double v9; // st7
-  double v10; // st7
-  float v11; // [esp+Ch] [ebp-48h]
-  Vec src; // [esp+14h] [ebp-40h] BYREF
-  float inv[3][4]; // [esp+20h] [ebp-34h] BYREF
+  cEmWindow *emWindow;
+  uint32_t i;
+  char *blockSize;
+  double v4;
+  double v5;
+  double v6;
+  double v8;
+  double v9;
+  double v10;
+  float v11;
+  Vec src;
+  float inv[3][4];
 
-  v1 = this;
+  emWindow = this;
   PSMTXInverse(this->mat_C, inv);
   for ( i = 0; i < EmMgr.m_nArray_8; ++i )
   {
-    v3 = (char *)EmMgr.m_Array_4 + i * EmMgr.m_blockSize_C;
-    if ( (*((_DWORD *)v3 + 1) & 0x201) == 1 && v3[0x100] == 0x55 && *((__int16 *)v3 + 0x192) > 0 )
+    blockSize = (char *)EmMgr.m_Array_4 + i * EmMgr.m_blockSize_C;
+    if ( (*((uint32_t *)blockSize + 1) & 0x201) == 1 && blockSize[0x100] == 0x55 && *((int16_t *)blockSize + 0x192) > 0 )
     {
-      v4 = v1->pos_94.x - *((float *)v3 + 0x25);
-      v5 = v1->pos_94.z - *((float *)v3 + 0x27);
+      v4 = emWindow->pos_94.x - *((float *)blockSize + 0x25);
+      v5 = emWindow->pos_94.z - *((float *)blockSize + 0x27);
       v11 = v5 * v5 + v4 * v4;
       if ( v11 <= 16000000.0 )
       {
-        src.x = *((float *)v3 + 0x105);
+        src.x = *((float *)blockSize + 0x105);
         src.y = 0.0;
-        src.z = *((float *)v3 + 0x107);
-        PSMTXMultVec((const float (*)[4])(v3 + 0xC), &src, &src);
+        src.z = *((float *)blockSize + 0x107);
+        PSMTXMultVec((const float (*)[4])(blockSize + 0xC), &src, &src);
         PSMTXMultVec(inv, &src, &src);
         if ( src.x < 800.0 && src.x > -800.0 && src.z < 600.0 && src.z > -600.0 && src.y < 0.0 && src.y > -2000.0 )
           return 0;
-        src.x = *((float *)v3 + 0x105);
+        src.x = *((float *)blockSize + 0x105);
         src.y = 0.0;
-        src.z = -*((float *)v3 + 0x107);
-        PSMTXMultVec((const float (*)[4])(v3 + 0xC), &src, &src);
+        src.z = -*((float *)blockSize + 0x107);
+        PSMTXMultVec((const float (*)[4])(blockSize + 0xC), &src, &src);
         PSMTXMultVec(inv, &src, &src);
         if ( src.x < 800.0 && src.x > -800.0 && src.z < 600.0 && src.z > -600.0 && src.y < 0.0 && src.y > -2000.0 )
           return 0;
-        src.x = -*((float *)v3 + 0x105);
+        src.x = -*((float *)blockSize + 0x105);
         src.y = 0.0;
-        src.z = *((float *)v3 + 0x107);
-        PSMTXMultVec((const float (*)[4])(v3 + 0xC), &src, &src);
+        src.z = *((float *)blockSize + 0x107);
+        PSMTXMultVec((const float (*)[4])(blockSize + 0xC), &src, &src);
         PSMTXMultVec(inv, &src, &src);
         if ( src.x < 800.0 && src.x > -800.0 && src.z < 600.0 && src.z > -600.0 && src.y < 0.0 && src.y > -2000.0 )
           return 0;
-        src.x = -*((float *)v3 + 0x105);
+        src.x = -*((float *)blockSize + 0x105);
         src.y = 0.0;
-        src.z = -*((float *)v3 + 0x107);
-        PSMTXMultVec((const float (*)[4])(v3 + 0xC), &src, &src);
+        src.z = -*((float *)blockSize + 0x107);
+        PSMTXMultVec((const float (*)[4])(blockSize + 0xC), &src, &src);
         PSMTXMultVec(inv, &src, &src);
         if ( src.x >= 800.0 || src.x <= -800.0 || src.z >= 600.0 || src.z <= -600.0 )
         {
@@ -1123,8 +1139,8 @@ bool __thiscall cEmWindow::ckObj(cEmWindow *this)
         }
         src.x = v6;
         src.y = v6;
-        src.z = *((float *)v3 + 0x107);
-        PSMTXMultVec((const float (*)[4])(v3 + 0xC), &src, &src);
+        src.z = *((float *)blockSize + 0x107);
+        PSMTXMultVec((const float (*)[4])(blockSize + 0xC), &src, &src);
         PSMTXMultVec(inv, &src, &src);
         if ( src.x >= 800.0 || src.x <= -800.0 || src.z >= 600.0 || src.z <= -600.0 )
         {
@@ -1138,8 +1154,8 @@ bool __thiscall cEmWindow::ckObj(cEmWindow *this)
         }
         src.x = v8;
         src.y = v8;
-        src.z = -*((float *)v3 + 0x107);
-        PSMTXMultVec((const float (*)[4])(v3 + 0xC), &src, &src);
+        src.z = -*((float *)blockSize + 0x107);
+        PSMTXMultVec((const float (*)[4])(blockSize + 0xC), &src, &src);
         PSMTXMultVec(inv, &src, &src);
         if ( src.x >= 800.0 || src.x <= -800.0 || src.z >= 600.0 || src.z <= -600.0 )
         {
@@ -1151,10 +1167,10 @@ bool __thiscall cEmWindow::ckObj(cEmWindow *this)
           if ( src.y < 0.0 && src.y > -2000.0 )
             return 0;
         }
-        src.x = *((float *)v3 + 0x105);
+        src.x = *((float *)blockSize + 0x105);
         src.y = v9;
         src.z = v9;
-        PSMTXMultVec((const float (*)[4])(v3 + 0xC), &src, &src);
+        PSMTXMultVec((const float (*)[4])(blockSize + 0xC), &src, &src);
         PSMTXMultVec(inv, &src, &src);
         if ( src.x >= 800.0 || src.x <= -800.0 || src.z >= 600.0 || src.z <= -600.0 )
         {
@@ -1166,14 +1182,14 @@ bool __thiscall cEmWindow::ckObj(cEmWindow *this)
           if ( src.y < 0.0 && src.y > -2000.0 )
             return 0;
         }
-        src.x = -*((float *)v3 + 0x105);
+        src.x = -*((float *)blockSize + 0x105);
         src.y = v10;
         src.z = v10;
-        PSMTXMultVec((const float (*)[4])(v3 + 0xC), &src, &src);
+        PSMTXMultVec((const float (*)[4])(blockSize + 0xC), &src, &src);
         PSMTXMultVec(inv, &src, &src);
         if ( src.x < 800.0 && src.x > -800.0 && src.z < 600.0 && src.z > -600.0 && src.y < 0.0 && src.y > -2000.0 )
           return 0;
-        v1 = this;
+        emWindow = this;
       }
     }
   }
@@ -1185,8 +1201,9 @@ bool __thiscall cEmWindow::ckObj(cEmWindow *this)
 // FO: 0x001E3370 | RVA: 0x001E3F70 | VA: 0x005E3F70 | address: VERIFIED
 // 1.1.0 FO: 0x001E34A0 | RVA: 0x001E40A0 | VA: 0x005E40A0 | code: same
 // called by: R101Init, R105Init, R11fInit, R126Init, R127Init, R12bInit, R12cInit, R137Init (+12 more)
+// call: __thiscall
 //======================================================================
-void __thiscall cEmWindow::SetEnableDamage(cEmWindow *this, bool flag)
+void cEmWindow::SetEnableDamage(cEmWindow *this, bool flag)
 {
   if ( !flag )
     this->flags_66C[0] |= 0x80000000;
@@ -1203,8 +1220,9 @@ void __thiscall cEmWindow::SetEnableDamage(cEmWindow *this, bool flag)
 // FO: 0x001E33C0 | RVA: 0x001E3FC0 | VA: 0x005E3FC0 | address: VERIFIED
 // 1.1.0 FO: 0x001E34F0 | RVA: 0x001E40F0 | VA: 0x005E40F0 | code: same
 // called by: em10WindowCk2
+// call: __thiscall
 //======================================================================
-bool __thiscall cEmWindow::ChkEnableDamage(cEmWindow *this)
+bool cEmWindow::ChkEnableDamage(cEmWindow *this)
 {
   return (this->flags_66C[0] & 0x80000000) == 0;
 }
@@ -1214,12 +1232,13 @@ bool __thiscall cEmWindow::ChkEnableDamage(cEmWindow *this)
 // FO: 0x001E33E0 | RVA: 0x001E3FE0 | VA: 0x005E3FE0 | address: VERIFIED
 // 1.1.0 FO: 0x001E3510 | RVA: 0x001E4110 | VA: 0x005E4110 | code: same
 // called by: em10_R1_WindowAtk
+// call: __thiscall
 //======================================================================
-bool __thiscall cEmWindow::SetShake(cEmWindow *this)
+bool cEmWindow::SetShake(cEmWindow *this)
 {
-  double hp_324; // st7
-  double v3; // st6
-  int v4; // eax
+  double hp;
+  double v3;
+  int v4;
 
   if ( this->type_101 == 1 )
     SndCall(6u, 0x38u, &this->pos_94, 0, 0, this);
@@ -1229,17 +1248,17 @@ bool __thiscall cEmWindow::SetShake(cEmWindow *this)
   this->shakeTime_6B0 = 1.0 - pG->deltaTime_70 + 10.0;
   if ( cEmWindow::ckObj(this) )
   {
-    hp_324 = (double)this->hp_324;
+    hp = (double)this->hp_324;
     v3 = pG->deltaTime_70 * 50.0;
   }
   else
   {
-    hp_324 = (double)this->hp_324;
+    hp = (double)this->hp_324;
     v3 = pG->deltaTime_70 * 25.0;
   }
-  v4 = (int)(hp_324 - v3);
+  v4 = (int)(hp - v3);
   this->hp_324 = v4;
-  if ( (__int16)v4 <= 0 )
+  if ( (int16_t)v4 <= 0 )
     this->hp_324 = 1;
   return 1;
 }
@@ -1249,8 +1268,9 @@ bool __thiscall cEmWindow::SetShake(cEmWindow *this)
 // FO: 0x001E34E0 | RVA: 0x001E40E0 | VA: 0x005E40E0 | address: VERIFIED
 // 1.1.0 FO: 0x001E3610 | RVA: 0x001E4210 | VA: 0x005E4210 | code: same
 // called by: R506_setObjectVisible_3A9B30
+// call: __thiscall
 //======================================================================
-bool __thiscall cEmWindow::SetAtariOff(cEmWindow *this)
+bool cEmWindow::SetAtariOff(cEmWindow *this)
 {
   this->atari_2B4.m_flag_1A &= 0xFCFFu;
   cEmObj::clrSat(this);
@@ -1267,20 +1287,20 @@ bool __thiscall cEmWindow::SetAtariOff(cEmWindow *this)
 // 1.1.0 FO: 0x001E3660 | RVA: 0x001E4260 | VA: 0x005E4260 | code: same
 // called by: EtXX_init, cEmWindow::init
 //======================================================================
-cEmWindow *__cdecl SetWindow(
+cEmWindow *SetWindow(
         cModelData *bin,
-        _DWORD *tpl,
+        uint32_t *tpl,
         Vec *pPos,
         Vec *pAng,
         uint8_t type,
         uint8_t etc_no,
         uint8_t *dat_addr)
 {
-  cEmWindow *v7; // esi
+  cEmWindow *emWindow;
 
-  v7 = (cEmWindow *)cManager_cEm_::create(&EmMgr, 0x56u);
-  if ( v7 )
-    return cEmWindow::init(v7, bin, tpl, pPos, pAng, type, etc_no, dat_addr) != 0 ? v7 : 0;
+  emWindow = (cEmWindow *)cManager_cEm_::create(&EmMgr, 0x56u);
+  if ( emWindow )
+    return cEmWindow::init(emWindow, bin, tpl, pPos, pAng, type, etc_no, dat_addr) != 0 ? emWindow : 0;
   cLog::err_nullsubver(0, 0, "SetWindow():create failed");
   return 0;
 }
@@ -1290,26 +1310,27 @@ cEmWindow *__cdecl SetWindow(
 // FO: 0x001E35A0 | RVA: 0x001E41A0 | VA: 0x005E41A0 | address: VERIFIED
 // 1.1.0 FO: 0x001E36D0 | RVA: 0x001E42D0 | VA: 0x005E42D0 | code: same
 // called by: EtXX_init, Evt_R105S10_Func, Evt_R12bS10_Func, Evt_R12cS10_Func, R105Init, R10fInit, R111Init, R21aInit (+12 more)
+// call: __thiscall
 //======================================================================
-bool __thiscall cEmWindow::SetBreakModel(cEmWindow *this)
+bool cEmWindow::SetBreakModel(cEmWindow *this)
 {
-  char *BinName_10; // edi
-  cModelData *EtcAddr; // edi
-  uint32_t v4; // eax
-  uint8_t Etc; // al
-  uint16_t *EtcFlgPtr; // eax
-  uint16_t curRoomId_4FAC; // [esp-4h] [ebp-Ch]
+  char *BinName;
+  cModelData *EtcAddr;
+  uint32_t etcAddr;
+  uint8_t Etc;
+  uint16_t *EtcFlgPtr;
+  uint16_t curRoomId;
 
-  BinName_10 = WindowData[this->type_101].BinName_10;
-  if ( !strcmp(BinName_10, &NullStr) )
+  BinName = WindowData[this->type_101].BinName_10;
+  if ( !strcmp(BinName, &NullStr) )
   {
     this->be_flag_4 &= ~2u;
   }
   else
   {
-    EtcAddr = (cModelData *)GetEtcAddr((uint32_t)this->etcData_668, BinName_10);
-    v4 = GetEtcAddr((uint32_t)this->etcData_668, WindowData[this->type_101].TplName_1C);
-    if ( !cModel::modelInit(this, EtcAddr, v4) )
+    EtcAddr = (cModelData *)GetEtcAddr((uint32_t)this->etcData_668, BinName);
+    etcAddr = GetEtcAddr((uint32_t)this->etcData_668, WindowData[this->type_101].TplName_1C);
+    if ( !cModel::modelInit(this, EtcAddr, etcAddr) )
       cLog::err_nullsubver(0, 0, "SetEmObj : modelInit failed");
   }
   if ( WindowData[this->type_101].EstId09_C == EstId09Set )
@@ -1320,9 +1341,9 @@ bool __thiscall cEmWindow::SetBreakModel(cEmWindow *this)
   this->hp_324 = 0;
   this->flags_66C[0] &= ~0x80000000;
   this->be_flag_4 &= ~0x40000000u;
-  curRoomId_4FAC = pG->curRoomId_4FAC;
+  curRoomId = pG->curRoomId_4FAC;
   Etc = cEmObj::getEtc(this);
-  EtcFlgPtr = GetEtcFlgPtr(Etc, curRoomId_4FAC);
+  EtcFlgPtr = GetEtcFlgPtr(Etc, curRoomId);
   if ( EtcFlgPtr )
     *EtcFlgPtr |= 1u;
   EffectEspDelete(ESP_CORE_FLAG_NONE, 0x31u, this, 0);
@@ -1336,10 +1357,11 @@ bool __thiscall cEmWindow::SetBreakModel(cEmWindow *this)
 // FO: 0x001E3760 | RVA: 0x001E4360 | VA: 0x005E4360 | address: VERIFIED
 // 1.1.0 FO: 0x001E3890 | RVA: 0x001E4490 | VA: 0x005E4490 | code: same
 // called by: cEmWindow::DmCk, cEmWindow::ExeWindowEvent, cObjLadder::breakWindow, em10WindowCk2, em10_R1_WindowAtk
+// call: __thiscall
 //======================================================================
-bool __thiscall cEmWindow::SetBreakAll(cEmWindow *this, Vec *pPos, int break_size, EspBreakType breakType)
+bool cEmWindow::SetBreakAll(cEmWindow *this, Vec *pPos, int break_size, EspBreakType breakType)
 {
-  unsigned __int8 v5; // al
+  uint8_t dir_type;
 
   if ( (this->flags_66C[0] & 0x10000000) == 0 )
   {
@@ -1356,10 +1378,10 @@ bool __thiscall cEmWindow::SetBreakAll(cEmWindow *this, Vec *pPos, int break_siz
       SndCall(6u, 0x3Bu, &this->pos_94, 0, 0, this);
     }
     if ( Front_check_0(this, pPos, 1.5707964) )
-      v5 = 1;
+      dir_type = 1;
     else
-      v5 = this->floorVal_6C4 != 1 ? 0 : 2;
-    cEmWindow::SetBreakEsp(this, v5, break_size, breakType);
+      dir_type = this->floorVal_6C4 != 1 ? 0 : 2;
+    cEmWindow::SetBreakEsp(this, dir_type, break_size, breakType);
     cEmWindow::SetBreakModel(this);
   }
   return 1;
@@ -1370,21 +1392,22 @@ bool __thiscall cEmWindow::SetBreakAll(cEmWindow *this, Vec *pPos, int break_siz
 // FO: 0x001E3830 | RVA: 0x001E4430 | VA: 0x005E4430 | address: VERIFIED
 // 1.1.0 FO: 0x001E3960 | RVA: 0x001E4560 | VA: 0x005E4560 | code: same
 // called by: cEmWindow::move
+// call: __thiscall
 //======================================================================
-void __thiscall cEmWindow::DmCk(cEmWindow *this)
+void cEmWindow::DmCk(cEmWindow *this)
 {
-  DMG_TYPE v2; // eax
-  int v3; // edi
-  int v4; // ebx
-  uint8_t m_Wep_6; // cl
-  PL_WEP_SIZE_GROUP WepSizeGroup; // eax
-  __int32 v7; // eax
-  int type_101; // eax
-  uint8_t Eff; // [esp+Fh] [ebp-1h]
+  DMG_TYPE v2;
+  int break_size;
+  int v4;
+  uint8_t Wep;
+  PL_WEP_SIZE_GROUP WepSizeGroup;
+  int32_t v7;
+  int type2;
+  uint8_t Eff;
 
   Eff = cEmObj::getEff(this);
   v2 = DMG_TYPE_NO_HIT;
-  v3 = 0;
+  break_size = 0;
   v4 = 0;
   if ( this->hp_324 > 0 )
   {
@@ -1403,11 +1426,11 @@ void __thiscall cEmWindow::DmCk(cEmWindow *this)
   }
   if ( this->m_DmgInfo_328.m_Flag_4 || v4 )
   {
-    m_Wep_6 = this->m_DmgInfo_328.m_Wep_6;
+    Wep = this->m_DmgInfo_328.m_Wep_6;
     this->m_DmgInfo_328.m_Flag_4 = 0;
-    if ( m_Wep_6 != 0x14 && m_Wep_6 != 0x16 && m_Wep_6 != 0x17 && m_Wep_6 != 0x2A && m_Wep_6 != 0xE )
+    if ( Wep != 0x14 && Wep != 0x16 && Wep != 0x17 && Wep != 0x2A && Wep != 0xE )
     {
-      if ( m_Wep_6 >= 0xBu && (m_Wep_6 <= 0xCu || m_Wep_6 == 0x11) )
+      if ( Wep >= 0xBu && (Wep <= 0xCu || Wep == 0x11) )
         this->m_DmgInfo_328.m_Timer_5 = 0;
       if ( (this->flags_66C[0] & 0x80000000) == 0 )
       {
@@ -1418,19 +1441,19 @@ void __thiscall cEmWindow::DmCk(cEmWindow *this)
           case DMG_TYPE_LAMP:
           case DMG_TYPE_ENV_FIRE:
             this->hp_324 = 0;
-            v3 = 0;
+            break_size = 0;
             break;
           default:
             break;
         }
-        WepSizeGroup = GetWepSizeGroup(m_Wep_6);
+        WepSizeGroup = GetWepSizeGroup(Wep);
         if ( WepSizeGroup )
         {
           v7 = WepSizeGroup - 1;
           if ( !v7 )
           {
             this->hp_324 = 0;
-            v3 = 1;
+            break_size = 1;
             goto LABEL_32;
           }
           if ( v7 != 1 )
@@ -1443,15 +1466,15 @@ void __thiscall cEmWindow::DmCk(cEmWindow *this)
         }
         else
         {
-          type_101 = this->type_101;
+          type2 = this->type_101;
           if ( WindowData[this->type_101].BrakeCount_4 == BreakCount01 )
             this->hp_324 = 0;
-          if ( WindowData[type_101].BrakeCount_4 == BreakCount02 )
+          if ( WindowData[type2].BrakeCount_4 == BreakCount02 )
             this->hp_324 -= 0x1F4;
-          if ( WindowData[type_101].BrakeCount_4 == BreakCount04 )
+          if ( WindowData[type2].BrakeCount_4 == BreakCount04 )
             this->hp_324 -= 0xFA;
         }
-        v3 = 0;
+        break_size = 0;
 LABEL_32:
         if ( this->hp_324 > 0 )
         {
@@ -1469,7 +1492,7 @@ LABEL_32:
         }
         else
         {
-          cEmWindow::SetBreakAll(this, &this->m_DmgInfo_328.m_PosFrom_8, v3, BreakWep);
+          cEmWindow::SetBreakAll(this, &this->m_DmgInfo_328.m_PosFrom_8, break_size, BreakWep);
         }
       }
     }
@@ -1482,41 +1505,41 @@ LABEL_32:
 // 1.1.0 FO: 0x001E3BF0 | RVA: 0x001E47F0 | VA: 0x005E47F0 | code: same
 // address taken by: windowOn
 //======================================================================
-bool __cdecl cEmWindow::ExeWindowEvent(cEmWindow *pEm)
+bool cEmWindow::ExeWindowEvent(cEmWindow *pEm)
 {
-  uint16_t *EtcAddr; // eax
-  uint32_t v3; // eax
-  uint16_t *v4; // esi
-  uint8_t Etc; // al
-  uint16_t *EtcFlgPtr; // eax
-  uint8_t v7; // al
-  int v8; // eax
-  double v9; // st7
-  double v10; // st7
-  double v11; // st7
-  cPlayer *v12; // ecx
-  GLOBAL_WK *v13; // eax
-  uint8_t v14; // al
-  uint16_t *v15; // eax
-  uint16_t v16; // ax
-  bool v17; // al
-  uint8_t v18; // al
-  uint16_t *v19; // eax
-  uint16_t v20; // ax
-  uint8_t v21; // al
-  uint16_t *v22; // eax
-  uint16_t v23; // ax
-  uint8_t *v24; // [esp-4h] [ebp-44h]
-  uint8_t *etcData_668; // [esp+4h] [ebp-3Ch]
-  uint16_t start_seq_frame; // [esp+10h] [ebp-30h]
-  uint16_t v27; // [esp+14h] [ebp-2Ch]
-  uint16_t v28; // [esp+14h] [ebp-2Ch]
-  uint16_t curRoomId_4FAC; // [esp+14h] [ebp-2Ch]
-  uint32_t win1FOut; // [esp+20h] [ebp-20h] BYREF
-  uint32_t win2FOut; // [esp+24h] [ebp-1Ch] BYREF
-  uint16_t *pMot; // [esp+28h] [ebp-18h] BYREF
-  float v33; // [esp+2Ch] [ebp-14h] BYREF
-  Vec pPos; // [esp+30h] [ebp-10h] BYREF
+  uint16_t *EtcAddr;
+  uint32_t etcAddr;
+  uint16_t *pMot2;
+  uint8_t Etc;
+  uint16_t *EtcFlgPtr;
+  uint8_t v7;
+  int v8;
+  double v9;
+  double v10;
+  double v11;
+  cPlayer *player;
+  GLOBAL_WK *game;
+  uint8_t etc;
+  uint16_t *etcFlgPtr;
+  uint16_t v16;
+  bool flag;
+  uint8_t etc2;
+  uint16_t *etcFlgPtr2;
+  uint16_t v20;
+  uint8_t etc3;
+  uint16_t *etcFlgPtr3;
+  uint16_t v23;
+  uint8_t *etcData;
+  uint8_t *etcData2;
+  uint16_t start_seq_frame;
+  uint16_t curRoomId;
+  uint16_t curRoomId2;
+  uint16_t curRoomId3;
+  uint32_t win1FOut;
+  uint32_t win2FOut;
+  uint16_t *pMot;
+  float v33;
+  Vec pPos;
 
   if ( !pEm )
   {
@@ -1524,13 +1547,13 @@ bool __cdecl cEmWindow::ExeWindowEvent(cEmWindow *pEm)
     return 0;
   }
   EtcAddr = (uint16_t *)GetEtcAddr((uint32_t)pEm->etcData_668, "pl00537.fcv");
-  etcData_668 = pEm->etcData_668;
+  etcData2 = pEm->etcData_668;
   pMot = EtcAddr;
-  v3 = GetEtcAddr((uint32_t)etcData_668, "pl00538.fcv");
-  v24 = pEm->etcData_668;
-  win1FOut = v3;
-  v4 = pMot;
-  win2FOut = GetEtcAddr((uint32_t)v24, "pl00536.fcv");
+  etcAddr = GetEtcAddr((uint32_t)etcData2, "pl00538.fcv");
+  etcData = pEm->etcData_668;
+  win1FOut = etcAddr;
+  pMot2 = pMot;
+  win2FOut = GetEtcAddr((uint32_t)etcData, "pl00536.fcv");
   if ( HIBYTE(pG->curRoomId_4FAC) >= 4u && pG->curPlType_4FC8 == PlayerType_Ada )
     EventMgr::GetEmWindowFcv(&EvtMgr, (uint32_t *)&pMot, &win1FOut, &win2FOut);
   SceEventStart(0);
@@ -1566,7 +1589,7 @@ bool __cdecl cEmWindow::ExeWindowEvent(cEmWindow *pEm)
         pPL->ang_A0.x = v33;
         pPL->ang_A0.y = v9;
         pPL->ang_A0.z = v9;
-        v4 = (uint16_t *)win2FOut;
+        pMot2 = (uint16_t *)win2FOut;
       }
     }
     else
@@ -1579,7 +1602,7 @@ bool __cdecl cEmWindow::ExeWindowEvent(cEmWindow *pEm)
       pPL->ang_A0.x = v33;
       pPL->ang_A0.y = 3.1415927;
       pPL->ang_A0.z = v10;
-      v4 = (uint16_t *)win1FOut;
+      pMot2 = (uint16_t *)win1FOut;
     }
   }
   else
@@ -1592,33 +1615,33 @@ bool __cdecl cEmWindow::ExeWindowEvent(cEmWindow *pEm)
     pPL->ang_A0.x = v33;
     pPL->ang_A0.y = v11;
     pPL->ang_A0.z = v11;
-    v4 = pMot;
+    pMot2 = pMot;
   }
   PSMTXMultVec(pEm->mat_C, &pPL->pos_94, &pPL->pos_94);
   pPL->ang_A0.x = pEm->ang_A0.x + pPL->ang_A0.x;
   pPL->ang_A0.y = pEm->ang_A0.y + pPL->ang_A0.y;
   pPL->ang_A0.z = pEm->ang_A0.z + pPL->ang_A0.z;
-  if ( v4 )
-    MotionSetCore(pPL, &pPL->Motion_1D8, v4, 0, 0, (MOTION_FLAGS_mb)0x201u, 0.0, 0);
-  v12 = pPL;
+  if ( pMot2 )
+    MotionSetCore(pPL, &pPL->Motion_1D8, pMot2, 0, 0, (MOTION_FLAGS_mb)0x201u, 0.0, 0);
+  player = pPL;
   v33 = 0.0;
   if ( (pPL->Motion_1D8.Mot_state_42 & 4) == 0 )
   {
-    v13 = pG;
+    game = pG;
     while ( 1 )
     {
       if ( !pEm->field_6C5 )
       {
-        curRoomId_4FAC = v13->curRoomId_4FAC;
-        v21 = cEmObj::getEtc(pEm);
-        v22 = GetEtcFlgPtr(v21, curRoomId_4FAC);
-        if ( v22 )
-          v23 = *v22;
+        curRoomId3 = game->curRoomId_4FAC;
+        etc3 = cEmObj::getEtc(pEm);
+        etcFlgPtr3 = GetEtcFlgPtr(etc3, curRoomId3);
+        if ( etcFlgPtr3 )
+          v23 = *etcFlgPtr3;
         else
           LOBYTE(v23) = 0;
         if ( (v23 & 1) == 0 && FixedFrame::operator==(&v33, 0xF) )
           cEmWindow::SetBreakAll(pEm, &pPos, 1, BreakEvent);
-        if ( FixedFrame::operator==(&v33, 0x19) && pG->curRoomId_4FAC == 0x11F )
+        if ( FixedFrame::operator==(&v33, 0x19) && pG->curRoomId_4FAC == ROOM_R11F )
           EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 6u, ESP_CORE_FLAG_NO_SUSPEND, 0, 0, 0);
         if ( FixedFrame::operator==(&v33, 0) )
           EstSet_0(pPL, 0xFFFFFFFF, 0, 0, pEm->effId_664, 8u, ESP_CORE_FLAG_NO_SUSPEND, 0, 0, 0);
@@ -1632,18 +1655,18 @@ bool __cdecl cEmWindow::ExeWindowEvent(cEmWindow *pEm)
           SndCall(5u, 5u, &pPL->pos_94, 0, 0, pPL);
         if ( FixedFrame::operator==(&v33, 0x29) )
           SndCall(5u, 0x12u, &pPL->pos_94, 0, 0, pPL);
-        v17 = FixedFrame::operator==(&v33, 0x2C);
+        flag = FixedFrame::operator==(&v33, 0x2C);
         goto LABEL_84;
       }
       if ( pEm->field_6C5 == 1 )
         break;
       if ( pEm->field_6C5 == 2 )
       {
-        v27 = v13->curRoomId_4FAC;
-        v14 = cEmObj::getEtc(pEm);
-        v15 = GetEtcFlgPtr(v14, v27);
-        if ( v15 )
-          v16 = *v15;
+        curRoomId = game->curRoomId_4FAC;
+        etc = cEmObj::getEtc(pEm);
+        etcFlgPtr = GetEtcFlgPtr(etc, curRoomId);
+        if ( etcFlgPtr )
+          v16 = *etcFlgPtr;
         else
           LOBYTE(v16) = 0;
         if ( (v16 & 1) == 0 && FixedFrame::operator==(&v33, 0xD) )
@@ -1660,23 +1683,23 @@ bool __cdecl cEmWindow::ExeWindowEvent(cEmWindow *pEm)
           SndCall(5u, 5u, &pPL->pos_94, 0, 0, pPL);
         if ( FixedFrame::operator==(&v33, 0x37) )
           SndCall(5u, 0x12u, &pPL->pos_94, 0, 0, pPL);
-        v17 = FixedFrame::operator==(&v33, 0x39);
+        flag = FixedFrame::operator==(&v33, 0x39);
 LABEL_84:
-        if ( v17 )
+        if ( flag )
           SndCall(5u, 0x13u, &pPL->pos_94, 0, 0, pPL);
       }
       SceSleep(1u);
-      v13 = pG;
-      v12 = pPL;
+      game = pG;
+      player = pPL;
       v33 = pG->deltaTime_70 + v33;
       if ( (pPL->Motion_1D8.Mot_state_42 & 4) != 0 )
         goto LABEL_87;
     }
-    v28 = v13->curRoomId_4FAC;
-    v18 = cEmObj::getEtc(pEm);
-    v19 = GetEtcFlgPtr(v18, v28);
-    if ( v19 )
-      v20 = *v19;
+    curRoomId2 = game->curRoomId_4FAC;
+    etc2 = cEmObj::getEtc(pEm);
+    etcFlgPtr2 = GetEtcFlgPtr(etc2, curRoomId2);
+    if ( etcFlgPtr2 )
+      v20 = *etcFlgPtr2;
     else
       LOBYTE(v20) = 0;
     if ( (v20 & 1) == 0 && FixedFrame::operator==(&v33, 0x10) )
@@ -1693,11 +1716,11 @@ LABEL_84:
       SndCall(5u, 5u, &pPL->pos_94, 0, 0, pPL);
     if ( FixedFrame::operator==(&v33, 0x33) )
       SndCall(5u, 0x12u, &pPL->pos_94, 0, 0, pPL);
-    v17 = FixedFrame::operator==(&v33, 0x37);
+    flag = FixedFrame::operator==(&v33, 0x37);
     goto LABEL_84;
   }
 LABEL_87:
-  v12->setFace(v12, FACE_NORMAL);
+  player->setFace(player, FACE_NORMAL);
   LadderEventTrans(1);
   SceEventEnd(0);
   SceExit();
@@ -1710,14 +1733,15 @@ LABEL_87:
 // FO: 0x001E4540 | RVA: 0x001E5140 | VA: 0x005E5140 | address: VERIFIED
 // 1.1.0 FO: 0x001E4670 | RVA: 0x001E5270 | VA: 0x005E5270 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEmWindow::move(cEmWindow *this)
+void cEmWindow::move(cEmWindow *this)
 {
-  uint8_t Etc; // al
-  uint16_t *EtcFlgPtr; // eax
-  uint16_t v4; // ax
-  uint16_t curRoomId_4FAC; // [esp-8h] [ebp-14h]
-  uint8_t Eff; // [esp+Bh] [ebp-1h]
+  uint8_t Etc;
+  uint16_t *EtcFlgPtr;
+  uint16_t v4;
+  uint16_t curRoomId;
+  uint8_t Eff;
 
   Eff = cEmObj::getEff(this);
   cEmWindow::DmCk(this);
@@ -1743,9 +1767,9 @@ void __thiscall cEmWindow::move(cEmWindow *this)
   {
     this->shakeRotation_6B8 = this->ang_A0;
     this->r_no_0_FC = 1;
-    curRoomId_4FAC = pG->curRoomId_4FAC;
+    curRoomId = pG->curRoomId_4FAC;
     Etc = cEmObj::getEtc(this);
-    EtcFlgPtr = GetEtcFlgPtr(Etc, curRoomId_4FAC);
+    EtcFlgPtr = GetEtcFlgPtr(Etc, curRoomId);
     if ( EtcFlgPtr )
       v4 = *EtcFlgPtr;
     else
@@ -1776,6 +1800,4 @@ void dynInit_flt_857230_plusPi_6FCE90()
 {
   flt_857230 = flt_802134 + 3.141592741012573;
 }
-// 802134: using guessed type float flt_802134;
-// 857230: using guessed type float flt_857230;
 

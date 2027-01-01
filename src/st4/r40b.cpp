@@ -17,13 +17,13 @@ float flt_87C0C4; // weak | EXE VA 0x00C78844 (1.1.0: 0x00C7C0C4) VERIFIED
 //======================================================================
 void r40b_getItem()
 {
-  cModel *v0; // eax
+  cModel *model;
 
   SceEventStart(0);
   cLightMgr::onKind(&LightMgr, 0x7Fu);
-  v0 = SceAtItemModelPtr(0x81u);
-  if ( v0 )
-    v0->setNoSuspend(v0, 1);
+  model = SceAtItemModelPtr(0x81u);
+  if ( model )
+    model->setNoSuspend(model, 1);
   CameraControl::CutCall(&CamCtrl, 6);
   while ( !CameraControl::IsMotionEnd(&CamCtrl) )
     SceSleep(1u);
@@ -40,11 +40,12 @@ void r40b_getItem()
 // FO: 0x003E0F10 | RVA: 0x003E1B10 | VA: 0x007E1B10 | address: VERIFIED
 // 1.1.0 FO: 0x003E20B0 | RVA: 0x003E2CB0 | VA: 0x007E2CB0 | code: same
 // address taken by: R40bInit
+// call: __thiscall
 //======================================================================
-void __thiscall r40b_checkEmSet1(cEm *this)
+void r40b_checkEmSet1(cEm *this)
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  cEm *ppEm; // [esp+0h] [ebp-4h] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  cEm *ppEm;
 
   ppEm = this;
   getRoomEtcBarred(0x32u, (cEmBarred **)&ppEm, 1);
@@ -63,14 +64,14 @@ void __thiscall r40b_checkEmSet1(cEm *this)
 // 1.1.0 FO: 0x003E2160 | RVA: 0x003E2D60 | VA: 0x007E2D60 | code: same
 // address taken by: prologSt4
 //======================================================================
-void __cdecl R40bInit()
+void R40bInit()
 {
-  cEmWindow *v0; // ecx
-  cObjScr *ObjPtr; // eax
-  cModel *v2; // eax
-  cEmWindow *ppEm; // [esp+0h] [ebp-4h] BYREF
+  cEmWindow *emWindow;
+  cObjScr *ObjPtr;
+  cModel *model;
+  cEmWindow *ppEm;
 
-  ppEm = v0;
+  ppEm = emWindow;
   g_R40b_work = (int)mem_calloc(1u, 0, 0, 1, 0xDu);
   if ( getRoomEtcWindow(0xAu, &ppEm, 1) )
     cEmWindow::SetEnableFence(ppEm, 0, TargetAll);
@@ -84,26 +85,26 @@ void __cdecl R40bInit()
   if ( (pG->Flags_ITEM_SET_0_528C[0] & ITF_R40B_SAMPLE00) == 0 )
   {
     SceAtSetEnable(0x81u, 1);
-    v2 = SceAtItemModelPtr(0x81u);
-    if ( v2 )
-      v2->setNoSuspend(v2, 1);
+    model = SceAtItemModelPtr(0x81u);
+    if ( model )
+      model->setNoSuspend(model, 1);
     SceAtDataSet_exec(1u, SCE_LEVEL_ANY, 0, r40b_getItem, 0, 1u);
   }
 }
 // 3E2D63: variable 'v0' is possibly undefined
-// 87C0C0: using guessed type int g_R40b_work;
 
 //======================================================================
 // cSceObj::cSceObj
 // FO: 0x003E10F0 | RVA: 0x003E1CF0 | VA: 0x007E1CF0 | address: VERIFIED
 // 1.1.0 FO: 0x003E2290 | RVA: 0x003E2E90 | VA: 0x007E2E90 | code: same
 // called by: R308OpenBoxMain, R40cOpenBoxMain, r21d_moveGrave, r220_moveElevator, r221_moveElevator, r221_operateElevator, r225_moveGrave, r241_moveElevator_mb (+3 more)
+// call: __thiscall
 //======================================================================
-cSceObj *__thiscall cSceObj::cSceObj(cSceObj *this)
+cSceObj *cSceObj::cSceObj(cSceObj *this)
 {
   this->deltaTimeRelated_18 = 0.0;
   this->float1C = 0.0;
-  *(_WORD *)&this->field_0 = 0;
+  *(uint16_t *)&this->field_0 = 0;
   this->float20 = 0.0;
   this->r_no_2 = 0;
   this->float24 = 0.0;
@@ -173,6 +174,4 @@ void dynInit_flt_87C0C4_plusPi_6FF980()
 {
   flt_87C0C4 = flt_81F348 + 3.141592741012573;
 }
-// 81F348: using guessed type float flt_81F348;
-// 87C0C4: using guessed type float flt_87C0C4;
 

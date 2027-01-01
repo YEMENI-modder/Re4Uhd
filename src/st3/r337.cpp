@@ -17,7 +17,7 @@ float flt_E7DAA8; // weak | EXE VA 0x0127A228 (1.1.0: 0x0127DAA8) VERIFIED
 // 1.1.0 FO: 0x005CC420 | RVA: 0x005CD020 | VA: 0x009CD020 | code: same
 // address taken by: r337_moveElevator_mb
 //======================================================================
-void __cdecl r337_setElvCamera_mb(int a1)
+void r337_setElvCamera_mb(int a1)
 {
   pG->Flags_ROOM_0_174[0] &= ~0x80000000;
   if ( a1 )
@@ -49,21 +49,21 @@ LABEL_9:
 // 1.1.0 FO: 0x005CC530 | RVA: 0x005CD130 | VA: 0x009CD130 | code: same
 // address taken by: r337_initElevator_mb
 //======================================================================
-void __cdecl r337_moveElevator_mb(void *param)
+void r337_moveElevator_mb(void *param)
 {
-  cObjScr *ObjPtr; // ebx
-  cPlayer *v2; // ecx
-  unsigned int v3; // eax
-  cModel **models_8; // edx
-  double v5; // st7
-  double v6; // st7
-  unsigned int v7; // eax
-  cModel **v8; // ecx
-  unsigned int v9; // eax
-  cModel **v10; // ecx
-  unsigned int v11; // eax
-  cModel **v12; // ecx
-  Vec newPos; // [esp+Ch] [ebp-10h] BYREF
+  cObjScr *ObjPtr;
+  cPlayer *player;
+  uint32_t v3;
+  cModel **models;
+  double v5;
+  double v6;
+  uint32_t v7;
+  cModel **models2;
+  uint32_t v9;
+  cModel **models3;
+  uint32_t v11;
+  cModel **models4;
+  Vec newPos;
 
   ObjPtr = SmdGetObjPtr(0xA);
   SceEventStart(0);
@@ -89,23 +89,23 @@ void __cdecl r337_moveElevator_mb(void *param)
       ObjPtr->pModelInfo_15C->texanm_info_E8.scr_spd_u_14 = 0.050000001;
   }
   SceExec(0x14u, r337_setElvCamera_mb, param, 0, SCE_PRIO_2, 0);
-  v2 = pPL;
+  player = pPL;
   if ( pPL )
   {
     v3 = 0;
-    models_8 = g_R337_work->SceObj_0.models_8;
-    while ( *models_8 )
+    models = g_R337_work->SceObj_0.models_8;
+    while ( *models )
     {
       ++v3;
-      ++models_8;
+      ++models;
       if ( v3 >= 4 )
         goto LABEL_14;
     }
     g_R337_work->SceObj_0.models_8[v3] = pPL;
-    v2 = pPL;
+    player = pPL;
   }
 LABEL_14:
-  v2->setNoSuspend(v2, 1);
+  player->setNoSuspend(player, 1);
   newPos.x = 37103.0;
   if ( param )
     v5 = 7741.0;
@@ -129,11 +129,11 @@ LABEL_14:
     if ( pSUB )
     {
       v7 = 0;
-      v8 = g_R337_work->SceObj_0.models_8;
-      while ( *v8 )
+      models2 = g_R337_work->SceObj_0.models_8;
+      while ( *models2 )
       {
         ++v7;
-        ++v8;
+        ++models2;
         if ( v7 >= 4 )
           goto LABEL_28;
       }
@@ -158,11 +158,11 @@ LABEL_28:
   if ( pPL )
   {
     v9 = 0;
-    v10 = g_R337_work->SceObj_0.models_8;
-    while ( *v10 != pPL )
+    models3 = g_R337_work->SceObj_0.models_8;
+    while ( *models3 != pPL )
     {
       ++v9;
-      ++v10;
+      ++models3;
       if ( v9 >= 4 )
         goto LABEL_42;
     }
@@ -175,11 +175,11 @@ LABEL_42:
     if ( pSUB )
     {
       v11 = 0;
-      v12 = g_R337_work->SceObj_0.models_8;
-      while ( *v12 != pSUB )
+      models4 = g_R337_work->SceObj_0.models_8;
+      while ( *models4 != pSUB )
       {
         ++v11;
-        ++v12;
+        ++models4;
         if ( v11 >= 4 )
           goto LABEL_49;
       }
@@ -201,8 +201,8 @@ LABEL_49:
 //======================================================================
 void r337_initElevator_mb()
 {
-  cObjScr *ObjPtr; // esi
-  Vec a3; // [esp+10h] [ebp-10h] BYREF
+  cObjScr *ObjPtr;
+  Vec vec2;
 
   SceAtDataSet_exec(1u, SCE_LEVEL_ANY, 0, r337_moveElevator_mb, 0, 1u);
   SceAtDataSet_exec(2u, SCE_LEVEL_ANY, 0, r337_moveElevator_mb, (void *)1, 1u);
@@ -211,10 +211,10 @@ void r337_initElevator_mb()
   ObjPtr = SmdGetObjPtr(9);
   if ( ObjPtr )
   {
-    a3.x = 0.0;
-    a3.y = 11656.0;
-    a3.z = 0.0;
-    cSceObj::initMove1_pos(&g_R337_work->SceObj_0, ObjPtr, 0xD2, &a3, 20.0, 20.0);
+    vec2.x = 0.0;
+    vec2.y = 11656.0;
+    vec2.z = 0.0;
+    cSceObj::initMove1_pos(&g_R337_work->SceObj_0, ObjPtr, 0xD2, &vec2, 20.0, 20.0);
     cSceObj::setVibration(&g_R337_work->SceObj_0, 8, 8, 2.0, 0.5, 2.0);
     SceAtSetParent_0(7u, ObjPtr, 0);
     SceAtSetEnable(7u, 1);
@@ -227,11 +227,11 @@ void r337_initElevator_mb()
 // 1.1.0 FO: 0x005CCA80 | RVA: 0x005CD680 | VA: 0x009CD680 | code: same
 // address taken by: R337Init
 //======================================================================
-void __cdecl R337EventS10_mb()
+void R337EventS10_mb()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  Vec ang; // [esp+Ch] [ebp-1Ch] BYREF
-  Vec pos; // [esp+18h] [ebp-10h] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  Vec ang;
+  Vec pos;
 
   FadeSet(FADE_NO_SCENARIO, 0, 0xFF000000, 0, 0, 0);
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
@@ -255,23 +255,23 @@ void __cdecl R337EventS10_mb()
 // 1.1.0 FO: 0x005CCB80 | RVA: 0x005CD780 | VA: 0x009CD780 | code: same
 // address taken by: R337Init
 //======================================================================
-void __cdecl Evt_R30AS98_Func(Event *pEvent)
+void Evt_R30AS98_Func(Event *pEvent)
 {
-  Event *v1; // esi
-  uint32_t FuncType_F0; // eax
-  uint32_t v3; // eax
-  int NowCut_A0; // eax
-  int v5; // eax
-  cLight *KindLight; // eax
-  cLight *v7; // edi
-  int v8; // eax
-  cModel *pMod; // [esp+4h] [ebp-4h] BYREF
+  Event *event;
+  uint32_t FuncType;
+  uint32_t v3;
+  int NowCut;
+  int v5;
+  cLight *KindLight;
+  cLight *light;
+  int NowCut2;
+  cModel *pMod;
 
-  v1 = pEvent;
-  FuncType_F0 = pEvent->FuncType_F0;
-  if ( FuncType_F0 )
+  event = pEvent;
+  FuncType = pEvent->FuncType_F0;
+  if ( FuncType )
   {
-    v3 = FuncType_F0 - 1;
+    v3 = FuncType - 1;
     if ( v3 )
     {
       if ( v3 == 1 )
@@ -282,44 +282,44 @@ void __cdecl Evt_R30AS98_Func(Event *pEvent)
     }
     else
     {
-      NowCut_A0 = pEvent->NowCut_A0;
-      if ( !NowCut_A0 || (v5 = NowCut_A0 - 2) == 0 || v5 == 2 )
+      NowCut = pEvent->NowCut_A0;
+      if ( !NowCut || (v5 = NowCut - 2) == 0 || v5 == 2 )
       {
         pEvent = (Event *)LODWORD(pEvent->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pEvent, 0) )
         {
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0200", 0, 0) )
+          if ( Event::GetMod(event, (uint32_t *)&pEvent, "pl0200", 0, 0) )
           {
             KindLight = cLightMgr::getKindLight(&LightMgr, 1u);
-            v7 = KindLight;
+            light = KindLight;
             if ( KindLight )
             {
               cLight::setParent(KindLight, (cModel *)pEvent);
-              cLight::setTrans(v7, 1);
+              cLight::setTrans(light, 1);
             }
           }
         }
       }
-      v8 = v1->NowCut_A0;
-      if ( v8 )
+      NowCut2 = event->NowCut_A0;
+      if ( NowCut2 )
       {
-        if ( v8 == 7 )
+        if ( NowCut2 == 7 )
         {
-          pEvent = (Event *)LODWORD(v1->NowFrame_98);
+          pEvent = (Event *)LODWORD(event->NowFrame_98);
           if ( FixedFrame::operator==((float *)&pEvent, 0x32) )
             j_j_FadeSet(2, 0x1Eu, 0);
         }
       }
       else
       {
-        pEvent = (Event *)LODWORD(v1->NowFrame_98);
+        pEvent = (Event *)LODWORD(event->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pEvent, 0) )
         {
           FadeSet_0(2, 0x3Cu, 0);
-          if ( Event::GetMod(v1, (uint32_t *)&pMod, "em3900", 0, 0) )
+          if ( Event::GetMod(event, (uint32_t *)&pMod, "em3900", 0, 0) )
             ModelInfoSetTrans(pMod, 7u, 0);
         }
-        pEvent = (Event *)LODWORD(v1->NowFrame_98);
+        pEvent = (Event *)LODWORD(event->NowFrame_98);
         if ( *(float *)&pEvent >= 2.0 && !dword_E7DAA4 )
         {
           FadeSet_0(1, 0x14u, 0);
@@ -334,7 +334,6 @@ void __cdecl Evt_R30AS98_Func(Event *pEvent)
     pG->Flags_STATUS_1_5020[0] |= STA_CAMERA_SET_ROOM;
   }
 }
-// E7DAA4: using guessed type int dword_E7DAA4;
 
 //======================================================================
 // Evt_R30AS10_Func
@@ -342,7 +341,7 @@ void __cdecl Evt_R30AS98_Func(Event *pEvent)
 // 1.1.0 FO: 0x005CCD90 | RVA: 0x005CD990 | VA: 0x009CD990 | code: same
 // address taken by: R337Init
 //======================================================================
-void __cdecl Evt_R30AS10_Func(Event *pEvent)
+void Evt_R30AS10_Func(Event *pEvent)
 {
   if ( pEvent->FuncType_F0 == 1 && !pEvent->NowCut_A0 && pEvent->NowFrame_98 >= 2.0 && !dword_E7DAA4 )
   {
@@ -350,7 +349,6 @@ void __cdecl Evt_R30AS10_Func(Event *pEvent)
     dword_E7DAA4 = 1;
   }
 }
-// E7DAA4: using guessed type int dword_E7DAA4;
 
 //======================================================================
 // R337Init
@@ -358,7 +356,7 @@ void __cdecl Evt_R30AS10_Func(Event *pEvent)
 // 1.1.0 FO: 0x005CCE00 | RVA: 0x005CDA00 | VA: 0x009CDA00 | code: same
 // address taken by: prologSt3
 //======================================================================
-void __cdecl R337Init()
+void R337Init()
 {
   dword_E7DAA4 = 0;
   g_R337_work = (R337_WORK_mb *)mem_calloc(0xF8u, 0, 0, 1, 0xDu);
@@ -367,7 +365,6 @@ void __cdecl R337Init()
   SceExec(0x14u, R337EventS10_mb, 0, 0, SCE_PRIO_2, 0);
   r337_initElevator_mb();
 }
-// E7DAA4: using guessed type int dword_E7DAA4;
 
 //======================================================================
 // dynInit_flt_E7DAA8_plusPi_702D20
@@ -380,6 +377,4 @@ void dynInit_flt_E7DAA8_plusPi_702D20()
 {
   flt_E7DAA8 = flt_82EBE4 + 3.141592741012573;
 }
-// 82EBE4: using guessed type float flt_82EBE4;
-// E7DAA8: using guessed type float flt_E7DAA8;
 

@@ -14,9 +14,9 @@ float flt_8584EC; // weak | EXE VA 0x00C54C6C (1.1.0: 0x00C584EC) VERIFIED
 // 1.1.0 FO: 0x002103D0 | RVA: 0x00210FD0 | VA: 0x00610FD0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl Espgen44_Destruct(cEspgen *pGen)
+void Espgen44_Destruct(cEspgen *pGen)
 {
-  Vec spd; // [esp+18h] [ebp-10h] BYREF
+  Vec spd;
 
   if ( pGen->Free_18.e44.type_0 )
   {
@@ -40,7 +40,7 @@ void __cdecl Espgen44_Destruct(cEspgen *pGen)
 // 1.1.0 FO: 0x00210490 | RVA: 0x00211090 | VA: 0x00611090 | code: same
 // called by: nobody found
 //======================================================================
-BOOL __cdecl Espgen44_SetFreeWork(
+BOOL Espgen44_SetFreeWork(
         cEspgen *pGen,
         cEspSeqTbl *pSeq,
         cEspSeqHead *pSeqHed,
@@ -51,9 +51,9 @@ BOOL __cdecl Espgen44_SetFreeWork(
         Vec *pAng,
         ESPSEQ_CONTROL *pSct)
 {
-  uint8_t v9; // dl
-  float pGena; // [esp+20h] [ebp+8h]
-  float pGenb; // [esp+20h] [ebp+8h]
+  uint8_t v9;
+  float pGena;
+  float pGenb;
 
   v9 = pSeq->Id_1 != 0;
   pGen->Free_18.e44.type_0 = v9;
@@ -106,6 +106,4 @@ void dynInit_flt_8584EC_plusPi_6FD5D0()
 {
   flt_8584EC = flt_8037FC + 3.141592741012573;
 }
-// 8037FC: using guessed type float flt_8037FC;
-// 8584EC: using guessed type float flt_8584EC;
 

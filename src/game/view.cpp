@@ -13,8 +13,9 @@ uint8_t byte_86F67C[772]; // weak | EXE VA 0x00C6BDFC (1.1.0: 0x00C6F67C) VERIFI
 // FO: 0x002ED660 | RVA: 0x002EE260 | VA: 0x006EE260 | address: VERIFIED
 // 1.1.0 FO: 0x002EDFC0 | RVA: 0x002EEBC0 | VA: 0x006EEBC0 | code: same
 // called by: cLightMgr::hokanMove, cLightMgr::setFog
+// call: __thiscall
 //======================================================================
-void __thiscall VIEW::setFarPlane(VIEW *this, float far_plane)
+void VIEW::setFarPlane(VIEW *this, float far_plane)
 {
   this->_zfar = far_plane;
 }
@@ -24,23 +25,24 @@ void __thiscall VIEW::setFarPlane(VIEW *this, float far_plane)
 // FO: 0x002ED670 | RVA: 0x002EE270 | VA: 0x006EE270 | address: VERIFIED
 // 1.1.0 FO: 0x002EDFD0 | RVA: 0x002EEBD0 | VA: 0x006EEBD0 | code: same
 // called by: VIEW::gameInit, VIEW::init, VIEW::initPerspective, VIEW::move, VIEW::roomInit
+// call: __thiscall
 //======================================================================
-void __thiscall VIEW::orientation(VIEW *this)
+void VIEW::orientation(VIEW *this)
 {
-  CAMERA *p_Camera_74; // edi
-  GEOM_HEXAHEDRON *p_l_box_1C4; // esi
-  int v3; // ebx
-  Vec *vertex; // esi
-  int v5; // ebx
+  CAMERA *p_Camera;
+  GEOM_HEXAHEDRON *p_l_box;
+  int v3;
+  Vec *vertex;
+  int v5;
 
-  p_Camera_74 = &pG->Camera_74;
-  p_l_box_1C4 = &this->_l_box_1C4;
+  p_Camera = &pG->Camera_74;
+  p_l_box = &this->_l_box_1C4;
   v3 = 6;
   do
   {
-    PSMTXMultVecSR(p_Camera_74->mat_0, p_l_box_1C4->normal, p_l_box_1C4[1].normal);
-    PSMTXMultVecSR(p_Camera_74->mat_0, p_l_box_1C4[0xFFFFFFFE].normal, p_l_box_1C4[0xFFFFFFFF].normal);
-    p_l_box_1C4 = (GEOM_HEXAHEDRON *)((char *)p_l_box_1C4 + 0xC);
+    PSMTXMultVecSR(p_Camera->mat_0, p_l_box->normal, p_l_box[1].normal);
+    PSMTXMultVecSR(p_Camera->mat_0, p_l_box[-2].normal, p_l_box[-1].normal);
+    p_l_box = (GEOM_HEXAHEDRON *)((char *)p_l_box + 0xC);
     --v3;
   }
   while ( v3 );
@@ -48,14 +50,14 @@ void __thiscall VIEW::orientation(VIEW *this)
   v5 = 8;
   do
   {
-    PSMTXMultVec(p_Camera_74->mat_0, vertex, (Vec *)((char *)vertex + 0xB8));
-    PSMTXMultVec(p_Camera_74->mat_0, (Vec *)((char *)vertex + 0xFFFFFE90), (Vec *)((char *)vertex + 0xFFFFFF48));
+    PSMTXMultVec(p_Camera->mat_0, vertex, (Vec *)((char *)vertex + 0xB8));
+    PSMTXMultVec(p_Camera->mat_0, (Vec *)((char *)vertex + 0xFFFFFE90), (Vec *)((char *)vertex + 0xFFFFFF48));
     ++vertex;
     --v5;
   }
   while ( v5 );
   this->_sphere_outer_364 = this->_l_sphere_outer_354;
-  PSMTXMultVec(p_Camera_74->mat_0, &this->_l_sphere_outer_354.pos.pos, &this->_sphere_outer_364.pos.pos);
+  PSMTXMultVec(p_Camera->mat_0, &this->_l_sphere_outer_354.pos.pos, &this->_sphere_outer_364.pos.pos);
 }
 
 //======================================================================
@@ -63,8 +65,9 @@ void __thiscall VIEW::orientation(VIEW *this)
 // FO: 0x002ED770 | RVA: 0x002EE370 | VA: 0x006EE370 | address: VERIFIED
 // 1.1.0 FO: 0x002EE0D0 | RVA: 0x002EECD0 | VA: 0x006EECD0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall VIEW::containCylinder(VIEW *this, GEOM_CYLINDER *pCylinder)
+int VIEW::containCylinder(VIEW *this, GEOM_CYLINDER *pCylinder)
 {
   return collision_cylinder_hexahedron(pCylinder, &this->_box_27C);
 }
@@ -74,34 +77,35 @@ int __thiscall VIEW::containCylinder(VIEW *this, GEOM_CYLINDER *pCylinder)
 // FO: 0x002ED790 | RVA: 0x002EE390 | VA: 0x006EE390 | address: VERIFIED
 // 1.1.0 FO: 0x002EE0F0 | RVA: 0x002EECF0 | VA: 0x006EECF0 | code: same
 // called by: VIEW::containTarget
+// call: __thiscall
 //======================================================================
-int __thiscall VIEW::containPointTrigger(VIEW *this, VIEW_TARGET *pTarget)
+int VIEW::containPointTrigger(VIEW *this, VIEW_TARGET *pTarget)
 {
-  GLOBAL_WK *v2; // edi
-  int result; // eax
-  const Vec *p_Campos_0; // edi
-  float v5; // [esp+4h] [ebp-5Ch]
-  Vec a_b; // [esp+8h] [ebp-58h] BYREF
-  Vec dst; // [esp+14h] [ebp-4Ch] BYREF
-  Vec src; // [esp+20h] [ebp-40h] BYREF
-  float m[3][4]; // [esp+2Ch] [ebp-34h] BYREF
+  GLOBAL_WK *game;
+  int result;
+  const Vec *p_Campos;
+  float vecAngleRet;
+  Vec a_b;
+  Vec dst;
+  Vec src;
+  float m[3][4];
 
   src.x = 0.0;
   src.y = 0.0;
-  v2 = pG;
+  game = pG;
   src.z = 1.0;
   result = collision_point_hexahedron(&pTarget->pos_0.pos, &this->_effect_box_10C);
   if ( result )
   {
-    p_Campos_0 = &v2->Camera_74.CamPoint_A4.Campos_0;
-    if ( (double)pTarget->distance_28 <= PSVECDistance(p_Campos_0, &pTarget->pos_0.pos.pos) )
+    p_Campos = &game->Camera_74.CamPoint_A4.Campos_0;
+    if ( (double)pTarget->distance_28 <= PSVECDistance(p_Campos, &pTarget->pos_0.pos.pos) )
       return 0;
-    PSVECSubtract(p_Campos_0, &pTarget->pos_0.pos.pos, &a_b);
+    PSVECSubtract(p_Campos, &pTarget->pos_0.pos.pos, &a_b);
     RotMatrix(m, &pTarget->ang_1C);
     PSMTXMultVecSR(m, &src, &dst);
-    v5 = VecAngle(&a_b, &dst);
+    vecAngleRet = VecAngle(&a_b, &dst);
     result = 1;
-    if ( pTarget->open_ang_2C <= (double)v5 )
+    if ( pTarget->open_ang_2C <= (double)vecAngleRet )
       return 0;
   }
   return result;
@@ -112,44 +116,45 @@ int __thiscall VIEW::containPointTrigger(VIEW *this, VIEW_TARGET *pTarget)
 // FO: 0x002ED880 | RVA: 0x002EE480 | VA: 0x006EE480 | address: VERIFIED
 // 1.1.0 FO: 0x002EE1E0 | RVA: 0x002EEDE0 | VA: 0x006EEDE0 | code: same
 // called by: VIEW::containTarget
+// call: __thiscall
 //======================================================================
-int __thiscall VIEW::containCircleTrigger(VIEW *this, VIEW_TARGET *pTarget)
+int VIEW::containCircleTrigger(VIEW *this, VIEW_TARGET *pTarget)
 {
-  GLOBAL_WK *v2; // ebx
-  GEOM_POINT *p_back_pos_34; // edi
-  int result; // eax
-  const Vec *p_Campos_0; // ebx
-  float v7; // [esp+10h] [ebp-5Ch]
-  float v8; // [esp+10h] [ebp-5Ch]
-  float v9; // [esp+10h] [ebp-5Ch]
-  float v10; // [esp+10h] [ebp-5Ch]
-  Vec a_b; // [esp+14h] [ebp-58h] BYREF
-  Vec dst; // [esp+20h] [ebp-4Ch] BYREF
-  Vec src; // [esp+2Ch] [ebp-40h] BYREF
-  float m[3][4]; // [esp+38h] [ebp-34h] BYREF
+  GLOBAL_WK *game;
+  GEOM_POINT *p_back_pos;
+  int result;
+  const Vec *p_Campos;
+  float dist_offset;
+  float vecAngleRet;
+  float cosRet;
+  float v10;
+  Vec a_b;
+  Vec dst;
+  Vec src;
+  float m[3][4];
 
-  v2 = pG;
+  game = pG;
   src.x = 0.0;
   src.y = 0.0;
   src.z = 1.0;
-  p_back_pos_34 = &pTarget->back_pos_34;
+  p_back_pos = &pTarget->back_pos_34;
   result = collision_point_hexahedron(&pTarget->back_pos_34, &this->_box_27C);
   if ( result )
   {
-    p_Campos_0 = &v2->Camera_74.CamPoint_A4.Campos_0;
-    v7 = pTarget->distance_28 + pTarget->dist_offset_40;
-    if ( (double)v7 <= PSVECDistance(p_Campos_0, &p_back_pos_34->pos) )
+    p_Campos = &game->Camera_74.CamPoint_A4.Campos_0;
+    dist_offset = pTarget->distance_28 + pTarget->dist_offset_40;
+    if ( (double)dist_offset <= PSVECDistance(p_Campos, &p_back_pos->pos) )
       return 0;
-    PSVECSubtract(p_Campos_0, &p_back_pos_34->pos, &a_b);
+    PSVECSubtract(p_Campos, &p_back_pos->pos, &a_b);
     RotMatrix(m, &pTarget->ang_1C);
     PSMTXMultVecSR(m, &src, &dst);
-    v8 = VecAngle(&a_b, &dst);
-    if ( pTarget->open_ang_2C <= (double)v8 )
+    vecAngleRet = VecAngle(&a_b, &dst);
+    if ( pTarget->open_ang_2C <= (double)vecAngleRet )
       return 0;
     if ( pTarget->id_30 == 2
-      && (v9 = cos(v8),
-          v10 = pTarget->dist_offset_40 / v9,
-          (double)v10 > PSVECDistance(p_Campos_0, &p_back_pos_34->pos)) )
+      && (cosRet = cos(vecAngleRet),
+          v10 = pTarget->dist_offset_40 / cosRet,
+          (double)v10 > PSVECDistance(p_Campos, &p_back_pos->pos)) )
     {
       return 0;
     }
@@ -166,19 +171,20 @@ int __thiscall VIEW::containCircleTrigger(VIEW *this, VIEW_TARGET *pTarget)
 // FO: 0x002EDA00 | RVA: 0x002EE600 | VA: 0x006EE600 | address: VERIFIED
 // 1.1.0 FO: 0x002EE360 | RVA: 0x002EEF60 | VA: 0x006EEF60 | code: same
 // called by: VIEW::containTarget
+// call: __thiscall
 //======================================================================
-int __thiscall VIEW::containSphereTrigger(VIEW *this, VIEW_TARGET *pTarget)
+int VIEW::containSphereTrigger(VIEW *this, VIEW_TARGET *pTarget)
 {
-  GLOBAL_WK *v3; // edi
-  int result; // eax
-  float pTargeta; // [esp+10h] [ebp+8h]
+  GLOBAL_WK *game;
+  int result;
+  float pTargeta;
 
-  v3 = pG;
+  game = pG;
   result = collision_sphere_hexahedron(&pTarget->pos_0, &this->_effect_box_10C);
   if ( result )
   {
     pTargeta = pTarget->distance_28 + pTarget->pos_0.radius;
-    return (double)pTargeta > PSVECDistance(&v3->Camera_74.CamPoint_A4.Campos_0, &pTarget->pos_0.pos.pos);
+    return (double)pTargeta > PSVECDistance(&game->Camera_74.CamPoint_A4.Campos_0, &pTarget->pos_0.pos.pos);
   }
   return result;
 }
@@ -189,31 +195,31 @@ int __thiscall VIEW::containSphereTrigger(VIEW *this, VIEW_TARGET *pTarget)
 // 1.1.0 FO: 0x002EE3D0 | RVA: 0x002EEFD0 | VA: 0x006EEFD0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl ViewTargetCalc(VIEW_TARGET *pTarget)
+void ViewTargetCalc(VIEW_TARGET *pTarget)
 {
-  uint8_t id_30; // al
-  float v2; // [esp+Ch] [ebp-48h]
-  float scale; // [esp+Ch] [ebp-48h]
-  float v4; // [esp+10h] [ebp-44h]
-  float v5; // [esp+10h] [ebp-44h]
-  Vec b; // [esp+14h] [ebp-40h] BYREF
-  float m[3][4]; // [esp+20h] [ebp-34h] BYREF
+  uint8_t id2;
+  float src2;
+  float scale;
+  float tanRet;
+  float v5;
+  Vec b;
+  float m[3][4];
 
   b.x = 0.0;
-  id_30 = pTarget->id_30;
+  id2 = pTarget->id_30;
   b.y = 0.0;
   b.z = 1.0;
-  if ( (unsigned __int8)(id_30 - 1) <= 1u )
+  if ( (uint8_t)(id2 - 1) <= 1u )
   {
     RotMatrix(m, &pTarget->ang_1C);
     PSMTXMultVecSR(m, &b, &pTarget->direction_10);
   }
   if ( pTarget->id_30 == 2 )
   {
-    v4 = tan(pTarget->open_ang_2C);
-    v5 = pTarget->pos_0.radius / v4;
-    v2 = pTarget->pos_0.radius * pTarget->pos_0.radius + v5 * v5;
-    pTarget->dist_offset_40 = SQRTF(v2);
+    tanRet = tan(pTarget->open_ang_2C);
+    v5 = pTarget->pos_0.radius / tanRet;
+    src2 = pTarget->pos_0.radius * pTarget->pos_0.radius + v5 * v5;
+    pTarget->dist_offset_40 = SQRTF(src2);
     if ( 0.0 == pTarget->direction_10.x && 0.0 == pTarget->direction_10.y && 0.0 == pTarget->direction_10.z )
     {
       b.z = 0.0;
@@ -236,13 +242,13 @@ void __cdecl ViewTargetCalc(VIEW_TARGET *pTarget)
 // 1.1.0 FO: 0x002EE540 | RVA: 0x002EF140 | VA: 0x006EF140 | code: same
 // called by: nobody found
 //======================================================================
-int __cdecl decode_view_target_data_01(uint8_t *buffer)
+int decode_view_target_data_01(uint8_t *buffer)
 {
-  int v1; // edx
-  uint8_t *v2; // eax
-  uint8_t *p_be_flag; // ecx
-  uint8_t *v4; // esi
-  VIEW_HIT_UNIT *v5; // edi
+  int v1;
+  uint8_t *v2;
+  uint8_t *p_be_flag;
+  uint8_t *v4;
+  VIEW_HIT_UNIT *v5;
 
   v1 = buffer[2];
   v2 = buffer + 8;
@@ -267,86 +273,86 @@ int __cdecl decode_view_target_data_01(uint8_t *buffer)
   }
   return 1;
 }
-// 86F67C: using guessed type uint8_t byte_86F67C[772];
 
 //======================================================================
 // VIEW::initPerspective
 // FO: 0x002EDC40 | RVA: 0x002EE840 | VA: 0x006EE840 | address: VERIFIED
 // 1.1.0 FO: 0x002EE5A0 | RVA: 0x002EF1A0 | VA: 0x006EF1A0 | code: same
 // called by: VIEW::gameInit, VIEW::init, VIEW::move, VIEW::roomInit
+// call: __thiscall
 //======================================================================
-void __thiscall VIEW::initPerspective(VIEW *this, float fovy, float aspect, float n, float f)
+void VIEW::initPerspective(VIEW *this, float fovy, float aspect, float n, float f)
 {
-  Vec *normal; // ebx
-  Vec *vertex; // edi
-  double v8; // st6
-  double v9; // rt2
-  double v10; // rt0
-  double v11; // st7
-  double v12; // rt1
-  double v13; // rtt
-  Vec *v14; // edi
-  double y; // st6
-  double v16; // st6
-  GEOM_HEXAHEDRON *p_l_effect_box_54; // esi
-  double v18; // st7
-  double v19; // st7
-  double v20; // st7
-  GEOM_SPHERE *p_l_sphere_outer_354; // esi
-  double v22; // st7
-  double v23; // st4
-  double v24; // st5
-  double v25; // st6
-  double v26; // st3
-  double v27; // st2
-  double v28; // st0
-  double v29; // st4
-  double v30; // [esp+0h] [ebp-88h]
-  double v32; // [esp+8h] [ebp-80h]
-  float v33; // [esp+Ch] [ebp-7Ch]
-  Vec *v34; // [esp+Ch] [ebp-7Ch]
-  double v35; // [esp+10h] [ebp-78h]
-  float v36; // [esp+14h] [ebp-74h]
-  float v37; // [esp+14h] [ebp-74h]
-  float v38; // [esp+14h] [ebp-74h]
-  Vec *v39; // [esp+14h] [ebp-74h]
-  float v40; // [esp+18h] [ebp-70h]
-  float v41; // [esp+18h] [ebp-70h]
-  Vec *v42; // [esp+18h] [ebp-70h]
-  float v43; // [esp+18h] [ebp-70h]
-  float v44; // [esp+1Ch] [ebp-6Ch]
-  float v45; // [esp+1Ch] [ebp-6Ch]
-  Vec *v46; // [esp+1Ch] [ebp-6Ch]
-  float v47; // [esp+1Ch] [ebp-6Ch]
-  float v48; // [esp+20h] [ebp-68h]
-  float v49; // [esp+20h] [ebp-68h]
-  float v50; // [esp+20h] [ebp-68h]
-  float v51; // [esp+20h] [ebp-68h]
-  float v52; // [esp+20h] [ebp-68h]
-  float v53; // [esp+20h] [ebp-68h]
-  float v54; // [esp+20h] [ebp-68h]
-  Vec *v55; // [esp+20h] [ebp-68h]
-  float v56; // [esp+20h] [ebp-68h]
-  Vec v57; // [esp+24h] [ebp-64h] BYREF
-  Vec a_b; // [esp+30h] [ebp-58h] BYREF
-  Vec a; // [esp+3Ch] [ebp-4Ch] BYREF
-  Vec b; // [esp+48h] [ebp-40h] BYREF
-  Vec v; // [esp+54h] [ebp-34h] BYREF
-  Vec v62; // [esp+60h] [ebp-28h] BYREF
-  Vec v63; // [esp+6Ch] [ebp-1Ch] BYREF
-  Vec v64; // [esp+78h] [ebp-10h] BYREF
+  Vec *normal;
+  Vec *vertex;
+  double v8;
+  double v9;
+  double v10;
+  double v11;
+  double v12;
+  double v13;
+  Vec *vec2;
+  double y;
+  double v16;
+  GEOM_HEXAHEDRON *p_l_effect_box_54;
+  double pSVECSquareMagRet;
+  double pSVECSquareMagRet2;
+  double pSVECSquareMagRet3;
+  GEOM_SPHERE *p_l_sphere_outer_354;
+  double v22;
+  double v23;
+  double v24;
+  double v25;
+  double v26;
+  double v27;
+  double v28;
+  double v29;
+  double v30;
+  double v32;
+  float v33;
+  Vec *vec3;
+  double v35;
+  float sinRet;
+  float cosRet;
+  float v38;
+  Vec *vec4;
+  float v40;
+  float v41;
+  Vec *vec5;
+  float v43;
+  float v44;
+  float v45;
+  Vec *vec6;
+  float v47;
+  float v48;
+  float v49;
+  float v50;
+  float v51;
+  float v52;
+  float v53;
+  float v54;
+  Vec *vec7;
+  float v56;
+  Vec vec8;
+  Vec a_b;
+  Vec a;
+  Vec b;
+  Vec v;
+  Vec vec9;
+  Vec vec10;
+  Vec vec11;
 
   this->_fovy = fovy;
   this->_aspect = aspect;
   this->_zfar = f;
   this->_znear = n;
   v48 = fovy * 0.5 * 3.141592741012573 / 180.0;
-  v36 = sin(v48);
-  v33 = v36;
-  v37 = cos(v48);
+  sinRet = sin(v48);
+  v33 = sinRet;
+  cosRet = cos(v48);
   normal = this->_l_box_1C4.normal;
   vertex = this->_l_box_1C4.vertex;
-  v38 = v33 / v37;
+  v38 = v33 / cosRet;
   v8 = v38 * n;
   v49 = aspect * v8;
   v40 = v8;
@@ -468,19 +474,19 @@ void __thiscall VIEW::initPerspective(VIEW *this, float fovy, float aspect, floa
   qmemcpy(&this->_l_effect_box_54, normal, sizeof(this->_l_effect_box_54));
   this->_l_effect_box_54.vertex[0].x = this->_l_effect_box_54.vertex[0].x * 0.5;
   this->_l_effect_box_54.vertex[0].y = this->_l_effect_box_54.vertex[0].y * 0.5;
-  v14 = this->_l_effect_box_54.vertex;
+  vec2 = this->_l_effect_box_54.vertex;
   this->_l_effect_box_54.vertex[1].x = this->_l_effect_box_54.vertex[1].x * 0.5;
-  v46 = &this->_l_effect_box_54.vertex[2];
-  v42 = &this->_l_effect_box_54.vertex[1];
-  v34 = &this->_l_effect_box_54.vertex[3];
+  vec6 = &this->_l_effect_box_54.vertex[2];
+  vec5 = &this->_l_effect_box_54.vertex[1];
+  vec3 = &this->_l_effect_box_54.vertex[3];
   this->_l_effect_box_54.vertex[1].y = this->_l_effect_box_54.vertex[1].y * 0.5;
   this->_l_effect_box_54.vertex[2].x = this->_l_effect_box_54.vertex[2].x * 0.5;
-  v55 = &this->_l_effect_box_54.vertex[4];
+  vec7 = &this->_l_effect_box_54.vertex[4];
   this->_l_effect_box_54.vertex[2].y = this->_l_effect_box_54.vertex[2].y * 0.5;
   this->_l_effect_box_54.vertex[3].x = this->_l_effect_box_54.vertex[3].x * 0.5;
   this->_l_effect_box_54.vertex[3].y = this->_l_effect_box_54.vertex[3].y * 0.5;
   this->_l_effect_box_54.vertex[4].x = this->_l_effect_box_54.vertex[4].x * 0.5;
-  v39 = &this->_l_effect_box_54.vertex[5];
+  vec4 = &this->_l_effect_box_54.vertex[5];
   this->_l_effect_box_54.vertex[4].y = this->_l_effect_box_54.vertex[4].y * 0.5;
   this->_l_effect_box_54.vertex[5].x = this->_l_effect_box_54.vertex[5].x * 0.5;
   y = this->_l_effect_box_54.vertex[5].y;
@@ -493,9 +499,9 @@ void __thiscall VIEW::initPerspective(VIEW *this, float fovy, float aspect, floa
   this->_l_effect_box_54.vertex[7].x = this->_l_effect_box_54.vertex[7].x * 0.5;
   this->_l_effect_box_54.vertex[7].y = 0.5 * this->_l_effect_box_54.vertex[7].y;
   PSVECSubtract(&this->_l_effect_box_54.vertex[1], this->_l_effect_box_54.vertex, &a_b);
-  PSVECSubtract(&this->_l_effect_box_54.vertex[3], this->_l_effect_box_54.vertex, &v57);
+  PSVECSubtract(&this->_l_effect_box_54.vertex[3], this->_l_effect_box_54.vertex, &vec8);
   p_l_effect_box_54 = &this->_l_effect_box_54;
-  PSVECCrossProduct(&a_b, &v57, this->_l_effect_box_54.normal);
+  PSVECCrossProduct(&a_b, &vec8, this->_l_effect_box_54.normal);
   if ( 0.0 == this->_l_effect_box_54.normal[0].x
     && 0.0 == this->_l_effect_box_54.normal[0].y
     && 0.0 == this->_l_effect_box_54.normal[0].z )
@@ -508,9 +514,9 @@ void __thiscall VIEW::initPerspective(VIEW *this, float fovy, float aspect, floa
   {
     PSVECNormalize(p_l_effect_box_54->normal, p_l_effect_box_54->normal);
   }
-  PSVECSubtract(v34, v14, &a_b);
-  PSVECSubtract(v55, v14, &v57);
-  PSVECCrossProduct(&a_b, &v57, &this->_l_effect_box_54.normal[1]);
+  PSVECSubtract(vec3, vec2, &a_b);
+  PSVECSubtract(vec7, vec2, &vec8);
+  PSVECCrossProduct(&a_b, &vec8, &this->_l_effect_box_54.normal[1]);
   if ( 0.0 == this->_l_effect_box_54.normal[1].x
     && 0.0 == this->_l_effect_box_54.normal[1].y
     && 0.0 == this->_l_effect_box_54.normal[1].z )
@@ -523,9 +529,9 @@ void __thiscall VIEW::initPerspective(VIEW *this, float fovy, float aspect, floa
   {
     PSVECNormalize(&this->_l_effect_box_54.normal[1], &this->_l_effect_box_54.normal[1]);
   }
-  PSVECSubtract(v55, v14, &a_b);
-  PSVECSubtract(v42, v14, &v57);
-  PSVECCrossProduct(&a_b, &v57, &this->_l_effect_box_54.normal[2]);
+  PSVECSubtract(vec7, vec2, &a_b);
+  PSVECSubtract(vec5, vec2, &vec8);
+  PSVECCrossProduct(&a_b, &vec8, &this->_l_effect_box_54.normal[2]);
   if ( 0.0 == this->_l_effect_box_54.normal[2].x
     && 0.0 == this->_l_effect_box_54.normal[2].y
     && 0.0 == this->_l_effect_box_54.normal[2].z )
@@ -538,9 +544,9 @@ void __thiscall VIEW::initPerspective(VIEW *this, float fovy, float aspect, floa
   {
     PSVECNormalize(&this->_l_effect_box_54.normal[2], &this->_l_effect_box_54.normal[2]);
   }
-  PSVECSubtract(v39, v42, &a_b);
-  PSVECSubtract(v46, v42, &v57);
-  PSVECCrossProduct(&a_b, &v57, &this->_l_effect_box_54.normal[3]);
+  PSVECSubtract(vec4, vec5, &a_b);
+  PSVECSubtract(vec6, vec5, &vec8);
+  PSVECCrossProduct(&a_b, &vec8, &this->_l_effect_box_54.normal[3]);
   if ( 0.0 == this->_l_effect_box_54.normal[3].x
     && 0.0 == this->_l_effect_box_54.normal[3].y
     && 0.0 == this->_l_effect_box_54.normal[3].z )
@@ -553,9 +559,9 @@ void __thiscall VIEW::initPerspective(VIEW *this, float fovy, float aspect, floa
   {
     PSVECNormalize(&this->_l_effect_box_54.normal[3], &this->_l_effect_box_54.normal[3]);
   }
-  PSVECSubtract((const Vec *)LODWORD(a.z), v46, &a_b);
-  PSVECSubtract(v34, v46, &v57);
-  PSVECCrossProduct(&a_b, &v57, &this->_l_effect_box_54.normal[4]);
+  PSVECSubtract((const Vec *)LODWORD(a.z), vec6, &a_b);
+  PSVECSubtract(vec3, vec6, &vec8);
+  PSVECCrossProduct(&a_b, &vec8, &this->_l_effect_box_54.normal[4]);
   if ( 0.0 == this->_l_effect_box_54.normal[4].x
     && 0.0 == this->_l_effect_box_54.normal[4].y
     && 0.0 == this->_l_effect_box_54.normal[4].z )
@@ -568,9 +574,9 @@ void __thiscall VIEW::initPerspective(VIEW *this, float fovy, float aspect, floa
   {
     PSVECNormalize(&this->_l_effect_box_54.normal[4], &this->_l_effect_box_54.normal[4]);
   }
-  PSVECSubtract((const Vec *)LODWORD(b.z), v55, &a_b);
-  PSVECSubtract(v39, v55, &v57);
-  PSVECCrossProduct(&a_b, &v57, &this->_l_effect_box_54.normal[5]);
+  PSVECSubtract((const Vec *)LODWORD(b.z), vec7, &a_b);
+  PSVECSubtract(vec4, vec7, &vec8);
+  PSVECCrossProduct(&a_b, &vec8, &this->_l_effect_box_54.normal[5]);
   if ( 0.0 == this->_l_effect_box_54.normal[5].x
     && 0.0 == this->_l_effect_box_54.normal[5].y
     && 0.0 == this->_l_effect_box_54.normal[5].z )
@@ -587,47 +593,47 @@ void __thiscall VIEW::initPerspective(VIEW *this, float fovy, float aspect, floa
   v.x = normal[6].x;
   v.y = normal[6].y;
   v.z = normal[6].z;
-  v62.x = normal[0xA].x;
-  v62.y = normal[0xA].y;
-  v62.z = normal[0xA].z;
-  v63.x = normal[0xB].x;
-  v63.y = normal[0xB].y;
-  v63.z = normal[0xB].z;
-  v64.x = normal[0xC].x;
-  v64.y = normal[0xC].y;
-  v64.z = normal[0xC].z;
-  *(double *)&a.y = v62.z - v.z;
-  *(double *)&b.y = v62.y - v.y;
-  b.z = (v63.x - v62.x) * (v64.y - v63.y) * *(double *)&a.y
-      + (v62.x - v.x) * (v63.y - v62.y) * (v64.z - v63.z)
-      + (v64.x - v63.x) * *(double *)&b.y * (v63.z - v62.z)
-      - (v63.z - v62.z) * ((v62.x - v.x) * (v64.y - v63.y))
-      - (v64.z - v63.z) * ((v63.x - v62.x) * *(double *)&b.y)
-      - (v63.y - v62.y) * (v64.x - v63.x) * *(double *)&a.y;
+  vec9.x = normal[0xA].x;
+  vec9.y = normal[0xA].y;
+  vec9.z = normal[0xA].z;
+  vec10.x = normal[0xB].x;
+  vec10.y = normal[0xB].y;
+  vec10.z = normal[0xB].z;
+  vec11.x = normal[0xC].x;
+  vec11.y = normal[0xC].y;
+  vec11.z = normal[0xC].z;
+  *(double *)&a.y = vec9.z - v.z;
+  *(double *)&b.y = vec9.y - v.y;
+  b.z = (vec10.x - vec9.x) * (vec11.y - vec10.y) * *(double *)&a.y
+      + (vec9.x - v.x) * (vec10.y - vec9.y) * (vec11.z - vec10.z)
+      + (vec11.x - vec10.x) * *(double *)&b.y * (vec10.z - vec9.z)
+      - (vec10.z - vec9.z) * ((vec9.x - v.x) * (vec11.y - vec10.y))
+      - (vec11.z - vec10.z) * ((vec10.x - vec9.x) * *(double *)&b.y)
+      - (vec10.y - vec9.y) * (vec11.x - vec10.x) * *(double *)&a.y;
   *(double *)&a.y = PSVECSquareMag(&v);
-  v18 = PSVECSquareMag(&v62);
-  v43 = *(double *)&a.y - v18;
-  *(double *)&a.y = PSVECSquareMag(&v62);
-  v19 = PSVECSquareMag(&v63);
-  v56 = *(double *)&a.y - v19;
-  *(double *)&a.y = PSVECSquareMag(&v63);
-  v20 = PSVECSquareMag(&v64);
+  pSVECSquareMagRet = PSVECSquareMag(&vec9);
+  v43 = *(double *)&a.y - pSVECSquareMagRet;
+  *(double *)&a.y = PSVECSquareMag(&vec9);
+  pSVECSquareMagRet2 = PSVECSquareMag(&vec10);
+  v56 = *(double *)&a.y - pSVECSquareMagRet2;
+  *(double *)&a.y = PSVECSquareMag(&vec10);
+  pSVECSquareMagRet3 = PSVECSquareMag(&vec11);
   p_l_sphere_outer_354 = &this->_l_sphere_outer_354;
-  v47 = *(double *)&a.y - v20;
-  v22 = v64.y - v63.y;
-  v23 = v63.z - v62.z;
-  v24 = v64.z - v63.z;
-  v25 = v63.y - v62.y;
-  v26 = v62.y - v.y;
-  *(double *)&a.y = v62.z - v.z;
+  v47 = *(double *)&a.y - pSVECSquareMagRet3;
+  v22 = vec11.y - vec10.y;
+  v23 = vec10.z - vec9.z;
+  v24 = vec11.z - vec10.z;
+  v25 = vec10.y - vec9.y;
+  v26 = vec9.y - v.y;
+  *(double *)&a.y = vec9.z - v.z;
   v35 = b.z + b.z;
   b.z = (v26 * v24 - *(double *)&a.y * v22) * v56
       + (v23 * v22 - v24 * v25) * v43
       + (*(double *)&a.y * v25 - v23 * v26) * v47;
   this->_l_sphere_outer_354.pos.pos.x = b.z / v35;
-  *(double *)&b.y = v63.x - v62.x;
-  v30 = v64.x - v63.x;
-  v32 = v62.x - v.x;
+  *(double *)&b.y = vec10.x - vec9.x;
+  v30 = vec11.x - vec10.x;
+  v32 = vec9.x - v.x;
   v27 = (*(double *)&b.y * v24 - v23 * v30) * v43;
   v28 = v23 * v32;
   v29 = *(double *)&b.y;
@@ -643,16 +649,17 @@ void __thiscall VIEW::initPerspective(VIEW *this, float fovy, float aspect, floa
 // FO: 0x002EE910 | RVA: 0x002EF510 | VA: 0x006EF510 | address: VERIFIED
 // 1.1.0 FO: 0x002EF270 | RVA: 0x002EFE70 | VA: 0x006EFE70 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall VIEW::containTarget(VIEW *this, VIEW_TARGET *pTarget)
+int VIEW::containTarget(VIEW *this, VIEW_TARGET *pTarget)
 {
   switch ( pTarget->id_30 )
   {
-    case 1u:
+    case 1:
       return VIEW::containPointTrigger(this, pTarget);
-    case 2u:
+    case 2:
       return VIEW::containCircleTrigger(this, pTarget);
-    case 3u:
+    case 3:
       return VIEW::containSphereTrigger(this, pTarget);
   }
   return 0;
@@ -663,8 +670,9 @@ int __thiscall VIEW::containTarget(VIEW *this, VIEW_TARGET *pTarget)
 // FO: 0x002EE960 | RVA: 0x002EF560 | VA: 0x006EF560 | address: VERIFIED
 // 1.1.0 FO: 0x002EF2C0 | RVA: 0x002EFEC0 | VA: 0x006EFEC0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall VIEW::init(VIEW *this)
+void VIEW::init(VIEW *this)
 {
   VIEW::initPerspective(this, this->_p_camera_4->CamPoint_A4.Fovy_1C, 1.3333334, ZNEAR, ZFAR);
   VIEW::orientation(this);
@@ -677,10 +685,11 @@ void __thiscall VIEW::init(VIEW *this)
 // FO: 0x002EE9D0 | RVA: 0x002EF5D0 | VA: 0x006EF5D0 | address: VERIFIED
 // 1.1.0 FO: 0x002EF330 | RVA: 0x002EFF30 | VA: 0x006EFF30 | code: same
 // called by: CameraMove, SubScreenExit
+// call: __thiscall
 //======================================================================
-void __thiscall VIEW::move(VIEW *this)
+void VIEW::move(VIEW *this)
 {
-  CAMERA *p_camera_4; // ecx
+  CAMERA *p_camera_4;
 
   p_camera_4 = this->_p_camera_4;
   if ( p_camera_4->CamPoint_A4.Fovy_1C != this->_old_fovy || this->_zfar != this->_old_zfar )
@@ -695,8 +704,9 @@ void __thiscall VIEW::move(VIEW *this)
 // FO: 0x002EEA60 | RVA: 0x002EF660 | VA: 0x006EF660 | address: VERIFIED
 // 1.1.0 FO: 0x002EF3C0 | RVA: 0x002EFFC0 | VA: 0x006EFFC0 | code: same
 // called by: gameRoomInit
+// call: __thiscall
 //======================================================================
-void __thiscall VIEW::roomInit(VIEW *this)
+void VIEW::roomInit(VIEW *this)
 {
   VIEW::initPerspective(this, this->_p_camera_4->CamPoint_A4.Fovy_1C, 1.3333334, ZNEAR, ZFAR);
   VIEW::orientation(this);
@@ -709,8 +719,9 @@ void __thiscall VIEW::roomInit(VIEW *this)
 // FO: 0x002EEAD0 | RVA: 0x002EF6D0 | VA: 0x006EF6D0 | address: VERIFIED
 // 1.1.0 FO: 0x002EF430 | RVA: 0x002F0030 | VA: 0x006F0030 | code: same
 // called by: systemRestartInit
+// call: __thiscall
 //======================================================================
-void __thiscall VIEW::gameInit(VIEW *this, CAMERA *p_camera)
+void VIEW::gameInit(VIEW *this, CAMERA *p_camera)
 {
   this->_p_camera_4 = p_camera;
   VIEW::initPerspective(this, p_camera->CamPoint_A4.Fovy_1C, 1.3333334, ZNEAR, ZFAR);

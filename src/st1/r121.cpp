@@ -13,7 +13,7 @@ R121_WORK_mb *g_R121_work; // EXE VA 0x01279D60 (1.1.0: 0x0127D5E0) LIKELY
 // 1.1.0 FO: 0x00582A90 | RVA: 0x00583690 | VA: 0x00983690 | code: same
 // address taken by: prologSt1
 //======================================================================
-void __cdecl R121Init()
+void R121Init()
 {
   g_R121_work = (R121_WORK_mb *)mem_calloc(0x408u, 0, 0, 1, 0xDu);
   EventMgr::SetFunc(&EvtMgr, "evt_r120s00_func", Evt_R120S00_Func_R121);

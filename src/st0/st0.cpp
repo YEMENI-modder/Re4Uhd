@@ -81,10 +81,11 @@ ROOM_DATA St0_data_tbl[67] = // EXE VA 0x00C0F34C (1.1.0: 0x00C12B2C) WEAK
 // FO: 0x004DF920 | RVA: 0x004E0520 | VA: 0x008E0520 | address: VERIFIED
 // 1.1.0 FO: 0x004E0B90 | RVA: 0x004E1790 | VA: 0x008E1790 | code: same
 // called by: nobody found
+// call: int __usercall st0_set@<eax>(int a1@<eax>, void (__stdcall *a2)()@<ecx>, void (__stdcall *a3)())
 //======================================================================
-int __usercall st0_set@<eax>(int a1@<eax>, void (__stdcall *a2)()@<ecx>, void (__stdcall *a3)())
+int st0_set(int a1, void (*a2)(), void (*a3)())
 {
-  int result; // eax
+  int result;
 
   result = a1;
   St0_data_tbl[result].pInit_4 = a2;
@@ -135,8 +136,9 @@ void unresolvedSt0()
 // 1.1.0 FO: 0x004E0C50 | RVA: 0x004E1850 | VA: 0x008E1850 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-bool __thiscall compare_4E05E0(_DWORD *this, int a2)
+bool compare_4E05E0(uint32_t *this, int a2)
 {
   return *(this + 1) == a2;
 }

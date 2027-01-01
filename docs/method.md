@@ -28,4 +28,14 @@ These figures are from the time of the build. The tests were run on the file onl
 
 ## Differences from the Hex-Rays output
 
-The jump prefixes `j_` and `jx_` were removed from most calls, flag numbers were turned into names, and headers were added. The logic is unchanged.
+The jump prefixes `j_` and `jx_` were removed from most calls, flag numbers were turned into names, and headers were added.
+
+The code was then cleaned with a script:
+
+- Register and stack comments (`// eax`), `using guessed type` lines and calling conventions are gone. When the convention matters for a hook, the header has it: `// call: __thiscall`, or the full original prototype for `__usercall`.
+- `_DWORD`, `_WORD` and `_BYTE` became `uint32_t`, `uint16_t` and `uint8_t`.
+- Variables such as `v4` got a name when the code shows what they hold: the field or table they are read from, the function that returned them, or a loop counter. A variable keeps one name for the whole function, so the name describes its first use and can be wrong later if the compiler used it again for something else.
+- Enemy, item, weapon and room numbers became names (`include/bio4_ids.h`) when the type of the value is known.
+- A raw offset became a field (`((cEm *)v)->pos_94.x`) only when the struct is known and offset, size and type all match.
+
+A second script, written separately, undid these changes and compared every function with the previous code token by token: 18,639 functions, 0 differences. It also compiled every offset that was used. This shows that the logic did not change. It does not show that every new name is the best one.

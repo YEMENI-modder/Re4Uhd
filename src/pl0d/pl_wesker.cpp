@@ -210,34 +210,35 @@ CLOTH_INFO *g_weskerJacket; // EXE VA 0x00C79A84 (1.1.0: 0x00C7D304) LIKELY
 // FO: 0x004FC370 | RVA: 0x004FCF70 | VA: 0x008FCF70 | address: VERIFIED
 // 1.1.0 FO: 0x004FD5E0 | RVA: 0x004FE1E0 | VA: 0x008FE1E0 | code: same
 // called by: cPlWesker::initCloth, testJacketSetWesker
+// call: void __usercall PlClothSetWesker(CLOTH_INFO *a1@<eax>, cEm *pEm)
 //======================================================================
-void __usercall PlClothSetWesker(CLOTH_INFO *a1@<eax>, cEm *pEm)
+void PlClothSetWesker(CLOTH_INFO *pInfo, cEm *pEm)
 {
-  a1->Gravity_3C = 25.0;
-  a1->Num_0 = 0x18;
-  a1->Rate_40 = 0.5;
-  a1->pCloth_4 = weskerJacketP;
-  a1->pLeft_8 = weskerJacketLp;
-  a1->WindSin_48 = 0.0;
-  a1->pRight_C = 0;
-  a1->pUpLeft_10 = 0;
-  a1->Stretchy_4C = 0.1;
-  a1->pUpRight_14 = 0;
-  a1->pParent_18 = weskerJacketUp;
-  a1->pChild_1C = weskerJacketDp;
-  a1->Move_rate_50 = 0.5;
-  a1->pMax_28 = weskerJacketMax;
-  a1->pWindSin_2C = weskerJacketWindS;
-  a1->pWindRate_30 = weskerJacketWindR;
-  a1->pAtset_34 = weskerJacketAt;
-  a1->pGravity_20 = 0;
-  a1->pRate_24 = 0;
-  a1->At_num_38 = 6;
-  a1->pEm_at_58 = 0;
-  a1->Bundle_num_44 = 4;
-  a1->Flag_5C = 0x100;
-  a1->pPtbl_54 = 0;
-  PenClothSet(pEm, a1, 100.0);
+  pInfo->Gravity_3C = 25.0;
+  pInfo->Num_0 = 0x18;
+  pInfo->Rate_40 = 0.5;
+  pInfo->pCloth_4 = weskerJacketP;
+  pInfo->pLeft_8 = weskerJacketLp;
+  pInfo->WindSin_48 = 0.0;
+  pInfo->pRight_C = 0;
+  pInfo->pUpLeft_10 = 0;
+  pInfo->Stretchy_4C = 0.1;
+  pInfo->pUpRight_14 = 0;
+  pInfo->pParent_18 = weskerJacketUp;
+  pInfo->pChild_1C = weskerJacketDp;
+  pInfo->Move_rate_50 = 0.5;
+  pInfo->pMax_28 = weskerJacketMax;
+  pInfo->pWindSin_2C = weskerJacketWindS;
+  pInfo->pWindRate_30 = weskerJacketWindR;
+  pInfo->pAtset_34 = weskerJacketAt;
+  pInfo->pGravity_20 = 0;
+  pInfo->pRate_24 = 0;
+  pInfo->At_num_38 = 6;
+  pInfo->pEm_at_58 = 0;
+  pInfo->Bundle_num_44 = 4;
+  pInfo->Flag_5C = 0x100;
+  pInfo->pPtbl_54 = 0;
+  PenClothSet(pEm, pInfo, 100.0);
 }
 
 //======================================================================
@@ -245,10 +246,11 @@ void __usercall PlClothSetWesker(CLOTH_INFO *a1@<eax>, cEm *pEm)
 // FO: 0x004FC450 | RVA: 0x004FD050 | VA: 0x008FD050 | address: VERIFIED
 // 1.1.0 FO: 0x004FD6C0 | RVA: 0x004FE2C0 | VA: 0x008FE2C0 | code: same
 // called by: nobody found
+// call: void __usercall PlClothMoveWesker(CLOTH_INFO *a1@<eax>, cEm *a2@<ecx>)
 //======================================================================
-void __usercall PlClothMoveWesker(CLOTH_INFO *a1@<eax>, cEm *a2@<ecx>)
+void PlClothMoveWesker(CLOTH_INFO *pInfo, cEm *pEm)
 {
-  PenClothMove3(a2, a1, 0, 1);
+  PenClothMove3(pEm, pInfo, 0, 1);
 }
 
 //======================================================================
@@ -257,9 +259,9 @@ void __usercall PlClothMoveWesker(CLOTH_INFO *a1@<eax>, cEm *a2@<ecx>)
 // 1.1.0 FO: 0x004FD6E0 | RVA: 0x004FE2E0 | VA: 0x008FE2E0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl testJacketSetWesker(cEm *a1, CLOTH_INFO *a2)
+void testJacketSetWesker(cEm *pEm, CLOTH_INFO *clothInfo)
 {
-  PlClothSetWesker(a2, a1);
+  PlClothSetWesker(clothInfo, pEm);
 }
 
 //======================================================================
@@ -268,10 +270,10 @@ void __cdecl testJacketSetWesker(cEm *a1, CLOTH_INFO *a2)
 // 1.1.0 FO: 0x004FD700 | RVA: 0x004FE300 | VA: 0x008FE300 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl testJacketMoveWesker(cEm *a1, CLOTH_INFO *a2)
+void testJacketMoveWesker(cEm *pEm, CLOTH_INFO *pInfo)
 {
-  PenClothMove3(a1, a2, 0, 1);
-  a1->be_flag_4 &= 0xFF1FFFFF;
+  PenClothMove3(pEm, pInfo, 0, 1);
+  pEm->be_flag_4 &= 0xFF1FFFFF;
 }
 
 //======================================================================
@@ -279,8 +281,9 @@ void __cdecl testJacketMoveWesker(cEm *a1, CLOTH_INFO *a2)
 // FO: 0x004FC4C0 | RVA: 0x004FD0C0 | VA: 0x008FD0C0 | address: VERIFIED
 // 1.1.0 FO: 0x004FD730 | RVA: 0x004FE330 | VA: 0x008FE330 | code: same
 // called by: cPlWesker::cPlWesker
+// call: __thiscall
 //======================================================================
-void __thiscall cPlWesker::setMotion(cPlWesker *this)
+void cPlWesker::setMotion(cPlWesker *this)
 {
   this->m_MotTbl_46C[0x5F] = (uint32_t)pG->pOption_50 + pG->pOption_50[0x32];
   this->m_MotTbl_46C[0x60] = (uint32_t)pG->pOption_50 + pG->pOption_50[0x33];
@@ -303,36 +306,37 @@ void __thiscall cPlWesker::setMotion(cPlWesker *this)
 // FO: 0x004FC6D0 | RVA: 0x004FD2D0 | VA: 0x008FD2D0 | address: VERIFIED
 // 1.1.0 FO: 0x004FD940 | RVA: 0x004FE540 | VA: 0x008FE540 | code: same
 // called by: cPlWesker::cPlWesker
+// call: __thiscall
 //======================================================================
-void __thiscall cPlWesker::setModel(cPlWesker *this)
+void cPlWesker::setModel(cPlWesker *this)
 {
-  cModelInfo *v2; // eax
-  cModelInfo *v3; // edi
-  cModelInfo *v4; // edi
+  cModelInfo *modelInfo;
+  cModelInfo *modelInfo2;
+  cModelInfo *modelInfo3;
   void (__thiscall *setFace)(cPlayer *__hidden, FACE_TYPE); // eax
 
   cModel::modelInit(
     this,
     (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[4]),
     (uint32_t)pG->pOption_50 + pG->pOption_50[5]);
-  v2 = cModInfoMgr::create(
+  modelInfo = cModInfoMgr::create(
          &ModInfoMgr,
          (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0xA]),
          (uint32_t)pG->pOption_50 + pG->pOption_50[5]);
-  cModel::addModel(this, v2);
-  v3 = cModInfoMgr::create(
+  cModel::addModel(this, modelInfo);
+  modelInfo2 = cModInfoMgr::create(
          &ModInfoMgr,
          (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[8]),
          (uint32_t)pG->pOption_50 + pG->pOption_50[7]);
-  cModel::addModel(this, v3);
-  this->Body_7E4->m_pFace_10 = v3;
+  cModel::addModel(this, modelInfo2);
+  this->Body_7E4->m_pFace_10 = modelInfo2;
   this->Body_7E4->m_ModelFace_8 = (uint32_t)pG->pOption_50 + pG->pOption_50[8];
-  v4 = cModInfoMgr::create(
+  modelInfo3 = cModInfoMgr::create(
          &ModInfoMgr,
          (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[6]),
          (uint32_t)pG->pOption_50 + pG->pOption_50[7]);
-  cModel::addModel(this, v4);
-  this->Body_7E4->m_pHead_24 = v4;
+  cModel::addModel(this, modelInfo3);
+  this->Body_7E4->m_pHead_24 = modelInfo3;
   setFace = this->setFace;
   this->TevScaleGroup_12D = 1;
   setFace(this, FACE_NORMAL);
@@ -345,12 +349,13 @@ void __thiscall cPlWesker::setModel(cPlWesker *this)
 // FO: 0x004FC810 | RVA: 0x004FD410 | VA: 0x008FD410 | address: VERIFIED
 // 1.1.0 FO: 0x004FDA80 | RVA: 0x004FE680 | VA: 0x008FE680 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cPlWesker::setRightHand(cPlWesker *this, char *a2)
+void cPlWesker::setRightHand(cPlWesker *this, char *a2)
 {
-  char *m_ModelWepR_C; // edi
-  cModelInfo *v4; // eax
-  cModelInfo *v5; // ebx
+  char *ModelWepR;
+  cModelInfo *modelInfo;
+  cModelInfo *modelInfo2;
 
   if ( this->Body_7E4->m_pHandR_1C )
   {
@@ -358,23 +363,23 @@ void __thiscall cPlWesker::setRightHand(cPlWesker *this, char *a2)
     this->Body_7E4->m_pHandR_1C = 0;
     this->Body_7E4->m_ModelHandR_0 = 0;
   }
-  m_ModelWepR_C = a2;
+  ModelWepR = a2;
   if ( a2 )
   {
     if ( a2 == (char *)1 )
-      m_ModelWepR_C = (char *)this->Body_7E4->m_ModelWepR_C;
+      ModelWepR = (char *)this->Body_7E4->m_ModelWepR_C;
   }
   else
   {
-    m_ModelWepR_C = (char *)pG->pOption_50 + pG->pOption_50[0x12];
+    ModelWepR = (char *)pG->pOption_50 + pG->pOption_50[0x12];
   }
-  v4 = cModInfoMgr::create(&ModInfoMgr, (cModelData *)m_ModelWepR_C, (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
-  v5 = v4;
-  if ( v4 )
+  modelInfo = cModInfoMgr::create(&ModInfoMgr, (cModelData *)ModelWepR, (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
+  modelInfo2 = modelInfo;
+  if ( modelInfo )
   {
-    cModel::addModel(this, v4);
-    this->Body_7E4->m_pHandR_1C = v5;
-    this->Body_7E4->m_ModelHandR_0 = (uint32_t)m_ModelWepR_C;
+    cModel::addModel(this, modelInfo);
+    this->Body_7E4->m_pHandR_1C = modelInfo2;
+    this->Body_7E4->m_ModelHandR_0 = (uint32_t)ModelWepR;
   }
 }
 
@@ -383,14 +388,15 @@ void __thiscall cPlWesker::setRightHand(cPlWesker *this, char *a2)
 // FO: 0x004FC8D0 | RVA: 0x004FD4D0 | VA: 0x008FD4D0 | address: VERIFIED
 // 1.1.0 FO: 0x004FDB40 | RVA: 0x004FE740 | VA: 0x008FE740 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cPlWesker::setLeftHand(cPlWesker *this, char *a2)
+void cPlWesker::setLeftHand(cPlWesker *this, char *a2)
 {
-  char *oldLhandNo_34; // ecx
-  cModelData *v4; // edi
-  uint32_t *pOption_50; // edx
-  uint32_t v6; // edi
-  cModelInfo *v7; // ebx
+  char *oldLhandNo;
+  cModelData *binPtr;
+  uint32_t *pOption;
+  uint32_t v6;
+  cModelInfo *modelInfo;
 
   if ( this->Body_7E4->m_pHandL_20 )
   {
@@ -398,37 +404,37 @@ void __thiscall cPlWesker::setLeftHand(cPlWesker *this, char *a2)
     this->Body_7E4->m_pHandL_20 = 0;
     this->Body_7E4->m_ModelHandL_4 = 0;
   }
-  oldLhandNo_34 = a2;
+  oldLhandNo = a2;
   if ( a2 == (char *)0x63 )
-    oldLhandNo_34 = (char *)this->Body_7E4->oldLhandNo_34;
-  if ( !oldLhandNo_34 )
+    oldLhandNo = (char *)this->Body_7E4->oldLhandNo_34;
+  if ( !oldLhandNo )
   {
-    pOption_50 = pG->pOption_50;
-    v6 = pOption_50[0x14];
+    pOption = pG->pOption_50;
+    v6 = pOption[0x14];
     goto LABEL_12;
   }
-  if ( oldLhandNo_34 == (char *)2 )
+  if ( oldLhandNo == (char *)2 )
   {
-    pOption_50 = pG->pOption_50;
-    v6 = pOption_50[0x16];
+    pOption = pG->pOption_50;
+    v6 = pOption[0x16];
     goto LABEL_12;
   }
-  if ( oldLhandNo_34 == (char *)4 )
+  if ( oldLhandNo == (char *)4 )
   {
-    pOption_50 = pG->pOption_50;
-    v6 = pOption_50[0x18];
+    pOption = pG->pOption_50;
+    v6 = pOption[0x18];
 LABEL_12:
-    v4 = (cModelData *)((char *)pOption_50 + v6);
+    binPtr = (cModelData *)((char *)pOption + v6);
     goto LABEL_13;
   }
-  v4 = (cModelData *)oldLhandNo_34;
+  binPtr = (cModelData *)oldLhandNo;
 LABEL_13:
   this->Body_7E4->oldLhandNo_34 = this->Body_7E4->nowLhandNo_30;
-  this->Body_7E4->nowLhandNo_30 = (uint32_t)oldLhandNo_34;
-  v7 = cModInfoMgr::create(&ModInfoMgr, v4, (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
-  cModel::addModel(this, v7);
-  this->Body_7E4->m_pHandL_20 = v7;
-  this->Body_7E4->m_ModelHandL_4 = (uint32_t)v4;
+  this->Body_7E4->nowLhandNo_30 = (uint32_t)oldLhandNo;
+  modelInfo = cModInfoMgr::create(&ModInfoMgr, binPtr, (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
+  cModel::addModel(this, modelInfo);
+  this->Body_7E4->m_pHandL_20 = modelInfo;
+  this->Body_7E4->m_ModelHandL_4 = (uint32_t)binPtr;
 }
 
 //======================================================================
@@ -436,31 +442,32 @@ LABEL_13:
 // FO: 0x004FC9D0 | RVA: 0x004FD5D0 | VA: 0x008FD5D0 | address: VERIFIED
 // 1.1.0 FO: 0x004FDC40 | RVA: 0x004FE840 | VA: 0x008FE840 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cPlWesker::setFace(cPlWesker *this, FACE_TYPE type)
+void cPlWesker::setFace(cPlWesker *this, FACE_TYPE type)
 {
-  cModelInfo *m_pFace_10; // ecx
-  uint16_t *v4; // esi
+  cModelInfo *pFace;
+  uint16_t *shape_addr;
 
-  m_pFace_10 = this->Body_7E4->m_pFace_10;
-  v4 = 0;
-  if ( m_pFace_10 )
+  pFace = this->Body_7E4->m_pFace_10;
+  shape_addr = 0;
+  if ( pFace )
   {
     if ( type == FACE_SURPRISE )
     {
-      v4 = (uint16_t *)((char *)pG->pOption_50 + pG->pOption_50[0x62]);
+      shape_addr = (uint16_t *)((char *)pG->pOption_50 + pG->pOption_50[0x62]);
     }
     else if ( type == FACE_SHOUT )
     {
-      v4 = (uint16_t *)((char *)pG->pOption_50 + pG->pOption_50[0x63]);
+      shape_addr = (uint16_t *)((char *)pG->pOption_50 + pG->pOption_50[0x63]);
     }
     else
     {
-      ShapeEnd(m_pFace_10);
+      ShapeEnd(pFace);
       if ( type == FACE_NORMAL )
         return;
     }
-    ShapeSet(this->Body_7E4->m_pFace_10, 0, v4, 2u);
+    ShapeSet(this->Body_7E4->m_pFace_10, 0, shape_addr, 2u);
   }
 }
 
@@ -470,10 +477,11 @@ void __thiscall cPlWesker::setFace(cPlWesker *this, FACE_TYPE type)
 // 1.1.0 FO: 0x004FDCD0 | RVA: 0x004FE8D0 | VA: 0x008FE8D0 | code: same
 // GameCube name: cPlWesker::setHead
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cPlWesker::setHead_0(cPlWesker *this, int a2)
+void cPlWesker::setHead_0(cPlWesker *this, int a2)
 {
-  cModelInfo *v3; // eax
+  cModelInfo *modelInfo;
 
   if ( !a2 && this->Body_7E4->m_pFace_10 )
   {
@@ -481,12 +489,12 @@ void __thiscall cPlWesker::setHead_0(cPlWesker *this, int a2)
     this->Body_7E4->m_pFace_10 = 0;
     cModel::deleteModelInfo(this, this->Body_7E4->m_pHead_24);
     this->Body_7E4->m_pHead_24 = 0;
-    v3 = cModInfoMgr::create(
+    modelInfo = cModInfoMgr::create(
            &ModInfoMgr,
            (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0xB]),
            (uint32_t)pG->pOption_50 + pG->pOption_50[7]);
-    if ( v3 )
-      cModel::addModel(this, v3);
+    if ( modelInfo )
+      cModel::addModel(this, modelInfo);
   }
 }
 
@@ -495,10 +503,11 @@ void __thiscall cPlWesker::setHead_0(cPlWesker *this, int a2)
 // FO: 0x004FCB00 | RVA: 0x004FD700 | VA: 0x008FD700 | address: VERIFIED
 // 1.1.0 FO: 0x004FDD70 | RVA: 0x004FE970 | VA: 0x008FE970 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cPlWesker::setHead(cPlWesker *this, int a2, _DWORD *a3)
+void cPlWesker::setHead(cPlWesker *this, int binPtr, uint32_t *tplPtr)
 {
-  cModelInfo *v4; // eax
+  cModelInfo *modelInfo;
 
   if ( this->Body_7E4->m_pFace_10 )
   {
@@ -508,9 +517,9 @@ void __thiscall cPlWesker::setHead(cPlWesker *this, int a2, _DWORD *a3)
     this->Body_7E4->m_pHead_24 = 0;
     cModel::deleteModelInfo(this, this->Body_7E4->m_pHair_28);
     this->Body_7E4->m_pHair_28 = 0;
-    v4 = cModInfoMgr::create(&ModInfoMgr, (cModelData *)a2, (uint32_t)a3);
-    if ( v4 )
-      cModel::addModel(this, v4);
+    modelInfo = cModInfoMgr::create(&ModInfoMgr, (cModelData *)binPtr, (uint32_t)tplPtr);
+    if ( modelInfo )
+      cModel::addModel(this, modelInfo);
   }
 }
 
@@ -519,15 +528,16 @@ void __thiscall cPlWesker::setHead(cPlWesker *this, int a2, _DWORD *a3)
 // FO: 0x004FCBB0 | RVA: 0x004FD7B0 | VA: 0x008FD7B0 | address: VERIFIED
 // 1.1.0 FO: 0x004FDE20 | RVA: 0x004FEA20 | VA: 0x008FEA20 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cPlWesker::initCloth(cPlWesker *this)
+void cPlWesker::initCloth(cPlWesker *this)
 {
-  CLOTH_INFO *v2; // eax
+  CLOTH_INFO *clothInfo;
 
-  v2 = (CLOTH_INFO *)mem_alloc(0x60u, 0, 0, 1, 0xDu);
-  g_weskerJacket = v2;
-  if ( v2 )
-    PlClothSetWesker(v2, this);
+  clothInfo = (CLOTH_INFO *)mem_alloc(0x60u, 0, 0, 1, 0xDu);
+  g_weskerJacket = clothInfo;
+  if ( clothInfo )
+    PlClothSetWesker(clothInfo, this);
 }
 
 //======================================================================
@@ -535,8 +545,9 @@ void __thiscall cPlWesker::initCloth(cPlWesker *this)
 // FO: 0x004FCBF0 | RVA: 0x004FD7F0 | VA: 0x008FD7F0 | address: VERIFIED
 // 1.1.0 FO: 0x004FDE60 | RVA: 0x004FEA60 | VA: 0x008FEA60 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cPlWesker::moveCloth(cPlWesker *this)
+void cPlWesker::moveCloth(cPlWesker *this)
 {
   if ( g_weskerJacket )
   {
@@ -550,8 +561,9 @@ void __thiscall cPlWesker::moveCloth(cPlWesker *this)
 // FO: 0x004FCC40 | RVA: 0x004FD840 | VA: 0x008FD840 | address: VERIFIED
 // 1.1.0 FO: 0x004FDEB0 | RVA: 0x004FEAB0 | VA: 0x008FEAB0 | code: same
 // called by: Pl0dInit, newPlWesker_4FD930
+// call: __thiscall
 //======================================================================
-cPlWesker *__thiscall cPlWesker::cPlWesker(cPlWesker *this)
+cPlWesker *cPlWesker::cPlWesker(cPlWesker *this)
 {
   cPlayer::cPlayer(this);
   this->__vftable = (cPlayer_vtbl *)&cPlWesker::`vftable';
@@ -567,7 +579,6 @@ cPlWesker *__thiscall cPlWesker::cPlWesker(cPlWesker *this)
   this->pFsdTbl_308 = &pl_fs_tbl;
   return this;
 }
-// 7304CC: using guessed type void *cPlWesker::`vftable';
 
 //======================================================================
 // cPlWesker::cPlWesker_dtor_0
@@ -575,10 +586,11 @@ cPlWesker *__thiscall cPlWesker::cPlWesker(cPlWesker *this)
 // 1.1.0 FO: 0x004FDF60 | RVA: 0x004FEB60 | VA: 0x008FEB60 | code: same
 // GameCube name: cPlWesker::~cPlWesker
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cPlWesker::cPlWesker_dtor_0(cUnit_vtbl **this)
+void cPlWesker::cPlWesker_dtor_0(cUnit_vtbl **this)
 {
-  *(this + 1) = (cUnit_vtbl *)((unsigned int)*(this + 1) & 0xFFFFF9FE);
+  *(this + 1) = (cUnit_vtbl *)((uint32_t)*(this + 1) & 0xFFFFF9FE);
   *this = &cUnit::`vftable';
 }
 
@@ -588,8 +600,9 @@ void __thiscall cPlWesker::cPlWesker_dtor_0(cUnit_vtbl **this)
 // 1.1.0 FO: 0x004FDF80 | RVA: 0x004FEB80 | VA: 0x008FEB80 | code: same
 // GameCube name: cPlWesker::~cPlWesker
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cPlWesker *__thiscall cPlWesker::cPlWesker_dtor(cPlWesker *this, int a2)
+cPlWesker *cPlWesker::cPlWesker_dtor(cPlWesker *this, int a2)
 {
   this->be_flag_4 &= 0xFFFFF9FE;
   this->__vftable = (cPlayer_vtbl *)&cUnit::`vftable';
@@ -602,11 +615,12 @@ cPlWesker *__thiscall cPlWesker::cPlWesker_dtor(cPlWesker *this, int a2)
 // 1.1.0 FO: 0x004FDFA0 | RVA: 0x004FEBA0 | VA: 0x008FEBA0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-cPlWesker *__stdcall newPlWesker_4FD930(cPlWesker *a1)
+cPlWesker *newPlWesker_4FD930(cPlWesker *plWesker)
 {
-  if ( a1 )
-    return cPlWesker::cPlWesker(a1);
+  if ( plWesker )
+    return cPlWesker::cPlWesker(plWesker);
   else
     return 0;
 }
@@ -617,12 +631,12 @@ cPlWesker *__stdcall newPlWesker_4FD930(cPlWesker *a1)
 // 1.1.0 FO: 0x004FDFC0 | RVA: 0x004FEBC0 | VA: 0x008FEBC0 | code: same
 // address taken by: prologPl_wesker
 //======================================================================
-cPlWesker *__cdecl Pl0dInit(cPlWesker *a1)
+cPlWesker *Pl0dInit(cPlWesker *plWesker)
 {
-  cPlWesker *result; // eax
+  cPlWesker *result;
 
-  if ( a1 )
-    return cPlWesker::cPlWesker(a1);
+  if ( plWesker )
+    return cPlWesker::cPlWesker(plWesker);
   return result;
 }
 

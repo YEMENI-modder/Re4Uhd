@@ -18,8 +18,9 @@ float flt_858028; // weak | EXE VA 0x00C547A8 (1.1.0: 0x00C58028) VERIFIED
 // FO: 0x001FB130 | RVA: 0x001FBD30 | VA: 0x005FBD30 | address: VERIFIED
 // 1.1.0 FO: 0x001FB260 | RVA: 0x001FBE60 | VA: 0x005FBE60 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEsp45 *__thiscall cEsp45::cEsp45(cEsp45 *this)
+cEsp45 *cEsp45::cEsp45(cEsp45 *this)
 {
   cEsp::cEsp(this);
   this->__vftable = &cEsp45::`vftable';
@@ -33,14 +34,15 @@ cEsp45 *__thiscall cEsp45::cEsp45(cEsp45 *this)
 // 1.1.0 FO: 0x001FB290 | RVA: 0x001FBE90 | VA: 0x005FBE90 | code: same
 // GameCube name: GetDistAlpha
 // called by: Esp45_Trans
+// call: float __usercall GetDistAlpha_1@<st0>(cEsp45 *pEsp@<esi>)
 //======================================================================
-float __usercall GetDistAlpha_1@<st0>(cEsp45 *pEsp@<esi>)
+float GetDistAlpha_1(cEsp45 *pEsp)
 {
-  double v1; // st7
-  float v4; // [esp+0h] [ebp-14h]
-  float v5; // [esp+0h] [ebp-14h]
-  float v6; // [esp+0h] [ebp-14h]
-  Vec v; // [esp+4h] [ebp-10h] BYREF
+  double v1;
+  float pSVECMagRet;
+  float v5;
+  float v6;
+  Vec v;
 
   if ( 0.0 == pEsp->m_Free.del_dist )
   {
@@ -51,8 +53,8 @@ float __usercall GetDistAlpha_1@<st0>(cEsp45 *pEsp@<esi>)
     v.x = pEsp->m_Free.wld_pos.x - pG->Camera_74.CamPoint_A4.Campos_0.x;
     v.y = pEsp->m_Free.wld_pos.y - pG->Camera_74.CamPoint_A4.Campos_0.y;
     v.z = pEsp->m_Free.wld_pos.z - pG->Camera_74.CamPoint_A4.Campos_0.z;
-    v4 = PSVECMag(&v);
-    v5 = v4 / pEsp->m_Free.del_dist;
+    pSVECMagRet = PSVECMag(&v);
+    v5 = pSVECMagRet / pEsp->m_Free.del_dist;
     v1 = 1.0;
     if ( v5 > 1.0 || (v1 = 0.0, v5 < 0.0) )
     {
@@ -72,64 +74,64 @@ float __usercall GetDistAlpha_1@<st0>(cEsp45 *pEsp@<esi>)
 // 1.1.0 FO: 0x001FB3B0 | RVA: 0x001FBFB0 | VA: 0x005FBFB0 | code: same
 // address taken by: cEsp45::move
 //======================================================================
-void __cdecl Esp45_HideCheck(cEsp45 *pEsp)
+void Esp45_HideCheck(cEsp45 *pEsp)
 {
-  bool v2; // zf
-  double v3; // st7
-  double v4; // st5
-  double v5; // st7
-  double v6; // st7
-  double v7; // st7
-  float v8; // ecx
-  double v9; // st7
-  double v10; // st6
-  double v11; // st5
-  double v12; // st4
-  double v13; // st7
-  uint16_t delay_cnt; // ax
-  double hide_r; // st7
-  float v16; // [esp+4h] [ebp-34h]
-  float v17; // [esp+8h] [ebp-30h]
-  u16 x; // [esp+18h] [ebp-20h]
-  u16 y; // [esp+1Ch] [ebp-1Ch]
-  float v20; // [esp+20h] [ebp-18h]
-  float v21; // [esp+24h] [ebp-14h]
-  u32 z; // [esp+28h] [ebp-10h] BYREF
-  float v23; // [esp+2Ch] [ebp-Ch]
-  int v24; // [esp+30h] [ebp-8h]
-  float v25; // [esp+34h] [ebp-4h]
-  float pEspc; // [esp+40h] [ebp+8h]
-  float pEspd; // [esp+40h] [ebp+8h]
-  float pEspe; // [esp+40h] [ebp+8h]
-  float pEspf; // [esp+40h] [ebp+8h]
-  float pEspg; // [esp+40h] [ebp+8h]
-  float pEspa; // [esp+40h] [ebp+8h]
-  float pEsph; // [esp+40h] [ebp+8h]
-  float pEspb; // [esp+40h] [ebp+8h]
+  bool flag;
+  double pEspc2;
+  double v4;
+  double pEspd2;
+  double v6;
+  double v7;
+  float v8;
+  double v9;
+  double v10;
+  double v11;
+  double v12;
+  double v13;
+  uint16_t delay_cnt;
+  double hide_r;
+  float v16;
+  float v17;
+  u16 x;
+  u16 y;
+  float v20;
+  float v21;
+  u32 z;
+  float v23;
+  int v24;
+  float v25;
+  float pEspc;
+  float pEspd;
+  float pEspe;
+  float pEspf;
+  float pEspg;
+  float pEspa;
+  float pEsph;
+  float pEspb;
 
-  v2 = (pEsp->m_Free.flg & 2) == 0;
+  flag = (pEsp->m_Free.flg & 2) == 0;
   z = 0;
-  if ( !v2 )
+  if ( !flag )
   {
     v23 = pEsp->m_Free.pos_old_z + 150.0;
     pEspc = 1.0 / (ZFAR - ZNEAR);
-    v3 = pEspc;
+    pEspc2 = pEspc;
     pEspd = -(ZFAR * ZNEAR * pEspc);
-    v4 = v3 * -ZNEAR;
-    v5 = pEspd;
+    v4 = pEspc2 * -ZNEAR;
+    pEspd2 = pEspd;
     pEspe = v4;
-    pEspf = pEspe * v23 + v5;
-    v2 = (pG->Flags_SYSTEM_0_54 & SYS_SCISSOR_ON) == 0;
+    pEspf = pEspe * v23 + pEspd2;
+    flag = (pG->Flags_SYSTEM_0_54 & SYS_SCISSOR_ON) == 0;
     v24 = HIWORD(pEspf) | 0xC00;
     v21 = pEspf * Zscale_783 * (1.0 / -v23) + Zoffset_784;
-    if ( v2 )
+    if ( flag )
     {
       v6 = 0.0;
     }
     else
     {
       pEspg = g_rateHeight * 448.0;
-      v6 = 448.0 * (pEspg - (double)(unsigned int)dwBackBufferHeight) / (pEspg + pEspg);
+      v6 = 448.0 * (pEspg - (double)(uint32_t)dwBackBufferHeight) / (pEspg + pEspg);
     }
     v25 = v6;
     GXPixModeSync_nullsub();
@@ -163,7 +165,7 @@ void __cdecl Esp45_HideCheck(cEsp45 *pEsp)
         GXPeekZ_busted(x, y, &z);
         v13 = *(float *)&v24;
         if ( !dword_858024 )
-          z = (__int64)(v21 * 16777215.0) + x + y;
+          z = (int64_t)(v21 * 16777215.0) + x + y;
         v8 = v23;
       }
       LODWORD(v8) += 4;
@@ -192,22 +194,18 @@ void __cdecl Esp45_HideCheck(cEsp45 *pEsp)
     pEsp->cEsp_field_10C = hide_r;
   }
 }
-// 802D78: using guessed type float Zoffset_784;
-// 802D7C: using guessed type float Zscale_783;
-// 858024: using guessed type int dword_858024;
-// CBDD3C: using guessed type float g_rateHeight;
-// CEDA98: using guessed type int dwBackBufferHeight;
 
 //======================================================================
 // cEsp45::SetFreeWork
 // FO: 0x001FB680 | RVA: 0x001FC280 | VA: 0x005FC280 | address: VERIFIED
 // 1.1.0 FO: 0x001FB7B0 | RVA: 0x001FC3B0 | VA: 0x005FC3B0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-BOOL __thiscall cEsp45::SetFreeWork(cEsp45 *this, cEspSeqTbl *pSeq, uint32_t *pRand_seed)
+BOOL cEsp45::SetFreeWork(cEsp45 *this, cEspSeqTbl *pSeq, uint32_t *pRand_seed)
 {
-  BOOL result; // eax
-  double x; // st7
+  BOOL result;
+  double x;
 
   this->m_Free.pri = pSeq->Work8[0];
   this->m_Free.type = pSeq->Blend_type_C2;
@@ -230,19 +228,19 @@ BOOL __thiscall cEsp45::SetFreeWork(cEsp45 *this, cEspSeqTbl *pSeq, uint32_t *pR
 // 1.1.0 FO: 0x001FB870 | RVA: 0x001FC470 | VA: 0x005FC470 | code: same
 // address taken by: EffSetId
 //======================================================================
-cEsp *__cdecl Esp45_Create()
+cEsp *Esp45_Create()
 {
-  cEsp *v0; // eax
-  cEsp *v1; // esi
+  cEsp *esp;
+  cEsp *esp2;
 
-  v0 = cEsp::operator_new();
-  v1 = v0;
-  if ( !v0 )
+  esp = cEsp::operator_new();
+  esp2 = esp;
+  if ( !esp )
     return 0;
-  cEsp::cEsp(v0);
-  v1->__vftable = &cEsp45::`vftable';
-  *(float *)&v1[1].m_pParts_2C = 1.0;
-  return v1;
+  cEsp::cEsp(esp);
+  esp2->__vftable = &cEsp45::`vftable';
+  *(float *)&esp2[1].m_pParts_2C = 1.0;
+  return esp2;
 }
 
 //======================================================================
@@ -251,8 +249,9 @@ cEsp *__cdecl Esp45_Create()
 // 1.1.0 FO: 0x001FB8B0 | RVA: 0x001FC4B0 | VA: 0x005FC4B0 | code: same
 // GameCube name: cEsp45::~cEsp45
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEsp45 *__thiscall cEsp45::cEsp45_dtor(cEsp45 *this, char a2)
+cEsp45 *cEsp45::cEsp45_dtor(cEsp45 *this, char a2)
 {
   cEsp::cEsp_dtor_0(this);
   if ( (a2 & 1) != 0 )
@@ -265,11 +264,12 @@ cEsp45 *__thiscall cEsp45::cEsp45_dtor(cEsp45 *this, char a2)
 // FO: 0x001FB7B0 | RVA: 0x001FC3B0 | VA: 0x005FC3B0 | address: VERIFIED
 // 1.1.0 FO: 0x001FB8E0 | RVA: 0x001FC4E0 | VA: 0x005FC4E0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEsp45::move(cEsp45 *this)
+void cEsp45::move(cEsp45 *this)
 {
-  ESP45_WK *p_m_Free; // edi
-  Vec dst; // [esp+10h] [ebp-10h] BYREF
+  ESP45_WK *p_m_Free;
+  Vec dst;
 
   this->m_Size_mul_7C = 9.9999998e21;
   p_m_Free = &this->m_Free;
@@ -292,30 +292,30 @@ void __thiscall cEsp45::move(cEsp45 *this)
 // 1.1.0 FO: 0x001FB9A0 | RVA: 0x001FC5A0 | VA: 0x005FC5A0 | code: same
 // address taken by: EffSetId
 //======================================================================
-void __cdecl Esp45_Trans(cEsp45 *pEsp)
+void Esp45_Trans(cEsp45 *pEsp)
 {
-  uint8_t m_Parts_no_30; // al
-  ESP45_WK *p_m_Free; // edi
-  cModel *m_pMod_24; // ecx
-  uint8_t nParts_102; // dl
-  cParts *PartsPtr; // eax
-  uint8_t rate; // bl
-  double DistAlpha_1; // st7
-  float cy; // [esp+8h] [ebp-40h]
-  float v9; // [esp+1Ch] [ebp-2Ch]
-  float v10; // [esp+20h] [ebp-28h]
-  float v11; // [esp+28h] [ebp-20h]
-  float v12; // [esp+28h] [ebp-20h]
-  Vec dst; // [esp+2Ch] [ebp-1Ch] BYREF
-  Vec v14; // [esp+38h] [ebp-10h] BYREF
+  uint8_t Parts_no;
+  ESP45_WK *p_m_Free;
+  cModel *pMod;
+  uint8_t nParts;
+  cParts *PartsPtr;
+  uint8_t rate;
+  double DistAlpha_1;
+  float cy;
+  float cy2;
+  float cx;
+  float v11;
+  float cx2;
+  Vec dst;
+  Vec vec2;
 
-  m_Parts_no_30 = pEsp->m_Parts_no_30;
+  Parts_no = pEsp->m_Parts_no_30;
   p_m_Free = &pEsp->m_Free;
-  if ( m_Parts_no_30 <= 0xFDu && m_Parts_no_30 >= 0xF8u )
+  if ( Parts_no <= 0xFDu && Parts_no >= 0xF8u )
   {
     v11 = pEsp->m_Pos_34.y * 0.001953125 - 0.5;
     cy = v11;
-    v12 = 0.001953125 * pEsp->m_Pos_34.x - 0.5;
+    cx2 = 0.001953125 * pEsp->m_Pos_34.x - 0.5;
     Filter00SetAddSpread(
       pEsp->m_Free.pri,
       1,
@@ -324,7 +324,7 @@ void __cdecl Esp45_Trans(cEsp45 *pEsp)
       (int)pEsp->m_Col_b_94,
       pEsp->m_Free.rate,
       pEsp->m_Free.type,
-      v12,
+      cx2,
       cy,
       pEsp->m_Free.pow,
       1u);
@@ -337,11 +337,11 @@ void __cdecl Esp45_Trans(cEsp45 *pEsp)
     pEsp->m_Free.wld_pos.z = pEsp->m_Pos_34.z;
 LABEL_8:
     PSMTXMultVec(pG->Camera_74.v_mat_30, &p_m_Free->wld_pos, &dst);
-    PSMTX44MultVec(pG->Camera_74.ProjMat_64, &dst, &v14);
+    PSMTX44MultVec(pG->Camera_74.ProjMat_64, &dst, &vec2);
     rate = pEsp->m_Free.rate;
-    v14.z = 0.0;
-    v10 = v14.x * 0.5;
-    v9 = v14.y * -0.5;
+    vec2.z = 0.0;
+    cx = vec2.x * 0.5;
+    cy2 = vec2.y * -0.5;
     DistAlpha_1 = GetDistAlpha_1(pEsp);
     Filter00SetAddSpread(
       pEsp->m_Free.pri,
@@ -351,29 +351,29 @@ LABEL_8:
       (int)pEsp->m_Col_b_94,
       (int)(DistAlpha_1 * (double)rate),
       pEsp->m_Free.type,
-      v10,
-      v9,
+      cx,
+      cy2,
       pEsp->m_Free.pow,
       1u);
-    PSMTX44MultVec(pG->Camera_74.ProjMat_64, &dst, &v14);
-    v14.x = (v14.x * 0.5 + 0.5) * Screen.width;
-    v14.y = (0.5 - v14.y * 0.5) * Screen.height;
+    PSMTX44MultVec(pG->Camera_74.ProjMat_64, &dst, &vec2);
+    vec2.x = (vec2.x * 0.5 + 0.5) * Screen.width;
+    vec2.y = (0.5 - vec2.y * 0.5) * Screen.height;
     pEsp->m_Free.pos_old_x = pEsp->m_Free.pos_x;
     pEsp->m_Free.pos_old_y = pEsp->m_Free.pos_y;
     pEsp->m_Free.pos_old_z = pEsp->m_Free.pos_z;
-    pEsp->m_Free.pos_x = v14.x;
-    pEsp->m_Free.pos_y = v14.y;
+    pEsp->m_Free.pos_x = vec2.x;
+    pEsp->m_Free.pos_y = vec2.y;
     return;
   }
-  m_pMod_24 = pEsp->m_pMod_24;
-  nParts_102 = m_pMod_24->nParts_102;
-  if ( m_Parts_no_30 < nParts_102 )
+  pMod = pEsp->m_pMod_24;
+  nParts = pMod->nParts_102;
+  if ( Parts_no < nParts )
   {
-    PartsPtr = cModel::getPartsPtr(m_pMod_24, m_Parts_no_30);
+    PartsPtr = cModel::getPartsPtr(pMod, Parts_no);
     PSMTXMultVec(PartsPtr->mat_C, &pEsp->m_Pos_34, &p_m_Free->wld_pos);
     goto LABEL_8;
   }
-  cLog::err_nullsubver(0, 0, "ESP45 :PARTS_NO[%d] is invalid(MAX:%d).", m_Parts_no_30, nParts_102);
+  cLog::err_nullsubver(0, 0, "ESP45 :PARTS_NO[%d] is invalid(MAX:%d).", Parts_no, nParts);
   PushEsp(pEsp);
 }
 
@@ -382,8 +382,9 @@ LABEL_8:
 // FO: 0x001FBC40 | RVA: 0x001FC840 | VA: 0x005FC840 | address: VERIFIED
 // 1.1.0 FO: 0x001FBD70 | RVA: 0x001FC970 | VA: 0x005FC970 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-ESP45_WK *__thiscall cEsp45::GetpFreeWork(cEsp45 *this)
+ESP45_WK *cEsp45::GetpFreeWork(cEsp45 *this)
 {
   return &this->m_Free;
 }
@@ -399,6 +400,4 @@ void dynInit_flt_858028_plusPi_6FD330()
 {
   flt_858028 = flt_802D84 + 3.141592741012573;
 }
-// 802D84: using guessed type float flt_802D84;
-// 858028: using guessed type float flt_858028;
 

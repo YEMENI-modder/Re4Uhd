@@ -59,9 +59,9 @@ int dword_87BA98; // weak | EXE VA 0x00C78218 (1.1.0: 0x00C7BA98) VERIFIED
 // 1.1.0 FO: 0x003804C0 | RVA: 0x003810C0 | VA: 0x007810C0 | code: same
 // called by: SubScreenTask, weaponChangeTask
 //======================================================================
-int __cdecl weaponFilename(char *Buffer, int a2)
+int weaponFilename(char *Buffer, int a2)
 {
-  int result; // eax
+  int result;
 
   result = pG->curPlType_4FC8;
   switch ( pG->curPlType_4FC8 )
@@ -238,46 +238,46 @@ int __cdecl weaponFilename(char *Buffer, int a2)
 // 1.1.0 FO: 0x003809E0 | RVA: 0x003815E0 | VA: 0x007815E0 | code: same
 // called by: SsTermMain::init
 //======================================================================
-BOOL __cdecl tel00ModelInit(cModel *a1, int a2)
+BOOL tel00ModelInit(cModel *model, int a2)
 {
-  cModelInfo *v2; // eax
-  cModelInfo *v3; // eax
-  cModelInfo *v4; // eax
-  cModelInfo *v5; // eax
-  Vec a4; // [esp+8h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+14h] [ebp-10h] BYREF
+  cModelInfo *modelInfo;
+  cModelInfo *modelInfo2;
+  cModelInfo *modelInfo3;
+  cModelInfo *modelInfo4;
+  Vec vec2;
+  Vec vec3;
 
   cModel::modelInit(
-    a1,
+    model,
     (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[4]),
     (uint32_t)pG->pOption_50 + pG->pOption_50[5]);
-  v2 = cModInfoMgr::create(
+  modelInfo = cModInfoMgr::create(
          &sscrnModInfoMgr,
          (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0xA]),
          (uint32_t)pG->pOption_50 + pG->pOption_50[5]);
-  cModel::addModel(a1, v2);
-  v3 = cModInfoMgr::create(
+  cModel::addModel(model, modelInfo);
+  modelInfo2 = cModInfoMgr::create(
          &sscrnModInfoMgr,
-         (cModelData *)&SubScreenWk.pTermDat_1E8[*((_DWORD *)SubScreenWk.pTermDat_1E8 + 0xA)],
-         (uint32_t)&SubScreenWk.pTermDat_1E8[*((_DWORD *)SubScreenWk.pTermDat_1E8 + 0xB)]);
-  cModel::addModel(a1, v3);
-  v4 = cModInfoMgr::create(
+         (cModelData *)&SubScreenWk.pTermDat_1E8[*((uint32_t *)SubScreenWk.pTermDat_1E8 + 0xA)],
+         (uint32_t)&SubScreenWk.pTermDat_1E8[*((uint32_t *)SubScreenWk.pTermDat_1E8 + 0xB)]);
+  cModel::addModel(model, modelInfo2);
+  modelInfo3 = cModInfoMgr::create(
          &sscrnModInfoMgr,
-         (cModelData *)&SubScreenWk.pTermDat_1E8[*((_DWORD *)SubScreenWk.pTermDat_1E8 + 0xC)],
-         a2 + *(_DWORD *)(a2 + 0x40));
-  cModel::addModel(a1, v4);
-  v5 = cModInfoMgr::create(
+         (cModelData *)&SubScreenWk.pTermDat_1E8[*((uint32_t *)SubScreenWk.pTermDat_1E8 + 0xC)],
+         a2 + *(uint32_t *)(a2 + 0x40));
+  cModel::addModel(model, modelInfo3);
+  modelInfo4 = cModInfoMgr::create(
          &sscrnModInfoMgr,
          (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[9]),
          (uint32_t)pG->pOption_50 + pG->pOption_50[7]);
-  cModel::addModel(a1, v5);
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 1000.0;
-  a5.y = 1000.0;
-  a5.z = 0.0;
-  return cLightInfo::init2(&a1->LightInfo_164, 0, 1, &a4, &a5, 1u);
+  cModel::addModel(model, modelInfo4);
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 1000.0;
+  vec3.y = 1000.0;
+  vec3.z = 0.0;
+  return cLightInfo::init2(&model->LightInfo_164, 0, 1, &vec2, &vec3, 1u);
 }
 
 //======================================================================
@@ -286,37 +286,37 @@ BOOL __cdecl tel00ModelInit(cModel *a1, int a2)
 // 1.1.0 FO: 0x00380B40 | RVA: 0x00381740 | VA: 0x00781740 | code: same
 // called by: SsTermMain::init
 //======================================================================
-BOOL __cdecl hunniganModelInit(cModel *a1, _DWORD *a2, int a3)
+BOOL hunniganModelInit(cModel *model, uint32_t *a2, int a3)
 {
-  cModelInfo *v4; // eax
-  cModelInfo *v5; // eax
-  cModelInfo *v6; // eax
-  cModelInfo *v7; // eax
-  cModelInfo *v8; // eax
-  Vec a4; // [esp+8h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+14h] [ebp-10h] BYREF
+  cModelInfo *modelInfo;
+  cModelInfo *modelInfo2;
+  cModelInfo *modelInfo3;
+  cModelInfo *modelInfo4;
+  cModelInfo *modelInfo5;
+  Vec vec2;
+  Vec vec3;
 
-  cModel::modelInit(a1, (cModelData *)((char *)a2 + a2[6]), (uint32_t)a2 + a2[5]);
-  v4 = cModInfoMgr::create(&sscrnModInfoMgr, (cModelData *)((char *)a2 + a2[7]), (uint32_t)a2 + a2[5]);
-  cModel::addModel(a1, v4);
-  v5 = cModInfoMgr::create(&sscrnModInfoMgr, (cModelData *)((char *)a2 + a2[8]), (uint32_t)a2 + a2[5]);
-  cModel::addModel(a1, v5);
-  v6 = cModInfoMgr::create(&sscrnModInfoMgr, (cModelData *)((char *)a2 + a2[9]), (uint32_t)a2 + a2[5]);
-  cModel::addModel(a1, v6);
-  v7 = cModInfoMgr::create(&sscrnModInfoMgr, (cModelData *)((char *)a2 + a2[0xA]), (uint32_t)a2 + a2[5]);
-  cModel::addModel(a1, v7);
+  cModel::modelInit(model, (cModelData *)((char *)a2 + a2[6]), (uint32_t)a2 + a2[5]);
+  modelInfo = cModInfoMgr::create(&sscrnModInfoMgr, (cModelData *)((char *)a2 + a2[7]), (uint32_t)a2 + a2[5]);
+  cModel::addModel(model, modelInfo);
+  modelInfo2 = cModInfoMgr::create(&sscrnModInfoMgr, (cModelData *)((char *)a2 + a2[8]), (uint32_t)a2 + a2[5]);
+  cModel::addModel(model, modelInfo2);
+  modelInfo3 = cModInfoMgr::create(&sscrnModInfoMgr, (cModelData *)((char *)a2 + a2[9]), (uint32_t)a2 + a2[5]);
+  cModel::addModel(model, modelInfo3);
+  modelInfo4 = cModInfoMgr::create(&sscrnModInfoMgr, (cModelData *)((char *)a2 + a2[0xA]), (uint32_t)a2 + a2[5]);
+  cModel::addModel(model, modelInfo4);
   if ( !a3 || a3 == 2 )
   {
-    v8 = cModInfoMgr::create(&sscrnModInfoMgr, (cModelData *)((char *)a2 + a2[0xB]), (uint32_t)a2 + a2[5]);
-    cModel::addModel(a1, v8);
+    modelInfo5 = cModInfoMgr::create(&sscrnModInfoMgr, (cModelData *)((char *)a2 + a2[0xB]), (uint32_t)a2 + a2[5]);
+    cModel::addModel(model, modelInfo5);
   }
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 1000.0;
-  a5.y = 1000.0;
-  a5.z = 0.0;
-  return cLightInfo::init2(&a1->LightInfo_164, 0, 1, &a4, &a5, 1u);
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 1000.0;
+  vec3.y = 1000.0;
+  vec3.z = 0.0;
+  return cLightInfo::init2(&model->LightInfo_164, 0, 1, &vec2, &vec3, 1u);
 }
 
 //======================================================================
@@ -327,137 +327,137 @@ BOOL __cdecl hunniganModelInit(cModel *a1, _DWORD *a2, int a3)
 //======================================================================
 void ashleyModelInit()
 {
-  uint32_t *pOption_50; // ecx
-  uint32_t v1; // edx
-  cModel *v2; // esi
-  uint32_t *v3; // eax
-  uint32_t v4; // ecx
-  cModelInfo *v5; // eax
-  cModelInfo *v6; // eax
-  uint32_t *v7; // eax
-  uint32_t v8; // edx
-  uint32_t *v9; // ecx
-  uint32_t v10; // eax
-  cModelInfo *v11; // eax
-  cModelInfo *v12; // eax
-  cModelInfo *v13; // eax
-  cModelInfo *v14; // eax
-  cModelInfo *v15; // eax
-  uint32_t *v16; // eax
-  cModelInfo *v17; // eax
-  int v18; // eax
-  double v19; // st7
-  int v20; // ecx
-  int v21; // edx
-  int v22; // eax
-  int v23; // ecx
-  int v24; // edx
-  bool v25; // zf
-  uint8_t *cmmnPointer_1D8; // eax
-  int v27; // ecx
-  float start_seq_frame; // [esp+0h] [ebp-28h]
-  Vec a4; // [esp+Ch] [ebp-1Ch] BYREF
-  Vec a5; // [esp+18h] [ebp-10h] BYREF
+  uint32_t *pOption;
+  uint32_t v1;
+  cModel *pEm;
+  uint32_t *pOption2;
+  uint32_t v4;
+  cModelInfo *modelInfo;
+  cModelInfo *modelInfo2;
+  uint32_t *pOption3;
+  uint32_t v8;
+  uint32_t *v9;
+  uint32_t v10;
+  cModelInfo *modelInfo3;
+  cModelInfo *modelInfo4;
+  cModelInfo *modelInfo5;
+  cModelInfo *modelInfo6;
+  cModelInfo *modelInfo7;
+  uint32_t *pOption4;
+  cModelInfo *modelInfo8;
+  int v18;
+  double v19;
+  int v20;
+  int v21;
+  int v22;
+  int v23;
+  int v24;
+  bool flag;
+  uint8_t *cmmnPointer;
+  int v27;
+  float start_seq_frame;
+  Vec vec2;
+  Vec vec3;
 
-  pOption_50 = pG->pOption_50;
-  v1 = pOption_50[5];
-  v2 = g_pPl;
-  v3 = pOption_50;
-  v4 = pOption_50[4];
+  pOption = pG->pOption_50;
+  v1 = pOption[5];
+  pEm = g_pPl;
+  pOption2 = pOption;
+  v4 = pOption[4];
   if ( pG->plCostume_4FC9 == 2 )
   {
-    cModel::modelInit(g_pPl, (cModelData *)((char *)v3 + v4), (uint32_t)v3 + v1);
-    v5 = cModInfoMgr::create(
+    cModel::modelInit(g_pPl, (cModelData *)((char *)pOption2 + v4), (uint32_t)pOption2 + v1);
+    modelInfo = cModInfoMgr::create(
            &sscrnModInfoMgr,
            (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[8]),
            (uint32_t)pG->pOption_50 + pG->pOption_50[0xB]);
-    cModel::addModel(v2, v5);
-    v6 = cModInfoMgr::create(
+    cModel::addModel(pEm, modelInfo);
+    modelInfo2 = cModInfoMgr::create(
            &sscrnModInfoMgr,
            (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x12]),
            (uint32_t)pG->pOption_50 + pG->pOption_50[5]);
-    cModel::addModel(v2, v6);
-    v7 = pG->pOption_50;
-    v8 = v7[5];
-    v9 = v7;
-    v10 = v7[0x15];
+    cModel::addModel(pEm, modelInfo2);
+    pOption3 = pG->pOption_50;
+    v8 = pOption3[5];
+    v9 = pOption3;
+    v10 = pOption3[0x15];
   }
   else
   {
-    cModel::modelInit(g_pPl, (cModelData *)((char *)v3 + v4), (uint32_t)v3 + v1);
-    v11 = cModInfoMgr::create(
+    cModel::modelInit(g_pPl, (cModelData *)((char *)pOption2 + v4), (uint32_t)pOption2 + v1);
+    modelInfo3 = cModInfoMgr::create(
             &sscrnModInfoMgr,
             (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[7]),
             (uint32_t)pG->pOption_50 + pG->pOption_50[9]);
-    cModel::addModel(v2, v11);
-    v12 = cModInfoMgr::create(
+    cModel::addModel(pEm, modelInfo3);
+    modelInfo4 = cModInfoMgr::create(
             &sscrnModInfoMgr,
             (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[6]),
             (uint32_t)pG->pOption_50 + pG->pOption_50[0xB]);
-    cModel::addModel(v2, v12);
-    v13 = cModInfoMgr::create(
+    cModel::addModel(pEm, modelInfo4);
+    modelInfo5 = cModInfoMgr::create(
             &sscrnModInfoMgr,
             (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[8]),
             (uint32_t)pG->pOption_50 + pG->pOption_50[5]);
-    cModel::addModel(v2, v13);
-    v14 = cModInfoMgr::create(
+    cModel::addModel(pEm, modelInfo5);
+    modelInfo6 = cModInfoMgr::create(
             &sscrnModInfoMgr,
             (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0xA]),
             (uint32_t)pG->pOption_50 + pG->pOption_50[5]);
-    cModel::addModel(v2, v14);
-    v15 = cModInfoMgr::create(
+    cModel::addModel(pEm, modelInfo6);
+    modelInfo7 = cModInfoMgr::create(
             &sscrnModInfoMgr,
             (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x11]),
             (uint32_t)pG->pOption_50 + pG->pOption_50[5]);
-    cModel::addModel(v2, v15);
-    v16 = pG->pOption_50;
-    v8 = v16[5];
-    v9 = v16;
-    v10 = v16[0x14];
+    cModel::addModel(pEm, modelInfo7);
+    pOption4 = pG->pOption_50;
+    v8 = pOption4[5];
+    v9 = pOption4;
+    v10 = pOption4[0x14];
   }
-  v17 = cModInfoMgr::create(&sscrnModInfoMgr, (cModelData *)((char *)v9 + v10), (uint32_t)v9 + v8);
-  cModel::addModel(v2, v17);
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 1000.0;
-  a5.y = 1000.0;
-  a5.z = 0.0;
-  cLightInfo::init2(&v2->LightInfo_164, 0, 1, &a4, &a5, 1u);
+  modelInfo8 = cModInfoMgr::create(&sscrnModInfoMgr, (cModelData *)((char *)v9 + v10), (uint32_t)v9 + v8);
+  cModel::addModel(pEm, modelInfo8);
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 1000.0;
+  vec3.y = 1000.0;
+  vec3.z = 0.0;
+  cLightInfo::init2(&pEm->LightInfo_164, 0, 1, &vec2, &vec3, 1u);
   v18 = dword_81D054;
   v19 = flt_81D050;
   v20 = dword_81D058;
-  v2->scale_AC.z = flt_81D050;
+  pEm->scale_AC.z = flt_81D050;
   v21 = dword_81D05C;
-  v2->scale_AC.y = v19;
-  LODWORD(v2->pos_94.x) = v18;
-  v2->scale_AC.x = v19;
+  pEm->scale_AC.y = v19;
+  LODWORD(pEm->pos_94.x) = v18;
+  pEm->scale_AC.x = v19;
   v22 = dword_81D040;
-  LODWORD(v2->pos_94.y) = v20;
+  LODWORD(pEm->pos_94.y) = v20;
   v23 = dword_81D044;
-  LODWORD(v2->pos_94.z) = v21;
+  LODWORD(pEm->pos_94.z) = v21;
   v24 = dword_81D048;
-  LODWORD(v2->ang_A0.x) = v22;
-  LODWORD(v2->ang_A0.y) = v23;
-  LODWORD(v2->ang_A0.z) = v24;
+  LODWORD(pEm->ang_A0.x) = v22;
+  LODWORD(pEm->ang_A0.y) = v23;
+  LODWORD(pEm->ang_A0.z) = v24;
   if ( pG->plCostume_4FC9 != 2 )
   {
-    cmmnPointer_1D8 = SubScreenWk.cmmnPointer_1D8;
-    v27 = *((_DWORD *)SubScreenWk.cmmnPointer_1D8 + 0x16);
+    cmmnPointer = SubScreenWk.cmmnPointer_1D8;
+    v27 = *((uint32_t *)SubScreenWk.cmmnPointer_1D8 + 0x16);
     start_seq_frame = 0.0;
     goto LABEL_9;
   }
-  v25 = (Rnd() & 7) == 0;
-  cmmnPointer_1D8 = SubScreenWk.cmmnPointer_1D8;
+  flag = (Rnd() & 7) == 0;
+  cmmnPointer = SubScreenWk.cmmnPointer_1D8;
   start_seq_frame = 0.0;
-  if ( v25 )
+  if ( flag )
   {
-    v27 = *((_DWORD *)SubScreenWk.cmmnPointer_1D8 + 0x18);
+    v27 = *((uint32_t *)SubScreenWk.cmmnPointer_1D8 + 0x18);
 LABEL_9:
     MotionSetCore(
-      v2,
-      &v2->Motion_1D8,
-      (uint16_t *)&cmmnPointer_1D8[v27],
+      pEm,
+      &pEm->Motion_1D8,
+      (uint16_t *)&cmmnPointer[v27],
       0,
       0,
       (MOTION_FLAGS_mb)4u,
@@ -466,9 +466,9 @@ LABEL_9:
     goto LABEL_10;
   }
   MotionSetCore(
-    v2,
-    &v2->Motion_1D8,
-    (uint16_t *)&SubScreenWk.cmmnPointer_1D8[*((_DWORD *)SubScreenWk.cmmnPointer_1D8 + 0x17)],
+    pEm,
+    &pEm->Motion_1D8,
+    (uint16_t *)&SubScreenWk.cmmnPointer_1D8[*((uint32_t *)SubScreenWk.cmmnPointer_1D8 + 0x17)],
     0,
     0,
     (MOTION_FLAGS_mb)4u,
@@ -477,14 +477,6 @@ LABEL_9:
 LABEL_10:
   g_pl_flag = 1;
 }
-// 81D040: using guessed type int dword_81D040;
-// 81D044: using guessed type int dword_81D044;
-// 81D048: using guessed type int dword_81D048;
-// 81D050: using guessed type float flt_81D050;
-// 81D054: using guessed type int dword_81D054;
-// 81D058: using guessed type int dword_81D058;
-// 81D05C: using guessed type int dword_81D05C;
-// 87BA70: using guessed type int g_pl_flag;
 
 //======================================================================
 // wep34Init
@@ -494,73 +486,73 @@ LABEL_10:
 //======================================================================
 void wep34Init()
 {
-  uint8_t plCostume_4FC9; // cl
-  uint32_t *pOption_50; // edx
-  cModel *v2; // esi
-  cModel *v3; // edi
-  uint32_t v4; // ebx
-  uint32_t v5; // ebx
-  int v6; // ecx
-  cModelInfo *v7; // eax
-  cModelInfo *v8; // eax
-  Vec a4; // [esp+14h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+20h] [ebp-10h] BYREF
+  uint8_t plCostume;
+  uint32_t *pOption;
+  cModel *model;
+  cModel *pEm;
+  uint32_t v4;
+  uint32_t tplPtr;
+  int v6;
+  cModelInfo *modelInfo;
+  cModelInfo *modelInfo2;
+  Vec vec2;
+  Vec vec3;
 
-  plCostume_4FC9 = pG->plCostume_4FC9;
-  pOption_50 = pG->pOption_50;
-  v2 = g_pWp;
-  v3 = g_pPl;
-  if ( plCostume_4FC9 == 3 )
-    v4 = pOption_50[0x10];
+  plCostume = pG->plCostume_4FC9;
+  pOption = pG->pOption_50;
+  model = g_pWp;
+  pEm = g_pPl;
+  if ( plCostume == 3 )
+    v4 = pOption[0x10];
   else
-    v4 = pOption_50[5];
-  v5 = (uint32_t)pOption_50 + v4;
-  if ( plCostume_4FC9 == 3 )
+    v4 = pOption[5];
+  tplPtr = (uint32_t)pOption + v4;
+  if ( plCostume == 3 )
   {
-    v6 = *((_DWORD *)SubScreenWk.pWepDat_20C + 6);
+    v6 = *((uint32_t *)SubScreenWk.pWepDat_20C + 6);
 LABEL_9:
-    v7 = cModInfoMgr::create(&sscrnModInfoMgr, (cModelData *)&SubScreenWk.pWepDat_20C[v6], v5);
+    modelInfo = cModInfoMgr::create(&sscrnModInfoMgr, (cModelData *)&SubScreenWk.pWepDat_20C[v6], tplPtr);
     goto LABEL_10;
   }
-  if ( plCostume_4FC9 != 1 )
+  if ( plCostume != 1 )
   {
-    v6 = *((_DWORD *)SubScreenWk.pWepDat_20C + 4);
+    v6 = *((uint32_t *)SubScreenWk.pWepDat_20C + 4);
     goto LABEL_9;
   }
-  v7 = cModInfoMgr::create(
+  modelInfo = cModInfoMgr::create(
          &sscrnModInfoMgr,
-         (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 5)],
-         v5);
+         (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 5)],
+         tplPtr);
 LABEL_10:
-  cModel::addModel(v3, v7);
-  v8 = cModInfoMgr::create(&sscrnModInfoMgr, (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x12]), v5);
-  cModel::addModel(v3, v8);
+  cModel::addModel(pEm, modelInfo);
+  modelInfo2 = cModInfoMgr::create(&sscrnModInfoMgr, (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x12]), tplPtr);
+  cModel::addModel(pEm, modelInfo2);
   cModel::modelInit(
-    v2,
+    model,
     (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x6A]),
     (uint32_t)pG->pOption_50 + pG->pOption_50[0x6B]);
-  v2->childParts_F4->pParent_6C = cModel::getPartsPtr(v3, 0xA);
-  v2->scale_AC.z = 0.0;
-  v2->scale_AC.y = 0.0;
-  v2->scale_AC.x = 0.0;
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 1000.0;
-  v2->be_flag_4 &= ~2u;
-  a5.y = 1000.0;
-  a5.z = 0.0;
-  cLightInfo::init2(&v2->LightInfo_164, 0, 1, &a4, &a5, 1u);
+  model->childParts_F4->pParent_6C = cModel::getPartsPtr(pEm, 0xA);
+  model->scale_AC.z = 0.0;
+  model->scale_AC.y = 0.0;
+  model->scale_AC.x = 0.0;
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 1000.0;
+  model->be_flag_4 &= ~2u;
+  vec3.y = 1000.0;
+  vec3.z = 0.0;
+  cLightInfo::init2(&model->LightInfo_164, 0, 1, &vec2, &vec3, 1u);
   MotionSetCore(
-    v3,
-    &v3->Motion_1D8,
-    (uint16_t *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 7)],
+    pEm,
+    &pEm->Motion_1D8,
+    (uint16_t *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 7)],
     0,
     0,
     (MOTION_FLAGS_mb)4u,
     0.0,
     0);
-  v2->be_flag_4 &= ~2u;
+  model->be_flag_4 &= ~2u;
 }
 
 //======================================================================
@@ -571,77 +563,77 @@ LABEL_10:
 //======================================================================
 void wep38Init()
 {
-  uint8_t plCostume_4FC9; // cl
-  uint32_t *pOption_50; // edx
-  cModel *v2; // ebx
-  cModel *v3; // esi
-  uint32_t v4; // edi
-  uint32_t v5; // edi
-  int v6; // ecx
-  cModelInfo *v7; // eax
-  uint32_t *v8; // edx
-  uint32_t v9; // ecx
-  cModelInfo *v10; // eax
-  Vec a4; // [esp+14h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+20h] [ebp-10h] BYREF
+  uint8_t plCostume;
+  uint32_t *pOption;
+  cModel *pEm;
+  cModel *model;
+  uint32_t v4;
+  uint32_t tplPtr;
+  int v6;
+  cModelInfo *modelInfo;
+  uint32_t *pOption2;
+  uint32_t v9;
+  cModelInfo *modelInfo2;
+  Vec vec2;
+  Vec vec3;
 
-  plCostume_4FC9 = pG->plCostume_4FC9;
-  pOption_50 = pG->pOption_50;
-  v2 = g_pPl;
-  v3 = g_pWp;
-  if ( plCostume_4FC9 == 3 )
-    v4 = pOption_50[0x10];
+  plCostume = pG->plCostume_4FC9;
+  pOption = pG->pOption_50;
+  pEm = g_pPl;
+  model = g_pWp;
+  if ( plCostume == 3 )
+    v4 = pOption[0x10];
   else
-    v4 = pOption_50[5];
-  v5 = (uint32_t)pOption_50 + v4;
-  if ( plCostume_4FC9 == 3 )
+    v4 = pOption[5];
+  tplPtr = (uint32_t)pOption + v4;
+  if ( plCostume == 3 )
   {
-    v6 = *((_DWORD *)SubScreenWk.pWepDat_20C + 8);
+    v6 = *((uint32_t *)SubScreenWk.pWepDat_20C + 8);
   }
   else
   {
-    if ( plCostume_4FC9 == 1 )
+    if ( plCostume == 1 )
     {
-      v7 = cModInfoMgr::create(
+      modelInfo = cModInfoMgr::create(
              &sscrnModInfoMgr,
-             (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 7)],
-             v5);
+             (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 7)],
+             tplPtr);
       goto LABEL_10;
     }
-    v6 = *((_DWORD *)SubScreenWk.pWepDat_20C + 6);
+    v6 = *((uint32_t *)SubScreenWk.pWepDat_20C + 6);
   }
-  v7 = cModInfoMgr::create(&sscrnModInfoMgr, (cModelData *)&SubScreenWk.pWepDat_20C[v6], v5);
+  modelInfo = cModInfoMgr::create(&sscrnModInfoMgr, (cModelData *)&SubScreenWk.pWepDat_20C[v6], tplPtr);
 LABEL_10:
-  cModel::addModel(v2, v7);
-  v8 = pG->pOption_50;
+  cModel::addModel(pEm, modelInfo);
+  pOption2 = pG->pOption_50;
   if ( pG->plCostume_4FC9 == 3 )
-    v9 = v8[0x15];
+    v9 = pOption2[0x15];
   else
-    v9 = v8[0x12];
-  v10 = cModInfoMgr::create(&sscrnModInfoMgr, (cModelData *)((char *)v8 + v9), v5);
-  cModel::addModel(v2, v10);
+    v9 = pOption2[0x12];
+  modelInfo2 = cModInfoMgr::create(&sscrnModInfoMgr, (cModelData *)((char *)pOption2 + v9), tplPtr);
+  cModel::addModel(pEm, modelInfo2);
   cModel::modelInit(
-    v3,
-    (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 5)],
-    (uint32_t)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 4)]);
-  v3->childParts_F4->pParent_6C = cModel::getPartsPtr(v2, 0xA);
-  v3->childParts_F4->pos_94.x = 22.0;
-  v3->childParts_F4->pos_94.y = 0.0;
-  v3->childParts_F4->pos_94.z = -5.0;
-  v3->scale_AC.z = 1.0;
-  v3->scale_AC.y = 1.0;
-  v3->scale_AC.x = 1.0;
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 1000.0;
-  a5.y = 1000.0;
-  a5.z = 0.0;
-  cLightInfo::init2(&v3->LightInfo_164, 0, 1, &a4, &a5, 1u);
+    model,
+    (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 5)],
+    (uint32_t)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 4)]);
+  model->childParts_F4->pParent_6C = cModel::getPartsPtr(pEm, 0xA);
+  model->childParts_F4->pos_94.x = 22.0;
+  model->childParts_F4->pos_94.y = 0.0;
+  model->childParts_F4->pos_94.z = -5.0;
+  model->scale_AC.z = 1.0;
+  model->scale_AC.y = 1.0;
+  model->scale_AC.x = 1.0;
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 1000.0;
+  vec3.y = 1000.0;
+  vec3.z = 0.0;
+  cLightInfo::init2(&model->LightInfo_164, 0, 1, &vec2, &vec3, 1u);
   MotionSetCore(
-    v2,
-    &v2->Motion_1D8,
-    (uint16_t *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 9)],
+    pEm,
+    &pEm->Motion_1D8,
+    (uint16_t *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 9)],
     0,
     0,
     (MOTION_FLAGS_mb)4u,
@@ -657,69 +649,69 @@ LABEL_10:
 //======================================================================
 void wep39Init()
 {
-  uint8_t plCostume_4FC9; // cl
-  uint32_t *pOption_50; // edx
-  cModel *v2; // esi
-  cModel *v3; // edi
-  uint32_t v4; // ebx
-  uint32_t v5; // ebx
-  int v6; // ecx
-  cModelInfo *v7; // eax
-  cModelInfo *v8; // eax
-  Vec a4; // [esp+14h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+20h] [ebp-10h] BYREF
+  uint8_t plCostume;
+  uint32_t *pOption;
+  cModel *model;
+  cModel *pEm;
+  uint32_t v4;
+  uint32_t tplPtr;
+  int v6;
+  cModelInfo *modelInfo;
+  cModelInfo *modelInfo2;
+  Vec vec2;
+  Vec vec3;
 
-  plCostume_4FC9 = pG->plCostume_4FC9;
-  pOption_50 = pG->pOption_50;
-  v2 = g_pWp;
-  v3 = g_pPl;
-  if ( plCostume_4FC9 == 3 )
-    v4 = pOption_50[0x10];
+  plCostume = pG->plCostume_4FC9;
+  pOption = pG->pOption_50;
+  model = g_pWp;
+  pEm = g_pPl;
+  if ( plCostume == 3 )
+    v4 = pOption[0x10];
   else
-    v4 = pOption_50[5];
-  v5 = (uint32_t)pOption_50 + v4;
-  if ( plCostume_4FC9 == 3 )
+    v4 = pOption[5];
+  tplPtr = (uint32_t)pOption + v4;
+  if ( plCostume == 3 )
   {
-    v6 = *((_DWORD *)SubScreenWk.pWepDat_20C + 8);
+    v6 = *((uint32_t *)SubScreenWk.pWepDat_20C + 8);
 LABEL_9:
-    v7 = cModInfoMgr::create(&sscrnModInfoMgr, (cModelData *)&SubScreenWk.pWepDat_20C[v6], v5);
+    modelInfo = cModInfoMgr::create(&sscrnModInfoMgr, (cModelData *)&SubScreenWk.pWepDat_20C[v6], tplPtr);
     goto LABEL_10;
   }
-  if ( plCostume_4FC9 != 1 )
+  if ( plCostume != 1 )
   {
-    v6 = *((_DWORD *)SubScreenWk.pWepDat_20C + 6);
+    v6 = *((uint32_t *)SubScreenWk.pWepDat_20C + 6);
     goto LABEL_9;
   }
-  v7 = cModInfoMgr::create(
+  modelInfo = cModInfoMgr::create(
          &sscrnModInfoMgr,
-         (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 7)],
-         v5);
+         (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 7)],
+         tplPtr);
 LABEL_10:
-  cModel::addModel(v3, v7);
-  v8 = cModInfoMgr::create(&sscrnModInfoMgr, (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x13]), v5);
-  cModel::addModel(v3, v8);
+  cModel::addModel(pEm, modelInfo);
+  modelInfo2 = cModInfoMgr::create(&sscrnModInfoMgr, (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x13]), tplPtr);
+  cModel::addModel(pEm, modelInfo2);
   cModel::modelInit(
-    v2,
-    (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 5)],
-    (uint32_t)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 4)]);
-  v2->childParts_F4->pParent_6C = cModel::getPartsPtr(v3, 0xA);
-  v2->childParts_F4->pos_94.x = 35.0;
-  v2->childParts_F4->pos_94.y = -25.0;
-  v2->childParts_F4->pos_94.z = 4.0;
-  v2->scale_AC.z = 1.0;
-  v2->scale_AC.y = 1.0;
-  v2->scale_AC.x = 1.0;
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 1000.0;
-  a5.y = 1000.0;
-  a5.z = 0.0;
-  cLightInfo::init2(&v2->LightInfo_164, 0, 1, &a4, &a5, 1u);
+    model,
+    (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 5)],
+    (uint32_t)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 4)]);
+  model->childParts_F4->pParent_6C = cModel::getPartsPtr(pEm, 0xA);
+  model->childParts_F4->pos_94.x = 35.0;
+  model->childParts_F4->pos_94.y = -25.0;
+  model->childParts_F4->pos_94.z = 4.0;
+  model->scale_AC.z = 1.0;
+  model->scale_AC.y = 1.0;
+  model->scale_AC.x = 1.0;
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 1000.0;
+  vec3.y = 1000.0;
+  vec3.z = 0.0;
+  cLightInfo::init2(&model->LightInfo_164, 0, 1, &vec2, &vec3, 1u);
   MotionSetCore(
-    v3,
-    &v3->Motion_1D8,
-    (uint16_t *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 9)],
+    pEm,
+    &pEm->Motion_1D8,
+    (uint16_t *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 9)],
     0,
     0,
     (MOTION_FLAGS_mb)4u,
@@ -733,79 +725,79 @@ LABEL_10:
 // 1.1.0 FO: 0x00381590 | RVA: 0x00382190 | VA: 0x00782190 | code: same
 // called by: adaModelInit
 //======================================================================
-void __cdecl wep40Init(__int16 a1)
+void wep40Init(int16_t a1)
 {
-  uint8_t plCostume_4FC9; // al
-  uint32_t *pOption_50; // edx
-  cModel *v3; // ebx
-  cModel *v4; // edi
-  uint32_t v5; // esi
-  uint32_t v6; // esi
-  uint8_t *pWepDat_20C; // eax
-  int v8; // ecx
-  bool v9; // zf
-  cModelInfo *v10; // eax
-  cModelInfo *v11; // eax
-  int v12; // edx
-  Vec a4; // [esp+14h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+20h] [ebp-10h] BYREF
+  uint8_t plCostume;
+  uint32_t *pOption;
+  cModel *model;
+  cModel *pEm;
+  uint32_t v5;
+  uint32_t tplPtr;
+  uint8_t *pWepDat;
+  int v8;
+  bool flag;
+  cModelInfo *modelInfo;
+  cModelInfo *modelInfo2;
+  int v12;
+  Vec vec2;
+  Vec vec3;
 
-  plCostume_4FC9 = pG->plCostume_4FC9;
-  pOption_50 = pG->pOption_50;
-  v3 = g_pWp;
-  v4 = g_pPl;
-  if ( plCostume_4FC9 == 3 )
-    v5 = pOption_50[0x10];
+  plCostume = pG->plCostume_4FC9;
+  pOption = pG->pOption_50;
+  model = g_pWp;
+  pEm = g_pPl;
+  if ( plCostume == 3 )
+    v5 = pOption[0x10];
   else
-    v5 = pOption_50[5];
-  v6 = (uint32_t)pOption_50 + v5;
-  if ( plCostume_4FC9 == 3 )
+    v5 = pOption[5];
+  tplPtr = (uint32_t)pOption + v5;
+  if ( plCostume == 3 )
   {
-    pWepDat_20C = SubScreenWk.pWepDat_20C;
-    v8 = *((_DWORD *)SubScreenWk.pWepDat_20C + 9);
+    pWepDat = SubScreenWk.pWepDat_20C;
+    v8 = *((uint32_t *)SubScreenWk.pWepDat_20C + 9);
   }
   else
   {
-    v9 = plCostume_4FC9 == 1;
-    pWepDat_20C = SubScreenWk.pWepDat_20C;
-    if ( v9 )
+    flag = plCostume == 1;
+    pWepDat = SubScreenWk.pWepDat_20C;
+    if ( flag )
     {
-      v10 = cModInfoMgr::create(
+      modelInfo = cModInfoMgr::create(
               &sscrnModInfoMgr,
-              (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 8)],
-              v6);
+              (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 8)],
+              tplPtr);
       goto LABEL_10;
     }
-    v8 = *((_DWORD *)SubScreenWk.pWepDat_20C + 7);
+    v8 = *((uint32_t *)SubScreenWk.pWepDat_20C + 7);
   }
-  v10 = cModInfoMgr::create(&sscrnModInfoMgr, (cModelData *)&pWepDat_20C[v8], v6);
+  modelInfo = cModInfoMgr::create(&sscrnModInfoMgr, (cModelData *)&pWepDat[v8], tplPtr);
 LABEL_10:
-  cModel::addModel(v4, v10);
-  v11 = cModInfoMgr::create(&sscrnModInfoMgr, (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x14]), v6);
-  cModel::addModel(v4, v11);
+  cModel::addModel(pEm, modelInfo);
+  modelInfo2 = cModInfoMgr::create(&sscrnModInfoMgr, (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x14]), tplPtr);
+  cModel::addModel(pEm, modelInfo2);
   if ( a1 )
-    v12 = *((_DWORD *)SubScreenWk.pWepDat_20C + 6);
+    v12 = *((uint32_t *)SubScreenWk.pWepDat_20C + 6);
   else
-    v12 = *((_DWORD *)SubScreenWk.pWepDat_20C + 5);
+    v12 = *((uint32_t *)SubScreenWk.pWepDat_20C + 5);
   cModel::modelInit(
-    v3,
+    model,
     (cModelData *)&SubScreenWk.pWepDat_20C[v12],
-    (uint32_t)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 4)]);
-  v3->childParts_F4->pParent_6C = cModel::getPartsPtr(v4, 0xA);
-  v3->scale_AC.z = 1.0;
-  v3->scale_AC.y = 1.0;
-  v3->scale_AC.x = 1.0;
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 1000.0;
-  a5.y = 1000.0;
-  a5.z = 0.0;
-  cLightInfo::init2(&v3->LightInfo_164, 0, 1, &a4, &a5, 1u);
+    (uint32_t)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 4)]);
+  model->childParts_F4->pParent_6C = cModel::getPartsPtr(pEm, 0xA);
+  model->scale_AC.z = 1.0;
+  model->scale_AC.y = 1.0;
+  model->scale_AC.x = 1.0;
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 1000.0;
+  vec3.y = 1000.0;
+  vec3.z = 0.0;
+  cLightInfo::init2(&model->LightInfo_164, 0, 1, &vec2, &vec3, 1u);
   MotionSetCore(
-    v4,
-    &v4->Motion_1D8,
-    (uint16_t *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 0xA)],
+    pEm,
+    &pEm->Motion_1D8,
+    (uint16_t *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 0xA)],
     0,
     0,
     (MOTION_FLAGS_mb)4u,
@@ -819,159 +811,159 @@ LABEL_10:
 // 1.1.0 FO: 0x00381740 | RVA: 0x00382340 | VA: 0x00782340 | code: same
 // called by: adaModelInit
 //======================================================================
-void __cdecl wep30Init(unsigned __int16 wep_no, uint8_t wep_type)
+void wep30Init(uint16_t wep_no, uint8_t wep_type)
 {
-  uint8_t plCostume_4FC9; // al
-  uint32_t *pOption_50; // edx
-  cModel *v4; // ebx
-  cModel *v5; // esi
-  uint32_t v6; // edi
-  uint32_t v7; // edi
-  uint8_t *pWepDat_20C; // eax
-  int v9; // ecx
-  bool v10; // zf
-  cModelInfo *v11; // eax
-  cModelInfo *v12; // eax
-  uint32_t *v13; // ecx
-  uint32_t v14; // eax
-  uint32_t *v15; // edx
-  uint32_t v16; // ecx
-  uint32_t *v17; // ecx
-  uint32_t *v18; // ecx
-  uint32_t *v19; // ecx
-  uint32_t *v20; // ecx
-  uint32_t *v21; // ecx
-  ITEM_ID v22; // ax
-  Vec a4; // [esp+14h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+20h] [ebp-10h] BYREF
+  uint8_t plCostume;
+  uint32_t *pOption;
+  cModel *pEm;
+  cModel *pEm2;
+  uint32_t v6;
+  uint32_t tplPtr;
+  uint8_t *pWepDat;
+  int v9;
+  bool flag;
+  cModelInfo *modelInfo;
+  cModelInfo *modelInfo2;
+  uint32_t *pOption2;
+  uint32_t v14;
+  uint32_t *v15;
+  uint32_t v16;
+  uint32_t *pOption3;
+  uint32_t *pOption4;
+  uint32_t *pOption5;
+  uint32_t *pOption6;
+  uint32_t *pOption7;
+  ITEM_ID weaponNo2WeaponIdRet;
+  Vec vec2;
+  Vec vec3;
 
-  plCostume_4FC9 = pG->plCostume_4FC9;
-  pOption_50 = pG->pOption_50;
-  v4 = g_pPl;
-  v5 = g_pWp;
-  if ( plCostume_4FC9 == 3 )
-    v6 = pOption_50[0x10];
+  plCostume = pG->plCostume_4FC9;
+  pOption = pG->pOption_50;
+  pEm = g_pPl;
+  pEm2 = g_pWp;
+  if ( plCostume == 3 )
+    v6 = pOption[0x10];
   else
-    v6 = pOption_50[5];
-  v7 = (uint32_t)pOption_50 + v6;
-  if ( plCostume_4FC9 == 3 )
+    v6 = pOption[5];
+  tplPtr = (uint32_t)pOption + v6;
+  if ( plCostume == 3 )
   {
-    pWepDat_20C = SubScreenWk.pWepDat_20C;
-    v9 = *((_DWORD *)SubScreenWk.pWepDat_20C + 6);
+    pWepDat = SubScreenWk.pWepDat_20C;
+    v9 = *((uint32_t *)SubScreenWk.pWepDat_20C + 6);
   }
   else
   {
-    v10 = plCostume_4FC9 == 1;
-    pWepDat_20C = SubScreenWk.pWepDat_20C;
-    if ( v10 )
+    flag = plCostume == 1;
+    pWepDat = SubScreenWk.pWepDat_20C;
+    if ( flag )
     {
-      v11 = cModInfoMgr::create(
+      modelInfo = cModInfoMgr::create(
               &sscrnModInfoMgr,
-              (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 5)],
-              v7);
+              (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 5)],
+              tplPtr);
       goto LABEL_10;
     }
-    v9 = *((_DWORD *)SubScreenWk.pWepDat_20C + 4);
+    v9 = *((uint32_t *)SubScreenWk.pWepDat_20C + 4);
   }
-  v11 = cModInfoMgr::create(&sscrnModInfoMgr, (cModelData *)&pWepDat_20C[v9], v7);
+  modelInfo = cModInfoMgr::create(&sscrnModInfoMgr, (cModelData *)&pWepDat[v9], tplPtr);
 LABEL_10:
-  cModel::addModel(v4, v11);
-  v12 = cModInfoMgr::create(&sscrnModInfoMgr, (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x12]), v7);
-  cModel::addModel(v4, v12);
+  cModel::addModel(pEm, modelInfo);
+  modelInfo2 = cModInfoMgr::create(&sscrnModInfoMgr, (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x12]), tplPtr);
+  cModel::addModel(pEm, modelInfo2);
   switch ( wep_no )
   {
-    case 0x16u:
-      v13 = pG->pOption_50;
-      v14 = v13[0x6A];
-      v15 = v13;
-      v16 = v13[0x6D];
+    case WEP_INCENDIARY_GRENADE:
+      pOption2 = pG->pOption_50;
+      v14 = pOption2[0x6A];
+      v15 = pOption2;
+      v16 = pOption2[0x6D];
       break;
-    case 0x17u:
-      v17 = pG->pOption_50;
-      v14 = v17[0x6A];
-      v15 = v17;
-      v16 = v17[0x6F];
+    case WEP_FLASH_GRENADE:
+      pOption3 = pG->pOption_50;
+      v14 = pOption3[0x6A];
+      v15 = pOption3;
+      v16 = pOption3[0x6F];
       break;
-    case 0x19u:
-      v18 = pG->pOption_50;
-      v14 = v18[0x7D];
-      v15 = v18;
-      v16 = v18[0x7E];
+    case WEP_CHICKEN_EGG:
+      pOption4 = pG->pOption_50;
+      v14 = pOption4[0x7D];
+      v15 = pOption4;
+      v16 = pOption4[0x7E];
       break;
-    case 0x1Fu:
-      v19 = pG->pOption_50;
-      v14 = v19[0x7D];
-      v15 = v19;
-      v16 = v19[0x7F];
+    case WEP_BROWN_CHICKEN_EGG:
+      pOption5 = pG->pOption_50;
+      v14 = pOption5[0x7D];
+      v15 = pOption5;
+      v16 = pOption5[0x7F];
       break;
-    case 0x20u:
-      v20 = pG->pOption_50;
-      v14 = v20[0x7D];
-      v15 = v20;
-      v16 = v20[0x80];
+    case WEP_GOLD_CHICKEN_EGG:
+      pOption6 = pG->pOption_50;
+      v14 = pOption6[0x7D];
+      v15 = pOption6;
+      v16 = pOption6[0x80];
       break;
     default:
-      v21 = pG->pOption_50;
-      v14 = v21[0x6A];
-      v15 = v21;
-      v16 = v21[0x6B];
+      pOption7 = pG->pOption_50;
+      v14 = pOption7[0x6A];
+      v15 = pOption7;
+      v16 = pOption7[0x6B];
       break;
   }
-  cModel::modelInit(v5, (cModelData *)((char *)v15 + v14), (uint32_t)v15 + v16);
-  v5->childParts_F4->pParent_6C = cModel::getPartsPtr(v4, 0xA);
-  v5->childParts_F4->pos_94.x = -70.0;
-  v5->childParts_F4->pos_94.y = -6.0;
-  v5->childParts_F4->pos_94.z = 0.0;
-  v5->childParts_F4->ang_A0.x = 1.5707964;
-  v5->childParts_F4->ang_A0.y = 0.0;
-  v5->childParts_F4->ang_A0.z = 0.0;
-  if ( wep_no == 0x19 || wep_no > 0x1Eu && wep_no <= 0x20u )
+  cModel::modelInit(pEm2, (cModelData *)((char *)v15 + v14), (uint32_t)v15 + v16);
+  pEm2->childParts_F4->pParent_6C = cModel::getPartsPtr(pEm, 0xA);
+  pEm2->childParts_F4->pos_94.x = -70.0;
+  pEm2->childParts_F4->pos_94.y = -6.0;
+  pEm2->childParts_F4->pos_94.z = 0.0;
+  pEm2->childParts_F4->ang_A0.x = 1.5707964;
+  pEm2->childParts_F4->ang_A0.y = 0.0;
+  pEm2->childParts_F4->ang_A0.z = 0.0;
+  if ( wep_no == WEP_CHICKEN_EGG || wep_no > 0x1Eu && wep_no <= WEP_GOLD_CHICKEN_EGG )
   {
-    v5->childParts_F4->scale_AC.z = 0.5;
-    v5->childParts_F4->scale_AC.y = 0.5;
-    v5->childParts_F4->scale_AC.x = 0.5;
+    pEm2->childParts_F4->scale_AC.z = 0.5;
+    pEm2->childParts_F4->scale_AC.y = 0.5;
+    pEm2->childParts_F4->scale_AC.x = 0.5;
   }
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 1000.0;
-  a5.y = 1000.0;
-  a5.z = 0.0;
-  cLightInfo::init2(&v5->LightInfo_164, 0, 1, &a4, &a5, 1u);
-  v22 = WeaponNo2WeaponId(wep_no, wep_type);
-  if ( cItemMgr::bulletNum_0(&ItemMgr, v22) )
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 1000.0;
+  vec3.y = 1000.0;
+  vec3.z = 0.0;
+  cLightInfo::init2(&pEm2->LightInfo_164, 0, 1, &vec2, &vec3, 1u);
+  weaponNo2WeaponIdRet = WeaponNo2WeaponId(wep_no, wep_type);
+  if ( cItemMgr::bulletNum_0(&ItemMgr, weaponNo2WeaponIdRet) )
   {
     switch ( wep_no )
     {
-      case 0x13u:
-      case 0x16u:
-      case 0x17u:
+      case WEP_HAND_GRENADE:
+      case WEP_INCENDIARY_GRENADE:
+      case WEP_FLASH_GRENADE:
         MotionSetCore(
-          v4,
-          &v4->Motion_1D8,
-          (uint16_t *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 8)],
+          pEm,
+          &pEm->Motion_1D8,
+          (uint16_t *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 8)],
           0,
           0,
           (MOTION_FLAGS_mb)4u,
           0.0,
           0);
         break;
-      case 0x19u:
-      case 0x1Fu:
-      case 0x20u:
+      case WEP_CHICKEN_EGG:
+      case WEP_BROWN_CHICKEN_EGG:
+      case WEP_GOLD_CHICKEN_EGG:
         MotionSetCore(
-          v4,
-          &v4->Motion_1D8,
-          (uint16_t *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 9)],
+          pEm,
+          &pEm->Motion_1D8,
+          (uint16_t *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 9)],
           0,
           0,
           (MOTION_FLAGS_mb)4u,
           0.0,
           0);
         MotionSetCore(
-          v5,
-          &v5->Motion_1D8,
-          (uint16_t *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 0xA)],
+          pEm2,
+          &pEm2->Motion_1D8,
+          (uint16_t *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 0xA)],
           0,
           0,
           (MOTION_FLAGS_mb)4u,
@@ -981,20 +973,20 @@ LABEL_10:
       default:
         break;
     }
-    v5->be_flag_4 |= 2u;
+    pEm2->be_flag_4 |= 2u;
   }
   else
   {
     MotionSetCore(
-      v4,
-      &v4->Motion_1D8,
-      (uint16_t *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 7)],
+      pEm,
+      &pEm->Motion_1D8,
+      (uint16_t *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 7)],
       0,
       0,
       (MOTION_FLAGS_mb)4u,
       0.0,
       0);
-    v5->be_flag_4 &= ~2u;
+    pEm2->be_flag_4 &= ~2u;
   }
 }
 
@@ -1006,66 +998,66 @@ LABEL_10:
 //======================================================================
 void wep48Init()
 {
-  uint8_t plCostume_4FC9; // cl
-  uint32_t *pOption_50; // edx
-  cModel *v2; // esi
-  cModel *v3; // edi
-  uint32_t v4; // ebx
-  uint32_t v5; // ebx
-  int v6; // ecx
-  cModelInfo *v7; // eax
-  cModelInfo *v8; // eax
-  Vec a4; // [esp+14h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+20h] [ebp-10h] BYREF
+  uint8_t plCostume;
+  uint32_t *pOption;
+  cModel *model;
+  cModel *pEm;
+  uint32_t v4;
+  uint32_t tplPtr;
+  int v6;
+  cModelInfo *modelInfo;
+  cModelInfo *modelInfo2;
+  Vec vec2;
+  Vec vec3;
 
-  plCostume_4FC9 = pG->plCostume_4FC9;
-  pOption_50 = pG->pOption_50;
-  v2 = g_pWp;
-  v3 = g_pPl;
-  if ( plCostume_4FC9 == 3 )
-    v4 = pOption_50[0x10];
+  plCostume = pG->plCostume_4FC9;
+  pOption = pG->pOption_50;
+  model = g_pWp;
+  pEm = g_pPl;
+  if ( plCostume == 3 )
+    v4 = pOption[0x10];
   else
-    v4 = pOption_50[5];
-  v5 = (uint32_t)pOption_50 + v4;
-  if ( plCostume_4FC9 == 3 )
+    v4 = pOption[5];
+  tplPtr = (uint32_t)pOption + v4;
+  if ( plCostume == 3 )
   {
-    v6 = *((_DWORD *)SubScreenWk.pWepDat_20C + 7);
+    v6 = *((uint32_t *)SubScreenWk.pWepDat_20C + 7);
 LABEL_9:
-    v7 = cModInfoMgr::create(&sscrnModInfoMgr, (cModelData *)&SubScreenWk.pWepDat_20C[v6], v5);
+    modelInfo = cModInfoMgr::create(&sscrnModInfoMgr, (cModelData *)&SubScreenWk.pWepDat_20C[v6], tplPtr);
     goto LABEL_10;
   }
-  if ( plCostume_4FC9 != 1 )
+  if ( plCostume != 1 )
   {
-    v6 = *((_DWORD *)SubScreenWk.pWepDat_20C + 4);
+    v6 = *((uint32_t *)SubScreenWk.pWepDat_20C + 4);
     goto LABEL_9;
   }
-  v7 = cModInfoMgr::create(
+  modelInfo = cModInfoMgr::create(
          &sscrnModInfoMgr,
-         (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 6)],
-         v5);
+         (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 6)],
+         tplPtr);
 LABEL_10:
-  cModel::addModel(v3, v7);
-  v8 = cModInfoMgr::create(&sscrnModInfoMgr, (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x16]), v5);
-  cModel::addModel(v3, v8);
+  cModel::addModel(pEm, modelInfo);
+  modelInfo2 = cModInfoMgr::create(&sscrnModInfoMgr, (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x16]), tplPtr);
+  cModel::addModel(pEm, modelInfo2);
   cModel::modelInit(
-    v2,
-    (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 4)],
-    (uint32_t)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 5)]);
-  v2->childParts_F4->pParent_6C = cModel::getPartsPtr(v3, 0xA);
-  v2->scale_AC.z = 1.0;
-  v2->scale_AC.y = 1.0;
-  v2->scale_AC.x = 1.0;
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 1000.0;
-  a5.y = 1000.0;
-  a5.z = 0.0;
-  cLightInfo::init2(&v2->LightInfo_164, 0, 1, &a4, &a5, 1u);
+    model,
+    (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 4)],
+    (uint32_t)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 5)]);
+  model->childParts_F4->pParent_6C = cModel::getPartsPtr(pEm, 0xA);
+  model->scale_AC.z = 1.0;
+  model->scale_AC.y = 1.0;
+  model->scale_AC.x = 1.0;
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 1000.0;
+  vec3.y = 1000.0;
+  vec3.z = 0.0;
+  cLightInfo::init2(&model->LightInfo_164, 0, 1, &vec2, &vec3, 1u);
   MotionSetCore(
-    v3,
-    &v3->Motion_1D8,
-    (uint16_t *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 8)],
+    pEm,
+    &pEm->Motion_1D8,
+    (uint16_t *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 8)],
     0,
     0,
     (MOTION_FLAGS_mb)4u,
@@ -1081,66 +1073,66 @@ LABEL_10:
 //======================================================================
 void wep49Init()
 {
-  uint8_t plCostume_4FC9; // cl
-  uint32_t *pOption_50; // edx
-  cModel *v2; // esi
-  cModel *v3; // edi
-  uint32_t v4; // ebx
-  uint32_t v5; // ebx
-  int v6; // ecx
-  cModelInfo *v7; // eax
-  cModelInfo *v8; // eax
-  Vec a4; // [esp+14h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+20h] [ebp-10h] BYREF
+  uint8_t plCostume;
+  uint32_t *pOption;
+  cModel *model;
+  cModel *pEm;
+  uint32_t v4;
+  uint32_t tplPtr;
+  int v6;
+  cModelInfo *modelInfo;
+  cModelInfo *modelInfo2;
+  Vec vec2;
+  Vec vec3;
 
-  plCostume_4FC9 = pG->plCostume_4FC9;
-  pOption_50 = pG->pOption_50;
-  v2 = g_pWp;
-  v3 = g_pPl;
-  if ( plCostume_4FC9 == 3 )
-    v4 = pOption_50[0x10];
+  plCostume = pG->plCostume_4FC9;
+  pOption = pG->pOption_50;
+  model = g_pWp;
+  pEm = g_pPl;
+  if ( plCostume == 3 )
+    v4 = pOption[0x10];
   else
-    v4 = pOption_50[5];
-  v5 = (uint32_t)pOption_50 + v4;
-  if ( plCostume_4FC9 == 3 )
+    v4 = pOption[5];
+  tplPtr = (uint32_t)pOption + v4;
+  if ( plCostume == 3 )
   {
-    v6 = *((_DWORD *)SubScreenWk.pWepDat_20C + 7);
+    v6 = *((uint32_t *)SubScreenWk.pWepDat_20C + 7);
 LABEL_9:
-    v7 = cModInfoMgr::create(&sscrnModInfoMgr, (cModelData *)&SubScreenWk.pWepDat_20C[v6], v5);
+    modelInfo = cModInfoMgr::create(&sscrnModInfoMgr, (cModelData *)&SubScreenWk.pWepDat_20C[v6], tplPtr);
     goto LABEL_10;
   }
-  if ( plCostume_4FC9 != 1 )
+  if ( plCostume != 1 )
   {
-    v6 = *((_DWORD *)SubScreenWk.pWepDat_20C + 4);
+    v6 = *((uint32_t *)SubScreenWk.pWepDat_20C + 4);
     goto LABEL_9;
   }
-  v7 = cModInfoMgr::create(
+  modelInfo = cModInfoMgr::create(
          &sscrnModInfoMgr,
-         (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 6)],
-         v5);
+         (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 6)],
+         tplPtr);
 LABEL_10:
-  cModel::addModel(v3, v7);
-  v8 = cModInfoMgr::create(&sscrnModInfoMgr, (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x17]), v5);
-  cModel::addModel(v3, v8);
+  cModel::addModel(pEm, modelInfo);
+  modelInfo2 = cModInfoMgr::create(&sscrnModInfoMgr, (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x17]), tplPtr);
+  cModel::addModel(pEm, modelInfo2);
   cModel::modelInit(
-    v2,
-    (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 5)],
-    (uint32_t)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 4)]);
-  v2->childParts_F4->pParent_6C = cModel::getPartsPtr(v3, 0xA);
-  v2->scale_AC.z = 1.0;
-  v2->scale_AC.y = 1.0;
-  v2->scale_AC.x = 1.0;
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 1000.0;
-  a5.y = 1000.0;
-  a5.z = 0.0;
-  cLightInfo::init2(&v2->LightInfo_164, 0, 1, &a4, &a5, 1u);
+    model,
+    (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 5)],
+    (uint32_t)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 4)]);
+  model->childParts_F4->pParent_6C = cModel::getPartsPtr(pEm, 0xA);
+  model->scale_AC.z = 1.0;
+  model->scale_AC.y = 1.0;
+  model->scale_AC.x = 1.0;
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 1000.0;
+  vec3.y = 1000.0;
+  vec3.z = 0.0;
+  cLightInfo::init2(&model->LightInfo_164, 0, 1, &vec2, &vec3, 1u);
   MotionSetCore(
-    v3,
-    &v3->Motion_1D8,
-    (uint16_t *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 8)],
+    pEm,
+    &pEm->Motion_1D8,
+    (uint16_t *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 8)],
     0,
     0,
     (MOTION_FLAGS_mb)4u,
@@ -1156,75 +1148,75 @@ LABEL_10:
 //======================================================================
 void wep50Init()
 {
-  uint8_t plCostume_4FC9; // cl
-  uint32_t *pOption_50; // edx
-  cModel *v2; // esi
-  cModel *v3; // edi
-  uint32_t v4; // ebx
-  uint32_t v5; // ebx
-  int v6; // ecx
-  cModelInfo *v7; // eax
-  cModelInfo *v8; // eax
-  Vec a4; // [esp+14h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+20h] [ebp-10h] BYREF
+  uint8_t plCostume;
+  uint32_t *pOption;
+  cModel *pEm;
+  cModel *pEm2;
+  uint32_t v4;
+  uint32_t tplPtr;
+  int v6;
+  cModelInfo *modelInfo;
+  cModelInfo *modelInfo2;
+  Vec vec2;
+  Vec vec3;
 
-  plCostume_4FC9 = pG->plCostume_4FC9;
-  pOption_50 = pG->pOption_50;
-  v2 = g_pWp;
-  v3 = g_pPl;
-  if ( plCostume_4FC9 == 3 )
-    v4 = pOption_50[0x10];
+  plCostume = pG->plCostume_4FC9;
+  pOption = pG->pOption_50;
+  pEm = g_pWp;
+  pEm2 = g_pPl;
+  if ( plCostume == 3 )
+    v4 = pOption[0x10];
   else
-    v4 = pOption_50[5];
-  v5 = (uint32_t)pOption_50 + v4;
-  if ( plCostume_4FC9 == 3 )
+    v4 = pOption[5];
+  tplPtr = (uint32_t)pOption + v4;
+  if ( plCostume == 3 )
   {
-    v6 = *((_DWORD *)SubScreenWk.pWepDat_20C + 6);
+    v6 = *((uint32_t *)SubScreenWk.pWepDat_20C + 6);
 LABEL_9:
-    v7 = cModInfoMgr::create(&sscrnModInfoMgr, (cModelData *)&SubScreenWk.pWepDat_20C[v6], v5);
+    modelInfo = cModInfoMgr::create(&sscrnModInfoMgr, (cModelData *)&SubScreenWk.pWepDat_20C[v6], tplPtr);
     goto LABEL_10;
   }
-  if ( plCostume_4FC9 != 1 )
+  if ( plCostume != 1 )
   {
-    v6 = *((_DWORD *)SubScreenWk.pWepDat_20C + 4);
+    v6 = *((uint32_t *)SubScreenWk.pWepDat_20C + 4);
     goto LABEL_9;
   }
-  v7 = cModInfoMgr::create(
+  modelInfo = cModInfoMgr::create(
          &sscrnModInfoMgr,
-         (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 7)],
-         v5);
+         (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 7)],
+         tplPtr);
 LABEL_10:
-  cModel::addModel(v3, v7);
-  v8 = cModInfoMgr::create(&sscrnModInfoMgr, (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x14]), v5);
-  cModel::addModel(v3, v8);
+  cModel::addModel(pEm2, modelInfo);
+  modelInfo2 = cModInfoMgr::create(&sscrnModInfoMgr, (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x14]), tplPtr);
+  cModel::addModel(pEm2, modelInfo2);
   cModel::modelInit(
-    v2,
-    (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 4)],
-    (uint32_t)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 5)]);
-  v2->childParts_F4->pParent_6C = cModel::getPartsPtr(v3, 0xA);
-  v2->scale_AC.z = 1.0;
-  v2->scale_AC.y = 1.0;
-  v2->scale_AC.x = 1.0;
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 1000.0;
-  a5.y = 1000.0;
-  a5.z = 0.0;
-  cLightInfo::init2(&v2->LightInfo_164, 0, 1, &a4, &a5, 1u);
+    pEm,
+    (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 4)],
+    (uint32_t)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 5)]);
+  pEm->childParts_F4->pParent_6C = cModel::getPartsPtr(pEm2, 0xA);
+  pEm->scale_AC.z = 1.0;
+  pEm->scale_AC.y = 1.0;
+  pEm->scale_AC.x = 1.0;
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 1000.0;
+  vec3.y = 1000.0;
+  vec3.z = 0.0;
+  cLightInfo::init2(&pEm->LightInfo_164, 0, 1, &vec2, &vec3, 1u);
   MotionSetCore(
-    v3,
-    &v3->Motion_1D8,
-    (uint16_t *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 7)],
+    pEm2,
+    &pEm2->Motion_1D8,
+    (uint16_t *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 7)],
     0,
     0,
     (MOTION_FLAGS_mb)4u,
     0.0,
     0);
   MotionSetCore(
-    v2,
-    &v2->Motion_1D8,
-    (uint16_t *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 8)],
+    pEm,
+    &pEm->Motion_1D8,
+    (uint16_t *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 8)],
     0,
     0,
     (MOTION_FLAGS_mb)4u,
@@ -1240,66 +1232,66 @@ LABEL_10:
 //======================================================================
 void wep54Init()
 {
-  uint8_t plCostume_4FC9; // cl
-  uint32_t *pOption_50; // edx
-  cModel *v2; // esi
-  cModel *v3; // edi
-  uint32_t v4; // ebx
-  uint32_t v5; // ebx
-  int v6; // ecx
-  cModelInfo *v7; // eax
-  cModelInfo *v8; // eax
-  Vec a4; // [esp+14h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+20h] [ebp-10h] BYREF
+  uint8_t plCostume;
+  uint32_t *pOption;
+  cModel *model;
+  cModel *pEm;
+  uint32_t v4;
+  uint32_t tplPtr;
+  int v6;
+  cModelInfo *modelInfo;
+  cModelInfo *modelInfo2;
+  Vec vec2;
+  Vec vec3;
 
-  plCostume_4FC9 = pG->plCostume_4FC9;
-  pOption_50 = pG->pOption_50;
-  v2 = g_pWp;
-  v3 = g_pPl;
-  if ( plCostume_4FC9 == 3 )
-    v4 = pOption_50[0x10];
+  plCostume = pG->plCostume_4FC9;
+  pOption = pG->pOption_50;
+  model = g_pWp;
+  pEm = g_pPl;
+  if ( plCostume == 3 )
+    v4 = pOption[0x10];
   else
-    v4 = pOption_50[5];
-  v5 = (uint32_t)pOption_50 + v4;
-  if ( plCostume_4FC9 == 3 )
+    v4 = pOption[5];
+  tplPtr = (uint32_t)pOption + v4;
+  if ( plCostume == 3 )
   {
-    v6 = *((_DWORD *)SubScreenWk.pWepDat_20C + 7);
+    v6 = *((uint32_t *)SubScreenWk.pWepDat_20C + 7);
 LABEL_9:
-    v7 = cModInfoMgr::create(&sscrnModInfoMgr, (cModelData *)&SubScreenWk.pWepDat_20C[v6], v5);
+    modelInfo = cModInfoMgr::create(&sscrnModInfoMgr, (cModelData *)&SubScreenWk.pWepDat_20C[v6], tplPtr);
     goto LABEL_10;
   }
-  if ( plCostume_4FC9 != 1 )
+  if ( plCostume != 1 )
   {
-    v6 = *((_DWORD *)SubScreenWk.pWepDat_20C + 6);
+    v6 = *((uint32_t *)SubScreenWk.pWepDat_20C + 6);
     goto LABEL_9;
   }
-  v7 = cModInfoMgr::create(
+  modelInfo = cModInfoMgr::create(
          &sscrnModInfoMgr,
-         (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 7)],
-         v5);
+         (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 7)],
+         tplPtr);
 LABEL_10:
-  cModel::addModel(v3, v7);
-  v8 = cModInfoMgr::create(&sscrnModInfoMgr, (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x15]), v5);
-  cModel::addModel(v3, v8);
+  cModel::addModel(pEm, modelInfo);
+  modelInfo2 = cModInfoMgr::create(&sscrnModInfoMgr, (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x15]), tplPtr);
+  cModel::addModel(pEm, modelInfo2);
   cModel::modelInit(
-    v2,
-    (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 5)],
-    (uint32_t)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 4)]);
-  v2->childParts_F4->pParent_6C = cModel::getPartsPtr(v3, 0xA);
-  v2->scale_AC.z = 1.0;
-  v2->scale_AC.y = 1.0;
-  v2->scale_AC.x = 1.0;
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 1000.0;
-  a5.y = 1000.0;
-  a5.z = 0.0;
-  cLightInfo::init2(&v2->LightInfo_164, 0, 1, &a4, &a5, 1u);
+    model,
+    (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 5)],
+    (uint32_t)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 4)]);
+  model->childParts_F4->pParent_6C = cModel::getPartsPtr(pEm, 0xA);
+  model->scale_AC.z = 1.0;
+  model->scale_AC.y = 1.0;
+  model->scale_AC.x = 1.0;
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 1000.0;
+  vec3.y = 1000.0;
+  vec3.z = 0.0;
+  cLightInfo::init2(&model->LightInfo_164, 0, 1, &vec2, &vec3, 1u);
   MotionSetCore(
-    v3,
-    &v3->Motion_1D8,
-    (uint16_t *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 8)],
+    pEm,
+    &pEm->Motion_1D8,
+    (uint16_t *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 8)],
     0,
     0,
     (MOTION_FLAGS_mb)4u,
@@ -1315,51 +1307,51 @@ LABEL_10:
 //======================================================================
 void wep36Init()
 {
-  cModel *v0; // esi
-  cModel *v1; // edi
-  cModelInfo *v2; // eax
-  cModelInfo *v3; // eax
-  Vec a4; // [esp+10h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+1Ch] [ebp-10h] BYREF
+  cModel *model;
+  cModel *pEm;
+  cModelInfo *modelInfo;
+  cModelInfo *modelInfo2;
+  Vec vec2;
+  Vec vec3;
 
-  v0 = g_pWp;
-  v1 = g_pPl;
-  v2 = cModInfoMgr::create(
+  model = g_pWp;
+  pEm = g_pPl;
+  modelInfo = cModInfoMgr::create(
          &sscrnModInfoMgr,
          (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0xD]),
          (uint32_t)pG->pOption_50 + pG->pOption_50[9]);
-  cModel::addModel(v1, v2);
-  v3 = cModInfoMgr::create(
+  cModel::addModel(pEm, modelInfo);
+  modelInfo2 = cModInfoMgr::create(
          &sscrnModInfoMgr,
          (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x12]),
          (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
-  cModel::addModel(v1, v3);
+  cModel::addModel(pEm, modelInfo2);
   cModel::modelInit(
-    v0,
+    model,
     (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x6A]),
     (uint32_t)pG->pOption_50 + pG->pOption_50[0x6B]);
-  v0->childParts_F4->pParent_6C = cModel::getPartsPtr(v1, 0xA);
-  v0->scale_AC.z = 0.0;
-  v0->be_flag_4 &= ~2u;
-  v0->scale_AC.y = 0.0;
-  v0->scale_AC.x = 0.0;
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 1000.0;
-  a5.y = 1000.0;
-  a5.z = 0.0;
-  cLightInfo::init2(&v0->LightInfo_164, 0, 1, &a4, &a5, 1u);
+  model->childParts_F4->pParent_6C = cModel::getPartsPtr(pEm, 0xA);
+  model->scale_AC.z = 0.0;
+  model->be_flag_4 &= ~2u;
+  model->scale_AC.y = 0.0;
+  model->scale_AC.x = 0.0;
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 1000.0;
+  vec3.y = 1000.0;
+  vec3.z = 0.0;
+  cLightInfo::init2(&model->LightInfo_164, 0, 1, &vec2, &vec3, 1u);
   MotionSetCore(
-    v1,
-    &v1->Motion_1D8,
-    (uint16_t *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 4)],
+    pEm,
+    &pEm->Motion_1D8,
+    (uint16_t *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 4)],
     0,
     0,
     (MOTION_FLAGS_mb)4u,
     0.0,
     0);
-  v0->be_flag_4 &= ~2u;
+  model->be_flag_4 &= ~2u;
 }
 
 //======================================================================
@@ -1370,47 +1362,47 @@ void wep36Init()
 //======================================================================
 void wep28Init()
 {
-  cModel *v0; // esi
-  cModel *v1; // edi
-  cModelInfo *v2; // eax
-  Vec a4; // [esp+10h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+1Ch] [ebp-10h] BYREF
+  cModel *pEm;
+  cModel *pEm2;
+  cModelInfo *modelInfo;
+  Vec vec2;
+  Vec vec3;
 
-  v0 = g_pWp;
-  v1 = g_pPl;
-  v2 = cModInfoMgr::create(
+  pEm = g_pWp;
+  pEm2 = g_pPl;
+  modelInfo = cModInfoMgr::create(
          &sscrnModInfoMgr,
-         (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 6)],
+         (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 6)],
          (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
-  cModel::addModel(v1, v2);
+  cModel::addModel(pEm2, modelInfo);
   cModel::modelInit(
-    v0,
-    (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 4)],
-    (uint32_t)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 5)]);
-  v0->childParts_F4->pParent_6C = cModel::getPartsPtr(v1, 0x10);
-  v0->scale_AC.z = 1.0;
-  v0->scale_AC.y = 1.0;
-  v0->scale_AC.x = 1.0;
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 1000.0;
-  a5.y = 1000.0;
-  a5.z = 0.0;
-  cLightInfo::init2(&v0->LightInfo_164, 0, 1, &a4, &a5, 1u);
+    pEm,
+    (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 4)],
+    (uint32_t)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 5)]);
+  pEm->childParts_F4->pParent_6C = cModel::getPartsPtr(pEm2, 0x10);
+  pEm->scale_AC.z = 1.0;
+  pEm->scale_AC.y = 1.0;
+  pEm->scale_AC.x = 1.0;
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 1000.0;
+  vec3.y = 1000.0;
+  vec3.z = 0.0;
+  cLightInfo::init2(&pEm->LightInfo_164, 0, 1, &vec2, &vec3, 1u);
   MotionSetCore(
-    v1,
-    &v1->Motion_1D8,
-    (uint16_t *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 7)],
+    pEm2,
+    &pEm2->Motion_1D8,
+    (uint16_t *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 7)],
     0,
     0,
     (MOTION_FLAGS_mb)4u,
     0.0,
     0);
   MotionSetCore(
-    v0,
-    &v0->Motion_1D8,
-    (uint16_t *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 8)],
+    pEm,
+    &pEm->Motion_1D8,
+    (uint16_t *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 8)],
     0,
     0,
     (MOTION_FLAGS_mb)4u,
@@ -1424,116 +1416,116 @@ void wep28Init()
 // 1.1.0 FO: 0x003824F0 | RVA: 0x003830F0 | VA: 0x007830F0 | code: same
 // called by: klauserModelInit
 //======================================================================
-void __cdecl wep42Init(unsigned __int16 wep_no, uint8_t wep_type)
+void wep42Init(uint16_t wep_no, uint8_t wep_type)
 {
-  cModel *v2; // esi
-  cModel *v3; // edi
-  cModelInfo *v4; // eax
-  uint32_t *pOption_50; // ecx
-  uint32_t v6; // eax
-  uint32_t *v7; // edx
-  uint32_t v8; // ecx
-  uint32_t *v9; // ecx
-  uint32_t *v10; // ecx
-  uint32_t *v11; // ecx
-  uint32_t *v12; // ecx
-  uint32_t *v13; // ecx
-  ITEM_ID v14; // ax
-  Vec a4; // [esp+14h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+20h] [ebp-10h] BYREF
+  cModel *model;
+  cModel *pEm;
+  cModelInfo *modelInfo;
+  uint32_t *pOption;
+  uint32_t v6;
+  uint32_t *v7;
+  uint32_t v8;
+  uint32_t *pOption2;
+  uint32_t *pOption3;
+  uint32_t *pOption4;
+  uint32_t *pOption5;
+  uint32_t *pOption6;
+  ITEM_ID weaponNo2WeaponIdRet;
+  Vec vec2;
+  Vec vec3;
 
-  v2 = g_pWp;
-  v3 = g_pPl;
-  v4 = cModInfoMgr::create(
+  model = g_pWp;
+  pEm = g_pPl;
+  modelInfo = cModInfoMgr::create(
          &sscrnModInfoMgr,
-         (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 4)],
+         (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 4)],
          (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
-  cModel::addModel(v3, v4);
+  cModel::addModel(pEm, modelInfo);
   switch ( wep_no )
   {
-    case 0x16u:
-      pOption_50 = pG->pOption_50;
-      v6 = pOption_50[0x6A];
-      v7 = pOption_50;
-      v8 = pOption_50[0x6D];
+    case WEP_INCENDIARY_GRENADE:
+      pOption = pG->pOption_50;
+      v6 = pOption[0x6A];
+      v7 = pOption;
+      v8 = pOption[0x6D];
       break;
-    case 0x17u:
-      v9 = pG->pOption_50;
-      v6 = v9[0x6A];
-      v7 = v9;
-      v8 = v9[0x6F];
+    case WEP_FLASH_GRENADE:
+      pOption2 = pG->pOption_50;
+      v6 = pOption2[0x6A];
+      v7 = pOption2;
+      v8 = pOption2[0x6F];
       break;
-    case 0x19u:
-      v10 = pG->pOption_50;
-      v6 = v10[0x7D];
-      v7 = v10;
-      v8 = v10[0x7E];
+    case WEP_CHICKEN_EGG:
+      pOption3 = pG->pOption_50;
+      v6 = pOption3[0x7D];
+      v7 = pOption3;
+      v8 = pOption3[0x7E];
       break;
-    case 0x1Fu:
-      v11 = pG->pOption_50;
-      v6 = v11[0x7D];
-      v7 = v11;
-      v8 = v11[0x7F];
+    case WEP_BROWN_CHICKEN_EGG:
+      pOption4 = pG->pOption_50;
+      v6 = pOption4[0x7D];
+      v7 = pOption4;
+      v8 = pOption4[0x7F];
       break;
-    case 0x20u:
-      v12 = pG->pOption_50;
-      v6 = v12[0x7D];
-      v7 = v12;
-      v8 = v12[0x80];
+    case WEP_GOLD_CHICKEN_EGG:
+      pOption5 = pG->pOption_50;
+      v6 = pOption5[0x7D];
+      v7 = pOption5;
+      v8 = pOption5[0x80];
       break;
     default:
-      v13 = pG->pOption_50;
-      v6 = v13[0x6A];
-      v7 = v13;
-      v8 = v13[0x6B];
+      pOption6 = pG->pOption_50;
+      v6 = pOption6[0x6A];
+      v7 = pOption6;
+      v8 = pOption6[0x6B];
       break;
   }
-  cModel::modelInit(v2, (cModelData *)((char *)v7 + v6), (uint32_t)v7 + v8);
-  v2->childParts_F4->pParent_6C = cModel::getPartsPtr(v3, 0xA);
-  v2->childParts_F4->pos_94.x = -95.0;
-  v2->childParts_F4->pos_94.y = -30.0;
-  v2->childParts_F4->pos_94.z = -5.0;
-  v2->childParts_F4->ang_A0.x = 1.5707964;
-  v2->childParts_F4->ang_A0.y = 0.0;
-  v2->childParts_F4->ang_A0.z = 0.0;
-  if ( wep_no == 0x19 || wep_no > 0x1Eu && wep_no <= 0x20u )
+  cModel::modelInit(model, (cModelData *)((char *)v7 + v6), (uint32_t)v7 + v8);
+  model->childParts_F4->pParent_6C = cModel::getPartsPtr(pEm, 0xA);
+  model->childParts_F4->pos_94.x = -95.0;
+  model->childParts_F4->pos_94.y = -30.0;
+  model->childParts_F4->pos_94.z = -5.0;
+  model->childParts_F4->ang_A0.x = 1.5707964;
+  model->childParts_F4->ang_A0.y = 0.0;
+  model->childParts_F4->ang_A0.z = 0.0;
+  if ( wep_no == WEP_CHICKEN_EGG || wep_no > 0x1Eu && wep_no <= WEP_GOLD_CHICKEN_EGG )
   {
-    v2->childParts_F4->scale_AC.z = 0.5;
-    v2->childParts_F4->scale_AC.y = 0.5;
-    v2->childParts_F4->scale_AC.x = 0.5;
+    model->childParts_F4->scale_AC.z = 0.5;
+    model->childParts_F4->scale_AC.y = 0.5;
+    model->childParts_F4->scale_AC.x = 0.5;
   }
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 1000.0;
-  a5.y = 1000.0;
-  a5.z = 0.0;
-  cLightInfo::init2(&v2->LightInfo_164, 0, 1, &a4, &a5, 1u);
-  v14 = WeaponNo2WeaponId(wep_no, wep_type);
-  if ( cItemMgr::bulletNum_0(&ItemMgr, v14) )
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 1000.0;
+  vec3.y = 1000.0;
+  vec3.z = 0.0;
+  cLightInfo::init2(&model->LightInfo_164, 0, 1, &vec2, &vec3, 1u);
+  weaponNo2WeaponIdRet = WeaponNo2WeaponId(wep_no, wep_type);
+  if ( cItemMgr::bulletNum_0(&ItemMgr, weaponNo2WeaponIdRet) )
   {
     switch ( wep_no )
     {
-      case 0x13u:
-      case 0x16u:
-      case 0x17u:
+      case WEP_HAND_GRENADE:
+      case WEP_INCENDIARY_GRENADE:
+      case WEP_FLASH_GRENADE:
         MotionSetCore(
-          v3,
-          &v3->Motion_1D8,
-          (uint16_t *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 6)],
+          pEm,
+          &pEm->Motion_1D8,
+          (uint16_t *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 6)],
           0,
           0,
           (MOTION_FLAGS_mb)4u,
           0.0,
           0);
         break;
-      case 0x19u:
-      case 0x1Fu:
-      case 0x20u:
+      case WEP_CHICKEN_EGG:
+      case WEP_BROWN_CHICKEN_EGG:
+      case WEP_GOLD_CHICKEN_EGG:
         MotionSetCore(
-          v3,
-          &v3->Motion_1D8,
-          (uint16_t *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 7)],
+          pEm,
+          &pEm->Motion_1D8,
+          (uint16_t *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 7)],
           0,
           0,
           (MOTION_FLAGS_mb)4u,
@@ -1543,20 +1535,20 @@ void __cdecl wep42Init(unsigned __int16 wep_no, uint8_t wep_type)
       default:
         break;
     }
-    v2->be_flag_4 |= 2u;
+    model->be_flag_4 |= 2u;
   }
   else
   {
     MotionSetCore(
-      v3,
-      &v3->Motion_1D8,
-      (uint16_t *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 5)],
+      pEm,
+      &pEm->Motion_1D8,
+      (uint16_t *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 5)],
       0,
       0,
       (MOTION_FLAGS_mb)4u,
       0.0,
       0);
-    v2->be_flag_4 &= ~2u;
+    model->be_flag_4 &= ~2u;
   }
 }
 
@@ -1568,45 +1560,45 @@ void __cdecl wep42Init(unsigned __int16 wep_no, uint8_t wep_type)
 //======================================================================
 void wep35Init()
 {
-  cModel *v0; // esi
-  cModel *v1; // edi
-  cModelInfo *v2; // eax
-  Vec a4; // [esp+10h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+1Ch] [ebp-10h] BYREF
+  cModel *model;
+  cModel *pEm;
+  cModelInfo *modelInfo;
+  Vec vec2;
+  Vec vec3;
 
-  v0 = g_pWp;
-  v1 = g_pPl;
-  v2 = cModInfoMgr::create(
+  model = g_pWp;
+  pEm = g_pPl;
+  modelInfo = cModInfoMgr::create(
          &sscrnModInfoMgr,
          (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x12]),
          (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
-  cModel::addModel(v1, v2);
+  cModel::addModel(pEm, modelInfo);
   cModel::modelInit(
-    v0,
+    model,
     (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x6A]),
     (uint32_t)pG->pOption_50 + pG->pOption_50[0x6B]);
-  v0->childParts_F4->pParent_6C = cModel::getPartsPtr(v1, 0xA);
-  v0->scale_AC.z = 0.0;
-  v0->be_flag_4 &= ~2u;
-  v0->scale_AC.y = 0.0;
-  v0->scale_AC.x = 0.0;
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 1000.0;
-  a5.y = 1000.0;
-  a5.z = 0.0;
-  cLightInfo::init2(&v0->LightInfo_164, 0, 1, &a4, &a5, 1u);
+  model->childParts_F4->pParent_6C = cModel::getPartsPtr(pEm, 0xA);
+  model->scale_AC.z = 0.0;
+  model->be_flag_4 &= ~2u;
+  model->scale_AC.y = 0.0;
+  model->scale_AC.x = 0.0;
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 1000.0;
+  vec3.y = 1000.0;
+  vec3.z = 0.0;
+  cLightInfo::init2(&model->LightInfo_164, 0, 1, &vec2, &vec3, 1u);
   MotionSetCore(
-    v1,
-    &v1->Motion_1D8,
-    (uint16_t *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 4)],
+    pEm,
+    &pEm->Motion_1D8,
+    (uint16_t *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 4)],
     0,
     0,
     (MOTION_FLAGS_mb)4u,
     0.0,
     0);
-  v0->be_flag_4 &= ~2u;
+  model->be_flag_4 &= ~2u;
 }
 
 //======================================================================
@@ -1617,38 +1609,38 @@ void wep35Init()
 //======================================================================
 void wep29Init()
 {
-  cModel *v0; // esi
-  cModel *v1; // edi
-  cModelInfo *v2; // eax
-  Vec a4; // [esp+10h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+1Ch] [ebp-10h] BYREF
+  cModel *model;
+  cModel *pEm;
+  cModelInfo *modelInfo;
+  Vec vec2;
+  Vec vec3;
 
-  v0 = g_pWp;
-  v1 = g_pPl;
-  v2 = cModInfoMgr::create(
+  model = g_pWp;
+  pEm = g_pPl;
+  modelInfo = cModInfoMgr::create(
          &sscrnModInfoMgr,
-         (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 6)],
+         (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 6)],
          (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
-  cModel::addModel(v1, v2);
+  cModel::addModel(pEm, modelInfo);
   cModel::modelInit(
-    v0,
-    (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 5)],
-    (uint32_t)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 4)]);
-  v0->childParts_F4->pParent_6C = cModel::getPartsPtr(v1, 0xA);
-  v0->scale_AC.z = 1.0;
-  v0->scale_AC.y = 1.0;
-  v0->scale_AC.x = 1.0;
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 1000.0;
-  a5.y = 1000.0;
-  a5.z = 0.0;
-  cLightInfo::init2(&v0->LightInfo_164, 0, 1, &a4, &a5, 1u);
+    model,
+    (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 5)],
+    (uint32_t)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 4)]);
+  model->childParts_F4->pParent_6C = cModel::getPartsPtr(pEm, 0xA);
+  model->scale_AC.z = 1.0;
+  model->scale_AC.y = 1.0;
+  model->scale_AC.x = 1.0;
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 1000.0;
+  vec3.y = 1000.0;
+  vec3.z = 0.0;
+  cLightInfo::init2(&model->LightInfo_164, 0, 1, &vec2, &vec3, 1u);
   MotionSetCore(
-    v1,
-    &v1->Motion_1D8,
-    (uint16_t *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 7)],
+    pEm,
+    &pEm->Motion_1D8,
+    (uint16_t *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 7)],
     0,
     0,
     (MOTION_FLAGS_mb)4u,
@@ -1662,106 +1654,106 @@ void wep29Init()
 // 1.1.0 FO: 0x00382B30 | RVA: 0x00383730 | VA: 0x00783730 | code: same
 // called by: hunkModelInit
 //======================================================================
-void __cdecl wep41Init(unsigned __int16 wep_no, uint8_t wep_type)
+void wep41Init(uint16_t wep_no, uint8_t wep_type)
 {
-  cModel *v2; // esi
-  cModel *v3; // edi
-  cModelInfo *v4; // eax
-  uint32_t *pOption_50; // ecx
-  uint32_t v6; // eax
-  uint32_t *v7; // edx
-  uint32_t v8; // ecx
-  uint32_t *v9; // ecx
-  uint32_t *v10; // ecx
-  uint32_t *v11; // ecx
-  uint32_t *v12; // ecx
-  uint32_t *v13; // ecx
-  ITEM_ID v14; // ax
-  Vec a4; // [esp+14h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+20h] [ebp-10h] BYREF
+  cModel *model;
+  cModel *pEm;
+  cModelInfo *modelInfo;
+  uint32_t *pOption;
+  uint32_t v6;
+  uint32_t *v7;
+  uint32_t v8;
+  uint32_t *pOption2;
+  uint32_t *pOption3;
+  uint32_t *pOption4;
+  uint32_t *pOption5;
+  uint32_t *pOption6;
+  ITEM_ID weaponNo2WeaponIdRet;
+  Vec vec2;
+  Vec vec3;
 
-  v2 = g_pWp;
-  v3 = g_pPl;
-  v4 = cModInfoMgr::create(
+  model = g_pWp;
+  pEm = g_pPl;
+  modelInfo = cModInfoMgr::create(
          &sscrnModInfoMgr,
-         (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 4)],
+         (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 4)],
          (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
-  cModel::addModel(v3, v4);
+  cModel::addModel(pEm, modelInfo);
   switch ( wep_no )
   {
-    case 0x16u:
-      pOption_50 = pG->pOption_50;
-      v6 = pOption_50[0x6A];
-      v7 = pOption_50;
-      v8 = pOption_50[0x6D];
+    case WEP_INCENDIARY_GRENADE:
+      pOption = pG->pOption_50;
+      v6 = pOption[0x6A];
+      v7 = pOption;
+      v8 = pOption[0x6D];
       break;
-    case 0x17u:
-      v9 = pG->pOption_50;
-      v6 = v9[0x6A];
-      v7 = v9;
-      v8 = v9[0x6F];
+    case WEP_FLASH_GRENADE:
+      pOption2 = pG->pOption_50;
+      v6 = pOption2[0x6A];
+      v7 = pOption2;
+      v8 = pOption2[0x6F];
       break;
-    case 0x19u:
-      v10 = pG->pOption_50;
-      v6 = v10[0x7D];
-      v7 = v10;
-      v8 = v10[0x7E];
+    case WEP_CHICKEN_EGG:
+      pOption3 = pG->pOption_50;
+      v6 = pOption3[0x7D];
+      v7 = pOption3;
+      v8 = pOption3[0x7E];
       break;
-    case 0x1Fu:
-      v11 = pG->pOption_50;
-      v6 = v11[0x7D];
-      v7 = v11;
-      v8 = v11[0x7F];
+    case WEP_BROWN_CHICKEN_EGG:
+      pOption4 = pG->pOption_50;
+      v6 = pOption4[0x7D];
+      v7 = pOption4;
+      v8 = pOption4[0x7F];
       break;
-    case 0x20u:
-      v12 = pG->pOption_50;
-      v6 = v12[0x7D];
-      v7 = v12;
-      v8 = v12[0x80];
+    case WEP_GOLD_CHICKEN_EGG:
+      pOption5 = pG->pOption_50;
+      v6 = pOption5[0x7D];
+      v7 = pOption5;
+      v8 = pOption5[0x80];
       break;
     default:
-      v13 = pG->pOption_50;
-      v6 = v13[0x6A];
-      v7 = v13;
-      v8 = v13[0x6B];
+      pOption6 = pG->pOption_50;
+      v6 = pOption6[0x6A];
+      v7 = pOption6;
+      v8 = pOption6[0x6B];
       break;
   }
-  cModel::modelInit(v2, (cModelData *)((char *)v7 + v6), (uint32_t)v7 + v8);
-  v2->childParts_F4->pParent_6C = cModel::getPartsPtr(v3, 0xA);
-  v2->childParts_F4->pos_94.x = -95.0;
-  v2->childParts_F4->pos_94.y = -30.0;
-  v2->childParts_F4->pos_94.z = -5.0;
-  v2->childParts_F4->ang_A0.x = 1.5707964;
-  v2->childParts_F4->ang_A0.y = 0.0;
-  v2->childParts_F4->ang_A0.z = 0.0;
-  if ( wep_no == 0x19 || wep_no > 0x1Eu && wep_no <= 0x20u )
+  cModel::modelInit(model, (cModelData *)((char *)v7 + v6), (uint32_t)v7 + v8);
+  model->childParts_F4->pParent_6C = cModel::getPartsPtr(pEm, 0xA);
+  model->childParts_F4->pos_94.x = -95.0;
+  model->childParts_F4->pos_94.y = -30.0;
+  model->childParts_F4->pos_94.z = -5.0;
+  model->childParts_F4->ang_A0.x = 1.5707964;
+  model->childParts_F4->ang_A0.y = 0.0;
+  model->childParts_F4->ang_A0.z = 0.0;
+  if ( wep_no == WEP_CHICKEN_EGG || wep_no > 0x1Eu && wep_no <= WEP_GOLD_CHICKEN_EGG )
   {
-    v2->childParts_F4->scale_AC.z = 0.5;
-    v2->childParts_F4->scale_AC.y = 0.5;
-    v2->childParts_F4->scale_AC.x = 0.5;
+    model->childParts_F4->scale_AC.z = 0.5;
+    model->childParts_F4->scale_AC.y = 0.5;
+    model->childParts_F4->scale_AC.x = 0.5;
   }
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 1000.0;
-  a5.y = 1000.0;
-  a5.z = 0.0;
-  cLightInfo::init2(&v2->LightInfo_164, 0, 1, &a4, &a5, 1u);
-  v14 = WeaponNo2WeaponId(wep_no, wep_type);
-  if ( cItemMgr::bulletNum_0(&ItemMgr, v14) )
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 1000.0;
+  vec3.y = 1000.0;
+  vec3.z = 0.0;
+  cLightInfo::init2(&model->LightInfo_164, 0, 1, &vec2, &vec3, 1u);
+  weaponNo2WeaponIdRet = WeaponNo2WeaponId(wep_no, wep_type);
+  if ( cItemMgr::bulletNum_0(&ItemMgr, weaponNo2WeaponIdRet) )
   {
     switch ( wep_no )
     {
-      case 0x13u:
-      case 0x16u:
-      case 0x17u:
-      case 0x19u:
-      case 0x1Fu:
-      case 0x20u:
+      case WEP_HAND_GRENADE:
+      case WEP_INCENDIARY_GRENADE:
+      case WEP_FLASH_GRENADE:
+      case WEP_CHICKEN_EGG:
+      case WEP_BROWN_CHICKEN_EGG:
+      case WEP_GOLD_CHICKEN_EGG:
         MotionSetCore(
-          v3,
-          &v3->Motion_1D8,
-          (uint16_t *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 6)],
+          pEm,
+          &pEm->Motion_1D8,
+          (uint16_t *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 6)],
           0,
           0,
           (MOTION_FLAGS_mb)4u,
@@ -1771,20 +1763,20 @@ void __cdecl wep41Init(unsigned __int16 wep_no, uint8_t wep_type)
       default:
         break;
     }
-    v2->be_flag_4 |= 2u;
+    model->be_flag_4 |= 2u;
   }
   else
   {
     MotionSetCore(
-      v3,
-      &v3->Motion_1D8,
-      (uint16_t *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 5)],
+      pEm,
+      &pEm->Motion_1D8,
+      (uint16_t *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 5)],
       0,
       0,
       (MOTION_FLAGS_mb)4u,
       0.0,
       0);
-    v2->be_flag_4 &= ~2u;
+    model->be_flag_4 &= ~2u;
   }
 }
 
@@ -1796,51 +1788,51 @@ void __cdecl wep41Init(unsigned __int16 wep_no, uint8_t wep_type)
 //======================================================================
 void wep37Init()
 {
-  cModel *v0; // esi
-  cModel *v1; // edi
-  cModelInfo *v2; // eax
-  cModelInfo *v3; // eax
-  Vec a4; // [esp+10h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+1Ch] [ebp-10h] BYREF
+  cModel *model;
+  cModel *pEm;
+  cModelInfo *modelInfo;
+  cModelInfo *modelInfo2;
+  Vec vec2;
+  Vec vec3;
 
-  v0 = g_pWp;
-  v1 = g_pPl;
-  v2 = cModInfoMgr::create(
+  model = g_pWp;
+  pEm = g_pPl;
+  modelInfo = cModInfoMgr::create(
          &sscrnModInfoMgr,
          (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x12]),
          (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
-  cModel::addModel(v1, v2);
-  v3 = cModInfoMgr::create(
+  cModel::addModel(pEm, modelInfo);
+  modelInfo2 = cModInfoMgr::create(
          &sscrnModInfoMgr,
          (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x14]),
          (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
-  cModel::addModel(v1, v3);
+  cModel::addModel(pEm, modelInfo2);
   cModel::modelInit(
-    v0,
+    model,
     (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x6A]),
     (uint32_t)pG->pOption_50 + pG->pOption_50[0x6B]);
-  v0->childParts_F4->pParent_6C = cModel::getPartsPtr(v1, 0xA);
-  v0->scale_AC.z = 0.0;
-  v0->be_flag_4 &= ~2u;
-  v0->scale_AC.y = 0.0;
-  v0->scale_AC.x = 0.0;
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 1000.0;
-  a5.y = 1000.0;
-  a5.z = 0.0;
-  cLightInfo::init2(&v0->LightInfo_164, 0, 1, &a4, &a5, 1u);
+  model->childParts_F4->pParent_6C = cModel::getPartsPtr(pEm, 0xA);
+  model->scale_AC.z = 0.0;
+  model->be_flag_4 &= ~2u;
+  model->scale_AC.y = 0.0;
+  model->scale_AC.x = 0.0;
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 1000.0;
+  vec3.y = 1000.0;
+  vec3.z = 0.0;
+  cLightInfo::init2(&model->LightInfo_164, 0, 1, &vec2, &vec3, 1u);
   MotionSetCore(
-    v1,
-    &v1->Motion_1D8,
-    (uint16_t *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 4)],
+    pEm,
+    &pEm->Motion_1D8,
+    (uint16_t *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 4)],
     0,
     0,
     (MOTION_FLAGS_mb)4u,
     0.0,
     0);
-  v0->be_flag_4 &= ~2u;
+  model->be_flag_4 &= ~2u;
 }
 
 //======================================================================
@@ -1849,51 +1841,51 @@ void wep37Init()
 // 1.1.0 FO: 0x00383070 | RVA: 0x00383C70 | VA: 0x00783C70 | code: same
 // called by: weskerModelInit
 //======================================================================
-void __cdecl wep43Init(__int16 a1)
+void wep43Init(int16_t a1)
 {
-  cModel *v1; // esi
-  cModel *v2; // edi
-  cModelInfo *v3; // eax
-  cModelInfo *v4; // eax
-  int v5; // ecx
-  Vec a4; // [esp+10h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+1Ch] [ebp-10h] BYREF
+  cModel *pEm;
+  cModel *model;
+  cModelInfo *modelInfo;
+  cModelInfo *modelInfo2;
+  int v5;
+  Vec vec2;
+  Vec vec3;
 
-  v1 = g_pPl;
-  v2 = g_pWp;
-  v3 = cModInfoMgr::create(
+  pEm = g_pPl;
+  model = g_pWp;
+  modelInfo = cModInfoMgr::create(
          &sscrnModInfoMgr,
-         (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 7)],
+         (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 7)],
          (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
-  cModel::addModel(v1, v3);
-  v4 = cModInfoMgr::create(
+  cModel::addModel(pEm, modelInfo);
+  modelInfo2 = cModInfoMgr::create(
          &sscrnModInfoMgr,
          (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x16]),
          (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
-  cModel::addModel(v1, v4);
+  cModel::addModel(pEm, modelInfo2);
   if ( a1 )
-    v5 = *((_DWORD *)SubScreenWk.pWepDat_20C + 6);
+    v5 = *((uint32_t *)SubScreenWk.pWepDat_20C + 6);
   else
-    v5 = *((_DWORD *)SubScreenWk.pWepDat_20C + 5);
+    v5 = *((uint32_t *)SubScreenWk.pWepDat_20C + 5);
   cModel::modelInit(
-    v2,
+    model,
     (cModelData *)&SubScreenWk.pWepDat_20C[v5],
-    (uint32_t)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 4)]);
-  v2->childParts_F4->pParent_6C = cModel::getPartsPtr(v1, 0xA);
-  v2->scale_AC.z = 1.0;
-  v2->scale_AC.y = 1.0;
-  v2->scale_AC.x = 1.0;
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 1000.0;
-  a5.y = 1000.0;
-  a5.z = 0.0;
-  cLightInfo::init2(&v2->LightInfo_164, 0, 1, &a4, &a5, 1u);
+    (uint32_t)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 4)]);
+  model->childParts_F4->pParent_6C = cModel::getPartsPtr(pEm, 0xA);
+  model->scale_AC.z = 1.0;
+  model->scale_AC.y = 1.0;
+  model->scale_AC.x = 1.0;
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 1000.0;
+  vec3.y = 1000.0;
+  vec3.z = 0.0;
+  cLightInfo::init2(&model->LightInfo_164, 0, 1, &vec2, &vec3, 1u);
   MotionSetCore(
-    v1,
-    &v1->Motion_1D8,
-    (uint16_t *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 8)],
+    pEm,
+    &pEm->Motion_1D8,
+    (uint16_t *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 8)],
     0,
     0,
     (MOTION_FLAGS_mb)4u,
@@ -1909,44 +1901,44 @@ void __cdecl wep43Init(__int16 a1)
 //======================================================================
 void wep44Init()
 {
-  cModel *v0; // esi
-  cModel *v1; // edi
-  cModelInfo *v2; // eax
-  cModelInfo *v3; // eax
-  Vec a4; // [esp+10h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+1Ch] [ebp-10h] BYREF
+  cModel *model;
+  cModel *pEm;
+  cModelInfo *modelInfo;
+  cModelInfo *modelInfo2;
+  Vec vec2;
+  Vec vec3;
 
-  v0 = g_pWp;
-  v1 = g_pPl;
-  v2 = cModInfoMgr::create(
+  model = g_pWp;
+  pEm = g_pPl;
+  modelInfo = cModInfoMgr::create(
          &sscrnModInfoMgr,
          (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x12]),
          (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
-  cModel::addModel(v1, v2);
-  v3 = cModInfoMgr::create(
+  cModel::addModel(pEm, modelInfo);
+  modelInfo2 = cModInfoMgr::create(
          &sscrnModInfoMgr,
          (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x18]),
          (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
-  cModel::addModel(v1, v3);
+  cModel::addModel(pEm, modelInfo2);
   cModel::modelInit(
-    v0,
-    (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 5)],
-    (uint32_t)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 4)]);
-  v0->childParts_F4->pParent_6C = cModel::getPartsPtr(v1, 0xA);
-  v0->scale_AC.z = 1.0;
-  v0->scale_AC.y = 1.0;
-  v0->scale_AC.x = 1.0;
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 1000.0;
-  a5.y = 1000.0;
-  a5.z = 0.0;
-  cLightInfo::init2(&v0->LightInfo_164, 0, 1, &a4, &a5, 1u);
+    model,
+    (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 5)],
+    (uint32_t)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 4)]);
+  model->childParts_F4->pParent_6C = cModel::getPartsPtr(pEm, 0xA);
+  model->scale_AC.z = 1.0;
+  model->scale_AC.y = 1.0;
+  model->scale_AC.x = 1.0;
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 1000.0;
+  vec3.y = 1000.0;
+  vec3.z = 0.0;
+  cLightInfo::init2(&model->LightInfo_164, 0, 1, &vec2, &vec3, 1u);
   MotionSetCore(
-    v1,
-    &v1->Motion_1D8,
-    (uint16_t *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 8)],
+    pEm,
+    &pEm->Motion_1D8,
+    (uint16_t *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 8)],
     0,
     0,
     (MOTION_FLAGS_mb)4u,
@@ -1960,135 +1952,135 @@ void wep44Init()
 // 1.1.0 FO: 0x00383350 | RVA: 0x00383F50 | VA: 0x00783F50 | code: same
 // called by: weskerModelInit
 //======================================================================
-void __cdecl wep45Init(unsigned __int16 wep_no, uint8_t wep_type)
+void wep45Init(uint16_t wep_no, uint8_t wep_type)
 {
-  cModel *v2; // esi
-  cModel *v3; // edi
-  cModelInfo *v4; // eax
-  cModelInfo *v5; // eax
-  uint32_t *pOption_50; // ecx
-  uint32_t v7; // eax
-  uint32_t *v8; // edx
-  uint32_t v9; // ecx
-  uint32_t *v10; // ecx
-  uint32_t *v11; // ecx
-  uint32_t *v12; // ecx
-  uint32_t *v13; // ecx
-  uint32_t *v14; // ecx
-  ITEM_ID v15; // ax
-  uint8_t *pWepDat_20C; // eax
-  int v17; // ecx
-  Vec a4; // [esp+14h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+20h] [ebp-10h] BYREF
+  cModel *model;
+  cModel *pEm;
+  cModelInfo *modelInfo;
+  cModelInfo *modelInfo2;
+  uint32_t *pOption;
+  uint32_t v7;
+  uint32_t *v8;
+  uint32_t v9;
+  uint32_t *pOption2;
+  uint32_t *pOption3;
+  uint32_t *pOption4;
+  uint32_t *pOption5;
+  uint32_t *pOption6;
+  ITEM_ID weaponNo2WeaponIdRet;
+  uint8_t *pWepDat;
+  int v17;
+  Vec vec2;
+  Vec vec3;
 
-  v2 = g_pWp;
-  v3 = g_pPl;
-  v4 = cModInfoMgr::create(
+  model = g_pWp;
+  pEm = g_pPl;
+  modelInfo = cModInfoMgr::create(
          &sscrnModInfoMgr,
-         (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 4)],
+         (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 4)],
          (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
-  cModel::addModel(v3, v4);
-  v5 = cModInfoMgr::create(
+  cModel::addModel(pEm, modelInfo);
+  modelInfo2 = cModInfoMgr::create(
          &sscrnModInfoMgr,
          (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x14]),
          (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
-  cModel::addModel(v3, v5);
+  cModel::addModel(pEm, modelInfo2);
   switch ( wep_no )
   {
-    case 0x16u:
-      pOption_50 = pG->pOption_50;
-      v7 = pOption_50[0x6A];
-      v8 = pOption_50;
-      v9 = pOption_50[0x6D];
+    case WEP_INCENDIARY_GRENADE:
+      pOption = pG->pOption_50;
+      v7 = pOption[0x6A];
+      v8 = pOption;
+      v9 = pOption[0x6D];
       break;
-    case 0x17u:
-      v10 = pG->pOption_50;
-      v7 = v10[0x6A];
-      v8 = v10;
-      v9 = v10[0x6F];
+    case WEP_FLASH_GRENADE:
+      pOption2 = pG->pOption_50;
+      v7 = pOption2[0x6A];
+      v8 = pOption2;
+      v9 = pOption2[0x6F];
       break;
-    case 0x19u:
-      v11 = pG->pOption_50;
-      v7 = v11[0x7D];
-      v8 = v11;
-      v9 = v11[0x7E];
+    case WEP_CHICKEN_EGG:
+      pOption3 = pG->pOption_50;
+      v7 = pOption3[0x7D];
+      v8 = pOption3;
+      v9 = pOption3[0x7E];
       break;
-    case 0x1Fu:
-      v12 = pG->pOption_50;
-      v7 = v12[0x7D];
-      v8 = v12;
-      v9 = v12[0x7F];
+    case WEP_BROWN_CHICKEN_EGG:
+      pOption4 = pG->pOption_50;
+      v7 = pOption4[0x7D];
+      v8 = pOption4;
+      v9 = pOption4[0x7F];
       break;
-    case 0x20u:
-      v13 = pG->pOption_50;
-      v7 = v13[0x7D];
-      v8 = v13;
-      v9 = v13[0x80];
+    case WEP_GOLD_CHICKEN_EGG:
+      pOption5 = pG->pOption_50;
+      v7 = pOption5[0x7D];
+      v8 = pOption5;
+      v9 = pOption5[0x80];
       break;
     default:
-      v14 = pG->pOption_50;
-      v7 = v14[0x6A];
-      v8 = v14;
-      v9 = v14[0x6B];
+      pOption6 = pG->pOption_50;
+      v7 = pOption6[0x6A];
+      v8 = pOption6;
+      v9 = pOption6[0x6B];
       break;
   }
-  cModel::modelInit(v2, (cModelData *)((char *)v8 + v7), (uint32_t)v8 + v9);
-  v2->childParts_F4->pParent_6C = cModel::getPartsPtr(v3, 0xA);
-  v2->childParts_F4->pos_94.x = -95.0;
-  v2->childParts_F4->pos_94.y = -30.0;
-  v2->childParts_F4->pos_94.z = -5.0;
-  v2->childParts_F4->ang_A0.x = 1.5707964;
-  v2->childParts_F4->ang_A0.y = 0.0;
-  v2->childParts_F4->ang_A0.z = 0.0;
-  if ( wep_no == 0x19 || wep_no > 0x1Eu && wep_no <= 0x20u )
+  cModel::modelInit(model, (cModelData *)((char *)v8 + v7), (uint32_t)v8 + v9);
+  model->childParts_F4->pParent_6C = cModel::getPartsPtr(pEm, 0xA);
+  model->childParts_F4->pos_94.x = -95.0;
+  model->childParts_F4->pos_94.y = -30.0;
+  model->childParts_F4->pos_94.z = -5.0;
+  model->childParts_F4->ang_A0.x = 1.5707964;
+  model->childParts_F4->ang_A0.y = 0.0;
+  model->childParts_F4->ang_A0.z = 0.0;
+  if ( wep_no == WEP_CHICKEN_EGG || wep_no > 0x1Eu && wep_no <= WEP_GOLD_CHICKEN_EGG )
   {
-    v2->childParts_F4->scale_AC.z = 0.5;
-    v2->childParts_F4->scale_AC.y = 0.5;
-    v2->childParts_F4->scale_AC.x = 0.5;
+    model->childParts_F4->scale_AC.z = 0.5;
+    model->childParts_F4->scale_AC.y = 0.5;
+    model->childParts_F4->scale_AC.x = 0.5;
   }
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 1000.0;
-  a5.y = 1000.0;
-  a5.z = 0.0;
-  cLightInfo::init2(&v2->LightInfo_164, 0, 1, &a4, &a5, 1u);
-  v15 = WeaponNo2WeaponId(wep_no, wep_type);
-  if ( cItemMgr::bulletNum_0(&ItemMgr, v15) )
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 1000.0;
+  vec3.y = 1000.0;
+  vec3.z = 0.0;
+  cLightInfo::init2(&model->LightInfo_164, 0, 1, &vec2, &vec3, 1u);
+  weaponNo2WeaponIdRet = WeaponNo2WeaponId(wep_no, wep_type);
+  if ( cItemMgr::bulletNum_0(&ItemMgr, weaponNo2WeaponIdRet) )
   {
     switch ( wep_no )
     {
-      case 0x13u:
-      case 0x16u:
-      case 0x17u:
-        pWepDat_20C = SubScreenWk.pWepDat_20C;
-        v17 = *((_DWORD *)SubScreenWk.pWepDat_20C + 6);
+      case WEP_HAND_GRENADE:
+      case WEP_INCENDIARY_GRENADE:
+      case WEP_FLASH_GRENADE:
+        pWepDat = SubScreenWk.pWepDat_20C;
+        v17 = *((uint32_t *)SubScreenWk.pWepDat_20C + 6);
         goto LABEL_17;
-      case 0x19u:
-      case 0x1Fu:
-      case 0x20u:
-        pWepDat_20C = SubScreenWk.pWepDat_20C;
-        v17 = *((_DWORD *)SubScreenWk.pWepDat_20C + 7);
+      case WEP_CHICKEN_EGG:
+      case WEP_BROWN_CHICKEN_EGG:
+      case WEP_GOLD_CHICKEN_EGG:
+        pWepDat = SubScreenWk.pWepDat_20C;
+        v17 = *((uint32_t *)SubScreenWk.pWepDat_20C + 7);
 LABEL_17:
-        MotionSetCore(v3, &v3->Motion_1D8, (uint16_t *)&pWepDat_20C[v17], 0, 0, (MOTION_FLAGS_mb)4u, 0.0, 0);
+        MotionSetCore(pEm, &pEm->Motion_1D8, (uint16_t *)&pWepDat[v17], 0, 0, (MOTION_FLAGS_mb)4u, 0.0, 0);
         break;
       default:
         break;
     }
-    v2->be_flag_4 |= 2u;
+    model->be_flag_4 |= 2u;
   }
   else
   {
     MotionSetCore(
-      v3,
-      &v3->Motion_1D8,
-      (uint16_t *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 5)],
+      pEm,
+      &pEm->Motion_1D8,
+      (uint16_t *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 5)],
       0,
       0,
       (MOTION_FLAGS_mb)4u,
       0.0,
       0);
-    v2->be_flag_4 &= ~2u;
+    model->be_flag_4 &= ~2u;
   }
 }
 
@@ -2100,44 +2092,44 @@ LABEL_17:
 //======================================================================
 void wep47Init()
 {
-  cModel *v0; // esi
-  cModel *v1; // edi
-  cModelInfo *v2; // eax
-  cModelInfo *v3; // eax
-  Vec a4; // [esp+10h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+1Ch] [ebp-10h] BYREF
+  cModel *model;
+  cModel *pEm;
+  cModelInfo *modelInfo;
+  cModelInfo *modelInfo2;
+  Vec vec2;
+  Vec vec3;
 
-  v0 = g_pWp;
-  v1 = g_pPl;
-  v2 = cModInfoMgr::create(
+  model = g_pWp;
+  pEm = g_pPl;
+  modelInfo = cModInfoMgr::create(
          &sscrnModInfoMgr,
-         (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 6)],
+         (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 6)],
          (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
-  cModel::addModel(v1, v2);
-  v3 = cModInfoMgr::create(
+  cModel::addModel(pEm, modelInfo);
+  modelInfo2 = cModInfoMgr::create(
          &sscrnModInfoMgr,
          (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x16]),
          (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
-  cModel::addModel(v1, v3);
+  cModel::addModel(pEm, modelInfo2);
   cModel::modelInit(
-    v0,
-    (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 5)],
-    (uint32_t)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 4)]);
-  v0->childParts_F4->pParent_6C = cModel::getPartsPtr(v1, 0xA);
-  v0->scale_AC.z = 1.0;
-  v0->scale_AC.y = 1.0;
-  v0->scale_AC.x = 1.0;
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 1000.0;
-  a5.y = 1000.0;
-  a5.z = 0.0;
-  cLightInfo::init2(&v0->LightInfo_164, 0, 1, &a4, &a5, 1u);
+    model,
+    (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 5)],
+    (uint32_t)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 4)]);
+  model->childParts_F4->pParent_6C = cModel::getPartsPtr(pEm, 0xA);
+  model->scale_AC.z = 1.0;
+  model->scale_AC.y = 1.0;
+  model->scale_AC.x = 1.0;
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 1000.0;
+  vec3.y = 1000.0;
+  vec3.z = 0.0;
+  cLightInfo::init2(&model->LightInfo_164, 0, 1, &vec2, &vec3, 1u);
   MotionSetCore(
-    v1,
-    &v1->Motion_1D8,
-    (uint16_t *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 7)],
+    pEm,
+    &pEm->Motion_1D8,
+    (uint16_t *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 7)],
     0,
     0,
     (MOTION_FLAGS_mb)4u,
@@ -2153,51 +2145,51 @@ void wep47Init()
 //======================================================================
 void wep00Init()
 {
-  cModel *v0; // esi
-  cModel *v1; // edi
-  cModelInfo *v2; // eax
-  cModelInfo *v3; // eax
-  Vec a4; // [esp+10h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+1Ch] [ebp-10h] BYREF
+  cModel *model;
+  cModel *pEm;
+  cModelInfo *modelInfo;
+  cModelInfo *modelInfo2;
+  Vec vec2;
+  Vec vec3;
 
-  v0 = g_pWp;
-  v1 = g_pPl;
-  v2 = cModInfoMgr::create(
+  model = g_pWp;
+  pEm = g_pPl;
+  modelInfo = cModInfoMgr::create(
          &sscrnModInfoMgr,
          (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x12]),
          (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
-  cModel::addModel(v1, v2);
-  v3 = cModInfoMgr::create(
+  cModel::addModel(pEm, modelInfo);
+  modelInfo2 = cModInfoMgr::create(
          &sscrnModInfoMgr,
          (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x14]),
          (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
-  cModel::addModel(v1, v3);
+  cModel::addModel(pEm, modelInfo2);
   cModel::modelInit(
-    v0,
-    (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 5)],
-    (uint32_t)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 4)]);
-  v0->childParts_F4->pParent_6C = cModel::getPartsPtr(v1, 0xA);
-  v0->scale_AC.z = 0.0;
-  v0->be_flag_4 &= ~2u;
-  v0->scale_AC.y = 0.0;
-  v0->scale_AC.x = 0.0;
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 1000.0;
-  a5.y = 1000.0;
-  a5.z = 0.0;
-  cLightInfo::init2(&v0->LightInfo_164, 0, 1, &a4, &a5, 1u);
+    model,
+    (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 5)],
+    (uint32_t)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 4)]);
+  model->childParts_F4->pParent_6C = cModel::getPartsPtr(pEm, 0xA);
+  model->scale_AC.z = 0.0;
+  model->be_flag_4 &= ~2u;
+  model->scale_AC.y = 0.0;
+  model->scale_AC.x = 0.0;
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 1000.0;
+  vec3.y = 1000.0;
+  vec3.z = 0.0;
+  cLightInfo::init2(&model->LightInfo_164, 0, 1, &vec2, &vec3, 1u);
   MotionSetCore(
-    v1,
-    &v1->Motion_1D8,
-    (uint16_t *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 8)],
+    pEm,
+    &pEm->Motion_1D8,
+    (uint16_t *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 8)],
     0,
     0,
     (MOTION_FLAGS_mb)4u,
     0.0,
     0);
-  v0->be_flag_4 &= ~2u;
+  model->be_flag_4 &= ~2u;
 }
 
 //======================================================================
@@ -2206,57 +2198,57 @@ void wep00Init()
 // 1.1.0 FO: 0x00383A00 | RVA: 0x00384600 | VA: 0x00784600 | code: same
 // called by: leonModelInit
 //======================================================================
-void __cdecl wep01Init(__int16 a1)
+void wep01Init(int16_t a1)
 {
-  cModel *v1; // esi
-  cModel *v2; // edi
-  cModelInfo *v3; // eax
-  cModelInfo *v4; // eax
-  Vec a4; // [esp+14h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+20h] [ebp-10h] BYREF
+  cModel *pEm;
+  cModel *model;
+  cModelInfo *modelInfo;
+  cModelInfo *modelInfo2;
+  Vec vec2;
+  Vec vec3;
 
-  v1 = g_pPl;
-  v2 = g_pWp;
-  v3 = cModInfoMgr::create(
+  pEm = g_pPl;
+  model = g_pWp;
+  modelInfo = cModInfoMgr::create(
          &sscrnModInfoMgr,
-         (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 7)],
+         (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 7)],
          (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
-  cModel::addModel(v1, v3);
-  v4 = cModInfoMgr::create(
+  cModel::addModel(pEm, modelInfo);
+  modelInfo2 = cModInfoMgr::create(
          &sscrnModInfoMgr,
          (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x18]),
          (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
-  cModel::addModel(v1, v4);
+  cModel::addModel(pEm, modelInfo2);
   if ( a1 )
   {
     if ( a1 == 1 )
       cModel::modelInit(
-        v2,
-        (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 6)],
-        (uint32_t)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 4)]);
+        model,
+        (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 6)],
+        (uint32_t)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 4)]);
   }
   else
   {
     cModel::modelInit(
-      v2,
-      (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 5)],
-      (uint32_t)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 4)]);
+      model,
+      (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 5)],
+      (uint32_t)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 4)]);
   }
-  v2->childParts_F4->pParent_6C = cModel::getPartsPtr(v1, 0xA);
-  v2->scale_AC.z = 1.0;
-  v2->scale_AC.y = 1.0;
-  v2->scale_AC.x = 1.0;
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 1000.0;
-  a5.y = 1000.0;
-  a5.z = 0.0;
-  cLightInfo::init2(&v2->LightInfo_164, 0, 1, &a4, &a5, 1u);
+  model->childParts_F4->pParent_6C = cModel::getPartsPtr(pEm, 0xA);
+  model->scale_AC.z = 1.0;
+  model->scale_AC.y = 1.0;
+  model->scale_AC.x = 1.0;
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 1000.0;
+  vec3.y = 1000.0;
+  vec3.z = 0.0;
+  cLightInfo::init2(&model->LightInfo_164, 0, 1, &vec2, &vec3, 1u);
   MotionSetCore(
-    v1,
-    &v1->Motion_1D8,
-    (uint16_t *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 8)],
+    pEm,
+    &pEm->Motion_1D8,
+    (uint16_t *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 8)],
     0,
     0,
     (MOTION_FLAGS_mb)4u,
@@ -2270,57 +2262,57 @@ void __cdecl wep01Init(__int16 a1)
 // 1.1.0 FO: 0x00383BA0 | RVA: 0x003847A0 | VA: 0x007847A0 | code: same
 // called by: leonModelInit
 //======================================================================
-void __cdecl wep02Init(__int16 a1)
+void wep02Init(int16_t a1)
 {
-  cModel *v1; // esi
-  cModel *v2; // edi
-  cModelInfo *v3; // eax
-  cModelInfo *v4; // eax
-  Vec a4; // [esp+14h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+20h] [ebp-10h] BYREF
+  cModel *pEm;
+  cModel *model;
+  cModelInfo *modelInfo;
+  cModelInfo *modelInfo2;
+  Vec vec2;
+  Vec vec3;
 
-  v1 = g_pPl;
-  v2 = g_pWp;
-  v3 = cModInfoMgr::create(
+  pEm = g_pPl;
+  model = g_pWp;
+  modelInfo = cModInfoMgr::create(
          &sscrnModInfoMgr,
-         (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 7)],
+         (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 7)],
          (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
-  cModel::addModel(v1, v3);
-  v4 = cModInfoMgr::create(
+  cModel::addModel(pEm, modelInfo);
+  modelInfo2 = cModInfoMgr::create(
          &sscrnModInfoMgr,
          (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x18]),
          (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
-  cModel::addModel(v1, v4);
+  cModel::addModel(pEm, modelInfo2);
   if ( a1 )
   {
     if ( a1 == 1 )
       cModel::modelInit(
-        v2,
-        (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 6)],
-        (uint32_t)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 4)]);
+        model,
+        (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 6)],
+        (uint32_t)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 4)]);
   }
   else
   {
     cModel::modelInit(
-      v2,
-      (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 5)],
-      (uint32_t)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 4)]);
+      model,
+      (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 5)],
+      (uint32_t)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 4)]);
   }
-  v2->childParts_F4->pParent_6C = cModel::getPartsPtr(v1, 0xA);
-  v2->scale_AC.z = 1.0;
-  v2->scale_AC.y = 1.0;
-  v2->scale_AC.x = 1.0;
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 1000.0;
-  a5.y = 1000.0;
-  a5.z = 0.0;
-  cLightInfo::init2(&v2->LightInfo_164, 0, 1, &a4, &a5, 1u);
+  model->childParts_F4->pParent_6C = cModel::getPartsPtr(pEm, 0xA);
+  model->scale_AC.z = 1.0;
+  model->scale_AC.y = 1.0;
+  model->scale_AC.x = 1.0;
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 1000.0;
+  vec3.y = 1000.0;
+  vec3.z = 0.0;
+  cLightInfo::init2(&model->LightInfo_164, 0, 1, &vec2, &vec3, 1u);
   MotionSetCore(
-    v1,
-    &v1->Motion_1D8,
-    (uint16_t *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 8)],
+    pEm,
+    &pEm->Motion_1D8,
+    (uint16_t *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 8)],
     0,
     0,
     (MOTION_FLAGS_mb)4u,
@@ -2334,68 +2326,68 @@ void __cdecl wep02Init(__int16 a1)
 // 1.1.0 FO: 0x00383D40 | RVA: 0x00384940 | VA: 0x00784940 | code: same
 // called by: leonModelInit
 //======================================================================
-void __cdecl wep03Init(__int16 a1)
+void wep03Init(int16_t a1)
 {
-  cModel *v1; // esi
-  cModel *v2; // edi
-  cModelInfo *v3; // eax
-  cModelInfo *v4; // eax
-  uint8_t *pWepDat_20C; // eax
-  int v6; // edx
-  Vec a4; // [esp+14h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+20h] [ebp-10h] BYREF
+  cModel *pEm;
+  cModel *model;
+  cModelInfo *modelInfo;
+  cModelInfo *modelInfo2;
+  uint8_t *pWepDat;
+  int v6;
+  Vec vec2;
+  Vec vec3;
 
-  v1 = g_pPl;
-  v2 = g_pWp;
-  v3 = cModInfoMgr::create(
+  pEm = g_pPl;
+  model = g_pWp;
+  modelInfo = cModInfoMgr::create(
          &sscrnModInfoMgr,
-         (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 7)],
+         (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 7)],
          (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
-  cModel::addModel(v1, v3);
-  v4 = cModInfoMgr::create(
+  cModel::addModel(pEm, modelInfo);
+  modelInfo2 = cModInfoMgr::create(
          &sscrnModInfoMgr,
          (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x18]),
          (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
-  cModel::addModel(v1, v4);
+  cModel::addModel(pEm, modelInfo2);
   if ( a1 )
   {
     if ( a1 == 2 )
       cModel::modelInit(
-        v2,
-        (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 6)],
-        (uint32_t)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 4)]);
+        model,
+        (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 6)],
+        (uint32_t)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 4)]);
   }
   else
   {
     cModel::modelInit(
-      v2,
-      (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 5)],
-      (uint32_t)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 4)]);
+      model,
+      (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 5)],
+      (uint32_t)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 4)]);
   }
-  v2->childParts_F4->pParent_6C = cModel::getPartsPtr(v1, 0xA);
-  v2->scale_AC.z = 1.0;
-  v2->scale_AC.y = 1.0;
-  v2->scale_AC.x = 1.0;
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 1000.0;
-  a5.y = 1000.0;
-  a5.z = 0.0;
-  cLightInfo::init2(&v2->LightInfo_164, 0, 1, &a4, &a5, 1u);
+  model->childParts_F4->pParent_6C = cModel::getPartsPtr(pEm, 0xA);
+  model->scale_AC.z = 1.0;
+  model->scale_AC.y = 1.0;
+  model->scale_AC.x = 1.0;
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 1000.0;
+  vec3.y = 1000.0;
+  vec3.z = 0.0;
+  cLightInfo::init2(&model->LightInfo_164, 0, 1, &vec2, &vec3, 1u);
   if ( a1 )
   {
     if ( a1 != 2 )
       return;
-    pWepDat_20C = SubScreenWk.pWepDat_20C;
-    v6 = *((_DWORD *)SubScreenWk.pWepDat_20C + 9);
+    pWepDat = SubScreenWk.pWepDat_20C;
+    v6 = *((uint32_t *)SubScreenWk.pWepDat_20C + 9);
   }
   else
   {
-    pWepDat_20C = SubScreenWk.pWepDat_20C;
-    v6 = *((_DWORD *)SubScreenWk.pWepDat_20C + 8);
+    pWepDat = SubScreenWk.pWepDat_20C;
+    v6 = *((uint32_t *)SubScreenWk.pWepDat_20C + 8);
   }
-  MotionSetCore(v1, &v1->Motion_1D8, (uint16_t *)&pWepDat_20C[v6], 0, 0, (MOTION_FLAGS_mb)4u, 0.0, 0);
+  MotionSetCore(pEm, &pEm->Motion_1D8, (uint16_t *)&pWepDat[v6], 0, 0, (MOTION_FLAGS_mb)4u, 0.0, 0);
 }
 
 //======================================================================
@@ -2404,57 +2396,57 @@ void __cdecl wep03Init(__int16 a1)
 // 1.1.0 FO: 0x00383F00 | RVA: 0x00384B00 | VA: 0x00784B00 | code: same
 // called by: leonModelInit
 //======================================================================
-void __cdecl wep04Init(__int16 a1)
+void wep04Init(int16_t a1)
 {
-  cModel *v1; // esi
-  cModel *v2; // edi
-  cModelInfo *v3; // eax
-  cModelInfo *v4; // eax
-  Vec a4; // [esp+14h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+20h] [ebp-10h] BYREF
+  cModel *pEm;
+  cModel *model;
+  cModelInfo *modelInfo;
+  cModelInfo *modelInfo2;
+  Vec vec2;
+  Vec vec3;
 
-  v1 = g_pPl;
-  v2 = g_pWp;
-  v3 = cModInfoMgr::create(
+  pEm = g_pPl;
+  model = g_pWp;
+  modelInfo = cModInfoMgr::create(
          &sscrnModInfoMgr,
-         (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 7)],
+         (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 7)],
          (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
-  cModel::addModel(v1, v3);
-  v4 = cModInfoMgr::create(
+  cModel::addModel(pEm, modelInfo);
+  modelInfo2 = cModInfoMgr::create(
          &sscrnModInfoMgr,
          (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x18]),
          (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
-  cModel::addModel(v1, v4);
+  cModel::addModel(pEm, modelInfo2);
   if ( a1 )
   {
     if ( a1 == 1 )
       cModel::modelInit(
-        v2,
-        (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 6)],
-        (uint32_t)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 4)]);
+        model,
+        (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 6)],
+        (uint32_t)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 4)]);
   }
   else
   {
     cModel::modelInit(
-      v2,
-      (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 5)],
-      (uint32_t)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 4)]);
+      model,
+      (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 5)],
+      (uint32_t)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 4)]);
   }
-  v2->childParts_F4->pParent_6C = cModel::getPartsPtr(v1, 0xA);
-  v2->scale_AC.z = 1.0;
-  v2->scale_AC.y = 1.0;
-  v2->scale_AC.x = 1.0;
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 1000.0;
-  a5.y = 1000.0;
-  a5.z = 0.0;
-  cLightInfo::init2(&v2->LightInfo_164, 0, 1, &a4, &a5, 1u);
+  model->childParts_F4->pParent_6C = cModel::getPartsPtr(pEm, 0xA);
+  model->scale_AC.z = 1.0;
+  model->scale_AC.y = 1.0;
+  model->scale_AC.x = 1.0;
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 1000.0;
+  vec3.y = 1000.0;
+  vec3.z = 0.0;
+  cLightInfo::init2(&model->LightInfo_164, 0, 1, &vec2, &vec3, 1u);
   MotionSetCore(
-    v1,
-    &v1->Motion_1D8,
-    (uint16_t *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 8)],
+    pEm,
+    &pEm->Motion_1D8,
+    (uint16_t *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 8)],
     0,
     0,
     (MOTION_FLAGS_mb)4u,
@@ -2470,44 +2462,44 @@ void __cdecl wep04Init(__int16 a1)
 //======================================================================
 void wep05Init()
 {
-  cModel *v0; // esi
-  cModel *v1; // edi
-  cModelInfo *v2; // eax
-  cModelInfo *v3; // eax
-  Vec a4; // [esp+10h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+1Ch] [ebp-10h] BYREF
+  cModel *model;
+  cModel *pEm;
+  cModelInfo *modelInfo;
+  cModelInfo *modelInfo2;
+  Vec vec2;
+  Vec vec3;
 
-  v0 = g_pWp;
-  v1 = g_pPl;
-  v2 = cModInfoMgr::create(
+  model = g_pWp;
+  pEm = g_pPl;
+  modelInfo = cModInfoMgr::create(
          &sscrnModInfoMgr,
-         (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 6)],
+         (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 6)],
          (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
-  cModel::addModel(v1, v2);
-  v3 = cModInfoMgr::create(
+  cModel::addModel(pEm, modelInfo);
+  modelInfo2 = cModInfoMgr::create(
          &sscrnModInfoMgr,
-         (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 7)],
+         (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 7)],
          (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
-  cModel::addModel(v1, v3);
+  cModel::addModel(pEm, modelInfo2);
   cModel::modelInit(
-    v0,
-    (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 5)],
-    (uint32_t)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 4)]);
-  v0->childParts_F4->pParent_6C = cModel::getPartsPtr(v1, 0xA);
-  v0->scale_AC.z = 1.0;
-  v0->scale_AC.y = 1.0;
-  v0->scale_AC.x = 1.0;
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 1000.0;
-  a5.y = 1000.0;
-  a5.z = 0.0;
-  cLightInfo::init2(&v0->LightInfo_164, 0, 1, &a4, &a5, 1u);
+    model,
+    (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 5)],
+    (uint32_t)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 4)]);
+  model->childParts_F4->pParent_6C = cModel::getPartsPtr(pEm, 0xA);
+  model->scale_AC.z = 1.0;
+  model->scale_AC.y = 1.0;
+  model->scale_AC.x = 1.0;
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 1000.0;
+  vec3.y = 1000.0;
+  vec3.z = 0.0;
+  cLightInfo::init2(&model->LightInfo_164, 0, 1, &vec2, &vec3, 1u);
   MotionSetCore(
-    v1,
-    &v1->Motion_1D8,
-    (uint16_t *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 8)],
+    pEm,
+    &pEm->Motion_1D8,
+    (uint16_t *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 8)],
     0,
     0,
     (MOTION_FLAGS_mb)4u,
@@ -2521,59 +2513,59 @@ void wep05Init()
 // 1.1.0 FO: 0x00384210 | RVA: 0x00384E10 | VA: 0x00784E10 | code: same
 // called by: leonModelInit
 //======================================================================
-void __cdecl wep06Init(__int16 a1)
+void wep06Init(int16_t a1)
 {
-  cModel *v1; // esi
-  cModel *v2; // edi
-  cModelInfo *v3; // eax
-  cModelInfo *v4; // eax
-  uint8_t *pWepDat_20C; // eax
-  int v6; // edx
-  Vec a4; // [esp+14h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+20h] [ebp-10h] BYREF
+  cModel *pEm;
+  cModel *model;
+  cModelInfo *modelInfo;
+  cModelInfo *modelInfo2;
+  uint8_t *pWepDat;
+  int v6;
+  Vec vec2;
+  Vec vec3;
 
-  v1 = g_pPl;
-  v2 = g_pWp;
-  v3 = cModInfoMgr::create(
+  pEm = g_pPl;
+  model = g_pWp;
+  modelInfo = cModInfoMgr::create(
          &sscrnModInfoMgr,
-         (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 7)],
+         (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 7)],
          (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
-  cModel::addModel(v1, v3);
-  v4 = cModInfoMgr::create(
+  cModel::addModel(pEm, modelInfo);
+  modelInfo2 = cModInfoMgr::create(
          &sscrnModInfoMgr,
-         (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 8)],
+         (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 8)],
          (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
-  cModel::addModel(v1, v4);
+  cModel::addModel(pEm, modelInfo2);
   if ( !a1 )
   {
-    pWepDat_20C = SubScreenWk.pWepDat_20C;
-    v6 = *((_DWORD *)SubScreenWk.pWepDat_20C + 5);
+    pWepDat = SubScreenWk.pWepDat_20C;
+    v6 = *((uint32_t *)SubScreenWk.pWepDat_20C + 5);
 LABEL_5:
-    cModel::modelInit(v2, (cModelData *)&pWepDat_20C[v6], (uint32_t)&pWepDat_20C[*((_DWORD *)pWepDat_20C + 4)]);
+    cModel::modelInit(model, (cModelData *)&pWepDat[v6], (uint32_t)&pWepDat[*((uint32_t *)pWepDat + 4)]);
     goto LABEL_6;
   }
   if ( a1 == 1 )
   {
-    pWepDat_20C = SubScreenWk.pWepDat_20C;
-    v6 = *((_DWORD *)SubScreenWk.pWepDat_20C + 6);
+    pWepDat = SubScreenWk.pWepDat_20C;
+    v6 = *((uint32_t *)SubScreenWk.pWepDat_20C + 6);
     goto LABEL_5;
   }
 LABEL_6:
-  v2->childParts_F4->pParent_6C = cModel::getPartsPtr(v1, 0xA);
-  v2->scale_AC.z = 1.0;
-  v2->scale_AC.y = 1.0;
-  v2->scale_AC.x = 1.0;
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 1000.0;
-  a5.y = 1000.0;
-  a5.z = 0.0;
-  cLightInfo::init2(&v2->LightInfo_164, 0, 1, &a4, &a5, 1u);
+  model->childParts_F4->pParent_6C = cModel::getPartsPtr(pEm, 0xA);
+  model->scale_AC.z = 1.0;
+  model->scale_AC.y = 1.0;
+  model->scale_AC.x = 1.0;
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 1000.0;
+  vec3.y = 1000.0;
+  vec3.z = 0.0;
+  cLightInfo::init2(&model->LightInfo_164, 0, 1, &vec2, &vec3, 1u);
   MotionSetCore(
-    v1,
-    &v1->Motion_1D8,
-    (uint16_t *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 9)],
+    pEm,
+    &pEm->Motion_1D8,
+    (uint16_t *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 9)],
     0,
     0,
     (MOTION_FLAGS_mb)4u,
@@ -2589,44 +2581,44 @@ LABEL_6:
 //======================================================================
 void wep07Init()
 {
-  cModel *v0; // esi
-  cModel *v1; // edi
-  cModelInfo *v2; // eax
-  cModelInfo *v3; // eax
-  Vec a4; // [esp+10h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+1Ch] [ebp-10h] BYREF
+  cModel *model;
+  cModel *pEm;
+  cModelInfo *modelInfo;
+  cModelInfo *modelInfo2;
+  Vec vec2;
+  Vec vec3;
 
-  v0 = g_pWp;
-  v1 = g_pPl;
-  v2 = cModInfoMgr::create(
+  model = g_pWp;
+  pEm = g_pPl;
+  modelInfo = cModInfoMgr::create(
          &sscrnModInfoMgr,
-         (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 6)],
+         (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 6)],
          (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
-  cModel::addModel(v1, v2);
-  v3 = cModInfoMgr::create(
+  cModel::addModel(pEm, modelInfo);
+  modelInfo2 = cModInfoMgr::create(
          &sscrnModInfoMgr,
          (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x16]),
          (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
-  cModel::addModel(v1, v3);
+  cModel::addModel(pEm, modelInfo2);
   cModel::modelInit(
-    v0,
-    (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 4)],
-    (uint32_t)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 5)]);
-  v0->childParts_F4->pParent_6C = cModel::getPartsPtr(v1, 0xA);
-  v0->scale_AC.z = 1.0;
-  v0->scale_AC.y = 1.0;
-  v0->scale_AC.x = 1.0;
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 1000.0;
-  a5.y = 1000.0;
-  a5.z = 0.0;
-  cLightInfo::init2(&v0->LightInfo_164, 0, 1, &a4, &a5, 1u);
+    model,
+    (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 4)],
+    (uint32_t)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 5)]);
+  model->childParts_F4->pParent_6C = cModel::getPartsPtr(pEm, 0xA);
+  model->scale_AC.z = 1.0;
+  model->scale_AC.y = 1.0;
+  model->scale_AC.x = 1.0;
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 1000.0;
+  vec3.y = 1000.0;
+  vec3.z = 0.0;
+  cLightInfo::init2(&model->LightInfo_164, 0, 1, &vec2, &vec3, 1u);
   MotionSetCore(
-    v1,
-    &v1->Motion_1D8,
-    (uint16_t *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 7)],
+    pEm,
+    &pEm->Motion_1D8,
+    (uint16_t *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 7)],
     0,
     0,
     (MOTION_FLAGS_mb)4u,
@@ -2642,44 +2634,44 @@ void wep07Init()
 //======================================================================
 void wep08Init()
 {
-  cModel *v0; // esi
-  cModel *v1; // edi
-  cModelInfo *v2; // eax
-  cModelInfo *v3; // eax
-  Vec a4; // [esp+10h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+1Ch] [ebp-10h] BYREF
+  cModel *model;
+  cModel *pEm;
+  cModelInfo *modelInfo;
+  cModelInfo *modelInfo2;
+  Vec vec2;
+  Vec vec3;
 
-  v0 = g_pWp;
-  v1 = g_pPl;
-  v2 = cModInfoMgr::create(
+  model = g_pWp;
+  pEm = g_pPl;
+  modelInfo = cModInfoMgr::create(
          &sscrnModInfoMgr,
-         (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 6)],
+         (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 6)],
          (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
-  cModel::addModel(v1, v2);
-  v3 = cModInfoMgr::create(
+  cModel::addModel(pEm, modelInfo);
+  modelInfo2 = cModInfoMgr::create(
          &sscrnModInfoMgr,
          (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x19]),
          (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
-  cModel::addModel(v1, v3);
+  cModel::addModel(pEm, modelInfo2);
   cModel::modelInit(
-    v0,
-    (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 4)],
-    (uint32_t)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 5)]);
-  v0->childParts_F4->pParent_6C = cModel::getPartsPtr(v1, 0xA);
-  v0->scale_AC.z = 1.0;
-  v0->scale_AC.y = 1.0;
-  v0->scale_AC.x = 1.0;
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 1000.0;
-  a5.y = 1000.0;
-  a5.z = 0.0;
-  cLightInfo::init2(&v0->LightInfo_164, 0, 1, &a4, &a5, 1u);
+    model,
+    (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 4)],
+    (uint32_t)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 5)]);
+  model->childParts_F4->pParent_6C = cModel::getPartsPtr(pEm, 0xA);
+  model->scale_AC.z = 1.0;
+  model->scale_AC.y = 1.0;
+  model->scale_AC.x = 1.0;
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 1000.0;
+  vec3.y = 1000.0;
+  vec3.z = 0.0;
+  cLightInfo::init2(&model->LightInfo_164, 0, 1, &vec2, &vec3, 1u);
   MotionSetCore(
-    v1,
-    &v1->Motion_1D8,
-    (uint16_t *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 7)],
+    pEm,
+    &pEm->Motion_1D8,
+    (uint16_t *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 7)],
     0,
     0,
     (MOTION_FLAGS_mb)4u,
@@ -2693,66 +2685,66 @@ void wep08Init()
 // 1.1.0 FO: 0x00384680 | RVA: 0x00385280 | VA: 0x00785280 | code: same
 // called by: leonModelInit
 //======================================================================
-void __cdecl wep09Init(__int16 a1)
+void wep09Init(int16_t a1)
 {
-  cModel *v1; // esi
-  cModel *v2; // edi
-  cModelInfo *v3; // eax
-  cModelInfo *v4; // eax
-  uint8_t *pWepDat_20C; // eax
-  int v6; // edx
-  Vec a4; // [esp+14h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+20h] [ebp-10h] BYREF
+  cModel *pEm;
+  cModel *model;
+  cModelInfo *modelInfo;
+  cModelInfo *modelInfo2;
+  uint8_t *pWepDat;
+  int v6;
+  Vec vec2;
+  Vec vec3;
 
-  v1 = g_pPl;
-  v2 = g_pWp;
-  v3 = cModInfoMgr::create(
+  pEm = g_pPl;
+  model = g_pWp;
+  modelInfo = cModInfoMgr::create(
          &sscrnModInfoMgr,
-         (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 8)],
+         (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 8)],
          (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
-  cModel::addModel(v1, v3);
-  v4 = cModInfoMgr::create(
+  cModel::addModel(pEm, modelInfo);
+  modelInfo2 = cModInfoMgr::create(
          &sscrnModInfoMgr,
          (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x16]),
          (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
-  cModel::addModel(v1, v4);
+  cModel::addModel(pEm, modelInfo2);
   if ( a1 )
   {
     if ( a1 == 1 )
     {
-      pWepDat_20C = SubScreenWk.pWepDat_20C;
-      v6 = *((_DWORD *)SubScreenWk.pWepDat_20C + 6);
+      pWepDat = SubScreenWk.pWepDat_20C;
+      v6 = *((uint32_t *)SubScreenWk.pWepDat_20C + 6);
     }
     else
     {
       if ( a1 != 2 )
         goto LABEL_8;
-      pWepDat_20C = SubScreenWk.pWepDat_20C;
-      v6 = *((_DWORD *)SubScreenWk.pWepDat_20C + 7);
+      pWepDat = SubScreenWk.pWepDat_20C;
+      v6 = *((uint32_t *)SubScreenWk.pWepDat_20C + 7);
     }
-    cModel::modelInit(v2, (cModelData *)&pWepDat_20C[v6], (uint32_t)&pWepDat_20C[*((_DWORD *)pWepDat_20C + 4)]);
+    cModel::modelInit(model, (cModelData *)&pWepDat[v6], (uint32_t)&pWepDat[*((uint32_t *)pWepDat + 4)]);
     goto LABEL_8;
   }
   cModel::modelInit(
-    v2,
-    (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 5)],
-    (uint32_t)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 4)]);
+    model,
+    (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 5)],
+    (uint32_t)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 4)]);
 LABEL_8:
-  v2->childParts_F4->pParent_6C = cModel::getPartsPtr(v1, 0xA);
-  v2->scale_AC.z = 1.0;
-  v2->scale_AC.y = 1.0;
-  v2->scale_AC.x = 1.0;
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 1000.0;
-  a5.y = 1000.0;
-  a5.z = 0.0;
-  cLightInfo::init2(&v2->LightInfo_164, 0, 1, &a4, &a5, 1u);
+  model->childParts_F4->pParent_6C = cModel::getPartsPtr(pEm, 0xA);
+  model->scale_AC.z = 1.0;
+  model->scale_AC.y = 1.0;
+  model->scale_AC.x = 1.0;
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 1000.0;
+  vec3.y = 1000.0;
+  vec3.z = 0.0;
+  cLightInfo::init2(&model->LightInfo_164, 0, 1, &vec2, &vec3, 1u);
   MotionSetCore(
-    v1,
-    &v1->Motion_1D8,
-    (uint16_t *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 9)],
+    pEm,
+    &pEm->Motion_1D8,
+    (uint16_t *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 9)],
     0,
     0,
     (MOTION_FLAGS_mb)4u,
@@ -2766,61 +2758,61 @@ LABEL_8:
 // 1.1.0 FO: 0x00384830 | RVA: 0x00385430 | VA: 0x00785430 | code: same
 // called by: leonModelInit
 //======================================================================
-void __cdecl wep10Init(__int16 a1)
+void wep10Init(int16_t a1)
 {
-  cModel *v1; // esi
-  cModel *v2; // edi
-  cModelInfo *v3; // eax
-  cModelInfo *v4; // eax
-  int v5; // edx
-  Vec a4; // [esp+14h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+20h] [ebp-10h] BYREF
+  cModel *pEm;
+  cModel *model;
+  cModelInfo *modelInfo;
+  cModelInfo *modelInfo2;
+  int v5;
+  Vec vec2;
+  Vec vec3;
 
-  v1 = g_pPl;
-  v2 = g_pWp;
-  v3 = cModInfoMgr::create(
+  pEm = g_pPl;
+  model = g_pWp;
+  modelInfo = cModInfoMgr::create(
          &sscrnModInfoMgr,
-         (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 8)],
+         (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 8)],
          (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
-  cModel::addModel(v1, v3);
-  v4 = cModInfoMgr::create(
+  cModel::addModel(pEm, modelInfo);
+  modelInfo2 = cModInfoMgr::create(
          &sscrnModInfoMgr,
          (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x16]),
          (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
-  cModel::addModel(v1, v4);
+  cModel::addModel(pEm, modelInfo2);
   if ( a1 )
   {
     if ( a1 == 1 )
-      v5 = *((_DWORD *)SubScreenWk.pWepDat_20C + 6);
+      v5 = *((uint32_t *)SubScreenWk.pWepDat_20C + 6);
     else
-      v5 = *((_DWORD *)SubScreenWk.pWepDat_20C + 7);
+      v5 = *((uint32_t *)SubScreenWk.pWepDat_20C + 7);
     cModel::modelInit(
-      v2,
+      model,
       (cModelData *)&SubScreenWk.pWepDat_20C[v5],
-      (uint32_t)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 4)]);
+      (uint32_t)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 4)]);
   }
   else
   {
     cModel::modelInit(
-      v2,
-      (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 5)],
-      (uint32_t)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 4)]);
+      model,
+      (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 5)],
+      (uint32_t)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 4)]);
   }
-  v2->childParts_F4->pParent_6C = cModel::getPartsPtr(v1, 0xA);
-  v2->scale_AC.z = 1.0;
-  v2->scale_AC.y = 1.0;
-  v2->scale_AC.x = 1.0;
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 1000.0;
-  a5.y = 1000.0;
-  a5.z = 0.0;
-  cLightInfo::init2(&v2->LightInfo_164, 0, 1, &a4, &a5, 1u);
+  model->childParts_F4->pParent_6C = cModel::getPartsPtr(pEm, 0xA);
+  model->scale_AC.z = 1.0;
+  model->scale_AC.y = 1.0;
+  model->scale_AC.x = 1.0;
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 1000.0;
+  vec3.y = 1000.0;
+  vec3.z = 0.0;
+  cLightInfo::init2(&model->LightInfo_164, 0, 1, &vec2, &vec3, 1u);
   MotionSetCore(
-    v1,
-    &v1->Motion_1D8,
-    (uint16_t *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 9)],
+    pEm,
+    &pEm->Motion_1D8,
+    (uint16_t *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 9)],
     0,
     0,
     (MOTION_FLAGS_mb)4u,
@@ -2834,78 +2826,78 @@ void __cdecl wep10Init(__int16 a1)
 // 1.1.0 FO: 0x003849D0 | RVA: 0x003855D0 | VA: 0x007855D0 | code: same
 // called by: leonModelInit
 //======================================================================
-void __cdecl wep11Init(__int16 a1)
+void wep11Init(int16_t a1)
 {
-  cModel *v1; // esi
-  cModel *v2; // edi
-  cModelInfo *v3; // eax
-  cModelInfo *v4; // eax
-  uint8_t *pWepDat_20C; // eax
-  int v6; // ecx
-  int v7; // edx
-  uint8_t *v8; // eax
-  int v9; // ecx
-  Vec a4; // [esp+14h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+20h] [ebp-10h] BYREF
+  cModel *pEm;
+  cModel *model;
+  cModelInfo *modelInfo;
+  cModelInfo *modelInfo2;
+  uint8_t *pWepDat;
+  int v6;
+  int v7;
+  uint8_t *pWepDat2;
+  int v9;
+  Vec vec2;
+  Vec vec3;
 
-  v1 = g_pPl;
-  v2 = g_pWp;
-  v3 = cModInfoMgr::create(
+  pEm = g_pPl;
+  model = g_pWp;
+  modelInfo = cModInfoMgr::create(
          &sscrnModInfoMgr,
-         (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 9)],
+         (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 9)],
          (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
-  cModel::addModel(v1, v3);
-  v4 = cModInfoMgr::create(
+  cModel::addModel(pEm, modelInfo);
+  modelInfo2 = cModInfoMgr::create(
          &sscrnModInfoMgr,
          (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x15]),
          (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
-  cModel::addModel(v1, v4);
+  cModel::addModel(pEm, modelInfo2);
   if ( a1 == 1 )
   {
-    pWepDat_20C = SubScreenWk.pWepDat_20C;
-    v7 = *((_DWORD *)SubScreenWk.pWepDat_20C + 6);
+    pWepDat = SubScreenWk.pWepDat_20C;
+    v7 = *((uint32_t *)SubScreenWk.pWepDat_20C + 6);
     goto LABEL_8;
   }
   if ( a1 == 2 )
   {
-    pWepDat_20C = SubScreenWk.pWepDat_20C;
-    v7 = *((_DWORD *)SubScreenWk.pWepDat_20C + 7);
+    pWepDat = SubScreenWk.pWepDat_20C;
+    v7 = *((uint32_t *)SubScreenWk.pWepDat_20C + 7);
 LABEL_8:
-    v6 = *((_DWORD *)pWepDat_20C + 4);
+    v6 = *((uint32_t *)pWepDat + 4);
     goto LABEL_9;
   }
-  pWepDat_20C = SubScreenWk.pWepDat_20C;
-  v6 = *((_DWORD *)SubScreenWk.pWepDat_20C + 4);
+  pWepDat = SubScreenWk.pWepDat_20C;
+  v6 = *((uint32_t *)SubScreenWk.pWepDat_20C + 4);
   if ( a1 == 3 )
-    v7 = *((_DWORD *)SubScreenWk.pWepDat_20C + 8);
+    v7 = *((uint32_t *)SubScreenWk.pWepDat_20C + 8);
   else
-    v7 = *((_DWORD *)SubScreenWk.pWepDat_20C + 5);
+    v7 = *((uint32_t *)SubScreenWk.pWepDat_20C + 5);
 LABEL_9:
-  cModel::modelInit(v2, (cModelData *)&pWepDat_20C[v7], (uint32_t)&pWepDat_20C[v6]);
-  v2->childParts_F4->pParent_6C = cModel::getPartsPtr(v1, 0xA);
-  v2->scale_AC.z = 1.0;
-  v2->scale_AC.y = 1.0;
-  v2->scale_AC.x = 1.0;
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 1000.0;
-  a5.y = 1000.0;
-  a5.z = 0.0;
-  cLightInfo::init2(&v2->LightInfo_164, 0, 1, &a4, &a5, 1u);
+  cModel::modelInit(model, (cModelData *)&pWepDat[v7], (uint32_t)&pWepDat[v6]);
+  model->childParts_F4->pParent_6C = cModel::getPartsPtr(pEm, 0xA);
+  model->scale_AC.z = 1.0;
+  model->scale_AC.y = 1.0;
+  model->scale_AC.x = 1.0;
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 1000.0;
+  vec3.y = 1000.0;
+  vec3.z = 0.0;
+  cLightInfo::init2(&model->LightInfo_164, 0, 1, &vec2, &vec3, 1u);
   switch ( a1 )
   {
     case 0:
     case 1:
-      v8 = SubScreenWk.pWepDat_20C;
-      v9 = *((_DWORD *)SubScreenWk.pWepDat_20C + 0xB);
+      pWepDat2 = SubScreenWk.pWepDat_20C;
+      v9 = *((uint32_t *)SubScreenWk.pWepDat_20C + 0xB);
       goto LABEL_12;
     case 2:
     case 3:
-      v8 = SubScreenWk.pWepDat_20C;
-      v9 = *((_DWORD *)SubScreenWk.pWepDat_20C + 0xC);
+      pWepDat2 = SubScreenWk.pWepDat_20C;
+      v9 = *((uint32_t *)SubScreenWk.pWepDat_20C + 0xC);
 LABEL_12:
-      MotionSetCore(v1, &v1->Motion_1D8, (uint16_t *)&v8[v9], 0, 0, (MOTION_FLAGS_mb)4u, 0.0, 0);
+      MotionSetCore(pEm, &pEm->Motion_1D8, (uint16_t *)&pWepDat2[v9], 0, 0, (MOTION_FLAGS_mb)4u, 0.0, 0);
       break;
     default:
       return;
@@ -2920,65 +2912,65 @@ LABEL_12:
 //======================================================================
 void wep12Init()
 {
-  cModel *v0; // esi
-  cModel *v1; // edi
-  cModelInfo *v2; // eax
-  cModelInfo *v3; // eax
-  bool v4; // zf
-  uint8_t *pWepDat_20C; // eax
-  MOTION_INFO *p_Motion_1D8; // edx
-  int v7; // ecx
-  float start_seq_frame; // [esp+0h] [ebp-2Ch]
-  Vec a4; // [esp+10h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+1Ch] [ebp-10h] BYREF
+  cModel *model;
+  cModel *pEm;
+  cModelInfo *modelInfo;
+  cModelInfo *modelInfo2;
+  bool flag;
+  uint8_t *pWepDat;
+  MOTION_INFO *p_Motion;
+  int v7;
+  float start_seq_frame;
+  Vec vec2;
+  Vec vec3;
 
-  v0 = g_pWp;
-  v1 = g_pPl;
-  v2 = cModInfoMgr::create(
+  model = g_pWp;
+  pEm = g_pPl;
+  modelInfo = cModInfoMgr::create(
          &sscrnModInfoMgr,
-         (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 6)],
+         (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 6)],
          (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
-  cModel::addModel(v1, v2);
-  v3 = cModInfoMgr::create(
+  cModel::addModel(pEm, modelInfo);
+  modelInfo2 = cModInfoMgr::create(
          &sscrnModInfoMgr,
          (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x16]),
          (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
-  cModel::addModel(v1, v3);
+  cModel::addModel(pEm, modelInfo2);
   cModel::modelInit(
-    v0,
-    (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 5)],
-    (uint32_t)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 4)]);
-  v0->childParts_F4->pParent_6C = cModel::getPartsPtr(v1, 0xA);
-  v0->scale_AC.z = 1.0;
-  v0->scale_AC.y = 1.0;
-  v0->scale_AC.x = 1.0;
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 1000.0;
-  a5.y = 1000.0;
-  a5.z = 0.0;
-  cLightInfo::init2(&v0->LightInfo_164, 0, 1, &a4, &a5, 1u);
+    model,
+    (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 5)],
+    (uint32_t)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 4)]);
+  model->childParts_F4->pParent_6C = cModel::getPartsPtr(pEm, 0xA);
+  model->scale_AC.z = 1.0;
+  model->scale_AC.y = 1.0;
+  model->scale_AC.x = 1.0;
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 1000.0;
+  vec3.y = 1000.0;
+  vec3.z = 0.0;
+  cLightInfo::init2(&model->LightInfo_164, 0, 1, &vec2, &vec3, 1u);
   if ( pG->plCostume_4FC9 != 4 )
   {
-    pWepDat_20C = SubScreenWk.pWepDat_20C;
+    pWepDat = SubScreenWk.pWepDat_20C;
     start_seq_frame = 0.0;
-    p_Motion_1D8 = &v1->Motion_1D8;
+    p_Motion = &pEm->Motion_1D8;
     goto LABEL_5;
   }
-  v4 = (Rnd() & 7) == 0;
-  pWepDat_20C = SubScreenWk.pWepDat_20C;
+  flag = (Rnd() & 7) == 0;
+  pWepDat = SubScreenWk.pWepDat_20C;
   start_seq_frame = 0.0;
-  p_Motion_1D8 = &v1->Motion_1D8;
-  if ( !v4 )
+  p_Motion = &pEm->Motion_1D8;
+  if ( !flag )
   {
 LABEL_5:
-    v7 = *((_DWORD *)pWepDat_20C + 7);
+    v7 = *((uint32_t *)pWepDat + 7);
     goto LABEL_6;
   }
-  v7 = *((_DWORD *)SubScreenWk.pWepDat_20C + 8);
+  v7 = *((uint32_t *)SubScreenWk.pWepDat_20C + 8);
 LABEL_6:
-  MotionSetCore(v1, p_Motion_1D8, (uint16_t *)&pWepDat_20C[v7], 0, 0, (MOTION_FLAGS_mb)4u, start_seq_frame, 0);
+  MotionSetCore(pEm, p_Motion, (uint16_t *)&pWepDat[v7], 0, 0, (MOTION_FLAGS_mb)4u, start_seq_frame, 0);
 }
 
 //======================================================================
@@ -2987,114 +2979,112 @@ LABEL_6:
 // 1.1.0 FO: 0x00384D70 | RVA: 0x00385970 | VA: 0x00785970 | code: same
 // called by: leonModelInit
 //======================================================================
-unsigned int __cdecl wep13Init(__int16 wep_type)
+uint32_t wep13Init(int16_t wep_type)
 {
-  cModel *v1; // ebx
-  cModel *v2; // esi
-  cModel *v3; // edi
-  cModelInfo *v4; // eax
-  cModelInfo *v5; // eax
-  cModelInfo *v6; // eax
-  cParts *PartsPtr; // eax
-  bool v8; // zf
-  cModelInfo *v9; // eax
-  cParts *v10; // eax
-  ITEM_ID v11; // ax
-  float start_seq_frame; // [esp+0h] [ebp-30h]
-  Vec a4; // [esp+14h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+20h] [ebp-10h] BYREF
+  cModel *model;
+  cModel *model2;
+  cModel *pEm;
+  cModelInfo *modelInfo;
+  cModelInfo *modelInfo2;
+  cModelInfo *modelInfo3;
+  cParts *PartsPtr;
+  bool flag;
+  cModelInfo *modelInfo4;
+  cParts *part;
+  ITEM_ID weaponNo2WeaponIdRet;
+  float start_seq_frame;
+  Vec vec2;
+  Vec vec3;
 
-  v1 = g_pBl;
-  v2 = g_pWp;
-  v3 = g_pPl;
-  v4 = cModInfoMgr::create(
+  model = g_pBl;
+  model2 = g_pWp;
+  pEm = g_pPl;
+  modelInfo = cModInfoMgr::create(
          &sscrnModInfoMgr,
-         (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 4)],
+         (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 4)],
          (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
-  cModel::addModel(v3, v4);
-  v5 = cModInfoMgr::create(
+  cModel::addModel(pEm, modelInfo);
+  modelInfo2 = cModInfoMgr::create(
          &sscrnModInfoMgr,
          (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x18]),
          (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
-  cModel::addModel(v3, v5);
-  v6 = cModel::modelInit(
-         v2,
+  cModel::addModel(pEm, modelInfo2);
+  modelInfo3 = cModel::modelInit(
+         model2,
          (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x76]),
          (uint32_t)pG->pOption_50 + pG->pOption_50[0x75]);
   if ( wep_type == 1 )
-    v6->color_8C = (GXColor)0xFFE0D0A0;
-  PartsPtr = cModel::getPartsPtr(v3, 0xA);
-  v8 = (dword_87BA98 & 1) == 0;
-  v2->childParts_F4->pParent_6C = PartsPtr;
-  if ( v8 )
+    modelInfo3->color_8C = (GXColor)0xFFE0D0A0;
+  PartsPtr = cModel::getPartsPtr(pEm, 0xA);
+  flag = (dword_87BA98 & 1) == 0;
+  model2->childParts_F4->pParent_6C = PartsPtr;
+  if ( flag )
   {
     dword_87BA98 |= 1u;
     ang0.x = 1.5707964;
     ang0.y = 0.0;
     ang0.z = -1.5707964;
   }
-  v9 = cModel::modelInit(
-         v1,
+  modelInfo4 = cModel::modelInit(
+         model,
          (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x70]),
          (uint32_t)pG->pOption_50 + pG->pOption_50[0x71]);
   if ( wep_type == 1 )
-    v9->color_8C = (GXColor)0xFF8078FF;
-  v10 = cModel::getPartsPtr(v2, 0);
-  cModel::setParent(v1, v10, &pos0, &ang0);
-  v1->matUpdate(v1);
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 1000.0;
-  a5.y = 1000.0;
-  a5.z = 0.0;
+    modelInfo4->color_8C = (GXColor)0xFF8078FF;
+  part = cModel::getPartsPtr(model2, 0);
+  cModel::setParent(model, part, &pos0, &ang0);
+  model->matUpdate(model);
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 1000.0;
+  vec3.y = 1000.0;
+  vec3.z = 0.0;
   g_bl_flag = 1;
-  cLightInfo::init2(&v1->LightInfo_164, 0, 1, &a4, &a5, 1u);
-  v2->scale_AC.z = 1.0;
-  v2->scale_AC.y = 1.0;
-  v2->scale_AC.x = 1.0;
-  a5.x = 0.0;
-  a5.y = 0.0;
-  a5.z = 0.0;
-  a4.x = 1000.0;
-  a4.y = 1000.0;
-  a4.z = 0.0;
-  cLightInfo::init2(&v2->LightInfo_164, 0, 1, &a5, &a4, 1u);
-  v11 = WeaponNo2WeaponId(0xDu, wep_type);
+  cLightInfo::init2(&model->LightInfo_164, 0, 1, &vec2, &vec3, 1u);
+  model2->scale_AC.z = 1.0;
+  model2->scale_AC.y = 1.0;
+  model2->scale_AC.x = 1.0;
+  vec3.x = 0.0;
+  vec3.y = 0.0;
+  vec3.z = 0.0;
+  vec2.x = 1000.0;
+  vec2.y = 1000.0;
+  vec2.z = 0.0;
+  cLightInfo::init2(&model2->LightInfo_164, 0, 1, &vec3, &vec2, 1u);
+  weaponNo2WeaponIdRet = WeaponNo2WeaponId(WEP_ROCKET_LAUNCHER_SPECIAL, wep_type);
   start_seq_frame = 0.0;
-  if ( cItemMgr::bulletNum_0(&ItemMgr, v11) )
+  if ( cItemMgr::bulletNum_0(&ItemMgr, weaponNo2WeaponIdRet) )
   {
     MotionSetCore(
-      v3,
-      &v3->Motion_1D8,
-      (uint16_t *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 5)],
+      pEm,
+      &pEm->Motion_1D8,
+      (uint16_t *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 5)],
       0,
       0,
       (MOTION_FLAGS_mb)4u,
       start_seq_frame,
       0);
-    v2->be_flag_4 |= 2u;
-    v1->be_flag_4 |= 2u;
+    model2->be_flag_4 |= 2u;
+    model->be_flag_4 |= 2u;
     return 2;
   }
   else
   {
     MotionSetCore(
-      v3,
-      &v3->Motion_1D8,
-      (uint16_t *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 6)],
+      pEm,
+      &pEm->Motion_1D8,
+      (uint16_t *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 6)],
       0,
       0,
       (MOTION_FLAGS_mb)4u,
       start_seq_frame,
       0);
-    v2->be_flag_4 &= ~2u;
-    v1->be_flag_4 &= ~2u;
+    model2->be_flag_4 &= ~2u;
+    model->be_flag_4 &= ~2u;
     return 0xFFFFFFFD;
   }
 }
-// 87BA78: using guessed type int g_bl_flag;
-// 87BA98: using guessed type int dword_87BA98;
 
 //======================================================================
 // wep14Init
@@ -3102,64 +3092,64 @@ unsigned int __cdecl wep13Init(__int16 wep_type)
 // 1.1.0 FO: 0x00385080 | RVA: 0x00385C80 | VA: 0x00785C80 | code: same
 // called by: leonModelInit
 //======================================================================
-void __cdecl wep14Init(__int16 a1)
+void wep14Init(int16_t a1)
 {
-  cModel *v1; // esi
-  cModel *v2; // edi
-  cModelInfo *v3; // eax
-  cModelInfo *v4; // eax
-  int v5; // ecx
-  cParts *PartsPtr; // ebx
-  cParts *v7; // eax
-  float start_seq_frame; // [esp+0h] [ebp-30h]
-  Vec a4; // [esp+14h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+20h] [ebp-10h] BYREF
+  cModel *model;
+  cModel *pEm;
+  cModelInfo *modelInfo;
+  cModelInfo *modelInfo2;
+  int v5;
+  cParts *PartsPtr;
+  cParts *part;
+  float start_seq_frame;
+  Vec vec2;
+  Vec vec3;
 
-  v1 = g_pWp;
-  v2 = g_pPl;
-  v3 = cModInfoMgr::create(
+  model = g_pWp;
+  pEm = g_pPl;
+  modelInfo = cModInfoMgr::create(
          &sscrnModInfoMgr,
-         (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 7)],
+         (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 7)],
          (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
-  cModel::addModel(v2, v3);
-  v4 = cModInfoMgr::create(
+  cModel::addModel(pEm, modelInfo);
+  modelInfo2 = cModInfoMgr::create(
          &sscrnModInfoMgr,
          (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x18]),
          (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
-  cModel::addModel(v2, v4);
+  cModel::addModel(pEm, modelInfo2);
   if ( a1 )
-    v5 = *((_DWORD *)SubScreenWk.pWepDat_20C + 6);
+    v5 = *((uint32_t *)SubScreenWk.pWepDat_20C + 6);
   else
-    v5 = *((_DWORD *)SubScreenWk.pWepDat_20C + 5);
+    v5 = *((uint32_t *)SubScreenWk.pWepDat_20C + 5);
   cModel::modelInit(
-    v1,
+    model,
     (cModelData *)&SubScreenWk.pWepDat_20C[v5],
-    (uint32_t)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 4)]);
-  PartsPtr = cModel::getPartsPtr(v2, 0xA);
-  cModel::getPartsPtr(v1, 1)->pParent_6C = PartsPtr;
-  v7 = cModel::getPartsPtr(v1, 1);
-  v7->pos_94.x = 0.0;
-  v7->pos_94.y = 0.0;
-  v7->pos_94.z = 0.0;
-  v7->ang_A0.x = 0.0;
-  v7->ang_A0.y = 0.0;
-  v7->ang_A0.z = 0.0;
-  v1->scale_AC.z = 1.0;
-  v1->scale_AC.y = 1.0;
-  v1->scale_AC.x = 1.0;
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 1000.0;
-  a5.y = 1000.0;
-  a5.z = 0.0;
-  cLightInfo::init2(&v1->LightInfo_164, 0, 1, &a4, &a5, 1u);
+    (uint32_t)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 4)]);
+  PartsPtr = cModel::getPartsPtr(pEm, 0xA);
+  cModel::getPartsPtr(model, 1)->pParent_6C = PartsPtr;
+  part = cModel::getPartsPtr(model, 1);
+  part->pos_94.x = 0.0;
+  part->pos_94.y = 0.0;
+  part->pos_94.z = 0.0;
+  part->ang_A0.x = 0.0;
+  part->ang_A0.y = 0.0;
+  part->ang_A0.z = 0.0;
+  model->scale_AC.z = 1.0;
+  model->scale_AC.y = 1.0;
+  model->scale_AC.x = 1.0;
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 1000.0;
+  vec3.y = 1000.0;
+  vec3.z = 0.0;
+  cLightInfo::init2(&model->LightInfo_164, 0, 1, &vec2, &vec3, 1u);
   start_seq_frame = 0.0;
   if ( a1 )
     MotionSetCore(
-      v2,
-      &v2->Motion_1D8,
-      (uint16_t *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 9)],
+      pEm,
+      &pEm->Motion_1D8,
+      (uint16_t *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 9)],
       0,
       0,
       (MOTION_FLAGS_mb)4u,
@@ -3167,9 +3157,9 @@ void __cdecl wep14Init(__int16 a1)
       0);
   else
     MotionSetCore(
-      v2,
-      &v2->Motion_1D8,
-      (uint16_t *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 8)],
+      pEm,
+      &pEm->Motion_1D8,
+      (uint16_t *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 8)],
       0,
       0,
       (MOTION_FLAGS_mb)4u,
@@ -3185,44 +3175,44 @@ void __cdecl wep14Init(__int16 a1)
 //======================================================================
 void wep15Init()
 {
-  cModel *v0; // esi
-  cModel *v1; // edi
-  cModelInfo *v2; // eax
-  cModelInfo *v3; // eax
-  Vec a4; // [esp+10h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+1Ch] [ebp-10h] BYREF
+  cModel *model;
+  cModel *pEm;
+  cModelInfo *modelInfo;
+  cModelInfo *modelInfo2;
+  Vec vec2;
+  Vec vec3;
 
-  v0 = g_pWp;
-  v1 = g_pPl;
-  v2 = cModInfoMgr::create(
+  model = g_pWp;
+  pEm = g_pPl;
+  modelInfo = cModInfoMgr::create(
          &sscrnModInfoMgr,
-         (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 6)],
+         (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 6)],
          (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
-  cModel::addModel(v1, v2);
-  v3 = cModInfoMgr::create(
+  cModel::addModel(pEm, modelInfo);
+  modelInfo2 = cModInfoMgr::create(
          &sscrnModInfoMgr,
-         (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 7)],
+         (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 7)],
          (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
-  cModel::addModel(v1, v3);
+  cModel::addModel(pEm, modelInfo2);
   cModel::modelInit(
-    v0,
-    (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 5)],
-    (uint32_t)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 4)]);
-  v0->childParts_F4->pParent_6C = cModel::getPartsPtr(v1, 0xA);
-  v0->scale_AC.z = 1.0;
-  v0->scale_AC.y = 1.0;
-  v0->scale_AC.x = 1.0;
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 1000.0;
-  a5.y = 1000.0;
-  a5.z = 0.0;
-  cLightInfo::init2(&v0->LightInfo_164, 0, 1, &a4, &a5, 1u);
+    model,
+    (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 5)],
+    (uint32_t)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 4)]);
+  model->childParts_F4->pParent_6C = cModel::getPartsPtr(pEm, 0xA);
+  model->scale_AC.z = 1.0;
+  model->scale_AC.y = 1.0;
+  model->scale_AC.x = 1.0;
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 1000.0;
+  vec3.y = 1000.0;
+  vec3.z = 0.0;
+  cLightInfo::init2(&model->LightInfo_164, 0, 1, &vec2, &vec3, 1u);
   MotionSetCore(
-    v1,
-    &v1->Motion_1D8,
-    (uint16_t *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 8)],
+    pEm,
+    &pEm->Motion_1D8,
+    (uint16_t *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 8)],
     0,
     0,
     (MOTION_FLAGS_mb)4u,
@@ -3238,44 +3228,44 @@ void wep15Init()
 //======================================================================
 void wep16Init()
 {
-  cModel *v0; // esi
-  cModel *v1; // edi
-  cModelInfo *v2; // eax
-  cModelInfo *v3; // eax
-  Vec a4; // [esp+10h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+1Ch] [ebp-10h] BYREF
+  cModel *model;
+  cModel *pEm;
+  cModelInfo *modelInfo;
+  cModelInfo *modelInfo2;
+  Vec vec2;
+  Vec vec3;
 
-  v0 = g_pWp;
-  v1 = g_pPl;
-  v2 = cModInfoMgr::create(
+  model = g_pWp;
+  pEm = g_pPl;
+  modelInfo = cModInfoMgr::create(
          &sscrnModInfoMgr,
-         (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 6)],
+         (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 6)],
          (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
-  cModel::addModel(v1, v2);
-  v3 = cModInfoMgr::create(
+  cModel::addModel(pEm, modelInfo);
+  modelInfo2 = cModInfoMgr::create(
          &sscrnModInfoMgr,
          (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x14]),
          (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
-  cModel::addModel(v1, v3);
+  cModel::addModel(pEm, modelInfo2);
   cModel::modelInit(
-    v0,
-    (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 5)],
-    (uint32_t)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 4)]);
-  v0->childParts_F4->pParent_6C = cModel::getPartsPtr(v1, 0xA);
-  v0->scale_AC.z = 1.0;
-  v0->scale_AC.y = 1.0;
-  v0->scale_AC.x = 1.0;
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 1000.0;
-  a5.y = 1000.0;
-  a5.z = 0.0;
-  cLightInfo::init2(&v0->LightInfo_164, 0, 1, &a4, &a5, 1u);
+    model,
+    (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 5)],
+    (uint32_t)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 4)]);
+  model->childParts_F4->pParent_6C = cModel::getPartsPtr(pEm, 0xA);
+  model->scale_AC.z = 1.0;
+  model->scale_AC.y = 1.0;
+  model->scale_AC.x = 1.0;
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 1000.0;
+  vec3.y = 1000.0;
+  vec3.z = 0.0;
+  cLightInfo::init2(&model->LightInfo_164, 0, 1, &vec2, &vec3, 1u);
   MotionSetCore(
-    v1,
-    &v1->Motion_1D8,
-    (uint16_t *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 7)],
+    pEm,
+    &pEm->Motion_1D8,
+    (uint16_t *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 7)],
     0,
     0,
     (MOTION_FLAGS_mb)4u,
@@ -3291,44 +3281,44 @@ void wep16Init()
 //======================================================================
 void wep17Init()
 {
-  cModel *v0; // esi
-  cModel *v1; // edi
-  cModelInfo *v2; // eax
-  cModelInfo *v3; // eax
-  Vec a4; // [esp+10h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+1Ch] [ebp-10h] BYREF
+  cModel *model;
+  cModel *pEm;
+  cModelInfo *modelInfo;
+  cModelInfo *modelInfo2;
+  Vec vec2;
+  Vec vec3;
 
-  v0 = g_pWp;
-  v1 = g_pPl;
-  v2 = cModInfoMgr::create(
+  model = g_pWp;
+  pEm = g_pPl;
+  modelInfo = cModInfoMgr::create(
          &sscrnModInfoMgr,
-         (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 6)],
+         (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 6)],
          (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
-  cModel::addModel(v1, v2);
-  v3 = cModInfoMgr::create(
+  cModel::addModel(pEm, modelInfo);
+  modelInfo2 = cModInfoMgr::create(
          &sscrnModInfoMgr,
          (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x18]),
          (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
-  cModel::addModel(v1, v3);
+  cModel::addModel(pEm, modelInfo2);
   cModel::modelInit(
-    v0,
-    (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 5)],
-    (uint32_t)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 4)]);
-  v0->childParts_F4->pParent_6C = cModel::getPartsPtr(v1, 0xA);
-  v0->scale_AC.z = 1.0;
-  v0->scale_AC.y = 1.0;
-  v0->scale_AC.x = 1.0;
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 1000.0;
-  a5.y = 1000.0;
-  a5.z = 0.0;
-  cLightInfo::init2(&v0->LightInfo_164, 0, 1, &a4, &a5, 1u);
+    model,
+    (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 5)],
+    (uint32_t)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 4)]);
+  model->childParts_F4->pParent_6C = cModel::getPartsPtr(pEm, 0xA);
+  model->scale_AC.z = 1.0;
+  model->scale_AC.y = 1.0;
+  model->scale_AC.x = 1.0;
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 1000.0;
+  vec3.y = 1000.0;
+  vec3.z = 0.0;
+  cLightInfo::init2(&model->LightInfo_164, 0, 1, &vec2, &vec3, 1u);
   MotionSetCore(
-    v1,
-    &v1->Motion_1D8,
-    (uint16_t *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 7)],
+    pEm,
+    &pEm->Motion_1D8,
+    (uint16_t *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 7)],
     0,
     0,
     (MOTION_FLAGS_mb)4u,
@@ -3344,44 +3334,44 @@ void wep17Init()
 //======================================================================
 void wep33Init()
 {
-  cModel *v0; // esi
-  cModel *v1; // edi
-  cModelInfo *v2; // eax
-  cModelInfo *v3; // eax
-  Vec a4; // [esp+10h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+1Ch] [ebp-10h] BYREF
+  cModel *model;
+  cModel *pEm;
+  cModelInfo *modelInfo;
+  cModelInfo *modelInfo2;
+  Vec vec2;
+  Vec vec3;
 
-  v0 = g_pWp;
-  v1 = g_pPl;
-  v2 = cModInfoMgr::create(
+  model = g_pWp;
+  pEm = g_pPl;
+  modelInfo = cModInfoMgr::create(
          &sscrnModInfoMgr,
-         (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 6)],
+         (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 6)],
          (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
-  cModel::addModel(v1, v2);
-  v3 = cModInfoMgr::create(
+  cModel::addModel(pEm, modelInfo);
+  modelInfo2 = cModInfoMgr::create(
          &sscrnModInfoMgr,
          (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x16]),
          (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
-  cModel::addModel(v1, v3);
+  cModel::addModel(pEm, modelInfo2);
   cModel::modelInit(
-    v0,
-    (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 4)],
-    (uint32_t)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 5)]);
-  v0->childParts_F4->pParent_6C = cModel::getPartsPtr(v1, 0xA);
-  v0->scale_AC.z = 1.0;
-  v0->scale_AC.y = 1.0;
-  v0->scale_AC.x = 1.0;
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 1000.0;
-  a5.y = 1000.0;
-  a5.z = 0.0;
-  cLightInfo::init2(&v0->LightInfo_164, 0, 1, &a4, &a5, 1u);
+    model,
+    (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 4)],
+    (uint32_t)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 5)]);
+  model->childParts_F4->pParent_6C = cModel::getPartsPtr(pEm, 0xA);
+  model->scale_AC.z = 1.0;
+  model->scale_AC.y = 1.0;
+  model->scale_AC.x = 1.0;
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 1000.0;
+  vec3.y = 1000.0;
+  vec3.z = 0.0;
+  cLightInfo::init2(&model->LightInfo_164, 0, 1, &vec2, &vec3, 1u);
   MotionSetCore(
-    v1,
-    &v1->Motion_1D8,
-    (uint16_t *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 7)],
+    pEm,
+    &pEm->Motion_1D8,
+    (uint16_t *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 7)],
     0,
     0,
     (MOTION_FLAGS_mb)4u,
@@ -3395,155 +3385,155 @@ void wep33Init()
 // 1.1.0 FO: 0x00385810 | RVA: 0x00386410 | VA: 0x00786410 | code: same
 // called by: leonModelInit
 //======================================================================
-void __cdecl wep19Init(unsigned __int16 wep_no, uint8_t wep_type)
+void wep19Init(uint16_t wep_no, uint8_t wep_type)
 {
-  cModel *v2; // esi
-  cModel *v3; // edi
-  cModelInfo *v4; // eax
-  uint32_t *pOption_50; // eax
-  uint32_t v6; // edx
-  uint32_t *v7; // ecx
-  uint32_t v8; // eax
-  uint32_t *v9; // eax
-  cModelInfo *v10; // eax
-  uint32_t *v11; // ecx
-  uint32_t v12; // eax
-  uint32_t *v13; // edx
-  uint32_t v14; // ecx
-  uint32_t *v15; // ecx
-  uint32_t *v16; // ecx
-  uint32_t *v17; // ecx
-  uint32_t *v18; // ecx
-  uint32_t *v19; // ecx
-  ITEM_ID v20; // ax
-  Vec a4; // [esp+18h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+24h] [ebp-10h] BYREF
+  cModel *pEm;
+  cModel *pEm2;
+  cModelInfo *modelInfo;
+  uint32_t *pOption;
+  uint32_t v6;
+  uint32_t *v7;
+  uint32_t v8;
+  uint32_t *pOption2;
+  cModelInfo *modelInfo2;
+  uint32_t *pOption3;
+  uint32_t v12;
+  uint32_t *v13;
+  uint32_t v14;
+  uint32_t *pOption4;
+  uint32_t *pOption5;
+  uint32_t *pOption6;
+  uint32_t *pOption7;
+  uint32_t *pOption8;
+  ITEM_ID weaponNo2WeaponIdRet;
+  Vec vec2;
+  Vec vec3;
 
-  v2 = g_pWp;
-  v3 = g_pPl;
-  v4 = cModInfoMgr::create(
+  pEm = g_pWp;
+  pEm2 = g_pPl;
+  modelInfo = cModInfoMgr::create(
          &sscrnModInfoMgr,
-         (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 4)],
+         (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 4)],
          (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
-  cModel::addModel(v3, v4);
+  cModel::addModel(pEm2, modelInfo);
   switch ( wep_no )
   {
-    case 0x13u:
-    case 0x16u:
-    case 0x17u:
-      pOption_50 = pG->pOption_50;
-      v6 = pOption_50[0x11];
-      v7 = pOption_50;
-      v8 = pOption_50[0x14];
+    case WEP_HAND_GRENADE:
+    case WEP_INCENDIARY_GRENADE:
+    case WEP_FLASH_GRENADE:
+      pOption = pG->pOption_50;
+      v6 = pOption[0x11];
+      v7 = pOption;
+      v8 = pOption[0x14];
       goto LABEL_4;
-    case 0x19u:
-    case 0x1Fu:
-    case 0x20u:
-      v9 = pG->pOption_50;
-      v6 = v9[0x11];
-      v7 = v9;
-      v8 = v9[0x15];
+    case WEP_CHICKEN_EGG:
+    case WEP_BROWN_CHICKEN_EGG:
+    case WEP_GOLD_CHICKEN_EGG:
+      pOption2 = pG->pOption_50;
+      v6 = pOption2[0x11];
+      v7 = pOption2;
+      v8 = pOption2[0x15];
 LABEL_4:
-      v10 = cModInfoMgr::create(&sscrnModInfoMgr, (cModelData *)((char *)v7 + v8), (uint32_t)v7 + v6);
-      cModel::addModel(v3, v10);
+      modelInfo2 = cModInfoMgr::create(&sscrnModInfoMgr, (cModelData *)((char *)v7 + v8), (uint32_t)v7 + v6);
+      cModel::addModel(pEm2, modelInfo2);
       break;
     default:
       break;
   }
   switch ( wep_no )
   {
-    case 0x16u:
-      v11 = pG->pOption_50;
-      v12 = v11[0x6A];
-      v13 = v11;
-      v14 = v11[0x6D];
+    case WEP_INCENDIARY_GRENADE:
+      pOption3 = pG->pOption_50;
+      v12 = pOption3[0x6A];
+      v13 = pOption3;
+      v14 = pOption3[0x6D];
       break;
-    case 0x17u:
-      v15 = pG->pOption_50;
-      v12 = v15[0x6A];
-      v13 = v15;
-      v14 = v15[0x6F];
+    case WEP_FLASH_GRENADE:
+      pOption4 = pG->pOption_50;
+      v12 = pOption4[0x6A];
+      v13 = pOption4;
+      v14 = pOption4[0x6F];
       break;
-    case 0x19u:
-      v16 = pG->pOption_50;
-      v12 = v16[0x7D];
-      v13 = v16;
-      v14 = v16[0x7E];
+    case WEP_CHICKEN_EGG:
+      pOption5 = pG->pOption_50;
+      v12 = pOption5[0x7D];
+      v13 = pOption5;
+      v14 = pOption5[0x7E];
       break;
-    case 0x1Fu:
-      v17 = pG->pOption_50;
-      v12 = v17[0x7D];
-      v13 = v17;
-      v14 = v17[0x7F];
+    case WEP_BROWN_CHICKEN_EGG:
+      pOption6 = pG->pOption_50;
+      v12 = pOption6[0x7D];
+      v13 = pOption6;
+      v14 = pOption6[0x7F];
       break;
-    case 0x20u:
-      v18 = pG->pOption_50;
-      v12 = v18[0x7D];
-      v13 = v18;
-      v14 = v18[0x80];
+    case WEP_GOLD_CHICKEN_EGG:
+      pOption7 = pG->pOption_50;
+      v12 = pOption7[0x7D];
+      v13 = pOption7;
+      v14 = pOption7[0x80];
       break;
     default:
-      v19 = pG->pOption_50;
-      v12 = v19[0x6A];
-      v13 = v19;
-      v14 = v19[0x6B];
+      pOption8 = pG->pOption_50;
+      v12 = pOption8[0x6A];
+      v13 = pOption8;
+      v14 = pOption8[0x6B];
       break;
   }
-  cModel::modelInit(v2, (cModelData *)((char *)v13 + v12), (uint32_t)v13 + v14);
-  v2->childParts_F4->pParent_6C = cModel::getPartsPtr(v3, 0xA);
-  v2->childParts_F4->pos_94.x = -95.0;
-  v2->childParts_F4->pos_94.y = -30.0;
-  v2->childParts_F4->pos_94.z = -5.0;
-  v2->childParts_F4->ang_A0.x = 1.5707964;
-  v2->childParts_F4->ang_A0.y = 0.0;
-  v2->childParts_F4->ang_A0.z = 0.0;
-  if ( wep_no == 0x19 || wep_no > 0x1Eu && wep_no <= 0x20u )
+  cModel::modelInit(pEm, (cModelData *)((char *)v13 + v12), (uint32_t)v13 + v14);
+  pEm->childParts_F4->pParent_6C = cModel::getPartsPtr(pEm2, 0xA);
+  pEm->childParts_F4->pos_94.x = -95.0;
+  pEm->childParts_F4->pos_94.y = -30.0;
+  pEm->childParts_F4->pos_94.z = -5.0;
+  pEm->childParts_F4->ang_A0.x = 1.5707964;
+  pEm->childParts_F4->ang_A0.y = 0.0;
+  pEm->childParts_F4->ang_A0.z = 0.0;
+  if ( wep_no == WEP_CHICKEN_EGG || wep_no > 0x1Eu && wep_no <= WEP_GOLD_CHICKEN_EGG )
   {
-    v2->childParts_F4->scale_AC.z = 0.5;
-    v2->childParts_F4->scale_AC.y = 0.5;
-    v2->childParts_F4->scale_AC.x = 0.5;
+    pEm->childParts_F4->scale_AC.z = 0.5;
+    pEm->childParts_F4->scale_AC.y = 0.5;
+    pEm->childParts_F4->scale_AC.x = 0.5;
   }
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 1000.0;
-  a5.y = 1000.0;
-  a5.z = 0.0;
-  cLightInfo::init2(&v2->LightInfo_164, 0, 1, &a4, &a5, 1u);
-  v20 = WeaponNo2WeaponId(wep_no, wep_type);
-  if ( cItemMgr::bulletNum_0(&ItemMgr, v20) )
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 1000.0;
+  vec3.y = 1000.0;
+  vec3.z = 0.0;
+  cLightInfo::init2(&pEm->LightInfo_164, 0, 1, &vec2, &vec3, 1u);
+  weaponNo2WeaponIdRet = WeaponNo2WeaponId(wep_no, wep_type);
+  if ( cItemMgr::bulletNum_0(&ItemMgr, weaponNo2WeaponIdRet) )
   {
     switch ( wep_no )
     {
-      case 0x13u:
-      case 0x16u:
-      case 0x17u:
+      case WEP_HAND_GRENADE:
+      case WEP_INCENDIARY_GRENADE:
+      case WEP_FLASH_GRENADE:
         MotionSetCore(
-          v3,
-          &v3->Motion_1D8,
-          (uint16_t *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 5)],
+          pEm2,
+          &pEm2->Motion_1D8,
+          (uint16_t *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 5)],
           0,
           0,
           (MOTION_FLAGS_mb)4u,
           0.0,
           0);
         break;
-      case 0x19u:
-      case 0x1Fu:
-      case 0x20u:
+      case WEP_CHICKEN_EGG:
+      case WEP_BROWN_CHICKEN_EGG:
+      case WEP_GOLD_CHICKEN_EGG:
         MotionSetCore(
-          v3,
-          &v3->Motion_1D8,
-          (uint16_t *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 6)],
+          pEm2,
+          &pEm2->Motion_1D8,
+          (uint16_t *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 6)],
           0,
           0,
           (MOTION_FLAGS_mb)4u,
           0.0,
           0);
         MotionSetCore(
-          v2,
-          &v2->Motion_1D8,
-          (uint16_t *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 7)],
+          pEm,
+          &pEm->Motion_1D8,
+          (uint16_t *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 7)],
           0,
           0,
           (MOTION_FLAGS_mb)4u,
@@ -3553,20 +3543,20 @@ LABEL_4:
       default:
         break;
     }
-    v2->be_flag_4 |= 2u;
+    pEm->be_flag_4 |= 2u;
   }
   else
   {
     MotionSetCore(
-      v3,
-      &v3->Motion_1D8,
-      (uint16_t *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 8)],
+      pEm2,
+      &pEm2->Motion_1D8,
+      (uint16_t *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 8)],
       0,
       0,
       (MOTION_FLAGS_mb)4u,
       0.0,
       0);
-    v2->be_flag_4 &= ~2u;
+    pEm->be_flag_4 &= ~2u;
   }
 }
 
@@ -3576,97 +3566,97 @@ LABEL_4:
 // 1.1.0 FO: 0x00385C90 | RVA: 0x00386890 | VA: 0x00786890 | code: same
 // called by: playerModelInit, weaponChangeTask
 //======================================================================
-__int16 __cdecl adaModelInit(__int16 wep_no, __int16 wep_type)
+int16_t adaModelInit(int16_t wep_no, int16_t wep_type)
 {
-  cModel *v2; // esi
-  cModel *v3; // edi
-  cModelInfo *v4; // eax
-  cModelInfo *v5; // eax
-  cModelInfo *v6; // eax
-  int v7; // ecx
-  int v8; // edx
-  double v9; // st7
-  int v10; // eax
-  int v11; // ecx
-  int v12; // edx
-  cParts *PartsPtr; // eax
-  ITEM_ID v14; // ax
-  Vec a4; // [esp+Ch] [ebp-1Ch] BYREF
-  Vec a5; // [esp+18h] [ebp-10h] BYREF
+  cModel *model;
+  cModel *pEm;
+  cModelInfo *modelInfo;
+  cModelInfo *modelInfo2;
+  cModelInfo *modelInfo3;
+  int v7;
+  int v8;
+  double v9;
+  int v10;
+  int v11;
+  int v12;
+  cParts *PartsPtr;
+  ITEM_ID weaponNo2WeaponIdRet;
+  Vec vec2;
+  Vec vec3;
 
-  v2 = g_pPl;
-  v3 = g_pWp;
+  model = g_pPl;
+  pEm = g_pWp;
   cModel::modelInit(
     g_pPl,
     (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[4]),
     (uint32_t)pG->pOption_50 + pG->pOption_50[5]);
-  v4 = cModInfoMgr::create(
+  modelInfo = cModInfoMgr::create(
          &sscrnModInfoMgr,
          (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[6]),
          (uint32_t)pG->pOption_50 + pG->pOption_50[7]);
-  cModel::addModel(v2, v4);
-  v5 = cModInfoMgr::create(
+  cModel::addModel(model, modelInfo);
+  modelInfo2 = cModInfoMgr::create(
          &sscrnModInfoMgr,
          (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[8]),
          (uint32_t)pG->pOption_50 + pG->pOption_50[7]);
-  cModel::addModel(v2, v5);
-  v6 = cModInfoMgr::create(
+  cModel::addModel(model, modelInfo2);
+  modelInfo3 = cModInfoMgr::create(
          &sscrnModInfoMgr,
          (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[9]),
          (uint32_t)pG->pOption_50 + pG->pOption_50[0xA]);
-  cModel::addModel(v2, v6);
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 1000.0;
-  a5.y = 1000.0;
-  a5.z = 0.0;
-  cLightInfo::init2(&v2->LightInfo_164, 0, 1, &a4, &a5, 1u);
+  cModel::addModel(model, modelInfo3);
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 1000.0;
+  vec3.y = 1000.0;
+  vec3.z = 0.0;
+  cLightInfo::init2(&model->LightInfo_164, 0, 1, &vec2, &vec3, 1u);
   v7 = dword_81D08C;
   v8 = dword_81D090;
-  LODWORD(v2->pos_94.x) = dword_81D088;
-  LODWORD(v2->pos_94.y) = v7;
-  LODWORD(v2->pos_94.z) = v8;
+  LODWORD(model->pos_94.x) = dword_81D088;
+  LODWORD(model->pos_94.y) = v7;
+  LODWORD(model->pos_94.z) = v8;
   v9 = flt_81D084;
   v10 = dword_81D074;
   v11 = dword_81D078;
-  v2->scale_AC.z = flt_81D084;
+  model->scale_AC.z = flt_81D084;
   v12 = dword_81D07C;
-  v2->scale_AC.y = v9;
-  LODWORD(v2->ang_A0.x) = v10;
-  v2->scale_AC.x = v9;
-  LODWORD(v2->ang_A0.y) = v11;
-  LODWORD(v2->ang_A0.z) = v12;
-  MotionClear(v3, 0);
+  model->scale_AC.y = v9;
+  LODWORD(model->ang_A0.x) = v10;
+  model->scale_AC.x = v9;
+  LODWORD(model->ang_A0.y) = v11;
+  LODWORD(model->ang_A0.z) = v12;
+  MotionClear(pEm, 0);
   switch ( wep_no )
   {
-    case 1:
+    case WEP_PUNISHER_FN57:
       wep38Init();
       break;
-    case 4:
+    case WEP_BLACKTAIL:
       wep54Init();
       break;
-    case 7:
+    case WEP_SHOTGUN:
       wep48Init();
       break;
-    case 0xA:
+    case WEP_RIFLE_SEMI_AUTO:
       wep40Init(wep_type);
       break;
-    case 0xB:
+    case WEP_TMP:
       wep39Init();
       break;
-    case 0xC:
+    case WEP_CHICAGO_TYPEWRITER:
       wep49Init();
       break;
-    case 0x13:
-    case 0x16:
-    case 0x17:
-    case 0x19:
-    case 0x1F:
-    case 0x20:
+    case WEP_HAND_GRENADE:
+    case WEP_INCENDIARY_GRENADE:
+    case WEP_FLASH_GRENADE:
+    case WEP_CHICKEN_EGG:
+    case WEP_BROWN_CHICKEN_EGG:
+    case WEP_GOLD_CHICKEN_EGG:
       wep30Init(wep_no, wep_type);
       break;
-    case 0x30:
+    case WEP_BOWGUN:
       wep50Init();
       break;
     default:
@@ -3680,22 +3670,22 @@ __int16 __cdecl adaModelInit(__int16 wep_no, __int16 wep_type)
   {
     case 0:
       goto LABEL_15;
-    case 0x13:
-    case 0x16:
-    case 0x17:
-    case 0x19:
-    case 0x1F:
-    case 0x20:
-      v14 = WeaponNo2WeaponId(wep_no, wep_type);
-      LOWORD(PartsPtr) = cItemMgr::bulletNum_0(&ItemMgr, v14);
-      if ( (_WORD)PartsPtr )
+    case WEP_HAND_GRENADE:
+    case WEP_INCENDIARY_GRENADE:
+    case WEP_FLASH_GRENADE:
+    case WEP_CHICKEN_EGG:
+    case WEP_BROWN_CHICKEN_EGG:
+    case WEP_GOLD_CHICKEN_EGG:
+      weaponNo2WeaponIdRet = WeaponNo2WeaponId(wep_no, wep_type);
+      LOWORD(PartsPtr) = cItemMgr::bulletNum_0(&ItemMgr, weaponNo2WeaponIdRet);
+      if ( (uint16_t)PartsPtr )
       {
-        v3->be_flag_4 |= 2u;
+        pEm->be_flag_4 |= 2u;
         g_wp_flag = 1;
       }
       else
       {
-        v3->be_flag_4 &= ~2u;
+        pEm->be_flag_4 &= ~2u;
 LABEL_15:
         g_wp_flag = 0;
       }
@@ -3705,13 +3695,13 @@ LABEL_15:
   }
   if ( !pG->plCostume_4FC9 )
   {
-    PartsPtr = cModel::getPartsPtr(v2, 0x4E);
+    PartsPtr = cModel::getPartsPtr(model, 0x4E);
     if ( PartsPtr )
       PartsPtr->ang_A0.x = -1.2217305;
   }
   if ( pG->plCostume_4FC9 == 3 )
   {
-    PartsPtr = cModel::getPartsPtr(v2, 0x4E);
+    PartsPtr = cModel::getPartsPtr(model, 0x4E);
     if ( PartsPtr )
     {
       PartsPtr->scale_AC.z = 0.0;
@@ -3719,17 +3709,8 @@ LABEL_15:
       PartsPtr->scale_AC.x = 0.0;
     }
   }
-  return (__int16)PartsPtr;
+  return (int16_t)PartsPtr;
 }
-// 81D074: using guessed type int dword_81D074;
-// 81D078: using guessed type int dword_81D078;
-// 81D07C: using guessed type int dword_81D07C;
-// 81D084: using guessed type float flt_81D084;
-// 81D088: using guessed type int dword_81D088;
-// 81D08C: using guessed type int dword_81D08C;
-// 81D090: using guessed type int dword_81D090;
-// 87BA70: using guessed type int g_pl_flag;
-// 87BA74: using guessed type int g_wp_flag;
 
 //======================================================================
 // klauserModelInit
@@ -3737,87 +3718,87 @@ LABEL_15:
 // 1.1.0 FO: 0x00386080 | RVA: 0x00386C80 | VA: 0x00786C80 | code: same
 // called by: playerModelInit, weaponChangeTask
 //======================================================================
-uint16_t __cdecl klauserModelInit(__int16 wep_no, uint8_t wep_type)
+uint16_t klauserModelInit(int16_t wep_no, uint8_t wep_type)
 {
-  cModel *v2; // esi
-  cModel *v3; // edi
-  cModelInfo *v4; // eax
-  cModelInfo *v5; // eax
-  cModelInfo *v6; // eax
-  cModelInfo *v7; // eax
-  double v8; // st7
-  int v9; // eax
-  int v10; // ecx
-  int v11; // edx
-  int v12; // eax
-  int v13; // ecx
-  int v14; // edx
-  uint16_t result; // ax
-  ITEM_ID v16; // ax
-  Vec a4; // [esp+Ch] [ebp-1Ch] BYREF
-  Vec a5; // [esp+18h] [ebp-10h] BYREF
+  cModel *model;
+  cModel *pEm;
+  cModelInfo *modelInfo;
+  cModelInfo *modelInfo2;
+  cModelInfo *modelInfo3;
+  cModelInfo *modelInfo4;
+  double v8;
+  int v9;
+  int v10;
+  int v11;
+  int v12;
+  int v13;
+  int v14;
+  uint16_t result;
+  ITEM_ID weaponNo2WeaponIdRet;
+  Vec vec2;
+  Vec vec3;
 
-  v2 = g_pPl;
-  v3 = g_pWp;
+  model = g_pPl;
+  pEm = g_pWp;
   cModel::modelInit(
     g_pPl,
     (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[4]),
     (uint32_t)pG->pOption_50 + pG->pOption_50[5]);
-  v4 = cModInfoMgr::create(
+  modelInfo = cModInfoMgr::create(
          &sscrnModInfoMgr,
          (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[6]),
          (uint32_t)pG->pOption_50 + pG->pOption_50[7]);
-  cModel::addModel(v2, v4);
-  v5 = cModInfoMgr::create(
+  cModel::addModel(model, modelInfo);
+  modelInfo2 = cModInfoMgr::create(
          &sscrnModInfoMgr,
          (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[8]),
          (uint32_t)pG->pOption_50 + pG->pOption_50[9]);
-  cModel::addModel(v2, v5);
-  v6 = cModInfoMgr::create(
+  cModel::addModel(model, modelInfo2);
+  modelInfo3 = cModInfoMgr::create(
          &sscrnModInfoMgr,
          (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0xE]),
          (uint32_t)pG->pOption_50 + pG->pOption_50[0xF]);
-  cModel::addModel(v2, v6);
-  v7 = cModInfoMgr::create(
+  cModel::addModel(model, modelInfo3);
+  modelInfo4 = cModInfoMgr::create(
          &sscrnModInfoMgr,
          (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x14]),
          (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
-  cModel::addModel(v2, v7);
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 1000.0;
-  a5.y = 1000.0;
-  a5.z = 0.0;
-  cLightInfo::init2(&v2->LightInfo_164, 0, 1, &a4, &a5, 1u);
+  cModel::addModel(model, modelInfo4);
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 1000.0;
+  vec3.y = 1000.0;
+  vec3.z = 0.0;
+  cLightInfo::init2(&model->LightInfo_164, 0, 1, &vec2, &vec3, 1u);
   v8 = flt_81D0B8;
   v9 = dword_81D0A8;
-  v2->scale_AC.z = flt_81D0B8;
+  model->scale_AC.z = flt_81D0B8;
   v10 = dword_81D0AC;
-  v2->scale_AC.y = v8;
+  model->scale_AC.y = v8;
   v11 = dword_81D0B0;
-  v2->scale_AC.x = v8;
-  LODWORD(v2->pos_94.x) = v9;
+  model->scale_AC.x = v8;
+  LODWORD(model->pos_94.x) = v9;
   v12 = dword_81D098;
-  LODWORD(v2->pos_94.y) = v10;
+  LODWORD(model->pos_94.y) = v10;
   v13 = dword_81D09C;
-  LODWORD(v2->pos_94.z) = v11;
+  LODWORD(model->pos_94.z) = v11;
   v14 = dword_81D0A0;
-  LODWORD(v2->ang_A0.x) = v12;
-  LODWORD(v2->ang_A0.y) = v13;
-  LODWORD(v2->ang_A0.z) = v14;
-  MotionClear(v3, 0);
+  LODWORD(model->ang_A0.x) = v12;
+  LODWORD(model->ang_A0.y) = v13;
+  LODWORD(model->ang_A0.z) = v14;
+  MotionClear(pEm, 0);
   switch ( wep_no )
   {
-    case 0x13:
-    case 0x16:
-    case 0x17:
-    case 0x19:
-    case 0x1F:
-    case 0x20:
+    case WEP_HAND_GRENADE:
+    case WEP_INCENDIARY_GRENADE:
+    case WEP_FLASH_GRENADE:
+    case WEP_CHICKEN_EGG:
+    case WEP_BROWN_CHICKEN_EGG:
+    case WEP_GOLD_CHICKEN_EGG:
       wep42Init(wep_no, wep_type);
       break;
-    case 0x1C:
+    case WEP_KRAUSER_S_BOW:
       wep28Init();
       break;
     default:
@@ -3831,22 +3812,22 @@ uint16_t __cdecl klauserModelInit(__int16 wep_no, uint8_t wep_type)
   {
     case 0:
       goto LABEL_9;
-    case 0x13:
-    case 0x16:
-    case 0x17:
-    case 0x19:
-    case 0x1F:
-    case 0x20:
-      v16 = WeaponNo2WeaponId(wep_no, wep_type);
-      result = cItemMgr::bulletNum_0(&ItemMgr, v16);
+    case WEP_HAND_GRENADE:
+    case WEP_INCENDIARY_GRENADE:
+    case WEP_FLASH_GRENADE:
+    case WEP_CHICKEN_EGG:
+    case WEP_BROWN_CHICKEN_EGG:
+    case WEP_GOLD_CHICKEN_EGG:
+      weaponNo2WeaponIdRet = WeaponNo2WeaponId(wep_no, wep_type);
+      result = cItemMgr::bulletNum_0(&ItemMgr, weaponNo2WeaponIdRet);
       if ( result )
       {
-        v3->be_flag_4 |= 2u;
+        pEm->be_flag_4 |= 2u;
         g_wp_flag = 1;
       }
       else
       {
-        v3->be_flag_4 &= ~2u;
+        pEm->be_flag_4 &= ~2u;
 LABEL_9:
         g_wp_flag = 0;
       }
@@ -3856,15 +3837,6 @@ LABEL_9:
   }
   return result;
 }
-// 81D098: using guessed type int dword_81D098;
-// 81D09C: using guessed type int dword_81D09C;
-// 81D0A0: using guessed type int dword_81D0A0;
-// 81D0A8: using guessed type int dword_81D0A8;
-// 81D0AC: using guessed type int dword_81D0AC;
-// 81D0B0: using guessed type int dword_81D0B0;
-// 81D0B8: using guessed type float flt_81D0B8;
-// 87BA70: using guessed type int g_pl_flag;
-// 87BA74: using guessed type int g_wp_flag;
 
 //======================================================================
 // hunkModelInit
@@ -3872,74 +3844,74 @@ LABEL_9:
 // 1.1.0 FO: 0x003863F0 | RVA: 0x00386FF0 | VA: 0x00786FF0 | code: same
 // called by: playerModelInit, weaponChangeTask
 //======================================================================
-uint16_t __cdecl hunkModelInit(__int16 wep_no, uint8_t wep_type)
+uint16_t hunkModelInit(int16_t wep_no, uint8_t wep_type)
 {
-  cModel *v2; // ebx
-  cModel *v3; // esi
-  cModelInfo *v4; // eax
-  cModelInfo *v5; // eax
-  int v6; // eax
-  double v7; // st7
-  int v8; // ecx
-  int v9; // edx
-  int v10; // eax
-  int v11; // ecx
-  int v12; // edx
-  uint16_t result; // ax
-  ITEM_ID v14; // ax
-  Vec a4; // [esp+Ch] [ebp-1Ch] BYREF
-  Vec a5; // [esp+18h] [ebp-10h] BYREF
+  cModel *model;
+  cModel *model2;
+  cModelInfo *modelInfo;
+  cModelInfo *modelInfo2;
+  int v6;
+  double v7;
+  int v8;
+  int v9;
+  int v10;
+  int v11;
+  int v12;
+  uint16_t result;
+  ITEM_ID weaponNo2WeaponIdRet;
+  Vec vec2;
+  Vec vec3;
 
-  v2 = g_pWp;
-  v3 = g_pPl;
+  model = g_pWp;
+  model2 = g_pPl;
   cModel::modelInit(
     g_pPl,
     (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[4]),
     (uint32_t)pG->pOption_50 + pG->pOption_50[5]);
-  v4 = cModInfoMgr::create(
+  modelInfo = cModInfoMgr::create(
          &sscrnModInfoMgr,
          (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[6]),
          (uint32_t)pG->pOption_50 + pG->pOption_50[7]);
-  cModel::addModel(v3, v4);
-  v5 = cModInfoMgr::create(
+  cModel::addModel(model2, modelInfo);
+  modelInfo2 = cModInfoMgr::create(
          &sscrnModInfoMgr,
          (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x14]),
          (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
-  cModel::addModel(v3, v5);
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 1000.0;
-  a5.y = 1000.0;
-  a5.z = 0.0;
-  cLightInfo::init2(&v3->LightInfo_164, 0, 1, &a4, &a5, 1u);
+  cModel::addModel(model2, modelInfo2);
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 1000.0;
+  vec3.y = 1000.0;
+  vec3.z = 0.0;
+  cLightInfo::init2(&model2->LightInfo_164, 0, 1, &vec2, &vec3, 1u);
   v6 = dword_81D0D0;
   v7 = flt_81D0CC;
   v8 = dword_81D0D4;
-  v3->scale_AC.z = flt_81D0CC;
+  model2->scale_AC.z = flt_81D0CC;
   v9 = dword_81D0D8;
-  v3->scale_AC.y = v7;
-  v3->scale_AC.x = v7;
-  LODWORD(v3->pos_94.x) = v6;
+  model2->scale_AC.y = v7;
+  model2->scale_AC.x = v7;
+  LODWORD(model2->pos_94.x) = v6;
   v10 = dword_81D0BC;
-  LODWORD(v3->pos_94.y) = v8;
+  LODWORD(model2->pos_94.y) = v8;
   v11 = dword_81D0C0;
-  LODWORD(v3->pos_94.z) = v9;
+  LODWORD(model2->pos_94.z) = v9;
   v12 = dword_81D0C4;
-  LODWORD(v3->ang_A0.x) = v10;
-  LODWORD(v3->ang_A0.y) = v11;
-  LODWORD(v3->ang_A0.z) = v12;
+  LODWORD(model2->ang_A0.x) = v10;
+  LODWORD(model2->ang_A0.y) = v11;
+  LODWORD(model2->ang_A0.z) = v12;
   switch ( wep_no )
   {
-    case 0xB:
+    case WEP_TMP:
       wep29Init();
       break;
-    case 0x13:
-    case 0x16:
-    case 0x17:
-    case 0x19:
-    case 0x1F:
-    case 0x20:
+    case WEP_HAND_GRENADE:
+    case WEP_INCENDIARY_GRENADE:
+    case WEP_FLASH_GRENADE:
+    case WEP_CHICKEN_EGG:
+    case WEP_BROWN_CHICKEN_EGG:
+    case WEP_GOLD_CHICKEN_EGG:
       wep41Init(wep_no, wep_type);
       break;
     default:
@@ -3953,22 +3925,22 @@ uint16_t __cdecl hunkModelInit(__int16 wep_no, uint8_t wep_type)
   {
     case 0:
       goto LABEL_9;
-    case 0x13:
-    case 0x16:
-    case 0x17:
-    case 0x19:
-    case 0x1F:
-    case 0x20:
-      v14 = WeaponNo2WeaponId(wep_no, wep_type);
-      result = cItemMgr::bulletNum_0(&ItemMgr, v14);
+    case WEP_HAND_GRENADE:
+    case WEP_INCENDIARY_GRENADE:
+    case WEP_FLASH_GRENADE:
+    case WEP_CHICKEN_EGG:
+    case WEP_BROWN_CHICKEN_EGG:
+    case WEP_GOLD_CHICKEN_EGG:
+      weaponNo2WeaponIdRet = WeaponNo2WeaponId(wep_no, wep_type);
+      result = cItemMgr::bulletNum_0(&ItemMgr, weaponNo2WeaponIdRet);
       if ( result )
       {
-        v2->be_flag_4 |= 2u;
+        model->be_flag_4 |= 2u;
         g_wp_flag = 1;
       }
       else
       {
-        v2->be_flag_4 &= ~2u;
+        model->be_flag_4 &= ~2u;
 LABEL_9:
         g_wp_flag = 0;
       }
@@ -3978,15 +3950,6 @@ LABEL_9:
   }
   return result;
 }
-// 81D0BC: using guessed type int dword_81D0BC;
-// 81D0C0: using guessed type int dword_81D0C0;
-// 81D0C4: using guessed type int dword_81D0C4;
-// 81D0CC: using guessed type float flt_81D0CC;
-// 81D0D0: using guessed type int dword_81D0D0;
-// 81D0D4: using guessed type int dword_81D0D4;
-// 81D0D8: using guessed type int dword_81D0D8;
-// 87BA70: using guessed type int g_pl_flag;
-// 87BA74: using guessed type int g_wp_flag;
 
 //======================================================================
 // weskerModelInit
@@ -3994,84 +3957,84 @@ LABEL_9:
 // 1.1.0 FO: 0x003866F0 | RVA: 0x003872F0 | VA: 0x007872F0 | code: same
 // called by: playerModelInit, weaponChangeTask
 //======================================================================
-uint16_t __cdecl weskerModelInit(__int16 wep_no, __int16 wep_type)
+uint16_t weskerModelInit(int16_t wep_no, int16_t wep_type)
 {
-  cModel *v2; // ebx
-  cModel *v3; // esi
-  cModelInfo *v4; // eax
-  cModelInfo *v5; // eax
-  cModelInfo *v6; // eax
-  int v7; // ecx
-  int v8; // edx
-  double v9; // st7
-  int v10; // eax
-  int v11; // ecx
-  int v12; // edx
-  uint16_t result; // ax
-  ITEM_ID v14; // ax
-  Vec a4; // [esp+Ch] [ebp-1Ch] BYREF
-  Vec a5; // [esp+18h] [ebp-10h] BYREF
+  cModel *model;
+  cModel *model2;
+  cModelInfo *modelInfo;
+  cModelInfo *modelInfo2;
+  cModelInfo *modelInfo3;
+  int v7;
+  int v8;
+  double v9;
+  int v10;
+  int v11;
+  int v12;
+  uint16_t result;
+  ITEM_ID weaponNo2WeaponIdRet;
+  Vec vec2;
+  Vec vec3;
 
-  v2 = g_pWp;
-  v3 = g_pPl;
+  model = g_pWp;
+  model2 = g_pPl;
   cModel::modelInit(
     g_pPl,
     (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[4]),
     (uint32_t)pG->pOption_50 + pG->pOption_50[5]);
-  v4 = cModInfoMgr::create(
+  modelInfo = cModInfoMgr::create(
          &sscrnModInfoMgr,
          (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0xA]),
          (uint32_t)pG->pOption_50 + pG->pOption_50[5]);
-  cModel::addModel(v3, v4);
-  v5 = cModInfoMgr::create(
+  cModel::addModel(model2, modelInfo);
+  modelInfo2 = cModInfoMgr::create(
          &sscrnModInfoMgr,
          (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[8]),
          (uint32_t)pG->pOption_50 + pG->pOption_50[7]);
-  cModel::addModel(v3, v5);
-  v6 = cModInfoMgr::create(
+  cModel::addModel(model2, modelInfo2);
+  modelInfo3 = cModInfoMgr::create(
          &sscrnModInfoMgr,
          (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[6]),
          (uint32_t)pG->pOption_50 + pG->pOption_50[7]);
-  cModel::addModel(v3, v6);
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 1000.0;
-  a5.y = 1000.0;
-  a5.z = 0.0;
-  cLightInfo::init2(&v3->LightInfo_164, 0, 1, &a4, &a5, 1u);
+  cModel::addModel(model2, modelInfo3);
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 1000.0;
+  vec3.y = 1000.0;
+  vec3.z = 0.0;
+  cLightInfo::init2(&model2->LightInfo_164, 0, 1, &vec2, &vec3, 1u);
   v7 = dword_81D0F8;
   v8 = dword_81D0FC;
-  LODWORD(v3->pos_94.x) = dword_81D0F4;
-  LODWORD(v3->pos_94.y) = v7;
-  LODWORD(v3->pos_94.z) = v8;
+  LODWORD(model2->pos_94.x) = dword_81D0F4;
+  LODWORD(model2->pos_94.y) = v7;
+  LODWORD(model2->pos_94.z) = v8;
   v9 = flt_81D0F0;
   v10 = dword_81D0E0;
   v11 = dword_81D0E4;
-  v3->scale_AC.z = flt_81D0F0;
+  model2->scale_AC.z = flt_81D0F0;
   v12 = dword_81D0E8;
-  v3->scale_AC.y = v9;
-  v3->scale_AC.x = v9;
-  LODWORD(v3->ang_A0.x) = v10;
-  LODWORD(v3->ang_A0.y) = v11;
-  LODWORD(v3->ang_A0.z) = v12;
+  model2->scale_AC.y = v9;
+  model2->scale_AC.x = v9;
+  LODWORD(model2->ang_A0.x) = v10;
+  LODWORD(model2->ang_A0.y) = v11;
+  LODWORD(model2->ang_A0.z) = v12;
   switch ( wep_no )
   {
-    case 2:
+    case WEP_HANDGUN:
       wep43Init(wep_type);
       break;
-    case 6:
+    case WEP_KILLER7:
       wep44Init();
       break;
-    case 0xA:
+    case WEP_RIFLE_SEMI_AUTO:
       wep47Init();
       break;
-    case 0x13:
-    case 0x16:
-    case 0x17:
-    case 0x19:
-    case 0x1F:
-    case 0x20:
+    case WEP_HAND_GRENADE:
+    case WEP_INCENDIARY_GRENADE:
+    case WEP_FLASH_GRENADE:
+    case WEP_CHICKEN_EGG:
+    case WEP_BROWN_CHICKEN_EGG:
+    case WEP_GOLD_CHICKEN_EGG:
       wep45Init(wep_no, wep_type);
       break;
     default:
@@ -4085,22 +4048,22 @@ uint16_t __cdecl weskerModelInit(__int16 wep_no, __int16 wep_type)
   {
     case 0:
       goto LABEL_11;
-    case 0x13:
-    case 0x16:
-    case 0x17:
-    case 0x19:
-    case 0x1F:
-    case 0x20:
-      v14 = WeaponNo2WeaponId(wep_no, wep_type);
-      result = cItemMgr::bulletNum_0(&ItemMgr, v14);
+    case WEP_HAND_GRENADE:
+    case WEP_INCENDIARY_GRENADE:
+    case WEP_FLASH_GRENADE:
+    case WEP_CHICKEN_EGG:
+    case WEP_BROWN_CHICKEN_EGG:
+    case WEP_GOLD_CHICKEN_EGG:
+      weaponNo2WeaponIdRet = WeaponNo2WeaponId(wep_no, wep_type);
+      result = cItemMgr::bulletNum_0(&ItemMgr, weaponNo2WeaponIdRet);
       if ( result )
       {
-        v2->be_flag_4 |= 2u;
+        model->be_flag_4 |= 2u;
         g_wp_flag = 1;
       }
       else
       {
-        v2->be_flag_4 &= ~2u;
+        model->be_flag_4 &= ~2u;
 LABEL_11:
         g_wp_flag = 0;
       }
@@ -4110,15 +4073,6 @@ LABEL_11:
   }
   return result;
 }
-// 81D0E0: using guessed type int dword_81D0E0;
-// 81D0E4: using guessed type int dword_81D0E4;
-// 81D0E8: using guessed type int dword_81D0E8;
-// 81D0F0: using guessed type float flt_81D0F0;
-// 81D0F4: using guessed type int dword_81D0F4;
-// 81D0F8: using guessed type int dword_81D0F8;
-// 81D0FC: using guessed type int dword_81D0FC;
-// 87BA70: using guessed type int g_pl_flag;
-// 87BA74: using guessed type int g_wp_flag;
 
 //======================================================================
 // wep46Init
@@ -4128,64 +4082,64 @@ LABEL_11:
 //======================================================================
 void wep46Init()
 {
-  cModel *v0; // esi
-  cModel *v1; // edi
-  cModelInfo *v2; // eax
-  cModelInfo *v3; // eax
-  cParts *PartsPtr; // ebx
-  cParts *v5; // eax
-  Vec a4; // [esp+14h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+20h] [ebp-10h] BYREF
+  cModel *pEm;
+  cModel *pEm2;
+  cModelInfo *modelInfo;
+  cModelInfo *modelInfo2;
+  cParts *PartsPtr;
+  cParts *part;
+  Vec vec2;
+  Vec vec3;
 
-  v0 = g_pWp;
-  v1 = g_pPl;
-  v2 = cModInfoMgr::create(
+  pEm = g_pWp;
+  pEm2 = g_pPl;
+  modelInfo = cModInfoMgr::create(
          &sscrnModInfoMgr,
-         (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 6)],
+         (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 6)],
          (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
-  cModel::addModel(v1, v2);
-  v3 = cModInfoMgr::create(
+  cModel::addModel(pEm2, modelInfo);
+  modelInfo2 = cModInfoMgr::create(
          &sscrnModInfoMgr,
          (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x18]),
          (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
-  cModel::addModel(v1, v3);
+  cModel::addModel(pEm2, modelInfo2);
   cModel::modelInit(
-    v0,
-    (cModelData *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 5)],
-    (uint32_t)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 4)]);
-  PartsPtr = cModel::getPartsPtr(v1, 0xA);
-  cModel::getPartsPtr(v0, 1)->pParent_6C = PartsPtr;
-  v5 = cModel::getPartsPtr(v0, 1);
-  v5->pos_94.x = 0.0;
-  v5->pos_94.y = 0.0;
-  v5->pos_94.z = 0.0;
-  v5->ang_A0.x = 0.0;
-  v5->ang_A0.y = 0.0;
-  v5->ang_A0.z = 0.0;
-  v0->scale_AC.z = 1.0;
-  v0->scale_AC.y = 1.0;
-  v0->scale_AC.x = 1.0;
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 1000.0;
-  a5.y = 1000.0;
-  a5.z = 0.0;
-  cLightInfo::init2(&v0->LightInfo_164, 0, 1, &a4, &a5, 1u);
+    pEm,
+    (cModelData *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 5)],
+    (uint32_t)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 4)]);
+  PartsPtr = cModel::getPartsPtr(pEm2, 0xA);
+  cModel::getPartsPtr(pEm, 1)->pParent_6C = PartsPtr;
+  part = cModel::getPartsPtr(pEm, 1);
+  part->pos_94.x = 0.0;
+  part->pos_94.y = 0.0;
+  part->pos_94.z = 0.0;
+  part->ang_A0.x = 0.0;
+  part->ang_A0.y = 0.0;
+  part->ang_A0.z = 0.0;
+  pEm->scale_AC.z = 1.0;
+  pEm->scale_AC.y = 1.0;
+  pEm->scale_AC.x = 1.0;
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 1000.0;
+  vec3.y = 1000.0;
+  vec3.z = 0.0;
+  cLightInfo::init2(&pEm->LightInfo_164, 0, 1, &vec2, &vec3, 1u);
   MotionSetCore(
-    v1,
-    &v1->Motion_1D8,
-    (uint16_t *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 7)],
+    pEm2,
+    &pEm2->Motion_1D8,
+    (uint16_t *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 7)],
     0,
     0,
     (MOTION_FLAGS_mb)4u,
     0.0,
     0);
-  if ( pG->weapon_no_4FC0 == 0x2E && (pPL->Wep_7D8->m_pWep_34->etcflag_355 & 4) != 0 )
+  if ( pG->weapon_no_4FC0 == WEP_NEW_WEAPON_SC && (pPL->Wep_7D8->m_pWep_34->etcflag_355 & 4) != 0 )
     MotionSetCore(
-      v0,
-      &v0->Motion_1D8,
-      (uint16_t *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 8)],
+      pEm,
+      &pEm->Motion_1D8,
+      (uint16_t *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 8)],
       0,
       0,
       (MOTION_FLAGS_mb)4u,
@@ -4193,9 +4147,9 @@ void wep46Init()
       0);
   else
     MotionSetCore(
-      v0,
-      &v0->Motion_1D8,
-      (uint16_t *)&SubScreenWk.pWepDat_20C[*((_DWORD *)SubScreenWk.pWepDat_20C + 9)],
+      pEm,
+      &pEm->Motion_1D8,
+      (uint16_t *)&SubScreenWk.pWepDat_20C[*((uint32_t *)SubScreenWk.pWepDat_20C + 9)],
       0,
       0,
       (MOTION_FLAGS_mb)4u,
@@ -4209,90 +4163,90 @@ void wep46Init()
 // 1.1.0 FO: 0x00386C80 | RVA: 0x00387880 | VA: 0x00787880 | code: same
 // called by: playerModelInit, weaponChangeTask
 //======================================================================
-uint16_t __cdecl leonModelInit(__int16 wep_no, __int16 wep_type)
+uint16_t leonModelInit(int16_t wep_no, int16_t wep_type)
 {
-  cModel *v2; // esi
-  cModel *v3; // edi
-  cModelInfo *v4; // eax
-  GLOBAL_WK *v5; // eax
-  uint8_t plCostume_4FC9; // cl
-  cModelInfo *v7; // eax
-  cModelInfo *v8; // eax
-  cModelInfo *v9; // eax
-  cModelInfo *v10; // eax
-  int v11; // eax
-  double v12; // st7
-  int v13; // ecx
-  int v14; // edx
-  int v15; // eax
-  int v16; // ecx
-  int v17; // edx
-  uint16_t result; // ax
-  ITEM_ID v19; // ax
-  Vec a4; // [esp+Ch] [ebp-1Ch] BYREF
-  Vec a5; // [esp+18h] [ebp-10h] BYREF
+  cModel *model;
+  cModel *pEm;
+  cModelInfo *modelInfo;
+  GLOBAL_WK *game;
+  uint8_t plCostume;
+  cModelInfo *modelInfo2;
+  cModelInfo *modelInfo3;
+  cModelInfo *modelInfo4;
+  cModelInfo *modelInfo5;
+  int v11;
+  double v12;
+  int v13;
+  int v14;
+  int v15;
+  int v16;
+  int v17;
+  uint16_t result;
+  ITEM_ID weaponNo2WeaponIdRet;
+  Vec vec2;
+  Vec vec3;
 
-  v2 = g_pPl;
-  v3 = g_pWp;
+  model = g_pPl;
+  pEm = g_pWp;
   cModel::modelInit(
     g_pPl,
     (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[4]),
     (uint32_t)pG->pOption_50 + pG->pOption_50[5]);
-  v4 = cModInfoMgr::create(
+  modelInfo = cModInfoMgr::create(
          &sscrnModInfoMgr,
          (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0xA]),
          (uint32_t)pG->pOption_50 + pG->pOption_50[5]);
-  cModel::addModel(v2, v4);
-  v5 = pG;
-  plCostume_4FC9 = pG->plCostume_4FC9;
-  if ( plCostume_4FC9 == 1 || plCostume_4FC9 == 2 || plCostume_4FC9 == 3 )
+  cModel::addModel(model, modelInfo);
+  game = pG;
+  plCostume = pG->plCostume_4FC9;
+  if ( plCostume == 1 || plCostume == 2 || plCostume == 3 )
   {
-    v7 = cModInfoMgr::create(
+    modelInfo2 = cModInfoMgr::create(
            &sscrnModInfoMgr,
            (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x10]),
            (uint32_t)pG->pOption_50 + pG->pOption_50[5]);
-    cModel::addModel(v2, v7);
-    v5 = pG;
+    cModel::addModel(model, modelInfo2);
+    game = pG;
   }
-  v8 = cModInfoMgr::create(
+  modelInfo3 = cModInfoMgr::create(
          &sscrnModInfoMgr,
-         (cModelData *)((char *)v5->pOption_50 + v5->pOption_50[8]),
-         (uint32_t)v5->pOption_50 + v5->pOption_50[7]);
-  cModel::addModel(v2, v8);
-  v9 = cModInfoMgr::create(
+         (cModelData *)((char *)game->pOption_50 + game->pOption_50[8]),
+         (uint32_t)game->pOption_50 + game->pOption_50[7]);
+  cModel::addModel(model, modelInfo3);
+  modelInfo4 = cModInfoMgr::create(
          &sscrnModInfoMgr,
          (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[6]),
          (uint32_t)pG->pOption_50 + pG->pOption_50[7]);
-  cModel::addModel(v2, v9);
-  v10 = cModInfoMgr::create(
+  cModel::addModel(model, modelInfo4);
+  modelInfo5 = cModInfoMgr::create(
           &sscrnModInfoMgr,
           (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[9]),
           (uint32_t)pG->pOption_50 + pG->pOption_50[7]);
-  cModel::addModel(v2, v10);
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 1000.0;
-  a5.y = 1000.0;
-  a5.z = 0.0;
-  cLightInfo::init2(&v2->LightInfo_164, 0, 1, &a4, &a5, 1u);
+  cModel::addModel(model, modelInfo5);
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 1000.0;
+  vec3.y = 1000.0;
+  vec3.z = 0.0;
+  cLightInfo::init2(&model->LightInfo_164, 0, 1, &vec2, &vec3, 1u);
   v11 = dword_81D118;
   v12 = flt_81D114;
   v13 = dword_81D11C;
-  v2->scale_AC.z = flt_81D114;
+  model->scale_AC.z = flt_81D114;
   v14 = dword_81D120;
-  v2->scale_AC.y = v12;
-  LODWORD(v2->pos_94.x) = v11;
-  v2->scale_AC.x = v12;
+  model->scale_AC.y = v12;
+  LODWORD(model->pos_94.x) = v11;
+  model->scale_AC.x = v12;
   v15 = dword_81D104;
-  LODWORD(v2->pos_94.y) = v13;
+  LODWORD(model->pos_94.y) = v13;
   v16 = dword_81D108;
-  LODWORD(v2->pos_94.z) = v14;
+  LODWORD(model->pos_94.z) = v14;
   v17 = dword_81D10C;
-  LODWORD(v2->ang_A0.x) = v15;
-  LODWORD(v2->ang_A0.y) = v16;
-  LODWORD(v2->ang_A0.z) = v17;
-  MotionClear(v3, 0);
+  LODWORD(model->ang_A0.x) = v15;
+  LODWORD(model->ang_A0.y) = v16;
+  LODWORD(model->ang_A0.z) = v17;
+  MotionClear(pEm, 0);
   g_bl_flag = 0;
   g_pBl->be_flag_4 &= ~2u;
   switch ( wep_no )
@@ -4300,66 +4254,66 @@ uint16_t __cdecl leonModelInit(__int16 wep_no, __int16 wep_type)
     case 0:
       wep00Init();
       break;
-    case 1:
+    case WEP_PUNISHER_FN57:
       wep01Init(wep_type);
       break;
-    case 3:
+    case WEP_RED9:
       wep03Init(wep_type);
       break;
-    case 4:
+    case WEP_BLACKTAIL:
       wep04Init(wep_type);
       break;
-    case 5:
+    case WEP_BROKEN_BUTTERFLY:
       wep05Init();
       break;
-    case 6:
+    case WEP_KILLER7:
       wep06Init(wep_type);
       break;
-    case 7:
+    case WEP_SHOTGUN:
       wep07Init();
       break;
-    case 8:
+    case WEP_STRIKER:
       wep08Init();
       break;
-    case 9:
+    case WEP_RIFLE:
       wep09Init(wep_type);
       break;
-    case 0xA:
+    case WEP_RIFLE_SEMI_AUTO:
       wep10Init(wep_type);
       break;
-    case 0xB:
+    case WEP_TMP:
       wep11Init(wep_type);
       break;
-    case 0xC:
+    case WEP_CHICAGO_TYPEWRITER:
       wep12Init();
       break;
-    case 0xD:
+    case WEP_ROCKET_LAUNCHER_SPECIAL:
       wep13Init(wep_type);
       break;
-    case 0xE:
+    case WEP_MINE_THROWER:
       wep14Init(wep_type);
       break;
-    case 0xF:
+    case WEP_HANDCANNON:
       wep15Init();
       break;
-    case 0x10:
+    case WEP_KNIFE:
       wep16Init();
       break;
-    case 0x11:
+    case WEP_MATILDA:
       wep17Init();
       break;
-    case 0x13:
-    case 0x16:
-    case 0x17:
-    case 0x19:
-    case 0x1F:
-    case 0x20:
+    case WEP_HAND_GRENADE:
+    case WEP_INCENDIARY_GRENADE:
+    case WEP_FLASH_GRENADE:
+    case WEP_CHICKEN_EGG:
+    case WEP_BROWN_CHICKEN_EGG:
+    case WEP_GOLD_CHICKEN_EGG:
       wep19Init(wep_no, wep_type);
       break;
-    case 0x21:
+    case WEP_RIOT_GUN:
       wep33Init();
       break;
-    case 0x2E:
+    case WEP_NEW_WEAPON_SC:
       wep46Init();
       break;
     default:
@@ -4373,22 +4327,22 @@ uint16_t __cdecl leonModelInit(__int16 wep_no, __int16 wep_type)
   {
     case 0:
       goto LABEL_31;
-    case 0x13:
-    case 0x16:
-    case 0x17:
-    case 0x19:
-    case 0x1F:
-    case 0x20:
-      v19 = WeaponNo2WeaponId(wep_no, wep_type);
-      result = cItemMgr::bulletNum_0(&ItemMgr, v19);
+    case WEP_HAND_GRENADE:
+    case WEP_INCENDIARY_GRENADE:
+    case WEP_FLASH_GRENADE:
+    case WEP_CHICKEN_EGG:
+    case WEP_BROWN_CHICKEN_EGG:
+    case WEP_GOLD_CHICKEN_EGG:
+      weaponNo2WeaponIdRet = WeaponNo2WeaponId(wep_no, wep_type);
+      result = cItemMgr::bulletNum_0(&ItemMgr, weaponNo2WeaponIdRet);
       if ( result )
       {
-        v3->be_flag_4 |= 2u;
+        pEm->be_flag_4 |= 2u;
         g_wp_flag = 1;
       }
       else
       {
-        v3->be_flag_4 &= ~2u;
+        pEm->be_flag_4 &= ~2u;
 LABEL_31:
         g_wp_flag = 0;
       }
@@ -4398,16 +4352,6 @@ LABEL_31:
   }
   return result;
 }
-// 81D104: using guessed type int dword_81D104;
-// 81D108: using guessed type int dword_81D108;
-// 81D10C: using guessed type int dword_81D10C;
-// 81D114: using guessed type float flt_81D114;
-// 81D118: using guessed type int dword_81D118;
-// 81D11C: using guessed type int dword_81D11C;
-// 81D120: using guessed type int dword_81D120;
-// 87BA70: using guessed type int g_pl_flag;
-// 87BA74: using guessed type int g_wp_flag;
-// 87BA78: using guessed type int g_bl_flag;
 
 //======================================================================
 // playerModelInit
@@ -4417,54 +4361,51 @@ LABEL_31:
 //======================================================================
 void playerModelInit()
 {
-  __int16 v0; // si
-  __int16 v1; // di
-  cModel *v2; // eax
-  cModel *v3; // eax
+  int16_t weaponId2WeaponNoRet;
+  int16_t weaponId2WeaponTypeRet;
+  cModel *model;
+  cModel *model2;
 
-  v0 = WeaponId2WeaponNo(ItemMgr.m_wep_id_10);
-  v1 = WeaponId2WeaponType(ItemMgr.m_wep_id_10);
+  weaponId2WeaponNoRet = WeaponId2WeaponNo(ItemMgr.m_wep_id_10);
+  weaponId2WeaponTypeRet = WeaponId2WeaponType(ItemMgr.m_wep_id_10);
   g_pPl = MapMgr.m_nArray_8 != 0 ? MapMgr.m_Array_4 : 0;
   if ( MapMgr.m_nArray_8 > 1 )
-    v2 = (cMap *)((char *)MapMgr.m_Array_4 + MapMgr.m_blockSize_C);
+    model = (cMap *)((char *)MapMgr.m_Array_4 + MapMgr.m_blockSize_C);
   else
-    v2 = 0;
-  g_pWp = v2;
-  v3 = 0;
+    model = 0;
+  g_pWp = model;
+  model2 = 0;
   g_pl_flag = 0;
   g_wp_flag = 0;
   g_bl_flag = 0;
   if ( MapMgr.m_nArray_8 > 3 )
-    v3 = (cMap *)((char *)MapMgr.m_Array_4 + 2 * MapMgr.m_blockSize_C + MapMgr.m_blockSize_C);
-  g_pBl = v3;
-  v3->be_flag_4 &= ~2u;
+    model2 = (cMap *)((char *)MapMgr.m_Array_4 + 2 * MapMgr.m_blockSize_C + MapMgr.m_blockSize_C);
+  g_pBl = model2;
+  model2->be_flag_4 &= ~2u;
   switch ( pG->curPlType_4FC8 )
   {
     case PlayerType_Leon:
-      leonModelInit(v0, v1);
+      leonModelInit(weaponId2WeaponNoRet, weaponId2WeaponTypeRet);
       break;
     case PlayerType_Ashley:
       ashleyModelInit();
       break;
     case PlayerType_Ada:
-      adaModelInit(v0, v1);
+      adaModelInit(weaponId2WeaponNoRet, weaponId2WeaponTypeRet);
       break;
     case PlayerType_Hunk:
-      hunkModelInit(v0, v1);
+      hunkModelInit(weaponId2WeaponNoRet, weaponId2WeaponTypeRet);
       break;
     case PlayerType_Krauser:
-      klauserModelInit(v0, v1);
+      klauserModelInit(weaponId2WeaponNoRet, weaponId2WeaponTypeRet);
       break;
     case PlayerType_Wesker:
-      weskerModelInit(v0, v1);
+      weskerModelInit(weaponId2WeaponNoRet, weaponId2WeaponTypeRet);
       break;
     default:
       return;
   }
 }
-// 87BA70: using guessed type int g_pl_flag;
-// 87BA74: using guessed type int g_wp_flag;
-// 87BA78: using guessed type int g_bl_flag;
 
 //======================================================================
 // dynInit_flt_87BA7C_plusPi_6FEF00
@@ -4477,6 +4418,4 @@ void dynInit_flt_87BA7C_plusPi_6FEF00()
 {
   flt_87BA7C = flt_81D12C + 3.141592741012573;
 }
-// 81D12C: using guessed type float flt_81D12C;
-// 87BA7C: using guessed type float flt_87BA7C;
 

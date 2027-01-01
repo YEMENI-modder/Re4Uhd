@@ -12,8 +12,9 @@ int timer_738; // weak | EXE VA 0x00C6D7A4 (1.1.0: 0x00C71024) VERIFIED
 // FO: 0x0030D430 | RVA: 0x0030E030 | VA: 0x0070E030 | address: VERIFIED
 // 1.1.0 FO: 0x0030DE50 | RVA: 0x0030EA50 | VA: 0x0070EA50 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cMap::move(cMap *this)
+void cMap::move(cMap *this)
 {
   if ( !this->r_no_0_FC )
   {
@@ -21,34 +22,33 @@ void __thiscall cMap::move(cMap *this)
     this->r_no_0_FC = 1;
   }
 }
-// 871024: using guessed type int timer_738;
 
 //======================================================================
 // cManager_cMap_::cManager
 // FO: 0x0030D460 | RVA: 0x0030E060 | VA: 0x0070E060 | address: VERIFIED
 // 1.1.0 FO: 0x0030DE80 | RVA: 0x0030EA80 | VA: 0x0070EA80 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cManager_cMap_::cManager(cManager_cMap_ *this)
+void cManager_cMap_::cManager(cManager_cMap_ *this)
 {
   this->__vftable = (cManager_cMap__vtbl *)&cManager<cMap>::`vftable';
 }
-// 7252B4: using guessed type void *cManager<cMap>::`vftable';
 
 //======================================================================
 // cManager_cMap_::cManager_dtor
 // FO: 0x0030D470 | RVA: 0x0030E070 | VA: 0x0070E070 | address: VERIFIED
 // 1.1.0 FO: 0x0030DE90 | RVA: 0x0030EA90 | VA: 0x0070EA90 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cManager_cMap_ *__thiscall cManager_cMap_::cManager_dtor(cManager_cMap_ *this, char a2)
+cManager_cMap_ *cManager_cMap_::cManager_dtor(cManager_cMap_ *this, char a2)
 {
   this->__vftable = (cManager_cMap__vtbl *)&cManager<cMap>::`vftable';
   if ( (a2 & 1) != 0 )
     operator delete(this);
   return this;
 }
-// 7252B4: using guessed type void *cManager<cMap>::`vftable';
 
 //======================================================================
 // cManager_cMap_ctor_30E0A0
@@ -56,21 +56,21 @@ cManager_cMap_ *__thiscall cManager_cMap_::cManager_dtor(cManager_cMap_ *this, c
 // 1.1.0 FO: 0x0030DEC0 | RVA: 0x0030EAC0 | VA: 0x0070EAC0 | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall cManager_cMap_ctor_30E0A0(_DWORD *this, int a2, char a3)
+uint32_t *cManager_cMap_ctor_30E0A0(uint32_t *this, int a2, char a3)
 {
-  _DWORD *result; // eax
+  uint32_t *result;
 
   result = this;
   this[3] = a2;
   *this = &cManager<cMap>::`vftable';
   this[1] = 0;
   this[2] = 0;
-  *((_BYTE *)this + 0x10) = a3;
+  *((uint8_t *)this + 0x10) = a3;
   this[5] = 0;
   return result;
 }
-// 7252B4: using guessed type void *cManager<cMap>::`vftable';
 
 //======================================================================
 // dynArray_at_30E0E0
@@ -78,8 +78,9 @@ _DWORD *__thiscall cManager_cMap_ctor_30E0A0(_DWORD *this, int a2, char a3)
 // 1.1.0 FO: 0x0030DF00 | RVA: 0x0030EB00 | VA: 0x0070EB00 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-unsigned int __thiscall dynArray_at_30E0E0(_DWORD *this, unsigned int a2)
+uint32_t dynArray_at_30E0E0(uint32_t *this, uint32_t a2)
 {
   if ( a2 < *(this + 2) )
     return *(this + 1) + a2 * *(this + 3);
@@ -93,8 +94,9 @@ unsigned int __thiscall dynArray_at_30E0E0(_DWORD *this, unsigned int a2)
 // 1.1.0 FO: 0x0030DF30 | RVA: 0x0030EB30 | VA: 0x0070EB30 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall sub_30E110(_DWORD *this)
+int sub_30E110(uint32_t *this)
 {
   return this[2];
 }
@@ -105,8 +107,9 @@ int __thiscall sub_30E110(_DWORD *this)
 // 1.1.0 FO: 0x0030DF40 | RVA: 0x0030EB40 | VA: 0x0070EB40 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall sub_30E120(_DWORD *this, int a2)
+int sub_30E120(uint32_t *this, int a2)
 {
   return this[1] + a2 * this[3];
 }
@@ -117,8 +120,9 @@ int __thiscall sub_30E120(_DWORD *this, int a2)
 // 1.1.0 FO: 0x0030DF60 | RVA: 0x0030EB60 | VA: 0x0070EB60 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall sub_30E140(_DWORD *this)
+int sub_30E140(uint32_t *this)
 {
   return this[5];
 }
@@ -129,20 +133,21 @@ int __thiscall sub_30E140(_DWORD *this)
 // 1.1.0 FO: 0x0030DF70 | RVA: 0x0030EB70 | VA: 0x0070EB70 | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cManager_cMap_dtor_30E150(_DWORD *this)
+void cManager_cMap_dtor_30E150(uint32_t *this)
 {
   *this = &cManager<cMap>::`vftable';
 }
-// 7252B4: using guessed type void *cManager<cMap>::`vftable';
 
 //======================================================================
 // cMapMgr::cMapMgr
 // FO: 0x0030D560 | RVA: 0x0030E160 | VA: 0x0070E160 | address: VERIFIED
 // 1.1.0 FO: 0x0030DF80 | RVA: 0x0030EB80 | VA: 0x0070EB80 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cMapMgr *__thiscall cMapMgr::cMapMgr(cMapMgr *this)
+cMapMgr *cMapMgr::cMapMgr(cMapMgr *this)
 {
   this->m_Array_4 = 0;
   this->m_nArray_8 = 0;
@@ -152,15 +157,15 @@ cMapMgr *__thiscall cMapMgr::cMapMgr(cMapMgr *this)
   this->__vftable = (cManager_cMap__vtbl *)&cMapMgr::`vftable';
   return this;
 }
-// 7252DC: using guessed type void *cMapMgr::`vftable';
 
 //======================================================================
 // cMapMgr::memAlloc
 // FO: 0x0030D590 | RVA: 0x0030E190 | VA: 0x0070E190 | address: VERIFIED
 // 1.1.0 FO: 0x0030DFB0 | RVA: 0x0030EBB0 | VA: 0x0070EBB0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void *__thiscall cMapMgr::memAlloc(cMapMgr *this, uint32_t size)
+void *cMapMgr::memAlloc(cMapMgr *this, uint32_t size)
 {
   return mem_alloc(size, 0, 0, 1, 0xDu);
 }
@@ -170,8 +175,9 @@ void *__thiscall cMapMgr::memAlloc(cMapMgr *this, uint32_t size)
 // FO: 0x0030D5C0 | RVA: 0x0030E1C0 | VA: 0x0070E1C0 | address: VERIFIED
 // 1.1.0 FO: 0x0030DFE0 | RVA: 0x0030EBE0 | VA: 0x0070EBE0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cMapMgr::memFree(cMapMgr *this, void *ptr)
+void cMapMgr::memFree(cMapMgr *this, void *ptr)
 {
   Mem_free(ptr);
 }
@@ -181,8 +187,9 @@ void __thiscall cMapMgr::memFree(cMapMgr *this, void *ptr)
 // FO: 0x0030D5E0 | RVA: 0x0030E1E0 | VA: 0x0070E1E0 | address: VERIFIED
 // 1.1.0 FO: 0x0030E000 | RVA: 0x0030EC00 | VA: 0x0070EC00 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cMapMgr::memClear(cMapMgr *this, void *ptr, uint32_t size)
+void cMapMgr::memClear(cMapMgr *this, void *ptr, uint32_t size)
 {
   bzero(ptr, size);
 }
@@ -193,38 +200,39 @@ void __thiscall cMapMgr::memClear(cMapMgr *this, void *ptr, uint32_t size)
 // 1.1.0 FO: 0x0030E020 | RVA: 0x0030EC20 | VA: 0x0070EC20 | code: same
 // GameCube name: cMapMgr::~cMapMgr
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cManager_cMap_ *__thiscall cMapMgr::cMapMgr_dtor(cManager_cMap_ *this, char a2)
+cManager_cMap_ *cMapMgr::cMapMgr_dtor(cManager_cMap_ *this, char a2)
 {
   this->__vftable = (cManager_cMap__vtbl *)&cManager<cMap>::`vftable';
   if ( (a2 & 1) != 0 )
     operator delete(this);
   return this;
 }
-// 7252B4: using guessed type void *cManager<cMap>::`vftable';
 
 //======================================================================
 // cMapMgr::room
 // FO: 0x0030D630 | RVA: 0x0030E230 | VA: 0x0070E230 | address: VERIFIED
 // 1.1.0 FO: 0x0030E050 | RVA: 0x0030EC50 | VA: 0x0070EC50 | code: same
 // called by: mapModelInit
+// call: __thiscall
 //======================================================================
-cMap *__thiscall cMapMgr::room(cMapMgr *this, uint32_t room_no, uint8_t part)
+cMap *cMapMgr::room(cMapMgr *this, uint32_t room_no, uint8_t part)
 {
-  uint32_t m_nArray_8; // edi
-  int v4; // edx
-  cMap *result; // eax
+  uint32_t nArray;
+  int v4;
+  cMap *result;
 
-  m_nArray_8 = this->m_nArray_8;
+  nArray = this->m_nArray_8;
   v4 = 0;
-  if ( !m_nArray_8 )
+  if ( !nArray )
     return 0;
   while ( 1 )
   {
     result = (cMap *)((char *)this->m_Array_4 + v4 * this->m_blockSize_C);
     if ( (result->be_flag_4 & 0x201) == 1 && room_no == result->id_100 && part == result->part_324 )
       break;
-    if ( ++v4 >= m_nArray_8 )
+    if ( ++v4 >= nArray )
       return 0;
   }
   return result;
@@ -236,8 +244,9 @@ cMap *__thiscall cMapMgr::room(cMapMgr *this, uint32_t room_no, uint8_t part)
 // FO: 0x0030D6A0 | RVA: 0x0030E2A0 | VA: 0x0070E2A0 | address: VERIFIED
 // 1.1.0 FO: 0x0030E0C0 | RVA: 0x0030ECC0 | VA: 0x0070ECC0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cMap *__thiscall cMap::cMap(cMap *this)
+cMap *cMap::cMap(cMap *this)
 {
   cModel::cModel(this);
   this->be_flag_4 |= 0x1023u;
@@ -252,8 +261,9 @@ cMap *__thiscall cMap::cMap(cMap *this)
 // 1.1.0 FO: 0x0030E0F0 | RVA: 0x0030ECF0 | VA: 0x0070ECF0 | code: same
 // GameCube name: cMap::~cMap
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cMap::cMap_dtor_0(cMap *this)
+void cMap::cMap_dtor_0(cMap *this)
 {
   this->be_flag_4 &= 0xFFFFF9FE;
   this->__vftable = (cModel_vtbl *)&cUnit::`vftable';
@@ -265,8 +275,9 @@ void __thiscall cMap::cMap_dtor_0(cMap *this)
 // 1.1.0 FO: 0x0030E110 | RVA: 0x0030ED10 | VA: 0x0070ED10 | code: same
 // GameCube name: cMap::~cMap
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cMap *__thiscall cMap::cMap_dtor(cMap *this, int a2)
+cMap *cMap::cMap_dtor(cMap *this, int a2)
 {
   this->be_flag_4 &= 0xFFFFF9FE;
   this->__vftable = (cModel_vtbl *)&cUnit::`vftable';
@@ -278,27 +289,28 @@ cMap *__thiscall cMap::cMap_dtor(cMap *this, int a2)
 // FO: 0x0030D710 | RVA: 0x0030E310 | VA: 0x0070E310 | address: VERIFIED
 // 1.1.0 FO: 0x0030E130 | RVA: 0x0030ED30 | VA: 0x0070ED30 | code: same
 // called by: cMapMgr::move
+// call: __thiscall
 //======================================================================
-BOOL __thiscall cManager_cMap_::dieCheck(cManager_cMap_ *this)
+BOOL cManager_cMap_::dieCheck(cManager_cMap_ *this)
 {
-  uint32_t i; // edi
-  cMap *v3; // ecx
-  UNIT_BE_FLAG be_flag_4; // eax
+  uint32_t i;
+  cMap *map;
+  UNIT_BE_FLAG be_flag;
 
   for ( i = 0; i < this->m_nArray_8; ++i )
   {
-    v3 = (cMap *)((char *)this->m_Array_4 + i * this->m_blockSize_C);
-    be_flag_4 = v3->be_flag_4;
-    if ( (be_flag_4 & 0x601) != 0 )
+    map = (cMap *)((char *)this->m_Array_4 + i * this->m_blockSize_C);
+    be_flag = map->be_flag_4;
+    if ( (be_flag & 0x601) != 0 )
     {
-      if ( (be_flag_4 & 0x400) != 0 )
+      if ( (be_flag & 0x400) != 0 )
       {
-        v3->be_flag_4 = 0;
-        v3->cUnit_dtor(v3, 1);
+        map->be_flag_4 = 0;
+        map->cUnit_dtor(map, 1);
       }
-      else if ( (be_flag_4 & 0x200) != 0 )
+      else if ( (be_flag & 0x200) != 0 )
       {
-        v3->be_flag_4 = be_flag_4 | 0x400;
+        map->be_flag_4 = be_flag | 0x400;
       }
     }
   }
@@ -310,32 +322,33 @@ BOOL __thiscall cManager_cMap_::dieCheck(cManager_cMap_ *this)
 // FO: 0x0030D780 | RVA: 0x0030E380 | VA: 0x0070E380 | address: VERIFIED
 // 1.1.0 FO: 0x0030E1A0 | RVA: 0x0030EDA0 | VA: 0x0070EDA0 | code: same
 // called by: cManager_cMap_::destroy
+// call: __thiscall
 //======================================================================
-void __thiscall cManager_cMap_::deleteList(cManager_cMap_ *this, cMap *pT)
+void cManager_cMap_::deleteList(cManager_cMap_ *this, cMap *pT)
 {
-  cMap *m_pAlive_14; // eax
-  cMap *pNext_8; // ecx
+  cMap *pAlive;
+  cMap *pNext;
 
   if ( (pT->be_flag_4 & 0x201) == 1 )
   {
-    m_pAlive_14 = this->m_pAlive_14;
-    if ( m_pAlive_14 == pT )
+    pAlive = this->m_pAlive_14;
+    if ( pAlive == pT )
     {
       this->m_pAlive_14 = (cMap *)pT->pNext_8;
       pT->pNext_8 = 0;
     }
-    else if ( m_pAlive_14->pNext_8 )
+    else if ( pAlive->pNext_8 )
     {
       while ( 1 )
       {
-        pNext_8 = (cMap *)m_pAlive_14->pNext_8;
-        if ( pNext_8 == pT )
+        pNext = (cMap *)pAlive->pNext_8;
+        if ( pNext == pT )
           break;
-        m_pAlive_14 = (cMap *)m_pAlive_14->pNext_8;
-        if ( !pNext_8->pNext_8 )
+        pAlive = (cMap *)pAlive->pNext_8;
+        if ( !pNext->pNext_8 )
           return;
       }
-      m_pAlive_14->pNext_8 = pT->pNext_8;
+      pAlive->pNext_8 = pT->pNext_8;
       pT->pNext_8 = 0;
     }
   }
@@ -346,24 +359,25 @@ void __thiscall cManager_cMap_::deleteList(cManager_cMap_ *this, cMap *pT)
 // FO: 0x0030D7F0 | RVA: 0x0030E3F0 | VA: 0x0070E3F0 | address: VERIFIED
 // 1.1.0 FO: 0x0030E210 | RVA: 0x0030EE10 | VA: 0x0070EE10 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-BOOL __thiscall cMapMgr::construct(cMapMgr *this, cMap *pMap, uint32_t room_no)
+BOOL cMapMgr::construct(cMapMgr *this, cMap *pMap, uint32_t room_no)
 {
-  uint32_t m_nArray_8; // esi
-  uint8_t v4; // bl
-  uint32_t i; // edx
-  cMap *v6; // eax
-  cMap *v7; // esi
+  uint32_t nArray;
+  uint8_t v4;
+  uint32_t i;
+  cMap *map;
+  cMap *map2;
 
-  m_nArray_8 = this->m_nArray_8;
+  nArray = this->m_nArray_8;
   v4 = 0;
-  for ( i = 0; i < m_nArray_8; ++i )
+  for ( i = 0; i < nArray; ++i )
   {
-    v6 = (cMap *)((char *)this->m_Array_4 + i * this->m_blockSize_C);
-    if ( (v6->be_flag_4 & 0x201) == 1 && room_no == v6->id_100 )
+    map = (cMap *)((char *)this->m_Array_4 + i * this->m_blockSize_C);
+    if ( (map->be_flag_4 & 0x201) == 1 && room_no == map->id_100 )
       ++v4;
   }
-  v7 = pMap;
+  map2 = pMap;
   if ( pMap )
   {
     cModel::cModel(pMap);
@@ -373,10 +387,10 @@ BOOL __thiscall cMapMgr::construct(cMapMgr *this, cMap *pMap, uint32_t room_no)
   }
   else
   {
-    v7 = 0;
+    map2 = 0;
   }
-  v7->part_324 = v4;
-  v7->id_100 = room_no;
+  map2->part_324 = v4;
+  map2->id_100 = room_no;
   return 1;
 }
 // 30EE23: conditional instruction was optimized away because esi.4!=0
@@ -386,22 +400,23 @@ BOOL __thiscall cMapMgr::construct(cMapMgr *this, cMap *pMap, uint32_t room_no)
 // FO: 0x0030D8A0 | RVA: 0x0030E4A0 | VA: 0x0070E4A0 | address: VERIFIED
 // 1.1.0 FO: 0x0030E2C0 | RVA: 0x0030EEC0 | VA: 0x0070EEC0 | code: same
 // called by: SsMapMain::move, mapModelDisp
+// call: __thiscall
 //======================================================================
-void __thiscall cMapMgr::move(cMapMgr *this)
+void cMapMgr::move(cMapMgr *this)
 {
-  uint32_t i; // ebx
-  cModel *v3; // esi
-  UNIT_BE_FLAG be_flag_4; // eax
+  uint32_t i;
+  cModel *model;
+  UNIT_BE_FLAG be_flag;
 
   for ( i = 0; i < this->m_nArray_8; ++i )
   {
-    v3 = (cMap *)((char *)this->m_Array_4 + i * this->m_blockSize_C);
-    be_flag_4 = v3->be_flag_4;
-    if ( (be_flag_4 & 0x201) == 1 && (be_flag_4 & 0x20) != 0 )
+    model = (cMap *)((char *)this->m_Array_4 + i * this->m_blockSize_C);
+    be_flag = model->be_flag_4;
+    if ( (be_flag & 0x201) == 1 && (be_flag & 0x20) != 0 )
     {
       cManager_cMap_::dieCheck(this);
-      v3->move(v3);
-      cModel::updateOldPos(v3);
+      model->move(model);
+      cModel::updateOldPos(model);
     }
   }
 }
@@ -412,8 +427,9 @@ void __thiscall cMapMgr::move(cMapMgr *this)
 // FO: 0x0030D910 | RVA: 0x0030E510 | VA: 0x0070E510 | address: VERIFIED
 // 1.1.0 FO: 0x0030E330 | RVA: 0x0030EF30 | VA: 0x0070EF30 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cManager_cMap_::destroy(cManager_cMap_ *this, cMap *pT)
+void cManager_cMap_::destroy(cManager_cMap_ *this, cMap *pT)
 {
   if ( pT )
   {
@@ -471,8 +487,9 @@ void __thiscall cEm_get_countdown_time(cEm *cEm_obj, int *time_param1, int *time
 // 1.1.0 FO: 0x0030E3F0 | RVA: 0x0030EFF0 | VA: 0x0070EFF0 | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall wrap_CountDown_getFrame_30E5D0(float *this)
+int wrap_CountDown_getFrame_30E5D0(float *this)
 {
   return CountDown::getFrame((CountDown *)(this + 0x26));
 }
@@ -501,8 +518,9 @@ void __thiscall CountDown_Control(char *cEm_obj, char is_frame_in)
 // 1.1.0 FO: 0x0030E430 | RVA: 0x0030F030 | VA: 0x0070F030 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-float *__thiscall clear3Fields_30E610(float *this)
+float *clear3Fields_30E610(float *this)
 {
   *(this + 2) = 0.0;
   *(this + 3) = 0.0;

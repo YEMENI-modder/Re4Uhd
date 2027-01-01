@@ -14,11 +14,12 @@ float flt_87C250; // weak | EXE VA 0x00C789D0 (1.1.0: 0x00C7C250) VERIFIED
 // FO: 0x003FE270 | RVA: 0x003FEE70 | VA: 0x007FEE70 | address: VERIFIED
 // 1.1.0 FO: 0x003FF490 | RVA: 0x00400090 | VA: 0x00800090 | code: same
 // called by: nobody found
+// call: void __usercall r316_openShelf_main(bool a1@<al>, int a2)
 //======================================================================
-void __usercall r316_openShelf_main(bool a1@<al>, int a2)
+void r316_openShelf_main(bool openedFlag, int a2)
 {
   if ( !a2 )
-    OpenBoxMain(OpenBoxR, a1, 0x1C, 0x3F, 0xFFFFFFFF, 0xFFFFFFFF);
+    OpenBoxMain(OpenBoxR, openedFlag, 0x1C, 0x3F, 0xFFFFFFFF, 0xFFFFFFFF);
 }
 
 //======================================================================
@@ -27,7 +28,7 @@ void __usercall r316_openShelf_main(bool a1@<al>, int a2)
 // 1.1.0 FO: 0x003FF4C0 | RVA: 0x004000C0 | VA: 0x008000C0 | code: same
 // address taken by: R316Init
 //======================================================================
-void __cdecl r316_openedShelf(int a1)
+void r316_openedShelf(int a1)
 {
   if ( !a1 )
     OpenBoxMain(OpenBoxR, 1, 0x1C, 0x3F, 0xFFFFFFFF, 0xFFFFFFFF);
@@ -39,7 +40,7 @@ void __cdecl r316_openedShelf(int a1)
 // 1.1.0 FO: 0x003FF4F0 | RVA: 0x004000F0 | VA: 0x008000F0 | code: same
 // address taken by: R316Init
 //======================================================================
-void __cdecl r316_openShelf(int a1)
+void r316_openShelf(int a1)
 {
   if ( !a1 )
     OpenBoxMain(OpenBoxR, 0, 0x1C, 0x3F, 0xFFFFFFFF, 0xFFFFFFFF);
@@ -51,22 +52,22 @@ void __cdecl r316_openShelf(int a1)
 // 1.1.0 FO: 0x003FF520 | RVA: 0x00400120 | VA: 0x00800120 | code: same
 // address taken by: R316Init
 //======================================================================
-void __cdecl r316_checkFallItem()
+void r316_checkFallItem()
 {
-  cModel *v0; // eax
-  cModel *v1; // esi
-  Vec newPos; // [esp+4h] [ebp-10h] BYREF
+  cModel *model;
+  cModel *model2;
+  Vec newPos;
 
   SceAtSetEnable(0x83u, 1);
-  v0 = SceAtItemModelPtr(0x83u);
-  v1 = v0;
-  if ( v0 )
+  model = SceAtItemModelPtr(0x83u);
+  model2 = model;
+  if ( model )
   {
-    newPos = v0->pos_94;
-    while ( (*(_BYTE *)GetEtcFlgPtr(6u, pG->curRoomId_4FAC) & 1) == 0 )
+    newPos = model->pos_94;
+    while ( (*(uint8_t *)GetEtcFlgPtr(6u, pG->curRoomId_4FAC) & 1) == 0 )
     {
-      v1[1].mat_C[0][0] = 0.0;
-      cModel::setPos(v1, &newPos);
+      model2[1].mat_C[0][0] = 0.0;
+      cModel::setPos(model2, &newPos);
       SceSleep(1u);
     }
   }
@@ -78,37 +79,37 @@ void __cdecl r316_checkFallItem()
 // 1.1.0 FO: 0x003FF600 | RVA: 0x00400200 | VA: 0x00800200 | code: same
 // address taken by: R316Init
 //======================================================================
-void __cdecl __noreturn r316_checkHeatEffect()
+void r316_checkHeatEffect()
 {
-  uint8_t v0; // si
-  char v1; // bl
-  bool v2; // al
+  uint8_t espPullCoreKindRet;
+  char v1;
+  bool sceAtHitCheckRet;
 
-  v0 = EspPullCoreKind();
+  espPullCoreKindRet = EspPullCoreKind();
   v1 = 0;
   while ( 1 )
   {
     while ( 1 )
     {
-      v2 = SceAtHitCheck(6u);
+      sceAtHitCheckRet = SceAtHitCheck(6u);
       if ( !v1 )
         break;
-      if ( !v2 )
+      if ( !sceAtHitCheckRet )
       {
         v1 = 0;
-        EffectEspDelete(ESP_CORE_FLAG_NONE, v0, 0, 0);
-        EffectEspgenDelete(ESP_CORE_FLAG_NONE, v0, 0);
-        EffectEfmDelete(ESP_CORE_FLAG_NONE, v0, 0);
+        EffectEspDelete(ESP_CORE_FLAG_NONE, espPullCoreKindRet, 0, 0);
+        EffectEspgenDelete(ESP_CORE_FLAG_NONE, espPullCoreKindRet, 0);
+        EffectEfmDelete(ESP_CORE_FLAG_NONE, espPullCoreKindRet, 0);
         EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 1u, ESP_CORE_FLAG_NO_SUSPEND, 0, 0, 0);
         SceSleep(0x1Eu);
       }
 LABEL_7:
       SceSleep(1u);
     }
-    if ( !v2 )
+    if ( !sceAtHitCheckRet )
       goto LABEL_7;
     v1 = 1;
-    EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 0, ESP_CORE_FLAG_NO_SUSPEND, v0, 0, 0);
+    EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 0, ESP_CORE_FLAG_NO_SUSPEND, espPullCoreKindRet, 0, 0);
     SceSleep(0x1Eu);
     SceSleep(1u);
   }
@@ -122,7 +123,7 @@ LABEL_7:
 //======================================================================
 void r316_exitDoorTo317()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x20000000u;
@@ -138,14 +139,14 @@ void r316_exitDoorTo317()
 // 1.1.0 FO: 0x003FF740 | RVA: 0x00400340 | VA: 0x00800340 | code: same
 // address taken by: R316EventS00, R316Init
 //======================================================================
-void __cdecl r316_checkEmReset()
+void r316_checkEmReset()
 {
-  char v0; // bl
-  unsigned int v1; // edi
-  int v2; // esi
-  _DWORD v3[2]; // [esp+Ch] [ebp-10h]
-  uint32_t v4; // [esp+14h] [ebp-8h]
-  char v5; // [esp+1Bh] [ebp-1h]
+  char v0;
+  uint32_t v1;
+  int v2;
+  uint32_t v3[2];
+  uint32_t v4;
+  char v5;
 
   SceSleep(0x1Eu);
   v0 = 1;
@@ -194,10 +195,10 @@ void __cdecl r316_checkEmReset()
 // 1.1.0 FO: 0x003FF860 | RVA: 0x00400460 | VA: 0x00800460 | code: same
 // address taken by: R316Init
 //======================================================================
-void __cdecl R316EventS00()
+void R316EventS00()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  uint8_t EmIdFromList; // al
+  ROOM_SAVE_DATA *RoomSavePtr;
+  uint8_t EmIdFromList;
 
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x80000000) == 0 )
   {
@@ -218,12 +219,13 @@ void __cdecl R316EventS00()
 // FO: 0x003FE730 | RVA: 0x003FF330 | VA: 0x007FF330 | address: VERIFIED
 // 1.1.0 FO: 0x003FF950 | RVA: 0x00400550 | VA: 0x00800550 | code: same
 // address taken by: R316Init
+// call: __stdcall
 //======================================================================
-void __stdcall R316EventSXX()
+void R316EventSXX()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  Vec ang; // [esp+8h] [ebp-1Ch] BYREF
-  Vec pos; // [esp+14h] [ebp-10h] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  Vec ang;
+  Vec pos;
 
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x40000000) == 0 )
   {
@@ -253,22 +255,22 @@ void __stdcall R316EventSXX()
 // 1.1.0 FO: 0x003FFAA0 | RVA: 0x004006A0 | VA: 0x008006A0 | code: same
 // address taken by: R316Init
 //======================================================================
-void __cdecl Evt_R316S00_Func(Event *pEvent)
+void Evt_R316S00_Func(Event *pEvent)
 {
-  Event *v1; // esi
-  int NowCut_A0; // eax
-  float NowFrame_98; // [esp+4h] [ebp-4h] BYREF
+  Event *event;
+  int NowCut;
+  float NowFrame;
 
-  v1 = pEvent;
+  event = pEvent;
   if ( pEvent->FuncType_F0 == 1 )
   {
-    NowCut_A0 = pEvent->NowCut_A0;
-    if ( NowCut_A0 )
+    NowCut = pEvent->NowCut_A0;
+    if ( NowCut )
     {
-      if ( NowCut_A0 == 5 || NowCut_A0 == 0xB )
+      if ( NowCut == 5 || NowCut == 0xB )
       {
-        NowFrame_98 = pEvent->NowFrame_98;
-        if ( FixedFrame::operator==(&NowFrame_98, 0) )
+        NowFrame = pEvent->NowFrame_98;
+        if ( FixedFrame::operator==(&NowFrame, 0) )
         {
           SmdSetTrans(0x3D, 0);
           SmdSetTrans(0x3E, 1);
@@ -277,44 +279,44 @@ void __cdecl Evt_R316S00_Func(Event *pEvent)
     }
     else
     {
-      NowFrame_98 = pEvent->NowFrame_98;
-      if ( FixedFrame::operator==(&NowFrame_98, 0) )
+      NowFrame = pEvent->NowFrame_98;
+      if ( FixedFrame::operator==(&NowFrame, 0) )
       {
         SmdSetTrans(0x3D, 1);
         SmdSetTrans(0x3E, 0);
       }
     }
-    if ( v1->NowCut_A0 > 1u )
+    if ( event->NowCut_A0 > 1u )
     {
-      if ( Event::GetMod(v1, (uint32_t *)&pEvent, "obm5500", 0, 0) )
+      if ( Event::GetMod(event, (uint32_t *)&pEvent, "obm5500", 0, 0) )
         ModelInfoSetTrans((cModel *)pEvent, 1u, 1);
     }
-    else if ( Event::GetMod(v1, (uint32_t *)&pEvent, "obm5500", 0, 0) )
+    else if ( Event::GetMod(event, (uint32_t *)&pEvent, "obm5500", 0, 0) )
     {
       ModelInfoSetTrans((cModel *)pEvent, 1u, 0);
     }
-    switch ( v1->NowCut_A0 )
+    switch ( event->NowCut_A0 )
     {
       case 0xA:
       case 0xC:
-        NowFrame_98 = v1->NowFrame_98;
-        if ( FixedFrame::operator==(&NowFrame_98, 0) )
+        NowFrame = event->NowFrame_98;
+        if ( FixedFrame::operator==(&NowFrame, 0) )
           SmdSetTrans(1, 1);
         break;
       case 0xB:
-        NowFrame_98 = v1->NowFrame_98;
-        if ( FixedFrame::operator==(&NowFrame_98, 0) )
+        NowFrame = event->NowFrame_98;
+        if ( FixedFrame::operator==(&NowFrame, 0) )
           SmdSetTrans(1, 0);
         break;
       case 0x11:
       case 0x13:
-        NowFrame_98 = v1->NowFrame_98;
-        if ( FixedFrame::operator==(&NowFrame_98, 0) )
+        NowFrame = event->NowFrame_98;
+        if ( FixedFrame::operator==(&NowFrame, 0) )
           SmdSetTrans(6, 1);
         break;
       case 0x12:
-        NowFrame_98 = v1->NowFrame_98;
-        if ( FixedFrame::operator==(&NowFrame_98, 0) )
+        NowFrame = event->NowFrame_98;
+        if ( FixedFrame::operator==(&NowFrame, 0) )
           SmdSetTrans(6, 0);
         break;
       default:
@@ -336,13 +338,13 @@ void __cdecl Evt_R316S00_Func(Event *pEvent)
 // 1.1.0 FO: 0x003FFCF0 | RVA: 0x004008F0 | VA: 0x008008F0 | code: same
 // address taken by: prologSt3
 //======================================================================
-void __cdecl R316Init()
+void R316Init()
 {
-  cEm *v0; // ecx
-  uint8_t EmIdFromList; // al
-  cEm *ppEm; // [esp+0h] [ebp-4h] BYREF
+  cEm *em;
+  uint8_t EmIdFromList;
+  cEm *ppEm;
 
-  ppEm = v0;
+  ppEm = em;
   pG->Flags_SYSTEM_0_54 &= ~SYS_SCREEN_STOP;
   ShadowMngReAlloc(0x20);
   g_R316_work = (int)mem_calloc(1u, 0, 0, 1, 0xDu);
@@ -388,7 +390,6 @@ void __cdecl R316Init()
   pG->Flags_SCENARIO_5_52E0[0] |= SCF_R316_IN;
 }
 // 4008F3: variable 'v0' is possibly undefined
-// 87C24C: using guessed type int g_R316_work;
 
 //======================================================================
 // dynInit_flt_87C250_plusPi_6FFC00
@@ -401,6 +402,4 @@ void dynInit_flt_87C250_plusPi_6FFC00()
 {
   flt_87C250 = flt_81FA5C + 3.141592741012573;
 }
-// 81FA5C: using guessed type float flt_81FA5C;
-// 87C250: using guessed type float flt_87C250;
 

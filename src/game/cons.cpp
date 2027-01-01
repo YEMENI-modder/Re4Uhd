@@ -15,7 +15,7 @@ int *pConsRoom; // EXE VA 0x00C4D870 (1.1.0: 0x00C510F0) LIKELY
 // 1.1.0 FO: 0x001A4440 | RVA: 0x001A5040 | VA: 0x005A5040 | code: same
 // called by: gameRoomInit
 //======================================================================
-BOOL __cdecl ConsInitRoom(int *adr)
+BOOL ConsInitRoom(int *adr)
 {
   pConsRoom = adr;
   return 1;
@@ -27,7 +27,7 @@ BOOL __cdecl ConsInitRoom(int *adr)
 // 1.1.0 FO: 0x001A4460 | RVA: 0x001A5060 | VA: 0x005A5060 | code: same
 // called by: nobody found
 //======================================================================
-BOOL __cdecl ConsInitCore(uint32_t adr)
+BOOL ConsInitCore(uint32_t adr)
 {
   pConsCore = (int *)adr;
   return 1;
@@ -39,7 +39,7 @@ BOOL __cdecl ConsInitCore(uint32_t adr)
 // 1.1.0 FO: 0x001A4480 | RVA: 0x001A5080 | VA: 0x005A5080 | code: same
 // called by: nobody found
 //======================================================================
-int __cdecl ConsGetCoreValue_mb(uint32_t id)
+int ConsGetCoreValue_mb(uint32_t id)
 {
   return id;
 }
@@ -50,12 +50,12 @@ int __cdecl ConsGetCoreValue_mb(uint32_t id)
 // 1.1.0 FO: 0x001A4490 | RVA: 0x001A5090 | VA: 0x005A5090 | code: same
 // called by: gameRoomInit
 //======================================================================
-int __cdecl ConsGetRoomValue(uint32_t id)
+int ConsGetRoomValue(uint32_t id)
 {
   if ( !pConsRoom )
     return ConsRoomDefault[id];
   if ( id < *pConsRoom && ((1 << (id & 0x1F)) & pConsRoom[(id >> 5) + 1]) != 0 )
-    return pConsRoom[id + 2 + ((unsigned int)*pConsRoom >> 5)];
+    return pConsRoom[id + 2 + ((uint32_t)*pConsRoom >> 5)];
   return ConsRoomDefault[id];
 }
 

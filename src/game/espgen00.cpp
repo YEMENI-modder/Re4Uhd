@@ -17,48 +17,48 @@ float flt_85844C; // weak | EXE VA 0x00C54BCC (1.1.0: 0x00C5844C) VERIFIED
 //======================================================================
 void callcnv_33 espgen00_UpdateMatrix(cEspgen *pEspgen)
 {
-  uint8_t Null_parts_no_1A; // al
-  cModel *pMod_4; // ecx
-  uint8_t nParts_102; // dl
-  float *PartsPtr; // edi
-  uint8_t Flg_19; // al
-  cModel *v6; // [esp+4h] [ebp-20h]
-  Vec ab; // [esp+8h] [ebp-1Ch] BYREF
-  Vec dst; // [esp+14h] [ebp-10h] BYREF
+  uint8_t Null_parts_no;
+  cModel *pMod;
+  uint8_t nParts;
+  float *PartsPtr;
+  uint8_t Flg;
+  cModel *model;
+  Vec ab;
+  Vec dst;
 
-  Null_parts_no_1A = pEspgen->Free_18.e00.Null_parts_no_1A;
-  pMod_4 = pEspgen->Free_18.e00.pMod_4;
-  v6 = pMod_4;
-  if ( Null_parts_no_1A <= 0xFDu && Null_parts_no_1A >= 0xF8u || Null_parts_no_1A == 0xFF )
+  Null_parts_no = pEspgen->Free_18.e00.Null_parts_no_1A;
+  pMod = pEspgen->Free_18.e00.pMod_4;
+  model = pMod;
+  if ( Null_parts_no <= 0xFDu && Null_parts_no >= 0xF8u || Null_parts_no == 0xFF )
   {
-    cLog::err_nullsubver(0, 0, "ESP_CTRL : NULL_PARTS_NO[%x] invalid.", Null_parts_no_1A);
+    cLog::err_nullsubver(0, 0, "ESP_CTRL : NULL_PARTS_NO[%x] invalid.", Null_parts_no);
     PushEspgen(pEspgen);
   }
-  else if ( Null_parts_no_1A != 0xFE )
+  else if ( Null_parts_no != 0xFE )
   {
-    if ( pMod_4 )
+    if ( pMod )
     {
       if ( (pEspgen->Free_18.e00.Flg_19 & 1) == 0 )
       {
-        nParts_102 = pMod_4->nParts_102;
-        if ( Null_parts_no_1A >= nParts_102 )
+        nParts = pMod->nParts_102;
+        if ( Null_parts_no >= nParts )
         {
-          cLog::err_nullsubver(0, 0, "ESP_CTRL : PARTS_NO[%d] is invalid(MAX:%d).", Null_parts_no_1A, nParts_102);
+          cLog::err_nullsubver(0, 0, "ESP_CTRL : PARTS_NO[%d] is invalid(MAX:%d).", Null_parts_no, nParts);
           PushEspgen(pEspgen);
         }
         else
         {
-          PartsPtr = (float *)cModel::getPartsPtr(pMod_4, Null_parts_no_1A);
+          PartsPtr = (float *)cModel::getPartsPtr(pMod, Null_parts_no);
           PSMTXIdentity(pEspgen->Free_18.e00.Mat_1C);
-          PSVECAdd(&pEspgen->Free_18.e00.Ang_58, &v6->ang_A0, &ab);
+          PSVECAdd(&pEspgen->Free_18.e00.Ang_58, &model->ang_A0, &ab);
           RotMatrix(pEspgen->Free_18.e00.Mat_1C, &ab);
           PSMTXMultVecSR(pEspgen->Free_18.e00.Mat_1C, &pEspgen->Free_18.e00.Offset_4C, &dst);
-          Flg_19 = pEspgen->Free_18.e00.Flg_19;
+          Flg = pEspgen->Free_18.e00.Flg_19;
           pEspgen->Free_18.e00.Mat_1C[0][3] = PartsPtr[6] + dst.x;
           pEspgen->Free_18.e00.Mat_1C[1][3] = PartsPtr[0xA] + dst.y;
           pEspgen->Free_18.e00.Mat_1C[2][3] = PartsPtr[0xE] + dst.z;
-          if ( (Flg_19 & 2) == 0 )
-            pEspgen->Free_18.e00.Flg_19 = Flg_19 | 1;
+          if ( (Flg & 2) == 0 )
+            pEspgen->Free_18.e00.Flg_19 = Flg | 1;
         }
       }
     }
@@ -74,11 +74,12 @@ void callcnv_33 espgen00_UpdateMatrix(cEspgen *pEspgen)
 // FO: 0x00207C80 | RVA: 0x00208880 | VA: 0x00608880 | address: VERIFIED
 // 1.1.0 FO: 0x00207DB0 | RVA: 0x002089B0 | VA: 0x006089B0 | code: same
 // called by: espgen00_Update
+// call: float __usercall Calc_D256@<st0>(float progress, uint8_t in@<al>)
 //======================================================================
-float __usercall Calc_D256@<st0>(float progress, uint8_t in@<al>)
+float Calc_D256(float progress, uint8_t in)
 {
-  float v4; // [esp+0h] [ebp-4h]
-  float v6; // [esp+0h] [ebp-4h]
+  float v4;
+  float v6;
 
   if ( in >= 0x80u )
   {
@@ -97,82 +98,83 @@ float __usercall Calc_D256@<st0>(float progress, uint8_t in@<al>)
 // FO: 0x00207D00 | RVA: 0x00208900 | VA: 0x00608900 | address: VERIFIED
 // 1.1.0 FO: 0x00207E30 | RVA: 0x00208A30 | VA: 0x00608A30 | code: same
 // called by: espgen00_Move00, espgen00_Move01
+// call: void __usercall espgen00_Update(cEspgen *pEspgen@<esi>)
 //======================================================================
-void __usercall espgen00_Update(cEspgen *pEspgen@<esi>)
+void espgen00_Update(cEspgen *pEspgen)
 {
-  cModel *pMod_4; // eax
-  int v2; // edi
-  int Life_max_E; // eax
-  double v4; // st6
-  uint8_t D_size_64; // al
-  uint8_t D_speed_65; // al
-  uint8_t D_alpha_66; // al
-  int8_t D_inter_67; // al
-  uint8_t Next_cnt_12; // al
-  int R_inter_1B; // edi
-  int v11; // et2
-  uint8_t v12; // al
-  char v13; // dl
-  int v14; // ecx
-  int v15; // ecx
-  Vec *p_Offset_4C; // eax
-  BOOL v17; // eax
-  uint16_t v18; // ax
-  float v19; // [esp+1Ch] [ebp-30h]
-  int v20; // [esp+20h] [ebp-2Ch]
-  float v21; // [esp+24h] [ebp-28h]
-  int v22; // [esp+28h] [ebp-24h]
-  float scale; // [esp+2Ch] [ebp-20h]
-  int v24; // [esp+30h] [ebp-1Ch]
-  float v25; // [esp+34h] [ebp-18h]
-  int v26; // [esp+38h] [ebp-14h]
-  cEspSeqTbl *pSeq; // [esp+3Ch] [ebp-10h]
-  float ang; // [esp+40h] [ebp-Ch]
-  cEsp *ppEsp; // [esp+44h] [ebp-8h] BYREF
-  float v30; // [esp+48h] [ebp-4h]
+  cModel *pMod;
+  int v2;
+  int Life_max;
+  double Life_max2;
+  uint8_t D_size;
+  uint8_t D_speed;
+  uint8_t D_alpha;
+  int8_t D_inter;
+  uint8_t Next_cnt;
+  int R_inter;
+  int v11;
+  uint8_t Next_cnt2;
+  char v13;
+  int v14;
+  int v15;
+  Vec *p_Offset;
+  BOOL espSeqSetRet;
+  uint16_t Life_max3;
+  float v19;
+  int v20;
+  float calcRet;
+  int v22;
+  float scale;
+  int v24;
+  float calcRet2;
+  int v26;
+  cEspSeqTbl *pSeq;
+  float ang;
+  cEsp *ppEsp;
+  float progress;
 
-  pMod_4 = pEspgen->Free_18.e00.pMod_4;
-  v25 = 0.0;
+  pMod = pEspgen->Free_18.e00.pMod_4;
+  calcRet2 = 0.0;
   scale = 0.0;
-  v21 = 0.0;
+  calcRet = 0.0;
   v2 = 0;
   v26 = 0;
   v24 = 0;
   v22 = 0;
-  if ( pMod_4 && ((pMod_4->be_flag_4 & 0x201) != 1 || pMod_4->guid_F8 != pEspgen->Free_18.e00.Guid_pMod_8) )
+  if ( pMod && ((pMod->be_flag_4 & 0x201) != 1 || pMod->guid_F8 != pEspgen->Free_18.e00.Guid_pMod_8) )
     goto LABEL_41;
   espgen00_UpdateMatrix(pEspgen);
-  Life_max_E = pEspgen->Free_18.e00.Life_max_E;
-  if ( (_WORD)Life_max_E )
+  Life_max = pEspgen->Free_18.e00.Life_max_E;
+  if ( (uint16_t)Life_max )
   {
-    v4 = (double)Life_max_E;
-    D_size_64 = pEspgen->Free_18.e00.D_size_64;
-    v30 = (double)pEspgen->Free_18.e00.Time_cnt_C / v4;
-    if ( D_size_64 )
+    Life_max2 = (double)Life_max;
+    D_size = pEspgen->Free_18.e00.D_size_64;
+    progress = (double)pEspgen->Free_18.e00.Time_cnt_C / Life_max2;
+    if ( D_size )
     {
       v26 = 1;
-      v25 = Calc_D256(v30, D_size_64);
+      calcRet2 = Calc_D256(progress, D_size);
     }
-    D_speed_65 = pEspgen->Free_18.e00.D_speed_65;
-    if ( D_speed_65 )
+    D_speed = pEspgen->Free_18.e00.D_speed_65;
+    if ( D_speed )
     {
       v24 = 1;
-      scale = Calc_D256(v30, D_speed_65);
+      scale = Calc_D256(progress, D_speed);
     }
-    D_alpha_66 = pEspgen->Free_18.e00.D_alpha_66;
-    if ( D_alpha_66 )
+    D_alpha = pEspgen->Free_18.e00.D_alpha_66;
+    if ( D_alpha )
     {
       v22 = 1;
-      v21 = Calc_D256(v30, D_alpha_66);
+      calcRet = Calc_D256(progress, D_alpha);
     }
-    D_inter_67 = pEspgen->Free_18.e00.D_inter_67;
-    if ( D_inter_67 )
-      v2 = (int)((double)D_inter_67 * v30);
+    D_inter = pEspgen->Free_18.e00.D_inter_67;
+    if ( D_inter )
+      v2 = (int)((double)D_inter * progress);
   }
-  Next_cnt_12 = pEspgen->Free_18.e00.Next_cnt_12;
-  if ( Next_cnt_12 )
+  Next_cnt = pEspgen->Free_18.e00.Next_cnt_12;
+  if ( Next_cnt )
   {
-    pEspgen->Free_18.e00.Next_cnt_12 = Next_cnt_12 - 1;
+    pEspgen->Free_18.e00.Next_cnt_12 = Next_cnt - 1;
   }
   else
   {
@@ -182,15 +184,15 @@ void __usercall espgen00_Update(cEspgen *pEspgen@<esi>)
                                      : v2 + pEspgen->Free_18.e00.Next_max_11;
     if ( pEspgen->Free_18.e00.R_inter_1B )
     {
-      R_inter_1B = pEspgen->Free_18.e00.R_inter_1B;
-      v11 = Rnd() % (2 * R_inter_1B);
-      v12 = pEspgen->Free_18.e00.Next_cnt_12;
-      v13 = v11 - R_inter_1B;
-      v14 = v11 - R_inter_1B + v12;
+      R_inter = pEspgen->Free_18.e00.R_inter_1B;
+      v11 = Rnd() % (2 * R_inter);
+      Next_cnt2 = pEspgen->Free_18.e00.Next_cnt_12;
+      v13 = v11 - R_inter;
+      v14 = v11 - R_inter + Next_cnt2;
       if ( v14 >= 0 )
       {
         if ( v14 <= 0xFF )
-          pEspgen->Free_18.e00.Next_cnt_12 = v13 + v12;
+          pEspgen->Free_18.e00.Next_cnt_12 = v13 + Next_cnt2;
         else
           pEspgen->Free_18.e00.Next_cnt_12 = 0xFF;
       }
@@ -209,12 +211,12 @@ void __usercall espgen00_Update(cEspgen *pEspgen@<esi>)
     {
       do
       {
-        p_Offset_4C = 0;
+        p_Offset = 0;
         if ( (pEspgen->Free_18.e00.Flg_19 & 4) != 0 )
-          p_Offset_4C = &pEspgen->Free_18.e00.Offset_4C;
+          p_Offset = &pEspgen->Free_18.e00.Offset_4C;
         if ( (pEspgen->Free_18.e00.Espgen_flg_18 & 1) != 0 )
         {
-          v17 = EspSeqSet(
+          espSeqSetRet = EspSeqSet(
                   pSeq,
                   &pEspgen->Eff_core_0,
                   &pEspgen->Free_18.e00.Rand_seed_14,
@@ -224,12 +226,12 @@ void __usercall espgen00_Update(cEspgen *pEspgen@<esi>)
                   ang,
                   &ppEsp,
                   pEspgen->Free_18.e00.pSct_84,
-                  p_Offset_4C);
+                  p_Offset);
           ang = v19 + ang;
         }
         else
         {
-          v17 = EspSeqSet(
+          espSeqSetRet = EspSeqSet(
                   pSeq,
                   &pEspgen->Eff_core_0,
                   &pEspgen->Free_18.e00.Rand_seed_14,
@@ -239,25 +241,25 @@ void __usercall espgen00_Update(cEspgen *pEspgen@<esi>)
                   0.0,
                   &ppEsp,
                   pEspgen->Free_18.e00.pSct_84,
-                  p_Offset_4C);
+                  p_Offset);
         }
-        if ( v17 )
+        if ( espSeqSetRet )
         {
           if ( v26 )
           {
-            ppEsp->m_Size_base_x_74 = v25 * ppEsp->m_Size_base_x_74;
-            ppEsp->m_Size_base_y_78 = v25 * ppEsp->m_Size_base_y_78;
+            ppEsp->m_Size_base_x_74 = calcRet2 * ppEsp->m_Size_base_x_74;
+            ppEsp->m_Size_base_y_78 = calcRet2 * ppEsp->m_Size_base_y_78;
           }
           if ( v24 )
             PSVECScale(&ppEsp->m_Speed_40, &ppEsp->m_Speed_40, scale);
           if ( v22 )
           {
-            LODWORD(v30) = ppEsp->m_Col_start_a_8B;
-            v30 = v21 * (double)SLODWORD(v30);
-            if ( v30 > 255.0 )
-              v30 = 255.0;
-            ppEsp->m_Col_start_a_8B = (int)v30;
-            ppEsp->m_Col_a_98 = v21 * ppEsp->m_Col_a_98;
+            LODWORD(progress) = ppEsp->m_Col_start_a_8B;
+            progress = calcRet * (double)SLODWORD(progress);
+            if ( progress > 255.0 )
+              progress = 255.0;
+            ppEsp->m_Col_start_a_8B = (int)progress;
+            ppEsp->m_Col_a_98 = calcRet * ppEsp->m_Col_a_98;
           }
         }
         ++v20;
@@ -265,9 +267,9 @@ void __usercall espgen00_Update(cEspgen *pEspgen@<esi>)
       while ( v20 < pEspgen->Free_18.e00.Set_num_13 + 1 );
     }
   }
-  v18 = pEspgen->Free_18.e00.Life_max_E;
+  Life_max3 = pEspgen->Free_18.e00.Life_max_E;
   ++pEspgen->Free_18.e00.Time_cnt_C;
-  if ( v18 && v18 <= pEspgen->Free_18.e00.Time_cnt_C )
+  if ( Life_max3 && Life_max3 <= pEspgen->Free_18.e00.Time_cnt_C )
 LABEL_41:
     PushEspgen(pEspgen);
 }
@@ -278,7 +280,7 @@ LABEL_41:
 // 1.1.0 FO: 0x002081D0 | RVA: 0x00208DD0 | VA: 0x00608DD0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl espgen00_Move00(cEspgen *pEspgen)
+void espgen00_Move00(cEspgen *pEspgen)
 {
   espgen00_Update(pEspgen);
   pEspgen->Rno0_14 = 1;
@@ -290,7 +292,7 @@ void __cdecl espgen00_Move00(cEspgen *pEspgen)
 // 1.1.0 FO: 0x002081F0 | RVA: 0x00208DF0 | VA: 0x00608DF0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl espgen00_Move01(cEspgen *pEspgen)
+void espgen00_Move01(cEspgen *pEspgen)
 {
   espgen00_Update(pEspgen);
 }
@@ -301,12 +303,12 @@ void __cdecl espgen00_Move01(cEspgen *pEspgen)
 // 1.1.0 FO: 0x00208210 | RVA: 0x00208E10 | VA: 0x00608E10 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl Espgen00_Move(cEspgen *pEspgen)
+void Espgen00_Move(cEspgen *pEspgen)
 {
-  cModel *pMod_4; // eax
+  cModel *pMod;
 
-  pMod_4 = pEspgen->Free_18.e00.pMod_4;
-  if ( !pMod_4 || (pG->Flags_STATUS_1_5020[0] & STA_SUSPEND) == 0 || (pMod_4->be_flag_4 & 0x800) != 0 )
+  pMod = pEspgen->Free_18.e00.pMod_4;
+  if ( !pMod || (pG->Flags_STATUS_1_5020[0] & STA_SUSPEND) == 0 || (pMod->be_flag_4 & 0x800) != 0 )
     Espgen00MoveTbl_783[pEspgen->Rno0_14](pEspgen);
 }
 
@@ -316,7 +318,7 @@ void __cdecl Espgen00_Move(cEspgen *pEspgen)
 // 1.1.0 FO: 0x00208260 | RVA: 0x00208E60 | VA: 0x00608E60 | code: same
 // called by: nobody found
 //======================================================================
-BOOL __cdecl Espgen00_SetFreeWork(
+BOOL Espgen00_SetFreeWork(
         cEspgen *pEspgen,
         cEspSeqTbl *pSeq,
         cEspSeqHead *pSeqHed,
@@ -328,9 +330,9 @@ BOOL __cdecl Espgen00_SetFreeWork(
         ESPSEQ_CONTROL *pSct,
         BOOL bUseOffset)
 {
-  uint8_t espgen_R_inter_mb_128; // al
-  int v11; // ebx
-  int v12; // edi
+  uint8_t espgen_R_inter_mb;
+  int v11;
+  int v12;
 
   pEspgen->Free_18.e00.pSeq_0 = pSeq;
   pEspgen->Free_18.e00.pMod_4 = pMod;
@@ -343,12 +345,12 @@ BOOL __cdecl Espgen00_SetFreeWork(
   pEspgen->Free_18.e00.Life_max_E = pSeq->nLoop_110;
   pEspgen->Free_18.e00.Next_max_11 = pSeq->espgen_Next_max_mb_10C;
   pEspgen->Free_18.e00.Set_num_13 = pSeq->espgen_Set_num_mb_10D;
-  *(_DWORD *)&pEspgen->Free_18.e00.D_size_64 = *(_DWORD *)&pSeq->espgen_D_size_mb_124;
+  *(uint32_t *)&pEspgen->Free_18.e00.D_size_64 = *(uint32_t *)&pSeq->espgen_D_size_mb_124;
   pEspgen->Free_18.e00.Espgen_flg_18 = pSeq->espgen_Espgen_flg_mb_10B;
-  espgen_R_inter_mb_128 = pSeq->espgen_R_inter_mb_128;
-  pEspgen->Free_18.e00.R_inter_1B = espgen_R_inter_mb_128;
-  if ( espgen_R_inter_mb_128 )
-    pEspgen->Free_18.e00.Next_max_11 += Rnd() % (__int16)pEspgen->Free_18.e00.R_inter_1B;
+  espgen_R_inter_mb = pSeq->espgen_R_inter_mb_128;
+  pEspgen->Free_18.e00.R_inter_1B = espgen_R_inter_mb;
+  if ( espgen_R_inter_mb )
+    pEspgen->Free_18.e00.Next_max_11 += Rnd() % (int16_t)pEspgen->Free_18.e00.R_inter_1B;
   if ( (pSeqHed->Flg_8 & 1) != 0 )
     pEspgen->Free_18.e00.Flg_19 |= 2u;
   if ( bUseOffset )
@@ -385,8 +387,9 @@ BOOL __cdecl Espgen00_SetFreeWork(
 // 1.1.0 FO: 0x00208430 | RVA: 0x00209030 | VA: 0x00609030 | code: same
 // name: LIKELY (was noxref_209030; GameCube game/espgen01.cpp)
 // called by: nobody found
+// call: int __usercall GetEstTblnum@<eax>(uint16_t *a1@<eax>)
 //======================================================================
-int __usercall GetEstTblnum@<eax>(unsigned __int16 *a1@<eax>)
+int GetEstTblnum(uint16_t *a1)
 {
   return *a1;
 }
@@ -402,6 +405,4 @@ void dynInit_flt_85844C_plusPi_6FD510()
 {
   flt_85844C = flt_80361C + 3.141592741012573;
 }
-// 80361C: using guessed type float flt_80361C;
-// 85844C: using guessed type float flt_85844C;
 

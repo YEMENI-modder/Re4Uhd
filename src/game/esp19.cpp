@@ -13,8 +13,9 @@ float flt_857FEC; // weak | EXE VA 0x00C5476C (1.1.0: 0x00C57FEC) VERIFIED
 // FO: 0x001F9180 | RVA: 0x001F9D80 | VA: 0x005F9D80 | address: VERIFIED
 // 1.1.0 FO: 0x001F92B0 | RVA: 0x001F9EB0 | VA: 0x005F9EB0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEsp19 *__thiscall cEsp19::cEsp19(cEsp19 *this)
+cEsp19 *cEsp19::cEsp19(cEsp19 *this)
 {
   cEsp::cEsp(this);
   this->__vftable = &cEsp19::`vftable';
@@ -26,8 +27,9 @@ cEsp19 *__thiscall cEsp19::cEsp19(cEsp19 *this)
 // FO: 0x001F91B0 | RVA: 0x001F9DB0 | VA: 0x005F9DB0 | address: VERIFIED
 // 1.1.0 FO: 0x001F92E0 | RVA: 0x001F9EE0 | VA: 0x005F9EE0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEsp19::move(cEsp19 *this)
+void cEsp19::move(cEsp19 *this)
 {
   if ( cEsp::CommonMove(this) )
   {
@@ -41,10 +43,11 @@ void __thiscall cEsp19::move(cEsp19 *this)
 // FO: 0x001F91E0 | RVA: 0x001F9DE0 | VA: 0x005F9DE0 | address: VERIFIED
 // 1.1.0 FO: 0x001F9310 | RVA: 0x001F9F10 | VA: 0x005F9F10 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-BOOL __thiscall cEsp19::SetFreeWork(cEsp19 *this, cEspSeqTbl *pSeq, uint32_t *pRand_seed)
+BOOL cEsp19::SetFreeWork(cEsp19 *this, cEspSeqTbl *pSeq, uint32_t *pRand_seed)
 {
-  BOOL result; // eax
+  BOOL result;
 
   this->m_Tool_flg_20 |= 0x1000000u;
   this->m_Free.Vec0 = pSeq->Vec0_D8;
@@ -62,22 +65,23 @@ BOOL __thiscall cEsp19::SetFreeWork(cEsp19 *this, cEspSeqTbl *pSeq, uint32_t *pR
 // 1.1.0 FO: 0x001F9390 | RVA: 0x001F9F90 | VA: 0x005F9F90 | code: same
 // GameCube name: Draw_line3d_local_222
 // called by: Esp19_Trans
+// call: void __usercall Draw_line3d_local_222_0( Vec *p0@<edi>, Vec *p1@<esi>, Mtx mat, uint32_t col, cEsp *pEsp, float max_laser_dist)
 //======================================================================
-void __usercall Draw_line3d_local_222_0(
-        Vec *p0@<edi>,
-        Vec *p1@<esi>,
+void Draw_line3d_local_222_0(
+        Vec *p0,
+        Vec *p1,
         Mtx mat,
         uint32_t col,
         cEsp *pEsp,
         float max_laser_dist)
 {
-  float z; // eax
-  double v7; // st7
-  float scale; // [esp+8h] [ebp-34h]
-  float v9; // [esp+18h] [ebp-24h]
-  float v10; // [esp+18h] [ebp-24h]
-  Vec ab; // [esp+20h] [ebp-1Ch] BYREF
-  Vec b; // [esp+2Ch] [ebp-10h] BYREF
+  float z;
+  double max_laser_dist2;
+  float scale;
+  float v9;
+  float v10;
+  Vec ab;
+  Vec b;
 
   GXSetBlendMode(
     (GXBlendMode)pEsp->gxBlendMode_mb_AC[0],
@@ -106,7 +110,7 @@ void __usercall Draw_line3d_local_222_0(
   ab.z = z;
   PSVECSubtract(p1, p0, &b);
   v9 = PSVECMag(&b);
-  v7 = max_laser_dist;
+  max_laser_dist2 = max_laser_dist;
   if ( max_laser_dist < (double)v9 )
   {
     if ( 0.0 == b.x && 0.0 == b.y && 0.0 == b.z )
@@ -118,15 +122,15 @@ void __usercall Draw_line3d_local_222_0(
     else
     {
       PSVECNormalize(&b, &b);
-      v7 = max_laser_dist;
+      max_laser_dist2 = max_laser_dist;
     }
-    scale = v7;
+    scale = max_laser_dist2;
     PSVECScale(&b, &b, scale);
     PSVECAdd(p0, &b, &ab);
-    v7 = max_laser_dist;
+    max_laser_dist2 = max_laser_dist;
     v9 = max_laser_dist;
   }
-  v10 = 1.0 - v9 / v7;
+  v10 = 1.0 - v9 / max_laser_dist2;
   GXBegin(GX_LINESTRIP, GX_VTXFMT0, 2u);
   GXPosition3f32(p0->x, p0->y, p0->z);
   GXColor4u8(BYTE2(col), BYTE1(col), col, 0xFFu);
@@ -134,7 +138,7 @@ void __usercall Draw_line3d_local_222_0(
   GXColor4u8(
     (int)(v10 * (double)BYTE2(col)),
     (int)(v10 * (double)BYTE1(col)),
-    (int)((double)(unsigned __int8)col * v10),
+    (int)((double)(uint8_t)col * v10),
     (int)(255.0 * v10));
   GXEnd(0x13);
 }
@@ -145,26 +149,26 @@ void __usercall Draw_line3d_local_222_0(
 // 1.1.0 FO: 0x001F9730 | RVA: 0x001FA330 | VA: 0x005FA330 | code: same
 // address taken by: EffSetId
 //======================================================================
-void __cdecl Esp19_Trans(cEsp19 *pEsp)
+void Esp19_Trans(cEsp19 *pEsp)
 {
-  double m_Col_a_98; // st7
-  unsigned int v2; // edi
-  int v3; // edi
-  uint32_t v4; // edi
-  unsigned __int16 v5; // [esp+12h] [ebp-12h]
-  Vec ab; // [esp+14h] [ebp-10h] BYREF
+  double Col_a;
+  uint32_t v2;
+  int v3;
+  uint32_t col2;
+  uint16_t v5;
+  Vec ab;
 
   LODWORD(ab.z) = v5 | 0xC00;
-  m_Col_a_98 = pEsp->m_Col_a_98;
-  *(_QWORD *)&ab.y = (__int64)m_Col_a_98;
-  *(_QWORD *)&ab.y = (__int64)pEsp->m_Col_r_8C;
-  v2 = (LODWORD(ab.y) + ((unsigned int)(__int64)m_Col_a_98 << 8)) << 8;
-  *(_QWORD *)&ab.y = (__int64)pEsp->m_Col_g_90;
+  Col_a = pEsp->m_Col_a_98;
+  *(uint64_t *)&ab.y = (int64_t)Col_a;
+  *(uint64_t *)&ab.y = (int64_t)pEsp->m_Col_r_8C;
+  v2 = (LODWORD(ab.y) + ((uint32_t)(int64_t)Col_a << 8)) << 8;
+  *(uint64_t *)&ab.y = (int64_t)pEsp->m_Col_g_90;
   v3 = (LODWORD(ab.y) + v2) << 8;
-  *(_QWORD *)&ab.y = (__int64)pEsp->m_Col_b_94;
-  v4 = LODWORD(ab.y) + v3;
+  *(uint64_t *)&ab.y = (int64_t)pEsp->m_Col_b_94;
+  col2 = LODWORD(ab.y) + v3;
   PSVECAdd(&pEsp->m_Pos_34, &pG->Pl_adjust_4F74, &ab);
-  Draw_line3d_local_222_0(&ab, &pEsp->m_Free.Vec0, pG->Camera_74.v_mat_30, v4, pEsp, pEsp->m_Free.max_laser_dist);
+  Draw_line3d_local_222_0(&ab, &pEsp->m_Free.Vec0, pG->Camera_74.v_mat_30, col2, pEsp, pEsp->m_Free.max_laser_dist);
 }
 // 1FA344: variable 'v5' is possibly undefined
 
@@ -174,18 +178,18 @@ void __cdecl Esp19_Trans(cEsp19 *pEsp)
 // 1.1.0 FO: 0x001F9870 | RVA: 0x001FA470 | VA: 0x005FA470 | code: same
 // address taken by: EffSetId
 //======================================================================
-cEsp *__cdecl Esp19_Create()
+cEsp *Esp19_Create()
 {
-  cEsp *v0; // eax
-  cEsp *v1; // esi
+  cEsp *esp;
+  cEsp *esp2;
 
-  v0 = cEsp::operator_new();
-  v1 = v0;
-  if ( !v0 )
+  esp = cEsp::operator_new();
+  esp2 = esp;
+  if ( !esp )
     return 0;
-  cEsp::cEsp(v0);
-  v1->__vftable = &cEsp19::`vftable';
-  return v1;
+  cEsp::cEsp(esp);
+  esp2->__vftable = &cEsp19::`vftable';
+  return esp2;
 }
 
 //======================================================================
@@ -194,8 +198,9 @@ cEsp *__cdecl Esp19_Create()
 // 1.1.0 FO: 0x001F98B0 | RVA: 0x001FA4B0 | VA: 0x005FA4B0 | code: same
 // GameCube name: cEsp19::~cEsp19
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEsp19 *__thiscall cEsp19::cEsp19_dtor(cEsp19 *this, char a2)
+cEsp19 *cEsp19::cEsp19_dtor(cEsp19 *this, char a2)
 {
   cEsp::cEsp_dtor_0(this);
   if ( (a2 & 1) != 0 )
@@ -208,8 +213,9 @@ cEsp19 *__thiscall cEsp19::cEsp19_dtor(cEsp19 *this, char a2)
 // FO: 0x001F97B0 | RVA: 0x001FA3B0 | VA: 0x005FA3B0 | address: VERIFIED
 // 1.1.0 FO: 0x001F98E0 | RVA: 0x001FA4E0 | VA: 0x005FA4E0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-ESP19_WK *__thiscall cEsp19::GetpFreeWork(cEsp19 *this)
+ESP19_WK *cEsp19::GetpFreeWork(cEsp19 *this)
 {
   return &this->m_Free;
 }
@@ -225,6 +231,4 @@ void dynInit_flt_857FEC_plusPi_6FD210()
 {
   flt_857FEC = flt_802AE8 + 3.141592741012573;
 }
-// 802AE8: using guessed type float flt_802AE8;
-// 857FEC: using guessed type float flt_857FEC;
 

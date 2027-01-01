@@ -64,10 +64,11 @@ int dword_87BB58; // idb | EXE VA 0x00C782D8 (1.1.0: 0x00C7BB58) VERIFIED
 // FO: 0x00371B70 | RVA: 0x00372770 | VA: 0x00772770 | address: VERIFIED
 // 1.1.0 FO: 0x00372C00 | RVA: 0x00373800 | VA: 0x00773800 | code: same
 // called by: SubScreenTask
+// call: __thiscall
 //======================================================================
-SsShopInit *__thiscall SsShopInit::SsShopInit(SsShopInit *this)
+SsShopInit *SsShopInit::SsShopInit(SsShopInit *this)
 {
-  int i; // eax
+  int i;
 
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
   this->next_C = this;
@@ -78,8 +79,6 @@ SsShopInit *__thiscall SsShopInit::SsShopInit(SsShopInit *this)
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&SsShopInit::`vftable';
   return this;
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
-// 728880: using guessed type void *SsShopInit::`vftable';
 
 //======================================================================
 // SsShopInit::SsShopInit_dtor_0
@@ -87,26 +86,27 @@ SsShopInit *__thiscall SsShopInit::SsShopInit(SsShopInit *this)
 // 1.1.0 FO: 0x00372C60 | RVA: 0x00373860 | VA: 0x00773860 | code: same
 // GameCube name: SsShopInit::~SsShopInit
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall SsShopInit::SsShopInit_dtor_0(SsShopInit *this)
+void SsShopInit::SsShopInit_dtor_0(SsShopInit *this)
 {
-  Widget_SUB_SCREEN **children_8; // [esp-4h] [ebp-4h]
+  Widget_SUB_SCREEN **children;
 
-  children_8 = this->children_8;
+  children = this->children_8;
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
-  Mem_free(children_8);
+  Mem_free(children);
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
 
 //======================================================================
 // SsShopMain::SsShopMain
 // FO: 0x00371BF0 | RVA: 0x003727F0 | VA: 0x007727F0 | address: VERIFIED
 // 1.1.0 FO: 0x00372C80 | RVA: 0x00373880 | VA: 0x00773880 | code: same
 // called by: SubScreenTask
+// call: __thiscall
 //======================================================================
-SsShopMain *__thiscall SsShopMain::SsShopMain(SsShopMain *this)
+SsShopMain *SsShopMain::SsShopMain(SsShopMain *this)
 {
-  int i; // eax
+  int i;
 
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
   this->next_C = this;
@@ -117,8 +117,6 @@ SsShopMain *__thiscall SsShopMain::SsShopMain(SsShopMain *this)
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&SsShopMain::`vftable';
   return this;
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
-// 728898: using guessed type void *SsShopMain::`vftable';
 
 //======================================================================
 // SsShopMain::SsShopMain_dtor_0
@@ -126,16 +124,16 @@ SsShopMain *__thiscall SsShopMain::SsShopMain(SsShopMain *this)
 // 1.1.0 FO: 0x00372CE0 | RVA: 0x003738E0 | VA: 0x007738E0 | code: same
 // GameCube name: SsShopMain::~SsShopMain
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall SsShopMain::SsShopMain_dtor_0(SsShopMain *this)
+void SsShopMain::SsShopMain_dtor_0(SsShopMain *this)
 {
-  Widget_SUB_SCREEN **children_8; // [esp-4h] [ebp-4h]
+  Widget_SUB_SCREEN **children;
 
-  children_8 = this->children_8;
+  children = this->children_8;
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
-  Mem_free(children_8);
+  Mem_free(children);
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
 
 //======================================================================
 // SsShopInit::SsShopInit_dtor
@@ -143,19 +141,19 @@ void __thiscall SsShopMain::SsShopMain_dtor_0(SsShopMain *this)
 // 1.1.0 FO: 0x00373B30 | RVA: 0x00374730 | VA: 0x00774730 | code: same
 // GameCube name: SsShopInit::~SsShopInit
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-SsShopInit *__thiscall SsShopInit::SsShopInit_dtor(SsShopInit *this, char a2)
+SsShopInit *SsShopInit::SsShopInit_dtor(SsShopInit *this, char a2)
 {
-  Widget_SUB_SCREEN **children_8; // [esp-4h] [ebp-8h]
+  Widget_SUB_SCREEN **children;
 
-  children_8 = this->children_8;
+  children = this->children_8;
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
-  Mem_free(children_8);
+  Mem_free(children);
   if ( (a2 & 1) != 0 )
     operator delete(this);
   return this;
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
 
 //======================================================================
 // SsShopMain::SsShopMain_dtor
@@ -163,19 +161,19 @@ SsShopInit *__thiscall SsShopInit::SsShopInit_dtor(SsShopInit *this, char a2)
 // 1.1.0 FO: 0x00373B70 | RVA: 0x00374770 | VA: 0x00774770 | code: same
 // GameCube name: SsShopMain::~SsShopMain
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-SsShopMain *__thiscall SsShopMain::SsShopMain_dtor(SsShopMain *this, char a2)
+SsShopMain *SsShopMain::SsShopMain_dtor(SsShopMain *this, char a2)
 {
-  Widget_SUB_SCREEN **children_8; // [esp-4h] [ebp-8h]
+  Widget_SUB_SCREEN **children;
 
-  children_8 = this->children_8;
+  children = this->children_8;
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
-  Mem_free(children_8);
+  Mem_free(children);
   if ( (a2 & 1) != 0 )
     operator delete(this);
   return this;
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
 
 //======================================================================
 // sub_38EDC0
@@ -183,14 +181,15 @@ SsShopMain *__thiscall SsShopMain::SsShopMain_dtor(SsShopMain *this, char a2)
 // 1.1.0 FO: 0x0038F280 | RVA: 0x0038FE80 | VA: 0x0078FE80 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-char *__thiscall sub_38EDC0(char *this, int a2, __int16 a3, __int16 a4)
+char *sub_38EDC0(char *this, int a2, int16_t a3, int16_t a4)
 {
-  char *result; // eax
+  char *result;
 
   result = this + 0x100 * a2;
-  *((_WORD *)result + 0x14) = a3;
-  *((_WORD *)result + 0x15) = a4;
+  *((uint16_t *)result + 0x14) = a3;
+  *((uint16_t *)result + 0x15) = a4;
   return result;
 }
 
@@ -217,8 +216,9 @@ int __thiscall sub_38EDF0(_DWORD *this, int a2, int a3)
 // 1.1.0 FO: 0x0038F2D0 | RVA: 0x0038FED0 | VA: 0x0078FED0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall clear1Fields_38EE10(_DWORD *this, int a2)
+int clear1Fields_38EE10(uint32_t *this, int a2)
 {
   *(this + 0x40 * a2 + 0x36) = 0;
   return a2 << 8;
@@ -232,16 +232,16 @@ int __thiscall clear1Fields_38EE10(_DWORD *this, int a2)
 //======================================================================
 char case_change_start_init()
 {
-  ID_UNIT *v0; // eax
-  ID_UNIT *v1; // eax
-  ID_UNIT *v2; // eax
+  ID_UNIT *unit;
+  ID_UNIT *unit2;
+  ID_UNIT *unit3;
 
-  v0 = IDSystem::unitPtr(&IdSub, 0xFAu, IDC_SSCRN_CKPT_0);
-  v0->rev_flag_8A |= 0xFu;
-  v1 = IDSystem::unitPtr(&IdSub, 0xF9u, IDC_SSCRN_CKPT_0);
-  v1->rev_flag_8A |= 0xFu;
-  v2 = IDSystem::unitPtr(&IdSub, 0xFAu, IDC_SSCRN_CKPT_1);
-  v2->rev_flag_8A |= 0xFu;
+  unit = IDSystem::unitPtr(&IdSub, 0xFAu, IDC_SSCRN_CKPT_0);
+  unit->rev_flag_8A |= 0xFu;
+  unit2 = IDSystem::unitPtr(&IdSub, 0xF9u, IDC_SSCRN_CKPT_0);
+  unit2->rev_flag_8A |= 0xFu;
+  unit3 = IDSystem::unitPtr(&IdSub, 0xFAu, IDC_SSCRN_CKPT_1);
+  unit3->rev_flag_8A |= 0xFu;
   return 1;
 }
 
@@ -253,16 +253,16 @@ char case_change_start_init()
 //======================================================================
 char case_change_end_init()
 {
-  ID_UNIT *v0; // eax
-  ID_UNIT *v1; // eax
-  ID_UNIT *v2; // eax
+  ID_UNIT *unit;
+  ID_UNIT *unit2;
+  ID_UNIT *unit3;
 
-  v0 = IDSystem::unitPtr(&IdSub, 0xFAu, IDC_SSCRN_CKPT_0);
-  v0->rev_flag_8A &= 0xF0u;
-  v1 = IDSystem::unitPtr(&IdSub, 0xF9u, IDC_SSCRN_CKPT_0);
-  v1->rev_flag_8A &= 0xF0u;
-  v2 = IDSystem::unitPtr(&IdSub, 0xFAu, IDC_SSCRN_CKPT_1);
-  v2->rev_flag_8A &= 0xF0u;
+  unit = IDSystem::unitPtr(&IdSub, 0xFAu, IDC_SSCRN_CKPT_0);
+  unit->rev_flag_8A &= 0xF0u;
+  unit2 = IDSystem::unitPtr(&IdSub, 0xF9u, IDC_SSCRN_CKPT_0);
+  unit2->rev_flag_8A &= 0xF0u;
+  unit3 = IDSystem::unitPtr(&IdSub, 0xFAu, IDC_SSCRN_CKPT_1);
+  unit3->rev_flag_8A &= 0xF0u;
   return 1;
 }
 
@@ -272,7 +272,7 @@ char case_change_end_init()
 // 1.1.0 FO: 0x0038F3B0 | RVA: 0x0038FFB0 | VA: 0x0078FFB0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl shopClearZ()
+void shopClearZ()
 {
   AddOtDirect(OT_TYPE_F, &unk_87BB54, (OT_FUNC *)clearZbuffer, 2u, 0x1000u, 0.0, 0);
   AddOtDirect(OT_TYPE_ID_MODEL, &unk_87BB54, (OT_FUNC *)clearZbuffer, 2u, 0x1000u, 0.0, 0);
@@ -284,9 +284,9 @@ void __cdecl shopClearZ()
 // 1.1.0 FO: 0x0038F410 | RVA: 0x00390010 | VA: 0x00790010 | code: same
 // called by: nobody found
 //======================================================================
-MSG_QUE *__cdecl setShopMsgQueue(char a1)
+MSG_QUE *setShopMsgQueue(char a1)
 {
-  MSG_QUE *result; // eax
+  MSG_QUE *result;
 
   result = 0;
   if ( a1 )
@@ -314,8 +314,9 @@ MSG_QUE *__cdecl setShopMsgQueue(char a1)
 // FO: 0x0038E3D0 | RVA: 0x0038EFD0 | VA: 0x0078EFD0 | address: VERIFIED
 // 1.1.0 FO: 0x0038F490 | RVA: 0x00390090 | VA: 0x00790090 | code: same
 // called by: nobody found
+// call: void __usercall shopStrInit(SUB_SCREEN *pSscrn@<eax>)
 //======================================================================
-void __usercall shopStrInit(SUB_SCREEN *pSscrn@<eax>)
+void shopStrInit(SUB_SCREEN *pSscrn)
 {
   pSscrn->str_id_44 = 0;
 }
@@ -325,14 +326,15 @@ void __usercall shopStrInit(SUB_SCREEN *pSscrn@<eax>)
 // FO: 0x0038E3E0 | RVA: 0x0038EFE0 | VA: 0x0078EFE0 | address: VERIFIED
 // 1.1.0 FO: 0x0038F4A0 | RVA: 0x003900A0 | VA: 0x007900A0 | code: same
 // called by: nobody found
+// call: void __usercall shopStrStop(SUB_SCREEN *pSscrn@<eax>)
 //======================================================================
-void __usercall shopStrStop(SUB_SCREEN *pSscrn@<eax>)
+void shopStrStop(SUB_SCREEN *pSscrn)
 {
-  uint32_t str_id_44; // eax
+  uint32_t str_id;
 
-  str_id_44 = pSscrn->str_id_44;
-  if ( str_id_44 )
-    SndStrReq_0(str_id_44, 8, 0, 0);
+  str_id = pSscrn->str_id_44;
+  if ( str_id )
+    SndStrReq_0(str_id, 8, 0, 0);
 }
 
 //======================================================================
@@ -340,24 +342,25 @@ void __usercall shopStrStop(SUB_SCREEN *pSscrn@<eax>)
 // FO: 0x0038E400 | RVA: 0x0038F000 | VA: 0x0078F000 | address: VERIFIED
 // 1.1.0 FO: 0x0038F4C0 | RVA: 0x003900C0 | VA: 0x007900C0 | code: same
 // called by: BuyConfirm::move, BuyItemNum::move, LvUpConfirm::move, SellConfirm::move, ShopTopMenu::move
+// call: char __usercall shopStrPlay@<al>(int a1@<edi>, SUB_SCREEN *a2@<esi>)
 //======================================================================
-char __usercall shopStrPlay@<al>(int a1@<edi>, SUB_SCREEN *a2@<esi>)
+char shopStrPlay(int no2, SUB_SCREEN *subScreen)
 {
-  uint32_t str_id_44; // eax
+  uint32_t str_id;
 
-  str_id_44 = a2->str_id_44;
-  if ( str_id_44 )
-    LOBYTE(str_id_44) = SndStrReq_0(str_id_44, 8, 0, 0);
-  if ( a1 == 0xFF )
+  str_id = subScreen->str_id_44;
+  if ( str_id )
+    LOBYTE(str_id) = SndStrReq_0(str_id, 8, 0, 0);
+  if ( no2 == 0xFF )
   {
-    a2->str_id_44 = 0;
+    subScreen->str_id_44 = 0;
   }
   else
   {
-    str_id_44 = SndStrReq(1, a1, 3u, 0, 0, 0.0);
-    a2->str_id_44 = str_id_44;
+    str_id = SndStrReq(1, no2, 3u, 0, 0, 0.0);
+    subScreen->str_id_44 = str_id;
   }
-  return str_id_44;
+  return str_id;
 }
 
 //======================================================================
@@ -365,21 +368,22 @@ char __usercall shopStrPlay@<al>(int a1@<edi>, SUB_SCREEN *a2@<esi>)
 // FO: 0x0038E460 | RVA: 0x0038F060 | VA: 0x0078F060 | address: VERIFIED
 // 1.1.0 FO: 0x0038F520 | RVA: 0x00390120 | VA: 0x00790120 | code: same
 // called by: BuyMenuSelect::move, LvUpMenuSelect::move, SellMenuSelect::move
+// call: ID_UNIT *__usercall closeCoat@<eax>(SUB_SCREEN *a1@<eax>)
 //======================================================================
-ID_UNIT *__usercall closeCoat@<eax>(SUB_SCREEN *a1@<eax>)
+ID_UNIT *closeCoat(SUB_SCREEN *subScreen)
 {
-  ID_UNIT *v1; // eax
-  ID_UNIT *v2; // eax
-  ID_UNIT *v3; // eax
-  ID_UNIT *result; // eax
+  ID_UNIT *unit;
+  ID_UNIT *unit2;
+  ID_UNIT *unit3;
+  ID_UNIT *result;
 
-  a1->shop_310->m_close_flag_44 = 1;
-  v1 = IDSystem::unitPtr(&IdSub, 0xFAu, IDC_SSCRN_CKPT_0);
-  v1->rev_flag_8A |= 0xFu;
-  v2 = IDSystem::unitPtr(&IdSub, 0xFAu, IDC_SSCRN_CKPT_1);
-  v2->rev_flag_8A |= 0xFu;
-  v3 = IDSystem::unitPtr(&IdSub, 0x50u, IDC_SSCRN_CKPT_2);
-  v3->rev_flag_8A |= 0xFu;
+  subScreen->shop_310->m_close_flag_44 = 1;
+  unit = IDSystem::unitPtr(&IdSub, 0xFAu, IDC_SSCRN_CKPT_0);
+  unit->rev_flag_8A |= 0xFu;
+  unit2 = IDSystem::unitPtr(&IdSub, 0xFAu, IDC_SSCRN_CKPT_1);
+  unit2->rev_flag_8A |= 0xFu;
+  unit3 = IDSystem::unitPtr(&IdSub, 0x50u, IDC_SSCRN_CKPT_2);
+  unit3->rev_flag_8A |= 0xFu;
   result = IDSystem::unitPtr(&IdSub, 0xF4u, IDC_SSCRN_CKPT_2);
   result->rev_flag_8A |= 0xFu;
   return result;
@@ -390,21 +394,20 @@ ID_UNIT *__usercall closeCoat@<eax>(SUB_SCREEN *a1@<eax>)
 // FO: 0x0038E4F0 | RVA: 0x0038F0F0 | VA: 0x0078F0F0 | address: VERIFIED
 // 1.1.0 FO: 0x0038F5B0 | RVA: 0x003901B0 | VA: 0x007901B0 | code: changed
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall SsShopInit::init(SsShopInit *this, SUB_SCREEN *a2)
+void SsShopInit::init(SsShopInit *this, SUB_SCREEN *subScreen)
 {
-  uint8_t language_8; // al
+  uint8_t language;
 
   uiActive = 1;
   this->field_10 = 2;
-  language_8 = pSys->language_8;
-  if ( language_8 == 2 || language_8 == 3 || language_8 == 4 || language_8 == 5 || language_8 == 8 )
+  language = pSys->language_8;
+  if ( language == 2 || language == 3 || language == 4 || language == 5 || language == 8 )
     dword_81D2F0 = 0;
   else
     dword_81D2F0 = 0x37;
 }
-// 806F39: using guessed type char uiActive;
-// 81D2F0: using guessed type int dword_81D2F0;
 
 //======================================================================
 // sscrn_shop_out_mb
@@ -412,15 +415,15 @@ void __thiscall SsShopInit::init(SsShopInit *this, SUB_SCREEN *a2)
 // 1.1.0 FO: 0x0038F610 | RVA: 0x00390210 | VA: 0x00790210 | code: same
 // address taken by: SsShopMain::quit
 //======================================================================
-char __cdecl sscrn_shop_out_mb(SUB_SCREEN *a1)
+char sscrn_shop_out_mb(SUB_SCREEN *subScreen)
 {
-  void **v1; // esi
-  uint32_t str_id_44; // eax
+  void **v1;
+  uint32_t str_id;
 
   if ( (Fade[0].be_flg_18 & 1) != 0 )
     return 0;
-  operator delete(&a1->puzzlePlayer_2AC->m_board_0);
-  Mem_free(a1->shop_310);
+  operator delete(&subScreen->puzzlePlayer_2AC->m_board_0);
+  Mem_free(subScreen->shop_310);
   cMesCtrl.m_Msg_8[8].m_queue_D0 = 0;
   cMesCtrl.m_Msg_8[9].m_queue_D0 = 0;
   cMesCtrl.m_Msg_8[0xA].m_queue_D0 = 0;
@@ -431,9 +434,9 @@ char __cdecl sscrn_shop_out_mb(SUB_SCREEN *a1)
     Mem_free(*v1++);
   while ( (int)v1 < (int)&g_peseta_pos0 );
   GXCommandQueue_SetParameter(0x3Cu);
-  str_id_44 = a1->str_id_44;
-  if ( str_id_44 )
-    SndStrReq_0(str_id_44, 8, 0, 0);
+  str_id = subScreen->str_id_44;
+  if ( str_id )
+    SndStrReq_0(str_id, 8, 0, 0);
   return 1;
 }
 
@@ -442,15 +445,16 @@ char __cdecl sscrn_shop_out_mb(SUB_SCREEN *a1)
 // FO: 0x0038E610 | RVA: 0x0038F210 | VA: 0x0078F210 | address: VERIFIED
 // 1.1.0 FO: 0x0038F6D0 | RVA: 0x003902D0 | VA: 0x007902D0 | code: same
 // called by: ShopTopMenu::init
+// call: char __usercall getGreetMsg@<al>(DWORD *a1@<edi>, uint32_t *a2@<esi>)
 //======================================================================
-char __usercall getGreetMsg@<al>(DWORD *a1@<edi>, _DWORD *a2@<esi>)
+char getGreetMsg(DWORD *a1, uint32_t *a2)
 {
-  Merchant *merchant_314; // ebx
-  WORD curRoomId_4FAC; // cx
-  WORD v5; // ax
-  int v6; // ebx
+  Merchant *merchant;
+  WORD curRoomId;
+  WORD curRoomId2;
+  int v6;
 
-  merchant_314 = SubScreenWk.merchant_314;
+  merchant = SubScreenWk.merchant_314;
   if ( (pG->Flags_SYSTEM_0_54 & SYS_PS2_ADA_GAME) != 0 )
   {
     *a2 = 0;
@@ -476,12 +480,12 @@ char __usercall getGreetMsg@<al>(DWORD *a1@<edi>, _DWORD *a2@<esi>)
     pG->Flags_SCENARIO_1_52D0[0] |= SCF_CONTACT_MERCHANT;
     pG->Flags_STATUS_2_5024[0] |= STA_INTO_SHOP;
     *a2 = 0;
-    curRoomId_4FAC = pG->curRoomId_4FAC;
-    if ( curRoomId_4FAC != 0x104 || (pG->Flags_SCENARIO_1_52D0[0] & SCF_R104_MEET_MERCHANT) != 0 )
+    curRoomId = pG->curRoomId_4FAC;
+    if ( curRoomId != ROOM_R104 || (pG->Flags_SCENARIO_1_52D0[0] & SCF_R104_MEET_MERCHANT) != 0 )
     {
-      if ( curRoomId_4FAC != 0x102 || (pG->Flags_SCENARIO_5_52E0[0] & SCF_R102_MEET_MERCHANT) != 0 )
+      if ( curRoomId != ROOM_R102 || (pG->Flags_SCENARIO_5_52E0[0] & SCF_R102_MEET_MERCHANT) != 0 )
       {
-        a1[*a2] = Merchant::stockNew_0(merchant_314) || Merchant::levelNew(merchant_314);
+        a1[*a2] = Merchant::stockNew_0(merchant) || Merchant::levelNew(merchant);
       }
       else
       {
@@ -503,12 +507,12 @@ char __usercall getGreetMsg@<al>(DWORD *a1@<edi>, _DWORD *a2@<esi>)
     return 0;
   pG->Flags_STATUS_2_5024[0] |= STA_INTO_SHOP;
   *a2 = 0;
-  v5 = pG->curRoomId_4FAC;
-  if ( v5 != 0x104 || (pG->Flags_SCENARIO_1_52D0[0] & SCF_R104_MEET_MERCHANT) != 0 )
+  curRoomId2 = pG->curRoomId_4FAC;
+  if ( curRoomId2 != 0x104 || (pG->Flags_SCENARIO_1_52D0[0] & SCF_R104_MEET_MERCHANT) != 0 )
   {
-    if ( v5 != 0x102 || (pG->Flags_SCENARIO_5_52E0[0] & SCF_R102_MEET_MERCHANT) != 0 )
+    if ( curRoomId2 != 0x102 || (pG->Flags_SCENARIO_5_52E0[0] & SCF_R102_MEET_MERCHANT) != 0 )
     {
-      a1[*a2] = Merchant::stockNew_0(merchant_314) || Merchant::levelNew(merchant_314);
+      a1[*a2] = Merchant::stockNew_0(merchant) || Merchant::levelNew(merchant);
       goto LABEL_33;
     }
     Flags_SCENARIO_SetBit(SCF_R102_MEET_MERCHANT_IDX);
@@ -545,23 +549,24 @@ LABEL_33:
 // FO: 0x0038E8E0 | RVA: 0x0038F4E0 | VA: 0x0078F4E0 | address: VERIFIED
 // 1.1.0 FO: 0x0038F9A0 | RVA: 0x003905A0 | VA: 0x007905A0 | code: same
 // called by: LvUpMenuSelect::move, SellMenuSelect::move
+// call: uint16_t __usercall getMsgID@<ax>(cItem *a1@<esi>)
 //======================================================================
-uint16_t __usercall getMsgID@<ax>(cItem *a1@<esi>)
+uint16_t getMsgID(cItem *item)
 {
-  ITEM_ID id_0; // di
-  uint16_t result; // ax
+  ITEM_ID id2;
+  uint16_t result;
 
-  id_0 = a1->id_0;
-  switch ( a1->id_0 )
+  id2 = item->id_0;
+  switch ( item->id_0 )
   {
     case '!':
     case '#':
     case ',':
     case '6':
     case '7':
-      if ( !cItem::specialTuned(a1) )
+      if ( !cItem::specialTuned(item) )
         goto LABEL_9;
-      switch ( a1->id_0 )
+      switch ( item->id_0 )
       {
         case '!':
           result = 0x100;
@@ -576,7 +581,7 @@ uint16_t __usercall getMsgID@<ax>(cItem *a1@<esi>)
           result = 0x103;
           break;
         case '7':
-          id_0 = 0x104;
+          id2 = 0x104;
           goto LABEL_9;
         default:
           goto LABEL_9;
@@ -584,7 +589,7 @@ uint16_t __usercall getMsgID@<ax>(cItem *a1@<esi>)
       break;
     default:
 LABEL_9:
-      result = id_0;
+      result = id2;
       break;
   }
   return result;
@@ -595,19 +600,20 @@ LABEL_9:
 // FO: 0x0038E9E0 | RVA: 0x0038F5E0 | VA: 0x0078F5E0 | address: VERIFIED
 // 1.1.0 FO: 0x0038FAA0 | RVA: 0x003906A0 | VA: 0x007906A0 | code: same
 // called by: SellMenuSelect::init, SellMenuSelect::move
+// call: void __usercall listRangeCheck(SUB_SCREEN *a1@<eax>)
 //======================================================================
-void __usercall listRangeCheck(SUB_SCREEN *a1@<eax>)
+void listRangeCheck(SUB_SCREEN *subScreen)
 {
-  SSCRN_SHOP *shop_310; // eax
-  int list_num_0; // esi
-  int list_no_8; // ecx
-  int v4; // ecx
+  SSCRN_SHOP *shop;
+  int list_num_0;
+  int list_no_8;
+  int _list_no;
 
-  shop_310 = a1->shop_310;
-  list_num_0 = shop_310->_list_num_0;
-  if ( shop_310->_list_num_0 )
+  shop = subScreen->shop_310;
+  list_num_0 = shop->_list_num_0;
+  if ( shop->_list_num_0 )
   {
-    list_no_8 = shop_310->_list_no_8;
+    list_no_8 = shop->_list_no_8;
     if ( list_no_8 >= 0 )
     {
       if ( list_no_8 > list_num_0 - 1 )
@@ -617,19 +623,19 @@ void __usercall listRangeCheck(SUB_SCREEN *a1@<eax>)
     {
       list_no_8 = 0;
     }
-    shop_310->_list_no_8 = list_no_8;
+    shop->_list_no_8 = list_no_8;
   }
   else
   {
-    shop_310->_list_no_8 = 0;
+    shop->_list_no_8 = 0;
   }
-  v4 = shop_310->_list_no_8;
-  if ( v4 > shop_310->m_list_top_4 + 4 )
-    shop_310->m_list_top_4 = v4 - 4;
-  if ( v4 < shop_310->m_list_top_4 )
-    shop_310->m_list_top_4 = v4;
-  if ( list_num_0 >= 5 && shop_310->m_list_top_4 + 5 > list_num_0 )
-    shop_310->m_list_top_4 = list_num_0 - 5;
+  _list_no = shop->_list_no_8;
+  if ( _list_no > shop->m_list_top_4 + 4 )
+    shop->m_list_top_4 = _list_no - 4;
+  if ( _list_no < shop->m_list_top_4 )
+    shop->m_list_top_4 = _list_no;
+  if ( list_num_0 >= 5 && shop->m_list_top_4 + 5 > list_num_0 )
+    shop->m_list_top_4 = list_num_0 - 5;
 }
 
 //======================================================================
@@ -637,11 +643,12 @@ void __usercall listRangeCheck(SUB_SCREEN *a1@<eax>)
 // FO: 0x0038EA70 | RVA: 0x0038F670 | VA: 0x0078F670 | address: VERIFIED
 // 1.1.0 FO: 0x0038FB30 | RVA: 0x00390730 | VA: 0x00790730 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall SellItemNum::init(SellItemNum *this, SUB_SCREEN *a2)
+void SellItemNum::init(SellItemNum *this, SUB_SCREEN *subScreen)
 {
-  a2->shop_310->_item_num_C = 1;
-  *(_DWORD *)&this->field_10 = 0;
+  subScreen->shop_310->_item_num_C = 1;
+  *(uint32_t *)&this->field_10 = 0;
 }
 
 //======================================================================
@@ -649,13 +656,14 @@ void __thiscall SellItemNum::init(SellItemNum *this, SUB_SCREEN *a2)
 // FO: 0x0038EAA0 | RVA: 0x0038F6A0 | VA: 0x0078F6A0 | address: VERIFIED
 // 1.1.0 FO: 0x0038FB60 | RVA: 0x00390760 | VA: 0x00790760 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall SellConfirm::quit(SellConfirm *this, SUB_SCREEN *a2)
+void SellConfirm::quit(SellConfirm *this, SUB_SCREEN *subScreen)
 {
-  ID_UNIT *v2; // eax
+  ID_UNIT *unit;
 
-  v2 = IDSystem::unitPtr(&IdSub, 0, IDC_SSCRN_CKPT_3);
-  v2->be_flag_0 &= ~8u;
+  unit = IDSystem::unitPtr(&IdSub, 0, IDC_SSCRN_CKPT_3);
+  unit->be_flag_0 &= ~8u;
 }
 
 //======================================================================
@@ -663,17 +671,18 @@ void __thiscall SellConfirm::quit(SellConfirm *this, SUB_SCREEN *a2)
 // FO: 0x0038EAD0 | RVA: 0x0038F6D0 | VA: 0x0078F6D0 | address: VERIFIED
 // 1.1.0 FO: 0x0038FB90 | RVA: 0x00390790 | VA: 0x00790790 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall BuyItemNum::init(BuyItemNum *this, SUB_SCREEN *a2)
+void BuyItemNum::init(BuyItemNum *this, SUB_SCREEN *subScreen)
 {
-  int16_t v3; // ax
-  int v4; // ecx
+  int16_t stockNumRet;
+  int v4;
 
-  this->field_16 = Merchant::sellUnit(a2->merchant_314, a2->shop_310->_item_id_10);
-  v3 = Merchant::stockNum(a2->merchant_314, a2->shop_310->_item_id_10);
+  this->field_16 = Merchant::sellUnit(subScreen->merchant_314, subScreen->shop_310->_item_id_10);
+  stockNumRet = Merchant::stockNum(subScreen->merchant_314, subScreen->shop_310->_item_id_10);
   v4 = this->field_16;
-  this->stockNum_14 = v3;
-  a2->shop_310->_item_num_C = v4;
+  this->stockNum_14 = stockNumRet;
+  subScreen->shop_310->_item_num_C = v4;
   this->field_10 = 0;
 }
 
@@ -682,13 +691,14 @@ void __thiscall BuyItemNum::init(BuyItemNum *this, SUB_SCREEN *a2)
 // FO: 0x0038EB50 | RVA: 0x0038F750 | VA: 0x0078F750 | address: VERIFIED
 // 1.1.0 FO: 0x0038FC10 | RVA: 0x00390810 | VA: 0x00790810 | code: same
 // called by: nobody found
+// call: bool __usercall deleteExtraPiece@<al>(int a1@<eax>)
 //======================================================================
-bool __usercall deleteExtraPiece@<al>(int a1@<eax>)
+bool deleteExtraPiece(int a1)
 {
-  pzlPlayer *v1; // ecx
+  pzlPlayer *pzlPlayer2;
 
-  v1 = *(pzlPlayer **)(a1 + 0x2AC);
-  return v1->m_extra_14 && pzlPlayer::removeExtraPiece(v1);
+  pzlPlayer2 = *(pzlPlayer **)(a1 + 0x2AC);
+  return pzlPlayer2->m_extra_14 && pzlPlayer::removeExtraPiece(pzlPlayer2);
 }
 
 //======================================================================
@@ -696,29 +706,30 @@ bool __usercall deleteExtraPiece@<al>(int a1@<eax>)
 // FO: 0x0038EB80 | RVA: 0x0038F780 | VA: 0x0078F780 | address: VERIFIED
 // 1.1.0 FO: 0x0038FC40 | RVA: 0x00390840 | VA: 0x00790840 | code: same
 // called by: BuyConfirm::move, BuyPuzzleEnd::move
+// call: int __usercall buyItem@<eax>(SUB_SCREEN *a1@<edi>)
 //======================================================================
-int __usercall buyItem@<eax>(SUB_SCREEN *a1@<edi>)
+int buyItem(SUB_SCREEN *subScreen)
 {
-  SSCRN_SHOP *shop_310; // esi
-  int v2; // ebx
-  cItem *m_pNew_18; // eax
-  pzlPlayer *puzzlePlayer_2AC; // ecx
+  SSCRN_SHOP *shop;
+  int v2;
+  cItem *pNew;
+  pzlPlayer *puzzlePlayer;
 
-  shop_310 = a1->shop_310;
+  shop = subScreen->shop_310;
   v2 = 0;
-  Merchant::sell(a1->merchant_314, shop_310->_item_id_10, shop_310->_item_num_C, &pG->goldAmount_4FA8);
-  cItemMgr::get(&ItemMgr, shop_310->_item_id_10, shop_310->_item_num_C);
-  m_pNew_18 = ItemMgr.m_pNew_18;
-  if ( shop_310->_puzzle_20 )
+  Merchant::sell(subScreen->merchant_314, shop->_item_id_10, shop->_item_num_C, &pG->goldAmount_4FA8);
+  cItemMgr::get(&ItemMgr, shop->_item_id_10, shop->_item_num_C);
+  pNew = ItemMgr.m_pNew_18;
+  if ( shop->_puzzle_20 )
   {
     if ( ItemMgr.m_pNew_18 )
     {
-      ItemMgr.m_pNew_18->pos_x_A = shop_310->_new_item_12.pos_x_A;
-      m_pNew_18->pos_y_B = shop_310->_new_item_12.pos_y_B;
-      m_pNew_18->orientation_C = shop_310->_new_item_12.orientation_C;
-      m_pNew_18->onboard_D = shop_310->_new_item_12.onboard_D;
-      *(_DWORD *)&a1->puzzlePlayer_2AC->m_extra_14[1].be_flag_0 = m_pNew_18;
-      pzlPlayer::save(a1->puzzlePlayer_2AC);
+      ItemMgr.m_pNew_18->pos_x_A = shop->_new_item_12.pos_x_A;
+      pNew->pos_y_B = shop->_new_item_12.pos_y_B;
+      pNew->orientation_C = shop->_new_item_12.orientation_C;
+      pNew->onboard_D = shop->_new_item_12.onboard_D;
+      *(uint32_t *)&subScreen->puzzlePlayer_2AC->m_extra_14[1].be_flag_0 = pNew;
+      pzlPlayer::save(subScreen->puzzlePlayer_2AC);
       return 0;
     }
   }
@@ -727,18 +738,18 @@ int __usercall buyItem@<eax>(SUB_SCREEN *a1@<edi>)
     switch ( ItemMgr.m_pNew_18->id_0 )
     {
       case '|':
-        a1->board_next_2AB = 0;
+        subScreen->board_next_2AB = 0;
         goto LABEL_10;
       case '}':
-        puzzlePlayer_2AC = a1->puzzlePlayer_2AC;
-        a1->board_next_2AB = 1;
-        pzlPlayer::save(puzzlePlayer_2AC);
+        puzzlePlayer = subScreen->puzzlePlayer_2AC;
+        subScreen->board_next_2AB = 1;
+        pzlPlayer::save(puzzlePlayer);
         return 1;
       case '~':
-        a1->board_next_2AB = 2;
+        subScreen->board_next_2AB = 2;
         goto LABEL_10;
       case '\x7F':
-        a1->board_next_2AB = 3;
+        subScreen->board_next_2AB = 3;
 LABEL_10:
         v2 = 1;
         break;
@@ -746,7 +757,7 @@ LABEL_10:
         break;
     }
   }
-  pzlPlayer::save(a1->puzzlePlayer_2AC);
+  pzlPlayer::save(subScreen->puzzlePlayer_2AC);
   return v2;
 }
 
@@ -755,22 +766,23 @@ LABEL_10:
 // FO: 0x0038ECC0 | RVA: 0x0038F8C0 | VA: 0x0078F8C0 | address: VERIFIED
 // 1.1.0 FO: 0x0038FD80 | RVA: 0x00390980 | VA: 0x00790980 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall BuyConfirm::init(BuyConfirm *this, SUB_SCREEN *a2)
+void BuyConfirm::init(BuyConfirm *this, SUB_SCREEN *subScreen)
 {
-  SSCRN_SHOP *shop_310; // eax
-  ID_UNIT *v4; // eax
-  int v5; // edi
-  double v6; // st7
-  uint32_t str_id_44; // eax
-  int snd_no_1; // edi
+  SSCRN_SHOP *shop;
+  ID_UNIT *unit;
+  int py;
+  double v6;
+  uint32_t str_id;
+  int snd_no;
 
-  shop_310 = a2->shop_310;
-  if ( shop_310->m_ask_flag_40 )
+  shop = subScreen->shop_310;
+  if ( shop->m_ask_flag_40 )
   {
     this->msgtbl_no_14 = 0x14;
   }
-  else if ( pG->goldAmount_4FA8 < Merchant::sellPrice(a2->merchant_314, shop_310->_item_id_10, shop_310->_item_num_C) )
+  else if ( pG->goldAmount_4FA8 < Merchant::sellPrice(subScreen->merchant_314, shop->_item_id_10, shop->_item_num_C) )
   {
     this->msgtbl_no_14 = 0x13;
     SndCall(0, 0x19u, 0, 0, 0, 0);
@@ -780,15 +792,15 @@ void __thiscall BuyConfirm::init(BuyConfirm *this, SUB_SCREEN *a2)
     this->msgtbl_no_14 = 0xA;
     SndCall(0, 9u, 0, 0, 0, 0);
   }
-  v4 = IDSystem::unitPtr(&IdSub, 0xFCu, IDC_SSCRN_CKPT_0);
-  v5 = (int)((240.0 - v4->pos0_94.y) * 0.800000011920929);
-  v6 = (v4->pos0_94.x + 320.0) * -0.800000011920929;
+  unit = IDSystem::unitPtr(&IdSub, 0xFCu, IDC_SSCRN_CKPT_0);
+  py = (int)((240.0 - unit->pos0_94.y) * 0.800000011920929);
+  v6 = (unit->pos0_94.x + 320.0) * -0.800000011920929;
   if ( pSys->language_8 == 1 )
     MessageControl::MesSet(
       &cMesCtrl,
       msg_tbl[this->msgtbl_no_14].msg_no_0,
       dword_81D2F0 - (int)v6,
-      v5,
+      py,
       0x20801u,
       1,
       0,
@@ -798,35 +810,35 @@ void __thiscall BuyConfirm::init(BuyConfirm *this, SUB_SCREEN *a2)
       &cMesCtrl,
       msg_tbl[this->msgtbl_no_14].msg_no_0,
       dword_81D2F0 - (int)v6,
-      v5,
+      py,
       0x20841u,
       1,
       0,
       3);
-  str_id_44 = a2->str_id_44;
-  snd_no_1 = msg_tbl[this->msgtbl_no_14].snd_no_1;
-  if ( str_id_44 )
-    SndStrReq_0(str_id_44, 8, 0, 0);
-  if ( snd_no_1 == 0xFF )
-    a2->str_id_44 = 0;
+  str_id = subScreen->str_id_44;
+  snd_no = msg_tbl[this->msgtbl_no_14].snd_no_1;
+  if ( str_id )
+    SndStrReq_0(str_id, 8, 0, 0);
+  if ( snd_no == 0xFF )
+    subScreen->str_id_44 = 0;
   else
-    a2->str_id_44 = SndStrReq(1, snd_no_1, 3u, 0, 0, 0.0);
+    subScreen->str_id_44 = SndStrReq(1, snd_no, 3u, 0, 0, 0.0);
 }
-// 81D2F0: using guessed type int dword_81D2F0;
 
 //======================================================================
 // BuyPuzzleEnd::init
 // FO: 0x0038EE80 | RVA: 0x0038FA80 | VA: 0x0078FA80 | address: VERIFIED
 // 1.1.0 FO: 0x0038FF40 | RVA: 0x00390B40 | VA: 0x00790B40 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall BuyPuzzleEnd::init(BuyPuzzleEnd *this, SUB_SCREEN *a2)
+void BuyPuzzleEnd::init(BuyPuzzleEnd *this, SUB_SCREEN *subScreen)
 {
-  ID_UNIT *v2; // eax
+  ID_UNIT *unit;
 
-  v2 = IDSystem::unitPtr(&IdSub, 0xF9u, IDC_SSCRN_CKPT_0);
-  v2->be_flag_0 |= 8u;
-  v2->rev_flag_8A &= 0xF0u;
+  unit = IDSystem::unitPtr(&IdSub, 0xF9u, IDC_SSCRN_CKPT_0);
+  unit->be_flag_0 |= 8u;
+  unit->rev_flag_8A &= 0xF0u;
 }
 
 //======================================================================
@@ -834,10 +846,11 @@ void __thiscall BuyPuzzleEnd::init(BuyPuzzleEnd *this, SUB_SCREEN *a2)
 // FO: 0x0038EED0 | RVA: 0x0038FAD0 | VA: 0x0078FAD0 | address: VERIFIED
 // 1.1.0 FO: 0x0038FF90 | RVA: 0x00390B90 | VA: 0x00790B90 | code: same
 // called by: LvUpItemSelect::move
+// call: int __usercall specialCaption@<eax>(int16_t a1@<ax>)
 //======================================================================
-int __usercall specialCaption@<eax>(__int16 a1@<ax>)
+int specialCaption(int16_t a1)
 {
-  int result; // eax
+  int result;
 
   switch ( a1 )
   {
@@ -899,49 +912,50 @@ int __usercall specialCaption@<eax>(__int16 a1@<ax>)
 // FO: 0x0038F090 | RVA: 0x0038FC90 | VA: 0x0078FC90 | address: VERIFIED
 // 1.1.0 FO: 0x00390150 | RVA: 0x00390D50 | VA: 0x00790D50 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall LvUpConfirm::init(LvUpConfirm *this, SUB_SCREEN *a2)
+void LvUpConfirm::init(LvUpConfirm *this, SUB_SCREEN *subScreen)
 {
-  Merchant *merchant_314; // ebx
-  SSCRN_SHOP *shop_310; // edi
-  int8_t v5; // al
-  int v6; // ecx
-  cItem *m_p_item_24; // edx
-  ID_UNIT *v8; // eax
-  int v9; // edi
-  double v10; // st7
-  uint32_t str_id_44; // eax
-  int snd_no_1; // edi
+  Merchant *merchant;
+  SSCRN_SHOP *shop;
+  int8_t levelMaxRet;
+  int v6;
+  cItem *p_item;
+  ID_UNIT *unit;
+  int py;
+  double v10;
+  uint32_t str_id;
+  int snd_no;
 
-  merchant_314 = a2->merchant_314;
-  shop_310 = a2->shop_310;
-  this->char10 = (shop_310->m_p_item_24->weapon_6[0] & 0xF) + 1;
-  this->char11 = ((LOBYTE(shop_310->m_p_item_24->weapon_6[0]) >> 4) & 0xF) + 1;
-  this->char12 = (HIBYTE(shop_310->m_p_item_24->weapon_6[0]) & 0xF) + 1;
-  this->char13 = ((shop_310->m_p_item_24->weapon_6[0] >> 0xC) & 0xF) + 1;
-  this->char14 = Merchant::levelMax(merchant_314, shop_310->m_p_item_24->id_0, 0);
-  this->char15 = Merchant::levelMax(merchant_314, shop_310->m_p_item_24->id_0, 1);
-  this->char16 = Merchant::levelMax(merchant_314, shop_310->m_p_item_24->id_0, 2);
-  v5 = Merchant::levelMax(merchant_314, shop_310->m_p_item_24->id_0, 3);
+  merchant = subScreen->merchant_314;
+  shop = subScreen->shop_310;
+  this->char10 = (shop->m_p_item_24->weapon_6[0] & 0xF) + 1;
+  this->char11 = ((LOBYTE(shop->m_p_item_24->weapon_6[0]) >> 4) & 0xF) + 1;
+  this->char12 = (HIBYTE(shop->m_p_item_24->weapon_6[0]) & 0xF) + 1;
+  this->char13 = ((shop->m_p_item_24->weapon_6[0] >> 0xC) & 0xF) + 1;
+  this->char14 = Merchant::levelMax(merchant, shop->m_p_item_24->id_0, 0);
+  this->char15 = Merchant::levelMax(merchant, shop->m_p_item_24->id_0, 1);
+  this->char16 = Merchant::levelMax(merchant, shop->m_p_item_24->id_0, 2);
+  levelMaxRet = Merchant::levelMax(merchant, shop->m_p_item_24->id_0, 3);
   v6 = this->char10;
-  this->char17 = v5;
-  shop_310->m_level_no_30[0] = v6;
-  shop_310->m_level_no_30[1] = this->char11;
-  m_p_item_24 = shop_310->m_p_item_24;
-  shop_310->m_level_no_30[2] = this->char12;
-  shop_310->m_level_no_30[3] = this->char13;
-  if ( Merchant::specialTunable(merchant_314, m_p_item_24) )
+  this->char17 = levelMaxRet;
+  shop->m_level_no_30[0] = v6;
+  shop->m_level_no_30[1] = this->char11;
+  p_item = shop->m_p_item_24;
+  shop->m_level_no_30[2] = this->char12;
+  shop->m_level_no_30[3] = this->char13;
+  if ( Merchant::specialTunable(merchant, p_item) )
   {
-    shop_310->m_level_no_30[0] = this->char14;
-    shop_310->m_level_no_30[1] = this->char15;
-    shop_310->m_level_no_30[2] = this->char16;
-    shop_310->m_level_no_30[3] = this->char17;
+    shop->m_level_no_30[0] = this->char14;
+    shop->m_level_no_30[1] = this->char15;
+    shop->m_level_no_30[2] = this->char16;
+    shop->m_level_no_30[3] = this->char17;
   }
   else
   {
-    shop_310->m_level_no_30[shop_310->m_level_type_2C] = *(&this->char10 + shop_310->m_level_type_2C) + 1;
+    shop->m_level_no_30[shop->m_level_type_2C] = *(&this->char10 + shop->m_level_type_2C) + 1;
   }
-  if ( shop_310->m_lv_cost_28 > pG->goldAmount_4FA8 )
+  if ( shop->m_lv_cost_28 > pG->goldAmount_4FA8 )
   {
     this->msgtbl_no_1C = 0x18;
     SndCall(0, 0x19u, 0, 0, 0, 0);
@@ -951,15 +965,15 @@ void __thiscall LvUpConfirm::init(LvUpConfirm *this, SUB_SCREEN *a2)
     this->msgtbl_no_1C = 0x17;
     SndCall(0, 9u, 0, 0, 0, 0);
   }
-  v8 = IDSystem::unitPtr(&IdSub, 0xFCu, IDC_SSCRN_CKPT_0);
-  v9 = (int)((240.0 - v8->pos0_94.y) * 0.800000011920929);
-  v10 = (v8->pos0_94.x + 320.0) * -0.800000011920929;
+  unit = IDSystem::unitPtr(&IdSub, 0xFCu, IDC_SSCRN_CKPT_0);
+  py = (int)((240.0 - unit->pos0_94.y) * 0.800000011920929);
+  v10 = (unit->pos0_94.x + 320.0) * -0.800000011920929;
   if ( pSys->language_8 == 1 )
     MessageControl::MesSet(
       &cMesCtrl,
       msg_tbl[this->msgtbl_no_1C].msg_no_0,
       dword_81D2F0 - (int)v10,
-      v9,
+      py,
       0x20801u,
       1,
       0,
@@ -969,34 +983,34 @@ void __thiscall LvUpConfirm::init(LvUpConfirm *this, SUB_SCREEN *a2)
       &cMesCtrl,
       msg_tbl[this->msgtbl_no_1C].msg_no_0,
       dword_81D2F0 - (int)v10,
-      v9,
+      py,
       0x20841u,
       1,
       0,
       3);
-  str_id_44 = a2->str_id_44;
-  snd_no_1 = msg_tbl[this->msgtbl_no_1C].snd_no_1;
-  if ( str_id_44 )
-    SndStrReq_0(str_id_44, 8, 0, 0);
-  if ( snd_no_1 == 0xFF )
-    a2->str_id_44 = 0;
+  str_id = subScreen->str_id_44;
+  snd_no = msg_tbl[this->msgtbl_no_1C].snd_no_1;
+  if ( str_id )
+    SndStrReq_0(str_id, 8, 0, 0);
+  if ( snd_no == 0xFF )
+    subScreen->str_id_44 = 0;
   else
-    a2->str_id_44 = SndStrReq(1, snd_no_1, 3u, 0, 0, 0.0);
+    subScreen->str_id_44 = SndStrReq(1, snd_no, 3u, 0, 0, 0.0);
 }
-// 81D2F0: using guessed type int dword_81D2F0;
 
 //======================================================================
 // LvUpConfirm::quit
 // FO: 0x0038F330 | RVA: 0x0038FF30 | VA: 0x0078FF30 | address: VERIFIED
 // 1.1.0 FO: 0x003903F0 | RVA: 0x00390FF0 | VA: 0x00790FF0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall LvUpConfirm::quit(LvUpConfirm *this, SUB_SCREEN *a2)
+void LvUpConfirm::quit(LvUpConfirm *this, SUB_SCREEN *subScreen)
 {
-  ID_UNIT *v2; // eax
+  ID_UNIT *unit;
 
-  v2 = IDSystem::unitPtr(&IdSub, 0xFAu, IDC_SSCRN_CKPT_1);
-  v2->rev_flag_8A &= 0xF0u;
+  unit = IDSystem::unitPtr(&IdSub, 0xFAu, IDC_SSCRN_CKPT_1);
+  unit->rev_flag_8A &= 0xF0u;
 }
 
 //======================================================================
@@ -1005,16 +1019,16 @@ void __thiscall LvUpConfirm::quit(LvUpConfirm *this, SUB_SCREEN *a2)
 // 1.1.0 FO: 0x00390420 | RVA: 0x00391020 | VA: 0x00791020 | code: changed
 // called by: BuyMenuSelect::move, LvUpMenuSelect::move, SellMenuSelect::move
 //======================================================================
-void __cdecl itemCaption(unsigned __int16 a1)
+void itemCaption(uint16_t num2)
 {
-  ID_UNIT *v1; // esi
+  ID_UNIT *unit;
 
-  v1 = IDSystem::unitPtr(&IdSub, 0xFCu, IDC_SSCRN_CKPT_0);
+  unit = IDSystem::unitPtr(&IdSub, 0xFCu, IDC_SSCRN_CKPT_0);
   MessageControl::MesSet(
     &cMesCtrl,
-    a1,
-    (int)(0.800000011920929 * (v1->pos0_94.x + 320.0)),
-    (int)((240.0 - v1->pos0_94.y) * 0.800000011920929),
+    num2,
+    (int)(0.800000011920929 * (unit->pos0_94.x + 320.0)),
+    (int)((240.0 - unit->pos0_94.y) * 0.800000011920929),
     0x200A4u,
     1,
     0,
@@ -1027,37 +1041,37 @@ void __cdecl itemCaption(unsigned __int16 a1)
 // 1.1.0 FO: 0x003904A0 | RVA: 0x003910A0 | VA: 0x007910A0 | code: same
 // called by: dispBuyItemList, dispLvUpItemList, dispSellItemList
 //======================================================================
-ID_UNIT *__cdecl weaponLevelDisp(ITEM_ID id, char a2, int a3)
+ID_UNIT *weaponLevelDisp(ITEM_ID id, char a2, int a3)
 {
-  int v3; // ecx
-  int v4; // esi
-  ID_UNIT *result; // eax
-  int power_2; // edi
-  int v7; // ebx
-  int v8; // eax
-  int BulletRatio; // eax
-  int i; // ebx
-  ID_UNIT *v11; // esi
-  ID_UNIT *v12; // eax
-  bool v13; // cc
-  int v14; // esi
-  int j; // ebx
-  int v16; // ecx
-  int v17; // [esp+8h] [ebp-28h]
-  ID_UNIT *v18; // [esp+Ch] [ebp-24h]
-  ID_UNIT *v19; // [esp+10h] [ebp-20h]
-  int v20; // [esp+14h] [ebp-1Ch]
-  int type; // [esp+18h] [ebp-18h]
-  char v22; // [esp+1Eh] [ebp-12h]
-  char v23; // [esp+1Fh] [ebp-11h]
-  int v24; // [esp+20h] [ebp-10h]
-  int v25; // [esp+24h] [ebp-Ch]
-  int v26; // [esp+28h] [ebp-8h]
+  int v3;
+  int v4;
+  ID_UNIT *result;
+  int power;
+  int v7;
+  int v8;
+  int BulletRatio;
+  int i;
+  ID_UNIT *unit;
+  ID_UNIT *unit2;
+  bool flag;
+  int v14;
+  int j;
+  int type2;
+  int v17;
+  ID_UNIT *unit3;
+  ID_UNIT *unit4;
+  int BulletRatio2;
+  int type;
+  char v22;
+  char v23;
+  int v24;
+  int v25;
+  int v26;
 
   v4 = v3;
   v17 = v3;
   result = IDSystem::unitPtr(&IdSub, 5u, IDC_SSCRN_CKPT_0);
-  power_2 = 0;
+  power = 0;
   if ( !a2 )
   {
     result->be_flag_0 &= ~8u;
@@ -1070,10 +1084,10 @@ ID_UNIT *__cdecl weaponLevelDisp(ITEM_ID id, char a2, int a3)
   {
     v22 = 0;
     v23 = 0;
-    v20 = 0;
+    BulletRatio2 = 0;
     if ( !v4 )
     {
-      power_2 = a3;
+      power = a3;
       switch ( id )
       {
         case '4':
@@ -1082,13 +1096,13 @@ ID_UNIT *__cdecl weaponLevelDisp(ITEM_ID id, char a2, int a3)
           switch ( v7 )
           {
             case 0:
-              power_2 = (Flags_SCENARIO_CheckBit(SCF_ST1_SUB_PERFECT_IDX) != 0) + 1;
+              power = (Flags_SCENARIO_CheckBit(SCF_ST1_SUB_PERFECT_IDX) != 0) + 1;
               break;
             case 1:
             case 2:
             case 3:
 LABEL_17:
-              power_2 = 1;
+              power = 1;
               break;
             default:
               goto LABEL_19;
@@ -1100,7 +1114,7 @@ LABEL_14:
           {
             case 0:
             case 3:
-              power_2 = 7;
+              power = 7;
               break;
             case 1:
             case 2:
@@ -1137,16 +1151,16 @@ LABEL_19:
         switch ( v7 )
         {
           case 0:
-            power_2 = ada_weapon_level[v8].power_2;
+            power = ada_weapon_level[v8].power_2;
             goto LABEL_32;
           case 1:
-            power_2 = ada_weapon_level[v8].speed_3;
+            power = ada_weapon_level[v8].speed_3;
             goto LABEL_32;
           case 2:
-            power_2 = ada_weapon_level[v8].reload_4;
+            power = ada_weapon_level[v8].reload_4;
             goto LABEL_32;
           case 3:
-            power_2 = ada_weapon_level[v8].bullet_5;
+            power = ada_weapon_level[v8].bullet_5;
             goto LABEL_32;
           default:
             goto LABEL_38;
@@ -1158,26 +1172,26 @@ LABEL_32:
         switch ( v7 )
         {
           case 0:
-            BulletRatio = (int)(getPowerRatio(id, power_2) * 10.0 + 0.5);
+            BulletRatio = (int)(getPowerRatio(id, power) * 10.0 + 0.5);
             v23 = 0x61;
             v22 = 0x65;
             goto LABEL_37;
           case 1:
-            BulletRatio = (int)(getSpeedRatio(id, power_2) * 100.0 + 0.5);
+            BulletRatio = (int)(getSpeedRatio(id, power) * 100.0 + 0.5);
             v23 = 0x71;
             v22 = 0x75;
             goto LABEL_37;
           case 2:
-            BulletRatio = (int)(getReloadRatio(id, power_2) * 100.0 + 0.5);
+            BulletRatio = (int)(getReloadRatio(id, power) * 100.0 + 0.5);
             v23 = 0x81;
             v22 = 0x85;
             goto LABEL_37;
           case 3:
-            BulletRatio = (int)getBulletRatio(id, power_2);
+            BulletRatio = (int)getBulletRatio(id, power);
             v23 = 0x91;
             v22 = 0x95;
 LABEL_37:
-            v20 = BulletRatio;
+            BulletRatio2 = BulletRatio;
             break;
           default:
             goto LABEL_38;
@@ -1188,16 +1202,16 @@ LABEL_37:
     switch ( v7 )
     {
       case 0:
-        power_2 = (char)((*(_BYTE *)(v4 + 6) & 0xF) + 1);
+        power = (char)((*(uint8_t *)(v4 + 6) & 0xF) + 1);
         goto LABEL_32;
       case 1:
-        power_2 = (char)(((*(_BYTE *)(v4 + 6) >> 4) & 0xF) + 1);
+        power = (char)(((*(uint8_t *)(v4 + 6) >> 4) & 0xF) + 1);
         goto LABEL_32;
       case 2:
-        power_2 = (char)((*(_BYTE *)(v4 + 7) & 0xF) + 1);
+        power = (char)((*(uint8_t *)(v4 + 7) & 0xF) + 1);
         goto LABEL_32;
       case 3:
-        power_2 = (char)(((*(_WORD *)(v4 + 6) >> 0xC) & 0xF) + 1);
+        power = (char)(((*(uint16_t *)(v4 + 6) >> 0xC) & 0xF) + 1);
         goto LABEL_32;
       default:
         break;
@@ -1205,27 +1219,27 @@ LABEL_37:
 LABEL_38:
     for ( i = 0; i < 6; ++i )
     {
-      v11 = IDSystem::unitPtr(&IdSub, v22 + i, IDC_SSCRN_CKPT_0);
+      unit = IDSystem::unitPtr(&IdSub, v22 + i, IDC_SSCRN_CKPT_0);
       if ( i >= WeaponId2MaxLevel(id, type) )
-        v11->be_flag_0 &= ~8u;
+        unit->be_flag_0 &= ~8u;
       else
-        v11->be_flag_0 |= 8u;
-      v19 = IDSystem::unitPtr(&IdSub, 1u, IDC_SSCRN_CKPT_0);
-      v18 = IDSystem::unitPtr(&IdSub, 2u, IDC_SSCRN_CKPT_0);
-      v12 = IDSystem::unitPtr(&IdSub, 3u, IDC_SSCRN_CKPT_0);
-      if ( i < power_2 )
+        unit->be_flag_0 |= 8u;
+      unit4 = IDSystem::unitPtr(&IdSub, 1u, IDC_SSCRN_CKPT_0);
+      unit3 = IDSystem::unitPtr(&IdSub, 2u, IDC_SSCRN_CKPT_0);
+      unit2 = IDSystem::unitPtr(&IdSub, 3u, IDC_SSCRN_CKPT_0);
+      if ( i < power )
       {
-        v13 = power_2 <= WeaponId2MaxLevel(id, type);
-        v12 = v19;
-        if ( v13 )
-          v12 = v18;
+        flag = power <= WeaponId2MaxLevel(id, type);
+        unit2 = unit4;
+        if ( flag )
+          unit2 = unit3;
       }
-      v11->col0_R_EC = v12->col0_R_EC;
-      v11->col0_G_ED = v12->col0_G_ED;
-      v11->col0_B_EE = v12->col0_B_EE;
-      v11->col0_A_EF = v12->col0_A_EF;
+      unit->col0_R_EC = unit2->col0_R_EC;
+      unit->col0_G_ED = unit2->col0_G_ED;
+      unit->col0_B_EE = unit2->col0_B_EE;
+      unit->col0_A_EF = unit2->col0_A_EF;
     }
-    if ( v20 == 0x8000 )
+    if ( BulletRatio2 == 0x8000 )
     {
       v24 = 0xD;
       v25 = 0xD;
@@ -1233,17 +1247,17 @@ LABEL_38:
     }
     else
     {
-      v24 = v20 % 0xA;
-      v25 = v20 / 0xA % 0xA;
-      v26 = v20 / 0xA / 0xA % 0xA;
+      v24 = BulletRatio2 % 0xA;
+      v25 = BulletRatio2 / 0xA % 0xA;
+      v26 = BulletRatio2 / 0xA / 0xA % 0xA;
     }
     v14 = 0;
     for ( j = 2; j >= 0; --j )
     {
       result = IDSystem::unitPtr(&IdSub, v23 + j, IDC_SSCRN_CKPT_0);
-      v16 = type;
+      type2 = type;
       result->tex_flag_8B |= 2u;
-      result->texNo_7A = *((_BYTE *)&v24 + 4 * j);
+      result->texNo_7A = *((uint8_t *)&v24 + 4 * j);
       if ( type == 3 )
       {
         if ( !v14 && !*(&v24 + j) )
@@ -1261,10 +1275,10 @@ LABEL_55:
       result->be_flag_0 &= ~8u;
     }
     ++type;
-    if ( v16 + 1 < 4 )
+    if ( type2 + 1 < 4 )
     {
       v4 = v17;
-      v7 = v16 + 1;
+      v7 = type2 + 1;
       continue;
     }
     return result;
@@ -1277,40 +1291,41 @@ LABEL_55:
 // FO: 0x0038F9A0 | RVA: 0x003905A0 | VA: 0x007905A0 | address: VERIFIED
 // 1.1.0 FO: 0x00390A60 | RVA: 0x00391660 | VA: 0x00791660 | code: same
 // called by: nobody found
+// call: int __usercall stockNumDisp@<eax>(int a1@<edi>, char a2)
 //======================================================================
-int __usercall stockNumDisp@<eax>(int a1@<edi>, char a2)
+int stockNumDisp(int a1, char a2)
 {
-  ID_UNIT *v2; // eax
-  ID_UNIT *v3; // esi
-  int result; // eax
-  int v5; // esi
-  int i; // ebx
-  int v7; // esi
-  int v8; // ebx
-  char v9; // cl
-  _DWORD v10[3]; // [esp+4h] [ebp-10h]
+  ID_UNIT *unit;
+  ID_UNIT *unit2;
+  int result;
+  int v5;
+  int i;
+  int v7;
+  int v8;
+  char v9;
+  uint32_t v10[3];
 
-  v2 = IDSystem::unitPtr(&IdSub, 6u, IDC_SSCRN_CKPT_0);
-  v3 = v2;
+  unit = IDSystem::unitPtr(&IdSub, 6u, IDC_SSCRN_CKPT_0);
+  unit2 = unit;
   if ( !a2 )
   {
-    v2->be_flag_0 &= ~8u;
+    unit->be_flag_0 &= ~8u;
     result = (int)IDSystem::unitPtr(&IdSub, 0xF2u, IDC_SSCRN_CKPT_0);
-    *(_BYTE *)result &= ~8u;
+    *(uint8_t *)result &= ~8u;
     return result;
   }
   result = (int)IDSystem::unitPtr(&IdSub, 0xF2u, IDC_SSCRN_CKPT_0);
   if ( a1 )
   {
-    v3->be_flag_0 |= 8u;
-    *(_BYTE *)result &= ~8u;
+    unit2->be_flag_0 |= 8u;
+    *(uint8_t *)result &= ~8u;
     v5 = a1;
     for ( i = 0; i < 3; ++i )
     {
       v10[i] = v5 % 0xA;
       v5 /= 0xA;
       result = (int)IDSystem::unitPtr(&IdSub, i - 0x5F, IDC_SSCRN_CKPT_0);
-      *(_BYTE *)result &= ~8u;
+      *(uint8_t *)result &= ~8u;
     }
     if ( a1 == 0xFFFFFFFF )
     {
@@ -1331,16 +1346,16 @@ int __usercall stockNumDisp@<eax>(int a1@<edi>, char a2)
       }
       result = (int)IDSystem::unitPtr(&IdSub, v8 - 0x5F, IDC_SSCRN_CKPT_0);
       v9 = v10[v8];
-      *(_BYTE *)result |= 8u;
-      *(_BYTE *)(result + 0x8B) |= 2u;
-      *(_BYTE *)(result + 0x7A) = v9;
+      *(uint8_t *)result |= 8u;
+      *(uint8_t *)(result + 0x8B) |= 2u;
+      *(uint8_t *)(result + 0x7A) = v9;
 LABEL_14:
       if ( --v8 < 0 )
         return result;
     }
   }
-  v3->be_flag_0 &= ~8u;
-  *(_BYTE *)result |= 8u;
+  unit2->be_flag_0 &= ~8u;
+  *(uint8_t *)result |= 8u;
   return result;
 }
 
@@ -1349,53 +1364,54 @@ LABEL_14:
 // FO: 0x0038FB00 | RVA: 0x00390700 | VA: 0x00790700 | address: VERIFIED
 // 1.1.0 FO: 0x00390BC0 | RVA: 0x003917C0 | VA: 0x007917C0 | code: same
 // called by: BuyItemNum::move, ShopTopMenu::init, dispBuyItemList, dispLvUpItemList, dispSellItemList, levelItemDisp
+// call: ID_UNIT *__usercall dispPrice@<eax>(int a1@<ecx>, ID_CLASS a2@<edi>, int a3, uint32_t *a4, int a5)
 //======================================================================
-ID_UNIT *__usercall dispPrice@<eax>(int a1@<ecx>, ID_CLASS a2@<edi>, int a3, _DWORD *a4, int a5)
+ID_UNIT *dispPrice(int a1, ID_CLASS classNo, int a3, uint32_t *a4, int a5)
 {
-  ID_UNIT *result; // eax
-  ID_UNIT *v7; // eax
-  int i; // ebx
-  ID_UNIT *v9; // eax
-  int v10; // esi
-  int v11; // ebx
-  ID_UNIT *v12; // eax
-  uint8_t v13; // cl
-  ID_UNIT *v14; // eax
-  ID_UNIT *v15; // eax
-  int v16; // ecx
-  int v17; // eax
-  int v18; // ecx
-  int j; // ebx
-  ID_UNIT *v20; // eax
-  int v21; // esi
-  int v22; // ebx
-  ID_UNIT *v23; // eax
-  uint8_t v24; // cl
-  ID_UNIT *v25; // eax
-  _DWORD v26[3]; // [esp+8h] [ebp-20h]
-  int v27; // [esp+14h] [ebp-14h]
-  int v28; // [esp+18h] [ebp-10h]
-  int v29; // [esp+1Ch] [ebp-Ch]
-  int v30; // [esp+20h] [ebp-8h]
+  ID_UNIT *result;
+  ID_UNIT *unit;
+  int i;
+  ID_UNIT *unit2;
+  int v10;
+  int v11;
+  ID_UNIT *unit3;
+  uint8_t v13;
+  ID_UNIT *unit4;
+  ID_UNIT *unit5;
+  int v16;
+  int v17;
+  int v18;
+  int j;
+  ID_UNIT *unit6;
+  int v21;
+  int v22;
+  ID_UNIT *unit7;
+  uint8_t v24;
+  ID_UNIT *unit8;
+  uint32_t v26[3];
+  int v27;
+  int v28;
+  int v29;
+  int v30;
 
-  result = IDSystem::unitPtr(&IdSub, 0, a2);
+  result = IDSystem::unitPtr(&IdSub, 0, classNo);
   if ( a5 )
   {
     result->be_flag_0 |= 8u;
     if ( a4 )
-      IDSystem::unitPtr(&IdSub, 0, a2)->pos0_94 = *(Vec *)a4;
+      IDSystem::unitPtr(&IdSub, 0, classNo)->pos0_94 = *(Vec *)a4;
     if ( (a5 & HIDWORD(qword_81D2E4)) != 0 )
     {
-      v7 = IDSystem::unitPtr(&IdSub, 0x10u, a2);
-      v7->be_flag_0 |= 8u;
+      unit = IDSystem::unitPtr(&IdSub, 0x10u, classNo);
+      unit->be_flag_0 |= 8u;
       v27 = a1 % 0xA;
       v28 = a1 / 0xA % 0xA;
       v29 = a1 / 0xA / 0xA % 0xA;
       v30 = a1 / 0xA / 0xA / 0xA % 0xA;
       for ( i = 0; i < 4; ++i )
       {
-        v9 = IDSystem::unitPtr(&IdSub, i + 0x11, a2);
-        v9->be_flag_0 &= ~8u;
+        unit2 = IDSystem::unitPtr(&IdSub, i + 0x11, classNo);
+        unit2->be_flag_0 &= ~8u;
       }
       v10 = 0;
       v11 = 3;
@@ -1407,23 +1423,23 @@ ID_UNIT *__usercall dispPrice@<eax>(int a1@<ecx>, ID_CLASS a2@<edi>, int a3, _DW
             goto LABEL_13;
           v10 = 1;
         }
-        v12 = IDSystem::unitPtr(&IdSub, v11 + 0x11, a2);
-        v13 = *((_BYTE *)&v27 + 4 * v11);
-        v12->be_flag_0 |= 8u;
-        v12->tex_flag_8B |= 2u;
-        v12->texNo_7A = v13;
+        unit3 = IDSystem::unitPtr(&IdSub, v11 + 0x11, classNo);
+        v13 = *((uint8_t *)&v27 + 4 * v11);
+        unit3->be_flag_0 |= 8u;
+        unit3->tex_flag_8B |= 2u;
+        unit3->texNo_7A = v13;
 LABEL_13:
         if ( --v11 < 0 )
           goto LABEL_16;
       }
     }
-    v14 = IDSystem::unitPtr(&IdSub, 0x10u, a2);
-    v14->be_flag_0 &= ~8u;
+    unit4 = IDSystem::unitPtr(&IdSub, 0x10u, classNo);
+    unit4->be_flag_0 &= ~8u;
 LABEL_16:
-    if ( (a5 & (unsigned int)qword_81D2E4) != 0 )
+    if ( (a5 & (uint32_t)qword_81D2E4) != 0 )
     {
-      v15 = IDSystem::unitPtr(&IdSub, 0xFEu, a2);
-      v15->be_flag_0 |= 8u;
+      unit5 = IDSystem::unitPtr(&IdSub, 0xFEu, classNo);
+      unit5->be_flag_0 |= 8u;
       v26[1] = a3 / 0xA % 0xA;
       v16 = a3 / 0xA / 0xA;
       v26[2] = v16 % 0xA;
@@ -1438,8 +1454,8 @@ LABEL_16:
       v30 = v18 % 0xA;
       for ( j = 0; j < 7; ++j )
       {
-        v20 = IDSystem::unitPtr(&IdSub, j + 1, a2);
-        v20->be_flag_0 &= ~8u;
+        unit6 = IDSystem::unitPtr(&IdSub, j + 1, classNo);
+        unit6->be_flag_0 &= ~8u;
       }
       v21 = 0;
       v22 = 6;
@@ -1451,32 +1467,30 @@ LABEL_16:
             goto LABEL_25;
           v21 = 1;
         }
-        v23 = IDSystem::unitPtr(&IdSub, v22 + 1, a2);
+        unit7 = IDSystem::unitPtr(&IdSub, v22 + 1, classNo);
         v24 = v26[v22];
-        v23->be_flag_0 |= 8u;
-        v23->tex_flag_8B |= 2u;
-        v23->texNo_7A = v24;
+        unit7->be_flag_0 |= 8u;
+        unit7->tex_flag_8B |= 2u;
+        unit7->texNo_7A = v24;
 LABEL_25:
         if ( --v22 < 0 )
           goto LABEL_28;
       }
     }
-    v25 = IDSystem::unitPtr(&IdSub, 0xFEu, a2);
-    v25->be_flag_0 &= ~8u;
+    unit8 = IDSystem::unitPtr(&IdSub, 0xFEu, classNo);
+    unit8->be_flag_0 &= ~8u;
 LABEL_28:
     if ( (a5 & dword_81D2EC) != 0 )
     {
-      result = IDSystem::unitPtr(&IdSub, 0x20u, a2);
+      result = IDSystem::unitPtr(&IdSub, 0x20u, classNo);
       result->be_flag_0 |= 8u;
       return result;
     }
-    result = IDSystem::unitPtr(&IdSub, 0x20u, a2);
+    result = IDSystem::unitPtr(&IdSub, 0x20u, classNo);
   }
   result->be_flag_0 &= ~8u;
   return result;
 }
-// 81D2E4: using guessed type __int64 qword_81D2E4;
-// 81D2EC: using guessed type int dword_81D2EC;
 
 //======================================================================
 // itemTexNo_0
@@ -1485,13 +1499,13 @@ LABEL_28:
 // GameCube name: itemTexNo
 // called by: BuyMenuSelect::init, LvUpMenuSelect::init, LvUpMenuSelect::move, SellMenuSelect::init, dispItem
 //======================================================================
-int __cdecl itemTexNo_0(int a1)
+int itemTexNo_0(int a1)
 {
-  __int16 v1; // cx
-  int result; // eax
-  int v3; // [esp+0h] [ebp-54h]
-  _DWORD v4[18]; // [esp+4h] [ebp-50h] BYREF
-  char v5; // [esp+4Ch] [ebp-8h]
+  int16_t v1;
+  int result;
+  int v3;
+  uint32_t v4[18];
+  char v5;
 
   v1 = a1;
   v3 = 0x595857FF;
@@ -1526,7 +1540,7 @@ int __cdecl itemTexNo_0(int a1)
       break;
   }
   result = 0;
-  while ( v1 != *((unsigned __int8 *)&v4[0xFFFFFFFF] + result) )
+  while ( v1 != *((uint8_t *)&v4[-1] + result) )
   {
     if ( ++result >= 0x4D )
       return 0;
@@ -1539,12 +1553,13 @@ int __cdecl itemTexNo_0(int a1)
 // FO: 0x003900B0 | RVA: 0x00390CB0 | VA: 0x00790CB0 | address: VERIFIED
 // 1.1.0 FO: 0x00391170 | RVA: 0x00391D70 | VA: 0x00791D70 | code: same
 // called by: BuyMenuSelect::init, LvUpMenuSelect::init, LvUpMenuSelect::move, SellMenuSelect::init, dispItem
+// call: int __usercall setOrientation@<eax>(float *a1@<edi>, uint16_t a2)
 //======================================================================
-int __usercall setOrientation@<eax>(float *a1@<edi>, unsigned __int16 a2)
+int setOrientation(float *a1, uint16_t a2)
 {
-  int v2; // ebx
-  int *v3; // eax
-  int v4; // esi
+  int v2;
+  int *v3;
+  int v4;
 
   a1[0x2A] = 0.0;
   v2 = 0;
@@ -1562,9 +1577,9 @@ int __usercall setOrientation@<eax>(float *a1@<edi>, unsigned __int16 a2)
       if ( a2 == *v3 )
       {
         PSVECScale((const Vec *)((char *)&unk_81D374 + v4 * 4), (Vec *)(a1 + 0x28), 0.017453292);
-        *((_DWORD *)a1 + 0x2B) = dword_81D380[v4];
-        *((_DWORD *)a1 + 0x2C) = dword_81D384[v4];
-        *((_DWORD *)a1 + 0x2D) = dword_81D388[v4];
+        *((uint32_t *)a1 + 0x2B) = dword_81D380[v4];
+        *((uint32_t *)a1 + 0x2C) = dword_81D384[v4];
+        *((uint32_t *)a1 + 0x2D) = dword_81D388[v4];
       }
       ++v2;
       v4 = 7 * v2;
@@ -1572,39 +1587,36 @@ int __usercall setOrientation@<eax>(float *a1@<edi>, unsigned __int16 a2)
     }
     while ( *v3 != 0xFFFFFFFF );
   }
-  return (*(int (__thiscall **)(float *))(*(_DWORD *)a1 + 0xC))(a1);
+  return (*(int (__thiscall **)(float *))(*(uint32_t *)a1 + 0xC))(a1);
 }
-// 81D370: using guessed type int dword_81D370[];
-// 81D380: using guessed type int dword_81D380[];
-// 81D384: using guessed type int dword_81D384[];
-// 81D388: using guessed type int dword_81D388[];
 
 //======================================================================
 // screenPos2worldPos
 // FO: 0x003901A0 | RVA: 0x00390DA0 | VA: 0x00790DA0 | address: VERIFIED
 // 1.1.0 FO: 0x00391260 | RVA: 0x00391E60 | VA: 0x00791E60 | code: same
 // called by: moveItem
+// call: void __usercall screenPos2worldPos(Vec *a1@<esi>, float *a2)
 //======================================================================
-void __usercall screenPos2worldPos(Vec *a1@<esi>, float *a2)
+void screenPos2worldPos(Vec *vec2, float *a2)
 {
-  double v3; // st6
-  float v4; // [esp+10h] [ebp+8h]
-  float v5; // [esp+10h] [ebp+8h]
-  float v6; // [esp+10h] [ebp+8h]
-  float v7; // [esp+10h] [ebp+8h]
+  double v3;
+  float v4;
+  float tanRet;
+  float Campos_z;
+  float v7;
 
   v4 = pG->Camera_74.CamPoint_A4.Fovy_1C * 0.5 * 3.141592741012573 / 180.0;
-  v5 = tan(v4);
-  v6 = v5 * pG->Camera_74.CamPoint_A4.Campos_0.z;
-  v3 = v6;
-  if ( v6 < 0.0 )
+  tanRet = tan(v4);
+  Campos_z = tanRet * pG->Camera_74.CamPoint_A4.Campos_0.z;
+  v3 = Campos_z;
+  if ( Campos_z < 0.0 )
   {
     v7 = -v3;
     v3 = v7;
   }
-  a1->x = *a2 * v3 / 240.0;
-  a1->y = v3 * a2[1] / 240.0;
-  a1->z = 0.0;
+  vec2->x = *a2 * v3 / 240.0;
+  vec2->y = v3 * a2[1] / 240.0;
+  vec2->z = 0.0;
 }
 
 //======================================================================
@@ -1612,10 +1624,11 @@ void __usercall screenPos2worldPos(Vec *a1@<esi>, float *a2)
 // FO: 0x00390240 | RVA: 0x00390E40 | VA: 0x00790E40 | address: VERIFIED
 // 1.1.0 FO: 0x00391300 | RVA: 0x00391F00 | VA: 0x00791F00 | code: same
 // called by: SsShopMain::init
+// call: __thiscall
 //======================================================================
-ShopTopMenu *__thiscall ShopTopMenu::ShopTopMenu(ShopTopMenu *this)
+ShopTopMenu *ShopTopMenu::ShopTopMenu(ShopTopMenu *this)
 {
-  int i; // eax
+  int i;
 
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
   this->next_C = this;
@@ -1627,8 +1640,6 @@ ShopTopMenu *__thiscall ShopTopMenu::ShopTopMenu(ShopTopMenu *this)
   this->field_11 = 1;
   return this;
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
-// 7294F4: using guessed type void *ShopTopMenu::`vftable';
 
 //======================================================================
 // ShopTopMenu::ShopTopMenu_dtor_0
@@ -1636,26 +1647,27 @@ ShopTopMenu *__thiscall ShopTopMenu::ShopTopMenu(ShopTopMenu *this)
 // 1.1.0 FO: 0x00391370 | RVA: 0x00391F70 | VA: 0x00791F70 | code: same
 // GameCube name: ShopTopMenu::~ShopTopMenu
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall ShopTopMenu::ShopTopMenu_dtor_0(ShopTopMenu *this)
+void ShopTopMenu::ShopTopMenu_dtor_0(ShopTopMenu *this)
 {
-  Widget_SUB_SCREEN **children_8; // [esp-4h] [ebp-4h]
+  Widget_SUB_SCREEN **children;
 
-  children_8 = this->children_8;
+  children = this->children_8;
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
-  Mem_free(children_8);
+  Mem_free(children);
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
 
 //======================================================================
 // SellMenuSelect::SellMenuSelect
 // FO: 0x003902D0 | RVA: 0x00390ED0 | VA: 0x00790ED0 | address: VERIFIED
 // 1.1.0 FO: 0x00391390 | RVA: 0x00391F90 | VA: 0x00791F90 | code: same
 // called by: SsShopMain::init
+// call: __thiscall
 //======================================================================
-SellMenuSelect *__thiscall SellMenuSelect::SellMenuSelect(SellMenuSelect *this)
+SellMenuSelect *SellMenuSelect::SellMenuSelect(SellMenuSelect *this)
 {
-  int i; // eax
+  int i;
 
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
   this->next_C = this;
@@ -1666,8 +1678,6 @@ SellMenuSelect *__thiscall SellMenuSelect::SellMenuSelect(SellMenuSelect *this)
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&SellMenuSelect::`vftable';
   return this;
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
-// 72950C: using guessed type void *SellMenuSelect::`vftable';
 
 //======================================================================
 // SellMenuSelect::SellMenuSelect_dtor_0
@@ -1675,26 +1685,27 @@ SellMenuSelect *__thiscall SellMenuSelect::SellMenuSelect(SellMenuSelect *this)
 // 1.1.0 FO: 0x003913F0 | RVA: 0x00391FF0 | VA: 0x00791FF0 | code: same
 // GameCube name: SellMenuSelect::~SellMenuSelect
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall SellMenuSelect::SellMenuSelect_dtor_0(SellMenuSelect *this)
+void SellMenuSelect::SellMenuSelect_dtor_0(SellMenuSelect *this)
 {
-  Widget_SUB_SCREEN **children_8; // [esp-4h] [ebp-4h]
+  Widget_SUB_SCREEN **children;
 
-  children_8 = this->children_8;
+  children = this->children_8;
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
-  Mem_free(children_8);
+  Mem_free(children);
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
 
 //======================================================================
 // SellItemNum::SellItemNum
 // FO: 0x00390350 | RVA: 0x00390F50 | VA: 0x00790F50 | address: VERIFIED
 // 1.1.0 FO: 0x00391410 | RVA: 0x00392010 | VA: 0x00792010 | code: same
 // called by: SsShopMain::init
+// call: __thiscall
 //======================================================================
-SellItemNum *__thiscall SellItemNum::SellItemNum(SellItemNum *this)
+SellItemNum *SellItemNum::SellItemNum(SellItemNum *this)
 {
-  int i; // eax
+  int i;
 
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
   this->next_C = this;
@@ -1705,8 +1716,6 @@ SellItemNum *__thiscall SellItemNum::SellItemNum(SellItemNum *this)
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&SellItemNum::`vftable';
   return this;
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
-// 729524: using guessed type void *SellItemNum::`vftable';
 
 //======================================================================
 // SellItemNum::SellItemNum_dtor_0
@@ -1714,26 +1723,27 @@ SellItemNum *__thiscall SellItemNum::SellItemNum(SellItemNum *this)
 // 1.1.0 FO: 0x00391470 | RVA: 0x00392070 | VA: 0x00792070 | code: same
 // GameCube name: SellItemNum::~SellItemNum
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall SellItemNum::SellItemNum_dtor_0(SellItemNum *this)
+void SellItemNum::SellItemNum_dtor_0(SellItemNum *this)
 {
-  Widget_SUB_SCREEN **children_8; // [esp-4h] [ebp-4h]
+  Widget_SUB_SCREEN **children;
 
-  children_8 = this->children_8;
+  children = this->children_8;
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
-  Mem_free(children_8);
+  Mem_free(children);
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
 
 //======================================================================
 // SellConfirm::SellConfirm
 // FO: 0x003903D0 | RVA: 0x00390FD0 | VA: 0x00790FD0 | address: VERIFIED
 // 1.1.0 FO: 0x00391490 | RVA: 0x00392090 | VA: 0x00792090 | code: same
 // called by: SsShopMain::init
+// call: __thiscall
 //======================================================================
-SellConfirm *__thiscall SellConfirm::SellConfirm(SellConfirm *this)
+SellConfirm *SellConfirm::SellConfirm(SellConfirm *this)
 {
-  int i; // eax
+  int i;
 
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
   this->next_C = this;
@@ -1744,8 +1754,6 @@ SellConfirm *__thiscall SellConfirm::SellConfirm(SellConfirm *this)
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&SellConfirm::`vftable';
   return this;
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
-// 72953C: using guessed type void *SellConfirm::`vftable';
 
 //======================================================================
 // SellConfirm::SellConfirm_dtor_0
@@ -1753,26 +1761,27 @@ SellConfirm *__thiscall SellConfirm::SellConfirm(SellConfirm *this)
 // 1.1.0 FO: 0x003914F0 | RVA: 0x003920F0 | VA: 0x007920F0 | code: same
 // GameCube name: SellConfirm::~SellConfirm
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall SellConfirm::SellConfirm_dtor_0(SellConfirm *this)
+void SellConfirm::SellConfirm_dtor_0(SellConfirm *this)
 {
-  Widget_SUB_SCREEN **children_8; // [esp-4h] [ebp-4h]
+  Widget_SUB_SCREEN **children;
 
-  children_8 = this->children_8;
+  children = this->children_8;
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
-  Mem_free(children_8);
+  Mem_free(children);
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
 
 //======================================================================
 // BuyMenuSelect::BuyMenuSelect
 // FO: 0x00390450 | RVA: 0x00391050 | VA: 0x00791050 | address: VERIFIED
 // 1.1.0 FO: 0x00391510 | RVA: 0x00392110 | VA: 0x00792110 | code: same
 // called by: SsShopMain::init
+// call: __thiscall
 //======================================================================
-BuyMenuSelect *__thiscall BuyMenuSelect::BuyMenuSelect(BuyMenuSelect *this)
+BuyMenuSelect *BuyMenuSelect::BuyMenuSelect(BuyMenuSelect *this)
 {
-  int i; // eax
+  int i;
 
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
   this->next_C = this;
@@ -1783,8 +1792,6 @@ BuyMenuSelect *__thiscall BuyMenuSelect::BuyMenuSelect(BuyMenuSelect *this)
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&BuyMenuSelect::`vftable';
   return this;
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
-// 729554: using guessed type void *BuyMenuSelect::`vftable';
 
 //======================================================================
 // BuyMenuSelect::BuyMenuSelect_dtor_0
@@ -1792,26 +1799,27 @@ BuyMenuSelect *__thiscall BuyMenuSelect::BuyMenuSelect(BuyMenuSelect *this)
 // 1.1.0 FO: 0x00391570 | RVA: 0x00392170 | VA: 0x00792170 | code: same
 // GameCube name: BuyMenuSelect::~BuyMenuSelect
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall BuyMenuSelect::BuyMenuSelect_dtor_0(BuyMenuSelect *this)
+void BuyMenuSelect::BuyMenuSelect_dtor_0(BuyMenuSelect *this)
 {
-  Widget_SUB_SCREEN **children_8; // [esp-4h] [ebp-4h]
+  Widget_SUB_SCREEN **children;
 
-  children_8 = this->children_8;
+  children = this->children_8;
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
-  Mem_free(children_8);
+  Mem_free(children);
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
 
 //======================================================================
 // BuyItemNum::BuyItemNum
 // FO: 0x003904D0 | RVA: 0x003910D0 | VA: 0x007910D0 | address: VERIFIED
 // 1.1.0 FO: 0x00391590 | RVA: 0x00392190 | VA: 0x00792190 | code: same
 // called by: SsShopMain::init
+// call: __thiscall
 //======================================================================
-BuyItemNum *__thiscall BuyItemNum::BuyItemNum(BuyItemNum *this)
+BuyItemNum *BuyItemNum::BuyItemNum(BuyItemNum *this)
 {
-  int i; // eax
+  int i;
 
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
   this->next_C = this;
@@ -1822,8 +1830,6 @@ BuyItemNum *__thiscall BuyItemNum::BuyItemNum(BuyItemNum *this)
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&BuyItemNum::`vftable';
   return this;
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
-// 72956C: using guessed type void *BuyItemNum::`vftable';
 
 //======================================================================
 // BuyItemNum::BuyItemNum_dtor_0
@@ -1831,26 +1837,27 @@ BuyItemNum *__thiscall BuyItemNum::BuyItemNum(BuyItemNum *this)
 // 1.1.0 FO: 0x003915F0 | RVA: 0x003921F0 | VA: 0x007921F0 | code: same
 // GameCube name: BuyItemNum::~BuyItemNum
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall BuyItemNum::BuyItemNum_dtor_0(BuyItemNum *this)
+void BuyItemNum::BuyItemNum_dtor_0(BuyItemNum *this)
 {
-  Widget_SUB_SCREEN **children_8; // [esp-4h] [ebp-4h]
+  Widget_SUB_SCREEN **children;
 
-  children_8 = this->children_8;
+  children = this->children_8;
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
-  Mem_free(children_8);
+  Mem_free(children);
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
 
 //======================================================================
 // BuyConfirm::BuyConfirm
 // FO: 0x00390550 | RVA: 0x00391150 | VA: 0x00791150 | address: VERIFIED
 // 1.1.0 FO: 0x00391610 | RVA: 0x00392210 | VA: 0x00792210 | code: same
 // called by: SsShopMain::init
+// call: __thiscall
 //======================================================================
-BuyConfirm *__thiscall BuyConfirm::BuyConfirm(BuyConfirm *this)
+BuyConfirm *BuyConfirm::BuyConfirm(BuyConfirm *this)
 {
-  int i; // eax
+  int i;
 
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
   this->next_C = this;
@@ -1861,8 +1868,6 @@ BuyConfirm *__thiscall BuyConfirm::BuyConfirm(BuyConfirm *this)
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&BuyConfirm::`vftable';
   return this;
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
-// 729584: using guessed type void *BuyConfirm::`vftable';
 
 //======================================================================
 // BuyConfirm::BuyConfirm_dtor_0
@@ -1870,26 +1875,27 @@ BuyConfirm *__thiscall BuyConfirm::BuyConfirm(BuyConfirm *this)
 // 1.1.0 FO: 0x00391670 | RVA: 0x00392270 | VA: 0x00792270 | code: same
 // GameCube name: BuyConfirm::~BuyConfirm
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall BuyConfirm::BuyConfirm_dtor_0(BuyConfirm *this)
+void BuyConfirm::BuyConfirm_dtor_0(BuyConfirm *this)
 {
-  Widget_SUB_SCREEN **children_8; // [esp-4h] [ebp-4h]
+  Widget_SUB_SCREEN **children;
 
-  children_8 = this->children_8;
+  children = this->children_8;
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
-  Mem_free(children_8);
+  Mem_free(children);
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
 
 //======================================================================
 // BuyPuzzleEnd::BuyPuzzleEnd
 // FO: 0x003905D0 | RVA: 0x003911D0 | VA: 0x007911D0 | address: VERIFIED
 // 1.1.0 FO: 0x00391690 | RVA: 0x00392290 | VA: 0x00792290 | code: same
 // called by: SsShopMain::init
+// call: __thiscall
 //======================================================================
-BuyPuzzleEnd *__thiscall BuyPuzzleEnd::BuyPuzzleEnd(BuyPuzzleEnd *this)
+BuyPuzzleEnd *BuyPuzzleEnd::BuyPuzzleEnd(BuyPuzzleEnd *this)
 {
-  int i; // eax
+  int i;
 
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
   this->next_C = this;
@@ -1900,8 +1906,6 @@ BuyPuzzleEnd *__thiscall BuyPuzzleEnd::BuyPuzzleEnd(BuyPuzzleEnd *this)
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&BuyPuzzleEnd::`vftable';
   return this;
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
-// 72959C: using guessed type void *BuyPuzzleEnd::`vftable';
 
 //======================================================================
 // BuyPuzzleEnd::BuyPuzzleEnd_dtor_0
@@ -1909,26 +1913,27 @@ BuyPuzzleEnd *__thiscall BuyPuzzleEnd::BuyPuzzleEnd(BuyPuzzleEnd *this)
 // 1.1.0 FO: 0x003916F0 | RVA: 0x003922F0 | VA: 0x007922F0 | code: same
 // GameCube name: BuyPuzzleEnd::~BuyPuzzleEnd
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall BuyPuzzleEnd::BuyPuzzleEnd_dtor_0(BuyPuzzleEnd *this)
+void BuyPuzzleEnd::BuyPuzzleEnd_dtor_0(BuyPuzzleEnd *this)
 {
-  Widget_SUB_SCREEN **children_8; // [esp-4h] [ebp-4h]
+  Widget_SUB_SCREEN **children;
 
-  children_8 = this->children_8;
+  children = this->children_8;
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
-  Mem_free(children_8);
+  Mem_free(children);
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
 
 //======================================================================
 // LvUpMenuSelect::LvUpMenuSelect
 // FO: 0x00390650 | RVA: 0x00391250 | VA: 0x00791250 | address: VERIFIED
 // 1.1.0 FO: 0x00391710 | RVA: 0x00392310 | VA: 0x00792310 | code: same
 // called by: SsShopMain::init
+// call: __thiscall
 //======================================================================
-LvUpMenuSelect *__thiscall LvUpMenuSelect::LvUpMenuSelect(LvUpMenuSelect *this)
+LvUpMenuSelect *LvUpMenuSelect::LvUpMenuSelect(LvUpMenuSelect *this)
 {
-  int i; // eax
+  int i;
 
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
   this->next_C = this;
@@ -1939,8 +1944,6 @@ LvUpMenuSelect *__thiscall LvUpMenuSelect::LvUpMenuSelect(LvUpMenuSelect *this)
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&LvUpMenuSelect::`vftable';
   return this;
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
-// 7295B4: using guessed type void *LvUpMenuSelect::`vftable';
 
 //======================================================================
 // LvUpMenuSelect::LvUpMenuSelect_dtor_0
@@ -1948,26 +1951,27 @@ LvUpMenuSelect *__thiscall LvUpMenuSelect::LvUpMenuSelect(LvUpMenuSelect *this)
 // 1.1.0 FO: 0x00391770 | RVA: 0x00392370 | VA: 0x00792370 | code: same
 // GameCube name: LvUpMenuSelect::~LvUpMenuSelect
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall LvUpMenuSelect::LvUpMenuSelect_dtor_0(LvUpMenuSelect *this)
+void LvUpMenuSelect::LvUpMenuSelect_dtor_0(LvUpMenuSelect *this)
 {
-  Widget_SUB_SCREEN **children_8; // [esp-4h] [ebp-4h]
+  Widget_SUB_SCREEN **children;
 
-  children_8 = this->children_8;
+  children = this->children_8;
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
-  Mem_free(children_8);
+  Mem_free(children);
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
 
 //======================================================================
 // LvUpItemSelect::LvUpItemSelect
 // FO: 0x003906D0 | RVA: 0x003912D0 | VA: 0x007912D0 | address: VERIFIED
 // 1.1.0 FO: 0x00391790 | RVA: 0x00392390 | VA: 0x00792390 | code: same
 // called by: SsShopMain::init
+// call: __thiscall
 //======================================================================
-LvUpItemSelect *__thiscall LvUpItemSelect::LvUpItemSelect(LvUpItemSelect *this)
+LvUpItemSelect *LvUpItemSelect::LvUpItemSelect(LvUpItemSelect *this)
 {
-  int i; // eax
+  int i;
 
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
   this->next_C = this;
@@ -1978,8 +1982,6 @@ LvUpItemSelect *__thiscall LvUpItemSelect::LvUpItemSelect(LvUpItemSelect *this)
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&LvUpItemSelect::`vftable';
   return this;
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
-// 7295CC: using guessed type void *LvUpItemSelect::`vftable';
 
 //======================================================================
 // LvUpItemSelect::LvUpItemSelect_dtor_0
@@ -1987,26 +1989,27 @@ LvUpItemSelect *__thiscall LvUpItemSelect::LvUpItemSelect(LvUpItemSelect *this)
 // 1.1.0 FO: 0x003917F0 | RVA: 0x003923F0 | VA: 0x007923F0 | code: same
 // GameCube name: LvUpItemSelect::~LvUpItemSelect
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall LvUpItemSelect::LvUpItemSelect_dtor_0(LvUpItemSelect *this)
+void LvUpItemSelect::LvUpItemSelect_dtor_0(LvUpItemSelect *this)
 {
-  Widget_SUB_SCREEN **children_8; // [esp-4h] [ebp-4h]
+  Widget_SUB_SCREEN **children;
 
-  children_8 = this->children_8;
+  children = this->children_8;
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
-  Mem_free(children_8);
+  Mem_free(children);
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
 
 //======================================================================
 // LvUpConfirm::LvUpConfirm
 // FO: 0x00390750 | RVA: 0x00391350 | VA: 0x00791350 | address: VERIFIED
 // 1.1.0 FO: 0x00391810 | RVA: 0x00392410 | VA: 0x00792410 | code: same
 // called by: SsShopMain::init
+// call: __thiscall
 //======================================================================
-LvUpConfirm *__thiscall LvUpConfirm::LvUpConfirm(LvUpConfirm *this)
+LvUpConfirm *LvUpConfirm::LvUpConfirm(LvUpConfirm *this)
 {
-  int i; // eax
+  int i;
 
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
   this->next_C = this;
@@ -2017,8 +2020,6 @@ LvUpConfirm *__thiscall LvUpConfirm::LvUpConfirm(LvUpConfirm *this)
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&LvUpConfirm::`vftable';
   return this;
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
-// 7295E4: using guessed type void *LvUpConfirm::`vftable';
 
 //======================================================================
 // LvUpConfirm::LvUpConfirm_dtor_0
@@ -2026,29 +2027,29 @@ LvUpConfirm *__thiscall LvUpConfirm::LvUpConfirm(LvUpConfirm *this)
 // 1.1.0 FO: 0x00391870 | RVA: 0x00392470 | VA: 0x00792470 | code: same
 // GameCube name: LvUpConfirm::~LvUpConfirm
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall LvUpConfirm::LvUpConfirm_dtor_0(LvUpConfirm *this)
+void LvUpConfirm::LvUpConfirm_dtor_0(LvUpConfirm *this)
 {
-  Widget_SUB_SCREEN **children_8; // [esp-4h] [ebp-4h]
+  Widget_SUB_SCREEN **children;
 
-  children_8 = this->children_8;
+  children = this->children_8;
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
-  Mem_free(children_8);
+  Mem_free(children);
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
 
 //======================================================================
 // SsShopMain::quit
 // FO: 0x003907D0 | RVA: 0x003913D0 | VA: 0x007913D0 | address: VERIFIED
 // 1.1.0 FO: 0x00391890 | RVA: 0x00392490 | VA: 0x00792490 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall SsShopMain::quit(SsShopMain *this, SUB_SCREEN *a2)
+void SsShopMain::quit(SsShopMain *this, SUB_SCREEN *subScreen)
 {
   uiActive = 0;
-  a2->scrn_out_func_48 = sscrn_shop_out_mb;
+  subScreen->scrn_out_func_48 = sscrn_shop_out_mb;
 }
-// 806F39: using guessed type char uiActive;
 
 //======================================================================
 // dispSellItemList
@@ -2056,185 +2057,185 @@ void __thiscall SsShopMain::quit(SsShopMain *this, SUB_SCREEN *a2)
 // 1.1.0 FO: 0x003918B0 | RVA: 0x003924B0 | VA: 0x007924B0 | code: changed
 // called by: SellConfirm::move, SellItemNum::move, SellMenuSelect::move
 //======================================================================
-unsigned __int16 *__cdecl dispSellItemList(SUB_SCREEN *a1, unsigned int a2, char a3)
+uint16_t *dispSellItemList(SUB_SCREEN *subScreen, uint32_t a2, char a3)
 {
-  Merchant *merchant_314; // eax
-  int m_list_top_4; // esi
-  int i; // ebx
-  int j; // ebx
-  ID_UNIT *v7; // eax
-  ID_UNIT *v8; // eax
-  unsigned __int16 *result; // eax
-  Merchant *v10; // edi
-  int v11; // ebx
-  ITEM_ID *v12; // edi
-  ID_UNIT *v13; // edi
-  ID_UNIT *v14; // eax
-  ID_UNIT *v15; // eax
-  ID_UNIT *v16; // eax
-  ITEM_ID v17; // ax
-  ID_UNIT *pParent_68; // ecx
-  int v19; // esi
-  ID_UNIT *v20; // eax
-  ITEM_ID *v21; // esi
-  ID_UNIT *v22; // eax
-  int v23; // edi
-  int v24; // eax
-  int BulletRatio; // eax
-  int k; // ebx
-  ID_UNIT *v27; // esi
-  ID_UNIT *v28; // eax
-  uint8_t v29; // al
-  bool v30; // cc
-  int v31; // esi
-  int v32; // edi
-  int m; // ebx
-  ID_UNIT *v34; // eax
-  ID_UNIT *v35; // eax
-  int power_2; // esi
-  int v37; // ecx
-  int v38; // eax
-  int v39; // eax
-  int n; // ebx
-  ID_UNIT *v41; // edi
-  ID_UNIT *v42; // eax
-  int v43; // edx
-  int v44; // esi
-  int v45; // edi
-  int v46; // ebx
-  ID_UNIT *v47; // eax
-  ID_UNIT *v48; // eax
-  ID_UNIT *v49; // eax
-  ID_UNIT *v50; // eax
-  ID_UNIT *v51; // [esp-8h] [ebp-9Ch]
-  ID_UNIT *v52; // [esp-4h] [ebp-98h]
-  ITEM_INFO info; // [esp+Ch] [ebp-88h] BYREF
-  ITEM_INFO v54; // [esp+14h] [ebp-80h] BYREF
-  uint8_t markNo[4]; // [esp+1Ch] [ebp-78h]
-  int v56; // [esp+20h] [ebp-74h]
-  int v57; // [esp+24h] [ebp-70h]
-  uint8_t col[4]; // [esp+28h] [ebp-6Ch]
-  int v59; // [esp+2Ch] [ebp-68h]
-  int v60; // [esp+30h] [ebp-64h]
-  SSCRN_SHOP *shop_310; // [esp+34h] [ebp-60h]
-  ID_UNIT *v62; // [esp+38h] [ebp-5Ch]
-  ID_UNIT *v63; // [esp+3Ch] [ebp-58h]
-  int v64; // [esp+40h] [ebp-54h]
-  ID_UNIT *v65; // [esp+44h] [ebp-50h]
-  Merchant *v66; // [esp+48h] [ebp-4Ch]
-  cItem *p_item; // [esp+4Ch] [ebp-48h]
-  ITEM_ID item_id[2]; // [esp+50h] [ebp-44h]
-  int type; // [esp+54h] [ebp-40h]
-  ITEM_ID id[3]; // [esp+58h] [ebp-3Ch]
-  char v71; // [esp+5Eh] [ebp-36h]
-  char v72; // [esp+5Fh] [ebp-35h]
-  Vec v73; // [esp+60h] [ebp-34h] BYREF
-  Vec ab; // [esp+6Ch] [ebp-28h] BYREF
-  int v75; // [esp+78h] [ebp-1Ch]
-  int v76; // [esp+7Ch] [ebp-18h]
-  int v77; // [esp+80h] [ebp-14h]
-  int v78; // [esp+84h] [ebp-10h]
-  int v79; // [esp+88h] [ebp-Ch]
-  int v80; // [esp+8Ch] [ebp-8h]
+  Merchant *merchant;
+  int list_top;
+  int i;
+  int j;
+  ID_UNIT *unit;
+  ID_UNIT *unit2;
+  uint16_t *result;
+  Merchant *merchant2;
+  int markNo2;
+  ITEM_ID *result2;
+  ID_UNIT *unit3;
+  ID_UNIT *unit4;
+  ID_UNIT *unit5;
+  ID_UNIT *unit6;
+  ITEM_ID id2;
+  ID_UNIT *pParent;
+  int v19;
+  ID_UNIT *unit7;
+  ITEM_ID *v21;
+  ID_UNIT *unit8;
+  int BulletRatio2;
+  int level2;
+  int BulletRatio;
+  int k;
+  ID_UNIT *unit9;
+  ID_UNIT *unit10;
+  uint8_t weaponId2MaxLevelRet;
+  bool flag;
+  int v31;
+  int v32;
+  int m;
+  ID_UNIT *unit11;
+  ID_UNIT *unit12;
+  int power;
+  int type2;
+  int v38;
+  int v39;
+  int n;
+  ID_UNIT *unit13;
+  ID_UNIT *unit14;
+  int weaponId2MaxLevelRet2;
+  int type3;
+  int v45;
+  int v46;
+  ID_UNIT *unit15;
+  ID_UNIT *unit16;
+  ID_UNIT *unit17;
+  ID_UNIT *unit18;
+  ID_UNIT *unit19;
+  ID_UNIT *unit20;
+  ITEM_INFO info;
+  ITEM_INFO v54;
+  uint8_t markNo[4];
+  int v56;
+  int v57;
+  uint8_t col[4];
+  int list_top2;
+  int numRet;
+  SSCRN_SHOP *shop;
+  ID_UNIT *unit21;
+  ID_UNIT *unit22;
+  int list_top3;
+  ID_UNIT *unit23;
+  Merchant *merchant3;
+  cItem *p_item;
+  ITEM_ID item_id[2];
+  int type;
+  ITEM_ID id[3];
+  char v71;
+  char v72;
+  Vec vec2;
+  Vec ab;
+  int v75;
+  int v76;
+  int v77;
+  int v78;
+  int v79;
+  int v80;
 
-  merchant_314 = a1->merchant_314;
-  m_list_top_4 = a1->shop_310->m_list_top_4;
-  shop_310 = a1->shop_310;
-  v66 = merchant_314;
-  v59 = m_list_top_4;
+  merchant = subScreen->merchant_314;
+  list_top = subScreen->shop_310->m_list_top_4;
+  shop = subScreen->shop_310;
+  merchant3 = merchant;
+  list_top2 = list_top;
   for ( i = 0; i < 5; ++i )
     dispPrice(0, (ID_CLASS)(i + 0x80), 0, 0, 0);
   for ( j = 0; j < 5; ++j )
   {
-    v7 = IDSystem::unitPtr(&IdSub, j + 0x80, IDC_SSCRN_CKPT_1);
-    v7->be_flag_0 &= ~8u;
+    unit = IDSystem::unitPtr(&IdSub, j + 0x80, IDC_SSCRN_CKPT_1);
+    unit->be_flag_0 &= ~8u;
   }
-  v52 = IDSystem::unitPtr(&IdSub, 0xFEu, IDC_SSCRN_CKPT_1);
-  v51 = IDSystem::unitPtr(&IdSub, 0xFDu, IDC_SSCRN_CKPT_1);
-  v8 = IDSystem::unitPtr(&IdSub, 0xF8u, IDC_SSCRN_CKPT_1);
-  dispScrollBar(m_list_top_4, a2, shop_310->_list_num_0, (int)v8, (int)v51, (int)v52);
-  result = (unsigned __int16 *)(m_list_top_4 + a2);
-  v64 = m_list_top_4;
-  v56 = m_list_top_4 + a2;
-  if ( m_list_top_4 < (int)(m_list_top_4 + a2) )
+  unit20 = IDSystem::unitPtr(&IdSub, 0xFEu, IDC_SSCRN_CKPT_1);
+  unit19 = IDSystem::unitPtr(&IdSub, 0xFDu, IDC_SSCRN_CKPT_1);
+  unit2 = IDSystem::unitPtr(&IdSub, 0xF8u, IDC_SSCRN_CKPT_1);
+  dispScrollBar(list_top, a2, shop->_list_num_0, (int)unit2, (int)unit19, (int)unit20);
+  result = (uint16_t *)(list_top + a2);
+  list_top3 = list_top;
+  v56 = list_top + a2;
+  if ( list_top < (int)(list_top + a2) )
   {
     while ( 1 )
     {
-      v10 = v66;
-      v11 = m_list_top_4 - v59;
-      v57 = m_list_top_4 - v59;
-      p_item = Merchant::exerciseItemPtr(v66, m_list_top_4);
-      result = (unsigned __int16 *)Merchant::exerciseItemNo(v10, m_list_top_4);
-      v12 = result;
-      *(_DWORD *)id = result;
+      merchant2 = merchant3;
+      markNo2 = list_top - list_top2;
+      v57 = list_top - list_top2;
+      p_item = Merchant::exerciseItemPtr(merchant3, list_top);
+      result = (uint16_t *)Merchant::exerciseItemNo(merchant2, list_top);
+      result2 = result;
+      *(uint32_t *)id = result;
       if ( !result )
         return result;
       itemInfo(*result, &info);
       if ( info.type_2 == 1 )
-        v60 = 1;
+        numRet = 1;
       else
-        v60 = cItemMgr::num_0(&ItemMgr, *v12);
+        numRet = cItemMgr::num_0(&ItemMgr, *result2);
       col[0] = p_item != 0 ? 0 : 6;
-      markNo[0] = v11 + 0x40;
-      v65 = IDSystem::unitPtr(&IdSub, v11 + 0x40, IDC_SSCRN_CKPT_1);
-      v13 = IDSystem::unitPtr(&IdSub, v11, IDC_SSCRN_CKPT_1);
-      if ( m_list_top_4 == shop_310->_list_no_8 )
+      markNo[0] = markNo2 + 0x40;
+      unit23 = IDSystem::unitPtr(&IdSub, markNo2 + 0x40, IDC_SSCRN_CKPT_1);
+      unit3 = IDSystem::unitPtr(&IdSub, markNo2, IDC_SSCRN_CKPT_1);
+      if ( list_top == shop->_list_no_8 )
       {
-        v14 = IDSystem::unitPtr(&IdSub, 0x3Fu, IDC_SSCRN_CKPT_1);
-        PSVECAdd(&v65->pParent_68->pos_A0, &v65->pos0_94, &v14->pos0_94);
+        unit4 = IDSystem::unitPtr(&IdSub, 0x3Fu, IDC_SSCRN_CKPT_1);
+        PSVECAdd(&unit23->pParent_68->pos_A0, &unit23->pos0_94, &unit4->pos0_94);
       }
-      v15 = IDSystem::unitPtr(&IdSub, 0x3Fu, IDC_SSCRN_CKPT_1);
+      unit5 = IDSystem::unitPtr(&IdSub, 0x3Fu, IDC_SSCRN_CKPT_1);
       if ( a3 )
-        v15->be_flag_0 |= 8u;
+        unit5->be_flag_0 |= 8u;
       else
-        v15->be_flag_0 &= ~8u;
+        unit5->be_flag_0 &= ~8u;
       if ( p_item )
       {
-        *(_DWORD *)item_id = p_item->id_0;
-        v16 = (ID_UNIT *)Merchant::buyupPrice_0(v66, p_item, 1);
+        *(uint32_t *)item_id = p_item->id_0;
+        unit6 = (ID_UNIT *)Merchant::buyupPrice_0(merchant3, p_item, 1);
       }
       else
       {
-        v17 = **(_WORD **)id;
-        *(_DWORD *)item_id = (unsigned __int16)**(_WORD **)id;
-        v16 = (ID_UNIT *)Merchant::buyupPrice(v66, v17, 1);
+        id2 = **(uint16_t **)id;
+        *(uint32_t *)item_id = (uint16_t)**(uint16_t **)id;
+        unit6 = (ID_UNIT *)Merchant::buyupPrice(merchant3, id2, 1);
       }
-      pParent_68 = v13->pParent_68;
-      v65 = v16;
-      PSVECAdd(&pParent_68->pos_A0, &v13->pos0_94, &ab);
-      MessageControl::setLayout(&cMesCtrl, (unsigned __int8)(v11 + 8), LAYOUT_SHOP_LIST);
+      pParent = unit3->pParent_68;
+      unit23 = unit6;
+      PSVECAdd(&pParent->pos_A0, &unit3->pos0_94, &ab);
+      MessageControl::setLayout(&cMesCtrl, (uint8_t)(markNo2 + 8), LAYOUT_SHOP_LIST);
       MessageControl::MesSet(
         &cMesCtrl,
         item_id[0],
         (int)(0.800000011920929 * (ab.x + 320.0)),
         (int)((240.0 - ab.y) * 0.800000011920929),
         0x200A8u,
-        (unsigned __int8)(v11 + 8),
+        (uint8_t)(markNo2 + 8),
         col[0],
         5);
-      v19 = (unsigned __int8)(v11 + 8) << 8;
+      v19 = (uint8_t)(markNo2 + 8) << 8;
       *(uint16_t *)((char *)&cMesCtrl.m_Msg_8[0].m_ot_type_20 + v19) = 0x13;
       *(uint16_t *)((char *)&cMesCtrl.m_Msg_8[0].m_ot_no_22 + v19) = 6;
-      v20 = IDSystem::unitPtr(&IdSub, v11 + 0x80, IDC_SSCRN_CKPT_1);
-      v20->be_flag_0 &= ~8u;
-      if ( v64 == shop_310->_list_no_8 )
+      unit7 = IDSystem::unitPtr(&IdSub, markNo2 + 0x80, IDC_SSCRN_CKPT_1);
+      unit7->be_flag_0 &= ~8u;
+      if ( list_top3 == shop->_list_no_8 )
         break;
 LABEL_114:
-      v50 = IDSystem::unitPtr(&IdSub, markNo[0], IDC_SSCRN_CKPT_1);
-      PSVECAdd(&v50->pParent_68->pos_A0, &v50->pos0_94, &v73);
-      result = (unsigned __int16 *)dispPrice(
-                                     (unsigned __int16)v60,
-                                     (ID_CLASS)(v11 + 0x80),
-                                     (int)v65,
-                                     &v73,
+      unit18 = IDSystem::unitPtr(&IdSub, markNo[0], IDC_SSCRN_CKPT_1);
+      PSVECAdd(&unit18->pParent_68->pos_A0, &unit18->pos0_94, &vec2);
+      result = (uint16_t *)dispPrice(
+                                     (uint16_t)numRet,
+                                     (ID_CLASS)(markNo2 + 0x80),
+                                     (int)unit23,
+                                     &vec2,
                                      HIDWORD(qword_81D2E4) | qword_81D2E4);
-      m_list_top_4 = v64 + 1;
-      v64 = m_list_top_4;
-      if ( m_list_top_4 >= v56 )
+      list_top = list_top3 + 1;
+      list_top3 = list_top;
+      if ( list_top >= v56 )
         return result;
     }
     v21 = *(ITEM_ID **)id;
-    itemInfo(**(_WORD **)id, &v54);
+    itemInfo(**(uint16_t **)id, &v54);
     if ( v54.type_2 != 1 || *v21 == 0x41 )
     {
       weaponLevelDisp(*v21, 0, 1);
@@ -2242,57 +2243,57 @@ LABEL_114:
     }
     if ( p_item )
     {
-      *(_DWORD *)id = p_item->id_0;
-      v22 = IDSystem::unitPtr(&IdSub, 5u, IDC_SSCRN_CKPT_0);
-      v22->be_flag_0 |= 8u;
+      *(uint32_t *)id = p_item->id_0;
+      unit8 = IDSystem::unitPtr(&IdSub, 5u, IDC_SSCRN_CKPT_0);
+      unit8->be_flag_0 |= 8u;
       type = 0;
-      *(_DWORD *)item_id = 0;
+      *(uint32_t *)item_id = 0;
       while ( 1 )
       {
-        v23 = 0;
+        BulletRatio2 = 0;
         v71 = 0;
         v72 = 0;
-        switch ( *(_DWORD *)item_id )
+        switch ( *(uint32_t *)item_id )
         {
           case 0:
-            v24 = (char)((p_item->weapon_6[0] & 0xF) + 1);
-            type = (char)v24;
+            level2 = (char)((p_item->weapon_6[0] & 0xF) + 1);
+            type = (char)level2;
             goto LABEL_28;
           case 1:
-            v24 = (char)(((LOBYTE(p_item->weapon_6[0]) >> 4) & 0xF) + 1);
-            type = (char)v24;
+            level2 = (char)(((LOBYTE(p_item->weapon_6[0]) >> 4) & 0xF) + 1);
+            type = (char)level2;
             goto LABEL_28;
           case 2:
-            v24 = (char)((HIBYTE(p_item->weapon_6[0]) & 0xF) + 1);
-            type = (char)v24;
+            level2 = (char)((HIBYTE(p_item->weapon_6[0]) & 0xF) + 1);
+            type = (char)level2;
             goto LABEL_28;
           case 3:
-            v24 = (char)(((p_item->weapon_6[0] >> 0xC) & 0xF) + 1);
-            type = (char)v24;
+            level2 = (char)(((p_item->weapon_6[0] >> 0xC) & 0xF) + 1);
+            type = (char)level2;
 LABEL_28:
-            switch ( *(_DWORD *)item_id )
+            switch ( *(uint32_t *)item_id )
             {
               case 0:
-                BulletRatio = (int)(getPowerRatio(id[0], v24) * 10.0 + 0.5);
+                BulletRatio = (int)(getPowerRatio(id[0], level2) * 10.0 + 0.5);
                 v72 = 0x61;
                 v71 = 0x65;
                 goto LABEL_33;
               case 1:
-                BulletRatio = (int)(getSpeedRatio(id[0], v24) * 100.0 + 0.5);
+                BulletRatio = (int)(getSpeedRatio(id[0], level2) * 100.0 + 0.5);
                 v72 = 0x71;
                 v71 = 0x75;
                 goto LABEL_33;
               case 2:
-                BulletRatio = (int)(getReloadRatio(id[0], v24) * 100.0 + 0.5);
+                BulletRatio = (int)(getReloadRatio(id[0], level2) * 100.0 + 0.5);
                 v72 = 0x81;
                 v71 = 0x85;
                 goto LABEL_33;
               case 3:
-                BulletRatio = (int)getBulletRatio(id[0], v24);
+                BulletRatio = (int)getBulletRatio(id[0], level2);
                 v72 = 0x91;
                 v71 = 0x95;
 LABEL_33:
-                v23 = BulletRatio;
+                BulletRatio2 = BulletRatio;
                 break;
               default:
                 goto LABEL_34;
@@ -2304,28 +2305,28 @@ LABEL_33:
 LABEL_34:
         for ( k = 0; k < 6; ++k )
         {
-          v27 = IDSystem::unitPtr(&IdSub, v71 + k, IDC_SSCRN_CKPT_0);
+          unit9 = IDSystem::unitPtr(&IdSub, v71 + k, IDC_SSCRN_CKPT_0);
           if ( k >= WeaponId2MaxLevel(id[0], *(int *)item_id) )
-            v27->be_flag_0 &= ~8u;
+            unit9->be_flag_0 &= ~8u;
           else
-            v27->be_flag_0 |= 8u;
-          v62 = IDSystem::unitPtr(&IdSub, 1u, IDC_SSCRN_CKPT_0);
-          v63 = IDSystem::unitPtr(&IdSub, 2u, IDC_SSCRN_CKPT_0);
-          v28 = IDSystem::unitPtr(&IdSub, 3u, IDC_SSCRN_CKPT_0);
+            unit9->be_flag_0 |= 8u;
+          unit21 = IDSystem::unitPtr(&IdSub, 1u, IDC_SSCRN_CKPT_0);
+          unit22 = IDSystem::unitPtr(&IdSub, 2u, IDC_SSCRN_CKPT_0);
+          unit10 = IDSystem::unitPtr(&IdSub, 3u, IDC_SSCRN_CKPT_0);
           if ( k < type )
           {
-            v29 = WeaponId2MaxLevel(id[0], *(int *)item_id);
-            v30 = type <= v29;
-            v28 = v62;
-            if ( v30 )
-              v28 = v63;
+            weaponId2MaxLevelRet = WeaponId2MaxLevel(id[0], *(int *)item_id);
+            flag = type <= weaponId2MaxLevelRet;
+            unit10 = unit21;
+            if ( flag )
+              unit10 = unit22;
           }
-          v27->col0_R_EC = v28->col0_R_EC;
-          v27->col0_G_ED = v28->col0_G_ED;
-          v27->col0_B_EE = v28->col0_B_EE;
-          v27->col0_A_EF = v28->col0_A_EF;
+          unit9->col0_R_EC = unit10->col0_R_EC;
+          unit9->col0_G_ED = unit10->col0_G_ED;
+          unit9->col0_B_EE = unit10->col0_B_EE;
+          unit9->col0_A_EF = unit10->col0_A_EF;
         }
-        if ( v23 == 0x8000 )
+        if ( BulletRatio2 == 0x8000 )
         {
           v75 = 0xD;
           v76 = 0xD;
@@ -2333,71 +2334,71 @@ LABEL_34:
         }
         else
         {
-          v75 = v23 % 0xA;
-          v76 = v23 / 0xA % 0xA;
-          v77 = v23 / 0xA / 0xA % 0xA;
+          v75 = BulletRatio2 % 0xA;
+          v76 = BulletRatio2 / 0xA % 0xA;
+          v77 = BulletRatio2 / 0xA / 0xA % 0xA;
         }
-        v31 = *(_DWORD *)item_id;
+        v31 = *(uint32_t *)item_id;
         v32 = 0;
         for ( m = 2; m >= 0; --m )
         {
-          v34 = IDSystem::unitPtr(&IdSub, v72 + m, IDC_SSCRN_CKPT_0);
-          v34->tex_flag_8B |= 2u;
-          v34->texNo_7A = *((_BYTE *)&v75 + 4 * m);
+          unit11 = IDSystem::unitPtr(&IdSub, v72 + m, IDC_SSCRN_CKPT_0);
+          unit11->tex_flag_8B |= 2u;
+          unit11->texNo_7A = *((uint8_t *)&v75 + 4 * m);
           if ( v31 == 3 )
           {
             if ( !v32 && !*(&v75 + m) )
             {
-              v34->be_flag_0 &= ~8u;
+              unit11->be_flag_0 &= ~8u;
               continue;
             }
             v32 = 1;
 LABEL_51:
-            v34->be_flag_0 |= 8u;
+            unit11->be_flag_0 |= 8u;
             continue;
           }
           if ( v31 || m != 2 || v77 )
             goto LABEL_51;
-          v34->be_flag_0 &= ~8u;
+          unit11->be_flag_0 &= ~8u;
         }
-        *(_DWORD *)item_id = v31 + 1;
+        *(uint32_t *)item_id = v31 + 1;
         if ( v31 + 1 >= 4 )
           goto LABEL_113;
       }
     }
-    *(_DWORD *)item_id = *v21;
-    v35 = IDSystem::unitPtr(&IdSub, 5u, IDC_SSCRN_CKPT_0);
-    v35->be_flag_0 |= 8u;
+    *(uint32_t *)item_id = *v21;
+    unit12 = IDSystem::unitPtr(&IdSub, 5u, IDC_SSCRN_CKPT_0);
+    unit12->be_flag_0 |= 8u;
     type = 0;
 LABEL_60:
     v72 = 0;
     v71 = 0;
-    *(_DWORD *)id = 0;
-    power_2 = 1;
+    *(uint32_t *)id = 0;
+    power = 1;
     switch ( item_id[0] )
     {
       case '4':
         goto LABEL_117;
       case '@':
-        v37 = type;
+        type2 = type;
         if ( !type )
-          power_2 = ((pG->Flags_SCENARIO_1_52D0[0] & SCF_ST1_SUB_PERFECT) != 0) + 1;
+          power = ((pG->Flags_SCENARIO_1_52D0[0] & SCF_ST1_SUB_PERFECT) != 0) + 1;
         break;
       case 'S':
 LABEL_117:
-        v37 = type;
+        type2 = type;
         switch ( type )
         {
           case 0:
           case 3:
-            power_2 = 7;
+            power = 7;
             break;
           default:
             goto LABEL_68;
         }
         break;
       default:
-        v37 = type;
+        type2 = type;
         break;
     }
 LABEL_68:
@@ -2424,19 +2425,19 @@ LABEL_68:
           v38 = 0;
           break;
       }
-      switch ( v37 )
+      switch ( type2 )
       {
         case 0:
-          power_2 = ada_weapon_level[v38].power_2;
+          power = ada_weapon_level[v38].power_2;
           goto LABEL_81;
         case 1:
-          power_2 = ada_weapon_level[v38].speed_3;
+          power = ada_weapon_level[v38].speed_3;
           goto LABEL_81;
         case 2:
-          power_2 = ada_weapon_level[v38].reload_4;
+          power = ada_weapon_level[v38].reload_4;
           goto LABEL_81;
         case 3:
-          power_2 = ada_weapon_level[v38].bullet_5;
+          power = ada_weapon_level[v38].bullet_5;
           goto LABEL_81;
         default:
           break;
@@ -2445,29 +2446,29 @@ LABEL_68:
     else
     {
 LABEL_81:
-      switch ( v37 )
+      switch ( type2 )
       {
         case 0:
-          v39 = (int)(getPowerRatio(item_id[0], power_2) * 10.0 + 0.5);
+          v39 = (int)(getPowerRatio(item_id[0], power) * 10.0 + 0.5);
           v71 = 0x61;
           v72 = 0x65;
           goto LABEL_86;
         case 1:
-          v39 = (int)(getSpeedRatio(item_id[0], power_2) * 100.0 + 0.5);
+          v39 = (int)(getSpeedRatio(item_id[0], power) * 100.0 + 0.5);
           v71 = 0x71;
           v72 = 0x75;
           goto LABEL_86;
         case 2:
-          v39 = (int)(getReloadRatio(item_id[0], power_2) * 100.0 + 0.5);
+          v39 = (int)(getReloadRatio(item_id[0], power) * 100.0 + 0.5);
           v71 = 0x81;
           v72 = 0x85;
           goto LABEL_86;
         case 3:
-          v39 = (int)getBulletRatio(item_id[0], power_2);
+          v39 = (int)getBulletRatio(item_id[0], power);
           v71 = 0x91;
           v72 = 0x95;
 LABEL_86:
-          *(_DWORD *)id = v39;
+          *(uint32_t *)id = v39;
           break;
         default:
           break;
@@ -2475,27 +2476,27 @@ LABEL_86:
     }
     for ( n = 0; n < 6; ++n )
     {
-      v41 = IDSystem::unitPtr(&IdSub, v72 + n, IDC_SSCRN_CKPT_0);
+      unit13 = IDSystem::unitPtr(&IdSub, v72 + n, IDC_SSCRN_CKPT_0);
       if ( n >= WeaponId2MaxLevel(item_id[0], type) )
-        v41->be_flag_0 &= ~8u;
+        unit13->be_flag_0 &= ~8u;
       else
-        v41->be_flag_0 |= 8u;
-      v63 = IDSystem::unitPtr(&IdSub, 1u, IDC_SSCRN_CKPT_0);
-      v62 = IDSystem::unitPtr(&IdSub, 2u, IDC_SSCRN_CKPT_0);
-      v42 = IDSystem::unitPtr(&IdSub, 3u, IDC_SSCRN_CKPT_0);
-      if ( n < power_2 )
+        unit13->be_flag_0 |= 8u;
+      unit22 = IDSystem::unitPtr(&IdSub, 1u, IDC_SSCRN_CKPT_0);
+      unit21 = IDSystem::unitPtr(&IdSub, 2u, IDC_SSCRN_CKPT_0);
+      unit14 = IDSystem::unitPtr(&IdSub, 3u, IDC_SSCRN_CKPT_0);
+      if ( n < power )
       {
-        v43 = WeaponId2MaxLevel(item_id[0], type);
-        v42 = v63;
-        if ( power_2 <= v43 )
-          v42 = v62;
+        weaponId2MaxLevelRet2 = WeaponId2MaxLevel(item_id[0], type);
+        unit14 = unit22;
+        if ( power <= weaponId2MaxLevelRet2 )
+          unit14 = unit21;
       }
-      v41->col0_R_EC = v42->col0_R_EC;
-      v41->col0_G_ED = v42->col0_G_ED;
-      v41->col0_B_EE = v42->col0_B_EE;
-      v41->col0_A_EF = v42->col0_A_EF;
+      unit13->col0_R_EC = unit14->col0_R_EC;
+      unit13->col0_G_ED = unit14->col0_G_ED;
+      unit13->col0_B_EE = unit14->col0_B_EE;
+      unit13->col0_A_EF = unit14->col0_A_EF;
     }
-    if ( *(_DWORD *)id == 0x8000 )
+    if ( *(uint32_t *)id == 0x8000 )
     {
       v78 = 0xD;
       v79 = 0xD;
@@ -2503,55 +2504,54 @@ LABEL_86:
     }
     else
     {
-      v78 = *(_DWORD *)id % 0xA;
-      v79 = *(_DWORD *)id / 0xA % 0xA;
-      v80 = *(_DWORD *)id / 0xA / 0xA % 0xA;
+      v78 = *(uint32_t *)id % 0xA;
+      v79 = *(uint32_t *)id / 0xA % 0xA;
+      v80 = *(uint32_t *)id / 0xA / 0xA % 0xA;
     }
-    v44 = type;
+    type3 = type;
     v45 = 0;
     v46 = 2;
     while ( 1 )
     {
-      v47 = IDSystem::unitPtr(&IdSub, v71 + v46, IDC_SSCRN_CKPT_0);
-      v47->tex_flag_8B |= 2u;
-      v47->texNo_7A = *((_BYTE *)&v78 + 4 * v46);
-      if ( v44 != 3 )
+      unit15 = IDSystem::unitPtr(&IdSub, v71 + v46, IDC_SSCRN_CKPT_0);
+      unit15->tex_flag_8B |= 2u;
+      unit15->texNo_7A = *((uint8_t *)&v78 + 4 * v46);
+      if ( type3 != 3 )
         break;
       if ( v45 || *(&v78 + v46) )
       {
         v45 = 1;
 LABEL_104:
-        v47->be_flag_0 |= 8u;
+        unit15->be_flag_0 |= 8u;
         goto LABEL_105;
       }
-      v47->be_flag_0 &= ~8u;
+      unit15->be_flag_0 &= ~8u;
 LABEL_105:
       if ( --v46 < 0 )
       {
-        type = v44 + 1;
-        if ( v44 + 1 >= 4 )
+        type = type3 + 1;
+        if ( type3 + 1 >= 4 )
         {
 LABEL_113:
-          v48 = IDSystem::unitPtr(&IdSub, 6u, IDC_SSCRN_CKPT_0);
-          v48->be_flag_0 &= ~8u;
-          v49 = IDSystem::unitPtr(&IdSub, 0xF2u, IDC_SSCRN_CKPT_0);
-          v49->be_flag_0 &= ~8u;
-          v11 = v57;
+          unit16 = IDSystem::unitPtr(&IdSub, 6u, IDC_SSCRN_CKPT_0);
+          unit16->be_flag_0 &= ~8u;
+          unit17 = IDSystem::unitPtr(&IdSub, 0xF2u, IDC_SSCRN_CKPT_0);
+          unit17->be_flag_0 &= ~8u;
+          markNo2 = v57;
           goto LABEL_114;
         }
         goto LABEL_60;
       }
     }
-    if ( !v44 && v46 == 2 && !v80 )
+    if ( !type3 && v46 == 2 && !v80 )
     {
-      v47->be_flag_0 &= ~8u;
+      unit15->be_flag_0 &= ~8u;
       goto LABEL_105;
     }
     goto LABEL_104;
   }
   return result;
 }
-// 81D2E4: using guessed type __int64 qword_81D2E4;
 
 //======================================================================
 // dispBuyItemList
@@ -2559,213 +2559,213 @@ LABEL_113:
 // 1.1.0 FO: 0x003925A0 | RVA: 0x003931A0 | VA: 0x007931A0 | code: changed
 // called by: BuyConfirm::move, BuyItemNum::move, BuyMenuSelect::move, case_change_anima_check
 //======================================================================
-PRICE_INFO *__cdecl dispBuyItemList(SUB_SCREEN *a1, unsigned int a2, char a3)
+PRICE_INFO *dispBuyItemList(SUB_SCREEN *subScreen, uint32_t a2, char a3)
 {
-  SSCRN_SHOP *shop_310; // ecx
-  PRICE_INFO *m_list_top_4; // esi
-  Merchant *merchant_314; // eax
-  int i; // ebx
-  int j; // ebx
-  ID_UNIT *v8; // eax
-  ID_UNIT *v9; // eax
-  PRICE_INFO *result; // eax
-  uint8_t v11; // bl
-  PRICE_INFO *v12; // edi
-  int v13; // esi
-  ID_UNIT *v14; // esi
-  ID_UNIT *v15; // eax
-  ID_UNIT *v16; // eax
-  ITEM_ID item_id_0; // ax
-  int v18; // eax
-  ITEM_ID v19; // dx
-  int v20; // esi
-  SUB_SCREEN *v21; // ecx
-  ID_UNIT *v22; // eax
-  ID_UNIT *v23; // eax
-  ITEM_ID *p_item_id_0; // esi
-  ID_UNIT *v25; // eax
-  int power_2; // esi
-  int v27; // ecx
-  int v28; // eax
-  int BulletRatio; // eax
-  int k; // ebx
-  ID_UNIT *v31; // edi
-  ID_UNIT *v32; // eax
-  int v33; // ecx
-  int v34; // esi
-  int v35; // edi
-  int m; // ebx
-  ID_UNIT *v37; // eax
-  ID_UNIT *v38; // esi
-  ID_UNIT *v39; // eax
-  signed int v40; // esi
-  int n; // ebx
-  ID_UNIT *v42; // eax
-  int v43; // esi
-  int v44; // ebx
-  ID_UNIT *v45; // eax
-  uint8_t v46; // cl
-  ID_UNIT *v47; // esi
-  ID_UNIT *v48; // eax
-  ID_UNIT *v49; // edi
-  ID_UNIT *v50; // esi
-  int ii; // ebx
-  ID_UNIT *v52; // eax
-  int v53; // esi
-  int v54; // ebx
-  ID_UNIT *v55; // eax
-  uint8_t v56; // cl
-  ID_UNIT *v57; // eax
-  int v58; // eax
-  ID_UNIT *v59; // [esp-8h] [ebp-A4h]
-  ID_UNIT *v60; // [esp-4h] [ebp-A0h]
-  ITEM_INFO info; // [esp+Ch] [ebp-90h] BYREF
-  int v62; // [esp+14h] [ebp-88h]
-  uint8_t markNo[4]; // [esp+18h] [ebp-84h]
-  char *v64; // [esp+1Ch] [ebp-80h]
-  ID_UNIT *v65; // [esp+20h] [ebp-7Ch]
-  int v66; // [esp+24h] [ebp-78h]
-  ID_UNIT *v67; // [esp+28h] [ebp-74h]
-  PRICE_INFO *v68; // [esp+2Ch] [ebp-70h]
-  uint8_t col[4]; // [esp+30h] [ebp-6Ch]
-  PRICE_INFO *v70; // [esp+34h] [ebp-68h]
-  Merchant *v71; // [esp+38h] [ebp-64h]
-  unsigned int *v72; // [esp+3Ch] [ebp-60h]
-  ID_UNIT *v73; // [esp+40h] [ebp-5Ch]
-  SUB_SCREEN *v74; // [esp+44h] [ebp-58h]
-  PRICE_INFO *v75; // [esp+48h] [ebp-54h]
-  ITEM_ID id[2]; // [esp+4Ch] [ebp-50h]
-  int v77; // [esp+50h] [ebp-4Ch]
-  int type; // [esp+54h] [ebp-48h]
-  char v79; // [esp+5Ah] [ebp-42h]
-  char v80; // [esp+5Bh] [ebp-41h]
-  Vec v81; // [esp+5Ch] [ebp-40h] BYREF
-  Vec ab; // [esp+68h] [ebp-34h] BYREF
-  _DWORD v83[3]; // [esp+74h] [ebp-28h]
-  _DWORD v84[3]; // [esp+80h] [ebp-1Ch]
-  int v85; // [esp+8Ch] [ebp-10h]
-  int v86; // [esp+90h] [ebp-Ch]
-  int v87; // [esp+94h] [ebp-8h]
+  SSCRN_SHOP *shop;
+  PRICE_INFO *list_top;
+  Merchant *merchant;
+  int i;
+  int j;
+  ID_UNIT *unit;
+  ID_UNIT *unit2;
+  PRICE_INFO *result;
+  uint8_t markNo2;
+  PRICE_INFO *priceInfo;
+  int stockNumRet;
+  ID_UNIT *unit3;
+  ID_UNIT *unit4;
+  ID_UNIT *unit5;
+  ITEM_ID item_id;
+  int sellPriceRet;
+  ITEM_ID item_id2;
+  int v20;
+  SUB_SCREEN *subScreen2;
+  ID_UNIT *unit6;
+  ID_UNIT *unit7;
+  ITEM_ID *p_item_id;
+  ID_UNIT *unit8;
+  int power;
+  int type2;
+  int v28;
+  int BulletRatio;
+  int k;
+  ID_UNIT *unit9;
+  ID_UNIT *unit10;
+  int weaponId2MaxLevelRet;
+  int type3;
+  int v35;
+  int m;
+  ID_UNIT *unit11;
+  ID_UNIT *unit12;
+  ID_UNIT *unit13;
+  int v40;
+  int n;
+  ID_UNIT *unit14;
+  int v43;
+  int v44;
+  ID_UNIT *unit15;
+  uint8_t v46;
+  ID_UNIT *unit16;
+  ID_UNIT *unit17;
+  ID_UNIT *unit18;
+  ID_UNIT *unit19;
+  int ii;
+  ID_UNIT *unit20;
+  int v53;
+  int v54;
+  ID_UNIT *unit21;
+  uint8_t v56;
+  ID_UNIT *unit22;
+  int v58;
+  ID_UNIT *unit23;
+  ID_UNIT *unit24;
+  ITEM_INFO info;
+  int v62;
+  uint8_t markNo[4];
+  char *v64;
+  ID_UNIT *unit25;
+  int v66;
+  ID_UNIT *unit26;
+  PRICE_INFO *priceInfo2;
+  uint8_t col[4];
+  PRICE_INFO *priceInfo3;
+  Merchant *merchant2;
+  uint32_t *shop2;
+  ID_UNIT *unit27;
+  SUB_SCREEN *subScreen3;
+  PRICE_INFO *priceInfo4;
+  ITEM_ID id[2];
+  int BulletRatio2;
+  int type;
+  char v79;
+  char v80;
+  Vec vec2;
+  Vec ab;
+  uint32_t v83[3];
+  uint32_t v84[3];
+  int v85;
+  int v86;
+  int v87;
 
-  shop_310 = a1->shop_310;
-  m_list_top_4 = (PRICE_INFO *)shop_310->m_list_top_4;
-  v74 = a1;
-  merchant_314 = a1->merchant_314;
-  v72 = (unsigned int *)shop_310;
-  v71 = merchant_314;
-  v68 = m_list_top_4;
+  shop = subScreen->shop_310;
+  list_top = (PRICE_INFO *)shop->m_list_top_4;
+  subScreen3 = subScreen;
+  merchant = subScreen->merchant_314;
+  shop2 = (uint32_t *)shop;
+  merchant2 = merchant;
+  priceInfo2 = list_top;
   for ( i = 0; i < 5; ++i )
     dispPrice(0, (ID_CLASS)(i + 0x80), 0, 0, 0);
   for ( j = 0; j < 5; ++j )
   {
-    v8 = IDSystem::unitPtr(&IdSub, j + 0x80, IDC_SSCRN_CKPT_1);
-    v8->be_flag_0 &= ~8u;
+    unit = IDSystem::unitPtr(&IdSub, j + 0x80, IDC_SSCRN_CKPT_1);
+    unit->be_flag_0 &= ~8u;
   }
-  v60 = IDSystem::unitPtr(&IdSub, 0xFEu, IDC_SSCRN_CKPT_1);
-  v59 = IDSystem::unitPtr(&IdSub, 0xFDu, IDC_SSCRN_CKPT_1);
-  v9 = IDSystem::unitPtr(&IdSub, 0xF8u, IDC_SSCRN_CKPT_1);
-  dispScrollBar((unsigned int)m_list_top_4, a2, *v72, (int)v9, (int)v59, (int)v60);
-  result = (PRICE_INFO *)((char *)m_list_top_4 + a2);
-  v75 = m_list_top_4;
-  v66 = (int)m_list_top_4 + a2;
-  if ( (int)m_list_top_4 < (int)((char *)m_list_top_4 + a2) )
+  unit24 = IDSystem::unitPtr(&IdSub, 0xFEu, IDC_SSCRN_CKPT_1);
+  unit23 = IDSystem::unitPtr(&IdSub, 0xFDu, IDC_SSCRN_CKPT_1);
+  unit2 = IDSystem::unitPtr(&IdSub, 0xF8u, IDC_SSCRN_CKPT_1);
+  dispScrollBar((uint32_t)list_top, a2, *shop2, (int)unit2, (int)unit23, (int)unit24);
+  result = (PRICE_INFO *)((char *)list_top + a2);
+  priceInfo4 = list_top;
+  v66 = (int)list_top + a2;
+  if ( (int)list_top < (int)((char *)list_top + a2) )
   {
-    result = m_list_top_4;
+    result = list_top;
     while ( 1 )
     {
-      v11 = (_BYTE)result - (_BYTE)m_list_top_4;
-      v64 = (char *)((char *)result - (char *)m_list_top_4);
-      result = Merchant::sellingItemNo(v71, (int)result);
-      v12 = result;
-      v70 = result;
+      markNo2 = (uint8_t)result - (uint8_t)list_top;
+      v64 = (char *)((char *)result - (char *)list_top);
+      result = Merchant::sellingItemNo(merchant2, (int)result);
+      priceInfo = result;
+      priceInfo3 = result;
       if ( !result )
         return result;
-      v13 = Merchant::stockNum(v74->merchant_314, result->item_id_0);
-      col[0] = v13 >= Merchant::sellUnit(v74->merchant_314, v12->item_id_0) ? 0 : 6;
-      markNo[0] = v11 + 0x40;
-      v73 = IDSystem::unitPtr(&IdSub, v11 + 0x40, IDC_SSCRN_CKPT_1);
-      v14 = IDSystem::unitPtr(&IdSub, v11, IDC_SSCRN_CKPT_1);
-      if ( v75 == (PRICE_INFO *)v72[2] )
+      stockNumRet = Merchant::stockNum(subScreen3->merchant_314, result->item_id_0);
+      col[0] = stockNumRet >= Merchant::sellUnit(subScreen3->merchant_314, priceInfo->item_id_0) ? 0 : 6;
+      markNo[0] = markNo2 + 0x40;
+      unit27 = IDSystem::unitPtr(&IdSub, markNo2 + 0x40, IDC_SSCRN_CKPT_1);
+      unit3 = IDSystem::unitPtr(&IdSub, markNo2, IDC_SSCRN_CKPT_1);
+      if ( priceInfo4 == (PRICE_INFO *)shop2[2] )
       {
-        v15 = IDSystem::unitPtr(&IdSub, 0x3Fu, IDC_SSCRN_CKPT_1);
-        PSVECAdd(&v73->pParent_68->pos_A0, &v73->pos0_94, &v15->pos0_94);
+        unit4 = IDSystem::unitPtr(&IdSub, 0x3Fu, IDC_SSCRN_CKPT_1);
+        PSVECAdd(&unit27->pParent_68->pos_A0, &unit27->pos0_94, &unit4->pos0_94);
       }
-      v16 = IDSystem::unitPtr(&IdSub, 0x3Fu, IDC_SSCRN_CKPT_1);
+      unit5 = IDSystem::unitPtr(&IdSub, 0x3Fu, IDC_SSCRN_CKPT_1);
       if ( a3 )
-        v16->be_flag_0 |= 8u;
+        unit5->be_flag_0 |= 8u;
       else
-        v16->be_flag_0 &= ~8u;
-      item_id_0 = v12->item_id_0;
-      *(_DWORD *)id = v12->item_id_0;
-      v18 = Merchant::sellPrice(v71, item_id_0, 1);
-      v19 = v12->item_id_0;
-      v62 = v18;
-      v73 = (ID_UNIT *)Merchant::stockNum(v74->merchant_314, v19);
-      PSVECAdd(&v14->pParent_68->pos_A0, &v14->pos0_94, &ab);
-      MessageControl::setLayout(&cMesCtrl, (unsigned __int8)(v11 + 8), LAYOUT_SHOP_LIST);
+        unit5->be_flag_0 &= ~8u;
+      item_id = priceInfo->item_id_0;
+      *(uint32_t *)id = priceInfo->item_id_0;
+      sellPriceRet = Merchant::sellPrice(merchant2, item_id, 1);
+      item_id2 = priceInfo->item_id_0;
+      v62 = sellPriceRet;
+      unit27 = (ID_UNIT *)Merchant::stockNum(subScreen3->merchant_314, item_id2);
+      PSVECAdd(&unit3->pParent_68->pos_A0, &unit3->pos0_94, &ab);
+      MessageControl::setLayout(&cMesCtrl, (uint8_t)(markNo2 + 8), LAYOUT_SHOP_LIST);
       MessageControl::MesSet(
         &cMesCtrl,
         id[0],
         (int)(0.800000011920929 * (ab.x + 320.0)),
         (int)((240.0 - ab.y) * 0.800000011920929),
         0x200A8u,
-        (unsigned __int8)(v11 + 8),
+        (uint8_t)(markNo2 + 8),
         col[0],
         5);
-      v20 = (unsigned __int8)(v11 + 8) << 8;
+      v20 = (uint8_t)(markNo2 + 8) << 8;
       *(uint16_t *)((char *)&cMesCtrl.m_Msg_8[0].m_ot_type_20 + v20) = 0x13;
-      v21 = v74;
+      subScreen2 = subScreen3;
       *(uint16_t *)((char *)&cMesCtrl.m_Msg_8[0].m_ot_no_22 + v20) = 6;
-      if ( Merchant::stockNew(v21->merchant_314, v12->item_id_0) )
+      if ( Merchant::stockNew(subScreen2->merchant_314, priceInfo->item_id_0) )
       {
-        v22 = IDSystem::unitPtr(&IdSub, v11 + 0x80, IDC_SSCRN_CKPT_1);
-        v22->be_flag_0 |= 8u;
+        unit6 = IDSystem::unitPtr(&IdSub, markNo2 + 0x80, IDC_SSCRN_CKPT_1);
+        unit6->be_flag_0 |= 8u;
       }
-      if ( v12->item_id_0 == 0x40 )
+      if ( priceInfo->item_id_0 == 0x40 )
       {
-        v23 = IDSystem::unitPtr(&IdSub, v11 + 0x80, IDC_SSCRN_CKPT_1);
-        v23->be_flag_0 |= 8u;
+        unit7 = IDSystem::unitPtr(&IdSub, markNo2 + 0x80, IDC_SSCRN_CKPT_1);
+        unit7->be_flag_0 |= 8u;
       }
-      if ( v75 == (PRICE_INFO *)v72[2] )
+      if ( priceInfo4 == (PRICE_INFO *)shop2[2] )
       {
-        p_item_id_0 = &v70->item_id_0;
-        itemInfo(v70->item_id_0, &info);
-        if ( info.type_2 == 1 && *p_item_id_0 != 0x41 )
+        p_item_id = &priceInfo3->item_id_0;
+        itemInfo(priceInfo3->item_id_0, &info);
+        if ( info.type_2 == 1 && *p_item_id != 0x41 )
         {
-          *(_DWORD *)id = *p_item_id_0;
-          v25 = IDSystem::unitPtr(&IdSub, 5u, IDC_SSCRN_CKPT_0);
-          v25->be_flag_0 |= 8u;
+          *(uint32_t *)id = *p_item_id;
+          unit8 = IDSystem::unitPtr(&IdSub, 5u, IDC_SSCRN_CKPT_0);
+          unit8->be_flag_0 |= 8u;
           type = 0;
           while ( 1 )
           {
             v79 = 0;
             v80 = 0;
-            v77 = 0;
-            power_2 = 1;
+            BulletRatio2 = 0;
+            power = 1;
             switch ( id[0] )
             {
               case '4':
                 goto LABEL_107;
               case '@':
-                v27 = type;
+                type2 = type;
                 if ( !type )
-                  power_2 = ((pG->Flags_SCENARIO_1_52D0[0] & SCF_ST1_SUB_PERFECT) != 0) + 1;
+                  power = ((pG->Flags_SCENARIO_1_52D0[0] & SCF_ST1_SUB_PERFECT) != 0) + 1;
                 break;
               case 'S':
 LABEL_107:
-                v27 = type;
+                type2 = type;
                 switch ( type )
                 {
                   case 0:
                   case 3:
-                    power_2 = 7;
+                    power = 7;
                     break;
                   default:
                     goto LABEL_30;
                 }
                 break;
               default:
-                v27 = type;
+                type2 = type;
                 break;
             }
 LABEL_30:
@@ -2792,19 +2792,19 @@ LABEL_30:
                   v28 = 0;
                   break;
               }
-              switch ( v27 )
+              switch ( type2 )
               {
                 case 0:
-                  power_2 = ada_weapon_level[v28].power_2;
+                  power = ada_weapon_level[v28].power_2;
                   goto LABEL_43;
                 case 1:
-                  power_2 = ada_weapon_level[v28].speed_3;
+                  power = ada_weapon_level[v28].speed_3;
                   goto LABEL_43;
                 case 2:
-                  power_2 = ada_weapon_level[v28].reload_4;
+                  power = ada_weapon_level[v28].reload_4;
                   goto LABEL_43;
                 case 3:
-                  power_2 = ada_weapon_level[v28].bullet_5;
+                  power = ada_weapon_level[v28].bullet_5;
                   goto LABEL_43;
                 default:
                   break;
@@ -2813,29 +2813,29 @@ LABEL_30:
             else
             {
 LABEL_43:
-              switch ( v27 )
+              switch ( type2 )
               {
                 case 0:
-                  BulletRatio = (int)(getPowerRatio(id[0], power_2) * 10.0 + 0.5);
+                  BulletRatio = (int)(getPowerRatio(id[0], power) * 10.0 + 0.5);
                   v80 = 0x61;
                   v79 = 0x65;
                   goto LABEL_48;
                 case 1:
-                  BulletRatio = (int)(getSpeedRatio(id[0], power_2) * 100.0 + 0.5);
+                  BulletRatio = (int)(getSpeedRatio(id[0], power) * 100.0 + 0.5);
                   v80 = 0x71;
                   v79 = 0x75;
                   goto LABEL_48;
                 case 2:
-                  BulletRatio = (int)(getReloadRatio(id[0], power_2) * 100.0 + 0.5);
+                  BulletRatio = (int)(getReloadRatio(id[0], power) * 100.0 + 0.5);
                   v80 = 0x81;
                   v79 = 0x85;
                   goto LABEL_48;
                 case 3:
-                  BulletRatio = (int)getBulletRatio(id[0], power_2);
+                  BulletRatio = (int)getBulletRatio(id[0], power);
                   v80 = 0x91;
                   v79 = 0x95;
 LABEL_48:
-                  v77 = BulletRatio;
+                  BulletRatio2 = BulletRatio;
                   break;
                 default:
                   break;
@@ -2843,27 +2843,27 @@ LABEL_48:
             }
             for ( k = 0; k < 6; ++k )
             {
-              v31 = IDSystem::unitPtr(&IdSub, v79 + k, IDC_SSCRN_CKPT_0);
+              unit9 = IDSystem::unitPtr(&IdSub, v79 + k, IDC_SSCRN_CKPT_0);
               if ( k >= WeaponId2MaxLevel(id[0], type) )
-                v31->be_flag_0 &= ~8u;
+                unit9->be_flag_0 &= ~8u;
               else
-                v31->be_flag_0 |= 8u;
-              v67 = IDSystem::unitPtr(&IdSub, 1u, IDC_SSCRN_CKPT_0);
-              v65 = IDSystem::unitPtr(&IdSub, 2u, IDC_SSCRN_CKPT_0);
-              v32 = IDSystem::unitPtr(&IdSub, 3u, IDC_SSCRN_CKPT_0);
-              if ( k < power_2 )
+                unit9->be_flag_0 |= 8u;
+              unit26 = IDSystem::unitPtr(&IdSub, 1u, IDC_SSCRN_CKPT_0);
+              unit25 = IDSystem::unitPtr(&IdSub, 2u, IDC_SSCRN_CKPT_0);
+              unit10 = IDSystem::unitPtr(&IdSub, 3u, IDC_SSCRN_CKPT_0);
+              if ( k < power )
               {
-                v33 = WeaponId2MaxLevel(id[0], type);
-                v32 = v67;
-                if ( power_2 <= v33 )
-                  v32 = v65;
+                weaponId2MaxLevelRet = WeaponId2MaxLevel(id[0], type);
+                unit10 = unit26;
+                if ( power <= weaponId2MaxLevelRet )
+                  unit10 = unit25;
               }
-              v31->col0_R_EC = v32->col0_R_EC;
-              v31->col0_G_ED = v32->col0_G_ED;
-              v31->col0_B_EE = v32->col0_B_EE;
-              v31->col0_A_EF = v32->col0_A_EF;
+              unit9->col0_R_EC = unit10->col0_R_EC;
+              unit9->col0_G_ED = unit10->col0_G_ED;
+              unit9->col0_B_EE = unit10->col0_B_EE;
+              unit9->col0_A_EF = unit10->col0_A_EF;
             }
-            if ( v77 == 0x8000 )
+            if ( BulletRatio2 == 0x8000 )
             {
               v85 = 0xD;
               v86 = 0xD;
@@ -2871,53 +2871,53 @@ LABEL_48:
             }
             else
             {
-              v85 = v77 % 0xA;
-              v86 = v77 / 0xA % 0xA;
-              v87 = v77 / 0xA / 0xA % 0xA;
+              v85 = BulletRatio2 % 0xA;
+              v86 = BulletRatio2 / 0xA % 0xA;
+              v87 = BulletRatio2 / 0xA / 0xA % 0xA;
             }
-            v34 = type;
+            type3 = type;
             v35 = 0;
             for ( m = 2; m >= 0; --m )
             {
-              v37 = IDSystem::unitPtr(&IdSub, v80 + m, IDC_SSCRN_CKPT_0);
-              v37->tex_flag_8B |= 2u;
-              v37->texNo_7A = *((_BYTE *)&v85 + 4 * m);
-              if ( v34 == 3 )
+              unit11 = IDSystem::unitPtr(&IdSub, v80 + m, IDC_SSCRN_CKPT_0);
+              unit11->tex_flag_8B |= 2u;
+              unit11->texNo_7A = *((uint8_t *)&v85 + 4 * m);
+              if ( type3 == 3 )
               {
                 if ( !v35 && !*(&v85 + m) )
                 {
-                  v37->be_flag_0 &= ~8u;
+                  unit11->be_flag_0 &= ~8u;
                   continue;
                 }
                 v35 = 1;
 LABEL_66:
-                v37->be_flag_0 |= 8u;
+                unit11->be_flag_0 |= 8u;
                 continue;
               }
-              if ( v34 || m != 2 || v87 )
+              if ( type3 || m != 2 || v87 )
                 goto LABEL_66;
-              v37->be_flag_0 &= ~8u;
+              unit11->be_flag_0 &= ~8u;
             }
-            type = v34 + 1;
-            if ( v34 + 1 >= 4 )
+            type = type3 + 1;
+            if ( type3 + 1 >= 4 )
               goto LABEL_75;
           }
         }
-        weaponLevelDisp(*p_item_id_0, 0, 1);
+        weaponLevelDisp(*p_item_id, 0, 1);
 LABEL_75:
-        if ( pG->gameDifficulty_847C == DIFFICULTY_VERYEASY && v70->item_id_0 == 5 )
+        if ( pG->gameDifficulty_847C == DIFFICULTY_VERYEASY && priceInfo3->item_id_0 == 5 )
         {
-          v38 = IDSystem::unitPtr(&IdSub, 6u, IDC_SSCRN_CKPT_0);
-          v39 = IDSystem::unitPtr(&IdSub, 0xF2u, IDC_SSCRN_CKPT_0);
-          v38->be_flag_0 |= 8u;
-          v39->be_flag_0 &= ~8u;
+          unit12 = IDSystem::unitPtr(&IdSub, 6u, IDC_SSCRN_CKPT_0);
+          unit13 = IDSystem::unitPtr(&IdSub, 0xF2u, IDC_SSCRN_CKPT_0);
+          unit12->be_flag_0 |= 8u;
+          unit13->be_flag_0 &= ~8u;
           v40 = 0xFFFFFFFF;
           for ( n = 0; n < 3; ++n )
           {
             v83[n] = v40 % 0xA;
             v40 /= 0xA;
-            v42 = IDSystem::unitPtr(&IdSub, n - 0x5F, IDC_SSCRN_CKPT_0);
-            v42->be_flag_0 &= ~8u;
+            unit14 = IDSystem::unitPtr(&IdSub, n - 0x5F, IDC_SSCRN_CKPT_0);
+            unit14->be_flag_0 &= ~8u;
           }
           v83[0] = 0xD;
           v83[1] = 0xD;
@@ -2932,32 +2932,32 @@ LABEL_75:
                 goto LABEL_85;
               v43 = 1;
             }
-            v45 = IDSystem::unitPtr(&IdSub, v44 - 0x5F, IDC_SSCRN_CKPT_0);
+            unit15 = IDSystem::unitPtr(&IdSub, v44 - 0x5F, IDC_SSCRN_CKPT_0);
             v46 = v83[v44];
-            v45->be_flag_0 |= 8u;
-            v45->tex_flag_8B |= 2u;
-            v45->texNo_7A = v46;
+            unit15->be_flag_0 |= 8u;
+            unit15->tex_flag_8B |= 2u;
+            unit15->texNo_7A = v46;
 LABEL_85:
             if ( --v44 < 0 )
               goto LABEL_101;
           }
         }
-        v47 = IDSystem::unitPtr(&IdSub, 6u, IDC_SSCRN_CKPT_0);
-        v48 = IDSystem::unitPtr(&IdSub, 0xF2u, IDC_SSCRN_CKPT_0);
-        v49 = v73;
-        if ( v73 )
+        unit16 = IDSystem::unitPtr(&IdSub, 6u, IDC_SSCRN_CKPT_0);
+        unit17 = IDSystem::unitPtr(&IdSub, 0xF2u, IDC_SSCRN_CKPT_0);
+        unit18 = unit27;
+        if ( unit27 )
         {
-          v47->be_flag_0 |= 8u;
-          v48->be_flag_0 &= ~8u;
-          v50 = v49;
+          unit16->be_flag_0 |= 8u;
+          unit17->be_flag_0 &= ~8u;
+          unit19 = unit18;
           for ( ii = 0; ii < 3; ++ii )
           {
-            v84[ii] = (int)v50 % 0xA;
-            v50 = (ID_UNIT *)((int)v50 / 0xA);
-            v52 = IDSystem::unitPtr(&IdSub, ii - 0x5F, IDC_SSCRN_CKPT_0);
-            v52->be_flag_0 &= ~8u;
+            v84[ii] = (int)unit19 % 0xA;
+            unit19 = (ID_UNIT *)((int)unit19 / 0xA);
+            unit20 = IDSystem::unitPtr(&IdSub, ii - 0x5F, IDC_SSCRN_CKPT_0);
+            unit20->be_flag_0 &= ~8u;
           }
-          if ( v49 == (ID_UNIT *)0xFFFFFFFF )
+          if ( unit18 == (ID_UNIT *)0xFFFFFFFF )
           {
             v84[0] = 0xD;
             v84[1] = 0xD;
@@ -2973,38 +2973,36 @@ LABEL_85:
                 goto LABEL_98;
               v53 = 1;
             }
-            v55 = IDSystem::unitPtr(&IdSub, v54 - 0x5F, IDC_SSCRN_CKPT_0);
+            unit21 = IDSystem::unitPtr(&IdSub, v54 - 0x5F, IDC_SSCRN_CKPT_0);
             v56 = v84[v54];
-            v55->be_flag_0 |= 8u;
-            v55->tex_flag_8B |= 2u;
-            v55->texNo_7A = v56;
+            unit21->be_flag_0 |= 8u;
+            unit21->tex_flag_8B |= 2u;
+            unit21->texNo_7A = v56;
 LABEL_98:
             if ( --v54 < 0 )
               goto LABEL_101;
           }
         }
-        v47->be_flag_0 &= ~8u;
-        v48->be_flag_0 |= 8u;
+        unit16->be_flag_0 &= ~8u;
+        unit17->be_flag_0 |= 8u;
       }
 LABEL_101:
-      v57 = IDSystem::unitPtr(&IdSub, markNo[0], IDC_SSCRN_CKPT_1);
-      PSVECAdd(&v57->pParent_68->pos_A0, &v57->pos0_94, &v81);
-      if ( v73 )
+      unit22 = IDSystem::unitPtr(&IdSub, markNo[0], IDC_SSCRN_CKPT_1);
+      PSVECAdd(&unit22->pParent_68->pos_A0, &unit22->pos0_94, &vec2);
+      if ( unit27 )
         v58 = qword_81D2E4;
       else
         v58 = qword_81D2E4 | dword_81D2EC;
-      dispPrice(0, (ID_CLASS)(v64 + 0x80), v62, &v81, v58);
-      result = (PRICE_INFO *)((char *)&v75->item_id_0 + 1);
-      v75 = result;
+      dispPrice(0, (ID_CLASS)(v64 + 0x80), v62, &vec2, v58);
+      result = (PRICE_INFO *)((char *)&priceInfo4->item_id_0 + 1);
+      priceInfo4 = result;
       if ( (int)result >= v66 )
         return result;
-      m_list_top_4 = v68;
+      list_top = priceInfo2;
     }
   }
   return result;
 }
-// 81D2E4: using guessed type __int64 qword_81D2E4;
-// 81D2EC: using guessed type int dword_81D2EC;
 
 //======================================================================
 // dispLvUpItemList
@@ -3012,204 +3010,204 @@ LABEL_101:
 // 1.1.0 FO: 0x003930F0 | RVA: 0x00393CF0 | VA: 0x00793CF0 | code: changed
 // called by: LvUpMenuSelect::move
 //======================================================================
-LEVEL_INFO *__cdecl dispLvUpItemList(SUB_SCREEN *a1, unsigned int a2, char a3)
+LEVEL_INFO *dispLvUpItemList(SUB_SCREEN *subScreen, uint32_t a2, char a3)
 {
-  SSCRN_SHOP *shop_310; // ecx
-  signed int m_list_top_4; // esi
-  Merchant *merchant_314; // eax
-  int i; // ebx
-  ID_UNIT *v7; // eax
-  int j; // ebx
-  ID_UNIT *v9; // eax
-  ID_UNIT *v10; // eax
-  ID_UNIT *v11; // eax
-  LEVEL_INFO *result; // eax
-  int v13; // edi
-  uint8_t v14; // bl
-  cItem *v15; // esi
-  LEVEL_INFO *v16; // edi
-  ID_UNIT *v17; // esi
-  ID_UNIT *v18; // eax
-  ID_UNIT *v19; // eax
-  int v20; // esi
-  SUB_SCREEN *v21; // eax
-  ID_UNIT *v22; // eax
-  ITEM_ID id_0; // si
-  ID_UNIT *v24; // eax
-  int v25; // edx
-  int v26; // edi
-  int v27; // ecx
-  __int16 v28; // cx
-  int v29; // eax
-  int n; // ebx
-  ID_UNIT *v31; // esi
-  ID_UNIT *v32; // eax
-  uint8_t v33; // al
-  bool v34; // cc
-  int v35; // esi
-  int v36; // edi
-  int ii; // ebx
-  ID_UNIT *v38; // eax
-  ID_UNIT *v39; // eax
-  int power_2; // esi
-  int v41; // ecx
-  int v42; // eax
-  int BulletRatio; // eax
-  int k; // ebx
-  ID_UNIT *v45; // edi
-  ID_UNIT *v46; // eax
-  int v47; // edx
-  int v48; // esi
-  int v49; // edi
-  int m; // ebx
-  ID_UNIT *v51; // eax
-  ID_UNIT *v52; // [esp-8h] [ebp-7Ch]
-  ID_UNIT *v53; // [esp-4h] [ebp-78h]
-  ITEM_INFO info; // [esp+Ch] [ebp-68h] BYREF
-  int v55; // [esp+14h] [ebp-60h]
-  SUB_SCREEN *v56; // [esp+18h] [ebp-5Ch]
-  signed int v57; // [esp+1Ch] [ebp-58h]
-  uint8_t col[4]; // [esp+20h] [ebp-54h]
-  ID_UNIT *v59; // [esp+24h] [ebp-50h]
-  ID_UNIT *v60; // [esp+28h] [ebp-4Ch]
-  unsigned int *v61; // [esp+2Ch] [ebp-48h]
-  Merchant *v62; // [esp+30h] [ebp-44h]
-  cItem *v63; // [esp+34h] [ebp-40h]
-  int no; // [esp+38h] [ebp-3Ch]
-  ITEM_ID id[2]; // [esp+3Ch] [ebp-38h]
-  int type; // [esp+40h] [ebp-34h]
-  int v67; // [esp+44h] [ebp-30h]
-  char v68; // [esp+4Ah] [ebp-2Ah]
-  char v69; // [esp+4Bh] [ebp-29h]
-  Vec ab; // [esp+4Ch] [ebp-28h] BYREF
-  int v71; // [esp+58h] [ebp-1Ch]
-  int v72; // [esp+5Ch] [ebp-18h]
-  int v73; // [esp+60h] [ebp-14h]
-  int v74; // [esp+64h] [ebp-10h]
-  int v75; // [esp+68h] [ebp-Ch]
-  int v76; // [esp+6Ch] [ebp-8h]
+  SSCRN_SHOP *shop;
+  int list_top;
+  Merchant *merchant;
+  int i;
+  ID_UNIT *unit;
+  int j;
+  ID_UNIT *unit2;
+  ID_UNIT *unit3;
+  ID_UNIT *unit4;
+  LEVEL_INFO *result;
+  int no2;
+  uint8_t markNo;
+  cItem *item;
+  LEVEL_INFO *levelInfo;
+  ID_UNIT *unit5;
+  ID_UNIT *unit6;
+  ID_UNIT *unit7;
+  int v20;
+  SUB_SCREEN *subScreen2;
+  ID_UNIT *unit8;
+  ITEM_ID id2;
+  ID_UNIT *unit9;
+  int type2;
+  int v26;
+  int level2;
+  int16_t v28;
+  int v29;
+  int n;
+  ID_UNIT *unit10;
+  ID_UNIT *unit11;
+  uint8_t weaponId2MaxLevelRet;
+  bool flag;
+  int type3;
+  int v36;
+  int ii;
+  ID_UNIT *unit12;
+  ID_UNIT *unit13;
+  int power;
+  int v41;
+  int v42;
+  int BulletRatio;
+  int k;
+  ID_UNIT *unit14;
+  ID_UNIT *unit15;
+  int weaponId2MaxLevelRet2;
+  int v48;
+  int v49;
+  int m;
+  ID_UNIT *unit16;
+  ID_UNIT *unit17;
+  ID_UNIT *unit18;
+  ITEM_INFO info;
+  int v55;
+  SUB_SCREEN *subScreen3;
+  int list_top2;
+  uint8_t col[4];
+  ID_UNIT *unit19;
+  ID_UNIT *unit20;
+  uint32_t *shop2;
+  Merchant *merchant2;
+  cItem *item2;
+  int no;
+  ITEM_ID id[2];
+  int type;
+  int type4;
+  char v68;
+  char v69;
+  Vec ab;
+  int v71;
+  int v72;
+  int v73;
+  int v74;
+  int v75;
+  int v76;
 
-  shop_310 = a1->shop_310;
-  m_list_top_4 = shop_310->m_list_top_4;
-  v56 = a1;
-  merchant_314 = a1->merchant_314;
-  v61 = (unsigned int *)shop_310;
-  v62 = merchant_314;
-  v57 = m_list_top_4;
+  shop = subScreen->shop_310;
+  list_top = shop->m_list_top_4;
+  subScreen3 = subScreen;
+  merchant = subScreen->merchant_314;
+  shop2 = (uint32_t *)shop;
+  merchant2 = merchant;
+  list_top2 = list_top;
   for ( i = 0; i < 5; ++i )
     dispPrice(0, (ID_CLASS)(i + 0x80), 0, 0, 0);
-  v53 = IDSystem::unitPtr(&IdSub, 0xFEu, IDC_SSCRN_CKPT_1);
-  v52 = IDSystem::unitPtr(&IdSub, 0xFDu, IDC_SSCRN_CKPT_1);
-  v7 = IDSystem::unitPtr(&IdSub, 0xF8u, IDC_SSCRN_CKPT_1);
-  dispScrollBar(m_list_top_4, a2, *v61, (int)v7, (int)v52, (int)v53);
+  unit18 = IDSystem::unitPtr(&IdSub, 0xFEu, IDC_SSCRN_CKPT_1);
+  unit17 = IDSystem::unitPtr(&IdSub, 0xFDu, IDC_SSCRN_CKPT_1);
+  unit = IDSystem::unitPtr(&IdSub, 0xF8u, IDC_SSCRN_CKPT_1);
+  dispScrollBar(list_top, a2, *shop2, (int)unit, (int)unit17, (int)unit18);
   for ( j = 0; j < 5; ++j )
   {
-    v9 = IDSystem::unitPtr(&IdSub, j + 0x80, IDC_SSCRN_CKPT_1);
-    v9->be_flag_0 &= ~8u;
+    unit2 = IDSystem::unitPtr(&IdSub, j + 0x80, IDC_SSCRN_CKPT_1);
+    unit2->be_flag_0 &= ~8u;
   }
-  v10 = IDSystem::unitPtr(&IdSub, 6u, IDC_SSCRN_CKPT_0);
-  v10->be_flag_0 &= ~8u;
-  v11 = IDSystem::unitPtr(&IdSub, 0xF2u, IDC_SSCRN_CKPT_0);
-  v11->be_flag_0 &= ~8u;
-  result = (LEVEL_INFO *)(m_list_top_4 + a2);
-  no = m_list_top_4;
-  v55 = m_list_top_4 + a2;
-  if ( m_list_top_4 >= (int)(m_list_top_4 + a2) )
+  unit3 = IDSystem::unitPtr(&IdSub, 6u, IDC_SSCRN_CKPT_0);
+  unit3->be_flag_0 &= ~8u;
+  unit4 = IDSystem::unitPtr(&IdSub, 0xF2u, IDC_SSCRN_CKPT_0);
+  unit4->be_flag_0 &= ~8u;
+  result = (LEVEL_INFO *)(list_top + a2);
+  no = list_top;
+  v55 = list_top + a2;
+  if ( list_top >= (int)(list_top + a2) )
     return result;
   while ( 1 )
   {
-    v13 = no;
-    v14 = no - m_list_top_4;
-    v15 = Merchant::levelupItemPtr(v62, no);
-    v63 = v15;
-    result = Merchant::levelupItemNo(v62, v13);
-    v16 = result;
+    no2 = no;
+    markNo = no - list_top;
+    item = Merchant::levelupItemPtr(merchant2, no);
+    item2 = item;
+    result = Merchant::levelupItemNo(merchant2, no2);
+    levelInfo = result;
     if ( !result )
       return result;
-    if ( v15 )
-      col[0] = Merchant::tunable(v62, v15) ? 0 : 6;
+    if ( item )
+      col[0] = Merchant::tunable(merchant2, item) ? 0 : 6;
     else
       col[0] = 6;
-    *(_DWORD *)id = IDSystem::unitPtr(&IdSub, v14 + 0x40, IDC_SSCRN_CKPT_1);
-    v17 = IDSystem::unitPtr(&IdSub, v14, IDC_SSCRN_CKPT_1);
-    if ( no == v61[2] )
+    *(uint32_t *)id = IDSystem::unitPtr(&IdSub, markNo + 0x40, IDC_SSCRN_CKPT_1);
+    unit5 = IDSystem::unitPtr(&IdSub, markNo, IDC_SSCRN_CKPT_1);
+    if ( no == shop2[2] )
     {
-      v18 = IDSystem::unitPtr(&IdSub, 0x3Fu, IDC_SSCRN_CKPT_1);
+      unit6 = IDSystem::unitPtr(&IdSub, 0x3Fu, IDC_SSCRN_CKPT_1);
       PSVECAdd(
-        (const Vec *)(*(_DWORD *)(*(_DWORD *)id + 0x68) + 0xA0),
-        (const Vec *)(*(_DWORD *)id + 0x94),
-        &v18->pos0_94);
+        (const Vec *)(*(uint32_t *)(*(uint32_t *)id + 0x68) + 0xA0),
+        (const Vec *)(*(uint32_t *)id + 0x94),
+        &unit6->pos0_94);
     }
-    v19 = IDSystem::unitPtr(&IdSub, 0x3Fu, IDC_SSCRN_CKPT_1);
+    unit7 = IDSystem::unitPtr(&IdSub, 0x3Fu, IDC_SSCRN_CKPT_1);
     if ( a3 )
-      v19->be_flag_0 |= 8u;
+      unit7->be_flag_0 |= 8u;
     else
-      v19->be_flag_0 &= ~8u;
-    *(_DWORD *)id = v16->id_0;
-    PSVECAdd(&v17->pParent_68->pos_A0, &v17->pos0_94, &ab);
-    MessageControl::setLayout(&cMesCtrl, (unsigned __int8)(v14 + 8), LAYOUT_SHOP_LIST);
+      unit7->be_flag_0 &= ~8u;
+    *(uint32_t *)id = levelInfo->id_0;
+    PSVECAdd(&unit5->pParent_68->pos_A0, &unit5->pos0_94, &ab);
+    MessageControl::setLayout(&cMesCtrl, (uint8_t)(markNo + 8), LAYOUT_SHOP_LIST);
     MessageControl::MesSet(
       &cMesCtrl,
       id[0],
       (int)(0.800000011920929 * (ab.x + 320.0)),
       (int)((240.0 - ab.y) * 0.800000011920929),
       0x200A8u,
-      (unsigned __int8)(v14 + 8),
+      (uint8_t)(markNo + 8),
       col[0],
       5);
-    v20 = (unsigned __int8)(v14 + 8) << 8;
+    v20 = (uint8_t)(markNo + 8) << 8;
     *(uint16_t *)((char *)&cMesCtrl.m_Msg_8[0].m_ot_type_20 + v20) = 0x13;
-    v21 = v56;
+    subScreen2 = subScreen3;
     *(uint16_t *)((char *)&cMesCtrl.m_Msg_8[0].m_ot_no_22 + v20) = 6;
-    if ( Merchant::levelNew_0(v21->merchant_314, v16->id_0) )
+    if ( Merchant::levelNew_0(subScreen2->merchant_314, levelInfo->id_0) )
     {
-      v22 = IDSystem::unitPtr(&IdSub, v14 + 0x80, IDC_SSCRN_CKPT_1);
-      v22->be_flag_0 |= 8u;
+      unit8 = IDSystem::unitPtr(&IdSub, markNo + 0x80, IDC_SSCRN_CKPT_1);
+      unit8->be_flag_0 |= 8u;
     }
-    if ( no != v61[2] )
+    if ( no != shop2[2] )
       goto LABEL_116;
-    itemInfo(v16->id_0, &info);
-    if ( info.type_2 != 1 || v16->id_0 == 0x41 )
+    itemInfo(levelInfo->id_0, &info);
+    if ( info.type_2 != 1 || levelInfo->id_0 == 0x41 )
     {
-      weaponLevelDisp(v16->id_0, 0, 1);
+      weaponLevelDisp(levelInfo->id_0, 0, 1);
       goto LABEL_116;
     }
-    if ( !v63 )
+    if ( !item2 )
     {
-      *(_DWORD *)id = v16->id_0;
-      v39 = IDSystem::unitPtr(&IdSub, 5u, IDC_SSCRN_CKPT_0);
-      v39->be_flag_0 |= 8u;
-      v67 = 0;
+      *(uint32_t *)id = levelInfo->id_0;
+      unit13 = IDSystem::unitPtr(&IdSub, 5u, IDC_SSCRN_CKPT_0);
+      unit13->be_flag_0 |= 8u;
+      type4 = 0;
       while ( 1 )
       {
         v68 = 0;
         v69 = 0;
         type = 0;
-        power_2 = 1;
+        power = 1;
         switch ( id[0] )
         {
           case '4':
             goto LABEL_119;
           case '@':
-            v41 = v67;
-            if ( !v67 )
-              power_2 = ((pG->Flags_SCENARIO_1_52D0[0] & SCF_ST1_SUB_PERFECT) != 0) + 1;
+            v41 = type4;
+            if ( !type4 )
+              power = ((pG->Flags_SCENARIO_1_52D0[0] & SCF_ST1_SUB_PERFECT) != 0) + 1;
             break;
           case 'S':
 LABEL_119:
-            v41 = v67;
-            switch ( v67 )
+            v41 = type4;
+            switch ( type4 )
             {
               case 0:
               case 3:
-                power_2 = 7;
+                power = 7;
                 break;
               default:
                 goto LABEL_71;
             }
             break;
           default:
-            v41 = v67;
+            v41 = type4;
             break;
         }
 LABEL_71:
@@ -3239,16 +3237,16 @@ LABEL_71:
           switch ( v41 )
           {
             case 0:
-              power_2 = ada_weapon_level[v42].power_2;
+              power = ada_weapon_level[v42].power_2;
               goto LABEL_84;
             case 1:
-              power_2 = ada_weapon_level[v42].speed_3;
+              power = ada_weapon_level[v42].speed_3;
               goto LABEL_84;
             case 2:
-              power_2 = ada_weapon_level[v42].reload_4;
+              power = ada_weapon_level[v42].reload_4;
               goto LABEL_84;
             case 3:
-              power_2 = ada_weapon_level[v42].bullet_5;
+              power = ada_weapon_level[v42].bullet_5;
               goto LABEL_84;
             default:
               break;
@@ -3260,22 +3258,22 @@ LABEL_84:
           switch ( v41 )
           {
             case 0:
-              BulletRatio = (int)(getPowerRatio(id[0], power_2) * 10.0 + 0.5);
+              BulletRatio = (int)(getPowerRatio(id[0], power) * 10.0 + 0.5);
               v69 = 0x61;
               v68 = 0x65;
               goto LABEL_89;
             case 1:
-              BulletRatio = (int)(getSpeedRatio(id[0], power_2) * 100.0 + 0.5);
+              BulletRatio = (int)(getSpeedRatio(id[0], power) * 100.0 + 0.5);
               v69 = 0x71;
               v68 = 0x75;
               goto LABEL_89;
             case 2:
-              BulletRatio = (int)(getReloadRatio(id[0], power_2) * 100.0 + 0.5);
+              BulletRatio = (int)(getReloadRatio(id[0], power) * 100.0 + 0.5);
               v69 = 0x81;
               v68 = 0x85;
               goto LABEL_89;
             case 3:
-              BulletRatio = (int)getBulletRatio(id[0], power_2);
+              BulletRatio = (int)getBulletRatio(id[0], power);
               v69 = 0x91;
               v68 = 0x95;
 LABEL_89:
@@ -3287,25 +3285,25 @@ LABEL_89:
         }
         for ( k = 0; k < 6; ++k )
         {
-          v45 = IDSystem::unitPtr(&IdSub, v68 + k, IDC_SSCRN_CKPT_0);
-          if ( k >= WeaponId2MaxLevel(id[0], v67) )
-            v45->be_flag_0 &= ~8u;
+          unit14 = IDSystem::unitPtr(&IdSub, v68 + k, IDC_SSCRN_CKPT_0);
+          if ( k >= WeaponId2MaxLevel(id[0], type4) )
+            unit14->be_flag_0 &= ~8u;
           else
-            v45->be_flag_0 |= 8u;
-          v60 = IDSystem::unitPtr(&IdSub, 1u, IDC_SSCRN_CKPT_0);
-          v59 = IDSystem::unitPtr(&IdSub, 2u, IDC_SSCRN_CKPT_0);
-          v46 = IDSystem::unitPtr(&IdSub, 3u, IDC_SSCRN_CKPT_0);
-          if ( k < power_2 )
+            unit14->be_flag_0 |= 8u;
+          unit20 = IDSystem::unitPtr(&IdSub, 1u, IDC_SSCRN_CKPT_0);
+          unit19 = IDSystem::unitPtr(&IdSub, 2u, IDC_SSCRN_CKPT_0);
+          unit15 = IDSystem::unitPtr(&IdSub, 3u, IDC_SSCRN_CKPT_0);
+          if ( k < power )
           {
-            v47 = WeaponId2MaxLevel(id[0], v67);
-            v46 = v60;
-            if ( power_2 <= v47 )
-              v46 = v59;
+            weaponId2MaxLevelRet2 = WeaponId2MaxLevel(id[0], type4);
+            unit15 = unit20;
+            if ( power <= weaponId2MaxLevelRet2 )
+              unit15 = unit19;
           }
-          v45->col0_R_EC = v46->col0_R_EC;
-          v45->col0_G_ED = v46->col0_G_ED;
-          v45->col0_B_EE = v46->col0_B_EE;
-          v45->col0_A_EF = v46->col0_A_EF;
+          unit14->col0_R_EC = unit15->col0_R_EC;
+          unit14->col0_G_ED = unit15->col0_G_ED;
+          unit14->col0_B_EE = unit15->col0_B_EE;
+          unit14->col0_A_EF = unit15->col0_A_EF;
         }
         if ( type == 0x8000 )
         {
@@ -3319,82 +3317,82 @@ LABEL_89:
           v72 = type / 0xA % 0xA;
           v73 = type / 0xA / 0xA % 0xA;
         }
-        v48 = v67;
+        v48 = type4;
         v49 = 0;
         for ( m = 2; m >= 0; --m )
         {
-          v51 = IDSystem::unitPtr(&IdSub, v69 + m, IDC_SSCRN_CKPT_0);
-          v51->tex_flag_8B |= 2u;
-          v51->texNo_7A = *((_BYTE *)&v71 + 4 * m);
+          unit16 = IDSystem::unitPtr(&IdSub, v69 + m, IDC_SSCRN_CKPT_0);
+          unit16->tex_flag_8B |= 2u;
+          unit16->texNo_7A = *((uint8_t *)&v71 + 4 * m);
           if ( v48 == 3 )
           {
             if ( !v49 && !*(&v71 + m) )
             {
-              v51->be_flag_0 &= ~8u;
+              unit16->be_flag_0 &= ~8u;
               continue;
             }
             v49 = 1;
 LABEL_107:
-            v51->be_flag_0 |= 8u;
+            unit16->be_flag_0 |= 8u;
             continue;
           }
           if ( v48 || m != 2 || v73 )
             goto LABEL_107;
-          v51->be_flag_0 &= ~8u;
+          unit16->be_flag_0 &= ~8u;
         }
-        v67 = v48 + 1;
+        type4 = v48 + 1;
         if ( v48 + 1 >= 4 )
           goto LABEL_116;
       }
     }
-    id_0 = v16->id_0;
-    *(_DWORD *)id = v16->id_0;
-    v24 = IDSystem::unitPtr(&IdSub, 5u, IDC_SSCRN_CKPT_0);
-    v24->be_flag_0 |= 8u;
-    v25 = 0;
-    v67 = 0;
+    id2 = levelInfo->id_0;
+    *(uint32_t *)id = levelInfo->id_0;
+    unit9 = IDSystem::unitPtr(&IdSub, 5u, IDC_SSCRN_CKPT_0);
+    unit9->be_flag_0 |= 8u;
+    type2 = 0;
+    type4 = 0;
     type = 0;
     while ( 2 )
     {
       v26 = 0;
       v69 = 0;
       v68 = 0;
-      switch ( v25 )
+      switch ( type2 )
       {
         case 0:
-          v27 = (char)((v63->weapon_6[0] & 0xF) + 1);
+          level2 = (char)((item2->weapon_6[0] & 0xF) + 1);
           goto LABEL_31;
         case 1:
-          LOBYTE(v28) = LOBYTE(v63->weapon_6[0]) >> 4;
+          LOBYTE(v28) = LOBYTE(item2->weapon_6[0]) >> 4;
           goto LABEL_30;
         case 2:
-          v27 = (char)((HIBYTE(v63->weapon_6[0]) & 0xF) + 1);
+          level2 = (char)((HIBYTE(item2->weapon_6[0]) & 0xF) + 1);
           goto LABEL_31;
         case 3:
-          v28 = v63->weapon_6[0] >> 0xC;
+          v28 = item2->weapon_6[0] >> 0xC;
 LABEL_30:
-          v27 = (char)((v28 & 0xF) + 1);
+          level2 = (char)((v28 & 0xF) + 1);
 LABEL_31:
-          v67 = v27;
-          switch ( v25 )
+          type4 = level2;
+          switch ( type2 )
           {
             case 0:
-              v29 = (int)(getPowerRatio(id_0, v27) * 10.0 + 0.5);
+              v29 = (int)(getPowerRatio(id2, level2) * 10.0 + 0.5);
               v68 = 0x61;
               v69 = 0x65;
               goto LABEL_36;
             case 1:
-              v29 = (int)(getSpeedRatio(id_0, v27) * 100.0 + 0.5);
+              v29 = (int)(getSpeedRatio(id2, level2) * 100.0 + 0.5);
               v68 = 0x71;
               v69 = 0x75;
               goto LABEL_36;
             case 2:
-              v29 = (int)(getReloadRatio(id_0, v27) * 100.0 + 0.5);
+              v29 = (int)(getReloadRatio(id2, level2) * 100.0 + 0.5);
               v68 = 0x81;
               v69 = 0x85;
               goto LABEL_36;
             case 3:
-              v29 = (int)getBulletRatio(id_0, v27);
+              v29 = (int)getBulletRatio(id2, level2);
               v68 = 0x91;
               v69 = 0x95;
 LABEL_36:
@@ -3410,26 +3408,26 @@ LABEL_36:
 LABEL_37:
       for ( n = 0; n < 6; ++n )
       {
-        v31 = IDSystem::unitPtr(&IdSub, v69 + n, IDC_SSCRN_CKPT_0);
+        unit10 = IDSystem::unitPtr(&IdSub, v69 + n, IDC_SSCRN_CKPT_0);
         if ( n >= WeaponId2MaxLevel(id[0], type) )
-          v31->be_flag_0 &= ~8u;
+          unit10->be_flag_0 &= ~8u;
         else
-          v31->be_flag_0 |= 8u;
-        v59 = IDSystem::unitPtr(&IdSub, 1u, IDC_SSCRN_CKPT_0);
-        v60 = IDSystem::unitPtr(&IdSub, 2u, IDC_SSCRN_CKPT_0);
-        v32 = IDSystem::unitPtr(&IdSub, 3u, IDC_SSCRN_CKPT_0);
-        if ( n < v67 )
+          unit10->be_flag_0 |= 8u;
+        unit19 = IDSystem::unitPtr(&IdSub, 1u, IDC_SSCRN_CKPT_0);
+        unit20 = IDSystem::unitPtr(&IdSub, 2u, IDC_SSCRN_CKPT_0);
+        unit11 = IDSystem::unitPtr(&IdSub, 3u, IDC_SSCRN_CKPT_0);
+        if ( n < type4 )
         {
-          v33 = WeaponId2MaxLevel(id[0], type);
-          v34 = v67 <= v33;
-          v32 = v59;
-          if ( v34 )
-            v32 = v60;
+          weaponId2MaxLevelRet = WeaponId2MaxLevel(id[0], type);
+          flag = type4 <= weaponId2MaxLevelRet;
+          unit11 = unit19;
+          if ( flag )
+            unit11 = unit20;
         }
-        v31->col0_R_EC = v32->col0_R_EC;
-        v31->col0_G_ED = v32->col0_G_ED;
-        v31->col0_B_EE = v32->col0_B_EE;
-        v31->col0_A_EF = v32->col0_A_EF;
+        unit10->col0_R_EC = unit11->col0_R_EC;
+        unit10->col0_G_ED = unit11->col0_G_ED;
+        unit10->col0_B_EE = unit11->col0_B_EE;
+        unit10->col0_A_EF = unit11->col0_A_EF;
       }
       if ( v26 == 0x8000 )
       {
@@ -3443,34 +3441,34 @@ LABEL_37:
         v75 = v26 / 0xA % 0xA;
         v76 = v26 / 0xA / 0xA % 0xA;
       }
-      v35 = type;
+      type3 = type;
       v36 = 0;
       for ( ii = 2; ii >= 0; --ii )
       {
-        v38 = IDSystem::unitPtr(&IdSub, v68 + ii, IDC_SSCRN_CKPT_0);
-        v38->tex_flag_8B |= 2u;
-        v38->texNo_7A = *((_BYTE *)&v74 + 4 * ii);
-        if ( v35 == 3 )
+        unit12 = IDSystem::unitPtr(&IdSub, v68 + ii, IDC_SSCRN_CKPT_0);
+        unit12->tex_flag_8B |= 2u;
+        unit12->texNo_7A = *((uint8_t *)&v74 + 4 * ii);
+        if ( type3 == 3 )
         {
           if ( !v36 && !*(&v74 + ii) )
           {
-            v38->be_flag_0 &= ~8u;
+            unit12->be_flag_0 &= ~8u;
             continue;
           }
           v36 = 1;
 LABEL_54:
-          v38->be_flag_0 |= 8u;
+          unit12->be_flag_0 |= 8u;
           continue;
         }
-        if ( v35 || ii != 2 || v76 )
+        if ( type3 || ii != 2 || v76 )
           goto LABEL_54;
-        v38->be_flag_0 &= ~8u;
+        unit12->be_flag_0 &= ~8u;
       }
-      type = v35 + 1;
-      if ( v35 + 1 < 4 )
+      type = type3 + 1;
+      if ( type3 + 1 < 4 )
       {
-        id_0 = id[0];
-        v25 = type;
+        id2 = id[0];
+        type2 = type;
         continue;
       }
       break;
@@ -3480,7 +3478,7 @@ LABEL_116:
     no = (int)result;
     if ( (int)result >= v55 )
       return result;
-    LOBYTE(m_list_top_4) = v57;
+    LOBYTE(list_top) = list_top2;
   }
 }
 
@@ -3490,104 +3488,104 @@ LABEL_116:
 // 1.1.0 FO: 0x00393D00 | RVA: 0x00394900 | VA: 0x00794900 | code: same
 // called by: LvUpConfirm::move, LvUpItemSelect::move, LvUpMenuSelect::init, SsShopMain::init
 //======================================================================
-void __cdecl levelItemDisp(SUB_SCREEN *a1, char a2)
+void levelItemDisp(SUB_SCREEN *subScreen, char a2)
 {
-  SSCRN_SHOP *shop_310; // esi
-  int v3; // ebx
-  Merchant *merchant_314; // edi
-  ID_UNIT *v5; // eax
-  uint8_t v6; // di
-  int i; // esi
-  ID_UNIT *v8; // eax
-  cItem *v9; // edi
-  int v10; // ebx
-  ID_UNIT *v11; // eax
-  int v12; // esi
-  ID_UNIT *v13; // eax
-  __int16 v14; // cx
-  int v15; // eax
-  int v16; // ecx
-  int v17; // eax
-  ITEM_ID id_0; // si
-  int BulletRatio; // eax
-  int v20; // edi
-  ID_UNIT *v21; // eax
-  int v22; // esi
-  ID_UNIT *v23; // eax
-  cItem *v24; // ebx
-  ID_UNIT *v25; // eax
-  int v26; // esi
-  int v27; // edi
-  ID_UNIT *v28; // eax
-  int v29; // [esp-Ch] [ebp-6Ch]
-  uint8_t v30; // [esp-8h] [ebp-68h]
-  int v31; // [esp-4h] [ebp-64h]
-  int v32; // [esp+Ch] [ebp-54h]
-  int v33; // [esp+14h] [ebp-4Ch]
-  int v34; // [esp+18h] [ebp-48h]
-  Merchant *v35; // [esp+1Ch] [ebp-44h]
-  ID_UNIT *v36; // [esp+20h] [ebp-40h]
-  ID_UNIT *v37; // [esp+24h] [ebp-3Ch]
-  ID_UNIT *v38; // [esp+28h] [ebp-38h]
-  cItem *p_item; // [esp+2Ch] [ebp-34h]
-  cItem *p_itema; // [esp+2Ch] [ebp-34h]
-  char v41; // [esp+31h] [ebp-2Fh]
-  int next_level; // [esp+34h] [ebp-2Ch]
-  Vec v43; // [esp+38h] [ebp-28h] BYREF
-  Vec ab; // [esp+44h] [ebp-1Ch] BYREF
-  int v45; // [esp+50h] [ebp-10h]
-  int v46; // [esp+54h] [ebp-Ch]
-  int v47; // [esp+58h] [ebp-8h]
+  SSCRN_SHOP *shop;
+  int v3;
+  Merchant *merchant;
+  ID_UNIT *unit;
+  uint8_t markNo;
+  int i;
+  ID_UNIT *unit2;
+  cItem *item;
+  int v10;
+  ID_UNIT *unit3;
+  int v12;
+  ID_UNIT *unit4;
+  int16_t v14;
+  int v15;
+  int levelMaxRet;
+  int next_level2;
+  ITEM_ID id2;
+  int BulletRatio;
+  int v20;
+  ID_UNIT *unit5;
+  int v22;
+  ID_UNIT *unit6;
+  cItem *item2;
+  ID_UNIT *unit7;
+  int type2;
+  int levelMaxRet2;
+  ID_UNIT *unit8;
+  int levelupPriceRet;
+  uint8_t markNo2;
+  int v31;
+  int v32;
+  int v33;
+  int v34;
+  Merchant *merchant2;
+  ID_UNIT *unit9;
+  ID_UNIT *unit10;
+  ID_UNIT *unit11;
+  cItem *p_item;
+  cItem *p_itema;
+  char v41;
+  int next_level;
+  Vec vec2;
+  Vec ab;
+  int v45;
+  int v46;
+  int v47;
 
-  shop_310 = a1->shop_310;
+  shop = subScreen->shop_310;
   v3 = 0;
-  merchant_314 = a1->merchant_314;
-  v35 = merchant_314;
-  v36 = 0;
-  v37 = 0;
-  v38 = 0;
+  merchant = subScreen->merchant_314;
+  merchant2 = merchant;
+  unit9 = 0;
+  unit10 = 0;
+  unit11 = 0;
   next_level = 0;
   do
   {
-    v5 = IDSystem::unitPtr(&IdSub, v3 + 0x80, IDC_SSCRN_CKPT_1);
-    v5->be_flag_0 &= ~8u;
+    unit = IDSystem::unitPtr(&IdSub, v3 + 0x80, IDC_SSCRN_CKPT_1);
+    unit->be_flag_0 &= ~8u;
     ++v3;
   }
   while ( v3 < 5 );
   if ( !a2 )
   {
-    v6 = 0;
+    markNo = 0;
     for ( i = 0; i < 4; ++i )
     {
       switch ( i )
       {
         case 0:
-          v6 = 0x30;
+          markNo = 0x30;
           break;
         case 1:
-          v6 = 0x50;
+          markNo = 0x50;
           break;
         case 2:
-          v6 = 0x60;
+          markNo = 0x60;
           break;
         case 3:
-          v6 = 0x70;
+          markNo = 0x70;
           break;
         default:
           break;
       }
-      v8 = IDSystem::unitPtr(&IdSub, v6, IDC_SSCRN_CKPT_1);
-      v8->be_flag_0 &= ~8u;
+      unit2 = IDSystem::unitPtr(&IdSub, markNo, IDC_SSCRN_CKPT_1);
+      unit2->be_flag_0 &= ~8u;
     }
     return;
   }
-  v9 = Merchant::levelupItemPtr(merchant_314, shop_310->_list_no_8);
-  p_item = v9;
+  item = Merchant::levelupItemPtr(merchant, shop->_list_no_8);
+  p_item = item;
   v10 = 0;
   while ( 2 )
   {
-    v11 = IDSystem::unitPtr(&IdSub, v10, IDC_SSCRN_CKPT_1);
-    PSVECAdd(&v11->pParent_68->pos_A0, &v11->pos0_94, &ab);
+    unit3 = IDSystem::unitPtr(&IdSub, v10, IDC_SSCRN_CKPT_1);
+    PSVECAdd(&unit3->pParent_68->pos_A0, &unit3->pos0_94, &ab);
     MessageControl::setLayout(&cMesCtrl, v10 + 8, LAYOUT_SHOP_LIST);
     MessageControl::MesSet(
       &cMesCtrl,
@@ -3604,45 +3602,45 @@ void __cdecl levelItemDisp(SUB_SCREEN *a1, char a2)
     switch ( v10 )
     {
       case 0:
-        v36 = IDSystem::unitPtr(&IdSub, 0x30u, IDC_SSCRN_CKPT_1);
-        v13 = IDSystem::unitPtr(&IdSub, 0x39u, IDC_SSCRN_CKPT_1);
-        v30 = 0x37;
+        unit9 = IDSystem::unitPtr(&IdSub, 0x30u, IDC_SSCRN_CKPT_1);
+        unit4 = IDSystem::unitPtr(&IdSub, 0x39u, IDC_SSCRN_CKPT_1);
+        markNo2 = 0x37;
         goto LABEL_19;
       case 1:
-        v36 = IDSystem::unitPtr(&IdSub, 0x50u, IDC_SSCRN_CKPT_1);
-        v13 = IDSystem::unitPtr(&IdSub, 0x59u, IDC_SSCRN_CKPT_1);
-        v30 = 0x57;
+        unit9 = IDSystem::unitPtr(&IdSub, 0x50u, IDC_SSCRN_CKPT_1);
+        unit4 = IDSystem::unitPtr(&IdSub, 0x59u, IDC_SSCRN_CKPT_1);
+        markNo2 = 0x57;
         goto LABEL_19;
       case 2:
-        v36 = IDSystem::unitPtr(&IdSub, 0x60u, IDC_SSCRN_CKPT_1);
-        v13 = IDSystem::unitPtr(&IdSub, 0x69u, IDC_SSCRN_CKPT_1);
-        v30 = 0x67;
+        unit9 = IDSystem::unitPtr(&IdSub, 0x60u, IDC_SSCRN_CKPT_1);
+        unit4 = IDSystem::unitPtr(&IdSub, 0x69u, IDC_SSCRN_CKPT_1);
+        markNo2 = 0x67;
         goto LABEL_19;
       case 3:
-        v36 = IDSystem::unitPtr(&IdSub, 0x70u, IDC_SSCRN_CKPT_1);
-        v13 = IDSystem::unitPtr(&IdSub, 0x79u, IDC_SSCRN_CKPT_1);
-        v30 = 0x77;
+        unit9 = IDSystem::unitPtr(&IdSub, 0x70u, IDC_SSCRN_CKPT_1);
+        unit4 = IDSystem::unitPtr(&IdSub, 0x79u, IDC_SSCRN_CKPT_1);
+        markNo2 = 0x77;
 LABEL_19:
-        v37 = v13;
-        v38 = IDSystem::unitPtr(&IdSub, v30, IDC_SSCRN_CKPT_1);
+        unit10 = unit4;
+        unit11 = IDSystem::unitPtr(&IdSub, markNo2, IDC_SSCRN_CKPT_1);
         break;
       default:
         break;
     }
-    v36->be_flag_0 |= 8u;
+    unit9->be_flag_0 |= 8u;
     switch ( v10 )
     {
       case 0:
-        LOBYTE(v14) = v9->weapon_6[0];
+        LOBYTE(v14) = item->weapon_6[0];
         goto LABEL_25;
       case 1:
-        v15 = (char)(((LOBYTE(v9->weapon_6[0]) >> 4) & 0xF) + 1);
+        v15 = (char)(((LOBYTE(item->weapon_6[0]) >> 4) & 0xF) + 1);
         goto LABEL_26;
       case 2:
-        v15 = (char)((HIBYTE(v9->weapon_6[0]) & 0xF) + 1);
+        v15 = (char)((HIBYTE(item->weapon_6[0]) & 0xF) + 1);
         goto LABEL_26;
       case 3:
-        v14 = v9->weapon_6[0] >> 0xC;
+        v14 = item->weapon_6[0] >> 0xC;
 LABEL_25:
         v15 = (char)((v14 & 0xF) + 1);
 LABEL_26:
@@ -3651,44 +3649,44 @@ LABEL_26:
       default:
         break;
     }
-    v16 = Merchant::levelMax(v35, v9->id_0, v10);
-    v17 = next_level;
-    v32 = v16;
-    if ( next_level > v16 )
+    levelMaxRet = Merchant::levelMax(merchant2, item->id_0, v10);
+    next_level2 = next_level;
+    v32 = levelMaxRet;
+    if ( next_level > levelMaxRet )
       goto LABEL_31;
-    if ( next_level > WeaponId2MaxLevel(v9->id_0, v10) )
+    if ( next_level > WeaponId2MaxLevel(item->id_0, v10) )
     {
-      v17 = next_level;
+      next_level2 = next_level;
 LABEL_31:
-      v38->be_flag_0 &= ~8u;
+      unit11->be_flag_0 &= ~8u;
       goto LABEL_32;
     }
-    v38->be_flag_0 |= 8u;
-    v37->tex_flag_8B |= 2u;
-    v37->texNo_7A = next_level;
-    v17 = next_level;
+    unit11->be_flag_0 |= 8u;
+    unit10->tex_flag_8B |= 2u;
+    unit10->texNo_7A = next_level;
+    next_level2 = next_level;
 LABEL_32:
-    id_0 = v9->id_0;
+    id2 = item->id_0;
     switch ( v10 )
     {
       case 0:
-        getPowerRatio(id_0, v17 - 1);
-        BulletRatio = (int)(getPowerRatio(id_0, next_level) * 10.0 + 0.5);
+        getPowerRatio(id2, next_level2 - 1);
+        BulletRatio = (int)(getPowerRatio(id2, next_level) * 10.0 + 0.5);
         v41 = 0x34;
         goto LABEL_37;
       case 1:
-        getSpeedRatio(id_0, v17 - 1);
-        BulletRatio = (int)(getSpeedRatio(id_0, next_level) * 100.0 + 0.5);
+        getSpeedRatio(id2, next_level2 - 1);
+        BulletRatio = (int)(getSpeedRatio(id2, next_level) * 100.0 + 0.5);
         v41 = 0x54;
         goto LABEL_37;
       case 2:
-        getReloadRatio(id_0, v17 - 1);
-        BulletRatio = (int)(getReloadRatio(id_0, next_level) * 100.0 + 0.5);
+        getReloadRatio(id2, next_level2 - 1);
+        BulletRatio = (int)(getReloadRatio(id2, next_level) * 100.0 + 0.5);
         v41 = 0x64;
         goto LABEL_37;
       case 3:
-        getBulletRatio(id_0, v17 - 1);
-        BulletRatio = (int)getBulletRatio(id_0, next_level);
+        getBulletRatio(id2, next_level2 - 1);
+        BulletRatio = (int)getBulletRatio(id2, next_level);
         v41 = 0x74;
 LABEL_37:
         v33 = BulletRatio;
@@ -3713,25 +3711,25 @@ LABEL_37:
     v34 = 2;
     do
     {
-      v21 = IDSystem::unitPtr(&IdSub, v41 + v34, IDC_SSCRN_CKPT_1);
+      unit5 = IDSystem::unitPtr(&IdSub, v41 + v34, IDC_SSCRN_CKPT_1);
       v22 = v34;
-      v21->tex_flag_8B |= 2u;
-      v21->texNo_7A = *((_BYTE *)&v45 + 4 * v34);
+      unit5->tex_flag_8B |= 2u;
+      unit5->texNo_7A = *((uint8_t *)&v45 + 4 * v34);
       if ( v10 == 3 )
       {
         if ( !v20 && !*(&v45 + v34) )
         {
-          v21->be_flag_0 &= ~8u;
+          unit5->be_flag_0 &= ~8u;
           goto LABEL_48;
         }
         v20 = 1;
 LABEL_47:
-        v21->be_flag_0 |= 8u;
+        unit5->be_flag_0 |= 8u;
         goto LABEL_48;
       }
       if ( v10 || v34 != 2 || v47 )
         goto LABEL_47;
-      v21->be_flag_0 &= ~8u;
+      unit5->be_flag_0 &= ~8u;
 LABEL_48:
       --v34;
     }
@@ -3742,37 +3740,37 @@ LABEL_48:
     }
     else
     {
-      v23 = IDSystem::unitPtr(&IdSub, v10 + 0x40, IDC_SSCRN_CKPT_1);
-      PSVECAdd(&v23->pParent_68->pos_A0, &v23->pos0_94, &v43);
+      unit6 = IDSystem::unitPtr(&IdSub, v10 + 0x40, IDC_SSCRN_CKPT_1);
+      PSVECAdd(&unit6->pParent_68->pos_A0, &unit6->pos0_94, &vec2);
       v31 = qword_81D2E4;
-      v29 = Merchant::levelupPrice_0(v35, p_item, v10, next_level);
-      dispPrice(0, (ID_CLASS)(v10 + 0x80), v29, &v43, v31);
+      levelupPriceRet = Merchant::levelupPrice_0(merchant2, p_item, v10, next_level);
+      dispPrice(0, (ID_CLASS)(v10 + 0x80), levelupPriceRet, &vec2, v31);
     }
     if ( ++v10 < 4 )
     {
-      v9 = p_item;
+      item = p_item;
       continue;
     }
     break;
   }
-  v24 = p_item;
-  if ( Merchant::specialTunable(v35, p_item) )
+  item2 = p_item;
+  if ( Merchant::specialTunable(merchant2, p_item) )
   {
-    v25 = IDSystem::unitPtr(&IdSub, 0x44u, IDC_SSCRN_CKPT_1);
-    PSVECAdd(&v25->pParent_68->pos_A0, &v25->pos0_94, &v43);
-    v26 = 0;
+    unit7 = IDSystem::unitPtr(&IdSub, 0x44u, IDC_SSCRN_CKPT_1);
+    PSVECAdd(&unit7->pParent_68->pos_A0, &unit7->pos0_94, &vec2);
+    type2 = 0;
     p_itema = 0;
     do
     {
-      v27 = Merchant::levelMax(v35, v24->id_0, v26);
-      if ( v27 > WeaponId2MaxLevel(v24->id_0, v26) )
-        p_itema = (cItem *)((char *)p_itema + Merchant::levelupPrice_0(v35, v24, v26, v27));
-      ++v26;
+      levelMaxRet2 = Merchant::levelMax(merchant2, item2->id_0, type2);
+      if ( levelMaxRet2 > WeaponId2MaxLevel(item2->id_0, type2) )
+        p_itema = (cItem *)((char *)p_itema + Merchant::levelupPrice_0(merchant2, item2, type2, levelMaxRet2));
+      ++type2;
     }
-    while ( v26 < 4 );
-    dispPrice(0, IDC_PRICE_04, (int)p_itema, &v43, qword_81D2E4);
-    v28 = IDSystem::unitPtr(&IdSub, 4u, IDC_SSCRN_CKPT_1);
-    PSVECAdd(&v28->pParent_68->pos_A0, &v28->pos0_94, &ab);
+    while ( type2 < 4 );
+    dispPrice(0, IDC_PRICE_04, (int)p_itema, &vec2, qword_81D2E4);
+    unit8 = IDSystem::unitPtr(&IdSub, 4u, IDC_SSCRN_CKPT_1);
+    PSVECAdd(&unit8->pParent_68->pos_A0, &unit8->pos0_94, &ab);
     MessageControl::setLayout(&cMesCtrl, 0xC, LAYOUT_SHOP_LIST);
     MessageControl::MesSet(
       &cMesCtrl,
@@ -3783,7 +3781,7 @@ LABEL_48:
       0xC,
       0,
       3);
-    *(_DWORD *)&cMesCtrl.m_Msg_8[0xC].m_ot_type_20 = 0x60013;
+    *(uint32_t *)&cMesCtrl.m_Msg_8[0xC].m_ot_type_20 = 0x60013;
   }
   else
   {
@@ -3792,7 +3790,6 @@ LABEL_48:
 }
 // 394C6E: variable 'v33' is possibly undefined
 // 394CAE: variable 'v41' is possibly undefined
-// 81D2E4: using guessed type __int64 qword_81D2E4;
 
 //======================================================================
 // moveItem
@@ -3800,30 +3797,30 @@ LABEL_48:
 // 1.1.0 FO: 0x003944C0 | RVA: 0x003950C0 | VA: 0x007950C0 | code: same
 // called by: BuyMenuSelect::init, BuyMenuSelect::move, LvUpMenuSelect::init, LvUpMenuSelect::move, SellMenuSelect::init, SellMenuSelect::move, dispItem
 //======================================================================
-void __cdecl moveItem()
+void moveItem()
 {
-  float *v0; // eax
-  cMap *v1; // edi
-  cModel_vtbl *v2; // edx
+  float *unitPtrRet;
+  cMap *map;
+  cModel_vtbl *v2;
   void (__thiscall *matUpdate)(cCoord *__hidden); // eax
   Vec v4; // [esp+8h] [ebp-18h] BYREF
   float v5[3]; // [esp+14h] [ebp-Ch] BYREF
 
-  v0 = (float *)IDSystem::unitPtr(&IdSub, 0xF3u, IDC_SSCRN_CKPT_0);
+  unitPtrRet = (float *)IDSystem::unitPtr(&IdSub, 0xF3u, IDC_SSCRN_CKPT_0);
   if ( MapMgr.m_nArray_8 > 1 )
-    v1 = (cMap *)((char *)MapMgr.m_Array_4 + MapMgr.m_blockSize_C);
+    map = (cMap *)((char *)MapMgr.m_Array_4 + MapMgr.m_blockSize_C);
   else
-    v1 = 0;
-  v5[0] = v0[5];
-  v5[1] = v0[9];
-  v5[2] = v0[0xD];
+    map = 0;
+  v5[0] = unitPtrRet[5];
+  v5[1] = unitPtrRet[9];
+  v5[2] = unitPtrRet[0xD];
   screenPos2worldPos(&v4, v5);
-  v2 = v1->__vftable;
-  v1->pos_94.x = v4.x;
+  v2 = map->__vftable;
+  map->pos_94.x = v4.x;
   matUpdate = v2->matUpdate;
-  v1->pos_94.y = v4.y;
-  v1->pos_94.z = v4.z;
-  matUpdate(v1);
+  map->pos_94.y = v4.y;
+  map->pos_94.z = v4.z;
+  matUpdate(map);
 }
 
 //======================================================================
@@ -3832,19 +3829,19 @@ void __cdecl moveItem()
 // 1.1.0 FO: 0x00394560 | RVA: 0x00395160 | VA: 0x00795160 | code: same
 // GameCube name: ShopTopMenu::~ShopTopMenu
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall ShopTopMenu::ShopTopMenu_dtor(_DWORD *this, char a2)
+uint32_t *ShopTopMenu::ShopTopMenu_dtor(uint32_t *this, char a2)
 {
-  void *v4; // [esp-4h] [ebp-8h]
+  void *pAddr;
 
-  v4 = (void *)*(this + 2);
+  pAddr = (void *)*(this + 2);
   *this = &Widget<SUB_SCREEN>::`vftable';
-  Mem_free(v4);
+  Mem_free(pAddr);
   if ( (a2 & 1) != 0 )
     operator delete(this);
   return this;
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
 
 //======================================================================
 // SellMenuSelect::SellMenuSelect_dtor
@@ -3852,19 +3849,19 @@ _DWORD *__thiscall ShopTopMenu::ShopTopMenu_dtor(_DWORD *this, char a2)
 // 1.1.0 FO: 0x003945A0 | RVA: 0x003951A0 | VA: 0x007951A0 | code: same
 // GameCube name: SellMenuSelect::~SellMenuSelect
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall SellMenuSelect::SellMenuSelect_dtor(_DWORD *this, char a2)
+uint32_t *SellMenuSelect::SellMenuSelect_dtor(uint32_t *this, char a2)
 {
-  void *v4; // [esp-4h] [ebp-8h]
+  void *pAddr;
 
-  v4 = (void *)*(this + 2);
+  pAddr = (void *)*(this + 2);
   *this = &Widget<SUB_SCREEN>::`vftable';
-  Mem_free(v4);
+  Mem_free(pAddr);
   if ( (a2 & 1) != 0 )
     operator delete(this);
   return this;
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
 
 //======================================================================
 // SellItemNum::SellItemNum_dtor
@@ -3872,19 +3869,19 @@ _DWORD *__thiscall SellMenuSelect::SellMenuSelect_dtor(_DWORD *this, char a2)
 // 1.1.0 FO: 0x003945E0 | RVA: 0x003951E0 | VA: 0x007951E0 | code: same
 // GameCube name: SellItemNum::~SellItemNum
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall SellItemNum::SellItemNum_dtor(_DWORD *this, char a2)
+uint32_t *SellItemNum::SellItemNum_dtor(uint32_t *this, char a2)
 {
-  void *v4; // [esp-4h] [ebp-8h]
+  void *pAddr;
 
-  v4 = (void *)*(this + 2);
+  pAddr = (void *)*(this + 2);
   *this = &Widget<SUB_SCREEN>::`vftable';
-  Mem_free(v4);
+  Mem_free(pAddr);
   if ( (a2 & 1) != 0 )
     operator delete(this);
   return this;
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
 
 //======================================================================
 // SellConfirm::SellConfirm_dtor
@@ -3892,19 +3889,19 @@ _DWORD *__thiscall SellItemNum::SellItemNum_dtor(_DWORD *this, char a2)
 // 1.1.0 FO: 0x00394620 | RVA: 0x00395220 | VA: 0x00795220 | code: same
 // GameCube name: SellConfirm::~SellConfirm
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall SellConfirm::SellConfirm_dtor(_DWORD *this, char a2)
+uint32_t *SellConfirm::SellConfirm_dtor(uint32_t *this, char a2)
 {
-  void *v4; // [esp-4h] [ebp-8h]
+  void *pAddr;
 
-  v4 = (void *)*(this + 2);
+  pAddr = (void *)*(this + 2);
   *this = &Widget<SUB_SCREEN>::`vftable';
-  Mem_free(v4);
+  Mem_free(pAddr);
   if ( (a2 & 1) != 0 )
     operator delete(this);
   return this;
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
 
 //======================================================================
 // BuyMenuSelect::BuyMenuSelect_dtor
@@ -3912,19 +3909,19 @@ _DWORD *__thiscall SellConfirm::SellConfirm_dtor(_DWORD *this, char a2)
 // 1.1.0 FO: 0x00394660 | RVA: 0x00395260 | VA: 0x00795260 | code: same
 // GameCube name: BuyMenuSelect::~BuyMenuSelect
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall BuyMenuSelect::BuyMenuSelect_dtor(_DWORD *this, char a2)
+uint32_t *BuyMenuSelect::BuyMenuSelect_dtor(uint32_t *this, char a2)
 {
-  void *v4; // [esp-4h] [ebp-8h]
+  void *pAddr;
 
-  v4 = (void *)*(this + 2);
+  pAddr = (void *)*(this + 2);
   *this = &Widget<SUB_SCREEN>::`vftable';
-  Mem_free(v4);
+  Mem_free(pAddr);
   if ( (a2 & 1) != 0 )
     operator delete(this);
   return this;
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
 
 //======================================================================
 // BuyItemNum::BuyItemNum_dtor
@@ -3932,19 +3929,19 @@ _DWORD *__thiscall BuyMenuSelect::BuyMenuSelect_dtor(_DWORD *this, char a2)
 // 1.1.0 FO: 0x003946A0 | RVA: 0x003952A0 | VA: 0x007952A0 | code: same
 // GameCube name: BuyItemNum::~BuyItemNum
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall BuyItemNum::BuyItemNum_dtor(_DWORD *this, char a2)
+uint32_t *BuyItemNum::BuyItemNum_dtor(uint32_t *this, char a2)
 {
-  void *v4; // [esp-4h] [ebp-8h]
+  void *pAddr;
 
-  v4 = (void *)*(this + 2);
+  pAddr = (void *)*(this + 2);
   *this = &Widget<SUB_SCREEN>::`vftable';
-  Mem_free(v4);
+  Mem_free(pAddr);
   if ( (a2 & 1) != 0 )
     operator delete(this);
   return this;
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
 
 //======================================================================
 // BuyConfirm::BuyConfirm_dtor
@@ -3952,19 +3949,19 @@ _DWORD *__thiscall BuyItemNum::BuyItemNum_dtor(_DWORD *this, char a2)
 // 1.1.0 FO: 0x003946E0 | RVA: 0x003952E0 | VA: 0x007952E0 | code: same
 // GameCube name: BuyConfirm::~BuyConfirm
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall BuyConfirm::BuyConfirm_dtor(_DWORD *this, char a2)
+uint32_t *BuyConfirm::BuyConfirm_dtor(uint32_t *this, char a2)
 {
-  void *v4; // [esp-4h] [ebp-8h]
+  void *pAddr;
 
-  v4 = (void *)*(this + 2);
+  pAddr = (void *)*(this + 2);
   *this = &Widget<SUB_SCREEN>::`vftable';
-  Mem_free(v4);
+  Mem_free(pAddr);
   if ( (a2 & 1) != 0 )
     operator delete(this);
   return this;
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
 
 //======================================================================
 // BuyPuzzleEnd::BuyPuzzleEnd_dtor
@@ -3972,19 +3969,19 @@ _DWORD *__thiscall BuyConfirm::BuyConfirm_dtor(_DWORD *this, char a2)
 // 1.1.0 FO: 0x00394720 | RVA: 0x00395320 | VA: 0x00795320 | code: same
 // GameCube name: BuyPuzzleEnd::~BuyPuzzleEnd
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall BuyPuzzleEnd::BuyPuzzleEnd_dtor(_DWORD *this, char a2)
+uint32_t *BuyPuzzleEnd::BuyPuzzleEnd_dtor(uint32_t *this, char a2)
 {
-  void *v4; // [esp-4h] [ebp-8h]
+  void *pAddr;
 
-  v4 = (void *)*(this + 2);
+  pAddr = (void *)*(this + 2);
   *this = &Widget<SUB_SCREEN>::`vftable';
-  Mem_free(v4);
+  Mem_free(pAddr);
   if ( (a2 & 1) != 0 )
     operator delete(this);
   return this;
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
 
 //======================================================================
 // LvUpMenuSelect::LvUpMenuSelect_dtor
@@ -3992,19 +3989,19 @@ _DWORD *__thiscall BuyPuzzleEnd::BuyPuzzleEnd_dtor(_DWORD *this, char a2)
 // 1.1.0 FO: 0x00394760 | RVA: 0x00395360 | VA: 0x00795360 | code: same
 // GameCube name: LvUpMenuSelect::~LvUpMenuSelect
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall LvUpMenuSelect::LvUpMenuSelect_dtor(_DWORD *this, char a2)
+uint32_t *LvUpMenuSelect::LvUpMenuSelect_dtor(uint32_t *this, char a2)
 {
-  void *v4; // [esp-4h] [ebp-8h]
+  void *pAddr;
 
-  v4 = (void *)*(this + 2);
+  pAddr = (void *)*(this + 2);
   *this = &Widget<SUB_SCREEN>::`vftable';
-  Mem_free(v4);
+  Mem_free(pAddr);
   if ( (a2 & 1) != 0 )
     operator delete(this);
   return this;
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
 
 //======================================================================
 // LvUpItemSelect::LvUpItemSelect_dtor
@@ -4012,19 +4009,19 @@ _DWORD *__thiscall LvUpMenuSelect::LvUpMenuSelect_dtor(_DWORD *this, char a2)
 // 1.1.0 FO: 0x003947A0 | RVA: 0x003953A0 | VA: 0x007953A0 | code: same
 // GameCube name: LvUpItemSelect::~LvUpItemSelect
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall LvUpItemSelect::LvUpItemSelect_dtor(_DWORD *this, char a2)
+uint32_t *LvUpItemSelect::LvUpItemSelect_dtor(uint32_t *this, char a2)
 {
-  void *v4; // [esp-4h] [ebp-8h]
+  void *pAddr;
 
-  v4 = (void *)*(this + 2);
+  pAddr = (void *)*(this + 2);
   *this = &Widget<SUB_SCREEN>::`vftable';
-  Mem_free(v4);
+  Mem_free(pAddr);
   if ( (a2 & 1) != 0 )
     operator delete(this);
   return this;
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
 
 //======================================================================
 // LvUpConfirm::LvUpConfirm_dtor
@@ -4032,19 +4029,19 @@ _DWORD *__thiscall LvUpItemSelect::LvUpItemSelect_dtor(_DWORD *this, char a2)
 // 1.1.0 FO: 0x003947E0 | RVA: 0x003953E0 | VA: 0x007953E0 | code: same
 // GameCube name: LvUpConfirm::~LvUpConfirm
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall LvUpConfirm::LvUpConfirm_dtor(_DWORD *this, char a2)
+uint32_t *LvUpConfirm::LvUpConfirm_dtor(uint32_t *this, char a2)
 {
-  void *v4; // [esp-4h] [ebp-8h]
+  void *pAddr;
 
-  v4 = (void *)*(this + 2);
+  pAddr = (void *)*(this + 2);
   *this = &Widget<SUB_SCREEN>::`vftable';
-  Mem_free(v4);
+  Mem_free(pAddr);
   if ( (a2 & 1) != 0 )
     operator delete(this);
   return this;
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
 
 //======================================================================
 // case_change_anima_check
@@ -4052,15 +4049,15 @@ _DWORD *__thiscall LvUpConfirm::LvUpConfirm_dtor(_DWORD *this, char a2)
 // 1.1.0 FO: 0x00394820 | RVA: 0x00395420 | VA: 0x00795420 | code: same
 // address taken by: SsShopMain::init
 //======================================================================
-bool __cdecl case_change_anima_check(SUB_SCREEN *a1)
+bool case_change_anima_check(SUB_SCREEN *subScreen)
 {
-  ID_UNIT *v1; // esi
-  ID_UNIT *v2; // eax
+  ID_UNIT *unit;
+  ID_UNIT *unit2;
 
-  dispBuyItemList(a1, 5u, 1);
-  v1 = IDSystem::unitPtr(&IdSub, 0xFAu, IDC_SSCRN_CKPT_0);
-  v2 = IDSystem::unitPtr(&IdSub, 0xF9u, IDC_SSCRN_CKPT_0);
-  return (v1->anima_state_91 & 1) != 0 && (v2->anima_state_91 & 1) != 0;
+  dispBuyItemList(subScreen, 5u, 1);
+  unit = IDSystem::unitPtr(&IdSub, 0xFAu, IDC_SSCRN_CKPT_0);
+  unit2 = IDSystem::unitPtr(&IdSub, 0xF9u, IDC_SSCRN_CKPT_0);
+  return (unit->anima_state_91 & 1) != 0 && (unit2->anima_state_91 & 1) != 0;
 }
 
 //======================================================================
@@ -4068,44 +4065,45 @@ bool __cdecl case_change_anima_check(SUB_SCREEN *a1)
 // FO: 0x003937D0 | RVA: 0x003943D0 | VA: 0x007943D0 | address: VERIFIED
 // 1.1.0 FO: 0x00394890 | RVA: 0x00395490 | VA: 0x00795490 | code: changed
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall SsShopInit::move(SsShopInit *this, SUB_SCREEN *a2)
+void SsShopInit::move(SsShopInit *this, SUB_SCREEN *pSscrn)
 {
-  uint8_t *v3; // eax
-  char v4; // al
-  Widget_SUB_SCREEN *v5; // ecx
-  uint32_t mram_size; // [esp+4h] [ebp-Ch] BYREF
-  uint32_t aram_size[2]; // [esp+8h] [ebp-8h] BYREF
+  uint8_t *p_pStFnt_mb;
+  char filename;
+  Widget_SUB_SCREEN *children;
+  uint32_t mram_size;
+  uint32_t aram_size[2];
 
   switch ( this->field_10 )
   {
-    case 0u:
-    case 1u:
-    case 2u:
-      sscrnModelFree(a2);
-      sscrnLightClear(a2);
-      v3 = &a2->pStFnt_mb_1BC[a2->dataCurOffset_1C0];
+    case 0:
+    case 1:
+    case 2:
+      sscrnModelFree(pSscrn);
+      sscrnLightClear(pSscrn);
+      p_pStFnt_mb = &pSscrn->pStFnt_mb_1BC[pSscrn->dataCurOffset_1C0];
       dword_87BB44 = 0;
-      a2->pShopDat_200 = v3;
-      sscrnDataFilename(a2, "ss_shop.dat");
-      dword_87BB58 = DvdReadN(a2->filename_0, (uint32_t)a2->pShopDat_200, 0, 0, 0, 0x10u);
+      pSscrn->pShopDat_200 = p_pStFnt_mb;
+      sscrnDataFilename(pSscrn, "ss_shop.dat");
+      dword_87BB58 = DvdReadN(pSscrn->filename_0, (uint32_t)pSscrn->pShopDat_200, 0, 0, 0, 0x10u);
       if ( dword_87BB58 > 0 )
       {
         IDSystem::kill(&IdSub, 0xFFu, IDC_SSCRN_0);
         IdTexRelease((TEX_OWNER)9);
         ++this->field_10;
-        switch ( a2->filename_0[4] )
+        switch ( pSscrn->filename_0[4] )
         {
           case 'e':
             dword_87BB44 = 0x3C000003;
             break;
           case 'h':
-            v4 = a2->filename_0[5];
-            if ( v4 == 0x74 )
+            filename = pSscrn->filename_0[5];
+            if ( filename == 0x74 )
             {
               dword_87BB44 = 0x3C000006;
             }
-            else if ( v4 == 0x73 )
+            else if ( filename == 0x73 )
             {
               dword_87BB44 = 0x3C000009;
             }
@@ -4132,26 +4130,26 @@ void __thiscall SsShopInit::move(SsShopInit *this, SUB_SCREEN *a2)
         goto LABEL_15;
       }
       break;
-    case 3u:
+    case 3:
 LABEL_15:
       if ( cDvd::ReadCheck(&Dvd, dword_87BB58, &mram_size, aram_size, 0) == 1 && FindImageInPack(dword_87BB44) )
       {
-        a2->ssPzzlMain_1E0 = a2->pzzlPointer_1DC;
+        pSscrn->ssPzzlMain_1E0 = pSscrn->pzzlPointer_1DC;
         ++this->field_10;
         dword_87BB44 = 0;
         goto LABEL_18;
       }
       break;
-    case 4u:
+    case 4:
 LABEL_18:
       aram_size[1] = 0xFF000000;
       FadeSet(FADE_NO_SYSTEM, 0xFF000000, 0, 5u, 0, 0x80000000);
       if ( *this->children_8 )
       {
-        this->quit(this, a2);
-        v5 = *this->children_8;
-        this->next_C = v5;
-        v5->init(v5, a2);
+        this->quit(this, pSscrn);
+        children = *this->children_8;
+        this->next_C = children;
+        children->init(children, pSscrn);
         this->next_C->next_C = this->next_C;
       }
       break;
@@ -4165,37 +4163,38 @@ LABEL_18:
 // FO: 0x00393A30 | RVA: 0x00394630 | VA: 0x00794630 | address: VERIFIED
 // 1.1.0 FO: 0x00394B20 | RVA: 0x00395720 | VA: 0x00795720 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall SsShopMain::move(SsShopMain *this, SUB_SCREEN *a2)
+void SsShopMain::move(SsShopMain *this, SUB_SCREEN *subScreen)
 {
-  ShopTopMenu *shopTopMenu_50; // ebx
-  ShopTopMenu *shopTopMenu_24; // eax
-  Widget_SUB_SCREEN *v5; // ecx
+  ShopTopMenu *shopTopMenu;
+  ShopTopMenu *shopTopMenu2;
+  Widget_SUB_SCREEN *children;
 
   caseModelMove(0);
   AddOtDirect(OT_TYPE_F, &unk_87BB54, (OT_FUNC *)clearZbuffer, 2u, 0x1000u, 0.0, 0);
   AddOtDirect(OT_TYPE_ID_MODEL, &unk_87BB54, (OT_FUNC *)clearZbuffer, 2u, 0x1000u, 0.0, 0);
-  pieceModelDisp(a2);
-  pzzlCursorDisp(a2, 1);
-  a2->cursor_mode_263 = 0;
-  shopTopMenu_50 = this->shopTopMenu_50;
-  shopTopMenu_50->move(shopTopMenu_50, a2);
-  this->nextShopTopMenu_54 = (ShopTopMenu *)shopTopMenu_50->next_C;
-  pzlPlayer::save(a2->puzzlePlayer_2AC);
-  Merchant::makeList(a2->merchant_314);
-  Merchant::save(a2->merchant_314, merchantChar.m_p_data_4);
-  shopTopMenu_24 = this->shopTopMenu_24;
-  if ( this->shopTopMenu_50 != shopTopMenu_24 )
+  pieceModelDisp(subScreen);
+  pzzlCursorDisp(subScreen, 1);
+  subScreen->cursor_mode_263 = 0;
+  shopTopMenu = this->shopTopMenu_50;
+  shopTopMenu->move(shopTopMenu, subScreen);
+  this->nextShopTopMenu_54 = (ShopTopMenu *)shopTopMenu->next_C;
+  pzlPlayer::save(subScreen->puzzlePlayer_2AC);
+  Merchant::makeList(subScreen->merchant_314);
+  Merchant::save(subScreen->merchant_314, merchantChar.m_p_data_4);
+  shopTopMenu2 = this->shopTopMenu_24;
+  if ( this->shopTopMenu_50 != shopTopMenu2 )
     goto LABEL_5;
-  if ( shopTopMenu_24->field_2C == 1 )
+  if ( shopTopMenu2->field_2C == 1 )
   {
-    a2->close_flag_34 |= 0x10000u;
+    subScreen->close_flag_34 |= 0x10000u;
     if ( *this->children_8 )
     {
-      this->quit(this, a2);
-      v5 = *this->children_8;
-      this->next_C = v5;
-      v5->init(v5, a2);
+      this->quit(this, subScreen);
+      children = *this->children_8;
+      this->next_C = children;
+      children->init(children, subScreen);
       this->next_C->next_C = this->next_C;
 LABEL_5:
       this->shopTopMenu_50 = this->nextShopTopMenu_54;
@@ -4214,43 +4213,44 @@ LABEL_5:
 // FO: 0x00393B90 | RVA: 0x00394790 | VA: 0x00794790 | address: VERIFIED
 // 1.1.0 FO: 0x00394C80 | RVA: 0x00395880 | VA: 0x00795880 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall ShopTopMenu::move(ShopTopMenu *this, SUB_SCREEN *a2)
+void ShopTopMenu::move(ShopTopMenu *this, SUB_SCREEN *subScreen)
 {
-  int byte10; // eax
-  int v4; // esi
-  int v5; // eax
-  LO_KEY_BTN lo; // eax
-  ID_UNIT *v7; // edi
-  ID_UNIT *v8; // eax
-  ID_UNIT *v9; // eax
-  ID_UNIT *v10; // eax
-  ID_UNIT *v11; // eax
-  ID_UNIT *v12; // eax
-  ID_UNIT *v13; // eax
-  ID_UNIT *v14; // eax
-  float x; // edi
-  float y; // esi
-  ID_UNIT *v17; // eax
-  ID_UNIT *v18; // eax
-  int v19; // eax
-  ID_UNIT *v20; // eax
-  SSCRN_SHOP *shop_310; // eax
-  int dword28; // eax
-  ID_UNIT *v23; // eax
-  ID_UNIT *v24; // eax
-  DWORD v25; // eax
-  ID_UNIT *v26; // edi
-  char byte12; // dl
-  BYTE v28; // cl
-  char v29; // al
-  ID_UNIT *v30; // edi
-  ID_UNIT *v31; // eax
-  ID_UNIT *v32; // edi
-  ID_UNIT *v33; // edi
-  float z; // [esp+14h] [ebp-Ch]
-  uint8_t snd_no_1; // [esp+1Eh] [ebp-2h]
-  uint8_t msg_no_0; // [esp+1Fh] [ebp-1h]
+  int byte10;
+  int v4;
+  int v5;
+  LO_KEY_BTN lo;
+  ID_UNIT *unit;
+  ID_UNIT *unit2;
+  ID_UNIT *unit3;
+  ID_UNIT *unit4;
+  ID_UNIT *unit5;
+  ID_UNIT *unit6;
+  ID_UNIT *unit7;
+  ID_UNIT *unit8;
+  float x;
+  float y;
+  ID_UNIT *unit9;
+  ID_UNIT *unit10;
+  int v19;
+  ID_UNIT *unit11;
+  SSCRN_SHOP *shop;
+  int dword28;
+  ID_UNIT *unit12;
+  ID_UNIT *unit13;
+  DWORD v25;
+  ID_UNIT *unit14;
+  char byte12;
+  BYTE v28;
+  char v29;
+  ID_UNIT *unit15;
+  ID_UNIT *unit16;
+  ID_UNIT *unit17;
+  ID_UNIT *unit18;
+  float z;
+  uint8_t snd_no;
+  uint8_t msg_no;
 
   byte10 = this->byte10;
   this->field_2C = 0;
@@ -4263,10 +4263,10 @@ void __thiscall ShopTopMenu::move(ShopTopMenu *this, SUB_SCREEN *a2)
       {
         if ( ++this->dword24 == this->dword14 )
         {
-          v23 = IDSystem::unitPtr(&IdSub, 0, IDC_SSCRN_CKPT_2);
-          v23->be_flag_0 &= ~8u;
-          v24 = IDSystem::unitPtr(&IdSub, 0, IDC_SSCRN_CKPT_2);
-          v24->rev_flag_8A |= 0xFu;
+          unit12 = IDSystem::unitPtr(&IdSub, 0, IDC_SSCRN_CKPT_2);
+          unit12->be_flag_0 &= ~8u;
+          unit13 = IDSystem::unitPtr(&IdSub, 0, IDC_SSCRN_CKPT_2);
+          unit13->rev_flag_8A |= 0xFu;
           this->byte10 = 1;
           SndCall(0, 0xAu, 0, 0, 0, 0);
         }
@@ -4279,20 +4279,20 @@ void __thiscall ShopTopMenu::move(ShopTopMenu *this, SUB_SCREEN *a2)
     else
     {
       v25 = this->field_18[this->dword24];
-      msg_no_0 = msg_tbl[v25].msg_no_0;
-      snd_no_1 = msg_tbl[v25].snd_no_1;
-      v26 = IDSystem::unitPtr(&IdSub, 0xFEu, IDC_SSCRN_CKPT_2);
+      msg_no = msg_tbl[v25].msg_no_0;
+      snd_no = msg_tbl[v25].snd_no_1;
+      unit14 = IDSystem::unitPtr(&IdSub, 0xFEu, IDC_SSCRN_CKPT_2);
       MessageControl::MesSet(
         &cMesCtrl,
-        msg_no_0,
-        (int)(0.800000011920929 * (v26->pos0_94.x + 320.0)),
-        (int)((240.0 - v26->pos0_94.y) * 0.800000011920929),
+        msg_no,
+        (int)(0.800000011920929 * (unit14->pos0_94.x + 320.0)),
+        (int)((240.0 - unit14->pos0_94.y) * 0.800000011920929),
         0x20001u,
         0,
         0,
         3);
       this->dword28 = 1;
-      shopStrPlay(snd_no_1, a2);
+      shopStrPlay(snd_no, subScreen);
     }
     goto LABEL_45;
   }
@@ -4302,10 +4302,10 @@ void __thiscall ShopTopMenu::move(ShopTopMenu *this, SUB_SCREEN *a2)
   {
     if ( (IDSystem::unitPtr(&IdSub, 0x50u, IDC_SSCRN_CKPT_2)->anima_state_91 & 1) != 0 )
     {
-      shop_310 = a2->shop_310;
-      if ( shop_310->m_close_flag_44 )
+      shop = subScreen->shop_310;
+      if ( shop->m_close_flag_44 )
       {
-        shop_310->m_close_flag_44 = 0;
+        shop->m_close_flag_44 = 0;
         SndCall(0, 0x17u, 0, 0, 0, 0);
       }
       this->byte10 = 2;
@@ -4326,21 +4326,21 @@ LABEL_45:
   }
   if ( (Key.btn_trg_20.lo & 0x80000000) != 0 )
   {
-    a2->shop_310->_list_no_8 = 0;
-    a2->shop_310->m_list_top_4 = 0;
+    subScreen->shop_310->_list_no_8 = 0;
+    subScreen->shop_310->m_list_top_4 = 0;
     if ( this->byte12 )
     {
       uiActive = 0;
       this->field_2C = 1;
-      v20 = IDSystem::unitPtr(&IdSub, 0x52u, IDC_SSCRN_CKPT_2);
-      v20->be_flag_0 &= ~8u;
+      unit11 = IDSystem::unitPtr(&IdSub, 0x52u, IDC_SSCRN_CKPT_2);
+      unit11->be_flag_0 &= ~8u;
       return;
     }
     if ( this->field_11 )
     {
       if ( this->field_11 == 1 )
       {
-        Widget_SUB_SCREEN_::transit(this, 1, a2);
+        Widget_SUB_SCREEN_::transit(this, 1, subScreen);
         goto LABEL_17;
       }
       if ( this->field_11 != 2 )
@@ -4351,39 +4351,39 @@ LABEL_17:
           SndCall(0, 0x19u, 0, 0, 0, 0);
           return;
         }
-        v7 = 0;
-        v8 = IDSystem::unitPtr(&IdSub, 0x10u, IDC_SSCRN_CKPT_0);
-        v8->be_flag_0 &= ~8u;
-        v9 = IDSystem::unitPtr(&IdSub, 0x11u, IDC_SSCRN_CKPT_0);
-        v9->be_flag_0 &= ~8u;
-        v10 = IDSystem::unitPtr(&IdSub, 0x12u, IDC_SSCRN_CKPT_0);
-        v10->be_flag_0 &= ~8u;
+        unit = 0;
+        unit2 = IDSystem::unitPtr(&IdSub, 0x10u, IDC_SSCRN_CKPT_0);
+        unit2->be_flag_0 &= ~8u;
+        unit3 = IDSystem::unitPtr(&IdSub, 0x11u, IDC_SSCRN_CKPT_0);
+        unit3->be_flag_0 &= ~8u;
+        unit4 = IDSystem::unitPtr(&IdSub, 0x12u, IDC_SSCRN_CKPT_0);
+        unit4->be_flag_0 &= ~8u;
         if ( this->field_11 )
         {
           if ( this->field_11 == 1 )
           {
-            v11 = IDSystem::unitPtr(&IdSub, 0x12u, IDC_SSCRN_CKPT_0);
+            unit5 = IDSystem::unitPtr(&IdSub, 0x12u, IDC_SSCRN_CKPT_0);
           }
           else
           {
             if ( this->field_11 != 2 )
             {
 LABEL_26:
-              v7->be_flag_0 |= 8u;
-              v12 = IDSystem::unitPtr(&IdSub, 0x50u, IDC_SSCRN_CKPT_2);
-              v12->rev_flag_8A &= 0xF0u;
-              v13 = IDSystem::unitPtr(&IdSub, 0xF4u, IDC_SSCRN_CKPT_2);
-              v13->rev_flag_8A &= 0xF0u;
-              v14 = IDSystem::unitPtr(&IdSub, 7u, IDC_SSCRN_CKPT_1);
-              x = v14->pos0_94.x;
-              y = v14->pos0_94.y;
-              z = v14->pos0_94.z;
-              v17 = IDSystem::unitPtr(&IdSub, 0, IDC_SSCRN_PESETA);
-              v17->pos0_94.x = x;
-              v17->pos0_94.y = y;
-              v17->pos0_94.z = z;
-              v18 = IDSystem::unitPtr(&IdSub, 0x52u, IDC_SSCRN_CKPT_2);
-              v18->be_flag_0 &= ~8u;
+              unit->be_flag_0 |= 8u;
+              unit6 = IDSystem::unitPtr(&IdSub, 0x50u, IDC_SSCRN_CKPT_2);
+              unit6->rev_flag_8A &= 0xF0u;
+              unit7 = IDSystem::unitPtr(&IdSub, 0xF4u, IDC_SSCRN_CKPT_2);
+              unit7->rev_flag_8A &= 0xF0u;
+              unit8 = IDSystem::unitPtr(&IdSub, 7u, IDC_SSCRN_CKPT_1);
+              x = unit8->pos0_94.x;
+              y = unit8->pos0_94.y;
+              z = unit8->pos0_94.z;
+              unit9 = IDSystem::unitPtr(&IdSub, 0, IDC_SSCRN_PESETA);
+              unit9->pos0_94.x = x;
+              unit9->pos0_94.y = y;
+              unit9->pos0_94.z = z;
+              unit10 = IDSystem::unitPtr(&IdSub, 0x52u, IDC_SSCRN_CKPT_2);
+              unit10->be_flag_0 &= ~8u;
               if ( this->field_11 )
               {
                 if ( this->field_11 == 2 )
@@ -4395,29 +4395,29 @@ LABEL_26:
               {
                 v19 = 5;
               }
-              shopStrPlay(msg_tbl[v19].snd_no_1, a2);
+              shopStrPlay(msg_tbl[v19].snd_no_1, subScreen);
               SndCall(0, 0x16u, 0, 0, 0, 0);
               return;
             }
-            v11 = IDSystem::unitPtr(&IdSub, 0x10u, IDC_SSCRN_CKPT_0);
+            unit5 = IDSystem::unitPtr(&IdSub, 0x10u, IDC_SSCRN_CKPT_0);
           }
         }
         else
         {
-          v11 = IDSystem::unitPtr(&IdSub, 0x11u, IDC_SSCRN_CKPT_0);
+          unit5 = IDSystem::unitPtr(&IdSub, 0x11u, IDC_SSCRN_CKPT_0);
         }
-        v7 = v11;
+        unit = unit5;
         goto LABEL_26;
       }
-      if ( Merchant::levelupItemNum(a2->merchant_314) )
+      if ( Merchant::levelupItemNum(subScreen->merchant_314) )
       {
-        Widget_SUB_SCREEN_::transit(this, 2, a2);
+        Widget_SUB_SCREEN_::transit(this, 2, subScreen);
         goto LABEL_17;
       }
     }
-    else if ( Merchant::exerciseItemNum(a2->merchant_314) )
+    else if ( Merchant::exerciseItemNum(subScreen->merchant_314) )
     {
-      Widget_SUB_SCREEN_::transit(this, 0, a2);
+      Widget_SUB_SCREEN_::transit(this, 0, subScreen);
       goto LABEL_17;
     }
     v4 = 0;
@@ -4471,127 +4471,127 @@ LABEL_46:
     if ( (char)v28 != v29 || byte12 != this->byte12 )
       SndCall(0, 0xAu, 0, 0, 0, 0);
   }
-  v30 = IDSystem::unitPtr(&IdSub, 0x52u, IDC_SSCRN_CKPT_2);
+  unit15 = IDSystem::unitPtr(&IdSub, 0x52u, IDC_SSCRN_CKPT_2);
   if ( this->byte12 )
   {
-    v31 = IDSystem::unitPtr(&IdSub, 0x54u, IDC_SSCRN_CKPT_2);
+    unit16 = IDSystem::unitPtr(&IdSub, 0x54u, IDC_SSCRN_CKPT_2);
   }
   else if ( this->field_11 )
   {
     if ( this->field_11 != 1 )
     {
       if ( this->field_11 == 2 )
-        v30->pos0_94 = IDSystem::unitPtr(&IdSub, 0x53u, IDC_SSCRN_CKPT_2)->pos0_94;
+        unit15->pos0_94 = IDSystem::unitPtr(&IdSub, 0x53u, IDC_SSCRN_CKPT_2)->pos0_94;
       goto LABEL_77;
     }
-    v31 = IDSystem::unitPtr(&IdSub, 0x55u, IDC_SSCRN_CKPT_2);
+    unit16 = IDSystem::unitPtr(&IdSub, 0x55u, IDC_SSCRN_CKPT_2);
   }
   else
   {
-    v31 = IDSystem::unitPtr(&IdSub, 0x51u, IDC_SSCRN_CKPT_2);
+    unit16 = IDSystem::unitPtr(&IdSub, 0x51u, IDC_SSCRN_CKPT_2);
   }
-  v30->pos0_94.x = v31->pos0_94.x;
-  v30->pos0_94.y = v31->pos0_94.y;
-  v30->pos0_94.z = v31->pos0_94.z;
+  unit15->pos0_94.x = unit16->pos0_94.x;
+  unit15->pos0_94.y = unit16->pos0_94.y;
+  unit15->pos0_94.z = unit16->pos0_94.z;
 LABEL_77:
   if ( this->byte10 == 2 )
-    v30->be_flag_0 |= 8u;
+    unit15->be_flag_0 |= 8u;
   else
-    v30->be_flag_0 &= ~8u;
-  v32 = IDSystem::unitPtr(&IdSub, 0x56u, IDC_SSCRN_CKPT_2);
-  if ( Merchant::stockNew_0(a2->merchant_314) )
-    v32->be_flag_0 |= 8u;
+    unit15->be_flag_0 &= ~8u;
+  unit17 = IDSystem::unitPtr(&IdSub, 0x56u, IDC_SSCRN_CKPT_2);
+  if ( Merchant::stockNew_0(subScreen->merchant_314) )
+    unit17->be_flag_0 |= 8u;
   else
-    v32->be_flag_0 &= ~8u;
-  v33 = IDSystem::unitPtr(&IdSub, 0x57u, IDC_SSCRN_CKPT_2);
-  if ( Merchant::levelNew(a2->merchant_314) )
-    v33->be_flag_0 |= 8u;
+    unit17->be_flag_0 &= ~8u;
+  unit18 = IDSystem::unitPtr(&IdSub, 0x57u, IDC_SSCRN_CKPT_2);
+  if ( Merchant::levelNew(subScreen->merchant_314) )
+    unit18->be_flag_0 |= 8u;
   else
-    v33->be_flag_0 &= ~8u;
+    unit18->be_flag_0 &= ~8u;
 }
-// 806F39: using guessed type char uiActive;
 
 //======================================================================
 // SellItemNum::move
 // FO: 0x00394270 | RVA: 0x00394E70 | VA: 0x00794E70 | address: VERIFIED
 // 1.1.0 FO: 0x00395360 | RVA: 0x00395F60 | VA: 0x00795F60 | code: changed
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall SellItemNum::move(SellItemNum *this, SUB_SCREEN *a2)
+void SellItemNum::move(SellItemNum *this, SUB_SCREEN *subScreen)
 {
-  SSCRN_SHOP *shop_310; // ebx
-  Merchant *merchant_314; // ecx
-  ID_UNIT *v4; // esi
-  int v5; // edi
-  int v6; // esi
-  int item_num_C; // esi
-  ID_UNIT *v8; // eax
-  int v9; // ecx
-  int v10; // edx
-  int v11; // ecx
-  int v12; // eax
-  int v13; // edi
-  int v14; // ebx
-  uint8_t v15; // dl
-  ID_UNIT *v16; // eax
-  int v17; // ebx
-  ID_UNIT *v18; // eax
-  uint8_t v19; // cl
-  int v20; // edi
-  int v21; // ebx
-  ID_UNIT *v22; // eax
-  SellItemNum *v23; // esi
-  SUB_SCREEN *v24; // edi
-  Widget_SUB_SCREEN *v25; // ecx
-  int v26; // ebx
-  ID_UNIT *v27; // edi
-  int v28; // esi
-  int v29; // eax
-  int v30; // edi
-  SellItemNum *v31; // esi
-  SUB_SCREEN *v32; // ebx
-  Widget_SUB_SCREEN *v33; // ecx
-  uint32_t str_id_44; // eax
-  int snd_no_1; // esi
-  Merchant *v36; // edx
-  SellItemNum *v37; // eax
-  int v38; // eax
-  int v39; // eax
-  cItem *m_p_item_24; // [esp+4h] [ebp-60h]
-  int wat; // [esp+8h] [ebp-5Ch]
-  int v42; // [esp+18h] [ebp-4Ch]
-  int i; // [esp+1Ch] [ebp-48h]
-  ITEM_INFO info; // [esp+20h] [ebp-44h] BYREF
-  Merchant *v45; // [esp+28h] [ebp-3Ch]
-  SUB_SCREEN *v46; // [esp+2Ch] [ebp-38h]
-  SellItemNum *v47; // [esp+30h] [ebp-34h]
-  unsigned __int8 v48; // [esp+36h] [ebp-2Eh]
-  char v49; // [esp+37h] [ebp-2Dh]
-  int v50[10]; // [esp+38h] [ebp-2Ch]
+  SSCRN_SHOP *shop;
+  Merchant *merchant;
+  ID_UNIT *unit;
+  int px;
+  int py;
+  int item_num;
+  ID_UNIT *unit2;
+  int v9;
+  int v10;
+  int v11;
+  int v12;
+  int v13;
+  int v14;
+  uint8_t markNo;
+  ID_UNIT *unit3;
+  int v17;
+  ID_UNIT *unit4;
+  uint8_t v19;
+  int v20;
+  int numRet;
+  ID_UNIT *unit5;
+  SellItemNum *sellItemNum;
+  SUB_SCREEN *subScreen2;
+  Widget_SUB_SCREEN *widgetSubScreen;
+  int v26;
+  ID_UNIT *unit6;
+  int px2;
+  int v29;
+  int v30;
+  SellItemNum *sellItemNum2;
+  SUB_SCREEN *subScreen3;
+  Widget_SUB_SCREEN *children;
+  uint32_t str_id;
+  int snd_no;
+  Merchant *merchant2;
+  SellItemNum *sellItemNum3;
+  int v38;
+  int v39;
+  cItem *p_item;
+  int wat;
+  int v42;
+  int i;
+  ITEM_INFO info;
+  Merchant *merchant3;
+  SUB_SCREEN *subScreen4;
+  SellItemNum *sellItemNum4;
+  uint8_t v48;
+  char v49;
+  int v50[10];
 
-  shop_310 = a2->shop_310;
-  v47 = this;
-  merchant_314 = a2->merchant_314;
-  v46 = a2;
-  *(_DWORD *)&info.id_0 = shop_310;
-  v45 = merchant_314;
-  dispSellItemList(a2, 5u, 1);
-  v4 = IDSystem::unitPtr(&IdSub, 0xFCu, IDC_SSCRN_CKPT_0);
-  v5 = (int)((v4->pos0_94.x + 320.0) * 0.800000011920929);
-  v6 = (int)(0.800000011920929 * (240.0 - v4->pos0_94.y));
+  shop = subScreen->shop_310;
+  sellItemNum4 = this;
+  merchant = subScreen->merchant_314;
+  subScreen4 = subScreen;
+  *(uint32_t *)&info.id_0 = shop;
+  merchant3 = merchant;
+  dispSellItemList(subScreen, 5u, 1);
+  unit = IDSystem::unitPtr(&IdSub, 0xFCu, IDC_SSCRN_CKPT_0);
+  px = (int)((unit->pos0_94.x + 320.0) * 0.800000011920929);
+  py = (int)(0.800000011920929 * (240.0 - unit->pos0_94.y));
   MessageControl::setLayout(&cMesCtrl, 0, LAYOUT_SUBSCRN);
-  MessageControl::MesSet(&cMesCtrl, shop_310->m_p_item_24->id_0, v5, v6, 0x20088u, 0, 0, 5);
-  item_num_C = 0;
+  MessageControl::MesSet(&cMesCtrl, shop->m_p_item_24->id_0, px, py, 0x20088u, 0, 0, 5);
+  item_num = 0;
   v48 = 0;
   v49 = 0;
-  v8 = IDSystem::unitPtr(&IdSub, 0, IDC_SSCRN_CKPT_3);
+  unit2 = IDSystem::unitPtr(&IdSub, 0, IDC_SSCRN_CKPT_3);
   v9 = dword_81DCC0;
   v10 = dword_81DCC4;
-  v8->be_flag_0 |= 8u;
-  LODWORD(v8->pos0_94.x) = v9;
+  unit2->be_flag_0 |= 8u;
+  LODWORD(unit2->pos0_94.x) = v9;
   v11 = dword_81DCC8;
-  LODWORD(v8->pos0_94.y) = v10;
-  LODWORD(v8->pos0_94.z) = v11;
+  LODWORD(unit2->pos0_94.y) = v10;
+  LODWORD(unit2->pos0_94.z) = v11;
   v12 = 0;
   v42 = 0;
   while ( 1 )
@@ -4600,16 +4600,16 @@ void __thiscall SellItemNum::move(SellItemNum *this, SUB_SCREEN *a2)
     {
       if ( v12 == 1 )
       {
-        wat = shop_310->_item_num_C;
-        m_p_item_24 = shop_310->m_p_item_24;
+        wat = shop->_item_num_C;
+        p_item = shop->m_p_item_24;
         v48 = 7;
-        item_num_C = Merchant::buyupPrice_0(v45, m_p_item_24, wat);
+        item_num = Merchant::buyupPrice_0(merchant3, p_item, wat);
         v49 = 0x11;
       }
     }
     else
     {
-      item_num_C = shop_310->_item_num_C;
+      item_num = shop->_item_num_C;
       v48 = 4;
       v49 = 1;
     }
@@ -4619,11 +4619,11 @@ void __thiscall SellItemNum::move(SellItemNum *this, SUB_SCREEN *a2)
     {
       do
       {
-        v15 = v49 + v14;
-        v50[v14] = item_num_C % 0xA;
-        item_num_C /= 0xA;
-        v16 = IDSystem::unitPtr(&IdSub, v15, IDC_SSCRN_CKPT_3);
-        v16->be_flag_0 &= ~8u;
+        markNo = v49 + v14;
+        v50[v14] = item_num % 0xA;
+        item_num /= 0xA;
+        unit3 = IDSystem::unitPtr(&IdSub, markNo, IDC_SSCRN_CKPT_3);
+        unit3->be_flag_0 &= ~8u;
         ++v14;
       }
       while ( v14 < v13 );
@@ -4637,186 +4637,182 @@ void __thiscall SellItemNum::move(SellItemNum *this, SUB_SCREEN *a2)
           continue;
         i = 1;
       }
-      v18 = IDSystem::unitPtr(&IdSub, v49 + v17, IDC_SSCRN_CKPT_3);
+      unit4 = IDSystem::unitPtr(&IdSub, v49 + v17, IDC_SSCRN_CKPT_3);
       v19 = v50[v17];
-      v18->be_flag_0 |= 8u;
-      v18->tex_flag_8B |= 2u;
-      v18->texNo_7A = v19;
+      unit4->be_flag_0 |= 8u;
+      unit4->tex_flag_8B |= 2u;
+      unit4->texNo_7A = v19;
     }
     v12 = v42 + 1;
     v42 = v12;
     if ( v12 >= 2 )
       break;
-    shop_310 = *(SSCRN_SHOP **)&info.id_0;
+    shop = *(SSCRN_SHOP **)&info.id_0;
   }
-  v20 = *(_DWORD *)&info.id_0;
-  itemInfo(**(_WORD **)(*(_DWORD *)&info.id_0 + 0x24), &info);
+  v20 = *(uint32_t *)&info.id_0;
+  itemInfo(**(uint16_t **)(*(uint32_t *)&info.id_0 + 0x24), &info);
   if ( info.type_2 == 1 )
-    v21 = 1;
+    numRet = 1;
   else
-    v21 = cItemMgr::num_0(&ItemMgr, **(_WORD **)(v20 + 0x24));
+    numRet = cItemMgr::num_0(&ItemMgr, **(uint16_t **)(v20 + 0x24));
   if ( Key.btn_trg_20.hi & HI_KEY_MINUS | Key.btn_trg_20.lo & LO_KEY_CANCEL )
     goto LABEL_21;
   if ( (Key.btn_trg_20.lo & 0x80000000) == 0 )
   {
-    v36 = *(Merchant **)(v20 + 0xC);
-    v45 = v36;
-    if ( v36 == (Merchant *)1 && (Key.btn_trg_20.lo & 0x2000000) != 0 )
+    merchant2 = *(Merchant **)(v20 + 0xC);
+    merchant3 = merchant2;
+    if ( merchant2 == (Merchant *)1 && (Key.btn_trg_20.lo & 0x2000000) != 0 )
     {
-      *(_DWORD *)(v20 + 0xC) = v21;
+      *(uint32_t *)(v20 + 0xC) = numRet;
     }
-    else if ( v36 == (Merchant *)v21 && (Key.btn_trg_20.lo & 0x1000000) != 0 )
+    else if ( merchant2 == (Merchant *)numRet && (Key.btn_trg_20.lo & 0x1000000) != 0 )
     {
-      *(_DWORD *)(v20 + 0xC) = 1;
+      *(uint32_t *)(v20 + 0xC) = 1;
     }
     else
     {
-      v37 = v47;
+      sellItemNum3 = sellItemNum4;
       if ( (Key.btn_on_18.lo & 0x3000000) != 0 )
       {
-        ++v47->field_10;
-        if ( v37->field_10 <= 0x1Eu )
-          v37->field_12 = 0;
+        ++sellItemNum4->field_10;
+        if ( sellItemNum3->field_10 <= 0x1Eu )
+          sellItemNum3->field_12 = 0;
         else
-          *(_DWORD *)&v37->field_10 = 0x1001E;
+          *(uint32_t *)&sellItemNum3->field_10 = 0x1001E;
       }
       else
       {
-        *(_DWORD *)&v47->field_10 = 0;
+        *(uint32_t *)&sellItemNum4->field_10 = 0;
       }
-      v38 = v37->field_12 != 0 ? 8 : 1;
+      v38 = sellItemNum3->field_12 != 0 ? 8 : 1;
       if ( (Key.btn_rep_30.lo & LO_KEY_D) != 0 )
       {
-        *(_DWORD *)(v20 + 0xC) -= v38;
+        *(uint32_t *)(v20 + 0xC) -= v38;
       }
       else if ( (Key.btn_rep_30.lo & LO_KEY_U) != 0 )
       {
-        *(_DWORD *)(v20 + 0xC) += v38;
+        *(uint32_t *)(v20 + 0xC) += v38;
       }
-      v39 = *(_DWORD *)(v20 + 0xC);
+      v39 = *(uint32_t *)(v20 + 0xC);
       if ( v39 >= 1 )
       {
-        if ( v39 > v21 )
-          v39 = v21;
+        if ( v39 > numRet )
+          v39 = numRet;
       }
       else
       {
         v39 = 1;
       }
-      *(_DWORD *)(v20 + 0xC) = v39;
+      *(uint32_t *)(v20 + 0xC) = v39;
     }
-    if ( v45 != *(Merchant **)(v20 + 0xC) )
+    if ( merchant3 != *(Merchant **)(v20 + 0xC) )
       SndCall(0, 0xAu, 0, 0, 0, 0);
   }
   else
   {
-    if ( !*(_DWORD *)(v20 + 0xC) )
+    if ( !*(uint32_t *)(v20 + 0xC) )
     {
 LABEL_21:
-      v22 = IDSystem::unitPtr(&IdSub, 0, IDC_SSCRN_CKPT_3);
-      v22->be_flag_0 &= ~8u;
-      v23 = v47;
-      if ( *((_DWORD *)v47->children_8 + 1) )
+      unit5 = IDSystem::unitPtr(&IdSub, 0, IDC_SSCRN_CKPT_3);
+      unit5->be_flag_0 &= ~8u;
+      sellItemNum = sellItemNum4;
+      if ( *((uint32_t *)sellItemNum4->children_8 + 1) )
       {
-        v24 = v46;
-        v47->quit(v47, v46);
-        v25 = (Widget_SUB_SCREEN *)*((_DWORD *)v23->children_8 + 1);
-        v23->next_C = v25;
-        v25->init(v25, v24);
-        v23->next_C->next_C = v23->next_C;
+        subScreen2 = subScreen4;
+        sellItemNum4->quit(sellItemNum4, subScreen4);
+        widgetSubScreen = (Widget_SUB_SCREEN *)*((uint32_t *)sellItemNum->children_8 + 1);
+        sellItemNum->next_C = widgetSubScreen;
+        widgetSubScreen->init(widgetSubScreen, subScreen2);
+        sellItemNum->next_C->next_C = sellItemNum->next_C;
       }
       SndCall(0, 5u, 0, 0, 0, 0);
       return;
     }
     v26 = 6;
-    if ( Merchant::buyupPrice_0(v45, *(cItem **)(v20 + 0x24), 1) >= 0x2710 )
+    if ( Merchant::buyupPrice_0(merchant3, *(cItem **)(v20 + 0x24), 1) >= 0x2710 )
       v26 = 7;
-    v27 = IDSystem::unitPtr(&IdSub, 0xFCu, IDC_SSCRN_CKPT_0);
-    v28 = dword_81D2F0 - (int)((v27->pos0_94.x + 320.0) * -0.800000011920929);
-    v29 = (int)(-0.800000011920929 * (240.0 - v27->pos0_94.y));
+    unit6 = IDSystem::unitPtr(&IdSub, 0xFCu, IDC_SSCRN_CKPT_0);
+    px2 = dword_81D2F0 - (int)((unit6->pos0_94.x + 320.0) * -0.800000011920929);
+    v29 = (int)(-0.800000011920929 * (240.0 - unit6->pos0_94.y));
     v30 = v26;
     if ( pSys->language_8 == 1 )
-      MessageControl::MesSet(&cMesCtrl, msg_tbl[v26].msg_no_0, v28, dword_81D2F4 - v29, 0x20801u, 1, 0, 3);
+      MessageControl::MesSet(&cMesCtrl, msg_tbl[v26].msg_no_0, px2, dword_81D2F4 - v29, 0x20801u, 1, 0, 3);
     else
-      MessageControl::MesSet(&cMesCtrl, msg_tbl[v26].msg_no_0, v28, dword_81D2F4 - v29, 0x20841u, 1, 0, 3);
-    v31 = v47;
-    v32 = v46;
+      MessageControl::MesSet(&cMesCtrl, msg_tbl[v26].msg_no_0, px2, dword_81D2F4 - v29, 0x20841u, 1, 0, 3);
+    sellItemNum2 = sellItemNum4;
+    subScreen3 = subScreen4;
     cMesCtrl.m_Msg_8[1].m_cur_FA = 1;
-    if ( *v47->children_8 )
+    if ( *sellItemNum4->children_8 )
     {
-      v47->quit(v47, v46);
-      v33 = *v31->children_8;
-      v31->next_C = v33;
-      v33->init(v33, v32);
-      v31->next_C->next_C = v31->next_C;
+      sellItemNum4->quit(sellItemNum4, subScreen4);
+      children = *sellItemNum2->children_8;
+      sellItemNum2->next_C = children;
+      children->init(children, subScreen3);
+      sellItemNum2->next_C->next_C = sellItemNum2->next_C;
     }
     SndCall(0, 9u, 0, 0, 0, 0);
-    str_id_44 = v32->str_id_44;
-    snd_no_1 = msg_tbl[v30].snd_no_1;
-    if ( str_id_44 )
-      SndStrReq_0(str_id_44, 8, 0, 0);
-    if ( snd_no_1 == 0xFF )
-      v32->str_id_44 = 0;
+    str_id = subScreen3->str_id_44;
+    snd_no = msg_tbl[v30].snd_no_1;
+    if ( str_id )
+      SndStrReq_0(str_id, 8, 0, 0);
+    if ( snd_no == 0xFF )
+      subScreen3->str_id_44 = 0;
     else
-      v32->str_id_44 = SndStrReq(1, snd_no_1, 3u, 0, 0, 0.0);
+      subScreen3->str_id_44 = SndStrReq(1, snd_no, 3u, 0, 0, 0.0);
   }
 }
-// 81D2F0: using guessed type int dword_81D2F0;
-// 81D2F4: using guessed type int dword_81D2F4;
-// 81DCC0: using guessed type int dword_81DCC0;
-// 81DCC4: using guessed type int dword_81DCC4;
-// 81DCC8: using guessed type int dword_81DCC8;
 
 //======================================================================
 // SellConfirm::move
 // FO: 0x00394870 | RVA: 0x00395470 | VA: 0x00795470 | address: VERIFIED
 // 1.1.0 FO: 0x00395960 | RVA: 0x00396560 | VA: 0x00796560 | code: changed
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall SellConfirm::move(SellConfirm *this, SUB_SCREEN *a2)
+void SellConfirm::move(SellConfirm *this, SUB_SCREEN *subScreen)
 {
-  SSCRN_SHOP *shop_310; // edi
-  ID_UNIT *v4; // esi
-  double v5; // st6
-  Widget_SUB_SCREEN *v6; // ecx
-  int m_sel_F9; // eax
-  int v8; // eax
-  int v9; // esi
-  cItem *v10; // edi
-  unsigned __int16 i; // ax
-  Widget_SUB_SCREEN *v12; // ecx
-  ITEM_ID id_0; // [esp-4h] [ebp-1Ch]
-  ITEM_INFO info; // [esp+Ch] [ebp-Ch] BYREF
-  int px; // [esp+14h] [ebp-4h]
+  SSCRN_SHOP *shop;
+  ID_UNIT *unit;
+  double pos0_y;
+  Widget_SUB_SCREEN *children;
+  int sel;
+  int v8;
+  int v9;
+  cItem *item;
+  uint16_t i;
+  Widget_SUB_SCREEN *children2;
+  ITEM_ID id2;
+  ITEM_INFO info;
+  int px;
 
-  shop_310 = a2->shop_310;
-  *(_DWORD *)&info.id_0 = a2->merchant_314;
-  dispSellItemList(a2, 5u, 1);
-  v4 = IDSystem::unitPtr(&IdSub, 0xFCu, IDC_SSCRN_CKPT_0);
-  v5 = 240.0 - v4->pos0_94.y;
-  px = (int)((v4->pos0_94.x + 320.0) * 0.800000011920929);
+  shop = subScreen->shop_310;
+  *(uint32_t *)&info.id_0 = subScreen->merchant_314;
+  dispSellItemList(subScreen, 5u, 1);
+  unit = IDSystem::unitPtr(&IdSub, 0xFCu, IDC_SSCRN_CKPT_0);
+  pos0_y = 240.0 - unit->pos0_94.y;
+  px = (int)((unit->pos0_94.x + 320.0) * 0.800000011920929);
   MessageControl::setLayout(&cMesCtrl, 0, LAYOUT_SUBSCRN);
-  MessageControl::MesSet(&cMesCtrl, shop_310->m_p_item_24->id_0, px, (int)(0.800000011920929 * v5), 0x20088u, 0, 0, 5);
+  MessageControl::MesSet(&cMesCtrl, shop->m_p_item_24->id_0, px, (int)(0.800000011920929 * pos0_y), 0x20088u, 0, 0, 5);
   if ( Key.btn_trg_20.hi & 0x2000 | Key.btn_trg_20.lo & 0x40000000 )
   {
     MessageControl::Delete(&cMesCtrl, 1);
     if ( *this->children_8 )
     {
-      this->quit(this, a2);
-      v6 = *this->children_8;
-      this->next_C = v6;
-      v6->init(v6, a2);
+      this->quit(this, subScreen);
+      children = *this->children_8;
+      this->next_C = children;
+      children->init(children, subScreen);
       this->next_C->next_C = this->next_C;
     }
     SndCall(0, 5u, 0, 0, 0, 0);
   }
   else
   {
-    m_sel_F9 = cMesCtrl.m_Msg_8[1].m_sel_F9;
+    sel = cMesCtrl.m_Msg_8[1].m_sel_F9;
     this->field_10 = cMesCtrl.m_Msg_8[1].m_sel_F9;
-    if ( m_sel_F9 )
+    if ( sel )
     {
-      v8 = m_sel_F9 - 1;
+      v8 = sel - 1;
       if ( v8 )
       {
         if ( v8 == 1 )
@@ -4824,47 +4820,47 @@ void __thiscall SellConfirm::move(SellConfirm *this, SUB_SCREEN *a2)
       }
       else
       {
-        Merchant::buyup(*(Merchant **)&info.id_0, shop_310->m_p_item_24, shop_310->_item_num_C, &pG->goldAmount_4FA8);
-        itemInfo(shop_310->m_p_item_24->id_0, &info);
+        Merchant::buyup(*(Merchant **)&info.id_0, shop->m_p_item_24, shop->_item_num_C, &pG->goldAmount_4FA8);
+        itemInfo(shop->m_p_item_24->id_0, &info);
         if ( info.type_2 == 1 )
         {
-          cItemMgr::dumpAll(&ItemMgr, shop_310->m_p_item_24);
+          cItemMgr::dumpAll(&ItemMgr, shop->m_p_item_24);
         }
         else
         {
-          LOWORD(v9) = shop_310->_item_num_C;
-          id_0 = shop_310->m_p_item_24->id_0;
-          px = id_0;
-          v10 = cItemMgr::minimumSearch(&ItemMgr, id_0);
-          for ( i = v10->num_2; i < (unsigned __int16)v9; i = v10->num_2 )
+          LOWORD(v9) = shop->_item_num_C;
+          id2 = shop->m_p_item_24->id_0;
+          px = id2;
+          item = cItemMgr::minimumSearch(&ItemMgr, id2);
+          for ( i = item->num_2; i < (uint16_t)v9; i = item->num_2 )
           {
             LOWORD(v9) = v9 - i;
-            cItemMgr::dumpAll(&ItemMgr, v10);
-            v10 = cItemMgr::minimumSearch(&ItemMgr, px);
+            cItemMgr::dumpAll(&ItemMgr, item);
+            item = cItemMgr::minimumSearch(&ItemMgr, px);
           }
-          v9 = (unsigned __int16)v9;
-          if ( (_WORD)v9 )
+          v9 = (uint16_t)v9;
+          if ( (uint16_t)v9 )
           {
             do
             {
-              cItemMgr::dump_0(&ItemMgr, v10);
+              cItemMgr::dump_0(&ItemMgr, item);
               --v9;
             }
             while ( v9 );
           }
-          if ( (_WORD)px == ItemMgr.m_wep_id_10 && !cItemMgr::num_0(&ItemMgr, px) )
+          if ( (uint16_t)px == ItemMgr.m_wep_id_10 && !cItemMgr::num_0(&ItemMgr, px) )
             cItemMgr::arm(&ItemMgr, 0);
         }
-        pzlPlayer::rehash(a2->puzzlePlayer_2AC);
-        shopStrPlay(msg_tbl[8].snd_no_1, a2);
+        pzlPlayer::rehash(subScreen->puzzlePlayer_2AC);
+        shopStrPlay(msg_tbl[8].snd_no_1, subScreen);
         SndCall(0, 0x25u, 0, 0, 0, 0);
       }
       if ( *this->children_8 )
       {
-        this->quit(this, a2);
-        v12 = *this->children_8;
-        this->next_C = v12;
-        v12->init(v12, a2);
+        this->quit(this, subScreen);
+        children2 = *this->children_8;
+        this->next_C = children2;
+        children2->init(children2, subScreen);
         this->next_C->next_C = this->next_C;
       }
     }
@@ -4876,31 +4872,32 @@ void __thiscall SellConfirm::move(SellConfirm *this, SUB_SCREEN *a2)
 // FO: 0x00394B80 | RVA: 0x00395780 | VA: 0x00795780 | address: VERIFIED
 // 1.1.0 FO: 0x00395C70 | RVA: 0x00396870 | VA: 0x00796870 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall BuyConfirm::move(BuyConfirm *this, SUB_SCREEN *a2)
+void BuyConfirm::move(BuyConfirm *this, SUB_SCREEN *subScreen)
 {
-  int v4; // edi
-  int v5; // edi
-  int v6; // edi
-  Widget_SUB_SCREEN *v7; // ecx
-  ID_UNIT *v8; // eax
-  int m_sel_F9; // eax
-  int v10; // eax
-  int v11; // eax
-  Widget_SUB_SCREEN **children_8; // ecx
-  Widget_SUB_SCREEN *v13; // ecx
-  ID_UNIT *v14; // eax
-  ID_UNIT *v15; // eax
-  ID_UNIT *v16; // eax
-  Widget_SUB_SCREEN *v17; // ecx
-  pzlPlayer *puzzlePlayer_2AC; // ecx
-  ID_UNIT *v19; // eax
-  Widget_SUB_SCREEN *v20; // ecx
-  int a2a; // [esp+14h] [ebp+8h]
+  int v4;
+  int v5;
+  int v6;
+  Widget_SUB_SCREEN *widgetSubScreen;
+  ID_UNIT *unit;
+  int sel;
+  int v10;
+  int buyItemRet;
+  Widget_SUB_SCREEN **children;
+  Widget_SUB_SCREEN *widgetSubScreen2;
+  ID_UNIT *unit2;
+  ID_UNIT *unit3;
+  ID_UNIT *unit4;
+  Widget_SUB_SCREEN *children2;
+  pzlPlayer *puzzlePlayer;
+  ID_UNIT *unit5;
+  Widget_SUB_SCREEN *children3;
+  int a2a;
 
-  a2a = (int)a2->shop_310;
-  if ( !*(_DWORD *)(a2a + 0x40) )
-    dispBuyItemList(a2, 5u, 1);
+  a2a = (int)subScreen->shop_310;
+  if ( !*(uint32_t *)(a2a + 0x40) )
+    dispBuyItemList(subScreen, 5u, 1);
   v4 = 0;
   if ( !(Key.btn_trg_20.hi & 0x2000 | Key.btn_trg_20.lo & 0x40000000) )
   {
@@ -4911,23 +4908,23 @@ void __thiscall BuyConfirm::move(BuyConfirm *this, SUB_SCREEN *a2)
     }
     else
     {
-      m_sel_F9 = cMesCtrl.m_Msg_8[1].m_sel_F9;
+      sel = cMesCtrl.m_Msg_8[1].m_sel_F9;
       this->field_10 = cMesCtrl.m_Msg_8[1].m_sel_F9;
-      if ( !m_sel_F9 )
+      if ( !sel )
         goto LABEL_7;
-      v10 = m_sel_F9 - 1;
+      v10 = sel - 1;
       if ( v10 )
       {
         if ( v10 != 1 )
           goto LABEL_7;
-        if ( *(_DWORD *)(a2a + 0x40) )
+        if ( *(uint32_t *)(a2a + 0x40) )
         {
           v4 = 3;
           SndCall(0, 0xDu, 0, 0, 0, 0);
           goto LABEL_6;
         }
       }
-      else if ( !*(_DWORD *)(a2a + 0x40) )
+      else if ( !*(uint32_t *)(a2a + 0x40) )
       {
         v4 = 2;
         SndCall(0, 0x27u, 0, 0, 0, 0);
@@ -4941,7 +4938,7 @@ LABEL_6:
     pG->Flags_STOP_0_170 &= ~SPF_KEY;
     goto LABEL_7;
   }
-  v4 = 2 * (*(_DWORD *)(a2a + 0x40) != 0) + 1;
+  v4 = 2 * (*(uint32_t *)(a2a + 0x40) != 0) + 1;
   SndCall(0, 5u, 0, 0, 0, 0);
   if ( v4 > 0 && v4 <= 3 )
     goto LABEL_6;
@@ -4954,75 +4951,75 @@ LABEL_7:
     {
       if ( v6 == 1 )
       {
-        pzlBoard::rmPiece(a2->puzzlePlayer_2AC->m_space_4, a2->puzzlePlayer_2AC->m_extra_14);
-        pzlPlayer::inHandExtraPiece(a2->puzzlePlayer_2AC);
-        a2->puzzlePlayer_2AC->m_p_active_board_30 = a2->puzzlePlayer_2AC->m_space_4;
-        if ( *((_DWORD *)this->children_8 + 2) )
+        pzlBoard::rmPiece(subScreen->puzzlePlayer_2AC->m_space_4, subScreen->puzzlePlayer_2AC->m_extra_14);
+        pzlPlayer::inHandExtraPiece(subScreen->puzzlePlayer_2AC);
+        subScreen->puzzlePlayer_2AC->m_p_active_board_30 = subScreen->puzzlePlayer_2AC->m_space_4;
+        if ( *((uint32_t *)this->children_8 + 2) )
         {
-          this->quit(this, a2);
-          v7 = (Widget_SUB_SCREEN *)*((_DWORD *)this->children_8 + 2);
-          this->next_C = v7;
-          v7->init(v7, a2);
+          this->quit(this, subScreen);
+          widgetSubScreen = (Widget_SUB_SCREEN *)*((uint32_t *)this->children_8 + 2);
+          this->next_C = widgetSubScreen;
+          widgetSubScreen->init(widgetSubScreen, subScreen);
           this->next_C->next_C = this->next_C;
         }
-        v8 = IDSystem::unitPtr(&IdSub, 0xF9u, IDC_SSCRN_CKPT_0);
-        v8->rev_flag_8A |= 0xFu;
+        unit = IDSystem::unitPtr(&IdSub, 0xF9u, IDC_SSCRN_CKPT_0);
+        unit->rev_flag_8A |= 0xFu;
       }
     }
     else
     {
-      v11 = buyItem(a2);
-      children_8 = this->children_8;
-      if ( v11 )
+      buyItemRet = buyItem(subScreen);
+      children = this->children_8;
+      if ( buyItemRet )
       {
-        if ( children_8[1] )
+        if ( children[1] )
         {
-          this->quit(this, a2);
-          v13 = (Widget_SUB_SCREEN *)*((_DWORD *)this->children_8 + 1);
-          this->next_C = v13;
-          v13->init(v13, a2);
+          this->quit(this, subScreen);
+          widgetSubScreen2 = (Widget_SUB_SCREEN *)*((uint32_t *)this->children_8 + 1);
+          this->next_C = widgetSubScreen2;
+          widgetSubScreen2->init(widgetSubScreen2, subScreen);
           this->next_C->next_C = this->next_C;
         }
-        v14 = IDSystem::unitPtr(&IdSub, 0xFAu, IDC_SSCRN_CKPT_0);
-        v14->rev_flag_8A |= 0xFu;
-        v15 = IDSystem::unitPtr(&IdSub, 0xF9u, IDC_SSCRN_CKPT_0);
-        v15->rev_flag_8A |= 0xFu;
-        v16 = IDSystem::unitPtr(&IdSub, 0xFAu, IDC_SSCRN_CKPT_1);
-        v16->rev_flag_8A |= 0xFu;
-        shopStrPlay(msg_tbl[0x15].snd_no_1, a2);
+        unit2 = IDSystem::unitPtr(&IdSub, 0xFAu, IDC_SSCRN_CKPT_0);
+        unit2->rev_flag_8A |= 0xFu;
+        unit3 = IDSystem::unitPtr(&IdSub, 0xF9u, IDC_SSCRN_CKPT_0);
+        unit3->rev_flag_8A |= 0xFu;
+        unit4 = IDSystem::unitPtr(&IdSub, 0xFAu, IDC_SSCRN_CKPT_1);
+        unit4->rev_flag_8A |= 0xFu;
+        shopStrPlay(msg_tbl[0x15].snd_no_1, subScreen);
       }
       else
       {
-        if ( *children_8 )
+        if ( *children )
         {
-          this->quit(this, a2);
-          v17 = *this->children_8;
-          this->next_C = v17;
-          v17->init(v17, a2);
+          this->quit(this, subScreen);
+          children2 = *this->children_8;
+          this->next_C = children2;
+          children2->init(children2, subScreen);
           this->next_C->next_C = this->next_C;
         }
-        shopStrPlay(msg_tbl[0x15].snd_no_1, a2);
+        shopStrPlay(msg_tbl[0x15].snd_no_1, subScreen);
       }
     }
   }
   else
   {
-    if ( *(_DWORD *)(a2a + 0x20) )
+    if ( *(uint32_t *)(a2a + 0x20) )
     {
-      puzzlePlayer_2AC = a2->puzzlePlayer_2AC;
-      if ( puzzlePlayer_2AC->m_extra_14 )
-        pzlPlayer::removeExtraPiece(puzzlePlayer_2AC);
+      puzzlePlayer = subScreen->puzzlePlayer_2AC;
+      if ( puzzlePlayer->m_extra_14 )
+        pzlPlayer::removeExtraPiece(puzzlePlayer);
       tempSpaceDisp(0);
       LifeMeter::frameIn(&Cckpt.m_LifeMeter_0);
-      v19 = IDSystem::unitPtr(&IdSub, 0, IDC_SSCRN_PESETA);
-      v19->rev_flag_8A &= 0xF0u;
+      unit5 = IDSystem::unitPtr(&IdSub, 0, IDC_SSCRN_PESETA);
+      unit5->rev_flag_8A &= 0xF0u;
     }
     if ( *this->children_8 )
     {
-      this->quit(this, a2);
-      v20 = *this->children_8;
-      this->next_C = v20;
-      v20->init(v20, a2);
+      this->quit(this, subScreen);
+      children3 = *this->children_8;
+      this->next_C = children3;
+      children3->init(children3, subScreen);
       this->next_C->next_C = this->next_C;
     }
   }
@@ -5033,46 +5030,47 @@ LABEL_7:
 // FO: 0x00394F40 | RVA: 0x00395B40 | VA: 0x00795B40 | address: VERIFIED
 // 1.1.0 FO: 0x00396030 | RVA: 0x00396C30 | VA: 0x00796C30 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall BuyPuzzleEnd::move(BuyPuzzleEnd *this, SUB_SCREEN *a2)
+void BuyPuzzleEnd::move(BuyPuzzleEnd *this, SUB_SCREEN *subScreen)
 {
-  SSCRN_SHOP *shop_310; // ebx
-  Widget_SUB_SCREEN *v4; // ecx
-  uint32_t str_id_44; // eax
-  int snd_no_1; // esi
-  Widget_SUB_SCREEN *v7; // ecx
+  SSCRN_SHOP *shop;
+  Widget_SUB_SCREEN *widgetSubScreen;
+  uint32_t str_id;
+  int snd_no;
+  Widget_SUB_SCREEN *children;
 
-  shop_310 = a2->shop_310;
-  if ( pzlBoard::search(a2->puzzlePlayer_2AC->m_board_0, a2->puzzlePlayer_2AC->m_extra_14) )
+  shop = subScreen->shop_310;
+  if ( pzlBoard::search(subScreen->puzzlePlayer_2AC->m_board_0, subScreen->puzzlePlayer_2AC->m_extra_14) )
   {
-    buyItem(a2);
-    if ( *((_DWORD *)this->children_8 + 1) )
+    buyItem(subScreen);
+    if ( *((uint32_t *)this->children_8 + 1) )
     {
-      this->quit(this, a2);
-      v4 = (Widget_SUB_SCREEN *)*((_DWORD *)this->children_8 + 1);
-      this->next_C = v4;
-      v4->init(v4, a2);
+      this->quit(this, subScreen);
+      widgetSubScreen = (Widget_SUB_SCREEN *)*((uint32_t *)this->children_8 + 1);
+      this->next_C = widgetSubScreen;
+      widgetSubScreen->init(widgetSubScreen, subScreen);
       this->next_C->next_C = this->next_C;
     }
-    str_id_44 = a2->str_id_44;
-    snd_no_1 = msg_tbl[0x15].snd_no_1;
-    if ( str_id_44 )
-      SndStrReq_0(str_id_44, 8, 0, 0);
-    if ( snd_no_1 == 0xFF )
-      a2->str_id_44 = 0;
+    str_id = subScreen->str_id_44;
+    snd_no = msg_tbl[0x15].snd_no_1;
+    if ( str_id )
+      SndStrReq_0(str_id, 8, 0, 0);
+    if ( snd_no == 0xFF )
+      subScreen->str_id_44 = 0;
     else
-      a2->str_id_44 = SndStrReq(1, snd_no_1, 3u, 0, 0, 0.0);
+      subScreen->str_id_44 = SndStrReq(1, snd_no, 3u, 0, 0, 0.0);
     SndCall(0, 5u, 0, 0, 0, 0);
   }
   else
   {
-    shop_310->m_ask_flag_40 = 1;
+    shop->m_ask_flag_40 = 1;
     if ( *this->children_8 )
     {
-      this->quit(this, a2);
-      v7 = *this->children_8;
-      this->next_C = v7;
-      v7->init(v7, a2);
+      this->quit(this, subScreen);
+      children = *this->children_8;
+      this->next_C = children;
+      children->init(children, subScreen);
       this->next_C->next_C = this->next_C;
     }
     SndCall(0, 9u, 0, 0, 0, 0);
@@ -5084,119 +5082,120 @@ void __thiscall BuyPuzzleEnd::move(BuyPuzzleEnd *this, SUB_SCREEN *a2)
 // FO: 0x003950B0 | RVA: 0x00395CB0 | VA: 0x00795CB0 | address: VERIFIED
 // 1.1.0 FO: 0x003961A0 | RVA: 0x00396DA0 | VA: 0x00796DA0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall LvUpItemSelect::move(LvUpItemSelect *this, SUB_SCREEN *a2)
+void LvUpItemSelect::move(LvUpItemSelect *this, SUB_SCREEN *subScreen)
 {
-  ID_UNIT *v2; // eax
-  int v3; // edi
-  char v4; // dl
-  int v5; // eax
-  char v6; // dl
-  char v7; // dl
-  char v8; // dl
-  int BulletRatio; // eax
-  int i; // ebx
-  ID_UNIT *v11; // esi
-  ID_UNIT *v12; // eax
-  int v13; // edx
-  int v14; // esi
-  int v15; // edi
-  int j; // ebx
-  ID_UNIT *v17; // eax
-  ID_UNIT *v18; // esi
-  int v19; // esi
-  int m_level_type_2C; // eax
-  uint32_t v21; // ecx
-  int v22; // esi
-  int v23; // esi
-  __int16 v24; // cx
-  Widget_SUB_SCREEN *v25; // ecx
-  LO_KEY_BTN lo; // ecx
-  int v27; // esi
-  bool v28; // zf
-  int v29; // eax
-  int k; // ebx
-  ID_UNIT *v31; // eax
-  int m; // ebx
-  ID_UNIT *v33; // eax
-  ID_UNIT *v34; // eax
-  Widget_SUB_SCREEN *v35; // ecx
-  uint32_t v36; // [esp-28h] [ebp-64h]
-  ID_UNIT *v37; // [esp+0h] [ebp-3Ch]
-  ID_UNIT *v38; // [esp+4h] [ebp-38h]
-  SSCRN_SHOP *shop_310; // [esp+8h] [ebp-34h]
-  cItem *p_item; // [esp+14h] [ebp-28h]
-  ITEM_ID id; // [esp+18h] [ebp-24h]
-  int v43; // [esp+1Ch] [ebp-20h]
-  Merchant *merchant_314; // [esp+20h] [ebp-1Ch]
-  int px; // [esp+24h] [ebp-18h]
-  int pxa; // [esp+24h] [ebp-18h]
-  int pxb; // [esp+24h] [ebp-18h]
-  int pxc; // [esp+24h] [ebp-18h]
-  char v49; // [esp+2Ah] [ebp-12h]
-  char v50; // [esp+2Bh] [ebp-11h]
-  int v51; // [esp+2Ch] [ebp-10h]
-  int v52; // [esp+30h] [ebp-Ch]
-  int v53; // [esp+34h] [ebp-8h]
+  ID_UNIT *unit;
+  int BulletRatio2;
+  char v4;
+  int level2;
+  char v6;
+  char v7;
+  char v8;
+  int BulletRatio;
+  int i;
+  ID_UNIT *unit2;
+  ID_UNIT *unit3;
+  int weaponId2MaxLevelRet;
+  int px2;
+  int v15;
+  int j;
+  ID_UNIT *unit4;
+  ID_UNIT *unit5;
+  int py;
+  int level_type;
+  uint32_t num2;
+  int v22;
+  int v23;
+  int16_t v24;
+  Widget_SUB_SCREEN *children;
+  LO_KEY_BTN lo;
+  int level_type2;
+  bool specialTunableRet;
+  int v29;
+  int k;
+  ID_UNIT *unit6;
+  int m;
+  ID_UNIT *unit7;
+  ID_UNIT *unit8;
+  Widget_SUB_SCREEN *widgetSubScreen;
+  uint32_t specialCaptionRet;
+  ID_UNIT *unit9;
+  ID_UNIT *unit10;
+  SSCRN_SHOP *shop;
+  cItem *p_item;
+  ITEM_ID id;
+  int v43;
+  Merchant *merchant;
+  int px;
+  int pxa;
+  int pxb;
+  int pxc;
+  char v49;
+  char v50;
+  int v51;
+  int v52;
+  int v53;
 
-  shop_310 = a2->shop_310;
-  merchant_314 = a2->merchant_314;
-  p_item = Merchant::levelupItemPtr(merchant_314, shop_310->_list_no_8);
+  shop = subScreen->shop_310;
+  merchant = subScreen->merchant_314;
+  p_item = Merchant::levelupItemPtr(merchant, shop->_list_no_8);
   id = p_item->id_0;
-  v2 = IDSystem::unitPtr(&IdSub, 5u, IDC_SSCRN_CKPT_0);
-  v2->be_flag_0 |= 8u;
+  unit = IDSystem::unitPtr(&IdSub, 5u, IDC_SSCRN_CKPT_0);
+  unit->be_flag_0 |= 8u;
   v43 = 0;
   px = 0;
   do
   {
-    v3 = 0;
+    BulletRatio2 = 0;
     v49 = 0;
     v50 = 0;
     switch ( px )
     {
       case 0:
         v4 = (p_item->weapon_6[0] & 0xF) + 1;
-        v5 = v4;
+        level2 = v4;
         v43 = v4;
         goto LABEL_7;
       case 1:
         v6 = ((LOBYTE(p_item->weapon_6[0]) >> 4) & 0xF) + 1;
-        v5 = v6;
+        level2 = v6;
         v43 = v6;
         goto LABEL_7;
       case 2:
         v7 = (HIBYTE(p_item->weapon_6[0]) & 0xF) + 1;
-        v5 = v7;
+        level2 = v7;
         v43 = v7;
         goto LABEL_7;
       case 3:
         v8 = ((p_item->weapon_6[0] >> 0xC) & 0xF) + 1;
-        v5 = v8;
+        level2 = v8;
         v43 = v8;
 LABEL_7:
         switch ( px )
         {
           case 0:
-            BulletRatio = (int)(getPowerRatio(id, v5) * 10.0 + 0.5);
+            BulletRatio = (int)(getPowerRatio(id, level2) * 10.0 + 0.5);
             v50 = 0x61;
             v49 = 0x65;
             goto LABEL_12;
           case 1:
-            BulletRatio = (int)(getSpeedRatio(id, v5) * 100.0 + 0.5);
+            BulletRatio = (int)(getSpeedRatio(id, level2) * 100.0 + 0.5);
             v50 = 0x71;
             v49 = 0x75;
             goto LABEL_12;
           case 2:
-            BulletRatio = (int)(getReloadRatio(id, v5) * 100.0 + 0.5);
+            BulletRatio = (int)(getReloadRatio(id, level2) * 100.0 + 0.5);
             v50 = 0x81;
             v49 = 0x85;
             goto LABEL_12;
           case 3:
-            BulletRatio = (int)getBulletRatio(id, v5);
+            BulletRatio = (int)getBulletRatio(id, level2);
             v50 = 0x91;
             v49 = 0x95;
 LABEL_12:
-            v3 = BulletRatio;
+            BulletRatio2 = BulletRatio;
             break;
           default:
             goto LABEL_13;
@@ -5208,27 +5207,27 @@ LABEL_12:
 LABEL_13:
     for ( i = 0; i < 6; ++i )
     {
-      v11 = IDSystem::unitPtr(&IdSub, i + v49, IDC_SSCRN_CKPT_0);
+      unit2 = IDSystem::unitPtr(&IdSub, i + v49, IDC_SSCRN_CKPT_0);
       if ( i >= WeaponId2MaxLevel(id, px) )
-        v11->be_flag_0 &= ~8u;
+        unit2->be_flag_0 &= ~8u;
       else
-        v11->be_flag_0 |= 8u;
-      v37 = IDSystem::unitPtr(&IdSub, 1u, IDC_SSCRN_CKPT_0);
-      v38 = IDSystem::unitPtr(&IdSub, 2u, IDC_SSCRN_CKPT_0);
-      v12 = IDSystem::unitPtr(&IdSub, 3u, IDC_SSCRN_CKPT_0);
+        unit2->be_flag_0 |= 8u;
+      unit9 = IDSystem::unitPtr(&IdSub, 1u, IDC_SSCRN_CKPT_0);
+      unit10 = IDSystem::unitPtr(&IdSub, 2u, IDC_SSCRN_CKPT_0);
+      unit3 = IDSystem::unitPtr(&IdSub, 3u, IDC_SSCRN_CKPT_0);
       if ( i < v43 )
       {
-        v13 = WeaponId2MaxLevel(id, px);
-        v12 = v37;
-        if ( v43 <= v13 )
-          v12 = v38;
+        weaponId2MaxLevelRet = WeaponId2MaxLevel(id, px);
+        unit3 = unit9;
+        if ( v43 <= weaponId2MaxLevelRet )
+          unit3 = unit10;
       }
-      v11->col0_R_EC = v12->col0_R_EC;
-      v11->col0_G_ED = v12->col0_G_ED;
-      v11->col0_B_EE = v12->col0_B_EE;
-      v11->col0_A_EF = v12->col0_A_EF;
+      unit2->col0_R_EC = unit3->col0_R_EC;
+      unit2->col0_G_ED = unit3->col0_G_ED;
+      unit2->col0_B_EE = unit3->col0_B_EE;
+      unit2->col0_A_EF = unit3->col0_A_EF;
     }
-    if ( v3 == 0x8000 )
+    if ( BulletRatio2 == 0x8000 )
     {
       v51 = 0xD;
       v52 = 0xD;
@@ -5236,81 +5235,81 @@ LABEL_13:
     }
     else
     {
-      v51 = v3 % 0xA;
-      v52 = v3 / 0xA % 0xA;
-      v53 = v3 / 0xA / 0xA % 0xA;
+      v51 = BulletRatio2 % 0xA;
+      v52 = BulletRatio2 / 0xA % 0xA;
+      v53 = BulletRatio2 / 0xA / 0xA % 0xA;
     }
-    v14 = px;
+    px2 = px;
     v15 = 0;
     for ( j = 2; j >= 0; --j )
     {
-      v17 = IDSystem::unitPtr(&IdSub, v50 + j, IDC_SSCRN_CKPT_0);
-      v17->tex_flag_8B |= 2u;
-      v17->texNo_7A = *((_BYTE *)&v51 + 4 * j);
+      unit4 = IDSystem::unitPtr(&IdSub, v50 + j, IDC_SSCRN_CKPT_0);
+      unit4->tex_flag_8B |= 2u;
+      unit4->texNo_7A = *((uint8_t *)&v51 + 4 * j);
       if ( px == 3 )
       {
         if ( !v15 && !*(&v51 + j) )
         {
-          v17->be_flag_0 &= ~8u;
+          unit4->be_flag_0 &= ~8u;
           continue;
         }
         v15 = 1;
 LABEL_30:
-        v17->be_flag_0 |= 8u;
+        unit4->be_flag_0 |= 8u;
         continue;
       }
       if ( px || j != 2 || v53 )
         goto LABEL_30;
-      v17->be_flag_0 &= ~8u;
+      unit4->be_flag_0 &= ~8u;
     }
     ++px;
   }
-  while ( v14 + 1 < 4 );
-  levelItemDisp(a2, 1);
-  v18 = IDSystem::unitPtr(&IdSub, 0xFCu, IDC_SSCRN_CKPT_0);
-  pxa = (int)((v18->pos0_94.x + 320.0) * 0.800000011920929);
-  v19 = (int)(0.800000011920929 * (240.0 - v18->pos0_94.y));
+  while ( px2 + 1 < 4 );
+  levelItemDisp(subScreen, 1);
+  unit5 = IDSystem::unitPtr(&IdSub, 0xFCu, IDC_SSCRN_CKPT_0);
+  pxa = (int)((unit5->pos0_94.x + 320.0) * 0.800000011920929);
+  py = (int)(0.800000011920929 * (240.0 - unit5->pos0_94.y));
   MessageControl::setLayout(&cMesCtrl, 1, LAYOUT_SUBSCRN);
-  m_level_type_2C = shop_310->m_level_type_2C;
-  if ( m_level_type_2C == 4 )
+  level_type = shop->m_level_type_2C;
+  if ( level_type == 4 )
   {
-    v36 = specialCaption(p_item->id_0);
-    MessageControl::MesSet(&cMesCtrl, v36, pxa, v19, 0x20081u, 1, 0, 3);
+    specialCaptionRet = specialCaption(p_item->id_0);
+    MessageControl::MesSet(&cMesCtrl, specialCaptionRet, pxa, py, 0x20081u, 1, 0, 3);
   }
   else
   {
-    v21 = m_level_type_2C + 0xF;
-    if ( p_item->id_0 == 0x36 && !m_level_type_2C )
-      v21 = 0x38;
-    MessageControl::MesSet(&cMesCtrl, v21, pxa, v19, 0x20081u, 1, 0, 3);
+    num2 = level_type + 0xF;
+    if ( p_item->id_0 == 0x36 && !level_type )
+      num2 = 0x38;
+    MessageControl::MesSet(&cMesCtrl, num2, pxa, py, 0x20081u, 1, 0, 3);
   }
-  if ( Key.btn_trg_20.hi & 0x2000 | Key.btn_trg_20.lo & 0x40000000 || !Merchant::tunable(merchant_314, p_item) )
+  if ( Key.btn_trg_20.hi & 0x2000 | Key.btn_trg_20.lo & 0x40000000 || !Merchant::tunable(merchant, p_item) )
   {
-    if ( *((_DWORD *)this->children_8 + 1) )
+    if ( *((uint32_t *)this->children_8 + 1) )
     {
-      this->quit(this, a2);
-      v35 = (Widget_SUB_SCREEN *)*((_DWORD *)this->children_8 + 1);
-      this->next_C = v35;
-      v35->init(v35, a2);
+      this->quit(this, subScreen);
+      widgetSubScreen = (Widget_SUB_SCREEN *)*((uint32_t *)this->children_8 + 1);
+      this->next_C = widgetSubScreen;
+      widgetSubScreen->init(widgetSubScreen, subScreen);
       this->next_C->next_C = this->next_C;
     }
-    if ( Merchant::tunable(merchant_314, p_item) )
+    if ( Merchant::tunable(merchant, p_item) )
       SndCall(0, 5u, 0, 0, 0, 0);
   }
   else if ( (Key.btn_trg_20.lo & 0x80000000) == 0 )
   {
     lo = Key.btn_rep_30.lo;
-    v27 = shop_310->m_level_type_2C;
+    level_type2 = shop->m_level_type_2C;
     if ( (Key.btn_rep_30.lo & 0x1000000) != 0 )
     {
-      --shop_310->m_level_type_2C;
+      --shop->m_level_type_2C;
       lo = Key.btn_rep_30.lo;
     }
     if ( (lo & 0x2000000) != 0 )
-      ++shop_310->m_level_type_2C;
-    v28 = Merchant::specialTunable(merchant_314, shop_310->m_p_item_24);
-    v29 = shop_310->m_level_type_2C;
-    if ( v28 )
+      ++shop->m_level_type_2C;
+    specialTunableRet = Merchant::specialTunable(merchant, shop->m_p_item_24);
+    v29 = shop->m_level_type_2C;
+    if ( specialTunableRet )
     {
       if ( v29 >= 0 )
       {
@@ -5331,39 +5330,39 @@ LABEL_30:
     {
       v29 = 0;
     }
-    shop_310->m_level_type_2C = v29;
-    if ( v27 != v29 )
+    shop->m_level_type_2C = v29;
+    if ( level_type2 != v29 )
       SndCall(0, 6u, 0, 0, 0, 0);
     for ( k = 0; k < 5; ++k )
     {
-      v31 = IDSystem::unitPtr(&IdSub, k + 0x40, IDC_SSCRN_CKPT_1);
-      if ( k == shop_310->m_level_type_2C )
-        IDSystem::unitPtr(&IdSub, 0x3Fu, IDC_SSCRN_CKPT_1)->pos0_94 = v31->pos0_94;
+      unit6 = IDSystem::unitPtr(&IdSub, k + 0x40, IDC_SSCRN_CKPT_1);
+      if ( k == shop->m_level_type_2C )
+        IDSystem::unitPtr(&IdSub, 0x3Fu, IDC_SSCRN_CKPT_1)->pos0_94 = unit6->pos0_94;
     }
     for ( m = 0; m < 4; ++m )
     {
-      v33 = IDSystem::unitPtr(&IdSub, m + 0x21, IDC_SSCRN_CKPT_0);
-      v33->be_flag_0 &= ~8u;
+      unit7 = IDSystem::unitPtr(&IdSub, m + 0x21, IDC_SSCRN_CKPT_0);
+      unit7->be_flag_0 &= ~8u;
     }
-    if ( shop_310->m_level_type_2C != 4 )
+    if ( shop->m_level_type_2C != 4 )
     {
-      v34 = IDSystem::unitPtr(&IdSub, LOBYTE(shop_310->m_level_type_2C) + 0x21, IDC_SSCRN_CKPT_0);
-      v34->be_flag_0 |= 8u;
+      unit8 = IDSystem::unitPtr(&IdSub, LOBYTE(shop->m_level_type_2C) + 0x21, IDC_SSCRN_CKPT_0);
+      unit8->be_flag_0 |= 8u;
     }
   }
   else
   {
     v22 = 0;
-    if ( Merchant::specialTunable(merchant_314, shop_310->m_p_item_24) )
+    if ( Merchant::specialTunable(merchant, shop->m_p_item_24) )
     {
-      if ( shop_310->m_level_type_2C == 4 )
+      if ( shop->m_level_type_2C == 4 )
       {
-        shop_310->m_lv_cost_28 = 0;
+        shop->m_lv_cost_28 = 0;
         do
         {
-          pxb = Merchant::levelMax(merchant_314, p_item->id_0, v22);
+          pxb = Merchant::levelMax(merchant, p_item->id_0, v22);
           if ( pxb > WeaponId2MaxLevel(p_item->id_0, v22) )
-            shop_310->m_lv_cost_28 += Merchant::levelupPrice_0(merchant_314, shop_310->m_p_item_24, v22, pxb);
+            shop->m_lv_cost_28 += Merchant::levelupPrice_0(merchant, shop->m_p_item_24, v22, pxb);
           ++v22;
         }
         while ( v22 < 4 );
@@ -5372,7 +5371,7 @@ LABEL_30:
     }
     else
     {
-      switch ( shop_310->m_level_type_2C )
+      switch ( shop->m_level_type_2C )
       {
         case 0:
           v23 = (char)((p_item->weapon_6[0] & 0xF) + 1);
@@ -5393,21 +5392,21 @@ LABEL_59:
         default:
           break;
       }
-      pxc = Merchant::levelMax(merchant_314, p_item->id_0, shop_310->m_level_type_2C);
-      shop_310->m_lv_cost_28 = Merchant::levelupPrice_0(
-                                 merchant_314,
-                                 shop_310->m_p_item_24,
-                                 shop_310->m_level_type_2C,
+      pxc = Merchant::levelMax(merchant, p_item->id_0, shop->m_level_type_2C);
+      shop->m_lv_cost_28 = Merchant::levelupPrice_0(
+                                 merchant,
+                                 shop->m_p_item_24,
+                                 shop->m_level_type_2C,
                                  v22);
-      if ( v22 <= WeaponId2MaxLevel(p_item->id_0, shop_310->m_level_type_2C) && v22 <= pxc )
+      if ( v22 <= WeaponId2MaxLevel(p_item->id_0, shop->m_level_type_2C) && v22 <= pxc )
       {
 LABEL_62:
         if ( *this->children_8 )
         {
-          this->quit(this, a2);
-          v25 = *this->children_8;
-          this->next_C = v25;
-          v25->init(v25, a2);
+          this->quit(this, subScreen);
+          children = *this->children_8;
+          this->next_C = children;
+          children->init(children, subScreen);
           this->next_C->next_C = this->next_C;
         }
       }
@@ -5420,47 +5419,48 @@ LABEL_62:
 // FO: 0x00395990 | RVA: 0x00396590 | VA: 0x00796590 | address: VERIFIED
 // 1.1.0 FO: 0x00396A80 | RVA: 0x00397680 | VA: 0x00797680 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall LvUpConfirm::move(LvUpConfirm *this, SUB_SCREEN *a2)
+void LvUpConfirm::move(LvUpConfirm *this, SUB_SCREEN *subScreen)
 {
-  SUB_SCREEN *v2; // esi
-  SSCRN_SHOP *shop_310; // edi
-  LO_KEY_BTN lo; // edx
-  Widget_SUB_SCREEN *v6; // ecx
-  int msgtbl_no_1C; // ecx
-  int m_sel_F9; // eax
-  int v9; // eax
-  int m_level_type_2C; // eax
-  ITEM_ID *p_id_0; // esi
-  uint16_t v12; // ax
-  ITEM_ID v13; // cx
-  Widget_SUB_SCREEN *v14; // ecx
+  SUB_SCREEN *subScreen2;
+  SSCRN_SHOP *shop;
+  LO_KEY_BTN lo;
+  Widget_SUB_SCREEN *children;
+  int msgtbl_no;
+  int sel;
+  int v9;
+  int level_type;
+  ITEM_ID *p_id;
+  uint16_t weaponId2ChargeNumRet;
+  ITEM_ID v13;
+  Widget_SUB_SCREEN *children2;
 
-  v2 = a2;
-  shop_310 = a2->shop_310;
-  levelItemDisp(a2, 1);
+  subScreen2 = subScreen;
+  shop = subScreen->shop_310;
+  levelItemDisp(subScreen, 1);
   lo = Key.btn_trg_20.lo;
   if ( Key.btn_trg_20.hi & 0x2000 | Key.btn_trg_20.lo & 0x40000000 )
   {
     MessageControl::Delete(&cMesCtrl, 1);
     if ( *this->children_8 )
     {
-      this->quit(this, a2);
-      v6 = *this->children_8;
-      this->next_C = v6;
-      v6->init(v6, a2);
+      this->quit(this, subScreen);
+      children = *this->children_8;
+      this->next_C = children;
+      children->init(children, subScreen);
       this->next_C->next_C = this->next_C;
     }
     goto LABEL_22;
   }
-  msgtbl_no_1C = this->msgtbl_no_1C;
-  if ( msgtbl_no_1C == 0x17 )
+  msgtbl_no = this->msgtbl_no_1C;
+  if ( msgtbl_no == 0x17 )
   {
-    m_sel_F9 = cMesCtrl.m_Msg_8[1].m_sel_F9;
+    sel = cMesCtrl.m_Msg_8[1].m_sel_F9;
     this->field_18 = cMesCtrl.m_Msg_8[1].m_sel_F9;
-    if ( m_sel_F9 )
+    if ( sel )
     {
-      v9 = m_sel_F9 - 1;
+      v9 = sel - 1;
       if ( v9 )
       {
         if ( v9 == 1 )
@@ -5468,50 +5468,50 @@ void __thiscall LvUpConfirm::move(LvUpConfirm *this, SUB_SCREEN *a2)
       }
       else
       {
-        shop_310->m_p_item_24->weapon_6[0] ^= (shop_310->m_p_item_24->weapon_6[0]
-                                             ^ (SLOBYTE(shop_310->m_level_no_30[0]) - 1))
+        shop->m_p_item_24->weapon_6[0] ^= (shop->m_p_item_24->weapon_6[0]
+                                             ^ (SLOBYTE(shop->m_level_no_30[0]) - 1))
                                             & 0xF;
-        shop_310->m_p_item_24->weapon_6[0] ^= (shop_310->m_p_item_24->weapon_6[0]
-                                             ^ (0x10 * (SLOBYTE(shop_310->m_level_no_30[1]) - 1)))
+        shop->m_p_item_24->weapon_6[0] ^= (shop->m_p_item_24->weapon_6[0]
+                                             ^ (0x10 * (SLOBYTE(shop->m_level_no_30[1]) - 1)))
                                             & 0xF0;
-        shop_310->m_p_item_24->weapon_6[0] ^= (shop_310->m_p_item_24->weapon_6[0]
-                                             ^ ((SLOBYTE(shop_310->m_level_no_30[2]) - 1) << 8))
+        shop->m_p_item_24->weapon_6[0] ^= (shop->m_p_item_24->weapon_6[0]
+                                             ^ ((SLOBYTE(shop->m_level_no_30[2]) - 1) << 8))
                                             & 0xF00;
-        shop_310->m_p_item_24->weapon_6[0] = shop_310->m_p_item_24->weapon_6[0] & 0xFFF
-                                           | ((SLOBYTE(shop_310->m_level_no_30[3]) - 1) << 0xC);
-        m_level_type_2C = shop_310->m_level_type_2C;
-        if ( m_level_type_2C == 3 || m_level_type_2C == 4 )
+        shop->m_p_item_24->weapon_6[0] = shop->m_p_item_24->weapon_6[0] & 0xFFF
+                                           | ((SLOBYTE(shop->m_level_no_30[3]) - 1) << 0xC);
+        level_type = shop->m_level_type_2C;
+        if ( level_type == 3 || level_type == 4 )
         {
-          p_id_0 = &shop_310->m_p_item_24->id_0;
-          v12 = WeaponId2ChargeNum(*p_id_0, (char)(((p_id_0[3] >> 0xC) & 0xF) + 1));
-          v13 = *p_id_0;
-          p_id_0[4] = (8 * v12) | p_id_0[4] & 7;
+          p_id = &shop->m_p_item_24->id_0;
+          weaponId2ChargeNumRet = WeaponId2ChargeNum(*p_id, (char)(((p_id[3] >> 0xC) & 0xF) + 1));
+          v13 = *p_id;
+          p_id[4] = (8 * weaponId2ChargeNumRet) | p_id[4] & 7;
           if ( v13 == ItemMgr.m_wep_id_10 )
             pPL->Wep_7D8->m_pWep_34->endReload(pPL->Wep_7D8->m_pWep_34, 0);
         }
-        if ( ItemMgr.m_pWep_C == shop_310->m_p_item_24 )
-          cItemMgr::arm(&ItemMgr, shop_310->m_p_item_24);
-        pG->goldAmount_4FA8 -= shop_310->m_lv_cost_28;
-        v2 = a2;
-        shopStrPlay(msg_tbl[0x19].snd_no_1, a2);
+        if ( ItemMgr.m_pWep_C == shop->m_p_item_24 )
+          cItemMgr::arm(&ItemMgr, shop->m_p_item_24);
+        pG->goldAmount_4FA8 -= shop->m_lv_cost_28;
+        subScreen2 = subScreen;
+        shopStrPlay(msg_tbl[0x19].snd_no_1, subScreen);
         SndCall(0, 0x18u, 0, 0, 0, 0);
       }
       if ( *this->children_8 )
       {
-        this->quit(this, v2);
-        v14 = *this->children_8;
-        this->next_C = v14;
-        v14->init(v14, v2);
+        this->quit(this, subScreen2);
+        children2 = *this->children_8;
+        this->next_C = children2;
+        children2->init(children2, subScreen2);
         this->next_C->next_C = this->next_C;
       }
       return;
     }
     lo = Key.btn_trg_20.lo;
   }
-  if ( msgtbl_no_1C == 0x18 && (lo & 0x80000000) != 0 )
+  if ( msgtbl_no == 0x18 && (lo & 0x80000000) != 0 )
   {
     MessageControl::Delete(&cMesCtrl, 1);
-    Widget_SUB_SCREEN_::transit(this, 0, a2);
+    Widget_SUB_SCREEN_::transit(this, 0, subScreen);
 LABEL_22:
     SndCall(0, 5u, 0, 0, 0, 0);
   }
@@ -5523,63 +5523,63 @@ LABEL_22:
 // 1.1.0 FO: 0x00396D50 | RVA: 0x00397950 | VA: 0x00797950 | code: same
 // called by: BuyItemNum::move, BuyMenuSelect::move, SellMenuSelect::init, SellMenuSelect::move, ShopTopMenu::init
 //======================================================================
-void __cdecl dispItem(unsigned __int16 a1, char a2)
+void dispItem(uint16_t item_id, char a2)
 {
-  ID_UNIT *v2; // eax
-  ID_UNIT *v3; // esi
-  cModel *v4; // edi
-  int v5; // eax
-  _modelSet *v6; // eax
-  Vec a4; // [esp+Ch] [ebp-1Ch] BYREF
-  Vec a5; // [esp+18h] [ebp-10h] BYREF
+  ID_UNIT *unit;
+  ID_UNIT *unit2;
+  cModel *model;
+  int itemTexNoRet;
+  _modelSet *_modelSet2;
+  Vec vec2;
+  Vec vec3;
 
-  v2 = IDSystem::unitPtr(&IdSub, 0xF3u, IDC_SSCRN_CKPT_0);
-  v3 = v2;
+  unit = IDSystem::unitPtr(&IdSub, 0xF3u, IDC_SSCRN_CKPT_0);
+  unit2 = unit;
   if ( MapMgr.m_nArray_8 > 1 )
-    v4 = (cMap *)((char *)MapMgr.m_Array_4 + MapMgr.m_blockSize_C);
+    model = (cMap *)((char *)MapMgr.m_Array_4 + MapMgr.m_blockSize_C);
   else
-    v4 = 0;
+    model = 0;
   if ( a2 )
   {
-    v5 = itemTexNo_0(a1);
-    if ( v5 )
+    itemTexNoRet = itemTexNo_0(item_id);
+    if ( itemTexNoRet )
     {
-      v3->be_flag_0 |= 8u;
-      v3->tex_flag_8B |= 2u;
-      v3->texNo_7A = v5;
-      v4->be_flag_4 &= ~2u;
+      unit2->be_flag_0 |= 8u;
+      unit2->tex_flag_8B |= 2u;
+      unit2->texNo_7A = itemTexNoRet;
+      model->be_flag_4 &= ~2u;
     }
     else
     {
-      v3->be_flag_0 &= ~8u;
-      v6 = searchItemModelData(a1, piece_info);
-      if ( v6 )
+      unit2->be_flag_0 &= ~8u;
+      _modelSet2 = searchItemModelData(item_id, piece_info);
+      if ( _modelSet2 )
       {
-        cModel::modelInit(v4, (cModelData *)v6->bin_addr_0, v6->tpl_addr_4);
-        a4.x = 0.0;
-        a4.y = 0.0;
-        a4.z = 0.0;
-        a5.x = 1000.0;
-        a5.y = 1000.0;
-        a5.z = 0.0;
-        cLightInfo::init2(&v4->LightInfo_164, 0, 0, &a4, &a5, 0x10u);
-        v4->CullMode_135 = 2;
-        v4->ot_type_12F = 6;
-        setOrientation((float *)v4, a1);
+        cModel::modelInit(model, (cModelData *)_modelSet2->bin_addr_0, _modelSet2->tpl_addr_4);
+        vec2.x = 0.0;
+        vec2.y = 0.0;
+        vec2.z = 0.0;
+        vec3.x = 1000.0;
+        vec3.y = 1000.0;
+        vec3.z = 0.0;
+        cLightInfo::init2(&model->LightInfo_164, 0, 0, &vec2, &vec3, 0x10u);
+        model->CullMode_135 = 2;
+        model->ot_type_12F = 6;
+        setOrientation((float *)model, item_id);
         moveItem();
-        v4->be_flag_4 |= 2u;
+        model->be_flag_4 |= 2u;
       }
       else
       {
-        v4->be_flag_4 &= ~2u;
+        model->be_flag_4 &= ~2u;
       }
       qmemcpy(&itemCamera, &pG->Camera_74, sizeof(itemCamera));
     }
   }
   else
   {
-    v2->be_flag_0 &= ~8u;
-    v4->be_flag_4 &= ~2u;
+    unit->be_flag_0 &= ~8u;
+    model->be_flag_4 &= ~2u;
   }
 }
 
@@ -5588,12 +5588,13 @@ void __cdecl dispItem(unsigned __int16 a1, char a2)
 // FO: 0x00395DE0 | RVA: 0x003969E0 | VA: 0x007969E0 | address: VERIFIED
 // 1.1.0 FO: 0x00396ED0 | RVA: 0x00397AD0 | VA: 0x00797AD0 | code: same
 // called by: SsShopMain::init
+// call: cMap *__usercall shopModelAlloc@<eax>(SUB_SCREEN *a1@<eax>)
 //======================================================================
-cMap *__usercall shopModelAlloc@<eax>(SUB_SCREEN *a1@<eax>)
+cMap *shopModelAlloc(SUB_SCREEN *subScreen)
 {
-  pzlPlayer *puzzlePlayer_2AC; // ebx
-  uint32_t v2; // esi
-  cModelInfo *v3; // eax
+  pzlPlayer *puzzlePlayer;
+  uint32_t v2;
+  cModelInfo *modelInfo;
   void *(__thiscall *memAlloc)(cManager_cParts_ *__hidden, uint32_t); // eax
   void (__thiscall *memClear)(cManager_cParts_ *__hidden, void *, uint32_t); // eax
   void *(__thiscall *v6)(cManager_cMap_ *__hidden, uint32_t); // eax
@@ -5604,20 +5605,20 @@ cMap *__usercall shopModelAlloc@<eax>(SUB_SCREEN *a1@<eax>)
   cMap *m_pAlive_14; // eax
   pzlPlayer *v12; // [esp+Ch] [ebp-4h]
 
-  a1->model_flag_38 |= 1u;
-  puzzlePlayer_2AC = a1->puzzlePlayer_2AC;
+  subScreen->model_flag_38 |= 1u;
+  puzzlePlayer = subScreen->puzzlePlayer_2AC;
   sscrnModInfoMgr.m_Array_4 = 0;
   sscrnModInfoMgr.m_nArray_8 = 0;
   sscrnModInfoMgr.m_pAlive_14 = 0;
-  v2 = puzzlePlayer_2AC->m_piece_max_C + 5;
-  v12 = puzzlePlayer_2AC;
-  v3 = (cModelInfo *)((int (__thiscall *)(cModInfoMgr *, uint32_t))sscrnModInfoMgr.memAlloc)(
+  v2 = puzzlePlayer->m_piece_max_C + 5;
+  v12 = puzzlePlayer;
+  modelInfo = (cModelInfo *)((int (__thiscall *)(cModInfoMgr *, uint32_t))sscrnModInfoMgr.memAlloc)(
                        &sscrnModInfoMgr,
                        v2 * sscrnModInfoMgr.m_blockSize_C);
-  sscrnModInfoMgr.m_Array_4 = v3;
+  sscrnModInfoMgr.m_Array_4 = modelInfo;
   sscrnModInfoMgr.m_nArray_8 = v2;
   if ( v2 )
-    sscrnModInfoMgr.memClear(&sscrnModInfoMgr, v3, v2 * sscrnModInfoMgr.m_blockSize_C);
+    sscrnModInfoMgr.memClear(&sscrnModInfoMgr, modelInfo, v2 * sscrnModInfoMgr.m_blockSize_C);
   memAlloc = sscrnPartsMgr.memAlloc;
   sscrnPartsMgr.m_Array_4 = 0;
   sscrnPartsMgr.m_nArray_8 = 0;
@@ -5632,7 +5633,7 @@ cMap *__usercall shopModelAlloc@<eax>(SUB_SCREEN *a1@<eax>)
   MapMgr.m_Array_4 = 0;
   MapMgr.m_nArray_8 = 0;
   MapMgr.m_pAlive_14 = 0;
-  v7 = puzzlePlayer_2AC->m_piece_max_C + 5;
+  v7 = puzzlePlayer->m_piece_max_C + 5;
   result = (cMap *)v6(&MapMgr, v7 * MapMgr.m_blockSize_C);
   MapMgr.m_Array_4 = result;
   MapMgr.m_nArray_8 = v7;
@@ -5678,272 +5679,273 @@ LABEL_11:
 // FO: 0x00396020 | RVA: 0x00396C20 | VA: 0x00796C20 | address: VERIFIED
 // 1.1.0 FO: 0x00397110 | RVA: 0x00397D10 | VA: 0x00797D10 | code: changed
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall SsShopMain::init(SsShopMain *this, SUB_SCREEN *a2)
+void SsShopMain::init(SsShopMain *this, SUB_SCREEN *subScreen)
 {
-  PzzlThinking *v3; // eax
-  PzzlThinking *v4; // eax
-  PieceSelect *v5; // eax
-  PieceSelect *v6; // eax
-  CaseChange *v7; // eax
-  CaseChange *v8; // eax
-  ShopTopMenu *v9; // eax
-  ShopTopMenu *v10; // eax
-  LvUpMenuSelect *v11; // eax
-  LvUpMenuSelect *v12; // eax
-  LvUpItemSelect *v13; // eax
-  LvUpItemSelect *v14; // eax
-  LvUpConfirm *v15; // eax
-  LvUpConfirm *v16; // eax
-  SellMenuSelect *v17; // eax
-  SellMenuSelect *v18; // eax
-  SellItemNum *v19; // eax
-  SellItemNum *v20; // eax
-  SellConfirm *v21; // eax
-  SellConfirm *v22; // eax
-  BuyMenuSelect *v23; // eax
-  BuyMenuSelect *v24; // eax
-  BuyItemNum *v25; // eax
-  BuyItemNum *v26; // eax
-  BuyConfirm *v27; // eax
-  BuyConfirm *v28; // eax
-  BuyPuzzleEnd *v29; // eax
-  BuyPuzzleEnd *v30; // eax
-  PzzlThinking *pzzlThinking_10; // eax
-  PieceSelect *pieceSelect_1C; // eax
-  PieceSelect *v33; // eax
-  PieceSelect *v34; // eax
-  ShopTopMenu *shopTopMenu_24; // eax
-  ShopTopMenu *v36; // eax
-  ShopTopMenu *v37; // eax
-  LvUpMenuSelect *lvUpMenuSelect_44; // eax
-  LvUpMenuSelect *v39; // eax
-  LvUpItemSelect *lvUpItemSelect_48; // eax
-  LvUpItemSelect *v41; // eax
-  LvUpConfirm *lvUpConfirm_4C; // eax
-  SellMenuSelect *sellMenuSelect_28; // eax
-  SellMenuSelect *v44; // eax
-  SellItemNum *sellItemNum_2C; // eax
-  SellItemNum *v46; // eax
-  SellConfirm *sellConfirm_30; // eax
-  BuyMenuSelect *buyMenuSelect_34; // eax
-  BuyMenuSelect *v49; // eax
-  BuyItemNum *buyItemNum_38; // eax
-  BuyItemNum *v51; // eax
-  BuyItemNum *v52; // eax
-  BuyConfirm *buyConfirm_3C; // eax
-  BuyConfirm *v54; // eax
-  BuyConfirm *v55; // eax
-  BuyPuzzleEnd *buyPuzzleEnd_40; // eax
-  BuyPuzzleEnd *v57; // eax
-  CaseChange *caseChange_20; // eax
-  Merchant *v59; // eax
-  Merchant *v60; // eax
-  MSG_QUE **v61; // ebx
-  int i; // ebx
-  ID_FILE_HEADER *v63; // edx
-  int j; // ebx
-  ID_UNIT *v65; // eax
-  ID_UNIT *v66; // eax
-  ID_UNIT *v67; // eax
-  ID_UNIT *v68; // eax
-  ID_UNIT *v69; // eax
-  int k; // ebx
-  ID_UNIT *v71; // eax
-  ID_UNIT *v72; // eax
-  ID_UNIT *v73; // eax
-  ID_UNIT *v74; // eax
-  ID_UNIT *v75; // eax
-  ID_UNIT *v76; // eax
-  ID_UNIT *v77; // eax
-  pzlPlayer *v78; // eax
-  pzlPlayer *v79; // ebx
-  SSCRN_SHOP *v80; // eax
-  ShopTopMenu *v81; // ecx
-  MdtHeader_mb *v82; // ecx
-  uint8_t *ssPzzlMain_1E0; // eax
-  int v84; // edx
-  uint32_t board_size_2AA; // [esp-4h] [ebp-10h]
+  PzzlThinking *pzzlThinking;
+  PzzlThinking *pzzlThinking2;
+  PieceSelect *pieceSelect;
+  PieceSelect *pieceSelect2;
+  CaseChange *caseChange;
+  CaseChange *caseChange2;
+  ShopTopMenu *shopTopMenu;
+  ShopTopMenu *shopTopMenu2;
+  LvUpMenuSelect *lvUpMenuSelect;
+  LvUpMenuSelect *lvUpMenuSelect2;
+  LvUpItemSelect *lvUpItemSelect;
+  LvUpItemSelect *lvUpItemSelect2;
+  LvUpConfirm *lvUpConfirm;
+  LvUpConfirm *lvUpConfirm2;
+  SellMenuSelect *sellMenuSelect;
+  SellMenuSelect *sellMenuSelect2;
+  SellItemNum *sellItemNum;
+  SellItemNum *sellItemNum2;
+  SellConfirm *sellConfirm;
+  SellConfirm *sellConfirm2;
+  BuyMenuSelect *buyMenuSelect;
+  BuyMenuSelect *buyMenuSelect2;
+  BuyItemNum *buyItemNum;
+  BuyItemNum *buyItemNum2;
+  BuyConfirm *buyConfirm;
+  BuyConfirm *buyConfirm2;
+  BuyPuzzleEnd *buyPuzzleEnd;
+  BuyPuzzleEnd *buyPuzzleEnd2;
+  PzzlThinking *pzzlThinking3;
+  PieceSelect *pieceSelect3;
+  PieceSelect *pieceSelect4;
+  PieceSelect *pieceSelect5;
+  ShopTopMenu *shopTopMenu3;
+  ShopTopMenu *shopTopMenu4;
+  ShopTopMenu *shopTopMenu5;
+  LvUpMenuSelect *lvUpMenuSelect3;
+  LvUpMenuSelect *lvUpMenuSelect4;
+  LvUpItemSelect *lvUpItemSelect3;
+  LvUpItemSelect *lvUpItemSelect4;
+  LvUpConfirm *lvUpConfirm3;
+  SellMenuSelect *sellMenuSelect3;
+  SellMenuSelect *sellMenuSelect4;
+  SellItemNum *sellItemNum3;
+  SellItemNum *sellItemNum4;
+  SellConfirm *sellConfirm3;
+  BuyMenuSelect *buyMenuSelect3;
+  BuyMenuSelect *buyMenuSelect4;
+  BuyItemNum *buyItemNum3;
+  BuyItemNum *buyItemNum4;
+  BuyItemNum *buyItemNum5;
+  BuyConfirm *buyConfirm3;
+  BuyConfirm *buyConfirm4;
+  BuyConfirm *buyConfirm5;
+  BuyPuzzleEnd *buyPuzzleEnd3;
+  BuyPuzzleEnd *buyPuzzleEnd4;
+  CaseChange *caseChange3;
+  Merchant *merchant;
+  Merchant *merchant2;
+  MSG_QUE **v61;
+  int i;
+  ID_FILE_HEADER *p_cmmnPointer;
+  int j;
+  ID_UNIT *unit;
+  ID_UNIT *unit2;
+  ID_UNIT *unit3;
+  ID_UNIT *unit4;
+  ID_UNIT *unit5;
+  int k;
+  ID_UNIT *unit6;
+  ID_UNIT *unit7;
+  ID_UNIT *unit8;
+  ID_UNIT *unit9;
+  ID_UNIT *unit10;
+  ID_UNIT *unit11;
+  ID_UNIT *unit12;
+  pzlPlayer *pzlPlayer2;
+  pzlPlayer *pzlPlayer3;
+  SSCRN_SHOP *sscrnShop;
+  ShopTopMenu *shopTopMenu6;
+  MdtHeader_mb *p_cmmnPointer2;
+  uint8_t *ssPzzlMain;
+  int v84;
+  uint32_t board_size;
 
-  v3 = (PzzlThinking *)operator new(0x10u);
-  if ( v3 )
-    v4 = PzzlThinking::PzzlThinking(v3);
+  pzzlThinking = (PzzlThinking *)operator new(0x10u);
+  if ( pzzlThinking )
+    pzzlThinking2 = PzzlThinking::PzzlThinking(pzzlThinking);
   else
-    v4 = 0;
-  this->pzzlThinking_10 = v4;
-  v5 = (PieceSelect *)operator new(0x18u);
-  if ( v5 )
-    v6 = PieceSelect::PieceSelect(v5);
+    pzzlThinking2 = 0;
+  this->pzzlThinking_10 = pzzlThinking2;
+  pieceSelect = (PieceSelect *)operator new(0x18u);
+  if ( pieceSelect )
+    pieceSelect2 = PieceSelect::PieceSelect(pieceSelect);
   else
-    v6 = 0;
-  this->pieceSelect_1C = v6;
-  v7 = (CaseChange *)operator new(0x30u);
-  if ( v7 )
-    v8 = CaseChange::CaseChange(v7);
+    pieceSelect2 = 0;
+  this->pieceSelect_1C = pieceSelect2;
+  caseChange = (CaseChange *)operator new(0x30u);
+  if ( caseChange )
+    caseChange2 = CaseChange::CaseChange(caseChange);
   else
-    v8 = 0;
-  this->caseChange_20 = v8;
-  v9 = (ShopTopMenu *)operator new(0x30u);
-  if ( v9 )
-    v10 = ShopTopMenu::ShopTopMenu(v9);
+    caseChange2 = 0;
+  this->caseChange_20 = caseChange2;
+  shopTopMenu = (ShopTopMenu *)operator new(0x30u);
+  if ( shopTopMenu )
+    shopTopMenu2 = ShopTopMenu::ShopTopMenu(shopTopMenu);
   else
-    v10 = 0;
-  this->shopTopMenu_24 = v10;
-  v11 = (LvUpMenuSelect *)operator new(0x14u);
-  if ( v11 )
-    v12 = LvUpMenuSelect::LvUpMenuSelect(v11);
+    shopTopMenu2 = 0;
+  this->shopTopMenu_24 = shopTopMenu2;
+  lvUpMenuSelect = (LvUpMenuSelect *)operator new(0x14u);
+  if ( lvUpMenuSelect )
+    lvUpMenuSelect2 = LvUpMenuSelect::LvUpMenuSelect(lvUpMenuSelect);
   else
-    v12 = 0;
-  this->lvUpMenuSelect_44 = v12;
-  v13 = (LvUpItemSelect *)operator new(0x10u);
-  if ( v13 )
-    v14 = LvUpItemSelect::LvUpItemSelect(v13);
+    lvUpMenuSelect2 = 0;
+  this->lvUpMenuSelect_44 = lvUpMenuSelect2;
+  lvUpItemSelect = (LvUpItemSelect *)operator new(0x10u);
+  if ( lvUpItemSelect )
+    lvUpItemSelect2 = LvUpItemSelect::LvUpItemSelect(lvUpItemSelect);
   else
-    v14 = 0;
-  this->lvUpItemSelect_48 = v14;
-  v15 = (LvUpConfirm *)operator new(0x20u);
-  if ( v15 )
-    v16 = LvUpConfirm::LvUpConfirm(v15);
+    lvUpItemSelect2 = 0;
+  this->lvUpItemSelect_48 = lvUpItemSelect2;
+  lvUpConfirm = (LvUpConfirm *)operator new(0x20u);
+  if ( lvUpConfirm )
+    lvUpConfirm2 = LvUpConfirm::LvUpConfirm(lvUpConfirm);
   else
-    v16 = 0;
-  this->lvUpConfirm_4C = v16;
-  v17 = (SellMenuSelect *)operator new(0x14u);
-  if ( v17 )
-    v18 = SellMenuSelect::SellMenuSelect(v17);
+    lvUpConfirm2 = 0;
+  this->lvUpConfirm_4C = lvUpConfirm2;
+  sellMenuSelect = (SellMenuSelect *)operator new(0x14u);
+  if ( sellMenuSelect )
+    sellMenuSelect2 = SellMenuSelect::SellMenuSelect(sellMenuSelect);
   else
-    v18 = 0;
-  this->sellMenuSelect_28 = v18;
-  v19 = (SellItemNum *)operator new(0x14u);
-  if ( v19 )
-    v20 = SellItemNum::SellItemNum(v19);
+    sellMenuSelect2 = 0;
+  this->sellMenuSelect_28 = sellMenuSelect2;
+  sellItemNum = (SellItemNum *)operator new(0x14u);
+  if ( sellItemNum )
+    sellItemNum2 = SellItemNum::SellItemNum(sellItemNum);
   else
-    v20 = 0;
-  this->sellItemNum_2C = v20;
-  v21 = (SellConfirm *)operator new(0x14u);
-  if ( v21 )
-    v22 = SellConfirm::SellConfirm(v21);
+    sellItemNum2 = 0;
+  this->sellItemNum_2C = sellItemNum2;
+  sellConfirm = (SellConfirm *)operator new(0x14u);
+  if ( sellConfirm )
+    sellConfirm2 = SellConfirm::SellConfirm(sellConfirm);
   else
-    v22 = 0;
-  this->sellConfirm_30 = v22;
-  v23 = (BuyMenuSelect *)operator new(0x14u);
-  if ( v23 )
-    v24 = BuyMenuSelect::BuyMenuSelect(v23);
+    sellConfirm2 = 0;
+  this->sellConfirm_30 = sellConfirm2;
+  buyMenuSelect = (BuyMenuSelect *)operator new(0x14u);
+  if ( buyMenuSelect )
+    buyMenuSelect2 = BuyMenuSelect::BuyMenuSelect(buyMenuSelect);
   else
-    v24 = 0;
-  this->buyMenuSelect_34 = v24;
-  v25 = (BuyItemNum *)operator new(0x20u);
-  if ( v25 )
-    v26 = BuyItemNum::BuyItemNum(v25);
+    buyMenuSelect2 = 0;
+  this->buyMenuSelect_34 = buyMenuSelect2;
+  buyItemNum = (BuyItemNum *)operator new(0x20u);
+  if ( buyItemNum )
+    buyItemNum2 = BuyItemNum::BuyItemNum(buyItemNum);
   else
-    v26 = 0;
-  this->buyItemNum_38 = v26;
-  v27 = (BuyConfirm *)operator new(0x18u);
-  if ( v27 )
-    v28 = BuyConfirm::BuyConfirm(v27);
+    buyItemNum2 = 0;
+  this->buyItemNum_38 = buyItemNum2;
+  buyConfirm = (BuyConfirm *)operator new(0x18u);
+  if ( buyConfirm )
+    buyConfirm2 = BuyConfirm::BuyConfirm(buyConfirm);
   else
-    v28 = 0;
-  this->buyConfirm_3C = v28;
-  v29 = (BuyPuzzleEnd *)operator new(0x14u);
-  if ( v29 )
-    v30 = BuyPuzzleEnd::BuyPuzzleEnd(v29);
+    buyConfirm2 = 0;
+  this->buyConfirm_3C = buyConfirm2;
+  buyPuzzleEnd = (BuyPuzzleEnd *)operator new(0x14u);
+  if ( buyPuzzleEnd )
+    buyPuzzleEnd2 = BuyPuzzleEnd::BuyPuzzleEnd(buyPuzzleEnd);
   else
-    v30 = 0;
-  this->buyPuzzleEnd_40 = v30;
+    buyPuzzleEnd2 = 0;
+  this->buyPuzzleEnd_40 = buyPuzzleEnd2;
   this->caseChange_20->field_1C = 1;
   this->caseChange_20->func_start_init_20 = (DWORD)case_change_start_init;
   this->caseChange_20->func_anima_check_24 = (DWORD)case_change_anima_check;
   this->caseChange_20->func_end_init_28 = (DWORD)case_change_end_init;
   this->caseChange_20->func_anima_check_2C = (DWORD)case_change_anima_check;
-  pzzlThinking_10 = this->pzzlThinking_10;
-  if ( pzzlThinking_10->maxNumChildren_4 > 0 )
-    *pzzlThinking_10->children_8 = this->pieceSelect_1C;
-  pieceSelect_1C = this->pieceSelect_1C;
-  if ( pieceSelect_1C->maxNumChildren_4 > 2 )
-    *((_DWORD *)pieceSelect_1C->children_8 + 2) = this->pzzlThinking_10;
-  v33 = this->pieceSelect_1C;
-  if ( v33->maxNumChildren_4 > 3 )
-    *((_DWORD *)v33->children_8 + 3) = this->caseChange_20;
-  v34 = this->pieceSelect_1C;
-  if ( v34->maxNumChildren_4 > 0 )
-    *v34->children_8 = this->buyPuzzleEnd_40;
-  shopTopMenu_24 = this->shopTopMenu_24;
-  if ( shopTopMenu_24->maxNumChildren_4 > 0 )
-    *shopTopMenu_24->children_8 = this->sellMenuSelect_28;
-  v36 = this->shopTopMenu_24;
-  if ( v36->maxNumChildren_4 > 1 )
-    *((_DWORD *)v36->children_8 + 1) = this->buyMenuSelect_34;
-  v37 = this->shopTopMenu_24;
-  if ( v37->maxNumChildren_4 > 2 )
-    *((_DWORD *)v37->children_8 + 2) = this->lvUpMenuSelect_44;
-  lvUpMenuSelect_44 = this->lvUpMenuSelect_44;
-  if ( lvUpMenuSelect_44->maxNumChildren_4 > 0 )
-    *lvUpMenuSelect_44->children_8 = this->lvUpItemSelect_48;
-  v39 = this->lvUpMenuSelect_44;
-  if ( v39->maxNumChildren_4 > 1 )
-    *((_DWORD *)v39->children_8 + 1) = this->shopTopMenu_24;
-  lvUpItemSelect_48 = this->lvUpItemSelect_48;
-  if ( lvUpItemSelect_48->maxNumChildren_4 > 0 )
-    *lvUpItemSelect_48->children_8 = this->lvUpConfirm_4C;
-  v41 = this->lvUpItemSelect_48;
-  if ( v41->maxNumChildren_4 > 1 )
-    *((_DWORD *)v41->children_8 + 1) = this->lvUpMenuSelect_44;
-  lvUpConfirm_4C = this->lvUpConfirm_4C;
-  if ( lvUpConfirm_4C->maxNumChildren_4 > 0 )
-    *lvUpConfirm_4C->children_8 = this->lvUpItemSelect_48;
-  sellMenuSelect_28 = this->sellMenuSelect_28;
-  if ( sellMenuSelect_28->maxNumChildren_4 > 0 )
-    *sellMenuSelect_28->children_8 = this->sellItemNum_2C;
-  v44 = this->sellMenuSelect_28;
-  if ( v44->maxNumChildren_4 > 1 )
-    *((_DWORD *)v44->children_8 + 1) = this->shopTopMenu_24;
-  sellItemNum_2C = this->sellItemNum_2C;
-  if ( sellItemNum_2C->maxNumChildren_4 > 0 )
-    *sellItemNum_2C->children_8 = this->sellConfirm_30;
-  v46 = this->sellItemNum_2C;
-  if ( v46->maxNumChildren_4 > 1 )
-    *((_DWORD *)v46->children_8 + 1) = this->sellMenuSelect_28;
-  sellConfirm_30 = this->sellConfirm_30;
-  if ( sellConfirm_30->maxNumChildren_4 > 0 )
-    *sellConfirm_30->children_8 = this->sellMenuSelect_28;
-  buyMenuSelect_34 = this->buyMenuSelect_34;
-  if ( buyMenuSelect_34->maxNumChildren_4 > 0 )
-    *buyMenuSelect_34->children_8 = this->buyItemNum_38;
-  v49 = this->buyMenuSelect_34;
-  if ( v49->maxNumChildren_4 > 1 )
-    *((_DWORD *)v49->children_8 + 1) = this->shopTopMenu_24;
-  buyItemNum_38 = this->buyItemNum_38;
-  if ( buyItemNum_38->maxNumChildren_4 > 0 )
-    *buyItemNum_38->children_8 = this->buyConfirm_3C;
-  v51 = this->buyItemNum_38;
-  if ( v51->maxNumChildren_4 > 1 )
-    *((_DWORD *)v51->children_8 + 1) = this->buyMenuSelect_34;
-  v52 = this->buyItemNum_38;
-  if ( v52->maxNumChildren_4 > 2 )
-    *((_DWORD *)v52->children_8 + 2) = this->pzzlThinking_10;
-  buyConfirm_3C = this->buyConfirm_3C;
-  if ( buyConfirm_3C->maxNumChildren_4 > 0 )
-    *buyConfirm_3C->children_8 = this->buyMenuSelect_34;
-  v54 = this->buyConfirm_3C;
-  if ( v54->maxNumChildren_4 > 1 )
-    *((_DWORD *)v54->children_8 + 1) = this->caseChange_20;
-  v55 = this->buyConfirm_3C;
-  if ( v55->maxNumChildren_4 > 2 )
-    *((_DWORD *)v55->children_8 + 2) = this->pzzlThinking_10;
-  buyPuzzleEnd_40 = this->buyPuzzleEnd_40;
-  if ( buyPuzzleEnd_40->maxNumChildren_4 > 0 )
-    *buyPuzzleEnd_40->children_8 = this->buyConfirm_3C;
-  v57 = this->buyPuzzleEnd_40;
-  if ( v57->maxNumChildren_4 > 1 )
-    *((_DWORD *)v57->children_8 + 1) = this->buyMenuSelect_34;
-  caseChange_20 = this->caseChange_20;
-  if ( caseChange_20->maxNumChildren_4 > 0 )
-    *caseChange_20->children_8 = this->buyMenuSelect_34;
-  v59 = (Merchant *)operator new(0x914u);
-  if ( v59 )
-    v60 = Merchant::Merchant(v59, &merchantChar);
+  pzzlThinking3 = this->pzzlThinking_10;
+  if ( pzzlThinking3->maxNumChildren_4 > 0 )
+    *pzzlThinking3->children_8 = this->pieceSelect_1C;
+  pieceSelect3 = this->pieceSelect_1C;
+  if ( pieceSelect3->maxNumChildren_4 > 2 )
+    *((uint32_t *)pieceSelect3->children_8 + 2) = this->pzzlThinking_10;
+  pieceSelect4 = this->pieceSelect_1C;
+  if ( pieceSelect4->maxNumChildren_4 > 3 )
+    *((uint32_t *)pieceSelect4->children_8 + 3) = this->caseChange_20;
+  pieceSelect5 = this->pieceSelect_1C;
+  if ( pieceSelect5->maxNumChildren_4 > 0 )
+    *pieceSelect5->children_8 = this->buyPuzzleEnd_40;
+  shopTopMenu3 = this->shopTopMenu_24;
+  if ( shopTopMenu3->maxNumChildren_4 > 0 )
+    *shopTopMenu3->children_8 = this->sellMenuSelect_28;
+  shopTopMenu4 = this->shopTopMenu_24;
+  if ( shopTopMenu4->maxNumChildren_4 > 1 )
+    *((uint32_t *)shopTopMenu4->children_8 + 1) = this->buyMenuSelect_34;
+  shopTopMenu5 = this->shopTopMenu_24;
+  if ( shopTopMenu5->maxNumChildren_4 > 2 )
+    *((uint32_t *)shopTopMenu5->children_8 + 2) = this->lvUpMenuSelect_44;
+  lvUpMenuSelect3 = this->lvUpMenuSelect_44;
+  if ( lvUpMenuSelect3->maxNumChildren_4 > 0 )
+    *lvUpMenuSelect3->children_8 = this->lvUpItemSelect_48;
+  lvUpMenuSelect4 = this->lvUpMenuSelect_44;
+  if ( lvUpMenuSelect4->maxNumChildren_4 > 1 )
+    *((uint32_t *)lvUpMenuSelect4->children_8 + 1) = this->shopTopMenu_24;
+  lvUpItemSelect3 = this->lvUpItemSelect_48;
+  if ( lvUpItemSelect3->maxNumChildren_4 > 0 )
+    *lvUpItemSelect3->children_8 = this->lvUpConfirm_4C;
+  lvUpItemSelect4 = this->lvUpItemSelect_48;
+  if ( lvUpItemSelect4->maxNumChildren_4 > 1 )
+    *((uint32_t *)lvUpItemSelect4->children_8 + 1) = this->lvUpMenuSelect_44;
+  lvUpConfirm3 = this->lvUpConfirm_4C;
+  if ( lvUpConfirm3->maxNumChildren_4 > 0 )
+    *lvUpConfirm3->children_8 = this->lvUpItemSelect_48;
+  sellMenuSelect3 = this->sellMenuSelect_28;
+  if ( sellMenuSelect3->maxNumChildren_4 > 0 )
+    *sellMenuSelect3->children_8 = this->sellItemNum_2C;
+  sellMenuSelect4 = this->sellMenuSelect_28;
+  if ( sellMenuSelect4->maxNumChildren_4 > 1 )
+    *((uint32_t *)sellMenuSelect4->children_8 + 1) = this->shopTopMenu_24;
+  sellItemNum3 = this->sellItemNum_2C;
+  if ( sellItemNum3->maxNumChildren_4 > 0 )
+    *sellItemNum3->children_8 = this->sellConfirm_30;
+  sellItemNum4 = this->sellItemNum_2C;
+  if ( sellItemNum4->maxNumChildren_4 > 1 )
+    *((uint32_t *)sellItemNum4->children_8 + 1) = this->sellMenuSelect_28;
+  sellConfirm3 = this->sellConfirm_30;
+  if ( sellConfirm3->maxNumChildren_4 > 0 )
+    *sellConfirm3->children_8 = this->sellMenuSelect_28;
+  buyMenuSelect3 = this->buyMenuSelect_34;
+  if ( buyMenuSelect3->maxNumChildren_4 > 0 )
+    *buyMenuSelect3->children_8 = this->buyItemNum_38;
+  buyMenuSelect4 = this->buyMenuSelect_34;
+  if ( buyMenuSelect4->maxNumChildren_4 > 1 )
+    *((uint32_t *)buyMenuSelect4->children_8 + 1) = this->shopTopMenu_24;
+  buyItemNum3 = this->buyItemNum_38;
+  if ( buyItemNum3->maxNumChildren_4 > 0 )
+    *buyItemNum3->children_8 = this->buyConfirm_3C;
+  buyItemNum4 = this->buyItemNum_38;
+  if ( buyItemNum4->maxNumChildren_4 > 1 )
+    *((uint32_t *)buyItemNum4->children_8 + 1) = this->buyMenuSelect_34;
+  buyItemNum5 = this->buyItemNum_38;
+  if ( buyItemNum5->maxNumChildren_4 > 2 )
+    *((uint32_t *)buyItemNum5->children_8 + 2) = this->pzzlThinking_10;
+  buyConfirm3 = this->buyConfirm_3C;
+  if ( buyConfirm3->maxNumChildren_4 > 0 )
+    *buyConfirm3->children_8 = this->buyMenuSelect_34;
+  buyConfirm4 = this->buyConfirm_3C;
+  if ( buyConfirm4->maxNumChildren_4 > 1 )
+    *((uint32_t *)buyConfirm4->children_8 + 1) = this->caseChange_20;
+  buyConfirm5 = this->buyConfirm_3C;
+  if ( buyConfirm5->maxNumChildren_4 > 2 )
+    *((uint32_t *)buyConfirm5->children_8 + 2) = this->pzzlThinking_10;
+  buyPuzzleEnd3 = this->buyPuzzleEnd_40;
+  if ( buyPuzzleEnd3->maxNumChildren_4 > 0 )
+    *buyPuzzleEnd3->children_8 = this->buyConfirm_3C;
+  buyPuzzleEnd4 = this->buyPuzzleEnd_40;
+  if ( buyPuzzleEnd4->maxNumChildren_4 > 1 )
+    *((uint32_t *)buyPuzzleEnd4->children_8 + 1) = this->buyMenuSelect_34;
+  caseChange3 = this->caseChange_20;
+  if ( caseChange3->maxNumChildren_4 > 0 )
+    *caseChange3->children_8 = this->buyMenuSelect_34;
+  merchant = (Merchant *)operator new(0x914u);
+  if ( merchant )
+    merchant2 = Merchant::Merchant(merchant, &merchantChar);
   else
-    v60 = 0;
-  a2->merchant_314 = v60;
+    merchant2 = 0;
+  subScreen->merchant_314 = merchant2;
   v61 = g_ssQueue;
   do
     *v61++ = (MSG_QUE *)mem_alloc(0x2000u, 0, 0, 1, 0xDu);
@@ -5953,12 +5955,12 @@ void __thiscall SsShopMain::init(SsShopMain *this, SUB_SCREEN *a2)
   cMesCtrl.m_Msg_8[9].m_queue_D0 = g_ssQueue[1];
   cMesCtrl.m_Msg_8[0xB].m_queue_D0 = g_ssQueue[3];
   cMesCtrl.m_Msg_8[0xC].m_queue_D0 = g_ssQueue[4];
-  puzzleCameraInit(a2, &pG->Camera_74);
-  IdTexDataLoad((uint32_t)&a2->ssPzzlMain_1E0[*((_DWORD *)a2->ssPzzlMain_1E0 + 0x19A)], (TEX_OWNER)9);
-  IdTexDataLoad((uint32_t)&a2->pShopDat_200[*((_DWORD *)a2->pShopDat_200 + 4)], (TEX_OWNER)9);
+  puzzleCameraInit(subScreen, &pG->Camera_74);
+  IdTexDataLoad((uint32_t)&subScreen->ssPzzlMain_1E0[*((uint32_t *)subScreen->ssPzzlMain_1E0 + 0x19A)], (TEX_OWNER)9);
+  IdTexDataLoad((uint32_t)&subScreen->pShopDat_200[*((uint32_t *)subScreen->pShopDat_200 + 4)], (TEX_OWNER)9);
   IDSystem::set(
     &IdSub,
-    (ID_FILE_HEADER *)&a2->cmmnPointer_1D8[*((_DWORD *)a2->cmmnPointer_1D8 + 0xC)],
+    (ID_FILE_HEADER *)&subScreen->cmmnPointer_1D8[*((uint32_t *)subScreen->cmmnPointer_1D8 + 0xC)],
     0xFFu,
     IDC_SSCRN_0,
     0xCu,
@@ -5966,7 +5968,7 @@ void __thiscall SsShopMain::init(SsShopMain *this, SUB_SCREEN *a2)
     0);
   IDSystem::set(
     &IdSub,
-    (ID_FILE_HEADER *)&a2->ssPzzlMain_1E0[*((_DWORD *)a2->ssPzzlMain_1E0 + 0x19B)],
+    (ID_FILE_HEADER *)&subScreen->ssPzzlMain_1E0[*((uint32_t *)subScreen->ssPzzlMain_1E0 + 0x19B)],
     0xFFu,
     IDC_SSCRN_NEAR_0,
     0xFu,
@@ -5975,16 +5977,16 @@ void __thiscall SsShopMain::init(SsShopMain *this, SUB_SCREEN *a2)
   tempSpaceDisp(0);
   for ( i = 0; i < 0x3E; ++i )
   {
-    v63 = (ID_FILE_HEADER *)&a2->cmmnPointer_1D8[*((_DWORD *)a2->cmmnPointer_1D8 + 8)];
+    p_cmmnPointer = (ID_FILE_HEADER *)&subScreen->cmmnPointer_1D8[*((uint32_t *)subScreen->cmmnPointer_1D8 + 8)];
     if ( i )
-      IDSystem::set(&IdNum, v63, 0xFFu, (ID_CLASS)(i + 0x40), 0x13u, 9u, 0);
+      IDSystem::set(&IdNum, p_cmmnPointer, 0xFFu, (ID_CLASS)(i + 0x40), 0x13u, 9u, 0);
     else
-      IDSystem::set(&IdNum, v63, 0xFFu, IDC_NUM_00, 0x13u, 8u, 0);
+      IDSystem::set(&IdNum, p_cmmnPointer, 0xFFu, IDC_NUM_00, 0x13u, 8u, 0);
   }
   numRetain(0x3E);
   IDSystem::set(
     &IdSub,
-    (ID_FILE_HEADER *)&a2->pShopDat_200[*((_DWORD *)a2->pShopDat_200 + 6)],
+    (ID_FILE_HEADER *)&subScreen->pShopDat_200[*((uint32_t *)subScreen->pShopDat_200 + 6)],
     0xFFu,
     IDC_SSCRN_CKPT_1,
     0x13u,
@@ -5993,7 +5995,7 @@ void __thiscall SsShopMain::init(SsShopMain *this, SUB_SCREEN *a2)
   for ( j = 0; j < 5; ++j )
     IDSystem::set(
       &IdSub,
-      (ID_FILE_HEADER *)&a2->pShopDat_200[*((_DWORD *)a2->pShopDat_200 + 8)],
+      (ID_FILE_HEADER *)&subScreen->pShopDat_200[*((uint32_t *)subScreen->pShopDat_200 + 8)],
       0xFFu,
       (ID_CLASS)(j + 0x80),
       0x13u,
@@ -6001,7 +6003,7 @@ void __thiscall SsShopMain::init(SsShopMain *this, SUB_SCREEN *a2)
       0);
   IDSystem::set(
     &IdSub,
-    (ID_FILE_HEADER *)&a2->pShopDat_200[*((_DWORD *)a2->pShopDat_200 + 7)],
+    (ID_FILE_HEADER *)&subScreen->pShopDat_200[*((uint32_t *)subScreen->pShopDat_200 + 7)],
     0xFFu,
     IDC_SSCRN_CKPT_0,
     0x13u,
@@ -6009,7 +6011,7 @@ void __thiscall SsShopMain::init(SsShopMain *this, SUB_SCREEN *a2)
     0);
   IDSystem::set(
     &IdSub,
-    (ID_FILE_HEADER *)&a2->pShopDat_200[*((_DWORD *)a2->pShopDat_200 + 9)],
+    (ID_FILE_HEADER *)&subScreen->pShopDat_200[*((uint32_t *)subScreen->pShopDat_200 + 9)],
     0xFFu,
     IDC_SSCRN_CKPT_3,
     0x13u,
@@ -6017,95 +6019,95 @@ void __thiscall SsShopMain::init(SsShopMain *this, SUB_SCREEN *a2)
     0);
   IDSystem::set(
     &IdSub,
-    (ID_FILE_HEADER *)&a2->pShopDat_200[*((_DWORD *)a2->pShopDat_200 + 5)],
+    (ID_FILE_HEADER *)&subScreen->pShopDat_200[*((uint32_t *)subScreen->pShopDat_200 + 5)],
     0xFFu,
     IDC_SSCRN_CKPT_2,
     0x15u,
     0,
     0);
-  v65 = IDSystem::unitPtr(&IdSub, 0x52u, IDC_SSCRN_CKPT_2);
-  v65->be_flag_0 &= ~8u;
-  v66 = IDSystem::unitPtr(&IdSub, 0x56u, IDC_SSCRN_CKPT_2);
-  v66->be_flag_0 &= ~8u;
-  v67 = IDSystem::unitPtr(&IdSub, 0x57u, IDC_SSCRN_CKPT_2);
-  v67->be_flag_0 &= ~8u;
+  unit = IDSystem::unitPtr(&IdSub, 0x52u, IDC_SSCRN_CKPT_2);
+  unit->be_flag_0 &= ~8u;
+  unit2 = IDSystem::unitPtr(&IdSub, 0x56u, IDC_SSCRN_CKPT_2);
+  unit2->be_flag_0 &= ~8u;
+  unit3 = IDSystem::unitPtr(&IdSub, 0x57u, IDC_SSCRN_CKPT_2);
+  unit3->be_flag_0 &= ~8u;
   if ( (pG->Flags_SYSTEM_0_54 & SYS_PS2_ADA_GAME) == 0 )
   {
-    v68 = IDSystem::unitPtr(&IdSub, 1u, IDC_SSCRN_CKPT_2);
-    v68->be_flag_0 &= ~8u;
+    unit4 = IDSystem::unitPtr(&IdSub, 1u, IDC_SSCRN_CKPT_2);
+    unit4->be_flag_0 &= ~8u;
   }
   g_peseta_pos0 = IDSystem::unitPtr(&IdSub, 0, IDC_SSCRN_PESETA)->pos0_94;
-  levelItemDisp(a2, 0);
-  v69 = IDSystem::unitPtr(&IdSub, 0, IDC_SSCRN_CKPT_3);
-  v69->be_flag_0 &= ~8u;
+  levelItemDisp(subScreen, 0);
+  unit5 = IDSystem::unitPtr(&IdSub, 0, IDC_SSCRN_CKPT_3);
+  unit5->be_flag_0 &= ~8u;
   for ( k = 0; k < 4; ++k )
   {
-    v71 = IDSystem::unitPtr(&IdSub, k + 0x21, IDC_SSCRN_CKPT_0);
-    v71->be_flag_0 &= ~8u;
+    unit6 = IDSystem::unitPtr(&IdSub, k + 0x21, IDC_SSCRN_CKPT_0);
+    unit6->be_flag_0 &= ~8u;
   }
-  v72 = IDSystem::unitPtr(&IdSub, 0xFAu, IDC_SSCRN_CKPT_0);
-  v72->be_flag_0 &= ~8u;
-  v73 = IDSystem::unitPtr(&IdSub, 0xFAu, IDC_SSCRN_CKPT_0);
-  v73->rev_flag_8A |= 0xFu;
-  v74 = IDSystem::unitPtr(&IdSub, 0xFAu, IDC_SSCRN_CKPT_1);
-  v74->be_flag_0 &= ~8u;
-  v75 = IDSystem::unitPtr(&IdSub, 0xFAu, IDC_SSCRN_CKPT_1);
-  v75->rev_flag_8A |= 0xFu;
-  v76 = IDSystem::unitPtr(&IdSub, 0x50u, IDC_SSCRN_CKPT_2);
-  v76->rev_flag_8A |= 0xFu;
-  v77 = IDSystem::unitPtr(&IdSub, 0xF4u, IDC_SSCRN_CKPT_2);
-  v77->rev_flag_8A |= 0xFu;
-  sscrnLightCreate(a2, (unsigned __int16 *)&a2->cmmnPointer_1D8[*((_DWORD *)a2->cmmnPointer_1D8 + 0x12)]);
-  v78 = (pzlPlayer *)operator new(0x34u);
-  v79 = v78;
-  if ( v78 )
-    memset(v78, 0, sizeof(pzlPlayer));
+  unit7 = IDSystem::unitPtr(&IdSub, 0xFAu, IDC_SSCRN_CKPT_0);
+  unit7->be_flag_0 &= ~8u;
+  unit8 = IDSystem::unitPtr(&IdSub, 0xFAu, IDC_SSCRN_CKPT_0);
+  unit8->rev_flag_8A |= 0xFu;
+  unit9 = IDSystem::unitPtr(&IdSub, 0xFAu, IDC_SSCRN_CKPT_1);
+  unit9->be_flag_0 &= ~8u;
+  unit10 = IDSystem::unitPtr(&IdSub, 0xFAu, IDC_SSCRN_CKPT_1);
+  unit10->rev_flag_8A |= 0xFu;
+  unit11 = IDSystem::unitPtr(&IdSub, 0x50u, IDC_SSCRN_CKPT_2);
+  unit11->rev_flag_8A |= 0xFu;
+  unit12 = IDSystem::unitPtr(&IdSub, 0xF4u, IDC_SSCRN_CKPT_2);
+  unit12->rev_flag_8A |= 0xFu;
+  sscrnLightCreate(subScreen, (uint16_t *)&subScreen->cmmnPointer_1D8[*((uint32_t *)subScreen->cmmnPointer_1D8 + 0x12)]);
+  pzlPlayer2 = (pzlPlayer *)operator new(0x34u);
+  pzlPlayer3 = pzlPlayer2;
+  if ( pzlPlayer2 )
+    memset(pzlPlayer2, 0, sizeof(pzlPlayer));
   else
-    v79 = 0;
-  board_size_2AA = a2->board_size_2AA;
-  a2->puzzlePlayer_2AC = v79;
-  if ( pzlPlayer::init(v79, board_size_2AA) )
+    pzlPlayer3 = 0;
+  board_size = subScreen->board_size_2AA;
+  subScreen->puzzlePlayer_2AC = pzlPlayer3;
+  if ( pzlPlayer::init(pzlPlayer3, board_size) )
   {
-    shopModelAlloc(a2);
-    pieceModelInit(a2);
-    v80 = (SSCRN_SHOP *)mem_alloc(0x48u, 0, 0, 1, 0xDu);
-    a2->shop_310 = v80;
-    v80->m_close_flag_44 = 0;
-    v81 = this->shopTopMenu_24;
-    this->shopTopMenu_50 = v81;
-    v81->init(v81, a2);
-    v82 = (MdtHeader_mb *)&a2->cmmnPointer_1D8[*((_DWORD *)a2->cmmnPointer_1D8 + 5)];
+    shopModelAlloc(subScreen);
+    pieceModelInit(subScreen);
+    sscrnShop = (SSCRN_SHOP *)mem_alloc(0x48u, 0, 0, 1, 0xDu);
+    subScreen->shop_310 = sscrnShop;
+    sscrnShop->m_close_flag_44 = 0;
+    shopTopMenu6 = this->shopTopMenu_24;
+    this->shopTopMenu_50 = shopTopMenu6;
+    shopTopMenu6->init(shopTopMenu6, subScreen);
+    p_cmmnPointer2 = (MdtHeader_mb *)&subScreen->cmmnPointer_1D8[*((uint32_t *)subScreen->cmmnPointer_1D8 + 5)];
     MesData.m_flag_18[0] = 1;
-    MesData.m_Data_4[0] = v82;
-    ssPzzlMain_1E0 = a2->ssPzzlMain_1E0;
-    v84 = *((_DWORD *)ssPzzlMain_1E0 + 0x194);
+    MesData.m_Data_4[0] = p_cmmnPointer2;
+    ssPzzlMain = subScreen->ssPzzlMain_1E0;
+    v84 = *((uint32_t *)ssPzzlMain + 0x194);
     MesData.m_flag_18[2] = 1;
-    MesData.m_Data_4[2] = (MdtHeader_mb *)&ssPzzlMain_1E0[v84];
-    a2->str_id_44 = 0;
+    MesData.m_Data_4[2] = (MdtHeader_mb *)&ssPzzlMain[v84];
+    subScreen->str_id_44 = 0;
   }
   else
   {
-    operator delete(&a2->puzzlePlayer_2AC->m_board_0);
-    a2->puzzlePlayer_2AC = 0;
+    operator delete(&subScreen->puzzlePlayer_2AC->m_board_0);
+    subScreen->puzzlePlayer_2AC = 0;
     OSPanic_nullsub("src\\ss_shop.cpp", 0x31E, aSsshopmainInit);
   }
 }
-// C842: using guessed type int j_OSPanic_nullsub(_DWORD, _DWORD, const char *, ...);
 
 //======================================================================
 // ShopTopMenu::init
 // FO: 0x00396A30 | RVA: 0x00397630 | VA: 0x00797630 | address: VERIFIED
 // 1.1.0 FO: 0x00397B20 | RVA: 0x00398720 | VA: 0x00798720 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall ShopTopMenu::init(ShopTopMenu *this, SUB_SCREEN *a2)
+void ShopTopMenu::init(ShopTopMenu *this, SUB_SCREEN *subScreen)
 {
-  int i; // esi
-  ID_UNIT *v4; // eax
-  ID_UNIT *v5; // eax
-  ID_UNIT *v6; // eax
+  int i;
+  ID_UNIT *unit;
+  ID_UNIT *unit2;
+  ID_UNIT *unit3;
 
-  Merchant::makeList(a2->merchant_314);
+  Merchant::makeList(subScreen->merchant_314);
   for ( i = 0; i < 5; ++i )
     dispPrice(0, (ID_CLASS)(i + 0x80), 0, 0, 0);
   dispItem(0, 0);
@@ -6113,18 +6115,18 @@ void __thiscall ShopTopMenu::init(ShopTopMenu *this, SUB_SCREEN *a2)
   this->byte12 = 0;
   if ( getGreetMsg(this->field_18, &this->dword14) )
   {
-    v4 = IDSystem::unitPtr(&IdSub, 0, IDC_SSCRN_CKPT_2);
-    v4->be_flag_0 |= 8u;
+    unit = IDSystem::unitPtr(&IdSub, 0, IDC_SSCRN_CKPT_2);
+    unit->be_flag_0 |= 8u;
     this->dword28 = 0;
     this->dword24 = 0;
     this->byte10 = 0;
   }
   else
   {
-    v5 = IDSystem::unitPtr(&IdSub, 0, IDC_SSCRN_CKPT_2);
-    v5->be_flag_0 &= ~8u;
-    v6 = IDSystem::unitPtr(&IdSub, 0, IDC_SSCRN_CKPT_2);
-    v6->rev_flag_8A |= 0xFu;
+    unit2 = IDSystem::unitPtr(&IdSub, 0, IDC_SSCRN_CKPT_2);
+    unit2->be_flag_0 &= ~8u;
+    unit3 = IDSystem::unitPtr(&IdSub, 0, IDC_SSCRN_CKPT_2);
+    unit3->rev_flag_8A |= 0xFu;
     this->byte10 = 1;
   }
 }
@@ -6134,72 +6136,73 @@ void __thiscall ShopTopMenu::init(ShopTopMenu *this, SUB_SCREEN *a2)
 // FO: 0x00396B40 | RVA: 0x00397740 | VA: 0x00797740 | address: VERIFIED
 // 1.1.0 FO: 0x00397C30 | RVA: 0x00398830 | VA: 0x00798830 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall SellMenuSelect::init(SellMenuSelect *this, SUB_SCREEN *a2)
+void SellMenuSelect::init(SellMenuSelect *this, SUB_SCREEN *subScreen)
 {
-  Merchant *merchant_314; // ebx
-  SSCRN_SHOP *shop_310; // edi
-  ID_UNIT *v4; // eax
-  ID_UNIT *v5; // eax
-  int item_id_0; // ebx
-  ID_UNIT *v7; // esi
-  cModel *v8; // edi
-  int v9; // eax
-  _modelSet *v10; // eax
-  ID_UNIT *v11; // eax
-  Vec a4; // [esp+10h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+1Ch] [ebp-10h] BYREF
+  Merchant *merchant;
+  SSCRN_SHOP *shop;
+  ID_UNIT *unit;
+  ID_UNIT *unit2;
+  int item_id;
+  ID_UNIT *unit3;
+  cModel *model;
+  int itemTexNoRet;
+  _modelSet *_modelSet2;
+  ID_UNIT *unit4;
+  Vec vec2;
+  Vec vec3;
 
-  merchant_314 = a2->merchant_314;
-  shop_310 = a2->shop_310;
-  Merchant::makeList(merchant_314);
-  shop_310->_list_num_0 = Merchant::exerciseItemNum(a2->merchant_314);
-  v4 = IDSystem::unitPtr(&IdSub, 0xFAu, IDC_SSCRN_CKPT_0);
-  v4->be_flag_0 |= 8u;
-  v4->rev_flag_8A &= 0xF0u;
-  v5 = IDSystem::unitPtr(&IdSub, 0xFAu, IDC_SSCRN_CKPT_1);
-  v5->be_flag_0 |= 8u;
-  v5->rev_flag_8A &= 0xF0u;
-  listRangeCheck(a2);
-  if ( Merchant::exerciseItemNo(merchant_314, shop_310->_list_no_8) )
+  merchant = subScreen->merchant_314;
+  shop = subScreen->shop_310;
+  Merchant::makeList(merchant);
+  shop->_list_num_0 = Merchant::exerciseItemNum(subScreen->merchant_314);
+  unit = IDSystem::unitPtr(&IdSub, 0xFAu, IDC_SSCRN_CKPT_0);
+  unit->be_flag_0 |= 8u;
+  unit->rev_flag_8A &= 0xF0u;
+  unit2 = IDSystem::unitPtr(&IdSub, 0xFAu, IDC_SSCRN_CKPT_1);
+  unit2->be_flag_0 |= 8u;
+  unit2->rev_flag_8A &= 0xF0u;
+  listRangeCheck(subScreen);
+  if ( Merchant::exerciseItemNo(merchant, shop->_list_no_8) )
   {
-    item_id_0 = Merchant::exerciseItemNo(merchant_314, shop_310->_list_no_8)->item_id_0;
-    v7 = IDSystem::unitPtr(&IdSub, 0xF3u, IDC_SSCRN_CKPT_0);
+    item_id = Merchant::exerciseItemNo(merchant, shop->_list_no_8)->item_id_0;
+    unit3 = IDSystem::unitPtr(&IdSub, 0xF3u, IDC_SSCRN_CKPT_0);
     if ( MapMgr.m_nArray_8 > 1 )
-      v8 = (cMap *)((char *)MapMgr.m_Array_4 + MapMgr.m_blockSize_C);
+      model = (cMap *)((char *)MapMgr.m_Array_4 + MapMgr.m_blockSize_C);
     else
-      v8 = 0;
-    v9 = itemTexNo_0(item_id_0);
-    if ( v9 )
+      model = 0;
+    itemTexNoRet = itemTexNo_0(item_id);
+    if ( itemTexNoRet )
     {
-      v7->be_flag_0 |= 8u;
-      v7->tex_flag_8B |= 2u;
-      v7->texNo_7A = v9;
-      v8->be_flag_4 &= ~2u;
+      unit3->be_flag_0 |= 8u;
+      unit3->tex_flag_8B |= 2u;
+      unit3->texNo_7A = itemTexNoRet;
+      model->be_flag_4 &= ~2u;
     }
     else
     {
-      v7->be_flag_0 &= ~8u;
-      v10 = searchItemModelData(item_id_0, piece_info);
-      if ( v10 )
+      unit3->be_flag_0 &= ~8u;
+      _modelSet2 = searchItemModelData(item_id, piece_info);
+      if ( _modelSet2 )
       {
-        cModel::modelInit(v8, (cModelData *)v10->bin_addr_0, v10->tpl_addr_4);
-        a4.x = 0.0;
-        a4.y = 0.0;
-        a4.z = 0.0;
-        a5.x = 1000.0;
-        a5.y = 1000.0;
-        a5.z = 0.0;
-        cLightInfo::init2(&v8->LightInfo_164, 0, 0, &a4, &a5, 0x10u);
-        v8->CullMode_135 = 2;
-        v8->ot_type_12F = 6;
-        setOrientation((float *)v8, item_id_0);
+        cModel::modelInit(model, (cModelData *)_modelSet2->bin_addr_0, _modelSet2->tpl_addr_4);
+        vec2.x = 0.0;
+        vec2.y = 0.0;
+        vec2.z = 0.0;
+        vec3.x = 1000.0;
+        vec3.y = 1000.0;
+        vec3.z = 0.0;
+        cLightInfo::init2(&model->LightInfo_164, 0, 0, &vec2, &vec3, 0x10u);
+        model->CullMode_135 = 2;
+        model->ot_type_12F = 6;
+        setOrientation((float *)model, item_id);
         moveItem();
-        v8->be_flag_4 |= 2u;
+        model->be_flag_4 |= 2u;
       }
       else
       {
-        v8->be_flag_4 &= ~2u;
+        model->be_flag_4 &= ~2u;
       }
       qmemcpy(&itemCamera, &pG->Camera_74, sizeof(itemCamera));
     }
@@ -6208,8 +6211,8 @@ void __thiscall SellMenuSelect::init(SellMenuSelect *this, SUB_SCREEN *a2)
   {
     dispItem(0xFFFFu, 0);
   }
-  v11 = IDSystem::unitPtr(&IdSub, 0xFAu, IDC_SSCRN_CKPT_1);
-  v11->rev_flag_8A &= 0xF0u;
+  unit4 = IDSystem::unitPtr(&IdSub, 0xFAu, IDC_SSCRN_CKPT_1);
+  unit4->rev_flag_8A &= 0xF0u;
   this->field_10 = 0;
 }
 
@@ -6218,48 +6221,49 @@ void __thiscall SellMenuSelect::init(SellMenuSelect *this, SUB_SCREEN *a2)
 // FO: 0x00396D70 | RVA: 0x00397970 | VA: 0x00797970 | address: VERIFIED
 // 1.1.0 FO: 0x00397E60 | RVA: 0x00398A60 | VA: 0x00798A60 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall SellMenuSelect::move(SellMenuSelect *this, SUB_SCREEN *a2)
+void SellMenuSelect::move(SellMenuSelect *this, SUB_SCREEN *subScreen)
 {
-  SUB_SCREEN *v2; // esi
-  SSCRN_SHOP *shop_310; // edi
-  cItem *v5; // eax
-  uint16_t MsgID; // ax
-  DWORD v7; // eax
-  cItem *v8; // eax
-  LO_KEY_BTN lo; // ecx
-  int list_no_8; // edi
-  PRICE_INFO *v11; // eax
-  Widget_SUB_SCREEN *v12; // ecx
-  Merchant *merchant_314; // [esp+Ch] [ebp-4h]
-  SUB_SCREEN *a2a; // [esp+18h] [ebp+8h]
+  SUB_SCREEN *subScreen2;
+  SSCRN_SHOP *shop;
+  cItem *item;
+  uint16_t MsgID;
+  DWORD v7;
+  cItem *item2;
+  LO_KEY_BTN lo;
+  int list_no_8;
+  PRICE_INFO *priceInfo;
+  Widget_SUB_SCREEN *widgetSubScreen;
+  Merchant *merchant;
+  SUB_SCREEN *a2a;
 
-  v2 = a2;
-  shop_310 = a2->shop_310;
-  merchant_314 = a2->merchant_314;
-  if ( shop_310->_list_num_0 > 0 )
+  subScreen2 = subScreen;
+  shop = subScreen->shop_310;
+  merchant = subScreen->merchant_314;
+  if ( shop->_list_num_0 > 0 )
   {
     moveItem();
-    v5 = Merchant::exerciseItemPtr(merchant_314, shop_310->_list_no_8);
-    if ( v5 )
+    item = Merchant::exerciseItemPtr(merchant, shop->_list_no_8);
+    if ( item )
     {
-      MsgID = getMsgID(v5);
+      MsgID = getMsgID(item);
       itemCaption(MsgID);
-      v2 = a2;
+      subScreen2 = subScreen;
     }
-    dispSellItemList(v2, 5u, this->field_10 != 0);
+    dispSellItemList(subScreen2, 5u, this->field_10 != 0);
   }
-  if ( Key.btn_trg_20.hi & HI_KEY_MINUS | Key.btn_trg_20.lo & LO_KEY_CANCEL || !shop_310->_list_num_0 )
+  if ( Key.btn_trg_20.hi & HI_KEY_MINUS | Key.btn_trg_20.lo & LO_KEY_CANCEL || !shop->_list_num_0 )
   {
-    if ( *((_DWORD *)this->children_8 + 1) )
+    if ( *((uint32_t *)this->children_8 + 1) )
     {
-      this->quit(this, v2);
-      v12 = (Widget_SUB_SCREEN *)*((_DWORD *)this->children_8 + 1);
-      this->next_C = v12;
-      v12->init(v12, v2);
+      this->quit(this, subScreen2);
+      widgetSubScreen = (Widget_SUB_SCREEN *)*((uint32_t *)this->children_8 + 1);
+      this->next_C = widgetSubScreen;
+      widgetSubScreen->init(widgetSubScreen, subScreen2);
       this->next_C->next_C = this->next_C;
     }
-    closeCoat(v2);
+    closeCoat(subScreen2);
     SndCall(0, 5u, 0, 0, 0, 0);
   }
   else
@@ -6270,30 +6274,30 @@ void __thiscall SellMenuSelect::move(SellMenuSelect *this, SUB_SCREEN *a2)
       if ( v7 == 1 )
       {
         if ( (Key.btn_trg_20.lo & LO_KEY_OK) != 0
-          && (v8 = Merchant::exerciseItemPtr(merchant_314, shop_310->_list_no_8), (shop_310->m_p_item_24 = v8) != 0) )
+          && (item2 = Merchant::exerciseItemPtr(merchant, shop->_list_no_8), (shop->m_p_item_24 = item2) != 0) )
         {
-          Widget_SUB_SCREEN_::transit(this, 0, v2);
+          Widget_SUB_SCREEN_::transit(this, 0, subScreen2);
           SndCall(0, 4u, 0, 0, 0, 0);
         }
         else
         {
           lo = Key.btn_rep_30.lo;
-          a2a = (SUB_SCREEN *)shop_310->_list_no_8;
+          a2a = (SUB_SCREEN *)shop->_list_no_8;
           if ( (Key.btn_rep_30.lo & LO_KEY_U) != 0 )
           {
-            --shop_310->_list_no_8;
+            --shop->_list_no_8;
             lo = Key.btn_rep_30.lo;
           }
           if ( (lo & 0x2000000) != 0 )
-            ++shop_310->_list_no_8;
-          listRangeCheck(v2);
-          if ( a2a != (SUB_SCREEN *)shop_310->_list_no_8 )
+            ++shop->_list_no_8;
+          listRangeCheck(subScreen2);
+          if ( a2a != (SUB_SCREEN *)shop->_list_no_8 )
             SndCall(0, 6u, 0, 0, 0, 0);
-          list_no_8 = shop_310->_list_no_8;
+          list_no_8 = shop->_list_no_8;
           if ( a2a != (SUB_SCREEN *)list_no_8 )
           {
-            v11 = Merchant::exerciseItemNo(merchant_314, list_no_8);
-            dispItem(v11->item_id_0, 1);
+            priceInfo = Merchant::exerciseItemNo(merchant, list_no_8);
+            dispItem(priceInfo->item_id_0, 1);
           }
         }
       }
@@ -6310,78 +6314,79 @@ void __thiscall SellMenuSelect::move(SellMenuSelect *this, SUB_SCREEN *a2)
 // FO: 0x00396FD0 | RVA: 0x00397BD0 | VA: 0x00797BD0 | address: VERIFIED
 // 1.1.0 FO: 0x003980C0 | RVA: 0x00398CC0 | VA: 0x00798CC0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall BuyMenuSelect::init(BuyMenuSelect *this, SUB_SCREEN *a2)
+void BuyMenuSelect::init(BuyMenuSelect *this, SUB_SCREEN *subScreen)
 {
-  Merchant *merchant_314; // ebx
-  SSCRN_SHOP *shop_310; // edi
-  ID_UNIT *v4; // eax
-  ID_UNIT *v5; // eax
-  ID_UNIT *v6; // eax
-  int item_id_0; // ebx
-  ID_UNIT *v8; // esi
-  cModel *v9; // edi
-  int v10; // eax
-  _modelSet *v11; // eax
-  ID_UNIT *v12; // eax
-  Vec a4; // [esp+10h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+1Ch] [ebp-10h] BYREF
+  Merchant *merchant;
+  SSCRN_SHOP *shop;
+  ID_UNIT *unit;
+  ID_UNIT *unit2;
+  ID_UNIT *unit3;
+  int item_id;
+  ID_UNIT *unit4;
+  cModel *model;
+  int itemTexNoRet;
+  _modelSet *_modelSet2;
+  ID_UNIT *unit5;
+  Vec vec2;
+  Vec vec3;
 
-  merchant_314 = a2->merchant_314;
-  shop_310 = a2->shop_310;
-  Merchant::makeList(merchant_314);
-  shop_310->_list_num_0 = Merchant::sellingItemNum(a2->merchant_314);
-  v4 = IDSystem::unitPtr(&IdSub, 0xFAu, IDC_SSCRN_CKPT_0);
-  v4->be_flag_0 |= 8u;
-  v4->rev_flag_8A &= 0xF0u;
-  v5 = IDSystem::unitPtr(&IdSub, 0xFAu, IDC_SSCRN_CKPT_1);
-  v5->be_flag_0 |= 8u;
-  v5->rev_flag_8A &= 0xF0u;
-  v6 = IDSystem::unitPtr(&IdSub, 0xF9u, IDC_SSCRN_CKPT_0);
-  v6->be_flag_0 |= 8u;
-  v6->rev_flag_8A &= 0xF0u;
-  item_id_0 = Merchant::sellingItemNo(merchant_314, shop_310->_list_no_8)->item_id_0;
-  v8 = IDSystem::unitPtr(&IdSub, 0xF3u, IDC_SSCRN_CKPT_0);
+  merchant = subScreen->merchant_314;
+  shop = subScreen->shop_310;
+  Merchant::makeList(merchant);
+  shop->_list_num_0 = Merchant::sellingItemNum(subScreen->merchant_314);
+  unit = IDSystem::unitPtr(&IdSub, 0xFAu, IDC_SSCRN_CKPT_0);
+  unit->be_flag_0 |= 8u;
+  unit->rev_flag_8A &= 0xF0u;
+  unit2 = IDSystem::unitPtr(&IdSub, 0xFAu, IDC_SSCRN_CKPT_1);
+  unit2->be_flag_0 |= 8u;
+  unit2->rev_flag_8A &= 0xF0u;
+  unit3 = IDSystem::unitPtr(&IdSub, 0xF9u, IDC_SSCRN_CKPT_0);
+  unit3->be_flag_0 |= 8u;
+  unit3->rev_flag_8A &= 0xF0u;
+  item_id = Merchant::sellingItemNo(merchant, shop->_list_no_8)->item_id_0;
+  unit4 = IDSystem::unitPtr(&IdSub, 0xF3u, IDC_SSCRN_CKPT_0);
   if ( MapMgr.m_nArray_8 > 1 )
-    v9 = (cMap *)((char *)MapMgr.m_Array_4 + MapMgr.m_blockSize_C);
+    model = (cMap *)((char *)MapMgr.m_Array_4 + MapMgr.m_blockSize_C);
   else
-    v9 = 0;
-  v10 = itemTexNo_0(item_id_0);
-  if ( v10 )
+    model = 0;
+  itemTexNoRet = itemTexNo_0(item_id);
+  if ( itemTexNoRet )
   {
-    v8->be_flag_0 |= 8u;
-    v8->tex_flag_8B |= 2u;
-    v8->texNo_7A = v10;
-    v9->be_flag_4 &= ~2u;
+    unit4->be_flag_0 |= 8u;
+    unit4->tex_flag_8B |= 2u;
+    unit4->texNo_7A = itemTexNoRet;
+    model->be_flag_4 &= ~2u;
   }
   else
   {
-    v8->be_flag_0 &= ~8u;
-    v11 = searchItemModelData(item_id_0, piece_info);
-    if ( v11 )
+    unit4->be_flag_0 &= ~8u;
+    _modelSet2 = searchItemModelData(item_id, piece_info);
+    if ( _modelSet2 )
     {
-      cModel::modelInit(v9, (cModelData *)v11->bin_addr_0, v11->tpl_addr_4);
-      a4.x = 0.0;
-      a4.y = 0.0;
-      a4.z = 0.0;
-      a5.x = 1000.0;
-      a5.y = 1000.0;
-      a5.z = 0.0;
-      cLightInfo::init2(&v9->LightInfo_164, 0, 0, &a4, &a5, 0x10u);
-      v9->CullMode_135 = 2;
-      v9->ot_type_12F = 6;
-      setOrientation((float *)v9, item_id_0);
+      cModel::modelInit(model, (cModelData *)_modelSet2->bin_addr_0, _modelSet2->tpl_addr_4);
+      vec2.x = 0.0;
+      vec2.y = 0.0;
+      vec2.z = 0.0;
+      vec3.x = 1000.0;
+      vec3.y = 1000.0;
+      vec3.z = 0.0;
+      cLightInfo::init2(&model->LightInfo_164, 0, 0, &vec2, &vec3, 0x10u);
+      model->CullMode_135 = 2;
+      model->ot_type_12F = 6;
+      setOrientation((float *)model, item_id);
       moveItem();
-      v9->be_flag_4 |= 2u;
+      model->be_flag_4 |= 2u;
     }
     else
     {
-      v9->be_flag_4 &= ~2u;
+      model->be_flag_4 &= ~2u;
     }
     qmemcpy(&itemCamera, &pG->Camera_74, sizeof(itemCamera));
   }
-  v12 = IDSystem::unitPtr(&IdSub, 0xFAu, IDC_SSCRN_CKPT_1);
-  v12->rev_flag_8A &= 0xF0u;
+  unit5 = IDSystem::unitPtr(&IdSub, 0xFAu, IDC_SSCRN_CKPT_1);
+  unit5->rev_flag_8A &= 0xF0u;
   this->field_10 = 0;
 }
 
@@ -6390,39 +6395,40 @@ void __thiscall BuyMenuSelect::init(BuyMenuSelect *this, SUB_SCREEN *a2)
 // FO: 0x003971F0 | RVA: 0x00397DF0 | VA: 0x00797DF0 | address: VERIFIED
 // 1.1.0 FO: 0x003982E0 | RVA: 0x00398EE0 | VA: 0x00798EE0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall BuyMenuSelect::move(BuyMenuSelect *this, SUB_SCREEN *a2)
+void BuyMenuSelect::move(BuyMenuSelect *this, SUB_SCREEN *subScreen)
 {
-  SSCRN_SHOP *shop_310; // esi
-  PRICE_INFO *v5; // eax
-  Widget_SUB_SCREEN *v6; // ecx
-  DWORD v7; // eax
-  LO_KEY_BTN lo; // ecx
-  int list_no_8; // ebx
-  int v10; // eax
-  int v11; // eax
-  PRICE_INFO *v12; // eax
-  int v13; // [esp+Ch] [ebp-8h]
-  uint16_t id; // [esp+10h] [ebp-4h]
-  Merchant *a2a; // [esp+1Ch] [ebp+8h]
+  SSCRN_SHOP *shop;
+  PRICE_INFO *priceInfo;
+  Widget_SUB_SCREEN *widgetSubScreen;
+  DWORD v7;
+  LO_KEY_BTN lo;
+  int list_no_8;
+  int v10;
+  int _list_no;
+  PRICE_INFO *priceInfo2;
+  int stockNumRet;
+  uint16_t id;
+  Merchant *a2a;
 
-  shop_310 = a2->shop_310;
-  a2a = a2->merchant_314;
+  shop = subScreen->shop_310;
+  a2a = subScreen->merchant_314;
   moveItem();
-  v5 = Merchant::sellingItemNo(a2a, shop_310->_list_no_8);
-  itemCaption(v5->item_id_0);
-  dispBuyItemList(a2, 5u, this->field_10 != 0);
+  priceInfo = Merchant::sellingItemNo(a2a, shop->_list_no_8);
+  itemCaption(priceInfo->item_id_0);
+  dispBuyItemList(subScreen, 5u, this->field_10 != 0);
   if ( Key.btn_trg_20.hi & 0x2000 | Key.btn_trg_20.lo & 0x40000000 )
   {
-    if ( *((_DWORD *)this->children_8 + 1) )
+    if ( *((uint32_t *)this->children_8 + 1) )
     {
-      this->quit(this, a2);
-      v6 = (Widget_SUB_SCREEN *)*((_DWORD *)this->children_8 + 1);
-      this->next_C = v6;
-      v6->init(v6, a2);
+      this->quit(this, subScreen);
+      widgetSubScreen = (Widget_SUB_SCREEN *)*((uint32_t *)this->children_8 + 1);
+      this->next_C = widgetSubScreen;
+      widgetSubScreen->init(widgetSubScreen, subScreen);
       this->next_C->next_C = this->next_C;
     }
-    closeCoat(a2);
+    closeCoat(subScreen);
     SndCall(0, 5u, 0, 0, 0, 0);
   }
   else
@@ -6433,46 +6439,46 @@ void __thiscall BuyMenuSelect::move(BuyMenuSelect *this, SUB_SCREEN *a2)
       if ( v7 == 1 )
       {
         if ( (Key.btn_trg_20.lo & 0x80000000) != 0
-          && (id = Merchant::sellingItemNo(a2a, shop_310->_list_no_8)->item_id_0,
-              v13 = Merchant::stockNum(a2->merchant_314, id),
-              v13 >= Merchant::sellUnit(a2->merchant_314, id)) )
+          && (id = Merchant::sellingItemNo(a2a, shop->_list_no_8)->item_id_0,
+              stockNumRet = Merchant::stockNum(subScreen->merchant_314, id),
+              stockNumRet >= Merchant::sellUnit(subScreen->merchant_314, id)) )
         {
-          shop_310->_item_id_10 = id;
-          Widget_SUB_SCREEN_::transit(this, 0, a2);
+          shop->_item_id_10 = id;
+          Widget_SUB_SCREEN_::transit(this, 0, subScreen);
         }
         else
         {
           lo = Key.btn_rep_30.lo;
-          list_no_8 = shop_310->_list_no_8;
+          list_no_8 = shop->_list_no_8;
           if ( (Key.btn_rep_30.lo & 0x1000000) != 0 )
           {
-            --shop_310->_list_no_8;
+            --shop->_list_no_8;
             lo = Key.btn_rep_30.lo;
           }
           if ( (lo & 0x2000000) != 0 )
-            ++shop_310->_list_no_8;
-          v10 = shop_310->_list_no_8;
+            ++shop->_list_no_8;
+          v10 = shop->_list_no_8;
           if ( v10 >= 0 )
           {
-            if ( v10 > shop_310->_list_num_0 - 1 )
-              v10 = shop_310->_list_num_0 - 1;
+            if ( v10 > shop->_list_num_0 - 1 )
+              v10 = shop->_list_num_0 - 1;
           }
           else
           {
             v10 = 0;
           }
-          shop_310->_list_no_8 = v10;
+          shop->_list_no_8 = v10;
           if ( list_no_8 != v10 )
             SndCall(0, 6u, 0, 0, 0, 0);
-          v11 = shop_310->_list_no_8;
-          if ( v11 > shop_310->m_list_top_4 + 4 )
-            shop_310->m_list_top_4 = v11 - 4;
-          if ( v11 < shop_310->m_list_top_4 )
-            shop_310->m_list_top_4 = v11;
-          if ( list_no_8 != v11 )
+          _list_no = shop->_list_no_8;
+          if ( _list_no > shop->m_list_top_4 + 4 )
+            shop->m_list_top_4 = _list_no - 4;
+          if ( _list_no < shop->m_list_top_4 )
+            shop->m_list_top_4 = _list_no;
+          if ( list_no_8 != _list_no )
           {
-            v12 = Merchant::sellingItemNo(a2a, v11);
-            dispItem(v12->item_id_0, 1);
+            priceInfo2 = Merchant::sellingItemNo(a2a, _list_no);
+            dispItem(priceInfo2->item_id_0, 1);
           }
         }
       }
@@ -6489,51 +6495,52 @@ void __thiscall BuyMenuSelect::move(BuyMenuSelect *this, SUB_SCREEN *a2)
 // FO: 0x00397470 | RVA: 0x00398070 | VA: 0x00798070 | address: VERIFIED
 // 1.1.0 FO: 0x00398560 | RVA: 0x00399160 | VA: 0x00799160 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall BuyItemNum::move(BuyItemNum *this, SUB_SCREEN *a2)
+void BuyItemNum::move(BuyItemNum *this, SUB_SCREEN *subScreen)
 {
-  SUB_SCREEN *v2; // esi
-  SSCRN_SHOP *shop_310; // edi
-  DWORD v5; // eax
-  ID_UNIT *v6; // edi
-  double v7; // st7
-  DWORD msgtbl_no_1C; // eax
-  Widget_SUB_SCREEN *v9; // ecx
-  uint32_t str_id_44; // esi
-  int m_sel_F9; // eax
-  uint16_t item_num_C; // dx
-  pzlPlayer *puzzlePlayer_2AC; // esi
-  pzlBoard *m_space_4; // eax
-  int m_size_x_4; // ecx
-  int m_size_y_5; // eax
-  pzlPiece *m_extra_14; // edi
-  itemPiece *v18; // edi
-  Widget_SUB_SCREEN *v19; // ecx
-  ID_UNIT *v20; // eax
-  ID_UNIT *v21; // eax
-  ID_UNIT *v22; // eax
-  int i; // esi
-  Widget_SUB_SCREEN *v24; // ecx
-  pzlBoard *v25; // [esp-4h] [ebp-28h]
-  pzlBoard *v26; // [esp-4h] [ebp-28h]
-  pzlBoard *v27; // [esp-4h] [ebp-28h]
-  SSCRN_SHOP *v28; // [esp+Ch] [ebp-18h]
-  Merchant *merchant_314; // [esp+10h] [ebp-14h]
-  int v30; // [esp+10h] [ebp-14h]
-  Merchant *v31; // [esp+10h] [ebp-14h]
-  float v32; // [esp+14h] [ebp-10h]
-  float v33; // [esp+14h] [ebp-10h]
-  int v34; // [esp+18h] [ebp-Ch]
-  int v35; // [esp+1Ch] [ebp-8h]
-  int v36; // [esp+1Ch] [ebp-8h]
-  int v37; // [esp+20h] [ebp-4h]
-  int v38; // [esp+20h] [ebp-4h]
+  SUB_SCREEN *subScreen2;
+  SSCRN_SHOP *shop;
+  DWORD v5;
+  ID_UNIT *unit;
+  double v7;
+  DWORD msgtbl_no;
+  Widget_SUB_SCREEN *widgetSubScreen;
+  uint32_t str_id;
+  int sel;
+  uint16_t item_num;
+  pzlPlayer *puzzlePlayer;
+  pzlBoard *space;
+  int size_x;
+  int size_y;
+  pzlPiece *extra;
+  itemPiece *extra2;
+  Widget_SUB_SCREEN *widgetSubScreen2;
+  ID_UNIT *unit2;
+  ID_UNIT *unit3;
+  ID_UNIT *unit4;
+  int i;
+  Widget_SUB_SCREEN *children;
+  pzlBoard *space2;
+  pzlBoard *space3;
+  pzlBoard *space4;
+  SSCRN_SHOP *sscrnShop;
+  Merchant *merchant;
+  int py;
+  Merchant *merchant2;
+  float v32;
+  float v33;
+  int size_x2;
+  int v35;
+  int v36;
+  int v37;
+  int v38;
 
-  v2 = a2;
-  shop_310 = a2->shop_310;
-  v28 = shop_310;
-  merchant_314 = a2->merchant_314;
-  dispBuyItemList(a2, 5u, 1);
+  subScreen2 = subScreen;
+  shop = subScreen->shop_310;
+  sscrnShop = shop;
+  merchant = subScreen->merchant_314;
+  dispBuyItemList(subScreen, 5u, 1);
   v5 = this->field_10;
   if ( v5 )
   {
@@ -6542,62 +6549,62 @@ void __thiscall BuyItemNum::move(BuyItemNum *this, SUB_SCREEN *a2)
   }
   else
   {
-    if ( !searchItemPieceData(shop_310->_item_id_10, piece_info) )
+    if ( !searchItemPieceData(shop->_item_id_10, piece_info) )
     {
-      shop_310->_puzzle_20 = 0;
-      shop_310->m_ask_flag_40 = 0;
+      shop->_puzzle_20 = 0;
+      shop->m_ask_flag_40 = 0;
       if ( *this->children_8 )
       {
-        this->quit(this, a2);
-        v24 = *this->children_8;
-        this->next_C = v24;
-        v24->init(v24, a2);
+        this->quit(this, subScreen);
+        children = *this->children_8;
+        this->next_C = children;
+        children->init(children, subScreen);
         this->next_C->next_C = this->next_C;
       }
       return;
     }
     this->field_10 = 1;
-    if ( pG->goldAmount_4FA8 < Merchant::sellPrice(merchant_314, shop_310->_item_id_10, shop_310->_item_num_C) )
+    if ( pG->goldAmount_4FA8 < Merchant::sellPrice(merchant, shop->_item_id_10, shop->_item_num_C) )
     {
       this->msgtbl_no_1C = 0x13;
       SndCall(0, 0x19u, 0, 0, 0, 0);
     }
     else
     {
-      switch ( shop_310->_item_id_10 )
+      switch ( shop->_item_id_10 )
       {
-        case 3u:
+        case 3:
           this->msgtbl_no_1C = 0xB;
           SndCall(0, 9u, 0, 0, 0, 0);
           break;
-        case 0x21u:
+        case 0x21:
           this->msgtbl_no_1C = 0xF;
           SndCall(0, 9u, 0, 0, 0, 0);
           break;
-        case 0x25u:
+        case 0x25:
           this->msgtbl_no_1C = 0x11;
           SndCall(0, 9u, 0, 0, 0, 0);
           break;
-        case 0x29u:
+        case 0x29:
           this->msgtbl_no_1C = 0x12;
           SndCall(0, 9u, 0, 0, 0, 0);
           break;
-        case 0x34u:
-        case 0x35u:
-        case 0x53u:
-        case 0x6Du:
+        case 0x34:
+        case 0x35:
+        case 0x53:
+        case 0x6D:
           this->msgtbl_no_1C = 0xC;
           SndCall(0, 9u, 0, 0, 0, 0);
           break;
-        case 0x36u:
+        case 0x36:
           this->msgtbl_no_1C = 0xD;
           SndCall(0, 9u, 0, 0, 0, 0);
           break;
-        case 0x37u:
+        case 0x37:
           this->msgtbl_no_1C = 0xE;
           SndCall(0, 9u, 0, 0, 0, 0);
           break;
-        case 0x40u:
+        case 0x40:
           this->msgtbl_no_1C = 0x10;
           SndCall(0, 9u, 0, 0, 0, 0);
           break;
@@ -6607,16 +6614,16 @@ void __thiscall BuyItemNum::move(BuyItemNum *this, SUB_SCREEN *a2)
           break;
       }
     }
-    v6 = IDSystem::unitPtr(&IdSub, 0xFCu, IDC_SSCRN_CKPT_0);
-    v30 = (int)((240.0 - v6->pos0_94.y) * 0.800000011920929);
-    v7 = (v6->pos0_94.x + 320.0) * -0.800000011920929;
-    msgtbl_no_1C = this->msgtbl_no_1C;
+    unit = IDSystem::unitPtr(&IdSub, 0xFCu, IDC_SSCRN_CKPT_0);
+    py = (int)((240.0 - unit->pos0_94.y) * 0.800000011920929);
+    v7 = (unit->pos0_94.x + 320.0) * -0.800000011920929;
+    msgtbl_no = this->msgtbl_no_1C;
     if ( pSys->language_8 == 1 )
       MessageControl::MesSet(
         &cMesCtrl,
-        msg_tbl[msgtbl_no_1C].msg_no_0,
+        msg_tbl[msgtbl_no].msg_no_0,
         dword_81D2F0 - (int)v7,
-        v30,
+        py,
         0x20801u,
         1,
         0,
@@ -6624,90 +6631,90 @@ void __thiscall BuyItemNum::move(BuyItemNum *this, SUB_SCREEN *a2)
     else
       MessageControl::MesSet(
         &cMesCtrl,
-        msg_tbl[msgtbl_no_1C].msg_no_0,
+        msg_tbl[msgtbl_no].msg_no_0,
         dword_81D2F0 - (int)v7,
-        v30,
+        py,
         0x20841u,
         1,
         0,
         3);
-    shopStrPlay(msg_tbl[this->msgtbl_no_1C].snd_no_1, a2);
-    shop_310 = v28;
+    shopStrPlay(msg_tbl[this->msgtbl_no_1C].snd_no_1, subScreen);
+    shop = sscrnShop;
   }
   if ( Key.btn_trg_20.hi & 0x2000 | Key.btn_trg_20.lo & 0x40000000 )
   {
     MessageControl::Delete(&cMesCtrl, 1);
-    if ( *((_DWORD *)this->children_8 + 1) )
+    if ( *((uint32_t *)this->children_8 + 1) )
     {
-      this->quit(this, a2);
-      v9 = (Widget_SUB_SCREEN *)*((_DWORD *)this->children_8 + 1);
-      this->next_C = v9;
-      v9->init(v9, a2);
+      this->quit(this, subScreen);
+      widgetSubScreen = (Widget_SUB_SCREEN *)*((uint32_t *)this->children_8 + 1);
+      this->next_C = widgetSubScreen;
+      widgetSubScreen->init(widgetSubScreen, subScreen);
       this->next_C->next_C = this->next_C;
     }
     SndCall(0, 5u, 0, 0, 0, 0);
-    str_id_44 = a2->str_id_44;
-    if ( str_id_44 )
+    str_id = subScreen->str_id_44;
+    if ( str_id )
 LABEL_25:
-      SndStrReq_0(str_id_44, 8, 0, 0);
+      SndStrReq_0(str_id, 8, 0, 0);
   }
   else if ( this->msgtbl_no_1C == 0x13 )
   {
     if ( (Key.btn_trg_20.lo & 0x80000000) != 0 )
     {
       MessageControl::Delete(&cMesCtrl, 1);
-      Widget_SUB_SCREEN_::transit(this, 1, a2);
+      Widget_SUB_SCREEN_::transit(this, 1, subScreen);
       SndCall(0, 5u, 0, 0, 0, 0);
     }
   }
   else
   {
-    m_sel_F9 = cMesCtrl.m_Msg_8[1].m_sel_F9;
+    sel = cMesCtrl.m_Msg_8[1].m_sel_F9;
     this->field_18 = cMesCtrl.m_Msg_8[1].m_sel_F9;
-    if ( m_sel_F9 )
+    if ( sel )
     {
-      shop_310->_puzzle_20 = 0;
+      shop->_puzzle_20 = 0;
       if ( this->field_18 == 1 )
       {
-        cItemMgr::construct(&ItemMgr, &shop_310->_new_item_12, shop_310->_item_id_10);
-        item_num_C = shop_310->_item_num_C;
-        shop_310->_new_item_12.be_flag_4 |= 1u;
-        shop_310->_new_item_12.num_2 = item_num_C;
-        pzlPlayer::appendExtraPiece(a2->puzzlePlayer_2AC, &shop_310->_new_item_12);
-        pzlPlayer::inHandExtraPiece(a2->puzzlePlayer_2AC);
-        puzzlePlayer_2AC = a2->puzzlePlayer_2AC;
-        m_space_4 = puzzlePlayer_2AC->m_space_4;
-        m_size_x_4 = m_space_4->m_size_x_4;
-        m_size_y_5 = m_space_4->m_size_y_5;
-        m_extra_14 = puzzlePlayer_2AC->m_extra_14;
-        v34 = m_size_x_4;
-        v31 = (Merchant *)m_size_y_5;
+        cItemMgr::construct(&ItemMgr, &shop->_new_item_12, shop->_item_id_10);
+        item_num = shop->_item_num_C;
+        shop->_new_item_12.be_flag_4 |= 1u;
+        shop->_new_item_12.num_2 = item_num;
+        pzlPlayer::appendExtraPiece(subScreen->puzzlePlayer_2AC, &shop->_new_item_12);
+        pzlPlayer::inHandExtraPiece(subScreen->puzzlePlayer_2AC);
+        puzzlePlayer = subScreen->puzzlePlayer_2AC;
+        space = puzzlePlayer->m_space_4;
+        size_x = space->m_size_x_4;
+        size_y = space->m_size_y_5;
+        extra = puzzlePlayer->m_extra_14;
+        size_x2 = size_x;
+        merchant2 = (Merchant *)size_y;
         v35 = 0;
-        if ( m_size_y_5 <= 0 )
+        if ( size_y <= 0 )
         {
 LABEL_37:
-          pzlPiece::orientation(m_extra_14, 1);
+          pzlPiece::orientation(extra, 1);
           v36 = 0;
-          if ( (int)v31 > 0 )
+          if ( (int)merchant2 > 0 )
           {
             while ( 1 )
             {
               v38 = 0;
-              if ( v34 > 0 )
+              if ( size_x2 > 0 )
                 break;
 LABEL_41:
-              if ( ++v36 >= (int)v31 )
+              if ( ++v36 >= (int)merchant2 )
                 goto LABEL_42;
             }
             while ( 1 )
             {
-              v26 = puzzlePlayer_2AC->m_space_4;
-              m_extra_14->m_pos_x_14 = (double)v38 + m_extra_14->m_center_x_C;
+              space3 = puzzlePlayer->m_space_4;
+              extra->m_pos_x_14 = (double)v38 + extra->m_center_x_C;
               v33 = (float)v36;
-              m_extra_14->m_pos_y_18 = v33 + m_extra_14->m_center_y_10;
-              if ( pzlPlayer::putPiece(puzzlePlayer_2AC, v26) )
+              extra->m_pos_y_18 = v33 + extra->m_center_y_10;
+              if ( pzlPlayer::putPiece(puzzlePlayer, space3) )
                 break;
-              if ( ++v38 >= v34 )
+              if ( ++v38 >= size_x2 )
                 goto LABEL_41;
             }
           }
@@ -6717,145 +6724,145 @@ LABEL_41:
           while ( 1 )
           {
             v37 = 0;
-            if ( v34 > 0 )
+            if ( size_x2 > 0 )
               break;
 LABEL_36:
-            if ( ++v35 >= m_size_y_5 )
+            if ( ++v35 >= size_y )
               goto LABEL_37;
           }
           while ( 1 )
           {
-            v25 = puzzlePlayer_2AC->m_space_4;
-            m_extra_14->m_pos_x_14 = (double)v37 + m_extra_14->m_center_x_C;
+            space2 = puzzlePlayer->m_space_4;
+            extra->m_pos_x_14 = (double)v37 + extra->m_center_x_C;
             v32 = (float)v35;
-            m_extra_14->m_pos_y_18 = v32 + m_extra_14->m_center_y_10;
-            if ( pzlPlayer::putPiece(puzzlePlayer_2AC, v25) )
+            extra->m_pos_y_18 = v32 + extra->m_center_y_10;
+            if ( pzlPlayer::putPiece(puzzlePlayer, space2) )
               break;
-            if ( ++v37 >= v34 )
+            if ( ++v37 >= size_x2 )
             {
-              m_size_y_5 = (int)v31;
+              size_y = (int)merchant2;
               goto LABEL_36;
             }
           }
         }
 LABEL_42:
-        v27 = puzzlePlayer_2AC->m_space_4;
-        puzzlePlayer_2AC->m_p_active_board_30 = v27;
-        pzlPlayer::getPiece(puzzlePlayer_2AC, v27);
-        v18 = (itemPiece *)a2->puzzlePlayer_2AC->m_extra_14;
-        pieceModelSet((int)v18);
-        pieceModelOrientation(a2, v18);
-        a2->back2_2B0 = 1;
-        v28->_puzzle_20 = 1;
+        space4 = puzzlePlayer->m_space_4;
+        puzzlePlayer->m_p_active_board_30 = space4;
+        pzlPlayer::getPiece(puzzlePlayer, space4);
+        extra2 = (itemPiece *)subScreen->puzzlePlayer_2AC->m_extra_14;
+        pieceModelSet((int)extra2);
+        pieceModelOrientation(subScreen, extra2);
+        subScreen->back2_2B0 = 1;
+        sscrnShop->_puzzle_20 = 1;
         dispItem(0, 0);
-        if ( *((_DWORD *)this->children_8 + 2) )
+        if ( *((uint32_t *)this->children_8 + 2) )
         {
-          this->quit(this, a2);
-          v19 = (Widget_SUB_SCREEN *)*((_DWORD *)this->children_8 + 2);
-          this->next_C = v19;
-          v19->init(v19, a2);
+          this->quit(this, subScreen);
+          widgetSubScreen2 = (Widget_SUB_SCREEN *)*((uint32_t *)this->children_8 + 2);
+          this->next_C = widgetSubScreen2;
+          widgetSubScreen2->init(widgetSubScreen2, subScreen);
           this->next_C->next_C = this->next_C;
         }
-        v20 = IDSystem::unitPtr(&IdSub, 0xFAu, IDC_SSCRN_CKPT_0);
-        v20->rev_flag_8A |= 0xFu;
-        v21 = IDSystem::unitPtr(&IdSub, 0xF9u, IDC_SSCRN_CKPT_0);
-        v21->rev_flag_8A |= 0xFu;
-        v22 = IDSystem::unitPtr(&IdSub, 0xFAu, IDC_SSCRN_CKPT_1);
-        v22->rev_flag_8A |= 0xFu;
+        unit2 = IDSystem::unitPtr(&IdSub, 0xFAu, IDC_SSCRN_CKPT_0);
+        unit2->rev_flag_8A |= 0xFu;
+        unit3 = IDSystem::unitPtr(&IdSub, 0xF9u, IDC_SSCRN_CKPT_0);
+        unit3->rev_flag_8A |= 0xFu;
+        unit4 = IDSystem::unitPtr(&IdSub, 0xFAu, IDC_SSCRN_CKPT_1);
+        unit4->rev_flag_8A |= 0xFu;
         for ( i = 0; i < 5; ++i )
           dispPrice(0, (ID_CLASS)(i + 0x80), 0, 0, 0);
         SndCall(0, 0x18u, 0, 0, 0, 0);
-        v2 = a2;
+        subScreen2 = subScreen;
       }
       else if ( this->field_18 == 2 )
       {
-        Widget_SUB_SCREEN_::transit(this, 1, a2);
+        Widget_SUB_SCREEN_::transit(this, 1, subScreen);
         SndCall(0, 5u, 0, 0, 0, 0);
       }
-      str_id_44 = v2->str_id_44;
-      if ( str_id_44 )
+      str_id = subScreen2->str_id_44;
+      if ( str_id )
         goto LABEL_25;
     }
   }
 }
 // 399683: conditional instruction was optimized away because edx.4!=13
-// 81D2F0: using guessed type int dword_81D2F0;
 
 //======================================================================
 // LvUpMenuSelect::init
 // FO: 0x00397C30 | RVA: 0x00398830 | VA: 0x00798830 | address: VERIFIED
 // 1.1.0 FO: 0x00398D20 | RVA: 0x00399920 | VA: 0x00799920 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall LvUpMenuSelect::init(LvUpMenuSelect *this, SUB_SCREEN *a2)
+void LvUpMenuSelect::init(LvUpMenuSelect *this, SUB_SCREEN *subScreen)
 {
-  SSCRN_SHOP *shop_310; // edi
-  int i; // ebx
-  ID_UNIT *v4; // eax
-  ID_UNIT *v5; // eax
-  ID_UNIT *v6; // eax
-  int id_0; // edi
-  ID_UNIT *v8; // esi
-  cModel *v9; // ebx
-  int v10; // eax
-  _modelSet *v11; // eax
-  Merchant *merchant_314; // [esp+Ch] [ebp-24h]
-  Vec a4; // [esp+14h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+20h] [ebp-10h] BYREF
+  SSCRN_SHOP *shop;
+  int i;
+  ID_UNIT *unit;
+  ID_UNIT *unit2;
+  ID_UNIT *unit3;
+  int id2;
+  ID_UNIT *unit4;
+  cModel *model;
+  int itemTexNoRet;
+  _modelSet *_modelSet2;
+  Merchant *merchant;
+  Vec vec2;
+  Vec vec3;
 
-  shop_310 = a2->shop_310;
-  merchant_314 = a2->merchant_314;
-  shop_310->_list_num_0 = Merchant::levelupItemNum(merchant_314);
+  shop = subScreen->shop_310;
+  merchant = subScreen->merchant_314;
+  shop->_list_num_0 = Merchant::levelupItemNum(merchant);
   for ( i = 0; i < 4; ++i )
   {
-    v4 = IDSystem::unitPtr(&IdSub, i + 0x21, IDC_SSCRN_CKPT_0);
-    v4->be_flag_0 &= ~8u;
+    unit = IDSystem::unitPtr(&IdSub, i + 0x21, IDC_SSCRN_CKPT_0);
+    unit->be_flag_0 &= ~8u;
   }
-  v5 = IDSystem::unitPtr(&IdSub, 0xFAu, IDC_SSCRN_CKPT_0);
-  v5->be_flag_0 |= 8u;
-  v5->rev_flag_8A &= 0xF0u;
-  v6 = IDSystem::unitPtr(&IdSub, 0xFAu, IDC_SSCRN_CKPT_1);
-  v6->be_flag_0 |= 8u;
-  v6->rev_flag_8A &= 0xF0u;
-  levelItemDisp(a2, 0);
-  id_0 = Merchant::levelupItemNo(merchant_314, shop_310->_list_no_8)->id_0;
-  v8 = IDSystem::unitPtr(&IdSub, 0xF3u, IDC_SSCRN_CKPT_0);
+  unit2 = IDSystem::unitPtr(&IdSub, 0xFAu, IDC_SSCRN_CKPT_0);
+  unit2->be_flag_0 |= 8u;
+  unit2->rev_flag_8A &= 0xF0u;
+  unit3 = IDSystem::unitPtr(&IdSub, 0xFAu, IDC_SSCRN_CKPT_1);
+  unit3->be_flag_0 |= 8u;
+  unit3->rev_flag_8A &= 0xF0u;
+  levelItemDisp(subScreen, 0);
+  id2 = Merchant::levelupItemNo(merchant, shop->_list_no_8)->id_0;
+  unit4 = IDSystem::unitPtr(&IdSub, 0xF3u, IDC_SSCRN_CKPT_0);
   if ( MapMgr.m_nArray_8 > 1 )
-    v9 = (cMap *)((char *)MapMgr.m_Array_4 + MapMgr.m_blockSize_C);
+    model = (cMap *)((char *)MapMgr.m_Array_4 + MapMgr.m_blockSize_C);
   else
-    v9 = 0;
-  v10 = itemTexNo_0(id_0);
-  if ( v10 )
+    model = 0;
+  itemTexNoRet = itemTexNo_0(id2);
+  if ( itemTexNoRet )
   {
-    v8->be_flag_0 |= 8u;
-    v8->tex_flag_8B |= 2u;
-    v8->texNo_7A = v10;
-    v9->be_flag_4 &= ~2u;
+    unit4->be_flag_0 |= 8u;
+    unit4->tex_flag_8B |= 2u;
+    unit4->texNo_7A = itemTexNoRet;
+    model->be_flag_4 &= ~2u;
     this->field_10 = 0;
   }
   else
   {
-    v8->be_flag_0 &= ~8u;
-    v11 = searchItemModelData(id_0, piece_info);
-    if ( v11 )
+    unit4->be_flag_0 &= ~8u;
+    _modelSet2 = searchItemModelData(id2, piece_info);
+    if ( _modelSet2 )
     {
-      cModel::modelInit(v9, (cModelData *)v11->bin_addr_0, v11->tpl_addr_4);
-      a4.x = 0.0;
-      a4.y = 0.0;
-      a4.z = 0.0;
-      a5.x = 1000.0;
-      a5.y = 1000.0;
-      a5.z = 0.0;
-      cLightInfo::init2(&v9->LightInfo_164, 0, 0, &a4, &a5, 0x10u);
-      v9->CullMode_135 = 2;
-      v9->ot_type_12F = 6;
-      setOrientation((float *)v9, id_0);
+      cModel::modelInit(model, (cModelData *)_modelSet2->bin_addr_0, _modelSet2->tpl_addr_4);
+      vec2.x = 0.0;
+      vec2.y = 0.0;
+      vec2.z = 0.0;
+      vec3.x = 1000.0;
+      vec3.y = 1000.0;
+      vec3.z = 0.0;
+      cLightInfo::init2(&model->LightInfo_164, 0, 0, &vec2, &vec3, 0x10u);
+      model->CullMode_135 = 2;
+      model->ot_type_12F = 6;
+      setOrientation((float *)model, id2);
       moveItem();
-      v9->be_flag_4 |= 2u;
+      model->be_flag_4 |= 2u;
     }
     else
     {
-      v9->be_flag_4 &= ~2u;
+      model->be_flag_4 &= ~2u;
     }
     qmemcpy(&itemCamera, &pG->Camera_74, sizeof(itemCamera));
     this->field_10 = 0;
@@ -6867,56 +6874,57 @@ void __thiscall LvUpMenuSelect::init(LvUpMenuSelect *this, SUB_SCREEN *a2)
 // FO: 0x00397E60 | RVA: 0x00398A60 | VA: 0x00798A60 | address: VERIFIED
 // 1.1.0 FO: 0x00398F50 | RVA: 0x00399B50 | VA: 0x00799B50 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall LvUpMenuSelect::move(LvUpMenuSelect *this, SUB_SCREEN *a2)
+void LvUpMenuSelect::move(LvUpMenuSelect *this, SUB_SCREEN *subScreen)
 {
-  SUB_SCREEN *v2; // esi
-  SSCRN_SHOP *shop_310; // edi
-  cItem *v5; // eax
-  uint16_t MsgID; // ax
-  Widget_SUB_SCREEN *v7; // ecx
-  DWORD v8; // eax
-  cItem *v9; // eax
-  LO_KEY_BTN lo; // ecx
-  int list_no_8; // ebx
-  int v12; // eax
-  int v13; // eax
-  int id_0; // ebx
-  ID_UNIT *v15; // esi
-  cModel *v16; // edi
-  int v17; // eax
-  _modelSet *v18; // eax
-  Merchant *merchant_314; // [esp+10h] [ebp-20h]
-  Vec a4; // [esp+14h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+20h] [ebp-10h] BYREF
+  SUB_SCREEN *subScreen2;
+  SSCRN_SHOP *shop;
+  cItem *item;
+  uint16_t MsgID;
+  Widget_SUB_SCREEN *widgetSubScreen;
+  DWORD v8;
+  cItem *item2;
+  LO_KEY_BTN lo;
+  int list_no_8;
+  int v12;
+  int _list_no;
+  int id2;
+  ID_UNIT *unit;
+  cModel *model;
+  int itemTexNoRet;
+  _modelSet *_modelSet2;
+  Merchant *merchant;
+  Vec vec2;
+  Vec vec3;
 
-  v2 = a2;
-  shop_310 = a2->shop_310;
-  merchant_314 = a2->merchant_314;
+  subScreen2 = subScreen;
+  shop = subScreen->shop_310;
+  merchant = subScreen->merchant_314;
   moveItem();
-  v5 = Merchant::levelupItemPtr(merchant_314, shop_310->_list_no_8);
-  if ( v5 )
+  item = Merchant::levelupItemPtr(merchant, shop->_list_no_8);
+  if ( item )
   {
-    MsgID = getMsgID(v5);
-    v2 = a2;
+    MsgID = getMsgID(item);
+    subScreen2 = subScreen;
   }
   else
   {
-    MsgID = Merchant::levelupItemNo(merchant_314, shop_310->_list_no_8)->id_0;
+    MsgID = Merchant::levelupItemNo(merchant, shop->_list_no_8)->id_0;
   }
   itemCaption(MsgID);
-  dispLvUpItemList(v2, 5u, this->field_10 != 0);
+  dispLvUpItemList(subScreen2, 5u, this->field_10 != 0);
   if ( Key.btn_trg_20.hi & 0x2000 | Key.btn_trg_20.lo & 0x40000000 )
   {
-    if ( *((_DWORD *)this->children_8 + 1) )
+    if ( *((uint32_t *)this->children_8 + 1) )
     {
-      this->quit(this, v2);
-      v7 = (Widget_SUB_SCREEN *)*((_DWORD *)this->children_8 + 1);
-      this->next_C = v7;
-      v7->init(v7, v2);
+      this->quit(this, subScreen2);
+      widgetSubScreen = (Widget_SUB_SCREEN *)*((uint32_t *)this->children_8 + 1);
+      this->next_C = widgetSubScreen;
+      widgetSubScreen->init(widgetSubScreen, subScreen2);
       this->next_C->next_C = this->next_C;
     }
-    closeCoat(v2);
+    closeCoat(subScreen2);
     SndCall(0, 5u, 0, 0, 0, 0);
   }
   else
@@ -6927,81 +6935,81 @@ void __thiscall LvUpMenuSelect::move(LvUpMenuSelect *this, SUB_SCREEN *a2)
       if ( v8 == 1 )
       {
         if ( (Key.btn_trg_20.lo & 0x80000000) != 0
-          && (v9 = Merchant::levelupItemPtr(merchant_314, shop_310->_list_no_8), (shop_310->m_p_item_24 = v9) != 0)
-          && Merchant::tunable(merchant_314, v9) )
+          && (item2 = Merchant::levelupItemPtr(merchant, shop->_list_no_8), (shop->m_p_item_24 = item2) != 0)
+          && Merchant::tunable(merchant, item2) )
         {
-          shop_310->m_level_type_2C = Merchant::specialTunable(merchant_314, shop_310->m_p_item_24) ? 4 : 0;
-          Widget_SUB_SCREEN_::transit(this, 0, v2);
+          shop->m_level_type_2C = Merchant::specialTunable(merchant, shop->m_p_item_24) ? 4 : 0;
+          Widget_SUB_SCREEN_::transit(this, 0, subScreen2);
           SndCall(0, 4u, 0, 0, 0, 0);
         }
         else
         {
           lo = Key.btn_rep_30.lo;
-          list_no_8 = shop_310->_list_no_8;
+          list_no_8 = shop->_list_no_8;
           if ( (Key.btn_rep_30.lo & 0x1000000) != 0 )
           {
-            --shop_310->_list_no_8;
+            --shop->_list_no_8;
             lo = Key.btn_rep_30.lo;
           }
           if ( (lo & 0x2000000) != 0 )
-            ++shop_310->_list_no_8;
-          v12 = shop_310->_list_no_8;
+            ++shop->_list_no_8;
+          v12 = shop->_list_no_8;
           if ( v12 >= 0 )
           {
-            if ( v12 > shop_310->_list_num_0 - 1 )
-              v12 = shop_310->_list_num_0 - 1;
+            if ( v12 > shop->_list_num_0 - 1 )
+              v12 = shop->_list_num_0 - 1;
           }
           else
           {
             v12 = 0;
           }
-          shop_310->_list_no_8 = v12;
+          shop->_list_no_8 = v12;
           if ( list_no_8 != v12 )
             SndCall(0, 6u, 0, 0, 0, 0);
-          v13 = shop_310->_list_no_8;
-          if ( v13 > shop_310->m_list_top_4 + 4 )
-            shop_310->m_list_top_4 = v13 - 4;
-          if ( v13 < shop_310->m_list_top_4 )
-            shop_310->m_list_top_4 = v13;
-          if ( list_no_8 != v13 )
+          _list_no = shop->_list_no_8;
+          if ( _list_no > shop->m_list_top_4 + 4 )
+            shop->m_list_top_4 = _list_no - 4;
+          if ( _list_no < shop->m_list_top_4 )
+            shop->m_list_top_4 = _list_no;
+          if ( list_no_8 != _list_no )
           {
-            id_0 = Merchant::levelupItemNo(merchant_314, v13)->id_0;
-            v15 = IDSystem::unitPtr(&IdSub, 0xF3u, IDC_SSCRN_CKPT_0);
+            id2 = Merchant::levelupItemNo(merchant, _list_no)->id_0;
+            unit = IDSystem::unitPtr(&IdSub, 0xF3u, IDC_SSCRN_CKPT_0);
             if ( MapMgr.m_nArray_8 > 1 )
-              v16 = (cMap *)((char *)MapMgr.m_Array_4 + MapMgr.m_blockSize_C);
+              model = (cMap *)((char *)MapMgr.m_Array_4 + MapMgr.m_blockSize_C);
             else
-              v16 = 0;
-            v17 = itemTexNo_0(id_0);
-            if ( v17 )
+              model = 0;
+            itemTexNoRet = itemTexNo_0(id2);
+            if ( itemTexNoRet )
             {
-              v15->be_flag_0 |= 8u;
-              v15->tex_flag_8B |= 2u;
-              v15->texNo_7A = v17;
-              v16->be_flag_4 &= ~2u;
+              unit->be_flag_0 |= 8u;
+              unit->tex_flag_8B |= 2u;
+              unit->texNo_7A = itemTexNoRet;
+              model->be_flag_4 &= ~2u;
             }
             else
             {
-              v15->be_flag_0 &= ~8u;
-              v18 = searchItemModelData(id_0, piece_info);
-              if ( v18 )
+              unit->be_flag_0 &= ~8u;
+              _modelSet2 = searchItemModelData(id2, piece_info);
+              if ( _modelSet2 )
               {
-                cModel::modelInit(v16, (cModelData *)v18->bin_addr_0, v18->tpl_addr_4);
-                a4.x = 0.0;
-                a4.y = 0.0;
-                a4.z = 0.0;
-                a5.x = 1000.0;
-                a5.y = 1000.0;
-                a5.z = 0.0;
-                cLightInfo::init2(&v16->LightInfo_164, 0, 0, &a4, &a5, 0x10u);
-                v16->CullMode_135 = 2;
-                v16->ot_type_12F = 6;
-                setOrientation((float *)v16, id_0);
+                cModel::modelInit(model, (cModelData *)_modelSet2->bin_addr_0, _modelSet2->tpl_addr_4);
+                vec2.x = 0.0;
+                vec2.y = 0.0;
+                vec2.z = 0.0;
+                vec3.x = 1000.0;
+                vec3.y = 1000.0;
+                vec3.z = 0.0;
+                cLightInfo::init2(&model->LightInfo_164, 0, 0, &vec2, &vec3, 0x10u);
+                model->CullMode_135 = 2;
+                model->ot_type_12F = 6;
+                setOrientation((float *)model, id2);
                 moveItem();
-                v16->be_flag_4 |= 2u;
+                model->be_flag_4 |= 2u;
               }
               else
               {
-                v16->be_flag_4 &= ~2u;
+                model->be_flag_4 &= ~2u;
               }
               qmemcpy(&itemCamera, &pG->Camera_74, sizeof(itemCamera));
             }
@@ -7027,6 +7035,4 @@ void dynInit_flt_87BB48_plusPi_6FEF40()
 {
   flt_87BB48 = flt_81D338 + 3.141592741012573;
 }
-// 81D338: using guessed type float flt_81D338;
-// 87BB48: using guessed type float flt_87BB48;
 

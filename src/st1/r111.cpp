@@ -15,28 +15,28 @@ float flt_87D018; // weak | EXE VA 0x00C79798 (1.1.0: 0x00C7D018) VERIFIED
 // 1.1.0 FO: 0x004AD230 | RVA: 0x004ADE30 | VA: 0x008ADE30 | code: same
 // address taken by: R111Init
 //======================================================================
-void __cdecl __noreturn r111_ThunderMove()
+void r111_ThunderMove()
 {
-  uint8_t v0; // al
-  GLOBAL_WK *v1; // ecx
-  int v2; // eax
-  double v3; // st7
-  float v4; // [esp+0h] [ebp-8h]
-  float v5; // [esp+0h] [ebp-8h]
-  int v6; // [esp+0h] [ebp-8h]
-  float v7; // [esp+4h] [ebp-4h]
-  float v8; // [esp+4h] [ebp-4h]
+  uint8_t rndRet;
+  GLOBAL_WK *game;
+  int v2;
+  double v3;
+  float v4;
+  float deltaTime;
+  int v6;
+  float v7;
+  float v8;
 
   SceSleep(1u);
-  v0 = Rnd();
-  v1 = pG;
-  v2 = 5 * (v0 % 0x1E) + 0x5A;
+  rndRet = Rnd();
+  game = pG;
+  v2 = 5 * (rndRet % 0x1E) + 0x5A;
   v7 = (float)v2;
   if ( v2 > 1 )
     v7 = 1.0 - pG->deltaTime_70 + v7;
   while ( 1 )
   {
-    v4 = v1->deltaTime_70 + 0.0;
+    v4 = game->deltaTime_70 + 0.0;
     if ( v4 <= (double)v7 )
     {
       v3 = v7;
@@ -44,10 +44,10 @@ void __cdecl __noreturn r111_ThunderMove()
     else
     {
       v3 = v7;
-      v5 = 0.0 - v1->deltaTime_70;
-      if ( v5 < (double)v7 )
+      deltaTime = 0.0 - game->deltaTime_70;
+      if ( deltaTime < (double)v7 )
       {
-        if ( (v1->Flags_STATUS_1_5020[0] & STA_CAMERA_IN_ROOM) != 0 )
+        if ( (game->Flags_STATUS_1_5020[0] & STA_CAMERA_IN_ROOM) != 0 )
           EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 0x10u, ESP_CORE_FLAG_NO_SUSPEND, 0, 0, 0);
         else
           EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 2u, ESP_CORE_FLAG_NO_SUSPEND, 0, 0, 0);
@@ -69,12 +69,12 @@ void __cdecl __noreturn r111_ThunderMove()
           v8 = 1.0 - pG->deltaTime_70 + v8;
         SceSndCallThunder();
         v3 = v8;
-        v1 = pG;
+        game = pG;
       }
     }
-    v7 = v3 - v1->deltaTime_70;
+    v7 = v3 - game->deltaTime_70;
     SceSleep(1u);
-    v1 = pG;
+    game = pG;
   }
 }
 
@@ -84,11 +84,11 @@ void __cdecl __noreturn r111_ThunderMove()
 // 1.1.0 FO: 0x004AD4C0 | RVA: 0x004AE0C0 | VA: 0x008AE0C0 | code: same
 // address taken by: prologSt1
 //======================================================================
-void __cdecl R111Init()
+void R111Init()
 {
-  GLOBAL_WK *v0; // eax
-  cEmWindow *v1; // [esp+10h] [ebp-8h] BYREF
-  cEm *ppEm; // [esp+14h] [ebp-4h] BYREF
+  GLOBAL_WK *game;
+  cEmWindow *emWindow;
+  cEm *ppEm;
 
   g_R111_work = (int)mem_calloc(0x1Cu, 0, 0, 1, 0xDu);
   if ( getRoomEtcRack(0xDu, (cEmRack **)&ppEm, 1) )
@@ -105,20 +105,19 @@ void __cdecl R111Init()
   SceExec(0x14u, r111_ThunderMove, 0, 0, SCE_PRIO_2, 0);
   EstSet_0(pPL, 0xFFFFFFFF, 0, 0, 1u, 0, ESP_CORE_FLAG_NO_DELETE, 0, 0, 0);
   EstSet_0(pPL, 0xFFFFFFFF, 0, 0, 3u, 1u, ESP_CORE_FLAG_NO_DELETE, 0, 0, 0);
-  v0 = pG;
+  game = pG;
   if ( pG->plCostume_4FC9 != 4 )
   {
     EstSet_0(pPL, 0xFFFFFFFF, 0, 0, 0, 0x23u, ESP_CORE_FLAG_NO_DELETE, 0, 0, 0);
-    v0 = pG;
+    game = pG;
   }
-  v0->Flags_STATUS_1_5020[0] |= STA_ROOM_RAIN;
-  if ( getRoomEtcWindow(0, &v1, 1) )
-    cEmWindow::SetBreakModel(v1);
-  if ( getRoomEtcWindow(0x13u, &v1, 1) )
-    cEmWindow::SetBreakModel(v1);
+  game->Flags_STATUS_1_5020[0] |= STA_ROOM_RAIN;
+  if ( getRoomEtcWindow(0, &emWindow, 1) )
+    cEmWindow::SetBreakModel(emWindow);
+  if ( getRoomEtcWindow(0x13u, &emWindow, 1) )
+    cEmWindow::SetBreakModel(emWindow);
   FlrAtSetDefVal(0, 0, 3u);
 }
-// 87D014: using guessed type int g_R111_work;
 
 //======================================================================
 // dynInit_flt_87D018_plusPi_700830
@@ -131,6 +130,4 @@ void dynInit_flt_87D018_plusPi_700830()
 {
   flt_87D018 = flt_827674 + 3.141592741012573;
 }
-// 827674: using guessed type float flt_827674;
-// 87D018: using guessed type float flt_87D018;
 

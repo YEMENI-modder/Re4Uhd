@@ -138,8 +138,9 @@ void wrap_OSReport_501290()
 // FO: 0x005006A0 | RVA: 0x005012A0 | VA: 0x009012A0 | address: VERIFIED
 // 1.1.0 FO: 0x00501910 | RVA: 0x00502510 | VA: 0x00902510 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void *__thiscall THIS_PTR_ADDR_502510(void *this)
+void *THIS_PTR_ADDR_502510(void *this)
 {
   return this;
 }
@@ -149,61 +150,62 @@ void *__thiscall THIS_PTR_ADDR_502510(void *this)
 // FO: 0x005006C0 | RVA: 0x005012C0 | VA: 0x009012C0 | address: VERIFIED
 // 1.1.0 FO: 0x00501930 | RVA: 0x00502530 | VA: 0x00902530 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall cFileList::disp(cFileList *this, int x, int y, int a4)
+int cFileList::disp(cFileList *this, int x, int y, int a4)
 {
-  JOY_BTN rep2_24; // eax
-  int16_t selection_14; // cx
-  char *v8; // eax
-  int16_t v9; // ax
-  int v10; // edi
-  void *unkPtr_10; // [esp+1Ch] [ebp+10h]
+  JOY_BTN rep2;
+  int16_t selection;
+  char *v8;
+  int16_t selection2;
+  int v10;
+  void *unkPtr;
 
-  rep2_24 = Joy[0].rep2_24;
+  rep2 = Joy[0].rep2_24;
   if ( (Joy[0].rep2_24 & 0xC000C) != 0 )
   {
     if ( (Joy[0].rep2_24 & 4) != 0 )
     {
       ++this->selection_14;
-      rep2_24 = Joy[0].rep2_24;
+      rep2 = Joy[0].rep2_24;
     }
-    if ( (rep2_24 & 8) != 0 )
+    if ( (rep2 & 8) != 0 )
     {
       --this->selection_14;
-      rep2_24 = Joy[0].rep2_24;
+      rep2 = Joy[0].rep2_24;
     }
-    if ( (rep2_24 & 0x40000) != 0 )
+    if ( (rep2 & 0x40000) != 0 )
     {
       this->selection_14 += a4 / 2;
-      rep2_24 = Joy[0].rep2_24;
+      rep2 = Joy[0].rep2_24;
     }
-    if ( (rep2_24 & 0x80000) != 0 )
+    if ( (rep2 & 0x80000) != 0 )
       this->selection_14 += a4 / (int)0xFFFFFFFE;
-    selection_14 = this->selection_14;
-    if ( selection_14 >= 0 )
+    selection = this->selection_14;
+    if ( selection >= 0 )
     {
       v8 = (char *)this->unkPtr_10 + 0xFFFFFFFF;
-      if ( selection_14 <= (int)v8 )
-        LOWORD(v8) = selection_14;
+      if ( selection <= (int)v8 )
+        LOWORD(v8) = selection;
     }
     else
     {
       LOWORD(v8) = 0;
     }
-    this->selection_14 = (__int16)v8;
+    this->selection_14 = (int16_t)v8;
   }
-  v9 = this->selection_14;
-  if ( this->field_16 < v9 - a4 + 1 )
-    this->field_16 = v9 - a4 + 1;
-  if ( this->field_16 > v9 )
-    this->field_16 = v9;
+  selection2 = this->selection_14;
+  if ( this->field_16 < selection2 - a4 + 1 )
+    this->field_16 = selection2 - a4 + 1;
+  if ( this->field_16 > selection2 )
+    this->field_16 = selection2;
   v10 = this->field_16;
-  unkPtr_10 = this->unkPtr_10;
-  if ( v10 + a4 <= (int)unkPtr_10 )
-    unkPtr_10 = (void *)(v10 + a4);
-  for ( ; v10 < (int)unkPtr_10; y += 0x10 )
+  unkPtr = this->unkPtr_10;
+  if ( v10 + a4 <= (int)unkPtr )
+    unkPtr = (void *)(v10 + a4);
+  for ( ; v10 < (int)unkPtr; y += 0x10 )
     eprintf(x, y, v10++ != this->selection_14 ? 0 : 6, 0, "%s");
-  return *((_DWORD *)this->unkPtr_C + this->selection_14);
+  return *((uint32_t *)this->unkPtr_C + this->selection_14);
 }
 
 //======================================================================
@@ -211,50 +213,51 @@ int __thiscall cFileList::disp(cFileList *this, int x, int y, int a4)
 // FO: 0x00500810 | RVA: 0x00501410 | VA: 0x00901410 | address: VERIFIED
 // 1.1.0 FO: 0x00501A80 | RVA: 0x00502680 | VA: 0x00902680 | code: same
 // called by: cFileList::init
+// call: __thiscall
 //======================================================================
-bool __thiscall cFileList::update(cFileList *this)
+bool cFileList::update(cFileList *this)
 {
-  char *unkPtr_4; // eax
-  char *v3; // edx
-  char v4; // cl
-  char *i; // eax
-  char *v6; // eax
-  char *v7; // edx
-  char v8; // cl
-  char *v9; // eax
-  const char ***v11; // edi
-  const char **v12; // esi
-  char *v13; // eax
-  char Str[128]; // [esp+8h] [ebp-104h] BYREF
-  char SubStr[128]; // [esp+88h] [ebp-84h] BYREF
+  char *unkPtr;
+  char *v3;
+  char v4;
+  char *i;
+  char *strstrRet;
+  char *v7;
+  char v8;
+  char *strchrRet;
+  const char ***v11;
+  const char **v12;
+  char *v13;
+  char Str[128];
+  char SubStr[128];
 
   memset(SubStr, 0, sizeof(SubStr));
-  unkPtr_4 = this->unkPtr_4;
-  v3 = (char *)(Str - unkPtr_4);
+  unkPtr = this->unkPtr_4;
+  v3 = (char *)(Str - unkPtr);
   do
   {
-    v4 = *unkPtr_4;
-    unkPtr_4[(_DWORD)v3] = *unkPtr_4;
-    ++unkPtr_4;
+    v4 = *unkPtr;
+    unkPtr[(uint32_t)v3] = *unkPtr;
+    ++unkPtr;
   }
   while ( v4 );
   for ( i = strchr(Str, 0x5C); i; i = strchr(i, 0x5C) )
     *i = 0x2F;
-  v6 = strstr(Str, this->fileName_0);
-  if ( v6 )
-    v6 += strlen(this->fileName_0);
-  v7 = (char *)(SubStr - v6);
+  strstrRet = strstr(Str, this->fileName_0);
+  if ( strstrRet )
+    strstrRet += strlen(this->fileName_0);
+  v7 = (char *)(SubStr - strstrRet);
   do
   {
-    v8 = *v6;
-    v6[(_DWORD)v7] = *v6;
-    ++v6;
+    v8 = *strstrRet;
+    strstrRet[(uint32_t)v7] = *strstrRet;
+    ++strstrRet;
   }
   while ( v8 );
-  v9 = strchr(SubStr, 0x3F);
-  if ( !v9 )
+  strchrRet = strchr(SubStr, 0x3F);
+  if ( !strchrRet )
     return 0;
-  *v9 = 0;
+  *strchrRet = 0;
   v11 = (const char ***)off_829430;
   if ( !off_829430[0] )
     return 0;
@@ -283,32 +286,32 @@ bool __thiscall cFileList::update(cFileList *this)
   }
   return 1;
 }
-// 829430: using guessed type char **off_829430[74];
 
 //======================================================================
 // cFileList::dir
 // FO: 0x005009D0 | RVA: 0x005015D0 | VA: 0x009015D0 | address: VERIFIED
 // 1.1.0 FO: 0x00501C40 | RVA: 0x00502840 | VA: 0x00902840 | code: same
 // called by: cFileList::init
+// call: __thiscall
 //======================================================================
-char __thiscall cFileList::dir(cFileList *this, const char *a2, const char *a3)
+char cFileList::dir(cFileList *this, const char *a2, const char *a3)
 {
-  char *v4; // eax
-  char *v5; // ecx
-  char *v6; // edx
-  char v7; // al
-  char *v8; // eax
-  char *v9; // ecx
-  char *v10; // edx
-  char *i; // eax
-  char *v12; // eax
-  const char *v13; // ecx
-  char *v14; // edx
-  char *v15; // eax
-  const char *v16; // ecx
-  char *v17; // edx
-  char v18; // al
-  char v20[16]; // [esp+Ch] [ebp-14h] BYREF
+  char *debugAllocRet;
+  char *v5;
+  char *v6;
+  char v7;
+  char *debugAllocRet2;
+  char *v9;
+  char *v10;
+  char *i;
+  char *debugAllocRet3;
+  const char *v13;
+  char *v14;
+  char *debugAllocRet4;
+  const char *v16;
+  char *v17;
+  char v18;
+  char v20[16];
 
   if ( this->unkPtr_4 )
     Debug_free(this->unkPtr_4);
@@ -316,22 +319,22 @@ char __thiscall cFileList::dir(cFileList *this, const char *a2, const char *a3)
     Debug_free(this->fileName_0);
   if ( a2 )
   {
-    v12 = (char *)Debug_alloc(strlen(a2), 1);
-    this->unkPtr_4 = v12;
+    debugAllocRet3 = (char *)Debug_alloc(strlen(a2), 1);
+    this->unkPtr_4 = debugAllocRet3;
     v13 = a2;
-    v14 = v12;
+    v14 = debugAllocRet3;
     do
     {
       LOBYTE(i) = *v13;
       *v14++ = *v13++;
     }
-    while ( (_BYTE)i );
+    while ( (uint8_t)i );
     if ( a3 )
     {
-      v15 = (char *)Debug_alloc(strlen(a3), 1);
-      this->fileName_0 = v15;
+      debugAllocRet4 = (char *)Debug_alloc(strlen(a3), 1);
+      this->fileName_0 = debugAllocRet4;
       v16 = a3;
-      v17 = v15;
+      v17 = debugAllocRet4;
       do
       {
         v18 = *v16;
@@ -349,10 +352,10 @@ char __thiscall cFileList::dir(cFileList *this, const char *a2, const char *a3)
   else
   {
     strcpy(v20, "\\bio4\\data\\*.*");
-    v4 = (char *)Debug_alloc(strlen(v20), 1);
-    this->unkPtr_4 = v4;
+    debugAllocRet = (char *)Debug_alloc(strlen(v20), 1);
+    this->unkPtr_4 = debugAllocRet;
     v5 = v20;
-    v6 = v4;
+    v6 = debugAllocRet;
     do
     {
       v7 = *v5;
@@ -360,16 +363,16 @@ char __thiscall cFileList::dir(cFileList *this, const char *a2, const char *a3)
     }
     while ( v7 );
     strcpy(v20, "/bio4/data/");
-    v8 = (char *)Debug_alloc(strlen(v20), 1);
-    this->fileName_0 = v8;
+    debugAllocRet2 = (char *)Debug_alloc(strlen(v20), 1);
+    this->fileName_0 = debugAllocRet2;
     v9 = v20;
-    v10 = v8;
+    v10 = debugAllocRet2;
     do
     {
       LOBYTE(i) = *v9;
       *v10++ = *v9++;
     }
-    while ( (_BYTE)i );
+    while ( (uint8_t)i );
   }
   return (char)i;
 }
@@ -392,8 +395,9 @@ int __thiscall sub_5017F0(_DWORD *this, int a2)
 // FO: 0x00500C10 | RVA: 0x00501810 | VA: 0x00901810 | address: VERIFIED
 // 1.1.0 FO: 0x00501E80 | RVA: 0x00502A80 | VA: 0x00902A80 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall get_dword_this_10_502A80(_DWORD *this)
+int get_dword_this_10_502A80(uint32_t *this)
 {
   return *(this + 4);
 }
@@ -404,8 +408,9 @@ int __thiscall get_dword_this_10_502A80(_DWORD *this)
 // 1.1.0 FO: 0x00501E90 | RVA: 0x00502A90 | VA: 0x00902A90 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall field_get_0xB_501820(__int16 *this)
+int field_get_0xB_501820(int16_t *this)
 {
   return *(this + 0xB);
 }
@@ -415,8 +420,9 @@ int __thiscall field_get_0xB_501820(__int16 *this)
 // FO: 0x00500C30 | RVA: 0x00501830 | VA: 0x00901830 | address: VERIFIED
 // 1.1.0 FO: 0x00501EA0 | RVA: 0x00502AA0 | VA: 0x00902AA0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-bool __thiscall cFileList::init(cFileList *this, char *a2, char *a3)
+bool cFileList::init(cFileList *this, char *a2, char *a3)
 {
   this->field_8 = 0;
   this->unkPtr_C = 0;

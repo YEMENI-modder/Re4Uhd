@@ -9,13 +9,14 @@
 // FO: 0x002EEB40 | RVA: 0x002EF740 | VA: 0x006EF740 | address: VERIFIED
 // 1.1.0 FO: 0x002EF4A0 | RVA: 0x002F00A0 | VA: 0x006F00A0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-XmlElement *__thiscall XmlElement::XmlElement(XmlElement *this)
+XmlElement *XmlElement::XmlElement(XmlElement *this)
 {
-  *(_DWORD *)this->InnerText = 0;
-  *(_DWORD *)&this->InnerText[4] = 0;
-  *(_DWORD *)&this->InnerText[8] = 0;
-  *(_DWORD *)&this->InnerText[0xC] = 0;
+  *(uint32_t *)this->InnerText = 0;
+  *(uint32_t *)&this->InnerText[4] = 0;
+  *(uint32_t *)&this->InnerText[8] = 0;
+  *(uint32_t *)&this->InnerText[0xC] = 0;
   return this;
 }
 
@@ -24,12 +25,13 @@ XmlElement *__thiscall XmlElement::XmlElement(XmlElement *this)
 // FO: 0x002EEB60 | RVA: 0x002EF760 | VA: 0x006EF760 | address: VERIFIED
 // 1.1.0 FO: 0x002EF4C0 | RVA: 0x002F00C0 | VA: 0x006F00C0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall XmlElement::SetText(XmlElement *this, char *a2)
+void XmlElement::SetText(XmlElement *this, char *a2)
 {
-  char *v2; // eax
-  int v3; // edx
-  char v4; // cl
+  char *v2;
+  int v3;
+  char v4;
 
   v2 = a2;
   v3 = (char *)this - a2;
@@ -47,11 +49,12 @@ void __thiscall XmlElement::SetText(XmlElement *this, char *a2)
 // FO: 0x002EEB90 | RVA: 0x002EF790 | VA: 0x006EF790 | address: VERIFIED
 // 1.1.0 FO: 0x002EF4F0 | RVA: 0x002F00F0 | VA: 0x006F00F0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall XmlElement::GetText(XmlElement *this, char *a2)
+void XmlElement::GetText(XmlElement *this, char *a2)
 {
-  int v2; // edx
-  char v3; // al
+  int v2;
+  char v3;
 
   v2 = a2 - (char *)this;
   do
@@ -68,8 +71,9 @@ void __thiscall XmlElement::GetText(XmlElement *this, char *a2)
 // FO: 0x002EEBB0 | RVA: 0x002EF7B0 | VA: 0x006EF7B0 | address: VERIFIED
 // 1.1.0 FO: 0x002EF510 | RVA: 0x002F0110 | VA: 0x006F0110 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall XmlElement::SetInt32(XmlElement *this, int a2)
+void XmlElement::SetInt32(XmlElement *this, int a2)
 {
   sprintf(this->InnerText, "%ld", a2);
 }
@@ -79,10 +83,11 @@ void __thiscall XmlElement::SetInt32(XmlElement *this, int a2)
 // FO: 0x002EEBD0 | RVA: 0x002EF7D0 | VA: 0x006EF7D0 | address: VERIFIED
 // 1.1.0 FO: 0x002EF530 | RVA: 0x002F0130 | VA: 0x006F0130 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall XmlElement::GetInt32(XmlElement *this)
+int XmlElement::GetInt32(XmlElement *this)
 {
-  XmlElement *v2; // [esp+0h] [ebp-4h] BYREF
+  XmlElement *v2;
 
   v2 = this;
   sscanf(this->InnerText, "%ld", &v2);
@@ -94,8 +99,9 @@ int __thiscall XmlElement::GetInt32(XmlElement *this)
 // FO: 0x002EEC00 | RVA: 0x002EF800 | VA: 0x006EF800 | address: VERIFIED
 // 1.1.0 FO: 0x002EF560 | RVA: 0x002F0160 | VA: 0x006F0160 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall XmlElement::SetBool(XmlElement *this, bool a2)
+void XmlElement::SetBool(XmlElement *this, bool a2)
 {
   if ( a2 )
     sprintf(this->InnerText, "true");
@@ -108,8 +114,9 @@ void __thiscall XmlElement::SetBool(XmlElement *this, bool a2)
 // FO: 0x002EEC40 | RVA: 0x002EF840 | VA: 0x006EF840 | address: VERIFIED
 // 1.1.0 FO: 0x002EF5A0 | RVA: 0x002F01A0 | VA: 0x006F01A0 | code: same
 // called by: EventMessageData::ReadData
+// call: __thiscall
 //======================================================================
-bool __thiscall XmlElement::GetBool(XmlElement *this)
+bool XmlElement::GetBool(XmlElement *this)
 {
   return !strcmp(this->InnerText, "true") || !strcmp(this->InnerText, "True") || strcmp(this->InnerText, "TRUE") == 0;
 }
@@ -119,14 +126,15 @@ bool __thiscall XmlElement::GetBool(XmlElement *this)
 // FO: 0x002EED10 | RVA: 0x002EF910 | VA: 0x006EF910 | address: VERIFIED
 // 1.1.0 FO: 0x002EF670 | RVA: 0x002F0270 | VA: 0x006F0270 | code: same
 // called by: XmlEventMessage::ReadXml
+// call: __thiscall
 //======================================================================
-BOOL __thiscall XmlSimple::GetXmlStart(XmlSimple *this, char **pOut, char *pIn, char *pName)
+BOOL XmlSimple::GetXmlStart(XmlSimple *this, char **pOut, char *pIn, char *pName)
 {
-  unsigned int v4; // eax
-  char *v5; // edi
-  char *v7; // eax
-  char *Str; // [esp+Ch] [ebp-108h] BYREF
-  char SubStr[256]; // [esp+10h] [ebp-104h] BYREF
+  uint32_t v4;
+  char *v5;
+  char *strstrRet;
+  char *Str;
+  char SubStr[256];
 
   Str = pIn;
   strcpy(SubStr, "<");
@@ -135,9 +143,9 @@ BOOL __thiscall XmlSimple::GetXmlStart(XmlSimple *this, char **pOut, char *pIn, 
   while ( *++v5 )
     ;
   qmemcpy(v5, pName, v4);
-  v7 = strstr(Str, SubStr);
-  *pOut = v7;
-  return v7 != 0;
+  strstrRet = strstr(Str, SubStr);
+  *pOut = strstrRet;
+  return strstrRet != 0;
 }
 
 //======================================================================
@@ -145,25 +153,26 @@ BOOL __thiscall XmlSimple::GetXmlStart(XmlSimple *this, char **pOut, char *pIn, 
 // FO: 0x002EEDD0 | RVA: 0x002EF9D0 | VA: 0x006EF9D0 | address: VERIFIED
 // 1.1.0 FO: 0x002EF730 | RVA: 0x002F0330 | VA: 0x006F0330 | code: same
 // called by: RefractShaderSetup
+// call: __thiscall
 //======================================================================
-BOOL __thiscall XmlSimple::GetXmlNext(XmlSimple *this, char **pOut, char *pIn, char *pName)
+BOOL XmlSimple::GetXmlNext(XmlSimple *this, char **pOut, char *pIn, char *pName)
 {
-  unsigned int v4; // eax
-  char *v5; // edi
-  char *v7; // eax
-  char *v9; // [esp+Ch] [ebp-108h] BYREF
-  char SubStr[256]; // [esp+10h] [ebp-104h] BYREF
+  uint32_t v4;
+  char *v5;
+  char *strstrRet;
+  char *pIn2;
+  char SubStr[256];
 
-  v9 = pIn;
+  pIn2 = pIn;
   strcpy(SubStr, "<");
   v4 = strlen(pName) + 1;
-  v5 = (char *)&v9 + 3;
+  v5 = (char *)&pIn2 + 3;
   while ( *++v5 )
     ;
   qmemcpy(v5, pName, v4);
-  v7 = strstr(v9 + 1, SubStr);
-  *pOut = v7;
-  return v7 != 0;
+  strstrRet = strstr(pIn2 + 1, SubStr);
+  *pOut = strstrRet;
+  return strstrRet != 0;
 }
 
 //======================================================================
@@ -171,24 +180,25 @@ BOOL __thiscall XmlSimple::GetXmlNext(XmlSimple *this, char **pOut, char *pIn, c
 // FO: 0x002EEE90 | RVA: 0x002EFA90 | VA: 0x006EFA90 | address: VERIFIED
 // 1.1.0 FO: 0x002EF7F0 | RVA: 0x002F03F0 | VA: 0x006F03F0 | code: same
 // called by: XmlEventMessage::ReadXml
+// call: __thiscall
 //======================================================================
-BOOL __thiscall XmlSimple::GetXmlElem(XmlSimple *this, char *pOut, char *pIn, char *pName)
+BOOL XmlSimple::GetXmlElem(XmlSimple *this, char *pOut, char *pIn, char *pName)
 {
-  unsigned int v4; // eax
-  char *v5; // edi
-  char *v7; // edi
-  char *v9; // ebx
-  const char *v11; // ebx
-  unsigned int v12; // eax
-  char *v13; // edi
-  char *v15; // edi
-  char *v17; // eax
-  char *v18; // esi
-  char *v19; // edi
-  char *Destination; // [esp+14h] [ebp-208h] BYREF
-  char SubStr[255]; // [esp+18h] [ebp-204h] BYREF
-  char v22; // [esp+117h] [ebp-105h] BYREF
-  char v23[256]; // [esp+118h] [ebp-104h] BYREF
+  uint32_t v4;
+  char *v5;
+  char *v7;
+  char *strstrRet;
+  const char *v11;
+  uint32_t v12;
+  char *v13;
+  char *v15;
+  char *strstrRet2;
+  char *v18;
+  char *Destination2;
+  char *Destination;
+  char SubStr[255];
+  char v22;
+  char v23[256];
 
   Destination = pOut;
   strcpy(SubStr, "<");
@@ -201,10 +211,10 @@ BOOL __thiscall XmlSimple::GetXmlElem(XmlSimple *this, char *pOut, char *pIn, ch
   while ( *++v7 )
     ;
   strcpy(v7, ">");
-  v9 = strstr(pIn, SubStr);
-  if ( !v9 )
+  strstrRet = strstr(pIn, SubStr);
+  if ( !strstrRet )
     return 0;
-  v11 = &v9[strlen(SubStr)];
+  v11 = &strstrRet[strlen(SubStr)];
   strcpy(v23, "</");
   v12 = strlen(pName) + 1;
   v13 = &v22;
@@ -215,13 +225,13 @@ BOOL __thiscall XmlSimple::GetXmlElem(XmlSimple *this, char *pOut, char *pIn, ch
   while ( *++v15 )
     ;
   strcpy(v15, ">");
-  v17 = strstr(pIn, v23);
-  v18 = v17;
-  if ( !v17 )
+  strstrRet2 = strstr(pIn, v23);
+  v18 = strstrRet2;
+  if ( !strstrRet2 )
     return 0;
-  v19 = Destination;
-  strncpy(Destination, v11, v17 - v11);
-  v18[v19 - v11] = 0;
+  Destination2 = Destination;
+  strncpy(Destination, v11, strstrRet2 - v11);
+  v18[Destination2 - v11] = 0;
   return 1;
 }
 
@@ -230,8 +240,9 @@ BOOL __thiscall XmlSimple::GetXmlElem(XmlSimple *this, char *pOut, char *pIn, ch
 // FO: 0x002EF070 | RVA: 0x002EFC70 | VA: 0x006EFC70 | address: VERIFIED
 // 1.1.0 FO: 0x002EF9D0 | RVA: 0x002F05D0 | VA: 0x006F05D0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-BOOL __thiscall XmlSimple::SetXmlStart(XmlSimple *this, char **pOut, char *pIn)
+BOOL XmlSimple::SetXmlStart(XmlSimple *this, char **pOut, char *pIn)
 {
   strcpy(pIn, "<XSDSchemaSof xmlns=\"http://tempuri.org/XSDSchemaSof.xsd\">\n");
   *pOut += strlen(pIn);
@@ -243,8 +254,9 @@ BOOL __thiscall XmlSimple::SetXmlStart(XmlSimple *this, char **pOut, char *pIn)
 // FO: 0x002EF0C0 | RVA: 0x002EFCC0 | VA: 0x006EFCC0 | address: VERIFIED
 // 1.1.0 FO: 0x002EFA20 | RVA: 0x002F0620 | VA: 0x006F0620 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-BOOL __thiscall XmlSimple::SetXmlEnd(XmlSimple *this, char **pOut, char *pIn)
+BOOL XmlSimple::SetXmlEnd(XmlSimple *this, char **pOut, char *pIn)
 {
   strcpy(pIn, "</XSDSchemaSof>\n");
   *pOut += strlen(pIn);
@@ -256,8 +268,9 @@ BOOL __thiscall XmlSimple::SetXmlEnd(XmlSimple *this, char **pOut, char *pIn)
 // FO: 0x002EF120 | RVA: 0x002EFD20 | VA: 0x006EFD20 | address: VERIFIED
 // 1.1.0 FO: 0x002EFA80 | RVA: 0x002F0680 | VA: 0x006F0680 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-BOOL __thiscall XmlSimple::SetXmlElemStart(XmlSimple *this, char **pOut, char *pIn, char *pName)
+BOOL XmlSimple::SetXmlElemStart(XmlSimple *this, char **pOut, char *pIn, char *pName)
 {
   strcpy(pIn, "\t<Node xmlns=\"\">\n");
   *pOut += strlen(pIn);
@@ -269,8 +282,9 @@ BOOL __thiscall XmlSimple::SetXmlElemStart(XmlSimple *this, char **pOut, char *p
 // FO: 0x002EF190 | RVA: 0x002EFD90 | VA: 0x006EFD90 | address: VERIFIED
 // 1.1.0 FO: 0x002EFAF0 | RVA: 0x002F06F0 | VA: 0x006F06F0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-BOOL __thiscall XmlSimple::SetXmlElemEnd(XmlSimple *this, char **pOut, char *pIn, char *pName)
+BOOL XmlSimple::SetXmlElemEnd(XmlSimple *this, char **pOut, char *pIn, char *pName)
 {
   strcpy(pIn, "\t</Node>\n");
   *pOut += strlen(pIn);
@@ -282,10 +296,11 @@ BOOL __thiscall XmlSimple::SetXmlElemEnd(XmlSimple *this, char **pOut, char *pIn
 // FO: 0x002EF1E0 | RVA: 0x002EFDE0 | VA: 0x006EFDE0 | address: VERIFIED
 // 1.1.0 FO: 0x002EFB40 | RVA: 0x002F0740 | VA: 0x006F0740 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-BOOL __thiscall XmlSimple::SetXmlElem(XmlSimple *this, char **pOut, char *pIn, char *pName, char *pText)
+BOOL XmlSimple::SetXmlElem(XmlSimple *this, char **pOut, char *pIn, char *pName, char *pText)
 {
-  char Buffer[256]; // [esp+8h] [ebp-104h] BYREF
+  char Buffer[256];
 
   sprintf(Buffer, "\t\t<%s>%s</%s>\n", pName, pText, pName);
   strcpy(pIn, Buffer);
@@ -298,63 +313,64 @@ BOOL __thiscall XmlSimple::SetXmlElem(XmlSimple *this, char **pOut, char *pIn, c
 // FO: 0x002EF280 | RVA: 0x002EFE80 | VA: 0x006EFE80 | address: VERIFIED
 // 1.1.0 FO: 0x002EFBE0 | RVA: 0x002F07E0 | VA: 0x006F07E0 | code: changed
 // called by: EventMessageData::ReadData
+// call: __thiscall
 //======================================================================
-bool __thiscall XmlEventMessage::ReadXml(XmlEventMessage *this, char *pNameFile)
+bool XmlEventMessage::ReadXml(XmlEventMessage *this, char *pNameFile)
 {
-  uint32_t v3; // eax
-  int v5; // esi
-  char *v6; // edi
-  int v7; // esi
-  char *v8; // eax
-  char v9; // cl
-  char *v10; // eax
-  char v11; // cl
-  char *v12; // eax
-  char v13; // cl
-  char *v14; // eax
-  char v15; // cl
-  char *v16; // eax
-  char v17; // cl
-  char *v18; // eax
-  char v19; // cl
-  char *v20; // eax
-  char v21; // cl
-  char *v22; // eax
-  char v23; // cl
-  char *v24; // eax
-  char v25; // cl
-  char *v26; // eax
-  char v27; // cl
-  char *v28; // eax
-  char v29; // cl
-  char *v30; // eax
-  char *Str; // [esp+Ch] [ebp-30ED0h] BYREF
-  int v34; // [esp+10h] [ebp-30ECCh]
-  XmlSimple *v35; // [esp+14h] [ebp-30EC8h]
-  char addr[199999]; // [esp+18h] [ebp-30EC4h] BYREF
-  char v37; // [esp+30D57h] [ebp-185h] BYREF
-  char SubStr[256]; // [esp+30D58h] [ebp-184h] BYREF
-  char v39[128]; // [esp+30E58h] [ebp-84h] BYREF
+  uint32_t hDReadRet;
+  int v5;
+  char *pIn;
+  int v7;
+  char *v8;
+  char v9;
+  char *v10;
+  char v11;
+  char *v12;
+  char v13;
+  char *v14;
+  char v15;
+  char *v16;
+  char v17;
+  char *v18;
+  char v19;
+  char *v20;
+  char v21;
+  char *v22;
+  char v23;
+  char *v24;
+  char v25;
+  char *v26;
+  char v27;
+  char *v28;
+  char v29;
+  char *v30;
+  char *Str;
+  int v34;
+  XmlSimple *pAddr;
+  char addr[199999];
+  char v37;
+  char SubStr[256];
+  char pOut[128];
 
-  v35 = (XmlSimple *)operator new(1u);
-  v3 = HDRead(pNameFile, addr);
-  addr[v3] = 0;
-  if ( v3 < 0x30D40 )
+  pAddr = (XmlSimple *)operator new(1u);
+  hDReadRet = HDRead(pNameFile, addr);
+  addr[hDReadRet] = 0;
+  if ( hDReadRet < 0x30D40 )
   {
-    if ( v3 )
+    if ( hDReadRet )
     {
       Str = addr;
-      XmlSimple::GetXmlStart(v35, &Str, addr, "Node");
-      v5 = (char *)this - v39;
+      XmlSimple::GetXmlStart(pAddr, &Str, addr, "Node");
+      v5 = (char *)this - pOut;
       this->Count = 0;
-      v6 = Str;
+      pIn = Str;
       v34 = 0;
       v7 = v5 + 0x20;
       do
       {
-        if ( XmlSimple::GetXmlElem(v35, v39, v6, "SetFlg") )
+        if ( XmlSimple::GetXmlElem(pAddr, pOut, pIn, "SetFlg") )
         {
-          v8 = v39;
+          v8 = pOut;
           do
           {
             v9 = *v8;
@@ -363,9 +379,9 @@ bool __thiscall XmlEventMessage::ReadXml(XmlEventMessage *this, char *pNameFile)
           }
           while ( v9 );
         }
-        if ( XmlSimple::GetXmlElem(v35, v39, v6, "SetOwner") )
+        if ( XmlSimple::GetXmlElem(pAddr, pOut, pIn, "SetOwner") )
         {
-          v10 = v39;
+          v10 = pOut;
           do
           {
             v11 = *v10;
@@ -374,9 +390,9 @@ bool __thiscall XmlEventMessage::ReadXml(XmlEventMessage *this, char *pNameFile)
           }
           while ( v11 );
         }
-        if ( XmlSimple::GetXmlElem(v35, v39, v6, "SetEdit") )
+        if ( XmlSimple::GetXmlElem(pAddr, pOut, pIn, "SetEdit") )
         {
-          v12 = v39;
+          v12 = pOut;
           do
           {
             v13 = *v12;
@@ -385,9 +401,9 @@ bool __thiscall XmlEventMessage::ReadXml(XmlEventMessage *this, char *pNameFile)
           }
           while ( v13 );
         }
-        if ( XmlSimple::GetXmlElem(v35, v39, v6, "NamePac") )
+        if ( XmlSimple::GetXmlElem(pAddr, pOut, pIn, "NamePac") )
         {
-          v14 = v39;
+          v14 = pOut;
           do
           {
             v15 = *v14;
@@ -396,9 +412,9 @@ bool __thiscall XmlEventMessage::ReadXml(XmlEventMessage *this, char *pNameFile)
           }
           while ( v15 );
         }
-        if ( XmlSimple::GetXmlElem(v35, v39, v6, "CutNo") )
+        if ( XmlSimple::GetXmlElem(pAddr, pOut, pIn, "CutNo") )
         {
-          v16 = v39;
+          v16 = pOut;
           do
           {
             v17 = *v16;
@@ -407,9 +423,9 @@ bool __thiscall XmlEventMessage::ReadXml(XmlEventMessage *this, char *pNameFile)
           }
           while ( v17 );
         }
-        if ( XmlSimple::GetXmlElem(v35, v39, v6, "Frame") )
+        if ( XmlSimple::GetXmlElem(pAddr, pOut, pIn, "Frame") )
         {
-          v18 = v39;
+          v18 = pOut;
           do
           {
             v19 = *v18;
@@ -418,9 +434,9 @@ bool __thiscall XmlEventMessage::ReadXml(XmlEventMessage *this, char *pNameFile)
           }
           while ( v19 );
         }
-        if ( XmlSimple::GetXmlElem(v35, v39, v6, "ComFlag") )
+        if ( XmlSimple::GetXmlElem(pAddr, pOut, pIn, "ComFlag") )
         {
-          v20 = v39;
+          v20 = pOut;
           do
           {
             v21 = *v20;
@@ -429,9 +445,9 @@ bool __thiscall XmlEventMessage::ReadXml(XmlEventMessage *this, char *pNameFile)
           }
           while ( v21 );
         }
-        if ( XmlSimple::GetXmlElem(v35, v39, v6, "SetBin") )
+        if ( XmlSimple::GetXmlElem(pAddr, pOut, pIn, "SetBin") )
         {
-          v22 = v39;
+          v22 = pOut;
           do
           {
             v23 = *v22;
@@ -440,9 +456,9 @@ bool __thiscall XmlEventMessage::ReadXml(XmlEventMessage *this, char *pNameFile)
           }
           while ( v23 );
         }
-        if ( XmlSimple::GetXmlElem(v35, v39, v6, "SetTpl") )
+        if ( XmlSimple::GetXmlElem(pAddr, pOut, pIn, "SetTpl") )
         {
-          v24 = v39;
+          v24 = pOut;
           do
           {
             v25 = *v24;
@@ -451,9 +467,9 @@ bool __thiscall XmlEventMessage::ReadXml(XmlEventMessage *this, char *pNameFile)
           }
           while ( v25 );
         }
-        if ( XmlSimple::GetXmlElem(v35, v39, v6, "Dat0") )
+        if ( XmlSimple::GetXmlElem(pAddr, pOut, pIn, "Dat0") )
         {
-          v26 = v39;
+          v26 = pOut;
           do
           {
             v27 = *v26;
@@ -462,9 +478,9 @@ bool __thiscall XmlEventMessage::ReadXml(XmlEventMessage *this, char *pNameFile)
           }
           while ( v27 );
         }
-        if ( XmlSimple::GetXmlElem(v35, v39, v6, "Dat1") )
+        if ( XmlSimple::GetXmlElem(pAddr, pOut, pIn, "Dat1") )
         {
-          v28 = v39;
+          v28 = pOut;
           do
           {
             v29 = *v28;
@@ -479,14 +495,14 @@ bool __thiscall XmlEventMessage::ReadXml(XmlEventMessage *this, char *pNameFile)
         while ( *++v30 )
           ;
         strcpy(v30, "Node");
-        v6 = strstr(v6 + 1, SubStr);
-        if ( !v6 )
+        pIn = strstr(pIn + 1, SubStr);
+        if ( !pIn )
           break;
         v7 += 0xB0;
         ++v34;
       }
       while ( v34 < 0x64 );
-      operator delete(v35);
+      operator delete(pAddr);
       return 1;
     }
     else
@@ -497,7 +513,7 @@ bool __thiscall XmlEventMessage::ReadXml(XmlEventMessage *this, char *pNameFile)
   }
   else
   {
-    cLog::err_nullsubver(0, 0, "ReadXml : FileSize over [%d]", v3);
+    cLog::err_nullsubver(0, 0, "ReadXml : FileSize over [%d]", hDReadRet);
     return 0;
   }
 }
@@ -507,64 +523,65 @@ bool __thiscall XmlEventMessage::ReadXml(XmlEventMessage *this, char *pNameFile)
 // FO: 0x002EF700 | RVA: 0x002F0300 | VA: 0x006F0300 | address: VERIFIED
 // 1.1.0 FO: 0x002F0060 | RVA: 0x002F0C60 | VA: 0x006F0C60 | code: same
 // called by: EventMessageData::WriteData
+// call: __thiscall
 //======================================================================
-bool __thiscall XmlEventMessage::WriteXml(XmlEventMessage *this, char *pNameFile)
+bool XmlEventMessage::WriteXml(XmlEventMessage *this, char *pNameFile)
 {
-  char *v3; // esi
-  int v4; // edi
-  XmlElement *v5; // ebx
-  int v6; // edi
-  char *v7; // esi
-  XmlElement *v8; // eax
-  char v9; // cl
-  char *v10; // esi
-  XmlElement *v11; // eax
-  char v12; // cl
-  char *v13; // esi
-  XmlElement *v14; // eax
-  char v15; // cl
-  char *v16; // esi
-  XmlElement *v17; // eax
-  char v18; // cl
-  char *v19; // esi
-  XmlElement *v20; // eax
-  char v21; // cl
-  char *v22; // esi
-  XmlElement *v23; // eax
-  char v24; // cl
-  char *v25; // esi
-  XmlElement *v26; // eax
-  char v27; // cl
-  char *v28; // esi
-  XmlElement *v29; // eax
-  char v30; // cl
-  char *v31; // esi
-  XmlElement *v32; // eax
-  char v33; // cl
-  char *v34; // esi
-  XmlElement *v35; // eax
-  char v36; // cl
-  char *v37; // esi
-  XmlElement *v38; // eax
-  char v39; // cl
-  unsigned int v40; // eax
-  _DWORD *v42; // [esp+Ch] [ebp-318D4h]
-  int v44; // [esp+18h] [ebp-318C8h]
-  char addr[200000]; // [esp+1Ch] [ebp-318C4h] BYREF
-  char v46[256]; // [esp+30D5Ch] [ebp-B84h] BYREF
-  char v47[256]; // [esp+30E5Ch] [ebp-A84h] BYREF
-  char v48[256]; // [esp+30F5Ch] [ebp-984h] BYREF
-  char Buffer[256]; // [esp+3105Ch] [ebp-884h] BYREF
-  char v50[256]; // [esp+3115Ch] [ebp-784h] BYREF
-  char v51[256]; // [esp+3125Ch] [ebp-684h] BYREF
-  char v52[256]; // [esp+3135Ch] [ebp-584h] BYREF
-  char v53[256]; // [esp+3145Ch] [ebp-484h] BYREF
-  char v54[256]; // [esp+3155Ch] [ebp-384h] BYREF
-  char v55[256]; // [esp+3165Ch] [ebp-284h] BYREF
-  char v56[256]; // [esp+3175Ch] [ebp-184h] BYREF
-  char v57[128]; // [esp+3185Ch] [ebp-84h] BYREF
+  char *v3;
+  int v4;
+  XmlElement *v5;
+  int v6;
+  char *v7;
+  XmlElement *v8;
+  char v9;
+  char *v10;
+  XmlElement *v11;
+  char v12;
+  char *v13;
+  XmlElement *v14;
+  char v15;
+  char *v16;
+  XmlElement *v17;
+  char v18;
+  char *v19;
+  XmlElement *v20;
+  char v21;
+  char *v22;
+  XmlElement *v23;
+  char v24;
+  char *v25;
+  XmlElement *v26;
+  char v27;
+  char *v28;
+  XmlElement *v29;
+  char v30;
+  char *v31;
+  XmlElement *v32;
+  char v33;
+  char *v34;
+  XmlElement *v35;
+  char v36;
+  char *v37;
+  XmlElement *v38;
+  char v39;
+  uint32_t v40;
+  uint32_t *pAddr;
+  int v44;
+  char addr[200000];
+  char Buffer2[256];
+  char Buffer3[256];
+  char Buffer4[256];
+  char Buffer[256];
+  char Buffer5[256];
+  char Buffer6[256];
+  char Buffer7[256];
+  char Buffer8[256];
+  char Buffer9[256];
+  char Buffer10[256];
+  char Buffer11[256];
+  char v57[128];
 
-  v42 = operator new(1u);
+  pAddr = operator new(1u);
   strcpy(addr, "<XSDSchemaSof xmlns=\"http://tempuri.org/XSDSchemaSof.xsd\">\n");
   v3 = &addr[&addr[strlen(addr) + 1] - &addr[1]];
   v44 = 0;
@@ -596,8 +613,8 @@ bool __thiscall XmlEventMessage::WriteXml(XmlEventMessage *this, char *pNameFile
         v11 = (XmlElement *)((char *)v11 + 1);
       }
       while ( v12 );
-      sprintf(v51, "\t\t<%s>%s</%s>\n", "SetOwner", "3", "SetOwner");
-      strcpy(v10, v51);
+      sprintf(Buffer6, "\t\t<%s>%s</%s>\n", "SetOwner", "3", "SetOwner");
+      strcpy(v10, Buffer6);
       v13 = &v10[strlen(v10)];
       v14 = v5;
       do
@@ -607,97 +624,97 @@ bool __thiscall XmlEventMessage::WriteXml(XmlEventMessage *this, char *pNameFile
         v14 = (XmlElement *)((char *)v14 + 1);
       }
       while ( v15 );
-      sprintf(v47, "\t\t<%s>%s</%s>\n", "SetEdit", "true", "SetEdit");
-      strcpy(v13, v47);
+      sprintf(Buffer3, "\t\t<%s>%s</%s>\n", "SetEdit", "true", "SetEdit");
+      strcpy(v13, Buffer3);
       v16 = &v13[strlen(v13)];
       v17 = v5 + 1;
       do
       {
         v18 = v17->InnerText[0];
-        v17[0xFFFFFFFF].InnerText[v6] = v17->InnerText[0];
+        v17[-1].InnerText[v6] = v17->InnerText[0];
         v17 = (XmlElement *)((char *)v17 + 1);
       }
       while ( v18 );
-      sprintf(v56, "\t\t<%s>%s</%s>\n", "NamePac", "?????", "NamePac");
-      strcpy(v16, v56);
+      sprintf(Buffer11, "\t\t<%s>%s</%s>\n", "NamePac", "?????", "NamePac");
+      strcpy(v16, Buffer11);
       v19 = &v16[strlen(v16)];
       v20 = v5 + 2;
       do
       {
         v21 = v20->InnerText[0];
-        v20[0xFFFFFFFE].InnerText[v6] = v20->InnerText[0];
+        v20[-2].InnerText[v6] = v20->InnerText[0];
         v20 = (XmlElement *)((char *)v20 + 1);
       }
       while ( v21 );
-      sprintf(v55, "\t\t<%s>%s</%s>\n", "CutNo", v57, "CutNo");
-      strcpy(v19, v55);
+      sprintf(Buffer10, "\t\t<%s>%s</%s>\n", "CutNo", v57, "CutNo");
+      strcpy(v19, Buffer10);
       v22 = &v19[strlen(v19)];
       v23 = v5 + 3;
       do
       {
         v24 = v23->InnerText[0];
-        v23[0xFFFFFFFD].InnerText[v6] = v23->InnerText[0];
+        v23[-3].InnerText[v6] = v23->InnerText[0];
         v23 = (XmlElement *)((char *)v23 + 1);
       }
       while ( v24 );
-      sprintf(v52, "\t\t<%s>%s</%s>\n", "Frame", v57, "Frame");
-      strcpy(v22, v52);
+      sprintf(Buffer7, "\t\t<%s>%s</%s>\n", "Frame", v57, "Frame");
+      strcpy(v22, Buffer7);
       v25 = &v22[strlen(v22)];
       v26 = v5 + 4;
       do
       {
         v27 = v26->InnerText[0];
-        v26[0xFFFFFFFC].InnerText[v6] = v26->InnerText[0];
+        v26[-4].InnerText[v6] = v26->InnerText[0];
         v26 = (XmlElement *)((char *)v26 + 1);
       }
       while ( v27 );
-      sprintf(v50, "\t\t<%s>%s</%s>\n", "ComFlag", "0", "ComFlag");
-      strcpy(v25, v50);
+      sprintf(Buffer5, "\t\t<%s>%s</%s>\n", "ComFlag", "0", "ComFlag");
+      strcpy(v25, Buffer5);
       v28 = &v25[strlen(v25)];
       v29 = v5 + 5;
       do
       {
         v30 = v29->InnerText[0];
-        v29[0xFFFFFFFB].InnerText[v6] = v29->InnerText[0];
+        v29[-5].InnerText[v6] = v29->InnerText[0];
         v29 = (XmlElement *)((char *)v29 + 1);
       }
       while ( v30 );
-      sprintf(v48, "\t\t<%s>%s</%s>\n", "SetBin", "false", "SetBin");
-      strcpy(v28, v48);
+      sprintf(Buffer4, "\t\t<%s>%s</%s>\n", "SetBin", "false", "SetBin");
+      strcpy(v28, Buffer4);
       v31 = &v28[strlen(v28)];
       v32 = v5 + 6;
       do
       {
         v33 = v32->InnerText[0];
-        v32[0xFFFFFFFA].InnerText[v6] = v32->InnerText[0];
+        v32[-6].InnerText[v6] = v32->InnerText[0];
         v32 = (XmlElement *)((char *)v32 + 1);
       }
       while ( v33 );
-      sprintf(v46, "\t\t<%s>%s</%s>\n", "SetTpl", "false", "SetTpl");
-      strcpy(v31, v46);
+      sprintf(Buffer2, "\t\t<%s>%s</%s>\n", "SetTpl", "false", "SetTpl");
+      strcpy(v31, Buffer2);
       v34 = &v31[strlen(v31)];
       v35 = v5 + 7;
       do
       {
         v36 = v35->InnerText[0];
-        v35[0xFFFFFFF9].InnerText[v6] = v35->InnerText[0];
+        v35[-7].InnerText[v6] = v35->InnerText[0];
         v35 = (XmlElement *)((char *)v35 + 1);
       }
       while ( v36 );
-      sprintf(v53, "\t\t<%s>%s</%s>\n", "Dat0", v57, "Dat0");
-      strcpy(v34, v53);
+      sprintf(Buffer8, "\t\t<%s>%s</%s>\n", "Dat0", v57, "Dat0");
+      strcpy(v34, Buffer8);
       v37 = &v34[strlen(v34)];
       v38 = v5 + 8;
       do
       {
         v39 = v38->InnerText[0];
-        v38[0xFFFFFFF8].InnerText[v6] = v38->InnerText[0];
+        v38[-8].InnerText[v6] = v38->InnerText[0];
         v38 = (XmlElement *)((char *)v38 + 1);
       }
       while ( v39 );
-      sprintf(v54, "\t\t<%s>%s</%s>\n", "Dat1", v57, "Dat1");
-      strcpy(v37, v54);
-      v40 = (unsigned int)&v37[strlen(v37) + 1];
+      sprintf(Buffer9, "\t\t<%s>%s</%s>\n", "Dat1", v57, "Dat1");
+      strcpy(v37, Buffer9);
+      v40 = (uint32_t)&v37[strlen(v37) + 1];
       strcpy((char *)(v40 - 1), "\t</Node>\n");
       v3 = (char *)(v40 + strlen((const char *)(v40 - 1)) - 1);
       v6 -= 0xB0;
@@ -708,7 +725,7 @@ bool __thiscall XmlEventMessage::WriteXml(XmlEventMessage *this, char *pNameFile
   }
   strcpy(v3, "</XSDSchemaSof>\n");
   HDWrite(pNameFile, addr, &v3[strlen(v3)] - addr);
-  operator delete(v42);
+  operator delete(pAddr);
   return 1;
 }
 
@@ -717,8 +734,9 @@ bool __thiscall XmlEventMessage::WriteXml(XmlEventMessage *this, char *pNameFile
 // FO: 0x002EFE30 | RVA: 0x002F0A30 | VA: 0x006F0A30 | address: VERIFIED
 // 1.1.0 FO: 0x002F0790 | RVA: 0x002F1390 | VA: 0x006F1390 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-XmlEventMessage *__thiscall XmlEventMessage::XmlEventMessage(XmlEventMessage *this)
+XmlEventMessage *XmlEventMessage::XmlEventMessage(XmlEventMessage *this)
 {
   memset(this, 0, 0x44C0u);
   return this;
@@ -729,40 +747,41 @@ XmlEventMessage *__thiscall XmlEventMessage::XmlEventMessage(XmlEventMessage *th
 // FO: 0x002EFE50 | RVA: 0x002F0A50 | VA: 0x006F0A50 | address: VERIFIED
 // 1.1.0 FO: 0x002F07B0 | RVA: 0x002F13B0 | VA: 0x006F13B0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-bool __thiscall EventMessageData::WriteData(EventMessageData *this, char *pStr)
+bool EventMessageData::WriteData(EventMessageData *this, char *pStr)
 {
-  XmlEventMessage *v3; // eax
-  XmlEventMessage *v4; // esi
-  int *p_Frame; // edi
-  int v7; // [esp+Ch] [ebp-4h]
+  XmlEventMessage *v3;
+  XmlEventMessage *pAddr;
+  int *p_Frame;
+  int v7;
 
   v3 = (XmlEventMessage *)operator new(0x44C4u);
-  v4 = v3;
+  pAddr = v3;
   if ( v3 )
     memset(v3, 0, 0x44C0u);
   else
-    v4 = 0;
-  v4->Count = 0;
+    pAddr = 0;
+  pAddr->Count = 0;
   p_Frame = &this->Item[0].Frame;
   v7 = 0x64;
   do
   {
-    if ( (p_Frame[0xFFFFFFFD] & 1) != 0 )
+    if ( (p_Frame[-3] & 1) != 0 )
     {
-      sprintf(v4->Item[v4->Count][0].InnerText, "true");
-      sprintf(v4->Item[v4->Count][4].InnerText, "%ld", p_Frame[0xFFFFFFFF]);
-      sprintf(v4->Item[v4->Count][5].InnerText, "%ld", *p_Frame);
-      sprintf(v4->Item[v4->Count][9].InnerText, "%ld", p_Frame[1]);
-      sprintf(v4->Item[v4->Count][0xA].InnerText, "%ld", p_Frame[2]);
-      ++v4->Count;
+      sprintf(pAddr->Item[pAddr->Count][0].InnerText, "true");
+      sprintf(pAddr->Item[pAddr->Count][4].InnerText, "%ld", p_Frame[-1]);
+      sprintf(pAddr->Item[pAddr->Count][5].InnerText, "%ld", *p_Frame);
+      sprintf(pAddr->Item[pAddr->Count][9].InnerText, "%ld", p_Frame[1]);
+      sprintf(pAddr->Item[pAddr->Count][0xA].InnerText, "%ld", p_Frame[2]);
+      ++pAddr->Count;
     }
     p_Frame += 6;
     --v7;
   }
   while ( v7 );
-  XmlEventMessage::WriteXml(v4, pStr);
-  operator delete(v4);
+  XmlEventMessage::WriteXml(pAddr, pStr);
+  operator delete(pAddr);
   return 1;
 }
 
@@ -771,51 +790,52 @@ bool __thiscall EventMessageData::WriteData(EventMessageData *this, char *pStr)
 // FO: 0x002EFFC0 | RVA: 0x002F0BC0 | VA: 0x006F0BC0 | address: VERIFIED
 // 1.1.0 FO: 0x002F0920 | RVA: 0x002F1520 | VA: 0x006F1520 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-bool __thiscall EventMessageData::ReadData(EventMessageData *this, char *pStr)
+bool EventMessageData::ReadData(EventMessageData *this, char *pStr)
 {
-  XmlEventMessage *v3; // eax
-  XmlEventMessage *v4; // edi
-  char *v5; // ebx
-  int Count; // eax
-  int v8; // ebx
-  int *p_CutNo; // esi
-  const char *InnerText; // edi
-  int v12; // [esp+10h] [ebp-10h] BYREF
-  int v13; // [esp+14h] [ebp-Ch] BYREF
-  int v14; // [esp+18h] [ebp-8h] BYREF
-  XmlEventMessage *v15; // [esp+1Ch] [ebp-4h]
+  XmlEventMessage *v3;
+  XmlEventMessage *pAddr;
+  char *pStr2;
+  int Count;
+  int v8;
+  int *p_CutNo;
+  const char *InnerText;
+  int v12;
+  int v13;
+  int v14;
+  XmlEventMessage *v15;
 
   v3 = (XmlEventMessage *)operator new(0x44C4u);
-  v4 = v3;
+  pAddr = v3;
   if ( v3 )
   {
     memset(v3, 0, 0x44C0u);
-    v15 = v4;
+    v15 = pAddr;
   }
   else
   {
     v15 = 0;
-    v4 = 0;
+    pAddr = 0;
   }
   this->Count = 0;
   memset(this, 0, 0x960u);
-  v5 = pStr;
-  if ( XmlEventMessage::ReadXml(v4, pStr) )
+  pStr2 = pStr;
+  if ( XmlEventMessage::ReadXml(pAddr, pStr) )
   {
-    Count = v4->Count;
+    Count = pAddr->Count;
     v8 = 0;
     this->Count = Count;
     if ( Count > 0 )
     {
       p_CutNo = &this->Item[0].CutNo;
-      InnerText = v4->Item[0][5].InnerText;
+      InnerText = pAddr->Item[0][5].InnerText;
       do
       {
         if ( XmlElement::GetBool((XmlElement *)InnerText + 0xFFFFFFFB) )
         {
-          p_CutNo[0xFFFFFFFE] = 1;
-          p_CutNo[0xFFFFFFFF] = v8;
+          p_CutNo[-2] = 1;
+          p_CutNo[-1] = v8;
           sscanf(InnerText + 0xFFFFFFF0, "%ld", &pStr);
           *p_CutNo = (int)pStr;
           sscanf(InnerText, "%ld", &v14);
@@ -827,8 +847,8 @@ bool __thiscall EventMessageData::ReadData(EventMessageData *this, char *pStr)
         }
         else
         {
-          p_CutNo[0xFFFFFFFE] = 0;
-          p_CutNo[0xFFFFFFFF] = 0;
+          p_CutNo[-2] = 0;
+          p_CutNo[-1] = 0;
           *p_CutNo = 0;
           p_CutNo[1] = 0;
           p_CutNo[2] = 0;
@@ -839,14 +859,14 @@ bool __thiscall EventMessageData::ReadData(EventMessageData *this, char *pStr)
         p_CutNo += 6;
       }
       while ( v8 < this->Count );
-      v4 = v15;
+      pAddr = v15;
     }
-    operator delete(v4);
+    operator delete(pAddr);
     return 1;
   }
   else
   {
-    cLog::err_nullsubver(0, 0, "ReadData : File Not Found [%s]", v5);
+    cLog::err_nullsubver(0, 0, "ReadData : File Not Found [%s]", pStr2);
     return 0;
   }
 }
@@ -857,8 +877,9 @@ bool __thiscall EventMessageData::ReadData(EventMessageData *this, char *pStr)
 // 1.1.0 FO: 0x002F0AD0 | RVA: 0x002F16D0 | VA: 0x006F16D0 | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall wrap_PSMTXCopy_2F0D70(char *this, float (*dst)[4])
+void wrap_PSMTXCopy_2F0D70(char *this, float (*dst)[4])
 {
   PSMTXCopy((const float (*)[4])(this + 0x178), dst);
 }
@@ -868,8 +889,9 @@ void __thiscall wrap_PSMTXCopy_2F0D70(char *this, float (*dst)[4])
 // FO: 0x002F0190 | RVA: 0x002F0D90 | VA: 0x006F0D90 | address: VERIFIED
 // 1.1.0 FO: 0x002F0AF0 | RVA: 0x002F16F0 | VA: 0x006F16F0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall get_dword_this_14C_2F16F0(_DWORD *this)
+int get_dword_this_14C_2F16F0(uint32_t *this)
 {
   return *(this + 0x53);
 }
@@ -879,8 +901,9 @@ int __thiscall get_dword_this_14C_2F16F0(_DWORD *this)
 // FO: 0x002F01A0 | RVA: 0x002F0DA0 | VA: 0x006F0DA0 | address: VERIFIED
 // 1.1.0 FO: 0x002F0B00 | RVA: 0x002F1700 | VA: 0x006F1700 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall get_dword_this_150_2F1700(_DWORD *this)
+int get_dword_this_150_2F1700(uint32_t *this)
 {
   return *(this + 0x54);
 }
@@ -891,8 +914,9 @@ int __thiscall get_dword_this_150_2F1700(_DWORD *this)
 // 1.1.0 FO: 0x002F0B10 | RVA: 0x002F1710 | VA: 0x006F1710 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall clear1Fields_2F0DB0(float *this)
+void clear1Fields_2F0DB0(float *this)
 {
   *(this + 0x81) = 0.0;
 }
@@ -903,8 +927,9 @@ void __thiscall clear1Fields_2F0DB0(float *this)
 // 1.1.0 FO: 0x002F0B20 | RVA: 0x002F1720 | VA: 0x006F1720 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall clear1Fields_2F0DC0(float *this)
+void clear1Fields_2F0DC0(float *this)
 {
   *(this + 0x82) = 0.0;
 }
@@ -915,8 +940,9 @@ void __thiscall clear1Fields_2F0DC0(float *this)
 // 1.1.0 FO: 0x002F0B30 | RVA: 0x002F1730 | VA: 0x006F1730 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-char *__thiscall ptr_add_2F0DD0(char *this)
+char *ptr_add_2F0DD0(char *this)
 {
   return this + 0x100;
 }
@@ -927,10 +953,11 @@ char *__thiscall ptr_add_2F0DD0(char *this)
 // 1.1.0 FO: 0x002F0B40 | RVA: 0x002F1740 | VA: 0x006F1740 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall sub_2F0DE0(_DWORD *this, int a2)
+int sub_2F0DE0(uint32_t *this, int a2)
 {
-  int result; // eax
+  int result;
 
   result = ~a2;
   this[0x3E] &= ~a2;
@@ -942,8 +969,9 @@ int __thiscall sub_2F0DE0(_DWORD *this, int a2)
 // FO: 0x002F0200 | RVA: 0x002F0E00 | VA: 0x006F0E00 | address: VERIFIED
 // 1.1.0 FO: 0x002F0B60 | RVA: 0x002F1760 | VA: 0x006F1760 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void *__thiscall THIS_PTR_ADDR_2F1760(void *this)
+void *THIS_PTR_ADDR_2F1760(void *this)
 {
   return this;
 }
@@ -954,8 +982,9 @@ void *__thiscall THIS_PTR_ADDR_2F1760(void *this)
 // 1.1.0 FO: 0x002F0B80 | RVA: 0x002F1780 | VA: 0x006F1780 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall field_get_2_2F0E20(unsigned __int8 *this)
+int field_get_2_2F0E20(uint8_t *this)
 {
   return *(this + 2);
 }
@@ -966,8 +995,9 @@ int __thiscall field_get_2_2F0E20(unsigned __int8 *this)
 // 1.1.0 FO: 0x002F0B90 | RVA: 0x002F1790 | VA: 0x006F1790 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-float *__thiscall clear1Fields_2F0E30(float *this)
+float *clear1Fields_2F0E30(float *this)
 {
   *(this + 8) = 0.0;
   return this;
@@ -979,8 +1009,9 @@ float *__thiscall clear1Fields_2F0E30(float *this)
 // 1.1.0 FO: 0x002F0BA0 | RVA: 0x002F17A0 | VA: 0x006F17A0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall field_set_0x74_2F0E40(_DWORD *this, int a2)
+int field_set_0x74_2F0E40(uint32_t *this, int a2)
 {
   *(this + 0x74) = a2;
   return a2;
@@ -991,8 +1022,9 @@ int __thiscall field_set_0x74_2F0E40(_DWORD *this, int a2)
 // FO: 0x002F0260 | RVA: 0x002F0E60 | VA: 0x006F0E60 | address: VERIFIED
 // 1.1.0 FO: 0x002F0BC0 | RVA: 0x002F17C0 | VA: 0x006F17C0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall get_dword_this_0FC_2F17C0(_DWORD *this)
+int get_dword_this_0FC_2F17C0(uint32_t *this)
 {
   return *(this + 0x3F);
 }
@@ -1003,8 +1035,9 @@ int __thiscall get_dword_this_0FC_2F17C0(_DWORD *this)
 // 1.1.0 FO: 0x002F0BD0 | RVA: 0x002F17D0 | VA: 0x006F17D0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-char *__thiscall ptr_add_2F0E70(char *this)
+char *ptr_add_2F0E70(char *this)
 {
   return this + 0x100;
 }
@@ -1016,15 +1049,15 @@ char *__thiscall ptr_add_2F0E70(char *this)
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-void __cdecl VecInterpolateWeighted_2F0E80(Vec *v0, float a2, Vec *v1, float a4, Vec *vec)
+void VecInterpolateWeighted_2F0E80(Vec *vec2, float a2, Vec *vec3, float a4, Vec *vec)
 {
-  double v5; // st7
-  double v6; // st5
-  double v7; // st7
-  float c1; // [esp+8h] [ebp-8h]
-  float v9; // [esp+1Ch] [ebp+Ch]
-  float v10; // [esp+1Ch] [ebp+Ch]
-  float c0; // [esp+1Ch] [ebp+Ch]
+  double v5;
+  double v6;
+  double v7;
+  float c1;
+  float v9;
+  float v10;
+  float c0;
 
   v5 = a2;
   v9 = 1.0 / (a2 + a4);
@@ -1033,7 +1066,7 @@ void __cdecl VecInterpolateWeighted_2F0E80(Vec *v0, float a2, Vec *v1, float a4,
   v10 = v6;
   c1 = v10;
   c0 = v7 * a4;
-  VecLinearCombination(v0, c0, v1, c1, vec);
+  VecLinearCombination(vec2, c0, vec3, c1, vec);
 }
 
 //======================================================================
@@ -1042,8 +1075,9 @@ void __cdecl VecInterpolateWeighted_2F0E80(Vec *v0, float a2, Vec *v1, float a4,
 // 1.1.0 FO: 0x002F0C40 | RVA: 0x002F1840 | VA: 0x006F1840 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall copy6Fields_2F0EE0(_DWORD *this, _DWORD *a2, _DWORD *a3)
+uint32_t *copy6Fields_2F0EE0(uint32_t *this, uint32_t *a2, uint32_t *a3)
 {
   *a2 = *(this + 0x2A);
   a2[1] = *(this + 0x2B);
@@ -1059,8 +1093,9 @@ _DWORD *__thiscall copy6Fields_2F0EE0(_DWORD *this, _DWORD *a2, _DWORD *a3)
 // FO: 0x002F0340 | RVA: 0x002F0F40 | VA: 0x006F0F40 | address: VERIFIED
 // 1.1.0 FO: 0x002F0CA0 | RVA: 0x002F18A0 | VA: 0x006F18A0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall get_dword_this_19C_2F18A0(_DWORD *this)
+int get_dword_this_19C_2F18A0(uint32_t *this)
 {
   return *(this + 0x67);
 }
@@ -1070,8 +1105,9 @@ int __thiscall get_dword_this_19C_2F18A0(_DWORD *this)
 // FO: 0x002F0350 | RVA: 0x002F0F50 | VA: 0x006F0F50 | address: VERIFIED
 // 1.1.0 FO: 0x002F0CB0 | RVA: 0x002F18B0 | VA: 0x006F18B0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall get_dword_this_1A0_2F18B0(_DWORD *this)
+int get_dword_this_1A0_2F18B0(uint32_t *this)
 {
   return *(this + 0x68);
 }

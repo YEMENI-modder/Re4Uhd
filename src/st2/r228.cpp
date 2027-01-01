@@ -21,10 +21,10 @@ char byte_87C7A1; // weak | EXE VA 0x00C78F21 (1.1.0: 0x00C7C7A1) VERIFIED
 // 1.1.0 FO: 0x0045F980 | RVA: 0x00460580 | VA: 0x00860580 | code: same
 // address taken by: r228_checkSalazarBattle
 //======================================================================
-void __cdecl r228_execSalazarNeckDown()
+void r228_execSalazarNeckDown()
 {
-  cEmWrap v0; // [esp+0h] [ebp-18h] BYREF
-  cEmWrap v1; // [esp+Ch] [ebp-Ch] BYREF
+  cEmWrap v0;
+  cEmWrap v1;
 
   cEmWrap::cEmWrap(&v1);
   cEmWrap::cEmWrap(&v0);
@@ -52,21 +52,21 @@ void __cdecl r228_execSalazarNeckDown()
 // 1.1.0 FO: 0x0045FAA0 | RVA: 0x004606A0 | VA: 0x008606A0 | code: same
 // address taken by: r228_execEvent00, r228_initEvent00
 //======================================================================
-void __cdecl r228_checkSalazarBattle()
+void r228_checkSalazarBattle()
 {
-  cEm *Ptr; // eax
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  R228_WORK_mb *v2; // edx
-  cEm *v3; // esi
-  cEm *v4; // edi
-  cObjScr *ObjPtr; // esi
-  cObjScr *v6; // eax
-  ROOM_SAVE_DATA *v7; // eax
-  cEmWrap v8; // [esp+14h] [ebp-3Ch] BYREF
-  cEmWrap v9; // [esp+20h] [ebp-30h] BYREF
-  cEmWrap v10; // [esp+2Ch] [ebp-24h] BYREF
-  cEmWrap v11; // [esp+38h] [ebp-18h] BYREF
-  cEmWrap v12; // [esp+44h] [ebp-Ch] BYREF
+  cEm *Ptr;
+  ROOM_SAVE_DATA *RoomSavePtr;
+  R228_WORK_mb *r228Work;
+  cEm *em;
+  cEm *em2;
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  ROOM_SAVE_DATA *roomSave;
+  cEmWrap v8;
+  cEmWrap v9;
+  cEmWrap v10;
+  cEmWrap v11;
+  cEmWrap v12;
 
   GamePointBossReset();
   cEmWrap::cEmWrap(&v12);
@@ -91,9 +91,9 @@ void __cdecl r228_checkSalazarBattle()
         if ( ((int (__thiscall *)(cEm *))Ptr->__vftable[1].cUnit_dtor)(Ptr) == 1 )
         {
           RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-          v2 = g_R228_work;
+          r228Work = g_R228_work;
           RoomSavePtr->save_flg_4[0] |= 0x20000000u;
-          v2->execSalazarNeckDown_Task_114 = 0;
+          r228Work->execSalazarNeckDown_Task_114 = 0;
           g_R228_work->execSalazarNeckDown_Task_114 = SceExec(0x14u, r228_execSalazarNeckDown, 0, 0, SCE_PRIO_2, 0);
         }
       }
@@ -112,23 +112,23 @@ void __cdecl r228_checkSalazarBattle()
   cEmWrap::setNoSuspend(&v10, 1u);
   cEmWrap::setNoSuspend(&v9, 1u);
   cEmWrap::setNoSuspend(&v8, 1u);
-  v3 = cEmWrap::getPtr(&v11);
-  v4 = cEmWrap::getPtr(&v12);
-  EstSet_0(v3, 0xFFFFFFFF, 0, 0, 0x2Eu, 0x10u, ESP_CORE_FLAG_NO_SUSPEND, g_R228_work->espCoreKind_100, 0, 0);
+  em = cEmWrap::getPtr(&v11);
+  em2 = cEmWrap::getPtr(&v12);
+  EstSet_0(em, 0xFFFFFFFF, 0, 0, 0x2Eu, 0x10u, ESP_CORE_FLAG_NO_SUSPEND, g_R228_work->espCoreKind_100, 0, 0);
   CameraControl::CutCall(&CamCtrl, 9);
   while ( !CameraControl::IsMotionEnd(&CamCtrl) )
     SceSleep(1u);
   EffectEspDelete(ESP_CORE_FLAG_NONE, g_R228_work->espCoreKind_100, 0, 0);
   EffectEspgenDelete(ESP_CORE_FLAG_NONE, g_R228_work->espCoreKind_100, 0);
   EffectEfmDelete(ESP_CORE_FLAG_NONE, g_R228_work->espCoreKind_100, 0);
-  EstSet_0(v4, 0xFFFFFFFF, 0, 0, 0x2Eu, 0x11u, ESP_CORE_FLAG_NO_SUSPEND, g_R228_work->espCoreKind_100, 0, 0);
+  EstSet_0(em2, 0xFFFFFFFF, 0, 0, 0x2Eu, 0x11u, ESP_CORE_FLAG_NO_SUSPEND, g_R228_work->espCoreKind_100, 0, 0);
   CameraControl::CutCall(&CamCtrl, 0xA);
   while ( !CameraControl::IsMotionEnd(&CamCtrl) )
     SceSleep(1u);
   EffectEspDelete(ESP_CORE_FLAG_NONE, g_R228_work->espCoreKind_100, 0, 0);
   EffectEspgenDelete(ESP_CORE_FLAG_NONE, g_R228_work->espCoreKind_100, 0);
   EffectEfmDelete(ESP_CORE_FLAG_NONE, g_R228_work->espCoreKind_100, 0);
-  EstSet_0(v3, 0xFFFFFFFF, 0, 0, 0x2Eu, 0x12u, ESP_CORE_FLAG_NO_SUSPEND, g_R228_work->espCoreKind_100, 0, 0);
+  EstSet_0(em, 0xFFFFFFFF, 0, 0, 0x2Eu, 0x12u, ESP_CORE_FLAG_NO_SUSPEND, g_R228_work->espCoreKind_100, 0, 0);
   CameraControl::CutCall(&CamCtrl, 0xB);
   while ( !CameraControl::IsMotionEnd(&CamCtrl) )
     SceSleep(1u);
@@ -144,11 +144,11 @@ void __cdecl r228_checkSalazarBattle()
   cEmWrap::destroy(&v8);
   SceDestroyEm(0x25, 0xFFFFFFFF);
   ObjPtr = SmdGetObjPtr(0x32);
-  v6 = SmdGetObjPtr(2);
-  if ( ObjPtr && v6 )
+  scrObj = SmdGetObjPtr(2);
+  if ( ObjPtr && scrObj )
   {
     ObjPtr->be_flag_4 &= ~2u;
-    v6->be_flag_4 &= ~2u;
+    scrObj->be_flag_4 &= ~2u;
   }
   while ( !CameraControl::IsMotionEnd(&CamCtrl) )
     SceSleep(1u);
@@ -158,8 +158,8 @@ void __cdecl r228_checkSalazarBattle()
   SceAtSetEnable(2u, 1);
   SceEventEnd(0);
   EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 4u, ESP_CORE_FLAG_NONE, 0, 0, 0);
-  v7 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-  v7->save_flg_4[0] |= 0x40000000u;
+  roomSave = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
+  roomSave->save_flg_4[0] |= 0x40000000u;
   pG->Flags_KEY_LOCK_2_52F4[0] |= KYF_ST2_19;
   SceAtSetEnable(0x8Cu, 1);
   cSatMgr::destroy(&SatMgr, g_R228_work->satPtr_11C);
@@ -175,20 +175,20 @@ void __cdecl r228_checkSalazarBattle()
 //======================================================================
 SCE_TASK *r228_execEvent00()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  R228_WORK_mb *v1; // ecx
-  cObj *SmdObjPtr_0x76_10C; // eax
-  cObj *SmdObjPtr_0x78_110; // eax
-  cObj *SmdObjPtr_0x77_104; // eax
-  cObj *SmdObjPtr_0x79_108; // ecx
-  cEm *Ptr; // eax
-  TEXBLEND_TBL *texBlendTbl_128; // [esp-18h] [ebp-58h]
-  TexRenderMng *texRenderMgr_124; // [esp-14h] [ebp-54h]
-  char v10[12]; // [esp+4h] [ebp-3Ch] BYREF
-  char v11[12]; // [esp+10h] [ebp-30h] BYREF
-  char v12[12]; // [esp+1Ch] [ebp-24h] BYREF
-  char v13[12]; // [esp+28h] [ebp-18h] BYREF
-  __int16 v14[6]; // [esp+34h] [ebp-Ch] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  R228_WORK_mb *r228Work;
+  cObj *SmdObjPtr_0x76;
+  cObj *SmdObjPtr_0x78;
+  cObj *SmdObjPtr_0x77;
+  cObj *SmdObjPtr_0x79;
+  cEm *Ptr;
+  TEXBLEND_TBL *texBlendTbl;
+  TexRenderMng *texRenderMgr;
+  char v10[12];
+  char v11[12];
+  char v12[12];
+  char v13[12];
+  int16_t v14[6];
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x80000000;
@@ -212,19 +212,19 @@ SCE_TASK *r228_execEvent00()
     0);
   SceAtSetEnable(8u, 1);
   pG->Flags_KEY_LOCK_2_52F4[0] &= ~KYF_ST2_30;
-  v1 = g_R228_work;
-  SmdObjPtr_0x76_10C = g_R228_work->SmdObjPtr_0x76_10C;
-  if ( SmdObjPtr_0x76_10C )
-    SmdObjPtr_0x76_10C->be_flag_4 |= 2u;
-  SmdObjPtr_0x78_110 = v1->SmdObjPtr_0x78_110;
-  if ( SmdObjPtr_0x78_110 )
-    SmdObjPtr_0x78_110->be_flag_4 |= 2u;
-  SmdObjPtr_0x77_104 = v1->SmdObjPtr_0x77_104;
-  if ( SmdObjPtr_0x77_104 )
-    SmdObjPtr_0x77_104->be_flag_4 &= ~2u;
-  SmdObjPtr_0x79_108 = v1->SmdObjPtr_0x79_108;
-  if ( SmdObjPtr_0x79_108 )
-    SmdObjPtr_0x79_108->be_flag_4 &= ~2u;
+  r228Work = g_R228_work;
+  SmdObjPtr_0x76 = g_R228_work->SmdObjPtr_0x76_10C;
+  if ( SmdObjPtr_0x76 )
+    SmdObjPtr_0x76->be_flag_4 |= 2u;
+  SmdObjPtr_0x78 = r228Work->SmdObjPtr_0x78_110;
+  if ( SmdObjPtr_0x78 )
+    SmdObjPtr_0x78->be_flag_4 |= 2u;
+  SmdObjPtr_0x77 = r228Work->SmdObjPtr_0x77_104;
+  if ( SmdObjPtr_0x77 )
+    SmdObjPtr_0x77->be_flag_4 &= ~2u;
+  SmdObjPtr_0x79 = r228Work->SmdObjPtr_0x79_108;
+  if ( SmdObjPtr_0x79 )
+    SmdObjPtr_0x79->be_flag_4 &= ~2u;
   SndRoomStrStart(1u, 0, 1);
   cEmWrap::cEmWrap((cEmWrap *)v13);
   cEmWrap::cEmWrap((cEmWrap *)v14);
@@ -241,10 +241,10 @@ SCE_TASK *r228_execEvent00()
   setEm(0x30u, 0xFFFFFFFF, 1, 1, 1);
   setEm(0x31u, 0xFFFFFFFF, 1, 1, 1);
   setEm(0x32u, 0xFFFFFFFF, 1, 1, 1);
-  texRenderMgr_124 = g_R228_work->texRenderMgr_124;
-  texBlendTbl_128 = g_R228_work->texBlendTbl_128;
+  texRenderMgr = g_R228_work->texRenderMgr_124;
+  texBlendTbl = g_R228_work->texBlendTbl_128;
   Ptr = cEmWrap::getPtr((cEmWrap *)v14);
-  TexRenderModSet(Ptr, 1u, texBlendTbl_128, texRenderMgr_124, 0, 1, 1, 1, 1.0);
+  TexRenderModSet(Ptr, 1u, texBlendTbl, texRenderMgr, 0, 1, 1, 1, 1.0);
   return SceExec(0x14u, r228_checkSalazarBattle, 0, 0, SCE_PRIO_2, 0);
 }
 
@@ -256,18 +256,18 @@ SCE_TASK *r228_execEvent00()
 //======================================================================
 cSat *r228_initEvent00()
 {
-  cObjScr *ObjPtr; // eax
-  R228_WORK_mb *v1; // ecx
-  cObj *SmdObjPtr_0x76_10C; // eax
-  cObj *SmdObjPtr_0x78_110; // eax
-  R228_WORK_mb *v4; // ecx
-  cObj *SmdObjPtr_0x77_104; // eax
-  cObj *SmdObjPtr_0x79_108; // eax
-  R228_WORK_mb *v7; // eax
-  cSat *result; // eax
-  cObjScr *v9; // eax
-  Vec pPos; // [esp+4h] [ebp-1Ch] BYREF
-  Vec pAng; // [esp+10h] [ebp-10h] BYREF
+  cObjScr *ObjPtr;
+  R228_WORK_mb *r228Work;
+  cObj *SmdObjPtr_0x76;
+  cObj *SmdObjPtr_0x78;
+  R228_WORK_mb *r228Work2;
+  cObj *SmdObjPtr_0x77;
+  cObj *SmdObjPtr_0x79;
+  R228_WORK_mb *r228Work3;
+  cSat *result;
+  cObjScr *scrObj;
+  Vec pPos;
+  Vec pAng;
 
   g_R228_work->SmdObjPtr_0x76_10C = SmdGetObjPtr(0x76);
   g_R228_work->SmdObjPtr_0x78_110 = SmdGetObjPtr(0x78);
@@ -276,13 +276,13 @@ cSat *r228_initEvent00()
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x80000000) != 0 )
   {
     SceAtSetEnable(8u, 1);
-    v4 = g_R228_work;
-    SmdObjPtr_0x77_104 = g_R228_work->SmdObjPtr_0x77_104;
-    if ( SmdObjPtr_0x77_104 )
-      SmdObjPtr_0x77_104->be_flag_4 &= ~2u;
-    SmdObjPtr_0x79_108 = v4->SmdObjPtr_0x79_108;
-    if ( SmdObjPtr_0x79_108 )
-      SmdObjPtr_0x79_108->be_flag_4 &= ~2u;
+    r228Work2 = g_R228_work;
+    SmdObjPtr_0x77 = g_R228_work->SmdObjPtr_0x77_104;
+    if ( SmdObjPtr_0x77 )
+      SmdObjPtr_0x77->be_flag_4 &= ~2u;
+    SmdObjPtr_0x79 = r228Work2->SmdObjPtr_0x79_108;
+    if ( SmdObjPtr_0x79 )
+      SmdObjPtr_0x79->be_flag_4 &= ~2u;
     if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x40000000) == 0 )
       SceExec(0x14u, r228_checkSalazarBattle, 0, 0, SCE_PRIO_2, 0);
   }
@@ -294,23 +294,23 @@ cSat *r228_initEvent00()
     ObjPtr = SmdGetObjPtr(1);
     if ( ObjPtr )
       ObjPtr->be_flag_4 &= ~2u;
-    v1 = g_R228_work;
-    SmdObjPtr_0x76_10C = g_R228_work->SmdObjPtr_0x76_10C;
-    if ( SmdObjPtr_0x76_10C )
-      SmdObjPtr_0x76_10C->be_flag_4 &= ~2u;
-    SmdObjPtr_0x78_110 = v1->SmdObjPtr_0x78_110;
-    if ( SmdObjPtr_0x78_110 )
-      SmdObjPtr_0x78_110->be_flag_4 &= ~2u;
+    r228Work = g_R228_work;
+    SmdObjPtr_0x76 = g_R228_work->SmdObjPtr_0x76_10C;
+    if ( SmdObjPtr_0x76 )
+      SmdObjPtr_0x76->be_flag_4 &= ~2u;
+    SmdObjPtr_0x78 = r228Work->SmdObjPtr_0x78_110;
+    if ( SmdObjPtr_0x78 )
+      SmdObjPtr_0x78->be_flag_4 &= ~2u;
     SceAtSetEnable(0x8Cu, 0);
   }
-  v7 = g_R228_work;
+  r228Work3 = g_R228_work;
   g_R228_work->satPtr_11C = 0;
-  v7->satPtr_120 = 0;
+  r228Work3->satPtr_120 = 0;
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x40000000) != 0 )
   {
-    v9 = SmdGetObjPtr(0x32);
-    if ( v9 )
-      v9->be_flag_4 &= ~2u;
+    scrObj = SmdGetObjPtr(0x32);
+    if ( scrObj )
+      scrObj->be_flag_4 &= ~2u;
     result = (cSat *)SmdGetObjPtr(2);
     if ( result )
       result->be_flag_4 &= ~2u;
@@ -343,24 +343,24 @@ cSat *r228_initEvent00()
 // 1.1.0 FO: 0x00460780 | RVA: 0x00461380 | VA: 0x00861380 | code: same
 // address taken by: R228Init
 //======================================================================
-void __cdecl Evt_R228S00_Func(Event *pEvent)
+void Evt_R228S00_Func(Event *pEvent)
 {
-  Event *v1; // esi
-  int NowCut_A0; // eax
-  int v3; // eax
-  int v4; // edx
-  int v5; // [esp+0h] [ebp-Ch]
-  int v6; // [esp+0h] [ebp-Ch]
-  uint32_t pAddr; // [esp+8h] [ebp-4h] BYREF
+  Event *event2;
+  int NowCut;
+  int v3;
+  int v4;
+  int v5;
+  int v6;
+  uint32_t pAddr;
 
-  v1 = pEvent;
+  event2 = pEvent;
   switch ( pEvent->FuncType_F0 )
   {
-    case 1u:
-      NowCut_A0 = pEvent->NowCut_A0;
-      if ( NowCut_A0 )
+    case 1:
+      NowCut = pEvent->NowCut_A0;
+      if ( NowCut )
       {
-        v3 = NowCut_A0 - 2;
+        v3 = NowCut - 2;
         if ( v3 )
         {
           if ( v3 == 1 )
@@ -368,18 +368,18 @@ void __cdecl Evt_R228S00_Func(Event *pEvent)
             pEvent = (Event *)LODWORD(pEvent->NowFrame_98);
             if ( FixedFrame::operator==((float *)&pEvent, 0) )
               pG->Flags_SYSTEM_0_54 |= SYS_SCREEN_STOP;
-            pEvent = (Event *)LODWORD(v1->NowFrame_98);
+            pEvent = (Event *)LODWORD(event2->NowFrame_98);
             if ( FixedFrame::operator==((float *)&pEvent, 0) )
               FadeSet_0(2, 0xAu, 0);
-            pEvent = (Event *)LODWORD(v1->NowFrame_98);
+            pEvent = (Event *)LODWORD(event2->NowFrame_98);
             if ( FixedFrame::operator==((float *)&pEvent, 1) )
               Flags_SYSTEM_UnsetBit(SYS_SCREEN_STOP_IDX);
-            v4 = v1->MaxFrame_9C - 0x1E;
-            pEvent = (Event *)LODWORD(v1->NowFrame_98);
+            v4 = event2->MaxFrame_9C - 0x1E;
+            pEvent = (Event *)LODWORD(event2->NowFrame_98);
             if ( FixedFrame::operator==((float *)&pEvent, v4) )
               j_j_FadeSet(2, 0x1Eu, 0);
-            v5 = v1->MaxFrame_9C - 1;
-            pEvent = (Event *)LODWORD(v1->NowFrame_98);
+            v5 = event2->MaxFrame_9C - 1;
+            pEvent = (Event *)LODWORD(event2->NowFrame_98);
             if ( FixedFrame::operator==((float *)&pEvent, v5) )
               pG->Flags_SYSTEM_0_54 |= SYS_SCREEN_STOP;
           }
@@ -398,13 +398,13 @@ void __cdecl Evt_R228S00_Func(Event *pEvent)
         if ( FixedFrame::operator==((float *)&pEvent, 0) )
         {
           SmdSetTrans(1, 0);
-          if ( Event::GetMod(v1, &pAddr, "evma400a", 0, 0) )
+          if ( Event::GetMod(event2, &pAddr, "evma400a", 0, 0) )
           {
-            *(_DWORD *)(pAddr + 4) |= 0x80u;
+            *(uint32_t *)(pAddr + 4) |= 0x80u;
             SetShadowCamMoveSize(0.0);
           }
         }
-        pEvent = (Event *)LODWORD(v1->NowFrame_98);
+        pEvent = (Event *)LODWORD(event2->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pEvent, 1) )
         {
           EventMgr::EvtReadAram(&EvtMgr, "event/evd/r228s01.evd", 0, 0, EvtReadNoBlock, 0);
@@ -412,11 +412,11 @@ void __cdecl Evt_R228S00_Func(Event *pEvent)
         }
       }
       break;
-    case 2u:
+    case 2:
       ResetShadowCamMoveSize();
       SmdSetTrans(1, 1);
       break;
-    case 3u:
+    case 3:
       pG->Flags_ROOM_0_174[0] |= 0x80000000;
       if ( (pG->Flags_ROOM_0_174[0] & 0x200000) != 0 )
         EventMgr::EvtFree(&EvtMgr, "event/evd/r228s01.evd");
@@ -430,44 +430,44 @@ void __cdecl Evt_R228S00_Func(Event *pEvent)
 // 1.1.0 FO: 0x00460A20 | RVA: 0x00461620 | VA: 0x00861620 | code: same
 // address taken by: R228Init
 //======================================================================
-void __cdecl Evt_R228S01_Func(Event *pEvent)
+void Evt_R228S01_Func(Event *pEvent)
 {
-  Event *v1; // esi
-  uint32_t pAddr; // [esp+8h] [ebp-4h] BYREF
+  Event *event2;
+  uint32_t pAddr;
 
-  v1 = pEvent;
+  event2 = pEvent;
   switch ( pEvent->FuncType_F0 )
   {
-    case 1u:
+    case 1:
       if ( !pEvent->NowCut_A0 )
       {
         pEvent = (Event *)LODWORD(pEvent->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pEvent, 0) )
         {
           SmdSetTrans(1, 0);
-          if ( Event::GetMod(v1, &pAddr, "evma400a", 0, 0) )
+          if ( Event::GetMod(event2, &pAddr, "evma400a", 0, 0) )
           {
-            *(_DWORD *)(pAddr + 4) |= 0x80u;
+            *(uint32_t *)(pAddr + 4) |= 0x80u;
             SetShadowCamMoveSize(0.0);
           }
         }
-        pEvent = (Event *)LODWORD(v1->NowFrame_98);
+        pEvent = (Event *)LODWORD(event2->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pEvent, 0) )
         {
           EventMgr::EvtReadAram(&EvtMgr, "event/evd/r228s02.evd", 0, 0, EvtReadNoBlock, 0);
           pG->Flags_ROOM_0_174[0] |= 0x100000u;
           FadeSet_0(2, 0x14u, 0);
         }
-        pEvent = (Event *)LODWORD(v1->NowFrame_98);
+        pEvent = (Event *)LODWORD(event2->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pEvent, 1) )
           pG->Flags_SYSTEM_0_54 &= ~SYS_SCREEN_STOP;
       }
       break;
-    case 2u:
+    case 2:
       ResetShadowCamMoveSize();
       SmdSetTrans(1, 1);
       break;
-    case 3u:
+    case 3:
       pG->Flags_ROOM_0_174[0] |= 0x80000000;
       if ( (pG->Flags_ROOM_0_174[0] & 0x100000) != 0 )
         EventMgr::EvtFree(&EvtMgr, "event/evd/r228s02.evd");
@@ -481,32 +481,32 @@ void __cdecl Evt_R228S01_Func(Event *pEvent)
 // 1.1.0 FO: 0x00460BB0 | RVA: 0x004617B0 | VA: 0x008617B0 | code: same
 // address taken by: R228Init
 //======================================================================
-void __cdecl Evt_R228S02_Func(Event *pEvent)
+void Evt_R228S02_Func(Event *pEvent)
 {
-  uint32_t FuncType_F0; // eax
-  uint32_t v2; // eax
-  cSmdWork *WorkPtr; // edi
-  cObjScr *ObjPtr; // eax
-  cModel *v5; // esi
-  cObjScr *v6; // eax
-  cObjScr *v7; // esi
-  int NowCut_A0; // eax
-  int v9; // eax
-  R228_WORK_mb *v10; // ecx
-  cObj *SmdObjPtr_0x79_108; // eax
-  cObj *SmdObjPtr_0x78_110; // eax
-  R228_WORK_mb *v13; // ecx
-  cObj *SmdObjPtr_0x77_104; // eax
-  cModel *pMod; // [esp+Ch] [ebp-24h] BYREF
-  float NowFrame_98; // [esp+10h] [ebp-20h] BYREF
-  Vec newAng; // [esp+14h] [ebp-1Ch] BYREF
-  Vec newPos; // [esp+20h] [ebp-10h] BYREF
+  uint32_t FuncType;
+  uint32_t v2;
+  cSmdWork *WorkPtr;
+  cObjScr *ObjPtr;
+  cModel *model;
+  cObjScr *scrObj;
+  cObjScr *pMod2;
+  int NowCut;
+  int v9;
+  R228_WORK_mb *r228Work;
+  cObj *SmdObjPtr_0x79;
+  cObj *SmdObjPtr_0x78;
+  R228_WORK_mb *r228Work2;
+  cObj *SmdObjPtr_0x77;
+  cModel *pMod;
+  float NowFrame;
+  Vec newAng;
+  Vec newPos;
 
   newPos.x = 0.0;
   newPos.y = 0.0;
-  FuncType_F0 = pEvent->FuncType_F0;
+  FuncType = pEvent->FuncType_F0;
   newPos.z = 0.0;
-  v2 = FuncType_F0 - 1;
+  v2 = FuncType - 1;
   newAng.x = 0.0;
   newAng.y = 0.0;
   newAng.z = 0.0;
@@ -516,13 +516,13 @@ void __cdecl Evt_R228S02_Func(Event *pEvent)
     {
       WorkPtr = SmdGetWorkPtr(1);
       ObjPtr = SmdGetObjPtr(1);
-      v5 = ObjPtr;
+      model = ObjPtr;
       if ( ObjPtr )
       {
         if ( WorkPtr )
         {
           cModel::setPos(ObjPtr, &WorkPtr->Pos_0);
-          cModel::setAng(v5, &WorkPtr->Ang_C);
+          cModel::setAng(model, &WorkPtr->Ang_C);
         }
       }
       SmdSetTrans(1, 1);
@@ -531,85 +531,85 @@ void __cdecl Evt_R228S02_Func(Event *pEvent)
   }
   if ( pEvent->NowCut_A0 == 5 )
   {
-    NowFrame_98 = pEvent->NowFrame_98;
-    if ( FixedFrame::operator==(&NowFrame_98, 0) )
+    NowFrame = pEvent->NowFrame_98;
+    if ( FixedFrame::operator==(&NowFrame, 0) )
       SmdSetTrans(0x25, 0);
   }
   else
   {
-    NowFrame_98 = pEvent->NowFrame_98;
-    if ( FixedFrame::operator==(&NowFrame_98, 0) )
+    NowFrame = pEvent->NowFrame_98;
+    if ( FixedFrame::operator==(&NowFrame, 0) )
       SmdSetTrans(0x25, 1);
   }
   if ( !pEvent->NowCut_A0 )
   {
-    NowFrame_98 = pEvent->NowFrame_98;
-    if ( FixedFrame::operator==(&NowFrame_98, 0) )
+    NowFrame = pEvent->NowFrame_98;
+    if ( FixedFrame::operator==(&NowFrame, 0) )
     {
-      v6 = SmdGetObjPtr(1);
-      v7 = v6;
-      if ( v6 )
+      scrObj = SmdGetObjPtr(1);
+      pMod2 = scrObj;
+      if ( scrObj )
       {
-        Event::SetMod(pEvent, "scr0000", (uint32_t)v6, 5u, 0, 2u, 0);
-        cModel::setPos(v7, &newPos);
-        cModel::setAng(v7, &newAng);
-        v7->be_flag_4 |= 0x20u;
-        Event::EspSetModelPtr(pEvent, v7);
+        Event::SetMod(pEvent, "scr0000", (uint32_t)scrObj, 5u, 0, 2u, 0);
+        cModel::setPos(pMod2, &newPos);
+        cModel::setAng(pMod2, &newAng);
+        pMod2->be_flag_4 |= 0x20u;
+        Event::EspSetModelPtr(pEvent, pMod2);
       }
     }
   }
   if ( pEvent->NowCut_A0 > 3u )
   {
-    NowFrame_98 = pEvent->NowFrame_98;
-    if ( FixedFrame::operator==(&NowFrame_98, 0) )
+    NowFrame = pEvent->NowFrame_98;
+    if ( FixedFrame::operator==(&NowFrame, 0) )
       SmdSetTrans(1, 1);
   }
   else
   {
-    NowFrame_98 = pEvent->NowFrame_98;
-    if ( FixedFrame::operator==(&NowFrame_98, 0) )
+    NowFrame = pEvent->NowFrame_98;
+    if ( FixedFrame::operator==(&NowFrame, 0) )
       SmdSetTrans(1, 0);
   }
-  NowCut_A0 = pEvent->NowCut_A0;
-  if ( NowCut_A0 )
+  NowCut = pEvent->NowCut_A0;
+  if ( NowCut )
   {
-    v9 = NowCut_A0 - 8;
+    v9 = NowCut - 8;
     if ( v9 )
     {
       if ( v9 == 1 )
       {
-        NowFrame_98 = pEvent->NowFrame_98;
-        if ( FixedFrame::operator==(&NowFrame_98, 0) )
+        NowFrame = pEvent->NowFrame_98;
+        if ( FixedFrame::operator==(&NowFrame, 0) )
         {
-          v10 = g_R228_work;
-          SmdObjPtr_0x79_108 = g_R228_work->SmdObjPtr_0x79_108;
-          if ( SmdObjPtr_0x79_108 )
-            SmdObjPtr_0x79_108->be_flag_4 &= ~2u;
-          SmdObjPtr_0x78_110 = v10->SmdObjPtr_0x78_110;
+          r228Work = g_R228_work;
+          SmdObjPtr_0x79 = g_R228_work->SmdObjPtr_0x79_108;
+          if ( SmdObjPtr_0x79 )
+            SmdObjPtr_0x79->be_flag_4 &= ~2u;
+          SmdObjPtr_0x78 = r228Work->SmdObjPtr_0x78_110;
 LABEL_32:
-          if ( SmdObjPtr_0x78_110 )
-            SmdObjPtr_0x78_110->be_flag_4 |= 2u;
+          if ( SmdObjPtr_0x78 )
+            SmdObjPtr_0x78->be_flag_4 |= 2u;
         }
       }
     }
     else
     {
-      NowFrame_98 = pEvent->NowFrame_98;
-      if ( FixedFrame::operator==(&NowFrame_98, 0) )
+      NowFrame = pEvent->NowFrame_98;
+      if ( FixedFrame::operator==(&NowFrame, 0) )
       {
-        v13 = g_R228_work;
-        SmdObjPtr_0x77_104 = g_R228_work->SmdObjPtr_0x77_104;
-        if ( SmdObjPtr_0x77_104 )
-          SmdObjPtr_0x77_104->be_flag_4 &= ~2u;
-        SmdObjPtr_0x78_110 = v13->SmdObjPtr_0x76_10C;
+        r228Work2 = g_R228_work;
+        SmdObjPtr_0x77 = g_R228_work->SmdObjPtr_0x77_104;
+        if ( SmdObjPtr_0x77 )
+          SmdObjPtr_0x77->be_flag_4 &= ~2u;
+        SmdObjPtr_0x78 = r228Work2->SmdObjPtr_0x76_10C;
         goto LABEL_32;
       }
     }
   }
   if ( !pEvent->NowCut_A0 )
   {
-    NowFrame_98 = pEvent->NowFrame_98;
-    if ( FixedFrame::operator==(&NowFrame_98, 0) )
+    NowFrame = pEvent->NowFrame_98;
+    if ( FixedFrame::operator==(&NowFrame, 0) )
     {
       if ( Event::GetMod(pEvent, (uint32_t *)&pMod, "em3800", 0, 0) )
         TexRenderModSet(pMod, 1u, g_R228_work->texBlendTbl_128, g_R228_work->texRenderMgr_124, 0, 1, 1, 1, 1.0);
@@ -625,19 +625,19 @@ LABEL_32:
 //======================================================================
 void r228_setTexRender()
 {
-  R228_WORK_mb *v0; // eax
-  R228_WORK_mb *v1; // eax
-  cObjScr *ObjPtr; // esi
-  cObjScr *v3; // esi
+  R228_WORK_mb *r228Work;
+  R228_WORK_mb *r228Work2;
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
 
   if ( GetTexRenderMgr(&g_R228_work->texRenderMgr_0) )
   {
-    v0 = g_R228_work;
-    *(_WORD *)&stru_87C79C.num_0 = 1;
+    r228Work = g_R228_work;
+    *(uint16_t *)&stru_87C79C.num_0 = 1;
     byte_87C7A0 = 0xF7;
     byte_87C7A1 = g_R228_work->texRenderMgr_0->m_Tex_no_28;
     g_R228_work->texRenderMgr_0->m_Rep_type_34 = 1;
-    EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 0, (ESP_CORE_FLG)(v0->texRenderMgr_0->m_Core_flg_2A | 1), 0, 0, 0);
+    EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 0, (ESP_CORE_FLG)(r228Work->texRenderMgr_0->m_Core_flg_2A | 1), 0, 0, 0);
   }
   else
   {
@@ -645,12 +645,12 @@ void r228_setTexRender()
   }
   if ( GetTexRenderMgr(&g_R228_work->texRenderMgr_4) )
   {
-    v1 = g_R228_work;
-    *(_WORD *)&stru_87C774.num_0 = 1;
+    r228Work2 = g_R228_work;
+    *(uint16_t *)&stru_87C774.num_0 = 1;
     byte_87C778 = 0xF7;
     byte_87C779 = g_R228_work->texRenderMgr_4->m_Tex_no_28;
     g_R228_work->texRenderMgr_4->m_Rep_type_34 = 1;
-    EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 1u, (ESP_CORE_FLG)(v1->texRenderMgr_4->m_Core_flg_2A | 1), 0, 0, 0);
+    EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 1u, (ESP_CORE_FLG)(r228Work2->texRenderMgr_4->m_Core_flg_2A | 1), 0, 0, 0);
   }
   else
   {
@@ -659,14 +659,10 @@ void r228_setTexRender()
   ObjPtr = SmdGetObjPtr(2);
   cModelInfo::setTexBlendTbl(ObjPtr->pModelInfo_15C, &stru_87C79C);
   cModelInfo::setBlendRatio(ObjPtr->pModelInfo_15C, 0xFFu);
-  v3 = SmdGetObjPtr(3);
-  cModelInfo::setTexBlendTbl(v3->pModelInfo_15C, &stru_87C774);
-  cModelInfo::setBlendRatio(v3->pModelInfo_15C, 0xFFu);
+  scrObj = SmdGetObjPtr(3);
+  cModelInfo::setTexBlendTbl(scrObj->pModelInfo_15C, &stru_87C774);
+  cModelInfo::setBlendRatio(scrObj->pModelInfo_15C, 0xFFu);
 }
-// 87C778: using guessed type char byte_87C778;
-// 87C779: using guessed type char byte_87C779;
-// 87C7A0: using guessed type char byte_87C7A0;
-// 87C7A1: using guessed type char byte_87C7A1;
 
 //======================================================================
 // R228Init
@@ -674,7 +670,7 @@ void r228_setTexRender()
 // 1.1.0 FO: 0x00461050 | RVA: 0x00461C50 | VA: 0x00861C50 | code: same
 // address taken by: prologSt2
 //======================================================================
-void __cdecl R228Init()
+void R228Init()
 {
   g_R228_work = (R228_WORK_mb *)mem_calloc(0x52Cu, 0, 0, 1, 0xDu);
   r228_setTexRender();
@@ -708,6 +704,4 @@ void dynInit_flt_87C76C_plusPi_700230()
 {
   flt_87C76C = flt_8263A8 + 3.141592741012573;
 }
-// 8263A8: using guessed type float flt_8263A8;
-// 87C76C: using guessed type float flt_87C76C;
 

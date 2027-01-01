@@ -15,10 +15,11 @@ float flt_87BD30; // weak | EXE VA 0x00C784B0 (1.1.0: 0x00C7BD30) VERIFIED
 // 1.1.0 FO: 0x003A65A0 | RVA: 0x003A71A0 | VA: 0x007A71A0 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall R503_setPosAng_3A6080(cModel *this, float a2, float a3, float a4, float a5)
+void R503_setPosAng_3A6080(cModel *this, float a2, float a3, float a4, float a5)
 {
-  Vec newPos; // [esp+0h] [ebp-10h] BYREF
+  Vec newPos;
 
   newPos.x = a2;
   newPos.y = a3;
@@ -36,15 +37,16 @@ void __thiscall R503_setPosAng_3A6080(cModel *this, float a2, float a3, float a4
 // 1.1.0 FO: 0x003A6610 | RVA: 0x003A7210 | VA: 0x007A7210 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall R503_setPosAng_3A60F0(cEmWrap *this, float a2, float a3, float a4)
+void R503_setPosAng_3A60F0(cEmWrap *this, float a2, float a3, float a4)
 {
-  Vec v4; // [esp+0h] [ebp-10h] BYREF
+  Vec vec2;
 
-  v4.x = a2;
-  v4.y = a3;
-  v4.z = a4;
-  cEmWrap::setPos(this, &v4);
+  vec2.x = a2;
+  vec2.y = a3;
+  vec2.z = a4;
+  cEmWrap::setPos(this, &vec2);
 }
 
 //======================================================================
@@ -53,15 +55,16 @@ void __thiscall R503_setPosAng_3A60F0(cEmWrap *this, float a2, float a3, float a
 // 1.1.0 FO: 0x003A6660 | RVA: 0x003A7260 | VA: 0x007A7260 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall R503_setPosAng_3A6140(cEmWrap *this, float a2, float a3, float a4)
+void R503_setPosAng_3A6140(cEmWrap *this, float a2, float a3, float a4)
 {
-  Vec v4; // [esp+0h] [ebp-10h] BYREF
+  Vec vec2;
 
-  v4.x = a2;
-  v4.y = a3;
-  v4.z = a4;
-  cEmWrap::setAng(this, &v4);
+  vec2.x = a2;
+  vec2.y = a3;
+  vec2.z = a4;
+  cEmWrap::setAng(this, &vec2);
 }
 
 //======================================================================
@@ -70,19 +73,20 @@ void __thiscall R503_setPosAng_3A6140(cEmWrap *this, float a2, float a3, float a
 // 1.1.0 FO: 0x003A66B0 | RVA: 0x003A72B0 | VA: 0x007A72B0 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall R503_setPosAng_3A6190(cEmWrap *this, float a2, float a3, float a4, float a5)
+void R503_setPosAng_3A6190(cEmWrap *this, float a2, float a3, float a4, float a5)
 {
-  Vec v6; // [esp+0h] [ebp-10h] BYREF
+  Vec vec2;
 
-  v6.x = a2;
-  v6.y = a3;
-  v6.z = a4;
-  cEmWrap::setPos(this, &v6);
-  v6.x = 0.0;
-  v6.y = a5;
-  v6.z = 0.0;
-  cEmWrap::setAng(this, &v6);
+  vec2.x = a2;
+  vec2.y = a3;
+  vec2.z = a4;
+  cEmWrap::setPos(this, &vec2);
+  vec2.x = 0.0;
+  vec2.y = a5;
+  vec2.z = 0.0;
+  cEmWrap::setAng(this, &vec2);
 }
 
 //======================================================================
@@ -91,58 +95,58 @@ void __thiscall R503_setPosAng_3A6190(cEmWrap *this, float a2, float a3, float a
 // 1.1.0 FO: 0x003A6720 | RVA: 0x003A7320 | VA: 0x007A7320 | code: same
 // address taken by: prologSt5
 //======================================================================
-void __cdecl R504Main()
+void R504Main()
 {
-  cObjLadder *v0; // ecx
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  ROOM_SAVE_DATA *v2; // eax
-  cObjLadder *v3; // ecx
-  ROOM_SAVE_DATA *v4; // eax
-  ROOM_SAVE_DATA *v5; // eax
-  cObjLadder *v6; // ecx
-  ROOM_SAVE_DATA *v7; // eax
-  ROOM_SAVE_DATA *v8; // eax
+  cObjLadder *ObjLadderPtr;
+  ROOM_SAVE_DATA *RoomSavePtr;
+  ROOM_SAVE_DATA *roomSave;
+  cObjLadder *ObjLadderPtr2;
+  ROOM_SAVE_DATA *roomSave2;
+  ROOM_SAVE_DATA *roomSave3;
+  cObjLadder *ObjLadderPtr3;
+  ROOM_SAVE_DATA *roomSave4;
+  ROOM_SAVE_DATA *roomSave5;
 
-  v0 = g_R504_work->ObjLadderPtr_A8[0];
-  if ( v0 )
+  ObjLadderPtr = g_R504_work->ObjLadderPtr_A8[0];
+  if ( ObjLadderPtr )
   {
-    if ( cObjLadder::getStatus(v0) )
+    if ( cObjLadder::getStatus(ObjLadderPtr) )
     {
       RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
       RoomSavePtr->save_flg_4[0] |= 0x2000000u;
     }
     else
     {
-      v2 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-      v2->save_flg_4[0] &= ~0x2000000u;
+      roomSave = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
+      roomSave->save_flg_4[0] &= ~0x2000000u;
     }
   }
-  v3 = g_R504_work->ObjLadderPtr_A8[1];
-  if ( v3 )
+  ObjLadderPtr2 = g_R504_work->ObjLadderPtr_A8[1];
+  if ( ObjLadderPtr2 )
   {
-    if ( cObjLadder::getStatus(v3) )
+    if ( cObjLadder::getStatus(ObjLadderPtr2) )
     {
-      v4 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-      v4->save_flg_4[0] |= 0x1000000u;
+      roomSave2 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
+      roomSave2->save_flg_4[0] |= 0x1000000u;
     }
     else
     {
-      v5 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-      v5->save_flg_4[0] &= ~0x1000000u;
+      roomSave3 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
+      roomSave3->save_flg_4[0] &= ~0x1000000u;
     }
   }
-  v6 = g_R504_work->ObjLadderPtr_A8[2];
-  if ( v6 )
+  ObjLadderPtr3 = g_R504_work->ObjLadderPtr_A8[2];
+  if ( ObjLadderPtr3 )
   {
-    if ( cObjLadder::getStatus(v6) )
+    if ( cObjLadder::getStatus(ObjLadderPtr3) )
     {
-      v7 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-      v7->save_flg_4[0] |= 0x800000u;
+      roomSave4 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
+      roomSave4->save_flg_4[0] |= 0x800000u;
     }
     else
     {
-      v8 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-      v8->save_flg_4[0] &= ~0x800000u;
+      roomSave5 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
+      roomSave5->save_flg_4[0] &= ~0x800000u;
     }
   }
 }
@@ -152,12 +156,13 @@ void __cdecl R504Main()
 // FO: 0x003A5750 | RVA: 0x003A6350 | VA: 0x007A6350 | address: VERIFIED
 // 1.1.0 FO: 0x003A6870 | RVA: 0x003A7470 | VA: 0x007A7470 | code: same
 // called by: R504Init
+// call: __thiscall
 //======================================================================
-cEm *__thiscall r504_setLadderMotion_mb(void *this)
+cEm *r504_setLadderMotion_mb(void *this)
 {
-  cEm *ppEm; // [esp+0h] [ebp-5Ch] BYREF
-  uint32_t addr; // [esp+4h] [ebp-58h] BYREF
-  uint16_t *pMot[20]; // [esp+8h] [ebp-54h] BYREF
+  cEm *ppEm;
+  uint32_t addr;
+  uint16_t *pMot[20];
 
   if ( getRoomEtcLadder((uint32_t)this, (cObjLadder **)&ppEm, 1)
     && pG->curPlType_4FC8 == PlayerType_Ada
@@ -196,10 +201,10 @@ cEm *__thiscall r504_setLadderMotion_mb(void *this)
 //======================================================================
 void callcnv_33 R503_SetupWindowsAndATItems()
 {
-  cEmWindow *v0; // ecx
-  cEmWindow *windowPtr; // [esp+0h] [ebp-4h] BYREF
+  cEmWindow *emWindow;
+  cEmWindow *windowPtr;
 
-  windowPtr = v0;
+  windowPtr = emWindow;
   SceAtSetEnable(4u, 0);
   SceAtSetEnable(0x15u, 0);
   SceAtSetEnable(0x18u, 0);
@@ -233,7 +238,7 @@ void callcnv_33 R503_SetupWindowsAndATItems()
 //======================================================================
 cEm *R503_SpawnAllEnemies()
 {
-  ROOM_SAVE_DATA *roomSavePtr; // eax
+  ROOM_SAVE_DATA *roomSavePtr;
 
   roomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   roomSavePtr->save_flg_4[0] |= 0x8000000u;
@@ -257,8 +262,8 @@ cEm *R503_SpawnAllEnemies()
 //======================================================================
 void R503_SetupSpecificEnemy()
 {
-  ROOM_SAVE_DATA *roomSavePtr; // eax
-  cEm *enemyPtr; // esi
+  ROOM_SAVE_DATA *roomSavePtr;
+  cEm *enemyPtr;
 
   roomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   roomSavePtr->save_flg_4[0] |= 0x80000000;
@@ -275,14 +280,14 @@ void R503_SetupSpecificEnemy()
 // name: GUESS (was unnamed in the original listing)
 // address taken by: R504Init
 //======================================================================
-void __cdecl uses_GetEmPtrFromList_cRoomData_getRoomSavePtr_3A67F0()
+void uses_GetEmPtrFromList_cRoomData_getRoomSavePtr_3A67F0()
 {
-  cEm *EmPtrFromList; // eax
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  cEm *v2; // eax
-  cEm *v3; // eax
-  cEm *v4; // eax
-  cEm *v5; // eax
+  cEm *EmPtrFromList;
+  ROOM_SAVE_DATA *RoomSavePtr;
+  cEm *em;
+  cEm *em2;
+  cEm *em3;
+  cEm *em4;
 
   do
   {
@@ -296,18 +301,18 @@ void __cdecl uses_GetEmPtrFromList_cRoomData_getRoomSavePtr_3A67F0()
   while ( !((int (__thiscall *)(cEm *))EmPtrFromList->__vftable[1].endEvent)(EmPtrFromList) );
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x40000000u;
-  v2 = GetEmPtrFromList(0x15u);
-  if ( v2 )
-    v2->__vftable[1].matUpdate(v2);
-  v3 = GetEmPtrFromList(0x16u);
-  if ( v3 )
-    v3->__vftable[1].matUpdate(v3);
-  v4 = GetEmPtrFromList(0x17u);
-  if ( v4 )
-    v4->__vftable[1].matUpdate(v4);
-  v5 = GetEmPtrFromList(0x18u);
-  if ( v5 )
-    v5->__vftable[1].matUpdate(v5);
+  em = GetEmPtrFromList(0x15u);
+  if ( em )
+    em->__vftable[1].matUpdate(em);
+  em2 = GetEmPtrFromList(0x16u);
+  if ( em2 )
+    em2->__vftable[1].matUpdate(em2);
+  em3 = GetEmPtrFromList(0x17u);
+  if ( em3 )
+    em3->__vftable[1].matUpdate(em3);
+  em4 = GetEmPtrFromList(0x18u);
+  if ( em4 )
+    em4->__vftable[1].matUpdate(em4);
   SceExit();
 }
 
@@ -346,7 +351,7 @@ void uses_SceUpCut_CameraControl_Comeback_3A6910()
 // name: LIKELY (was unnamed in the original listing)
 // address taken by: R504Init
 //======================================================================
-void __cdecl R504_battleMusicLoop_3A6940()
+void R504_battleMusicLoop_3A6940()
 {
   while ( SceCkFindPL(0) != 1 )
     SceSleep(1u);
@@ -365,17 +370,17 @@ void __cdecl R504_battleMusicLoop_3A6940()
 //======================================================================
 void R504_Complex_Event_Handler()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  R504_WORK_mb *v1; // ecx
-  cPlayer *v2; // esi
-  R504_WORK_mb *v3; // esi
-  Vec v4; // [esp+4h] [ebp-1Ch] BYREF
-  Vec newPos; // [esp+10h] [ebp-10h] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  R504_WORK_mb *r504Work;
+  cPlayer *player;
+  R504_WORK_mb *r504Work2;
+  Vec vec2;
+  Vec newPos;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-  v1 = g_R504_work;
+  r504Work = g_R504_work;
   RoomSavePtr->save_flg_4[0] |= 0x10000000u;
-  cEmWrap::destroy(v1->EmWrap_C);
+  cEmWrap::destroy(r504Work->EmWrap_C);
   cEmWrap::destroy(&g_R504_work->EmWrap_C[1]);
   EmSetSub(2, 0x1Au, 0, g_R504_work->EmWrap_C);
   EmSetSub(3, 0x1Bu, 0, g_R504_work->EmWrap_C);
@@ -397,10 +402,10 @@ void R504_Complex_Event_Handler()
   SceEventStart(0);
   SndStrReq(1, 0x116, 0x80000003, 0, 0, 0.0);
   CameraControl::CutCall(&CamCtrl, 0x1D);
-  v4.x = -8150.0;
-  v4.y = 0.0;
-  v4.z = 5330.0;
-  cEmWrap::setGoto(&g_R504_work->EmWrap_C[6], &v4, 0xF);
+  vec2.x = -8150.0;
+  vec2.y = 0.0;
+  vec2.z = 5330.0;
+  cEmWrap::setGoto(&g_R504_work->EmWrap_C[6], &vec2, 0xF);
   while ( cEmWrap::ckGoto(&g_R504_work->EmWrap_C[6]) )
     SceSleep(1u);
   cEmWrap::setGoto(&g_R504_work->EmWrap_C[6], &pPL->pos_94, 8);
@@ -424,12 +429,12 @@ void R504_Complex_Event_Handler()
   newPos.x = 12180.0;
   newPos.y = 0.0;
   newPos.z = -3295.0;
-  v2 = pPL;
+  player = pPL;
   cModel::setPos(pPL, &newPos);
   newPos.x = 0.0;
   newPos.y = -1.25;
   newPos.z = 0.0;
-  cModel::setAng(v2, &newPos);
+  cModel::setAng(player, &newPos);
   cEmWrap::setNoSuspend(&g_R504_work->EmWrap_0, 0);
   cEmWrap::setNoSuspend(&g_R504_work->EmWrap_C[2], 0);
   cEmWrap::setNoSuspend(&g_R504_work->EmWrap_C[3], 0);
@@ -441,13 +446,13 @@ void R504_Complex_Event_Handler()
   cEmWrap::setNoSuspend(&g_R504_work->EmWrap_C[9], 0);
   newPos.x = -14177.0;
   newPos.y = 2709.0;
-  v3 = g_R504_work;
+  r504Work2 = g_R504_work;
   newPos.z = 33600.0;
   cEmWrap::setPos(&g_R504_work->EmWrap_0, &newPos);
   newPos.x = 0.0;
   newPos.y = 2.9100001;
   newPos.z = 0.0;
-  cEmWrap::setAng(&v3->EmWrap_0, &newPos);
+  cEmWrap::setAng(&r504Work2->EmWrap_0, &newPos);
   cEmWrap::setRno(&g_R504_work->EmWrap_0, 1u, 0, 0, 0);
   SceExit();
 }
@@ -458,12 +463,12 @@ void R504_Complex_Event_Handler()
 // 1.1.0 FO: 0x003A7470 | RVA: 0x003A8070 | VA: 0x007A8070 | code: same
 // address taken by: R504Init
 //======================================================================
-void __cdecl R504_SetupEnemyAI()
+void R504_SetupEnemyAI()
 {
-  R504_WORK_mb *R504_workPtr; // esi
-  Vec *anglePtr; // eax
-  float angleArray[3]; // [esp+0h] [ebp-1Ch] BYREF
-  Vec positionVec; // [esp+Ch] [ebp-10h] BYREF
+  R504_WORK_mb *R504_workPtr;
+  Vec *anglePtr;
+  float angleArray[3];
+  Vec positionVec;
 
   SceSleep(1u);
   cEmWrap::setFindPL(&g_R504_work->EmWrap_C[2]);
@@ -483,7 +488,7 @@ void __cdecl R504_SetupEnemyAI()
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x20000000) == 0 )
   {
     R504_workPtr = g_R504_work;
-    if ( pG->prevRoomId_4FB0 == 0x506 )
+    if ( pG->prevRoomId_4FB0 == ROOM_R506 )
     {
       positionVec.x = -12484.0;
       positionVec.y = 676.0;
@@ -517,9 +522,9 @@ void __cdecl R504_SetupEnemyAI()
 // 1.1.0 FO: 0x003A76A0 | RVA: 0x003A82A0 | VA: 0x007A82A0 | code: same
 // address taken by: R504_Event_Function_8440
 //======================================================================
-void __cdecl R504_Event_Function_82A0()
+void R504_Event_Function_82A0()
 {
-  cEm *Ptr; // esi
+  cEm *Ptr;
 
   Ptr = cEmWrap::getPtr(&g_R504_work->EmWrap_0);
   if ( !Ptr )
@@ -544,33 +549,33 @@ void __cdecl R504_Event_Function_82A0()
 // 1.1.0 FO: 0x003A7740 | RVA: 0x003A8340 | VA: 0x007A8340 | code: same
 // address taken by: R504Init
 //======================================================================
-void __cdecl R504_Event_Function_8340()
+void R504_Event_Function_8340()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  R504_WORK_mb *v1; // ecx
+  ROOM_SAVE_DATA *RoomSavePtr;
+  R504_WORK_mb *r504Work;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-  v1 = g_R504_work;
+  r504Work = g_R504_work;
   RoomSavePtr->save_flg_4[0] |= 0x400000u;
-  EmFarDelete(6, 0xD, 1, v1->EmWrap_C);
+  EmFarDelete(6, 0xD, 1, r504Work->EmWrap_C);
   switch ( SceCountEmAlive(0x44, 0xFFFFFFFF) )
   {
-    case 0u:
-    case 1u:
-    case 2u:
-    case 3u:
-    case 4u:
-    case 5u:
-    case 6u:
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+    case 6:
       EmSetSub(0xA, 0x2Au, 0, g_R504_work->EmWrap_C);
       SceSleep(1u);
       goto LABEL_3;
-    case 7u:
+    case 7:
 LABEL_3:
       EmSetSub(0xB, 0x2Bu, 0, g_R504_work->EmWrap_C);
       SceSleep(1u);
       goto LABEL_4;
-    case 8u:
+    case 8:
 LABEL_4:
       EmSetSub(0xC, 0x4Du, 0, g_R504_work->EmWrap_C);
       break;
@@ -586,19 +591,19 @@ LABEL_4:
 // 1.1.0 FO: 0x003A7840 | RVA: 0x003A8440 | VA: 0x007A8440 | code: same
 // address taken by: R504_Event_Function_85A0
 //======================================================================
-void __cdecl R504_Event_Function_8440(cEm *pParent)
+void R504_Event_Function_8440(cEm *pParent)
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  Vec pos; // [esp+38h] [ebp-34h] BYREF
-  float v3; // [esp+44h] [ebp-28h]
-  float v4; // [esp+48h] [ebp-24h]
-  float v5; // [esp+4Ch] [ebp-20h]
-  float v6; // [esp+50h] [ebp-1Ch]
-  float v7; // [esp+54h] [ebp-18h]
-  float v8; // [esp+58h] [ebp-14h]
-  float v9; // [esp+5Ch] [ebp-10h]
-  float v10; // [esp+60h] [ebp-Ch]
-  float v11; // [esp+64h] [ebp-8h]
+  ROOM_SAVE_DATA *RoomSavePtr;
+  Vec pos;
+  float v3;
+  float v4;
+  float v5;
+  float v6;
+  float v7;
+  float v8;
+  float v9;
+  float v10;
+  float v11;
 
   if ( !pParent || pParent == errEm )
     cLog::err_nullsubver(0, 0, "r504_Sce_zombi_dead : non em");
@@ -647,96 +652,96 @@ void __cdecl R504_Event_Function_8440(cEm *pParent)
 //======================================================================
 void R504_Event_Function_85A0()
 {
-  GLOBAL_WK *v0; // eax
-  char curEmListNumber_4FB3; // cl
-  char v2; // cl
-  char v3; // cl
-  char v4; // cl
-  char v5; // cl
-  char v6; // cl
-  char v7; // cl
-  char v8; // cl
-  char v9; // cl
-  char v10; // cl
-  char v11; // cl
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  cEm *Ptr; // eax
-  cEm *v14; // esi
+  GLOBAL_WK *game;
+  char curEmListNumber;
+  char curEmListNumber2;
+  char curEmListNumber3;
+  char curEmListNumber4;
+  char curEmListNumber5;
+  char curEmListNumber6;
+  char curEmListNumber7;
+  char curEmListNumber8;
+  char curEmListNumber9;
+  char curEmListNumber10;
+  char curEmListNumber11;
+  ROOM_SAVE_DATA *RoomSavePtr;
+  cEm *Ptr;
+  cEm *em;
 
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x8000000) == 0
     || (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x4000000) != 0 )
   {
     goto LABEL_25;
   }
-  v0 = pG;
-  curEmListNumber_4FB3 = pG->curEmListNumber_4FB3;
-  if ( curEmListNumber_4FB3 >= 0 )
+  game = pG;
+  curEmListNumber = pG->curEmListNumber_4FB3;
+  if ( curEmListNumber >= 0 )
   {
-    pG->Em_flg_502C[curEmListNumber_4FB3][0] |= 0x800u;
-    v0 = pG;
+    pG->Em_flg_502C[curEmListNumber][0] |= 0x800u;
+    game = pG;
   }
-  v2 = v0->curEmListNumber_4FB3;
-  if ( v2 >= 0 )
+  curEmListNumber2 = game->curEmListNumber_4FB3;
+  if ( curEmListNumber2 >= 0 )
   {
-    v0->Em_flg_502C[v2][0] |= 0x400u;
-    v0 = pG;
+    game->Em_flg_502C[curEmListNumber2][0] |= 0x400u;
+    game = pG;
   }
-  v3 = v0->curEmListNumber_4FB3;
-  if ( v3 >= 0 )
+  curEmListNumber3 = game->curEmListNumber_4FB3;
+  if ( curEmListNumber3 >= 0 )
   {
-    v0->Em_flg_502C[v3][0] |= 0x200u;
-    v0 = pG;
+    game->Em_flg_502C[curEmListNumber3][0] |= 0x200u;
+    game = pG;
   }
-  v4 = v0->curEmListNumber_4FB3;
-  if ( v4 >= 0 )
+  curEmListNumber4 = game->curEmListNumber_4FB3;
+  if ( curEmListNumber4 >= 0 )
   {
-    v0->Em_flg_502C[v4][0] |= 0x100u;
-    v0 = pG;
+    game->Em_flg_502C[curEmListNumber4][0] |= 0x100u;
+    game = pG;
   }
-  v5 = v0->curEmListNumber_4FB3;
-  if ( v5 >= 0 )
+  curEmListNumber5 = game->curEmListNumber_4FB3;
+  if ( curEmListNumber5 >= 0 )
   {
-    v0->Em_flg_502C[v5][0] |= 0x80u;
-    v0 = pG;
+    game->Em_flg_502C[curEmListNumber5][0] |= 0x80u;
+    game = pG;
   }
-  v6 = v0->curEmListNumber_4FB3;
-  if ( v6 >= 0 )
+  curEmListNumber6 = game->curEmListNumber_4FB3;
+  if ( curEmListNumber6 >= 0 )
   {
-    v0->Em_flg_502C[v6][0] |= 8u;
-    v0 = pG;
+    game->Em_flg_502C[curEmListNumber6][0] |= 8u;
+    game = pG;
   }
-  v7 = v0->curEmListNumber_4FB3;
-  if ( v7 >= 0 )
+  curEmListNumber7 = game->curEmListNumber_4FB3;
+  if ( curEmListNumber7 >= 0 )
   {
-    v0->Em_flg_502C[v7][0] |= 1u;
-    v0 = pG;
+    game->Em_flg_502C[curEmListNumber7][0] |= 1u;
+    game = pG;
   }
-  v8 = v0->curEmListNumber_4FB3;
-  if ( v8 >= 0 )
+  curEmListNumber8 = game->curEmListNumber_4FB3;
+  if ( curEmListNumber8 >= 0 )
   {
-    v0->Em_flg_502C[v8][1] |= 0x800u;
-    v0 = pG;
+    game->Em_flg_502C[curEmListNumber8][1] |= 0x800u;
+    game = pG;
   }
-  v9 = v0->curEmListNumber_4FB3;
-  if ( v9 >= 0 )
+  curEmListNumber9 = game->curEmListNumber_4FB3;
+  if ( curEmListNumber9 >= 0 )
   {
-    v0->Em_flg_502C[v9][2] |= 0x10000000u;
-    v0 = pG;
+    game->Em_flg_502C[curEmListNumber9][2] |= 0x10000000u;
+    game = pG;
   }
-  v10 = v0->curEmListNumber_4FB3;
-  if ( v10 >= 0 )
+  curEmListNumber10 = game->curEmListNumber_4FB3;
+  if ( curEmListNumber10 >= 0 )
   {
-    v0->Em_flg_502C[v10][2] |= 0x200000u;
-    v0 = pG;
+    game->Em_flg_502C[curEmListNumber10][2] |= 0x200000u;
+    game = pG;
   }
-  v11 = v0->curEmListNumber_4FB3;
-  if ( v11 >= 0 )
+  curEmListNumber11 = game->curEmListNumber_4FB3;
+  if ( curEmListNumber11 >= 0 )
   {
-    v0->Em_flg_502C[v11][2] |= 0x10000u;
+    game->Em_flg_502C[curEmListNumber11][2] |= 0x10000u;
 LABEL_25:
-    v0 = pG;
+    game = pG;
   }
-  RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, v0->curRoomId_4FAC);
+  RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, game->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x4000000u;
   setEm(0x36u, 0xFFFFFFFF, 1, 1, 1);
   setEm(0x81u, 0xFFFFFFFF, 1, 1, 1);
@@ -744,55 +749,55 @@ LABEL_25:
   {
     cEmWrap::setEm(&g_R504_work->EmWrap_0, 0x19u, 0xFFFFFFFF, 1, 1, 1);
     Ptr = cEmWrap::getPtr(&g_R504_work->EmWrap_0);
-    v14 = Ptr;
+    em = Ptr;
     if ( Ptr )
     {
       if ( Ptr != errEm )
       {
         Ptr->setNoItem(Ptr);
-        SceExecLinkEmDead(v14, 0x14u, (void (__cdecl *)(void *))R504_Event_Function_8440, v14, 0);
+        SceExecLinkEmDead(em, 0x14u, (void (__cdecl *)(void *))R504_Event_Function_8440, em, 0);
       }
     }
   }
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x10000000) != 0 )
   {
     if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x400000) != 0
-      && pG->prevRoomId_4FB0 == 0x506 )
+      && pG->prevRoomId_4FB0 == ROOM_R506 )
     {
       EmSetSub(0xA, 0x2Au, 0, g_R504_work->EmWrap_C);
       EmSetSub(0xB, 0x2Bu, 0, g_R504_work->EmWrap_C);
       EmSetSub(0xC, 0x4Du, 0, g_R504_work->EmWrap_C);
       switch ( SceCountEmAlive(0x44, 0xFFFFFFFF) )
       {
-        case 0u:
-        case 1u:
+        case 0:
+        case 1:
           EmSetSub(2, 0x1Au, 0, g_R504_work->EmWrap_C);
           goto LABEL_36;
-        case 2u:
+        case 2:
 LABEL_36:
           EmSetSub(3, 0x1Bu, 0, g_R504_work->EmWrap_C);
           goto LABEL_37;
-        case 3u:
+        case 3:
 LABEL_37:
           EmSetSub(4, 0x1Eu, 0, g_R504_work->EmWrap_C);
           goto LABEL_38;
-        case 4u:
+        case 4:
 LABEL_38:
           EmSetSub(5, 0x22u, 0, g_R504_work->EmWrap_C);
           goto LABEL_39;
-        case 5u:
+        case 5:
 LABEL_39:
           EmSetSub(6, 0x23u, 0, g_R504_work->EmWrap_C);
           goto LABEL_40;
-        case 6u:
+        case 6:
 LABEL_40:
           EmSetSub(7, 0x24u, 0, g_R504_work->EmWrap_C);
           goto LABEL_41;
-        case 7u:
+        case 7:
 LABEL_41:
           EmSetSub(8, 0x44u, 0, g_R504_work->EmWrap_C);
           goto LABEL_42;
-        case 8u:
+        case 8:
 LABEL_42:
           EmSetSub(9, 0x4Cu, 0, g_R504_work->EmWrap_C);
           break;
@@ -814,20 +819,20 @@ LABEL_42:
       {
         switch ( SceCountEmAlive(0x44, 0xFFFFFFFF) )
         {
-          case 0u:
-          case 1u:
-          case 2u:
-          case 3u:
-          case 4u:
-          case 5u:
-          case 6u:
+          case 0:
+          case 1:
+          case 2:
+          case 3:
+          case 4:
+          case 5:
+          case 6:
             EmSetSub(0xA, 0x2Au, 0, g_R504_work->EmWrap_C);
             goto LABEL_46;
-          case 7u:
+          case 7:
 LABEL_46:
             EmSetSub(0xB, 0x2Bu, 0, g_R504_work->EmWrap_C);
             goto LABEL_47;
-          case 8u:
+          case 8:
 LABEL_47:
             EmSetSub(0xC, 0x4Du, 0, g_R504_work->EmWrap_C);
             break;
@@ -850,11 +855,11 @@ LABEL_47:
 // 1.1.0 FO: 0x003A80C0 | RVA: 0x003A8CC0 | VA: 0x007A8CC0 | code: same
 // address taken by: prologSt5
 //======================================================================
-void __cdecl R504Init()
+void R504Init()
 {
-  cObj00 *v0; // eax
-  Vec pos; // [esp+0h] [ebp-1Ch] BYREF
-  Vec ang; // [esp+Ch] [ebp-10h] BYREF
+  cObj00 *obj00;
+  Vec pos;
+  Vec ang;
 
   g_R504_work = (R504_WORK_mb *)mem_calloc(0xB8u, 0, 0, 1, 0xDu);
   R503_SetupWindowsAndATItems();
@@ -890,13 +895,13 @@ void __cdecl R504Init()
   ang.x = 0.0;
   ang.y = -1.5707964;
   ang.z = 0.0;
-  v0 = SetObj00(
+  obj00 = SetObj00(
          (cModelData *)((char *)pG->pRoom_40 + pG->pRoom_40[0x20]),
          (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x21],
          &pos,
          &ang);
-  g_R504_work->Obj00Ptr_B4 = v0;
-  v0->setNoSuspend(v0, 1);
+  g_R504_work->Obj00Ptr_B4 = obj00;
+  obj00->setNoSuspend(obj00, 1);
   EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 0, ESP_CORE_FLAG_NO_DELETE|ESP_CORE_FLAG_NO_SUSPEND, 0, 0, 0);
   SceExec(0x14u, R504_Wait_Player_Clear_Ganados, 0, 0, SCE_PRIO_2, 0);
   g_R504_work->ObjLadderPtr_A8[0] = (cObjLadder *)r504_setLadderMotion_mb((void *)5);
@@ -935,6 +940,4 @@ void dynInit_flt_87BD30_plusPi_6FF440()
 {
   flt_87BD30 = flt_81E5BC + 3.141592741012573;
 }
-// 81E5BC: using guessed type float flt_81E5BC;
-// 87BD30: using guessed type float flt_87BD30;
 

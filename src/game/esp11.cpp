@@ -13,8 +13,9 @@ float flt_857FC4; // weak | EXE VA 0x00C54744 (1.1.0: 0x00C57FC4) VERIFIED
 // FO: 0x001F46E0 | RVA: 0x001F52E0 | VA: 0x005F52E0 | address: VERIFIED
 // 1.1.0 FO: 0x001F4810 | RVA: 0x001F5410 | VA: 0x005F5410 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEsp11 *__thiscall cEsp11::cEsp11(cEsp11 *this)
+cEsp11 *cEsp11::cEsp11(cEsp11 *this)
 {
   cEsp::cEsp(this);
   this->__vftable = &cEsp11::`vftable';
@@ -26,21 +27,22 @@ cEsp11 *__thiscall cEsp11::cEsp11(cEsp11 *this)
 // FO: 0x001F4720 | RVA: 0x001F5320 | VA: 0x005F5320 | address: VERIFIED
 // 1.1.0 FO: 0x001F4850 | RVA: 0x001F5450 | VA: 0x005F5450 | code: same
 // called by: cEsp11::SetFreeWork, cEsp11::move
+// call: void __usercall Esp11_SetParam(cEsp11 *pEsp@<esi>)
 //======================================================================
-void __usercall Esp11_SetParam(cEsp11 *pEsp@<esi>)
+void Esp11_SetParam(cEsp11 *pEsp)
 {
-  cLight *pLi; // eax
-  cParts *m_pParts_2C; // eax
-  float v3; // [esp+0h] [ebp-Ch]
-  float v4; // [esp+8h] [ebp-4h]
+  cLight *pLi;
+  cParts *pParts;
+  float v3;
+  float v4;
 
   pLi = pEsp->m_Free.pLi;
   if ( pLi )
   {
     pLi->Pos_10 = pEsp->m_Pos_34;
-    m_pParts_2C = pEsp->m_pParts_2C;
-    if ( m_pParts_2C != pEffParentWorld )
-      PSMTXMultVec(m_pParts_2C->mat_C, &pEsp->m_Free.pLi->Pos_10, &pEsp->m_Free.pLi->Pos_10);
+    pParts = pEsp->m_pParts_2C;
+    if ( pParts != pEffParentWorld )
+      PSMTXMultVec(pParts->mat_C, &pEsp->m_Free.pLi->Pos_10, &pEsp->m_Free.pLi->Pos_10);
     v4 = pEsp->m_Size_mul_7C * pEsp->m_Size_base_x_74 * 10.0;
     pEsp->m_Free.pLi->Radius_1C = v4;
     v3 = pEsp->m_Col_a_98 / 255.0;
@@ -56,27 +58,28 @@ void __usercall Esp11_SetParam(cEsp11 *pEsp@<esi>)
 // FO: 0x001F48F0 | RVA: 0x001F54F0 | VA: 0x005F54F0 | address: VERIFIED
 // 1.1.0 FO: 0x001F4A20 | RVA: 0x001F5620 | VA: 0x005F5620 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-BOOL __thiscall cEsp11::SetFreeWork(cEsp11 *this, cEspSeqTbl *pSeq, uint32_t *pRand_seed)
+BOOL cEsp11::SetFreeWork(cEsp11 *this, cEspSeqTbl *pSeq, uint32_t *pRand_seed)
 {
-  bool v4; // zf
-  uint8_t Kind; // al
-  cLight *v7; // eax
+  bool flag;
+  uint8_t Kind;
+  cLight *light;
 
   this->m_Free.Kind = pSeq->Work8[0];
-  v4 = this->m_Free.Kind == 2;
+  flag = this->m_Free.Kind == 2;
   this->m_Free.CutNo = pSeq->Work8[1];
   this->m_Free.LitNo = pSeq->Work8[2];
   this->m_Free.Type = pSeq->Work8[3];
   this->m_Free.ToolState = pSeq->hitType_FC;
-  if ( v4 )
-    *(_DWORD *)&this->m_Free.CutNo = 0x1000008;
+  if ( flag )
+    *(uint32_t *)&this->m_Free.CutNo = 0x1000008;
   Kind = this->m_Free.Kind;
   if ( Kind < 2u )
   {
-    v7 = cLightMgr::create_1(&LightMgr, (LIT_TYPE)(Kind != 0), this->m_Free.CutNo, this->m_Free.LitNo, 0);
-    this->m_Free.pLi = v7;
-    if ( !v7 )
+    light = cLightMgr::create_1(&LightMgr, (LIT_TYPE)(Kind != 0), this->m_Free.CutNo, this->m_Free.LitNo, 0);
+    this->m_Free.pLi = light;
+    if ( !light )
     {
       cLog::err_nullsubver(
         0,
@@ -87,7 +90,7 @@ BOOL __thiscall cEsp11::SetFreeWork(cEsp11 *this, cEspSeqTbl *pSeq, uint32_t *pR
         this->m_Free.LitNo);
       return 0;
     }
-    v7->be_flag_4 |= 0x40u;
+    light->be_flag_4 |= 0x40u;
     this->m_Free.Base_col = this->m_Free.pLi->Col_20;
     if ( this->m_Free.Type )
     {
@@ -117,8 +120,9 @@ BOOL __thiscall cEsp11::SetFreeWork(cEsp11 *this, cEspSeqTbl *pSeq, uint32_t *pR
 // FO: 0x001F4A90 | RVA: 0x001F5690 | VA: 0x005F5690 | address: VERIFIED
 // 1.1.0 FO: 0x001F4BC0 | RVA: 0x001F57C0 | VA: 0x005F57C0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall get_dword_this_14_1F57C0(_DWORD *this)
+int get_dword_this_14_1F57C0(uint32_t *this)
 {
   return *(this + 5);
 }
@@ -129,18 +133,18 @@ int __thiscall get_dword_this_14_1F57C0(_DWORD *this)
 // 1.1.0 FO: 0x001F4BD0 | RVA: 0x001F57D0 | VA: 0x005F57D0 | code: same
 // address taken by: EffSetId
 //======================================================================
-cEsp *__cdecl Esp11_Create()
+cEsp *Esp11_Create()
 {
-  cEsp *v0; // eax
-  cEsp *v1; // esi
+  cEsp *esp;
+  cEsp *esp2;
 
-  v0 = cEsp::operator_new();
-  v1 = v0;
-  if ( !v0 )
+  esp = cEsp::operator_new();
+  esp2 = esp;
+  if ( !esp )
     return 0;
-  cEsp::cEsp(v0);
-  v1->__vftable = &cEsp11::`vftable';
-  return v1;
+  cEsp::cEsp(esp);
+  esp2->__vftable = &cEsp11::`vftable';
+  return esp2;
 }
 
 //======================================================================
@@ -149,8 +153,9 @@ cEsp *__cdecl Esp11_Create()
 // 1.1.0 FO: 0x001F4C10 | RVA: 0x001F5810 | VA: 0x005F5810 | code: same
 // GameCube name: cEsp11::~cEsp11
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEsp11 *__thiscall cEsp11::cEsp11_dtor(cEsp11 *this, char a2)
+cEsp11 *cEsp11::cEsp11_dtor(cEsp11 *this, char a2)
 {
   cEsp::cEsp_dtor_0(this);
   if ( (a2 & 1) != 0 )
@@ -163,11 +168,12 @@ cEsp11 *__thiscall cEsp11::cEsp11_dtor(cEsp11 *this, char a2)
 // FO: 0x001F4B10 | RVA: 0x001F5710 | VA: 0x005F5710 | address: VERIFIED
 // 1.1.0 FO: 0x001F4C40 | RVA: 0x001F5840 | VA: 0x005F5840 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEsp11::move(cEsp11 *this)
+void cEsp11::move(cEsp11 *this)
 {
-  cLight *pLi; // eax
-  uint16_t m_Life_max_B8; // ax
+  cLight *pLi;
+  uint16_t Life_max;
 
   if ( this->m_Free.ToolState )
     EffSetToolState(this->m_Free.ToolState);
@@ -186,8 +192,8 @@ LABEL_6:
   }
   else
   {
-    m_Life_max_B8 = this->m_Life_max_B8;
-    if ( m_Life_max_B8 && m_Life_max_B8 <= this->m_Life_time_BA )
+    Life_max = this->m_Life_max_B8;
+    if ( Life_max && Life_max <= this->m_Life_time_BA )
       goto LABEL_6;
     ++this->m_Life_time_BA;
   }
@@ -198,33 +204,34 @@ LABEL_6:
 // FO: 0x001F4BB0 | RVA: 0x001F57B0 | VA: 0x005F57B0 | address: VERIFIED
 // 1.1.0 FO: 0x001F4CE0 | RVA: 0x001F58E0 | VA: 0x005F58E0 | code: same
 // called by: ItemExamine::quit, cManager_cLight_::destroy, sscrnLightClear
+// call: __thiscall
 //======================================================================
-void __thiscall cManager_cLight_::deleteList(cManager_cLight_ *this, cLight *a2)
+void cManager_cLight_::deleteList(cManager_cLight_ *this, cLight *light)
 {
-  cLight *m_pAlive_14; // eax
-  cLight *pNext_8; // ecx
+  cLight *pAlive;
+  cLight *pNext;
 
-  if ( (a2->be_flag_4 & 0x201) == 1 )
+  if ( (light->be_flag_4 & 0x201) == 1 )
   {
-    m_pAlive_14 = this->m_pAlive_14;
-    if ( m_pAlive_14 == a2 )
+    pAlive = this->m_pAlive_14;
+    if ( pAlive == light )
     {
-      this->m_pAlive_14 = (cLight *)a2->pNext_8;
-      a2->pNext_8 = 0;
+      this->m_pAlive_14 = (cLight *)light->pNext_8;
+      light->pNext_8 = 0;
     }
-    else if ( m_pAlive_14->pNext_8 )
+    else if ( pAlive->pNext_8 )
     {
       while ( 1 )
       {
-        pNext_8 = (cLight *)m_pAlive_14->pNext_8;
-        if ( pNext_8 == a2 )
+        pNext = (cLight *)pAlive->pNext_8;
+        if ( pNext == light )
           break;
-        m_pAlive_14 = (cLight *)m_pAlive_14->pNext_8;
-        if ( !pNext_8->pNext_8 )
+        pAlive = (cLight *)pAlive->pNext_8;
+        if ( !pNext->pNext_8 )
           return;
       }
-      m_pAlive_14->pNext_8 = a2->pNext_8;
-      a2->pNext_8 = 0;
+      pAlive->pNext_8 = light->pNext_8;
+      light->pNext_8 = 0;
     }
   }
 }
@@ -234,27 +241,28 @@ void __thiscall cManager_cLight_::deleteList(cManager_cLight_ *this, cLight *a2)
 // FO: 0x001F4C20 | RVA: 0x001F5820 | VA: 0x005F5820 | address: VERIFIED
 // 1.1.0 FO: 0x001F4D50 | RVA: 0x001F5950 | VA: 0x005F5950 | code: same
 // called by: Light05_Move, cEsp11::Destruct, cSubChar::cSubChar_dtor, cSubChar::cSubChar_dtor_0, lightMove
+// call: __thiscall
 //======================================================================
-void __thiscall cManager_cLight_::destroy(cManager_cLight_ *this, cLight *a2)
+void cManager_cLight_::destroy(cManager_cLight_ *this, cLight *light)
 {
-  if ( a2 )
+  if ( light )
   {
-    cManager_cLight_::deleteList(this, a2);
+    cManager_cLight_::deleteList(this, light);
     if ( this->m_DieTimelag_10 )
     {
       if ( this->m_DieTimelag_10 == 1 )
       {
-        a2->be_flag_4 |= 0x600u;
+        light->be_flag_4 |= 0x600u;
       }
       else if ( this->m_DieTimelag_10 == 2 )
       {
-        a2->be_flag_4 |= 0x200u;
+        light->be_flag_4 |= 0x200u;
       }
     }
-    else if ( (a2->be_flag_4 & 0x201) == 1 )
+    else if ( (light->be_flag_4 & 0x201) == 1 )
     {
-      a2->cUnit_dtor(a2, 1);
-      a2->be_flag_4 = 0;
+      light->cUnit_dtor(light, 1);
+      light->be_flag_4 = 0;
     }
   }
 }
@@ -264,10 +272,11 @@ void __thiscall cManager_cLight_::destroy(cManager_cLight_ *this, cLight *a2)
 // FO: 0x001F4CA0 | RVA: 0x001F58A0 | VA: 0x005F58A0 | address: VERIFIED
 // 1.1.0 FO: 0x001F4DD0 | RVA: 0x001F59D0 | VA: 0x005F59D0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEsp11::Destruct(cEsp11 *this)
+void cEsp11::Destruct(cEsp11 *this)
 {
-  cLight *pLi; // eax
+  cLight *pLi;
 
   pLi = this->m_Free.pLi;
   if ( pLi )
@@ -282,8 +291,9 @@ void __thiscall cEsp11::Destruct(cEsp11 *this)
 // FO: 0x001F4CD0 | RVA: 0x001F58D0 | VA: 0x005F58D0 | address: VERIFIED
 // 1.1.0 FO: 0x001F4E00 | RVA: 0x001F5A00 | VA: 0x005F5A00 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-ESP11_WK *__thiscall cEsp11::GetpFreeWork(cEsp11 *this)
+ESP11_WK *cEsp11::GetpFreeWork(cEsp11 *this)
 {
   return &this->m_Free;
 }
@@ -299,6 +309,4 @@ void dynInit_flt_857FC4_plusPi_6FD110()
 {
   flt_857FC4 = flt_8028C4 + 3.141592741012573;
 }
-// 8028C4: using guessed type float flt_8028C4;
-// 857FC4: using guessed type float flt_857FC4;
 

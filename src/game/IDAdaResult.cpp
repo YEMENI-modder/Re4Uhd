@@ -18,8 +18,9 @@ int dword_870FA4; // weak | EXE VA 0x00C6D724 (1.1.0: 0x00C70FA4) VERIFIED
 // FO: 0x00301B80 | RVA: 0x00302780 | VA: 0x00702780 | address: VERIFIED
 // 1.1.0 FO: 0x003024E0 | RVA: 0x003030E0 | VA: 0x007030E0 | code: same
 // called by: r51e_EyeOfAdaResult_maybe
+// call: __thiscall
 //======================================================================
-void __thiscall IDAdaResult::init(IDAdaResult *this, uint32_t *addr)
+void IDAdaResult::init(IDAdaResult *this, uint32_t *addr)
 {
   this->m_addr_0 = addr;
   IdTexRelease((TEX_OWNER)4);
@@ -41,56 +42,57 @@ void __thiscall IDAdaResult::init(IDAdaResult *this, uint32_t *addr)
 // FO: 0x00301C00 | RVA: 0x00302800 | VA: 0x00702800 | address: VERIFIED
 // 1.1.0 FO: 0x00302560 | RVA: 0x00303160 | VA: 0x00703160 | code: same
 // called by: EyeOfAdaResult, r51e_EyeOfAdaResult_maybe
+// call: __thiscall
 //======================================================================
-int __thiscall IDAdaResult::move(IDAdaResult *this)
+int IDAdaResult::move(IDAdaResult *this)
 {
-  uint32_t g_shot_cnt_8478; // eax
-  double v3; // st7
-  int v4; // ebx
-  int v5; // eax
-  int v6; // esi
-  int i; // ebx
-  ID_UNIT *v8; // eax
-  uint8_t v9; // dl
-  ID_UNIT *v10; // eax
-  signed int g_kill_cnt_8468; // ecx
-  int v12; // eax
-  int v13; // ecx
-  int v14; // esi
-  int j; // ebx
-  ID_UNIT *v16; // eax
-  uint8_t v17; // dl
-  signed int g_continue_cnt_8462; // ebx
-  int v19; // eax
-  int v20; // esi
-  int k; // ebx
-  ID_UNIT *v22; // eax
-  uint8_t v23; // dl
-  int m; // ebx
-  ID_UNIT *v25; // eax
-  uint8_t v26; // dl
-  int n; // ebx
-  ID_UNIT *v28; // eax
-  uint8_t v29; // dl
-  int ii; // ebx
-  ID_UNIT *v31; // eax
-  uint8_t v32; // dl
-  uint32_t v33; // edx
-  uint32_t ret_time; // [esp+8h] [ebp-18h] BYREF
-  uint32_t ret_min; // [esp+Ch] [ebp-14h] BYREF
-  uint32_t ret_sec; // [esp+10h] [ebp-10h] BYREF
-  char v38; // [esp+14h] [ebp-Ch]
-  char v39; // [esp+15h] [ebp-Bh]
-  char v40; // [esp+16h] [ebp-Ah]
-  char v41; // [esp+17h] [ebp-9h]
-  uint32_t v42; // [esp+18h] [ebp-8h]
+  uint32_t g_shot_cnt;
+  double v3;
+  int v4;
+  int v5;
+  int v6;
+  int i;
+  ID_UNIT *unit;
+  uint8_t v9;
+  ID_UNIT *unit2;
+  int g_kill_cnt;
+  int v12;
+  int v13;
+  int v14;
+  int j;
+  ID_UNIT *unit3;
+  uint8_t v17;
+  int g_continue_cnt;
+  int v19;
+  int v20;
+  int k;
+  ID_UNIT *unit4;
+  uint8_t v23;
+  int m;
+  ID_UNIT *unit5;
+  uint8_t v26;
+  int n;
+  ID_UNIT *unit6;
+  uint8_t v29;
+  int ii;
+  ID_UNIT *unit7;
+  uint8_t v32;
+  uint32_t v33;
+  uint32_t ret_time;
+  uint32_t ret_min;
+  uint32_t ret_sec;
+  char v38;
+  char v39;
+  char v40;
+  char v41;
+  uint32_t g_shot_cnt2;
 
-  g_shot_cnt_8478 = pG->g_shot_cnt_8478;
-  if ( g_shot_cnt_8478 )
+  g_shot_cnt = pG->g_shot_cnt_8478;
+  if ( g_shot_cnt )
   {
     v3 = (double)pG->g_hit_cnt_8470 * 100.0;
-    v42 = pG->g_shot_cnt_8478;
-    v4 = (int)(v3 / (double)g_shot_cnt_8478 + 0.5);
+    g_shot_cnt2 = pG->g_shot_cnt_8478;
+    v4 = (int)(v3 / (double)g_shot_cnt + 0.5);
   }
   else
   {
@@ -104,71 +106,71 @@ int __thiscall IDAdaResult::move(IDAdaResult *this)
   v6 = 0;
   for ( i = 3; i >= 0; --i )
   {
-    v8 = IDSystem::unitPtr(&IdSys, i + 1, IDC_TITLE);
+    unit = IDSystem::unitPtr(&IdSys, i + 1, IDC_TITLE);
     if ( v6 || *(&v38 + i) || !i )
     {
       v9 = *(&v38 + i);
-      v8->be_flag_0 |= 8u;
-      v8->tex_flag_8B |= 2u;
+      unit->be_flag_0 |= 8u;
+      unit->tex_flag_8B |= 2u;
       v6 = 1;
-      v8->texNo_7A = v9;
+      unit->texNo_7A = v9;
     }
     else
     {
-      v8->be_flag_0 &= ~8u;
+      unit->be_flag_0 &= ~8u;
     }
   }
-  v10 = IDSystem::unitPtr(&IdSys, 0, IDC_TITLE);
-  v10->tex_flag_8B |= 2u;
-  v10->texNo_7A = 0xA;
-  g_kill_cnt_8468 = pG->g_kill_cnt_8468;
-  v38 = g_kill_cnt_8468 % 0xA;
-  g_kill_cnt_8468 /= 0xA;
-  v12 = g_kill_cnt_8468 / 0xA;
-  v39 = g_kill_cnt_8468 % 0xA;
-  v13 = g_kill_cnt_8468 / 0xA / 0xA;
+  unit2 = IDSystem::unitPtr(&IdSys, 0, IDC_TITLE);
+  unit2->tex_flag_8B |= 2u;
+  unit2->texNo_7A = 0xA;
+  g_kill_cnt = pG->g_kill_cnt_8468;
+  v38 = g_kill_cnt % 0xA;
+  g_kill_cnt /= 0xA;
+  v12 = g_kill_cnt / 0xA;
+  v39 = g_kill_cnt % 0xA;
+  v13 = g_kill_cnt / 0xA / 0xA;
   v40 = v12 - 0xA * v13;
   v41 = v13 % 0xA;
   v14 = 0;
   for ( j = 3; j >= 0; --j )
   {
-    v16 = IDSystem::unitPtr(&IdSys, j + 0x21, IDC_TITLE);
+    unit3 = IDSystem::unitPtr(&IdSys, j + 0x21, IDC_TITLE);
     if ( v14 || *(&v38 + j) || !j )
     {
       v17 = *(&v38 + j);
-      v16->be_flag_0 |= 8u;
-      v16->tex_flag_8B |= 2u;
+      unit3->be_flag_0 |= 8u;
+      unit3->tex_flag_8B |= 2u;
       v14 = 1;
-      v16->texNo_7A = v17;
+      unit3->texNo_7A = v17;
     }
     else
     {
-      v16->be_flag_0 &= ~8u;
+      unit3->be_flag_0 &= ~8u;
     }
   }
-  g_continue_cnt_8462 = pG->g_continue_cnt_8462;
-  if ( (unsigned int)g_continue_cnt_8462 >= 0x3E7 )
-    g_continue_cnt_8462 = 0x3E7;
-  v19 = g_continue_cnt_8462 / 0xA / 0xA;
-  v38 = g_continue_cnt_8462 % 0xA;
-  v39 = g_continue_cnt_8462 / 0xA % 0xA;
+  g_continue_cnt = pG->g_continue_cnt_8462;
+  if ( (uint32_t)g_continue_cnt >= 0x3E7 )
+    g_continue_cnt = 0x3E7;
+  v19 = g_continue_cnt / 0xA / 0xA;
+  v38 = g_continue_cnt % 0xA;
+  v39 = g_continue_cnt / 0xA % 0xA;
   v40 = v19 % 0xA;
   v41 = v19 / 0xA % 0xA;
   v20 = 0;
   for ( k = 3; k >= 0; --k )
   {
-    v22 = IDSystem::unitPtr(&IdSys, k + 0x31, IDC_TITLE);
+    unit4 = IDSystem::unitPtr(&IdSys, k + 0x31, IDC_TITLE);
     if ( v20 || *(&v38 + k) || !k )
     {
       v23 = *(&v38 + k);
-      v22->be_flag_0 |= 8u;
-      v22->tex_flag_8B |= 2u;
+      unit4->be_flag_0 |= 8u;
+      unit4->tex_flag_8B |= 2u;
       v20 = 1;
-      v22->texNo_7A = v23;
+      unit4->texNo_7A = v23;
     }
     else
     {
-      v22->be_flag_0 &= ~8u;
+      unit4->be_flag_0 &= ~8u;
     }
   }
   SecToTime(pG->playTime_4FA4, &ret_time, &ret_min, &ret_sec);
@@ -176,31 +178,31 @@ int __thiscall IDAdaResult::move(IDAdaResult *this)
   v39 = (int)ret_time / 0xA % 0xA;
   for ( m = 1; m >= 0; --m )
   {
-    v25 = IDSystem::unitPtr(&IdSys, m + 0x15, IDC_TITLE);
+    unit5 = IDSystem::unitPtr(&IdSys, m + 0x15, IDC_TITLE);
     v26 = *(&v38 + m);
-    v25->be_flag_0 |= 8u;
-    v25->tex_flag_8B |= 2u;
-    v25->texNo_7A = v26;
+    unit5->be_flag_0 |= 8u;
+    unit5->tex_flag_8B |= 2u;
+    unit5->texNo_7A = v26;
   }
   v38 = (int)ret_min % 0xA;
   v39 = (int)ret_min / 0xA % 0xA;
   for ( n = 1; n >= 0; --n )
   {
-    v28 = IDSystem::unitPtr(&IdSys, n + 0x13, IDC_TITLE);
+    unit6 = IDSystem::unitPtr(&IdSys, n + 0x13, IDC_TITLE);
     v29 = *(&v38 + n);
-    v28->be_flag_0 |= 8u;
-    v28->tex_flag_8B |= 2u;
-    v28->texNo_7A = v29;
+    unit6->be_flag_0 |= 8u;
+    unit6->tex_flag_8B |= 2u;
+    unit6->texNo_7A = v29;
   }
   v38 = (int)ret_sec % 0xA;
   v39 = (int)ret_sec / 0xA % 0xA;
   for ( ii = 1; ii >= 0; --ii )
   {
-    v31 = IDSystem::unitPtr(&IdSys, ii + 0x11, IDC_TITLE);
+    unit7 = IDSystem::unitPtr(&IdSys, ii + 0x11, IDC_TITLE);
     v32 = *(&v38 + ii);
-    v31->be_flag_0 |= 8u;
-    v31->tex_flag_8B |= 2u;
-    v31->texNo_7A = v32;
+    unit7->be_flag_0 |= 8u;
+    unit7->tex_flag_8B |= 2u;
+    unit7->texNo_7A = v32;
   }
   v33 = SKIP_FRAME_1201;
   if ( ++this->_counter_4 <= v33 )
@@ -215,15 +217,15 @@ int __thiscall IDAdaResult::move(IDAdaResult *this)
     return 1;
   }
 }
-// 81603C: using guessed type int SKIP_FRAME_1201;
 
 //======================================================================
 // IDAdaResult::quit
 // FO: 0x00302200 | RVA: 0x00302E00 | VA: 0x00702E00 | address: VERIFIED
 // 1.1.0 FO: 0x00302B60 | RVA: 0x00303760 | VA: 0x00703760 | code: same
 // called by: r51e_EyeOfAdaResult_maybe
+// call: __thiscall
 //======================================================================
-void __thiscall IDAdaResult::quit(IDAdaResult *this)
+void IDAdaResult::quit(IDAdaResult *this)
 {
   Cockpit::roomInit(&Cckpt);
   Cockpit::move(&Cckpt);
@@ -234,10 +236,11 @@ void __thiscall IDAdaResult::quit(IDAdaResult *this)
 // FO: 0x00302220 | RVA: 0x00302E20 | VA: 0x00702E20 | address: VERIFIED
 // 1.1.0 FO: 0x00302B80 | RVA: 0x00303780 | VA: 0x00703780 | code: same
 // called by: r51e_EyeOfAdaResult_maybe
+// call: __thiscall
 //======================================================================
-void __thiscall IDAdaResult::omake_init(IDAdaResult *this, uint32_t *addr, bool a3)
+void IDAdaResult::omake_init(IDAdaResult *this, uint32_t *addr, bool a3)
 {
-  ID_UNIT *v4; // eax
+  ID_UNIT *unit;
 
   this->m_addr_0 = addr;
   IdTexRelease((TEX_OWNER)4);
@@ -254,8 +257,8 @@ void __thiscall IDAdaResult::omake_init(IDAdaResult *this, uint32_t *addr, bool 
     0);
   if ( a3 )
   {
-    v4 = IDSystem::unitPtr(&IdSys, 0x20u, IDC_TITLE);
-    v4->be_flag_0 &= ~8u;
+    unit = IDSystem::unitPtr(&IdSys, 0x20u, IDC_TITLE);
+    unit->be_flag_0 &= ~8u;
   }
   this->_counter_4 = 0;
 }
@@ -265,8 +268,9 @@ void __thiscall IDAdaResult::omake_init(IDAdaResult *this, uint32_t *addr, bool 
 // FO: 0x003022C0 | RVA: 0x00302EC0 | VA: 0x00702EC0 | address: VERIFIED
 // 1.1.0 FO: 0x00302C20 | RVA: 0x00303820 | VA: 0x00703820 | code: same
 // called by: r51e_EyeOfAdaResult_maybe
+// call: __thiscall
 //======================================================================
-int __thiscall IDAdaResult::omake_move(IDAdaResult *this)
+int IDAdaResult::omake_move(IDAdaResult *this)
 {
   return (Key.btn_trg_20.hi & 0x2000 | Key.btn_trg_20.lo & 0xC0001000) != 0;
 }
@@ -277,33 +281,33 @@ int __thiscall IDAdaResult::omake_move(IDAdaResult *this)
 // 1.1.0 FO: 0x00302C50 | RVA: 0x00303850 | VA: 0x00703850 | code: changed
 // called by: nobody found
 //======================================================================
-void __cdecl EyeOfAdaResult()
+void EyeOfAdaResult()
 {
-  Flags_DISP_0 Flags_DISP_0_58; // ecx
-  Flags_STOP_0 Flags_STOP_0_170; // edx
-  IDAdaResult *v2; // esi
-  int v3; // eax
-  int i; // edi
-  cDataSwap v5; // [esp+18h] [ebp-ACh] BYREF
-  uint32_t addr; // [esp+30h] [ebp-94h] BYREF
-  uint32_t size; // [esp+34h] [ebp-90h] BYREF
-  GXColor s_col; // [esp+38h] [ebp-8Ch]
-  GXColor e_col; // [esp+3Ch] [ebp-88h]
-  MercSysSaveWork pSaveWk; // [esp+40h] [ebp-84h] BYREF
+  Flags_DISP_0 flagsDisp;
+  Flags_STOP_0 flagsStop;
+  IDAdaResult *pAddr;
+  int dvdReadNRet;
+  int i;
+  cDataSwap v5;
+  uint32_t addr;
+  uint32_t size;
+  GXColor s_col;
+  GXColor e_col;
+  MercSysSaveWork pSaveWk;
 
   cDataSwap::cDataSwap(&v5);
   SceEventStart(0);
-  Flags_DISP_0_58 = pG->Flags_DISP_0_58;
+  flagsDisp = pG->Flags_DISP_0_58;
   pG->Flags_DISP_0_58 = 0xFFFFFFFF;
   pG->Flags_DISP_0_58 &= ~DPF_ID_SYSTEM;
   pG->Flags_DISP_0_58 &= ~DPF_MESSAGE;
   pG->Flags_DISP_0_58 &= ~DPF_COCKPIT;
-  Flags_STOP_0_170 = pG->Flags_STOP_0_170;
+  flagsStop = pG->Flags_STOP_0_170;
   pG->Flags_STOP_0_170 = 0xFFFFFFFF;
   pG->Flags_STOP_0_170 &= ~SPF_SCE;
   pG->Flags_STOP_0_170 &= ~SPF_ID_SYSTEM;
-  dword_870FA4 = Flags_DISP_0_58;
-  dword_870FA0 = Flags_STOP_0_170;
+  dword_870FA4 = flagsDisp;
+  dword_870FA0 = flagsStop;
   SceSleep(2u);
   systemVISetBlack(1);
   FadeKill(FADE_NO_ROOM);
@@ -330,21 +334,21 @@ void __cdecl EyeOfAdaResult()
   cDvd::FileExistCheck(&Dvd, "SS/___/ada_res.dat", &size);
   size += dword_816044 + 8;
   cDataSwap::SwapOut(&v5, (uint32_t)pG->pRoom_40, size, 0);
-  v2 = (IDAdaResult *)operator new(8u);
-  v3 = DvdReadN("SS/___/ada_res.dat", 0, 0, 0, 0, 5u);
-  cDvd::ReadCheck(&Dvd, v3, 0, 0, &addr);
-  v2->m_addr_0 = (uint32_t *)addr;
+  pAddr = (IDAdaResult *)operator new(8u);
+  dvdReadNRet = DvdReadN("SS/___/ada_res.dat", 0, 0, 0, 0, 5u);
+  cDvd::ReadCheck(&Dvd, dvdReadNRet, 0, 0, &addr);
+  pAddr->m_addr_0 = (uint32_t *)addr;
   IdTexRelease((TEX_OWNER)4);
   IDSystem::roomInit(&IdSys);
-  IdTexDataLoad((uint32_t)v2->m_addr_0 + v2->m_addr_0[4], (TEX_OWNER)7);
-  IDSystem::set(&IdSys, (ID_FILE_HEADER *)((char *)v2->m_addr_0 + v2->m_addr_0[5]), 0xFFu, IDC_TITLE, 0x13u, 6u, 0);
-  v2->_counter_4 = 0;
+  IdTexDataLoad((uint32_t)pAddr->m_addr_0 + pAddr->m_addr_0[4], (TEX_OWNER)7);
+  IDSystem::set(&IdSys, (ID_FILE_HEADER *)((char *)pAddr->m_addr_0 + pAddr->m_addr_0[5]), 0xFFu, IDC_TITLE, 0x13u, 6u, 0);
+  pAddr->_counter_4 = 0;
   SndStrReq(0, 0x3A, 0x80000003, 0, 0, 0.0);
   FadeKillAll();
   e_col = (GXColor)0xFF000000;
   s_col = 0;
   FadeSet(FADE_NO_ROOM, 0xFF000000, 0, time, 0, 0x80000000);
-  while ( !IDAdaResult::move(v2) )
+  while ( !IDAdaResult::move(pAddr) )
     SceSleep(1u);
   while ( !KeyTrgCheck_0((KEY_BTNS)0x200000001000uLL) )
     SceSleep(1u);
@@ -369,7 +373,7 @@ void __cdecl EyeOfAdaResult()
   }
   Cockpit::roomInit(&Cckpt);
   Cockpit::move(&Cckpt);
-  operator delete(v2);
+  operator delete(pAddr);
   cDataSwap::SwapIn(&v5);
   pSys->flags_EXTRA_4[0] |= EXT_GET_OMAKE_ADA_GAME;
   if ( (pSys->flags_EXTRA_4[0] & EXT_GET_OMAKE_ETC_GAME) == 0 )
@@ -396,8 +400,4 @@ void __cdecl EyeOfAdaResult()
   SceExit();
   cDataSwap::cDataSwap_dtor_nullsub(&v5);
 }
-// 816044: using guessed type int dword_816044;
-// 870F9C: using guessed type int dword_870F9C;
-// 870FA0: using guessed type int dword_870FA0;
-// 870FA4: using guessed type int dword_870FA4;
 

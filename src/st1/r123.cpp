@@ -71,60 +71,61 @@ char byte_E7D639; // weak | EXE VA 0x01279DB9 (1.1.0: 0x0127D639) VERIFIED
 // FO: 0x00584360 | RVA: 0x00584F60 | VA: 0x00984F60 | address: VERIFIED
 // 1.1.0 FO: 0x00585780 | RVA: 0x00586380 | VA: 0x00986380 | code: same
 // called by: r123_EventBrige_mb, r123_MesCar00_mb, r123_MesCar01_mb, r123_Sce_look_mb, r123_Sce_zombi_dead, r123_StartEvent_mb
+// call: int __usercall r123_readEvent_mb@<eax>(int a1@<esi>, int a2, uint32_t **a3)
 //======================================================================
-int __usercall r123_readEvent_mb@<eax>(int a1@<esi>, int a2, uint32_t **a3)
+int r123_readEvent_mb(int a1, int a2, uint32_t **a3)
 {
-  R123_WORK_mb *v3; // eax
-  cDataUnit **v4; // edi
-  char *v5; // eax
-  cDataUnit *v6; // ecx
-  MODULE_DAT *v8; // edi
-  cDataUnit *v9; // ecx
-  uint32_t m_size_24; // eax
-  char *v11; // eax
+  R123_WORK_mb *r123Work;
+  cDataUnit **p_dataUnits;
+  char *nameChangeRet;
+  cDataUnit *dataUnit;
+  MODULE_DAT *moduleDat;
+  cDataUnit *dataUnits;
+  uint32_t size2;
+  char *nameChangeRet2;
 
   if ( a3 )
     *a3 = 0;
-  v3 = g_R123_work;
-  v4 = &g_R123_work->dataUnits_40[a1];
-  if ( !*v4 )
+  r123Work = g_R123_work;
+  p_dataUnits = &g_R123_work->dataUnits_40[a1];
+  if ( !*p_dataUnits )
   {
-    v4 = &g_R123_work->dataUnits_40[a1];
-    v5 = EventMgr::NameChange(&EvtMgr, (&off_82E0C0)[a1]);
-    *v4 = cDataCtrl::setData(&DC, v5);
-    v3 = g_R123_work;
+    p_dataUnits = &g_R123_work->dataUnits_40[a1];
+    nameChangeRet = EventMgr::NameChange(&EvtMgr, (&off_82E0C0)[a1]);
+    *p_dataUnits = cDataCtrl::setData(&DC, nameChangeRet);
+    r123Work = g_R123_work;
   }
-  v6 = *v4;
-  if ( !*v4 )
+  dataUnit = *p_dataUnits;
+  if ( !*p_dataUnits )
     return 0;
   if ( a2 )
   {
     if ( !a1 || a1 == 4 || a1 == 9 )
     {
       EspEmDataSwapPush(0x12u);
-      v8 = SearchEmModule(0x12u);
-      if ( !v8 )
+      moduleDat = SearchEmModule(0x12u);
+      if ( !moduleDat )
         return 0;
-      v9 = g_R123_work->dataUnits_40[a1];
-      m_size_24 = v9->m_size_24;
-      if ( m_size_24 > v8->DataSize_8C )
+      dataUnits = g_R123_work->dataUnits_40[a1];
+      size2 = dataUnits->m_size_24;
+      if ( size2 > moduleDat->DataSize_8C )
       {
-        cLog::err_nullsubver(0, 0, "readEvent() : event size too large!![%d]>[%d]", m_size_24, v8->DataSize_8C);
+        cLog::err_nullsubver(0, 0, "readEvent() : event size too large!![%d]>[%d]", size2, moduleDat->DataSize_8C);
         return 0;
       }
-      if ( !cDataUnit::waitLoadOk(v9) )
+      if ( !cDataUnit::waitLoadOk(dataUnits) )
       {
         cDataUnit::setCommand(g_R123_work->dataUnits_40[a1], CMND_CLEAR_DATA, 0, 0);
         cLog::err_nullsubver(0, 0, "r100::readEvent() : out of memory");
         return 0;
       }
-      MemorySwap(v8->pData_84, g_R123_work->dataUnits_40[a1]->m_addr_10, g_R123_work->dataUnits_40[a1]->m_size_24);
+      MemorySwap(moduleDat->pData_84, g_R123_work->dataUnits_40[a1]->m_addr_10, g_R123_work->dataUnits_40[a1]->m_size_24);
       if ( a3 )
-        *a3 = v8->pData_84;
+        *a3 = moduleDat->pData_84;
     }
     else
     {
-      cDataUnit::setCommand(v6, CMND_MRAM_LOAD, 0, 1u);
+      cDataUnit::setCommand(dataUnit, CMND_MRAM_LOAD, 0, 1u);
       if ( !cDataUnit::waitUseOk(g_R123_work->dataUnits_40[a1]) )
       {
         cDataUnit::setCommand(g_R123_work->dataUnits_40[a1], CMND_CLEAR_DATA, 0, 0);
@@ -141,19 +142,19 @@ int __usercall r123_readEvent_mb@<eax>(int a1@<esi>, int a2, uint32_t **a3)
       if ( a3 )
         *a3 = (uint32_t *)g_R123_work->dataUnits_40[a1]->m_addr_10;
     }
-    v11 = EventMgr::NameChange(&EvtMgr, (&off_82E0C0)[a1]);
+    nameChangeRet2 = EventMgr::NameChange(&EvtMgr, (&off_82E0C0)[a1]);
     __GXLoadImagePack(
       0x10
-    * (((unsigned __int8)((v11[4] == 0x73) + 0xD) << 0x14) + ((v11[0xA] - 0x30) | (0x10 * ((v11[9] - 0x30) | 0x1000)))),
+    * (((uint8_t)((nameChangeRet2[4] == 0x73) + 0xD) << 0x14) + ((nameChangeRet2[0xA] - 0x30) | (0x10 * ((nameChangeRet2[9] - 0x30) | 0x1000)))),
       0);
     return 1;
   }
   else
   {
     if ( a1 == 9 )
-      cDataUnit::setCommand(v3->dataUnit_64, CMND_ARAM_LOAD, 0, 1u);
+      cDataUnit::setCommand(r123Work->dataUnit_64, CMND_ARAM_LOAD, 0, 1u);
     else
-      cDataUnit::setCommand(v6, CMND_ARAM_LOAD, 0, 0);
+      cDataUnit::setCommand(dataUnit, CMND_ARAM_LOAD, 0, 0);
     return 1;
   }
 }
@@ -163,20 +164,21 @@ int __usercall r123_readEvent_mb@<eax>(int a1@<esi>, int a2, uint32_t **a3)
 // FO: 0x00584630 | RVA: 0x00585230 | VA: 0x00985230 | address: VERIFIED
 // 1.1.0 FO: 0x00585A50 | RVA: 0x00586650 | VA: 0x00986650 | code: same
 // called by: nobody found
+// call: void __usercall r123_freeEvent(int a1@<esi>, int a2)
 //======================================================================
-void __usercall r123_freeEvent(int a1@<esi>, int a2)
+void r123_freeEvent(int a1, int a2)
 {
-  MODULE_DAT *v2; // eax
+  MODULE_DAT *moduleDat;
 
   if ( g_R123_work->dataUnits_40[a1] )
   {
-    GXCommandQueue_EnqueueCmd(0x10 * ((unsigned __int8)byte_7AD078[a1] | 0xD10000));
-    GXCommandQueue_EnqueueCmd(0x10 * ((unsigned __int8)byte_7AD078[a1] | 0xE10000));
+    GXCommandQueue_EnqueueCmd(0x10 * ((uint8_t)byte_7AD078[a1] | 0xD10000));
+    GXCommandQueue_EnqueueCmd(0x10 * ((uint8_t)byte_7AD078[a1] | 0xE10000));
     if ( a2 && (!a1 || a1 == 4 || a1 == 9) )
     {
-      v2 = SearchEmModule(0x12u);
-      if ( v2 )
-        MemorySwap(v2->pData_84, g_R123_work->dataUnits_40[a1]->m_addr_10, g_R123_work->dataUnits_40[a1]->m_size_24);
+      moduleDat = SearchEmModule(0x12u);
+      if ( moduleDat )
+        MemorySwap(moduleDat->pData_84, g_R123_work->dataUnits_40[a1]->m_addr_10, g_R123_work->dataUnits_40[a1]->m_size_24);
       EspEmDataSwapPop(0x12u);
     }
     cDataUnit::setCommand(g_R123_work->dataUnits_40[a1], CMND_CLEAR_DATA, 0, 0);
@@ -189,7 +191,7 @@ void __usercall r123_freeEvent(int a1@<esi>, int a2)
 // 1.1.0 FO: 0x00585B20 | RVA: 0x00586720 | VA: 0x00986720 | code: same
 // called by: R123Init, r123_Sce_zombi_dead
 //======================================================================
-void __cdecl r123_em_set_mb()
+void r123_em_set_mb()
 {
   if ( pG->gameDifficulty_847C > DIFFICULTY_EASY )
     g_R123_work->em_0x3_8 = EmSetFromList2(3u, 1u);
@@ -210,17 +212,17 @@ void __cdecl r123_em_set_mb()
 //======================================================================
 void r123_GakeEvent_mb()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  cDataUnit **v1; // esi
-  char *v2; // eax
-  cDataUnit *v3; // eax
-  MODULE_DAT *v4; // esi
-  cDataUnit *v5; // ecx
-  uint32_t m_size_24; // eax
-  EvdHead *pData_84; // esi
-  char *v8; // eax
-  MODULE_DAT *v9; // eax
-  Vec newPos; // [esp+4h] [ebp-10h] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  cDataUnit **p_dataUnits;
+  char *nameChangeRet;
+  cDataUnit *dataUnit;
+  MODULE_DAT *moduleDat;
+  cDataUnit *dataUnits;
+  uint32_t size2;
+  EvdHead *pData2;
+  char *nameChangeRet2;
+  MODULE_DAT *moduleDat2;
+  Vec newPos;
 
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x20000) != 0 )
   {
@@ -255,40 +257,40 @@ void r123_GakeEvent_mb()
     g_R123_work->objSmdPtr_28[0]->setNoSuspend(g_R123_work->objSmdPtr_28[0], 1);
     g_R123_work->objSmdPtr_28[1]->setNoSuspend(g_R123_work->objSmdPtr_28[1], 1);
     if ( g_R123_work->dataUnits_40[4]
-      || (v1 = &g_R123_work->dataUnits_40[4],
-          v2 = EventMgr::NameChange(&EvtMgr, off_82E0D0),
-          v3 = cDataCtrl::setData(&DC, v2),
-          (*v1 = v3) != 0) )
+      || (p_dataUnits = &g_R123_work->dataUnits_40[4],
+          nameChangeRet = EventMgr::NameChange(&EvtMgr, off_82E0D0),
+          dataUnit = cDataCtrl::setData(&DC, nameChangeRet),
+          (*p_dataUnits = dataUnit) != 0) )
     {
       EspEmDataSwapPush(0x12u);
-      v4 = SearchEmModule(0x12u);
-      if ( v4 )
+      moduleDat = SearchEmModule(0x12u);
+      if ( moduleDat )
       {
-        v5 = g_R123_work->dataUnits_40[4];
-        m_size_24 = v5->m_size_24;
-        if ( m_size_24 <= v4->DataSize_8C )
+        dataUnits = g_R123_work->dataUnits_40[4];
+        size2 = dataUnits->m_size_24;
+        if ( size2 <= moduleDat->DataSize_8C )
         {
-          if ( cDataUnit::waitLoadOk(v5) )
+          if ( cDataUnit::waitLoadOk(dataUnits) )
           {
-            MemorySwap(v4->pData_84, g_R123_work->dataUnits_40[4]->m_addr_10, g_R123_work->dataUnits_40[4]->m_size_24);
-            pData_84 = (EvdHead *)v4->pData_84;
-            v8 = EventMgr::NameChange(&EvtMgr, off_82E0D0);
+            MemorySwap(moduleDat->pData_84, g_R123_work->dataUnits_40[4]->m_addr_10, g_R123_work->dataUnits_40[4]->m_size_24);
+            pData2 = (EvdHead *)moduleDat->pData_84;
+            nameChangeRet2 = EventMgr::NameChange(&EvtMgr, off_82E0D0);
             __GXLoadImagePack(
               0x10
-            * (((unsigned __int8)((v8[4] == 0x73) + 0xD) << 0x14)
-             + ((v8[0xA] - 0x30) | (0x10 * ((v8[9] - 0x30) | 0x1000)))),
+            * (((uint8_t)((nameChangeRet2[4] == 0x73) + 0xD) << 0x14)
+             + ((nameChangeRet2[0xA] - 0x30) | (0x10 * ((nameChangeRet2[9] - 0x30) | 0x1000)))),
               0);
-            EventMgr::SetEvt(&EvtMgr, pData_84, 0);
+            EventMgr::SetEvt(&EvtMgr, pData2, 0);
             while ( EventMgr::IsAliveEvt(&EvtMgr, EvtMgr.NowExeEvtName_1C, 0, AliveEvtTypeNormal) )
               SceSleep(1u);
             if ( g_R123_work->dataUnits_40[4] )
             {
               GXCommandQueue_EnqueueCmd(0xD100300);
               GXCommandQueue_EnqueueCmd(0xE100300);
-              v9 = SearchEmModule(0x12u);
-              if ( v9 )
+              moduleDat2 = SearchEmModule(0x12u);
+              if ( moduleDat2 )
                 MemorySwap(
-                  v9->pData_84,
+                  moduleDat2->pData_84,
                   g_R123_work->dataUnits_40[4]->m_addr_10,
                   g_R123_work->dataUnits_40[4]->m_size_24);
               EspEmDataSwapPop(0x12u);
@@ -303,7 +305,7 @@ void r123_GakeEvent_mb()
         }
         else
         {
-          cLog::err_nullsubver(0, 0, "readEvent() : event size too large!![%d]>[%d]", m_size_24, v4->DataSize_8C);
+          cLog::err_nullsubver(0, 0, "readEvent() : event size too large!![%d]>[%d]", size2, moduleDat->DataSize_8C);
         }
       }
     }
@@ -319,16 +321,16 @@ void r123_GakeEvent_mb()
 // 1.1.0 FO: 0x00586070 | RVA: 0x00586C70 | VA: 0x00986C70 | code: same
 // address taken by: R123Init
 //======================================================================
-void __cdecl r123_StartEvent_mb()
+void r123_StartEvent_mb()
 {
-  cObjScr *ObjPtr; // eax
-  unsigned __int32 v1; // eax
-  MODULE_DAT *v2; // eax
-  cDataUnit *dataUnit_64; // ecx
-  cObjScr *v4; // eax
-  GXColor s_col; // [esp+18h] [ebp-18h] BYREF
-  bool v6; // [esp+1Fh] [ebp-11h]
-  Vec newPos; // [esp+20h] [ebp-10h] BYREF
+  cObjScr *ObjPtr;
+  uint32_t v1;
+  MODULE_DAT *moduleDat;
+  cDataUnit *dataUnit;
+  cObjScr *scrObj;
+  GXColor s_col;
+  bool flag;
+  Vec newPos;
 
   SceEventStart(0);
   pG->Flags_SYSTEM_0_54 |= SYS_SCREEN_STOP;
@@ -339,7 +341,7 @@ void __cdecl r123_StartEvent_mb()
   pG->Flags_STATUS_1_5020[0] |= STA_CAMERA_SET_ROOM;
   pG->Flags_DISP_0_58 |= DPF_CLOTH;
   v1 = pG->Flags_SYSTEM_0_54 & SYS_START_EVT_SKIP;
-  v6 = v1 != 0;
+  flag = v1 != 0;
   if ( v1 || (pG->Flags_SCENARIO_1_52D0[0] & SCF_R120_EVENT_CANCEL) != 0 )
   {
     pG->Flags_SYSTEM_0_54 &= ~SYS_SCREEN_STOP;
@@ -347,7 +349,7 @@ void __cdecl r123_StartEvent_mb()
       goto LABEL_15;
     GXCommandQueue_EnqueueCmd(0xD100400);
     GXCommandQueue_EnqueueCmd(0xE100400);
-    dataUnit_64 = g_R123_work->dataUnit_64;
+    dataUnit = g_R123_work->dataUnit_64;
     goto LABEL_14;
   }
   if ( r123_readEvent_mb(9, 1, (uint32_t **)&s_col) )
@@ -362,19 +364,19 @@ void __cdecl r123_StartEvent_mb()
     {
       GXCommandQueue_EnqueueCmd(0xD100400);
       GXCommandQueue_EnqueueCmd(0xE100400);
-      v2 = SearchEmModule(0x12u);
-      if ( v2 )
-        MemorySwap(v2->pData_84, g_R123_work->dataUnit_64->m_addr_10, g_R123_work->dataUnit_64->m_size_24);
+      moduleDat = SearchEmModule(0x12u);
+      if ( moduleDat )
+        MemorySwap(moduleDat->pData_84, g_R123_work->dataUnit_64->m_addr_10, g_R123_work->dataUnit_64->m_size_24);
       EspEmDataSwapPop(0x12u);
-      dataUnit_64 = g_R123_work->dataUnit_64;
+      dataUnit = g_R123_work->dataUnit_64;
 LABEL_14:
-      cDataUnit::setCommand(dataUnit_64, CMND_CLEAR_DATA, 0, 0);
+      cDataUnit::setCommand(dataUnit, CMND_CLEAR_DATA, 0, 0);
     }
   }
 LABEL_15:
-  v4 = SmdGetObjPtr(0x44);
-  if ( v4 )
-    v4->be_flag_4 &= ~2u;
+  scrObj = SmdGetObjPtr(0x44);
+  if ( scrObj )
+    scrObj->be_flag_4 &= ~2u;
   pG->Flags_STATUS_1_5020[0] &= ~STA_CAMERA_SET_ROOM;
   newPos.x = -99685.0;
   newPos.y = -484.0;
@@ -386,7 +388,7 @@ LABEL_15:
   cModel::setAng(pPL, &newPos);
   SceEventEnd(0);
   pG->Flags_DISP_0_58 &= ~DPF_CLOTH;
-  if ( !v6 && (pG->Flags_SCENARIO_1_52D0[0] & SCF_R120_EVENT_CANCEL) == 0 )
+  if ( !flag && (pG->Flags_SCENARIO_1_52D0[0] & SCF_R120_EVENT_CANCEL) == 0 )
     OpeSetOpenTerm(OpeMdtNo_OC101, 0, 0.0, 0.0, 0.0, 0.0);
   OpeSetMdtNo(OpeMdtNo_OC101);
   SeAtSetOnOff(2u, 1u);
@@ -400,15 +402,16 @@ LABEL_15:
 // FO: 0x00584FA0 | RVA: 0x00585BA0 | VA: 0x00985BA0 | address: VERIFIED
 // 1.1.0 FO: 0x005863C0 | RVA: 0x00586FC0 | VA: 0x00986FC0 | code: same
 // address taken by: R123Init
+// call: __thiscall
 //======================================================================
-void __thiscall r123_DoorCk_mb(cEmDoor *this)
+void r123_DoorCk_mb(cEmDoor *this)
 {
-  int v1; // ebx
-  cEm *em_0x3_8; // ecx
-  cEm *em_0x4_C; // esi
-  cEm *em_0x5_10; // edi
-  int v5; // esi
-  cEm *ppEm; // [esp+0h] [ebp-4h] BYREF
+  int v1;
+  cEm *em_0x3;
+  cEm *em_0x4;
+  cEm *em_0x5;
+  int v5;
+  cEm *ppEm;
 
   ppEm = this;
   if ( getRoomEtcDoor(2u, (cEmDoor **)&ppEm, 1) )
@@ -430,20 +433,20 @@ void __thiscall r123_DoorCk_mb(cEmDoor *this)
       }
       if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x200000) != 0 )
       {
-        em_0x3_8 = g_R123_work->em_0x3_8;
-        em_0x4_C = g_R123_work->em_0x4_C;
-        em_0x5_10 = g_R123_work->em_0x5_10;
+        em_0x3 = g_R123_work->em_0x3_8;
+        em_0x4 = g_R123_work->em_0x4_C;
+        em_0x5 = g_R123_work->em_0x5_10;
         if ( pG->gameDifficulty_847C > DIFFICULTY_EASY
-          && em_0x3_8 != errEm
-          && ((int (__thiscall *)(cEm *))em_0x3_8->__vftable[1].endEvent)(em_0x3_8) )
+          && em_0x3 != errEm
+          && ((int (__thiscall *)(cEm *))em_0x3->__vftable[1].endEvent)(em_0x3) )
         {
           v1 = 1;
         }
-        if ( em_0x4_C != errEm && ((int (__thiscall *)(cEm *))em_0x4_C->__vftable[1].endEvent)(em_0x4_C) )
+        if ( em_0x4 != errEm && ((int (__thiscall *)(cEm *))em_0x4->__vftable[1].endEvent)(em_0x4) )
           v1 = 1;
-        if ( em_0x5_10 != errEm )
+        if ( em_0x5 != errEm )
         {
-          if ( ((int (__thiscall *)(cEm *))em_0x5_10->__vftable[1].endEvent)(em_0x5_10) )
+          if ( ((int (__thiscall *)(cEm *))em_0x5->__vftable[1].endEvent)(em_0x5) )
             v1 = 1;
         }
       }
@@ -469,41 +472,41 @@ void __thiscall r123_DoorCk_mb(cEmDoor *this)
 // 1.1.0 FO: 0x00586620 | RVA: 0x00587220 | VA: 0x00987220 | code: same
 // address taken by: R123Init
 //======================================================================
-void __cdecl r123_WindowBreakCk_mb()
+void r123_WindowBreakCk_mb()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  R123_WORK_mb *v1; // eax
-  cEm *em_0x3_8; // ecx
-  cEmWindow *v3; // [esp+0h] [ebp-8h] BYREF
-  cEmWindow *ppEm; // [esp+4h] [ebp-4h] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  R123_WORK_mb *r123Work;
+  cEm *em_0x3;
+  cEmWindow *emWindow;
+  cEmWindow *ppEm;
 
-  if ( getRoomEtcWindow(0, &ppEm, 1) && getRoomEtcWindow(1u, &v3, 1) )
+  if ( getRoomEtcWindow(0, &ppEm, 1) && getRoomEtcWindow(1u, &emWindow, 1) )
   {
     while ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x200000) == 0 )
     {
       cEmWindow::SetEnableFence(ppEm, 0, TargetAll);
-      cEmWindow::SetEnableFence(v3, 0, TargetAll);
+      cEmWindow::SetEnableFence(emWindow, 0, TargetAll);
       SceSleep(1u);
     }
     cEmWindow::SetEnableFence(ppEm, 1, TargetAll);
-    cEmWindow::SetEnableFence(v3, 1, TargetAll);
+    cEmWindow::SetEnableFence(emWindow, 1, TargetAll);
     while ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x8000000) == 0 )
     {
       if ( (pG->Flags_ROOM_0_174[2] & 0x80000000) == 0 )
       {
         RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
         RoomSavePtr->save_flg_4[0] |= 0x8000000u;
-        v1 = g_R123_work;
+        r123Work = g_R123_work;
         if ( pG->gameDifficulty_847C > DIFFICULTY_EASY )
         {
-          em_0x3_8 = g_R123_work->em_0x3_8;
-          if ( em_0x3_8 != errEm )
-            em_0x3_8->flag_3D0 |= 0x80u;
+          em_0x3 = g_R123_work->em_0x3_8;
+          if ( em_0x3 != errEm )
+            em_0x3->flag_3D0 |= 0x80u;
         }
-        if ( v1->em_0x4_C != errEm )
-          v1->em_0x4_C->flag_3D0 |= 0x80u;
-        if ( v1->em_0x5_10 != errEm )
-          v1->em_0x5_10->flag_3D0 |= 0x80u;
+        if ( r123Work->em_0x4_C != errEm )
+          r123Work->em_0x4_C->flag_3D0 |= 0x80u;
+        if ( r123Work->em_0x5_10 != errEm )
+          r123Work->em_0x5_10->flag_3D0 |= 0x80u;
         return;
       }
       SceSleep(1u);
@@ -517,7 +520,7 @@ void __cdecl r123_WindowBreakCk_mb()
 // 1.1.0 FO: 0x005867D0 | RVA: 0x005873D0 | VA: 0x009873D0 | code: same
 // address taken by: r123_HouseEvent_mb
 //======================================================================
-void __cdecl r123_HouseEvent_exit_mb()
+void r123_HouseEvent_exit_mb()
 {
   pPL->setNoSuspend(pPL, 0);
   cEmMgr::destroy(&EmMgr, g_R123_work->em_0x25_24);
@@ -534,10 +537,10 @@ void __cdecl r123_HouseEvent_exit_mb()
 //======================================================================
 void r123_HouseEvent_mb()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  cEm *v1; // eax
-  R123_WORK_mb *v2; // ecx
-  Vec newPos; // [esp+10h] [ebp-10h] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  cEm *em;
+  R123_WORK_mb *r123Work;
+  Vec newPos;
 
   SceAtSetEnable(0x15u, 0);
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x10000) == 0 )
@@ -546,12 +549,12 @@ void r123_HouseEvent_mb()
     RoomSavePtr->save_flg_4[0] |= 0x10000u;
     SceEventStart(0);
     pG->Flags_STATUS_1_5020[0] |= STA_CAMERA_SET_ROOM;
-    v1 = EmSetFromList2(0x25u, 1u);
-    g_R123_work->em_0x25_24 = v1;
-    v1->setNoSuspend(v1, 1);
-    v2 = g_R123_work;
+    em = EmSetFromList2(0x25u, 1u);
+    g_R123_work->em_0x25_24 = em;
+    em->setNoSuspend(em, 1);
+    r123Work = g_R123_work;
     g_R123_work->em_0x25_24->be_flag_4 |= 0x1000u;
-    v2->objSmdPtr_28[1]->setNoSuspend(v2->objSmdPtr_28[1], 1);
+    r123Work->objSmdPtr_28[1]->setNoSuspend(r123Work->objSmdPtr_28[1], 1);
     newPos.x = -80540.0;
     newPos.y = -8.0;
     newPos.z = -12073.0;
@@ -587,20 +590,20 @@ void r123_HouseEvent_mb()
 // 1.1.0 FO: 0x00586AF0 | RVA: 0x005876F0 | VA: 0x009876F0 | code: same
 // address taken by: R123Init
 //======================================================================
-void __cdecl __noreturn r123_StreanChk_mb()
+void r123_StreanChk_mb()
 {
-  int v0; // esi
-  cEm *em_0x3_8; // edi
-  cEm *em_0x4_C; // ebx
-  BOOL v3; // esi
-  cEm *em_0x27_20; // [esp+Ch] [ebp-20h]
-  cEm *em_0x26_1C; // [esp+10h] [ebp-1Ch]
-  cEm *em_0x13_18; // [esp+14h] [ebp-18h]
-  cEm *em_0x12_14; // [esp+18h] [ebp-14h]
-  cEm *em_0x5_10; // [esp+1Ch] [ebp-10h]
-  int v9; // [esp+20h] [ebp-Ch]
-  int v10; // [esp+24h] [ebp-8h]
-  int v11; // [esp+28h] [ebp-4h]
+  int v0;
+  cEm *em_0x3;
+  cEm *em_0x4;
+  BOOL v3;
+  cEm *em_0x27;
+  cEm *em_0x26;
+  cEm *em_0x13;
+  cEm *em_0x12;
+  cEm *em_0x5;
+  int v9;
+  int v10;
+  int v11;
 
   v9 = 0;
   v11 = 1;
@@ -626,53 +629,53 @@ void __cdecl __noreturn r123_StreanChk_mb()
   {
     if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x200000) == 0 )
       goto LABEL_46;
-    em_0x3_8 = g_R123_work->em_0x3_8;
-    em_0x4_C = g_R123_work->em_0x4_C;
-    em_0x5_10 = g_R123_work->em_0x5_10;
-    em_0x12_14 = g_R123_work->em_0x12_14;
-    em_0x13_18 = g_R123_work->em_0x13_18;
+    em_0x3 = g_R123_work->em_0x3_8;
+    em_0x4 = g_R123_work->em_0x4_C;
+    em_0x5 = g_R123_work->em_0x5_10;
+    em_0x12 = g_R123_work->em_0x12_14;
+    em_0x13 = g_R123_work->em_0x13_18;
     v3 = 0;
-    em_0x26_1C = g_R123_work->em_0x26_1C;
-    em_0x27_20 = g_R123_work->em_0x27_20;
+    em_0x26 = g_R123_work->em_0x26_1C;
+    em_0x27 = g_R123_work->em_0x27_20;
     if ( pG->gameDifficulty_847C > DIFFICULTY_EASY
-      && em_0x3_8 != errEm
-      && ((int (__thiscall *)(cEm *))em_0x3_8->__vftable[1].endEvent)(em_0x3_8) )
+      && em_0x3 != errEm
+      && ((int (__thiscall *)(cEm *))em_0x3->__vftable[1].endEvent)(em_0x3) )
     {
-      v3 = em_0x3_8->l_pl_378 < 900000000.0;
+      v3 = em_0x3->l_pl_378 < 900000000.0;
     }
-    if ( em_0x4_C != errEm
-      && ((int (__thiscall *)(cEm *))em_0x4_C->__vftable[1].endEvent)(em_0x4_C)
-      && em_0x4_C->l_pl_378 < 900000000.0 )
-    {
-      v3 = 1;
-    }
-    if ( em_0x5_10 != errEm
-      && ((int (__thiscall *)(cEm *))em_0x5_10->__vftable[1].endEvent)(em_0x5_10)
-      && em_0x5_10->l_pl_378 < 900000000.0 )
+    if ( em_0x4 != errEm
+      && ((int (__thiscall *)(cEm *))em_0x4->__vftable[1].endEvent)(em_0x4)
+      && em_0x4->l_pl_378 < 900000000.0 )
     {
       v3 = 1;
     }
-    if ( em_0x12_14 != errEm
-      && ((int (__thiscall *)(cEm *))em_0x12_14->__vftable[1].endEvent)(em_0x12_14)
-      && em_0x12_14->l_pl_378 < 900000000.0 )
+    if ( em_0x5 != errEm
+      && ((int (__thiscall *)(cEm *))em_0x5->__vftable[1].endEvent)(em_0x5)
+      && em_0x5->l_pl_378 < 900000000.0 )
     {
       v3 = 1;
     }
-    if ( em_0x13_18 != errEm
-      && ((int (__thiscall *)(cEm *))em_0x13_18->__vftable[1].endEvent)(em_0x13_18)
-      && em_0x13_18->l_pl_378 < 900000000.0 )
+    if ( em_0x12 != errEm
+      && ((int (__thiscall *)(cEm *))em_0x12->__vftable[1].endEvent)(em_0x12)
+      && em_0x12->l_pl_378 < 900000000.0 )
     {
       v3 = 1;
     }
-    if ( em_0x26_1C != errEm
-      && ((int (__thiscall *)(cEm *))em_0x26_1C->__vftable[1].endEvent)(em_0x26_1C)
-      && em_0x26_1C->l_pl_378 < 900000000.0 )
+    if ( em_0x13 != errEm
+      && ((int (__thiscall *)(cEm *))em_0x13->__vftable[1].endEvent)(em_0x13)
+      && em_0x13->l_pl_378 < 900000000.0 )
     {
       v3 = 1;
     }
-    if ( em_0x27_20 != errEm
-      && ((int (__thiscall *)(cEm *))em_0x27_20->__vftable[1].endEvent)(em_0x27_20)
-      && em_0x27_20->l_pl_378 < 900000000.0 )
+    if ( em_0x26 != errEm
+      && ((int (__thiscall *)(cEm *))em_0x26->__vftable[1].endEvent)(em_0x26)
+      && em_0x26->l_pl_378 < 900000000.0 )
+    {
+      v3 = 1;
+    }
+    if ( em_0x27 != errEm
+      && ((int (__thiscall *)(cEm *))em_0x27->__vftable[1].endEvent)(em_0x27)
+      && em_0x27->l_pl_378 < 900000000.0 )
     {
       v3 = 1;
     }
@@ -720,16 +723,16 @@ LABEL_47:
 // 1.1.0 FO: 0x00586F00 | RVA: 0x00587B00 | VA: 0x00987B00 | code: same
 // address taken by: R123Init
 //======================================================================
-void __cdecl r123_Sce_look_mb()
+void r123_Sce_look_mb()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  MODULE_DAT *v1; // eax
-  cEm *em_0x12_4; // esi
-  cPlayer *v3; // edi
-  float *v4; // esi
-  GXColor v5; // [esp+8h] [ebp-20h] BYREF
-  Vec pos; // [esp+Ch] [ebp-1Ch] BYREF
-  Vec ang; // [esp+18h] [ebp-10h] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  MODULE_DAT *moduleDat;
+  cEm *em_0x12;
+  cPlayer *player;
+  float *l_mat;
+  GXColor v5;
+  Vec pos;
+  Vec ang;
 
   pos.x = 0.0;
   pos.y = 0.0;
@@ -756,9 +759,9 @@ void __cdecl r123_Sce_look_mb()
     {
       GXCommandQueue_EnqueueCmd(0xD100030);
       GXCommandQueue_EnqueueCmd(0xE100030);
-      v1 = SearchEmModule(0x12u);
-      if ( v1 )
-        MemorySwap(v1->pData_84, g_R123_work->dataUnits_40[0]->m_addr_10, g_R123_work->dataUnits_40[0]->m_size_24);
+      moduleDat = SearchEmModule(0x12u);
+      if ( moduleDat )
+        MemorySwap(moduleDat->pData_84, g_R123_work->dataUnits_40[0]->m_addr_10, g_R123_work->dataUnits_40[0]->m_size_24);
       EspEmDataSwapPop(0x12u);
       cDataUnit::setCommand(g_R123_work->dataUnits_40[0], CMND_CLEAR_DATA, 0, 0);
     }
@@ -770,18 +773,18 @@ void __cdecl r123_Sce_look_mb()
   }
   pG->Flags_SYSTEM_0_54 |= SYS_SCREEN_STOP;
   SceSleep(2u);
-  em_0x12_4 = g_R123_work->em_0x12_4;
-  if ( em_0x12_4 && em_0x12_4 != errEm )
+  em_0x12 = g_R123_work->em_0x12_4;
+  if ( em_0x12 && em_0x12 != errEm )
   {
-    em_0x12_4->flag_3D0 |= 1u;
+    em_0x12->flag_3D0 |= 1u;
     pos.x = -79116.0;
     pos.y = 860.0;
     pos.z = -38890.0;
-    cModel::setPos(em_0x12_4, &pos);
+    cModel::setPos(em_0x12, &pos);
     ang.x = 0.0;
     ang.y = -1.39;
     ang.z = 0.0;
-    cModel::setAng(em_0x12_4, &ang);
+    cModel::setAng(em_0x12, &ang);
     pos.x = -82910.0;
     pos.y = 860.0;
     pos.z = -38480.0;
@@ -791,12 +794,12 @@ void __cdecl r123_Sce_look_mb()
     ang.z = 0.0;
     cModel::setAng(pPL, &ang);
   }
-  v3 = pPL;
-  v4 = pPL->l_mat_3C[0];
+  player = pPL;
+  l_mat = pPL->l_mat_3C[0];
   RotMatrix(pPL->l_mat_3C, &pPL->ang_A0);
-  TransMatrix((float (*)[4])v4, &v3->pos_94);
-  ScaleMatrix((float (*)[4])v4, &v3->scale_AC);
-  PSMTXCopy((const float (*)[4])v4, v3->mat_C);
+  TransMatrix((float (*)[4])l_mat, &player->pos_94);
+  ScaleMatrix((float (*)[4])l_mat, &player->scale_AC);
+  PSMTXCopy((const float (*)[4])l_mat, player->mat_C);
   SceSleep(1u);
   pG->Flags_SYSTEM_0_54 &= ~SYS_SCREEN_STOP;
   SceEventEnd(0);
@@ -808,47 +811,47 @@ void __cdecl r123_Sce_look_mb()
 // 1.1.0 FO: 0x00587280 | RVA: 0x00587E80 | VA: 0x00987E80 | code: same
 // called by: R123Init, r123_Sce_zombi_dead
 //======================================================================
-void __cdecl r123_Car_pos_move_mb()
+void r123_Car_pos_move_mb()
 {
-  cObj *v0; // ecx
-  R123_WORK_mb *v1; // eax
-  cObjScr *ObjPtr; // eax
-  cObjScr *v3; // eax
-  cObjScr *v4; // eax
-  cObjScr *v5; // eax
-  R123_WORK_mb *v6; // eax
-  Vec newAng; // [esp+0h] [ebp-1Ch] BYREF
-  Vec newPos; // [esp+Ch] [ebp-10h] BYREF
+  cObj *objSmdPtr;
+  R123_WORK_mb *r123Work;
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  cObjScr *scrObj2;
+  cObjScr *scrObj3;
+  R123_WORK_mb *r123Work2;
+  Vec newAng;
+  Vec newPos;
 
-  v0 = g_R123_work->objSmdPtr_28[0];
+  objSmdPtr = g_R123_work->objSmdPtr_28[0];
   newPos.x = -120225.0;
   newPos.y = -14319.0;
   newPos.z = -2131.0;
   newAng.x = -0.15936601;
   newAng.y = 0.89320713;
   newAng.z = 3.4666078;
-  cModel::setPos(v0, &newPos);
+  cModel::setPos(objSmdPtr, &newPos);
   cModel::setAng(g_R123_work->objSmdPtr_28[0], &newAng);
-  v1 = g_R123_work;
+  r123Work = g_R123_work;
   g_R123_work->objSmdPtr_28[0]->childParts_F4[0xB].scale_AC.x = 0.0;
-  v1->objSmdPtr_28[0]->childParts_F4[0xB].scale_AC.y = 0.0;
-  v1->objSmdPtr_28[0]->childParts_F4[0xB].scale_AC.z = 0.0;
-  v1->objSmdPtr_28[0]->childParts_F4[0xC].scale_AC.x = 0.0;
-  v1->objSmdPtr_28[0]->childParts_F4[0xC].scale_AC.y = 0.0;
-  v1->objSmdPtr_28[0]->childParts_F4[0xC].scale_AC.z = 0.0;
-  v1->objSmdPtr_28[0]->childParts_F4[0xD].scale_AC.x = 0.0;
-  v1->objSmdPtr_28[0]->childParts_F4[0xD].scale_AC.y = 0.0;
-  v1->objSmdPtr_28[0]->childParts_F4[0xD].scale_AC.z = 0.0;
-  v1->objSmdPtr_28[0]->childParts_F4[0xE].scale_AC.x = 0.0;
-  v1->objSmdPtr_28[0]->childParts_F4[0xE].scale_AC.y = 0.0;
-  v1->objSmdPtr_28[0]->childParts_F4[0xE].scale_AC.z = 0.0;
-  v1->objSmdPtr_28[0]->childParts_F4[0x10].scale_AC.x = 0.0;
-  v1->objSmdPtr_28[0]->childParts_F4[0x10].scale_AC.y = 0.0;
-  v1->objSmdPtr_28[0]->childParts_F4[0x10].scale_AC.z = 0.0;
-  v1->objSmdPtr_28[0]->childParts_F4[0xF].scale_AC.x = 1.0;
-  v1->objSmdPtr_28[0]->childParts_F4[0xF].scale_AC.y = 1.0;
-  v1->objSmdPtr_28[0]->childParts_F4[0xF].scale_AC.z = 1.0;
-  cModel::partsMatCalc(v1->objSmdPtr_28[0]);
+  r123Work->objSmdPtr_28[0]->childParts_F4[0xB].scale_AC.y = 0.0;
+  r123Work->objSmdPtr_28[0]->childParts_F4[0xB].scale_AC.z = 0.0;
+  r123Work->objSmdPtr_28[0]->childParts_F4[0xC].scale_AC.x = 0.0;
+  r123Work->objSmdPtr_28[0]->childParts_F4[0xC].scale_AC.y = 0.0;
+  r123Work->objSmdPtr_28[0]->childParts_F4[0xC].scale_AC.z = 0.0;
+  r123Work->objSmdPtr_28[0]->childParts_F4[0xD].scale_AC.x = 0.0;
+  r123Work->objSmdPtr_28[0]->childParts_F4[0xD].scale_AC.y = 0.0;
+  r123Work->objSmdPtr_28[0]->childParts_F4[0xD].scale_AC.z = 0.0;
+  r123Work->objSmdPtr_28[0]->childParts_F4[0xE].scale_AC.x = 0.0;
+  r123Work->objSmdPtr_28[0]->childParts_F4[0xE].scale_AC.y = 0.0;
+  r123Work->objSmdPtr_28[0]->childParts_F4[0xE].scale_AC.z = 0.0;
+  r123Work->objSmdPtr_28[0]->childParts_F4[0x10].scale_AC.x = 0.0;
+  r123Work->objSmdPtr_28[0]->childParts_F4[0x10].scale_AC.y = 0.0;
+  r123Work->objSmdPtr_28[0]->childParts_F4[0x10].scale_AC.z = 0.0;
+  r123Work->objSmdPtr_28[0]->childParts_F4[0xF].scale_AC.x = 1.0;
+  r123Work->objSmdPtr_28[0]->childParts_F4[0xF].scale_AC.y = 1.0;
+  r123Work->objSmdPtr_28[0]->childParts_F4[0xF].scale_AC.z = 1.0;
+  cModel::partsMatCalc(r123Work->objSmdPtr_28[0]);
   newPos.x = -120022.0;
   newPos.y = -14319.272;
   newPos.z = 5740.0;
@@ -865,20 +868,20 @@ void __cdecl r123_Car_pos_move_mb()
   ObjPtr = SmdGetObjPtr(0x23);
   if ( ObjPtr )
     ObjPtr->be_flag_4 &= ~2u;
-  v3 = SmdGetObjPtr(0x44);
-  if ( v3 )
-    v3->be_flag_4 &= ~2u;
-  v4 = SmdGetObjPtr(0x37);
-  if ( v4 )
-    v4->be_flag_4 |= 2u;
-  v5 = SmdGetObjPtr(0x38);
-  if ( v5 )
-    v5->be_flag_4 |= 2u;
-  v6 = g_R123_work;
+  scrObj = SmdGetObjPtr(0x44);
+  if ( scrObj )
+    scrObj->be_flag_4 &= ~2u;
+  scrObj2 = SmdGetObjPtr(0x37);
+  if ( scrObj2 )
+    scrObj2->be_flag_4 |= 2u;
+  scrObj3 = SmdGetObjPtr(0x38);
+  if ( scrObj3 )
+    scrObj3->be_flag_4 |= 2u;
+  r123Work2 = g_R123_work;
   if ( g_R123_work->objSmdPtr_28[2] )
     g_R123_work->objSmdPtr_28[2]->be_flag_4 &= ~2u;
-  if ( v6->objSmdPtr_28[3] )
-    v6->objSmdPtr_28[3]->be_flag_4 &= ~2u;
+  if ( r123Work2->objSmdPtr_28[3] )
+    r123Work2->objSmdPtr_28[3]->be_flag_4 &= ~2u;
 }
 
 //======================================================================
@@ -887,11 +890,11 @@ void __cdecl r123_Car_pos_move_mb()
 // 1.1.0 FO: 0x005875B0 | RVA: 0x005881B0 | VA: 0x009881B0 | code: same
 // called by: R123Init, r123_Sce_zombi_dead
 //======================================================================
-void __cdecl r123_trap_set_mb()
+void r123_trap_set_mb()
 {
-  cEm *v0; // eax
-  cEm *v1; // eax
-  cEm *v2; // eax
+  cEm *em;
+  cEm *em2;
+  cEm *em3;
 
   EmSetFromList2(9u, 1u);
   EmSetFromList2(0xAu, 1u);
@@ -902,26 +905,26 @@ void __cdecl r123_trap_set_mb()
   EmSetFromList2(0x1Du, 1u);
   if ( !pG->game_cnt_4F9E )
   {
-    v0 = EmSetFromList2(6u, 1u);
-    if ( v0 != errEm )
-      ((void (__thiscall *)(cEm *, char *, _DWORD, _DWORD, _DWORD))v0->__vftable[2].matUpdate)(
-        v0,
+    em = EmSetFromList2(6u, 1u);
+    if ( em != errEm )
+      ((void (__thiscall *)(cEm *, char *, uint32_t, uint32_t, uint32_t))em->__vftable[2].matUpdate)(
+        em,
         (char *)pG->pRoom_40 + pG->pRoom_40[0x2E],
         0,
         0,
         0);
-    v1 = EmSetFromList2(7u, 1u);
-    if ( v1 != errEm )
-      ((void (__thiscall *)(cEm *, char *, _DWORD, _DWORD, _DWORD))v1->__vftable[2].matUpdate)(
-        v1,
+    em2 = EmSetFromList2(7u, 1u);
+    if ( em2 != errEm )
+      ((void (__thiscall *)(cEm *, char *, uint32_t, uint32_t, uint32_t))em2->__vftable[2].matUpdate)(
+        em2,
         (char *)pG->pRoom_40 + pG->pRoom_40[0x2F],
         0,
         0,
         0);
-    v2 = EmSetFromList2(8u, 1u);
-    if ( v2 != errEm )
-      ((void (__thiscall *)(cEm *, char *, _DWORD, _DWORD, _DWORD))v2->__vftable[2].matUpdate)(
-        v2,
+    em3 = EmSetFromList2(8u, 1u);
+    if ( em3 != errEm )
+      ((void (__thiscall *)(cEm *, char *, uint32_t, uint32_t, uint32_t))em3->__vftable[2].matUpdate)(
+        em3,
         (char *)pG->pRoom_40 + pG->pRoom_40[0x30],
         0,
         0,
@@ -958,7 +961,7 @@ void r123_MesTruck_mb()
 // 1.1.0 FO: 0x00587780 | RVA: 0x00588380 | VA: 0x00988380 | code: same
 // address taken by: r123_Sce_zombi_dead
 //======================================================================
-void __cdecl r123_MesGanado_mb()
+void r123_MesGanado_mb()
 {
   CameraControl::StartLookDownEm(&CamCtrl, g_R123_work->em_0x12_4);
   SceEventStart(1);
@@ -978,13 +981,14 @@ void __cdecl r123_MesGanado_mb()
 // FO: 0x005863F0 | RVA: 0x00586FF0 | VA: 0x00986FF0 | address: VERIFIED
 // 1.1.0 FO: 0x00587810 | RVA: 0x00588410 | VA: 0x00988410 | code: same
 // address taken by: R123Init
+// call: void __usercall r123_MesCar00_mb(EvdHead *a1@<ecx>, EvdHead *a2@<esi>)
 //======================================================================
-void __usercall r123_MesCar00_mb(EvdHead *a1@<ecx>, EvdHead *a2@<esi>)
+void r123_MesCar00_mb(EvdHead *evdHead, EvdHead *evdHead2)
 {
-  uint32_t SndHandleId_84; // eax
-  EvdHead *addr; // [esp+0h] [ebp-4h] BYREF
+  uint32_t SndHandleId;
+  EvdHead *addr;
 
-  addr = a1;
+  addr = evdHead;
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x200000) == 0 )
   {
     ((void (__thiscall *)(cObj *, int, EvdHead *))g_R123_work->objSmdPtr_28[0]->setNoSuspend)(
@@ -994,10 +998,10 @@ void __usercall r123_MesCar00_mb(EvdHead *a1@<ecx>, EvdHead *a2@<esi>)
     g_R123_work->objSmdPtr_28[2]->setNoSuspend(g_R123_work->objSmdPtr_28[2], 1);
     g_R123_work->objSmdPtr_28[3]->setNoSuspend(g_R123_work->objSmdPtr_28[3], 0);
     pG->Flags_STATUS_1_5020[0] |= STA_CAMERA_SET_ROOM;
-    SndHandleId_84 = g_R123_work->SndHandleId_84;
-    if ( SndHandleId_84 )
-      SndStop(SndHandleId_84, 0);
-    addr = a2;
+    SndHandleId = g_R123_work->SndHandleId_84;
+    if ( SndHandleId )
+      SndStop(SndHandleId, 0);
+    addr = evdHead2;
     if ( r123_readEvent_mb(5, 1, (uint32_t **)&addr) )
     {
       EventMgr::SetEvt(&EvtMgr, addr, 0);
@@ -1024,23 +1028,24 @@ void __usercall r123_MesCar00_mb(EvdHead *a1@<ecx>, EvdHead *a2@<esi>)
 // FO: 0x005865D0 | RVA: 0x005871D0 | VA: 0x009871D0 | address: VERIFIED
 // 1.1.0 FO: 0x005879F0 | RVA: 0x005885F0 | VA: 0x009885F0 | code: same
 // address taken by: R123Init
+// call: void __usercall r123_MesCar01_mb(EvdHead *a1@<ecx>, EvdHead *a2@<esi>)
 //======================================================================
-void __usercall r123_MesCar01_mb(EvdHead *a1@<ecx>, EvdHead *a2@<esi>)
+void r123_MesCar01_mb(EvdHead *evdHead, EvdHead *evdHead2)
 {
-  uint32_t SndHandleId_84; // eax
-  EvdHead *addr; // [esp+0h] [ebp-4h] BYREF
+  uint32_t SndHandleId;
+  EvdHead *addr;
 
-  addr = a1;
+  addr = evdHead;
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x200000) == 0 )
   {
     g_R123_work->objSmdPtr_28[0]->setNoSuspend(g_R123_work->objSmdPtr_28[0], 1);
     g_R123_work->objSmdPtr_28[3]->setNoSuspend(g_R123_work->objSmdPtr_28[3], 1);
     g_R123_work->objSmdPtr_28[2]->setNoSuspend(g_R123_work->objSmdPtr_28[2], 0);
     pG->Flags_STATUS_1_5020[0] |= STA_CAMERA_SET_ROOM;
-    SndHandleId_84 = g_R123_work->SndHandleId_84;
-    if ( SndHandleId_84 )
-      SndStop(SndHandleId_84, 0);
-    addr = a2;
+    SndHandleId = g_R123_work->SndHandleId_84;
+    if ( SndHandleId )
+      SndStop(SndHandleId, 0);
+    addr = evdHead2;
     if ( r123_readEvent_mb(7, 1, (uint32_t **)&addr) )
     {
       EventMgr::SetEvt(&EvtMgr, addr, 0);
@@ -1103,12 +1108,13 @@ void r123_MesBrige_mb()
 // FO: 0x005868E0 | RVA: 0x005874E0 | VA: 0x009874E0 | address: VERIFIED
 // 1.1.0 FO: 0x00587D00 | RVA: 0x00588900 | VA: 0x00988900 | code: same
 // address taken by: R123Init
+// call: void __usercall r123_EventBrige_mb(int a1@<esi>)
 //======================================================================
-void __usercall r123_EventBrige_mb(int a1@<esi>)
+void r123_EventBrige_mb(int a1)
 {
-  R123_WORK_mb *v1; // eax
-  EvdHead *addr; // [esp+0h] [ebp-14h] BYREF
-  Vec newPos; // [esp+4h] [ebp-10h] BYREF
+  R123_WORK_mb *r123Work;
+  EvdHead *addr;
+  Vec newPos;
 
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x200000) == 0 )
   {
@@ -1117,9 +1123,9 @@ void __usercall r123_EventBrige_mb(int a1@<esi>)
     newPos.z = -4420.0;
     cModel::setPos(pPL, &newPos);
     g_R123_work->objSmdPtr_28[0]->setNoSuspend(g_R123_work->objSmdPtr_28[0], 1);
-    v1 = g_R123_work;
+    r123Work = g_R123_work;
     g_R123_work->objSmdPtr_28[0]->ot_type_12F = 1;
-    v1->objSmdPtr_28[2]->setNoSuspend(v1->objSmdPtr_28[2], 0);
+    r123Work->objSmdPtr_28[2]->setNoSuspend(r123Work->objSmdPtr_28[2], 0);
     g_R123_work->objSmdPtr_28[3]->setNoSuspend(g_R123_work->objSmdPtr_28[3], 0);
     pG->Flags_STATUS_1_5020[0] |= STA_CAMERA_SET_ROOM;
     if ( r123_readEvent_mb(8, 1, (uint32_t **)&addr) )
@@ -1150,52 +1156,50 @@ void __usercall r123_EventBrige_mb(int a1@<esi>)
 //======================================================================
 void r123_setTexRender()
 {
-  R123_WORK_mb *v0; // eax
-  TexRenderMng *texRenderMgr_0; // eax
-  cObjScr *ObjPtr; // eax
-  cObjScr *v3; // esi
-  cObjScr *v4; // eax
-  cObjScr *v5; // esi
+  R123_WORK_mb *r123Work;
+  TexRenderMng *texRenderMgr;
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  cObjScr *scrObj2;
+  cObjScr *scrObj3;
 
   if ( GetTexRenderMgr(&g_R123_work->texRenderMgr_0) )
   {
-    v0 = g_R123_work;
-    *(_WORD *)&stru_E7D634.num_0 = 1;
+    r123Work = g_R123_work;
+    *(uint16_t *)&stru_E7D634.num_0 = 1;
     byte_E7D638 = 0xF7;
     byte_E7D639 = g_R123_work->texRenderMgr_0->m_Tex_no_28;
     g_R123_work->texRenderMgr_0->m_Rep_type_34 = 1;
-    EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 0, (ESP_CORE_FLG)(v0->texRenderMgr_0->m_Core_flg_2A | 1), 0, 0, 0);
-    texRenderMgr_0 = g_R123_work->texRenderMgr_0;
-    texRenderMgr_0->m_H_size_30 = 0xD0;
-    texRenderMgr_0->m_W_size_2C = 0xD0;
+    EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 0, (ESP_CORE_FLG)(r123Work->texRenderMgr_0->m_Core_flg_2A | 1), 0, 0, 0);
+    texRenderMgr = g_R123_work->texRenderMgr_0;
+    texRenderMgr->m_H_size_30 = 0xD0;
+    texRenderMgr->m_W_size_2C = 0xD0;
   }
   else
   {
     cLog::err_nullsubver(0, 0, "R100Init() : Manager alloc failed!!");
   }
   ObjPtr = SmdGetObjPtr(0);
-  v3 = ObjPtr;
+  scrObj = ObjPtr;
   if ( ObjPtr )
   {
     cModelInfo::setTexBlendTbl(ObjPtr->pModelInfo_15C, &stru_E7D634);
-    cModelInfo::setBlendRatio(v3->pModelInfo_15C, 0xFFu);
-    v3->pModelInfo_15C->color_8C.a = 0xF0;
-    *(_WORD *)&v3->Shader_type_136 = 0x1E02;
-    v3->Refract_ratio_138 = 0x80;
+    cModelInfo::setBlendRatio(scrObj->pModelInfo_15C, 0xFFu);
+    scrObj->pModelInfo_15C->color_8C.a = 0xF0;
+    *(uint16_t *)&scrObj->Shader_type_136 = 0x1E02;
+    scrObj->Refract_ratio_138 = 0x80;
   }
-  v4 = SmdGetObjPtr(1);
-  v5 = v4;
-  if ( v4 )
+  scrObj2 = SmdGetObjPtr(1);
+  scrObj3 = scrObj2;
+  if ( scrObj2 )
   {
-    cModelInfo::setTexBlendTbl(v4->pModelInfo_15C, &stru_E7D634);
-    cModelInfo::setBlendRatio(v5->pModelInfo_15C, 0xFFu);
-    v5->pModelInfo_15C->color_8C.a = 0xF0;
-    *(_WORD *)&v5->Shader_type_136 = 0x1E02;
-    v5->Refract_ratio_138 = 0x80;
+    cModelInfo::setTexBlendTbl(scrObj2->pModelInfo_15C, &stru_E7D634);
+    cModelInfo::setBlendRatio(scrObj3->pModelInfo_15C, 0xFFu);
+    scrObj3->pModelInfo_15C->color_8C.a = 0xF0;
+    *(uint16_t *)&scrObj3->Shader_type_136 = 0x1E02;
+    scrObj3->Refract_ratio_138 = 0x80;
   }
 }
-// E7D638: using guessed type char byte_E7D638;
-// E7D639: using guessed type char byte_E7D639;
 
 //======================================================================
 // noxref_588C90
@@ -1215,12 +1219,12 @@ void noxref_588C90()
 // 1.1.0 FO: 0x005880B0 | RVA: 0x00588CB0 | VA: 0x00988CB0 | code: same
 // address taken by: R123Init
 //======================================================================
-void __cdecl Evt_R100S03_Func_R123(Event *pEvent)
+void Evt_R100S03_Func_R123(Event *pEvent)
 {
-  Event *v1; // esi
-  float NowFrame_98; // [esp+4h] [ebp-4h] BYREF
+  Event *event;
+  float NowFrame;
 
-  v1 = pEvent;
+  event = pEvent;
   if ( pEvent->FuncType_F0 == 1 )
   {
     if ( !pEvent->NowCut_A0 )
@@ -1232,7 +1236,7 @@ void __cdecl Evt_R100S03_Func_R123(Event *pEvent)
         dword_E7D628 = 1;
       }
     }
-    switch ( v1->NowCut_A0 )
+    switch ( event->NowCut_A0 )
     {
       case 0:
       case 1:
@@ -1247,10 +1251,10 @@ void __cdecl Evt_R100S03_Func_R123(Event *pEvent)
       case 0x12:
       case 0x13:
       case 0x14:
-        NowFrame_98 = v1->NowFrame_98;
-        if ( FixedFrame::operator==(&NowFrame_98, 0) )
+        NowFrame = event->NowFrame_98;
+        if ( FixedFrame::operator==(&NowFrame, 0) )
         {
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "wep0200", 0, 0) )
+          if ( Event::GetMod(event, (uint32_t *)&pEvent, "wep0200", 0, 0) )
           {
             Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
             pEvent->be_flag_4 |= 2u;
@@ -1258,8 +1262,8 @@ void __cdecl Evt_R100S03_Func_R123(Event *pEvent)
         }
         break;
       default:
-        NowFrame_98 = v1->NowFrame_98;
-        if ( FixedFrame::operator==(&NowFrame_98, 0) && Event::GetMod(v1, (uint32_t *)&pEvent, "wep0200", 0, 0) )
+        NowFrame = event->NowFrame_98;
+        if ( FixedFrame::operator==(&NowFrame, 0) && Event::GetMod(event, (uint32_t *)&pEvent, "wep0200", 0, 0) )
         {
           Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
           pEvent->be_flag_4 &= ~2u;
@@ -1268,7 +1272,6 @@ void __cdecl Evt_R100S03_Func_R123(Event *pEvent)
     }
   }
 }
-// E7D628: using guessed type int dword_E7D628;
 
 //======================================================================
 // r123_mes_gaikotu_bgm_mb
@@ -1276,20 +1279,20 @@ void __cdecl Evt_R100S03_Func_R123(Event *pEvent)
 // 1.1.0 FO: 0x00588220 | RVA: 0x00588E20 | VA: 0x00988E20 | code: same
 // address taken by: r123_mes_gaikotu_mb
 //======================================================================
-void __cdecl r123_mes_gaikotu_bgm_mb()
+void r123_mes_gaikotu_bgm_mb()
 {
-  uint32_t v0; // esi
+  uint32_t sndStrReqRet;
 
   SndRoomStrVolSet(1, 0xC8);
-  v0 = SndStrReq(0, 0x12, 3u, 0, 0, 0.0);
+  sndStrReqRet = SndStrReq(0, 0x12, 3u, 0, 0, 0.0);
   SceSleep(1u);
-  while ( SndStrStatusCk_0(v0, 0x16u) )
+  while ( SndStrStatusCk_0(sndStrReqRet, 0x16u) )
   {
     if ( (pG->Flags_ROOM_0_174[0] & 0x20000000) != 0 )
       break;
     SceSleep(1u);
   }
-  SndStrReq_0(v0, 8, 0, 0);
+  SndStrReq_0(sndStrReqRet, 8, 0, 0);
   SndRoomStrVolSet(0x2D, 0xC8);
 }
 
@@ -1298,8 +1301,9 @@ void __cdecl r123_mes_gaikotu_bgm_mb()
 // FO: 0x00586EB0 | RVA: 0x00587AB0 | VA: 0x00987AB0 | address: VERIFIED
 // 1.1.0 FO: 0x005882D0 | RVA: 0x00588ED0 | VA: 0x00988ED0 | code: same
 // address taken by: R123Init
+// call: __stdcall
 //======================================================================
-void __stdcall r123_mes_gaikotu_mb()
+void r123_mes_gaikotu_mb()
 {
   pG->Flags_ROOM_0_174[0] &= ~0x20000000u;
   SceExec(0x14u, r123_mes_gaikotu_bgm_mb, 0, 2u, SCE_PRIO_2, 0);
@@ -1335,23 +1339,23 @@ bool r123_mes_gaikotu_bgm_up_mb()
 // 1.1.0 FO: 0x00588360 | RVA: 0x00588F60 | VA: 0x00988F60 | code: changed
 // address taken by: prologSt1
 //======================================================================
-void __cdecl R123Main()
+void R123Main()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  R123_WORK_mb *v1; // eax
-  cDataUnit **dataUnits_40; // esi
-  char *v3; // eax
-  cDataUnit **v4; // esi
-  char *v5; // eax
-  ROOM_SAVE_DATA *v6; // eax
-  ROOM_SAVE_DATA *v7; // eax
-  R123_WORK_mb *v8; // esi
-  float objPtr30MaxFrame_80; // eax
-  float v10; // eax
-  GLOBAL_WK *v11; // edi
-  DWORD v12; // eax
-  uint32_t *pRoom_40; // edx
-  float v14; // [esp+0h] [ebp-1Ch]
+  ROOM_SAVE_DATA *RoomSavePtr;
+  R123_WORK_mb *r123Work;
+  cDataUnit **dataUnits;
+  char *nameChangeRet;
+  cDataUnit **p_dataUnits;
+  char *nameChangeRet2;
+  ROOM_SAVE_DATA *roomSave;
+  ROOM_SAVE_DATA *roomSave2;
+  R123_WORK_mb *r123Work2;
+  float objPtr30MaxFrame;
+  float v10;
+  GLOBAL_WK *game;
+  DWORD flagsRoomCheckBitRet;
+  uint32_t *pRoom;
+  float start_seq_frame;
 
   if ( !g_R123_work->texRenderMgr_0->m_Be_flg_0 )
     r123_setTexRender();
@@ -1360,72 +1364,72 @@ void __cdecl R123Main()
   {
     RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
     RoomSavePtr->save_flg_4[0] |= 0x80000000;
-    v1 = g_R123_work;
-    dataUnits_40 = g_R123_work->dataUnits_40;
+    r123Work = g_R123_work;
+    dataUnits = g_R123_work->dataUnits_40;
     if ( !g_R123_work->dataUnits_40[0] )
     {
-      dataUnits_40 = g_R123_work->dataUnits_40;
-      v3 = EventMgr::NameChange(&EvtMgr, off_82E0C0);
-      *dataUnits_40 = cDataCtrl::setData(&DC, v3);
-      v1 = g_R123_work;
+      dataUnits = g_R123_work->dataUnits_40;
+      nameChangeRet = EventMgr::NameChange(&EvtMgr, off_82E0C0);
+      *dataUnits = cDataCtrl::setData(&DC, nameChangeRet);
+      r123Work = g_R123_work;
     }
-    if ( *dataUnits_40 )
+    if ( *dataUnits )
     {
-      cDataUnit::setCommand(*dataUnits_40, CMND_ARAM_LOAD, 0, 0);
-      v1 = g_R123_work;
+      cDataUnit::setCommand(*dataUnits, CMND_ARAM_LOAD, 0, 0);
+      r123Work = g_R123_work;
     }
-    v4 = &v1->dataUnits_40[3];
-    if ( !v1->dataUnits_40[3] )
+    p_dataUnits = &r123Work->dataUnits_40[3];
+    if ( !r123Work->dataUnits_40[3] )
     {
-      v4 = &v1->dataUnits_40[3];
-      v5 = EventMgr::NameChange(&EvtMgr, off_82E0CC);
-      *v4 = cDataCtrl::setData(&DC, v5);
+      p_dataUnits = &r123Work->dataUnits_40[3];
+      nameChangeRet2 = EventMgr::NameChange(&EvtMgr, off_82E0CC);
+      *p_dataUnits = cDataCtrl::setData(&DC, nameChangeRet2);
     }
-    if ( *v4 )
-      cDataUnit::setCommand(*v4, CMND_ARAM_LOAD, 0, 0);
+    if ( *p_dataUnits )
+      cDataUnit::setCommand(*p_dataUnits, CMND_ARAM_LOAD, 0, 0);
   }
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x40000000) == 0
     && (SceAtHitCheck(7u) || SceAtHitCheck(8u)) )
   {
-    v6 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-    v6->save_flg_4[0] |= 0x40000000u;
+    roomSave = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
+    roomSave->save_flg_4[0] |= 0x40000000u;
   }
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x80000) == 0
     && (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x10000000) != 0
     && !SceAtHitCheck(0xDu)
     && (pG->Flags_STATUS_0_501C[0] & STA_EVENT) == 0 )
   {
-    v7 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-    v7->save_flg_4[0] |= 0x80000u;
+    roomSave2 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
+    roomSave2->save_flg_4[0] |= 0x80000u;
     SndStrReq(1, 4, 4u, 0x78, 0, 0.0);
     SndStrReq(1, 5, 4u, 0x78, 0, 0.0);
     SndStrReq(1, 6, 4u, 0x78, 0, 0.0);
   }
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x200000) == 0 )
   {
-    v8 = g_R123_work;
-    objPtr30MaxFrame_80 = g_R123_work->objPtr30MaxFrame_80;
-    if ( objPtr30MaxFrame_80 == 0.0 )
+    r123Work2 = g_R123_work;
+    objPtr30MaxFrame = g_R123_work->objPtr30MaxFrame_80;
+    if ( objPtr30MaxFrame == 0.0 )
     {
-      v11 = pG;
+      game = pG;
       if ( (pG->Flags_STATUS_2_5024[0] & STA_PL_DONT_FIRE) != 0
         && (Key.btn_trg_20.lo & 0x80) != 0
         && g_R123_work->objSmdPtr_28[2]
         && g_R123_work->objSmdPtr_28[3] )
       {
-        v12 = Flags_ROOM_CheckBit(0x41u);
-        pRoom_40 = v11->pRoom_40;
-        v14 = 0.0;
-        if ( v12 )
+        flagsRoomCheckBitRet = Flags_ROOM_CheckBit(0x41u);
+        pRoom = game->pRoom_40;
+        start_seq_frame = 0.0;
+        if ( flagsRoomCheckBitRet )
         {
           MotionSetCore(
-            v8->objSmdPtr_28[2],
-            &v8->objSmdPtr_28[2]->Motion_1D8,
-            (uint16_t *)((char *)pRoom_40 + pRoom_40[0x35]),
+            r123Work2->objSmdPtr_28[2],
+            &r123Work2->objSmdPtr_28[2]->Motion_1D8,
+            (uint16_t *)((char *)pRoom + pRoom[0x35]),
             0,
             0xAu,
             (MOTION_FLAGS_mb)5u,
-            v14,
+            start_seq_frame,
             0);
           g_R123_work->SndHandleId_84 = SndCall(6u, 6u, &g_R123_work->objSmdPtr_28[2]->pos_94, 0, 0, 0);
           MessageControl::MesSet(
@@ -1441,13 +1445,13 @@ void __cdecl R123Main()
         else
         {
           MotionSetCore(
-            v8->objSmdPtr_28[3],
-            &v8->objSmdPtr_28[3]->Motion_1D8,
-            (uint16_t *)((char *)pRoom_40 + pRoom_40[0x36]),
+            r123Work2->objSmdPtr_28[3],
+            &r123Work2->objSmdPtr_28[3]->Motion_1D8,
+            (uint16_t *)((char *)pRoom + pRoom[0x36]),
             0,
             0xAu,
             (MOTION_FLAGS_mb)5u,
-            v14,
+            start_seq_frame,
             0);
           g_R123_work->SndHandleId_84 = SndCall(6u, 5u, &g_R123_work->objSmdPtr_28[2]->pos_94, 0, 0, 0);
           MessageControl::MesSet(
@@ -1460,18 +1464,18 @@ void __cdecl R123Main()
             0,
             5);
         }
-        LODWORD(g_R123_work->objPtr30MaxFrame_80) = (__int64)MotionGetMaxFrame(&g_R123_work->objSmdPtr_28[2]->Motion_1D8);
+        LODWORD(g_R123_work->objPtr30MaxFrame_80) = (int64_t)MotionGetMaxFrame(&g_R123_work->objSmdPtr_28[2]->Motion_1D8);
       }
     }
     else
     {
-      LODWORD(v10) = LODWORD(objPtr30MaxFrame_80) - 1;
+      LODWORD(v10) = LODWORD(objPtr30MaxFrame) - 1;
       g_R123_work->objPtr30MaxFrame_80 = v10;
       if ( v10 == 0.0 )
       {
         MotionSetCore(
-          v8->objSmdPtr_28[2],
-          &v8->objSmdPtr_28[2]->Motion_1D8,
+          r123Work2->objSmdPtr_28[2],
+          &r123Work2->objSmdPtr_28[2]->Motion_1D8,
           (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x2B]),
           0,
           0xAu,
@@ -1498,25 +1502,25 @@ void __cdecl R123Main()
 // 1.1.0 FO: 0x005888C0 | RVA: 0x005894C0 | VA: 0x009894C0 | code: same
 // address taken by: R123Init
 //======================================================================
-void __cdecl r123_Sce_zombi_dead(cEm *pParent)
+void r123_Sce_zombi_dead(cEm *pParent)
 {
-  cEm *em_0x3_8; // ecx
-  R123_WORK_mb *v2; // ecx
-  cDataUnit **v3; // esi
-  char *v4; // eax
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  EvdHead *addr; // [esp+48h] [ebp-3Ch] BYREF
-  Event *ppEvt; // [esp+4Ch] [ebp-38h] BYREF
-  Vec pos; // [esp+50h] [ebp-34h] BYREF
-  float v9; // [esp+5Ch] [ebp-28h]
-  float v10; // [esp+60h] [ebp-24h]
-  float v11; // [esp+64h] [ebp-20h]
-  float v12; // [esp+68h] [ebp-1Ch]
-  float v13; // [esp+6Ch] [ebp-18h]
-  float v14; // [esp+70h] [ebp-14h]
-  float v15; // [esp+74h] [ebp-10h]
-  float v16; // [esp+78h] [ebp-Ch]
-  float v17; // [esp+7Ch] [ebp-8h]
+  cEm *em_0x3;
+  R123_WORK_mb *r123Work;
+  cDataUnit **p_dataUnits;
+  char *nameChangeRet;
+  ROOM_SAVE_DATA *RoomSavePtr;
+  EvdHead *addr;
+  Event *ppEvt;
+  Vec pos;
+  float v9;
+  float v10;
+  float v11;
+  float v12;
+  float v13;
+  float v14;
+  float v15;
+  float v16;
+  float v17;
 
   if ( !pParent || pParent == errEm )
   {
@@ -1549,15 +1553,15 @@ void __cdecl r123_Sce_zombi_dead(cEm *pParent)
     pG->Flags_SYSTEM_0_54 |= SYS_SCREEN_STOP;
     if ( pG->gameDifficulty_847C > DIFFICULTY_EASY )
     {
-      em_0x3_8 = g_R123_work->em_0x3_8;
-      if ( em_0x3_8 != errEm )
-        em_0x3_8->setNoSuspend(em_0x3_8, 0);
+      em_0x3 = g_R123_work->em_0x3_8;
+      if ( em_0x3 != errEm )
+        em_0x3->setNoSuspend(em_0x3, 0);
     }
     g_R123_work->em_0x4_C->setNoSuspend(g_R123_work->em_0x4_C, 0);
     g_R123_work->em_0x5_10->setNoSuspend(g_R123_work->em_0x5_10, 0);
-    v2 = g_R123_work;
+    r123Work = g_R123_work;
     g_R123_work->em_0x4_C->flag_3D0 |= 1u;
-    v2->em_0x5_10->flag_3D0 |= 1u;
+    r123Work->em_0x5_10->flag_3D0 |= 1u;
     pG->Em_list_5410[4].set_3 = 0;
     pG->Em_list_5410[5].set_3 = 0;
     r123_Car_pos_move_mb();
@@ -1593,15 +1597,15 @@ void __cdecl r123_Sce_zombi_dead(cEm *pParent)
       cLog::err_nullsubver(0, 0, "move : SceAt no create");
     SceAtSetEnable(1u, 1);
     SceAtDataSet_exec(1u, SCE_LEVEL_ANY, 0, r123_GakeEvent_mb, 0, 1u);
-    v3 = &g_R123_work->dataUnits_40[4];
+    p_dataUnits = &g_R123_work->dataUnits_40[4];
     if ( !g_R123_work->dataUnits_40[4] )
     {
-      v3 = &g_R123_work->dataUnits_40[4];
-      v4 = EventMgr::NameChange(&EvtMgr, off_82E0D0);
-      *v3 = cDataCtrl::setData(&DC, v4);
+      p_dataUnits = &g_R123_work->dataUnits_40[4];
+      nameChangeRet = EventMgr::NameChange(&EvtMgr, off_82E0D0);
+      *p_dataUnits = cDataCtrl::setData(&DC, nameChangeRet);
     }
-    if ( *v3 )
-      cDataUnit::setCommand(*v3, CMND_ARAM_LOAD, 0, 0);
+    if ( *p_dataUnits )
+      cDataUnit::setCommand(*p_dataUnits, CMND_ARAM_LOAD, 0, 0);
     SetSstDispFlag(0x11u, 1);
     SceAtSetEnable(0xCu, 0);
     SceAtSetEnable(0x19u, 0);
@@ -1625,34 +1629,34 @@ void __cdecl r123_Sce_zombi_dead(cEm *pParent)
 // 1.1.0 FO: 0x00588D70 | RVA: 0x00589970 | VA: 0x00989970 | code: same
 // address taken by: prologSt1
 //======================================================================
-void __cdecl R123Init()
+void R123Init()
 {
-  MODULE_DAT *v0; // esi
-  cObj *v1; // eax
-  cObj *v2; // eax
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  cDataUnit **dataUnits_40; // esi
-  char *v5; // eax
-  cObjScr *ObjPtr; // eax
-  cObjScr *v7; // eax
-  cObjScr *v8; // eax
-  cObjScr *v9; // eax
-  cEm *v10; // eax
-  cObj *v11; // esi
-  R123_WORK_mb *v12; // eax
-  cObj *v13; // eax
-  cDataUnit **v14; // esi
-  char *v15; // eax
-  cObj *v16; // esi
-  cModelInfo *v17; // eax
-  cObj *v18; // esi
-  cModelInfo *v19; // eax
-  cEm *em_0x12_4; // eax
-  ROOM_SAVE_DATA *v21; // eax
-  cEm v22; // [esp+18h] [ebp-444h] BYREF
-  EM_LIST pData; // [esp+420h] [ebp-3Ch] BYREF
-  Vec pos; // [esp+440h] [ebp-1Ch] BYREF
-  Vec ang; // [esp+44Ch] [ebp-10h] BYREF
+  MODULE_DAT *moduleDat;
+  cObj *obj2;
+  cObj *obj3;
+  ROOM_SAVE_DATA *RoomSavePtr;
+  cDataUnit **dataUnits;
+  char *nameChangeRet;
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  cObjScr *scrObj2;
+  cObjScr *scrObj3;
+  cEm *em2;
+  cObj *obj4;
+  R123_WORK_mb *r123Work;
+  cObj *obj5;
+  cDataUnit **p_dataUnits;
+  char *nameChangeRet2;
+  cObj *obj6;
+  cModelInfo *modelInfo;
+  cObj *obj7;
+  cModelInfo *modelInfo2;
+  cEm *em_0x12;
+  ROOM_SAVE_DATA *roomSave;
+  cEm v22;
+  EM_LIST pData;
+  Vec pos;
+  Vec ang;
 
   pG->Flags_SCENARIO_1_52D0[0] |= SCF_R120_EVENT_CANCEL;
   pG->Flags_SYSTEM_0_54 &= ~SYS_SCREEN_STOP;
@@ -1665,69 +1669,69 @@ void __cdecl R123Init()
   ang.x = 0.0;
   ang.y = 0.0;
   ang.z = 0.0;
-  v0 = SearchEmModule(0x12u);
-  if ( v0 )
+  moduleDat = SearchEmModule(0x12u);
+  if ( moduleDat )
   {
     cEm::cEm(&v22);
-    v22.pFile_380 = v0->pData_84;
-    v1 = SetObjSmd(
+    v22.pFile_380 = moduleDat->pData_84;
+    obj2 = SetObjSmd(
            (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x31],
            (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x32],
            &pos,
            &ang,
            0x10u,
            1);
-    g_R123_work->objSmdPtr_28[4] = v1;
-    v1->be_flag_4 |= 0x1000u;
-    v2 = SetObjSmd(
+    g_R123_work->objSmdPtr_28[4] = obj2;
+    obj2->be_flag_4 |= 0x1000u;
+    obj3 = SetObjSmd(
            (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x33],
-           (uint32_t)v22.pFile_380 + *((_DWORD *)v22.pFile_380 + 0x255),
+           (uint32_t)v22.pFile_380 + *((uint32_t *)v22.pFile_380 + 0x255),
            &pos,
            &ang,
            0x10u,
            1);
-    v2->be_flag_4 |= 0x1000u;
+    obj3->be_flag_4 |= 0x1000u;
     SetSstDispFlag(0x12u, 1);
   }
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x80000000;
-  dataUnits_40 = g_R123_work->dataUnits_40;
+  dataUnits = g_R123_work->dataUnits_40;
   if ( !g_R123_work->dataUnits_40[0] )
   {
-    dataUnits_40 = g_R123_work->dataUnits_40;
-    v5 = EventMgr::NameChange(&EvtMgr, off_82E0C0);
-    *dataUnits_40 = cDataCtrl::setData(&DC, v5);
+    dataUnits = g_R123_work->dataUnits_40;
+    nameChangeRet = EventMgr::NameChange(&EvtMgr, off_82E0C0);
+    *dataUnits = cDataCtrl::setData(&DC, nameChangeRet);
   }
-  if ( *dataUnits_40 )
-    cDataUnit::setCommand(*dataUnits_40, CMND_ARAM_LOAD, 0, 0);
+  if ( *dataUnits )
+    cDataUnit::setCommand(*dataUnits, CMND_ARAM_LOAD, 0, 0);
   ObjPtr = SmdGetObjPtr(0x37);
   if ( ObjPtr )
     ObjPtr->be_flag_4 &= ~2u;
-  v7 = SmdGetObjPtr(0x38);
-  if ( v7 )
-    v7->be_flag_4 &= ~2u;
-  v8 = SmdGetObjPtr(0x23);
-  if ( v8 )
-    v8->be_flag_4 |= 2u;
-  v9 = SmdGetObjPtr(0x44);
-  if ( v9 )
-    v9->be_flag_4 |= 2u;
+  scrObj = SmdGetObjPtr(0x38);
+  if ( scrObj )
+    scrObj->be_flag_4 &= ~2u;
+  scrObj2 = SmdGetObjPtr(0x23);
+  if ( scrObj2 )
+    scrObj2->be_flag_4 |= 2u;
+  scrObj3 = SmdGetObjPtr(0x44);
+  if ( scrObj3 )
+    scrObj3->be_flag_4 |= 2u;
   r123_setTexRender();
   SceAtSetEnable(1u, 0);
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x200000) == 0 )
   {
-    *(_WORD *)&pData.id_1 = 0x12;
+    *(uint16_t *)&pData.id_1 = 0x12;
     pData.set_3 = 0x13;
     pData.flag_4 = 0x21000020;
-    *(_DWORD *)&pData.s_pos_C.x = 0x56E1AD;
-    *(_DWORD *)&pData.s_pos_C.z = 0xF1BE;
-    *(_DWORD *)&pData.s_ang_12.y = 0x2000;
+    *(uint32_t *)&pData.s_pos_C.x = 0x56E1AD;
+    *(uint32_t *)&pData.s_pos_C.z = 0xF1BE;
+    *(uint32_t *)&pData.s_ang_12.y = 0x2000;
     pData.hp_8 = 0x1F4;
     pData.Guard_r_1A = 0xA;
     pData.Character_B = 0;
-    v10 = EmSetEvent(&pData);
-    g_R123_work->em_0x12_4 = v10;
-    if ( !v10 || v10 == errEm )
+    em2 = EmSetEvent(&pData);
+    g_R123_work->em_0x12_4 = em2;
+    if ( !em2 || em2 == errEm )
       cLog::err_nullsubver(0, 0, "R100Init : set failed");
     cEm::cEm(&v22);
     v22.pFile_380 = EmReadSearch(0x12u, 0, 0);
@@ -1744,48 +1748,48 @@ void __cdecl R123Init()
   pos.x = 0.0;
   pos.y = 0.81232858;
   pos.z = 0.0;
-  v11 = SetObjSmd(
+  obj4 = SetObjSmd(
           (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x1D],
           (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x1E],
           &ang,
           &pos,
           0x10u,
           1);
-  v12 = g_R123_work;
-  g_R123_work->objSmdPtr_28[0] = v11;
-  if ( !v11 )
+  r123Work = g_R123_work;
+  g_R123_work->objSmdPtr_28[0] = obj4;
+  if ( !obj4 )
     goto LABEL_21;
-  v11->be_flag_4 |= 0x10u;
-  v12->objSmdPtr_28[0]->childParts_F4[0xA].ang_A0.x = 0.43633232;
-  v12->objSmdPtr_28[0]->childParts_F4[0xB].scale_AC.x = 0.0;
-  v12->objSmdPtr_28[0]->childParts_F4[0xB].scale_AC.y = 0.0;
-  v12->objSmdPtr_28[0]->childParts_F4[0xB].scale_AC.z = 0.0;
-  v12->objSmdPtr_28[0]->childParts_F4[0xD].scale_AC.x = 0.0;
-  v12->objSmdPtr_28[0]->childParts_F4[0xD].scale_AC.y = 0.0;
-  v12->objSmdPtr_28[0]->childParts_F4[0xD].scale_AC.z = 0.0;
-  v12->objSmdPtr_28[0]->childParts_F4[0xF].scale_AC.x = 0.0;
-  v12->objSmdPtr_28[0]->childParts_F4[0xF].scale_AC.y = 0.0;
-  v12->objSmdPtr_28[0]->childParts_F4[0xF].scale_AC.z = 0.0;
-  cModel::partsMatCalc(v12->objSmdPtr_28[0]);
-  v11->setNoSuspend(v11, 0);
+  obj4->be_flag_4 |= 0x10u;
+  r123Work->objSmdPtr_28[0]->childParts_F4[0xA].ang_A0.x = 0.43633232;
+  r123Work->objSmdPtr_28[0]->childParts_F4[0xB].scale_AC.x = 0.0;
+  r123Work->objSmdPtr_28[0]->childParts_F4[0xB].scale_AC.y = 0.0;
+  r123Work->objSmdPtr_28[0]->childParts_F4[0xB].scale_AC.z = 0.0;
+  r123Work->objSmdPtr_28[0]->childParts_F4[0xD].scale_AC.x = 0.0;
+  r123Work->objSmdPtr_28[0]->childParts_F4[0xD].scale_AC.y = 0.0;
+  r123Work->objSmdPtr_28[0]->childParts_F4[0xD].scale_AC.z = 0.0;
+  r123Work->objSmdPtr_28[0]->childParts_F4[0xF].scale_AC.x = 0.0;
+  r123Work->objSmdPtr_28[0]->childParts_F4[0xF].scale_AC.y = 0.0;
+  r123Work->objSmdPtr_28[0]->childParts_F4[0xF].scale_AC.z = 0.0;
+  cModel::partsMatCalc(r123Work->objSmdPtr_28[0]);
+  obj4->setNoSuspend(obj4, 0);
   ang.x = -60821.0;
   ang.y = -55.0;
   ang.z = -17230.0;
   pos.x = 0.0;
   pos.y = -1.5009832;
   pos.z = 0.0;
-  v13 = SetObjSmd(
+  obj5 = SetObjSmd(
           (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x1F],
           (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x20],
           &ang,
           &pos,
           0x10u,
           1);
-  g_R123_work->objSmdPtr_28[1] = v13;
-  if ( !v13 )
+  g_R123_work->objSmdPtr_28[1] = obj5;
+  if ( !obj5 )
     goto LABEL_21;
-  v13->be_flag_4 |= 0x10u;
-  v13->setNoSuspend(v13, 0);
+  obj5->be_flag_4 |= 0x10u;
+  obj5->setNoSuspend(obj5, 0);
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x200000) == 0 )
   {
     SetSstDispFlag(0x11u, 0);
@@ -1795,60 +1799,60 @@ void __cdecl R123Init()
     pos.x = 0.0;
     pos.y = 0.81232858;
     pos.z = 0.0;
-    v16 = SetObjSmd(
+    obj6 = SetObjSmd(
             (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x24],
             (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x25],
             &ang,
             &pos,
             0x10u,
             1);
-    g_R123_work->objSmdPtr_28[2] = v16;
-    if ( v16 )
+    g_R123_work->objSmdPtr_28[2] = obj6;
+    if ( obj6 )
     {
-      v17 = cModInfoMgr::create(
+      modelInfo = cModInfoMgr::create(
               &ModInfoMgr,
               (cModelData *)((char *)pG->pRoom_40 + pG->pRoom_40[0x27]),
               (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x28]);
-      if ( v17 )
-        cModel::addModel(v16, v17);
+      if ( modelInfo )
+        cModel::addModel(obj6, modelInfo);
       g_R123_work->objSmdPtr_28[2]->ot_type_12F = 4;
       MotionSetCore(
-        v16,
-        &v16->Motion_1D8,
+        obj6,
+        &obj6->Motion_1D8,
         (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x2B]),
         0,
         0,
         (MOTION_FLAGS_mb)5u,
         0.0,
         0);
-      v16->setNoSuspend(v16, 0);
-      v18 = SetObjSmd(
+      obj6->setNoSuspend(obj6, 0);
+      obj7 = SetObjSmd(
               (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x26],
               (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x25],
               &ang,
               &pos,
               0x10u,
               1);
-      g_R123_work->objSmdPtr_28[3] = v18;
-      if ( v18 )
+      g_R123_work->objSmdPtr_28[3] = obj7;
+      if ( obj7 )
       {
-        v19 = cModInfoMgr::create(
+        modelInfo2 = cModInfoMgr::create(
                 &ModInfoMgr,
                 (cModelData *)((char *)pG->pRoom_40 + pG->pRoom_40[0x29]),
                 (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x2A]);
-        if ( v19 )
-          cModel::addModel(v18, v19);
+        if ( modelInfo2 )
+          cModel::addModel(obj7, modelInfo2);
         g_R123_work->objSmdPtr_28[3]->ot_type_12F = 4;
         MotionSetCore(
-          v18,
-          &v18->Motion_1D8,
+          obj7,
+          &obj7->Motion_1D8,
           (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x2C]),
           0,
           0,
           (MOTION_FLAGS_mb)5u,
           0.0,
           0);
-        v18->setNoSuspend(v18, 0);
+        obj7->setNoSuspend(obj7, 0);
         goto LABEL_35;
       }
     }
@@ -1860,15 +1864,15 @@ LABEL_21:
   r123_trap_set_mb();
   SceAtSetEnable(1u, 1);
   SceAtDataSet_exec(1u, SCE_LEVEL_ANY, 0, r123_GakeEvent_mb, 0, 1u);
-  v14 = &g_R123_work->dataUnits_40[4];
+  p_dataUnits = &g_R123_work->dataUnits_40[4];
   if ( !g_R123_work->dataUnits_40[4] )
   {
-    v14 = &g_R123_work->dataUnits_40[4];
-    v15 = EventMgr::NameChange(&EvtMgr, off_82E0D0);
-    *v14 = cDataCtrl::setData(&DC, v15);
+    p_dataUnits = &g_R123_work->dataUnits_40[4];
+    nameChangeRet2 = EventMgr::NameChange(&EvtMgr, off_82E0D0);
+    *p_dataUnits = cDataCtrl::setData(&DC, nameChangeRet2);
   }
-  if ( *v14 )
-    cDataUnit::setCommand(*v14, CMND_ARAM_LOAD, 0, 0);
+  if ( *p_dataUnits )
+    cDataUnit::setCommand(*p_dataUnits, CMND_ARAM_LOAD, 0, 0);
 LABEL_35:
   SceAtSetEnable(0xAu, 0);
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x200000) != 0 )
@@ -1877,9 +1881,9 @@ LABEL_35:
   }
   else
   {
-    em_0x12_4 = g_R123_work->em_0x12_4;
-    if ( em_0x12_4 && em_0x12_4 != errEm )
-      SceExecLinkEmDead(em_0x12_4, 0x14u, (void (__cdecl *)(void *))r123_Sce_zombi_dead, em_0x12_4, 0);
+    em_0x12 = g_R123_work->em_0x12_4;
+    if ( em_0x12 && em_0x12 != errEm )
+      SceExecLinkEmDead(em_0x12, 0x14u, (void (__cdecl *)(void *))r123_Sce_zombi_dead, em_0x12, 0);
   }
   SceAtSetEnable(0xAu, 1);
   SceExec(0x14u, r123_Sce_look_mb, 0, 0, SCE_PRIO_2, 0);
@@ -1909,8 +1913,8 @@ LABEL_35:
   }
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x40000) == 0 )
   {
-    v21 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-    v21->save_flg_4[0] |= 0x40000u;
+    roomSave = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
+    roomSave->save_flg_4[0] |= 0x40000u;
     SeAtSetOnOff(2u, 0);
     SceExec(0x14u, r123_StartEvent_mb, 0, 0, SCE_PRIO_2, 0);
   }
@@ -1923,7 +1927,6 @@ LABEL_35:
   if ( (pG->Flags_SCENARIO_2_52D4[0] & SCF_R100_OFFICERS_FOUND) != 0 )
     SceAtSetEnable(1u, 0);
 }
-// E7D628: using guessed type int dword_E7D628;
 
 //======================================================================
 // dynInit_flt_E7D62C_plusPi_702660
@@ -1936,6 +1939,4 @@ void dynInit_flt_E7D62C_plusPi_702660()
 {
   flt_E7D62C = flt_82E104 + 3.141592741012573;
 }
-// 82E104: using guessed type float flt_82E104;
-// E7D62C: using guessed type float flt_E7D62C;
 

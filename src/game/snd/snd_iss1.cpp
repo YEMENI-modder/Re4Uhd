@@ -10,24 +10,24 @@
 // 1.1.0 FO: 0x0057B3A0 | RVA: 0x0057BFA0 | VA: 0x0097BFA0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl Snd_se_end_check(int a1)
+uint32_t Snd_se_end_check(int a1)
 {
-  SND_AXV *v2; // edi
-  SND_REQ *v3; // [esp+Ch] [ebp-4h]
+  SND_AXV *sndAxv;
+  SND_REQ *sndSearchReqWorkSndIdRet;
 
   __RAS_OSDisableInterrupts_begin();
   EnterCriticalSection(&GLock);
-  v3 = Snd_search_req_work_snd_id(a1, 2u);
+  sndSearchReqWorkSndIdRet = Snd_search_req_work_snd_id(a1, 2u);
   OSRestoreInterrupts();
   LeaveCriticalSection(&GLock);
-  if ( v3 )
+  if ( sndSearchReqWorkSndIdRet )
     return 0xFFFFFFFF;
   __RAS_OSDisableInterrupts_begin();
   EnterCriticalSection(&GLock);
-  v2 = Snd_search_voice_work_snd_id(a1);
+  sndAxv = Snd_search_voice_work_snd_id(a1);
   OSRestoreInterrupts();
   LeaveCriticalSection(&GLock);
-  return v2 != 0;
+  return sndAxv != 0;
 }
 
 //======================================================================
@@ -36,18 +36,18 @@ unsigned int __cdecl Snd_se_end_check(int a1)
 // 1.1.0 FO: 0x0057B450 | RVA: 0x0057C050 | VA: 0x0097C050 | code: same
 // called by: nobody found
 //======================================================================
-int __cdecl se_cmd_req_work(uint16_t a1, uint32_t a2, int16_t a3)
+int se_cmd_req_work(uint16_t a1, uint32_t a2, int16_t a3)
 {
-  SND_REQ *v3; // eax
+  SND_REQ *sndOpenReqWorkRet;
 
-  v3 = Snd_open_req_work();
-  if ( !v3 )
+  sndOpenReqWorkRet = Snd_open_req_work();
+  if ( !sndOpenReqWorkRet )
     return 1;
-  v3->be_flag = 1;
-  v3->cmd_no = a1;
-  v3->use_type = 4;
-  v3->snd_id = a2;
-  v3->value = a3;
+  sndOpenReqWorkRet->be_flag = 1;
+  sndOpenReqWorkRet->cmd_no = a1;
+  sndOpenReqWorkRet->use_type = 4;
+  sndOpenReqWorkRet->snd_id = a2;
+  sndOpenReqWorkRet->value = a3;
   return 0;
 }
 
@@ -56,11 +56,12 @@ int __cdecl se_cmd_req_work(uint16_t a1, uint32_t a2, int16_t a3)
 // FO: 0x0057A0C0 | RVA: 0x0057ACC0 | VA: 0x0097ACC0 | address: VERIFIED
 // 1.1.0 FO: 0x0057B4A0 | RVA: 0x0057C0A0 | VA: 0x0097C0A0 | code: same
 // called by: SndSeAbsFadeOutAll_sec, Snd_se_fade_out_all, Snd_se_pause_off2, Snd_se_pause_off3_mb, Snd_se_pause_on2, Snd_se_pause_on3
+// call: int __usercall se_ctrl_sub@<eax>(int16_t a1@<si>, uint16_t a2)
 //======================================================================
-int __usercall se_ctrl_sub@<eax>(int16_t a1@<si>, unsigned __int16 a2)
+int se_ctrl_sub(int16_t a1, uint16_t a2)
 {
-  __int16 v2; // cx
-  int result; // eax
+  int16_t v2;
+  int result;
 
   EnterCriticalSection(&GLock);
   v2 = 0x10;
@@ -72,18 +73,18 @@ int __usercall se_ctrl_sub@<eax>(int16_t a1@<si>, unsigned __int16 a2)
     {
       switch ( a2 )
       {
-        case 0x200u:
+        case 0x200:
           Snd_ctrl_work.se_ctrl_flag_26 |= 0x200u;
           Snd_ctrl_work.se_fout_time_28 = a1;
           LeaveCriticalSection(&GLock);
           return 0;
-        case 0x20u:
+        case 0x20:
           Snd_ctrl_work.se_ctrl_flag_26 |= 0x20u;
           Snd_ctrl_work.status_flag_24 |= 2u;
           Snd_ctrl_work.vdown_value_2A = a1;
           LeaveCriticalSection(&GLock);
           return 0;
-        case 0x40u:
+        case 0x40:
           Snd_ctrl_work.se_ctrl_flag_26 |= 0x40u;
           LeaveCriticalSection(&GLock);
           return 0;
@@ -109,27 +110,27 @@ LABEL_20:
   }
   switch ( a2 )
   {
-    case 1u:
+    case 1:
       Snd_ctrl_work.se_ctrl_flag_26 |= 1u;
       Snd_ctrl_work.status_flag_24 |= 1u;
       LeaveCriticalSection(&GLock);
       result = 0;
       break;
-    case 2u:
+    case 2:
       Snd_ctrl_work.se_ctrl_flag_26 |= 2u;
       Snd_ctrl_work.status_flag_24 |= 1u;
       Snd_ctrl_work.pause_blk_32 = a1;
       LeaveCriticalSection(&GLock);
       result = 0;
       break;
-    case 4u:
+    case 4:
       Snd_ctrl_work.se_ctrl_flag_26 |= 4u;
       Snd_ctrl_work.status_flag_24 |= 1u;
       Snd_ctrl_work.pause_blk_32 = a1;
       LeaveCriticalSection(&GLock);
       result = 0;
       break;
-    case 8u:
+    case 8:
       Snd_ctrl_work.se_ctrl_flag_26 |= 8u;
       LeaveCriticalSection(&GLock);
       result = 0;
@@ -145,18 +146,19 @@ LABEL_20:
 // FO: 0x0057A2B0 | RVA: 0x0057AEB0 | VA: 0x0097AEB0 | address: VERIFIED
 // 1.1.0 FO: 0x0057B690 | RVA: 0x0057C290 | VA: 0x0097C290 | code: same
 // called by: Snd_se_pronounce_ck_all
+// call: int __usercall se_pro_ck_req_work@<eax>(int a1@<eax>)
 //======================================================================
-int __usercall se_pro_ck_req_work@<eax>(int a1@<eax>)
+int se_pro_ck_req_work(int a1)
 {
-  int v1; // edx
-  uint8_t *i; // eax
+  int v1;
+  uint8_t *i;
 
   v1 = 0;
   for ( i = &Snd_req_work[a1][0].use_type;
-        !*((_WORD *)i + 0xFFFFFFFE)
+        !*((uint16_t *)i + 0xFFFFFFFE)
      || (*i & 4) != 0
      || (*i & 2) == 0
-     || (*(_BYTE *)(*((_DWORD *)i + 3) + 0x16) & 3) == 0;
+     || (*(uint8_t *)(*((uint32_t *)i + 3) + 0x16) & 3) == 0;
         i += 0x2C )
   {
     if ( ++v1 >= 0x40 )
@@ -173,12 +175,12 @@ int __usercall se_pro_ck_req_work@<eax>(int a1@<eax>)
 //======================================================================
 int noxref_57C2E0()
 {
-  int v0; // esi
+  int no2;
 
-  v0 = 0;
-  while ( !Snd_axv_work_get_mb(v0)->be_flag )
+  no2 = 0;
+  while ( !Snd_axv_work_get_mb(no2)->be_flag )
   {
-    if ( ++v0 >= 0x40 )
+    if ( ++no2 >= 0x40 )
       return 0;
   }
   return 1;
@@ -190,16 +192,16 @@ int noxref_57C2E0()
 // 1.1.0 FO: 0x0057B710 | RVA: 0x0057C310 | VA: 0x0097C310 | code: same
 // called by: SndEventInit, SndSePause, SndSePauseAll_0, SndSubScreenInit
 //======================================================================
-int __cdecl Snd_se_pause_on2(int16_t a1)
+int Snd_se_pause_on2(int16_t a1)
 {
-  int v1; // esi
+  int seCtrlSubRet;
 
   __RAS_OSDisableInterrupts_begin();
   EnterCriticalSection(&GLock);
-  v1 = se_ctrl_sub(a1, 2u);
+  seCtrlSubRet = se_ctrl_sub(a1, 2u);
   OSRestoreInterrupts();
   LeaveCriticalSection(&GLock);
-  return v1;
+  return seCtrlSubRet;
 }
 
 //======================================================================
@@ -210,14 +212,14 @@ int __cdecl Snd_se_pause_on2(int16_t a1)
 //======================================================================
 int Snd_se_pause_on3()
 {
-  int v0; // esi
+  int seCtrlSubRet;
 
   __RAS_OSDisableInterrupts_begin();
   EnterCriticalSection(&GLock);
-  v0 = se_ctrl_sub(0, 4u);
+  seCtrlSubRet = se_ctrl_sub(0, 4u);
   OSRestoreInterrupts();
   LeaveCriticalSection(&GLock);
-  return v0;
+  return seCtrlSubRet;
 }
 
 //======================================================================
@@ -228,14 +230,14 @@ int Snd_se_pause_on3()
 //======================================================================
 int Snd_se_pause_off3_mb()
 {
-  int v0; // esi
+  int seCtrlSubRet;
 
   __RAS_OSDisableInterrupts_begin();
   EnterCriticalSection(&GLock);
-  v0 = se_ctrl_sub(0, 8u);
+  seCtrlSubRet = se_ctrl_sub(0, 8u);
   OSRestoreInterrupts();
   LeaveCriticalSection(&GLock);
-  return v0;
+  return seCtrlSubRet;
 }
 
 //======================================================================
@@ -244,16 +246,16 @@ int Snd_se_pause_off3_mb()
 // 1.1.0 FO: 0x0057B800 | RVA: 0x0057C400 | VA: 0x0097C400 | code: same
 // called by: SndEventEnd, SndSePause, SndSePauseAll_0, SndSubScreenExit
 //======================================================================
-int __cdecl Snd_se_pause_off2(int16_t a1)
+int Snd_se_pause_off2(int16_t a1)
 {
-  int v1; // esi
+  int seCtrlSubRet;
 
   __RAS_OSDisableInterrupts_begin();
   EnterCriticalSection(&GLock);
-  v1 = se_ctrl_sub(a1, 0x10u);
+  seCtrlSubRet = se_ctrl_sub(a1, 0x10u);
   OSRestoreInterrupts();
   LeaveCriticalSection(&GLock);
-  return v1;
+  return seCtrlSubRet;
 }
 
 //======================================================================
@@ -262,21 +264,21 @@ int __cdecl Snd_se_pause_off2(int16_t a1)
 // 1.1.0 FO: 0x0057B850 | RVA: 0x0057C450 | VA: 0x0097C450 | code: same
 // called by: SndSetDopPitch, SndSetVol, sndSurroundCalc
 //======================================================================
-int __cdecl Snd_se_set_paras(uint32_t a1)
+int Snd_se_set_paras(uint32_t a1)
 {
-  SND_REQ *v1; // eax
-  int v2; // esi
+  SND_REQ *sndOpenReqWorkRet;
+  int v2;
 
   __RAS_OSDisableInterrupts_begin();
   EnterCriticalSection(&GLock);
-  v1 = Snd_open_req_work();
-  if ( v1 )
+  sndOpenReqWorkRet = Snd_open_req_work();
+  if ( sndOpenReqWorkRet )
   {
-    v1->be_flag = 1;
-    v1->use_type = 4;
-    v1->cmd_no = 1;
-    v1->snd_id = a1;
-    Snd_req_work_copy_para(&Snd_ctrl_work, v1);
+    sndOpenReqWorkRet->be_flag = 1;
+    sndOpenReqWorkRet->use_type = 4;
+    sndOpenReqWorkRet->cmd_no = 1;
+    sndOpenReqWorkRet->snd_id = a1;
+    Snd_req_work_copy_para(&Snd_ctrl_work, sndOpenReqWorkRet);
     v2 = 0;
   }
   else
@@ -294,21 +296,21 @@ int __cdecl Snd_se_set_paras(uint32_t a1)
 // 1.1.0 FO: 0x0057B8D0 | RVA: 0x0057C4D0 | VA: 0x0097C4D0 | code: same
 // called by: SndBlkStop, SndStop
 //======================================================================
-int __cdecl Snd_se_stop_one(uint32_t a1)
+int Snd_se_stop_one(uint32_t a1)
 {
-  SND_REQ *v1; // eax
-  int v2; // esi
+  SND_REQ *sndOpenReqWorkRet;
+  int v2;
 
   __RAS_OSDisableInterrupts_begin();
   EnterCriticalSection(&GLock);
-  v1 = Snd_open_req_work();
-  if ( v1 )
+  sndOpenReqWorkRet = Snd_open_req_work();
+  if ( sndOpenReqWorkRet )
   {
-    v1->be_flag = 1;
-    v1->use_type = 4;
-    v1->cmd_no = 0;
-    v1->snd_id = a1;
-    v1->value = 0;
+    sndOpenReqWorkRet->be_flag = 1;
+    sndOpenReqWorkRet->use_type = 4;
+    sndOpenReqWorkRet->cmd_no = 0;
+    sndOpenReqWorkRet->snd_id = a1;
+    sndOpenReqWorkRet->value = 0;
     v2 = 0;
   }
   else
@@ -326,16 +328,16 @@ int __cdecl Snd_se_stop_one(uint32_t a1)
 // 1.1.0 FO: 0x0057B950 | RVA: 0x0057C550 | VA: 0x0097C550 | code: same
 // called by: SndEventInit, wrap_Snd_se_fade_out_all_56B980
 //======================================================================
-int __cdecl Snd_se_fade_out_all(int16_t a1)
+int Snd_se_fade_out_all(int16_t a1)
 {
-  int v1; // esi
+  int seCtrlSubRet;
 
   __RAS_OSDisableInterrupts_begin();
   EnterCriticalSection(&GLock);
-  v1 = se_ctrl_sub(a1, 0x200u);
+  seCtrlSubRet = se_ctrl_sub(a1, 0x200u);
   OSRestoreInterrupts();
   LeaveCriticalSection(&GLock);
-  return v1;
+  return seCtrlSubRet;
 }
 
 //======================================================================
@@ -344,16 +346,16 @@ int __cdecl Snd_se_fade_out_all(int16_t a1)
 // 1.1.0 FO: 0x0057B9A0 | RVA: 0x0057C5A0 | VA: 0x0097C5A0 | code: same
 // called by: SndAllFadeOut, SndAllStop, SndNextRoomInit, SndSePauseAll, wrap_SndSeAbsFadeOutAll_sec_56B9E0
 //======================================================================
-int __cdecl SndSeAbsFadeOutAll_sec(int16_t time)
+int SndSeAbsFadeOutAll_sec(int16_t time)
 {
-  int v1; // esi
+  int seCtrlSubRet;
 
   __RAS_OSDisableInterrupts_begin();
   EnterCriticalSection(&GLock);
-  v1 = se_ctrl_sub(time, 0x400u);
+  seCtrlSubRet = se_ctrl_sub(time, 0x400u);
   OSRestoreInterrupts();
   LeaveCriticalSection(&GLock);
-  return v1;
+  return seCtrlSubRet;
 }
 
 //======================================================================
@@ -364,23 +366,23 @@ int __cdecl SndSeAbsFadeOutAll_sec(int16_t time)
 //======================================================================
 int Snd_se_pronounce_ck_all()
 {
-  int v0; // edi
-  int v1; // edi
-  int v2; // esi
-  int v3; // esi
+  int seProCkReqWorkRet;
+  int v1;
+  int no2;
+  int v3;
 
   __RAS_OSDisableInterrupts_begin();
   EnterCriticalSection(&GLock);
-  v0 = se_pro_ck_req_work(Snd_ctrl_work.req_push_idx_18);
-  v1 = se_pro_ck_req_work(Snd_ctrl_work.req_exec_idx_1C) | v0;
+  seProCkReqWorkRet = se_pro_ck_req_work(Snd_ctrl_work.req_push_idx_18);
+  v1 = se_pro_ck_req_work(Snd_ctrl_work.req_exec_idx_1C) | seProCkReqWorkRet;
   OSRestoreInterrupts();
   LeaveCriticalSection(&GLock);
   __RAS_OSDisableInterrupts_begin();
   EnterCriticalSection(&GLock);
-  v2 = 0;
-  while ( !Snd_axv_work_get_mb(v2)->be_flag )
+  no2 = 0;
+  while ( !Snd_axv_work_get_mb(no2)->be_flag )
   {
-    if ( ++v2 >= 0x40 )
+    if ( ++no2 >= 0x40 )
     {
       v3 = 0;
       goto LABEL_5;

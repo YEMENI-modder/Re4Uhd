@@ -13,14 +13,15 @@ float flt_859034; // weak | EXE VA 0x00C557B4 (1.1.0: 0x00C59034) VERIFIED
 // FO: 0x0022BF20 | RVA: 0x0022CB20 | VA: 0x0062CB20 | address: VERIFIED
 // 1.1.0 FO: 0x0022C050 | RVA: 0x0022CC50 | VA: 0x0062CC50 | code: same
 // called by: XmlEventMessage::ReadXml
+// does: Reads a file by name and waits until it is loaded.
 //======================================================================
-uint32_t __cdecl HDRead(char *fname, void *addr)
+uint32_t HDRead(char *fname, void *addr)
 {
-  int v2; // esi
-  uint32_t mram_size; // [esp+8h] [ebp-4h] BYREF
+  int dvdReadNRet;
+  uint32_t mram_size;
 
-  v2 = DvdReadN(fname, 0, 0, 0, 0, 3u);
-  while ( cDvd::ReadCheck(&Dvd, v2, &mram_size, 0, (uint32_t *)addr) != 1 )
+  dvdReadNRet = DvdReadN(fname, 0, 0, 0, 0, 3u);
+  while ( cDvd::ReadCheck(&Dvd, dvdReadNRet, &mram_size, 0, (uint32_t *)addr) != 1 )
     ;
   return 0;
 }
@@ -165,7 +166,7 @@ int return_0_22CC40()
 // 1.1.0 FO: 0x0022C180 | RVA: 0x0022CD80 | VA: 0x0062CD80 | code: same
 // called by: XmlEventMessage::WriteXml
 //======================================================================
-uint32_t __cdecl HDWrite(char *fname, void *addr, uint32_t size)
+uint32_t HDWrite(char *fname, void *addr, uint32_t size)
 {
   return 0;
 }
@@ -192,6 +193,4 @@ void dynInit_flt_859034_plusPi_6FD750()
 {
   flt_859034 = flt_8061A0 + 3.141592741012573;
 }
-// 8061A0: using guessed type float flt_8061A0;
-// 859034: using guessed type float flt_859034;
 

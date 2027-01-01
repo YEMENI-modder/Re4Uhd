@@ -13,8 +13,9 @@ float flt_857F7C; // weak | EXE VA 0x00C546FC (1.1.0: 0x00C57F7C) VERIFIED
 // FO: 0x001E8190 | RVA: 0x001E8D90 | VA: 0x005E8D90 | address: VERIFIED
 // 1.1.0 FO: 0x001E82C0 | RVA: 0x001E8EC0 | VA: 0x005E8EC0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-ESP03_WK *__thiscall cEsp03::GetpFreeWork(cEsp03 *this)
+ESP03_WK *cEsp03::GetpFreeWork(cEsp03 *this)
 {
   return &this->m_Free;
 }
@@ -24,8 +25,9 @@ ESP03_WK *__thiscall cEsp03::GetpFreeWork(cEsp03 *this)
 // FO: 0x001E81A0 | RVA: 0x001E8DA0 | VA: 0x005E8DA0 | address: VERIFIED
 // 1.1.0 FO: 0x001E82D0 | RVA: 0x001E8ED0 | VA: 0x005E8ED0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEsp03 *__thiscall cEsp03::cEsp03(cEsp03 *this)
+cEsp03 *cEsp03::cEsp03(cEsp03 *this)
 {
   cEsp::cEsp(this);
   this->__vftable = &cEsp03::`vftable';
@@ -38,21 +40,21 @@ cEsp03 *__thiscall cEsp03::cEsp03(cEsp03 *this)
 // 1.1.0 FO: 0x001E8300 | RVA: 0x001E8F00 | VA: 0x005E8F00 | code: same
 // address taken by: EffSetId
 //======================================================================
-void __cdecl Esp03_Trans(cEsp03 *pEsp)
+void Esp03_Trans(cEsp03 *pEsp)
 {
-  uint8_t m_Parts_no_30; // al
-  const Vec *v2; // edi
-  int v3; // edi
-  int i; // ebx
-  float scale; // [esp+18h] [ebp-54h]
-  float v6; // [esp+18h] [ebp-54h]
-  Vec a; // [esp+20h] [ebp-4Ch] BYREF
-  Vec b; // [esp+2Ch] [ebp-40h] BYREF
-  float ab[4]; // [esp+38h] [ebp-34h] BYREF
-  float y; // [esp+48h] [ebp-24h]
-  float v11; // [esp+4Ch] [ebp-20h]
-  Vec a_b; // [esp+50h] [ebp-1Ch] BYREF
-  Vec v13; // [esp+5Ch] [ebp-10h] BYREF
+  uint8_t Parts_no;
+  const Vec *vec2;
+  int v3;
+  int i;
+  float scale;
+  float scale2;
+  Vec a;
+  Vec b;
+  float ab[4];
+  float y;
+  float v11;
+  Vec a_b;
+  Vec vec3;
 
   GXSetZMode(1, (GXCompare)3, 0);
   GXSetCullMode((GXCullMode)0);
@@ -60,8 +62,8 @@ void __cdecl Esp03_Trans(cEsp03 *pEsp)
   GXSetNumTevStages(1u);
   GXSetTevOrder((GXTevStageID)0, (GXTexCoordID)0xFF, (GXTexMapID)0xFF, (GXChannelID)4);
   CameraCurrentProjection();
-  m_Parts_no_30 = pEsp->m_Parts_no_30;
-  if ( m_Parts_no_30 > 0xFDu || m_Parts_no_30 < 0xF8u )
+  Parts_no = pEsp->m_Parts_no_30;
+  if ( Parts_no > 0xFDu || Parts_no < 0xF8u )
   {
     PSMTXIdentity(pEsp->m_Mat_C4);
     RotMatrix(pEsp->m_Mat_C4, &pEsp->m_Ang_5C);
@@ -85,7 +87,7 @@ void __cdecl Esp03_Trans(cEsp03 *pEsp)
     GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_CLR0, (GXCompCnt)1, (GXCompType)5, 0);
     if ( pEsp->m_Free.maxPoints == 0xA )
     {
-      v2 = &pEsp->m_Free.Pos[(pEsp->m_Free.nPos - 1) & 3];
+      vec2 = &pEsp->m_Free.Pos[(pEsp->m_Free.nPos - 1) & 3];
       if ( 0.0 == pG->Camera_74.Up_C4.x && 0.0 == pG->Camera_74.Up_C4.y && 0.0 == pG->Camera_74.Up_C4.z )
       {
         a.z = 0.0;
@@ -98,7 +100,7 @@ void __cdecl Esp03_Trans(cEsp03 *pEsp)
       }
       scale = pEsp->m_Size_base_x_74 * 0.5;
       PSVECScale(&a, &a, scale);
-      PSVECSubtract(v2, &pG->Camera_74.CamPoint_A4.Campos_0, &b);
+      PSVECSubtract(vec2, &pG->Camera_74.CamPoint_A4.Campos_0, &b);
       PSVECCrossProduct(&a, &b, &b);
       if ( 0.0 == b.x && 0.0 == b.y && 0.0 == b.z )
       {
@@ -110,12 +112,12 @@ void __cdecl Esp03_Trans(cEsp03 *pEsp)
       {
         PSVECNormalize(&b, &b);
       }
-      v6 = pEsp->m_Size_base_x_74 * 0.5;
-      PSVECScale(&b, &b, v6);
-      PSVECAdd(v2, &b, (Vec *)ab);
-      PSVECAdd(v2, &a, (Vec *)&ab[3]);
-      PSVECSubtract(v2, &b, &a_b);
-      PSVECSubtract(v2, &a, &v13);
+      scale2 = pEsp->m_Size_base_x_74 * 0.5;
+      PSVECScale(&b, &b, scale2);
+      PSVECAdd(vec2, &b, (Vec *)ab);
+      PSVECAdd(vec2, &a, (Vec *)&ab[3]);
+      PSVECSubtract(vec2, &b, &a_b);
+      PSVECSubtract(vec2, &a, &vec3);
       GXBegin(GX_QUADS, GX_VTXFMT0, 4u);
       GXPosition3f32(ab[0], ab[1], ab[2]);
       GXColor4u8((int)pEsp->m_Col_r_8C, (int)pEsp->m_Col_g_90, (int)pEsp->m_Col_b_94, (int)pEsp->m_Col_a_98);
@@ -123,7 +125,7 @@ void __cdecl Esp03_Trans(cEsp03 *pEsp)
       GXColor4u8((int)pEsp->m_Col_r_8C, (int)pEsp->m_Col_g_90, (int)pEsp->m_Col_b_94, (int)pEsp->m_Col_a_98);
       GXPosition3f32(a_b.x, a_b.y, a_b.z);
       GXColor4u8((int)pEsp->m_Col_r_8C, (int)pEsp->m_Col_g_90, (int)pEsp->m_Col_b_94, (int)pEsp->m_Col_a_98);
-      GXPosition3f32(v13.x, v13.y, v13.z);
+      GXPosition3f32(vec3.x, vec3.y, vec3.z);
       GXColor4u8((int)pEsp->m_Col_r_8C, (int)pEsp->m_Col_g_90, (int)pEsp->m_Col_b_94, (int)pEsp->m_Col_a_98);
       GXEnd(((pEsp->m_Tool_flg_20 & 0x40) != 0) + 0x11);
     }
@@ -134,7 +136,7 @@ void __cdecl Esp03_Trans(cEsp03 *pEsp)
       GXBegin(GX_LINESTRIP, GX_VTXFMT0, pEsp->m_Free.maxPoints);
       for ( i = 0; i < pEsp->m_Free.maxPoints; ++i )
       {
-        v3 = ((_BYTE)v3 - 1) & 3;
+        v3 = ((uint8_t)v3 - 1) & 3;
         GXPosition3f32(pEsp->m_Free.Pos[v3].x, pEsp->m_Free.Pos[v3].y, pEsp->m_Free.Pos[v3].z);
         GXColor4u8((int)pEsp->m_Col_r_8C, (int)pEsp->m_Col_g_90, (int)pEsp->m_Col_b_94, (int)pEsp->m_Col_a_98);
       }
@@ -154,11 +156,12 @@ void __cdecl Esp03_Trans(cEsp03 *pEsp)
 // FO: 0x001E8A90 | RVA: 0x001E9690 | VA: 0x005E9690 | address: VERIFIED
 // 1.1.0 FO: 0x001E8BC0 | RVA: 0x001E97C0 | VA: 0x005E97C0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-BOOL __thiscall cEsp03::SetFreeWork(cEsp03 *this, cEspSeqTbl *pSeq, uint32_t *pRand_seed)
+BOOL cEsp03::SetFreeWork(cEsp03 *this, cEspSeqTbl *pSeq, uint32_t *pRand_seed)
 {
-  int8_t v3; // dl
-  uint8_t v4; // al
+  int8_t v3;
+  uint8_t v4;
 
   this->m_Free.pBeforePos = this->m_Free.Pos;
   this->m_Free.nPos = 1;
@@ -200,18 +203,19 @@ BOOL __thiscall cEsp03::SetFreeWork(cEsp03 *this, cEspSeqTbl *pSeq, uint32_t *pR
 // FO: 0x001E8B50 | RVA: 0x001E9750 | VA: 0x005E9750 | address: VERIFIED
 // 1.1.0 FO: 0x001E8C80 | RVA: 0x001E9880 | VA: 0x005E9880 | code: same
 // called by: cEsp03::move
+// call: void __usercall Esp03_HitWall(cEsp03 *pEsp@<esi>)
 //======================================================================
-void __usercall Esp03_HitWall(cEsp03 *pEsp@<esi>)
+void Esp03_HitWall(cEsp03 *pEsp)
 {
-  Vec pCross; // [esp+0h] [ebp-34h] BYREF
-  Vec pNorm; // [esp+Ch] [ebp-28h] BYREF
-  Vec pos1; // [esp+18h] [ebp-1Ch] BYREF
-  Vec ab; // [esp+24h] [ebp-10h] BYREF
+  Vec pCross;
+  Vec pNorm;
+  Vec pos1;
+  Vec ab;
 
   PSVECAdd(pEsp->m_Free.pBeforePos, &pEsp->m_Pos_34, &ab);
   PSVECAdd(&ab, &pEsp->m_Speed_40, &pos1);
   if ( cSatMgr::hitCheck(&EatMgr, &ab, &pos1, &pCross, &pNorm, (SAT_TYPE)0, 0) )
-    *(_DWORD *)&pEsp->m_Life_max_B8 = 0x10001;
+    *(uint32_t *)&pEsp->m_Life_max_B8 = 0x10001;
 }
 
 //======================================================================
@@ -220,18 +224,18 @@ void __usercall Esp03_HitWall(cEsp03 *pEsp@<esi>)
 // 1.1.0 FO: 0x001E8D10 | RVA: 0x001E9910 | VA: 0x005E9910 | code: same
 // address taken by: EffSetId
 //======================================================================
-cEsp *__cdecl Esp03_Create()
+cEsp *Esp03_Create()
 {
-  cEsp *v0; // eax
-  cEsp *v1; // esi
+  cEsp *esp;
+  cEsp *esp2;
 
-  v0 = cEsp::operator_new();
-  v1 = v0;
-  if ( !v0 )
+  esp = cEsp::operator_new();
+  esp2 = esp;
+  if ( !esp )
     return 0;
-  cEsp::cEsp(v0);
-  v1->__vftable = &cEsp03::`vftable';
-  return v1;
+  cEsp::cEsp(esp);
+  esp2->__vftable = &cEsp03::`vftable';
+  return esp2;
 }
 
 //======================================================================
@@ -240,8 +244,9 @@ cEsp *__cdecl Esp03_Create()
 // 1.1.0 FO: 0x001E8D50 | RVA: 0x001E9950 | VA: 0x005E9950 | code: same
 // GameCube name: cEsp03::~cEsp03
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEsp03 *__thiscall cEsp03::cEsp03_dtor(cEsp03 *this, char a2)
+cEsp03 *cEsp03::cEsp03_dtor(cEsp03 *this, char a2)
 {
   cEsp::cEsp_dtor_0(this);
   if ( (a2 & 1) != 0 )
@@ -254,21 +259,22 @@ cEsp03 *__thiscall cEsp03::cEsp03_dtor(cEsp03 *this, char a2)
 // FO: 0x001E8C50 | RVA: 0x001E9850 | VA: 0x005E9850 | address: VERIFIED
 // 1.1.0 FO: 0x001E8D80 | RVA: 0x001E9980 | VA: 0x005E9980 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEsp03::move(cEsp03 *this)
+void cEsp03::move(cEsp03 *this)
 {
-  cParts *m_pParts_2C; // ecx
-  uint8_t m_Release_time_31; // al
-  Vec *v4; // ebx
-  uint16_t m_Life_max_B8; // ax
+  cParts *pParts;
+  uint8_t Release_time;
+  Vec *ab;
+  uint16_t Life_max;
 
-  m_pParts_2C = this->m_pParts_2C;
-  if ( m_pParts_2C != pEffParentWorld )
+  pParts = this->m_pParts_2C;
+  if ( pParts != pEffParentWorld )
   {
-    m_Release_time_31 = this->m_Release_time_31;
-    if ( m_Release_time_31 != 0xFF && m_Release_time_31 <= (unsigned int)this->m_Life_time_BA )
+    Release_time = this->m_Release_time_31;
+    if ( Release_time != 0xFF && Release_time <= (uint32_t)this->m_Life_time_BA )
     {
-      cEsp::ApplyMatrix(this, m_pParts_2C->mat_C);
+      cEsp::ApplyMatrix(this, pParts->mat_C);
       this->m_pParts_2C = (cParts *)pEffParentWorld;
     }
   }
@@ -276,11 +282,11 @@ void __thiscall cEsp03::move(cEsp03 *this)
     Esp03_HitWall(this);
   if ( this->m_Pos_start_cnt_B4 <= this->m_Life_time_BA )
   {
-    v4 = &this->m_Free.Pos[this->m_Free.nPos];
-    PSVECAdd(this->m_Free.pBeforePos, &this->m_Speed_40, v4);
+    ab = &this->m_Free.Pos[this->m_Free.nPos];
+    PSVECAdd(this->m_Free.pBeforePos, &this->m_Speed_40, ab);
     PSVECAdd(&this->m_Speed_40, &this->m_Speed_plus_50, &this->m_Speed_40);
     PSVECScale(&this->m_Speed_40, &this->m_Speed_40, this->m_D_speed_4C);
-    this->m_Free.pBeforePos = v4;
+    this->m_Free.pBeforePos = ab;
   }
   if ( this->m_Size_start_cnt_B6 <= this->m_Life_time_BA )
   {
@@ -292,8 +298,8 @@ void __thiscall cEsp03::move(cEsp03 *this)
   this->m_Free.Width = (int)(this->m_Size_mul_7C * this->m_Size_base_x_74 / 33.33333206176758);
   if ( cEsp::ColorUpdate(this) )
   {
-    m_Life_max_B8 = this->m_Life_max_B8;
-    if ( m_Life_max_B8 && m_Life_max_B8 <= this->m_Life_time_BA )
+    Life_max = this->m_Life_max_B8;
+    if ( Life_max && Life_max <= this->m_Life_time_BA )
     {
 LABEL_11:
       PushEsp(this);
@@ -315,6 +321,4 @@ void dynInit_flt_857F7C_plusPi_6FCF50()
 {
   flt_857F7C = flt_8024B4 + 3.141592741012573;
 }
-// 8024B4: using guessed type float flt_8024B4;
-// 857F7C: using guessed type float flt_857F7C;
 

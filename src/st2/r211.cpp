@@ -29,26 +29,26 @@ void r211_DoorMessage()
 // 1.1.0 FO: 0x00462C60 | RVA: 0x00463860 | VA: 0x00863860 | code: same
 // address taken by: R211Init
 //======================================================================
-char __cdecl r211_InspectStatue(int a1)
+char r211_InspectStatue(int a1)
 {
-  uint16_t v1; // ax
+  uint16_t numRet;
 
   if ( a1 )
   {
-    LOBYTE(v1) = a1 - 1;
+    LOBYTE(numRet) = a1 - 1;
     if ( a1 != 1 )
-      return v1;
+      return numRet;
     SceUpCut(0, 7, 0xFFFFFFFF, UP_CUT_ATTR_NONE);
-    v1 = cItemMgr::num_0(&ItemMgr, 0x6Fu);
+    numRet = cItemMgr::num_0(&ItemMgr, ITEM_PAGAN_GRAIL_2);
   }
   else
   {
     SceUpCut(0, 8, 0xFFFFFFFF, UP_CUT_ATTR_NONE);
-    v1 = cItemMgr::num_0(&ItemMgr, 0x6Eu);
+    numRet = cItemMgr::num_0(&ItemMgr, ITEM_PAGAN_GRAIL_1);
   }
-  if ( v1 )
-    LOBYTE(v1) = SubScreenOpen(SS_OPEN_ITEM, SS_ATTR_EVENT);
-  return v1;
+  if ( numRet )
+    LOBYTE(numRet) = SubScreenOpen(SS_OPEN_ITEM, SS_ATTR_EVENT);
+  return numRet;
 }
 
 //======================================================================
@@ -57,10 +57,10 @@ char __cdecl r211_InspectStatue(int a1)
 // 1.1.0 FO: 0x00462CD0 | RVA: 0x004638D0 | VA: 0x008638D0 | code: same
 // called by: r211_CheckUseCup, r211_ShelfOpened
 //======================================================================
-void __cdecl r211_GrateOpenEndProc()
+void r211_GrateOpenEndProc()
 {
-  cObjScr *ObjPtr; // esi
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  cObjScr *ObjPtr;
+  ROOM_SAVE_DATA *RoomSavePtr;
 
   ObjPtr = SmdGetObjPtr(0x1B);
   ObjPtr->be_flag_4 &= ~2u;
@@ -86,7 +86,7 @@ void __cdecl r211_GrateOpenEndProc()
 // 1.1.0 FO: 0x00462DC0 | RVA: 0x004639C0 | VA: 0x008639C0 | code: same
 // address taken by: R211Init
 //======================================================================
-void __cdecl r211_ShelfOpen(int a1)
+void r211_ShelfOpen(int a1)
 {
   if ( a1 )
   {
@@ -105,7 +105,7 @@ void __cdecl r211_ShelfOpen(int a1)
 // 1.1.0 FO: 0x00462E10 | RVA: 0x00463A10 | VA: 0x00863A10 | code: same
 // address taken by: R211Init
 //======================================================================
-void __cdecl r211_ShelfOpened(int a1)
+void r211_ShelfOpened(int a1)
 {
   if ( a1 )
   {
@@ -124,9 +124,9 @@ void __cdecl r211_ShelfOpened(int a1)
 // 1.1.0 FO: 0x00462FD0 | RVA: 0x00463BD0 | VA: 0x00863BD0 | code: same
 // address taken by: R211Init
 //======================================================================
-void __cdecl r211_CheckUseCup(void *a1)
+void r211_CheckUseCup(void *a1)
 {
-  cObjScr *ObjPtr; // esi
+  cObjScr *ObjPtr;
   void (__thiscall *matUpdate)(cCoord *__hidden); // eax
   int v3; // edi
   int v4; // esi
@@ -221,16 +221,16 @@ void __cdecl r211_CheckUseCup(void *a1)
 // 1.1.0 FO: 0x004631E0 | RVA: 0x00463DE0 | VA: 0x00863DE0 | code: same
 // address taken by: prologSt2
 //======================================================================
-void __cdecl R211Init()
+void R211Init()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  cObj *v1; // eax
-  cModel_vtbl *v2; // edx
-  cObj *v3; // eax
-  cModel_vtbl *v4; // edx
-  cObjScr *ObjPtr; // eax
-  int v6; // eax
-  Vec pPos; // [esp+0h] [ebp-10h] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  cObj *obj;
+  cModel_vtbl *v2;
+  cObj *obj2;
+  cModel_vtbl *v4;
+  cObjScr *ObjPtr;
+  int flagsRoom;
+  Vec pPos;
 
   g_R211_work = (R211_WORK_mb *)mem_calloc(4u, 0, 0, 1, 0xDu);
   if ( pG->languageId_4FA3 )
@@ -251,50 +251,50 @@ void __cdecl R211Init()
   {
     SceAtDataSet_exec(4u, SCE_LEVEL_ANY, 0, r211_InspectStatue, 0, 1u);
     SceExec(0x14u, r211_CheckUseCup, 0, 0, SCE_PRIO_2, 0);
-    if ( cItemMgr::num_0(&ItemMgr, 0x6Eu) )
+    if ( cItemMgr::num_0(&ItemMgr, ITEM_PAGAN_GRAIL_1) )
       pG->Flags_ROOM_0_174[0] |= 0x80000000;
   }
   else
   {
     pG->Flags_ROOM_0_174[0] |= 0x80000000;
     SceAtSetEnable(4u, 0);
-    v1 = SetObjSmd(
+    obj = SetObjSmd(
            (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x1F],
            (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x20],
            &stru_826454,
            &stru_87C840,
            0x10u,
            1);
-    if ( v1 )
+    if ( obj )
     {
-      v2 = v1->__vftable;
-      v1->be_flag_4 |= 0x4000u;
-      v2->setNoSuspend(v1, 1);
+      v2 = obj->__vftable;
+      obj->be_flag_4 |= 0x4000u;
+      v2->setNoSuspend(obj, 1);
     }
   }
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x40000000) != 0 )
   {
     pG->Flags_ROOM_0_174[0] |= 0x40000000u;
     SceAtSetEnable(5u, 0);
-    v3 = SetObjSmd(
+    obj2 = SetObjSmd(
            (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x21],
            (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x22],
            &stru_826460,
            &stru_87C840,
            0x10u,
            1);
-    if ( v3 )
+    if ( obj2 )
     {
-      v4 = v3->__vftable;
-      v3->be_flag_4 |= 0x4000u;
-      v4->setNoSuspend(v3, 1);
+      v4 = obj2->__vftable;
+      obj2->be_flag_4 |= 0x4000u;
+      v4->setNoSuspend(obj2, 1);
     }
   }
   else
   {
     SceAtDataSet_exec(5u, SCE_LEVEL_ANY, 0, r211_InspectStatue, (void *)1, 1u);
     SceExec(0x14u, r211_CheckUseCup, (void *)1, 0, SCE_PRIO_2, 0);
-    if ( cItemMgr::num_0(&ItemMgr, 0x6Fu) )
+    if ( cItemMgr::num_0(&ItemMgr, ITEM_PAGAN_GRAIL_2) )
       pG->Flags_ROOM_0_174[0] |= 0x40000000u;
   }
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x20000000) != 0 )
@@ -306,8 +306,8 @@ void __cdecl R211Init()
   {
     SceAtDataSet_exec(0, SCE_LEVEL_ANY, 0, r211_DoorMessage, 0, 1u);
   }
-  v6 = pG->Flags_ROOM_0_174[0];
-  if ( v6 < 0 && (v6 & 0x40000000) != 0 )
+  flagsRoom = pG->Flags_ROOM_0_174[0];
+  if ( flagsRoom < 0 && (flagsRoom & 0x40000000) != 0 )
   {
     setEm(0xAAu, 0xFFFFFFFF, 0, 1, 0);
     setEm(0xABu, 0xFFFFFFFF, 0, 1, 0);
@@ -331,6 +331,4 @@ void dynInit_flt_87C84C_plusPi_7002B0()
 {
   flt_87C84C = flt_826470 + 3.141592741012573;
 }
-// 826470: using guessed type float flt_826470;
-// 87C84C: using guessed type float flt_87C84C;
 

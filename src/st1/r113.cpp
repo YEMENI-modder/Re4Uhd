@@ -33,11 +33,11 @@ void r113_getFile()
 // 1.1.0 FO: 0x004AD950 | RVA: 0x004AE550 | VA: 0x008AE550 | code: same
 // address taken by: R113Init
 //======================================================================
-void __cdecl r113_execHide(int a1)
+void r113_execHide(int a1)
 {
-  cObjScr *ObjPtr; // esi
-  double i; // st7
-  float j; // [esp+Ch] [ebp+8h]
+  cObjScr *ObjPtr;
+  double i;
+  float j;
 
   ObjPtr = SmdGetObjPtr(0x55);
   ObjPtr->be_flag_4 |= 0x20u;
@@ -71,13 +71,13 @@ void __cdecl r113_execHide(int a1)
 // 1.1.0 FO: 0x004ADB10 | RVA: 0x004AE710 | VA: 0x008AE710 | code: same
 // address taken by: r113_EventRideShoulder
 //======================================================================
-void __cdecl r113_EventRideShoulder_end()
+void r113_EventRideShoulder_end()
 {
-  uint32_t SndHandleId_8; // eax
+  uint32_t SndHandleId;
 
-  SndHandleId_8 = g_R113_work->SndHandleId_8;
-  if ( SndHandleId_8 )
-    SndStrReq_0(SndHandleId_8, 8, 0, 0);
+  SndHandleId = g_R113_work->SndHandleId_8;
+  if ( SndHandleId )
+    SndStrReq_0(SndHandleId, 8, 0, 0);
   SceAtDataReset(2u);
   SceAtExecute(2u);
   SceSleep(1u);
@@ -92,22 +92,22 @@ void __cdecl r113_EventRideShoulder_end()
 //======================================================================
 void r113_EventRideShoulder()
 {
-  cPlayer *v0; // esi
-  Vec *p_ang_A0; // esi
-  cSubChar *v2; // edi
-  int v3; // esi
-  int v4; // edi
-  int i; // esi
-  uint32_t SndHandleId_8; // eax
-  float v7; // [esp+Ch] [ebp-8Ch]
-  Vec newPos; // [esp+10h] [ebp-88h] BYREF
-  Vec dst; // [esp+1Ch] [ebp-7Ch] BYREF
-  Vec src; // [esp+28h] [ebp-70h] BYREF
-  Vec v11; // [esp+34h] [ebp-64h] BYREF
-  Vec vec; // [esp+40h] [ebp-58h] BYREF
-  Vec v13; // [esp+4Ch] [ebp-4Ch] BYREF
-  Vec newAng; // [esp+58h] [ebp-40h] BYREF
-  float m[3][4]; // [esp+64h] [ebp-34h] BYREF
+  cPlayer *player;
+  Vec *p_ang;
+  cSubChar *partner;
+  int v3;
+  int v4;
+  int i;
+  uint32_t SndHandleId;
+  float v7;
+  Vec newPos;
+  Vec dst;
+  Vec src;
+  Vec vec2;
+  Vec vec;
+  Vec vec3;
+  Vec newAng;
+  float m[3][4];
 
   SceAtSetEnable(3u, 0);
   pG->Flags_KEY_LOCK_0_52EC[0] |= KYF_R113_TO_R11C_DOOR;
@@ -126,28 +126,28 @@ void r113_EventRideShoulder()
   src.x = 0.0;
   src.y = 0.0;
   src.z = 662.5;
-  v13.x = 100.49;
-  v13.y = 0.0;
-  v13.z = -474.38;
-  v11.x = 0.0;
-  v11.z = 0.0;
-  v11.y = -v7;
-  low_RotMatrix(m, &v11);
+  vec3.x = 100.49;
+  vec3.y = 0.0;
+  vec3.z = -474.38;
+  vec2.x = 0.0;
+  vec2.z = 0.0;
+  vec2.y = -v7;
+  low_RotMatrix(m, &vec2);
   TransMatrix(m, &vec);
   PSMTXMultVec(m, &src, &dst);
-  v0 = pPL;
+  player = pPL;
   cModel::setPos(pPL, &dst);
   newAng.x = 0.0;
   newAng.y = v7;
   newAng.z = 0.0;
-  cModel::setAng(v0, &newAng);
+  cModel::setAng(player, &newAng);
   low_RotMatrix(m, &pPL->ang_A0);
   TransMatrix(m, &dst);
-  PSMTXMultVec(m, &v13, &newPos);
-  p_ang_A0 = &pPL->ang_A0;
-  v2 = pSUB;
+  PSMTXMultVec(m, &vec3, &newPos);
+  p_ang = &pPL->ang_A0;
+  partner = pSUB;
   cModel::setPos(pSUB, &newPos);
-  cModel::setAng(v2, p_ang_A0);
+  cModel::setAng(partner, p_ang);
   cModel::motionSet(pPL, (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x1F]), 0xAu, 0, (MOTION_FLAGS_mb)1u, 0);
   cModel::motionSet(pSUB, (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x20]), 0xAu, 0, (MOTION_FLAGS_mb)1u, 0);
   pSUB->be_flag_4 |= 0x200000u;
@@ -208,15 +208,14 @@ LABEL_15:
     MessageControl::Delete(&cMesCtrl, i);
   g_R113_work->SndHandleId_8 = 0;
   SceSetEventCancel(0, 0, 0, 0xFFFFFFFF, 1);
-  SndHandleId_8 = g_R113_work->SndHandleId_8;
-  if ( SndHandleId_8 )
-    SndStrReq_0(SndHandleId_8, 8, 0, 0);
+  SndHandleId = g_R113_work->SndHandleId_8;
+  if ( SndHandleId )
+    SndStrReq_0(SndHandleId, 8, 0, 0);
   SceAtDataReset(2u);
   SceAtExecute(2u);
   SceSleep(1u);
   SceEventEnd(0);
 }
-// 8276E4: using guessed type float flt_8276E4;
 
 //======================================================================
 // r113_checkAshleyPos
@@ -260,28 +259,28 @@ void r113_DoorCheck()
 // 1.1.0 FO: 0x004AE190 | RVA: 0x004AED90 | VA: 0x008AED90 | code: same
 // address taken by: R113Init
 //======================================================================
-void __cdecl __noreturn r113_ThunderMove()
+void r113_ThunderMove()
 {
-  uint8_t v0; // al
-  GLOBAL_WK *v1; // ecx
-  int v2; // eax
-  double v3; // st7
-  float v4; // [esp+0h] [ebp-8h]
-  float v5; // [esp+0h] [ebp-8h]
-  int v6; // [esp+0h] [ebp-8h]
-  float v7; // [esp+4h] [ebp-4h]
-  float v8; // [esp+4h] [ebp-4h]
+  uint8_t rndRet;
+  GLOBAL_WK *game;
+  int v2;
+  double v3;
+  float v4;
+  float deltaTime;
+  int v6;
+  float v7;
+  float v8;
 
   SceSleep(1u);
-  v0 = Rnd();
-  v1 = pG;
-  v2 = 5 * (v0 % 0x1E) + 0x5A;
+  rndRet = Rnd();
+  game = pG;
+  v2 = 5 * (rndRet % 0x1E) + 0x5A;
   v7 = (float)v2;
   if ( v2 > 1 )
     v7 = 1.0 - pG->deltaTime_70 + v7;
   while ( 1 )
   {
-    v4 = v1->deltaTime_70 + 0.0;
+    v4 = game->deltaTime_70 + 0.0;
     if ( v4 <= (double)v7 )
     {
       v3 = v7;
@@ -289,8 +288,8 @@ void __cdecl __noreturn r113_ThunderMove()
     else
     {
       v3 = v7;
-      v5 = 0.0 - v1->deltaTime_70;
-      if ( v5 < (double)v7 )
+      deltaTime = 0.0 - game->deltaTime_70;
+      if ( deltaTime < (double)v7 )
       {
         if ( EffGetAreaState(7u) )
         {
@@ -306,12 +305,12 @@ void __cdecl __noreturn r113_ThunderMove()
           v8 = 1.0 - pG->deltaTime_70 + v8;
         SceSndCallThunder();
         v3 = v8;
-        v1 = pG;
+        game = pG;
       }
     }
-    v7 = v3 - v1->deltaTime_70;
+    v7 = v3 - game->deltaTime_70;
     SceSleep(1u);
-    v1 = pG;
+    game = pG;
   }
 }
 
@@ -321,14 +320,14 @@ void __cdecl __noreturn r113_ThunderMove()
 // 1.1.0 FO: 0x004AE310 | RVA: 0x004AEF10 | VA: 0x008AEF10 | code: same
 // address taken by: prologSt1
 //======================================================================
-void __cdecl R113Init()
+void R113Init()
 {
-  cEm *v0; // ecx
-  R113_WORK_mb *v1; // esi
-  uint8_t v2; // al
-  cEm *ppEm; // [esp+10h] [ebp-4h] BYREF
+  cEm *em;
+  R113_WORK_mb *r113Work;
+  uint8_t espPullCoreKindRet;
+  cEm *ppEm;
 
-  ppEm = v0;
+  ppEm = em;
   g_R113_work = (R113_WORK_mb *)mem_calloc(0xCu, 0, 0, 1, 0xDu);
   SceExec(0x14u, r113_ThunderMove, 0, 0, SCE_PRIO_2, 0);
   EstSet_0(pPL, 0xFFFFFFFF, 0, 0, 3u, 2u, ESP_CORE_FLAG_NO_DELETE, 0, 0, 0);
@@ -350,10 +349,10 @@ void __cdecl R113Init()
   FlrAtSetDefVal(0, 0, 3u);
   if ( (pG->Flags_ITEM_SET_0_528C[0] & ITF_R103_FILE) == 0 )
   {
-    v1 = g_R113_work;
-    v2 = EspPullCoreKind();
-    v1->espCoreKind_4 = v2;
-    EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 6u, ESP_CORE_FLAG_NO_SUSPEND, v2, 0, 0);
+    r113Work = g_R113_work;
+    espPullCoreKindRet = EspPullCoreKind();
+    r113Work->espCoreKind_4 = espPullCoreKindRet;
+    EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 6u, ESP_CORE_FLAG_NO_SUSPEND, espPullCoreKindRet, 0, 0);
     SceAtDataSet_exec(0x82u, SCE_LEVEL_ANY, 0, r113_getFile, 0, 1u);
   }
 }
@@ -366,7 +365,7 @@ void __cdecl R113Init()
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-void __cdecl wrap_FadeSet_4ADF60(int no, uint32_t time, int a3)
+void wrap_FadeSet_4ADF60(int no, uint32_t time, int a3)
 {
   FadeSet((FADE_NO)no, 0xFFFFFFFF, 0, time, 0, a3 | 0x80000000);
 }
@@ -382,6 +381,4 @@ void dynInit_flt_87D030_plusPi_700870()
 {
   flt_87D030 = flt_8276E0 + 3.141592741012573;
 }
-// 8276E0: using guessed type float flt_8276E0;
-// 87D030: using guessed type float flt_87D030;
 

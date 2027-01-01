@@ -9,10 +9,11 @@
 // FO: 0x0024B6E0 | RVA: 0x0024C2E0 | VA: 0x0064C2E0 | address: VERIFIED
 // 1.1.0 FO: 0x0024B810 | RVA: 0x0024C410 | VA: 0x0064C410 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cItmSys::Init(cItmSys *this)
+void cItmSys::Init(cItmSys *this)
 {
-  unsigned int i; // eax
+  uint32_t i;
 
   for ( i = 0; i < 0x100; ++i )
   {
@@ -26,10 +27,11 @@ void __thiscall cItmSys::Init(cItmSys *this)
 // FO: 0x0024B700 | RVA: 0x0024C300 | VA: 0x0064C300 | address: VERIFIED
 // 1.1.0 FO: 0x0024B830 | RVA: 0x0024C430 | VA: 0x0064C430 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cItmSys::WorkClear(cItmSys *this)
+void cItmSys::WorkClear(cItmSys *this)
 {
-  unsigned int i; // eax
+  uint32_t i;
 
   for ( i = 0; i < 0x100; ++i )
   {
@@ -43,14 +45,16 @@ void __thiscall cItmSys::WorkClear(cItmSys *this)
 // FO: 0x0024B720 | RVA: 0x0024C320 | VA: 0x0064C320 | address: VERIFIED
 // 1.1.0 FO: 0x0024B850 | RVA: 0x0024C450 | VA: 0x0064C450 | code: same
 // called by: nobody found
+// does: Registers the model (BIN) and texture (TPL) addresses of an item model.
+// call: __thiscall
 //======================================================================
-BOOL __thiscall cItmSys::ItmRegist(cItmSys *this, uint32_t pBin, uint32_t pTpl, uint8_t id)
+BOOL cItmSys::ItmRegist(cItmSys *this, uint32_t pBin, uint32_t pTpl, uint8_t id)
 {
-  tagITM_WK *v4; // eax
+  tagITM_WK *p_itm_tbl;
 
-  v4 = &this->m_itm_tbl_0[id];
-  v4->bin_addr_0 = pBin;
-  v4->tpl_addr_4 = pTpl;
+  p_itm_tbl = &this->m_itm_tbl_0[id];
+  p_itm_tbl->bin_addr_0 = pBin;
+  p_itm_tbl->tpl_addr_4 = pTpl;
   return 1;
 }
 
@@ -59,14 +63,15 @@ BOOL __thiscall cItmSys::ItmRegist(cItmSys *this, uint32_t pBin, uint32_t pTpl, 
 // FO: 0x0024B750 | RVA: 0x0024C350 | VA: 0x0064C350 | address: VERIFIED
 // 1.1.0 FO: 0x0024B880 | RVA: 0x0024C480 | VA: 0x0064C480 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-BOOL __thiscall cItmSys::GetBinAddr(cItmSys *this, uint8_t id, uint32_t *pBin_addr)
+BOOL cItmSys::GetBinAddr(cItmSys *this, uint8_t id, uint32_t *pBin_addr)
 {
-  uint32_t bin_addr_0; // eax
+  uint32_t bin_addr;
 
-  bin_addr_0 = this->m_itm_tbl_0[id].bin_addr_0;
-  *pBin_addr = bin_addr_0;
-  return bin_addr_0 != 0;
+  bin_addr = this->m_itm_tbl_0[id].bin_addr_0;
+  *pBin_addr = bin_addr;
+  return bin_addr != 0;
 }
 
 //======================================================================
@@ -74,14 +79,15 @@ BOOL __thiscall cItmSys::GetBinAddr(cItmSys *this, uint8_t id, uint32_t *pBin_ad
 // FO: 0x0024B780 | RVA: 0x0024C380 | VA: 0x0064C380 | address: VERIFIED
 // 1.1.0 FO: 0x0024B8B0 | RVA: 0x0024C4B0 | VA: 0x0064C4B0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-BOOL __thiscall cItmSys::GetTplAddr(cItmSys *this, uint8_t id, uint32_t *pTpl_addr)
+BOOL cItmSys::GetTplAddr(cItmSys *this, uint8_t id, uint32_t *pTpl_addr)
 {
-  uint32_t tpl_addr_4; // eax
+  uint32_t tpl_addr;
 
-  tpl_addr_4 = this->m_itm_tbl_0[id].tpl_addr_4;
-  *pTpl_addr = tpl_addr_4;
-  return tpl_addr_4 != 0;
+  tpl_addr = this->m_itm_tbl_0[id].tpl_addr_4;
+  *pTpl_addr = tpl_addr;
+  return tpl_addr != 0;
 }
 
 //======================================================================
@@ -92,10 +98,10 @@ BOOL __thiscall cItmSys::GetTplAddr(cItmSys *this, uint8_t id, uint32_t *pTpl_ad
 //======================================================================
 BYTE *_ItemGetSonchouHouseKeyModelAddr()
 {
-  char *v0; // eax
+  char *pRoom;
 
-  v0 = (char *)pG->pRoom_40 + pG->pRoom_40[0xD];
-  return (BYTE *)&v0[*((_DWORD *)v0 + 2) + *(_DWORD *)&v0[*((_DWORD *)v0 + 2) + 0x4C]];
+  pRoom = (char *)pG->pRoom_40 + pG->pRoom_40[0xD];
+  return (BYTE *)&pRoom[*((uint32_t *)pRoom + 2) + *(uint32_t *)&pRoom[*((uint32_t *)pRoom + 2) + 0x4C]];
 }
 
 //======================================================================
@@ -103,18 +109,19 @@ BYTE *_ItemGetSonchouHouseKeyModelAddr()
 // FO: 0x0024B7D0 | RVA: 0x0024C3D0 | VA: 0x0064C3D0 | address: VERIFIED
 // 1.1.0 FO: 0x0024B900 | RVA: 0x0024C500 | VA: 0x0064C500 | code: same
 // called by: cItmSys::DataLoad, gameRoomInit
+// does: Allocates and clears the item model table (256 entries) for a room.
 //======================================================================
-void __cdecl ItemModelRoomInit()
+void ItemModelRoomInit()
 {
-  cItmSys *v0; // eax
-  unsigned int i; // ecx
+  cItmSys *itmSys;
+  uint32_t i;
 
-  v0 = (cItmSys *)mem_alloc(0x800u, 0, 0, 1, 0xDu);
-  g_pItemModelSys = v0;
+  itmSys = (cItmSys *)mem_alloc(0x800u, 0, 0, 1, 0xDu);
+  g_pItemModelSys = itmSys;
   for ( i = 0; i < 0x100; ++i )
   {
-    v0->m_itm_tbl_0[i].bin_addr_0 = 0;
-    v0->m_itm_tbl_0[i].tpl_addr_4 = 0;
+    itmSys->m_itm_tbl_0[i].bin_addr_0 = 0;
+    itmSys->m_itm_tbl_0[i].tpl_addr_4 = 0;
   }
 }
 
@@ -124,13 +131,13 @@ void __cdecl ItemModelRoomInit()
 // 1.1.0 FO: 0x0024B950 | RVA: 0x0024C550 | VA: 0x0064C550 | code: same
 // called by: nobody found
 //======================================================================
-BOOL __cdecl ItemGetBinAddr(uint8_t id, uint32_t *pBin_addr)
+BOOL ItemGetBinAddr(uint8_t id, uint32_t *pBin_addr)
 {
-  uint32_t bin_addr_0; // eax
+  uint32_t bin_addr;
 
-  bin_addr_0 = g_pItemModelSys->m_itm_tbl_0[id].bin_addr_0;
-  *pBin_addr = bin_addr_0;
-  return bin_addr_0 != 0;
+  bin_addr = g_pItemModelSys->m_itm_tbl_0[id].bin_addr_0;
+  *pBin_addr = bin_addr;
+  return bin_addr != 0;
 }
 
 //======================================================================
@@ -139,13 +146,13 @@ BOOL __cdecl ItemGetBinAddr(uint8_t id, uint32_t *pBin_addr)
 // 1.1.0 FO: 0x0024B980 | RVA: 0x0024C580 | VA: 0x0064C580 | code: same
 // called by: nobody found
 //======================================================================
-BOOL __cdecl ItemGetTplAddr(uint8_t id, uint32_t *pTpl_addr)
+BOOL ItemGetTplAddr(uint8_t id, uint32_t *pTpl_addr)
 {
-  uint32_t tpl_addr_4; // eax
+  uint32_t tpl_addr;
 
-  tpl_addr_4 = g_pItemModelSys->m_itm_tbl_0[id].tpl_addr_4;
-  *pTpl_addr = tpl_addr_4;
-  return tpl_addr_4 != 0;
+  tpl_addr = g_pItemModelSys->m_itm_tbl_0[id].tpl_addr_4;
+  *pTpl_addr = tpl_addr;
+  return tpl_addr != 0;
 }
 
 //======================================================================
@@ -153,21 +160,22 @@ BOOL __cdecl ItemGetTplAddr(uint8_t id, uint32_t *pTpl_addr)
 // FO: 0x0024B880 | RVA: 0x0024C480 | VA: 0x0064C480 | address: VERIFIED
 // 1.1.0 FO: 0x0024B9B0 | RVA: 0x0024C5B0 | VA: 0x0064C5B0 | code: same
 // called by: R207Init, R223Init, R31cInit, SceAtCreateItemAt, r207_WallMove, r309_setEffOnEm, r327_SetSwitchDisable, sceAtSetItem
+// does: Returns the model and texture addresses of an item model; 0 if it is not loaded.
 //======================================================================
-BOOL __cdecl ItemGetBinTplAddr(uint8_t id, uint32_t *pBin_addr, uint32_t *pTpl_addr)
+BOOL ItemGetBinTplAddr(uint8_t id, uint32_t *pBin_addr, uint32_t *pTpl_addr)
 {
-  tagITM_WK *v3; // ecx
-  BOOL result; // eax
-  uint32_t tpl_addr_4; // ecx
+  tagITM_WK *p_itm_tbl;
+  BOOL result;
+  uint32_t tpl_addr;
 
-  v3 = &g_pItemModelSys->m_itm_tbl_0[id];
-  result = v3->bin_addr_0;
-  *pBin_addr = v3->bin_addr_0;
+  p_itm_tbl = &g_pItemModelSys->m_itm_tbl_0[id];
+  result = p_itm_tbl->bin_addr_0;
+  *pBin_addr = p_itm_tbl->bin_addr_0;
   if ( result )
   {
-    tpl_addr_4 = v3->tpl_addr_4;
-    *pTpl_addr = tpl_addr_4;
-    return tpl_addr_4 != 0;
+    tpl_addr = p_itm_tbl->tpl_addr_4;
+    *pTpl_addr = tpl_addr;
+    return tpl_addr != 0;
   }
   return result;
 }
@@ -177,27 +185,28 @@ BOOL __cdecl ItemGetBinTplAddr(uint8_t id, uint32_t *pBin_addr, uint32_t *pTpl_a
 // FO: 0x0024B8C0 | RVA: 0x0024C4C0 | VA: 0x0064C4C0 | address: VERIFIED
 // 1.1.0 FO: 0x0024B9F0 | RVA: 0x0024C5F0 | VA: 0x0064C5F0 | code: same
 // called by: ItemModelDataLoad
+// call: __thiscall
 //======================================================================
-BOOL __thiscall cItmSys::DataLoad(cItmSys *this, uint32_t data_addr)
+BOOL cItmSys::DataLoad(cItmSys *this, uint32_t data_addr)
 {
-  _DWORD *v2; // esi
-  uint32_t v3; // edx
-  uint32_t v4; // ebx
-  unsigned int v5; // edi
-  _WORD *v6; // esi
-  uint32_t v7; // eax
-  _DWORD *v8; // ecx
-  uint32_t v9; // eax
-  tagITM_WK *v10; // edx
-  uint32_t v11; // ebx
-  unsigned int *v13; // [esp+Ch] [ebp-Ch]
-  uint32_t v14; // [esp+10h] [ebp-8h]
-  uint32_t i; // [esp+14h] [ebp-4h]
-  uint32_t data_addra; // [esp+20h] [ebp+8h]
+  uint32_t *v2;
+  uint32_t v3;
+  uint32_t v4;
+  uint32_t v5;
+  uint16_t *v6;
+  uint32_t v7;
+  uint32_t *v8;
+  uint32_t v9;
+  tagITM_WK *p_itm_tbl;
+  uint32_t v11;
+  uint32_t *v13;
+  uint32_t v14;
+  uint32_t i;
+  uint32_t data_addra;
 
-  v2 = (_DWORD *)(data_addr + *(_DWORD *)(data_addr + 4));
-  v3 = data_addr + *(_DWORD *)(data_addr + 8);
-  v4 = data_addr + *(_DWORD *)(data_addr + 0xC);
+  v2 = (uint32_t *)(data_addr + *(uint32_t *)(data_addr + 4));
+  v3 = data_addr + *(uint32_t *)(data_addr + 8);
+  v4 = data_addr + *(uint32_t *)(data_addr + 0xC);
   v5 = 0;
   v13 = v2;
   v14 = v3;
@@ -206,15 +215,15 @@ BOOL __thiscall cItmSys::DataLoad(cItmSys *this, uint32_t data_addr)
   {
     v6 = v2 + 1;
     v7 = v4 - v3;
-    v8 = (_DWORD *)(v3 + 4);
+    v8 = (uint32_t *)(v3 + 4);
     for ( i = v4 - v3; ; v7 = i )
     {
-      v9 = v4 + *(_DWORD *)((char *)v8 + v7);
-      v10 = &g_pItemModelSys->m_itm_tbl_0[(unsigned __int8)*v6];
+      v9 = v4 + *(uint32_t *)((char *)v8 + v7);
+      p_itm_tbl = &g_pItemModelSys->m_itm_tbl_0[(uint8_t)*v6];
       v11 = v14 + *v8;
-      v10->tpl_addr_4 = v9;
+      p_itm_tbl->tpl_addr_4 = v9;
       ++v5;
-      v10->bin_addr_0 = v11;
+      p_itm_tbl->bin_addr_0 = v11;
       v6 += 4;
       ++v8;
       if ( v5 >= *v13 )
@@ -231,7 +240,7 @@ BOOL __thiscall cItmSys::DataLoad(cItmSys *this, uint32_t data_addr)
 // 1.1.0 FO: 0x0024BAA0 | RVA: 0x0024C6A0 | VA: 0x0064C6A0 | code: same
 // called by: gameRoomInit
 //======================================================================
-BOOL __cdecl ItemModelDataLoad(uint32_t data_addr)
+BOOL ItemModelDataLoad(uint32_t data_addr)
 {
   return cItmSys::DataLoad(g_pItemModelSys, data_addr);
 }

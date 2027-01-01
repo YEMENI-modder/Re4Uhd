@@ -37,37 +37,37 @@ void R50cEventS00_mb()
 // 1.1.0 FO: 0x003B1470 | RVA: 0x003B2070 | VA: 0x007B2070 | code: same
 // address taken by: R50cInit
 //======================================================================
-void __cdecl __noreturn R50a_Event_Function_2070()
+void R50a_Event_Function_2070()
 {
-  R50C_WORK_mb *v0; // eax
-  double v2; // st7
-  R50C_WORK_mb *v3; // eax
-  bool v4; // cc
-  uint32_t v5; // eax
+  R50C_WORK_mb *r50cWork;
+  double fRand0Ret;
+  R50C_WORK_mb *r50cWork2;
+  bool flag;
+  uint32_t sndCallRet;
 
-  v0 = g_R50c_work;
+  r50cWork = g_R50c_work;
   g_R50c_work->field_4 = 0xF0;
   while ( 1 )
   {
-    if ( v0->field_4-- == 1 )
+    if ( r50cWork->field_4-- == 1 )
     {
-      v2 = fRand0_1();
-      v3 = g_R50c_work;
-      v4 = g_R50c_work->field_C <= 8;
-      g_R50c_work->field_4 = (__int64)(v2 * 60.0) + 0x3C;
-      if ( v4 )
+      fRand0Ret = fRand0_1();
+      r50cWork2 = g_R50c_work;
+      flag = g_R50c_work->field_C <= 8;
+      g_R50c_work->field_4 = (int64_t)(fRand0Ret * 60.0) + 0x3C;
+      if ( flag )
       {
-        v5 = SndCall(6u, 6u, &pSUB->pos_94, 0, 0, 0);
+        sndCallRet = SndCall(6u, 6u, &pSUB->pos_94, 0, 0, 0);
       }
       else
       {
-        v3->field_C = 0;
-        v5 = SndCall(6u, 5u, &pSUB->pos_94, 0, 0, 0);
+        r50cWork2->field_C = 0;
+        sndCallRet = SndCall(6u, 5u, &pSUB->pos_94, 0, 0, 0);
       }
-      g_R50c_work->SndHandleId_0 = v5;
+      g_R50c_work->SndHandleId_0 = sndCallRet;
     }
     SceSleep(1u);
-    v0 = g_R50c_work;
+    r50cWork = g_R50c_work;
   }
 }
 
@@ -77,9 +77,9 @@ void __cdecl __noreturn R50a_Event_Function_2070()
 // 1.1.0 FO: 0x003B1540 | RVA: 0x003B2140 | VA: 0x007B2140 | code: same
 // address taken by: R50cInit
 //======================================================================
-void __cdecl Evt_R60CS00_Func_R50C(Event *pEvent)
+void Evt_R60CS00_Func_R50C(Event *pEvent)
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
 
   if ( pEvent->FuncType_F0 == 3 )
   {
@@ -94,9 +94,9 @@ void __cdecl Evt_R60CS00_Func_R50C(Event *pEvent)
 // 1.1.0 FO: 0x003B1580 | RVA: 0x003B2180 | VA: 0x007B2180 | code: same
 // address taken by: R50cInit
 //======================================================================
-void __cdecl Evt_R206S00_Func_R50C(Event *pEvent)
+void Evt_R206S00_Func_R50C(Event *pEvent)
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
 
   if ( pEvent->FuncType_F0 == 3 )
   {
@@ -111,7 +111,7 @@ void __cdecl Evt_R206S00_Func_R50C(Event *pEvent)
 // 1.1.0 FO: 0x003B15C0 | RVA: 0x003B21C0 | VA: 0x007B21C0 | code: same
 // address taken by: R50cInit
 //======================================================================
-void __cdecl Evt_R60CS01_Func_R50C(Event *pEvent)
+void Evt_R60CS01_Func_R50C(Event *pEvent)
 {
   if ( pEvent->FuncType_F0 == 2 )
     FadeSet(FADE_NO_SCENARIO, 0, 0xFF000000, 0, 0, 0);
@@ -123,9 +123,9 @@ void __cdecl Evt_R60CS01_Func_R50C(Event *pEvent)
 // 1.1.0 FO: 0x003B1610 | RVA: 0x003B2210 | VA: 0x007B2210 | code: same
 // address taken by: prologSt5
 //======================================================================
-void __cdecl R50cInit()
+void R50cInit()
 {
-  Vec newPos; // [esp+4h] [ebp-10h] BYREF
+  Vec newPos;
 
   newPos.x = 0.0;
   newPos.y = 0.0;
@@ -157,6 +157,4 @@ void dynInit_flt_87BD94_plusPi_6FF560()
 {
   flt_87BD94 = flt_81E71C + 3.141592741012573;
 }
-// 81E71C: using guessed type float flt_81E71C;
-// 87BD94: using guessed type float flt_87BD94;
 

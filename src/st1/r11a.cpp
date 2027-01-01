@@ -16,14 +16,13 @@ float flt_87D108; // weak | EXE VA 0x00C79888 (1.1.0: 0x00C7D108) VERIFIED
 // 1.1.0 FO: 0x004C3680 | RVA: 0x004C4280 | VA: 0x008C4280 | code: same
 // address taken by: prologSt1
 //======================================================================
-void __cdecl R11aInit()
+void R11aInit()
 {
   g_R11a_work = (int)mem_calloc(1u, 0, 0, 1, 0xDu);
   EstSet_0(pPL, 0xFFFFFFFF, 0, 0, 3u, 2u, ESP_CORE_FLAG_NONE, 0, pPL, 0);
   EstSet_0(pPL, 0xFFFFFFFF, 0, 0, 1u, 0, ESP_CORE_FLAG_NONE, 0, pPL, 0);
   cEatMgr::registEffInfo(&EatMgr, EAT_ET_WATER, &stru_72E298);
 }
-// 87D104: using guessed type int g_R11a_work;
 
 //======================================================================
 // dynInit_flt_87D108_plusPi_7009D0
@@ -36,6 +35,4 @@ void dynInit_flt_87D108_plusPi_7009D0()
 {
   flt_87D108 = flt_827A20 + 3.141592741012573;
 }
-// 827A20: using guessed type float flt_827A20;
-// 87D108: using guessed type float flt_87D108;
 

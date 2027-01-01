@@ -14,25 +14,26 @@ char byte_8790D4; // weak | EXE VA 0x00C75854 (1.1.0: 0x00C790D4) VERIFIED
 // FO: 0x0031DBF0 | RVA: 0x0031E7F0 | VA: 0x0071E7F0 | address: VERIFIED
 // 1.1.0 FO: 0x0031EAE0 | RVA: 0x0031F6E0 | VA: 0x0071F6E0 | code: same
 // called by: obj15_R1_Set
+// call: void __usercall obj15BarrelMove(cObjGatling *pObj@<esi>)
 //======================================================================
-void __usercall obj15BarrelMove(cObjGatling *pObj@<esi>)
+void obj15BarrelMove(cObjGatling *pObj)
 {
-  bool v1; // zf
-  cParts *PartsPtr; // edi
-  cParts *v3; // edi
-  float src; // [esp+8h] [ebp-20h]
-  float v5; // [esp+8h] [ebp-20h]
-  float v6; // [esp+8h] [ebp-20h]
-  float v7; // [esp+8h] [ebp-20h]
-  Vec a_b; // [esp+Ch] [ebp-1Ch] BYREF
-  Vec a; // [esp+18h] [ebp-10h] BYREF
+  bool flag;
+  cParts *PartsPtr;
+  cParts *part;
+  float src;
+  float sqrtfRet;
+  float atan2fRet;
+  float v7;
+  Vec a_b;
+  Vec a;
 
   if ( !pObj->ptarget_364 )
     pObj->ptarget_364 = pPL;
-  v1 = pObj->pEm_360 == 0;
+  flag = pObj->pEm_360 == 0;
   a = pObj->ptarget_364->pos_94;
   a.y = a.y + 1400.0;
-  if ( v1 )
+  if ( flag )
   {
     if ( pObj->Se_on_348 )
     {
@@ -46,15 +47,15 @@ void __usercall obj15BarrelMove(cObjGatling *pObj@<esi>)
     PartsPtr = cModel::getPartsPtr(pObj, 2);
     PSVECSubtract(&a, &PartsPtr->world_70, &a_b);
     src = a_b.z * a_b.z + a_b.x * a_b.x;
-    v5 = SQRTF(src);
-    v6 = atan2f(v5, a_b.y);
-    PartsPtr->ang_A0.x = -v6 * 0.1000000014901161 + PartsPtr->ang_A0.x * 0.8999999761581421;
+    sqrtfRet = SQRTF(src);
+    atan2fRet = atan2f(sqrtfRet, a_b.y);
+    PartsPtr->ang_A0.x = -atan2fRet * 0.1000000014901161 + PartsPtr->ang_A0.x * 0.8999999761581421;
     if ( pObj->Fire_go_339 && pG->playerHpCur_4FB4 > 0 )
     {
-      v3 = cModel::getPartsPtr(pObj, 3);
-      v7 = v3->ang_A0.z + 0.2094395160675049;
-      v3->ang_A0.z = v7;
-      v3->ang_A0.z = LIMIT_ANGLE(v7);
+      part = cModel::getPartsPtr(pObj, 3);
+      v7 = part->ang_A0.z + 0.2094395160675049;
+      part->ang_A0.z = v7;
+      part->ang_A0.z = LIMIT_ANGLE(v7);
       if ( !pObj->Se_on_348 )
       {
         pObj->Se_on_348 = 1;
@@ -79,8 +80,9 @@ void __usercall obj15BarrelMove(cObjGatling *pObj@<esi>)
 // FO: 0x0031DE60 | RVA: 0x0031EA60 | VA: 0x0071EA60 | address: VERIFIED
 // 1.1.0 FO: 0x0031ED50 | RVA: 0x0031F950 | VA: 0x0071F950 | code: same
 // called by: obj15_R1_Set
+// call: void __usercall obj15MatCalc(cObjGatling *pObj@<esi>)
 //======================================================================
-void __usercall obj15MatCalc(cObjGatling *pObj@<esi>)
+void obj15MatCalc(cObjGatling *pObj)
 {
   if ( !pObj->ptarget_364 )
     pObj->ptarget_364 = pPL;
@@ -98,22 +100,23 @@ void __usercall obj15MatCalc(cObjGatling *pObj@<esi>)
 // FO: 0x0031DEE0 | RVA: 0x0031EAE0 | VA: 0x0071EAE0 | address: VERIFIED
 // 1.1.0 FO: 0x0031EDD0 | RVA: 0x0031F9D0 | VA: 0x0071F9D0 | code: same
 // called by: obj15_R1_Set
+// call: BOOL __usercall obj15GunHitck@<eax>(cObjGatling *pObj@<ecx>)
 //======================================================================
-BOOL __usercall obj15GunHitck@<eax>(cObjGatling *pObj@<ecx>)
+BOOL obj15GunHitck(cObjGatling *pObj)
 {
-  float *v2; // edi
-  YARARE_INFO *v3; // edi
-  BOOL v4; // esi
-  uint32_t pAttr; // [esp+14h] [ebp-70h] BYREF
-  float v7; // [esp+18h] [ebp-6Ch]
-  Vec b; // [esp+1Ch] [ebp-68h] BYREF
-  ATK_INFO pAtk; // [esp+28h] [ebp-5Ch] BYREF
-  Vec a_b; // [esp+38h] [ebp-4Ch] BYREF
-  Vec pAng; // [esp+44h] [ebp-40h] BYREF
-  Vec a; // [esp+50h] [ebp-34h] BYREF
-  Vec src; // [esp+5Ch] [ebp-28h] BYREF
-  Vec pPos2; // [esp+68h] [ebp-1Ch] BYREF
-  Vec dst; // [esp+74h] [ebp-10h] BYREF
+  float *v2;
+  YARARE_INFO *yarareInfo;
+  BOOL v4;
+  uint32_t pAttr;
+  float src2;
+  Vec b;
+  ATK_INFO pAtk;
+  Vec a_b;
+  Vec pAng;
+  Vec a;
+  Vec src;
+  Vec pPos2;
+  Vec dst;
 
   EstSet_0(pObj, 0xFFFFFFFF, 0, 0, 1u, 0x1Fu, ESP_CORE_FLAG_NONE, 0, pObj, 0);
   SndCall(6u, 9u, &pObj->pos_94, 0, 0, 0);
@@ -126,29 +129,29 @@ BOOL __usercall obj15GunHitck@<eax>(cObjGatling *pObj@<ecx>)
   v2 = cModel::getPartsPtr(pObj, 2)->mat_C[0];
   PSMTXMultVec((const float (*)[4])v2, &dst, &dst);
   PSMTXMultVec((const float (*)[4])v2, &pPos2, &pPos2);
-  PlWepHitCheck2(0, &dst, &pPos2, 0xCu, 3u, 6000.0);
-  v3 = EmAtkLineHitCk(&dst, &pPos2, &a, &src, &pAttr);
-  if ( v3 )
+  PlWepHitCheck2(0, &dst, &pPos2, WEP_CHICAGO_TYPEWRITER, 3u, 6000.0);
+  yarareInfo = EmAtkLineHitCk(&dst, &pPos2, &a, &src, &pAttr);
+  if ( yarareInfo )
   {
     VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 7u, 1u);
     SndCall(6u, 0x15u, &pPL->pos_94, 0, 0, 0);
     QuakeExec(0, 0, 5, 22.0, 2u);
     EmPlBloodSet2((cEm *)pObj, &pObj->pos_94, 1u, 1u, 0x1Cu);
     pAtk = Obj15_atk_info_tbl;
-    EmAtkSetDamagePL(v3, &pAtk, &dst, &pPos2);
+    EmAtkSetDamagePL(yarareInfo, &pAtk, &dst, &pPos2);
     return 1;
   }
   else
   {
     v4 = EatGetEffectType(pAttr) != EAT_ET_NORMAL;
-    if ( pG->curRoomId_4FAC == 0x320 || v4 )
+    if ( pG->curRoomId_4FAC == ROOM_R320 || v4 )
     {
-      v7 = src.z * src.z + src.x * src.x;
-      v7 = SQRTF(v7);
-      v7 = atan2f(v7, src.y);
-      pAng.x = -v7;
-      v7 = atan2f(src.z, src.x);
-      pAng.y = v7;
+      src2 = src.z * src.z + src.x * src.x;
+      src2 = SQRTF(src2);
+      src2 = atan2f(src2, src.y);
+      pAng.x = -src2;
+      src2 = atan2f(src.z, src.x);
+      pAng.y = src2;
       pAng.z = 0.0;
       PSVECScale(&src, &b, 30.0);
       PSVECAdd(&a, &b, &a);
@@ -168,15 +171,15 @@ BOOL __usercall obj15GunHitck@<eax>(cObjGatling *pObj@<ecx>)
     return 0;
   }
 }
-// 8790D4: using guessed type char byte_8790D4;
 
 //======================================================================
 // cObjGatling::setRide
 // FO: 0x0031E270 | RVA: 0x0031EE70 | VA: 0x0071EE70 | address: VERIFIED
 // 1.1.0 FO: 0x0031F160 | RVA: 0x0031FD60 | VA: 0x0071FD60 | code: same
 // called by: cEm10::setGatling
+// call: __thiscall
 //======================================================================
-void __thiscall cObjGatling::setRide(cObjGatling *this, cEm *pEm)
+void cObjGatling::setRide(cObjGatling *this, cEm *pEm)
 {
   this->pEm_360 = pEm;
 }
@@ -186,8 +189,9 @@ void __thiscall cObjGatling::setRide(cObjGatling *this, cEm *pEm)
 // FO: 0x0031E290 | RVA: 0x0031EE90 | VA: 0x0071EE90 | address: VERIFIED
 // 1.1.0 FO: 0x0031F180 | RVA: 0x0031FD80 | VA: 0x0071FD80 | code: same
 // called by: R320Main, em10_R1_R209Gatling, r320_appear_g, r348_appear_g
+// call: __thiscall
 //======================================================================
-void __thiscall cObjGatling::setFire(cObjGatling *this)
+void cObjGatling::setFire(cObjGatling *this)
 {
   this->Fire_ready_338 = 1;
 }
@@ -197,8 +201,9 @@ void __thiscall cObjGatling::setFire(cObjGatling *this)
 // FO: 0x0031E2A0 | RVA: 0x0031EEA0 | VA: 0x0071EEA0 | address: VERIFIED
 // 1.1.0 FO: 0x0031F190 | RVA: 0x0031FD90 | VA: 0x0071FD90 | code: same
 // called by: R320Main, em10_R1_R209Gatling, r320_appear_g, r348_appear_g
+// call: __thiscall
 //======================================================================
-void __thiscall cObjGatling::stopFire(cObjGatling *this)
+void cObjGatling::stopFire(cObjGatling *this)
 {
   this->Fire_go_339 = 0;
 }
@@ -208,8 +213,9 @@ void __thiscall cObjGatling::stopFire(cObjGatling *this)
 // FO: 0x0031E2B0 | RVA: 0x0031EEB0 | VA: 0x0071EEB0 | address: VERIFIED
 // 1.1.0 FO: 0x0031F1A0 | RVA: 0x0031FDA0 | VA: 0x0071FDA0 | code: same
 // called by: em10_R1_R209Gatling
+// call: __thiscall
 //======================================================================
-BOOL __thiscall cObjGatling::ckReload(cObjGatling *this)
+BOOL cObjGatling::ckReload(cObjGatling *this)
 {
   return this->Fire_num_33A == 0;
 }
@@ -219,8 +225,9 @@ BOOL __thiscall cObjGatling::ckReload(cObjGatling *this)
 // FO: 0x0031E2C0 | RVA: 0x0031EEC0 | VA: 0x0071EEC0 | address: VERIFIED
 // 1.1.0 FO: 0x0031F1B0 | RVA: 0x0031FDB0 | VA: 0x0071FDB0 | code: same
 // called by: em10_R1_R209Gatling
+// call: __thiscall
 //======================================================================
-void __thiscall cObjGatling::setReload(cObjGatling *this)
+void cObjGatling::setReload(cObjGatling *this)
 {
   this->Fire_num_33A = 0x28;
 }
@@ -231,43 +238,43 @@ void __thiscall cObjGatling::setReload(cObjGatling *this)
 // 1.1.0 FO: 0x0031F1C0 | RVA: 0x0031FDC0 | VA: 0x0071FDC0 | code: same
 // called by: cObjGatling::move
 //======================================================================
-void __cdecl obj15DmCk(cObjGatling *pObj)
+void obj15DmCk(cObjGatling *pObj)
 {
-  cEmHit **pHit_354; // esi
-  uint32_t v3; // edi
-  cObjGatling *pObja; // [esp+Ch] [ebp+8h]
+  cEmHit **pHit;
+  uint32_t ckDmgWeaponRet;
+  cObjGatling *pObja;
 
   if ( pObj->r_no_0_FC != 1 || pObj->r_no_1_FD != 1 )
   {
     pObja = 0;
-    pHit_354 = pObj->pHit_354;
+    pHit = pObj->pHit_354;
     do
     {
-      if ( *pHit_354 )
+      if ( *pHit )
       {
-        v3 = cEmHit::ckDmgWeapon(*pHit_354);
-        cEmHit::clearDmgWeapon(*pHit_354);
-        if ( v3 )
+        ckDmgWeaponRet = cEmHit::ckDmgWeapon(*pHit);
+        cEmHit::clearDmgWeapon(*pHit);
+        if ( ckDmgWeaponRet )
         {
-          if ( v3 == 0xD || v3 == 0x12 )
+          if ( ckDmgWeaponRet == 0xD || ckDmgWeaponRet == 0x12 )
           {
             if ( !pObj->Break_mode_33B )
             {
-              *(_DWORD *)&pObj->r_no_0_FC = 0x101;
+              *(uint32_t *)&pObj->r_no_0_FC = 0x101;
               return;
             }
           }
           else
           {
-            EmDmBloodSet2(*pHit_354, 1u, 0x1Du, 0, ESP_CORE_FLAG_NONE, 0);
+            EmDmBloodSet2(*pHit, 1u, 0x1Du, 0, ESP_CORE_FLAG_NONE, 0);
             SndCall(6u, 0x16u, &pObj->pos_94, 0, 0, 0);
           }
         }
       }
-      ++pHit_354;
+      ++pHit;
       pObja = (cObjGatling *)((char *)pObja + 1);
     }
-    while ( (unsigned int)pObja < 3 );
+    while ( (uint32_t)pObja < 3 );
   }
 }
 
@@ -276,8 +283,9 @@ void __cdecl obj15DmCk(cObjGatling *pObj)
 // FO: 0x0031E3B0 | RVA: 0x0031EFB0 | VA: 0x0071EFB0 | address: VERIFIED
 // 1.1.0 FO: 0x0031F2A0 | RVA: 0x0031FEA0 | VA: 0x0071FEA0 | code: same
 // called by: R320Init, R348Init, r209_GatlingAppear, r232_GatlingAppear_mb, r320_Gatling2_set, r348_Gatling2_set
+// call: __thiscall
 //======================================================================
-void __thiscall cObjGatling::setEat(cObjGatling *this, cSatFile *room_eat, uint32_t set_eat)
+void cObjGatling::setEat(cObjGatling *this, cSatFile *room_eat, uint32_t set_eat)
 {
   this->cpEat_350 = cSatMgr::create(&EatMgr, room_eat, 0, &this->pos_94, &this->ang_A0, set_eat);
 }
@@ -287,8 +295,9 @@ void __thiscall cObjGatling::setEat(cObjGatling *this, cSatFile *room_eat, uint3
 // FO: 0x0031E3F0 | RVA: 0x0031EFF0 | VA: 0x0071EFF0 | address: VERIFIED
 // 1.1.0 FO: 0x0031F2E0 | RVA: 0x0031FEE0 | VA: 0x0071FEE0 | code: same
 // called by: R320Init, R348Init, r320_Gatling2_set, r348_Gatling2_set
+// call: __thiscall
 //======================================================================
-void __thiscall cObjGatling::setMaxRot(cObjGatling *this, float rot_max)
+void cObjGatling::setMaxRot(cObjGatling *this, float rot_max)
 {
   this->Rot_max_340 = rot_max;
 }
@@ -298,10 +307,11 @@ void __thiscall cObjGatling::setMaxRot(cObjGatling *this, float rot_max)
 // FO: 0x0031E410 | RVA: 0x0031F010 | VA: 0x0071F010 | address: VERIFIED
 // 1.1.0 FO: 0x0031F300 | RVA: 0x0031FF00 | VA: 0x0071FF00 | code: same
 // called by: em10_R1_R209Gatling
+// call: __thiscall
 //======================================================================
-BOOL __thiscall cObjGatling::ckBreak(cObjGatling *this)
+BOOL cObjGatling::ckBreak(cObjGatling *this)
 {
-  BOOL result; // eax
+  BOOL result;
 
   result = 1;
   if ( this->r_no_0_FC != 1 || this->r_no_1_FD != 1 )
@@ -314,8 +324,9 @@ BOOL __thiscall cObjGatling::ckBreak(cObjGatling *this)
 // FO: 0x0031E430 | RVA: 0x0031F030 | VA: 0x0071F030 | address: VERIFIED
 // 1.1.0 FO: 0x0031F320 | RVA: 0x0031FF20 | VA: 0x0071FF20 | code: same
 // called by: R320Init, R348Init, r320_Gatling2_set, r320_appear_a, r320_appear_d, r320_appear_g, r348_Gatling2_set, r348_appear_a (+2 more)
+// call: __thiscall
 //======================================================================
-void __thiscall cObjGatling::setBreakMode(cObjGatling *this, uint8_t mode)
+void cObjGatling::setBreakMode(cObjGatling *this, uint8_t mode)
 {
   this->Break_mode_33B = mode;
 }
@@ -326,30 +337,30 @@ void __thiscall cObjGatling::setBreakMode(cObjGatling *this, uint8_t mode)
 // 1.1.0 FO: 0x0031F340 | RVA: 0x0031FF40 | VA: 0x0071FF40 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl obj15_R1_Set(cObjGatling *pObj)
+void obj15_R1_Set(cObjGatling *pObj)
 {
-  cEm *ptarget_364; // eax
-  double v3; // st7
-  double v4; // st7
-  double v5; // st7
-  unsigned int Fire_timer_336; // eax
-  uint8_t Fire_num_33A; // al
-  float pObjb; // [esp+24h] [ebp+8h]
-  float pObja; // [esp+24h] [ebp+8h]
-  float pObjc; // [esp+24h] [ebp+8h]
-  float pObjd; // [esp+24h] [ebp+8h]
-  float pObje; // [esp+24h] [ebp+8h]
-  float pObjf; // [esp+24h] [ebp+8h]
-  float pObjg; // [esp+24h] [ebp+8h]
-  float pObjh; // [esp+24h] [ebp+8h]
-  float pObji; // [esp+24h] [ebp+8h]
-  float pObjj; // [esp+24h] [ebp+8h]
+  cEm *ptarget;
+  double pos_z;
+  double v4;
+  double v5;
+  uint32_t Fire_timer;
+  uint8_t Fire_num;
+  float pObjb;
+  float pObja;
+  float pObjc;
+  float pObjd;
+  float pObje;
+  float pObjf;
+  float pObjg;
+  float pObjh;
+  float pObji;
+  float pObjj;
 
   if ( !pObj->ptarget_364 )
     pObj->ptarget_364 = pPL;
   switch ( pObj->r_no_2_FE )
   {
-    case 0u:
+    case 0:
       pObj->Fire_timer_336 = 0;
       pObj->Fire_go_339 = 0;
       if ( pObj->pEm_360 && pObj->Fire_ready_338 )
@@ -362,11 +373,11 @@ void __cdecl obj15_R1_Set(cObjGatling *pObj)
         goto LABEL_7;
       }
       break;
-    case 1u:
+    case 1:
 LABEL_7:
-      ptarget_364 = pObj->ptarget_364;
-      v3 = pObj->pos_94.z - ptarget_364->pos_94.z;
-      pObjb = v3 * v3 + (pObj->pos_94.x - ptarget_364->pos_94.x) * (pObj->pos_94.x - ptarget_364->pos_94.x);
+      ptarget = pObj->ptarget_364;
+      pos_z = pObj->pos_94.z - ptarget->pos_94.z;
+      pObjb = pos_z * pos_z + (pObj->pos_94.x - ptarget->pos_94.x) * (pObj->pos_94.x - ptarget->pos_94.x);
       pObja = SQRTF(pObjb);
       if ( pObja < 5000.0 )
         pObja = 5000.0;
@@ -403,12 +414,12 @@ LABEL_7:
         ++pObj->r_no_2_FE;
       }
       break;
-    case 2u:
+    case 2:
       pObj->Timer_330 = 30.0;
       pObj->Timer_330 = 1.0 - pG->deltaTime_70 + 30.0;
       ++pObj->r_no_2_FE;
       goto LABEL_19;
-    case 3u:
+    case 3:
 LABEL_19:
       if ( pObj->Timer_330 > 0.0 )
       {
@@ -426,17 +437,17 @@ LABEL_19:
     if ( pG->playerHpCur_4FB4 > 0 )
     {
       pObj->Fire_timer_336 += (int)(pG->deltaTime_70 * 64.0);
-      Fire_timer_336 = (unsigned __int16)pObj->Fire_timer_336;
-      if ( (unsigned __int16)Fire_timer_336 > 0x780u )
+      Fire_timer = (uint16_t)pObj->Fire_timer_336;
+      if ( (uint16_t)Fire_timer > 0x780u )
       {
         if ( FixedFrame::operator==(
-               (unsigned __int16 *)&pObj->Fire_timer_336,
-               (Fire_timer_336 >> 6) + (int)(Fire_timer_336 >> 6) % 3) )
+               (uint16_t *)&pObj->Fire_timer_336,
+               (Fire_timer >> 6) + (int)(Fire_timer >> 6) % 3) )
         {
-          Fire_num_33A = pObj->Fire_num_33A;
-          if ( Fire_num_33A )
+          Fire_num = pObj->Fire_num_33A;
+          if ( Fire_num )
           {
-            pObj->Fire_num_33A = Fire_num_33A - 1;
+            pObj->Fire_num_33A = Fire_num - 1;
             if ( obj15GunHitck(pObj) )
             {
               if ( pObj->Fire_num_33A > 0xAu )
@@ -454,63 +465,64 @@ LABEL_19:
 // FO: 0x0031E810 | RVA: 0x0031F410 | VA: 0x0071F410 | address: VERIFIED
 // 1.1.0 FO: 0x0031F700 | RVA: 0x00320300 | VA: 0x00720300 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cObjGatling::lockHeliTimer(cObjGatling *this, int timer)
+void cObjGatling::lockHeliTimer(cObjGatling *this, int timer)
 {
-  cObjGatling *v2; // edx
-  cEm *ptarget_364; // eax
-  uint32_t v4; // ecx
-  uint8_t *p_id_100; // eax
-  cEm3d *v6; // esi
-  cObjGatling *v7; // eax
-  float v9; // [esp+0h] [ebp-4h]
-  float v10; // [esp+0h] [ebp-4h]
+  cObjGatling *objGatling;
+  cEm *ptarget;
+  uint32_t v4;
+  uint8_t *p_id;
+  cEm3d *em3d;
+  cObjGatling *objGatling2;
+  float timer2;
+  float timer3;
 
-  v2 = this;
-  ptarget_364 = this->ptarget_364;
-  if ( ptarget_364 && ptarget_364->id_100 == 0x3D )
+  objGatling = this;
+  ptarget = this->ptarget_364;
+  if ( ptarget && ptarget->id_100 == EM_HELICOPTER )
   {
-    v9 = (float)timer;
-    this->Heli_lock_timer_344 = v9;
+    timer2 = (float)timer;
+    this->Heli_lock_timer_344 = timer2;
     if ( timer > 1 )
-      this->Heli_lock_timer_344 = v9 + 1.0 - pG->deltaTime_70;
+      this->Heli_lock_timer_344 = timer2 + 1.0 - pG->deltaTime_70;
   }
   else
   {
     v4 = 0;
     if ( EmMgr.m_nArray_8 )
     {
-      p_id_100 = &EmMgr.m_Array_4->id_100;
+      p_id = &EmMgr.m_Array_4->id_100;
       while ( 1 )
       {
-        v6 = (cEm3d *)(p_id_100 + 0xFFFFFF00);
-        if ( (*((_DWORD *)p_id_100 + 0xFFFFFFC1) & 0x201) == 1
-          && *p_id_100 == 0x3D
-          && *((__int16 *)p_id_100 + 0x112) > 0 )
+        em3d = (cEm3d *)(p_id + 0xFFFFFF00);
+        if ( (*((uint32_t *)p_id + 0xFFFFFFC1) & 0x201) == 1
+          && *p_id == 0x3D
+          && *((int16_t *)p_id + 0x112) > 0 )
         {
           break;
         }
         ++v4;
-        p_id_100 += EmMgr.m_blockSize_C;
+        p_id += EmMgr.m_blockSize_C;
         if ( v4 >= EmMgr.m_nArray_8 )
         {
-          v2 = this;
+          objGatling = this;
           goto LABEL_12;
         }
       }
-      v6->setEmLocked(v6);
-      v7 = this;
-      v10 = (float)timer;
-      v7->ptarget_364 = v6;
-      v7->Heli_lock_timer_344 = v10;
+      em3d->setEmLocked(em3d);
+      objGatling2 = this;
+      timer3 = (float)timer;
+      objGatling2->ptarget_364 = em3d;
+      objGatling2->Heli_lock_timer_344 = timer3;
       if ( timer > 1 )
-        v7->Heli_lock_timer_344 = v10 + 1.0 - pG->deltaTime_70;
+        objGatling2->Heli_lock_timer_344 = timer3 + 1.0 - pG->deltaTime_70;
     }
     else
     {
 LABEL_12:
-      v2->ptarget_364 = pPL;
-      v2->Heli_lock_timer_344 = 0.0;
+      objGatling->ptarget_364 = pPL;
+      objGatling->Heli_lock_timer_344 = 0.0;
     }
   }
 }
@@ -520,44 +532,45 @@ LABEL_12:
 // FO: 0x0031E970 | RVA: 0x0031F570 | VA: 0x0071F570 | address: VERIFIED
 // 1.1.0 FO: 0x0031F860 | RVA: 0x00320460 | VA: 0x00720460 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cObjGatling::move(cObjGatling *this)
+void cObjGatling::move(cObjGatling *this)
 {
-  cEm *pEm_360; // eax
-  cEm *v3; // eax
-  cSat *cpEat_350; // eax
-  float *p_Heli_lock_timer_344; // ecx
+  cEm *pEm;
+  cEm *pEm2;
+  cSat *cpEat;
+  float *p_Heli_lock_timer;
 
-  if ( pG->curRoomId_4FAC != 0x320 || (pG->Flags_STATUS_1_5020[0] & STA_ITEM_GET) == 0 )
+  if ( pG->curRoomId_4FAC != ROOM_R320 || (pG->Flags_STATUS_1_5020[0] & STA_ITEM_GET) == 0 )
   {
-    pEm_360 = this->pEm_360;
-    if ( pEm_360 && (pEm_360->be_flag_4 & 0x201) != 1 )
+    pEm = this->pEm_360;
+    if ( pEm && (pEm->be_flag_4 & 0x201) != 1 )
       this->pEm_360 = 0;
-    v3 = this->pEm_360;
-    if ( v3 && v3->hp_324 <= 0 )
+    pEm2 = this->pEm_360;
+    if ( pEm2 && pEm2->hp_324 <= 0 )
       this->pEm_360 = 0;
     obj15DmCk(this);
     Obj15_R1_move_tbl[this->r_no_1_FD](this);
     EmAtCheck(this);
     cAtariInfo::move(&this->atari_2B4);
-    cpEat_350 = this->cpEat_350;
-    if ( cpEat_350 )
+    cpEat = this->cpEat_350;
+    if ( cpEat )
     {
       if ( (this->be_flag_4 & 2) != 0 )
       {
-        cpEat_350->m_Flag_2A |= 4u;
+        cpEat->m_Flag_2A |= 4u;
         cSat::setCoord(this->cpEat_350, &this->pos_94, &this->ang_A0);
       }
       else
       {
-        cpEat_350->m_Flag_2A &= ~4u;
+        cpEat->m_Flag_2A &= ~4u;
       }
     }
-    p_Heli_lock_timer_344 = &this->Heli_lock_timer_344;
+    p_Heli_lock_timer = &this->Heli_lock_timer_344;
     if ( this->Heli_lock_timer_344 > 0.0 )
     {
-      *p_Heli_lock_timer_344 = *p_Heli_lock_timer_344 - pG->deltaTime_70;
-      if ( FixedFrame::operator==(p_Heli_lock_timer_344, 0) )
+      *p_Heli_lock_timer = *p_Heli_lock_timer - pG->deltaTime_70;
+      if ( FixedFrame::operator==(p_Heli_lock_timer, 0) )
         this->ptarget_364 = 0;
     }
   }
@@ -569,40 +582,40 @@ void __thiscall cObjGatling::move(cObjGatling *this)
 // 1.1.0 FO: 0x0031F9A0 | RVA: 0x003205A0 | VA: 0x007205A0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl obj15_R1_Break(cObjGatling *pObj)
+void obj15_R1_Break(cObjGatling *pObj)
 {
-  cEmHit *v1; // eax
-  cEmHit *v2; // eax
-  cEmHit *v3; // eax
-  cSat *cpEat_350; // eax
+  cEmHit *pHit;
+  cEmHit *pHit2;
+  cEmHit *pHit3;
+  cSat *cpEat;
 
   if ( !pObj->r_no_2_FE )
   {
     EstSet_0(0, 0xFFFFFFFF, &pObj->pos_94, &pObj->ang_A0, 1u, 0xDu, ESP_CORE_FLAG_NONE, 0, 0, 0);
     SndStop(pObj->Seid_34C, 0);
-    v1 = pObj->pHit_354[0];
-    if ( v1 )
+    pHit = pObj->pHit_354[0];
+    if ( pHit )
     {
-      v1->hp_324 = 0;
+      pHit->hp_324 = 0;
       pObj->pHit_354[0] = 0;
     }
-    v2 = pObj->pHit_354[1];
-    if ( v2 )
+    pHit2 = pObj->pHit_354[1];
+    if ( pHit2 )
     {
-      v2->hp_324 = 0;
+      pHit2->hp_324 = 0;
       pObj->pHit_354[1] = 0;
     }
-    v3 = pObj->pHit_354[2];
-    if ( v3 )
+    pHit3 = pObj->pHit_354[2];
+    if ( pHit3 )
     {
-      v3->hp_324 = 0;
+      pHit3->hp_324 = 0;
       pObj->pHit_354[2] = 0;
     }
     pObj->be_flag_4 &= ~2u;
     pObj->atari_2B4.m_flag_1A &= 0xFCFFu;
-    cpEat_350 = pObj->cpEat_350;
-    if ( cpEat_350 )
-      cpEat_350->m_Flag_2A &= ~4u;
+    cpEat = pObj->cpEat_350;
+    if ( cpEat )
+      cpEat->m_Flag_2A &= ~4u;
     ++pObj->r_no_2_FE;
   }
 }
@@ -612,40 +625,41 @@ void __cdecl obj15_R1_Break(cObjGatling *pObj)
 // FO: 0x0031EBA0 | RVA: 0x0031F7A0 | VA: 0x0071F7A0 | address: VERIFIED
 // 1.1.0 FO: 0x0031FA90 | RVA: 0x00320690 | VA: 0x00720690 | code: same
 // called by: R320Init, R348Init, destroy_0, r320_heri_event
+// call: __thiscall
 //======================================================================
-void __thiscall cObjGatling::setBreak(cObjGatling *this)
+void cObjGatling::setBreak(cObjGatling *this)
 {
-  cEmHit *v2; // eax
-  cEmHit *v3; // eax
-  cEmHit *v4; // eax
-  cSat *cpEat_350; // eax
+  cEmHit *pHit;
+  cEmHit *pHit2;
+  cEmHit *pHit3;
+  cSat *cpEat;
 
   if ( this->r_no_0_FC != 1 || this->r_no_1_FD != 1 )
   {
     SndStop(this->Seid_34C, 0);
-    v2 = this->pHit_354[0];
-    if ( v2 )
+    pHit = this->pHit_354[0];
+    if ( pHit )
     {
-      v2->hp_324 = 0;
+      pHit->hp_324 = 0;
       this->pHit_354[0] = 0;
     }
-    v3 = this->pHit_354[1];
-    if ( v3 )
+    pHit2 = this->pHit_354[1];
+    if ( pHit2 )
     {
-      v3->hp_324 = 0;
+      pHit2->hp_324 = 0;
       this->pHit_354[1] = 0;
     }
-    v4 = this->pHit_354[2];
-    if ( v4 )
+    pHit3 = this->pHit_354[2];
+    if ( pHit3 )
     {
-      v4->hp_324 = 0;
+      pHit3->hp_324 = 0;
       this->pHit_354[2] = 0;
     }
     this->be_flag_4 &= ~2u;
-    cpEat_350 = this->cpEat_350;
-    if ( cpEat_350 )
-      cpEat_350->m_Flag_2A &= ~4u;
-    *(_DWORD *)&this->r_no_0_FC = 0x10101;
+    cpEat = this->cpEat_350;
+    if ( cpEat )
+      cpEat->m_Flag_2A &= ~4u;
+    *(uint32_t *)&this->r_no_0_FC = 0x10101;
   }
 }
 
@@ -655,102 +669,102 @@ void __thiscall cObjGatling::setBreak(cObjGatling *this)
 // 1.1.0 FO: 0x0031FB50 | RVA: 0x00320750 | VA: 0x00720750 | code: same
 // called by: R320Init, R348Init, r209_GatlingAppear, r232_GatlingAppear_mb, r320_Gatling2_set, r348_Gatling2_set
 //======================================================================
-cObjGatling *__cdecl SetObjGatling(cModelData *bin, _DWORD *tpl, Vec *pos, Vec *ang)
+cObjGatling *SetObjGatling(cModelData *bin, uint32_t *tpl, Vec *pos, Vec *ang)
 {
-  cObjGatling *v4; // eax
-  cObjGatling *v5; // esi
-  float y; // ecx
-  float z; // edx
-  cEmHit *v9; // eax
-  cEmHit *v10; // eax
-  cEmHit *v11; // eax
-  Vec a5; // [esp+38h] [ebp-1Ch] BYREF
-  Vec a4; // [esp+44h] [ebp-10h] BYREF
+  cObjGatling *objGatling;
+  cObjGatling *objGatling2;
+  float y;
+  float z;
+  cEmHit *emHit;
+  cEmHit *emHit2;
+  cEmHit *emHit3;
+  Vec vec2;
+  Vec vec3;
 
-  v4 = (cObjGatling *)cManager_cObj_::create(&ObjMgr, 0x15);
-  v5 = v4;
-  if ( !v4 )
+  objGatling = (cObjGatling *)cManager_cObj_::create(&ObjMgr, 0x15);
+  objGatling2 = objGatling;
+  if ( !objGatling )
     return 0;
-  if ( !cModel::modelInit(v4, bin, (uint32_t)tpl) )
+  if ( !cModel::modelInit(objGatling, bin, (uint32_t)tpl) )
   {
     cLog::err_nullsubver(0, 0, "SetObj15() failed.");
-    cObjMgr::destroy(&ObjMgr, v5);
+    cObjMgr::destroy(&ObjMgr, objGatling2);
     return 0;
   }
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 1000.0;
-  a5.y = 1000.0;
-  a5.z = 0.0;
-  cLightInfo::init2(&v5->LightInfo_164, 0, 1, &a4, &a5, 0x10u);
-  cAtariInfo::init0(&v5->atari_2B4, 0.0, 1000.0, 0.0, 600.0, 600.0, 600.0, 1000.0, 0, 0x2000u, 0xAu);
-  cAtariInfo::setPriority(&v5->atari_2B4, PRI_LV3);
-  v5->atari_2B4.m_flag_1A &= ~0x100u;
-  v5->pEm_360 = 0;
-  *(_WORD *)&v5->Fire_num_33A = 0x28;
-  v5->ptarget_364 = 0;
-  v5->Se_on_348 = 0;
-  v5->Seid_34C = 0;
+  vec3.x = 0.0;
+  vec3.y = 0.0;
+  vec3.z = 0.0;
+  vec2.x = 1000.0;
+  vec2.y = 1000.0;
+  vec2.z = 0.0;
+  cLightInfo::init2(&objGatling2->LightInfo_164, 0, 1, &vec3, &vec2, 0x10u);
+  cAtariInfo::init0(&objGatling2->atari_2B4, 0.0, 1000.0, 0.0, 600.0, 600.0, 600.0, 1000.0, 0, 0x2000u, 0xAu);
+  cAtariInfo::setPriority(&objGatling2->atari_2B4, PRI_LV3);
+  objGatling2->atari_2B4.m_flag_1A &= ~0x100u;
+  objGatling2->pEm_360 = 0;
+  *(uint16_t *)&objGatling2->Fire_num_33A = 0x28;
+  objGatling2->ptarget_364 = 0;
+  objGatling2->Se_on_348 = 0;
+  objGatling2->Seid_34C = 0;
   if ( pos )
   {
-    v5->pos_94 = *pos;
+    objGatling2->pos_94 = *pos;
   }
   else
   {
-    v5->pos_94.x = 0.0;
-    v5->pos_94.y = 0.0;
-    v5->pos_94.z = 0.0;
+    objGatling2->pos_94.x = 0.0;
+    objGatling2->pos_94.y = 0.0;
+    objGatling2->pos_94.z = 0.0;
   }
-  y = v5->pos_94.y;
-  z = v5->pos_94.z;
-  v5->pos_old_110.x = v5->pos_94.x;
-  v5->pos_old_110.y = y;
-  v5->pos_old_110.z = z;
+  y = objGatling2->pos_94.y;
+  z = objGatling2->pos_94.z;
+  objGatling2->pos_old_110.x = objGatling2->pos_94.x;
+  objGatling2->pos_old_110.y = y;
+  objGatling2->pos_old_110.z = z;
   if ( ang )
   {
-    v5->ang_A0 = *ang;
+    objGatling2->ang_A0 = *ang;
   }
   else
   {
-    v5->ang_A0.x = 0.0;
-    v5->ang_A0.y = 0.0;
-    v5->ang_A0.z = 0.0;
+    objGatling2->ang_A0.x = 0.0;
+    objGatling2->ang_A0.y = 0.0;
+    objGatling2->ang_A0.z = 0.0;
   }
-  v5->St_dir_33C = v5->ang_A0.y;
-  v5->Rot_max_340 = 3.1415927;
-  a5.x = 0.0;
-  a5.y = 0.0;
-  a5.z = 0.0;
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  v9 = SetEmHit((uint32_t)pG->pCore_48 + pG->pCore_48[8], (uint32_t)pG->pCore_48 + pG->pCore_48[9], &a5, &a4, 1u);
-  v5->pHit_354[0] = v9;
-  if ( v9 )
+  objGatling2->St_dir_33C = objGatling2->ang_A0.y;
+  objGatling2->Rot_max_340 = 3.1415927;
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 0.0;
+  vec3.y = 0.0;
+  vec3.z = 0.0;
+  emHit = SetEmHit((uint32_t)pG->pCore_48 + pG->pCore_48[8], (uint32_t)pG->pCore_48 + pG->pCore_48[9], &vec2, &vec3, 1u);
+  objGatling2->pHit_354[0] = emHit;
+  if ( emHit )
   {
-    cEmHit::setParent(v9, (cEm *)v5, 0, 0);
-    YarareInitCube(v5->pHit_354[0], 430.0, 0.0, 520.0, 300.0, 1600.0, 50.0, 1, 1u);
-    v5->pHit_354[0]->be_flag_4 |= 0x40000000u;
+    cEmHit::setParent(emHit, (cEm *)objGatling2, 0, 0);
+    YarareInitCube(objGatling2->pHit_354[0], 430.0, 0.0, 520.0, 300.0, 1600.0, 50.0, 1, 1u);
+    objGatling2->pHit_354[0]->be_flag_4 |= 0x40000000u;
   }
-  v10 = SetEmHit((uint32_t)pG->pCore_48 + pG->pCore_48[8], (uint32_t)pG->pCore_48 + pG->pCore_48[9], &a5, &a4, 1u);
-  v5->pHit_354[1] = v10;
-  if ( v10 )
+  emHit2 = SetEmHit((uint32_t)pG->pCore_48 + pG->pCore_48[8], (uint32_t)pG->pCore_48 + pG->pCore_48[9], &vec2, &vec3, 1u);
+  objGatling2->pHit_354[1] = emHit2;
+  if ( emHit2 )
   {
-    cEmHit::setParent(v10, (cEm *)v5, 0, 0);
-    YarareInitCube(v5->pHit_354[1], -430.0, 0.0, 520.0, 300.0, 1600.0, 50.0, 1, 1u);
-    v5->pHit_354[1]->be_flag_4 |= 0x40000000u;
+    cEmHit::setParent(emHit2, (cEm *)objGatling2, 0, 0);
+    YarareInitCube(objGatling2->pHit_354[1], -430.0, 0.0, 520.0, 300.0, 1600.0, 50.0, 1, 1u);
+    objGatling2->pHit_354[1]->be_flag_4 |= 0x40000000u;
   }
-  v11 = SetEmHit((uint32_t)pG->pCore_48 + pG->pCore_48[8], (uint32_t)pG->pCore_48 + pG->pCore_48[9], &a5, &a4, 1u);
-  v5->pHit_354[2] = v11;
-  if ( v11 )
+  emHit3 = SetEmHit((uint32_t)pG->pCore_48 + pG->pCore_48[8], (uint32_t)pG->pCore_48 + pG->pCore_48[9], &vec2, &vec3, 1u);
+  objGatling2->pHit_354[2] = emHit3;
+  if ( emHit3 )
   {
-    cEmHit::setParent(v11, (cEm *)v5, 0, 0);
-    YarareInitCube(v5->pHit_354[2], 0.0, 0.0, 0.0, 300.0, 1600.0, 300.0, 1, 1u);
-    v5->pHit_354[2]->be_flag_4 |= 0x40000000u;
+    cEmHit::setParent(emHit3, (cEm *)objGatling2, 0, 0);
+    YarareInitCube(objGatling2->pHit_354[2], 0.0, 0.0, 0.0, 300.0, 1600.0, 300.0, 1, 1u);
+    objGatling2->pHit_354[2]->be_flag_4 |= 0x40000000u;
   }
-  v5->cpEat_350 = 0;
-  *(_DWORD *)&v5->r_no_0_FC = 1;
-  return v5;
+  objGatling2->cpEat_350 = 0;
+  *(uint32_t *)&objGatling2->r_no_0_FC = 1;
+  return objGatling2;
 }
 

@@ -53,7 +53,7 @@ char byte_859478; // weak | EXE VA 0x00C55BF8 (1.1.0: 0x00C59478) VERIFIED
 // 1.1.0 FO: 0x00234960 | RVA: 0x00235560 | VA: 0x00635560 | code: same
 // called by: FilterRoomInit
 //======================================================================
-void __cdecl Filter08RoomInit()
+void Filter08RoomInit()
 {
   filter08_buff = 0;
   filter08_ratio = 0.0;
@@ -62,11 +62,6 @@ void __cdecl Filter08RoomInit()
   g_cx2 = 0.5;
   g_cy2 = 0.5;
 }
-// 8064C0: using guessed type float g_cx;
-// 8064C4: using guessed type float g_cy;
-// 8064C8: using guessed type float g_cx2;
-// 8064CC: using guessed type float g_cy2;
-// 859468: using guessed type float filter08_ratio;
 
 //======================================================================
 // Filter08GetEFB
@@ -74,31 +69,31 @@ void __cdecl Filter08RoomInit()
 // 1.1.0 FO: 0x002349A0 | RVA: 0x002355A0 | VA: 0x006355A0 | code: same
 // called by: Filter08DrawBuffer
 //======================================================================
-void __cdecl Filter08GetEFB(unsigned int a1, unsigned int a2, bool mipmap, int a4)
+void Filter08GetEFB(uint32_t a1, uint32_t a2, bool mipmap, int a4)
 {
-  unsigned int v4; // ecx
-  GXTexFmt v5; // [esp-8h] [ebp-14h]
-  bool v6; // [esp-4h] [ebp-10h]
+  uint32_t v4;
+  GXTexFmt fmt;
+  bool mipmap2;
 
   GXSetCopyFilter_nullsub(0, Rmode.sample_pattern, 0, &byte_806520);
-  GXSetTexCopySrc(0, 0, (unsigned int)(__int64)Screen.width / a1, (unsigned int)(__int64)Screen.height / a1);
+  GXSetTexCopySrc(0, 0, (uint32_t)(int64_t)Screen.width / a1, (uint32_t)(int64_t)Screen.height / a1);
   if ( a4 == 1 )
   {
     v4 = a2;
-    v6 = mipmap;
-    v5 = 1;
+    mipmap2 = mipmap;
+    fmt = 1;
   }
   else
   {
-    v6 = mipmap;
+    mipmap2 = mipmap;
     v4 = a2;
-    v5 = 6;
+    fmt = 6;
   }
   GXSetTexCopyDst(
-    ((unsigned int)(__int64)Screen.width >> 1) / v4,
-    ((unsigned int)(__int64)Screen.height >> 1) / a2,
-    v5,
-    v6);
+    ((uint32_t)(int64_t)Screen.width >> 1) / v4,
+    ((uint32_t)(int64_t)Screen.height >> 1) / a2,
+    fmt,
+    mipmap2);
   j_j_GXCopyTex(filter08_buff, 0, 0);
   GXSetCopyFilter_nullsub(Rmode.aa, Rmode.sample_pattern, 1u, Rmode.vfilter);
   GXPixModeSync_nullsub();
@@ -111,19 +106,17 @@ void __cdecl Filter08GetEFB(unsigned int a1, unsigned int a2, bool mipmap, int a
 // 1.1.0 FO: 0x00234B60 | RVA: 0x00235760 | VA: 0x00635760 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl setCoord(float a1, float a2, float a3, float a4)
+void setCoord(float a1, float a2, float a3, float a4)
 {
-  float t; // [esp+4h] [ebp-4h]
-  float v5; // [esp+14h] [ebp+Ch]
-  f32 s; // [esp+14h] [ebp+Ch]
+  float t;
+  float v5;
+  f32 s;
 
   v5 = (g_cy - a2) * a4 + a2;
   t = v5;
   s = (g_cx - a1) * a3 + a1;
   GXTexCoord2f32(s, t);
 }
-// 8064C0: using guessed type float g_cx;
-// 8064C4: using guessed type float g_cy;
 
 //======================================================================
 // Filter08GXDraw
@@ -131,7 +124,7 @@ void __cdecl setCoord(float a1, float a2, float a3, float a4)
 // 1.1.0 FO: 0x00234BC0 | RVA: 0x002357C0 | VA: 0x006357C0 | code: same
 // called by: Filter08DrawBuffer
 //======================================================================
-void __cdecl Filter08GXDraw(
+void Filter08GXDraw(
         int a1,
         float a2,
         float a3,
@@ -144,95 +137,95 @@ void __cdecl Filter08GXDraw(
         float a10,
         int a11)
 {
-  unsigned int v11; // ecx
-  double height; // st7
-  u8 v13; // si
-  u8 v14; // di
-  u8 v15; // bl
-  float y; // [esp+10h] [ebp-68h]
-  f32 z; // [esp+14h] [ebp-64h]
-  f32 za; // [esp+14h] [ebp-64h]
-  f32 zb; // [esp+14h] [ebp-64h]
-  f32 zc; // [esp+14h] [ebp-64h]
-  f32 zd; // [esp+14h] [ebp-64h]
-  f32 ze; // [esp+14h] [ebp-64h]
-  f32 zf; // [esp+14h] [ebp-64h]
-  f32 zg; // [esp+14h] [ebp-64h]
-  f32 zh; // [esp+14h] [ebp-64h]
-  f32 zi; // [esp+14h] [ebp-64h]
-  f32 zj; // [esp+14h] [ebp-64h]
-  f32 zk; // [esp+14h] [ebp-64h]
-  f32 zl; // [esp+14h] [ebp-64h]
-  f32 zm; // [esp+14h] [ebp-64h]
-  f32 zn; // [esp+14h] [ebp-64h]
-  f32 zo; // [esp+14h] [ebp-64h]
-  float v33; // [esp+24h] [ebp-54h]
-  u8 g; // [esp+28h] [ebp-50h]
-  float ga; // [esp+28h] [ebp-50h]
-  float v36; // [esp+2Ch] [ebp-4Ch]
-  u8 r; // [esp+30h] [ebp-48h]
-  float ra; // [esp+30h] [ebp-48h]
-  float v39; // [esp+34h] [ebp-44h]
-  float v40; // [esp+34h] [ebp-44h]
-  float v41; // [esp+38h] [ebp-40h]
-  float x; // [esp+38h] [ebp-40h]
-  float v43; // [esp+38h] [ebp-40h]
-  float v44; // [esp+3Ch] [ebp-3Ch]
-  float v45; // [esp+3Ch] [ebp-3Ch]
-  GXColor a; // [esp+40h] [ebp-38h]
-  u8 aa; // [esp+40h] [ebp-38h]
-  f32 v48; // [esp+48h] [ebp-30h]
-  f32 v49; // [esp+48h] [ebp-30h]
-  f32 v50; // [esp+48h] [ebp-30h]
-  f32 v51; // [esp+48h] [ebp-30h]
-  f32 v52; // [esp+48h] [ebp-30h]
-  f32 v53; // [esp+48h] [ebp-30h]
-  f32 v54; // [esp+48h] [ebp-30h]
-  f32 v55; // [esp+48h] [ebp-30h]
-  f32 v56; // [esp+48h] [ebp-30h]
-  f32 v57; // [esp+48h] [ebp-30h]
-  f32 v58; // [esp+48h] [ebp-30h]
-  f32 v59; // [esp+48h] [ebp-30h]
-  f32 v60; // [esp+48h] [ebp-30h]
-  f32 v61; // [esp+48h] [ebp-30h]
-  f32 v62; // [esp+48h] [ebp-30h]
-  f32 v63; // [esp+48h] [ebp-30h]
-  f32 v64; // [esp+48h] [ebp-30h]
-  f32 v65; // [esp+48h] [ebp-30h]
-  u8 v66; // [esp+4Ch] [ebp-2Ch]
-  u8 b; // [esp+50h] [ebp-28h]
-  f32 ba; // [esp+50h] [ebp-28h]
-  f32 bb; // [esp+50h] [ebp-28h]
-  f32 bc; // [esp+50h] [ebp-28h]
-  f32 bd; // [esp+50h] [ebp-28h]
-  f32 be; // [esp+50h] [ebp-28h]
-  f32 bf; // [esp+50h] [ebp-28h]
-  f32 bg; // [esp+50h] [ebp-28h]
-  f32 bh; // [esp+50h] [ebp-28h]
-  f32 bi; // [esp+50h] [ebp-28h]
-  f32 bj; // [esp+50h] [ebp-28h]
-  f32 bk; // [esp+50h] [ebp-28h]
-  f32 bl; // [esp+50h] [ebp-28h]
-  f32 bm; // [esp+50h] [ebp-28h]
-  f32 bn; // [esp+50h] [ebp-28h]
-  float bo; // [esp+50h] [ebp-28h]
-  GXTexObj obj; // [esp+54h] [ebp-24h] BYREF
+  uint32_t v11;
+  double height;
+  u8 b2;
+  u8 g2;
+  u8 r2;
+  float y;
+  f32 z;
+  f32 za;
+  f32 zb;
+  f32 zc;
+  f32 zd;
+  f32 ze;
+  f32 zf;
+  f32 zg;
+  f32 zh;
+  f32 zi;
+  f32 zj;
+  f32 zk;
+  f32 zl;
+  f32 zm;
+  f32 zn;
+  f32 zo;
+  float v33;
+  u8 g;
+  float ga;
+  float v36;
+  u8 r;
+  float ra;
+  float v39;
+  float v40;
+  float v41;
+  float x;
+  float v43;
+  float v44;
+  float v45;
+  GXColor a;
+  u8 aa;
+  f32 v48;
+  f32 v49;
+  f32 v50;
+  f32 v51;
+  f32 v52;
+  f32 v53;
+  f32 v54;
+  f32 v55;
+  f32 v56;
+  f32 v57;
+  f32 v58;
+  f32 v59;
+  f32 v60;
+  f32 v61;
+  f32 v62;
+  f32 v63;
+  f32 v64;
+  f32 v65;
+  u8 v66;
+  u8 b;
+  f32 ba;
+  f32 bb;
+  f32 bc;
+  f32 bd;
+  f32 be;
+  f32 bf;
+  f32 bg;
+  f32 bh;
+  f32 bi;
+  f32 bj;
+  f32 bk;
+  f32 bl;
+  f32 bm;
+  f32 bn;
+  float bo;
+  GXTexObj obj;
 
   height = Screen.height;
   if ( a11 == 1 )
   {
-    a.r = sr[(unsigned __int8)ptn];
+    a.r = sr[(uint8_t)ptn];
     r = a.r;
-    a.b = sb[(unsigned __int8)ptn];
+    a.b = sb[(uint8_t)ptn];
     b = a.b;
-    a.g = sg[(unsigned __int8)ptn];
+    a.g = sg[(uint8_t)ptn];
     g = a.g;
     a.a = 0xFF;
     j_j_GXInitTexObj(
       &obj,
       filter08_buff,
-      ((unsigned int)(__int64)Screen.width >> 1) / v11,
-      ((unsigned int)(__int64)height >> 1) / v11,
+      ((uint32_t)(int64_t)Screen.width >> 1) / v11,
+      ((uint32_t)(int64_t)height >> 1) / v11,
       (GXTexFmt)1,
       8,
       0,
@@ -249,8 +242,8 @@ void __cdecl Filter08GXDraw(
     j_j_GXInitTexObj(
       &obj,
       filter08_buff,
-      ((unsigned int)(__int64)Screen.width >> 1) / v11,
-      ((unsigned int)(__int64)height >> 1) / v11,
+      ((uint32_t)(int64_t)Screen.width >> 1) / v11,
+      ((uint32_t)(int64_t)height >> 1) / v11,
       (GXTexFmt)6,
       8,
       0,
@@ -262,16 +255,16 @@ void __cdecl Filter08GXDraw(
   GXSetChanAmbColor((GXChannelID)4, a);
   GXInitTexObjLOD_nullsub(&obj, (GXTexFilter)1, (GXTexFilter)1, 0.0, 0.0, 0.0, 0, 0, GX_ANISO_1);
   GXLoadTexObj(&obj, (GXTexMapID)0);
-  v39 = (double)(unsigned int)(__int64)Screen.width / a10;
-  v44 = (double)(unsigned int)(__int64)Screen.height / a10;
+  v39 = (double)(uint32_t)(int64_t)Screen.width / a10;
+  v44 = (double)(uint32_t)(int64_t)Screen.height / a10;
   GXBegin(GX_TRIANGLEFAN, GX_VTXFMT0, 6u);
   v41 = v44 * 0.5 + a3;
   y = v41;
   x = 0.5 * v39 + a2;
   GXPosition3f32(x, y, a4);
-  v13 = b;
-  v14 = g;
-  v15 = r;
+  b2 = b;
+  g2 = g;
+  r2 = r;
   GXColor4u8(r, g, b, (int)a9);
   ba = (g_cy - 0.5) * a6 + 0.5;
   z = ba;
@@ -281,33 +274,33 @@ void __cdecl Filter08GXDraw(
   v33 = 0.25 * v39 + a2;
   GXPosition3f32(v33, v36, a4);
   aa = (int)a8;
-  GXColor4u8(r, g, v13, aa);
+  GXColor4u8(r, g, b2, aa);
   bc = (g_cy - 0.25) * a6 + 0.25;
   za = bc;
   bd = (g_cx - 0.25) * a5 + 0.25;
   GXTexCoord2f32(bd, za);
   v43 = v39 * 0.75 + a2;
   GXPosition3f32(v43, v36, a4);
-  GXColor4u8(r, g, v13, aa);
+  GXColor4u8(r, g, b2, aa);
   be = (g_cy - 0.25) * a6 + 0.25;
   zb = be;
   bf = (g_cx - 0.75) * a5 + 0.75;
   GXTexCoord2f32(bf, zb);
   ra = v44 * 0.75 + a3;
   GXPosition3f32(v43, ra, a4);
-  GXColor4u8(v15, g, v13, aa);
+  GXColor4u8(r2, g, b2, aa);
   bg = (g_cy - 0.75) * a6 + 0.75;
   zc = bg;
   bh = (g_cx - 0.75) * a5 + 0.75;
   GXTexCoord2f32(bh, zc);
   GXPosition3f32(v33, ra, a4);
-  GXColor4u8(v15, g, v13, aa);
+  GXColor4u8(r2, g, b2, aa);
   bi = (g_cy - 0.75) * a6 + 0.75;
   zd = bi;
   bj = (g_cx - 0.25) * a5 + 0.25;
   GXTexCoord2f32(bj, zd);
   GXPosition3f32(v33, v36, a4);
-  GXColor4u8(v15, g, v13, aa);
+  GXColor4u8(r2, g, b2, aa);
   bk = (g_cy - 0.25) * a6 + 0.25;
   ze = bk;
   bl = (g_cx - 0.25) * a5 + 0.25;
@@ -315,7 +308,7 @@ void __cdecl Filter08GXDraw(
   GXEnd(a1);
   GXBegin(GX_TRIANGLESTRIP, GX_VTXFMT0, 0xAu);
   GXPosition3f32(v33, v36, a4);
-  GXColor4u8(v15, g, v13, aa);
+  GXColor4u8(r2, g, b2, aa);
   bm = (g_cy - 0.25) * a6 + 0.25;
   zf = bm;
   bn = (g_cx - 0.25) * a5 + 0.25;
@@ -324,57 +317,57 @@ void __cdecl Filter08GXDraw(
   bo = a2 + 0.0;
   GXPosition3f32(bo, ga, a4);
   v66 = (int)a7;
-  GXColor4u8(v15, v14, v13, v66);
+  GXColor4u8(r2, g2, b2, v66);
   v48 = (g_cy - 0.0) * a6 + 0.0;
   zg = v48;
   v49 = (g_cx - 0.0) * a5 + 0.0;
   GXTexCoord2f32(v49, zg);
   GXPosition3f32(v43, v36, a4);
-  GXColor4u8(v15, v14, v13, aa);
+  GXColor4u8(r2, g2, b2, aa);
   v50 = (g_cy - 0.25) * a6 + 0.25;
   zh = v50;
   v51 = (g_cx - 0.75) * a5 + 0.75;
   GXTexCoord2f32(v51, zh);
   v40 = v39 + a2;
   GXPosition3f32(v40, ga, a4);
-  GXColor4u8(v15, v14, v13, v66);
+  GXColor4u8(r2, g2, b2, v66);
   v52 = (g_cy - 0.0) * a6 + 0.0;
   zi = v52;
   v53 = (g_cx - 1.0) * a5 + 1.0;
   GXTexCoord2f32(v53, zi);
   GXPosition3f32(v43, ra, a4);
-  GXColor4u8(v15, v14, v13, aa);
+  GXColor4u8(r2, g2, b2, aa);
   v54 = (g_cy - 0.75) * a6 + 0.75;
   zj = v54;
   v55 = (g_cx - 0.75) * a5 + 0.75;
   GXTexCoord2f32(v55, zj);
   v45 = v44 + a3;
   GXPosition3f32(v40, v45, a4);
-  GXColor4u8(v15, v14, v13, v66);
+  GXColor4u8(r2, g2, b2, v66);
   v56 = (g_cy - 1.0) * a6 + 1.0;
   zk = v56;
   v57 = (g_cx - 1.0) * a5 + 1.0;
   GXTexCoord2f32(v57, zk);
   GXPosition3f32(v33, ra, a4);
-  GXColor4u8(v15, v14, v13, aa);
+  GXColor4u8(r2, g2, b2, aa);
   v58 = (g_cy - 0.75) * a6 + 0.75;
   zl = v58;
   v59 = (g_cx - 0.25) * a5 + 0.25;
   GXTexCoord2f32(v59, zl);
   GXPosition3f32(bo, v45, a4);
-  GXColor4u8(v15, v14, v13, v66);
+  GXColor4u8(r2, g2, b2, v66);
   v60 = (g_cy - 1.0) * a6 + 1.0;
   zm = v60;
   v61 = (g_cx - 0.0) * a5 + 0.0;
   GXTexCoord2f32(v61, zm);
   GXPosition3f32(v33, v36, a4);
-  GXColor4u8(v15, v14, v13, aa);
+  GXColor4u8(r2, g2, b2, aa);
   v62 = (g_cy - 0.25) * a6 + 0.25;
   zn = v62;
   v63 = (g_cx - 0.25) * a5 + 0.25;
   GXTexCoord2f32(v63, zn);
   GXPosition3f32(bo, ga, a4);
-  GXColor4u8(v15, v14, v13, v66);
+  GXColor4u8(r2, g2, b2, v66);
   v64 = (g_cy - 0.0) * a6 + 0.0;
   zo = v64;
   v65 = (g_cx - 0.0) * a5 + 0.0;
@@ -382,9 +375,6 @@ void __cdecl Filter08GXDraw(
   GXEnd(a1);
 }
 // 235867: variable 'v11' is possibly undefined
-// 8064C0: using guessed type float g_cx;
-// 8064C4: using guessed type float g_cy;
-// 8064D0: using guessed type char ptn;
 
 //======================================================================
 // Filter08DrawBuffer
@@ -392,46 +382,46 @@ void __cdecl Filter08GXDraw(
 // 1.1.0 FO: 0x00235760 | RVA: 0x00236360 | VA: 0x00636360 | code: same
 // called by: Filter08Render
 //======================================================================
-void __cdecl Filter08DrawBuffer()
+void Filter08DrawBuffer()
 {
-  int v0; // eax
-  unsigned int i; // esi
-  float v2; // [esp+10h] [ebp-9Ch]
-  float v3; // [esp+10h] [ebp-9Ch]
-  float v4; // [esp+10h] [ebp-9Ch]
-  float t; // [esp+14h] [ebp-98h]
-  float ta; // [esp+14h] [ebp-98h]
-  float b; // [esp+18h] [ebp-94h]
-  float ba; // [esp+18h] [ebp-94h]
-  float bb; // [esp+18h] [ebp-94h]
-  float l; // [esp+1Ch] [ebp-90h]
-  float la; // [esp+1Ch] [ebp-90h]
-  float r; // [esp+20h] [ebp-8Ch]
-  float v13; // [esp+34h] [ebp-78h]
-  float v14; // [esp+34h] [ebp-78h]
-  float v15; // [esp+34h] [ebp-78h]
-  float v16; // [esp+34h] [ebp-78h]
-  float v17; // [esp+34h] [ebp-78h]
-  float v18; // [esp+34h] [ebp-78h]
-  float v19; // [esp+34h] [ebp-78h]
-  float v20; // [esp+34h] [ebp-78h]
-  float v21; // [esp+34h] [ebp-78h]
-  float v22; // [esp+34h] [ebp-78h]
-  float v23; // [esp+34h] [ebp-78h]
-  float v24; // [esp+34h] [ebp-78h]
-  float m[4][4]; // [esp+38h] [ebp-74h] BYREF
-  float v26[3][4]; // [esp+78h] [ebp-34h] BYREF
+  int v0;
+  uint32_t i;
+  float v2;
+  float v3;
+  float v4;
+  float t;
+  float ta;
+  float b;
+  float ba;
+  float bb;
+  float l;
+  float la;
+  float r;
+  float v13;
+  float v14;
+  float v15;
+  float v16;
+  float v17;
+  float v18;
+  float v19;
+  float v20;
+  float v21;
+  float v22;
+  float v23;
+  float v24;
+  float m[4][4];
+  float mtx2[3][4];
 
   GXSetAlphaCompare((GXCompare)7, 0, (GXAlphaOp)1, (GXCompare)7, 0);
   GXSetColorUpdate(1);
   GXSetAlphaUpdate(0);
   GXSetCullMode((GXCullMode)0);
-  b = (float)(unsigned int)(__int64)Screen.height;
-  r = (float)(unsigned int)(__int64)Screen.width;
+  b = (float)(uint32_t)(int64_t)Screen.height;
+  r = (float)(uint32_t)(int64_t)Screen.width;
   C_MTXOrtho(m, 0.0, b, 0.0, r, 0.0, -65536.0);
   GXSetProjection(m, (GXProjectionType)1);
-  PSMTXIdentity(v26);
-  GXLoadPosMtxImm(v26, 0);
+  PSMTXIdentity(mtx2);
+  GXLoadPosMtxImm(mtx2, 0);
   GXSetCurrentMtx(0);
   GXSetNumTevStages(1u);
   GXSetNumChans(1u);
@@ -475,14 +465,14 @@ void __cdecl Filter08DrawBuffer()
       GXSetDither_nullsub(1);
       v0 = dword_80653C;
     }
-    if ( byte_80653A && i >= v0 - (unsigned int)(unsigned __int8)byte_80653A )
+    if ( byte_80653A && i >= v0 - (uint32_t)(uint8_t)byte_80653A )
       GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_ONE, GX_LO_CLEAR);
     Filter08GetEFB(2u, 1u, 0, 0);
-    v13 = filter08_ratio * (double)(unsigned __int8)byte_859472;
+    v13 = filter08_ratio * (double)(uint8_t)byte_859472;
     l = v13;
-    v14 = (double)(unsigned __int8)byte_806539 * filter08_ratio;
+    v14 = (double)(uint8_t)byte_806539 * filter08_ratio;
     ba = v14;
-    v15 = filter08_ratio * (double)(unsigned __int8)byte_806538;
+    v15 = filter08_ratio * (double)(uint8_t)byte_806538;
     t = v15;
     v16 = flt_806534 * flt_806530;
     v2 = v16;
@@ -505,11 +495,11 @@ void __cdecl Filter08DrawBuffer()
   GXSetTevColorOp((GXTevStageID)0, (GXTevOp)0, (GXTevBias)0, (GXTevScale)1, 1u, (GXTevRegID)0);
   Filter08GetEFB(1u, 1u, 1, 1);
   GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_ONE, GX_LO_CLEAR);
-  v20 = (double)(unsigned __int8)byte_80652B * filter08_ratio;
+  v20 = (double)(uint8_t)byte_80652B * filter08_ratio;
   la = v20;
-  v21 = (double)(unsigned __int8)byte_80652A * filter08_ratio;
+  v21 = (double)(uint8_t)byte_80652A * filter08_ratio;
   bb = v21;
-  v22 = filter08_ratio * (double)(unsigned __int8)byte_806529;
+  v22 = filter08_ratio * (double)(uint8_t)byte_806529;
   ta = v22;
   v23 = flt_806534 * flt_806530;
   v4 = v23;
@@ -518,20 +508,6 @@ void __cdecl Filter08DrawBuffer()
   GXSetZMode(1, (GXCompare)3, 1);
   GXSetAlphaUpdate(1);
 }
-// 806529: using guessed type char byte_806529;
-// 80652A: using guessed type char byte_80652A;
-// 80652B: using guessed type char byte_80652B;
-// 80652C: using guessed type float flt_80652C;
-// 806530: using guessed type float flt_806530;
-// 806534: using guessed type float flt_806534;
-// 806538: using guessed type char byte_806538;
-// 806539: using guessed type char byte_806539;
-// 80653A: using guessed type char byte_80653A;
-// 80653C: using guessed type int dword_80653C;
-// 859468: using guessed type float filter08_ratio;
-// 859472: using guessed type char byte_859472;
-// 859474: using guessed type int dword_859474;
-// 859478: using guessed type char byte_859478;
 
 //======================================================================
 // Filter08Init
@@ -539,7 +515,7 @@ void __cdecl Filter08DrawBuffer()
 // 1.1.0 FO: 0x00235DE0 | RVA: 0x002369E0 | VA: 0x006369E0 | code: same
 // called by: FilterInit
 //======================================================================
-void __cdecl Filter08Init()
+void Filter08Init()
 {
   filter08_buff = 0;
   filter08_ratio = 0.0;
@@ -548,11 +524,6 @@ void __cdecl Filter08Init()
   g_cx2 = 0.5;
   g_cy2 = 0.5;
 }
-// 8064C0: using guessed type float g_cx;
-// 8064C4: using guessed type float g_cy;
-// 8064C8: using guessed type float g_cx2;
-// 8064CC: using guessed type float g_cy2;
-// 859468: using guessed type float filter08_ratio;
 
 //======================================================================
 // Filter08Render
@@ -560,9 +531,9 @@ void __cdecl Filter08Init()
 // 1.1.0 FO: 0x00235E20 | RVA: 0x00236A20 | VA: 0x00636A20 | code: same
 // address taken by: Filter08Trans
 //======================================================================
-void __cdecl Filter08Render(void *param)
+void Filter08Render(void *param)
 {
-  void *DrawTmpBufAddr; // eax
+  void *DrawTmpBufAddr;
 
   SetNoScissor();
   DrawTmpBufAddr = (void *)GetDrawTmpBufAddr(0xB);
@@ -576,7 +547,6 @@ void __cdecl Filter08Render(void *param)
     SetScissorState();
   }
 }
-// 663B: using guessed type int __cdecl j_DCInvalidateRange_nullsub(_DWORD, _DWORD);
 
 //======================================================================
 // Filter08Trans
@@ -584,10 +554,10 @@ void __cdecl Filter08Render(void *param)
 // 1.1.0 FO: 0x00235EB0 | RVA: 0x00236AB0 | VA: 0x00636AB0 | code: same
 // called by: FilterTrans
 //======================================================================
-void __cdecl Filter08Trans()
+void Filter08Trans()
 {
-  double v0; // st7
-  Vec src; // [esp+8h] [ebp-10h] BYREF
+  double v0;
+  Vec src;
 
   if ( use_filter8_933 )
   {
@@ -622,13 +592,6 @@ void __cdecl Filter08Trans()
       AddOtDirect(OT_TYPE_SCREEN, (void *)0xCDCDCDCD, Filter08Render, 7u, 0x400u, 0.0, 0);
   }
 }
-// 8064C0: using guessed type float g_cx;
-// 8064C4: using guessed type float g_cy;
-// 8064C8: using guessed type float g_cx2;
-// 8064CC: using guessed type float g_cy2;
-// 806540: using guessed type float flt_806540;
-// 806544: using guessed type int use_filter8_933;
-// 859468: using guessed type float filter08_ratio;
 
 //======================================================================
 // dynInit_flt_85946C_plusPi_6FD870
@@ -641,6 +604,4 @@ void dynInit_flt_85946C_plusPi_6FD870()
 {
   flt_85946C = flt_8064F0 + 3.141592741012573;
 }
-// 8064F0: using guessed type float flt_8064F0;
-// 85946C: using guessed type float flt_85946C;
 

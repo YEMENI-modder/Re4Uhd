@@ -14,8 +14,9 @@ float flt_87A7B4; // weak | EXE VA 0x00C76F34 (1.1.0: 0x00C7A7B4) VERIFIED
 // FO: 0x00360210 | RVA: 0x00360E10 | VA: 0x00760E10 | address: VERIFIED
 // 1.1.0 FO: 0x00361150 | RVA: 0x00361D50 | VA: 0x00761D50 | code: same
 // called by: pl_R1_ObjPush
+// call: __thiscall
 //======================================================================
-void __thiscall cPlPush::pushTargetInit(cPlPush *this, uint8_t flag)
+void cPlPush::pushTargetInit(cPlPush *this, uint8_t flag)
 {
   MotionSetCore(
     this->m_Target_4,
@@ -34,8 +35,9 @@ void __thiscall cPlPush::pushTargetInit(cPlPush *this, uint8_t flag)
 // FO: 0x00360270 | RVA: 0x00360E70 | VA: 0x00760E70 | address: VERIFIED
 // 1.1.0 FO: 0x003611B0 | RVA: 0x00361DB0 | VA: 0x00761DB0 | code: same
 // called by: pl_R1_ObjPush
+// call: __thiscall
 //======================================================================
-void __thiscall cPlPush::stopTarget(cPlPush *this)
+void cPlPush::stopTarget(cPlPush *this)
 {
   this->m_Target_4->Motion_1D8.fcvDataPtr_0 = 0;
 }
@@ -45,18 +47,19 @@ void __thiscall cPlPush::stopTarget(cPlPush *this)
 // FO: 0x00360290 | RVA: 0x00360E90 | VA: 0x00760E90 | address: VERIFIED
 // 1.1.0 FO: 0x003611D0 | RVA: 0x00361DD0 | VA: 0x00761DD0 | code: same
 // called by: cPlPush::isMove, cPlPush::objHitCheck, cPlPush::plAdjust, cPlPush::scrHitCheck
+// call: __thiscall
 //======================================================================
-void __thiscall cPlPush::getWHY(cPlPush *this, float *w, float *h, float *dy)
+void cPlPush::getWHY(cPlPush *this, float *w, float *h, float *dy)
 {
-  cEmRack *m_Target_4; // eax
-  char m_Dir_C; // al
-  double y; // st7
-  float m_radius_C; // [esp+Ch] [ebp-8h]
-  float m_radius2_10; // [esp+10h] [ebp-4h]
+  cEmRack *Target2;
+  char Dir;
+  double y;
+  float radius;
+  float radius2;
 
-  m_Target_4 = this->m_Target_4;
-  m_radius2_10 = m_Target_4->atari_2B4.m_radius2_10;
-  m_radius_C = m_Target_4->atari_2B4.m_radius_C;
+  Target2 = this->m_Target_4;
+  radius2 = Target2->atari_2B4.m_radius2_10;
+  radius = Target2->atari_2B4.m_radius_C;
   if ( (this->m_Flag_9 & 1) != 0 )
   {
     switch ( this->m_Dir_C )
@@ -64,45 +67,45 @@ void __thiscall cPlPush::getWHY(cPlPush *this, float *w, float *h, float *dy)
       case DIR_NORTH:
         goto LABEL_7;
       case DIR_EAST:
-        m_Dir_C = 3;
+        Dir = 3;
         break;
       case DIR_SOUTH:
-        m_Dir_C = 0;
+        Dir = 0;
         break;
       case DIR_WEST:
-        m_Dir_C = 1;
+        Dir = 1;
         break;
       default:
         cLog::err_nullsubver(0, 0, "cPlPush::getWHY() DIR ERR %d", this->m_Dir_C);
 LABEL_7:
-        m_Dir_C = 2;
+        Dir = 2;
         break;
     }
   }
   else
   {
-    m_Dir_C = this->m_Dir_C;
+    Dir = this->m_Dir_C;
   }
-  switch ( m_Dir_C )
+  switch ( Dir )
   {
     case 0:
-      *w = m_radius_C;
-      *h = m_radius2_10;
+      *w = radius;
+      *h = radius2;
       y = this->m_Target_4->ang_A0.y + 3.141592741012573;
       goto LABEL_14;
     case 1:
-      *w = m_radius2_10;
-      *h = m_radius_C;
+      *w = radius2;
+      *h = radius;
       y = this->m_Target_4->ang_A0.y + 1.570796370506287;
       goto LABEL_14;
     case 2:
-      *w = m_radius_C;
-      *h = m_radius2_10;
+      *w = radius;
+      *h = radius2;
       y = this->m_Target_4->ang_A0.y;
       goto LABEL_14;
     case 3:
-      *w = m_radius2_10;
-      *h = m_radius_C;
+      *w = radius2;
+      *h = radius;
       y = this->m_Target_4->ang_A0.y + 4.71238911151886;
 LABEL_14:
       *dy = y;
@@ -118,20 +121,21 @@ LABEL_14:
 // FO: 0x00360410 | RVA: 0x00361010 | VA: 0x00761010 | address: VERIFIED
 // 1.1.0 FO: 0x00361350 | RVA: 0x00361F50 | VA: 0x00761F50 | code: same
 // called by: cPlPush::scrHitCheck
+// call: __thiscall
 //======================================================================
-BOOL __thiscall cPlPush::scrHitCheckSub(cPlPush *this, float w, float h, float dy, Vec *pos, float sign)
+BOOL cPlPush::scrHitCheckSub(cPlPush *this, float w, float h, float dy, Vec *pos, float sign)
 {
-  uint32_t v6; // eax
-  uint32_t v7; // edi
-  float x; // edx
-  float y; // eax
-  float z; // ecx
-  Vec a_b; // [esp+4h] [ebp-4Ch] BYREF
-  Vec ang; // [esp+10h] [ebp-40h] BYREF
-  Vec pCross; // [esp+1Ch] [ebp-34h] BYREF
-  Vec pos0; // [esp+28h] [ebp-28h] BYREF
-  Vec a; // [esp+34h] [ebp-1Ch] BYREF
-  Vec ab; // [esp+40h] [ebp-10h] BYREF
+  uint32_t hitCheckRet;
+  uint32_t v7;
+  float x;
+  float y;
+  float z;
+  Vec a_b;
+  Vec ang;
+  Vec pCross;
+  Vec pos0;
+  Vec a;
+  Vec ab;
 
   ang.x = 0.0;
   ang.y = dy;
@@ -146,10 +150,10 @@ BOOL __thiscall cPlPush::scrHitCheckSub(cPlPush *this, float w, float h, float d
   ab.z = 0.0;
   RotVector(&ab, &ang, &ab);
   PSVECAdd(&ab, &a, &ab);
-  v6 = cSatMgr::hitCheck(&SatMgr, &a, &ab, &pCross, 0, (SAT_TYPE)0, 0x800u);
+  hitCheckRet = cSatMgr::hitCheck(&SatMgr, &a, &ab, &pCross, 0, (SAT_TYPE)0, 0x800u);
   pos0.x = 0.0;
   pos0.y = 0.0;
-  v7 = v6;
+  v7 = hitCheckRet;
   pos0.z = h + h;
   RotVector(&pos0, &ang, &pos0);
   if ( (v7 & 0x1000000) != 0 )
@@ -195,13 +199,14 @@ BOOL __thiscall cPlPush::scrHitCheckSub(cPlPush *this, float w, float h, float d
 // FO: 0x00360670 | RVA: 0x00361270 | VA: 0x00761270 | address: VERIFIED
 // 1.1.0 FO: 0x003615B0 | RVA: 0x003621B0 | VA: 0x007621B0 | code: same
 // called by: cPlPush::isMove, cPlPush::scrHitCheck
+// call: __thiscall
 //======================================================================
-BOOL __thiscall cPlPush::emSandCheck(cPlPush *this, float w, float h, float dy, Vec *pos)
+BOOL cPlPush::emSandCheck(cPlPush *this, float w, float h, float dy, Vec *pos)
 {
-  Vec ret_cross; // [esp+4h] [ebp-34h] BYREF
-  Vec ang; // [esp+10h] [ebp-28h] BYREF
-  Vec ab; // [esp+1Ch] [ebp-1Ch] BYREF
-  Vec a; // [esp+28h] [ebp-10h] BYREF
+  Vec ret_cross;
+  Vec ang;
+  Vec ab;
+  Vec a;
 
   ang.x = 0.0;
   ang.y = dy;
@@ -224,17 +229,18 @@ BOOL __thiscall cPlPush::emSandCheck(cPlPush *this, float w, float h, float dy, 
 // FO: 0x00360760 | RVA: 0x00361360 | VA: 0x00761360 | address: VERIFIED
 // 1.1.0 FO: 0x003616A0 | RVA: 0x003622A0 | VA: 0x007622A0 | code: same
 // called by: cPlPush::objHitCheck
+// call: __thiscall
 //======================================================================
-BOOL __thiscall cPlPush::objHitCheckSub(cPlPush *this, float w, float h, float dy, Vec *pos, float sign)
+BOOL cPlPush::objHitCheckSub(cPlPush *this, float w, float h, float dy, Vec *pos, float sign)
 {
-  BOOL v6; // eax
-  BOOL v7; // edi
-  Vec a_b; // [esp+4h] [ebp-4Ch] BYREF
-  Vec ret_cross; // [esp+10h] [ebp-40h] BYREF
-  Vec ang; // [esp+1Ch] [ebp-34h] BYREF
-  Vec a; // [esp+28h] [ebp-28h] BYREF
-  Vec pos0; // [esp+34h] [ebp-1Ch] BYREF
-  Vec ab; // [esp+40h] [ebp-10h] BYREF
+  BOOL emHitCheckRet;
+  BOOL v7;
+  Vec a_b;
+  Vec ret_cross;
+  Vec ang;
+  Vec a;
+  Vec pos0;
+  Vec ab;
 
   ang.x = 0.0;
   ang.y = dy;
@@ -249,10 +255,10 @@ BOOL __thiscall cPlPush::objHitCheckSub(cPlPush *this, float w, float h, float d
   ab.z = 0.0;
   RotVector(&ab, &ang, &ab);
   PSVECAdd(&ab, &a, &ab);
-  v6 = EmHitCheck(&ret_cross, 0, &a, &ab, 1u);
+  emHitCheckRet = EmHitCheck(&ret_cross, 0, &a, &ab, 1u);
   pos0.x = 0.0;
   pos0.y = 0.0;
-  v7 = v6;
+  v7 = emHitCheckRet;
   pos0.z = h + h;
   RotVector(&pos0, &ang, &pos0);
   if ( v7 && (PSVECSubtract(&ab, &pos0, &a), EmHitCheck(&ret_cross, 0, &a, &ab, 1u)) )
@@ -282,55 +288,56 @@ BOOL __thiscall cPlPush::objHitCheckSub(cPlPush *this, float w, float h, float d
 // FO: 0x00360970 | RVA: 0x00361570 | VA: 0x00761570 | address: VERIFIED
 // 1.1.0 FO: 0x003618B0 | RVA: 0x003624B0 | VA: 0x007624B0 | code: same
 // called by: pl_R1_ObjPush
+// call: __thiscall
 //======================================================================
-BOOL __thiscall cPlPush::plAdjust(cPlPush *this)
+BOOL cPlPush::plAdjust(cPlPush *this)
 {
-  cEmRack *m_Target_4; // eax
-  double y; // st7
-  cEm *m_pEm_0; // edi
-  DIR m_Dir_C; // eax
-  double x; // st6
-  double z; // st6
-  BOOL result; // eax
-  float dy; // [esp+14h] [ebp-4Ch] BYREF
-  float h; // [esp+18h] [ebp-48h] BYREF
-  float w; // [esp+1Ch] [ebp-44h] BYREF
-  Vec dst; // [esp+20h] [ebp-40h] BYREF
-  float inv[3][4]; // [esp+2Ch] [ebp-34h] BYREF
+  cEmRack *Target2;
+  double y;
+  cEm *pEm;
+  DIR Dir;
+  double x;
+  double z;
+  BOOL result;
+  float dy;
+  float h;
+  float w;
+  Vec dst;
+  float inv[3][4];
 
-  m_Target_4 = this->m_Target_4;
-  if ( !m_Target_4 )
+  Target2 = this->m_Target_4;
+  if ( !Target2 )
     return 0;
   switch ( this->m_Dir_C )
   {
     case DIR_NORTH:
-      y = m_Target_4->ang_A0.y + 3.141592741012573;
+      y = Target2->ang_A0.y + 3.141592741012573;
       break;
     case DIR_EAST:
-      y = m_Target_4->ang_A0.y + 1.570796370506287;
+      y = Target2->ang_A0.y + 1.570796370506287;
       break;
     case DIR_SOUTH:
-      y = m_Target_4->ang_A0.y;
+      y = Target2->ang_A0.y;
       break;
     case DIR_WEST:
-      y = m_Target_4->ang_A0.y + 4.71238911151886;
+      y = Target2->ang_A0.y + 4.71238911151886;
       break;
     default:
       cLog::err_nullsubver(0, 0, "cPlPush::plAdjust() DIR ERR %d", this->m_Dir_C);
       return 0;
   }
   w = y;
-  m_pEm_0 = this->m_pEm_0;
-  m_pEm_0->ang_A0.y = Muku2(this->m_pEm_0->ang_A0.y, w, 0.2617994) + m_pEm_0->ang_A0.y;
+  pEm = this->m_pEm_0;
+  pEm->ang_A0.y = Muku2(this->m_pEm_0->ang_A0.y, w, 0.2617994) + pEm->ang_A0.y;
   cPlPush::getWHY(this, &w, &h, &dy);
   PSMTXInverse(this->m_Target_4->mat_C, inv);
   PSMTXMultVec(inv, &pPL->pos_94, &dst);
   w = w - 400.0;
   if ( w < 0.0 )
     w = 0.0;
-  m_Dir_C = this->m_Dir_C;
+  Dir = this->m_Dir_C;
   w = w + 40.0;
-  switch ( m_Dir_C )
+  switch ( Dir )
   {
     case DIR_NORTH:
     case DIR_SOUTH:
@@ -374,13 +381,14 @@ LABEL_19:
 // FO: 0x00360BF0 | RVA: 0x003617F0 | VA: 0x007617F0 | address: VERIFIED
 // 1.1.0 FO: 0x00361B30 | RVA: 0x00362730 | VA: 0x00762730 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-BOOL __thiscall cPlPush::isMove(cPlPush *this)
+BOOL cPlPush::isMove(cPlPush *this)
 {
-  BOOL result; // eax
-  float w; // [esp+14h] [ebp-Ch] BYREF
-  float h; // [esp+18h] [ebp-8h] BYREF
-  float dy; // [esp+1Ch] [ebp-4h] BYREF
+  BOOL result;
+  float w;
+  float h;
+  float dy;
 
   result = 1;
   if ( (this->m_Flag_9 & 1) == 0 )
@@ -397,35 +405,36 @@ BOOL __thiscall cPlPush::isMove(cPlPush *this)
 // FO: 0x00360C70 | RVA: 0x00361870 | VA: 0x00761870 | address: VERIFIED
 // 1.1.0 FO: 0x00361BB0 | RVA: 0x003627B0 | VA: 0x007627B0 | code: same
 // called by: cPlayer::actionSelect
+// call: __thiscall
 //======================================================================
-BOOL __thiscall cPlPush::catchCheck(cPlPush *this)
+BOOL cPlPush::catchCheck(cPlPush *this)
 {
-  Vec *p_pos_94; // ebx
-  uint32_t v3; // edx
-  cEmRack *v4; // esi
-  cEm *m_pEm_0; // ecx
-  double v6; // st7
-  cParts *PartsPtr; // eax
-  cEmRack *m_Target_4; // eax
-  cEmRack *v10; // edx
-  cEmRack *v11; // ecx
-  double m_radius2_10; // st7
-  double z; // st7
-  double v14; // st6
-  double x; // st5
-  double v16; // st4
-  Vec v17; // [esp+8h] [ebp-3Ch]
-  uint32_t v18; // [esp+14h] [ebp-30h]
-  float v19; // [esp+14h] [ebp-30h]
-  float v20; // [esp+18h] [ebp-2Ch]
-  float v21; // [esp+18h] [ebp-2Ch]
-  float m_radius_C; // [esp+18h] [ebp-2Ch]
-  Vec pos1; // [esp+1Ch] [ebp-28h] BYREF
-  Vec ang; // [esp+28h] [ebp-1Ch] BYREF
-  Vec a_b; // [esp+34h] [ebp-10h] BYREF
+  Vec *p_pos;
+  uint32_t v3;
+  cEmRack *pMod2;
+  cEm *pEm;
+  double v6;
+  cParts *PartsPtr;
+  cEmRack *Target2;
+  cEmRack *Target3;
+  cEmRack *Target4;
+  double radius2;
+  double z;
+  double v14;
+  double x;
+  double radius;
+  Vec vec2;
+  uint32_t v18;
+  float radius22;
+  float pos_y;
+  float v21;
+  float radius3;
+  Vec pos1;
+  Vec ang;
+  Vec a_b;
 
-  p_pos_94 = &this->m_pEm_0->pos_94;
-  v17 = *p_pos_94;
+  p_pos = &this->m_pEm_0->pos_94;
+  vec2 = *p_pos;
   AddSpeed(this->m_pEm_0, &speed);
   v3 = 0;
   this->m_Target_4 = 0;
@@ -434,24 +443,24 @@ BOOL __thiscall cPlPush::catchCheck(cPlPush *this)
     goto LABEL_15;
   while ( 1 )
   {
-    v4 = (cEmRack *)((char *)EmMgr.m_Array_4 + v3 * EmMgr.m_blockSize_C);
-    if ( (v4->be_flag_4 & 0x201) != 1 || v4->id_100 != 0x55 || v4->type_101 == 4 || v4->hp_324 <= 0 )
+    pMod2 = (cEmRack *)((char *)EmMgr.m_Array_4 + v3 * EmMgr.m_blockSize_C);
+    if ( (pMod2->be_flag_4 & 0x201) != 1 || pMod2->id_100 != EM_RACK || pMod2->type_101 == 4 || pMod2->hp_324 <= 0 )
       goto LABEL_12;
-    m_pEm_0 = this->m_pEm_0;
-    v20 = this->m_pEm_0->pos_94.y - v4->pos_94.y;
-    v6 = v20;
-    if ( v20 < 0.0 )
+    pEm = this->m_pEm_0;
+    pos_y = this->m_pEm_0->pos_94.y - pMod2->pos_94.y;
+    v6 = pos_y;
+    if ( pos_y < 0.0 )
       v6 = -v6;
     v21 = v6;
     if ( v21 > 500.0 )
       goto LABEL_12;
-    pos1.x = v4->pos_94.x;
-    pos1.y = v4->pos_94.y + 300.0;
-    pos1.z = v4->pos_94.z;
-    PartsPtr = cModel::getPartsPtr(m_pEm_0, 0);
+    pos1.x = pMod2->pos_94.x;
+    pos1.y = pMod2->pos_94.y + 300.0;
+    pos1.z = pMod2->pos_94.z;
+    PartsPtr = cModel::getPartsPtr(pEm, 0);
     if ( !cSatMgr::hitCheck(&SatMgr, &PartsPtr->world_70, &pos1, 0, 0, (SAT_TYPE)0, 0x800u) )
     {
-      if ( At_em_rect_rect_ck(this->m_pEm_0, v4) )
+      if ( At_em_rect_rect_ck(this->m_pEm_0, pMod2) )
         break;
     }
     v3 = v18;
@@ -460,32 +469,32 @@ LABEL_12:
     if ( v3 >= EmMgr.m_nArray_8 )
       goto LABEL_15;
   }
-  this->m_Target_4 = v4;
+  this->m_Target_4 = pMod2;
 LABEL_15:
-  *p_pos_94 = v17;
-  m_Target_4 = this->m_Target_4;
-  if ( !m_Target_4 )
+  *p_pos = vec2;
+  Target2 = this->m_Target_4;
+  if ( !Target2 )
     return 0;
-  PSVECSubtract(p_pos_94, &m_Target_4->pos_94, &a_b);
-  v10 = this->m_Target_4;
+  PSVECSubtract(p_pos, &Target2->pos_94, &a_b);
+  Target3 = this->m_Target_4;
   ang.x = 0.0;
-  ang.y = -v10->ang_A0.y;
+  ang.y = -Target3->ang_A0.y;
   ang.z = 0.0;
   RotVector(&a_b, &ang, &a_b);
-  v11 = this->m_Target_4;
-  m_radius_C = v11->atari_2B4.m_radius_C;
-  m_radius2_10 = v11->atari_2B4.m_radius2_10;
+  Target4 = this->m_Target_4;
+  radius3 = Target4->atari_2B4.m_radius_C;
+  radius2 = Target4->atari_2B4.m_radius2_10;
   this->m_Dir_C = DIR_ERR;
-  v19 = m_radius2_10;
+  radius22 = radius2;
   z = a_b.z;
-  v14 = v19;
+  v14 = radius22;
   x = a_b.x;
-  v16 = m_radius_C;
-  if ( v19 > (double)a_b.z && -v14 < z )
+  radius = radius3;
+  if ( radius22 > (double)a_b.z && -v14 < z )
   {
-    if ( v16 >= x )
+    if ( radius >= x )
     {
-      if ( -v16 > x )
+      if ( -radius > x )
         this->m_Dir_C = DIR_EAST;
     }
     else
@@ -493,7 +502,7 @@ LABEL_15:
       this->m_Dir_C = DIR_WEST;
     }
   }
-  if ( v16 > x && -v16 < x )
+  if ( radius > x && -radius < x )
   {
     if ( v14 >= z )
     {
@@ -505,7 +514,7 @@ LABEL_15:
       this->m_Dir_C = DIR_NORTH;
     }
   }
-  if ( this->m_Dir_C == DIR_ERR || (v11->dirFlag_DF8 & 0x20) != 0 )
+  if ( this->m_Dir_C == DIR_ERR || (Target4->dirFlag_DF8 & 0x20) != 0 )
     return 0;
   this->m_Ctr_8 = 0;
   return 1;
@@ -516,24 +525,25 @@ LABEL_15:
 // FO: 0x00360FA0 | RVA: 0x00361BA0 | VA: 0x00761BA0 | address: VERIFIED
 // 1.1.0 FO: 0x00361EE0 | RVA: 0x00362AE0 | VA: 0x00762AE0 | code: same
 // called by: cPlPush::pushTarget
+// call: __thiscall
 //======================================================================
-BOOL __thiscall cPlPush::scrHitCheck(cPlPush *this)
+BOOL cPlPush::scrHitCheck(cPlPush *this)
 {
-  BOOL v3; // edi
-  Vec *p_pos_94; // [esp+14h] [ebp-14h]
-  float w; // [esp+1Ch] [ebp-Ch] BYREF
-  float dy; // [esp+20h] [ebp-8h] BYREF
-  float h; // [esp+24h] [ebp-4h] BYREF
+  BOOL scrHitCheckSubRet;
+  Vec *p_pos;
+  float w;
+  float dy;
+  float h;
 
   cPlPush::getWHY(this, &w, &h, &dy);
-  p_pos_94 = &this->m_Target_4->pos_94;
+  p_pos = &this->m_Target_4->pos_94;
   h = h + 10.0;
-  if ( cPlPush::emSandCheck(this, w, h, dy, p_pos_94) )
+  if ( cPlPush::emSandCheck(this, w, h, dy, p_pos) )
     return 1;
-  v3 = cPlPush::scrHitCheckSub(this, w, h, dy, &this->m_Target_4->pos_94, 1.0);
+  scrHitCheckSubRet = cPlPush::scrHitCheckSub(this, w, h, dy, &this->m_Target_4->pos_94, 1.0);
   if ( cPlPush::scrHitCheckSub(this, w, h, dy, &this->m_Target_4->pos_94, -1.0) )
     return 1;
-  return v3;
+  return scrHitCheckSubRet;
 }
 
 //======================================================================
@@ -541,30 +551,31 @@ BOOL __thiscall cPlPush::scrHitCheck(cPlPush *this)
 // FO: 0x003610B0 | RVA: 0x00361CB0 | VA: 0x00761CB0 | address: VERIFIED
 // 1.1.0 FO: 0x00361FF0 | RVA: 0x00362BF0 | VA: 0x00762BF0 | code: same
 // called by: cPlPush::pushTarget
+// call: __thiscall
 //======================================================================
-BOOL __thiscall cPlPush::objHitCheck(cPlPush *this)
+BOOL cPlPush::objHitCheck(cPlPush *this)
 {
-  BOOL v2; // edi
-  double v3; // st7
-  cEmRack *m_Target_4; // eax
-  float w; // [esp+1Ch] [ebp-Ch] BYREF
-  float dy; // [esp+20h] [ebp-8h] BYREF
-  float h; // [esp+24h] [ebp-4h] BYREF
+  BOOL objHitCheckSubRet;
+  double v3;
+  cEmRack *Target2;
+  float w;
+  float dy;
+  float h;
 
-  v2 = 0;
+  objHitCheckSubRet = 0;
   if ( (this->m_Target_4->atari_2B4.m_flag_1A & SAT_OBA_ENABLE) != 0 )
   {
     cPlPush::getWHY(this, &w, &h, &dy);
     v3 = h + 10.0;
     this->m_Target_4->atari_2B4.m_flag_1A &= ~SAT_OBA_ENABLE;
-    m_Target_4 = this->m_Target_4;
+    Target2 = this->m_Target_4;
     h = v3;
-    v2 = cPlPush::objHitCheckSub(this, w, h, dy, &m_Target_4->pos_94, 1.0);
+    objHitCheckSubRet = cPlPush::objHitCheckSub(this, w, h, dy, &Target2->pos_94, 1.0);
     if ( cPlPush::objHitCheckSub(this, w, h, dy, &this->m_Target_4->pos_94, -1.0) )
-      v2 = 1;
+      objHitCheckSubRet = 1;
     this->m_Target_4->atari_2B4.m_flag_1A |= SAT_OBA_ENABLE;
   }
-  return v2;
+  return objHitCheckSubRet;
 }
 
 //======================================================================
@@ -572,92 +583,93 @@ BOOL __thiscall cPlPush::objHitCheck(cPlPush *this)
 // FO: 0x003611C0 | RVA: 0x00361DC0 | VA: 0x00761DC0 | address: VERIFIED
 // 1.1.0 FO: 0x00362100 | RVA: 0x00362D00 | VA: 0x00762D00 | code: same
 // called by: pl_R1_ObjPush
+// call: __thiscall
 //======================================================================
-BOOL __thiscall cPlPush::pushTarget(cPlPush *this)
+BOOL cPlPush::pushTarget(cPlPush *this)
 {
-  DIR m_Dir_C; // eax
-  __int32 v3; // eax
-  cEmRack *m_Target_4; // eax
-  double v5; // st7
-  DIR v6; // eax
-  __int32 v7; // eax
-  cEmRack *v8; // eax
-  double v9; // st7
-  cEmRack *v10; // eax
-  cEmRack *v11; // ecx
-  cEmRack *v12; // edi
-  BOOL result; // eax
-  Vec pos_94; // [esp+Ch] [ebp-10h]
-  BOOL v15; // [esp+18h] [ebp-4h]
+  DIR Dir;
+  int32_t v3;
+  cEmRack *Target2;
+  double v5;
+  DIR Dir2;
+  int32_t v7;
+  cEmRack *Target3;
+  double v9;
+  cEmRack *Target4;
+  cEmRack *Target5;
+  cEmRack *Target6;
+  BOOL result;
+  Vec pos3;
+  BOOL adjustRangeRet;
 
-  m_Dir_C = this->m_Dir_C;
-  if ( m_Dir_C )
+  Dir = this->m_Dir_C;
+  if ( Dir )
   {
-    v3 = m_Dir_C - 1;
+    v3 = Dir - 1;
     if ( v3 )
     {
       if ( v3 != 2 )
         goto LABEL_8;
-      m_Target_4 = this->m_Target_4;
-      v5 = m_Target_4->ang_A0.y + 4.71238911151886;
+      Target2 = this->m_Target_4;
+      v5 = Target2->ang_A0.y + 4.71238911151886;
     }
     else
     {
-      m_Target_4 = this->m_Target_4;
-      v5 = m_Target_4->ang_A0.y + 1.570796370506287;
+      Target2 = this->m_Target_4;
+      v5 = Target2->ang_A0.y + 1.570796370506287;
     }
   }
   else
   {
-    m_Target_4 = this->m_Target_4;
-    v5 = m_Target_4->ang_A0.y + 3.141592741012573;
+    Target2 = this->m_Target_4;
+    v5 = Target2->ang_A0.y + 3.141592741012573;
   }
-  m_Target_4->ang_A0.y = v5;
+  Target2->ang_A0.y = v5;
 LABEL_8:
   this->m_Target_4->ang_A0.y = LIMIT_ANGLE(this->m_Target_4->ang_A0.y);
   RotMatrix(this->m_Target_4->mat_C, &this->m_Target_4->ang_A0);
   MotionMove(this->m_Target_4, 0);
-  v6 = this->m_Dir_C;
-  if ( v6 == DIR_NORTH )
+  Dir2 = this->m_Dir_C;
+  if ( Dir2 == DIR_NORTH )
   {
-    v8 = this->m_Target_4;
-    v9 = v8->ang_A0.y - 3.141592741012573;
+    Target3 = this->m_Target_4;
+    v9 = Target3->ang_A0.y - 3.141592741012573;
     goto LABEL_14;
   }
-  v7 = v6 - 1;
+  v7 = Dir2 - 1;
   if ( !v7 )
   {
-    v8 = this->m_Target_4;
-    v9 = v8->ang_A0.y - 1.570796370506287;
+    Target3 = this->m_Target_4;
+    v9 = Target3->ang_A0.y - 1.570796370506287;
     goto LABEL_14;
   }
   if ( v7 == 2 )
   {
-    v8 = this->m_Target_4;
-    v9 = v8->ang_A0.y - 4.71238911151886;
+    Target3 = this->m_Target_4;
+    v9 = Target3->ang_A0.y - 4.71238911151886;
 LABEL_14:
-    v8->ang_A0.y = v9;
+    Target3->ang_A0.y = v9;
   }
   this->m_Target_4->ang_A0.y = LIMIT_ANGLE(this->m_Target_4->ang_A0.y);
-  v15 = cEmRack::adjustRange(this->m_Target_4, this->m_Dir_C);
-  v10 = this->m_Target_4;
-  pos_94 = v10->pos_94;
-  EmAtCheck(v10);
-  v11 = this->m_Target_4;
-  if ( v11->pos_94.x != pos_94.x || v11->pos_94.y != pos_94.y || v11->pos_94.z != pos_94.z )
-    v15 = 1;
+  adjustRangeRet = cEmRack::adjustRange(this->m_Target_4, this->m_Dir_C);
+  Target4 = this->m_Target_4;
+  pos3 = Target4->pos_94;
+  EmAtCheck(Target4);
+  Target5 = this->m_Target_4;
+  if ( Target5->pos_94.x != pos3.x || Target5->pos_94.y != pos3.y || Target5->pos_94.z != pos3.z )
+    adjustRangeRet = 1;
   if ( cPlPush::scrHitCheck(this) )
-    v15 = 1;
+    adjustRangeRet = 1;
   if ( cPlPush::objHitCheck(this) )
-    v15 = 1;
-  v12 = this->m_Target_4;
-  RotMatrix(v12->l_mat_3C, &v12->ang_A0);
-  TransMatrix(v12->l_mat_3C, &v12->pos_94);
-  ScaleMatrix(v12->l_mat_3C, &v12->scale_AC);
-  PSMTXCopy(v12->l_mat_3C, v12->mat_C);
+    adjustRangeRet = 1;
+  Target6 = this->m_Target_4;
+  RotMatrix(Target6->l_mat_3C, &Target6->ang_A0);
+  TransMatrix(Target6->l_mat_3C, &Target6->pos_94);
+  ScaleMatrix(Target6->l_mat_3C, &Target6->scale_AC);
+  PSMTXCopy(Target6->l_mat_3C, Target6->mat_C);
   cModel::partsWorldCalc(this->m_Target_4);
-  result = v15;
-  if ( v15 )
+  result = adjustRangeRet;
+  if ( adjustRangeRet )
     this->m_Target_4->Motion_1D8.fcvDataPtr_0 = 0;
   return result;
 }
@@ -668,10 +680,11 @@ LABEL_14:
 // 1.1.0 FO: 0x00362370 | RVA: 0x00362F70 | VA: 0x00762F70 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall sub_362030(_DWORD *this, int a2)
+int sub_362030(uint32_t *this, int a2)
 {
-  int result; // eax
+  int result;
 
   result = a2 - 1;
   if ( a2 == 1 )
@@ -687,8 +700,9 @@ int __thiscall sub_362030(_DWORD *this, int a2)
 // 1.1.0 FO: 0x003623A0 | RVA: 0x00362FA0 | VA: 0x00762FA0 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall sub_362060(_BYTE *this)
+void sub_362060(uint8_t *this)
 {
   --*(this + 0x42);
 }
@@ -699,8 +713,9 @@ void __thiscall sub_362060(_BYTE *this)
 // 1.1.0 FO: 0x003623B0 | RVA: 0x00362FB0 | VA: 0x00762FB0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall clear2Fields_362070(float *this)
+void clear2Fields_362070(float *this)
 {
   *(this + 7) = 0.0;
   *(this + 4) = 0.0;
@@ -712,12 +727,13 @@ void __thiscall clear2Fields_362070(float *this)
 // 1.1.0 FO: 0x003623C0 | RVA: 0x00362FC0 | VA: 0x00762FC0 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_BYTE *__thiscall sub_362080(_BYTE *this, int a2)
+uint8_t *sub_362080(uint8_t *this, int a2)
 {
-  *(_DWORD *)this = a2;
+  *(uint32_t *)this = a2;
   *(this + 8) = 0;
-  *((_DWORD *)this + 1) = 0;
+  *((uint32_t *)this + 1) = 0;
   return this;
 }
 
@@ -726,13 +742,14 @@ _BYTE *__thiscall sub_362080(_BYTE *this, int a2)
 // FO: 0x003614A0 | RVA: 0x003620A0 | VA: 0x007620A0 | address: VERIFIED
 // 1.1.0 FO: 0x003623E0 | RVA: 0x00362FE0 | VA: 0x00762FE0 | code: same
 // called by: pl_R1_ObjPush
+// call: __thiscall
 //======================================================================
-BOOL __thiscall cPlPush::isBroken_mb(cPlPush *this)
+BOOL cPlPush::isBroken_mb(cPlPush *this)
 {
-  cEmRack *m_Target_4; // eax
+  cEmRack *Target2;
 
-  m_Target_4 = this->m_Target_4;
-  return !m_Target_4 || m_Target_4->hp_324 <= 0;
+  Target2 = this->m_Target_4;
+  return !Target2 || Target2->hp_324 <= 0;
 }
 
 //======================================================================
@@ -746,6 +763,4 @@ void dynInit_flt_87A7B4_plusPi_6FEDB0()
 {
   flt_87A7B4 = flt_81BB8C + 3.141592741012573;
 }
-// 81BB8C: using guessed type float flt_81BB8C;
-// 87A7B4: using guessed type float flt_87A7B4;
 

@@ -78,25 +78,21 @@ char tv_mode_cnt; // weak | EXE VA 0x00C6AD2C (1.1.0: 0x00C6E5AC) VERIFIED
 // 1.1.0 FO: 0x002EDDB0 | RVA: 0x002EE9B0 | VA: 0x006EE9B0 | code: same
 // address taken by: SetTvMode
 //======================================================================
-void __cdecl __noreturn tvModeCheckTask()
+void tvModeCheckTask()
 {
-  unsigned __int8 *v0; // eax
+  uint8_t *v0;
 
   FadeSet(FADE_NO_SYSTEM, 0, 0xFF000000, 0, 0, 0);
-  v0 = (unsigned __int8 *)pTv;
+  v0 = (uint8_t *)pTv;
   tv_mode_cnt = 0;
-  *(_WORD *)pTv = 3;
+  *(uint16_t *)pTv = 3;
   while ( 1 )
   {
-    ((void (__cdecl *)(unsigned __int8 *))tvModeFuncTbl_1071[*v0])(v0);
+    ((void (__cdecl *)(uint8_t *))tvModeFuncTbl_1071[*v0])(v0);
     TaskSleep(1u);
-    v0 = (unsigned __int8 *)pTv;
+    v0 = (uint8_t *)pTv;
   }
 }
-// 2EE5B0: using guessed type int __cdecl tvModeTrigger_nullsub(_DWORD);
-// 815B0C: using guessed type int (*tvModeFuncTbl_1071[4])();
-// 86E5A8: using guessed type int pTv;
-// 86E5AC: using guessed type char tv_mode_cnt;
 
 //======================================================================
 // SetTvMode
@@ -104,18 +100,18 @@ void __cdecl __noreturn tvModeCheckTask()
 // 1.1.0 FO: 0x002EDE30 | RVA: 0x002EEA30 | VA: 0x006EEA30 | code: same
 // called by: Render_init
 //======================================================================
-TASK *__cdecl SetTvMode(_DWORD *a1)
+TASK *SetTvMode(uint32_t *a1)
 {
-  char v2; // [esp+1h] [ebp-1h]
+  char v2;
 
   if ( !ReturnFalse() || (v2 = 1, !FALSE_576850_xref()) )
     v2 = 0;
   pTv = (int)mem_calloc(0xCu, 0, 0, 1, 0xDu);
-  *(_DWORD *)(pTv + 8) = a1;
+  *(uint32_t *)(pTv + 8) = a1;
   switch ( VIGetTvFormat() )
   {
-    case 0u:
-    case 2u:
+    case 0:
+    case 2:
       if ( v2 )
       {
         qmemcpy(a1, &Rmode_prog, 0x3Cu);
@@ -127,11 +123,11 @@ TASK *__cdecl SetTvMode(_DWORD *a1)
         OSReport("TV-format is NTSC\n");
       }
       break;
-    case 1u:
+    case 1:
       qmemcpy(a1, &Rmode_pal, 0x3Cu);
       OSReport("TV-format is PAL\n");
       break;
-    case 5u:
+    case 5:
       if ( v2 )
       {
         qmemcpy(a1, &Rmode_prog, 0x3Cu);
@@ -149,9 +145,7 @@ TASK *__cdecl SetTvMode(_DWORD *a1)
       OSPanic_nullsub("src\\tv_mode.cpp", 0x62, "invalid TV format\n");
       break;
   }
-  *(_BYTE *)(pTv + 2) = 1;
+  *(uint8_t *)(pTv + 2) = 1;
   return TaskExec(1u, (TASK_FUNC)tvModeCheckTask, 0);
 }
-// C842: using guessed type int j_OSPanic_nullsub(_DWORD, _DWORD, const char *, ...);
-// 86E5A8: using guessed type int pTv;
 

@@ -15,27 +15,27 @@ float flt_87BE1C; // weak | EXE VA 0x00C7859C (1.1.0: 0x00C7BE1C) VERIFIED
 // 1.1.0 FO: 0x003B5B00 | RVA: 0x003B6700 | VA: 0x007B6700 | code: same
 // address taken by: R510Init
 //======================================================================
-void __cdecl __noreturn R50a_Event_Function_6700()
+void R50a_Event_Function_6700()
 {
-  GLOBAL_WK *v0; // eax
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  R510_WORK_mb *v2; // ecx
-  ROOM_SAVE_DATA *v3; // eax
-  R510_WORK_mb *v4; // ecx
-  ROOM_SAVE_DATA *v5; // eax
-  R510_WORK_mb *v6; // ecx
+  GLOBAL_WK *game;
+  ROOM_SAVE_DATA *RoomSavePtr;
+  R510_WORK_mb *r510Work;
+  ROOM_SAVE_DATA *roomSave;
+  R510_WORK_mb *r510Work2;
+  ROOM_SAVE_DATA *roomSave2;
+  R510_WORK_mb *r510Work3;
 
   while ( 1 )
   {
-    v0 = pG;
+    game = pG;
     if ( (pG->Flags_ROOM_0_174[2] & 0x80000000) != 0 )
     {
       if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x40000000) == 0 )
       {
         RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-        v2 = g_R510_work;
+        r510Work = g_R510_work;
         RoomSavePtr->save_flg_4[0] |= 0x40000000u;
-        EmSetSub(3, 0xE1u, 0, v2->EmWrap_0);
+        EmSetSub(3, 0xE1u, 0, r510Work->EmWrap_0);
         SceSleep(1u);
         EmSetSub(6, 0xE9u, 0, g_R510_work->EmWrap_0);
         SceSleep(1u);
@@ -48,23 +48,23 @@ void __cdecl __noreturn R50a_Event_Function_6700()
         && pPL->ang_A0.y > 0.0
         && pPL->ang_A0.y < 3.14 )
       {
-        v3 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-        v4 = g_R510_work;
-        v3->save_flg_4[0] |= 0x20000000u;
-        EmSetSub(4, 0xE5u, 0, v4->EmWrap_0);
+        roomSave = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
+        r510Work2 = g_R510_work;
+        roomSave->save_flg_4[0] |= 0x20000000u;
+        EmSetSub(4, 0xE5u, 0, r510Work2->EmWrap_0);
         SceSleep(1u);
         EmSetSub(5, 0xE6u, 0, g_R510_work->EmWrap_0);
         SceSleep(1u);
       }
-      v0 = pG;
+      game = pG;
     }
-    if ( (v0->Flags_ROOM_0_174[2] & 0x40000000) != 0
-      && (cRoomData::getRoomSavePtr(&RoomData, v0->curRoomId_4FAC)->save_flg_4[0] & 0x10000000) == 0 )
+    if ( (game->Flags_ROOM_0_174[2] & 0x40000000) != 0
+      && (cRoomData::getRoomSavePtr(&RoomData, game->curRoomId_4FAC)->save_flg_4[0] & 0x10000000) == 0 )
     {
-      v5 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-      v6 = g_R510_work;
-      v5->save_flg_4[0] |= 0x10000000u;
-      EmSetSub(9, 0xEDu, 0, v6->EmWrap_0);
+      roomSave2 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
+      r510Work3 = g_R510_work;
+      roomSave2->save_flg_4[0] |= 0x10000000u;
+      EmSetSub(9, 0xEDu, 0, r510Work3->EmWrap_0);
       SceSleep(1u);
       EmSetSub(0xA, 0xF6u, 0, g_R510_work->EmWrap_0);
       SceSleep(1u);
@@ -79,7 +79,7 @@ void __cdecl __noreturn R50a_Event_Function_6700()
 // 1.1.0 FO: 0x003B5D90 | RVA: 0x003B6990 | VA: 0x007B6990 | code: same
 // address taken by: R510Init
 //======================================================================
-void __cdecl __noreturn R50a_Event_Function_6990()
+void R50a_Event_Function_6990()
 {
   while ( 1 )
   {
@@ -106,17 +106,17 @@ LABEL_7:
 //======================================================================
 void callcnv_33 R50a_Event_Function_6A50(void *a1)
 {
-  int v1; // esi
-  int v2; // edi
-  int v3; // ebx
-  Vec pos; // [esp+Ch] [ebp-1Ch] BYREF
-  Vec v5; // [esp+18h] [ebp-10h] BYREF
+  int v1;
+  int v2;
+  int v3;
+  Vec pos;
+  Vec vec2;
 
   v1 = 0;
   v2 = 0;
-  v5.x = 63880.0;
-  v5.y = 0.0;
-  v5.z = 16750.0;
+  vec2.x = 63880.0;
+  vec2.y = 0.0;
+  vec2.z = 16750.0;
   pos.x = 52460.0;
   pos.y = 3500.0;
   pos.z = 10250.0;
@@ -132,7 +132,7 @@ void callcnv_33 R50a_Event_Function_6A50(void *a1)
       }
       else
       {
-        SndCall(6u, 6u, &v5, 0, 0, 0);
+        SndCall(6u, 6u, &vec2, 0, 0, 0);
       }
       v1 = 3;
       ++v2;
@@ -150,9 +150,9 @@ void callcnv_33 R50a_Event_Function_6A50(void *a1)
 // 1.1.0 FO: 0x003B5F40 | RVA: 0x003B6B40 | VA: 0x007B6B40 | code: same
 // address taken by: R510Init
 //======================================================================
-void __cdecl __noreturn R50a_Event_Function_6B40()
+void R50a_Event_Function_6B40()
 {
-  int v0; // esi
+  int v0;
 
   cEmWrap::setPtr(g_R510_work->EmWrap_0, 0xDC, 0xFFFFFFFF, 0);
   cEmWrap::setPtr(&g_R510_work->EmWrap_0[1], 0xDD, 0xFFFFFFFF, 0);
@@ -181,7 +181,7 @@ void __cdecl __noreturn R50a_Event_Function_6B40()
 //======================================================================
 void R510EventS00_mb()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
 
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x80000000) != 0 )
     SceExit();
@@ -216,18 +216,18 @@ int __thiscall check_bit_in_byte_v2(unsigned __int8 *this, unsigned int a2)
 // 1.1.0 FO: 0x003B6140 | RVA: 0x003B6D40 | VA: 0x007B6D40 | code: same
 // address taken by: R510Init
 //======================================================================
-void __cdecl __noreturn R50a_Event_Function_6D40()
+void R50a_Event_Function_6D40()
 {
-  int v0; // esi
-  R510_WORK_mb *v1; // esi
-  cModel *SubSubLeonPtr_mb_A0; // esi
-  cEm *Ptr; // eax
-  cEm *v4; // eax
-  cEm *v5; // eax
-  int v6; // esi
-  cSubSubLeon *v7; // ecx
-  Vec newPos; // [esp+4h] [ebp-1Ch] BYREF
-  Vec newAng; // [esp+10h] [ebp-10h] BYREF
+  int v0;
+  R510_WORK_mb *r510Work;
+  cModel *SubSubLeonPtr_mb;
+  cEm *Ptr;
+  cEm *em;
+  cEm *em2;
+  int v6;
+  cSubSubLeon *SubSubLeonPtr_mb2;
+  Vec newPos;
+  Vec newAng;
 
   if ( pG->curPlType_4FC8 != PlayerType_Ada )
     SceExit();
@@ -243,29 +243,29 @@ void __cdecl __noreturn R50a_Event_Function_6D40()
     if ( (pG->Flags_ROOM_0_174[0] & 0x40000000) != 0 )
     {
       EmReadSearch(2u, 0, 0);
-      v1 = g_R510_work;
-      v1->SubSubLeonPtr_mb_A0 = (cSubSubLeon *)cManager_cEm_::create(&EmMgr, 2u);
+      r510Work = g_R510_work;
+      r510Work->SubSubLeonPtr_mb_A0 = (cSubSubLeon *)cManager_cEm_::create(&EmMgr, 2u);
       newPos.x = 63955.0;
       newPos.y = 0.0;
       newPos.z = 16521.0;
-      SubSubLeonPtr_mb_A0 = v1->SubSubLeonPtr_mb_A0;
-      cModel::setPos(SubSubLeonPtr_mb_A0, &newPos);
+      SubSubLeonPtr_mb = r510Work->SubSubLeonPtr_mb_A0;
+      cModel::setPos(SubSubLeonPtr_mb, &newPos);
       newAng.x = 0.0;
       newAng.y = -2.4100001;
       newAng.z = 0.0;
-      cModel::setAng(SubSubLeonPtr_mb_A0, &newAng);
+      cModel::setAng(SubSubLeonPtr_mb, &newAng);
       cEmWrap::setPtr(g_R510_work->EmWrap_0, 0xDC, 0xFFFFFFFF, 0);
       cEmWrap::setPtr(&g_R510_work->EmWrap_0[1], 0xDD, 0xFFFFFFFF, 0);
       cEmWrap::setPtr(&g_R510_work->EmWrap_0[2], 0xDE, 0xFFFFFFFF, 0);
       Ptr = cEmWrap::getPtr(g_R510_work->EmWrap_0);
       if ( Ptr )
         Ptr->flag_3D0 |= 0x40u;
-      v4 = cEmWrap::getPtr(&g_R510_work->EmWrap_0[1]);
-      if ( v4 )
-        v4->flag_3D0 |= 0x40u;
-      v5 = cEmWrap::getPtr(&g_R510_work->EmWrap_0[2]);
-      if ( v5 )
-        v5->flag_3D0 |= 0x40u;
+      em = cEmWrap::getPtr(&g_R510_work->EmWrap_0[1]);
+      if ( em )
+        em->flag_3D0 |= 0x40u;
+      em2 = cEmWrap::getPtr(&g_R510_work->EmWrap_0[2]);
+      if ( em2 )
+        em2->flag_3D0 |= 0x40u;
       while ( (LOBYTE(g_R510_work->SubSubLeonPtr_mb_A0->m_Yarare_75C[0].cross_C.z) & 4) == 0 )
         SceSleep(1u);
       pG->Flags_ROOM_0_174[0] |= 0x20000000u;
@@ -277,11 +277,11 @@ void __cdecl __noreturn R50a_Event_Function_6D40()
           SceExec(0x14u, R50a_Event_Function_6A50, (void *)1, 0, SCE_PRIO_2, 0);
           v6 = Rnd() % 0x1E + 0x32;
         }
-        v7 = g_R510_work->SubSubLeonPtr_mb_A0;
+        SubSubLeonPtr_mb2 = g_R510_work->SubSubLeonPtr_mb_A0;
         newAng.x = 53360.0;
         newAng.y = 3500.0;
         newAng.z = 10540.0;
-        cModel::setPos(v7, &newAng);
+        cModel::setPos(SubSubLeonPtr_mb2, &newAng);
         SceSleep(1u);
       }
     }
@@ -295,28 +295,28 @@ void __cdecl __noreturn R50a_Event_Function_6D40()
 // 1.1.0 FO: 0x003B63E0 | RVA: 0x003B6FE0 | VA: 0x007B6FE0 | code: same
 // address taken by: prologSt5
 //======================================================================
-void __cdecl R510Init()
+void R510Init()
 {
-  uint8_t EmIdFromList; // al
-  R510_WORK_mb *v1; // eax
-  cObjScr *ObjPtr; // edi
-  cObjScr *v3; // ebx
-  R510_WORK_mb *v4; // eax
-  cSat *Sat_84; // ecx
-  cSat *Sat_88; // ecx
-  cSat *Sat_8C; // ecx
-  cSat *Eat_94; // ecx
-  cSat *Eat_98; // eax
-  cEm *ppEm; // [esp+Ch] [ebp-38h] BYREF
-  Vec newPos; // [esp+10h] [ebp-34h] BYREF
-  Vec newAng; // [esp+1Ch] [ebp-28h] BYREF
-  Vec pAng; // [esp+28h] [ebp-1Ch] BYREF
-  Vec pPos; // [esp+34h] [ebp-10h] BYREF
+  uint8_t EmIdFromList;
+  R510_WORK_mb *r510Work;
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  R510_WORK_mb *r510Work2;
+  cSat *Sat;
+  cSat *Sat2;
+  cSat *Sat3;
+  cSat *Eat;
+  cSat *Eat2;
+  cEm *ppEm;
+  Vec newPos;
+  Vec newAng;
+  Vec pAng;
+  Vec pPos;
 
   g_R510_work = (R510_WORK_mb *)mem_calloc(0xA8u, 0, 0, 1, 0xDu);
   EmIdFromList = GetEmIdFromList(0xE1u);
   EmReadSearch(EmIdFromList, 0, 0);
-  v1 = g_R510_work;
+  r510Work = g_R510_work;
   pPos.x = 0.0;
   pPos.y = 0.0;
   pPos.z = 0.0;
@@ -324,11 +324,11 @@ void __cdecl R510Init()
   pAng.y = 0.0;
   pAng.z = 0.0;
   g_R510_work->Sat_84 = 0;
-  v1->field_90 = 0;
-  v1->Sat_88 = 0;
-  v1->Eat_94 = 0;
-  v1->Sat_8C = 0;
-  v1->Eat_98 = 0;
+  r510Work->field_90 = 0;
+  r510Work->Sat_88 = 0;
+  r510Work->Eat_94 = 0;
+  r510Work->Sat_8C = 0;
+  r510Work->Eat_98 = 0;
   g_R510_work->Sat_84 = cSatMgr::create(
                           &SatMgr,
                           (cSatFile *)((char *)pG->pRoom_40 + pG->pRoom_40[5]),
@@ -365,7 +365,7 @@ void __cdecl R510Init()
                           &pAng,
                           2u);
   ObjPtr = SmdGetObjPtr(0x18);
-  v3 = SmdGetObjPtr(0x19);
+  scrObj = SmdGetObjPtr(0x19);
   if ( ObjPtr )
   {
     newPos.x = ObjPtr->pos_94.x;
@@ -373,29 +373,29 @@ void __cdecl R510Init()
     newPos.z = ObjPtr->pos_94.z;
     cModel::setPos(ObjPtr, &newPos);
   }
-  if ( v3 )
+  if ( scrObj )
   {
-    newAng.x = v3->ang_A0.x;
-    newAng.y = v3->ang_A0.y;
+    newAng.x = scrObj->ang_A0.x;
+    newAng.y = scrObj->ang_A0.y;
     newAng.z = 1.5707964;
-    cModel::setAng(v3, &newAng);
+    cModel::setAng(scrObj, &newAng);
   }
-  v4 = g_R510_work;
-  Sat_84 = g_R510_work->Sat_84;
-  if ( Sat_84 )
-    Sat_84->m_Flag_2A &= ~4u;
-  Sat_88 = v4->Sat_88;
-  if ( Sat_88 )
-    Sat_88->m_Flag_2A |= 4u;
-  Sat_8C = v4->Sat_8C;
-  if ( Sat_8C )
-    Sat_8C->m_Flag_2A |= 4u;
-  Eat_94 = v4->Eat_94;
-  if ( Eat_94 )
-    Eat_94->m_Flag_2A |= 4u;
-  Eat_98 = v4->Eat_98;
-  if ( Eat_98 )
-    Eat_98->m_Flag_2A |= 4u;
+  r510Work2 = g_R510_work;
+  Sat = g_R510_work->Sat_84;
+  if ( Sat )
+    Sat->m_Flag_2A &= ~4u;
+  Sat2 = r510Work2->Sat_88;
+  if ( Sat2 )
+    Sat2->m_Flag_2A |= 4u;
+  Sat3 = r510Work2->Sat_8C;
+  if ( Sat3 )
+    Sat3->m_Flag_2A |= 4u;
+  Eat = r510Work2->Eat_94;
+  if ( Eat )
+    Eat->m_Flag_2A |= 4u;
+  Eat2 = r510Work2->Eat_98;
+  if ( Eat2 )
+    Eat2->m_Flag_2A |= 4u;
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x80000000) != 0 )
   {
     SceExec(0x14u, R50a_Event_Function_6B40, 0, 0, SCE_PRIO_2, 0);
@@ -430,6 +430,4 @@ void dynInit_flt_87BE1C_plusPi_6FF5E0()
 {
   flt_87BE1C = flt_81E890 + 3.141592741012573;
 }
-// 81E890: using guessed type float flt_81E890;
-// 87BE1C: using guessed type float flt_87BE1C;
 

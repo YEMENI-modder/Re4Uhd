@@ -22,39 +22,40 @@ float flt_E7D77C; // weak | EXE VA 0x01279EFC (1.1.0: 0x0127D77C) VERIFIED
 // FO: 0x0059F0D0 | RVA: 0x0059FCD0 | VA: 0x0099FCD0 | address: VERIFIED
 // 1.1.0 FO: 0x005A04F0 | RVA: 0x005A10F0 | VA: 0x009A10F0 | code: same
 // called by: R12f_startEvent_5A1050
+// call: int __usercall r12f_readEvent_mb@<eax>(int a1@<esi>, int a2, uint32_t **a3)
 //======================================================================
-int __usercall r12f_readEvent_mb@<eax>(int a1@<esi>, int a2, uint32_t **a3)
+int r12f_readEvent_mb(int a1, int a2, uint32_t **a3)
 {
-  cDataUnit **v3; // edi
-  char *v4; // eax
-  cDataUnit *v5; // ecx
-  MODULE_DAT *v7; // edi
-  void *TempDataBuff; // edi
-  cDataUnit *v9; // edx
-  void *v10; // ebx
-  char *v11; // eax
+  cDataUnit **p_eventDataUnits;
+  char *nameChangeRet;
+  cDataUnit *dataUnit;
+  MODULE_DAT *moduleDat;
+  void *TempDataBuff;
+  cDataUnit *eventDataUnits;
+  void *__EventGetTempDataBuffRet;
+  char *nameChangeRet2;
 
-  v3 = &g_R12f_work->eventDataUnits_10[a1];
-  if ( !*v3 )
+  p_eventDataUnits = &g_R12f_work->eventDataUnits_10[a1];
+  if ( !*p_eventDataUnits )
   {
-    v3 = &g_R12f_work->eventDataUnits_10[a1];
-    v4 = EventMgr::NameChange(&EvtMgr, (&off_82E474)[a1]);
-    *v3 = cDataCtrl::setData(&DC, v4);
+    p_eventDataUnits = &g_R12f_work->eventDataUnits_10[a1];
+    nameChangeRet = EventMgr::NameChange(&EvtMgr, (&off_82E474)[a1]);
+    *p_eventDataUnits = cDataCtrl::setData(&DC, nameChangeRet);
   }
-  v5 = *v3;
-  if ( !*v3 )
+  dataUnit = *p_eventDataUnits;
+  if ( !*p_eventDataUnits )
     return 0;
   if ( a2 )
   {
-    if ( !cDataUnit::waitLoadOk(v5) )
+    if ( !cDataUnit::waitLoadOk(dataUnit) )
     {
       cDataUnit::setCommand(g_R12f_work->eventDataUnits_10[a1], CMND_CLEAR_DATA, 0, 0);
       cLog::err_nullsubver(0, 0, "readEvent() : out of memory (0x%x)", g_R12f_work->eventDataUnits_10[a1]->m_size_24);
       return 0;
     }
     EspEmDataSwapPush(0x2Fu);
-    v7 = SearchEmModule(0x2Fu);
-    if ( !v7 )
+    moduleDat = SearchEmModule(0x2Fu);
+    if ( !moduleDat )
     {
       TempDataBuff = __EventGetTempDataBuff(g_R12f_work->eventDataUnits_10[a1]->m_size_24);
       g_R12f_TempDataBuff = TempDataBuff;
@@ -64,24 +65,24 @@ int __usercall r12f_readEvent_mb@<eax>(int a1@<esi>, int a2, uint32_t **a3)
       *a3 = (uint32_t *)TempDataBuff;
       goto LABEL_15;
     }
-    v9 = g_R12f_work->eventDataUnits_10[a1];
-    if ( v9->m_size_24 <= v7->DataSize_8C )
+    eventDataUnits = g_R12f_work->eventDataUnits_10[a1];
+    if ( eventDataUnits->m_size_24 <= moduleDat->DataSize_8C )
     {
-      MemorySwap(v7->pData_84, v9->m_addr_10, v9->m_size_24);
-      *a3 = v7->pData_84;
+      MemorySwap(moduleDat->pData_84, eventDataUnits->m_addr_10, eventDataUnits->m_size_24);
+      *a3 = moduleDat->pData_84;
 LABEL_15:
-      v11 = EventMgr::NameChange(&EvtMgr, (&off_82E474)[a1]);
+      nameChangeRet2 = EventMgr::NameChange(&EvtMgr, (&off_82E474)[a1]);
       __GXLoadImagePack(
-        0x10 * (v11[0xA] + 0x10 * (((unsigned __int8)((v11[4] == 0x73) + 0xD) << 0x10) + v11[9] + 0x107D)),
+        0x10 * (nameChangeRet2[0xA] + 0x10 * (((uint8_t)((nameChangeRet2[4] == 0x73) + 0xD) << 0x10) + nameChangeRet2[9] + 0x107D)),
         0);
       return 1;
     }
-    v10 = __EventGetTempDataBuff(v9->m_size_24);
-    g_R12f_TempDataBuff = v10;
-    if ( v10 )
+    __EventGetTempDataBuffRet = __EventGetTempDataBuff(eventDataUnits->m_size_24);
+    g_R12f_TempDataBuff = __EventGetTempDataBuffRet;
+    if ( __EventGetTempDataBuffRet )
     {
-      memcpy(v10, g_R12f_work->eventDataUnits_10[a1]->m_addr_10, g_R12f_work->eventDataUnits_10[a1]->m_size_24);
-      *a3 = (uint32_t *)v10;
+      memcpy(__EventGetTempDataBuffRet, g_R12f_work->eventDataUnits_10[a1]->m_addr_10, g_R12f_work->eventDataUnits_10[a1]->m_size_24);
+      *a3 = (uint32_t *)__EventGetTempDataBuffRet;
       goto LABEL_15;
     }
     cLog::err_nullsubver(
@@ -89,12 +90,12 @@ LABEL_15:
       0,
       "readEvent() : event size too large!![%d]>[%d]",
       g_R12f_work->eventDataUnits_10[a1]->m_size_24,
-      v7->DataSize_8C);
+      moduleDat->DataSize_8C);
     return 0;
   }
   else
   {
-    cDataUnit::setCommand(v5, CMND_ARAM_LOAD, 0, 0);
+    cDataUnit::setCommand(dataUnit, CMND_ARAM_LOAD, 0, 0);
     return 1;
   }
 }
@@ -104,15 +105,16 @@ LABEL_15:
 // FO: 0x0059F330 | RVA: 0x0059FF30 | VA: 0x0099FF30 | address: VERIFIED
 // 1.1.0 FO: 0x005A0750 | RVA: 0x005A1350 | VA: 0x009A1350 | code: same
 // called by: R12f_startEvent_5A1050
+// call: void __usercall r12f_freeEvent_mb(int a1@<esi>)
 //======================================================================
-void __usercall r12f_freeEvent_mb(int a1@<esi>)
+void r12f_freeEvent_mb(int a1)
 {
-  MODULE_DAT *v1; // eax
+  MODULE_DAT *moduleDat;
 
   if ( g_R12f_work->eventDataUnits_10[a1] )
   {
-    GXCommandQueue_EnqueueCmd(0x10 * ((unsigned int)&unk_D10B00 | (unsigned __int8)byte_7AD59C[a1]));
-    GXCommandQueue_EnqueueCmd(0x10 * ((unsigned int)&unk_E10B00 | (unsigned __int8)byte_7AD59C[a1]));
+    GXCommandQueue_EnqueueCmd(0x10 * ((uint32_t)&unk_D10B00 | (uint8_t)byte_7AD59C[a1]));
+    GXCommandQueue_EnqueueCmd(0x10 * ((uint32_t)&unk_E10B00 | (uint8_t)byte_7AD59C[a1]));
     if ( g_R12f_TempDataBuff )
     {
       SceSleep(1u);
@@ -121,10 +123,10 @@ void __usercall r12f_freeEvent_mb(int a1@<esi>)
     }
     else
     {
-      v1 = SearchEmModule(0x2Fu);
-      if ( v1 )
+      moduleDat = SearchEmModule(0x2Fu);
+      if ( moduleDat )
         MemorySwap(
-          v1->pData_84,
+          moduleDat->pData_84,
           g_R12f_work->eventDataUnits_10[a1]->m_addr_10,
           g_R12f_work->eventDataUnits_10[a1]->m_size_24);
     }
@@ -140,7 +142,7 @@ void __usercall r12f_freeEvent_mb(int a1@<esi>)
 // name: LIKELY (was unnamed in the original listing)
 // address taken by: R12fInit
 //======================================================================
-void __cdecl __noreturn R12f_effects_5A0020()
+void R12f_effects_5A0020()
 {
   while ( 1 )
   {
@@ -165,37 +167,37 @@ void __cdecl __noreturn R12f_effects_5A0020()
 // name: GUESS (was unnamed in the original listing)
 // called by: Evt_R10BS10_Func_R12F
 //======================================================================
-R12F_WORK_mb *__cdecl R12f_createObject_5A0100(cEm *a1, int a2)
+R12F_WORK_mb *R12f_createObject_5A0100(cEm *em, int a2)
 {
-  double v2; // st7
-  int v3; // ebx
-  R12F_WORK_mb *result; // eax
-  int v5; // edi
-  uint32_t v6; // esi
-  cEm *v7; // eax
-  bool v8; // zf
-  unsigned int i; // esi
-  cObj16 *v10; // ecx
-  uint32_t pAddr; // [esp+4h] [ebp-38h] BYREF
-  uint32_t v12; // [esp+8h] [ebp-34h] BYREF
-  cEm *pEm; // [esp+Ch] [ebp-30h]
-  int v14; // [esp+10h] [ebp-2Ch]
-  uint32_t v15; // [esp+14h] [ebp-28h] BYREF
-  unsigned int v16; // [esp+18h] [ebp-24h]
-  uint32_t frame; // [esp+1Ch] [ebp-20h]
-  Vec pAng; // [esp+20h] [ebp-1Ch] BYREF
-  Vec pPos; // [esp+2Ch] [ebp-10h] BYREF
+  double v2;
+  int v3;
+  R12F_WORK_mb *result;
+  int v5;
+  uint32_t parts_no;
+  cEm *em2;
+  bool flag;
+  uint32_t i;
+  cObj16 *obj16;
+  uint32_t pAddr;
+  uint32_t tpl;
+  cEm *pEm;
+  int v14;
+  uint32_t motion;
+  uint32_t v16;
+  uint32_t frame;
+  Vec pAng;
+  Vec pPos;
 
-  pEm = a1;
+  pEm = em;
   if ( a2 )
   {
     result = g_R12f_work;
     for ( i = 0xC0; i < 0xD8; i += 4 )
     {
-      v10 = *(cObj16 **)((char *)&result->emPtr_0 + i);
-      if ( v10 )
+      obj16 = *(cObj16 **)((char *)&result->emPtr_0 + i);
+      if ( obj16 )
       {
-        cObj16::clearLostWait(v10);
+        cObj16::clearLostWait(obj16);
         result = g_R12f_work;
         *(cEm **)((char *)&g_R12f_work->emPtr_0 + i) = 0;
       }
@@ -204,10 +206,10 @@ R12F_WORK_mb *__cdecl R12f_createObject_5A0100(cEm *a1, int a2)
   else
   {
     EventMgr::GetBin(&EvtMgr, &pAddr, "obj/objmodel/obm3100.bin", 0);
-    EventMgr::GetBin(&EvtMgr, &v12, "obj/objmodel/obm3100.tpl", 0);
-    EventMgr::GetBin(&EvtMgr, &v15, "obj/objmodel/obm31000.fcv", 0);
+    EventMgr::GetBin(&EvtMgr, &tpl, "obj/objmodel/obm3100.tpl", 0);
+    EventMgr::GetBin(&EvtMgr, &motion, "obj/objmodel/obm31000.fcv", 0);
     v2 = 0.0;
-    v3 = (*(_WORD *)v15 & 0x3FFF) / 6;
+    v3 = (*(uint16_t *)motion & 0x3FFF) / 6;
     result = (R12F_WORK_mb *)0xFFFFFFFF;
     frame = 0;
     v16 = 0xFFFFFFFF;
@@ -217,25 +219,25 @@ R12F_WORK_mb *__cdecl R12f_createObject_5A0100(cEm *a1, int a2)
     {
       if ( !*(cEm **)((char *)&g_R12f_work->emPtr_0 + v5) )
       {
-        switch ( (unsigned int)result )
+        switch ( (uint32_t)result )
         {
-          case 0u:
-            v6 = 0x1E;
+          case 0:
+            parts_no = 0x1E;
             break;
-          case 1u:
-            v6 = 0x1F;
+          case 1:
+            parts_no = 0x1F;
             break;
-          case 2u:
-            v6 = 0x20;
+          case 2:
+            parts_no = 0x20;
             break;
-          case 3u:
-            v6 = 0x21;
+          case 3:
+            parts_no = 0x21;
             break;
-          case 4u:
-            v6 = 0x22;
+          case 4:
+            parts_no = 0x22;
             break;
           default:
-            v6 = 0x1D;
+            parts_no = 0x1D;
             break;
         }
         pPos.x = v2;
@@ -244,19 +246,19 @@ R12F_WORK_mb *__cdecl R12f_createObject_5A0100(cEm *a1, int a2)
         pAng.x = 1.5707964;
         pAng.y = v2;
         pAng.z = fRand1_1() * 3.141592741012573;
-        v7 = (cEm *)SetObj16((cModelData *)pAddr, (_DWORD *)v12, pEm, pEm, v6, 0xAu, &pPos, &pAng);
-        *(cEm **)((char *)&g_R12f_work->emPtr_0 + v5) = v7;
-        if ( v7 )
-          MotSetObj16((cObj16 *)v7, (uint16_t *)v15, (MOTION_FLAGS_mb)4u, frame);
+        em2 = (cEm *)SetObj16((cModelData *)pAddr, (uint32_t *)tpl, pEm, pEm, parts_no, 0xAu, &pPos, &pAng);
+        *(cEm **)((char *)&g_R12f_work->emPtr_0 + v5) = em2;
+        if ( em2 )
+          MotSetObj16((cObj16 *)em2, (uint16_t *)motion, (MOTION_FLAGS_mb)4u, frame);
         v2 = 0.0;
       }
       frame += v3;
       result = (R12F_WORK_mb *)(v16 + 1);
       v5 += 4;
-      v8 = v14-- == 1;
+      flag = v14-- == 1;
       ++v16;
     }
-    while ( !v8 );
+    while ( !flag );
   }
   return result;
 }
@@ -267,18 +269,19 @@ R12F_WORK_mb *__cdecl R12f_createObject_5A0100(cEm *a1, int a2)
 // 1.1.0 FO: 0x005A0B50 | RVA: 0x005A1750 | VA: 0x009A1750 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: Evt_R10BS00_Func_R12F, Evt_R10BS10_Func_R12F, Evt_R10BS20_Func_R12F, Evt_R10BS21_Func_R12F, Evt_R10BS22_Func_R12F
+// call: __thiscall
 //======================================================================
-char __thiscall uses_Event_GetMod_cModel_getPartsPtr_5A0330(cModel *this)
+char uses_Event_GetMod_cModel_getPartsPtr_5A0330(cModel *this)
 {
-  cParts *PartsPtr; // eax
-  uint32_t pAddr; // [esp+0h] [ebp-4h] BYREF
+  cParts *PartsPtr;
+  uint32_t pAddr;
 
   pAddr = (uint32_t)this;
   LOBYTE(PartsPtr) = Event::GetMod((Event *)this, &pAddr, "pl0f00", 0, 0);
-  if ( (_BYTE)PartsPtr == 1 )
+  if ( (uint8_t)PartsPtr == 1 )
   {
-    *(_DWORD *)(pAddr + 4) |= 0x80u;
-    *(_BYTE *)(pAddr + 0x1B4) = 4;
+    *(uint32_t *)(pAddr + 4) |= 0x80u;
+    *(uint8_t *)(pAddr + 0x1B4) = 4;
     PartsPtr = cModel::getPartsPtr((cModel *)pAddr, 3);
     PartsPtr->scale_AC.x = 0.0;
     PartsPtr->scale_AC.y = 0.0;
@@ -292,10 +295,11 @@ char __thiscall uses_Event_GetMod_cModel_getPartsPtr_5A0330(cModel *this)
 // FO: 0x0059F7A0 | RVA: 0x005A03A0 | VA: 0x009A03A0 | address: VERIFIED
 // 1.1.0 FO: 0x005A0BC0 | RVA: 0x005A17C0 | VA: 0x009A17C0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-bool __thiscall noxref_5A17C0(Event *this)
+bool noxref_5A17C0(Event *this)
 {
-  uint32_t pAddr; // [esp+0h] [ebp-4h] BYREF
+  uint32_t pAddr;
 
   pAddr = (uint32_t)this;
   return Event::GetMod(this, &pAddr, "em2f00", 0, 0);
@@ -309,14 +313,14 @@ bool __thiscall noxref_5A17C0(Event *this)
 //======================================================================
 cEm *r12f_setEm()
 {
-  EM_LIST pData; // [esp+4h] [ebp-24h] BYREF
+  EM_LIST pData;
 
   pData.s_ang_12.z = 0;
   pData.s_ang_12.y = 0xF445;
   pData.s_ang_12.x = 0;
   pData.s_pos_C.z = 0x81C;
-  *(_DWORD *)&pData.s_pos_C.x = 0xFF7EF01C;
-  *(_WORD *)&pData.id_1 = 0x27;
+  *(uint32_t *)&pData.s_pos_C.x = 0xFF7EF01C;
+  *(uint16_t *)&pData.id_1 = 0x27;
   pData.set_3 = 0;
   pData.flag_4 = 0;
   pData.Character_B = 0;
@@ -325,8 +329,8 @@ cEm *r12f_setEm()
   EmSetEvent(&pData);
   pData.s_ang_12.y = 0xE60C;
   pData.s_pos_C.z = 0xA14;
-  *(_DWORD *)&pData.s_pos_C.x = 0xFF7EEF70;
-  *(_WORD *)&pData.id_1 = 0x27;
+  *(uint32_t *)&pData.s_pos_C.x = 0xFF7EEF70;
+  *(uint16_t *)&pData.id_1 = 0x27;
   pData.set_3 = 0;
   pData.flag_4 = 0;
   pData.Character_B = 0;
@@ -335,8 +339,8 @@ cEm *r12f_setEm()
   EmSetEvent(&pData);
   pData.s_ang_12.y = 0xE60C;
   pData.s_pos_C.z = 0x766;
-  *(_DWORD *)&pData.s_pos_C.x = 0xFF7EEF28;
-  *(_WORD *)&pData.id_1 = 0x27;
+  *(uint32_t *)&pData.s_pos_C.x = 0xFF7EEF28;
+  *(uint16_t *)&pData.id_1 = 0x27;
   pData.set_3 = 0;
   pData.flag_4 = 0;
   pData.Character_B = 0;
@@ -345,18 +349,18 @@ cEm *r12f_setEm()
   EmSetEvent(&pData);
   pData.s_ang_12.y = 0xF445;
   pData.s_pos_C.z = 0x8F5;
-  *(_DWORD *)&pData.s_pos_C.x = 0xFF7EEFA2;
-  *(_WORD *)&pData.id_1 = 0x27;
+  *(uint32_t *)&pData.s_pos_C.x = 0xFF7EEFA2;
+  *(uint16_t *)&pData.id_1 = 0x27;
   pData.set_3 = 0;
   pData.flag_4 = 0;
   pData.Character_B = 0;
   pData.hp_8 = 0x3E8;
   pData.Guard_r_1A = 0;
   EmSetEvent(&pData);
-  *(_DWORD *)&pData.s_pos_C.x = 0xFF7EF093;
+  *(uint32_t *)&pData.s_pos_C.x = 0xFF7EF093;
   pData.s_pos_C.z = 0x93A;
   pData.s_ang_12.y = 0xF445;
-  *(_WORD *)&pData.id_1 = 0x27;
+  *(uint16_t *)&pData.id_1 = 0x27;
   pData.set_3 = 0;
   pData.flag_4 = 0;
   pData.Character_B = 0;
@@ -371,21 +375,21 @@ cEm *r12f_setEm()
 // 1.1.0 FO: 0x005A0DB0 | RVA: 0x005A19B0 | VA: 0x009A19B0 | code: same
 // address taken by: R12fInit
 //======================================================================
-void __cdecl Evt_R10BS00_Func_R12F(Event *pEvent)
+void Evt_R10BS00_Func_R12F(Event *pEvent)
 {
-  Event *v1; // esi
-  uint32_t FuncType_F0; // eax
-  uint32_t v3; // eax
-  R12F_WORK_mb *v4; // eax
-  IdBinocular *p_bino_5C; // ecx
-  FocusAnimation *p_focusAnim_9C; // ecx
-  uint32_t pAddr; // [esp+4h] [ebp-4h] BYREF
+  Event *event;
+  uint32_t FuncType;
+  uint32_t v3;
+  R12F_WORK_mb *r12fWork;
+  IdBinocular *p_bino;
+  FocusAnimation *p_focusAnim;
+  uint32_t pAddr;
 
-  v1 = pEvent;
-  FuncType_F0 = pEvent->FuncType_F0;
-  if ( FuncType_F0 )
+  event = pEvent;
+  FuncType = pEvent->FuncType_F0;
+  if ( FuncType )
   {
-    v3 = FuncType_F0 - 1;
+    v3 = FuncType - 1;
     if ( v3 )
     {
       if ( v3 == 1 )
@@ -406,15 +410,15 @@ void __cdecl Evt_R10BS00_Func_R12F(Event *pEvent)
     else
     {
       SetSstAddAreaFlag(0);
-      switch ( v1->NowCut_A0 )
+      switch ( event->NowCut_A0 )
       {
         case 0:
-          pEvent = (Event *)LODWORD(v1->NowFrame_98);
+          pEvent = (Event *)LODWORD(event->NowFrame_98);
           if ( FixedFrame::operator==((float *)&pEvent, 0) )
           {
-            uses_Event_GetMod_cModel_getPartsPtr_5A0330((cModel *)v1);
-            Event::GetMod(v1, &pAddr, "em2f00", 0, 0);
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0000", 0, 0) )
+            uses_Event_GetMod_cModel_getPartsPtr_5A0330((cModel *)event);
+            Event::GetMod(event, &pAddr, "em2f00", 0, 0);
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "pl0000", 0, 0) )
             {
               pEvent->be_flag_4 &= ~0x1000000u;
               pEvent[1].Name_18[7] = 1;
@@ -424,32 +428,32 @@ void __cdecl Evt_R10BS00_Func_R12F(Event *pEvent)
         case 1:
         case 3:
         case 7:
-          pEvent = (Event *)LODWORD(v1->NowFrame_98);
+          pEvent = (Event *)LODWORD(event->NowFrame_98);
           if ( FixedFrame::operator==((float *)&pEvent, 0) && (pG->Flags_STATUS_0_501C[0] & STA_CAM_SHOULDER) == 0 )
           {
             Flags_STATUS_SetBit(STA_CAM_SHOULDER_IDX);
-            v4 = g_R12f_work;
-            p_bino_5C = &g_R12f_work->bino_5C;
+            r12fWork = g_R12f_work;
+            p_bino = &g_R12f_work->bino_5C;
             if ( g_R12f_work == (R12F_WORK_mb *)0xFFFFFFA4 )
-              p_bino_5C = 0;
+              p_bino = 0;
             else
-              p_bino_5C->__vftable = &IdBinocular::`vftable';
-            v4->binoPtr_50 = p_bino_5C;
-            p_bino_5C->init(
-              p_bino_5C,
+              p_bino->__vftable = &IdBinocular::`vftable';
+            r12fWork->binoPtr_50 = p_bino;
+            p_bino->init(
+              p_bino,
               &pG->Camera_74,
               (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x26],
               (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x27]);
-            if ( v1->NowCut_A0 != 1 )
+            if ( event->NowCut_A0 != 1 )
               IdBinocular::cutin(g_R12f_work->binoPtr_50, 0);
-            p_focusAnim_9C = &g_R12f_work->focusAnim_9C;
+            p_focusAnim = &g_R12f_work->focusAnim_9C;
             g_R12f_work->focusAnimPtr_54 = &g_R12f_work->focusAnim_9C;
-            FocusAnimation::init(p_focusAnim_9C, 0xFFFFFFFF);
+            FocusAnimation::init(p_focusAnim, 0xFFFFFFFF);
           }
           g_R12f_work->binoPtr_50->move(g_R12f_work->binoPtr_50, &pG->Camera_74);
           break;
         default:
-          pEvent = (Event *)LODWORD(v1->NowFrame_98);
+          pEvent = (Event *)LODWORD(event->NowFrame_98);
           if ( FixedFrame::operator==((float *)&pEvent, 0) && (pG->Flags_STATUS_0_501C[0] & STA_CAM_SHOULDER) != 0 )
           {
             Flags_STATUS_UnsetBit(STA_CAM_SHOULDER_IDX);
@@ -474,22 +478,22 @@ void __cdecl Evt_R10BS00_Func_R12F(Event *pEvent)
 // 1.1.0 FO: 0x005A1150 | RVA: 0x005A1D50 | VA: 0x009A1D50 | code: same
 // address taken by: R12fInit
 //======================================================================
-void __cdecl Evt_R10BS10_Func_R12F(Event *pEvent)
+void Evt_R10BS10_Func_R12F(Event *pEvent)
 {
-  cLight *KindLight; // eax
-  cLight *v2; // edi
-  R12F_WORK_mb *v3; // eax
-  unsigned int j; // esi
-  cObj16 *v5; // ecx
-  R12F_WORK_mb *v6; // eax
-  unsigned int i; // esi
-  cObj16 *v8; // ecx
-  uint32_t v9; // [esp+4h] [ebp-Ch] BYREF
-  uint32_t pAddr; // [esp+8h] [ebp-8h] BYREF
+  cLight *KindLight;
+  cLight *light;
+  R12F_WORK_mb *r12fWork;
+  uint32_t j;
+  cObj16 *obj16;
+  R12F_WORK_mb *r12fWork2;
+  uint32_t i;
+  cObj16 *obj162;
+  uint32_t v9;
+  uint32_t pAddr;
 
   switch ( pEvent->FuncType_F0 )
   {
-    case 1u:
+    case 1:
       SetSstAddAreaFlag(0);
       if ( pEvent->NowCut_A0 == 3 )
       {
@@ -499,12 +503,12 @@ void __cdecl Evt_R10BS10_Func_R12F(Event *pEvent)
           if ( Event::GetMod(pEvent, &pAddr, "pl0000", 0, 0) )
           {
             KindLight = cLightMgr::getKindLight(&LightMgr, 1u);
-            v2 = KindLight;
+            light = KindLight;
             if ( KindLight )
             {
               cLight::setPartsNo(KindLight, 7u);
-              cLight::setParent(v2, (cModel *)pAddr);
-              cLight::setTrans(v2, 1);
+              cLight::setParent(light, (cModel *)pAddr);
+              cLight::setTrans(light, 1);
             }
           }
         }
@@ -518,9 +522,9 @@ void __cdecl Evt_R10BS10_Func_R12F(Event *pEvent)
             uses_Event_GetMod_cModel_getPartsPtr_5A0330((cModel *)pEvent);
             Event::GetMod(pEvent, &v9, "em2f00", 0, 0);
             if ( Event::GetMod(pEvent, &pAddr, "obm1300", 0, 0) )
-              *(_BYTE *)(pAddr + 0x1B4) = 8;
+              *(uint8_t *)(pAddr + 0x1B4) = 8;
             if ( Event::GetMod(pEvent, &pAddr, "pl0000", 0, 0) )
-              *(_DWORD *)(pAddr + 4) |= 0x100000u;
+              *(uint32_t *)(pAddr + 4) |= 0x100000u;
           }
           break;
         case 3:
@@ -528,14 +532,14 @@ void __cdecl Evt_R10BS10_Func_R12F(Event *pEvent)
           pAddr = LODWORD(pEvent->NowFrame_98);
           if ( FixedFrame::operator==((float *)&pAddr, 0) && Event::GetMod(pEvent, &v9, "em2f00", 0, 0) )
           {
-            v6 = g_R12f_work;
+            r12fWork2 = g_R12f_work;
             for ( i = 0xC0; i < 0xD8; i += 4 )
             {
-              v8 = *(cObj16 **)((char *)&v6->emPtr_0 + i);
-              if ( v8 )
+              obj162 = *(cObj16 **)((char *)&r12fWork2->emPtr_0 + i);
+              if ( obj162 )
               {
-                cObj16::clearLostWait(v8);
-                v6 = g_R12f_work;
+                cObj16::clearLostWait(obj162);
+                r12fWork2 = g_R12f_work;
                 *(cEm **)((char *)&g_R12f_work->emPtr_0 + i) = 0;
               }
             }
@@ -548,14 +552,14 @@ void __cdecl Evt_R10BS10_Func_R12F(Event *pEvent)
           pAddr = LODWORD(pEvent->NowFrame_98);
           if ( FixedFrame::operator==((float *)&pAddr, 0x28) && Event::GetMod(pEvent, &v9, "em2f00", 0, 0) )
           {
-            v3 = g_R12f_work;
+            r12fWork = g_R12f_work;
             for ( j = 0xC0; j < 0xD8; j += 4 )
             {
-              v5 = *(cObj16 **)((char *)&v3->emPtr_0 + j);
-              if ( v5 )
+              obj16 = *(cObj16 **)((char *)&r12fWork->emPtr_0 + j);
+              if ( obj16 )
               {
-                cObj16::clearLostWait(v5);
-                v3 = g_R12f_work;
+                cObj16::clearLostWait(obj16);
+                r12fWork = g_R12f_work;
                 *(cEm **)((char *)&g_R12f_work->emPtr_0 + j) = 0;
               }
             }
@@ -565,10 +569,10 @@ void __cdecl Evt_R10BS10_Func_R12F(Event *pEvent)
           return;
       }
       break;
-    case 2u:
+    case 2:
       SetSstAddAreaFlag(0x800u);
       break;
-    case 3u:
+    case 3:
       SndRoomStrStart(1u, 0, 1);
       break;
   }
@@ -580,33 +584,33 @@ void __cdecl Evt_R10BS10_Func_R12F(Event *pEvent)
 // 1.1.0 FO: 0x005A14B0 | RVA: 0x005A20B0 | VA: 0x009A20B0 | code: same
 // address taken by: R12fInit
 //======================================================================
-void __cdecl Evt_R10BS20_Func_R12F(Event *pEvent)
+void Evt_R10BS20_Func_R12F(Event *pEvent)
 {
-  Event *v1; // esi
-  uint32_t pAddr; // [esp+4h] [ebp-4h] BYREF
+  Event *event;
+  uint32_t pAddr;
 
-  v1 = pEvent;
+  event = pEvent;
   switch ( pEvent->FuncType_F0 )
   {
-    case 0u:
+    case 0:
       pEvent->StatusFlag_44 |= 0x400u;
       break;
-    case 1u:
+    case 1:
       SetSstAddAreaFlag(0);
-      if ( !v1->NowCut_A0 )
+      if ( !event->NowCut_A0 )
       {
-        pEvent = (Event *)LODWORD(v1->NowFrame_98);
+        pEvent = (Event *)LODWORD(event->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pEvent, 0) )
         {
-          uses_Event_GetMod_cModel_getPartsPtr_5A0330((cModel *)v1);
-          Event::GetMod(v1, &pAddr, "em2f00", 0, 0);
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0000", 0, 0) )
+          uses_Event_GetMod_cModel_getPartsPtr_5A0330((cModel *)event);
+          Event::GetMod(event, &pAddr, "em2f00", 0, 0);
+          if ( Event::GetMod(event, (uint32_t *)&pEvent, "pl0000", 0, 0) )
           {
             ModelInfoSetTrans((cModel *)pEvent, 2u, 0);
             ModelInfoSetTrans((cModel *)pEvent, 6u, 0);
           }
         }
-        pEvent = (Event *)LODWORD(v1->NowFrame_98);
+        pEvent = (Event *)LODWORD(event->NowFrame_98);
         if ( *(float *)&pEvent >= 2.0 && !dword_E7D770 )
         {
           FadeSet_0(1, 7u, 0);
@@ -614,18 +618,16 @@ void __cdecl Evt_R10BS20_Func_R12F(Event *pEvent)
         }
       }
       break;
-    case 2u:
+    case 2:
       SetSstAddAreaFlag(0x800u);
       break;
-    case 3u:
+    case 3:
       dword_E7D774 = 1;
       break;
     default:
       return;
   }
 }
-// E7D770: using guessed type int dword_E7D770;
-// E7D774: using guessed type int dword_E7D774;
 
 //======================================================================
 // Evt_R10BS21_Func_R12F
@@ -633,21 +635,21 @@ void __cdecl Evt_R10BS20_Func_R12F(Event *pEvent)
 // 1.1.0 FO: 0x005A1610 | RVA: 0x005A2210 | VA: 0x009A2210 | code: same
 // address taken by: R12fInit
 //======================================================================
-void __cdecl Evt_R10BS21_Func_R12F(Event *pEvent)
+void Evt_R10BS21_Func_R12F(Event *pEvent)
 {
-  Event *v1; // esi
+  Event *event;
 
-  v1 = pEvent;
+  event = pEvent;
   if ( pEvent->FuncType_F0 == 1 )
   {
     SetSstAddAreaFlag(0);
-    if ( !v1->NowCut_A0 )
+    if ( !event->NowCut_A0 )
     {
-      pEvent = (Event *)LODWORD(v1->NowFrame_98);
+      pEvent = (Event *)LODWORD(event->NowFrame_98);
       if ( FixedFrame::operator==((float *)&pEvent, 0) )
       {
-        uses_Event_GetMod_cModel_getPartsPtr_5A0330((cModel *)v1);
-        if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0000", 0, 0) )
+        uses_Event_GetMod_cModel_getPartsPtr_5A0330((cModel *)event);
+        if ( Event::GetMod(event, (uint32_t *)&pEvent, "pl0000", 0, 0) )
         {
           ModelInfoSetTrans((cModel *)pEvent, 2u, 0);
           ModelInfoSetTrans((cModel *)pEvent, 6u, 0);
@@ -667,18 +669,18 @@ void __cdecl Evt_R10BS21_Func_R12F(Event *pEvent)
 // 1.1.0 FO: 0x005A16C0 | RVA: 0x005A22C0 | VA: 0x009A22C0 | code: same
 // address taken by: R12fInit
 //======================================================================
-void __cdecl Evt_R10BS22_Func_R12F(Event *pEvent)
+void Evt_R10BS22_Func_R12F(Event *pEvent)
 {
-  Event *v1; // esi
-  uint32_t FuncType_F0; // eax
-  uint32_t v3; // eax
-  int NowCut_A0; // eax
+  Event *event;
+  uint32_t FuncType;
+  uint32_t v3;
+  int NowCut;
 
-  v1 = pEvent;
-  FuncType_F0 = pEvent->FuncType_F0;
-  if ( FuncType_F0 )
+  event = pEvent;
+  FuncType = pEvent->FuncType_F0;
+  if ( FuncType )
   {
-    v3 = FuncType_F0 - 1;
+    v3 = FuncType - 1;
     if ( v3 )
     {
       if ( v3 == 1 )
@@ -690,15 +692,15 @@ void __cdecl Evt_R10BS22_Func_R12F(Event *pEvent)
     else
     {
       SetSstAddAreaFlag(0);
-      NowCut_A0 = v1->NowCut_A0;
-      if ( NowCut_A0 )
+      NowCut = event->NowCut_A0;
+      if ( NowCut )
       {
-        if ( NowCut_A0 == 1 )
+        if ( NowCut == 1 )
         {
-          pEvent = (Event *)LODWORD(v1->NowFrame_98);
+          pEvent = (Event *)LODWORD(event->NowFrame_98);
           if ( FixedFrame::operator==((float *)&pEvent, 0) )
           {
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0000", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "pl0000", 0, 0) )
             {
               ModelInfoSetTrans((cModel *)pEvent, 2u, 1);
               ModelInfoSetTrans((cModel *)pEvent, 6u, 1);
@@ -708,17 +710,17 @@ void __cdecl Evt_R10BS22_Func_R12F(Event *pEvent)
       }
       else
       {
-        pEvent = (Event *)LODWORD(v1->NowFrame_98);
+        pEvent = (Event *)LODWORD(event->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pEvent, 0) )
         {
-          uses_Event_GetMod_cModel_getPartsPtr_5A0330((cModel *)v1);
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0000", 0, 0) )
+          uses_Event_GetMod_cModel_getPartsPtr_5A0330((cModel *)event);
+          if ( Event::GetMod(event, (uint32_t *)&pEvent, "pl0000", 0, 0) )
           {
             ModelInfoSetTrans((cModel *)pEvent, 2u, 0);
             ModelInfoSetTrans((cModel *)pEvent, 6u, 0);
           }
         }
-        pEvent = (Event *)LODWORD(v1->NowFrame_98);
+        pEvent = (Event *)LODWORD(event->NowFrame_98);
         if ( *(float *)&pEvent >= 2.0 && !dword_E7D770 )
         {
           FadeSet_0(2, 7u, 0);
@@ -733,7 +735,6 @@ void __cdecl Evt_R10BS22_Func_R12F(Event *pEvent)
     SmdSetTrans(0x59, 0);
   }
 }
-// E7D770: using guessed type int dword_E7D770;
 
 //======================================================================
 // R12f_startEvent_5A1050
@@ -742,16 +743,16 @@ void __cdecl Evt_R10BS22_Func_R12F(Event *pEvent)
 // name: GUESS (was unnamed in the original listing)
 // address taken by: R12f_removeEnemies_5A13C0
 //======================================================================
-void __cdecl R12f_startEvent_5A1050()
+void R12f_startEvent_5A1050()
 {
-  R12F_WORK_mb *v0; // edx
-  uint32_t i; // esi
-  _DWORD *v2; // ecx
-  EvdHead *addr; // [esp+8h] [ebp-28h] BYREF
-  GXColor e_col; // [esp+Ch] [ebp-24h]
-  GXColor v5; // [esp+10h] [ebp-20h]
-  Vec pos; // [esp+14h] [ebp-1Ch] BYREF
-  Vec ang; // [esp+20h] [ebp-10h] BYREF
+  R12F_WORK_mb *r12fWork;
+  uint32_t i;
+  uint32_t *v2;
+  EvdHead *addr;
+  GXColor e_col;
+  GXColor v5;
+  Vec pos;
+  Vec ang;
 
   e_col = (GXColor)0xFF000000;
   v5 = 0;
@@ -760,15 +761,15 @@ void __cdecl R12f_startEvent_5A1050()
   SndRoomStrStop(0);
   SndEventStrStop(0);
   SceEventStart(0);
-  v0 = g_R12f_work;
+  r12fWork = g_R12f_work;
   pG->Flags_SYSTEM_0_54 |= SYS_SCREEN_STOP;
-  cEmMgr::destroy(&EmMgr, v0->emPtr_0);
+  cEmMgr::destroy(&EmMgr, r12fWork->emPtr_0);
   EffectEventDelete();
   for ( i = 0; i < DmgMgr.m_nArray_8; ++i )
   {
     v2 = (cDmg_vtbl **)((char *)&DmgMgr.m_Array_4->cManager_cDmg_::__vftable + DmgMgr.m_blockSize_C * i);
     if ( (v2[1] & 0x201) == 1 )
-      (*(void (__thiscall **)(_DWORD *, _DWORD))(*v2 + 4))(v2, 0);
+      (*(void (__thiscall **)(uint32_t *, uint32_t))(*v2 + 4))(v2, 0);
   }
   SceSleep(2u);
   EventMgr::DivEvent(&EvtMgr, 1);
@@ -816,8 +817,6 @@ void __cdecl R12f_startEvent_5A1050()
   MovDemoSet(0);
   SceAtExecRoomJump(0x51Fu, &pos, &ang, 0, 2);
 }
-// E7D770: using guessed type int dword_E7D770;
-// E7D774: using guessed type int dword_E7D774;
 
 //======================================================================
 // R12f_removeEnemies_5A13C0
@@ -828,10 +827,10 @@ void __cdecl R12f_startEvent_5A1050()
 //======================================================================
 BOOL R12f_removeEnemies_5A13C0()
 {
-  uint32_t i; // esi
-  _DWORD *v1; // ecx
-  cDataUnit **eventDataUnits_10; // esi
-  char *v3; // eax
+  uint32_t i;
+  uint32_t *v1;
+  cDataUnit **eventDataUnits;
+  char *nameChangeRet;
 
   pG->Flags_ROOM_0_174[0] |= 0x40000000u;
   cEmMgr::destroy(&EmMgr, g_R12f_work->em_0xA2_4);
@@ -840,18 +839,18 @@ BOOL R12f_removeEnemies_5A13C0()
   {
     v1 = (cDmg_vtbl **)((char *)&DmgMgr.m_Array_4->cManager_cDmg_::__vftable + i * DmgMgr.m_blockSize_C);
     if ( (v1[1] & 0x201) == 1 )
-      (*(void (__thiscall **)(_DWORD *, _DWORD))(*v1 + 4))(v1, 0);
+      (*(void (__thiscall **)(uint32_t *, uint32_t))(*v1 + 4))(v1, 0);
   }
   SceSleep(2u);
-  eventDataUnits_10 = g_R12f_work->eventDataUnits_10;
+  eventDataUnits = g_R12f_work->eventDataUnits_10;
   if ( !g_R12f_work->eventDataUnits_10[0] )
   {
-    eventDataUnits_10 = g_R12f_work->eventDataUnits_10;
-    v3 = EventMgr::NameChange(&EvtMgr, off_82E474);
-    *eventDataUnits_10 = cDataCtrl::setData(&DC, v3);
+    eventDataUnits = g_R12f_work->eventDataUnits_10;
+    nameChangeRet = EventMgr::NameChange(&EvtMgr, off_82E474);
+    *eventDataUnits = cDataCtrl::setData(&DC, nameChangeRet);
   }
-  if ( *eventDataUnits_10 )
-    cDataUnit::setCommand(*eventDataUnits_10, CMND_ARAM_LOAD, 0, 0);
+  if ( *eventDataUnits )
+    cDataUnit::setCommand(*eventDataUnits, CMND_ARAM_LOAD, 0, 0);
   GamePointBossReset();
   g_R12f_work->emPtr_0 = EmSetFromList2(0xA1u, 1u);
   SceExec(0x14u, R12f_startEvent_5A1050, 0, 0, SCE_PRIO_2, 0);
@@ -865,20 +864,20 @@ BOOL R12f_removeEnemies_5A13C0()
 // 1.1.0 FO: 0x005A1D30 | RVA: 0x005A2930 | VA: 0x009A2930 | code: same
 // address taken by: prologSt1
 //======================================================================
-void __cdecl R12fInit()
+void R12fInit()
 {
-  R12F_WORK_mb *v0; // eax
-  cDataUnit **v1; // esi
-  char *v2; // eax
-  cDataUnit **v3; // esi
-  char *v4; // eax
-  cObj1c *v5; // eax
-  cObj1c *v6; // eax
-  cObj1c *v7; // eax
-  cObj1c *v8; // eax
-  cObjScr *GroupObjPtr; // eax
-  Vec pos; // [esp+0h] [ebp-1Ch] BYREF
-  Vec ang; // [esp+Ch] [ebp-10h] BYREF
+  R12F_WORK_mb *r12fWork;
+  cDataUnit **p_eventDataUnits;
+  char *nameChangeRet;
+  cDataUnit **p_eventDataUnits2;
+  char *nameChangeRet2;
+  cObj1c *obj1c;
+  cObj1c *obj1c2;
+  cObj1c *obj1c3;
+  cObj1c *obj1c4;
+  cObjScr *GroupObjPtr;
+  Vec pos;
+  Vec ang;
 
   dword_E7D770 = 0;
   dword_E7D774 = 0;
@@ -892,29 +891,29 @@ void __cdecl R12fInit()
   }
   GXCommandQueue_EnqueueCmd(0xD10B210);
   GXCommandQueue_EnqueueCmd(0xE10B210);
-  v0 = g_R12f_work;
-  v1 = &g_R12f_work->eventDataUnits_10[1];
+  r12fWork = g_R12f_work;
+  p_eventDataUnits = &g_R12f_work->eventDataUnits_10[1];
   if ( !g_R12f_work->eventDataUnits_10[1] )
   {
-    v1 = &g_R12f_work->eventDataUnits_10[1];
-    v2 = EventMgr::NameChange(&EvtMgr, off_82E478);
-    *v1 = cDataCtrl::setData(&DC, v2);
-    v0 = g_R12f_work;
+    p_eventDataUnits = &g_R12f_work->eventDataUnits_10[1];
+    nameChangeRet = EventMgr::NameChange(&EvtMgr, off_82E478);
+    *p_eventDataUnits = cDataCtrl::setData(&DC, nameChangeRet);
+    r12fWork = g_R12f_work;
   }
-  if ( *v1 )
+  if ( *p_eventDataUnits )
   {
-    cDataUnit::setCommand(*v1, CMND_ARAM_LOAD, 0, 0);
-    v0 = g_R12f_work;
+    cDataUnit::setCommand(*p_eventDataUnits, CMND_ARAM_LOAD, 0, 0);
+    r12fWork = g_R12f_work;
   }
-  v3 = &v0->eventDataUnits_10[2];
-  if ( !v0->eventDataUnits_10[2] )
+  p_eventDataUnits2 = &r12fWork->eventDataUnits_10[2];
+  if ( !r12fWork->eventDataUnits_10[2] )
   {
-    v3 = &v0->eventDataUnits_10[2];
-    v4 = EventMgr::NameChange(&EvtMgr, off_82E47C);
-    *v3 = cDataCtrl::setData(&DC, v4);
+    p_eventDataUnits2 = &r12fWork->eventDataUnits_10[2];
+    nameChangeRet2 = EventMgr::NameChange(&EvtMgr, off_82E47C);
+    *p_eventDataUnits2 = cDataCtrl::setData(&DC, nameChangeRet2);
   }
-  if ( *v3 )
-    cDataUnit::setCommand(*v3, CMND_ARAM_LOAD, 0, 0);
+  if ( *p_eventDataUnits2 )
+    cDataUnit::setCommand(*p_eventDataUnits2, CMND_ARAM_LOAD, 0, 0);
   EventMgr::SetFunc(&EvtMgr, "evt_r10bs00_func", Evt_R10BS00_Func_R12F);
   EventMgr::SetFunc(&EvtMgr, "evt_r10bs10_func", Evt_R10BS10_Func_R12F);
   EventMgr::SetFunc(&EvtMgr, "evt_r10bs20_func", Evt_R10BS20_Func_R12F);
@@ -926,19 +925,19 @@ void __cdecl R12fInit()
   ang.x = 0.0;
   ang.y = 0.0;
   ang.z = 0.0;
-  v5 = SetFloatIsland(
+  obj1c = SetFloatIsland(
          (cModelData *)((char *)pG->pRoom_40 + pG->pRoom_40[0x1E]),
          (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x1F],
          &pos,
          &ang);
-  g_R12f_work->floatIslands_AC[0] = v5;
-  if ( v5 )
+  g_R12f_work->floatIslands_AC[0] = obj1c;
+  if ( obj1c )
   {
-    v5->scale_AC.x = 1.5;
-    v5->scale_AC.y = 1.5;
-    v5->scale_AC.z = 1.5;
+    obj1c->scale_AC.x = 1.5;
+    obj1c->scale_AC.y = 1.5;
+    obj1c->scale_AC.z = 1.5;
     cObj1c::setMotion(
-      v5,
+      obj1c,
       (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x20]),
       (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x21]),
       (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x22]),
@@ -950,19 +949,19 @@ void __cdecl R12fInit()
   ang.x = 0.0;
   ang.y = 3.1415927;
   ang.z = 0.0;
-  v6 = SetFloatIsland(
+  obj1c2 = SetFloatIsland(
          (cModelData *)((char *)pG->pRoom_40 + pG->pRoom_40[0x1E]),
          (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x1F],
          &pos,
          &ang);
-  g_R12f_work->floatIslands_AC[1] = v6;
-  if ( v6 )
+  g_R12f_work->floatIslands_AC[1] = obj1c2;
+  if ( obj1c2 )
   {
-    v6->scale_AC.x = 2.0;
-    v6->scale_AC.y = 2.0;
-    v6->scale_AC.z = 2.0;
+    obj1c2->scale_AC.x = 2.0;
+    obj1c2->scale_AC.y = 2.0;
+    obj1c2->scale_AC.z = 2.0;
     cObj1c::setMotion(
-      v6,
+      obj1c2,
       (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x20]),
       (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x21]),
       (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x22]),
@@ -974,19 +973,19 @@ void __cdecl R12fInit()
   ang.x = 0.0;
   ang.y = 1.5707964;
   ang.z = 0.0;
-  v7 = SetFloatIsland(
+  obj1c3 = SetFloatIsland(
          (cModelData *)((char *)pG->pRoom_40 + pG->pRoom_40[0x1E]),
          (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x1F],
          &pos,
          &ang);
-  g_R12f_work->floatIslands_AC[2] = v7;
-  if ( v7 )
+  g_R12f_work->floatIslands_AC[2] = obj1c3;
+  if ( obj1c3 )
   {
-    v7->scale_AC.x = 1.7;
-    v7->scale_AC.y = 1.7;
-    v7->scale_AC.z = 1.7;
+    obj1c3->scale_AC.x = 1.7;
+    obj1c3->scale_AC.y = 1.7;
+    obj1c3->scale_AC.z = 1.7;
     cObj1c::setMotion(
-      v7,
+      obj1c3,
       (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x20]),
       (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x21]),
       (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x22]),
@@ -998,19 +997,19 @@ void __cdecl R12fInit()
   ang.x = 0.0;
   ang.y = 0.78539819;
   ang.z = 0.0;
-  v8 = SetFloatIsland(
+  obj1c4 = SetFloatIsland(
          (cModelData *)((char *)pG->pRoom_40 + pG->pRoom_40[0x1E]),
          (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x1F],
          &pos,
          &ang);
-  g_R12f_work->floatIslands_AC[3] = v8;
-  if ( v8 )
+  g_R12f_work->floatIslands_AC[3] = obj1c4;
+  if ( obj1c4 )
   {
-    v8->scale_AC.x = 1.5;
-    v8->scale_AC.y = 1.5;
-    v8->scale_AC.z = 1.5;
+    obj1c4->scale_AC.x = 1.5;
+    obj1c4->scale_AC.y = 1.5;
+    obj1c4->scale_AC.z = 1.5;
     cObj1c::setMotion(
-      v8,
+      obj1c4,
       (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x20]),
       (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x21]),
       (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x22]),
@@ -1026,8 +1025,6 @@ void __cdecl R12fInit()
   r12f_setEm();
   R12f_removeEnemies_5A13C0();
 }
-// E7D770: using guessed type int dword_E7D770;
-// E7D774: using guessed type int dword_E7D774;
 
 //======================================================================
 // dynInit_flt_E7D77C_plusPi_702820
@@ -1040,6 +1037,4 @@ void dynInit_flt_E7D77C_plusPi_702820()
 {
   flt_E7D77C = flt_82E490 + 3.141592741012573;
 }
-// 82E490: using guessed type float flt_82E490;
-// E7D77C: using guessed type float flt_E7D77C;
 

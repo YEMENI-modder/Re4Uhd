@@ -10,7 +10,7 @@
 // 1.1.0 FO: 0x002648A0 | RVA: 0x002654A0 | VA: 0x006654A0 | code: same
 // called by: em32PlDivideSet, em32PlDivideSet2, em36WeakInit, r10f_GondolaGetOff, r10f_GondolaGetOn, r508_GondolaGetOff_mb, r508_GondolaGetOn_mb
 //======================================================================
-void __cdecl MotSetObj00(cObj00 *pObj, uint32_t *motion, uint32_t attr, uint32_t *seq)
+void MotSetObj00(cObj00 *pObj, uint32_t *motion, uint32_t attr, uint32_t *seq)
 {
   if ( pObj )
   {
@@ -27,7 +27,7 @@ void __cdecl MotSetObj00(cObj00 *pObj, uint32_t *motion, uint32_t attr, uint32_t
 // 1.1.0 FO: 0x00264900 | RVA: 0x00265500 | VA: 0x00665500 | code: same
 // called by: R204Init, R209Init, R232Init, R50a_Event_Function_1900, em31WeakInit, em35WeakInit, em36WeakInit, em38WeakInit (+6 more)
 //======================================================================
-void __cdecl OyaSetObj00(cObj00 *pObj, cEm *pEm, uint32_t oya_parts)
+void OyaSetObj00(cObj00 *pObj, cEm *pEm, uint32_t oya_parts)
 {
   if ( pObj )
   {
@@ -44,7 +44,7 @@ void __cdecl OyaSetObj00(cObj00 *pObj, cEm *pEm, uint32_t oya_parts)
 // 1.1.0 FO: 0x00264940 | RVA: 0x00265540 | VA: 0x00665540 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl OyaHokanSetObj00(cObj00 *pObj, cEm *pEm, uint32_t oya_parts, uint32_t frame)
+void OyaHokanSetObj00(cObj00 *pObj, cEm *pEm, uint32_t oya_parts, uint32_t frame)
 {
   if ( pObj )
   {
@@ -64,7 +64,7 @@ void __cdecl OyaHokanSetObj00(cObj00 *pObj, cEm *pEm, uint32_t oya_parts, uint32
 // 1.1.0 FO: 0x002649C0 | RVA: 0x002655C0 | VA: 0x006655C0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl Obj00SetInvisibleMode(cObj00 *pObj)
+void Obj00SetInvisibleMode(cObj00 *pObj)
 {
   if ( pObj )
     pObj->be_flag_32C |= 0x20u;
@@ -76,10 +76,10 @@ void __cdecl Obj00SetInvisibleMode(cObj00 *pObj)
 // 1.1.0 FO: 0x002649E0 | RVA: 0x002655E0 | VA: 0x006655E0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl Obj00SetFall(cObj00 *pObj)
+void Obj00SetFall(cObj00 *pObj)
 {
-  int16_t *p_y; // esi
-  int v2; // ebx
+  int16_t *p_y;
+  int v2;
 
   if ( pObj )
   {
@@ -97,7 +97,7 @@ void __cdecl Obj00SetFall(cObj00 *pObj)
     }
     while ( v2 );
     pObj->LightInfo_164.EnableMask_50 = pObj->LightInfo_164.EnableMask_50 & 0xED | 0x10;
-    *(_DWORD *)&pObj->fall_se_id_390 = 0xFFFF;
+    *(uint32_t *)&pObj->fall_se_id_390 = 0xFFFF;
   }
 }
 
@@ -107,7 +107,7 @@ void __cdecl Obj00SetFall(cObj00 *pObj)
 // 1.1.0 FO: 0x00264AA0 | RVA: 0x002656A0 | VA: 0x006656A0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl Obj00SetFallSe(cObj00 *pObj, uint8_t se_id, uint8_t se_no, uint8_t em_id)
+void Obj00SetFallSe(cObj00 *pObj, uint8_t se_id, uint8_t se_no, uint8_t em_id)
 {
   if ( pObj )
   {
@@ -124,112 +124,112 @@ void __cdecl Obj00SetFallSe(cObj00 *pObj, uint8_t se_id, uint8_t se_no, uint8_t 
 // 1.1.0 FO: 0x00264AE0 | RVA: 0x002656E0 | VA: 0x006656E0 | code: same
 // called by: cObj00::move
 //======================================================================
-void __cdecl obj00FallMove(cObj00 *pObj)
+void obj00FallMove(cObj00 *pObj)
 {
-  bool v1; // zf
-  int z; // edx
-  int x; // eax
-  int v4; // ecx
-  double v5; // st6
-  int v6; // edx
-  Vec *v7; // edi
-  Vec *p_a; // esi
-  double v9; // st6
-  int v10; // eax
-  double v11; // st6
-  int v12; // ecx
-  double v13; // st6
-  int v14; // edx
-  float v15; // ecx
-  float v16; // edx
-  unsigned int i; // esi
-  Vec *v18; // eax
-  float *p_y; // esi
-  int v20; // edi
-  GLOBAL_WK *v21; // eax
-  int v22; // ecx
-  Vec *v23; // esi
-  Vec *v24; // edi
-  double v25; // st7
-  Vec *p_dst; // esi
-  int v27; // edi
-  uint8_t fall_em_id_392; // al
-  int16_t *v29; // edi
-  float *v30; // esi
-  double v31; // st6
-  int v32; // eax
-  double v33; // st6
-  double v34; // st7
-  float v35; // ecx
-  float v36; // edx
-  uint16_t fall_se_id_390; // [esp-14h] [ebp-118h]
-  uint16_t fall_se_no_391; // [esp-10h] [ebp-114h]
-  int v39; // [esp+10h] [ebp-F4h]
-  int j; // [esp+10h] [ebp-F4h]
-  float v41; // [esp+14h] [ebp-F0h]
-  float v42; // [esp+14h] [ebp-F0h]
-  float scale; // [esp+14h] [ebp-F0h]
-  float v44; // [esp+14h] [ebp-F0h]
-  int y; // [esp+18h] [ebp-ECh]
-  int v46; // [esp+18h] [ebp-ECh]
-  int v47; // [esp+18h] [ebp-ECh]
-  int v48; // [esp+18h] [ebp-ECh]
-  int v49; // [esp+18h] [ebp-ECh]
-  int v50; // [esp+18h] [ebp-ECh]
-  int v51; // [esp+18h] [ebp-ECh]
-  Vec b; // [esp+1Ch] [ebp-E8h] BYREF
-  Vec axb; // [esp+28h] [ebp-DCh] BYREF
-  Vec ab; // [esp+34h] [ebp-D0h] BYREF
-  Vec src; // [esp+40h] [ebp-C4h] BYREF
-  Vec unit; // [esp+4Ch] [ebp-B8h] BYREF
-  Vec a; // [esp+58h] [ebp-ACh] BYREF
-  Vec dst; // [esp+70h] [ebp-94h] BYREF
-  _DWORD v59[2]; // [esp+7Ch] [ebp-88h]
-  Vec v60; // [esp+84h] [ebp-80h] BYREF
-  float v61; // [esp+9Ch] [ebp-68h]
-  float v62; // [esp+A0h] [ebp-64h]
-  float v63; // [esp+A4h] [ebp-60h]
-  Vec v64[2]; // [esp+B0h] [ebp-54h] BYREF
-  float v65; // [esp+C8h] [ebp-3Ch]
-  float v66; // [esp+CCh] [ebp-38h]
-  float v67; // [esp+D0h] [ebp-34h]
-  Vec v68; // [esp+DCh] [ebp-28h] BYREF
-  float v69; // [esp+E8h] [ebp-1Ch]
-  float v70; // [esp+ECh] [ebp-18h]
-  float v71; // [esp+F0h] [ebp-14h]
-  float v72; // [esp+F4h] [ebp-10h]
-  float v73; // [esp+F8h] [ebp-Ch]
-  float v74; // [esp+FCh] [ebp-8h]
+  bool flag;
+  int z;
+  int x;
+  int v4;
+  double y2;
+  int v6;
+  Vec *src2;
+  Vec *p_a;
+  double v9;
+  int v10;
+  double v11;
+  int v12;
+  double v13;
+  int v14;
+  float v15;
+  float v16;
+  uint32_t i;
+  Vec *vec2;
+  float *p_y;
+  int v20;
+  GLOBAL_WK *game;
+  int j2;
+  Vec *a_b;
+  Vec *ab2;
+  double v25;
+  Vec *p_dst;
+  int v27;
+  uint8_t fall_em_id;
+  int16_t *v29;
+  float *v30;
+  double v31;
+  int v32;
+  double v33;
+  double v34;
+  float v35;
+  float v36;
+  uint16_t fall_se_id;
+  uint16_t fall_se_no;
+  int v39;
+  int j;
+  float pSVECMagRet;
+  float v42;
+  float scale;
+  float scale2;
+  int y;
+  int z2;
+  int x2;
+  int v48;
+  int v49;
+  int v50;
+  int v51;
+  Vec b;
+  Vec axb;
+  Vec ab;
+  Vec src;
+  Vec unit;
+  Vec a;
+  Vec dst;
+  uint32_t v59[2];
+  Vec vec3;
+  float v61;
+  float v62;
+  float v63;
+  Vec vec4[2];
+  float v65;
+  float v66;
+  float v67;
+  Vec vec5;
+  float v69;
+  float v70;
+  float v71;
+  float v72;
+  float v73;
+  float v74;
 
-  v68.x = 0.0;
-  v1 = (pObj->be_flag_32C & 4) == 0;
-  v68.y = 0.0;
-  v68.z = 300.0;
+  vec5.x = 0.0;
+  flag = (pObj->be_flag_32C & 4) == 0;
+  vec5.y = 0.0;
+  vec5.z = 300.0;
   v69 = 0.0;
   v70 = 0.0;
   v71 = -300.0;
   v72 = 300.0;
   v73 = 0.0;
   v74 = 0.0;
-  if ( !v1 )
+  if ( !flag )
   {
     z = pObj->spd_34C[0].z;
     x = pObj->spd_34C[1].x;
     y = pObj->spd_34C[0].y;
     v4 = pObj->spd_34C[1].y;
     dst.x = (double)pObj->spd_34C[0].x * 0.1000000014901161;
-    v5 = (double)y;
-    v46 = z;
+    y2 = (double)y;
+    z2 = z;
     v6 = pObj->spd_34C[1].z;
-    v7 = &v68;
+    src2 = &vec5;
     p_a = &a;
-    dst.y = v5 * 0.1000000014901161;
+    dst.y = y2 * 0.1000000014901161;
     v39 = 3;
-    v9 = (double)v46;
-    v47 = x;
+    v9 = (double)z2;
+    x2 = x;
     v10 = pObj->spd_34C[2].x;
     dst.z = v9 * 0.1000000014901161;
-    v11 = (double)v47;
+    v11 = (double)x2;
     v48 = v4;
     v12 = pObj->spd_34C[2].y;
     v61 = v11 * 0.1000000014901161;
@@ -243,32 +243,32 @@ void __cdecl obj00FallMove(cObj00 *pObj)
     v67 = 0.1000000014901161 * (double)v14;
     do
     {
-      PSMTXMultVec(pObj->mat_C, v7, p_a);
+      PSMTXMultVec(pObj->mat_C, src2, p_a);
       v15 = p_a->y;
       v16 = p_a->z;
       p_a[1].x = p_a->x;
       p_a[1].y = v15;
       p_a[1].z = v16;
       p_a = (Vec *)((char *)p_a + 0x2C);
-      ++v7;
+      ++src2;
       --v39;
     }
     while ( v39 );
     for ( i = 0; i < 3; ++i )
     {
       if ( i == 2 )
-        v18 = &a;
+        vec2 = &a;
       else
-        v18 = (Vec *)((char *)&v60 + 0x2C * i);
-      *(float *)&v59[0xB * i] = GetDistance3((Vec *)((char *)&a + 0x2C * i), v18);
+        vec2 = (Vec *)((char *)&vec3 + 0x2C * i);
+      *(float *)&v59[0xB * i] = GetDistance3((Vec *)((char *)&a + 0x2C * i), vec2);
     }
     p_y = &dst.y;
     v20 = 3;
     do
     {
-      v21 = pG;
+      game = pG;
       *p_y = *p_y - pG->deltaTime_70 * 20.0;
-      PSVECScale((const Vec *)(p_y + 0xFFFFFFFF), &b, v21->deltaTime_70);
+      PSVECScale((const Vec *)(p_y + 0xFFFFFFFF), &b, game->deltaTime_70);
       PSVECAdd((const Vec *)(p_y + 0xFFFFFFF9), &b, (Vec *)(p_y + 0xFFFFFFF9));
       p_y[3] = 0.0;
       p_y += 0xB;
@@ -278,32 +278,32 @@ void __cdecl obj00FallMove(cObj00 *pObj)
     v50 = 0x1E;
     do
     {
-      v22 = 0;
-      for ( j = 0; ; v22 = j )
+      j2 = 0;
+      for ( j = 0; ; j2 = j )
       {
-        v23 = (Vec *)((char *)&a + 0x2C * v22);
-        v24 = &a;
-        if ( v22 != 2 )
-          v24 = (Vec *)((char *)&v60 + 0x2C * v22);
-        PSVECSubtract(v24, (Vec *)((char *)&a + 0x2C * v22), &ab);
-        v41 = PSVECMag(&ab);
-        v25 = v41;
-        v42 = (v23[3].x - v41) * 0.5;
+        a_b = (Vec *)((char *)&a + 0x2C * j2);
+        ab2 = &a;
+        if ( j2 != 2 )
+          ab2 = (Vec *)((char *)&vec3 + 0x2C * j2);
+        PSVECSubtract(ab2, (Vec *)((char *)&a + 0x2C * j2), &ab);
+        pSVECMagRet = PSVECMag(&ab);
+        v25 = pSVECMagRet;
+        v42 = (a_b[3].x - pSVECMagRet) * 0.5;
         scale = 1.0 / v25 * v42;
         PSVECScale(&ab, &ab, scale);
-        PSVECAdd(v24, &ab, v24);
-        PSVECSubtract(v23, &ab, v23);
-        if ( v23->y < 30.0 )
+        PSVECAdd(ab2, &ab, ab2);
+        PSVECSubtract(a_b, &ab, a_b);
+        if ( a_b->y < 30.0 )
         {
-          LODWORD(v23[3].y) = 1;
-          v23->y = 30.0;
+          LODWORD(a_b[3].y) = 1;
+          a_b->y = 30.0;
         }
-        if ( v24->y < 30.0 )
+        if ( ab2->y < 30.0 )
         {
-          LODWORD(v24[3].y) = 1;
-          v24->y = 30.0;
+          LODWORD(ab2[3].y) = 1;
+          ab2->y = 30.0;
         }
-        if ( (unsigned int)++j >= 3 )
+        if ( (uint32_t)++j >= 3 )
           break;
       }
       --v50;
@@ -315,24 +315,24 @@ void __cdecl obj00FallMove(cObj00 *pObj)
     {
       if ( LODWORD(p_dst[1].y) )
       {
-        v1 = pObj->fall_se_ck_393 == 0;
+        flag = pObj->fall_se_ck_393 == 0;
         p_dst->x = p_dst->x * 0.800000011920929;
         p_dst->y = p_dst->y * -0.800000011920929;
         p_dst->z = 0.800000011920929 * p_dst->z;
-        if ( v1 )
+        if ( flag )
         {
-          fall_em_id_392 = pObj->fall_em_id_392;
-          fall_se_no_391 = pObj->fall_se_no_391;
-          fall_se_id_390 = pObj->fall_se_id_390;
+          fall_em_id = pObj->fall_em_id_392;
+          fall_se_no = pObj->fall_se_no_391;
+          fall_se_id = pObj->fall_se_id_390;
           pObj->fall_se_ck_393 = 1;
-          SndCall(fall_se_id_390, fall_se_no_391, &pObj->pos_94, fall_em_id_392, 0, 0);
+          SndCall(fall_se_id, fall_se_no, &pObj->pos_94, fall_em_id, 0, 0);
         }
       }
       else
       {
         PSVECSubtract(p_dst + 0xFFFFFFFE, p_dst + 0xFFFFFFFF, p_dst);
-        v44 = 1.0 / pG->deltaTime_70;
-        PSVECScale(p_dst, p_dst, v44);
+        scale2 = 1.0 / pG->deltaTime_70;
+        PSVECScale(p_dst, p_dst, scale2);
       }
       PSVECScale(p_dst, p_dst, 0.99900001);
       p_dst = (Vec *)((char *)p_dst + 0x2C);
@@ -345,7 +345,7 @@ void __cdecl obj00FallMove(cObj00 *pObj)
     do
     {
       v31 = *v30 * 10.0;
-      v29[0xFFFFFFFF] = (int)(v30[0xFFFFFFFF] * 10.0);
+      v29[-1] = (int)(v30[-1] * 10.0);
       v32 = (int)v31;
       v33 = v30[1] * 10.0;
       *v29 = v32;
@@ -355,8 +355,8 @@ void __cdecl obj00FallMove(cObj00 *pObj)
       --v51;
     }
     while ( v51 );
-    PSVECSubtract(&a, &v60, &unit);
-    PSVECSubtract(v64, &v60, &src);
+    PSVECSubtract(&a, &vec3, &unit);
+    PSVECSubtract(vec4, &vec3, &src);
     PSVECCrossProduct(&unit, &src, &axb);
     PSVECCrossProduct(&axb, &unit, &src);
     v34 = 0.0;
@@ -401,7 +401,7 @@ void __cdecl obj00FallMove(cObj00 *pObj)
     pObj->mat_C[0][2] = unit.x;
     pObj->mat_C[1][2] = unit.y;
     pObj->mat_C[2][2] = unit.z;
-    PSVECAdd(&a, &v60, &ab);
+    PSVECAdd(&a, &vec3, &ab);
     PSVECScale(&ab, &ab, 0.5);
     TransMatrix(pObj->mat_C, &ab);
     v35 = ab.y;
@@ -417,27 +417,28 @@ void __cdecl obj00FallMove(cObj00 *pObj)
 // FO: 0x002650A0 | RVA: 0x00265CA0 | VA: 0x00665CA0 | address: VERIFIED
 // 1.1.0 FO: 0x00265310 | RVA: 0x00265F10 | VA: 0x00665F10 | code: same
 // called by: cObj00::move
+// call: void __usercall obj00SetOya(cObj00 *pObj@<esi>)
 //======================================================================
-void __usercall obj00SetOya(cObj00 *pObj@<esi>)
+void obj00SetOya(cObj00 *pObj)
 {
-  cEm *pEm_oya_33C; // ecx
-  cParts *PartsPtr; // eax
-  double v3; // st7
-  cEm *v4; // eax
-  float v5; // [esp+Ch] [ebp-98h]
-  Quaternion v6; // [esp+10h] [ebp-94h] BYREF
-  Quaternion q; // [esp+20h] [ebp-84h] BYREF
-  Quaternion r; // [esp+30h] [ebp-74h] BYREF
-  Vec vec; // [esp+40h] [ebp-64h] BYREF
-  Vec src; // [esp+4Ch] [ebp-58h] BYREF
-  Vec unit; // [esp+58h] [ebp-4Ch] BYREF
-  Vec v12; // [esp+64h] [ebp-40h] BYREF
-  float dst[3][4]; // [esp+70h] [ebp-34h] BYREF
+  cEm *pEm_oya;
+  cParts *PartsPtr;
+  double oya_hokan;
+  cEm *pEm_oya2;
+  float oya_hokan2;
+  Quaternion v6;
+  Quaternion q;
+  Quaternion r;
+  Vec vec;
+  Vec src;
+  Vec unit;
+  Vec vec2;
+  float dst[3][4];
 
-  pEm_oya_33C = pObj->pEm_oya_33C;
-  if ( pEm_oya_33C && pEm_oya_33C->childParts_F4 )
+  pEm_oya = pObj->pEm_oya_33C;
+  if ( pEm_oya && pEm_oya->childParts_F4 )
   {
-    PartsPtr = cModel::getPartsPtr(pEm_oya_33C, pObj->oya_parts_340);
+    PartsPtr = cModel::getPartsPtr(pEm_oya, pObj->oya_parts_340);
     PSMTXCopy(PartsPtr->mat_C, dst);
     src.x = dst[0][0];
     src.y = dst[1][0];
@@ -445,29 +446,29 @@ void __usercall obj00SetOya(cObj00 *pObj@<esi>)
     unit.x = dst[0][1];
     unit.y = dst[1][1];
     unit.z = dst[2][1];
-    v12.x = dst[0][2];
-    v12.y = dst[1][2];
-    v12.z = dst[2][2];
+    vec2.x = dst[0][2];
+    vec2.y = dst[1][2];
+    vec2.z = dst[2][2];
     if ( 0.0 == dst[0][0] && 0.0 == dst[1][0] && 0.0 == dst[2][0] )
       src.x = 1.0;
     PSVECNormalize(&src, &src);
     if ( 0.0 == unit.x && 0.0 == unit.y && 0.0 == unit.z )
       unit.y = 1.0;
     PSVECNormalize(&unit, &unit);
-    if ( 0.0 != v12.x || 0.0 != v12.y )
+    if ( 0.0 != vec2.x || 0.0 != vec2.y )
       goto LABEL_17;
-    if ( 0.0 == v12.z )
-      v12.z = 1.0;
-    if ( 0.0 == v12.z )
+    if ( 0.0 == vec2.z )
+      vec2.z = 1.0;
+    if ( 0.0 == vec2.z )
     {
-      v12.z = 0.0;
-      v12.y = 0.0;
-      v12.x = 0.0;
+      vec2.z = 0.0;
+      vec2.y = 0.0;
+      vec2.x = 0.0;
     }
     else
     {
 LABEL_17:
-      PSVECNormalize(&v12, &v12);
+      PSVECNormalize(&vec2, &vec2);
     }
     dst[0][0] = src.x;
     dst[1][0] = src.y;
@@ -475,15 +476,15 @@ LABEL_17:
     dst[0][1] = unit.x;
     dst[1][1] = unit.y;
     dst[2][1] = unit.z;
-    dst[0][2] = v12.x;
-    dst[1][2] = v12.y;
-    dst[2][2] = v12.z;
+    dst[0][2] = vec2.x;
+    dst[1][2] = vec2.y;
+    dst[2][2] = vec2.z;
     PSMTXConcat(dst, pObj->mat_C, dst);
     if ( pObj->oya_hokan_344 < 1.0 )
     {
-      v5 = pObj->oya_hokan_add_348 + pObj->oya_hokan_344;
-      pObj->oya_hokan_344 = v5;
-      if ( v5 >= 1.0 )
+      oya_hokan2 = pObj->oya_hokan_add_348 + pObj->oya_hokan_344;
+      pObj->oya_hokan_344 = oya_hokan2;
+      if ( oya_hokan2 >= 1.0 )
       {
         pObj->be_flag_32C &= ~8u;
         pObj->oya_hokan_344 = 1.0;
@@ -491,10 +492,10 @@ LABEL_17:
     }
     if ( (pObj->be_flag_32C & 8) != 0 )
     {
-      v3 = 1.0 - pObj->oya_hokan_344;
-      vec.x = pObj->oya_hokan_344 * dst[0][3] + pObj->hokan_mat_360[0][3] * v3;
-      vec.y = pObj->oya_hokan_344 * dst[1][3] + pObj->hokan_mat_360[1][3] * v3;
-      vec.z = v3 * pObj->hokan_mat_360[2][3] + pObj->oya_hokan_344 * dst[2][3];
+      oya_hokan = 1.0 - pObj->oya_hokan_344;
+      vec.x = pObj->oya_hokan_344 * dst[0][3] + pObj->hokan_mat_360[0][3] * oya_hokan;
+      vec.y = pObj->oya_hokan_344 * dst[1][3] + pObj->hokan_mat_360[1][3] * oya_hokan;
+      vec.z = oya_hokan * pObj->hokan_mat_360[2][3] + pObj->oya_hokan_344 * dst[2][3];
       C_QUATMtx(&r, dst);
       C_QUATMtx(&v6, pObj->hokan_mat_360);
       C_QUATSlerp(&r, &v6, &q, pObj->oya_hokan_344);
@@ -506,10 +507,10 @@ LABEL_17:
     {
       PSMTXCopy(dst, pObj->mat_C);
     }
-    v4 = pObj->pEm_oya_33C;
-    if ( v4 )
+    pEm_oya2 = pObj->pEm_oya_33C;
+    if ( pEm_oya2 )
     {
-      if ( (v4->LightInfo_164.EnableMask_50 & 2) != 0 )
+      if ( (pEm_oya2->LightInfo_164.EnableMask_50 & 2) != 0 )
         pObj->LightInfo_164.EnableMask_50 = pObj->LightInfo_164.EnableMask_50 & 0xED | 2;
     }
   }
@@ -521,7 +522,7 @@ LABEL_17:
 // 1.1.0 FO: 0x00265710 | RVA: 0x00266310 | VA: 0x00666310 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl Obj00MatCancel(cObj00 *pObj, uint32_t mode)
+void Obj00MatCancel(cObj00 *pObj, uint32_t mode)
 {
   if ( pObj )
   {
@@ -537,23 +538,24 @@ void __cdecl Obj00MatCancel(cObj00 *pObj, uint32_t mode)
 // FO: 0x002654D0 | RVA: 0x002660D0 | VA: 0x006660D0 | address: VERIFIED
 // 1.1.0 FO: 0x00265740 | RVA: 0x00266340 | VA: 0x00666340 | code: same
 // called by: em32PlDivideSet
+// call: __thiscall
 //======================================================================
-void __thiscall cObj00::setScrAtari(cObj00 *this, float radius)
+void cObj00::setScrAtari(cObj00 *this, float radius)
 {
-  double v2; // st7
-  cAtariInfo *p_atari_2B4; // esi
-  float rs; // [esp+Ch] [ebp-20h]
-  float ro; // [esp+10h] [ebp-1Ch]
-  float radiusa; // [esp+34h] [ebp+8h]
+  double radius2;
+  cAtariInfo *p_atari;
+  float rs;
+  float ro;
+  float radiusa;
 
-  v2 = radius;
-  p_atari_2B4 = &this->atari_2B4;
+  radius2 = radius;
+  p_atari = &this->atari_2B4;
   radiusa = 0.800000011920929 * radius;
-  ro = v2;
-  rs = v2;
+  ro = radius2;
+  rs = radius2;
   cAtariInfo::init0(&this->atari_2B4, 0.0, 0.0, 0.0, rs, ro, radiusa, radius, 1, 0x2000u, 0xAu);
-  p_atari_2B4->m_flag_1A &= ~0x200u;
-  p_atari_2B4->m_flag_1A |= 0x100u;
+  p_atari->m_flag_1A &= ~0x200u;
+  p_atari->m_flag_1A |= 0x100u;
 }
 
 //======================================================================
@@ -561,11 +563,12 @@ void __thiscall cObj00::setScrAtari(cObj00 *this, float radius)
 // FO: 0x00265550 | RVA: 0x00266150 | VA: 0x00666150 | address: VERIFIED
 // 1.1.0 FO: 0x002657C0 | RVA: 0x002663C0 | VA: 0x006663C0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cObj00::move(cObj00 *this)
+void cObj00::move(cObj00 *this)
 {
-  cEm *pEm_oya_33C; // eax
-  float v3; // [esp+4h] [ebp-4h]
+  cEm *pEm_oya;
+  float v3;
 
   if ( this->Motion_1D8.fcvDataPtr_0 )
   {
@@ -578,8 +581,8 @@ void __thiscall cObj00::move(cObj00 *this)
     ScaleMatrix(this->l_mat_3C, &this->scale_AC);
     PSMTXCopy(this->l_mat_3C, this->mat_C);
   }
-  pEm_oya_33C = this->pEm_oya_33C;
-  if ( !pEm_oya_33C || (pEm_oya_33C->be_flag_4 & 0x201) == 1 )
+  pEm_oya = this->pEm_oya_33C;
+  if ( !pEm_oya || (pEm_oya->be_flag_4 & 0x201) == 1 )
   {
     obj00SetOya(this);
     obj00FallMove(this);
@@ -611,61 +614,61 @@ void __thiscall cObj00::move(cObj00 *this)
 // 1.1.0 FO: 0x00265930 | RVA: 0x00266530 | VA: 0x00666530 | code: same
 // called by: R101Init, R126Init, R127Init, R204Init, R207Init, R209Init, R232Init, R500Init (+18 more)
 //======================================================================
-cObj00 *__cdecl SetObj00(cModelData *bin, uint32_t tpl, Vec *pos, Vec *ang)
+cObj00 *SetObj00(cModelData *bin, uint32_t tpl, Vec *pos, Vec *ang)
 {
-  cObj00 *v4; // eax
-  cObj00 *v5; // esi
-  float y; // edx
-  float z; // eax
-  Vec a4; // [esp+Ch] [ebp-1Ch] BYREF
-  Vec a5; // [esp+18h] [ebp-10h] BYREF
+  cObj00 *obj00;
+  cObj00 *pObj2;
+  float y;
+  float z;
+  Vec vec2;
+  Vec vec3;
 
-  v4 = (cObj00 *)cManager_cObj_::create(&ObjMgr, 0);
-  v5 = v4;
-  if ( !v4 )
+  obj00 = (cObj00 *)cManager_cObj_::create(&ObjMgr, 0);
+  pObj2 = obj00;
+  if ( !obj00 )
     return 0;
-  if ( !cModel::modelInit(v4, bin, tpl) )
+  if ( !cModel::modelInit(obj00, bin, tpl) )
   {
-    cObjMgr::destroy(&ObjMgr, v5);
+    cObjMgr::destroy(&ObjMgr, pObj2);
     return 0;
   }
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 3000.0;
-  a5.y = 3000.0;
-  v5->atari_2B4.m_flag_1A &= 0xFCFFu;
-  a5.z = 0.0;
-  cLightInfo::init2(&v5->LightInfo_164, 0, 1, &a4, &a5, 0x10u);
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 3000.0;
+  vec3.y = 3000.0;
+  pObj2->atari_2B4.m_flag_1A &= 0xFCFFu;
+  vec3.z = 0.0;
+  cLightInfo::init2(&pObj2->LightInfo_164, 0, 1, &vec2, &vec3, 0x10u);
   if ( pos )
   {
-    v5->pos_94 = *pos;
+    pObj2->pos_94 = *pos;
   }
   else
   {
-    v5->pos_94.x = 0.0;
-    v5->pos_94.y = 0.0;
-    v5->pos_94.z = 0.0;
+    pObj2->pos_94.x = 0.0;
+    pObj2->pos_94.y = 0.0;
+    pObj2->pos_94.z = 0.0;
   }
-  y = v5->pos_94.y;
-  z = v5->pos_94.z;
-  v5->pos_old_110.x = v5->pos_94.x;
-  v5->pos_old_110.y = y;
-  v5->pos_old_110.z = z;
+  y = pObj2->pos_94.y;
+  z = pObj2->pos_94.z;
+  pObj2->pos_old_110.x = pObj2->pos_94.x;
+  pObj2->pos_old_110.y = y;
+  pObj2->pos_old_110.z = z;
   if ( ang )
   {
-    v5->ang_A0 = *ang;
+    pObj2->ang_A0 = *ang;
   }
   else
   {
-    v5->ang_A0.x = 0.0;
-    v5->ang_A0.y = 0.0;
-    v5->ang_A0.z = 0.0;
+    pObj2->ang_A0.x = 0.0;
+    pObj2->ang_A0.y = 0.0;
+    pObj2->ang_A0.z = 0.0;
   }
-  v5->oya_hokan_344 = 1.0;
-  v5->pEm_oya_33C = 0;
-  v5->oya_parts_340 = 0;
-  v5->oya_hokan_add_348 = 0.0;
-  return v5;
+  pObj2->oya_hokan_344 = 1.0;
+  pObj2->pEm_oya_33C = 0;
+  pObj2->oya_parts_340 = 0;
+  pObj2->oya_hokan_add_348 = 0.0;
+  return pObj2;
 }
 

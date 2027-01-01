@@ -15,23 +15,23 @@ float flt_87C518; // weak | EXE VA 0x00C78C98 (1.1.0: 0x00C7C518) VERIFIED
 // 1.1.0 FO: 0x0043F510 | RVA: 0x00440110 | VA: 0x00840110 | code: same
 // called by: R30eInit
 //======================================================================
-void __cdecl r30e_checkEmSet()
+void r30e_checkEmSet()
 {
-  bool v0; // zf
-  unsigned int i; // esi
-  unsigned int j; // esi
-  _DWORD v3[2]; // [esp+0h] [ebp-14h] BYREF
-  _DWORD v4[2]; // [esp+8h] [ebp-Ch] BYREF
+  bool flag;
+  uint32_t i;
+  uint32_t j;
+  uint32_t v3[2];
+  uint32_t v4[2];
 
-  v0 = (pG->Flags_SCENARIO_2_52D4[0] & SCF_R309_GET_KEY) == 0;
+  flag = (pG->Flags_SCENARIO_2_52D4[0] & SCF_R309_GET_KEY) == 0;
   qmemcpy(v4, "pqrstu", 6);
   qmemcpy(v3, "vwxyz{", 6);
-  if ( !v0 )
+  if ( !flag )
   {
     for ( i = 0; i < 6; ++i )
-      EmListSetAlive(*((unsigned __int8 *)v4 + i), 0);
+      EmListSetAlive(*((uint8_t *)v4 + i), 0);
     for ( j = 0; j < 6; ++j )
-      setEm(*((unsigned __int8 *)v3 + j), 0xFFFFFFFF, 0, 1, 1);
+      setEm(*((uint8_t *)v3 + j), 0xFFFFFFFF, 0, 1, 1);
   }
 }
 
@@ -41,7 +41,7 @@ void __cdecl r30e_checkEmSet()
 // 1.1.0 FO: 0x0043F5C0 | RVA: 0x004401C0 | VA: 0x008401C0 | code: same
 // address taken by: R30eInit
 //======================================================================
-void __cdecl r30e_checkBgm()
+void r30e_checkBgm()
 {
   SndRoomStrStart(1u, 3u, 1);
 }
@@ -52,7 +52,7 @@ void __cdecl r30e_checkBgm()
 // 1.1.0 FO: 0x0043F5E0 | RVA: 0x004401E0 | VA: 0x008401E0 | code: same
 // address taken by: R30eInit
 //======================================================================
-void __cdecl r30e_checkBgm2()
+void r30e_checkBgm2()
 {
   SceSleep(0x1Eu);
   while ( !SceCkFindPL(0) )
@@ -69,7 +69,7 @@ void __cdecl r30e_checkBgm2()
 // 1.1.0 FO: 0x0043F660 | RVA: 0x00440260 | VA: 0x00840260 | code: same
 // address taken by: prologSt3
 //======================================================================
-void __cdecl R30eInit()
+void R30eInit()
 {
   g_R30e_work = (int)mem_calloc(1u, 0, 0, 1, 0xDu);
   r30e_checkEmSet();
@@ -78,7 +78,6 @@ void __cdecl R30eInit()
   else
     SceExec(0x14u, r30e_checkBgm, 0, 0, SCE_PRIO_2, 0);
 }
-// 87C514: using guessed type int g_R30e_work;
 
 //======================================================================
 // countdown_initTimeFrame_43F0B0
@@ -86,14 +85,15 @@ void __cdecl R30eInit()
 // 1.1.0 FO: 0x0043F6D0 | RVA: 0x004402D0 | VA: 0x008402D0 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall countdown_initTimeFrame_43F0B0(float *this, int a2)
+void countdown_initTimeFrame_43F0B0(float *this, int frame)
 {
-  CountDown *v2; // ecx
+  CountDown *countDown;
 
-  v2 = (CountDown *)(this + 0x26);
-  v2->m_state_0 |= 1u;
-  CountDown::initTimeFrame(v2, a2);
+  countDown = (CountDown *)(this + 0x26);
+  countDown->m_state_0 |= 1u;
+  CountDown::initTimeFrame(countDown, frame);
 }
 
 //======================================================================
@@ -102,16 +102,17 @@ void __thiscall countdown_initTimeFrame_43F0B0(float *this, int a2)
 // 1.1.0 FO: 0x0043F6F0 | RVA: 0x004402F0 | VA: 0x008402F0 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall countdown_setDisp_43F0D0(_DWORD *this, char a2)
+void countdown_setDisp_43F0D0(uint32_t *this, char a2)
 {
-  CountDown *v2; // ecx
+  CountDown *countDown;
 
-  v2 = (CountDown *)(this + 0x26);
+  countDown = (CountDown *)(this + 0x26);
   if ( a2 )
-    CountDown::disp(v2, 1);
+    CountDown::disp(countDown, 1);
   else
-    CountDown::disp(v2, 0);
+    CountDown::disp(countDown, 0);
 }
 
 //======================================================================
@@ -125,6 +126,4 @@ void dynInit_flt_87C518_plusPi_700090()
 {
   flt_87C518 = flt_820930 + 3.141592741012573;
 }
-// 820930: using guessed type float flt_820930;
-// 87C518: using guessed type float flt_87C518;
 

@@ -13,8 +13,9 @@ int (__cdecl *Ctrl10MoveTbl[2])(cCtrl *pCtr) = { &ctrl10_Move00, &ctrl10_Move01 
 // FO: 0x001A4CC0 | RVA: 0x001A58C0 | VA: 0x005A58C0 | address: VERIFIED
 // 1.1.0 FO: 0x001A4DB0 | RVA: 0x001A59B0 | VA: 0x005A59B0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cCtrl11 *__thiscall cCtrl11::cCtrl11_unused(cCtrl11 *this)
+cCtrl11 *cCtrl11::cCtrl11_unused(cCtrl11 *this)
 {
   this->be_flag_4 = UNIT_BE_FLAG_ALIVE;
   this->__vftable = &cCtrl11::`vftable';
@@ -27,8 +28,9 @@ cCtrl11 *__thiscall cCtrl11::cCtrl11_unused(cCtrl11 *this)
 // 1.1.0 FO: 0x001A4DD0 | RVA: 0x001A59D0 | VA: 0x005A59D0 | code: same
 // GameCube name: cCtrl11::~cCtrl11
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cCtrl11::cCtrl11_dtor_unused(cCtrl11 *this)
+void cCtrl11::cCtrl11_dtor_unused(cCtrl11 *this)
 {
   this->be_flag_4 &= 0xFFFFF9FE;
   this->__vftable = (cCtrl_vtbl *)&cUnit::`vftable';
@@ -40,7 +42,7 @@ void __thiscall cCtrl11::cCtrl11_dtor_unused(cCtrl11 *this)
 // 1.1.0 FO: 0x002F6BD0 | RVA: 0x002F77D0 | VA: 0x006F77D0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl ctrl00_Move00(cCtrl *pCtr)
+void ctrl00_Move00(cCtrl *pCtr)
 {
   pCtr->Rno0_F = 1;
 }
@@ -51,11 +53,10 @@ void __cdecl ctrl00_Move00(cCtrl *pCtr)
 // 1.1.0 FO: 0x002F6BF0 | RVA: 0x002F77F0 | VA: 0x006F77F0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl Ctrl00_Move(cCtrl *pCtr)
+void Ctrl00_Move(cCtrl *pCtr)
 {
   Ctrl00MoveTbl[pCtr->Rno0_F](pCtr);
 }
-// 815C88: using guessed type int (__cdecl *Ctrl00MoveTbl[2])(cCtrl *pCtr);
 
 //======================================================================
 // Ctrl01_Move_maybe_unused
@@ -63,15 +64,15 @@ void __cdecl Ctrl00_Move(cCtrl *pCtr)
 // 1.1.0 FO: 0x002F6C10 | RVA: 0x002F7810 | VA: 0x006F7810 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl Ctrl01_Move_maybe_unused(cCtrl01 *pCtr)
+void Ctrl01_Move_maybe_unused(cCtrl01 *pCtr)
 {
-  uint8_t v1; // al
+  uint8_t movePathRet;
 
-  v1 = cLightPath::movePath(&pCtr->Path_13);
-  if ( v1 == 0xFF )
+  movePathRet = cLightPath::movePath(&pCtr->Path_13);
+  if ( movePathRet == 0xFF )
     cManager_cCtrl_::destroy(&CtrlMgr, pCtr);
   else
-    *(float *)&LightMgr.m_Hokan_178 = (double)v1 * 0.004999999888241291;
+    *(float *)&LightMgr.m_Hokan_178 = (double)movePathRet * 0.004999999888241291;
 }
 
 //======================================================================
@@ -80,7 +81,7 @@ void __cdecl Ctrl01_Move_maybe_unused(cCtrl01 *pCtr)
 // 1.1.0 FO: 0x002F6C60 | RVA: 0x002F7860 | VA: 0x006F7860 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl ctrl10_Move00(cCtrl *pCtr)
+void ctrl10_Move00(cCtrl *pCtr)
 {
   pCtr->Rno0_F = 1;
 }
@@ -91,46 +92,46 @@ void __cdecl ctrl10_Move00(cCtrl *pCtr)
 // 1.1.0 FO: 0x002F6C80 | RVA: 0x002F7880 | VA: 0x006F7880 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl Ctrl10_Move(cCtrl *pCtr)
+void Ctrl10_Move(cCtrl *pCtr)
 {
   Ctrl10MoveTbl[pCtr->Rno0_F](pCtr);
 }
-// 815CDC: using guessed type int (__cdecl *Ctrl10MoveTbl[2])(cCtrl *pCtr);
 
 //======================================================================
 // cCtrl11::move
 // FO: 0x002F6340 | RVA: 0x002F6F40 | VA: 0x006F6F40 | address: VERIFIED
 // 1.1.0 FO: 0x002F6CA0 | RVA: 0x002F78A0 | VA: 0x006F78A0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cCtrl11::move(cCtrl11 *this)
+void cCtrl11::move(cCtrl11 *this)
 {
-  int16_t *v1; // eax
-  int v2; // edx
-  int16_t v3; // cx
-  int16_t v4; // cx
-  int16_t v5; // cx
-  int16_t v6; // cx
+  int16_t *p_Se_wait;
+  int v2;
+  int16_t v3;
+  int16_t v4;
+  int16_t v5;
+  int16_t v6;
 
-  v1 = &this->Se_wait_13[2];
+  p_Se_wait = &this->Se_wait_13[2];
   v2 = 3;
   do
   {
-    v3 = v1[-2u];
+    v3 = p_Se_wait[-2u];
     if ( v3 )
-      v1[0xFFFFFFFE] = v3 - 1;
-    v4 = v1[0xFFFFFFFF];
+      p_Se_wait[-2] = v3 - 1;
+    v4 = p_Se_wait[-1];
     if ( v4 )
-      v1[0xFFFFFFFF] = v4 - 1;
-    if ( *v1 )
-      --*v1;
-    v5 = v1[1];
+      p_Se_wait[-1] = v4 - 1;
+    if ( *p_Se_wait )
+      --*p_Se_wait;
+    v5 = p_Se_wait[1];
     if ( v5 )
-      v1[1] = v5 - 1;
-    v6 = v1[2];
+      p_Se_wait[1] = v5 - 1;
+    v6 = p_Se_wait[2];
     if ( v6 )
-      v1[2] = v6 - 1;
-    v1 += 5;
+      p_Se_wait[2] = v6 - 1;
+    p_Se_wait += 5;
     --v2;
   }
   while ( v2 );
@@ -142,7 +143,7 @@ void __thiscall cCtrl11::move(cCtrl11 *this)
 // 1.1.0 FO: 0x002F6D20 | RVA: 0x002F7920 | VA: 0x006F7920 | code: same
 // called by: em10BreathSe, em22FootSeControl, em23_R1_R20ALanding, em23_R1_Takeoff, em23_R1_TakeoffDash, em29CallSe, em29DmCk, em29_R1_AtkDash (+4 more)
 //======================================================================
-uint32_t __cdecl Ctrl11SetSe(cCtrl11 *pCtrl, cEm *pEm, int16_t wait, uint8_t se, uint8_t id)
+uint32_t Ctrl11SetSe(cCtrl11 *pCtrl, cEm *pEm, int16_t wait, uint8_t se, uint8_t id)
 {
   if ( !pCtrl || pCtrl->Id_C != 0x11 )
     return 0;
@@ -159,9 +160,9 @@ uint32_t __cdecl Ctrl11SetSe(cCtrl11 *pCtrl, cEm *pEm, int16_t wait, uint8_t se,
 // 1.1.0 FO: 0x002F6DA0 | RVA: 0x002F79A0 | VA: 0x006F79A0 | code: same
 // called by: em10CallVoiceSe2, em10CoreBreak, em10SetDamageVoice
 //======================================================================
-uint32_t __cdecl Ctrl11SetSe2(cCtrl11 *pCtrl, cEm *pEm, __int16 wait, uint8_t se, uint8_t id, uint16_t seid)
+uint32_t Ctrl11SetSe2(cCtrl11 *pCtrl, cEm *pEm, int16_t wait, uint8_t se, uint8_t id, uint16_t seid)
 {
-  cParts *PartsPtr; // eax
+  cParts *PartsPtr;
 
   if ( !pCtrl || pCtrl->Id_C != 0x11 )
     return 0;
@@ -177,9 +178,9 @@ uint32_t __cdecl Ctrl11SetSe2(cCtrl11 *pCtrl, cEm *pEm, __int16 wait, uint8_t se
 // 1.1.0 FO: 0x002F6E20 | RVA: 0x002F7A20 | VA: 0x006F7A20 | code: same
 // called by: em10CallVoiceSe
 //======================================================================
-uint32_t __cdecl Ctrl11StopAndSetSe(cCtrl11 *pCtrl, cEm *pEm, __int16 wait, uint8_t se, uint8_t id)
+uint32_t Ctrl11StopAndSetSe(cCtrl11 *pCtrl, cEm *pEm, int16_t wait, uint8_t se, uint8_t id)
 {
-  cParts *PartsPtr; // eax
+  cParts *PartsPtr;
 
   if ( !pCtrl || pCtrl->Id_C != 0x11 )
     return 0;
@@ -196,10 +197,10 @@ uint32_t __cdecl Ctrl11StopAndSetSe(cCtrl11 *pCtrl, cEm *pEm, __int16 wait, uint
 // 1.1.0 FO: 0x002F6EB0 | RVA: 0x002F7AB0 | VA: 0x006F7AB0 | code: same
 // called by: cEm38::move, em38DmCk, em38_R1_T_CatchHit, em38_R1_U_Critical
 //======================================================================
-uint32_t __cdecl Ctrl11SetSeEm38(cCtrl11 *pCtrl, cEm *pEm, uint8_t se)
+uint32_t Ctrl11SetSeEm38(cCtrl11 *pCtrl, cEm *pEm, uint8_t se)
 {
-  uint32_t result; // eax
-  cParts *PartsPtr; // eax
+  uint32_t result;
+  cParts *PartsPtr;
 
   if ( !pCtrl || pCtrl->Id_C != 0x11 )
     return 0;
@@ -216,8 +217,9 @@ uint32_t __cdecl Ctrl11SetSeEm38(cCtrl11 *pCtrl, cEm *pEm, uint8_t se)
 // 1.1.0 FO: 0x002F6F20 | RVA: 0x002F7B20 | VA: 0x006F7B20 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-unsigned int __thiscall dynArray_at_2F71C0(_DWORD *this, unsigned int a2)
+uint32_t dynArray_at_2F71C0(uint32_t *this, uint32_t a2)
 {
   if ( a2 < *(this + 2) )
     return *(this + 1) + a2 * *(this + 3);
@@ -231,8 +233,9 @@ unsigned int __thiscall dynArray_at_2F71C0(_DWORD *this, unsigned int a2)
 // 1.1.0 FO: 0x002F6F50 | RVA: 0x002F7B50 | VA: 0x006F7B50 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall field_get_2_2F71F0(_DWORD *this)
+int field_get_2_2F71F0(uint32_t *this)
 {
   return *(this + 2);
 }
@@ -243,26 +246,26 @@ int __thiscall field_get_2_2F71F0(_DWORD *this)
 // 1.1.0 FO: 0x002F6F60 | RVA: 0x002F7B60 | VA: 0x006F7B60 | code: same
 // called by: em10_R0_Init, em22_R0_Init, em23_R0_Init, em26_R0_Init, em27_R0_Init, em28_R0_Init, em29_R0_Init, em2a_R0_Init (+2 more)
 //======================================================================
-cCtrl11 *__cdecl GetCtrlCtrl11()
+cCtrl11 *GetCtrlCtrl11()
 {
-  uint32_t v0; // ecx
-  cCtrl *m_Array_4; // esi
-  bool v2; // cf
-  cCtrl11 *result; // eax
+  uint32_t v0;
+  cCtrl *Array;
+  bool flag;
+  cCtrl11 *result;
 
   v0 = 0;
   if ( !CtrlMgr.m_nArray_8 )
     return (cCtrl11 *)cManager_cCtrl_::createBack(&CtrlMgr, 0x11u);
-  m_Array_4 = CtrlMgr.m_Array_4;
-  v2 = CtrlMgr.m_nArray_8 != 0;
+  Array = CtrlMgr.m_Array_4;
+  flag = CtrlMgr.m_nArray_8 != 0;
   while ( 1 )
   {
-    result = v2 ? (cCtrl11 *)m_Array_4 : 0;
-    if ( (result->be_flag_4 & 0x201) == 1 && *(v2 ? &m_Array_4->Id_C : (uint8_t *)0xC) == 0x11 )
+    result = flag ? (cCtrl11 *)Array : 0;
+    if ( (result->be_flag_4 & 0x201) == 1 && *(flag ? &Array->Id_C : (uint8_t *)0xC) == 0x11 )
       break;
     ++v0;
-    m_Array_4 = (cCtrl *)((char *)m_Array_4 + CtrlMgr.m_blockSize_C);
-    v2 = v0 < CtrlMgr.m_nArray_8;
+    Array = (cCtrl *)((char *)Array + CtrlMgr.m_blockSize_C);
+    flag = v0 < CtrlMgr.m_nArray_8;
     if ( v0 >= CtrlMgr.m_nArray_8 )
       return (cCtrl11 *)cManager_cCtrl_::createBack(&CtrlMgr, 0x11u);
   }

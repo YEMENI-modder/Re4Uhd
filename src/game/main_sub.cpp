@@ -16,7 +16,7 @@ uint32_t flag_render_after; // EXE VA 0x00C62520 (1.1.0: 0x00C65DA0) LIKELY
 // 1.1.0 FO: 0x00255BB0 | RVA: 0x002567B0 | VA: 0x006567B0 | code: same
 // called by: WinMain, cDvd::ErrCheck
 //======================================================================
-void __cdecl Render_swap()
+void Render_swap()
 {
   if ( (pG->Flags_SYSTEM_0_54 & SYS_SCREEN_STOP) == 0 )
   {
@@ -35,7 +35,7 @@ void __cdecl Render_swap()
 // 1.1.0 FO: 0x00255C10 | RVA: 0x00256810 | VA: 0x00656810 | code: same
 // called by: gameMainLoop
 //======================================================================
-void __cdecl UpdateNearClipDist()
+void UpdateNearClipDist()
 {
   if ( (pG->Flags_STATUS_1_5020[0] & STA_NEARCLIP_TOUCH) == 0 )
     ZNEAR = 100.0;
@@ -48,7 +48,7 @@ void __cdecl UpdateNearClipDist()
 // 1.1.0 FO: 0x00255C50 | RVA: 0x00256850 | VA: 0x00656850 | code: same
 // called by: Evt_R11BS00_Func, Evt_R130S00_Func, Evt_R20BS00_Func, Evt_R20BS00_Func_R233, Evt_R213S00_Func, Evt_R213S00_Func_R238, Filter02Render
 //======================================================================
-void __cdecl SetNearClipDist(float dist)
+void SetNearClipDist(float dist)
 {
   ZNEAR = dist;
   pG->Flags_STATUS_1_5020[0] |= STA_NEARCLIP_TOUCH;
@@ -60,12 +60,12 @@ void __cdecl SetNearClipDist(float dist)
 // 1.1.0 FO: 0x00255C80 | RVA: 0x00256880 | VA: 0x00656880 | code: same
 // called by: Filter00Trans, Filter01Trans, Filter02Trans, Filter03Trans, Filter04Trans, Filter06Trans, Filter07Trans, Filter08Trans (+7 more)
 //======================================================================
-BOOL __cdecl Render_checkBlurPermission()
+BOOL Render_checkBlurPermission()
 {
-  BYTE Rno0_20; // al
+  BYTE Rno0;
 
-  Rno0_20 = pG->Rno0_20;
-  return Rno0_20 == 3 || Rno0_20 == 4 || Rno0_20 == 6;
+  Rno0 = pG->Rno0_20;
+  return Rno0 == 3 || Rno0 == 4 || Rno0 == 6;
 }
 
 //======================================================================
@@ -85,7 +85,7 @@ BOOL Render_checkDoorDemo()
 // 1.1.0 FO: 0x00255CD0 | RVA: 0x002568D0 | VA: 0x006568D0 | code: same
 // address taken by: Render
 //======================================================================
-void __cdecl Render_DrawSyncCallback(uint16_t token)
+void Render_DrawSyncCallback(uint16_t token)
 {
   if ( token == 0xADEB )
   {
@@ -100,7 +100,7 @@ void __cdecl Render_DrawSyncCallback(uint16_t token)
 // 1.1.0 FO: 0x00255D10 | RVA: 0x00256910 | VA: 0x00656910 | code: same
 // called by: CardLoad, EyeOfAdaResult, R214_elevatorPrompt_46B4F0, R239_elevatorPrompt_5BC510, SubScreenExec, SubScreenExit, WiiMenuReturn, WinMain (+25 more)
 //======================================================================
-void __cdecl systemVISetBlack(BOOL sw)
+void systemVISetBlack(BOOL sw)
 {
   if ( sw )
   {
@@ -120,9 +120,9 @@ void __cdecl systemVISetBlack(BOOL sw)
 // 1.1.0 FO: 0x00255D60 | RVA: 0x00256960 | VA: 0x00656960 | code: same
 // called by: Filter02Render, Filter03Render, Filter07Render, Filter08Render, Filter0aDrawBuffer, MakeSoftShadow, SetScissorState
 //======================================================================
-void __cdecl SetNoScissor()
+void SetNoScissor()
 {
-  GXSetScissor((__int64)Screen.xOrig, (__int64)Screen.yOrig, (__int64)Screen.width, (__int64)Screen.height);
+  GXSetScissor((int64_t)Screen.xOrig, (int64_t)Screen.yOrig, (int64_t)Screen.width, (int64_t)Screen.height);
 }
 
 //======================================================================
@@ -131,7 +131,7 @@ void __cdecl SetNoScissor()
 // 1.1.0 FO: 0x00255E20 | RVA: 0x00256A20 | VA: 0x00656A20 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl ScreenInit()
+void ScreenInit()
 {
   Screen.xOrig = 0.0;
   Screen.yOrig = 0.0;
@@ -147,8 +147,8 @@ void __cdecl ScreenInit()
 //======================================================================
 void GXSetDispCopy()
 {
-  f32 vscale; // [esp+4h] [ebp-4h]
-  f32 v1; // [esp+4h] [ebp-4h]
+  f32 vscale;
+  f32 vscale2;
 
   if ( (pSys->flags_CONFIG_0[0] & CFG_WIDE_MODE) != 0 )
   {
@@ -158,8 +158,8 @@ void GXSetDispCopy()
   }
   else
   {
-    v1 = (double)Rmode.xfbHeight / (double)Rmode.efbHeight;
-    GXSetDispCopyYScale_nullsub(v1);
+    vscale2 = (double)Rmode.xfbHeight / (double)Rmode.efbHeight;
+    GXSetDispCopyYScale_nullsub(vscale2);
     GXSetDispCopySrc_nullsub(0, 0, Rmode.fbWidth, Rmode.efbHeight);
   }
   GXSetDispCopyDst_nullsub(Rmode.fbWidth, Rmode.xfbHeight);
@@ -171,12 +171,12 @@ void GXSetDispCopy()
 // 1.1.0 FO: 0x00255F40 | RVA: 0x00256B40 | VA: 0x00656B40 | code: same
 // called by: RenderTexRenderMgr
 //======================================================================
-void __cdecl EFBReSize(int width, int height)
+void EFBReSize(int width, int height)
 {
   Screen.width = (float)width;
   Screen.height = (float)height;
   GXSetViewport(Screen.xOrig, Screen.yOrig, Screen.width, Screen.height, 0.0, 1.0);
-  GXSetScissor((__int64)Screen.xOrig, (__int64)Screen.yOrig, (__int64)Screen.width, (__int64)Screen.height);
+  GXSetScissor((int64_t)Screen.xOrig, (int64_t)Screen.yOrig, (int64_t)Screen.width, (int64_t)Screen.height);
 }
 
 //======================================================================
@@ -184,8 +184,9 @@ void __cdecl EFBReSize(int width, int height)
 // FO: 0x00255EF0 | RVA: 0x00256AF0 | VA: 0x00656AF0 | address: VERIFIED
 // 1.1.0 FO: 0x00256060 | RVA: 0x00256C60 | VA: 0x00656C60 | code: same
 // called by: GameResult::move, IDAdaResult::move, dispSaveInfo
+// does: Splits seconds into hours, minutes and seconds.
 //======================================================================
-void __cdecl SecToTime(uint32_t sec, uint32_t *ret_time, uint32_t *ret_min, uint32_t *ret_sec)
+void SecToTime(uint32_t sec, uint32_t *ret_time, uint32_t *ret_min, uint32_t *ret_sec)
 {
   if ( ret_time )
     *ret_time = sec / 0xE10;
@@ -200,8 +201,9 @@ void __cdecl SecToTime(uint32_t sec, uint32_t *ret_time, uint32_t *ret_min, uint
 // FO: 0x00255F70 | RVA: 0x00256B70 | VA: 0x00656B70 | address: VERIFIED
 // 1.1.0 FO: 0x002560E0 | RVA: 0x00256CE0 | VA: 0x00656CE0 | code: same
 // called by: clearGlobalSaveData, gameInit, gameOption, retry_load_menu
+// does: Starts the play-time clock.
 //======================================================================
-void __cdecl InitGameTime()
+void InitGameTime()
 {
   pG->curGameTime_5C = OSGetTime();
 }
@@ -211,10 +213,11 @@ void __cdecl InitGameTime()
 // FO: 0x00255F90 | RVA: 0x00256B90 | VA: 0x00656B90 | address: VERIFIED
 // 1.1.0 FO: 0x00256100 | RVA: 0x00256D00 | VA: 0x00656D00 | code: same
 // called by: GameTask, move
+// does: Returns the play time, split into hours, minutes and seconds.
 //======================================================================
-uint32_t __cdecl GetGameTime(uint32_t *ret_time, uint32_t *ret_min, uint32_t *ret_sec)
+uint32_t GetGameTime(uint32_t *ret_time, uint32_t *ret_min, uint32_t *ret_sec)
 {
-  uint32_t v3; // ecx
+  uint32_t v3;
 
   v3 = pG->playTime_4FA4 - pG->curGameTime_5C + OSGetTime();
   if ( v3 > 0x57E3F )
@@ -234,12 +237,12 @@ uint32_t __cdecl GetGameTime(uint32_t *ret_time, uint32_t *ret_min, uint32_t *re
 // 1.1.0 FO: 0x002561B0 | RVA: 0x00256DB0 | VA: 0x00656DB0 | code: same
 // called by: R333EventS10, R51eEventS10_mb, SceSetChapterEnd, SceSetMissionEnd, cCard::makeSaveData, gameOption, gameStageInit
 //======================================================================
-void __cdecl SetGameTime()
+void SetGameTime()
 {
-  GLOBAL_WK *v0; // esi
+  GLOBAL_WK *game;
 
-  v0 = pG;
-  v0->playTime_4FA4 += OSGetTime() - pG->curGameTime_5C;
+  game = pG;
+  game->playTime_4FA4 += OSGetTime() - pG->curGameTime_5C;
   pG->curGameTime_5C = OSGetTime();
   if ( pG->playTime_4FA4 > 0x57E3Fu )
     pG->playTime_4FA4 = 0x57E3F;
@@ -251,7 +254,7 @@ void __cdecl SetGameTime()
 // 1.1.0 FO: 0x00256210 | RVA: 0x00256E10 | VA: 0x00656E10 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl after_render_proc()
+void after_render_proc()
 {
   flag_render_after = 1;
   ExecOt(0x16);
@@ -265,26 +268,26 @@ void __cdecl after_render_proc()
 // 1.1.0 FO: 0x00256240 | RVA: 0x00256E40 | VA: 0x00656E40 | code: same
 // called by: Render_before, Render_done
 //======================================================================
-void __cdecl Bg_brightness_set(float bright)
+void Bg_brightness_set(float bright)
 {
-  int i; // ecx
-  uint8_t v2; // al
-  int v3; // ecx
-  double v4; // st6
-  double v5; // st5
-  int j; // eax
-  int v7; // eax
-  double v8; // rt1
-  double v9; // st5
-  double v10; // st6
-  float v11; // [esp+4h] [ebp-18h]
-  int v12; // [esp+8h] [ebp-14h]
-  __int16 v13; // [esp+Ch] [ebp-10h]
-  char v14; // [esp+Eh] [ebp-Eh]
-  int v15; // [esp+10h] [ebp-Ch]
-  __int16 v16; // [esp+14h] [ebp-8h]
-  char v17; // [esp+16h] [ebp-6h]
-  float brighta; // [esp+24h] [ebp+8h]
+  int i;
+  uint8_t v2;
+  int v3;
+  double v4;
+  double v5;
+  int j;
+  int v7;
+  double v8;
+  double v9;
+  double v10;
+  float v11;
+  int v12;
+  int16_t v13;
+  char v14;
+  int v15;
+  int16_t v16;
+  char v17;
+  float brighta;
 
   v15 = 0xC0A0808;
   v16 = 0x80A;
@@ -295,7 +298,7 @@ void __cdecl Bg_brightness_set(float bright)
   v14 = 6;
   for ( i = 0; i < 7; ++i )
   {
-    v2 = (int)((double)*((unsigned __int8 *)&v15 + i) * v11);
+    v2 = (int)((double)*((uint8_t *)&v15 + i) * v11);
     Rmode.vfilter[i] = v2;
     bright = bright - (double)v2;
   }
@@ -308,7 +311,7 @@ void __cdecl Bg_brightness_set(float bright)
     {
       for ( j = 0; j < 7; ++j )
       {
-        if ( *((unsigned __int8 *)&v12 + j) == v3 )
+        if ( *((uint8_t *)&v12 + j) == v3 )
           break;
       }
       ++Rmode.vfilter[j];
@@ -335,26 +338,26 @@ void __cdecl Bg_brightness_set(float bright)
 // 1.1.0 FO: 0x002563A0 | RVA: 0x00256FA0 | VA: 0x00656FA0 | code: changed
 // called by: DrawTpl, ss_Draw_tpl_local
 //======================================================================
-void __cdecl DrawTexture(GXTexObj *texobj, int16_t x, int16_t y, int16_t z, int16_t w, int16_t h, int a7)
+void DrawTexture(GXTexObj *texobj, int16_t x, int16_t y, int16_t z, int16_t w, int16_t h, int a7)
 {
-  unsigned int v7; // esi
-  char v8; // al
-  int v9; // eax
-  double v10; // st7
-  double v11; // st7
-  float r; // [esp+Ch] [ebp-D8h]
-  float v13; // [esp+28h] [ebp-BCh]
-  float amb_color; // [esp+2Ch] [ebp-B8h]
-  float v15[3][4]; // [esp+30h] [ebp-B4h] BYREF
-  float v16[8][4]; // [esp+60h] [ebp-84h] BYREF
+  uint32_t v7;
+  char steamGameLanguageRet;
+  int v9;
+  double v10;
+  double v11;
+  float r;
+  float v13;
+  float amb_color;
+  float mtx2[3][4];
+  float v16[8][4];
 
   GXSetNumChans(1u);
   GXSetChanCtrl((GXChannelID)0, 0, (GXColorSrc)0, (GXColorSrc)0, 0, (GXDiffuseFn)0, (GXAttnFn)2);
   GXSetChanAmbColor((GXChannelID)0, (GXColor)0xFFFFFFFF);
   GXSetChanMatColor((GXChannelID)0, (GXColor)0xFFFFFFFF);
-  PSMTXIdentity(v15);
+  PSMTXIdentity(mtx2);
   GXLoadTexObj(texobj, (GXTexMapID)0);
-  GXLoadTexMtxImm(v15[0], 0x1Eu, (GXTexMtxType)1);
+  GXLoadTexMtxImm(mtx2[0], 0x1Eu, (GXTexMtxType)1);
   GXSetTexCoordGen2((GXTexCoordID)0, (GXTexGenType)1, (GXTexGenSrc)4, 0x1Eu);
   GXSetNumTexGens(1u);
   GXSetNumTevStages(1u);
@@ -364,8 +367,8 @@ void __cdecl DrawTexture(GXTexObj *texobj, int16_t x, int16_t y, int16_t z, int1
   r = (float)Rmode.fbWidth;
   C_MTXOrtho((float (*)[4])v16[4], 0.0, 448.0, 0.0, r, 0.0, -100.0);
   GXSetProjection((const f32 (*)[4])v16[4], (GXProjectionType)1);
-  PSMTXIdentity(v15);
-  GXLoadPosMtxImm(v15, 0);
+  PSMTXIdentity(mtx2);
+  GXLoadPosMtxImm(mtx2, 0);
   GXSetCurrentMtx(0);
   GXSetBlendMode(GX_BM_NONE, GX_BL_ONE, GX_BL_ZERO, GX_LO_CLEAR);
   GXSetCullMode((GXCullMode)0);
@@ -379,73 +382,73 @@ void __cdecl DrawTexture(GXTexObj *texobj, int16_t x, int16_t y, int16_t z, int1
   v7 = 0;
   amb_color = 1.0;
   memset(v16, 0, sizeof(v16));
-  v8 = Steam_GameLanguage();
-  switch ( v8 )
+  steamGameLanguageRet = Steam_GameLanguage();
+  switch ( steamGameLanguageRet )
   {
     case 1:
-      *(_QWORD *)&v16[0][0] = 0x3F0001B13F0001A1LL;
-      *(_QWORD *)&v16[0][2] = 0x3F0001D13F0001C1LL;
-      *(_QWORD *)&v16[1][0] = 0x3F0003A13F0001E1LL;
-      *(_QWORD *)&v16[1][2] = 0x3F0003C13F0003B1LL;
-      *(_QWORD *)&v16[2][0] = 0x3F0009A13F0003D1LL;
-      *(_QWORD *)&v16[2][2] = 0x3F0009C13F0009B1LL;
-      *(_QWORD *)&v16[3][0] = 0x3F0009E13F0009D1LL;
+      *(uint64_t *)&v16[0][0] = 0x3F0001B13F0001A1LL;
+      *(uint64_t *)&v16[0][2] = 0x3F0001D13F0001C1LL;
+      *(uint64_t *)&v16[1][0] = 0x3F0003A13F0001E1LL;
+      *(uint64_t *)&v16[1][2] = 0x3F0003C13F0003B1LL;
+      *(uint64_t *)&v16[2][0] = 0x3F0009A13F0003D1LL;
+      *(uint64_t *)&v16[2][2] = 0x3F0009C13F0009B1LL;
+      *(uint64_t *)&v16[3][0] = 0x3F0009E13F0009D1LL;
 LABEL_15:
       v7 = 0xE;
       break;
     case 4:
-      *(_QWORD *)&v16[0][0] = 0x3F0001B23F0001A2LL;
-      *(_QWORD *)&v16[0][2] = 0x3F0001D23F0001C2LL;
-      *(_QWORD *)&v16[1][0] = 0x3F0003A23F0001E2LL;
-      *(_QWORD *)&v16[1][2] = 0x3F0003C23F0003B2LL;
-      *(_QWORD *)&v16[2][0] = 0x3F0009A23F0003D2LL;
-      *(_QWORD *)&v16[2][2] = 0x3F0009C23F0009B2LL;
-      *(_QWORD *)&v16[3][0] = 0x3F0009E23F0009D2LL;
+      *(uint64_t *)&v16[0][0] = 0x3F0001B23F0001A2LL;
+      *(uint64_t *)&v16[0][2] = 0x3F0001D23F0001C2LL;
+      *(uint64_t *)&v16[1][0] = 0x3F0003A23F0001E2LL;
+      *(uint64_t *)&v16[1][2] = 0x3F0003C23F0003B2LL;
+      *(uint64_t *)&v16[2][0] = 0x3F0009A23F0003D2LL;
+      *(uint64_t *)&v16[2][2] = 0x3F0009C23F0009B2LL;
+      *(uint64_t *)&v16[3][0] = 0x3F0009E23F0009D2LL;
       goto LABEL_15;
     case 3:
-      *(_QWORD *)&v16[0][0] = 0x3F0001B33F0001A3LL;
-      *(_QWORD *)&v16[0][2] = 0x3F0001D33F0001C3LL;
-      *(_QWORD *)&v16[1][0] = 0x3F0003A33F0001E3LL;
-      *(_QWORD *)&v16[1][2] = 0x3F0003C33F0003B3LL;
-      *(_QWORD *)&v16[2][0] = 0x3F0009A33F0003D3LL;
-      *(_QWORD *)&v16[2][2] = 0x3F0009C33F0009B3LL;
-      *(_QWORD *)&v16[3][0] = 0x3F0009E33F0009D3LL;
+      *(uint64_t *)&v16[0][0] = 0x3F0001B33F0001A3LL;
+      *(uint64_t *)&v16[0][2] = 0x3F0001D33F0001C3LL;
+      *(uint64_t *)&v16[1][0] = 0x3F0003A33F0001E3LL;
+      *(uint64_t *)&v16[1][2] = 0x3F0003C33F0003B3LL;
+      *(uint64_t *)&v16[2][0] = 0x3F0009A33F0003D3LL;
+      *(uint64_t *)&v16[2][2] = 0x3F0009C33F0009B3LL;
+      *(uint64_t *)&v16[3][0] = 0x3F0009E33F0009D3LL;
       goto LABEL_15;
     case 6:
-      *(_QWORD *)&v16[0][0] = 0x3F0001B43F0001A4LL;
-      *(_QWORD *)&v16[0][2] = 0x3F0001D43F0001C4LL;
-      *(_QWORD *)&v16[1][0] = 0x3F0003A43F0001E4LL;
-      *(_QWORD *)&v16[1][2] = 0x3F0003C43F0003B4LL;
-      *(_QWORD *)&v16[2][0] = 0x3F0009A43F0003D4LL;
-      *(_QWORD *)&v16[2][2] = 0x3F0009C43F0009B4LL;
-      *(_QWORD *)&v16[3][0] = 0x3F0009E43F0009D4LL;
+      *(uint64_t *)&v16[0][0] = 0x3F0001B43F0001A4LL;
+      *(uint64_t *)&v16[0][2] = 0x3F0001D43F0001C4LL;
+      *(uint64_t *)&v16[1][0] = 0x3F0003A43F0001E4LL;
+      *(uint64_t *)&v16[1][2] = 0x3F0003C43F0003B4LL;
+      *(uint64_t *)&v16[2][0] = 0x3F0009A43F0003D4LL;
+      *(uint64_t *)&v16[2][2] = 0x3F0009C43F0009B4LL;
+      *(uint64_t *)&v16[3][0] = 0x3F0009E43F0009D4LL;
       goto LABEL_15;
     case 5:
-      *(_QWORD *)&v16[0][0] = 0x3F0001B53F0001A5LL;
-      *(_QWORD *)&v16[0][2] = 0x3F0001D53F0001C5LL;
-      *(_QWORD *)&v16[1][0] = 0x3F0003A53F0001E5LL;
-      *(_QWORD *)&v16[1][2] = 0x3F0003C53F0003B5LL;
-      *(_QWORD *)&v16[2][0] = 0x3F0009A53F0003D5LL;
-      *(_QWORD *)&v16[2][2] = 0x3F0009C53F0009B5LL;
-      *(_QWORD *)&v16[3][0] = 0x3F0009E53F0009D5LL;
+      *(uint64_t *)&v16[0][0] = 0x3F0001B53F0001A5LL;
+      *(uint64_t *)&v16[0][2] = 0x3F0001D53F0001C5LL;
+      *(uint64_t *)&v16[1][0] = 0x3F0003A53F0001E5LL;
+      *(uint64_t *)&v16[1][2] = 0x3F0003C53F0003B5LL;
+      *(uint64_t *)&v16[2][0] = 0x3F0009A53F0003D5LL;
+      *(uint64_t *)&v16[2][2] = 0x3F0009C53F0009B5LL;
+      *(uint64_t *)&v16[3][0] = 0x3F0009E53F0009D5LL;
       goto LABEL_15;
     case 7:
-      *(_QWORD *)&v16[0][0] = 0x3F0001B63F0001A6LL;
-      *(_QWORD *)&v16[0][2] = 0x3F0001D63F0001C6LL;
-      *(_QWORD *)&v16[1][0] = 0x3F0003A63F0001E6LL;
-      *(_QWORD *)&v16[1][2] = 0x3F0003C63F0003B6LL;
-      *(_QWORD *)&v16[2][0] = 0x3F0009A63F0003D6LL;
-      *(_QWORD *)&v16[2][2] = 0x3F0009C63F0009B6LL;
-      *(_QWORD *)&v16[3][0] = 0x3F0009E63F0009D6LL;
+      *(uint64_t *)&v16[0][0] = 0x3F0001B63F0001A6LL;
+      *(uint64_t *)&v16[0][2] = 0x3F0001D63F0001C6LL;
+      *(uint64_t *)&v16[1][0] = 0x3F0003A63F0001E6LL;
+      *(uint64_t *)&v16[1][2] = 0x3F0003C63F0003B6LL;
+      *(uint64_t *)&v16[2][0] = 0x3F0009A63F0003D6LL;
+      *(uint64_t *)&v16[2][2] = 0x3F0009C63F0009B6LL;
+      *(uint64_t *)&v16[3][0] = 0x3F0009E63F0009D6LL;
       goto LABEL_15;
     case 8:
-      *(_QWORD *)&v16[0][0] = 0x3F0001B93F0001A9LL;
-      *(_QWORD *)&v16[0][2] = 0x3F0001D93F0001C9LL;
-      *(_QWORD *)&v16[1][0] = 0x3F0003A93F0001E9LL;
-      *(_QWORD *)&v16[1][2] = 0x3F0003C93F0003B9LL;
-      *(_QWORD *)&v16[2][0] = 0x3F0009A93F0003D9LL;
-      *(_QWORD *)&v16[2][2] = 0x3F0009C93F0009B9LL;
-      *(_QWORD *)&v16[3][0] = 0x3F0009E93F0009D9LL;
+      *(uint64_t *)&v16[0][0] = 0x3F0001B93F0001A9LL;
+      *(uint64_t *)&v16[0][2] = 0x3F0001D93F0001C9LL;
+      *(uint64_t *)&v16[1][0] = 0x3F0003A93F0001E9LL;
+      *(uint64_t *)&v16[1][2] = 0x3F0003C93F0003B9LL;
+      *(uint64_t *)&v16[2][0] = 0x3F0009A93F0003D9LL;
+      *(uint64_t *)&v16[2][2] = 0x3F0009C93F0009B9LL;
+      *(uint64_t *)&v16[3][0] = 0x3F0009E93F0009D9LL;
       goto LABEL_15;
   }
   if ( texobj )
@@ -460,7 +463,7 @@ LABEL_15:
           if ( ++v9 >= v7 )
             goto LABEL_39;
         }
-        if ( (unsigned int)iLastUsedController >= ControllerType_XInput )
+        if ( (uint32_t)iLastUsedController >= ControllerType_XInput )
         {
           if ( a7 == 0x3F0001B0 )
           {
@@ -530,13 +533,13 @@ LABEL_39:
 // 1.1.0 FO: 0x00256BA0 | RVA: 0x002577A0 | VA: 0x006577A0 | code: same
 // called by: DbmenuModuleInit, EmReadInit, InitModule, SubScreenExitCore, cRoomData::stopRelData, cRoomData::unlinkRelData
 //======================================================================
-void __cdecl DLL_Unlink(OSModuleHeader *pModule)
+void DLL_Unlink(OSModuleHeader *pModule)
 {
-  void (*epilog_38)(void); // eax
+  void (*epilog)(void);
 
-  epilog_38 = pModule->epilog_38;
-  if ( epilog_38 )
-    epilog_38();
+  epilog = pModule->epilog_38;
+  if ( epilog )
+    epilog();
   OSUnlink(pModule);
 }
 
@@ -546,7 +549,7 @@ void __cdecl DLL_Unlink(OSModuleHeader *pModule)
 // 1.1.0 FO: 0x00256BD0 | RVA: 0x002577D0 | VA: 0x006577D0 | code: same
 // called by: ReadPlayerData, ReadWepData, SubScreenExec, cRoomData::linkRelData, cRoomData::restartRelData, setEmModule
 //======================================================================
-void __cdecl DLL_Link(OSModuleHeader *pModule, uint32_t *pBss, int relCategory, int relNo)
+void DLL_Link(OSModuleHeader *pModule, uint32_t *pBss, int relCategory, int relNo)
 {
   OSLink(pModule, pBss, relCategory, relNo);
 }
@@ -557,9 +560,9 @@ void __cdecl DLL_Link(OSModuleHeader *pModule, uint32_t *pBss, int relCategory, 
 // 1.1.0 FO: 0x00256BE0 | RVA: 0x002577E0 | VA: 0x006577E0 | code: same
 // called by: WinMain, cDvd::ErrCheck
 //======================================================================
-void __cdecl Render_before()
+void Render_before()
 {
-  uint32_t Field; // eax
+  uint32_t Field;
 
   if ( Rmode.field_rendering )
   {
@@ -581,9 +584,9 @@ void __cdecl Render_before()
 // 1.1.0 FO: 0x00256CA0 | RVA: 0x002578A0 | VA: 0x006578A0 | code: same
 // called by: WinMain, cDvd::ErrCheck
 //======================================================================
-void __cdecl Render_done()
+void Render_done()
 {
-  float bright; // [esp+0h] [ebp-8h]
+  float bright;
 
   GXSetZMode(1, (GXCompare)3, 1);
   GXSetColorUpdate(1);
@@ -629,10 +632,10 @@ void __cdecl Render_done()
 // 1.1.0 FO: 0x00256DD0 | RVA: 0x002579D0 | VA: 0x006579D0 | code: same
 // called by: CopyTexRenderMgr, Filter02Render, Filter03DrawBuffer, Filter03Render, Filter07Render, Filter08Render, Filter09Render, Filter0aDrawBuffer (+7 more)
 //======================================================================
-void __cdecl SetScissorState()
+void SetScissorState()
 {
   if ( (pG->Flags_STATUS_3_5028[0] & STA_SCISSOR) != 0 )
-    GXSetScissor(0, 0, (__int64)Screen.width, (__int64)Screen.height + 1);
+    GXSetScissor(0, 0, (int64_t)Screen.width, (int64_t)Screen.height + 1);
   else
     SetNoScissor();
 }
@@ -643,7 +646,7 @@ void __cdecl SetScissorState()
 // 1.1.0 FO: 0x00256E70 | RVA: 0x00257A70 | VA: 0x00657A70 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl ScreenGXSet()
+void ScreenGXSet()
 {
   GXSetViewport(Screen.xOrig, Screen.yOrig, Screen.width, Screen.height, 0.0, 1.0);
   SetScissorState();
@@ -654,29 +657,30 @@ void __cdecl ScreenGXSet()
 // FO: 0x00256C50 | RVA: 0x00257850 | VA: 0x00657850 | address: VERIFIED
 // 1.1.0 FO: 0x00256ED0 | RVA: 0x00257AD0 | VA: 0x00657AD0 | code: same
 // called by: CopyTexRenderMgr, EyeOfAdaResult, Render_init, SubScreenExec, SubScreenExit, cCard::exit, cCard::initialize, cSofdec::DispReset (+9 more)
+// does: Changes the internal render size.
 //======================================================================
-void __cdecl ScreenReSize(int width, int height)
+void ScreenReSize(int width, int height)
 {
-  unsigned __int16 v2; // cx
-  unsigned __int16 v3; // ax
-  float r; // [esp+Ch] [ebp-54h]
-  float m[4][4]; // [esp+1Ch] [ebp-44h] BYREF
+  uint16_t width2;
+  uint16_t height2;
+  float r;
+  float m[4][4];
 
   if ( Rmode.viTVmode == VI_TVMODE_PAL_INT )
   {
-    v2 = 512;
-    v3 = 448;
+    width2 = 512;
+    height2 = 448;
   }
   else
   {
-    v3 = height;
-    v2 = width;
+    height2 = height;
+    width2 = width;
   }
-  Screen.width = (float)v2;
-  Rmode.fbWidth = v2;
-  Rmode.efbHeight = v3;
-  Screen.height = (float)v3;
-  GX_VIConfigure(v2, v3);
+  Screen.width = (float)width2;
+  Rmode.fbWidth = width2;
+  Rmode.efbHeight = height2;
+  Screen.height = (float)height2;
+  GX_VIConfigure(width2, height2);
   VIFlush_nullsub();
   GXSetViewport(Screen.xOrig, Screen.yOrig, Screen.width, Screen.height, 0.0, 1.0);
   SetScissorState();
@@ -692,54 +696,54 @@ void __cdecl ScreenReSize(int width, int height)
 // 1.1.0 FO: 0x00257010 | RVA: 0x00257C10 | VA: 0x00657C10 | code: same
 // called by: gameEnding, titleCreditsShow_mb, tvModePC_Startup_maybe
 //======================================================================
-void __cdecl DrawTpl(uint32_t pTpl, int x, int y, int w, int h)
+void DrawTpl(uint32_t pTpl, int x, int y, int w, int h)
 {
-  int *v5; // esi
-  bool v6; // zf
-  int v7; // ecx
-  int v8; // eax
-  GXTexFmt v9; // ecx
-  int v10; // esi
-  GXTexObj texobj; // [esp+0h] [ebp-30h] BYREF
-  GXTlutObj tlut_obj; // [esp+20h] [ebp-10h] BYREF
+  int *v5;
+  bool flag;
+  int v7;
+  int v8;
+  GXTexFmt format;
+  int v10;
+  GXTexObj texobj;
+  GXTlutObj tlut_obj;
 
   if ( pTpl )
   {
     v5 = (int *)(pTpl + 0xC);
     if ( pTpl != 0xFFFFFFF4 )
     {
-      if ( *(_DWORD *)pTpl )
+      if ( *(uint32_t *)pTpl )
       {
-        *(_DWORD *)pTpl = 0;
-        v6 = pTpl + *v5 == 0;
+        *(uint32_t *)pTpl = 0;
+        flag = pTpl + *v5 == 0;
         *v5 += pTpl;
         v7 = *v5;
-        if ( v6 )
+        if ( flag )
           return;
-        *(_DWORD *)(pTpl + 0x10) += pTpl;
-        *(_DWORD *)(v7 + 8) += pTpl;
-        *(_DWORD *)(*(_DWORD *)(pTpl + 0x10) + 8) += pTpl;
+        *(uint32_t *)(pTpl + 0x10) += pTpl;
+        *(uint32_t *)(v7 + 8) += pTpl;
+        *(uint32_t *)(*(uint32_t *)(pTpl + 0x10) + 8) += pTpl;
       }
       v8 = *v5;
       if ( *v5 )
       {
-        v9 = *(_DWORD *)(v8 + 4);
-        if ( v9 == 8 || v9 == 9 )
+        format = *(uint32_t *)(v8 + 4);
+        if ( format == 8 || format == 9 )
         {
           GXInitTexObjCI(
             &texobj,
             *(void **)(v8 + 8),
-            *(_WORD *)(v8 + 2),
-            *(_WORD *)v8,
-            v9,
+            *(uint16_t *)(v8 + 2),
+            *(uint16_t *)v8,
+            format,
             (GXTexWrapMode)0,
             (GXTexWrapMode)0,
             0,
             0);
-          v10 = *(_DWORD *)(pTpl + 0x10);
+          v10 = *(uint32_t *)(pTpl + 0x10);
           if ( !v10 )
             return;
-          GXInitTlutObj_nullsub(&tlut_obj, *(void **)(v10 + 8), *(GXTlutFmt *)(v10 + 4), *(_WORD *)v10);
+          GXInitTlutObj_nullsub(&tlut_obj, *(void **)(v10 + 8), *(GXTlutFmt *)(v10 + 4), *(uint16_t *)v10);
           GXLoadTlut_nullsub(&tlut_obj, 0);
         }
         else
@@ -747,9 +751,9 @@ void __cdecl DrawTpl(uint32_t pTpl, int x, int y, int w, int h)
           GXInitTexObj_0(
             &texobj,
             *(void **)(v8 + 8),
-            *(_WORD *)(v8 + 2),
-            *(_WORD *)v8,
-            v9,
+            *(uint16_t *)(v8 + 2),
+            *(uint16_t *)v8,
+            format,
             (GXTexWrapMode)0,
             (GXTexWrapMode)0,
             0);
@@ -766,7 +770,7 @@ void __cdecl DrawTpl(uint32_t pTpl, int x, int y, int w, int h)
 // 1.1.0 FO: 0x00257150 | RVA: 0x00257D50 | VA: 0x00657D50 | code: same
 // called by: systemStartInit
 //======================================================================
-void __cdecl Render_init()
+void Render_init()
 {
   qmemcpy(&Rmode, &Rmode_pal, sizeof(Rmode));
   SetTvMode(&Rmode);
@@ -794,7 +798,6 @@ void __cdecl Render_init()
   VIWaitForRetrace();
   ScreenReSize(0x200, 0x1C0);
 }
-// 865C58: using guessed type int FIFO_ADDR;
 
 //======================================================================
 // cosf
@@ -802,7 +805,7 @@ void __cdecl Render_init()
 // 1.1.0 FO: 0x002572E0 | RVA: 0x00257EE0 | VA: 0x00657EE0 | code: same
 // called by: nobody found
 //======================================================================
-float __cdecl cosf(float x)
+float cosf(float x)
 {
   return cos(x);
 }
@@ -813,7 +816,7 @@ float __cdecl cosf(float x)
 // 1.1.0 FO: 0x00257300 | RVA: 0x00257F00 | VA: 0x00657F00 | code: same
 // called by: nobody found
 //======================================================================
-float __cdecl sinf(float x)
+float sinf(float x)
 {
   return sin(x);
 }

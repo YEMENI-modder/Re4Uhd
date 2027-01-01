@@ -16,10 +16,10 @@ float flt_E7DB38; // weak | EXE VA 0x0127A2B8 (1.1.0: 0x0127DB38) VERIFIED
 // 1.1.0 FO: 0x005D1EE0 | RVA: 0x005D2AE0 | VA: 0x009D2AE0 | code: same
 // address taken by: prologSt3
 //======================================================================
-void __cdecl R346Main()
+void R346Main()
 {
-  unsigned int i; // esi
-  unsigned int j; // esi
+  uint32_t i;
+  uint32_t j;
 
   for ( i = 0; i < 8; ++i )
     cR31CPost::move(&g_R346_work->Post_18[i]);
@@ -33,11 +33,11 @@ void __cdecl R346Main()
 // 1.1.0 FO: 0x005D1F50 | RVA: 0x005D2B50 | VA: 0x009D2B50 | code: same
 // address taken by: R346Init
 //======================================================================
-void __cdecl R346EventS02_mb()
+void R346EventS02_mb()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  Vec ang; // [esp+Ch] [ebp-1Ch] BYREF
-  Vec pos; // [esp+18h] [ebp-10h] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  Vec ang;
+  Vec pos;
 
   FadeSet(FADE_NO_SCENARIO, 0, 0xFF000000, 0, 0, 0);
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
@@ -62,7 +62,7 @@ void __cdecl R346EventS02_mb()
 // 1.1.0 FO: 0x005D2060 | RVA: 0x005D2C60 | VA: 0x009D2C60 | code: same
 // address taken by: R346Init
 //======================================================================
-void __cdecl Evt_R31CS02_Func_R346(Event *pEvent)
+void Evt_R31CS02_Func_R346(Event *pEvent)
 {
   if ( pEvent->FuncType_F0 == 1 )
   {
@@ -77,7 +77,6 @@ void __cdecl Evt_R31CS02_Func_R346(Event *pEvent)
     pG->Flags_ROOM_0_174[0] |= 0x80000000;
   }
 }
-// E7DB34: using guessed type int dword_E7DB34;
 
 //======================================================================
 // R346Init
@@ -85,7 +84,7 @@ void __cdecl Evt_R31CS02_Func_R346(Event *pEvent)
 // 1.1.0 FO: 0x005D20F0 | RVA: 0x005D2CF0 | VA: 0x009D2CF0 | code: same
 // address taken by: prologSt3
 //======================================================================
-void __cdecl R346Init()
+void R346Init()
 {
   dword_E7DB34 = 0;
   g_R346_work = (R346_WORK_mb *)mem_calloc(0x59Cu, 0, 0, 1, 0xDu);
@@ -93,7 +92,6 @@ void __cdecl R346Init()
   SceExec(0x14u, R346EventS02_mb, 0, 0, SCE_PRIO_2, 0);
   pG->Flags_SCENARIO_2_52D4[0] |= SCF_R31C_IN;
 }
-// E7DB34: using guessed type int dword_E7DB34;
 
 //======================================================================
 // dynInit_flt_E7DB38_plusPi_702E40
@@ -106,6 +104,4 @@ void dynInit_flt_E7DB38_plusPi_702E40()
 {
   flt_E7DB38 = flt_82EE3C + 3.141592741012573;
 }
-// 82EE3C: using guessed type float flt_82EE3C;
-// E7DB38: using guessed type float flt_E7DB38;
 

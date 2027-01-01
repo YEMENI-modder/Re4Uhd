@@ -13,9 +13,8 @@ int dword_87BF5C; // weak | EXE VA 0x00C786DC (1.1.0: 0x00C7BF5C) VERIFIED
 // 1.1.0 FO: 0x003CCBE0 | RVA: 0x003CD7E0 | VA: 0x007CD7E0 | code: same
 // address taken by: prologSt5
 //======================================================================
-void __cdecl R530Init()
+void R530Init()
 {
   dword_87BF5C = (int)mem_calloc(1u, 0, 0, 1, 0xDu);
 }
-// 87BF5C: using guessed type int dword_87BF5C;
 

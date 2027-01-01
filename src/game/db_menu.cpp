@@ -19,19 +19,20 @@ LARGE_INTEGER stru_851E08; // idb | EXE VA 0x00C4E588 (1.1.0: 0x00C51E08) WEAK
 // FO: 0x001A6FA0 | RVA: 0x001A7BA0 | VA: 0x005A7BA0 | address: VERIFIED
 // 1.1.0 FO: 0x001A7090 | RVA: 0x001A7C90 | VA: 0x005A7C90 | code: same
 // called by: MenuTask, init
+// call: int __usercall dbMenuGetMenuNo@<eax>(char *menu_name@<edi>)
 //======================================================================
-int __usercall dbMenuGetMenuNo@<eax>(char *menu_name@<edi>)
+int dbMenuGetMenuNo(char *menu_name)
 {
-  int result; // eax
-  MENU *v2; // esi
+  int result;
+  MENU *menu2;
 
   result = 0;
-  v2 = menu;
-  while ( strcmp(v2->name_0, menu_name) )
+  menu2 = menu;
+  while ( strcmp(menu2->name_0, menu_name) )
   {
-    ++v2;
+    ++menu2;
     ++result;
-    if ( (int)v2 >= (int)&unk_7FC470 )
+    if ( (int)menu2 >= (int)&unk_7FC470 )
       return 0xFFFFFFFF;
   }
   return result;
@@ -43,7 +44,7 @@ int __usercall dbMenuGetMenuNo@<eax>(char *menu_name@<edi>)
 // 1.1.0 FO: 0x001A7100 | RVA: 0x001A7D00 | VA: 0x005A7D00 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl DbMenuSetExecTool(char *exec_tool)
+void DbMenuSetExecTool(char *exec_tool)
 {
   strcpy(test.exec_tool_14, exec_tool);
   test.exec_flag_7 = 1;
@@ -55,7 +56,7 @@ void __cdecl DbMenuSetExecTool(char *exec_tool)
 // 1.1.0 FO: 0x001A7130 | RVA: 0x001A7D30 | VA: 0x005A7D30 | code: same
 // called by: nobody found
 //======================================================================
-BOOL __cdecl DbMenuActiveCheck()
+BOOL DbMenuActiveCheck()
 {
   return test.die_timer_A > 0;
 }
@@ -66,7 +67,7 @@ BOOL __cdecl DbMenuActiveCheck()
 // 1.1.0 FO: 0x001A7140 | RVA: 0x001A7D40 | VA: 0x005A7D40 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl DbMenuRestoreStopFlag()
+void DbMenuRestoreStopFlag()
 {
   if ( test.restore_flag_8 == 1 )
   {
@@ -81,12 +82,13 @@ void __cdecl DbMenuRestoreStopFlag()
 // FO: 0x001A7090 | RVA: 0x001A7C90 | VA: 0x005A7C90 | address: VERIFIED
 // 1.1.0 FO: 0x001A7180 | RVA: 0x001A7D80 | VA: 0x005A7D80 | code: same
 // called by: FlagEdit_die
+// call: __stdcall
 //======================================================================
-void __stdcall DbMenuRestoreStopFlagExt()
+void DbMenuRestoreStopFlagExt()
 {
   pG->Flags_STOP_0_170 = test.stop_flag_10;
   pG->Flags_STOP_0_170 &= ~SPF_KEY;
-  *(_WORD *)&test.exec_flag_7 = 0;
+  *(uint16_t *)&test.exec_flag_7 = 0;
 }
 
 //======================================================================
@@ -95,7 +97,7 @@ void __stdcall DbMenuRestoreStopFlagExt()
 // 1.1.0 FO: 0x001A71C0 | RVA: 0x001A7DC0 | VA: 0x005A7DC0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl DbMenuRoomInit()
+void DbMenuRoomInit()
 {
   test.die_timer_A = 0;
   test.exec_flag_7 = 0;
@@ -106,15 +108,16 @@ void __cdecl DbMenuRoomInit()
 // FO: 0x001A70F0 | RVA: 0x001A7CF0 | VA: 0x005A7CF0 | address: VERIFIED
 // 1.1.0 FO: 0x001A71E0 | RVA: 0x001A7DE0 | VA: 0x005A7DE0 | code: same
 // called by: BuyConfirm::move, BuyItemNum::move, BuyMenuSelect::move, BuyPuzzleEnd::move, CameraBinocular::CameraBinocular, CameraScope::CameraScope, Evt_R10BS00_Func, Evt_R10BS00_Func_R12D (+82 more)
+// call: void __usercall init(TEST *pTest@<esi>)
 //======================================================================
-void __usercall init(TEST *pTest@<esi>)
+void init(TEST *pTest)
 {
-  int MenuNo; // eax
+  int MenuNo;
 
   FadeKill(FADE_NO_SYSTEM);
   FadeKill(FADE_NO_SCENARIO);
-  *(_DWORD *)&pTest->x_C = 0x1E0088;
-  *(_DWORD *)&pTest->rno0_0 = 0;
+  *(uint32_t *)&pTest->x_C = 0x1E0088;
+  *(uint32_t *)&pTest->rno0_0 = 0;
   pTest->sel_4 = 0;
   pTest->restore_flag_8 = 0;
   DebugMenuSelected = 0xFFFFFFFF;
@@ -133,8 +136,9 @@ void __usercall init(TEST *pTest@<esi>)
 // FO: 0x001A7150 | RVA: 0x001A7D50 | VA: 0x005A7D50 | address: VERIFIED
 // 1.1.0 FO: 0x001A7240 | RVA: 0x001A7E40 | VA: 0x005A7E40 | code: same
 // called by: GXInit_Impl, usrScrShaderInit::CreateVertexShader
+// call: void __usercall __noreturn exit(TEST *pTest@<eax>)
 //======================================================================
-void __usercall __noreturn exit(TEST *pTest@<eax>)
+void exit(TEST *pTest)
 {
   pG->Flags_STOP_0_170 = pTest->stop_flag_10;
   pG->Flags_DEBUG_0_60 &= ~DBG_TEST_MODE;
@@ -147,37 +151,37 @@ void __usercall __noreturn exit(TEST *pTest@<eax>)
 // 1.1.0 FO: 0x001A7270 | RVA: 0x001A7E70 | VA: 0x005A7E70 | code: changed
 // called by: CamRenderPrev, CameraBinocular::move, CameraControl::Move, CameraScope::move, EfmSetObj04, EfmSetObj05, EfmSetObj09, EmSetEvent (+44 more)
 //======================================================================
-void __cdecl move(TEST *pTest)
+void move(TEST *pTest)
 {
-  unsigned int v1; // esi
-  MENU *v2; // edi
-  bool v3; // sf
-  int8_t sel_4; // al
-  int8_t v5; // al
-  char *rel_name_4; // ecx
-  char *v7; // edx
-  unsigned int v8; // eax
-  char *v9; // edi
-  int v11; // eax
-  uint32_t bssSize_20; // eax
-  uint32_t ret_sec; // [esp+Ch] [ebp-30h] BYREF
-  char ArgList[4]; // [esp+10h] [ebp-2Ch] BYREF
-  uint32_t ret_min; // [esp+14h] [ebp-28h] BYREF
-  char fname[9]; // [esp+18h] [ebp-24h] BYREF
-  int v17; // [esp+21h] [ebp-1Bh]
-  int v18; // [esp+25h] [ebp-17h]
-  int v19; // [esp+29h] [ebp-13h]
-  int v20; // [esp+2Dh] [ebp-Fh]
-  int v21; // [esp+31h] [ebp-Bh]
-  __int16 v22; // [esp+35h] [ebp-7h]
-  char v23; // [esp+37h] [ebp-5h]
+  uint32_t v1;
+  MENU *menu2;
+  bool flag;
+  int8_t sel;
+  int8_t sel2;
+  char *rel_name;
+  char *rel_name2;
+  uint32_t v8;
+  char *v9;
+  int dvdReadNRet;
+  uint32_t bssSize;
+  uint32_t ret_sec;
+  char ArgList[4];
+  uint32_t ret_min;
+  char fname[9];
+  int v17;
+  int v18;
+  int v19;
+  int v20;
+  int v21;
+  int16_t v22;
+  char v23;
 
   pTest->x_C += Joy[0].rightStick_X_8 / 0x10;
-  pTest->y_E += Joy[0].rightStick_Y_9 / (__int16)0xFFFFFFF0;
+  pTest->y_E += Joy[0].rightStick_Y_9 / (int16_t)0xFFFFFFF0;
   GetGameTime((uint32_t *)ArgList, &ret_min, &ret_sec);
   Hap_eprintf(pTest->x_C, pTest->y_E, 0, 0, "WELCOME TO TOOL MENU");
   v1 = 0;
-  v2 = menu;
+  menu2 = menu;
   do
   {
     Hap_eprintf(
@@ -186,35 +190,35 @@ void __cdecl move(TEST *pTest)
       ((v1 >> 1) & 0x80000001) != 0 ? 0x18 : 0,
       0,
       "[%s]",
-      v2->name_0);
-    ++v2;
+      menu2->name_0);
+    ++menu2;
     ++v1;
   }
-  while ( (int)v2 < (int)&unk_7FC470 );
+  while ( (int)menu2 < (int)&unk_7FC470 );
   Hap_eprintf(0xA0 * (pTest->sel_4 & 1) + pTest->x_C - 0x28, pTest->y_E + 0xF * (pTest->sel_4 / 2 + 2), 0, 0, ">");
   if ( dword_851D78 != Joy[0].rep_20 )
   {
     dword_851D78 = Joy[0].rep_20;
     if ( (Joy[0].rep_20 & 0x80008) != 0 )
     {
-      v3 = (char)(pTest->sel_4 - 2) < 0;
+      flag = (char)(pTest->sel_4 - 2) < 0;
       pTest->sel_4 -= 2;
-      if ( v3 )
+      if ( flag )
         pTest->sel_4 = 0x20 - ((pTest->sel_4 & 1) != 0);
     }
     if ( (Joy[0].rep_20 & 0x40004) != 0 )
     {
       pTest->sel_4 += 2;
-      sel_4 = pTest->sel_4;
-      if ( sel_4 >= 0x21 )
-        pTest->sel_4 = sel_4 & 1;
+      sel = pTest->sel_4;
+      if ( sel >= 0x21 )
+        pTest->sel_4 = sel & 1;
     }
     if ( (Joy[0].rep_20 & 0x30003) != 0 )
     {
       pTest->sel_4 ^= 1u;
-      v5 = pTest->sel_4;
-      if ( v5 >= 0x21 )
-        pTest->sel_4 = v5 ^ 1;
+      sel2 = pTest->sel_4;
+      if ( sel2 >= 0x21 )
+        pTest->sel_4 = sel2 ^ 1;
     }
     if ( (Joy[0].trg_18 & 0x1200) != 0 )
     {
@@ -224,7 +228,7 @@ void __cdecl move(TEST *pTest)
     }
     if ( (Joy[0].trg_18 & 0x400) != 0 || pTest->exec_flag_7 == 1 )
     {
-      *(_WORD *)&pTest->exec_flag_7 = 0x100;
+      *(uint16_t *)&pTest->exec_flag_7 = 0x100;
       pG->Flags_STOP_0_170 &= ~SPF_KEY;
       if ( !menu[pTest->sel_4].func_8 && !menu[pTest->sel_4].rel_name_4 )
       {
@@ -233,10 +237,10 @@ void __cdecl move(TEST *pTest)
         TaskExit();
       }
       DebugMenuSelected = menu[pTest->sel_4].id_C;
-      rel_name_4 = menu[pTest->sel_4].rel_name_4;
-      if ( rel_name_4 )
+      rel_name = menu[pTest->sel_4].rel_name_4;
+      if ( rel_name )
       {
-        *(_DWORD *)&fname[5] = 0;
+        *(uint32_t *)&fname[5] = 0;
         v17 = 0;
         v18 = 0;
         v19 = 0;
@@ -245,22 +249,22 @@ void __cdecl move(TEST *pTest)
         v22 = 0;
         v23 = 0;
         strcpy(fname, "rel/");
-        v7 = rel_name_4;
-        v8 = strlen(rel_name_4) + 1;
+        rel_name2 = rel_name;
+        v8 = strlen(rel_name) + 1;
         v9 = (char *)&ret_min + 3;
         while ( *++v9 )
           ;
-        qmemcpy(v9, v7, v8);
-        v11 = DvdReadN(fname, 0, 0, 0, 0, 5u);
-        if ( cDvd::ReadCheck(&Dvd, v11, 0, 0, (uint32_t *)&pModule) >= 0 )
+        qmemcpy(v9, rel_name2, v8);
+        dvdReadNRet = DvdReadN(fname, 0, 0, 0, 0, 5u);
+        if ( cDvd::ReadCheck(&Dvd, dvdReadNRet, 0, 0, (uint32_t *)&pModule) >= 0 )
         {
-          bssSize_20 = pModule->bssSize_20;
-          if ( !bssSize_20 )
+          bssSize = pModule->bssSize_20;
+          if ( !bssSize )
           {
             pModule_bss = 0;
             TaskChain((TASK_FUNC)pModule->prolog_34, 0);
           }
-          pModule_bss = mem_alloc(bssSize_20, 0, 0, 1, 0xDu);
+          pModule_bss = mem_alloc(bssSize, 0, 0, 1, 0xDu);
           TaskChain((TASK_FUNC)pModule->prolog_34, 0);
         }
         cLog::err_nullsubver(0, 0, "%s FILE NOT FOUND", menu[pTest->sel_4].rel_name_4);
@@ -272,7 +276,6 @@ void __cdecl move(TEST *pTest)
     }
   }
 }
-// 851D78: using guessed type int dword_851D78;
 
 //======================================================================
 // DbmenuModuleInit
@@ -280,7 +283,7 @@ void __cdecl move(TEST *pTest)
 // 1.1.0 FO: 0x001A76C0 | RVA: 0x001A82C0 | VA: 0x005A82C0 | code: same
 // called by: DbMenuExitAfterCheck
 //======================================================================
-void __cdecl DbmenuModuleInit()
+void DbmenuModuleInit()
 {
   if ( pModule )
   {
@@ -302,14 +305,14 @@ void __cdecl DbmenuModuleInit()
 // 1.1.0 FO: 0x001A7730 | RVA: 0x001A8330 | VA: 0x005A8330 | code: same
 // address taken by: DbMenuExec, roomJumpExit2
 //======================================================================
-void __cdecl __noreturn MenuTask()
+void MenuTask()
 {
-  int MenuNo; // eax
+  int MenuNo;
 
   FadeKill(FADE_NO_SYSTEM);
   FadeKill(FADE_NO_SCENARIO);
-  *(_DWORD *)&test.x_C = 0x1E0088;
-  *(_DWORD *)&test.rno0_0 = 0;
+  *(uint32_t *)&test.x_C = 0x1E0088;
+  *(uint32_t *)&test.rno0_0 = 0;
   test.sel_4 = 0;
   test.restore_flag_8 = 0;
   DebugMenuSelected = 0xFFFFFFFF;
@@ -335,19 +338,19 @@ void __cdecl __noreturn MenuTask()
 // 1.1.0 FO: 0x001A77E0 | RVA: 0x001A83E0 | VA: 0x005A83E0 | code: same
 // called by: DbMenuExitAfterCheck
 //======================================================================
-void __cdecl DbMenuExec()
+void DbMenuExec()
 {
-  Flags_SYSTEM_0 Flags_SYSTEM_0_54; // eax
+  Flags_SYSTEM_0 flagsSystem;
 
   pG->Flags_DEBUG_0_60 |= DBG_TEST_MODE;
   test.stop_flag_10 = pG->Flags_STOP_0_170;
   pG->Flags_STOP_0_170 |= SPF_ESP_AREA|SPF_ID_SYSTEM|SPF_DATAREAD_AT|SPF_ACTBTN|SPF_BLOCK|SPF_EVT|SPF_SE|SPF_SUBCHAR|SPF_MIST|SPF_VIBRATION|SPF_EARTHQUAKE|SPF_SPECULAR|SPF_WATER|SPF_NOTSUBSCR|SPF_PL_CCHG|SPF_CCHG|SPF_SCE_AT|SPF_SCE|SPF_LIGHT|SPF_CTRL|SPF_OBJ|SPF_ESP|SPF_PL|SPF_EM|SPF_CAMERA|SPF_KEY|(SPF_1b|SPF_1c|SPF_1d|SPF_1e|SPF_1f);
   pG->PrintNo_bak_8689 = pG->PrintNo_8688;
   pG->PrintNo_8688 = 1;
-  Flags_SYSTEM_0_54 = pG->Flags_SYSTEM_0_54;
-  if ( (Flags_SYSTEM_0_54 & SYS_SN_PC_READ_TOOL) != 0 )
+  flagsSystem = pG->Flags_SYSTEM_0_54;
+  if ( (flagsSystem & SYS_SN_PC_READ_TOOL) != 0 )
   {
-    if ( (Flags_SYSTEM_0_54 & SYS_SN_PC_READ) != 0 )
+    if ( (flagsSystem & SYS_SN_PC_READ) != 0 )
     {
       test.sn_pc_read_6 = 0;
     }
@@ -367,25 +370,25 @@ void __cdecl DbMenuExec()
 // 1.1.0 FO: 0x001A7890 | RVA: 0x001A8490 | VA: 0x005A8490 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl DbMenuExitAfterCheck()
+void DbMenuExitAfterCheck()
 {
-  GLOBAL_WK *v0; // eax
-  char PrintNo_bak_8689; // cl
+  GLOBAL_WK *game;
+  char PrintNo_bak;
 
-  v0 = pG;
+  game = pG;
   if ( (pG->Flags_DEBUG_2_68 & DBG_TEST_MODE_CK) != 0 )
   {
     if ( (pG->Flags_DEBUG_0_60 & DBG_TEST_MODE) == 0 )
     {
-      PrintNo_bak_8689 = pG->PrintNo_bak_8689;
-      if ( PrintNo_bak_8689 >= 0 )
+      PrintNo_bak = pG->PrintNo_bak_8689;
+      if ( PrintNo_bak >= 0 )
       {
-        pG->PrintNo_8688 = PrintNo_bak_8689;
+        pG->PrintNo_8688 = PrintNo_bak;
         pG->PrintNo_bak_8689 = 0xFF;
-        v0 = pG;
+        game = pG;
       }
-      if ( (v0->Flags_SYSTEM_0_54 & SYS_SN_PC_READ_TOOL) != 0 && test.sn_pc_read_6 == 1 )
-        v0->Flags_SYSTEM_0_54 &= ~SYS_SN_PC_READ;
+      if ( (game->Flags_SYSTEM_0_54 & SYS_SN_PC_READ_TOOL) != 0 && test.sn_pc_read_6 == 1 )
+        game->Flags_SYSTEM_0_54 &= ~SYS_SN_PC_READ;
       DbmenuModuleInit();
       ResetDebugAlloc();
       test.die_timer_A = 0x1E;
@@ -411,13 +414,12 @@ void __cdecl DbMenuExitAfterCheck()
 //======================================================================
 BOOL ProcessTickInitRate()
 {
-  BOOL result; // eax
+  BOOL result;
 
   result = QueryPerformanceFrequency(&stru_851E08);
   tick_rate = (double)stru_851E08.QuadPart / 60.0;
   return result;
 }
-// 851EA0: using guessed type double tick_rate;
 
 //======================================================================
 // noxref_1A8590
@@ -427,12 +429,11 @@ BOOL ProcessTickInitRate()
 //======================================================================
 int noxref_1A8590()
 {
-  LARGE_INTEGER PerformanceCount; // [esp+0h] [ebp-Ch] BYREF
+  LARGE_INTEGER PerformanceCount;
 
   QueryPerformanceCounter(&PerformanceCount);
-  return (__int64)((double)PerformanceCount.QuadPart / tick_rate * 10000.0);
+  return (int64_t)((double)PerformanceCount.QuadPart / tick_rate * 10000.0);
 }
-// 851EA0: using guessed type double tick_rate;
 
 //======================================================================
 // dynInit_flt_851D7C_plusPi_6FCAC0
@@ -445,6 +446,4 @@ void dynInit_flt_851D7C_plusPi_6FCAC0()
 {
   flt_851D7C = flt_7FC504 + 3.141592741012573;
 }
-// 7FC504: using guessed type float flt_7FC504;
-// 851D7C: using guessed type float flt_851D7C;
 

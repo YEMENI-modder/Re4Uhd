@@ -14,7 +14,7 @@ float flt_859038; // weak | EXE VA 0x00C557B8 (1.1.0: 0x00C59038) VERIFIED
 // 1.1.0 FO: 0x0022C1A0 | RVA: 0x0022CDA0 | VA: 0x0062CDA0 | code: same
 // called by: systemRestartInit
 //======================================================================
-bool __cdecl FilterInit()
+bool FilterInit()
 {
   Filter00Init();
   Filter01Init();
@@ -37,7 +37,7 @@ bool __cdecl FilterInit()
 // 1.1.0 FO: 0x0022C200 | RVA: 0x0022CE00 | VA: 0x0062CE00 | code: same
 // called by: gameRoomInit
 //======================================================================
-bool __cdecl FilterRoomInit()
+bool FilterRoomInit()
 {
   Filter00RoomInit();
   Filter01RoomInit();
@@ -60,7 +60,7 @@ bool __cdecl FilterRoomInit()
 // 1.1.0 FO: 0x0022C260 | RVA: 0x0022CE60 | VA: 0x0062CE60 | code: same
 // called by: Trans
 //======================================================================
-void __cdecl FilterTrans()
+void FilterTrans()
 {
   if ( Render_checkBlurPermission() && 512.0 == Screen.width && 448.0 == Screen.height && !Filter09GetbUse() )
   {
@@ -89,6 +89,4 @@ void dynInit_flt_859038_plusPi_6FD770()
 {
   flt_859038 = flt_8061C4 + 3.141592741012573;
 }
-// 8061C4: using guessed type float flt_8061C4;
-// 859038: using guessed type float flt_859038;
 

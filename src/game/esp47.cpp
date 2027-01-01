@@ -13,8 +13,9 @@ float flt_858030; // weak | EXE VA 0x00C547B0 (1.1.0: 0x00C58030) VERIFIED
 // FO: 0x001FBF60 | RVA: 0x001FCB60 | VA: 0x005FCB60 | address: VERIFIED
 // 1.1.0 FO: 0x001FC090 | RVA: 0x001FCC90 | VA: 0x005FCC90 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEsp47 *__thiscall cEsp47::cEsp47(cEsp47 *this)
+cEsp47 *cEsp47::cEsp47(cEsp47 *this)
 {
   cEsp::cEsp(this);
   this->__vftable = &cEsp47::`vftable';
@@ -26,8 +27,9 @@ cEsp47 *__thiscall cEsp47::cEsp47(cEsp47 *this)
 // FO: 0x001FBF90 | RVA: 0x001FCB90 | VA: 0x005FCB90 | address: VERIFIED
 // 1.1.0 FO: 0x001FC0C0 | RVA: 0x001FCCC0 | VA: 0x005FCCC0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEsp47::move(cEsp47 *this)
+void cEsp47::move(cEsp47 *this)
 {
   if ( cEsp::CommonMove(this) )
   {
@@ -42,46 +44,46 @@ void __thiscall cEsp47::move(cEsp47 *this)
 // 1.1.0 FO: 0x001FC0F0 | RVA: 0x001FCCF0 | VA: 0x005FCCF0 | code: same
 // address taken by: EffSetId
 //======================================================================
-void __cdecl Esp47_Trans(cEsp47 *pEsp)
+void Esp47_Trans(cEsp47 *pEsp)
 {
-  double v2; // st5
-  double v3; // st7
-  double x; // st5
-  double v5; // st7
-  double v6; // st5
-  double y; // st6
-  double v8; // st5
-  double v9; // st7
-  int v10; // edi
-  double v11; // st6
-  double v12; // st7
-  double v13; // st6
-  float v14; // [esp+8h] [ebp-14h]
-  float v15; // [esp+10h] [ebp-Ch]
-  cAnm *ppAnm; // [esp+14h] [ebp-8h] BYREF
-  int Cy_6; // [esp+18h] [ebp-4h]
-  float pEspa; // [esp+24h] [ebp+8h]
+  double Cy;
+  double v3;
+  double x;
+  double v5;
+  double v6;
+  double y;
+  double v8;
+  double v9;
+  int v10;
+  double v11;
+  double v12;
+  double v13;
+  float Size_mul;
+  float Size_mul2;
+  cAnm *ppAnm;
+  int Cy2;
+  float pEspa;
 
-  v15 = pEsp->m_Size_base_x_74 * pEsp->m_Size_mul_7C;
-  v14 = pEsp->m_Size_base_y_78 * pEsp->m_Size_mul_7C;
+  Size_mul2 = pEsp->m_Size_base_x_74 * pEsp->m_Size_mul_7C;
+  Size_mul = pEsp->m_Size_base_y_78 * pEsp->m_Size_mul_7C;
   if ( EspGetAnmAddr(pEsp->m_Tex_id_16, &ppAnm) )
   {
     if ( 0.0 == (double)ppAnm->Cx_4 )
       pEspa = -0.5;
     else
       pEspa = (double)-ppAnm->Cx_4 / (double)ppAnm->Width_0;
-    Cy_6 = ppAnm->Cy_6;
-    v2 = (double)Cy_6;
-    if ( v2 == 0.0 )
+    Cy2 = ppAnm->Cy_6;
+    Cy = (double)Cy2;
+    if ( Cy == 0.0 )
     {
       v3 = -0.5;
     }
     else
     {
-      Cy_6 = ppAnm->Height_2;
-      v3 = v2 / (double)Cy_6 - 1.0;
+      Cy2 = ppAnm->Height_2;
+      v3 = Cy / (double)Cy2 - 1.0;
     }
-    *(float *)&Cy_6 = v3;
+    *(float *)&Cy2 = v3;
     if ( pEsp->m_Pos_34.x <= 480.0 )
     {
       v5 = 448.0;
@@ -120,7 +122,7 @@ void __cdecl Esp47_Trans(cEsp47 *pEsp)
       pEsp->m_Pos_34.y = v8;
     }
     EspCommonTrans(pEsp);
-    v9 = pEspa * v15;
+    v9 = pEspa * Size_mul2;
     v10 = 0;
     if ( pEsp->m_Pos_34.x + v9 < 32.0 )
     {
@@ -139,7 +141,7 @@ void __cdecl Esp47_Trans(cEsp47 *pEsp)
       v12 = 448.0;
       pEsp->m_Pos_34.x = pEsp->m_Pos_34.x + 448.0;
     }
-    v13 = *(float *)&Cy_6 * v14;
+    v13 = *(float *)&Cy2 * Size_mul;
     if ( pEsp->m_Pos_34.y + v13 < 0.0 )
     {
       pEsp->m_Pos_34.y = v12 + pEsp->m_Pos_34.y;
@@ -199,8 +201,9 @@ void __cdecl Esp47_Trans(cEsp47 *pEsp)
 // FO: 0x001FC3E0 | RVA: 0x001FCFE0 | VA: 0x005FCFE0 | address: VERIFIED
 // 1.1.0 FO: 0x001FC510 | RVA: 0x001FD110 | VA: 0x005FD110 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-BOOL __thiscall cEsp47::SetFreeWork(cEsp47 *this, cEspSeqTbl *pSeq, uint32_t *pRand_seed)
+BOOL cEsp47::SetFreeWork(cEsp47 *this, cEspSeqTbl *pSeq, uint32_t *pRand_seed)
 {
   return 1;
 }
@@ -211,18 +214,18 @@ BOOL __thiscall cEsp47::SetFreeWork(cEsp47 *this, cEspSeqTbl *pSeq, uint32_t *pR
 // 1.1.0 FO: 0x001FC520 | RVA: 0x001FD120 | VA: 0x005FD120 | code: same
 // address taken by: EffSetId
 //======================================================================
-cEsp *__cdecl Esp47_Create()
+cEsp *Esp47_Create()
 {
-  cEsp *v0; // eax
-  cEsp *v1; // esi
+  cEsp *esp;
+  cEsp *esp2;
 
-  v0 = cEsp::operator_new();
-  v1 = v0;
-  if ( !v0 )
+  esp = cEsp::operator_new();
+  esp2 = esp;
+  if ( !esp )
     return 0;
-  cEsp::cEsp(v0);
-  v1->__vftable = &cEsp47::`vftable';
-  return v1;
+  cEsp::cEsp(esp);
+  esp2->__vftable = &cEsp47::`vftable';
+  return esp2;
 }
 
 //======================================================================
@@ -231,8 +234,9 @@ cEsp *__cdecl Esp47_Create()
 // 1.1.0 FO: 0x001FC560 | RVA: 0x001FD160 | VA: 0x005FD160 | code: same
 // GameCube name: cEsp47::~cEsp47
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEsp47 *__thiscall cEsp47::cEsp47_dtor(cEsp47 *this, char a2)
+cEsp47 *cEsp47::cEsp47_dtor(cEsp47 *this, char a2)
 {
   cEsp::cEsp_dtor_0(this);
   if ( (a2 & 1) != 0 )
@@ -251,6 +255,4 @@ void dynInit_flt_858030_plusPi_6FD370()
 {
   flt_858030 = flt_802E0C + 3.141592741012573;
 }
-// 802E0C: using guessed type float flt_802E0C;
-// 858030: using guessed type float flt_858030;
 

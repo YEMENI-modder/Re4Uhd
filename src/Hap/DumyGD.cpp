@@ -134,11 +134,11 @@ int dword_87D5C0; // weak | EXE VA 0x00C79D40 (1.1.0: 0x00C7D5C0) VERIFIED
 // 1.1.0 FO: 0x0052AE20 | RVA: 0x0052BA20 | VA: 0x0092BA20 | code: same
 // called by: nobody found
 //======================================================================
-u8 *__cdecl GXClass::GXPosition3u8(u8 *z, _DWORD *a2)
+u8 *GXClass::GXPosition3u8(u8 *z, uint32_t *a2)
 {
-  u8 v3; // cl
-  u8 v4; // al
-  u8 za; // [esp+14h] [ebp+8h]
+  u8 v3;
+  u8 v4;
+  u8 za;
 
   v3 = z[1];
   v4 = *z;
@@ -154,11 +154,11 @@ u8 *__cdecl GXClass::GXPosition3u8(u8 *z, _DWORD *a2)
 // 1.1.0 FO: 0x0052AE70 | RVA: 0x0052BA70 | VA: 0x0092BA70 | code: same
 // called by: nobody found
 //======================================================================
-char *__cdecl GXClass::GXPosition3s8(char *z, _DWORD *a2)
+char *GXClass::GXPosition3s8(char *z, uint32_t *a2)
 {
-  s8 v3; // cl
-  s8 v4; // al
-  s8 za; // [esp+14h] [ebp+8h]
+  s8 v3;
+  s8 v4;
+  s8 za;
 
   v3 = z[1];
   v4 = *z;
@@ -174,13 +174,13 @@ char *__cdecl GXClass::GXPosition3s8(char *z, _DWORD *a2)
 // 1.1.0 FO: 0x0052AEC0 | RVA: 0x0052BAC0 | VA: 0x0092BAC0 | code: same
 // called by: nobody found
 //======================================================================
-_BYTE *__cdecl GXClass::GXPosition3u16(_BYTE *z, _DWORD *a2)
+uint8_t *GXClass::GXPosition3u16(uint8_t *z, uint32_t *a2)
 {
-  char v3; // cl
-  char v4; // al
-  u16 x; // [esp+4h] [ebp-8h]
-  u16 y; // [esp+8h] [ebp-4h]
-  u16 za; // [esp+14h] [ebp+8h]
+  char v3;
+  char v4;
+  u16 x;
+  u16 y;
+  u16 za;
 
   HIBYTE(x) = z[1];
   v3 = z[4];
@@ -201,13 +201,13 @@ _BYTE *__cdecl GXClass::GXPosition3u16(_BYTE *z, _DWORD *a2)
 // 1.1.0 FO: 0x0052AF30 | RVA: 0x0052BB30 | VA: 0x0092BB30 | code: same
 // called by: nobody found
 //======================================================================
-_BYTE *__cdecl GXClass::GXPosition3s16(_BYTE *z, _DWORD *a2)
+uint8_t *GXClass::GXPosition3s16(uint8_t *z, uint32_t *a2)
 {
-  char v3; // cl
-  char v4; // al
-  s16 x; // [esp+4h] [ebp-8h]
-  s16 y; // [esp+8h] [ebp-4h]
-  s16 za; // [esp+14h] [ebp+8h]
+  char v3;
+  char v4;
+  s16 x;
+  s16 y;
+  s16 za;
 
   HIBYTE(x) = z[1];
   v3 = z[4];
@@ -228,22 +228,22 @@ _BYTE *__cdecl GXClass::GXPosition3s16(_BYTE *z, _DWORD *a2)
 // 1.1.0 FO: 0x0052AFA0 | RVA: 0x0052BBA0 | VA: 0x0092BBA0 | code: same
 // called by: nobody found
 //======================================================================
-int __cdecl GXClass::GXPosition3f32(int a1, _DWORD *a2)
+int GXClass::GXPosition3f32(int a1, uint32_t *a2)
 {
-  char v3; // al
-  char v4; // cl
-  float x; // [esp+10h] [ebp-8h]
-  float y; // [esp+14h] [ebp-4h]
-  float z; // [esp+20h] [ebp+8h]
+  char v3;
+  char v4;
+  float x;
+  float y;
+  float z;
 
   x = *(float *)a1;
   y = *(float *)(a1 + 4);
-  v3 = *(_BYTE *)(a1 + 9);
-  v4 = *(_BYTE *)(a1 + 0xA);
-  LOBYTE(z) = *(_BYTE *)(a1 + 8);
+  v3 = *(uint8_t *)(a1 + 9);
+  v4 = *(uint8_t *)(a1 + 0xA);
+  LOBYTE(z) = *(uint8_t *)(a1 + 8);
   BYTE1(z) = v3;
   BYTE2(z) = v4;
-  HIBYTE(z) = *(_BYTE *)(a1 + 0xB);
+  HIBYTE(z) = *(uint8_t *)(a1 + 0xB);
   *a2 = 0xC;
   GXPosition3f32(x, y, z);
   return a1 + 0xC;
@@ -255,10 +255,10 @@ int __cdecl GXClass::GXPosition3f32(int a1, _DWORD *a2)
 // 1.1.0 FO: 0x0052B050 | RVA: 0x0052BC50 | VA: 0x0092BC50 | code: same
 // called by: nobody found
 //======================================================================
-u8 *__cdecl GXClass::GXPosition2u8(u8 *y, _DWORD *a2)
+u8 *GXClass::GXPosition2u8(u8 *y, uint32_t *a2)
 {
-  u8 v3; // al
-  u8 ya; // [esp+10h] [ebp+8h]
+  u8 v3;
+  u8 ya;
 
   v3 = *y;
   ya = y[1];
@@ -273,10 +273,10 @@ u8 *__cdecl GXClass::GXPosition2u8(u8 *y, _DWORD *a2)
 // 1.1.0 FO: 0x0052B0A0 | RVA: 0x0052BCA0 | VA: 0x0092BCA0 | code: same
 // called by: nobody found
 //======================================================================
-char *__cdecl GXClass::GXPosition2s8(char *y, _DWORD *a2)
+char *GXClass::GXPosition2s8(char *y, uint32_t *a2)
 {
-  s8 v3; // al
-  s8 ya; // [esp+10h] [ebp+8h]
+  s8 v3;
+  s8 ya;
 
   v3 = *y;
   ya = y[1];
@@ -291,12 +291,12 @@ char *__cdecl GXClass::GXPosition2s8(char *y, _DWORD *a2)
 // 1.1.0 FO: 0x0052B0F0 | RVA: 0x0052BCF0 | VA: 0x0092BCF0 | code: same
 // called by: nobody found
 //======================================================================
-_BYTE *__cdecl GXClass::GXPosition2u16(_BYTE *y, _DWORD *a2)
+uint8_t *GXClass::GXPosition2u16(uint8_t *y, uint32_t *a2)
 {
-  char v3; // dl
-  char v4; // cl
-  u16 x; // [esp+4h] [ebp-4h]
-  u16 ya; // [esp+10h] [ebp+8h]
+  char v3;
+  char v4;
+  u16 x;
+  u16 ya;
 
   v3 = y[2];
   v4 = y[1];
@@ -315,12 +315,12 @@ _BYTE *__cdecl GXClass::GXPosition2u16(_BYTE *y, _DWORD *a2)
 // 1.1.0 FO: 0x0052B150 | RVA: 0x0052BD50 | VA: 0x0092BD50 | code: same
 // called by: nobody found
 //======================================================================
-_BYTE *__cdecl GXClass::GXPosition2s16(_BYTE *y, _DWORD *a2)
+uint8_t *GXClass::GXPosition2s16(uint8_t *y, uint32_t *a2)
 {
-  char v3; // dl
-  char v4; // cl
-  s16 x; // [esp+4h] [ebp-4h]
-  s16 ya; // [esp+10h] [ebp+8h]
+  char v3;
+  char v4;
+  s16 x;
+  s16 ya;
 
   v3 = y[2];
   v4 = y[1];
@@ -339,22 +339,22 @@ _BYTE *__cdecl GXClass::GXPosition2s16(_BYTE *y, _DWORD *a2)
 // 1.1.0 FO: 0x0052B1B0 | RVA: 0x0052BDB0 | VA: 0x0092BDB0 | code: same
 // called by: nobody found
 //======================================================================
-int __cdecl GXClass::GXPosition2f32(int a1, _DWORD *a2)
+int GXClass::GXPosition2f32(int a1, uint32_t *a2)
 {
-  char v3; // dl
-  char v4; // al
-  float x; // [esp+Ch] [ebp-4h]
-  float y; // [esp+18h] [ebp+8h]
+  char v3;
+  char v4;
+  float x;
+  float y;
 
-  LOWORD(x) = *(_WORD *)a1;
-  BYTE2(x) = *(_BYTE *)(a1 + 2);
-  v3 = *(_BYTE *)(a1 + 5);
-  HIBYTE(x) = *(_BYTE *)(a1 + 3);
-  v4 = *(_BYTE *)(a1 + 6);
-  LOBYTE(y) = *(_BYTE *)(a1 + 4);
+  LOWORD(x) = *(uint16_t *)a1;
+  BYTE2(x) = *(uint8_t *)(a1 + 2);
+  v3 = *(uint8_t *)(a1 + 5);
+  HIBYTE(x) = *(uint8_t *)(a1 + 3);
+  v4 = *(uint8_t *)(a1 + 6);
+  LOBYTE(y) = *(uint8_t *)(a1 + 4);
   BYTE1(y) = v3;
   BYTE2(y) = v4;
-  HIBYTE(y) = *(_BYTE *)(a1 + 7);
+  HIBYTE(y) = *(uint8_t *)(a1 + 7);
   *a2 = 8;
   GXPosition2f32(x, y);
   return a1 + 8;
@@ -367,7 +367,7 @@ int __cdecl GXClass::GXPosition2f32(int a1, _DWORD *a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl clear1Fields_52ABD0(int a1, _DWORD *a2)
+int clear1Fields_52ABD0(int a1, uint32_t *a2)
 {
   *a2 = 0;
   return a1;
@@ -380,9 +380,9 @@ int __cdecl clear1Fields_52ABD0(int a1, _DWORD *a2)
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-BYTE *__cdecl call_GX_Queue_Process_Command_52ABF0(BYTE *a1, _DWORD *a2)
+BYTE *call_GX_Queue_Process_Command_52ABF0(BYTE *a1, uint32_t *a2)
 {
-  BYTE v4; // [esp+Ch] [ebp+8h]
+  BYTE v4;
 
   v4 = *a1;
   *a2 = 1;
@@ -397,10 +397,10 @@ BYTE *__cdecl call_GX_Queue_Process_Command_52ABF0(BYTE *a1, _DWORD *a2)
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-_BYTE *__cdecl call_GX_SetShortParameter_52AC20(_BYTE *a1, _DWORD *a2)
+uint8_t *call_GX_SetShortParameter_52AC20(uint8_t *a1, uint32_t *a2)
 {
-  char v3; // cl
-  __int16 v5; // [esp+Ch] [ebp+8h]
+  char v3;
+  int16_t v5;
 
   v3 = a1[1];
   LOBYTE(v5) = *a1;
@@ -417,11 +417,11 @@ _BYTE *__cdecl call_GX_SetShortParameter_52AC20(_BYTE *a1, _DWORD *a2)
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-char *__cdecl call_GXNormal3s8_52AC60(char *z, _DWORD *a2)
+char *call_GXNormal3s8_52AC60(char *z, uint32_t *a2)
 {
-  s8 v3; // cl
-  s8 v4; // al
-  s8 za; // [esp+14h] [ebp+8h]
+  s8 v3;
+  s8 v4;
+  s8 za;
 
   v3 = z[1];
   v4 = *z;
@@ -438,13 +438,13 @@ char *__cdecl call_GXNormal3s8_52AC60(char *z, _DWORD *a2)
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-_BYTE *__cdecl call_GXNormal3s16_52ACB0(_BYTE *z, _DWORD *a2)
+uint8_t *call_GXNormal3s16_52ACB0(uint8_t *z, uint32_t *a2)
 {
-  char v3; // cl
-  char v4; // al
-  s16 x; // [esp+4h] [ebp-8h]
-  s16 y; // [esp+8h] [ebp-4h]
-  s16 za; // [esp+14h] [ebp+8h]
+  char v3;
+  char v4;
+  s16 x;
+  s16 y;
+  s16 za;
 
   HIBYTE(x) = z[1];
   v3 = z[4];
@@ -466,22 +466,22 @@ _BYTE *__cdecl call_GXNormal3s16_52ACB0(_BYTE *z, _DWORD *a2)
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl call_GXNormal3f32_52AD20(int a1, _DWORD *a2)
+int call_GXNormal3f32_52AD20(int a1, uint32_t *a2)
 {
-  char v3; // al
-  char v4; // cl
-  f32 x; // [esp+10h] [ebp-8h]
-  f32 y; // [esp+14h] [ebp-4h]
-  f32 z; // [esp+20h] [ebp+8h]
+  char v3;
+  char v4;
+  f32 x;
+  f32 y;
+  f32 z;
 
   x = *(float *)a1;
   y = *(float *)(a1 + 4);
-  v3 = *(_BYTE *)(a1 + 9);
-  v4 = *(_BYTE *)(a1 + 0xA);
-  LOBYTE(z) = *(_BYTE *)(a1 + 8);
+  v3 = *(uint8_t *)(a1 + 9);
+  v4 = *(uint8_t *)(a1 + 0xA);
+  LOBYTE(z) = *(uint8_t *)(a1 + 8);
   BYTE1(z) = v3;
   BYTE2(z) = v4;
-  HIBYTE(z) = *(_BYTE *)(a1 + 0xB);
+  HIBYTE(z) = *(uint8_t *)(a1 + 0xB);
   *a2 = 0xC;
   GXNormal3f32(x, y, z);
   return a1 + 0xC;
@@ -494,7 +494,7 @@ int __cdecl call_GXNormal3f32_52AD20(int a1, _DWORD *a2)
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-BYTE *__cdecl call_GX_Queue_Process_Command_52ADD0(BYTE *a1, _DWORD *a2)
+BYTE *call_GX_Queue_Process_Command_52ADD0(BYTE *a1, uint32_t *a2)
 {
   GX_Queue_Process_Command(*a1);
   GX_Queue_Process_Command(a1[1]);
@@ -510,17 +510,17 @@ BYTE *__cdecl call_GX_Queue_Process_Command_52ADD0(BYTE *a1, _DWORD *a2)
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl call_GX_SetShortParameter_52AE20(int a1, _DWORD *a2)
+int call_GX_SetShortParameter_52AE20(int a1, uint32_t *a2)
 {
-  char v3; // cl
-  __int16 v5; // [esp+Ch] [ebp+8h]
+  char v3;
+  int16_t v5;
 
-  v3 = *(_BYTE *)(a1 + 1);
-  LOBYTE(v5) = *(_BYTE *)a1;
+  v3 = *(uint8_t *)(a1 + 1);
+  LOBYTE(v5) = *(uint8_t *)a1;
   HIBYTE(v5) = v3;
   GX_SetShortParameter(v5);
-  GX_SetShortParameter(*(_WORD *)(a1 + 2));
-  GX_SetShortParameter(*(_WORD *)(a1 + 4));
+  GX_SetShortParameter(*(uint16_t *)(a1 + 2));
+  GX_SetShortParameter(*(uint16_t *)(a1 + 4));
   *a2 = 6;
   return a1 + 6;
 }
@@ -532,7 +532,7 @@ int __cdecl call_GX_SetShortParameter_52AE20(int a1, _DWORD *a2)
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-char *__cdecl call_GXNormal3s8_52AEA0(char *a1, _DWORD *a2)
+char *call_GXNormal3s8_52AEA0(char *a1, uint32_t *a2)
 {
   GXNormal3s8(*a1, a1[1], a1[2]);
   GXNormal3s8(a1[3], a1[4], a1[5]);
@@ -548,25 +548,25 @@ char *__cdecl call_GXNormal3s8_52AEA0(char *a1, _DWORD *a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl uses_GXNormal3s16_52AF10(int z, _DWORD *a2)
+int uses_GXNormal3s16_52AF10(int z, uint32_t *a2)
 {
-  char v3; // dl
-  char v4; // al
-  s16 x; // [esp+4h] [ebp-8h]
-  s16 y; // [esp+8h] [ebp-4h]
-  s16 za; // [esp+14h] [ebp+8h]
+  char v3;
+  char v4;
+  s16 x;
+  s16 y;
+  s16 za;
 
-  HIBYTE(x) = *(_BYTE *)(z + 1);
-  LOBYTE(y) = *(_BYTE *)(z + 2);
-  v3 = *(_BYTE *)(z + 5);
-  LOBYTE(x) = *(_BYTE *)z;
-  v4 = *(_BYTE *)(z + 3);
-  LOBYTE(za) = *(_BYTE *)(z + 4);
+  HIBYTE(x) = *(uint8_t *)(z + 1);
+  LOBYTE(y) = *(uint8_t *)(z + 2);
+  v3 = *(uint8_t *)(z + 5);
+  LOBYTE(x) = *(uint8_t *)z;
+  v4 = *(uint8_t *)(z + 3);
+  LOBYTE(za) = *(uint8_t *)(z + 4);
   HIBYTE(za) = v3;
   HIBYTE(y) = v4;
   GXNormal3s16(x, y, za);
-  GXNormal3s16(*(_WORD *)(z + 6), *(_WORD *)(z + 8), *(_WORD *)(z + 0xA));
-  GXNormal3s16(*(_WORD *)(z + 0xC), *(_WORD *)(z + 0xE), *(_WORD *)(z + 0x10));
+  GXNormal3s16(*(uint16_t *)(z + 6), *(uint16_t *)(z + 8), *(uint16_t *)(z + 0xA));
+  GXNormal3s16(*(uint16_t *)(z + 0xC), *(uint16_t *)(z + 0xE), *(uint16_t *)(z + 0x10));
   *a2 = 0x12;
   return z + 0x12;
 }
@@ -578,22 +578,22 @@ int __cdecl uses_GXNormal3s16_52AF10(int z, _DWORD *a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl uses_GXNormal3f32_52B020(int a1, _DWORD *a2)
+int uses_GXNormal3f32_52B020(int a1, uint32_t *a2)
 {
-  char v3; // al
-  char v4; // cl
-  f32 x; // [esp+10h] [ebp-8h]
-  f32 y; // [esp+14h] [ebp-4h]
-  f32 z; // [esp+20h] [ebp+8h]
+  char v3;
+  char v4;
+  f32 x;
+  f32 y;
+  f32 z;
 
   x = *(float *)a1;
   y = *(float *)(a1 + 4);
-  v3 = *(_BYTE *)(a1 + 9);
-  v4 = *(_BYTE *)(a1 + 0xA);
-  LOBYTE(z) = *(_BYTE *)(a1 + 8);
+  v3 = *(uint8_t *)(a1 + 9);
+  v4 = *(uint8_t *)(a1 + 0xA);
+  LOBYTE(z) = *(uint8_t *)(a1 + 8);
   BYTE1(z) = v3;
   BYTE2(z) = v4;
-  HIBYTE(z) = *(_BYTE *)(a1 + 0xB);
+  HIBYTE(z) = *(uint8_t *)(a1 + 0xB);
   GXNormal3f32(x, y, z);
   GXNormal3f32(*(float *)(a1 + 0xC), *(float *)(a1 + 0x10), *(f32 *)(a1 + 0x14));
   GXNormal3f32(*(float *)(a1 + 0x18), *(float *)(a1 + 0x1C), *(f32 *)(a1 + 0x20));
@@ -608,7 +608,7 @@ int __cdecl uses_GXNormal3f32_52B020(int a1, _DWORD *a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl clear1Fields_52B1E0(int a1, _DWORD *a2)
+int clear1Fields_52B1E0(int a1, uint32_t *a2)
 {
   *a2 = 0;
   return a1;
@@ -620,9 +620,9 @@ int __cdecl clear1Fields_52B1E0(int a1, _DWORD *a2)
 // 1.1.0 FO: 0x0052B870 | RVA: 0x0052C470 | VA: 0x0092C470 | code: same
 // called by: nobody found
 //======================================================================
-u8 *__cdecl GXColorClass::GXColor1x16_0(u8 *idx, _DWORD *a2)
+u8 *GXColorClass::GXColor1x16_0(u8 *idx, uint32_t *a2)
 {
-  u8 idxa; // [esp+Ch] [ebp+8h]
+  u8 idxa;
 
   idxa = *idx;
   *a2 = 1;
@@ -636,16 +636,16 @@ u8 *__cdecl GXColorClass::GXColor1x16_0(u8 *idx, _DWORD *a2)
 // 1.1.0 FO: 0x0052B8A0 | RVA: 0x0052C4A0 | VA: 0x0092C4A0 | code: same
 // called by: nobody found
 //======================================================================
-_BYTE *__cdecl GXColorClass::GXColor1x16(_BYTE *a1, _DWORD *a2)
+uint8_t *GXColorClass::GXColor1x16(uint8_t *a1, uint32_t *a2)
 {
-  char v3; // cl
-  u16 v5; // [esp+Ch] [ebp+8h]
+  char v3;
+  u16 idx2;
 
   v3 = a1[1];
-  LOBYTE(v5) = *a1;
-  HIBYTE(v5) = v3;
+  LOBYTE(idx2) = *a1;
+  HIBYTE(idx2) = v3;
   *a2 = 2;
-  GXColor1x16(v5);
+  GXColor1x16(idx2);
   return a1 + 2;
 }
 
@@ -656,11 +656,11 @@ _BYTE *__cdecl GXColorClass::GXColor1x16(_BYTE *a1, _DWORD *a2)
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-u8 *__cdecl call_GXColor3u8_52B270(u8 *b, _DWORD *a2)
+u8 *call_GXColor3u8_52B270(u8 *b, uint32_t *a2)
 {
-  u8 v3; // cl
-  u8 v4; // al
-  u8 ba; // [esp+14h] [ebp+8h]
+  u8 v3;
+  u8 v4;
+  u8 ba;
 
   v3 = b[1];
   v4 = *b;
@@ -676,10 +676,10 @@ u8 *__cdecl call_GXColor3u8_52B270(u8 *b, _DWORD *a2)
 // 1.1.0 FO: 0x0052B930 | RVA: 0x0052C530 | VA: 0x0092C530 | code: same
 // called by: nobody found
 //======================================================================
-_BYTE *__cdecl GXColorClass::GXColor1u16(_BYTE *rgba, _DWORD *a2)
+uint8_t *GXColorClass::GXColor1u16(uint8_t *rgba, uint32_t *a2)
 {
-  char v3; // cl
-  u16 rgbaa; // [esp+Ch] [ebp+8h]
+  char v3;
+  u16 rgbaa;
 
   v3 = rgba[1];
   LOBYTE(rgbaa) = *rgba;
@@ -695,11 +695,11 @@ _BYTE *__cdecl GXColorClass::GXColor1u16(_BYTE *rgba, _DWORD *a2)
 // 1.1.0 FO: 0x0052B970 | RVA: 0x0052C570 | VA: 0x0092C570 | code: same
 // called by: nobody found
 //======================================================================
-_BYTE *__cdecl GXColorClass::GXColor1u32(_BYTE *rgba, _DWORD *a2)
+uint8_t *GXColorClass::GXColor1u32(uint8_t *rgba, uint32_t *a2)
 {
-  char v3; // cl
-  char v4; // dl
-  u32 rgbaa; // [esp+Ch] [ebp+8h]
+  char v3;
+  char v4;
+  u32 rgbaa;
 
   v3 = rgba[1];
   v4 = rgba[2];
@@ -719,7 +719,7 @@ _BYTE *__cdecl GXColorClass::GXColor1u32(_BYTE *rgba, _DWORD *a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl clear1Fields_52B350(int a1, _DWORD *a2)
+int clear1Fields_52B350(int a1, uint32_t *a2)
 {
   *a2 = 0;
   return a1;
@@ -732,9 +732,9 @@ int __cdecl clear1Fields_52B350(int a1, _DWORD *a2)
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-u8 *__cdecl call_GXTexCoord1x8_52B370(u8 *idx, _DWORD *a2)
+u8 *call_GXTexCoord1x8_52B370(u8 *idx, uint32_t *a2)
 {
-  u8 idxa; // [esp+Ch] [ebp+8h]
+  u8 idxa;
 
   idxa = *idx;
   *a2 = 1;
@@ -749,9 +749,9 @@ u8 *__cdecl call_GXTexCoord1x8_52B370(u8 *idx, _DWORD *a2)
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-u8 *__cdecl call_GXTexCoord1x8_52B3A0(u8 *idx, _DWORD *a2)
+u8 *call_GXTexCoord1x8_52B3A0(u8 *idx, uint32_t *a2)
 {
-  u8 idxa; // [esp+Ch] [ebp+8h]
+  u8 idxa;
 
   idxa = *idx;
   *a2 = 1;
@@ -766,10 +766,10 @@ u8 *__cdecl call_GXTexCoord1x8_52B3A0(u8 *idx, _DWORD *a2)
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-_BYTE *__cdecl call_GXTexCoord1x16_52B3D0(_BYTE *idx, _DWORD *a2)
+uint8_t *call_GXTexCoord1x16_52B3D0(uint8_t *idx, uint32_t *a2)
 {
-  char v3; // cl
-  u16 idxa; // [esp+Ch] [ebp+8h]
+  char v3;
+  u16 idxa;
 
   v3 = idx[1];
   LOBYTE(idxa) = *idx;
@@ -786,10 +786,10 @@ _BYTE *__cdecl call_GXTexCoord1x16_52B3D0(_BYTE *idx, _DWORD *a2)
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-_BYTE *__cdecl call_GXTexCoord1x16_52B410(_BYTE *idx, _DWORD *a2)
+uint8_t *call_GXTexCoord1x16_52B410(uint8_t *idx, uint32_t *a2)
 {
-  char v3; // cl
-  u16 idxa; // [esp+Ch] [ebp+8h]
+  char v3;
+  u16 idxa;
 
   v3 = idx[1];
   LOBYTE(idxa) = *idx;
@@ -806,10 +806,10 @@ _BYTE *__cdecl call_GXTexCoord1x16_52B410(_BYTE *idx, _DWORD *a2)
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-u8 *__cdecl call_GXTexCoord2u8_52B450(u8 *t, _DWORD *a2)
+u8 *call_GXTexCoord2u8_52B450(u8 *t, uint32_t *a2)
 {
-  u8 v3; // al
-  u8 ta; // [esp+10h] [ebp+8h]
+  u8 v3;
+  u8 ta;
 
   v3 = *t;
   ta = t[1];
@@ -825,10 +825,10 @@ u8 *__cdecl call_GXTexCoord2u8_52B450(u8 *t, _DWORD *a2)
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-char *__cdecl call_GXTexCoord2s8_52B4A0(char *t, _DWORD *a2)
+char *call_GXTexCoord2s8_52B4A0(char *t, uint32_t *a2)
 {
-  s8 v3; // al
-  s8 ta; // [esp+10h] [ebp+8h]
+  s8 v3;
+  s8 ta;
 
   v3 = *t;
   ta = t[1];
@@ -843,12 +843,12 @@ char *__cdecl call_GXTexCoord2s8_52B4A0(char *t, _DWORD *a2)
 // 1.1.0 FO: 0x0052BB60 | RVA: 0x0052C760 | VA: 0x0092C760 | code: same
 // called by: nobody found
 //======================================================================
-_BYTE *__cdecl GXClass::GXTexCoord2u16(_BYTE *t, _DWORD *a2)
+uint8_t *GXClass::GXTexCoord2u16(uint8_t *t, uint32_t *a2)
 {
-  char v3; // dl
-  char v4; // cl
-  u16 s; // [esp+4h] [ebp-4h]
-  u16 ta; // [esp+10h] [ebp+8h]
+  char v3;
+  char v4;
+  u16 s;
+  u16 ta;
 
   v3 = t[2];
   v4 = t[1];
@@ -868,12 +868,12 @@ _BYTE *__cdecl GXClass::GXTexCoord2u16(_BYTE *t, _DWORD *a2)
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-_BYTE *__cdecl call_GXTexCoord2s16_52B550(_BYTE *t, _DWORD *a2)
+uint8_t *call_GXTexCoord2s16_52B550(uint8_t *t, uint32_t *a2)
 {
-  char v3; // dl
-  char v4; // cl
-  s16 s; // [esp+4h] [ebp-4h]
-  s16 ta; // [esp+10h] [ebp+8h]
+  char v3;
+  char v4;
+  s16 s;
+  s16 ta;
 
   v3 = t[2];
   v4 = t[1];
@@ -893,22 +893,22 @@ _BYTE *__cdecl call_GXTexCoord2s16_52B550(_BYTE *t, _DWORD *a2)
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl call_GXTexCoord2f32_52B5B0(int a1, _DWORD *a2)
+int call_GXTexCoord2f32_52B5B0(int a1, uint32_t *a2)
 {
-  char v3; // dl
-  char v4; // al
-  f32 s; // [esp+Ch] [ebp-4h]
-  f32 t; // [esp+18h] [ebp+8h]
+  char v3;
+  char v4;
+  f32 s;
+  f32 t;
 
-  LOWORD(s) = *(_WORD *)a1;
-  BYTE2(s) = *(_BYTE *)(a1 + 2);
-  v3 = *(_BYTE *)(a1 + 5);
-  HIBYTE(s) = *(_BYTE *)(a1 + 3);
-  v4 = *(_BYTE *)(a1 + 6);
-  LOBYTE(t) = *(_BYTE *)(a1 + 4);
+  LOWORD(s) = *(uint16_t *)a1;
+  BYTE2(s) = *(uint8_t *)(a1 + 2);
+  v3 = *(uint8_t *)(a1 + 5);
+  HIBYTE(s) = *(uint8_t *)(a1 + 3);
+  v4 = *(uint8_t *)(a1 + 6);
+  LOBYTE(t) = *(uint8_t *)(a1 + 4);
   BYTE1(t) = v3;
   BYTE2(t) = v4;
-  HIBYTE(t) = *(_BYTE *)(a1 + 7);
+  HIBYTE(t) = *(uint8_t *)(a1 + 7);
   *a2 = 8;
   GXTexCoord2f32(s, t);
   return a1 + 8;
@@ -920,9 +920,9 @@ int __cdecl call_GXTexCoord2f32_52B5B0(int a1, _DWORD *a2)
 // 1.1.0 FO: 0x0052BCB0 | RVA: 0x0052C8B0 | VA: 0x0092C8B0 | code: same
 // called by: nobody found
 //======================================================================
-u8 *__cdecl GXClass::GXTexCoord1u8(u8 *s, _DWORD *a2)
+u8 *GXClass::GXTexCoord1u8(u8 *s, uint32_t *a2)
 {
-  u8 sa; // [esp+Ch] [ebp+8h]
+  u8 sa;
 
   sa = *s;
   *a2 = 1;
@@ -936,9 +936,9 @@ u8 *__cdecl GXClass::GXTexCoord1u8(u8 *s, _DWORD *a2)
 // 1.1.0 FO: 0x0052BCE0 | RVA: 0x0052C8E0 | VA: 0x0092C8E0 | code: same
 // called by: nobody found
 //======================================================================
-char *__cdecl GXClass::GXTexCoord1s8(char *s, _DWORD *a2)
+char *GXClass::GXTexCoord1s8(char *s, uint32_t *a2)
 {
-  s8 sa; // [esp+Ch] [ebp+8h]
+  s8 sa;
 
   sa = *s;
   *a2 = 1;
@@ -952,10 +952,10 @@ char *__cdecl GXClass::GXTexCoord1s8(char *s, _DWORD *a2)
 // 1.1.0 FO: 0x0052BD10 | RVA: 0x0052C910 | VA: 0x0092C910 | code: same
 // called by: nobody found
 //======================================================================
-_BYTE *__cdecl GXClass::GXTexCoord1u16(_BYTE *a1, _DWORD *a2)
+uint8_t *GXClass::GXTexCoord1u16(uint8_t *a1, uint32_t *a2)
 {
-  char v3; // cl
-  u16 v5; // [esp+Ch] [ebp+8h]
+  char v3;
+  u16 v5;
 
   v3 = a1[1];
   LOBYTE(v5) = *a1;
@@ -971,10 +971,10 @@ _BYTE *__cdecl GXClass::GXTexCoord1u16(_BYTE *a1, _DWORD *a2)
 // 1.1.0 FO: 0x0052BD50 | RVA: 0x0052C950 | VA: 0x0092C950 | code: same
 // called by: nobody found
 //======================================================================
-_BYTE *__cdecl GXClass::GXTexCoord1s16(_BYTE *s, _DWORD *a2)
+uint8_t *GXClass::GXTexCoord1s16(uint8_t *s, uint32_t *a2)
 {
-  char v3; // cl
-  s16 sa; // [esp+Ch] [ebp+8h]
+  char v3;
+  s16 sa;
 
   v3 = s[1];
   LOBYTE(sa) = *s;
@@ -990,11 +990,11 @@ _BYTE *__cdecl GXClass::GXTexCoord1s16(_BYTE *s, _DWORD *a2)
 // 1.1.0 FO: 0x0052BD90 | RVA: 0x0052C990 | VA: 0x0092C990 | code: same
 // called by: nobody found
 //======================================================================
-_BYTE *__cdecl GXClass::GXTexCoord1f32(_BYTE *a1, _DWORD *a2)
+uint8_t *GXClass::GXTexCoord1f32(uint8_t *a1, uint32_t *a2)
 {
-  char v3; // cl
-  char v4; // dl
-  f32 s; // [esp+10h] [ebp+8h]
+  char v3;
+  char v4;
+  f32 s;
 
   v3 = a1[1];
   v4 = a1[2];
@@ -1013,32 +1013,33 @@ _BYTE *__cdecl GXClass::GXTexCoord1f32(_BYTE *a1, _DWORD *a2)
 // 1.1.0 FO: 0x0052BDE0 | RVA: 0x0052C9E0 | VA: 0x0092C9E0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: GXDumy_processDisplayList_52C680
+// call: char *__usercall uses_CopyMaterialData_GXBegin_52B770@<eax>(char *a1@<ecx>, uint32_t *a2@<esi>)
 //======================================================================
-char *__usercall uses_CopyMaterialData_GXBegin_52B770@<eax>(char *a1@<ecx>, _DWORD *a2@<esi>)
+char *uses_CopyMaterialData_GXBegin_52B770(char *a1, uint32_t *a2)
 {
-  unsigned __int8 v2; // al
-  char v3; // dl
-  int v4; // ebx
-  char *v5; // edi
-  int v6; // eax
-  int v7; // eax
-  int v8; // eax
-  int v9; // eax
-  int v10; // eax
-  int v11; // eax
-  int v12; // eax
-  int v13; // eax
-  int v14; // eax
-  int v15; // eax
-  int v16; // eax
-  int v17; // eax
-  int v18; // eax
-  int v19; // eax
-  int v20; // eax
-  int v21; // eax
-  int v22; // eax
-  int v23; // eax
-  int v24; // eax
+  uint8_t v2;
+  char v3;
+  int v4;
+  char *v5;
+  int v38Ret;
+  int v39Ret;
+  int v26Ret;
+  int v36Ret;
+  int v35Ret;
+  int v37Ret;
+  int v29Ret;
+  int v31Ret;
+  int v27Ret;
+  int v34Ret;
+  int v32Ret;
+  int v30Ret;
+  int v38Ret2;
+  int v39Ret2;
+  int v36Ret2;
+  int v37Ret2;
+  int v38Ret3;
+  int v39Ret3;
+  int v37Ret3;
   int (__cdecl *v26)(int, GXVtxFmt *); // [esp+8h] [ebp-9Ch]
   int (__cdecl *v27)(int, GXVtxFmt *); // [esp+Ch] [ebp-98h]
   int (__cdecl *v28)(int, GXVtxFmt *); // [esp+10h] [ebp-94h]
@@ -1056,47 +1057,47 @@ char *__usercall uses_CopyMaterialData_GXBegin_52B770@<eax>(char *a1@<ecx>, _DWO
   u16 nverts[2]; // [esp+40h] [ebp-64h]
   GXVtxFmt vtxfmt; // [esp+44h] [ebp-60h] BYREF
   int v42[9]; // [esp+48h] [ebp-5Ch] BYREF
-  unsigned __int8 v43; // [esp+6Ch] [ebp-38h]
-  unsigned __int8 v44; // [esp+6Dh] [ebp-37h]
-  unsigned __int8 v45; // [esp+6Fh] [ebp-35h]
-  unsigned __int8 v46; // [esp+70h] [ebp-34h]
-  unsigned __int8 v47; // [esp+71h] [ebp-33h]
-  unsigned __int8 v48; // [esp+73h] [ebp-31h]
-  unsigned __int8 v49; // [esp+75h] [ebp-2Fh]
-  unsigned __int8 v50; // [esp+77h] [ebp-2Dh]
-  unsigned __int8 v51; // [esp+79h] [ebp-2Bh]
-  unsigned __int8 v52; // [esp+7Bh] [ebp-29h]
-  unsigned __int8 v53; // [esp+7Ch] [ebp-28h]
-  unsigned __int8 v54; // [esp+7Dh] [ebp-27h]
-  unsigned __int8 v55; // [esp+7Fh] [ebp-25h]
-  unsigned __int8 v56; // [esp+80h] [ebp-24h]
-  unsigned __int8 v57; // [esp+81h] [ebp-23h]
-  unsigned __int8 v58; // [esp+83h] [ebp-21h]
-  unsigned __int8 v59; // [esp+84h] [ebp-20h]
-  unsigned __int8 v60; // [esp+85h] [ebp-1Fh]
-  unsigned __int8 v61; // [esp+87h] [ebp-1Dh]
-  unsigned __int8 v62; // [esp+88h] [ebp-1Ch]
-  unsigned __int8 v63; // [esp+89h] [ebp-1Bh]
-  unsigned __int8 v64; // [esp+8Bh] [ebp-19h]
-  unsigned __int8 v65; // [esp+8Ch] [ebp-18h]
-  unsigned __int8 v66; // [esp+8Dh] [ebp-17h]
-  unsigned __int8 v67; // [esp+8Fh] [ebp-15h]
-  unsigned __int8 v68; // [esp+90h] [ebp-14h]
-  unsigned __int8 v69; // [esp+91h] [ebp-13h]
-  unsigned __int8 v70; // [esp+93h] [ebp-11h]
-  unsigned __int8 v71; // [esp+94h] [ebp-10h]
-  unsigned __int8 v72; // [esp+95h] [ebp-Fh]
-  unsigned __int8 v73; // [esp+97h] [ebp-Dh]
-  unsigned __int8 v74; // [esp+98h] [ebp-Ch]
-  unsigned __int8 v75; // [esp+99h] [ebp-Bh]
-  unsigned __int8 v76; // [esp+9Bh] [ebp-9h]
-  unsigned __int8 v77; // [esp+9Ch] [ebp-8h]
-  unsigned __int8 v78; // [esp+9Dh] [ebp-7h]
-  unsigned __int8 v79; // [esp+9Fh] [ebp-5h]
+  uint8_t v43; // [esp+6Ch] [ebp-38h]
+  uint8_t v44; // [esp+6Dh] [ebp-37h]
+  uint8_t v45; // [esp+6Fh] [ebp-35h]
+  uint8_t v46; // [esp+70h] [ebp-34h]
+  uint8_t v47; // [esp+71h] [ebp-33h]
+  uint8_t v48; // [esp+73h] [ebp-31h]
+  uint8_t v49; // [esp+75h] [ebp-2Fh]
+  uint8_t v50; // [esp+77h] [ebp-2Dh]
+  uint8_t v51; // [esp+79h] [ebp-2Bh]
+  uint8_t v52; // [esp+7Bh] [ebp-29h]
+  uint8_t v53; // [esp+7Ch] [ebp-28h]
+  uint8_t v54; // [esp+7Dh] [ebp-27h]
+  uint8_t v55; // [esp+7Fh] [ebp-25h]
+  uint8_t v56; // [esp+80h] [ebp-24h]
+  uint8_t v57; // [esp+81h] [ebp-23h]
+  uint8_t v58; // [esp+83h] [ebp-21h]
+  uint8_t v59; // [esp+84h] [ebp-20h]
+  uint8_t v60; // [esp+85h] [ebp-1Fh]
+  uint8_t v61; // [esp+87h] [ebp-1Dh]
+  uint8_t v62; // [esp+88h] [ebp-1Ch]
+  uint8_t v63; // [esp+89h] [ebp-1Bh]
+  uint8_t v64; // [esp+8Bh] [ebp-19h]
+  uint8_t v65; // [esp+8Ch] [ebp-18h]
+  uint8_t v66; // [esp+8Dh] [ebp-17h]
+  uint8_t v67; // [esp+8Fh] [ebp-15h]
+  uint8_t v68; // [esp+90h] [ebp-14h]
+  uint8_t v69; // [esp+91h] [ebp-13h]
+  uint8_t v70; // [esp+93h] [ebp-11h]
+  uint8_t v71; // [esp+94h] [ebp-10h]
+  uint8_t v72; // [esp+95h] [ebp-Fh]
+  uint8_t v73; // [esp+97h] [ebp-Dh]
+  uint8_t v74; // [esp+98h] [ebp-Ch]
+  uint8_t v75; // [esp+99h] [ebp-Bh]
+  uint8_t v76; // [esp+9Bh] [ebp-9h]
+  uint8_t v77; // [esp+9Ch] [ebp-8h]
+  uint8_t v78; // [esp+9Dh] [ebp-7h]
+  uint8_t v79; // [esp+9Fh] [ebp-5h]
 
   v2 = *a1;
   v3 = a1[2];
-  v4 = (unsigned __int8)*a1;
+  v4 = (uint8_t)*a1;
   LOBYTE(nverts[0]) = a1[1];
   HIBYTE(nverts[0]) = v3;
   v5 = a1 + 3;
@@ -1121,13 +1122,13 @@ char *__usercall uses_CopyMaterialData_GXBegin_52B770@<eax>(char *a1@<ecx>, _DWO
   {
     do
     {
-      v22 = v38(v5, &vtxfmt);
+      v38Ret3 = v38(v5, &vtxfmt);
       *a2 += vtxfmt;
-      v23 = v39(v22, &vtxfmt);
+      v39Ret3 = v39(v38Ret3, &vtxfmt);
       *a2 += vtxfmt;
-      v24 = v37(v23, &vtxfmt);
-      *(_DWORD *)nverts += 0xFFFF;
-      v5 = (char *)v24;
+      v37Ret3 = v37(v39Ret3, &vtxfmt);
+      *(uint32_t *)nverts += 0xFFFF;
+      v5 = (char *)v37Ret3;
       *a2 += vtxfmt;
     }
     while ( nverts[0] );
@@ -1136,16 +1137,16 @@ char *__usercall uses_CopyMaterialData_GXBegin_52B770@<eax>(char *a1@<ecx>, _DWO
   {
     do
     {
-      v18 = v38(v5, &vtxfmt);
+      v38Ret2 = v38(v5, &vtxfmt);
       *a2 += vtxfmt;
-      v19 = v39(v18, &vtxfmt);
+      v39Ret2 = v39(v38Ret2, &vtxfmt);
       *a2 += vtxfmt;
-      v20 = v36(v19, &vtxfmt);
+      v36Ret2 = v36(v39Ret2, &vtxfmt);
       *a2 += vtxfmt;
-      v21 = v37(v20, &vtxfmt);
-      *(_DWORD *)nverts += 0xFFFF;
+      v37Ret2 = v37(v36Ret2, &vtxfmt);
+      *(uint32_t *)nverts += 0xFFFF;
       *a2 += vtxfmt;
-      v5 = (char *)v21;
+      v5 = (char *)v37Ret2;
     }
     while ( nverts[0] );
   }
@@ -1153,57 +1154,53 @@ char *__usercall uses_CopyMaterialData_GXBegin_52B770@<eax>(char *a1@<ecx>, _DWO
   {
     do
     {
-      v6 = v38(v5, &vtxfmt);
+      v38Ret = v38(v5, &vtxfmt);
       *a2 += vtxfmt;
-      v7 = v39(v6, &vtxfmt);
+      v39Ret = v39(v38Ret, &vtxfmt);
       *a2 += vtxfmt;
-      v8 = v26(v7, &vtxfmt);
+      v26Ret = v26(v39Ret, &vtxfmt);
       *a2 += vtxfmt;
-      v9 = v36(v8, &vtxfmt);
+      v36Ret = v36(v26Ret, &vtxfmt);
       *a2 += vtxfmt;
-      v10 = v35(v9, &vtxfmt);
+      v35Ret = v35(v36Ret, &vtxfmt);
       *a2 += vtxfmt;
-      v11 = v37(v10, &vtxfmt);
+      v37Ret = v37(v35Ret, &vtxfmt);
       *a2 += vtxfmt;
-      v12 = v29(v11, &vtxfmt);
+      v29Ret = v29(v37Ret, &vtxfmt);
       *a2 += vtxfmt;
-      v13 = v31(v12, &vtxfmt);
+      v31Ret = v31(v29Ret, &vtxfmt);
       *a2 += vtxfmt;
-      v14 = v27(v13, &vtxfmt);
+      v27Ret = v27(v31Ret, &vtxfmt);
       *a2 += vtxfmt;
-      v15 = v34(v14, &vtxfmt);
+      v34Ret = v34(v27Ret, &vtxfmt);
       *a2 += vtxfmt;
-      v16 = v32(v15, &vtxfmt);
+      v32Ret = v32(v34Ret, &vtxfmt);
       *a2 += vtxfmt;
-      v17 = v30(v16, &vtxfmt);
+      v30Ret = v30(v32Ret, &vtxfmt);
       *a2 += vtxfmt;
-      v5 = (char *)v28(v17, &vtxfmt);
+      v5 = (char *)v28(v30Ret, &vtxfmt);
       *a2 += vtxfmt;
-      *(_DWORD *)nverts += 0xFFFF;
+      *(uint32_t *)nverts += 0xFFFF;
     }
     while ( nverts[0] );
   }
   GXEnd(0);
   return v5;
 }
-// 733230: using guessed type int (__cdecl *off_733230[5])(int, int);
-// 7332D0: using guessed type int dword_7332D0[];
-// 733370: using guessed type int (__cdecl *off_733370[20])(int, int);
-// 733460: using guessed type int (__cdecl *off_733460[6])(int, int);
-// 7334C0: using guessed type int (__cdecl *off_7334C0[5])(int, int);
 
 //======================================================================
 // noxref_52CE40
 // FO: 0x0052AFD0 | RVA: 0x0052BBD0 | VA: 0x0092BBD0 | address: VERIFIED
 // 1.1.0 FO: 0x0052C240 | RVA: 0x0052CE40 | VA: 0x0092CE40 | code: same
 // called by: nobody found
+// call: int __usercall noxref_52CE40@<eax>(int result@<eax>, int a2)
 //======================================================================
-int __usercall noxref_52CE40@<eax>(int result@<eax>, int a2)
+int noxref_52CE40(int result, int a2)
 {
   int (__cdecl **v2)(int, int); // ecx
 
   v2 = (int (__cdecl **)(int, int))&unk_82AC78;
-  while ( *v2 != (int (__cdecl *)(int, int))*(unsigned __int8 *)(result + 1) )
+  while ( *v2 != (int (__cdecl *)(int, int))*(uint8_t *)(result + 1) )
   {
     v2 += 2;
     if ( v2 == (int (__cdecl **)(int, int))&unk_82B090 )
@@ -1217,13 +1214,14 @@ int __usercall noxref_52CE40@<eax>(int result@<eax>, int a2)
 // FO: 0x0052B010 | RVA: 0x0052BC10 | VA: 0x0092BC10 | address: VERIFIED
 // 1.1.0 FO: 0x0052C280 | RVA: 0x0052CE80 | VA: 0x0092CE80 | code: same
 // called by: nobody found
+// call: int __usercall noxref_52CE80@<eax>(int result@<eax>, int a2)
 //======================================================================
-int __usercall noxref_52CE80@<eax>(int result@<eax>, int a2)
+int noxref_52CE80(int result, int a2)
 {
   int (__cdecl **v2)(int, int); // ecx
 
   v2 = (int (__cdecl **)(int, int))&unk_82B0E0;
-  while ( *v2 != (int (__cdecl *)(int, int))*(unsigned __int8 *)(result + 1) )
+  while ( *v2 != (int (__cdecl *)(int, int))*(uint8_t *)(result + 1) )
   {
     v2 += 2;
     if ( v2 == (int (__cdecl **)(int, int))&unk_82B1B0 )
@@ -1238,13 +1236,14 @@ int __usercall noxref_52CE80@<eax>(int result@<eax>, int a2)
 // 1.1.0 FO: 0x0052C2C0 | RVA: 0x0052CEC0 | VA: 0x0092CEC0 | code: same
 // name: UNKNOWN
 // called by: GXDumy_processDisplayList_52C680
+// call: int __usercall sub_52BC50@<eax>(int result@<eax>, int a2)
 //======================================================================
-int __usercall sub_52BC50@<eax>(int result@<eax>, int a2)
+int sub_52BC50(int result, int a2)
 {
   int (__cdecl **v2)(int, int); // ecx
 
   v2 = (int (__cdecl **)(int, int))&unk_82B1B0;
-  while ( *v2 != (int (__cdecl *)(int, int))*(unsigned __int16 *)(result + 3) )
+  while ( *v2 != (int (__cdecl *)(int, int))*(uint16_t *)(result + 3) )
   {
     v2 += 2;
     if ( v2 == (int (__cdecl **)(int, int))&unk_82B5B0 )
@@ -1263,7 +1262,6 @@ int noxref_52CF20()
 {
   return dword_87D5C0;
 }
-// 87D5C0: using guessed type int dword_87D5C0;
 
 //======================================================================
 // sizeOut_0x15_52BCC0
@@ -1272,7 +1270,7 @@ int noxref_52CF20()
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl sizeOut_0x15_52BCC0(int a1, _DWORD *a2)
+int sizeOut_0x15_52BCC0(int a1, uint32_t *a2)
 {
   *a2 = 0x15;
   return a1 + 0x15;
@@ -1285,7 +1283,7 @@ int __cdecl sizeOut_0x15_52BCC0(int a1, _DWORD *a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl sizeOut_0x12_52BCE0(int a1, _DWORD *a2)
+int sizeOut_0x12_52BCE0(int a1, uint32_t *a2)
 {
   *a2 = 0x12;
   return a1 + 0x12;
@@ -1298,7 +1296,7 @@ int __cdecl sizeOut_0x12_52BCE0(int a1, _DWORD *a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl sizeOut_0xC_52BD00(int a1, _DWORD *a2)
+int sizeOut_0xC_52BD00(int a1, uint32_t *a2)
 {
   *a2 = 0xC;
   return a1 + 0xC;
@@ -1311,7 +1309,7 @@ int __cdecl sizeOut_0xC_52BD00(int a1, _DWORD *a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl sizeOut_0x12_52BD20(int a1, _DWORD *a2)
+int sizeOut_0x12_52BD20(int a1, uint32_t *a2)
 {
   *a2 = 0x12;
   return a1 + 0x12;
@@ -1324,7 +1322,7 @@ int __cdecl sizeOut_0x12_52BD20(int a1, _DWORD *a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl sizeOut_0xA_52BD40(int a1, _DWORD *a2)
+int sizeOut_0xA_52BD40(int a1, uint32_t *a2)
 {
   *a2 = 0xA;
   return a1 + 0xA;
@@ -1337,7 +1335,7 @@ int __cdecl sizeOut_0xA_52BD40(int a1, _DWORD *a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl sizeOut_0x1C_52BD60(int a1, _DWORD *a2)
+int sizeOut_0x1C_52BD60(int a1, uint32_t *a2)
 {
   *a2 = 0x1C;
   return a1 + 0x1C;
@@ -1350,7 +1348,7 @@ int __cdecl sizeOut_0x1C_52BD60(int a1, _DWORD *a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl sizeOut_0x1C_52BD80(int a1, _DWORD *a2)
+int sizeOut_0x1C_52BD80(int a1, uint32_t *a2)
 {
   *a2 = 0x1C;
   return a1 + 0x1C;
@@ -1363,7 +1361,7 @@ int __cdecl sizeOut_0x1C_52BD80(int a1, _DWORD *a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl sizeOut_5_52BDA0(int a1, _DWORD *a2)
+int sizeOut_5_52BDA0(int a1, uint32_t *a2)
 {
   *a2 = 5;
   return a1 + 5;
@@ -1376,7 +1374,7 @@ int __cdecl sizeOut_5_52BDA0(int a1, _DWORD *a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl sizeOut_0xA_52BDC0(int a1, _DWORD *a2)
+int sizeOut_0xA_52BDC0(int a1, uint32_t *a2)
 {
   *a2 = 0xA;
   return a1 + 0xA;
@@ -1389,7 +1387,7 @@ int __cdecl sizeOut_0xA_52BDC0(int a1, _DWORD *a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl sizeOut_5_52BDE0(int a1, _DWORD *a2)
+int sizeOut_5_52BDE0(int a1, uint32_t *a2)
 {
   *a2 = 5;
   return a1 + 5;
@@ -1402,7 +1400,7 @@ int __cdecl sizeOut_5_52BDE0(int a1, _DWORD *a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl sizeOut_0xF_52BE00(int a1, _DWORD *a2)
+int sizeOut_0xF_52BE00(int a1, uint32_t *a2)
 {
   *a2 = 0xF;
   return a1 + 0xF;
@@ -1415,7 +1413,7 @@ int __cdecl sizeOut_0xF_52BE00(int a1, _DWORD *a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl sizeOut_5_52BE20(int a1, _DWORD *a2)
+int sizeOut_5_52BE20(int a1, uint32_t *a2)
 {
   *a2 = 5;
   return a1 + 5;
@@ -1428,7 +1426,7 @@ int __cdecl sizeOut_5_52BE20(int a1, _DWORD *a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl sizeOut_5_52BE40(int a1, _DWORD *a2)
+int sizeOut_5_52BE40(int a1, uint32_t *a2)
 {
   *a2 = 5;
   return a1 + 5;
@@ -1441,13 +1439,13 @@ int __cdecl sizeOut_5_52BE40(int a1, _DWORD *a2)
 // name: UNKNOWN
 // called by: nobody found
 //======================================================================
-int __cdecl sub_52BE60(int a1, _DWORD *a2)
+int sub_52BE60(int a1, uint32_t *a2)
 {
-  char v3; // dl
-  __int16 v5; // [esp+8h] [ebp+8h]
+  char v3;
+  int16_t v5;
 
-  v3 = *(_BYTE *)(a1 + 2);
-  LOBYTE(v5) = *(_BYTE *)(a1 + 1);
+  v3 = *(uint8_t *)(a1 + 2);
+  LOBYTE(v5) = *(uint8_t *)(a1 + 1);
   HIBYTE(v5) = v3;
   if ( v5 == 6 )
   {
@@ -1468,7 +1466,7 @@ int __cdecl sub_52BE60(int a1, _DWORD *a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl sizeOut_0x11_52BEB0(int a1, _DWORD *a2)
+int sizeOut_0x11_52BEB0(int a1, uint32_t *a2)
 {
   *a2 = 0x11;
   return a1 + 0x11;
@@ -1481,7 +1479,7 @@ int __cdecl sizeOut_0x11_52BEB0(int a1, _DWORD *a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl sizeOut_9_52BED0(int a1, _DWORD *a2)
+int sizeOut_9_52BED0(int a1, uint32_t *a2)
 {
   *a2 = 9;
   return a1 + 9;
@@ -1494,13 +1492,13 @@ int __cdecl sizeOut_9_52BED0(int a1, _DWORD *a2)
 // name: UNKNOWN
 // called by: nobody found
 //======================================================================
-int __cdecl sub_52BEF0(int a1, _DWORD *a2)
+int sub_52BEF0(int a1, uint32_t *a2)
 {
-  char v3; // dl
-  __int16 v5; // [esp+8h] [ebp+8h]
+  char v3;
+  int16_t v5;
 
-  v3 = *(_BYTE *)(a1 + 2);
-  LOBYTE(v5) = *(_BYTE *)(a1 + 1);
+  v3 = *(uint8_t *)(a1 + 2);
+  LOBYTE(v5) = *(uint8_t *)(a1 + 1);
   HIBYTE(v5) = v3;
   if ( v5 == 6 )
   {
@@ -1521,7 +1519,7 @@ int __cdecl sub_52BEF0(int a1, _DWORD *a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl sizeOut_0x11_52BF40(int a1, _DWORD *a2)
+int sizeOut_0x11_52BF40(int a1, uint32_t *a2)
 {
   *a2 = 0x11;
   return a1 + 0x11;
@@ -1533,8 +1531,9 @@ int __cdecl sizeOut_0x11_52BF40(int a1, _DWORD *a2)
 // 1.1.0 FO: 0x0052C5D0 | RVA: 0x0052D1D0 | VA: 0x0092D1D0 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: int __usercall sub_52BF60@<eax>(uint32_t *a1@<eax>, int a2)
 //======================================================================
-int __usercall sub_52BF60@<eax>(_DWORD *a1@<eax>, int a2)
+int sub_52BF60(uint32_t *a1, int a2)
 {
   *a1 = 5;
   return a2 + 5;
@@ -1547,7 +1546,7 @@ int __usercall sub_52BF60@<eax>(_DWORD *a1@<eax>, int a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl sizeOut_9_52BF80(int a1, _DWORD *a2)
+int sizeOut_9_52BF80(int a1, uint32_t *a2)
 {
   *a2 = 9;
   return a1 + 9;
@@ -1560,7 +1559,7 @@ int __cdecl sizeOut_9_52BF80(int a1, _DWORD *a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl sizeOut_9_52BFA0(int a1, _DWORD *a2)
+int sizeOut_9_52BFA0(int a1, uint32_t *a2)
 {
   *a2 = 9;
   return a1 + 9;
@@ -1573,18 +1572,18 @@ int __cdecl sizeOut_9_52BFA0(int a1, _DWORD *a2)
 // name: UNKNOWN
 // called by: nobody found
 //======================================================================
-_BYTE *__cdecl sub_52BFC0(int a1, _DWORD *a2)
+uint8_t *sub_52BFC0(int a1, uint32_t *a2)
 {
-  _BYTE *result; // eax
-  __int16 v3; // [esp+6h] [ebp-6h]
+  uint8_t *result;
+  int16_t v3;
 
-  result = (_BYTE *)(a1 + 9);
-  if ( (unsigned int)dword_87D5C0 >= 0x12
-    && (v3 = *(_WORD *)(a1 + 0xC), *result == 0x10)
+  result = (uint8_t *)(a1 + 9);
+  if ( (uint32_t)dword_87D5C0 >= 0x12
+    && (v3 = *(uint16_t *)(a1 + 0xC), *result == 0x10)
     && (v3 == 0x1010 || v3 == 0x1011) )
   {
     *a2 = 0x12;
-    return (_BYTE *)(a1 + 0x12);
+    return (uint8_t *)(a1 + 0x12);
   }
   else
   {
@@ -1592,7 +1591,6 @@ _BYTE *__cdecl sub_52BFC0(int a1, _DWORD *a2)
   }
   return result;
 }
-// 87D5C0: using guessed type int dword_87D5C0;
 
 //======================================================================
 // sizeOut_0x19_52C040
@@ -1601,7 +1599,7 @@ _BYTE *__cdecl sub_52BFC0(int a1, _DWORD *a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl sizeOut_0x19_52C040(int a1, _DWORD *a2)
+int sizeOut_0x19_52C040(int a1, uint32_t *a2)
 {
   *a2 = 0x19;
   return a1 + 0x19;
@@ -1614,7 +1612,7 @@ int __cdecl sizeOut_0x19_52C040(int a1, _DWORD *a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl sizeOut_0xA_52C060(int a1, _DWORD *a2)
+int sizeOut_0xA_52C060(int a1, uint32_t *a2)
 {
   *a2 = 0xA;
   return a1 + 0xA;
@@ -1627,7 +1625,7 @@ int __cdecl sizeOut_0xA_52C060(int a1, _DWORD *a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl sizeOut_5_52C080(int a1, _DWORD *a2)
+int sizeOut_5_52C080(int a1, uint32_t *a2)
 {
   *a2 = 5;
   return a1 + 5;
@@ -1640,7 +1638,7 @@ int __cdecl sizeOut_5_52C080(int a1, _DWORD *a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl sizeOut_5_52C0A0(int a1, _DWORD *a2)
+int sizeOut_5_52C0A0(int a1, uint32_t *a2)
 {
   *a2 = 5;
   return a1 + 5;
@@ -1653,7 +1651,7 @@ int __cdecl sizeOut_5_52C0A0(int a1, _DWORD *a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl sizeOut_5_52C0C0(int a1, _DWORD *a2)
+int sizeOut_5_52C0C0(int a1, uint32_t *a2)
 {
   *a2 = 5;
   return a1 + 5;
@@ -1666,7 +1664,7 @@ int __cdecl sizeOut_5_52C0C0(int a1, _DWORD *a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl sizeOut_0xA_52C0E0(int a1, _DWORD *a2)
+int sizeOut_0xA_52C0E0(int a1, uint32_t *a2)
 {
   *a2 = 0xA;
   return a1 + 0xA;
@@ -1679,7 +1677,7 @@ int __cdecl sizeOut_0xA_52C0E0(int a1, _DWORD *a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl sizeOut_5_52C100(int a1, _DWORD *a2)
+int sizeOut_5_52C100(int a1, uint32_t *a2)
 {
   *a2 = 5;
   return a1 + 5;
@@ -1692,7 +1690,7 @@ int __cdecl sizeOut_5_52C100(int a1, _DWORD *a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl sizeOut_5_52C120(int a1, _DWORD *a2)
+int sizeOut_5_52C120(int a1, uint32_t *a2)
 {
   *a2 = 5;
   return a1 + 5;
@@ -1705,13 +1703,13 @@ int __cdecl sizeOut_5_52C120(int a1, _DWORD *a2)
 // name: UNKNOWN
 // called by: nobody found
 //======================================================================
-_BYTE *__cdecl sub_52C140(_BYTE *a1, _DWORD *a2)
+uint8_t *sub_52C140(uint8_t *a1, uint32_t *a2)
 {
-  char v3; // dl
-  char v4; // cl
-  char v5; // dl
-  _BYTE *result; // eax
-  int v7; // [esp+Ch] [ebp+8h]
+  char v3;
+  char v4;
+  char v5;
+  uint8_t *result;
+  int v7;
 
   v3 = a1[7];
   LOBYTE(v7) = a1[6];
@@ -1721,7 +1719,7 @@ _BYTE *__cdecl sub_52C140(_BYTE *a1, _DWORD *a2)
   result = a1 + 0xA;
   BYTE2(v7) = v4;
   HIBYTE(v7) = v5;
-  if ( (unsigned int)dword_87D5C0 >= 0x1B && *result == 0x61 && v7 == *(_DWORD *)(result + 1) )
+  if ( (uint32_t)dword_87D5C0 >= 0x1B && *result == 0x61 && v7 == *(uint32_t *)(result + 1) )
   {
     *a2 = 0x14;
     result += 0xA;
@@ -1732,7 +1730,6 @@ _BYTE *__cdecl sub_52C140(_BYTE *a1, _DWORD *a2)
   }
   return result;
 }
-// 87D5C0: using guessed type int dword_87D5C0;
 
 //======================================================================
 // sizeOut_0xA_52C1E0
@@ -1741,7 +1738,7 @@ _BYTE *__cdecl sub_52C140(_BYTE *a1, _DWORD *a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl sizeOut_0xA_52C1E0(int a1, _DWORD *a2)
+int sizeOut_0xA_52C1E0(int a1, uint32_t *a2)
 {
   *a2 = 0xA;
   return a1 + 0xA;
@@ -1754,7 +1751,7 @@ int __cdecl sizeOut_0xA_52C1E0(int a1, _DWORD *a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl sizeOut_0x14_52C200(int a1, _DWORD *a2)
+int sizeOut_0x14_52C200(int a1, uint32_t *a2)
 {
   *a2 = 0x14;
   return a1 + 0x14;
@@ -1767,7 +1764,7 @@ int __cdecl sizeOut_0x14_52C200(int a1, _DWORD *a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl sizeOut_5_52C220(int a1, _DWORD *a2)
+int sizeOut_5_52C220(int a1, uint32_t *a2)
 {
   *a2 = 5;
   return a1 + 5;
@@ -1780,7 +1777,7 @@ int __cdecl sizeOut_5_52C220(int a1, _DWORD *a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl sizeOut_0xA_52C240(int a1, _DWORD *a2)
+int sizeOut_0xA_52C240(int a1, uint32_t *a2)
 {
   *a2 = 0xA;
   return a1 + 0xA;
@@ -1793,7 +1790,7 @@ int __cdecl sizeOut_0xA_52C240(int a1, _DWORD *a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl sizeOut_5_52C260(int a1, _DWORD *a2)
+int sizeOut_5_52C260(int a1, uint32_t *a2)
 {
   *a2 = 5;
   return a1 + 5;
@@ -1806,7 +1803,7 @@ int __cdecl sizeOut_5_52C260(int a1, _DWORD *a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl sizeOut_0xA_52C280(int a1, _DWORD *a2)
+int sizeOut_0xA_52C280(int a1, uint32_t *a2)
 {
   *a2 = 0xA;
   return a1 + 0xA;
@@ -1819,7 +1816,7 @@ int __cdecl sizeOut_0xA_52C280(int a1, _DWORD *a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl sizeOut_5_52C2A0(int a1, _DWORD *a2)
+int sizeOut_5_52C2A0(int a1, uint32_t *a2)
 {
   *a2 = 5;
   return a1 + 5;
@@ -1832,7 +1829,7 @@ int __cdecl sizeOut_5_52C2A0(int a1, _DWORD *a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl sizeOut_5_52C2C0(int a1, _DWORD *a2)
+int sizeOut_5_52C2C0(int a1, uint32_t *a2)
 {
   *a2 = 5;
   return a1 + 5;
@@ -1845,34 +1842,34 @@ int __cdecl sizeOut_5_52C2C0(int a1, _DWORD *a2)
 // name: UNKNOWN
 // called by: nobody found
 //======================================================================
-int __cdecl sub_52C2E0(int a1, _DWORD *a2)
+int sub_52C2E0(int a1, uint32_t *a2)
 {
-  int result; // eax
-  char v3; // dl
-  unsigned int v4; // [esp+8h] [ebp+8h]
+  int result;
+  char v3;
+  uint32_t v4;
 
   result = a1 + 5;
-  if ( (unsigned int)dword_87D5C0 < 0xA )
+  if ( (uint32_t)dword_87D5C0 < 0xA )
   {
 LABEL_4:
     *a2 = 0xA;
   }
   else
   {
-    v3 = *(_BYTE *)(a1 + 7);
-    LOBYTE(v4) = *(_BYTE *)(a1 + 6);
+    v3 = *(uint8_t *)(a1 + 7);
+    LOBYTE(v4) = *(uint8_t *)(a1 + 6);
     BYTE1(v4) = v3;
-    HIWORD(v4) = *(_WORD *)(result + 3);
+    HIWORD(v4) = *(uint16_t *)(result + 3);
     switch ( HIBYTE(v4) )
     {
-      case 0x90u:
-      case 0x91u:
-      case 0x92u:
-      case 0x93u:
-      case 0xB0u:
-      case 0xB1u:
-      case 0xB2u:
-      case 0xB3u:
+      case 0x90:
+      case 0x91:
+      case 0x92:
+      case 0x93:
+      case 0xB0:
+      case 0xB1:
+      case 0xB2:
+      case 0xB3:
         *a2 = 5;
         result += 5;
         break;
@@ -1882,7 +1879,6 @@ LABEL_4:
   }
   return result;
 }
-// 87D5C0: using guessed type int dword_87D5C0;
 
 //======================================================================
 // sizeOut_5_52C3A0
@@ -1891,7 +1887,7 @@ LABEL_4:
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl sizeOut_5_52C3A0(int a1, _DWORD *a2)
+int sizeOut_5_52C3A0(int a1, uint32_t *a2)
 {
   *a2 = 5;
   return a1 + 5;
@@ -1904,7 +1900,7 @@ int __cdecl sizeOut_5_52C3A0(int a1, _DWORD *a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl sizeOut_0x14_52C3C0(int a1, _DWORD *a2)
+int sizeOut_0x14_52C3C0(int a1, uint32_t *a2)
 {
   *a2 = 0x14;
   return a1 + 0x14;
@@ -1917,7 +1913,7 @@ int __cdecl sizeOut_0x14_52C3C0(int a1, _DWORD *a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl sizeOut_0xF_52C3E0(int a1, _DWORD *a2)
+int sizeOut_0xF_52C3E0(int a1, uint32_t *a2)
 {
   *a2 = 0xF;
   return a1 + 0xF;
@@ -1930,7 +1926,7 @@ int __cdecl sizeOut_0xF_52C3E0(int a1, _DWORD *a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl sizeOut_0xA_52C400(int a1, _DWORD *a2)
+int sizeOut_0xA_52C400(int a1, uint32_t *a2)
 {
   *a2 = 0xA;
   return a1 + 0xA;
@@ -1943,7 +1939,7 @@ int __cdecl sizeOut_0xA_52C400(int a1, _DWORD *a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl sizeOut_0x1E_52C420(int a1, _DWORD *a2)
+int sizeOut_0x1E_52C420(int a1, uint32_t *a2)
 {
   *a2 = 0x1E;
   return a1 + 0x1E;
@@ -1956,7 +1952,7 @@ int __cdecl sizeOut_0x1E_52C420(int a1, _DWORD *a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl sizeOut_0x35_52C440(int a1, _DWORD *a2)
+int sizeOut_0x35_52C440(int a1, uint32_t *a2)
 {
   *a2 = 0x35;
   return a1 + 0x35;
@@ -1967,8 +1963,9 @@ int __cdecl sizeOut_0x35_52C440(int a1, _DWORD *a2)
 // FO: 0x0052B860 | RVA: 0x0052C460 | VA: 0x0092C460 | address: VERIFIED
 // 1.1.0 FO: 0x0052CAD0 | RVA: 0x0052D6D0 | VA: 0x0092D6D0 | code: same
 // called by: nobody found
+// call: int __usercall noxref_52D6D0@<eax>(uint32_t *a1@<eax>, int a2)
 //======================================================================
-int __usercall noxref_52D6D0@<eax>(_DWORD *a1@<eax>, int a2)
+int noxref_52D6D0(uint32_t *a1, int a2)
 {
   *a1 = 5;
   return a2 + 5;
@@ -1981,7 +1978,7 @@ int __usercall noxref_52D6D0@<eax>(_DWORD *a1@<eax>, int a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl sizeOut_0x29_52C480(int a1, _DWORD *a2)
+int sizeOut_0x29_52C480(int a1, uint32_t *a2)
 {
   *a2 = 0x29;
   return a1 + 0x29;
@@ -1992,8 +1989,9 @@ int __cdecl sizeOut_0x29_52C480(int a1, _DWORD *a2)
 // FO: 0x0052B8A0 | RVA: 0x0052C4A0 | VA: 0x0092C4A0 | address: VERIFIED
 // 1.1.0 FO: 0x0052CB10 | RVA: 0x0052D710 | VA: 0x0092D710 | code: same
 // called by: nobody found
+// call: int __usercall noxref_52D710@<eax>(uint32_t *a1@<eax>, int a2)
 //======================================================================
-int __usercall noxref_52D710@<eax>(_DWORD *a1@<eax>, int a2)
+int noxref_52D710(uint32_t *a1, int a2)
 {
   *a1 = 5;
   return a2 + 5;
@@ -2006,13 +2004,13 @@ int __usercall noxref_52D710@<eax>(_DWORD *a1@<eax>, int a2)
 // name: UNKNOWN
 // called by: nobody found
 //======================================================================
-int __cdecl sub_52C4C0(int a1, _DWORD *a2)
+int sub_52C4C0(int a1, uint32_t *a2)
 {
-  char v3; // dl
-  __int16 v5; // [esp+8h] [ebp+8h]
+  char v3;
+  int16_t v5;
 
-  v3 = *(_BYTE *)(a1 + 2);
-  LOBYTE(v5) = *(_BYTE *)(a1 + 1);
+  v3 = *(uint8_t *)(a1 + 2);
+  LOBYTE(v5) = *(uint8_t *)(a1 + 1);
   HIBYTE(v5) = v3;
   if ( v5 == 0xB )
   {
@@ -2031,8 +2029,9 @@ int __cdecl sub_52C4C0(int a1, _DWORD *a2)
 // FO: 0x0052B910 | RVA: 0x0052C510 | VA: 0x0092C510 | address: VERIFIED
 // 1.1.0 FO: 0x0052CB80 | RVA: 0x0052D780 | VA: 0x0092D780 | code: same
 // called by: nobody found
+// call: int __usercall noxref_52D780@<eax>(uint32_t *a1@<eax>, int a2)
 //======================================================================
-int __usercall noxref_52D780@<eax>(_DWORD *a1@<eax>, int a2)
+int noxref_52D780(uint32_t *a1, int a2)
 {
   *a1 = 5;
   return a2 + 5;
@@ -2045,7 +2044,7 @@ int __usercall noxref_52D780@<eax>(_DWORD *a1@<eax>, int a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl sizeOut_0x1D_52C530(int a1, _DWORD *a2)
+int sizeOut_0x1D_52C530(int a1, uint32_t *a2)
 {
   *a2 = 0x1D;
   return a1 + 0x11;
@@ -2058,16 +2057,16 @@ int __cdecl sizeOut_0x1D_52C530(int a1, _DWORD *a2)
 // name: UNKNOWN
 // called by: nobody found
 //======================================================================
-int __cdecl sub_52C550(int a1, _DWORD *a2)
+int sub_52C550(int a1, uint32_t *a2)
 {
-  double v2; // st7
-  int v3; // ecx
-  float v5; // [esp+4h] [ebp-4Ch]
-  float v6[13]; // [esp+18h] [ebp-38h]
+  double v2;
+  int v3;
+  float v5;
+  float v6[13];
 
   v2 = *(float *)(a1 + 9);
   v5 = *(float *)(a1 + 0x11);
-  v3 = -(*(_DWORD *)(a1 + 0x1D) != 1);
+  v3 = -(*(uint32_t *)(a1 + 0x1D) != 1);
   *a2 = 0x21;
   v6[v3] = v2;
   v6[v3 + 4] = v5;
@@ -2079,18 +2078,19 @@ int __cdecl sub_52C550(int a1, _DWORD *a2)
 // FO: 0x0052BA10 | RVA: 0x0052C610 | VA: 0x0092C610 | address: VERIFIED
 // 1.1.0 FO: 0x0052CC80 | RVA: 0x0052D880 | VA: 0x0092D880 | code: same
 // called by: nobody found
+// call: uint32_t __usercall noxref_52D880@<eax>(int a1@<eax>)
 //======================================================================
-unsigned int __usercall noxref_52D880@<eax>(int a1@<eax>)
+uint32_t noxref_52D880(int a1)
 {
-  int i; // ecx
-  unsigned int result; // eax
+  int i;
+  uint32_t result;
 
   for ( i = 0; i < 0x20; ++i )
   {
     if ( ((0x80000000 >> i) & a1) != 0 )
       break;
   }
-  result = (unsigned __int16)(0x1F - i);
+  result = (uint16_t)(0x1F - i);
   if ( result > 7 )
     return 0;
   return result;
@@ -2102,18 +2102,19 @@ unsigned int __usercall noxref_52D880@<eax>(int a1@<eax>)
 // 1.1.0 FO: 0x0052CCB0 | RVA: 0x0052D8B0 | VA: 0x0092D8B0 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: int __usercall sub_52C640@<eax>(int a1@<eax>)
 //======================================================================
-int __usercall sub_52C640@<eax>(int a1@<eax>)
+int sub_52C640(int a1)
 {
-  int i; // ecx
-  unsigned int v2; // eax
+  int i;
+  uint32_t v2;
 
   for ( i = 0; i < 0x20; ++i )
   {
     if ( ((0x80000000 >> i) & a1) != 0 )
       break;
   }
-  v2 = (unsigned __int16)(0x1F - i);
+  v2 = (uint16_t)(0x1F - i);
   if ( v2 > 7 )
     v2 = 0;
   return 0x10 * v2;
@@ -2126,33 +2127,33 @@ int __usercall sub_52C640@<eax>(int a1@<eax>)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-char *__cdecl GXDumy_processDisplayList_52C680(int a1, int a2)
+char *GXDumy_processDisplayList_52C680(int a1, int a2)
 {
-  char *v2; // edi
-  int v3; // esi
-  char *result; // eax
+  char *result2;
+  int v3;
+  char *result;
   int (__cdecl **v5)(char *, int *); // ecx
 
-  v2 = (char *)a1;
+  result2 = (char *)a1;
   a1 = 0;
   dword_87D5C0 = a2;
   do
   {
-    v3 = (unsigned __int8)*v2;
-    result = (char *)(*v2 & 0xF8);
-    switch ( *v2 & 0xF8 )
+    v3 = (uint8_t)*result2;
+    result = (char *)(*result2 & 0xF8);
+    switch ( *result2 & 0xF8 )
     {
       case 0:
         a1 = 1;
-        ++v2;
+        ++result2;
         goto LABEL_24;
       case 8:
         OSReport(aCp);
-        result = v2;
+        result = result2;
         v5 = (int (__cdecl **)(char *, int *))&unk_82B0E0;
         do
         {
-          if ( *v5 == (int (__cdecl *)(char *, int *))(unsigned __int8)v2[1] )
+          if ( *v5 == (int (__cdecl *)(char *, int *))(uint8_t)result2[1] )
             goto LABEL_9;
           v5 += 2;
         }
@@ -2160,39 +2161,39 @@ char *__cdecl GXDumy_processDisplayList_52C680(int a1, int a2)
         goto LABEL_24;
       case 0x10:
         OSReport(aXf);
-        result = (char *)sub_52BC50((int)v2, (int)&a1);
-        v2 = result;
+        result = (char *)sub_52BC50((int)result2, (int)&a1);
+        result2 = result;
         goto LABEL_24;
       case 0x20:
         OSReport(aXfA);
         a1 = 5;
-        v2 += 5;
+        result2 += 5;
         goto LABEL_24;
       case 0x28:
         OSReport(aXfB);
         a1 = 5;
-        v2 += 5;
+        result2 += 5;
         goto LABEL_24;
       case 0x30:
         OSReport(aXfC);
         a1 = 5;
-        v2 += 5;
+        result2 += 5;
         goto LABEL_24;
       case 0x38:
         OSReport(aXfD);
         a1 = 5;
-        v2 += 5;
+        result2 += 5;
         goto LABEL_24;
       case 0x40:
       case 0x48:
-        if ( *v2 == 0x40 )
+        if ( *result2 == 0x40 )
           OSPanic_nullsub("src\\Hap\\XBOX360\\DumyGD.cpp", 0x48F, "GX_CMD_CALL_DL??\n");
         else
           OSPanic_nullsub("src\\Hap\\XBOX360\\DumyGD.cpp", 0x490, "GX_CMD_INVL_VC??\n");
         goto LABEL_23;
       case 0x61:
         OSReport(aBp);
-        result = v2;
+        result = result2;
         v5 = (int (__cdecl **)(char *, int *))&unk_82AC78;
         break;
       case 0x80:
@@ -2202,8 +2203,8 @@ char *__cdecl GXDumy_processDisplayList_52C680(int a1, int a2)
       case 0xA8:
       case 0xB0:
       case 0xB8:
-        result = uses_CopyMaterialData_GXBegin_52B770(v2, &a1);
-        v2 = result;
+        result = uses_CopyMaterialData_GXBegin_52B770(result2, &a1);
+        result2 = result;
         goto LABEL_24;
       default:
 LABEL_23:
@@ -2211,23 +2212,21 @@ LABEL_23:
         result = (char *)OSPanic_nullsub("src\\Hap\\XBOX360\\DumyGD.cpp", 0x499, byte_733604);
         goto LABEL_24;
     }
-    while ( *v5 != (int (__cdecl *)(char *, int *))(unsigned __int8)v2[1] )
+    while ( *v5 != (int (__cdecl *)(char *, int *))(uint8_t)result2[1] )
     {
       v5 += 2;
       if ( v5 == (int (__cdecl **)(char *, int *))&unk_82B090 )
         goto LABEL_24;
     }
 LABEL_9:
-    result = (char *)v5[1](v2, &a1);
-    v2 = result;
+    result = (char *)v5[1](result2, &a1);
+    result2 = result;
 LABEL_24:
     dword_87D5C0 -= a1;
   }
   while ( dword_87D5C0 );
   return result;
 }
-// C842: using guessed type int j_OSPanic_nullsub(_DWORD, _DWORD, const char *, ...);
-// 87D5C0: using guessed type int dword_87D5C0;
 
 //======================================================================
 // sub_52C9D0
@@ -2235,8 +2234,9 @@ LABEL_24:
 // 1.1.0 FO: 0x0052D040 | RVA: 0x0052DC40 | VA: 0x0092DC40 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-float *__thiscall sub_52C9D0(float *this, float a2, float a3, float a4, float a5)
+float *sub_52C9D0(float *this, float a2, float a3, float a4, float a5)
 {
   *this = a2;
   *(this + 1) = a3;
@@ -2251,8 +2251,9 @@ float *__thiscall sub_52C9D0(float *this, float a2, float a3, float a4, float a5
 // 1.1.0 FO: 0x0052D070 | RVA: 0x0052DC70 | VA: 0x0092DC70 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-float *__thiscall copy4Fields_52CA00(float *this, float *a2)
+float *copy4Fields_52CA00(float *this, float *a2)
 {
   *this = *a2;
   *(this + 1) = a2[1];
@@ -2270,489 +2271,449 @@ float *__thiscall copy4Fields_52CA00(float *this, float *a2)
 //======================================================================
 int dynInit_v1_7016E0()
 {
-  int i; // ecx
-  unsigned int v1; // eax
-  int j; // ecx
-  unsigned int v3; // eax
-  int k; // ecx
-  unsigned int v5; // eax
-  int m; // ecx
-  unsigned int v7; // eax
-  int n; // ecx
-  unsigned int v9; // eax
-  int ii; // ecx
-  unsigned int v11; // eax
-  int jj; // ecx
-  unsigned int v13; // eax
-  int kk; // ecx
-  unsigned int v15; // eax
-  int mm; // ecx
-  unsigned int v17; // eax
-  int nn; // ecx
-  unsigned int v19; // eax
-  int i1; // ecx
-  unsigned int v21; // eax
-  int i2; // ecx
-  unsigned int v23; // eax
-  int i3; // ecx
-  unsigned int v25; // eax
-  int i4; // ecx
-  unsigned int v27; // eax
-  int i5; // ecx
-  unsigned int v29; // eax
-  int i6; // ecx
-  unsigned int v31; // eax
-  int i7; // ecx
-  unsigned int v33; // eax
-  int i8; // ecx
-  unsigned int v35; // eax
-  int i9; // ecx
-  unsigned int v37; // eax
-  int i10; // ecx
-  unsigned int v39; // eax
-  int i11; // ecx
-  unsigned int v41; // eax
-  int i12; // ecx
-  unsigned int v43; // eax
-  int i13; // ecx
-  unsigned int v45; // eax
-  int i14; // ecx
-  unsigned int v47; // eax
-  int i15; // ecx
-  unsigned int v49; // eax
-  int i16; // ecx
-  unsigned int v51; // eax
-  int i17; // ecx
-  unsigned int v53; // eax
-  int i18; // ecx
-  unsigned int v55; // eax
-  int i19; // ecx
-  unsigned int v57; // eax
-  int i20; // ecx
-  unsigned int v59; // eax
-  int i21; // ecx
-  unsigned int v61; // eax
-  int i22; // ecx
-  unsigned int v63; // eax
-  int i23; // ecx
-  unsigned int v65; // eax
-  int i24; // ecx
-  unsigned int v67; // eax
-  int i25; // ecx
-  unsigned int v69; // eax
-  int i26; // ecx
-  unsigned int v71; // eax
-  int i27; // ecx
-  unsigned int v73; // eax
-  int i28; // ecx
-  unsigned int v75; // eax
-  int i29; // ecx
-  unsigned int v77; // eax
-  int i30; // ecx
-  unsigned int v79; // eax
-  int result; // eax
+  int i;
+  uint32_t v1;
+  int j;
+  uint32_t v3;
+  int k;
+  uint32_t v5;
+  int m;
+  uint32_t v7;
+  int n;
+  uint32_t v9;
+  int ii;
+  uint32_t v11;
+  int jj;
+  uint32_t v13;
+  int kk;
+  uint32_t v15;
+  int mm;
+  uint32_t v17;
+  int nn;
+  uint32_t v19;
+  int i1;
+  uint32_t v21;
+  int i2;
+  uint32_t v23;
+  int i3;
+  uint32_t v25;
+  int i4;
+  uint32_t v27;
+  int i5;
+  uint32_t v29;
+  int i6;
+  uint32_t v31;
+  int i7;
+  uint32_t v33;
+  int i8;
+  uint32_t v35;
+  int i9;
+  uint32_t v37;
+  int i10;
+  uint32_t v39;
+  int i11;
+  uint32_t v41;
+  int i12;
+  uint32_t v43;
+  int i13;
+  uint32_t v45;
+  int i14;
+  uint32_t v47;
+  int i15;
+  uint32_t v49;
+  int i16;
+  uint32_t v51;
+  int i17;
+  uint32_t v53;
+  int i18;
+  uint32_t v55;
+  int i19;
+  uint32_t v57;
+  int i20;
+  uint32_t v59;
+  int i21;
+  uint32_t v61;
+  int i22;
+  uint32_t v63;
+  int i23;
+  uint32_t v65;
+  int i24;
+  uint32_t v67;
+  int i25;
+  uint32_t v69;
+  int i26;
+  uint32_t v71;
+  int i27;
+  uint32_t v73;
+  int i28;
+  uint32_t v75;
+  int i29;
+  uint32_t v77;
+  int i30;
+  uint32_t v79;
+  int result;
 
   for ( i = 0; i < 0x20; ++i )
   {
     if ( ((0x80000000 >> i) & 1) != 0 )
       break;
   }
-  v1 = (unsigned __int16)(0x1F - i);
+  v1 = (uint16_t)(0x1F - i);
   if ( v1 > 7 )
     LOWORD(v1) = 0;
-  dword_82B1F0 = (unsigned __int16)(0x10 * v1) + 0x604;
+  dword_82B1F0 = (uint16_t)(0x10 * v1) + 0x604;
   for ( j = 0; j < 0x20; ++j )
   {
     if ( ((0x80000000 >> j) & 2) != 0 )
       break;
   }
-  v3 = (unsigned __int16)(0x1F - j);
+  v3 = (uint16_t)(0x1F - j);
   if ( v3 > 7 )
     LOWORD(v3) = 0;
-  dword_82B1F8 = (unsigned __int16)(0x10 * v3) + 0x604;
+  dword_82B1F8 = (uint16_t)(0x10 * v3) + 0x604;
   for ( k = 0; k < 0x20; ++k )
   {
     if ( ((0x80000000 >> k) & 4) != 0 )
       break;
   }
-  v5 = (unsigned __int16)(0x1F - k);
+  v5 = (uint16_t)(0x1F - k);
   if ( v5 > 7 )
     LOWORD(v5) = 0;
-  dword_82B200 = (unsigned __int16)(0x10 * v5) + 0x604;
+  dword_82B200 = (uint16_t)(0x10 * v5) + 0x604;
   for ( m = 0; m < 0x20; ++m )
   {
     if ( ((0x80000000 >> m) & 8) != 0 )
       break;
   }
-  v7 = (unsigned __int16)(0x1F - m);
+  v7 = (uint16_t)(0x1F - m);
   if ( v7 > 7 )
     LOWORD(v7) = 0;
-  dword_82B208 = (unsigned __int16)(0x10 * v7) + 0x604;
+  dword_82B208 = (uint16_t)(0x10 * v7) + 0x604;
   for ( n = 0; n < 0x20; ++n )
   {
     if ( ((0x80000000 >> n) & 0x10) != 0 )
       break;
   }
-  v9 = (unsigned __int16)(0x1F - n);
+  v9 = (uint16_t)(0x1F - n);
   if ( v9 > 7 )
     LOWORD(v9) = 0;
-  dword_82B210 = (unsigned __int16)(0x10 * v9) + 0x604;
+  dword_82B210 = (uint16_t)(0x10 * v9) + 0x604;
   for ( ii = 0; ii < 0x20; ++ii )
   {
     if ( ((0x80000000 >> ii) & 0x20) != 0 )
       break;
   }
-  v11 = (unsigned __int16)(0x1F - ii);
+  v11 = (uint16_t)(0x1F - ii);
   if ( v11 > 7 )
     LOWORD(v11) = 0;
-  dword_82B218 = (unsigned __int16)(0x10 * v11) + 0x604;
+  dword_82B218 = (uint16_t)(0x10 * v11) + 0x604;
   for ( jj = 0; jj < 0x20; ++jj )
   {
     if ( ((0x80000000 >> jj) & 0x40) != 0 )
       break;
   }
-  v13 = (unsigned __int16)(0x1F - jj);
+  v13 = (uint16_t)(0x1F - jj);
   if ( v13 > 7 )
     LOWORD(v13) = 0;
-  dword_82B220 = (unsigned __int16)(0x10 * v13) + 0x604;
+  dword_82B220 = (uint16_t)(0x10 * v13) + 0x604;
   for ( kk = 0; kk < 0x20; ++kk )
   {
     if ( ((0x80000000 >> kk) & 0x80u) != 0 )
       break;
   }
-  v15 = (unsigned __int16)(0x1F - kk);
+  v15 = (uint16_t)(0x1F - kk);
   if ( v15 > 7 )
     LOWORD(v15) = 0;
-  dword_82B228 = (unsigned __int16)(0x10 * v15) + 0x604;
+  dword_82B228 = (uint16_t)(0x10 * v15) + 0x604;
   for ( mm = 0; mm < 0x20; ++mm )
   {
     if ( ((0x80000000 >> mm) & 1) != 0 )
       break;
   }
-  v17 = (unsigned __int16)(0x1F - mm);
+  v17 = (uint16_t)(0x1F - mm);
   if ( v17 > 7 )
     LOWORD(v17) = 0;
-  dword_82B230 = (unsigned __int16)(0x10 * v17) + 0x607;
+  dword_82B230 = (uint16_t)(0x10 * v17) + 0x607;
   for ( nn = 0; nn < 0x20; ++nn )
   {
     if ( ((0x80000000 >> nn) & 2) != 0 )
       break;
   }
-  v19 = (unsigned __int16)(0x1F - nn);
+  v19 = (uint16_t)(0x1F - nn);
   if ( v19 > 7 )
     LOWORD(v19) = 0;
-  dword_82B238 = (unsigned __int16)(0x10 * v19) + 0x607;
+  dword_82B238 = (uint16_t)(0x10 * v19) + 0x607;
   for ( i1 = 0; i1 < 0x20; ++i1 )
   {
     if ( ((0x80000000 >> i1) & 4) != 0 )
       break;
   }
-  v21 = (unsigned __int16)(0x1F - i1);
+  v21 = (uint16_t)(0x1F - i1);
   if ( v21 > 7 )
     LOWORD(v21) = 0;
-  dword_82B240 = (unsigned __int16)(0x10 * v21) + 0x607;
+  dword_82B240 = (uint16_t)(0x10 * v21) + 0x607;
   for ( i2 = 0; i2 < 0x20; ++i2 )
   {
     if ( ((0x80000000 >> i2) & 8) != 0 )
       break;
   }
-  v23 = (unsigned __int16)(0x1F - i2);
+  v23 = (uint16_t)(0x1F - i2);
   if ( v23 > 7 )
     LOWORD(v23) = 0;
-  dword_82B248 = (unsigned __int16)(0x10 * v23) + 0x607;
+  dword_82B248 = (uint16_t)(0x10 * v23) + 0x607;
   for ( i3 = 0; i3 < 0x20; ++i3 )
   {
     if ( ((0x80000000 >> i3) & 0x10) != 0 )
       break;
   }
-  v25 = (unsigned __int16)(0x1F - i3);
+  v25 = (uint16_t)(0x1F - i3);
   if ( v25 > 7 )
     LOWORD(v25) = 0;
-  dword_82B250 = (unsigned __int16)(0x10 * v25) + 0x607;
+  dword_82B250 = (uint16_t)(0x10 * v25) + 0x607;
   for ( i4 = 0; i4 < 0x20; ++i4 )
   {
     if ( ((0x80000000 >> i4) & 0x20) != 0 )
       break;
   }
-  v27 = (unsigned __int16)(0x1F - i4);
+  v27 = (uint16_t)(0x1F - i4);
   if ( v27 > 7 )
     LOWORD(v27) = 0;
-  dword_82B258 = (unsigned __int16)(0x10 * v27) + 0x607;
+  dword_82B258 = (uint16_t)(0x10 * v27) + 0x607;
   for ( i5 = 0; i5 < 0x20; ++i5 )
   {
     if ( ((0x80000000 >> i5) & 0x40) != 0 )
       break;
   }
-  v29 = (unsigned __int16)(0x1F - i5);
+  v29 = (uint16_t)(0x1F - i5);
   if ( v29 > 7 )
     LOWORD(v29) = 0;
-  dword_82B260 = (unsigned __int16)(0x10 * v29) + 0x607;
+  dword_82B260 = (uint16_t)(0x10 * v29) + 0x607;
   for ( i6 = 0; i6 < 0x20; ++i6 )
   {
     if ( ((0x80000000 >> i6) & 0x80u) != 0 )
       break;
   }
-  v31 = (unsigned __int16)(0x1F - i6);
+  v31 = (uint16_t)(0x1F - i6);
   if ( v31 > 7 )
     LOWORD(v31) = 0;
-  dword_82B268 = (unsigned __int16)(0x10 * v31) + 0x607;
+  dword_82B268 = (uint16_t)(0x10 * v31) + 0x607;
   for ( i7 = 0; i7 < 0x20; ++i7 )
   {
     if ( ((0x80000000 >> i7) & 1) != 0 )
       break;
   }
-  v33 = (unsigned __int16)(0x1F - i7);
+  v33 = (uint16_t)(0x1F - i7);
   if ( v33 > 7 )
     LOWORD(v33) = 0;
-  dword_82B270 = (unsigned __int16)(0x10 * v33) + 0x603;
+  dword_82B270 = (uint16_t)(0x10 * v33) + 0x603;
   for ( i8 = 0; i8 < 0x20; ++i8 )
   {
     if ( ((0x80000000 >> i8) & 2) != 0 )
       break;
   }
-  v35 = (unsigned __int16)(0x1F - i8);
+  v35 = (uint16_t)(0x1F - i8);
   if ( v35 > 7 )
     LOWORD(v35) = 0;
-  dword_82B278 = (unsigned __int16)(0x10 * v35) + 0x603;
+  dword_82B278 = (uint16_t)(0x10 * v35) + 0x603;
   for ( i9 = 0; i9 < 0x20; ++i9 )
   {
     if ( ((0x80000000 >> i9) & 4) != 0 )
       break;
   }
-  v37 = (unsigned __int16)(0x1F - i9);
+  v37 = (uint16_t)(0x1F - i9);
   if ( v37 > 7 )
     LOWORD(v37) = 0;
-  dword_82B280 = (unsigned __int16)(0x10 * v37) + 0x603;
+  dword_82B280 = (uint16_t)(0x10 * v37) + 0x603;
   for ( i10 = 0; i10 < 0x20; ++i10 )
   {
     if ( ((0x80000000 >> i10) & 8) != 0 )
       break;
   }
-  v39 = (unsigned __int16)(0x1F - i10);
+  v39 = (uint16_t)(0x1F - i10);
   if ( v39 > 7 )
     LOWORD(v39) = 0;
-  dword_82B288 = (unsigned __int16)(0x10 * v39) + 0x603;
+  dword_82B288 = (uint16_t)(0x10 * v39) + 0x603;
   for ( i11 = 0; i11 < 0x20; ++i11 )
   {
     if ( ((0x80000000 >> i11) & 0x10) != 0 )
       break;
   }
-  v41 = (unsigned __int16)(0x1F - i11);
+  v41 = (uint16_t)(0x1F - i11);
   if ( v41 > 7 )
     LOWORD(v41) = 0;
-  dword_82B290 = (unsigned __int16)(0x10 * v41) + 0x603;
+  dword_82B290 = (uint16_t)(0x10 * v41) + 0x603;
   for ( i12 = 0; i12 < 0x20; ++i12 )
   {
     if ( ((0x80000000 >> i12) & 0x20) != 0 )
       break;
   }
-  v43 = (unsigned __int16)(0x1F - i12);
+  v43 = (uint16_t)(0x1F - i12);
   if ( v43 > 7 )
     LOWORD(v43) = 0;
-  dword_82B298 = (unsigned __int16)(0x10 * v43) + 0x603;
+  dword_82B298 = (uint16_t)(0x10 * v43) + 0x603;
   for ( i13 = 0; i13 < 0x20; ++i13 )
   {
     if ( ((0x80000000 >> i13) & 0x40) != 0 )
       break;
   }
-  v45 = (unsigned __int16)(0x1F - i13);
+  v45 = (uint16_t)(0x1F - i13);
   if ( v45 > 7 )
     LOWORD(v45) = 0;
-  dword_82B2A0 = (unsigned __int16)(0x10 * v45) + 0x603;
+  dword_82B2A0 = (uint16_t)(0x10 * v45) + 0x603;
   for ( i14 = 0; i14 < 0x20; ++i14 )
   {
     if ( ((0x80000000 >> i14) & 0x80u) != 0 )
       break;
   }
-  v47 = (unsigned __int16)(0x1F - i14);
+  v47 = (uint16_t)(0x1F - i14);
   if ( v47 > 7 )
     LOWORD(v47) = 0;
-  dword_82B2A8 = (unsigned __int16)(0x10 * v47) + 0x603;
+  dword_82B2A8 = (uint16_t)(0x10 * v47) + 0x603;
   for ( i15 = 0; i15 < 0x20; ++i15 )
   {
     if ( ((0x80000000 >> i15) & 1) != 0 )
       break;
   }
-  v49 = (unsigned __int16)(0x1F - i15);
+  v49 = (uint16_t)(0x1F - i15);
   if ( v49 > 7 )
     LOWORD(v49) = 0;
-  dword_82B2B0 = (unsigned __int16)(0x10 * v49) + 0x60A;
+  dword_82B2B0 = (uint16_t)(0x10 * v49) + 0x60A;
   for ( i16 = 0; i16 < 0x20; ++i16 )
   {
     if ( ((0x80000000 >> i16) & 2) != 0 )
       break;
   }
-  v51 = (unsigned __int16)(0x1F - i16);
+  v51 = (uint16_t)(0x1F - i16);
   if ( v51 > 7 )
     LOWORD(v51) = 0;
-  dword_82B2B8 = (unsigned __int16)(0x10 * v51) + 0x60A;
+  dword_82B2B8 = (uint16_t)(0x10 * v51) + 0x60A;
   for ( i17 = 0; i17 < 0x20; ++i17 )
   {
     if ( ((0x80000000 >> i17) & 4) != 0 )
       break;
   }
-  v53 = (unsigned __int16)(0x1F - i17);
+  v53 = (uint16_t)(0x1F - i17);
   if ( v53 > 7 )
     LOWORD(v53) = 0;
-  dword_82B2C0 = (unsigned __int16)(0x10 * v53) + 0x60A;
+  dword_82B2C0 = (uint16_t)(0x10 * v53) + 0x60A;
   for ( i18 = 0; i18 < 0x20; ++i18 )
   {
     if ( ((0x80000000 >> i18) & 8) != 0 )
       break;
   }
-  v55 = (unsigned __int16)(0x1F - i18);
+  v55 = (uint16_t)(0x1F - i18);
   if ( v55 > 7 )
     LOWORD(v55) = 0;
-  dword_82B2C8 = (unsigned __int16)(0x10 * v55) + 0x60A;
+  dword_82B2C8 = (uint16_t)(0x10 * v55) + 0x60A;
   for ( i19 = 0; i19 < 0x20; ++i19 )
   {
     if ( ((0x80000000 >> i19) & 0x10) != 0 )
       break;
   }
-  v57 = (unsigned __int16)(0x1F - i19);
+  v57 = (uint16_t)(0x1F - i19);
   if ( v57 > 7 )
     LOWORD(v57) = 0;
-  dword_82B2D0 = (unsigned __int16)(0x10 * v57) + 0x60A;
+  dword_82B2D0 = (uint16_t)(0x10 * v57) + 0x60A;
   for ( i20 = 0; i20 < 0x20; ++i20 )
   {
     if ( ((0x80000000 >> i20) & 0x20) != 0 )
       break;
   }
-  v59 = (unsigned __int16)(0x1F - i20);
+  v59 = (uint16_t)(0x1F - i20);
   if ( v59 > 7 )
     LOWORD(v59) = 0;
-  dword_82B2D8 = (unsigned __int16)(0x10 * v59) + 0x60A;
+  dword_82B2D8 = (uint16_t)(0x10 * v59) + 0x60A;
   for ( i21 = 0; i21 < 0x20; ++i21 )
   {
     if ( ((0x80000000 >> i21) & 0x40) != 0 )
       break;
   }
-  v61 = (unsigned __int16)(0x1F - i21);
+  v61 = (uint16_t)(0x1F - i21);
   if ( v61 > 7 )
     LOWORD(v61) = 0;
-  dword_82B2E0 = (unsigned __int16)(0x10 * v61) + 0x60A;
+  dword_82B2E0 = (uint16_t)(0x10 * v61) + 0x60A;
   for ( i22 = 0; i22 < 0x20; ++i22 )
   {
     if ( ((0x80000000 >> i22) & 0x80u) != 0 )
       break;
   }
-  v63 = (unsigned __int16)(0x1F - i22);
+  v63 = (uint16_t)(0x1F - i22);
   if ( v63 > 7 )
     LOWORD(v63) = 0;
-  dword_82B2E8 = (unsigned __int16)(0x10 * v63) + 0x60A;
+  dword_82B2E8 = (uint16_t)(0x10 * v63) + 0x60A;
   for ( i23 = 0; i23 < 0x20; ++i23 )
   {
     if ( ((0x80000000 >> i23) & 1) != 0 )
       break;
   }
-  v65 = (unsigned __int16)(0x1F - i23);
+  v65 = (uint16_t)(0x1F - i23);
   if ( v65 > 7 )
     LOWORD(v65) = 0;
-  dword_82B2F0 = (unsigned __int16)(0x10 * v65) + 0x60D;
+  dword_82B2F0 = (uint16_t)(0x10 * v65) + 0x60D;
   for ( i24 = 0; i24 < 0x20; ++i24 )
   {
     if ( ((0x80000000 >> i24) & 2) != 0 )
       break;
   }
-  v67 = (unsigned __int16)(0x1F - i24);
+  v67 = (uint16_t)(0x1F - i24);
   if ( v67 > 7 )
     LOWORD(v67) = 0;
-  dword_82B2F8 = (unsigned __int16)(0x10 * v67) + 0x60D;
+  dword_82B2F8 = (uint16_t)(0x10 * v67) + 0x60D;
   for ( i25 = 0; i25 < 0x20; ++i25 )
   {
     if ( ((0x80000000 >> i25) & 4) != 0 )
       break;
   }
-  v69 = (unsigned __int16)(0x1F - i25);
+  v69 = (uint16_t)(0x1F - i25);
   if ( v69 > 7 )
     LOWORD(v69) = 0;
-  dword_82B300 = (unsigned __int16)(0x10 * v69) + 0x60D;
+  dword_82B300 = (uint16_t)(0x10 * v69) + 0x60D;
   for ( i26 = 0; i26 < 0x20; ++i26 )
   {
     if ( ((0x80000000 >> i26) & 8) != 0 )
       break;
   }
-  v71 = (unsigned __int16)(0x1F - i26);
+  v71 = (uint16_t)(0x1F - i26);
   if ( v71 > 7 )
     LOWORD(v71) = 0;
-  dword_82B308 = (unsigned __int16)(0x10 * v71) + 0x60D;
+  dword_82B308 = (uint16_t)(0x10 * v71) + 0x60D;
   for ( i27 = 0; i27 < 0x20; ++i27 )
   {
     if ( ((0x80000000 >> i27) & 0x10) != 0 )
       break;
   }
-  v73 = (unsigned __int16)(0x1F - i27);
+  v73 = (uint16_t)(0x1F - i27);
   if ( v73 > 7 )
     LOWORD(v73) = 0;
-  dword_82B310 = (unsigned __int16)(0x10 * v73) + 0x60D;
+  dword_82B310 = (uint16_t)(0x10 * v73) + 0x60D;
   for ( i28 = 0; i28 < 0x20; ++i28 )
   {
     if ( ((0x80000000 >> i28) & 0x20) != 0 )
       break;
   }
-  v75 = (unsigned __int16)(0x1F - i28);
+  v75 = (uint16_t)(0x1F - i28);
   if ( v75 > 7 )
     LOWORD(v75) = 0;
-  dword_82B318 = (unsigned __int16)(0x10 * v75) + 0x60D;
+  dword_82B318 = (uint16_t)(0x10 * v75) + 0x60D;
   for ( i29 = 0; i29 < 0x20; ++i29 )
   {
     if ( ((0x80000000 >> i29) & 0x40) != 0 )
       break;
   }
-  v77 = (unsigned __int16)(0x1F - i29);
+  v77 = (uint16_t)(0x1F - i29);
   if ( v77 > 7 )
     LOWORD(v77) = 0;
-  dword_82B320 = (unsigned __int16)(0x10 * v77) + 0x60D;
+  dword_82B320 = (uint16_t)(0x10 * v77) + 0x60D;
   for ( i30 = 0; i30 < 0x20; ++i30 )
   {
     if ( ((0x80000000 >> i30) & 0x80u) != 0 )
       break;
   }
-  v79 = (unsigned __int16)(0x1F - i30);
+  v79 = (uint16_t)(0x1F - i30);
   if ( v79 > 7 )
     v79 = 0;
   result = 0x10 * v79;
-  dword_82B328 = (unsigned __int16)result + 0x60D;
+  dword_82B328 = (uint16_t)result + 0x60D;
   return result;
 }
-// 82B1F0: using guessed type int dword_82B1F0;
-// 82B1F8: using guessed type int dword_82B1F8;
-// 82B200: using guessed type int dword_82B200;
-// 82B208: using guessed type int dword_82B208;
-// 82B210: using guessed type int dword_82B210;
-// 82B218: using guessed type int dword_82B218;
-// 82B220: using guessed type int dword_82B220;
-// 82B228: using guessed type int dword_82B228;
-// 82B230: using guessed type int dword_82B230;
-// 82B238: using guessed type int dword_82B238;
-// 82B240: using guessed type int dword_82B240;
-// 82B248: using guessed type int dword_82B248;
-// 82B250: using guessed type int dword_82B250;
-// 82B258: using guessed type int dword_82B258;
-// 82B260: using guessed type int dword_82B260;
-// 82B268: using guessed type int dword_82B268;
-// 82B270: using guessed type int dword_82B270;
-// 82B278: using guessed type int dword_82B278;
-// 82B280: using guessed type int dword_82B280;
-// 82B288: using guessed type int dword_82B288;
-// 82B290: using guessed type int dword_82B290;
-// 82B298: using guessed type int dword_82B298;
-// 82B2A0: using guessed type int dword_82B2A0;
-// 82B2A8: using guessed type int dword_82B2A8;
-// 82B2B0: using guessed type int dword_82B2B0;
-// 82B2B8: using guessed type int dword_82B2B8;
-// 82B2C0: using guessed type int dword_82B2C0;
-// 82B2C8: using guessed type int dword_82B2C8;
-// 82B2D0: using guessed type int dword_82B2D0;
-// 82B2D8: using guessed type int dword_82B2D8;
-// 82B2E0: using guessed type int dword_82B2E0;
-// 82B2E8: using guessed type int dword_82B2E8;
-// 82B2F0: using guessed type int dword_82B2F0;
-// 82B2F8: using guessed type int dword_82B2F8;
-// 82B300: using guessed type int dword_82B300;
-// 82B308: using guessed type int dword_82B308;
-// 82B310: using guessed type int dword_82B310;
-// 82B318: using guessed type int dword_82B318;
-// 82B320: using guessed type int dword_82B320;
-// 82B328: using guessed type int dword_82B328;
 

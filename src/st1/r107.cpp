@@ -19,7 +19,7 @@ float flt_87D16C; // weak | EXE VA 0x00C798EC (1.1.0: 0x00C7D16C) VERIFIED
 //======================================================================
 cEm *R107_spawnEnemies_4D0ED0()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x10000000u;
@@ -32,7 +32,7 @@ cEm *R107_spawnEnemies_4D0ED0()
 // 1.1.0 FO: 0x004D1720 | RVA: 0x004D2320 | VA: 0x008D2320 | code: same
 // address taken by: R107Init
 //======================================================================
-void __cdecl __noreturn r107_checkBgmPlay()
+void r107_checkBgmPlay()
 {
   while ( 1 )
   {
@@ -52,17 +52,17 @@ void __cdecl __noreturn r107_checkBgmPlay()
 // 1.1.0 FO: 0x004D17B0 | RVA: 0x004D23B0 | VA: 0x008D23B0 | code: same
 // address taken by: R107Init
 //======================================================================
-void __cdecl r107_setFish()
+void r107_setFish()
 {
-  uint32_t i; // esi
-  cEm27 *v1; // ecx
+  uint32_t i;
+  cEm27 *em27;
 
   SceSleep(1u);
   for ( i = 0; i < EmMgr.m_nArray_8; ++i )
   {
-    v1 = (cEm27 *)((char *)EmMgr.m_Array_4 + i * EmMgr.m_blockSize_C);
-    if ( v1->id_100 == 0x27 && (v1->be_flag_4 & 0x201) == 1 )
-      cEm27::setWaterHeight(v1, -13700.0);
+    em27 = (cEm27 *)((char *)EmMgr.m_Array_4 + i * EmMgr.m_blockSize_C);
+    if ( em27->id_100 == EM_BASS && (em27->be_flag_4 & 0x201) == 1 )
+      cEm27::setWaterHeight(em27, -13700.0);
   }
 }
 
@@ -72,16 +72,16 @@ void __cdecl r107_setFish()
 // 1.1.0 FO: 0x004D1830 | RVA: 0x004D2430 | VA: 0x008D2430 | code: same
 // address taken by: prologSt1
 //======================================================================
-void __cdecl R107Init()
+void R107Init()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  uint8_t EmIdFromList; // al
-  cEm *ppEm; // [esp+0h] [ebp-8h] BYREF
-  cEm *v3; // [esp+4h] [ebp-4h] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  uint8_t EmIdFromList;
+  cEm *ppEm;
+  cEm *pDoor;
 
   g_R107_work = (int)mem_calloc(1u, 0, 0, 1, 0xDu);
-  if ( getRoomEtcDoor(0, (cEmDoor **)&ppEm, 1) && getRoomEtcDoor(0x15u, (cEmDoor **)&v3, 1) )
-    cEmDoor::setDoor((cEmDoor *)ppEm, (cEmDoor *)v3);
+  if ( getRoomEtcDoor(0, (cEmDoor **)&ppEm, 1) && getRoomEtcDoor(0x15u, (cEmDoor **)&pDoor, 1) )
+    cEmDoor::setDoor((cEmDoor *)ppEm, (cEmDoor *)pDoor);
   SceExec(0x14u, r107_checkBgmPlay, 0, 0, SCE_PRIO_2, 0);
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x80000000) == 0 )
   {
@@ -97,7 +97,6 @@ void __cdecl R107Init()
   EmIdFromList = GetEmIdFromList(0xEFu);
   EmReadSearch(EmIdFromList, 0, 0);
 }
-// 87D168: using guessed type int g_R107_work;
 
 //======================================================================
 // dynInit_flt_87D16C_plusPi_700AF0
@@ -110,6 +109,4 @@ void dynInit_flt_87D16C_plusPi_700AF0()
 {
   flt_87D16C = flt_827C94 + 3.141592741012573;
 }
-// 827C94: using guessed type float flt_827C94;
-// 87D16C: using guessed type float flt_87D16C;
 

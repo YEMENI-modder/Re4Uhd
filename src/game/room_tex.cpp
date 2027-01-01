@@ -41,7 +41,7 @@ void RoomTexClear()
 // 1.1.0 FO: 0x002AF7F0 | RVA: 0x002B03F0 | VA: 0x006B03F0 | code: same
 // called by: gameRoomInit
 //======================================================================
-bool __cdecl RoomTexDataLoad(uint32_t *tex_addr, const char *owner)
+bool RoomTexDataLoad(uint32_t *tex_addr, const char *owner)
 {
   return cTexSys::DataLoad(g_pRoomTexSys, tex_addr, (TEX_OWNER)owner, 1);
 }
@@ -52,7 +52,7 @@ bool __cdecl RoomTexDataLoad(uint32_t *tex_addr, const char *owner)
 // 1.1.0 FO: 0x002AF810 | RVA: 0x002B0410 | VA: 0x006B0410 | code: same
 // called by: commonModelTrans
 //======================================================================
-bool __cdecl RoomGetTplAddr(uint8_t id, uint32_t *tpl_addr)
+bool RoomGetTplAddr(uint8_t id, uint32_t *tpl_addr)
 {
   return cTexSys::GetTplAddr(g_pRoomTexSys, id, tpl_addr);
 }
@@ -63,7 +63,7 @@ bool __cdecl RoomGetTplAddr(uint8_t id, uint32_t *tpl_addr)
 // 1.1.0 FO: 0x002AF830 | RVA: 0x002B0430 | VA: 0x006B0430 | code: same
 // called by: ShadowCastSetup, make_shadow_texture
 //======================================================================
-bool __cdecl RoomGetTexObj(uint8_t id, uint8_t no, GXTexObj **texobj)
+bool RoomGetTexObj(uint8_t id, uint8_t no, GXTexObj **texobj)
 {
   return cTexSys::GetTexObj(g_pRoomTexSys, id, no, texobj);
 }
@@ -74,11 +74,11 @@ bool __cdecl RoomGetTexObj(uint8_t id, uint8_t no, GXTexObj **texobj)
 // 1.1.0 FO: 0x002AF860 | RVA: 0x002B0460 | VA: 0x006B0460 | code: same
 // called by: nobody found
 //======================================================================
-int __cdecl RoomGetAnmAddr(unsigned __int8 a2, cAnm **a3)
+int RoomGetAnmAddr(uint8_t id2, cAnm **anm)
 {
-  int result; // eax
+  int result;
 
-  LOBYTE(result) = cTexSys::GetAnmAddr(g_pRoomTexSys, a2, a3);
+  LOBYTE(result) = cTexSys::GetAnmAddr(g_pRoomTexSys, id2, anm);
   return result;
 }
 
@@ -88,7 +88,7 @@ int __cdecl RoomGetAnmAddr(unsigned __int8 a2, cAnm **a3)
 // 1.1.0 FO: 0x002AF880 | RVA: 0x002B0480 | VA: 0x006B0480 | code: same
 // called by: ShadowCastSetup, make_shadow_texture
 //======================================================================
-bool __cdecl RoomGetTlutObj(uint8_t id, struct GXTlutObj **tlutobj)
+bool RoomGetTlutObj(uint8_t id, struct GXTlutObj **tlutobj)
 {
   return cTexSys::GetTlutObj(g_pRoomTexSys, id, tlutobj);
 }
@@ -117,6 +117,4 @@ void dynInit_flt_867588_plusPi_6FE1D0()
 {
   flt_867588 = flt_814024 + 3.141592741012573;
 }
-// 814024: using guessed type float flt_814024;
-// 867588: using guessed type float flt_867588;
 

@@ -50,14 +50,11 @@ float flt_850270; // weak | EXE VA 0x00C4C9F0 (1.1.0: 0x00C50270) VERIFIED
 // 1.1.0 FO: 0x0016D610 | RVA: 0x0016E210 | VA: 0x0056E210 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl em3f_R0_Move(cEm3f *a1)
+void em3f_R0_Move(cEm3f *em3f)
 {
-  ((void (__cdecl *)(cEm3f *))*(&em3f_R1_move_tbl + 2 * a1->r_no_1_FD))(a1);
-  (*(&em3f_R1_move_tbl_4 + 2 * a1->r_no_1_FD))(a1);
+  ((void (__cdecl *)(cEm3f *))*(&em3f_R1_move_tbl + 2 * em3f->r_no_1_FD))(em3f);
+  (*(&em3f_R1_move_tbl_4 + 2 * em3f->r_no_1_FD))(em3f);
 }
-// 16E250: using guessed type int __cdecl nullfunc_12(_DWORD);
-// 7F9350: using guessed type int (*em3f_R1_move_tbl)();
-// 7F9354: using guessed type int (__cdecl *em3f_R1_move_tbl_4)(cEm3f *);
 
 //======================================================================
 // em3f_R0_Damage
@@ -65,10 +62,10 @@ void __cdecl em3f_R0_Move(cEm3f *a1)
 // 1.1.0 FO: 0x0016D660 | RVA: 0x0016E260 | VA: 0x0056E260 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl em3f_R0_Damage(cEm3f *a1)
+void em3f_R0_Damage(cEm3f *em3f)
 {
-  a1->Be_flg_408 |= 0x1000u;
-  em3f_R1_dm_tbl[a1->r_no_1_FD](a1);
+  em3f->Be_flg_408 |= 0x1000u;
+  em3f_R1_dm_tbl[em3f->r_no_1_FD](em3f);
 }
 
 //======================================================================
@@ -77,13 +74,13 @@ void __cdecl em3f_R0_Damage(cEm3f *a1)
 // 1.1.0 FO: 0x0016D690 | RVA: 0x0016E290 | VA: 0x0056E290 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl em3f_R0_Die(cEm3f *a1)
+void em3f_R0_Die(cEm3f *em3f)
 {
-  int r_no_1_FD; // ecx
+  int r_no_1;
 
-  r_no_1_FD = a1->r_no_1_FD;
-  a1->RckPad0_3C9 = 0;
-  em3f_R1_die_tbl[r_no_1_FD](a1);
+  r_no_1 = em3f->r_no_1_FD;
+  em3f->RckPad0_3C9 = 0;
+  em3f_R1_die_tbl[r_no_1](em3f);
 }
 
 //======================================================================
@@ -93,62 +90,62 @@ void __cdecl em3f_R0_Die(cEm3f *a1)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-void __cdecl em3f_deathSequence_16E1E0(cEm3f *a1)
+void em3f_deathSequence_16E1E0(cEm3f *em3f)
 {
-  bool v1; // zf
+  bool flag;
 
   SubScreenWait(0x14);
-  if ( a1->r_no_2_FE )
+  if ( em3f->r_no_2_FE )
   {
-    if ( a1->r_no_2_FE != 1 )
+    if ( em3f->r_no_2_FE != 1 )
     {
-      if ( a1->r_no_2_FE == 2 )
+      if ( em3f->r_no_2_FE == 2 )
       {
         pG->Flags_STOP_0_170 &= ~SPF_KEY;
-        SndStrReq_0(a1->StrSeId_450, 8, 0, 0);
-        a1->DieEndFlg_51E = 1;
+        SndStrReq_0(em3f->StrSeId_450, 8, 0, 0);
+        em3f->DieEndFlg_51E = 1;
       }
       return;
     }
   }
   else
   {
-    v1 = HIBYTE(a1->field_8C8) == 0;
-    LOBYTE(a1->field_8C8) = 1;
-    if ( v1 )
+    flag = HIBYTE(em3f->field_8C8) == 0;
+    LOBYTE(em3f->field_8C8) = 1;
+    if ( flag )
       return;
     KeyStop(0xF12000EFCF1000uLL);
-    a1->StrSeId_450 = SndStrReq(1, 0x113, 0x80000003, 0, 0, 0.0);
+    em3f->StrSeId_450 = SndStrReq(1, 0x113, 0x80000003, 0, 0, 0.0);
     CameraControl::clearAttachCamera(&CamCtrl);
     MotionSetCore(
-      a1,
-      &a1->Motion_1D8,
-      (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x40)),
+      em3f,
+      &em3f->Motion_1D8,
+      (uint16_t *)((char *)em3f->pFile_380 + *((uint32_t *)em3f->pFile_380 + 0x40)),
       0,
       0,
       (MOTION_FLAGS_mb)5u,
       0.0,
       0);
     MotSetObj41(
-      a1->NowActNo_4A0,
-      (cObj41 *)a1->pTentacleR_45C,
-      (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x50)),
+      em3f->NowActNo_4A0,
+      (cObj41 *)em3f->pTentacleR_45C,
+      (uint16_t *)((char *)em3f->pFile_380 + *((uint32_t *)em3f->pFile_380 + 0x50)),
       0,
       (MOTION_FLAGS_mb)0);
     MotSetObj41(
-      a1->NowActNo_4A0,
-      (cObj41 *)a1->pTentacleB_460,
-      (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x60)),
+      em3f->NowActNo_4A0,
+      (cObj41 *)em3f->pTentacleB_460,
+      (uint16_t *)((char *)em3f->pFile_380 + *((uint32_t *)em3f->pFile_380 + 0x60)),
       0,
       (MOTION_FLAGS_mb)0);
-    EstSet_0(a1, 0xFFFFFFFF, 0, 0, a1->Eff_4B0, 0x2Eu, ESP_CORE_FLAG_NO_SUSPEND, a1->EffKindId_4B1, a1, 0);
-    a1->MoveTimer_478 = 1.0;
-    ++a1->r_no_2_FE;
+    EstSet_0(em3f, 0xFFFFFFFF, 0, 0, em3f->Eff_4B0, 0x2Eu, ESP_CORE_FLAG_NO_SUSPEND, em3f->EffKindId_4B1, em3f, 0);
+    em3f->MoveTimer_478 = 1.0;
+    ++em3f->r_no_2_FE;
   }
-  if ( MotionMove(a1, 0) )
+  if ( MotionMove(em3f, 0) )
   {
-    a1->atari_2B4.m_flag_1A &= 0xFCFFu;
-    ++a1->r_no_2_FE;
+    em3f->atari_2B4.m_flag_1A &= 0xFCFFu;
+    ++em3f->r_no_2_FE;
   }
 }
 
@@ -158,64 +155,65 @@ void __cdecl em3f_deathSequence_16E1E0(cEm3f *a1)
 // 1.1.0 FO: 0x0016D8A0 | RVA: 0x0016E4A0 | VA: 0x0056E4A0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: cEm3f::move
+// call: void __usercall em3f_moveRoute_16E3C0(int esi0@<esi>)
 //======================================================================
-void __usercall em3f_moveRoute_16E3C0(int esi0@<esi>)
+void em3f_moveRoute_16E3C0(int esi0)
 {
-  double v1; // st7
-  double v2; // st7
-  __int16 v3; // cx
-  __int16 v4; // cx
-  float z; // eax
-  double v6; // st7
-  float v7; // [esp+10h] [ebp-38h]
-  float v8; // [esp+10h] [ebp-38h]
-  float v9; // [esp+10h] [ebp-38h]
-  float v10; // [esp+10h] [ebp-38h]
-  float v11; // [esp+10h] [ebp-38h]
-  Vec pCross; // [esp+14h] [ebp-34h] BYREF
-  Vec pNorm; // [esp+20h] [ebp-28h] BYREF
-  Vec a1; // [esp+2Ch] [ebp-1Ch] BYREF
-  Vec a2; // [esp+38h] [ebp-10h] BYREF
+  double v1;
+  double v2;
+  int16_t v3;
+  int16_t v4;
+  float z;
+  double v6;
+  float mukuRet;
+  float v8;
+  float sqrtfRet;
+  float mukuRet2;
+  float v11;
+  Vec pCross;
+  Vec pNorm;
+  Vec vec2;
+  Vec vec3;
 
-  if ( *(__int16 *)(esi0 + 0x324) <= 0 )
+  if ( ((cEm3f *)esi0)->hp_324 <= 0 )
     return;
   if ( RouteCkToPos((cEm *)esi0, &pPL->pos_94, (Vec *)(esi0 + 0x418), 0, 0) )
   {
-    *(_DWORD *)(esi0 + 0x408) |= 1u;
-    *(_BYTE *)(esi0 + 0x3C5) = 0xFF;
-    *(_BYTE *)(esi0 + 0x3C6) = 0xFF;
+    *(uint32_t *)(esi0 + 0x408) |= 1u;
+    *(uint8_t *)(esi0 + 0x3C5) = 0xFF;
+    *(uint8_t *)(esi0 + 0x3C6) = 0xFF;
   }
-  v7 = Muku((Vec *)(esi0 + 0x94), (Vec *)(esi0 + 0x418), *(float *)(esi0 + 0xA4), 3.1415927);
-  *(float *)(esi0 + 0x424) = v7;
-  v1 = v7;
-  if ( v7 < 0.0 )
+  mukuRet = Muku((Vec *)(esi0 + 0x94), (Vec *)(esi0 + 0x418), ((cEm3f *)esi0)->ang_A0.y, 3.1415927);
+  ((cEm3f *)esi0)->Go_dir_424 = mukuRet;
+  v1 = mukuRet;
+  if ( mukuRet < 0.0 )
     v1 = -v1;
   v8 = v1;
-  *(float *)(esi0 + 0x428) = v8;
+  ((cEm3f *)esi0)->Go_rot_428 = v8;
   *(float *)(esi0 + 0x40C) = RouteCkPosToPosDis((Vec *)(esi0 + 0x94), &pPL->pos_94);
-  v9 = SQRTF(*(float *)(esi0 + 0x378));
-  v2 = v9;
-  *(float *)(esi0 + 0x410) = v9;
+  sqrtfRet = SQRTF(((cEm3f *)esi0)->l_pl_378);
+  v2 = sqrtfRet;
+  *(float *)(esi0 + 0x410) = sqrtfRet;
   if ( *(float *)(esi0 + 0x40C) < 3600.0 )
   {
-    *(_WORD *)(esi0 + 0x4A8) = 0;
+    *(uint16_t *)(esi0 + 0x4A8) = 0;
     goto LABEL_18;
   }
   if ( *(float *)(esi0 + 0x40C) < 8750.0 )
   {
-    *(_WORD *)(esi0 + 0x4A8) = 1;
+    *(uint16_t *)(esi0 + 0x4A8) = 1;
     goto LABEL_18;
   }
   if ( *(float *)(esi0 + 0x40C) >= 14000.0 )
   {
     if ( *(float *)(esi0 + 0x40C) < 19500.0 )
     {
-      *(_WORD *)(esi0 + 0x4A8) = 3;
+      *(uint16_t *)(esi0 + 0x4A8) = 3;
       goto LABEL_18;
     }
     if ( *(float *)(esi0 + 0x40C) < 33000.0 )
     {
-      *(_WORD *)(esi0 + 0x4A8) = 4;
+      *(uint16_t *)(esi0 + 0x4A8) = 4;
       goto LABEL_18;
     }
     v3 = 5;
@@ -224,7 +222,7 @@ void __usercall em3f_moveRoute_16E3C0(int esi0@<esi>)
   {
     v3 = 2;
   }
-  *(_WORD *)(esi0 + 0x4A8) = v3;
+  *(uint16_t *)(esi0 + 0x4A8) = v3;
 LABEL_18:
   if ( v2 >= 900.0 )
   {
@@ -234,12 +232,12 @@ LABEL_18:
       {
         if ( v2 < 6500.0 )
         {
-          *(_WORD *)(esi0 + 0x4A6) = 3;
+          *(uint16_t *)(esi0 + 0x4A6) = 3;
           goto LABEL_30;
         }
         if ( v2 < 11000.0 )
         {
-          *(_WORD *)(esi0 + 0x4A6) = 4;
+          *(uint16_t *)(esi0 + 0x4A6) = 4;
           goto LABEL_30;
         }
         v4 = 5;
@@ -248,35 +246,35 @@ LABEL_18:
       {
         v4 = 2;
       }
-      *(_WORD *)(esi0 + 0x4A6) = v4;
+      *(uint16_t *)(esi0 + 0x4A6) = v4;
       goto LABEL_30;
     }
-    *(_WORD *)(esi0 + 0x4A6) = 1;
+    *(uint16_t *)(esi0 + 0x4A6) = 1;
   }
   else
   {
-    *(_WORD *)(esi0 + 0x4A6) = 0;
+    *(uint16_t *)(esi0 + 0x4A6) = 0;
   }
 LABEL_30:
   if ( *(float *)(esi0 + 0x430) <= 1.396263440450033 )
-    *(_DWORD *)(esi0 + 0x408) |= 0x100000u;
-  a1 = cModel::getPartsPtr((cModel *)esi0, 7)->world_70;
-  a2.x = pPL->pos_94.x;
-  a2.y = pPL->pos_94.y;
+    *(uint32_t *)(esi0 + 0x408) |= 0x100000u;
+  vec2 = cModel::getPartsPtr((cModel *)esi0, 7)->world_70;
+  vec3.x = pPL->pos_94.x;
+  vec3.y = pPL->pos_94.y;
   z = pPL->pos_94.z;
-  a2.y = a2.y + 1500.0;
-  a2.z = z;
-  v10 = Muku(&a1, &a2, *(float *)(esi0 + 0xA4), 3.1415927);
-  *(float *)(esi0 + 0x42C) = v10;
-  v6 = v10;
-  if ( v10 < 0.0 )
+  vec3.y = vec3.y + 1500.0;
+  vec3.z = z;
+  mukuRet2 = Muku(&vec2, &vec3, ((cEm3f *)esi0)->ang_A0.y, 3.1415927);
+  *(float *)(esi0 + 0x42C) = mukuRet2;
+  v6 = mukuRet2;
+  if ( mukuRet2 < 0.0 )
     v6 = -v6;
   v11 = v6;
   *(float *)(esi0 + 0x430) = v11;
-  *(float *)(esi0 + 0x414) = *(float *)(esi0 + 0x98) - pPL->pos_94.y;
-  if ( !cSatMgr::hitCheck(&EatMgr, &a1, &a2, &pCross, &pNorm, (SAT_TYPE)0, 0x4000u) )
-    *(_DWORD *)(esi0 + 0x408) |= 0x800000u;
-  *(float *)(esi0 + 0x494) = (double)*(__int16 *)(esi0 + 0x324) / (double)*(__int16 *)(esi0 + 0x326);
+  *(float *)(esi0 + 0x414) = ((cEm3f *)esi0)->pos_94.y - pPL->pos_94.y;
+  if ( !cSatMgr::hitCheck(&EatMgr, &vec2, &vec3, &pCross, &pNorm, (SAT_TYPE)0, 0x4000u) )
+    *(uint32_t *)(esi0 + 0x408) |= 0x800000u;
+  ((cEm3f *)esi0)->VitalRate_494 = (double)((cEm3f *)esi0)->hp_324 / (double)((cEm3f *)esi0)->hp_max_326;
 }
 
 //======================================================================
@@ -285,40 +283,41 @@ LABEL_30:
 // 1.1.0 FO: 0x0016DCD0 | RVA: 0x0016E8D0 | VA: 0x0056E8D0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: em3f_R0_Init
+// call: cObj41 *__usercall em3f_createTailObj_16E7F0@<eax>(cEm *a1@<esi>)
 //======================================================================
-cObj41 *__usercall em3f_createTailObj_16E7F0@<eax>(cEm *a1@<esi>)
+cObj41 *em3f_createTailObj_16E7F0(cEm *pEm)
 {
-  cModelInfo *v1; // eax
-  cModelInfo *v2; // eax
-  cModelInfo *v3; // eax
-  cObj41 *result; // eax
+  cModelInfo *modelInfo;
+  cModelInfo *modelInfo2;
+  cModelInfo *modelInfo3;
+  cObj41 *result;
 
   cModel::modelInit(
-    a1,
-    (cModelData *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 8)),
-    (uint32_t)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 5));
-  v1 = cModInfoMgr::create(
+    pEm,
+    (cModelData *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 8)),
+    (uint32_t)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 5));
+  modelInfo = cModInfoMgr::create(
          &ModInfoMgr,
-         (cModelData *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 9)),
-         (uint32_t)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 5));
-  LODWORD(a1[1].mat_C[2][0]) = v1;
-  if ( v1 )
-    cModel::addModel(a1, v1);
-  v2 = cModInfoMgr::create(
+         (cModelData *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 9)),
+         (uint32_t)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 5));
+  LODWORD(pEm[1].mat_C[2][0]) = modelInfo;
+  if ( modelInfo )
+    cModel::addModel(pEm, modelInfo);
+  modelInfo2 = cModInfoMgr::create(
          &ModInfoMgr,
-         (cModelData *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0xA)),
-         (uint32_t)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 5));
-  if ( v2 )
-    cModel::addModel(a1, v2);
-  v3 = cModInfoMgr::create(
+         (cModelData *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0xA)),
+         (uint32_t)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 5));
+  if ( modelInfo2 )
+    cModel::addModel(pEm, modelInfo2);
+  modelInfo3 = cModInfoMgr::create(
          &ModInfoMgr,
-         (cModelData *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0xB)),
-         (uint32_t)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 5));
-  if ( v3 )
-    cModel::addModel(a1, v3);
-  LODWORD(a1[1].l_mat_3C[1][2]) = SetObj41(a1, 0);
-  result = SetObj41(a1, 1u);
-  LODWORD(a1[1].l_mat_3C[1][3]) = result;
+         (cModelData *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0xB)),
+         (uint32_t)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 5));
+  if ( modelInfo3 )
+    cModel::addModel(pEm, modelInfo3);
+  LODWORD(pEm[1].l_mat_3C[1][2]) = SetObj41(pEm, 0);
+  result = SetObj41(pEm, 1u);
+  LODWORD(pEm[1].l_mat_3C[1][3]) = result;
   return result;
 }
 
@@ -328,8 +327,9 @@ cObj41 *__usercall em3f_createTailObj_16E7F0@<eax>(cEm *a1@<esi>)
 // 1.1.0 FO: 0x0016DDC0 | RVA: 0x0016E9C0 | VA: 0x0056E9C0 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: int __usercall sub_16E8E0@<eax>(int result@<eax>, float a2)
 //======================================================================
-int __usercall sub_16E8E0@<eax>(int result@<eax>, float a2)
+int sub_16E8E0(int result, float a2)
 {
   *(float *)(result + 0x47C) = *(float *)(result + 0x47C) + a2;
   return result;
@@ -340,8 +340,9 @@ int __usercall sub_16E8E0@<eax>(int result@<eax>, float a2)
 // FO: 0x0016DD00 | RVA: 0x0016E900 | VA: 0x0056E900 | address: VERIFIED
 // 1.1.0 FO: 0x0016DDE0 | RVA: 0x0016E9E0 | VA: 0x0056E9E0 | code: same
 // called by: nobody found
+// call: int __usercall noxref_16E9E0@<eax>(int result@<eax>)
 //======================================================================
-int __usercall noxref_16E9E0@<eax>(int result@<eax>)
+int noxref_16E9E0(int result)
 {
   *(float *)(result + 0x47C) = 0.0;
   return result;
@@ -352,8 +353,9 @@ int __usercall noxref_16E9E0@<eax>(int result@<eax>)
 // FO: 0x0016DD10 | RVA: 0x0016E910 | VA: 0x0056E910 | address: VERIFIED
 // 1.1.0 FO: 0x0016DDF0 | RVA: 0x0016E9F0 | VA: 0x0056E9F0 | code: same
 // called by: nobody found
+// call: int __usercall noxref_16E9F0@<eax>(int result@<eax>)
 //======================================================================
-int __usercall noxref_16E9F0@<eax>(int result@<eax>)
+int noxref_16E9F0(int result)
 {
   *(float *)(result + 0x480) = 0.0;
   return result;
@@ -365,19 +367,20 @@ int __usercall noxref_16E9F0@<eax>(int result@<eax>)
 // 1.1.0 FO: 0x0016DE00 | RVA: 0x0016EA00 | VA: 0x0056EA00 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: sub_179370
+// call: __fastcall
 //======================================================================
-void __fastcall em3f_calcDifficultyRate_16E920(int a1, int a2)
+void em3f_calcDifficultyRate_16E920(int a1, int em)
 {
-  double v2; // st7
-  float dynamicDifficultyLevel_4F98; // [esp+0h] [ebp-4h]
-  float v4; // [esp+0h] [ebp-4h]
+  double v2;
+  float dynamicDifficultyLevel;
+  float v4;
 
-  dynamicDifficultyLevel_4F98 = (float)pG->dynamicDifficultyLevel_4F98;
+  dynamicDifficultyLevel = (float)pG->dynamicDifficultyLevel_4F98;
   v2 = 0.0;
-  if ( dynamicDifficultyLevel_4F98 < 0.0 || (v2 = 10.0, dynamicDifficultyLevel_4F98 > 10.0) )
-    dynamicDifficultyLevel_4F98 = v2;
-  v4 = 10.0 - dynamicDifficultyLevel_4F98;
-  *(float *)(a2 + 0x480) = v4 * 3.0 + 30.0;
+  if ( dynamicDifficultyLevel < 0.0 || (v2 = 10.0, dynamicDifficultyLevel > 10.0) )
+    dynamicDifficultyLevel = v2;
+  v4 = 10.0 - dynamicDifficultyLevel;
+  *(float *)(em + 0x480) = v4 * 3.0 + 30.0;
 }
 
 //======================================================================
@@ -386,10 +389,10 @@ void __fastcall em3f_calcDifficultyRate_16E920(int a1, int a2)
 // 1.1.0 FO: 0x0016DE90 | RVA: 0x0016EA90 | VA: 0x0056EA90 | code: same
 // called by: nobody found
 //======================================================================
-int __cdecl noxref_16EA90(float a1)
+int noxref_16EA90(float a1)
 {
-  int v1; // ecx
-  float v3; // [esp+8h] [ebp+8h]
+  int v1;
+  float v3;
 
   v3 = *(float *)(v1 + 0x480) - a1;
   *(float *)(v1 + 0x480) = v3;
@@ -406,10 +409,11 @@ int __cdecl noxref_16EA90(float a1)
 // 1.1.0 FO: 0x0016DEE0 | RVA: 0x0016EAE0 | VA: 0x0056EAE0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: em3f_damageCheck_178900
+// call: BOOL __usercall compare_16EA00@<eax>(int a1@<eax>)
 //======================================================================
-BOOL __usercall compare_16EA00@<eax>(int a1@<eax>)
+BOOL compare_16EA00(int em3f)
 {
-  return *(float *)(a1 + 0x480) <= 0.0;
+  return ((cEm3f *)em3f)->WaitTimer_480 <= 0.0;
 }
 
 //======================================================================
@@ -417,12 +421,13 @@ BOOL __usercall compare_16EA00@<eax>(int a1@<eax>)
 // FO: 0x0016DE20 | RVA: 0x0016EA20 | VA: 0x0056EA20 | address: VERIFIED
 // 1.1.0 FO: 0x0016DF00 | RVA: 0x0016EB00 | VA: 0x0056EB00 | code: same
 // called by: nobody found
+// call: int __usercall noxref_16EB00@<eax>(int a1@<eax>)
 //======================================================================
-int __usercall noxref_16EB00@<eax>(int a1@<eax>)
+int noxref_16EB00(int a1)
 {
-  int result; // eax
+  int result;
 
-  switch ( *(_WORD *)(a1 + 0x4A0) )
+  switch ( *(uint16_t *)(a1 + 0x4A0) )
   {
     case 6:
     case 0xB:
@@ -450,23 +455,24 @@ int __usercall noxref_16EB00@<eax>(int a1@<eax>)
 // 1.1.0 FO: 0x0016DF60 | RVA: 0x0016EB60 | VA: 0x0056EB60 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: em3f_calcMotionSpeed_1718A0, sub_171690
+// call: BOOL __usercall em3f_isPlayerAimingAtMe_16EA80@<eax>(cEm *a1@<esi>)
 //======================================================================
-BOOL __usercall em3f_isPlayerAimingAtMe_16EA80@<eax>(cEm *a1@<esi>)
+BOOL em3f_isPlayerAimingAtMe_16EA80(cEm *em)
 {
-  cEm *m_SightEm_368; // eax
-  BOOL result; // eax
+  cEm *SightEm;
+  BOOL result;
 
   result = 0;
-  if ( !pPL->r_no_0_FC && pPL->r_no_1_FD == 6 && pG->weapon_no_4FC0 != 0x10 )
+  if ( !pPL->r_no_0_FC && pPL->r_no_1_FD == 6 && pG->weapon_no_4FC0 != WEP_KNIFE )
   {
     if ( cItemMgr::bulletNumCurrent(&ItemMgr) )
     {
-      if ( a1[1].mat_C[1][3] < 1.570796370506287 )
+      if ( em[1].mat_C[1][3] < 1.570796370506287 )
       {
-        m_SightEm_368 = pPL->Wep_7D8->m_pWep_34->m_SightEm_368;
-        if ( m_SightEm_368 )
+        SightEm = pPL->Wep_7D8->m_pWep_34->m_SightEm_368;
+        if ( SightEm )
         {
-          if ( m_SightEm_368 == a1 )
+          if ( SightEm == em )
             return 1;
         }
       }
@@ -481,17 +487,18 @@ BOOL __usercall em3f_isPlayerAimingAtMe_16EA80@<eax>(cEm *a1@<esi>)
 // 1.1.0 FO: 0x0016DFF0 | RVA: 0x0016EBF0 | VA: 0x0056EBF0 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: em3f_act_motion_177DB0
+// call: BOOL __usercall em3f_randomChance_16EB10@<eax>(int a1@<esi>)
 //======================================================================
-BOOL __usercall em3f_randomChance_16EB10@<eax>(int a1@<esi>)
+BOOL em3f_randomChance_16EB10(int em3f)
 {
-  BOOL result; // eax
-  float v2; // [esp+0h] [ebp-4h]
+  BOOL result;
+  float fRand0Ret;
 
   result = 0;
-  if ( *(_BYTE *)(a1 + 0x4B6) )
+  if ( *(uint8_t *)(em3f + 0x4B6) )
   {
-    v2 = fRand0_1();
-    if ( v2 <= (double)*(float *)(a1 + 0x494) )
+    fRand0Ret = fRand0_1();
+    if ( fRand0Ret <= (double)((cEm3f *)em3f)->VitalRate_494 )
       return 1;
   }
   return result;
@@ -503,24 +510,25 @@ BOOL __usercall em3f_randomChance_16EB10@<eax>(int a1@<esi>)
 // 1.1.0 FO: 0x0016E040 | RVA: 0x0016EC40 | VA: 0x0056EC40 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: em3f_helper_1777B0
+// call: __thiscall
 //======================================================================
-int __thiscall em3f_isLimitedZoneR51d_16EB60(int this)
+int em3f_isLimitedZoneR51d_16EB60(int this)
 {
-  if ( pG->curRoomId_4FAC == 0x51D && *(float *)(this + 0x98) < -300.0 && (*(_BYTE *)(this + 0x408) & 1) == 0 )
+  if ( pG->curRoomId_4FAC == ROOM_R51D && *(float *)(this + 0x98) < -300.0 && (*(uint8_t *)(this + 0x408) & 1) == 0 )
   {
-    if ( *(_BYTE *)(this + 0x4AF) )
+    if ( *(uint8_t *)(this + 0x4AF) )
     {
-      if ( *(_BYTE *)(this + 0x4AF) == 1 )
+      if ( *(uint8_t *)(this + 0x4AF) == 1 )
       {
-        if ( *(__int16 *)(this + 0x4A8) <= 3 )
+        if ( *(int16_t *)(this + 0x4A8) <= 3 )
           return 1;
       }
-      else if ( *(_BYTE *)(this + 0x4AF) == 2 && *(__int16 *)(this + 0x4A8) <= 4 )
+      else if ( *(uint8_t *)(this + 0x4AF) == 2 && *(int16_t *)(this + 0x4A8) <= 4 )
       {
         return 1;
       }
     }
-    else if ( *(__int16 *)(this + 0x4A8) <= 2 )
+    else if ( *(int16_t *)(this + 0x4A8) <= 2 )
     {
       return 1;
     }
@@ -535,13 +543,13 @@ int __thiscall em3f_isLimitedZoneR51d_16EB60(int this)
 // name: LIKELY (was unnamed in the original listing)
 // called by: em3f_act_motion_173D80, sub_179370
 //======================================================================
-BOOL __cdecl em3f_isWallAheadR51d_16EC00(int a1)
+BOOL em3f_isWallAheadR51d_16EC00(int a1)
 {
-  Vec pNorm; // [esp+0h] [ebp-28h] BYREF
-  Vec dst; // [esp+Ch] [ebp-1Ch] BYREF
-  Vec src; // [esp+18h] [ebp-10h] BYREF
+  Vec pNorm;
+  Vec dst;
+  Vec src;
 
-  if ( pG->curRoomId_4FAC != 0x51D )
+  if ( pG->curRoomId_4FAC != ROOM_R51D )
     return 0;
   src.x = 0.0;
   src.y = 500.0;
@@ -559,8 +567,9 @@ BOOL __cdecl em3f_isWallAheadR51d_16EC00(int a1)
 // FO: 0x0016E0E0 | RVA: 0x0016ECE0 | VA: 0x0056ECE0 | address: VERIFIED
 // 1.1.0 FO: 0x0016E1C0 | RVA: 0x0016EDC0 | VA: 0x0056EDC0 | code: same
 // called by: nobody found
+// call: uint32_t *__usercall noxref_16EDC0@<eax>(uint32_t *result@<eax>, int a2, int a3, int a4)
 //======================================================================
-_DWORD *__usercall noxref_16EDC0@<eax>(_DWORD *result@<eax>, int a2, int a3, int a4)
+uint32_t *noxref_16EDC0(uint32_t *result, int a2, int a3, int a4)
 {
   result[0x119] = a2;
   result[0x11A] = a3;
@@ -573,8 +582,9 @@ _DWORD *__usercall noxref_16EDC0@<eax>(_DWORD *result@<eax>, int a2, int a3, int
 // FO: 0x0016E110 | RVA: 0x0016ED10 | VA: 0x0056ED10 | address: VERIFIED
 // 1.1.0 FO: 0x0016E1F0 | RVA: 0x0016EDF0 | VA: 0x0056EDF0 | code: same
 // called by: nobody found
+// call: int __usercall noxref_16EDF0@<eax>(int result@<eax>, float a2)
 //======================================================================
-int __usercall noxref_16EDF0@<eax>(int result@<eax>, float a2)
+int noxref_16EDF0(int result, float a2)
 {
   *(float *)(result + 0x470) = a2;
   return result;
@@ -585,8 +595,9 @@ int __usercall noxref_16EDF0@<eax>(int result@<eax>, float a2)
 // FO: 0x0016E130 | RVA: 0x0016ED30 | VA: 0x0056ED30 | address: VERIFIED
 // 1.1.0 FO: 0x0016E210 | RVA: 0x0016EE10 | VA: 0x0056EE10 | code: same
 // called by: nobody found
+// call: int __usercall noxref_16EE10@<eax>(int result@<eax>, float a2)
 //======================================================================
-int __usercall noxref_16EE10@<eax>(int result@<eax>, float a2)
+int noxref_16EE10(int result, float a2)
 {
   *(float *)(result + 0x474) = a2;
   return result;
@@ -598,19 +609,20 @@ int __usercall noxref_16EE10@<eax>(int result@<eax>, float a2)
 // 1.1.0 FO: 0x0016E230 | RVA: 0x0016EE30 | VA: 0x0056EE30 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: em3f_act_R51dMovie_1759A0, em3f_act_motion_1744A0, em3f_act_motion_174660, em3f_act_motion_174890, em3f_act_motion_176010, em3f_act_motion_176210, em3f_act_motion_1780F0
+// call: int __usercall em3f_turnTimed_16ED50@<eax>(float *a1@<esi>)
 //======================================================================
-int __usercall em3f_turnTimed_16ED50@<eax>(float *a1@<esi>)
+int em3f_turnTimed_16ED50(float *a1)
 {
-  GLOBAL_WK *v1; // eax
-  float v3; // [esp+8h] [ebp-4h]
-  float v4; // [esp+8h] [ebp-4h]
+  GLOBAL_WK *game;
+  float deltaTime;
+  float v4;
 
   if ( a1[0x11D] <= 0.0 )
     return 0;
-  v1 = pG;
+  game = pG;
   a1[0x11D] = a1[0x11D] - pG->deltaTime_70;
-  v3 = a1[0x11C] * v1->deltaTime_70;
-  v4 = Muku((Vec *)(a1 + 0x25), (Vec *)(a1 + 0x119), a1[0x29], v3) + a1[0x29];
+  deltaTime = a1[0x11C] * game->deltaTime_70;
+  v4 = Muku((Vec *)(a1 + 0x25), (Vec *)(a1 + 0x119), a1[0x29], deltaTime) + a1[0x29];
   a1[0x29] = v4;
   a1[0x29] = LIMIT_ANGLE(v4);
   return 1;
@@ -622,27 +634,28 @@ int __usercall em3f_turnTimed_16ED50@<eax>(float *a1@<esi>)
 // 1.1.0 FO: 0x0016E2F0 | RVA: 0x0016EEF0 | VA: 0x0056EEF0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: cEm3f::move
+// call: cParts *__usercall em3f_helper_16EE10@<eax>(int a1@<esi>)
 //======================================================================
-cParts *__usercall em3f_helper_16EE10@<eax>(int a1@<esi>)
+cParts *em3f_helper_16EE10(int em3f)
 {
-  double v1; // st7
-  cParts *result; // eax
-  float v3; // [esp+8h] [ebp-4h]
+  double v1;
+  cParts *result;
+  float mukuRet;
 
-  if ( (*(_DWORD *)(a1 + 0x408) & 0x100) != 0 )
+  if ( (*(uint32_t *)(em3f + 0x408) & 0x100) != 0 )
   {
-    v3 = Muku((Vec *)(a1 + 0x94), &pPL->pos_94, *(float *)(a1 + 0xA4), 1.0471976);
-    v1 = *(float *)(a1 + 0x43C) * 0.8999999761581421 + v3 * 0.1000000014901161;
+    mukuRet = Muku((Vec *)(em3f + 0x94), &pPL->pos_94, ((cEm3f *)em3f)->ang_A0.y, 1.0471976);
+    v1 = ((cEm3f *)em3f)->NeckDirY_43C * 0.8999999761581421 + mukuRet * 0.1000000014901161;
   }
   else
   {
-    v1 = *(float *)(a1 + 0x43C) * 0.8999999761581421;
+    v1 = ((cEm3f *)em3f)->NeckDirY_43C * 0.8999999761581421;
   }
-  *(float *)(a1 + 0x43C) = v1;
-  result = cModel::getPartsPtr((cModel *)a1, 3);
+  ((cEm3f *)em3f)->NeckDirY_43C = v1;
+  result = cModel::getPartsPtr((cModel *)em3f, 3);
   result->flags_1C0 |= 0x40000000u;
-  result->unionStart_128.x = *(float *)(a1 + 0x438);
-  result->unionStart_128.y = *(float *)(a1 + 0x43C);
+  result->unionStart_128.x = ((cEm3f *)em3f)->NeckDirX_438;
+  result->unionStart_128.y = ((cEm3f *)em3f)->NeckDirY_43C;
   result->unionStart_128.z = 0.0;
   return result;
 }
@@ -653,33 +666,34 @@ cParts *__usercall em3f_helper_16EE10@<eax>(int a1@<esi>)
 // 1.1.0 FO: 0x0016E3C0 | RVA: 0x0016EFC0 | VA: 0x0056EFC0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: cEm3f::move
+// call: cParts *__usercall em3f_helper_16EEE0@<eax>(int a1@<esi>)
 //======================================================================
-cParts *__usercall em3f_helper_16EEE0@<eax>(int a1@<esi>)
+cParts *em3f_helper_16EEE0(int em3f)
 {
-  int v1; // eax
-  double v2; // st7
-  cParts *result; // eax
-  float v4; // [esp+8h] [ebp-4h]
+  int v1;
+  double v2;
+  cParts *result;
+  float mukuRet;
 
-  v1 = *(_DWORD *)(a1 + 0x408);
+  v1 = *(uint32_t *)(em3f + 0x408);
   if ( (v1 & 0x200) != 0 )
   {
-    v4 = Muku((Vec *)(a1 + 0x94), &pPL->pos_94, *(float *)(a1 + 0xA4), 1.3962635);
-    v2 = *(float *)(a1 + 0x440) * 0.8999999761581421 + v4 * 0.1000000014901161;
+    mukuRet = Muku((Vec *)(em3f + 0x94), &pPL->pos_94, ((cEm3f *)em3f)->ang_A0.y, 1.3962635);
+    v2 = ((cEm3f *)em3f)->WaistDirY_440 * 0.8999999761581421 + mukuRet * 0.1000000014901161;
 LABEL_5:
-    *(float *)(a1 + 0x440) = v2;
+    ((cEm3f *)em3f)->WaistDirY_440 = v2;
     goto LABEL_6;
   }
   if ( (v1 & 0x400) == 0 )
   {
-    v2 = *(float *)(a1 + 0x440) * 0.8999999761581421;
+    v2 = ((cEm3f *)em3f)->WaistDirY_440 * 0.8999999761581421;
     goto LABEL_5;
   }
 LABEL_6:
-  result = cModel::getPartsPtr((cModel *)a1, 1);
+  result = cModel::getPartsPtr((cModel *)em3f, 1);
   result->flags_1C0 |= 0x40000000u;
   result->unionStart_128.x = 0.0;
-  result->unionStart_128.y = *(float *)(a1 + 0x440);
+  result->unionStart_128.y = ((cEm3f *)em3f)->WaistDirY_440;
   result->unionStart_128.z = 0.0;
   return result;
 }
@@ -689,13 +703,14 @@ LABEL_6:
 // FO: 0x0016E3B0 | RVA: 0x0016EFB0 | VA: 0x0056EFB0 | address: VERIFIED
 // 1.1.0 FO: 0x0016E490 | RVA: 0x0016F090 | VA: 0x0056F090 | code: same
 // called by: nobody found
+// call: cParts *__usercall noxref_16F090@<eax>(cModel *a1@<esi>)
 //======================================================================
-cParts *__usercall noxref_16F090@<eax>(cModel *a1@<esi>)
+cParts *noxref_16F090(cModel *model)
 {
-  cParts *result; // eax
+  cParts *result;
 
-  result = cModel::getPartsPtr(a1, 1);
-  a1[1].Wall_norm_11C.x = 0.0;
+  result = cModel::getPartsPtr(model, 1);
+  model[1].Wall_norm_11C.x = 0.0;
   result->unionStart_128.x = 0.0;
   result->unionStart_128.y = 0.0;
   result->unionStart_128.z = 0.0;
@@ -708,25 +723,26 @@ cParts *__usercall noxref_16F090@<eax>(cModel *a1@<esi>)
 // 1.1.0 FO: 0x0016E4C0 | RVA: 0x0016F0C0 | VA: 0x0056F0C0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: em3f_act_R51dMovie_1759A0, em3f_act_motion_174890, em3f_act_motion_177DB0
+// call: void __usercall em3f_helper_16EFE0(int a1@<esi>)
 //======================================================================
-void __usercall em3f_helper_16EFE0(int a1@<esi>)
+void em3f_helper_16EFE0(int em3f)
 {
-  int v1; // eax
-  double v2; // st7
-  cParts *PartsPtr; // eax
-  float v4; // ecx
-  float v5; // edx
-  double v6; // st7
-  float src; // [esp+4h] [ebp-30h]
-  float v8; // [esp+4h] [ebp-30h]
-  float v9; // [esp+4h] [ebp-30h]
-  float v10; // [esp+8h] [ebp-2Ch]
-  float v11; // [esp+8h] [ebp-2Ch]
-  Vec a_b; // [esp+Ch] [ebp-28h] BYREF
-  Vec b; // [esp+18h] [ebp-1Ch] BYREF
-  Vec a; // [esp+24h] [ebp-10h] BYREF
+  int v1;
+  double v2;
+  cParts *PartsPtr;
+  float v4;
+  float v5;
+  double v6;
+  float src;
+  float sqrtfRet;
+  float atan2fRet;
+  float v10;
+  float v11;
+  Vec a_b;
+  Vec b;
+  Vec a;
 
-  v1 = *(__int16 *)(a1 + 0x4A0);
+  v1 = ((cEm3f *)em3f)->NowActNo_4A0;
   if ( v1 == 0xB )
   {
     v2 = 0.87266463;
@@ -735,7 +751,7 @@ void __usercall em3f_helper_16EFE0(int a1@<esi>)
   {
     if ( v1 == 0x11 )
     {
-      PartsPtr = cModel::getPartsPtr((cModel *)a1, 0xA);
+      PartsPtr = cModel::getPartsPtr((cModel *)em3f, 0xA);
       a = pPL->pos_94;
       a.y = a.y + 600.0;
       v2 = 1.0471976;
@@ -745,26 +761,26 @@ void __usercall em3f_helper_16EFE0(int a1@<esi>)
     v2 = 1.0471976;
   }
   a.x = pPL->pos_94.x;
-  v4 = *(float *)(a1 + 0x94);
+  v4 = ((cEm3f *)em3f)->pos_94.x;
   a.y = pPL->pos_94.y;
-  v5 = *(float *)(a1 + 0x98);
+  v5 = ((cEm3f *)em3f)->pos_94.y;
   a.z = pPL->pos_94.z;
-  b.z = *(float *)(a1 + 0x9C);
+  b.z = ((cEm3f *)em3f)->pos_94.z;
   b.y = v5;
   b.x = v4;
 LABEL_7:
   v10 = v2;
   PSVECSubtract(&a, &b, &a_b);
   src = a_b.z * a_b.z + a_b.x * a_b.x;
-  v8 = SQRTF(src);
-  v9 = atan2f(v8, a_b.y);
-  v11 = -v9 * (256.0 / v10);
+  sqrtfRet = SQRTF(src);
+  atan2fRet = atan2f(sqrtfRet, a_b.y);
+  v11 = -atan2fRet * (256.0 / v10);
   v6 = v11;
   if ( v11 > 255.0 )
-    v6 = (float)255.0;
+    v6 = 255.0f;
   if ( v6 < -255.0 )
     v6 = (float)-255.0;
-  *(float *)(a1 + 0x444) = v6;
+  *(float *)(em3f + 0x444) = v6;
 }
 
 //======================================================================
@@ -773,44 +789,45 @@ LABEL_7:
 // 1.1.0 FO: 0x0016E680 | RVA: 0x0016F280 | VA: 0x0056F280 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: em3f_act_R51dMovie_1759A0, em3f_act_motion_174890, em3f_act_motion_177DB0
+// call: int __usercall em3f_setMotion_16F1A0@<eax>( int a1@<esi>, uint16_t *pMot, uint16_t *a3, uint16_t *a4, uint16_t *pSeq, uint16_t *a6, uint16_t *a7, MOTION_FLAGS_mb attr, int a9)
 //======================================================================
-int __usercall em3f_setMotion_16F1A0@<eax>(
-        int a1@<esi>,
-        unsigned __int16 *pMot,
-        unsigned __int16 *a3,
-        unsigned __int16 *a4,
-        unsigned __int16 *pSeq,
-        unsigned __int16 *a6,
-        unsigned __int16 *a7,
+int em3f_setMotion_16F1A0(
+        int pEm,
+        uint16_t *pMot,
+        uint16_t *pMot2,
+        uint16_t *a4,
+        uint16_t *pSeq,
+        uint16_t *pSeq2,
+        uint16_t *a7,
         MOTION_FLAGS_mb attr,
-        int a9)
+        int hokan_time)
 {
-  double v9; // st6
-  int result; // eax
-  float v13; // [esp+0h] [ebp-14h]
-  float v14; // [esp+10h] [ebp-4h]
+  double v9;
+  int result;
+  float start_seq_frame;
+  float v14;
 
-  v9 = *(float *)(a1 + 0x444);
+  v9 = *(float *)(pEm + 0x444);
   if ( v9 < 0.0 )
     v9 = -v9;
-  *(_DWORD *)(a1 + 0x448) = a9;
-  *(_DWORD *)(a1 + 0x44C) = 0;
-  MotionSetCore((cModel *)a1, (MOTION_INFO *)(a1 + 0x1D8), pMot, pSeq, a9, attr, 0.0, 0);
-  if ( *(float *)(a1 + 0x444) >= 0.0 )
+  *(uint32_t *)(pEm + 0x448) = hokan_time;
+  *(uint32_t *)(pEm + 0x44C) = 0;
+  MotionSetCore((cModel *)pEm, (MOTION_INFO *)(pEm + 0x1D8), pMot, pSeq, hokan_time, attr, 0.0, 0);
+  if ( *(float *)(pEm + 0x444) >= 0.0 )
   {
-    a3 = a4;
-    a6 = a7;
+    pMot2 = a4;
+    pSeq2 = a7;
   }
-  v13 = (float)*(unsigned int *)(a1 + 0x44C);
-  MotionSetCore((cModel *)a1, (MOTION_INFO *)(a1 + 0x7E8), a3, a6, *(_BYTE *)(a1 + 0x448), attr, v13, 0);
-  *(_DWORD *)(a1 + 0x2A8) = a1 + 0x7E8;
+  start_seq_frame = (float)*(uint32_t *)(pEm + 0x44C);
+  MotionSetCore((cModel *)pEm, (MOTION_INFO *)(pEm + 0x7E8), pMot2, pSeq2, *(uint8_t *)(pEm + 0x448), attr, start_seq_frame, 0);
+  *(uint32_t *)(pEm + 0x2A8) = pEm + 0x7E8;
   v14 = v9;
-  *(float *)(a1 + 0x8B0) = v14 * 0.00390625;
-  result = *(_DWORD *)(a1 + 0x448);
+  *(float *)(pEm + 0x8B0) = v14 * 0.00390625;
+  result = *(uint32_t *)(pEm + 0x448);
   if ( result )
-    *(_DWORD *)(a1 + 0x448) = --result;
-  if ( ++*(_DWORD *)(a1 + 0x44C) >= (unsigned int)*(unsigned __int16 *)(a1 + 0x294) )
-    *(_DWORD *)(a1 + 0x44C) = 0;
+    *(uint32_t *)(pEm + 0x448) = --result;
+  if ( ++*(uint32_t *)(pEm + 0x44C) >= (uint32_t)((cEm3f *)pEm)->Motion_1D8.Seq_frame_num_BC )
+    *(uint32_t *)(pEm + 0x44C) = 0;
   return result;
 }
 
@@ -820,69 +837,70 @@ int __usercall em3f_setMotion_16F1A0@<eax>(
 // 1.1.0 FO: 0x0016E7C0 | RVA: 0x0016F3C0 | VA: 0x0056F3C0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: em3f_act_R51dMovie_1759A0
+// call: int __usercall em3f_attackLineHitCheck_16F2E0@<eax>(cEm *a1@<esi>)
 //======================================================================
-int __usercall em3f_attackLineHitCheck_16F2E0@<eax>(cEm *a1@<esi>)
+int em3f_attackLineHitCheck_16F2E0(cEm *em)
 {
-  cParts *PartsPtr; // edi
-  const float *v2; // edi
-  YARARE_INFO *m_pDamageYarare_18; // edi
-  float v5; // [esp+Ch] [ebp-60h]
-  uint32_t pAttr; // [esp+10h] [ebp-5Ch] BYREF
-  float v7; // [esp+14h] [ebp-58h]
-  ATK_INFO pAtk; // [esp+18h] [ebp-54h] BYREF
-  Vec pNorm; // [esp+28h] [ebp-44h] BYREF
-  Vec a; // [esp+34h] [ebp-38h] BYREF
-  Vec src; // [esp+40h] [ebp-2Ch] BYREF
-  Vec b; // [esp+4Ch] [ebp-20h] BYREF
-  ATK_INFO dst; // [esp+58h] [ebp-14h] BYREF
+  cParts *PartsPtr;
+  const float *mat;
+  YARARE_INFO *pDamageYarare;
+  float fRand1Ret;
+  uint32_t pAttr;
+  float src2;
+  ATK_INFO pAtk;
+  Vec pNorm;
+  Vec a;
+  Vec src;
+  Vec b;
+  ATK_INFO dst;
 
-  PartsPtr = cModel::getPartsPtr(a1, 0xA);
+  PartsPtr = cModel::getPartsPtr(em, 0xA);
   if ( !PartsPtr || pG->playerHpCur_4FB4 <= 0 || pPL->m_DmgInfo_328.m_Flag_4 || pPL->m_DmgInfo_328.m_Timer_5 )
     return 0;
-  v5 = fRand1_1();
-  v7 = fRand1_1();
+  fRand1Ret = fRand1_1();
+  src2 = fRand1_1();
   b.x = -68.0;
   b.y = -6.0;
-  v2 = PartsPtr->mat_C[0];
+  mat = PartsPtr->mat_C[0];
   b.z = 10.0;
-  src.x = v5 * 1000.0;
+  src.x = fRand1Ret * 1000.0;
   src.y = -50000.0;
-  src.z = 1000.0 * v7;
-  PSMTXMultVec((const float (*)[4])v2, &b, &b);
-  PSMTXMultVec((const float (*)[4])v2, &src, &src);
-  if ( BYTE1(a1[1].pos_old_110.y)
-    || (m_pDamageYarare_18 = EmAtkLineHitCk(&b, &src, &a, &pNorm, &pAttr)) == 0
+  src.z = 1000.0 * src2;
+  PSMTXMultVec((const float (*)[4])mat, &b, &b);
+  PSMTXMultVec((const float (*)[4])mat, &src, &src);
+  if ( BYTE1(em[1].pos_old_110.y)
+    || (pDamageYarare = EmAtkLineHitCk(&b, &src, &a, &pNorm, &pAttr)) == 0
     && (*(float *)&dst.dm_type_4 = 0.0,
         *(float *)&dst.power_8 = 1200.0,
         *(float *)&dst.dm_cnt_C = 400.0,
-        PSMTXMultVec(a1->mat_C, (const Vec *)&dst.dm_type_4, (Vec *)&dst.dm_type_4),
+        PSMTXMultVec(em->mat_C, (const Vec *)&dst.dm_type_4, (Vec *)&dst.dm_type_4),
         pAtk = stru_7F9320,
         !EmAtkHitCk2(&pAtk, (Vec *)&dst.dm_type_4, (Vec *)&dst.dm_type_4)) )
   {
     pAttr = cSatMgr::hitCheck(&SatMgr, &b, &src, &a, &pNorm, (SAT_TYPE)0, 0);
     if ( (pAttr & 0x1000000) != 0 )
     {
-      v7 = pNorm.z * pNorm.z + pNorm.x * pNorm.x;
-      SQRTF(v7);
+      src2 = pNorm.z * pNorm.z + pNorm.x * pNorm.x;
+      SQRTF(src2);
       PSVECSubtract(&a, &b, (Vec *)&dst.dm_type_4);
       EspSetGatling(b, *(Vec *)&dst.dm_type_4);
-      SndCall(8u, 0x2Cu, &a, a1->id_100, 0, a1);
+      SndCall(8u, 0x2Cu, &a, em->id_100, 0, em);
     }
     return 0;
   }
-  BYTE1(a1[1].pos_old_110.y) = 1;
+  BYTE1(em[1].pos_old_110.y) = 1;
   VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 7u, 1u);
   QuakeExec(0, 0, 5, 20.0, 2u);
-  EmPlBloodSet2(a1, &a, 1u, 0xFFu, 0xFFu);
+  EmPlBloodSet2(em, &a, 1u, 0xFFu, 0xFFu);
   dst = stru_7F9310;
-  if ( !m_pDamageYarare_18 )
+  if ( !pDamageYarare )
   {
-    m_pDamageYarare_18 = pPL->m_DmgInfo_328.m_pDamageYarare_18;
+    pDamageYarare = pPL->m_DmgInfo_328.m_pDamageYarare_18;
     dst = stru_7F9320;
   }
-  EmAtkSetDamagePL(m_pDamageYarare_18, &dst, &b, &src);
-  EstSet_0(a1, 0xFFFFFFFF, 0, 0, LOBYTE(a1[1].ang_A0.z), 0x2Cu, ESP_CORE_FLAG_NONE, 0, a1, 0);
-  SndCall(8u, 0x2Bu, &m_pDamageYarare_18->cross_C, a1->id_100, 0, a1);
+  EmAtkSetDamagePL(pDamageYarare, &dst, &b, &src);
+  EstSet_0(em, 0xFFFFFFFF, 0, 0, LOBYTE(em[1].ang_A0.z), 0x2Cu, ESP_CORE_FLAG_NONE, 0, em, 0);
+  SndCall(8u, 0x2Bu, &pDamageYarare->cross_C, em->id_100, 0, em);
   return 1;
 }
 
@@ -892,37 +910,38 @@ int __usercall em3f_attackLineHitCheck_16F2E0@<eax>(cEm *a1@<esi>)
 // 1.1.0 FO: 0x0016EBA0 | RVA: 0x0016F7A0 | VA: 0x0056F7A0 | code: same
 // name: UNKNOWN
 // called by: em3f_act_motion_179AC0, em3f_act_motion_179C30
+// call: __thiscall
 //======================================================================
-void __thiscall sub_16F6C0(int this)
+void sub_16F6C0(int this)
 {
-  int v1; // edx
+  int v1;
 
-  v1 = *(_DWORD *)(this + 0x2A8);
+  v1 = *(uint32_t *)(this + 0x2A8);
   if ( v1 == this + 0x7E8 )
   {
-    if ( *(_BYTE *)(this + 0x4B3) == 1 )
+    if ( *(uint8_t *)(this + 0x4B3) == 1 )
     {
       *(float *)(v1 + 0xC8) = *(float *)(v1 + 0xC8) + 0.5;
-      if ( *(float *)(*(_DWORD *)(this + 0x2A8) + 0xC8) >= 1.0 )
+      if ( *(float *)(*(uint32_t *)(this + 0x2A8) + 0xC8) >= 1.0 )
       {
-        *(_BYTE *)(this + 0x4B3) = 2;
-        *(float *)(*(_DWORD *)(this + 0x2A8) + 0xC8) = 1.0;
+        *(uint8_t *)(this + 0x4B3) = 2;
+        *(float *)(*(uint32_t *)(this + 0x2A8) + 0xC8) = 1.0;
       }
     }
-    else if ( *(_BYTE *)(this + 0x4B3) == 2 )
+    else if ( *(uint8_t *)(this + 0x4B3) == 2 )
     {
       *(float *)(v1 + 0xC8) = *(float *)(v1 + 0xC8) - 0.1000000014901161;
-      if ( *(float *)(*(_DWORD *)(this + 0x2A8) + 0xC8) <= 0.0 )
+      if ( *(float *)(*(uint32_t *)(this + 0x2A8) + 0xC8) <= 0.0 )
       {
-        *(_BYTE *)(this + 0x4B3) = 0;
-        *(float *)(*(_DWORD *)(this + 0x2A8) + 0xC8) = 0.0;
+        *(uint8_t *)(this + 0x4B3) = 0;
+        *(float *)(*(uint32_t *)(this + 0x2A8) + 0xC8) = 0.0;
       }
     }
     else
     {
-      *(_BYTE *)(this + 0x4B3) = 0;
-      *(float *)(*(_DWORD *)(this + 0x2A8) + 0xC8) = 0.0;
-      *(_DWORD *)(this + 0x2A8) = 0;
+      *(uint8_t *)(this + 0x4B3) = 0;
+      *(float *)(*(uint32_t *)(this + 0x2A8) + 0xC8) = 0.0;
+      *(uint32_t *)(this + 0x2A8) = 0;
     }
   }
 }
@@ -933,8 +952,9 @@ void __thiscall sub_16F6C0(int this)
 // 1.1.0 FO: 0x0016EC90 | RVA: 0x0016F890 | VA: 0x0056F890 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: int __usercall sub_16F7B0@<eax>(int result@<eax>, float a2)
 //======================================================================
-int __usercall sub_16F7B0@<eax>(int result@<eax>, float a2)
+int sub_16F7B0(int result, float a2)
 {
   *(float *)(result + 0x48C) = *(float *)(result + 0x48C) + a2;
   return result;
@@ -945,8 +965,9 @@ int __usercall sub_16F7B0@<eax>(int result@<eax>, float a2)
 // FO: 0x0016EBD0 | RVA: 0x0016F7D0 | VA: 0x0056F7D0 | address: VERIFIED
 // 1.1.0 FO: 0x0016ECB0 | RVA: 0x0016F8B0 | VA: 0x0056F8B0 | code: same
 // called by: nobody found
+// call: int __usercall noxref_16F8B0@<eax>(int result@<eax>)
 //======================================================================
-int __usercall noxref_16F8B0@<eax>(int result@<eax>)
+int noxref_16F8B0(int result)
 {
   *(float *)(result + 0x48C) = 0.0;
   return result;
@@ -958,25 +979,26 @@ int __usercall noxref_16F8B0@<eax>(int result@<eax>)
 // 1.1.0 FO: 0x0016ECC0 | RVA: 0x0016F8C0 | VA: 0x0056F8C0 | code: same
 // name: UNKNOWN
 // called by: em3f_damageCheck_178900
+// call: BOOL __usercall sub_16F7E0@<eax>(int a1@<eax>, float a2)
 //======================================================================
-BOOL __usercall sub_16F7E0@<eax>(int a1@<eax>, float a2)
+BOOL sub_16F7E0(int em3f, float a2)
 {
-  int v2; // edx
-  int v3; // ecx
-  float v5; // [esp+0h] [ebp-4h]
+  int v2;
+  int v3;
+  float v5;
 
-  v2 = *(_DWORD *)(a1 + 0x340);
-  if ( (*(_DWORD *)(a1 + 0x408) & 0x20000000) == 0 || !v2 )
+  v2 = *(uint32_t *)(em3f + 0x340);
+  if ( (*(uint32_t *)(em3f + 0x408) & 0x20000000) == 0 || !v2 )
     return 0;
-  v3 = *(__int16 *)(a1 + 0x4A0);
+  v3 = ((cEm3f *)em3f)->NowActNo_4A0;
   v5 = 75.0;
   if ( v3 == 6 )
     goto LABEL_10;
   if ( v3 == 0x14 )
   {
-    if ( *(_WORD *)(a1 + 0x4A2) != 6 )
+    if ( *(uint16_t *)(em3f + 0x4A2) != 6 )
     {
-      if ( *(_WORD *)(v2 + 0x26) != 5 )
+      if ( *(uint16_t *)(v2 + 0x26) != 5 )
         return 0;
       goto LABEL_11;
     }
@@ -984,11 +1006,11 @@ LABEL_10:
     v5 = 100.0;
     goto LABEL_11;
   }
-  if ( *(_WORD *)(v2 + 0x26) != 5 )
+  if ( *(uint16_t *)(v2 + 0x26) != 5 )
     return 0;
 LABEL_11:
-  *(float *)(a1 + 0x48C) = a2 + *(float *)(a1 + 0x48C);
-  return v5 <= (double)*(float *)(a1 + 0x48C);
+  ((cEm3f *)em3f)->CounterDmg_48C = a2 + ((cEm3f *)em3f)->CounterDmg_48C;
+  return v5 <= (double)((cEm3f *)em3f)->CounterDmg_48C;
 }
 
 //======================================================================
@@ -996,8 +1018,9 @@ LABEL_11:
 // FO: 0x0016EC90 | RVA: 0x0016F890 | VA: 0x0056F890 | address: VERIFIED
 // 1.1.0 FO: 0x0016ED70 | RVA: 0x0016F970 | VA: 0x0056F970 | code: same
 // called by: nobody found
+// call: int __usercall noxref_16F970@<eax>(int result@<eax>, float a2)
 //======================================================================
-int __usercall noxref_16F970@<eax>(int result@<eax>, float a2)
+int noxref_16F970(int result, float a2)
 {
   *(float *)(result + 0x490) = *(float *)(result + 0x490) + a2;
   return result;
@@ -1008,8 +1031,9 @@ int __usercall noxref_16F970@<eax>(int result@<eax>, float a2)
 // FO: 0x0016ECB0 | RVA: 0x0016F8B0 | VA: 0x0056F8B0 | address: VERIFIED
 // 1.1.0 FO: 0x0016ED90 | RVA: 0x0016F990 | VA: 0x0056F990 | code: same
 // called by: nobody found
+// call: int __usercall noxref_16F990@<eax>(int result@<eax>)
 //======================================================================
-int __usercall noxref_16F990@<eax>(int result@<eax>)
+int noxref_16F990(int result)
 {
   *(float *)(result + 0x490) = 0.0;
   return result;
@@ -1020,8 +1044,9 @@ int __usercall noxref_16F990@<eax>(int result@<eax>)
 // FO: 0x0016ECC0 | RVA: 0x0016F8C0 | VA: 0x0056F8C0 | address: VERIFIED
 // 1.1.0 FO: 0x0016EDA0 | RVA: 0x0016F9A0 | VA: 0x0056F9A0 | code: same
 // called by: nobody found
+// call: BOOL __usercall noxref_16F9A0@<eax>(int a1@<eax>)
 //======================================================================
-BOOL __usercall noxref_16F9A0@<eax>(int a1@<eax>)
+BOOL noxref_16F9A0(int a1)
 {
   return *(float *)(a1 + 0x490) >= 125.0;
 }
@@ -1032,12 +1057,13 @@ BOOL __usercall noxref_16F9A0@<eax>(int a1@<eax>)
 // 1.1.0 FO: 0x0016EDD0 | RVA: 0x0016F9D0 | VA: 0x0056F9D0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: cEm3f::move
+// call: __thiscall
 //======================================================================
-void __thiscall cEm3f_move_helper_16F8F0(int this)
+void cEm3f_move_helper_16F8F0(int this)
 {
-  float v1; // [esp+0h] [ebp-4h]
+  float v1;
 
-  if ( *(__int16 *)(this + 0x324) > 0 && (*(_DWORD *)(this + 0x408) & 0x1000) == 0 )
+  if ( *(int16_t *)(this + 0x324) > 0 && (*(uint32_t *)(this + 0x408) & 0x1000) == 0 )
   {
     v1 = *(float *)(this + 0x490) - 0.2000000029802322;
     *(float *)(this + 0x490) = v1;
@@ -1052,24 +1078,25 @@ void __thiscall cEm3f_move_helper_16F8F0(int this)
 // 1.1.0 FO: 0x0016EE40 | RVA: 0x0016FA40 | VA: 0x0056FA40 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: em3f_helper_1777B0
+// call: BOOL __usercall em3f_isOnScreen_16F960@<eax>(cModel *a1@<esi>)
 //======================================================================
-BOOL __usercall em3f_isOnScreen_16F960@<eax>(cModel *a1@<esi>)
+BOOL em3f_isOnScreen_16F960(cModel *model)
 {
-  Vec world_70; // [esp-10h] [ebp-20h]
-  Vec v3; // [esp-10h] [ebp-20h]
-  Vec v4; // [esp-10h] [ebp-20h]
-  Vec pos2d; // [esp+0h] [ebp-10h] BYREF
+  Vec world;
+  Vec pos3d;
+  Vec pos3d2;
+  Vec pos2d;
 
-  if ( GetScreenPos(a1->pos_94, &pos2d) && pos2d.x > 0.0 && pos2d.x < 512.0 && pos2d.y > 0.0 && pos2d.y < 448.0 )
+  if ( GetScreenPos(model->pos_94, &pos2d) && pos2d.x > 0.0 && pos2d.x < 512.0 && pos2d.y > 0.0 && pos2d.y < 448.0 )
     return 1;
-  world_70 = cModel::getPartsPtr(a1, 4)->world_70;
-  if ( GetScreenPos(world_70, &pos2d) && pos2d.x > 0.0 && pos2d.x < 512.0 && pos2d.y > 0.0 && pos2d.y < 448.0 )
+  world = cModel::getPartsPtr(model, 4)->world_70;
+  if ( GetScreenPos(world, &pos2d) && pos2d.x > 0.0 && pos2d.x < 512.0 && pos2d.y > 0.0 && pos2d.y < 448.0 )
     return 1;
-  v3 = cModel::getPartsPtr(a1, 8)->world_70;
-  if ( GetScreenPos(v3, &pos2d) && pos2d.x > 0.0 && pos2d.x < 512.0 && pos2d.y > 0.0 && pos2d.y < 448.0 )
+  pos3d = cModel::getPartsPtr(model, 8)->world_70;
+  if ( GetScreenPos(pos3d, &pos2d) && pos2d.x > 0.0 && pos2d.x < 512.0 && pos2d.y > 0.0 && pos2d.y < 448.0 )
     return 1;
-  v4 = cModel::getPartsPtr(a1, 0xE)->world_70;
-  return GetScreenPos(v4, &pos2d) && pos2d.x > 0.0 && pos2d.x < 512.0 && pos2d.y > 0.0 && pos2d.y < 448.0;
+  pos3d2 = cModel::getPartsPtr(model, 0xE)->world_70;
+  return GetScreenPos(pos3d2, &pos2d) && pos2d.x > 0.0 && pos2d.x < 512.0 && pos2d.y > 0.0 && pos2d.y < 448.0;
 }
 
 //======================================================================
@@ -1078,8 +1105,9 @@ BOOL __usercall em3f_isOnScreen_16F960@<eax>(cModel *a1@<esi>)
 // 1.1.0 FO: 0x0016F0E0 | RVA: 0x0016FCE0 | VA: 0x0056FCE0 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
+// call: BOOL __usercall em3f_isPlayerAboveMe_16FC00@<eax>(int a1@<eax>)
 //======================================================================
-BOOL __usercall em3f_isPlayerAboveMe_16FC00@<eax>(int a1@<eax>)
+BOOL em3f_isPlayerAboveMe_16FC00(int a1)
 {
   return *(float *)(a1 + 0x98) <= -300.0 && pPL->pos_94.y >= 2000.0;
 }
@@ -1089,8 +1117,9 @@ BOOL __usercall em3f_isPlayerAboveMe_16FC00@<eax>(int a1@<eax>)
 // FO: 0x0016F050 | RVA: 0x0016FC50 | VA: 0x0056FC50 | address: VERIFIED
 // 1.1.0 FO: 0x0016F130 | RVA: 0x0016FD30 | VA: 0x0056FD30 | code: same
 // called by: nobody found
+// call: BOOL __usercall noxref_16FD30@<eax>(int a1@<eax>)
 //======================================================================
-BOOL __usercall noxref_16FD30@<eax>(int a1@<eax>)
+BOOL noxref_16FD30(int a1)
 {
   return *(float *)(a1 + 0x98) >= 2000.0 && pPL->pos_94.y <= -300.0;
 }
@@ -1102,19 +1131,19 @@ BOOL __usercall noxref_16FD30@<eax>(int a1@<eax>)
 // name: GUESS (was unnamed in the original listing)
 // called by: em3f_act_motion_173D80, em3f_act_motion_1780F0, em3f_attackHitCheck_B_172960, em3f_helper_172F30, em3f_helper_176C50, em3f_helper_1777B0, sub_179370
 //======================================================================
-BOOL __cdecl em3f_isPlayerReachable_16FCA0(char a1)
+BOOL em3f_isPlayerReachable_16FCA0(char a1)
 {
-  int v1; // ecx
-  double v2; // st6
-  double v3; // st5
-  double v4; // st6
-  bool v6; // c0
-  bool v7; // c3
-  double v8; // st6
-  double v9; // st7
-  double v10; // st6
-  float v11; // [esp+4h] [ebp-4h]
-  float v12; // [esp+4h] [ebp-4h]
+  int v1;
+  double v2;
+  double v3;
+  double v4;
+  bool flag;
+  bool flag2;
+  double v8;
+  double v9;
+  double v10;
+  float v11;
+  float v12;
 
   v2 = *(float *)(v1 + 0x414);
   if ( v2 < 0.0 )
@@ -1137,10 +1166,10 @@ BOOL __cdecl em3f_isPlayerReachable_16FCA0(char a1)
   }
   else
   {
-    v6 = v3 < v4;
-    v7 = v3 == v4;
+    flag = v3 < v4;
+    flag2 = v3 == v4;
     v8 = v11;
-    if ( v6 || v7 )
+    if ( flag || flag2 )
       return 1;
   }
   if ( !a1 )
@@ -1176,24 +1205,25 @@ LABEL_19:
 // 1.1.0 FO: 0x0016F2F0 | RVA: 0x0016FEF0 | VA: 0x0056FEF0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: em3f_act_motion_1751C0, em3f_act_motion_1755B0
+// call: __fastcall
 //======================================================================
-void __fastcall em3f_helper_16FE10(int a1, int a2)
+void em3f_helper_16FE10(int a1, int em3f)
 {
-  cPlayer *v2; // edi
-  Vec *p_pos_94; // ecx
+  cPlayer *player;
+  Vec *p_pos;
 
-  v2 = pPL;
-  p_pos_94 = &pPL->pos_94;
-  if ( pPL->pos_94.x >= 1200.0 && p_pos_94->x <= 4300.0 && pPL->pos_94.z >= -12800.0 && pPL->pos_94.z <= -11100.0 )
+  player = pPL;
+  p_pos = &pPL->pos_94;
+  if ( pPL->pos_94.x >= 1200.0 && p_pos->x <= 4300.0 && pPL->pos_94.z >= -12800.0 && pPL->pos_94.z <= -11100.0 )
   {
-    *(float *)(a2 + 0x94) = p_pos_94->x;
-    *(float *)(a2 + 0x9C) = v2->pos_94.z;
-    v2 = pPL;
+    ((cEm3f *)em3f)->pos_94.x = p_pos->x;
+    ((cEm3f *)em3f)->pos_94.z = player->pos_94.z;
+    player = pPL;
   }
-  if ( p_pos_94->x >= 0.0 && p_pos_94->x <= 1100.0 && v2->pos_94.z >= -11100.0 && v2->pos_94.z <= -4500.0 )
+  if ( p_pos->x >= 0.0 && p_pos->x <= 1100.0 && player->pos_94.z >= -11100.0 && player->pos_94.z <= -4500.0 )
   {
-    *(float *)(a2 + 0x94) = p_pos_94->x;
-    *(float *)(a2 + 0x9C) = v2->pos_94.z;
+    ((cEm3f *)em3f)->pos_94.x = p_pos->x;
+    ((cEm3f *)em3f)->pos_94.z = player->pos_94.z;
   }
 }
 
@@ -1204,10 +1234,10 @@ void __fastcall em3f_helper_16FE10(int a1, int a2)
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-void __cdecl em3f_accelerate_16FF10(float a1, float a2)
+void em3f_accelerate_16FF10(float a1, float a2)
 {
-  int v2; // ecx
-  float v3; // [esp+8h] [ebp+8h]
+  int v2;
+  float v3;
 
   v3 = pG->deltaTime_70 * a1 + *(float *)(v2 + 0x498);
   *(float *)(v2 + 0x498) = v3;
@@ -1223,10 +1253,10 @@ void __cdecl em3f_accelerate_16FF10(float a1, float a2)
 // name: LIKELY (was unnamed in the original listing)
 // called by: em3f_act_motion_173D80
 //======================================================================
-void __cdecl em3f_decelerate_16FF60(float a1, float a2)
+void em3f_decelerate_16FF60(float a1, float a2)
 {
-  int v2; // ecx
-  float v3; // [esp+8h] [ebp+8h]
+  int v2;
+  float v3;
 
   v3 = *(float *)(v2 + 0x498) - pG->deltaTime_70 * a1;
   *(float *)(v2 + 0x498) = v3;
@@ -1241,8 +1271,9 @@ void __cdecl em3f_decelerate_16FF60(float a1, float a2)
 // 1.1.0 FO: 0x0016F490 | RVA: 0x00170090 | VA: 0x00570090 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: int __usercall clear1Fields_16FFB0@<eax>(int result@<eax>)
 //======================================================================
-int __usercall clear1Fields_16FFB0@<eax>(int result@<eax>)
+int clear1Fields_16FFB0(int result)
 {
   *(float *)(result + 0x498) = 0.0;
   return result;
@@ -1254,22 +1285,23 @@ int __usercall clear1Fields_16FFB0@<eax>(int result@<eax>)
 // 1.1.0 FO: 0x0016F4A0 | RVA: 0x001700A0 | VA: 0x005700A0 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: em3f_act_motion_173D80, em3f_act_motion_176210, em3f_act_motion_1780F0
+// call: void __usercall em3f_moveForward_16FFC0(int a1@<esi>)
 //======================================================================
-void __usercall em3f_moveForward_16FFC0(int a1@<esi>)
+void em3f_moveForward_16FFC0(int em3f)
 {
-  Vec b; // [esp+4h] [ebp-40h] BYREF
-  Mtx m; // [esp+10h] [ebp-34h] BYREF
+  Vec b;
+  Mtx m;
 
-  if ( *(float *)(a1 + 0x498) > 0.0 )
+  if ( ((cEm3f *)em3f)->AcceleRate_498 > 0.0 )
   {
     b.x = 0.0;
     b.y = 0.0;
-    b.z = *(float *)(a1 + 0x498);
+    b.z = ((cEm3f *)em3f)->AcceleRate_498;
     PSVECScale(&b, &b, pG->deltaTime_70);
     PSMTXIdentity_0(m);
-    RotMatrix(m, (Vec *)(a1 + 0xA0));
+    RotMatrix(m, (Vec *)(em3f + 0xA0));
     PSMTXMultVec(m, &b, &b);
-    PSVECAdd((const Vec *)(a1 + 0x94), &b, (Vec *)(a1 + 0x94));
+    PSVECAdd((const Vec *)(em3f + 0x94), &b, (Vec *)(em3f + 0x94));
   }
 }
 
@@ -1279,10 +1311,11 @@ void __usercall em3f_moveForward_16FFC0(int a1@<esi>)
 // 1.1.0 FO: 0x0016F570 | RVA: 0x00170170 | VA: 0x00570170 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: int __usercall clear1Fields_170090@<eax>(int result@<eax>)
 //======================================================================
-int __usercall clear1Fields_170090@<eax>(int result@<eax>)
+int clear1Fields_170090(int result)
 {
-  *(_BYTE *)(result + 0x4AF) = 0;
+  *(uint8_t *)(result + 0x4AF) = 0;
   return result;
 }
 
@@ -1292,10 +1325,11 @@ int __usercall clear1Fields_170090@<eax>(int result@<eax>)
 // 1.1.0 FO: 0x0016F580 | RVA: 0x00170180 | VA: 0x00570180 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: int __usercall sub_1700A0@<eax>(int result@<eax>)
 //======================================================================
-int __usercall sub_1700A0@<eax>(int result@<eax>)
+int sub_1700A0(int result)
 {
-  *(_BYTE *)(result + 0x4AF) = 1;
+  *(uint8_t *)(result + 0x4AF) = 1;
   return result;
 }
 
@@ -1305,15 +1339,16 @@ int __usercall sub_1700A0@<eax>(int result@<eax>)
 // 1.1.0 FO: 0x0016F590 | RVA: 0x00170190 | VA: 0x00570190 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: sub_179370
+// call: int __usercall em3f_selectActionRandom_1700B0@<eax>(int a1@<esi>)
 //======================================================================
-int __usercall em3f_selectActionRandom_1700B0@<eax>(int a1@<esi>)
+int em3f_selectActionRandom_1700B0(int em)
 {
-  unsigned __int8 v1; // cl
-  int result; // eax
-  _DWORD v3[4]; // [esp+4h] [ebp-44h]
-  _DWORD v4[4]; // [esp+14h] [ebp-34h]
-  _DWORD v5[4]; // [esp+24h] [ebp-24h]
-  _DWORD v6[4]; // [esp+34h] [ebp-14h]
+  uint8_t v1;
+  int result;
+  uint32_t v3[4];
+  uint32_t v4[4];
+  uint32_t v5[4];
+  uint32_t v6[4];
 
   v4[0] = 0x100;
   v4[1] = 1;
@@ -1332,41 +1367,41 @@ int __usercall em3f_selectActionRandom_1700B0@<eax>(int a1@<esi>)
   v3[2] = 0x2010201;
   v3[3] = 0x2010101;
   v1 = Rnd() & 0xF;
-  if ( *(float *)(a1 + 0x494) >= 0.25 )
+  if ( *(float *)(em + 0x494) >= 0.25 )
   {
-    if ( *(float *)(a1 + 0x494) >= 0.5 )
+    if ( *(float *)(em + 0x494) >= 0.5 )
     {
-      if ( *(float *)(a1 + 0x494) >= 0.75 )
-        LOBYTE(result) = *((_BYTE *)v3 + v1);
+      if ( *(float *)(em + 0x494) >= 0.75 )
+        LOBYTE(result) = *((uint8_t *)v3 + v1);
       else
-        LOBYTE(result) = *((_BYTE *)v5 + v1);
+        LOBYTE(result) = *((uint8_t *)v5 + v1);
     }
     else
     {
-      LOBYTE(result) = *((_BYTE *)v6 + v1);
+      LOBYTE(result) = *((uint8_t *)v6 + v1);
     }
   }
   else
   {
-    LOBYTE(result) = *((_BYTE *)v4 + v1);
+    LOBYTE(result) = *((uint8_t *)v4 + v1);
   }
-  result = (unsigned __int8)result;
-  if ( (_BYTE)result )
+  result = (uint8_t)result;
+  if ( (uint8_t)result )
   {
-    result = (unsigned __int8)result - 1;
+    result = (uint8_t)result - 1;
     if ( result )
     {
       if ( !--result )
-        *(_BYTE *)(a1 + 0x4AF) = 2;
+        *(uint8_t *)(em + 0x4AF) = 2;
     }
     else
     {
-      *(_BYTE *)(a1 + 0x4AF) = 1;
+      *(uint8_t *)(em + 0x4AF) = 1;
     }
   }
   else
   {
-    *(_BYTE *)(a1 + 0x4AF) = 0;
+    *(uint8_t *)(em + 0x4AF) = 0;
   }
   return result;
 }
@@ -1377,21 +1412,22 @@ int __usercall em3f_selectActionRandom_1700B0@<eax>(int a1@<esi>)
 // 1.1.0 FO: 0x0016F720 | RVA: 0x00170320 | VA: 0x00570320 | code: same
 // name: UNKNOWN
 // called by: em3f_R0_Init, em3f_act_R51dMovie_1759A0, em3f_act_motion_173B00, em3f_act_motion_173C50, em3f_act_motion_173D80, em3f_act_motion_174210, em3f_act_motion_1742F0, em3f_act_motion_1744A0 (+26 more)
+// call: int __usercall sub_170240@<eax>(int a1@<edi>)
 //======================================================================
-int __usercall sub_170240@<eax>(int a1@<edi>)
+int sub_170240(int em3f)
 {
-  _BYTE *v1; // eax
-  float *v2; // ecx
-  int v3; // esi
+  uint8_t *v1;
+  float *v2;
+  int v3;
 
-  v1 = (_BYTE *)(a1 + 0x508);
-  v2 = (float *)(a1 + 0x4E0);
+  v1 = (uint8_t *)(em3f + 0x508);
+  v2 = (float *)(em3f + 0x4E0);
   v3 = 8;
   do
   {
     *v2 = 0.0;
-    v2[0xFFFFFFF8] = 0.0;
-    v1[0xFFFFFFF8] = 0;
+    v2[-8] = 0.0;
+    v1[-8] = 0;
     *v1 = 0;
     v1[8] = 0;
     v1[0x3B8] = 0;
@@ -1400,7 +1436,7 @@ int __usercall sub_170240@<eax>(int a1@<edi>)
     --v3;
   }
   while ( v3 );
-  *(_WORD *)(a1 + 0x518) = 0;
+  *(uint16_t *)(em3f + 0x518) = 0;
   return 0;
 }
 
@@ -1410,21 +1446,22 @@ int __usercall sub_170240@<eax>(int a1@<edi>)
 // 1.1.0 FO: 0x0016F770 | RVA: 0x00170370 | VA: 0x00570370 | code: same
 // name: UNKNOWN
 // called by: em3f_act_R51dMovie_1759A0, em3f_act_motion_173B00, em3f_act_motion_173C50, em3f_act_motion_173D80, em3f_act_motion_174210, em3f_act_motion_1742F0, em3f_act_motion_1744A0, em3f_act_motion_174660 (+25 more)
+// call: int __usercall sub_170290@<eax>(int a1@<eax>, char a2, float a3, char a4, char a5)
 //======================================================================
-int __usercall sub_170290@<eax>(int a1@<eax>, char a2, float a3, char a4, char a5)
+int sub_170290(int em3f, char a2, float a3, char a4, char a5)
 {
-  int v6; // ecx
+  int v6;
 
-  if ( *(__int16 *)(a1 + 0x518) >= 8 )
+  if ( *(int16_t *)(em3f + 0x518) >= 8 )
     return 0;
-  v6 = *(unsigned __int8 *)(a1 + 0x518);
-  *(_DWORD *)(a1 + 4 * v6 + 0x4C0) = *(_DWORD *)(a1 + 0x1D8);
-  *(_BYTE *)(v6 + a1 + 0x500) = a2;
-  *(float *)(a1 + 4 * v6 + 0x4E0) = a3;
-  *(_BYTE *)(v6 + a1 + 0x510) = a4;
-  *(_BYTE *)(v6 + a1 + 0x508) = 0;
-  *(_BYTE *)(v6 + a1 + 0x8C0) = a5;
-  ++*(_WORD *)(a1 + 0x518);
+  v6 = *(uint8_t *)(em3f + 0x518);
+  *(uint32_t *)(em3f + 4 * v6 + 0x4C0) = *(uint32_t *)(em3f + 0x1D8);
+  *(uint8_t *)(v6 + em3f + 0x500) = a2;
+  *(float *)(em3f + 4 * v6 + 0x4E0) = a3;
+  *(uint8_t *)(v6 + em3f + 0x510) = a4;
+  *(uint8_t *)(v6 + em3f + 0x508) = 0;
+  *(uint8_t *)(v6 + em3f + 0x8C0) = a5;
+  ++*(uint16_t *)(em3f + 0x518);
   return 1;
 }
 
@@ -1434,48 +1471,49 @@ int __usercall sub_170290@<eax>(int a1@<eax>, char a2, float a3, char a4, char a
 // 1.1.0 FO: 0x0016F7F0 | RVA: 0x001703F0 | VA: 0x005703F0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: cEm3f::move
+// call: int __usercall em3f_playMotionSounds_170310@<eax>(int a1@<esi>)
 //======================================================================
-int __usercall em3f_playMotionSounds_170310@<eax>(int a1@<esi>)
+int em3f_playMotionSounds_170310(int pMod)
 {
-  int result; // eax
-  int v2; // edi
-  float *i; // ebx
-  int v4; // eax
-  uint32_t v5; // eax
+  int result;
+  int v2;
+  float *i;
+  int v4;
+  uint32_t sndCallRet;
 
   result = 0;
   v2 = 0;
-  if ( *(__int16 *)(a1 + 0x518) > 0 )
+  if ( *(int16_t *)(pMod + 0x518) > 0 )
   {
-    for ( i = (float *)(a1 + 0x4E0); ; ++i )
+    for ( i = (float *)(pMod + 0x4E0); ; ++i )
     {
-      v4 = *((_DWORD *)i + 0xFFFFFFF8);
-      if ( v4 && v4 == *(_DWORD *)(a1 + 0x1D8) )
+      v4 = *((uint32_t *)i + 0xFFFFFFF8);
+      if ( v4 && v4 == *(uint32_t *)(pMod + 0x1D8) )
       {
-        if ( !*(_BYTE *)(v2 + a1 + 0x508) )
+        if ( !*(uint8_t *)(v2 + pMod + 0x508) )
           goto LABEL_9;
-        if ( (*(_BYTE *)(v2 + a1 + 0x510) & 1) != 0 && *(float *)(a1 + 0x1FC) <= (double)*i )
+        if ( (*(uint8_t *)(v2 + pMod + 0x510) & 1) != 0 && ((cEm3f *)pMod)->Motion_1D8.Mot_frame_24 <= (double)*i )
           break;
       }
 LABEL_13:
-      result = *(__int16 *)(a1 + 0x518);
+      result = *(int16_t *)(pMod + 0x518);
       if ( ++v2 >= result )
         return result;
     }
-    *(_BYTE *)(v2 + a1 + 0x508) = 0;
+    *(uint8_t *)(v2 + pMod + 0x508) = 0;
 LABEL_9:
-    if ( *(float *)(a1 + 0x1FC) >= (double)*i )
+    if ( ((cEm3f *)pMod)->Motion_1D8.Mot_frame_24 >= (double)*i )
     {
-      v5 = SndCall(
+      sndCallRet = SndCall(
              8u,
-             *(unsigned __int8 *)(v2 + a1 + 0x500),
-             (Vec *)(a1 + 0x94),
-             *(_BYTE *)(a1 + 0x100),
+             *(uint8_t *)(v2 + pMod + 0x500),
+             (Vec *)(pMod + 0x94),
+             ((cEm3f *)pMod)->id_100,
              0,
-             (cModel *)a1);
-      if ( *(_BYTE *)(v2 + a1 + 0x8C0) == 1 )
-        *(_DWORD *)(a1 + 0x8BC) = v5;
-      *(_BYTE *)(v2 + a1 + 0x508) = 1;
+             (cModel *)pMod);
+      if ( *(uint8_t *)(v2 + pMod + 0x8C0) == 1 )
+        *(uint32_t *)(pMod + 0x8BC) = sndCallRet;
+      *(uint8_t *)(v2 + pMod + 0x508) = 1;
     }
     goto LABEL_13;
   }
@@ -1488,16 +1526,17 @@ LABEL_9:
 // 1.1.0 FO: 0x0016F900 | RVA: 0x00170500 | VA: 0x00570500 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: em3f_act_motion_17B0B0
+// call: void __usercall em3f_setEffect_170420(uint32_t result@<eax>)
 //======================================================================
-void __usercall em3f_setEffect_170420(uint32_t result@<eax>)
+void em3f_setEffect_170420(uint32_t result)
 {
-  if ( (++*(_BYTE *)(result + 0x4B2) & 1) != 0 )
+  if ( (++*(uint8_t *)(result + 0x4B2) & 1) != 0 )
     EstSet_0(
       (cModel *)result,
       0xFFFFFFFF,
       0,
       0,
-      *(unsigned __int8 *)(result + 0x4B0),
+      ((cEm3f *)result)->Eff_4B0,
       0xAu,
       ESP_CORE_FLAG_NONE,
       0,
@@ -1511,15 +1550,16 @@ void __usercall em3f_setEffect_170420(uint32_t result@<eax>)
 // 1.1.0 FO: 0x0016F940 | RVA: 0x00170540 | VA: 0x00570540 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: em3f_helper_172DD0
+// call: double __usercall em3f_calcFrameWindowStart_170460@<st0>(int a1@<eax>, float a2, float a3)
 //======================================================================
-double __usercall em3f_calcFrameWindowStart_170460@<st0>(int a1@<eax>, float a2, float a3)
+double em3f_calcFrameWindowStart_170460(int em3f, float a2, float a3)
 {
-  double v3; // st7
-  float v5; // [esp+0h] [ebp-4h]
-  float v6; // [esp+0h] [ebp-4h]
+  double v3;
+  float dynamicDifficultyLevel;
+  float v6;
 
-  v5 = (1.0 - *(float *)(a1 + 0x494)) * 10.0 + (double)pG->dynamicDifficultyLevel_4F98;
-  v6 = v5 * 0.5;
+  dynamicDifficultyLevel = (1.0 - ((cEm3f *)em3f)->VitalRate_494) * 10.0 + (double)pG->dynamicDifficultyLevel_4F98;
+  v6 = dynamicDifficultyLevel * 0.5;
   v3 = v6 + a2;
   if ( a3 - v3 >= 12.0 )
     return (float)v3;
@@ -1533,18 +1573,19 @@ double __usercall em3f_calcFrameWindowStart_170460@<st0>(int a1@<eax>, float a2,
 // 1.1.0 FO: 0x0016F9D0 | RVA: 0x001705D0 | VA: 0x005705D0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: em3f_act_motion_174B40, em3f_act_motion_1751C0, em3f_act_motion_1755B0, em3f_act_motion_176210
+// call: double __usercall em3f_calcFrameWindowEnd_1704F0@<st0>(int a1@<eax>, float a2)
 //======================================================================
-double __usercall em3f_calcFrameWindowEnd_1704F0@<st0>(int a1@<eax>, float a2)
+double em3f_calcFrameWindowEnd_1704F0(int em3f, float a2)
 {
-  double v2; // st7
-  float v4; // [esp+0h] [ebp-4h]
-  float v5; // [esp+0h] [ebp-4h]
+  double v2;
+  float dynamicDifficultyLevel;
+  float v5;
 
-  v4 = (1.0 - *(float *)(a1 + 0x494)) * 10.0 + (double)pG->dynamicDifficultyLevel_4F98;
-  v5 = v4 * 0.5;
+  dynamicDifficultyLevel = (1.0 - ((cEm3f *)em3f)->VitalRate_494) * 10.0 + (double)pG->dynamicDifficultyLevel_4F98;
+  v5 = dynamicDifficultyLevel * 0.5;
   v2 = a2 - v5;
   if ( v2 < 12.0 )
-    return (float)12.0;
+    return 12.0f;
   return (float)v2;
 }
 
@@ -1553,14 +1594,15 @@ double __usercall em3f_calcFrameWindowEnd_1704F0@<st0>(int a1@<eax>, float a2)
 // FO: 0x0016F980 | RVA: 0x00170580 | VA: 0x00570580 | address: VERIFIED
 // 1.1.0 FO: 0x0016FA60 | RVA: 0x00170660 | VA: 0x00570660 | code: same
 // called by: nobody found
+// call: int __usercall noxref_170660@<eax>(int result@<eax>)
 //======================================================================
-int __usercall noxref_170660@<eax>(int result@<eax>)
+int noxref_170660(int result)
 {
-  bool v1; // zf
+  bool flag;
 
-  v1 = *(_WORD *)(result + 0x4A0) == 0x10;
-  *(_BYTE *)(result + 0x4B4) = 1;
-  if ( v1 )
+  flag = *(uint16_t *)(result + 0x4A0) == 0x10;
+  *(uint8_t *)(result + 0x4B4) = 1;
+  if ( flag )
     *(float *)(result + 0x4B8) = 10.0;
   return result;
 }
@@ -1570,11 +1612,12 @@ int __usercall noxref_170660@<eax>(int result@<eax>)
 // FO: 0x0016F9B0 | RVA: 0x001705B0 | VA: 0x005705B0 | address: VERIFIED
 // 1.1.0 FO: 0x0016FA90 | RVA: 0x00170690 | VA: 0x00570690 | code: same
 // called by: nobody found
+// call: void __usercall SetPlayerPos_noxref(cEm *a1@<eax>)
 //======================================================================
-void __usercall SetPlayerPos_noxref(cEm *a1@<eax>)
+void SetPlayerPos_noxref(cEm *em)
 {
-  cModel::setPos(pPL, &a1->pos_94);
-  cModel::setAng(pPL, &a1->ang_A0);
+  cModel::setPos(pPL, &em->pos_94);
+  cModel::setAng(pPL, &em->ang_A0);
 }
 
 //======================================================================
@@ -1583,11 +1626,12 @@ void __usercall SetPlayerPos_noxref(cEm *a1@<eax>)
 // 1.1.0 FO: 0x0016FAD0 | RVA: 0x001706D0 | VA: 0x005706D0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: em3f_act_motion_17A170, em3f_plCatchMotion_A_170BB0, ft
+// call: void __usercall em3f_helper_1705F0(cModel *a1@<esi>)
 //======================================================================
-void __usercall em3f_helper_1705F0(cModel *a1@<esi>)
+void em3f_helper_1705F0(cModel *model)
 {
-  cModel::setPos(a1, (Vec *)(LODWORD(a1[1].pos_94.z) + 0x94));
-  cModel::setAng(a1, (Vec *)(LODWORD(a1[1].pos_94.z) + 0xA0));
+  cModel::setPos(model, (Vec *)(LODWORD(model[1].pos_94.z) + 0x94));
+  cModel::setAng(model, (Vec *)(LODWORD(model[1].pos_94.z) + 0xA0));
 }
 
 //======================================================================
@@ -1597,35 +1641,35 @@ void __usercall em3f_helper_1705F0(cModel *a1@<esi>)
 // name: GUESS (was unnamed in the original listing)
 // address taken by: em3f_setPlDamage_A_1731E0
 //======================================================================
-void __cdecl em3f_plDamageMotion_A_170630(cPlayer *a1)
+void em3f_plDamageMotion_A_170630(cPlayer *player)
 {
-  cEm *pEmCatch_3C0; // edi
-  bool v2; // zf
-  _DWORD *pFile_380; // eax
-  float start_seq_frame; // [esp+0h] [ebp-Ch]
+  cEm *pEmCatch;
+  bool flag;
+  uint32_t *pFile;
+  float start_seq_frame;
 
-  a1->pFile_380 = a1->pEmCatch_3C0->pFile_380;
-  cDmgInfo::set(&a1->m_DmgInfo_328, 0, 0x1Eu);
-  if ( a1->r_no_2_FE )
+  player->pFile_380 = player->pEmCatch_3C0->pFile_380;
+  cDmgInfo::set(&player->m_DmgInfo_328, 0, 0x1Eu);
+  if ( player->r_no_2_FE )
   {
-    if ( a1->r_no_2_FE != 1 )
+    if ( player->r_no_2_FE != 1 )
       goto LABEL_10;
   }
   else
   {
     GameAddPoint(LVADD_ESCAPEATTACK);
-    pEmCatch_3C0 = pPL->pEmCatch_3C0;
-    EstSet_0(a1, 0xFFFFFFFF, 0, 0, LOBYTE(pEmCatch_3C0[1].ang_A0.z), 0x26u, ESP_CORE_FLAG_NONE, 0, a1, 0);
-    EstSet_0(a1, 0xFFFFFFFF, 0, 0, LOBYTE(pEmCatch_3C0[1].ang_A0.z), 0x2Cu, ESP_CORE_FLAG_NONE, 0, a1, 0);
+    pEmCatch = pPL->pEmCatch_3C0;
+    EstSet_0(player, 0xFFFFFFFF, 0, 0, LOBYTE(pEmCatch[1].ang_A0.z), 0x26u, ESP_CORE_FLAG_NONE, 0, player, 0);
+    EstSet_0(player, 0xFFFFFFFF, 0, 0, LOBYTE(pEmCatch[1].ang_A0.z), 0x2Cu, ESP_CORE_FLAG_NONE, 0, player, 0);
     em3fPlSEReset();
-    v2 = (Rnd() & 1) == 0;
+    flag = (Rnd() & 1) == 0;
     start_seq_frame = 0.0;
-    pFile_380 = a1->pFile_380;
-    if ( v2 )
+    pFile = player->pFile_380;
+    if ( flag )
       MotionSetCore(
-        a1,
-        &a1->Motion_1D8,
-        (uint16_t *)((char *)pFile_380 + pFile_380[0x63]),
+        player,
+        &player->Motion_1D8,
+        (uint16_t *)((char *)pFile + pFile[0x63]),
         0,
         5u,
         (MOTION_FLAGS_mb)1u,
@@ -1633,23 +1677,22 @@ void __cdecl em3f_plDamageMotion_A_170630(cPlayer *a1)
         0);
     else
       MotionSetCore(
-        a1,
-        &a1->Motion_1D8,
-        (uint16_t *)((char *)pFile_380 + pFile_380[0x63]),
+        player,
+        &player->Motion_1D8,
+        (uint16_t *)((char *)pFile + pFile[0x63]),
         0,
         5u,
         (MOTION_FLAGS_mb)0x41u,
         start_seq_frame,
         0);
-    ++a1->r_no_2_FE;
+    ++player->r_no_2_FE;
   }
   if ( MotionMove(pPL, 0) )
     EndPlDamage();
 LABEL_10:
   em3fPlSECtrl(pSETbl);
-  a1->pFile_380 = a1->pFile2_384;
+  player->pFile_380 = player->pFile2_384;
 }
-// 7F947C: using guessed type unsigned __int16 pSETbl[8];
 
 //======================================================================
 // em3f_plDamageMotion_B_1707A0
@@ -1658,46 +1701,45 @@ LABEL_10:
 // name: GUESS (was unnamed in the original listing)
 // address taken by: em3f_setPlDamage_B_173230
 //======================================================================
-void __cdecl em3f_plDamageMotion_B_1707A0(cPlayer *a1)
+void em3f_plDamageMotion_B_1707A0(cPlayer *player)
 {
-  cEm *pEmCatch_3C0; // edi
-  double v2; // st7
-  _DWORD *pFile_380; // eax
+  cEm *pEmCatch;
+  double mukuRet;
+  uint32_t *pFile;
 
-  a1->pFile_380 = a1->pEmCatch_3C0->pFile_380;
-  cDmgInfo::set(&a1->m_DmgInfo_328, 0, 0x1Eu);
-  if ( a1->r_no_2_FE )
+  player->pFile_380 = player->pEmCatch_3C0->pFile_380;
+  cDmgInfo::set(&player->m_DmgInfo_328, 0, 0x1Eu);
+  if ( player->r_no_2_FE )
   {
-    if ( a1->r_no_2_FE != 1 )
+    if ( player->r_no_2_FE != 1 )
       goto LABEL_7;
   }
   else
   {
-    pEmCatch_3C0 = pPL->pEmCatch_3C0;
+    pEmCatch = pPL->pEmCatch_3C0;
     GameAddPoint(LVADD_ESCAPEATTACK);
-    EstSet_0(a1, 0xFFFFFFFF, 0, 0, LOBYTE(pEmCatch_3C0[1].ang_A0.z), 0x2Cu, ESP_CORE_FLAG_NONE, 0, a1, 0);
+    EstSet_0(player, 0xFFFFFFFF, 0, 0, LOBYTE(pEmCatch[1].ang_A0.z), 0x2Cu, ESP_CORE_FLAG_NONE, 0, player, 0);
     em3fPlSEReset();
-    v2 = Muku(&a1->pos_94, &pEmCatch_3C0->pos_94, pPL->ang_A0.y, 3.1415927);
-    pFile_380 = a1->pFile_380;
-    a1->ang_A0.y = v2 + a1->ang_A0.y;
+    mukuRet = Muku(&player->pos_94, &pEmCatch->pos_94, pPL->ang_A0.y, 3.1415927);
+    pFile = player->pFile_380;
+    player->ang_A0.y = mukuRet + player->ang_A0.y;
     MotionSetCore(
-      a1,
-      &a1->Motion_1D8,
-      (uint16_t *)((char *)pFile_380 + pFile_380[0x64]),
+      player,
+      &player->Motion_1D8,
+      (uint16_t *)((char *)pFile + pFile[0x64]),
       0,
       5u,
       (MOTION_FLAGS_mb)1u,
       0.0,
       0);
-    ++a1->r_no_2_FE;
+    ++player->r_no_2_FE;
   }
   if ( MotionMove(pPL, 0) )
     EndPlDamage();
 LABEL_7:
   em3fPlSECtrl(word_7F948C);
-  a1->pFile_380 = a1->pFile2_384;
+  player->pFile_380 = player->pFile2_384;
 }
-// 7F948C: using guessed type unsigned __int16 word_7F948C[8];
 
 //======================================================================
 // em3f_plDamageMotion_C_170910
@@ -1706,43 +1748,42 @@ LABEL_7:
 // name: GUESS (was unnamed in the original listing)
 // address taken by: em3f_setPlDamage_C_173280
 //======================================================================
-void __cdecl em3f_plDamageMotion_C_170910(cPlayer *a1)
+void em3f_plDamageMotion_C_170910(cPlayer *player)
 {
-  cEm *pEmCatch_3C0; // edi
+  cEm *pEmCatch;
 
-  a1->pFile_380 = a1->pEmCatch_3C0->pFile_380;
-  cDmgInfo::set(&a1->m_DmgInfo_328, 0, 0x1Eu);
-  if ( a1->r_no_2_FE )
+  player->pFile_380 = player->pEmCatch_3C0->pFile_380;
+  cDmgInfo::set(&player->m_DmgInfo_328, 0, 0x1Eu);
+  if ( player->r_no_2_FE )
   {
-    if ( a1->r_no_2_FE != 1 )
+    if ( player->r_no_2_FE != 1 )
       goto LABEL_9;
   }
   else
   {
-    pEmCatch_3C0 = pPL->pEmCatch_3C0;
+    pEmCatch = pPL->pEmCatch_3C0;
     GameAddPoint(LVADD_ESCAPEATTACK);
-    EstSet_0(a1, 0xFFFFFFFF, 0, 0, LOBYTE(pEmCatch_3C0[1].ang_A0.z), 0x2Cu, ESP_CORE_FLAG_NONE, 0, a1, 0);
+    EstSet_0(player, 0xFFFFFFFF, 0, 0, LOBYTE(pEmCatch[1].ang_A0.z), 0x2Cu, ESP_CORE_FLAG_NONE, 0, player, 0);
     em3fPlSEReset();
-    if ( LOWORD(pEmCatch_3C0[1].pos_94.y) == 0x14 )
-      a1->ang_A0.y = Muku(&a1->pos_94, &pEmCatch_3C0->pos_94, pPL->ang_A0.y, 3.1415927) + a1->ang_A0.y;
+    if ( LOWORD(pEmCatch[1].pos_94.y) == 0x14 )
+      player->ang_A0.y = Muku(&player->pos_94, &pEmCatch->pos_94, pPL->ang_A0.y, 3.1415927) + player->ang_A0.y;
     MotionSetCore(
-      a1,
-      &a1->Motion_1D8,
-      (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x65)),
+      player,
+      &player->Motion_1D8,
+      (uint16_t *)((char *)player->pFile_380 + *((uint32_t *)player->pFile_380 + 0x65)),
       0,
       5u,
       (MOTION_FLAGS_mb)1u,
       0.0,
       0);
-    ++a1->r_no_2_FE;
+    ++player->r_no_2_FE;
   }
   if ( MotionMove(pPL, 0) )
     EndPlDamage();
 LABEL_9:
   em3fPlSECtrl(word_7F92F4);
-  a1->pFile_380 = a1->pFile2_384;
+  player->pFile_380 = player->pFile2_384;
 }
-// 7F92F4: using guessed type unsigned __int16 word_7F92F4[14];
 
 //======================================================================
 // em3f_plDamageMotion_D_170A90
@@ -1751,38 +1792,37 @@ LABEL_9:
 // name: GUESS (was unnamed in the original listing)
 // address taken by: actionFunc
 //======================================================================
-void __cdecl em3f_plDamageMotion_D_170A90(cPlayer *a1)
+void em3f_plDamageMotion_D_170A90(cPlayer *player)
 {
-  a1->pFile_380 = a1->pEmCatch_3C0->pFile_380;
-  cDmgInfo::set(&a1->m_DmgInfo_328, 0, 0x1Eu);
-  if ( a1->r_no_2_FE )
+  player->pFile_380 = player->pEmCatch_3C0->pFile_380;
+  cDmgInfo::set(&player->m_DmgInfo_328, 0, 0x1Eu);
+  if ( player->r_no_2_FE )
   {
-    if ( a1->r_no_2_FE != 1 )
+    if ( player->r_no_2_FE != 1 )
       goto LABEL_7;
   }
   else
   {
     GameAddPoint(LVADD_ESCAPEATTACK);
-    EstSet_0(a1, 0xFFFFFFFF, 0, 0, LOBYTE(pPL->pEmCatch_3C0[1].ang_A0.z), 0x2Cu, ESP_CORE_FLAG_NONE, 0, a1, 0);
+    EstSet_0(player, 0xFFFFFFFF, 0, 0, LOBYTE(pPL->pEmCatch_3C0[1].ang_A0.z), 0x2Cu, ESP_CORE_FLAG_NONE, 0, player, 0);
     em3fPlSEReset();
     MotionSetCore(
-      a1,
-      &a1->Motion_1D8,
-      (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x66)),
+      player,
+      &player->Motion_1D8,
+      (uint16_t *)((char *)player->pFile_380 + *((uint32_t *)player->pFile_380 + 0x66)),
       0,
       5u,
       (MOTION_FLAGS_mb)1u,
       0.0,
       0);
-    ++a1->r_no_2_FE;
+    ++player->r_no_2_FE;
   }
   if ( MotionMove(pPL, 0) )
     EndPlDamage();
 LABEL_7:
   em3fPlSECtrl(word_7F949C);
-  a1->pFile_380 = a1->pFile2_384;
+  player->pFile_380 = player->pFile2_384;
 }
-// 7F949C: using guessed type unsigned __int16 word_7F949C[10];
 
 //======================================================================
 // em3f_plCatchMotion_A_170BB0
@@ -1791,68 +1831,67 @@ LABEL_7:
 // name: GUESS (was unnamed in the original listing)
 // address taken by: em3f_act_motion_1768F0
 //======================================================================
-void __cdecl em3f_plCatchMotion_A_170BB0(cPlayer *a1)
+void em3f_plCatchMotion_A_170BB0(cPlayer *player)
 {
-  int r_no_2_FE; // eax
-  cEm *pEmCatch_3C0; // eax
-  float y; // edx
-  float z; // eax
-  void *pFile2_384; // ecx
+  int r_no_2;
+  cEm *pEmCatch;
+  float y;
+  float z;
+  void *pFile2;
 
   pG->Flags_STATUS_1_5020[0] |= STA_PL_CATCHED;
-  r_no_2_FE = a1->r_no_2_FE;
-  a1->pFile_380 = pPL->pEmCatch_3C0->pFile_380;
-  a1->m_DmgInfo_328.m_Timer_5 = 0xA;
-  switch ( r_no_2_FE )
+  r_no_2 = player->r_no_2_FE;
+  player->pFile_380 = pPL->pEmCatch_3C0->pFile_380;
+  player->m_DmgInfo_328.m_Timer_5 = 0xA;
+  switch ( r_no_2 )
   {
     case 0:
-      a1->atari_2B4.m_flag_1A &= 0xFCFFu;
+      player->atari_2B4.m_flag_1A &= 0xFCFFu;
       PlSetFace(FACE_SURPRISE);
       MotionSetCore(
-        a1,
-        &a1->Motion_1D8,
-        (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x6B)),
+        player,
+        &player->Motion_1D8,
+        (uint16_t *)((char *)player->pFile_380 + *((uint32_t *)player->pFile_380 + 0x6B)),
         0,
         0,
         (MOTION_FLAGS_mb)1u,
         0.0,
         0);
-      em3f_helper_1705F0(a1);
+      em3f_helper_1705F0(player);
       em3fPlSEReset();
-      EstSet_0(a1, 0xFFFFFFFF, 0, 0, LOBYTE(pPL->pEmCatch_3C0[1].ang_A0.z), 0x24u, ESP_CORE_FLAG_NONE, 0, a1, 0);
-      a1->r_no_2_FE = 0xA;
+      EstSet_0(player, 0xFFFFFFFF, 0, 0, LOBYTE(pPL->pEmCatch_3C0[1].ang_A0.z), 0x24u, ESP_CORE_FLAG_NONE, 0, player, 0);
+      player->r_no_2_FE = 0xA;
       goto LABEL_3;
     case 0xA:
     case 0x14:
     case 0x1E:
 LABEL_3:
-      pEmCatch_3C0 = pPL->pEmCatch_3C0;
-      if ( pEmCatch_3C0->r_no_0_FC == 1 && pEmCatch_3C0->r_no_1_FD == 0x15 )
-        a1->r_no_2_FE = a1->pEmCatch_3C0->r_no_2_FE;
-      if ( MotionMove(a1, 0) )
+      pEmCatch = pPL->pEmCatch_3C0;
+      if ( pEmCatch->r_no_0_FC == 1 && pEmCatch->r_no_1_FD == 0x15 )
+        player->r_no_2_FE = player->pEmCatch_3C0->r_no_2_FE;
+      if ( MotionMove(player, 0) )
       {
-        a1->atari_2B4.m_flag_1A |= 0x300u;
+        player->atari_2B4.m_flag_1A |= 0x300u;
         EndPlDamage();
-        cDmgInfo::set(&a1->m_DmgInfo_328, 0, 0x1Eu);
+        cDmgInfo::set(&player->m_DmgInfo_328, 0, 0x1Eu);
       }
       else if ( pPL->Motion_1D8.Mot_frame_24 >= 35.0 )
       {
-        a1->atari_2B4.m_flag_1A |= 0x300u;
+        player->atari_2B4.m_flag_1A |= 0x300u;
       }
       break;
     default:
       break;
   }
   em3fPlSECtrl(word_7F94D0);
-  y = a1->pos_94.y;
-  z = a1->pos_94.z;
-  a1->Catch_at_adj_3B0.x = a1->pos_94.x;
-  pFile2_384 = a1->pFile2_384;
-  a1->Catch_at_adj_3B0.y = y;
-  a1->Catch_at_adj_3B0.z = z;
-  a1->pFile_380 = pFile2_384;
+  y = player->pos_94.y;
+  z = player->pos_94.z;
+  player->Catch_at_adj_3B0.x = player->pos_94.x;
+  pFile2 = player->pFile2_384;
+  player->Catch_at_adj_3B0.y = y;
+  player->Catch_at_adj_3B0.z = z;
+  player->pFile_380 = pFile2;
 }
-// 7F94D0: using guessed type unsigned __int16 word_7F94D0[16];
 
 //======================================================================
 // ft
@@ -1860,64 +1899,63 @@ LABEL_3:
 // 1.1.0 FO: 0x001702D0 | RVA: 0x00170ED0 | VA: 0x00570ED0 | code: same
 // address taken by: em3f_plCatchMotion_C_1713E0
 //======================================================================
-void __cdecl ft(cPlayer *a1)
+void ft(cPlayer *player)
 {
-  int r_no_2_FE; // eax
-  cEm *pEmCatch_3C0; // eax
-  float y; // eax
-  float z; // ecx
-  void *pFile2_384; // edx
+  int r_no_2;
+  cEm *pEmCatch;
+  float y;
+  float z;
+  void *pFile2;
 
   pG->Flags_STATUS_1_5020[0] |= STA_PL_CATCHED;
-  r_no_2_FE = a1->r_no_2_FE;
-  a1->pFile_380 = pPL->pEmCatch_3C0->pFile_380;
-  a1->m_DmgInfo_328.m_Timer_5 = 0xA;
-  switch ( r_no_2_FE )
+  r_no_2 = player->r_no_2_FE;
+  player->pFile_380 = pPL->pEmCatch_3C0->pFile_380;
+  player->m_DmgInfo_328.m_Timer_5 = 0xA;
+  switch ( r_no_2 )
   {
     case 0:
-      a1->atari_2B4.m_flag_1A &= 0xFCFFu;
+      player->atari_2B4.m_flag_1A &= 0xFCFFu;
       PlSetFace(FACE_SURPRISE);
       MotionSetCore(
-        a1,
-        &a1->Motion_1D8,
-        (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x6C)),
+        player,
+        &player->Motion_1D8,
+        (uint16_t *)((char *)player->pFile_380 + *((uint32_t *)player->pFile_380 + 0x6C)),
         0,
         0,
         (MOTION_FLAGS_mb)1u,
         0.0,
         0);
-      em3f_helper_1705F0(a1);
+      em3f_helper_1705F0(player);
       em3fPlSEReset();
-      EstSet_0(a1, 0xFFFFFFFF, 0, 0, LOBYTE(pPL->pEmCatch_3C0[1].ang_A0.z), 0x25u, ESP_CORE_FLAG_NONE, 0, a1, 0);
-      a1->r_no_2_FE = 0xA;
+      EstSet_0(player, 0xFFFFFFFF, 0, 0, LOBYTE(pPL->pEmCatch_3C0[1].ang_A0.z), 0x25u, ESP_CORE_FLAG_NONE, 0, player, 0);
+      player->r_no_2_FE = 0xA;
       goto LABEL_3;
     case 0xA:
     case 0x14:
     case 0x1E:
 LABEL_3:
-      MotionMove(a1, 0);
-      a1->r_no_2_FE = a1->pEmCatch_3C0->r_no_2_FE;
-      pEmCatch_3C0 = pPL->pEmCatch_3C0;
-      if ( pEmCatch_3C0->r_no_0_FC != 1 || pEmCatch_3C0->r_no_1_FD != 0x16 )
+      MotionMove(player, 0);
+      player->r_no_2_FE = player->pEmCatch_3C0->r_no_2_FE;
+      pEmCatch = pPL->pEmCatch_3C0;
+      if ( pEmCatch->r_no_0_FC != 1 || pEmCatch->r_no_1_FD != 0x16 )
       {
-        a1->atari_2B4.m_flag_1A |= 0x300u;
+        player->atari_2B4.m_flag_1A |= 0x300u;
         EndPlDamage();
-        cDmgInfo::set(&a1->m_DmgInfo_328, 0, 0x1Eu);
+        cDmgInfo::set(&player->m_DmgInfo_328, 0, 0x1Eu);
       }
       break;
     default:
       break;
   }
   em3fPlSECtrl(word_7F94F0);
-  y = a1->pos_94.y;
-  z = a1->pos_94.z;
-  a1->Catch_at_adj_3B0.x = a1->pos_94.x;
-  pFile2_384 = a1->pFile2_384;
-  a1->Catch_at_adj_3B0.y = y;
-  a1->Catch_at_adj_3B0.z = z;
-  a1->pFile_380 = pFile2_384;
+  y = player->pos_94.y;
+  z = player->pos_94.z;
+  player->Catch_at_adj_3B0.x = player->pos_94.x;
+  pFile2 = player->pFile2_384;
+  player->Catch_at_adj_3B0.y = y;
+  player->Catch_at_adj_3B0.z = z;
+  player->pFile_380 = pFile2;
 }
-// 7F94F0: using guessed type unsigned __int16 word_7F94F0[10];
 
 //======================================================================
 // em3f_plCatchMotion_B_170FF0
@@ -1926,51 +1964,51 @@ LABEL_3:
 // name: GUESS (was unnamed in the original listing)
 // address taken by: em3f_attackHitCheck_A_1727C0
 //======================================================================
-void __cdecl em3f_plCatchMotion_B_170FF0(cPlayer *a1)
+void em3f_plCatchMotion_B_170FF0(cPlayer *pEm)
 {
-  int r_no_2_FE; // eax
-  int32_t m_Work0_428; // eax
-  _DWORD *pFile_380; // eax
-  int32_t fcvDataPtr_0; // ecx
+  int r_no_2;
+  int32_t Work0;
+  uint32_t *pFile;
+  int32_t fcvDataPtr;
 
-  r_no_2_FE = a1->r_no_2_FE;
-  a1->pFile_380 = pPL->pEmCatch_3C0->pFile_380;
-  a1->m_DmgInfo_328.m_Timer_5 = 2;
-  switch ( r_no_2_FE )
+  r_no_2 = pEm->r_no_2_FE;
+  pEm->pFile_380 = pPL->pEmCatch_3C0->pFile_380;
+  pEm->m_DmgInfo_328.m_Timer_5 = 2;
+  switch ( r_no_2 )
   {
     case 0:
       PlSetFace(FACE_SURPRISE);
       MotionSetCore(
-        a1,
-        &a1->Motion_1D8,
-        (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x6D)),
+        pEm,
+        &pEm->Motion_1D8,
+        (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x6D)),
         0,
         0,
         (MOTION_FLAGS_mb)1u,
         0.0,
         0);
       em3fPlSEReset();
-      ++a1->r_no_2_FE;
-      a1->m_Work0_428 = 1;
+      ++pEm->r_no_2_FE;
+      pEm->m_Work0_428 = 1;
       break;
     case 1:
-      if ( MotionMove(a1, 0) )
+      if ( MotionMove(pEm, 0) )
       {
-        ++a1->r_no_2_FE;
+        ++pEm->r_no_2_FE;
       }
       else
       {
-        m_Work0_428 = a1->m_Work0_428;
-        if ( m_Work0_428 )
+        Work0 = pEm->m_Work0_428;
+        if ( Work0 )
         {
-          a1->m_Work0_428 = m_Work0_428 - 1;
+          pEm->m_Work0_428 = Work0 - 1;
         }
-        else if ( 0.0 != a1->Wall_norm_11C.x || 0.0 != a1->Wall_norm_11C.y || 0.0 != a1->Wall_norm_11C.z )
+        else if ( 0.0 != pEm->Wall_norm_11C.x || 0.0 != pEm->Wall_norm_11C.y || 0.0 != pEm->Wall_norm_11C.z )
         {
           MotionSetCore(
-            a1,
-            &a1->Motion_1D8,
-            (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x6E)),
+            pEm,
+            &pEm->Motion_1D8,
+            (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x6E)),
             0,
             0,
             (MOTION_FLAGS_mb)1u,
@@ -1979,50 +2017,48 @@ void __cdecl em3f_plCatchMotion_B_170FF0(cPlayer *a1)
           em3fPlSEReset();
           VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 7u, 1u);
           QuakeExec(0, 0, 5, 20.0, 2u);
-          SndCall(8u, 0x32u, &a1->pos_94, pPL->pEmCatch_3C0->id_100, 0, pPL->pEmCatch_3C0);
-          ++a1->r_no_2_FE;
+          SndCall(8u, 0x32u, &pEm->pos_94, pPL->pEmCatch_3C0->id_100, 0, pPL->pEmCatch_3C0);
+          ++pEm->r_no_2_FE;
         }
       }
       break;
     case 2:
-      if ( MotionMove(a1, 0) && pG->playerHpCur_4FB4 > 0 )
+      if ( MotionMove(pEm, 0) && pG->playerHpCur_4FB4 > 0 )
       {
         MotionSetCore(
-          a1,
-          &a1->Motion_1D8,
-          (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x6F)),
+          pEm,
+          &pEm->Motion_1D8,
+          (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x6F)),
           0,
           0,
           (MOTION_FLAGS_mb)1u,
           0.0,
           0);
-        MotionMove(a1, 0);
-        ++a1->r_no_2_FE;
+        MotionMove(pEm, 0);
+        ++pEm->r_no_2_FE;
       }
       break;
     case 3:
-      if ( MotionMove(a1, 0) )
+      if ( MotionMove(pEm, 0) )
         EndPlDamage();
       break;
     default:
       break;
   }
-  pFile_380 = a1->pFile_380;
-  fcvDataPtr_0 = a1->Motion_1D8.fcvDataPtr_0;
-  if ( (_DWORD *)fcvDataPtr_0 == (_DWORD *)((char *)pFile_380 + pFile_380[0x6D]) )
+  pFile = pEm->pFile_380;
+  fcvDataPtr = pEm->Motion_1D8.fcvDataPtr_0;
+  if ( (uint32_t *)fcvDataPtr == (uint32_t *)((char *)pFile + pFile[0x6D]) )
   {
     em3fPlSECtrl(word_7F9528);
-    a1->pFile_380 = a1->pFile2_384;
+    pEm->pFile_380 = pEm->pFile2_384;
   }
   else
   {
-    if ( (_DWORD *)fcvDataPtr_0 == (_DWORD *)((char *)pFile_380 + pFile_380[0x6E]) )
+    if ( (uint32_t *)fcvDataPtr == (uint32_t *)((char *)pFile + pFile[0x6E]) )
       em3fPlSECtrl(word_7F9530);
-    a1->pFile_380 = a1->pFile2_384;
+    pEm->pFile_380 = pEm->pFile2_384;
   }
 }
-// 7F9528: using guessed type unsigned __int16 word_7F9528[4];
-// 7F9530: using guessed type unsigned __int16 word_7F9530[6];
 
 //======================================================================
 // em3f_restorePlayerWeapon_171310
@@ -2030,8 +2066,9 @@ void __cdecl em3f_plCatchMotion_B_170FF0(cPlayer *a1)
 // 1.1.0 FO: 0x001707F0 | RVA: 0x001713F0 | VA: 0x005713F0 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: em3f_act_motion_179DA0, em3f_act_motion_179FB0, em3f_act_motion_17A170, em3f_act_motion_17A380
+// call: void __usercall em3f_restorePlayerWeapon_171310(int a1@<esi>)
 //======================================================================
-void __usercall em3f_restorePlayerWeapon_171310(int a1@<esi>)
+void em3f_restorePlayerWeapon_171310(int player)
 {
   if ( dword_850264 )
   {
@@ -2040,9 +2077,9 @@ void __usercall em3f_restorePlayerWeapon_171310(int a1@<esi>)
     cObjMgr::destroy(&ObjMgr, dword_850264);
     dword_850264 = 0;
   }
-  cObjWep::setDisp(*(cObjWep **)(*(_DWORD *)(a1 + 0x7D8) + 0x34), 1, 1);
-  cObjWep::setDisp(*(cObjWep **)(*(_DWORD *)(a1 + 0x7D8) + 0x34), 2, 1);
-  cPlWep::setTrans(*(cPlWep **)(a1 + 0x7D8), 1, 0);
+  cObjWep::setDisp(*(cObjWep **)(*(uint32_t *)(player + 0x7D8) + 0x34), 1, 1);
+  cObjWep::setDisp(*(cObjWep **)(*(uint32_t *)(player + 0x7D8) + 0x34), 2, 1);
+  cPlWep::setTrans(((cPlayer *)player)->Wep_7D8, 1, 0);
 }
 
 //======================================================================
@@ -2050,8 +2087,9 @@ void __usercall em3f_restorePlayerWeapon_171310(int a1@<esi>)
 // FO: 0x001707B0 | RVA: 0x001713B0 | VA: 0x005713B0 | address: VERIFIED
 // 1.1.0 FO: 0x00170890 | RVA: 0x00171490 | VA: 0x00571490 | code: same
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-void __stdcall noxref_171490()
+void noxref_171490()
 {
   if ( pG->curPlType_4FC8 == PlayerType_Ada )
     pPL->setRightHand(pPL, 0xB);
@@ -2064,18 +2102,18 @@ void __stdcall noxref_171490()
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-void __cdecl em3f_plCatchMotion_C_1713E0(cEm3f *pEm)
+void em3f_plCatchMotion_C_1713E0(cEm3f *pEm)
 {
-  float z; // eax
+  float z;
 
   pEm->Be_flg_408 |= 0x10000u;
   switch ( pEm->r_no_2_FE )
   {
-    case 0u:
+    case 0:
       MotionSetCore(
         pEm,
         &pEm->Motion_1D8,
-        (uint16_t *)((char *)pEm->pFile_380 + *((_DWORD *)pEm->pFile_380 + 0x34)),
+        (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x34)),
         0,
         0,
         (MOTION_FLAGS_mb)1u,
@@ -2095,7 +2133,7 @@ void __cdecl em3f_plCatchMotion_C_1713E0(cEm3f *pEm)
       pEm->MoveTimer_478 = 1.0;
       pEm->r_no_2_FE = 0xA;
       goto LABEL_3;
-    case 0xAu:
+    case 0xA:
 LABEL_3:
       MotionMove(pEm, 0);
       if ( pEm->MoveTimer_478 >= 7.0 )
@@ -2105,12 +2143,12 @@ LABEL_3:
         QuakeExec(0, 0, 5, 20.0, 2u);
       }
       break;
-    case 0x14u:
+    case 0x14:
       MotionMove(pEm, 0);
       if ( pEm->MoveTimer_478 >= 7.0 )
         pEm->r_no_2_FE = 0x1E;
       break;
-    case 0x1Eu:
+    case 0x1E:
       MotionMove(pEm, 0);
       break;
     default:
@@ -2128,37 +2166,38 @@ LABEL_3:
 // 1.1.0 FO: 0x00170B70 | RVA: 0x00171770 | VA: 0x00571770 | code: same
 // name: UNKNOWN
 // called by: em3f_act_motion_173B00, em3f_helper_1777B0
+// call: BOOL __usercall sub_171690@<eax>(int a1@<eax>)
 //======================================================================
-BOOL __usercall sub_171690@<eax>(int a1@<eax>)
+BOOL sub_171690(int a1)
 {
-  double v1; // st7
-  double v3; // st6
-  double v4; // st7
-  float v6; // [esp+4h] [ebp-10h]
-  float v7; // [esp+8h] [ebp-Ch]
-  float v8; // [esp+Ch] [ebp-8h]
-  float v9; // [esp+10h] [ebp-4h]
-  float v10; // [esp+10h] [ebp-4h]
+  double v1;
+  double v3;
+  double v4;
+  float v6;
+  float v7;
+  float v8;
+  float v9;
+  float v10;
 
   v1 = 1.0;
   switch ( pG->dynamicDifficultyLevel_4F98 )
   {
-    case 0u:
-    case 1u:
+    case 0:
+    case 1:
       v3 = 0.30000001;
       goto LABEL_7;
-    case 2u:
-    case 3u:
+    case 2:
+    case 3:
       v3 = 0.60000002;
       goto LABEL_7;
-    case 4u:
-    case 5u:
-    case 6u:
+    case 4:
+    case 5:
+    case 6:
       v8 = 1.0;
       goto LABEL_8;
-    case 7u:
-    case 8u:
-    case 9u:
+    case 7:
+    case 8:
+    case 9:
       v3 = 1.3;
       goto LABEL_7;
     default:
@@ -2166,7 +2205,7 @@ BOOL __usercall sub_171690@<eax>(int a1@<eax>)
 LABEL_7:
       v8 = v3;
 LABEL_8:
-      switch ( *(_WORD *)(a1 + 0x4A6) )
+      switch ( *(uint16_t *)(a1 + 0x4A6) )
       {
         case 0:
           v1 = 5.0;
@@ -2189,23 +2228,23 @@ LABEL_8:
         v7 = 2.0;
       v9 = v1;
       v10 = (v6 + v9 + v7) * v8;
-      if ( *(_WORD *)(a1 + 0x4A0) != 1 )
+      if ( *(uint16_t *)(a1 + 0x4A0) != 1 )
         goto LABEL_26;
-      if ( !*(_BYTE *)(a1 + 0x4AF) )
+      if ( !*(uint8_t *)(a1 + 0x4AF) )
       {
         if ( *(float *)(a1 + 0x410) > 2100.0 )
           goto LABEL_26;
         v4 = v10 + 2.5;
         goto LABEL_25;
       }
-      if ( *(_BYTE *)(a1 + 0x4AF) == 1 )
+      if ( *(uint8_t *)(a1 + 0x4AF) == 1 )
       {
         if ( *(float *)(a1 + 0x410) > 4000.0 )
           goto LABEL_26;
         v4 = v10 + 2.0;
         goto LABEL_25;
       }
-      if ( *(_BYTE *)(a1 + 0x4AF) == 2 && *(float *)(a1 + 0x410) <= 7000.0 )
+      if ( *(uint8_t *)(a1 + 0x4AF) == 2 && *(float *)(a1 + 0x410) <= 7000.0 )
       {
         v4 = v10 + 1.5;
 LABEL_25:
@@ -2223,19 +2262,20 @@ LABEL_26:
 // 1.1.0 FO: 0x00170D80 | RVA: 0x00171980 | VA: 0x00571980 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: em3f_act_motion_173B00, em3f_act_motion_177380, em3f_act_motion_177430, em3f_act_motion_1799B0
+// call: int __usercall em3f_calcMotionSpeed_1718A0@<eax>(int a1@<eax>)
 //======================================================================
-int __usercall em3f_calcMotionSpeed_1718A0@<eax>(int a1@<eax>)
+int em3f_calcMotionSpeed_1718A0(int em3f)
 {
-  double v2; // st7
-  __int16 v3; // ax
-  float v5; // [esp+4h] [ebp-4h]
-  float v6; // [esp+4h] [ebp-4h]
-  float v7; // [esp+4h] [ebp-4h]
+  double v2;
+  int16_t v3;
+  float v5;
+  float v6;
+  float v7;
 
   v5 = 1.0;
-  if ( *(__int16 *)(a1 + 0x4A8) < 5 )
+  if ( *(int16_t *)(em3f + 0x4A8) < 5 )
   {
-    v3 = *(_WORD *)(a1 + 0x4A6);
+    v3 = *(uint16_t *)(em3f + 0x4A6);
     if ( v3 < 4 )
     {
       if ( v3 < 3 )
@@ -2260,14 +2300,14 @@ int __usercall em3f_calcMotionSpeed_1718A0@<eax>(int a1@<eax>)
   }
   v5 = v2;
 LABEL_10:
-  v6 = 1.0 - *(float *)(a1 + 0x494) + v5;
-  if ( em3f_isPlayerAimingAtMe_16EA80((cEm *)a1) )
+  v6 = 1.0 - ((cEm3f *)em3f)->VitalRate_494 + v5;
+  if ( em3f_isPlayerAimingAtMe_16EA80((cEm *)em3f) )
     v6 = pG->deltaTime_70 + v6;
-  v7 = *(float *)(a1 + 0x480) - v6;
-  *(float *)(a1 + 0x480) = v7;
+  v7 = ((cEm3f *)em3f)->WaitTimer_480 - v6;
+  ((cEm3f *)em3f)->WaitTimer_480 = v7;
   if ( v7 > 0.0 )
     return 0;
-  *(float *)(a1 + 0x480) = 0.0;
+  ((cEm3f *)em3f)->WaitTimer_480 = 0.0;
   return 1;
 }
 
@@ -2277,56 +2317,57 @@ LABEL_10:
 // 1.1.0 FO: 0x00170E60 | RVA: 0x00171A60 | VA: 0x00571A60 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: cEm3f::move, em3f_R0_Init, em3f_act_R51dMovie_1759A0, em3f_act_motion_173940, em3f_act_motion_173B00, em3f_act_motion_173C50, em3f_act_motion_173D80, em3f_act_motion_174210 (+38 more)
+// call: int __usercall em3f_changeAction_171980@<eax>(int16_t a1@<ax>, char a2@<cl>, int a3@<esi>)
 //======================================================================
-int __usercall em3f_changeAction_171980@<eax>(__int16 a1@<ax>, char a2@<cl>, int a3@<esi>)
+int em3f_changeAction_171980(int16_t a1, char a2, int a3)
 {
-  __int16 v4; // dx
-  uint32_t v5; // eax
+  int16_t v4;
+  uint32_t id2;
 
   if ( a1 >= 0x26 )
     return 0;
-  if ( (a2 & 1) == 0 && *(_WORD *)(a3 + 0x4A0) == a1 )
+  if ( (a2 & 1) == 0 && *(uint16_t *)(a3 + 0x4A0) == a1 )
   {
-    *(_BYTE *)(a3 + 0x51C) = 0;
+    *(uint8_t *)(a3 + 0x51C) = 0;
     return 0;
   }
   if ( (a2 & 4) != 0 )
-    ++*(_BYTE *)(a3 + 0x51C);
+    ++*(uint8_t *)(a3 + 0x51C);
   else
-    *(_BYTE *)(a3 + 0x51C) = 0;
-  *(_WORD *)(a3 + 0x4A4) = *(_WORD *)(a3 + 0x4A2);
-  v4 = *(_WORD *)(a3 + 0x4A0);
-  *(_WORD *)(a3 + 0x4A0) = a1;
-  *(_WORD *)(a3 + 0x4A2) = v4;
-  *(_BYTE *)(a3 + 0xFC) = byte_7F9430[2 * a1];
-  *(_BYTE *)(a3 + 0xFD) = byte_7F9430[2 * a1 + 1];
-  *(_WORD *)(a3 + 0xFE) = 0;
-  *(_DWORD *)(a3 + 0x408) &= 0x2FFFFFFFu;
-  *(_WORD *)(a3 + 0x718) &= ~1u;
+    *(uint8_t *)(a3 + 0x51C) = 0;
+  *(uint16_t *)(a3 + 0x4A4) = *(uint16_t *)(a3 + 0x4A2);
+  v4 = *(uint16_t *)(a3 + 0x4A0);
+  *(uint16_t *)(a3 + 0x4A0) = a1;
+  *(uint16_t *)(a3 + 0x4A2) = v4;
+  *(uint8_t *)(a3 + 0xFC) = byte_7F9430[2 * a1];
+  *(uint8_t *)(a3 + 0xFD) = byte_7F9430[2 * a1 + 1];
+  *(uint16_t *)(a3 + 0xFE) = 0;
+  *(uint32_t *)(a3 + 0x408) &= 0x2FFFFFFFu;
+  *(uint16_t *)(a3 + 0x718) &= ~1u;
   *(float *)(a3 + 0x388) = 0.0;
-  *(_BYTE *)(a3 + 0x394) = 5;
+  *(uint8_t *)(a3 + 0x394) = 5;
   *(float *)(a3 + 0x38C) = 0.0;
-  *(_DWORD *)(a3 + 0x404) = 5;
+  *(uint32_t *)(a3 + 0x404) = 5;
   *(float *)(a3 + 0x390) = 0.0;
   *(float *)(a3 + 0x3F8) = 0.0;
   *(float *)(a3 + 0x3FC) = 0.0;
   *(float *)(a3 + 0x400) = 0.0;
-  *(_BYTE *)(a3 + 0x4B3) = 0;
-  *(_WORD *)(a3 + 0x4B5) = 0;
+  *(uint8_t *)(a3 + 0x4B3) = 0;
+  *(uint16_t *)(a3 + 0x4B5) = 0;
   if ( (a2 & 2) != 0 )
   {
-    *(_WORD *)(a3 + 0x51A) = 0x140;
+    *(uint16_t *)(a3 + 0x51A) = 0x140;
   }
   else
   {
-    *(_DWORD *)(a3 + 0x408) &= ~0x20000000u;
+    *(uint32_t *)(a3 + 0x408) &= ~0x20000000u;
     *(float *)(a3 + 0x48C) = 0.0;
   }
-  v5 = *(_DWORD *)(a3 + 0x8BC);
-  if ( v5 )
+  id2 = *(uint32_t *)(a3 + 0x8BC);
+  if ( id2 )
   {
-    SndStop(v5, 0);
-    *(_DWORD *)(a3 + 0x8BC) = 0;
+    SndStop(id2, 0);
+    *(uint32_t *)(a3 + 0x8BC) = 0;
   }
   return 1;
 }
@@ -2337,57 +2378,58 @@ int __usercall em3f_changeAction_171980@<eax>(__int16 a1@<ax>, char a2@<cl>, int
 // 1.1.0 FO: 0x00170FD0 | RVA: 0x00171BD0 | VA: 0x00571BD0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: em3f_act_motion_1751C0, em3f_helper_172F30, em3f_helper_1777B0
+// call: __fastcall
 //======================================================================
-BOOL __fastcall em3f_selectAction_A_171AF0(int a1, float *a2)
+BOOL em3f_selectAction_A_171AF0(int a1, float *a2)
 {
-  double v2; // st7
-  double v3; // st6
-  double v4; // st5
-  double v5; // st4
-  double v6; // st2
-  double v7; // st1
-  double v8; // st1
-  double v9; // st4
-  double v10; // st1
-  double v11; // st2
-  double v12; // st1
-  double v13; // st7
-  double v14; // st1
-  double v16; // rt2
-  double v17; // st4
-  double v18; // st5
-  double v19; // rt0
-  double v20; // st1
-  double v21; // rtt
-  double v22; // rt0
-  double v23; // rtt
-  double v24; // rt0
-  double v25; // rt1
-  double v26; // st1
-  double v27; // st6
-  double v28; // rt2
-  double v29; // st1
-  double v30; // st2
-  double v31; // rtt
-  double v32; // st1
-  double v33; // st5
-  double v34; // rt0
-  double v35; // st1
-  double v36; // st6
-  double v37; // st3
-  double v38; // st6
-  double v39; // st6
-  double v40; // rtt
-  double v41; // st4
-  double v42; // rt1
-  double v43; // rt2
-  double v44; // st4
-  double v45; // st7
-  double v46; // rtt
-  double v47; // st5
-  double v48; // st7
+  double v2;
+  double v3;
+  double v4;
+  double v5;
+  double v6;
+  double v7;
+  double v8;
+  double v9;
+  double v10;
+  double v11;
+  double v12;
+  double v13;
+  double v14;
+  double v16;
+  double v17;
+  double v18;
+  double v19;
+  double v20;
+  double v21;
+  double v22;
+  double v23;
+  double v24;
+  double v25;
+  double v26;
+  double v27;
+  double v28;
+  double v29;
+  double v30;
+  double v31;
+  double v32;
+  double v33;
+  double v34;
+  double v35;
+  double v36;
+  double v37;
+  double v38;
+  double v39;
+  double v40;
+  double v41;
+  double v42;
+  double v43;
+  double v44;
+  double v45;
+  double v46;
+  double v47;
+  double v48;
 
-  if ( pG->curRoomId_4FAC != 0x51D || a2[0x26] > -300.0 || pPL->pos_94.y < 2000.0 )
+  if ( pG->curRoomId_4FAC != ROOM_R51D || a2[0x26] > -300.0 || pPL->pos_94.y < 2000.0 )
     return 0;
   v2 = 1200.0;
   v3 = 1100.0;
@@ -2537,57 +2579,58 @@ LABEL_26:
 // 1.1.0 FO: 0x00171340 | RVA: 0x00171F40 | VA: 0x00571F40 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: em3f_act_motion_1755B0, em3f_helper_172F30, em3f_helper_1777B0
+// call: __fastcall
 //======================================================================
-BOOL __fastcall em3f_selectAction_B_171E60(int a1, float *a2)
+BOOL em3f_selectAction_B_171E60(int a1, float *a2)
 {
-  double v2; // st7
-  double v3; // st6
-  double v4; // st5
-  double v5; // st4
-  double v6; // st2
-  double v7; // st1
-  double v8; // st1
-  double v9; // st4
-  double v10; // st1
-  double v11; // st2
-  double v12; // st1
-  double v13; // st7
-  double v14; // st1
-  double v16; // rt2
-  double v17; // st4
-  double v18; // st5
-  double v19; // rt0
-  double v20; // st1
-  double v21; // rtt
-  double v22; // rt0
-  double v23; // rtt
-  double v24; // rt0
-  double v25; // rt1
-  double v26; // st1
-  double v27; // st6
-  double v28; // rt2
-  double v29; // st1
-  double v30; // st2
-  double v31; // rtt
-  double v32; // st1
-  double v33; // st5
-  double v34; // rt0
-  double v35; // st1
-  double v36; // st6
-  double v37; // st3
-  double v38; // st6
-  double v39; // st6
-  double v40; // rtt
-  double v41; // st4
-  double v42; // rt1
-  double v43; // rt2
-  double v44; // st4
-  double v45; // st7
-  double v46; // rtt
-  double v47; // st5
-  double v48; // st7
+  double v2;
+  double v3;
+  double v4;
+  double v5;
+  double v6;
+  double v7;
+  double v8;
+  double v9;
+  double v10;
+  double v11;
+  double v12;
+  double v13;
+  double v14;
+  double v16;
+  double v17;
+  double v18;
+  double v19;
+  double v20;
+  double v21;
+  double v22;
+  double v23;
+  double v24;
+  double v25;
+  double v26;
+  double v27;
+  double v28;
+  double v29;
+  double v30;
+  double v31;
+  double v32;
+  double v33;
+  double v34;
+  double v35;
+  double v36;
+  double v37;
+  double v38;
+  double v39;
+  double v40;
+  double v41;
+  double v42;
+  double v43;
+  double v44;
+  double v45;
+  double v46;
+  double v47;
+  double v48;
 
-  if ( pG->curRoomId_4FAC != 0x51D || a2[0x26] < 2000.0 || pPL->pos_94.y > -300.0 )
+  if ( pG->curRoomId_4FAC != ROOM_R51D || a2[0x26] < 2000.0 || pPL->pos_94.y > -300.0 )
     return 0;
   v2 = 1200.0;
   v3 = 1100.0;
@@ -2737,20 +2780,21 @@ LABEL_26:
 // 1.1.0 FO: 0x001716B0 | RVA: 0x001722B0 | VA: 0x005722B0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: sub_179370
+// call: __thiscall
 //======================================================================
-int __thiscall em3f_helper_1721D0(int this)
+int em3f_helper_1721D0(int this)
 {
-  float *v3; // ebx
-  int v4; // edi
-  double v5; // st6
-  float y; // eax
-  float z; // ecx
-  char v8; // [esp+7h] [ebp-4Dh]
-  Vec a2; // [esp+8h] [ebp-4Ch] BYREF
-  Vec b; // [esp+14h] [ebp-40h] BYREF
-  float m[3][4]; // [esp+20h] [ebp-34h] BYREF
+  float *v3;
+  int em3fChangeAction171980Ret;
+  double v5;
+  float y;
+  float z;
+  char v8;
+  Vec vec2;
+  Vec b;
+  float m[3][4];
 
-  if ( pG->curRoomId_4FAC != 0x51D )
+  if ( pG->curRoomId_4FAC != ROOM_R51D )
     return 0;
   v8 = 0;
   if ( *(float *)(this + 0x98) > -300.0 || pPL->pos_94.y < 2000.0 )
@@ -2769,21 +2813,21 @@ int __thiscall em3f_helper_1721D0(int this)
   }
   if ( (Rnd() & 8) == 0 )
     return 0;
-  v4 = em3f_changeAction_171980(0xA, 0, this);
-  if ( v4 == 1 )
+  em3fChangeAction171980Ret = em3f_changeAction_171980(0xA, 0, this);
+  if ( em3fChangeAction171980Ret == 1 )
   {
-    a2.x = 0.0;
+    vec2.x = 0.0;
     if ( v8 == 1 )
       v5 = 3.1415927;
     else
       v5 = -1.5707964;
-    a2.y = v5;
-    a2.z = 0.0;
+    vec2.y = v5;
+    vec2.z = 0.0;
     b.x = 0.0;
     b.y = 0.0;
     b.z = 10000.0;
     PSMTXIdentity_0(m);
-    RotMatrix(m, &a2);
+    RotMatrix(m, &vec2);
     PSMTXMultVec(m, &b, &b);
     PSVECAdd((const Vec *)(this + 0x94), &b, &b);
     y = b.y;
@@ -2794,7 +2838,7 @@ int __thiscall em3f_helper_1721D0(int this)
     *(float *)(this + 0x470) = 0.20943952;
     *(float *)(this + 0x474) = 20.0;
   }
-  return v4;
+  return em3fChangeAction171980Ret;
 }
 
 //======================================================================
@@ -2803,20 +2847,21 @@ int __thiscall em3f_helper_1721D0(int this)
 // 1.1.0 FO: 0x00171920 | RVA: 0x00172520 | VA: 0x00572520 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: sub_179370
+// call: __thiscall
 //======================================================================
-int __thiscall em3f_helper_172440(int this)
+int em3f_helper_172440(int this)
 {
-  char v3; // bl
-  int v4; // edi
-  double v5; // st6
-  float y; // eax
-  float z; // ecx
-  float v8; // [esp+4h] [ebp-50h]
-  Vec a2; // [esp+8h] [ebp-4Ch] BYREF
-  Vec b; // [esp+14h] [ebp-40h] BYREF
-  float m[3][4]; // [esp+20h] [ebp-34h] BYREF
+  char v3;
+  int em3fChangeAction171980Ret;
+  double v5;
+  float y;
+  float z;
+  float v8;
+  Vec vec2;
+  Vec b;
+  float m[3][4];
 
-  if ( pG->curRoomId_4FAC != 0x51D )
+  if ( pG->curRoomId_4FAC != ROOM_R51D )
     return 0;
   v3 = 0;
   if ( *(float *)(this + 0x98) < 2000.0 || pPL->pos_94.y > -300.0 )
@@ -2839,22 +2884,22 @@ int __thiscall em3f_helper_172440(int this)
   v8 = fRand0_1() * 180.0;
   if ( v8 > (double)*(float *)(this + 0x488) )
     return 0;
-  v4 = em3f_changeAction_171980(9, 0, this);
-  if ( v4 == 1 )
+  em3fChangeAction171980Ret = em3f_changeAction_171980(9, 0, this);
+  if ( em3fChangeAction171980Ret == 1 )
   {
     *(float *)(this + 0x488) = 0.0;
-    a2.x = 0.0;
+    vec2.x = 0.0;
     if ( v3 == 1 )
       v5 = 0.01745329300562541 * 0.0;
     else
       v5 = 1.5707964;
-    a2.y = v5;
-    a2.z = 0.0;
+    vec2.y = v5;
+    vec2.z = 0.0;
     b.x = 0.0;
     b.y = 0.0;
     b.z = 10000.0;
     PSMTXIdentity_0(m);
-    RotMatrix(m, &a2);
+    RotMatrix(m, &vec2);
     PSMTXMultVec(m, &b, &b);
     PSVECAdd((const Vec *)(this + 0x94), &b, &b);
     y = b.y;
@@ -2865,7 +2910,7 @@ int __thiscall em3f_helper_172440(int this)
     *(float *)(this + 0x470) = 0.31415927;
     *(float *)(this + 0x474) = 10.0;
   }
-  return v4;
+  return em3fChangeAction171980Ret;
 }
 
 //======================================================================
@@ -2874,33 +2919,34 @@ int __thiscall em3f_helper_172440(int this)
 // 1.1.0 FO: 0x00171BD0 | RVA: 0x001727D0 | VA: 0x005727D0 | code: same
 // name: UNKNOWN
 // called by: sub_179370
+// call: int __usercall sub_1726F0@<eax>(int a1@<eax>)
 //======================================================================
-int __usercall sub_1726F0@<eax>(int a1@<eax>)
+int sub_1726F0(int em)
 {
-  int v2; // ecx
-  __int16 v3; // ax
-  __int16 v5; // ax
+  int v2;
+  int16_t v3;
+  int16_t v5;
 
   v2 = 0;
-  if ( (*(_BYTE *)(a1 + 0x408) & 1) != 0 )
+  if ( (*(uint8_t *)(em + 0x408) & 1) != 0 )
   {
-    if ( *(float *)(a1 + 0x430) < 2.0943952 )
+    if ( *(float *)(em + 0x430) < 2.0943952 )
       return v2;
-    v3 = *(_WORD *)(a1 + 0x4A2);
-    if ( v3 == 7 || v3 == 0x12 || *(_WORD *)(a1 + 0x4A4) == 1 )
+    v3 = *(uint16_t *)(em + 0x4A2);
+    if ( v3 == 7 || v3 == 0x12 || *(uint16_t *)(em + 0x4A4) == 1 )
       return v2;
-    if ( *(float *)(a1 + 0x410) <= 3500.0 )
-      return em3f_changeAction_171980(0x12, 0, a1);
+    if ( *(float *)(em + 0x410) <= 3500.0 )
+      return em3f_changeAction_171980(0x12, 0, em);
   }
   else
   {
-    if ( *(float *)(a1 + 0x428) < 2.0943952 )
+    if ( *(float *)(em + 0x428) < 2.0943952 )
       return v2;
-    v5 = *(_WORD *)(a1 + 0x4A2);
-    if ( v5 == 7 || v5 == 0x12 || *(_WORD *)(a1 + 0x4A4) == 1 )
+    v5 = *(uint16_t *)(em + 0x4A2);
+    if ( v5 == 7 || v5 == 0x12 || *(uint16_t *)(em + 0x4A4) == 1 )
       return v2;
   }
-  return em3f_changeAction_171980(7, 0, a1);
+  return em3f_changeAction_171980(7, 0, em);
 }
 
 //======================================================================
@@ -2909,12 +2955,13 @@ int __usercall sub_1726F0@<eax>(int a1@<eax>)
 // 1.1.0 FO: 0x00171CA0 | RVA: 0x001728A0 | VA: 0x005728A0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: em3f_act_motion_176210
+// call: __thiscall
 //======================================================================
-int __thiscall em3f_attackHitCheck_A_1727C0(cEm *this)
+int em3f_attackHitCheck_A_1727C0(cEm *this)
 {
-  cParts *PartsPtr; // eax
-  ATK_INFO pAtk; // [esp+4h] [ebp-20h] BYREF
-  Vec src; // [esp+14h] [ebp-10h] BYREF
+  cParts *PartsPtr;
+  ATK_INFO pAtk;
+  Vec src;
 
   if ( pG->playerHpCur_4FB4 <= 0 )
     return 0;
@@ -2932,7 +2979,7 @@ int __thiscall em3f_attackHitCheck_A_1727C0(cEm *this)
   PartsPtr = cModel::getPartsPtr(this, 0xA);
   pPL->ang_A0.y = GetXZAngle(&PartsPtr->world_old2_88, &pPL->pos_94);
   SetPlDamage(this, em3f_plCatchMotion_B_170FF0);
-  EstSet_0(this, 0xFFFFFFFF, 0, 0, *((unsigned __int8 *)this + 0x4B0), 0x2Cu, ESP_CORE_FLAG_NONE, 0, this, 0);
+  EstSet_0(this, 0xFFFFFFFF, 0, 0, *((uint8_t *)this + 0x4B0), 0x2Cu, ESP_CORE_FLAG_NONE, 0, this, 0);
   SndCall(8u, 0x32u, &this->pos_94, this->id_100, 0, this);
   return 1;
 }
@@ -2943,27 +2990,28 @@ int __thiscall em3f_attackHitCheck_A_1727C0(cEm *this)
 // 1.1.0 FO: 0x00171E40 | RVA: 0x00172A40 | VA: 0x00572A40 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: em3f_applyPlayerDamage_176820
+// call: char __usercall em3f_attackHitCheck_B_172960@<al>(int a1@<esi>)
 //======================================================================
-char __usercall em3f_attackHitCheck_B_172960@<al>(int a1@<esi>)
+char em3f_attackHitCheck_B_172960(int pEm)
 {
-  float x; // ecx
-  float z; // eax
-  cParts *PartsPtr; // edi
-  float v5; // [esp+Ch] [ebp-24h]
-  ATK_INFO pAtk; // [esp+10h] [ebp-20h] BYREF
-  Vec src; // [esp+20h] [ebp-10h] BYREF
+  float x;
+  float z;
+  cParts *PartsPtr;
+  float v5;
+  ATK_INFO pAtk;
+  Vec src;
 
   if ( pG->playerHpCur_4FB4 > 0 && !pPL->m_DmgInfo_328.m_Flag_4 && !pPL->m_DmgInfo_328.m_Timer_5 )
   {
     src.x = 0.0;
     src.y = 1000.0;
     src.z = 600.0;
-    PSMTXMultVec((const float (*)[4])(a1 + 0xC), &src, &src);
-    if ( *(float *)(a1 + 0x430) < 1.570796370506287 && em3f_isPlayerReachable_16FCA0(0) )
+    PSMTXMultVec((const float (*)[4])(pEm + 0xC), &src, &src);
+    if ( *(float *)(pEm + 0x430) < 1.570796370506287 && em3f_isPlayerReachable_16FCA0(0) )
     {
-      if ( *(float *)(a1 + 0x478) >= 23.0 && *(float *)(a1 + 0x478) < 29.0 && *(_BYTE *)(a1 + 0xFE) == 0xA )
+      if ( ((cEm3f *)pEm)->MoveTimer_478 >= 23.0 && ((cEm3f *)pEm)->MoveTimer_478 < 29.0 && ((cEm3f *)pEm)->r_no_2_FE == 0xA )
       {
-        *(float *)(a1 + 0x470) = 0.10471976;
+        ((cEm3f *)pEm)->TurnSpeed_470 = 0.10471976;
         x = pPL->pos_94.x;
         z = pPL->pos_94.z;
         *(float *)&pAtk.power_8 = pPL->pos_94.y;
@@ -2977,16 +3025,16 @@ char __usercall em3f_attackHitCheck_B_172960@<al>(int a1@<esi>)
           return 2;
       }
     }
-    else if ( *(float *)(a1 + 0x478) >= 23.0 && *(float *)(a1 + 0x478) < 29.0 && *(_BYTE *)(a1 + 0xFE) == 0xA )
+    else if ( ((cEm3f *)pEm)->MoveTimer_478 >= 23.0 && ((cEm3f *)pEm)->MoveTimer_478 < 29.0 && ((cEm3f *)pEm)->r_no_2_FE == 0xA )
     {
-      *(float *)(a1 + 0x470) = 0.10471976;
+      ((cEm3f *)pEm)->TurnSpeed_470 = 0.10471976;
       pAtk = stru_7F9340;
       if ( (EmAtkHitCk(&pAtk, &src, &src, 0) & 1) != 0 )
       {
-        PartsPtr = cModel::getPartsPtr((cModel *)a1, 8);
+        PartsPtr = cModel::getPartsPtr((cModel *)pEm, 8);
         VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 7u, 1u);
         QuakeExec(0, 0, 5, 20.0, 2u);
-        EmPlBloodSet2((cEm *)a1, &PartsPtr->world_70, 1u, 0xFFu, 0xFFu);
+        EmPlBloodSet2((cEm *)pEm, &PartsPtr->world_70, 1u, 0xFFu, 0xFFu);
         return 1;
       }
     }
@@ -3000,14 +3048,15 @@ char __usercall em3f_attackHitCheck_B_172960@<al>(int a1@<esi>)
 // 1.1.0 FO: 0x00172120 | RVA: 0x00172D20 | VA: 0x00572D20 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: em3f_act_motion_173D80
+// call: __thiscall
 //======================================================================
-void __thiscall em3f_updateRunSpeed_172C40(int this)
+void em3f_updateRunSpeed_172C40(int this)
 {
-  double v1; // st7
-  float v2; // [esp+0h] [ebp-4h]
-  float v3; // [esp+0h] [ebp-4h]
+  double v1;
+  float v2;
+  float v3;
 
-  if ( (*(_BYTE *)(this + 0x408) & 1) != 0 && *(float *)(this + 0x430) <= 1.0471976 )
+  if ( (*(uint8_t *)(this + 0x408) & 1) != 0 && *(float *)(this + 0x430) <= 1.0471976 )
   {
     v2 = pG->deltaTime_70 * 200.0 + *(float *)(this + 0x498);
     *(float *)(this + 0x498) = v2;
@@ -3030,15 +3079,16 @@ LABEL_5:
 // 1.1.0 FO: 0x001721E0 | RVA: 0x00172DE0 | VA: 0x00572DE0 | code: same
 // name: UNKNOWN
 // called by: em3f_act_motion_176210
+// call: __thiscall
 //======================================================================
-void __thiscall sub_172D00(int this)
+void sub_172D00(int this)
 {
-  double v1; // st7
-  float v2; // [esp+0h] [ebp-4h]
-  float v3; // [esp+0h] [ebp-4h]
+  double v1;
+  float v2;
+  float v3;
 
-  if ( (*(_BYTE *)(this + 0x408) & 1) != 0 && *(float *)(this + 0x430) <= 0.7853981852531433
-    || *(_BYTE *)(this + 0x4B4) == 1 )
+  if ( (*(uint8_t *)(this + 0x408) & 1) != 0 && *(float *)(this + 0x430) <= 0.7853981852531433
+    || *(uint8_t *)(this + 0x4B4) == 1 )
   {
     v2 = pG->deltaTime_70 * 250.0 + *(float *)(this + 0x498);
     *(float *)(this + 0x498) = v2;
@@ -3061,11 +3111,12 @@ LABEL_6:
 // 1.1.0 FO: 0x001722B0 | RVA: 0x00172EB0 | VA: 0x00572EB0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: em3f_act_motion_174B40, em3f_act_motion_1751C0, em3f_act_motion_1755B0, em3f_act_motion_176210, em3f_act_motion_177DB0, em3f_act_motion_1780F0, em3f_act_motion_1786C0, em3f_act_motion_17B0B0
+// call: void __usercall em3f_helper_172DD0(char a1@<al>, int a2@<esi>, float a3, float a4, char a5)
 //======================================================================
-void __usercall em3f_helper_172DD0(char a1@<al>, int a2@<esi>, float a3, float a4, char a5)
+void em3f_helper_172DD0(char a1, int em3f, float a3, float a4, char a5)
 {
-  double v5; // st7
-  float v6; // [esp+Ch] [ebp-4h]
+  double v5;
+  float fRand0Ret;
 
   switch ( a1 )
   {
@@ -3073,16 +3124,16 @@ void __usercall em3f_helper_172DD0(char a1@<al>, int a2@<esi>, float a3, float a
     case 3:
       goto LABEL_13;
     case 1:
-      *(_BYTE *)(a2 + 0x4AE) = Rnd() & 1;
+      *(uint8_t *)(em3f + 0x4AE) = Rnd() & 1;
       goto LABEL_14;
     case 2:
-      *(_BYTE *)(a2 + 0x4AE) ^= 1u;
+      *(uint8_t *)(em3f + 0x4AE) ^= 1u;
       goto LABEL_14;
     case 4:
-      v6 = fRand0_1();
-      if ( *(float *)(a2 + 0x494) >= 0.30000001 )
+      fRand0Ret = fRand0_1();
+      if ( ((cEm3f *)em3f)->VitalRate_494 >= 0.30000001 )
       {
-        if ( *(float *)(a2 + 0x494) >= 0.69999999 )
+        if ( ((cEm3f *)em3f)->VitalRate_494 >= 0.69999999 )
           goto LABEL_13;
         v5 = 0.75;
       }
@@ -3090,24 +3141,24 @@ void __usercall em3f_helper_172DD0(char a1@<al>, int a2@<esi>, float a3, float a
       {
         v5 = 0.5;
       }
-      if ( v5 <= v6 )
+      if ( v5 <= fRand0Ret )
       {
-        *(_BYTE *)(a2 + 0x4AE) = 1;
+        *(uint8_t *)(em3f + 0x4AE) = 1;
         goto LABEL_14;
       }
 LABEL_13:
-      *(_BYTE *)(a2 + 0x4AE) = 0;
+      *(uint8_t *)(em3f + 0x4AE) = 0;
 LABEL_14:
       if ( (a5 & 1) != 0 )
-        a3 = em3f_calcFrameWindowStart_170460(a2, a3, a4);
-      *(_BYTE *)(a2 + 0x4B4) = 0;
-      *(float *)(a2 + 0x454) = a3;
-      *(float *)(a2 + 0x458) = a4;
+        a3 = em3f_calcFrameWindowStart_170460(em3f, a3, a4);
+      *(uint8_t *)(em3f + 0x4B4) = 0;
+      *(float *)(em3f + 0x454) = a3;
+      *(float *)(em3f + 0x458) = a4;
       return;
     case 5:
-      if ( *(float *)(a2 + 0x494) >= 0.30000001 || fRand0_1() < 0.75 )
+      if ( ((cEm3f *)em3f)->VitalRate_494 >= 0.30000001 || fRand0_1() < 0.75 )
         goto LABEL_13;
-      *(_BYTE *)(a2 + 0x4AE) = 1;
+      *(uint8_t *)(em3f + 0x4AE) = 1;
       goto LABEL_14;
     default:
       goto LABEL_14;
@@ -3120,28 +3171,29 @@ LABEL_14:
 // 1.1.0 FO: 0x00172410 | RVA: 0x00173010 | VA: 0x00573010 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: em3f_act_motion_174B40, em3f_act_motion_1751C0, em3f_act_motion_1755B0, em3f_act_motion_176210, em3f_act_motion_177DB0, em3f_act_motion_1780F0, em3f_act_motion_1786C0, em3f_act_motion_17B0B0
+// call: __thiscall
 //======================================================================
-int __thiscall em3f_helper_172F30(int this)
+int em3f_helper_172F30(int this)
 {
-  bool v1; // c0
-  bool v2; // zf
-  int result; // eax
-  int v4; // ecx
-  int v5; // ecx
-  int v6; // eax
-  int v7; // ecx
+  bool flag;
+  bool flag2;
+  int result;
+  int v4;
+  int v5;
+  int v6;
+  int v7;
 
-  if ( *(_BYTE *)(this + 0x4B4)
+  if ( *(uint8_t *)(this + 0x4B4)
     || *(float *)(this + 0x454) > (double)*(float *)(this + 0x478)
     || *(float *)(this + 0x458) < (double)*(float *)(this + 0x478)
     || pPL->m_DmgInfo_328.m_Flag_4
     || pPL->m_DmgInfo_328.m_Timer_5
     || pG->playerHpCur_4FB4 <= 0
-    || *(__int16 *)(this + 0x324) <= 0 )
+    || *(int16_t *)(this + 0x324) <= 0 )
   {
     return 0;
   }
-  switch ( *(_WORD *)(this + 0x4A0) )
+  switch ( *(uint16_t *)(this + 0x4A0) )
   {
     case 0xB:
       if ( *(float *)(this + 0x430) >= 1.570796370506287
@@ -3150,20 +3202,20 @@ int __thiscall em3f_helper_172F30(int this)
       {
         return 0;
       }
-      v1 = *(float *)(this + 0x444) < 200.0;
+      flag = *(float *)(this + 0x444) < 200.0;
       goto LABEL_13;
     case 0xD:
       goto LABEL_33;
     case 0xE:
-      v2 = !em3f_selectAction_A_171AF0(this, (float *)this);
+      flag2 = !em3f_selectAction_A_171AF0(this, (float *)this);
       goto LABEL_14;
     case 0xF:
-      v2 = !em3f_selectAction_B_171E60(this, (float *)this);
+      flag2 = !em3f_selectAction_B_171E60(this, (float *)this);
       goto LABEL_14;
     case 0x10:
-      if ( (*(_BYTE *)(this + 0x408) & 1) == 0 )
+      if ( (*(uint8_t *)(this + 0x408) & 1) == 0 )
         return 0;
-      if ( *(__int16 *)(this + 0x4A6) < 5 )
+      if ( *(int16_t *)(this + 0x4A6) < 5 )
         goto LABEL_33;
       return 0;
     case 0x14:
@@ -3175,15 +3227,15 @@ int __thiscall em3f_helper_172F30(int this)
     case 0x17:
       if ( *(float *)(this + 0x430) >= 1.570796370506287 || !em3f_isPlayerReachable_16FCA0(2) )
         return 0;
-      v1 = *(float *)(v4 + 0x410) < 4000.0;
+      flag = *(float *)(v4 + 0x410) < 4000.0;
 LABEL_13:
-      v2 = !v1;
+      flag2 = !flag;
 LABEL_14:
-      if ( v2 )
+      if ( flag2 )
         return 0;
       goto LABEL_33;
     case 0x22:
-      v6 = *(_DWORD *)(this + 0x408);
+      v6 = *(uint32_t *)(this + 0x408);
       if ( (v6 & 0x40000000) == 0
         || (v6 & 1) == 0
         || !em3f_isPlayerReachable_16FCA0(0)
@@ -3211,14 +3263,14 @@ LABEL_33:
 // name: LIKELY (was unnamed in the original listing)
 // address taken by: em3f_act_motion_174B40, em3f_act_motion_1751C0, em3f_act_motion_1755B0, em3f_act_motion_176210, em3f_act_motion_1780F0
 //======================================================================
-void __cdecl em3f_setPlDamage_A_1731E0(cEm *pEm)
+void em3f_setPlDamage_A_1731E0(cEm *pEm)
 {
-  bool v1; // zf
+  bool flag;
 
   SetPlDamage(pEm, em3f_plDamageMotion_A_170630);
-  v1 = LOWORD(pEm[1].pos_94.y) == 0x10;
+  flag = LOWORD(pEm[1].pos_94.y) == 0x10;
   LOBYTE(pEm[1].scale_AC.x) = 1;
-  if ( v1 )
+  if ( flag )
     pEm[1].scale_AC.y = 10.0;
 }
 
@@ -3229,14 +3281,14 @@ void __cdecl em3f_setPlDamage_A_1731E0(cEm *pEm)
 // name: LIKELY (was unnamed in the original listing)
 // address taken by: em3f_act_motion_177DB0, em3f_act_motion_1786C0
 //======================================================================
-void __cdecl em3f_setPlDamage_B_173230(cEm *pEm)
+void em3f_setPlDamage_B_173230(cEm *pEm)
 {
-  bool v1; // zf
+  bool flag;
 
   SetPlDamage(pEm, em3f_plDamageMotion_B_1707A0);
-  v1 = LOWORD(pEm[1].pos_94.y) == 0x10;
+  flag = LOWORD(pEm[1].pos_94.y) == 0x10;
   LOBYTE(pEm[1].scale_AC.x) = 1;
-  if ( v1 )
+  if ( flag )
     pEm[1].scale_AC.y = 10.0;
 }
 
@@ -3247,14 +3299,14 @@ void __cdecl em3f_setPlDamage_B_173230(cEm *pEm)
 // name: LIKELY (was unnamed in the original listing)
 // address taken by: em3f_act_motion_174B40, em3f_act_motion_1751C0, em3f_act_motion_1755B0, em3f_act_motion_1780F0
 //======================================================================
-void __cdecl em3f_setPlDamage_C_173280(cEm *pEm)
+void em3f_setPlDamage_C_173280(cEm *pEm)
 {
-  bool v1; // zf
+  bool flag;
 
   SetPlDamage(pEm, em3f_plDamageMotion_C_170910);
-  v1 = LOWORD(pEm[1].pos_94.y) == 0x10;
+  flag = LOWORD(pEm[1].pos_94.y) == 0x10;
   LOBYTE(pEm[1].scale_AC.x) = 1;
-  if ( v1 )
+  if ( flag )
     pEm[1].scale_AC.y = 10.0;
 }
 
@@ -3264,14 +3316,14 @@ void __cdecl em3f_setPlDamage_C_173280(cEm *pEm)
 // 1.1.0 FO: 0x001727B0 | RVA: 0x001733B0 | VA: 0x005733B0 | code: same
 // address taken by: em3f_act_motion_174B40, em3f_act_motion_1751C0, em3f_act_motion_1755B0
 //======================================================================
-void __cdecl actionFunc(cEm *pEm)
+void actionFunc(cEm *pEm)
 {
-  bool v1; // zf
+  bool flag;
 
   SetPlDamage(pEm, em3f_plDamageMotion_D_170A90);
-  v1 = LOWORD(pEm[1].pos_94.y) == 0x10;
+  flag = LOWORD(pEm[1].pos_94.y) == 0x10;
   LOBYTE(pEm[1].scale_AC.x) = 1;
-  if ( v1 )
+  if ( flag )
     pEm[1].scale_AC.y = 10.0;
 }
 
@@ -3281,86 +3333,83 @@ void __cdecl actionFunc(cEm *pEm)
 // 1.1.0 FO: 0x00172800 | RVA: 0x00173400 | VA: 0x00573400 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl em3f_R0_Init(cEm3f *a1)
+void em3f_R0_Init(cEm3f *pEm)
 {
-  int16_t hp_max_326; // cx
-  Vec a4; // [esp+34h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+40h] [ebp-10h] BYREF
+  int16_t hp_max;
+  Vec vec2;
+  Vec vec3;
 
-  a1->RckPad0_3C9 = 1;
-  em3f_createTailObj_16E7F0(a1);
-  EspDataLoad((uint32_t)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 4), 0x34u, ESP_DATALOAD_MULTI_OK);
-  a1->EffKindId_4B1 = EspPullCoreKind();
-  Em3fClothSet1(a1, &a1->Cloth1_728);
-  Em3fClothSet2(a1, &a1->Cloth2_788);
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 1000.0;
-  a5.y = 1000.0;
-  a5.z = 0.0;
-  a1->Motion_1D8.attachCamera_CC = (ATTACH_CAMERA *)mem_alloc(0x98u, 0, 0, 1, 0xDu);
-  cLightInfo::init2(&a1->LightInfo_164, 0, 1, &a4, &a5, 2u);
-  a1->target_offset0_388.x = 0.0;
-  a1->target_offset0_388.y = 0.0;
-  a1->target_offset0_388.z = 0.0;
-  a1->target_offset1_3F8.x = 0.0;
-  a1->target_offset1_3F8.y = 0.0;
-  a1->target_offset1_3F8.z = 0.0;
-  a1->target_parts0_394 = 5;
-  a1->target_parts1_404 = 5;
-  cAtariInfo::init0(&a1->atari_2B4, 0.0, 0.0, 0.0, 450.0, 550.0, 550.0, 800.0, 1, 0x2000u, 0xAu);
-  YarareInit(a1, 0.0, -100.0, -50.0, 300.0, 380.0, 1, 1u);
-  YarareAdd(a1, a1->YarareTbl_520, 0.0, -40.0, 10.0, 150.0, 115.0, 5, 1u);
-  YarareAdd(a1, &a1->YarareTbl_520[1], -250.0, 0.0, 0.0, 130.0, 250.0, 6, 3u);
-  YarareAdd(a1, &a1->YarareTbl_520[2], 0.0, 0.0, 0.0, 130.0, 250.0, 0xC, 3u);
-  YarareAdd(a1, &a1->YarareTbl_520[3], -300.0, 0.0, 0.0, 130.0, 300.0, 9, 3u);
-  YarareAdd(a1, &a1->YarareTbl_520[4], 0.0, 0.0, 0.0, 130.0, 300.0, 0xF, 3u);
-  YarareAdd(a1, &a1->YarareTbl_520[5], 0.0, -100.0, 0.0, 200.0, 200.0, 0x14, 1u);
-  YarareAdd(a1, &a1->YarareTbl_520[6], 0.0, -100.0, 0.0, 200.0, 200.0, 0x18, 1u);
-  YarareAdd(a1, &a1->YarareTbl_520[7], 0.0, 0.0, 0.0, 200.0, 200.0, 0x15, 1u);
-  YarareAdd(a1, &a1->YarareTbl_520[8], 0.0, 0.0, 0.0, 200.0, 200.0, 0x19, 1u);
-  YarareAdd(a1, &a1->YarareTbl_520[9], 0.0, 0.0, 50.0, 110.0, 0.0, 0x23, 4u);
-  hp_max_326 = a1->hp_max_326;
-  a1->scale_AC.x = 1.0;
-  a1->scale_AC.y = 1.0;
-  a1->hp_324 = hp_max_326;
-  a1->scale_AC.z = 1.0;
-  a1->l_pl_378 = 100000000.0;
-  a1->NowActNo_4A0 = 0xFFFF;
-  a1->Go_dir_424 = 0.0;
-  a1->Eff_4B0 = 0x34;
-  a1->Go_rot_428 = 0.0;
-  *(_DWORD *)&a1->RangeNo_4A6 = 0x40004;
-  a1->NeckDirY_43C = 0.0;
-  *(_DWORD *)a1->OldActNo_4A2 = 0xFFFDFFFE;
-  a1->NeckDirX_438 = 0.0;
-  a1->SprainFlg_4B5 = 0;
-  a1->DiveCkTimer_488 = 0.0;
-  *(_WORD *)&a1->BulletHitFlg_51D = 0;
-  a1->field_8C8 = 0;
-  a1->VitalRate_494 = 1.0;
-  a1->ActBtnType_4AE = 0;
-  a1->PressAtkCtr_51C = 0;
-  *(_WORD *)&a1->EyeInMouthEfctCtr_4B2 = 0;
-  a1->BulletEvFlg_51F = 0;
-  *(_DWORD *)&a1->BulletDmgCtr_4AA = 0;
-  a1->WaitTimer_480 = 0.0;
-  a1->AcceleRate_498 = 0.0;
-  a1->DurabDmg_490 = 0.0;
-  a1->CounterDmg_48C = 0.0;
-  sub_170240((int)a1);
-  a1->ApproachType_4AF = 1;
-  a1->CounterEfctCtr_51A = 0;
+  pEm->RckPad0_3C9 = 1;
+  em3f_createTailObj_16E7F0(pEm);
+  EspDataLoad((uint32_t)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 4), 0x34u, ESP_DATALOAD_MULTI_OK);
+  pEm->EffKindId_4B1 = EspPullCoreKind();
+  Em3fClothSet1(pEm, &pEm->Cloth1_728);
+  Em3fClothSet2(pEm, &pEm->Cloth2_788);
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 1000.0;
+  vec3.y = 1000.0;
+  vec3.z = 0.0;
+  pEm->Motion_1D8.attachCamera_CC = (ATTACH_CAMERA *)mem_alloc(0x98u, 0, 0, 1, 0xDu);
+  cLightInfo::init2(&pEm->LightInfo_164, 0, 1, &vec2, &vec3, 2u);
+  pEm->target_offset0_388.x = 0.0;
+  pEm->target_offset0_388.y = 0.0;
+  pEm->target_offset0_388.z = 0.0;
+  pEm->target_offset1_3F8.x = 0.0;
+  pEm->target_offset1_3F8.y = 0.0;
+  pEm->target_offset1_3F8.z = 0.0;
+  pEm->target_parts0_394 = 5;
+  pEm->target_parts1_404 = 5;
+  cAtariInfo::init0(&pEm->atari_2B4, 0.0, 0.0, 0.0, 450.0, 550.0, 550.0, 800.0, 1, 0x2000u, 0xAu);
+  YarareInit(pEm, 0.0, -100.0, -50.0, 300.0, 380.0, 1, 1u);
+  YarareAdd(pEm, pEm->YarareTbl_520, 0.0, -40.0, 10.0, 150.0, 115.0, 5, 1u);
+  YarareAdd(pEm, &pEm->YarareTbl_520[1], -250.0, 0.0, 0.0, 130.0, 250.0, 6, 3u);
+  YarareAdd(pEm, &pEm->YarareTbl_520[2], 0.0, 0.0, 0.0, 130.0, 250.0, 0xC, 3u);
+  YarareAdd(pEm, &pEm->YarareTbl_520[3], -300.0, 0.0, 0.0, 130.0, 300.0, 9, 3u);
+  YarareAdd(pEm, &pEm->YarareTbl_520[4], 0.0, 0.0, 0.0, 130.0, 300.0, 0xF, 3u);
+  YarareAdd(pEm, &pEm->YarareTbl_520[5], 0.0, -100.0, 0.0, 200.0, 200.0, 0x14, 1u);
+  YarareAdd(pEm, &pEm->YarareTbl_520[6], 0.0, -100.0, 0.0, 200.0, 200.0, 0x18, 1u);
+  YarareAdd(pEm, &pEm->YarareTbl_520[7], 0.0, 0.0, 0.0, 200.0, 200.0, 0x15, 1u);
+  YarareAdd(pEm, &pEm->YarareTbl_520[8], 0.0, 0.0, 0.0, 200.0, 200.0, 0x19, 1u);
+  YarareAdd(pEm, &pEm->YarareTbl_520[9], 0.0, 0.0, 50.0, 110.0, 0.0, 0x23, 4u);
+  hp_max = pEm->hp_max_326;
+  pEm->scale_AC.x = 1.0;
+  pEm->scale_AC.y = 1.0;
+  pEm->hp_324 = hp_max;
+  pEm->scale_AC.z = 1.0;
+  pEm->l_pl_378 = 100000000.0;
+  pEm->NowActNo_4A0 = 0xFFFF;
+  pEm->Go_dir_424 = 0.0;
+  pEm->Eff_4B0 = 0x34;
+  pEm->Go_rot_428 = 0.0;
+  *(uint32_t *)&pEm->RangeNo_4A6 = 0x40004;
+  pEm->NeckDirY_43C = 0.0;
+  *(uint32_t *)pEm->OldActNo_4A2 = 0xFFFDFFFE;
+  pEm->NeckDirX_438 = 0.0;
+  pEm->SprainFlg_4B5 = 0;
+  pEm->DiveCkTimer_488 = 0.0;
+  *(uint16_t *)&pEm->BulletHitFlg_51D = 0;
+  pEm->field_8C8 = 0;
+  pEm->VitalRate_494 = 1.0;
+  pEm->ActBtnType_4AE = 0;
+  pEm->PressAtkCtr_51C = 0;
+  *(uint16_t *)&pEm->EyeInMouthEfctCtr_4B2 = 0;
+  pEm->BulletEvFlg_51F = 0;
+  *(uint32_t *)&pEm->BulletDmgCtr_4AA = 0;
+  pEm->WaitTimer_480 = 0.0;
+  pEm->AcceleRate_498 = 0.0;
+  pEm->DurabDmg_490 = 0.0;
+  pEm->CounterDmg_48C = 0.0;
+  sub_170240((int)pEm);
+  pEm->ApproachType_4AF = 1;
+  pEm->CounterEfctCtr_51A = 0;
   dword_850264 = 0;
-  em3f_changeAction_171980(pG->curRoomId_4FAC != 0x51D, 0, (int)a1);
-  cEm::setStatus(a1, EM_STATUS_ITEMSET|EM_STATUS_ALERT);
-  ((void (__cdecl *)(cEm3f *))*(&em3f_R1_move_tbl + 2 * a1->r_no_1_FD))(a1);
-  (*(&em3f_R1_move_tbl_4 + 2 * a1->r_no_1_FD))(a1);
+  em3f_changeAction_171980(pG->curRoomId_4FAC != ROOM_R51D, 0, (int)pEm);
+  cEm::setStatus(pEm, EM_STATUS_ITEMSET|EM_STATUS_ALERT);
+  ((void (__cdecl *)(cEm3f *))*(&em3f_R1_move_tbl + 2 * pEm->r_no_1_FD))(pEm);
+  (*(&em3f_R1_move_tbl_4 + 2 * pEm->r_no_1_FD))(pEm);
 }
-// 16E250: using guessed type int __cdecl nullfunc_12(_DWORD);
-// 7F9350: using guessed type int (*em3f_R1_move_tbl)();
-// 7F9354: using guessed type int (__cdecl *em3f_R1_move_tbl_4)(cEm3f *);
 
 //======================================================================
 // em3f_act_motion_173940
@@ -3369,38 +3418,38 @@ void __cdecl em3f_R0_Init(cEm3f *a1)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-void __cdecl em3f_act_motion_173940(cEm3f *a1)
+void em3f_act_motion_173940(cEm3f *pEm)
 {
-  uint32_t flag_3D0; // eax
+  uint32_t flag;
 
-  if ( a1->r_no_2_FE )
+  if ( pEm->r_no_2_FE )
   {
-    if ( a1->r_no_2_FE != 1 )
+    if ( pEm->r_no_2_FE != 1 )
     {
-      if ( a1->r_no_2_FE == 2 )
+      if ( pEm->r_no_2_FE == 2 )
       {
-        if ( pG->curRoomId_4FAC == 0x51D )
+        if ( pG->curRoomId_4FAC == ROOM_R51D )
         {
-          MotionMove(a1, 0);
-          if ( (a1->flag_3D0 & 2) != 0 )
+          MotionMove(pEm, 0);
+          if ( (pEm->flag_3D0 & 2) != 0 )
           {
             MotionSetCore(
-              a1,
-              &a1->Motion_1D8,
-              (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0xE)),
+              pEm,
+              &pEm->Motion_1D8,
+              (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0xE)),
               0,
               0,
               (MOTION_FLAGS_mb)1u,
               0.0,
               0);
-            MotionMove(a1, 0);
-            a1->be_flag_4 |= 0x200000u;
-            em3f_changeAction_171980(1, 0, (int)a1);
+            MotionMove(pEm, 0);
+            pEm->be_flag_4 |= 0x200000u;
+            em3f_changeAction_171980(1, 0, (int)pEm);
           }
         }
-        else if ( MotionMove(a1, 0) || (a1->flag_3D0 & 2) != 0 )
+        else if ( MotionMove(pEm, 0) || (pEm->flag_3D0 & 2) != 0 )
         {
-          em3f_changeAction_171980(1, 0, (int)a1);
+          em3f_changeAction_171980(1, 0, (int)pEm);
         }
       }
       return;
@@ -3409,32 +3458,32 @@ void __cdecl em3f_act_motion_173940(cEm3f *a1)
   else
   {
     MotionSetCore(
-      a1,
-      &a1->Motion_1D8,
-      (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x48)),
+      pEm,
+      &pEm->Motion_1D8,
+      (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x48)),
       0,
       0,
       (MOTION_FLAGS_mb)5u,
       0.0,
       0);
     MotSetObj41(
-      a1->NowActNo_4A0,
-      (cObj41 *)a1->pTentacleR_45C,
-      (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x50)),
+      pEm->NowActNo_4A0,
+      (cObj41 *)pEm->pTentacleR_45C,
+      (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x50)),
       0,
       (MOTION_FLAGS_mb)0);
     MotSetObj41(
-      a1->NowActNo_4A0,
-      (cObj41 *)a1->pTentacleB_460,
-      (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x60)),
+      pEm->NowActNo_4A0,
+      (cObj41 *)pEm->pTentacleB_460,
+      (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x60)),
       0,
       (MOTION_FLAGS_mb)0);
-    a1->MoveTimer_478 = 0.0;
-    ++a1->r_no_2_FE;
+    pEm->MoveTimer_478 = 0.0;
+    ++pEm->r_no_2_FE;
   }
-  flag_3D0 = a1->flag_3D0;
-  if ( (flag_3D0 & 1) != 0 || (flag_3D0 & 2) != 0 )
-    ++a1->r_no_2_FE;
+  flag = pEm->flag_3D0;
+  if ( (flag & 1) != 0 || (flag & 2) != 0 )
+    ++pEm->r_no_2_FE;
 }
 
 //======================================================================
@@ -3444,46 +3493,46 @@ void __cdecl em3f_act_motion_173940(cEm3f *a1)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-void __cdecl em3f_act_motion_173B00(cEm3f *a1)
+void em3f_act_motion_173B00(cEm3f *pEm)
 {
-  em3f_calcMotionSpeed_1718A0((int)a1);
-  if ( a1->WaitTimer_480 <= 0.0 )
-    sub_171690((int)a1);
-  if ( a1->r_no_2_FE )
+  em3f_calcMotionSpeed_1718A0((int)pEm);
+  if ( pEm->WaitTimer_480 <= 0.0 )
+    sub_171690((int)pEm);
+  if ( pEm->r_no_2_FE )
   {
-    if ( a1->r_no_2_FE == 1 )
+    if ( pEm->r_no_2_FE == 1 )
     {
-      if ( MotionMove(a1, 0) )
-        em3f_changeAction_171980(1, 0, (int)a1);
+      if ( MotionMove(pEm, 0) )
+        em3f_changeAction_171980(1, 0, (int)pEm);
     }
   }
   else
   {
     MotionSetCore(
-      a1,
-      &a1->Motion_1D8,
-      (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x49)),
+      pEm,
+      &pEm->Motion_1D8,
+      (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x49)),
       0,
       5u,
       (MOTION_FLAGS_mb)5u,
       0.0,
       0);
     MotSetObj41(
-      a1->NowActNo_4A0,
-      (cObj41 *)a1->pTentacleR_45C,
-      (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x50)),
+      pEm->NowActNo_4A0,
+      (cObj41 *)pEm->pTentacleR_45C,
+      (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x50)),
       0,
       (MOTION_FLAGS_mb)0);
     MotSetObj41(
-      a1->NowActNo_4A0,
-      (cObj41 *)a1->pTentacleB_460,
-      (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x60)),
+      pEm->NowActNo_4A0,
+      (cObj41 *)pEm->pTentacleB_460,
+      (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x60)),
       0,
       (MOTION_FLAGS_mb)0);
-    sub_170240((int)a1);
-    sub_170290((int)a1, 0x39, 10.0, 0, 0);
-    a1->MoveTimer_478 = 0.0;
-    ++a1->r_no_2_FE;
+    sub_170240((int)pEm);
+    sub_170290((int)pEm, 0x39, 10.0, 0, 0);
+    pEm->MoveTimer_478 = 0.0;
+    ++pEm->r_no_2_FE;
   }
 }
 
@@ -3494,34 +3543,34 @@ void __cdecl em3f_act_motion_173B00(cEm3f *a1)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-void __cdecl em3f_act_motion_173C50(cEm3f *a1)
+void em3f_act_motion_173C50(cEm3f *pEm)
 {
-  if ( a1->r_no_2_FE )
+  if ( pEm->r_no_2_FE )
   {
-    if ( a1->r_no_2_FE == 1 )
+    if ( pEm->r_no_2_FE == 1 )
     {
-      if ( MotionMove(a1, 0) )
-        em3f_changeAction_171980(1, 0, (int)a1);
+      if ( MotionMove(pEm, 0) )
+        em3f_changeAction_171980(1, 0, (int)pEm);
     }
   }
   else
   {
     MotionSetCore(
-      a1,
-      &a1->Motion_1D8,
-      (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x46)),
+      pEm,
+      &pEm->Motion_1D8,
+      (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x46)),
       0,
       5u,
       (MOTION_FLAGS_mb)5u,
       0.0,
       0);
-    sub_170240((int)a1);
-    sub_170290((int)a1, 0x36, 12.0, 0, 0);
-    sub_170290((int)a1, 0x35, 13.0, 0, 0);
-    sub_170290((int)a1, 0, 22.0, 0, 0);
-    sub_170290((int)a1, 1, 25.0, 0, 0);
-    a1->MoveTimer_478 = 0.0;
-    ++a1->r_no_2_FE;
+    sub_170240((int)pEm);
+    sub_170290((int)pEm, 0x36, 12.0, 0, 0);
+    sub_170290((int)pEm, 0x35, 13.0, 0, 0);
+    sub_170290((int)pEm, 0, 22.0, 0, 0);
+    sub_170290((int)pEm, 1, 25.0, 0, 0);
+    pEm->MoveTimer_478 = 0.0;
+    ++pEm->r_no_2_FE;
   }
 }
 
@@ -3532,112 +3581,112 @@ void __cdecl em3f_act_motion_173C50(cEm3f *a1)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-void __cdecl em3f_act_motion_173D80(cEm3f *a1)
+void em3f_act_motion_173D80(cEm3f *em3f)
 {
-  double v2; // st6
-  double v3; // st5
-  char v4; // cl
-  float v5; // [esp+1Ch] [ebp+8h]
-  float v6; // [esp+1Ch] [ebp+8h]
-  float v7; // [esp+1Ch] [ebp+8h]
-  float v8; // [esp+1Ch] [ebp+8h]
-  float v9; // [esp+1Ch] [ebp+8h]
+  double pos_x;
+  double pos_z;
+  char v4;
+  float dy;
+  float v6;
+  float dy2;
+  float v8;
+  float src2;
 
-  a1->Be_flg_408 |= 0x100u;
-  switch ( a1->r_no_2_FE )
+  em3f->Be_flg_408 |= 0x100u;
+  switch ( em3f->r_no_2_FE )
   {
-    case 0u:
+    case 0:
       MotionSetCore(
-        a1,
-        &a1->Motion_1D8,
-        (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x15)),
+        em3f,
+        &em3f->Motion_1D8,
+        (uint16_t *)((char *)em3f->pFile_380 + *((uint32_t *)em3f->pFile_380 + 0x15)),
         0,
         5u,
         (MOTION_FLAGS_mb)5u,
         0.0,
         0);
-      a1->AcceleRate_498 = 0.0;
-      EstSet_0(a1, 0xFFFFFFFF, 0, 0, a1->Eff_4B0, 0xBu, ESP_CORE_FLAG_NONE, 0, a1, 0);
-      a1->MoveTimer_478 = 0.0;
+      em3f->AcceleRate_498 = 0.0;
+      EstSet_0(em3f, 0xFFFFFFFF, 0, 0, em3f->Eff_4B0, 0xBu, ESP_CORE_FLAG_NONE, 0, em3f, 0);
+      em3f->MoveTimer_478 = 0.0;
       goto LABEL_3;
-    case 1u:
-      if ( !a1->Motion_1D8.Hokan_cnt_C5 )
+    case 1:
+      if ( !em3f->Motion_1D8.Hokan_cnt_C5 )
       {
-        v5 = pG->deltaTime_70 * 0.3141592741012573;
-        v6 = Muku(&a1->pos_94, &a1->Go_pos_418, a1->ang_A0.y, v5) + a1->ang_A0.y;
-        a1->ang_A0.y = v6;
-        a1->ang_A0.y = LIMIT_ANGLE(v6);
+        dy = pG->deltaTime_70 * 0.3141592741012573;
+        v6 = Muku(&em3f->pos_94, &em3f->Go_pos_418, em3f->ang_A0.y, dy) + em3f->ang_A0.y;
+        em3f->ang_A0.y = v6;
+        em3f->ang_A0.y = LIMIT_ANGLE(v6);
       }
-      if ( !MotionMove(a1, 0) )
+      if ( !MotionMove(em3f, 0) )
         goto LABEL_4;
       MotionSetCore(
-        a1,
-        &a1->Motion_1D8,
-        (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x16)),
+        em3f,
+        &em3f->Motion_1D8,
+        (uint16_t *)((char *)em3f->pFile_380 + *((uint32_t *)em3f->pFile_380 + 0x16)),
         0,
         0,
         (MOTION_FLAGS_mb)5u,
         0.0,
         0);
-      sub_170240((int)a1);
-      sub_170290((int)a1, 0x34, 0.0, 0, 1);
-      sub_170290((int)a1, 0x20, 0.0, 0, 0);
+      sub_170240((int)em3f);
+      sub_170290((int)em3f, 0x34, 0.0, 0, 1);
+      sub_170290((int)em3f, 0x20, 0.0, 0, 0);
       goto LABEL_3;
-    case 2u:
-      v7 = pG->deltaTime_70 * 0.3141592741012573;
-      v8 = Muku(&a1->pos_94, &a1->Go_pos_418, a1->ang_A0.y, v7) + a1->ang_A0.y;
-      a1->ang_A0.y = v8;
-      a1->ang_A0.y = LIMIT_ANGLE(v8);
-      MotionMove(a1, 0);
-      RouteCkPosToPosDis(&a1->pos_94, &pPL->pos_94);
-      em3f_updateRunSpeed_172C40((int)a1);
-      em3f_moveForward_16FFC0((int)a1);
-      v2 = a1->pos_94.x - pPL->pos_94.x;
-      v3 = a1->pos_94.z - pPL->pos_94.z;
-      v9 = v3 * v3 + v2 * v2;
-      if ( SQRTF(v9) < 2500.0 && em3f_isPlayerReachable_16FCA0(4) || em3f_isWallAheadR51d_16EC00((int)a1) || a1->MoveTimer_478 >= 150.0 )
+    case 2:
+      dy2 = pG->deltaTime_70 * 0.3141592741012573;
+      v8 = Muku(&em3f->pos_94, &em3f->Go_pos_418, em3f->ang_A0.y, dy2) + em3f->ang_A0.y;
+      em3f->ang_A0.y = v8;
+      em3f->ang_A0.y = LIMIT_ANGLE(v8);
+      MotionMove(em3f, 0);
+      RouteCkPosToPosDis(&em3f->pos_94, &pPL->pos_94);
+      em3f_updateRunSpeed_172C40((int)em3f);
+      em3f_moveForward_16FFC0((int)em3f);
+      pos_x = em3f->pos_94.x - pPL->pos_94.x;
+      pos_z = em3f->pos_94.z - pPL->pos_94.z;
+      src2 = pos_z * pos_z + pos_x * pos_x;
+      if ( SQRTF(src2) < 2500.0 && em3f_isPlayerReachable_16FCA0(4) || em3f_isWallAheadR51d_16EC00((int)em3f) || em3f->MoveTimer_478 >= 150.0 )
       {
         MotionSetCore(
-          a1,
-          &a1->Motion_1D8,
-          (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x17)),
+          em3f,
+          &em3f->Motion_1D8,
+          (uint16_t *)((char *)em3f->pFile_380 + *((uint32_t *)em3f->pFile_380 + 0x17)),
           0,
           2u,
           (MOTION_FLAGS_mb)5u,
           0.0,
           0);
-        EstSet_0(a1, 0xFFFFFFFF, 0, 0, a1->Eff_4B0, 0xDu, ESP_CORE_FLAG_NONE, 0, a1, 0);
+        EstSet_0(em3f, 0xFFFFFFFF, 0, 0, em3f->Eff_4B0, 0xDu, ESP_CORE_FLAG_NONE, 0, em3f, 0);
 LABEL_3:
-        ++a1->r_no_2_FE;
+        ++em3f->r_no_2_FE;
       }
       else
       {
-        EstSet_0(a1, 0xFFFFFFFF, 0, 0, a1->Eff_4B0, 0xCu, ESP_CORE_FLAG_NONE, 0, a1, 0);
+        EstSet_0(em3f, 0xFFFFFFFF, 0, 0, em3f->Eff_4B0, 0xCu, ESP_CORE_FLAG_NONE, 0, em3f, 0);
       }
       goto LABEL_4;
-    case 3u:
-      if ( MotionMove(a1, 0) )
-        em3f_changeAction_171980(1, 0, (int)a1);
+    case 3:
+      if ( MotionMove(em3f, 0) )
+        em3f_changeAction_171980(1, 0, (int)em3f);
       em3f_decelerate_16FF60(50.0, 0.0);
-      em3f_moveForward_16FFC0((int)a1);
-      if ( em3f_isWallAheadR51d_16EC00((int)a1) )
+      em3f_moveForward_16FFC0((int)em3f);
+      if ( em3f_isWallAheadR51d_16EC00((int)em3f) )
       {
-        em3f_changeAction_171980(8, 0, (int)a1);
+        em3f_changeAction_171980(8, 0, (int)em3f);
         goto LABEL_4;
       }
-      if ( (a1->Be_flg_408 & 1) == 0 || a1->RangeNo_4A6 > 1 )
+      if ( (em3f->Be_flg_408 & 1) == 0 || em3f->RangeNo_4A6 > 1 )
       {
 LABEL_4:
-        if ( a1->NowActNo_4A0 == 6 && a1->r_no_2_FE == 2 )
-          a1->Be_flg_408 |= 0x20000000u;
+        if ( em3f->NowActNo_4A0 == 6 && em3f->r_no_2_FE == 2 )
+          em3f->Be_flg_408 |= 0x20000000u;
         else
-          a1->Be_flg_408 &= ~0x20000000u;
+          em3f->Be_flg_408 &= ~0x20000000u;
         return;
       }
       v4 = 2;
-      if ( a1->PressAtkCtr_51C )
+      if ( em3f->PressAtkCtr_51C )
         v4 = 6;
-      em3f_changeAction_171980(0x14, v4, (int)a1);
+      em3f_changeAction_171980(0x14, v4, (int)em3f);
       return;
     default:
       goto LABEL_4;
@@ -3651,32 +3700,32 @@ LABEL_4:
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-void __cdecl em3f_act_motion_174210(cEm3f *a1)
+void em3f_act_motion_174210(cEm3f *pEm)
 {
-  if ( a1->r_no_2_FE )
+  if ( pEm->r_no_2_FE )
   {
-    if ( a1->r_no_2_FE == 1 )
+    if ( pEm->r_no_2_FE == 1 )
     {
-      if ( MotionMove(a1, 0) )
-        em3f_changeAction_171980(4, 0, (int)a1);
+      if ( MotionMove(pEm, 0) )
+        em3f_changeAction_171980(4, 0, (int)pEm);
     }
   }
   else
   {
     MotionSetCore(
-      a1,
-      &a1->Motion_1D8,
-      (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x12)),
+      pEm,
+      &pEm->Motion_1D8,
+      (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x12)),
       0,
       5u,
       (MOTION_FLAGS_mb)5u,
       0.0,
       0);
-    sub_170240((int)a1);
-    sub_170290((int)a1, 0, 19.0, 0, 0);
-    sub_170290((int)a1, 1, 40.0, 0, 0);
-    a1->MoveTimer_478 = 0.0;
-    ++a1->r_no_2_FE;
+    sub_170240((int)pEm);
+    sub_170290((int)pEm, 0, 19.0, 0, 0);
+    sub_170290((int)pEm, 1, 40.0, 0, 0);
+    pEm->MoveTimer_478 = 0.0;
+    ++pEm->r_no_2_FE;
   }
 }
 
@@ -3687,47 +3736,47 @@ void __cdecl em3f_act_motion_174210(cEm3f *a1)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-void __cdecl em3f_act_motion_1742F0(cEm3f *a1)
+void em3f_act_motion_1742F0(cEm3f *em3f)
 {
-  if ( !a1->r_no_2_FE )
+  if ( !em3f->r_no_2_FE )
   {
     MotionSetCore(
-      a1,
-      &a1->Motion_1D8,
-      (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x10)),
+      em3f,
+      &em3f->Motion_1D8,
+      (uint16_t *)((char *)em3f->pFile_380 + *((uint32_t *)em3f->pFile_380 + 0x10)),
       0,
       5u,
       (MOTION_FLAGS_mb)5u,
       0.0,
       0);
-    sub_170240((int)a1);
-    sub_170290((int)a1, 0x36, 15.0, 0, 0);
-    sub_170290((int)a1, 0x35, 18.0, 0, 0);
-    a1->MoveTimer_478 = 0.0;
+    sub_170240((int)em3f);
+    sub_170290((int)em3f, 0x36, 15.0, 0, 0);
+    sub_170290((int)em3f, 0x35, 18.0, 0, 0);
+    em3f->MoveTimer_478 = 0.0;
 LABEL_9:
-    ++a1->r_no_2_FE;
+    ++em3f->r_no_2_FE;
     goto LABEL_10;
   }
-  if ( a1->r_no_2_FE == 1 )
+  if ( em3f->r_no_2_FE == 1 )
   {
-    MotionMove(a1, 0);
-    if ( a1->MoveTimer_478 < 35.0 )
+    MotionMove(em3f, 0);
+    if ( em3f->MoveTimer_478 < 35.0 )
       goto LABEL_10;
-    EstSet_0(a1, 0xFFFFFFFF, 0, 0, a1->Eff_4B0, 0xFu, ESP_CORE_FLAG_NONE, 0, a1, 0);
-    SndCall(8u, 4u, &a1->pos_94, a1->id_100, 0, a1);
+    EstSet_0(em3f, 0xFFFFFFFF, 0, 0, em3f->Eff_4B0, 0xFu, ESP_CORE_FLAG_NONE, 0, em3f, 0);
+    SndCall(8u, 4u, &em3f->pos_94, em3f->id_100, 0, em3f);
     goto LABEL_9;
   }
-  if ( a1->r_no_2_FE == 2 && MotionMove(a1, 0) )
-    em3f_changeAction_171980(1, 0, (int)a1);
+  if ( em3f->r_no_2_FE == 2 && MotionMove(em3f, 0) )
+    em3f_changeAction_171980(1, 0, (int)em3f);
 LABEL_10:
-  if ( a1->MoveTimer_478 >= 45.0 )
+  if ( em3f->MoveTimer_478 >= 45.0 )
   {
-    a1->atari_2B4.m_flag_1A |= 0x300u;
+    em3f->atari_2B4.m_flag_1A |= 0x300u;
   }
   else
   {
-    a1->atari_2B4.m_flag_1A &= ~0x100u;
-    a1->Be_flg_408 |= 0x10010u;
+    em3f->atari_2B4.m_flag_1A &= ~0x100u;
+    em3f->Be_flg_408 |= 0x10010u;
   }
 }
 
@@ -3738,49 +3787,49 @@ LABEL_10:
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-void __cdecl em3f_act_motion_1744A0(cEm3f *a1)
+void em3f_act_motion_1744A0(cEm3f *em3f)
 {
-  if ( !a1->r_no_2_FE )
+  if ( !em3f->r_no_2_FE )
   {
     MotionSetCore(
-      a1,
-      &a1->Motion_1D8,
-      (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x14)),
+      em3f,
+      &em3f->Motion_1D8,
+      (uint16_t *)((char *)em3f->pFile_380 + *((uint32_t *)em3f->pFile_380 + 0x14)),
       0,
       5u,
       (MOTION_FLAGS_mb)5u,
       0.0,
       0);
-    sub_170240((int)a1);
-    sub_170290((int)a1, 0x36, 13.0, 0, 0);
-    sub_170290((int)a1, 0x35, 14.0, 0, 0);
-    a1->MoveTimer_478 = 0.0;
+    sub_170240((int)em3f);
+    sub_170290((int)em3f, 0x36, 13.0, 0, 0);
+    sub_170290((int)em3f, 0x35, 14.0, 0, 0);
+    em3f->MoveTimer_478 = 0.0;
 LABEL_9:
-    ++a1->r_no_2_FE;
+    ++em3f->r_no_2_FE;
     goto LABEL_10;
   }
-  if ( a1->r_no_2_FE == 1 )
+  if ( em3f->r_no_2_FE == 1 )
   {
-    MotionMove(a1, 0);
-    if ( a1->MoveTimer_478 < 36.0 )
+    MotionMove(em3f, 0);
+    if ( em3f->MoveTimer_478 < 36.0 )
       goto LABEL_10;
-    EstSet_0(a1, 0xFFFFFFFF, 0, 0, a1->Eff_4B0, 0xFu, ESP_CORE_FLAG_NONE, 0, a1, 0);
-    SndCall(8u, 4u, &a1->pos_94, a1->id_100, 0, a1);
+    EstSet_0(em3f, 0xFFFFFFFF, 0, 0, em3f->Eff_4B0, 0xFu, ESP_CORE_FLAG_NONE, 0, em3f, 0);
+    SndCall(8u, 4u, &em3f->pos_94, em3f->id_100, 0, em3f);
     goto LABEL_9;
   }
-  if ( a1->r_no_2_FE == 2 && MotionMove(a1, 0) )
-    em3f_changeAction_171980(1, 0, (int)a1);
+  if ( em3f->r_no_2_FE == 2 && MotionMove(em3f, 0) )
+    em3f_changeAction_171980(1, 0, (int)em3f);
 LABEL_10:
-  if ( a1->MoveTimer_478 >= 40.0 )
+  if ( em3f->MoveTimer_478 >= 40.0 )
   {
-    a1->atari_2B4.m_flag_1A |= 0x300u;
+    em3f->atari_2B4.m_flag_1A |= 0x300u;
   }
   else
   {
-    a1->atari_2B4.m_flag_1A &= ~0x100u;
-    a1->Be_flg_408 |= 0x10010u;
+    em3f->atari_2B4.m_flag_1A &= ~0x100u;
+    em3f->Be_flg_408 |= 0x10010u;
   }
-  em3f_turnTimed_16ED50((float *)a1);
+  em3f_turnTimed_16ED50((float *)em3f);
 }
 
 //======================================================================
@@ -3790,53 +3839,53 @@ LABEL_10:
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-void __cdecl em3f_act_motion_174660(cEm3f *a1)
+void em3f_act_motion_174660(cEm3f *em3f)
 {
-  if ( a1->r_no_2_FE )
+  if ( em3f->r_no_2_FE )
   {
-    if ( a1->r_no_2_FE == 1 && MotionMove(a1, 0) )
+    if ( em3f->r_no_2_FE == 1 && MotionMove(em3f, 0) )
     {
-      em3f_changeAction_171980(1, 0, (int)a1);
+      em3f_changeAction_171980(1, 0, (int)em3f);
       return;
     }
   }
   else
   {
     MotionSetCore(
-      a1,
-      &a1->Motion_1D8,
-      (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x11)),
+      em3f,
+      &em3f->Motion_1D8,
+      (uint16_t *)((char *)em3f->pFile_380 + *((uint32_t *)em3f->pFile_380 + 0x11)),
       0,
       5u,
       (MOTION_FLAGS_mb)5u,
       0.0,
       0);
     MotSetObj41(
-      a1->NowActNo_4A0,
-      (cObj41 *)a1->pTentacleR_45C,
-      (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x4B)),
+      em3f->NowActNo_4A0,
+      (cObj41 *)em3f->pTentacleR_45C,
+      (uint16_t *)((char *)em3f->pFile_380 + *((uint32_t *)em3f->pFile_380 + 0x4B)),
       1u,
       (MOTION_FLAGS_mb)0x4000u);
-    EstSet_0(a1, 0xFFFFFFFF, 0, 0, a1->Eff_4B0, 0xEu, ESP_CORE_FLAG_NONE, 0, a1, 0);
-    sub_170240((int)a1);
-    sub_170290((int)a1, 0x16, 14.0, 0, 0);
-    sub_170290((int)a1, 0x17, 23.0, 0, 0);
-    sub_170290((int)a1, 0x36, 35.0, 0, 0);
-    sub_170290((int)a1, 0x35, 36.0, 0, 0);
-    sub_170290((int)a1, 4, 61.0, 0, 0);
-    a1->MoveTimer_478 = 0.0;
-    ++a1->r_no_2_FE;
+    EstSet_0(em3f, 0xFFFFFFFF, 0, 0, em3f->Eff_4B0, 0xEu, ESP_CORE_FLAG_NONE, 0, em3f, 0);
+    sub_170240((int)em3f);
+    sub_170290((int)em3f, 0x16, 14.0, 0, 0);
+    sub_170290((int)em3f, 0x17, 23.0, 0, 0);
+    sub_170290((int)em3f, 0x36, 35.0, 0, 0);
+    sub_170290((int)em3f, 0x35, 36.0, 0, 0);
+    sub_170290((int)em3f, 4, 61.0, 0, 0);
+    em3f->MoveTimer_478 = 0.0;
+    ++em3f->r_no_2_FE;
   }
-  if ( a1->MoveTimer_478 >= 64.0 )
+  if ( em3f->MoveTimer_478 >= 64.0 )
   {
-    a1->atari_2B4.m_flag_1A |= 0x300u;
+    em3f->atari_2B4.m_flag_1A |= 0x300u;
   }
   else
   {
-    a1->atari_2B4.m_flag_1A &= ~0x100u;
-    a1->Be_flg_408 |= 0x10010u;
+    em3f->atari_2B4.m_flag_1A &= ~0x100u;
+    em3f->Be_flg_408 |= 0x10010u;
   }
-  em3f_turnTimed_16ED50((float *)a1);
+  em3f_turnTimed_16ED50((float *)em3f);
 }
 
 //======================================================================
@@ -3846,12 +3895,12 @@ void __cdecl em3f_act_motion_174660(cEm3f *a1)
 // name: UNKNOWN
 // called by: nobody found
 //======================================================================
-void __cdecl sub_174850(cEm3f *a1)
+void sub_174850(cEm3f *em3f)
 {
-  if ( a1->hp_324 > 0 && a1->r_no_2_FE )
+  if ( em3f->hp_324 > 0 && em3f->r_no_2_FE )
   {
-    if ( a1->SprainFlg_4B5 )
-      em3f_changeAction_171980(0x1B, 0, (int)a1);
+    if ( em3f->SprainFlg_4B5 )
+      em3f_changeAction_171980(0x1B, 0, (int)em3f);
   }
 }
 
@@ -3862,73 +3911,73 @@ void __cdecl sub_174850(cEm3f *a1)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-void __cdecl em3f_act_motion_174890(cEm3f *a1)
+void em3f_act_motion_174890(cEm3f *pEm)
 {
-  _DWORD *pFile_380; // eax
-  float y; // edx
-  float z; // eax
-  float v5; // [esp+1Ch] [ebp+8h]
+  uint32_t *pFile;
+  float y;
+  float z;
+  float fRand0Ret;
 
-  if ( a1->r_no_2_FE )
+  if ( pEm->r_no_2_FE )
   {
-    if ( a1->r_no_2_FE == 1 && MotionMove(a1, 0) )
+    if ( pEm->r_no_2_FE == 1 && MotionMove(pEm, 0) )
     {
-      if ( a1->TentacleAtkHitFlg_4B6 && (v5 = fRand0_1(), v5 <= (double)a1->VitalRate_494) )
-        em3f_changeAction_171980(2, 0, (int)a1);
+      if ( pEm->TentacleAtkHitFlg_4B6 && (fRand0Ret = fRand0_1(), fRand0Ret <= (double)pEm->VitalRate_494) )
+        em3f_changeAction_171980(2, 0, (int)pEm);
       else
-        em3f_changeAction_171980(1, 0, (int)a1);
+        em3f_changeAction_171980(1, 0, (int)pEm);
     }
   }
   else
   {
-    em3f_helper_16EFE0((int)a1);
-    pFile_380 = a1->pFile_380;
+    em3f_helper_16EFE0((int)pEm);
+    pFile = pEm->pFile_380;
     em3f_setMotion_16F1A0(
-      (int)a1,
-      (unsigned __int16 *)((char *)pFile_380 + pFile_380[0x18]),
-      (unsigned __int16 *)((char *)pFile_380 + pFile_380[0x19]),
-      (unsigned __int16 *)((char *)pFile_380 + pFile_380[0x1A]),
+      (int)pEm,
+      (uint16_t *)((char *)pFile + pFile[0x18]),
+      (uint16_t *)((char *)pFile + pFile[0x19]),
+      (uint16_t *)((char *)pFile + pFile[0x1A]),
       0,
       0,
       0,
       (MOTION_FLAGS_mb)1u,
       5);
     MotSetObj41(
-      a1->NowActNo_4A0,
-      (cObj41 *)a1->pTentacleR_45C,
-      (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x4D)),
+      pEm->NowActNo_4A0,
+      (cObj41 *)pEm->pTentacleR_45C,
+      (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x4D)),
       1u,
       (MOTION_FLAGS_mb)0);
-    a1->TurnSpeed_470 = 0.052359879;
-    a1->TurnTimer_474 = 55.0;
-    sub_170240((int)a1);
-    sub_170290((int)a1, 0x14, 15.0, 0, 0);
-    sub_170290((int)a1, 0x15, 68.0, 0, 0);
-    sub_170290((int)a1, 0x16, 69.0, 0, 0);
-    sub_170290((int)a1, 0x17, 99.0, 0, 0);
-    sub_170290((int)a1, 0x26, 121.0, 0, 0);
-    a1->MoveTimer_478 = 0.0;
-    ++a1->r_no_2_FE;
+    pEm->TurnSpeed_470 = 0.052359879;
+    pEm->TurnTimer_474 = 55.0;
+    sub_170240((int)pEm);
+    sub_170290((int)pEm, 0x14, 15.0, 0, 0);
+    sub_170290((int)pEm, 0x15, 68.0, 0, 0);
+    sub_170290((int)pEm, 0x16, 69.0, 0, 0);
+    sub_170290((int)pEm, 0x17, 99.0, 0, 0);
+    sub_170290((int)pEm, 0x26, 121.0, 0, 0);
+    pEm->MoveTimer_478 = 0.0;
+    ++pEm->r_no_2_FE;
   }
-  if ( a1->MoveTimer_478 >= 68.0 )
+  if ( pEm->MoveTimer_478 >= 68.0 )
   {
-    if ( a1->MoveTimer_478 < 115.0 )
-      a1->Be_flg_408 |= 0x400u;
+    if ( pEm->MoveTimer_478 < 115.0 )
+      pEm->Be_flg_408 |= 0x400u;
   }
   else
   {
-    a1->Be_flg_408 |= 0x200u;
+    pEm->Be_flg_408 |= 0x200u;
     y = pPL->pos_94.y;
     z = pPL->pos_94.z;
-    a1->TurnTarget_464.x = pPL->pos_94.x;
-    a1->TurnTarget_464.y = y;
-    a1->TurnTarget_464.z = z;
-    em3f_turnTimed_16ED50((float *)a1);
+    pEm->TurnTarget_464.x = pPL->pos_94.x;
+    pEm->TurnTarget_464.y = y;
+    pEm->TurnTarget_464.z = z;
+    em3f_turnTimed_16ED50((float *)pEm);
   }
-  if ( a1->MoveTimer_478 < 15.0 || a1->MoveTimer_478 >= 65.0 )
-    a1->Be_flg_408 &= ~0x20000000u;
+  if ( pEm->MoveTimer_478 < 15.0 || pEm->MoveTimer_478 >= 65.0 )
+    pEm->Be_flg_408 &= ~0x20000000u;
   else
-    a1->Be_flg_408 |= 0x20000000u;
+    pEm->Be_flg_408 |= 0x20000000u;
 }
 
 //======================================================================
@@ -3938,22 +3987,22 @@ void __cdecl em3f_act_motion_174890(cEm3f *a1)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-void __cdecl em3f_act_motion_174B40(cEm3f *actionFuncParam)
+void em3f_act_motion_174B40(cEm3f *actionFuncParam)
 {
-  uint32_t NowActNo_4A0; // ecx
-  unsigned int Eff_4B0; // ecx
-  ActionButton::DISP_FLAG v4; // al
+  uint32_t NowActNo;
+  uint32_t Eff;
+  ActionButton::DISP_FLAG dispFlag2;
   void (__cdecl *v5)(cEm *); // ecx
   uint8_t r_no_2_FE; // al
   float actionFuncParama; // [esp+20h] [ebp+8h]
 
   switch ( actionFuncParam->r_no_2_FE )
   {
-    case 0u:
+    case 0:
       MotionSetCore(
         actionFuncParam,
         &actionFuncParam->Motion_1D8,
-        (uint16_t *)((char *)actionFuncParam->pFile_380 + *((_DWORD *)actionFuncParam->pFile_380 + 0x2B)),
+        (uint16_t *)((char *)actionFuncParam->pFile_380 + *((uint32_t *)actionFuncParam->pFile_380 + 0x2B)),
         0,
         5u,
         (MOTION_FLAGS_mb)5u,
@@ -3979,18 +4028,18 @@ void __cdecl em3f_act_motion_174B40(cEm3f *actionFuncParam)
       actionFuncParam->MoveTimer_478 = 0.0;
       ++actionFuncParam->r_no_2_FE;
       break;
-    case 1u:
+    case 1:
       MotionMove(actionFuncParam, 0);
       if ( actionFuncParam->MoveTimer_478 >= 35.0 )
         ++actionFuncParam->r_no_2_FE;
       break;
-    case 2u:
+    case 2:
       if ( MotionMove(actionFuncParam, 0) )
       {
         MotionSetCore(
           actionFuncParam,
           &actionFuncParam->Motion_1D8,
-          (uint16_t *)((char *)actionFuncParam->pFile_380 + *((_DWORD *)actionFuncParam->pFile_380 + 0x2C)),
+          (uint16_t *)((char *)actionFuncParam->pFile_380 + *((uint32_t *)actionFuncParam->pFile_380 + 0x2C)),
           0,
           0,
           (MOTION_FLAGS_mb)5u,
@@ -4021,7 +4070,7 @@ void __cdecl em3f_act_motion_174B40(cEm3f *actionFuncParam)
         }
       }
       break;
-    case 3u:
+    case 3:
       EstSet_0(
         actionFuncParam,
         0xFFFFFFFF,
@@ -4040,12 +4089,12 @@ void __cdecl em3f_act_motion_174B40(cEm3f *actionFuncParam)
         actionFuncParam->FreeTimer_4B8 = actionFuncParam->FreeTimer_4B8 - pG->deltaTime_70;
       if ( actionFuncParam->FreeTimer_4B8 <= 0.0 )
       {
-        NowActNo_4A0 = actionFuncParam->NowActNo_4A0;
+        NowActNo = actionFuncParam->NowActNo_4A0;
         actionFuncParam->StabWarpAtkIngFlg_4B7 = 1;
         MotSetObj41(
-          NowActNo_4A0,
+          NowActNo,
           (cObj41 *)actionFuncParam->pTentacleR_45C,
-          (uint16_t *)((char *)actionFuncParam->pFile_380 + *((_DWORD *)actionFuncParam->pFile_380 + 0x5A)),
+          (uint16_t *)((char *)actionFuncParam->pFile_380 + *((uint32_t *)actionFuncParam->pFile_380 + 0x5A)),
           1u,
           (MOTION_FLAGS_mb)0);
         if ( actionFuncParam->FreeCtr_4BC < 2 )
@@ -4055,7 +4104,7 @@ void __cdecl em3f_act_motion_174B40(cEm3f *actionFuncParam)
         ++actionFuncParam->r_no_2_FE;
       }
       break;
-    case 4u:
+    case 4:
       EstSet_0(
         actionFuncParam,
         0xFFFFFFFF,
@@ -4076,13 +4125,13 @@ void __cdecl em3f_act_motion_174B40(cEm3f *actionFuncParam)
           || actionFuncParam->TentacleAtkHitFlg_4B6
           || (actionFuncParam->Be_flg_408 & 1) != 0 && actionFuncParam->RangeNo_4A6 <= 0 )
         {
-          Eff_4B0 = actionFuncParam->Eff_4B0;
+          Eff = actionFuncParam->Eff_4B0;
           actionFuncParam->StabWarpAtkIngFlg_4B7 = 0;
-          EstSet_0(actionFuncParam, 0xFFFFFFFF, 0, 0, Eff_4B0, 0x18u, ESP_CORE_FLAG_NONE, 0, actionFuncParam, 0);
+          EstSet_0(actionFuncParam, 0xFFFFFFFF, 0, 0, Eff, 0x18u, ESP_CORE_FLAG_NONE, 0, actionFuncParam, 0);
           MotionSetCore(
             actionFuncParam,
             &actionFuncParam->Motion_1D8,
-            (uint16_t *)((char *)actionFuncParam->pFile_380 + *((_DWORD *)actionFuncParam->pFile_380 + 0x2D)),
+            (uint16_t *)((char *)actionFuncParam->pFile_380 + *((uint32_t *)actionFuncParam->pFile_380 + 0x2D)),
             0,
             0,
             (MOTION_FLAGS_mb)5u,
@@ -4091,7 +4140,7 @@ void __cdecl em3f_act_motion_174B40(cEm3f *actionFuncParam)
           MotSetObj41(
             actionFuncParam->NowActNo_4A0,
             (cObj41 *)actionFuncParam->pTentacleR_45C,
-            (uint16_t *)((char *)actionFuncParam->pFile_380 + *((_DWORD *)actionFuncParam->pFile_380 + 0x5B)),
+            (uint16_t *)((char *)actionFuncParam->pFile_380 + *((uint32_t *)actionFuncParam->pFile_380 + 0x5B)),
             1u,
             (MOTION_FLAGS_mb)0);
           sub_170240((int)actionFuncParam);
@@ -4107,7 +4156,7 @@ void __cdecl em3f_act_motion_174B40(cEm3f *actionFuncParam)
         }
       }
       break;
-    case 5u:
+    case 5:
       if ( MotionMove(actionFuncParam, 0) )
         em3f_changeAction_171980(1, 0, (int)actionFuncParam);
       break;
@@ -4118,7 +4167,7 @@ void __cdecl em3f_act_motion_174B40(cEm3f *actionFuncParam)
   {
     if ( actionFuncParam->ActBtnType_4AE )
     {
-      v4 = DISP_A_B;
+      dispFlag2 = DISP_A_B;
       if ( actionFuncParam->FreeCtr_4BC > 1 )
         v5 = em3f_setPlDamage_C_173280;
       else
@@ -4126,7 +4175,7 @@ void __cdecl em3f_act_motion_174B40(cEm3f *actionFuncParam)
     }
     else
     {
-      v4 = DISP_L_R;
+      dispFlag2 = DISP_L_R;
       v5 = em3f_setPlDamage_A_1731E0;
     }
     cActionButton::setWii(
@@ -4136,7 +4185,7 @@ void __cdecl em3f_act_motion_174B40(cEm3f *actionFuncParam)
       v5,
       (int)actionFuncParam,
       ACTCTR_ENFORCE_EXEC|ACTCTR_WEP_SET_IGNORE,
-      v4,
+      dispFlag2,
       DISP_0x12,
       ACT_FUNC_NORMAL,
       0);
@@ -4153,12 +4202,12 @@ void __cdecl em3f_act_motion_174B40(cEm3f *actionFuncParam)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-void __cdecl em3f_act_motion_1751C0(cEm3f *actionFuncParam)
+void em3f_act_motion_1751C0(cEm3f *actionFuncParam)
 {
-  int v1; // ecx
-  double v2; // st7
-  int v3; // ecx
-  ActionButton::DISP_FLAG v4; // al
+  int v1;
+  double v2;
+  int v3;
+  ActionButton::DISP_FLAG dispFlag2;
   void (__cdecl *v5)(cEm *); // ecx
   float v6; // [esp+4h] [ebp-14h]
   float v7; // [esp+4h] [ebp-14h]
@@ -4196,7 +4245,7 @@ void __cdecl em3f_act_motion_1751C0(cEm3f *actionFuncParam)
     MotionSetCore(
       actionFuncParam,
       &actionFuncParam->Motion_1D8,
-      (uint16_t *)((char *)actionFuncParam->pFile_380 + *((_DWORD *)actionFuncParam->pFile_380 + 0xE)),
+      (uint16_t *)((char *)actionFuncParam->pFile_380 + *((uint32_t *)actionFuncParam->pFile_380 + 0xE)),
       0,
       5u,
       (MOTION_FLAGS_mb)5u,
@@ -4252,7 +4301,7 @@ void __cdecl em3f_act_motion_1751C0(cEm3f *actionFuncParam)
     MotionSetCore(
       actionFuncParam,
       &actionFuncParam->Motion_1D8,
-      (uint16_t *)((char *)actionFuncParam->pFile_380 + *((_DWORD *)actionFuncParam->pFile_380 + 0x29)),
+      (uint16_t *)((char *)actionFuncParam->pFile_380 + *((uint32_t *)actionFuncParam->pFile_380 + 0x29)),
       0,
       5u,
       (MOTION_FLAGS_mb)5u,
@@ -4261,7 +4310,7 @@ void __cdecl em3f_act_motion_1751C0(cEm3f *actionFuncParam)
     MotSetObj41(
       actionFuncParam->NowActNo_4A0,
       (cObj41 *)actionFuncParam->pTentacleR_45C,
-      (uint16_t *)((char *)actionFuncParam->pFile_380 + *((_DWORD *)actionFuncParam->pFile_380 + 0x55)),
+      (uint16_t *)((char *)actionFuncParam->pFile_380 + *((uint32_t *)actionFuncParam->pFile_380 + 0x55)),
       1u,
       (MOTION_FLAGS_mb)0);
     EstSet_0(
@@ -4290,7 +4339,7 @@ LABEL_28:
     em3f_helper_16FE10(v3, (int)actionFuncParam);
     if ( actionFuncParam->ActBtnType_4AE )
     {
-      v4 = DISP_A_B;
+      dispFlag2 = DISP_A_B;
       if ( actionFuncParam->FreeCtr_4BC > 1 )
         v5 = em3f_setPlDamage_C_173280;
       else
@@ -4298,7 +4347,7 @@ LABEL_28:
     }
     else
     {
-      v4 = DISP_L_R;
+      dispFlag2 = DISP_L_R;
       v5 = em3f_setPlDamage_A_1731E0;
     }
     cActionButton::setWii(
@@ -4308,7 +4357,7 @@ LABEL_28:
       v5,
       (int)actionFuncParam,
       ACTCTR_ENFORCE_EXEC|ACTCTR_WEP_SET_IGNORE,
-      v4,
+      dispFlag2,
       DISP_0x12,
       ACT_FUNC_NORMAL,
       0);
@@ -4324,12 +4373,12 @@ LABEL_28:
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-void __cdecl em3f_act_motion_1755B0(cEm3f *actionFuncParam)
+void em3f_act_motion_1755B0(cEm3f *actionFuncParam)
 {
-  int v1; // ecx
-  double v2; // st7
-  int v3; // ecx
-  ActionButton::DISP_FLAG v4; // al
+  int v1;
+  double v2;
+  int v3;
+  ActionButton::DISP_FLAG dispFlag2;
   void (__cdecl *v5)(cEm *); // ecx
   float v6; // [esp+4h] [ebp-14h]
   float v7; // [esp+4h] [ebp-14h]
@@ -4367,7 +4416,7 @@ void __cdecl em3f_act_motion_1755B0(cEm3f *actionFuncParam)
     MotionSetCore(
       actionFuncParam,
       &actionFuncParam->Motion_1D8,
-      (uint16_t *)((char *)actionFuncParam->pFile_380 + *((_DWORD *)actionFuncParam->pFile_380 + 0xE)),
+      (uint16_t *)((char *)actionFuncParam->pFile_380 + *((uint32_t *)actionFuncParam->pFile_380 + 0xE)),
       0,
       5u,
       (MOTION_FLAGS_mb)5u,
@@ -4423,7 +4472,7 @@ void __cdecl em3f_act_motion_1755B0(cEm3f *actionFuncParam)
     MotionSetCore(
       actionFuncParam,
       &actionFuncParam->Motion_1D8,
-      (uint16_t *)((char *)actionFuncParam->pFile_380 + *((_DWORD *)actionFuncParam->pFile_380 + 0x2A)),
+      (uint16_t *)((char *)actionFuncParam->pFile_380 + *((uint32_t *)actionFuncParam->pFile_380 + 0x2A)),
       0,
       5u,
       (MOTION_FLAGS_mb)5u,
@@ -4432,7 +4481,7 @@ void __cdecl em3f_act_motion_1755B0(cEm3f *actionFuncParam)
     MotSetObj41(
       actionFuncParam->NowActNo_4A0,
       (cObj41 *)actionFuncParam->pTentacleR_45C,
-      (uint16_t *)((char *)actionFuncParam->pFile_380 + *((_DWORD *)actionFuncParam->pFile_380 + 0x56)),
+      (uint16_t *)((char *)actionFuncParam->pFile_380 + *((uint32_t *)actionFuncParam->pFile_380 + 0x56)),
       1u,
       (MOTION_FLAGS_mb)0);
     EstSet_0(
@@ -4461,7 +4510,7 @@ LABEL_28:
     em3f_helper_16FE10(v3, (int)actionFuncParam);
     if ( actionFuncParam->ActBtnType_4AE )
     {
-      v4 = DISP_A_B;
+      dispFlag2 = DISP_A_B;
       if ( actionFuncParam->FreeCtr_4BC > 1 )
         v5 = em3f_setPlDamage_C_173280;
       else
@@ -4469,7 +4518,7 @@ LABEL_28:
     }
     else
     {
-      v4 = DISP_L_R;
+      dispFlag2 = DISP_L_R;
       v5 = em3f_setPlDamage_A_1731E0;
     }
     cActionButton::setWii(
@@ -4479,7 +4528,7 @@ LABEL_28:
       v5,
       (int)actionFuncParam,
       ACTCTR_ENFORCE_EXEC|ACTCTR_WEP_SET_IGNORE,
-      v4,
+      dispFlag2,
       DISP_0x12,
       ACT_FUNC_NORMAL,
       0);
@@ -4495,140 +4544,140 @@ LABEL_28:
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-void __cdecl em3f_act_R51dMovie_1759A0(cEm3f *a1)
+void em3f_act_R51dMovie_1759A0(cEm3f *em3f)
 {
-  _DWORD *pFile_380; // eax
-  _DWORD *v3; // eax
-  unsigned int Eff_4B0; // eax
-  _DWORD *v5; // eax
-  _DWORD *v6; // eax
-  unsigned int v7; // edx
-  float y; // edx
-  float z; // eax
-  float v10; // [esp+24h] [ebp+8h]
+  uint32_t *pFile;
+  uint32_t *pFile2;
+  uint32_t Eff;
+  uint32_t *pFile3;
+  uint32_t *pFile4;
+  uint32_t Eff2;
+  float y;
+  float z;
+  float deltaTime;
 
-  switch ( a1->r_no_2_FE )
+  switch ( em3f->r_no_2_FE )
   {
-    case 0u:
-      if ( !a1->BulletEvFlg_51F )
+    case 0:
+      if ( !em3f->BulletEvFlg_51F )
       {
-        a1->BulletEvFlg_51F = 1;
+        em3f->BulletEvFlg_51F = 1;
         cSofdec::Initialize(&Sofdec, "movie/r51d_ev.sfd", 0);
         SceSleep(1u);
       }
-      em3f_helper_16EFE0((int)a1);
-      pFile_380 = a1->pFile_380;
+      em3f_helper_16EFE0((int)em3f);
+      pFile = em3f->pFile_380;
       em3f_setMotion_16F1A0(
-        (int)a1,
-        (unsigned __int16 *)((char *)pFile_380 + pFile_380[0x1F]),
-        (unsigned __int16 *)((char *)pFile_380 + pFile_380[0x22]),
-        (unsigned __int16 *)((char *)pFile_380 + pFile_380[0x25]),
+        (int)em3f,
+        (uint16_t *)((char *)pFile + pFile[0x1F]),
+        (uint16_t *)((char *)pFile + pFile[0x22]),
+        (uint16_t *)((char *)pFile + pFile[0x25]),
         0,
         0,
         0,
         (MOTION_FLAGS_mb)1u,
         5);
-      *(_DWORD *)&a1->BulletDmgCtr_4AA = 0x140000;
-      a1->BulletHitFlg_51D = 0;
-      sub_170240((int)a1);
-      sub_170290((int)a1, 0x18, 10.0, 0, 0);
-      sub_170290((int)a1, 0x14, 15.0, 0, 0);
-      EstSet_0(a1, 0xFFFFFFFF, 0, 0, a1->Eff_4B0, 0x28u, ESP_CORE_FLAG_NONE, 0, a1, 0);
-      a1->MoveTimer_478 = 0.0;
-      ++a1->r_no_2_FE;
+      *(uint32_t *)&em3f->BulletDmgCtr_4AA = 0x140000;
+      em3f->BulletHitFlg_51D = 0;
+      sub_170240((int)em3f);
+      sub_170290((int)em3f, 0x18, 10.0, 0, 0);
+      sub_170290((int)em3f, 0x14, 15.0, 0, 0);
+      EstSet_0(em3f, 0xFFFFFFFF, 0, 0, em3f->Eff_4B0, 0x28u, ESP_CORE_FLAG_NONE, 0, em3f, 0);
+      em3f->MoveTimer_478 = 0.0;
+      ++em3f->r_no_2_FE;
       break;
-    case 1u:
-      if ( MotionMove(a1, 0) )
+    case 1:
+      if ( MotionMove(em3f, 0) )
       {
-        em3f_helper_16EFE0((int)a1);
-        v3 = a1->pFile_380;
+        em3f_helper_16EFE0((int)em3f);
+        pFile2 = em3f->pFile_380;
         em3f_setMotion_16F1A0(
-          (int)a1,
-          (unsigned __int16 *)((char *)v3 + v3[0x20]),
-          (unsigned __int16 *)((char *)v3 + v3[0x23]),
-          (unsigned __int16 *)((char *)v3 + v3[0x26]),
+          (int)em3f,
+          (uint16_t *)((char *)pFile2 + pFile2[0x20]),
+          (uint16_t *)((char *)pFile2 + pFile2[0x23]),
+          (uint16_t *)((char *)pFile2 + pFile2[0x26]),
           0,
           0,
           0,
           (MOTION_FLAGS_mb)1u,
           0);
-        sub_170240((int)a1);
-        sub_170290((int)a1, 0x37, 0.0, 0, 0);
-        sub_170290((int)a1, 0x2A, 0.0, 1, 0);
-        Eff_4B0 = a1->Eff_4B0;
-        a1->BulletHitTimer_484 = 2.0;
-        EstSet_0(a1, 0xFFFFFFFF, 0, 0, Eff_4B0, 0x2Au, ESP_CORE_FLAG_NONE, 0, a1, 0);
-        a1->r_no_2_FE = 0xA;
+        sub_170240((int)em3f);
+        sub_170290((int)em3f, 0x37, 0.0, 0, 0);
+        sub_170290((int)em3f, 0x2A, 0.0, 1, 0);
+        Eff = em3f->Eff_4B0;
+        em3f->BulletHitTimer_484 = 2.0;
+        EstSet_0(em3f, 0xFFFFFFFF, 0, 0, Eff, 0x2Au, ESP_CORE_FLAG_NONE, 0, em3f, 0);
+        em3f->r_no_2_FE = 0xA;
       }
       break;
-    case 0xAu:
-      EstSet_0(a1, 0xFFFFFFFF, 0, 0, a1->Eff_4B0, 0x29u, ESP_CORE_FLAG_NONE, 0, a1, 0);
-      if ( MotionMove(a1, 0) )
+    case 0xA:
+      EstSet_0(em3f, 0xFFFFFFFF, 0, 0, em3f->Eff_4B0, 0x29u, ESP_CORE_FLAG_NONE, 0, em3f, 0);
+      if ( MotionMove(em3f, 0) )
       {
-        if ( --a1->BulletSetCtr_4AC > 0 )
+        if ( --em3f->BulletSetCtr_4AC > 0 )
         {
-          em3f_helper_16EFE0((int)a1);
-          v6 = a1->pFile_380;
+          em3f_helper_16EFE0((int)em3f);
+          pFile4 = em3f->pFile_380;
           em3f_setMotion_16F1A0(
-            (int)a1,
-            (unsigned __int16 *)((char *)v6 + v6[0x20]),
-            (unsigned __int16 *)((char *)v6 + v6[0x23]),
-            (unsigned __int16 *)((char *)v6 + v6[0x26]),
+            (int)em3f,
+            (uint16_t *)((char *)pFile4 + pFile4[0x20]),
+            (uint16_t *)((char *)pFile4 + pFile4[0x23]),
+            (uint16_t *)((char *)pFile4 + pFile4[0x26]),
             0,
             0,
             0,
             (MOTION_FLAGS_mb)1u,
             0);
-          v7 = a1->Eff_4B0;
-          a1->BulletHitTimer_484 = 2.0;
-          EstSet_0(a1, 0xFFFFFFFF, 0, 0, v7, 0x2Au, ESP_CORE_FLAG_NONE, 0, a1, 0);
+          Eff2 = em3f->Eff_4B0;
+          em3f->BulletHitTimer_484 = 2.0;
+          EstSet_0(em3f, 0xFFFFFFFF, 0, 0, Eff2, 0x2Au, ESP_CORE_FLAG_NONE, 0, em3f, 0);
         }
         else
         {
-          v5 = a1->pFile_380;
+          pFile3 = em3f->pFile_380;
           em3f_setMotion_16F1A0(
-            (int)a1,
-            (unsigned __int16 *)((char *)v5 + v5[0x21]),
-            (unsigned __int16 *)((char *)v5 + v5[0x24]),
-            (unsigned __int16 *)((char *)v5 + v5[0x27]),
+            (int)em3f,
+            (uint16_t *)((char *)pFile3 + pFile3[0x21]),
+            (uint16_t *)((char *)pFile3 + pFile3[0x24]),
+            (uint16_t *)((char *)pFile3 + pFile3[0x27]),
             0,
             0,
             0,
             (MOTION_FLAGS_mb)1u,
             0);
-          EstSet_0(a1, 0xFFFFFFFF, 0, 0, a1->Eff_4B0, 0x2Bu, ESP_CORE_FLAG_NONE, 0, a1, 0);
-          a1->r_no_2_FE = 0x14;
+          EstSet_0(em3f, 0xFFFFFFFF, 0, 0, em3f->Eff_4B0, 0x2Bu, ESP_CORE_FLAG_NONE, 0, em3f, 0);
+          em3f->r_no_2_FE = 0x14;
         }
       }
       else
       {
-        v10 = a1->BulletHitTimer_484 - pG->deltaTime_70;
-        a1->BulletHitTimer_484 = v10;
-        if ( 0.0 == v10 )
-          em3f_attackLineHitCheck_16F2E0(a1);
+        deltaTime = em3f->BulletHitTimer_484 - pG->deltaTime_70;
+        em3f->BulletHitTimer_484 = deltaTime;
+        if ( 0.0 == deltaTime )
+          em3f_attackLineHitCheck_16F2E0(em3f);
       }
       break;
-    case 0x14u:
-      if ( MotionMove(a1, 0) )
-        em3f_changeAction_171980(1, 0, (int)a1);
+    case 0x14:
+      if ( MotionMove(em3f, 0) )
+        em3f_changeAction_171980(1, 0, (int)em3f);
       break;
     default:
       break;
   }
-  if ( a1->MoveTimer_478 < 30.0 || a1->MoveTimer_478 >= 80.0 )
-    a1->Be_flg_408 &= ~0x20000000u;
+  if ( em3f->MoveTimer_478 < 30.0 || em3f->MoveTimer_478 >= 80.0 )
+    em3f->Be_flg_408 &= ~0x20000000u;
   else
-    a1->Be_flg_408 |= 0x20000000u;
-  if ( a1->NowActNo_4A0 == 0x11 && a1->r_no_2_FE < 0x14u )
+    em3f->Be_flg_408 |= 0x20000000u;
+  if ( em3f->NowActNo_4A0 == 0x11 && em3f->r_no_2_FE < 0x14u )
   {
     y = pPL->pos_94.y;
     z = pPL->pos_94.z;
-    a1->TurnTarget_464.x = pPL->pos_94.x;
-    a1->TurnTarget_464.y = y;
-    a1->TurnTarget_464.z = z;
-    a1->TurnSpeed_470 = 0.044879895;
-    a1->TurnTimer_474 = 999.0;
-    em3f_turnTimed_16ED50((float *)a1);
+    em3f->TurnTarget_464.x = pPL->pos_94.x;
+    em3f->TurnTarget_464.y = y;
+    em3f->TurnTarget_464.z = z;
+    em3f->TurnSpeed_470 = 0.044879895;
+    em3f->TurnTimer_474 = 999.0;
+    em3f_turnTimed_16ED50((float *)em3f);
   }
 }
 
@@ -4639,45 +4688,45 @@ void __cdecl em3f_act_R51dMovie_1759A0(cEm3f *a1)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-void __cdecl em3f_act_motion_175E60(cEm3f *a1)
+void em3f_act_motion_175E60(cEm3f *em3f)
 {
-  float v2; // [esp+1Ch] [ebp+8h]
+  float fRand0Ret;
 
-  a1->Be_flg_408 |= 0x100u;
-  if ( a1->r_no_2_FE )
+  em3f->Be_flg_408 |= 0x100u;
+  if ( em3f->r_no_2_FE )
   {
-    if ( a1->r_no_2_FE == 1 && MotionMove(a1, 0) )
+    if ( em3f->r_no_2_FE == 1 && MotionMove(em3f, 0) )
     {
-      if ( a1->TentacleAtkHitFlg_4B6 && (v2 = fRand0_1(), v2 <= (double)a1->VitalRate_494) )
-        em3f_changeAction_171980(2, 0, (int)a1);
+      if ( em3f->TentacleAtkHitFlg_4B6 && (fRand0Ret = fRand0_1(), fRand0Ret <= (double)em3f->VitalRate_494) )
+        em3f_changeAction_171980(2, 0, (int)em3f);
       else
-        em3f_changeAction_171980(1, 0, (int)a1);
+        em3f_changeAction_171980(1, 0, (int)em3f);
     }
   }
   else
   {
     MotionSetCore(
-      a1,
-      &a1->Motion_1D8,
-      (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x28)),
+      em3f,
+      &em3f->Motion_1D8,
+      (uint16_t *)((char *)em3f->pFile_380 + *((uint32_t *)em3f->pFile_380 + 0x28)),
       0,
       5u,
       (MOTION_FLAGS_mb)5u,
       0.0,
       0);
     MotSetObj41(
-      a1->NowActNo_4A0,
-      (cObj41 *)a1->pTentacleR_45C,
-      (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x59)),
+      em3f->NowActNo_4A0,
+      (cObj41 *)em3f->pTentacleR_45C,
+      (uint16_t *)((char *)em3f->pFile_380 + *((uint32_t *)em3f->pFile_380 + 0x59)),
       1u,
       (MOTION_FLAGS_mb)0);
-    EstSet_0(a1, 0xFFFFFFFF, 0, 0, a1->Eff_4B0, 0x13u, ESP_CORE_FLAG_NONE, 0, a1, 0);
-    sub_170240((int)a1);
-    sub_170290((int)a1, 0x15, 18.0, 0, 0);
-    sub_170290((int)a1, 0x16, 19.0, 0, 0);
-    sub_170290((int)a1, 0x26, 40.0, 0, 0);
-    a1->MoveTimer_478 = 0.0;
-    ++a1->r_no_2_FE;
+    EstSet_0(em3f, 0xFFFFFFFF, 0, 0, em3f->Eff_4B0, 0x13u, ESP_CORE_FLAG_NONE, 0, em3f, 0);
+    sub_170240((int)em3f);
+    sub_170290((int)em3f, 0x15, 18.0, 0, 0);
+    sub_170290((int)em3f, 0x16, 19.0, 0, 0);
+    sub_170290((int)em3f, 0x26, 40.0, 0, 0);
+    em3f->MoveTimer_478 = 0.0;
+    ++em3f->r_no_2_FE;
   }
 }
 
@@ -4688,56 +4737,56 @@ void __cdecl em3f_act_motion_175E60(cEm3f *a1)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-void __cdecl em3f_act_motion_176010(cEm3f *a1)
+void em3f_act_motion_176010(cEm3f *pEm)
 {
-  float y; // edx
-  float z; // eax
-  float v4; // [esp+1Ch] [ebp+8h]
+  float y;
+  float z;
+  float fRand0Ret;
 
-  a1->Be_flg_408 |= 0x100u;
-  if ( a1->r_no_2_FE )
+  pEm->Be_flg_408 |= 0x100u;
+  if ( pEm->r_no_2_FE )
   {
-    if ( a1->r_no_2_FE == 1 && MotionMove(a1, 0) )
+    if ( pEm->r_no_2_FE == 1 && MotionMove(pEm, 0) )
     {
-      if ( a1->TentacleAtkHitFlg_4B6 && (v4 = fRand0_1(), v4 <= (double)a1->VitalRate_494) )
-        em3f_changeAction_171980(2, 0, (int)a1);
+      if ( pEm->TentacleAtkHitFlg_4B6 && (fRand0Ret = fRand0_1(), fRand0Ret <= (double)pEm->VitalRate_494) )
+        em3f_changeAction_171980(2, 0, (int)pEm);
       else
-        em3f_changeAction_171980(1, 0, (int)a1);
+        em3f_changeAction_171980(1, 0, (int)pEm);
     }
   }
   else
   {
     MotionSetCore(
-      a1,
-      &a1->Motion_1D8,
-      (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x47)),
+      pEm,
+      &pEm->Motion_1D8,
+      (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x47)),
       0,
       5u,
       (MOTION_FLAGS_mb)5u,
       0.0,
       0);
     MotSetObj41(
-      a1->NowActNo_4A0,
-      (cObj41 *)a1->pTentacleR_45C,
-      (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x5C)),
+      pEm->NowActNo_4A0,
+      (cObj41 *)pEm->pTentacleR_45C,
+      (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x5C)),
       1u,
       (MOTION_FLAGS_mb)0);
-    a1->TurnSpeed_470 = 0.052359879;
-    a1->TurnTimer_474 = 20.0;
-    sub_170240((int)a1);
-    sub_170290((int)a1, 0x13, 0.0, 0, 0);
-    sub_170290((int)a1, 0x1F, 1.0, 0, 0);
-    sub_170290((int)a1, 0x16, 17.0, 0, 0);
-    sub_170290((int)a1, 0x15, 18.0, 0, 0);
-    a1->MoveTimer_478 = 0.0;
-    ++a1->r_no_2_FE;
+    pEm->TurnSpeed_470 = 0.052359879;
+    pEm->TurnTimer_474 = 20.0;
+    sub_170240((int)pEm);
+    sub_170290((int)pEm, 0x13, 0.0, 0, 0);
+    sub_170290((int)pEm, 0x1F, 1.0, 0, 0);
+    sub_170290((int)pEm, 0x16, 17.0, 0, 0);
+    sub_170290((int)pEm, 0x15, 18.0, 0, 0);
+    pEm->MoveTimer_478 = 0.0;
+    ++pEm->r_no_2_FE;
   }
   y = pPL->pos_94.y;
   z = pPL->pos_94.z;
-  a1->TurnTarget_464.x = pPL->pos_94.x;
-  a1->TurnTarget_464.y = y;
-  a1->TurnTarget_464.z = z;
-  em3f_turnTimed_16ED50((float *)a1);
+  pEm->TurnTarget_464.x = pPL->pos_94.x;
+  pEm->TurnTarget_464.y = y;
+  pEm->TurnTarget_464.z = z;
+  em3f_turnTimed_16ED50((float *)pEm);
 }
 
 //======================================================================
@@ -4747,30 +4796,30 @@ void __cdecl em3f_act_motion_176010(cEm3f *a1)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-void __cdecl em3f_act_motion_176210(cEm3f *actionFuncParam)
+void em3f_act_motion_176210(cEm3f *actionFuncParam)
 {
-  float y; // edx
-  float z; // eax
-  char v4; // al
-  uint8_t r_no_2_FE; // al
-  int16_t NowActNo_4A0; // ax
-  double v7; // st7
-  float v8; // edx
-  float v9; // eax
-  float a5; // [esp+4h] [ebp-18h]
-  float v11; // [esp+18h] [ebp-4h]
-  int actionFuncParama; // [esp+24h] [ebp+8h]
-  float actionFuncParamb; // [esp+24h] [ebp+8h]
-  float actionFuncParamd; // [esp+24h] [ebp+8h]
-  float actionFuncParamc; // [esp+24h] [ebp+8h]
+  float y;
+  float z;
+  char v4;
+  uint8_t r_no_2;
+  int16_t NowActNo;
+  double v7;
+  float pos_y;
+  float pos_z;
+  float start_seq_frame;
+  float pos_y2;
+  int actionFuncParama;
+  float actionFuncParamb;
+  float actionFuncParamd;
+  float actionFuncParamc;
 
   switch ( actionFuncParam->r_no_2_FE )
   {
-    case 0u:
+    case 0:
       MotionSetCore(
         actionFuncParam,
         &actionFuncParam->Motion_1D8,
-        (uint16_t *)((char *)actionFuncParam->pFile_380 + *((_DWORD *)actionFuncParam->pFile_380 + 0x1C)),
+        (uint16_t *)((char *)actionFuncParam->pFile_380 + *((uint32_t *)actionFuncParam->pFile_380 + 0x1C)),
         0,
         3u,
         (MOTION_FLAGS_mb)1u,
@@ -4807,7 +4856,7 @@ void __cdecl em3f_act_motion_176210(cEm3f *actionFuncParam)
       sub_170290((int)actionFuncParam, 0x34, 0.0, 0, 1);
       actionFuncParam->MoveTimer_478 = 0.0;
       goto LABEL_7;
-    case 1u:
+    case 1:
       MotionMove(actionFuncParam, 0);
       actionFuncParamb = actionFuncParam->FreeTimer_4B8 - pG->deltaTime_70;
       actionFuncParam->FreeTimer_4B8 = actionFuncParamb;
@@ -4821,32 +4870,32 @@ void __cdecl em3f_act_motion_176210(cEm3f *actionFuncParam)
         if ( actionFuncParamb > 0.0 )
           goto LABEL_17;
       }
-      a5 = v7;
+      start_seq_frame = v7;
       MotionSetCore(
         actionFuncParam,
         &actionFuncParam->Motion_1D8,
-        (uint16_t *)((char *)actionFuncParam->pFile_380 + *((_DWORD *)actionFuncParam->pFile_380 + 0x4A)),
+        (uint16_t *)((char *)actionFuncParam->pFile_380 + *((uint32_t *)actionFuncParam->pFile_380 + 0x4A)),
         0,
         0,
         (MOTION_FLAGS_mb)5u,
-        a5,
+        start_seq_frame,
         0);
       ++actionFuncParam->r_no_2_FE;
 LABEL_17:
-      v8 = pPL->pos_94.y;
-      v9 = pPL->pos_94.z;
+      pos_y = pPL->pos_94.y;
+      pos_z = pPL->pos_94.z;
       actionFuncParam->TurnTarget_464.x = pPL->pos_94.x;
-      actionFuncParam->TurnTarget_464.y = v8;
-      actionFuncParam->TurnTarget_464.z = v9;
+      actionFuncParam->TurnTarget_464.y = pos_y;
+      actionFuncParam->TurnTarget_464.z = pos_z;
       em3f_turnTimed_16ED50((float *)actionFuncParam);
       break;
-    case 2u:
+    case 2:
       if ( !MotionMove(actionFuncParam, 0) )
         break;
       MotionSetCore(
         actionFuncParam,
         &actionFuncParam->Motion_1D8,
-        (uint16_t *)((char *)actionFuncParam->pFile_380 + *((_DWORD *)actionFuncParam->pFile_380 + 0x1D)),
+        (uint16_t *)((char *)actionFuncParam->pFile_380 + *((uint32_t *)actionFuncParam->pFile_380 + 0x1D)),
         0,
         0,
         (MOTION_FLAGS_mb)5u,
@@ -4857,7 +4906,7 @@ LABEL_17:
       sub_170290((int)actionFuncParam, 0x15, 0.0, 0, 0);
       actionFuncParam->FreeTimer_4B8 = 10.0;
       goto LABEL_7;
-    case 3u:
+    case 3:
       MotionMove(actionFuncParam, 0);
       actionFuncParamd = actionFuncParam->FreeTimer_4B8 - pG->deltaTime_70;
       actionFuncParam->FreeTimer_4B8 = actionFuncParamd;
@@ -4877,7 +4926,7 @@ LABEL_17:
         MotionSetCore(
           actionFuncParam,
           &actionFuncParam->Motion_1D8,
-          (uint16_t *)((char *)actionFuncParam->pFile_380 + *((_DWORD *)actionFuncParam->pFile_380 + 0x1E)),
+          (uint16_t *)((char *)actionFuncParam->pFile_380 + *((uint32_t *)actionFuncParam->pFile_380 + 0x1E)),
           0,
           0,
           (MOTION_FLAGS_mb)5u,
@@ -4894,11 +4943,11 @@ LABEL_17:
                            900.0,
                            100000.0,
                            0);
-      v11 = actionFuncParamc - actionFuncParam->pos_94.y;
-      if ( fabsf(v11) < 1000.0 )
+      pos_y2 = actionFuncParamc - actionFuncParam->pos_94.y;
+      if ( fabsf(pos_y2) < 1000.0 )
         actionFuncParam->pos_94.y = actionFuncParamc;
       break;
-    case 4u:
+    case 4:
       if ( MotionMove(actionFuncParam, 0) )
       {
         em3f_changeAction_171980(1, 0, (int)actionFuncParam);
@@ -4910,7 +4959,7 @@ LABEL_17:
         MotionSetCore(
           actionFuncParam,
           &actionFuncParam->Motion_1D8,
-          (uint16_t *)((char *)actionFuncParam->pFile_380 + *((_DWORD *)actionFuncParam->pFile_380 + 0x46)),
+          (uint16_t *)((char *)actionFuncParam->pFile_380 + *((uint32_t *)actionFuncParam->pFile_380 + 0x46)),
           0,
           5u,
           (MOTION_FLAGS_mb)5u,
@@ -4920,7 +4969,7 @@ LABEL_7:
         ++actionFuncParam->r_no_2_FE;
       }
       break;
-    case 5u:
+    case 5:
       if ( !MotionMove(actionFuncParam, 0) )
         break;
       em3f_changeAction_171980(1, 0, (int)actionFuncParam);
@@ -4930,8 +4979,8 @@ LABEL_7:
   }
   if ( actionFuncParam->NowActNo_4A0 == 0x10 )
   {
-    r_no_2_FE = actionFuncParam->r_no_2_FE;
-    if ( r_no_2_FE == 2 || r_no_2_FE == 3 )
+    r_no_2 = actionFuncParam->r_no_2_FE;
+    if ( r_no_2 == 2 || r_no_2 == 3 )
       EstSet_0(
         actionFuncParam,
         0xFFFFFFFF,
@@ -4944,12 +4993,12 @@ LABEL_7:
         actionFuncParam,
         0);
   }
-  NowActNo_4A0 = actionFuncParam->NowActNo_4A0;
-  if ( NowActNo_4A0 == 0x10 && actionFuncParam->r_no_2_FE <= 3u )
+  NowActNo = actionFuncParam->NowActNo_4A0;
+  if ( NowActNo == 0x10 && actionFuncParam->r_no_2_FE <= 3u )
     actionFuncParam->Be_flg_408 |= 0x20000000u;
   else
     actionFuncParam->Be_flg_408 &= ~0x20000000u;
-  if ( NowActNo_4A0 == 0x10 && actionFuncParam->r_no_2_FE <= 3u && em3f_helper_172F30((int)actionFuncParam) == 1 )
+  if ( NowActNo == 0x10 && actionFuncParam->r_no_2_FE <= 3u && em3f_helper_172F30((int)actionFuncParam) == 1 )
     cActionButton::setWii(
       &ActBtn,
       ACT_GUARD,
@@ -4970,27 +5019,27 @@ LABEL_7:
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-void __cdecl em3f_applyPlayerDamage_176820(cEm3f *a1)
+void em3f_applyPlayerDamage_176820(cEm3f *em3f)
 {
-  char v1; // al
+  char em3fAttackHitCheckB172960Ret;
 
-  if ( a1->hp_324 > 0 && a1->r_no_2_FE )
+  if ( em3f->hp_324 > 0 && em3f->r_no_2_FE )
   {
-    v1 = em3f_attackHitCheck_B_172960((int)a1);
-    if ( v1 == 1 )
+    em3fAttackHitCheckB172960Ret = em3f_attackHitCheck_B_172960((int)em3f);
+    if ( em3fAttackHitCheckB172960Ret == 1 )
     {
-      a1->r_no_2_FE = 0x14;
+      em3f->r_no_2_FE = 0x14;
       SndCall(1u, 0x4Bu, &pPL->pos_94, 0, 0, 0);
     }
-    else if ( v1 == 2 )
+    else if ( em3fAttackHitCheckB172960Ret == 2 )
     {
       if ( LifeDownSet2(pPL, 0x270F, 0, 0) > 0 )
       {
-        em3f_changeAction_171980(0x15, 0, (int)a1);
+        em3f_changeAction_171980(0x15, 0, (int)em3f);
       }
       else
       {
-        em3f_changeAction_171980(0x16, 0, (int)a1);
+        em3f_changeAction_171980(0x16, 0, (int)em3f);
         pG->playerHpCur_4FB4 = 1;
       }
     }
@@ -5004,21 +5053,21 @@ void __cdecl em3f_applyPlayerDamage_176820(cEm3f *a1)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-void __cdecl em3f_act_motion_1768F0(cEm3f *pEm)
+void em3f_act_motion_1768F0(cEm3f *pEm)
 {
-  float z; // eax
+  float z;
 
   pEm->Be_flg_408 |= 0x10000u;
   switch ( pEm->r_no_2_FE )
   {
-    case 0u:
+    case 0:
       cDmgInfo::set(&pEm->m_DmgInfo_328, 0, 0);
       VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 7u, 1u);
       PlSetDamageSe(0);
       MotionSetCore(
         pEm,
         &pEm->Motion_1D8,
-        (uint16_t *)((char *)pEm->pFile_380 + *((_DWORD *)pEm->pFile_380 + 0x33)),
+        (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x33)),
         0,
         0,
         (MOTION_FLAGS_mb)1u,
@@ -5036,7 +5085,7 @@ void __cdecl em3f_act_motion_1768F0(cEm3f *pEm)
       pEm->MoveTimer_478 = 1.0;
       pEm->r_no_2_FE = 0xA;
       goto LABEL_3;
-    case 0xAu:
+    case 0xA:
 LABEL_3:
       MotionMove(pEm, 0);
       if ( pEm->MoveTimer_478 >= 7.0 )
@@ -5045,7 +5094,7 @@ LABEL_3:
         QuakeExec(0, 0, 5, 20.0, 2u);
       }
       goto LABEL_5;
-    case 0x14u:
+    case 0x14:
       MotionMove(pEm, 0);
       if ( pEm->Motion_1D8.Seq_frame_B8 < 30.0
         || (pEm->atari_2B4.m_flag_1A |= 0x300u, cAtariInfo::set(&pEm->atari_2B4, 450.0, 550.0, 0),
@@ -5059,7 +5108,7 @@ LABEL_3:
         MotionSetCore(
           pEm,
           &pEm->Motion_1D8,
-          (uint16_t *)((char *)pEm->pFile_380 + *((_DWORD *)pEm->pFile_380 + 0x46)),
+          (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x46)),
           0,
           5u,
           (MOTION_FLAGS_mb)5u,
@@ -5068,7 +5117,7 @@ LABEL_3:
         pEm->r_no_2_FE = 0x1E;
       }
       goto LABEL_5;
-    case 0x1Eu:
+    case 0x1E:
       if ( !MotionMove(pEm, 0) )
         goto LABEL_5;
       em3f_changeAction_171980(1, 0, (int)pEm);
@@ -5090,40 +5139,40 @@ LABEL_5:
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-void __cdecl em3f_helper_176C50(cEm3f *a1)
+void em3f_helper_176C50(cEm3f *em3f)
 {
-  float x; // ecx
-  float z; // eax
-  struct cEm3f::cObj41 *pTentacleR_45C; // edx
-  Vec pNorm; // [esp+4h] [ebp-70h] BYREF
-  Vec pCross; // [esp+10h] [ebp-64h] BYREF
-  Vec a2; // [esp+1Ch] [ebp-58h] BYREF
-  Vec a; // [esp+28h] [ebp-4Ch] BYREF
-  Vec b; // [esp+34h] [ebp-40h] BYREF
-  float m[3][4]; // [esp+40h] [ebp-34h] BYREF
+  float x;
+  float z;
+  struct cEm3f::cObj41 *pTentacleR;
+  Vec pNorm;
+  Vec pCross;
+  Vec vec2;
+  Vec a;
+  Vec b;
+  float m[3][4];
 
-  if ( a1->hp_324 > 0 && a1->r_no_2_FE )
+  if ( em3f->hp_324 > 0 && em3f->r_no_2_FE )
   {
-    if ( a1->SprainFlg_4B5 )
+    if ( em3f->SprainFlg_4B5 )
     {
-      em3f_changeAction_171980(0x1B, 0, (int)a1);
+      em3f_changeAction_171980(0x1B, 0, (int)em3f);
     }
     else
     {
-      if ( a1->MoveTimer_478 < 28.0 )
+      if ( em3f->MoveTimer_478 < 28.0 )
         goto LABEL_12;
-      if ( a1->MoveTimer_478 >= 34.0 )
+      if ( em3f->MoveTimer_478 >= 34.0 )
         goto LABEL_12;
-      if ( (a1->Be_flg_408 & 1) == 0 )
+      if ( (em3f->Be_flg_408 & 1) == 0 )
         goto LABEL_12;
       if ( !em3f_isPlayerReachable_16FCA0(0) )
         goto LABEL_12;
-      a2.z = 0.0;
-      a2.x = 0.0;
-      a2.y = GetXZAngle(&a1->pos_94, &pPL->pos_94);
-      x = a1->pos_94.x;
-      z = a1->pos_94.z;
-      a.y = a1->pos_94.y;
+      vec2.z = 0.0;
+      vec2.x = 0.0;
+      vec2.y = GetXZAngle(&em3f->pos_94, &pPL->pos_94);
+      x = em3f->pos_94.x;
+      z = em3f->pos_94.z;
+      a.y = em3f->pos_94.y;
       a.x = x;
       a.y = a.y + 1000.0;
       a.z = z;
@@ -5131,37 +5180,37 @@ void __cdecl em3f_helper_176C50(cEm3f *a1)
       b.x = 0.0;
       b.z = 3500.0;
       PSMTXIdentity_0(m);
-      RotMatrix(m, &a2);
+      RotMatrix(m, &vec2);
       PSMTXMultVec(m, &b, &b);
       PSVECAdd(&a, &b, &b);
       if ( cSatMgr::hitCheck(&EatMgr, &a, &b, &pCross, &pNorm, (SAT_TYPE)0, 0x4000u) )
         goto LABEL_12;
-      pTentacleR_45C = a1->pTentacleR_45C;
-      a1->Be_flg_408 |= 0x8000000u;
-      if ( Obj41CatchCk((cObj41 *)pTentacleR_45C) )
+      pTentacleR = em3f->pTentacleR_45C;
+      em3f->Be_flg_408 |= 0x8000000u;
+      if ( Obj41CatchCk((cObj41 *)pTentacleR) )
       {
-        em3f_changeAction_171980(0x18, 0, (int)a1);
+        em3f_changeAction_171980(0x18, 0, (int)em3f);
       }
       else
       {
 LABEL_12:
-        if ( a1->MoveTimer_478 >= 24.0 )
+        if ( em3f->MoveTimer_478 >= 24.0 )
         {
-          if ( a1->MoveTimer_478 < 40.0 )
-            a1->Be_flg_408 |= 0x400u;
+          if ( em3f->MoveTimer_478 < 40.0 )
+            em3f->Be_flg_408 |= 0x400u;
         }
         else
         {
-          a1->Be_flg_408 |= 0x200u;
+          em3f->Be_flg_408 |= 0x200u;
         }
-        if ( a1->MoveTimer_478 < 8.0 || a1->MoveTimer_478 >= 22.0 )
-          a1->Be_flg_408 &= ~0x10000000u;
+        if ( em3f->MoveTimer_478 < 8.0 || em3f->MoveTimer_478 >= 22.0 )
+          em3f->Be_flg_408 &= ~0x10000000u;
         else
-          a1->Be_flg_408 |= 0x10000000u;
-        if ( a1->MoveTimer_478 < 6.0 || a1->MoveTimer_478 >= 25.0 )
-          a1->Be_flg_408 &= ~0x20000000u;
+          em3f->Be_flg_408 |= 0x10000000u;
+        if ( em3f->MoveTimer_478 < 6.0 || em3f->MoveTimer_478 >= 25.0 )
+          em3f->Be_flg_408 &= ~0x20000000u;
         else
-          a1->Be_flg_408 |= 0x20000000u;
+          em3f->Be_flg_408 |= 0x20000000u;
       }
     }
   }
@@ -5174,39 +5223,39 @@ LABEL_12:
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-void __cdecl em3f_act_motion_176F50(cEm3f *a1)
+void em3f_act_motion_176F50(cEm3f *pEm)
 {
-  if ( a1->r_no_2_FE )
+  if ( pEm->r_no_2_FE )
   {
-    if ( a1->r_no_2_FE == 1 )
+    if ( pEm->r_no_2_FE == 1 )
     {
-      if ( MotionMove(a1, 0) )
-        em3f_changeAction_171980(1, 0, (int)a1);
+      if ( MotionMove(pEm, 0) )
+        em3f_changeAction_171980(1, 0, (int)pEm);
     }
   }
   else
   {
     MotionSetCore(
-      a1,
-      &a1->Motion_1D8,
-      (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x3B)),
+      pEm,
+      &pEm->Motion_1D8,
+      (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x3B)),
       0,
       5u,
       (MOTION_FLAGS_mb)5u,
       0.0,
       0);
     MotSetObj41(
-      a1->NowActNo_4A0,
-      (cObj41 *)a1->pTentacleR_45C,
-      (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x58)),
+      pEm->NowActNo_4A0,
+      (cObj41 *)pEm->pTentacleR_45C,
+      (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x58)),
       1u,
       (MOTION_FLAGS_mb)0);
-    sub_170240((int)a1);
-    sub_170290((int)a1, 8, 0.0, 0, 0);
-    sub_170290((int)a1, 0x17, 1.0, 0, 0);
-    sub_170290((int)a1, 0x26, 40.0, 0, 0);
-    a1->MoveTimer_478 = 0.0;
-    ++a1->r_no_2_FE;
+    sub_170240((int)pEm);
+    sub_170290((int)pEm, 8, 0.0, 0, 0);
+    sub_170290((int)pEm, 0x17, 1.0, 0, 0);
+    sub_170290((int)pEm, 0x26, 40.0, 0, 0);
+    pEm->MoveTimer_478 = 0.0;
+    ++pEm->r_no_2_FE;
   }
 }
 
@@ -5217,31 +5266,31 @@ void __cdecl em3f_act_motion_176F50(cEm3f *a1)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-void __cdecl em3f_act_motion_177080(cEm3f *a1)
+void em3f_act_motion_177080(cEm3f *pEm)
 {
-  if ( a1->r_no_2_FE )
+  if ( pEm->r_no_2_FE )
   {
-    if ( a1->r_no_2_FE == 1 )
+    if ( pEm->r_no_2_FE == 1 )
     {
-      if ( MotionMove(a1, 0) )
-        em3f_changeAction_171980(1, 0, (int)a1);
+      if ( MotionMove(pEm, 0) )
+        em3f_changeAction_171980(1, 0, (int)pEm);
     }
   }
   else
   {
     MotionSetCore(
-      a1,
-      &a1->Motion_1D8,
-      (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x35)),
+      pEm,
+      &pEm->Motion_1D8,
+      (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x35)),
       0,
       5u,
       (MOTION_FLAGS_mb)0x41u,
       0.0,
       0);
-    sub_170240((int)a1);
-    sub_170290((int)a1, 8, 0.0, 0, 0);
-    a1->MoveTimer_478 = 0.0;
-    ++a1->r_no_2_FE;
+    sub_170240((int)pEm);
+    sub_170290((int)pEm, 8, 0.0, 0, 0);
+    pEm->MoveTimer_478 = 0.0;
+    ++pEm->r_no_2_FE;
   }
 }
 
@@ -5252,31 +5301,31 @@ void __cdecl em3f_act_motion_177080(cEm3f *a1)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-void __cdecl em3f_act_motion_177140(cEm3f *a1)
+void em3f_act_motion_177140(cEm3f *pEm)
 {
-  if ( a1->r_no_2_FE )
+  if ( pEm->r_no_2_FE )
   {
-    if ( a1->r_no_2_FE == 1 )
+    if ( pEm->r_no_2_FE == 1 )
     {
-      if ( MotionMove(a1, 0) )
-        em3f_changeAction_171980(1, 0, (int)a1);
+      if ( MotionMove(pEm, 0) )
+        em3f_changeAction_171980(1, 0, (int)pEm);
     }
   }
   else
   {
     MotionSetCore(
-      a1,
-      &a1->Motion_1D8,
-      (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x35)),
+      pEm,
+      &pEm->Motion_1D8,
+      (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x35)),
       0,
       5u,
       (MOTION_FLAGS_mb)5u,
       0.0,
       0);
-    sub_170240((int)a1);
-    sub_170290((int)a1, 8, 0.0, 0, 0);
-    a1->MoveTimer_478 = 0.0;
-    ++a1->r_no_2_FE;
+    sub_170240((int)pEm);
+    sub_170290((int)pEm, 8, 0.0, 0, 0);
+    pEm->MoveTimer_478 = 0.0;
+    ++pEm->r_no_2_FE;
   }
 }
 
@@ -5287,31 +5336,31 @@ void __cdecl em3f_act_motion_177140(cEm3f *a1)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-void __cdecl em3f_act_motion_177200(cEm3f *a1)
+void em3f_act_motion_177200(cEm3f *pEm)
 {
-  if ( a1->r_no_2_FE )
+  if ( pEm->r_no_2_FE )
   {
-    if ( a1->r_no_2_FE == 1 )
+    if ( pEm->r_no_2_FE == 1 )
     {
-      if ( MotionMove(a1, 0) )
-        em3f_changeAction_171980(1, 0, (int)a1);
+      if ( MotionMove(pEm, 0) )
+        em3f_changeAction_171980(1, 0, (int)pEm);
     }
   }
   else
   {
     MotionSetCore(
-      a1,
-      &a1->Motion_1D8,
-      (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x36)),
+      pEm,
+      &pEm->Motion_1D8,
+      (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x36)),
       0,
       5u,
       (MOTION_FLAGS_mb)5u,
       0.0,
       0);
-    sub_170240((int)a1);
-    sub_170290((int)a1, 8, 0.0, 0, 0);
-    a1->MoveTimer_478 = 0.0;
-    ++a1->r_no_2_FE;
+    sub_170240((int)pEm);
+    sub_170290((int)pEm, 8, 0.0, 0, 0);
+    pEm->MoveTimer_478 = 0.0;
+    ++pEm->r_no_2_FE;
   }
 }
 
@@ -5322,31 +5371,31 @@ void __cdecl em3f_act_motion_177200(cEm3f *a1)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-void __cdecl em3f_act_motion_1772C0(cEm3f *a1)
+void em3f_act_motion_1772C0(cEm3f *pEm)
 {
-  if ( a1->r_no_2_FE )
+  if ( pEm->r_no_2_FE )
   {
-    if ( a1->r_no_2_FE == 1 )
+    if ( pEm->r_no_2_FE == 1 )
     {
-      if ( MotionMove(a1, 0) )
-        em3f_changeAction_171980(1, 0, (int)a1);
+      if ( MotionMove(pEm, 0) )
+        em3f_changeAction_171980(1, 0, (int)pEm);
     }
   }
   else
   {
     MotionSetCore(
-      a1,
-      &a1->Motion_1D8,
-      (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x36)),
+      pEm,
+      &pEm->Motion_1D8,
+      (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x36)),
       0,
       5u,
       (MOTION_FLAGS_mb)0x41u,
       0.0,
       0);
-    sub_170240((int)a1);
-    sub_170290((int)a1, 8, 0.0, 0, 0);
-    a1->MoveTimer_478 = 0.0;
-    ++a1->r_no_2_FE;
+    sub_170240((int)pEm);
+    sub_170290((int)pEm, 8, 0.0, 0, 0);
+    pEm->MoveTimer_478 = 0.0;
+    ++pEm->r_no_2_FE;
   }
 }
 
@@ -5357,31 +5406,31 @@ void __cdecl em3f_act_motion_1772C0(cEm3f *a1)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-void __cdecl em3f_act_motion_177380(cEm3f *a1)
+void em3f_act_motion_177380(cEm3f *pEm)
 {
-  a1->Be_flg_408 |= 0x100u;
-  em3f_calcMotionSpeed_1718A0((int)a1);
-  if ( a1->r_no_2_FE )
+  pEm->Be_flg_408 |= 0x100u;
+  em3f_calcMotionSpeed_1718A0((int)pEm);
+  if ( pEm->r_no_2_FE )
   {
-    if ( a1->r_no_2_FE == 1 )
+    if ( pEm->r_no_2_FE == 1 )
     {
-      if ( MotionMove(a1, 0) )
-        em3f_changeAction_171980(1, 0, (int)a1);
+      if ( MotionMove(pEm, 0) )
+        em3f_changeAction_171980(1, 0, (int)pEm);
     }
   }
   else
   {
     MotionSetCore(
-      a1,
-      &a1->Motion_1D8,
-      (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x3C)),
+      pEm,
+      &pEm->Motion_1D8,
+      (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x3C)),
       0,
       0,
       (MOTION_FLAGS_mb)5u,
       0.0,
       0);
-    a1->MoveTimer_478 = 0.0;
-    ++a1->r_no_2_FE;
+    pEm->MoveTimer_478 = 0.0;
+    ++pEm->r_no_2_FE;
   }
 }
 
@@ -5392,31 +5441,31 @@ void __cdecl em3f_act_motion_177380(cEm3f *a1)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-void __cdecl em3f_act_motion_177430(cEm3f *a1)
+void em3f_act_motion_177430(cEm3f *pEm)
 {
-  a1->Be_flg_408 |= 0x100u;
-  em3f_calcMotionSpeed_1718A0((int)a1);
-  if ( a1->r_no_2_FE )
+  pEm->Be_flg_408 |= 0x100u;
+  em3f_calcMotionSpeed_1718A0((int)pEm);
+  if ( pEm->r_no_2_FE )
   {
-    if ( a1->r_no_2_FE == 1 )
+    if ( pEm->r_no_2_FE == 1 )
     {
-      if ( MotionMove(a1, 0) )
-        em3f_changeAction_171980(1, 0, (int)a1);
+      if ( MotionMove(pEm, 0) )
+        em3f_changeAction_171980(1, 0, (int)pEm);
     }
   }
   else
   {
     MotionSetCore(
-      a1,
-      &a1->Motion_1D8,
-      (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x3D)),
+      pEm,
+      &pEm->Motion_1D8,
+      (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x3D)),
       0,
       0,
       (MOTION_FLAGS_mb)5u,
       0.0,
       0);
-    a1->MoveTimer_478 = 0.0;
-    ++a1->r_no_2_FE;
+    pEm->MoveTimer_478 = 0.0;
+    ++pEm->r_no_2_FE;
   }
 }
 
@@ -5427,32 +5476,32 @@ void __cdecl em3f_act_motion_177430(cEm3f *a1)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-void __cdecl em3f_act_motion_1774E0(cEm3f *a1)
+void em3f_act_motion_1774E0(cEm3f *pEm)
 {
-  if ( a1->r_no_2_FE )
+  if ( pEm->r_no_2_FE )
   {
-    if ( a1->r_no_2_FE == 1 )
+    if ( pEm->r_no_2_FE == 1 )
     {
-      if ( MotionMove(a1, 0) )
-        em3f_changeAction_171980(1, 0, (int)a1);
+      if ( MotionMove(pEm, 0) )
+        em3f_changeAction_171980(1, 0, (int)pEm);
     }
   }
   else
   {
     MotionSetCore(
-      a1,
-      &a1->Motion_1D8,
-      (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x3A)),
+      pEm,
+      &pEm->Motion_1D8,
+      (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x3A)),
       0,
       0,
       (MOTION_FLAGS_mb)5u,
       0.0,
       0);
     GameAddPoint(LVADD_CRITICALHIT);
-    sub_170240((int)a1);
-    sub_170290((int)a1, 0x10, 0.0, 0, 0);
-    a1->MoveTimer_478 = 0.0;
-    ++a1->r_no_2_FE;
+    sub_170240((int)pEm);
+    sub_170290((int)pEm, 0x10, 0.0, 0, 0);
+    pEm->MoveTimer_478 = 0.0;
+    ++pEm->r_no_2_FE;
   }
 }
 
@@ -5463,50 +5512,50 @@ void __cdecl em3f_act_motion_1774E0(cEm3f *a1)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-void __cdecl em3f_act_motion_1775A0(cEm3f *a1)
+void em3f_act_motion_1775A0(cEm3f *em3f)
 {
-  switch ( a1->r_no_2_FE )
+  switch ( em3f->r_no_2_FE )
   {
-    case 0u:
+    case 0:
       MotionSetCore(
-        a1,
-        &a1->Motion_1D8,
-        (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x43)),
+        em3f,
+        &em3f->Motion_1D8,
+        (uint16_t *)((char *)em3f->pFile_380 + *((uint32_t *)em3f->pFile_380 + 0x43)),
         0,
         0,
         (MOTION_FLAGS_mb)5u,
         0.0,
         0);
-      EstSet_0(a1, 0xFFFFFFFF, 0, 0, a1->Eff_4B0, 0x23u, ESP_CORE_FLAG_NONE, 0, a1, 0);
-      sub_170240((int)a1);
-      sub_170290((int)a1, 0x25, 19.0, 0, 0);
-      sub_170290((int)a1, 0x12, 20.0, 0, 0);
-      sub_170290((int)a1, 0x10, 40.0, 0, 0);
-      a1->MoveTimer_478 = 0.0;
-      ++a1->r_no_2_FE;
+      EstSet_0(em3f, 0xFFFFFFFF, 0, 0, em3f->Eff_4B0, 0x23u, ESP_CORE_FLAG_NONE, 0, em3f, 0);
+      sub_170240((int)em3f);
+      sub_170290((int)em3f, 0x25, 19.0, 0, 0);
+      sub_170290((int)em3f, 0x12, 20.0, 0, 0);
+      sub_170290((int)em3f, 0x10, 40.0, 0, 0);
+      em3f->MoveTimer_478 = 0.0;
+      ++em3f->r_no_2_FE;
       break;
-    case 1u:
-      MotionMove(a1, 0);
-      if ( a1->MoveTimer_478 >= 19.0 )
-        ++a1->r_no_2_FE;
+    case 1:
+      MotionMove(em3f, 0);
+      if ( em3f->MoveTimer_478 >= 19.0 )
+        ++em3f->r_no_2_FE;
       break;
-    case 2u:
-      MotionMove(a1, 0);
-      if ( a1->MoveTimer_478 >= 39.0 )
+    case 2:
+      MotionMove(em3f, 0);
+      if ( em3f->MoveTimer_478 >= 39.0 )
       {
-        LifeDownSet2(a1, 0x1F4, 0, 0);
-        ++a1->r_no_2_FE;
+        LifeDownSet2(em3f, 0x1F4, 0, 0);
+        ++em3f->r_no_2_FE;
       }
       break;
-    case 3u:
-      if ( MotionMove(a1, 0) )
-        em3f_changeAction_171980(1, 0, (int)a1);
+    case 3:
+      if ( MotionMove(em3f, 0) )
+        em3f_changeAction_171980(1, 0, (int)em3f);
       break;
     default:
       break;
   }
-  if ( a1->NowActNo_4A0 == 0x24 && a1->r_no_2_FE <= 1u && (++a1->EyeInMouthEfctCtr_4B2 & 1) != 0 )
-    EstSet_0(a1, 0xFFFFFFFF, 0, 0, a1->Eff_4B0, 0xAu, ESP_CORE_FLAG_NONE, 0, a1, 0);
+  if ( em3f->NowActNo_4A0 == 0x24 && em3f->r_no_2_FE <= 1u && (++em3f->EyeInMouthEfctCtr_4B2 & 1) != 0 )
+    EstSet_0(em3f, 0xFFFFFFFF, 0, 0, em3f->Eff_4B0, 0xAu, ESP_CORE_FLAG_NONE, 0, em3f, 0);
 }
 
 //======================================================================
@@ -5515,155 +5564,156 @@ void __cdecl em3f_act_motion_1775A0(cEm3f *a1)
 // 1.1.0 FO: 0x00176C90 | RVA: 0x00177890 | VA: 0x00577890 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: sub_179370
+// call: BOOL __usercall em3f_helper_1777B0@<eax>(int a1@<eax>, int a2@<ecx>)
 //======================================================================
-BOOL __usercall em3f_helper_1777B0@<eax>(int a1@<eax>, int a2@<ecx>)
+BOOL em3f_helper_1777B0(int em, int a2)
 {
-  int v3; // edi
-  int v4; // ecx
-  __int16 v6; // ax
-  int v7; // eax
-  int v8; // eax
-  int v9; // eax
-  int v10; // eax
-  int v11; // eax
-  int v12; // eax
-  int v13; // eax
-  int v14; // eax
-  int v15; // eax
-  float v16; // [esp+8h] [ebp-4h]
-  float v17; // [esp+8h] [ebp-4h]
-  float v18; // [esp+8h] [ebp-4h]
+  int v3;
+  int v4;
+  int16_t v6;
+  int v7;
+  int v8;
+  int v9;
+  int v10;
+  int v11;
+  int v12;
+  int v13;
+  int v14;
+  int v15;
+  float fRand0Ret;
+  float fRand0Ret2;
+  float fRand0Ret3;
 
   v3 = 0;
-  if ( em3f_selectAction_A_171AF0(a2, (float *)a1) )
+  if ( em3f_selectAction_A_171AF0(a2, (float *)em) )
   {
-    v3 = em3f_changeAction_171980(0xE, 0, a1);
+    v3 = em3f_changeAction_171980(0xE, 0, em);
     if ( v3 == 1 )
       return 1;
   }
-  if ( em3f_selectAction_B_171E60(v4, (float *)a1) )
+  if ( em3f_selectAction_B_171E60(v4, (float *)em) )
   {
-    v3 = em3f_changeAction_171980(0xF, 0, a1);
+    v3 = em3f_changeAction_171980(0xF, 0, em);
     if ( v3 == 1 )
       return 1;
   }
-  if ( sub_171690(a1) )
+  if ( sub_171690(em) )
   {
-    if ( *(__int16 *)(a1 + 0x4AA) < 0x28 || (v3 = em3f_changeAction_171980(0x11, 0, a1), v3 != 1) )
+    if ( *(int16_t *)(em + 0x4AA) < 0x28 || (v3 = em3f_changeAction_171980(0x11, 0, em), v3 != 1) )
     {
-      if ( em3f_isLimitedZoneR51d_16EB60(a1) != 1 || (v3 = em3f_changeAction_171980(0xD, 0, a1), v3 != 1) )
+      if ( em3f_isLimitedZoneR51d_16EB60(em) != 1 || (v3 = em3f_changeAction_171980(0xD, 0, em), v3 != 1) )
       {
-        switch ( *(_WORD *)(a1 + 0x4A6) )
+        switch ( *(uint16_t *)(em + 0x4A6) )
         {
           case 0:
             if ( v3 )
               return v3 == 1;
-            if ( (*(_BYTE *)(a1 + 0x408) & 1) == 0 )
+            if ( (*(uint8_t *)(em + 0x408) & 1) == 0 )
               return 0;
             v6 = 0x14;
             goto LABEL_71;
           case 1:
-            v16 = fRand0_1();
-            if ( v16 <= (double)*(float *)(a1 + 0x494) )
+            fRand0Ret = fRand0_1();
+            if ( fRand0Ret <= (double)*(float *)(em + 0x494) )
               goto LABEL_21;
             if ( v3 )
               return v3 == 1;
-            v7 = *(_DWORD *)(a1 + 0x408);
+            v7 = *(uint32_t *)(em + 0x408);
             if ( (v7 & 0x100000) != 0 && (v7 & 1) != 0 && em3f_isPlayerReachable_16FCA0(4) )
             {
-              v3 = em3f_changeAction_171980(0x14, 0, a1);
+              v3 = em3f_changeAction_171980(0x14, 0, em);
 LABEL_21:
               if ( v3 )
                 return v3 == 1;
             }
-            v8 = *(_DWORD *)(a1 + 0x408);
+            v8 = *(uint32_t *)(em + 0x408);
             if ( (v8 & 0x100000) != 0 && (v8 & 0x800000) != 0 && em3f_isPlayerReachable_16FCA0(1) )
             {
-              v3 = em3f_changeAction_171980(0x13, 0, a1);
+              v3 = em3f_changeAction_171980(0x13, 0, em);
               if ( v3 )
                 return v3 == 1;
             }
-            v9 = *(_DWORD *)(a1 + 0x408);
+            v9 = *(uint32_t *)(em + 0x408);
             if ( (v9 & 0x100000) != 0 && (v9 & 0x800000) != 0 )
             {
-              v3 = em3f_changeAction_171980(0xB, 0, a1);
+              v3 = em3f_changeAction_171980(0xB, 0, em);
               if ( v3 )
                 return v3 == 1;
             }
-            if ( *(__int16 *)(a1 + 0x4A8) >= 1 && !*(_BYTE *)(a1 + 0x4AF) )
+            if ( *(int16_t *)(em + 0x4A8) >= 1 && !*(uint8_t *)(em + 0x4AF) )
               goto LABEL_70;
             return 0;
           case 2:
             if ( v3 )
               return v3 == 1;
-            v10 = *(_DWORD *)(a1 + 0x408);
+            v10 = *(uint32_t *)(em + 0x408);
             if ( (v10 & 0x100000) != 0 && (v10 & 1) != 0 && em3f_isPlayerReachable_16FCA0(1) )
             {
-              v3 = em3f_changeAction_171980(0x17, 0, a1);
+              v3 = em3f_changeAction_171980(0x17, 0, em);
               if ( v3 )
                 return v3 == 1;
             }
-            v11 = *(_DWORD *)(a1 + 0x408);
+            v11 = *(uint32_t *)(em + 0x408);
             if ( (v11 & 0x100000) != 0 && (v11 & 0x800000) != 0 )
             {
-              v3 = em3f_changeAction_171980(0xB, 0, a1);
+              v3 = em3f_changeAction_171980(0xB, 0, em);
               if ( v3 )
                 return v3 == 1;
             }
-            if ( *(__int16 *)(a1 + 0x4A8) >= 2 && *(_BYTE *)(a1 + 0x4AF) <= 1u )
+            if ( *(int16_t *)(em + 0x4A8) >= 2 && *(uint8_t *)(em + 0x4AF) <= 1u )
               goto LABEL_70;
             return 0;
           case 3:
-            v17 = fRand0_1();
-            if ( v17 <= (double)*(float *)(a1 + 0x494) )
+            fRand0Ret2 = fRand0_1();
+            if ( fRand0Ret2 <= (double)*(float *)(em + 0x494) )
               goto LABEL_50;
             if ( v3 )
               return v3 == 1;
-            v12 = *(_DWORD *)(a1 + 0x408);
-            if ( (v12 & 0x100000) != 0 && (v12 & 1) != 0 && em3f_isPlayerReachable_16FCA0(4) && em3f_isOnScreen_16F960((cModel *)a1) )
+            v12 = *(uint32_t *)(em + 0x408);
+            if ( (v12 & 0x100000) != 0 && (v12 & 1) != 0 && em3f_isPlayerReachable_16FCA0(4) && em3f_isOnScreen_16F960((cModel *)em) )
             {
-              v3 = em3f_changeAction_171980(0x10, 0, a1);
+              v3 = em3f_changeAction_171980(0x10, 0, em);
 LABEL_50:
               if ( v3 )
                 return v3 == 1;
             }
-            v13 = *(_DWORD *)(a1 + 0x408);
+            v13 = *(uint32_t *)(em + 0x408);
             if ( (v13 & 0x100000) != 0 && (v13 & 0x800000) != 0 )
             {
-              v3 = em3f_changeAction_171980(0xB, 0, a1);
+              v3 = em3f_changeAction_171980(0xB, 0, em);
               if ( v3 )
                 return v3 == 1;
             }
-            if ( *(__int16 *)(a1 + 0x4A8) >= 3 )
+            if ( *(int16_t *)(em + 0x4A8) >= 3 )
               goto LABEL_70;
             return 0;
           case 4:
-            v18 = fRand0_1();
-            if ( v18 <= (double)*(float *)(a1 + 0x494) )
+            fRand0Ret3 = fRand0_1();
+            if ( fRand0Ret3 <= (double)*(float *)(em + 0x494) )
               goto LABEL_62;
             if ( v3 )
               return v3 == 1;
-            v14 = *(_DWORD *)(a1 + 0x408);
-            if ( (v14 & 0x100000) != 0 && (v14 & 1) != 0 && em3f_isOnScreen_16F960((cModel *)a1) )
+            v14 = *(uint32_t *)(em + 0x408);
+            if ( (v14 & 0x100000) != 0 && (v14 & 1) != 0 && em3f_isOnScreen_16F960((cModel *)em) )
             {
-              v3 = em3f_changeAction_171980(6, 0, a1);
+              v3 = em3f_changeAction_171980(6, 0, em);
 LABEL_62:
               if ( v3 )
                 return v3 == 1;
             }
-            v15 = *(_DWORD *)(a1 + 0x408);
-            if ( (v15 & 0x100000) != 0 && (v15 & 0x800000) != 0 && em3f_isOnScreen_16F960((cModel *)a1) )
+            v15 = *(uint32_t *)(em + 0x408);
+            if ( (v15 & 0x100000) != 0 && (v15 & 0x800000) != 0 && em3f_isOnScreen_16F960((cModel *)em) )
             {
-              v3 = em3f_changeAction_171980(0xC, 0, a1);
+              v3 = em3f_changeAction_171980(0xC, 0, em);
               if ( v3 )
                 return v3 == 1;
             }
-            if ( *(__int16 *)(a1 + 0x4A8) < 4 )
+            if ( *(int16_t *)(em + 0x4A8) < 4 )
               return 0;
 LABEL_70:
             v6 = 6;
 LABEL_71:
-            v3 = em3f_changeAction_171980(v6, 0, a1);
+            v3 = em3f_changeAction_171980(v6, 0, em);
             return v3 == 1;
           case 5:
             if ( !v3 )
@@ -5686,33 +5736,34 @@ LABEL_71:
 // 1.1.0 FO: 0x00177110 | RVA: 0x00177D10 | VA: 0x00577D10 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: em3f_act_motion_177DB0, em3f_act_motion_1780F0, em3f_act_motion_1786C0
+// call: int __usercall em3f_helper_177C30@<eax>(int a1@<eax>)
 //======================================================================
-int __usercall em3f_helper_177C30@<eax>(int a1@<eax>)
+int em3f_helper_177C30(int em3f)
 {
-  int v3; // edi
-  __int16 v4; // ax
-  bool v5; // cc
-  __int16 v6; // ax
-  float v7; // [esp+4h] [ebp-4h]
+  int v3;
+  int16_t v4;
+  bool flag;
+  int16_t v6;
+  float v7;
 
-  if ( *(_BYTE *)(a1 + 0x51C) >= 2u )
+  if ( *(uint8_t *)(em3f + 0x51C) >= 2u )
     return 0;
   v3 = 0;
   v7 = fRand0_1();
-  if ( !*(_BYTE *)(a1 + 0x51C) )
+  if ( !*(uint8_t *)(em3f + 0x51C) )
     v7 = v7 * 1.200000047683716;
-  if ( v7 < (double)*(float *)(a1 + 0x494) )
+  if ( v7 < (double)((cEm3f *)em3f)->VitalRate_494 )
     return 0;
-  if ( (*(_BYTE *)(a1 + 0x408) & 1) != 0 )
+  if ( (*(uint8_t *)(em3f + 0x408) & 1) != 0 )
   {
-    v4 = *(_WORD *)(a1 + 0x4A6);
+    v4 = *(uint16_t *)(em3f + 0x4A6);
     if ( v4 >= 4 )
-      return em3f_changeAction_171980(6, 4, a1);
-    v5 = v4 < 2;
+      return em3f_changeAction_171980(6, 4, em3f);
+    flag = v4 < 2;
     v6 = 0x10;
-    if ( v5 )
+    if ( flag )
       v6 = 0x14;
-    return em3f_changeAction_171980(v6, 4, a1);
+    return em3f_changeAction_171980(v6, 4, em3f);
   }
   return v3;
 }
@@ -5723,13 +5774,14 @@ int __usercall em3f_helper_177C30@<eax>(int a1@<eax>)
 // 1.1.0 FO: 0x001771E0 | RVA: 0x00177DE0 | VA: 0x00577DE0 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: em3f_damageCheck_178900
+// call: int __usercall em3f_checkDie_177D00@<eax>(cEm *a1@<eax>)
 //======================================================================
-int __usercall em3f_checkDie_177D00@<eax>(cEm *a1@<eax>)
+int em3f_checkDie_177D00(cEm *em)
 {
-  if ( ((int)a1[1].__vftable & 0x10000) != 0 || a1->hp_324 > 0 )
+  if ( ((int)em[1].__vftable & 0x10000) != 0 || em->hp_324 > 0 )
     return 0;
-  em3f_changeAction_171980(0x25, 0, (int)a1);
-  cEm::clearStatus(a1, EM_STATUS_ITEMSET|EM_STATUS_ALERT);
+  em3f_changeAction_171980(0x25, 0, (int)em);
+  cEm::clearStatus(em, EM_STATUS_ITEMSET|EM_STATUS_ALERT);
   return 1;
 }
 
@@ -5738,8 +5790,9 @@ int __usercall em3f_checkDie_177D00@<eax>(cEm *a1@<eax>)
 // FO: 0x00177150 | RVA: 0x00177D50 | VA: 0x00577D50 | address: VERIFIED
 // 1.1.0 FO: 0x00177230 | RVA: 0x00177E30 | VA: 0x00577E30 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEm3f *__thiscall cEm3f::cEm3f(cEm3f *this)
+cEm3f *cEm3f::cEm3f(cEm3f *this)
 {
   cEm::cEm(this);
   this->__vftable = &cEm3f::`vftable';
@@ -5751,8 +5804,9 @@ cEm3f *__thiscall cEm3f::cEm3f(cEm3f *this)
 // FO: 0x00177170 | RVA: 0x00177D70 | VA: 0x00577D70 | address: VERIFIED
 // 1.1.0 FO: 0x00177250 | RVA: 0x00177E50 | VA: 0x00577E50 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEm3f::cEm3f_dtor_0(cEm3f *this)
+void cEm3f::cEm3f_dtor_0(cEm3f *this)
 {
   this->be_flag_4 &= 0xFFFFF9FE;
   this->__vftable = (cEm_vtbl *)&cUnit::`vftable';
@@ -5763,8 +5817,9 @@ void __thiscall cEm3f::cEm3f_dtor_0(cEm3f *this)
 // FO: 0x00177190 | RVA: 0x00177D90 | VA: 0x00577D90 | address: VERIFIED
 // 1.1.0 FO: 0x00177270 | RVA: 0x00177E70 | VA: 0x00577E70 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEm3f *__thiscall cEm3f::cEm3f_dtor(cEm3f *this, int a2)
+cEm3f *cEm3f::cEm3f_dtor(cEm3f *this, int a2)
 {
   this->be_flag_4 &= 0xFFFFF9FE;
   this->__vftable = (cEm_vtbl *)&cUnit::`vftable';
@@ -5778,11 +5833,11 @@ cEm3f *__thiscall cEm3f::cEm3f_dtor(cEm3f *this, int a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-void __cdecl em3f_act_motion_177DB0(cEm3f *actionFuncParam)
+void em3f_act_motion_177DB0(cEm3f *actionFuncParam)
 {
-  ActionButton::DISP_FLAG v1; // al
-  ActionButton::DISP_FLAG v2; // cl
-  _DWORD *pFile_380; // eax
+  ActionButton::DISP_FLAG dispFlag2;
+  ActionButton::DISP_FLAG dispFlagWii;
+  uint32_t *pFile;
 
   if ( actionFuncParam->r_no_2_FE )
   {
@@ -5805,13 +5860,13 @@ void __cdecl em3f_act_motion_177DB0(cEm3f *actionFuncParam)
     {
       if ( actionFuncParam->ActBtnType_4AE )
       {
-        v1 = DISP_A_B;
-        v2 = DISP_A_B;
+        dispFlag2 = DISP_A_B;
+        dispFlagWii = DISP_A_B;
       }
       else
       {
-        v1 = DISP_L_R;
-        v2 = DISP_0x12;
+        dispFlag2 = DISP_L_R;
+        dispFlagWii = DISP_0x12;
       }
       cActionButton::setWii(
         &ActBtn,
@@ -5820,8 +5875,8 @@ void __cdecl em3f_act_motion_177DB0(cEm3f *actionFuncParam)
         em3f_setPlDamage_B_173230,
         (int)actionFuncParam,
         ACTCTR_ENFORCE_EXEC|ACTCTR_WEP_SET_IGNORE,
-        v1,
-        v2,
+        dispFlag2,
+        dispFlagWii,
         ACT_FUNC_NORMAL,
         0);
     }
@@ -5829,12 +5884,12 @@ void __cdecl em3f_act_motion_177DB0(cEm3f *actionFuncParam)
   else
   {
     em3f_helper_16EFE0((int)actionFuncParam);
-    pFile_380 = actionFuncParam->pFile_380;
+    pFile = actionFuncParam->pFile_380;
     em3f_setMotion_16F1A0(
       (int)actionFuncParam,
-      (unsigned __int16 *)((char *)pFile_380 + pFile_380[0x1B]),
-      (unsigned __int16 *)((char *)pFile_380 + pFile_380[0x44]),
-      (unsigned __int16 *)((char *)pFile_380 + pFile_380[0x45]),
+      (uint16_t *)((char *)pFile + pFile[0x1B]),
+      (uint16_t *)((char *)pFile + pFile[0x44]),
+      (uint16_t *)((char *)pFile + pFile[0x45]),
       0,
       0,
       0,
@@ -5843,7 +5898,7 @@ void __cdecl em3f_act_motion_177DB0(cEm3f *actionFuncParam)
     MotSetObj41(
       actionFuncParam->NowActNo_4A0,
       (cObj41 *)actionFuncParam->pTentacleR_45C,
-      (uint16_t *)((char *)actionFuncParam->pFile_380 + *((_DWORD *)actionFuncParam->pFile_380 + 0x4C)),
+      (uint16_t *)((char *)actionFuncParam->pFile_380 + *((uint32_t *)actionFuncParam->pFile_380 + 0x4C)),
       1u,
       (MOTION_FLAGS_mb)0);
     em3f_helper_172DD0(4, (int)actionFuncParam, 19.0, 44.0, 1);
@@ -5883,12 +5938,12 @@ LABEL_16:
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-void __cdecl em3f_act_motion_1780F0(cEm3f *actionFuncParam)
+void em3f_act_motion_1780F0(cEm3f *actionFuncParam)
 {
-  float y; // edx
-  float z; // eax
-  char v4; // al
-  int16_t v5; // cx
+  float y;
+  float z;
+  char v4;
+  int16_t OldActNo;
   void (__cdecl *v6)(cEm *); // edi
   ActionButton::DISP_FLAG v7; // bl
   float v8; // edx
@@ -5898,11 +5953,11 @@ void __cdecl em3f_act_motion_1780F0(cEm3f *actionFuncParam)
 
   switch ( actionFuncParam->r_no_2_FE )
   {
-    case 0u:
+    case 0:
       MotionSetCore(
         actionFuncParam,
         &actionFuncParam->Motion_1D8,
-        (uint16_t *)((char *)actionFuncParam->pFile_380 + *((_DWORD *)actionFuncParam->pFile_380 + 0x32)),
+        (uint16_t *)((char *)actionFuncParam->pFile_380 + *((uint32_t *)actionFuncParam->pFile_380 + 0x32)),
         0,
         5u,
         (MOTION_FLAGS_mb)5u,
@@ -5940,7 +5995,7 @@ void __cdecl em3f_act_motion_1780F0(cEm3f *actionFuncParam)
       actionFuncParam->MoveTimer_478 = 0.0;
       actionFuncParam->r_no_2_FE = 0xA;
       goto LABEL_7;
-    case 0xAu:
+    case 0xA:
       MotionMove(actionFuncParam, 0);
       if ( actionFuncParam->Motion_1D8.Seq_frame_B8 >= 52.0
         && actionFuncParam->Motion_1D8.Seq_frame_B8 <= 60.0
@@ -5977,9 +6032,9 @@ void __cdecl em3f_act_motion_1780F0(cEm3f *actionFuncParam)
             0);
         }
 LABEL_7:
-        v5 = actionFuncParam->OldActNo_4A2[0];
+        OldActNo = actionFuncParam->OldActNo_4A2[0];
         *(float *)&actionFuncParama = 6.0;
-        if ( v5 == 6 )
+        if ( OldActNo == 6 )
           *(float *)&actionFuncParama = 0.0;
         if ( *(float *)&actionFuncParama > (double)actionFuncParam->MoveTimer_478
           || actionFuncParam->MoveTimer_478 >= 28.0 )
@@ -5990,7 +6045,7 @@ LABEL_7:
         {
           actionFuncParam->Be_flg_408 |= 0x20000000u;
         }
-        if ( v5 == 6 )
+        if ( OldActNo == 6 )
         {
           actionFuncParamb = actionFuncParam->AcceleRate_498 - pG->deltaTime_70 * 50.0;
           actionFuncParam->AcceleRate_498 = actionFuncParamb;
@@ -6006,7 +6061,7 @@ LABEL_7:
         em3f_turnTimed_16ED50((float *)actionFuncParam);
       }
       break;
-    case 0x14u:
+    case 0x14:
       MotionMove(actionFuncParam, 0);
       if ( actionFuncParam->Motion_1D8.Seq_frame_B8 < 52.0
         || actionFuncParam->Motion_1D8.Seq_frame_B8 > 60.0
@@ -6026,7 +6081,7 @@ LABEL_28:
         MotionSetCore(
           actionFuncParam,
           &actionFuncParam->Motion_1D8,
-          (uint16_t *)((char *)actionFuncParam->pFile_380 + *((_DWORD *)actionFuncParam->pFile_380 + 0x46)),
+          (uint16_t *)((char *)actionFuncParam->pFile_380 + *((uint32_t *)actionFuncParam->pFile_380 + 0x46)),
           0,
           0xAu,
           (MOTION_FLAGS_mb)5u,
@@ -6035,7 +6090,7 @@ LABEL_28:
         actionFuncParam->r_no_2_FE = 0x1E;
       }
       goto LABEL_7;
-    case 0x1Eu:
+    case 0x1E:
       if ( !MotionMove(actionFuncParam, 0) )
         goto LABEL_7;
       em3f_changeAction_171980(1, 0, (int)actionFuncParam);
@@ -6052,16 +6107,16 @@ LABEL_28:
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-void __cdecl em3f_act_motion_1786C0(cEm3f *actionFuncParam)
+void em3f_act_motion_1786C0(cEm3f *actionFuncParam)
 {
-  uint8_t r_no_2_FE; // al
-  ActionButton::DISP_FLAG v2; // al
-  ActionButton::DISP_FLAG v3; // cl
+  uint8_t r_no_2;
+  ActionButton::DISP_FLAG dispFlag2;
+  ActionButton::DISP_FLAG dispFlagWii;
 
-  r_no_2_FE = actionFuncParam->r_no_2_FE;
-  if ( r_no_2_FE )
+  r_no_2 = actionFuncParam->r_no_2_FE;
+  if ( r_no_2 )
   {
-    if ( r_no_2_FE != 0xA )
+    if ( r_no_2 != 0xA )
       return;
     if ( MotionMove(actionFuncParam, 0) )
     {
@@ -6077,13 +6132,13 @@ void __cdecl em3f_act_motion_1786C0(cEm3f *actionFuncParam)
     {
       if ( actionFuncParam->ActBtnType_4AE )
       {
-        v2 = DISP_A_B;
-        v3 = DISP_A_B;
+        dispFlag2 = DISP_A_B;
+        dispFlagWii = DISP_A_B;
       }
       else
       {
-        v2 = DISP_L_R;
-        v3 = DISP_0x12;
+        dispFlag2 = DISP_L_R;
+        dispFlagWii = DISP_0x12;
       }
       cActionButton::setWii(
         &ActBtn,
@@ -6092,8 +6147,8 @@ void __cdecl em3f_act_motion_1786C0(cEm3f *actionFuncParam)
         em3f_setPlDamage_B_173230,
         (int)actionFuncParam,
         ACTCTR_ENFORCE_EXEC|ACTCTR_WEP_SET_IGNORE,
-        v2,
-        v3,
+        dispFlag2,
+        dispFlagWii,
         ACT_FUNC_NORMAL,
         0);
     }
@@ -6103,7 +6158,7 @@ void __cdecl em3f_act_motion_1786C0(cEm3f *actionFuncParam)
     MotionSetCore(
       actionFuncParam,
       &actionFuncParam->Motion_1D8,
-      (uint16_t *)((char *)actionFuncParam->pFile_380 + *((_DWORD *)actionFuncParam->pFile_380 + 0x2E)),
+      (uint16_t *)((char *)actionFuncParam->pFile_380 + *((uint32_t *)actionFuncParam->pFile_380 + 0x2E)),
       0,
       5u,
       (MOTION_FLAGS_mb)5u,
@@ -6112,7 +6167,7 @@ void __cdecl em3f_act_motion_1786C0(cEm3f *actionFuncParam)
     MotSetObj41(
       actionFuncParam->NowActNo_4A0,
       (cObj41 *)actionFuncParam->pTentacleR_45C,
-      (uint16_t *)((char *)actionFuncParam->pFile_380 + *((_DWORD *)actionFuncParam->pFile_380 + 0x51)),
+      (uint16_t *)((char *)actionFuncParam->pFile_380 + *((uint32_t *)actionFuncParam->pFile_380 + 0x51)),
       1u,
       (MOTION_FLAGS_mb)0);
     em3f_helper_172DD0(4, (int)actionFuncParam, 4.0, 25.0, 1);
@@ -6134,62 +6189,63 @@ void __cdecl em3f_act_motion_1786C0(cEm3f *actionFuncParam)
 // 1.1.0 FO: 0x00177DE0 | RVA: 0x001789E0 | VA: 0x005789E0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: cEm3f::move
+// call: void __usercall em3f_damageCheck_178900(int a1@<eax>)
 //======================================================================
-void __usercall em3f_damageCheck_178900(int a1@<eax>)
+void em3f_damageCheck_178900(int em3f)
 {
-  unsigned __int8 v2; // cl
-  int v3; // ebx
-  int WepDmVal; // edi
-  double v5; // st7
-  __int16 v6; // ax
-  uint32_t v7; // edi
-  uint32_t v8; // eax
-  int v9; // eax
-  __int16 v10; // ax
-  __int16 v11; // ax
-  int v12; // edi
-  char v13; // bl
-  char v14; // al
-  double v15; // st7
-  char v16; // al
-  double v17; // st7
-  double v18; // st7
-  int v19; // ecx
-  int v20; // eax
-  double v21; // st7
-  double v22; // st7
-  uint16_t *v23; // [esp-10h] [ebp-38h]
-  float a3; // [esp+0h] [ebp-28h]
-  float a4; // [esp+4h] [ebp-24h]
-  float v26; // [esp+14h] [ebp-14h]
-  int v27; // [esp+18h] [ebp-10h]
-  float v28; // [esp+18h] [ebp-10h]
-  int v29; // [esp+1Ch] [ebp-Ch]
-  float v30; // [esp+20h] [ebp-8h]
-  float v31; // [esp+24h] [ebp-4h]
-  bool v32; // [esp+27h] [ebp-1h]
+  uint8_t wep_no;
+  int v3;
+  int WepDmVal;
+  double sqrtfRet;
+  int16_t v6;
+  uint32_t est_no;
+  uint32_t est_no2;
+  int v9;
+  int16_t v10;
+  int16_t v11;
+  int v12;
+  char v13;
+  char v14;
+  double v15;
+  char v16;
+  double v17;
+  double v18;
+  int v19;
+  int v20;
+  double v21;
+  double v22;
+  uint16_t *pMot;
+  float start_seq_frame;
+  float mukuRet;
+  float v26;
+  int v27;
+  float v28;
+  int WepDmVal2;
+  float v30;
+  float v31;
+  bool flag;
 
-  if ( *(_BYTE *)(a1 + 0x32C) )
+  if ( ((cEm3f *)em3f)->m_DmgInfo_328.m_Flag_4 )
   {
-    v2 = *(_BYTE *)(a1 + 0x32E);
-    *(_WORD *)(a1 + 0x32C) = 0x100;
-    if ( v2 == 0x10 )
-      *(_BYTE *)(a1 + 0x32D) = 0x11;
-    v3 = *(_DWORD *)(a1 + 0x340);
+    wep_no = ((cEm3f *)em3f)->m_DmgInfo_328.m_Wep_6;
+    *(uint16_t *)(em3f + 0x32C) = 0x100;
+    if ( wep_no == 0x10 )
+      ((cEm3f *)em3f)->m_DmgInfo_328.m_Timer_5 = 0x11;
+    v3 = *(uint32_t *)(em3f + 0x340);
     WepDmVal = 0;
     v27 = v3;
-    v29 = 0;
+    WepDmVal2 = 0;
     if ( v3 )
     {
-      v32 = *(float *)(v3 + 0x28) <= 4410000.0;
-      if ( v2 < 0x31u )
+      flag = *(float *)(v3 + 0x28) <= 4410000.0;
+      if ( wep_no < 0x31u )
       {
-        WepDmVal = GetWepDmVal((cEm *)a1, v2, 1u);
-        v29 = WepDmVal;
+        WepDmVal = GetWepDmVal((cEm *)em3f, wep_no, 1u);
+        WepDmVal2 = WepDmVal;
       }
-      v5 = SQRTF(*(float *)(v3 + 0x28));
-      v6 = *(_WORD *)(v3 + 0x26);
-      v26 = v5 - 2100.0;
+      sqrtfRet = SQRTF(*(float *)(v3 + 0x28));
+      v6 = *(uint16_t *)(v3 + 0x26);
+      v26 = sqrtfRet - 2100.0;
       if ( v6 != 5 && v6 != 0x23 )
       {
         v30 = 0.5;
@@ -6199,12 +6255,12 @@ void __usercall em3f_damageCheck_178900(int a1@<eax>)
           if ( v30 < 0.25 )
             v30 = 0.25;
         }
-        WepDmVal = (int)((double)v29 * v30);
-        v29 = WepDmVal;
+        WepDmVal = (int)((double)WepDmVal2 * v30);
+        WepDmVal2 = WepDmVal;
       }
-      LifeDownSet2((cEm *)a1, WepDmVal, 0, 0);
-      v7 = 0xFFFFFFFF;
-      switch ( *(_BYTE *)(a1 + 0x32E) )
+      LifeDownSet2((cEm *)em3f, WepDmVal, 0, 0);
+      est_no = 0xFFFFFFFF;
+      switch ( ((cEm3f *)em3f)->m_DmgInfo_328.m_Wep_6 )
       {
         case 5:
         case 6:
@@ -6215,35 +6271,35 @@ void __usercall em3f_damageCheck_178900(int a1@<eax>)
         case 0x29:
         case 0x2C:
         case 0x2D:
-          v8 = 4 * (*(_WORD *)(v3 + 0x26) == 0x23) + 1;
+          est_no2 = 4 * (*(uint16_t *)(v3 + 0x26) == 0x23) + 1;
           break;
         case 7:
         case 8:
         case 0x21:
           v9 = 0;
-          if ( !v32 )
+          if ( !flag )
             goto LABEL_21;
-          LOBYTE(v9) = *(_WORD *)(v3 + 0x26) == 0x23;
-          v8 = 4 * v9 + 1;
+          LOBYTE(v9) = *(uint16_t *)(v3 + 0x26) == 0x23;
+          est_no2 = 4 * v9 + 1;
           break;
         case 0xB:
         case 0xC:
         case 0x1B:
         case 0x1D:
         case 0x27:
-          if ( *(_WORD *)(v3 + 0x26) == 0x23 )
+          if ( *(uint16_t *)(v3 + 0x26) == 0x23 )
           {
-            v8 = 6;
-            v7 = 7;
+            est_no2 = 6;
+            est_no = 7;
           }
           else
           {
-            v8 = 2;
-            v7 = 3;
+            est_no2 = 2;
+            est_no = 3;
           }
           break;
         case 0x10:
-          v8 = (*(_WORD *)(v3 + 0x26) == 0x23) + 8;
+          est_no2 = (*(uint16_t *)(v3 + 0x26) == 0x23) + 8;
           break;
         case 0x19:
         case 0x1F:
@@ -6251,16 +6307,16 @@ void __usercall em3f_damageCheck_178900(int a1@<eax>)
           return;
         default:
 LABEL_21:
-          v8 = *(_WORD *)(v3 + 0x26) != 0x23 ? 0 : 4;
+          est_no2 = *(uint16_t *)(v3 + 0x26) != 0x23 ? 0 : 4;
           break;
       }
-      EmDmBloodSet2((cEm *)a1, *(unsigned __int8 *)(a1 + 0x4B0), v8, 0, ESP_CORE_FLAG_NONE, 0);
-      if ( v7 != 0xFFFFFFFF )
-        EmDmBloodSet2((cEm *)a1, *(unsigned __int8 *)(a1 + 0x4B0), v7, 0, ESP_CORE_FLAG_NONE, 0);
-      SndCall(8u, 5u, (Vec *)(a1 + 0x94), *(_BYTE *)(a1 + 0x100), 0, (cModel *)a1);
-      if ( *(_WORD *)(a1 + 0x4A0) != 0x11 && *(__int16 *)(a1 + 0x324) > 0 )
+      EmDmBloodSet2((cEm *)em3f, ((cEm3f *)em3f)->Eff_4B0, est_no2, 0, ESP_CORE_FLAG_NONE, 0);
+      if ( est_no != 0xFFFFFFFF )
+        EmDmBloodSet2((cEm *)em3f, ((cEm3f *)em3f)->Eff_4B0, est_no, 0, ESP_CORE_FLAG_NONE, 0);
+      SndCall(8u, 5u, (Vec *)(em3f + 0x94), ((cEm3f *)em3f)->id_100, 0, (cModel *)em3f);
+      if ( *(uint16_t *)(em3f + 0x4A0) != 0x11 && ((cEm3f *)em3f)->hp_324 > 0 )
       {
-        switch ( *(_BYTE *)(a1 + 0x32E) )
+        switch ( ((cEm3f *)em3f)->m_DmgInfo_328.m_Wep_6 )
         {
           case 1:
           case 2:
@@ -6268,74 +6324,74 @@ LABEL_21:
           case 4:
           case 5:
           case 0x11:
-            v10 = *(_WORD *)(a1 + 0x4AA);
+            v10 = *(uint16_t *)(em3f + 0x4AA);
             if ( v10 >= 0x28 )
-              *(_WORD *)(a1 + 0x4AA) = 0x28;
+              *(uint16_t *)(em3f + 0x4AA) = 0x28;
             else
-              *(_WORD *)(a1 + 0x4AA) = v10 + 2;
+              *(uint16_t *)(em3f + 0x4AA) = v10 + 2;
             break;
           case 0xB:
           case 0xC:
           case 0x1B:
           case 0x1D:
           case 0x27:
-            v11 = *(_WORD *)(a1 + 0x4AA);
+            v11 = *(uint16_t *)(em3f + 0x4AA);
             if ( v11 >= 0x28 )
-              *(_WORD *)(a1 + 0x4AA) = 0x28;
+              *(uint16_t *)(em3f + 0x4AA) = 0x28;
             else
-              *(_WORD *)(a1 + 0x4AA) = v11 + 1;
+              *(uint16_t *)(em3f + 0x4AA) = v11 + 1;
             break;
           default:
             break;
         }
-        if ( *(__int16 *)(a1 + 0x4AA) >= 0x28 )
+        if ( *(int16_t *)(em3f + 0x4AA) >= 0x28 )
         {
-          *(float *)(a1 + 0x47C) = *(float *)(a1 + 0x47C) + 100.0;
-          *(float *)(a1 + 0x480) = 0.0;
+          *(float *)(em3f + 0x47C) = *(float *)(em3f + 0x47C) + 100.0;
+          ((cEm3f *)em3f)->WaitTimer_480 = 0.0;
         }
       }
       v12 = v3;
       v13 = 0;
-      if ( *(int *)(a1 + 0x408) < 0 && *(_WORD *)(v27 + 0x26) == 0x23 )
+      if ( *(int *)(em3f + 0x408) < 0 && *(uint16_t *)(v27 + 0x26) == 0x23 )
       {
-        LifeDownSet2((cEm *)a1, 0x96, 0, 0);
+        LifeDownSet2((cEm *)em3f, 0x96, 0, 0);
         v13 = 1;
       }
-      if ( (*(_DWORD *)(a1 + 0x408) & 0x10000) == 0 && em3f_checkDie_177D00((cEm *)a1) != 1 )
+      if ( (*(uint32_t *)(em3f + 0x408) & 0x10000) == 0 && em3f_checkDie_177D00((cEm *)em3f) != 1 )
       {
         if ( v13 )
         {
-          em3f_changeAction_171980(0x23, 0, a1);
+          em3f_changeAction_171980(0x23, 0, em3f);
           return;
         }
-        v14 = *(_BYTE *)(a1 + 0x32E);
+        v14 = ((cEm3f *)em3f)->m_DmgInfo_328.m_Wep_6;
         if ( v14 != 0x10 && v14 != 0x1A )
         {
-          v28 = (float)v29;
-          if ( sub_16F7E0(a1, v28) )
+          v28 = (float)WepDmVal2;
+          if ( sub_16F7E0(em3f, v28) )
           {
-            em3f_changeAction_171980(0x22, 0, a1);
-            *(float *)(a1 + 0x47C) = *(float *)(a1 + 0x47C) + 100.0;
-            *(float *)(a1 + 0x480) = 0.0;
+            em3f_changeAction_171980(0x22, 0, em3f);
+            *(float *)(em3f + 0x47C) = *(float *)(em3f + 0x47C) + 100.0;
+            ((cEm3f *)em3f)->WaitTimer_480 = 0.0;
             MotSetObj41(
-              *(__int16 *)(a1 + 0x4A0),
-              *(cObj41 **)(a1 + 0x45C),
-              (uint16_t *)(*(_DWORD *)(a1 + 0x380) + *(_DWORD *)(*(_DWORD *)(a1 + 0x380) + 0x140)),
+              ((cEm3f *)em3f)->NowActNo_4A0,
+              *(cObj41 **)(em3f + 0x45C),
+              (uint16_t *)(*(uint32_t *)(em3f + 0x380) + *(uint32_t *)(*(uint32_t *)(em3f + 0x380) + 0x140)),
               0,
               (MOTION_FLAGS_mb)0);
             MotSetObj41(
-              *(__int16 *)(a1 + 0x4A0),
-              *(cObj41 **)(a1 + 0x460),
-              (uint16_t *)(*(_DWORD *)(a1 + 0x380) + *(_DWORD *)(*(_DWORD *)(a1 + 0x380) + 0x180)),
+              ((cEm3f *)em3f)->NowActNo_4A0,
+              *(cObj41 **)(em3f + 0x460),
+              (uint16_t *)(*(uint32_t *)(em3f + 0x380) + *(uint32_t *)(*(uint32_t *)(em3f + 0x380) + 0x180)),
               0,
               (MOTION_FLAGS_mb)0);
-            EmDmBloodSet2((cEm *)a1, *(unsigned __int8 *)(a1 + 0x4B0), 0x32u, 0, ESP_CORE_FLAG_NONE, 0);
-            *(float *)(a1 + 0x48C) = 0.0;
+            EmDmBloodSet2((cEm *)em3f, ((cEm3f *)em3f)->Eff_4B0, 0x32u, 0, ESP_CORE_FLAG_NONE, 0);
+            ((cEm3f *)em3f)->CounterDmg_48C = 0.0;
             return;
           }
-          if ( (*(_DWORD *)(a1 + 0x408) & 0x1000) == 0 && v28 > 0.0 )
+          if ( (*(uint32_t *)(em3f + 0x408) & 0x1000) == 0 && v28 > 0.0 )
           {
-            switch ( *(_WORD *)(a1 + 0x4A0) )
+            switch ( *(uint16_t *)(em3f + 0x4A0) )
             {
               case 6:
               case 0xB:
@@ -6350,39 +6406,39 @@ LABEL_21:
               case 0x17:
                 return;
               default:
-                *(float *)(a1 + 0x490) = v28 + *(float *)(a1 + 0x490);
-                if ( *(float *)(a1 + 0x490) >= 125.0 )
+                ((cEm3f *)em3f)->DurabDmg_490 = v28 + ((cEm3f *)em3f)->DurabDmg_490;
+                if ( ((cEm3f *)em3f)->DurabDmg_490 >= 125.0 )
                 {
-                  *(float *)(a1 + 0x490) = 0.0;
-                  *(float *)(a1 + 0x47C) = *(float *)(a1 + 0x47C) + 100.0;
-                  *(float *)(a1 + 0x480) = 0.0;
-                  a4 = Muku((Vec *)(a1 + 0x94), (Vec *)(a1 + 0x330), *(float *)(a1 + 0xA4), 3.1415927);
-                  if ( fabsf(a4) >= 1.570796370506287 )
+                  ((cEm3f *)em3f)->DurabDmg_490 = 0.0;
+                  *(float *)(em3f + 0x47C) = *(float *)(em3f + 0x47C) + 100.0;
+                  ((cEm3f *)em3f)->WaitTimer_480 = 0.0;
+                  mukuRet = Muku((Vec *)(em3f + 0x94), (Vec *)(em3f + 0x330), ((cEm3f *)em3f)->ang_A0.y, 3.1415927);
+                  if ( fabsf(mukuRet) >= 1.570796370506287 )
                   {
-                    switch ( *(_WORD *)(v12 + 0x26) )
+                    switch ( *(uint16_t *)(v12 + 0x26) )
                     {
                       case 0xC:
                       case 0xF:
 LABEL_88:
-                        em3f_changeAction_171980(0x1F, 0, a1);
+                        em3f_changeAction_171980(0x1F, 0, em3f);
                         break;
                       default:
-                        em3f_changeAction_171980(0x1E, 0, a1);
+                        em3f_changeAction_171980(0x1E, 0, em3f);
                         break;
                     }
                   }
                   else
                   {
-                    switch ( *(_WORD *)(v12 + 0x26) )
+                    switch ( *(uint16_t *)(v12 + 0x26) )
                     {
                       case 5:
                       case 0xC:
                       case 0xF:
-                        em3f_changeAction_171980(0x1D, 0, a1);
+                        em3f_changeAction_171980(0x1D, 0, em3f);
                         break;
                       case 6:
                       case 9:
-                        em3f_changeAction_171980(0x1C, 0, a1);
+                        em3f_changeAction_171980(0x1C, 0, em3f);
                         break;
                       default:
                         goto LABEL_88;
@@ -6391,9 +6447,9 @@ LABEL_88:
                 }
                 else
                 {
-                  if ( compare_16EA00(a1) )
+                  if ( compare_16EA00(em3f) )
                   {
-                    switch ( *(_WORD *)(a1 + 0x4A6) )
+                    switch ( *(uint16_t *)(em3f + 0x4A6) )
                     {
                       case 0:
                         v15 = 5.0;
@@ -6412,14 +6468,14 @@ LABEL_88:
                         break;
                     }
                     v31 = v15;
-                    *(float *)(a1 + 0x47C) = *(float *)(a1 + 0x47C) + v31;
+                    *(float *)(em3f + 0x47C) = *(float *)(em3f + 0x47C) + v31;
                   }
                   else
                   {
-                    *(float *)(a1 + 0x480) = 0.0;
+                    ((cEm3f *)em3f)->WaitTimer_480 = 0.0;
                   }
                   v16 = 0;
-                  switch ( *(_WORD *)(v12 + 0x26) )
+                  switch ( *(uint16_t *)(v12 + 0x26) )
                   {
                     case 6:
                     case 9:
@@ -6436,63 +6492,63 @@ LABEL_88:
                     default:
                       break;
                   }
-                  if ( *(_WORD *)(a1 + 0x4A0) != 1 )
+                  if ( *(uint16_t *)(em3f + 0x4A0) != 1 )
                   {
-                    if ( *(_WORD *)(a1 + 0x4A0) == 3 )
+                    if ( *(uint16_t *)(em3f + 0x4A0) == 3 )
                     {
-                      v22 = *(float *)(a1 + 0x290);
+                      v22 = ((cEm3f *)em3f)->Motion_1D8.Seq_frame_B8;
                       if ( v16 == 1 )
                       {
-                        v21 = (double)(unsigned __int16)(int)v22;
+                        v21 = (double)(uint16_t)(int)v22;
                       }
                       else
                       {
                         if ( v16 == 2 )
                         {
-                          a3 = (float)(unsigned __int16)(int)v22;
-                          v23 = (uint16_t *)(*(_DWORD *)(a1 + 0x380) + *(_DWORD *)(*(_DWORD *)(a1 + 0x380) + 0x108));
+                          start_seq_frame = (float)(uint16_t)(int)v22;
+                          pMot = (uint16_t *)(*(uint32_t *)(em3f + 0x380) + *(uint32_t *)(*(uint32_t *)(em3f + 0x380) + 0x108));
                           goto LABEL_78;
                         }
-                        v21 = (double)(unsigned __int16)(int)v22;
+                        v21 = (double)(uint16_t)(int)v22;
                       }
-                      v19 = *(_DWORD *)(a1 + 0x380);
-                      v20 = *(_DWORD *)(v19 + 0x104);
+                      v19 = *(uint32_t *)(em3f + 0x380);
+                      v20 = *(uint32_t *)(v19 + 0x104);
                     }
                     else
                     {
-                      if ( *(_WORD *)(a1 + 0x4A0) != 4 )
+                      if ( *(uint16_t *)(em3f + 0x4A0) != 4 )
                         return;
-                      v17 = *(float *)(a1 + 0x290);
+                      v17 = ((cEm3f *)em3f)->Motion_1D8.Seq_frame_B8;
                       if ( v16 == 1 )
                       {
-                        v18 = (double)(unsigned __int16)(int)v17;
+                        v18 = (double)(uint16_t)(int)v17;
 LABEL_70:
-                        a3 = v18;
-                        v23 = (uint16_t *)(*(_DWORD *)(a1 + 0x380) + *(_DWORD *)(*(_DWORD *)(a1 + 0x380) + 0xF8));
+                        start_seq_frame = v18;
+                        pMot = (uint16_t *)(*(uint32_t *)(em3f + 0x380) + *(uint32_t *)(*(uint32_t *)(em3f + 0x380) + 0xF8));
 LABEL_78:
-                        MotionSetCore((cModel *)a1, (MOTION_INFO *)(a1 + 0x7E8), v23, 0, 0, (MOTION_FLAGS_mb)0, a3, 0);
-                        *(_DWORD *)(a1 + 0x2A8) = a1 + 0x7E8;
-                        *(float *)(a1 + 0x8B0) = 0.0;
-                        *(_BYTE *)(a1 + 0x4B3) = 1;
+                        MotionSetCore((cModel *)em3f, (MOTION_INFO *)(em3f + 0x7E8), pMot, 0, 0, (MOTION_FLAGS_mb)0, start_seq_frame, 0);
+                        *(uint32_t *)(em3f + 0x2A8) = em3f + 0x7E8;
+                        *(float *)(em3f + 0x8B0) = 0.0;
+                        *(uint8_t *)(em3f + 0x4B3) = 1;
                         return;
                       }
                       if ( v16 != 2 )
                       {
-                        v18 = (double)(unsigned __int16)(int)v17;
+                        v18 = (double)(uint16_t)(int)v17;
                         goto LABEL_70;
                       }
-                      v19 = *(_DWORD *)(a1 + 0x380);
-                      v20 = *(_DWORD *)(v19 + 0xFC);
-                      v21 = (double)(unsigned __int16)(int)v17;
+                      v19 = *(uint32_t *)(em3f + 0x380);
+                      v20 = *(uint32_t *)(v19 + 0xFC);
+                      v21 = (double)(uint16_t)(int)v17;
                     }
-                    a3 = v21;
-                    v23 = (uint16_t *)(v19 + v20);
+                    start_seq_frame = v21;
+                    pMot = (uint16_t *)(v19 + v20);
                     goto LABEL_78;
                   }
                   if ( v16 == 2 )
-                    em3f_changeAction_171980(0x21, 0, a1);
+                    em3f_changeAction_171980(0x21, 0, em3f);
                   else
-                    em3f_changeAction_171980(0x20, 0, a1);
+                    em3f_changeAction_171980(0x20, 0, em3f);
                 }
                 break;
             }
@@ -6509,72 +6565,73 @@ LABEL_78:
 // 1.1.0 FO: 0x00178850 | RVA: 0x00179450 | VA: 0x00579450 | code: same
 // name: UNKNOWN
 // called by: em3f_act_motion_1799B0, em3f_act_motion_179AC0, em3f_act_motion_179C30
+// call: int __usercall sub_179370@<eax>(cEm *a1@<eax>)
 //======================================================================
-int __usercall sub_179370@<eax>(cEm *a1@<eax>)
+int sub_179370(cEm *em)
 {
-  int v3; // ecx
-  double v4; // st7
-  double v5; // st7
-  bool v6; // c0
-  bool v7; // c3
-  double v8; // st7
+  int v3;
+  double v4;
+  double v5;
+  bool flag;
+  bool flag2;
+  double v8;
 
-  if ( em3f_helper_1721D0((int)a1) == 1 )
+  if ( em3f_helper_1721D0((int)em) == 1 )
     return 1;
-  if ( em3f_isWallAheadR51d_16EC00((int)a1) == 1 )
-    return em3f_changeAction_171980(8, 0, (int)a1);
-  if ( em3f_helper_172440((int)a1) == 1 )
+  if ( em3f_isWallAheadR51d_16EC00((int)em) == 1 )
+    return em3f_changeAction_171980(8, 0, (int)em);
+  if ( em3f_helper_172440((int)em) == 1 )
     return 1;
-  v3 = sub_1726F0((int)a1);
+  v3 = sub_1726F0((int)em);
   if ( v3 == 1 )
     return 1;
   v4 = 0.0;
-  if ( a1[1].world_70.z <= 0.0 )
+  if ( em[1].world_70.z <= 0.0 )
   {
     v4 = 0.0;
-    v3 = em3f_helper_1777B0((int)a1, v3);
+    v3 = em3f_helper_1777B0((int)em, v3);
   }
   if ( v3 == 1 )
   {
-    a1[1].world_70.y = v4;
-    em3f_calcDifficultyRate_16E920(1, (int)a1);
-    em3f_selectActionRandom_1700B0((int)a1);
+    em[1].world_70.y = v4;
+    em3f_calcDifficultyRate_16E920(1, (int)em);
+    em3f_selectActionRandom_1700B0((int)em);
     return 1;
   }
-  if ( v4 < a1[1].world_70.z )
+  if ( v4 < em[1].world_70.z )
     goto LABEL_12;
-  if ( em3f_isPlayerReachable_16FCA0(4) && a1[1].mat_C[1][3] < 1.221730510393779 && ((int)a1[1].__vftable & 1) != 0 )
+  if ( em3f_isPlayerReachable_16FCA0(4) && em[1].mat_C[1][3] < 1.221730510393779 && ((int)em[1].__vftable & 1) != 0 )
   {                                             // 访问cEm偏移0xA0的ang_A0.y的高字节
-    switch ( HIBYTE(a1[1].ang_A0.y) )
+    switch ( HIBYTE(em[1].ang_A0.y) )
     {
       case 0:
-        if ( *(float *)&a1[1].pNext_8 > 2100.0 )
+        if ( *(float *)&em[1].pNext_8 > 2100.0 )
           goto LABEL_21;
         goto LABEL_12;
       case 1:
-        v8 = *(float *)&a1[1].pNext_8;
-        v6 = v8 < 4000.0;
-        v7 = v8 == 4000.0;
+        v8 = *(float *)&em[1].pNext_8;
+        flag = v8 < 4000.0;
+        flag2 = v8 == 4000.0;
 LABEL_20:
-        if ( !v6 && !v7 )
+        if ( !flag && !flag2 )
         {
 LABEL_21:
-          em3f_changeAction_171980(4, 0, (int)a1);
+          em3f_changeAction_171980(4, 0, (int)em);
           return 0;
         }
 LABEL_12:
-        em3f_changeAction_171980(1, 0, (int)a1);
+        em3f_changeAction_171980(1, 0, (int)em);
         return 0;
       case 2:
-        v5 = *(float *)&a1[1].pNext_8;
-        v6 = v5 < 7000.0;
-        v7 = v5 == 7000.0;
+        v5 = *(float *)&em[1].pNext_8;
+        flag = v5 < 7000.0;
+        flag2 = v5 == 7000.0;
         goto LABEL_20;
     }
   }
   else
   {
-    em3f_changeAction_171980(4, 0, (int)a1);
+    em3f_changeAction_171980(4, 0, (int)em);
   }
   return 0;
 }
@@ -6585,45 +6642,46 @@ LABEL_12:
 // 1.1.0 FO: 0x00178A00 | RVA: 0x00179600 | VA: 0x00579600 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: em3f_act_motion_179DA0, em3f_act_motion_179FB0, em3f_act_motion_17A170, em3f_act_motion_17A380
+// call: void __usercall em3f_createKnifeObj_maybe_179520(int a1@<esi>)
 //======================================================================
-void __usercall em3f_createKnifeObj_maybe_179520(int a1@<esi>)
+void em3f_createKnifeObj_maybe_179520(int player)
 {
-  cObj *v1; // eax
-  cParts *PartsPtr; // eax
-  cObj *v3; // ecx
-  cParts *childParts_F4; // edx
-  Vec a4; // [esp+0h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+Ch] [ebp-10h] BYREF
+  cObj *obj;
+  cParts *PartsPtr;
+  cObj *obj2;
+  cParts *childParts;
+  Vec vec2;
+  Vec vec3;
 
   if ( !dword_850264 )
   {
-    v1 = cManager_cObj_::create(&ObjMgr, 0xB);
-    dword_850264 = v1;
-    if ( v1 )
+    obj = cManager_cObj_::create(&ObjMgr, 0xB);
+    dword_850264 = obj;
+    if ( obj )
     {
       cModel::modelInit(
-        v1,
-        (cModelData *)(*(_DWORD *)(a1 + 0x380) + *(_DWORD *)(*(_DWORD *)(a1 + 0x380) + 0x188)),
-        *(_DWORD *)(a1 + 0x380) + *(_DWORD *)(*(_DWORD *)(a1 + 0x380) + 0x184));
+        obj,
+        (cModelData *)(*(uint32_t *)(player + 0x380) + *(uint32_t *)(*(uint32_t *)(player + 0x380) + 0x188)),
+        *(uint32_t *)(player + 0x380) + *(uint32_t *)(*(uint32_t *)(player + 0x380) + 0x184));
       dword_850264->atari_2B4.m_flag_1A &= 0xFCFFu;
       PartsPtr = cModel::getPartsPtr(pPL, 0xA);
-      v3 = dword_850264;
-      a4.x = 0.0;
-      childParts_F4 = dword_850264->childParts_F4;
-      a4.y = 0.0;
-      a4.z = 0.0;
-      childParts_F4->pParent_6C = PartsPtr;
-      a5.x = 500.0;
-      a5.y = 0.0;
-      a5.z = 0.0;
-      cLightInfo::init2(&v3->LightInfo_164, 1u, 1, &a4, &a5, 1u);
+      obj2 = dword_850264;
+      vec2.x = 0.0;
+      childParts = dword_850264->childParts_F4;
+      vec2.y = 0.0;
+      vec2.z = 0.0;
+      childParts->pParent_6C = PartsPtr;
+      vec3.x = 500.0;
+      vec3.y = 0.0;
+      vec3.z = 0.0;
+      cLightInfo::init2(&obj2->LightInfo_164, 1u, 1, &vec2, &vec3, 1u);
       LODWORD(dword_850264[1].mat_C[1][1]) = pPL;
       if ( pG->curPlType_4FC8 == PlayerType_Ada )
         pPL->setRightHand(pPL, 0xB);
     }
-    cObjWep::setDisp(*(cObjWep **)(*(_DWORD *)(a1 + 0x7D8) + 0x34), 1, 0);
-    cObjWep::setDisp(*(cObjWep **)(*(_DWORD *)(a1 + 0x7D8) + 0x34), 2, 0);
-    cPlWep::setTrans(*(cPlWep **)(a1 + 0x7D8), 0, 0);
+    cObjWep::setDisp(*(cObjWep **)(*(uint32_t *)(player + 0x7D8) + 0x34), 1, 0);
+    cObjWep::setDisp(*(cObjWep **)(*(uint32_t *)(player + 0x7D8) + 0x34), 2, 0);
+    cPlWep::setTrans(((cPlayer *)player)->Wep_7D8, 0, 0);
   }
 }
 
@@ -6632,14 +6690,15 @@ void __usercall em3f_createKnifeObj_maybe_179520(int a1@<esi>)
 // FO: 0x00178AA0 | RVA: 0x001796A0 | VA: 0x005796A0 | address: VERIFIED
 // 1.1.0 FO: 0x00178B80 | RVA: 0x00179780 | VA: 0x00579780 | code: same
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-cEm3f *__stdcall cEm3f::cEm3f_0(cEm3f *a1)
+cEm3f *cEm3f::cEm3f_0(cEm3f *em3f)
 {
-  if ( !a1 )
+  if ( !em3f )
     return 0;
-  cEm::cEm(a1);
-  a1->__vftable = &cEm3f::`vftable';
-  return a1;
+  cEm::cEm(em3f);
+  em3f->__vftable = &cEm3f::`vftable';
+  return em3f;
 }
 
 //======================================================================
@@ -6648,14 +6707,14 @@ cEm3f *__stdcall cEm3f::cEm3f_0(cEm3f *a1)
 // 1.1.0 FO: 0x00178BB0 | RVA: 0x001797B0 | VA: 0x005797B0 | code: same
 // address taken by: prologEm3f
 //======================================================================
-cEm3f *__cdecl Em3fInit(cEm3f *a1)
+cEm3f *Em3fInit(cEm3f *em3f)
 {
-  cEm3f *result; // eax
+  cEm3f *result;
 
-  if ( a1 )
+  if ( em3f )
   {
-    result = (cEm3f *)cEm::cEm(a1);
-    a1->__vftable = &cEm3f::`vftable';
+    result = (cEm3f *)cEm::cEm(em3f);
+    em3f->__vftable = &cEm3f::`vftable';
   }
   return result;
 }
@@ -6665,16 +6724,17 @@ cEm3f *__cdecl Em3fInit(cEm3f *a1)
 // FO: 0x00178B00 | RVA: 0x00179700 | VA: 0x00579700 | address: VERIFIED
 // 1.1.0 FO: 0x00178BE0 | RVA: 0x001797E0 | VA: 0x005797E0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEm3f::move(cEm3f *this)
+void cEm3f::move(cEm3f *this)
 {
-  double v2; // st7
-  double v3; // st6
-  double v4; // st6
-  double v5; // st5
-  float v6; // [esp+10h] [ebp-8h]
-  float src; // [esp+14h] [ebp-4h]
-  float v8; // [esp+14h] [ebp-4h]
+  double pos_z;
+  double pos_x;
+  double pos_old_x;
+  double pos_old_z;
+  float sqrtfRet;
+  float src;
+  float src2;
 
   if ( this->r_no_0_FC )
   {
@@ -6698,10 +6758,10 @@ void __thiscall cEm3f::move(cEm3f *this)
   em3f_helper_16EE10((int)this);
   em3f_helper_16EEE0((int)this);
   cModel::partsWorldCalc(this);
-  v2 = this->pos_old_110.z - this->pos_94.z;
-  v3 = this->pos_old_110.x - this->pos_94.x;
-  src = v2 * v2 + v3 * v3;
-  v6 = SQRTF(src);
+  pos_z = this->pos_old_110.z - this->pos_94.z;
+  pos_x = this->pos_old_110.x - this->pos_94.x;
+  src = pos_z * pos_z + pos_x * pos_x;
+  sqrtfRet = SQRTF(src);
   EmAtCheck(this);
   cAtariInfo::move(&this->atari_2B4);
   if ( (this->Be_flg_408 & 0x10) != 0 )
@@ -6712,10 +6772,10 @@ void __thiscall cEm3f::move(cEm3f *this)
   Em3fClothMove1(this, &this->Cloth1_728);
   Em3fClothMove2(this, &this->Cloth2_788);
   Em3fClothReset(this);
-  v4 = this->pos_94.x - this->pos_old_110.x;
-  v5 = this->pos_94.z - this->pos_old_110.z;
-  v8 = v5 * v5 + v4 * v4;
-  if ( v6 * 0.5 <= SQRTF(v8) )
+  pos_old_x = this->pos_94.x - this->pos_old_110.x;
+  pos_old_z = this->pos_94.z - this->pos_old_110.z;
+  src2 = pos_old_z * pos_old_z + pos_old_x * pos_old_x;
+  if ( sqrtfRet * 0.5 <= SQRTF(src2) )
     this->HoseiCnt_49C = 0;
   else
     ++this->HoseiCnt_49C;
@@ -6738,22 +6798,22 @@ void __thiscall cEm3f::move(cEm3f *this)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-void __cdecl em3f_act_motion_1799B0(cEm3f *pEm)
+void em3f_act_motion_1799B0(cEm3f *pEm)
 {
   pEm->Be_flg_408 |= 0x100u;
   em3f_calcMotionSpeed_1718A0((int)pEm);
   switch ( pEm->r_no_2_FE )
   {
-    case 0u:
+    case 0:
       pEm->MoveTimer_478 = 0.0;
       ++pEm->r_no_2_FE;
       goto LABEL_6;
-    case 1u:
+    case 1:
 LABEL_6:
       MotionSetCore(
         pEm,
         &pEm->Motion_1D8,
-        (uint16_t *)((char *)pEm->pFile_380 + *((_DWORD *)pEm->pFile_380 + 0xE)),
+        (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0xE)),
         0,
         5u,
         (MOTION_FLAGS_mb)5u,
@@ -6762,18 +6822,18 @@ LABEL_6:
       MotSetObj41(
         pEm->NowActNo_4A0,
         (cObj41 *)pEm->pTentacleR_45C,
-        (uint16_t *)((char *)pEm->pFile_380 + *((_DWORD *)pEm->pFile_380 + 0x50)),
+        (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x50)),
         0,
         (MOTION_FLAGS_mb)0);
       MotSetObj41(
         pEm->NowActNo_4A0,
         (cObj41 *)pEm->pTentacleB_460,
-        (uint16_t *)((char *)pEm->pFile_380 + *((_DWORD *)pEm->pFile_380 + 0x60)),
+        (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x60)),
         0,
         (MOTION_FLAGS_mb)0);
       ++pEm->r_no_2_FE;
       return;
-    case 2u:
+    case 2:
       MotionMove(pEm, 0);
       cEm_R0xx_processMovement_withA0offset(pEm);
       break;
@@ -6787,10 +6847,10 @@ LABEL_6:
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-void __cdecl em3f_act_motion_179AC0(cEm3f *pEm)
+void em3f_act_motion_179AC0(cEm3f *pEm)
 {
-  float pEma; // [esp+18h] [ebp+8h]
-  float pEmb; // [esp+18h] [ebp+8h]
+  float pEma;
+  float pEmb;
 
   pEm->Be_flg_408 |= 0x100u;
   if ( pEm->r_no_2_FE )
@@ -6814,7 +6874,7 @@ void __cdecl em3f_act_motion_179AC0(cEm3f *pEm)
     MotionSetCore(
       pEm,
       &pEm->Motion_1D8,
-      (uint16_t *)((char *)pEm->pFile_380 + *((_DWORD *)pEm->pFile_380 + 0x13)),
+      (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x13)),
       0,
       5u,
       (MOTION_FLAGS_mb)5u,
@@ -6835,10 +6895,10 @@ void __cdecl em3f_act_motion_179AC0(cEm3f *pEm)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-void __cdecl em3f_act_motion_179C30(cEm3f *pEm)
+void em3f_act_motion_179C30(cEm3f *pEm)
 {
-  float pEma; // [esp+18h] [ebp+8h]
-  float pEmb; // [esp+18h] [ebp+8h]
+  float pEma;
+  float pEmb;
 
   pEm->Be_flg_408 |= 0x100u;
   if ( pEm->r_no_2_FE )
@@ -6862,7 +6922,7 @@ void __cdecl em3f_act_motion_179C30(cEm3f *pEm)
     MotionSetCore(
       pEm,
       &pEm->Motion_1D8,
-      (uint16_t *)((char *)pEm->pFile_380 + *((_DWORD *)pEm->pFile_380 + 0xF)),
+      (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0xF)),
       0,
       5u,
       (MOTION_FLAGS_mb)5u,
@@ -6883,24 +6943,24 @@ void __cdecl em3f_act_motion_179C30(cEm3f *pEm)
 // name: GUESS (was unnamed in the original listing)
 // address taken by: em3f_helper_17AFF0
 //======================================================================
-void __cdecl em3f_act_motion_179DA0(cPlayer *a1)
+void em3f_act_motion_179DA0(cPlayer *player)
 {
-  float y; // eax
-  float z; // ecx
-  void *pFile2_384; // edx
+  float y;
+  float z;
+  void *pFile2;
 
-  a1->pFile_380 = pPL->pEmCatch_3C0->pFile_380;
-  cDmgInfo::set(&a1->m_DmgInfo_328, 0, 0x1Eu);
-  if ( a1->r_no_2_FE )
+  player->pFile_380 = pPL->pEmCatch_3C0->pFile_380;
+  cDmgInfo::set(&player->m_DmgInfo_328, 0, 0x1Eu);
+  if ( player->r_no_2_FE )
   {
-    if ( a1->r_no_2_FE != 1 )
+    if ( player->r_no_2_FE != 1 )
     {
-      if ( a1->r_no_2_FE == 2 && MotionMove(a1, 0) )
+      if ( player->r_no_2_FE == 2 && MotionMove(player, 0) )
       {
-        a1->atari_2B4.m_flag_1A |= 0x300u;
+        player->atari_2B4.m_flag_1A |= 0x300u;
         EndPlDamage();
-        cDmgInfo::set(&a1->m_DmgInfo_328, 0, 0x1Eu);
-        em3f_restorePlayerWeapon_171310((int)a1);
+        cDmgInfo::set(&player->m_DmgInfo_328, 0, 0x1Eu);
+        em3f_restorePlayerWeapon_171310((int)player);
       }
       goto LABEL_6;
     }
@@ -6909,39 +6969,38 @@ void __cdecl em3f_act_motion_179DA0(cPlayer *a1)
   {
     GameAddPoint(LVADD_CRITICALHIT);
     em3fPlSEReset();
-    a1->atari_2B4.m_flag_1A &= 0xFCFFu;
-    em3f_createKnifeObj_maybe_179520((int)a1);
+    player->atari_2B4.m_flag_1A &= 0xFCFFu;
+    em3f_createKnifeObj_maybe_179520((int)player);
     MotionSetCore(
-      a1,
-      &a1->Motion_1D8,
-      (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x6A)),
+      player,
+      &player->Motion_1D8,
+      (uint16_t *)((char *)player->pFile_380 + *((uint32_t *)player->pFile_380 + 0x6A)),
       0,
       0,
       (MOTION_FLAGS_mb)1u,
       0.0,
       0);
-    cModel::setPos(a1, &a1->pEmCatch_3C0->pos_94);
-    cModel::setAng(a1, &a1->pEmCatch_3C0->ang_A0);
-    EstSet_0(a1, 0xFFFFFFFF, 0, 0, LOBYTE(pPL->pEmCatch_3C0[1].ang_A0.z), 0x22u, ESP_CORE_FLAG_NONE, 0, a1, 0);
-    ++a1->r_no_2_FE;
+    cModel::setPos(player, &player->pEmCatch_3C0->pos_94);
+    cModel::setAng(player, &player->pEmCatch_3C0->ang_A0);
+    EstSet_0(player, 0xFFFFFFFF, 0, 0, LOBYTE(pPL->pEmCatch_3C0[1].ang_A0.z), 0x22u, ESP_CORE_FLAG_NONE, 0, player, 0);
+    ++player->r_no_2_FE;
   }
-  MotionMove(a1, 0);
+  MotionMove(player, 0);
   if ( pPL->Motion_1D8.Mot_frame_24 >= 35.0 )
   {
-    a1->atari_2B4.m_flag_1A |= 0x300u;
-    ++a1->r_no_2_FE;
+    player->atari_2B4.m_flag_1A |= 0x300u;
+    ++player->r_no_2_FE;
   }
 LABEL_6:
   em3fPlSECtrl(word_7F94B0);
-  y = a1->pos_94.y;
-  z = a1->pos_94.z;
-  a1->Catch_at_adj_3B0.x = a1->pos_94.x;
-  pFile2_384 = a1->pFile2_384;
-  a1->Catch_at_adj_3B0.y = y;
-  a1->Catch_at_adj_3B0.z = z;
-  a1->pFile_380 = pFile2_384;
+  y = player->pos_94.y;
+  z = player->pos_94.z;
+  player->Catch_at_adj_3B0.x = player->pos_94.x;
+  pFile2 = player->pFile2_384;
+  player->Catch_at_adj_3B0.y = y;
+  player->Catch_at_adj_3B0.z = z;
+  player->pFile_380 = pFile2;
 }
-// 7F94B0: using guessed type unsigned __int16 word_7F94B0[16];
 
 //======================================================================
 // em3f_act_motion_179FB0
@@ -6950,63 +7009,62 @@ LABEL_6:
 // name: GUESS (was unnamed in the original listing)
 // address taken by: em3f_act_motion_17A590
 //======================================================================
-void __cdecl em3f_act_motion_179FB0(cPlayer *a1)
+void em3f_act_motion_179FB0(cPlayer *pEm)
 {
-  uint8_t r_no_2_FE; // al
-  cEm *pEmCatch_3C0; // eax
-  float y; // ecx
-  float z; // edx
-  void *pFile2_384; // eax
+  uint8_t r_no_2;
+  cEm *pEmCatch;
+  float y;
+  float z;
+  void *pFile2;
 
   pG->Flags_STATUS_1_5020[0] |= STA_PL_CATCHED;
-  r_no_2_FE = a1->r_no_2_FE;
-  a1->pFile_380 = pPL->pEmCatch_3C0->pFile_380;
-  a1->m_DmgInfo_328.m_Timer_5 = 0xA;
-  if ( r_no_2_FE )
+  r_no_2 = pEm->r_no_2_FE;
+  pEm->pFile_380 = pPL->pEmCatch_3C0->pFile_380;
+  pEm->m_DmgInfo_328.m_Timer_5 = 0xA;
+  if ( r_no_2 )
   {
-    if ( r_no_2_FE != 0xA )
+    if ( r_no_2 != 0xA )
       goto LABEL_8;
   }
   else
   {
-    a1->atari_2B4.m_flag_1A &= 0xFCFFu;
+    pEm->atari_2B4.m_flag_1A &= 0xFCFFu;
     PlSetFace(FACE_SURPRISE);
-    em3f_createKnifeObj_maybe_179520((int)a1);
+    em3f_createKnifeObj_maybe_179520((int)pEm);
     MotionSetCore(
-      a1,
-      &a1->Motion_1D8,
-      (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x67)),
+      pEm,
+      &pEm->Motion_1D8,
+      (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x67)),
       0,
       0,
       (MOTION_FLAGS_mb)1u,
       0.0,
       0);
-    cModel::setPos(a1, &a1->pEmCatch_3C0->pos_94);
-    cModel::setAng(a1, &a1->pEmCatch_3C0->ang_A0);
+    cModel::setPos(pEm, &pEm->pEmCatch_3C0->pos_94);
+    cModel::setAng(pEm, &pEm->pEmCatch_3C0->ang_A0);
     em3fPlSEReset();
-    a1->r_no_2_FE = 0xA;
+    pEm->r_no_2_FE = 0xA;
   }
-  MotionMove(a1, 0);
-  a1->r_no_2_FE = a1->pEmCatch_3C0->r_no_2_FE;
-  pEmCatch_3C0 = pPL->pEmCatch_3C0;
-  if ( pEmCatch_3C0->r_no_0_FC != 1 || pEmCatch_3C0->r_no_1_FD != 0x18 )
+  MotionMove(pEm, 0);
+  pEm->r_no_2_FE = pEm->pEmCatch_3C0->r_no_2_FE;
+  pEmCatch = pPL->pEmCatch_3C0;
+  if ( pEmCatch->r_no_0_FC != 1 || pEmCatch->r_no_1_FD != 0x18 )
   {
-    a1->atari_2B4.m_flag_1A |= 0x300u;
+    pEm->atari_2B4.m_flag_1A |= 0x300u;
     EndPlDamage();
-    cDmgInfo::set(&a1->m_DmgInfo_328, 0, 0x1Eu);
-    em3f_restorePlayerWeapon_171310((int)a1);
+    cDmgInfo::set(&pEm->m_DmgInfo_328, 0, 0x1Eu);
+    em3f_restorePlayerWeapon_171310((int)pEm);
   }
 LABEL_8:
   em3fPlSECtrl(word_7F9504);
-  y = a1->pos_94.y;
-  z = a1->pos_94.z;
-  a1->Catch_at_adj_3B0.x = a1->pos_94.x;
-  pFile2_384 = a1->pFile2_384;
-  a1->Catch_at_adj_3B0.y = y;
-  a1->Catch_at_adj_3B0.z = z;
-  a1->pFile_380 = pFile2_384;
+  y = pEm->pos_94.y;
+  z = pEm->pos_94.z;
+  pEm->Catch_at_adj_3B0.x = pEm->pos_94.x;
+  pFile2 = pEm->pFile2_384;
+  pEm->Catch_at_adj_3B0.y = y;
+  pEm->Catch_at_adj_3B0.z = z;
+  pEm->pFile_380 = pFile2;
 }
-// 7F9504: using guessed type unsigned __int16 word_7F9504[4];
 
 //======================================================================
 // em3f_act_motion_17A170
@@ -7015,66 +7073,65 @@ LABEL_8:
 // name: GUESS (was unnamed in the original listing)
 // address taken by: em3f_act_motion_17A9E0
 //======================================================================
-void __cdecl em3f_act_motion_17A170(cPlayer *a1)
+void em3f_act_motion_17A170(cPlayer *player)
 {
-  int r_no_2_FE; // eax
-  BOOL v2; // edi
-  cEm *pEmCatch_3C0; // eax
-  float y; // eax
-  float z; // ecx
-  void *pFile2_384; // edx
+  int r_no_2;
+  BOOL v2;
+  cEm *pEmCatch;
+  float y;
+  float z;
+  void *pFile2;
 
   pG->Flags_STATUS_1_5020[0] |= STA_PL_CATCHED;
-  r_no_2_FE = a1->r_no_2_FE;
-  a1->pFile_380 = pPL->pEmCatch_3C0->pFile_380;
-  a1->m_DmgInfo_328.m_Timer_5 = 2;
-  switch ( r_no_2_FE )
+  r_no_2 = player->r_no_2_FE;
+  player->pFile_380 = pPL->pEmCatch_3C0->pFile_380;
+  player->m_DmgInfo_328.m_Timer_5 = 2;
+  switch ( r_no_2 )
   {
     case 0:
-      a1->atari_2B4.m_flag_1A &= 0xFCFFu;
+      player->atari_2B4.m_flag_1A &= 0xFCFFu;
       MotionSetCore(
-        a1,
-        &a1->Motion_1D8,
-        (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x68)),
+        player,
+        &player->Motion_1D8,
+        (uint16_t *)((char *)player->pFile_380 + *((uint32_t *)player->pFile_380 + 0x68)),
         0,
         0,
         (MOTION_FLAGS_mb)1u,
         0.0,
         0);
-      em3f_helper_1705F0(a1);
-      em3f_createKnifeObj_maybe_179520((int)a1);
-      EstSet_0(a1, 0xFFFFFFFF, 0, 0, LOBYTE(pPL->pEmCatch_3C0[1].ang_A0.z), 0x20u, ESP_CORE_FLAG_NONE, 0, a1, 0);
+      em3f_helper_1705F0(player);
+      em3f_createKnifeObj_maybe_179520((int)player);
+      EstSet_0(player, 0xFFFFFFFF, 0, 0, LOBYTE(pPL->pEmCatch_3C0[1].ang_A0.z), 0x20u, ESP_CORE_FLAG_NONE, 0, player, 0);
       em3fPlSEReset();
-      a1->r_no_2_FE = 0xA;
+      player->r_no_2_FE = 0xA;
       goto LABEL_3;
     case 0xA:
     case 0x14:
     case 0x1E:
 LABEL_3:
-      a1->r_no_2_FE = a1->pEmCatch_3C0->r_no_2_FE;
-      v2 = MotionMove(a1, 0) != 0;
-      pEmCatch_3C0 = pPL->pEmCatch_3C0;
-      if ( pEmCatch_3C0->r_no_0_FC != 1 || pEmCatch_3C0->r_no_1_FD != 0x19 || v2 )
+      player->r_no_2_FE = player->pEmCatch_3C0->r_no_2_FE;
+      v2 = MotionMove(player, 0) != 0;
+      pEmCatch = pPL->pEmCatch_3C0;
+      if ( pEmCatch->r_no_0_FC != 1 || pEmCatch->r_no_1_FD != 0x19 || v2 )
       {
-        a1->atari_2B4.m_flag_1A |= 0x300u;
+        player->atari_2B4.m_flag_1A |= 0x300u;
         EndPlDamage();
-        cDmgInfo::set(&a1->m_DmgInfo_328, 0, 0x1Eu);
-        em3f_restorePlayerWeapon_171310((int)a1);
+        cDmgInfo::set(&player->m_DmgInfo_328, 0, 0x1Eu);
+        em3f_restorePlayerWeapon_171310((int)player);
       }
       break;
     default:
       break;
   }
   em3fPlSECtrl(word_7F950C);
-  y = a1->pos_94.y;
-  z = a1->pos_94.z;
-  a1->Catch_at_adj_3B0.x = a1->pos_94.x;
-  pFile2_384 = a1->pFile2_384;
-  a1->Catch_at_adj_3B0.y = y;
-  a1->Catch_at_adj_3B0.z = z;
-  a1->pFile_380 = pFile2_384;
+  y = player->pos_94.y;
+  z = player->pos_94.z;
+  player->Catch_at_adj_3B0.x = player->pos_94.x;
+  pFile2 = player->pFile2_384;
+  player->Catch_at_adj_3B0.y = y;
+  player->Catch_at_adj_3B0.z = z;
+  player->pFile_380 = pFile2;
 }
-// 7F950C: using guessed type unsigned __int16 word_7F950C[10];
 
 //======================================================================
 // em3f_act_motion_17A380
@@ -7083,63 +7140,62 @@ LABEL_3:
 // name: GUESS (was unnamed in the original listing)
 // address taken by: em3f_act_motion_17AD80
 //======================================================================
-void __cdecl em3f_act_motion_17A380(cPlayer *a1)
+void em3f_act_motion_17A380(cPlayer *player)
 {
-  uint8_t r_no_2_FE; // al
-  cEm *pEmCatch_3C0; // eax
-  float y; // ecx
-  float z; // edx
-  void *pFile2_384; // eax
+  uint8_t r_no_2;
+  cEm *pEmCatch;
+  float y;
+  float z;
+  void *pFile2;
 
   pG->Flags_STATUS_1_5020[0] |= STA_PL_CATCHED;
-  r_no_2_FE = a1->r_no_2_FE;
-  a1->pFile_380 = pPL->pEmCatch_3C0->pFile_380;
-  a1->m_DmgInfo_328.m_Timer_5 = 2;
-  if ( r_no_2_FE )
+  r_no_2 = player->r_no_2_FE;
+  player->pFile_380 = pPL->pEmCatch_3C0->pFile_380;
+  player->m_DmgInfo_328.m_Timer_5 = 2;
+  if ( r_no_2 )
   {
-    if ( r_no_2_FE != 0xA && r_no_2_FE != 0x14 )
+    if ( r_no_2 != 0xA && r_no_2 != 0x14 )
       goto LABEL_9;
   }
   else
   {
-    a1->atari_2B4.m_flag_1A &= 0xFCFFu;
+    player->atari_2B4.m_flag_1A &= 0xFCFFu;
     MotionSetCore(
-      a1,
-      &a1->Motion_1D8,
-      (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x69)),
+      player,
+      &player->Motion_1D8,
+      (uint16_t *)((char *)player->pFile_380 + *((uint32_t *)player->pFile_380 + 0x69)),
       0,
       0,
       (MOTION_FLAGS_mb)1u,
       0.0,
       0);
-    cModel::setPos(a1, &a1->pEmCatch_3C0->pos_94);
-    cModel::setAng(a1, &a1->pEmCatch_3C0->ang_A0);
-    em3f_createKnifeObj_maybe_179520((int)a1);
+    cModel::setPos(player, &player->pEmCatch_3C0->pos_94);
+    cModel::setAng(player, &player->pEmCatch_3C0->ang_A0);
+    em3f_createKnifeObj_maybe_179520((int)player);
     em3fPlSEReset();
-    EstSet_0(a1, 0xFFFFFFFF, 0, 0, LOBYTE(pPL->pEmCatch_3C0[1].ang_A0.z), 0x21u, ESP_CORE_FLAG_NONE, 0, a1, 0);
-    a1->r_no_2_FE = 0xA;
+    EstSet_0(player, 0xFFFFFFFF, 0, 0, LOBYTE(pPL->pEmCatch_3C0[1].ang_A0.z), 0x21u, ESP_CORE_FLAG_NONE, 0, player, 0);
+    player->r_no_2_FE = 0xA;
   }
-  MotionMove(a1, 0);
-  a1->r_no_2_FE = a1->pEmCatch_3C0->r_no_2_FE;
-  pEmCatch_3C0 = pPL->pEmCatch_3C0;
-  if ( pEmCatch_3C0->r_no_0_FC != 1 || pEmCatch_3C0->r_no_1_FD != 0x1A )
+  MotionMove(player, 0);
+  player->r_no_2_FE = player->pEmCatch_3C0->r_no_2_FE;
+  pEmCatch = pPL->pEmCatch_3C0;
+  if ( pEmCatch->r_no_0_FC != 1 || pEmCatch->r_no_1_FD != 0x1A )
   {
-    a1->atari_2B4.m_flag_1A |= 0x300u;
+    player->atari_2B4.m_flag_1A |= 0x300u;
     EndPlDamage();
-    cDmgInfo::set(&a1->m_DmgInfo_328, 0, 0x1Eu);
-    em3f_restorePlayerWeapon_171310((int)a1);
+    cDmgInfo::set(&player->m_DmgInfo_328, 0, 0x1Eu);
+    em3f_restorePlayerWeapon_171310((int)player);
   }
 LABEL_9:
   em3fPlSECtrl(word_7F9520);
-  y = a1->pos_94.y;
-  z = a1->pos_94.z;
-  a1->Catch_at_adj_3B0.x = a1->pos_94.x;
-  pFile2_384 = a1->pFile2_384;
-  a1->Catch_at_adj_3B0.y = y;
-  a1->Catch_at_adj_3B0.z = z;
-  a1->pFile_380 = pFile2_384;
+  y = player->pos_94.y;
+  z = player->pos_94.z;
+  player->Catch_at_adj_3B0.x = player->pos_94.x;
+  pFile2 = player->pFile2_384;
+  player->Catch_at_adj_3B0.y = y;
+  player->Catch_at_adj_3B0.z = z;
+  player->pFile_380 = pFile2;
 }
-// 7F9520: using guessed type unsigned __int16 word_7F9520[4];
 
 //======================================================================
 // prologEm3f
@@ -7159,25 +7215,25 @@ void prologEm3f()
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-void __cdecl em3f_act_motion_17A590(cEm3f *pEm)
+void em3f_act_motion_17A590(cEm3f *pEm)
 {
-  uint8_t r_no_2_FE; // al
-  float z; // eax
-  cParts *PartsPtr; // eax
-  int v4; // eax
-  uint32_t v5; // eax
-  unsigned int v6; // ecx
-  __int16 v7; // ax
-  float y; // edx
-  float v9; // eax
-  float v10; // [esp+18h] [ebp-14h]
-  Vec newAng; // [esp+1Ch] [ebp-10h] BYREF
+  uint8_t r_no_2;
+  float z;
+  cParts *PartsPtr;
+  int dm_val;
+  uint32_t plGachaGetRet;
+  uint32_t v6;
+  int16_t v7;
+  float y;
+  float pos_z;
+  float v10;
+  Vec newAng;
 
   pEm->Be_flg_408 |= 0x10000u;
-  r_no_2_FE = pEm->r_no_2_FE;
-  if ( r_no_2_FE )
+  r_no_2 = pEm->r_no_2_FE;
+  if ( r_no_2 )
   {
-    if ( r_no_2_FE != 0xA )
+    if ( r_no_2 != 0xA )
       goto LABEL_14;
   }
   else
@@ -7189,7 +7245,7 @@ void __cdecl em3f_act_motion_17A590(cEm3f *pEm)
     MotionSetCore(
       pEm,
       &pEm->Motion_1D8,
-      (uint16_t *)((char *)pEm->pFile_380 + *((_DWORD *)pEm->pFile_380 + 0x2F)),
+      (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x2F)),
       0,
       0,
       (MOTION_FLAGS_mb)1u,
@@ -7198,13 +7254,13 @@ void __cdecl em3f_act_motion_17A590(cEm3f *pEm)
     MotSetObj41(
       pEm->NowActNo_4A0,
       (cObj41 *)pEm->pTentacleR_45C,
-      (uint16_t *)((char *)pEm->pFile_380 + *((_DWORD *)pEm->pFile_380 + 0x52)),
+      (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x52)),
       1u,
       (MOTION_FLAGS_mb)0);
     MotSetObj41(
       pEm->NowActNo_4A0,
       (cObj41 *)pEm->pTentacleB_460,
-      (uint16_t *)((char *)pEm->pFile_380 + *((_DWORD *)pEm->pFile_380 + 0x5D)),
+      (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x5D)),
       0,
       (MOTION_FLAGS_mb)0);
     MotionMove((cModel *)pEm->pTentacleR_45C, 0);
@@ -7233,32 +7289,31 @@ void __cdecl em3f_act_motion_17A590(cEm3f *pEm)
     pEm->r_no_2_FE = 0xA;
   }
   v10 = pG->deltaTime_70 * 9.0 + flt_850270;
-  v4 = (int)v10;
-  flt_850270 = v10 - (double)v4;
-  LifeDownSet2(pPL, v4, 0, 1u);
+  dm_val = (int)v10;
+  flt_850270 = v10 - (double)dm_val;
+  LifeDownSet2(pPL, dm_val, 0, 1u);
   if ( pG->playerHpCur_4FB4 > 1 )
     PlGachaMove();
   MotionMove(pEm, 0);
   if ( pEm->Motion_1D8.Mot_frame_24 >= 120.0 )
   {
-    v5 = PlGachaGet();
+    plGachaGetRet = PlGachaGet();
     v6 = 5 * pG->dynamicDifficultyLevel_4F98 + 0x28;
     if ( v6 > 0x5A )
       v6 = 0x5A;
-    if ( v5 < v6 || (v7 = 0x19, pG->playerHpCur_4FB4 <= 1) )
+    if ( plGachaGetRet < v6 || (v7 = 0x19, pG->playerHpCur_4FB4 <= 1) )
       v7 = 0x1A;
     em3f_changeAction_171980(v7, 0, (int)pEm);
   }
 LABEL_14:
   y = pEm->pos_94.y;
-  v9 = pEm->pos_94.z;
+  pos_z = pEm->pos_94.z;
   pEm->Catch_at_adj_3B0.x = pEm->pos_94.x;
   pEm->Catch_at_adj_3B0.y = y;
-  pEm->Catch_at_adj_3B0.z = v9;
+  pEm->Catch_at_adj_3B0.z = pos_z;
   if ( pEm->MoveTimer_478 >= 101.0 && (++pEm->EyeInMouthEfctCtr_4B2 & 1) != 0 )
     EstSet_0(pEm, 0xFFFFFFFF, 0, 0, pEm->Eff_4B0, 0xAu, ESP_CORE_FLAG_NONE, 0, pEm, 0);
 }
-// 850270: using guessed type float flt_850270;
 
 //======================================================================
 // em3f_act_motion_17A9E0
@@ -7267,18 +7322,18 @@ LABEL_14:
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-void __cdecl em3f_act_motion_17A9E0(cEm3f *pEm)
+void em3f_act_motion_17A9E0(cEm3f *pEm)
 {
-  float z; // eax
+  float z;
 
   pEm->Be_flg_408 |= 0x10000u;
   switch ( pEm->r_no_2_FE )
   {
-    case 0u:
+    case 0:
       MotionSetCore(
         pEm,
         &pEm->Motion_1D8,
-        (uint16_t *)((char *)pEm->pFile_380 + *((_DWORD *)pEm->pFile_380 + 0x30)),
+        (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x30)),
         0,
         0,
         (MOTION_FLAGS_mb)1u,
@@ -7287,13 +7342,13 @@ void __cdecl em3f_act_motion_17A9E0(cEm3f *pEm)
       MotSetObj41(
         pEm->NowActNo_4A0,
         (cObj41 *)pEm->pTentacleR_45C,
-        (uint16_t *)((char *)pEm->pFile_380 + *((_DWORD *)pEm->pFile_380 + 0x53)),
+        (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x53)),
         1u,
         (MOTION_FLAGS_mb)0);
       MotSetObj41(
         pEm->NowActNo_4A0,
         (cObj41 *)pEm->pTentacleB_460,
-        (uint16_t *)((char *)pEm->pFile_380 + *((_DWORD *)pEm->pFile_380 + 0x5E)),
+        (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x5E)),
         0,
         (MOTION_FLAGS_mb)0);
       MotionMove((cModel *)pEm->pTentacleR_45C, 0);
@@ -7312,7 +7367,7 @@ void __cdecl em3f_act_motion_17A9E0(cEm3f *pEm)
       pEm->MoveTimer_478 = 1.0;
       pEm->r_no_2_FE = 0xA;
       goto LABEL_3;
-    case 0xAu:
+    case 0xA:
 LABEL_3:
       MotionMove(pEm, 0);
       if ( pEm->MoveTimer_478 >= 35.0 )
@@ -7321,12 +7376,12 @@ LABEL_3:
         pEm->r_no_2_FE = 0x14;
       }
       break;
-    case 0x14u:
+    case 0x14:
       MotionMove(pEm, 0);
       if ( pEm->MoveTimer_478 >= 70.0 )
         pEm->r_no_2_FE = 0x1E;
       break;
-    case 0x1Eu:
+    case 0x1E:
       pEm->Be_flg_408 &= ~0x10000u;
       MotionMove(pEm, 0);
       if ( pEm->Motion_1D8.Mot_state_42 )
@@ -7350,18 +7405,18 @@ LABEL_3:
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-void __cdecl em3f_act_motion_17AD80(cEm3f *pEm)
+void em3f_act_motion_17AD80(cEm3f *pEm)
 {
-  uint8_t r_no_2_FE; // al
-  float z; // eax
+  uint8_t r_no_2;
+  float z;
 
   pEm->Be_flg_408 |= 0x10000u;
-  r_no_2_FE = pEm->r_no_2_FE;
-  if ( r_no_2_FE )
+  r_no_2 = pEm->r_no_2_FE;
+  if ( r_no_2 )
   {
-    if ( r_no_2_FE != 0xA )
+    if ( r_no_2 != 0xA )
     {
-      if ( r_no_2_FE == 0x14 )
+      if ( r_no_2 == 0x14 )
         MotionMove(pEm, 0);
       goto LABEL_8;
     }
@@ -7371,7 +7426,7 @@ void __cdecl em3f_act_motion_17AD80(cEm3f *pEm)
     MotionSetCore(
       pEm,
       &pEm->Motion_1D8,
-      (uint16_t *)((char *)pEm->pFile_380 + *((_DWORD *)pEm->pFile_380 + 0x31)),
+      (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x31)),
       0,
       0,
       (MOTION_FLAGS_mb)1u,
@@ -7380,13 +7435,13 @@ void __cdecl em3f_act_motion_17AD80(cEm3f *pEm)
     MotSetObj41(
       pEm->NowActNo_4A0,
       (cObj41 *)pEm->pTentacleR_45C,
-      (uint16_t *)((char *)pEm->pFile_380 + *((_DWORD *)pEm->pFile_380 + 0x54)),
+      (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x54)),
       1u,
       (MOTION_FLAGS_mb)0);
     MotSetObj41(
       pEm->NowActNo_4A0,
       (cObj41 *)pEm->pTentacleB_460,
-      (uint16_t *)((char *)pEm->pFile_380 + *((_DWORD *)pEm->pFile_380 + 0x5F)),
+      (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x5F)),
       0,
       (MOTION_FLAGS_mb)0);
     MotionMove((cModel *)pEm->pTentacleR_45C, 0);
@@ -7423,11 +7478,11 @@ LABEL_8:
 // name: GUESS (was unnamed in the original listing)
 // address taken by: em3f_act_motion_17B0B0
 //======================================================================
-void __cdecl em3f_helper_17AFF0(cEm *pEm)
+void em3f_helper_17AFF0(cEm *pEm)
 {
-  float z; // edx
-  bool v2; // zf
-  Vec newAng; // [esp+4h] [ebp-10h] BYREF
+  float z;
+  bool flag;
+  Vec newAng;
 
   SetPlDamage(pEm, em3f_act_motion_179DA0);
   em3f_changeAction_171980(0x24, 0, (int)pEm);
@@ -7436,9 +7491,9 @@ void __cdecl em3f_helper_17AFF0(cEm *pEm)
   newAng.z = z;
   newAng.y = GetXZAngle(&pEm->pos_94, &pPL->pos_94);
   cModel::setAng(pEm, &newAng);
-  v2 = LOWORD(pEm[1].pos_94.y) == 0x10;
+  flag = LOWORD(pEm[1].pos_94.y) == 0x10;
   LOBYTE(pEm[1].scale_AC.x) = 1;
-  if ( v2 )
+  if ( flag )
     pEm[1].scale_AC.y = 10.0;
 }
 
@@ -7449,20 +7504,20 @@ void __cdecl em3f_helper_17AFF0(cEm *pEm)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-void __cdecl em3f_act_motion_17B0B0(cEm3f *actionFuncParam)
+void em3f_act_motion_17B0B0(cEm3f *actionFuncParam)
 {
-  double v1; // st7
-  int16_t v2; // ax
-  int v3; // eax
+  double v1;
+  int16_t OldActNo;
+  int v3;
 
   v1 = 0.0;
   switch ( actionFuncParam->r_no_2_FE )
   {
-    case 0u:
+    case 0:
       MotionSetCore(
         actionFuncParam,
         &actionFuncParam->Motion_1D8,
-        (uint16_t *)((char *)actionFuncParam->pFile_380 + *((_DWORD *)actionFuncParam->pFile_380 + 0x37)),
+        (uint16_t *)((char *)actionFuncParam->pFile_380 + *((uint32_t *)actionFuncParam->pFile_380 + 0x37)),
         0,
         5u,
         (MOTION_FLAGS_mb)5u,
@@ -7472,13 +7527,13 @@ void __cdecl em3f_act_motion_17B0B0(cEm3f *actionFuncParam)
       sub_170290((int)actionFuncParam, 0xB, 0.0, 0, 0);
       sub_170290((int)actionFuncParam, 0x27, 1.0, 0, 0);
       GameAddPoint(LVADD_CRITICALHIT);
-      v2 = actionFuncParam->OldActNo_4A2[0];
-      if ( v2 == 0xB || v2 == 0x17 )
+      OldActNo = actionFuncParam->OldActNo_4A2[0];
+      if ( OldActNo == 0xB || OldActNo == 0x17 )
       {
         MotSetObj41(
           actionFuncParam->NowActNo_4A0,
           (cObj41 *)actionFuncParam->pTentacleR_45C,
-          (uint16_t *)((char *)actionFuncParam->pFile_380 + *((_DWORD *)actionFuncParam->pFile_380 + 0x57)),
+          (uint16_t *)((char *)actionFuncParam->pFile_380 + *((uint32_t *)actionFuncParam->pFile_380 + 0x57)),
           1u,
           (MOTION_FLAGS_mb)0);
         sub_170290((int)actionFuncParam, 0x26, 10.0, 0, 0);
@@ -7487,13 +7542,13 @@ void __cdecl em3f_act_motion_17B0B0(cEm3f *actionFuncParam)
       actionFuncParam->MoveTimer_478 = 0.0;
       actionFuncParam->r_no_2_FE = 0xA;
       break;
-    case 0xAu:
+    case 0xA:
       if ( MotionMove(actionFuncParam, 0) )
       {
         MotionSetCore(
           actionFuncParam,
           &actionFuncParam->Motion_1D8,
-          (uint16_t *)((char *)actionFuncParam->pFile_380 + *((_DWORD *)actionFuncParam->pFile_380 + 0x38)),
+          (uint16_t *)((char *)actionFuncParam->pFile_380 + *((uint32_t *)actionFuncParam->pFile_380 + 0x38)),
           0,
           0,
           (MOTION_FLAGS_mb)5u,
@@ -7502,22 +7557,22 @@ void __cdecl em3f_act_motion_17B0B0(cEm3f *actionFuncParam)
         actionFuncParam->r_no_2_FE = 0x14;
         switch ( pG->dynamicDifficultyLevel_4F98 )
         {
-          case 0u:
-          case 1u:
+          case 0:
+          case 1:
             v3 = 5;
             break;
-          case 2u:
-          case 3u:
+          case 2:
+          case 3:
             v3 = 4;
             break;
-          case 4u:
-          case 5u:
-          case 6u:
+          case 4:
+          case 5:
+          case 6:
             v3 = 3;
             break;
-          case 7u:
-          case 8u:
-          case 9u:
+          case 7:
+          case 8:
+          case 9:
             v3 = 2;
             break;
           default:
@@ -7530,7 +7585,7 @@ void __cdecl em3f_act_motion_17B0B0(cEm3f *actionFuncParam)
         sub_170290((int)actionFuncParam, 0xC, 0.0, 1, 0);
       }
       goto LABEL_20;
-    case 0x14u:
+    case 0x14:
       if ( MotionMove(actionFuncParam, 0) )
       {
         if ( --actionFuncParam->FreeCtr_4BC <= 0 )
@@ -7538,7 +7593,7 @@ void __cdecl em3f_act_motion_17B0B0(cEm3f *actionFuncParam)
           MotionSetCore(
             actionFuncParam,
             &actionFuncParam->Motion_1D8,
-            (uint16_t *)((char *)actionFuncParam->pFile_380 + *((_DWORD *)actionFuncParam->pFile_380 + 0x39)),
+            (uint16_t *)((char *)actionFuncParam->pFile_380 + *((uint32_t *)actionFuncParam->pFile_380 + 0x39)),
             0,
             0,
             (MOTION_FLAGS_mb)5u,
@@ -7549,7 +7604,7 @@ void __cdecl em3f_act_motion_17B0B0(cEm3f *actionFuncParam)
       }
       em3f_setEffect_170420((uint32_t)actionFuncParam);
       goto LABEL_20;
-    case 0x1Eu:
+    case 0x1E:
       if ( MotionMove(actionFuncParam, 0) )
         em3f_changeAction_171980(1, 0, (int)actionFuncParam);
 LABEL_20:
@@ -7604,6 +7659,4 @@ void dynInit_flt_850268_plusPi_6FC590()
 {
   flt_850268 = flt_7F953C + 3.141592741012573;
 }
-// 7F953C: using guessed type float flt_7F953C;
-// 850268: using guessed type float flt_850268;
 

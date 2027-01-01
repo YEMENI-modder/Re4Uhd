@@ -12,8 +12,9 @@ wchar_t aBiohazard4Save[22] = L"biohazard 4 Save Data"; // weak | EXE VA 0x00BA3
 // FO: 0x00559C00 | RVA: 0x0055A800 | VA: 0x0095A800 | address: VERIFIED
 // 1.1.0 FO: 0x0055AE70 | RVA: 0x0055BA70 | VA: 0x0095BA70 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall get_dword_this_20_55BA70(_DWORD *this)
+int get_dword_this_20_55BA70(uint32_t *this)
 {
   return *(this + 8);
 }
@@ -27,14 +28,12 @@ int __thiscall get_dword_this_20_55BA70(_DWORD *this)
 //======================================================================
 wchar_t *getSaveTitleString_55A810()
 {
-  uint8_t language_8; // al
+  uint8_t language;
 
-  language_8 = pSys->language_8;
-  if ( language_8 > 8u )
+  language = pSys->language_8;
+  if ( language > 8u )
     return L"resident evil 4 Saved data";
   else
-    return &aBiohazard4Save[0x80 * language_8];
+    return &aBiohazard4Save[0x80 * language];
 }
-// 7A3D50: using guessed type wchar_t aBiohazard4Save[22];
-// 7A3F50: using guessed type wchar_t aResidentEvil4S[27];
 

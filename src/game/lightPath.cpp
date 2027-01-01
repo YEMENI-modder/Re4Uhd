@@ -9,16 +9,17 @@
 // FO: 0x0030D350 | RVA: 0x0030DF50 | VA: 0x0070DF50 | address: VERIFIED
 // 1.1.0 FO: 0x0030DD70 | RVA: 0x0030E970 | VA: 0x0070E970 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-uint32_t __thiscall cLightPathHeader::getSize(cLightPathHeader *this)
+uint32_t cLightPathHeader::getSize(cLightPathHeader *this)
 {
-  _BYTE *i; // eax
+  uint8_t *i;
 
   if ( !this->nPath_0 )
     return 4;
-  for ( i = (char *)this + *((_DWORD *)this + this->nPath_0) + 4; *i != 0xFF; ++i )
+  for ( i = (char *)this + *((uint32_t *)this + this->nPath_0) + 4; *i != 0xFF; ++i )
     ;
-  return i - (_BYTE *)this + 1;
+  return i - (uint8_t *)this + 1;
 }
 
 //======================================================================
@@ -26,10 +27,11 @@ uint32_t __thiscall cLightPathHeader::getSize(cLightPathHeader *this)
 // FO: 0x0030D390 | RVA: 0x0030DF90 | VA: 0x0070DF90 | address: VERIFIED
 // 1.1.0 FO: 0x0030DDB0 | RVA: 0x0030E9B0 | VA: 0x0070E9B0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cLightPathData *__thiscall cLightPathHeader::getPathData(cLightPathHeader *this, uint32_t idx)
+cLightPathData *cLightPathHeader::getPathData(cLightPathHeader *this, uint32_t idx)
 {
-  return (cLightPathData *)this + *((_DWORD *)this + idx + 1);
+  return (cLightPathData *)this + *((uint32_t *)this + idx + 1);
 }
 
 //======================================================================
@@ -37,17 +39,18 @@ cLightPathData *__thiscall cLightPathHeader::getPathData(cLightPathHeader *this,
 // FO: 0x0030D3B0 | RVA: 0x0030DFB0 | VA: 0x0070DFB0 | address: VERIFIED
 // 1.1.0 FO: 0x0030DDD0 | RVA: 0x0030E9D0 | VA: 0x0070E9D0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-uint32_t __thiscall cLightPathData::getSize(cLightPathData *this)
+uint32_t cLightPathData::getSize(cLightPathData *this)
 {
-  uint32_t result; // eax
+  uint32_t result;
 
   result = 1;
   if ( this->data_0 != 0xFF )
   {
     do
       ++result;
-    while ( *((_BYTE *)this + result - 1) != 0xFF );
+    while ( *((uint8_t *)this + result - 1) != 0xFF );
   }
   return result;
 }
@@ -57,8 +60,9 @@ uint32_t __thiscall cLightPathData::getSize(cLightPathData *this)
 // FO: 0x0030D3D0 | RVA: 0x0030DFD0 | VA: 0x0070DFD0 | address: VERIFIED
 // 1.1.0 FO: 0x0030DDF0 | RVA: 0x0030E9F0 | VA: 0x0070E9F0 | code: same
 // called by: Light05_Move
+// call: __thiscall
 //======================================================================
-BOOL __thiscall cLightPath::setPath(cLightPath *this, uint8_t *pPath, uint8_t flag)
+BOOL cLightPath::setPath(cLightPath *this, uint8_t *pPath, uint8_t flag)
 {
   this->pBase_0 = pPath;
   this->pPtr_4 = pPath;
@@ -71,33 +75,34 @@ BOOL __thiscall cLightPath::setPath(cLightPath *this, uint8_t *pPath, uint8_t fl
 // FO: 0x0030D3F0 | RVA: 0x0030DFF0 | VA: 0x0070DFF0 | address: VERIFIED
 // 1.1.0 FO: 0x0030DE10 | RVA: 0x0030EA10 | VA: 0x0070EA10 | code: same
 // called by: Ctrl01_Move_maybe_unused, Light05_Move
+// call: __thiscall
 //======================================================================
-uint8_t __thiscall cLightPath::movePath(cLightPath *this)
+uint8_t cLightPath::movePath(cLightPath *this)
 {
-  uint8_t *pPtr_4; // esi
-  uint8_t result; // al
-  bool v3; // zf
-  uint8_t Flag_8; // dl
+  uint8_t *pPtr;
+  uint8_t result;
+  bool flag;
+  uint8_t Flag;
 
-  pPtr_4 = this->pPtr_4;
-  result = *pPtr_4;
-  if ( *pPtr_4 > 0xC8u )
+  pPtr = this->pPtr_4;
+  result = *pPtr;
+  if ( *pPtr > 0xC8u )
   {
-    Flag_8 = this->Flag_8;
-    if ( (Flag_8 & 1) != 0 )
+    Flag = this->Flag_8;
+    if ( (Flag & 1) != 0 )
       return result;
-    pPtr_4 = this->pBase_0;
+    pPtr = this->pBase_0;
     this->pPtr_4 = this->pBase_0;
-    result = *pPtr_4;
-    v3 = (Flag_8 & 2) == 0;
+    result = *pPtr;
+    flag = (Flag & 2) == 0;
   }
   else
   {
-    v3 = (this->Flag_8 & 2) == 0;
+    flag = (this->Flag_8 & 2) == 0;
   }
-  if ( !v3 )
+  if ( !flag )
     result = 0xC8 - result;
-  this->pPtr_4 = pPtr_4 + 1;
+  this->pPtr_4 = pPtr + 1;
   return result;
 }
 

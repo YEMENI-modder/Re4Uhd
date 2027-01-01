@@ -19,43 +19,43 @@ char byte_E7D879; // weak | EXE VA 0x01279FF9 (1.1.0: 0x0127D879) VERIFIED
 // 1.1.0 FO: 0x005B6420 | RVA: 0x005B7020 | VA: 0x009B7020 | code: same
 // called by: R233Init
 //======================================================================
-void __cdecl R233ScrTrans_mb(bool a1)
+void R233ScrTrans_mb(bool onoff)
 {
-  int i; // edi
-  int j; // edi
-  int k; // edi
-  int m; // edi
-  int n; // edi
-  int ii; // edi
-  int jj; // edi
-  int kk; // edi
+  int i;
+  int j;
+  int k;
+  int m;
+  int n;
+  int ii;
+  int jj;
+  int kk;
 
-  SmdSetTrans(0x33, a1);
-  SmdSetTrans(0x34, a1);
-  SmdSetTrans(0x46, a1);
-  SmdSetTrans(0x4B, a1);
-  SmdSetTrans(0x50, a1);
-  SmdSetTrans(0x54, a1);
-  SmdSetTrans(0x55, a1);
-  SmdSetTrans(0x56, a1);
-  SmdSetTrans(0x59, a1);
-  SmdSetTrans(0x5A, a1);
+  SmdSetTrans(0x33, onoff);
+  SmdSetTrans(0x34, onoff);
+  SmdSetTrans(0x46, onoff);
+  SmdSetTrans(0x4B, onoff);
+  SmdSetTrans(0x50, onoff);
+  SmdSetTrans(0x54, onoff);
+  SmdSetTrans(0x55, onoff);
+  SmdSetTrans(0x56, onoff);
+  SmdSetTrans(0x59, onoff);
+  SmdSetTrans(0x5A, onoff);
   for ( i = 0x5C; i <= 0x60; ++i )
-    SmdSetTrans(i, a1);
+    SmdSetTrans(i, onoff);
   for ( j = 0x63; j <= 0x66; ++j )
-    SmdSetTrans(j, a1);
+    SmdSetTrans(j, onoff);
   for ( k = 0x68; k <= 0x6A; ++k )
-    SmdSetTrans(k, a1);
+    SmdSetTrans(k, onoff);
   for ( m = 0x6D; m <= 0x72; ++m )
-    SmdSetTrans(m, a1);
+    SmdSetTrans(m, onoff);
   for ( n = 0x76; n <= 0x7E; ++n )
-    SmdSetTrans(n, a1);
+    SmdSetTrans(n, onoff);
   for ( ii = 0x80; ii <= 0x82; ++ii )
-    SmdSetTrans(ii, a1);
+    SmdSetTrans(ii, onoff);
   for ( jj = 0x91; jj <= 0x93; ++jj )
-    SmdSetTrans(jj, a1);
+    SmdSetTrans(jj, onoff);
   for ( kk = 0x9C; kk <= 0xA0; ++kk )
-    SmdSetTrans(kk, a1);
+    SmdSetTrans(kk, onoff);
 }
 
 //======================================================================
@@ -63,50 +63,51 @@ void __cdecl R233ScrTrans_mb(bool a1)
 // FO: 0x005B5170 | RVA: 0x005B5D70 | VA: 0x009B5D70 | address: VERIFIED
 // 1.1.0 FO: 0x005B6590 | RVA: 0x005B7190 | VA: 0x009B7190 | code: same
 // called by: R233Init
+// call: __stdcall
 //======================================================================
-void __stdcall r233_setTexRender()
+void r233_setTexRender()
 {
-  R233_WORK_mb *v0; // eax
-  TexRenderMng *texRenderMgr_DC; // ecx
-  cObjScr *ObjPtr; // eax
-  cObjScr *v3; // esi
-  cObjScr *v4; // eax
-  cObjScr *v5; // esi
+  R233_WORK_mb *r233Work;
+  TexRenderMng *texRenderMgr;
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  cObjScr *scrObj2;
+  cObjScr *scrObj3;
 
   if ( GetTexRenderMgr(&g_R233_work->texRenderMgr_DC) )
   {
-    v0 = g_R233_work;
-    *(_WORD *)&stru_E7D874.num_0 = 1;
+    r233Work = g_R233_work;
+    *(uint16_t *)&stru_E7D874.num_0 = 1;
     byte_E7D878 = 0xF7;
     byte_E7D879 = g_R233_work->texRenderMgr_DC->m_Tex_no_28;
     g_R233_work->texRenderMgr_DC->m_Rep_type_34 = 1;
-    texRenderMgr_DC = v0->texRenderMgr_DC;
-    texRenderMgr_DC->m_H_size_30 = 0xD0;
-    texRenderMgr_DC->m_W_size_2C = 0xD0;
-    EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 0, (ESP_CORE_FLG)(v0->texRenderMgr_DC->m_Core_flg_2A | 1), 0, 0, 0);
+    texRenderMgr = r233Work->texRenderMgr_DC;
+    texRenderMgr->m_H_size_30 = 0xD0;
+    texRenderMgr->m_W_size_2C = 0xD0;
+    EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 0, (ESP_CORE_FLG)(r233Work->texRenderMgr_DC->m_Core_flg_2A | 1), 0, 0, 0);
     ObjPtr = SmdGetObjPtr(0x28);
-    v3 = ObjPtr;
+    scrObj = ObjPtr;
     if ( ObjPtr )
     {
       cModelInfo::setTexBlendTbl(ObjPtr->pModelInfo_15C, &stru_E7D874);
-      cModelInfo::setBlendRatio(v3->pModelInfo_15C, 0xFFu);
-      cModelInfo::setBlendType(v3->pModelInfo_15C, TEXANM_BLND_ALPHA);
-      v3->pModelInfo_15C->color_8C.a = 0xF0;
-      v3->invisible_factor_154 = 0.69999999;
-      *(_WORD *)&v3->Shader_type_136 = 0x402;
-      v3->Refract_ratio_138 = 0x20;
+      cModelInfo::setBlendRatio(scrObj->pModelInfo_15C, 0xFFu);
+      cModelInfo::setBlendType(scrObj->pModelInfo_15C, TEXANM_BLND_ALPHA);
+      scrObj->pModelInfo_15C->color_8C.a = 0xF0;
+      scrObj->invisible_factor_154 = 0.69999999;
+      *(uint16_t *)&scrObj->Shader_type_136 = 0x402;
+      scrObj->Refract_ratio_138 = 0x20;
     }
-    v4 = SmdGetObjPtr(0x29);
-    v5 = v4;
-    if ( v4 )
+    scrObj2 = SmdGetObjPtr(0x29);
+    scrObj3 = scrObj2;
+    if ( scrObj2 )
     {
-      cModelInfo::setTexBlendTbl(v4->pModelInfo_15C, &stru_E7D874);
-      cModelInfo::setBlendRatio(v5->pModelInfo_15C, 0xFFu);
-      cModelInfo::setBlendType(v5->pModelInfo_15C, TEXANM_BLND_ALPHA);
-      v5->pModelInfo_15C->color_8C.a = 0xF0;
-      v5->invisible_factor_154 = 0.69999999;
-      *(_WORD *)&v5->Shader_type_136 = 0x402;
-      v5->Refract_ratio_138 = 0x20;
+      cModelInfo::setTexBlendTbl(scrObj2->pModelInfo_15C, &stru_E7D874);
+      cModelInfo::setBlendRatio(scrObj3->pModelInfo_15C, 0xFFu);
+      cModelInfo::setBlendType(scrObj3->pModelInfo_15C, TEXANM_BLND_ALPHA);
+      scrObj3->pModelInfo_15C->color_8C.a = 0xF0;
+      scrObj3->invisible_factor_154 = 0.69999999;
+      *(uint16_t *)&scrObj3->Shader_type_136 = 0x402;
+      scrObj3->Refract_ratio_138 = 0x20;
     }
   }
   else
@@ -114,8 +115,6 @@ void __stdcall r233_setTexRender()
     cLog::err_nullsubver(0, 0, "setTexRender() : Manager alloc failed!!");
   }
 }
-// E7D878: using guessed type char byte_E7D878;
-// E7D879: using guessed type char byte_E7D879;
 
 //======================================================================
 // R233EventS00_mb
@@ -123,10 +122,10 @@ void __stdcall r233_setTexRender()
 // 1.1.0 FO: 0x005B6750 | RVA: 0x005B7350 | VA: 0x009B7350 | code: same
 // address taken by: R233Init
 //======================================================================
-void __cdecl R233EventS00_mb()
+void R233EventS00_mb()
 {
-  Vec ang; // [esp+Ch] [ebp-1Ch] BYREF
-  Vec pos; // [esp+18h] [ebp-10h] BYREF
+  Vec ang;
+  Vec pos;
 
   FadeSet(FADE_NO_SCENARIO, 0, 0xFF000000, 0, 0, 0);
   SceAtSetEnable(2u, 0);
@@ -149,17 +148,18 @@ void __cdecl R233EventS00_mb()
 // FO: 0x005B5420 | RVA: 0x005B6020 | VA: 0x009B6020 | address: VERIFIED
 // 1.1.0 FO: 0x005B6840 | RVA: 0x005B7440 | VA: 0x009B7440 | code: same
 // called by: Evt_R20BS00_Func_R233
+// call: void __usercall r233_EvtTexRenderCamTrans_mb(int a1@<edi>, Event *a2@<esi>)
 //======================================================================
-void __usercall r233_EvtTexRenderCamTrans_mb(int a1@<edi>, Event *a2@<esi>)
+void r233_EvtTexRenderCamTrans_mb(int a1, Event *pEvt)
 {
-  cObjScr *ObjPtr; // eax
-  bool Bin; // al
-  uint32_t *pDat; // [esp+0h] [ebp-8h] BYREF
-  cModel *pMod; // [esp+4h] [ebp-4h] BYREF
+  cObjScr *ObjPtr;
+  bool Bin;
+  uint32_t *pDat;
+  cModel *pMod;
 
-  if ( Event::GetMod(a2, (uint32_t *)&pMod, "pl0000", 0, 0) )
+  if ( Event::GetMod(pEvt, (uint32_t *)&pMod, "pl0000", 0, 0) )
     TexRenderModAddOt(1u, pMod);
-  if ( Event::GetMod(a2, (uint32_t *)&pMod, "pl0200", 0, 0) )
+  if ( Event::GetMod(pEvt, (uint32_t *)&pMod, "pl0200", 0, 0) )
     TexRenderModAddOt(1u, pMod);
   ObjPtr = SmdGetObjPtr(0xA1);
   pMod = ObjPtr;
@@ -176,7 +176,7 @@ void __usercall r233_EvtTexRenderCamTrans_mb(int a1@<edi>, Event *a2@<esi>)
     Bin = EventMgr::GetBin(&EvtMgr, (uint32_t *)&pDat, "event/r20b/s00/cam/etc_s00_036.fcv", 0);
   }
   if ( Bin )
-    TexRenderCamAddOt(1u, g_R233_work->texRenderEvt_1E8, a2, pDat);
+    TexRenderCamAddOt(1u, g_R233_work->texRenderEvt_1E8, pEvt, pDat);
 }
 
 //======================================================================
@@ -185,29 +185,29 @@ void __usercall r233_EvtTexRenderCamTrans_mb(int a1@<edi>, Event *a2@<esi>)
 // 1.1.0 FO: 0x005B6930 | RVA: 0x005B7530 | VA: 0x009B7530 | code: same
 // address taken by: R233Init
 //======================================================================
-void __cdecl Evt_R20BS00_Func_R233(Event *pEvent)
+void Evt_R20BS00_Func_R233(Event *pEvent)
 {
-  Event *v1; // esi
-  uint32_t FuncType_F0; // eax
-  uint32_t v3; // eax
-  int NowCut_A0; // eax
-  int v5; // edi
-  DatTblEntry *entries_4; // eax
-  int v7; // eax
-  int *v8; // eax
-  int *p_ChangeNowCut_10C; // eax
-  bool v10; // al
-  cModel *pMod; // [esp+Ch] [ebp-8h] BYREF
-  uint32_t pAddr; // [esp+10h] [ebp-4h] BYREF
+  Event *event2;
+  uint32_t FuncType;
+  uint32_t v3;
+  int NowCut;
+  int v5;
+  DatTblEntry *entries;
+  int NowCut2;
+  int *p_ChangeNowCut;
+  int *p_ChangeNowCut2;
+  bool flag;
+  cModel *pMod;
+  uint32_t pAddr;
 
-  v1 = pEvent;
-  FuncType_F0 = pEvent->FuncType_F0;
-  if ( !FuncType_F0 )
+  event2 = pEvent;
+  FuncType = pEvent->FuncType_F0;
+  if ( !FuncType )
   {
     g_R233_work->evm9300_tpl_addr_8F0 = 0;
     return;
   }
-  v3 = FuncType_F0 - 1;
+  v3 = FuncType - 1;
   if ( v3 )
   {
     if ( v3 == 1 )
@@ -232,58 +232,58 @@ void __cdecl Evt_R20BS00_Func_R233(Event *pEvent)
   if ( (pG->Flags_ROOM_0_174[0] & 0x40000000) == 0 )
   {
     pG->Flags_ROOM_0_174[0] |= 0x40000000u;
-    if ( Event::GetMod(v1, &pAddr, "ev0202", 0, 0) )
-      g_R233_work->ev0202_tpl_addr_8FC = *(_DWORD *)(pAddr + 0x10);
+    if ( Event::GetMod(event2, &pAddr, "ev0202", 0, 0) )
+      g_R233_work->ev0202_tpl_addr_8FC = *(uint32_t *)(pAddr + 0x10);
   }
-  if ( v1->NowCut_A0 < 0x22 )
+  if ( event2->NowCut_A0 < 0x22 )
   {
-    pMod = (cModel *)LODWORD(v1->NowFrame_98);
-    if ( FixedFrame::operator==((float *)&pMod, 0) && Event::GetMod(v1, &pAddr, "ev0202", 0, 0) )
+    pMod = (cModel *)LODWORD(event2->NowFrame_98);
+    if ( FixedFrame::operator==((float *)&pMod, 0) && Event::GetMod(event2, &pAddr, "ev0202", 0, 0) )
       cModelInfo::setTplAddr((cModelInfo *)pAddr, g_R233_work->ev0202_tpl_addr_8FC);
   }
   else
   {
-    pMod = (cModel *)LODWORD(v1->NowFrame_98);
+    pMod = (cModel *)LODWORD(event2->NowFrame_98);
     if ( FixedFrame::operator==((float *)&pMod, 0)
-      && Event::GetMod(v1, &pAddr, "ev0202", 0, 0)
+      && Event::GetMod(event2, &pAddr, "ev0202", 0, 0)
       && EventMgr::GetBin(&EvtMgr, (uint32_t *)&pMod, "event/model/ev0200/ev0202_r20b.tpl", 0) )
     {
       cModelInfo::setTplAddr((cModelInfo *)pAddr, (uint32_t)pMod);
     }
   }
-  NowCut_A0 = v1->NowCut_A0;
-  if ( NowCut_A0 == 0x21 )
+  NowCut = event2->NowCut_A0;
+  if ( NowCut == 0x21 )
   {
-    pMod = (cModel *)LODWORD(v1->NowFrame_98);
-    if ( FixedFrame::operator==((float *)&pMod, 0) && Event::GetMod(v1, (uint32_t *)&pEvent, "evma100", 0, 0) )
+    pMod = (cModel *)LODWORD(event2->NowFrame_98);
+    if ( FixedFrame::operator==((float *)&pMod, 0) && Event::GetMod(event2, (uint32_t *)&pEvent, "evma100", 0, 0) )
       TexRenderModSet((cModel *)pEvent, 0, g_R233_work->texBlendTbl_E8, g_R233_work->texRenderMgr_E0, 1, 0, 0, 0, 0.2);
     v5 = 0x21;
     goto LABEL_29;
   }
-  pMod = (cModel *)LODWORD(v1->NowFrame_98);
-  if ( NowCut_A0 == 0x24 )
+  pMod = (cModel *)LODWORD(event2->NowFrame_98);
+  if ( NowCut == 0x24 )
   {
-    if ( FixedFrame::operator==((float *)&pMod, 0) && Event::GetMod(v1, (uint32_t *)&pEvent, "evma100", 0, 0) )
+    if ( FixedFrame::operator==((float *)&pMod, 0) && Event::GetMod(event2, (uint32_t *)&pEvent, "evma100", 0, 0) )
       TexRenderModSet((cModel *)pEvent, 0, g_R233_work->texBlendTbl_E8, g_R233_work->texRenderMgr_E0, 1, 0, 0, 0, 0.2);
     v5 = 0x24;
 LABEL_29:
-    r233_EvtTexRenderCamTrans_mb(v5, v1);
+    r233_EvtTexRenderCamTrans_mb(v5, event2);
     goto LABEL_30;
   }
-  if ( FixedFrame::operator==((float *)&pMod, 0) && Event::GetMod(v1, (uint32_t *)&pEvent, "evma100", 0, 0) )
+  if ( FixedFrame::operator==((float *)&pMod, 0) && Event::GetMod(event2, (uint32_t *)&pEvent, "evma100", 0, 0) )
     TexRenderModRes((cModel *)pEvent, 0);
 LABEL_30:
-  switch ( v1->NowCut_A0 )
+  switch ( event2->NowCut_A0 )
   {
     case 0:
-      if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evm9300", 0, 0) )
+      if ( Event::GetMod(event2, (uint32_t *)&pEvent, "evm9300", 0, 0) )
       {
-        entries_4 = pEvent[1].ModTbl_48.entries_4;
-        pAddr = (uint32_t)entries_4;
+        entries = pEvent[1].ModTbl_48.entries_4;
+        pAddr = (uint32_t)entries;
         if ( !g_R233_work->evm9300_tpl_addr_8F0 )
-          g_R233_work->evm9300_tpl_addr_8F0 = *(_DWORD *)&entries_4->name_0[0x10];
+          g_R233_work->evm9300_tpl_addr_8F0 = *(uint32_t *)&entries->name_0[0x10];
       }
-      pMod = (cModel *)LODWORD(v1->NowFrame_98);
+      pMod = (cModel *)LODWORD(event2->NowFrame_98);
       if ( FixedFrame::operator>=((float *)&pMod, 2) && !dword_E7D868 )
       {
         FadeSet_0(1, 0x14u, 0);
@@ -296,10 +296,10 @@ LABEL_30:
     case 0x1C:
     case 0x21:
     case 0x24:
-      pMod = (cModel *)LODWORD(v1->NowFrame_98);
+      pMod = (cModel *)LODWORD(event2->NowFrame_98);
       if ( FixedFrame::operator==((float *)&pMod, 0) )
       {
-        if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evm9300", 0, 0) )
+        if ( Event::GetMod(event2, (uint32_t *)&pEvent, "evm9300", 0, 0) )
         {
           pAddr = (uint32_t)pEvent[1].ModTbl_48.entries_4;
           if ( EventMgr::GetBin(&EvtMgr, (uint32_t *)&pMod, "event/model/evm9300/evm9300_usu.tpl", 0) )
@@ -308,21 +308,21 @@ LABEL_30:
       }
       break;
     default:
-      pMod = (cModel *)LODWORD(v1->NowFrame_98);
-      if ( FixedFrame::operator==((float *)&pMod, 0) && Event::GetMod(v1, (uint32_t *)&pEvent, "evm9300", 0, 0) )
+      pMod = (cModel *)LODWORD(event2->NowFrame_98);
+      if ( FixedFrame::operator==((float *)&pMod, 0) && Event::GetMod(event2, (uint32_t *)&pEvent, "evm9300", 0, 0) )
       {
         pAddr = (uint32_t)pEvent[1].ModTbl_48.entries_4;
         cModelInfo::setTplAddr((cModelInfo *)pAddr, g_R233_work->evm9300_tpl_addr_8F0);
       }
       break;
   }
-  v7 = v1->NowCut_A0;
-  pMod = (cModel *)LODWORD(v1->NowFrame_98);
-  if ( v7 == 0x21 )
+  NowCut2 = event2->NowCut_A0;
+  pMod = (cModel *)LODWORD(event2->NowFrame_98);
+  if ( NowCut2 == 0x21 )
   {
     if ( FixedFrame::operator==((float *)&pMod, 0) )
     {
-      if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evma100a", 0, 0) )
+      if ( Event::GetMod(event2, (uint32_t *)&pEvent, "evma100a", 0, 0) )
         TexRenderModSet(
           (cModel *)pEvent,
           0,
@@ -349,11 +349,11 @@ LABEL_30:
         0);
     }
   }
-  else if ( v7 == 0x24 )
+  else if ( NowCut2 == 0x24 )
   {
     if ( FixedFrame::operator==((float *)&pMod, 0) )
     {
-      if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evma100a", 0, 0) )
+      if ( Event::GetMod(event2, (uint32_t *)&pEvent, "evma100a", 0, 0) )
         TexRenderModSet(
           (cModel *)pEvent,
           0,
@@ -382,16 +382,16 @@ LABEL_30:
   }
   else if ( FixedFrame::operator==((float *)&pMod, 0) )
   {
-    if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evma100a", 0, 0) )
+    if ( Event::GetMod(event2, (uint32_t *)&pEvent, "evma100a", 0, 0) )
       TexRenderModRes((cModel *)pEvent, 0);
     EffectEspDelete((ESP_CORE_FLG)(g_R233_work->texRenderMgr_E4->m_Core_flg_2A | 0x3001), 0, 0, 0);
     EffectEspgenDelete((ESP_CORE_FLG)(g_R233_work->texRenderMgr_E4->m_Core_flg_2A | 0x3001), 0, 0);
     EffectEfmDelete((ESP_CORE_FLG)(g_R233_work->texRenderMgr_E4->m_Core_flg_2A | 0x3001), 0, 0);
   }
-  if ( (unsigned int)(v1->NowCut_A0 - 0xD) > 1 )
+  if ( (uint32_t)(event2->NowCut_A0 - 0xD) > 1 )
   {
-    pMod = (cModel *)LODWORD(v1->NowFrame_98);
-    if ( FixedFrame::operator==((float *)&pMod, 0) && Event::GetMod(v1, (uint32_t *)&pMod, "pl0000", 0, 0) )
+    pMod = (cModel *)LODWORD(event2->NowFrame_98);
+    if ( FixedFrame::operator==((float *)&pMod, 0) && Event::GetMod(event2, (uint32_t *)&pMod, "pl0000", 0, 0) )
     {
       ModelInfoSetTrans(pMod, 2u, 1);
       ModelInfoSetTrans(pMod, 6u, 1);
@@ -399,14 +399,14 @@ LABEL_30:
   }
   else
   {
-    pMod = (cModel *)LODWORD(v1->NowFrame_98);
-    if ( FixedFrame::operator==((float *)&pMod, 0) && Event::GetMod(v1, (uint32_t *)&pMod, "pl0000", 0, 0) )
+    pMod = (cModel *)LODWORD(event2->NowFrame_98);
+    if ( FixedFrame::operator==((float *)&pMod, 0) && Event::GetMod(event2, (uint32_t *)&pMod, "pl0000", 0, 0) )
     {
       ModelInfoSetTrans(pMod, 2u, 0);
       ModelInfoSetTrans(pMod, 6u, 0);
     }
   }
-  switch ( v1->NowCut_A0 )
+  switch ( event2->NowCut_A0 )
   {
     case 0:
     case 0xB:
@@ -414,49 +414,49 @@ LABEL_30:
     case 0x10:
     case 0x11:
     case 0x13:
-      pMod = (cModel *)LODWORD(v1->NowFrame_98);
-      if ( FixedFrame::operator==((float *)&pMod, 0) && Event::GetMod(v1, (uint32_t *)&pEvent, "pl0200", 0, 0) )
+      pMod = (cModel *)LODWORD(event2->NowFrame_98);
+      if ( FixedFrame::operator==((float *)&pMod, 0) && Event::GetMod(event2, (uint32_t *)&pEvent, "pl0200", 0, 0) )
         ModelInfoSetTrans((cModel *)pEvent, 1u, 0);
       break;
     default:
-      pMod = (cModel *)LODWORD(v1->NowFrame_98);
-      if ( FixedFrame::operator==((float *)&pMod, 0) && Event::GetMod(v1, (uint32_t *)&pEvent, "pl0200", 0, 0) )
+      pMod = (cModel *)LODWORD(event2->NowFrame_98);
+      if ( FixedFrame::operator==((float *)&pMod, 0) && Event::GetMod(event2, (uint32_t *)&pEvent, "pl0200", 0, 0) )
         ModelInfoSetTrans((cModel *)pEvent, 1u, 1);
       break;
   }
-  if ( v1->NowCut_A0 == 0x2A )
+  if ( event2->NowCut_A0 == 0x2A )
   {
-    pMod = (cModel *)LODWORD(v1->NowFrame_98);
+    pMod = (cModel *)LODWORD(event2->NowFrame_98);
     if ( *(float *)&pMod < 17.0 )
     {
-      if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0200", 0, 0) )
+      if ( Event::GetMod(event2, (uint32_t *)&pEvent, "pl0200", 0, 0) )
         pEvent[2].ChangeNowCut_10C |= 0x40u;
       goto LABEL_76;
     }
     goto LABEL_74;
   }
-  pMod = (cModel *)LODWORD(v1->NowFrame_98);
+  pMod = (cModel *)LODWORD(event2->NowFrame_98);
   if ( FixedFrame::operator==((float *)&pMod, 0) )
   {
 LABEL_74:
-    if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0200", 0, 0) )
+    if ( Event::GetMod(event2, (uint32_t *)&pEvent, "pl0200", 0, 0) )
       pEvent[2].ChangeNowCut_10C &= ~0x40u;
   }
 LABEL_76:
-  if ( v1->NowCut_A0 == 0xB || v1->NowCut_A0 == 0x11 || v1->NowCut_A0 == 0x13 )
+  if ( event2->NowCut_A0 == 0xB || event2->NowCut_A0 == 0x11 || event2->NowCut_A0 == 0x13 )
   {
-    pMod = (cModel *)LODWORD(v1->NowFrame_98);
+    pMod = (cModel *)LODWORD(event2->NowFrame_98);
     if ( FixedFrame::operator==((float *)&pMod, 0) )
     {
-      if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0200", 0, 0) )
+      if ( Event::GetMod(event2, (uint32_t *)&pEvent, "pl0200", 0, 0) )
       {
-        p_ChangeNowCut_10C = &pEvent[2].ChangeNowCut_10C;
+        p_ChangeNowCut2 = &pEvent[2].ChangeNowCut_10C;
         if ( pEvent != (Event *)0xFFFFFCD4 )
         {
           if ( LODWORD(pEvent[3].MatCamOya_50[1][3]) )
           {
             LODWORD(pEvent[3].MatCamOya_50[2][0]) |= 0x4000000u;
-            *(_DWORD *)(p_ChangeNowCut_10C[0x1C] + 4) &= ~2u;
+            *(uint32_t *)(p_ChangeNowCut2[0x1C] + 4) &= ~2u;
           }
         }
       }
@@ -464,30 +464,30 @@ LABEL_76:
   }
   else
   {
-    pMod = (cModel *)LODWORD(v1->NowFrame_98);
+    pMod = (cModel *)LODWORD(event2->NowFrame_98);
     if ( FixedFrame::operator==((float *)&pMod, 0) )
     {
-      if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0200", 0, 0) )
+      if ( Event::GetMod(event2, (uint32_t *)&pEvent, "pl0200", 0, 0) )
       {
-        v8 = &pEvent[2].ChangeNowCut_10C;
+        p_ChangeNowCut = &pEvent[2].ChangeNowCut_10C;
         if ( pEvent != (Event *)0xFFFFFCD4 )
         {
           if ( LODWORD(pEvent[3].MatCamOya_50[1][3]) )
           {
             LODWORD(pEvent[3].MatCamOya_50[2][0]) &= ~0x4000000u;
-            *(_DWORD *)(v8[0x1C] + 4) |= 2u;
+            *(uint32_t *)(p_ChangeNowCut[0x1C] + 4) |= 2u;
           }
         }
       }
     }
   }
-  switch ( v1->NowCut_A0 )
+  switch ( event2->NowCut_A0 )
   {
     case 0x16:
     case 0x1C:
     case 0x25:
     case 0x29:
-      pMod = (cModel *)LODWORD(v1->NowFrame_98);
+      pMod = (cModel *)LODWORD(event2->NowFrame_98);
       if ( FixedFrame::operator==((float *)&pMod, 0) )
       {
         SmdSetTrans(0x27, 0);
@@ -500,7 +500,7 @@ LABEL_76:
       }
       break;
     default:
-      pMod = (cModel *)LODWORD(v1->NowFrame_98);
+      pMod = (cModel *)LODWORD(event2->NowFrame_98);
       if ( FixedFrame::operator==((float *)&pMod, 0) )
       {
         SmdSetTrans(0x27, 1);
@@ -513,33 +513,33 @@ LABEL_76:
       }
       break;
   }
-  pMod = (cModel *)LODWORD(v1->NowFrame_98);
-  v10 = FixedFrame::operator==((float *)&pMod, 0);
-  if ( v1->NowCut_A0 )
+  pMod = (cModel *)LODWORD(event2->NowFrame_98);
+  flag = FixedFrame::operator==((float *)&pMod, 0);
+  if ( event2->NowCut_A0 )
   {
-    if ( v10 && Event::GetMod(v1, (uint32_t *)&pEvent, "pl0200", 0, 0) )
+    if ( flag && Event::GetMod(event2, (uint32_t *)&pEvent, "pl0200", 0, 0) )
       ModelInfoSetTrans((cModel *)pEvent, 5u, 1);
   }
-  else if ( v10 && Event::GetMod(v1, (uint32_t *)&pEvent, "pl0200", 0, 0) )
+  else if ( flag && Event::GetMod(event2, (uint32_t *)&pEvent, "pl0200", 0, 0) )
   {
     ModelInfoSetTrans((cModel *)pEvent, 5u, 0);
   }
-  switch ( v1->NowCut_A0 )
+  switch ( event2->NowCut_A0 )
   {
     case 0:
-      pMod = (cModel *)LODWORD(v1->NowFrame_98);
+      pMod = (cModel *)LODWORD(event2->NowFrame_98);
       if ( FixedFrame::operator==((float *)&pMod, 0) )
       {
-        if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evm8200", 0, 0) )
+        if ( Event::GetMod(event2, (uint32_t *)&pEvent, "evm8200", 0, 0) )
           LOBYTE(pEvent[1].MaxCut_A4) = 0x40;
-        if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evm9300", 0, 0) )
+        if ( Event::GetMod(event2, (uint32_t *)&pEvent, "evm9300", 0, 0) )
         {
           pEvent[1].Name_18[7] = 1;
           pEvent->be_flag_4 |= 0x10u;
         }
-        if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evma100", 0, 0) )
+        if ( Event::GetMod(event2, (uint32_t *)&pEvent, "evma100", 0, 0) )
           pEvent[1].Name_18[7] = 1;
-        if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evma100a", 0, 0) )
+        if ( Event::GetMod(event2, (uint32_t *)&pEvent, "evma100a", 0, 0) )
           pEvent[1].Name_18[7] = 1;
       }
       break;
@@ -560,7 +560,7 @@ LABEL_115:
       break;
     case 0x22:
     case 0x25:
-      pMod = (cModel *)LODWORD(v1->NowFrame_98);
+      pMod = (cModel *)LODWORD(event2->NowFrame_98);
       if ( FixedFrame::operator==((float *)&pMod, 0) )
         GX_SetRenderCommand(0, 0.0, 0);
       break;
@@ -579,9 +579,9 @@ LABEL_115:
     default:
       break;
   }
-  if ( v1->NowCut_A0 == 0x25 )
+  if ( event2->NowCut_A0 == 0x25 )
   {
-    pMod = (cModel *)LODWORD(v1->NowFrame_98);
+    pMod = (cModel *)LODWORD(event2->NowFrame_98);
     if ( FixedFrame::operator==((float *)&pMod, 0) )
       SmdSetTrans(0x5E, 0);
   }
@@ -589,9 +589,9 @@ LABEL_115:
   {
     SmdSetTrans(0x5E, 1);
   }
-  if ( v1->NowCut_A0 == 0x15 )
+  if ( event2->NowCut_A0 == 0x15 )
   {
-    pMod = (cModel *)LODWORD(v1->NowFrame_98);
+    pMod = (cModel *)LODWORD(event2->NowFrame_98);
     if ( FixedFrame::operator==((float *)&pMod, 0) )
       SetSstAddAreaFlag(0);
   }
@@ -600,7 +600,6 @@ LABEL_115:
     SetSstAddAreaFlag(0x800u);
   }
 }
-// E7D868: using guessed type int dword_E7D868;
 
 //======================================================================
 // R233Init
@@ -608,14 +607,14 @@ LABEL_115:
 // 1.1.0 FO: 0x005B79A0 | RVA: 0x005B85A0 | VA: 0x009B85A0 | code: same
 // address taken by: prologSt2
 //======================================================================
-void __cdecl R233Init()
+void R233Init()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  cModel *v1; // eax
-  cModel_vtbl *v2; // edx
-  cEm *v3; // [esp+0h] [ebp-Ch] BYREF
-  cEm *v4; // [esp+4h] [ebp-8h] BYREF
-  cEm *ppEm; // [esp+8h] [ebp-4h] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  cModel *model;
+  cModel_vtbl *v2;
+  cEm *em;
+  cEm *em2;
+  cEm *ppEm;
 
   dword_E7D868 = 0;
   g_R233_work = (R233_WORK_mb *)mem_calloc(0x900u, 0, 0, 1, 0xDu);
@@ -650,35 +649,35 @@ void __cdecl R233Init()
   EventMgr::SetFunc(&EvtMgr, "evt_r20bs99_func", Evt_R20BS00_Func_R233);
   pG->Flags_ROOM_0_174[0] &= ~0x80000000;
   R233ScrTrans_mb(1);
-  if ( getRoomEtcDoor(3u, (cEmDoor **)&v3, 1) && getRoomEtcDoor(8u, (cEmDoor **)&ppEm, 1) )
-    cEmDoor::setDoor((cEmDoor *)v3, (cEmDoor *)ppEm);
+  if ( getRoomEtcDoor(3u, (cEmDoor **)&em, 1) && getRoomEtcDoor(8u, (cEmDoor **)&ppEm, 1) )
+    cEmDoor::setDoor((cEmDoor *)em, (cEmDoor *)ppEm);
   SceExec(0x14u, R233EventS00_mb, 0, 0, SCE_PRIO_2, 0);
   SmdSetTrans(0x51, 1);
   SmdSetTrans(0x52, 0);
   SmdSetTrans(0x53, 0);
-  getRoomEtcDoor(6u, (cEmDoor **)&v4, 1);
-  if ( v4 )
+  getRoomEtcDoor(6u, (cEmDoor **)&em2, 1);
+  if ( em2 )
     cEmDoor::setLock(
-      (cEmDoor *)v4,
+      (cEmDoor *)em2,
       (cModelData *)((char *)pG->pRoom_40 + pG->pRoom_40[0x1F]),
       (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x20],
       0,
       0);
-  getRoomEtcDoor(7u, (cEmDoor **)&v4, 1);
-  if ( v4 )
+  getRoomEtcDoor(7u, (cEmDoor **)&em2, 1);
+  if ( em2 )
     cEmDoor::setLock(
-      (cEmDoor *)v4,
+      (cEmDoor *)em2,
       (cModelData *)((char *)pG->pRoom_40 + pG->pRoom_40[0x1F]),
       (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x20],
       0,
       0);
   SceAtSetEnable(0x8Cu, 1);
-  v1 = SceAtItemModelPtr(0x8Cu);
-  if ( v1 )
+  model = SceAtItemModelPtr(0x8Cu);
+  if ( model )
   {
-    v2 = v1->__vftable;
-    v1->LightInfo_164.EnableMask_50 = v1->LightInfo_164.EnableMask_50 & 0xCF | 0x10;
-    v2->setNoSuspend(v1, 1);
+    v2 = model->__vftable;
+    model->LightInfo_164.EnableMask_50 = model->LightInfo_164.EnableMask_50 & 0xCF | 0x10;
+    v2->setNoSuspend(model, 1);
   }
   SceAtSetEnable(0x8Cu, 0);
   SceAtSetEnable(5u, 0);
@@ -701,7 +700,6 @@ void __cdecl R233Init()
     }
   }
 }
-// E7D868: using guessed type int dword_E7D868;
 
 //======================================================================
 // dynInit_flt_E7D86C_plusPi_7029E0
@@ -714,6 +712,4 @@ void dynInit_flt_E7D86C_plusPi_7029E0()
 {
   flt_E7D86C = flt_82E860 + 3.141592741012573;
 }
-// 82E860: using guessed type float flt_82E860;
-// E7D86C: using guessed type float flt_E7D86C;
 

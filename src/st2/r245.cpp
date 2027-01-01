@@ -18,46 +18,47 @@ float flt_E7DA00; // weak | EXE VA 0x0127A180 (1.1.0: 0x0127DA00) VERIFIED
 // FO: 0x005C5730 | RVA: 0x005C6330 | VA: 0x009C6330 | address: VERIFIED
 // 1.1.0 FO: 0x005C6B50 | RVA: 0x005C7750 | VA: 0x009C7750 | code: same
 // address taken by: R245Init
+// call: void __usercall r245_RopeMove_mb(int a1@<ebx>, int a2@<edi>, int a3@<esi>, int a4)
 //======================================================================
-void __usercall r245_RopeMove_mb(int a1@<ebx>, int a2@<edi>, int a3@<esi>, int a4)
+void r245_RopeMove_mb(int a1, int a2, int a3, int a4)
 {
-  cPlayer *v4; // edi
-  Flags_STOP_0 Flags_STOP_0_170; // esi
-  cPlayer *v6; // esi
-  cObj *v7; // esi
-  cPlayer *v8; // esi
-  double v9; // st7
-  double v10; // st6
-  cPlayer *v11; // esi
-  cObj *v12; // esi
-  float wat; // [esp+10h] [ebp-78h]
-  Vec dst; // [esp+18h] [ebp-70h] BYREF
-  Vec vec; // [esp+24h] [ebp-64h] BYREF
-  Vec newPos; // [esp+30h] [ebp-58h] BYREF
-  Vec newAng; // [esp+3Ch] [ebp-4Ch] BYREF
-  Vec v20; // [esp+48h] [ebp-40h] BYREF
-  float m[3][4]; // [esp+54h] [ebp-34h] BYREF
+  cPlayer *player;
+  Flags_STOP_0 flagsStop;
+  cPlayer *player2;
+  cObj *obj;
+  cPlayer *player3;
+  double v9;
+  double v10;
+  cPlayer *player4;
+  cObj *obj2;
+  float wat;
+  Vec dst;
+  Vec vec;
+  Vec newPos;
+  Vec newAng;
+  Vec vec2;
+  float m[3][4];
 
   vec.x = 5634.0;
   vec.y = 51500.0;
-  v4 = pPL;
+  player = pPL;
   vec.z = -32822.0;
   newAng.x = 0.0;
   newAng.y = flt_82EB30 * -90.0;
   newAng.z = 0.0;
-  Flags_STOP_0_170 = pG->Flags_STOP_0_170;
+  flagsStop = pG->Flags_STOP_0_170;
   KeyStop(0xF12000EFCF1000uLL);
   pG->Flags_STOP_0_170 = 0xFFFFFFFF;
   pG->Flags_STOP_0_170 &= ~SPF_SCE;
   FadeSet(FADE_NO_ROOM, 0, 0xFF000000, 0xAu, 0, 0);
   SceSleep(0xAu);
   SmdSetTrans(0x2F, 0);
-  pG->Flags_STOP_0_170 = Flags_STOP_0_170;
-  v20.z = 0.0;
+  pG->Flags_STOP_0_170 = flagsStop;
+  vec2.z = 0.0;
   FadeSet(FADE_NO_ROOM, 0xFF000000, 0, 0xAu, 0, 0x80000000);
   SceEventStart(0);
-  ((void (__thiscall *)(cPlayer *, int, int, int, int))v4->setRightHand)(v4, 1, a2, a3, a1);
-  cPlWep::setTrans(v4->Wep_7D8, 0, 0);
+  ((void (__thiscall *)(cPlayer *, int, int, int, int))player->setRightHand)(player, 1, a2, a3, a1);
+  cPlWep::setTrans(player->Wep_7D8, 0, 0);
   PlSetHand(1u, 0);
   wat = 0.0;
   if ( a4 )
@@ -66,35 +67,35 @@ void __usercall r245_RopeMove_mb(int a1@<ebx>, int a2@<edi>, int a3@<esi>, int a
     low_RotMatrix(m, &newAng);
     TransMatrix(m, &vec);
     PSMTXMultVec(m, &stru_82EB08, &dst);
-    v11 = pPL;
+    player4 = pPL;
     cModel::setPos(pPL, &dst);
-    cModel::setAng(v11, &newAng);
-    v12 = SetObjSmd(
+    cModel::setAng(player4, &newAng);
+    obj2 = SetObjSmd(
             (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x1F],
             (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x20],
             &vec,
             &newAng,
             0x10u,
             1);
-    if ( !v12 )
+    if ( !obj2 )
       goto LABEL_3;
     pPL->setNoSuspend(pPL, 1);
     cModel::motionSet(pPL, (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x23]), 0xAu, 0, (MOTION_FLAGS_mb)1u, 0);
-    cModel::motionSet(v12, (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x21]), 0xAu, 0, (MOTION_FLAGS_mb)1u, 0);
-    *(_QWORD *)&v20.y = (__int64)MotionGetMaxFrame(&pPL->Motion_1D8);
-    SceSleep(LODWORD(v20.y) - 0x1E);
-    v20.z = -1.7014118e38;
+    cModel::motionSet(obj2, (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x21]), 0xAu, 0, (MOTION_FLAGS_mb)1u, 0);
+    *(uint64_t *)&vec2.y = (int64_t)MotionGetMaxFrame(&pPL->Motion_1D8);
+    SceSleep(LODWORD(vec2.y) - 0x1E);
+    vec2.z = -1.7014118e38;
     FadeSet(FADE_NO_ROOM, 0, 0xFF000000, 0x1Eu, 0, 0);
     SceSleep(0x1Eu);
     pPL->setNoSuspend(pPL, 0);
-    cObjMgr::destroy(&ObjMgr, v12);
+    cObjMgr::destroy(&ObjMgr, obj2);
     newPos.x = 4224.0;
     newPos.y = 51500.0;
-    v8 = pPL;
+    player3 = pPL;
     newPos.z = -32759.0;
     cModel::setPos(pPL, &newPos);
     v9 = 0.0;
-    v20.x = 0.0;
+    vec2.x = 0.0;
     v10 = -1.61;
   }
   else
@@ -103,17 +104,17 @@ void __usercall r245_RopeMove_mb(int a1@<ebx>, int a2@<edi>, int a3@<esi>, int a
     low_RotMatrix(m, &newAng);
     TransMatrix(m, &vec);
     PSMTXMultVec(m, &stru_82EB18, &dst);
-    v6 = pPL;
+    player2 = pPL;
     cModel::setPos(pPL, &dst);
-    cModel::setAng(v6, &newAng);
-    v7 = SetObjSmd(
+    cModel::setAng(player2, &newAng);
+    obj = SetObjSmd(
            (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x1F],
            (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x20],
            &vec,
            &newAng,
            0x10u,
            1);
-    if ( !v7 )
+    if ( !obj )
     {
 LABEL_3:
       cLog::err_nullsubver(0, 0, "R10cTestPosMove : set failed");
@@ -127,39 +128,38 @@ LABEL_3:
       0,
       (MOTION_FLAGS_mb)0x201u,
       0);
-    cModel::motionSet(v7, (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x22]), 0xAu, 0, (MOTION_FLAGS_mb)1u, 0);
-    *(_QWORD *)&v20.y = (__int64)MotionGetMaxFrame(&pPL->Motion_1D8);
-    SceSleep(LODWORD(v20.y) - 0x1E);
-    v20.z = -1.7014118e38;
+    cModel::motionSet(obj, (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x22]), 0xAu, 0, (MOTION_FLAGS_mb)1u, 0);
+    *(uint64_t *)&vec2.y = (int64_t)MotionGetMaxFrame(&pPL->Motion_1D8);
+    SceSleep(LODWORD(vec2.y) - 0x1E);
+    vec2.z = -1.7014118e38;
     FadeSet(FADE_NO_ROOM, 0, 0xFF000000, 0x1Eu, 0, 0);
     SceSleep(0x1Eu);
     pPL->setNoSuspend(pPL, 0);
-    cObjMgr::destroy(&ObjMgr, v7);
+    cObjMgr::destroy(&ObjMgr, obj);
     newPos.x = 6650.0;
     newPos.y = 26500.0;
-    v8 = pPL;
+    player3 = pPL;
     newPos.z = -33167.0;
     cModel::setPos(pPL, &newPos);
     v9 = 0.0;
-    v20.x = 0.0;
+    vec2.x = 0.0;
     v10 = 2.02;
   }
-  v20.y = v10;
-  v20.z = v9;
-  cModel::setAng(v8, &v20);
+  vec2.y = v10;
+  vec2.z = v9;
+  cModel::setAng(player3, &vec2);
   PlSetHand(0, 0);
-  ((void (__thiscall *)(cPlayer *, int, _DWORD))v4->setRightHand)(v4, 1, 0);
-  cPlWep::setTrans(v4->Wep_7D8, 1, 0);
+  ((void (__thiscall *)(cPlayer *, int, uint32_t))player->setRightHand)(player, 1, 0);
+  cPlWep::setTrans(player->Wep_7D8, 1, 0);
   SceEventEnd(0);
   CameraQuasiFPS::setPlayerLocation(&CamCtrl.m_QuasiFPS_278, pPL->mat_C, pPL->pFloor_norm_128);
-  v20.z = 0.0;
+  vec2.z = 0.0;
   FadeSet(FADE_NO_ROOM, 0xFF000000, 0, 0x1Eu, 0, 0x80000000);
   SmdSetTrans(0x2F, 1);
 }
 // 5C7750: could not find valid save-restore pair for ebx
 // 5C7750: could not find valid save-restore pair for edi
 // 5C7750: could not find valid save-restore pair for esi
-// 82EB30: using guessed type float flt_82EB30;
 
 //======================================================================
 // R245EventS00_mb
@@ -167,11 +167,11 @@ LABEL_3:
 // 1.1.0 FO: 0x005C7170 | RVA: 0x005C7D70 | VA: 0x009C7D70 | code: same
 // address taken by: R245Init
 //======================================================================
-void __cdecl R245EventS00_mb()
+void R245EventS00_mb()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  Vec ang; // [esp+Ch] [ebp-1Ch] BYREF
-  Vec pos; // [esp+18h] [ebp-10h] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  Vec ang;
+  Vec pos;
 
   SceEventStart(0);
   FadeSet(FADE_NO_SCENARIO, 0, 0xFF000000, 0, 0, 0);
@@ -198,18 +198,18 @@ void __cdecl R245EventS00_mb()
 // 1.1.0 FO: 0x005C7290 | RVA: 0x005C7E90 | VA: 0x009C7E90 | code: same
 // address taken by: R245Init
 //======================================================================
-void __cdecl Evt_R22AS00_Func_R245(Event *pEvent)
+void Evt_R22AS00_Func_R245(Event *pEvent)
 {
-  Event *v1; // esi
-  int NowCut_A0; // eax
+  Event *event;
+  int NowCut;
 
-  v1 = pEvent;
+  event = pEvent;
   if ( pEvent->FuncType_F0 == 1 )
   {
-    NowCut_A0 = pEvent->NowCut_A0;
-    if ( NowCut_A0 )
+    NowCut = pEvent->NowCut_A0;
+    if ( NowCut )
     {
-      if ( NowCut_A0 == 1 && Event::GetMod(pEvent, (uint32_t *)&pEvent, "wep0200", 0, 0) )
+      if ( NowCut == 1 && Event::GetMod(pEvent, (uint32_t *)&pEvent, "wep0200", 0, 0) )
       {
         Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
         pEvent->be_flag_4 |= 2u;
@@ -222,7 +222,7 @@ void __cdecl Evt_R22AS00_Func_R245(Event *pEvent)
         Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
         pEvent->be_flag_4 &= ~2u;
       }
-      if ( v1->NowFrame_98 >= 2.0 && !dword_E7D9FC )
+      if ( event->NowFrame_98 >= 2.0 && !dword_E7D9FC )
       {
         FadeSet_0(1, 0x14u, 0);
         dword_E7D9FC = 1;
@@ -230,7 +230,6 @@ void __cdecl Evt_R22AS00_Func_R245(Event *pEvent)
     }
   }
 }
-// E7D9FC: using guessed type int dword_E7D9FC;
 
 //======================================================================
 // r245_EleDown_mb
@@ -238,14 +237,14 @@ void __cdecl Evt_R22AS00_Func_R245(Event *pEvent)
 // 1.1.0 FO: 0x005C7390 | RVA: 0x005C7F90 | VA: 0x009C7F90 | code: same
 // address taken by: R245Init
 //======================================================================
-void __cdecl r245_EleDown_mb()
+void r245_EleDown_mb()
 {
-  unsigned int i; // esi
-  cObjScr *ObjPtr; // eax
-  cObjScr *v2; // eax
-  cObjScr *v3; // eax
-  cObjScr *v4; // eax
-  float v5; // [esp+Ch] [ebp-4h]
+  uint32_t i;
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  cObjScr *scrObj2;
+  cObjScr *scrObj3;
+  float v5;
 
   pPL->setNoSuspend(pPL, 1);
   SceEventStart(0);
@@ -271,9 +270,9 @@ void __cdecl r245_EleDown_mb()
     pPL->pos_94.y = -3500.0;
     pPL->pos_94.x = 15430.0;
     pPL->pos_94.z = -38962.0;
-    v2 = SmdGetObjPtr(0x4F);
-    if ( v2 )
-      v2->pos_94.y = -3500.0;
+    scrObj = SmdGetObjPtr(0x4F);
+    if ( scrObj )
+      scrObj->pos_94.y = -3500.0;
     FadeSet(FADE_NO_ROOM, 0xFF000000, 0, 0xFu, 0, 0x80000000);
     CameraControl::CutCall(&CamCtrl, 3);
     while ( pPL->pos_94.y > -8500.0 )
@@ -281,16 +280,16 @@ void __cdecl r245_EleDown_mb()
       SceSleep(1u);
       v5 = v5 + (100.0 - v5) * 0.1000000014901161;
       pPL->pos_94.y = pPL->pos_94.y - v5;
-      v3 = SmdGetObjPtr(0x4F);
-      if ( v3 )
-        v3->pos_94.y = v3->pos_94.y - v5;
+      scrObj2 = SmdGetObjPtr(0x4F);
+      if ( scrObj2 )
+        scrObj2->pos_94.y = scrObj2->pos_94.y - v5;
     }
     SndStop(dword_E7D9F8, 0);
     SndCall(6u, 1u, &pPL->pos_94, 0, 0, 0);
     pPL->pos_94.y = -8500.0;
-    v4 = SmdGetObjPtr(0x4F);
-    if ( v4 )
-      v4->pos_94.y = -8500.0;
+    scrObj3 = SmdGetObjPtr(0x4F);
+    if ( scrObj3 )
+      scrObj3->pos_94.y = -8500.0;
     SceSleep(0xFu);
     pG->Flags_DISP_0_58 &= ~DPF_SHADOW;
     SceEventEnd(0);
@@ -305,14 +304,14 @@ void __cdecl r245_EleDown_mb()
 // 1.1.0 FO: 0x005C76C0 | RVA: 0x005C82C0 | VA: 0x009C82C0 | code: same
 // address taken by: R245Init
 //======================================================================
-void __cdecl r245_EleUp_mb()
+void r245_EleUp_mb()
 {
-  unsigned int i; // esi
-  cObjScr *ObjPtr; // eax
-  cObjScr *v2; // eax
-  cObjScr *v3; // eax
-  cObjScr *v4; // eax
-  float v5; // [esp+Ch] [ebp-4h]
+  uint32_t i;
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  cObjScr *scrObj2;
+  cObjScr *scrObj3;
+  float v5;
 
   pPL->setNoSuspend(pPL, 1);
   SceEventStart(0);
@@ -338,9 +337,9 @@ void __cdecl r245_EleUp_mb()
     pPL->pos_94.y = 21500.0;
     pPL->pos_94.x = 15430.0;
     pPL->pos_94.z = -38962.0;
-    v2 = SmdGetObjPtr(0x4F);
-    if ( v2 )
-      v2->pos_94.y = 21500.0;
+    scrObj = SmdGetObjPtr(0x4F);
+    if ( scrObj )
+      scrObj->pos_94.y = 21500.0;
     FadeSet(FADE_NO_ROOM, 0xFF000000, 0, 0xFu, 0, 0x80000000);
     CameraControl::CutCall(&CamCtrl, 5);
     while ( pPL->pos_94.y < 26500.0 )
@@ -348,16 +347,16 @@ void __cdecl r245_EleUp_mb()
       SceSleep(1u);
       v5 = v5 + (100.0 - v5) * 0.1000000014901161;
       pPL->pos_94.y = pPL->pos_94.y + v5;
-      v3 = SmdGetObjPtr(0x4F);
-      if ( v3 )
-        v3->pos_94.y = v3->pos_94.y + v5;
+      scrObj2 = SmdGetObjPtr(0x4F);
+      if ( scrObj2 )
+        scrObj2->pos_94.y = scrObj2->pos_94.y + v5;
     }
     SndStop(dword_E7D9F8, 0);
     SndCall(6u, 1u, &pPL->pos_94, 0, 0, 0);
     pPL->pos_94.y = 26500.0;
-    v4 = SmdGetObjPtr(0x4F);
-    if ( v4 )
-      v4->pos_94.y = 26500.0;
+    scrObj3 = SmdGetObjPtr(0x4F);
+    if ( scrObj3 )
+      scrObj3->pos_94.y = 26500.0;
     SceSleep(0xFu);
     pG->Flags_DISP_0_58 &= ~DPF_SHADOW;
     SceEventEnd(0);
@@ -372,10 +371,10 @@ void __cdecl r245_EleUp_mb()
 // 1.1.0 FO: 0x005C79F0 | RVA: 0x005C85F0 | VA: 0x009C85F0 | code: same
 // address taken by: prologSt2
 //======================================================================
-void __cdecl R245Init()
+void R245Init()
 {
-  cObjScr *ObjPtr; // eax
-  cObjScr *v1; // eax
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
 
   dword_E7D9FC = 0;
   SceAtDataSet_exec(2u, SCE_LEVEL_ANY, 0, r245_RopeMove_mb, 0, 1u);
@@ -392,12 +391,11 @@ void __cdecl R245Init()
     ObjPtr = SmdGetObjPtr(0x4F);
     if ( ObjPtr )
       ObjPtr->be_flag_4 |= 0x20u;
-    v1 = SmdGetObjPtr(0x4F);
-    if ( v1 )
-      v1->pos_94.y = -8500.0;
+    scrObj = SmdGetObjPtr(0x4F);
+    if ( scrObj )
+      scrObj->pos_94.y = -8500.0;
   }
 }
-// E7D9FC: using guessed type int dword_E7D9FC;
 
 //======================================================================
 // uses_cRoomData_getRoomSavePtr_5C7300
@@ -406,22 +404,22 @@ void __cdecl R245Init()
 // name: GUESS (was unnamed in the original listing)
 // called by: r335_em_reset_task_mb, noxref_5C88D0, noxref_5C8920
 //======================================================================
-ROOM_SAVE_DATA *__cdecl uses_cRoomData_getRoomSavePtr_5C7300(char a1)
+ROOM_SAVE_DATA *uses_cRoomData_getRoomSavePtr_5C7300(char a1)
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  ROOM_SAVE_DATA *v2; // eax
-  ROOM_SAVE_DATA *result; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
+  ROOM_SAVE_DATA *roomSave;
+  ROOM_SAVE_DATA *result;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   if ( (a1 & 1) != 0 )
     RoomSavePtr->save_flg_4[0] |= 0x200000u;
   else
     RoomSavePtr->save_flg_4[0] &= ~0x200000u;
-  v2 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
+  roomSave = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   if ( (a1 & 2) != 0 )
-    v2->save_flg_4[0] |= 0x100000u;
+    roomSave->save_flg_4[0] |= 0x100000u;
   else
-    v2->save_flg_4[0] &= ~0x100000u;
+    roomSave->save_flg_4[0] &= ~0x100000u;
   result = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   if ( (a1 & 4) != 0 )
     result->save_flg_4[0] |= 0x80000u;
@@ -439,16 +437,16 @@ ROOM_SAVE_DATA *__cdecl uses_cRoomData_getRoomSavePtr_5C7300(char a1)
 //======================================================================
 int r245_getResetNum()
 {
-  int v0; // esi
-  bool v1; // zf
-  int result; // eax
+  int v0;
+  bool flag;
+  int result;
 
   v0 = (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x200000) != 0;
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x100000) != 0 )
     v0 += 2;
-  v1 = (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x80000) == 0;
+  flag = (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x80000) == 0;
   result = v0 + 4;
-  if ( v1 )
+  if ( flag )
     return v0;
   return result;
 }
@@ -461,10 +459,10 @@ int r245_getResetNum()
 //======================================================================
 ROOM_SAVE_DATA *noxref_5C88D0()
 {
-  char v0; // al
+  char r245GetResetNumRet;
 
-  v0 = r245_getResetNum();
-  return uses_cRoomData_getRoomSavePtr_5C7300(v0 + 1);
+  r245GetResetNumRet = r245_getResetNum();
+  return uses_cRoomData_getRoomSavePtr_5C7300(r245GetResetNumRet + 1);
 }
 
 //======================================================================
@@ -473,18 +471,19 @@ ROOM_SAVE_DATA *noxref_5C88D0()
 // 1.1.0 FO: 0x005C7CF0 | RVA: 0x005C88F0 | VA: 0x009C88F0 | code: same
 // name: LIKELY (was uses_setEm_matUpdate_5C74D0; identical copy in st3/r300.cpp)
 // called by: noxref_5C8920
+// call: cEm *__usercall r245_emset@<eax>(uint32_t a1@<eax>)
 //======================================================================
-cEm *__usercall r245_emset@<eax>(uint32_t a1@<eax>)
+cEm *r245_emset(uint32_t a1)
 {
-  cEm *result; // eax
-  cEm *v2; // esi
+  cEm *result;
+  cEm *em;
 
   result = setEm(a1, 0xFFFFFFFF, 1, 1, 1);
-  v2 = result;
+  em = result;
   if ( result )
   {
     result->__vftable[1].matUpdate(result);
-    return v2;
+    return em;
   }
   return result;
 }
@@ -497,42 +496,42 @@ cEm *__usercall r245_emset@<eax>(uint32_t a1@<eax>)
 //======================================================================
 void *noxref_5C8920()
 {
-  void *result; // eax
-  uint32_t v1; // eax
-  char v2; // al
+  void *result;
+  uint32_t v1;
+  char r245GetResetNumRet;
 
   result = (void *)r245_getResetNum();
-  switch ( (unsigned int)result )
+  switch ( (uint32_t)result )
   {
-    case 0u:
+    case 0:
       v1 = 0x44;
       goto LABEL_10;
-    case 1u:
+    case 1:
       v1 = 0x3C;
       goto LABEL_10;
-    case 2u:
+    case 2:
       v1 = 0xA;
       goto LABEL_10;
-    case 3u:
+    case 3:
       v1 = 0x3E;
       goto LABEL_10;
-    case 4u:
+    case 4:
       v1 = 0xC;
       goto LABEL_10;
-    case 5u:
+    case 5:
       v1 = 0x4C;
       goto LABEL_10;
-    case 6u:
+    case 6:
       v1 = 0x3D;
       goto LABEL_10;
-    case 7u:
+    case 7:
       v1 = 0x4F;
 LABEL_10:
       result = r245_emset(v1);
       if ( result )
       {
-        v2 = r245_getResetNum();
-        result = uses_cRoomData_getRoomSavePtr_5C7300(v2 + 1);
+        r245GetResetNumRet = r245_getResetNum();
+        result = uses_cRoomData_getRoomSavePtr_5C7300(r245GetResetNumRet + 1);
       }
       break;
     default:
@@ -552,6 +551,4 @@ void dynInit_flt_E7DA00_plusPi_702BE0()
 {
   flt_E7DA00 = flt_82EB2C + 3.141592741012573;
 }
-// 82EB2C: using guessed type float flt_82EB2C;
-// E7DA00: using guessed type float flt_E7DA00;
 

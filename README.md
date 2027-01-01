@@ -1,5 +1,11 @@
 # Resident Evil 4 UHD - PC analysis and decompilation
 
+[![Stars](https://img.shields.io/github/stars/YEMENI-modder/Re4Uhd?style=flat&label=stars&color=c9a227)](https://github.com/YEMENI-modder/Re4Uhd/stargazers)
+[![Views](https://hits.sh/github.com/YEMENI-modder/Re4Uhd.svg?label=views)](https://hits.sh/github.com/YEMENI-modder/Re4Uhd/)
+[![Forks](https://img.shields.io/github/forks/YEMENI-modder/Re4Uhd?style=flat&label=forks)](https://github.com/YEMENI-modder/Re4Uhd/forks)
+[![Issues](https://img.shields.io/github/issues/YEMENI-modder/Re4Uhd?style=flat&label=issues)](https://github.com/YEMENI-modder/Re4Uhd/issues)
+[![Last update](https://img.shields.io/github/last-commit/YEMENI-modder/Re4Uhd?style=flat&label=updated)](https://github.com/YEMENI-modder/Re4Uhd/commits)
+
 **English** | [العربية](README.ar.md)
 
 An analysis and breakdown of `bio4-106.c`, the Hex-Rays output of `bio4.exe` from Resident Evil 4 UHD (Steam). The single file has been split into files and folders that follow the layout of [adonis-singh/re4](https://github.com/adonis-singh/re4): one file per room, one folder per enemy and weapon. Every function carries its address in **both versions of the game, 1.0.6 and 1.1.0**.
@@ -7,13 +13,45 @@ An analysis and breakdown of `bio4-106.c`, the Hex-Rays output of `bio4.exe` fro
 > [!IMPORTANT]
 > **This repository does not claim to be the game's source code.** It is only an analysis and breakdown of `bio4-106.c`. It contains no source from Capcom: the code here was generated from the EXE by a decompiler. The file layout and many of the names are inferred and may be wrong.
 
-It is a reference for modders and for anyone who wants to understand how the game works. **It does not build a working game**, because Hex-Rays output uses notation that no compiler accepts, such as `__usercall`.
+It is a reference for modders and for anyone who wants to understand how the game works. **`src/` does not build a working game**, because Hex-Rays output uses notation that no compiler accepts, such as `__usercall`.
+
+[In numbers](#in-numbers) · [What you can do](#what-you-can-do-with-it) · [Contents](#contents) · [Reading a function](#how-to-read-a-function) · [Address math](#address-math) · [Getting started](#getting-started) · [Documentation](#documentation) · [Trust](#how-far-to-trust-it) · [Questions](#questions) · [Credits](#credits)
+
+## In numbers
+
+| | |
+|---|---|
+| Functions | 18,639 in 738 files |
+| Functions with a name | 17,549. 88% have a name that says something certain or likely, 6% a guess |
+| Functions with a checked address | 18,637 in 1.0.6, and all of them in 1.1.0 |
+| Functions with a one-line description | 455 |
+| Functions rewritten in readable C++ | 52 |
+| Globals | 8,085 |
+| Structs and fields | 817 structs, 8,503 fields |
+| Constants | 2,318 |
+| Calls between functions | 66,327 |
+| Free space for new code | 12,952 areas, 1.38 MB (1.0.6) |
+
+## What you can do with it
+
+| You want to | Start here |
+|---|---|
+| Change weapon damage, prices or ammo | [docs/modding.md](docs/modding.md) and [docs/enemies-and-weapons.md](docs/enemies-and-weapons.md) |
+| Understand how damage, drops or the merchant work | [`clean/`](clean) |
+| Find the function behind something in the game | `python tools/find.py "drop"`. It searches names and descriptions |
+| Find the code of a room or an enemy | `src/st1/r100.cpp` is room 100, `src/em2b` is El Gigante. See [docs/rooms.md](docs/rooms.md) |
+| Write new code into the EXE | [docs/patching.md](docs/patching.md), then [docs/caves.md](docs/caves.md) |
+| Move a patch from 1.0.6 to 1.1.0 | [docs/versions.md](docs/versions.md) and the address tables below |
+| Write a DLL mod or a trainer | [`include/`](include) for the structs, and RVA addresses |
+| Open an `.lfs` or `.rel` file | `tools/lfs.py` and `tools/rel.py` |
+| Name the functions in your IDA database | `tools/ida_apply.py` |
 
 ## Contents
 
 | Folder | What is in it |
 |---|---|
 | [`src/`](src) | The decompiled code: 18,639 functions in 738 files, 259 of them rooms |
+| [`clean/`](clean) | 52 important functions rewritten as readable C++ that compiles, and tested against the EXE |
 | [`include/`](include) | 817 struct definitions, enum values and function declarations |
 | [`docs/`](docs) | Engine overview, addresses, modding guide and indexes |
 | [`tools/`](tools) | Python tools: search, address conversion, disassembly, code caves, LFS and REL files, naming functions in IDA |
@@ -35,16 +73,67 @@ It is a reference for modders and for anyone who wants to understand how the gam
 
 ```cpp
 //======================================================================
-// SubScreenOpen
-// FO: 0x00365FD0 | RVA: 0x00366BD0 | VA: 0x00766BD0 | address: VERIFIED
-// 1.1.0 FO: 0x00366F50 | RVA: 0x00367B50 | VA: 0x00767B50 | code: same
-// called by: R120Event, R129EventS20_mb, R20bDoorCheck, R21aDoorCheck, ...
+// cItemMgr::arm
+// FO: 0x00306A80 | RVA: 0x00307680 | VA: 0x00707680 | address: VERIFIED
+// 1.1.0 FO: 0x003074A0 | RVA: 0x003080A0 | VA: 0x007080A0 | code: same
+// called by: LvUpConfirm::move, PieceCommand::move, R22C_WORK::weaponSelect, SellConfirm::move, ...
+// does: Equips a weapon or grenade and copies its four upgrade levels into pG.
+// call: __thiscall
 //======================================================================
 ```
 
 - **FO** is the position in the file (HxD). **VA** is the address in IDA. While the game runs, use `bio4.exe+RVA`, because the module can load at a different base.
 - The first address line is for 1.0.6, and the second for **1.1.0**. `code: changed` means that the function differs between the two, and `same` that it does not.
+- **does** says what the function does. 455 functions have it, listed in [docs/key-functions.md](docs/key-functions.md).
+- **call** appears when the function is not a plain `__cdecl`. You need it to call or hook the function.
 - **address** is how far the address can be trusted: `VERIFIED`, then `LIKELY`, `WEAK` and `UNKNOWN`. See [docs/addresses.md](docs/addresses.md).
+
+## Address math
+
+| Name | Meaning | Where you use it |
+|---|---|---|
+| **FO** | Position of the byte in the file | HxD |
+| **RVA** | Distance from the start of the program in memory | The running game: `bio4.exe+RVA` |
+| **VA** | `RVA + 0x400000` | IDA, Ghidra |
+
+**Each section has its own difference, and it is not the same in the two versions.** Find the section your address falls in, then use its formula.
+
+### `bio4.exe` 1.0.6
+
+| Section | RVA starts | FO starts | FO ends | Formula |
+|---|---|---|---|---|
+| `.text` | `0x1000` | `0x400` | `0x705400` | `FO = RVA - 0xC00` |
+| `PSFD00` | `0x706000` | `0x705400` | `0x708A00` | `FO = RVA - 0xC00` |
+| `.rdata` | `0x70A000` | `0x708A00` | `0x7F0A00` | `FO = RVA - 0x1600` |
+| `.data` | `0x7F2000` | `0x7F0A00` | `0x846C00` | `FO = RVA - 0x1600` |
+| `.idata` | `0x130C000` | `0x846C00` | `0x848C00` | `FO = RVA - 0xAC5400` |
+| `.rsrc` | `0x130E000` | `0x848C00` | `0x84B400` | `FO = RVA - 0xAC5400` |
+| `.reloc` | `0x1311000` | `0x84B400` | `0x8B2800` | `FO = RVA - 0xAC5C00` |
+
+### `bio4.exe` 1.1.0
+
+| Section | RVA starts | FO starts | FO ends | Formula |
+|---|---|---|---|---|
+| `.text` | `0x1000` | `0x400` | `0x706600` | `FO = RVA - 0xC00` |
+| `PSFD00` | `0x708000` | `0x706600` | `0x709C00` | `FO = RVA - 0x1A00` |
+| `.rdata` | `0x70C000` | `0x709C00` | `0x7F0600` | `FO = RVA - 0x2400` |
+| `.data` | `0x7F3000` | `0x7F0600` | `0x849000` | `FO = RVA - 0x2A00` |
+| `.idata` | `0x1310000` | `0x849000` | `0x84B000` | `FO = RVA - 0xAC7000` |
+| `.rsrc` | `0x1312000` | `0x84B000` | `0x84D800` | `FO = RVA - 0xAC7000` |
+| `.reloc` | `0x1315000` | `0x84D800` | `0x8B4E00` | `FO = RVA - 0xAC7800` |
+
+To go from HxD back to memory, turn it around: `RVA = FO + difference`. Choose the section by the FO columns.
+
+**Example:** the damage of the Red9 (weapon 3) on Ganados, 150 in both versions.
+
+```
+1.0.6   VA 0xBFF1C4   RVA 0x7FF1C4   .data   0x7FF1C4 - 0x1600 = FO 0x7FDBC4
+1.1.0   VA 0xC001C4   RVA 0x8001C4   .data   0x8001C4 - 0x2A00 = FO 0x7FD7C4
+```
+
+- `FO = RVA - 0xC00` is for code only. On tables and globals it gives the wrong place.
+- The end of `.data` exists only in memory: globals with an RVA of `0x848200` and up in 1.0.6, or `0x84BA00` and up in 1.1.0, have no FO and cannot be edited in the file.
+- `python tools/addr.py` does all of this for you. Add `--ver 1.1.0` for the other version.
 
 ## Getting started
 
@@ -68,6 +157,20 @@ python tools/addr.py 0x005B1960
 python tools/find.py --ver 1.1.0 GetWepDmVal
 ```
 
+### The tools
+
+| Tool | What it does |
+|---|---|
+| `check_exe.py` | Says which version your EXE is |
+| `find.py` | Searches functions, globals, fields, constants, flags, items and rooms, and shows code and calls |
+| `addr.py` | Converts between FO, RVA and VA, and says what is there |
+| `disasm.py` | Shows the instructions of a function, with names |
+| `caves.py` | Finds free space and prepares the jump |
+| `lfs.py` | Unpacks and packs `.lfs` files |
+| `rel.py` | Unpacks `.rel` modules |
+| `ida_apply.py` | Names functions and globals in IDA |
+| `check_repo.py` | Checks that the repository is consistent after an edit |
+
 Then read the [modding guide](docs/modding.md). It lists the main functions and tables by topic, such as damage, prices, enemies and items.
 
 ## Documentation
@@ -75,6 +178,7 @@ Then read the [modding guide](docs/modding.md). It lists the main functions and 
 | File | Topic |
 |---|---|
 | [docs/overview.md](docs/overview.md) | How the engine is organised and where to start reading |
+| [docs/key-functions.md](docs/key-functions.md) | 455 useful functions, one line on what each does |
 | [docs/modding.md](docs/modding.md) | Functions and tables for mods, with addresses |
 | [docs/addresses.md](docs/addresses.md) | FO, RVA and VA, and the trust levels |
 | [docs/versions.md](docs/versions.md) | Differences between 1.0.6 and 1.1.0 |
@@ -101,6 +205,32 @@ Addresses belong to these two files only:
 | 1.1.0 | 9,135,568 bytes | `27bb4414d2f9903a7b61ef08019310b0` |
 
 Despite the name of `bio4-106.c`, its code is that of 1.1.0. The two versions are almost the same: 216 of the 18,639 functions differ. See [docs/versions.md](docs/versions.md).
+
+## How far to trust it
+
+| What | How it was checked | Result |
+|---|---|---|
+| Function addresses | Matched with the bytes of both EXEs | 18,625 `VERIFIED`, 12 `LIKELY` in 1.0.6 |
+| The cleaning of `src/` | A second script undid it and compared every function | 0 differences |
+| `clean/` | Run next to the original machine code in a CPU emulator | 0 differences in 539,029 comparisons on 1.0.6 and 443,029 on 1.1.0 |
+| Struct offsets | Compiled with g++ as 32-bit | Pass |
+| `lfs.py` | Its output was unpacked with the game's own code in an emulator | 48 of 48 files |
+| `rel.py` | Only on modules made for the test | Not tried on files of the game |
+| `ida_apply.py` | Only with a stand-in for IDA | Not tried inside IDA |
+
+Nothing here has been fully tested in the running game. Some names are guesses. Details are in [docs/method.md](docs/method.md) and [docs/status.md](docs/status.md).
+
+## Questions
+
+**Can I build the game from this?** No. `src/` is for reading. Only the 52 functions in `clean/` and the headers compile.
+
+**Which version should I use?** Check yours with `tools/check_exe.py`. Every function has its address in both.
+
+**Why does my address not work in Cheat Engine?** Windows may load the game at another base. Write `bio4.exe+RVA`, not the VA.
+
+**Why are there still names like `v4`?** About 32,500 variables have no clear meaning in the code, so they were left alone.
+
+**I found a wrong name or address.** Open an [issue](https://github.com/YEMENI-modder/Re4Uhd/issues) with the function and what shows that it is wrong. How to edit and check the repository is in [docs/status.md](docs/status.md).
 
 ## Credits
 

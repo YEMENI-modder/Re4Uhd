@@ -19,9 +19,9 @@ TexRenderMng *g_pl0a_texRenderMgr; // idb | EXE VA 0x00C79A98 (1.1.0: 0x00C7D318
 // 1.1.0 FO: 0x004FDFF0 | RVA: 0x004FEBF0 | VA: 0x008FEBF0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pl0a_wep07_r3_set10(cPlayer *a1)
+void pl0a_wep07_r3_set10(cPlayer *player)
 {
-  cModel::motionMove(a1);
+  cModel::motionMove(player);
 }
 
 //======================================================================
@@ -30,10 +30,10 @@ void __cdecl pl0a_wep07_r3_set10(cPlayer *a1)
 // 1.1.0 FO: 0x004FE000 | RVA: 0x004FEC00 | VA: 0x008FEC00 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pl0a_wep07_r3_fire10(cPlayer *a1)
+void pl0a_wep07_r3_fire10(cPlayer *player)
 {
-  if ( cModel::motionMove(a1) )
-    *(_DWORD *)&a1->r_no_0_FC = 0x10600;
+  if ( cModel::motionMove(player) )
+    *(uint32_t *)&player->r_no_0_FC = 0x10600;
 }
 
 //======================================================================
@@ -41,8 +41,9 @@ void __cdecl pl0a_wep07_r3_fire10(cPlayer *a1)
 // FO: 0x004FCDC0 | RVA: 0x004FD9C0 | VA: 0x008FD9C0 | address: VERIFIED
 // 1.1.0 FO: 0x004FE030 | RVA: 0x004FEC30 | VA: 0x008FEC30 | code: same
 // called by: pl0a_wep07_r2_set
+// call: void __usercall pl0a_wepDown(cPlayer *pEm@<esi>)
 //======================================================================
-void __usercall pl0a_wepDown(cPlayer *pEm@<esi>)
+void pl0a_wepDown(cPlayer *pEm)
 {
   cModel::motionMove(pEm);
   if ( dmMotCk() )
@@ -56,12 +57,12 @@ void __usercall pl0a_wepDown(cPlayer *pEm@<esi>)
       (MOTION_FLAGS_mb)5u,
       0.0,
       0);
-    *(_DWORD *)&pEm->r_no_0_FC = 0x20000;
+    *(uint32_t *)&pEm->r_no_0_FC = 0x20000;
   }
   else
   {
     pEm->m_Frame_544 = 0.0;
-    *(_DWORD *)&pEm->r_no_0_FC = 0x1000000;
+    *(uint32_t *)&pEm->r_no_0_FC = 0x1000000;
     pEm->m_Hokan_549 = 0xF;
   }
 }
@@ -72,21 +73,21 @@ void __usercall pl0a_wepDown(cPlayer *pEm@<esi>)
 // 1.1.0 FO: 0x004FE0B0 | RVA: 0x004FECB0 | VA: 0x008FECB0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pl0a_wep07_r3_ready00(cPlayer *a1)
+void pl0a_wep07_r3_ready00(cPlayer *pEm)
 {
-  cPlWep *Wep_7D8; // eax
-  double v3; // st6
-  cPlNeck *Neck_7DC; // ecx
-  MOTION_FLAGS_mb v5; // cx
-  char *v6; // [esp-1Ch] [ebp-24h]
-  float a1a; // [esp+10h] [ebp+8h]
-  float a1b; // [esp+10h] [ebp+8h]
-  float a1c; // [esp+10h] [ebp+8h]
+  cPlWep *Wep;
+  double v3;
+  cPlNeck *Neck;
+  MOTION_FLAGS_mb attr;
+  char *pOption;
+  float a1a;
+  float a1b;
+  float a1c;
 
-  Wep_7D8 = a1->Wep_7D8;
-  a1->m_Work1_42C = 0;
-  Wep_7D8->m_ShotTimer_23 = 0;
-  a1->Wep_7D8->m_CenterY_2C = 0.0;
+  Wep = pEm->Wep_7D8;
+  pEm->m_Work1_42C = 0;
+  Wep->m_ShotTimer_23 = 0;
+  pEm->Wep_7D8->m_CenterY_2C = 0.0;
   a1a = CameraControl::getCameraPitch(&CamCtrl);
   v3 = a1a;
   if ( a1a > 0.0 )
@@ -94,7 +95,7 @@ void __cdecl pl0a_wep07_r3_ready00(cPlayer *a1)
     a1b = v3 + v3;
     v3 = a1b;
   }
-  a1->Wep_7D8->m_CenterX_28 = v3;
+  pEm->Wep_7D8->m_CenterX_28 = v3;
   a1c = v3 * 0.6366197546520227;
   m3r.m_Val1_4 = a1c;
   m3r.m_Val0_0 = a1c;
@@ -105,19 +106,18 @@ void __cdecl pl0a_wep07_r3_ready00(cPlayer *a1)
     wep_pitch.x = v3 * 0.6366197546520227;
     wep_pitch.z = 0.0;
   }
-  Neck_7DC = a1->Neck_7DC;
-  a1->m_Fwork0_448 = 0.0;
-  cPlNeck::init(Neck_7DC, 0, 0, 0);
-  a1->Wep_7D8->m_CamAdjY_30 = CameraControl::getCameraDirection(&CamCtrl);
-  v5 = 4;
-  if ( (a1->stat_468 & 0x40) == 0 )
-    v5 = 5;
-  v6 = (char *)pG->pOption_50 + pG->pOption_50[0x8F];
-  cMot3::set(&mot3, a1, (uint32_t)v6, (uint32_t)v6, (uint32_t)v6, 0, 3u, PUSH, v5, 0);
+  Neck = pEm->Neck_7DC;
+  pEm->m_Fwork0_448 = 0.0;
+  cPlNeck::init(Neck, 0, 0, 0);
+  pEm->Wep_7D8->m_CamAdjY_30 = CameraControl::getCameraDirection(&CamCtrl);
+  attr = 4;
+  if ( (pEm->stat_468 & 0x40) == 0 )
+    attr = 5;
+  pOption = (char *)pG->pOption_50 + pG->pOption_50[0x8F];
+  cMot3::set(&mot3, pEm, (uint32_t)pOption, (uint32_t)pOption, (uint32_t)pOption, 0, 3u, PUSH, attr, 0);
   cMot3::move(&mot3, m3r.m_Val0_0);
-  a1->r_no_3_FF = 1;
+  pEm->r_no_3_FF = 1;
 }
-// E224B0: using guessed type int WPadMode;
 
 //======================================================================
 // pl0a_wep07_r3_ready10
@@ -125,15 +125,15 @@ void __cdecl pl0a_wep07_r3_ready00(cPlayer *a1)
 // 1.1.0 FO: 0x004FE210 | RVA: 0x004FEE10 | VA: 0x008FEE10 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pl0a_wep07_r3_ready10(cPlayer *a1)
+void pl0a_wep07_r3_ready10(cPlayer *pEm)
 {
-  if ( a1->Motion_1D8.Seq_frame_B8 >= 5.0 )
-    PlWepLockCtrl(a1, 0);
-  if ( cModel::motionMove(a1) )
-    *(_DWORD *)&a1->r_no_0_FC = 0x10600;
+  if ( pEm->Motion_1D8.Seq_frame_B8 >= 5.0 )
+    PlWepLockCtrl(pEm, 0);
+  if ( cModel::motionMove(pEm) )
+    *(uint32_t *)&pEm->r_no_0_FC = 0x10600;
   m3r.m_Val0_0 = m3r.m_Delay_8 * m3r.m_Val0_0 + (1.0 - m3r.m_Delay_8) * m3r.m_Val1_4;
   cMot3::move(&mot3, m3r.m_Val0_0);
-  cPlWaist::set(a1->Waist_7E0, 0.0, 0.40000001);
+  cPlWaist::set(pEm->Waist_7E0, 0.0, 0.40000001);
 }
 
 //======================================================================
@@ -142,13 +142,13 @@ void __cdecl pl0a_wep07_r3_ready10(cPlayer *a1)
 // 1.1.0 FO: 0x004FE2D0 | RVA: 0x004FEED0 | VA: 0x008FEED0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pl0a_wep07_r3_ready20(cPlayer *a1)
+void pl0a_wep07_r3_ready20(cPlayer *pEm)
 {
-  if ( MotionMove(a1, 0) )
-    *(_DWORD *)&a1->r_no_0_FC = 0x10600;
+  if ( MotionMove(pEm, 0) )
+    *(uint32_t *)&pEm->r_no_0_FC = 0x10600;
   m3r.m_Val0_0 = m3r.m_Delay_8 * m3r.m_Val0_0 + (1.0 - m3r.m_Delay_8) * m3r.m_Val1_4;
   cMot3::move(&mot3, m3r.m_Val0_0);
-  cPlWaist::set(a1->Waist_7E0, 0.0, 0.40000001);
+  cPlWaist::set(pEm->Waist_7E0, 0.0, 0.40000001);
 }
 
 //======================================================================
@@ -157,11 +157,11 @@ void __cdecl pl0a_wep07_r3_ready20(cPlayer *a1)
 // 1.1.0 FO: 0x004FE370 | RVA: 0x004FEF70 | VA: 0x008FEF70 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pl0a_wep07_r3_set00(cPlayer *a1)
+void pl0a_wep07_r3_set00(cPlayer *pEm)
 {
   cMot3::set(
     &mot3,
-    a1,
+    pEm,
     (uint32_t)pG->pOption_50 + pG->pOption_50[0x91],
     (uint32_t)pG->pOption_50 + pG->pOption_50[0x93],
     (uint32_t)pG->pOption_50 + pG->pOption_50[0x4A],
@@ -171,8 +171,8 @@ void __cdecl pl0a_wep07_r3_set00(cPlayer *a1)
     (MOTION_FLAGS_mb)4u,
     0);
   cMot3::move(&mot3, m3r.m_Val0_0);
-  cModel::motionMove(a1);
-  a1->r_no_3_FF = 1;
+  cModel::motionMove(pEm);
+  pEm->r_no_3_FF = 1;
 }
 
 //======================================================================
@@ -181,11 +181,11 @@ void __cdecl pl0a_wep07_r3_set00(cPlayer *a1)
 // 1.1.0 FO: 0x004FE3F0 | RVA: 0x004FEFF0 | VA: 0x008FEFF0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pl0a_wep07_r3_fire00(cPlayer *a1)
+void pl0a_wep07_r3_fire00(cPlayer *pEm)
 {
   cMot3::set(
     &mot3,
-    a1,
+    pEm,
     (uint32_t)pG->pOption_50 + pG->pOption_50[0x92],
     (uint32_t)pG->pOption_50 + pG->pOption_50[0x94],
     (uint32_t)pG->pOption_50 + pG->pOption_50[0x4B],
@@ -195,10 +195,10 @@ void __cdecl pl0a_wep07_r3_fire00(cPlayer *a1)
     (MOTION_FLAGS_mb)4u,
     0);
   cMot3::move(&mot3, m3r.m_Val0_0);
-  MotionMove(a1, 0);
-  cPlBody::waistMove(a1->Body_7E4, 0);
-  cModel::partsWorldCalc(a1);
-  a1->r_no_3_FF = 1;
+  MotionMove(pEm, 0);
+  cPlBody::waistMove(pEm->Body_7E4, 0);
+  cModel::partsWorldCalc(pEm);
+  pEm->r_no_3_FF = 1;
 }
 
 //======================================================================
@@ -207,29 +207,28 @@ void __cdecl pl0a_wep07_r3_fire00(cPlayer *a1)
 // 1.1.0 FO: 0x004FE490 | RVA: 0x004FF090 | VA: 0x008FF090 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pl0a_wep07_r2_ready(cPlayer *a1)
+void pl0a_wep07_r2_ready(cPlayer *player)
 {
-  cParts *PartsPtr; // eax
-  Vec pCross; // [esp+4h] [ebp-1Ch] BYREF
-  Vec src; // [esp+10h] [ebp-10h] BYREF
+  cParts *PartsPtr;
+  Vec pCross;
+  Vec src;
 
-  funcs_8FF0B3[a1->r_no_3_FF](a1);
+  funcs_8FF0B3[player->r_no_3_FF](player);
   if ( joyKamae() )
   {
     src.x = 0.0;
     src.y = 1000.0;
     src.z = 10000.0;
-    PSMTXMultVec(a1->mat_C, &src, &src);
-    PartsPtr = cModel::getPartsPtr(a1, 0);
+    PSMTXMultVec(player->mat_C, &src, &src);
+    PartsPtr = cModel::getPartsPtr(player, 0);
     cSatMgr::hitCheck(&SatMgr, &PartsPtr->world_70, &src, &pCross, 0, (SAT_TYPE)0, 0);
     CamCtrlShoulderSetAim(&pCross);
   }
   else
   {
-    *(_DWORD *)&a1->r_no_0_FC = 0;
+    *(uint32_t *)&player->r_no_0_FC = 0;
   }
 }
-// 828C18: using guessed type int (__cdecl *funcs_8FF0B3[3])(cPlayer *a1);
 
 //======================================================================
 // pl0a_wep07_r2_set
@@ -237,21 +236,20 @@ void __cdecl pl0a_wep07_r2_ready(cPlayer *a1)
 // 1.1.0 FO: 0x004FE570 | RVA: 0x004FF170 | VA: 0x008FF170 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pl0a_wep07_r2_set(cPlayer *a1)
+void pl0a_wep07_r2_set(cPlayer *pEm)
 {
-  funcs_8FF186[a1->r_no_3_FF](a1);
-  PlWepLockCtrl(a1, 0);
+  funcs_8FF186[pEm->r_no_3_FF](pEm);
+  PlWepLockCtrl(pEm, 0);
   if ( joyKamae() )
   {
     if ( joyFireOn() )
-      *(_DWORD *)&a1->r_no_0_FC = 0x20600;
+      *(uint32_t *)&pEm->r_no_0_FC = 0x20600;
   }
   else
   {
-    pl0a_wepDown(a1);
+    pl0a_wepDown(pEm);
   }
 }
-// 828C28: using guessed type int (__cdecl *funcs_8FF186[2])(cPlayer *a1);
 
 //======================================================================
 // pl0a_wep07_r2_fire
@@ -259,11 +257,10 @@ void __cdecl pl0a_wep07_r2_set(cPlayer *a1)
 // 1.1.0 FO: 0x004FE5D0 | RVA: 0x004FF1D0 | VA: 0x008FF1D0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pl0a_wep07_r2_fire(cPlayer *a1)
+void pl0a_wep07_r2_fire(cPlayer *player)
 {
-  funcs_8FF1E5[a1->r_no_3_FF](a1);
+  funcs_8FF1E5[player->r_no_3_FF](player);
 }
-// 828C34: using guessed type int (__cdecl *funcs_8FF1E5[2])(cPlayer *a1);
 
 //======================================================================
 // PlBladeMove
@@ -271,11 +268,10 @@ void __cdecl pl0a_wep07_r2_fire(cPlayer *a1)
 // 1.1.0 FO: 0x004FE600 | RVA: 0x004FF200 | VA: 0x008FF200 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl PlBladeMove(cPlayer *a1)
+void PlBladeMove(cPlayer *player)
 {
-  funcs_8FF215[a1->r_no_2_FE](a1);
+  funcs_8FF215[player->r_no_2_FE](player);
 }
-// 828C40: using guessed type int (__cdecl *funcs_8FF215[3])(cModel *);
 
 //======================================================================
 // sub_4FDFC0
@@ -283,18 +279,19 @@ void __cdecl PlBladeMove(cPlayer *a1)
 // 1.1.0 FO: 0x004FE630 | RVA: 0x004FF230 | VA: 0x008FF230 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall sub_4FDFC0(_DWORD *this, char a2)
+void sub_4FDFC0(uint32_t *this, char a2)
 {
-  int v2; // ecx
+  int v2;
 
   if ( *(this + 0x208) )
   {
     v2 = *(this + 0x208);
     if ( a2 )
-      *(_DWORD *)(v2 + 4) |= 8u;
+      *(uint32_t *)(v2 + 4) |= 8u;
     else
-      *(_DWORD *)(v2 + 4) &= ~8u;
+      *(uint32_t *)(v2 + 4) &= ~8u;
   }
 }
 
@@ -304,12 +301,13 @@ void __thiscall sub_4FDFC0(_DWORD *this, char a2)
 // 1.1.0 FO: 0x004FE670 | RVA: 0x004FF270 | VA: 0x008FF270 | code: same
 // GameCube name: setTexRender
 // called by: cPlKlauser::setModel
+// call: void __usercall pl0a_setTexRender(cModelInfo *a1@<esi>)
 //======================================================================
-void __usercall pl0a_setTexRender(cModelInfo *a1@<esi>)
+void pl0a_setTexRender(cModelInfo *modelInfo)
 {
   if ( GetTexRenderMgr(&g_pl0a_texRenderMgr) )
   {
-    *(_WORD *)&g_pl0a_texBlendTbl.num_0 = 1;
+    *(uint16_t *)&g_pl0a_texBlendTbl.num_0 = 1;
     g_pl0a_texBlendTbl.ptn_4[0].src_0 = 0xF7;
     g_pl0a_texBlendTbl.ptn_4[0].dest_1 = g_pl0a_texRenderMgr->m_Tex_no_28;
     g_pl0a_texRenderMgr->m_Rep_type_34 = 1;
@@ -319,9 +317,9 @@ void __usercall pl0a_setTexRender(cModelInfo *a1@<esi>)
   {
     cLog::err_nullsubver(0, 0, "SetTexRender() : Manager alloc failed!!");
   }
-  cModelInfo::setTexBlendTbl(a1, &g_pl0a_texBlendTbl);
-  cModelInfo::setBlendRatio(a1, 0xFFu);
-  cModelInfo::setBlendType(a1, TEXANM_BLND_ALPHA);
+  cModelInfo::setTexBlendTbl(modelInfo, &g_pl0a_texBlendTbl);
+  cModelInfo::setBlendRatio(modelInfo, 0xFFu);
+  cModelInfo::setBlendType(modelInfo, TEXANM_BLND_ALPHA);
 }
 
 //======================================================================
@@ -329,8 +327,9 @@ void __usercall pl0a_setTexRender(cModelInfo *a1@<esi>)
 // FO: 0x004FD4C0 | RVA: 0x004FE0C0 | VA: 0x008FE0C0 | address: VERIFIED
 // 1.1.0 FO: 0x004FE730 | RVA: 0x004FF330 | VA: 0x008FF330 | code: same
 // called by: cPlKlauser::cPlKlauser
+// call: __thiscall
 //======================================================================
-void __thiscall cPlKlauser::setMotion(cPlKlauser *this)
+void cPlKlauser::setMotion(cPlKlauser *this)
 {
   this->m_MotTbl_46C[0x5F] = (uint32_t)pG->pOption_50 + pG->pOption_50[0x32];
   this->m_MotTbl_46C[0x60] = (uint32_t)pG->pOption_50 + pG->pOption_50[0x33];
@@ -353,17 +352,18 @@ void __thiscall cPlKlauser::setMotion(cPlKlauser *this)
 // FO: 0x004FD6C0 | RVA: 0x004FE2C0 | VA: 0x008FE2C0 | address: VERIFIED
 // 1.1.0 FO: 0x004FE930 | RVA: 0x004FF530 | VA: 0x008FF530 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cPlKlauser::move(cPlKlauser *this)
+void cPlKlauser::move(cPlKlauser *this)
 {
-  float *p_transTimer_900; // ecx
+  float *p_transTimer;
 
   cPlayer::move(this);
-  p_transTimer_900 = &this->transTimer_900;
+  p_transTimer = &this->transTimer_900;
   if ( this->transTimer_900 > 0.0 )
   {
-    *p_transTimer_900 = *p_transTimer_900 - pG->deltaTime_70;
-    if ( FixedFrame::operator==(p_transTimer_900, 0) )
+    *p_transTimer = *p_transTimer - pG->deltaTime_70;
+    if ( FixedFrame::operator==(p_transTimer, 0) )
     {
       EstSet_0(this, 0xFFFFFFFF, 0, 0, 3u, 0, ESP_CORE_FLAG_NONE, 0x3Fu, this, 0);
       EstSet_0(this, 0xFFFFFFFF, 0, 0, 3u, 0x15u, ESP_CORE_FLAG_NO_SUSPEND, 0x3Fu, this, 0);
@@ -376,68 +376,69 @@ void __thiscall cPlKlauser::move(cPlKlauser *this)
 // FO: 0x004FD740 | RVA: 0x004FE340 | VA: 0x008FE340 | address: VERIFIED
 // 1.1.0 FO: 0x004FE9B0 | RVA: 0x004FF5B0 | VA: 0x008FF5B0 | code: same
 // called by: pl_R1_KlauserAttack
+// call: __thiscall
 //======================================================================
-void __thiscall cPlKlauser::transMove(cPlKlauser *this)
+void cPlKlauser::transMove(cPlKlauser *this)
 {
-  char v2; // bl
-  cModelInfo *m_pArmTrans_818; // eax
-  cModelInfo *m_pArmNormal_814; // ecx
-  cModelInfo *v5; // eax
-  u8 a; // al
-  cModelInfo *v7; // eax
-  cModelInfo *v8; // eax
-  cModelInfo *m_pArmTex_81C; // eax
-  u8 *p_a; // edi
-  double v11; // st6
-  double v12; // st6
-  cModelInfo *v13; // esi
-  int v14; // [esp+8h] [ebp-8h]
-  float v15; // [esp+Ch] [ebp-4h]
-  float v16; // [esp+Ch] [ebp-4h]
+  char v2;
+  cModelInfo *pArmTrans;
+  cModelInfo *pArmNormal;
+  cModelInfo *pArmNormal2;
+  u8 a;
+  cModelInfo *pArmNormal3;
+  cModelInfo *pArmTrans2;
+  cModelInfo *pArmTex;
+  u8 *p_a;
+  double v11;
+  double v12;
+  cModelInfo *pArmTex2;
+  int v14;
+  float v15;
+  float v16;
 
   v2 = 0x40;
   if ( (pG->Flags_STATUS_3_5028[0] & STA_KLAUSER_TRANSFORM) != 0 )
   {
-    m_pArmTrans_818 = this->m_pArmTrans_818;
-    if ( m_pArmTrans_818->color_8C.a >= 0xBFu )
-      m_pArmTrans_818->color_8C.a = 0xFF;
+    pArmTrans = this->m_pArmTrans_818;
+    if ( pArmTrans->color_8C.a >= 0xBFu )
+      pArmTrans->color_8C.a = 0xFF;
     else
-      m_pArmTrans_818->color_8C.a += 0x40;
-    m_pArmNormal_814 = this->m_pArmNormal_814;
+      pArmTrans->color_8C.a += 0x40;
+    pArmNormal = this->m_pArmNormal_814;
   }
   else
   {
-    v5 = this->m_pArmNormal_814;
-    if ( v5->color_8C.a >= 0xBFu )
-      v5->color_8C.a = 0xFF;
+    pArmNormal2 = this->m_pArmNormal_814;
+    if ( pArmNormal2->color_8C.a >= 0xBFu )
+      pArmNormal2->color_8C.a = 0xFF;
     else
-      v5->color_8C.a += 0x40;
-    m_pArmNormal_814 = this->m_pArmTrans_818;
+      pArmNormal2->color_8C.a += 0x40;
+    pArmNormal = this->m_pArmTrans_818;
   }
-  a = m_pArmNormal_814->color_8C.a;
+  a = pArmNormal->color_8C.a;
   if ( a > 0x80u )
     v2 = 0x20;
   if ( a <= v2 )
-    m_pArmNormal_814->color_8C.a = 0;
+    pArmNormal->color_8C.a = 0;
   else
-    m_pArmNormal_814->color_8C.a -= v2;
-  v7 = this->m_pArmNormal_814;
-  if ( v7->color_8C.a )
-    v7->be_flag_4 |= 8u;
+    pArmNormal->color_8C.a -= v2;
+  pArmNormal3 = this->m_pArmNormal_814;
+  if ( pArmNormal3->color_8C.a )
+    pArmNormal3->be_flag_4 |= 8u;
   else
-    v7->be_flag_4 &= ~8u;
-  v8 = this->m_pArmTrans_818;
-  if ( v8->color_8C.a )
-    v8->be_flag_4 |= 8u;
+    pArmNormal3->be_flag_4 &= ~8u;
+  pArmTrans2 = this->m_pArmTrans_818;
+  if ( pArmTrans2->color_8C.a )
+    pArmTrans2->be_flag_4 |= 8u;
   else
-    v8->be_flag_4 &= ~8u;
-  m_pArmTex_81C = this->m_pArmTex_81C;
+    pArmTrans2->be_flag_4 &= ~8u;
+  pArmTex = this->m_pArmTex_81C;
   if ( this->transTimer_900 <= 0.0 )
   {
-    if ( m_pArmTex_81C->color_8C.a >= 0xFF - v2 )
-      m_pArmTex_81C->color_8C.a = 0xFF;
+    if ( pArmTex->color_8C.a >= 0xFF - v2 )
+      pArmTex->color_8C.a = 0xFF;
     else
-      m_pArmTex_81C->color_8C.a += v2;
+      pArmTex->color_8C.a += v2;
     p_a = &this->m_pArmTex_81C->color_8C.a;
     v11 = *(float *)&this->texCtr_904;
     if ( v11 >= 16.0 )
@@ -454,21 +455,20 @@ void __thiscall cPlKlauser::transMove(cPlKlauser *this)
     if ( *(float *)&v14 >= 32.0 )
       *(float *)&this->texCtr_904 = 0.0;
   }
-  else if ( m_pArmTex_81C->color_8C.a <= v2 )
+  else if ( pArmTex->color_8C.a <= v2 )
   {
-    m_pArmTex_81C->color_8C.a = 0;
+    pArmTex->color_8C.a = 0;
   }
   else
   {
-    m_pArmTex_81C->color_8C.a -= v2;
+    pArmTex->color_8C.a -= v2;
   }
-  v13 = this->m_pArmTex_81C;
-  if ( v13->color_8C.a )
-    v13->be_flag_4 |= 8u;
+  pArmTex2 = this->m_pArmTex_81C;
+  if ( pArmTex2->color_8C.a )
+    pArmTex2->be_flag_4 |= 8u;
   else
-    v13->be_flag_4 &= ~8u;
+    pArmTex2->be_flag_4 &= ~8u;
 }
-// 828C7C: using guessed type float flt_828C7C;
 
 //======================================================================
 // uses_MotionSetCore_MotionMoveSub_4FE610
@@ -476,12 +476,13 @@ void __thiscall cPlKlauser::transMove(cPlKlauser *this)
 // 1.1.0 FO: 0x004FEC80 | RVA: 0x004FF880 | VA: 0x008FF880 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-uint32_t __thiscall uses_MotionSetCore_MotionMoveSub_4FE610(int this)
+uint32_t uses_MotionSetCore_MotionMoveSub_4FE610(int this)
 {
-  uint32_t result; // eax
+  uint32_t result;
 
-  switch ( *(_DWORD *)(this + 0x8FC) )
+  switch ( *(uint32_t *)(this + 0x8FC) )
   {
     case 1:
     case 0xC:
@@ -496,12 +497,12 @@ uint32_t __thiscall uses_MotionSetCore_MotionMoveSub_4FE610(int this)
         (MOTION_FLAGS_mb)0,
         0.0,
         0);
-      *(_BYTE *)(this + 0x8F1) = 0;
-      *(_DWORD *)(this + 0x8FC) = 0xB;
+      *(uint8_t *)(this + 0x8F1) = 0;
+      *(uint32_t *)(this + 0x8FC) = 0xB;
       goto LABEL_3;
     case 0xB:
 LABEL_3:
-      if ( !*(_WORD *)(this + 0x86E) )
+      if ( !*(uint16_t *)(this + 0x86E) )
         goto LABEL_10;
       MotionSetCore(
         (cModel *)this,
@@ -512,7 +513,7 @@ LABEL_3:
         (MOTION_FLAGS_mb)4u,
         0.0,
         0);
-      *(_DWORD *)(this + 0x8FC) = 0xC;
+      *(uint32_t *)(this + 0x8FC) = 0xC;
       goto LABEL_9;
     case 0x14:
       MotionSetCore(
@@ -524,13 +525,13 @@ LABEL_3:
         (MOTION_FLAGS_mb)0,
         0.0,
         0);
-      *(_BYTE *)(this + 0x8F1) = 0;
-      *(_DWORD *)(this + 0x8FC) = 0x15;
+      *(uint8_t *)(this + 0x8F1) = 0;
+      *(uint32_t *)(this + 0x8FC) = 0x15;
       goto LABEL_6;
     case 0x15:
 LABEL_6:
-      if ( *(_WORD *)(this + 0x86E) )
-        *(_DWORD *)(this + 0x8FC) = 0;
+      if ( *(uint16_t *)(this + 0x86E) )
+        *(uint32_t *)(this + 0x8FC) = 0;
       goto LABEL_10;
     default:
       MotionSetCore(
@@ -542,12 +543,12 @@ LABEL_6:
         (MOTION_FLAGS_mb)4u,
         0.0,
         0);
-      *(_DWORD *)(this + 0x8FC) = 1;
+      *(uint32_t *)(this + 0x8FC) = 1;
 LABEL_9:
-      *(_BYTE *)(this + 0x8F1) = 0;
+      *(uint8_t *)(this + 0x8F1) = 0;
 LABEL_10:
       result = this + 0x82C;
-      if ( *(_DWORD *)(this + 0x82C) )
+      if ( *(uint32_t *)(this + 0x82C) )
         return MotionMoveSub((cModel *)this, (MOTION_INFO *)(this + 0x82C));
       return result;
   }
@@ -558,70 +559,71 @@ LABEL_10:
 // FO: 0x004FDBE0 | RVA: 0x004FE7E0 | VA: 0x008FE7E0 | address: VERIFIED
 // 1.1.0 FO: 0x004FEE50 | RVA: 0x004FFA50 | VA: 0x008FFA50 | code: same
 // called by: cPlKlauser::cPlKlauser
+// call: __thiscall
 //======================================================================
-void __thiscall cPlKlauser::setModel(cPlKlauser *this)
+void cPlKlauser::setModel(cPlKlauser *this)
 {
-  cModelInfo *v2; // esi
-  cModelInfo *v3; // eax
-  cModelInfo *v4; // eax
-  cModelInfo *v5; // esi
-  cPlBody *Body_7E4; // eax
-  cModelInfo *v7; // esi
-  cModelInfo *v8; // esi
+  cModelInfo *modelInfo;
+  cModelInfo *modelInfo2;
+  cModelInfo *modelInfo3;
+  cModelInfo *modelInfo4;
+  cPlBody *Body;
+  cModelInfo *modelInfo5;
+  cModelInfo *modelInfo6;
   void (__thiscall *setFace)(cPlayer *__hidden, FACE_TYPE); // edx
 
   cModel::modelInit(
     this,
     (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[4]),
     (uint32_t)pG->pOption_50 + pG->pOption_50[5]);
-  v2 = cModInfoMgr::create(
+  modelInfo = cModInfoMgr::create(
          &ModInfoMgr,
          (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[6]),
          (uint32_t)pG->pOption_50 + pG->pOption_50[7]);
-  cModel::addModel(this, v2);
-  this->Body_7E4->m_pHead_24 = v2;
-  v3 = cModInfoMgr::create(
+  cModel::addModel(this, modelInfo);
+  this->Body_7E4->m_pHead_24 = modelInfo;
+  modelInfo2 = cModInfoMgr::create(
          &ModInfoMgr,
          (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[8]),
          (uint32_t)pG->pOption_50 + pG->pOption_50[9]);
-  this->m_pArmNormal_814 = v3;
-  v3->be_flag_4 |= 0x20u;
-  cModel::addModel(this, v3);
-  v4 = cModInfoMgr::create(
+  this->m_pArmNormal_814 = modelInfo2;
+  modelInfo2->be_flag_4 |= 0x20u;
+  cModel::addModel(this, modelInfo2);
+  modelInfo3 = cModInfoMgr::create(
          &ModInfoMgr,
          (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0xA]),
          (uint32_t)pG->pOption_50 + pG->pOption_50[0x10]);
-  this->m_pArmTrans_818 = v4;
-  v4->be_flag_4 = v4->be_flag_4 & 0xFFFFFFD7 | 0x20;
-  v4->color_8C.a = 0;
-  cModel::addModel(this, v4);
-  v5 = cModInfoMgr::create(
+  this->m_pArmTrans_818 = modelInfo3;
+  modelInfo3->be_flag_4 = modelInfo3->be_flag_4 & 0xFFFFFFD7 | 0x20;
+  modelInfo3->color_8C.a = 0;
+  cModel::addModel(this, modelInfo3);
+  modelInfo4 = cModInfoMgr::create(
          &ModInfoMgr,
          (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0xD]),
          (uint32_t)pG->pOption_50 + pG->pOption_50[9]);
-  cModel::addModel(this, v5);
-  this->Body_7E4->m_pKnife_2C = v5;
-  Body_7E4 = this->Body_7E4;
-  if ( Body_7E4->m_pKnife_2C )
-    Body_7E4->m_pKnife_2C->be_flag_4 &= ~8u;
-  v7 = cModInfoMgr::create(
+  cModel::addModel(this, modelInfo4);
+  this->Body_7E4->m_pKnife_2C = modelInfo4;
+  Body = this->Body_7E4;
+  if ( Body->m_pKnife_2C )
+    Body->m_pKnife_2C->be_flag_4 &= ~8u;
+  modelInfo5 = cModInfoMgr::create(
          &ModInfoMgr,
          (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0xE]),
          (uint32_t)pG->pOption_50 + pG->pOption_50[0xF]);
-  cModel::addModel(this, v7);
-  this->m_pArrowCase_820 = v7;
-  if ( v7 )
-    v7->be_flag_4 &= ~8u;
-  v8 = cModInfoMgr::create(
+  cModel::addModel(this, modelInfo5);
+  this->m_pArrowCase_820 = modelInfo5;
+  if ( modelInfo5 )
+    modelInfo5->be_flag_4 &= ~8u;
+  modelInfo6 = cModInfoMgr::create(
          &ModInfoMgr,
          (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x18]),
          (uint32_t)pG->pOption_50 + pG->pOption_50[0x19]);
-  cModel::addModel(this, v8);
-  this->m_pArmTex_81C = v8;
-  v8->be_flag_4 &= ~8u;
+  cModel::addModel(this, modelInfo6);
+  this->m_pArmTex_81C = modelInfo6;
+  modelInfo6->be_flag_4 &= ~8u;
   this->m_pArmTex_81C->color_8C.a = 0;
   this->m_pArmTex_81C->cModelInfo_field_E4 = 0.99989998;
-  pl0a_setTexRender(v8);
+  pl0a_setTexRender(modelInfo6);
   setFace = this->setFace;
   this->TevScaleGroup_12D = 1;
   setFace(this, FACE_NORMAL);
@@ -634,14 +636,15 @@ void __thiscall cPlKlauser::setModel(cPlKlauser *this)
 // FO: 0x004FDE30 | RVA: 0x004FEA30 | VA: 0x008FEA30 | address: VERIFIED
 // 1.1.0 FO: 0x004FF0A0 | RVA: 0x004FFCA0 | VA: 0x008FFCA0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cPlKlauser::setRightHand(cPlKlauser *this, cModelData *binPtr)
+void cPlKlauser::setRightHand(cPlKlauser *this, cModelData *binPtr)
 {
-  cModelData *m_ModelWepR_C; // edi
-  cModelInfo *v4; // eax
-  cModelInfo *v5; // ebx
+  cModelData *ModelWepR;
+  cModelInfo *modelInfo;
+  cModelInfo *modelInfo2;
 
-  m_ModelWepR_C = binPtr;
+  ModelWepR = binPtr;
   if ( binPtr != (cModelData *)0xB )
   {
     if ( this->Body_7E4->m_pHandR_1C )
@@ -650,32 +653,32 @@ void __thiscall cPlKlauser::setRightHand(cPlKlauser *this, cModelData *binPtr)
       this->Body_7E4->m_pHandR_1C = 0;
       this->Body_7E4->m_ModelHandR_0 = 0;
     }
-    switch ( (unsigned int)binPtr )
+    switch ( (uint32_t)binPtr )
     {
-      case 0u:
-      case 2u:
-      case 3u:
-      case 4u:
-      case 5u:
-      case 6u:
-      case 7u:
-      case 8u:
-      case 9u:
-        m_ModelWepR_C = (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x12]);
+      case 0:
+      case 2:
+      case 3:
+      case 4:
+      case 5:
+      case 6:
+      case 7:
+      case 8:
+      case 9:
+        ModelWepR = (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x12]);
         break;
-      case 1u:
-        m_ModelWepR_C = (cModelData *)this->Body_7E4->m_ModelWepR_C;
+      case 1:
+        ModelWepR = (cModelData *)this->Body_7E4->m_ModelWepR_C;
         break;
       default:
         break;
     }
-    v4 = cModInfoMgr::create(&ModInfoMgr, m_ModelWepR_C, (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
-    v5 = v4;
-    if ( v4 )
+    modelInfo = cModInfoMgr::create(&ModInfoMgr, ModelWepR, (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
+    modelInfo2 = modelInfo;
+    if ( modelInfo )
     {
-      cModel::addModel(this, v4);
-      this->Body_7E4->m_pHandR_1C = v5;
-      this->Body_7E4->m_ModelHandR_0 = (uint32_t)m_ModelWepR_C;
+      cModel::addModel(this, modelInfo);
+      this->Body_7E4->m_pHandR_1C = modelInfo2;
+      this->Body_7E4->m_ModelHandR_0 = (uint32_t)ModelWepR;
     }
   }
 }
@@ -685,12 +688,13 @@ void __thiscall cPlKlauser::setRightHand(cPlKlauser *this, cModelData *binPtr)
 // FO: 0x004FDF20 | RVA: 0x004FEB20 | VA: 0x008FEB20 | address: VERIFIED
 // 1.1.0 FO: 0x004FF190 | RVA: 0x004FFD90 | VA: 0x008FFD90 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cPlKlauser::setLeftHand(cPlKlauser *this, uint32_t a2)
+void cPlKlauser::setLeftHand(cPlKlauser *this, uint32_t a2)
 {
-  uint32_t oldLhandNo_34; // ecx
-  cModelData *v4; // edi
-  cModelInfo *v5; // ebx
+  uint32_t oldLhandNo;
+  cModelData *binPtr;
+  cModelInfo *modelInfo;
 
   if ( this->Body_7E4->m_pHandL_20 )
   {
@@ -698,35 +702,35 @@ void __thiscall cPlKlauser::setLeftHand(cPlKlauser *this, uint32_t a2)
     this->Body_7E4->m_pHandL_20 = 0;
     this->Body_7E4->m_ModelHandL_4 = 0;
   }
-  oldLhandNo_34 = a2;
+  oldLhandNo = a2;
   if ( a2 == 0x63 )
-    oldLhandNo_34 = this->Body_7E4->oldLhandNo_34;
-  switch ( oldLhandNo_34 )
+    oldLhandNo = this->Body_7E4->oldLhandNo_34;
+  switch ( oldLhandNo )
   {
-    case 0u:
-    case 1u:
-    case 2u:
-    case 3u:
-    case 4u:
-    case 5u:
-    case 6u:
-    case 8u:
-    case 9u:
-      v4 = (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x14]);
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+    case 8:
+    case 9:
+      binPtr = (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x14]);
       break;
-    case 7u:
-      v4 = (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x15]);
+    case 7:
+      binPtr = (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0x15]);
       break;
     default:
-      v4 = (cModelData *)oldLhandNo_34;
+      binPtr = (cModelData *)oldLhandNo;
       break;
   }
   this->Body_7E4->oldLhandNo_34 = this->Body_7E4->nowLhandNo_30;
-  this->Body_7E4->nowLhandNo_30 = oldLhandNo_34;
-  v5 = cModInfoMgr::create(&ModInfoMgr, v4, (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
-  cModel::addModel(this, v5);
-  this->Body_7E4->m_pHandL_20 = v5;
-  this->Body_7E4->m_ModelHandL_4 = (uint32_t)v4;
+  this->Body_7E4->nowLhandNo_30 = oldLhandNo;
+  modelInfo = cModInfoMgr::create(&ModInfoMgr, binPtr, (uint32_t)pG->pOption_50 + pG->pOption_50[0x11]);
+  cModel::addModel(this, modelInfo);
+  this->Body_7E4->m_pHandL_20 = modelInfo;
+  this->Body_7E4->m_ModelHandL_4 = (uint32_t)binPtr;
 }
 
 //======================================================================
@@ -735,21 +739,22 @@ void __thiscall cPlKlauser::setLeftHand(cPlKlauser *this, uint32_t a2)
 // 1.1.0 FO: 0x004FF2B0 | RVA: 0x004FFEB0 | VA: 0x008FFEB0 | code: same
 // GameCube name: cPlKlauser::setHead
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cPlKlauser::setHead_0(cPlKlauser *this, int a2)
+void cPlKlauser::setHead_0(cPlKlauser *this, int a2)
 {
-  cModelInfo *v3; // eax
+  cModelInfo *modelInfo;
 
   if ( !a2 && this->Body_7E4->m_pHead_24 )
   {
     cModel::deleteModelInfo(this, this->Body_7E4->m_pHead_24);
     this->Body_7E4->m_pHead_24 = 0;
-    v3 = cModInfoMgr::create(
+    modelInfo = cModInfoMgr::create(
            &ModInfoMgr,
            (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0xB]),
            (uint32_t)pG->pOption_50 + pG->pOption_50[7]);
-    if ( v3 )
-      cModel::addModel(this, v3);
+    if ( modelInfo )
+      cModel::addModel(this, modelInfo);
   }
 }
 
@@ -758,18 +763,19 @@ void __thiscall cPlKlauser::setHead_0(cPlKlauser *this, int a2)
 // FO: 0x004FE0C0 | RVA: 0x004FECC0 | VA: 0x008FECC0 | address: VERIFIED
 // 1.1.0 FO: 0x004FF330 | RVA: 0x004FFF30 | VA: 0x008FFF30 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cPlKlauser::setHead(cPlKlauser *this, int a2, _DWORD *a3)
+void cPlKlauser::setHead(cPlKlauser *this, int binPtr, uint32_t *tplPtr)
 {
-  cModelInfo *v4; // eax
+  cModelInfo *modelInfo;
 
   if ( this->Body_7E4->m_pHead_24 )
   {
     cModel::deleteModelInfo(this, this->Body_7E4->m_pHead_24);
     this->Body_7E4->m_pHead_24 = 0;
-    v4 = cModInfoMgr::create(&ModInfoMgr, (cModelData *)a2, (uint32_t)a3);
-    if ( v4 )
-      cModel::addModel(this, v4);
+    modelInfo = cModInfoMgr::create(&ModInfoMgr, (cModelData *)binPtr, (uint32_t)tplPtr);
+    if ( modelInfo )
+      cModel::addModel(this, modelInfo);
   }
 }
 
@@ -778,23 +784,24 @@ void __thiscall cPlKlauser::setHead(cPlKlauser *this, int a2, _DWORD *a3)
 // FO: 0x004FE120 | RVA: 0x004FED20 | VA: 0x008FED20 | address: VERIFIED
 // 1.1.0 FO: 0x004FF390 | RVA: 0x004FFF90 | VA: 0x008FFF90 | code: same
 // called by: pl_R1_KlauserAttack
+// call: void __usercall cObjWep::setDisp_mb(cPlKlauser *a2@<edx>, bool onoff@<cl>)
 //======================================================================
-void __usercall cObjWep::setDisp_mb(cPlKlauser *a2@<edx>, bool onoff@<cl>)
+void cObjWep::setDisp_mb(cPlKlauser *plKlauser, bool onoff)
 {
   switch ( pG->weapon_no_4FC0 )
   {
-    case 0xDu:
+    case WEP_ROCKET_LAUNCHER_SPECIAL:
       return;
-    case 0x13u:
-    case 0x16u:
-    case 0x17u:
-    case 0x19u:
-    case 0x1Fu:
-    case 0x20u:
-      cObjWep::setDisp(a2->Wep_7D8->m_pWepHand_38, 1, onoff);
+    case WEP_HAND_GRENADE:
+    case WEP_INCENDIARY_GRENADE:
+    case WEP_FLASH_GRENADE:
+    case WEP_CHICKEN_EGG:
+    case WEP_BROWN_CHICKEN_EGG:
+    case WEP_GOLD_CHICKEN_EGG:
+      cObjWep::setDisp(plKlauser->Wep_7D8->m_pWepHand_38, 1, onoff);
       break;
     default:
-      cObjWep::setDisp(a2->Wep_7D8->m_pWep_34, 1, onoff);
+      cObjWep::setDisp(plKlauser->Wep_7D8->m_pWep_34, 1, onoff);
       break;
   }
 }
@@ -805,14 +812,14 @@ void __usercall cObjWep::setDisp_mb(cPlKlauser *a2@<edx>, bool onoff@<cl>)
 // 1.1.0 FO: 0x004FF420 | RVA: 0x00500020 | VA: 0x00900020 | code: same
 // address taken by: cPlKlauser::checkXbutton
 //======================================================================
-void __cdecl pl_R1_KlauserAttack(cPlKlauser *pEm)
+void pl_R1_KlauserAttack(cPlKlauser *pEm)
 {
-  cPlBody *Body_7E4; // eax
-  char lo; // cl
+  cPlBody *Body;
+  char lo;
 
   switch ( pEm->r_no_2_FE )
   {
-    case 0u:
+    case 0:
       cModel::motionSet(
         pEm,
         (uint16_t *)((char *)pG->pOption_50 + pG->pOption_50[0x8E]),
@@ -833,17 +840,17 @@ void __cdecl pl_R1_KlauserAttack(cPlKlauser *pEm)
       SndCall(1u, 0x52u, &pEm->pos_94, 0, 0, 0);
       pEm->Wep_7D8->m_pWep_34->cObjWep__interrupt(pEm->Wep_7D8->m_pWep_34);
       cObjWep::setDisp_mb(pEm, 0);
-      Body_7E4 = pEm->Body_7E4;
-      if ( Body_7E4->m_pKnife_2C )
-        Body_7E4->m_pKnife_2C->be_flag_4 &= ~8u;
+      Body = pEm->Body_7E4;
+      if ( Body->m_pKnife_2C )
+        Body->m_pKnife_2C->be_flag_4 &= ~8u;
       pEm->r_no_2_FE = 1;
       goto LABEL_5;
-    case 1u:
+    case 1:
 LABEL_5:
       if ( cModel::motionMove(pEm) )
         pEm->r_no_2_FE = 0xA;
       return;
-    case 0xAu:
+    case 0xA:
       cModel::motionSet(
         pEm,
         (uint16_t *)((char *)pG->pOption_50 + pG->pOption_50[0x8F]),
@@ -853,7 +860,7 @@ LABEL_5:
         0);
       pEm->r_no_2_FE = 0xB;
       return;
-    case 0xBu:
+    case 0xB:
       lo = Key.btn_on_18.lo;
       if ( (Key.btn_on_18.lo & 4) != 0 )
       {
@@ -872,7 +879,7 @@ LABEL_5:
         pEm->r_no_2_FE = 0x1E;
       }
       return;
-    case 0x14u:
+    case 0x14:
       cModel::motionSet(
         pEm,
         (uint16_t *)((char *)pG->pOption_50 + pG->pOption_50[0x90]),
@@ -887,7 +894,7 @@ LABEL_5:
       SndCall(1u, 0x53u, &pEm->pos_94, 0, 0, 0);
       pEm->r_no_2_FE = 0x15;
       goto LABEL_17;
-    case 0x15u:
+    case 0x15:
 LABEL_17:
       if ( pEm->Motion_1D8.Seq_frame_B8 <= 15.0 )
         PlWepHitCheck2(0, &pEm->pos_94, &pEm->pos_94, 0x2Du, 0, 3000.0);
@@ -906,10 +913,10 @@ LABEL_17:
         EffectEfmDelete(ESP_CORE_FLAG_NONE, 0x3Fu, pEm);
         pEm->transTimer_900 = 1350.0;
         pEm->transTimer_900 = 1.0 - pG->deltaTime_70 + 1350.0;
-        *(_DWORD *)&pEm->r_no_0_FC = 0;
+        *(uint32_t *)&pEm->r_no_0_FC = 0;
       }
       return;
-    case 0x1Eu:
+    case 0x1E:
       cModel::motionSet(
         pEm,
         (uint16_t *)((char *)pG->pOption_50 + pG->pOption_50[0x8D]),
@@ -926,10 +933,10 @@ LABEL_17:
       cObjWep::setDisp_mb(pEm, 1);
       pEm->r_no_2_FE = 0x1F;
       goto LABEL_24;
-    case 0x1Fu:
+    case 0x1F:
 LABEL_24:
       if ( cModel::motionMove(pEm) )
-        *(_DWORD *)&pEm->r_no_0_FC = 0;
+        *(uint32_t *)&pEm->r_no_0_FC = 0;
       break;
     default:
       return;
@@ -941,8 +948,9 @@ LABEL_24:
 // FO: 0x004FE720 | RVA: 0x004FF320 | VA: 0x008FF320 | address: VERIFIED
 // 1.1.0 FO: 0x004FF990 | RVA: 0x00500590 | VA: 0x00900590 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall cPlKlauser::checkXbutton(cPlKlauser *this)
+int cPlKlauser::checkXbutton(cPlKlauser *this)
 {
   if ( (Key.btn_trg_20.lo & KEY_ASHLEY) == 0
     || (pG->Flags_STATUS_3_5028[0] & STA_KLAUSER_TRANSFORM) != 0
@@ -951,7 +959,7 @@ int __thiscall cPlKlauser::checkXbutton(cPlKlauser *this)
     return 0;
   }
   this->pFuncAux_78C = (void (__cdecl *)(cPlayer *))pl_R1_KlauserAttack;
-  *(_DWORD *)&this->r_no_0_FC = 0xA00;
+  *(uint32_t *)&this->r_no_0_FC = 0xA00;
   return 1;
 }
 
@@ -960,10 +968,11 @@ int __thiscall cPlKlauser::checkXbutton(cPlKlauser *this)
 // FO: 0x004FE790 | RVA: 0x004FF390 | VA: 0x008FF390 | address: VERIFIED
 // 1.1.0 FO: 0x004FFA00 | RVA: 0x00500600 | VA: 0x00900600 | code: same
 // called by: Pl0aInit, newPlKlauser_4FF4F0
+// call: __thiscall
 //======================================================================
-cPlKlauser *__thiscall cPlKlauser::cPlKlauser(cPlKlauser *this)
+cPlKlauser *cPlKlauser::cPlKlauser(cPlKlauser *this)
 {
-  cPlayer *v2; // ecx
+  cPlayer *player;
 
   cPlayer::cPlayer(this);
   this->__vftable = (cPlayer_vtbl *)&cPlKlauser::`vftable';
@@ -977,7 +986,7 @@ cPlKlauser *__thiscall cPlKlauser::cPlKlauser(cPlKlauser *this)
   cPlayer::weaponInit(this);
   cPlayer::init1(this);
   cPlKlauser::setMotion(this);
-  cPlayer::startUp(v2);
+  cPlayer::startUp(player);
   this->Motion2_82C.Seq_speed_C0 = 1.0;
   this->trno0_824 = 0;
   this->Motion2_82C.fcvDataPtr_0 = 0;
@@ -988,7 +997,6 @@ cPlKlauser *__thiscall cPlKlauser::cPlKlauser(cPlKlauser *this)
   return this;
 }
 // 50067C: variable 'v2' is possibly undefined
-// 730564: using guessed type void *cPlKlauser::`vftable';
 
 //======================================================================
 // cPlKlauser::cPlKlauser_dtor_0
@@ -996,10 +1004,11 @@ cPlKlauser *__thiscall cPlKlauser::cPlKlauser(cPlKlauser *this)
 // 1.1.0 FO: 0x004FFB20 | RVA: 0x00500720 | VA: 0x00900720 | code: same
 // GameCube name: cPlKlauser::~cPlKlauser
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cPlKlauser::cPlKlauser_dtor_0(cUnit_vtbl **this)
+void cPlKlauser::cPlKlauser_dtor_0(cUnit_vtbl **this)
 {
-  *(this + 1) = (cUnit_vtbl *)((unsigned int)*(this + 1) & 0xFFFFF9FE);
+  *(this + 1) = (cUnit_vtbl *)((uint32_t)*(this + 1) & 0xFFFFF9FE);
   *this = &cUnit::`vftable';
 }
 
@@ -1009,8 +1018,9 @@ void __thiscall cPlKlauser::cPlKlauser_dtor_0(cUnit_vtbl **this)
 // 1.1.0 FO: 0x004FFB40 | RVA: 0x00500740 | VA: 0x00900740 | code: same
 // GameCube name: cPlKlauser::~cPlKlauser
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cPlKlauser *__thiscall cPlKlauser::cPlKlauser_dtor(cPlKlauser *this, int a2)
+cPlKlauser *cPlKlauser::cPlKlauser_dtor(cPlKlauser *this, int a2)
 {
   this->be_flag_4 &= 0xFFFFF9FE;
   this->__vftable = (cPlayer_vtbl *)&cUnit::`vftable';
@@ -1023,11 +1033,12 @@ cPlKlauser *__thiscall cPlKlauser::cPlKlauser_dtor(cPlKlauser *this, int a2)
 // 1.1.0 FO: 0x004FFB60 | RVA: 0x00500760 | VA: 0x00900760 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-cPlKlauser *__stdcall newPlKlauser_4FF4F0(cPlKlauser *a1)
+cPlKlauser *newPlKlauser_4FF4F0(cPlKlauser *plKlauser)
 {
-  if ( a1 )
-    return cPlKlauser::cPlKlauser(a1);
+  if ( plKlauser )
+    return cPlKlauser::cPlKlauser(plKlauser);
   else
     return 0;
 }
@@ -1038,12 +1049,12 @@ cPlKlauser *__stdcall newPlKlauser_4FF4F0(cPlKlauser *a1)
 // 1.1.0 FO: 0x004FFB80 | RVA: 0x00500780 | VA: 0x00900780 | code: same
 // address taken by: prologPl_klauser
 //======================================================================
-cPlKlauser *__cdecl Pl0aInit(cPlKlauser *a1)
+cPlKlauser *Pl0aInit(cPlKlauser *plKlauser)
 {
-  cPlKlauser *result; // eax
+  cPlKlauser *result;
 
-  if ( a1 )
-    return cPlKlauser::cPlKlauser(a1);
+  if ( plKlauser )
+    return cPlKlauser::cPlKlauser(plKlauser);
   return result;
 }
 

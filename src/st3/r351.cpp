@@ -16,11 +16,11 @@ float flt_E7DBB0; // weak | EXE VA 0x0127A330 (1.1.0: 0x0127DBB0) VERIFIED
 // 1.1.0 FO: 0x005D8B10 | RVA: 0x005D9710 | VA: 0x009D9710 | code: same
 // address taken by: R351Init
 //======================================================================
-void __cdecl R351EventS00_mb()
+void R351EventS00_mb()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  Vec ang; // [esp+Ch] [ebp-1Ch] BYREF
-  Vec pos; // [esp+18h] [ebp-10h] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  Vec ang;
+  Vec pos;
 
   FadeSet(FADE_NO_SCENARIO, 0, 0xFF000000, 0, 0, 0);
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
@@ -49,45 +49,45 @@ void __cdecl R351EventS00_mb()
 // 1.1.0 FO: 0x005D8C50 | RVA: 0x005D9850 | VA: 0x009D9850 | code: same
 // address taken by: R351Init
 //======================================================================
-void __cdecl Evt_R329S00_Func_R351(Event *pEvent)
+void Evt_R329S00_Func_R351(Event *pEvent)
 {
-  uint32_t FuncType_F0; // eax
-  uint32_t v2; // eax
-  cSmdWork *WorkPtr; // edi
-  cObjScr *ObjPtr; // eax
-  cModel *v5; // esi
-  cSmdWork *v6; // edi
-  cObjScr *v7; // eax
-  cModel *v8; // esi
-  cSmdWork *v9; // edi
-  cObjScr *v10; // eax
-  cModel *v11; // esi
-  cSmdWork *v12; // edi
-  cObjScr *v13; // eax
-  cModel *v14; // esi
-  cObjScr *v15; // eax
-  cObjScr *v16; // edi
-  cObjScr *v17; // eax
-  cObjScr *v18; // edi
-  cObjScr *v19; // eax
-  cObjScr *v20; // edi
-  cObjScr *v21; // eax
-  cObjScr *v22; // edi
-  uint32_t pAddr; // [esp+4h] [ebp-24h] BYREF
-  cObj18 *pMod; // [esp+8h] [ebp-20h] BYREF
-  Vec newAng; // [esp+Ch] [ebp-1Ch] BYREF
-  Vec newPos; // [esp+18h] [ebp-10h] BYREF
+  uint32_t FuncType;
+  uint32_t v2;
+  cSmdWork *WorkPtr;
+  cObjScr *ObjPtr;
+  cModel *model;
+  cSmdWork *smdWork;
+  cObjScr *scrObj;
+  cModel *model2;
+  cSmdWork *smdWork2;
+  cObjScr *scrObj2;
+  cModel *model3;
+  cSmdWork *smdWork3;
+  cObjScr *scrObj3;
+  cModel *model4;
+  cObjScr *scrObj4;
+  cObjScr *pMod2;
+  cObjScr *scrObj5;
+  cObjScr *pMod3;
+  cObjScr *scrObj6;
+  cObjScr *pMod4;
+  cObjScr *scrObj7;
+  cObjScr *pMod5;
+  uint32_t pAddr;
+  cObj18 *pMod;
+  Vec newAng;
+  Vec newPos;
 
   newPos.x = 0.0;
-  FuncType_F0 = pEvent->FuncType_F0;
+  FuncType = pEvent->FuncType_F0;
   newPos.y = 0.0;
   newPos.z = 0.0;
   newAng.x = 0.0;
   newAng.y = 0.0;
   newAng.z = 0.0;
-  if ( FuncType_F0 )
+  if ( FuncType )
   {
-    v2 = FuncType_F0 - 1;
+    v2 = FuncType - 1;
     if ( v2 )
     {
       if ( v2 == 1 )
@@ -95,37 +95,37 @@ void __cdecl Evt_R329S00_Func_R351(Event *pEvent)
         pG->Flags_STATUS_1_5020[0] &= ~STA_CAMERA_SET_ROOM;
         WorkPtr = SmdGetWorkPtr(0x29);
         ObjPtr = SmdGetObjPtr(0x29);
-        v5 = ObjPtr;
+        model = ObjPtr;
         if ( ObjPtr && WorkPtr )
         {
           cModel::setPos(ObjPtr, &WorkPtr->Pos_0);
-          cModel::setAng(v5, &WorkPtr->Ang_C);
+          cModel::setAng(model, &WorkPtr->Ang_C);
         }
-        v6 = SmdGetWorkPtr(0x2A);
-        v7 = SmdGetObjPtr(0x2A);
-        v8 = v7;
-        if ( v7 && v6 )
+        smdWork = SmdGetWorkPtr(0x2A);
+        scrObj = SmdGetObjPtr(0x2A);
+        model2 = scrObj;
+        if ( scrObj && smdWork )
         {
-          cModel::setPos(v7, &v6->Pos_0);
-          cModel::setAng(v8, &v6->Ang_C);
+          cModel::setPos(scrObj, &smdWork->Pos_0);
+          cModel::setAng(model2, &smdWork->Ang_C);
         }
-        v9 = SmdGetWorkPtr(0x2B);
-        v10 = SmdGetObjPtr(0x2B);
-        v11 = v10;
-        if ( v10 && v9 )
+        smdWork2 = SmdGetWorkPtr(0x2B);
+        scrObj2 = SmdGetObjPtr(0x2B);
+        model3 = scrObj2;
+        if ( scrObj2 && smdWork2 )
         {
-          cModel::setPos(v10, &v9->Pos_0);
-          cModel::setAng(v11, &v9->Ang_C);
+          cModel::setPos(scrObj2, &smdWork2->Pos_0);
+          cModel::setAng(model3, &smdWork2->Ang_C);
         }
-        v12 = SmdGetWorkPtr(0x2C);
-        v13 = SmdGetObjPtr(0x2C);
-        v14 = v13;
-        if ( v13 )
+        smdWork3 = SmdGetWorkPtr(0x2C);
+        scrObj3 = SmdGetObjPtr(0x2C);
+        model4 = scrObj3;
+        if ( scrObj3 )
         {
-          if ( v12 )
+          if ( smdWork3 )
           {
-            cModel::setPos(v13, &v12->Pos_0);
-            cModel::setAng(v14, &v12->Ang_C);
+            cModel::setPos(scrObj3, &smdWork3->Pos_0);
+            cModel::setAng(model4, &smdWork3->Ang_C);
           }
         }
         SmdSetTrans(0x30, 0);
@@ -148,45 +148,45 @@ void __cdecl Evt_R329S00_Func_R351(Event *pEvent)
         {
           if ( Event::GetMod(pEvent, (uint32_t *)&pMod, "pl0000", 0, 0) )
             pMod->be_flag_4 &= ~0x1000000u;
-          v15 = SmdGetObjPtr(0x29);
-          v16 = v15;
-          if ( v15 )
+          scrObj4 = SmdGetObjPtr(0x29);
+          pMod2 = scrObj4;
+          if ( scrObj4 )
           {
-            Event::SetMod(pEvent, "scr0000", (uint32_t)v15, 5u, 0, 2u, 0);
-            cModel::setPos(v16, &newPos);
-            cModel::setAng(v16, &newAng);
-            v16->be_flag_4 |= 0x20u;
-            Event::EspSetModelPtr(pEvent, v16);
+            Event::SetMod(pEvent, "scr0000", (uint32_t)scrObj4, 5u, 0, 2u, 0);
+            cModel::setPos(pMod2, &newPos);
+            cModel::setAng(pMod2, &newAng);
+            pMod2->be_flag_4 |= 0x20u;
+            Event::EspSetModelPtr(pEvent, pMod2);
           }
-          v17 = SmdGetObjPtr(0x2A);
-          v18 = v17;
-          if ( v17 )
+          scrObj5 = SmdGetObjPtr(0x2A);
+          pMod3 = scrObj5;
+          if ( scrObj5 )
           {
-            Event::SetMod(pEvent, "scr0100", (uint32_t)v17, 5u, 0, 2u, 0);
-            cModel::setPos(v18, &newPos);
-            cModel::setAng(v18, &newAng);
-            v18->be_flag_4 |= 0x20u;
-            Event::EspSetModelPtr(pEvent, v18);
+            Event::SetMod(pEvent, "scr0100", (uint32_t)scrObj5, 5u, 0, 2u, 0);
+            cModel::setPos(pMod3, &newPos);
+            cModel::setAng(pMod3, &newAng);
+            pMod3->be_flag_4 |= 0x20u;
+            Event::EspSetModelPtr(pEvent, pMod3);
           }
-          v19 = SmdGetObjPtr(0x2B);
-          v20 = v19;
-          if ( v19 )
+          scrObj6 = SmdGetObjPtr(0x2B);
+          pMod4 = scrObj6;
+          if ( scrObj6 )
           {
-            Event::SetMod(pEvent, "scr0200", (uint32_t)v19, 5u, 0, 2u, 0);
-            cModel::setPos(v20, &newPos);
-            cModel::setAng(v20, &newAng);
-            v20->be_flag_4 |= 0x20u;
-            Event::EspSetModelPtr(pEvent, v20);
+            Event::SetMod(pEvent, "scr0200", (uint32_t)scrObj6, 5u, 0, 2u, 0);
+            cModel::setPos(pMod4, &newPos);
+            cModel::setAng(pMod4, &newAng);
+            pMod4->be_flag_4 |= 0x20u;
+            Event::EspSetModelPtr(pEvent, pMod4);
           }
-          v21 = SmdGetObjPtr(0x2C);
-          v22 = v21;
-          if ( v21 )
+          scrObj7 = SmdGetObjPtr(0x2C);
+          pMod5 = scrObj7;
+          if ( scrObj7 )
           {
-            Event::SetMod(pEvent, "scr0300", (uint32_t)v21, 5u, 0, 2u, 0);
-            cModel::setPos(v22, &newPos);
-            cModel::setAng(v22, &newAng);
-            v22->be_flag_4 |= 0x20u;
-            Event::EspSetModelPtr(pEvent, v22);
+            Event::SetMod(pEvent, "scr0300", (uint32_t)scrObj7, 5u, 0, 2u, 0);
+            cModel::setPos(pMod5, &newPos);
+            cModel::setAng(pMod5, &newAng);
+            pMod5->be_flag_4 |= 0x20u;
+            Event::EspSetModelPtr(pEvent, pMod5);
           }
           if ( Event::GetMod(pEvent, (uint32_t *)&pMod, "et1200", 0, 0) )
           {
@@ -247,25 +247,25 @@ void __cdecl Evt_R329S00_Func_R351(Event *pEvent)
       {
         pMod = (cObj18 *)LODWORD(pEvent->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pMod, 0) && Event::GetMod(pEvent, &pAddr, "pl0200", 0, 0) )
-          *(_DWORD *)(pAddr + 0x32C) &= ~0x40u;
+          *(uint32_t *)(pAddr + 0x32C) &= ~0x40u;
       }
       else
       {
         pMod = (cObj18 *)LODWORD(pEvent->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pMod, 0) && Event::GetMod(pEvent, &pAddr, "pl0200", 0, 0) )
-          *(_DWORD *)(pAddr + 0x32C) |= 0x40u;
+          *(uint32_t *)(pAddr + 0x32C) |= 0x40u;
       }
       if ( pEvent->NowCut_A0 == 0x1A )
       {
         pMod = (cObj18 *)LODWORD(pEvent->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pMod, 0) && Event::GetMod(pEvent, &pAddr, "em3000a", 0, 0) )
-          *(_DWORD *)(pAddr + 0x32C) |= 0x40u;
+          *(uint32_t *)(pAddr + 0x32C) |= 0x40u;
       }
       else
       {
         pMod = (cObj18 *)LODWORD(pEvent->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pMod, 0) && Event::GetMod(pEvent, &pAddr, "em3000a", 0, 0) )
-          *(_DWORD *)(pAddr + 0x32C) &= ~0x40u;
+          *(uint32_t *)(pAddr + 0x32C) &= ~0x40u;
       }
     }
   }
@@ -280,7 +280,6 @@ void __cdecl Evt_R329S00_Func_R351(Event *pEvent)
     SmdSetTrans(0x32, 0);
   }
 }
-// E7DBAC: using guessed type int dword_E7DBAC;
 
 //======================================================================
 // R351Init
@@ -288,7 +287,7 @@ void __cdecl Evt_R329S00_Func_R351(Event *pEvent)
 // 1.1.0 FO: 0x005D9460 | RVA: 0x005DA060 | VA: 0x009DA060 | code: same
 // address taken by: prologSt3
 //======================================================================
-void __cdecl R351Init()
+void R351Init()
 {
   dword_E7DBAC = 0;
   g_R351_work = (int)mem_calloc(1u, 0, 0, 1, 0xDu);
@@ -296,8 +295,6 @@ void __cdecl R351Init()
   EventMgr::SetFunc(&EvtMgr, "evt_r329s99_func", Evt_R329S00_Func_R351);
   SceExec(0x14u, R351EventS00_mb, 0, 0, SCE_PRIO_2, 0);
 }
-// E7DBA8: using guessed type int g_R351_work;
-// E7DBAC: using guessed type int dword_E7DBAC;
 
 //======================================================================
 // dynInit_flt_E7DBB0_plusPi_702EE0
@@ -310,6 +307,4 @@ void dynInit_flt_E7DBB0_plusPi_702EE0()
 {
   flt_E7DBB0 = flt_82EFF4 + 3.141592741012573;
 }
-// 82EFF4: using guessed type float flt_82EFF4;
-// E7DBB0: using guessed type float flt_E7DBB0;
 

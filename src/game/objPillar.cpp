@@ -22,9 +22,9 @@ CAMERA Cam; // EXE VA 0x00C75A68 (1.1.0: 0x00C792E8) LIKELY
 // 1.1.0 FO: 0x00332970 | RVA: 0x00333570 | VA: 0x00733570 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl objPillar_R0_Escape(cObjPillar *pObj)
+void objPillar_R0_Escape(cObjPillar *pObj)
 {
-  cParts *PartsPtr; // eax
+  cParts *PartsPtr;
 
   if ( pObj->r_no_2_FE )
   {
@@ -62,24 +62,24 @@ LABEL_3:
 // 1.1.0 FO: 0x00332B00 | RVA: 0x00333700 | VA: 0x00733700 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl objPillar_R0_Fall(cObjPillar *pObj)
+void objPillar_R0_Fall(cObjPillar *pObj)
 {
-  uint8_t r_no_2_FE; // al
-  float Floor; // [esp+14h] [ebp-14h]
-  float v3; // [esp+14h] [ebp-14h]
-  Vec b; // [esp+18h] [ebp-10h] BYREF
+  uint8_t r_no_2;
+  float Floor;
+  float v3;
+  Vec b;
 
-  r_no_2_FE = pObj->r_no_2_FE;
-  switch ( r_no_2_FE )
+  r_no_2 = pObj->r_no_2_FE;
+  switch ( r_no_2 )
   {
-    case 0u:
+    case 0:
       MotionSetCore(pObj, &pObj->Motion_1D8, (uint16_t *)pObj->Mot_fall_348, 0, 0, (MOTION_FLAGS_mb)0x8004u, 0.0, 0);
       pObj->Spd_370.x = 0.0;
       pObj->Spd_370.y = -100.0;
       pObj->Spd_370.z = 0.0;
       ++pObj->r_no_2_FE;
       goto LABEL_3;
-    case 1u:
+    case 1:
 LABEL_3:
       PSVECScale(&pObj->Spd_370, &b, pG->deltaTime_70);
       PSVECAdd(&pObj->pos_94, &b, &pObj->pos_94);
@@ -106,12 +106,12 @@ LABEL_3:
         ++pObj->r_no_2_FE;
       }
       goto LABEL_5;
-    case 2u:
-      pObj->r_no_2_FE = r_no_2_FE + 1;
+    case 2:
+      pObj->r_no_2_FE = r_no_2 + 1;
       *(float *)&pObj->Timer_330 = 30.0;
       *(float *)&pObj->Timer_330 = 1.0 - pG->deltaTime_70 + 30.0;
       goto LABEL_10;
-    case 3u:
+    case 3:
 LABEL_10:
       MotionMove(pObj, 0);
       if ( *(float *)&pObj->Timer_330 <= 0.0 )
@@ -148,8 +148,9 @@ LABEL_6:
 // FO: 0x00331F20 | RVA: 0x00332B20 | VA: 0x00732B20 | address: VERIFIED
 // 1.1.0 FO: 0x00332E10 | RVA: 0x00333A10 | VA: 0x00733A10 | code: same
 // called by: R332Init, R354Init, R356Init
+// call: __thiscall
 //======================================================================
-void __thiscall cObjPillar::setMotion(cObjPillar *this, uint32_t mot)
+void cObjPillar::setMotion(cObjPillar *this, uint32_t mot)
 {
   this->Mot_338 = mot;
 }
@@ -159,8 +160,9 @@ void __thiscall cObjPillar::setMotion(cObjPillar *this, uint32_t mot)
 // FO: 0x00331F40 | RVA: 0x00332B40 | VA: 0x00732B40 | address: VERIFIED
 // 1.1.0 FO: 0x00332E30 | RVA: 0x00333A30 | VA: 0x00733A30 | code: same
 // called by: em31JumpCk, em31PillarAtkCk, em31PillarCk, em31PillarCk2
+// call: __thiscall
 //======================================================================
-BOOL __thiscall cObjPillar::ckSet(cObjPillar *this)
+BOOL cObjPillar::ckSet(cObjPillar *this)
 {
   return this->Be_flg_32C & 1;
 }
@@ -170,20 +172,21 @@ BOOL __thiscall cObjPillar::ckSet(cObjPillar *this)
 // FO: 0x00331F50 | RVA: 0x00332B50 | VA: 0x00732B50 | address: VERIFIED
 // 1.1.0 FO: 0x00332E40 | RVA: 0x00333A40 | VA: 0x00733A40 | code: same
 // called by: em31PillarAtkCk
+// call: __thiscall
 //======================================================================
-void __thiscall cObjPillar::setBreak(cObjPillar *this, Vec *pPos, uint32_t pl_mot, uint32_t pl_seq)
+void cObjPillar::setBreak(cObjPillar *this, Vec *pPos, uint32_t pl_mot, uint32_t pl_seq)
 {
-  Vec *p_pos_94; // edi
-  double v7; // st7
-  float v0; // [esp+1Ch] [ebp+8h]
-  float v0a; // [esp+1Ch] [ebp+8h]
-  float v0b; // [esp+1Ch] [ebp+8h]
+  Vec *p_pos;
+  double v7;
+  float xZAngle;
+  float v0a;
+  float v0b;
 
   this->Be_flg_32C &= ~1u;
-  p_pos_94 = &this->pos_94;
-  v0 = GetXZAngle(pPos, &this->pos_94);
-  this->ang_A0.y = v0;
-  v0a = Muku(p_pos_94, &pPL->pos_94, v0, 3.1415927);
+  p_pos = &this->pos_94;
+  xZAngle = GetXZAngle(pPos, &this->pos_94);
+  this->ang_A0.y = xZAngle;
+  v0a = Muku(p_pos, &pPL->pos_94, xZAngle, 3.1415927);
   v7 = v0a;
   if ( v0a < 0.0 )
   {
@@ -191,12 +194,12 @@ void __thiscall cObjPillar::setBreak(cObjPillar *this, Vec *pPos, uint32_t pl_mo
     v7 = v0b;
   }
   if ( v7 < 1.570796370506287 )
-    this->ang_A0.y = GetXZAngle(p_pos_94, &pPL->pos_94);
+    this->ang_A0.y = GetXZAngle(p_pos, &pPL->pos_94);
   this->Mot_pl_escape_350 = pl_mot;
   this->Seq_pl_escape_354 = pl_seq;
   this->Break_pos_364 = *pPos;
   this->atari_2B4.m_flag_1A &= 0xFCFFu;
-  *(_DWORD *)&this->r_no_0_FC = 1;
+  *(uint32_t *)&this->r_no_0_FC = 1;
 }
 
 //======================================================================
@@ -204,8 +207,9 @@ void __thiscall cObjPillar::setBreak(cObjPillar *this, Vec *pPos, uint32_t pl_mo
 // FO: 0x00332060 | RVA: 0x00332C60 | VA: 0x00732C60 | address: VERIFIED
 // 1.1.0 FO: 0x00332F50 | RVA: 0x00333B50 | VA: 0x00733B50 | code: same
 // called by: em31_R1_T_PillarThrow
+// call: __thiscall
 //======================================================================
-void __thiscall cObjPillar::setThrow(
+void cObjPillar::setThrow(
         cObjPillar *this,
         uint32_t mot1,
         uint32_t mot2,
@@ -213,29 +217,29 @@ void __thiscall cObjPillar::setThrow(
         uint32_t pl_mot,
         uint32_t pl_seq)
 {
-  Vec *p_pos_94; // edi
-  double v8; // st7
-  float v9; // [esp+10h] [ebp-4h]
-  float v10; // [esp+10h] [ebp-4h]
+  Vec *p_pos;
+  double v8;
+  float mukuRet;
+  float v10;
 
   this->Be_flg_32C &= ~1u;
-  p_pos_94 = &this->pos_94;
-  v9 = Muku(&this->pos_94, &pPL->pos_94, this->ang_A0.y, 3.1415927);
-  v8 = v9;
-  if ( v9 < 0.0 )
+  p_pos = &this->pos_94;
+  mukuRet = Muku(&this->pos_94, &pPL->pos_94, this->ang_A0.y, 3.1415927);
+  v8 = mukuRet;
+  if ( mukuRet < 0.0 )
   {
     v10 = -v8;
     v8 = v10;
   }
   if ( v8 < 0.52359879 )
-    this->ang_A0.y = GetXZAngle(p_pos_94, &pPL->pos_94);
+    this->ang_A0.y = GetXZAngle(p_pos, &pPL->pos_94);
   this->Mot_catch_33C = mot1;
   this->Mot_throw_340 = mot2;
   this->Mot_escape_344 = mot3;
   this->Mot_pl_escape_350 = pl_mot;
   this->Seq_pl_escape_354 = pl_seq;
   this->atari_2B4.m_flag_1A &= 0xFCFFu;
-  *(_DWORD *)&this->r_no_0_FC = 2;
+  *(uint32_t *)&this->r_no_0_FC = 2;
 }
 
 //======================================================================
@@ -243,15 +247,16 @@ void __thiscall cObjPillar::setThrow(
 // FO: 0x00332170 | RVA: 0x00332D70 | VA: 0x00732D70 | address: VERIFIED
 // 1.1.0 FO: 0x00333060 | RVA: 0x00333C60 | VA: 0x00733C60 | code: same
 // called by: em31_R1_T_Dm_Crane, em31_R1_T_Dm_Normal, em31_R1_T_Down
+// call: __thiscall
 //======================================================================
-void __thiscall cObjPillar::setFall(cObjPillar *this, uint32_t mot1, uint32_t mot2)
+void cObjPillar::setFall(cObjPillar *this, uint32_t mot1, uint32_t mot2)
 {
   this->Be_flg_32C &= ~1u;
   this->pos_94 = cModel::getPartsPtr(this, 0)->world_70;
   this->Mot_fall_348 = mot1;
   this->Mot_landing_34C = mot2;
   this->atari_2B4.m_flag_1A &= 0xFCFFu;
-  *(_DWORD *)&this->r_no_0_FC = 4;
+  *(uint32_t *)&this->r_no_0_FC = 4;
 }
 
 //======================================================================
@@ -259,21 +264,22 @@ void __thiscall cObjPillar::setFall(cObjPillar *this, uint32_t mot1, uint32_t mo
 // FO: 0x003321F0 | RVA: 0x00332DF0 | VA: 0x00732DF0 | address: VERIFIED
 // 1.1.0 FO: 0x003330E0 | RVA: 0x00333CE0 | VA: 0x00733CE0 | code: same
 // called by: objPillar_R0_Break, objPillar_R0_Throw
+// call: void __usercall objPillarAtkCk(cObjPillar *pObj@<edi>, Vec *pPos)
 //======================================================================
-void __usercall objPillarAtkCk(cObjPillar *pObj@<edi>, Vec *pPos)
+void objPillarAtkCk(cObjPillar *pObj, Vec *pPos)
 {
-  int v2; // eax
-  char v3; // [esp+10h] [ebp-4h]
+  int emAtkHitCkRet;
+  char v3;
 
   if ( pG->playerHpCur_4FB4 <= 0x1F4 )
     ObjPillar_atk_info.flag_A &= ~4u;
   else
     ObjPillar_atk_info.flag_A |= 4u;
-  v2 = EmAtkHitCk(&ObjPillar_atk_info, pPos, &pObj->St_pos_358, 1u);
-  v3 = v2;
-  if ( v2 )
+  emAtkHitCkRet = EmAtkHitCk(&ObjPillar_atk_info, pPos, &pObj->St_pos_358, 1u);
+  v3 = emAtkHitCkRet;
+  if ( emAtkHitCkRet )
   {
-    if ( (v2 & 1) != 0 )
+    if ( (emAtkHitCkRet & 1) != 0 )
     {
       pPL->ang_A0.y = GetXZAngle(&pPL->pos_94, &pObj->St_pos_358);
       PlSetDamage(8, 0, 0);
@@ -286,9 +292,9 @@ void __usercall objPillarAtkCk(cObjPillar *pObj@<edi>, Vec *pPos)
       SndCall(8u, 0x25u, &pPL->pos_94, 0x31u, 0, pPL);
       pObj->Act_ck_384 = 1;
       VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 7u, 1u);
-      LOBYTE(v2) = v3;
+      LOBYTE(emAtkHitCkRet) = v3;
     }
-    if ( (v2 & 2) != 0 )
+    if ( (emAtkHitCkRet & 2) != 0 )
     {
       QuakeExec(0, 0, 5, 22.0, 2u);
       VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 7u, 1u);
@@ -302,18 +308,18 @@ void __usercall objPillarAtkCk(cObjPillar *pObj@<edi>, Vec *pPos)
 // 1.1.0 FO: 0x00333290 | RVA: 0x00333E90 | VA: 0x00733E90 | code: same
 // called by: objPillar_plemEscape
 //======================================================================
-void __cdecl EscapeCamMove()
+void EscapeCamMove()
 {
-  GLOBAL_WK *v0; // esi
-  float v1; // [esp+8h] [ebp-38h]
-  float scale; // [esp+8h] [ebp-38h]
-  float v3; // [esp+8h] [ebp-38h]
-  Vec a; // [esp+Ch] [ebp-34h] BYREF
-  Vec src; // [esp+18h] [ebp-28h] BYREF
-  Vec dst; // [esp+24h] [ebp-1Ch] BYREF
-  Vec b; // [esp+30h] [ebp-10h] BYREF
+  GLOBAL_WK *game;
+  float src2;
+  float scale;
+  float src3;
+  Vec a;
+  Vec src;
+  Vec dst;
+  Vec b;
 
-  v0 = pG;
+  game = pG;
   Cam.CamPoint_A4.Fovy_1C = pG->Camera_74.CamPoint_A4.Fovy_1C;
   src.x = -376.0;
   src.y = 575.0;
@@ -323,13 +329,13 @@ void __cdecl EscapeCamMove()
   dst.z = 52.599998;
   PSMTXMultVec(pPL->mat_C, &src, &src);
   PSMTXMultVec(pPL->mat_C, &dst, &dst);
-  PosToPos(&v0->Camera_74.CamPoint_A4.Target_C, &dst, &Cam.CamPoint_A4.Target_C, 1.0);
-  PosToPos(&v0->Camera_74.CamPoint_A4.Campos_0, &src, &Cam.CamPoint_A4.Campos_0, 1.0);
+  PosToPos(&game->Camera_74.CamPoint_A4.Target_C, &dst, &Cam.CamPoint_A4.Target_C, 1.0);
+  PosToPos(&game->Camera_74.CamPoint_A4.Campos_0, &src, &Cam.CamPoint_A4.Campos_0, 1.0);
   if ( cSatMgr::hitCheck(&EatMgr, &Cam.CamPoint_A4.Target_C, &Cam.CamPoint_A4.Campos_0, &a, 0, SAT_TYPE_SEE, 0) )
   {
     PSVECSubtract(&a, &Cam.CamPoint_A4.Target_C, &b);
-    v1 = b.y * b.y + b.x * b.x + b.z * b.z;
-    scale = SQRTF(v1) - 250.0;
+    src2 = b.y * b.y + b.x * b.x + b.z * b.z;
+    scale = SQRTF(src2) - 250.0;
     if ( 0.0 == b.x && 0.0 == b.y && 0.0 == b.z )
     {
       b.z = 0.0;
@@ -346,13 +352,13 @@ void __cdecl EscapeCamMove()
   Cam.Up_C4.x = 0.0;
   Cam.Up_C4.y = 1.0;
   Cam.Up_C4.z = 0.0;
-  v3 = (Cam.CamPoint_A4.Campos_0.y - Cam.CamPoint_A4.Target_C.y)
+  src3 = (Cam.CamPoint_A4.Campos_0.y - Cam.CamPoint_A4.Target_C.y)
      * (Cam.CamPoint_A4.Campos_0.y - Cam.CamPoint_A4.Target_C.y)
      + (Cam.CamPoint_A4.Campos_0.x - Cam.CamPoint_A4.Target_C.x)
      * (Cam.CamPoint_A4.Campos_0.x - Cam.CamPoint_A4.Target_C.x)
      + (Cam.CamPoint_A4.Campos_0.z - Cam.CamPoint_A4.Target_C.z)
      * (Cam.CamPoint_A4.Campos_0.z - Cam.CamPoint_A4.Target_C.z);
-  Cam.cam_field_F4 = SQRTF(v3);
+  Cam.cam_field_F4 = SQRTF(src3);
   CameraSetOrientationUp(&Cam);
   CamCtrl.m_pExtraCamera_250 = &Cam;
 }
@@ -363,28 +369,28 @@ void __cdecl EscapeCamMove()
 // 1.1.0 FO: 0x00333550 | RVA: 0x00334150 | VA: 0x00734150 | code: same
 // address taken by: EscapeAction2
 //======================================================================
-void __cdecl objPillar_plemEscape2(cPlayer *pEm)
+void objPillar_plemEscape2(cPlayer *pEm)
 {
-  int r_no_2_FE; // eax
-  cEm *pEmCatch_3C0; // edi
-  cParts *PartsPtr; // eax
+  int r_no_2;
+  cEm *pEmCatch;
+  cParts *PartsPtr;
 
-  r_no_2_FE = pEm->r_no_2_FE;
-  pEmCatch_3C0 = pEm->pEmCatch_3C0;
+  r_no_2 = pEm->r_no_2_FE;
+  pEmCatch = pEm->pEmCatch_3C0;
   pEm->m_DmgInfo_328.m_Timer_5 = 2;
-  if ( r_no_2_FE )
+  if ( r_no_2 )
   {
-    if ( r_no_2_FE != 1 )
+    if ( r_no_2 != 1 )
       return;
   }
   else
   {
-    pEm->ang_A0.y = GetXZAngle(&pEm->pos_94, (Vec *)&pEmCatch_3C0->yarare_344.cross_C.z);
+    pEm->ang_A0.y = GetXZAngle(&pEm->pos_94, (Vec *)&pEmCatch->yarare_344.cross_C.z);
     MotionSetCore(
       pEm,
       &pEm->Motion_1D8,
-      (uint16_t *)LODWORD(pEmCatch_3C0->yarare_344.cross_C.x),
-      (uint16_t *)LODWORD(pEmCatch_3C0->yarare_344.cross_C.y),
+      (uint16_t *)LODWORD(pEmCatch->yarare_344.cross_C.x),
+      (uint16_t *)LODWORD(pEmCatch->yarare_344.cross_C.y),
       0,
       (MOTION_FLAGS_mb)1u,
       0.0,
@@ -416,53 +422,53 @@ void __cdecl objPillar_plemEscape2(cPlayer *pEm)
 // 1.1.0 FO: 0x00333710 | RVA: 0x00334310 | VA: 0x00734310 | code: same
 // address taken by: EscapeAction
 //======================================================================
-void __cdecl objPillar_plemEscape(cPlayer *pEm)
+void objPillar_plemEscape(cPlayer *pEm)
 {
-  int r_no_2_FE; // eax
-  cEm *pEmCatch_3C0; // edi
-  double v4; // st7
-  uint16_t *x_low; // edx
-  uint16_t *y_low; // ecx
-  cParts *PartsPtr; // eax
-  GLOBAL_WK *v8; // eax
-  float a3; // [esp+0h] [ebp-14h]
-  float pEma; // [esp+1Ch] [ebp+8h]
-  float pEmb; // [esp+1Ch] [ebp+8h]
+  int r_no_2;
+  cEm *pEmCatch;
+  double mukuRet;
+  uint16_t *x_low;
+  uint16_t *y_low;
+  cParts *PartsPtr;
+  GLOBAL_WK *game;
+  float start_seq_frame;
+  float pEma;
+  float pEmb;
 
-  r_no_2_FE = pEm->r_no_2_FE;
-  pEmCatch_3C0 = pEm->pEmCatch_3C0;
+  r_no_2 = pEm->r_no_2_FE;
+  pEmCatch = pEm->pEmCatch_3C0;
   pEm->m_DmgInfo_328.m_Timer_5 = 2;
-  if ( r_no_2_FE )
+  if ( r_no_2 )
   {
-    if ( r_no_2_FE != 1 )
+    if ( r_no_2 != 1 )
       return;
   }
   else
   {
-    v4 = Muku(&pEm->pos_94, (Vec *)&pEmCatch_3C0->yarare_344.extent_20, pEm->ang_A0.y, 3.1415927);
-    x_low = (uint16_t *)LODWORD(pEmCatch_3C0->yarare_344.cross_C.x);
-    y_low = (uint16_t *)LODWORD(pEmCatch_3C0->yarare_344.cross_C.y);
-    a3 = 0.0;
-    if ( v4 >= 0.0 )
-      MotionSetCore(pEm, &pEm->Motion_1D8, x_low, y_low, 3u, (MOTION_FLAGS_mb)1u, a3, 0);
+    mukuRet = Muku(&pEm->pos_94, (Vec *)&pEmCatch->yarare_344.extent_20, pEm->ang_A0.y, 3.1415927);
+    x_low = (uint16_t *)LODWORD(pEmCatch->yarare_344.cross_C.x);
+    y_low = (uint16_t *)LODWORD(pEmCatch->yarare_344.cross_C.y);
+    start_seq_frame = 0.0;
+    if ( mukuRet >= 0.0 )
+      MotionSetCore(pEm, &pEm->Motion_1D8, x_low, y_low, 3u, (MOTION_FLAGS_mb)1u, start_seq_frame, 0);
     else
-      MotionSetCore(pEm, &pEm->Motion_1D8, x_low, y_low, 3u, (MOTION_FLAGS_mb)0x41u, a3, 0);
+      MotionSetCore(pEm, &pEm->Motion_1D8, x_low, y_low, 3u, (MOTION_FLAGS_mb)0x41u, start_seq_frame, 0);
     SndCall(1u, 0x48u, &pEm->pos_94, 0, 0, pEm);
     PartsPtr = cModel::getPartsPtr(pEm, 4);
     SndCall(1u, 0x11u, &PartsPtr->world_70, 0, 0, pEm);
     bzero(&Cam, 0xF8u);
     pEm->m_Work0_408 = 50.0;
-    v8 = pG;
+    game = pG;
     pEm->m_Work0_408 = 1.0 - pG->deltaTime_70 + 50.0;
     pEm->m_Work1_40C = 15.0;
-    pEm->m_Work1_40C = 1.0 - v8->deltaTime_70 + 15.0;
+    pEm->m_Work1_40C = 1.0 - game->deltaTime_70 + 15.0;
     ++pEm->r_no_2_FE;
   }
   EscapeCamMove();
   if ( pEm->m_Work1_42C )
   {
     pEma = pG->deltaTime_70 * 0.1963495463132858;
-    pEmb = Muku(&pEm->pos_94, (Vec *)&pEmCatch_3C0->yarare_344.extent_20, pEm->ang_A0.y, pEma) + pEm->ang_A0.y;
+    pEmb = Muku(&pEm->pos_94, (Vec *)&pEmCatch->yarare_344.extent_20, pEm->ang_A0.y, pEma) + pEm->ang_A0.y;
     pEm->ang_A0.y = pEmb;
     pEm->ang_A0.y = LIMIT_ANGLE(pEmb);
   }
@@ -484,13 +490,13 @@ void __cdecl objPillar_plemEscape(cPlayer *pEm)
 // 1.1.0 FO: 0x003339B0 | RVA: 0x003345B0 | VA: 0x007345B0 | code: same
 // address taken by: objPillar_R0_Throw
 //======================================================================
-void __cdecl EscapeAction2(cObjPillar *pEm)
+void EscapeAction2(cObjPillar *pEm)
 {
   if ( (pG->Flags_SCENARIO_1_52D0[0] & SCF_R332_BOSS_DIE) == 0 )
   {
     pEm->Act_ck_384 = 1;
     SetPlDamage((cEm *)pEm, objPillar_plemEscape2);
-    *(_DWORD *)&pEm->r_no_0_FC = 3;
+    *(uint32_t *)&pEm->r_no_0_FC = 3;
   }
 }
 
@@ -499,14 +505,15 @@ void __cdecl EscapeAction2(cObjPillar *pEm)
 // FO: 0x00332B10 | RVA: 0x00333710 | VA: 0x00733710 | address: VERIFIED
 // 1.1.0 FO: 0x00333A00 | RVA: 0x00334600 | VA: 0x00734600 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cObjPillar::move(cObjPillar *this)
+void cObjPillar::move(cObjPillar *this)
 {
-  cSat *pEat_380; // eax
+  cSat *pEat;
 
-  pEat_380 = this->pEat_380;
-  if ( pEat_380 )
-    pEat_380->m_Flag_2A &= ~4u;
+  pEat = this->pEat_380;
+  if ( pEat )
+    pEat->m_Flag_2A &= ~4u;
   ObjPillar_R0_move_tbl[this->r_no_0_FC](this);
 }
 
@@ -516,31 +523,31 @@ void __thiscall cObjPillar::move(cObjPillar *this)
 // 1.1.0 FO: 0x00333A30 | RVA: 0x00334630 | VA: 0x00734630 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl objPillar_R0_Throw(cObjPillar *pObj)
+void objPillar_R0_Throw(cObjPillar *pObj)
 {
-  double v1; // st7
-  uint8_t v2; // al
-  cParts *PartsPtr; // eax
-  double v4; // st4
-  double v5; // st6
-  double v6; // st4
-  double v7; // st5
-  double v8; // st6
-  ActionButton::DISP_FLAG v9; // al
-  ActionButton::DISP_FLAG v10; // cl
-  float v11; // [esp+10h] [ebp-5Ch]
-  float v12; // [esp+10h] [ebp-5Ch]
-  float v13; // [esp+10h] [ebp-5Ch]
-  float XZAngle; // [esp+10h] [ebp-5Ch]
-  float v15; // [esp+10h] [ebp-5Ch]
-  Vec b; // [esp+14h] [ebp-58h] BYREF
-  Vec a_b; // [esp+20h] [ebp-4Ch] BYREF
-  Vec a; // [esp+2Ch] [ebp-40h] BYREF
-  float m[3][4]; // [esp+38h] [ebp-34h] BYREF
+  double v1;
+  uint8_t rndRet;
+  cParts *PartsPtr;
+  double pos_x;
+  double v5;
+  double pos_y;
+  double v7;
+  double pos_z;
+  ActionButton::DISP_FLAG dispFlag2;
+  ActionButton::DISP_FLAG dispFlagWii;
+  float src2;
+  float v12;
+  float v13;
+  float XZAngle;
+  float v15;
+  Vec b;
+  Vec a_b;
+  Vec a;
+  float m[3][4];
 
   switch ( pObj->r_no_2_FE )
   {
-    case 0u:
+    case 0:
       MotionSetCore(pObj, &pObj->Motion_1D8, (uint16_t *)pObj->Mot_catch_33C, 0, 0, (MOTION_FLAGS_mb)0x8001u, 31.0, 0);
       pObj->TmpU32_334 = Rnd() & 1;
       pObj->Act_ck_384 = 1;
@@ -548,12 +555,12 @@ void __cdecl objPillar_R0_Throw(cObjPillar *pObj)
       pObj->Seid_37C = 0;
       ++pObj->r_no_2_FE;
       goto LABEL_3;
-    case 1u:
+    case 1:
 LABEL_3:
       if ( MotionMove(pObj, 0) )
         ++pObj->r_no_2_FE;
       goto LABEL_15;
-    case 2u:
+    case 2:
       pObj->pos_94 = cModel::getPartsPtr(pObj, 0)->world_70;
       pObj->Spd_370.x = 0.0;
       pObj->Spd_370.y = 0.0;
@@ -561,8 +568,8 @@ LABEL_3:
       a = pPL->pos_94;
       a.y = a.y + 1000.0;
       PSVECSubtract(&a, &pObj->pos_94, &a_b);
-      v11 = a_b.z * a_b.z + a_b.x * a_b.x;
-      v12 = SQRTF(v11) / 500.0;
+      src2 = a_b.z * a_b.z + a_b.x * a_b.x;
+      v12 = SQRTF(src2) / 500.0;
       if ( 0.0 == v12 )
         v1 = 0.0;
       else
@@ -570,15 +577,15 @@ LABEL_3:
       pObj->Spd_370.y = v1;
       PSMTXMultVecSR(pObj->mat_C, &pObj->Spd_370, &pObj->Spd_370);
       MotionSetCore(pObj, &pObj->Motion_1D8, (uint16_t *)pObj->Mot_throw_340, 0, 0, (MOTION_FLAGS_mb)0x8005u, 0.0, 0);
-      v2 = Rnd();
+      rndRet = Rnd();
       pObj->Act_ck_384 = 0;
-      pObj->TmpU32_334 = v2 & 1;
+      pObj->TmpU32_334 = rndRet & 1;
       *(float *)&pObj->Timer_330 = 90.0;
       *(float *)&pObj->Timer_330 = 1.0 - pG->deltaTime_70 + 90.0;
       EstSet_0(pObj, 0xFFFFFFFF, 0, 0, 0x29u, 0x23u, ESP_CORE_FLAG_NO_SUSPEND, 0x40u, pObj, 0);
       ++pObj->r_no_2_FE;
       goto LABEL_9;
-    case 3u:
+    case 3:
 LABEL_9:
       PSVECScale(&pObj->Spd_370, &b, pG->deltaTime_70);
       PSVECAdd(&pObj->pos_94, &b, &pObj->pos_94);
@@ -586,12 +593,12 @@ LABEL_9:
       if ( !pObj->Seid_37C )
       {
         PartsPtr = cModel::getPartsPtr(pObj, 0);
-        v4 = PartsPtr->world_70.x - pPL->pos_94.x;
-        v5 = v4 * v4;
-        v6 = PartsPtr->world_70.y - pPL->pos_94.y;
+        pos_x = PartsPtr->world_70.x - pPL->pos_94.x;
+        v5 = pos_x * pos_x;
+        pos_y = PartsPtr->world_70.y - pPL->pos_94.y;
         v7 = v5;
-        v8 = PartsPtr->world_70.z - pPL->pos_94.z;
-        v13 = v6 * v6 + v7 + v8 * v8;
+        pos_z = PartsPtr->world_70.z - pPL->pos_94.z;
+        v13 = pos_y * pos_y + v7 + pos_z * pos_z;
         if ( v13 < 16000000.0 )
           pObj->Seid_37C = SndCall(8u, 0x2Cu, &PartsPtr->world_70, 0x31u, 0, pObj);
       }
@@ -665,13 +672,13 @@ LABEL_15:
           pObj->Act_ck_384 = 1;
         if ( pObj->TmpU32_334 )
         {
-          v9 = DISP_L_R;
-          v10 = DISP_0x12;
+          dispFlag2 = DISP_L_R;
+          dispFlagWii = DISP_0x12;
         }
         else
         {
-          v9 = DISP_A_B;
-          v10 = DISP_A_B;
+          dispFlag2 = DISP_A_B;
+          dispFlagWii = DISP_A_B;
         }
         cActionButton::setWii(
           &ActBtn,
@@ -680,8 +687,8 @@ LABEL_15:
           EscapeAction2,
           (int)pObj,
           ACTCTR_WEP_SET_IGNORE,
-          v9,
-          v10,
+          dispFlag2,
+          dispFlagWii,
           ACT_FUNC_NORMAL,
           0);
       }
@@ -697,12 +704,12 @@ LABEL_15:
 // 1.1.0 FO: 0x00334100 | RVA: 0x00334D00 | VA: 0x00734D00 | code: same
 // address taken by: objPillar_R0_Break
 //======================================================================
-void __cdecl EscapeAction(cObjPillar *a1)
+void EscapeAction(cObjPillar *pEm)
 {
   if ( (pG->Flags_SCENARIO_1_52D0[0] & SCF_R332_BOSS_DIE) == 0 )
   {
-    a1->Act_ck_384 = 1;
-    SetPlDamage((cEm *)a1, objPillar_plemEscape);
+    pEm->Act_ck_384 = 1;
+    SetPlDamage((cEm *)pEm, objPillar_plemEscape);
     GameAddPoint(LVADD_CRITICALHIT);
   }
 }
@@ -712,25 +719,26 @@ void __cdecl EscapeAction(cObjPillar *a1)
 // FO: 0x00333260 | RVA: 0x00333E60 | VA: 0x00733E60 | address: VERIFIED
 // 1.1.0 FO: 0x00334150 | RVA: 0x00334D50 | VA: 0x00734D50 | code: same
 // called by: objPillar_R0_Set
+// call: void __usercall objPillarEatSet(cObjPillar *pObj@<esi>)
 //======================================================================
-void __usercall objPillarEatSet(cObjPillar *pObj@<esi>)
+void objPillarEatSet(cObjPillar *pObj)
 {
-  cSat *pEat_380; // eax
-  Vec pVec; // [esp+Ch] [ebp-34h] BYREF
-  float v3; // [esp+18h] [ebp-28h]
-  float v4; // [esp+1Ch] [ebp-24h]
-  float v5; // [esp+20h] [ebp-20h]
-  float v6; // [esp+24h] [ebp-1Ch]
-  float v7; // [esp+28h] [ebp-18h]
-  float v8; // [esp+2Ch] [ebp-14h]
-  float v9; // [esp+30h] [ebp-10h]
-  float v10; // [esp+34h] [ebp-Ch]
-  float v11; // [esp+38h] [ebp-8h]
+  cSat *pEat;
+  Vec pVec;
+  float v3;
+  float v4;
+  float v5;
+  float v6;
+  float v7;
+  float v8;
+  float v9;
+  float v10;
+  float v11;
 
-  pEat_380 = pObj->pEat_380;
-  if ( pEat_380 )
+  pEat = pObj->pEat_380;
+  if ( pEat )
   {
-    pEat_380->m_Flag_2A |= 4u;
+    pEat->m_Flag_2A |= 4u;
     cSat::setCoord(pObj->pEat_380, &pObj->pos_94, &pObj->ang_A0);
   }
   else
@@ -757,66 +765,66 @@ void __usercall objPillarEatSet(cObjPillar *pObj@<esi>)
 // 1.1.0 FO: 0x00334240 | RVA: 0x00334E40 | VA: 0x00734E40 | code: same
 // called by: R332Init, R354Init, R356Init, em31_R1_T_PillarThrow
 //======================================================================
-cObjPillar *__cdecl SetPillar(cModelData *bin, uint32_t tpl, Vec *pPos, Vec *pAng)
+cObjPillar *SetPillar(cModelData *bin, uint32_t tpl, Vec *pPos, Vec *pAng)
 {
-  cObj *v4; // esi
-  float y; // edx
-  float z; // eax
-  Vec a4; // [esp+3Ch] [ebp-1Ch] BYREF
-  Vec a5; // [esp+48h] [ebp-10h] BYREF
+  cObj *obj;
+  float y;
+  float z;
+  Vec vec2;
+  Vec vec3;
 
-  v4 = cManager_cObj_::create(&ObjMgr, 0x1F);
-  if ( !v4 )
+  obj = cManager_cObj_::create(&ObjMgr, 0x1F);
+  if ( !obj )
     return 0;
   if ( pPos )
   {
-    v4->pos_94 = *pPos;
+    obj->pos_94 = *pPos;
   }
   else
   {
-    v4->pos_94.x = 0.0;
-    v4->pos_94.y = 0.0;
-    v4->pos_94.z = 0.0;
+    obj->pos_94.x = 0.0;
+    obj->pos_94.y = 0.0;
+    obj->pos_94.z = 0.0;
   }
-  y = v4->pos_94.y;
-  z = v4->pos_94.z;
-  v4->pos_old_110.x = v4->pos_94.x;
-  v4->pos_old_110.y = y;
-  v4->pos_old_110.z = z;
+  y = obj->pos_94.y;
+  z = obj->pos_94.z;
+  obj->pos_old_110.x = obj->pos_94.x;
+  obj->pos_old_110.y = y;
+  obj->pos_old_110.z = z;
   if ( pAng )
   {
-    v4->ang_A0 = *pAng;
+    obj->ang_A0 = *pAng;
   }
   else
   {
-    v4->ang_A0.x = 0.0;
-    v4->ang_A0.y = 0.0;
-    v4->ang_A0.z = 0.0;
+    obj->ang_A0.x = 0.0;
+    obj->ang_A0.y = 0.0;
+    obj->ang_A0.z = 0.0;
   }
-  if ( !cModel::modelInit(v4, bin, tpl) )
+  if ( !cModel::modelInit(obj, bin, tpl) )
   {
     cLog::err_nullsubver(0, 0, "SetLadder() failed.");
-    cObjMgr::destroy(&ObjMgr, v4);
+    cObjMgr::destroy(&ObjMgr, obj);
     return 0;
   }
-  v4->setNoSuspend(v4, 1);
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 5000.0;
-  a5.y = 5000.0;
-  a5.z = 5000.0;
-  cLightInfo::init2(&v4->LightInfo_164, 0, 1, &a4, &a5, 0x10u);
-  cAtariInfo::init0(&v4->atari_2B4, 0.0, 0.0, 0.0, 400.0, 400.0, 400.0, 5000.0, 0, 2u, 0);
-  v4->atari_2B4.m_flag_1A &= ~0x100u;
-  v4[1].mat_C[1][2] = 0.0;
-  v4[1].mat_C[1][3] = 0.0;
-  v4[1].mat_C[2][0] = v4->pos_94.x;
-  v4[1].mat_C[2][1] = v4->pos_94.y;
-  v4[1].mat_C[2][2] = v4->pos_94.z;
-  v4[1].l_mat_3C[1][2] = 0.0;
-  *(_DWORD *)&v4->r_no_0_FC = 0;
-  return (cObjPillar *)v4;
+  obj->setNoSuspend(obj, 1);
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 5000.0;
+  vec3.y = 5000.0;
+  vec3.z = 5000.0;
+  cLightInfo::init2(&obj->LightInfo_164, 0, 1, &vec2, &vec3, 0x10u);
+  cAtariInfo::init0(&obj->atari_2B4, 0.0, 0.0, 0.0, 400.0, 400.0, 400.0, 5000.0, 0, 2u, 0);
+  obj->atari_2B4.m_flag_1A &= ~0x100u;
+  obj[1].mat_C[1][2] = 0.0;
+  obj[1].mat_C[1][3] = 0.0;
+  obj[1].mat_C[2][0] = obj->pos_94.x;
+  obj[1].mat_C[2][1] = obj->pos_94.y;
+  obj[1].mat_C[2][2] = obj->pos_94.z;
+  obj[1].l_mat_3C[1][2] = 0.0;
+  *(uint32_t *)&obj->r_no_0_FC = 0;
+  return (cObjPillar *)obj;
 }
 
 //======================================================================
@@ -825,7 +833,7 @@ cObjPillar *__cdecl SetPillar(cModelData *bin, uint32_t tpl, Vec *pPos, Vec *pAn
 // 1.1.0 FO: 0x00334490 | RVA: 0x00335090 | VA: 0x00735090 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl objPillar_R0_Set(cObjPillar *pObj)
+void objPillar_R0_Set(cObjPillar *pObj)
 {
   pObj->Be_flg_32C |= 1u;
   pObj->St_pos_358 = pObj->pos_94;
@@ -840,25 +848,25 @@ void __cdecl objPillar_R0_Set(cObjPillar *pObj)
 // 1.1.0 FO: 0x003344F0 | RVA: 0x003350F0 | VA: 0x007350F0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl objPillar_R0_Break(cObjPillar *pObj)
+void objPillar_R0_Break(cObjPillar *pObj)
 {
-  int v1; // eax
-  uint8_t v2; // al
-  cParts *PartsPtr; // eax
-  cParts *v4; // eax
-  cParts *v5; // eax
-  double v6; // st4
-  double v7; // st6
-  double v8; // st4
-  double v9; // st5
-  double v10; // st6
-  ActionButton::DISP_FLAG v11; // al
-  ActionButton::DISP_FLAG v12; // cl
-  float v13; // [esp+Ch] [ebp-44h]
-  float v14; // [esp+Ch] [ebp-44h]
-  float v15; // [esp+Ch] [ebp-44h]
-  Vec dst; // [esp+10h] [ebp-40h] BYREF
-  float inv[3][4]; // [esp+1Ch] [ebp-34h] BYREF
+  int v1;
+  uint8_t rndRet;
+  cParts *PartsPtr;
+  cParts *part;
+  cParts *part2;
+  double pos_x;
+  double v7;
+  double pos_y;
+  double v9;
+  double pos_z;
+  ActionButton::DISP_FLAG dispFlag2;
+  ActionButton::DISP_FLAG dispFlagWii;
+  float v13;
+  float v14;
+  float v15;
+  Vec dst;
+  float inv[3][4];
 
   if ( pObj->r_no_2_FE )
   {
@@ -867,16 +875,16 @@ void __cdecl objPillar_R0_Break(cObjPillar *pObj)
   }
   else
   {
-    v1 = (*(_WORD *)pObj->Mot_338 & 0x3FFF) - 0xA;
+    v1 = (*(uint16_t *)pObj->Mot_338 & 0x3FFF) - 0xA;
     v13 = (float)v1;
     *(float *)&pObj->Timer_330 = v13;
     if ( v1 > 1 )
       *(float *)&pObj->Timer_330 = v13 + 1.0 - pG->deltaTime_70;
     MotionSetCore(pObj, &pObj->Motion_1D8, (uint16_t *)pObj->Mot_338, 0, 0, (MOTION_FLAGS_mb)0x8001u, 0.0, 0);
-    v2 = Rnd();
+    rndRet = Rnd();
     pObj->Act_ck_384 = 0;
     pObj->Seid_37C = 0;
-    pObj->TmpU32_334 = v2 & 1;
+    pObj->TmpU32_334 = rndRet & 1;
     ++pObj->r_no_2_FE;
   }
   if ( MotionMove(pObj, 0) )
@@ -888,19 +896,19 @@ void __cdecl objPillar_R0_Break(cObjPillar *pObj)
   {
     PartsPtr = cModel::getPartsPtr(pObj, 1);
     objPillarAtkCk(pObj, &PartsPtr->world_70);
-    v4 = cModel::getPartsPtr(pObj, 2);
-    objPillarAtkCk(pObj, &v4->world_70);
+    part = cModel::getPartsPtr(pObj, 2);
+    objPillarAtkCk(pObj, &part->world_70);
     if ( !pObj->Seid_37C )
     {
-      v5 = cModel::getPartsPtr(pObj, 1);
-      v6 = v5->world_70.x - pPL->pos_94.x;
-      v7 = v6 * v6;
-      v8 = v5->world_70.y - pPL->pos_94.y;
+      part2 = cModel::getPartsPtr(pObj, 1);
+      pos_x = part2->world_70.x - pPL->pos_94.x;
+      v7 = pos_x * pos_x;
+      pos_y = part2->world_70.y - pPL->pos_94.y;
       v9 = v7;
-      v10 = v5->world_70.z - pPL->pos_94.z;
-      v14 = v8 * v8 + v9 + v10 * v10;
+      pos_z = part2->world_70.z - pPL->pos_94.z;
+      v14 = pos_y * pos_y + v9 + pos_z * pos_z;
       if ( v14 < 16000000.0 )
-        pObj->Seid_37C = SndCall(8u, 0x2Cu, &v5->world_70, 0x31u, 0, pObj);
+        pObj->Seid_37C = SndCall(8u, 0x2Cu, &part2->world_70, 0x31u, 0, pObj);
     }
     if ( *(float *)&pObj->Timer_330 <= 0.0 )
     {
@@ -931,13 +939,13 @@ LABEL_16:
     {
       if ( pObj->TmpU32_334 )
       {
-        v11 = DISP_L_R;
-        v12 = DISP_0x12;
+        dispFlag2 = DISP_L_R;
+        dispFlagWii = DISP_0x12;
       }
       else
       {
-        v11 = DISP_A_B;
-        v12 = DISP_A_B;
+        dispFlag2 = DISP_A_B;
+        dispFlagWii = DISP_A_B;
       }
       cActionButton::setWii(
         &ActBtn,
@@ -946,8 +954,8 @@ LABEL_16:
         EscapeAction,
         (int)pObj,
         ACTCTR_WEP_SET_IGNORE,
-        v11,
-        v12,
+        dispFlag2,
+        dispFlagWii,
         ACT_FUNC_NORMAL,
         0);
     }

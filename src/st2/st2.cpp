@@ -80,10 +80,11 @@ float flt_87D004; // weak | EXE VA 0x00C79784 (1.1.0: 0x00C7D004) VERIFIED
 // FO: 0x004A9E40 | RVA: 0x004AAA40 | VA: 0x008AAA40 | address: VERIFIED
 // 1.1.0 FO: 0x004AB0B0 | RVA: 0x004ABCB0 | VA: 0x008ABCB0 | code: same
 // called by: nobody found
+// call: int __usercall st2_set@<eax>(int a1@<eax>, void (__stdcall *a2)()@<ecx>, void (__stdcall *a3)())
 //======================================================================
-int __usercall st2_set@<eax>(int a1@<eax>, void (__stdcall *a2)()@<ecx>, void (__stdcall *a3)())
+int st2_set(int a1, void (*a2)(), void (*a3)())
 {
-  int result; // eax
+  int result;
 
   result = a1;
   St2_data_tbl[result].pInit_4 = a2;
@@ -97,7 +98,7 @@ int __usercall st2_set@<eax>(int a1@<eax>, void (__stdcall *a2)()@<ecx>, void (_
 // 1.1.0 FO: 0x004AB0E0 | RVA: 0x004ABCE0 | VA: 0x008ABCE0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl prologSt2()
+void prologSt2()
 {
   St2_data_tbl[0].pInit_4 = R200Init;
   St2_data_tbl[0].pMain_8 = R200Main_nullsub;
@@ -245,6 +246,4 @@ void dynInit_flt_87D004_plusPi_7007F0()
 {
   flt_87D004 = flt_82762C + 3.141592741012573;
 }
-// 82762C: using guessed type float flt_82762C;
-// 87D004: using guessed type float flt_87D004;
 

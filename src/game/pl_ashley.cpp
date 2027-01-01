@@ -16,60 +16,61 @@ float flt_87A714; // weak | EXE VA 0x00C76E94 (1.1.0: 0x00C7A714) VERIFIED
 // FO: 0x0034E960 | RVA: 0x0034F560 | VA: 0x0074F560 | address: VERIFIED
 // 1.1.0 FO: 0x0034F890 | RVA: 0x00350490 | VA: 0x00750490 | code: same
 // called by: cPlAshley::cPlAshley
+// call: __thiscall
 //======================================================================
-void __thiscall cPlAshley::setModel(cPlAshley *this)
+void cPlAshley::setModel(cPlAshley *this)
 {
-  uint32_t *pOption_50; // eax
-  uint32_t v3; // edx
-  uint32_t *v4; // ecx
-  uint32_t v5; // eax
-  cModelInfo *v6; // eax
-  cModelInfo *v7; // edi
-  cModelInfo *v8; // eax
-  cModelInfo *v9; // eax
-  cModelInfo *v10; // eax
+  uint32_t *pOption;
+  uint32_t v3;
+  uint32_t *pOption2;
+  uint32_t v5;
+  cModelInfo *modelInfo;
+  cModelInfo *modelInfo2;
+  cModelInfo *modelInfo3;
+  cModelInfo *modelInfo4;
+  cModelInfo *modelInfo5;
   void (__thiscall *setFace)(cPlayer *__hidden, FACE_TYPE); // eax
 
-  pOption_50 = pG->pOption_50;
-  v3 = pOption_50[5];
-  v4 = pOption_50;
-  v5 = pOption_50[4];
+  pOption = pG->pOption_50;
+  v3 = pOption[5];
+  pOption2 = pOption;
+  v5 = pOption[4];
   if ( pG->subCostume_4FCB == 2 )
   {
-    cModel::modelInit(this, (cModelData *)((char *)v4 + v5), (uint32_t)v4 + v3);
-    v6 = cModInfoMgr::create(
+    cModel::modelInit(this, (cModelData *)((char *)pOption2 + v5), (uint32_t)pOption2 + v3);
+    modelInfo = cModInfoMgr::create(
            &ModInfoMgr,
            (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[8]),
            (uint32_t)pG->pOption_50 + pG->pOption_50[0xB]);
-    v6->be_flag_4 |= 0x40u;
-    cModel::addModel(this, v6);
+    modelInfo->be_flag_4 |= 0x40u;
+    cModel::addModel(this, modelInfo);
   }
   else
   {
-    cModel::modelInit(this, (cModelData *)((char *)v4 + v5), (uint32_t)v4 + v3);
-    v7 = cModInfoMgr::create(
+    cModel::modelInit(this, (cModelData *)((char *)pOption2 + v5), (uint32_t)pOption2 + v3);
+    modelInfo2 = cModInfoMgr::create(
            &ModInfoMgr,
            (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[7]),
            (uint32_t)pG->pOption_50 + pG->pOption_50[9]);
-    cModel::addModel(this, v7);
-    this->Body_7E4->m_pFace_10 = v7;
+    cModel::addModel(this, modelInfo2);
+    this->Body_7E4->m_pFace_10 = modelInfo2;
     this->Body_7E4->m_ModelFace_8 = (uint32_t)pG->pOption_50 + pG->pOption_50[7];
-    v8 = cModInfoMgr::create(
+    modelInfo3 = cModInfoMgr::create(
            &ModInfoMgr,
            (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[6]),
            (uint32_t)pG->pOption_50 + pG->pOption_50[0xB]);
-    cModel::addModel(this, v8);
-    v9 = cModInfoMgr::create(
+    cModel::addModel(this, modelInfo3);
+    modelInfo4 = cModInfoMgr::create(
            &ModInfoMgr,
            (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[8]),
            (uint32_t)pG->pOption_50 + pG->pOption_50[5]);
-    v9->be_flag_4 |= 0x40u;
-    cModel::addModel(this, v9);
-    v10 = cModInfoMgr::create(
+    modelInfo4->be_flag_4 |= 0x40u;
+    cModel::addModel(this, modelInfo4);
+    modelInfo5 = cModInfoMgr::create(
             &ModInfoMgr,
             (cModelData *)((char *)pG->pOption_50 + pG->pOption_50[0xA]),
             (uint32_t)pG->pOption_50 + pG->pOption_50[5]);
-    cModel::addModel(this, v10);
+    cModel::addModel(this, modelInfo5);
   }
   setFace = this->setFace;
   this->TevScaleGroup_12D = 1;
@@ -83,10 +84,11 @@ void __thiscall cPlAshley::setModel(cPlAshley *this)
 // FO: 0x0034EB20 | RVA: 0x0034F720 | VA: 0x0074F720 | address: VERIFIED
 // 1.1.0 FO: 0x0034FA50 | RVA: 0x00350650 | VA: 0x00750650 | code: same
 // called by: cPlAshley::cPlAshley
+// call: void __usercall pl01weaponSet(cPlayer *pEm@<eax>)
 //======================================================================
-void __usercall pl01weaponSet(cPlayer *pEm@<eax>)
+void pl01weaponSet(cPlayer *pEm)
 {
-  unsigned int i; // ecx
+  uint32_t i;
 
   for ( i = 0; i < 0x6D; ++i )
     pEm->m_MotTbl_46C[i] = 0;
@@ -169,16 +171,17 @@ void __usercall pl01weaponSet(cPlayer *pEm@<eax>)
 // FO: 0x0034F4D0 | RVA: 0x003500D0 | VA: 0x007500D0 | address: VERIFIED
 // 1.1.0 FO: 0x00350400 | RVA: 0x00351000 | VA: 0x00751000 | code: same
 // called by: cPlAshley::move
+// call: __thiscall
 //======================================================================
-void __thiscall cPlAshley::moveBust(cPlAshley *this)
+void cPlAshley::moveBust(cPlAshley *this)
 {
-  char v2; // bl
-  double v3; // st7
-  cParts *PartsPtr; // eax
-  double v5; // st6
-  cParts *v6; // eax
-  cParts *v7; // eax
-  cParts *v8; // esi
+  char v2;
+  double v3;
+  cParts *PartsPtr;
+  double v5;
+  cParts *part;
+  cParts *part2;
+  cParts *part3;
   void (__thiscall *matUpdate)(cCoord *__hidden); // edx
   float v10; // [esp+Ch] [ebp-18h]
   float v11; // [esp+10h] [ebp-14h]
@@ -213,35 +216,33 @@ void __thiscall cPlAshley::moveBust(cPlAshley *this)
     bul_820 = v10;
   }
   b.x = 0.0;
-  v12 = flt_81B930 * (double)(unsigned __int8)bbx_819 * 0.00390625;
+  v12 = flt_81B930 * (double)(uint8_t)bbx_819 * 0.00390625;
   v13 = sin(v12);
   b.y = v13 * bul_820;
   b.z = 0.0;
-  v6 = cModel::getPartsPtr(this, 0x1D);
-  PSVECAdd(&this->posBustR_814, &b, &v6->pos_94);
-  v7 = cModel::getPartsPtr(this, 0x1E);
-  PSVECAdd(&this->posBustL_820, &b, &v7->pos_94);
-  v8 = cModel::getPartsPtr(this, 0x1A);
-  PSVECAdd(&this->posScarf_82C, &b, &v8->pos_94);
-  matUpdate = v8->matUpdate;
+  part = cModel::getPartsPtr(this, 0x1D);
+  PSVECAdd(&this->posBustR_814, &b, &part->pos_94);
+  part2 = cModel::getPartsPtr(this, 0x1E);
+  PSVECAdd(&this->posBustL_820, &b, &part2->pos_94);
+  part3 = cModel::getPartsPtr(this, 0x1A);
+  PSVECAdd(&this->posScarf_82C, &b, &part3->pos_94);
+  matUpdate = part3->matUpdate;
   bbx_819 += v2;
-  matUpdate(v8);
-  PSMTXConcat(v8->pParent_6C->mat_C, v8->mat_C, v8->mat_C);
-  v8->world_70.x = v8->mat_C[0][3];
-  v8->world_70.y = v8->mat_C[1][3];
-  v8->world_70.z = v8->mat_C[2][3];
+  matUpdate(part3);
+  PSMTXConcat(part3->pParent_6C->mat_C, part3->mat_C, part3->mat_C);
+  part3->world_70.x = part3->mat_C[0][3];
+  part3->world_70.y = part3->mat_C[1][3];
+  part3->world_70.z = part3->mat_C[2][3];
 }
-// 81B930: using guessed type float flt_81B930;
-// 87A70C: using guessed type char bbx_819;
-// 87A710: using guessed type float bul_820;
 
 //======================================================================
 // cPlAshley::move
 // FO: 0x0034F6E0 | RVA: 0x003502E0 | VA: 0x007502E0 | address: VERIFIED
 // 1.1.0 FO: 0x00350610 | RVA: 0x00351210 | VA: 0x00751210 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cPlAshley::move(cPlAshley *this)
+void cPlAshley::move(cPlAshley *this)
 {
   cPlayer::move(this);
   cPlAshley::moveBust(this);
@@ -253,10 +254,11 @@ void __thiscall cPlAshley::move(cPlAshley *this)
 // 1.1.0 FO: 0x00350630 | RVA: 0x00351230 | VA: 0x00751230 | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cUnit_dtor_350300(cUnit_vtbl **this)
+void cUnit_dtor_350300(cUnit_vtbl **this)
 {
-  *(this + 1) = (cUnit_vtbl *)((unsigned int)*(this + 1) & 0xFFFFF9FE);
+  *(this + 1) = (cUnit_vtbl *)((uint32_t)*(this + 1) & 0xFFFFF9FE);
   *this = &cUnit::`vftable';
 }
 
@@ -265,8 +267,9 @@ void __thiscall cUnit_dtor_350300(cUnit_vtbl **this)
 // FO: 0x0034F720 | RVA: 0x00350320 | VA: 0x00750320 | address: VERIFIED
 // 1.1.0 FO: 0x00350650 | RVA: 0x00351250 | VA: 0x00751250 | code: same
 // called by: cEmMgr::construct, j_j_cPlAshley::cPlAshley
+// call: __thiscall
 //======================================================================
-cPlAshley *__thiscall cPlAshley::cPlAshley(cPlAshley *this)
+cPlAshley *cPlAshley::cPlAshley(cPlAshley *this)
 {
   cPlayer::cPlayer(this);
   this->__vftable = (cPlayer_vtbl *)&cPlAshley::`vftable';
@@ -284,15 +287,15 @@ cPlAshley *__thiscall cPlAshley::cPlAshley(cPlAshley *this)
   this->pFsdTbl_308 = &pl_fs_tbl;
   return this;
 }
-// 727DBC: using guessed type void *cPlAshley::`vftable';
 
 //======================================================================
 // cPlayer::checkXbutton
 // FO: 0x0034F860 | RVA: 0x00350460 | VA: 0x00750460 | address: VERIFIED
 // 1.1.0 FO: 0x00350790 | RVA: 0x00351390 | VA: 0x00751390 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-BOOL __thiscall cPlayer::checkXbutton(cPlayer *this)
+BOOL cPlayer::checkXbutton(cPlayer *this)
 {
   return 0;
 }
@@ -302,8 +305,9 @@ BOOL __thiscall cPlayer::checkXbutton(cPlayer *this)
 // FO: 0x0034F8B0 | RVA: 0x003504B0 | VA: 0x007504B0 | address: VERIFIED
 // 1.1.0 FO: 0x003507E0 | RVA: 0x003513E0 | VA: 0x007513E0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cPlAshley::initCloth(cPlAshley *this)
+void cPlAshley::initCloth(cPlAshley *this)
 {
   PlClothSetGirl(this, &girlSkirt, &girlHair, &girlSweater, 0);
 }
@@ -313,8 +317,9 @@ void __thiscall cPlAshley::initCloth(cPlAshley *this)
 // FO: 0x0034F8E0 | RVA: 0x003504E0 | VA: 0x007504E0 | address: VERIFIED
 // 1.1.0 FO: 0x00350810 | RVA: 0x00351410 | VA: 0x00751410 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cPlAshley::moveCloth(cPlAshley *this)
+void cPlAshley::moveCloth(cPlAshley *this)
 {
   PlClothMoveGirl(this, &girlSkirt, &girlHair, &girlSweater, 1);
 }
@@ -325,8 +330,9 @@ void __thiscall cPlAshley::moveCloth(cPlAshley *this)
 // 1.1.0 FO: 0x00350840 | RVA: 0x00351440 | VA: 0x00751440 | code: same
 // GameCube name: cPlAshley::~cPlAshley
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cPlAshley::cPlAshley_dtor_0(cPlAshley *this)
+void cPlAshley::cPlAshley_dtor_0(cPlAshley *this)
 {
   this->be_flag_4 &= 0xFFFFF9FE;
   this->__vftable = (cPlayer_vtbl *)&cUnit::`vftable';
@@ -338,8 +344,9 @@ void __thiscall cPlAshley::cPlAshley_dtor_0(cPlAshley *this)
 // 1.1.0 FO: 0x00350860 | RVA: 0x00351460 | VA: 0x00751460 | code: same
 // GameCube name: cPlAshley::~cPlAshley
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cPlAshley *__thiscall cPlAshley::cPlAshley_dtor(cPlAshley *this, int a2)
+cPlAshley *cPlAshley::cPlAshley_dtor(cPlAshley *this, int a2)
 {
   this->be_flag_4 &= 0xFFFFF9FE;
   this->__vftable = (cPlayer_vtbl *)&cUnit::`vftable';
@@ -351,17 +358,18 @@ cPlAshley *__thiscall cPlAshley::cPlAshley_dtor(cPlAshley *this, int a2)
 // FO: 0x0034F950 | RVA: 0x00350550 | VA: 0x00750550 | address: VERIFIED
 // 1.1.0 FO: 0x00350880 | RVA: 0x00351480 | VA: 0x00751480 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cPlAshley::setRightHand(cPlAshley *this, uint32_t type)
+void cPlAshley::setRightHand(cPlAshley *this, uint32_t type)
 {
-  uint32_t *v3; // eax
-  cModelData *m_ModelWepR_C; // esi
-  uint32_t v5; // eax
-  uint32_t *v6; // eax
-  uint32_t *v7; // edx
-  uint32_t *pOption_50; // edx
-  cModelInfo *v9; // eax
-  cModelInfo *v10; // ebx
+  uint32_t *pOption;
+  cModelData *ModelWepR;
+  uint32_t tplPtr;
+  uint32_t *pOption2;
+  uint32_t *v7;
+  uint32_t *pOption3;
+  cModelInfo *modelInfo;
+  cModelInfo *modelInfo2;
 
   if ( this->Body_7E4->m_pHandR_1C )
   {
@@ -372,34 +380,34 @@ void __thiscall cPlAshley::setRightHand(cPlAshley *this, uint32_t type)
   }
   if ( type == 1 )
   {
-    pOption_50 = pG->pOption_50;
-    m_ModelWepR_C = (cModelData *)this->Body_7E4->m_ModelWepR_C;
-    v5 = (uint32_t)pOption_50 + pOption_50[5];
+    pOption3 = pG->pOption_50;
+    ModelWepR = (cModelData *)this->Body_7E4->m_ModelWepR_C;
+    tplPtr = (uint32_t)pOption3 + pOption3[5];
     if ( pG->subCostume_4FCB == 2 )
-      v5 = (uint32_t)pOption_50 + pOption_50[0xA9];
+      tplPtr = (uint32_t)pOption3 + pOption3[0xA9];
   }
   else if ( HIBYTE(pG->curRoomId_4FAC) == 2 && LOBYTE(pG->curRoomId_4FAC) == 0xE )
   {
-    v3 = pG->pOption_50;
-    m_ModelWepR_C = (cModelData *)((char *)v3 + v3[0xA7]);
-    v5 = (uint32_t)v3 + v3[0xA8];
+    pOption = pG->pOption_50;
+    ModelWepR = (cModelData *)((char *)pOption + pOption[0xA7]);
+    tplPtr = (uint32_t)pOption + pOption[0xA8];
   }
   else
   {
-    v6 = pG->pOption_50;
-    v7 = v6;
-    m_ModelWepR_C = (cModelData *)((char *)v6 + v6[0x11]);
-    v5 = (uint32_t)v6 + v6[5];
+    pOption2 = pG->pOption_50;
+    v7 = pOption2;
+    ModelWepR = (cModelData *)((char *)pOption2 + pOption2[0x11]);
+    tplPtr = (uint32_t)pOption2 + pOption2[5];
     if ( pG->subCostume_4FCB == 2 )
-      v5 = (uint32_t)v7 + v7[0xA9];
+      tplPtr = (uint32_t)v7 + v7[0xA9];
   }
-  v9 = cModInfoMgr::create(&ModInfoMgr, m_ModelWepR_C, v5);
-  v10 = v9;
-  if ( v9 )
+  modelInfo = cModInfoMgr::create(&ModInfoMgr, ModelWepR, tplPtr);
+  modelInfo2 = modelInfo;
+  if ( modelInfo )
   {
-    cModel::addModel(this, v9);
-    this->Body_7E4->m_pHandR_1C = v10;
-    this->Body_7E4->m_ModelHandR_0 = (uint32_t)m_ModelWepR_C;
+    cModel::addModel(this, modelInfo);
+    this->Body_7E4->m_pHandR_1C = modelInfo2;
+    this->Body_7E4->m_ModelHandR_0 = (uint32_t)ModelWepR;
   }
 }
 
@@ -408,15 +416,16 @@ void __thiscall cPlAshley::setRightHand(cPlAshley *this, uint32_t type)
 // FO: 0x0034FA90 | RVA: 0x00350690 | VA: 0x00750690 | address: VERIFIED
 // 1.1.0 FO: 0x003509C0 | RVA: 0x003515C0 | VA: 0x007515C0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cPlAshley::setLeftHand(cPlAshley *this, uint32_t type)
+void cPlAshley::setLeftHand(cPlAshley *this, uint32_t type)
 {
-  uint32_t oldLhandNo_34; // ecx
-  uint32_t *pOption_50; // edx
-  uint32_t v5; // edi
-  cModelData *v6; // edi
-  char *v7; // eax
-  cModelInfo *v8; // ebx
+  uint32_t oldLhandNo;
+  uint32_t *pOption;
+  uint32_t v5;
+  cModelData *binPtr;
+  char *pOption2;
+  cModelInfo *modelInfo;
 
   if ( this->Body_7E4->m_pHandL_20 )
   {
@@ -425,25 +434,25 @@ void __thiscall cPlAshley::setLeftHand(cPlAshley *this, uint32_t type)
     this->Body_7E4->m_pHandL_20 = 0;
     this->Body_7E4->m_ModelHandL_4 = 0;
   }
-  oldLhandNo_34 = type;
+  oldLhandNo = type;
   if ( type == 0x63 )
-    oldLhandNo_34 = this->Body_7E4->oldLhandNo_34;
-  pOption_50 = pG->pOption_50;
-  if ( oldLhandNo_34 == 1 )
-    v5 = pOption_50[0x15];
+    oldLhandNo = this->Body_7E4->oldLhandNo_34;
+  pOption = pG->pOption_50;
+  if ( oldLhandNo == 1 )
+    v5 = pOption[0x15];
   else
-    v5 = pOption_50[0x14];
-  v6 = (cModelData *)((char *)pOption_50 + v5);
+    v5 = pOption[0x14];
+  binPtr = (cModelData *)((char *)pOption + v5);
   this->Body_7E4->oldLhandNo_34 = this->Body_7E4->nowLhandNo_30;
-  this->Body_7E4->nowLhandNo_30 = oldLhandNo_34;
+  this->Body_7E4->nowLhandNo_30 = oldLhandNo;
   if ( pG->subCostume_4FCB == 2 )
-    v7 = (char *)pG->pOption_50 + pG->pOption_50[0xA9];
+    pOption2 = (char *)pG->pOption_50 + pG->pOption_50[0xA9];
   else
-    v7 = (char *)pG->pOption_50 + pG->pOption_50[5];
-  v8 = cModInfoMgr::create(&ModInfoMgr, v6, (uint32_t)v7);
-  cModel::addModel(this, v8);
-  this->Body_7E4->m_pHandL_20 = v8;
-  this->Body_7E4->m_ModelHandL_4 = (uint32_t)v6;
+    pOption2 = (char *)pG->pOption_50 + pG->pOption_50[5];
+  modelInfo = cModInfoMgr::create(&ModInfoMgr, binPtr, (uint32_t)pOption2);
+  cModel::addModel(this, modelInfo);
+  this->Body_7E4->m_pHandL_20 = modelInfo;
+  this->Body_7E4->m_ModelHandL_4 = (uint32_t)binPtr;
 }
 
 //======================================================================
@@ -457,6 +466,4 @@ void dynInit_flt_87A714_plusPi_6FECF0()
 {
   flt_87A714 = flt_81B934 + 3.141592741012573;
 }
-// 81B934: using guessed type float flt_81B934;
-// 87A714: using guessed type float flt_87A714;
 

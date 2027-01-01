@@ -15,7 +15,7 @@ float flt_87D048; // weak | EXE VA 0x00C797C8 (1.1.0: 0x00C7D048) VERIFIED
 // 1.1.0 FO: 0x004B1CE0 | RVA: 0x004B28E0 | VA: 0x008B28E0 | code: same
 // address taken by: r118_execShowView
 //======================================================================
-void __cdecl r118_execShowView_end()
+void r118_execShowView_end()
 {
   SndStrReq_0(g_R118_work->SndHandleId_execShowView_10, 4, 0x32, 0);
   CameraControl::Comeback(&CamCtrl, 0);
@@ -28,9 +28,9 @@ void __cdecl r118_execShowView_end()
 // 1.1.0 FO: 0x004B1D20 | RVA: 0x004B2920 | VA: 0x008B2920 | code: same
 // address taken by: R118Init
 //======================================================================
-void __cdecl r118_execShowView()
+void r118_execShowView()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x80000000;
@@ -53,23 +53,23 @@ void __cdecl r118_execShowView()
 // name: GUESS (was unnamed in the original listing)
 // address taken by: r118_execAshleyVoice
 //======================================================================
-void __cdecl r118_updateAshleyVoice_4B17B0()
+void r118_updateAshleyVoice_4B17B0()
 {
-  double v0; // st7
-  GLOBAL_WK *v1; // ecx
-  int i; // esi
-  float v3; // [esp+0h] [ebp-4h]
+  double v0;
+  GLOBAL_WK *game;
+  int i;
+  float v3;
 
   if ( pSUB )
   {
     v0 = 0.0;
-    v1 = pG;
+    game = pG;
     while ( 1 )
     {
       v3 = v0;
       if ( v3 >= 120.0 )
         break;
-      if ( v1->subHpCur_4FB8 <= 0 || (SubCharGetCondition() & 8) != 0 || (SubCharGetStatus() & 0x80u) != 0 )
+      if ( game->subHpCur_4FB8 <= 0 || (SubCharGetCondition() & 8) != 0 || (SubCharGetStatus() & 0x80u) != 0 )
       {
         SndStop(g_R118_work->SndHandleId_AshleyVoice_14, 0);
         for ( i = 0; i < 0x10; ++i )
@@ -78,7 +78,7 @@ void __cdecl r118_updateAshleyVoice_4B17B0()
         return;
       }
       SceSleep(1u);
-      v1 = pG;
+      game = pG;
       v0 = pG->deltaTime_70 + v3;
     }
   }
@@ -92,9 +92,9 @@ void __cdecl r118_updateAshleyVoice_4B17B0()
 //======================================================================
 void r118_execAshleyVoice()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  int i; // esi
-  cEmWrap v2; // [esp+0h] [ebp-Ch] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  int i;
+  cEmWrap v2;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x40000000u;
@@ -130,10 +130,10 @@ void r118_execAshleyVoice()
 // 1.1.0 FO: 0x004B2040 | RVA: 0x004B2C40 | VA: 0x008B2C40 | code: same
 // address taken by: R118Init
 //======================================================================
-void __cdecl __noreturn r118_checkBgm()
+void r118_checkBgm()
 {
   SceSleep(1u);
-  if ( pG->prevRoomId_4FB0 == 0x119 )
+  if ( pG->prevRoomId_4FB0 == ROOM_R119 )
   {
     g_R118_work->bgm_playing_0 = 1;
     SndRoomBgmStart(1u, 0);
@@ -170,9 +170,9 @@ void __cdecl __noreturn r118_checkBgm()
 // 1.1.0 FO: 0x004B20F0 | RVA: 0x004B2CF0 | VA: 0x008B2CF0 | code: same
 // address taken by: R118Init
 //======================================================================
-void __cdecl r118_checkDoor117KeyUse()
+void r118_checkDoor117KeyUse()
 {
-  while ( !cItemMgr::check(&ItemMgr, 0x3Cu) )
+  while ( !cItemMgr::check(&ItemMgr, ITEM_CULT_CREST) )
     SceSleep(1u);
   SceEventStart(0);
   CameraControl::CutCall(&CamCtrl, 9);
@@ -195,7 +195,7 @@ void __cdecl r118_checkDoor117KeyUse()
 void r118_checkDoor117()
 {
   SceUpCut(0, 9, 7, UP_CUT_ATTR_CUT_FIX);
-  if ( cItemMgr::num_0(&ItemMgr, 0x3Cu) )
+  if ( cItemMgr::num_0(&ItemMgr, ITEM_CULT_CREST) )
   {
     SubScreenOpen(SS_OPEN_ITEM, SS_ATTR_EVENT);
   }
@@ -218,8 +218,8 @@ void r118_checkDoor117()
 //======================================================================
 cObjScr *r118_ThunderFlagOn()
 {
-  cObjScr *ObjPtr; // eax
-  cObjScr *result; // eax
+  cObjScr *ObjPtr;
+  cObjScr *result;
 
   ObjPtr = SmdGetObjPtr(0);
   ObjPtr->be_flag_4 |= 2u;
@@ -238,8 +238,8 @@ cObjScr *r118_ThunderFlagOn()
 //======================================================================
 cObjScr *r118_ThunderFlagOff()
 {
-  cObjScr *ObjPtr; // eax
-  cObjScr *result; // eax
+  cObjScr *ObjPtr;
+  cObjScr *result;
 
   ObjPtr = SmdGetObjPtr(0);
   ObjPtr->be_flag_4 &= ~2u;
@@ -256,12 +256,12 @@ cObjScr *r118_ThunderFlagOff()
 // 1.1.0 FO: 0x004B2350 | RVA: 0x004B2F50 | VA: 0x008B2F50 | code: same
 // address taken by: R118Init
 //======================================================================
-void __cdecl __noreturn r118_ThunderMove()
+void r118_ThunderMove()
 {
-  int v0; // eax
-  cEm *Ptr; // esi
-  int v2; // eax
-  float v3; // [esp+8h] [ebp-4h]
+  int v0;
+  cEm *Ptr;
+  int v2;
+  float v3;
 
   SceSleep(1u);
   EffSetToolStateCallBack(0, (uint32_t)r118_ThunderFlagOn, (uint32_t)r118_ThunderFlagOff);
@@ -301,11 +301,11 @@ LABEL_13:
 // 1.1.0 FO: 0x004B24E0 | RVA: 0x004B30E0 | VA: 0x008B30E0 | code: same
 // address taken by: prologSt1
 //======================================================================
-void __cdecl R118Init()
+void R118Init()
 {
-  cObjScr *ObjPtr; // eax
-  cModel *v1; // eax
-  GLOBAL_WK *v2; // eax
+  cObjScr *ObjPtr;
+  cModel *model;
+  GLOBAL_WK *game;
 
   pG->Flags_SYSTEM_0_54 &= ~SYS_SCISSOR_ON;
   g_R118_work = (R118_WORK_mb *)mem_calloc(0x18u, 0, 0, 1, 0xDu);
@@ -317,23 +317,23 @@ void __cdecl R118Init()
   EstSet_0(pPL, 0xFFFFFFFF, 0, 0, 1u, 5u, ESP_CORE_FLAG_NO_DELETE, 0, 0, 0);
   pG->Flags_STATUS_1_5020[0] |= STA_ROOM_RAIN;
   SceAtSetEnable(0x80u, 1);
-  v1 = SceAtItemModelPtr(0x80u);
-  if ( v1 )
+  model = SceAtItemModelPtr(0x80u);
+  if ( model )
   {
-    v1->LightInfo_164.EnableMask_50 = v1->LightInfo_164.EnableMask_50 & 0xCF | 0x10;
-    v1->setNoSuspend(v1, 1);
+    model->LightInfo_164.EnableMask_50 = model->LightInfo_164.EnableMask_50 & 0xCF | 0x10;
+    model->setNoSuspend(model, 1);
   }
-  v2 = pG;
+  game = pG;
   if ( (pG->Flags_KEY_LOCK_0_52EC[0] & KYF_R118_TO_R117_DOOR) == 0 )
   {
     SceAtSetEnable(0x80u, 0);
     SceAtDataSet_exec(4u, SCE_LEVEL_ANY, 0, r118_checkDoor117, 0, 1u);
     SceExec(0x14u, r118_checkDoor117KeyUse, 0, 0, SCE_PRIO_2, 0);
-    v2 = pG;
+    game = pG;
   }
-  if ( (v2->Flags_SCENARIO_0_52CC[0] & SCF_R117_FIND_ASHLEY) != 0 )
+  if ( (game->Flags_SCENARIO_0_52CC[0] & SCF_R117_FIND_ASHLEY) != 0 )
   {
-    v2->Em_list_5410[0x82].be_flag_0 &= ~1u;
+    game->Em_list_5410[0x82].be_flag_0 &= ~1u;
     pG->Em_list_5410[0x83].be_flag_0 &= ~1u;
     pG->Em_list_5410[0x84].be_flag_0 &= ~1u;
     EmSetFromList2(0x79u, 1u);
@@ -375,6 +375,4 @@ void dynInit_flt_87D048_plusPi_7008B0()
 {
   flt_87D048 = flt_827738 + 3.141592741012573;
 }
-// 827738: using guessed type float flt_827738;
-// 87D048: using guessed type float flt_87D048;
 

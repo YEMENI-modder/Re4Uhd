@@ -16,10 +16,10 @@ float flt_E7DB28; // weak | EXE VA 0x0127A2A8 (1.1.0: 0x0127DB28) VERIFIED
 // 1.1.0 FO: 0x005D1BC0 | RVA: 0x005D27C0 | VA: 0x009D27C0 | code: same
 // address taken by: prologSt3
 //======================================================================
-void __cdecl R345Main()
+void R345Main()
 {
-  unsigned int i; // esi
-  unsigned int j; // esi
+  uint32_t i;
+  uint32_t j;
 
   for ( i = 0; i < 8; ++i )
     cR31CPost::move(&g_R345_work->Post_18[i]);
@@ -33,11 +33,11 @@ void __cdecl R345Main()
 // 1.1.0 FO: 0x005D1C30 | RVA: 0x005D2830 | VA: 0x009D2830 | code: same
 // address taken by: R345Init
 //======================================================================
-void __cdecl R345EventS00_mb()
+void R345EventS00_mb()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  Vec ang; // [esp+Ch] [ebp-1Ch] BYREF
-  Vec pos; // [esp+18h] [ebp-10h] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  Vec ang;
+  Vec pos;
 
   FadeSet(FADE_NO_SCENARIO, 0, 0xFF000000, 0, 0, 0);
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
@@ -60,46 +60,45 @@ void __cdecl R345EventS00_mb()
 // 1.1.0 FO: 0x005D1D20 | RVA: 0x005D2920 | VA: 0x009D2920 | code: same
 // address taken by: R345Init
 //======================================================================
-void __cdecl Evt_R31CS00_Func_R345(Event *pEvent)
+void Evt_R31CS00_Func_R345(Event *pEvent)
 {
-  cModel *v1; // eax
-  cModel *v2; // eax
-  cModel *v3; // eax
-  cModel *v4; // eax
+  cModel *model;
+  cModel *model2;
+  cModel *model3;
+  cModel *model4;
 
   switch ( pEvent->FuncType_F0 )
   {
-    case 0u:
-      v1 = SceAtItemModelPtr(0x80u);
-      if ( v1 )
-        v1->setNoSuspend(v1, 1);
-      v2 = SceAtItemModelPtr(0x81u);
-      if ( v2 )
-        v2->setNoSuspend(v2, 1);
+    case 0:
+      model = SceAtItemModelPtr(0x80u);
+      if ( model )
+        model->setNoSuspend(model, 1);
+      model2 = SceAtItemModelPtr(0x81u);
+      if ( model2 )
+        model2->setNoSuspend(model2, 1);
       break;
-    case 1u:
+    case 1:
       if ( !pEvent->NowCut_A0 && pEvent->NowFrame_98 >= 2.0 && !dword_E7DB24 )
       {
         FadeSet_0(1, 0x14u, 0);
         dword_E7DB24 = 1;
       }
       break;
-    case 2u:
-      v3 = SceAtItemModelPtr(0x80u);
-      if ( v3 )
-        v3->setNoSuspend(v3, 0);
-      v4 = SceAtItemModelPtr(0x81u);
-      if ( v4 )
-        v4->setNoSuspend(v4, 0);
+    case 2:
+      model3 = SceAtItemModelPtr(0x80u);
+      if ( model3 )
+        model3->setNoSuspend(model3, 0);
+      model4 = SceAtItemModelPtr(0x81u);
+      if ( model4 )
+        model4->setNoSuspend(model4, 0);
       break;
-    case 3u:
+    case 3:
       pG->Flags_ROOM_0_174[0] |= 0x80000000;
       break;
     default:
       return;
   }
 }
-// E7DB24: using guessed type int dword_E7DB24;
 
 //======================================================================
 // R345Init
@@ -107,7 +106,7 @@ void __cdecl Evt_R31CS00_Func_R345(Event *pEvent)
 // 1.1.0 FO: 0x005D1E60 | RVA: 0x005D2A60 | VA: 0x009D2A60 | code: same
 // address taken by: prologSt3
 //======================================================================
-void __cdecl R345Init()
+void R345Init()
 {
   dword_E7DB24 = 0;
   g_R345_work = (R345_WORK_mb *)mem_calloc(0x59Cu, 0, 0, 1, 0xDu);
@@ -115,7 +114,6 @@ void __cdecl R345Init()
   SceExec(0x14u, R345EventS00_mb, 0, 0, SCE_PRIO_2, 0);
   pG->Flags_SCENARIO_2_52D4[0] |= SCF_R31C_IN;
 }
-// E7DB24: using guessed type int dword_E7DB24;
 
 //======================================================================
 // dynInit_flt_E7DB28_plusPi_702E20
@@ -128,6 +126,4 @@ void dynInit_flt_E7DB28_plusPi_702E20()
 {
   flt_E7DB28 = flt_82EE18 + 3.141592741012573;
 }
-// 82EE18: using guessed type float flt_82EE18;
-// E7DB28: using guessed type float flt_E7DB28;
 

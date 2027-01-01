@@ -15,8 +15,9 @@ float flt_865F88; // weak | EXE VA 0x00C62708 (1.1.0: 0x00C65F88) VERIFIED
 // FO: 0x0026DCD0 | RVA: 0x0026E8D0 | VA: 0x0066E8D0 | address: VERIFIED
 // 1.1.0 FO: 0x0026DF50 | RVA: 0x0026EB50 | VA: 0x0066EB50 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cObj12::setMotion(cObj12 *this, uint16_t *pMot, MOTION_FLAGS_mb attr)
+void cObj12::setMotion(cObj12 *this, uint16_t *pMot, MOTION_FLAGS_mb attr)
 {
   MotionSetCore(this, &this->Motion_1D8, pMot, 0, 0, attr, 0.0, 0);
 }
@@ -26,8 +27,9 @@ void __thiscall cObj12::setMotion(cObj12 *this, uint16_t *pMot, MOTION_FLAGS_mb 
 // FO: 0x0026DD10 | RVA: 0x0026E910 | VA: 0x0066E910 | address: VERIFIED
 // 1.1.0 FO: 0x0026DF90 | RVA: 0x0026EB90 | VA: 0x0066EB90 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-uint32_t __thiscall cObj12::getMotionInfo(cObj12 *this)
+uint32_t cObj12::getMotionInfo(cObj12 *this)
 {
   return this->Motion_info_334;
 }
@@ -37,19 +39,20 @@ uint32_t __thiscall cObj12::getMotionInfo(cObj12 *this)
 // FO: 0x0026DD20 | RVA: 0x0026E920 | VA: 0x0066E920 | address: VERIFIED
 // 1.1.0 FO: 0x0026DFA0 | RVA: 0x0026EBA0 | VA: 0x0066EBA0 | code: same
 // called by: em10SetAccesory, em39_R0_Init
+// call: __thiscall
 //======================================================================
-void __thiscall cObj12::setParent(cObj12 *this, cEm *pEm, uint32_t oya_parts, uint32_t mode)
+void cObj12::setParent(cObj12 *this, cEm *pEm, uint32_t oya_parts, uint32_t mode)
 {
-  uint32_t be_flag_32C; // eax
+  uint32_t be_flag;
 
   this->be_flag_32C &= 0xFFFFFFF4;
   this->pEm_oya_33C = pEm;
-  be_flag_32C = this->be_flag_32C;
+  be_flag = this->be_flag_32C;
   this->oya_parts_340 = oya_parts;
   if ( mode )
-    this->be_flag_32C = be_flag_32C | 0x80;
+    this->be_flag_32C = be_flag | 0x80;
   else
-    this->be_flag_32C = be_flag_32C & 0xFFFFFF7F;
+    this->be_flag_32C = be_flag & 0xFFFFFF7F;
 }
 
 //======================================================================
@@ -57,8 +60,9 @@ void __thiscall cObj12::setParent(cObj12 *this, cEm *pEm, uint32_t oya_parts, ui
 // FO: 0x0026DD80 | RVA: 0x0026E980 | VA: 0x0066E980 | address: VERIFIED
 // 1.1.0 FO: 0x0026E000 | RVA: 0x0026EC00 | VA: 0x0066EC00 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cObj12::setParentHokan(cObj12 *this, cEm *pEm, uint32_t oya_parts, uint32_t frame)
+void cObj12::setParentHokan(cObj12 *this, cEm *pEm, uint32_t oya_parts, uint32_t frame)
 {
   this->oya_hokan_344 = 0.0;
   this->be_flag_32C &= 0xFFFFFFF4;
@@ -73,10 +77,11 @@ void __thiscall cObj12::setParentHokan(cObj12 *this, cEm *pEm, uint32_t oya_part
 // FO: 0x0026DDF0 | RVA: 0x0026E9F0 | VA: 0x0066E9F0 | address: VERIFIED
 // 1.1.0 FO: 0x0026E070 | RVA: 0x0026EC70 | VA: 0x0066EC70 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cObj12::clearParent(cObj12 *this)
+void cObj12::clearParent(cObj12 *this)
 {
-  double v1; // st7
+  double v1;
 
   v1 = this->mat_C[0][3];
   this->pEm_oya_33C = 0;
@@ -90,8 +95,9 @@ void __thiscall cObj12::clearParent(cObj12 *this)
 // FO: 0x0026DE20 | RVA: 0x0026EA20 | VA: 0x0066EA20 | address: VERIFIED
 // 1.1.0 FO: 0x0026E0A0 | RVA: 0x0026ECA0 | VA: 0x0066ECA0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cObj12::setInvisible(cObj12 *this)
+void cObj12::setInvisible(cObj12 *this)
 {
   this->be_flag_32C |= 0x20u;
 }
@@ -101,8 +107,9 @@ void __thiscall cObj12::setInvisible(cObj12 *this)
 // FO: 0x0026DE70 | RVA: 0x0026EA70 | VA: 0x0066EA70 | address: VERIFIED
 // 1.1.0 FO: 0x0026E0F0 | RVA: 0x0026ECF0 | VA: 0x0066ECF0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cObj12::offChainSpeed(cObj12 *this)
+void cObj12::offChainSpeed(cObj12 *this)
 {
   this->be_flag_32C |= 0x40u;
 }
@@ -112,15 +119,16 @@ void __thiscall cObj12::offChainSpeed(cObj12 *this)
 // FO: 0x0026DE90 | RVA: 0x0026EA90 | VA: 0x0066EA90 | address: VERIFIED
 // 1.1.0 FO: 0x0026E110 | RVA: 0x0026ED10 | VA: 0x0066ED10 | code: same
 // called by: cObj12::throwMove, em10LostHead, em10_R1_Dm_Head, em10_R1_Dm_Heel, em10_R1_Dm_KneeKick, em39_R1_Dm_Blow, em39_R1_Dm_Head, em39_R1_Dm_Normal (+2 more)
+// call: __thiscall
 //======================================================================
-void __thiscall cObj12::setFall(cObj12 *this, Vec *pSpd, uint8_t type)
+void cObj12::setFall(cObj12 *this, Vec *pSpd, uint8_t type)
 {
-  unsigned int v5; // esi
-  double v6; // st7
-  double v7; // st7
-  double v8; // st7
-  Vec *pSpda; // [esp+14h] [ebp+8h]
-  Vec *pSpdb; // [esp+14h] [ebp+8h]
+  uint32_t v5;
+  double fRand0Ret;
+  double fRand0Ret2;
+  double fRand0Ret3;
+  Vec *pSpda;
+  Vec *pSpdb;
 
   this->be_flag_32C |= 4u;
   v5 = 0;
@@ -132,12 +140,12 @@ void __thiscall cObj12::setFall(cObj12 *this, Vec *pSpd, uint8_t type)
       if ( v5 )
       {
         pSpda = (Vec *)((char *)&this->be_flag_32C + 6 * v5);
-        v6 = fRand0_1();
-        LOWORD(pSpda[2].z) = (int)((v6 * pSpd->x + v6 * pSpd->x + pSpd->x * 0.5) * 10.0);
-        v7 = fRand0_1();
-        HIWORD(pSpda[2].z) = (int)((v7 * pSpd->y + v7 * pSpd->y + pSpd->y * 0.5) * 10.0);
-        v8 = fRand0_1();
-        *((_WORD *)&this->mat_C[0x34][1] + 3 * v5) = (int)((v8 * pSpd->z + v8 * pSpd->z + pSpd->z * 0.5) * 10.0);
+        fRand0Ret = fRand0_1();
+        LOWORD(pSpda[2].z) = (int)((fRand0Ret * pSpd->x + fRand0Ret * pSpd->x + pSpd->x * 0.5) * 10.0);
+        fRand0Ret2 = fRand0_1();
+        HIWORD(pSpda[2].z) = (int)((fRand0Ret2 * pSpd->y + fRand0Ret2 * pSpd->y + pSpd->y * 0.5) * 10.0);
+        fRand0Ret3 = fRand0_1();
+        *((uint16_t *)&this->mat_C[0x34][1] + 3 * v5) = (int)((fRand0Ret3 * pSpd->z + fRand0Ret3 * pSpd->z + pSpd->z * 0.5) * 10.0);
       }
       else
       {
@@ -151,12 +159,12 @@ void __thiscall cObj12::setFall(cObj12 *this, Vec *pSpd, uint8_t type)
       pSpdb = (Vec *)((char *)&this->be_flag_32C + 6 * v5);
       LOWORD(pSpdb[2].z) = (int)(fRand1_1() * 100.0);
       HIWORD(pSpdb[2].z) = 0x1F4 - (int)(fRand1_1() * -100.0);
-      *((_WORD *)&this->mat_C[0x34][1] + 3 * v5) = (int)(fRand1_1() * 100.0);
+      *((uint16_t *)&this->mat_C[0x34][1] + 3 * v5) = (int)(fRand1_1() * 100.0);
     }
     ++v5;
   }
   while ( v5 < 3 );
-  *(_DWORD *)&this->fall_se_id_394 = 0xFFFF;
+  *(uint32_t *)&this->fall_se_id_394 = 0xFFFF;
   this->fall_type_398 = type;
   this->Lost_wait_390 = 90.0;
   this->Lost_wait_390 = 1.0 - pG->deltaTime_70 + 90.0;
@@ -168,8 +176,9 @@ void __thiscall cObj12::setFall(cObj12 *this, Vec *pSpd, uint8_t type)
 // FO: 0x0026E0E0 | RVA: 0x0026ECE0 | VA: 0x0066ECE0 | address: VERIFIED
 // 1.1.0 FO: 0x0026E360 | RVA: 0x0026EF60 | VA: 0x0066EF60 | code: same
 // called by: emDoorSetDmgLock_L, emDoorSetDmgLock_R
+// call: __thiscall
 //======================================================================
-void __thiscall cObj12::setFallSe(cObj12 *this, uint8_t se_id, uint8_t se_no, uint8_t em_id)
+void cObj12::setFallSe(cObj12 *this, uint8_t se_id, uint8_t se_no, uint8_t em_id)
 {
   this->fall_se_id_394 = se_id;
   this->fall_se_no_395 = se_no;
@@ -182,126 +191,127 @@ void __thiscall cObj12::setFallSe(cObj12 *this, uint8_t se_id, uint8_t se_no, ui
 // FO: 0x0026E120 | RVA: 0x0026ED20 | VA: 0x0066ED20 | address: VERIFIED
 // 1.1.0 FO: 0x0026E3A0 | RVA: 0x0026EFA0 | VA: 0x0066EFA0 | code: same
 // called by: cObj12::move
+// call: __thiscall
 //======================================================================
-void __thiscall cObj12::fallMove(cObj12 *this)
+void cObj12::fallMove(cObj12 *this)
 {
-  bool v2; // zf
-  int z; // edx
-  int x; // eax
-  int v5; // ecx
-  unsigned int v6; // ebx
-  Vec *p_a; // esi
-  double v8; // st6
-  int v9; // edx
-  double v10; // st6
-  int v11; // eax
-  double v12; // st6
-  int v13; // ecx
-  double v14; // st6
-  int v15; // edx
-  float v16; // eax
-  float v17; // ecx
-  unsigned int i; // esi
-  Vec *v19; // eax
-  float *p_y; // esi
-  int v21; // ebx
-  int v22; // ecx
-  Vec *v23; // esi
-  Vec *v24; // ebx
-  double v25; // st7
-  float *v26; // esi
-  uint8_t fall_se_id_394; // al
-  Vec *v28; // ebx
-  double v29; // st7
-  int16_t *v30; // ebx
-  float *v31; // esi
-  double v32; // st6
-  int v33; // eax
-  double v34; // st6
-  double v35; // st7
-  double v36; // st7
-  double v37; // st6
-  double v38; // st5
-  float v39; // edx
-  double v40; // st4
-  float v41; // eax
-  double v42; // st3
-  double v43; // st2
-  double v44; // st1
-  double v45; // st0
-  float v46; // [esp+1Ch] [ebp-180h]
-  float v47; // [esp+1Ch] [ebp-180h]
-  float v48; // [esp+24h] [ebp-178h]
-  float v49; // [esp+24h] [ebp-178h]
-  float scale; // [esp+24h] [ebp-178h]
-  int j; // [esp+28h] [ebp-174h]
-  int y; // [esp+2Ch] [ebp-170h]
-  int v53; // [esp+2Ch] [ebp-170h]
-  int v54; // [esp+2Ch] [ebp-170h]
-  int v55; // [esp+2Ch] [ebp-170h]
-  int v56; // [esp+2Ch] [ebp-170h]
-  int v57; // [esp+2Ch] [ebp-170h]
-  int v58; // [esp+2Ch] [ebp-170h]
-  int v59; // [esp+2Ch] [ebp-170h]
-  Vec b; // [esp+30h] [ebp-16Ch] BYREF
-  Vec axb; // [esp+3Ch] [ebp-160h] BYREF
-  Vec unit; // [esp+48h] [ebp-154h] BYREF
-  Vec src; // [esp+54h] [ebp-148h] BYREF
-  Vec v64[2]; // [esp+60h] [ebp-13Ch] BYREF
-  float v65; // [esp+78h] [ebp-124h]
-  float v66; // [esp+7Ch] [ebp-120h]
-  float v67; // [esp+80h] [ebp-11Ch]
-  float v68; // [esp+84h] [ebp-118h]
-  float v69; // [esp+88h] [ebp-114h]
-  float v70; // [esp+8Ch] [ebp-110h]
-  float v71; // [esp+90h] [ebp-10Ch]
-  float v72; // [esp+94h] [ebp-108h]
-  float v73; // [esp+98h] [ebp-104h]
-  float v74; // [esp+9Ch] [ebp-100h]
-  float v75; // [esp+A0h] [ebp-FCh]
-  float v76; // [esp+A4h] [ebp-F8h]
-  float v77; // [esp+A8h] [ebp-F4h]
-  float v78; // [esp+ACh] [ebp-F0h]
-  float v79; // [esp+B0h] [ebp-ECh]
-  float v80; // [esp+B4h] [ebp-E8h]
-  float v81; // [esp+B8h] [ebp-E4h]
-  float v82; // [esp+BCh] [ebp-E0h]
-  float v83; // [esp+C0h] [ebp-DCh]
-  float v84; // [esp+C4h] [ebp-D8h]
-  float v85; // [esp+C8h] [ebp-D4h]
-  float v86; // [esp+CCh] [ebp-D0h]
-  float v87; // [esp+D0h] [ebp-CCh]
-  float v88; // [esp+D4h] [ebp-C8h]
-  float v89; // [esp+D8h] [ebp-C4h]
-  float v90; // [esp+DCh] [ebp-C0h]
-  float v91; // [esp+E0h] [ebp-BCh]
-  float v92; // [esp+E4h] [ebp-B8h]
-  float v93; // [esp+E8h] [ebp-B4h]
-  float v94; // [esp+ECh] [ebp-B0h]
-  float v95; // [esp+F0h] [ebp-ACh]
-  float v96; // [esp+F4h] [ebp-A8h]
-  float v97; // [esp+F8h] [ebp-A4h]
-  float v98; // [esp+FCh] [ebp-A0h]
-  float v99; // [esp+100h] [ebp-9Ch]
-  float v100; // [esp+104h] [ebp-98h]
-  float v101; // [esp+108h] [ebp-94h]
-  float v102; // [esp+10Ch] [ebp-90h]
-  float v103; // [esp+110h] [ebp-8Ch]
-  Vec a; // [esp+114h] [ebp-88h] BYREF
-  Vec v105; // [esp+12Ch] [ebp-70h] BYREF
-  float v106[2]; // [esp+138h] [ebp-64h]
-  Vec v107; // [esp+140h] [ebp-5Ch] BYREF
-  Vec v108; // [esp+158h] [ebp-44h]
-  Vec v109; // [esp+16Ch] [ebp-30h] BYREF
-  Vec v110; // [esp+184h] [ebp-18h]
+  bool flag;
+  int z;
+  int x;
+  int v5;
+  uint32_t v6;
+  Vec *p_a;
+  double y2;
+  int v9;
+  double v10;
+  int v11;
+  double v12;
+  int v13;
+  double v14;
+  int v15;
+  float v16;
+  float v17;
+  uint32_t i;
+  Vec *vec2;
+  float *p_y;
+  int v21;
+  int j2;
+  Vec *a_b;
+  Vec *ab;
+  double v25;
+  float *v26;
+  uint8_t fall_se_id;
+  Vec *vec3;
+  double v29;
+  int16_t *v30;
+  float *v31;
+  double v32;
+  int v33;
+  double v34;
+  double v35;
+  double v36;
+  double v37;
+  double v38;
+  float v39;
+  double v40;
+  float v41;
+  double v42;
+  double v43;
+  double v44;
+  double v45;
+  float v46;
+  float v47;
+  float pSVECMagRet;
+  float v49;
+  float scale;
+  int j;
+  int y;
+  int z2;
+  int x2;
+  int v55;
+  int v56;
+  int v57;
+  int v58;
+  int v59;
+  Vec b;
+  Vec axb;
+  Vec unit;
+  Vec src;
+  Vec vec4[2];
+  float v65;
+  float v66;
+  float v67;
+  float v68;
+  float v69;
+  float v70;
+  float v71;
+  float v72;
+  float v73;
+  float v74;
+  float v75;
+  float v76;
+  float v77;
+  float v78;
+  float v79;
+  float v80;
+  float v81;
+  float v82;
+  float v83;
+  float v84;
+  float v85;
+  float v86;
+  float v87;
+  float v88;
+  float v89;
+  float v90;
+  float v91;
+  float v92;
+  float v93;
+  float v94;
+  float v95;
+  float v96;
+  float v97;
+  float v98;
+  float v99;
+  float v100;
+  float v101;
+  float v102;
+  float v103;
+  Vec a;
+  Vec vec5;
+  float v106[2];
+  Vec vec6;
+  Vec vec7;
+  Vec vec8;
+  Vec vec9;
 
-  v64[0].x = 0.0;
-  v2 = (this->be_flag_32C & 4) == 0;
-  v64[0].y = 0.0;
-  v64[0].z = 600.0;
-  v64[1].x = 0.0;
-  v64[1].y = 0.0;
-  v64[1].z = -600.0;
+  vec4[0].x = 0.0;
+  flag = (this->be_flag_32C & 4) == 0;
+  vec4[0].y = 0.0;
+  vec4[0].z = 600.0;
+  vec4[1].x = 0.0;
+  vec4[1].y = 0.0;
+  vec4[1].z = -600.0;
   v65 = 300.0;
   v66 = 0.0;
   v67 = 0.0;
@@ -341,7 +351,7 @@ void __thiscall cObj12::fallMove(cObj12 *this)
   v100 = 0.0;
   v101 = 0.0;
   v103 = 0.0;
-  if ( v2 )
+  if ( flag )
     return;
   v46 = cSatMgr::getFloor(&EatMgr, &this->pos_94, 0, 600.0, 100000.0, 0) + 50.0;
   z = this->spd_34C[0].z;
@@ -349,31 +359,31 @@ void __thiscall cObj12::fallMove(cObj12 *this)
   y = this->spd_34C[0].y;
   v5 = this->spd_34C[1].y;
   v6 = 0;
-  v105.x = (double)this->spd_34C[0].x * 0.1000000014901161;
+  vec5.x = (double)this->spd_34C[0].x * 0.1000000014901161;
   p_a = &a;
-  v8 = (double)y;
-  v53 = z;
+  y2 = (double)y;
+  z2 = z;
   v9 = this->spd_34C[1].z;
-  v105.y = v8 * 0.1000000014901161;
-  v10 = (double)v53;
-  v54 = x;
+  vec5.y = y2 * 0.1000000014901161;
+  v10 = (double)z2;
+  x2 = x;
   v11 = this->spd_34C[2].x;
-  v105.z = v10 * 0.1000000014901161;
-  v12 = (double)v54;
+  vec5.z = v10 * 0.1000000014901161;
+  v12 = (double)x2;
   v55 = v5;
   v13 = this->spd_34C[2].y;
-  v108.x = v12 * 0.1000000014901161;
+  vec7.x = v12 * 0.1000000014901161;
   v14 = (double)v55;
   v56 = v9;
   v15 = this->spd_34C[2].z;
-  v108.y = v14 * 0.1000000014901161;
-  v108.z = (double)v56 * 0.1000000014901161;
-  v110.x = (double)v11 * 0.1000000014901161;
-  v110.y = (double)v13 * 0.1000000014901161;
-  v110.z = 0.1000000014901161 * (double)v15;
+  vec7.y = v14 * 0.1000000014901161;
+  vec7.z = (double)v56 * 0.1000000014901161;
+  vec9.x = (double)v11 * 0.1000000014901161;
+  vec9.y = (double)v13 * 0.1000000014901161;
+  vec9.z = 0.1000000014901161 * (double)v15;
   do
   {
-    PSMTXMultVec(this->mat_C, &v64[2 * this->fall_type_398 + this->fall_type_398 + v6], p_a);
+    PSMTXMultVec(this->mat_C, &vec4[2 * this->fall_type_398 + this->fall_type_398 + v6], p_a);
     v16 = p_a->y;
     v17 = p_a->z;
     p_a[1].x = p_a->x;
@@ -386,12 +396,12 @@ void __thiscall cObj12::fallMove(cObj12 *this)
   for ( i = 0; i < 3; ++i )
   {
     if ( i == 2 )
-      v19 = &a;
+      vec2 = &a;
     else
-      v19 = (Vec *)((char *)&v107 + 0x2C * i);
-    v106[0xB * i] = GetDistance3((Vec *)((char *)&a + 0x2C * i), v19);
+      vec2 = (Vec *)((char *)&vec6 + 0x2C * i);
+    v106[0xB * i] = GetDistance3((Vec *)((char *)&a + 0x2C * i), vec2);
   }
-  p_y = &v105.y;
+  p_y = &vec5.y;
   v21 = 3;
   do
   {
@@ -405,60 +415,60 @@ void __thiscall cObj12::fallMove(cObj12 *this)
   v57 = 0x1E;
   do
   {
-    v22 = 0;
-    for ( j = 0; ; v22 = j )
+    j2 = 0;
+    for ( j = 0; ; j2 = j )
     {
-      v23 = (Vec *)((char *)&a + 0x2C * v22);
-      v24 = &a;
-      if ( v22 != 2 )
-        v24 = (Vec *)((char *)&v107 + 0x2C * v22);
-      PSVECSubtract(v24, (Vec *)((char *)&a + 0x2C * v22), &b);
-      v48 = PSVECMag(&b);
-      v25 = v48;
-      v49 = (v23[3].x - v48) * 0.5;
+      a_b = (Vec *)((char *)&a + 0x2C * j2);
+      ab = &a;
+      if ( j2 != 2 )
+        ab = (Vec *)((char *)&vec6 + 0x2C * j2);
+      PSVECSubtract(ab, (Vec *)((char *)&a + 0x2C * j2), &b);
+      pSVECMagRet = PSVECMag(&b);
+      v25 = pSVECMagRet;
+      v49 = (a_b[3].x - pSVECMagRet) * 0.5;
       scale = 1.0 / v25 * v49;
       PSVECScale(&b, &b, scale);
-      PSVECAdd(v24, &b, v24);
-      PSVECSubtract(v23, &b, v23);
-      if ( v46 > (double)v23->y )
+      PSVECAdd(ab, &b, ab);
+      PSVECSubtract(a_b, &b, a_b);
+      if ( v46 > (double)a_b->y )
       {
-        v23->y = v46;
-        LODWORD(v23[3].y) = 1;
+        a_b->y = v46;
+        LODWORD(a_b[3].y) = 1;
       }
-      if ( v24->y < (double)v46 )
+      if ( ab->y < (double)v46 )
       {
-        v24->y = v46;
-        LODWORD(v24[3].y) = 1;
+        ab->y = v46;
+        LODWORD(ab[3].y) = 1;
       }
-      if ( (unsigned int)++j >= 3 )
+      if ( (uint32_t)++j >= 3 )
         break;
     }
     --v57;
   }
   while ( v57 );
-  v26 = &v105.y;
+  v26 = &vec5.y;
   v58 = 3;
   do
   {
-    if ( *((_DWORD *)v26 + 3) )
+    if ( *((uint32_t *)v26 + 3) )
     {
       if ( !this->fall_se_ck_397 && *v26 < -50.0 )
       {
-        fall_se_id_394 = this->fall_se_id_394;
+        fall_se_id = this->fall_se_id_394;
         this->fall_se_ck_397 = 1;
-        if ( fall_se_id_394 != 0xFF )
-          SndCall(fall_se_id_394, this->fall_se_no_395, &this->pos_94, this->fall_em_id_396, 0, 0);
+        if ( fall_se_id != 0xFF )
+          SndCall(fall_se_id, this->fall_se_no_395, &this->pos_94, this->fall_em_id_396, 0, 0);
       }
-      v28 = (Vec *)(v26 + 0xFFFFFFFF);
-      if ( (unsigned __int8)(this->fall_type_398 - 2) > 1u )
+      vec3 = (Vec *)(v26 + 0xFFFFFFFF);
+      if ( (uint8_t)(this->fall_type_398 - 2) > 1u )
       {
-        v28->x = (fRand0_1() * 0.2000000029802322 + 0.5) * v28->x;
+        vec3->x = (fRand0_1() * 0.2000000029802322 + 0.5) * vec3->x;
         *v26 = -((fRand0_1() * 0.2000000029802322 + 0.5) * *v26);
         v29 = fRand0_1() * 0.2000000029802322 + 0.5;
       }
       else
       {
-        v28->x = (fRand0_1() * 0.2000000029802322 + 0.4000000059604645) * v28->x;
+        vec3->x = (fRand0_1() * 0.2000000029802322 + 0.4000000059604645) * vec3->x;
         *v26 = -((fRand0_1() * 0.1000000014901161 + 0.300000011920929) * *v26);
         v29 = fRand0_1() * 0.2000000029802322 + 0.4000000059604645;
       }
@@ -468,21 +478,21 @@ void __thiscall cObj12::fallMove(cObj12 *this)
     }
     else
     {
-      v28 = (Vec *)(v26 + 0xFFFFFFFF);
+      vec3 = (Vec *)(v26 + 0xFFFFFFFF);
       PSVECSubtract((const Vec *)(v26 + 0xFFFFFFF9), (const Vec *)(v26 + 0xFFFFFFFC), (Vec *)(v26 + 0xFFFFFFFF));
     }
-    PSVECScale(v28, v28, 0.99900001);
+    PSVECScale(vec3, vec3, 0.99900001);
     v26 += 0xB;
     --v58;
   }
   while ( v58 );
   v30 = &this->spd_34C[0].y;
-  v31 = &v105.y;
+  v31 = &vec5.y;
   v59 = 3;
   do
   {
     v32 = *v31 * 10.0;
-    v30[0xFFFFFFFF] = (int)(v31[0xFFFFFFFF] * 10.0);
+    v30[-1] = (int)(v31[-1] * 10.0);
     v33 = (int)v32;
     v34 = v31[1] * 10.0;
     *v30 = v33;
@@ -494,8 +504,8 @@ void __thiscall cObj12::fallMove(cObj12 *this)
   while ( v59 );
   if ( this->fall_type_398 == 4 )
   {
-    PSVECSubtract(&a, &v107, &src);
-    PSVECSubtract(&v109, &v107, &axb);
+    PSVECSubtract(&a, &vec6, &src);
+    PSVECSubtract(&vec8, &vec6, &axb);
     PSVECCrossProduct(&src, &axb, &unit);
     PSVECCrossProduct(&unit, &src, &axb);
     v35 = 0.0;
@@ -509,8 +519,8 @@ void __thiscall cObj12::fallMove(cObj12 *this)
   }
   else
   {
-    PSVECSubtract(&a, &v107, &unit);
-    PSVECSubtract(&v109, &v107, &src);
+    PSVECSubtract(&a, &vec6, &unit);
+    PSVECSubtract(&vec8, &vec6, &src);
     PSVECCrossProduct(&unit, &src, &axb);
     PSVECCrossProduct(&axb, &unit, &src);
     v35 = 0.0;
@@ -555,24 +565,24 @@ LABEL_48:
   this->mat_C[0][2] = unit.x;
   this->mat_C[1][2] = unit.y;
   this->mat_C[2][2] = unit.z;
-  PSVECScale(&v64[3 * this->fall_type_398], &b, -1.0);
+  PSVECScale(&vec4[3 * this->fall_type_398], &b, -1.0);
   TransMatrix(this->mat_C, &a);
   PSMTXMultVec(this->mat_C, &b, &b);
   TransMatrix(this->mat_C, &b);
-  v36 = v105.y;
-  v37 = v105.x;
-  v38 = v105.z;
+  v36 = vec5.y;
+  v37 = vec5.x;
+  v38 = vec5.z;
   v39 = b.y;
-  v40 = v108.x;
+  v40 = vec7.x;
   v41 = b.z;
-  v42 = v108.y;
+  v42 = vec7.y;
   this->pos_94.x = b.x;
-  v43 = v108.z;
+  v43 = vec7.z;
   this->pos_94.y = v39;
-  v44 = v110.x;
-  v45 = v110.y;
+  v44 = vec9.x;
+  v45 = vec9.y;
   this->pos_94.z = v41;
-  v47 = v43 * v43 + v42 * v42 + v40 * v40 + v38 * v38 + v36 * v36 + v37 * v37 + v44 * v44 + v45 * v45 + v110.z * v110.z;
+  v47 = v43 * v43 + v42 * v42 + v40 * v40 + v38 * v38 + v36 * v36 + v37 * v37 + v44 * v44 + v45 * v45 + vec9.z * vec9.z;
   if ( v47 < 25.0 )
   {
     this->pos_94.x = this->mat_C[0][3];
@@ -588,21 +598,22 @@ LABEL_48:
 // FO: 0x0026ED80 | RVA: 0x0026F980 | VA: 0x0066F980 | address: VERIFIED
 // 1.1.0 FO: 0x0026F000 | RVA: 0x0026FC00 | VA: 0x0066FC00 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cObj12::setThrow(cObj12 *this, Vec *pSpd)
+void cObj12::setThrow(cObj12 *this, Vec *pSpd)
 {
-  float y; // edx
-  float z; // eax
-  double v5; // st7
-  cEm *pEm_oya_33C; // eax
-  double x; // st7
-  double v8; // st6
-  int v9; // eax
-  double v10; // st6
-  double v11; // st5
-  float v12; // [esp+10h] [ebp-44h]
-  Vec src; // [esp+14h] [ebp-40h] BYREF
-  float m[3][4]; // [esp+20h] [ebp-34h] BYREF
+  float y;
+  float z;
+  double fRand1Ret;
+  cEm *pEm_oya;
+  double x;
+  double v8;
+  int v9;
+  double v10;
+  double v11;
+  float atan2fRet;
+  Vec src;
+  float m[3][4];
 
   this->be_flag_32C |= 0x100u;
   if ( pSpd )
@@ -617,11 +628,11 @@ void __thiscall cObj12::setThrow(cObj12 *this, Vec *pSpd)
   {
     src.x = fRand1_1() * 10.0;
     src.y = fRand1_1() * 10.0 + 75.0;
-    v5 = fRand1_1();
-    pEm_oya_33C = this->pEm_oya_33C;
-    src.z = v5 * 10.0 + 350.0;
-    if ( pEm_oya_33C )
-      PSMTXMultVecSR(pEm_oya_33C->mat_C, &src, &src);
+    fRand1Ret = fRand1_1();
+    pEm_oya = this->pEm_oya_33C;
+    src.z = fRand1Ret * 10.0 + 350.0;
+    if ( pEm_oya )
+      PSMTXMultVecSR(pEm_oya->mat_C, &src, &src);
     else
       PSMTXMultVecSR(this->mat_C, &src, &src);
   }
@@ -634,8 +645,8 @@ void __thiscall cObj12::setThrow(cObj12 *this, Vec *pSpd)
   this->spd_34C[0].y = v9;
   this->spd_34C[0].z = (int)v11;
   this->ang_A0.x = 0.0;
-  v12 = atan2f(v10, x);
-  this->ang_A0.y = v12;
+  atan2fRet = atan2f(v10, x);
+  this->ang_A0.y = atan2fRet;
   this->ang_A0.z = 0.0;
   this->pos_94.x = this->mat_C[0][3];
   this->pos_94.y = this->mat_C[1][3];
@@ -652,18 +663,19 @@ void __thiscall cObj12::setThrow(cObj12 *this, Vec *pSpd)
 // FO: 0x0026EF40 | RVA: 0x0026FB40 | VA: 0x0066FB40 | address: VERIFIED
 // 1.1.0 FO: 0x0026F1C0 | RVA: 0x0026FDC0 | VA: 0x0066FDC0 | code: same
 // called by: cObj12::move
+// call: __thiscall
 //======================================================================
-void __thiscall cObj12::throwMove(cObj12 *this)
+void cObj12::throwMove(cObj12 *this)
 {
-  int x; // ecx
-  int y; // edx
-  int z; // eax
-  float v5; // [esp+10h] [ebp-5Ch]
-  float v6; // [esp+10h] [ebp-5Ch]
-  Vec b; // [esp+14h] [ebp-58h] BYREF
-  Vec a; // [esp+20h] [ebp-4Ch] BYREF
-  Vec src; // [esp+2Ch] [ebp-40h] BYREF
-  float m[3][4]; // [esp+38h] [ebp-34h] BYREF
+  int x;
+  int y;
+  int z;
+  float pSVECDotProductRet;
+  float acosRet;
+  Vec b;
+  Vec a;
+  Vec src;
+  float m[3][4];
 
   if ( (this->be_flag_32C & 0x100) == 0 )
     return;
@@ -703,18 +715,18 @@ LABEL_6:
   {
     PSVECNormalize(&src, &src);
   }
-  v5 = PSVECDotProduct(&a, &src);
-  if ( v5 >= -1.0 )
+  pSVECDotProductRet = PSVECDotProduct(&a, &src);
+  if ( pSVECDotProductRet >= -1.0 )
   {
-    if ( v5 > 1.0 )
-      v5 = 1.0;
+    if ( pSVECDotProductRet > 1.0 )
+      pSVECDotProductRet = 1.0;
   }
   else
   {
-    v5 = -1.0;
+    pSVECDotProductRet = -1.0;
   }
-  v6 = acos(v5);
-  if ( v6 > 0.0099999998 && v6 < 3.131592750549316 )
+  acosRet = acos(pSVECDotProductRet);
+  if ( acosRet > 0.0099999998 && acosRet < 3.131592750549316 )
   {
     PSVECCrossProduct(&a, &src, &a);
     PSMTXRotAxisRad(m, &a, 0.62831855);
@@ -728,10 +740,11 @@ LABEL_6:
 // FO: 0x0026F220 | RVA: 0x0026FE20 | VA: 0x0066FE20 | address: VERIFIED
 // 1.1.0 FO: 0x0026F4A0 | RVA: 0x002700A0 | VA: 0x006700A0 | code: same
 // called by: em10_R1_Dm_Frame, em10_R1_R303FireDash
+// call: __thiscall
 //======================================================================
-void __thiscall cObj12::setBurn(cObj12 *this)
+void cObj12::setBurn(cObj12 *this)
 {
-  cModelInfo *i; // eax
+  cModelInfo *i;
 
   for ( i = this->pModelInfo_15C; i; i = i->pList_14 )
   {
@@ -747,7 +760,7 @@ void __thiscall cObj12::setBurn(cObj12 *this)
 // 1.1.0 FO: 0x0026F4E0 | RVA: 0x002700E0 | VA: 0x006700E0 | code: same
 // called by: em10InitRtnSet
 //======================================================================
-void __cdecl SetObj12_CART(cObj *a1)
+void SetObj12_CART(cObj *a1)
 {
   Obj_Cart = a1;
 }
@@ -773,7 +786,7 @@ char DelObj12_CART()
 // 1.1.0 FO: 0x0026F520 | RVA: 0x00270120 | VA: 0x00670120 | code: same
 // called by: R101Ev30_ForceDestroyFallObj12
 //======================================================================
-void __cdecl Obj12_ForceDestroy(cObj *pObj)
+void Obj12_ForceDestroy(cObj *pObj)
 {
   if ( pObj->id_100 == 0x12 && ((int)pObj[1].__vftable & 0x200) != 0 )
   {
@@ -788,25 +801,26 @@ void __cdecl Obj12_ForceDestroy(cObj *pObj)
 // FO: 0x0026F2F0 | RVA: 0x0026FEF0 | VA: 0x0066FEF0 | address: VERIFIED
 // 1.1.0 FO: 0x0026F570 | RVA: 0x00270170 | VA: 0x00670170 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cObj12::move(cObj12 *this)
+void cObj12::move(cObj12 *this)
 {
-  cEm *pEm_oya_33C; // ecx
-  cParts *PartsPtr; // eax
-  double v4; // st7
-  double v5; // st7
-  cEm *v6; // eax
-  cEm *v7; // eax
-  float v8; // [esp+10h] [ebp-98h]
-  float v9; // [esp+10h] [ebp-98h]
-  Quaternion v10; // [esp+14h] [ebp-94h] BYREF
-  Quaternion q; // [esp+24h] [ebp-84h] BYREF
-  Quaternion r; // [esp+34h] [ebp-74h] BYREF
-  Vec vec; // [esp+44h] [ebp-64h] BYREF
-  Vec src; // [esp+50h] [ebp-58h] BYREF
-  Vec unit; // [esp+5Ch] [ebp-4Ch] BYREF
-  Vec v16; // [esp+68h] [ebp-40h] BYREF
-  float ab[3][4]; // [esp+74h] [ebp-34h] BYREF
+  cEm *pEm_oya;
+  cParts *PartsPtr;
+  double v4;
+  double oya_hokan;
+  cEm *pEm_oya2;
+  cEm *pEm_oya3;
+  float oya_hokan2;
+  float v9;
+  Quaternion v10;
+  Quaternion q;
+  Quaternion r;
+  Vec vec;
+  Vec src;
+  Vec unit;
+  Vec vec2;
+  float ab[3][4];
 
   this->Motion_info_334 = 0;
   if ( this->Motion_1D8.fcvDataPtr_0 )
@@ -818,15 +832,15 @@ void __thiscall cObj12::move(cObj12 *this)
     ScaleMatrix(this->l_mat_3C, &this->scale_AC);
     PSMTXCopy(this->l_mat_3C, this->mat_C);
   }
-  pEm_oya_33C = this->pEm_oya_33C;
-  if ( pEm_oya_33C && (pEm_oya_33C->be_flag_4 & 0x201) != 1 )
+  pEm_oya = this->pEm_oya_33C;
+  if ( pEm_oya && (pEm_oya->be_flag_4 & 0x201) != 1 )
   {
     cObjMgr::destroy(&ObjMgr, this);
     return;
   }
-  if ( pEm_oya_33C && pEm_oya_33C->childParts_F4 )
+  if ( pEm_oya && pEm_oya->childParts_F4 )
   {
-    PartsPtr = cModel::getPartsPtr(pEm_oya_33C, this->oya_parts_340);
+    PartsPtr = cModel::getPartsPtr(pEm_oya, this->oya_parts_340);
     PSMTXConcat(PartsPtr->mat_C, this->mat_C, ab);
     v4 = 1.0;
     if ( SLOBYTE(this->be_flag_32C) >= 0 )
@@ -837,9 +851,9 @@ void __thiscall cObj12::move(cObj12 *this)
       unit.x = ab[0][1];
       unit.y = ab[1][1];
       unit.z = ab[2][1];
-      v16.x = ab[0][2];
-      v16.y = ab[1][2];
-      v16.z = ab[2][2];
+      vec2.x = ab[0][2];
+      vec2.y = ab[1][2];
+      vec2.z = ab[2][2];
       if ( 0.0 == ab[0][0] && 0.0 == ab[1][0] && 0.0 == ab[2][0] )
         src.x = 1.0;
       PSVECNormalize(&src, &src);
@@ -847,20 +861,20 @@ void __thiscall cObj12::move(cObj12 *this)
         unit.y = 1.0;
       PSVECNormalize(&unit, &unit);
       v4 = 1.0;
-      if ( 0.0 != v16.x || 0.0 != v16.y )
+      if ( 0.0 != vec2.x || 0.0 != vec2.y )
         goto LABEL_25;
-      if ( 0.0 == v16.z )
-        v16.z = 1.0;
-      if ( 0.0 == v16.z )
+      if ( 0.0 == vec2.z )
+        vec2.z = 1.0;
+      if ( 0.0 == vec2.z )
       {
-        v16.z = 0.0;
-        v16.y = 0.0;
-        v16.x = 0.0;
+        vec2.z = 0.0;
+        vec2.y = 0.0;
+        vec2.x = 0.0;
       }
       else
       {
 LABEL_25:
-        PSVECNormalize(&v16, &v16);
+        PSVECNormalize(&vec2, &vec2);
         v4 = 1.0;
       }
       ab[0][0] = src.x;
@@ -869,15 +883,15 @@ LABEL_25:
       ab[0][1] = unit.x;
       ab[1][1] = unit.y;
       ab[2][1] = unit.z;
-      ab[0][2] = v16.x;
-      ab[1][2] = v16.y;
-      ab[2][2] = v16.z;
+      ab[0][2] = vec2.x;
+      ab[1][2] = vec2.y;
+      ab[2][2] = vec2.z;
     }
     if ( v4 > this->oya_hokan_344 )
     {
-      v8 = this->oya_hokan_add_348 + this->oya_hokan_344;
-      this->oya_hokan_344 = v8;
-      if ( v8 >= v4 )
+      oya_hokan2 = this->oya_hokan_add_348 + this->oya_hokan_344;
+      this->oya_hokan_344 = oya_hokan2;
+      if ( oya_hokan2 >= v4 )
       {
         this->be_flag_32C &= ~8u;
         this->oya_hokan_344 = v4;
@@ -885,10 +899,10 @@ LABEL_25:
     }
     if ( (this->be_flag_32C & 8) != 0 )
     {
-      v5 = 1.0 - this->oya_hokan_344;
-      vec.x = this->hokan_mat_360[0][3] * v5 + ab[0][3] * this->oya_hokan_344;
-      vec.y = this->hokan_mat_360[1][3] * v5 + ab[1][3] * this->oya_hokan_344;
-      vec.z = v5 * this->hokan_mat_360[2][3] + ab[2][3] * this->oya_hokan_344;
+      oya_hokan = 1.0 - this->oya_hokan_344;
+      vec.x = this->hokan_mat_360[0][3] * oya_hokan + ab[0][3] * this->oya_hokan_344;
+      vec.y = this->hokan_mat_360[1][3] * oya_hokan + ab[1][3] * this->oya_hokan_344;
+      vec.z = oya_hokan * this->hokan_mat_360[2][3] + ab[2][3] * this->oya_hokan_344;
       C_QUATMtx(&r, ab);
       C_QUATMtx(&v10, this->hokan_mat_360);
       C_QUATSlerp(&r, &v10, &q, this->oya_hokan_344);
@@ -901,8 +915,8 @@ LABEL_25:
       PSMTXCopy(ab, this->mat_C);
     }
   }
-  v6 = this->pEm_oya_33C;
-  if ( v6 && (v6->LightInfo_164.EnableMask_50 & 2) != 0 )
+  pEm_oya2 = this->pEm_oya_33C;
+  if ( pEm_oya2 && (pEm_oya2->LightInfo_164.EnableMask_50 & 2) != 0 )
     this->LightInfo_164.EnableMask_50 = this->LightInfo_164.EnableMask_50 & 0xED | 2;
   cObj12::throwMove(this);
   cObj12::fallMove(this);
@@ -911,17 +925,17 @@ LABEL_25:
     if ( (this->be_flag_32C & 6) == 0 )
       cModel::partsMatCalc(this);
     cModel::partsWorldCalc(this);
-    v7 = this->pEm_oya_33C;
-    if ( v7 )
+    pEm_oya3 = this->pEm_oya_33C;
+    if ( pEm_oya3 )
     {
-      this->invisible_factor_154 = v7->invisible_factor_154;
+      this->invisible_factor_154 = pEm_oya3->invisible_factor_154;
       this->invisible_factor2_158 = this->pEm_oya_33C->invisible_factor2_158;
       if ( (this->pEm_oya_33C->be_flag_4 & 2) != 0 )
         this->be_flag_4 |= 2u;
       else
         this->be_flag_4 &= ~2u;
     }
-    if ( pG->curRoomId_4FAC == 0x30F && (this->be_flag_32C & 4) != 0 )
+    if ( pG->curRoomId_4FAC == ROOM_R30F && (this->be_flag_32C & 4) != 0 )
       goto LABEL_50;
     if ( (this->be_flag_32C & 0x200) == 0 )
       return;
@@ -948,10 +962,11 @@ LABEL_50:
 // 1.1.0 FO: 0x0026FBB0 | RVA: 0x002707B0 | VA: 0x006707B0 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall sub_270540(cObj12 *this, int a2)
+int sub_270540(cObj12 *this, int a2)
 {
-  int result; // eax
+  int result;
 
   result = a2;
   if ( a2 )
@@ -973,41 +988,41 @@ int __thiscall sub_270540(cObj12 *this, int a2)
 // 1.1.0 FO: 0x0026FBE0 | RVA: 0x002707E0 | VA: 0x006707E0 | code: same
 // called by: cEmDoor::setChain, cEmDoor::setLock, em10InitRtnSet, em10SetAccesory, em39_R0_Init
 //======================================================================
-cObj12 *__cdecl SetObj12(cModelData *bin, uint32_t tpl, Vec *pos, Vec *ang)
+cObj12 *SetObj12(cModelData *bin, uint32_t tpl, Vec *pos, Vec *ang)
 {
-  cObj *Back; // eax
-  cObj *v5; // esi
-  Vec a4; // [esp+Ch] [ebp-1Ch] BYREF
-  Vec a5; // [esp+18h] [ebp-10h] BYREF
+  cObj *Back;
+  cObj *obj;
+  Vec vec2;
+  Vec vec3;
 
   Back = cManager_cObj_::createBack(&ObjMgr, 0x12);
-  v5 = Back;
+  obj = Back;
   if ( !Back )
     return 0;
   if ( !cModel::modelInit(Back, bin, tpl) )
   {
     cLog::err_nullsubver(0, 0, "SetObj12() modelInit() failed.");
-    cObjMgr::destroy(&ObjMgr, v5);
+    cObjMgr::destroy(&ObjMgr, obj);
     return 0;
   }
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 500.0;
-  a5.y = 500.0;
-  v5->atari_2B4.m_flag_1A &= 0xFCFFu;
-  a5.z = 500.0;
-  cLightInfo::init2(&v5->LightInfo_164, 0, 1, &a4, &a5, 0x10u);
-  v5->pos_94 = *pos;
-  v5->pos_old_110 = *pos;
-  v5->ang_A0 = *ang;
-  v5[1].mat_C[0][3] = 1.0;
-  v5[1].mat_C[0][1] = 0.0;
-  v5[1].mat_C[0][2] = 0.0;
-  v5[1].mat_C[1][0] = 0.0;
-  v5[1].pNext_8 = 0;
-  v5[1].l_mat_3C[2][2] = 0.0;
-  return (cObj12 *)v5;
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 500.0;
+  vec3.y = 500.0;
+  obj->atari_2B4.m_flag_1A &= 0xFCFFu;
+  vec3.z = 500.0;
+  cLightInfo::init2(&obj->LightInfo_164, 0, 1, &vec2, &vec3, 0x10u);
+  obj->pos_94 = *pos;
+  obj->pos_old_110 = *pos;
+  obj->ang_A0 = *ang;
+  obj[1].mat_C[0][3] = 1.0;
+  obj[1].mat_C[0][1] = 0.0;
+  obj[1].mat_C[0][2] = 0.0;
+  obj[1].mat_C[1][0] = 0.0;
+  obj[1].pNext_8 = 0;
+  obj[1].l_mat_3C[2][2] = 0.0;
+  return (cObj12 *)obj;
 }
 
 //======================================================================
@@ -1021,6 +1036,4 @@ void dynInit_flt_865F88_plusPi_6FDE20()
 {
   flt_865F88 = flt_807A88 + 3.141592741012573;
 }
-// 807A88: using guessed type float flt_807A88;
-// 865F88: using guessed type float flt_865F88;
 

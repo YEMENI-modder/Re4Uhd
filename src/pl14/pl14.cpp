@@ -27,14 +27,15 @@ Vec stru_87D284; // EXE VA 0x00C79A04 (1.1.0: 0x00C7D284) VERIFIED
 // FO: 0x004E2B40 | RVA: 0x004E3740 | VA: 0x008E3740 | address: VERIFIED
 // 1.1.0 FO: 0x004E3DB0 | RVA: 0x004E49B0 | VA: 0x008E49B0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall ShapeSet_unused(_DWORD *this, char a2)
+void ShapeSet_unused(uint32_t *this, char a2)
 {
   if ( a2 )
     ShapeSet(
       (cModelInfo *)*(this + 0x25D),
       0,
-      (uint16_t *)(*(_DWORD *)(*(this + 0x102) + 0x380) + *(_DWORD *)(*(_DWORD *)(*(this + 0x102) + 0x380) + 0x30)),
+      (uint16_t *)(*(uint32_t *)(*(this + 0x102) + 0x380) + *(uint32_t *)(*(uint32_t *)(*(this + 0x102) + 0x380) + 0x30)),
       2u);
   else
     ShapeEnd((cModelInfo *)*(this + 0x25D));
@@ -45,17 +46,18 @@ void __thiscall ShapeSet_unused(_DWORD *this, char a2)
 // FO: 0x004E2BA0 | RVA: 0x004E37A0 | VA: 0x008E37A0 | address: VERIFIED
 // 1.1.0 FO: 0x004E3E10 | RVA: 0x004E4A10 | VA: 0x008E4A10 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cRoutine::moveFootwork(cRoutine *this)
+void cRoutine::moveFootwork(cRoutine *this)
 {
-  cEm *pEm_0; // ecx
+  cEm *pEm;
 
-  pEm_0 = this->pEm_0;
-  if ( !pEm_0->r_no_1_FD )
+  pEm = this->pEm_0;
+  if ( !pEm->r_no_1_FD )
   {
     cModel::motionSet(
-      pEm_0,
-      (uint16_t *)((char *)pEm_0->pFile_380 + *((_DWORD *)pEm_0->pFile_380 + 0x10)),
+      pEm,
+      (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x10)),
       5u,
       0,
       (MOTION_FLAGS_mb)5u,
@@ -70,40 +72,41 @@ void __thiscall cRoutine::moveFootwork(cRoutine *this)
 // FO: 0x004E2BF0 | RVA: 0x004E37F0 | VA: 0x008E37F0 | address: VERIFIED
 // 1.1.0 FO: 0x004E3E60 | RVA: 0x004E4A60 | VA: 0x008E4A60 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cRoutine::moveDie(cRoutine *this)
+void cRoutine::moveDie(cRoutine *this)
 {
-  cEm *pEm_0; // ecx
-  cParts *PartsPtr; // eax
-  uint8_t id_100; // [esp-4h] [ebp-14h]
+  cEm *pEm;
+  cParts *PartsPtr;
+  uint8_t id2;
 
-  pEm_0 = this->pEm_0;
-  if ( pEm_0->r_no_1_FD )
+  pEm = this->pEm_0;
+  if ( pEm->r_no_1_FD )
   {
-    if ( pEm_0->r_no_1_FD == 1 )
+    if ( pEm->r_no_1_FD == 1 )
     {
-      if ( cModel::motionMove(pEm_0) )
+      if ( cModel::motionMove(pEm) )
         this->pEm_0->r_no_1_FD = 2;
     }
-    else if ( pEm_0->r_no_1_FD == 2 )
+    else if ( pEm->r_no_1_FD == 2 )
     {
-      cModel::motionMove(pEm_0);
+      cModel::motionMove(pEm);
     }
   }
   else
   {
     MotionSetCore(
-      pEm_0,
-      &pEm_0->Motion_1D8,
-      (uint16_t *)((char *)pEm_0->pFile_380 + *((_DWORD *)pEm_0->pFile_380 + 0x28)),
-      (uint16_t *)((char *)pEm_0->pFile_380 + *((_DWORD *)pEm_0->pFile_380 + 0x29)),
+      pEm,
+      &pEm->Motion_1D8,
+      (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x28)),
+      (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x29)),
       5u,
       (MOTION_FLAGS_mb)1u,
       0.0,
       0);
-    id_100 = this->pEm_0->id_100;
+    id2 = this->pEm_0->id_100;
     PartsPtr = cModel::getPartsPtr(this->pEm_0, 4);
-    SndCall(1u, 0xDu, &PartsPtr->world_70, id_100, 0, 0);
+    SndCall(1u, 0xDu, &PartsPtr->world_70, id2, 0, 0);
     this->pEm_0->m_DmgInfo_328.m_Timer_5 |= 0x80u;
     this->pEm_0->atari_2B4.m_parts_no_18 = 4;
     this->pEm_0->r_no_1_FD = 1;
@@ -115,13 +118,14 @@ void __thiscall cRoutine::moveDie(cRoutine *this)
 // FO: 0x004E2CF0 | RVA: 0x004E38F0 | VA: 0x008E38F0 | address: VERIFIED
 // 1.1.0 FO: 0x004E3F60 | RVA: 0x004E4B60 | VA: 0x008E4B60 | code: same
 // called by: cAction::move, cAction::move11cBegin, cAction::moveAttack, cAction::moveChasePl
+// call: __thiscall
 //======================================================================
-bool __thiscall cRoutine::set(cRoutine *this, cRoutine::TYPE type)
+bool cRoutine::set(cRoutine *this, cRoutine::TYPE type)
 {
-  cRoutine::INT_LEVEL v2; // eax
-  uint8_t v3; // dl
-  cRoutine::INT_LEVEL intLevel_2A0; // esi
-  bool result; // al
+  cRoutine::INT_LEVEL v2;
+  uint8_t v3;
+  cRoutine::INT_LEVEL intLevel;
+  bool result;
 
   switch ( type )
   {
@@ -179,10 +183,10 @@ bool __thiscall cRoutine::set(cRoutine *this, cRoutine::TYPE type)
 LABEL_16:
       v2 = IL_MID;
 LABEL_17:
-      intLevel_2A0 = this->intLevel_2A0;
-      if ( (int)v2 <= (int)intLevel_2A0 )
+      intLevel = this->intLevel_2A0;
+      if ( (int)v2 <= (int)intLevel )
       {
-        if ( v2 == intLevel_2A0 )
+        if ( v2 == intLevel )
         {
           this->pEm_0->r_no_0_FC = v3;
           this->pEm_0->r_no_3_FF = 0;
@@ -198,7 +202,7 @@ LABEL_17:
       }
       else
       {
-        this->intStack_2A4[intLevel_2A0] = this->pEm_0->r_no_0_FC;
+        this->intStack_2A4[intLevel] = this->pEm_0->r_no_0_FC;
         this->intLevel_2A0 = v2;
         this->pEm_0->r_no_0_FC = v3;
         this->pEm_0->r_no_3_FF = 0;
@@ -221,8 +225,9 @@ LABEL_17:
 // FO: 0x004E2EA0 | RVA: 0x004E3AA0 | VA: 0x008E3AA0 | address: VERIFIED
 // 1.1.0 FO: 0x004E4110 | RVA: 0x004E4D10 | VA: 0x008E4D10 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cRoutine::end(cRoutine *this)
+void cRoutine::end(cRoutine *this)
 {
   this->flag_2A8 |= 1u;
   this->intLevel_2A0 = IL_LOW;
@@ -233,8 +238,9 @@ void __thiscall cRoutine::end(cRoutine *this)
 // FO: 0x004E2EC0 | RVA: 0x004E3AC0 | VA: 0x008E3AC0 | address: VERIFIED
 // 1.1.0 FO: 0x004E4130 | RVA: 0x004E4D30 | VA: 0x008E4D30 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-bool __thiscall cRoutine::eor(cRoutine *this)
+bool cRoutine::eor(cRoutine *this)
 {
   return this->flag_2A8 & 1;
 }
@@ -244,12 +250,13 @@ bool __thiscall cRoutine::eor(cRoutine *this)
 // FO: 0x004E2ED0 | RVA: 0x004E3AD0 | VA: 0x008E3AD0 | address: VERIFIED
 // 1.1.0 FO: 0x004E4140 | RVA: 0x004E4D40 | VA: 0x008E4D40 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cAction::init(cAction *this, cEm *pEm)
+void cAction::init(cAction *this, cEm *pEm)
 {
   this->rno1_C = 0;
   this->pEm_0 = pEm;
-  *(_WORD *)&this->rno2_D = 0;
+  *(uint16_t *)&this->rno2_D = 0;
   this->rno0_8 = T_CHASE_PL;
   this->type_4 = T_CHASE_PL;
 }
@@ -259,27 +266,28 @@ void __thiscall cAction::init(cAction *this, cEm *pEm)
 // FO: 0x004E2F00 | RVA: 0x004E3B00 | VA: 0x008E3B00 | address: VERIFIED
 // 1.1.0 FO: 0x004E4170 | RVA: 0x004E4D70 | VA: 0x008E4D70 | code: same
 // called by: cAction::move
+// call: __thiscall
 //======================================================================
-void __thiscall cAction::moveAttack(cAction *this, cAnalysis *analysis, cRoutine *routine)
+void cAction::moveAttack(cAction *this, cAnalysis *analysis, cRoutine *routine)
 {
-  cRoutine::INT_LEVEL intLevel_2A0; // esi
-  cRoutine::INT_LEVEL v5; // esi
-  uint8_t v6; // al
-  uint32_t v7; // eax
-  cRoutine::INT_LEVEL v8; // esi
-  cEm *pEmNear_14; // esi
-  cEm *pTarget_2E8; // eax
-  cRoutine::INT_LEVEL v11; // esi
+  cRoutine::INT_LEVEL intLevel;
+  cRoutine::INT_LEVEL intLevel2;
+  uint8_t rndRet;
+  uint32_t work;
+  cRoutine::INT_LEVEL intLevel3;
+  cEm *pEmNear;
+  cEm *pTarget;
+  cRoutine::INT_LEVEL intLevel4;
 
   switch ( this->rno1_C )
   {
-    case 0u:
+    case 0:
       if ( analysis->pEmNear_14 )
       {
-        intLevel_2A0 = routine->intLevel_2A0;
-        if ( (int)intLevel_2A0 >= (int)IL_LOW )
+        intLevel = routine->intLevel_2A0;
+        if ( (int)intLevel >= (int)IL_LOW )
         {
-          if ( intLevel_2A0 )
+          if ( intLevel )
           {
 LABEL_7:
             routine->pTarget_2E8 = analysis->pEmNear_14;
@@ -289,7 +297,7 @@ LABEL_7:
         }
         else
         {
-          routine->intStack_2A4[intLevel_2A0] = routine->pEm_0->r_no_0_FC;
+          routine->intStack_2A4[intLevel] = routine->pEm_0->r_no_0_FC;
           routine->intLevel_2A0 = IL_LOW;
         }
         routine->pEm_0->r_no_0_FC = 9;
@@ -301,20 +309,20 @@ LABEL_7:
       }
       cRoutine::set(routine, T_FOOTWORK);
       return;
-    case 1u:
+    case 1:
       if ( (routine->flag_2A8 & 1) != 0 )
         this->rno1_C = 2;
       return;
-    case 2u:
-      v5 = routine->intLevel_2A0;
-      if ( (int)v5 >= (int)IL_LOW )
+    case 2:
+      intLevel2 = routine->intLevel_2A0;
+      if ( (int)intLevel2 >= (int)IL_LOW )
       {
-        if ( v5 )
+        if ( intLevel2 )
           goto LABEL_15;
       }
       else
       {
-        routine->intStack_2A4[v5] = routine->pEm_0->r_no_0_FC;
+        routine->intStack_2A4[intLevel2] = routine->pEm_0->r_no_0_FC;
         routine->intLevel_2A0 = IL_LOW;
       }
       routine->pEm_0->r_no_0_FC = 0xA;
@@ -323,21 +331,21 @@ LABEL_7:
       routine->pEm_0->r_no_1_FD = 0;
       routine->flag_2A8 &= ~1u;
 LABEL_15:
-      v6 = Rnd();
+      rndRet = Rnd();
       this->rno1_C = 3;
-      this->work_10[0] = v6 % 0x1E;
+      this->work_10[0] = rndRet % 0x1E;
       return;
-    case 3u:
-      v7 = this->work_10[0];
-      this->work_10[0] = v7 - 1;
-      if ( v7 )
+    case 3:
+      work = this->work_10[0];
+      this->work_10[0] = work - 1;
+      if ( work )
         return;
       if ( analysis->pEmNear_14 )
       {
-        v8 = routine->intLevel_2A0;
-        if ( (int)v8 >= (int)IL_MID )
+        intLevel3 = routine->intLevel_2A0;
+        if ( (int)intLevel3 >= (int)IL_MID )
         {
-          if ( v8 != IL_MID )
+          if ( intLevel3 != IL_MID )
           {
 LABEL_22:
             routine->pTarget_2E8 = analysis->pEmNear_14;
@@ -347,7 +355,7 @@ LABEL_22:
         }
         else
         {
-          routine->intStack_2A4[v8] = routine->pEm_0->r_no_0_FC;
+          routine->intStack_2A4[intLevel3] = routine->pEm_0->r_no_0_FC;
           routine->intLevel_2A0 = IL_MID;
         }
         routine->pEm_0->r_no_0_FC = 0xB;
@@ -359,17 +367,17 @@ LABEL_22:
       }
       routine->pTarget_2E8 = 0;
       return;
-    case 4u:
+    case 4:
       if ( (routine->flag_2A8 & 1) == 0 )
         return;
-      pEmNear_14 = analysis->pEmNear_14;
-      if ( !pEmNear_14 )
+      pEmNear = analysis->pEmNear_14;
+      if ( !pEmNear )
       {
-        v11 = routine->intLevel_2A0;
+        intLevel4 = routine->intLevel_2A0;
         routine->pTarget_2E8 = 0;
-        if ( (int)v11 >= (int)IL_LOW )
+        if ( (int)intLevel4 >= (int)IL_LOW )
         {
-          if ( v11 )
+          if ( intLevel4 )
           {
 LABEL_38:
             this->rno1_C = 5;
@@ -378,7 +386,7 @@ LABEL_38:
         }
         else
         {
-          routine->intStack_2A4[v11] = routine->pEm_0->r_no_0_FC;
+          routine->intStack_2A4[intLevel4] = routine->pEm_0->r_no_0_FC;
           routine->intLevel_2A0 = IL_LOW;
         }
         routine->pEm_0->r_no_0_FC = 0xC;
@@ -388,15 +396,15 @@ LABEL_38:
         routine->flag_2A8 &= ~1u;
         goto LABEL_38;
       }
-      if ( pEmNear_14 != routine->pTarget_2E8 && analysis->pEmNearDist_18 < 2000.0 )
-        routine->pTarget_2E8 = pEmNear_14;
-      pTarget_2E8 = routine->pTarget_2E8;
-      if ( !pTarget_2E8 || (pTarget_2E8->be_flag_4 & 0x201) != 1 || pTarget_2E8->hp_324 <= 0 )
+      if ( pEmNear != routine->pTarget_2E8 && analysis->pEmNearDist_18 < 2000.0 )
+        routine->pTarget_2E8 = pEmNear;
+      pTarget = routine->pTarget_2E8;
+      if ( !pTarget || (pTarget->be_flag_4 & 0x201) != 1 || pTarget->hp_324 <= 0 )
         routine->pTarget_2E8 = analysis->pEmNear_14;
       this->rno1_C = 3;
       this->work_10[0] = Rnd() % 0x1E;
       return;
-    case 5u:
+    case 5:
       if ( (routine->flag_2A8 & 1) != 0 )
         this->rno1_C = 0;
       return;
@@ -410,8 +418,9 @@ LABEL_38:
 // FO: 0x004E3270 | RVA: 0x004E3E70 | VA: 0x008E3E70 | address: VERIFIED
 // 1.1.0 FO: 0x004E44E0 | RVA: 0x004E50E0 | VA: 0x008E50E0 | code: same
 // called by: cAction::move
+// call: __thiscall
 //======================================================================
-void __thiscall cAction::moveAttackPl(cAction *this, cAnalysis *analysis, cRoutine *routine)
+void cAction::moveAttackPl(cAction *this, cAnalysis *analysis, cRoutine *routine)
 {
   if ( !this->rno1_C )
   {
@@ -425,25 +434,26 @@ void __thiscall cAction::moveAttackPl(cAction *this, cAnalysis *analysis, cRouti
 // FO: 0x004E32A0 | RVA: 0x004E3EA0 | VA: 0x008E3EA0 | address: VERIFIED
 // 1.1.0 FO: 0x004E4510 | RVA: 0x004E5110 | VA: 0x008E5110 | code: same
 // called by: cAction::move
+// call: __thiscall
 //======================================================================
-void __thiscall cAction::moveGiveItem(cAction *this, cAnalysis *analysis, cRoutine *routine)
+void cAction::moveGiveItem(cAction *this, cAnalysis *analysis, cRoutine *routine)
 {
-  cRoutine::INT_LEVEL intLevel_2A0; // edx
-  cPlayer *v4; // edx
-  float z; // edx
+  cRoutine::INT_LEVEL intLevel;
+  cPlayer *player;
+  float z;
 
   if ( !this->rno1_C )
   {
-    intLevel_2A0 = routine->intLevel_2A0;
-    if ( (int)intLevel_2A0 >= (int)IL_MID )
+    intLevel = routine->intLevel_2A0;
+    if ( (int)intLevel >= (int)IL_MID )
     {
-      if ( intLevel_2A0 != IL_MID )
+      if ( intLevel != IL_MID )
       {
 LABEL_6:
-        v4 = pPL;
+        player = pPL;
         routine->pos_2DC.x = pPL->pos_94.x;
-        routine->pos_2DC.y = v4->pos_94.y;
-        z = v4->pos_94.z;
+        routine->pos_2DC.y = player->pos_94.y;
+        z = player->pos_94.z;
         routine->fwork_2CC[0] = 4000.0;
         routine->pos_2DC.z = z;
         this->rno1_C = 1;
@@ -452,7 +462,7 @@ LABEL_6:
     }
     else
     {
-      routine->intStack_2A4[intLevel_2A0] = routine->pEm_0->r_no_0_FC;
+      routine->intStack_2A4[intLevel] = routine->pEm_0->r_no_0_FC;
       routine->intLevel_2A0 = IL_MID;
     }
     routine->pEm_0->r_no_0_FC = 0xD;
@@ -469,19 +479,20 @@ LABEL_6:
 // FO: 0x004E3380 | RVA: 0x004E3F80 | VA: 0x008E3F80 | address: VERIFIED
 // 1.1.0 FO: 0x004E45F0 | RVA: 0x004E51F0 | VA: 0x008E51F0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cAction::set(cAction *this, cAction::TYPE type)
+void cAction::set(cAction *this, cAction::TYPE type)
 {
-  cAction::TYPE type_4; // edx
+  cAction::TYPE type2;
 
   if ( type == T_EM_DAMAGE )
     goto LABEL_12;
-  type_4 = this->type_4;
-  if ( type_4 == (T_ATTACK_PL|T_ATTACK) )
+  type2 = this->type_4;
+  if ( type2 == (T_ATTACK_PL|T_ATTACK) )
     return;
-  if ( (type_4 != 8 || type == 8) && (type_4 != 9 || type == 9) )
+  if ( (type2 != 8 || type == 8) && (type2 != 9 || type == 9) )
   {
-    if ( type == type_4 )
+    if ( type == type2 )
       return;
     goto LABEL_12;
   }
@@ -490,7 +501,7 @@ void __thiscall cAction::set(cAction *this, cAction::TYPE type)
 LABEL_12:
     this->type_4 = type;
     this->rno0_8 = type;
-    *(_WORD *)&this->rno2_D = 0;
+    *(uint16_t *)&this->rno2_D = 0;
     this->rno1_C = 0;
   }
 }
@@ -500,30 +511,31 @@ LABEL_12:
 // FO: 0x004E33F0 | RVA: 0x004E3FF0 | VA: 0x008E3FF0 | address: VERIFIED
 // 1.1.0 FO: 0x004E4660 | RVA: 0x004E5260 | VA: 0x008E5260 | code: same
 // called by: cAction::moveChasePl
+// call: __thiscall
 //======================================================================
-bool __thiscall cAction::chasePlAreaCheck(cAction *this)
+bool cAction::chasePlAreaCheck(cAction *this)
 {
-  bool v1; // c0
-  bool v2; // c3
-  double y; // st7
+  bool flag;
+  bool flag2;
+  double y;
 
   if ( this->pEm_0->set_395 == 1 )
   {
     if ( pPL->pos_94.z > -47920.0 )
       return 0;
     y = pPL->pos_94.y;
-    v1 = y < 500.0;
-    v2 = y == 500.0;
+    flag = y < 500.0;
+    flag2 = y == 500.0;
     goto LABEL_7;
   }
   if ( this->pEm_0->set_395 != 2 )
     return 1;
   if ( pPL->pos_94.z <= -47920.0 )
   {
-    v1 = pPL->pos_94.y > 3000.0;
-    v2 = 3000.0 == pPL->pos_94.y;
+    flag = pPL->pos_94.y > 3000.0;
+    flag2 = 3000.0 == pPL->pos_94.y;
 LABEL_7:
-    if ( v1 || v2 )
+    if ( flag || flag2 )
       return 1;
   }
   return 0;
@@ -534,27 +546,28 @@ LABEL_7:
 // FO: 0x004E3480 | RVA: 0x004E4080 | VA: 0x008E4080 | address: VERIFIED
 // 1.1.0 FO: 0x004E46F0 | RVA: 0x004E52F0 | VA: 0x008E52F0 | code: same
 // called by: cRoutine::moveWepFire
+// call: __thiscall
 //======================================================================
-void __thiscall cRoutine::shot(cRoutine *this)
+void cRoutine::shot(cRoutine *this)
 {
-  cEm *pEm_0; // edx
-  int16_t hp_324; // di
-  Vec pPos2; // [esp+Ch] [ebp-1Ch] BYREF
-  Vec a; // [esp+18h] [ebp-10h] BYREF
+  cEm *pEm;
+  int16_t hp;
+  Vec pPos2;
+  Vec a;
 
   if ( this->pTarget_2E8 )
   {
-    pEm_0 = this->pEm_0;
+    pEm = this->pEm_0;
     a.x = 0.0;
     a.y = 1600.0;
     a.z = 500.0;
-    PSMTXMultVecSR(pEm_0->mat_C, &a, &a);
+    PSMTXMultVecSR(pEm->mat_C, &a, &a);
     PSVECAdd(&a, &this->pEm_0->pos_94, &a);
-    pPos2 = cModel::getPartsPtr(this->pTarget_2E8, (unsigned __int8)this->pTarget_2E8->target_parts0_394)->world_70;
-    hp_324 = this->pEm_0->hp_324;
+    pPos2 = cModel::getPartsPtr(this->pTarget_2E8, (uint8_t)this->pTarget_2E8->target_parts0_394)->world_70;
+    hp = this->pEm_0->hp_324;
     this->pEm_0->hp_324 = 0;
-    PlWepHitCheck2(0, &a, &pPos2, 3u, 0, 6000.0);
-    this->pEm_0->hp_324 = hp_324;
+    PlWepHitCheck2(0, &a, &pPos2, WEP_RED9, 0, 6000.0);
+    this->pEm_0->hp_324 = hp;
     EstSet_0(
       (cModel *)LODWORD(this->pEm_0[1].yarare_344.cross_C.y),
       0xFFFFFFFF,
@@ -575,48 +588,49 @@ void __thiscall cRoutine::shot(cRoutine *this)
 // FO: 0x004E35E0 | RVA: 0x004E41E0 | VA: 0x008E41E0 | address: VERIFIED
 // 1.1.0 FO: 0x004E4850 | RVA: 0x004E5450 | VA: 0x008E5450 | code: same
 // called by: cSubLuis::move
+// call: __thiscall
 //======================================================================
-void __thiscall cSubLuis::seqSeCtrl(cSubLuis *this)
+void cSubLuis::seqSeCtrl(cSubLuis *this)
 {
-  unsigned __int8 v2; // al
-  uint16_t v3; // si
-  int v4; // eax
-  uint16_t v5; // di
-  cParts *PartsPtr; // eax
-  uint8_t id_100; // [esp-14h] [ebp-18h]
+  uint8_t v2;
+  uint16_t call_no;
+  int idx2;
+  uint16_t blk;
+  cParts *PartsPtr;
+  uint8_t id2;
 
   v2 = BYTE2(this->Motion_1D8.Seq_old_B0.data);
   if ( v2 )
   {
-    v3 = v2 - 1;
+    call_no = v2 - 1;
     switch ( v2 )
     {
-      case 1u:
-      case 3u:
-        v4 = 0x14;
-        v5 = 5;
-        v3 += 7;
+      case 1:
+      case 3:
+        idx2 = 0x14;
+        blk = 5;
+        call_no += 7;
         break;
-      case 2u:
-      case 4u:
-        v4 = 0x18;
-        v5 = 5;
-        v3 += 7;
+      case 2:
+      case 4:
+        idx2 = 0x18;
+        blk = 5;
+        call_no += 7;
         break;
-      case 5u:
-      case 6u:
-        v4 = 0;
-        v5 = 5;
-        v3 += 7;
+      case 5:
+      case 6:
+        idx2 = 0;
+        blk = 5;
+        call_no += 7;
         break;
       default:
-        v4 = 0;
-        v5 = 8;
+        idx2 = 0;
+        blk = 8;
         break;
     }
-    id_100 = this->id_100;
-    PartsPtr = cModel::getPartsPtr(this, v4);
-    SndCall(v5, v3, &PartsPtr->world_70, id_100, 0, 0);
+    id2 = this->id_100;
+    PartsPtr = cModel::getPartsPtr(this, idx2);
+    SndCall(blk, call_no, &PartsPtr->world_70, id2, 0, 0);
     BYTE2(this->Motion_1D8.Seq_old_B0.data) = 0;
   }
 }
@@ -626,10 +640,11 @@ void __thiscall cSubLuis::seqSeCtrl(cSubLuis *this)
 // FO: 0x004E36A0 | RVA: 0x004E42A0 | VA: 0x008E42A0 | address: VERIFIED
 // 1.1.0 FO: 0x004E4910 | RVA: 0x004E5510 | VA: 0x008E5510 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cSubLuis::endAction(cSubLuis *this)
+void cSubLuis::endAction(cSubLuis *this)
 {
-  *(_DWORD *)&this->r_no_0_FC = 0;
+  *(uint32_t *)&this->r_no_0_FC = 0;
 }
 
 //======================================================================
@@ -637,8 +652,9 @@ void __thiscall cSubLuis::endAction(cSubLuis *this)
 // FO: 0x004E36B0 | RVA: 0x004E42B0 | VA: 0x008E42B0 | address: VERIFIED
 // 1.1.0 FO: 0x004E4920 | RVA: 0x004E5520 | VA: 0x008E5520 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cVoice *__thiscall cVoice::cVoice(cVoice *this)
+cVoice *cVoice::cVoice(cVoice *this)
 {
   this->rno0_0 = 0;
   this->time_4 = 0;
@@ -651,15 +667,16 @@ cVoice *__thiscall cVoice::cVoice(cVoice *this)
 // FO: 0x004E36D0 | RVA: 0x004E42D0 | VA: 0x008E42D0 | address: VERIFIED
 // 1.1.0 FO: 0x004E4940 | RVA: 0x004E5540 | VA: 0x008E5540 | code: changed
 // called by: cAction::moveGo2F, cRoutine::moveDamage, cRoutine::moveThrowItem, cRoutine::moveWepFire, cSubLuis::think, wrap_cVoice_set_4E4A10
+// call: __thiscall
 //======================================================================
-void __thiscall cVoice::set(cVoice *this, int a2, uint16_t a3, int a4)
+void cVoice::set(cVoice *this, int num2, uint16_t call_no, int a4)
 {
-  uint32_t seId_8; // eax
-  int i; // edi
+  uint32_t seId;
+  int i;
 
-  seId_8 = this->seId_8;
-  if ( seId_8 != 0xF0F0F0F0 )
-    SndStop(seId_8, 0);
+  seId = this->seId_8;
+  if ( seId != 0xF0F0F0F0 )
+    SndStop(seId, 0);
   if ( this->time_4 <= 1 )
   {
     this->time_4 = 0;
@@ -669,10 +686,10 @@ void __thiscall cVoice::set(cVoice *this, int a2, uint16_t a3, int a4)
   }
   if ( pG->playerHpCur_4FB4 > 0 )
   {
-    this->seId_8 = SndCall(8u, a3, &pSUB->childParts_F4->cEm::cModel::world_70, pSUB->id_100, 0, 0);
+    this->seId_8 = SndCall(8u, call_no, &pSUB->childParts_F4->cEm::cModel::world_70, pSUB->id_100, 0, 0);
     MessageControl::MesSet(
       &cMesCtrl,
-      a2,
+      num2,
       0x64,
       0x14F - SLOBYTE(cMesCtrl.m_Msg_8[0].m_line_gap_7A) - cMesCtrl.m_Msg_8[0].m_font_h_1D,
       0x1000051u,
@@ -689,17 +706,18 @@ void __thiscall cVoice::set(cVoice *this, int a2, uint16_t a3, int a4)
 // FO: 0x004E37D0 | RVA: 0x004E43D0 | VA: 0x008E43D0 | address: VERIFIED
 // 1.1.0 FO: 0x004E4A40 | RVA: 0x004E5640 | VA: 0x008E5640 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cVoice::move(cVoice *this)
+void cVoice::move(cVoice *this)
 {
-  int time_4; // eax
-  int i; // esi
+  int time2;
+  int i;
 
   if ( this->rno0_0 == 1 )
   {
-    time_4 = this->time_4;
-    this->time_4 = time_4 - 1;
-    if ( time_4 < 0 )
+    time2 = this->time_4;
+    this->time_4 = time2 - 1;
+    if ( time2 < 0 )
     {
       this->rno0_0 = 0;
       for ( i = 0; i < 0x10; ++i )
@@ -713,8 +731,9 @@ void __thiscall cVoice::move(cVoice *this)
 // FO: 0x004E3810 | RVA: 0x004E4410 | VA: 0x008E4410 | address: VERIFIED
 // 1.1.0 FO: 0x004E4A80 | RVA: 0x004E5680 | VA: 0x008E5680 | code: same
 // called by: cSubLuis::think
+// call: __thiscall
 //======================================================================
-bool __thiscall stairCheck(float *this)
+bool stairCheck(float *this)
 {
   return HIBYTE(pG->curRoomId_4FAC) == 1
       && LOBYTE(pG->curRoomId_4FAC) == 0x1C
@@ -729,12 +748,13 @@ bool __thiscall stairCheck(float *this)
 // FO: 0x004E38A0 | RVA: 0x004E44A0 | VA: 0x008E44A0 | address: VERIFIED
 // 1.1.0 FO: 0x004E4B10 | RVA: 0x004E5710 | VA: 0x008E5710 | code: same
 // called by: cRoutine::moveDamage, cSubLuis::think
+// call: bool __usercall sameFloorCheck@<al>(int a1@<eax>, int a2@<ecx>)
 //======================================================================
-bool __usercall sameFloorCheck@<al>(int a1@<eax>, int a2@<ecx>)
+bool sameFloorCheck(int a1, int a2)
 {
-  double v2; // st7
-  float v4; // [esp+0h] [ebp-4h]
-  float v5; // [esp+0h] [ebp-4h]
+  double v2;
+  float v4;
+  float v5;
 
   v4 = *(float *)(a1 + 0x98) - *(float *)(a2 + 0x98);
   v2 = v4;
@@ -749,11 +769,12 @@ bool __usercall sameFloorCheck@<al>(int a1@<eax>, int a2@<ecx>)
 // FO: 0x004E3900 | RVA: 0x004E4500 | VA: 0x008E4500 | address: VERIFIED
 // 1.1.0 FO: 0x004E4B70 | RVA: 0x004E5770 | VA: 0x008E5770 | code: same
 // called by: cRoutine::moveThrowItem, cRoutine::setItem
+// call: __thiscall
 //======================================================================
-void __thiscall cObjLuisItem::init(cObjLuisItem *this, Vec *pos, float ang)
+void cObjLuisItem::init(cObjLuisItem *this, Vec *pos, float ang)
 {
-  double y; // st6
-  float posa; // [esp+14h] [ebp+8h]
+  double y;
+  float posa;
 
   cModel::modelInit(
     this,
@@ -781,15 +802,16 @@ void __thiscall cObjLuisItem::init(cObjLuisItem *this, Vec *pos, float ang)
 // FO: 0x004E3A20 | RVA: 0x004E4620 | VA: 0x008E4620 | address: VERIFIED
 // 1.1.0 FO: 0x004E4C90 | RVA: 0x004E5890 | VA: 0x008E5890 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cObjLuisItem::move(cObjLuisItem *this)
+void cObjLuisItem::move(cObjLuisItem *this)
 {
-  uint32_t BulletPoint; // edi
-  BOOL v3; // edi
-  unsigned __int8 v4; // dl
-  int v5; // edi
-  Vec a; // [esp+14h] [ebp-1Ch] BYREF
-  Vec b; // [esp+20h] [ebp-10h] BYREF
+  uint32_t BulletPoint;
+  BOOL v3;
+  uint8_t v4;
+  int item_id;
+  Vec a;
+  Vec b;
 
   if ( this->r_no_0_FC )
   {
@@ -800,23 +822,23 @@ void __thiscall cObjLuisItem::move(cObjLuisItem *this)
       v4 = Rnd() % 0x64;
       if ( v3 )
       {
-        LOWORD(v5) = (v4 > 0x14u) + 5;
+        LOWORD(item_id) = (v4 > 0x14u) + 5;
       }
       else if ( v4 >= 0x4Bu )
       {
         if ( v4 >= 0x50u )
-          v5 = v4 < 0x5Au ? 2 : 0xE;
+          item_id = v4 < 0x5Au ? 2 : 0xE;
         else
-          LOWORD(v5) = 1;
+          LOWORD(item_id) = 1;
       }
       else
       {
-        LOWORD(v5) = 4;
+        LOWORD(item_id) = 4;
       }
       EffectEspDelete(ESP_CORE_FLAG_NONE, 0x3Cu, this, 0);
       EffectEspgenDelete(ESP_CORE_FLAG_NONE, 0x3Cu, this);
       EffectEfmDelete(ESP_CORE_FLAG_NONE, 0x3Cu, this);
-      SceAtCreateItemAt(&this->pos_94, v5, 0, 0xFF, 0xFFFFFFFF, 0, 0xFFFF);
+      SceAtCreateItemAt(&this->pos_94, item_id, 0, 0xFF, 0xFFFFFFFF, 0, 0xFFFF);
       goto LABEL_18;
     }
   }
@@ -853,10 +875,11 @@ LABEL_18:
 // 1.1.0 FO: 0x004E4F00 | RVA: 0x004E5B00 | VA: 0x008E5B00 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_BYTE *__thiscall bitset_set_4E4890(_BYTE *this, unsigned int a2)
+uint8_t *bitset_set_4E4890(uint8_t *this, uint32_t a2)
 {
-  _BYTE *result; // eax
+  uint8_t *result;
 
   result = this;
   if ( a2 < 8 )
@@ -870,10 +893,11 @@ _BYTE *__thiscall bitset_set_4E4890(_BYTE *this, unsigned int a2)
 // 1.1.0 FO: 0x004E4F30 | RVA: 0x004E5B30 | VA: 0x008E5B30 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_BYTE *__thiscall bitset_clear_4E48C0(_BYTE *this, unsigned int a2)
+uint8_t *bitset_clear_4E48C0(uint8_t *this, uint32_t a2)
 {
-  _BYTE *result; // eax
+  uint8_t *result;
 
   result = this;
   if ( a2 < 8 )
@@ -887,8 +911,9 @@ _BYTE *__thiscall bitset_clear_4E48C0(_BYTE *this, unsigned int a2)
 // 1.1.0 FO: 0x004E4F60 | RVA: 0x004E5B60 | VA: 0x008E5B60 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall bitset_test_4E48F0(unsigned __int8 *this, unsigned int a2)
+int bitset_test_4E48F0(uint8_t *this, uint32_t a2)
 {
   if ( a2 < 8 )
     return *this & (1 << a2);
@@ -902,10 +927,11 @@ int __thiscall bitset_test_4E48F0(unsigned __int8 *this, unsigned int a2)
 // 1.1.0 FO: 0x004E4F90 | RVA: 0x004E5B90 | VA: 0x008E5B90 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_BYTE *__thiscall bitset_set_4E4920(_BYTE *this, unsigned int a2)
+uint8_t *bitset_set_4E4920(uint8_t *this, uint32_t a2)
 {
-  _BYTE *result; // eax
+  uint8_t *result;
 
   result = this;
   if ( a2 < 8 )
@@ -934,10 +960,11 @@ int __thiscall check_bit_in_byte(unsigned __int8 *this, unsigned int a2)
 // 1.1.0 FO: 0x004E4FF0 | RVA: 0x004E5BF0 | VA: 0x008E5BF0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_BYTE *__thiscall bitset_clear_4E4980(_BYTE *this, unsigned int a2)
+uint8_t *bitset_clear_4E4980(uint8_t *this, uint32_t a2)
 {
-  _BYTE *result; // eax
+  uint8_t *result;
 
   result = this;
   if ( a2 < 8 )
@@ -951,8 +978,9 @@ _BYTE *__thiscall bitset_clear_4E4980(_BYTE *this, unsigned int a2)
 // 1.1.0 FO: 0x004E5020 | RVA: 0x004E5C20 | VA: 0x008E5C20 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall bitset_test_4E49B0(unsigned __int8 *this, unsigned int a2)
+int bitset_test_4E49B0(uint8_t *this, uint32_t a2)
 {
   if ( a2 < 8 )
     return *this & (1 << a2);
@@ -966,8 +994,9 @@ int __thiscall bitset_test_4E49B0(unsigned __int8 *this, unsigned int a2)
 // 1.1.0 FO: 0x004E5050 | RVA: 0x004E5C50 | VA: 0x008E5C50 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall zeroInit_4E49E0(_BYTE *this)
+void zeroInit_4E49E0(uint8_t *this)
 {
   *this = 0;
 }
@@ -978,8 +1007,9 @@ void __thiscall zeroInit_4E49E0(_BYTE *this)
 // 1.1.0 FO: 0x004E5060 | RVA: 0x004E5C60 | VA: 0x008E5C60 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall zeroInit_4E49F0(_BYTE *this)
+void zeroInit_4E49F0(uint8_t *this)
 {
   *this = 0;
 }
@@ -990,8 +1020,9 @@ void __thiscall zeroInit_4E49F0(_BYTE *this)
 // 1.1.0 FO: 0x004E5070 | RVA: 0x004E5C70 | VA: 0x008E5C70 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall zeroInit_4E4A00(_BYTE *this)
+void zeroInit_4E4A00(uint8_t *this)
 {
   *this = 0;
 }
@@ -1002,8 +1033,9 @@ void __thiscall zeroInit_4E4A00(_BYTE *this)
 // 1.1.0 FO: 0x004E5080 | RVA: 0x004E5C80 | VA: 0x008E5C80 | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall wrap_cVoice_set_4E4A10(cVoice *this, int a2, uint16_t a3, int a4)
+void wrap_cVoice_set_4E4A10(cVoice *this, int a2, uint16_t a3, int a4)
 {
   cVoice::set(this + 0x39, a2, a3, a4);
 }
@@ -1014,8 +1046,9 @@ void __thiscall wrap_cVoice_set_4E4A10(cVoice *this, int a2, uint16_t a3, int a4
 // 1.1.0 FO: 0x004E50A0 | RVA: 0x004E5CA0 | VA: 0x008E5CA0 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall sub_4E4A30(_DWORD *this)
+void sub_4E4A30(uint32_t *this)
 {
   *(this + 0xAA) |= 1u;
   *(this + 0xA8) = 0;
@@ -1027,14 +1060,15 @@ void __thiscall sub_4E4A30(_DWORD *this)
 // 1.1.0 FO: 0x004E50C0 | RVA: 0x004E5CC0 | VA: 0x008E5CC0 | code: same
 // GameCube name: cSubLuis::~cSubLuis
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cSubLuis::cSubLuis_dtor_0(cSubLuis *this)
+void cSubLuis::cSubLuis_dtor_0(cSubLuis *this)
 {
-  cObj *pWep_75C; // [esp-4h] [ebp-8h]
+  cObj *pWep;
 
-  pWep_75C = this->pWep_75C;
+  pWep = this->pWep_75C;
   this->__vftable = &cSubLuis::`vftable';
-  cObjMgr::destroy(&ObjMgr, pWep_75C);
+  cObjMgr::destroy(&ObjMgr, pWep);
   pSUB = 0;
   this->be_flag_4 &= 0xFFFFF9FE;
   this->__vftable = (cSubLuis_vtbl *)&cUnit::`vftable';
@@ -1045,42 +1079,43 @@ void __thiscall cSubLuis::cSubLuis_dtor_0(cSubLuis *this)
 // FO: 0x004E3E90 | RVA: 0x004E4A90 | VA: 0x008E4A90 | address: VERIFIED
 // 1.1.0 FO: 0x004E5100 | RVA: 0x004E5D00 | VA: 0x008E5D00 | code: same
 // called by: LuisInit, cPlHunk::setModel, cSubLuis::modelSet
+// call: __thiscall
 //======================================================================
-void __thiscall cSubLuis::init(cSubLuis *this)
+void cSubLuis::init(cSubLuis *this)
 {
-  cEm *pEm_408; // eax
-  cEm *v3; // eax
-  Vec a4; // [esp+2Ch] [ebp-1Ch] BYREF
-  Vec a5; // [esp+38h] [ebp-10h] BYREF
+  cEm *pEm;
+  cEm *pEm2;
+  Vec vec2;
+  Vec vec3;
 
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 1000.0;
-  a5.y = 1000.0;
-  a5.z = 0.0;
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 1000.0;
+  vec3.y = 1000.0;
+  vec3.z = 0.0;
   this->TevScaleGroup_12D = 1;
-  cLightInfo::init2(&this->LightInfo_164, 0, 1, &a4, &a5, 0x40u);
+  cLightInfo::init2(&this->LightInfo_164, 0, 1, &vec2, &vec3, 0x40u);
   cAtariInfo::init0(&this->atari_2B4, 0.0, -200.0, 0.0, 300.0, 200.0, 400.0, 900.0, 1, 0x1000u, 0xAu);
-  pEm_408 = this->pEm_408;
-  pEm_408->target_offset0_388.x = 0.0;
-  pEm_408->target_offset0_388.y = 0.0;
-  pEm_408->target_parts0_394 = 4;
-  pEm_408->target_offset0_388.z = 0.0;
-  pEm_408->target_parts1_404 = 4;
-  pEm_408->target_offset1_3F8.x = 0.0;
-  pEm_408->target_offset1_3F8.y = 0.0;
-  pEm_408->target_offset1_3F8.z = 0.0;
+  pEm = this->pEm_408;
+  pEm->target_offset0_388.x = 0.0;
+  pEm->target_offset0_388.y = 0.0;
+  pEm->target_parts0_394 = 4;
+  pEm->target_offset0_388.z = 0.0;
+  pEm->target_parts1_404 = 4;
+  pEm->target_offset1_3F8.x = 0.0;
+  pEm->target_offset1_3F8.y = 0.0;
+  pEm->target_offset1_3F8.z = 0.0;
   cEm::setStatus(this, EM_STATUS_LOCKOFF);
   this->be_flag_4 |= 0x2000000u;
-  v3 = this->pEm_408;
+  pEm2 = this->pEm_408;
   this->m_PlAtack_97A = 5;
-  *(_DWORD *)&this->hp_324 = 0x4B004B0;
+  *(uint32_t *)&this->hp_324 = 0x4B004B0;
   this->m_LeonHp_978 = pG->playerHpCur_4FB4;
   this->m_okTime_97B = 0;
   this->thankCtr_764 = 0;
   this->set_395 = 0;
-  EspDataLoad((uint32_t)v3->pFile_380 + *((_DWORD *)v3->pFile_380 + 0xD), 7u, ESP_DATALOAD_MULTI_OK);
+  EspDataLoad((uint32_t)pEm2->pFile_380 + *((uint32_t *)pEm2->pFile_380 + 0xD), 7u, ESP_DATALOAD_MULTI_OK);
   PlClothSetLuis(this, &pCloth1);
   YarareInit(this, 0.0, -30.0, 0.0, 150.0, 100.0, 2, 1u);
   YarareAdd(this, this->m_Yarare_768, 0.0, 0.0, 0.0, 170.0, 120.0, 3, 1u);
@@ -1096,7 +1131,7 @@ void __thiscall cSubLuis::init(cSubLuis *this)
   MotionSetCore(
     this->pEm_408,
     &this->pEm_408->Motion_1D8,
-    (uint16_t *)((char *)this->pEm_408->pFile_380 + *((_DWORD *)this->pEm_408->pFile_380 + 0x10)),
+    (uint16_t *)((char *)this->pEm_408->pFile_380 + *((uint32_t *)this->pEm_408->pFile_380 + 0x10)),
     0,
     0,
     (MOTION_FLAGS_mb)5u,
@@ -1113,14 +1148,15 @@ void __thiscall cSubLuis::init(cSubLuis *this)
 // FO: 0x004E4430 | RVA: 0x004E5030 | VA: 0x008E5030 | address: VERIFIED
 // 1.1.0 FO: 0x004E56A0 | RVA: 0x004E62A0 | VA: 0x008E62A0 | code: same
 // called by: cSubLuis::think
+// call: __thiscall
 //======================================================================
-bool __thiscall cSubLuis::rackCheck(cSubLuis *this)
+bool cSubLuis::rackCheck(cSubLuis *this)
 {
-  cModel *v2; // eax
+  cModel *pRackWk;
 
-  v2 = this->pRackWk_97C[0];
-  if ( SLOWORD(v2[1].__vftable) <= 0
-    || v2->pos_94.z < -49650.0
+  pRackWk = this->pRackWk_97C[0];
+  if ( SLOWORD(pRackWk[1].__vftable) <= 0
+    || pRackWk->pos_94.z < -49650.0
     || GetDistance_0(&this->pos_94, (Vec *)&v1) > 9000000.0 )
   {
     return 0;
@@ -1134,28 +1170,29 @@ bool __thiscall cSubLuis::rackCheck(cSubLuis *this)
 // FO: 0x004E44A0 | RVA: 0x004E50A0 | VA: 0x008E50A0 | address: VERIFIED
 // 1.1.0 FO: 0x004E5710 | RVA: 0x004E6310 | VA: 0x008E6310 | code: same
 // called by: cMot3_ctorWithRoutine_4E7630, cSubLuis::cSubLuis
+// call: __thiscall
 //======================================================================
-void __thiscall cRoutine::init(cRoutine *this, cEm *pEm)
+void cRoutine::init(cRoutine *this, cEm *pEm)
 {
-  cRoutine::INT_LEVEL intLevel_2A0; // esi
+  cRoutine::INT_LEVEL intLevel;
 
   this->pEm_0 = pEm;
   pEm->r_no_3_FF = 0;
   this->pEm_0->r_no_2_FE = 0;
   this->pEm_0->r_no_1_FD = 0;
   this->pEm_0->r_no_0_FC = 0;
-  intLevel_2A0 = this->intLevel_2A0;
-  *(_WORD *)&this->intStack_2A4[1] = 0xFFFF;
+  intLevel = this->intLevel_2A0;
+  *(uint16_t *)&this->intStack_2A4[1] = 0xFFFF;
   this->intStack_2A4[0] = 0xFF;
   this->bulletNum_2B8 = 0;
-  if ( (int)intLevel_2A0 >= (int)IL_LOW )
+  if ( (int)intLevel >= (int)IL_LOW )
   {
-    if ( intLevel_2A0 )
+    if ( intLevel )
       return;
   }
   else
   {
-    this->intStack_2A4[intLevel_2A0] = this->pEm_0->r_no_0_FC;
+    this->intStack_2A4[intLevel] = this->pEm_0->r_no_0_FC;
     this->intLevel_2A0 = IL_LOW;
   }
   this->pEm_0->r_no_0_FC = 0;
@@ -1170,77 +1207,78 @@ void __thiscall cRoutine::init(cRoutine *this, cEm *pEm)
 // FO: 0x004E4560 | RVA: 0x004E5160 | VA: 0x008E5160 | address: VERIFIED
 // 1.1.0 FO: 0x004E57D0 | RVA: 0x004E63D0 | VA: 0x008E63D0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cRoutine::moveDamage(cRoutine *this)
+void cRoutine::moveDamage(cRoutine *this)
 {
-  cEm *pEm_0; // ecx
-  uint16_t *v3; // eax
-  _DWORD *pFile_380; // edx
-  int v5; // eax
-  int v6; // edx
+  cEm *pEm;
+  uint16_t *pMot;
+  uint32_t *pFile;
+  int v5;
+  int v6;
 
-  pEm_0 = this->pEm_0;
-  v3 = 0;
-  switch ( pEm_0->r_no_1_FD )
+  pEm = this->pEm_0;
+  pMot = 0;
+  switch ( pEm->r_no_1_FD )
   {
-    case 0u:
+    case 0:
       switch ( this->work_2BC[0] )
       {
         case 0:
-          pFile_380 = pEm_0->pFile_380;
-          v5 = pFile_380[0x22];
-          pEm_0->r_no_1_FD = 1;
+          pFile = pEm->pFile_380;
+          v5 = pFile[0x22];
+          pEm->r_no_1_FD = 1;
           goto LABEL_12;
         case 1:
-          pFile_380 = pEm_0->pFile_380;
-          v5 = pFile_380[0x23];
-          pEm_0->r_no_1_FD = 1;
+          pFile = pEm->pFile_380;
+          v5 = pFile[0x23];
+          pEm->r_no_1_FD = 1;
           goto LABEL_12;
         case 2:
-          pFile_380 = pEm_0->pFile_380;
-          v5 = pFile_380[0x24];
-          pEm_0->r_no_1_FD = 1;
+          pFile = pEm->pFile_380;
+          v5 = pFile[0x24];
+          pEm->r_no_1_FD = 1;
           goto LABEL_12;
         case 3:
-          pFile_380 = pEm_0->pFile_380;
-          v5 = pFile_380[0x25];
-          pEm_0->r_no_1_FD = 1;
+          pFile = pEm->pFile_380;
+          v5 = pFile[0x25];
+          pEm->r_no_1_FD = 1;
           goto LABEL_12;
         case 4:
-          pFile_380 = pEm_0->pFile_380;
-          v5 = pFile_380[0x26];
-          pEm_0->r_no_1_FD = 1;
+          pFile = pEm->pFile_380;
+          v5 = pFile[0x26];
+          pEm->r_no_1_FD = 1;
           goto LABEL_12;
         case 5:
-          pFile_380 = pEm_0->pFile_380;
-          v5 = pFile_380[0x27];
-          pEm_0->r_no_1_FD = 1;
+          pFile = pEm->pFile_380;
+          v5 = pFile[0x27];
+          pEm->r_no_1_FD = 1;
           goto LABEL_12;
         case 6:
-          pFile_380 = pEm_0->pFile_380;
-          v5 = pFile_380[0x28];
-          pEm_0->r_no_1_FD = 0xA;
+          pFile = pEm->pFile_380;
+          v5 = pFile[0x28];
+          pEm->r_no_1_FD = 0xA;
           goto LABEL_12;
         case 7:
-          pFile_380 = pEm_0->pFile_380;
-          v5 = pFile_380[0x2A];
-          pEm_0->r_no_1_FD = 0xA;
+          pFile = pEm->pFile_380;
+          v5 = pFile[0x2A];
+          pEm->r_no_1_FD = 0xA;
           goto LABEL_12;
         case 8:
-          pFile_380 = pEm_0->pFile_380;
-          v5 = pFile_380[0x2C];
-          pEm_0->r_no_1_FD = 0x14;
+          pFile = pEm->pFile_380;
+          v5 = pFile[0x2C];
+          pEm->r_no_1_FD = 0x14;
 LABEL_12:
-          v3 = (uint16_t *)((char *)pFile_380 + v5);
+          pMot = (uint16_t *)((char *)pFile + v5);
           break;
         default:
           break;
       }
-      MotionSetCore(this->pEm_0, &this->pEm_0->Motion_1D8, v3, 0, 3u, (MOTION_FLAGS_mb)1u, 0.0, 0);
+      MotionSetCore(this->pEm_0, &this->pEm_0->Motion_1D8, pMot, 0, 3u, (MOTION_FLAGS_mb)1u, 0.0, 0);
       SndCall(8u, 9u, &this->pEm_0->childParts_F4->world_70, this->pEm_0->id_100, 0, 0);
       this->pEm_0[1].yarare_344.radius_18 = 0.0;
       goto LABEL_14;
-    case 1u:
+    case 1:
 LABEL_14:
       if ( MotionCheckCrossFrame(&this->pEm_0->Motion_1D8, 20.0)
         && this->work_2BC[1]
@@ -1268,18 +1306,18 @@ LABEL_14:
       if ( cModel::motionMove(this->pEm_0) )
         goto LABEL_24;
       return;
-    case 0xAu:
-      MotionMove(pEm_0, 0);
+    case 0xA:
+      MotionMove(pEm, 0);
       return;
-    case 0x14u:
-      if ( MotionMove(pEm_0, 0) )
+    case 0x14:
+      if ( MotionMove(pEm, 0) )
         this->pEm_0->r_no_1_FD = 0x15;
       return;
-    case 0x15u:
+    case 0x15:
       MotionSetCore(
-        pEm_0,
-        &pEm_0->Motion_1D8,
-        (uint16_t *)((char *)pEm_0->pFile_380 + *((_DWORD *)pEm_0->pFile_380 + 0x2B)),
+        pEm,
+        &pEm->Motion_1D8,
+        (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x2B)),
         0,
         3u,
         (MOTION_FLAGS_mb)1u,
@@ -1287,7 +1325,7 @@ LABEL_14:
         0);
       this->pEm_0->r_no_1_FD = 0x16;
       goto LABEL_29;
-    case 0x16u:
+    case 0x16:
 LABEL_29:
       if ( MotionMove(this->pEm_0, 0) )
       {
@@ -1296,10 +1334,10 @@ LABEL_24:
         this->pEm_0->r_no_1_FD = 0x32;
       }
       break;
-    case 0x32u:
-      pEm_0->r_no_1_FD = 0x33;
+    case 0x32:
+      pEm->r_no_1_FD = 0x33;
       break;
-    case 0x33u:
+    case 0x33:
       this->flag_2A8 |= 1u;
       this->intLevel_2A0 = IL_LOW;
       break;
@@ -1314,27 +1352,28 @@ LABEL_24:
 // FO: 0x004E4950 | RVA: 0x004E5550 | VA: 0x008E5550 | address: VERIFIED
 // 1.1.0 FO: 0x004E5BC0 | RVA: 0x004E67C0 | VA: 0x008E67C0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cRoutine::moveWalk(cRoutine *this)
+void cRoutine::moveWalk(cRoutine *this)
 {
-  cEm *pEm_0; // ebx
-  float Distance_0; // [esp+14h] [ebp-14h]
-  Vec a2; // [esp+18h] [ebp-10h] BYREF
+  cEm *pEm;
+  float Distance_0;
+  Vec vec2;
 
-  RouteCkToPos(this->pEm_0, &this->pos_2DC, &a2, 0, 0);
+  RouteCkToPos(this->pEm_0, &this->pos_2DC, &vec2, 0, 0);
   if ( !this->pEm_0->r_no_1_FD )
   {
     cModel::motionSet(
       this->pEm_0,
-      (uint16_t *)((char *)this->pEm_0->pFile_380 + *((_DWORD *)this->pEm_0->pFile_380 + 0x16)),
+      (uint16_t *)((char *)this->pEm_0->pFile_380 + *((uint32_t *)this->pEm_0->pFile_380 + 0x16)),
       5u,
       0,
       (MOTION_FLAGS_mb)5u,
       0);
     this->pEm_0->r_no_1_FD = 1;
   }
-  pEm_0 = this->pEm_0;
-  pEm_0->ang_A0.y = Muku(&pEm_0->pos_94, &a2, pEm_0->ang_A0.y, 0.20943952) + pEm_0->ang_A0.y;
+  pEm = this->pEm_0;
+  pEm->ang_A0.y = Muku(&pEm->pos_94, &vec2, pEm->ang_A0.y, 0.20943952) + pEm->ang_A0.y;
   cModel::motionMove(this->pEm_0);
   Distance_0 = GetDistance_0(&this->pEm_0->pos_94, &this->pos_2DC);
   if ( Distance_0 < this->fwork_2CC[0] * this->fwork_2CC[0] )
@@ -1349,31 +1388,32 @@ void __thiscall cRoutine::moveWalk(cRoutine *this)
 // FO: 0x004E4A80 | RVA: 0x004E5680 | VA: 0x008E5680 | address: VERIFIED
 // 1.1.0 FO: 0x004E5CF0 | RVA: 0x004E68F0 | VA: 0x008E68F0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cRoutine::moveRun(cRoutine *this)
+void cRoutine::moveRun(cRoutine *this)
 {
-  cEm *pEm_0; // ebx
-  float Distance_0; // [esp+14h] [ebp-18h]
-  BOOL v4; // [esp+18h] [ebp-14h]
-  Vec a2; // [esp+1Ch] [ebp-10h] BYREF
+  cEm *pEm;
+  float Distance_0;
+  BOOL routeCkToPosRet;
+  Vec vec2;
 
-  v4 = RouteCkToPos(this->pEm_0, &this->pos_2DC, &a2, 0, 0);
+  routeCkToPosRet = RouteCkToPos(this->pEm_0, &this->pos_2DC, &vec2, 0, 0);
   if ( !this->pEm_0->r_no_1_FD )
   {
     cModel::motionSet(
       this->pEm_0,
-      (uint16_t *)((char *)this->pEm_0->pFile_380 + *((_DWORD *)this->pEm_0->pFile_380 + 0x18)),
+      (uint16_t *)((char *)this->pEm_0->pFile_380 + *((uint32_t *)this->pEm_0->pFile_380 + 0x18)),
       5u,
       0,
       (MOTION_FLAGS_mb)5u,
       0);
     this->pEm_0->r_no_1_FD = 1;
   }
-  pEm_0 = this->pEm_0;
-  pEm_0->ang_A0.y = Muku(&pEm_0->pos_94, &a2, pEm_0->ang_A0.y, 0.20943952) + pEm_0->ang_A0.y;
+  pEm = this->pEm_0;
+  pEm->ang_A0.y = Muku(&pEm->pos_94, &vec2, pEm->ang_A0.y, 0.20943952) + pEm->ang_A0.y;
   cModel::motionMove(this->pEm_0);
   Distance_0 = GetDistance_0(&this->pEm_0->pos_94, &this->pos_2DC);
-  if ( Distance_0 < this->fwork_2CC[0] * this->fwork_2CC[0] && v4 )
+  if ( Distance_0 < this->fwork_2CC[0] * this->fwork_2CC[0] && routeCkToPosRet )
   {
     this->flag_2A8 |= 1u;
     this->intLevel_2A0 = IL_LOW;
@@ -1385,43 +1425,44 @@ void __thiscall cRoutine::moveRun(cRoutine *this)
 // FO: 0x004E4BC0 | RVA: 0x004E57C0 | VA: 0x008E57C0 | address: VERIFIED
 // 1.1.0 FO: 0x004E5E30 | RVA: 0x004E6A30 | VA: 0x008E6A30 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cRoutine::moveWepReady(cRoutine *this)
+void cRoutine::moveWepReady(cRoutine *this)
 {
-  cEm *pEm_0; // ecx
-  cEm *pTarget_2E8; // ecx
-  cEm *v4; // edi
-  cEm *v5; // ecx
+  cEm *pEm;
+  cEm *pTarget;
+  cEm *pEm2;
+  cEm *pEm3;
 
-  pEm_0 = this->pEm_0;
-  if ( pEm_0->r_no_1_FD )
+  pEm = this->pEm_0;
+  if ( pEm->r_no_1_FD )
   {
-    if ( pEm_0->r_no_1_FD != 1 )
+    if ( pEm->r_no_1_FD != 1 )
       return;
   }
   else
   {
     cModel::motionSet(
-      pEm_0,
-      (uint16_t *)((char *)pEm_0->pFile_380 + *((_DWORD *)pEm_0->pFile_380 + 0x1C)),
+      pEm,
+      (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x1C)),
       0xAu,
       0,
       (MOTION_FLAGS_mb)1u,
       0);
     this->pEm_0->r_no_1_FD = 1;
   }
-  pTarget_2E8 = this->pTarget_2E8;
-  if ( pTarget_2E8 )
+  pTarget = this->pTarget_2E8;
+  if ( pTarget )
   {
-    v4 = this->pEm_0;
-    v4->ang_A0.y = Muku(&v4->pos_94, &pTarget_2E8->pos_94, v4->ang_A0.y, 0.44879895) + v4->ang_A0.y;
+    pEm2 = this->pEm_0;
+    pEm2->ang_A0.y = Muku(&pEm2->pos_94, &pTarget->pos_94, pEm2->ang_A0.y, 0.44879895) + pEm2->ang_A0.y;
   }
   if ( cModel::motionMove(this->pEm_0) )
   {
-    v5 = this->pEm_0;
+    pEm3 = this->pEm_0;
     this->flag_2A8 |= 1u;
     this->intLevel_2A0 = IL_LOW;
-    v5->r_no_0_FC = 0xA;
+    pEm3->r_no_0_FC = 0xA;
     this->pEm_0->r_no_3_FF = 0;
     this->pEm_0->r_no_2_FE = 0;
     this->pEm_0->r_no_1_FD = 0;
@@ -1434,56 +1475,57 @@ void __thiscall cRoutine::moveWepReady(cRoutine *this)
 // FO: 0x004E4CC0 | RVA: 0x004E58C0 | VA: 0x008E58C0 | address: VERIFIED
 // 1.1.0 FO: 0x004E5F30 | RVA: 0x004E6B30 | VA: 0x008E6B30 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cRoutine::moveWepSet(cRoutine *this)
+void cRoutine::moveWepSet(cRoutine *this)
 {
-  cEm *pEm_0; // eax
-  int r_no_1_FD; // ecx
-  cEm *pTarget_2E8; // eax
-  cParts *childParts_F4; // eax
-  cEm *v6; // ecx
-  cEm *v7; // edi
-  Vec a_b; // [esp+14h] [ebp-10h] BYREF
+  cEm *pEm;
+  int r_no_1;
+  cEm *pTarget;
+  cParts *childParts;
+  cEm *pTarget2;
+  cEm *pEm2;
+  Vec a_b;
 
-  pEm_0 = this->pEm_0;
-  r_no_1_FD = this->pEm_0->r_no_1_FD;
-  if ( r_no_1_FD )
+  pEm = this->pEm_0;
+  r_no_1 = this->pEm_0->r_no_1_FD;
+  if ( r_no_1 )
   {
-    if ( r_no_1_FD != 1 )
+    if ( r_no_1 != 1 )
       goto LABEL_10;
   }
   else
   {
     cMot3::set(
       &this->mot3_4,
-      pEm_0,
-      (uint32_t)pEm_0->pFile_380 + *((_DWORD *)pEm_0->pFile_380 + 0x1D),
-      (uint32_t)pEm_0->pFile_380 + *((_DWORD *)pEm_0->pFile_380 + 0x20),
-      (uint32_t)pEm_0->pFile_380 + *((_DWORD *)pEm_0->pFile_380 + 0x21),
+      pEm,
+      (uint32_t)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x1D),
+      (uint32_t)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x20),
+      (uint32_t)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x21),
       0,
       3u,
       PUSH,
       (MOTION_FLAGS_mb)4u,
       0);
-    pTarget_2E8 = this->pTarget_2E8;
-    if ( !pTarget_2E8 || (childParts_F4 = pTarget_2E8->childParts_F4) == 0 )
+    pTarget = this->pTarget_2E8;
+    if ( !pTarget || (childParts = pTarget->childParts_F4) == 0 )
     {
       cModel::motionMove(this->pEm_0);
-      *(_DWORD *)&this->pEm_0->r_no_0_FC = 0xC;
+      *(uint32_t *)&this->pEm_0->r_no_0_FC = 0xC;
       goto LABEL_10;
     }
-    PSVECSubtract(&childParts_F4->world_70, &this->pEm_0->childParts_F4->world_70, &a_b);
+    PSVECSubtract(&childParts->world_70, &this->pEm_0->childParts_F4->world_70, &a_b);
     this->wepAngX_298 = VecElevation(&a_b);
     this->pEm_0->r_no_1_FD = 1;
     this->flag_2A8 |= 1u;
     this->intLevel_2A0 = IL_LOW;
   }
   cMot3::move(&this->mot3_4, this->wepAngX_298);
-  v6 = this->pTarget_2E8;
-  if ( v6 )
+  pTarget2 = this->pTarget_2E8;
+  if ( pTarget2 )
   {
-    v7 = this->pEm_0;
-    v7->ang_A0.y = Muku(&this->pEm_0->pos_94, &v6->pos_94, this->pEm_0->ang_A0.y, 0.20943952) + v7->ang_A0.y;
+    pEm2 = this->pEm_0;
+    pEm2->ang_A0.y = Muku(&this->pEm_0->pos_94, &pTarget2->pos_94, this->pEm_0->ang_A0.y, 0.20943952) + pEm2->ang_A0.y;
   }
 LABEL_10:
   cModel::motionMove(this->pEm_0);
@@ -1494,22 +1536,23 @@ LABEL_10:
 // FO: 0x004E4E60 | RVA: 0x004E5A60 | VA: 0x008E5A60 | address: VERIFIED
 // 1.1.0 FO: 0x004E60D0 | RVA: 0x004E6CD0 | VA: 0x008E6CD0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cRoutine::moveWepDown(cRoutine *this)
+void cRoutine::moveWepDown(cRoutine *this)
 {
-  cEm *pEm_0; // ecx
+  cEm *pEm;
 
-  pEm_0 = this->pEm_0;
-  if ( pEm_0->r_no_1_FD )
+  pEm = this->pEm_0;
+  if ( pEm->r_no_1_FD )
   {
-    if ( pEm_0->r_no_1_FD != 1 )
+    if ( pEm->r_no_1_FD != 1 )
       return;
   }
   else
   {
     cModel::motionSet(
-      pEm_0,
-      (uint16_t *)((char *)pEm_0->pFile_380 + *((_DWORD *)pEm_0->pFile_380 + 0x1E)),
+      pEm,
+      (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x1E)),
       0xAu,
       0,
       (MOTION_FLAGS_mb)1u,
@@ -1528,27 +1571,28 @@ void __thiscall cRoutine::moveWepDown(cRoutine *this)
 // FO: 0x004E4ED0 | RVA: 0x004E5AD0 | VA: 0x008E5AD0 | address: VERIFIED
 // 1.1.0 FO: 0x004E6140 | RVA: 0x004E6D40 | VA: 0x008E6D40 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cRoutine::moveDown(cRoutine *this)
+void cRoutine::moveDown(cRoutine *this)
 {
-  cEm *pEm_0; // ecx
-  cEm *v3; // eax
+  cEm *pEm;
+  cEm *pEm2;
 
-  pEm_0 = this->pEm_0;
-  if ( pEm_0->r_no_1_FD )
+  pEm = this->pEm_0;
+  if ( pEm->r_no_1_FD )
   {
-    if ( pEm_0->r_no_1_FD != 1 )
+    if ( pEm->r_no_1_FD != 1 )
     {
-      if ( pEm_0->r_no_1_FD == 2 )
-        cModel::motionMove(pEm_0);
+      if ( pEm->r_no_1_FD == 2 )
+        cModel::motionMove(pEm);
       return;
     }
   }
   else
   {
     cModel::motionSet(
-      pEm_0,
-      (uint16_t *)((char *)pEm_0->pFile_380 + *((_DWORD *)pEm_0->pFile_380 + 0x3B)),
+      pEm,
+      (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x3B)),
       0xAu,
       0,
       (MOTION_FLAGS_mb)1u,
@@ -1559,14 +1603,14 @@ void __thiscall cRoutine::moveDown(cRoutine *this)
   {
     cModel::motionSet(
       this->pEm_0,
-      (uint16_t *)((char *)this->pEm_0->pFile_380 + *((_DWORD *)this->pEm_0->pFile_380 + 0x3C)),
+      (uint16_t *)((char *)this->pEm_0->pFile_380 + *((uint32_t *)this->pEm_0->pFile_380 + 0x3C)),
       0xAu,
       0,
       (MOTION_FLAGS_mb)1u,
       0);
-    v3 = this->pEm_0;
+    pEm2 = this->pEm_0;
     this->wepAngX_298 = 0.0;
-    v3->r_no_1_FD = 2;
+    pEm2->r_no_1_FD = 2;
     this->flag_2A8 |= 1u;
     this->intLevel_2A0 = IL_LOW;
   }
@@ -1577,22 +1621,23 @@ void __thiscall cRoutine::moveDown(cRoutine *this)
 // FO: 0x004E4F90 | RVA: 0x004E5B90 | VA: 0x008E5B90 | address: VERIFIED
 // 1.1.0 FO: 0x004E6200 | RVA: 0x004E6E00 | VA: 0x008E6E00 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cRoutine::moveUp(cRoutine *this)
+void cRoutine::moveUp(cRoutine *this)
 {
-  cEm *pEm_0; // ecx
+  cEm *pEm;
 
-  pEm_0 = this->pEm_0;
-  if ( pEm_0->r_no_1_FD )
+  pEm = this->pEm_0;
+  if ( pEm->r_no_1_FD )
   {
-    if ( pEm_0->r_no_1_FD != 1 )
+    if ( pEm->r_no_1_FD != 1 )
       return;
   }
   else
   {
     cModel::motionSet(
-      pEm_0,
-      (uint16_t *)((char *)pEm_0->pFile_380 + *((_DWORD *)pEm_0->pFile_380 + 0x3D)),
+      pEm,
+      (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x3D)),
       0xAu,
       0,
       (MOTION_FLAGS_mb)1u,
@@ -1611,22 +1656,23 @@ void __thiscall cRoutine::moveUp(cRoutine *this)
 // FO: 0x004E5000 | RVA: 0x004E5C00 | VA: 0x008E5C00 | address: VERIFIED
 // 1.1.0 FO: 0x004E6270 | RVA: 0x004E6E70 | VA: 0x008E6E70 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cRoutine::moveBlast(cRoutine *this)
+void cRoutine::moveBlast(cRoutine *this)
 {
-  cEm *pEm_0; // ecx
+  cEm *pEm;
 
-  pEm_0 = this->pEm_0;
-  if ( pEm_0->r_no_1_FD )
+  pEm = this->pEm_0;
+  if ( pEm->r_no_1_FD )
   {
-    if ( pEm_0->r_no_1_FD != 1 )
+    if ( pEm->r_no_1_FD != 1 )
       return;
   }
   else
   {
     cModel::motionSet(
-      pEm_0,
-      (uint16_t *)((char *)pEm_0->pFile_380 + *((_DWORD *)pEm_0->pFile_380 + 0x41)),
+      pEm,
+      (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x41)),
       0xAu,
       0,
       (MOTION_FLAGS_mb)1u,
@@ -1645,11 +1691,12 @@ void __thiscall cRoutine::moveBlast(cRoutine *this)
 // FO: 0x004E5070 | RVA: 0x004E5C70 | VA: 0x008E5C70 | address: VERIFIED
 // 1.1.0 FO: 0x004E62E0 | RVA: 0x004E6EE0 | VA: 0x008E6EE0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cRoutine::moveAvoid(cRoutine *this)
+void cRoutine::moveAvoid(cRoutine *this)
 {
-  cEm *pEm_0; // edi
-  float v3; // [esp+10h] [ebp-4h]
+  cEm *pEm;
+  float v3;
 
   if ( this->pEm_0->r_no_1_FD )
   {
@@ -1660,8 +1707,8 @@ void __thiscall cRoutine::moveAvoid(cRoutine *this)
   {
     if ( GetDistance_0(&pPL->pos_94, &pSUB->pos_94) >= 9000000.0 )
     {
-      pEm_0 = this->pEm_0;
-      pEm_0->ang_A0.y = Muku(&pEm_0->pos_94, &pPL->pos_94, pEm_0->ang_A0.y, 6.2831855) + pEm_0->ang_A0.y;
+      pEm = this->pEm_0;
+      pEm->ang_A0.y = Muku(&pEm->pos_94, &pPL->pos_94, pEm->ang_A0.y, 6.2831855) + pEm->ang_A0.y;
     }
     else
     {
@@ -1670,7 +1717,7 @@ void __thiscall cRoutine::moveAvoid(cRoutine *this)
     }
     cModel::motionSet(
       this->pEm_0,
-      (uint16_t *)((char *)this->pEm_0->pFile_380 + *((_DWORD *)this->pEm_0->pFile_380 + 0x3A)),
+      (uint16_t *)((char *)this->pEm_0->pFile_380 + *((uint32_t *)this->pEm_0->pFile_380 + 0x3A)),
       0xAu,
       0,
       (MOTION_FLAGS_mb)1u,
@@ -1691,31 +1738,32 @@ void __thiscall cRoutine::moveAvoid(cRoutine *this)
 // FO: 0x004E51F0 | RVA: 0x004E5DF0 | VA: 0x008E5DF0 | address: VERIFIED
 // 1.1.0 FO: 0x004E6460 | RVA: 0x004E7060 | VA: 0x008E7060 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cRoutine::moveTurn(cRoutine *this)
+void cRoutine::moveTurn(cRoutine *this)
 {
-  cEm *pEm_0; // ecx
-  _DWORD *pFile_380; // edx
-  int v4; // eax
-  int v5; // eax
-  int v6; // eax
+  cEm *pEm;
+  uint32_t *pFile;
+  int v4;
+  int work;
+  int v6;
 
-  pEm_0 = this->pEm_0;
-  if ( !pEm_0->r_no_1_FD )
+  pEm = this->pEm_0;
+  if ( !pEm->r_no_1_FD )
   {
-    pFile_380 = pEm_0->pFile_380;
+    pFile = pEm->pFile_380;
     if ( this->work_2BC[0] )
-      v4 = pFile_380[0x14];
+      v4 = pFile[0x14];
     else
-      v4 = pFile_380[0x12];
-    cModel::motionSet(pEm_0, (uint16_t *)((char *)pFile_380 + v4), 5u, 0, (MOTION_FLAGS_mb)5u, 0);
+      v4 = pFile[0x12];
+    cModel::motionSet(pEm, (uint16_t *)((char *)pFile + v4), 5u, 0, (MOTION_FLAGS_mb)5u, 0);
     this->pEm_0->r_no_1_FD = 1;
   }
   cModel::motionMove(this->pEm_0);
-  v5 = this->work_2BC[1];
-  if ( v5 )
+  work = this->work_2BC[1];
+  if ( work )
   {
-    v6 = v5 - 1;
+    v6 = work - 1;
     this->work_2BC[1] = v6;
     if ( !v6 )
     {
@@ -1730,17 +1778,18 @@ void __thiscall cRoutine::moveTurn(cRoutine *this)
 // FO: 0x004E5280 | RVA: 0x004E5E80 | VA: 0x008E5E80 | address: VERIFIED
 // 1.1.0 FO: 0x004E64F0 | RVA: 0x004E70F0 | VA: 0x008E70F0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cRoutine::moveTurn180(cRoutine *this)
+void cRoutine::moveTurn180(cRoutine *this)
 {
-  cEm *pEm_0; // ecx
+  cEm *pEm;
 
-  pEm_0 = this->pEm_0;
-  if ( !pEm_0->r_no_1_FD )
+  pEm = this->pEm_0;
+  if ( !pEm->r_no_1_FD )
   {
     cModel::motionSet(
-      pEm_0,
-      (uint16_t *)((char *)pEm_0->pFile_380 + *((_DWORD *)pEm_0->pFile_380 + 0x1A)),
+      pEm,
+      (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x1A)),
       5u,
       0,
       (MOTION_FLAGS_mb)5u,
@@ -1759,10 +1808,11 @@ void __thiscall cRoutine::moveTurn180(cRoutine *this)
 // FO: 0x004E52F0 | RVA: 0x004E5EF0 | VA: 0x008E5EF0 | address: VERIFIED
 // 1.1.0 FO: 0x004E6560 | RVA: 0x004E7160 | VA: 0x008E7160 | code: same
 // called by: cAction::move
+// call: __thiscall
 //======================================================================
-void __thiscall cAction::moveGo2F(cAction *this, cAnalysis *analysis, cRoutine *routine)
+void cAction::moveGo2F(cAction *this, cAnalysis *analysis, cRoutine *routine)
 {
-  cRoutine::INT_LEVEL intLevel_2A0; // eax
+  cRoutine::INT_LEVEL intLevel;
 
   if ( this->rno1_C )
   {
@@ -1776,15 +1826,15 @@ void __thiscall cAction::moveGo2F(cAction *this, cAnalysis *analysis, cRoutine *
   }
   else
   {
-    intLevel_2A0 = routine->intLevel_2A0;
-    if ( (int)intLevel_2A0 >= (int)IL_LOW )
+    intLevel = routine->intLevel_2A0;
+    if ( (int)intLevel >= (int)IL_LOW )
     {
-      if ( intLevel_2A0 )
+      if ( intLevel )
         return;
     }
     else
     {
-      routine->intStack_2A4[intLevel_2A0] = routine->pEm_0->r_no_0_FC;
+      routine->intStack_2A4[intLevel] = routine->pEm_0->r_no_0_FC;
       routine->intLevel_2A0 = IL_LOW;
     }
     routine->pEm_0->r_no_0_FC = 6;
@@ -1811,10 +1861,11 @@ void __thiscall cAction::moveGo2F(cAction *this, cAnalysis *analysis, cRoutine *
 // FO: 0x004E5450 | RVA: 0x004E6050 | VA: 0x008E6050 | address: VERIFIED
 // 1.1.0 FO: 0x004E66C0 | RVA: 0x004E72C0 | VA: 0x008E72C0 | code: same
 // called by: cAction::move
+// call: __thiscall
 //======================================================================
-void __thiscall cAction::moveDown(cAction *this, cAnalysis *analysis, cRoutine *routine)
+void cAction::moveDown(cAction *this, cAnalysis *analysis, cRoutine *routine)
 {
-  cRoutine::INT_LEVEL intLevel_2A0; // edx
+  cRoutine::INT_LEVEL intLevel;
 
   if ( this->rno1_C )
   {
@@ -1822,10 +1873,10 @@ void __thiscall cAction::moveDown(cAction *this, cAnalysis *analysis, cRoutine *
       return;
     goto LABEL_9;
   }
-  intLevel_2A0 = routine->intLevel_2A0;
-  if ( (int)intLevel_2A0 < (int)IL_MID )
+  intLevel = routine->intLevel_2A0;
+  if ( (int)intLevel < (int)IL_MID )
   {
-    routine->intStack_2A4[intLevel_2A0] = routine->pEm_0->r_no_0_FC;
+    routine->intStack_2A4[intLevel] = routine->pEm_0->r_no_0_FC;
     routine->intLevel_2A0 = IL_MID;
 LABEL_7:
     routine->pEm_0->r_no_0_FC = 0xE;
@@ -1835,7 +1886,7 @@ LABEL_7:
     routine->flag_2A8 &= ~1u;
     goto LABEL_8;
   }
-  if ( intLevel_2A0 == IL_MID )
+  if ( intLevel == IL_MID )
     goto LABEL_7;
 LABEL_8:
   this->rno1_C = 1;
@@ -1852,10 +1903,11 @@ LABEL_9:
 // FO: 0x004E5500 | RVA: 0x004E6100 | VA: 0x008E6100 | address: VERIFIED
 // 1.1.0 FO: 0x004E6770 | RVA: 0x004E7370 | VA: 0x008E7370 | code: same
 // called by: cAction::move
+// call: __thiscall
 //======================================================================
-void __thiscall cAction::moveUp(cAction *this, cAnalysis *analysis, cRoutine *routine)
+void cAction::moveUp(cAction *this, cAnalysis *analysis, cRoutine *routine)
 {
-  cRoutine::INT_LEVEL intLevel_2A0; // edx
+  cRoutine::INT_LEVEL intLevel;
 
   if ( this->rno1_C )
   {
@@ -1863,10 +1915,10 @@ void __thiscall cAction::moveUp(cAction *this, cAnalysis *analysis, cRoutine *ro
       return;
     goto LABEL_9;
   }
-  intLevel_2A0 = routine->intLevel_2A0;
-  if ( (int)intLevel_2A0 < (int)IL_MID )
+  intLevel = routine->intLevel_2A0;
+  if ( (int)intLevel < (int)IL_MID )
   {
-    routine->intStack_2A4[intLevel_2A0] = routine->pEm_0->r_no_0_FC;
+    routine->intStack_2A4[intLevel] = routine->pEm_0->r_no_0_FC;
     routine->intLevel_2A0 = IL_MID;
 LABEL_7:
     routine->pEm_0->r_no_0_FC = 0x10;
@@ -1876,7 +1928,7 @@ LABEL_7:
     routine->flag_2A8 &= ~1u;
     goto LABEL_8;
   }
-  if ( intLevel_2A0 == IL_MID )
+  if ( intLevel == IL_MID )
     goto LABEL_7;
 LABEL_8:
   this->rno1_C = 1;
@@ -1893,10 +1945,11 @@ LABEL_9:
 // FO: 0x004E55B0 | RVA: 0x004E61B0 | VA: 0x008E61B0 | address: VERIFIED
 // 1.1.0 FO: 0x004E6820 | RVA: 0x004E7420 | VA: 0x008E7420 | code: same
 // called by: cAction::move
+// call: __thiscall
 //======================================================================
-void __thiscall cAction::moveAvoid(cAction *this, cAnalysis *analysis, cRoutine *routine)
+void cAction::moveAvoid(cAction *this, cAnalysis *analysis, cRoutine *routine)
 {
-  cRoutine::INT_LEVEL intLevel_2A0; // edx
+  cRoutine::INT_LEVEL intLevel;
 
   if ( this->rno1_C )
   {
@@ -1904,10 +1957,10 @@ void __thiscall cAction::moveAvoid(cAction *this, cAnalysis *analysis, cRoutine 
       return;
     goto LABEL_9;
   }
-  intLevel_2A0 = routine->intLevel_2A0;
-  if ( (int)intLevel_2A0 < (int)IL_HI )
+  intLevel = routine->intLevel_2A0;
+  if ( (int)intLevel < (int)IL_HI )
   {
-    routine->intStack_2A4[intLevel_2A0] = routine->pEm_0->r_no_0_FC;
+    routine->intStack_2A4[intLevel] = routine->pEm_0->r_no_0_FC;
     routine->intLevel_2A0 = IL_HI;
 LABEL_7:
     routine->pEm_0->r_no_0_FC = 0xF;
@@ -1917,7 +1970,7 @@ LABEL_7:
     routine->flag_2A8 &= ~1u;
     goto LABEL_8;
   }
-  if ( intLevel_2A0 == IL_HI )
+  if ( intLevel == IL_HI )
     goto LABEL_7;
 LABEL_8:
   this->rno1_C = 1;
@@ -1931,10 +1984,11 @@ LABEL_9:
 // FO: 0x004E5660 | RVA: 0x004E6260 | VA: 0x008E6260 | address: VERIFIED
 // 1.1.0 FO: 0x004E68D0 | RVA: 0x004E74D0 | VA: 0x008E74D0 | code: same
 // called by: cAction::move
+// call: __thiscall
 //======================================================================
-void __thiscall cAction::moveEscRack(cAction *this, cAnalysis *analysis, cRoutine *routine)
+void cAction::moveEscRack(cAction *this, cAnalysis *analysis, cRoutine *routine)
 {
-  cRoutine::INT_LEVEL intLevel_2A0; // edx
+  cRoutine::INT_LEVEL intLevel;
 
   if ( this->rno1_C )
   {
@@ -1942,15 +1996,15 @@ void __thiscall cAction::moveEscRack(cAction *this, cAnalysis *analysis, cRoutin
       return;
     goto LABEL_8;
   }
-  intLevel_2A0 = routine->intLevel_2A0;
-  if ( (int)intLevel_2A0 >= (int)IL_LOW )
+  intLevel = routine->intLevel_2A0;
+  if ( (int)intLevel >= (int)IL_LOW )
   {
-    if ( intLevel_2A0 )
+    if ( intLevel )
       goto LABEL_8;
   }
   else
   {
-    routine->intStack_2A4[intLevel_2A0] = routine->pEm_0->r_no_0_FC;
+    routine->intStack_2A4[intLevel] = routine->pEm_0->r_no_0_FC;
     routine->intLevel_2A0 = IL_LOW;
   }
   routine->pEm_0->r_no_0_FC = 6;
@@ -1973,34 +2027,35 @@ LABEL_8:
 // FO: 0x004E5750 | RVA: 0x004E6350 | VA: 0x008E6350 | address: VERIFIED
 // 1.1.0 FO: 0x004E69C0 | RVA: 0x004E75C0 | VA: 0x008E75C0 | code: same
 // called by: cAction::move
+// call: __thiscall
 //======================================================================
-void __thiscall cAction::moveChasePl(cAction *this, cAnalysis *analysis, cRoutine *routine)
+void cAction::moveChasePl(cAction *this, cAnalysis *analysis, cRoutine *routine)
 {
-  cRoutine *v4; // edx
-  uint8_t v5; // al
-  cRoutine::INT_LEVEL intLevel_2A0; // eax
-  cEm *pEm_0; // eax
-  cRoutine::INT_LEVEL v9; // esi
-  int v10; // edx
-  int v11; // esi
-  cPlayer *v12; // ecx
-  float z; // ecx
-  int v14; // esi
-  cPlayer *v15; // eax
-  float v16; // eax
-  float a2a; // [esp+Ch] [ebp+8h]
+  cRoutine *routine2;
+  uint8_t rndRet;
+  cRoutine::INT_LEVEL intLevel;
+  cEm *pEm;
+  cRoutine::INT_LEVEL intLevel2;
+  int v10;
+  int v11;
+  cPlayer *player;
+  float z;
+  int intLevel3;
+  cPlayer *player2;
+  float pos_z;
+  float a2a;
 
   a2a = analysis->plDist_8;
-  v4 = routine;
+  routine2 = routine;
   switch ( this->rno1_C )
   {
-    case 0u:
+    case 0:
       cRoutine::set(routine, T_FOOTWORK);
-      v5 = Rnd();
+      rndRet = Rnd();
       this->rno1_C = 1;
-      this->work_10[0] = v5 % 0x5A + 0x1E;
+      this->work_10[0] = rndRet % 0x5A + 0x1E;
       goto LABEL_3;
-    case 1u:
+    case 1:
 LABEL_3:
       if ( cAction::chasePlAreaCheck(this) )
       {
@@ -2019,13 +2074,13 @@ LABEL_3:
         this->rno1_C = 2;
       }
       return;
-    case 2u:
+    case 2:
       if ( (Rnd() & 7) != 0 )
       {
-        intLevel_2A0 = routine->intLevel_2A0;
-        if ( (int)intLevel_2A0 >= (int)IL_LOW )
+        intLevel = routine->intLevel_2A0;
+        if ( (int)intLevel >= (int)IL_LOW )
         {
-          if ( intLevel_2A0 )
+          if ( intLevel )
           {
 LABEL_16:
             routine->work_2BC[0] = Rnd() & 1;
@@ -2040,10 +2095,10 @@ LABEL_16:
         }
         else
         {
-          routine->intStack_2A4[intLevel_2A0] = routine->pEm_0->r_no_0_FC;
-          pEm_0 = routine->pEm_0;
+          routine->intStack_2A4[intLevel] = routine->pEm_0->r_no_0_FC;
+          pEm = routine->pEm_0;
           routine->intLevel_2A0 = IL_LOW;
-          pEm_0->r_no_0_FC = 7;
+          pEm->r_no_0_FC = 7;
           routine->pEm_0->r_no_3_FF = 0;
           routine->pEm_0->r_no_2_FE = 0;
           routine->pEm_0->r_no_1_FD = 0;
@@ -2051,15 +2106,15 @@ LABEL_16:
         routine->flag_2A8 &= ~1u;
         goto LABEL_16;
       }
-      v9 = routine->intLevel_2A0;
-      if ( (int)v9 >= (int)IL_LOW )
+      intLevel2 = routine->intLevel_2A0;
+      if ( (int)intLevel2 >= (int)IL_LOW )
       {
-        if ( v9 )
+        if ( intLevel2 )
           goto LABEL_21;
       }
       else
       {
-        routine->intStack_2A4[v9] = routine->pEm_0->r_no_0_FC;
+        routine->intStack_2A4[intLevel2] = routine->pEm_0->r_no_0_FC;
         routine->intLevel_2A0 = IL_LOW;
       }
       routine->pEm_0->r_no_0_FC = 8;
@@ -2070,24 +2125,24 @@ LABEL_16:
 LABEL_21:
       this->rno1_C = 3;
       return;
-    case 3u:
-    case 0x1Fu:
+    case 3:
+    case 0x1F:
       goto LABEL_44;
-    case 0x14u:
+    case 0x14:
       this->work_10[0] = 0;
       this->rno1_C = 0x15;
       goto LABEL_23;
-    case 0x15u:
+    case 0x15:
 LABEL_23:
       if ( ++this->work_10[0] > 0xD2 )
         this->rno1_C = 0x16;
       if ( a2a > 5000.0 )
         this->rno1_C = 0x1E;
       return;
-    case 0x16u:
+    case 0x16:
       if ( !cAction::chasePlAreaCheck(this) )
         goto LABEL_45;
-      v11 = *(_DWORD *)(v10 + 0x2A0);
+      v11 = *(uint32_t *)(v10 + 0x2A0);
       if ( v11 >= 0 )
       {
         if ( v11 )
@@ -2095,63 +2150,63 @@ LABEL_23:
       }
       else
       {
-        *(_BYTE *)(v11 + v10 + 0x2A4) = *(_BYTE *)(*(_DWORD *)v10 + 0xFC);
-        *(_DWORD *)(v10 + 0x2A0) = 0;
+        *(uint8_t *)(v11 + v10 + 0x2A4) = *(uint8_t *)(*(uint32_t *)v10 + 0xFC);
+        *(uint32_t *)(v10 + 0x2A0) = 0;
       }
-      *(_BYTE *)(*(_DWORD *)v10 + 0xFC) = 5;
-      *(_BYTE *)(*(_DWORD *)v10 + 0xFF) = 0;
-      *(_BYTE *)(*(_DWORD *)v10 + 0xFE) = 0;
-      *(_BYTE *)(*(_DWORD *)v10 + 0xFD) = 0;
-      *(_DWORD *)(v10 + 0x2A8) &= ~1u;
+      *(uint8_t *)(*(uint32_t *)v10 + 0xFC) = 5;
+      *(uint8_t *)(*(uint32_t *)v10 + 0xFF) = 0;
+      *(uint8_t *)(*(uint32_t *)v10 + 0xFE) = 0;
+      *(uint8_t *)(*(uint32_t *)v10 + 0xFD) = 0;
+      *(uint32_t *)(v10 + 0x2A8) &= ~1u;
 LABEL_32:
-      v12 = pPL;
+      player = pPL;
       *(float *)(v10 + 0x2DC) = pPL->pos_94.x;
-      *(float *)(v10 + 0x2E0) = v12->pos_94.y;
-      z = v12->pos_94.z;
+      *(float *)(v10 + 0x2E0) = player->pos_94.y;
+      z = player->pos_94.z;
       *(float *)(v10 + 0x2CC) = 1500.0;
       *(float *)(v10 + 0x2E4) = z;
       this->rno1_C = 0x17;
       return;
-    case 0x17u:
+    case 0x17:
       if ( (routine->flag_2A8 & 1) != 0 )
         this->rno1_C = 0;
       if ( a2a > 5000.0 )
         this->rno1_C = 0x1E;
       return;
-    case 0x1Eu:
+    case 0x1E:
       if ( cAction::chasePlAreaCheck(this) )
       {
-        v14 = v4->intLevel_2A0;
-        if ( v14 >= 0 )
+        intLevel3 = routine2->intLevel_2A0;
+        if ( intLevel3 >= 0 )
         {
-          if ( v14 )
+          if ( intLevel3 )
           {
 LABEL_42:
-            v15 = pPL;
-            v4->pos_2DC.x = pPL->pos_94.x;
-            v4->pos_2DC.y = v15->pos_94.y;
-            v16 = v15->pos_94.z;
-            v4->fwork_2CC[0] = 1500.0;
-            v4->pos_2DC.z = v16;
+            player2 = pPL;
+            routine2->pos_2DC.x = pPL->pos_94.x;
+            routine2->pos_2DC.y = player2->pos_94.y;
+            pos_z = player2->pos_94.z;
+            routine2->fwork_2CC[0] = 1500.0;
+            routine2->pos_2DC.z = pos_z;
             this->rno1_C = 0x1F;
             goto LABEL_44;
           }
         }
         else
         {
-          v4->intStack_2A4[v14] = v4->pEm_0->r_no_0_FC;
-          v4->intLevel_2A0 = IL_LOW;
+          routine2->intStack_2A4[intLevel3] = routine2->pEm_0->r_no_0_FC;
+          routine2->intLevel_2A0 = IL_LOW;
         }
-        v4->pEm_0->r_no_0_FC = 6;
-        v4->pEm_0->r_no_3_FF = 0;
-        v4->pEm_0->r_no_2_FE = 0;
-        v4->pEm_0->r_no_1_FD = 0;
-        v4->flag_2A8 &= ~1u;
+        routine2->pEm_0->r_no_0_FC = 6;
+        routine2->pEm_0->r_no_3_FF = 0;
+        routine2->pEm_0->r_no_2_FE = 0;
+        routine2->pEm_0->r_no_1_FD = 0;
+        routine2->flag_2A8 &= ~1u;
         goto LABEL_42;
       }
       this->rno1_C = 0;
 LABEL_44:
-      if ( (v4->flag_2A8 & 1) != 0 )
+      if ( (routine2->flag_2A8 & 1) != 0 )
 LABEL_45:
         this->rno1_C = 0;
       return;
@@ -2167,8 +2222,9 @@ LABEL_45:
 // FO: 0x004E5BF0 | RVA: 0x004E67F0 | VA: 0x008E67F0 | address: VERIFIED
 // 1.1.0 FO: 0x004E6E60 | RVA: 0x004E7A60 | VA: 0x008E7A60 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cAnalysis::init(cAnalysis *this, cEm *pEm)
+void cAnalysis::init(cAnalysis *this, cEm *pEm)
 {
   this->pEm_0 = pEm;
   this->pEmNearDist_18 = 0.0;
@@ -2184,27 +2240,28 @@ void __thiscall cAnalysis::init(cAnalysis *this, cEm *pEm)
 // FO: 0x004E5C30 | RVA: 0x004E6830 | VA: 0x008E6830 | address: VERIFIED
 // 1.1.0 FO: 0x004E6EA0 | RVA: 0x004E7AA0 | VA: 0x008E7AA0 | code: same
 // called by: isTarget
+// call: char __usercall doorHitCheck@<al>(Vec *a1@<edi>, Vec *pPos)
 //======================================================================
-char __usercall doorHitCheck@<al>(Vec *a1@<edi>, Vec *pPos)
+char doorHitCheck(Vec *pPos22, Vec *pPos)
 {
-  int v2; // esi
-  char *v3; // eax
-  char v4; // cl
+  int v2;
+  char *blockSize;
+  char v4;
 
   v2 = 0;
   if ( !EmMgr.m_nArray_8 )
     return 0;
   while ( 1 )
   {
-    v3 = (char *)EmMgr.m_Array_4 + v2 * EmMgr.m_blockSize_C;
-    if ( v3 )
+    blockSize = (char *)EmMgr.m_Array_4 + v2 * EmMgr.m_blockSize_C;
+    if ( blockSize )
     {
-      if ( (*((_DWORD *)v3 + 1) & 0x201) == 1 && *((__int16 *)v3 + 0x192) > 0 )
+      if ( (*((uint32_t *)blockSize + 1) & 0x201) == 1 && *((int16_t *)blockSize + 0x192) > 0 )
       {
-        v4 = v3[0x100];
+        v4 = blockSize[0x100];
         if ( v4 == 0x51 || v4 == 0x56 )
         {
-          if ( emLineAtCk((cEm *)((char *)EmMgr.m_Array_4 + v2 * EmMgr.m_blockSize_C), pPos, a1, 1.0e16, 0) )
+          if ( emLineAtCk((cEm *)((char *)EmMgr.m_Array_4 + v2 * EmMgr.m_blockSize_C), pPos, pPos22, 1.0e16, 0) )
             break;
         }
       }
@@ -2220,18 +2277,19 @@ char __usercall doorHitCheck@<al>(Vec *a1@<edi>, Vec *pPos)
 // FO: 0x004E5CD0 | RVA: 0x004E68D0 | VA: 0x008E68D0 | address: VERIFIED
 // 1.1.0 FO: 0x004E6F40 | RVA: 0x004E7B40 | VA: 0x008E7B40 | code: same
 // called by: cAnalysis::move
+// call: __thiscall
 //======================================================================
-bool __thiscall cAnalysis::aimCheck(cAnalysis *this)
+bool cAnalysis::aimCheck(cAnalysis *this)
 {
-  bool result; // al
-  double v3; // st7
-  float v0_dir; // [esp+8h] [ebp-4h]
-  float XZAngleLocal; // [esp+8h] [ebp-4h]
-  float v6; // [esp+8h] [ebp-4h]
+  bool result;
+  double v3;
+  float v0_dir;
+  float XZAngleLocal;
+  float v6;
 
   switch ( pG->weapon_no_4FC0 )
   {
-    case 0x10u:
+    case WEP_KNIFE:
       this->status_1C &= ~2u;
       if ( (PlGetStatus() & 0x10) == 0
         || GetDistance(&pPL->pos_94, &pSUB->pos_94) >= 4000000.0
@@ -2242,9 +2300,9 @@ bool __thiscall cAnalysis::aimCheck(cAnalysis *this)
       this->status_1C |= 2u;
       result = 1;
       break;
-    case 0x13u:
-    case 0x16u:
-    case 0x17u:
+    case WEP_HAND_GRENADE:
+    case WEP_INCENDIARY_GRENADE:
+    case WEP_FLASH_GRENADE:
       goto LABEL_14;
     default:
       if ( (PlGetStatus() & 0x10) != 0 )
@@ -2284,20 +2342,21 @@ LABEL_15:
 // FO: 0x004E5E80 | RVA: 0x004E6A80 | VA: 0x008E6A80 | address: VERIFIED
 // 1.1.0 FO: 0x004E70F0 | RVA: 0x004E7CF0 | VA: 0x008E7CF0 | code: same
 // called by: cSubLuis::move
+// call: __thiscall
 //======================================================================
-bool __thiscall cSubLuis::damageCheck(cSubLuis *this)
+bool cSubLuis::damageCheck(cSubLuis *this)
 {
-  cParts *PartsPtr; // eax
-  int v4; // eax
-  int v5; // eax
-  int v7; // ecx
-  cEm *pEm_408; // eax
+  cParts *PartsPtr;
+  int v4;
+  int v5;
+  int frontCheckRet;
+  cEm *pEm;
 
   if ( this->r_no_0_FC == 4 && !this->r_no_1_FD )
   {
     this->action_714.type_4 = T_EM_DAMAGE;
     this->action_714.rno0_8 = T_EM_DAMAGE;
-    *(_WORD *)&this->action_714.rno2_D = 0;
+    *(uint16_t *)&this->action_714.rno2_D = 0;
     this->action_714.rno1_C = 0;
     return 1;
   }
@@ -2335,10 +2394,10 @@ LABEL_26:
         }
         this->routine_424.pTarget_2E8 = pPL;
         this->m_DmgInfo_328.m_Timer_5 = 1;
-        v7 = Front_check_0(this, &this->m_DmgInfo_328.m_PosFrom_8, 1.5707964);
-        pEm_408 = this->pEm_408;
-        this->routine_424.work_2BC[0] = 3 - (v7 != 0);
-        SndCall(8u, 0x13u, &pEm_408->childParts_F4->cModel::world_70, pEm_408->id_100, 0, 0);
+        frontCheckRet = Front_check_0(this, &this->m_DmgInfo_328.m_PosFrom_8, 1.5707964);
+        pEm = this->pEm_408;
+        this->routine_424.work_2BC[0] = 3 - (frontCheckRet != 0);
+        SndCall(8u, 0x13u, &pEm->childParts_F4->cModel::world_70, pEm->id_100, 0, 0);
         goto LABEL_27;
       }
       this->routine_424.work_2BC[0] = 2;
@@ -2357,7 +2416,7 @@ LABEL_26:
   }
   this->routine_424.work_2BC[0] = 3;
 LABEL_27:
-  *(_WORD *)&this->m_DmgInfo_328.m_Flag_4 = 0x8000;
+  *(uint16_t *)&this->m_DmgInfo_328.m_Flag_4 = 0x8000;
   this->status_760 |= 1u;
   return 1;
 }
@@ -2367,36 +2426,37 @@ LABEL_27:
 // FO: 0x004E60A0 | RVA: 0x004E6CA0 | VA: 0x008E6CA0 | address: VERIFIED
 // 1.1.0 FO: 0x004E7310 | RVA: 0x004E7F10 | VA: 0x008E7F10 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cSubLuis::endDamage(cSubLuis *this)
+void cSubLuis::endDamage(cSubLuis *this)
 {
-  cEm *pEmCatch_3C0; // eax
-  cAction::TYPE type_4; // eax
+  cEm *pEmCatch;
+  cAction::TYPE type2;
 
   if ( (this->status_760 & 0x40) != 0 )
   {
-    pEmCatch_3C0 = this->pEmCatch_3C0;
-    if ( pEmCatch_3C0 )
+    pEmCatch = this->pEmCatch_3C0;
+    if ( pEmCatch )
     {
-      if ( pEmCatch_3C0->m_DmgInfo_328.m_Timer_5 )
+      if ( pEmCatch->m_DmgInfo_328.m_Timer_5 )
         this->thankCtr_764 = 0x1E;
     }
   }
   this->status_760 &= ~0x40u;
-  type_4 = this->action_714.type_4;
-  if ( type_4 != (T_ATTACK_PL|T_ATTACK) )
+  type2 = this->action_714.type_4;
+  if ( type2 != (T_ATTACK_PL|T_ATTACK) )
   {
-    if ( type_4 == 8 || type_4 == 9 )
+    if ( type2 == 8 || type2 == 9 )
     {
       if ( this->action_714.rno1_C == 2 )
         goto LABEL_11;
     }
-    else if ( type_4 )
+    else if ( type2 )
     {
 LABEL_11:
       this->action_714.type_4 = T_STAY;
       this->action_714.rno0_8 = T_STAY;
-      *(_WORD *)&this->action_714.rno2_D = 0;
+      *(uint16_t *)&this->action_714.rno2_D = 0;
       this->action_714.rno1_C = 0;
     }
   }
@@ -2409,18 +2469,19 @@ LABEL_11:
 // FO: 0x004E6140 | RVA: 0x004E6D40 | VA: 0x008E6D40 | address: VERIFIED
 // 1.1.0 FO: 0x004E73B0 | RVA: 0x004E7FB0 | VA: 0x008E7FB0 | code: same
 // called by: cSubLuis::move
+// call: __thiscall
 //======================================================================
-void __thiscall cSubLuis::moveEye(cSubLuis *this)
+void cSubLuis::moveEye(cSubLuis *this)
 {
-  cParts *PartsPtr; // esi
-  int v3; // eax
-  double v4; // st7
-  cParts *v5; // esi
-  cParts *v6; // esi
-  float v7; // [esp+10h] [ebp-4h]
-  float v8; // [esp+10h] [ebp-4h]
-  float x; // [esp+10h] [ebp-4h]
-  float v10; // [esp+10h] [ebp-4h]
+  cParts *PartsPtr;
+  int v3;
+  double v4;
+  cParts *part;
+  cParts *part2;
+  float v7;
+  float v8;
+  float x;
+  float v10;
 
   PartsPtr = cModel::getPartsPtr(this, 0x1C);
   v3 = dword_87D270++;
@@ -2498,34 +2559,33 @@ LABEL_16:
         stru_87D284.x = stru_87D284.y;
       x = stru_87D284.x;
       cModel::getPartsPtr(this, 0x20)->ang_A0.y = x;
-      v5 = cModel::getPartsPtr(this, 0x20);
-      RotMatrix(v5->l_mat_3C, &v5->ang_A0);
-      TransMatrix(v5->l_mat_3C, &v5->pos_94);
-      ScaleMatrix(v5->l_mat_3C, &v5->scale_AC);
-      PSMTXCopy(v5->l_mat_3C, v5->mat_C);
+      part = cModel::getPartsPtr(this, 0x20);
+      RotMatrix(part->l_mat_3C, &part->ang_A0);
+      TransMatrix(part->l_mat_3C, &part->pos_94);
+      ScaleMatrix(part->l_mat_3C, &part->scale_AC);
+      PSMTXCopy(part->l_mat_3C, part->mat_C);
       v10 = stru_87D284.x;
       cModel::getPartsPtr(this, 0x21)->ang_A0.y = v10;
-      v6 = cModel::getPartsPtr(this, 0x21);
-      RotMatrix(v6->l_mat_3C, &v6->ang_A0);
-      TransMatrix(v6->l_mat_3C, &v6->pos_94);
-      ScaleMatrix(v6->l_mat_3C, &v6->scale_AC);
-      PSMTXCopy(v6->l_mat_3C, v6->mat_C);
+      part2 = cModel::getPartsPtr(this, 0x21);
+      RotMatrix(part2->l_mat_3C, &part2->ang_A0);
+      TransMatrix(part2->l_mat_3C, &part2->pos_94);
+      ScaleMatrix(part2->l_mat_3C, &part2->scale_AC);
+      PSMTXCopy(part2->l_mat_3C, part2->mat_C);
       stru_87D284.x = stru_87D284.z * stru_87D284.x + (1.0 - stru_87D284.z) * stru_87D284.y;
       return;
   }
 }
-// 87D26C: using guessed type int dword_87D26C;
-// 87D270: using guessed type int dword_87D270;
 
 //======================================================================
 // cSubLuis::neckSet
 // FO: 0x004E6590 | RVA: 0x004E7190 | VA: 0x008E7190 | address: VERIFIED
 // 1.1.0 FO: 0x004E7800 | RVA: 0x004E8400 | VA: 0x008E8400 | code: same
 // called by: cAction::move11cBegin
+// call: __thiscall
 //======================================================================
-void __thiscall cSubLuis::neckSet(cSubLuis *this, float a2, float a3)
+void cSubLuis::neckSet(cSubLuis *this, float dst_dir, float add)
 {
-  this->neckY_988 = Muku2(this->neckY_988, a2, a3) + this->neckY_988;
+  this->neckY_988 = Muku2(this->neckY_988, dst_dir, add) + this->neckY_988;
   this->status_760 |= 8u;
 }
 
@@ -2534,10 +2594,11 @@ void __thiscall cSubLuis::neckSet(cSubLuis *this, float a2, float a3)
 // FO: 0x004E65E0 | RVA: 0x004E71E0 | VA: 0x008E71E0 | address: VERIFIED
 // 1.1.0 FO: 0x004E7850 | RVA: 0x004E8450 | VA: 0x008E8450 | code: same
 // called by: cSubLuis::move
+// call: __thiscall
 //======================================================================
-void __thiscall cSubLuis::neckMove(cSubLuis *this)
+void cSubLuis::neckMove(cSubLuis *this)
 {
-  cParts *PartsPtr; // eax
+  cParts *PartsPtr;
 
   if ( (dword_87D278 & 1) == 0 )
   {
@@ -2552,8 +2613,6 @@ void __thiscall cSubLuis::neckMove(cSubLuis *this)
   PartsPtr->flags_1C0 |= 0x40000000u;
   PartsPtr->unionStart_128.y = this->neckY_988;
 }
-// 87D274: using guessed type float flt_87D274;
-// 87D278: using guessed type int dword_87D278;
 
 //======================================================================
 // greThrowCheck
@@ -2563,18 +2622,18 @@ void __thiscall cSubLuis::neckMove(cSubLuis *this)
 //======================================================================
 int greThrowCheck()
 {
-  cObj *m_pAlive_14; // ecx
-  double v1; // st4
-  int result; // eax
-  float v3; // [esp+0h] [ebp-4h]
-  float v4; // [esp+0h] [ebp-4h]
+  cObj *pAlive;
+  double v1;
+  int result;
+  float v3;
+  float v4;
 
-  m_pAlive_14 = ObjMgr.m_pAlive_14;
+  pAlive = ObjMgr.m_pAlive_14;
   if ( !ObjMgr.m_pAlive_14 )
     return 0;
   while ( 1 )
   {
-    v3 = m_pAlive_14->pos_94.y - (pSUB->pos_94.y + 2000.0);
+    v3 = pAlive->pos_94.y - (pSUB->pos_94.y + 2000.0);
     v1 = v3;
     if ( v3 < 0.0 )
       v1 = -v1;
@@ -2582,24 +2641,24 @@ int greThrowCheck()
     if ( v4 < 2500.0 )
       break;
 LABEL_7:
-    m_pAlive_14 = (cObj *)m_pAlive_14->pNext_8;
-    if ( !m_pAlive_14 )
+    pAlive = (cObj *)pAlive->pNext_8;
+    if ( !pAlive )
       return 0;
   }
-  switch ( m_pAlive_14->id_100 )
+  switch ( pAlive->id_100 )
   {
-    case 0x1Au:
+    case 0x1A:
       result = 0x13;
       break;
-    case 0x22u:
-      if ( m_pAlive_14->type_101 != 1 )
+    case 0x22:
+      if ( pAlive->type_101 != 1 )
         goto LABEL_7;
       result = 0xD;
       break;
-    case 0x29u:
+    case 0x29:
       result = 0x16;
       break;
-    case 0x2Au:
+    case 0x2A:
       result = 0x17;
       break;
     default:
@@ -2613,32 +2672,33 @@ LABEL_7:
 // FO: 0x004E67C0 | RVA: 0x004E73C0 | VA: 0x008E73C0 | address: VERIFIED
 // 1.1.0 FO: 0x004E7A30 | RVA: 0x004E8630 | VA: 0x008E8630 | code: same
 // called by: cAnalysis::move, cRoutine::moveWepFire
+// call: bool __usercall isTarget@<al>(cEm *a1@<esi>, cEm *a2)
 //======================================================================
-bool __usercall isTarget@<al>(cEm *a1@<esi>, cEm *a2)
+bool isTarget(cEm *em, cEm *em2)
 {
-  uint32_t attr; // [esp+4h] [ebp-C0h] BYREF
-  Vec pCross; // [esp+8h] [ebp-BCh] BYREF
-  Vec pNorm; // [esp+14h] [ebp-B0h] BYREF
-  TARGET_WK pTbl; // [esp+20h] [ebp-A4h] BYREF
-  cEm *v7; // [esp+28h] [ebp-9Ch]
+  uint32_t attr;
+  Vec pCross;
+  Vec pNorm;
+  TARGET_WK pTbl;
+  cEm *em3;
 
-  return a1
-      && (a1->be_flag_4 & 0x201) == 1
-      && a1->hp_324 > 0
-      && a1->id_100 >= 0x10u
-      && !cEm::checkStatus(a1, (EM_STATUS)(a1->be_flag_4 & 0x201))
+  return em
+      && (em->be_flag_4 & 0x201) == 1
+      && em->hp_324 > 0
+      && em->id_100 >= 0x10u
+      && !cEm::checkStatus(em, (EM_STATUS)(em->be_flag_4 & 0x201))
       && !cSatMgr::hitCheck(
             &EatMgr,
-            &a2->childParts_F4->cModel::world_70,
-            &a1->childParts_F4->cModel::world_70,
+            &em2->childParts_F4->cModel::world_70,
+            &em->childParts_F4->cModel::world_70,
             0,
             0,
             (SAT_TYPE)0,
             0x400000u)
-      && !doorHitCheck(&a1->childParts_F4->cModel::world_70, &a2->childParts_F4->cModel::world_70)
+      && !doorHitCheck(&em->childParts_F4->cModel::world_70, &em2->childParts_F4->cModel::world_70)
       && (GetWepTargetList2(
-            &a2->childParts_F4->cModel::world_70,
-            &a1->childParts_F4->cModel::world_70,
+            &em2->childParts_F4->cModel::world_70,
+            &em->childParts_F4->cModel::world_70,
             &pTbl,
             2u,
             &pCross,
@@ -2646,7 +2706,7 @@ bool __usercall isTarget@<al>(cEm *a1@<esi>, cEm *a2)
             &attr,
             2u,
             0) <= 1
-       || v7 == a1);
+       || em3 == em);
 }
 
 //======================================================================
@@ -2657,19 +2717,19 @@ bool __usercall isTarget@<al>(cEm *a1@<esi>, cEm *a2)
 //======================================================================
 void epilogPl_luis()
 {
-  cObj *m_pAlive_14; // esi
-  cObj *v1; // eax
-  bool v2; // zf
+  cObj *pAlive;
+  cObj *obj;
+  bool flag;
 
-  m_pAlive_14 = ObjMgr.m_pAlive_14;
+  pAlive = ObjMgr.m_pAlive_14;
   ObjInitFunc[0x1E] = 0;
-  while ( m_pAlive_14 )
+  while ( pAlive )
   {
-    v1 = m_pAlive_14;
-    v2 = m_pAlive_14->id_100 == 0x1E;
-    m_pAlive_14 = (cObj *)m_pAlive_14->pNext_8;
-    if ( v2 )
-      cObjMgr::destroy(&ObjMgr, v1);
+    obj = pAlive;
+    flag = pAlive->id_100 == 0x1E;
+    pAlive = (cObj *)pAlive->pNext_8;
+    if ( flag )
+      cObjMgr::destroy(&ObjMgr, obj);
   }
 }
 
@@ -2679,10 +2739,11 @@ void epilogPl_luis()
 // 1.1.0 FO: 0x004E7BE0 | RVA: 0x004E87E0 | VA: 0x008E87E0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_BYTE *__thiscall bitset_clear_4E7570(_BYTE *this, unsigned int a2)
+uint8_t *bitset_clear_4E7570(uint8_t *this, uint32_t a2)
 {
-  _BYTE *result; // eax
+  uint8_t *result;
 
   result = this;
   if ( a2 < 8 )
@@ -2696,8 +2757,9 @@ _BYTE *__thiscall bitset_clear_4E7570(_BYTE *this, unsigned int a2)
 // 1.1.0 FO: 0x004E7C10 | RVA: 0x004E8810 | VA: 0x008E8810 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_BYTE *__thiscall zeroInit_4E75A0(_BYTE *this)
+uint8_t *zeroInit_4E75A0(uint8_t *this)
 {
   *this = 0;
   return this;
@@ -2709,8 +2771,9 @@ _BYTE *__thiscall zeroInit_4E75A0(_BYTE *this)
 // 1.1.0 FO: 0x004E7C20 | RVA: 0x004E8820 | VA: 0x008E8820 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_BYTE *__thiscall zeroInit_4E75B0(_BYTE *this)
+uint8_t *zeroInit_4E75B0(uint8_t *this)
 {
   *this = 0;
   return this;
@@ -2722,8 +2785,9 @@ _BYTE *__thiscall zeroInit_4E75B0(_BYTE *this)
 // 1.1.0 FO: 0x004E7C30 | RVA: 0x004E8830 | VA: 0x008E8830 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_BYTE *__thiscall zeroInit_4E75C0(_BYTE *this)
+uint8_t *zeroInit_4E75C0(uint8_t *this)
 {
   *this = 0;
   return this;
@@ -2734,8 +2798,9 @@ _BYTE *__thiscall zeroInit_4E75C0(_BYTE *this)
 // FO: 0x004E69D0 | RVA: 0x004E75D0 | VA: 0x008E75D0 | address: VERIFIED
 // 1.1.0 FO: 0x004E7C40 | RVA: 0x004E8840 | VA: 0x008E8840 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cObjLuisItem *__thiscall cObjLuisItem::cObjLuisItem_0(cObjLuisItem *this)
+cObjLuisItem *cObjLuisItem::cObjLuisItem_0(cObjLuisItem *this)
 {
   cObj::cObj(this);
   this->__vftable = &cObjLuisItem::`vftable';
@@ -2748,8 +2813,9 @@ cObjLuisItem *__thiscall cObjLuisItem::cObjLuisItem_0(cObjLuisItem *this)
 // 1.1.0 FO: 0x004E7C60 | RVA: 0x004E8860 | VA: 0x008E8860 | code: same
 // GameCube name: cObjLuisItem::~cObjLuisItem
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cObjLuisItem::cObjLuisItem_dtor_0(cObjLuisItem *this)
+void cObjLuisItem::cObjLuisItem_dtor_0(cObjLuisItem *this)
 {
   this->be_flag_4 &= 0xFFFFF9FE;
   this->__vftable = (cModel_vtbl *)&cUnit::`vftable';
@@ -2761,8 +2827,9 @@ void __thiscall cObjLuisItem::cObjLuisItem_dtor_0(cObjLuisItem *this)
 // 1.1.0 FO: 0x004E7C80 | RVA: 0x004E8880 | VA: 0x008E8880 | code: same
 // GameCube name: cObjLuisItem::~cObjLuisItem
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cObjLuisItem *__thiscall cObjLuisItem::cObjLuisItem_dtor(cObjLuisItem *this, int a2)
+cObjLuisItem *cObjLuisItem::cObjLuisItem_dtor(cObjLuisItem *this, int a2)
 {
   this->be_flag_4 &= 0xFFFFF9FE;
   this->__vftable = (cModel_vtbl *)&cUnit::`vftable';
@@ -2775,8 +2842,9 @@ cObjLuisItem *__thiscall cObjLuisItem::cObjLuisItem_dtor(cObjLuisItem *this, int
 // 1.1.0 FO: 0x004E7CA0 | RVA: 0x004E88A0 | VA: 0x008E88A0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cRoutine *__thiscall cMot3_ctorWithRoutine_4E7630(cRoutine *this, cEm *pEm)
+cRoutine *cMot3_ctorWithRoutine_4E7630(cRoutine *this, cEm *pEm)
 {
   cMot3::cMot3(&this->mot3_4);
   this->voice_2AC.rno0_0 = 0;
@@ -2792,19 +2860,20 @@ cRoutine *__thiscall cMot3_ctorWithRoutine_4E7630(cRoutine *this, cEm *pEm)
 // 1.1.0 FO: 0x004E7CF0 | RVA: 0x004E88F0 | VA: 0x008E88F0 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-float *__thiscall sub_4E7680(float *this, int a2)
+float *sub_4E7680(float *this, int a2)
 {
   *(this + 3) = 0.0;
   *(this + 4) = 0.0;
-  *((_BYTE *)this + 0x1C) = 0;
+  *((uint8_t *)this + 0x1C) = 0;
   *(this + 6) = 0.0;
-  *(_DWORD *)this = a2;
+  *(uint32_t *)this = a2;
   *(this + 5) = 0.0;
   *(this + 1) = 0.0;
   *(this + 3) = 0.0;
   *(this + 2) = 1000000.0;
-  *((_BYTE *)this + 0x1C) &= ~8u;
+  *((uint8_t *)this + 0x1C) &= ~8u;
   return this;
 }
 
@@ -2835,8 +2904,9 @@ char *__thiscall sub_4E76D0(char *this, int a2)
 // FO: 0x004E6B00 | RVA: 0x004E7700 | VA: 0x008E7700 | address: VERIFIED
 // 1.1.0 FO: 0x004E7D70 | RVA: 0x004E8970 | VA: 0x008E8970 | code: same
 // called by: LuisInit, newSubLuis_4E88E0
+// call: __thiscall
 //======================================================================
-cSubLuis *__thiscall cSubLuis::cSubLuis(cSubLuis *this)
+cSubLuis *cSubLuis::cSubLuis(cSubLuis *this)
 {
   cEm::cEm(this);
   this->__vftable = &cSubLuis::`vftable';
@@ -2846,7 +2916,7 @@ cSubLuis *__thiscall cSubLuis::cSubLuis(cSubLuis *this)
   this->routine_424.voice_2AC.seId_8 = 0xF0F0F0F0;
   cRoutine::init(&this->routine_424, this);
   this->action_714.status_20 = 0;
-  *(_WORD *)&this->action_714.rno2_D = 0;
+  *(uint16_t *)&this->action_714.rno2_D = 0;
   this->action_714.rno1_C = 0;
   this->action_714.pEm_0 = this;
   this->action_714.rno0_8 = T_CHASE_PL;
@@ -2877,14 +2947,15 @@ cSubLuis *__thiscall cSubLuis::cSubLuis(cSubLuis *this)
 // 1.1.0 FO: 0x004E7EA0 | RVA: 0x004E8AA0 | VA: 0x008E8AA0 | code: same
 // GameCube name: cSubLuis::~cSubLuis
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cSubLuis *__thiscall cSubLuis::cSubLuis_dtor(cSubLuis *this, int a2)
+cSubLuis *cSubLuis::cSubLuis_dtor(cSubLuis *this, int a2)
 {
-  cObj *pWep_75C; // [esp-4h] [ebp-8h]
+  cObj *pWep;
 
-  pWep_75C = this->pWep_75C;
+  pWep = this->pWep_75C;
   this->__vftable = &cSubLuis::`vftable';
-  cObjMgr::destroy(&ObjMgr, pWep_75C);
+  cObjMgr::destroy(&ObjMgr, pWep);
   pSUB = 0;
   this->be_flag_4 &= 0xFFFFF9FE;
   this->__vftable = (cSubLuis_vtbl *)&cUnit::`vftable';
@@ -2896,61 +2967,62 @@ cSubLuis *__thiscall cSubLuis::cSubLuis_dtor(cSubLuis *this, int a2)
 // FO: 0x004E6C80 | RVA: 0x004E7880 | VA: 0x008E7880 | address: VERIFIED
 // 1.1.0 FO: 0x004E7EF0 | RVA: 0x004E8AF0 | VA: 0x008E8AF0 | code: same
 // called by: cSubLuis::move
+// call: __thiscall
 //======================================================================
-void __thiscall cSubLuis::think(cSubLuis *this)
+void cSubLuis::think(cSubLuis *this)
 {
-  cAction::TYPE type_4; // eax
-  uint8_t status_760; // cl
-  cFlag_cAnalysis::STAT_ status_1C; // al
-  cAction::TYPE v5; // eax
-  cAction::TYPE v6; // ecx
-  bool v7; // zf
-  cAction::TYPE v8; // eax
-  cAction::TYPE v9; // eax
-  uint8_t set_395; // dl
-  cAction::TYPE v11; // eax
-  int v12; // edx
-  cAction::TYPE v13; // eax
-  cAction::TYPE v14; // eax
-  cAction::TYPE v15; // eax
-  double v16; // st7
-  int16_t playerHpCur_4FB4; // ax
-  uint8_t m_okTime_97B; // al
-  uint8_t v19; // al
-  cVoice *p_voice_2AC; // ecx
-  int thankCtr_764; // eax
-  float v22; // [esp+8h] [ebp-4h]
-  float v23; // [esp+8h] [ebp-4h]
+  cAction::TYPE type2;
+  uint8_t status;
+  cFlag_cAnalysis::STAT_ status2;
+  cAction::TYPE type3;
+  cAction::TYPE v6;
+  bool flag;
+  cAction::TYPE type4;
+  cAction::TYPE type5;
+  uint8_t set2;
+  cAction::TYPE type6;
+  int v12;
+  cAction::TYPE type7;
+  cAction::TYPE type8;
+  cAction::TYPE type9;
+  double v16;
+  int16_t playerHpCur;
+  uint8_t okTime;
+  uint8_t rndRet;
+  cVoice *p_voice;
+  int thankCtr;
+  float pos_y;
+  float v23;
 
-  type_4 = this->action_714.type_4;
-  if ( type_4 == (T_ATTACK_PL|T_ATTACK) || type_4 == T_EM_DAMAGE )
+  type2 = this->action_714.type_4;
+  if ( type2 == (T_ATTACK_PL|T_ATTACK) || type2 == T_EM_DAMAGE )
     return;
-  status_760 = this->status_760;
-  if ( (status_760 & 1) == 0 )
+  status = this->status_760;
+  if ( (status & 1) == 0 )
   {
-    status_1C = this->analysis_738.status_1C;
-    if ( (status_1C & 0x10) != 0 )
+    status2 = this->analysis_738.status_1C;
+    if ( (status2 & 0x10) != 0 )
     {
-      v5 = this->action_714.type_4;
-      if ( v5 == (T_ATTACK_PL|T_ATTACK) )
+      type3 = this->action_714.type_4;
+      if ( type3 == (T_ATTACK_PL|T_ATTACK) )
         goto LABEL_89;
       v6 = 0xA;
-      if ( v5 == 8 || v5 == 9 )
+      if ( type3 == 8 || type3 == 9 )
         goto LABEL_15;
       goto LABEL_14;
     }
-    if ( (status_1C & 2) == 0 && (status_1C & 4) != 0 )
+    if ( (status2 & 2) == 0 && (status2 & 4) != 0 )
     {
-      v5 = this->action_714.type_4;
-      if ( v5 == (T_ATTACK_PL|T_ATTACK) )
+      type3 = this->action_714.type_4;
+      if ( type3 == (T_ATTACK_PL|T_ATTACK) )
         goto LABEL_89;
       v6 = 9;
-      v7 = v5 == 8;
+      flag = type3 == 8;
 LABEL_20:
-      if ( !v7 )
+      if ( !flag )
       {
 LABEL_14:
-        if ( v5 == v6 )
+        if ( type3 == v6 )
           goto LABEL_89;
 LABEL_15:
         this->action_714.type_4 = v6;
@@ -2959,10 +3031,10 @@ LABEL_15:
       }
       goto LABEL_21;
     }
-    if ( (status_760 & 2) != 0 )
+    if ( (status & 2) != 0 )
     {
-      v8 = this->action_714.type_4;
-      switch ( v8 )
+      type4 = this->action_714.type_4;
+      switch ( type4 )
       {
         case 5:
           goto LABEL_89;
@@ -2978,10 +3050,10 @@ LABEL_15:
       this->action_714.rno0_8 = T_ATTACK_PL;
       goto LABEL_88;
     }
-    if ( (status_1C & 2) != 0 )
+    if ( (status2 & 2) != 0 )
     {
-      v9 = this->action_714.type_4;
-      switch ( v9 )
+      type5 = this->action_714.type_4;
+      switch ( type5 )
       {
         case 5:
           goto LABEL_89;
@@ -2996,11 +3068,11 @@ LABEL_15:
       this->action_714.rno0_8 = 8;
       goto LABEL_88;
     }
-    set_395 = this->set_395;
-    if ( set_395 == 2 && (status_760 & 4) == 0 )
+    set2 = this->set_395;
+    if ( set2 == 2 && (status & 4) == 0 )
     {
-      v11 = this->action_714.type_4;
-      switch ( v11 )
+      type6 = this->action_714.type_4;
+      switch ( type6 )
       {
         case 5:
           goto LABEL_47;
@@ -3014,24 +3086,24 @@ LABEL_15:
       }
       this->action_714.type_4 = T_GO2F;
       this->action_714.rno0_8 = T_GO2F;
-      *(_WORD *)&this->action_714.rno2_D = 0;
+      *(uint16_t *)&this->action_714.rno2_D = 0;
       this->action_714.rno1_C = 0;
 LABEL_47:
       if ( GetDistance((Vec *)&stru_730068, &this->pos_94) < 1000000.0 )
         this->status_760 |= 4u;
       goto LABEL_89;
     }
-    if ( set_395 == 1 )
+    if ( set2 == 1 )
     {
-      if ( cSubLuis::rackCheck(this) || (status_1C = this->analysis_738.status_1C, (status_1C & 0x80u) != 0) )
+      if ( cSubLuis::rackCheck(this) || (status2 = this->analysis_738.status_1C, (status2 & 0x80u) != 0) )
       {
-        v5 = this->action_714.type_4;
-        if ( v5 == (T_ATTACK_PL|T_ATTACK) )
+        type3 = this->action_714.type_4;
+        if ( type3 == (T_ATTACK_PL|T_ATTACK) )
           goto LABEL_89;
         v6 = T_ESC_RACK;
-        if ( v5 != 8 )
+        if ( type3 != 8 )
         {
-          v7 = v5 == 9;
+          flag = type3 == 9;
           goto LABEL_20;
         }
         goto LABEL_21;
@@ -3039,13 +3111,13 @@ LABEL_47:
     }
     if ( this->set_395 == 1 && (this->action_714.status_20 & 2) == 0 )
     {
-      v5 = this->action_714.type_4;
-      if ( v5 == (T_ATTACK_PL|T_ATTACK) )
+      type3 = this->action_714.type_4;
+      if ( type3 == (T_ATTACK_PL|T_ATTACK) )
         goto LABEL_89;
       v6 = T_11C_BEGIN;
-      if ( v5 != 8 )
+      if ( type3 != 8 )
       {
-        v7 = v5 == 9;
+        flag = type3 == 9;
         goto LABEL_20;
       }
 LABEL_21:
@@ -3055,13 +3127,13 @@ LABEL_21:
       this->action_714.rno0_8 = v6;
 LABEL_88:
       this->action_714.rno1_C = 0;
-      *(_WORD *)&this->action_714.rno2_D = 0;
+      *(uint16_t *)&this->action_714.rno2_D = 0;
       goto LABEL_89;
     }
     if ( !this->analysis_738.pEmNear_14 )
     {
-      v15 = this->action_714.type_4;
-      switch ( v15 )
+      type9 = this->action_714.type_4;
+      switch ( type9 )
       {
         case 5:
           goto LABEL_89;
@@ -3077,14 +3149,14 @@ LABEL_88:
       this->action_714.rno0_8 = T_CHASE_PL;
       goto LABEL_88;
     }
-    if ( (status_1C & 8) == 0
+    if ( (status2 & 8) == 0
       || stairCheck((float *)pPL)
       || stairCheck((float *)this)
       || !sameFloorCheck((int)this, v12)
       || pG->playerHpCur_4FB4 <= 0 )
     {
-      v14 = this->action_714.type_4;
-      switch ( v14 )
+      type8 = this->action_714.type_4;
+      switch ( type8 )
       {
         case 5:
           goto LABEL_89;
@@ -3100,20 +3172,20 @@ LABEL_88:
       this->action_714.rno0_8 = T_ATTACK;
       goto LABEL_88;
     }
-    v13 = this->action_714.type_4;
-    if ( v13 != (T_ATTACK_PL|T_ATTACK) )
+    type7 = this->action_714.type_4;
+    if ( type7 != (T_ATTACK_PL|T_ATTACK) )
     {
-      if ( v13 == 8 || v13 == 9 )
+      if ( type7 == 8 || type7 == 9 )
       {
         if ( this->action_714.rno1_C == 2 )
           goto LABEL_72;
       }
-      else if ( v13 != T_GIVE_ITEM )
+      else if ( type7 != T_GIVE_ITEM )
       {
 LABEL_72:
         this->action_714.type_4 = T_GIVE_ITEM;
         this->action_714.rno0_8 = T_GIVE_ITEM;
-        *(_WORD *)&this->action_714.rno2_D = 0;
+        *(uint16_t *)&this->action_714.rno2_D = 0;
         this->action_714.rno1_C = 0;
       }
     }
@@ -3126,7 +3198,7 @@ LABEL_72:
     this->action_714.rno0_8 = T_EM_DAMAGE;
 LABEL_8:
     this->action_714.rno1_C = 0;
-    *(_WORD *)&this->action_714.rno2_D = 0;
+    *(uint16_t *)&this->action_714.rno2_D = 0;
     goto LABEL_9;
   }
   if ( this->action_714.type_4 != (T_ATTACK_PL|T_ATTACK) )
@@ -3139,19 +3211,19 @@ LABEL_9:
   this->status_760 &= ~1u;
   this->analysis_738.status_1C &= ~4u;
 LABEL_89:
-  v22 = this->pos_94.y - pPL->pos_94.y;
-  v16 = v22;
-  if ( v22 < 0.0 )
+  pos_y = this->pos_94.y - pPL->pos_94.y;
+  v16 = pos_y;
+  if ( pos_y < 0.0 )
     v16 = -v16;
   v23 = v16;
-  if ( v23 >= 1000.0 || (playerHpCur_4FB4 = pG->playerHpCur_4FB4, playerHpCur_4FB4 <= 0) )
+  if ( v23 >= 1000.0 || (playerHpCur = pG->playerHpCur_4FB4, playerHpCur <= 0) )
   {
     this->m_LeonHp_978 = pG->playerHpCur_4FB4;
   }
   else
   {
-    if ( playerHpCur_4FB4 > (int)this->m_LeonHp_978 )
-      this->m_LeonHp_978 = playerHpCur_4FB4;
+    if ( playerHpCur > (int)this->m_LeonHp_978 )
+      this->m_LeonHp_978 = playerHpCur;
     if ( pG->playerHpCur_4FB4 < (int)this->m_LeonHp_978 && !this->m_okTime_97B )
       this->m_okTime_97B = 0x78;
     if ( this->m_okTime_97B == 0x5A )
@@ -3159,21 +3231,21 @@ LABEL_89:
     if ( this->m_okTime_97B == 1 )
       this->m_LeonHp_978 = pG->playerHpCur_4FB4;
   }
-  m_okTime_97B = this->m_okTime_97B;
-  if ( m_okTime_97B )
-    this->m_okTime_97B = m_okTime_97B - 1;
+  okTime = this->m_okTime_97B;
+  if ( okTime )
+    this->m_okTime_97B = okTime - 1;
   if ( this->thankCtr_764 == 1 )
   {
-    v19 = Rnd();
-    p_voice_2AC = &this->routine_424.voice_2AC;
-    if ( (v19 & 0x30) != 0 )
-      cVoice::set(p_voice_2AC, 0x6A, 7u, 0x3C);
+    rndRet = Rnd();
+    p_voice = &this->routine_424.voice_2AC;
+    if ( (rndRet & 0x30) != 0 )
+      cVoice::set(p_voice, 0x6A, 7u, 0x3C);
     else
-      cVoice::set(p_voice_2AC, 0x6B, 8u, 0x3C);
+      cVoice::set(p_voice, 0x6B, 8u, 0x3C);
   }
-  thankCtr_764 = this->thankCtr_764;
-  if ( thankCtr_764 )
-    this->thankCtr_764 = thankCtr_764 - 1;
+  thankCtr = this->thankCtr_764;
+  if ( thankCtr )
+    this->thankCtr_764 = thankCtr - 1;
 }
 // 4E8DBC: variable 'v12' is possibly undefined
 
@@ -3182,40 +3254,41 @@ LABEL_89:
 // FO: 0x004E7290 | RVA: 0x004E7E90 | VA: 0x008E7E90 | address: VERIFIED
 // 1.1.0 FO: 0x004E8500 | RVA: 0x004E9100 | VA: 0x008E9100 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cRoutine::moveWepFire(cRoutine *this)
+void cRoutine::moveWepFire(cRoutine *this)
 {
-  cEm *pEm_0; // eax
-  cEm *pTarget_2E8; // ecx
-  cEm *v4; // ecx
-  double v5; // st7
-  cEm *v6; // eax
-  int v7; // eax
-  cEm *v8; // ecx
-  float v9; // [esp+14h] [ebp-14h]
-  float v10; // [esp+14h] [ebp-14h]
-  Vec a_b; // [esp+18h] [ebp-10h] BYREF
+  cEm *pEm;
+  cEm *pTarget;
+  cEm *pTarget2;
+  double v5;
+  cEm *pTarget3;
+  int ShootDown;
+  cEm *pEm2;
+  float mukuRet;
+  float v10;
+  Vec a_b;
 
   if ( (dword_87D280 & 1) == 0 )
   {
     dword_87D280 |= 1u;
     flt_87D27C = 0.19634955;
   }
-  pEm_0 = this->pEm_0;
+  pEm = this->pEm_0;
   switch ( this->pEm_0->r_no_1_FD )
   {
-    case 0u:
-      pTarget_2E8 = this->pTarget_2E8;
-      if ( !pTarget_2E8 )
+    case 0:
+      pTarget = this->pTarget_2E8;
+      if ( !pTarget )
         goto LABEL_7;
-      PSVECSubtract(&pTarget_2E8->childParts_F4->cModel::world_70, &pEm_0->childParts_F4->cModel::world_70, &a_b);
+      PSVECSubtract(&pTarget->childParts_F4->cModel::world_70, &pEm->childParts_F4->cModel::world_70, &a_b);
       this->wepAngX_298 = VecElevation(&a_b);
       cMot3::set(
         &this->mot3_4,
         this->pEm_0,
-        (uint32_t)this->pEm_0->pFile_380 + *((_DWORD *)this->pEm_0->pFile_380 + 0x1D),
-        (uint32_t)this->pEm_0->pFile_380 + *((_DWORD *)this->pEm_0->pFile_380 + 0x20),
-        (uint32_t)this->pEm_0->pFile_380 + *((_DWORD *)this->pEm_0->pFile_380 + 0x21),
+        (uint32_t)this->pEm_0->pFile_380 + *((uint32_t *)this->pEm_0->pFile_380 + 0x1D),
+        (uint32_t)this->pEm_0->pFile_380 + *((uint32_t *)this->pEm_0->pFile_380 + 0x20),
+        (uint32_t)this->pEm_0->pFile_380 + *((uint32_t *)this->pEm_0->pFile_380 + 0x21),
         0,
         3u,
         PUSH,
@@ -3223,17 +3296,17 @@ void __thiscall cRoutine::moveWepFire(cRoutine *this)
         0);
       this->pEm_0->r_no_1_FD = 1;
       goto LABEL_6;
-    case 1u:
+    case 1:
 LABEL_6:
       cMot3::move(&this->mot3_4, this->wepAngX_298);
-      v4 = this->pTarget_2E8;
-      if ( v4 )
+      pTarget2 = this->pTarget_2E8;
+      if ( pTarget2 )
       {
-        v9 = Muku(&this->pEm_0->pos_94, &v4->pos_94, this->pEm_0->ang_A0.y, 0.39269909);
-        this->pEm_0->ang_A0.y = this->pEm_0->ang_A0.y + v9;
+        mukuRet = Muku(&this->pEm_0->pos_94, &pTarget2->pos_94, this->pEm_0->ang_A0.y, 0.39269909);
+        this->pEm_0->ang_A0.y = this->pEm_0->ang_A0.y + mukuRet;
         cModel::motionMove(this->pEm_0);
-        v5 = v9;
-        if ( v9 < 0.0 )
+        v5 = mukuRet;
+        if ( mukuRet < 0.0 )
           v5 = -v5;
         v10 = v5;
         if ( flt_87D27C > (double)v10 )
@@ -3246,34 +3319,34 @@ LABEL_7:
         this->intLevel_2A0 = IL_LOW;
       }
       return;
-    case 2u:
-      if ( !isTarget(this->pTarget_2E8, pEm_0) )
+    case 2:
+      if ( !isTarget(this->pTarget_2E8, pEm) )
       {
-        v6 = this->pTarget_2E8;
-        if ( v6 && v6->hp_324 <= 0 )
+        pTarget3 = this->pTarget_2E8;
+        if ( pTarget3 && pTarget3->hp_324 <= 0 )
         {
-          v7 = ++this->m_ShootDown_2EC;
-          if ( v7 == 0xA )
+          ShootDown = ++this->m_ShootDown_2EC;
+          if ( ShootDown == 0xA )
           {
             cVoice::set(&this->voice_2AC, 0x71, 0xEu, 0x3C);
           }
-          else if ( v7 == 0x1E )
+          else if ( ShootDown == 0x1E )
           {
             cVoice::set(&this->voice_2AC, 0x72, 0xFu, 0x3C);
           }
         }
-        v8 = this->pEm_0;
+        pEm2 = this->pEm_0;
         this->pTarget_2E8 = 0;
-        cModel::motionMove(v8);
+        cModel::motionMove(pEm2);
 LABEL_27:
-        *(_DWORD *)&this->pEm_0->r_no_0_FC = 0xB;
+        *(uint32_t *)&this->pEm_0->r_no_0_FC = 0xB;
         return;
       }
       if ( ++this->bulletNum_2B8 > 0xAu )
       {
         cModel::motionSet(
           this->pEm_0,
-          (uint16_t *)((char *)this->pEm_0->pFile_380 + *((_DWORD *)this->pEm_0->pFile_380 + 0x35)),
+          (uint16_t *)((char *)this->pEm_0->pFile_380 + *((uint32_t *)this->pEm_0->pFile_380 + 0x35)),
           0xAu,
           0,
           (MOTION_FLAGS_mb)1u,
@@ -3285,9 +3358,9 @@ LABEL_27:
         cMot3::set(
           &this->mot3_4,
           this->pEm_0,
-          (uint32_t)this->pEm_0->pFile_380 + *((_DWORD *)this->pEm_0->pFile_380 + 0x32),
-          (uint32_t)this->pEm_0->pFile_380 + *((_DWORD *)this->pEm_0->pFile_380 + 0x33),
-          (uint32_t)this->pEm_0->pFile_380 + *((_DWORD *)this->pEm_0->pFile_380 + 0x34),
+          (uint32_t)this->pEm_0->pFile_380 + *((uint32_t *)this->pEm_0->pFile_380 + 0x32),
+          (uint32_t)this->pEm_0->pFile_380 + *((uint32_t *)this->pEm_0->pFile_380 + 0x33),
+          (uint32_t)this->pEm_0->pFile_380 + *((uint32_t *)this->pEm_0->pFile_380 + 0x34),
           0,
           3u,
           PUSH,
@@ -3302,33 +3375,32 @@ LABEL_24:
       if ( cModel::motionMove(this->pEm_0) )
         goto LABEL_27;
       return;
-    case 3u:
+    case 3:
       goto LABEL_24;
     default:
       return;
   }
 }
-// 87D27C: using guessed type float flt_87D27C;
-// 87D280: using guessed type int dword_87D280;
 
 //======================================================================
 // cRoutine::setItem
 // FO: 0x004E7600 | RVA: 0x004E8200 | VA: 0x008E8200 | address: VERIFIED
 // 1.1.0 FO: 0x004E8870 | RVA: 0x004E9470 | VA: 0x008E9470 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cRoutine::setItem(cRoutine *this)
+void cRoutine::setItem(cRoutine *this)
 {
-  cObj *v2; // eax
-  cObjLuisItem *v3; // edi
-  cParts *PartsPtr; // eax
-  float ang; // [esp+0h] [ebp-Ch]
+  cObj *obj;
+  cObjLuisItem *objLuisItem;
+  cParts *PartsPtr;
+  float ang;
 
-  v2 = cManager_cObj_::create(&ObjMgr, 0x1E);
+  obj = cManager_cObj_::create(&ObjMgr, 0x1E);
   ang = this->pEm_0->ang_A0.y;
-  v3 = (cObjLuisItem *)v2;
+  objLuisItem = (cObjLuisItem *)obj;
   PartsPtr = cModel::getPartsPtr(this->pEm_0, 0xA);
-  cObjLuisItem::init(v3, &PartsPtr->world_70, ang);
+  cObjLuisItem::init(objLuisItem, &PartsPtr->world_70, ang);
 }
 
 //======================================================================
@@ -3336,12 +3408,13 @@ void __thiscall cRoutine::setItem(cRoutine *this)
 // FO: 0x004E7640 | RVA: 0x004E8240 | VA: 0x008E8240 | address: VERIFIED
 // 1.1.0 FO: 0x004E88B0 | RVA: 0x004E94B0 | VA: 0x008E94B0 | code: same
 // called by: cAction::move
+// call: __thiscall
 //======================================================================
-void __thiscall cAction::move11cBegin(cAction *this, cAnalysis *analysis, cRoutine *routine)
+void cAction::move11cBegin(cAction *this, cAnalysis *analysis, cRoutine *routine)
 {
-  cSubLuis *pEm_0; // edi
+  cSubLuis *pEm;
 
-  pEm_0 = (cSubLuis *)this->pEm_0;
+  pEm = (cSubLuis *)this->pEm_0;
   if ( this->rno1_C )
   {
     if ( this->rno1_C != 1 )
@@ -3356,50 +3429,50 @@ void __thiscall cAction::move11cBegin(cAction *this, cAnalysis *analysis, cRouti
     }
     this->status_20 |= 1u;
     cRoutine::set(routine, T_FOOTWORK);
-    *(_WORD *)&this->rno1_C = 1;
+    *(uint16_t *)&this->rno1_C = 1;
   }
   switch ( this->rno2_D )
   {
-    case 0xF0u:
-      cSubLuis::neckSet(pEm_0, -1.3962635, 3.1415927);
+    case 0xF0:
+      cSubLuis::neckSet(pEm, -1.3962635, 3.1415927);
       ++this->rno2_D;
       break;
-    case 0xF1u:
-      cSubLuis::neckSet(pEm_0, -1.0471976, 3.1415927);
+    case 0xF1:
+      cSubLuis::neckSet(pEm, -1.0471976, 3.1415927);
       ++this->rno2_D;
       break;
-    case 0xF2u:
-      cSubLuis::neckSet(pEm_0, -0.69813174, 3.1415927);
+    case 0xF2:
+      cSubLuis::neckSet(pEm, -0.69813174, 3.1415927);
       ++this->rno2_D;
       break;
-    case 0xF3u:
-      cSubLuis::neckSet(pEm_0, -0.34906587, 3.1415927);
+    case 0xF3:
+      cSubLuis::neckSet(pEm, -0.34906587, 3.1415927);
       ++this->rno2_D;
       break;
-    case 0xF4u:
-      cSubLuis::neckSet(pEm_0, -0.17453294, 3.1415927);
+    case 0xF4:
+      cSubLuis::neckSet(pEm, -0.17453294, 3.1415927);
       ++this->rno2_D;
       break;
-    case 0xF5u:
-      cSubLuis::neckSet(pEm_0, -0.087266468, 3.1415927);
+    case 0xF5:
+      cSubLuis::neckSet(pEm, -0.087266468, 3.1415927);
       ++this->rno2_D;
       break;
-    case 0xF6u:
-      cSubLuis::neckSet(pEm_0, -0.034906585, 3.1415927);
+    case 0xF6:
+      cSubLuis::neckSet(pEm, -0.034906585, 3.1415927);
       ++this->rno2_D;
       break;
-    case 0xF7u:
-      cSubLuis::neckSet(pEm_0, -0.017453292, 3.1415927);
+    case 0xF7:
+      cSubLuis::neckSet(pEm, -0.017453292, 3.1415927);
       ++this->rno2_D;
       break;
-    case 0xF8u:
+    case 0xF8:
       this->status_20 |= 2u;
       ++this->rno2_D;
       this->rno1_C = 2;
       break;
     default:
-      pEm_0->neckY_988 = Muku2(pEm_0->neckY_988, -1.5707964, 3.1415927) + pEm_0->neckY_988;
-      pEm_0->status_760 |= 8u;
+      pEm->neckY_988 = Muku2(pEm->neckY_988, -1.5707964, 3.1415927) + pEm->neckY_988;
+      pEm->status_760 |= 8u;
       ++this->rno2_D;
       break;
   }
@@ -3410,93 +3483,94 @@ void __thiscall cAction::move11cBegin(cAction *this, cAnalysis *analysis, cRouti
 // FO: 0x004E78D0 | RVA: 0x004E84D0 | VA: 0x008E84D0 | address: VERIFIED
 // 1.1.0 FO: 0x004E8B40 | RVA: 0x004E9740 | VA: 0x008E9740 | code: same
 // called by: cSubLuis::move
+// call: __thiscall
 //======================================================================
-void __thiscall cAnalysis::move(cAnalysis *this)
+void cAnalysis::move(cAnalysis *this)
 {
-  cEm *pEmNear_14; // esi
-  cEm *v3; // ebx
-  cEm *v4; // eax
-  double v5; // st4
-  double v6; // st6
-  double v7; // st4
-  double v8; // st5
-  double v9; // st6
-  GLOBAL_WK *v10; // ebx
-  double v11; // st7
-  float Distance; // [esp+18h] [ebp-4h]
-  float src; // [esp+18h] [ebp-4h]
-  float v14; // [esp+18h] [ebp-4h]
-  float v15; // [esp+18h] [ebp-4h]
-  float v16; // [esp+18h] [ebp-4h]
+  cEm *pEmNear;
+  cEm *em;
+  cEm *pEmNear2;
+  double pos_x;
+  double v6;
+  double pos_y;
+  double v8;
+  double pos_z;
+  GLOBAL_WK *game;
+  double deltaTime;
+  float Distance;
+  float src;
+  float grenadeTimer;
+  float grenadeTimer2;
+  float grenadeTimer3;
 
   this->time_C = pG->deltaTime_70 + this->time_C;
-  pEmNear_14 = this->pEmNear_14;
-  v3 = pEm10Rck;
-  if ( pEmNear_14 && !isTarget(pEmNear_14, this->pEm_0) )
+  pEmNear = this->pEmNear_14;
+  em = pEm10Rck;
+  if ( pEmNear && !isTarget(pEmNear, this->pEm_0) )
     this->pEmNear_14 = 0;
-  if ( v3 )
+  if ( em )
   {
-    if ( isTarget(v3, this->pEm_0) )
+    if ( isTarget(em, this->pEm_0) )
     {
-      Distance = GetDistance(&this->pEm_0->pos_94, &v3->pos_94);
-      v4 = this->pEmNear_14;
-      if ( !v4 || GetDistance(&this->pEm_0->pos_94, &v4->pos_94) > (double)Distance )
+      Distance = GetDistance(&this->pEm_0->pos_94, &em->pos_94);
+      pEmNear2 = this->pEmNear_14;
+      if ( !pEmNear2 || GetDistance(&this->pEm_0->pos_94, &pEmNear2->pos_94) > (double)Distance )
       {
-        this->pEmNear_14 = v3;
+        this->pEmNear_14 = em;
         this->pEmNearDist_18 = Distance;
       }
     }
   }
-  v5 = this->pEm_0->pos_94.x - pPL->pos_94.x;
-  v6 = v5 * v5;
-  v7 = this->pEm_0->pos_94.y - pPL->pos_94.y;
+  pos_x = this->pEm_0->pos_94.x - pPL->pos_94.x;
+  v6 = pos_x * pos_x;
+  pos_y = this->pEm_0->pos_94.y - pPL->pos_94.y;
   v8 = v6;
-  v9 = this->pEm_0->pos_94.z - pPL->pos_94.z;
-  src = v7 * v7 + v8 + v9 * v9;
+  pos_z = this->pEm_0->pos_94.z - pPL->pos_94.z;
+  src = pos_y * pos_y + v8 + pos_z * pos_z;
   this->plDist_8 = SQRTF(src);
   cAnalysis::aimCheck(this);
-  v10 = pG;
+  game = pG;
   if ( !((int)this->time_C % 0x708) && (int)(pG->deltaTime_70 + this->time_C) % 0x708 )
   {
     this->status_1C |= 8u;
-    v10 = pG;
+    game = pG;
   }
   switch ( greThrowCheck() )
   {
     case 0xD:
-      v11 = 0.0;
+      deltaTime = 0.0;
       if ( this->grenadeTimer_10 < 0.0 )
         goto LABEL_26;
-      v16 = v10->deltaTime_70 + this->grenadeTimer_10;
-      this->grenadeTimer_10 = v16;
-      if ( v16 > 1.0 )
+      grenadeTimer3 = game->deltaTime_70 + this->grenadeTimer_10;
+      this->grenadeTimer_10 = grenadeTimer3;
+      if ( grenadeTimer3 > 1.0 )
         this->status_1C |= 0x10u;
       break;
     case 0x13:
-      v11 = 0.0;
+      deltaTime = 0.0;
       if ( this->grenadeTimer_10 < 0.0 )
         goto LABEL_26;
-      v14 = v10->deltaTime_70 + this->grenadeTimer_10;
-      this->grenadeTimer_10 = v14;
-      if ( v14 > 30.0 )
+      grenadeTimer = game->deltaTime_70 + this->grenadeTimer_10;
+      this->grenadeTimer_10 = grenadeTimer;
+      if ( grenadeTimer > 30.0 )
         this->status_1C |= 0x10u;
       break;
     case 0x16:
     case 0x17:
-      v11 = 0.0;
+      deltaTime = 0.0;
       if ( this->grenadeTimer_10 < 0.0 )
         goto LABEL_26;
-      v15 = v10->deltaTime_70 + this->grenadeTimer_10;
-      this->grenadeTimer_10 = v15;
-      if ( v15 > 5.0 )
+      grenadeTimer2 = game->deltaTime_70 + this->grenadeTimer_10;
+      this->grenadeTimer_10 = grenadeTimer2;
+      if ( grenadeTimer2 > 5.0 )
         this->status_1C |= 0x10u;
       break;
     default:
       if ( this->grenadeTimer_10 >= -5.0 )
       {
-        v11 = this->grenadeTimer_10 - v10->deltaTime_70;
+        deltaTime = this->grenadeTimer_10 - game->deltaTime_70;
 LABEL_26:
-        this->grenadeTimer_10 = v11;
+        this->grenadeTimer_10 = deltaTime;
       }
       else if ( (this->status_1C & 0x10) != 0 )
       {
@@ -3511,38 +3585,39 @@ LABEL_26:
 // FO: 0x004E7BE0 | RVA: 0x004E87E0 | VA: 0x008E87E0 | address: VERIFIED
 // 1.1.0 FO: 0x004E8E50 | RVA: 0x004E9A50 | VA: 0x008E9A50 | code: same
 // called by: LuisInit
+// call: __thiscall
 //======================================================================
-void __thiscall cSubLuis::equipWeapon(cSubLuis *this)
+void cSubLuis::equipWeapon(cSubLuis *this)
 {
-  cObj *Back; // eax
-  cEm *pEm_408; // ecx
-  cParts *PartsPtr; // eax
-  cObj *pWep_75C; // edx
-  cParts *childParts_F4; // ecx
-  cObj *v7; // ecx
-  Vec a4; // [esp+8h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+14h] [ebp-10h] BYREF
+  cObj *Back;
+  cEm *pEm;
+  cParts *PartsPtr;
+  cObj *pWep;
+  cParts *childParts;
+  cObj *pWep2;
+  Vec vec2;
+  Vec vec3;
 
   Back = cManager_cObj_::createBack(&ObjMgr, 0xB);
-  pEm_408 = this->pEm_408;
+  pEm = this->pEm_408;
   this->pWep_75C = Back;
   cModel::modelInit(
     Back,
-    (cModelData *)((char *)pEm_408->pFile_380 + *((_DWORD *)pEm_408->pFile_380 + 0xE)),
-    (uint32_t)pEm_408->pFile_380 + *((_DWORD *)pEm_408->pFile_380 + 0xF));
+    (cModelData *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0xE)),
+    (uint32_t)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0xF));
   this->pWep_75C->atari_2B4.m_flag_1A &= 0xFCFFu;
   PartsPtr = cModel::getPartsPtr(this, 0xA);
-  pWep_75C = this->pWep_75C;
-  a4.x = 0.0;
-  childParts_F4 = pWep_75C->childParts_F4;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  childParts_F4->pParent_6C = PartsPtr;
-  v7 = this->pWep_75C;
-  a5.x = 500.0;
-  a5.y = 0.0;
-  a5.z = 0.0;
-  cLightInfo::init2(&v7->LightInfo_164, 1u, 1, &a4, &a5, 1u);
+  pWep = this->pWep_75C;
+  vec2.x = 0.0;
+  childParts = pWep->childParts_F4;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  childParts->pParent_6C = PartsPtr;
+  pWep2 = this->pWep_75C;
+  vec3.x = 500.0;
+  vec3.y = 0.0;
+  vec3.z = 0.0;
+  cLightInfo::init2(&pWep2->LightInfo_164, 1u, 1, &vec2, &vec3, 1u);
   LODWORD(this->pWep_75C[1].mat_C[1][1]) = this;
 }
 
@@ -3552,11 +3627,12 @@ void __thiscall cSubLuis::equipWeapon(cSubLuis *this)
 // 1.1.0 FO: 0x004E8F50 | RVA: 0x004E9B50 | VA: 0x008E9B50 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-cSubLuis *__stdcall newSubLuis_4E88E0(cSubLuis *a1)
+cSubLuis *newSubLuis_4E88E0(cSubLuis *subLuis)
 {
-  if ( a1 )
-    return cSubLuis::cSubLuis(a1);
+  if ( subLuis )
+    return cSubLuis::cSubLuis(subLuis);
   else
     return 0;
 }
@@ -3566,14 +3642,15 @@ cSubLuis *__stdcall newSubLuis_4E88E0(cSubLuis *a1)
 // FO: 0x004E7D00 | RVA: 0x004E8900 | VA: 0x008E8900 | address: VERIFIED
 // 1.1.0 FO: 0x004E8F70 | RVA: 0x004E9B70 | VA: 0x008E9B70 | code: same
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-cObjLuisItem *__stdcall cObjLuisItem::cObjLuisItem(cObjLuisItem *a1)
+cObjLuisItem *cObjLuisItem::cObjLuisItem(cObjLuisItem *objLuisItem)
 {
-  if ( !a1 )
+  if ( !objLuisItem )
     return 0;
-  cObj::cObj(a1);
-  a1->__vftable = &cObjLuisItem::`vftable';
-  return a1;
+  cObj::cObj(objLuisItem);
+  objLuisItem->__vftable = &cObjLuisItem::`vftable';
+  return objLuisItem;
 }
 
 //======================================================================
@@ -3582,17 +3659,17 @@ cObjLuisItem *__stdcall cObjLuisItem::cObjLuisItem(cObjLuisItem *a1)
 // 1.1.0 FO: 0x004E8FA0 | RVA: 0x004E9BA0 | VA: 0x008E9BA0 | code: same
 // address taken by: prologPl_luis
 //======================================================================
-void __cdecl LuisInit(cSubLuis *a1)
+void LuisInit(cSubLuis *subLuis)
 {
-  cSubLuis *v1; // esi
+  cSubLuis *subLuis2;
 
-  if ( a1 )
-    v1 = cSubLuis::cSubLuis(a1);
+  if ( subLuis )
+    subLuis2 = cSubLuis::cSubLuis(subLuis);
   else
-    v1 = 0;
-  cSubLuis::modelSet(v1);
-  cSubLuis::init(v1);
-  cSubLuis::equipWeapon(v1);
+    subLuis2 = 0;
+  cSubLuis::modelSet(subLuis2);
+  cSubLuis::init(subLuis2);
+  cSubLuis::equipWeapon(subLuis2);
 }
 
 //======================================================================
@@ -3600,27 +3677,28 @@ void __cdecl LuisInit(cSubLuis *a1)
 // FO: 0x004E7D70 | RVA: 0x004E8970 | VA: 0x008E8970 | address: VERIFIED
 // 1.1.0 FO: 0x004E8FE0 | RVA: 0x004E9BE0 | VA: 0x008E9BE0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cRoutine::moveThrowItem(cRoutine *this)
+void cRoutine::moveThrowItem(cRoutine *this)
 {
-  cEm *pEm_0; // ecx
-  int v3; // ecx
-  cObj *v4; // eax
-  cObjLuisItem *v5; // edi
-  cParts *PartsPtr; // eax
-  float a4; // [esp+4h] [ebp-Ch]
+  cEm *pEm;
+  int v3;
+  cObj *obj;
+  cObjLuisItem *objLuisItem;
+  cParts *PartsPtr;
+  float ang_y;
 
-  pEm_0 = this->pEm_0;
-  if ( pEm_0->r_no_1_FD )
+  pEm = this->pEm_0;
+  if ( pEm->r_no_1_FD )
   {
-    if ( pEm_0->r_no_1_FD != 1 )
+    if ( pEm->r_no_1_FD != 1 )
       return;
   }
   else
   {
     cModel::motionSet(
-      pEm_0,
-      (uint16_t *)((char *)pEm_0->pFile_380 + *((_DWORD *)pEm_0->pFile_380 + 0x3E)),
+      pEm,
+      (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x3E)),
       0xAu,
       0,
       (MOTION_FLAGS_mb)1u,
@@ -3630,11 +3708,11 @@ void __thiscall cRoutine::moveThrowItem(cRoutine *this)
   }
   if ( MotionCheckCrossFrame(&this->pEm_0->Motion_1D8, 18.0) )
   {
-    v4 = cManager_cObj_::create(&ObjMgr, 0x1E);
-    a4 = this->pEm_0->ang_A0.y;
-    v5 = (cObjLuisItem *)v4;
+    obj = cManager_cObj_::create(&ObjMgr, 0x1E);
+    ang_y = this->pEm_0->ang_A0.y;
+    objLuisItem = (cObjLuisItem *)obj;
     PartsPtr = cModel::getPartsPtr(this->pEm_0, 0xA);
-    cObjLuisItem::init(v5, &PartsPtr->world_70, a4);
+    cObjLuisItem::init(objLuisItem, &PartsPtr->world_70, ang_y);
   }
   if ( this->pEm_0->Motion_1D8.Seq_frame_B8 <= 30.0 )
     *(float *)(v3 + 0xA4) = Muku(&this->pEm_0->pos_94, &pPL->pos_94, this->pEm_0->ang_A0.y, 0.31415927)
@@ -3652,8 +3730,9 @@ void __thiscall cRoutine::moveThrowItem(cRoutine *this)
 // FO: 0x004E7EC0 | RVA: 0x004E8AC0 | VA: 0x008E8AC0 | address: VERIFIED
 // 1.1.0 FO: 0x004E9130 | RVA: 0x004E9D30 | VA: 0x008E9D30 | code: same
 // called by: cSubLuis::move
+// call: __thiscall
 //======================================================================
-void __thiscall cAction::move(cAction *this, cAnalysis *analysis, cRoutine *routine)
+void cAction::move(cAction *this, cAnalysis *analysis, cRoutine *routine)
 {
   switch ( this->rno0_8 )
   {
@@ -3683,7 +3762,7 @@ void __thiscall cAction::move(cAction *this, cAnalysis *analysis, cRoutine *rout
         {
           this->type_4 = T_STAY;
           this->rno0_8 = T_STAY;
-          *(_WORD *)&this->rno2_D = 0;
+          *(uint16_t *)&this->rno2_D = 0;
           this->rno1_C = 0;
         }
       }
@@ -3722,14 +3801,14 @@ void __thiscall cAction::move(cAction *this, cAnalysis *analysis, cRoutine *rout
 // 1.1.0 FO: 0x004E9300 | RVA: 0x004E9F00 | VA: 0x008E9F00 | code: same
 // address taken by: prologPl_luis
 //======================================================================
-cObj *__cdecl luisItemInit(cObj *a1)
+cObj *luisItemInit(cObj *obj)
 {
-  cObj *result; // eax
+  cObj *result;
 
-  if ( a1 )
+  if ( obj )
   {
-    result = cObj::cObj(a1);
-    a1->__vftable = &cObjLuisItem::`vftable';
+    result = cObj::cObj(obj);
+    obj->__vftable = &cObjLuisItem::`vftable';
   }
   return result;
 }
@@ -3751,25 +3830,26 @@ void prologPl_luis()
 // FO: 0x004E80E0 | RVA: 0x004E8CE0 | VA: 0x008E8CE0 | address: VERIFIED
 // 1.1.0 FO: 0x004E9350 | RVA: 0x004E9F50 | VA: 0x008E9F50 | code: same
 // called by: cSubLuis::move
+// call: __thiscall
 //======================================================================
-bool __thiscall cRoutine::move(cRoutine *this)
+bool cRoutine::move(cRoutine *this)
 {
-  cEm *pEm_0; // ecx
-  uint8_t r_no_0_FC; // al
-  int time_4; // eax
-  int i; // esi
+  cEm *pEm;
+  uint8_t r_no_0;
+  int time2;
+  int i;
 
-  pEm_0 = this->pEm_0;
-  r_no_0_FC = pEm_0->r_no_0_FC;
-  if ( r_no_0_FC == 4 )
-    ((void (*)(void))LODWORD(pEm_0[1].yarare_344.cross_C.x))();
+  pEm = this->pEm_0;
+  r_no_0 = pEm->r_no_0_FC;
+  if ( r_no_0 == 4 )
+    ((void (*)(void))LODWORD(pEm[1].yarare_344.cross_C.x))();
   else
-    funcs_8E9F75[r_no_0_FC](this);
+    funcs_8E9F75[r_no_0](this);
   if ( this->voice_2AC.rno0_0 == 1 )
   {
-    time_4 = this->voice_2AC.time_4;
-    this->voice_2AC.time_4 = time_4 - 1;
-    if ( time_4 < 0 )
+    time2 = this->voice_2AC.time_4;
+    this->voice_2AC.time_4 = time2 - 1;
+    if ( time2 < 0 )
     {
       this->voice_2AC.rno0_0 = 0;
       for ( i = 0; i < 0x10; ++i )
@@ -3778,15 +3858,15 @@ bool __thiscall cRoutine::move(cRoutine *this)
   }
   return 1;
 }
-// 827FD8: using guessed type void (__thiscall *funcs_8E9F75[4])(cRoutine *this);
 
 //======================================================================
 // cSubLuis::move
 // FO: 0x004E8160 | RVA: 0x004E8D60 | VA: 0x008E8D60 | address: VERIFIED
 // 1.1.0 FO: 0x004E93D0 | RVA: 0x004E9FD0 | VA: 0x008E9FD0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cSubLuis::move(cSubLuis *this)
+void cSubLuis::move(cSubLuis *this)
 {
   pG->Flags_STATUS_1_5020[0] &= ~STA_TAKEAWAY;
   pG->Flags_STATUS_2_5024[0] &= ~STA_SUB_CATCHED;

@@ -10,7 +10,7 @@
 // 1.1.0 FO: 0x0017B4D0 | RVA: 0x0017C0D0 | VA: 0x0057C0D0 | code: same
 // called by: Em43Set
 //======================================================================
-_DWORD *__cdecl Em43WeaponSet(_DWORD *a1)
+uint32_t *Em43WeaponSet(uint32_t *a1)
 {
   a1[0x15E] = 0;
   a1[0x15F] = 0;
@@ -59,28 +59,28 @@ _DWORD *__cdecl Em43WeaponSet(_DWORD *a1)
 // 1.1.0 FO: 0x0017B600 | RVA: 0x0017C200 | VA: 0x0057C200 | code: same
 // address taken by: prologEm43set
 //======================================================================
-_DWORD *__cdecl Em43Set(_DWORD *a1)
+uint32_t *Em43Set(uint32_t *a1)
 {
-  int v1; // eax
+  int v1;
 
-  a1[0x135] = a1[0xE0] + *(_DWORD *)(a1[0xE0] + 0x8C0);
-  a1[0x136] = a1[0xE0] + *(_DWORD *)(a1[0xE0] + 0x8BC);
+  a1[0x135] = a1[0xE0] + *(uint32_t *)(a1[0xE0] + 0x8C0);
+  a1[0x136] = a1[0xE0] + *(uint32_t *)(a1[0xE0] + 0x8BC);
   v1 = a1[0xE0];
-  *((_BYTE *)a1 + 0x101) = 0xE;
-  a1[0x137] = v1 + *(_DWORD *)(v1 + 0x8C4);
-  a1[0x138] = a1[0xE0] + *(_DWORD *)(a1[0xE0] + 0x8CC);
-  a1[0x139] = a1[0xE0] + *(_DWORD *)(a1[0xE0] + 0x8CC);
-  a1[0x13A] = a1[0xE0] + *(_DWORD *)(a1[0xE0] + 0x8C8);
-  a1[0x13B] = a1[0xE0] + *(_DWORD *)(a1[0xE0] + 0x8D0);
-  a1[0x13C] = a1[0xE0] + *(_DWORD *)(a1[0xE0] + 0x8D4);
-  a1[0x13D] = a1[0xE0] + *(_DWORD *)(a1[0xE0] + 0x8D8);
-  a1[0x13E] = a1[0xE0] + *(_DWORD *)(a1[0xE0] + 0x8DC);
-  a1[0x13F] = a1[0xE0] + *(_DWORD *)(a1[0xE0] + 0x8DC);
-  a1[0x140] = a1[0xE0] + *(_DWORD *)(a1[0xE0] + 0x8E0);
-  a1[0x141] = a1[0xE0] + *(_DWORD *)(a1[0xE0] + 0x8E4);
-  a1[0x142] = a1[0xE0] + *(_DWORD *)(a1[0xE0] + 0x8E8);
-  a1[0x143] = a1[0xE0] + *(_DWORD *)(a1[0xE0] + 0x8EC);
-  a1[0x144] = a1[0xE0] + *(_DWORD *)(a1[0xE0] + 0x8F0);
+  *((uint8_t *)a1 + 0x101) = 0xE;
+  a1[0x137] = v1 + *(uint32_t *)(v1 + 0x8C4);
+  a1[0x138] = a1[0xE0] + *(uint32_t *)(a1[0xE0] + 0x8CC);
+  a1[0x139] = a1[0xE0] + *(uint32_t *)(a1[0xE0] + 0x8CC);
+  a1[0x13A] = a1[0xE0] + *(uint32_t *)(a1[0xE0] + 0x8C8);
+  a1[0x13B] = a1[0xE0] + *(uint32_t *)(a1[0xE0] + 0x8D0);
+  a1[0x13C] = a1[0xE0] + *(uint32_t *)(a1[0xE0] + 0x8D4);
+  a1[0x13D] = a1[0xE0] + *(uint32_t *)(a1[0xE0] + 0x8D8);
+  a1[0x13E] = a1[0xE0] + *(uint32_t *)(a1[0xE0] + 0x8DC);
+  a1[0x13F] = a1[0xE0] + *(uint32_t *)(a1[0xE0] + 0x8DC);
+  a1[0x140] = a1[0xE0] + *(uint32_t *)(a1[0xE0] + 0x8E0);
+  a1[0x141] = a1[0xE0] + *(uint32_t *)(a1[0xE0] + 0x8E4);
+  a1[0x142] = a1[0xE0] + *(uint32_t *)(a1[0xE0] + 0x8E8);
+  a1[0x143] = a1[0xE0] + *(uint32_t *)(a1[0xE0] + 0x8EC);
+  a1[0x144] = a1[0xE0] + *(uint32_t *)(a1[0xE0] + 0x8F0);
   a1[0x145] = 0;
   a1[0x146] = 0;
   a1[0x147] = 0;
@@ -107,7 +107,7 @@ _DWORD *__cdecl Em43Set(_DWORD *a1)
   a1[0x15C] = 0;
   a1[0x15D] = 0;
   Em10SetSeTbl((cEm10 *)a1, 0);
-  *((_BYTE *)a1 + 0x81C) = 2;
+  *((uint8_t *)a1 + 0x81C) = 2;
   return Em43WeaponSet(a1);
 }
 
@@ -117,14 +117,14 @@ _DWORD *__cdecl Em43Set(_DWORD *a1)
 // 1.1.0 FO: 0x0017B880 | RVA: 0x0017C480 | VA: 0x0057C480 | code: same
 // address taken by: prologEm43set
 //======================================================================
-cEm *__cdecl Em43Init(cEm *a1)
+cEm *Em43Init(cEm *em)
 {
-  cEm *result; // eax
+  cEm *result;
 
-  if ( a1 )
+  if ( em )
   {
-    result = cEm::cEm(a1);
-    a1->__vftable = &cEm10::`vftable';
+    result = cEm::cEm(em);
+    em->__vftable = &cEm10::`vftable';
   }
   return result;
 }
@@ -138,7 +138,6 @@ cEm *__cdecl Em43Init(cEm *a1)
 void prologEm43set()
 {
   EmInitFunc = (void (__cdecl *)(cEm *))Em43Init;
-  EmSetFunc = (int (__cdecl *)(_DWORD))Em43Set;
+  EmSetFunc = (int (__cdecl *)(uint32_t))Em43Set;
 }
-// 85017C: using guessed type int (__cdecl *EmSetFunc)(_DWORD);
 

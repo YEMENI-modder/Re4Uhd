@@ -15,11 +15,10 @@ float flt_87D0E4; // weak | EXE VA 0x00C79864 (1.1.0: 0x00C7D0E4) VERIFIED
 // 1.1.0 FO: 0x004C0A40 | RVA: 0x004C1640 | VA: 0x008C1640 | code: same
 // address taken by: prologSt1
 //======================================================================
-void __cdecl R10dInit()
+void R10dInit()
 {
   g_R10d_work = (int)mem_calloc(1u, 0, 0, 1, 0xDu);
 }
-// 87D0E0: using guessed type int g_R10d_work;
 
 //======================================================================
 // dynInit_flt_87D0E4_plusPi_700970
@@ -32,6 +31,4 @@ void dynInit_flt_87D0E4_plusPi_700970()
 {
   flt_87D0E4 = flt_827950 + 3.141592741012573;
 }
-// 827950: using guessed type float flt_827950;
-// 87D0E4: using guessed type float flt_87D0E4;
 

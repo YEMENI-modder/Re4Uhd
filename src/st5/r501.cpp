@@ -18,9 +18,9 @@ float flt_87BCFC; // weak | EXE VA 0x00C7847C (1.1.0: 0x00C7BCFC) VERIFIED
 //======================================================================
 void R501_EmWrap()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  char v1[12]; // [esp+0h] [ebp-10h] BYREF
-  cEm *ppEm; // [esp+Ch] [ebp-4h] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  char v1[12];
+  cEm *ppEm;
 
   cEmWrap::cEmWrap((cEmWrap *)v1);
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x20000000) != 0 )
@@ -60,12 +60,12 @@ void R501_SetEnemySequence()
 // 1.1.0 FO: 0x003A0440 | RVA: 0x003A1040 | VA: 0x007A1040 | code: same
 // address taken by: R501Init
 //======================================================================
-void __cdecl __noreturn r501_checkBgm_mb()
+void r501_checkBgm_mb()
 {
-  char v0; // bl
+  char v0;
 
   SceSleep(1u);
-  if ( pG->prevRoomId_4FB0 == 0x500 )
+  if ( pG->prevRoomId_4FB0 == ROOM_R500 )
   {
     v0 = 0;
     SndRoomBgmStart(0, 1);
@@ -102,7 +102,7 @@ void __cdecl __noreturn r501_checkBgm_mb()
 // 1.1.0 FO: 0x003A04E0 | RVA: 0x003A10E0 | VA: 0x007A10E0 | code: same
 // address taken by: R501Init
 //======================================================================
-void __cdecl __noreturn r501_StopBgm_mb_loop()
+void r501_StopBgm_mb_loop()
 {
   while ( 1 )
   {
@@ -124,15 +124,15 @@ void __cdecl __noreturn r501_StopBgm_mb_loop()
 //======================================================================
 void r501_openCover_mb()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  cObjScr *ObjPtr; // eax
-  double v2; // st7
-  cObjScr *v3; // esi
-  double v4; // st6
-  cParts *childParts_F4; // eax
-  int v6; // edi
-  float v7; // [esp+8h] [ebp-4h]
-  float v8; // [esp+8h] [ebp-4h]
+  ROOM_SAVE_DATA *RoomSavePtr;
+  cObjScr *ObjPtr;
+  double v2;
+  cObjScr *scrObj;
+  double v4;
+  cParts *childParts;
+  int v6;
+  float v7;
+  float v8;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x80000000;
@@ -141,34 +141,33 @@ void r501_openCover_mb()
   SndCall(6u, 3u, 0, 0, 0, 0);
   ObjPtr = SmdGetObjPtr(0x25);
   v2 = flt_81E4FC;
-  v3 = ObjPtr;
+  scrObj = ObjPtr;
   v4 = -135.0 * flt_81E4FC;
-  childParts_F4 = ObjPtr->childParts_F4;
-  v3->be_flag_4 |= 0x20u;
+  childParts = ObjPtr->childParts_F4;
+  scrObj->be_flag_4 |= 0x20u;
   v7 = v4;
   v8 = v7 / 25.0;
-  childParts_F4->ang_A0.z = childParts_F4->ang_A0.z - v2 * 3.0;
+  childParts->ang_A0.z = childParts->ang_A0.z - v2 * 3.0;
   SceSleep(1u);
-  v3->childParts_F4->ang_A0.z = v3->childParts_F4->ang_A0.z - flt_81E4FC * 3.0;
+  scrObj->childParts_F4->ang_A0.z = scrObj->childParts_F4->ang_A0.z - flt_81E4FC * 3.0;
   SceSleep(1u);
   SceSleep(1u);
   v6 = 0x19;
   do
   {
-    v3->childParts_F4->ang_A0.z = v3->childParts_F4->ang_A0.z + v8;
+    scrObj->childParts_F4->ang_A0.z = scrObj->childParts_F4->ang_A0.z + v8;
     SceSleep(1u);
     --v6;
   }
   while ( v6 );
-  v3->childParts_F4->ang_A0.z = v3->childParts_F4->ang_A0.z - flt_81E4FC * -1.200000047683716;
+  scrObj->childParts_F4->ang_A0.z = scrObj->childParts_F4->ang_A0.z - flt_81E4FC * -1.200000047683716;
   SceSleep(1u);
-  v3->childParts_F4->ang_A0.z = v3->childParts_F4->ang_A0.z - flt_81E4FC * 1.200000047683716;
+  scrObj->childParts_F4->ang_A0.z = scrObj->childParts_F4->ang_A0.z - flt_81E4FC * 1.200000047683716;
   SceSleep(0xAu);
   CameraControl::Comeback(&CamCtrl, 0);
   SceEventEnd(0);
   SceExit();
 }
-// 81E4FC: using guessed type float flt_81E4FC;
 
 //======================================================================
 // R501Init
@@ -176,9 +175,9 @@ void r501_openCover_mb()
 // 1.1.0 FO: 0x003A0730 | RVA: 0x003A1330 | VA: 0x007A1330 | code: same
 // address taken by: prologSt5
 //======================================================================
-void __cdecl R501Init()
+void R501Init()
 {
-  cObjScr *ObjPtr; // eax
+  cObjScr *ObjPtr;
 
   g_R501_work = (int)mem_calloc(8u, 0, 0, 1, 0xDu);
   EmReadSearch(0x16u, 0, 0);
@@ -199,7 +198,6 @@ void __cdecl R501Init()
   SceExec(0x14u, r501_checkBgm_mb, 0, 0, SCE_PRIO_2, 0);
   SceExec(0x14u, r501_StopBgm_mb_loop, 0, 0, SCE_PRIO_2, 0);
 }
-// 87BCF8: using guessed type int g_R501_work;
 
 //======================================================================
 // dynInit_flt_87BCFC_plusPi_6FF3E0
@@ -212,6 +210,4 @@ void dynInit_flt_87BCFC_plusPi_6FF3E0()
 {
   flt_87BCFC = flt_81E4F8 + 3.141592741012573;
 }
-// 81E4F8: using guessed type float flt_81E4F8;
-// 87BCFC: using guessed type float flt_87BCFC;
 

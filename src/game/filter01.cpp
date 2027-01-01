@@ -24,7 +24,7 @@ float flt_8590A8; // weak | EXE VA 0x00C55828 (1.1.0: 0x00C590A8) VERIFIED
 // 1.1.0 FO: 0x0022E100 | RVA: 0x0022ED00 | VA: 0x0062ED00 | code: same
 // called by: FilterInit
 //======================================================================
-void __cdecl Filter01Init()
+void Filter01Init()
 {
   filter01_buff = 0;
   cLightMgr::getEnvPtr(&LightMgr)->FocusLevel_2D = 0;
@@ -40,7 +40,7 @@ void __cdecl Filter01Init()
 // 1.1.0 FO: 0x0022E140 | RVA: 0x0022ED40 | VA: 0x0062ED40 | code: same
 // called by: FilterRoomInit
 //======================================================================
-void __cdecl Filter01RoomInit()
+void Filter01RoomInit()
 {
   filter01_buff = 0;
   cLightMgr::getEnvPtr(&LightMgr)->FocusLevel_2D = 0;
@@ -56,43 +56,43 @@ void __cdecl Filter01RoomInit()
 // 1.1.0 FO: 0x0022E180 | RVA: 0x0022ED80 | VA: 0x0062ED80 | code: same
 // address taken by: Filter01Trans
 //======================================================================
-void __cdecl Filter01Render(FIL01FREE *pFree)
+void Filter01Render(FIL01FREE *pFree)
 {
-  void *DrawTmpBufAddr; // eax
-  uint8_t focusType_D; // al
-  int v3; // ecx
-  int v4; // esi
-  int v5; // edi
-  double v6; // st7
-  u8 v7; // si
-  float b; // [esp+4h] [ebp-D0h]
-  float l; // [esp+8h] [ebp-CCh]
-  float la; // [esp+8h] [ebp-CCh]
-  float r; // [esp+Ch] [ebp-C8h]
-  float ra; // [esp+Ch] [ebp-C8h]
-  float rb; // [esp+Ch] [ebp-C8h]
-  float n; // [esp+10h] [ebp-C4h]
-  float v15; // [esp+20h] [ebp-B4h]
-  float distance_4; // [esp+24h] [ebp-B0h]
-  float v17; // [esp+2Ch] [ebp-A8h]
-  float v18; // [esp+2Ch] [ebp-A8h]
-  float v19; // [esp+2Ch] [ebp-A8h]
-  float v20; // [esp+2Ch] [ebp-A8h]
-  float v21; // [esp+2Ch] [ebp-A8h]
-  float a_4; // [esp+34h] [ebp-A0h]
-  float a_4a; // [esp+34h] [ebp-A0h]
-  float a_4b; // [esp+34h] [ebp-A0h]
-  float a_4c; // [esp+34h] [ebp-A0h]
-  float amb_colorb; // [esp+38h] [ebp-9Ch]
-  float amb_color; // [esp+38h] [ebp-9Ch]
-  float amb_colora; // [esp+38h] [ebp-9Ch]
-  float amb_colorc; // [esp+38h] [ebp-9Ch]
-  float amb_colord; // [esp+38h] [ebp-9Ch]
-  GXTexObj obj; // [esp+40h] [ebp-94h] BYREF
-  float m[4][4]; // [esp+60h] [ebp-74h] BYREF
-  float v33[3][4]; // [esp+A0h] [ebp-34h] BYREF
+  void *DrawTmpBufAddr;
+  uint8_t focusType;
+  int v3;
+  int v4;
+  int v5;
+  double amb_colorc2;
+  u8 v7;
+  float b;
+  float l;
+  float la;
+  float r;
+  float ra;
+  float rb;
+  float n;
+  float v15;
+  float distance;
+  float v17;
+  float v18;
+  float v19;
+  float v20;
+  float v21;
+  float a_4;
+  float a_4a;
+  float a_4b;
+  float a_4c;
+  float amb_colorb;
+  float amb_color;
+  float amb_colora;
+  float amb_colorc;
+  float amb_colord;
+  GXTexObj obj;
+  float m[4][4];
+  float mtx2[3][4];
 
-  distance_4 = 0.0;
+  distance = 0.0;
   DrawTmpBufAddr = (void *)GetDrawTmpBufAddr(6);
   filter01_buff = DrawTmpBufAddr;
   if ( !DrawTmpBufAddr )
@@ -101,7 +101,7 @@ void __cdecl Filter01Render(FIL01FREE *pFree)
   GXSetFog((GXFogType)0, 0.0, 0.0, ZNEAR, ZFAR, 0);
   GXSetCopyFilter_nullsub(Rmode.aa, Rmode.sample_pattern, 1u, &vfilter_603);
   GXSetTexCopySrc(0, 0, (int)Screen.width, (int)Screen.height);
-  GXSetTexCopyDst((unsigned int)(__int64)Screen.width >> 1, (unsigned int)(__int64)Screen.height >> 1, (GXTexFmt)6, 1);
+  GXSetTexCopyDst((uint32_t)(int64_t)Screen.width >> 1, (uint32_t)(int64_t)Screen.height >> 1, (GXTexFmt)6, 1);
   j_j_GXCopyTex(filter01_buff, 0, 0);
   GXSetCopyFilter_nullsub(Rmode.aa, Rmode.sample_pattern, 1u, Rmode.vfilter);
   GXPixModeSync_nullsub();
@@ -110,8 +110,8 @@ void __cdecl Filter01Render(FIL01FREE *pFree)
   j_j_GXInitTexObj(
     &obj,
     filter01_buff,
-    (unsigned int)(__int64)Screen.width >> 1,
-    (unsigned int)(__int64)Screen.height >> 1,
+    (uint32_t)(int64_t)Screen.width >> 1,
+    (uint32_t)(int64_t)Screen.height >> 1,
     (GXTexFmt)6,
     8,
     0,
@@ -122,12 +122,12 @@ void __cdecl Filter01Render(FIL01FREE *pFree)
   GXSetColorUpdate(1);
   GXSetAlphaUpdate(0);
   GXSetCullMode((GXCullMode)0);
-  b = (float)(unsigned int)(__int64)Screen.height;
-  r = (float)(unsigned int)(__int64)Screen.width;
+  b = (float)(uint32_t)(int64_t)Screen.height;
+  r = (float)(uint32_t)(int64_t)Screen.width;
   C_MTXOrtho(m, 0.0, b, 0.0, r, 0.0, -65536.0);
   GXSetProjection(m, (GXProjectionType)1);
-  PSMTXIdentity(v33);
-  GXLoadPosMtxImm(v33, 0);
+  PSMTXIdentity(mtx2);
+  GXLoadPosMtxImm(mtx2, 0);
   GXSetCurrentMtx(0);
   GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
   GXSetNumTevStages(1u);
@@ -165,40 +165,40 @@ void __cdecl Filter01Render(FIL01FREE *pFree)
   {
     GXSetZMode(1, (GXCompare)3, 0);
 LABEL_7:
-    distance_4 = (float)pFree->distance_4;
+    distance = (float)pFree->distance_4;
     goto LABEL_8;
   }
   cLog::err_nullsubver(0, 0, "Filter01: [%d]invalid FocusMode.", pFree->focusMode_C);
 LABEL_8:
   amb_colorb = g_rateHeight * 448.0;
-  focusType_D = pFree->focusType_D;
-  v15 = 448.0 * (amb_colorb - (double)(unsigned int)dwBackBufferHeight) / (amb_colorb + amb_colorb);
-  if ( focusType_D )
+  focusType = pFree->focusType_D;
+  v15 = 448.0 * (amb_colorb - (double)(uint32_t)dwBackBufferHeight) / (amb_colorb + amb_colorb);
+  if ( focusType )
   {
-    if ( focusType_D == 1 )
+    if ( focusType == 1 )
     {
       v5 = 4;
       amb_colora = v15 + 0.0;
       do
       {
-        distance_4 = fc_z_plus_605 + distance_4;
-        if ( distance_4 > 65536.0 )
-          distance_4 = 65536.0;
+        distance = fc_z_plus_605 + distance;
+        if ( distance > 65536.0 )
+          distance = 65536.0;
         GXBegin(GX_QUADS, GX_VTXFMT0, 4u);
-        GXPosition3f32(0.0, amb_colora, distance_4);
+        GXPosition3f32(0.0, amb_colora, distance);
         GXColor4u8(0xFFu, 0xFFu, 0xFFu, 0x80u);
         GXTexCoord2f32(0.0, 0.0);
-        l = (float)(unsigned int)(__int64)Screen.width;
-        GXPosition3f32(l, amb_colora, distance_4);
+        l = (float)(uint32_t)(int64_t)Screen.width;
+        GXPosition3f32(l, amb_colora, distance);
         GXColor4u8(0xFFu, 0xFFu, 0xFFu, 0x80u);
         GXTexCoord2f32(1.0, 0.0);
-        la = (float)(unsigned int)(__int64)Screen.width;
-        v19 = (double)(unsigned int)(__int64)Screen.height - v15;
-        GXPosition3f32(la, v19, distance_4);
+        la = (float)(uint32_t)(int64_t)Screen.width;
+        v19 = (double)(uint32_t)(int64_t)Screen.height - v15;
+        GXPosition3f32(la, v19, distance);
         GXColor4u8(0xFFu, 0xFFu, 0xFFu, 0x80u);
         GXTexCoord2f32(1.0, 1.0);
-        v20 = (double)(unsigned int)(__int64)Screen.height - v15;
-        GXPosition3f32(0.0, v20, distance_4);
+        v20 = (double)(uint32_t)(int64_t)Screen.height - v15;
+        GXPosition3f32(0.0, v20, distance);
         GXColor4u8(0xFFu, 0xFFu, 0xFFu, 0x80u);
         GXTexCoord2f32(0.0, 1.0);
         GXEnd(0xE);
@@ -209,16 +209,16 @@ LABEL_8:
       {
         v21 = pFree->alphaLevel_8 - 1.0;
         amb_colorc = v21 * 25.0;
-        v6 = amb_colorc;
+        amb_colorc2 = amb_colorc;
         if ( amb_colorc > 255.0 )
-          v6 = (float)255.0;
-        if ( v6 > 0.0 )
+          amb_colorc2 = 255.0f;
+        if ( amb_colorc2 > 0.0 )
         {
           GXSetCopyFilter_nullsub(Rmode.aa, Rmode.sample_pattern, 1u, &vfilter_606);
           GXSetTexCopySrc(0, 0, (int)Screen.width, (int)Screen.height);
           GXSetTexCopyDst(
-            (unsigned int)(__int64)Screen.width >> 1,
-            (unsigned int)(__int64)Screen.height >> 1,
+            (uint32_t)(int64_t)Screen.width >> 1,
+            (uint32_t)(int64_t)Screen.height >> 1,
             (GXTexFmt)6,
             1);
           j_j_GXCopyTex(filter01_buff, 0, 0);
@@ -227,22 +227,22 @@ LABEL_8:
           GXInvalidateTexAll_nullsub();
           GXBegin(GX_QUADS, GX_VTXFMT0, 4u);
           amb_colord = v15 + 0.25;
-          GXPosition3f32(0.25, amb_colord, distance_4);
-          v7 = (int)v6;
+          GXPosition3f32(0.25, amb_colord, distance);
+          v7 = (int)amb_colorc2;
           GXColor4u8(0xFFu, 0xFFu, 0xFFu, v7);
           GXTexCoord2f32(0.0, 0.0);
-          a_4 = (double)(unsigned int)(__int64)Screen.width + 0.25;
-          GXPosition3f32(a_4, amb_colord, distance_4);
+          a_4 = (double)(uint32_t)(int64_t)Screen.width + 0.25;
+          GXPosition3f32(a_4, amb_colord, distance);
           GXColor4u8(0xFFu, 0xFFu, 0xFFu, v7);
           GXTexCoord2f32(1.0, 0.0);
-          a_4a = (double)(unsigned int)(__int64)Screen.height + 0.25 - v15;
+          a_4a = (double)(uint32_t)(int64_t)Screen.height + 0.25 - v15;
           n = a_4a;
-          a_4b = (double)(unsigned int)(__int64)Screen.width + 0.25;
-          GXPosition3f32(a_4b, n, distance_4);
+          a_4b = (double)(uint32_t)(int64_t)Screen.width + 0.25;
+          GXPosition3f32(a_4b, n, distance);
           GXColor4u8(0xFFu, 0xFFu, 0xFFu, v7);
           GXTexCoord2f32(1.0, 1.0);
-          a_4c = (double)(unsigned int)(__int64)Screen.height + 0.25 - v15;
-          GXPosition3f32(0.25, a_4c, distance_4);
+          a_4c = (double)(uint32_t)(int64_t)Screen.height + 0.25 - v15;
+          GXPosition3f32(0.25, a_4c, distance);
           GXColor4u8(0xFFu, 0xFFu, 0xFFu, v7);
           GXTexCoord2f32(0.0, 1.0);
           GXEnd(0xE);
@@ -253,20 +253,20 @@ LABEL_8:
   else
   {
     v3 = 4;
-    switch ( (unsigned __int8)(int)pFree->alphaLevel_8 )
+    switch ( (uint8_t)(int)pFree->alphaLevel_8 )
     {
-      case 0u:
+      case 0:
         v3 = 0;
         break;
-      case 1u:
-      case 2u:
-      case 3u:
+      case 1:
+      case 2:
+      case 3:
         v3 = 1;
         break;
-      case 4u:
+      case 4:
         v3 = 2;
         break;
-      case 5u:
+      case 5:
         v3 = 3;
         break;
       default:
@@ -278,24 +278,24 @@ LABEL_8:
       amb_color = v15 + 0.0;
       do
       {
-        distance_4 = fc_z_plus_604 + distance_4;
-        if ( distance_4 > 65536.0 )
-          distance_4 = 65536.0;
+        distance = fc_z_plus_604 + distance;
+        if ( distance > 65536.0 )
+          distance = 65536.0;
         GXBegin(GX_TRIANGLEFAN, GX_VTXFMT0, 4u);
-        GXPosition3f32(0.0, amb_color, distance_4);
+        GXPosition3f32(0.0, amb_color, distance);
         GXColor4u8(0xFFu, 0xFFu, 0xFFu, 0x80u);
         GXTexCoord2f32(0.0, 0.0);
-        ra = (float)(unsigned int)(__int64)Screen.width;
-        GXPosition3f32(ra, amb_color, distance_4);
+        ra = (float)(uint32_t)(int64_t)Screen.width;
+        GXPosition3f32(ra, amb_color, distance);
         GXColor4u8(0xFFu, 0xFFu, 0xFFu, 0x80u);
         GXTexCoord2f32(1.0, 0.0);
-        rb = (float)(unsigned int)(__int64)Screen.width;
-        v17 = (double)(unsigned int)(__int64)Screen.height - v15;
-        GXPosition3f32(rb, v17, distance_4);
+        rb = (float)(uint32_t)(int64_t)Screen.width;
+        v17 = (double)(uint32_t)(int64_t)Screen.height - v15;
+        GXPosition3f32(rb, v17, distance);
         GXColor4u8(0xFFu, 0xFFu, 0xFFu, 0x80u);
         GXTexCoord2f32(1.0, 1.0);
-        v18 = (double)(unsigned int)(__int64)Screen.height - v15;
-        GXPosition3f32(0.0, v18, distance_4);
+        v18 = (double)(uint32_t)(int64_t)Screen.height - v15;
+        GXPosition3f32(0.0, v18, distance);
         GXColor4u8(0xFFu, 0xFFu, 0xFFu, 0x80u);
         GXTexCoord2f32(0.0, 1.0);
         GXEnd(0xE);
@@ -308,11 +308,6 @@ LABEL_8:
   GXSetAlphaUpdate(1);
   cLightMgr::setFog(&LightMgr);
 }
-// 663B: using guessed type int __cdecl j_DCInvalidateRange_nullsub(_DWORD, _DWORD);
-// 8062AC: using guessed type float fc_z_plus_605;
-// 8062B0: using guessed type float fc_z_plus_604;
-// CBDD3C: using guessed type float g_rateHeight;
-// CEDA98: using guessed type int dwBackBufferHeight;
 
 //======================================================================
 // Filter01SetParam
@@ -320,7 +315,7 @@ LABEL_8:
 // 1.1.0 FO: 0x0022F530 | RVA: 0x00230130 | VA: 0x00630130 | code: same
 // called by: Filter01SetParam_CamZ, FocusAnimation::move
 //======================================================================
-void __cdecl Filter01SetParam(uint8_t FocusMode, float FocusLevel, int FocusZ, uint8_t FocusType)
+void Filter01SetParam(uint8_t FocusMode, float FocusLevel, int FocusZ, uint8_t FocusType)
 {
   if ( FocusMode )
   {
@@ -346,9 +341,9 @@ void __cdecl Filter01SetParam(uint8_t FocusMode, float FocusLevel, int FocusZ, u
 // 1.1.0 FO: 0x0022F5B0 | RVA: 0x002301B0 | VA: 0x006301B0 | code: same
 // called by: FilterTrans
 //======================================================================
-void __cdecl Filter01Trans()
+void Filter01Trans()
 {
-  cLightEnv *EnvPtr; // eax
+  cLightEnv *EnvPtr;
 
   if ( Render_checkBlurPermission() )
   {
@@ -388,37 +383,35 @@ LABEL_6:
 // 1.1.0 FO: 0x0022F6F0 | RVA: 0x002302F0 | VA: 0x006302F0 | code: same
 // called by: Event::FocusMove
 //======================================================================
-void __cdecl Filter01SetParam_CamZ(uint8_t FocusMode, float FocusLevel, float Ze, uint8_t FocusType)
+void Filter01SetParam_CamZ(uint8_t FocusMode, float FocusLevel, float Ze, uint8_t FocusType)
 {
-  double v4; // st7
-  double v5; // st5
-  double v6; // st7
-  double v7; // st4
-  double v8; // st7
-  float FocusZ_4; // [esp+10h] [ebp-8h]
-  float FocusZ_4a; // [esp+10h] [ebp-8h]
-  float FocusZ_4b; // [esp+10h] [ebp-8h]
-  float Zea; // [esp+28h] [ebp+10h]
-  float Zeb; // [esp+28h] [ebp+10h]
-  float Zec; // [esp+28h] [ebp+10h]
+  double FocusZ;
+  double v5;
+  double FocusZ_4a2;
+  double v7;
+  double Zea2;
+  float FocusZ_4;
+  float FocusZ_4a;
+  float FocusZ_4b;
+  float Zea;
+  float Zeb;
+  float Zec;
 
   if ( 0.0 == Ze )
     Ze = 0.0099999998;
   Zea = Ze * -1.0;
   FocusZ_4 = 1.0 / (ZFAR - ZNEAR);
-  v4 = FocusZ_4;
+  FocusZ = FocusZ_4;
   FocusZ_4a = -(ZFAR * ZNEAR * FocusZ_4);
-  v5 = v4 * -ZNEAR;
-  v6 = FocusZ_4a;
+  v5 = FocusZ * -ZNEAR;
+  FocusZ_4a2 = FocusZ_4a;
   FocusZ_4b = v5;
-  v7 = v6;
-  v8 = Zea;
+  v7 = FocusZ_4a2;
+  Zea2 = Zea;
   Zeb = FocusZ_4b * Zea + v7;
-  Zec = Zeb * Zscale_615 * (1.0 / -v8) + Zoffset_616;
-  Filter01SetParam(FocusMode, FocusLevel, (__int64)(Zec * 65535.0), FocusType);
+  Zec = Zeb * Zscale_615 * (1.0 / -Zea2) + Zoffset_616;
+  Filter01SetParam(FocusMode, FocusLevel, (int64_t)(Zec * 65535.0), FocusType);
 }
-// 8062CC: using guessed type float Zoffset_616;
-// 8062D0: using guessed type float Zscale_615;
 
 //======================================================================
 // dynInit_flt_8590A8_plusPi_6FD7B0
@@ -431,6 +424,4 @@ void dynInit_flt_8590A8_plusPi_6FD7B0()
 {
   flt_8590A8 = flt_8062D8 + 3.141592741012573;
 }
-// 8062D8: using guessed type float flt_8062D8;
-// 8590A8: using guessed type float flt_8590A8;
 

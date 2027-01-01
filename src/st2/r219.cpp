@@ -75,41 +75,42 @@ float flt_87CDB8; // weak | EXE VA 0x00C79538 (1.1.0: 0x00C7CDB8) VERIFIED
 // 1.1.0 FO: 0x00472EA0 | RVA: 0x00473AA0 | VA: 0x00873AA0 | code: changed
 // GameCube name: toroko_go
 // address taken by: R219Init
+// call: void __usercall R219_toroko_go(int a1@<esi>, int a2)
 //======================================================================
-void __usercall R219_toroko_go(int a1@<esi>, int a2)
+void R219_toroko_go(int a1, int a2)
 {
-  cPlayer *v2; // edi
-  cObj *v3; // esi
-  cObjScr *ObjPtr; // eax
-  cObjScr *v5; // eax
-  float v6; // ecx
-  float v7; // edx
-  cPlayer *v8; // edi
-  cSubChar *v9; // edi
-  double v10; // st7
-  GLOBAL_WK *v11; // edx
-  cSubChar *v12; // ecx
-  double v13; // st6
-  double v14; // st7
-  cPlayer *v16; // [esp+3Ch] [ebp-2Ch]
-  float v17; // [esp+40h] [ebp-28h]
-  float e_col; // [esp+44h] [ebp-24h]
-  float v19; // [esp+48h] [ebp-20h]
-  float v20; // [esp+48h] [ebp-20h]
-  float v21; // [esp+48h] [ebp-20h]
-  float v22; // [esp+48h] [ebp-20h]
-  float v23; // [esp+48h] [ebp-20h]
-  float v24; // [esp+48h] [ebp-20h]
-  float v25; // [esp+48h] [ebp-20h]
-  float v26; // [esp+48h] [ebp-20h]
-  Vec newAng; // [esp+4Ch] [ebp-1Ch] BYREF
-  Vec newPos; // [esp+58h] [ebp-10h] BYREF
+  cPlayer *player;
+  cObj *obj;
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  float v6;
+  float v7;
+  cPlayer *player2;
+  cSubChar *partner;
+  double v10;
+  GLOBAL_WK *game;
+  cSubChar *partner2;
+  double e_col2;
+  double e_col3;
+  cPlayer *player3;
+  float v17;
+  float e_col;
+  float v19;
+  float deltaTime;
+  float v21;
+  float deltaTime2;
+  float v23;
+  float deltaTime3;
+  float v25;
+  float deltaTime4;
+  Vec newAng;
+  Vec newPos;
 
-  v2 = pPL;
-  v16 = pPL;
+  player = pPL;
+  player3 = pPL;
   if ( CheckDoorJumpWithAshley() )
   {
-    v3 = SetObjSmd(
+    obj = SetObjSmd(
            (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x22],
            (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x23],
            &vecZero,
@@ -118,8 +119,8 @@ void __usercall R219_toroko_go(int a1@<esi>, int a2)
            1);
     ObjPtr = SmdGetObjPtr(0x18);
     ObjPtr->be_flag_4 &= ~2u;
-    v5 = SmdGetObjPtr(0x19);
-    v5->be_flag_4 &= ~2u;
+    scrObj = SmdGetObjPtr(0x19);
+    scrObj->be_flag_4 &= ~2u;
     if ( a2 )
     {
       newPos = *(Vec *)byte_826920;
@@ -135,26 +136,26 @@ void __usercall R219_toroko_go(int a1@<esi>, int a2)
     newAng.z = 0.0;
     newAng.y = v7;
     newAng.x = v6;
-    v3->be_flag_4 |= 0x20u;
+    obj->be_flag_4 |= 0x20u;
     SceEventStart(0);
     SndStrReq(1, 0xE4, 0x80000003, 0, 0, 0.0);
-    ((void (__thiscall *)(cPlayer *, int, int))v2->setRightHand)(v2, 1, a1);
-    cPlWep::setTrans(v2->Wep_7D8, 0, 0);
+    ((void (__thiscall *)(cPlayer *, int, int))player->setRightHand)(player, 1, a1);
+    cPlWep::setTrans(player->Wep_7D8, 0, 0);
     PlSetHand(1u, 0);
     SubCharCtrl(SCC_AUX_MOT, 0);
     if ( pSUB )
       pSUB->beginEvent(pSUB, 0);
-    v8 = pPL;
+    player2 = pPL;
     cModel::setPos(pPL, &newPos);
-    cModel::setAng(v8, &newAng);
+    cModel::setAng(player2, &newAng);
     if ( pSUB )
     {
-      v9 = pSUB;
+      partner = pSUB;
       cModel::setPos(pSUB, &newPos);
-      cModel::setAng(v9, &newAng);
+      cModel::setAng(partner, &newAng);
     }
-    cModel::setPos(v3, &newPos);
-    cModel::setAng(v3, &newAng);
+    cModel::setPos(obj, &newPos);
+    cModel::setAng(obj, &newAng);
     pPL->setNoSuspend(pPL, 1);
     if ( pSUB )
       pSUB->setNoSuspend(pSUB, 1);
@@ -177,80 +178,80 @@ void __usercall R219_toroko_go(int a1@<esi>, int a2)
         (MOTION_FLAGS_mb)1u,
         0.0,
         0);
-    cModel::motionSet(v3, (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x21]), 0xAu, 0, (MOTION_FLAGS_mb)1u, 0);
+    cModel::motionSet(obj, (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x21]), 0xAu, 0, (MOTION_FLAGS_mb)1u, 0);
     v10 = 0.0;
-    v11 = pG;
+    game = pG;
     e_col = 0.0;
     while ( 1 )
     {
       v17 = v10;
       if ( v17 >= 115.0 )
         break;
-      if ( v11->subCostume_4FCB == 2 )
+      if ( game->subCostume_4FCB == 2 )
       {
-        v12 = pSUB;
-        v13 = e_col;
+        partner2 = pSUB;
+        e_col2 = e_col;
         if ( pSUB )
         {
-          v19 = v11->deltaTime_70 + 1.0;
-          if ( v19 <= v13 )
+          v19 = game->deltaTime_70 + 1.0;
+          if ( v19 <= e_col2 )
           {
-            v14 = e_col;
+            e_col3 = e_col;
           }
           else
           {
-            v14 = e_col;
-            v20 = 1.0 - v11->deltaTime_70;
-            if ( v20 < (double)e_col )
+            e_col3 = e_col;
+            deltaTime = 1.0 - game->deltaTime_70;
+            if ( deltaTime < (double)e_col )
             {
               SndCall(8u, 0x43u, &pSUB->pos_94, pSUB->id_100, 0, 0);
-              v11 = pG;
-              v12 = pSUB;
-              v14 = e_col;
+              game = pG;
+              partner2 = pSUB;
+              e_col3 = e_col;
             }
           }
-          v21 = v11->deltaTime_70 + 15.0;
-          if ( v21 > v14 )
+          v21 = game->deltaTime_70 + 15.0;
+          if ( v21 > e_col3 )
           {
-            v22 = 15.0 - v11->deltaTime_70;
-            if ( v22 < v14 )
+            deltaTime2 = 15.0 - game->deltaTime_70;
+            if ( deltaTime2 < e_col3 )
             {
-              SndCall(8u, 0x43u, &v12->pos_94, v12->id_100, 0, 0);
-              v11 = pG;
-              v12 = pSUB;
-              v14 = e_col;
+              SndCall(8u, 0x43u, &partner2->pos_94, partner2->id_100, 0, 0);
+              game = pG;
+              partner2 = pSUB;
+              e_col3 = e_col;
             }
           }
-          v23 = v11->deltaTime_70 + 30.0;
-          if ( v23 > v14 )
+          v23 = game->deltaTime_70 + 30.0;
+          if ( v23 > e_col3 )
           {
-            v24 = 30.0 - v11->deltaTime_70;
-            if ( v24 < v14 )
+            deltaTime3 = 30.0 - game->deltaTime_70;
+            if ( deltaTime3 < e_col3 )
             {
-              SndCall(8u, 0x43u, &v12->pos_94, v12->id_100, 0, 0);
-              v11 = pG;
-              v12 = pSUB;
-              v14 = e_col;
+              SndCall(8u, 0x43u, &partner2->pos_94, partner2->id_100, 0, 0);
+              game = pG;
+              partner2 = pSUB;
+              e_col3 = e_col;
             }
           }
-          v25 = v11->deltaTime_70 + 60.0;
-          if ( v25 <= v14 || (v26 = 60.0 - v11->deltaTime_70, v26 >= v14) )
+          v25 = game->deltaTime_70 + 60.0;
+          if ( v25 <= e_col3 || (deltaTime4 = 60.0 - game->deltaTime_70, deltaTime4 >= e_col3) )
           {
-            e_col = v14 + v11->deltaTime_70;
+            e_col = e_col3 + game->deltaTime_70;
           }
           else
           {
-            SndCall(8u, 0x4Bu, &v12->pos_94, v12->id_100, 0, 0);
+            SndCall(8u, 0x4Bu, &partner2->pos_94, partner2->id_100, 0, 0);
             e_col = e_col + pG->deltaTime_70;
           }
         }
         else
         {
-          e_col = v13 + v11->deltaTime_70;
+          e_col = e_col2 + game->deltaTime_70;
         }
       }
       SceSleep(1u);
-      v11 = pG;
+      game = pG;
       v10 = pG->deltaTime_70 + v17;
     }
     SndCall(6u, 3u, &pPL->pos_94, 0, 0, 0);
@@ -263,8 +264,8 @@ void __usercall R219_toroko_go(int a1@<esi>, int a2)
       pSUB->setNoSuspend(pSUB, 0);
     SceEventEnd(0);
     PlSetHand(0, 0);
-    v16->setRightHand(v16, 1);
-    cPlWep::setTrans(v16->Wep_7D8, 1, 0);
+    player3->setRightHand(player3, 1);
+    cPlWep::setTrans(player3->Wep_7D8, 1, 0);
     if ( a2 )
     {
       SceAtDataReset(3u);
@@ -297,38 +298,39 @@ void __usercall R219_toroko_go(int a1@<esi>, int a2)
 // 1.1.0 FO: 0x00473540 | RVA: 0x00474140 | VA: 0x00874140 | code: changed
 // GameCube name: toroko_ret
 // address taken by: R219Init
+// call: void __usercall R219_toroko_ret(int a1@<edi>, int a2@<esi>, void *a3)
 //======================================================================
-void __usercall R219_toroko_ret(int a1@<edi>, int a2@<esi>, void *a3)
+void R219_toroko_ret(int a1, int a2, void *a3)
 {
-  cPlayer *v3; // ebx
-  cObj *v4; // esi
-  cObjScr *ObjPtr; // eax
-  cObjScr *v6; // eax
-  float x; // ecx
-  float y; // edx
-  float z; // eax
-  cPlayer *v10; // edi
-  cSubChar *v11; // edi
-  GLOBAL_WK *v12; // edx
-  double i; // st7
-  cSubChar *v14; // ecx
-  double v15; // st6
-  double v16; // st7
-  cObjScr *v17; // eax
-  cObjScr *v18; // eax
-  double v19; // st7
-  double v20; // st6
-  float v22; // [esp+30h] [ebp-34h]
-  float v23; // [esp+34h] [ebp-30h]
-  float v24; // [esp+38h] [ebp-2Ch]
-  float v25; // [esp+38h] [ebp-2Ch]
-  float v26; // [esp+38h] [ebp-2Ch]
-  float v27; // [esp+38h] [ebp-2Ch]
-  Vec newAng; // [esp+3Ch] [ebp-28h] BYREF
-  Vec newPos; // [esp+48h] [ebp-1Ch] BYREF
-  Vec v30; // [esp+54h] [ebp-10h] BYREF
+  cPlayer *player;
+  cObj *obj;
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  float x;
+  float y;
+  float z;
+  cPlayer *player2;
+  cSubChar *partner;
+  GLOBAL_WK *game;
+  double i;
+  cSubChar *partner2;
+  double v15;
+  double v16;
+  cObjScr *scrObj2;
+  cObjScr *scrObj3;
+  double v19;
+  double v20;
+  float i2;
+  float v23;
+  float v24;
+  float deltaTime;
+  float v26;
+  float deltaTime2;
+  Vec newAng;
+  Vec newPos;
+  Vec vec2;
 
-  v3 = pPL;
+  player = pPL;
   if ( !CheckDoorJumpWithAshley() )
   {
     MessageControl::MesSet(
@@ -342,26 +344,26 @@ void __usercall R219_toroko_ret(int a1@<edi>, int a2@<esi>, void *a3)
       5);
     return;
   }
-  v4 = SetObjSmd(
+  obj = SetObjSmd(
          (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x22],
          (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x23],
          &vecZero,
          &vecZero,
          0x10u,
          1);
-  v30.x = 0.0;
-  v30.y = -0.07;
-  v30.z = 0.0;
+  vec2.x = 0.0;
+  vec2.y = -0.07;
+  vec2.z = 0.0;
   ObjPtr = SmdGetObjPtr(0x18);
   ObjPtr->be_flag_4 &= ~2u;
-  v6 = SmdGetObjPtr(0x19);
-  v6->be_flag_4 &= ~2u;
+  scrObj = SmdGetObjPtr(0x19);
+  scrObj->be_flag_4 &= ~2u;
   if ( a3 )
   {
     newPos = *(Vec *)byte_82693C;
-    x = v30.x;
-    y = v30.y;
-    z = v30.z;
+    x = vec2.x;
+    y = vec2.y;
+    z = vec2.z;
   }
   else
   {
@@ -373,27 +375,27 @@ void __usercall R219_toroko_ret(int a1@<edi>, int a2@<esi>, void *a3)
   newAng.z = z;
   newAng.y = y;
   newAng.x = x;
-  v4->be_flag_4 |= 0x20u;
+  obj->be_flag_4 |= 0x20u;
   SceEventStart(0);
   SndStrReq(1, 0xE5, 0x80000003, 0, 0, 0.0);
-  ((void (__thiscall *)(cPlayer *, int, int, int))v3->setRightHand)(v3, 1, a1, a2);
-  cPlWep::setTrans(v3->Wep_7D8, 0, 0);
+  ((void (__thiscall *)(cPlayer *, int, int, int))player->setRightHand)(player, 1, a1, a2);
+  cPlWep::setTrans(player->Wep_7D8, 0, 0);
   PlSetHand(1u, 0);
   SceSleep(1u);
   SubCharCtrl(SCC_AUX_MOT, 0);
   if ( pSUB )
     pSUB->beginEvent(pSUB, 0);
-  v10 = pPL;
+  player2 = pPL;
   cModel::setPos(pPL, &newPos);
-  cModel::setAng(v10, &newAng);
+  cModel::setAng(player2, &newAng);
   if ( pSUB )
   {
-    v11 = pSUB;
+    partner = pSUB;
     cModel::setPos(pSUB, &newPos);
-    cModel::setAng(v11, &newAng);
+    cModel::setAng(partner, &newAng);
   }
-  cModel::setPos(v4, &newPos);
-  cModel::setAng(v4, &newAng);
+  cModel::setPos(obj, &newPos);
+  cModel::setAng(obj, &newAng);
   pPL->setNoSuspend(pPL, 1);
   if ( pSUB )
     pSUB->setNoSuspend(pSUB, 1);
@@ -416,24 +418,24 @@ void __usercall R219_toroko_ret(int a1@<edi>, int a2@<esi>, void *a3)
       (MOTION_FLAGS_mb)1u,
       0.0,
       0);
-  cModel::motionSet(v4, (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x26]), 0xAu, 0, (MOTION_FLAGS_mb)1u, 0);
+  cModel::motionSet(obj, (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x26]), 0xAu, 0, (MOTION_FLAGS_mb)1u, 0);
   SceSleep(0x14u);
   SndCall(6u, 3u, &pPL->pos_94, 0, 0, 0);
   SndCall(6u, 4u, &pPL->pos_94, 0, 0, 0);
-  v12 = pG;
+  game = pG;
   v23 = 20.0;
-  for ( i = 0.0; ; i = pG->deltaTime_70 + v22 )
+  for ( i = 0.0; ; i = pG->deltaTime_70 + i2 )
   {
-    v22 = i;
-    if ( v22 >= 140.0 )
+    i2 = i;
+    if ( i2 >= 140.0 )
       break;
-    if ( v12->subCostume_4FCB == 2 )
+    if ( game->subCostume_4FCB == 2 )
     {
-      v14 = pSUB;
+      partner2 = pSUB;
       v15 = v23;
       if ( pSUB )
       {
-        v24 = v12->deltaTime_70 + 108.0;
+        v24 = game->deltaTime_70 + 108.0;
         if ( v24 <= v15 )
         {
           v16 = v23;
@@ -441,33 +443,33 @@ void __usercall R219_toroko_ret(int a1@<edi>, int a2@<esi>, void *a3)
         else
         {
           v16 = v23;
-          v25 = 108.0 - v12->deltaTime_70;
-          if ( v25 < (double)v23 )
+          deltaTime = 108.0 - game->deltaTime_70;
+          if ( deltaTime < (double)v23 )
           {
             SndCall(8u, 0x4Bu, &pSUB->pos_94, pSUB->id_100, 0, 0);
-            v12 = pG;
-            v14 = pSUB;
+            game = pG;
+            partner2 = pSUB;
             v16 = v23;
           }
         }
-        v26 = v12->deltaTime_70 + 145.0;
-        if ( v26 <= v16 || (v27 = 145.0 - v12->deltaTime_70, v27 >= v16) )
+        v26 = game->deltaTime_70 + 145.0;
+        if ( v26 <= v16 || (deltaTime2 = 145.0 - game->deltaTime_70, deltaTime2 >= v16) )
         {
-          v23 = v16 + v12->deltaTime_70;
+          v23 = v16 + game->deltaTime_70;
         }
         else
         {
-          SndCall(8u, 0x43u, &v14->pos_94, v14->id_100, 0, 0);
+          SndCall(8u, 0x43u, &partner2->pos_94, partner2->id_100, 0, 0);
           v23 = v23 + pG->deltaTime_70;
         }
       }
       else
       {
-        v23 = v15 + v12->deltaTime_70;
+        v23 = v15 + game->deltaTime_70;
       }
     }
     SceSleep(1u);
-    v12 = pG;
+    game = pG;
   }
   pPL->setNoSuspend(pPL, 0);
   if ( pSUB )
@@ -475,60 +477,60 @@ void __usercall R219_toroko_ret(int a1@<edi>, int a2@<esi>, void *a3)
     pSUB->setNoSuspend(pSUB, 0);
     pSUB->endEvent(pSUB, 0);
   }
-  cObjMgr::destroy(&ObjMgr, v4);
-  v17 = SmdGetObjPtr(0x18);
-  v17->be_flag_4 |= 2u;
-  v18 = SmdGetObjPtr(0x19);
-  v18->be_flag_4 |= 2u;
+  cObjMgr::destroy(&ObjMgr, obj);
+  scrObj2 = SmdGetObjPtr(0x18);
+  scrObj2->be_flag_4 |= 2u;
+  scrObj3 = SmdGetObjPtr(0x19);
+  scrObj3->be_flag_4 |= 2u;
   SceEventEnd(0);
   PlSetHand(0, 0);
-  v3->setRightHand(v3, 1);
-  cPlWep::setTrans(v3->Wep_7D8, 1, 0);
+  player->setRightHand(player, 1);
+  cPlWep::setTrans(player->Wep_7D8, 1, 0);
   if ( a3 )
   {
-    v30.x = 0.0;
-    v30.y = 0.0;
-    v30.z = -6314.0;
-    cModel::setPos(pPL, &v30);
-    v30.x = 0.0;
-    v30.y = 0.0;
-    v30.z = 0.0;
-    cModel::setAng(pPL, &v30);
+    vec2.x = 0.0;
+    vec2.y = 0.0;
+    vec2.z = -6314.0;
+    cModel::setPos(pPL, &vec2);
+    vec2.x = 0.0;
+    vec2.y = 0.0;
+    vec2.z = 0.0;
+    cModel::setAng(pPL, &vec2);
     if ( pSUB )
     {
-      v30.x = -593.0;
-      v30.y = 0.0;
-      v30.z = -7130.0;
-      cModel::setPos(pSUB, &v30);
+      vec2.x = -593.0;
+      vec2.y = 0.0;
+      vec2.z = -7130.0;
+      cModel::setPos(pSUB, &vec2);
       v19 = 0.0;
-      v30.x = 0.0;
+      vec2.x = 0.0;
       v20 = 0.30000001;
       goto LABEL_35;
     }
   }
   else
   {
-    v30.x = -78700.0;
-    v30.y = 0.0;
-    v30.z = -351315.0;
-    cModel::setPos(pPL, &v30);
-    v30.x = 0.0;
-    v30.y = 3.02;
-    v30.z = 0.0;
-    cModel::setAng(pPL, &v30);
+    vec2.x = -78700.0;
+    vec2.y = 0.0;
+    vec2.z = -351315.0;
+    cModel::setPos(pPL, &vec2);
+    vec2.x = 0.0;
+    vec2.y = 3.02;
+    vec2.z = 0.0;
+    cModel::setAng(pPL, &vec2);
     if ( pSUB )
     {
-      v30.x = -79287.0;
-      v30.y = 0.0;
-      v30.z = -351366.0;
-      cModel::setPos(pSUB, &v30);
+      vec2.x = -79287.0;
+      vec2.y = 0.0;
+      vec2.z = -351366.0;
+      cModel::setPos(pSUB, &vec2);
       v19 = 0.0;
-      v30.x = 0.0;
+      vec2.x = 0.0;
       v20 = -3.02;
 LABEL_35:
-      v30.y = v20;
-      v30.z = v19;
-      cModel::setAng(pSUB, &v30);
+      vec2.y = v20;
+      vec2.z = v19;
+      cModel::setAng(pSUB, &vec2);
     }
   }
   SubCharCtrl(SCC_CHASE, 1u);
@@ -544,27 +546,27 @@ LABEL_35:
 //======================================================================
 void r219_openShelf()
 {
-  cObjScr *ObjPtr; // eax
-  cModel *v1; // esi
-  cParts *childParts_F4; // ecx
+  cObjScr *ObjPtr;
+  cModel *model;
+  cParts *childParts;
 
   OpenBoxMain(OpenBoxFall, 0, 0x15, 0x17, 0xFFFFFFFF, 0xFFFFFFFF);
   ObjPtr = SmdGetObjPtr(0x17);
-  v1 = ObjPtr;
+  model = ObjPtr;
   if ( ObjPtr )
   {
-    childParts_F4 = ObjPtr->childParts_F4;
+    childParts = ObjPtr->childParts_F4;
     ObjPtr->pos_94.x = -85522.0;
     ObjPtr->pos_94.y = 45.0;
     ObjPtr->pos_94.z = -353737.0;
     ObjPtr->ang_A0.x = 1.28598;
     ObjPtr->ang_A0.y = -0.071999997;
     ObjPtr->ang_A0.z = 1.57173;
-    childParts_F4->ang_A0.x = 0.0;
+    childParts->ang_A0.x = 0.0;
     ObjPtr->childParts_F4->ang_A0.y = 0.0;
     ObjPtr->childParts_F4->ang_A0.z = 0.0;
     cModel::setPos(ObjPtr, &ObjPtr->pos_94);
-    cModel::setAng(v1, &v1->ang_A0);
+    cModel::setAng(model, &model->ang_A0);
   }
   SmdSetTrans(0x2D, 0);
 }
@@ -577,27 +579,27 @@ void r219_openShelf()
 //======================================================================
 void r219_openedShelf()
 {
-  cObjScr *ObjPtr; // eax
-  cModel *v1; // esi
-  cParts *childParts_F4; // ecx
+  cObjScr *ObjPtr;
+  cModel *model;
+  cParts *childParts;
 
   OpenBoxMain(OpenBoxFall, 1, 0x15, 0x17, 0xFFFFFFFF, 0xFFFFFFFF);
   ObjPtr = SmdGetObjPtr(0x17);
-  v1 = ObjPtr;
+  model = ObjPtr;
   if ( ObjPtr )
   {
-    childParts_F4 = ObjPtr->childParts_F4;
+    childParts = ObjPtr->childParts_F4;
     ObjPtr->pos_94.x = -85522.0;
     ObjPtr->pos_94.y = 45.0;
     ObjPtr->pos_94.z = -353737.0;
     ObjPtr->ang_A0.x = 1.28598;
     ObjPtr->ang_A0.y = -0.071999997;
     ObjPtr->ang_A0.z = 1.57173;
-    childParts_F4->ang_A0.x = 0.0;
+    childParts->ang_A0.x = 0.0;
     ObjPtr->childParts_F4->ang_A0.y = 0.0;
     ObjPtr->childParts_F4->ang_A0.z = 0.0;
     cModel::setPos(ObjPtr, &ObjPtr->pos_94);
-    cModel::setAng(v1, &v1->ang_A0);
+    cModel::setAng(model, &model->ang_A0);
   }
   SmdSetTrans(0x2D, 0);
 }
@@ -608,10 +610,10 @@ void r219_openedShelf()
 // 1.1.0 FO: 0x00473DA0 | RVA: 0x004749A0 | VA: 0x008749A0 | code: same
 // address taken by: prologSt2
 //======================================================================
-void __cdecl R219Init()
+void R219Init()
 {
-  GLOBAL_WK *v0; // ecx
-  WORD prevRoomId_4FB0; // ax
+  GLOBAL_WK *game;
+  WORD prevRoomId;
 
   pG->Flags_SYSTEM_0_54 &= ~SYS_SCISSOR_ON;
   g_R219_work = (int)mem_calloc(1u, 0, 0, 1, 0xDu);
@@ -621,8 +623,8 @@ void __cdecl R219Init()
   pPL->ot_type_12F = 1;
   SceAtDataSet_exec(2u, SCE_LEVEL_ANY, 0, R219_toroko_go, 0, 1u);
   SceAtDataSet_exec(3u, SCE_LEVEL_ANY, 0, R219_toroko_go, (void *)1, 1u);
-  v0 = pG;
-  if ( pG->prevRoomId_4FB0 != 0x219 )
+  game = pG;
+  if ( pG->prevRoomId_4FB0 != ROOM_R219 )
     goto LABEL_7;
   if ( pG->Part_4FAE == 1 )
   {
@@ -634,16 +636,15 @@ void __cdecl R219Init()
       goto LABEL_7;
     SceExec(0x14u, R219_toroko_ret, (void *)1, 0, SCE_PRIO_2, 0);
   }
-  v0 = pG;
+  game = pG;
 LABEL_7:
-  prevRoomId_4FB0 = v0->prevRoomId_4FB0;
-  if ( prevRoomId_4FB0 == 0x219 && v0->Part_4FAE == 2 || prevRoomId_4FB0 == 0x201 )
+  prevRoomId = game->prevRoomId_4FB0;
+  if ( prevRoomId == ROOM_R219 && game->Part_4FAE == 2 || prevRoomId == ROOM_R201 )
     SndRoomBgmStart(0, 0);
   SceSetItemEvent(4, 0x84, 1u, 3, r219_openShelf, r219_openedShelf, 0, 0);
   SceAtPtr(4u)->act_type_4A = ACT_CHECK;
 }
 // 474A4E: conditional instruction was optimized away because ax.2==219
-// 87CDB4: using guessed type int g_R219_work;
 
 //======================================================================
 // dynInit_flt_87CDB8_plusPi_700440
@@ -656,6 +657,4 @@ void dynInit_flt_87CDB8_plusPi_700440()
 {
   flt_87CDB8 = flt_826950 + 3.141592741012573;
 }
-// 826950: using guessed type float flt_826950;
-// 87CDB8: using guessed type float flt_87CDB8;
 

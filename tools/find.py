@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Search functions, globals, struct fields, constants, flags, items and rooms by name.
+Functions are also searched by their description, for example: find.py "drops? "
 
   python tools/find.py wepdm                 everything whose name contains "wepdm"
   python tools/find.py -k field hp_          only struct fields
@@ -77,7 +78,8 @@ def main():
     want = lambda k: a.kind in (None, k)
     if want("function"):
         report("functions", ["  VA %-8s FO %-8s %-8s %-46s %s:%s" % (r["VA"], r["FO"], r["address_trust"], r["function"], r["file"], r["line"])
-                             for r in re4db.load("functions") if rx.search(r["function"]) or rx.search(r["gamecube_name"])])
+                             + ("\n       " + r["description"] if r["description"] else "")
+                             for r in re4db.load("functions") if rx.search(r["function"]) or rx.search(r["gamecube_name"]) or rx.search(r["description"])])
     if want("global"):
         report("globals", ["  VA %-8s FO %-8s %-8s %s  (%s)" % (r["VA"], r["FO"], r["address_trust"], r["global"], r["type"])
                            for r in re4db.load("globals") if rx.search(r["global"])])

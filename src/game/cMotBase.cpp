@@ -9,8 +9,9 @@
 // FO: 0x001A0D90 | RVA: 0x001A1990 | VA: 0x005A1990 | address: VERIFIED
 // 1.1.0 FO: 0x001A0E70 | RVA: 0x001A1A70 | VA: 0x005A1A70 | code: same
 // called by: cPlayer::init0, cSubChar::cSubChar
+// call: __thiscall
 //======================================================================
-cMotBase *__thiscall cMotBase::cMotBase(cMotBase *this)
+cMotBase *cMotBase::cMotBase(cMotBase *this)
 {
   this->hokan_34 = 0xFF;
   this->pMod_0 = 0;
@@ -22,8 +23,9 @@ cMotBase *__thiscall cMotBase::cMotBase(cMotBase *this)
 // FO: 0x001A0DA0 | RVA: 0x001A19A0 | VA: 0x005A19A0 | address: VERIFIED
 // 1.1.0 FO: 0x001A0E80 | RVA: 0x001A1A80 | VA: 0x005A1A80 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cMotBase::set(cMotBase *this, cModel *pMod0, uint32_t mot0, Vec *pos0, Vec *ang0, uint8_t hokan0)
+void cMotBase::set(cMotBase *this, cModel *pMod0, uint32_t mot0, Vec *pos0, Vec *ang0, uint8_t hokan0)
 {
   this->pMod_0 = pMod0;
   this->pos_old_1C = *pos0;
@@ -39,8 +41,9 @@ void __thiscall cMotBase::set(cMotBase *this, cModel *pMod0, uint32_t mot0, Vec 
 // 1.1.0 FO: 0x001A0F00 | RVA: 0x001A1B00 | VA: 0x005A1B00 | code: same
 // GameCube name: cMotBase::set
 // called by: cSubChar::moveFance, pl_R1_Fall, pl_R1_Fance, pl_R1_LevelDown, pl_R1_LevelUp, subobjLadderClimb
+// call: __thiscall
 //======================================================================
-void __thiscall cMotBase::set_0(cMotBase *this, cModel *pMod0, Vec *pos0, Vec *ang0, uint8_t hokan0)
+void cMotBase::set_0(cMotBase *this, cModel *pMod0, Vec *pos0, Vec *ang0, uint8_t hokan0)
 {
   this->pMod_0 = pMod0;
   this->pos_old_1C = *pos0;
@@ -56,10 +59,11 @@ void __thiscall cMotBase::set_0(cMotBase *this, cModel *pMod0, Vec *pos0, Vec *a
 // FO: 0x001A0EB0 | RVA: 0x001A1AB0 | VA: 0x005A1AB0 | address: VERIFIED
 // 1.1.0 FO: 0x001A0F90 | RVA: 0x001A1B90 | VA: 0x005A1B90 | code: same
 // called by: cPlayer::move, cSubChar::move
+// call: __thiscall
 //======================================================================
-void __thiscall cMotBase::adjust(cMotBase *this)
+void cMotBase::adjust(cMotBase *this)
 {
-  Vec b; // [esp+4h] [ebp-10h] BYREF
+  Vec b;
 
   if ( this->hokan_34 != 0xFF )
   {
@@ -74,15 +78,16 @@ void __thiscall cMotBase::adjust(cMotBase *this)
 // FO: 0x001A0F30 | RVA: 0x001A1B30 | VA: 0x005A1B30 | address: VERIFIED
 // 1.1.0 FO: 0x001A1010 | RVA: 0x001A1C10 | VA: 0x005A1C10 | code: same
 // called by: cPlayer::move, cSubChar::move
+// call: __thiscall
 //======================================================================
-void __thiscall cMotBase::move(cMotBase *this)
+void cMotBase::move(cMotBase *this)
 {
-  cModel *pMod_0; // edi
-  cModel *v4; // eax
-  float scale; // [esp+18h] [ebp-20h]
-  float v6; // [esp+18h] [ebp-20h]
-  Vec Ang_move; // [esp+1Ch] [ebp-1Ch] BYREF
-  Vec b; // [esp+28h] [ebp-10h] BYREF
+  cModel *pMod;
+  cModel *pMod2;
+  float scale;
+  float add;
+  Vec Ang_move;
+  Vec b;
 
   if ( this->hokan_34 != 0xFF )
   {
@@ -96,9 +101,9 @@ void __thiscall cMotBase::move(cMotBase *this)
       scale = 1.0 / (double)this->hokan_34;
       PSVECScale(&b, &b, scale);
       PSVECAdd(&this->pMod_0->pos_94, &b, &this->pMod_0->pos_94);
-      pMod_0 = this->pMod_0;
-      v6 = 3.141592741012573 / (double)this->hokan_34;
-      pMod_0->ang_A0.y = Muku2(this->pMod_0->ang_A0.y, this->ang_10.y, v6) + pMod_0->ang_A0.y;
+      pMod = this->pMod_0;
+      add = 3.141592741012573 / (double)this->hokan_34;
+      pMod->ang_A0.y = Muku2(this->pMod_0->ang_A0.y, this->ang_10.y, add) + pMod->ang_A0.y;
       if ( this->hokan_34-- == 1 )
       {
         this->pMod_0->Motion_1D8.Mot_attr_40 |= 1u;
@@ -110,9 +115,9 @@ void __thiscall cMotBase::move(cMotBase *this)
       this->pMod_0->pos_94 = this->pos_4;
       this->pMod_0->ang_A0 = this->ang_10;
     }
-    v4 = this->pMod_0;
+    pMod2 = this->pMod_0;
     this->pos_old_1C = this->pMod_0->pos_94;
-    this->ang_old_28 = v4->ang_A0;
+    this->ang_old_28 = pMod2->ang_A0;
   }
 }
 
@@ -122,8 +127,9 @@ void __thiscall cMotBase::move(cMotBase *this)
 // 1.1.0 FO: 0x001A1210 | RVA: 0x001A1E10 | VA: 0x005A1E10 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-double __thiscall sub_1A1D30(unsigned __int16 *this)
+double sub_1A1D30(uint16_t *this)
 {
   return (float)((double)*this * 0.015625);
 }
@@ -134,8 +140,9 @@ double __thiscall sub_1A1D30(unsigned __int16 *this)
 // 1.1.0 FO: 0x001A1240 | RVA: 0x001A1E40 | VA: 0x005A1E40 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall sub_1A1D60(_DWORD *this, int a2)
+int sub_1A1D60(uint32_t *this, int a2)
 {
   *this |= a2;
   return a2;
@@ -164,8 +171,9 @@ int __thiscall sub_1A1D70(_DWORD *this, int a2)
 // 1.1.0 FO: 0x001A1270 | RVA: 0x001A1E70 | VA: 0x005A1E70 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-bool __thiscall compare_1A1D90(_DWORD *this, int a2)
+bool compare_1A1D90(uint32_t *this, int a2)
 {
   return (a2 & *this) != 0;
 }
@@ -175,8 +183,9 @@ bool __thiscall compare_1A1D90(_DWORD *this, int a2)
 // FO: 0x001A11B0 | RVA: 0x001A1DB0 | VA: 0x005A1DB0 | address: VERIFIED
 // 1.1.0 FO: 0x001A1290 | RVA: 0x001A1E90 | VA: 0x005A1E90 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-BOOL __thiscall get42dw_1A1E90(_BYTE *this)
+BOOL get42dw_1A1E90(uint8_t *this)
 {
   return *(this + 0x42) > 0;
 }
@@ -187,8 +196,9 @@ BOOL __thiscall get42dw_1A1E90(_BYTE *this)
 // 1.1.0 FO: 0x001A12A0 | RVA: 0x001A1EA0 | VA: 0x005A1EA0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall compare_1A1DC0(unsigned __int16 *this)
+int compare_1A1DC0(uint16_t *this)
 {
   return (*(this + 3) >> 0xC) + 1;
 }
@@ -199,8 +209,9 @@ int __thiscall compare_1A1DC0(unsigned __int16 *this)
 // 1.1.0 FO: 0x001A12B0 | RVA: 0x001A1EB0 | VA: 0x005A1EB0 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-char __thiscall sub_1A1DD0(_BYTE *this)
+char sub_1A1DD0(uint8_t *this)
 {
   return *(this + 8) & 7;
 }
@@ -210,8 +221,9 @@ char __thiscall sub_1A1DD0(_BYTE *this)
 // FO: 0x001A11E0 | RVA: 0x001A1DE0 | VA: 0x005A1DE0 | address: VERIFIED
 // 1.1.0 FO: 0x001A12C0 | RVA: 0x001A1EC0 | VA: 0x005A1EC0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall get_dword_this_0C_1A1EC0(_DWORD *this)
+int get_dword_this_0C_1A1EC0(uint32_t *this)
 {
   return *(this + 3);
 }
@@ -222,8 +234,9 @@ int __thiscall get_dword_this_0C_1A1EC0(_DWORD *this)
 // 1.1.0 FO: 0x001A12D0 | RVA: 0x001A1ED0 | VA: 0x005A1ED0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-__int16 __thiscall field_get_8_1A1DF0(_WORD *this)
+int16_t field_get_8_1A1DF0(uint16_t *this)
 {
   return *(this + 8);
 }
@@ -234,9 +247,9 @@ __int16 __thiscall field_get_8_1A1DF0(_WORD *this)
 // 1.1.0 FO: 0x001A12E0 | RVA: 0x001A1EE0 | VA: 0x005A1EE0 | code: same
 // called by: Merchant::sellPrice, PieceCombine::move, PieceCommand::move, cItemMgr::arm, cItemMgr::combine, sceAtCheck_main
 //======================================================================
-uint8_t __cdecl j_j_itemInfo_0(ITEM_ID id)
+uint8_t j_j_itemInfo_0(ITEM_ID id)
 {
-  ITEM_INFO info; // [esp+0h] [ebp-8h] BYREF
+  ITEM_INFO info;
 
   itemInfo(id, &info);
   return info.type_2;

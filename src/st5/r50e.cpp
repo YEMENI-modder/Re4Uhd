@@ -20,7 +20,7 @@ char byte_87BDE1; // weak | EXE VA 0x00C78561 (1.1.0: 0x00C7BDE1) VERIFIED
 //======================================================================
 void noxref_3B2C50()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
 
   SceAtSetEnable(4u, 0);
   SceAtSetEnable(5u, 0);
@@ -36,43 +36,43 @@ void noxref_3B2C50()
 // 1.1.0 FO: 0x003B20B0 | RVA: 0x003B2CB0 | VA: 0x007B2CB0 | code: same
 // called by: R50eInit
 //======================================================================
-void __cdecl R50eScrTrans_mb(bool a1)
+void R50eScrTrans_mb(bool onoff)
 {
-  int i; // edi
-  int j; // edi
-  int k; // edi
-  int m; // edi
-  int n; // edi
-  int ii; // edi
-  int jj; // edi
-  int kk; // edi
+  int i;
+  int j;
+  int k;
+  int m;
+  int n;
+  int ii;
+  int jj;
+  int kk;
 
-  SmdSetTrans(0x33, a1);
-  SmdSetTrans(0x34, a1);
-  SmdSetTrans(0x46, a1);
-  SmdSetTrans(0x4B, a1);
-  SmdSetTrans(0x50, a1);
-  SmdSetTrans(0x54, a1);
-  SmdSetTrans(0x55, a1);
-  SmdSetTrans(0x56, a1);
-  SmdSetTrans(0x59, a1);
-  SmdSetTrans(0x5A, a1);
+  SmdSetTrans(0x33, onoff);
+  SmdSetTrans(0x34, onoff);
+  SmdSetTrans(0x46, onoff);
+  SmdSetTrans(0x4B, onoff);
+  SmdSetTrans(0x50, onoff);
+  SmdSetTrans(0x54, onoff);
+  SmdSetTrans(0x55, onoff);
+  SmdSetTrans(0x56, onoff);
+  SmdSetTrans(0x59, onoff);
+  SmdSetTrans(0x5A, onoff);
   for ( i = 0x5C; i <= 0x60; ++i )
-    SmdSetTrans(i, a1);
+    SmdSetTrans(i, onoff);
   for ( j = 0x63; j <= 0x66; ++j )
-    SmdSetTrans(j, a1);
+    SmdSetTrans(j, onoff);
   for ( k = 0x68; k <= 0x6A; ++k )
-    SmdSetTrans(k, a1);
+    SmdSetTrans(k, onoff);
   for ( m = 0x6D; m <= 0x72; ++m )
-    SmdSetTrans(m, a1);
+    SmdSetTrans(m, onoff);
   for ( n = 0x76; n <= 0x7E; ++n )
-    SmdSetTrans(n, a1);
+    SmdSetTrans(n, onoff);
   for ( ii = 0x80; ii <= 0x82; ++ii )
-    SmdSetTrans(ii, a1);
+    SmdSetTrans(ii, onoff);
   for ( jj = 0x91; jj <= 0x93; ++jj )
-    SmdSetTrans(jj, a1);
+    SmdSetTrans(jj, onoff);
   for ( kk = 0x9C; kk <= 0xA0; ++kk )
-    SmdSetTrans(kk, a1);
+    SmdSetTrans(kk, onoff);
 }
 
 //======================================================================
@@ -81,7 +81,7 @@ void __cdecl R50eScrTrans_mb(bool a1)
 // 1.1.0 FO: 0x003B2220 | RVA: 0x003B2E20 | VA: 0x007B2E20 | code: same
 // address taken by: R50eInit
 //======================================================================
-void __cdecl R50eEventS00_mb()
+void R50eEventS00_mb()
 {
   SceSleep(1u);
   SceEventStart(0);
@@ -123,7 +123,7 @@ void __cdecl R50eEventS00_mb()
 // 1.1.0 FO: 0x003B24B0 | RVA: 0x003B30B0 | VA: 0x007B30B0 | code: same
 // address taken by: R50eInit
 //======================================================================
-void __cdecl R50eOpenedBoxTreasure_mb(int a1)
+void R50eOpenedBoxTreasure_mb(int a1)
 {
   switch ( a1 )
   {
@@ -152,7 +152,7 @@ void __cdecl R50eOpenedBoxTreasure_mb(int a1)
 // 1.1.0 FO: 0x003B25A0 | RVA: 0x003B31A0 | VA: 0x007B31A0 | code: same
 // address taken by: R50eInit
 //======================================================================
-void __cdecl R50eOpenBoxTreasure_mb(int a1)
+void R50eOpenBoxTreasure_mb(int a1)
 {
   switch ( a1 )
   {
@@ -196,7 +196,7 @@ void R50e_showMessage_3B2160()
 //======================================================================
 void R50a_Event_Function_32D0()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
 
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x4000000) != 0 )
     SceExit();
@@ -212,9 +212,9 @@ void R50a_Event_Function_32D0()
 // 1.1.0 FO: 0x003B2750 | RVA: 0x003B3350 | VA: 0x007B3350 | code: same
 // address taken by: R50eInit
 //======================================================================
-void __cdecl Evt_R60ES00_Func(Event *pEvent)
+void Evt_R60ES00_Func(Event *pEvent)
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
 
   if ( pEvent->FuncType_F0 == 3 )
   {
@@ -229,7 +229,7 @@ void __cdecl Evt_R60ES00_Func(Event *pEvent)
 // 1.1.0 FO: 0x003B2790 | RVA: 0x003B3390 | VA: 0x007B3390 | code: same
 // address taken by: R50eInit
 //======================================================================
-void __cdecl Evt_R60ES01_Func(Event *pEvent)
+void Evt_R60ES01_Func(Event *pEvent)
 {
   if ( pEvent->FuncType_F0 == 2 )
     FadeSet(FADE_NO_SCENARIO, 0, 0xFF000000, 0, 0, 0);
@@ -243,46 +243,44 @@ void __cdecl Evt_R60ES01_Func(Event *pEvent)
 //======================================================================
 void r50e_setTexRender()
 {
-  R50E_WORK_mb *v0; // eax
-  TexRenderMng *TexRenderMgr_1CC8; // ecx
-  cObjScr *ObjPtr; // esi
-  cObjScr *v3; // esi
+  R50E_WORK_mb *r50eWork;
+  TexRenderMng *TexRenderMgr;
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
 
   if ( GetTexRenderMgr(&g_R50e_work->TexRenderMgr_1CC8) )
   {
-    v0 = g_R50e_work;
-    *(_WORD *)&stru_87BDDC.num_0 = 1;
+    r50eWork = g_R50e_work;
+    *(uint16_t *)&stru_87BDDC.num_0 = 1;
     byte_87BDE0 = 0xF7;
     byte_87BDE1 = g_R50e_work->TexRenderMgr_1CC8->m_Tex_no_28;
     g_R50e_work->TexRenderMgr_1CC8->m_Rep_type_34 = 1;
-    TexRenderMgr_1CC8 = v0->TexRenderMgr_1CC8;
-    TexRenderMgr_1CC8->m_H_size_30 = 0xD0;
-    TexRenderMgr_1CC8->m_W_size_2C = 0xD0;
-    EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 0, (ESP_CORE_FLG)(v0->TexRenderMgr_1CC8->m_Core_flg_2A | 1), 0, 0, 0);
+    TexRenderMgr = r50eWork->TexRenderMgr_1CC8;
+    TexRenderMgr->m_H_size_30 = 0xD0;
+    TexRenderMgr->m_W_size_2C = 0xD0;
+    EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 0, (ESP_CORE_FLG)(r50eWork->TexRenderMgr_1CC8->m_Core_flg_2A | 1), 0, 0, 0);
     ObjPtr = SmdGetObjPtr(0x28);
     cModelInfo::setTexBlendTbl(ObjPtr->pModelInfo_15C, &stru_87BDDC);
     cModelInfo::setBlendRatio(ObjPtr->pModelInfo_15C, 0xFFu);
     cModelInfo::setBlendType(ObjPtr->pModelInfo_15C, TEXANM_BLND_ALPHA);
     ObjPtr->pModelInfo_15C->color_8C.a = 0xF0;
     ObjPtr->invisible_factor_154 = 0.69999999;
-    *(_WORD *)&ObjPtr->Shader_type_136 = 0x402;
+    *(uint16_t *)&ObjPtr->Shader_type_136 = 0x402;
     ObjPtr->Refract_ratio_138 = 0x20;
-    v3 = SmdGetObjPtr(0x29);
-    cModelInfo::setTexBlendTbl(v3->pModelInfo_15C, &stru_87BDDC);
-    cModelInfo::setBlendRatio(v3->pModelInfo_15C, 0xFFu);
-    cModelInfo::setBlendType(v3->pModelInfo_15C, TEXANM_BLND_ALPHA);
-    v3->pModelInfo_15C->color_8C.a = 0xF0;
-    v3->invisible_factor_154 = 0.69999999;
-    *(_WORD *)&v3->Shader_type_136 = 0x402;
-    v3->Refract_ratio_138 = 0x20;
+    scrObj = SmdGetObjPtr(0x29);
+    cModelInfo::setTexBlendTbl(scrObj->pModelInfo_15C, &stru_87BDDC);
+    cModelInfo::setBlendRatio(scrObj->pModelInfo_15C, 0xFFu);
+    cModelInfo::setBlendType(scrObj->pModelInfo_15C, TEXANM_BLND_ALPHA);
+    scrObj->pModelInfo_15C->color_8C.a = 0xF0;
+    scrObj->invisible_factor_154 = 0.69999999;
+    *(uint16_t *)&scrObj->Shader_type_136 = 0x402;
+    scrObj->Refract_ratio_138 = 0x20;
   }
   else
   {
     cLog::err_nullsubver(0, 0, "setTexRender() : Manager alloc failed!!");
   }
 }
-// 87BDE0: using guessed type char byte_87BDE0;
-// 87BDE1: using guessed type char byte_87BDE1;
 
 //======================================================================
 // R50a_Event_Function_35A0
@@ -290,13 +288,13 @@ void r50e_setTexRender()
 // 1.1.0 FO: 0x003B29A0 | RVA: 0x003B35A0 | VA: 0x007B35A0 | code: same
 // address taken by: R50a_Event_Function_3670, R50eInit
 //======================================================================
-void __cdecl __noreturn R50a_Event_Function_35A0()
+void R50a_Event_Function_35A0()
 {
-  uint32_t v0; // edi
-  char v1; // bl
-  __int16 *v2; // esi
-  char v3; // al
-  char v4; // [esp+Fh] [ebp-1h]
+  uint32_t v0;
+  char v1;
+  int16_t *v2;
+  char v3;
+  char v4;
 
   while ( 1 )
   {
@@ -312,13 +310,13 @@ void __cdecl __noreturn R50a_Event_Function_35A0()
           break;
         do
         {
-          v2 = (__int16 *)((char *)EmMgr.m_Array_4 + v0 * EmMgr.m_blockSize_C);
-          v3 = *((_BYTE *)v2 + 0x100);
-          if ( (unsigned __int8)v3 >= 0x10u
-            && (unsigned __int8)v3 <= 0x20u
+          v2 = (int16_t *)((char *)EmMgr.m_Array_4 + v0 * EmMgr.m_blockSize_C);
+          v3 = *((uint8_t *)v2 + 0x100);
+          if ( (uint8_t)v3 >= 0x10u
+            && (uint8_t)v3 <= 0x20u
             && cEm::checkStatus((cEm *)((char *)EmMgr.m_Array_4 + v0 * EmMgr.m_blockSize_C), EM_STATUS_ACTIVE)
             && v2[0x192] > 0
-            && (*((_DWORD *)v2 + 1) & 0x201) == 1 )
+            && (*((uint32_t *)v2 + 1) & 0x201) == 1 )
           {
             v1 = 1;
           }
@@ -345,9 +343,9 @@ void __cdecl __noreturn R50a_Event_Function_35A0()
 // 1.1.0 FO: 0x003B2A70 | RVA: 0x003B3670 | VA: 0x007B3670 | code: same
 // called by: R50a_Event_Function_37E0
 //======================================================================
-void __cdecl R50a_Event_Function_3670()
+void R50a_Event_Function_3670()
 {
-  cEm *Ptr; // eax
+  cEm *Ptr;
 
   Ptr = cEmWrap::getPtr(g_R50e_work->EmWrap_78);
   if ( Ptr )
@@ -376,11 +374,11 @@ void __cdecl R50a_Event_Function_3670()
 // 1.1.0 FO: 0x003B2BE0 | RVA: 0x003B37E0 | VA: 0x007B37E0 | code: same
 // address taken by: R50a_Event_Function_3B10
 //======================================================================
-void __cdecl R50a_Event_Function_37E0()
+void R50a_Event_Function_37E0()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  R50E_WORK_mb *v1; // ecx
-  cEm *Ptr; // esi
+  ROOM_SAVE_DATA *RoomSavePtr;
+  R50E_WORK_mb *r50eWork;
+  cEm *Ptr;
   void (__thiscall *setNoItem)(cEm *__hidden); // edx
   R50E_WORK_mb *v4; // ecx
   cEm *ppEm; // [esp+0h] [ebp-18h] BYREF
@@ -396,9 +394,9 @@ void __cdecl R50a_Event_Function_37E0()
   cEmDoor::setNormal((cEmDoor *)v6);
   SceAtSetEnable(0x1Fu, 0);
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-  v1 = g_R50e_work;
+  r50eWork = g_R50e_work;
   RoomSavePtr->save_flg_4[0] |= 0x40000000u;
-  cEmWrap::setEm(v1->EmWrap_78, 0xAu, 0xFFFFFFFF, 1, 1, 1);
+  cEmWrap::setEm(r50eWork->EmWrap_78, 0xAu, 0xFFFFFFFF, 1, 1, 1);
   cEmWrap::setNoSuspend(g_R50e_work->EmWrap_78, 1u);
   Ptr = cEmWrap::getPtr(g_R50e_work->EmWrap_78);
   if ( Ptr )
@@ -443,10 +441,10 @@ void __cdecl R50a_Event_Function_37E0()
 // 1.1.0 FO: 0x003B2F10 | RVA: 0x003B3B10 | VA: 0x007B3B10 | code: same
 // address taken by: R50a_Event_Function_3BB0
 //======================================================================
-void __cdecl R50a_Event_Function_3B10()
+void R50a_Event_Function_3B10()
 {
-  int v0; // esi
-  Flags_ITEM_SET_3 v1; // eax
+  int v0;
+  Flags_ITEM_SET_3 flagsItemSet;
 
   v0 = 0x1518;
   while ( 1 )
@@ -457,8 +455,8 @@ void __cdecl R50a_Event_Function_3B10()
     {
       if ( !v0 )
         break;
-      v1 = pG->Flags_ITEM_SET_3_5298[0];
-      if ( (v1 & 0x200) != 0 && (v1 & 0x100) != 0 && (v1 & 0x80u) != 0 && (v1 & 0x40) != 0 )
+      flagsItemSet = pG->Flags_ITEM_SET_3_5298[0];
+      if ( (flagsItemSet & 0x200) != 0 && (flagsItemSet & 0x100) != 0 && (flagsItemSet & 0x80u) != 0 && (flagsItemSet & 0x40) != 0 )
         break;
     }
     SceSleep(1u);
@@ -473,7 +471,7 @@ void __cdecl R50a_Event_Function_3B10()
 // 1.1.0 FO: 0x003B2FB0 | RVA: 0x003B3BB0 | VA: 0x007B3BB0 | code: same
 // called by: R50a_Event_Function_3CA0
 //======================================================================
-void __cdecl R50a_Event_Function_3BB0()
+void R50a_Event_Function_3BB0()
 {
   cEmWrap::setNoSuspend(g_R50e_work->EmWrap_0, 0);
   cEmWrap::setNoSuspend(&g_R50e_work->EmWrap_0[1], 0);
@@ -498,17 +496,17 @@ void __cdecl R50a_Event_Function_3BB0()
 //======================================================================
 void R50a_Event_Function_3CA0()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  R50E_WORK_mb *v1; // ecx
-  cEm *Ptr; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
+  R50E_WORK_mb *r50eWork;
+  cEm *Ptr;
   void (__thiscall *setNoItem)(cEm *__hidden); // edx
   float v4[3]; // [esp+0h] [ebp-10h] BYREF
 
   SceEventStart(1);
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-  v1 = g_R50e_work;
+  r50eWork = g_R50e_work;
   RoomSavePtr->save_flg_4[0] |= 0x10000000u;
-  cEmWrap::setEm(v1->EmWrap_0, 0, 0xFFFFFFFF, 1, 1, 1);
+  cEmWrap::setEm(r50eWork->EmWrap_0, 0, 0xFFFFFFFF, 1, 1, 1);
   cEmWrap::setNoSuspend(g_R50e_work->EmWrap_0, 1u);
   cEmWrap::setEm(&g_R50e_work->EmWrap_0[1], 1u, 0xFFFFFFFF, 1, 1, 1);
   cEmWrap::setNoSuspend(&g_R50e_work->EmWrap_0[1], 1u);
@@ -551,22 +549,22 @@ void R50a_Event_Function_3CA0()
 // 1.1.0 FO: 0x003B3390 | RVA: 0x003B3F90 | VA: 0x007B3F90 | code: same
 // address taken by: prologSt5
 //======================================================================
-void __cdecl R50eInit()
+void R50eInit()
 {
-  AdaMissionStart *v0; // eax
-  uint8_t EmIdFromList; // al
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  cEm *ppEm; // [esp+0h] [ebp-1Ch] BYREF
-  cEm *v4; // [esp+4h] [ebp-18h] BYREF
-  cEm *v5; // [esp+8h] [ebp-14h] BYREF
-  Vec pPos; // [esp+Ch] [ebp-10h] BYREF
+  AdaMissionStart *adaMissionStart;
+  uint8_t EmIdFromList;
+  ROOM_SAVE_DATA *RoomSavePtr;
+  cEm *ppEm;
+  cEm *pDoor;
+  cEm *em;
+  Vec pPos;
 
   g_R50e_work = (R50E_WORK_mb *)mem_calloc(0x1CCCu, 0, 0, 1, 0xDu);
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x80000000) == 0 )
   {
-    v0 = (AdaMissionStart *)operator new(0x10u);
-    g_R50e_work->AdaMissionStart_1CC4 = v0;
-    AdaMissionStart::read(v0);
+    adaMissionStart = (AdaMissionStart *)operator new(0x10u);
+    g_R50e_work->AdaMissionStart_1CC4 = adaMissionStart;
+    AdaMissionStart::read(adaMissionStart);
   }
   EmIdFromList = GetEmIdFromList(0);
   EmReadSearch(EmIdFromList, 0, 0);
@@ -615,16 +613,16 @@ void __cdecl R50eInit()
   }
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x40000000) == 0 )
   {
-    getRoomEtcDoor(3u, (cEmDoor **)&v5, 1);
-    getRoomEtcDoor(8u, (cEmDoor **)&v4, 1);
-    cEmDoor::setCloseLock((cEmDoor *)v5);
-    cEmDoor::setCloseLock((cEmDoor *)v4);
+    getRoomEtcDoor(3u, (cEmDoor **)&em, 1);
+    getRoomEtcDoor(8u, (cEmDoor **)&pDoor, 1);
+    cEmDoor::setCloseLock((cEmDoor *)em);
+    cEmDoor::setCloseLock((cEmDoor *)pDoor);
     SceAtDataSet_exec(0x1Fu, SCE_LEVEL_ANY, 0, R50C_PlaySoundAndMessage, 0, 1u);
   }
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x4000000) == 0 )
     SceAtDataSet_exec(0x20u, SCE_LEVEL_ANY, 0, R50a_Event_Function_32D0, 0, 1u);
-  if ( getRoomEtcDoor(3u, (cEmDoor **)&v5, 1) && getRoomEtcDoor(8u, (cEmDoor **)&v4, 1) )
-    cEmDoor::setDoor((cEmDoor *)v5, (cEmDoor *)v4);
+  if ( getRoomEtcDoor(3u, (cEmDoor **)&em, 1) && getRoomEtcDoor(8u, (cEmDoor **)&pDoor, 1) )
+    cEmDoor::setDoor((cEmDoor *)em, (cEmDoor *)pDoor);
   SceAtSetEnable(4u, 0);
   SceAtSetEnable(5u, 0);
   SmdSetTrans(0x8F, 0);
@@ -644,6 +642,4 @@ void dynInit_flt_87BDD4_plusPi_6FF5A0()
 {
   flt_87BDD4 = flt_81E79C + 3.141592741012573;
 }
-// 81E79C: using guessed type float flt_81E79C;
-// 87BDD4: using guessed type float flt_87BDD4;
 

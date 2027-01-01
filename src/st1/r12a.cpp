@@ -17,7 +17,7 @@ float flt_E7D718; // weak | EXE VA 0x01279E98 (1.1.0: 0x0127D718) VERIFIED
 // 1.1.0 FO: 0x005978E0 | RVA: 0x005984E0 | VA: 0x009984E0 | code: same
 // address taken by: R12aInit
 //======================================================================
-void __cdecl r12a_checkBgmPlay_mb()
+void r12a_checkBgmPlay_mb()
 {
   while ( SceCkFindPL(0) != 1 )
     SceSleep(1u);
@@ -39,9 +39,9 @@ void __cdecl r12a_checkBgmPlay_mb()
 // 1.1.0 FO: 0x00597A30 | RVA: 0x00598630 | VA: 0x00998630 | code: same
 // address taken by: R12aInit
 //======================================================================
-void __cdecl r12a_execEmDash_mb()
+void r12a_execEmDash_mb()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x10000u;
@@ -59,12 +59,13 @@ void __cdecl r12a_execEmDash_mb()
 // FO: 0x005966C0 | RVA: 0x005972C0 | VA: 0x009972C0 | address: VERIFIED
 // 1.1.0 FO: 0x00597AE0 | RVA: 0x005986E0 | VA: 0x009986E0 | code: same
 // called by: r12a_openBox_mb
+// call: void __usercall r12a_openBox_main_mb(uint32_t a1@<eax>, char a2)
 //======================================================================
-void __usercall r12a_openBox_main_mb(unsigned int a1@<eax>, char a2)
+void r12a_openBox_main_mb(uint32_t a1, char a2)
 {
-  cObjScr *ObjPtr; // eax
-  cObjScr *v3; // esi
-  int v4; // edi
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  int v4;
 
   if ( a1 )
   {
@@ -79,7 +80,7 @@ void __usercall r12a_openBox_main_mb(unsigned int a1@<eax>, char a2)
   {
     ObjPtr = SmdGetObjPtr(0x36);
   }
-  v3 = ObjPtr;
+  scrObj = ObjPtr;
   if ( ObjPtr )
   {
     ObjPtr->be_flag_4 |= 0x20u;
@@ -93,7 +94,7 @@ void __usercall r12a_openBox_main_mb(unsigned int a1@<eax>, char a2)
       v4 = 0x1E;
       do
       {
-        v3->childParts_F4->ang_A0.z = v3->childParts_F4->ang_A0.z + 0.05666666850447655;
+        scrObj->childParts_F4->ang_A0.z = scrObj->childParts_F4->ang_A0.z + 0.05666666850447655;
         SceSleep(1u);
         --v4;
       }
@@ -108,9 +109,9 @@ void __usercall r12a_openBox_main_mb(unsigned int a1@<eax>, char a2)
 // 1.1.0 FO: 0x00597B90 | RVA: 0x00598790 | VA: 0x00998790 | code: same
 // address taken by: R12aInit
 //======================================================================
-void __cdecl r12a_openedBox_mb(unsigned int a1)
+void r12a_openedBox_mb(uint32_t a1)
 {
-  cObjScr *ObjPtr; // eax
+  cObjScr *ObjPtr;
 
   if ( a1 )
   {
@@ -138,7 +139,7 @@ void __cdecl r12a_openedBox_mb(unsigned int a1)
 // 1.1.0 FO: 0x00597BF0 | RVA: 0x005987F0 | VA: 0x009987F0 | code: same
 // address taken by: R12aInit
 //======================================================================
-void __cdecl r12a_openBox_mb(unsigned int a1)
+void r12a_openBox_mb(uint32_t a1)
 {
   r12a_openBox_main_mb(a1, 0);
 }
@@ -148,16 +149,17 @@ void __cdecl r12a_openBox_mb(unsigned int a1)
 // FO: 0x005967F0 | RVA: 0x005973F0 | VA: 0x009973F0 | address: VERIFIED
 // 1.1.0 FO: 0x00597C10 | RVA: 0x00598810 | VA: 0x00998810 | code: same
 // called by: r12a_openShelf_mb, r12a_openedShelf_mb
+// call: void __usercall r12a_openShelf_main_mb(int a1@<eax>, char a2)
 //======================================================================
-void __usercall r12a_openShelf_main_mb(int a1@<eax>, char a2)
+void r12a_openShelf_main_mb(int a1, char a2)
 {
-  int v2; // eax
-  cObjScr *ObjPtr; // eax
-  double v4; // st7
-  cObjScr *v5; // esi
-  int v6; // edi
-  float v7; // [esp+4h] [ebp-4h]
-  float v8; // [esp+4h] [ebp-4h]
+  int v2;
+  cObjScr *ObjPtr;
+  double v4;
+  cObjScr *scrObj;
+  int v6;
+  float v7;
+  float v8;
 
   if ( a1 )
   {
@@ -182,7 +184,7 @@ void __usercall r12a_openShelf_main_mb(int a1@<eax>, char a2)
     ObjPtr = SmdGetObjPtr(0x29);
     v4 = flt_82E368 * -120.0;
   }
-  v5 = ObjPtr;
+  scrObj = ObjPtr;
   v7 = v4;
   if ( ObjPtr )
   {
@@ -198,7 +200,7 @@ void __usercall r12a_openShelf_main_mb(int a1@<eax>, char a2)
       v6 = 0x1E;
       do
       {
-        v5->childParts_F4->ang_A0.y = v5->childParts_F4->ang_A0.y + v8;
+        scrObj->childParts_F4->ang_A0.y = scrObj->childParts_F4->ang_A0.y + v8;
         SceSleep(1u);
         --v6;
       }
@@ -206,7 +208,6 @@ void __usercall r12a_openShelf_main_mb(int a1@<eax>, char a2)
     }
   }
 }
-// 82E368: using guessed type float flt_82E368;
 
 //======================================================================
 // r12a_openedShelf_mb
@@ -214,7 +215,7 @@ void __usercall r12a_openShelf_main_mb(int a1@<eax>, char a2)
 // 1.1.0 FO: 0x00597D10 | RVA: 0x00598910 | VA: 0x00998910 | code: same
 // address taken by: R12aInit
 //======================================================================
-void __cdecl r12a_openedShelf_mb(int a1)
+void r12a_openedShelf_mb(int a1)
 {
   r12a_openShelf_main_mb(a1, 1);
 }
@@ -225,7 +226,7 @@ void __cdecl r12a_openedShelf_mb(int a1)
 // 1.1.0 FO: 0x00597D30 | RVA: 0x00598930 | VA: 0x00998930 | code: same
 // address taken by: R12aInit
 //======================================================================
-void __cdecl r12a_openShelf_mb(int a1)
+void r12a_openShelf_mb(int a1)
 {
   r12a_openShelf_main_mb(a1, 0);
 }
@@ -236,7 +237,7 @@ void __cdecl r12a_openShelf_mb(int a1)
 // 1.1.0 FO: 0x00597D50 | RVA: 0x00598950 | VA: 0x00998950 | code: same
 // address taken by: r12a_execShowView_mb
 //======================================================================
-void __cdecl r12a_execShowView_end_mb()
+void r12a_execShowView_end_mb()
 {
   SndStrReq_0(g_R12a_work->sndHandle_execShowView_10C, 4, 0x32, 0);
   CameraControl::Comeback(&CamCtrl, 0);
@@ -252,7 +253,7 @@ void __cdecl r12a_execShowView_end_mb()
 //======================================================================
 void r12a_execShowView_mb()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x20000u;
@@ -279,9 +280,9 @@ void r12a_execShowView_mb()
 // 1.1.0 FO: 0x00597EE0 | RVA: 0x00598AE0 | VA: 0x00998AE0 | code: same
 // address taken by: R12aInit
 //======================================================================
-void __cdecl r12a_checkDoor107KeyUse_mb()
+void r12a_checkDoor107KeyUse_mb()
 {
-  while ( !cItemMgr::check(&ItemMgr, 0xA6u) )
+  while ( !cItemMgr::check(&ItemMgr, ITEM_CREST_FULL) )
     SceSleep(1u);
   SceEventStart(0);
   CameraControl::CutCall(&CamCtrl, 0xC);
@@ -304,8 +305,8 @@ void __cdecl r12a_checkDoor107KeyUse_mb()
 void r12a_checkDoor107_mb()
 {
   SceUpCut(0, 0xC, 2, UP_CUT_ATTR_CUT_FIX);
-  if ( cItemMgr::num_0(&ItemMgr, 0xA6u)
-    || cItemMgr::num_0(&ItemMgr, 0xA4u) == 1 && cItemMgr::num_0(&ItemMgr, 0xA5u) == 1 )
+  if ( cItemMgr::num_0(&ItemMgr, ITEM_CREST_FULL)
+    || cItemMgr::num_0(&ItemMgr, ITEM_CREST_RIGHT) == 1 && cItemMgr::num_0(&ItemMgr, ITEM_CREST_LEFT) == 1 )
   {
     SubScreenOpen(SS_OPEN_ITEM, SS_ATTR_EVENT);
   }
@@ -321,11 +322,11 @@ void r12a_checkDoor107_mb()
 // 1.1.0 FO: 0x00598060 | RVA: 0x00598C60 | VA: 0x00998C60 | code: same
 // address taken by: R12aInit
 //======================================================================
-void __cdecl R12aEventS20_mb()
+void R12aEventS20_mb()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  Vec ang; // [esp+Ch] [ebp-1Ch] BYREF
-  Vec pos; // [esp+18h] [ebp-10h] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  Vec ang;
+  Vec pos;
 
   FadeSet(FADE_NO_SCENARIO, 0, 0xFF000000, 0, 0, 0);
   while ( !SceCheckEventStart() )
@@ -357,7 +358,7 @@ void __cdecl R12aEventS20_mb()
 //======================================================================
 ROOM_SAVE_DATA *r12a_bgmTblFunc()
 {
-  ROOM_SAVE_DATA *result; // eax
+  ROOM_SAVE_DATA *result;
 
   SndBgmTblSet(0x104u, 1u);
   result = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
@@ -371,17 +372,17 @@ ROOM_SAVE_DATA *r12a_bgmTblFunc()
 // 1.1.0 FO: 0x005981F0 | RVA: 0x00598DF0 | VA: 0x00998DF0 | code: same
 // address taken by: R12aInit
 //======================================================================
-void __cdecl Evt_R104S01_Func_R12A(Event *pEvent)
+void Evt_R104S01_Func_R12A(Event *pEvent)
 {
-  Event *v1; // esi
+  Event *event;
 
-  v1 = pEvent;
+  event = pEvent;
   if ( pEvent->FuncType_F0 == 1 && !pEvent->NowCut_A0 )
   {
     pEvent = (Event *)LODWORD(pEvent->NowFrame_98);
     if ( FixedFrame::operator==((float *)&pEvent, 0) )
     {
-      if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evm4500", 0, 0) )
+      if ( Event::GetMod(event, (uint32_t *)&pEvent, "evm4500", 0, 0) )
         pEvent->be_flag_4 |= 0x10u;
     }
   }
@@ -393,7 +394,7 @@ void __cdecl Evt_R104S01_Func_R12A(Event *pEvent)
 // 1.1.0 FO: 0x00598260 | RVA: 0x00598E60 | VA: 0x00998E60 | code: same
 // address taken by: R12aInit
 //======================================================================
-void __cdecl Evt_R104S20_Func_R12A(Event *pEvent)
+void Evt_R104S20_Func_R12A(Event *pEvent)
 {
   if ( pEvent->FuncType_F0 == 1 && !pEvent->NowCut_A0 && pEvent->NowFrame_98 >= 2.0 && !dword_E7D714 )
   {
@@ -401,7 +402,6 @@ void __cdecl Evt_R104S20_Func_R12A(Event *pEvent)
     dword_E7D714 = 1;
   }
 }
-// E7D714: using guessed type int dword_E7D714;
 
 //======================================================================
 // Evt_R104S00_Func_R12A
@@ -409,20 +409,20 @@ void __cdecl Evt_R104S20_Func_R12A(Event *pEvent)
 // 1.1.0 FO: 0x005982D0 | RVA: 0x00598ED0 | VA: 0x00998ED0 | code: same
 // address taken by: R12aInit
 //======================================================================
-void __cdecl Evt_R104S00_Func_R12A(Event *pEvent)
+void Evt_R104S00_Func_R12A(Event *pEvent)
 {
-  Event *v1; // esi
-  uint32_t FuncType_F0; // eax
-  uint32_t v3; // eax
-  int NowCut_A0; // eax
-  cLight *KindLight; // edi
-  int v6; // eax
+  Event *event;
+  uint32_t FuncType;
+  uint32_t v3;
+  int NowCut;
+  cLight *KindLight;
+  int NowCut2;
 
-  v1 = pEvent;
-  FuncType_F0 = pEvent->FuncType_F0;
-  if ( FuncType_F0 )
+  event = pEvent;
+  FuncType = pEvent->FuncType_F0;
+  if ( FuncType )
   {
-    v3 = FuncType_F0 - 1;
+    v3 = FuncType - 1;
     if ( v3 )
     {
       if ( v3 == 2 && (pEvent->StatusFlag_44 & 0x4000) == 0 )
@@ -430,13 +430,13 @@ void __cdecl Evt_R104S00_Func_R12A(Event *pEvent)
     }
     else
     {
-      NowCut_A0 = pEvent->NowCut_A0;
-      if ( NowCut_A0 >= 0 && (NowCut_A0 <= 1 || NowCut_A0 == 3) )
+      NowCut = pEvent->NowCut_A0;
+      if ( NowCut >= 0 && (NowCut <= 1 || NowCut == 3) )
       {
         pEvent = (Event *)LODWORD(pEvent->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pEvent, 0) )
         {
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evm4200", 0, 0) )
+          if ( Event::GetMod(event, (uint32_t *)&pEvent, "evm4200", 0, 0) )
           {
             KindLight = cLightMgr::getKindLight(&LightMgr, 1u);
             if ( KindLight )
@@ -447,31 +447,31 @@ void __cdecl Evt_R104S00_Func_R12A(Event *pEvent)
           }
         }
       }
-      v6 = v1->NowCut_A0;
-      if ( v6 )
+      NowCut2 = event->NowCut_A0;
+      if ( NowCut2 )
       {
-        if ( v6 == 0x1E )
+        if ( NowCut2 == 0x1E )
         {
           pG->Flags_STOP_0_170 &= ~SPF_ACTBTN;
           if ( (pG->Flags_ROOM_0_174[0] & 0x80000000) != 0 )
-            Event::CancelSet(v1);
+            Event::CancelSet(event);
         }
       }
       else
       {
-        pEvent = (Event *)LODWORD(v1->NowFrame_98);
+        pEvent = (Event *)LODWORD(event->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pEvent, 0) )
         {
           pEvent = (Event *)0xFF000000;
           FadeSet(FADE_NO_ROOM, 0, 0xFF000000, 0, 0, 0);
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evm4500", 0, 0) )
+          if ( Event::GetMod(event, (uint32_t *)&pEvent, "evm4500", 0, 0) )
             pEvent->be_flag_4 |= 0x10u;
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evm4600", 0, 0) )
+          if ( Event::GetMod(event, (uint32_t *)&pEvent, "evm4600", 0, 0) )
             pEvent->be_flag_4 |= 0x10u;
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evm3700", 0, 0) )
+          if ( Event::GetMod(event, (uint32_t *)&pEvent, "evm3700", 0, 0) )
             pEvent[1].Name_18[7] = 1;
         }
-        pEvent = (Event *)LODWORD(v1->NowFrame_98);
+        pEvent = (Event *)LODWORD(event->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pEvent, 0x78) )
           FadeSet_0(2, 0x3Cu, 0);
       }
@@ -480,7 +480,7 @@ void __cdecl Evt_R104S00_Func_R12A(Event *pEvent)
   else
   {
     pEvent->StatusFlag_44 |= 0x10000000u;
-    v1->EvtCancelCut_D0 = 0x1E;
+    event->EvtCancelCut_D0 = 0x1E;
   }
 }
 
@@ -490,41 +490,41 @@ void __cdecl Evt_R104S00_Func_R12A(Event *pEvent)
 // 1.1.0 FO: 0x00598520 | RVA: 0x00599120 | VA: 0x00999120 | code: same
 // address taken by: prologSt1
 //======================================================================
-void __cdecl R12aInit()
+void R12aInit()
 {
-  R12A_WORK_mb *v0; // eax
-  R12A_WORK_mb *v1; // edx
-  cEmDoor *v2; // eax
-  cEmDoor *v3; // eax
-  cModel *v4; // eax
+  R12A_WORK_mb *r12aWork;
+  R12A_WORK_mb *r12aWork2;
+  cEmDoor *emDoorPtr;
+  cEmDoor *emDoorPtr2;
+  cModel *model;
 
   dword_E7D714 = 0;
-  v0 = (R12A_WORK_mb *)mem_calloc(0x11Cu, 0, 0, 1, 0xDu);
-  g_R12a_work = v0;
-  if ( v0 && getRoomEtcDoor(1u, v0->emDoorPtr_110, 1) )
+  r12aWork = (R12A_WORK_mb *)mem_calloc(0x11Cu, 0, 0, 1, 0xDu);
+  g_R12a_work = r12aWork;
+  if ( r12aWork && getRoomEtcDoor(1u, r12aWork->emDoorPtr_110, 1) )
   {
     if ( getRoomEtcDoor(2u, &g_R12a_work->emDoorPtr_110[1], 1) )
       cEmDoor::setDoor(g_R12a_work->emDoorPtr_110[0], g_R12a_work->emDoorPtr_110[1]);
-    v1 = g_R12a_work;
-    v2 = g_R12a_work->emDoorPtr_110[0];
-    v2->be_flag_4 |= 8u;
-    *(_WORD *)&v2->AddAmb_r_139 = 0x2828;
-    v2->AddAmb_b_13B = 0x28;
-    v3 = v1->emDoorPtr_110[1];
-    v3->be_flag_4 |= 8u;
-    *(_WORD *)&v3->AddAmb_r_139 = 0x2828;
-    v3->AddAmb_b_13B = 0x28;
+    r12aWork2 = g_R12a_work;
+    emDoorPtr = g_R12a_work->emDoorPtr_110[0];
+    emDoorPtr->be_flag_4 |= 8u;
+    *(uint16_t *)&emDoorPtr->AddAmb_r_139 = 0x2828;
+    emDoorPtr->AddAmb_b_13B = 0x28;
+    emDoorPtr2 = r12aWork2->emDoorPtr_110[1];
+    emDoorPtr2->be_flag_4 |= 8u;
+    *(uint16_t *)&emDoorPtr2->AddAmb_r_139 = 0x2828;
+    emDoorPtr2->AddAmb_b_13B = 0x28;
   }
   EventMgr::SetFunc(&EvtMgr, "evt_r104s00_func", Evt_R104S00_Func_R12A);
   EventMgr::SetFunc(&EvtMgr, "evt_r104s01_func", Evt_R104S01_Func_R12A);
   EventMgr::SetFunc(&EvtMgr, "evt_r104s20_func", Evt_R104S20_Func_R12A);
   SceExec(0x14u, R12aEventS20_mb, 0, 0, SCE_PRIO_2, 0);
   SceAtSetEnable(0x97u, 1);
-  v4 = SceAtItemModelPtr(0x97u);
-  if ( v4 )
+  model = SceAtItemModelPtr(0x97u);
+  if ( model )
   {
-    v4->LightInfo_164.EnableMask_50 = v4->LightInfo_164.EnableMask_50 & 0xCF | 0x10;
-    v4->setNoSuspend(v4, 1);
+    model->LightInfo_164.EnableMask_50 = model->LightInfo_164.EnableMask_50 & 0xCF | 0x10;
+    model->setNoSuspend(model, 1);
   }
   if ( (pG->Flags_KEY_LOCK_0_52EC[0] & KYF_R104_TO_R107_DOOR) == 0 )
   {
@@ -546,7 +546,6 @@ void __cdecl R12aInit()
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x100) == 0 )
     SceAtSetDoorFunc(0, r12a_bgmTblFunc, 0);
 }
-// E7D714: using guessed type int dword_E7D714;
 
 //======================================================================
 // dynInit_flt_E7D718_plusPi_702740
@@ -559,6 +558,4 @@ void dynInit_flt_E7D718_plusPi_702740()
 {
   flt_E7D718 = flt_82E364 + 3.141592741012573;
 }
-// 82E364: using guessed type float flt_82E364;
-// E7D718: using guessed type float flt_E7D718;
 

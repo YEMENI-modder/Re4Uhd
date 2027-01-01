@@ -15,7 +15,7 @@ float flt_87BE80; // weak | EXE VA 0x00C78600 (1.1.0: 0x00C7BE80) VERIFIED
 // 1.1.0 FO: 0x003C1710 | RVA: 0x003C2310 | VA: 0x007C2310 | code: same
 // address taken by: R515Init
 //======================================================================
-void __cdecl r515_DuraluminCaseOpen(int smdId0)
+void r515_DuraluminCaseOpen(int smdId0)
 {
   OpenBoxMain(OpenBoxPartsUpXP, 0, 0x18, smdId0, 0xFFFFFFFF, 0xFFFFFFFF);
 }
@@ -26,7 +26,7 @@ void __cdecl r515_DuraluminCaseOpen(int smdId0)
 // 1.1.0 FO: 0x003C1740 | RVA: 0x003C2340 | VA: 0x007C2340 | code: same
 // address taken by: R515Init
 //======================================================================
-void __cdecl r515_DuraluminCaseOpened(int smdId0)
+void r515_DuraluminCaseOpened(int smdId0)
 {
   OpenBoxMain(OpenBoxPartsUpXP, 1, 0xFFFFFFFF, smdId0, 0xFFFFFFFF, 0xFFFFFFFF);
   SceExit();
@@ -38,12 +38,12 @@ void __cdecl r515_DuraluminCaseOpened(int smdId0)
 // 1.1.0 FO: 0x003C1770 | RVA: 0x003C2370 | VA: 0x007C2370 | code: same
 // address taken by: R515Init
 //======================================================================
-void __cdecl r515_TanaOpen(int idx)
+void r515_TanaOpen(int idx)
 {
-  cObjScr *ObjPtr; // eax
-  int v3; // edi
-  cObjScr *v4; // eax
-  float idxa; // [esp+10h] [ebp+8h]
+  cObjScr *ObjPtr;
+  int v3;
+  cObjScr *scrObj;
+  float idxa;
 
   ObjPtr = SmdGetObjPtr(idx);
   ObjPtr->be_flag_4 |= 0x20u;
@@ -54,8 +54,8 @@ void __cdecl r515_TanaOpen(int idx)
   v3 = 0x1E;
   do
   {
-    v4 = SmdGetObjPtr(idx);
-    v4->pos_94.x = v4->pos_94.x - idxa;
+    scrObj = SmdGetObjPtr(idx);
+    scrObj->pos_94.x = scrObj->pos_94.x - idxa;
     SceSleep(1u);
     --v3;
   }
@@ -68,12 +68,12 @@ void __cdecl r515_TanaOpen(int idx)
 // 1.1.0 FO: 0x003C1800 | RVA: 0x003C2400 | VA: 0x007C2400 | code: same
 // address taken by: R515Init
 //======================================================================
-void __cdecl r515_TanaOpened(int idx)
+void r515_TanaOpened(int idx)
 {
-  cObjScr *ObjPtr; // eax
-  int v3; // edi
-  cObjScr *v4; // eax
-  float idxa; // [esp+10h] [ebp+8h]
+  cObjScr *ObjPtr;
+  int v3;
+  cObjScr *scrObj;
+  float idxa;
 
   ObjPtr = SmdGetObjPtr(idx);
   ObjPtr->be_flag_4 |= 0x20u;
@@ -83,9 +83,9 @@ void __cdecl r515_TanaOpened(int idx)
   v3 = 0x1E;
   do
   {
-    v4 = SmdGetObjPtr(idx);
+    scrObj = SmdGetObjPtr(idx);
     --v3;
-    v4->pos_94.x = v4->pos_94.x - idxa;
+    scrObj->pos_94.x = scrObj->pos_94.x - idxa;
   }
   while ( v3 );
   SceExit();
@@ -97,7 +97,7 @@ void __cdecl r515_TanaOpened(int idx)
 // 1.1.0 FO: 0x003C1870 | RVA: 0x003C2470 | VA: 0x007C2470 | code: same
 // address taken by: prologSt5
 //======================================================================
-void __cdecl R515Init()
+void R515Init()
 {
   g_R515_work = (int)mem_calloc(1u, 0, 0, 1, 0xDu);
   SceSetItemEvent(4, 0x83, 1u, 4, r515_DuraluminCaseOpen, r515_DuraluminCaseOpened, (void *)0x14, 0);
@@ -106,7 +106,6 @@ void __cdecl R515Init()
   SmdSetTrans(4, 0);
   SmdSetTrans(0x1B, 0);
 }
-// 87BE7C: using guessed type int g_R515_work;
 
 //======================================================================
 // dynInit_flt_87BE80_plusPi_6FF680
@@ -119,6 +118,4 @@ void dynInit_flt_87BE80_plusPi_6FF680()
 {
   flt_87BE80 = flt_81ED40 + 3.141592741012573;
 }
-// 81ED40: using guessed type float flt_81ED40;
-// 87BE80: using guessed type float flt_87BE80;
 

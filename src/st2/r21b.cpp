@@ -25,52 +25,52 @@ float flt_87C540; // weak | EXE VA 0x00C78CC0 (1.1.0: 0x00C7C540) VERIFIED
 // 1.1.0 FO: 0x004474B0 | RVA: 0x004480B0 | VA: 0x008480B0 | code: same
 // address taken by: R21bInit, r21b_HalfWayGanadoSet
 //======================================================================
-void __cdecl r21b_GanadoJumpDownCheck(uint32_t a1)
+void r21b_GanadoJumpDownCheck(uint32_t a1)
 {
-  R216_GanadoJumpDownWork_mb *v1; // esi
-  uint32_t i; // eax
-  R216_GanadoJumpDownWork_mb *v3; // edi
-  uint32_t emWrap_no_0; // eax
-  char v5; // bl
-  R21B_WORK_mb *v6; // ecx
-  int v7; // eax
-  int v8; // esi
+  R216_GanadoJumpDownWork_mb *r216GanadoJumpDownWork;
+  uint32_t i;
+  R216_GanadoJumpDownWork_mb *r216GanadoJumpDownWork2;
+  uint32_t emWrap_no;
+  char v5;
+  R21B_WORK_mb *r21bWork;
+  int emWrap_no2;
+  int p_innerStruct;
 
-  v1 = off_825E64[a1];
-  for ( i = v1->emWrap_no_0; i != 0xFFFFFFFF; ++v1 )
+  r216GanadoJumpDownWork = off_825E64[a1];
+  for ( i = r216GanadoJumpDownWork->emWrap_no_0; i != 0xFFFFFFFF; ++r216GanadoJumpDownWork )
   {
-    cEmWrap::setEm(&g_R21b_work->innerStruct_4[i].emWrap_0, v1->em_no_4, 5, 0, 1, 0);
-    i = v1[1].emWrap_no_0;
+    cEmWrap::setEm(&g_R21b_work->innerStruct_4[i].emWrap_0, r216GanadoJumpDownWork->em_no_4, 5, 0, 1, 0);
+    i = r216GanadoJumpDownWork[1].emWrap_no_0;
   }
   do
   {
-    v3 = off_825E64[a1];
-    emWrap_no_0 = v3->emWrap_no_0;
+    r216GanadoJumpDownWork2 = off_825E64[a1];
+    emWrap_no = r216GanadoJumpDownWork2->emWrap_no_0;
     v5 = 0;
-    if ( v3->emWrap_no_0 != 0xFFFFFFFF )
+    if ( r216GanadoJumpDownWork2->emWrap_no_0 != 0xFFFFFFFF )
     {
-      v6 = g_R21b_work;
+      r21bWork = g_R21b_work;
       do
       {
-        v7 = emWrap_no_0;
-        v8 = (int)&v6->innerStruct_4[v7];
-        if ( !v6->innerStruct_4[v7].field_C )
+        emWrap_no2 = emWrap_no;
+        p_innerStruct = (int)&r21bWork->innerStruct_4[emWrap_no2];
+        if ( !r21bWork->innerStruct_4[emWrap_no2].field_C )
         {
-          if ( (double)v3->motion_frame_no_8 > v6->objTrolleyPtr_0->Motion_1D8.Seq_frame_B8 )
+          if ( (double)r216GanadoJumpDownWork2->motion_frame_no_8 > r21bWork->objTrolleyPtr_0->Motion_1D8.Seq_frame_B8 )
           {
             v5 = 1;
           }
           else
           {
-            cEmWrap::setFlag((cEmWrap *)v8, 1);
-            v6 = g_R21b_work;
-            *(_BYTE *)(v8 + 0xC) = 1;
+            cEmWrap::setFlag((cEmWrap *)p_innerStruct, 1);
+            r21bWork = g_R21b_work;
+            *(uint8_t *)(p_innerStruct + 0xC) = 1;
           }
         }
-        emWrap_no_0 = v3[1].emWrap_no_0;
-        ++v3;
+        emWrap_no = r216GanadoJumpDownWork2[1].emWrap_no_0;
+        ++r216GanadoJumpDownWork2;
       }
-      while ( emWrap_no_0 != 0xFFFFFFFF );
+      while ( emWrap_no != 0xFFFFFFFF );
     }
     SceSleep(1u);
   }
@@ -85,25 +85,25 @@ void __cdecl r21b_GanadoJumpDownCheck(uint32_t a1)
 // 1.1.0 FO: 0x004475F0 | RVA: 0x004481F0 | VA: 0x008481F0 | code: same
 // address taken by: r21b_HalfWaySwitchMoveEndProc
 //======================================================================
-void __cdecl r21b_HalfWayGanadoSet()
+void r21b_HalfWayGanadoSet()
 {
-  cObjTrolley *objTrolleyPtr_0; // ecx
-  cEm *ObjPtr; // eax
-  unsigned int v2; // ebx
-  int *i; // esi
-  int v4; // edi
-  int v5; // eax
-  int v6; // esi
-  unsigned int v7; // [esp+24h] [ebp-68h]
-  Vec pPos; // [esp+28h] [ebp-64h] BYREF
-  _DWORD v9[21]; // [esp+34h] [ebp-58h] BYREF
+  cObjTrolley *objTrolleyPtr;
+  cEm *ObjPtr;
+  uint32_t v2;
+  int *i;
+  int v4;
+  int v5;
+  int v6;
+  uint32_t v7;
+  Vec pPos;
+  uint32_t v9[21];
 
   pPos.x = 0.0;
   pPos.y = 0.0;
   v9[0x12] = 0xFFFFFFFF;
   v9[0x13] = 0xFFFFFFFF;
   pPos.z = 0.0;
-  objTrolleyPtr_0 = g_R21b_work->objTrolleyPtr_0;
+  objTrolleyPtr = g_R21b_work->objTrolleyPtr_0;
   v9[0] = 0x16;
   v9[1] = 0x36;
   v9[2] = 0;
@@ -124,7 +124,7 @@ void __cdecl r21b_HalfWayGanadoSet()
   v9[0x11] = 0;
   v9[0x14] = 0;
   v7 = 0;
-  if ( !cObjTrolley::ckStop(objTrolleyPtr_0) )
+  if ( !cObjTrolley::ckStop(objTrolleyPtr) )
   {
     do
       SceSleep(1u);
@@ -182,9 +182,9 @@ void __cdecl r21b_HalfWayGanadoSet()
 // 1.1.0 FO: 0x00447920 | RVA: 0x00448520 | VA: 0x00848520 | code: same
 // address taken by: r21b_GetDragonBall
 //======================================================================
-void __cdecl r21b_GetDragonBallEndProc()
+void r21b_GetDragonBallEndProc()
 {
-  cObjScr *ObjPtr; // eax
+  cObjScr *ObjPtr;
 
   ObjPtr = SmdGetObjPtr(0xB9);
   ObjPtr->be_flag_4 &= 0xFFFFFFDD;
@@ -201,8 +201,8 @@ void __cdecl r21b_GetDragonBallEndProc()
 //======================================================================
 void r21b_DoorOpen()
 {
-  cObjScr *ObjPtr; // esi
-  double i; // st7
+  cObjScr *ObjPtr;
+  double i;
 
   ObjPtr = SmdGetObjPtr(0xAF);
   SceAtSetEnable(4u, 0);
@@ -223,7 +223,7 @@ void r21b_DoorOpen()
 // 1.1.0 FO: 0x00447A10 | RVA: 0x00448610 | VA: 0x00848610 | code: same
 // address taken by: R21bInit
 //======================================================================
-void __cdecl r21b_StrPlay()
+void r21b_StrPlay()
 {
   while ( g_R21b_work->objTrolleyPtr_0->Motion_1D8.Seq_frame_B8 <= 80.0 )
     SceSleep(1u);
@@ -238,17 +238,17 @@ void __cdecl r21b_StrPlay()
 // 1.1.0 FO: 0x00447AB0 | RVA: 0x004486B0 | VA: 0x008486B0 | code: same
 // called by: r21b_HalfWaySwitchMove
 //======================================================================
-void __cdecl r21b_HalfWaySwitchMoveEndProc()
+void r21b_HalfWaySwitchMoveEndProc()
 {
-  cObjScr *ObjPtr; // esi
-  uint32_t SndHandleId_20C; // eax
+  cObjScr *ObjPtr;
+  uint32_t SndHandleId;
 
   ObjPtr = SmdGetObjPtr(0xC9);
   if ( (pG->Flags_ROOM_0_174[0] & 0x80000000) != 0 )
   {
-    SndHandleId_20C = g_R21b_work->SndHandleId_20C;
-    if ( SndHandleId_20C )
-      SndStop(SndHandleId_20C, 0);
+    SndHandleId = g_R21b_work->SndHandleId_20C;
+    if ( SndHandleId )
+      SndStop(SndHandleId, 0);
   }
   ObjPtr->ang_A0.x = 0.0;
   CameraControl::Comeback(&CamCtrl, 0);
@@ -265,11 +265,11 @@ void __cdecl r21b_HalfWaySwitchMoveEndProc()
 //======================================================================
 void r21b_GetDragonBall()
 {
-  cObjScr *ObjPtr; // esi
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  Vec *p_pos_94; // esi
-  double i; // st7
-  cObjScr *v4; // eax
+  cObjScr *ObjPtr;
+  ROOM_SAVE_DATA *RoomSavePtr;
+  Vec *p_pos;
+  double i;
+  cObjScr *scrObj;
 
   ObjPtr = SmdGetObjPtr(0xB9);
   SceAtDataReset(0x80u);
@@ -282,19 +282,19 @@ void r21b_GetDragonBall()
   ObjPtr->be_flag_4 |= 0x20u;
   SceSetEventCancel(1, r21b_GetDragonBallEndProc, 0, 0, 1);
   CameraControl::CutCall(&CamCtrl, 1);
-  p_pos_94 = &ObjPtr->pos_94;
-  RoomSeCall(5u, p_pos_94, 0, 0, 0);
-  for ( i = -203450.0; p_pos_94->x >= -203450.0; i = -203450.0 )
+  p_pos = &ObjPtr->pos_94;
+  RoomSeCall(5u, p_pos, 0, 0, 0);
+  for ( i = -203450.0; p_pos->x >= -203450.0; i = -203450.0 )
   {
-    p_pos_94->x = p_pos_94->x - 50.0;
+    p_pos->x = p_pos->x - 50.0;
     SceSleep(1u);
   }
-  p_pos_94->x = i;
+  p_pos->x = i;
   while ( !CameraControl::IsMotionEnd(&CamCtrl) )
     SceSleep(1u);
   SceSetEventCancel(0, 0, 0, 0xFFFFFFFF, 1);
-  v4 = SmdGetObjPtr(0xB9);
-  v4->be_flag_4 &= 0xFFFFFFDD;
+  scrObj = SmdGetObjPtr(0xB9);
+  scrObj->be_flag_4 &= 0xFFFFFFDD;
   SceAtSetEnable(2u, 0);
   CameraControl::Comeback(&CamCtrl, 0);
   SceEventEnd(0);
@@ -306,13 +306,13 @@ void r21b_GetDragonBall()
 // 1.1.0 FO: 0x00447CF0 | RVA: 0x004488F0 | VA: 0x008488F0 | code: same
 // address taken by: R21bInit
 //======================================================================
-void __cdecl r21b_HalfWaySwitchMove()
+void r21b_HalfWaySwitchMove()
 {
-  cObjScr *ObjPtr; // esi
-  double v1; // st7
-  double v2; // st7
-  char v3[12]; // [esp+4h] [ebp-10h] BYREF
-  float v4; // [esp+10h] [ebp-4h]
+  cObjScr *ObjPtr;
+  double v1;
+  double v2;
+  char v3[12];
+  float v4;
 
   v4 = flt_825E84 / 20.0;
   ObjPtr = SmdGetObjPtr(0xC9);
@@ -342,7 +342,6 @@ void __cdecl r21b_HalfWaySwitchMove()
   SceSetEventCancel(0, 0, 0, 0xFFFFFFFF, 1);
   r21b_HalfWaySwitchMoveEndProc();
 }
-// 825E84: using guessed type float flt_825E84;
 
 //======================================================================
 // R21bInit
@@ -350,15 +349,15 @@ void __cdecl r21b_HalfWaySwitchMove()
 // 1.1.0 FO: 0x00447EE0 | RVA: 0x00448AE0 | VA: 0x00848AE0 | code: same
 // address taken by: prologSt2
 //======================================================================
-void __cdecl R21bInit()
+void R21bInit()
 {
-  cObjTrolley *v0; // eax
-  cEm *ObjPtr; // eax
-  cObjScr *v2; // eax
-  cObjScr *v3; // eax
-  Vec pAng; // [esp+1Ch] [ebp-40h] BYREF
-  Vec pPos; // [esp+28h] [ebp-34h] BYREF
-  uint16_t *mot_tbl[9]; // [esp+34h] [ebp-28h] BYREF
+  cObjTrolley *objTrolley;
+  cEm *ObjPtr;
+  cObjScr *scrObj;
+  cObjScr *scrObj2;
+  Vec pAng;
+  Vec pPos;
+  uint16_t *mot_tbl[9];
 
   pPos.x = 0.0;
   pPos.y = 0.0;
@@ -367,13 +366,13 @@ void __cdecl R21bInit()
   pAng.y = 0.0;
   pAng.z = 0.0;
   g_R21b_work = (R21B_WORK_mb *)mem_calloc(0x214u, 0, 0, 1, 0xDu);
-  v0 = SetTrolley(
+  objTrolley = SetTrolley(
          (cModelData *)((char *)pG->pRoom_40 + pG->pRoom_40[0x1F]),
          (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x20],
          &pPos,
          &pAng);
-  g_R21b_work->objTrolleyPtr_0 = v0;
-  if ( v0 )
+  g_R21b_work->objTrolleyPtr_0 = objTrolley;
+  if ( objTrolley )
   {
     mot_tbl[0] = (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x21]);
     mot_tbl[1] = (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x22]);
@@ -384,7 +383,7 @@ void __cdecl R21bInit()
     mot_tbl[6] = (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x27]);
     mot_tbl[7] = (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x28]);
     mot_tbl[8] = (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x29]);
-    cObjTrolley::setMotion(v0, mot_tbl);
+    cObjTrolley::setMotion(objTrolley, mot_tbl);
   }
   g_R21b_work->emHitPtr_204 = SetEmHit(
                                 (uint32_t)pG->pCore_48 + pG->pCore_48[8],
@@ -406,11 +405,11 @@ void __cdecl R21bInit()
   }
   else
   {
-    v2 = SmdGetObjPtr(0xB9);
-    v2->be_flag_4 &= ~2u;
+    scrObj = SmdGetObjPtr(0xB9);
+    scrObj->be_flag_4 &= ~2u;
     SceAtSetEnable(2u, 0);
-    v3 = SmdGetObjPtr(0xAF);
-    v3->be_flag_4 &= ~2u;
+    scrObj2 = SmdGetObjPtr(0xAF);
+    scrObj2->be_flag_4 &= ~2u;
     SceAtSetEnable(3u, 0);
   }
   PlRegistMotion(
@@ -442,24 +441,24 @@ void __cdecl R21bInit()
 // 1.1.0 FO: 0x004482B0 | RVA: 0x00448EB0 | VA: 0x00848EB0 | code: same
 // address taken by: R21bMain
 //======================================================================
-void __cdecl r21b_SwitchMove(void *a1)
+void r21b_SwitchMove(void *a1)
 {
-  GLOBAL_WK *v1; // eax
-  cObjScr *ObjPtr; // esi
-  cSat *satPtr_210; // eax
-  double i; // st7
-  float v5; // [esp+Ch] [ebp-4h]
+  GLOBAL_WK *game;
+  cObjScr *ObjPtr;
+  cSat *satPtr;
+  double i;
+  float v5;
 
-  v1 = pG;
+  game = pG;
   v5 = flt_825E84 / 20.0;
   if ( a1 )
   {
     if ( (pG->Flags_ROOM_0_174[0] & 0x20000000) != 0 )
     {
       SceExit();
-      v1 = pG;
+      game = pG;
     }
-    v1->Flags_ROOM_0_174[0] |= 0x20000000u;
+    game->Flags_ROOM_0_174[0] |= 0x20000000u;
     ObjPtr = SmdGetObjPtr(0xC9);
   }
   else
@@ -467,13 +466,13 @@ void __cdecl r21b_SwitchMove(void *a1)
     if ( (pG->Flags_ROOM_0_174[0] & 0x40000000) != 0 )
     {
       SceExit();
-      v1 = pG;
+      game = pG;
     }
-    v1->Flags_ROOM_0_174[0] |= 0x40000000u;
+    game->Flags_ROOM_0_174[0] |= 0x40000000u;
     ObjPtr = SmdGetObjPtr(0xC8);
-    satPtr_210 = g_R21b_work->satPtr_210;
-    if ( satPtr_210 )
-      satPtr_210->m_Flag_2A &= ~4u;
+    satPtr = g_R21b_work->satPtr_210;
+    if ( satPtr )
+      satPtr->m_Flag_2A &= ~4u;
   }
   EstSet_0(0, 0xFFFFFFFF, &ObjPtr->pos_94, 0, 1u, 0x12u, ESP_CORE_FLAG_NONE, 0, 0, 0);
   if ( ObjPtr )
@@ -500,7 +499,6 @@ void __cdecl r21b_SwitchMove(void *a1)
     cObjTrolley::setStart(g_R21b_work->objTrolleyPtr_0);
   }
 }
-// 825E84: using guessed type float flt_825E84;
 
 //======================================================================
 // R21bMain
@@ -508,18 +506,18 @@ void __cdecl r21b_SwitchMove(void *a1)
 // 1.1.0 FO: 0x00448490 | RVA: 0x00449090 | VA: 0x00849090 | code: same
 // address taken by: prologSt2
 //======================================================================
-void __cdecl R21bMain()
+void R21bMain()
 {
-  cEmHit *emHitPtr_208; // ecx
+  cEmHit *emHitPtr;
 
   if ( cEmHit::ckStatus(g_R21b_work->emHitPtr_204) == 1 )
     SceExec(0x14u, r21b_SwitchMove, 0, 0, SCE_PRIO_2, 0);
   if ( cObjTrolley::ckStop(g_R21b_work->objTrolleyPtr_0) )
   {
-    emHitPtr_208 = g_R21b_work->emHitPtr_208;
-    if ( emHitPtr_208 )
+    emHitPtr = g_R21b_work->emHitPtr_208;
+    if ( emHitPtr )
     {
-      if ( cEmHit::ckStatus(emHitPtr_208) == 1 )
+      if ( cEmHit::ckStatus(emHitPtr) == 1 )
         SceExec(0x14u, r21b_SwitchMove, (void *)1, 0, SCE_PRIO_2, 0);
     }
   }
@@ -531,28 +529,29 @@ void __cdecl R21bMain()
 // 1.1.0 FO: 0x00448520 | RVA: 0x00449120 | VA: 0x00849120 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall R21b_moveObject_447EB0(float *this, float *a2)
+int R21b_moveObject_447EB0(float *this, float *a2)
 {
-  cObjScr *ObjPtr; // eax
-  int v4; // edi
-  float v6; // [esp+10h] [ebp+8h]
+  cObjScr *ObjPtr;
+  int v4;
+  float v6;
 
-  ObjPtr = SmdGetObjPtr(*(_DWORD *)a2);
-  *((_DWORD *)this + 1) = ObjPtr;
+  ObjPtr = SmdGetObjPtr(*(uint32_t *)a2);
+  *((uint32_t *)this + 1) = ObjPtr;
   ObjPtr->be_flag_4 |= 0x20u;
-  *(this + 2) = *(float *)(*((_DWORD *)this + 1) + 0x98);
+  *(this + 2) = *(float *)(*((uint32_t *)this + 1) + 0x98);
   *(this + 6) = a2[1];
   *(this + 7) = a2[2];
-  v4 = *((_DWORD *)a2 + 3);
+  v4 = *((uint32_t *)a2 + 3);
   v6 = (float)v4;
   *(this + 8) = v6;
   if ( v4 > 1 )
     *(this + 8) = v6 + 1.0 - pG->deltaTime_70;
-  *((_BYTE *)this + 0x14) = 1;
-  *((_BYTE *)this + 0x24) = 0;
+  *((uint8_t *)this + 0x14) = 1;
+  *((uint8_t *)this + 0x24) = 0;
   *(this + 0xA) = 0.0;
-  *((_BYTE *)this + 0x2C) = 0;
+  *((uint8_t *)this + 0x2C) = 0;
   *this = 0.0;
   return 0;
 }
@@ -568,6 +567,4 @@ void dynInit_flt_87C540_plusPi_700110()
 {
   flt_87C540 = flt_825E84 + 3.141592741012573;
 }
-// 825E84: using guessed type float flt_825E84;
-// 87C540: using guessed type float flt_87C540;
 

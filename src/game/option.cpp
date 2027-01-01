@@ -140,30 +140,31 @@ _UNKNOWN dword_87A700; // weak | EXE VA 0x00C76E80 (1.1.0: 0x00C7A700) VERIFIED
 // FO: 0x00301220 | RVA: 0x00301E20 | VA: 0x00701E20 | address: VERIFIED
 // 1.1.0 FO: 0x00301B80 | RVA: 0x00302780 | VA: 0x00702780 | code: same
 // called by: nobody found
+// call: void __usercall num( int no@<ecx>, int digit_num@<edi>, uint32_t flag, uint8_t mark_bottom, ID_CLASS id_class@<edx>, uint32_t type)
 //======================================================================
-void __usercall num(
-        int no@<ecx>,
-        int digit_num@<edi>,
+void num(
+        int no,
+        int digit_num,
         uint32_t flag,
         uint8_t mark_bottom,
-        ID_CLASS id_class@<edx>,
+        ID_CLASS id_class,
         uint32_t type)
 {
-  uint8_t v6; // al
-  int v7; // esi
-  int v8; // ebx
-  BOOL v9; // esi
-  uint8_t v10; // dl
-  ID_UNIT *v11; // eax
-  uint8_t v12; // cl
-  ID_CLASS v13; // [esp-4h] [ebp-20h]
-  ID_CLASS v14; // [esp+8h] [ebp-14h]
-  _BYTE v15[9]; // [esp+Fh] [ebp-Dh]
+  uint8_t v6;
+  int v7;
+  int v8;
+  BOOL v9;
+  uint8_t markNo;
+  ID_UNIT *unit;
+  uint8_t v12;
+  ID_CLASS id_class2;
+  ID_CLASS id_class3;
+  uint8_t v15[9];
 
   v6 = mark_bottom;
   v7 = 0;
   v15[0] = mark_bottom;
-  v14 = id_class;
+  id_class3 = id_class;
   if ( digit_num > 0 )
   {
     do
@@ -180,25 +181,25 @@ void __usercall num(
   {
     while ( 1 )
     {
-      v13 = id_class;
-      v10 = type ? v6 - v8 : v6 + v8;
-      v11 = IDSystem::unitPtr(&IdSys, v10, v13);
+      id_class2 = id_class;
+      markNo = type ? v6 - v8 : v6 + v8;
+      unit = IDSystem::unitPtr(&IdSys, markNo, id_class2);
       if ( v9 || v15[v8 + 1] || !v8 )
       {
         v12 = v15[v8 + 1];
-        v11->be_flag_0 |= 8u;
-        v11->tex_flag_8B |= 2u;
+        unit->be_flag_0 |= 8u;
+        unit->tex_flag_8B |= 2u;
         v9 = 1;
-        v11->texNo_7A = v12;
+        unit->texNo_7A = v12;
       }
       else
       {
-        v11->be_flag_0 &= ~8u;
+        unit->be_flag_0 &= ~8u;
       }
       if ( --v8 < 0 )
         break;
       v6 = v15[0];
-      id_class = v14;
+      id_class = id_class3;
     }
   }
 }
@@ -209,44 +210,44 @@ void __usercall num(
 // 1.1.0 FO: 0x0033F240 | RVA: 0x0033FE40 | VA: 0x0073FE40 | code: changed
 // called by: AdaMissionStart::read, AdaResult::init, AdasReport::read, EyeOfAdaResult, MercID::init, MercResult::init, MercSysResultMove, MessageDisplay::move (+13 more)
 //======================================================================
-void __cdecl setLangExt3(char *name)
+void setLangExt3(char *name)
 {
-  uint8_t language_8; // al
+  uint8_t language;
 
-  language_8 = pSys->language_8;
-  switch ( language_8 )
+  language = pSys->language_8;
+  switch ( language )
   {
-    case 0u:
-      *(_WORD *)name = 0x706A;
+    case 0:
+      *(uint16_t *)name = 0x706A;
       name[2] = 0x6E;
       return;
-    case 1u:
-    case 2u:
+    case 1:
+    case 2:
       goto LABEL_19;
-    case 3u:
-      *(_WORD *)name = 0x6567;
+    case 3:
+      *(uint16_t *)name = 0x6567;
       name[2] = 0x72;
       return;
-    case 4u:
-      *(_WORD *)name = 0x7266;
+    case 4:
+      *(uint16_t *)name = 0x7266;
       name[2] = 0x61;
       return;
-    case 5u:
-      *(_WORD *)name = 0x7365;
+    case 5:
+      *(uint16_t *)name = 0x7365;
       name[2] = 0x70;
       return;
-    case 8u:
-      *(_WORD *)name = 0x7469;
+    case 8:
+      *(uint16_t *)name = 0x7469;
       name[2] = 0x61;
       return;
-    case 9u:
+    case 9:
       goto LABEL_19;
-    case 6u:
-      *(_WORD *)name = 0x6863;
+    case 6:
+      *(uint16_t *)name = 0x6863;
       name[2] = 0x74;
       return;
-    case 7u:
-      *(_WORD *)name = 0x6863;
+    case 7:
+      *(uint16_t *)name = 0x6863;
       name[2] = 0x73;
       return;
   }
@@ -254,7 +255,7 @@ void __cdecl setLangExt3(char *name)
   {
 LABEL_19:
     name[2] = 0x67;
-    *(_WORD *)name = 0x6E65;
+    *(uint16_t *)name = 0x6E65;
   }
 }
 
@@ -264,9 +265,9 @@ LABEL_19:
 // 1.1.0 FO: 0x0033F320 | RVA: 0x0033FF20 | VA: 0x0073FF20 | code: same
 // called by: mapAreaFilename
 //======================================================================
-void __cdecl setEasyExt3(char *name)
+void setEasyExt3(char *name)
 {
-  *(_WORD *)name = 0x7365;
+  *(uint16_t *)name = 0x7365;
   name[2] = 0x79;
 }
 
@@ -276,16 +277,16 @@ void __cdecl setEasyExt3(char *name)
 // 1.1.0 FO: 0x0033F340 | RVA: 0x0033FF40 | VA: 0x0073FF40 | code: same
 // called by: gameMainLoop
 //======================================================================
-bool __cdecl OptionOpenCheck()
+bool OptionOpenCheck()
 {
-  Flags_STATUS_0 v0; // eax
+  Flags_STATUS_0 flagsStatus;
 
   if ( SubScreenWk.wait_cnt_3C > 0.0 )
     return 0;
-  v0 = pG->Flags_STATUS_0_501C[0];
-  if ( (v0 & STA_CAM_SHOULDER) != 0
-    || (v0 & STA_SCOPE_CAMERA) != 0
-    || (v0 & STA_MOVIE_ON) != 0
+  flagsStatus = pG->Flags_STATUS_0_501C[0];
+  if ( (flagsStatus & STA_CAM_SHOULDER) != 0
+    || (flagsStatus & STA_SCOPE_CAMERA) != 0
+    || (flagsStatus & STA_MOVIE_ON) != 0
     || MovDemoGet()
     || STA_CK(STA_SUSPEND_IDX)
     || STA_CK(STA_SSCRN_REQUEST_IDX)
@@ -301,7 +302,6 @@ bool __cdecl OptionOpenCheck()
   }
   return 1;
 }
-// 863A5B: using guessed type char triggeredChecked;
 
 //======================================================================
 // InitializeLanguageTextures
@@ -322,12 +322,12 @@ int InitializeLanguageTextures()
 // 1.1.0 FO: 0x0033F3F0 | RVA: 0x0033FFF0 | VA: 0x0073FFF0 | code: same
 // address taken by: OptionScreen::init
 //======================================================================
-int __cdecl CompareFunction(_DWORD *a1, _DWORD *a2)
+int CompareFunction(uint32_t *a1, uint32_t *a2)
 {
-  unsigned int v3; // eax
-  unsigned int v4; // ecx
-  unsigned int v5; // eax
-  unsigned int v6; // ecx
+  uint32_t v3;
+  uint32_t v4;
+  uint32_t v5;
+  uint32_t v6;
 
   if ( *a1 < *a2 )
     return 0xFFFFFFFF;
@@ -357,7 +357,6 @@ int get_dword_879AB0_33F150()
 {
   return dword_879AB0;
 }
-// 879AB0: using guessed type int dword_879AB0;
 
 //======================================================================
 // SetGlobalFlag
@@ -366,15 +365,14 @@ int get_dword_879AB0_33F150()
 // name: LIKELY (was unnamed in the original listing)
 // called by: cQlocLeaderboards::a_9E66B0, cQlocLeaderboards::a_9E6F30
 //======================================================================
-int __cdecl SetGlobalFlag(int a1)
+int SetGlobalFlag(int a1)
 {
-  int result; // eax
+  int result;
 
   result = a1;
   dword_879AB0 = a1;
   return result;
 }
-// 879AB0: using guessed type int dword_879AB0;
 
 //======================================================================
 // audio_menu
@@ -384,58 +382,50 @@ int __cdecl SetGlobalFlag(int a1)
 //======================================================================
 void audio_menu()
 {
-  Flags_CONFIG_0 v0; // eax
-  Flags_CONFIG_0 v1; // edi
-  uint8_t pad_type_B; // dl
-  uint8_t brightness_A; // al
+  Flags_CONFIG_0 flags_CONFIG;
+  Flags_CONFIG_0 flags_CONFIG2;
+  uint8_t pad_type;
+  uint8_t brightness;
 
   if ( byte_879852 != pSys->SndMode_C || byte_879851 != pSys->pad_type_B )
     goto LABEL_13;
-  v0 = pSys->flags_CONFIG_0[0];
+  flags_CONFIG = pSys->flags_CONFIG_0[0];
   if ( byte_879850 )
   {
-    if ( (v0 & 0x80000000) == 0 )
+    if ( (flags_CONFIG & 0x80000000) == 0 )
       goto LABEL_13;
   }
-  else if ( (v0 & 0x80000000) != 0 )
+  else if ( (flags_CONFIG & 0x80000000) != 0 )
   {
     goto LABEL_13;
   }
   if ( byte_879A98 )
   {
-    if ( (v0 & 0x8000000) != 0 )
+    if ( (flags_CONFIG & 0x8000000) != 0 )
       goto LABEL_11;
 LABEL_13:
     dword_879AB0 = 1;
     FadeSet(FADE_NO_SYSTEM, 0xF0000000, 0xF0000000, 0xAu, 0, 0);
     CardSysSave();
     flt_879894 = flt_CECB74;
-    v1 = pSys->flags_CONFIG_0[0];
-    pad_type_B = pSys->pad_type_B;
-    brightness_A = pSys->brightness_A;
+    flags_CONFIG2 = pSys->flags_CONFIG_0[0];
+    pad_type = pSys->pad_type_B;
+    brightness = pSys->brightness_A;
     byte_879852 = pSys->SndMode_C;
-    byte_879851 = pad_type_B;
-    byte_879850 = (v1 & 0x80000000) != 0;
+    byte_879851 = pad_type;
+    byte_879850 = (flags_CONFIG2 & 0x80000000) != 0;
     dword_879AB0 = 0;
-    byte_879A98 = (v1 & 0x8000000) != 0;
-    byte_879853 = brightness_A;
+    byte_879A98 = (flags_CONFIG2 & 0x8000000) != 0;
+    byte_879853 = brightness;
     FadeSet(FADE_NO_SYSTEM, 0xF0000000, 0, 0xAu, 0, 0);
     return;
   }
-  if ( (v0 & 0x8000000) != 0 )
+  if ( (flags_CONFIG & 0x8000000) != 0 )
     goto LABEL_13;
 LABEL_11:
   if ( byte_879853 != pSys->brightness_A || flt_CECB74 != flt_879894 )
     goto LABEL_13;
 }
-// 879850: using guessed type char byte_879850;
-// 879851: using guessed type char byte_879851;
-// 879852: using guessed type char byte_879852;
-// 879853: using guessed type char byte_879853;
-// 879894: using guessed type float flt_879894;
-// 879A98: using guessed type char byte_879A98;
-// 879AB0: using guessed type int dword_879AB0;
-// CECB74: using guessed type float flt_CECB74;
 
 //======================================================================
 // SetupOptionScreenUI
@@ -443,10 +433,10 @@ LABEL_11:
 // 1.1.0 FO: 0x0033F5B0 | RVA: 0x003401B0 | VA: 0x007401B0 | code: same
 // called by: top_menu
 //======================================================================
-void __cdecl SetupOptionScreenUI(OptionScreen *optionScreen)
+void SetupOptionScreenUI(OptionScreen *optionScreen)
 {
-  char *uiElement1; // esi
-  char *uiElement2; // eax
+  char *uiElement1;
+  char *uiElement2;
 
   uiElement1 = GetUIElementByIndex(0);
   Audio_Function_580970((int)uiElement1);
@@ -455,12 +445,12 @@ void __cdecl SetupOptionScreenUI(OptionScreen *optionScreen)
     *((float *)uiElement1 + 1) = -6.0;
   if ( optionScreen->_rno1_1 == 3 )
   {
-    *((_WORD *)uiElement1 + 0x12) = 0xFFFF;
+    *((uint16_t *)uiElement1 + 0x12) = 0xFFFF;
     uiElement1[0x26] = 0;
   }
   else
   {
-    *(_WORD *)(uiElement1 + 0x25) = 0xFFFF;
+    *(uint16_t *)(uiElement1 + 0x25) = 0xFFFF;
     uiElement1[0x24] = 0xFF;
   }
   uiElement2 = GetUIElementByIndex(0);
@@ -487,13 +477,14 @@ void uses_CleanupObjectArray_cleanupObjectArray36_xref_33F360()
 // FO: 0x0033E740 | RVA: 0x0033F340 | VA: 0x0073F340 | address: VERIFIED
 // 1.1.0 FO: 0x0033F660 | RVA: 0x00340260 | VA: 0x00740260 | code: same
 // called by: gameOption, titleMain, titleOptionScreenState_2DDC90
+// call: __thiscall
 //======================================================================
-void __thiscall OptionScreen::quit(OptionScreen *this)
+void OptionScreen::quit(OptionScreen *this)
 {
-  _DWORD *v1; // eax
+  uint32_t *dataHandler2a5810Ret;
 
-  v1 = Data_Handler_2A5810();
-  ConfigUsrInputINIWrite(v1);
+  dataHandler2a5810Ret = Data_Handler_2A5810();
+  ConfigUsrInputINIWrite(dataHandler2a5810Ret);
   uiActive = 0;
   OptionOpenFlag = 0;
   IDSystem::dispSw(&IdSys, IDC_LIFE_METER, 1);
@@ -506,8 +497,6 @@ void __thiscall OptionScreen::quit(OptionScreen *this)
   IDSystem::kill(&IdSys, 0xFFu, IDC_OPTION);
   CountDown::load(&Cckpt.m_CountDown_98, &Cckpt.m_Save_AC);
 }
-// 806F39: using guessed type char uiActive;
-// 879A99: using guessed type char OptionOpenFlag;
 
 //======================================================================
 // back_to_top_menu
@@ -515,10 +504,10 @@ void __thiscall OptionScreen::quit(OptionScreen *this)
 // 1.1.0 FO: 0x0033F720 | RVA: 0x00340320 | VA: 0x00740320 | code: same
 // called by: brightness_menu, controller_menu, graphics_menu, retry_load_menu
 //======================================================================
-void __cdecl back_to_top_menu(OptionScreen *pOpt)
+void back_to_top_menu(OptionScreen *pOpt)
 {
-  ID_UNIT *v1; // eax
-  char *UIElementByIndex; // eax
+  ID_UNIT *unit;
+  char *UIElementByIndex;
 
   IDSystem::kill(&IdSys, 0xFFu, IDC_OPTION);
   IDSystem::set(
@@ -529,8 +518,8 @@ void __cdecl back_to_top_menu(OptionScreen *pOpt)
     0x13u,
     3u,
     0);
-  v1 = IDSystem::unitPtr(&IdSys, 0, IDC_OPTION_BG);
-  v1->rev_flag_8A &= 0xF0u;
+  unit = IDSystem::unitPtr(&IdSys, 0, IDC_OPTION_BG);
+  unit->rev_flag_8A &= 0xF0u;
   pOpt->_rno0_0 = 0;
   UIElementByIndex = GetUIElementByIndex(0);
   SetupFadeTransition((int)UIElementByIndex, 1, 0xA, 0, 0);
@@ -545,12 +534,11 @@ void __cdecl back_to_top_menu(OptionScreen *pOpt)
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl set_dword_81B6D0_33F500(int a1)
+int set_dword_81B6D0_33F500(int a1)
 {
   dword_81B6D0 = a1;
   return a1;
 }
-// 81B6D0: using guessed type int dword_81B6D0;
 
 //======================================================================
 // call_SetFloatValues_33F510
@@ -561,7 +549,7 @@ int __cdecl set_dword_81B6D0_33F500(int a1)
 //======================================================================
 void call_SetFloatValues_33F510()
 {
-  float v0; // [esp+8h] [ebp-4h]
+  float v0;
 
   if ( !dword_879B3C )
     dword_879B3C = 1;
@@ -570,10 +558,6 @@ void call_SetFloatValues_33F510()
   v0 = flt_879B38 + 1.0;
   SetFloatValues(v0, v0);
 }
-// 879840: using guessed type float flt_879840;
-// 879844: using guessed type float flt_879844;
-// 879B38: using guessed type float flt_879B38;
-// 879B3C: using guessed type int dword_879B3C;
 
 //======================================================================
 // InitializeGameState
@@ -583,7 +567,7 @@ void call_SetFloatValues_33F510()
 //======================================================================
 void InitializeGameState()
 {
-  float incrementedValue; // [esp+8h] [ebp-4h]
+  float incrementedValue;
 
   dword_81B6CC = -5;
   if ( !dword_879B3C )
@@ -593,11 +577,6 @@ void InitializeGameState()
   incrementedValue = flt_879B38 + 1.0;
   SetFloatValues(incrementedValue, incrementedValue);
 }
-// 81B6CC: using guessed type int dword_81B6CC;
-// 879840: using guessed type float flt_879840;
-// 879844: using guessed type float flt_879844;
-// 879B38: using guessed type float flt_879B38;
-// 879B3C: using guessed type int dword_879B3C;
 
 //======================================================================
 // Get_Global_Value_Plus_100
@@ -610,7 +589,6 @@ char Get_Global_Value_Plus_100()
 {
   return dword_81B6CC + 100;
 }
-// 81B6CC: using guessed type int dword_81B6CC;
 
 //======================================================================
 // SetVolumeLevel
@@ -618,9 +596,9 @@ char Get_Global_Value_Plus_100()
 // 1.1.0 FO: 0x0033F8E0 | RVA: 0x003404E0 | VA: 0x007404E0 | code: same
 // called by: systemWorkInit
 //======================================================================
-void __cdecl SetVolumeLevel(unsigned __int8 a1)
+void SetVolumeLevel(uint8_t a1)
 {
-  if ( (unsigned __int8)(a1 - 0x32) > 0x64u )
+  if ( (uint8_t)(a1 - 0x32) > 0x64u )
   {
     InitializeGameState();
   }
@@ -630,7 +608,6 @@ void __cdecl SetVolumeLevel(unsigned __int8 a1)
     SetRenderValues();
   }
 }
-// 81B6CC: using guessed type int dword_81B6CC;
 
 //======================================================================
 // saveBrightnessSetting_33F630
@@ -641,13 +618,12 @@ void __cdecl SetVolumeLevel(unsigned __int8 a1)
 //======================================================================
 char saveBrightnessSetting_33F630()
 {
-  char result; // al
+  char result;
 
   result = dword_81B6CC + 0x64;
   pSys->field_E = dword_81B6CC + 0x64;
   return result;
 }
-// 81B6CC: using guessed type int dword_81B6CC;
 
 //======================================================================
 // loadBrightnessSetting_33F650
@@ -658,10 +634,10 @@ char saveBrightnessSetting_33F630()
 //======================================================================
 void loadBrightnessSetting_33F650()
 {
-  BYTE v0; // al
+  BYTE v0;
 
   v0 = pSys->field_E;
-  if ( (unsigned __int8)(v0 - 0x32) > 0x64u )
+  if ( (uint8_t)(v0 - 0x32) > 0x64u )
   {
     InitializeGameState();
   }
@@ -671,27 +647,27 @@ void loadBrightnessSetting_33F650()
     SetRenderValues();
   }
 }
-// 81B6CC: using guessed type int dword_81B6CC;
 
 //======================================================================
 // noxref_340580
 // FO: 0x0033EA60 | RVA: 0x0033F660 | VA: 0x0073F660 | address: VERIFIED
 // 1.1.0 FO: 0x0033F980 | RVA: 0x00340580 | VA: 0x00740580 | code: same
 // called by: nobody found
+// call: char __usercall noxref_340580@<al>(ID_CLASS a1@<edx>, int a2@<ecx>, int a3@<edi>, int a4, char a5, int a6)
 //======================================================================
-char __usercall noxref_340580@<al>(ID_CLASS a1@<edx>, int a2@<ecx>, int a3@<edi>, int a4, char a5, int a6)
+char noxref_340580(ID_CLASS a1, int a2, int a3, int a4, char a5, int a6)
 {
-  ID_UNIT *v6; // eax
-  int v7; // esi
-  int v8; // ebx
-  BOOL v9; // esi
-  uint8_t v10; // dl
-  uint8_t v11; // cl
-  ID_CLASS v13; // [esp-4h] [ebp-20h]
-  ID_CLASS v14; // [esp+8h] [ebp-14h]
-  _BYTE v15[9]; // [esp+Fh] [ebp-Dh]
+  ID_UNIT *unit;
+  int v7;
+  int v8;
+  BOOL v9;
+  uint8_t markNo;
+  uint8_t v11;
+  ID_CLASS classNo;
+  ID_CLASS v14;
+  uint8_t v15[9];
 
-  LOBYTE(v6) = a5;
+  LOBYTE(unit) = a5;
   v7 = 0;
   v15[0] = a5;
   v14 = a1;
@@ -703,7 +679,7 @@ char __usercall noxref_340580@<al>(ID_CLASS a1@<edx>, int a2@<ecx>, int a3@<edi>
       a2 /= 0xA;
     }
     while ( v7 < a3 );
-    LOBYTE(v6) = v15[0];
+    LOBYTE(unit) = v15[0];
   }
   v8 = a3 - 1;
   v9 = a4 != 1;
@@ -711,28 +687,28 @@ char __usercall noxref_340580@<al>(ID_CLASS a1@<edx>, int a2@<ecx>, int a3@<edi>
   {
     while ( 1 )
     {
-      v13 = a1;
-      v10 = a6 ? (_BYTE)v6 - v8 : (_BYTE)v6 + v8;
-      v6 = IDSystem::unitPtr(&IdSys, v10, v13);
+      classNo = a1;
+      markNo = a6 ? (uint8_t)unit - v8 : (uint8_t)unit + v8;
+      unit = IDSystem::unitPtr(&IdSys, markNo, classNo);
       if ( v9 || v15[v8 + 1] || !v8 )
       {
         v11 = v15[v8 + 1];
-        v6->be_flag_0 |= 8u;
-        v6->tex_flag_8B |= 2u;
+        unit->be_flag_0 |= 8u;
+        unit->tex_flag_8B |= 2u;
         v9 = 1;
-        v6->texNo_7A = v11;
+        unit->texNo_7A = v11;
       }
       else
       {
-        v6->be_flag_0 &= ~8u;
+        unit->be_flag_0 &= ~8u;
       }
       if ( --v8 < 0 )
         break;
-      LOBYTE(v6) = v15[0];
+      LOBYTE(unit) = v15[0];
       a1 = v14;
     }
   }
-  return (char)v6;
+  return (char)unit;
 }
 
 //======================================================================
@@ -740,15 +716,16 @@ char __usercall noxref_340580@<al>(ID_CLASS a1@<edx>, int a2@<ecx>, int a3@<edi>
 // FO: 0x0033EB60 | RVA: 0x0033F760 | VA: 0x0073F760 | address: VERIFIED
 // 1.1.0 FO: 0x0033FA80 | RVA: 0x00340680 | VA: 0x00740680 | code: same
 // called by: r333_gameResult
+// call: __thiscall
 //======================================================================
-void __thiscall GameResult::init(GameResult *this, uint32_t *addr)
+void GameResult::init(GameResult *this, uint32_t *addr)
 {
   this->_addr_0 = addr;
   IdTexRelease((TEX_OWNER)4);
   IDSystem::roomInit(&IdSys);
   IdTexDataLoad((uint32_t)this->_addr_0 + this->_addr_0[4], (TEX_OWNER)7);
   IDSystem::set(&IdSys, (ID_FILE_HEADER *)((char *)this->_addr_0 + this->_addr_0[5]), 0xFFu, IDC_TITLE, 0x13u, 6u, 0);
-  *(_DWORD *)&this->_rno0_4 = 0;
+  *(uint32_t *)&this->_rno0_4 = 0;
   this->_counter_8 = 0;
 }
 
@@ -757,63 +734,64 @@ void __thiscall GameResult::init(GameResult *this, uint32_t *addr)
 // FO: 0x0033EBE0 | RVA: 0x0033F7E0 | VA: 0x0073F7E0 | address: VERIFIED
 // 1.1.0 FO: 0x0033FB00 | RVA: 0x00340700 | VA: 0x00740700 | code: same
 // called by: r333_gameResult
+// call: __thiscall
 //======================================================================
-int __thiscall GameResult::move(GameResult *this)
+int GameResult::move(GameResult *this)
 {
-  uint32_t g_shot_cnt_8478; // eax
-  double v3; // st7
-  int v4; // ebx
-  int v5; // ecx
-  int v6; // ebx
-  int v7; // esi
-  int i; // ebx
-  ID_UNIT *v9; // eax
-  uint8_t v10; // dl
-  signed int g_kill_cnt_8468; // ecx
-  int v12; // eax
-  int v13; // ecx
-  int v14; // esi
-  int j; // ebx
-  ID_UNIT *v16; // eax
-  uint8_t v17; // dl
-  signed int g_continue_cnt_8462; // ebx
-  int v19; // ecx
-  int v20; // ebx
-  int v21; // esi
-  int k; // ebx
-  ID_UNIT *v23; // eax
-  uint8_t v24; // dl
-  int m; // ebx
-  ID_UNIT *v26; // eax
-  uint8_t v27; // dl
-  int n; // ebx
-  ID_UNIT *v29; // eax
-  uint8_t v30; // dl
-  int ii; // ebx
-  ID_UNIT *v32; // eax
-  uint8_t v33; // dl
-  ID_UNIT *v34; // eax
-  ID_UNIT *v35; // eax
-  uint32_t v36; // ecx
-  ID_UNIT *v38; // eax
-  ID_UNIT *v39; // eax
-  ID_UNIT *v40; // eax
-  ID_UNIT *v41; // eax
-  uint32_t ret_time; // [esp+8h] [ebp-18h] BYREF
-  uint32_t ret_min; // [esp+Ch] [ebp-14h] BYREF
-  uint32_t ret_sec; // [esp+10h] [ebp-10h] BYREF
-  char v45; // [esp+14h] [ebp-Ch]
-  char v46; // [esp+15h] [ebp-Bh]
-  char v47; // [esp+16h] [ebp-Ah]
-  char v48; // [esp+17h] [ebp-9h]
-  uint32_t v49; // [esp+18h] [ebp-8h]
+  uint32_t g_shot_cnt;
+  double v3;
+  int v4;
+  int v5;
+  int v6;
+  int v7;
+  int i;
+  ID_UNIT *unit;
+  uint8_t v10;
+  int g_kill_cnt;
+  int v12;
+  int v13;
+  int v14;
+  int j;
+  ID_UNIT *unit2;
+  uint8_t v17;
+  int g_continue_cnt;
+  int v19;
+  int v20;
+  int v21;
+  int k;
+  ID_UNIT *unit3;
+  uint8_t v24;
+  int m;
+  ID_UNIT *unit4;
+  uint8_t v27;
+  int n;
+  ID_UNIT *unit5;
+  uint8_t v30;
+  int ii;
+  ID_UNIT *unit6;
+  uint8_t v33;
+  ID_UNIT *unit7;
+  ID_UNIT *unit8;
+  uint32_t v36;
+  ID_UNIT *unit9;
+  ID_UNIT *unit10;
+  ID_UNIT *unit11;
+  ID_UNIT *unit12;
+  uint32_t ret_time;
+  uint32_t ret_min;
+  uint32_t ret_sec;
+  char v45;
+  char v46;
+  char v47;
+  char v48;
+  uint32_t g_shot_cnt2;
 
-  g_shot_cnt_8478 = pG->g_shot_cnt_8478;
-  if ( g_shot_cnt_8478 )
+  g_shot_cnt = pG->g_shot_cnt_8478;
+  if ( g_shot_cnt )
   {
     v3 = (double)pG->g_hit_cnt_8470 * 100.0;
-    v49 = pG->g_shot_cnt_8478;
-    v4 = (int)(v3 / (double)g_shot_cnt_8478 + 0.5);
+    g_shot_cnt2 = pG->g_shot_cnt_8478;
+    v4 = (int)(v3 / (double)g_shot_cnt + 0.5);
   }
   else
   {
@@ -827,68 +805,68 @@ int __thiscall GameResult::move(GameResult *this)
   v7 = 0;
   for ( i = 2; i >= 0; --i )
   {
-    v9 = IDSystem::unitPtr(&IdSys, i + 1, IDC_TITLE);
+    unit = IDSystem::unitPtr(&IdSys, i + 1, IDC_TITLE);
     if ( v7 || *(&v45 + i) || !i )
     {
       v10 = *(&v45 + i);
-      v9->be_flag_0 |= 8u;
-      v9->tex_flag_8B |= 2u;
+      unit->be_flag_0 |= 8u;
+      unit->tex_flag_8B |= 2u;
       v7 = 1;
-      v9->texNo_7A = v10;
+      unit->texNo_7A = v10;
     }
     else
     {
-      v9->be_flag_0 &= ~8u;
+      unit->be_flag_0 &= ~8u;
     }
   }
-  g_kill_cnt_8468 = pG->g_kill_cnt_8468;
-  v45 = g_kill_cnt_8468 % 0xA;
-  g_kill_cnt_8468 /= 0xA;
-  v12 = g_kill_cnt_8468 / 0xA;
-  v46 = g_kill_cnt_8468 % 0xA;
-  v13 = g_kill_cnt_8468 / 0xA / 0xA;
+  g_kill_cnt = pG->g_kill_cnt_8468;
+  v45 = g_kill_cnt % 0xA;
+  g_kill_cnt /= 0xA;
+  v12 = g_kill_cnt / 0xA;
+  v46 = g_kill_cnt % 0xA;
+  v13 = g_kill_cnt / 0xA / 0xA;
   v47 = v12 - 0xA * v13;
   v48 = v13 % 0xA;
   v14 = 0;
   for ( j = 3; j >= 0; --j )
   {
-    v16 = IDSystem::unitPtr(&IdSys, j + 0x11, IDC_TITLE);
+    unit2 = IDSystem::unitPtr(&IdSys, j + 0x11, IDC_TITLE);
     if ( v14 || *(&v45 + j) || !j )
     {
       v17 = *(&v45 + j);
-      v16->be_flag_0 |= 8u;
-      v16->tex_flag_8B |= 2u;
+      unit2->be_flag_0 |= 8u;
+      unit2->tex_flag_8B |= 2u;
       v14 = 1;
-      v16->texNo_7A = v17;
+      unit2->texNo_7A = v17;
     }
     else
     {
-      v16->be_flag_0 &= ~8u;
+      unit2->be_flag_0 &= ~8u;
     }
   }
-  g_continue_cnt_8462 = pG->g_continue_cnt_8462;
-  if ( (unsigned int)g_continue_cnt_8462 >= 0x3E7 )
-    g_continue_cnt_8462 = 0x3E7;
-  v19 = g_continue_cnt_8462 / 0xA;
-  v45 = g_continue_cnt_8462 % 0xA;
-  v20 = g_continue_cnt_8462 / 0xA / 0xA;
+  g_continue_cnt = pG->g_continue_cnt_8462;
+  if ( (uint32_t)g_continue_cnt >= 0x3E7 )
+    g_continue_cnt = 0x3E7;
+  v19 = g_continue_cnt / 0xA;
+  v45 = g_continue_cnt % 0xA;
+  v20 = g_continue_cnt / 0xA / 0xA;
   v47 = v20 % 0xA;
   v46 = v19 - 0xA * v20;
   v21 = 0;
   for ( k = 2; k >= 0; --k )
   {
-    v23 = IDSystem::unitPtr(&IdSys, k + 0x21, IDC_TITLE);
+    unit3 = IDSystem::unitPtr(&IdSys, k + 0x21, IDC_TITLE);
     if ( v21 || *(&v45 + k) || !k )
     {
       v24 = *(&v45 + k);
-      v23->be_flag_0 |= 8u;
-      v23->tex_flag_8B |= 2u;
+      unit3->be_flag_0 |= 8u;
+      unit3->tex_flag_8B |= 2u;
       v21 = 1;
-      v23->texNo_7A = v24;
+      unit3->texNo_7A = v24;
     }
     else
     {
-      v23->be_flag_0 &= ~8u;
+      unit3->be_flag_0 &= ~8u;
     }
   }
   SecToTime(pG->playTime_4FA4, &ret_time, &ret_min, &ret_sec);
@@ -896,52 +874,52 @@ int __thiscall GameResult::move(GameResult *this)
   v46 = (int)ret_time / 0xA % 0xA;
   for ( m = 1; m >= 0; --m )
   {
-    v26 = IDSystem::unitPtr(&IdSys, m + 0x35, IDC_TITLE);
+    unit4 = IDSystem::unitPtr(&IdSys, m + 0x35, IDC_TITLE);
     v27 = *(&v45 + m);
-    v26->be_flag_0 |= 8u;
-    v26->tex_flag_8B |= 2u;
-    v26->texNo_7A = v27;
+    unit4->be_flag_0 |= 8u;
+    unit4->tex_flag_8B |= 2u;
+    unit4->texNo_7A = v27;
   }
   v45 = (int)ret_min % 0xA;
   v46 = (int)ret_min / 0xA % 0xA;
   for ( n = 1; n >= 0; --n )
   {
-    v29 = IDSystem::unitPtr(&IdSys, n + 0x33, IDC_TITLE);
+    unit5 = IDSystem::unitPtr(&IdSys, n + 0x33, IDC_TITLE);
     v30 = *(&v45 + n);
-    v29->be_flag_0 |= 8u;
-    v29->tex_flag_8B |= 2u;
-    v29->texNo_7A = v30;
+    unit5->be_flag_0 |= 8u;
+    unit5->tex_flag_8B |= 2u;
+    unit5->texNo_7A = v30;
   }
   v45 = (int)ret_sec % 0xA;
   v46 = (int)ret_sec / 0xA % 0xA;
   for ( ii = 1; ii >= 0; --ii )
   {
-    v32 = IDSystem::unitPtr(&IdSys, ii + 0x31, IDC_TITLE);
+    unit6 = IDSystem::unitPtr(&IdSys, ii + 0x31, IDC_TITLE);
     v33 = *(&v45 + ii);
-    v32->be_flag_0 |= 8u;
-    v32->tex_flag_8B |= 2u;
-    v32->texNo_7A = v33;
+    unit6->be_flag_0 |= 8u;
+    unit6->tex_flag_8B |= 2u;
+    unit6->texNo_7A = v33;
   }
-  v34 = IDSystem::unitPtr(&IdSys, 0x30u, IDC_TITLE);
-  v34->be_flag_0 |= 8u;
-  v34->tex_flag_8B |= 2u;
-  v34->texNo_7A = 0xB;
-  v35 = IDSystem::unitPtr(&IdSys, 0, IDC_TITLE);
-  v35->be_flag_0 &= ~8u;
+  unit7 = IDSystem::unitPtr(&IdSys, 0x30u, IDC_TITLE);
+  unit7->be_flag_0 |= 8u;
+  unit7->tex_flag_8B |= 2u;
+  unit7->texNo_7A = 0xB;
+  unit8 = IDSystem::unitPtr(&IdSys, 0, IDC_TITLE);
+  unit8->be_flag_0 &= ~8u;
   v36 = dword_81B894;
   if ( ++this->_counter_8 <= v36 )
   {
     if ( Key.btn_trg_20.hi & 0x2000 | Key.btn_trg_20.lo & 0x1000 )
     {
       this->_counter_8 = v36;
-      v38 = IDSystem::unitPtr(&IdSys, 4u, IDC_TITLE);
-      IDSystem::setTime(&IdSys, v38, dword_81B894);
-      v39 = IDSystem::unitPtr(&IdSys, 5u, IDC_TITLE);
-      IDSystem::setTime(&IdSys, v39, dword_81B894);
-      v40 = IDSystem::unitPtr(&IdSys, 6u, IDC_TITLE);
-      IDSystem::setTime(&IdSys, v40, dword_81B894);
-      v41 = IDSystem::unitPtr(&IdSys, 7u, IDC_TITLE);
-      IDSystem::setTime(&IdSys, v41, dword_81B894);
+      unit9 = IDSystem::unitPtr(&IdSys, 4u, IDC_TITLE);
+      IDSystem::setTime(&IdSys, unit9, dword_81B894);
+      unit10 = IDSystem::unitPtr(&IdSys, 5u, IDC_TITLE);
+      IDSystem::setTime(&IdSys, unit10, dword_81B894);
+      unit11 = IDSystem::unitPtr(&IdSys, 6u, IDC_TITLE);
+      IDSystem::setTime(&IdSys, unit11, dword_81B894);
+      unit12 = IDSystem::unitPtr(&IdSys, 7u, IDC_TITLE);
+      IDSystem::setTime(&IdSys, unit12, dword_81B894);
     }
     return 0;
   }
@@ -951,15 +929,15 @@ int __thiscall GameResult::move(GameResult *this)
     return 1;
   }
 }
-// 81B894: using guessed type int dword_81B894;
 
 //======================================================================
 // GameResult::quit
 // FO: 0x0033F260 | RVA: 0x0033FE60 | VA: 0x0073FE60 | address: VERIFIED
 // 1.1.0 FO: 0x00340180 | RVA: 0x00340D80 | VA: 0x00740D80 | code: same
 // called by: r333_gameResult
+// call: __thiscall
 //======================================================================
-void __thiscall GameResult::quit(GameResult *this)
+void GameResult::quit(GameResult *this)
 {
   Cockpit::roomInit(&Cckpt);
   Cockpit::move(&Cckpt);
@@ -970,11 +948,12 @@ void __thiscall GameResult::quit(GameResult *this)
 // FO: 0x0033F280 | RVA: 0x0033FE80 | VA: 0x0073FE80 | address: VERIFIED
 // 1.1.0 FO: 0x003401A0 | RVA: 0x00340DA0 | VA: 0x00740DA0 | code: same
 // called by: r333_gameResult
+// call: __thiscall
 //======================================================================
-void __thiscall GameResult::omake_init(GameResult *this, uint32_t *addr, char a3)
+void GameResult::omake_init(GameResult *this, uint32_t *addr, char a3)
 {
-  ID_UNIT *v4; // eax
-  ID_UNIT *v5; // eax
+  ID_UNIT *unit;
+  ID_UNIT *unit2;
 
   this->_addr_0 = addr;
   IdTexRelease((TEX_OWNER)4);
@@ -984,10 +963,10 @@ void __thiscall GameResult::omake_init(GameResult *this, uint32_t *addr, char a3
   IDSystem::set(&IdSys, (ID_FILE_HEADER *)((char *)this->_addr_0 + this->_addr_0[6]), 0xFFu, IDC_TITLE, 0x13u, 6u, 0);
   if ( a3 == 1 )
   {
-    v4 = IDSystem::unitPtr(&IdSys, 0x20u, IDC_TITLE);
-    v4->be_flag_0 &= ~8u;
-    v5 = IDSystem::unitPtr(&IdSys, 0x21u, IDC_TITLE);
-    v5->be_flag_0 &= ~8u;
+    unit = IDSystem::unitPtr(&IdSys, 0x20u, IDC_TITLE);
+    unit->be_flag_0 &= ~8u;
+    unit2 = IDSystem::unitPtr(&IdSys, 0x21u, IDC_TITLE);
+    unit2->be_flag_0 &= ~8u;
   }
   this->_counter_8 = 0;
 }
@@ -997,8 +976,9 @@ void __thiscall GameResult::omake_init(GameResult *this, uint32_t *addr, char a3
 // FO: 0x0033F330 | RVA: 0x0033FF30 | VA: 0x0073FF30 | address: VERIFIED
 // 1.1.0 FO: 0x00340250 | RVA: 0x00340E50 | VA: 0x00740E50 | code: same
 // called by: r333_gameResult
+// call: __thiscall
 //======================================================================
-int __thiscall GameResult::omake_move(GameResult *this)
+int GameResult::omake_move(GameResult *this)
 {
   return (Key.btn_trg_20.hi & 0x2000 | Key.btn_trg_20.lo & 0xC0001000) != 0;
 }
@@ -1008,8 +988,9 @@ int __thiscall GameResult::omake_move(GameResult *this)
 // FO: 0x0033F360 | RVA: 0x0033FF60 | VA: 0x0073FF60 | address: VERIFIED
 // 1.1.0 FO: 0x00340280 | RVA: 0x00340E80 | VA: 0x00740E80 | code: same
 // called by: SceChapterEnd
+// call: __thiscall
 //======================================================================
-void __thiscall ChapterEnd::init(ChapterEnd *this, uint32_t *addr, CHAPTER_NO no)
+void ChapterEnd::init(ChapterEnd *this, uint32_t *addr, CHAPTER_NO no)
 {
   this->_addr_0 = addr;
   IdTexRelease((TEX_OWNER)4);
@@ -1024,108 +1005,109 @@ void __thiscall ChapterEnd::init(ChapterEnd *this, uint32_t *addr, CHAPTER_NO no
 // FO: 0x0033F3E0 | RVA: 0x0033FFE0 | VA: 0x0073FFE0 | address: VERIFIED
 // 1.1.0 FO: 0x00340300 | RVA: 0x00340F00 | VA: 0x00740F00 | code: same
 // called by: SceChapterEnd
+// call: __thiscall
 //======================================================================
-int __thiscall ChapterEnd::move(ChapterEnd *this)
+int ChapterEnd::move(ChapterEnd *this)
 {
-  ID_UNIT *v2; // eax
-  ID_UNIT *v3; // eax
-  char v4; // dl
-  ID_UNIT *v5; // eax
-  ID_UNIT *v6; // eax
-  ID_UNIT *v7; // eax
-  ID_UNIT *v8; // eax
-  char v9; // dl
-  ID_UNIT *v10; // eax
-  uint32_t c_shot_cnt_8474; // eax
-  double v12; // st7
-  int v13; // ebx
-  int v14; // ecx
-  int v15; // ebx
-  int v16; // esi
-  int i; // ebx
-  ID_UNIT *v18; // eax
-  uint8_t v19; // cl
-  ID_UNIT *v20; // eax
-  uint32_t g_shot_cnt_8478; // eax
-  double v22; // st7
-  int v23; // ebx
-  int v24; // ecx
-  int v25; // ebx
-  int v26; // esi
-  int j; // ebx
-  ID_UNIT *v28; // eax
-  uint8_t v29; // dl
-  ID_UNIT *v30; // eax
-  signed int c_kill_cnt_8464; // ecx
-  int v32; // esi
-  int v33; // ecx
-  int v34; // edi
-  int k; // esi
-  uint8_t v36; // al
-  ID_UNIT *v37; // eax
-  uint8_t v38; // cl
-  signed int g_kill_cnt_8468; // ecx
-  int v40; // esi
-  int v41; // ecx
-  int v42; // edi
-  int m; // esi
-  uint8_t v44; // al
-  ID_UNIT *v45; // eax
-  uint8_t v46; // cl
-  signed int c_continue_cnt_8460; // ebx
-  int v48; // ecx
-  int v49; // ebx
-  int v50; // esi
-  int n; // ebx
-  ID_UNIT *v52; // eax
-  uint8_t v53; // cl
-  signed int g_continue_cnt_8462; // ebx
-  int v55; // ecx
-  int v56; // ebx
-  int v57; // esi
-  int ii; // ebx
-  ID_UNIT *v59; // eax
-  uint8_t v60; // cl
-  int chap; // [esp+8h] [ebp-24h] BYREF
-  int v63; // [esp+Ch] [ebp-20h] BYREF
-  int v64; // [esp+10h] [ebp-1Ch] BYREF
-  int sect; // [esp+14h] [ebp-18h] BYREF
-  int v66; // [esp+18h] [ebp-14h]
-  int v67; // [esp+1Ch] [ebp-10h]
-  int v68; // [esp+20h] [ebp-Ch]
-  unsigned int g_hit_cnt_8470; // [esp+24h] [ebp-8h]
+  ID_UNIT *unit;
+  ID_UNIT *unit2;
+  char v4;
+  ID_UNIT *unit3;
+  ID_UNIT *unit4;
+  ID_UNIT *unit5;
+  ID_UNIT *unit6;
+  char v9;
+  ID_UNIT *unit7;
+  uint32_t c_shot_cnt;
+  double v12;
+  int v13;
+  int v14;
+  int v15;
+  int v16;
+  int i;
+  ID_UNIT *unit8;
+  uint8_t v19;
+  ID_UNIT *unit9;
+  uint32_t g_shot_cnt;
+  double v22;
+  int v23;
+  int v24;
+  int v25;
+  int v26;
+  int j;
+  ID_UNIT *unit10;
+  uint8_t v29;
+  ID_UNIT *unit11;
+  int c_kill_cnt;
+  int v32;
+  int v33;
+  int v34;
+  int k;
+  uint8_t markNo;
+  ID_UNIT *unit12;
+  uint8_t v38;
+  int g_kill_cnt;
+  int v40;
+  int v41;
+  int v42;
+  int m;
+  uint8_t markNo2;
+  ID_UNIT *unit13;
+  uint8_t v46;
+  int c_continue_cnt;
+  int v48;
+  int v49;
+  int v50;
+  int n;
+  ID_UNIT *unit14;
+  uint8_t v53;
+  int g_continue_cnt;
+  int v55;
+  int v56;
+  int v57;
+  int ii;
+  ID_UNIT *unit15;
+  uint8_t v60;
+  int chap;
+  int v63;
+  int v64;
+  int sect;
+  int v66;
+  int v67;
+  int v68;
+  uint32_t g_hit_cnt;
 
   getChapterSection(this->_chapter_4, &chap, &sect);
-  v2 = IDSystem::unitPtr(&IdSys, 0, IDC_TITLE);
-  v2->tex_flag_8B |= 2u;
-  v2->texNo_7A = chap;
-  v3 = IDSystem::unitPtr(&IdSys, 1u, IDC_TITLE);
+  unit = IDSystem::unitPtr(&IdSys, 0, IDC_TITLE);
+  unit->tex_flag_8B |= 2u;
+  unit->texNo_7A = chap;
+  unit2 = IDSystem::unitPtr(&IdSys, 1u, IDC_TITLE);
   v4 = char_bar_1448;
-  v3->tex_flag_8B |= 2u;
-  v3->texNo_7A = v4;
-  v5 = IDSystem::unitPtr(&IdSys, 2u, IDC_TITLE);
-  v5->tex_flag_8B |= 2u;
-  v5->texNo_7A = sect;
-  v6 = IDSystem::unitPtr(&IdSys, 0x1Au, IDC_TITLE);
-  v6->tex_flag_8B |= 2u;
-  v6->texNo_7A = sect - 1;
+  unit2->tex_flag_8B |= 2u;
+  unit2->texNo_7A = v4;
+  unit3 = IDSystem::unitPtr(&IdSys, 2u, IDC_TITLE);
+  unit3->tex_flag_8B |= 2u;
+  unit3->texNo_7A = sect;
+  unit4 = IDSystem::unitPtr(&IdSys, 0x1Au, IDC_TITLE);
+  unit4->tex_flag_8B |= 2u;
+  unit4->texNo_7A = sect - 1;
   getChapterSection((CHAPTER_NO)(this->_chapter_4 + 1), &v64, &v63);
-  v7 = IDSystem::unitPtr(&IdSys, 3u, IDC_TITLE);
-  v7->tex_flag_8B |= 2u;
-  v7->texNo_7A = v64;
-  v8 = IDSystem::unitPtr(&IdSys, 4u, IDC_TITLE);
+  unit5 = IDSystem::unitPtr(&IdSys, 3u, IDC_TITLE);
+  unit5->tex_flag_8B |= 2u;
+  unit5->texNo_7A = v64;
+  unit6 = IDSystem::unitPtr(&IdSys, 4u, IDC_TITLE);
   v9 = char_bar_1448;
-  v8->tex_flag_8B |= 2u;
-  v8->texNo_7A = v9;
-  v10 = IDSystem::unitPtr(&IdSys, 5u, IDC_TITLE);
-  v10->tex_flag_8B |= 2u;
-  v10->texNo_7A = v63;
-  c_shot_cnt_8474 = pG->c_shot_cnt_8474;
-  if ( c_shot_cnt_8474 )
+  unit6->tex_flag_8B |= 2u;
+  unit6->texNo_7A = v9;
+  unit7 = IDSystem::unitPtr(&IdSys, 5u, IDC_TITLE);
+  unit7->tex_flag_8B |= 2u;
+  unit7->texNo_7A = v63;
+  c_shot_cnt = pG->c_shot_cnt_8474;
+  if ( c_shot_cnt )
   {
     v12 = (double)pG->c_hit_cnt_846C * 100.0;
-    g_hit_cnt_8470 = pG->c_shot_cnt_8474;
-    v13 = (int)(v12 / (double)c_shot_cnt_8474 + 0.5);
+    g_hit_cnt = pG->c_shot_cnt_8474;
+    v13 = (int)(v12 / (double)c_shot_cnt + 0.5);
   }
   else
   {
@@ -1139,30 +1121,30 @@ int __thiscall ChapterEnd::move(ChapterEnd *this)
   v16 = 0;
   for ( i = 2; i >= 0; --i )
   {
-    v18 = IDSystem::unitPtr(&IdSys, 8 - i, IDC_TITLE);
-    if ( v16 || *((_BYTE *)&v68 + i) || !i )
+    unit8 = IDSystem::unitPtr(&IdSys, 8 - i, IDC_TITLE);
+    if ( v16 || *((uint8_t *)&v68 + i) || !i )
     {
-      v19 = *((_BYTE *)&v68 + i);
-      v18->be_flag_0 |= 8u;
-      v18->tex_flag_8B |= 2u;
+      v19 = *((uint8_t *)&v68 + i);
+      unit8->be_flag_0 |= 8u;
+      unit8->tex_flag_8B |= 2u;
       v16 = 1;
-      v18->texNo_7A = v19;
+      unit8->texNo_7A = v19;
     }
     else
     {
-      v18->be_flag_0 &= ~8u;
+      unit8->be_flag_0 &= ~8u;
     }
   }
-  v20 = IDSystem::unitPtr(&IdSys, 9u, IDC_TITLE);
-  v20->tex_flag_8B |= 2u;
-  v20->texNo_7A = char_per_1447;
-  g_shot_cnt_8478 = pG->g_shot_cnt_8478;
-  if ( g_shot_cnt_8478 )
+  unit9 = IDSystem::unitPtr(&IdSys, 9u, IDC_TITLE);
+  unit9->tex_flag_8B |= 2u;
+  unit9->texNo_7A = char_per_1447;
+  g_shot_cnt = pG->g_shot_cnt_8478;
+  if ( g_shot_cnt )
   {
-    g_hit_cnt_8470 = pG->g_hit_cnt_8470;
-    v22 = (double)g_hit_cnt_8470 * 100.0;
-    g_hit_cnt_8470 = g_shot_cnt_8478;
-    v23 = (int)(v22 / (double)g_shot_cnt_8478 + 0.5);
+    g_hit_cnt = pG->g_hit_cnt_8470;
+    v22 = (double)g_hit_cnt * 100.0;
+    g_hit_cnt = g_shot_cnt;
+    v23 = (int)(v22 / (double)g_shot_cnt + 0.5);
   }
   else
   {
@@ -1176,165 +1158,164 @@ int __thiscall ChapterEnd::move(ChapterEnd *this)
   v26 = 0;
   for ( j = 2; j >= 0; --j )
   {
-    v28 = IDSystem::unitPtr(&IdSys, 0xC - j, IDC_TITLE);
-    if ( v26 || *((_BYTE *)&v68 + j) || !j )
+    unit10 = IDSystem::unitPtr(&IdSys, 0xC - j, IDC_TITLE);
+    if ( v26 || *((uint8_t *)&v68 + j) || !j )
     {
-      v29 = *((_BYTE *)&v68 + j);
-      v28->be_flag_0 |= 8u;
-      v28->tex_flag_8B |= 2u;
+      v29 = *((uint8_t *)&v68 + j);
+      unit10->be_flag_0 |= 8u;
+      unit10->tex_flag_8B |= 2u;
       v26 = 1;
-      v28->texNo_7A = v29;
+      unit10->texNo_7A = v29;
     }
     else
     {
-      v28->be_flag_0 &= ~8u;
+      unit10->be_flag_0 &= ~8u;
     }
   }
-  v30 = IDSystem::unitPtr(&IdSys, 0xDu, IDC_TITLE);
-  v30->tex_flag_8B |= 2u;
-  v30->texNo_7A = char_per_1447;
-  c_kill_cnt_8464 = pG->c_kill_cnt_8464;
-  v66 = c_kill_cnt_8464 % 0xA;
-  c_kill_cnt_8464 /= 0xA;
-  v32 = c_kill_cnt_8464 / 0xA;
-  v67 = c_kill_cnt_8464 % 0xA;
-  v33 = c_kill_cnt_8464 / 0xA / 0xA;
+  unit11 = IDSystem::unitPtr(&IdSys, 0xDu, IDC_TITLE);
+  unit11->tex_flag_8B |= 2u;
+  unit11->texNo_7A = char_per_1447;
+  c_kill_cnt = pG->c_kill_cnt_8464;
+  v66 = c_kill_cnt % 0xA;
+  c_kill_cnt /= 0xA;
+  v32 = c_kill_cnt / 0xA;
+  v67 = c_kill_cnt % 0xA;
+  v33 = c_kill_cnt / 0xA / 0xA;
   v68 = v32 - 0xA * v33;
-  g_hit_cnt_8470 = v33 % 0xA;
+  g_hit_cnt = v33 % 0xA;
   v34 = 0;
   for ( k = 3; k >= 0; --k )
   {
     switch ( k )
     {
       case 1:
-        v36 = 0xF;
+        markNo = 0xF;
         break;
       case 2:
-        v36 = 0xE;
+        markNo = 0xE;
         break;
       case 3:
-        v36 = 0x1B;
+        markNo = 0x1B;
         break;
       default:
-        v36 = 0x10;
+        markNo = 0x10;
         break;
     }
-    v37 = IDSystem::unitPtr(&IdSys, v36, IDC_TITLE);
+    unit12 = IDSystem::unitPtr(&IdSys, markNo, IDC_TITLE);
     if ( v34 || *(&v66 + k) || !k )
     {
-      v38 = *((_BYTE *)&v66 + 4 * k);
-      v37->be_flag_0 |= 8u;
-      v37->tex_flag_8B |= 2u;
+      v38 = *((uint8_t *)&v66 + 4 * k);
+      unit12->be_flag_0 |= 8u;
+      unit12->tex_flag_8B |= 2u;
       v34 = 1;
-      v37->texNo_7A = v38;
+      unit12->texNo_7A = v38;
     }
     else
     {
-      v37->be_flag_0 &= ~8u;
+      unit12->be_flag_0 &= ~8u;
     }
   }
-  g_kill_cnt_8468 = pG->g_kill_cnt_8468;
-  v66 = g_kill_cnt_8468 % 0xA;
-  g_kill_cnt_8468 /= 0xA;
-  v40 = g_kill_cnt_8468 / 0xA;
-  v67 = g_kill_cnt_8468 % 0xA;
-  v41 = g_kill_cnt_8468 / 0xA / 0xA;
+  g_kill_cnt = pG->g_kill_cnt_8468;
+  v66 = g_kill_cnt % 0xA;
+  g_kill_cnt /= 0xA;
+  v40 = g_kill_cnt / 0xA;
+  v67 = g_kill_cnt % 0xA;
+  v41 = g_kill_cnt / 0xA / 0xA;
   v68 = v40 - 0xA * v41;
-  g_hit_cnt_8470 = v41 % 0xA;
+  g_hit_cnt = v41 % 0xA;
   v42 = 0;
   for ( m = 3; m >= 0; --m )
   {
     switch ( m )
     {
       case 1:
-        v44 = 0x12;
+        markNo2 = 0x12;
         break;
       case 2:
-        v44 = 0x11;
+        markNo2 = 0x11;
         break;
       case 3:
-        v44 = 0x1C;
+        markNo2 = 0x1C;
         break;
       default:
-        v44 = 0x13;
+        markNo2 = 0x13;
         break;
     }
-    v45 = IDSystem::unitPtr(&IdSys, v44, IDC_TITLE);
+    unit13 = IDSystem::unitPtr(&IdSys, markNo2, IDC_TITLE);
     if ( v42 || *(&v66 + m) || !m )
     {
-      v46 = *((_BYTE *)&v66 + 4 * m);
-      v45->be_flag_0 |= 8u;
-      v45->tex_flag_8B |= 2u;
+      v46 = *((uint8_t *)&v66 + 4 * m);
+      unit13->be_flag_0 |= 8u;
+      unit13->tex_flag_8B |= 2u;
       v42 = 1;
-      v45->texNo_7A = v46;
+      unit13->texNo_7A = v46;
     }
     else
     {
-      v45->be_flag_0 &= ~8u;
+      unit13->be_flag_0 &= ~8u;
     }
   }
-  c_continue_cnt_8460 = pG->c_continue_cnt_8460;
-  if ( (unsigned int)c_continue_cnt_8460 >= 0x3E7 )
-    c_continue_cnt_8460 = 0x3E7;
-  v48 = c_continue_cnt_8460 / 0xA;
-  LOBYTE(v68) = c_continue_cnt_8460 % 0xA;
-  v49 = c_continue_cnt_8460 / 0xA / 0xA;
+  c_continue_cnt = pG->c_continue_cnt_8460;
+  if ( (uint32_t)c_continue_cnt >= 0x3E7 )
+    c_continue_cnt = 0x3E7;
+  v48 = c_continue_cnt / 0xA;
+  LOBYTE(v68) = c_continue_cnt % 0xA;
+  v49 = c_continue_cnt / 0xA / 0xA;
   BYTE1(v68) = v48 - 0xA * v49;
   BYTE2(v68) = v49 % 0xA;
   v50 = 0;
   for ( n = 2; n >= 0; --n )
   {
-    v52 = IDSystem::unitPtr(&IdSys, 0x16 - n, IDC_TITLE);
-    if ( v50 || *((_BYTE *)&v68 + n) || !n )
+    unit14 = IDSystem::unitPtr(&IdSys, 0x16 - n, IDC_TITLE);
+    if ( v50 || *((uint8_t *)&v68 + n) || !n )
     {
-      v53 = *((_BYTE *)&v68 + n);
-      v52->be_flag_0 |= 8u;
-      v52->tex_flag_8B |= 2u;
+      v53 = *((uint8_t *)&v68 + n);
+      unit14->be_flag_0 |= 8u;
+      unit14->tex_flag_8B |= 2u;
       v50 = 1;
-      v52->texNo_7A = v53;
+      unit14->texNo_7A = v53;
     }
     else
     {
-      v52->be_flag_0 &= ~8u;
+      unit14->be_flag_0 &= ~8u;
     }
   }
-  g_continue_cnt_8462 = pG->g_continue_cnt_8462;
-  if ( (unsigned int)g_continue_cnt_8462 >= 0x3E7 )
-    g_continue_cnt_8462 = 0x3E7;
-  v55 = g_continue_cnt_8462 / 0xA;
-  LOBYTE(v68) = g_continue_cnt_8462 % 0xA;
-  v56 = g_continue_cnt_8462 / 0xA / 0xA;
+  g_continue_cnt = pG->g_continue_cnt_8462;
+  if ( (uint32_t)g_continue_cnt >= 0x3E7 )
+    g_continue_cnt = 0x3E7;
+  v55 = g_continue_cnt / 0xA;
+  LOBYTE(v68) = g_continue_cnt % 0xA;
+  v56 = g_continue_cnt / 0xA / 0xA;
   BYTE1(v68) = v55 - 0xA * v56;
   BYTE2(v68) = v56 % 0xA;
   v57 = 0;
   for ( ii = 2; ii >= 0; --ii )
   {
-    v59 = IDSystem::unitPtr(&IdSys, 0x19 - ii, IDC_TITLE);
-    if ( v57 || *((_BYTE *)&v68 + ii) || !ii )
+    unit15 = IDSystem::unitPtr(&IdSys, 0x19 - ii, IDC_TITLE);
+    if ( v57 || *((uint8_t *)&v68 + ii) || !ii )
     {
-      v60 = *((_BYTE *)&v68 + ii);
-      v59->be_flag_0 |= 8u;
-      v59->tex_flag_8B |= 2u;
+      v60 = *((uint8_t *)&v68 + ii);
+      unit15->be_flag_0 |= 8u;
+      unit15->tex_flag_8B |= 2u;
       v57 = 1;
-      v59->texNo_7A = v60;
+      unit15->texNo_7A = v60;
     }
     else
     {
-      v59->be_flag_0 &= ~8u;
+      unit15->be_flag_0 &= ~8u;
     }
   }
   return 0;
 }
-// 81B898: using guessed type char char_per_1447;
-// 81B899: using guessed type char char_bar_1448;
 
 //======================================================================
 // ChapterEnd::quit
 // FO: 0x0033FC20 | RVA: 0x00340820 | VA: 0x00740820 | address: VERIFIED
 // 1.1.0 FO: 0x00340B40 | RVA: 0x00341740 | VA: 0x00741740 | code: same
 // called by: SceChapterEnd
+// call: __thiscall
 //======================================================================
-void __thiscall ChapterEnd::quit(ChapterEnd *this)
+void ChapterEnd::quit(ChapterEnd *this)
 {
   Cockpit::roomInit(&Cckpt);
   Cockpit::move(&Cckpt);
@@ -1345,8 +1326,9 @@ void __thiscall ChapterEnd::quit(ChapterEnd *this)
 // FO: 0x0033FC40 | RVA: 0x00340840 | VA: 0x00740840 | address: VERIFIED
 // 1.1.0 FO: 0x00340B60 | RVA: 0x00341760 | VA: 0x00741760 | code: same
 // called by: SceChapterEnd
+// call: __thiscall
 //======================================================================
-void __thiscall ChapterEnd::skip(ChapterEnd *this, uint32_t frame)
+void ChapterEnd::skip(ChapterEnd *this, uint32_t frame)
 {
   IDSystem::setTime(&IdSys, 0, frame);
 }
@@ -1356,17 +1338,18 @@ void __thiscall ChapterEnd::skip(ChapterEnd *this, uint32_t frame)
 // FO: 0x0033FC60 | RVA: 0x00340860 | VA: 0x00740860 | address: VERIFIED
 // 1.1.0 FO: 0x00340B80 | RVA: 0x00341780 | VA: 0x00741780 | code: changed
 // called by: r333_gameResult
+// call: __thiscall
 //======================================================================
-void __thiscall omakeGet::init(omakeGet *this)
+void omakeGet::init(omakeGet *this)
 {
-  int v2; // eax
-  uint32_t omk_addr_2C; // eax
-  uint32_t v4; // ecx
-  uint32_t addr; // [esp+8h] [ebp-4h] BYREF
+  int dvdReadNRet;
+  uint32_t omk_addr;
+  uint32_t eff_addr;
+  uint32_t addr;
 
   setLangExt3(aOmkS0Dat);
-  v2 = DvdReadN("SS/___/omk_s0.dat", 0, 0, 0, 0, 5u);
-  cDvd::ReadCheck(&Dvd, v2, 0, 0, &addr);
+  dvdReadNRet = DvdReadN("SS/___/omk_s0.dat", 0, 0, 0, 0, 5u);
+  cDvd::ReadCheck(&Dvd, dvdReadNRet, 0, 0, &addr);
   this->omk_addr_2C = addr;
   switch ( aOmkS0Dat[1] )
   {
@@ -1403,13 +1386,13 @@ void __thiscall omakeGet::init(omakeGet *this)
   }
   IdTexRelease((TEX_OWNER)4);
   IDSystem::roomInit(&IdSys);
-  omk_addr_2C = this->omk_addr_2C;
-  v4 = omk_addr_2C + *(_DWORD *)(omk_addr_2C + 0x10);
-  this->_eff_0 = v4;
-  this->_uwf_4[0] = omk_addr_2C + *(_DWORD *)(omk_addr_2C + 0x14);
-  IdTexDataLoad(v4, (TEX_OWNER)7);
+  omk_addr = this->omk_addr_2C;
+  eff_addr = omk_addr + *(uint32_t *)(omk_addr + 0x10);
+  this->_eff_0 = eff_addr;
+  this->_uwf_4[0] = omk_addr + *(uint32_t *)(omk_addr + 0x14);
+  IdTexDataLoad(eff_addr, (TEX_OWNER)7);
   IDSystem::set(&IdSys, (ID_FILE_HEADER *)this->_uwf_4[0], 0xFFu, IDC_TITLE, 0x13u, 6u, 0);
-  *(_DWORD *)&this->_rno0_30 = 0;
+  *(uint32_t *)&this->_rno0_30 = 0;
   pSys->flags_EXTRA_4[0] |= EXT_GET_LASER;
 }
 
@@ -1418,12 +1401,13 @@ void __thiscall omakeGet::init(omakeGet *this)
 // FO: 0x0033FDE0 | RVA: 0x003409E0 | VA: 0x007409E0 | address: VERIFIED
 // 1.1.0 FO: 0x00340D20 | RVA: 0x00341920 | VA: 0x00741920 | code: same
 // called by: r333_gameResult
+// call: __thiscall
 //======================================================================
-bool __thiscall omakeGet::move(omakeGet *this, uint32_t messNo)
+bool omakeGet::move(omakeGet *this, uint32_t messNo)
 {
-  int8_t rno0_30; // al
-  bool result; // al
-  int i; // edi
+  int8_t rno0_30;
+  bool result;
+  int i;
 
   rno0_30 = this->_rno0_30;
   switch ( rno0_30 )
@@ -1476,8 +1460,9 @@ LABEL_3:
 // FO: 0x0033FF70 | RVA: 0x00340B70 | VA: 0x00740B70 | address: VERIFIED
 // 1.1.0 FO: 0x00340EB0 | RVA: 0x00341AB0 | VA: 0x00741AB0 | code: same
 // called by: r333_gameResult
+// call: __thiscall
 //======================================================================
-void __thiscall omakeGet::quit(omakeGet *this)
+void omakeGet::quit(omakeGet *this)
 {
   Cockpit::roomInit(&Cckpt);
   Cockpit::move(&Cckpt);
@@ -1491,7 +1476,7 @@ void __thiscall omakeGet::quit(omakeGet *this)
 //======================================================================
 int configurePadType()
 {
-  int configValue; // eax
+  int configValue;
 
   SysPadType = pSys->pad_type_B;
   SysPadType1 = SysPadType;
@@ -1501,10 +1486,6 @@ int configurePadType()
   dword_879874 = configValue;
   return configValue;
 }
-// 81B6D0: using guessed type int dword_81B6D0;
-// 879868: using guessed type int SysPadType1;
-// 87986C: using guessed type int SysPadType;
-// 879878: using guessed type int dword_879878;
 
 //======================================================================
 // OptionScreen_HandleInput
@@ -1766,9 +1747,6 @@ LABEL_80:
 }
 // 341B20: could not find valid save-restore pair for ebp
 // 341B2C: variable 'v1' is possibly undefined
-// 81B6D4: using guessed type char byte_81B6D4;
-// 87986C: using guessed type int SysPadType;
-// 879878: using guessed type int dword_879878;
 
 //======================================================================
 // sub_341480
@@ -1776,8 +1754,9 @@ LABEL_80:
 // 1.1.0 FO: 0x00341770 | RVA: 0x00342370 | VA: 0x00742370 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall sub_341480(_DWORD *this)
+int sub_341480(uint32_t *this)
 {
   return (*(this + 1) - *this) / 0xC;
 }
@@ -1788,8 +1767,9 @@ int __thiscall sub_341480(_DWORD *this)
 // 1.1.0 FO: 0x00341790 | RVA: 0x00342390 | VA: 0x00742390 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall sub_3414A0(_DWORD *this, int a2)
+int sub_3414A0(uint32_t *this, int a2)
 {
   return *this + 0xC * a2;
 }
@@ -1800,10 +1780,11 @@ int __thiscall sub_3414A0(_DWORD *this, int a2)
 // 1.1.0 FO: 0x003417B0 | RVA: 0x003423B0 | VA: 0x007423B0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall field_get_0_3414C0(void *this)
+int field_get_0_3414C0(void *this)
 {
-  return *(_DWORD *)this;
+  return *(uint32_t *)this;
 }
 
 //======================================================================
@@ -1811,8 +1792,9 @@ int __thiscall field_get_0_3414C0(void *this)
 // FO: 0x00340880 | RVA: 0x00341480 | VA: 0x00741480 | address: VERIFIED
 // 1.1.0 FO: 0x003417C0 | RVA: 0x003423C0 | VA: 0x007423C0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall std::vector<void *>::size(_DWORD *this)
+int std::vector<void *>::size(uint32_t *this)
 {
   return (*(this + 1) - *this) >> 2;
 }
@@ -1823,8 +1805,9 @@ int __thiscall std::vector<void *>::size(_DWORD *this)
 // 1.1.0 FO: 0x003417D0 | RVA: 0x003423D0 | VA: 0x007423D0 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall sub_3414E0(_DWORD *this, int a2)
+int sub_3414E0(uint32_t *this, int a2)
 {
   return *this + 4 * a2;
 }
@@ -1835,8 +1818,9 @@ int __thiscall sub_3414E0(_DWORD *this, int a2)
 // 1.1.0 FO: 0x003417F0 | RVA: 0x003423F0 | VA: 0x007423F0 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall sub_341500(_DWORD *this, int a2)
+int sub_341500(uint32_t *this, int a2)
 {
   return *this + 0x1C * a2;
 }
@@ -1859,8 +1843,9 @@ BOOL __thiscall range_check(unsigned int *range_obj, unsigned int test_value)
 // 1.1.0 FO: 0x00341850 | RVA: 0x00342450 | VA: 0x00742450 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall sub_341560(_DWORD *this)
+int sub_341560(uint32_t *this)
 {
   return (*(this + 2) - *this) / 0x14;
 }
@@ -1872,11 +1857,10 @@ int __thiscall sub_341560(_DWORD *this)
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-void __noreturn vector_Xlen_341580()
+void vector_Xlen_341580()
 {
   std::_Xlength_error("vector<T> too long");
 }
-// 342470: using guessed type void __noreturn vector_Xlen_341580();
 
 //======================================================================
 // vector_allocate_341590
@@ -1884,16 +1868,17 @@ void __noreturn vector_Xlen_341580()
 // 1.1.0 FO: 0x00341880 | RVA: 0x00342480 | VA: 0x00742480 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-void *__stdcall vector_allocate_341590(void *a1, int a2)
+void *vector_allocate_341590(void *a1, int a2)
 {
-  void *result; // eax
-  _DWORD pExceptionObject[2]; // [esp+0h] [ebp-8h] BYREF
+  void *result;
+  uint32_t pExceptionObject[2];
 
   result = a1;
   if ( a1 )
   {
-    result = malloc(0x14 * (_DWORD)a1);
+    result = malloc(0x14 * (uint32_t)a1);
     if ( !result )
     {
       pExceptionObject[1] = "bad allocation";
@@ -1903,7 +1888,6 @@ void *__stdcall vector_allocate_341590(void *a1, int a2)
   }
   return result;
 }
-// 70F1D0: using guessed type void *stdext::bad_alloc::`vftable';
 
 //======================================================================
 // return_0x6666666_3415F0
@@ -1923,10 +1907,11 @@ int return_0x6666666_3415F0()
 // 1.1.0 FO: 0x003418F0 | RVA: 0x003424F0 | VA: 0x007424F0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall copy1Fields_341600(_DWORD *this, int a2, int a3)
+uint32_t *copy1Fields_341600(uint32_t *this, int a2, int a3)
 {
-  _DWORD *result; // eax
+  uint32_t *result;
 
   result = this;
   *this = a2;
@@ -1939,8 +1924,9 @@ _DWORD *__thiscall copy1Fields_341600(_DWORD *this, int a2, int a3)
 // 1.1.0 FO: 0x00341910 | RVA: 0x00342510 | VA: 0x00742510 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall field_set_0_341620(_DWORD *this, int a2, int a3)
+uint32_t *field_set_0_341620(uint32_t *this, int a2, int a3)
 {
   *this = a2;
   return this;
@@ -1953,7 +1939,7 @@ _DWORD *__thiscall field_set_0_341620(_DWORD *this, int a2, int a3)
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl wrap_vsprintf_s_341660(char *Buffer, char *Format, va_list ArgList)
+int wrap_vsprintf_s_341660(char *Buffer, char *Format, va_list ArgList)
 {
   return vsprintf_s(Buffer, 0x400u, Format, ArgList);
 }
@@ -1966,7 +1952,7 @@ int __cdecl wrap_vsprintf_s_341660(char *Buffer, char *Format, va_list ArgList)
 //======================================================================
 int sprintf(char *Buffer, char *Format, ...)
 {
-  va_list ArgList; // [esp+10h] [ebp+10h] BYREF
+  va_list ArgList;
 
   va_start(ArgList, Format);
   return vsprintf_s(Buffer, 0x28u, Format, ArgList);
@@ -1980,7 +1966,7 @@ int sprintf(char *Buffer, char *Format, ...)
 //======================================================================
 int sprintf_1(char *Buffer, char *Format, ...)
 {
-  va_list ArgList; // [esp+10h] [ebp+10h] BYREF
+  va_list ArgList;
 
   va_start(ArgList, Format);
   return vsprintf_s(Buffer, 0x80u, Format, ArgList);
@@ -1992,10 +1978,11 @@ int sprintf_1(char *Buffer, char *Format, ...)
 // 1.1.0 FO: 0x00341A00 | RVA: 0x00342600 | VA: 0x00742600 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-_DWORD *__stdcall copy5Fields_341710(_DWORD *a1, _DWORD *a2)
+uint32_t *copy5Fields_341710(uint32_t *a1, uint32_t *a2)
 {
-  _DWORD *result; // eax
+  uint32_t *result;
 
   result = a1;
   if ( a1 )
@@ -2016,7 +2003,7 @@ _DWORD *__stdcall copy5Fields_341710(_DWORD *a1, _DWORD *a2)
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-char *__cdecl call_memmove_341770(void *Src, int a2, char *a3)
+char *call_memmove_341770(void *Src, int a2, char *a3)
 {
   memmove(a3, Src, 4 * ((a2 - (int)Src) >> 2));
   return &a3[4 * ((a2 - (int)Src) >> 2)];
@@ -2042,24 +2029,23 @@ int FALSE_3426B0()
 //======================================================================
 void debugLogPrintf_3417E0(char *Format, ...)
 {
-  int v1; // eax
-  va_list ArgList; // [esp+Ch] [ebp+Ch] BYREF
+  int vsprintfSRet;
+  va_list ArgList;
 
   va_start(ArgList, Format);
   EnterCriticalSection(&CriticalSection);
-  v1 = vsprintf_s(&byte_879B40, 0x400u, Format, ArgList);
-  if ( v1 < 0x3FF )
+  vsprintfSRet = vsprintf_s(&byte_879B40, 0x400u, Format, ArgList);
+  if ( vsprintfSRet < 0x3FF )
   {
-    *(&byte_879B40 + v1) = 0xA;
-    byte_879B41[v1] = 0;
+    *(&byte_879B40 + vsprintfSRet) = 0xA;
+    byte_879B41[vsprintfSRet] = 0;
   }
-  if ( v1 == 0xFFFFFFFF || v1 >= 0x400 )
+  if ( vsprintfSRet == 0xFFFFFFFF || vsprintfSRet >= 0x400 )
     byte_879F3F = 0;
   OutputDebugStringA("[LOG] ");
   OutputDebugStringA(&byte_879B40);
   LeaveCriticalSection(&CriticalSection);
 }
-// 879F3F: using guessed type char byte_879F3F;
 
 //======================================================================
 // PrintBitflagName
@@ -2067,14 +2053,14 @@ void debugLogPrintf_3417E0(char *Format, ...)
 // 1.1.0 FO: 0x00341B60 | RVA: 0x00342760 | VA: 0x00742760 | code: same
 // called by: KeyboardRemapHandler
 //======================================================================
-void __cdecl PrintBitflagName(__int64 bitValue)
+void PrintBitflagName(int64_t bitValue)
 {
-  int bitIndex; // esi
+  int bitIndex;
 
   bitIndex = 0;
   while ( bitValue != 1LL << bitIndex )
   {
-    if ( (unsigned int)++bitIndex >= 0x34 )
+    if ( (uint32_t)++bitIndex >= 0x34 )
       return;
   }
   Debug_Log_Output("%s", *(const char **)&ArgList[4 * bitIndex]);
@@ -2087,14 +2073,14 @@ void __cdecl PrintBitflagName(__int64 bitValue)
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-void __cdecl call_Debug_Log_Output_3418D0(__int64 a1)
+void call_Debug_Log_Output_3418D0(int64_t a1)
 {
-  int v1; // esi
+  int v1;
 
   v1 = 0;
   while ( a1 != 1LL << v1 )
   {
-    if ( (unsigned int)++v1 >= 0x38 )
+    if ( (uint32_t)++v1 >= 0x38 )
       return;
   }
   Debug_Log_Output("%s", *(const char **)&off_81B428[4 * v1]);
@@ -2106,8 +2092,9 @@ void __cdecl call_Debug_Log_Output_3418D0(__int64 a1)
 // 1.1.0 FO: 0x00341C20 | RVA: 0x00342820 | VA: 0x00742820 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-float *__thiscall copy2Fields_341930(float *this, float *a2)
+float *copy2Fields_341930(float *this, float *a2)
 {
   *this = *a2;
   *(this + 1) = a2[1];
@@ -2132,11 +2119,12 @@ int return_0x6666666_341950()
 // 1.1.0 FO: 0x00341C50 | RVA: 0x00342850 | VA: 0x00742850 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-unsigned int __thiscall sub_341960(_DWORD *this, unsigned int a2)
+uint32_t sub_341960(uint32_t *this, uint32_t a2)
 {
-  unsigned int v2; // eax
-  unsigned int result; // eax
+  uint32_t v2;
+  uint32_t result;
 
   v2 = (*(this + 2) - *this) / 0x14;
   if ( 0x6666666 - (v2 >> 1) >= v2 )
@@ -2154,8 +2142,9 @@ unsigned int __thiscall sub_341960(_DWORD *this, unsigned int a2)
 // 1.1.0 FO: 0x00341CA0 | RVA: 0x003428A0 | VA: 0x007428A0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall field_set_0_3419B0(_DWORD *this, int a2, int a3)
+uint32_t *field_set_0_3419B0(uint32_t *this, int a2, int a3)
 {
   *this = a2;
   return this;
@@ -2167,8 +2156,9 @@ _DWORD *__thiscall field_set_0_3419B0(_DWORD *this, int a2, int a3)
 // 1.1.0 FO: 0x00341CC0 | RVA: 0x003428C0 | VA: 0x007428C0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall field_set_0_3419D0(_DWORD *this, int a2, int a3)
+uint32_t *field_set_0_3419D0(uint32_t *this, int a2, int a3)
 {
   *this = a2;
   return this;
@@ -2180,8 +2170,9 @@ _DWORD *__thiscall field_set_0_3419D0(_DWORD *this, int a2, int a3)
 // 1.1.0 FO: 0x00341CE0 | RVA: 0x003428E0 | VA: 0x007428E0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-bool __thiscall iterator_eq_3419F0(_DWORD *this, _DWORD *a2)
+bool iterator_eq_3419F0(uint32_t *this, uint32_t *a2)
 {
   return *this == *a2;
 }
@@ -2192,8 +2183,9 @@ bool __thiscall iterator_eq_3419F0(_DWORD *this, _DWORD *a2)
 // 1.1.0 FO: 0x00341D00 | RVA: 0x00342900 | VA: 0x00742900 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-bool __thiscall iterator_eq_341A10(_DWORD *this, _DWORD *a2)
+bool iterator_eq_341A10(uint32_t *this, uint32_t *a2)
 {
   return *this == *a2;
 }
@@ -2205,9 +2197,9 @@ bool __thiscall iterator_eq_341A10(_DWORD *this, _DWORD *a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-_DWORD *__cdecl copy5Fields_341A30(int a1, _DWORD *a2, _DWORD *a3)
+uint32_t *copy5Fields_341A30(int a1, uint32_t *a2, uint32_t *a3)
 {
-  _DWORD *result; // eax
+  uint32_t *result;
 
   result = a2;
   if ( a2 )
@@ -2228,9 +2220,9 @@ _DWORD *__cdecl copy5Fields_341A30(int a1, _DWORD *a2, _DWORD *a3)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-_DWORD *__cdecl copy5Fields_341A70(int a1, _DWORD *a2, _DWORD *a3)
+uint32_t *copy5Fields_341A70(int a1, uint32_t *a2, uint32_t *a3)
 {
-  _DWORD *result; // eax
+  uint32_t *result;
 
   result = a2;
   if ( a2 )
@@ -2251,7 +2243,7 @@ _DWORD *__cdecl copy5Fields_341A70(int a1, _DWORD *a2, _DWORD *a3)
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-char *__cdecl call_memmove_341AB0(void *Src, int a2, char *a3)
+char *call_memmove_341AB0(void *Src, int a2, char *a3)
 {
   memmove(a3, Src, 4 * ((a2 - (int)Src) >> 2));
   return &a3[4 * ((a2 - (int)Src) >> 2)];
@@ -2264,10 +2256,10 @@ char *__cdecl call_memmove_341AB0(void *Src, int a2, char *a3)
 // name: UNKNOWN
 // called by: nobody found
 //======================================================================
-_DWORD *__cdecl sub_341AF0(_DWORD *a1, _DWORD *a2, _DWORD *a3)
+uint32_t *sub_341AF0(uint32_t *a1, uint32_t *a2, uint32_t *a3)
 {
-  _DWORD *v3; // ecx
-  _DWORD *result; // eax
+  uint32_t *v3;
+  uint32_t *result;
 
   v3 = a1;
   for ( result = a3; v3 != a2; result += 3 )
@@ -2287,9 +2279,9 @@ _DWORD *__cdecl sub_341AF0(_DWORD *a1, _DWORD *a2, _DWORD *a3)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-_DWORD *__cdecl copy5Fields_341B30(int a1, _DWORD *a2, _DWORD *a3)
+uint32_t *copy5Fields_341B30(int a1, uint32_t *a2, uint32_t *a3)
 {
-  _DWORD *result; // eax
+  uint32_t *result;
 
   result = a2;
   if ( a2 )
@@ -2309,8 +2301,9 @@ _DWORD *__cdecl copy5Fields_341B30(int a1, _DWORD *a2, _DWORD *a3)
 // 1.1.0 FO: 0x00341E60 | RVA: 0x00342A60 | VA: 0x00742A60 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall copy1Fields_341B70(_DWORD *this, _DWORD *a2)
+uint32_t *copy1Fields_341B70(uint32_t *this, uint32_t *a2)
 {
   *a2 = *this;
   return a2;
@@ -2322,8 +2315,9 @@ _DWORD *__thiscall copy1Fields_341B70(_DWORD *this, _DWORD *a2)
 // 1.1.0 FO: 0x00341E80 | RVA: 0x00342A80 | VA: 0x00742A80 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall copy1Fields_341B90(_DWORD *this, _DWORD *a2)
+uint32_t *copy1Fields_341B90(uint32_t *this, uint32_t *a2)
 {
   *a2 = *(this + 1);
   return a2;
@@ -2335,8 +2329,9 @@ _DWORD *__thiscall copy1Fields_341B90(_DWORD *this, _DWORD *a2)
 // 1.1.0 FO: 0x00341EA0 | RVA: 0x00342AA0 | VA: 0x00742AA0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall copy1Fields_341BB0(_DWORD *this, _DWORD *a2)
+uint32_t *copy1Fields_341BB0(uint32_t *this, uint32_t *a2)
 {
   *a2 = *this;
   return a2;
@@ -2348,8 +2343,9 @@ _DWORD *__thiscall copy1Fields_341BB0(_DWORD *this, _DWORD *a2)
 // 1.1.0 FO: 0x00341EC0 | RVA: 0x00342AC0 | VA: 0x00742AC0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall copy1Fields_341BD0(_DWORD *this, _DWORD *a2)
+uint32_t *copy1Fields_341BD0(uint32_t *this, uint32_t *a2)
 {
   *a2 = *(this + 1);
   return a2;
@@ -2373,8 +2369,9 @@ bool __thiscall compare_not_equal(_DWORD *first_ptr, _DWORD *second_ptr)
 // 1.1.0 FO: 0x00341F40 | RVA: 0x00342B40 | VA: 0x00742B40 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-bool __thiscall iterator_ne_341C50(_DWORD *this, _DWORD *a2)
+bool iterator_ne_341C50(uint32_t *this, uint32_t *a2)
 {
   return *this != *a2;
 }
@@ -2386,10 +2383,10 @@ bool __thiscall iterator_ne_341C50(_DWORD *this, _DWORD *a2)
 // name: UNKNOWN
 // called by: nobody found
 //======================================================================
-_DWORD *__cdecl sub_341C70(_DWORD *a1, _DWORD *a2, _DWORD *a3)
+uint32_t *sub_341C70(uint32_t *a1, uint32_t *a2, uint32_t *a3)
 {
-  _DWORD *v3; // ecx
-  _DWORD *result; // eax
+  uint32_t *v3;
+  uint32_t *result;
 
   v3 = a1;
   for ( result = a3; v3 != a2; result += 3 )
@@ -2456,11 +2453,12 @@ _DWORD *__thiscall sub_341D00(_DWORD *this)
 // 1.1.0 FO: 0x00342010 | RVA: 0x00342C10 | VA: 0x00742C10 | code: changed
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall call_memmove_341D20(_DWORD *this, _DWORD *a2, char *a3, char *Src)
+uint32_t *call_memmove_341D20(uint32_t *this, uint32_t *a2, char *a3, char *Src)
 {
-  _DWORD *result; // eax
-  size_t v6; // esi
+  uint32_t *result;
+  size_t v6;
 
   result = a2;
   *a2 = a3;
@@ -2481,10 +2479,10 @@ _DWORD *__thiscall call_memmove_341D20(_DWORD *this, _DWORD *a2, char *a3, char 
 // name: GUESS (was unnamed in the original listing)
 // called by: ResizeVectorContainer, wrap_Copy_Five_DWORD_Structs_341E90
 //======================================================================
-_DWORD *__cdecl KeyboardRemapHandler_helper_341D80(char *a1, char *a2, _DWORD *a3)
+uint32_t *KeyboardRemapHandler_helper_341D80(char *a1, char *a2, uint32_t *a3)
 {
-  _DWORD *result; // eax
-  int v4; // ecx
+  uint32_t *result;
+  int v4;
 
   result = a3;
   if ( a1 != a2 )
@@ -2494,11 +2492,11 @@ _DWORD *__cdecl KeyboardRemapHandler_helper_341D80(char *a1, char *a2, _DWORD *a
     {
       if ( result )
       {
-        *result = *(_DWORD *)((char *)result + v4);
-        result[1] = *(_DWORD *)((char *)result + v4 + 4);
-        result[2] = *(_DWORD *)((char *)result + v4 + 8);
-        result[3] = *(_DWORD *)((char *)result + v4 + 0xC);
-        result[4] = *(_DWORD *)((char *)result + v4 + 0x10);
+        *result = *(uint32_t *)((char *)result + v4);
+        result[1] = *(uint32_t *)((char *)result + v4 + 4);
+        result[2] = *(uint32_t *)((char *)result + v4 + 8);
+        result[3] = *(uint32_t *)((char *)result + v4 + 0xC);
+        result[4] = *(uint32_t *)((char *)result + v4 + 0x10);
       }
       result += 5;
     }
@@ -2512,18 +2510,19 @@ _DWORD *__cdecl KeyboardRemapHandler_helper_341D80(char *a1, char *a2, _DWORD *a
 // FO: 0x003411A0 | RVA: 0x00341DA0 | VA: 0x00741DA0 | address: VERIFIED
 // 1.1.0 FO: 0x003420D0 | RVA: 0x00342CD0 | VA: 0x00742CD0 | code: same
 // called by: KeyboardRemapHandler
+// call: __thiscall
 //======================================================================
-int **__thiscall STLMap_LowerBound(_DWORD *pMapContainer, int **pResult, _QWORD *pKey)
+int **STLMap_LowerBound(uint32_t *pMapContainer, int **pResult, uint64_t *pKey)
 {
-  int *v5; // eax
-  int *v6; // esi
-  int **result; // eax
-  int *v8; // [esp+18h] [ebp+Ch]
+  int *treeNodeGreaterEqual;
+  int *v6;
+  int **result;
+  int *v8;
 
-  v5 = FindTreeNodeGreaterEqual(pMapContainer, pKey);
+  treeNodeGreaterEqual = FindTreeNodeGreaterEqual(pMapContainer, pKey);
   v6 = (int *)pMapContainer[1];
-  v8 = v5;
-  if ( v5 == v6 || *pKey < *((_QWORD *)v5 + 2) )
+  v8 = treeNodeGreaterEqual;
+  if ( treeNodeGreaterEqual == v6 || *pKey < *((uint64_t *)treeNodeGreaterEqual + 2) )
   {
     result = pResult;
     *pResult = v6;
@@ -2542,12 +2541,13 @@ int **__thiscall STLMap_LowerBound(_DWORD *pMapContainer, int **pResult, _QWORD 
 // 1.1.0 FO: 0x00342140 | RVA: 0x00342D40 | VA: 0x00742D40 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void *__thiscall call_memmove_341E50(void **this)
+void *call_memmove_341E50(void **this)
 {
-  const void *v2; // ecx
-  void *v3; // esi
-  void *result; // eax
+  const void *v2;
+  void *v3;
+  void *result;
 
   v2 = *(this + 1);
   v3 = *this;
@@ -2565,8 +2565,9 @@ void *__thiscall call_memmove_341E50(void **this)
 // 1.1.0 FO: 0x00342180 | RVA: 0x00342D80 | VA: 0x00742D80 | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-_DWORD *__stdcall wrap_Copy_Five_DWORD_Structs_341E90(char *a1, char *a2, _DWORD *a3)
+uint32_t *wrap_Copy_Five_DWORD_Structs_341E90(char *a1, char *a2, uint32_t *a3)
 {
   return Copy_Five_DWORD_Structs(a1, a2, a3);
 }
@@ -2576,20 +2577,21 @@ _DWORD *__stdcall wrap_Copy_Five_DWORD_Structs_341E90(char *a1, char *a2, _DWORD
 // FO: 0x00341280 | RVA: 0x00341E80 | VA: 0x00741E80 | address: VERIFIED
 // 1.1.0 FO: 0x003421B0 | RVA: 0x00342DB0 | VA: 0x00742DB0 | code: same
 // called by: ResizeVectorCapacity
+// call: __thiscall
 //======================================================================
-unsigned int __thiscall ResizeVectorContainer(int this, unsigned int a2)
+uint32_t ResizeVectorContainer(int this, uint32_t a2)
 {
-  char *pOldData; // edi
-  unsigned int result; // eax
-  char *pNewData; // eax
-  int v6; // edi
-  void **pExceptionObject; // [esp+Ch] [ebp-8h] BYREF
-  char *v8; // [esp+10h] [ebp-4h]
+  char *pOldData;
+  uint32_t result;
+  char *pNewData;
+  int v6;
+  void **pExceptionObject;
+  char *v8;
 
   if ( a2 > 0x6666666 )
     std::_Xlength_error("vector<T> too long");
   pOldData = *(char **)this;
-  result = (*(_DWORD *)(this + 8) - *(_DWORD *)this) / 0x14;
+  result = (*(uint32_t *)(this + 8) - *(uint32_t *)this) / 0x14;
   if ( result < a2 )
   {
     if ( a2 )
@@ -2608,17 +2610,16 @@ unsigned int __thiscall ResizeVectorContainer(int this, unsigned int a2)
       v8 = 0;
     }
     Copy_Five_DWORD_Structs(pOldData, *(char **)(this + 4), v8);
-    v6 = (*(_DWORD *)(this + 4) - *(_DWORD *)this) / 0x14;
-    if ( *(_DWORD *)this )
+    v6 = (*(uint32_t *)(this + 4) - *(uint32_t *)this) / 0x14;
+    if ( *(uint32_t *)this )
       free(*(void **)this);
-    result = (unsigned int)v8;
-    *(_DWORD *)(this + 8) = &v8[0x14 * a2];
-    *(_DWORD *)(this + 4) = result + 0x14 * v6;
-    *(_DWORD *)this = result;
+    result = (uint32_t)v8;
+    *(uint32_t *)(this + 8) = &v8[0x14 * a2];
+    *(uint32_t *)(this + 4) = result + 0x14 * v6;
+    *(uint32_t *)this = result;
   }
   return result;
 }
-// 70F1D0: using guessed type void *stdext::bad_alloc::`vftable';
 
 //======================================================================
 // ResizeVectorCapacity
@@ -2626,13 +2627,14 @@ unsigned int __thiscall ResizeVectorContainer(int this, unsigned int a2)
 // 1.1.0 FO: 0x003422C0 | RVA: 0x00342EC0 | VA: 0x00742EC0 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: std::vector::push_back
+// call: __thiscall
 //======================================================================
-unsigned int __thiscall ResizeVectorCapacity(_DWORD *this, int a2)
+uint32_t ResizeVectorCapacity(uint32_t *this, int a2)
 {
-  unsigned int v2; // esi
-  unsigned int v3; // esi
-  unsigned int result; // eax
-  unsigned int v5; // eax
+  uint32_t v2;
+  uint32_t v3;
+  uint32_t result;
+  uint32_t v5;
 
   v2 = (this[1] - *this) / 0x14;
   if ( 0x6666666 - a2 < v2 )
@@ -2658,13 +2660,14 @@ unsigned int __thiscall ResizeVectorCapacity(_DWORD *this, int a2)
 // 1.1.0 FO: 0x00342360 | RVA: 0x00342F60 | VA: 0x00742F60 | code: changed
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall sub_342070(_DWORD *this, _DWORD *a2, _DWORD *a3, _DWORD *a4)
+uint32_t *sub_342070(uint32_t *this, uint32_t *a2, uint32_t *a3, uint32_t *a4)
 {
-  _DWORD *v4; // edx
-  _DWORD *result; // eax
-  _DWORD *v6; // esi
-  _DWORD *v7; // edi
+  uint32_t *v4;
+  uint32_t *result;
+  uint32_t *v6;
+  uint32_t *v7;
 
   v4 = a4;
   result = a2;
@@ -2672,7 +2675,7 @@ _DWORD *__thiscall sub_342070(_DWORD *this, _DWORD *a2, _DWORD *a3, _DWORD *a4)
   *a2 = a3;
   if ( a3 != a4 )
   {
-    v7 = (_DWORD *)*(this + 1);
+    v7 = (uint32_t *)*(this + 1);
     if ( a4 != v7 )
     {
       do
@@ -2694,20 +2697,21 @@ _DWORD *__thiscall sub_342070(_DWORD *this, _DWORD *a2, _DWORD *a3, _DWORD *a4)
 // std::vector::push_back
 // FO: 0x00341490 | RVA: 0x00342090 | VA: 0x00742090 | address: VERIFIED
 // 1.1.0 FO: 0x003423C0 | RVA: 0x00342FC0 | VA: 0x00742FC0 | code: same
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall std::vector<Mapping::Exit>::push_back(unsigned int *this, _DWORD *a2)
+uint32_t *std::vector<Mapping::Exit>::push_back(uint32_t *this, uint32_t *a2)
 {
-  unsigned int v3; // ecx
-  int v4; // esi
-  _DWORD *v5; // ecx
-  _DWORD *result; // eax
+  uint32_t v3;
+  int v4;
+  uint32_t *v5;
+  uint32_t *result;
 
   v3 = *(this + 1);
-  if ( (unsigned int)a2 >= v3 || *this > (unsigned int)a2 )
+  if ( (uint32_t)a2 >= v3 || *this > (uint32_t)a2 )
   {
     if ( v3 == *(this + 2) )
       ResizeVectorCapacity(this, 1);
-    result = (_DWORD *)*(this + 1);
+    result = (uint32_t *)*(this + 1);
     if ( result )
     {
       *result = *a2;
@@ -2722,8 +2726,8 @@ _DWORD *__thiscall std::vector<Mapping::Exit>::push_back(unsigned int *this, _DW
     v4 = (int)((int)a2 - *this) / 0x14;
     if ( v3 == *(this + 2) )
       ResizeVectorCapacity(this, 1);
-    v5 = (_DWORD *)(*this + 0x14 * v4);
-    result = (_DWORD *)*(this + 1);
+    v5 = (uint32_t *)(*this + 0x14 * v4);
+    result = (uint32_t *)*(this + 1);
     if ( result )
     {
       *result = *v5;
@@ -2745,8 +2749,9 @@ _DWORD *__thiscall std::vector<Mapping::Exit>::push_back(unsigned int *this, _DW
 // 1.1.0 FO: 0x003424A0 | RVA: 0x003430A0 | VA: 0x007430A0 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall sub_3421B0(_DWORD *this)
+void sub_3421B0(uint32_t *this)
 {
   if ( *this != this[1] )
     this[1] = *this;
@@ -2759,11 +2764,12 @@ void __thiscall sub_3421B0(_DWORD *this)
 // 1.1.0 FO: 0x003424E0 | RVA: 0x003430E0 | VA: 0x007430E0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-float *__thiscall uses_Calculate_Text_Width_Multilang_cQlocMessageText__3421F0(int *this, char *a3)
+float *uses_Calculate_Text_Width_Multilang_cQlocMessageText__3421F0(int *this, char *a3)
 {
-  float a2[2]; // [esp+18h] [ebp-8h] BYREF
-  float a3a; // [esp+28h] [ebp+8h]
+  float a2[2];
+  float a3a;
 
   a3a = (512.0 - Calculate_Text_Width_Multilang(this, (int)a3, 0.22499999)) * 0.5;
   return cQlocMessageText::renderTextWithBounds(this, a2, a3, a3a, 290.0, this[0x23], 0.22499999);
@@ -2775,11 +2781,12 @@ float *__thiscall uses_Calculate_Text_Width_Multilang_cQlocMessageText__3421F0(i
 // 1.1.0 FO: 0x00342560 | RVA: 0x00343160 | VA: 0x00743160 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: KeyboardRemapHandler, graphics_menu
+// call: __thiscall
 //======================================================================
-float *__thiscall RenderCenteredText(int *this, char *a3)
+float *RenderCenteredText(int *this, char *a3)
 {
-  float a2[2]; // [esp+18h] [ebp-8h] BYREF
-  float a3a; // [esp+28h] [ebp+8h]
+  float a2[2];
+  float a3a;
 
   a3a = (512.0 - Calculate_Text_Width_Multilang(this, (int)a3, 0.22499999)) * 0.5;
   return cQlocMessageText::renderTextWithBounds(this, a2, a3, a3a, 302.0, this[0x23], 0.22499999);
@@ -2790,21 +2797,22 @@ float *__thiscall RenderCenteredText(int *this, char *a3)
 // FO: 0x003416B0 | RVA: 0x003422B0 | VA: 0x007422B0 | address: VERIFIED
 // 1.1.0 FO: 0x003425E0 | RVA: 0x003431E0 | VA: 0x007431E0 | code: same
 // called by: KeyboardRemapHandler, graphics_menu
+// call: __thiscall
 //======================================================================
-float *__thiscall RenderCenteredMessageText(int this, char *a3)
+float *RenderCenteredMessageText(int this, char *a3)
 {
-  float renderParams[2]; // [esp+18h] [ebp-8h] BYREF
-  float centeredX; // [esp+28h] [ebp+8h]
+  float renderParams[2];
+  float centeredX;
 
-  *(_BYTE *)(this + 0x174) = 1;
-  centeredX = (512.0 - Calculate_Text_Width_Multilang((_DWORD *)this, (int)a3, 0.22499999)) * 0.5;
+  *(uint8_t *)(this + 0x174) = 1;
+  centeredX = (512.0 - Calculate_Text_Width_Multilang((uint32_t *)this, (int)a3, 0.22499999)) * 0.5;
   return cQlocMessageText::renderTextWithBounds(
-           (_DWORD *)this,
+           (uint32_t *)this,
            renderParams,
            a3,
            centeredX,
            315.0,
-           *(_DWORD *)(this + 0x8C),
+           *(uint32_t *)(this + 0x8C),
            0.22499999);
 }
 
@@ -2813,49 +2821,50 @@ float *__thiscall RenderCenteredMessageText(int this, char *a3)
 // FO: 0x00341740 | RVA: 0x00342340 | VA: 0x00742340 | address: VERIFIED
 // 1.1.0 FO: 0x00342670 | RVA: 0x00343270 | VA: 0x00743270 | code: same
 // called by: graphics_menu, keyboard_remap_menu
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall RenderMessageText(int this)
+uint32_t *RenderMessageText(int this)
 {
-  _DWORD *result; // eax
-  double v3; // st7
-  uint32_t v4; // ecx
-  uint32_t v5; // ecx
-  float v6; // [esp+14h] [ebp-20h] BYREF
-  float v7; // [esp+18h] [ebp-1Ch]
-  float v8; // [esp+1Ch] [ebp-18h]
-  float v9; // [esp+20h] [ebp-14h]
-  char v10; // [esp+24h] [ebp-10h]
-  float a2; // [esp+28h] [ebp-Ch] BYREF
-  float v12; // [esp+2Ch] [ebp-8h]
-  float L; // [esp+30h] [ebp-4h]
+  uint32_t *result;
+  double v3;
+  uint32_t v4;
+  uint32_t v5;
+  float L2;
+  float v7;
+  float v8;
+  float v9;
+  char v10;
+  float a2;
+  float v12;
+  float L;
 
-  result = (_DWORD *)(*(_DWORD *)(this + 0x16C) - *(_DWORD *)(this + 0x168));
-  if ( (int)result > *(_DWORD *)(this + 0x164) )
+  result = (uint32_t *)(*(uint32_t *)(this + 0x16C) - *(uint32_t *)(this + 0x168));
+  if ( (int)result > *(uint32_t *)(this + 0x164) )
   {
     v3 = *(float *)(this + 0x17C);
-    v4 = *(_DWORD *)(this + 0x8C);
+    v4 = *(uint32_t *)(this + 0x8C);
     L = v3;
     L = (512.0 - L) * 0.5;
-    cQlocMessageText::renderTextWithBounds((_DWORD *)this, &a2, "^917541^", L, 255.0, v4, 0.30000001);
-    v6 = L;
+    cQlocMessageText::renderTextWithBounds((uint32_t *)this, &a2, "^917541^", L, 255.0, v4, 0.30000001);
+    L2 = L;
     v7 = 255.0;
     v10 = 0;
     v8 = a2;
     v9 = v12;
-    result = std::vector<Mapping::Exit>::push_back((unsigned int *)(this + 0x40), &v6);
+    result = std::vector<Mapping::Exit>::push_back((uint32_t *)(this + 0x40), &L2);
   }
   if ( *(int *)(this + 0x168) > 0 )
   {
-    v5 = *(_DWORD *)(this + 0x8C);
+    v5 = *(uint32_t *)(this + 0x8C);
     L = *(float *)(this + 0x17C);
     L = (512.0 - L) * 0.5;
-    cQlocMessageText::renderTextWithBounds((_DWORD *)this, &a2, "^917540^", L, 105.0, v5, 0.30000001);
-    v6 = L;
+    cQlocMessageText::renderTextWithBounds((uint32_t *)this, &a2, "^917540^", L, 105.0, v5, 0.30000001);
+    L2 = L;
     v7 = 105.0;
     v10 = 0;
     v8 = a2;
     v9 = v12;
-    return std::vector<Mapping::Exit>::push_back((unsigned int *)(this + 0x30), &v6);
+    return std::vector<Mapping::Exit>::push_back((uint32_t *)(this + 0x30), &L2);
   }
   return result;
 }
@@ -2866,12 +2875,13 @@ _DWORD *__thiscall RenderMessageText(int this)
 // 1.1.0 FO: 0x003427E0 | RVA: 0x003433E0 | VA: 0x007433E0 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: Render_Text_With_Position_Calc
+// call: __thiscall
 //======================================================================
-double __thiscall call_Calculate_Text_Width_Multilang_3424F0(int this, int a2)
+double call_Calculate_Text_Width_Multilang_3424F0(int this, int a2)
 {
-  if ( !*(_BYTE *)(this + 0x84) )
+  if ( !*(uint8_t *)(this + 0x84) )
     return *(float *)(this + 0xA0);
-  return (float)((512.0 - Calculate_Text_Width_Multilang((_DWORD *)this, a2, 0.30000001)) * 0.5);
+  return (float)((512.0 - Calculate_Text_Width_Multilang((uint32_t *)this, a2, 0.30000001)) * 0.5);
 }
 
 //======================================================================
@@ -2880,93 +2890,94 @@ double __thiscall call_Calculate_Text_Width_Multilang_3424F0(int this, int a2)
 // 1.1.0 FO: 0x00342830 | RVA: 0x00343430 | VA: 0x00743430 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: controllerMenu_createTexts_34E280, controller_menu, gamepad_menu, graphics_menu, keyboard_remap_menu, mouse_menu, retry_load_menu, top_menu
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall Render_Text_With_Position_Calc(int this, char *a3, char arg4)
+uint32_t *Render_Text_With_Position_Calc(int this, char *a3, char arg4)
 {
-  int v5; // eax
-  int v6; // ecx
-  int v7; // eax
-  _DWORD *result; // eax
-  int v9; // ecx
-  double v10; // st7
-  _DWORD *v11; // ecx
-  double v12; // st7
-  float Size; // [esp+4h] [ebp-34h]
-  float v14; // [esp+1Ch] [ebp-1Ch] BYREF
-  float v15; // [esp+20h] [ebp-18h]
-  float v16; // [esp+24h] [ebp-14h]
-  float v17; // [esp+28h] [ebp-10h]
-  char v18; // [esp+2Ch] [ebp-Ch]
-  float a2[2]; // [esp+30h] [ebp-8h] BYREF
-  float L; // [esp+44h] [ebp+Ch]
+  int v5;
+  int v6;
+  int v7;
+  uint32_t *result;
+  int v9;
+  double v10;
+  uint32_t *v11;
+  double v12;
+  float Size;
+  float entityAngleOrCalculate;
+  float v15;
+  float v16;
+  float v17;
+  char v18;
+  float a2[2];
+  float L;
 
   if ( arg4 )
   {
-    v6 = *(_DWORD *)(this + 0x16C);
-    if ( v6 == *(_DWORD *)(this + 0x160) )
+    v6 = *(uint32_t *)(this + 0x16C);
+    if ( v6 == *(uint32_t *)(this + 0x160) )
     {
       if ( arg4 == 3 )
-        v7 = *(_DWORD *)(this + 0x98);
+        v7 = *(uint32_t *)(this + 0x98);
       else
-        v7 = *(_DWORD *)(this + 0x90);
+        v7 = *(uint32_t *)(this + 0x90);
     }
     else if ( arg4 == 3 )
     {
-      v7 = *(_DWORD *)(this + 0x98);
+      v7 = *(uint32_t *)(this + 0x98);
     }
     else
     {
-      v7 = *(_DWORD *)(this + 0x8C);
+      v7 = *(uint32_t *)(this + 0x8C);
     }
-    *(_DWORD *)(this + 4 * v6 + 0x120) = v7;
+    *(uint32_t *)(this + 4 * v6 + 0x120) = v7;
   }
   else
   {
-    *(_DWORD *)(this + 4 * *(_DWORD *)(this + 0x16C) + 0x120) = *(_DWORD *)(this + 0x94);
-    v5 = *(_DWORD *)(this + 0x160);
-    if ( *(_DWORD *)(this + 0x16C) == v5 )
-      *(_DWORD *)(this + 0x160) = v5 + 1;
+    *(uint32_t *)(this + 4 * *(uint32_t *)(this + 0x16C) + 0x120) = *(uint32_t *)(this + 0x94);
+    v5 = *(uint32_t *)(this + 0x160);
+    if ( *(uint32_t *)(this + 0x16C) == v5 )
+      *(uint32_t *)(this + 0x160) = v5 + 1;
   }
-  result = *(_DWORD **)(this + 0x16C);
-  v9 = *(_DWORD *)(this + 0x168);
-  if ( (int)result - v9 < *(_DWORD *)(this + 0x164) && (int)result >= v9 )
+  result = *(uint32_t **)(this + 0x16C);
+  v9 = *(uint32_t *)(this + 0x168);
+  if ( (int)result - v9 < *(uint32_t *)(this + 0x164) && (int)result >= v9 )
   {
-    if ( *(_BYTE *)(this + 0x84) )
-      v10 = (512.0 - Calculate_Text_Width_Multilang((_DWORD *)this, a3, 0.30000001)) * 0.5;
+    if ( *(uint8_t *)(this + 0x84) )
+      v10 = (512.0 - Calculate_Text_Width_Multilang((uint32_t *)this, a3, 0.30000001)) * 0.5;
     else
       v10 = *(float *)(this + 0xA0);
     L = v10;
-    Size = (float)*(unsigned int *)(this + 0x80);
+    Size = (float)*(uint32_t *)(this + 0x80);
     cQlocMessageText::renderTextWithBounds(
-      (_DWORD *)this,
+      (uint32_t *)this,
       a2,
       a3,
       L,
       Size,
-      *(_DWORD *)(this + 4 * *(_DWORD *)(this + 0x16C) + 0x120),
+      *(uint32_t *)(this + 4 * *(uint32_t *)(this + 0x16C) + 0x120),
       0.30000001);
-    v11 = (_DWORD *)this;
+    v11 = (uint32_t *)this;
     if ( arg4 <= 0 )
     {
       v12 = -6666.0;
-      v14 = -6666.0;
+      entityAngleOrCalculate = -6666.0;
       v15 = -6666.0;
       v16 = -6666.0;
     }
     else
     {
-      v14 = Get_Entity_Angle_Or_Calculate(this, (int)a3);
-      v15 = (float)*(unsigned int *)(this + 0x80);
+      entityAngleOrCalculate = Get_Entity_Angle_Or_Calculate(this, (int)a3);
+      v15 = (float)*(uint32_t *)(this + 0x80);
       v16 = a2[0];
-      v11 = (_DWORD *)this;
+      v11 = (uint32_t *)this;
       v12 = a2[1];
     }
     v17 = v12;
     v18 = 0;
-    result = std::vector<Mapping::Exit>::push_back(v11, &v14);
-    *(_DWORD *)(this + 0x80) += *(_DWORD *)(this + 0x9C);
+    result = std::vector<Mapping::Exit>::push_back(v11, &entityAngleOrCalculate);
+    *(uint32_t *)(this + 0x80) += *(uint32_t *)(this + 0x9C);
   }
-  ++*(_DWORD *)(this + 0x16C);
+  ++*(uint32_t *)(this + 0x16C);
   return result;
 }
 
@@ -2975,151 +2986,152 @@ _DWORD *__thiscall Render_Text_With_Position_Calc(int this, char *a3, char arg4)
 // FO: 0x00341AF0 | RVA: 0x003426F0 | VA: 0x007426F0 | address: VERIFIED
 // 1.1.0 FO: 0x00342A20 | RVA: 0x00343620 | VA: 0x00743620 | code: same
 // called by: controller_menu, gamepad_menu, graphics_menu, keyboard_remap_menu, mouse_menu
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall RenderQlocText(int this, char *a3, char *arg4, int a4, char a5, char a6)
+uint32_t *RenderQlocText(int this, char *a3, char *arg4, int a4, char a5, char a6)
 {
-  int v7; // eax
-  int v8; // ecx
-  int v9; // eax
-  _DWORD *result; // eax
-  int v11; // ecx
-  double v12; // st7
-  int v13; // eax
-  double v14; // st7
-  double v16; // st7
-  int v17; // eax
-  int v18; // edx
-  double v19; // st7
-  float *v20; // eax
-  double v21; // st7
-  int v22; // eax
-  int v23; // ecx
-  double v24; // st7
-  float *v25; // eax
-  int v26; // edx
-  double v27; // st7
-  double v28; // st7
-  int v29; // edx
-  double v30; // st7
-  double v31; // st7
-  int v32; // eax
-  int v33; // edx
-  double v34; // st7
-  float *v35; // eax
-  int v36; // ecx
-  double v37; // st7
-  float Size; // [esp+4h] [ebp-58h]
-  float Sizea; // [esp+4h] [ebp-58h]
-  float Sizeb; // [esp+4h] [ebp-58h]
-  float a7; // [esp+Ch] [ebp-50h]
-  float v42[4]; // [esp+1Ch] [ebp-40h] BYREF
-  char v43; // [esp+2Ch] [ebp-30h]
-  float v44; // [esp+30h] [ebp-2Ch] BYREF
-  float v45; // [esp+34h] [ebp-28h]
-  float v46; // [esp+38h] [ebp-24h]
-  float v47; // [esp+3Ch] [ebp-20h]
-  char v48; // [esp+40h] [ebp-1Ch]
-  float v49[2]; // [esp+44h] [ebp-18h] BYREF
-  float a2; // [esp+4Ch] [ebp-10h] BYREF
-  float v51; // [esp+50h] [ebp-Ch]
-  double L; // [esp+54h] [ebp-8h]
-  float v53; // [esp+74h] [ebp+18h]
+  int v7;
+  int v8;
+  int v9;
+  uint32_t *result;
+  int v11;
+  double v12;
+  int v13;
+  double v14;
+  double calculateTextWidthMultilangRet;
+  int v17;
+  int v18;
+  double v19;
+  float *renderTextWithBoundsRet;
+  double calculateTextWidthMultilangRet2;
+  int v22;
+  int v23;
+  double v24;
+  float *renderTextWithBoundsRet2;
+  int v26;
+  double v27;
+  double v28;
+  int v29;
+  double v30;
+  double calculateTextWidthMultilangRet3;
+  int v32;
+  int v33;
+  double v34;
+  float *renderTextWithBoundsRet3;
+  int v36;
+  double v37;
+  float Size;
+  float Sizea;
+  float Sizeb;
+  float a7;
+  float v42[4];
+  char v43;
+  float v44;
+  float v45;
+  float v46;
+  float v47;
+  char v48;
+  float v49[2];
+  float a2;
+  float v51;
+  double L;
+  float v53;
 
   if ( a5 )
   {
-    v8 = *(_DWORD *)(this + 0x16C);
-    if ( v8 == *(_DWORD *)(this + 0x160) )
+    v8 = *(uint32_t *)(this + 0x16C);
+    if ( v8 == *(uint32_t *)(this + 0x160) )
     {
       if ( a5 == 3 )
-        v9 = *(_DWORD *)(this + 0x98);
+        v9 = *(uint32_t *)(this + 0x98);
       else
-        v9 = *(_DWORD *)(this + 0x90);
+        v9 = *(uint32_t *)(this + 0x90);
     }
     else if ( a5 == 3 )
     {
-      v9 = *(_DWORD *)(this + 0x98);
+      v9 = *(uint32_t *)(this + 0x98);
     }
     else
     {
-      v9 = *(_DWORD *)(this + 0x8C);
+      v9 = *(uint32_t *)(this + 0x8C);
     }
-    *(_DWORD *)(this + 4 * v8 + 0x120) = v9;
+    *(uint32_t *)(this + 4 * v8 + 0x120) = v9;
   }
   else
   {
-    *(_DWORD *)(this + 4 * *(_DWORD *)(this + 0x16C) + 0x120) = *(_DWORD *)(this + 0x94);
-    v7 = *(_DWORD *)(this + 0x160);
-    if ( *(_DWORD *)(this + 0x16C) == v7 )
-      *(_DWORD *)(this + 0x160) = v7 + 1;
+    *(uint32_t *)(this + 4 * *(uint32_t *)(this + 0x16C) + 0x120) = *(uint32_t *)(this + 0x94);
+    v7 = *(uint32_t *)(this + 0x160);
+    if ( *(uint32_t *)(this + 0x16C) == v7 )
+      *(uint32_t *)(this + 0x160) = v7 + 1;
   }
-  result = *(_DWORD **)(this + 0x16C);
-  v11 = *(_DWORD *)(this + 0x168);
-  if ( (int)result - v11 < *(_DWORD *)(this + 0x164) && (int)result >= v11 )
+  result = *(uint32_t **)(this + 0x16C);
+  v11 = *(uint32_t *)(this + 0x168);
+  if ( (int)result - v11 < *(uint32_t *)(this + 0x164) && (int)result >= v11 )
   {
-    if ( *(_BYTE *)(this + 0x84) )
-      v12 = (512.0 - Calculate_Text_Width_Multilang((_DWORD *)this, a3, 0.30000001)) * 0.5;
+    if ( *(uint8_t *)(this + 0x84) )
+      v12 = (512.0 - Calculate_Text_Width_Multilang((uint32_t *)this, a3, 0.30000001)) * 0.5;
     else
       v12 = *(float *)(this + 0xA0);
-    v13 = *(_DWORD *)(this + 0x80);
+    v13 = *(uint32_t *)(this + 0x80);
     *((float *)&L + 1) = v12;
     v14 = (double)*(int *)(this + 0x80);
     if ( v13 < 0 )
       v14 = v14 + 4294967300.0;
     Size = v14;
     cQlocMessageText::renderTextWithBounds(
-      (_DWORD *)this,
+      (uint32_t *)this,
       &a2,
       a3,
       *((float *)&L + 1),
       Size,
-      *(_DWORD *)(this + 4 * *(_DWORD *)(this + 0x16C) + 0x120),
+      *(uint32_t *)(this + 4 * *(uint32_t *)(this + 0x16C) + 0x120),
       0.30000001);
     a2 = 0.0;
     v51 = 0.0;
     if ( arg4 )
     {
-      v16 = Calculate_Text_Width_Multilang((_DWORD *)this, arg4, 0.30000001);
-      v17 = *(_DWORD *)(this + 0x16C);
-      v18 = *(_DWORD *)(this + 0x80);
-      *((float *)&L + 1) = 442.0 - v16;
+      calculateTextWidthMultilangRet = Calculate_Text_Width_Multilang((uint32_t *)this, arg4, 0.30000001);
+      v17 = *(uint32_t *)(this + 0x16C);
+      v18 = *(uint32_t *)(this + 0x80);
+      *((float *)&L + 1) = 442.0 - calculateTextWidthMultilangRet;
       v19 = (double)*(int *)(this + 0x80);
       if ( v18 < 0 )
         v19 = v19 + 4294967300.0;
       Sizea = v19;
-      v20 = cQlocMessageText::renderTextWithBounds(
-              (_DWORD *)this,
+      renderTextWithBoundsRet = cQlocMessageText::renderTextWithBounds(
+              (uint32_t *)this,
               v49,
               arg4,
               *((float *)&L + 1),
               Sizea,
-              *(_DWORD *)(this + 4 * v17 + 0x120),
+              *(uint32_t *)(this + 4 * v17 + 0x120),
               0.30000001);
-      a2 = *v20;
-      v51 = v20[1];
+      a2 = *renderTextWithBoundsRet;
+      v51 = renderTextWithBoundsRet[1];
       if ( a6 )
       {
         L = *((float *)&L + 1);
-        v21 = Calculate_Text_Width_Multilang((_DWORD *)this, "^917539^", 0.30000001);
-        v22 = *(_DWORD *)(this + 0x80);
-        v23 = *(_DWORD *)(this + 0x16C);
-        *((float *)&L + 1) = L - v21;
+        calculateTextWidthMultilangRet2 = Calculate_Text_Width_Multilang((uint32_t *)this, "^917539^", 0.30000001);
+        v22 = *(uint32_t *)(this + 0x80);
+        v23 = *(uint32_t *)(this + 0x16C);
+        *((float *)&L + 1) = L - calculateTextWidthMultilangRet2;
         v24 = (double)*(int *)(this + 0x80);
         if ( v22 < 0 )
           v24 = v24 + 4294967300.0;
         Sizeb = v24;
-        v25 = cQlocMessageText::renderTextWithBounds(
-                (_DWORD *)this,
+        renderTextWithBoundsRet2 = cQlocMessageText::renderTextWithBounds(
+                (uint32_t *)this,
                 v49,
                 "^917539^",
                 *((float *)&L + 1),
                 Sizeb,
-                *(_DWORD *)(this + 4 * v23 + 0x120),
+                *(uint32_t *)(this + 4 * v23 + 0x120),
                 0.30000001);
-        a2 = *v25;
-        v51 = v25[1];
+        a2 = *renderTextWithBoundsRet2;
+        v51 = renderTextWithBoundsRet2[1];
         if ( a5 > 0 )
         {
-          v26 = *(_DWORD *)(this + 0x80);
+          v26 = *(uint32_t *)(this + 0x80);
           v44 = *((float *)&L + 1);
           v27 = (double)*(int *)(this + 0x80);
           if ( v26 < 0 )
@@ -3128,15 +3140,15 @@ _DWORD *__thiscall RenderQlocText(int this, char *a3, char *arg4, int a4, char a
           v46 = a2;
           v48 = 1;
           v47 = v51;
-          std::vector<Mapping::Exit>::push_back((unsigned int *)(this + 0x10), &v44);
+          std::vector<Mapping::Exit>::push_back((uint32_t *)(this + 0x10), &v44);
         }
       }
     }
-    if ( *(_BYTE *)(this + 0x84) )
-      v28 = (512.0 - Calculate_Text_Width_Multilang((_DWORD *)this, a3, 0.30000001)) * 0.5;
+    if ( *(uint8_t *)(this + 0x84) )
+      v28 = (512.0 - Calculate_Text_Width_Multilang((uint32_t *)this, a3, 0.30000001)) * 0.5;
     else
       v28 = *(float *)(this + 0xA0);
-    v29 = *(_DWORD *)(this + 0x80);
+    v29 = *(uint32_t *)(this + 0x80);
     v53 = v28;
     v44 = v53;
     v30 = (double)*(int *)(this + 0x80);
@@ -3147,27 +3159,27 @@ _DWORD *__thiscall RenderQlocText(int this, char *a3, char *arg4, int a4, char a
     v47 = v51;
     if ( a6 )
     {
-      v31 = Calculate_Text_Width_Multilang((_DWORD *)this, "^917538^", 0.30000001);
-      v32 = *(_DWORD *)(this + 0x16C);
-      v33 = *(_DWORD *)(this + 0x80);
-      *((float *)&L + 1) = 462.0 - v31;
+      calculateTextWidthMultilangRet3 = Calculate_Text_Width_Multilang((uint32_t *)this, "^917538^", 0.30000001);
+      v32 = *(uint32_t *)(this + 0x16C);
+      v33 = *(uint32_t *)(this + 0x80);
+      *((float *)&L + 1) = 462.0 - calculateTextWidthMultilangRet3;
       v34 = (double)*(int *)(this + 0x80);
       if ( v33 < 0 )
         v34 = v34 + 4294967300.0;
       a7 = v34;
-      v35 = cQlocMessageText::renderTextWithBounds(
-              (_DWORD *)this,
+      renderTextWithBoundsRet3 = cQlocMessageText::renderTextWithBounds(
+              (uint32_t *)this,
               v49,
               "^917538^",
               *((float *)&L + 1),
               a7,
-              *(_DWORD *)(this + 4 * v32 + 0x120),
+              *(uint32_t *)(this + 4 * v32 + 0x120),
               0.30000001);
-      a2 = *v35;
-      v51 = v35[1];
+      a2 = *renderTextWithBoundsRet3;
+      v51 = renderTextWithBoundsRet3[1];
       if ( a5 <= 0 )
         goto LABEL_43;
-      v36 = *(_DWORD *)(this + 0x80);
+      v36 = *(uint32_t *)(this + 0x80);
       v42[0] = *((float *)&L + 1);
       v37 = (double)*(int *)(this + 0x80);
       if ( v36 < 0 )
@@ -3176,14 +3188,14 @@ _DWORD *__thiscall RenderQlocText(int this, char *a3, char *arg4, int a4, char a
       v42[2] = a2;
       v43 = 1;
       v42[3] = v51;
-      std::vector<Mapping::Exit>::push_back((unsigned int *)(this + 0x20), v42);
+      std::vector<Mapping::Exit>::push_back((uint32_t *)(this + 0x20), v42);
     }
     if ( a5 > 0 )
     {
       v46 = a2;
 LABEL_44:
-      result = std::vector<Mapping::Exit>::push_back((unsigned int *)this, &v44);
-      *(_DWORD *)(this + 0x80) += *(_DWORD *)(this + 0x9C);
+      result = std::vector<Mapping::Exit>::push_back((uint32_t *)this, &v44);
+      *(uint32_t *)(this + 0x80) += *(uint32_t *)(this + 0x9C);
       goto LABEL_45;
     }
 LABEL_43:
@@ -3194,7 +3206,7 @@ LABEL_43:
     goto LABEL_44;
   }
 LABEL_45:
-  ++*(_DWORD *)(this + 0x16C);
+  ++*(uint32_t *)(this + 0x16C);
   return result;
 }
 
@@ -3203,56 +3215,57 @@ LABEL_45:
 // FO: 0x00341FA0 | RVA: 0x00342BA0 | VA: 0x00742BA0 | address: VERIFIED
 // 1.1.0 FO: 0x00342ED0 | RVA: 0x00343AD0 | VA: 0x00743AD0 | code: changed
 // called by: R100_LanguageSelect, gameOption
+// call: __thiscall
 //======================================================================
-void __thiscall OptionScreen::init(OptionScreen *this, uint32_t type)
+void OptionScreen::init(OptionScreen *this, uint32_t type)
 {
-  uint8_t pad_type_B; // dl
-  Flags_CONFIG_0 v4; // ecx
-  uint8_t brightness_A; // al
-  ID_UNIT *v6; // edi
-  int v7; // edi
-  char *UIElementByIndex; // eax
-  int v9; // eax
-  cQlocMessageText *v10; // eax
-  int v11; // ecx
-  cQlocMessageText *v12; // eax
-  int v13; // ecx
-  cQlocMessageText *v14; // eax
-  cQlocMessageText *v15; // eax
-  cQlocMessageText *v16; // eax
-  cQlocMessageText *v17; // ecx
-  cQlocMessageText *v18; // eax
-  size_t v19; // esi
-  cQlocMessageText *v20; // eax
-  cQlocMessageText *v21; // ecx
-  cQlocMessageText *v22; // eax
-  size_t v23; // esi
-  cQlocMessageText *v24; // eax
-  cQlocMessageText *v25; // ecx
-  int i; // esi
-  cQlocMessageText *v27; // eax
-  cQlocMessageText *v28; // eax
-  uint32_t v29; // eax
-  cQlocMessageText *v30; // eax
-  void *v31; // esi
-  const void *v32; // edx
-  uint32_t *v33; // ebx
-  cQlocMessageText *v34; // eax
-  UINT RefreshRate; // edi
-  cQlocMessageText *v36; // eax
-  int j; // esi
-  cQlocMessageText *v38; // eax
-  cQlocMessageText *v39; // eax
+  uint8_t pad_type;
+  Flags_CONFIG_0 flags_CONFIG;
+  uint8_t brightness;
+  ID_UNIT *unit;
+  int v7;
+  char *UIElementByIndex;
+  int v9;
+  cQlocMessageText *qlocMessageText;
+  int v11;
+  cQlocMessageText *qlocMessageText2;
+  int v13;
+  cQlocMessageText *qlocMessageText3;
+  cQlocMessageText *qlocMessageText4;
+  cQlocMessageText *qlocMessageText5;
+  cQlocMessageText *qlocMessageText6;
+  cQlocMessageText *qlocMessageText7;
+  size_t v19;
+  cQlocMessageText *qlocMessageText8;
+  cQlocMessageText *qlocMessageText9;
+  cQlocMessageText *qlocMessageText10;
+  size_t v23;
+  cQlocMessageText *qlocMessageText11;
+  cQlocMessageText *qlocMessageText12;
+  int i;
+  cQlocMessageText *qlocMessageText13;
+  cQlocMessageText *qlocMessageText14;
+  uint32_t v29;
+  cQlocMessageText *qlocMessageText15;
+  void *v31;
+  const void *v32;
+  uint32_t *v33;
+  cQlocMessageText *qlocMessageText16;
+  UINT RefreshRate;
+  cQlocMessageText *qlocMessageText17;
+  int j;
+  cQlocMessageText *qlocMessageText18;
+  cQlocMessageText *qlocMessageText19;
 
-  pad_type_B = pSys->pad_type_B;
+  pad_type = pSys->pad_type_B;
   flt_879894 = flt_CECB74;
   byte_879852 = pSys->SndMode_C;
-  v4 = pSys->flags_CONFIG_0[0];
-  brightness_A = pSys->brightness_A;
-  byte_879851 = pad_type_B;
-  byte_879853 = brightness_A;
-  byte_879850 = (v4 & 0x80000000) != 0;
-  byte_879A98 = (v4 & 0x8000000) != 0;
+  flags_CONFIG = pSys->flags_CONFIG_0[0];
+  brightness = pSys->brightness_A;
+  byte_879851 = pad_type;
+  byte_879853 = brightness;
+  byte_879850 = (flags_CONFIG & 0x80000000) != 0;
+  byte_879A98 = (flags_CONFIG & 0x8000000) != 0;
   this->_type_8 = type;
   if ( type )
   {
@@ -3282,8 +3295,8 @@ void __thiscall OptionScreen::init(OptionScreen *this, uint32_t type)
     0);
   if ( this->_type_8 )
   {
-    v6 = IDSystem::unitPtr(&IdSys, 0, IDC_OPTION_BG);
-    IDSystem::setTime(&IdSys, v6, (int)*((float *)v6->pAlphaCurve_13C + 4 * v6->pAlphaCurve_13C->nPoint_0 - 3));
+    unit = IDSystem::unitPtr(&IdSys, 0, IDC_OPTION_BG);
+    IDSystem::setTime(&IdSys, unit, (int)*((float *)unit->pAlphaCurve_13C + 4 * unit->pAlphaCurve_13C->nPoint_0 - 3));
   }
   IDSystem::set(
     &IdSys,
@@ -3294,7 +3307,7 @@ void __thiscall OptionScreen::init(OptionScreen *this, uint32_t type)
     3u,
     0);
   IDSystem::unitPtr(&IdSys, 8u, IDC_OPTION)->pos0_94.y = -350.0;
-  *(_DWORD *)&this->_rno0_0 = 0;
+  *(uint32_t *)&this->_rno0_0 = 0;
   if ( (pG->Flags_STATUS_2_5024[0] & STA_TITLE) != 0 )
     this->_rno1_1 = 1;
   v7 = 0;
@@ -3310,123 +3323,123 @@ void __thiscall OptionScreen::init(OptionScreen *this, uint32_t type)
   v9 = (int)gQlocText;
   if ( !gQlocText )
   {
-    v10 = (cQlocMessageText *)malloc(0x1B0u);
-    if ( v10 )
-      v9 = (int)cQlocMessageText::cQlocMessageText(v10);
+    qlocMessageText = (cQlocMessageText *)malloc(0x1B0u);
+    if ( qlocMessageText )
+      v9 = (int)cQlocMessageText::cQlocMessageText(qlocMessageText);
     else
       v9 = 0;
     gQlocText = (cQlocMessageText *)v9;
   }
-  v11 = *(_DWORD *)(v9 + 0x50);
-  if ( v11 != *(_DWORD *)(v9 + 0x54) )
+  v11 = *(uint32_t *)(v9 + 0x50);
+  if ( v11 != *(uint32_t *)(v9 + 0x54) )
   {
-    *(_DWORD *)(v9 + 0x54) = v11;
+    *(uint32_t *)(v9 + 0x54) = v11;
     v9 = (int)gQlocText;
   }
   if ( !v9 )
   {
-    v12 = (cQlocMessageText *)malloc(0x1B0u);
-    if ( v12 )
-      v9 = (int)cQlocMessageText::cQlocMessageText(v12);
+    qlocMessageText2 = (cQlocMessageText *)malloc(0x1B0u);
+    if ( qlocMessageText2 )
+      v9 = (int)cQlocMessageText::cQlocMessageText(qlocMessageText2);
     else
       v9 = 0;
     gQlocText = (cQlocMessageText *)v9;
   }
-  v13 = *(_DWORD *)(v9 + 0x60);
-  if ( v13 != *(_DWORD *)(v9 + 0x64) )
+  v13 = *(uint32_t *)(v9 + 0x60);
+  if ( v13 != *(uint32_t *)(v9 + 0x64) )
   {
-    *(_DWORD *)(v9 + 0x64) = v13;
+    *(uint32_t *)(v9 + 0x64) = v13;
     v9 = (int)gQlocText;
   }
   if ( !v9 )
   {
-    v14 = (cQlocMessageText *)malloc(0x1B0u);
-    if ( v14 )
-      v9 = (int)cQlocMessageText::cQlocMessageText(v14);
+    qlocMessageText3 = (cQlocMessageText *)malloc(0x1B0u);
+    if ( qlocMessageText3 )
+      v9 = (int)cQlocMessageText::cQlocMessageText(qlocMessageText3);
     else
       v9 = 0;
     gQlocText = (cQlocMessageText *)v9;
   }
   D3D_FillDisplayModeVector((std::vector::GX_DisplayMode *)(v9 + 0x50), 0);
-  v15 = gQlocText;
+  qlocMessageText4 = gQlocText;
   if ( !gQlocText )
   {
-    v16 = (cQlocMessageText *)malloc(0x1B0u);
-    if ( v16 )
-      v15 = cQlocMessageText::cQlocMessageText(v16);
+    qlocMessageText5 = (cQlocMessageText *)malloc(0x1B0u);
+    if ( qlocMessageText5 )
+      qlocMessageText4 = cQlocMessageText::cQlocMessageText(qlocMessageText5);
     else
-      v15 = 0;
-    gQlocText = v15;
+      qlocMessageText4 = 0;
+    gQlocText = qlocMessageText4;
   }
-  D3D_FillDisplayModeVector((std::vector::GX_DisplayMode *)&v15->field_60, 0);
-  v17 = gQlocText;
+  D3D_FillDisplayModeVector((std::vector::GX_DisplayMode *)&qlocMessageText4->field_60, 0);
+  qlocMessageText6 = gQlocText;
   if ( !gQlocText )
   {
-    v18 = (cQlocMessageText *)malloc(0x1B0u);
-    if ( v18 )
-      v17 = cQlocMessageText::cQlocMessageText(v18);
+    qlocMessageText7 = (cQlocMessageText *)malloc(0x1B0u);
+    if ( qlocMessageText7 )
+      qlocMessageText6 = cQlocMessageText::cQlocMessageText(qlocMessageText7);
     else
-      v17 = 0;
-    gQlocText = v17;
+      qlocMessageText6 = 0;
+    gQlocText = qlocMessageText6;
   }
-  v19 = (signed int)(v17->field_54 - v17->field_50) / 0xC;
-  if ( !v17 )
+  v19 = (int)(qlocMessageText6->field_54 - qlocMessageText6->field_50) / 0xC;
+  if ( !qlocMessageText6 )
   {
-    v20 = (cQlocMessageText *)malloc(0x1B0u);
-    if ( v20 )
-      v17 = cQlocMessageText::cQlocMessageText(v20);
+    qlocMessageText8 = (cQlocMessageText *)malloc(0x1B0u);
+    if ( qlocMessageText8 )
+      qlocMessageText6 = cQlocMessageText::cQlocMessageText(qlocMessageText8);
     else
-      v17 = 0;
-    gQlocText = v17;
+      qlocMessageText6 = 0;
+    gQlocText = qlocMessageText6;
   }
-  qsort((void *)v17->field_50, v19, 0xCu, (_CoreCrtNonSecureSearchSortCompareFunction)CompareFunction);
-  v21 = gQlocText;
+  qsort((void *)qlocMessageText6->field_50, v19, 0xCu, (_CoreCrtNonSecureSearchSortCompareFunction)CompareFunction);
+  qlocMessageText9 = gQlocText;
   if ( !gQlocText )
   {
-    v22 = (cQlocMessageText *)malloc(0x1B0u);
-    if ( v22 )
-      v21 = cQlocMessageText::cQlocMessageText(v22);
+    qlocMessageText10 = (cQlocMessageText *)malloc(0x1B0u);
+    if ( qlocMessageText10 )
+      qlocMessageText9 = cQlocMessageText::cQlocMessageText(qlocMessageText10);
     else
-      v21 = 0;
-    gQlocText = v21;
+      qlocMessageText9 = 0;
+    gQlocText = qlocMessageText9;
   }
-  v23 = (signed int)(v21->field_64 - v21->field_60) / 0xC;
-  if ( !v21 )
+  v23 = (int)(qlocMessageText9->field_64 - qlocMessageText9->field_60) / 0xC;
+  if ( !qlocMessageText9 )
   {
-    v24 = (cQlocMessageText *)malloc(0x1B0u);
-    if ( v24 )
-      v21 = cQlocMessageText::cQlocMessageText(v24);
+    qlocMessageText11 = (cQlocMessageText *)malloc(0x1B0u);
+    if ( qlocMessageText11 )
+      qlocMessageText9 = cQlocMessageText::cQlocMessageText(qlocMessageText11);
     else
-      v21 = 0;
-    gQlocText = v21;
+      qlocMessageText9 = 0;
+    gQlocText = qlocMessageText9;
   }
-  qsort((void *)v21->field_60, v23, 0xCu, (_CoreCrtNonSecureSearchSortCompareFunction)CompareFunction);
-  v25 = gQlocText;
+  qsort((void *)qlocMessageText9->field_60, v23, 0xCu, (_CoreCrtNonSecureSearchSortCompareFunction)CompareFunction);
+  qlocMessageText12 = gQlocText;
   dword_879AA4 = 0;
   for ( i = 0; ; ++i )
   {
-    if ( !v25 )
+    if ( !qlocMessageText12 )
     {
-      v27 = (cQlocMessageText *)malloc(0x1B0u);
-      if ( v27 )
-        v25 = cQlocMessageText::cQlocMessageText(v27);
+      qlocMessageText13 = (cQlocMessageText *)malloc(0x1B0u);
+      if ( qlocMessageText13 )
+        qlocMessageText12 = cQlocMessageText::cQlocMessageText(qlocMessageText13);
       else
-        v25 = 0;
-      gQlocText = v25;
+        qlocMessageText12 = 0;
+      gQlocText = qlocMessageText12;
     }
-    if ( i >= (signed int)(v25->field_54 - v25->field_50) / 0xC )
+    if ( i >= (int)(qlocMessageText12->field_54 - qlocMessageText12->field_50) / 0xC )
       break;
-    if ( !v25 )
+    if ( !qlocMessageText12 )
     {
-      v28 = (cQlocMessageText *)malloc(0x1B0u);
-      if ( v28 )
-        v25 = cQlocMessageText::cQlocMessageText(v28);
+      qlocMessageText14 = (cQlocMessageText *)malloc(0x1B0u);
+      if ( qlocMessageText14 )
+        qlocMessageText12 = cQlocMessageText::cQlocMessageText(qlocMessageText14);
       else
-        v25 = 0;
-      gQlocText = v25;
+        qlocMessageText12 = 0;
+      gQlocText = qlocMessageText12;
     }
-    v29 = v25->field_50;
-    if ( g_D3D_Width_1 == *(_DWORD *)(v29 + v7) && g_D3D_Height_1 == *(_DWORD *)(v29 + v7 + 4) )
+    v29 = qlocMessageText12->field_50;
+    if ( g_D3D_Width_1 == *(uint32_t *)(v29 + v7) && g_D3D_Height_1 == *(uint32_t *)(v29 + v7 + 4) )
     {
       dword_879AA4 = i;
       break;
@@ -3434,65 +3447,65 @@ void __thiscall OptionScreen::init(OptionScreen *this, uint32_t type)
     v7 += 0xC;
   }
   g_GfxSettings_ResolutionIdx = dword_879AA4;
-  if ( !v25 )
+  if ( !qlocMessageText12 )
   {
-    v30 = (cQlocMessageText *)malloc(0x1B0u);
-    if ( v30 )
-      v25 = cQlocMessageText::cQlocMessageText(v30);
+    qlocMessageText15 = (cQlocMessageText *)malloc(0x1B0u);
+    if ( qlocMessageText15 )
+      qlocMessageText12 = cQlocMessageText::cQlocMessageText(qlocMessageText15);
     else
-      v25 = 0;
-    gQlocText = v25;
+      qlocMessageText12 = 0;
+    gQlocText = qlocMessageText12;
   }
-  v31 = (void *)v25->field_70;
-  v32 = (const void *)v25->field_74;
-  v33 = &v25->field_74;
+  v31 = (void *)qlocMessageText12->field_70;
+  v32 = (const void *)qlocMessageText12->field_74;
+  v33 = &qlocMessageText12->field_74;
   if ( v31 != v32 )
   {
     memmove(v31, v32, 0);
     *v33 = (uint32_t)v31;
-    v25 = gQlocText;
+    qlocMessageText12 = gQlocText;
   }
   dword_879AAC = 0;
-  if ( !v25 )
+  if ( !qlocMessageText12 )
   {
-    v34 = (cQlocMessageText *)malloc(0x1B0u);
-    if ( v34 )
-      v25 = cQlocMessageText::cQlocMessageText(v34);
+    qlocMessageText16 = (cQlocMessageText *)malloc(0x1B0u);
+    if ( qlocMessageText16 )
+      qlocMessageText12 = cQlocMessageText::cQlocMessageText(qlocMessageText16);
     else
-      v25 = 0;
-    gQlocText = v25;
+      qlocMessageText12 = 0;
+    gQlocText = qlocMessageText12;
   }
   Search_And_Copy_Vector_Elements(
-    *(_DWORD *)(v25->field_50 + 0xC * g_GfxSettings_ResolutionIdx),
-    *(_DWORD *)(v25->field_50 + 0xC * g_GfxSettings_ResolutionIdx + 4),
-    (int *)&v25->field_60,
-    (void **)&v25->field_70);
+    *(uint32_t *)(qlocMessageText12->field_50 + 0xC * g_GfxSettings_ResolutionIdx),
+    *(uint32_t *)(qlocMessageText12->field_50 + 0xC * g_GfxSettings_ResolutionIdx + 4),
+    (int *)&qlocMessageText12->field_60,
+    (void **)&qlocMessageText12->field_70);
   dword_879AA8 = dword_879AAC;
   RefreshRate = GetRefreshRate();
-  v36 = gQlocText;
+  qlocMessageText17 = gQlocText;
   for ( j = 0; ; ++j )
   {
-    if ( !v36 )
+    if ( !qlocMessageText17 )
     {
-      v38 = (cQlocMessageText *)malloc(0x1B0u);
-      if ( v38 )
-        v36 = cQlocMessageText::cQlocMessageText(v38);
+      qlocMessageText18 = (cQlocMessageText *)malloc(0x1B0u);
+      if ( qlocMessageText18 )
+        qlocMessageText17 = cQlocMessageText::cQlocMessageText(qlocMessageText18);
       else
-        v36 = 0;
-      gQlocText = v36;
+        qlocMessageText17 = 0;
+      gQlocText = qlocMessageText17;
     }
-    if ( j >= (signed int)(v36->field_74 - v36->field_70) >> 2 )
+    if ( j >= (int)(qlocMessageText17->field_74 - qlocMessageText17->field_70) >> 2 )
       break;
-    if ( !v36 )
+    if ( !qlocMessageText17 )
     {
-      v39 = (cQlocMessageText *)malloc(0x1B0u);
-      if ( v39 )
-        v36 = cQlocMessageText::cQlocMessageText(v39);
+      qlocMessageText19 = (cQlocMessageText *)malloc(0x1B0u);
+      if ( qlocMessageText19 )
+        qlocMessageText17 = cQlocMessageText::cQlocMessageText(qlocMessageText19);
       else
-        v36 = 0;
-      gQlocText = v36;
+        qlocMessageText17 = 0;
+      gQlocText = qlocMessageText17;
     }
-    if ( *(_DWORD *)(v36->field_70 + 4 * j) == RefreshRate )
+    if ( *(uint32_t *)(qlocMessageText17->field_70 + 4 * j) == RefreshRate )
     {
       dword_879AA8 = j;
       dword_879AAC = j;
@@ -3500,20 +3513,6 @@ void __thiscall OptionScreen::init(OptionScreen *this, uint32_t type)
     }
   }
 }
-// 879850: using guessed type char byte_879850;
-// 879851: using guessed type char byte_879851;
-// 879852: using guessed type char byte_879852;
-// 879853: using guessed type char byte_879853;
-// 879894: using guessed type float flt_879894;
-// 879A98: using guessed type char byte_879A98;
-// 879A99: using guessed type char OptionOpenFlag;
-// 879AA0: using guessed type int g_GfxSettings_ResolutionIdx;
-// 879AA4: using guessed type int dword_879AA4;
-// 879AA8: using guessed type int dword_879AA8;
-// 879AAC: using guessed type int dword_879AAC;
-// CECB74: using guessed type float flt_CECB74;
-// CED9F4: using guessed type int g_D3D_Width_1;
-// CED9F8: using guessed type int g_D3D_Height_1;
 
 //======================================================================
 // top_menu
@@ -3521,111 +3520,111 @@ void __thiscall OptionScreen::init(OptionScreen *this, uint32_t type)
 // 1.1.0 FO: 0x00343670 | RVA: 0x00344270 | VA: 0x00744270 | code: same
 // called by: OptionScreen::move
 //======================================================================
-int __cdecl top_menu(OptionScreen *pOpt)
+int top_menu(OptionScreen *pOpt)
 {
-  int i; // ebx
-  ID_UNIT *v2; // eax
-  ID_UNIT *v3; // eax
-  bool v4; // zf
-  Flags_CONFIG_0 v5; // edx
-  cQlocMessageText *v6; // eax
-  cQlocMessageText *v7; // eax
-  float *RenderParam1; // eax
-  cQlocMessageText *v9; // eax
-  cQlocMessageText *v10; // eax
-  cQlocMessageText *v11; // eax
-  cQlocMessageText *v12; // eax
-  cQlocLocalisedText *v13; // eax
-  cQlocLocalisedText *v14; // eax
-  cQlocMessageText *v15; // eax
-  cQlocLocalisedText *v16; // ebx
-  cQlocMessageText *v17; // eax
-  cQlocLocalisedText *v18; // eax
-  cQlocLocalisedText *v19; // eax
-  cQlocMessageText *v20; // eax
-  int v21; // esi
-  char *v22; // eax
-  cQlocLocalisedText *v23; // eax
-  cQlocLocalisedText *v24; // eax
-  cQlocMessageText *v25; // eax
-  cQlocLocalisedText *v26; // ebx
-  cQlocMessageText *v27; // eax
-  int v28; // esi
-  char *v29; // eax
-  cQlocLocalisedText *v30; // eax
-  cQlocLocalisedText *v31; // eax
-  cQlocMessageText *v32; // eax
-  cQlocLocalisedText *v33; // ebx
-  cQlocMessageText *v34; // eax
-  int v35; // esi
-  char *v36; // eax
-  cQlocLocalisedText *v37; // eax
-  cQlocLocalisedText *v38; // eax
-  cQlocMessageText *v39; // eax
-  cQlocLocalisedText *v40; // ebx
-  cQlocMessageText *v41; // eax
-  int v42; // esi
-  char *v43; // eax
-  cQlocMessageText *v44; // eax
-  cQlocMessageText *v45; // eax
-  cQlocLocalisedText *v46; // eax
-  cQlocLocalisedText *v47; // eax
-  cQlocLocalisedText *v48; // ebx
-  cQlocMessageText *v49; // eax
-  _DWORD *v50; // esi
-  char *v51; // ebx
-  double v52; // st7
-  uint32_t v53; // ecx
-  cQlocMessageText *v54; // eax
-  cQlocMessageText *v55; // eax
-  unsigned int v56; // eax
-  LO_KEY_BTN lo; // esi
-  cQlocMessageText *v58; // eax
-  cQlocMessageText *v59; // eax
-  cQlocMessageText *v60; // eax
-  cQlocMessageText *v61; // eax
-  cQlocMessageText *v62; // eax
-  cQlocMessageText *v63; // eax
-  cQlocMessageText *v65; // eax
-  cQlocMessageText *v66; // eax
-  cQlocMessageText *QlocMessage_Text_Instance; // eax
-  ID_UNIT *v68; // eax
-  char a7; // [esp+Ch] [ebp-1Ch]
-  float a2; // [esp+1Ch] [ebp-Ch] BYREF
-  float markNo; // [esp+20h] [ebp-8h]
-  unsigned __int8 v72; // [esp+27h] [ebp-1h]
-  int savedregs; // [esp+28h] [ebp+0h] BYREF
+  int i;
+  ID_UNIT *unit;
+  ID_UNIT *unit2;
+  bool flag;
+  Flags_CONFIG_0 flags_CONFIG;
+  cQlocMessageText *qlocMessageText;
+  cQlocMessageText *qlocMessageText2;
+  float *RenderParam1;
+  cQlocMessageText *qlocMessageText3;
+  cQlocMessageText *qlocMessageText4;
+  cQlocMessageText *qlocMessageText5;
+  cQlocMessageText *qlocMessageText6;
+  cQlocLocalisedText *qlocLocalisedText;
+  cQlocLocalisedText *qlocLocalisedText2;
+  cQlocMessageText *qlocMessageText7;
+  cQlocLocalisedText *qlocLocalisedText3;
+  cQlocMessageText *qlocMessageText8;
+  cQlocLocalisedText *qlocLocalisedText4;
+  cQlocLocalisedText *qlocLocalisedText5;
+  cQlocMessageText *qlocMessageText9;
+  int qlocMessageText10;
+  char *sub4242d0Ret;
+  cQlocLocalisedText *qlocLocalisedText6;
+  cQlocLocalisedText *qlocLocalisedText7;
+  cQlocMessageText *qlocMessageText11;
+  cQlocLocalisedText *qlocLocalisedText8;
+  cQlocMessageText *qlocMessageText12;
+  int qlocMessageText13;
+  char *sub4242d0Ret2;
+  cQlocLocalisedText *qlocLocalisedText9;
+  cQlocLocalisedText *qlocLocalisedText10;
+  cQlocMessageText *qlocMessageText14;
+  cQlocLocalisedText *qlocLocalisedText11;
+  cQlocMessageText *qlocMessageText15;
+  int qlocMessageText16;
+  char *sub4242d0Ret3;
+  cQlocLocalisedText *qlocLocalisedText12;
+  cQlocLocalisedText *qlocLocalisedText13;
+  cQlocMessageText *qlocMessageText17;
+  cQlocLocalisedText *qlocLocalisedText14;
+  cQlocMessageText *qlocMessageText18;
+  int qlocMessageText19;
+  char *sub4242d0Ret4;
+  cQlocMessageText *qlocMessageText20;
+  cQlocMessageText *qlocMessageText21;
+  cQlocLocalisedText *qlocLocalisedText15;
+  cQlocLocalisedText *qlocLocalisedText16;
+  cQlocLocalisedText *qlocLocalisedText17;
+  cQlocMessageText *qlocMessageText22;
+  uint32_t *v50;
+  char *sub4242d0Ret5;
+  double calculateTextWidthMultilangRet;
+  uint32_t v53;
+  cQlocMessageText *qlocMessageText23;
+  cQlocMessageText *qlocMessageText24;
+  uint32_t menuProcessInputRet;
+  LO_KEY_BTN lo;
+  cQlocMessageText *pEmObject;
+  cQlocMessageText *qlocMessageText25;
+  cQlocMessageText *qlocMessageText26;
+  cQlocMessageText *qlocMessageText27;
+  cQlocMessageText *qlocMessageText28;
+  cQlocMessageText *qlocMessageText29;
+  cQlocMessageText *qlocMessageText30;
+  cQlocMessageText *qlocMessageText31;
+  cQlocMessageText *QlocMessage_Text_Instance;
+  ID_UNIT *unit3;
+  char arg4;
+  float a2;
+  float markNo;
+  uint8_t v72;
+  int savedregs;
 
   IDSystem::kill(&IdSys, 0xFFu, IDC_OPTION);
   for ( i = 0; i < 5; ++i )
   {
     LOBYTE(markNo) = i + 2;
     IDSystem::unitPtr(&IdSys, i + 2, IDC_OPTION);
-    v2 = IDSystem::unitPtr(&IdSys, i + 2, IDC_OPTION);
-    v2->be_flag_0 = 0;
+    unit = IDSystem::unitPtr(&IdSys, i + 2, IDC_OPTION);
+    unit->be_flag_0 = 0;
   }
   IDSystem::unitPtr(&IdSys, 7u, IDC_OPTION);
-  v3 = IDSystem::unitPtr(&IdSys, 7u, IDC_OPTION);
-  v4 = (dword_87A014 & 1) == 0;
-  v3->be_flag_0 = 0;
-  if ( v4 )
+  unit2 = IDSystem::unitPtr(&IdSys, 7u, IDC_OPTION);
+  flag = (dword_87A014 & 1) == 0;
+  unit2->be_flag_0 = 0;
+  if ( flag )
   {
-    v5 = pSys->flags_CONFIG_0[0];
+    flags_CONFIG = pSys->flags_CONFIG_0[0];
     dword_87A014 |= 1u;
-    byte_87A010 = (v5 & 0x80000000) != 0;
+    byte_87A010 = (flags_CONFIG & 0x80000000) != 0;
   }
   memset(&byte_879898, 0, 0x200u);
-  v6 = gQlocText;
+  qlocMessageText = gQlocText;
   if ( !gQlocText )
   {
-    v7 = (cQlocMessageText *)malloc(0x1B0u);
-    if ( v7 )
-      v6 = cQlocMessageText::cQlocMessageText(v7);
+    qlocMessageText2 = (cQlocMessageText *)malloc(0x1B0u);
+    if ( qlocMessageText2 )
+      qlocMessageText = cQlocMessageText::cQlocMessageText(qlocMessageText2);
     else
-      v6 = 0;
-    gQlocText = v6;
+      qlocMessageText = 0;
+    gQlocText = qlocMessageText;
   }
-  InitializeUIRenderState((int)v6, 0x89, 1, 0x280, 5u, 0x17, 5);
+  InitializeUIRenderState((int)qlocMessageText, 0x89, 1, 0x280, 5u, 0x17, 5);
   RenderParam1 = UI_getRenderParam1(1);
   RenderParam1[3] = 0.0;
   RenderParam1[4] = 0.75;
@@ -3633,260 +3632,260 @@ int __cdecl top_menu(OptionScreen *pOpt)
   RenderParam1[6] = 1.0;
   RenderParam1[0xA] = 0.64999998;
   RenderParam1[0xB] = 0.16249999;
-  v9 = gQlocText;
+  qlocMessageText3 = gQlocText;
   if ( !gQlocText )
   {
-    v10 = (cQlocMessageText *)malloc(0x1B0u);
-    if ( v10 )
-      v9 = cQlocMessageText::cQlocMessageText(v10);
+    qlocMessageText4 = (cQlocMessageText *)malloc(0x1B0u);
+    if ( qlocMessageText4 )
+      qlocMessageText3 = cQlocMessageText::cQlocMessageText(qlocMessageText4);
     else
-      v9 = 0;
-    gQlocText = v9;
+      qlocMessageText3 = 0;
+    gQlocText = qlocMessageText3;
   }
-  v9->field_160 = (unsigned __int8)dword_87A00C;
-  v11 = gQlocText;
+  qlocMessageText3->field_160 = (uint8_t)dword_87A00C;
+  qlocMessageText5 = gQlocText;
   if ( !gQlocText )
   {
-    v12 = (cQlocMessageText *)malloc(0x1B0u);
-    if ( v12 )
-      v11 = cQlocMessageText::cQlocMessageText(v12);
+    qlocMessageText6 = (cQlocMessageText *)malloc(0x1B0u);
+    if ( qlocMessageText6 )
+      qlocMessageText5 = cQlocMessageText::cQlocMessageText(qlocMessageText6);
     else
-      v11 = 0;
-    gQlocText = v11;
+      qlocMessageText5 = 0;
+    gQlocText = qlocMessageText5;
   }
-  v11->unk_7C[8] = 1;
+  qlocMessageText5->unk_7C[8] = 1;
   if ( (pG->Flags_STATUS_2_5024[0] & STA_TITLE) != 0 )
   {
     if ( !pBlock )
     {
-      v13 = (cQlocLocalisedText *)malloc(8u);
-      if ( v13 )
-        v14 = cQlocLocalisedText::cQlocLocalisedText(v13);
+      qlocLocalisedText = (cQlocLocalisedText *)malloc(8u);
+      if ( qlocLocalisedText )
+        qlocLocalisedText2 = cQlocLocalisedText::cQlocLocalisedText(qlocLocalisedText);
       else
-        v14 = 0;
-      pBlock = v14;
-      cQlocLocalisedText::sub_4251D0(v14, &NullStr);
+        qlocLocalisedText2 = 0;
+      pBlock = qlocLocalisedText2;
+      cQlocLocalisedText::sub_4251D0(qlocLocalisedText2, &NullStr);
     }
-    v15 = gQlocText;
-    v16 = pBlock;
+    qlocMessageText7 = gQlocText;
+    qlocLocalisedText3 = pBlock;
     if ( !gQlocText )
     {
-      v17 = (cQlocMessageText *)malloc(0x1B0u);
-      if ( v17 )
+      qlocMessageText8 = (cQlocMessageText *)malloc(0x1B0u);
+      if ( qlocMessageText8 )
       {
-        v15 = cQlocMessageText::cQlocMessageText(v17);
-        gQlocText = v15;
-        a7 = 0;
+        qlocMessageText7 = cQlocMessageText::cQlocMessageText(qlocMessageText8);
+        gQlocText = qlocMessageText7;
+        arg4 = 0;
         goto LABEL_42;
       }
-      v15 = 0;
+      qlocMessageText7 = 0;
       gQlocText = 0;
     }
-    a7 = 0;
+    arg4 = 0;
   }
   else
   {
     if ( !pBlock )
     {
-      v18 = (cQlocLocalisedText *)malloc(8u);
-      if ( v18 )
-        v19 = cQlocLocalisedText::cQlocLocalisedText(v18);
+      qlocLocalisedText4 = (cQlocLocalisedText *)malloc(8u);
+      if ( qlocLocalisedText4 )
+        qlocLocalisedText5 = cQlocLocalisedText::cQlocLocalisedText(qlocLocalisedText4);
       else
-        v19 = 0;
-      pBlock = v19;
-      cQlocLocalisedText::sub_4251D0(v19, &NullStr);
+        qlocLocalisedText5 = 0;
+      pBlock = qlocLocalisedText5;
+      cQlocLocalisedText::sub_4251D0(qlocLocalisedText5, &NullStr);
     }
-    v15 = gQlocText;
-    v16 = pBlock;
+    qlocMessageText7 = gQlocText;
+    qlocLocalisedText3 = pBlock;
     if ( !gQlocText )
     {
-      v20 = (cQlocMessageText *)malloc(0x1B0u);
-      if ( v20 )
-        v15 = cQlocMessageText::cQlocMessageText(v20);
+      qlocMessageText9 = (cQlocMessageText *)malloc(0x1B0u);
+      if ( qlocMessageText9 )
+        qlocMessageText7 = cQlocMessageText::cQlocMessageText(qlocMessageText9);
       else
-        v15 = 0;
-      gQlocText = v15;
+        qlocMessageText7 = 0;
+      gQlocText = qlocMessageText7;
     }
-    a7 = 1;
+    arg4 = 1;
   }
 LABEL_42:
-  v21 = (int)v15;
-  v22 = cQlocLocalisedText::sub_4242D0(v16, "text_retry");
-  Render_Text_With_Position_Calc(v21, v22, a7);
+  qlocMessageText10 = (int)qlocMessageText7;
+  sub4242d0Ret = cQlocLocalisedText::sub_4242D0(qlocLocalisedText3, "text_retry");
+  Render_Text_With_Position_Calc(qlocMessageText10, sub4242d0Ret, arg4);
   if ( !pBlock )
   {
-    v23 = (cQlocLocalisedText *)malloc(8u);
-    if ( v23 )
-      v24 = cQlocLocalisedText::cQlocLocalisedText(v23);
+    qlocLocalisedText6 = (cQlocLocalisedText *)malloc(8u);
+    if ( qlocLocalisedText6 )
+      qlocLocalisedText7 = cQlocLocalisedText::cQlocLocalisedText(qlocLocalisedText6);
     else
-      v24 = 0;
-    pBlock = v24;
-    cQlocLocalisedText::sub_4251D0(v24, &NullStr);
+      qlocLocalisedText7 = 0;
+    pBlock = qlocLocalisedText7;
+    cQlocLocalisedText::sub_4251D0(qlocLocalisedText7, &NullStr);
   }
-  v25 = gQlocText;
-  v26 = pBlock;
+  qlocMessageText11 = gQlocText;
+  qlocLocalisedText8 = pBlock;
   if ( !gQlocText )
   {
-    v27 = (cQlocMessageText *)malloc(0x1B0u);
-    if ( v27 )
-      v25 = cQlocMessageText::cQlocMessageText(v27);
+    qlocMessageText12 = (cQlocMessageText *)malloc(0x1B0u);
+    if ( qlocMessageText12 )
+      qlocMessageText11 = cQlocMessageText::cQlocMessageText(qlocMessageText12);
     else
-      v25 = 0;
-    gQlocText = v25;
+      qlocMessageText11 = 0;
+    gQlocText = qlocMessageText11;
   }
-  v28 = (int)v25;
-  v29 = cQlocLocalisedText::sub_4242D0(v26, "text_controller_setup");
-  Render_Text_With_Position_Calc(v28, v29, 1);
+  qlocMessageText13 = (int)qlocMessageText11;
+  sub4242d0Ret2 = cQlocLocalisedText::sub_4242D0(qlocLocalisedText8, "text_controller_setup");
+  Render_Text_With_Position_Calc(qlocMessageText13, sub4242d0Ret2, 1);
   if ( !pBlock )
   {
-    v30 = (cQlocLocalisedText *)malloc(8u);
-    if ( v30 )
-      v31 = cQlocLocalisedText::cQlocLocalisedText(v30);
+    qlocLocalisedText9 = (cQlocLocalisedText *)malloc(8u);
+    if ( qlocLocalisedText9 )
+      qlocLocalisedText10 = cQlocLocalisedText::cQlocLocalisedText(qlocLocalisedText9);
     else
-      v31 = 0;
-    pBlock = v31;
-    cQlocLocalisedText::sub_4251D0(v31, &NullStr);
+      qlocLocalisedText10 = 0;
+    pBlock = qlocLocalisedText10;
+    cQlocLocalisedText::sub_4251D0(qlocLocalisedText10, &NullStr);
   }
-  v32 = gQlocText;
-  v33 = pBlock;
+  qlocMessageText14 = gQlocText;
+  qlocLocalisedText11 = pBlock;
   if ( !gQlocText )
   {
-    v34 = (cQlocMessageText *)malloc(0x1B0u);
-    if ( v34 )
-      v32 = cQlocMessageText::cQlocMessageText(v34);
+    qlocMessageText15 = (cQlocMessageText *)malloc(0x1B0u);
+    if ( qlocMessageText15 )
+      qlocMessageText14 = cQlocMessageText::cQlocMessageText(qlocMessageText15);
     else
-      v32 = 0;
-    gQlocText = v32;
+      qlocMessageText14 = 0;
+    gQlocText = qlocMessageText14;
   }
-  v35 = (int)v32;
-  v36 = cQlocLocalisedText::sub_4242D0(v33, "text_brightness_adjust");
-  Render_Text_With_Position_Calc(v35, v36, 1);
+  qlocMessageText16 = (int)qlocMessageText14;
+  sub4242d0Ret3 = cQlocLocalisedText::sub_4242D0(qlocLocalisedText11, "text_brightness_adjust");
+  Render_Text_With_Position_Calc(qlocMessageText16, sub4242d0Ret3, 1);
   if ( !pBlock )
   {
-    v37 = (cQlocLocalisedText *)malloc(8u);
-    if ( v37 )
-      v38 = cQlocLocalisedText::cQlocLocalisedText(v37);
+    qlocLocalisedText12 = (cQlocLocalisedText *)malloc(8u);
+    if ( qlocLocalisedText12 )
+      qlocLocalisedText13 = cQlocLocalisedText::cQlocLocalisedText(qlocLocalisedText12);
     else
-      v38 = 0;
-    pBlock = v38;
-    cQlocLocalisedText::sub_4251D0(v38, &NullStr);
+      qlocLocalisedText13 = 0;
+    pBlock = qlocLocalisedText13;
+    cQlocLocalisedText::sub_4251D0(qlocLocalisedText13, &NullStr);
   }
-  v39 = gQlocText;
-  v40 = pBlock;
+  qlocMessageText17 = gQlocText;
+  qlocLocalisedText14 = pBlock;
   if ( !gQlocText )
   {
-    v41 = (cQlocMessageText *)malloc(0x1B0u);
-    if ( v41 )
-      v39 = cQlocMessageText::cQlocMessageText(v41);
+    qlocMessageText18 = (cQlocMessageText *)malloc(0x1B0u);
+    if ( qlocMessageText18 )
+      qlocMessageText17 = cQlocMessageText::cQlocMessageText(qlocMessageText18);
     else
-      v39 = 0;
-    gQlocText = v39;
+      qlocMessageText17 = 0;
+    gQlocText = qlocMessageText17;
   }
-  v42 = (int)v39;
-  v43 = cQlocLocalisedText::sub_4242D0(v40, "text_video");
-  Render_Text_With_Position_Calc(v42, v43, 1);
-  v44 = gQlocText;
+  qlocMessageText19 = (int)qlocMessageText17;
+  sub4242d0Ret4 = cQlocLocalisedText::sub_4242D0(qlocLocalisedText14, "text_video");
+  Render_Text_With_Position_Calc(qlocMessageText19, sub4242d0Ret4, 1);
+  qlocMessageText20 = gQlocText;
   if ( !gQlocText )
   {
-    v45 = (cQlocMessageText *)malloc(0x1B0u);
-    if ( v45 )
-      v44 = cQlocMessageText::cQlocMessageText(v45);
+    qlocMessageText21 = (cQlocMessageText *)malloc(0x1B0u);
+    if ( qlocMessageText21 )
+      qlocMessageText20 = cQlocMessageText::cQlocMessageText(qlocMessageText21);
     else
-      v44 = 0;
-    gQlocText = v44;
+      qlocMessageText20 = 0;
+    gQlocText = qlocMessageText20;
   }
-  v72 = v44->field_160;
+  v72 = qlocMessageText20->field_160;
   if ( !pBlock )
   {
-    v46 = (cQlocLocalisedText *)malloc(8u);
-    if ( v46 )
-      v47 = cQlocLocalisedText::cQlocLocalisedText(v46);
+    qlocLocalisedText15 = (cQlocLocalisedText *)malloc(8u);
+    if ( qlocLocalisedText15 )
+      qlocLocalisedText16 = cQlocLocalisedText::cQlocLocalisedText(qlocLocalisedText15);
     else
-      v47 = 0;
-    pBlock = v47;
-    cQlocLocalisedText::sub_4251D0(v47, &NullStr);
-    v44 = gQlocText;
+      qlocLocalisedText16 = 0;
+    pBlock = qlocLocalisedText16;
+    cQlocLocalisedText::sub_4251D0(qlocLocalisedText16, &NullStr);
+    qlocMessageText20 = gQlocText;
   }
-  v48 = pBlock;
-  if ( !v44 )
+  qlocLocalisedText17 = pBlock;
+  if ( !qlocMessageText20 )
   {
-    v49 = (cQlocMessageText *)malloc(0x1B0u);
-    if ( v49 )
-      v44 = cQlocMessageText::cQlocMessageText(v49);
+    qlocMessageText22 = (cQlocMessageText *)malloc(0x1B0u);
+    if ( qlocMessageText22 )
+      qlocMessageText20 = cQlocMessageText::cQlocMessageText(qlocMessageText22);
     else
-      v44 = 0;
-    gQlocText = v44;
+      qlocMessageText20 = 0;
+    gQlocText = qlocMessageText20;
   }
-  v50 = (_DWORD *)&v44->field_0;
-  v51 = cQlocLocalisedText::sub_4242D0(v48, (&off_81B6D8)[v72]);
-  v52 = Calculate_Text_Width_Multilang(v50, v51, 0.22499999);
+  v50 = (uint32_t *)&qlocMessageText20->field_0;
+  sub4242d0Ret5 = cQlocLocalisedText::sub_4242D0(qlocLocalisedText17, (&off_81B6D8)[v72]);
+  calculateTextWidthMultilangRet = Calculate_Text_Width_Multilang(v50, sub4242d0Ret5, 0.22499999);
   v53 = v50[0x23];
-  markNo = (512.0 - v52) * 0.5;
-  cQlocMessageText::renderTextWithBounds(v50, &a2, v51, markNo, 290.0, v53, 0.22499999);
-  v54 = gQlocText;
+  markNo = (512.0 - calculateTextWidthMultilangRet) * 0.5;
+  cQlocMessageText::renderTextWithBounds(v50, &a2, sub4242d0Ret5, markNo, 290.0, v53, 0.22499999);
+  qlocMessageText23 = gQlocText;
   if ( !gQlocText )
   {
-    v55 = (cQlocMessageText *)malloc(0x1B0u);
-    if ( v55 )
-      v54 = cQlocMessageText::cQlocMessageText(v55);
+    qlocMessageText24 = (cQlocMessageText *)malloc(0x1B0u);
+    if ( qlocMessageText24 )
+      qlocMessageText23 = cQlocMessageText::cQlocMessageText(qlocMessageText24);
     else
-      v54 = 0;
-    gQlocText = v54;
+      qlocMessageText23 = 0;
+    gQlocText = qlocMessageText23;
   }
-  v56 = Menu_ProcessInput(&v54->field_0, COERCE_FLOAT(&savedregs), 1, 0);
-  if ( v56 != 0xFFFFFFFF )
-    dword_87A00C = v56;
+  menuProcessInputRet = Menu_ProcessInput(&qlocMessageText23->field_0, COERCE_FLOAT(&savedregs), 1, 0);
+  if ( menuProcessInputRet != 0xFFFFFFFF )
+    dword_87A00C = menuProcessInputRet;
   lo = Key.btn_trg_20.lo;
-  v58 = gQlocText;
+  pEmObject = gQlocText;
   if ( (Key.btn_trg_20.lo & LO_KEY_U) != 0 )
   {
     if ( !gQlocText )
     {
-      v59 = (cQlocMessageText *)malloc(0x1B0u);
-      if ( v59 )
-        v58 = cQlocMessageText::cQlocMessageText(v59);
+      qlocMessageText25 = (cQlocMessageText *)malloc(0x1B0u);
+      if ( qlocMessageText25 )
+        pEmObject = cQlocMessageText::cQlocMessageText(qlocMessageText25);
       else
-        v58 = 0;
-      gQlocText = v58;
+        pEmObject = 0;
+      gQlocText = pEmObject;
     }
-    cEm_ProcessNextFrame(v58);
-    v58 = gQlocText;
+    cEm_ProcessNextFrame(pEmObject);
+    pEmObject = gQlocText;
     if ( !gQlocText )
     {
-      v60 = (cQlocMessageText *)malloc(0x1B0u);
-      if ( v60 )
-        v58 = cQlocMessageText::cQlocMessageText(v60);
+      qlocMessageText26 = (cQlocMessageText *)malloc(0x1B0u);
+      if ( qlocMessageText26 )
+        pEmObject = cQlocMessageText::cQlocMessageText(qlocMessageText26);
       else
-        v58 = 0;
-      gQlocText = v58;
+        pEmObject = 0;
+      gQlocText = pEmObject;
     }
     lo = Key.btn_trg_20.lo;
-    dword_87A00C = LOBYTE(v58->field_160);
+    dword_87A00C = LOBYTE(pEmObject->field_160);
   }
   if ( (lo & LO_KEY_D) != 0 )
   {
-    if ( !v58 )
+    if ( !pEmObject )
     {
-      v61 = (cQlocMessageText *)malloc(0x1B0u);
-      if ( v61 )
-        v58 = cQlocMessageText::cQlocMessageText(v61);
+      qlocMessageText27 = (cQlocMessageText *)malloc(0x1B0u);
+      if ( qlocMessageText27 )
+        pEmObject = cQlocMessageText::cQlocMessageText(qlocMessageText27);
       else
-        v58 = 0;
-      gQlocText = v58;
+        pEmObject = 0;
+      gQlocText = pEmObject;
     }
-    UpdateSoundSequencer(v58);
-    v62 = gQlocText;
+    UpdateSoundSequencer(pEmObject);
+    qlocMessageText28 = gQlocText;
     if ( !gQlocText )
     {
-      v63 = (cQlocMessageText *)malloc(0x1B0u);
-      if ( v63 )
-        v62 = cQlocMessageText::cQlocMessageText(v63);
+      qlocMessageText29 = (cQlocMessageText *)malloc(0x1B0u);
+      if ( qlocMessageText29 )
+        qlocMessageText28 = cQlocMessageText::cQlocMessageText(qlocMessageText29);
       else
-        v62 = 0;
-      gQlocText = v62;
+        qlocMessageText28 = 0;
+      gQlocText = qlocMessageText28;
     }
     LOWORD(lo) = Key.btn_trg_20.lo;
-    dword_87A00C = LOBYTE(v62->field_160);
+    dword_87A00C = LOBYTE(qlocMessageText28->field_160);
   }
   if ( (lo & LO_KEY_OPTION) != 0 )
   {
@@ -3903,20 +3902,20 @@ LABEL_42:
   {
     if ( (Key.btn_trg_20.lo & 0x80000000) != 0 )
     {
-      v65 = gQlocText;
+      qlocMessageText30 = gQlocText;
       if ( !gQlocText )
       {
-        v66 = (cQlocMessageText *)malloc(0x1B0u);
-        if ( v66 )
-          v65 = cQlocMessageText::cQlocMessageText(v66);
+        qlocMessageText31 = (cQlocMessageText *)malloc(0x1B0u);
+        if ( qlocMessageText31 )
+          qlocMessageText30 = cQlocMessageText::cQlocMessageText(qlocMessageText31);
         else
-          v65 = 0;
-        gQlocText = v65;
+          qlocMessageText30 = 0;
+        gQlocText = qlocMessageText30;
       }
-      switch ( LOBYTE(v65->field_160) )
+      switch ( LOBYTE(qlocMessageText30->field_160) )
       {
         case 0:
-          *(_WORD *)&OptScrn._rno0_0 = 1;
+          *(uint16_t *)&OptScrn._rno0_0 = 1;
           IDSystem::kill(&IdSys, 0xFFu, IDC_OPTION);
           IDSystem::set(
             &IdSys,
@@ -3929,11 +3928,11 @@ LABEL_42:
           break;
         case 1:
           IDSystem::kill(&IdSys, 0xFFu, IDC_OPTION);
-          *(_WORD *)&OptScrn._rno0_0 = 0x101;
+          *(uint16_t *)&OptScrn._rno0_0 = 0x101;
           break;
         case 2:
-          v68 = IDSystem::unitPtr(&IdSys, 0, IDC_OPTION_BG);
-          v68->rev_flag_8A |= 0xFu;
+          unit3 = IDSystem::unitPtr(&IdSys, 0, IDC_OPTION_BG);
+          unit3->rev_flag_8A |= 0xFu;
           IDSystem::kill(&IdSys, 0xFFu, IDC_OPTION);
           IDSystem::set(
             &IdSys,
@@ -3943,11 +3942,11 @@ LABEL_42:
             0x13u,
             3u,
             0);
-          *(_WORD *)&OptScrn._rno0_0 = 0x201;
+          *(uint16_t *)&OptScrn._rno0_0 = 0x201;
           break;
         case 3:
           IDSystem::kill(&IdSys, 0xFFu, IDC_OPTION);
-          *(_WORD *)&OptScrn._rno0_0 = 0x301;
+          *(uint16_t *)&OptScrn._rno0_0 = 0x301;
           break;
         default:
           return 1;
@@ -3959,24 +3958,21 @@ LABEL_42:
     return 0;
   }
 }
-// 806F39: using guessed type char uiActive;
-// 87A00C: using guessed type int dword_87A00C;
-// 87A010: using guessed type char byte_87A010;
-// 87A014: using guessed type int dword_87A014;
 
 //======================================================================
 // graphics_menu
 // FO: 0x00343100 | RVA: 0x00343D00 | VA: 0x00743D00 | address: VERIFIED
 // 1.1.0 FO: 0x00344030 | RVA: 0x00344C30 | VA: 0x00744C30 | code: same
 // called by: OptionScreen::move
+// call: int __usercall graphics_menu@<eax>(OptionScreen *pOpt@<ecx>)
 //======================================================================
-int __usercall graphics_menu@<eax>(OptionScreen *pOpt@<ecx>)
+int graphics_menu(OptionScreen *pOpt)
 {
-  int v1; // ebp
-  cQlocMessageText *v2; // eax
-  cQlocMessageText *v4; // eax
-  uint32_t v5; // ecx
-  bool v6; // zf
+  int v1;
+  cQlocMessageText *qlocMessageText;
+  cQlocMessageText *qlocMessageText2;
+  uint32_t v5;
+  bool flag;
   void (__cdecl **v7)(OptionScreen *); // eax
   cQlocMessageText *v9; // eax
   cQlocMessageText *v10; // eax
@@ -4103,7 +4099,7 @@ int __usercall graphics_menu@<eax>(OptionScreen *pOpt@<ecx>)
   cQlocLocalisedText *v131; // eax
   cQlocLocalisedText *v132; // edi
   cQlocMessageText *v133; // eax
-  _DWORD *v134; // esi
+  uint32_t *v134; // esi
   char *v135; // edi
   double v136; // st7
   uint32_t v137; // ecx
@@ -4183,7 +4179,7 @@ int __usercall graphics_menu@<eax>(OptionScreen *pOpt@<ecx>)
   cQlocMessageText *v211; // eax
   int v212; // esi
   LO_KEY_BTN v213; // ecx
-  signed int j; // esi
+  int j; // esi
   cQloc *v215; // eax
   ID_UNIT *v216; // eax
   int v217; // esi
@@ -4199,11 +4195,11 @@ int __usercall graphics_menu@<eax>(OptionScreen *pOpt@<ecx>)
   char v227; // [esp+8h] [ebp-224h]
   char v228; // [esp+8h] [ebp-224h]
   const char *a7c; // [esp+Ch] [ebp-220h]
-  _BYTE *a7d; // [esp+Ch] [ebp-220h]
+  uint8_t *a7d; // [esp+Ch] [ebp-220h]
   char *a7; // [esp+Ch] [ebp-220h]
-  _BYTE *a7e; // [esp+Ch] [ebp-220h]
-  _BYTE *a7a; // [esp+Ch] [ebp-220h]
-  _BYTE *a7b; // [esp+Ch] [ebp-220h]
+  uint8_t *a7e; // [esp+Ch] [ebp-220h]
+  uint8_t *a7a; // [esp+Ch] [ebp-220h]
+  uint8_t *a7b; // [esp+Ch] [ebp-220h]
   const char *a7f; // [esp+Ch] [ebp-220h]
   const char *a7g; // [esp+Ch] [ebp-220h]
   void **a7h; // [esp+Ch] [ebp-220h]
@@ -4220,7 +4216,7 @@ int __usercall graphics_menu@<eax>(OptionScreen *pOpt@<ecx>)
   int ShadowQuality; // [esp+120h] [ebp-10Ch]
   int HDTextureState; // [esp+124h] [ebp-108h]
   char MotionBlur; // [esp+12Bh] [ebp-101h]
-  unsigned __int8 v251; // [esp+12Fh] [ebp-FDh]
+  uint8_t v251; // [esp+12Fh] [ebp-FDh]
   char FullscreenState; // [esp+130h] [ebp-FCh]
   OptionScreen *i; // [esp+134h] [ebp-F8h]
   char IsSubtitleOn; // [esp+13Bh] [ebp-F1h]
@@ -4228,26 +4224,26 @@ int __usercall graphics_menu@<eax>(OptionScreen *pOpt@<ecx>)
   cQlocMouseState v256; // [esp+140h] [ebp-ECh] BYREF
   char v257[132]; // [esp+170h] [ebp-BCh] BYREF
   char v258[44]; // [esp+1F4h] [ebp-38h] BYREF
-  _DWORD v259[3]; // [esp+220h] [ebp-Ch] BYREF
+  uint32_t v259[3]; // [esp+220h] [ebp-Ch] BYREF
   _UNKNOWN *retaddr; // [esp+22Ch] [ebp+0h]
 
   v259[0] = v1;
   v259[1] = retaddr;
-  v2 = gQlocText;
+  qlocMessageText = gQlocText;
   i = pOpt;
   if ( !gQlocText )
   {
-    v4 = (cQlocMessageText *)malloc(0x1B0u);
-    if ( v4 )
-      v2 = cQlocMessageText::cQlocMessageText(v4);
+    qlocMessageText2 = (cQlocMessageText *)malloc(0x1B0u);
+    if ( qlocMessageText2 )
+      qlocMessageText = cQlocMessageText::cQlocMessageText(qlocMessageText2);
     else
-      v2 = 0;
-    gQlocText = v2;
+      qlocMessageText = 0;
+    gQlocText = qlocMessageText;
   }
-  v5 = v2->field_170;
-  v6 = v2->field_B0[v5] == 0;
-  v7 = (void (__cdecl **)(OptionScreen *))&v2->field_B0[v5];
-  if ( !v6 )
+  v5 = qlocMessageText->field_170;
+  flag = qlocMessageText->field_B0[v5] == 0;
+  v7 = (void (__cdecl **)(OptionScreen *))&qlocMessageText->field_B0[v5];
+  if ( !flag )
   {
     (*v7)(pOpt);
     return 1;
@@ -4291,8 +4287,8 @@ int __usercall graphics_menu@<eax>(OptionScreen *pOpt@<ecx>)
   sprintf_1(
     byte_87A030,
     "%dx%d",
-    *(_DWORD *)(v12->field_50 + 0xC * g_GfxSettings_ResolutionIdx),
-    *(_DWORD *)(v12->field_50 + 0xC * g_GfxSettings_ResolutionIdx + 4));
+    *(uint32_t *)(v12->field_50 + 0xC * g_GfxSettings_ResolutionIdx),
+    *(uint32_t *)(v12->field_50 + 0xC * g_GfxSettings_ResolutionIdx + 4));
   v14 = gQlocText;
   if ( !gQlocText )
   {
@@ -4896,7 +4892,7 @@ LABEL_193:
       v128 = 0;
     gQlocText = v128;
   }
-  v134 = (_DWORD *)&v128->field_0;
+  v134 = (uint32_t *)&v128->field_0;
   v135 = cQlocLocalisedText::sub_4242D0(v132, (&off_81B718)[v251]);
   v136 = Calculate_Text_Width_Multilang(v134, v135, 0.22499999);
   v137 = v134[0x23];
@@ -5095,7 +5091,7 @@ LABEL_193:
             }
             gQlocText = v173;
           }
-          if ( v174 >= (signed int)(v173->field_54 - v173->field_50) / 0xC )
+          if ( v174 >= (int)(v173->field_54 - v173->field_50) / 0xC )
             break;
           if ( !v173 )
           {
@@ -5113,7 +5109,7 @@ LABEL_193:
             gQlocText = v173;
           }
           v179 = &i->_rno0_0 + v173->field_50;
-          if ( *v172 == *(_DWORD *)v179 && v172[1] == *((_DWORD *)v179 + 1) )
+          if ( *v172 == *(uint32_t *)v179 && v172[1] == *((uint32_t *)v179 + 1) )
           {
             dword_879AA4 = v174;
             break;
@@ -5145,8 +5141,8 @@ LABEL_193:
           gQlocText = v180;
         }
         Search_And_Copy_Vector_Elements(
-          *(_DWORD *)dword_87A018,
-          *(_DWORD *)(dword_87A018 + 4),
+          *(uint32_t *)dword_87A018,
+          *(uint32_t *)(dword_87A018 + 4),
           (int *)&v180->field_60,
           (void **)&v182->field_70);
       }
@@ -5173,8 +5169,8 @@ LABEL_193:
       v200 = (UINT *)(Get_QlocMessage_Text_Instance()->field_50 + 0xC * v199);
       D3D_Width = get_D3D_Width();
       v202 = dword_87A018;
-      *(_DWORD *)dword_87A018 = *D3D_Width;
-      *(_DWORD *)(v202 + 4) = D3D_Width[1];
+      *(uint32_t *)dword_87A018 = *D3D_Width;
+      *(uint32_t *)(v202 + 4) = D3D_Width[1];
       D3D_SetupResolution(*v200, v200[1]);
       ScreenReSize(0x200, 0x1C0);
       a7i = (void **)&Get_QlocMessage_Text_Instance()->field_70;
@@ -5200,7 +5196,7 @@ LABEL_386:
       v188 = Get_QlocMessage_Text_Instance();
       v189 = dword_879AA8;
       v190 = (int *)(v188->field_50 + 0xC * v187);
-      v191 = *(_DWORD *)(Get_QlocMessage_Text_Instance()->field_70 + 4 * v189);
+      v191 = *(uint32_t *)(Get_QlocMessage_Text_Instance()->field_70 + 4 * v189);
       R500_InitializeParams(v242);
       v242[4] = FullscreenState != 0;
       v242[0] = *v190;
@@ -5252,18 +5248,18 @@ LABEL_386:
       ConfigWriteINI(v241);
       v193 = 0;
       v194 = Get_QlocMessage_Text_Instance();
-      if ( (signed int)(v194->field_54 - v194->field_50) / 0xC > 0 )
+      if ( (int)(v194->field_54 - v194->field_50) / 0xC > 0 )
       {
         v195 = 0;
         while ( 1 )
         {
           v196 = Get_QlocMessage_Text_Instance()->field_50;
-          if ( *(_DWORD *)(v196 + v195) == 0x500 && *(_DWORD *)(v196 + v195 + 4) == 0x2D0 )
+          if ( *(uint32_t *)(v196 + v195) == 0x500 && *(uint32_t *)(v196 + v195 + 4) == 0x2D0 )
             break;
           ++v193;
           v195 += 0xC;
           v197 = Get_QlocMessage_Text_Instance();
-          if ( v193 >= (signed int)(v197->field_54 - v197->field_50) / 0xC )
+          if ( v193 >= (int)(v197->field_54 - v197->field_50) / 0xC )
             goto LABEL_383;
         }
         dword_879AA4 = v193;
@@ -5323,7 +5319,7 @@ LABEL_387:
           dword_81B6CC = 0x19;
         ++g_GfxSettings_ResolutionIdx;
         v211 = Get_QlocMessage_Text_Instance();
-        if ( g_GfxSettings_ResolutionIdx >= (signed int)(v211->field_54 - v211->field_50) / 0xC )
+        if ( g_GfxSettings_ResolutionIdx >= (int)(v211->field_54 - v211->field_50) / 0xC )
           g_GfxSettings_ResolutionIdx = 0;
         if ( dword_81B6CC > v210 )
           SndCall(0, 0x3Bu, 0, 0, 0, 0);
@@ -5342,7 +5338,7 @@ LABEL_387:
       if ( g_supportedFrameRates[0] != ConfigGetVariableFramerate() )
       {
         do
-          v212 = ((_BYTE)v212 - 1) & 1;
+          v212 = ((uint8_t)v212 - 1) & 1;
         while ( g_supportedFrameRates[v212] != ConfigGetVariableFramerate() );
       }
       v213 = Key.btn_rep2_38.lo;
@@ -5462,7 +5458,7 @@ LABEL_387:
   v218 = Get_QlocMessage_Text_Instance();
   v219 = dword_879AA8;
   v220 = (int *)(v218->field_50 + 0xC * v217);
-  v221 = *(_DWORD *)(Get_QlocMessage_Text_Instance()->field_70 + 4 * v219);
+  v221 = *(uint32_t *)(Get_QlocMessage_Text_Instance()->field_70 + 4 * v219);
   R500_InitializeParams(v243);
   v243[4] = FullscreenState != 0;
   v243[0xB] = GetAnisotropyLevel();
@@ -5490,336 +5486,322 @@ LABEL_387:
 }
 // 344C30: could not find valid save-restore pair for ebp
 // 344C3C: variable 'v1' is possibly undefined
-// 806F48: using guessed type int g_D3D_LaserAlpha;
-// 81B6CC: using guessed type int dword_81B6CC;
-// 81B8B4: using guessed type DWORD dword_81B8B4[6];
-// 81B8CC: using guessed type int g_supportedFrameRates[3];
-// 863A6C: using guessed type float g_D3D_LaserR;
-// 863A70: using guessed type float g_D3D_LaserG;
-// 863A74: using guessed type float g_D3D_LaserB;
-// 879AA0: using guessed type int g_GfxSettings_ResolutionIdx;
-// 879AA4: using guessed type int dword_879AA4;
-// 879AA8: using guessed type int dword_879AA8;
-// 87A018: using guessed type int dword_87A018;
-// 87A01C: using guessed type int dword_87A01C;
-// 87A020: using guessed type int dword_87A020;
-// 87A028: using guessed type int dword_87A028;
-// 87A02C: using guessed type int dword_87A02C;
 
 //======================================================================
 // KeyboardRemapHandler
 // FO: 0x00345790 | RVA: 0x00346390 | VA: 0x00746390 | address: VERIFIED
 // 1.1.0 FO: 0x003466C0 | RVA: 0x003472C0 | VA: 0x007472C0 | code: same
 // called by: keyboard_remap_menu
+// call: uint32_t __usercall KeyboardRemapHandler@<eax>(int a1@<ebp>)
 //======================================================================
-unsigned int __usercall KeyboardRemapHandler@<eax>(int a1@<ebp>)
+uint32_t KeyboardRemapHandler(int a1)
 {
-  int v1; // esi
-  cQloc *Qloc; // eax
-  cQloc *v3; // eax
-  int v4; // eax
-  cQlocLocalisedText *v5; // eax
-  cQlocLocalisedText *v6; // eax
-  const char *v7; // eax
-  cQlocLocalisedText *v8; // eax
-  cQlocLocalisedText *v9; // eax
-  const char *v10; // eax
-  cQlocLocalisedText *v11; // eax
-  int *QlocMessage_Text_Instance; // eax
-  cQlocMessageText *v13; // eax
-  _DWORD *v14; // eax
-  _DWORD *ResourceByName; // eax
-  int *v16; // eax
-  int v17; // edi
-  unsigned int v18; // esi
-  unsigned int v19; // edx
-  KEY_BTNS *v20; // eax
-  KEY_BTNS *v21; // eax
-  KEY_BTNS *v22; // eax
-  KEY_BTNS *v23; // eax
-  KEY_BTNS *v24; // eax
-  KEY_BTNS *v25; // eax
-  KEY_BTNS *v26; // eax
-  KEY_BTNS *v27; // eax
-  KEY_BTNS *v28; // ecx
-  KEY_BTNS *inserted; // eax
-  int *v30; // esi
-  int *TreeNodeGreaterEqual; // eax
-  int **v32; // eax
-  int *v33; // eax
-  int v34; // edx
-  unsigned int v35; // ecx
-  KEY_BTNS *v36; // eax
-  __int64 v37; // kr00_8
-  KEY_BTNS *v38; // eax
-  __int64 v39; // kr08_8
-  KEY_BTNS *v40; // eax
-  __int64 v41; // kr10_8
-  KEY_BTNS *v42; // eax
-  __int64 v43; // kr18_8
-  KEY_BTNS *v44; // eax
-  unsigned __int64 v45; // kr20_8
-  KEY_BTNS *v46; // eax
-  unsigned __int64 v47; // kr28_8
-  KEY_BTNS *v48; // eax
-  unsigned __int64 v49; // kr30_8
-  KEY_BTNS *v50; // eax
-  unsigned __int64 v51; // kr38_8
-  KEY_BTNS *v52; // edx
-  KEY_BTNS *v53; // eax
-  __int64 v54; // kr40_8
-  KEY_BTNS *v55; // eax
-  unsigned __int64 v56; // kr48_8
-  KEY_BTNS *v57; // eax
-  __int64 v58; // kr50_8
-  KEY_BTNS *v59; // eax
-  unsigned __int64 v60; // kr58_8
-  KEY_BTNS *v61; // eax
-  int v62; // edx
-  _DWORD *v63; // eax
-  cQloc *v64; // eax
-  cQlocKeyboard *keyboard_4; // eax
-  cQloc *v66; // eax
-  cQlocKeyboard *v67; // eax
-  _DWORD *v68; // eax
-  _DWORD *ConditionalPointer; // eax
-  int *v70; // eax
-  __int64 v71; // rdi
-  int *v72; // eax
-  float *p_L; // eax
-  int *v74; // eax
-  int v75; // edx
-  int v76; // ecx
-  int **v77; // eax
-  _DWORD *v78; // eax
-  cQloc *v79; // eax
-  cQlocKeyboard *v80; // eax
-  cQloc *v82; // eax
-  cQlocKeyboard *v83; // eax
-  cQlocLocalisedText *v84; // eax
-  cQlocLocalisedText *v85; // eax
-  cQlocMessageText *v86; // eax
-  cQlocLocalisedText *v87; // edi
-  cQlocMessageText *v88; // eax
-  _DWORD *v89; // esi
-  char *v90; // edi
-  double v91; // st7
-  uint32_t v92; // eax
-  float *RenderParam1; // eax
-  cQloc *v94; // eax
-  unsigned int v95; // esi
-  unsigned int v96; // edx
-  unsigned int v97; // edi
-  cQloc *v98; // eax
-  cQlocKeyboard *v99; // eax
-  _DWORD *v100; // eax
-  _DWORD *v101; // eax
-  int *v102; // edx
-  unsigned int v103; // ecx
-  unsigned int v104; // eax
-  int v105; // edx
-  int v106; // eax
-  int *v107; // eax
-  unsigned int v108; // ecx
-  int *v109; // edx
-  int v110; // edx
-  cQloc *v111; // eax
-  int *v112; // ecx
-  int *k; // edx
-  unsigned int v114; // eax
-  int *v115; // ecx
-  int *v116; // eax
-  int **v117; // eax
-  int *v118; // eax
-  int v119; // edx
-  unsigned int v120; // ecx
-  KEY_BTNS *v121; // eax
-  KEY_BTNS *v122; // eax
-  int v123; // ecx
-  KEY_BTNS *v124; // eax
-  KEY_BTNS *v125; // eax
-  int v126; // edx
-  KEY_BTNS *v127; // eax
-  KEY_BTNS *v128; // eax
-  int v129; // ecx
-  KEY_BTNS *v130; // eax
-  KEY_BTNS *v131; // eax
-  int v132; // edx
-  KEY_BTNS *v133; // eax
-  KEY_BTNS *v134; // eax
-  int v135; // ecx
-  KEY_BTNS *v136; // eax
-  KEY_BTNS *v137; // eax
-  int v138; // edx
-  KEY_BTNS *v139; // eax
-  KEY_BTNS *v140; // eax
-  int v141; // ecx
-  KEY_BTNS *v142; // eax
-  KEY_BTNS *v143; // eax
-  int v144; // edx
-  KEY_BTNS *v145; // eax
-  KEY_BTNS *v146; // eax
-  KEY_BTNS *v147; // eax
-  KEY_BTNS *v148; // eax
-  KEY_BTNS *v149; // eax
-  _DWORD *v150; // eax
-  cQloc *v151; // eax
-  cQlocKeyboard *v152; // eax
-  cQloc *v153; // eax
-  unsigned int v154; // esi
-  int v155; // edx
-  int v156; // edi
-  cQloc *v157; // eax
-  cQlocKeyboard *v158; // eax
-  _DWORD *v159; // eax
-  _DWORD *v160; // eax
-  int *v161; // eax
-  int v162; // ecx
-  int v163; // eax
-  int *v164; // eax
-  int v165; // edx
-  int v166; // ecx
-  int **v167; // eax
-  int v168; // eax
-  int v169; // edx
-  int v170; // eax
-  cQloc *v171; // eax
-  int v172; // eax
-  cQloc *v173; // eax
-  _DWORD *v174; // eax
-  cQloc *v175; // eax
-  cQlocKeyboard *v176; // eax
-  const char *a7; // [esp+Ch] [ebp-400h]
-  const char *a7a; // [esp+Ch] [ebp-400h]
-  char *a7b; // [esp+Ch] [ebp-400h]
-  float v180; // [esp+18h] [ebp-3F4h] BYREF
-  __m128 v181; // [esp+20h] [ebp-3ECh] BYREF
-  int v182; // [esp+38h] [ebp-3D4h] BYREF
-  int v183; // [esp+3Ch] [ebp-3D0h] BYREF
-  int *v184; // [esp+40h] [ebp-3CCh] BYREF
-  int *v185; // [esp+44h] [ebp-3C8h] BYREF
-  int *v186; // [esp+48h] [ebp-3C4h] BYREF
-  int *v187; // [esp+4Ch] [ebp-3C0h] BYREF
-  int *v188; // [esp+50h] [ebp-3BCh] BYREF
-  int v189; // [esp+54h] [ebp-3B8h] BYREF
-  KEY_BTNS v190; // [esp+58h] [ebp-3B4h] BYREF
-  __int64 v191; // [esp+60h] [ebp-3ACh] BYREF
-  __int64 v192; // [esp+68h] [ebp-3A4h] BYREF
-  KEY_BTNS v193; // [esp+70h] [ebp-39Ch] BYREF
-  __int64 v194; // [esp+78h] [ebp-394h] BYREF
-  KEY_BTNS v195; // [esp+80h] [ebp-38Ch] BYREF
-  __int64 v196; // [esp+88h] [ebp-384h] BYREF
-  KEY_BTNS v197; // [esp+90h] [ebp-37Ch] BYREF
-  __int64 v198; // [esp+98h] [ebp-374h] BYREF
-  KEY_BTNS v199; // [esp+A0h] [ebp-36Ch] BYREF
-  KEY_BTNS v200; // [esp+A8h] [ebp-364h] BYREF
-  KEY_BTNS v201; // [esp+B0h] [ebp-35Ch] BYREF
-  KEY_BTNS v202; // [esp+B8h] [ebp-354h] BYREF
-  KEY_BTNS v203; // [esp+C0h] [ebp-34Ch] BYREF
-  KEY_BTNS v204; // [esp+C8h] [ebp-344h] BYREF
-  KEY_BTNS v205; // [esp+D0h] [ebp-33Ch] BYREF
-  KEY_BTNS v206; // [esp+D8h] [ebp-334h] BYREF
-  _DWORD v207[2]; // [esp+E0h] [ebp-32Ch] BYREF
-  KEY_BTNS v208; // [esp+E8h] [ebp-324h] BYREF
-  KEY_BTNS v209; // [esp+F0h] [ebp-31Ch] BYREF
-  KEY_BTNS v210; // [esp+F8h] [ebp-314h] BYREF
-  KEY_BTNS v211; // [esp+100h] [ebp-30Ch] BYREF
-  KEY_BTNS v212; // [esp+108h] [ebp-304h] BYREF
-  KEY_BTNS v213; // [esp+110h] [ebp-2FCh] BYREF
-  KEY_BTNS v214; // [esp+118h] [ebp-2F4h] BYREF
-  KEY_BTNS v215; // [esp+120h] [ebp-2ECh] BYREF
-  KEY_BTNS v216; // [esp+128h] [ebp-2E4h] BYREF
-  _DWORD v217[2]; // [esp+130h] [ebp-2DCh] BYREF
-  KEY_BTNS v218; // [esp+138h] [ebp-2D4h] BYREF
-  KEY_BTNS v219; // [esp+140h] [ebp-2CCh] BYREF
-  KEY_BTNS v220; // [esp+148h] [ebp-2C4h] BYREF
-  KEY_BTNS v221; // [esp+150h] [ebp-2BCh] BYREF
-  KEY_BTNS v222; // [esp+158h] [ebp-2B4h] BYREF
-  __int64 v223; // [esp+160h] [ebp-2ACh] BYREF
-  KEY_BTNS v224; // [esp+168h] [ebp-2A4h] BYREF
-  _DWORD v225[2]; // [esp+170h] [ebp-29Ch] BYREF
-  KEY_BTNS v226; // [esp+178h] [ebp-294h] BYREF
-  KEY_BTNS v227; // [esp+180h] [ebp-28Ch] BYREF
-  KEY_BTNS v228; // [esp+188h] [ebp-284h] BYREF
-  KEY_BTNS v229; // [esp+190h] [ebp-27Ch] BYREF
-  KEY_BTNS v230; // [esp+198h] [ebp-274h] BYREF
-  KEY_BTNS v231; // [esp+1A0h] [ebp-26Ch] BYREF
-  KEY_BTNS v232; // [esp+1A8h] [ebp-264h] BYREF
-  KEY_BTNS v233; // [esp+1B0h] [ebp-25Ch] BYREF
-  KEY_BTNS v234; // [esp+1B8h] [ebp-254h] BYREF
-  KEY_BTNS v235; // [esp+1C0h] [ebp-24Ch] BYREF
-  KEY_BTNS v236; // [esp+1C8h] [ebp-244h] BYREF
-  KEY_BTNS v237; // [esp+1D0h] [ebp-23Ch] BYREF
-  KEY_BTNS v238; // [esp+1D8h] [ebp-234h] BYREF
-  KEY_BTNS v239; // [esp+1E0h] [ebp-22Ch] BYREF
-  KEY_BTNS v240; // [esp+1E8h] [ebp-224h] BYREF
-  KEY_BTNS v241; // [esp+1F0h] [ebp-21Ch] BYREF
-  KEY_BTNS v242; // [esp+1F8h] [ebp-214h] BYREF
-  KEY_BTNS v243; // [esp+200h] [ebp-20Ch] BYREF
-  KEY_BTNS v244; // [esp+208h] [ebp-204h] BYREF
-  KEY_BTNS v245; // [esp+210h] [ebp-1FCh] BYREF
-  KEY_BTNS v246; // [esp+218h] [ebp-1F4h] BYREF
-  KEY_BTNS v247; // [esp+220h] [ebp-1ECh] BYREF
-  KEY_BTNS v248; // [esp+228h] [ebp-1E4h] BYREF
-  KEY_BTNS v249; // [esp+230h] [ebp-1DCh] BYREF
-  KEY_BTNS v250; // [esp+238h] [ebp-1D4h] BYREF
-  _DWORD v251[2]; // [esp+240h] [ebp-1CCh] BYREF
-  KEY_BTNS v252; // [esp+248h] [ebp-1C4h] BYREF
-  KEY_BTNS v253; // [esp+250h] [ebp-1BCh] BYREF
-  KEY_BTNS v254; // [esp+258h] [ebp-1B4h] BYREF
-  KEY_BTNS v255; // [esp+260h] [ebp-1ACh] BYREF
-  KEY_BTNS v256; // [esp+268h] [ebp-1A4h] BYREF
-  KEY_BTNS v257; // [esp+270h] [ebp-19Ch] BYREF
-  KEY_BTNS v258; // [esp+278h] [ebp-194h] BYREF
-  KEY_BTNS v259; // [esp+280h] [ebp-18Ch] BYREF
-  KEY_BTNS v260; // [esp+288h] [ebp-184h] BYREF
-  KEY_BTNS v261; // [esp+290h] [ebp-17Ch] BYREF
-  KEY_BTNS v262; // [esp+298h] [ebp-174h] BYREF
-  KEY_BTNS v263; // [esp+2A0h] [ebp-16Ch] BYREF
-  __int64 v264; // [esp+2A8h] [ebp-164h] BYREF
-  KEY_BTNS v265; // [esp+2B0h] [ebp-15Ch] BYREF
-  int *v266; // [esp+2BCh] [ebp-150h] BYREF
-  int *v267; // [esp+2C0h] [ebp-14Ch] BYREF
-  int *v268; // [esp+2C4h] [ebp-148h] BYREF
-  int *v269; // [esp+2C8h] [ebp-144h] BYREF
-  int *v270; // [esp+2CCh] [ebp-140h] BYREF
-  float v271; // [esp+2D0h] [ebp-13Ch]
-  int *i; // [esp+2D4h] [ebp-138h] BYREF
-  int v273; // [esp+2D8h] [ebp-134h] BYREF
-  int *v274; // [esp+2DCh] [ebp-130h]
-  __int64 v275; // [esp+2E8h] [ebp-124h] BYREF
-  float L; // [esp+2F4h] [ebp-118h] BYREF
-  float v277; // [esp+2F8h] [ebp-114h]
-  int v278; // [esp+2FCh] [ebp-110h] BYREF
-  int *v279; // [esp+300h] [ebp-10Ch]
-  int *v280; // [esp+30Ch] [ebp-100h] BYREF
-  int v281; // [esp+310h] [ebp-FCh]
-  int v282; // [esp+314h] [ebp-F8h] BYREF
-  int v283; // [esp+318h] [ebp-F4h]
-  int *v284; // [esp+31Ch] [ebp-F0h] BYREF
-  unsigned __int64 v285; // [esp+320h] [ebp-ECh] BYREF
-  int *v286; // [esp+328h] [ebp-E4h] BYREF
-  int *j; // [esp+32Ch] [ebp-E0h] BYREF
-  int v288; // [esp+330h] [ebp-DCh]
-  int *v289; // [esp+334h] [ebp-D8h] BYREF
-  int v290; // [esp+33Ch] [ebp-D0h] BYREF
-  int *v291; // [esp+340h] [ebp-CCh]
-  int v292; // [esp+34Ch] [ebp-C0h] BYREF
-  int *v293; // [esp+350h] [ebp-BCh]
-  bool v294; // [esp+35Fh] [ebp-ADh]
-  unsigned __int64 v295; // [esp+360h] [ebp-ACh] BYREF
-  cQlocMouseState v296; // [esp+368h] [ebp-A4h] BYREF
-  const char *v297[5]; // [esp+39Ch] [ebp-70h] BYREF
-  unsigned int v298; // [esp+3B0h] [ebp-5Ch]
-  const char *v299[5]; // [esp+3B8h] [ebp-54h] BYREF
-  unsigned int v300; // [esp+3CCh] [ebp-40h]
-  char v301[44]; // [esp+3D4h] [ebp-38h] BYREF
-  int v302; // [esp+400h] [ebp-Ch]
-  void *v303; // [esp+404h] [ebp-8h]
-  void *retaddr; // [esp+40Ch] [ebp+0h]
+  int v1;
+  cQloc *Qloc;
+  cQloc *qloc;
+  int v4;
+  cQlocLocalisedText *qlocLocalisedText;
+  cQlocLocalisedText *qlocLocalisedText2;
+  const char *sub4242d0Ret;
+  cQlocLocalisedText *qlocLocalisedText3;
+  cQlocLocalisedText *qlocLocalisedText4;
+  const char *sub4242d0Ret2;
+  cQlocLocalisedText *qlocLocalisedText5;
+  int *QlocMessage_Text_Instance;
+  cQlocMessageText *qlocMessageText;
+  uint32_t *dataHandler2a5810Ret;
+  uint32_t *ResourceByName;
+  int *v16;
+  int v17;
+  uint32_t v18;
+  uint32_t v19;
+  KEY_BTNS *keys;
+  KEY_BTNS *keys2;
+  KEY_BTNS *keys3;
+  KEY_BTNS *keys4;
+  KEY_BTNS *keys5;
+  KEY_BTNS *keys6;
+  KEY_BTNS *keys7;
+  KEY_BTNS *keys8;
+  KEY_BTNS *keys9;
+  KEY_BTNS *inserted;
+  int *v30;
+  int *TreeNodeGreaterEqual;
+  int **v32;
+  int *v33;
+  int v34;
+  uint32_t v35;
+  KEY_BTNS *keys10;
+  int64_t v37;
+  KEY_BTNS *keys11;
+  int64_t v39;
+  KEY_BTNS *keys12;
+  int64_t v41;
+  KEY_BTNS *keys13;
+  int64_t v43;
+  KEY_BTNS *keys14;
+  uint64_t v45;
+  KEY_BTNS *keys15;
+  uint64_t v47;
+  KEY_BTNS *keys16;
+  uint64_t v49;
+  KEY_BTNS *keys17;
+  uint64_t v51;
+  KEY_BTNS *keys18;
+  KEY_BTNS *keys19;
+  int64_t v54;
+  KEY_BTNS *keys20;
+  uint64_t v56;
+  KEY_BTNS *keys21;
+  int64_t v58;
+  KEY_BTNS *keys22;
+  uint64_t v60;
+  KEY_BTNS *keys23;
+  int v62;
+  uint32_t *dataHandler2a5810Ret2;
+  cQloc *qloc2;
+  cQlocKeyboard *keyboard;
+  cQloc *qloc3;
+  cQlocKeyboard *keyboard2;
+  uint32_t *dataHandler2a5810Ret3;
+  uint32_t *ConditionalPointer;
+  int *v70;
+  int64_t v71;
+  int *treeNodeGreaterEqual;
+  float *p_L;
+  int *v74;
+  int v75;
+  int v76;
+  int **sTLMapLowerBoundRet;
+  uint32_t *dataHandler2a5810Ret4;
+  cQloc *qloc4;
+  cQlocKeyboard *keyboard3;
+  cQloc *qloc5;
+  cQlocKeyboard *keyboard4;
+  cQlocLocalisedText *qlocLocalisedText6;
+  cQlocLocalisedText *qlocLocalisedText7;
+  cQlocMessageText *qlocMessageText2;
+  cQlocLocalisedText *qlocLocalisedText8;
+  cQlocMessageText *qlocMessageText3;
+  uint32_t *v89;
+  char *sub4242d0Ret3;
+  double calculateTextWidthMultilangRet;
+  uint32_t v92;
+  float *RenderParam1;
+  cQloc *qloc6;
+  uint32_t v95;
+  uint32_t v96;
+  uint32_t v97;
+  cQloc *qloc7;
+  cQlocKeyboard *keyboard5;
+  uint32_t *dataHandler2a5810Ret5;
+  uint32_t *resourceByName;
+  int *v102;
+  uint32_t v103;
+  uint32_t v104;
+  int v105;
+  int v106;
+  int *v107;
+  uint32_t v108;
+  int *v109;
+  int v110;
+  cQloc *qloc8;
+  int *v112;
+  int *k;
+  uint32_t v114;
+  int *v115;
+  int *treeNodeGreaterEqual2;
+  int **v117;
+  int *v118;
+  int v119;
+  uint32_t v120;
+  KEY_BTNS *keys24;
+  KEY_BTNS *keys25;
+  int v123;
+  KEY_BTNS *keys26;
+  KEY_BTNS *keys27;
+  int v126;
+  KEY_BTNS *keys28;
+  KEY_BTNS *keys29;
+  int v129;
+  KEY_BTNS *keys30;
+  KEY_BTNS *keys31;
+  int v132;
+  KEY_BTNS *keys32;
+  KEY_BTNS *keys33;
+  int v135;
+  KEY_BTNS *keys34;
+  KEY_BTNS *keys35;
+  int v138;
+  KEY_BTNS *keys36;
+  KEY_BTNS *keys37;
+  int v141;
+  KEY_BTNS *keys38;
+  KEY_BTNS *keys39;
+  int v144;
+  KEY_BTNS *keys40;
+  KEY_BTNS *keys41;
+  KEY_BTNS *keys42;
+  KEY_BTNS *keys43;
+  KEY_BTNS *keys44;
+  uint32_t *dataHandler2a5810Ret6;
+  cQloc *qloc9;
+  cQlocKeyboard *keyboard6;
+  cQloc *qloc10;
+  uint32_t sub966210Ret;
+  int v155;
+  int v156;
+  cQloc *qloc11;
+  cQlocKeyboard *keyboard7;
+  uint32_t *dataHandler2a5810Ret7;
+  uint32_t *conditionalPointer;
+  int *v161;
+  int v162;
+  int v163;
+  int *v164;
+  int v165;
+  int v166;
+  int **sTLMapLowerBoundRet2;
+  int v168;
+  int v169;
+  int v170;
+  cQloc *qloc12;
+  int v172;
+  cQloc *qloc13;
+  uint32_t *dataHandler2a5810Ret8;
+  cQloc *qloc14;
+  cQlocKeyboard *keyboard8;
+  const char *sub4242d0Ret4;
+  const char *a7a;
+  char *a7b;
+  float v180;
+  __m128 v181;
+  int v182;
+  int v183;
+  int *v184;
+  int *v185;
+  int *v186;
+  int *v187;
+  int *v188;
+  int v189;
+  KEY_BTNS v190;
+  int64_t v191;
+  int64_t v192;
+  KEY_BTNS v193;
+  int64_t v194;
+  KEY_BTNS v195;
+  int64_t v196;
+  KEY_BTNS v197;
+  int64_t v198;
+  KEY_BTNS v199;
+  KEY_BTNS v200;
+  KEY_BTNS v201;
+  KEY_BTNS v202;
+  KEY_BTNS v203;
+  KEY_BTNS v204;
+  KEY_BTNS v205;
+  KEY_BTNS v206;
+  uint32_t v207[2];
+  KEY_BTNS v208;
+  KEY_BTNS v209;
+  KEY_BTNS v210;
+  KEY_BTNS v211;
+  KEY_BTNS v212;
+  KEY_BTNS v213;
+  KEY_BTNS v214;
+  KEY_BTNS v215;
+  KEY_BTNS v216;
+  uint32_t v217[2];
+  KEY_BTNS v218;
+  KEY_BTNS v219;
+  KEY_BTNS v220;
+  KEY_BTNS v221;
+  KEY_BTNS v222;
+  int64_t v223;
+  KEY_BTNS v224;
+  uint32_t v225[2];
+  KEY_BTNS v226;
+  KEY_BTNS v227;
+  KEY_BTNS v228;
+  KEY_BTNS v229;
+  KEY_BTNS v230;
+  KEY_BTNS v231;
+  KEY_BTNS v232;
+  KEY_BTNS v233;
+  KEY_BTNS v234;
+  KEY_BTNS v235;
+  KEY_BTNS v236;
+  KEY_BTNS v237;
+  KEY_BTNS v238;
+  KEY_BTNS v239;
+  KEY_BTNS v240;
+  KEY_BTNS v241;
+  KEY_BTNS v242;
+  KEY_BTNS v243;
+  KEY_BTNS v244;
+  KEY_BTNS v245;
+  KEY_BTNS v246;
+  KEY_BTNS v247;
+  KEY_BTNS v248;
+  KEY_BTNS v249;
+  KEY_BTNS v250;
+  uint32_t v251[2];
+  KEY_BTNS v252;
+  KEY_BTNS v253;
+  KEY_BTNS v254;
+  KEY_BTNS v255;
+  KEY_BTNS v256;
+  KEY_BTNS v257;
+  KEY_BTNS v258;
+  KEY_BTNS v259;
+  KEY_BTNS v260;
+  KEY_BTNS v261;
+  KEY_BTNS v262;
+  KEY_BTNS v263;
+  int64_t v264;
+  KEY_BTNS v265;
+  int *v266;
+  int *v267;
+  int *v268;
+  int *v269;
+  int *TreeNodeGreaterEqual2;
+  float v271;
+  int *i;
+  int v273;
+  int *Block2;
+  int64_t v275;
+  float L;
+  float v277;
+  int v278;
+  int *Block3;
+  int *v280;
+  int v281;
+  int v282;
+  int v283;
+  int *v284;
+  uint64_t v285;
+  int *v286;
+  int *j;
+  int v288;
+  int *v289;
+  int v290;
+  int *Block4;
+  int v292;
+  int *Block5;
+  bool flag;
+  uint64_t v295;
+  cQlocMouseState v296;
+  const char *Src2[5];
+  uint32_t v298;
+  const char *Src3[5];
+  uint32_t v300;
+  char Buffer2[44];
+  int v302;
+  void *retaddr2;
+  void *retaddr;
 
   v302 = a1;
-  v303 = retaddr;
+  retaddr2 = retaddr;
   v1 = dword_87A6DC;
   if ( dword_87A6DC )
   {
@@ -5854,34 +5836,34 @@ unsigned int __usercall KeyboardRemapHandler@<eax>(int a1@<ebp>)
     {
       dword_87A6DC = 2;
     }
-    v3 = cQloc::GetQloc();
-    cQloc::CopyStateMouse(v3, &v296);
+    qloc = cQloc::GetQloc();
+    cQloc::CopyStateMouse(qloc, &v296);
     if ( GetAsyncKeyState(VK_RETURN) >= 0 && (v296.buttonsPressed_hi_20 & 0x200) == 0 )
     {
       v4 = dword_87A6DC;
       if ( dword_87A6DC == 3 )
       {
-        v5 = cQlocLocalisedText::create();
-        a7 = cQlocLocalisedText::sub_4242D0(v5, "text_no");
-        v6 = cQlocLocalisedText::create();
-        v7 = cQlocLocalisedText::sub_4242D0(v6, "text_yes");
-        sprintf(v301, "^917536^%s  /^917535^%s", v7, a7);
+        qlocLocalisedText = cQlocLocalisedText::create();
+        sub4242d0Ret4 = cQlocLocalisedText::sub_4242D0(qlocLocalisedText, "text_no");
+        qlocLocalisedText2 = cQlocLocalisedText::create();
+        sub4242d0Ret = cQlocLocalisedText::sub_4242D0(qlocLocalisedText2, "text_yes");
+        sprintf(Buffer2, "^917536^%s  /^917535^%s", sub4242d0Ret, sub4242d0Ret4);
         v4 = dword_87A6DC;
       }
       if ( v4 == 2 || v4 == 1 )
       {
-        v8 = cQlocLocalisedText::create();
-        a7a = cQlocLocalisedText::sub_4242D0(v8, "text_no");
-        v9 = cQlocLocalisedText::create();
-        v10 = cQlocLocalisedText::sub_4242D0(v9, "text_yes");
-        sprintf(v301, "^917535^%s  /^917536^%s", v10, a7a);
+        qlocLocalisedText3 = cQlocLocalisedText::create();
+        a7a = cQlocLocalisedText::sub_4242D0(qlocLocalisedText3, "text_no");
+        qlocLocalisedText4 = cQlocLocalisedText::create();
+        sub4242d0Ret2 = cQlocLocalisedText::sub_4242D0(qlocLocalisedText4, "text_yes");
+        sprintf(Buffer2, "^917535^%s  /^917536^%s", sub4242d0Ret2, a7a);
       }
-      v11 = cQlocLocalisedText::create();
-      a7b = cQlocLocalisedText::sub_4242D0(v11, "text_confirm_remap_key");
+      qlocLocalisedText5 = cQlocLocalisedText::create();
+      a7b = cQlocLocalisedText::sub_4242D0(qlocLocalisedText5, "text_confirm_remap_key");
       QlocMessage_Text_Instance = (int *)Get_QlocMessage_Text_Instance();
       RenderCenteredText(QlocMessage_Text_Instance, a7b);
-      v13 = Get_QlocMessage_Text_Instance();
-      RenderCenteredMessageText((int)v13, v301);
+      qlocMessageText = Get_QlocMessage_Text_Instance();
+      RenderCenteredMessageText((int)qlocMessageText, Buffer2);
       return 0;
     }
     if ( dword_87A6DC != 3 )
@@ -5893,14 +5875,14 @@ LABEL_142:
     }
     if ( strcmp((const char *)&byte_879898, &NullStr) )
     {
-      v14 = Data_Handler_2A5810();
-      ResourceByName = FindResourceByName(v14, (const char *)&byte_879898);
+      dataHandler2a5810Ret = Data_Handler_2A5810();
+      ResourceByName = FindResourceByName(dataHandler2a5810Ret, (const char *)&byte_879898);
       InitTreeAndClone(&v292, (int)ResourceByName);
-      v16 = (int *)*v293;
+      v16 = (int *)*Block5;
       v17 = HIDWORD(qword_87A6D0);
-      for ( i = v16; i != v293; v16 = i )
+      for ( i = v16; i != Block5; v16 = i )
       {
-        if ( v16[6] != (_DWORD)qword_87A6D0 || v16[7] != v17 )
+        if ( v16[6] != (uint32_t)qword_87A6D0 || v16[7] != v17 )
           goto LABEL_57;
         v18 = v16[5];
         v19 = v16[4];
@@ -5913,11 +5895,11 @@ LABEL_142:
 LABEL_54:
               v203 = 0x2000000000LL;
               inserted = FindOrInsertKeyEntry(&v292, &v203);
-              *(_DWORD *)inserted = 0;
-              *((_DWORD *)inserted + 1) = 0;
+              *(uint32_t *)inserted = 0;
+              *((uint32_t *)inserted + 1) = 0;
               v251[0] = 0;
               v251[1] = 0x10;
-              v28 = (KEY_BTNS *)v251;
+              keys9 = (KEY_BTNS *)v251;
               goto LABEL_55;
             }
           }
@@ -5930,7 +5912,7 @@ LABEL_54:
               v16[6] = 0;
               v16[7] = 0;
               v253 = KEY_CK;
-              v23 = FindOrInsertKeyEntry(&v292, &v253);
+              keys4 = FindOrInsertKeyEntry(&v292, &v253);
               goto LABEL_56;
             }
             if ( v19 == 0x100000 && !v18 )
@@ -5939,7 +5921,7 @@ LABEL_54:
               v16[7] = 0;
               v217[1] = 0;
               v217[0] = 0x1000;
-              v28 = (KEY_BTNS *)v217;
+              keys9 = (KEY_BTNS *)v217;
               goto LABEL_55;
             }
           }
@@ -5955,20 +5937,20 @@ LABEL_54:
               v16[6] = 0;
               v16[7] = 0;
               v257 = KEY_B;
-              v28 = &v257;
+              keys9 = &v257;
 LABEL_55:
-              v23 = FindOrInsertKeyEntry(&v292, v28);
+              keys4 = FindOrInsertKeyEntry(&v292, keys9);
               goto LABEL_56;
             }
             if ( v19 == 0x4000 )
             {
 LABEL_39:
               v197 = KEY_C_U;
-              v27 = FindOrInsertKeyEntry(&v292, &v197);
-              *(_DWORD *)v27 = 0;
-              *((_DWORD *)v27 + 1) = 0;
+              keys8 = FindOrInsertKeyEntry(&v292, &v197);
+              *(uint32_t *)keys8 = 0;
+              *((uint32_t *)keys8 + 1) = 0;
               v255 = KEY_C_D;
-              v23 = FindOrInsertKeyEntry(&v292, &v255);
+              keys4 = FindOrInsertKeyEntry(&v292, &v255);
               goto LABEL_56;
             }
           }
@@ -5981,42 +5963,42 @@ LABEL_39:
               if ( v19 <= 2 )
               {
                 v190 = KEY_FORWARD;
-                v24 = FindOrInsertKeyEntry(&v292, &v190);
-                *(_DWORD *)v24 = 0;
-                *((_DWORD *)v24 + 1) = 0;
+                keys5 = FindOrInsertKeyEntry(&v292, &v190);
+                *(uint32_t *)keys5 = 0;
+                *((uint32_t *)keys5 + 1) = 0;
                 v201 = KEY_BACK;
-                v25 = FindOrInsertKeyEntry(&v292, &v201);
-                *(_DWORD *)v25 = 0;
-                *((_DWORD *)v25 + 1) = 0;
+                keys6 = FindOrInsertKeyEntry(&v292, &v201);
+                *(uint32_t *)keys6 = 0;
+                *((uint32_t *)keys6 + 1) = 0;
                 v263 = KEY_U;
-                v26 = FindOrInsertKeyEntry(&v292, &v263);
-                *(_DWORD *)v26 = 0;
-                *((_DWORD *)v26 + 1) = 0;
+                keys7 = FindOrInsertKeyEntry(&v292, &v263);
+                *(uint32_t *)keys7 = 0;
+                *((uint32_t *)keys7 + 1) = 0;
                 v221 = KEY_D;
-                v23 = FindOrInsertKeyEntry(&v292, &v221);
+                keys4 = FindOrInsertKeyEntry(&v292, &v221);
                 goto LABEL_56;
               }
               if ( v19 == 4 )
               {
 LABEL_35:
                 v261 = KEY_LEFT;
-                v20 = FindOrInsertKeyEntry(&v292, &v261);
-                *(_DWORD *)v20 = 0;
-                *((_DWORD *)v20 + 1) = 0;
+                keys = FindOrInsertKeyEntry(&v292, &v261);
+                *(uint32_t *)keys = 0;
+                *((uint32_t *)keys + 1) = 0;
                 v205 = KEY_RIGHT;
-                v21 = FindOrInsertKeyEntry(&v292, &v205);
-                *(_DWORD *)v21 = 0;
-                *((_DWORD *)v21 + 1) = 0;
+                keys2 = FindOrInsertKeyEntry(&v292, &v205);
+                *(uint32_t *)keys2 = 0;
+                *((uint32_t *)keys2 + 1) = 0;
                 v259 = KEY_L;
-                v22 = FindOrInsertKeyEntry(&v292, &v259);
-                *(_DWORD *)v22 = 0;
-                *((_DWORD *)v22 + 1) = 0;
+                keys3 = FindOrInsertKeyEntry(&v292, &v259);
+                *(uint32_t *)keys3 = 0;
+                *((uint32_t *)keys3 + 1) = 0;
                 v219 = KEY_R;
-                v23 = FindOrInsertKeyEntry(&v292, &v219);
+                keys4 = FindOrInsertKeyEntry(&v292, &v219);
 LABEL_56:
                 v17 = HIDWORD(qword_87A6D0);
-                *(_DWORD *)v23 = 0;
-                *((_DWORD *)v23 + 1) = 0;
+                *(uint32_t *)keys4 = 0;
+                *((uint32_t *)keys4 + 1) = 0;
                 goto LABEL_57;
               }
             }
@@ -6029,18 +6011,18 @@ LABEL_57:
       }
       v30 = &dword_81B658[2 * qword_879848];
       TreeNodeGreaterEqual = FindTreeNodeGreaterEqual(&v292, v30);
-      v270 = TreeNodeGreaterEqual;
-      if ( TreeNodeGreaterEqual == v293 || *(_QWORD *)v30 < *((_QWORD *)TreeNodeGreaterEqual + 2) )
+      TreeNodeGreaterEqual2 = TreeNodeGreaterEqual;
+      if ( TreeNodeGreaterEqual == Block5 || *(uint64_t *)v30 < *((uint64_t *)TreeNodeGreaterEqual + 2) )
       {
-        v269 = v293;
+        v269 = Block5;
         v32 = &v269;
       }
       else
       {
-        v32 = &v270;
+        v32 = &TreeNodeGreaterEqual2;
       }
       v33 = *v32;
-      if ( v33 == v293 )
+      if ( v33 == Block5 )
         goto LABEL_106;
       v34 = v33[5];
       v35 = v33[4];
@@ -6050,26 +6032,26 @@ LABEL_57:
         {
           v207[0] = 0x400;
           v207[1] = 0;
-          v52 = (KEY_BTNS *)v207;
+          keys18 = (KEY_BTNS *)v207;
           goto LABEL_105;
         }
         if ( v35 == 0x100000 && !v34 )
         {
           v225[0] = 0x1000;
           v225[1] = 0;
-          v52 = (KEY_BTNS *)v225;
+          keys18 = (KEY_BTNS *)v225;
           goto LABEL_105;
         }
         if ( !v35 && v34 == 0x20 )
         {
-          if ( (unsigned int)(v17 - 1) > 0x1FF || (unsigned int)(v17 - 1) >= 0x1FF && (_DWORD)qword_87A6D0 )
+          if ( (uint32_t)(v17 - 1) > 0x1FF || (uint32_t)(v17 - 1) >= 0x1FF && (uint32_t)qword_87A6D0 )
           {
             if ( __PAIR64__(v17, qword_87A6D0) - 0x40000000000LL <= 0x7FC0000000000LL )
             {
               v227 = 0x2000000000LL;
-              v59 = FindOrInsertKeyEntry(&v292, &v227);
+              keys22 = FindOrInsertKeyEntry(&v292, &v227);
               v60 = qword_87A6D0;
-              *v59 = qword_87A6D0;
+              *keys22 = qword_87A6D0;
               v199 = 0x1000000000LL;
               *FindOrInsertKeyEntry(&v292, &v199) = v60 >> 0xA;
             }
@@ -6077,9 +6059,9 @@ LABEL_57:
           else
           {
             v229 = 0x2000000000LL;
-            v57 = FindOrInsertKeyEntry(&v292, &v229);
+            keys21 = FindOrInsertKeyEntry(&v292, &v229);
             v58 = qword_87A6D0;
-            *v57 = qword_87A6D0;
+            *keys21 = qword_87A6D0;
             v209 = 0x1000000000LL;
             *FindOrInsertKeyEntry(&v292, &v209) = v58 << 0xA;
           }
@@ -6090,14 +6072,14 @@ LABEL_57:
       {
         if ( v35 == 0x4000 )
         {
-          if ( (unsigned int)(v17 - 1) > 0x1FF || (unsigned int)(v17 - 1) >= 0x1FF && (_DWORD)qword_87A6D0 )
+          if ( (uint32_t)(v17 - 1) > 0x1FF || (uint32_t)(v17 - 1) >= 0x1FF && (uint32_t)qword_87A6D0 )
           {
             if ( __PAIR64__(v17, qword_87A6D0) - 0x40000000000LL <= 0x7FC0000000000LL )
             {
               v231 = KEY_C_U;
-              v55 = FindOrInsertKeyEntry(&v292, &v231);
+              keys20 = FindOrInsertKeyEntry(&v292, &v231);
               v56 = qword_87A6D0;
-              *v55 = qword_87A6D0;
+              *keys20 = qword_87A6D0;
               v195 = KEY_C_D;
               *FindOrInsertKeyEntry(&v292, &v195) = v56 >> 0xA;
             }
@@ -6105,9 +6087,9 @@ LABEL_57:
           else
           {
             v233 = KEY_C_U;
-            v53 = FindOrInsertKeyEntry(&v292, &v233);
+            keys19 = FindOrInsertKeyEntry(&v292, &v233);
             v54 = qword_87A6D0;
-            *v53 = qword_87A6D0;
+            *keys19 = qword_87A6D0;
             v211 = KEY_C_D;
             *FindOrInsertKeyEntry(&v292, &v211) = v54 << 0xA;
           }
@@ -6121,20 +6103,20 @@ LABEL_57:
           {
             if ( v35 <= 2 )
             {
-              if ( (unsigned int)(v17 - 1) > 0x1FF || (unsigned int)(v17 - 1) >= 0x1FF && (_DWORD)qword_87A6D0 )
+              if ( (uint32_t)(v17 - 1) > 0x1FF || (uint32_t)(v17 - 1) >= 0x1FF && (uint32_t)qword_87A6D0 )
               {
                 if ( __PAIR64__(v17, qword_87A6D0) - 0x40000000000LL <= 0x7FC0000000000LL )
                 {
                   v213 = KEY_FORWARD;
-                  v44 = FindOrInsertKeyEntry(&v292, &v213);
+                  keys14 = FindOrInsertKeyEntry(&v292, &v213);
                   v45 = qword_87A6D0;
-                  *v44 = qword_87A6D0;
+                  *keys14 = qword_87A6D0;
                   v245 = KEY_BACK;
                   *FindOrInsertKeyEntry(&v292, &v245) = v45 >> 0xA;
                   v235 = KEY_U;
-                  v46 = FindOrInsertKeyEntry(&v292, &v235);
+                  keys15 = FindOrInsertKeyEntry(&v292, &v235);
                   v47 = qword_87A6D0;
-                  *v46 = qword_87A6D0;
+                  *keys15 = qword_87A6D0;
                   v243 = KEY_D;
                   *FindOrInsertKeyEntry(&v292, &v243) = v47 >> 0xA;
                 }
@@ -6142,15 +6124,15 @@ LABEL_57:
               else
               {
                 v215 = KEY_FORWARD;
-                v40 = FindOrInsertKeyEntry(&v292, &v215);
+                keys12 = FindOrInsertKeyEntry(&v292, &v215);
                 v41 = qword_87A6D0;
-                *v40 = qword_87A6D0;
+                *keys12 = qword_87A6D0;
                 v249 = KEY_BACK;
                 *FindOrInsertKeyEntry(&v292, &v249) = v41 << 0xA;
                 v193 = KEY_U;
-                v42 = FindOrInsertKeyEntry(&v292, &v193);
+                keys13 = FindOrInsertKeyEntry(&v292, &v193);
                 v43 = qword_87A6D0;
-                *v42 = qword_87A6D0;
+                *keys13 = qword_87A6D0;
                 v247 = KEY_D;
                 *FindOrInsertKeyEntry(&v292, &v247) = v43 << 0xA;
               }
@@ -6159,20 +6141,20 @@ LABEL_57:
             if ( v35 == 4 )
             {
 LABEL_72:
-              if ( (unsigned int)(v17 - 1) > 0x1FF || (unsigned int)(v17 - 1) >= 0x1FF && (_DWORD)qword_87A6D0 )
+              if ( (uint32_t)(v17 - 1) > 0x1FF || (uint32_t)(v17 - 1) >= 0x1FF && (uint32_t)qword_87A6D0 )
               {
                 if ( __PAIR64__(v17, qword_87A6D0) - 0x40000000000LL <= 0x7FC0000000000LL )
                 {
                   v230 = KEY_LEFT;
-                  v48 = FindOrInsertKeyEntry(&v292, &v230);
+                  keys16 = FindOrInsertKeyEntry(&v292, &v230);
                   v49 = qword_87A6D0;
-                  *v48 = qword_87A6D0;
+                  *keys16 = qword_87A6D0;
                   v237 = KEY_RIGHT;
                   *FindOrInsertKeyEntry(&v292, &v237) = v49 >> 0xA;
                   v228 = KEY_L;
-                  v50 = FindOrInsertKeyEntry(&v292, &v228);
+                  keys17 = FindOrInsertKeyEntry(&v292, &v228);
                   v51 = qword_87A6D0;
-                  *v50 = qword_87A6D0;
+                  *keys17 = qword_87A6D0;
                   v265 = KEY_R;
                   *FindOrInsertKeyEntry(&v292, &v265) = v51 >> 0xA;
                 }
@@ -6180,15 +6162,15 @@ LABEL_72:
               else
               {
                 v234 = KEY_LEFT;
-                v36 = FindOrInsertKeyEntry(&v292, &v234);
+                keys10 = FindOrInsertKeyEntry(&v292, &v234);
                 v37 = qword_87A6D0;
-                *v36 = qword_87A6D0;
+                *keys10 = qword_87A6D0;
                 v241 = KEY_RIGHT;
                 *FindOrInsertKeyEntry(&v292, &v241) = v37 << 0xA;
                 v232 = KEY_L;
-                v38 = FindOrInsertKeyEntry(&v292, &v232);
+                keys11 = FindOrInsertKeyEntry(&v292, &v232);
                 v39 = qword_87A6D0;
-                *v38 = qword_87A6D0;
+                *keys11 = qword_87A6D0;
                 v239 = KEY_R;
                 *FindOrInsertKeyEntry(&v292, &v239) = v39 << 0xA;
               }
@@ -6200,14 +6182,14 @@ LABEL_72:
         if ( v35 == 0x40 )
         {
           v226 = KEY_B;
-          v52 = &v226;
+          keys18 = &v226;
 LABEL_105:
           v33[6] = qword_87A6D0;
           v33[7] = v17;
-          v61 = FindOrInsertKeyEntry(&v292, v52);
+          keys23 = FindOrInsertKeyEntry(&v292, keys18);
           v62 = HIDWORD(qword_87A6D0);
-          *(_DWORD *)v61 = qword_87A6D0;
-          *((_DWORD *)v61 + 1) = v62;
+          *(uint32_t *)keys23 = qword_87A6D0;
+          *((uint32_t *)keys23 + 1) = v62;
           goto LABEL_106;
         }
       }
@@ -6216,37 +6198,37 @@ LABEL_96:
       v33[7] = v17;
 LABEL_106:
       v300 = 0xF;
-      v299[4] = 0;
-      LOBYTE(v299[0]) = 0;
-      std::wstring::assign(v299, &byte_879898, strlen((const char *)&byte_879898));
-      v63 = Data_Handler_2A5810();
-      ProcessStringKeyData(v63, (int)&v292, v299);
+      Src3[4] = 0;
+      LOBYTE(Src3[0]) = 0;
+      std::wstring::assign(Src3, &byte_879898, strlen((const char *)&byte_879898));
+      dataHandler2a5810Ret2 = Data_Handler_2A5810();
+      ProcessStringKeyData(dataHandler2a5810Ret2, (int)&v292, Src3);
       if ( v300 >= 0x10 )
-        free((void *)v299[0]);
-      v64 = cQloc::GetQloc();
-      if ( v64->mouse_0 )
-        v64->mouse_0->field_7A = 0;
-      keyboard_4 = v64->keyboard_4;
-      if ( keyboard_4 )
-        keyboard_4->field_911 = 0;
-      BalancedTree_EraseRange(&v292, &v183, (_DWORD *)*v293, v293);
-      free(v293);
+        free((void *)Src3[0]);
+      qloc2 = cQloc::GetQloc();
+      if ( qloc2->mouse_0 )
+        qloc2->mouse_0->field_7A = 0;
+      keyboard = qloc2->keyboard_4;
+      if ( keyboard )
+        keyboard->field_911 = 0;
+      BalancedTree_EraseRange(&v292, &v183, (uint32_t *)*Block5, Block5);
+      free(Block5);
       goto LABEL_142;
     }
-    v66 = cQloc::GetQloc();
-    if ( v66->mouse_0 )
-      v66->mouse_0->field_7A = 1;
-    v67 = v66->keyboard_4;
-    if ( v67 )
-      v67->field_911 = 1;
-    v68 = Data_Handler_2A5810();
-    ConditionalPointer = GetConditionalPointer(v68);
+    qloc3 = cQloc::GetQloc();
+    if ( qloc3->mouse_0 )
+      qloc3->mouse_0->field_7A = 1;
+    keyboard2 = qloc3->keyboard_4;
+    if ( keyboard2 )
+      keyboard2->field_911 = 1;
+    dataHandler2a5810Ret3 = Data_Handler_2A5810();
+    ConditionalPointer = GetConditionalPointer(dataHandler2a5810Ret3);
     InitTreeAndClone(&v273, (int)ConditionalPointer);
-    v70 = (int *)*v274;
+    v70 = (int *)*Block2;
     v71 = qword_87A6D0;
-    for ( j = v70; j != v274; v70 = j )
+    for ( j = v70; j != Block2; v70 = j )
     {
-      if ( *((_QWORD *)v70 + 3) == v71 )
+      if ( *((uint64_t *)v70 + 3) == v71 )
       {
         v70[6] = 0;
         v70[7] = 0;
@@ -6254,11 +6236,11 @@ LABEL_106:
       FindTreeNextIterator(&j);
     }
     j = &dword_81B5E8[2 * qword_879848];
-    v72 = FindTreeNodeGreaterEqual(&v273, j);
-    v267 = v72;
-    if ( v72 == v274 || *(_QWORD *)j < *((_QWORD *)v72 + 2) )
+    treeNodeGreaterEqual = FindTreeNodeGreaterEqual(&v273, j);
+    v267 = treeNodeGreaterEqual;
+    if ( treeNodeGreaterEqual == Block2 || *(uint64_t *)j < *((uint64_t *)treeNodeGreaterEqual + 2) )
     {
-      L = *(float *)&v274;
+      L = *(float *)&Block2;
       p_L = &L;
     }
     else
@@ -6266,82 +6248,82 @@ LABEL_106:
       p_L = (float *)&v267;
     }
     v74 = *(int **)p_L;
-    if ( v74 == v274 )
+    if ( v74 == Block2 )
     {
 LABEL_137:
-      v79 = cQloc::GetQloc();
-      if ( v79->mouse_0 )
-        v79->mouse_0->field_7A = 0;
-      v80 = v79->keyboard_4;
-      if ( v80 )
-        v80->field_911 = 0;
-      BalancedTree_EraseRange(&v273, &v182, (_DWORD *)*v274, v274);
-      free(v274);
+      qloc4 = cQloc::GetQloc();
+      if ( qloc4->mouse_0 )
+        qloc4->mouse_0->field_7A = 0;
+      keyboard3 = qloc4->keyboard_4;
+      if ( keyboard3 )
+        keyboard3->field_911 = 0;
+      BalancedTree_EraseRange(&v273, &v182, (uint32_t *)*Block2, Block2);
+      free(Block2);
       goto LABEL_142;
     }
     v75 = v74[4];
     v76 = v74[5];
     if ( v75 == 0x40 && !v76 )
     {
-      *((_QWORD *)v74 + 3) = v71;
+      *((uint64_t *)v74 + 3) = v71;
       v264 = 0x40000;
-      v77 = STLMap_LowerBound(&v273, &v184, &v264);
+      sTLMapLowerBoundRet = STLMap_LowerBound(&v273, &v184, &v264);
     }
     else if ( v75 == 0x80000 && !v76 )
     {
-      *((_QWORD *)v74 + 3) = v71;
+      *((uint64_t *)v74 + 3) = v71;
       v191 = 0x400;
-      v77 = STLMap_LowerBound(&v273, &v188, &v191);
+      sTLMapLowerBoundRet = STLMap_LowerBound(&v273, &v188, &v191);
     }
     else
     {
       if ( v75 != 0x100000 || v76 )
         goto LABEL_136;
-      *((_QWORD *)v74 + 3) = v71;
+      *((uint64_t *)v74 + 3) = v71;
       v223 = 0x1000;
-      v77 = STLMap_LowerBound(&v273, &v185, &v223);
+      sTLMapLowerBoundRet = STLMap_LowerBound(&v273, &v185, &v223);
     }
-    v74 = *v77;
+    v74 = *sTLMapLowerBoundRet;
 LABEL_136:
-    *((_QWORD *)v74 + 3) = v71;
-    v78 = Data_Handler_2A5810();
-    ProcessStringKeyData(v78, (int)&v273, 0);
+    *((uint64_t *)v74 + 3) = v71;
+    dataHandler2a5810Ret4 = Data_Handler_2A5810();
+    ProcessStringKeyData(dataHandler2a5810Ret4, (int)&v273, 0);
     goto LABEL_137;
   }
-  v82 = cQloc::GetQloc();
-  if ( v82->mouse_0 )
-    v82->mouse_0->field_7A = 1;
-  v83 = v82->keyboard_4;
-  if ( v83 )
-    v83->field_911 = 1;
-  v294 = (dword_81B65C[2 * (_DWORD)qword_879848] & 0x30 | dword_81B658[2 * (_DWORD)qword_879848] & 0xC00F) != 0;
+  qloc5 = cQloc::GetQloc();
+  if ( qloc5->mouse_0 )
+    qloc5->mouse_0->field_7A = 1;
+  keyboard4 = qloc5->keyboard_4;
+  if ( keyboard4 )
+    keyboard4->field_911 = 1;
+  flag = (dword_81B65C[2 * (uint32_t)qword_879848] & 0x30 | dword_81B658[2 * (uint32_t)qword_879848] & 0xC00F) != 0;
   if ( !pBlock )
   {
-    v84 = (cQlocLocalisedText *)malloc(8u);
-    if ( v84 )
-      v85 = cQlocLocalisedText::cQlocLocalisedText(v84);
+    qlocLocalisedText6 = (cQlocLocalisedText *)malloc(8u);
+    if ( qlocLocalisedText6 )
+      qlocLocalisedText7 = cQlocLocalisedText::cQlocLocalisedText(qlocLocalisedText6);
     else
-      v85 = 0;
-    pBlock = v85;
-    cQlocLocalisedText::sub_4251D0(v85, &NullStr);
+      qlocLocalisedText7 = 0;
+    pBlock = qlocLocalisedText7;
+    cQlocLocalisedText::sub_4251D0(qlocLocalisedText7, &NullStr);
   }
-  v86 = gQlocText;
-  v87 = pBlock;
+  qlocMessageText2 = gQlocText;
+  qlocLocalisedText8 = pBlock;
   if ( !gQlocText )
   {
-    v88 = (cQlocMessageText *)malloc(0x1B0u);
-    if ( v88 )
-      v86 = cQlocMessageText::cQlocMessageText(v88);
+    qlocMessageText3 = (cQlocMessageText *)malloc(0x1B0u);
+    if ( qlocMessageText3 )
+      qlocMessageText2 = cQlocMessageText::cQlocMessageText(qlocMessageText3);
     else
-      v86 = 0;
-    gQlocText = v86;
+      qlocMessageText2 = 0;
+    gQlocText = qlocMessageText2;
   }
-  v89 = (_DWORD *)&v86->field_0;
-  v90 = cQlocLocalisedText::sub_4242D0(v87, "text_press_to_remap");
-  v91 = Calculate_Text_Width_Multilang(v89, v90, 0.22499999);
+  v89 = (uint32_t *)&qlocMessageText2->field_0;
+  sub4242d0Ret3 = cQlocLocalisedText::sub_4242D0(qlocLocalisedText8, "text_press_to_remap");
+  calculateTextWidthMultilangRet = Calculate_Text_Width_Multilang(v89, sub4242d0Ret3, 0.22499999);
   v92 = v89[0x23];
-  L = (512.0 - v91) * 0.5;
-  cQlocMessageText::renderTextWithBounds(v89, &v180, v90, L, 290.0, v92, 0.22499999);
+  L = (512.0 - calculateTextWidthMultilangRet) * 0.5;
+  cQlocMessageText::renderTextWithBounds(v89, &v180, sub4242d0Ret3, L, 290.0, v92, 0.22499999);
   RenderParam1 = UI_getRenderParam1(1);
   RenderParam1[3] = 0.0;
   RenderParam1[4] = 0.0;
@@ -6351,33 +6333,33 @@ LABEL_136:
   RenderParam1[0xB] = 0.16249999;
   if ( strcmp((const char *)&byte_879898, &NullStr) )
   {
-    v94 = cQloc::GetQloc();
-    v95 = cQloc::sub_966210(v94, 2, (char *)&byte_879898);
+    qloc6 = cQloc::GetQloc();
+    v95 = cQloc::sub_966210(qloc6, 2, (char *)&byte_879898);
     v97 = v96;
     if ( GetAsyncKeyState(VK_ESCAPE) < 0 )
     {
       qword_87A6D0 = 0;
       dword_87A6DC = 0;
-      v98 = cQloc::GetQloc();
-      if ( v98->mouse_0 )
-        v98->mouse_0->field_7A = 0;
-      v99 = v98->keyboard_4;
-      if ( v99 )
-        v99->field_911 = 0;
+      qloc7 = cQloc::GetQloc();
+      if ( qloc7->mouse_0 )
+        qloc7->mouse_0->field_7A = 0;
+      keyboard5 = qloc7->keyboard_4;
+      if ( keyboard5 )
+        keyboard5->field_911 = 0;
       return 0xFFFFFFFF;
     }
     LODWORD(v285) = v95;
     HIDWORD(v285) = v97 - 1;
-    if ( (v97 - 1 > 0x7FFFF || v97 - 1 >= 0x7FFFF && v95 || v294)
-      && ((v95 != 0) + v97 != 1 || v95 - 1 > 0x7FFFFFFF || !v294)
+    if ( (v97 - 1 > 0x7FFFF || v97 - 1 >= 0x7FFFF && v95 || flag)
+      && ((v95 != 0) + v97 != 1 || v95 - 1 > 0x7FFFFFFF || !flag)
       && (v97 & v95) != 0xFFFFFFFF )
     {
       PrintBitflagName(__SPAIR64__(v97, v95));
-      v100 = Data_Handler_2A5810();
-      v101 = FindResourceByName(v100, (const char *)&byte_879898);
-      InitTreeAndClone(&v290, (int)v101);
-      v102 = (int *)*v291;
-      v103 = dword_81B658[2 * (_DWORD)qword_879848];
+      dataHandler2a5810Ret5 = Data_Handler_2A5810();
+      resourceByName = FindResourceByName(dataHandler2a5810Ret5, (const char *)&byte_879898);
+      InitTreeAndClone(&v290, (int)resourceByName);
+      v102 = (int *)*Block4;
+      v103 = dword_81B658[2 * (uint32_t)qword_879848];
       j = &dword_81B658[2 * qword_879848];
       v104 = j[1];
       v286 = v102;
@@ -6454,16 +6436,16 @@ LABEL_179:
                 v283 = 0x2000000;
                 v284 = 0;
 LABEL_202:
-                if ( v285 <= 0x1FF00000000LL && v294 )
+                if ( v285 <= 0x1FF00000000LL && flag )
                 {
                   v107 = v286;
-                  if ( v286 != v291 )
+                  if ( v286 != Block4 )
                   {
                     while ( 1 )
                     {
                       v108 = v107[4];
                       v109 = (int *)v107[5];
-                      if ( __PAIR64__((unsigned int)v109, v108) != v295
+                      if ( __PAIR64__((uint32_t)v109, v108) != v295
                         && (v108 != v288 || v109 != v289)
                         && (v108 != v281 || v109 != (int *)v282)
                         && (v108 != v283 || v109 != v284) )
@@ -6471,35 +6453,35 @@ LABEL_202:
                         v110 = v107[6];
                         HIDWORD(v275) = v107[7];
                         if ( v97 & HIDWORD(v275) | v95 & v110
-                          || HIDWORD(v275) & (unsigned int)(__PAIR64__(v97, v95) >> 0x16) | v110 & (v95 << 0xA) )
+                          || HIDWORD(v275) & (uint32_t)(__PAIR64__(v97, v95) >> 0x16) | v110 & (v95 << 0xA) )
                         {
                           break;
                         }
                       }
                       FindTreeNextIterator(&v286);
                       v107 = v286;
-                      if ( v286 == v291 )
+                      if ( v286 == Block4 )
                         goto LABEL_240;
                     }
 LABEL_216:
                     LODWORD(qword_87A6D0) = v95;
                     HIDWORD(qword_87A6D0) = v97;
                     dword_87A6DC = 1;
-                    v111 = cQloc::GetQloc();
-                    cQloc::sub_73F980(v111, 0);
+                    qloc8 = cQloc::GetQloc();
+                    cQloc::sub_73F980(qloc8, 0);
                     v112 = &v290;
 LABEL_217:
-                    std::_Tree<std::_Tmap_traits<unsigned int,TriggerSystem::CTrigger *,std::less<unsigned int>,std::allocator<std::pair<unsigned int const,TriggerSystem::CTrigger *>>,0>>::~_Tree<std::_Tmap_traits<unsigned int,TriggerSystem::CTrigger *,std::less<unsigned int>,std::allocator<std::pair<unsigned int const,TriggerSystem::CTrigger *>>,0>>((int)v112);
+                    std::_Tree<std::_Tmap_traits<uint32_t,TriggerSystem::CTrigger *,std::less<uint32_t>,std::allocator<std::pair<uint32_t const,TriggerSystem::CTrigger *>>,0>>::~_Tree<std::_Tmap_traits<uint32_t,TriggerSystem::CTrigger *,std::less<uint32_t>,std::allocator<std::pair<uint32_t const,TriggerSystem::CTrigger *>>,0>>((int)v112);
                     return 0;
                   }
                 }
                 else
                 {
-                  for ( k = v286; v286 != v291; k = v286 )
+                  for ( k = v286; v286 != Block4; k = v286 )
                   {
                     v114 = k[4];
                     v115 = (int *)k[5];
-                    if ( __PAIR64__((unsigned int)v115, v114) != v295
+                    if ( __PAIR64__((uint32_t)v115, v114) != v295
                       && (v114 != v288 || v115 != v289)
                       && (v114 != 0x20000 || v115)
                       && (v114 != 0x2000 || v115)
@@ -6515,11 +6497,11 @@ LABEL_217:
                   }
                 }
 LABEL_240:
-                v116 = FindTreeNodeGreaterEqual(&v290, j);
-                v268 = v116;
-                if ( v116 == v291 || *(_QWORD *)j < *((_QWORD *)v116 + 2) )
+                treeNodeGreaterEqual2 = FindTreeNodeGreaterEqual(&v290, j);
+                v268 = treeNodeGreaterEqual2;
+                if ( treeNodeGreaterEqual2 == Block4 || *(uint64_t *)j < *((uint64_t *)treeNodeGreaterEqual2 + 2) )
                 {
-                  v266 = v291;
+                  v266 = Block4;
                   v117 = &v266;
                 }
                 else
@@ -6527,7 +6509,7 @@ LABEL_240:
                   v117 = &v268;
                 }
                 v118 = *v117;
-                if ( v118 == v291 )
+                if ( v118 == Block4 )
                   goto LABEL_286;
                 v119 = v118[5];
                 v120 = v118[4];
@@ -6538,7 +6520,7 @@ LABEL_240:
                     v118[6] = v95;
                     v118[7] = v97;
                     v200 = KEY_CK;
-                    v145 = FindOrInsertKeyEntry(&v290, &v200);
+                    keys40 = FindOrInsertKeyEntry(&v290, &v200);
                     goto LABEL_285;
                   }
                   if ( v120 == 0x100000 && !v119 )
@@ -6546,7 +6528,7 @@ LABEL_240:
                     v118[6] = v95;
                     v118[7] = v97;
                     v202 = KEY_ST;
-                    v145 = FindOrInsertKeyEntry(&v290, &v202);
+                    keys40 = FindOrInsertKeyEntry(&v290, &v202);
                     goto LABEL_285;
                   }
                   if ( !v120 && v119 == 0x20 )
@@ -6556,22 +6538,22 @@ LABEL_240:
                       if ( v97 - 0x400 > 0x7FC00 || v97 - 0x400 >= 0x7FC00 && v95 )
                         goto LABEL_286;
                       v206 = 0x2000000000LL;
-                      v149 = FindOrInsertKeyEntry(&v290, &v206);
-                      *(_DWORD *)v149 = v95;
-                      *((_DWORD *)v149 + 1) = v97;
+                      keys44 = FindOrInsertKeyEntry(&v290, &v206);
+                      *(uint32_t *)keys44 = v95;
+                      *((uint32_t *)keys44 + 1) = v97;
                       v204 = 0x1000000000LL;
-                      v145 = FindOrInsertKeyEntry(&v290, &v204);
+                      keys40 = FindOrInsertKeyEntry(&v290, &v204);
                       v95 = __PAIR64__(v97, v95) >> 0xA;
                       v97 >>= 0xA;
                     }
                     else
                     {
                       v210 = 0x2000000000LL;
-                      v148 = FindOrInsertKeyEntry(&v290, &v210);
-                      *(_DWORD *)v148 = v95;
-                      *((_DWORD *)v148 + 1) = v97;
+                      keys43 = FindOrInsertKeyEntry(&v290, &v210);
+                      *(uint32_t *)keys43 = v95;
+                      *((uint32_t *)keys43 + 1) = v97;
                       v208 = 0x1000000000LL;
-                      v145 = FindOrInsertKeyEntry(&v290, &v208);
+                      keys40 = FindOrInsertKeyEntry(&v290, &v208);
                       v97 = __PAIR64__(v97, v95) >> 0x16;
                       v95 <<= 0xA;
                     }
@@ -6587,22 +6569,22 @@ LABEL_240:
                       if ( v97 - 0x400 > 0x7FC00 || v97 - 0x400 >= 0x7FC00 && v95 )
                         goto LABEL_286;
                       v214 = KEY_C_U;
-                      v147 = FindOrInsertKeyEntry(&v290, &v214);
-                      *(_DWORD *)v147 = v95;
-                      *((_DWORD *)v147 + 1) = v97;
+                      keys42 = FindOrInsertKeyEntry(&v290, &v214);
+                      *(uint32_t *)keys42 = v95;
+                      *((uint32_t *)keys42 + 1) = v97;
                       v212 = KEY_C_D;
-                      v145 = FindOrInsertKeyEntry(&v290, &v212);
+                      keys40 = FindOrInsertKeyEntry(&v290, &v212);
                       v95 = __PAIR64__(v97, v95) >> 0xA;
                       v97 >>= 0xA;
                     }
                     else
                     {
                       v218 = KEY_C_U;
-                      v146 = FindOrInsertKeyEntry(&v290, &v218);
-                      *(_DWORD *)v146 = v95;
-                      *((_DWORD *)v146 + 1) = v97;
+                      keys41 = FindOrInsertKeyEntry(&v290, &v218);
+                      *(uint32_t *)keys41 = v95;
+                      *((uint32_t *)keys41 + 1) = v97;
                       v216 = KEY_C_D;
-                      v145 = FindOrInsertKeyEntry(&v290, &v216);
+                      keys40 = FindOrInsertKeyEntry(&v290, &v216);
                       v97 = __PAIR64__(v97, v95) >> 0x16;
                       v95 <<= 0xA;
                     }
@@ -6618,50 +6600,50 @@ LABEL_240:
                       {
                         if ( v285 > 0x1FF00000000LL )
                         {
-                          if ( (unsigned __int64)(qword_87A6D0 - 0x40000000000LL) <= 0x7FC0000000000LL )
+                          if ( (uint64_t)(qword_87A6D0 - 0x40000000000LL) <= 0x7FC0000000000LL )
                           {
                             v254 = KEY_FORWARD;
-                            v133 = FindOrInsertKeyEntry(&v290, &v254);
-                            *(_DWORD *)v133 = v95;
-                            *((_DWORD *)v133 + 1) = v97;
+                            keys32 = FindOrInsertKeyEntry(&v290, &v254);
+                            *(uint32_t *)keys32 = v95;
+                            *((uint32_t *)keys32 + 1) = v97;
                             v252 = KEY_BACK;
                             v295 = __PAIR64__(v97, v95) >> 0xA;
-                            v134 = FindOrInsertKeyEntry(&v290, &v252);
+                            keys33 = FindOrInsertKeyEntry(&v290, &v252);
                             v135 = HIDWORD(v295);
-                            *(_DWORD *)v134 = v295;
-                            *((_DWORD *)v134 + 1) = v135;
+                            *(uint32_t *)keys33 = v295;
+                            *((uint32_t *)keys33 + 1) = v135;
                             v250 = KEY_U;
-                            v136 = FindOrInsertKeyEntry(&v290, &v250);
-                            *(_DWORD *)v136 = v95;
-                            *((_DWORD *)v136 + 1) = v97;
+                            keys34 = FindOrInsertKeyEntry(&v290, &v250);
+                            *(uint32_t *)keys34 = v95;
+                            *((uint32_t *)keys34 + 1) = v97;
                             v248 = KEY_D;
-                            v137 = FindOrInsertKeyEntry(&v290, &v248);
+                            keys35 = FindOrInsertKeyEntry(&v290, &v248);
                             v138 = HIDWORD(v295);
-                            *(_DWORD *)v137 = v295;
-                            *((_DWORD *)v137 + 1) = v138;
+                            *(uint32_t *)keys35 = v295;
+                            *((uint32_t *)keys35 + 1) = v138;
                           }
                         }
                         else
                         {
                           v262 = KEY_FORWARD;
-                          v127 = FindOrInsertKeyEntry(&v290, &v262);
-                          *(_DWORD *)v127 = v95;
-                          *((_DWORD *)v127 + 1) = v97;
+                          keys28 = FindOrInsertKeyEntry(&v290, &v262);
+                          *(uint32_t *)keys28 = v95;
+                          *((uint32_t *)keys28 + 1) = v97;
                           v260 = KEY_BACK;
                           v295 = __PAIR64__(v97, v95) << 0xA;
-                          v128 = FindOrInsertKeyEntry(&v290, &v260);
+                          keys29 = FindOrInsertKeyEntry(&v290, &v260);
                           v129 = HIDWORD(v295);
-                          *(_DWORD *)v128 = v295;
-                          *((_DWORD *)v128 + 1) = v129;
+                          *(uint32_t *)keys29 = v295;
+                          *((uint32_t *)keys29 + 1) = v129;
                           v258 = KEY_U;
-                          v130 = FindOrInsertKeyEntry(&v290, &v258);
-                          *(_DWORD *)v130 = v95;
-                          *((_DWORD *)v130 + 1) = v97;
+                          keys30 = FindOrInsertKeyEntry(&v290, &v258);
+                          *(uint32_t *)keys30 = v95;
+                          *((uint32_t *)keys30 + 1) = v97;
                           v256 = KEY_D;
-                          v131 = FindOrInsertKeyEntry(&v290, &v256);
+                          keys31 = FindOrInsertKeyEntry(&v290, &v256);
                           v132 = HIDWORD(v295);
-                          *(_DWORD *)v131 = v295;
-                          *((_DWORD *)v131 + 1) = v132;
+                          *(uint32_t *)keys31 = v295;
+                          *((uint32_t *)keys31 + 1) = v132;
                         }
                         goto LABEL_286;
                       }
@@ -6673,47 +6655,47 @@ LABEL_252:
                           if ( v97 - 0x400 <= 0x7FC00 && (v97 - 0x400 < 0x7FC00 || !v95) )
                           {
                             v238 = KEY_LEFT;
-                            v139 = FindOrInsertKeyEntry(&v290, &v238);
-                            *(_DWORD *)v139 = v95;
-                            *((_DWORD *)v139 + 1) = v97;
+                            keys36 = FindOrInsertKeyEntry(&v290, &v238);
+                            *(uint32_t *)keys36 = v95;
+                            *((uint32_t *)keys36 + 1) = v97;
                             v236 = KEY_RIGHT;
                             v295 = __PAIR64__(v97, v95) >> 0xA;
-                            v140 = FindOrInsertKeyEntry(&v290, &v236);
+                            keys37 = FindOrInsertKeyEntry(&v290, &v236);
                             v141 = HIDWORD(v295);
-                            *(_DWORD *)v140 = v295;
-                            *((_DWORD *)v140 + 1) = v141;
+                            *(uint32_t *)keys37 = v295;
+                            *((uint32_t *)keys37 + 1) = v141;
                             v224 = KEY_L;
-                            v142 = FindOrInsertKeyEntry(&v290, &v224);
-                            *(_DWORD *)v142 = v95;
-                            *((_DWORD *)v142 + 1) = v97;
+                            keys38 = FindOrInsertKeyEntry(&v290, &v224);
+                            *(uint32_t *)keys38 = v95;
+                            *((uint32_t *)keys38 + 1) = v97;
                             v222 = KEY_R;
-                            v143 = FindOrInsertKeyEntry(&v290, &v222);
+                            keys39 = FindOrInsertKeyEntry(&v290, &v222);
                             v144 = HIDWORD(v295);
-                            *(_DWORD *)v143 = v295;
-                            *((_DWORD *)v143 + 1) = v144;
+                            *(uint32_t *)keys39 = v295;
+                            *((uint32_t *)keys39 + 1) = v144;
                           }
                         }
                         else
                         {
                           v246 = KEY_LEFT;
-                          v121 = FindOrInsertKeyEntry(&v290, &v246);
-                          *(_DWORD *)v121 = v95;
-                          *((_DWORD *)v121 + 1) = v97;
+                          keys24 = FindOrInsertKeyEntry(&v290, &v246);
+                          *(uint32_t *)keys24 = v95;
+                          *((uint32_t *)keys24 + 1) = v97;
                           v244 = KEY_RIGHT;
                           v295 = __PAIR64__(v97, v95) << 0xA;
-                          v122 = FindOrInsertKeyEntry(&v290, &v244);
+                          keys25 = FindOrInsertKeyEntry(&v290, &v244);
                           v123 = HIDWORD(v295);
-                          *(_DWORD *)v122 = v295;
-                          *((_DWORD *)v122 + 1) = v123;
+                          *(uint32_t *)keys25 = v295;
+                          *((uint32_t *)keys25 + 1) = v123;
                           v242 = KEY_L;
-                          v124 = FindOrInsertKeyEntry(&v290, &v242);
-                          *(_DWORD *)v124 = v95;
-                          *((_DWORD *)v124 + 1) = v97;
+                          keys26 = FindOrInsertKeyEntry(&v290, &v242);
+                          *(uint32_t *)keys26 = v95;
+                          *((uint32_t *)keys26 + 1) = v97;
                           v240 = KEY_R;
-                          v125 = FindOrInsertKeyEntry(&v290, &v240);
+                          keys27 = FindOrInsertKeyEntry(&v290, &v240);
                           v126 = HIDWORD(v295);
-                          *(_DWORD *)v125 = v295;
-                          *((_DWORD *)v125 + 1) = v126;
+                          *(uint32_t *)keys27 = v295;
+                          *((uint32_t *)keys27 + 1) = v126;
                         }
                         goto LABEL_286;
                       }
@@ -6725,10 +6707,10 @@ LABEL_252:
                     v118[6] = v95;
                     v118[7] = v97;
                     v220 = KEY_B;
-                    v145 = FindOrInsertKeyEntry(&v290, &v220);
+                    keys40 = FindOrInsertKeyEntry(&v290, &v220);
 LABEL_285:
-                    *(_DWORD *)v145 = v95;
-                    *((_DWORD *)v145 + 1) = v97;
+                    *(uint32_t *)keys40 = v95;
+                    *((uint32_t *)keys40 + 1) = v97;
                     goto LABEL_286;
                   }
                 }
@@ -6737,21 +6719,21 @@ LABEL_276:
                 v118[7] = v97;
 LABEL_286:
                 v298 = 0xF;
-                v297[4] = 0;
-                LOBYTE(v297[0]) = 0;
-                std::wstring::assign(v297, &byte_879898, strlen((const char *)&byte_879898));
-                v150 = Data_Handler_2A5810();
-                ProcessStringKeyData(v150, (int)&v290, v297);
+                Src2[4] = 0;
+                LOBYTE(Src2[0]) = 0;
+                std::wstring::assign(Src2, &byte_879898, strlen((const char *)&byte_879898));
+                dataHandler2a5810Ret6 = Data_Handler_2A5810();
+                ProcessStringKeyData(dataHandler2a5810Ret6, (int)&v290, Src2);
                 if ( v298 >= 0x10 )
-                  free((void *)v297[0]);
-                v151 = cQloc::GetQloc();
-                if ( v151->mouse_0 )
-                  v151->mouse_0->field_7A = 0;
-                v152 = v151->keyboard_4;
-                if ( v152 )
-                  v152->field_911 = 0;
-                BalancedTree_EraseRange(&v290, &v189, (_DWORD *)*v291, v291);
-                free(v291);
+                  free((void *)Src2[0]);
+                qloc9 = cQloc::GetQloc();
+                if ( qloc9->mouse_0 )
+                  qloc9->mouse_0->field_7A = 0;
+                keyboard6 = qloc9->keyboard_4;
+                if ( keyboard6 )
+                  keyboard6->field_911 = 0;
+                BalancedTree_EraseRange(&v290, &v189, (uint32_t *)*Block4, Block4);
+                free(Block4);
                 return 1;
               }
             }
@@ -6785,37 +6767,37 @@ LABEL_199:
     }
     return 0;
   }
-  v153 = cQloc::GetQloc();
-  v154 = cQloc::sub_966210(v153, 0, 0);
+  qloc10 = cQloc::GetQloc();
+  sub966210Ret = cQloc::sub_966210(qloc10, 0, 0);
   v156 = v155;
   if ( GetAsyncKeyState(VK_ESCAPE) < 0 )
   {
     qword_87A6D0 = 0;
     dword_87A6DC = 0;
-    v157 = cQloc::GetQloc();
-    if ( v157->mouse_0 )
-      v157->mouse_0->field_7A = 0;
-    v158 = v157->keyboard_4;
-    if ( v158 )
-      v158->field_911 = 0;
+    qloc11 = cQloc::GetQloc();
+    if ( qloc11->mouse_0 )
+      qloc11->mouse_0->field_7A = 0;
+    keyboard7 = qloc11->keyboard_4;
+    if ( keyboard7 )
+      keyboard7->field_911 = 0;
     return 0;
   }
-  if ( (v156 & v154) == 0xFFFFFFFF || dword_87A6DC || ((unsigned int)&unk_7E0000 & v154) != 0 )
+  if ( (v156 & sub966210Ret) == 0xFFFFFFFF || dword_87A6DC || ((uint32_t)&unk_7E0000 & sub966210Ret) != 0 )
     return 0;
-  v159 = Data_Handler_2A5810();
-  v160 = GetConditionalPointer(v159);
-  InitTreeAndClone(&v278, (int)v160);
-  v161 = (int *)*v279;
+  dataHandler2a5810Ret7 = Data_Handler_2A5810();
+  conditionalPointer = GetConditionalPointer(dataHandler2a5810Ret7);
+  InitTreeAndClone(&v278, (int)conditionalPointer);
+  v161 = (int *)*Block3;
   v280 = v161;
-  if ( v161 != v279 )
+  if ( v161 != Block3 )
   {
     while ( 1 )
     {
-      if ( v161[6] == v154 && v161[7] == v156 )
+      if ( v161[6] == sub966210Ret && v161[7] == v156 )
       {
         v162 = v161[4];
         v163 = v161[5];
-        if ( (v162 != dword_81B5E8[2 * (_DWORD)qword_879848] || v163 != dword_81B5EC[2 * (_DWORD)qword_879848])
+        if ( (v162 != dword_81B5E8[2 * (uint32_t)qword_879848] || v163 != dword_81B5EC[2 * (uint32_t)qword_879848])
           && (v162 != 0x80000000 || v163) )
         {
           break;
@@ -6823,85 +6805,85 @@ LABEL_199:
       }
       FindTreeNextIterator(&v280);
       v161 = v280;
-      if ( v280 == v279 )
+      if ( v280 == Block3 )
         goto LABEL_309;
     }
-    v168 = dword_81B5E8[2 * (_DWORD)qword_879848];
-    v169 = dword_81B5EC[2 * (_DWORD)qword_879848];
+    v168 = dword_81B5E8[2 * (uint32_t)qword_879848];
+    v169 = dword_81B5EC[2 * (uint32_t)qword_879848];
     if ( v168 == 0x80000 && !v169 )
     {
       v196 = 0x400;
       v172 = (int)*STLMap_LowerBound(&v278, &v186, &v196);
-      if ( *(_DWORD *)(v172 + 0x18) == v154 && *(_DWORD *)(v172 + 0x1C) == v156 )
+      if ( *(uint32_t *)(v172 + 0x18) == sub966210Ret && *(uint32_t *)(v172 + 0x1C) == v156 )
         goto LABEL_323;
     }
     else if ( v168 == 0x100000 && !v169 )
     {
       v198 = 0x1000;
       v170 = (int)*STLMap_LowerBound(&v278, &v187, &v198);
-      if ( *(_DWORD *)(v170 + 0x18) == v154 && *(_DWORD *)(v170 + 0x1C) == v156 )
+      if ( *(uint32_t *)(v170 + 0x18) == sub966210Ret && *(uint32_t *)(v170 + 0x1C) == v156 )
       {
 LABEL_323:
-        v171 = cQloc::GetQloc();
-        cQloc::sub_73F980(v171, 0);
-        std::_Tree<std::_Tmap_traits<unsigned int,TriggerSystem::CTrigger *,std::less<unsigned int>,std::allocator<std::pair<unsigned int const,TriggerSystem::CTrigger *>>,0>>::~_Tree<std::_Tmap_traits<unsigned int,TriggerSystem::CTrigger *,std::less<unsigned int>,std::allocator<std::pair<unsigned int const,TriggerSystem::CTrigger *>>,0>>((int)&v278);
+        qloc12 = cQloc::GetQloc();
+        cQloc::sub_73F980(qloc12, 0);
+        std::_Tree<std::_Tmap_traits<uint32_t,TriggerSystem::CTrigger *,std::less<uint32_t>,std::allocator<std::pair<uint32_t const,TriggerSystem::CTrigger *>>,0>>::~_Tree<std::_Tmap_traits<uint32_t,TriggerSystem::CTrigger *,std::less<uint32_t>,std::allocator<std::pair<uint32_t const,TriggerSystem::CTrigger *>>,0>>((int)&v278);
         return 1;
       }
     }
     Key.btn_rep2_38.lo = 0;
     Key.btn_rep2_38.hi = 0;
-    LODWORD(qword_87A6D0) = v154;
+    LODWORD(qword_87A6D0) = sub966210Ret;
     HIDWORD(qword_87A6D0) = v156;
     dword_87A6DC = 1;
-    v173 = cQloc::GetQloc();
-    cQloc::sub_73F980(v173, 0);
+    qloc13 = cQloc::GetQloc();
+    cQloc::sub_73F980(qloc13, 0);
     v112 = &v278;
     goto LABEL_217;
   }
 LABEL_309:
   v164 = *STLMap_LowerBound(&v278, &v284, &dword_81B5E8[2 * qword_879848]);
-  if ( v164 != v279 )
+  if ( v164 != Block3 )
   {
     v165 = v164[4];
     v166 = v164[5];
     if ( v165 == 0x40 && !v166 )
     {
-      v164[6] = v154;
+      v164[6] = sub966210Ret;
       v164[7] = v156;
       v275 = 0x40000;
-      v167 = STLMap_LowerBound(&v278, &v289, &v275);
+      sTLMapLowerBoundRet2 = STLMap_LowerBound(&v278, &v289, &v275);
     }
     else if ( v165 == 0x80000 && !v166 )
     {
-      v164[6] = v154;
+      v164[6] = sub966210Ret;
       v164[7] = v156;
       v192 = 0x400;
-      v167 = STLMap_LowerBound(&v278, (int **)&v285 + 1, &v192);
+      sTLMapLowerBoundRet2 = STLMap_LowerBound(&v278, (int **)&v285 + 1, &v192);
     }
     else
     {
       if ( v165 != 0x100000 || v166 )
         goto LABEL_330;
-      v164[6] = v154;
+      v164[6] = sub966210Ret;
       v164[7] = v156;
       v194 = 0x1000;
-      v167 = STLMap_LowerBound(&v278, (int **)&v282, &v194);
+      sTLMapLowerBoundRet2 = STLMap_LowerBound(&v278, (int **)&v282, &v194);
     }
-    v164 = *v167;
+    v164 = *sTLMapLowerBoundRet2;
 LABEL_330:
-    v164[6] = v154;
+    v164[6] = sub966210Ret;
     v164[7] = v156;
-    v174 = Data_Handler_2A5810();
-    ProcessStringKeyData(v174, (int)&v278, 0);
+    dataHandler2a5810Ret8 = Data_Handler_2A5810();
+    ProcessStringKeyData(dataHandler2a5810Ret8, (int)&v278, 0);
   }
-  v175 = cQloc::GetQloc();
-  if ( v175->mouse_0 )
-    v175->mouse_0->field_7A = 0;
-  v176 = v175->keyboard_4;
-  if ( v176 )
-    v176->field_911 = 0;
-  BalancedTree_EraseRange(&v278, (int *)&v295 + 1, (_DWORD *)*v279, v279);
-  free(v279);
+  qloc14 = cQloc::GetQloc();
+  if ( qloc14->mouse_0 )
+    qloc14->mouse_0->field_7A = 0;
+  keyboard8 = qloc14->keyboard_4;
+  if ( keyboard8 )
+    keyboard8->field_911 = 0;
+  BalancedTree_EraseRange(&v278, (int *)&v295 + 1, (uint32_t *)*Block3, Block3);
+  free(Block3);
   return 1;
 }
 // 3472C0: could not find valid save-restore pair for ebp
@@ -6940,13 +6922,6 @@ LABEL_330:
 // 348EA4: conditional instruction was optimized away because edx.4==0
 // 34847B: variable 'v96' is possibly undefined
 // 349204: variable 'v155' is possibly undefined
-// 81B5E8: using guessed type int dword_81B5E8[];
-// 81B5EC: using guessed type int dword_81B5EC[27];
-// 81B658: using guessed type int dword_81B658[];
-// 81B65C: using guessed type int dword_81B65C[27];
-// 879848: using guessed type __int64 qword_879848;
-// 87A6D0: using guessed type __int64 qword_87A6D0;
-// 87A6DC: using guessed type int dword_87A6DC;
 
 //======================================================================
 // gamepad_menu
@@ -6954,211 +6929,211 @@ LABEL_330:
 // 1.1.0 FO: 0x00349260 | RVA: 0x00349E60 | VA: 0x00749E60 | code: same
 // address taken by: controller_menu
 //======================================================================
-_WORD *__cdecl gamepad_menu(_WORD *a1)
+uint16_t *gamepad_menu(uint16_t *a1)
 {
-  Flags_CONFIG_0 v1; // ecx
-  cQlocMessageText *v2; // eax
-  cQlocMessageText *v3; // eax
-  cQlocLocalisedText *v4; // eax
-  cQlocLocalisedText *v5; // eax
-  cQlocMessageText *v6; // eax
-  cQlocLocalisedText *v7; // edi
-  cQlocMessageText *v8; // eax
-  int v9; // esi
-  char *v10; // eax
-  cQlocLocalisedText *v11; // eax
-  cQlocLocalisedText *v12; // eax
-  char *v13; // ebx
-  cQlocLocalisedText *v14; // eax
-  cQlocLocalisedText *v15; // eax
-  cQlocLocalisedText *v16; // eax
-  cQlocLocalisedText *v17; // eax
-  cQlocMessageText *v18; // eax
-  cQlocLocalisedText *v19; // edi
-  cQlocMessageText *v20; // eax
-  int v21; // esi
-  char *v22; // eax
-  cQlocMessageText *v23; // eax
-  cQlocMessageText *v24; // eax
-  unsigned __int8 v25; // bl
-  cQlocLocalisedText *v26; // eax
-  cQlocLocalisedText *v27; // eax
-  cQlocLocalisedText *v28; // edi
-  cQlocMessageText *v29; // eax
-  _DWORD *v30; // esi
-  char *v31; // edi
-  double v32; // st7
-  uint32_t v33; // ecx
-  cQlocMessageText *v34; // eax
-  cQlocMessageText *v35; // eax
-  float *RenderParam1; // eax
-  LO_KEY_BTN lo; // ecx
-  cQlocMessageText *v38; // eax
-  cQlocMessageText *v39; // eax
-  cQlocMessageText *v40; // eax
-  cQlocMessageText *v41; // eax
-  cQlocMessageText *v42; // eax
-  cQlocMessageText *v43; // eax
-  cQlocMessageText *v44; // eax
-  cQlocMessageText *v45; // eax
-  uint32_t *v46; // edi
-  cQlocMessageText *v47; // ebx
-  int v48; // eax
-  float *v49; // esi
-  cQlocMessageText *v50; // eax
-  cQlocMessageText *v51; // eax
-  int v52; // eax
-  _WORD *result; // eax
-  char v54; // dl
-  uint32_t v55; // ecx
-  uint32_t v56; // edx
-  float a2; // [esp+1Ch] [ebp-8h] BYREF
-  float L; // [esp+20h] [ebp-4h]
-  int savedregs; // [esp+24h] [ebp+0h] BYREF
+  Flags_CONFIG_0 flags_CONFIG;
+  cQlocMessageText *qlocMessageText;
+  cQlocMessageText *qlocMessageText2;
+  cQlocLocalisedText *qlocLocalisedText;
+  cQlocLocalisedText *qlocLocalisedText2;
+  cQlocMessageText *qlocMessageText3;
+  cQlocLocalisedText *qlocLocalisedText3;
+  cQlocMessageText *qlocMessageText4;
+  int qlocMessageText5;
+  char *sub4242d0Ret;
+  cQlocLocalisedText *qlocLocalisedText4;
+  cQlocLocalisedText *qlocLocalisedText5;
+  char *arg4;
+  cQlocLocalisedText *qlocLocalisedText6;
+  cQlocLocalisedText *qlocLocalisedText7;
+  cQlocLocalisedText *qlocLocalisedText8;
+  cQlocLocalisedText *qlocLocalisedText9;
+  cQlocMessageText *qlocMessageText6;
+  cQlocLocalisedText *qlocLocalisedText10;
+  cQlocMessageText *qlocMessageText7;
+  int qlocMessageText8;
+  char *sub4242d0Ret2;
+  cQlocMessageText *qlocMessageText9;
+  cQlocMessageText *qlocMessageText10;
+  uint8_t v25;
+  cQlocLocalisedText *qlocLocalisedText11;
+  cQlocLocalisedText *qlocLocalisedText12;
+  cQlocLocalisedText *qlocLocalisedText13;
+  cQlocMessageText *qlocMessageText11;
+  uint32_t *v30;
+  char *sub4242d0Ret3;
+  double calculateTextWidthMultilangRet;
+  uint32_t v33;
+  cQlocMessageText *qlocMessageText12;
+  cQlocMessageText *qlocMessageText13;
+  float *RenderParam1;
+  LO_KEY_BTN lo;
+  cQlocMessageText *pEmObject;
+  cQlocMessageText *qlocMessageText14;
+  cQlocMessageText *qlocMessageText15;
+  cQlocMessageText *qlocMessageText16;
+  cQlocMessageText *qlocMessageText17;
+  cQlocMessageText *qlocMessageText18;
+  cQlocMessageText *qlocMessageText19;
+  cQlocMessageText *qlocMessageText20;
+  uint32_t *v46;
+  cQlocMessageText *qlocMessageText21;
+  int v48;
+  float *uiGetRenderParam1Ret;
+  cQlocMessageText *qlocMessageText22;
+  cQlocMessageText *qlocMessageText23;
+  int v52;
+  uint16_t *result;
+  char v54;
+  uint32_t level2;
+  uint32_t time2;
+  float a2;
+  float L;
+  int savedregs;
 
   if ( (dword_87A6E4 & 1) == 0 )
   {
-    v1 = pSys->flags_CONFIG_0[0];
+    flags_CONFIG = pSys->flags_CONFIG_0[0];
     dword_87A6E4 |= 1u;
-    byte_87A6E0 = (v1 & 0x8000000) != 0;
+    byte_87A6E0 = (flags_CONFIG & 0x8000000) != 0;
   }
-  v2 = gQlocText;
+  qlocMessageText = gQlocText;
   if ( !gQlocText )
   {
-    v3 = (cQlocMessageText *)malloc(0x1B0u);
-    if ( v3 )
-      v2 = cQlocMessageText::cQlocMessageText(v3);
+    qlocMessageText2 = (cQlocMessageText *)malloc(0x1B0u);
+    if ( qlocMessageText2 )
+      qlocMessageText = cQlocMessageText::cQlocMessageText(qlocMessageText2);
     else
-      v2 = 0;
-    gQlocText = v2;
+      qlocMessageText = 0;
+    gQlocText = qlocMessageText;
   }
-  InitializeUIRenderState((int)v2, 0x78, 1, 0x280, 0, 0x14, 5);
+  InitializeUIRenderState((int)qlocMessageText, 0x78, 1, 0x280, 0, 0x14, 5);
   if ( !pBlock )
   {
-    v4 = (cQlocLocalisedText *)malloc(8u);
-    if ( v4 )
-      v5 = cQlocLocalisedText::cQlocLocalisedText(v4);
+    qlocLocalisedText = (cQlocLocalisedText *)malloc(8u);
+    if ( qlocLocalisedText )
+      qlocLocalisedText2 = cQlocLocalisedText::cQlocLocalisedText(qlocLocalisedText);
     else
-      v5 = 0;
-    pBlock = v5;
-    cQlocLocalisedText::sub_4251D0(v5, &NullStr);
+      qlocLocalisedText2 = 0;
+    pBlock = qlocLocalisedText2;
+    cQlocLocalisedText::sub_4251D0(qlocLocalisedText2, &NullStr);
   }
-  v6 = gQlocText;
-  v7 = pBlock;
+  qlocMessageText3 = gQlocText;
+  qlocLocalisedText3 = pBlock;
   if ( !gQlocText )
   {
-    v8 = (cQlocMessageText *)malloc(0x1B0u);
-    if ( v8 )
-      v6 = cQlocMessageText::cQlocMessageText(v8);
+    qlocMessageText4 = (cQlocMessageText *)malloc(0x1B0u);
+    if ( qlocMessageText4 )
+      qlocMessageText3 = cQlocMessageText::cQlocMessageText(qlocMessageText4);
     else
-      v6 = 0;
-    gQlocText = v6;
+      qlocMessageText3 = 0;
+    gQlocText = qlocMessageText3;
   }
-  v9 = (int)v6;
-  v10 = cQlocLocalisedText::sub_4242D0(v7, "text_button_config");
-  Render_Text_With_Position_Calc(v9, v10, 1);
+  qlocMessageText5 = (int)qlocMessageText3;
+  sub4242d0Ret = cQlocLocalisedText::sub_4242D0(qlocLocalisedText3, "text_button_config");
+  Render_Text_With_Position_Calc(qlocMessageText5, sub4242d0Ret, 1);
   if ( byte_87A6E0 )
   {
     if ( !pBlock )
     {
-      v11 = (cQlocLocalisedText *)malloc(8u);
-      if ( v11 )
-        v12 = cQlocLocalisedText::cQlocLocalisedText(v11);
+      qlocLocalisedText4 = (cQlocLocalisedText *)malloc(8u);
+      if ( qlocLocalisedText4 )
+        qlocLocalisedText5 = cQlocLocalisedText::cQlocLocalisedText(qlocLocalisedText4);
       else
-        v12 = 0;
-      pBlock = v12;
-      cQlocLocalisedText::sub_4251D0(v12, &NullStr);
+        qlocLocalisedText5 = 0;
+      pBlock = qlocLocalisedText5;
+      cQlocLocalisedText::sub_4251D0(qlocLocalisedText5, &NullStr);
     }
-    v13 = cQlocLocalisedText::sub_4242D0(pBlock, "text_on");
+    arg4 = cQlocLocalisedText::sub_4242D0(pBlock, "text_on");
   }
   else
   {
     if ( !pBlock )
     {
-      v14 = (cQlocLocalisedText *)malloc(8u);
-      if ( v14 )
-        v15 = cQlocLocalisedText::cQlocLocalisedText(v14);
+      qlocLocalisedText6 = (cQlocLocalisedText *)malloc(8u);
+      if ( qlocLocalisedText6 )
+        qlocLocalisedText7 = cQlocLocalisedText::cQlocLocalisedText(qlocLocalisedText6);
       else
-        v15 = 0;
-      pBlock = v15;
-      cQlocLocalisedText::sub_4251D0(v15, &NullStr);
+        qlocLocalisedText7 = 0;
+      pBlock = qlocLocalisedText7;
+      cQlocLocalisedText::sub_4251D0(qlocLocalisedText7, &NullStr);
     }
     L = COERCE_FLOAT(cQlocLocalisedText::sub_4242D0(pBlock, "text_off"));
-    v13 = (char *)LODWORD(L);
+    arg4 = (char *)LODWORD(L);
   }
   if ( !pBlock )
   {
-    v16 = (cQlocLocalisedText *)malloc(8u);
-    if ( v16 )
-      v17 = cQlocLocalisedText::cQlocLocalisedText(v16);
+    qlocLocalisedText8 = (cQlocLocalisedText *)malloc(8u);
+    if ( qlocLocalisedText8 )
+      qlocLocalisedText9 = cQlocLocalisedText::cQlocLocalisedText(qlocLocalisedText8);
     else
-      v17 = 0;
-    pBlock = v17;
-    cQlocLocalisedText::sub_4251D0(v17, &NullStr);
+      qlocLocalisedText9 = 0;
+    pBlock = qlocLocalisedText9;
+    cQlocLocalisedText::sub_4251D0(qlocLocalisedText9, &NullStr);
   }
-  v18 = gQlocText;
-  v19 = pBlock;
+  qlocMessageText6 = gQlocText;
+  qlocLocalisedText10 = pBlock;
   if ( !gQlocText )
   {
-    v20 = (cQlocMessageText *)malloc(0x1B0u);
-    if ( v20 )
-      v18 = cQlocMessageText::cQlocMessageText(v20);
+    qlocMessageText7 = (cQlocMessageText *)malloc(0x1B0u);
+    if ( qlocMessageText7 )
+      qlocMessageText6 = cQlocMessageText::cQlocMessageText(qlocMessageText7);
     else
-      v18 = 0;
-    gQlocText = v18;
+      qlocMessageText6 = 0;
+    gQlocText = qlocMessageText6;
   }
-  v21 = (int)v18;
-  v22 = cQlocLocalisedText::sub_4242D0(v19, "text_vibrations");
-  RenderQlocText(v21, v22, v13, COERCE_INT(0.0), 1, 1);
-  v23 = gQlocText;
+  qlocMessageText8 = (int)qlocMessageText6;
+  sub4242d0Ret2 = cQlocLocalisedText::sub_4242D0(qlocLocalisedText10, "text_vibrations");
+  RenderQlocText(qlocMessageText8, sub4242d0Ret2, arg4, COERCE_INT(0.0), 1, 1);
+  qlocMessageText9 = gQlocText;
   if ( !gQlocText )
   {
-    v24 = (cQlocMessageText *)malloc(0x1B0u);
-    if ( v24 )
-      v23 = cQlocMessageText::cQlocMessageText(v24);
+    qlocMessageText10 = (cQlocMessageText *)malloc(0x1B0u);
+    if ( qlocMessageText10 )
+      qlocMessageText9 = cQlocMessageText::cQlocMessageText(qlocMessageText10);
     else
-      v23 = 0;
-    gQlocText = v23;
+      qlocMessageText9 = 0;
+    gQlocText = qlocMessageText9;
   }
-  v25 = v23->field_160;
+  v25 = qlocMessageText9->field_160;
   if ( !pBlock )
   {
-    v26 = (cQlocLocalisedText *)malloc(8u);
-    if ( v26 )
-      v27 = cQlocLocalisedText::cQlocLocalisedText(v26);
+    qlocLocalisedText11 = (cQlocLocalisedText *)malloc(8u);
+    if ( qlocLocalisedText11 )
+      qlocLocalisedText12 = cQlocLocalisedText::cQlocLocalisedText(qlocLocalisedText11);
     else
-      v27 = 0;
-    pBlock = v27;
-    cQlocLocalisedText::sub_4251D0(v27, &NullStr);
-    v23 = gQlocText;
+      qlocLocalisedText12 = 0;
+    pBlock = qlocLocalisedText12;
+    cQlocLocalisedText::sub_4251D0(qlocLocalisedText12, &NullStr);
+    qlocMessageText9 = gQlocText;
   }
-  v28 = pBlock;
-  if ( !v23 )
+  qlocLocalisedText13 = pBlock;
+  if ( !qlocMessageText9 )
   {
-    v29 = (cQlocMessageText *)malloc(0x1B0u);
-    if ( v29 )
-      v23 = cQlocMessageText::cQlocMessageText(v29);
+    qlocMessageText11 = (cQlocMessageText *)malloc(0x1B0u);
+    if ( qlocMessageText11 )
+      qlocMessageText9 = cQlocMessageText::cQlocMessageText(qlocMessageText11);
     else
-      v23 = 0;
-    gQlocText = v23;
+      qlocMessageText9 = 0;
+    gQlocText = qlocMessageText9;
   }
-  v30 = (_DWORD *)&v23->field_0;
-  v31 = cQlocLocalisedText::sub_4242D0(v28, (&off_81B744)[v25]);
-  v32 = Calculate_Text_Width_Multilang(v30, v31, 0.22499999);
+  v30 = (uint32_t *)&qlocMessageText9->field_0;
+  sub4242d0Ret3 = cQlocLocalisedText::sub_4242D0(qlocLocalisedText13, (&off_81B744)[v25]);
+  calculateTextWidthMultilangRet = Calculate_Text_Width_Multilang(v30, sub4242d0Ret3, 0.22499999);
   v33 = v30[0x23];
-  L = (512.0 - v32) * 0.5;
-  cQlocMessageText::renderTextWithBounds(v30, &a2, v31, L, 290.0, v33, 0.22499999);
-  v34 = gQlocText;
+  L = (512.0 - calculateTextWidthMultilangRet) * 0.5;
+  cQlocMessageText::renderTextWithBounds(v30, &a2, sub4242d0Ret3, L, 290.0, v33, 0.22499999);
+  qlocMessageText12 = gQlocText;
   if ( !gQlocText )
   {
-    v35 = (cQlocMessageText *)malloc(0x1B0u);
-    if ( v35 )
-      v34 = cQlocMessageText::cQlocMessageText(v35);
+    qlocMessageText13 = (cQlocMessageText *)malloc(0x1B0u);
+    if ( qlocMessageText13 )
+      qlocMessageText12 = cQlocMessageText::cQlocMessageText(qlocMessageText13);
     else
-      v34 = 0;
-    gQlocText = v34;
+      qlocMessageText12 = 0;
+    gQlocText = qlocMessageText12;
   }
-  Menu_ProcessInput(&v34->field_0, COERCE_FLOAT(&savedregs), 1, 0);
+  Menu_ProcessInput(&qlocMessageText12->field_0, COERCE_FLOAT(&savedregs), 1, 0);
   RenderParam1 = UI_getRenderParam1(1);
   RenderParam1[3] = 0.0;
   RenderParam1[4] = 0.0;
@@ -7169,84 +7144,84 @@ _WORD *__cdecl gamepad_menu(_WORD *a1)
   lo = Key.btn_trg_20.lo;
   if ( (Key.btn_trg_20.lo & LO_KEY_U) != 0 )
   {
-    v38 = gQlocText;
+    pEmObject = gQlocText;
     if ( !gQlocText )
     {
-      v39 = (cQlocMessageText *)malloc(0x1B0u);
-      if ( v39 )
-        v38 = cQlocMessageText::cQlocMessageText(v39);
+      qlocMessageText14 = (cQlocMessageText *)malloc(0x1B0u);
+      if ( qlocMessageText14 )
+        pEmObject = cQlocMessageText::cQlocMessageText(qlocMessageText14);
       else
-        v38 = 0;
-      gQlocText = v38;
+        pEmObject = 0;
+      gQlocText = pEmObject;
     }
-    cEm_ProcessNextFrame(v38);
+    cEm_ProcessNextFrame(pEmObject);
     lo = Key.btn_trg_20.lo;
   }
   if ( (lo & LO_KEY_D) != 0 )
   {
-    v40 = gQlocText;
+    qlocMessageText15 = gQlocText;
     if ( !gQlocText )
     {
-      v41 = (cQlocMessageText *)malloc(0x1B0u);
-      if ( v41 )
-        v40 = cQlocMessageText::cQlocMessageText(v41);
+      qlocMessageText16 = (cQlocMessageText *)malloc(0x1B0u);
+      if ( qlocMessageText16 )
+        qlocMessageText15 = cQlocMessageText::cQlocMessageText(qlocMessageText16);
       else
-        v40 = 0;
-      gQlocText = v40;
+        qlocMessageText15 = 0;
+      gQlocText = qlocMessageText15;
     }
-    UpdateSoundSequencer(v40);
+    UpdateSoundSequencer(qlocMessageText15);
   }
   if ( KeyTrgCheck(KEY_CANCEL) )
   {
     SndCall(0, 0x39u, 0, 0, 0, 0);
-    v42 = gQlocText;
+    qlocMessageText17 = gQlocText;
     if ( !gQlocText )
     {
-      v43 = (cQlocMessageText *)malloc(0x1B0u);
-      if ( v43 )
-        v42 = cQlocMessageText::cQlocMessageText(v43);
+      qlocMessageText18 = (cQlocMessageText *)malloc(0x1B0u);
+      if ( qlocMessageText18 )
+        qlocMessageText17 = cQlocMessageText::cQlocMessageText(qlocMessageText18);
       else
-        v42 = 0;
-      gQlocText = v42;
+        qlocMessageText17 = 0;
+      gQlocText = qlocMessageText17;
     }
-    v42->field_160 = 0;
-    v42->field_168 = 0;
-    v44 = gQlocText;
+    qlocMessageText17->field_160 = 0;
+    qlocMessageText17->field_168 = 0;
+    qlocMessageText19 = gQlocText;
     if ( !gQlocText )
     {
-      v45 = (cQlocMessageText *)malloc(0x1B0u);
-      if ( v45 )
-        v44 = cQlocMessageText::cQlocMessageText(v45);
+      qlocMessageText20 = (cQlocMessageText *)malloc(0x1B0u);
+      if ( qlocMessageText20 )
+        qlocMessageText19 = cQlocMessageText::cQlocMessageText(qlocMessageText20);
       else
-        v44 = 0;
-      gQlocText = v44;
+        qlocMessageText19 = 0;
+      gQlocText = qlocMessageText19;
     }
-    v46 = &v44->field_A4;
-    v47 = v44;
-    v48 = v44->field_A4;
+    v46 = &qlocMessageText19->field_A4;
+    qlocMessageText21 = qlocMessageText19;
+    v48 = qlocMessageText19->field_A4;
     if ( v48 != 0xFFFFFFFF )
     {
-      v49 = UI_getRenderParam1(v48);
-      SetupFadeTransition((int)v49, 2, 1, 0, 0);
-      Audio_Function_580970((int)v49);
+      uiGetRenderParam1Ret = UI_getRenderParam1(v48);
+      SetupFadeTransition((int)uiGetRenderParam1Ret, 2, 1, 0, 0);
+      Audio_Function_580970((int)uiGetRenderParam1Ret);
       *v46 = 0xFFFFFFFF;
     }
-    v47->field_F0[v47->field_170--] = 0;
+    qlocMessageText21->field_F0[qlocMessageText21->field_170--] = 0;
   }
-  v50 = gQlocText;
+  qlocMessageText22 = gQlocText;
   if ( !gQlocText )
   {
-    v51 = (cQlocMessageText *)malloc(0x1B0u);
-    if ( v51 )
-      v50 = cQlocMessageText::cQlocMessageText(v51);
+    qlocMessageText23 = (cQlocMessageText *)malloc(0x1B0u);
+    if ( qlocMessageText23 )
+      qlocMessageText22 = cQlocMessageText::cQlocMessageText(qlocMessageText23);
     else
-      v50 = 0;
-    gQlocText = v50;
+      qlocMessageText22 = 0;
+    gQlocText = qlocMessageText22;
   }
-  v52 = LOBYTE(v50->field_160);
+  v52 = LOBYTE(qlocMessageText22->field_160);
   if ( v52 )
   {
-    result = (_WORD *)(v52 - 1);
+    result = (uint16_t *)(v52 - 1);
     if ( !result )
     {
       v54 = byte_87A6E0;
@@ -7264,10 +7239,10 @@ _WORD *__cdecl gamepad_menu(_WORD *a1)
         result = pSys;
         if ( byte_87A6E0 )
         {
-          v55 = vib_level_1407;
-          v56 = vib_time_1406;
+          level2 = vib_level_1407;
+          time2 = vib_time_1406;
           pSys->flags_CONFIG_0[0] |= CFG_VIBRATION;
-          VibSet(v56, v55, 0, 4u);
+          VibSet(time2, level2, 0, 4u);
           result = &pG->IsDevConsole_0;
           pG->Flags_STOP_0_170 &= ~SPF_VIBRATION;
         }
@@ -7280,148 +7255,147 @@ _WORD *__cdecl gamepad_menu(_WORD *a1)
   }
   else
   {
-    result = (_WORD *)(Key.btn_trg_20.lo & LO_KEY_OK);
+    result = (uint16_t *)(Key.btn_trg_20.lo & LO_KEY_OK);
     if ( (Key.btn_trg_20.lo & LO_KEY_OK) != 0 )
     {
       configurePadType();
-      *(_BYTE *)a1 = 2;
+      *(uint8_t *)a1 = 2;
       a1[1] = 0;
       return a1;
     }
   }
   return result;
 }
-// 87A6E0: using guessed type char byte_87A6E0;
-// 87A6E4: using guessed type int dword_87A6E4;
 
 //======================================================================
 // brightness_menu
 // FO: 0x00348A90 | RVA: 0x00349690 | VA: 0x00749690 | address: VERIFIED
 // 1.1.0 FO: 0x003499C0 | RVA: 0x0034A5C0 | VA: 0x0074A5C0 | code: same
 // called by: OptionScreen::move
+// call: int __usercall brightness_menu@<eax>(OptionScreen *pOpt@<ecx>)
 //======================================================================
-int __usercall brightness_menu@<eax>(OptionScreen *pOpt@<ecx>)
+int brightness_menu(OptionScreen *pOpt)
 {
-  int v1; // ebp
-  OptionScreen *v2; // edi
-  ID_UNIT *v3; // eax
-  ID_UNIT *v4; // eax
-  SYSTEM_SAVE_WORK *v5; // edx
-  LO_KEY_BTN lo; // ecx
-  int v7; // esi
-  uint8_t v8; // al
-  int8_t rno2_2; // cl
-  int8_t v10; // al
-  int v11; // esi
-  float v12; // edi
-  ID_UNIT *v13; // eax
-  int v14; // edx
-  double v15; // st7
-  int v16; // esi
-  ID_UNIT *v17; // eax
-  ID_UNIT *v18; // eax
-  ID_UNIT *v19; // eax
-  ID_UNIT *v20; // eax
-  ID_UNIT *v21; // eax
-  ID_UNIT *v22; // eax
-  ID_UNIT *v23; // edi
-  ID_UNIT *v24; // eax
-  uint8_t v25; // dl
-  ID_UNIT *v26; // ecx
-  OptionScreen *v27; // eax
-  ID_UNIT *v28; // edi
-  ID_UNIT *v29; // eax
-  cQloc *Qloc; // eax
-  cQloc *v31; // eax
-  cQlocMessageText *v32; // eax
-  cQlocMessageText *v33; // eax
-  cQlocLocalisedText *v34; // eax
-  cQlocLocalisedText *v35; // eax
-  cQlocMessageText *v36; // eax
-  cQlocLocalisedText *v37; // edi
-  cQlocMessageText *v38; // eax
-  _DWORD *v39; // esi
-  char *v40; // edi
-  double v41; // st7
-  uint32_t v42; // edx
-  cQlocMessageText *v43; // eax
-  cQlocMessageText *v44; // eax
-  float v46; // [esp+18h] [ebp-94h] BYREF
-  __m128 v47; // [esp+20h] [ebp-8Ch] BYREF
-  OptionScreen *v48; // [esp+34h] [ebp-78h]
-  ID_UNIT *brightness_A; // [esp+38h] [ebp-74h]
-  float v50; // [esp+3Ch] [ebp-70h]
-  int scale; // [esp+44h] [ebp-68h]
-  cQlocMouseState v52; // [esp+48h] [ebp-64h] BYREF
-  Vec v53; // [esp+78h] [ebp-34h] BYREF
-  Vec v54; // [esp+84h] [ebp-28h] BYREF
-  Vec pos0_94; // [esp+90h] [ebp-1Ch] BYREF
-  _DWORD v56[3]; // [esp+A0h] [ebp-Ch] BYREF
-  _UNKNOWN *retaddr; // [esp+ACh] [ebp+0h]
+  int v1;
+  OptionScreen *pOpt2;
+  ID_UNIT *unit;
+  ID_UNIT *unit2;
+  SYSTEM_SAVE_WORK *sys;
+  LO_KEY_BTN lo;
+  int brightness;
+  uint8_t v8;
+  int8_t rno2_2;
+  int8_t v10;
+  int rno2;
+  float v12;
+  ID_UNIT *pParent;
+  int _rno2;
+  double v15;
+  int v16;
+  ID_UNIT *unit3;
+  ID_UNIT *unit4;
+  ID_UNIT *unit5;
+  ID_UNIT *unit6;
+  ID_UNIT *unit7;
+  ID_UNIT *unit8;
+  ID_UNIT *unit9;
+  ID_UNIT *unit10;
+  uint8_t scale2;
+  ID_UNIT *unit11;
+  OptionScreen *optionScreen;
+  ID_UNIT *unit12;
+  ID_UNIT *unit13;
+  cQloc *Qloc;
+  cQloc *qloc;
+  cQlocMessageText *qlocMessageText;
+  cQlocMessageText *qlocMessageText2;
+  cQlocLocalisedText *qlocLocalisedText;
+  cQlocLocalisedText *qlocLocalisedText2;
+  cQlocMessageText *qlocMessageText3;
+  cQlocLocalisedText *qlocLocalisedText3;
+  cQlocMessageText *qlocMessageText4;
+  uint32_t *v39;
+  char *sub4242d0Ret;
+  double calculateTextWidthMultilangRet;
+  uint32_t v42;
+  cQlocMessageText *qlocMessageText5;
+  cQlocMessageText *qlocMessageText6;
+  float v46;
+  __m128 v47;
+  OptionScreen *optionScreen2;
+  ID_UNIT *brightness2;
+  float v50;
+  int scale;
+  cQlocMouseState v52;
+  Vec vec2;
+  Vec vec3;
+  Vec pos02;
+  uint32_t v56[3];
+  _UNKNOWN *retaddr;
 
   v56[0] = v1;
   v56[1] = retaddr;
-  v2 = pOpt;
-  v48 = pOpt;
-  v3 = IDSystem::unitPtr(&IdSys, 7u, IDC_OPTION);
-  v3->pos0_94.y = -150.0;
-  v3->size0_W_DC = 1024.0;
-  v3->size0_H_E0 = 80.0;
+  pOpt2 = pOpt;
+  optionScreen2 = pOpt;
+  unit = IDSystem::unitPtr(&IdSys, 7u, IDC_OPTION);
+  unit->pos0_94.y = -150.0;
+  unit->size0_W_DC = 1024.0;
+  unit->size0_H_E0 = 80.0;
   if ( KeyTrgCheck(KEY_CANCEL) )
   {
     SndCall(0, 0x39u, 0, 0, 0, 0);
-    v4 = IDSystem::unitPtr(&IdSys, 0, IDC_OPTION_BG);
-    v4->rev_flag_8A &= 0xF0u;
-    back_to_top_menu(v2);
+    unit2 = IDSystem::unitPtr(&IdSys, 0, IDC_OPTION_BG);
+    unit2->rev_flag_8A &= 0xF0u;
+    back_to_top_menu(pOpt2);
     return 0;
   }
-  if ( !v2->_rno2_2 )
+  if ( !pOpt2->_rno2_2 )
   {
-    v5 = pSys;
+    sys = pSys;
     lo = Key.btn_trg_20.lo;
-    brightness_A = (ID_UNIT *)pSys->brightness_A;
+    brightness2 = (ID_UNIT *)pSys->brightness_A;
     if ( (Key.btn_trg_20.lo & LO_KEY_L) != 0 )
     {
       --pSys->brightness_A;
-      v5 = pSys;
+      sys = pSys;
       lo = Key.btn_trg_20.lo;
     }
     if ( (lo & LO_KEY_R) != 0 )
     {
-      ++v5->brightness_A;
-      v5 = pSys;
+      ++sys->brightness_A;
+      sys = pSys;
     }
-    v7 = v5->brightness_A;
-    if ( v7 >= MIN_OFS_1414 + DEFAULT_1413 )
+    brightness = sys->brightness_A;
+    if ( brightness >= MIN_OFS_1414 + DEFAULT_1413 )
     {
       v8 = MAX_OFS_1415 + DEFAULT_1413;
-      if ( v7 <= MAX_OFS_1415 + DEFAULT_1413 )
-        v8 = v5->brightness_A;
+      if ( brightness <= MAX_OFS_1415 + DEFAULT_1413 )
+        v8 = sys->brightness_A;
     }
     else
     {
       v8 = MIN_OFS_1414 + DEFAULT_1413;
     }
-    v5->brightness_A = v8;
-    if ( brightness_A != (ID_UNIT *)pSys->brightness_A )
+    sys->brightness_A = v8;
+    if ( brightness2 != (ID_UNIT *)pSys->brightness_A )
       SndCall(0, 0x3Bu, 0, 0, 0, 0);
-    v2 = v48;
+    pOpt2 = optionScreen2;
   }
-  rno2_2 = v2->_rno2_2;
+  rno2_2 = pOpt2->_rno2_2;
   v10 = 0;
-  v11 = rno2_2;
+  rno2 = rno2_2;
   if ( rno2_2 >= 0 )
     v10 = rno2_2 > 0 ? 0 : rno2_2;
-  v2->_rno2_2 = v10;
+  pOpt2->_rno2_2 = v10;
   if ( rno2_2 != v10 )
     SndCall(0, 0x34u, 0, 0, 0, 0);
   LODWORD(v12) = pSys->brightness_A - DEFAULT_1413;
   v50 = v12;
-  *(float *)&v13 = COERCE_FLOAT(IDSystem::unitPtr(&IdSys, 8u, IDC_OPTION));
-  v14 = v48->_rno2_2;
-  brightness_A = v13;
-  if ( v11 != v14 )
-    IDSystem::setTime(&IdSys, v13, 0);
+  *(float *)&pParent = COERCE_FLOAT(IDSystem::unitPtr(&IdSys, 8u, IDC_OPTION));
+  _rno2 = optionScreen2->_rno2_2;
+  brightness2 = pParent;
+  if ( rno2 != _rno2 )
+    IDSystem::setTime(&IdSys, pParent, 0);
   v50 = (float)SLODWORD(v50);
   v15 = v50;
   if ( v50 < 0.0 )
@@ -7430,44 +7404,44 @@ int __usercall brightness_menu@<eax>(OptionScreen *pOpt@<ecx>)
   v16 = (int)v50;
   if ( v12 == 0.0 )
   {
-    v17 = IDSystem::unitPtr(&IdSys, 4u, IDC_OPTION);
-    v17->be_flag_0 &= ~8u;
+    unit3 = IDSystem::unitPtr(&IdSys, 4u, IDC_OPTION);
+    unit3->be_flag_0 &= ~8u;
   }
   else
   {
     if ( SLODWORD(v12) > 0 )
     {
-      v18 = IDSystem::unitPtr(&IdSys, 4u, IDC_OPTION);
-      v18->be_flag_0 &= ~8u;
-      v19 = IDSystem::unitPtr(&IdSys, 5u, IDC_OPTION);
-      v19->be_flag_0 |= 8u;
+      unit4 = IDSystem::unitPtr(&IdSys, 4u, IDC_OPTION);
+      unit4->be_flag_0 &= ~8u;
+      unit5 = IDSystem::unitPtr(&IdSys, 5u, IDC_OPTION);
+      unit5->be_flag_0 |= 8u;
       goto LABEL_29;
     }
-    v20 = IDSystem::unitPtr(&IdSys, 4u, IDC_OPTION);
-    v20->be_flag_0 |= 8u;
+    unit6 = IDSystem::unitPtr(&IdSys, 4u, IDC_OPTION);
+    unit6->be_flag_0 |= 8u;
   }
-  v21 = IDSystem::unitPtr(&IdSys, 5u, IDC_OPTION);
-  v21->be_flag_0 &= ~8u;
+  unit7 = IDSystem::unitPtr(&IdSys, 5u, IDC_OPTION);
+  unit7->be_flag_0 &= ~8u;
 LABEL_29:
   v50 = 0.0;
   do
   {
-    v22 = IDSystem::unitPtr(&IdSys, LOBYTE(v50) + 4, IDC_OPTION);
-    if ( v48->_rno2_2 )
+    unit8 = IDSystem::unitPtr(&IdSys, LOBYTE(v50) + 4, IDC_OPTION);
+    if ( optionScreen2->_rno2_2 )
     {
-      *(_DWORD *)&v22->col0_R_EC = 0xFFFFFFFF;
+      *(uint32_t *)&unit8->col0_R_EC = 0xFFFFFFFF;
     }
     else
     {
-      v23 = brightness_A;
-      scale = (int)brightness_A->col_R_F4;
-      v22->col0_R_EC = scale;
-      scale = (int)v23->col_G_F8;
-      v22->col0_G_ED = scale;
-      scale = (int)v23->col_B_FC;
-      v22->col0_B_EE = scale;
-      scale = (int)v23->col_A_100;
-      v22->col0_A_EF = scale;
+      unit9 = brightness2;
+      scale = (int)brightness2->col_R_F4;
+      unit8->col0_R_EC = scale;
+      scale = (int)unit9->col_G_F8;
+      unit8->col0_G_ED = scale;
+      scale = (int)unit9->col_B_FC;
+      unit8->col0_B_EE = scale;
+      scale = (int)unit9->col_A_100;
+      unit8->col0_A_EF = scale;
     }
     ++LODWORD(v50);
   }
@@ -7477,55 +7451,55 @@ LABEL_29:
   {
     scale = v16 % 0xA;
     v16 /= 0xA;
-    v24 = IDSystem::unitPtr(&IdSys, 3 - LOBYTE(v50), IDC_OPTION);
-    v25 = scale;
-    v26 = v24;
-    v27 = v48;
-    v26->tex_flag_8B |= 2u;
-    v26->texNo_7A = v25;
-    if ( v27->_rno2_2 )
+    unit10 = IDSystem::unitPtr(&IdSys, 3 - LOBYTE(v50), IDC_OPTION);
+    scale2 = scale;
+    unit11 = unit10;
+    optionScreen = optionScreen2;
+    unit11->tex_flag_8B |= 2u;
+    unit11->texNo_7A = scale2;
+    if ( optionScreen->_rno2_2 )
     {
-      *(_DWORD *)&v26->col0_R_EC = 0xFFFFFFFF;
+      *(uint32_t *)&unit11->col0_R_EC = 0xFFFFFFFF;
     }
     else
     {
-      v28 = brightness_A;
-      scale = (int)brightness_A->col_R_F4;
-      v26->col0_R_EC = scale;
-      scale = (int)v28->col_G_F8;
-      v26->col0_G_ED = scale;
-      scale = (int)v28->col_B_FC;
-      v26->col0_B_EE = scale;
-      scale = (int)v28->col_A_100;
-      v26->col0_A_EF = scale;
+      unit12 = brightness2;
+      scale = (int)brightness2->col_R_F4;
+      unit11->col0_R_EC = scale;
+      scale = (int)unit12->col_G_F8;
+      unit11->col0_G_ED = scale;
+      scale = (int)unit12->col_B_FC;
+      unit11->col0_B_EE = scale;
+      scale = (int)unit12->col_A_100;
+      unit11->col0_A_EF = scale;
     }
     ++LODWORD(v50);
   }
   while ( SLODWORD(v50) < 2 );
-  pos0_94 = IDSystem::unitPtr(&IdSys, 9u, IDC_OPTION)->pos0_94;
-  v54 = IDSystem::unitPtr(&IdSys, 0x10u, IDC_OPTION)->pos0_94;
+  pos02 = IDSystem::unitPtr(&IdSys, 9u, IDC_OPTION)->pos0_94;
+  vec3 = IDSystem::unitPtr(&IdSys, 0x10u, IDC_OPTION)->pos0_94;
   *(float *)&scale = (double)(pSys->brightness_A - MIN_OFS_1414 - DEFAULT_1413) / (double)(MAX_OFS_1415 - MIN_OFS_1414);
-  PSVECSubtract(&v54, &pos0_94, &v53);
-  PSVECScale(&v53, &v53, *(float *)&scale);
-  v29 = IDSystem::unitPtr(&IdSys, 1u, IDC_OPTION);
-  PSVECAdd(&pos0_94, &v53, &v29->pos0_94);
-  v50 = pos0_94.x - 2.0;
-  *(float *)&v48 = v54.x + 4.0;
+  PSVECSubtract(&vec3, &pos02, &vec2);
+  PSVECScale(&vec2, &vec2, *(float *)&scale);
+  unit13 = IDSystem::unitPtr(&IdSys, 1u, IDC_OPTION);
+  PSVECAdd(&pos02, &vec2, &unit13->pos0_94);
+  v50 = pos02.x - 2.0;
+  *(float *)&optionScreen2 = vec3.x + 4.0;
   Qloc = cQloc::GetQloc();
   cQloc::transformMouse(Qloc, &v47);
-  brightness_A = (ID_UNIT *)v47.m128_i32[0];
+  brightness2 = (ID_UNIT *)v47.m128_i32[0];
   scale = _mm_shuffle_ps(v47, v47, 0x55).m128_u32[0];
   if ( v50 < (double)v47.m128_f32[0]
-    && *(float *)&v48 > (double)v47.m128_f32[0]
+    && *(float *)&optionScreen2 > (double)v47.m128_f32[0]
     && *(float *)&scale < 78.0
     && *(float *)&scale > 26.0 )
   {
-    v31 = cQloc::GetQloc();
-    cQloc::CopyStateMouse(v31, &v52);
+    qloc = cQloc::GetQloc();
+    cQloc::CopyStateMouse(qloc, &v52);
     if ( (v52.buttonsRaw_hi_18 & 0x200) != 0 )
     {
-      scale = (int)(fabs(pos0_94.x - *(float *)&brightness_A)
-                  / fabs(v54.x - pos0_94.x)
+      scale = (int)(fabs(pos02.x - *(float *)&brightness2)
+                  / fabs(vec3.x - pos02.x)
                   * (double)(MAX_OFS_1415 - MIN_OFS_1414)
                   + (double)MIN_OFS_1414
                   + (double)DEFAULT_1413);
@@ -7533,63 +7507,60 @@ LABEL_29:
     }
   }
   IDSystem::unitPtr(&IdSys, 6u, IDC_OPTION)->be_flag_0 = 0;
-  v32 = gQlocText;
+  qlocMessageText = gQlocText;
   if ( !gQlocText )
   {
-    v33 = (cQlocMessageText *)malloc(0x1B0u);
-    if ( v33 )
-      v32 = cQlocMessageText::cQlocMessageText(v33);
+    qlocMessageText2 = (cQlocMessageText *)malloc(0x1B0u);
+    if ( qlocMessageText2 )
+      qlocMessageText = cQlocMessageText::cQlocMessageText(qlocMessageText2);
     else
-      v32 = 0;
-    gQlocText = v32;
+      qlocMessageText = 0;
+    gQlocText = qlocMessageText;
   }
-  InitializeUIRenderState((int)v32, 0x78, 0xFFFFFFFF, 0, 0, 0x14, 5);
+  InitializeUIRenderState((int)qlocMessageText, 0x78, 0xFFFFFFFF, 0, 0, 0x14, 5);
   if ( !pBlock )
   {
-    v34 = (cQlocLocalisedText *)malloc(8u);
-    if ( v34 )
-      v35 = cQlocLocalisedText::cQlocLocalisedText(v34);
+    qlocLocalisedText = (cQlocLocalisedText *)malloc(8u);
+    if ( qlocLocalisedText )
+      qlocLocalisedText2 = cQlocLocalisedText::cQlocLocalisedText(qlocLocalisedText);
     else
-      v35 = 0;
-    pBlock = v35;
-    cQlocLocalisedText::sub_4251D0(v35, &NullStr);
+      qlocLocalisedText2 = 0;
+    pBlock = qlocLocalisedText2;
+    cQlocLocalisedText::sub_4251D0(qlocLocalisedText2, &NullStr);
   }
-  v36 = gQlocText;
-  v37 = pBlock;
+  qlocMessageText3 = gQlocText;
+  qlocLocalisedText3 = pBlock;
   if ( !gQlocText )
   {
-    v38 = (cQlocMessageText *)malloc(0x1B0u);
-    if ( v38 )
-      v36 = cQlocMessageText::cQlocMessageText(v38);
+    qlocMessageText4 = (cQlocMessageText *)malloc(0x1B0u);
+    if ( qlocMessageText4 )
+      qlocMessageText3 = cQlocMessageText::cQlocMessageText(qlocMessageText4);
     else
-      v36 = 0;
-    gQlocText = v36;
+      qlocMessageText3 = 0;
+    gQlocText = qlocMessageText3;
   }
-  v39 = (_DWORD *)&v36->field_0;
-  v40 = cQlocLocalisedText::sub_4242D0(v37, "text_brightness_tooltip");
-  v41 = Calculate_Text_Width_Multilang(v39, v40, 0.22499999);
+  v39 = (uint32_t *)&qlocMessageText3->field_0;
+  sub4242d0Ret = cQlocLocalisedText::sub_4242D0(qlocLocalisedText3, "text_brightness_tooltip");
+  calculateTextWidthMultilangRet = Calculate_Text_Width_Multilang(v39, sub4242d0Ret, 0.22499999);
   v42 = v39[0x23];
-  *(float *)&scale = (512.0 - v41) * 0.5;
-  cQlocMessageText::renderTextWithBounds(v39, &v46, v40, *(float *)&scale, 290.0, v42, 0.22499999);
-  v43 = gQlocText;
+  *(float *)&scale = (512.0 - calculateTextWidthMultilangRet) * 0.5;
+  cQlocMessageText::renderTextWithBounds(v39, &v46, sub4242d0Ret, *(float *)&scale, 290.0, v42, 0.22499999);
+  qlocMessageText5 = gQlocText;
   if ( !gQlocText )
   {
-    v44 = (cQlocMessageText *)malloc(0x1B0u);
-    if ( v44 )
-      v43 = cQlocMessageText::cQlocMessageText(v44);
+    qlocMessageText6 = (cQlocMessageText *)malloc(0x1B0u);
+    if ( qlocMessageText6 )
+      qlocMessageText5 = cQlocMessageText::cQlocMessageText(qlocMessageText6);
     else
-      v43 = 0;
-    gQlocText = v43;
+      qlocMessageText5 = 0;
+    gQlocText = qlocMessageText5;
   }
-  Menu_ProcessInput(&v43->field_0, COERCE_FLOAT(v56), 1, 1);
+  Menu_ProcessInput(&qlocMessageText5->field_0, COERCE_FLOAT(v56), 1, 1);
   return 0;
 }
 // 34A5C0: could not find valid save-restore pair for ebp
 // 34A7E5: conditional instruction was optimized away because edi.4<0
 // 34A5CC: variable 'v1' is possibly undefined
-// 81B8E0: using guessed type int MAX_OFS_1415;
-// 81B8E4: using guessed type int DEFAULT_1413;
-// 81B8E8: using guessed type int MIN_OFS_1414;
 
 //======================================================================
 // retry_load_menu
@@ -7597,140 +7568,140 @@ LABEL_29:
 // 1.1.0 FO: 0x0034A320 | RVA: 0x0034AF20 | VA: 0x0074AF20 | code: same
 // called by: OptionScreen::move
 //======================================================================
-int __cdecl retry_load_menu(OptionScreen *pOpt)
+int retry_load_menu(OptionScreen *pOpt)
 {
-  int v1; // ebp
-  cQlocMessageText *v2; // eax
-  cQlocMessageText *v3; // eax
-  cQlocMessageText *v4; // eax
-  cQlocMessageText *v5; // eax
-  cQlocLocalisedText *v6; // eax
-  cQlocLocalisedText *v7; // eax
-  cQlocMessageText *v8; // eax
-  cQlocLocalisedText *v9; // edi
-  cQlocMessageText *v10; // eax
-  int v11; // esi
-  char *v12; // eax
-  cQlocLocalisedText *v13; // eax
-  cQlocLocalisedText *v14; // eax
-  cQlocMessageText *v15; // eax
-  cQlocLocalisedText *v16; // edi
-  cQlocMessageText *v17; // eax
-  cQlocLocalisedText *v18; // eax
-  cQlocLocalisedText *v19; // eax
-  cQlocMessageText *v20; // eax
-  int v21; // esi
-  char *v22; // eax
-  cQlocLocalisedText *v23; // eax
-  cQlocLocalisedText *v24; // eax
-  cQlocMessageText *v25; // eax
-  cQlocLocalisedText *v26; // edi
-  cQlocMessageText *v27; // eax
-  int v28; // esi
-  char *v29; // eax
-  cQlocMessageText *v30; // eax
-  cQlocMessageText *v31; // eax
-  cQlocLocalisedText *v32; // eax
-  cQlocLocalisedText *v33; // eax
-  cQlocLocalisedText *v34; // edi
-  cQlocMessageText *v35; // eax
-  _DWORD *v36; // esi
-  char *v37; // edi
-  double v38; // st7
-  uint32_t v39; // ecx
-  float *RenderParam1; // eax
-  int8_t rno3_3; // al
-  LO_KEY_BTN lo; // esi
-  cQlocMessageText *v43; // eax
-  cQlocMessageText *v44; // eax
-  cQlocMessageText *v45; // eax
-  cQlocMessageText *v46; // eax
-  cQlocMessageText *v47; // eax
-  cQlocMessageText *v48; // eax
-  cQlocMessageText *v49; // eax
-  cQlocMessageText *v50; // eax
-  cQlocMessageText *v51; // eax
-  cQlocMessageText *v52; // eax
-  int v53; // eax
-  int v54; // eax
-  OptionScreen *v55; // esi
-  cQloc *Qloc; // eax
-  cQloc *v58; // eax
-  cQlocMessageText *v59; // eax
-  cQlocMessageText *v60; // eax
-  cQlocLocalisedText *v61; // eax
-  cQlocLocalisedText *v62; // eax
-  cQlocLocalisedText *v63; // edi
-  cQlocMessageText *v64; // eax
-  _DWORD *v65; // esi
-  char *v66; // edi
-  double v67; // st7
-  uint32_t v68; // eax
-  cQlocMessageText *v69; // eax
-  cQlocLocalisedText *v70; // eax
-  cQlocLocalisedText *v71; // eax
-  cQlocLocalisedText *v72; // edi
-  cQlocMessageText *v73; // eax
-  _DWORD *v74; // esi
-  char *v75; // edi
-  double v76; // st7
-  uint32_t v77; // edx
-  int v78; // ecx
-  cQlocLocalisedText *v79; // eax
-  cQlocLocalisedText *v80; // eax
-  cQlocLocalisedText *v81; // eax
-  cQlocLocalisedText *v82; // edi
-  cQlocLocalisedText *v83; // eax
-  cQlocLocalisedText *v84; // eax
-  cQlocLocalisedText *v85; // esi
-  const char *v86; // eax
-  cQlocLocalisedText *v87; // eax
-  cQlocLocalisedText *v88; // eax
-  cQlocLocalisedText *v89; // eax
-  cQlocLocalisedText *v90; // edi
-  cQlocLocalisedText *v91; // eax
-  cQlocLocalisedText *v92; // eax
-  cQlocLocalisedText *v93; // esi
-  const char *v94; // eax
-  cQlocMessageText *v95; // eax
-  _DWORD *v96; // esi
-  double v97; // st7
-  uint32_t v98; // edx
-  cQlocMessageText *v99; // eax
-  cQlocMessageText *v100; // eax
-  cQloc *v101; // eax
-  cQlocMessageText *v102; // eax
-  cQlocMessageText *v103; // eax
-  OptionScreen *v104; // edi
-  ID_UNIT *v105; // esi
-  cQlocMessageText *v106; // eax
-  cQlocMessageText *v107; // eax
-  OptionScreen *v108; // esi
-  uint8_t v109; // al
-  uint32_t v110; // eax
-  int i; // esi
-  int j; // esi
-  _BYTE *v113; // [esp+8h] [ebp-C4h]
-  char a7; // [esp+Ch] [ebp-C0h]
-  const char *a7a; // [esp+Ch] [ebp-C0h]
-  const char *a7b; // [esp+Ch] [ebp-C0h]
-  float v117; // [esp+20h] [ebp-ACh] BYREF
-  float v118; // [esp+28h] [ebp-A4h] BYREF
-  float v119; // [esp+30h] [ebp-9Ch] BYREF
-  float v120; // [esp+38h] [ebp-94h] BYREF
-  __m128 v121; // [esp+40h] [ebp-8Ch] BYREF
-  unsigned __int8 v122; // [esp+53h] [ebp-79h]
-  float v123; // [esp+54h] [ebp-78h]
-  float L; // [esp+58h] [ebp-74h]
-  OptionScreen *v125; // [esp+5Ch] [ebp-70h]
-  cQlocMouseState v126; // [esp+60h] [ebp-6Ch] BYREF
-  char v127[44]; // [esp+94h] [ebp-38h] BYREF
-  _DWORD v128[3]; // [esp+C0h] [ebp-Ch] BYREF
-  _UNKNOWN *retaddr; // [esp+CCh] [ebp+0h]
+  int v1;
+  cQlocMessageText *qlocMessageText;
+  cQlocMessageText *qlocMessageText2;
+  cQlocMessageText *qlocMessageText3;
+  cQlocMessageText *qlocMessageText4;
+  cQlocLocalisedText *qlocLocalisedText;
+  cQlocLocalisedText *qlocLocalisedText2;
+  cQlocMessageText *qlocMessageText5;
+  cQlocLocalisedText *qlocLocalisedText3;
+  cQlocMessageText *qlocMessageText6;
+  int qlocMessageText7;
+  char *sub4242d0Ret;
+  cQlocLocalisedText *qlocLocalisedText4;
+  cQlocLocalisedText *qlocLocalisedText5;
+  cQlocMessageText *qlocMessageText8;
+  cQlocLocalisedText *qlocLocalisedText6;
+  cQlocMessageText *qlocMessageText9;
+  cQlocLocalisedText *qlocLocalisedText7;
+  cQlocLocalisedText *qlocLocalisedText8;
+  cQlocMessageText *qlocMessageText10;
+  int qlocMessageText11;
+  char *sub4242d0Ret2;
+  cQlocLocalisedText *qlocLocalisedText9;
+  cQlocLocalisedText *qlocLocalisedText10;
+  cQlocMessageText *qlocMessageText12;
+  cQlocLocalisedText *qlocLocalisedText11;
+  cQlocMessageText *qlocMessageText13;
+  int qlocMessageText14;
+  char *sub4242d0Ret3;
+  cQlocMessageText *qlocMessageText15;
+  cQlocMessageText *qlocMessageText16;
+  cQlocLocalisedText *qlocLocalisedText12;
+  cQlocLocalisedText *qlocLocalisedText13;
+  cQlocLocalisedText *qlocLocalisedText14;
+  cQlocMessageText *qlocMessageText17;
+  uint32_t *v36;
+  char *sub4242d0Ret4;
+  double calculateTextWidthMultilangRet;
+  uint32_t v39;
+  float *RenderParam1;
+  int8_t rno3_3;
+  LO_KEY_BTN lo;
+  cQlocMessageText *pEmObject;
+  cQlocMessageText *qlocMessageText18;
+  cQlocMessageText *qlocMessageText19;
+  cQlocMessageText *qlocMessageText20;
+  cQlocMessageText *qlocMessageText21;
+  cQlocMessageText *qlocMessageText22;
+  cQlocMessageText *qlocMessageText23;
+  cQlocMessageText *qlocMessageText24;
+  cQlocMessageText *qlocMessageText25;
+  cQlocMessageText *qlocMessageText26;
+  int v53;
+  int v54;
+  OptionScreen *pOpt2;
+  cQloc *Qloc;
+  cQloc *qloc;
+  cQlocMessageText *qlocMessageText27;
+  cQlocMessageText *qlocMessageText28;
+  cQlocLocalisedText *qlocLocalisedText15;
+  cQlocLocalisedText *qlocLocalisedText16;
+  cQlocLocalisedText *qlocLocalisedText17;
+  cQlocMessageText *qlocMessageText29;
+  uint32_t *v65;
+  char *sub4242d0Ret5;
+  double calculateTextWidthMultilangRet2;
+  uint32_t v68;
+  cQlocMessageText *qlocMessageText30;
+  cQlocLocalisedText *qlocLocalisedText18;
+  cQlocLocalisedText *qlocLocalisedText19;
+  cQlocLocalisedText *qlocLocalisedText20;
+  cQlocMessageText *qlocMessageText31;
+  uint32_t *v74;
+  char *sub4242d0Ret6;
+  double calculateTextWidthMultilangRet3;
+  uint32_t v77;
+  int v78;
+  cQlocLocalisedText *qlocLocalisedText21;
+  cQlocLocalisedText *qlocLocalisedText22;
+  cQlocLocalisedText *qlocLocalisedText23;
+  cQlocLocalisedText *qlocLocalisedText24;
+  cQlocLocalisedText *qlocLocalisedText25;
+  cQlocLocalisedText *qlocLocalisedText26;
+  cQlocLocalisedText *qlocLocalisedText27;
+  const char *sub4242d0Ret7;
+  cQlocLocalisedText *qlocLocalisedText28;
+  cQlocLocalisedText *qlocLocalisedText29;
+  cQlocLocalisedText *qlocLocalisedText30;
+  cQlocLocalisedText *qlocLocalisedText31;
+  cQlocLocalisedText *qlocLocalisedText32;
+  cQlocLocalisedText *qlocLocalisedText33;
+  cQlocLocalisedText *qlocLocalisedText34;
+  const char *sub4242d0Ret8;
+  cQlocMessageText *qlocMessageText32;
+  uint32_t *v96;
+  double calculateTextWidthMultilangRet4;
+  uint32_t v98;
+  cQlocMessageText *qlocMessageText33;
+  cQlocMessageText *qlocMessageText34;
+  cQloc *qloc2;
+  cQlocMessageText *qlocMessageText35;
+  cQlocMessageText *qlocMessageText36;
+  OptionScreen *optionScreen;
+  ID_UNIT *unit;
+  cQlocMessageText *qlocMessageText37;
+  cQlocMessageText *qlocMessageText38;
+  OptionScreen *optionScreen2;
+  uint8_t v109;
+  uint32_t returnInvalidValueRet;
+  int i;
+  int j;
+  uint8_t *v113;
+  char arg4;
+  const char *a7a;
+  const char *a7b;
+  float v117;
+  float v118;
+  float v119;
+  float v120;
+  __m128 v121;
+  uint8_t v122;
+  float v123;
+  float L;
+  OptionScreen *optionScreen3;
+  cQlocMouseState v126;
+  char Buffer2[44];
+  uint32_t v128[3];
+  _UNKNOWN *retaddr;
 
   v128[0] = v1;
   v128[1] = retaddr;
-  v125 = pOpt;
+  optionScreen3 = pOpt;
   v123 = 0.0;
   do
   {
@@ -7742,175 +7713,175 @@ int __cdecl retry_load_menu(OptionScreen *pOpt)
   while ( SLODWORD(v123) < 5 );
   if ( !uiActive )
     uiActive = 1;
-  v2 = gQlocText;
+  qlocMessageText = gQlocText;
   if ( !gQlocText )
   {
-    v3 = (cQlocMessageText *)malloc(0x1B0u);
-    if ( v3 )
-      v2 = cQlocMessageText::cQlocMessageText(v3);
+    qlocMessageText2 = (cQlocMessageText *)malloc(0x1B0u);
+    if ( qlocMessageText2 )
+      qlocMessageText = cQlocMessageText::cQlocMessageText(qlocMessageText2);
     else
-      v2 = 0;
-    gQlocText = v2;
+      qlocMessageText = 0;
+    gQlocText = qlocMessageText;
   }
-  InitializeUIRenderState((int)v2, 0x78, 1, 0x280, 5u, 0x14, 5);
-  v4 = gQlocText;
+  InitializeUIRenderState((int)qlocMessageText, 0x78, 1, 0x280, 5u, 0x14, 5);
+  qlocMessageText3 = gQlocText;
   if ( !gQlocText )
   {
-    v5 = (cQlocMessageText *)malloc(0x1B0u);
-    if ( v5 )
-      v4 = cQlocMessageText::cQlocMessageText(v5);
+    qlocMessageText4 = (cQlocMessageText *)malloc(0x1B0u);
+    if ( qlocMessageText4 )
+      qlocMessageText3 = cQlocMessageText::cQlocMessageText(qlocMessageText4);
     else
-      v4 = 0;
-    gQlocText = v4;
+      qlocMessageText3 = 0;
+    gQlocText = qlocMessageText3;
   }
-  v4->unk_7C[8] = 1;
+  qlocMessageText3->unk_7C[8] = 1;
   if ( !pBlock )
   {
-    v6 = (cQlocLocalisedText *)malloc(8u);
-    if ( v6 )
-      v7 = cQlocLocalisedText::cQlocLocalisedText(v6);
+    qlocLocalisedText = (cQlocLocalisedText *)malloc(8u);
+    if ( qlocLocalisedText )
+      qlocLocalisedText2 = cQlocLocalisedText::cQlocLocalisedText(qlocLocalisedText);
     else
-      v7 = 0;
-    pBlock = v7;
-    cQlocLocalisedText::sub_4251D0(v7, &NullStr);
+      qlocLocalisedText2 = 0;
+    pBlock = qlocLocalisedText2;
+    cQlocLocalisedText::sub_4251D0(qlocLocalisedText2, &NullStr);
   }
-  v8 = gQlocText;
-  v9 = pBlock;
+  qlocMessageText5 = gQlocText;
+  qlocLocalisedText3 = pBlock;
   if ( !gQlocText )
   {
-    v10 = (cQlocMessageText *)malloc(0x1B0u);
-    if ( v10 )
-      v8 = cQlocMessageText::cQlocMessageText(v10);
+    qlocMessageText6 = (cQlocMessageText *)malloc(0x1B0u);
+    if ( qlocMessageText6 )
+      qlocMessageText5 = cQlocMessageText::cQlocMessageText(qlocMessageText6);
     else
-      v8 = 0;
-    gQlocText = v8;
+      qlocMessageText5 = 0;
+    gQlocText = qlocMessageText5;
   }
-  v11 = (int)v8;
-  v12 = cQlocLocalisedText::sub_4242D0(v9, off_81B768);
-  Render_Text_With_Position_Calc(v11, v12, 1);
+  qlocMessageText7 = (int)qlocMessageText5;
+  sub4242d0Ret = cQlocLocalisedText::sub_4242D0(qlocLocalisedText3, off_81B768);
+  Render_Text_With_Position_Calc(qlocMessageText7, sub4242d0Ret, 1);
   if ( (pG->Flags_SYSTEM_0_54 & (SYS_OMAKE_ADA_GAME|SYS_OMAKE_ETC_GAME)) != 0 )
   {
     if ( !pBlock )
     {
-      v18 = (cQlocLocalisedText *)malloc(8u);
-      if ( v18 )
-        v19 = cQlocLocalisedText::cQlocLocalisedText(v18);
+      qlocLocalisedText7 = (cQlocLocalisedText *)malloc(8u);
+      if ( qlocLocalisedText7 )
+        qlocLocalisedText8 = cQlocLocalisedText::cQlocLocalisedText(qlocLocalisedText7);
       else
-        v19 = 0;
-      pBlock = v19;
-      cQlocLocalisedText::sub_4251D0(v19, &NullStr);
+        qlocLocalisedText8 = 0;
+      pBlock = qlocLocalisedText8;
+      cQlocLocalisedText::sub_4251D0(qlocLocalisedText8, &NullStr);
     }
-    v15 = gQlocText;
-    v16 = pBlock;
+    qlocMessageText8 = gQlocText;
+    qlocLocalisedText6 = pBlock;
     if ( !gQlocText )
     {
-      v20 = (cQlocMessageText *)malloc(0x1B0u);
-      if ( v20 )
-        v15 = cQlocMessageText::cQlocMessageText(v20);
+      qlocMessageText10 = (cQlocMessageText *)malloc(0x1B0u);
+      if ( qlocMessageText10 )
+        qlocMessageText8 = cQlocMessageText::cQlocMessageText(qlocMessageText10);
       else
-        v15 = 0;
-      gQlocText = v15;
+        qlocMessageText8 = 0;
+      gQlocText = qlocMessageText8;
     }
-    a7 = 0;
+    arg4 = 0;
     v113 = off_81B76C;
   }
   else
   {
     if ( !pBlock )
     {
-      v13 = (cQlocLocalisedText *)malloc(8u);
-      if ( v13 )
-        v14 = cQlocLocalisedText::cQlocLocalisedText(v13);
+      qlocLocalisedText4 = (cQlocLocalisedText *)malloc(8u);
+      if ( qlocLocalisedText4 )
+        qlocLocalisedText5 = cQlocLocalisedText::cQlocLocalisedText(qlocLocalisedText4);
       else
-        v14 = 0;
-      pBlock = v14;
-      cQlocLocalisedText::sub_4251D0(v14, &NullStr);
+        qlocLocalisedText5 = 0;
+      pBlock = qlocLocalisedText5;
+      cQlocLocalisedText::sub_4251D0(qlocLocalisedText5, &NullStr);
     }
-    v15 = gQlocText;
-    v16 = pBlock;
+    qlocMessageText8 = gQlocText;
+    qlocLocalisedText6 = pBlock;
     if ( !gQlocText )
     {
-      v17 = (cQlocMessageText *)malloc(0x1B0u);
-      if ( v17 )
+      qlocMessageText9 = (cQlocMessageText *)malloc(0x1B0u);
+      if ( qlocMessageText9 )
       {
-        v15 = cQlocMessageText::cQlocMessageText(v17);
-        a7 = 1;
-        gQlocText = v15;
+        qlocMessageText8 = cQlocMessageText::cQlocMessageText(qlocMessageText9);
+        arg4 = 1;
+        gQlocText = qlocMessageText8;
         v113 = off_81B76C;
         goto LABEL_47;
       }
-      v15 = 0;
+      qlocMessageText8 = 0;
       gQlocText = 0;
     }
-    a7 = 1;
+    arg4 = 1;
     v113 = off_81B76C;
   }
 LABEL_47:
-  v21 = (int)v15;
-  v22 = cQlocLocalisedText::sub_4242D0(v16, v113);
-  Render_Text_With_Position_Calc(v21, v22, a7);
+  qlocMessageText11 = (int)qlocMessageText8;
+  sub4242d0Ret2 = cQlocLocalisedText::sub_4242D0(qlocLocalisedText6, v113);
+  Render_Text_With_Position_Calc(qlocMessageText11, sub4242d0Ret2, arg4);
   if ( !pBlock )
   {
-    v23 = (cQlocLocalisedText *)malloc(8u);
-    if ( v23 )
-      v24 = cQlocLocalisedText::cQlocLocalisedText(v23);
+    qlocLocalisedText9 = (cQlocLocalisedText *)malloc(8u);
+    if ( qlocLocalisedText9 )
+      qlocLocalisedText10 = cQlocLocalisedText::cQlocLocalisedText(qlocLocalisedText9);
     else
-      v24 = 0;
-    pBlock = v24;
-    cQlocLocalisedText::sub_4251D0(v24, &NullStr);
+      qlocLocalisedText10 = 0;
+    pBlock = qlocLocalisedText10;
+    cQlocLocalisedText::sub_4251D0(qlocLocalisedText10, &NullStr);
   }
-  v25 = gQlocText;
-  v26 = pBlock;
+  qlocMessageText12 = gQlocText;
+  qlocLocalisedText11 = pBlock;
   if ( !gQlocText )
   {
-    v27 = (cQlocMessageText *)malloc(0x1B0u);
-    if ( v27 )
-      v25 = cQlocMessageText::cQlocMessageText(v27);
+    qlocMessageText13 = (cQlocMessageText *)malloc(0x1B0u);
+    if ( qlocMessageText13 )
+      qlocMessageText12 = cQlocMessageText::cQlocMessageText(qlocMessageText13);
     else
-      v25 = 0;
-    gQlocText = v25;
+      qlocMessageText12 = 0;
+    gQlocText = qlocMessageText12;
   }
-  v28 = (int)v25;
-  v29 = cQlocLocalisedText::sub_4242D0(v26, off_81B770);
-  Render_Text_With_Position_Calc(v28, v29, 1);
-  v30 = gQlocText;
+  qlocMessageText14 = (int)qlocMessageText12;
+  sub4242d0Ret3 = cQlocLocalisedText::sub_4242D0(qlocLocalisedText11, off_81B770);
+  Render_Text_With_Position_Calc(qlocMessageText14, sub4242d0Ret3, 1);
+  qlocMessageText15 = gQlocText;
   if ( !gQlocText )
   {
-    v31 = (cQlocMessageText *)malloc(0x1B0u);
-    if ( v31 )
-      v30 = cQlocMessageText::cQlocMessageText(v31);
+    qlocMessageText16 = (cQlocMessageText *)malloc(0x1B0u);
+    if ( qlocMessageText16 )
+      qlocMessageText15 = cQlocMessageText::cQlocMessageText(qlocMessageText16);
     else
-      v30 = 0;
-    gQlocText = v30;
+      qlocMessageText15 = 0;
+    gQlocText = qlocMessageText15;
   }
-  v122 = v30->field_160;
+  v122 = qlocMessageText15->field_160;
   if ( !pBlock )
   {
-    v32 = (cQlocLocalisedText *)malloc(8u);
-    if ( v32 )
-      v33 = cQlocLocalisedText::cQlocLocalisedText(v32);
+    qlocLocalisedText12 = (cQlocLocalisedText *)malloc(8u);
+    if ( qlocLocalisedText12 )
+      qlocLocalisedText13 = cQlocLocalisedText::cQlocLocalisedText(qlocLocalisedText12);
     else
-      v33 = 0;
-    pBlock = v33;
-    cQlocLocalisedText::sub_4251D0(v33, &NullStr);
-    v30 = gQlocText;
+      qlocLocalisedText13 = 0;
+    pBlock = qlocLocalisedText13;
+    cQlocLocalisedText::sub_4251D0(qlocLocalisedText13, &NullStr);
+    qlocMessageText15 = gQlocText;
   }
-  v34 = pBlock;
-  if ( !v30 )
+  qlocLocalisedText14 = pBlock;
+  if ( !qlocMessageText15 )
   {
-    v35 = (cQlocMessageText *)malloc(0x1B0u);
-    if ( v35 )
-      v30 = cQlocMessageText::cQlocMessageText(v35);
+    qlocMessageText17 = (cQlocMessageText *)malloc(0x1B0u);
+    if ( qlocMessageText17 )
+      qlocMessageText15 = cQlocMessageText::cQlocMessageText(qlocMessageText17);
     else
-      v30 = 0;
-    gQlocText = v30;
+      qlocMessageText15 = 0;
+    gQlocText = qlocMessageText15;
   }
-  v36 = (_DWORD *)&v30->field_0;
-  v37 = cQlocLocalisedText::sub_4242D0(v34, (&off_81B774)[v122]);
-  v38 = Calculate_Text_Width_Multilang(v36, v37, 0.22499999);
+  v36 = (uint32_t *)&qlocMessageText15->field_0;
+  sub4242d0Ret4 = cQlocLocalisedText::sub_4242D0(qlocLocalisedText14, (&off_81B774)[v122]);
+  calculateTextWidthMultilangRet = Calculate_Text_Width_Multilang(v36, sub4242d0Ret4, 0.22499999);
   v39 = v36[0x23];
-  L = (512.0 - v38) * 0.5;
-  cQlocMessageText::renderTextWithBounds(v36, &v118, v37, L, 290.0, v39, 0.22499999);
+  L = (512.0 - calculateTextWidthMultilangRet) * 0.5;
+  cQlocMessageText::renderTextWithBounds(v36, &v118, sub4242d0Ret4, L, 290.0, v39, 0.22499999);
   IDSystem::kill(&IdSys, 0xFFu, IDC_OPTION);
   RenderParam1 = UI_getRenderParam1(1);
   RenderParam1[3] = 0.0;
@@ -7919,130 +7890,130 @@ LABEL_47:
   RenderParam1[6] = 0.75;
   RenderParam1[0xA] = 0.64999998;
   RenderParam1[0xB] = 0.16249999;
-  rno3_3 = v125->_rno3_3;
+  rno3_3 = optionScreen3->_rno3_3;
   if ( !rno3_3 )
   {
     lo = Key.btn_trg_20.lo;
     if ( (Key.btn_trg_20.lo & 0x1000000) != 0 )
     {
-      v43 = gQlocText;
+      pEmObject = gQlocText;
       if ( !gQlocText )
       {
-        v44 = (cQlocMessageText *)malloc(0x1B0u);
-        if ( v44 )
-          v43 = cQlocMessageText::cQlocMessageText(v44);
+        qlocMessageText18 = (cQlocMessageText *)malloc(0x1B0u);
+        if ( qlocMessageText18 )
+          pEmObject = cQlocMessageText::cQlocMessageText(qlocMessageText18);
         else
-          v43 = 0;
-        gQlocText = v43;
+          pEmObject = 0;
+        gQlocText = pEmObject;
       }
-      cEm_ProcessNextFrame(v43);
+      cEm_ProcessNextFrame(pEmObject);
       lo = Key.btn_trg_20.lo;
     }
     if ( (lo & 0x2000000) != 0 )
     {
-      v45 = gQlocText;
+      qlocMessageText19 = gQlocText;
       if ( !gQlocText )
       {
-        v46 = (cQlocMessageText *)malloc(0x1B0u);
-        if ( v46 )
-          v45 = cQlocMessageText::cQlocMessageText(v46);
+        qlocMessageText20 = (cQlocMessageText *)malloc(0x1B0u);
+        if ( qlocMessageText20 )
+          qlocMessageText19 = cQlocMessageText::cQlocMessageText(qlocMessageText20);
         else
-          v45 = 0;
-        gQlocText = v45;
+          qlocMessageText19 = 0;
+        gQlocText = qlocMessageText19;
       }
-      UpdateSoundSequencer(v45);
+      UpdateSoundSequencer(qlocMessageText19);
       lo = Key.btn_trg_20.lo;
     }
-    v47 = gQlocText;
+    qlocMessageText21 = gQlocText;
     if ( (pG->Flags_SYSTEM_0_54 & (SYS_OMAKE_ADA_GAME|SYS_OMAKE_ETC_GAME)) != 0 )
     {
       if ( !gQlocText )
       {
-        v48 = (cQlocMessageText *)malloc(0x1B0u);
-        if ( v48 )
+        qlocMessageText22 = (cQlocMessageText *)malloc(0x1B0u);
+        if ( qlocMessageText22 )
         {
-          v47 = cQlocMessageText::cQlocMessageText(v48);
+          qlocMessageText21 = cQlocMessageText::cQlocMessageText(qlocMessageText22);
           lo = Key.btn_trg_20.lo;
         }
         else
         {
-          v47 = 0;
+          qlocMessageText21 = 0;
         }
-        gQlocText = v47;
+        gQlocText = qlocMessageText21;
       }
-      if ( LOBYTE(v47->field_160) == 1 )
+      if ( LOBYTE(qlocMessageText21->field_160) == 1 )
       {
         if ( (lo & 0x1000000) != 0 )
         {
-          v47->field_160 = 0;
-          v47 = gQlocText;
+          qlocMessageText21->field_160 = 0;
+          qlocMessageText21 = gQlocText;
           lo = Key.btn_trg_20.lo;
         }
         if ( (lo & 0x2000000) != 0 )
         {
-          if ( !v47 )
+          if ( !qlocMessageText21 )
           {
-            v49 = (cQlocMessageText *)malloc(0x1B0u);
-            if ( v49 )
-              v47 = cQlocMessageText::cQlocMessageText(v49);
+            qlocMessageText23 = (cQlocMessageText *)malloc(0x1B0u);
+            if ( qlocMessageText23 )
+              qlocMessageText21 = cQlocMessageText::cQlocMessageText(qlocMessageText23);
             else
-              v47 = 0;
-            gQlocText = v47;
+              qlocMessageText21 = 0;
+            gQlocText = qlocMessageText21;
           }
-          v47->field_160 = 2;
-          v47 = gQlocText;
+          qlocMessageText21->field_160 = 2;
+          qlocMessageText21 = gQlocText;
         }
       }
     }
-    if ( !v47 )
+    if ( !qlocMessageText21 )
     {
-      v50 = (cQlocMessageText *)malloc(0x1B0u);
-      if ( v50 )
-        v47 = cQlocMessageText::cQlocMessageText(v50);
+      qlocMessageText24 = (cQlocMessageText *)malloc(0x1B0u);
+      if ( qlocMessageText24 )
+        qlocMessageText21 = cQlocMessageText::cQlocMessageText(qlocMessageText24);
       else
-        v47 = 0;
-      gQlocText = v47;
+        qlocMessageText21 = 0;
+      gQlocText = qlocMessageText21;
     }
-    Menu_ProcessInput(&v47->field_0, COERCE_FLOAT(v128), 1, 0);
+    Menu_ProcessInput(&qlocMessageText21->field_0, COERCE_FLOAT(v128), 1, 0);
     if ( (Key.btn_trg_20.lo & 0x80000000) != 0 )
     {
-      v51 = gQlocText;
+      qlocMessageText25 = gQlocText;
       if ( !gQlocText )
       {
-        v52 = (cQlocMessageText *)malloc(0x1B0u);
-        if ( v52 )
-          v51 = cQlocMessageText::cQlocMessageText(v52);
+        qlocMessageText26 = (cQlocMessageText *)malloc(0x1B0u);
+        if ( qlocMessageText26 )
+          qlocMessageText25 = cQlocMessageText::cQlocMessageText(qlocMessageText26);
         else
-          v51 = 0;
-        gQlocText = v51;
+          qlocMessageText25 = 0;
+        gQlocText = qlocMessageText25;
       }
-      v53 = LOBYTE(v51->field_160);
+      v53 = LOBYTE(qlocMessageText25->field_160);
       if ( !v53 )
         goto LABEL_117;
       v54 = v53 - 1;
       if ( !v54 )
       {
-        v55 = v125;
-        *(_WORD *)&v125->_rno3_3 = 5;
+        pOpt2 = optionScreen3;
+        *(uint16_t *)&optionScreen3->_rno3_3 = 5;
         SndCall(0, 0x36u, 0, 0, 0, 0);
         goto LABEL_121;
       }
       if ( v54 == 1 )
       {
 LABEL_117:
-        v55 = v125;
-        v125->_rno3_3 = 1;
+        pOpt2 = optionScreen3;
+        optionScreen3->_rno3_3 = 1;
         yes_1397 = 1;
         SndCall(0, 0x37u, 0, 0, 0, 0);
         goto LABEL_121;
       }
     }
-    v55 = v125;
+    pOpt2 = optionScreen3;
 LABEL_121:
     if ( KeyTrgCheck(KEY_CANCEL) )
     {
       SndCall(0, 0x39u, 0, 0, 0, 0);
-      back_to_top_menu(v55);
+      back_to_top_menu(pOpt2);
       return 0;
     }
     return 1;
@@ -8053,99 +8024,99 @@ LABEL_121:
     {
       Qloc = cQloc::GetQloc();
       cQloc::renderMouse(Qloc);
-      v58 = cQloc::GetQloc();
-      cQloc::transformMouse(v58, &v121);
+      qloc = cQloc::GetQloc();
+      cQloc::transformMouse(qloc, &v121);
       v123 = v121.m128_f32[0];
       L = _mm_shuffle_ps(v121, v121, 0x55).m128_f32[0];
       if ( L < -120.0 )
         yes_1397 = v123 > 0.0;
     }
-    v59 = gQlocText;
+    qlocMessageText27 = gQlocText;
     if ( !gQlocText )
     {
-      v60 = (cQlocMessageText *)malloc(0x1B0u);
-      if ( v60 )
-        v59 = cQlocMessageText::cQlocMessageText(v60);
+      qlocMessageText28 = (cQlocMessageText *)malloc(0x1B0u);
+      if ( qlocMessageText28 )
+        qlocMessageText27 = cQlocMessageText::cQlocMessageText(qlocMessageText28);
       else
-        v59 = 0;
-      gQlocText = v59;
+        qlocMessageText27 = 0;
+      gQlocText = qlocMessageText27;
     }
-    if ( !LOBYTE(v59->field_160) )
+    if ( !LOBYTE(qlocMessageText27->field_160) )
     {
       if ( !pBlock )
       {
-        v61 = (cQlocLocalisedText *)malloc(8u);
-        if ( v61 )
-          v62 = cQlocLocalisedText::cQlocLocalisedText(v61);
+        qlocLocalisedText15 = (cQlocLocalisedText *)malloc(8u);
+        if ( qlocLocalisedText15 )
+          qlocLocalisedText16 = cQlocLocalisedText::cQlocLocalisedText(qlocLocalisedText15);
         else
-          v62 = 0;
-        pBlock = v62;
-        cQlocLocalisedText::sub_4251D0(v62, &NullStr);
-        v59 = gQlocText;
+          qlocLocalisedText16 = 0;
+        pBlock = qlocLocalisedText16;
+        cQlocLocalisedText::sub_4251D0(qlocLocalisedText16, &NullStr);
+        qlocMessageText27 = gQlocText;
       }
-      v63 = pBlock;
-      if ( !v59 )
+      qlocLocalisedText17 = pBlock;
+      if ( !qlocMessageText27 )
       {
-        v64 = (cQlocMessageText *)malloc(0x1B0u);
-        if ( v64 )
-          v59 = cQlocMessageText::cQlocMessageText(v64);
+        qlocMessageText29 = (cQlocMessageText *)malloc(0x1B0u);
+        if ( qlocMessageText29 )
+          qlocMessageText27 = cQlocMessageText::cQlocMessageText(qlocMessageText29);
         else
-          v59 = 0;
-        gQlocText = v59;
+          qlocMessageText27 = 0;
+        gQlocText = qlocMessageText27;
       }
-      v65 = (_DWORD *)&v59->field_0;
-      v66 = cQlocLocalisedText::sub_4242D0(v63, "text_restart_game");
-      v67 = Calculate_Text_Width_Multilang(v65, v66, 0.22499999);
+      v65 = (uint32_t *)&qlocMessageText27->field_0;
+      sub4242d0Ret5 = cQlocLocalisedText::sub_4242D0(qlocLocalisedText17, "text_restart_game");
+      calculateTextWidthMultilangRet2 = Calculate_Text_Width_Multilang(v65, sub4242d0Ret5, 0.22499999);
       v68 = v65[0x23];
-      L = (512.0 - v67) * 0.5;
-      cQlocMessageText::renderTextWithBounds(v65, &v120, v66, L, 302.0, v68, 0.22499999);
-      v59 = gQlocText;
+      L = (512.0 - calculateTextWidthMultilangRet2) * 0.5;
+      cQlocMessageText::renderTextWithBounds(v65, &v120, sub4242d0Ret5, L, 302.0, v68, 0.22499999);
+      qlocMessageText27 = gQlocText;
     }
-    if ( !v59 )
+    if ( !qlocMessageText27 )
     {
-      v69 = (cQlocMessageText *)malloc(0x1B0u);
-      if ( v69 )
-        v59 = cQlocMessageText::cQlocMessageText(v69);
+      qlocMessageText30 = (cQlocMessageText *)malloc(0x1B0u);
+      if ( qlocMessageText30 )
+        qlocMessageText27 = cQlocMessageText::cQlocMessageText(qlocMessageText30);
       else
-        v59 = 0;
-      gQlocText = v59;
+        qlocMessageText27 = 0;
+      gQlocText = qlocMessageText27;
     }
-    if ( LOBYTE(v59->field_160) == 2 )
+    if ( LOBYTE(qlocMessageText27->field_160) == 2 )
     {
       if ( !pBlock )
       {
-        v70 = (cQlocLocalisedText *)malloc(8u);
-        if ( v70 )
-          v71 = cQlocLocalisedText::cQlocLocalisedText(v70);
+        qlocLocalisedText18 = (cQlocLocalisedText *)malloc(8u);
+        if ( qlocLocalisedText18 )
+          qlocLocalisedText19 = cQlocLocalisedText::cQlocLocalisedText(qlocLocalisedText18);
         else
-          v71 = 0;
-        pBlock = v71;
-        cQlocLocalisedText::sub_4251D0(v71, &NullStr);
-        v59 = gQlocText;
+          qlocLocalisedText19 = 0;
+        pBlock = qlocLocalisedText19;
+        cQlocLocalisedText::sub_4251D0(qlocLocalisedText19, &NullStr);
+        qlocMessageText27 = gQlocText;
       }
-      v72 = pBlock;
-      if ( !v59 )
+      qlocLocalisedText20 = pBlock;
+      if ( !qlocMessageText27 )
       {
-        v73 = (cQlocMessageText *)malloc(0x1B0u);
-        if ( v73 )
-          v59 = cQlocMessageText::cQlocMessageText(v73);
+        qlocMessageText31 = (cQlocMessageText *)malloc(0x1B0u);
+        if ( qlocMessageText31 )
+          qlocMessageText27 = cQlocMessageText::cQlocMessageText(qlocMessageText31);
         else
-          v59 = 0;
-        gQlocText = v59;
+          qlocMessageText27 = 0;
+        gQlocText = qlocMessageText27;
       }
-      v74 = (_DWORD *)&v59->field_0;
-      v75 = cQlocLocalisedText::sub_4242D0(v72, "text_return_menu");
-      v76 = Calculate_Text_Width_Multilang(v74, v75, 0.22499999);
+      v74 = (uint32_t *)&qlocMessageText27->field_0;
+      sub4242d0Ret6 = cQlocLocalisedText::sub_4242D0(qlocLocalisedText20, "text_return_menu");
+      calculateTextWidthMultilangRet3 = Calculate_Text_Width_Multilang(v74, sub4242d0Ret6, 0.22499999);
       v77 = v74[0x23];
-      L = (512.0 - v76) * 0.5;
-      cQlocMessageText::renderTextWithBounds(v74, &v119, v75, L, 302.0, v77, 0.22499999);
-      v59 = gQlocText;
+      L = (512.0 - calculateTextWidthMultilangRet3) * 0.5;
+      cQlocMessageText::renderTextWithBounds(v74, &v119, sub4242d0Ret6, L, 302.0, v77, 0.22499999);
+      qlocMessageText27 = gQlocText;
     }
     if ( (Key.btn_trg_20.lo & 0xC000000) != 0 )
     {
       SndCall(0, 0x34u, 0, 0, 0, 0);
       v78 = (yes_1397 + 1) % 2;
-      v59 = gQlocText;
+      qlocMessageText27 = gQlocText;
       yes_1397 = v78;
     }
     else
@@ -8154,126 +8125,126 @@ LABEL_121:
     }
     if ( !v78 )
     {
-      v79 = pBlock;
+      qlocLocalisedText21 = pBlock;
       if ( !pBlock )
       {
-        v80 = (cQlocLocalisedText *)malloc(8u);
-        if ( v80 )
-          v81 = cQlocLocalisedText::cQlocLocalisedText(v80);
+        qlocLocalisedText22 = (cQlocLocalisedText *)malloc(8u);
+        if ( qlocLocalisedText22 )
+          qlocLocalisedText23 = cQlocLocalisedText::cQlocLocalisedText(qlocLocalisedText22);
         else
-          v81 = 0;
-        pBlock = v81;
-        cQlocLocalisedText::sub_4251D0(v81, &NullStr);
-        v79 = pBlock;
+          qlocLocalisedText23 = 0;
+        pBlock = qlocLocalisedText23;
+        cQlocLocalisedText::sub_4251D0(qlocLocalisedText23, &NullStr);
+        qlocLocalisedText21 = pBlock;
       }
-      v82 = v79;
-      if ( !v79 )
+      qlocLocalisedText24 = qlocLocalisedText21;
+      if ( !qlocLocalisedText21 )
       {
-        v83 = (cQlocLocalisedText *)malloc(8u);
-        if ( v83 )
-          v84 = cQlocLocalisedText::cQlocLocalisedText(v83);
+        qlocLocalisedText25 = (cQlocLocalisedText *)malloc(8u);
+        if ( qlocLocalisedText25 )
+          qlocLocalisedText26 = cQlocLocalisedText::cQlocLocalisedText(qlocLocalisedText25);
         else
-          v84 = 0;
-        pBlock = v84;
-        cQlocLocalisedText::sub_4251D0(v84, &NullStr);
-        v79 = pBlock;
+          qlocLocalisedText26 = 0;
+        pBlock = qlocLocalisedText26;
+        cQlocLocalisedText::sub_4251D0(qlocLocalisedText26, &NullStr);
+        qlocLocalisedText21 = pBlock;
       }
-      v85 = v79;
-      a7a = cQlocLocalisedText::sub_4242D0(v82, "text_no");
-      v86 = cQlocLocalisedText::sub_4242D0(v85, "text_yes");
-      sprintf(v127, "^917536^%s  /^917535^%s", v86, a7a);
-      v59 = gQlocText;
+      qlocLocalisedText27 = qlocLocalisedText21;
+      a7a = cQlocLocalisedText::sub_4242D0(qlocLocalisedText24, "text_no");
+      sub4242d0Ret7 = cQlocLocalisedText::sub_4242D0(qlocLocalisedText27, "text_yes");
+      sprintf(Buffer2, "^917536^%s  /^917535^%s", sub4242d0Ret7, a7a);
+      qlocMessageText27 = gQlocText;
     }
     if ( yes_1397 == 1 )
     {
-      v87 = pBlock;
+      qlocLocalisedText28 = pBlock;
       if ( !pBlock )
       {
-        v88 = (cQlocLocalisedText *)malloc(8u);
-        if ( v88 )
-          v89 = cQlocLocalisedText::cQlocLocalisedText(v88);
+        qlocLocalisedText29 = (cQlocLocalisedText *)malloc(8u);
+        if ( qlocLocalisedText29 )
+          qlocLocalisedText30 = cQlocLocalisedText::cQlocLocalisedText(qlocLocalisedText29);
         else
-          v89 = 0;
-        pBlock = v89;
-        cQlocLocalisedText::sub_4251D0(v89, &NullStr);
-        v87 = pBlock;
+          qlocLocalisedText30 = 0;
+        pBlock = qlocLocalisedText30;
+        cQlocLocalisedText::sub_4251D0(qlocLocalisedText30, &NullStr);
+        qlocLocalisedText28 = pBlock;
       }
-      v90 = v87;
-      if ( !v87 )
+      qlocLocalisedText31 = qlocLocalisedText28;
+      if ( !qlocLocalisedText28 )
       {
-        v91 = (cQlocLocalisedText *)malloc(8u);
-        if ( v91 )
-          v92 = cQlocLocalisedText::cQlocLocalisedText(v91);
+        qlocLocalisedText32 = (cQlocLocalisedText *)malloc(8u);
+        if ( qlocLocalisedText32 )
+          qlocLocalisedText33 = cQlocLocalisedText::cQlocLocalisedText(qlocLocalisedText32);
         else
-          v92 = 0;
-        pBlock = v92;
-        cQlocLocalisedText::sub_4251D0(v92, &NullStr);
-        v87 = pBlock;
+          qlocLocalisedText33 = 0;
+        pBlock = qlocLocalisedText33;
+        cQlocLocalisedText::sub_4251D0(qlocLocalisedText33, &NullStr);
+        qlocLocalisedText28 = pBlock;
       }
-      v93 = v87;
-      a7b = cQlocLocalisedText::sub_4242D0(v90, "text_no");
-      v94 = cQlocLocalisedText::sub_4242D0(v93, "text_yes");
-      sprintf(v127, "^917535^%s  /^917536^%s", v94, a7b);
-      v59 = gQlocText;
+      qlocLocalisedText34 = qlocLocalisedText28;
+      a7b = cQlocLocalisedText::sub_4242D0(qlocLocalisedText31, "text_no");
+      sub4242d0Ret8 = cQlocLocalisedText::sub_4242D0(qlocLocalisedText34, "text_yes");
+      sprintf(Buffer2, "^917535^%s  /^917536^%s", sub4242d0Ret8, a7b);
+      qlocMessageText27 = gQlocText;
     }
-    if ( !v59 )
+    if ( !qlocMessageText27 )
     {
-      v95 = (cQlocMessageText *)malloc(0x1B0u);
-      if ( v95 )
-        v59 = cQlocMessageText::cQlocMessageText(v95);
+      qlocMessageText32 = (cQlocMessageText *)malloc(0x1B0u);
+      if ( qlocMessageText32 )
+        qlocMessageText27 = cQlocMessageText::cQlocMessageText(qlocMessageText32);
       else
-        v59 = 0;
-      gQlocText = v59;
+        qlocMessageText27 = 0;
+      gQlocText = qlocMessageText27;
     }
-    v96 = (_DWORD *)&v59->field_0;
-    v59->unk_174[0] = 1;
-    v97 = Calculate_Text_Width_Multilang(v59, v127, 0.22499999);
+    v96 = (uint32_t *)&qlocMessageText27->field_0;
+    qlocMessageText27->unk_174[0] = 1;
+    calculateTextWidthMultilangRet4 = Calculate_Text_Width_Multilang(qlocMessageText27, Buffer2, 0.22499999);
     v98 = v96[0x23];
-    L = (512.0 - v97) * 0.5;
-    cQlocMessageText::renderTextWithBounds(v96, &v117, v127, L, 315.0, v98, 0.22499999);
-    v99 = gQlocText;
+    L = (512.0 - calculateTextWidthMultilangRet4) * 0.5;
+    cQlocMessageText::renderTextWithBounds(v96, &v117, Buffer2, L, 315.0, v98, 0.22499999);
+    qlocMessageText33 = gQlocText;
     if ( !gQlocText )
     {
-      v100 = (cQlocMessageText *)malloc(0x1B0u);
-      if ( v100 )
-        v99 = cQlocMessageText::cQlocMessageText(v100);
+      qlocMessageText34 = (cQlocMessageText *)malloc(0x1B0u);
+      if ( qlocMessageText34 )
+        qlocMessageText33 = cQlocMessageText::cQlocMessageText(qlocMessageText34);
       else
-        v99 = 0;
-      gQlocText = v99;
+        qlocMessageText33 = 0;
+      gQlocText = qlocMessageText33;
     }
-    Menu_ProcessInput(&v99->field_0, COERCE_FLOAT(v128), 1, 0);
+    Menu_ProcessInput(&qlocMessageText33->field_0, COERCE_FLOAT(v128), 1, 0);
     if ( !KeyTrgCheck(KEY_CANCEL) )
     {
-      v101 = cQloc::GetQloc();
-      cQloc::CopyStateMouse(v101, &v126);
+      qloc2 = cQloc::GetQloc();
+      cQloc::CopyStateMouse(qloc2, &v126);
       if ( (Key.btn_trg_20.lo & 0x80000000) == 0 && (v126.buttonsPressed_hi_20 & 0x200) == 0 )
         return 1;
       if ( yes_1397 != 1 )
       {
-        v102 = gQlocText;
+        qlocMessageText35 = gQlocText;
         uiActive = 0;
         if ( !gQlocText )
         {
-          v103 = (cQlocMessageText *)malloc(0x1B0u);
-          if ( v103 )
-            v102 = cQlocMessageText::cQlocMessageText(v103);
+          qlocMessageText36 = (cQlocMessageText *)malloc(0x1B0u);
+          if ( qlocMessageText36 )
+            qlocMessageText35 = cQlocMessageText::cQlocMessageText(qlocMessageText36);
           else
-            v102 = 0;
-          gQlocText = v102;
+            qlocMessageText35 = 0;
+          gQlocText = qlocMessageText35;
         }
-        if ( LOBYTE(v102->field_160) )
+        if ( LOBYTE(qlocMessageText35->field_160) )
         {
           if ( LOBYTE(Get_QlocMessage_Text_Instance()->field_160) != 1
             && LOBYTE(Get_QlocMessage_Text_Instance()->field_160) == 2 )
           {
-            v125->_rno3_3 = 4;
+            optionScreen3->_rno3_3 = 4;
             dword_87A6EC = 1;
             snd_id_1398 = SndCall(0, 0x38u, 0, 0, 0, 0);
           }
         }
         else
         {
-          v125->_rno3_3 = 4;
+          optionScreen3->_rno3_3 = 4;
           dword_87A6EC = 3;
           SndCall(0, 0x38u, 0, 0, 0, 0);
         }
@@ -8281,7 +8252,7 @@ LABEL_121:
       }
     }
     SndCall(0, 0x39u, 0, 0, 0, 0);
-    v125->_rno3_3 = 0;
+    optionScreen3->_rno3_3 = 0;
   }
   else
   {
@@ -8292,7 +8263,7 @@ LABEL_121:
         ScreenReSize(0x200, 0x1C0);
         InitGameTime();
         GameContinue(1);
-        if ( pG->curRoomId_4FAC != 0x120 )
+        if ( pG->curRoomId_4FAC != ROOM_R120 )
           NowLoadingOn(0, 0);
         GameLoad();
         OptionOpenFlag = 0;
@@ -8300,8 +8271,8 @@ LABEL_121:
       else
       {
         ScreenReSize(0x200, 0x1C0);
-        v104 = v125;
-        if ( v125->_type_8 != 1 )
+        optionScreen = optionScreen3;
+        if ( optionScreen3->_type_8 != 1 )
         {
           Cockpit::roomInit(&Cckpt);
           Cockpit::move(&Cckpt);
@@ -8320,11 +8291,11 @@ LABEL_121:
           0x13u,
           4u,
           0);
-        v105 = IDSystem::unitPtr(&IdSys, 0, IDC_OPTION_BG);
+        unit = IDSystem::unitPtr(&IdSys, 0, IDC_OPTION_BG);
         IDSystem::setTime(
           &IdSys,
-          v105,
-          (int)*((float *)v105->pAlphaCurve_13C + 4 * v105->pAlphaCurve_13C->nPoint_0 - 3));
+          unit,
+          (int)*((float *)unit->pAlphaCurve_13C + 4 * unit->pAlphaCurve_13C->nPoint_0 - 3));
         IDSystem::kill(&IdSys, 0xFFu, IDC_OPTION);
         IDSystem::set(
           &IdSys,
@@ -8334,7 +8305,7 @@ LABEL_121:
           0x13u,
           3u,
           0);
-        v104->_rno3_3 = 0;
+        optionScreen->_rno3_3 = 0;
       }
     }
     else if ( rno3_3 == 3 )
@@ -8353,48 +8324,48 @@ LABEL_121:
       {
         if ( rno3_3 == 5 )
         {
-          v108 = v125;
-          v109 = v125->unk_4[0];
+          optionScreen2 = optionScreen3;
+          v109 = optionScreen3->unk_4[0];
           if ( v109 )
           {
             if ( v109 == 1 )
             {
-              v125 = 0;
+              optionScreen3 = 0;
               v123 = -8589934600.0;
               if ( cMesCtrl.m_Msg_8[0].m_sel_F9 == 1 )
               {
-                v108->unk_4[0] = 2;
+                optionScreen2->unk_4[0] = 2;
                 for ( i = 0; i < 0x10; ++i )
                   MessageControl::Delete(&cMesCtrl, i);
-                FadeSet(FADE_NO_SYSTEM, LODWORD(v123), (uint32_t)v125, 0, 0, 0);
+                FadeSet(FADE_NO_SYSTEM, LODWORD(v123), (uint32_t)optionScreen3, 0, 0, 0);
                 SndCall(0, 4u, 0, 0, 0, 0);
               }
               else if ( cMesCtrl.m_Msg_8[0].m_sel_F9 == 2 )
               {
-                *(_WORD *)&v108->_rno3_3 = 0x200;
+                *(uint16_t *)&optionScreen2->_rno3_3 = 0x200;
                 for ( j = 0; j < 0x10; ++j )
                   MessageControl::Delete(&cMesCtrl, j);
-                FadeSet(FADE_NO_SYSTEM, LODWORD(v123), (uint32_t)v125, 0, 0, 0);
+                FadeSet(FADE_NO_SYSTEM, LODWORD(v123), (uint32_t)optionScreen3, 0, 0, 0);
                 SndCall(0, 5u, 0, 0, 0, 0);
               }
             }
             else if ( v109 == 2 )
             {
-              *(_WORD *)&v125->_rno3_3 = 4;
+              *(uint16_t *)&optionScreen3->_rno3_3 = 4;
               dword_87A6EC = 2;
             }
           }
           else
           {
-            v110 = ReturnInvalidValue();
-            if ( v110 == 0xFFFFFFFF )
+            returnInvalidValueRet = ReturnInvalidValue();
+            if ( returnInvalidValueRet == 0xFFFFFFFF )
             {
-              v108->unk_4[0] = 2;
+              optionScreen2->unk_4[0] = 2;
             }
             else
             {
-              Text_Processing_2D87C0(v110);
-              v108->unk_4[0] = 1;
+              Text_Processing_2D87C0(returnInvalidValueRet);
+              optionScreen2->unk_4[0] = 1;
             }
           }
         }
@@ -8404,12 +8375,12 @@ LABEL_121:
       {
         case 1:
           audio_menu();
-          v125->_rno3_3 = 3;
+          optionScreen3->_rno3_3 = 3;
           break;
         case 2:
           audio_menu();
-          v125->_rno3_3 = 2;
-          if ( pG->curRoomId_4FAC == 0x22C && IDSystem::setCk(&IdSys, IDC_EVENT) )
+          optionScreen3->_rno3_3 = 2;
+          if ( pG->curRoomId_4FAC == ROOM_R22C && IDSystem::setCk(&IdSys, IDC_EVENT) )
           {
             IDSystem::unitPtr(&IdSys, 0, IDC_EVENT);
             IdTexRelease((TEX_OWNER)6);
@@ -8429,322 +8400,318 @@ LABEL_121:
       }
       dword_87A6EC = 0;
     }
-    v106 = gQlocText;
+    qlocMessageText37 = gQlocText;
     if ( !gQlocText )
     {
-      v107 = (cQlocMessageText *)malloc(0x1B0u);
-      if ( v107 )
-        v106 = cQlocMessageText::cQlocMessageText(v107);
+      qlocMessageText38 = (cQlocMessageText *)malloc(0x1B0u);
+      if ( qlocMessageText38 )
+        qlocMessageText37 = cQlocMessageText::cQlocMessageText(qlocMessageText38);
       else
-        v106 = 0;
-      gQlocText = v106;
+        qlocMessageText37 = 0;
+      gQlocText = qlocMessageText37;
     }
-    Menu_ProcessInput(&v106->field_0, COERCE_FLOAT(v128), 1, 0);
+    Menu_ProcessInput(&qlocMessageText37->field_0, COERCE_FLOAT(v128), 1, 0);
   }
   return 1;
 }
 // 34AF20: could not find valid save-restore pair for ebp
 // 34AF2C: variable 'v1' is possibly undefined
-// 806F39: using guessed type char uiActive;
-// 81B8EC: using guessed type int yes_1397;
-// 879A99: using guessed type char OptionOpenFlag;
-// 87A6EC: using guessed type int dword_87A6EC;
-// CECB40: using guessed type char g_SubMenuActive;
 
 //======================================================================
 // keyboard_remap_menu
 // FO: 0x0034A8E0 | RVA: 0x0034B4E0 | VA: 0x0074B4E0 | address: VERIFIED
 // 1.1.0 FO: 0x0034B810 | RVA: 0x0034C410 | VA: 0x0074C410 | code: same
 // address taken by: controllerMenu_createTexts_34E280, mouse_menu
+// call: void __usercall keyboard_remap_menu(int a1@<ebp>)
 //======================================================================
-void __usercall keyboard_remap_menu(int a1@<ebp>)
+void keyboard_remap_menu(int a1)
 {
-  _DWORD *v1; // eax
-  cQlocMessageText *v2; // eax
-  cQlocMessageText *v3; // eax
-  int *v4; // esi
-  cQlocLocalisedText *v5; // eax
-  cQlocLocalisedText *v6; // eax
-  int v7; // ecx
-  int v8; // eax
-  int v9; // edx
-  int v10; // esi
-  cQlocLocalisedText *v11; // edx
-  int *v12; // eax
-  cQlocLocalisedText *v13; // eax
-  char *ptr_0; // esi
-  char *ptr_4; // eax
-  unsigned int v16; // edx
-  int v17; // ecx
-  _DWORD *v18; // esi
-  cQlocLocalisedText *v19; // eax
-  cQlocLocalisedText *v20; // edi
-  _DWORD *v21; // eax
-  cQlocLocalisedText *v22; // eax
-  cQlocLocalisedText *v23; // eax
-  cQlocLocalisedText *v24; // eax
-  cQlocLocalisedText *v25; // eax
-  cQlocLocalisedText *v26; // eax
-  cQlocLocalisedText *v27; // edi
-  cQlocMessageText *v28; // eax
-  cQlocMessageText *v29; // eax
-  cQlocLocalisedText *v30; // eax
-  cQlocLocalisedText *v31; // eax
-  cQlocLocalisedText *v32; // eax
-  cQlocLocalisedText *v33; // eax
-  cQlocMessageText *v34; // eax
-  int v35; // esi
-  char *v36; // eax
-  cQlocLocalisedText *v37; // eax
-  cQlocLocalisedText *v38; // eax
-  cQlocMessageText *v39; // eax
-  cQlocLocalisedText *v40; // edi
-  cQlocMessageText *v41; // eax
-  int v42; // esi
-  char *v43; // eax
-  cQlocMessageText *v44; // eax
-  cQlocMessageText *v45; // eax
-  cQlocLocalisedText *v46; // eax
-  cQlocLocalisedText *v47; // eax
-  cQlocLocalisedText *v48; // edi
-  cQlocMessageText *v49; // eax
-  _DWORD *v50; // esi
-  char *v51; // edi
-  double v52; // st7
-  uint32_t v53; // ecx
-  cQlocLocalisedText *v54; // eax
-  cQlocLocalisedText *v55; // eax
-  cQlocLocalisedText *v56; // edi
-  cQlocMessageText *v57; // eax
-  _DWORD *v58; // esi
-  char *v59; // edi
-  double v60; // st7
-  uint32_t v61; // eax
-  int v62; // ecx
-  cQlocLocalisedText *v63; // eax
-  cQlocLocalisedText *v64; // eax
-  cQlocLocalisedText *v65; // eax
-  cQlocLocalisedText *v66; // edi
-  cQlocLocalisedText *v67; // eax
-  cQlocLocalisedText *v68; // eax
-  cQlocLocalisedText *v69; // esi
-  const char *v70; // eax
-  cQlocLocalisedText *v71; // eax
-  cQlocLocalisedText *v72; // eax
-  cQlocLocalisedText *v73; // eax
-  cQlocLocalisedText *v74; // edi
-  cQlocLocalisedText *v75; // eax
-  cQlocLocalisedText *v76; // eax
-  cQlocLocalisedText *v77; // esi
-  const char *v78; // eax
-  cQlocLocalisedText *v79; // eax
-  cQlocLocalisedText *v80; // eax
-  cQlocLocalisedText *v81; // edi
-  cQlocMessageText *v82; // eax
-  _DWORD *v83; // esi
-  char *v84; // edi
-  double v85; // st7
-  uint32_t v86; // ecx
-  cQlocMessageText *v87; // eax
-  cQlocMessageText *v88; // eax
-  _DWORD *v89; // esi
-  double v90; // st7
-  uint32_t v91; // ecx
-  char *v92; // edx
-  float *v93; // eax
-  double v94; // st7
-  cQlocMessageText *v95; // eax
-  cQlocMessageText *v96; // eax
-  cQlocMessageText *v97; // eax
-  _DWORD *v98; // eax
-  cQlocMessageText *v99; // eax
-  cQlocMessageText *v100; // eax
-  cQlocLocalisedText *v101; // eax
-  cQlocLocalisedText *v102; // eax
-  __int128 *v103; // eax
-  int v104; // ecx
-  __int128 *v105; // edi
-  int v106; // eax
-  int v107; // edx
-  cQlocLocalisedText *v108; // eax
-  cQlocLocalisedText **v109; // ecx
-  cQlocLocalisedText *v110; // ecx
-  UINT v111; // eax
-  char *v112; // edx
-  int v113; // eax
-  _DWORD *v114; // eax
-  bool v115; // zf
-  UINT v116; // esi
-  UINT v117; // eax
-  int v118; // eax
-  _DWORD *v119; // eax
-  unsigned int v120; // esi
-  int v121; // edx
-  int v122; // ecx
-  _DWORD *v123; // esi
-  int v124; // eax
-  int v125; // edi
-  _DWORD *v126; // eax
-  cQlocLocalisedText *v127; // eax
-  cQlocLocalisedText *v128; // eax
-  cQlocLocalisedText *v129; // eax
-  cQlocLocalisedText *v130; // eax
-  cQlocLocalisedText *v131; // eax
-  cQlocMessageText *v132; // eax
-  cQlocMessageText *v133; // eax
-  int v134; // esi
-  char *v135; // eax
-  cQlocLocalisedText *v136; // eax
-  cQlocLocalisedText *v137; // eax
-  cQlocLocalisedText *v138; // eax
-  cQlocLocalisedText *v139; // eax
-  cQlocMessageText *v140; // eax
-  cQlocMessageText *v141; // eax
-  cQlocLocalisedText *v142; // eax
-  cQlocLocalisedText *v143; // eax
-  cQlocMessageText *v144; // eax
-  cQlocLocalisedText *v145; // edi
-  cQlocMessageText *v146; // eax
-  int v147; // esi
-  char *v148; // eax
-  cQlocMessageText *v149; // eax
-  cQlocLocalisedText *v150; // eax
-  cQlocLocalisedText *v151; // eax
-  cQlocLocalisedText *v152; // edi
-  cQlocMessageText *v153; // eax
-  _DWORD *v154; // esi
-  char *v155; // edi
-  double v156; // st7
-  uint32_t v157; // ecx
-  cQlocLocalisedText *v158; // eax
-  cQlocLocalisedText *v159; // eax
-  cQlocLocalisedText *v160; // edi
-  cQlocMessageText *v161; // eax
-  _DWORD *v162; // esi
-  char *v163; // edi
-  double v164; // st7
-  uint32_t v165; // eax
-  int v166; // ecx
-  cQlocLocalisedText *v167; // eax
-  cQlocLocalisedText *v168; // eax
-  cQlocLocalisedText *v169; // eax
-  cQlocLocalisedText *v170; // edi
-  cQlocLocalisedText *v171; // eax
-  cQlocLocalisedText *v172; // eax
-  cQlocLocalisedText *v173; // esi
-  const char *v174; // eax
-  cQlocLocalisedText *v175; // eax
-  cQlocLocalisedText *v176; // eax
-  cQlocLocalisedText *v177; // eax
-  cQlocLocalisedText *v178; // edi
-  cQlocLocalisedText *v179; // eax
-  cQlocLocalisedText *v180; // eax
-  cQlocLocalisedText *v181; // esi
-  const char *v182; // eax
-  cQlocLocalisedText *v183; // eax
-  cQlocLocalisedText *v184; // eax
-  cQlocLocalisedText *v185; // edi
-  cQlocMessageText *v186; // eax
-  _DWORD *v187; // esi
-  char *v188; // edi
-  double v189; // st7
-  uint32_t v190; // ecx
-  cQlocMessageText *v191; // eax
-  cQlocMessageText *v192; // eax
-  double v193; // st7
-  uint32_t v194; // ecx
-  float *RenderParam1; // eax
-  LO_KEY_BTN lo; // ecx
-  cQlocMessageText *v197; // eax
-  cQlocMessageText *v198; // eax
-  cQlocMessageText *v199; // eax
-  cQlocMessageText *v200; // eax
-  cQlocMessageText *v201; // eax
-  cQlocMessageText *v202; // eax
-  cQlocMessageText *v203; // eax
-  cQlocMessageText *v204; // eax
-  cQlocMessageText *v205; // eax
-  uint32_t *v206; // edi
-  cQlocMessageText *v207; // ecx
-  int v208; // eax
-  float *v209; // esi
-  cQloc *Qloc; // eax
-  cQlocMessageText *v211; // edi
-  cQlocMessageText *v212; // eax
-  int v213; // esi
-  cQloc *v214; // eax
-  _DWORD *v215; // eax
-  cQlocMessageText *v216; // eax
-  _DWORD *v217; // eax
-  signed int v218; // edi
-  cQloc *v219; // eax
-  cQlocKeyboard *keyboard_4; // esi
-  char v221; // cl
-  cQlocMouse *mouse_0; // eax
-  cQloc *v223; // eax
-  char *La; // [esp+0h] [ebp-19Ch]
-  float Lb; // [esp+0h] [ebp-19Ch]
-  char *L; // [esp+0h] [ebp-19Ch]
-  float Size; // [esp+4h] [ebp-198h]
-  int Sizea; // [esp+4h] [ebp-198h]
-  char v229; // [esp+8h] [ebp-194h]
-  uint32_t v230; // [esp+8h] [ebp-194h]
-  char v231; // [esp+8h] [ebp-194h]
-  const char *a7a; // [esp+Ch] [ebp-190h]
-  const char *a7b; // [esp+Ch] [ebp-190h]
-  float a7; // [esp+Ch] [ebp-190h]
-  const char *a7c; // [esp+Ch] [ebp-190h]
-  const char *a7d; // [esp+Ch] [ebp-190h]
-  _DWORD *a7e; // [esp+Ch] [ebp-190h]
-  float v238; // [esp+20h] [ebp-17Ch] BYREF
-  int v239; // [esp+28h] [ebp-174h] BYREF
-  float v240; // [esp+30h] [ebp-16Ch] BYREF
-  float v241; // [esp+38h] [ebp-164h] BYREF
-  __m128 v242; // [esp+40h] [ebp-15Ch] BYREF
-  __int64 v243; // [esp+58h] [ebp-144h] BYREF
-  UINT v244[2]; // [esp+60h] [ebp-13Ch] BYREF
-  _DWORD v245[2]; // [esp+68h] [ebp-134h] BYREF
-  __int64 v246; // [esp+70h] [ebp-12Ch] BYREF
-  cQlocLocalisedText *v247; // [esp+7Ch] [ebp-120h] BYREF
-  unsigned __int64 v248; // [esp+80h] [ebp-11Ch] BYREF
-  unsigned __int64 v249; // [esp+88h] [ebp-114h] BYREF
-  int v250; // [esp+90h] [ebp-10Ch] BYREF
-  const char *v251; // [esp+94h] [ebp-108h]
-  cQlocLocalisedText *v252; // [esp+98h] [ebp-104h] BYREF
-  int v253; // [esp+9Ch] [ebp-100h] BYREF
-  int i; // [esp+A0h] [ebp-FCh]
-  float v255; // [esp+A4h] [ebp-F8h]
-  int j; // [esp+A8h] [ebp-F4h] BYREF
-  float v257; // [esp+ACh] [ebp-F0h]
-  unsigned __int64 v258; // [esp+B0h] [ebp-ECh] BYREF
-  int v259; // [esp+B8h] [ebp-E4h] BYREF
-  float v260; // [esp+BCh] [ebp-E0h] BYREF
-  cQlocMouseState v261; // [esp+C0h] [ebp-DCh] BYREF
-  _DWORD v262[7]; // [esp+F0h] [ebp-ACh] BYREF
-  char v263[40]; // [esp+10Ch] [ebp-90h] BYREF
-  char v264[40]; // [esp+134h] [ebp-68h] BYREF
-  wchar_t v265[16]; // [esp+15Ch] [ebp-40h] BYREF
-  __int128 v266; // [esp+17Ch] [ebp-20h] BYREF
-  _DWORD v267[3]; // [esp+190h] [ebp-Ch] BYREF
-  _UNKNOWN *retaddr; // [esp+19Ch] [ebp+0h]
+  uint32_t *dataHandler2a5810Ret;
+  cQlocMessageText *qlocMessageText;
+  cQlocMessageText *qlocMessageText2;
+  int *v4;
+  cQlocLocalisedText *qlocLocalisedText;
+  cQlocLocalisedText *qlocLocalisedText2;
+  int v7;
+  int v8;
+  int v9;
+  int v10;
+  cQlocLocalisedText *qlocLocalisedText3;
+  int *v12;
+  cQlocLocalisedText *qlocLocalisedText4;
+  char *ptr;
+  char *ptr2;
+  uint32_t v16;
+  int v17;
+  uint32_t *dataHandler2a5810Ret2;
+  cQlocLocalisedText *qlocLocalisedText5;
+  cQlocLocalisedText *qlocLocalisedText6;
+  uint32_t *mallocRet;
+  cQlocLocalisedText *qlocLocalisedText7;
+  cQlocLocalisedText *qlocLocalisedText8;
+  cQlocLocalisedText *qlocLocalisedText9;
+  cQlocLocalisedText *qlocLocalisedText10;
+  cQlocLocalisedText *qlocLocalisedText11;
+  cQlocLocalisedText *qlocLocalisedText12;
+  cQlocMessageText *qlocMessageText3;
+  cQlocMessageText *qlocMessageText4;
+  cQlocLocalisedText *qlocLocalisedText13;
+  cQlocLocalisedText *qlocLocalisedText14;
+  cQlocLocalisedText *qlocLocalisedText15;
+  cQlocLocalisedText *qlocLocalisedText16;
+  cQlocMessageText *qlocMessageText5;
+  int qlocMessageText6;
+  char *sub4242d0Ret;
+  cQlocLocalisedText *qlocLocalisedText17;
+  cQlocLocalisedText *qlocLocalisedText18;
+  cQlocMessageText *qlocMessageText7;
+  cQlocLocalisedText *qlocLocalisedText19;
+  cQlocMessageText *qlocMessageText8;
+  int qlocMessageText9;
+  char *sub4242d0Ret2;
+  cQlocMessageText *qlocMessageText10;
+  cQlocMessageText *qlocMessageText11;
+  cQlocLocalisedText *qlocLocalisedText20;
+  cQlocLocalisedText *qlocLocalisedText21;
+  cQlocLocalisedText *qlocLocalisedText22;
+  cQlocMessageText *qlocMessageText12;
+  uint32_t *v50;
+  char *sub4242d0Ret3;
+  double calculateTextWidthMultilangRet;
+  uint32_t v53;
+  cQlocLocalisedText *qlocLocalisedText23;
+  cQlocLocalisedText *qlocLocalisedText24;
+  cQlocLocalisedText *qlocLocalisedText25;
+  cQlocMessageText *qlocMessageText13;
+  uint32_t *v58;
+  char *sub4242d0Ret4;
+  double calculateTextWidthMultilangRet2;
+  uint32_t v61;
+  int v62;
+  cQlocLocalisedText *qlocLocalisedText26;
+  cQlocLocalisedText *qlocLocalisedText27;
+  cQlocLocalisedText *qlocLocalisedText28;
+  cQlocLocalisedText *qlocLocalisedText29;
+  cQlocLocalisedText *qlocLocalisedText30;
+  cQlocLocalisedText *qlocLocalisedText31;
+  cQlocLocalisedText *qlocLocalisedText32;
+  const char *sub4242d0Ret5;
+  cQlocLocalisedText *qlocLocalisedText33;
+  cQlocLocalisedText *qlocLocalisedText34;
+  cQlocLocalisedText *qlocLocalisedText35;
+  cQlocLocalisedText *qlocLocalisedText36;
+  cQlocLocalisedText *qlocLocalisedText37;
+  cQlocLocalisedText *qlocLocalisedText38;
+  cQlocLocalisedText *qlocLocalisedText39;
+  const char *sub4242d0Ret6;
+  cQlocLocalisedText *qlocLocalisedText40;
+  cQlocLocalisedText *qlocLocalisedText41;
+  cQlocLocalisedText *qlocLocalisedText42;
+  cQlocMessageText *qlocMessageText14;
+  uint32_t *v83;
+  char *sub4242d0Ret7;
+  double calculateTextWidthMultilangRet3;
+  uint32_t v86;
+  cQlocMessageText *qlocMessageText15;
+  cQlocMessageText *qlocMessageText16;
+  uint32_t *v89;
+  double calculateTextWidthMultilangRet4;
+  uint32_t v91;
+  char *v92;
+  float *v93;
+  double v94;
+  cQlocMessageText *qlocMessageText17;
+  cQlocMessageText *qlocMessageText18;
+  cQlocMessageText *qlocMessageText19;
+  uint32_t *dataHandler2a5810Ret3;
+  cQlocMessageText *qlocMessageText20;
+  cQlocMessageText *qlocMessageText21;
+  cQlocLocalisedText *qlocLocalisedText43;
+  cQlocLocalisedText *qlocLocalisedText44;
+  __int128 *sub4242d0Ret8;
+  int v104;
+  __int128 *v105;
+  int v106;
+  int v107;
+  cQlocLocalisedText *qlocLocalisedText45;
+  cQlocLocalisedText **v109;
+  cQlocLocalisedText *qlocLocalisedText46;
+  UINT v111;
+  char *ptr3;
+  int wideCharToMultiByteRet;
+  uint32_t *dataHandler2a5810Ret4;
+  bool flag;
+  UINT v116;
+  UINT mapVirtualKeyARet;
+  int wideCharToMultiByteRet2;
+  uint32_t *dataHandler2a5810Ret5;
+  uint32_t v120;
+  int v121;
+  int v122;
+  uint32_t *dataHandler2a5810Ret6;
+  int v124;
+  int v125;
+  uint32_t *mallocRet2;
+  cQlocLocalisedText *qlocLocalisedText47;
+  cQlocLocalisedText *qlocLocalisedText48;
+  cQlocLocalisedText *qlocLocalisedText49;
+  cQlocLocalisedText *qlocLocalisedText50;
+  cQlocLocalisedText *qlocLocalisedText51;
+  cQlocMessageText *qlocMessageText22;
+  cQlocMessageText *qlocMessageText23;
+  int qlocMessageText24;
+  char *sub4242d0Ret9;
+  cQlocLocalisedText *qlocLocalisedText52;
+  cQlocLocalisedText *qlocLocalisedText53;
+  cQlocLocalisedText *qlocLocalisedText54;
+  cQlocLocalisedText *qlocLocalisedText55;
+  cQlocMessageText *qlocMessageText25;
+  cQlocMessageText *qlocMessageText26;
+  cQlocLocalisedText *qlocLocalisedText56;
+  cQlocLocalisedText *qlocLocalisedText57;
+  cQlocMessageText *qlocMessageText27;
+  cQlocLocalisedText *qlocLocalisedText58;
+  cQlocMessageText *qlocMessageText28;
+  int qlocMessageText29;
+  char *sub4242d0Ret10;
+  cQlocMessageText *qlocMessageText30;
+  cQlocLocalisedText *qlocLocalisedText59;
+  cQlocLocalisedText *v151;
+  cQlocLocalisedText *v152;
+  cQlocMessageText *qlocMessageText31;
+  uint32_t *v154;
+  char *sub4242d0Ret11;
+  double calculateTextWidthMultilangRet5;
+  uint32_t v157;
+  cQlocLocalisedText *v158;
+  cQlocLocalisedText *v159;
+  cQlocLocalisedText *v160;
+  cQlocMessageText *qlocMessageText32;
+  uint32_t *v162;
+  char *sub4242d0Ret12;
+  double calculateTextWidthMultilangRet6;
+  uint32_t v165;
+  int v166;
+  cQlocLocalisedText *v167;
+  cQlocLocalisedText *v168;
+  cQlocLocalisedText *v169;
+  cQlocLocalisedText *v170;
+  cQlocLocalisedText *v171;
+  cQlocLocalisedText *v172;
+  cQlocLocalisedText *v173;
+  const char *sub4242d0Ret13;
+  cQlocLocalisedText *v175;
+  cQlocLocalisedText *v176;
+  cQlocLocalisedText *v177;
+  cQlocLocalisedText *v178;
+  cQlocLocalisedText *v179;
+  cQlocLocalisedText *v180;
+  cQlocLocalisedText *v181;
+  const char *sub4242d0Ret14;
+  cQlocLocalisedText *v183;
+  cQlocLocalisedText *v184;
+  cQlocLocalisedText *v185;
+  cQlocMessageText *qlocMessageText33;
+  uint32_t *v187;
+  char *sub4242d0Ret15;
+  double calculateTextWidthMultilangRet7;
+  uint32_t v190;
+  cQlocMessageText *qlocMessageText34;
+  cQlocMessageText *qlocMessageText35;
+  double calculateTextWidthMultilangRet8;
+  uint32_t v194;
+  float *RenderParam1;
+  LO_KEY_BTN lo;
+  cQlocMessageText *pEmObject;
+  cQlocMessageText *qlocMessageText36;
+  cQlocMessageText *qlocMessageText37;
+  cQlocMessageText *qlocMessageText38;
+  cQlocMessageText *qlocMessageText39;
+  cQlocMessageText *qlocMessageText40;
+  cQlocMessageText *qlocMessageText41;
+  cQlocMessageText *qlocMessageText42;
+  cQlocMessageText *qlocMessageText43;
+  uint32_t *v206;
+  cQlocMessageText *qlocMessageText44;
+  int v208;
+  float *uiGetRenderParam1Ret;
+  cQloc *Qloc;
+  cQlocMessageText *qlocMessageText45;
+  cQlocMessageText *qlocMessageText46;
+  int v213;
+  cQloc *qloc;
+  uint32_t *dataHandler2a5810Ret7;
+  cQlocMessageText *qlocMessageText47;
+  uint32_t *dataHandler2a5810Ret8;
+  int keyboardRemapHandlerRet;
+  cQloc *qloc2;
+  cQlocKeyboard *keyboard;
+  char v221;
+  cQlocMouse *mouse;
+  cQloc *qloc3;
+  char *La;
+  float Lb;
+  char *L;
+  float Size;
+  int Sizea;
+  char v229;
+  uint32_t v230;
+  char v231;
+  const char *a7a;
+  const char *a7b;
+  float a7;
+  const char *a7c;
+  const char *a7d;
+  uint32_t *a7e;
+  float v238;
+  int v239;
+  float v240;
+  float v241;
+  __m128 v242;
+  int64_t v243;
+  UINT v244[2];
+  uint32_t v245[2];
+  int64_t v246;
+  cQlocLocalisedText *v247;
+  uint64_t v248;
+  uint64_t v249;
+  int v250;
+  const char *v251;
+  cQlocLocalisedText *v252;
+  int v253;
+  int i;
+  float v255;
+  int j;
+  float v257;
+  uint64_t v258;
+  int v259;
+  float v260;
+  cQlocMouseState v261;
+  uint32_t v262[7];
+  char Buffer2[40];
+  char Buffer3[40];
+  wchar_t v265[16];
+  __int128 v266;
+  uint32_t v267[3];
+  _UNKNOWN *retaddr;
 
   v267[0] = a1;
   v267[1] = retaddr;
   if ( strcmp((const char *)&byte_879898, &NullStr) )
   {
-    v1 = Data_Handler_2A5810();
-    v255 = COERCE_FLOAT(FindResourceByName(v1, (const char *)&byte_879898));
-    v2 = gQlocText;
+    dataHandler2a5810Ret = Data_Handler_2A5810();
+    v255 = COERCE_FLOAT(FindResourceByName(dataHandler2a5810Ret, (const char *)&byte_879898));
+    qlocMessageText = gQlocText;
     if ( !gQlocText )
     {
-      v3 = (cQlocMessageText *)malloc(0x1B0u);
-      if ( v3 )
-        v2 = cQlocMessageText::cQlocMessageText(v3);
+      qlocMessageText2 = (cQlocMessageText *)malloc(0x1B0u);
+      if ( qlocMessageText2 )
+        qlocMessageText = cQlocMessageText::cQlocMessageText(qlocMessageText2);
       else
-        v2 = 0;
-      gQlocText = v2;
+        qlocMessageText = 0;
+      gQlocText = qlocMessageText;
     }
-    InitializeUIRenderState((int)v2, 0x78, 1, 0x280, 5u, 0x14, 7);
+    InitializeUIRenderState((int)qlocMessageText, 0x78, 1, 0x280, 5u, 0x14, 7);
     j = (int)dword_81B658;
     v4 = dword_81B658;
     i = 0;
@@ -8752,182 +8719,182 @@ void __usercall keyboard_remap_menu(int a1@<ebp>)
     {
       if ( !pBlock )
       {
-        v5 = (cQlocLocalisedText *)malloc(8u);
-        if ( v5 )
-          v6 = cQlocLocalisedText::cQlocLocalisedText(v5);
+        qlocLocalisedText = (cQlocLocalisedText *)malloc(8u);
+        if ( qlocLocalisedText )
+          qlocLocalisedText2 = cQlocLocalisedText::cQlocLocalisedText(qlocLocalisedText);
         else
-          v6 = 0;
-        pBlock = v6;
-        cQlocLocalisedText::sub_4251D0(v6, &NullStr);
+          qlocLocalisedText2 = 0;
+        pBlock = qlocLocalisedText2;
+        cQlocLocalisedText::sub_4251D0(qlocLocalisedText2, &NullStr);
       }
       v257 = COERCE_FLOAT(cQlocLocalisedText::sub_4242D0(pBlock, "text_anykey"));
-      v7 = *(_DWORD *)(LODWORD(v255) + 4);
-      v8 = *(_DWORD *)(v7 + 4);
-      if ( !*(_BYTE *)(v8 + 0x21) )
+      v7 = *(uint32_t *)(LODWORD(v255) + 4);
+      v8 = *(uint32_t *)(v7 + 4);
+      if ( !*(uint8_t *)(v8 + 0x21) )
       {
         v9 = *v4;
         v10 = v4[1];
         do
         {
-          if ( *(_QWORD *)(v8 + 0x10) >= __PAIR64__(v10, v9) )
+          if ( *(uint64_t *)(v8 + 0x10) >= __PAIR64__(v10, v9) )
           {
             v7 = v8;
-            v8 = *(_DWORD *)v8;
+            v8 = *(uint32_t *)v8;
           }
           else
           {
-            v8 = *(_DWORD *)(v8 + 8);
+            v8 = *(uint32_t *)(v8 + 8);
           }
         }
-        while ( !*(_BYTE *)(v8 + 0x21) );
+        while ( !*(uint8_t *)(v8 + 0x21) );
         v4 = (int *)j;
       }
-      v11 = *(cQlocLocalisedText **)(LODWORD(v255) + 4);
+      qlocLocalisedText3 = *(cQlocLocalisedText **)(LODWORD(v255) + 4);
       v259 = v7;
-      if ( (cQlocLocalisedText *)v7 == v11 || *(_QWORD *)v4 < *(_QWORD *)(v7 + 0x10) )
+      if ( (cQlocLocalisedText *)v7 == qlocLocalisedText3 || *(uint64_t *)v4 < *(uint64_t *)(v7 + 0x10) )
       {
-        v252 = v11;
+        v252 = qlocLocalisedText3;
         v12 = (int *)&v252;
       }
       else
       {
         v12 = &v259;
       }
-      v13 = (cQlocLocalisedText *)*v12;
-      if ( v13 != v11 )
+      qlocLocalisedText4 = (cQlocLocalisedText *)*v12;
+      if ( qlocLocalisedText4 != qlocLocalisedText3 )
       {
-        ptr_0 = v13[3].ptr_0;
-        ptr_4 = v13[3].ptr_4;
+        ptr = qlocLocalisedText4[3].ptr_0;
+        ptr2 = qlocLocalisedText4[3].ptr_4;
         v16 = 0;
         v17 = 1;
         v259 = 0;
-        HIDWORD(v248) = ptr_4;
-        while ( !(v16 & HIDWORD(v248) | v17 & (unsigned int)ptr_0) )
+        HIDWORD(v248) = ptr2;
+        while ( !(v16 & HIDWORD(v248) | v17 & (uint32_t)ptr) )
         {
           v16 = __PAIR64__(v16, v17) >> 0x1F;
           v17 *= 2;
           if ( ++v259 >= 0x40 )
             goto LABEL_41;
         }
-        LODWORD(v258) = v17 & (unsigned int)ptr_0;
+        LODWORD(v258) = v17 & (uint32_t)ptr;
         HIDWORD(v258) = v16 & HIDWORD(v248);
-        v18 = Data_Handler_2A5810();
-        v19 = *(cQlocLocalisedText **)(v18[0x49] + 4);
-        v20 = (cQlocLocalisedText *)v18[0x49];
-        while ( !BYTE1(v19[4].ptr_0) )
+        dataHandler2a5810Ret2 = Data_Handler_2A5810();
+        qlocLocalisedText5 = *(cQlocLocalisedText **)(dataHandler2a5810Ret2[0x49] + 4);
+        qlocLocalisedText6 = (cQlocLocalisedText *)dataHandler2a5810Ret2[0x49];
+        while ( !BYTE1(qlocLocalisedText5[4].ptr_0) )
         {
-          if ( *(_QWORD *)&v19[2] >= v258 )
+          if ( *(uint64_t *)&qlocLocalisedText5[2] >= v258 )
           {
-            v20 = v19;
-            v19 = (cQlocLocalisedText *)v19->ptr_0;
+            qlocLocalisedText6 = qlocLocalisedText5;
+            qlocLocalisedText5 = (cQlocLocalisedText *)qlocLocalisedText5->ptr_0;
           }
           else
           {
-            v19 = (cQlocLocalisedText *)v19[1].ptr_0;
+            qlocLocalisedText5 = (cQlocLocalisedText *)qlocLocalisedText5[1].ptr_0;
           }
         }
-        if ( v20 == (cQlocLocalisedText *)v18[0x49] || v258 < *(_QWORD *)&v20[2] )
+        if ( qlocLocalisedText6 == (cQlocLocalisedText *)dataHandler2a5810Ret2[0x49] || v258 < *(uint64_t *)&qlocLocalisedText6[2] )
         {
-          v21 = malloc(0x28u);
-          if ( !v21 )
+          mallocRet = malloc(0x28u);
+          if ( !mallocRet )
           {
             v251 = "bad allocation";
             v250 = (int)&stdext::bad_alloc::`vftable';
             _CxxThrowException(&v250, (_ThrowInfo *)&_TI2_AVbad_alloc_stdext__);
           }
-          *v21 = v18[0x49];
-          v21[1] = v18[0x49];
-          v21[2] = v18[0x49];
-          *((_WORD *)v21 + 0x10) = 0;
-          if ( v21 != (_DWORD *)0xFFFFFFF0 )
+          *mallocRet = dataHandler2a5810Ret2[0x49];
+          mallocRet[1] = dataHandler2a5810Ret2[0x49];
+          mallocRet[2] = dataHandler2a5810Ret2[0x49];
+          *((uint16_t *)mallocRet + 0x10) = 0;
+          if ( mallocRet != (uint32_t *)0xFFFFFFF0 )
           {
-            *((_QWORD *)v21 + 2) = v258;
-            v21[6] = 0;
+            *((uint64_t *)mallocRet + 2) = v258;
+            mallocRet[6] = 0;
           }
-          R_FindRoomTreePosition(v18 + 0x48, &v260, (int)v20, v21);
-          v20 = (cQlocLocalisedText *)LODWORD(v260);
+          R_FindRoomTreePosition(dataHandler2a5810Ret2 + 0x48, &v260, (int)qlocLocalisedText6, mallocRet);
+          qlocLocalisedText6 = (cQlocLocalisedText *)LODWORD(v260);
         }
-        v257 = *(float *)&v20[3].ptr_0;
+        v257 = *(float *)&qlocLocalisedText6[3].ptr_0;
       }
 LABEL_41:
-      v22 = pBlock;
+      qlocLocalisedText7 = pBlock;
       if ( i != dword_81B8F0 )
       {
         if ( !pBlock )
         {
-          v30 = (cQlocLocalisedText *)malloc(8u);
-          if ( v30 )
-            v31 = cQlocLocalisedText::cQlocLocalisedText(v30);
+          qlocLocalisedText13 = (cQlocLocalisedText *)malloc(8u);
+          if ( qlocLocalisedText13 )
+            qlocLocalisedText14 = cQlocLocalisedText::cQlocLocalisedText(qlocLocalisedText13);
           else
-            v31 = 0;
-          pBlock = v31;
-          cQlocLocalisedText::sub_4251D0(v31, &NullStr);
-          v22 = pBlock;
+            qlocLocalisedText14 = 0;
+          pBlock = qlocLocalisedText14;
+          cQlocLocalisedText::sub_4251D0(qlocLocalisedText14, &NullStr);
+          qlocLocalisedText7 = pBlock;
         }
-        v259 = (int)v22;
-        if ( !v22 )
+        v259 = (int)qlocLocalisedText7;
+        if ( !qlocLocalisedText7 )
         {
-          v32 = (cQlocLocalisedText *)malloc(8u);
-          if ( v32 )
-            v33 = cQlocLocalisedText::cQlocLocalisedText(v32);
+          qlocLocalisedText15 = (cQlocLocalisedText *)malloc(8u);
+          if ( qlocLocalisedText15 )
+            qlocLocalisedText16 = cQlocLocalisedText::cQlocLocalisedText(qlocLocalisedText15);
           else
-            v33 = 0;
-          pBlock = v33;
-          cQlocLocalisedText::sub_4251D0(v33, &NullStr);
-          v22 = pBlock;
+            qlocLocalisedText16 = 0;
+          pBlock = qlocLocalisedText16;
+          cQlocLocalisedText::sub_4251D0(qlocLocalisedText16, &NullStr);
+          qlocLocalisedText7 = pBlock;
         }
-        v27 = v22;
-        v28 = gQlocText;
+        qlocLocalisedText12 = qlocLocalisedText7;
+        qlocMessageText3 = gQlocText;
         if ( !gQlocText )
         {
-          v34 = (cQlocMessageText *)malloc(0x1B0u);
-          if ( v34 )
-            v28 = cQlocMessageText::cQlocMessageText(v34);
+          qlocMessageText5 = (cQlocMessageText *)malloc(0x1B0u);
+          if ( qlocMessageText5 )
+            qlocMessageText3 = cQlocMessageText::cQlocMessageText(qlocMessageText5);
           else
-            v28 = 0;
-          gQlocText = v28;
+            qlocMessageText3 = 0;
+          gQlocText = qlocMessageText3;
         }
         v229 = 1;
         goto LABEL_73;
       }
       if ( !pBlock )
       {
-        v23 = (cQlocLocalisedText *)malloc(8u);
-        if ( v23 )
-          v24 = cQlocLocalisedText::cQlocLocalisedText(v23);
+        qlocLocalisedText8 = (cQlocLocalisedText *)malloc(8u);
+        if ( qlocLocalisedText8 )
+          qlocLocalisedText9 = cQlocLocalisedText::cQlocLocalisedText(qlocLocalisedText8);
         else
-          v24 = 0;
-        pBlock = v24;
-        cQlocLocalisedText::sub_4251D0(v24, &NullStr);
-        v22 = pBlock;
+          qlocLocalisedText9 = 0;
+        pBlock = qlocLocalisedText9;
+        cQlocLocalisedText::sub_4251D0(qlocLocalisedText9, &NullStr);
+        qlocLocalisedText7 = pBlock;
       }
-      v259 = (int)v22;
-      if ( !v22 )
+      v259 = (int)qlocLocalisedText7;
+      if ( !qlocLocalisedText7 )
       {
-        v25 = (cQlocLocalisedText *)malloc(8u);
-        if ( v25 )
-          v26 = cQlocLocalisedText::cQlocLocalisedText(v25);
+        qlocLocalisedText10 = (cQlocLocalisedText *)malloc(8u);
+        if ( qlocLocalisedText10 )
+          qlocLocalisedText11 = cQlocLocalisedText::cQlocLocalisedText(qlocLocalisedText10);
         else
-          v26 = 0;
-        pBlock = v26;
-        cQlocLocalisedText::sub_4251D0(v26, &NullStr);
-        v22 = pBlock;
+          qlocLocalisedText11 = 0;
+        pBlock = qlocLocalisedText11;
+        cQlocLocalisedText::sub_4251D0(qlocLocalisedText11, &NullStr);
+        qlocLocalisedText7 = pBlock;
       }
-      v27 = v22;
-      v28 = gQlocText;
+      qlocLocalisedText12 = qlocLocalisedText7;
+      qlocMessageText3 = gQlocText;
       if ( gQlocText )
         goto LABEL_56;
-      v29 = (cQlocMessageText *)malloc(0x1B0u);
-      if ( !v29 )
+      qlocMessageText4 = (cQlocMessageText *)malloc(0x1B0u);
+      if ( !qlocMessageText4 )
         break;
-      v28 = cQlocMessageText::cQlocMessageText(v29);
-      gQlocText = v28;
+      qlocMessageText3 = cQlocMessageText::cQlocMessageText(qlocMessageText4);
+      gQlocText = qlocMessageText3;
       v229 = 3;
 LABEL_73:
-      v35 = (int)v28;
-      La = cQlocLocalisedText::sub_4242D0((cQlocLocalisedText *)v259, (_BYTE *)LODWORD(v257));
-      v36 = cQlocLocalisedText::sub_4242D0(v27, (&off_81B5B0)[i]);
-      RenderQlocText(v35, v36, La, COERCE_INT(0.0), v229, 0);
+      qlocMessageText6 = (int)qlocMessageText3;
+      La = cQlocLocalisedText::sub_4242D0((cQlocLocalisedText *)v259, (uint8_t *)LODWORD(v257));
+      sub4242d0Ret = cQlocLocalisedText::sub_4242D0(qlocLocalisedText12, (&off_81B5B0)[i]);
+      RenderQlocText(qlocMessageText6, sub4242d0Ret, La, COERCE_INT(0.0), v229, 0);
       ++i;
       v4 = (int *)(j + 8);
       j = (int)v4;
@@ -8935,99 +8902,99 @@ LABEL_73:
       {
         if ( !pBlock )
         {
-          v37 = (cQlocLocalisedText *)malloc(8u);
-          if ( v37 )
-            v38 = cQlocLocalisedText::cQlocLocalisedText(v37);
+          qlocLocalisedText17 = (cQlocLocalisedText *)malloc(8u);
+          if ( qlocLocalisedText17 )
+            qlocLocalisedText18 = cQlocLocalisedText::cQlocLocalisedText(qlocLocalisedText17);
           else
-            v38 = 0;
-          pBlock = v38;
-          cQlocLocalisedText::sub_4251D0(v38, &NullStr);
+            qlocLocalisedText18 = 0;
+          pBlock = qlocLocalisedText18;
+          cQlocLocalisedText::sub_4251D0(qlocLocalisedText18, &NullStr);
         }
-        v39 = gQlocText;
-        v40 = pBlock;
+        qlocMessageText7 = gQlocText;
+        qlocLocalisedText19 = pBlock;
         if ( !gQlocText )
         {
-          v41 = (cQlocMessageText *)malloc(0x1B0u);
-          if ( v41 )
-            v39 = cQlocMessageText::cQlocMessageText(v41);
+          qlocMessageText8 = (cQlocMessageText *)malloc(0x1B0u);
+          if ( qlocMessageText8 )
+            qlocMessageText7 = cQlocMessageText::cQlocMessageText(qlocMessageText8);
           else
-            v39 = 0;
-          gQlocText = v39;
+            qlocMessageText7 = 0;
+          gQlocText = qlocMessageText7;
         }
-        v42 = (int)v39;
-        v43 = cQlocLocalisedText::sub_4242D0(v40, "text_reset_default");
-        Render_Text_With_Position_Calc(v42, v43, 1);
-        v44 = gQlocText;
+        qlocMessageText9 = (int)qlocMessageText7;
+        sub4242d0Ret2 = cQlocLocalisedText::sub_4242D0(qlocLocalisedText19, "text_reset_default");
+        Render_Text_With_Position_Calc(qlocMessageText9, sub4242d0Ret2, 1);
+        qlocMessageText10 = gQlocText;
         if ( !gQlocText )
         {
-          v45 = (cQlocMessageText *)malloc(0x1B0u);
-          if ( v45 )
-            v44 = cQlocMessageText::cQlocMessageText(v45);
+          qlocMessageText11 = (cQlocMessageText *)malloc(0x1B0u);
+          if ( qlocMessageText11 )
+            qlocMessageText10 = cQlocMessageText::cQlocMessageText(qlocMessageText11);
           else
-            v44 = 0;
-          gQlocText = v44;
+            qlocMessageText10 = 0;
+          gQlocText = qlocMessageText10;
         }
-        if ( LOBYTE(v44->field_160) == 0xE )
+        if ( LOBYTE(qlocMessageText10->field_160) == 0xE )
         {
           if ( !pBlock )
           {
-            v54 = (cQlocLocalisedText *)malloc(8u);
-            if ( v54 )
-              v55 = cQlocLocalisedText::cQlocLocalisedText(v54);
+            qlocLocalisedText23 = (cQlocLocalisedText *)malloc(8u);
+            if ( qlocLocalisedText23 )
+              qlocLocalisedText24 = cQlocLocalisedText::cQlocLocalisedText(qlocLocalisedText23);
             else
-              v55 = 0;
-            pBlock = v55;
-            cQlocLocalisedText::sub_4251D0(v55, &NullStr);
-            v44 = gQlocText;
+              qlocLocalisedText24 = 0;
+            pBlock = qlocLocalisedText24;
+            cQlocLocalisedText::sub_4251D0(qlocLocalisedText24, &NullStr);
+            qlocMessageText10 = gQlocText;
           }
-          v56 = pBlock;
-          if ( !v44 )
+          qlocLocalisedText25 = pBlock;
+          if ( !qlocMessageText10 )
           {
-            v57 = (cQlocMessageText *)malloc(0x1B0u);
-            if ( v57 )
-              v44 = cQlocMessageText::cQlocMessageText(v57);
+            qlocMessageText13 = (cQlocMessageText *)malloc(0x1B0u);
+            if ( qlocMessageText13 )
+              qlocMessageText10 = cQlocMessageText::cQlocMessageText(qlocMessageText13);
             else
-              v44 = 0;
-            gQlocText = v44;
+              qlocMessageText10 = 0;
+            gQlocText = qlocMessageText10;
           }
-          v58 = (_DWORD *)&v44->field_0;
-          v59 = cQlocLocalisedText::sub_4242D0(v56, "text_reset_default_tooltip");
-          v60 = Calculate_Text_Width_Multilang(v58, v59, 0.22499999);
+          v58 = (uint32_t *)&qlocMessageText10->field_0;
+          sub4242d0Ret4 = cQlocLocalisedText::sub_4242D0(qlocLocalisedText25, "text_reset_default_tooltip");
+          calculateTextWidthMultilangRet2 = Calculate_Text_Width_Multilang(v58, sub4242d0Ret4, 0.22499999);
           v61 = v58[0x23];
-          v260 = (512.0 - v60) * 0.5;
-          cQlocMessageText::renderTextWithBounds(v58, (float *)&v248, v59, v260, 290.0, v61, 0.22499999);
+          v260 = (512.0 - calculateTextWidthMultilangRet2) * 0.5;
+          cQlocMessageText::renderTextWithBounds(v58, (float *)&v248, sub4242d0Ret4, v260, 290.0, v61, 0.22499999);
 LABEL_114:
-          v44 = gQlocText;
+          qlocMessageText10 = gQlocText;
         }
         else if ( !dword_87A6F4 )
         {
           if ( !pBlock )
           {
-            v46 = (cQlocLocalisedText *)malloc(8u);
-            if ( v46 )
-              v47 = cQlocLocalisedText::cQlocLocalisedText(v46);
+            qlocLocalisedText20 = (cQlocLocalisedText *)malloc(8u);
+            if ( qlocLocalisedText20 )
+              qlocLocalisedText21 = cQlocLocalisedText::cQlocLocalisedText(qlocLocalisedText20);
             else
-              v47 = 0;
-            pBlock = v47;
-            cQlocLocalisedText::sub_4251D0(v47, &NullStr);
-            v44 = gQlocText;
+              qlocLocalisedText21 = 0;
+            pBlock = qlocLocalisedText21;
+            cQlocLocalisedText::sub_4251D0(qlocLocalisedText21, &NullStr);
+            qlocMessageText10 = gQlocText;
           }
-          v48 = pBlock;
-          if ( !v44 )
+          qlocLocalisedText22 = pBlock;
+          if ( !qlocMessageText10 )
           {
-            v49 = (cQlocMessageText *)malloc(0x1B0u);
-            if ( v49 )
-              v44 = cQlocMessageText::cQlocMessageText(v49);
+            qlocMessageText12 = (cQlocMessageText *)malloc(0x1B0u);
+            if ( qlocMessageText12 )
+              qlocMessageText10 = cQlocMessageText::cQlocMessageText(qlocMessageText12);
             else
-              v44 = 0;
-            gQlocText = v44;
+              qlocMessageText10 = 0;
+            gQlocText = qlocMessageText10;
           }
-          v50 = (_DWORD *)&v44->field_0;
-          v51 = cQlocLocalisedText::sub_4242D0(v48, "text_key_remap_tooltip");
-          v52 = Calculate_Text_Width_Multilang(v50, v51, 0.22499999);
+          v50 = (uint32_t *)&qlocMessageText10->field_0;
+          sub4242d0Ret3 = cQlocLocalisedText::sub_4242D0(qlocLocalisedText22, "text_key_remap_tooltip");
+          calculateTextWidthMultilangRet = Calculate_Text_Width_Multilang(v50, sub4242d0Ret3, 0.22499999);
           v53 = v50[0x23];
-          v260 = (512.0 - v52) * 0.5;
-          cQlocMessageText::renderTextWithBounds(v50, (float *)v244, v51, v260, 290.0, v53, 0.22499999);
+          v260 = (512.0 - calculateTextWidthMultilangRet) * 0.5;
+          cQlocMessageText::renderTextWithBounds(v50, (float *)v244, sub4242d0Ret3, v260, 290.0, v53, 0.22499999);
           goto LABEL_114;
         }
         v62 = dword_87A6F0;
@@ -9035,113 +9002,113 @@ LABEL_114:
         {
           if ( dword_87A6F0 == 2 )
           {
-            v63 = pBlock;
+            qlocLocalisedText26 = pBlock;
             if ( !pBlock )
             {
-              v64 = (cQlocLocalisedText *)malloc(8u);
-              if ( v64 )
-                v65 = cQlocLocalisedText::cQlocLocalisedText(v64);
+              qlocLocalisedText27 = (cQlocLocalisedText *)malloc(8u);
+              if ( qlocLocalisedText27 )
+                qlocLocalisedText28 = cQlocLocalisedText::cQlocLocalisedText(qlocLocalisedText27);
               else
-                v65 = 0;
-              pBlock = v65;
-              cQlocLocalisedText::sub_4251D0(v65, &NullStr);
-              v63 = pBlock;
+                qlocLocalisedText28 = 0;
+              pBlock = qlocLocalisedText28;
+              cQlocLocalisedText::sub_4251D0(qlocLocalisedText28, &NullStr);
+              qlocLocalisedText26 = pBlock;
             }
-            v66 = v63;
-            if ( !v63 )
+            qlocLocalisedText29 = qlocLocalisedText26;
+            if ( !qlocLocalisedText26 )
             {
-              v67 = (cQlocLocalisedText *)malloc(8u);
-              if ( v67 )
-                v68 = cQlocLocalisedText::cQlocLocalisedText(v67);
+              qlocLocalisedText30 = (cQlocLocalisedText *)malloc(8u);
+              if ( qlocLocalisedText30 )
+                qlocLocalisedText31 = cQlocLocalisedText::cQlocLocalisedText(qlocLocalisedText30);
               else
-                v68 = 0;
-              pBlock = v68;
-              cQlocLocalisedText::sub_4251D0(v68, &NullStr);
-              v63 = pBlock;
+                qlocLocalisedText31 = 0;
+              pBlock = qlocLocalisedText31;
+              cQlocLocalisedText::sub_4251D0(qlocLocalisedText31, &NullStr);
+              qlocLocalisedText26 = pBlock;
             }
-            v69 = v63;
-            a7a = cQlocLocalisedText::sub_4242D0(v66, "text_no");
-            v70 = cQlocLocalisedText::sub_4242D0(v69, "text_yes");
-            sprintf(v264, "^917536^%s  /^917535^%s", v70, a7a);
+            qlocLocalisedText32 = qlocLocalisedText26;
+            a7a = cQlocLocalisedText::sub_4242D0(qlocLocalisedText29, "text_no");
+            sub4242d0Ret5 = cQlocLocalisedText::sub_4242D0(qlocLocalisedText32, "text_yes");
+            sprintf(Buffer3, "^917536^%s  /^917535^%s", sub4242d0Ret5, a7a);
             v62 = dword_87A6F0;
-            v44 = gQlocText;
+            qlocMessageText10 = gQlocText;
           }
           if ( v62 == 1 )
           {
-            v71 = pBlock;
+            qlocLocalisedText33 = pBlock;
             if ( !pBlock )
             {
-              v72 = (cQlocLocalisedText *)malloc(8u);
-              if ( v72 )
-                v73 = cQlocLocalisedText::cQlocLocalisedText(v72);
+              qlocLocalisedText34 = (cQlocLocalisedText *)malloc(8u);
+              if ( qlocLocalisedText34 )
+                qlocLocalisedText35 = cQlocLocalisedText::cQlocLocalisedText(qlocLocalisedText34);
               else
-                v73 = 0;
-              pBlock = v73;
-              cQlocLocalisedText::sub_4251D0(v73, &NullStr);
-              v71 = pBlock;
+                qlocLocalisedText35 = 0;
+              pBlock = qlocLocalisedText35;
+              cQlocLocalisedText::sub_4251D0(qlocLocalisedText35, &NullStr);
+              qlocLocalisedText33 = pBlock;
             }
-            v74 = v71;
-            if ( !v71 )
+            qlocLocalisedText36 = qlocLocalisedText33;
+            if ( !qlocLocalisedText33 )
             {
-              v75 = (cQlocLocalisedText *)malloc(8u);
-              if ( v75 )
-                v76 = cQlocLocalisedText::cQlocLocalisedText(v75);
+              qlocLocalisedText37 = (cQlocLocalisedText *)malloc(8u);
+              if ( qlocLocalisedText37 )
+                qlocLocalisedText38 = cQlocLocalisedText::cQlocLocalisedText(qlocLocalisedText37);
               else
-                v76 = 0;
-              pBlock = v76;
-              cQlocLocalisedText::sub_4251D0(v76, &NullStr);
-              v71 = pBlock;
+                qlocLocalisedText38 = 0;
+              pBlock = qlocLocalisedText38;
+              cQlocLocalisedText::sub_4251D0(qlocLocalisedText38, &NullStr);
+              qlocLocalisedText33 = pBlock;
             }
-            v77 = v71;
-            a7b = cQlocLocalisedText::sub_4242D0(v74, "text_no");
-            v78 = cQlocLocalisedText::sub_4242D0(v77, "text_yes");
-            sprintf(v264, "^917535^%s  /^917536^%s", v78, a7b);
-            v44 = gQlocText;
+            qlocLocalisedText39 = qlocLocalisedText33;
+            a7b = cQlocLocalisedText::sub_4242D0(qlocLocalisedText36, "text_no");
+            sub4242d0Ret6 = cQlocLocalisedText::sub_4242D0(qlocLocalisedText39, "text_yes");
+            sprintf(Buffer3, "^917535^%s  /^917536^%s", sub4242d0Ret6, a7b);
+            qlocMessageText10 = gQlocText;
           }
           if ( !pBlock )
           {
-            v79 = (cQlocLocalisedText *)malloc(8u);
-            if ( v79 )
-              v80 = cQlocLocalisedText::cQlocLocalisedText(v79);
+            qlocLocalisedText40 = (cQlocLocalisedText *)malloc(8u);
+            if ( qlocLocalisedText40 )
+              qlocLocalisedText41 = cQlocLocalisedText::cQlocLocalisedText(qlocLocalisedText40);
             else
-              v80 = 0;
-            pBlock = v80;
-            cQlocLocalisedText::sub_4251D0(v80, &NullStr);
-            v44 = gQlocText;
+              qlocLocalisedText41 = 0;
+            pBlock = qlocLocalisedText41;
+            cQlocLocalisedText::sub_4251D0(qlocLocalisedText41, &NullStr);
+            qlocMessageText10 = gQlocText;
           }
-          v81 = pBlock;
-          if ( !v44 )
+          qlocLocalisedText42 = pBlock;
+          if ( !qlocMessageText10 )
           {
-            v82 = (cQlocMessageText *)malloc(0x1B0u);
-            if ( v82 )
-              v44 = cQlocMessageText::cQlocMessageText(v82);
+            qlocMessageText14 = (cQlocMessageText *)malloc(0x1B0u);
+            if ( qlocMessageText14 )
+              qlocMessageText10 = cQlocMessageText::cQlocMessageText(qlocMessageText14);
             else
-              v44 = 0;
-            gQlocText = v44;
+              qlocMessageText10 = 0;
+            gQlocText = qlocMessageText10;
           }
-          v83 = (_DWORD *)&v44->field_0;
-          v84 = cQlocLocalisedText::sub_4242D0(v81, "text_confirm_reset_default");
-          v85 = Calculate_Text_Width_Multilang(v83, v84, 0.22499999);
+          v83 = (uint32_t *)&qlocMessageText10->field_0;
+          sub4242d0Ret7 = cQlocLocalisedText::sub_4242D0(qlocLocalisedText42, "text_confirm_reset_default");
+          calculateTextWidthMultilangRet3 = Calculate_Text_Width_Multilang(v83, sub4242d0Ret7, 0.22499999);
           v86 = v83[0x23];
-          v260 = (512.0 - v85) * 0.5;
-          cQlocMessageText::renderTextWithBounds(v83, (float *)&v249, v84, v260, 302.0, v86, 0.22499999);
-          v87 = gQlocText;
+          v260 = (512.0 - calculateTextWidthMultilangRet3) * 0.5;
+          cQlocMessageText::renderTextWithBounds(v83, (float *)&v249, sub4242d0Ret7, v260, 302.0, v86, 0.22499999);
+          qlocMessageText15 = gQlocText;
           if ( !gQlocText )
           {
-            v88 = (cQlocMessageText *)malloc(0x1B0u);
-            if ( v88 )
-              v87 = cQlocMessageText::cQlocMessageText(v88);
+            qlocMessageText16 = (cQlocMessageText *)malloc(0x1B0u);
+            if ( qlocMessageText16 )
+              qlocMessageText15 = cQlocMessageText::cQlocMessageText(qlocMessageText16);
             else
-              v87 = 0;
-            gQlocText = v87;
+              qlocMessageText15 = 0;
+            gQlocText = qlocMessageText15;
           }
-          v89 = (_DWORD *)&v87->field_0;
-          v87->unk_174[0] = 1;
-          v90 = Calculate_Text_Width_Multilang(v87, v264, 0.22499999);
+          v89 = (uint32_t *)&qlocMessageText15->field_0;
+          qlocMessageText15->unk_174[0] = 1;
+          calculateTextWidthMultilangRet4 = Calculate_Text_Width_Multilang(qlocMessageText15, Buffer3, 0.22499999);
           v91 = v89[0x23];
-          v92 = v264;
+          v92 = Buffer3;
           v93 = (float *)&v253;
-          v260 = (512.0 - v90) * 0.5;
+          v260 = (512.0 - calculateTextWidthMultilangRet4) * 0.5;
           a7 = 0.22499999;
           v230 = v91;
           Size = 315.0;
@@ -9151,84 +9118,84 @@ LABEL_114:
         goto LABEL_157;
       }
     }
-    v28 = 0;
+    qlocMessageText3 = 0;
     gQlocText = 0;
 LABEL_56:
     v229 = 3;
     goto LABEL_73;
   }
-  v98 = Data_Handler_2A5810();
-  v255 = COERCE_FLOAT(GetConditionalPointer(v98));
+  dataHandler2a5810Ret3 = Data_Handler_2A5810();
+  v255 = COERCE_FLOAT(GetConditionalPointer(dataHandler2a5810Ret3));
   v266 = 0u;
-  v99 = gQlocText;
+  qlocMessageText20 = gQlocText;
   memset(v265, 0, sizeof(v265));
   if ( !gQlocText )
   {
-    v100 = (cQlocMessageText *)malloc(0x1B0u);
-    if ( v100 )
-      v99 = cQlocMessageText::cQlocMessageText(v100);
+    qlocMessageText21 = (cQlocMessageText *)malloc(0x1B0u);
+    if ( qlocMessageText21 )
+      qlocMessageText20 = cQlocMessageText::cQlocMessageText(qlocMessageText21);
     else
-      v99 = 0;
-    gQlocText = v99;
+      qlocMessageText20 = 0;
+    gQlocText = qlocMessageText20;
   }
-  InitializeUIRenderState((int)v99, 0x78, 1, 0x280, 5u, 0x14, 7);
+  InitializeUIRenderState((int)qlocMessageText20, 0x78, 1, 0x280, 5u, 0x14, 7);
   for ( i = 0; i < 0xE; ++i )
   {
     memset(v265, 0, sizeof(v265));
     v266 = 0u;
     if ( !pBlock )
     {
-      v101 = (cQlocLocalisedText *)malloc(8u);
-      if ( v101 )
-        v102 = cQlocLocalisedText::cQlocLocalisedText(v101);
+      qlocLocalisedText43 = (cQlocLocalisedText *)malloc(8u);
+      if ( qlocLocalisedText43 )
+        qlocLocalisedText44 = cQlocLocalisedText::cQlocLocalisedText(qlocLocalisedText43);
       else
-        v102 = 0;
-      pBlock = v102;
-      cQlocLocalisedText::sub_4251D0(v102, &NullStr);
+        qlocLocalisedText44 = 0;
+      pBlock = qlocLocalisedText44;
+      cQlocLocalisedText::sub_4251D0(qlocLocalisedText44, &NullStr);
     }
-    v103 = (__int128 *)cQlocLocalisedText::sub_4242D0(pBlock, "text_anykey");
-    v104 = *(_DWORD *)(LODWORD(v255) + 4);
-    v105 = v103;
-    v106 = *(_DWORD *)(v104 + 4);
-    v115 = *(_BYTE *)(v106 + 0x21) == 0;
+    sub4242d0Ret8 = (__int128 *)cQlocLocalisedText::sub_4242D0(pBlock, "text_anykey");
+    v104 = *(uint32_t *)(LODWORD(v255) + 4);
+    v105 = sub4242d0Ret8;
+    v106 = *(uint32_t *)(v104 + 4);
+    flag = *(uint8_t *)(v106 + 0x21) == 0;
     v257 = *(float *)&v105;
-    if ( v115 )
+    if ( flag )
     {
       v107 = dword_81B5EC[2 * i];
       LODWORD(v248) = dword_81B5E8[2 * i];
       HIDWORD(v248) = v107;
       do
       {
-        if ( *(_QWORD *)(v106 + 0x10) >= v248 )
+        if ( *(uint64_t *)(v106 + 0x10) >= v248 )
         {
           v104 = v106;
-          v106 = *(_DWORD *)v106;
+          v106 = *(uint32_t *)v106;
         }
         else
         {
-          v106 = *(_DWORD *)(v106 + 8);
+          v106 = *(uint32_t *)(v106 + 8);
         }
       }
-      while ( !*(_BYTE *)(v106 + 0x21) );
+      while ( !*(uint8_t *)(v106 + 0x21) );
     }
-    v108 = *(cQlocLocalisedText **)(LODWORD(v255) + 4);
+    qlocLocalisedText45 = *(cQlocLocalisedText **)(LODWORD(v255) + 4);
     j = v104;
-    if ( (cQlocLocalisedText *)v104 == v108
-      || __PAIR64__(dword_81B5EC[2 * i], dword_81B5E8[2 * i]) < *(_QWORD *)(v104 + 0x10) )
+    if ( (cQlocLocalisedText *)v104 == qlocLocalisedText45
+      || __PAIR64__(dword_81B5EC[2 * i], dword_81B5E8[2 * i]) < *(uint64_t *)(v104 + 0x10) )
     {
-      v247 = v108;
+      v247 = qlocLocalisedText45;
       v109 = &v247;
     }
     else
     {
       v109 = (cQlocLocalisedText **)&j;
     }
-    v110 = *v109;
-    v259 = (int)v110;
-    if ( v110 != v108 )
+    qlocLocalisedText46 = *v109;
+    v259 = (int)qlocLocalisedText46;
+    if ( qlocLocalisedText46 != qlocLocalisedText45 )
     {
-      v111 = (UINT)v110[3].ptr_0;
-      v112 = v110[3].ptr_4;
+      v111 = (UINT)qlocLocalisedText46[3].ptr_0;
+      ptr3 = qlocLocalisedText46[3].ptr_4;
       v244[0] = v111 & 0x1FF;
       if ( (v111 & 0x1FF) != 0 )
       {
@@ -9236,40 +9203,40 @@ LABEL_56:
         {
           switch ( v111 )
           {
-            case 0xCu:
+            case 0xC:
               v111 = MapVirtualKeyA(0xBDu, 0);
               break;
-            case 0x1Au:
+            case 0x1A:
               v111 = MapVirtualKeyA(0xDBu, 0);
               break;
-            case 0x1Bu:
+            case 0x1B:
               v111 = MapVirtualKeyA(0xDDu, 0);
               break;
-            case 0x27u:
+            case 0x27:
               v111 = MapVirtualKeyA(0xBBu, 0);
               break;
-            case 0x2Bu:
+            case 0x2B:
               v111 = MapVirtualKeyA(0xE2u, 0);
               break;
-            case 0x33u:
+            case 0x33:
               v111 = MapVirtualKeyA(0xBCu, 0);
               break;
-            case 0x34u:
+            case 0x34:
               v111 = MapVirtualKeyA(0xBEu, 0);
               break;
-            case 0x35u:
+            case 0x35:
               v111 = MapVirtualKeyA(0xBFu, 0);
               break;
-            case 0x7Du:
+            case 0x7D:
               v111 = MapVirtualKeyA(0xDCu, 0);
               break;
-            case 0x90u:
+            case 0x90:
               v111 = MapVirtualKeyA(0xDEu, 0);
               break;
-            case 0x91u:
+            case 0x91:
               v111 = MapVirtualKeyA(0xC0u, 0);
               break;
-            case 0x92u:
+            case 0x92:
               v111 = MapVirtualKeyA(0xBAu, 0);
               break;
             default:
@@ -9283,8 +9250,8 @@ LABEL_56:
             || v111 == 0x73 )
           {
             GetKeyNameTextW((v111 << 0x10) + 1, v265, 0x10);
-            v113 = WideCharToMultiByte(0xFDE9u, 0, v265, wcslen(v265), 0, 0, 0, 0);
-            WideCharToMultiByte(0xFDE9u, 0, v265, wcslen(v265), (LPSTR)&v266, v113, 0, 0);
+            wideCharToMultiByteRet = WideCharToMultiByte(0xFDE9u, 0, v265, wcslen(v265), 0, 0, 0, 0);
+            WideCharToMultiByte(0xFDE9u, 0, v265, wcslen(v265), (LPSTR)&v266, wideCharToMultiByteRet, 0, 0);
             v105 = &v266;
           }
           else if ( v111 == 0x7D )
@@ -9294,13 +9261,13 @@ LABEL_56:
           else
           {
             v243 = v111 & 0x1FF;
-            v114 = Data_Handler_2A5810();
-            v105 = *(__int128 **)FindOrInsertTreeEntry(v114 + 0x40, &v243);
+            dataHandler2a5810Ret4 = Data_Handler_2A5810();
+            v105 = *(__int128 **)FindOrInsertTreeEntry(dataHandler2a5810Ret4 + 0x40, &v243);
           }
           goto LABEL_247;
         }
-        v115 = v112 == 0;
-        if ( !v112 )
+        flag = ptr3 == 0;
+        if ( !ptr3 )
         {
           if ( v111 >= 0x10 && v111 <= 0x1B
             || v111 >= 0x1E && v111 <= 0x29
@@ -9308,25 +9275,25 @@ LABEL_56:
             || v111 >= 2 && v111 <= 0xD )
           {
 LABEL_229:
-            v116 = *(_DWORD *)(v259 + 0x18);
-            v117 = MapVirtualKeyA(v116, 1u);
-            MapVirtualKeyA(v117, 2u);
+            v116 = *(uint32_t *)(v259 + 0x18);
+            mapVirtualKeyARet = MapVirtualKeyA(v116, 1u);
+            MapVirtualKeyA(mapVirtualKeyARet, 2u);
             GetKeyNameTextW((v116 << 0x10) + 1, v265, 0x10);
-            v118 = WideCharToMultiByte(0xFDE9u, 0, v265, wcslen(v265), 0, 0, 0, 0);
-            WideCharToMultiByte(0xFDE9u, 0, v265, wcslen(v265), (LPSTR)&v266, v118, 0, 0);
+            wideCharToMultiByteRet2 = WideCharToMultiByte(0xFDE9u, 0, v265, wcslen(v265), 0, 0, 0, 0);
+            WideCharToMultiByte(0xFDE9u, 0, v265, wcslen(v265), (LPSTR)&v266, wideCharToMultiByteRet2, 0, 0);
             v105 = &v266;
             goto LABEL_247;
           }
           if ( v111 < 0x56 )
             goto LABEL_230;
-          v115 = 1;
+          flag = 1;
         }
-        if ( v115 && v111 <= 0x56 )
+        if ( flag && v111 <= 0x56 )
           goto LABEL_229;
 LABEL_230:
         v246 = v244[0];
-        v119 = Data_Handler_2A5810();
-        v105 = (__int128 *)*R_FindOrInsertRoomData(v119 + 0x40, &v246);
+        dataHandler2a5810Ret5 = Data_Handler_2A5810();
+        v105 = (__int128 *)*R_FindOrInsertRoomData(dataHandler2a5810Ret5 + 0x40, &v246);
         goto LABEL_247;
       }
       v120 = 0;
@@ -9335,48 +9302,48 @@ LABEL_230:
       v251 = 0;
       for ( j = 0; j < 0x40; ++j )
       {
-        v122 = *(_DWORD *)(v259 + 0x1C) & v120;
-        if ( v122 | *(_DWORD *)(v259 + 0x18) & v121 )
+        v122 = *(uint32_t *)(v259 + 0x1C) & v120;
+        if ( v122 | *(uint32_t *)(v259 + 0x18) & v121 )
         {
-          v249 = (*(unsigned int *)(v259 + 0x18) | 0xFFFFFFFF00000000uLL) & __PAIR64__(v122, v121);
-          v123 = Data_Handler_2A5810();
-          v124 = *(_DWORD *)(v123[0x45] + 4);
-          v125 = v123[0x45];
-          while ( !*(_BYTE *)(v124 + 0x21) )
+          v249 = (*(uint32_t *)(v259 + 0x18) | 0xFFFFFFFF00000000uLL) & __PAIR64__(v122, v121);
+          dataHandler2a5810Ret6 = Data_Handler_2A5810();
+          v124 = *(uint32_t *)(dataHandler2a5810Ret6[0x45] + 4);
+          v125 = dataHandler2a5810Ret6[0x45];
+          while ( !*(uint8_t *)(v124 + 0x21) )
           {
-            if ( *(_QWORD *)(v124 + 0x10) >= v249 )
+            if ( *(uint64_t *)(v124 + 0x10) >= v249 )
             {
               v125 = v124;
-              v124 = *(_DWORD *)v124;
+              v124 = *(uint32_t *)v124;
             }
             else
             {
-              v124 = *(_DWORD *)(v124 + 8);
+              v124 = *(uint32_t *)(v124 + 8);
             }
           }
-          if ( v125 == v123[0x45] || v249 < *(_QWORD *)(v125 + 0x10) )
+          if ( v125 == dataHandler2a5810Ret6[0x45] || v249 < *(uint64_t *)(v125 + 0x10) )
           {
-            v126 = malloc(0x28u);
-            if ( !v126 )
+            mallocRet2 = malloc(0x28u);
+            if ( !mallocRet2 )
             {
               v245[1] = "bad allocation";
               v245[0] = &stdext::bad_alloc::`vftable';
               _CxxThrowException(v245, (_ThrowInfo *)&_TI2_AVbad_alloc_stdext__);
             }
-            *v126 = v123[0x45];
-            v126[1] = v123[0x45];
-            v126[2] = v123[0x45];
-            *((_WORD *)v126 + 0x10) = 0;
-            if ( v126 != (_DWORD *)0xFFFFFFF0 )
+            *mallocRet2 = dataHandler2a5810Ret6[0x45];
+            mallocRet2[1] = dataHandler2a5810Ret6[0x45];
+            mallocRet2[2] = dataHandler2a5810Ret6[0x45];
+            *((uint16_t *)mallocRet2 + 0x10) = 0;
+            if ( mallocRet2 != (uint32_t *)0xFFFFFFF0 )
             {
-              *((_QWORD *)v126 + 2) = v249;
-              v126[6] = 0;
+              *((uint64_t *)mallocRet2 + 2) = v249;
+              mallocRet2[6] = 0;
             }
-            R_FindRoomTreePosition(v123 + 0x44, (_DWORD *)&v258 + 1, v125, v126);
+            R_FindRoomTreePosition(dataHandler2a5810Ret6 + 0x44, (uint32_t *)&v258 + 1, v125, mallocRet2);
             v125 = HIDWORD(v258);
           }
           v105 = *(__int128 **)(v125 + 0x18);
-          v120 = (unsigned int)v251;
+          v120 = (uint32_t)v251;
           v121 = v250;
           v257 = *(float *)&v105;
         }
@@ -9391,128 +9358,128 @@ LABEL_230:
       }
     }
 LABEL_247:
-    v127 = pBlock;
+    qlocLocalisedText47 = pBlock;
     if ( i == dword_81B8F0 )
     {
       if ( !pBlock )
       {
-        v128 = (cQlocLocalisedText *)malloc(8u);
-        if ( v128 )
-          v129 = cQlocLocalisedText::cQlocLocalisedText(v128);
+        qlocLocalisedText48 = (cQlocLocalisedText *)malloc(8u);
+        if ( qlocLocalisedText48 )
+          qlocLocalisedText49 = cQlocLocalisedText::cQlocLocalisedText(qlocLocalisedText48);
         else
-          v129 = 0;
-        pBlock = v129;
-        cQlocLocalisedText::sub_4251D0(v129, &NullStr);
-        v127 = pBlock;
+          qlocLocalisedText49 = 0;
+        pBlock = qlocLocalisedText49;
+        cQlocLocalisedText::sub_4251D0(qlocLocalisedText49, &NullStr);
+        qlocLocalisedText47 = pBlock;
       }
-      v260 = *(float *)&v127;
-      if ( !v127 )
+      v260 = *(float *)&qlocLocalisedText47;
+      if ( !qlocLocalisedText47 )
       {
-        v130 = (cQlocLocalisedText *)malloc(8u);
-        if ( v130 )
-          v131 = cQlocLocalisedText::cQlocLocalisedText(v130);
+        qlocLocalisedText50 = (cQlocLocalisedText *)malloc(8u);
+        if ( qlocLocalisedText50 )
+          qlocLocalisedText51 = cQlocLocalisedText::cQlocLocalisedText(qlocLocalisedText50);
         else
-          v131 = 0;
-        pBlock = v131;
-        cQlocLocalisedText::sub_4251D0(v131, &NullStr);
-        v127 = pBlock;
+          qlocLocalisedText51 = 0;
+        pBlock = qlocLocalisedText51;
+        cQlocLocalisedText::sub_4251D0(qlocLocalisedText51, &NullStr);
+        qlocLocalisedText47 = pBlock;
       }
-      v252 = v127;
-      v132 = gQlocText;
+      v252 = qlocLocalisedText47;
+      qlocMessageText22 = gQlocText;
       if ( !gQlocText )
       {
-        v133 = (cQlocMessageText *)malloc(0x1B0u);
-        if ( v133 )
-          v132 = cQlocMessageText::cQlocMessageText(v133);
+        qlocMessageText23 = (cQlocMessageText *)malloc(0x1B0u);
+        if ( qlocMessageText23 )
+          qlocMessageText22 = cQlocMessageText::cQlocMessageText(qlocMessageText23);
         else
-          v132 = 0;
-        gQlocText = v132;
+          qlocMessageText22 = 0;
+        gQlocText = qlocMessageText22;
       }
       v231 = 3;
       *(float *)&Sizea = 0.0;
-      v134 = (int)v132;
+      qlocMessageText24 = (int)qlocMessageText22;
       L = cQlocLocalisedText::sub_4242D0((cQlocLocalisedText *)LODWORD(v260), v105);
-      v135 = cQlocLocalisedText::sub_4242D0(v252, (&off_81B578)[i]);
+      sub4242d0Ret9 = cQlocLocalisedText::sub_4242D0(v252, (&off_81B578)[i]);
     }
     else
     {
       if ( !pBlock )
       {
-        v136 = (cQlocLocalisedText *)malloc(8u);
-        if ( v136 )
-          v137 = cQlocLocalisedText::cQlocLocalisedText(v136);
+        qlocLocalisedText52 = (cQlocLocalisedText *)malloc(8u);
+        if ( qlocLocalisedText52 )
+          qlocLocalisedText53 = cQlocLocalisedText::cQlocLocalisedText(qlocLocalisedText52);
         else
-          v137 = 0;
-        pBlock = v137;
-        cQlocLocalisedText::sub_4251D0(v137, &NullStr);
-        v127 = pBlock;
+          qlocLocalisedText53 = 0;
+        pBlock = qlocLocalisedText53;
+        cQlocLocalisedText::sub_4251D0(qlocLocalisedText53, &NullStr);
+        qlocLocalisedText47 = pBlock;
       }
-      v260 = *(float *)&v127;
-      if ( !v127 )
+      v260 = *(float *)&qlocLocalisedText47;
+      if ( !qlocLocalisedText47 )
       {
-        v138 = (cQlocLocalisedText *)malloc(8u);
-        if ( v138 )
-          v139 = cQlocLocalisedText::cQlocLocalisedText(v138);
+        qlocLocalisedText54 = (cQlocLocalisedText *)malloc(8u);
+        if ( qlocLocalisedText54 )
+          qlocLocalisedText55 = cQlocLocalisedText::cQlocLocalisedText(qlocLocalisedText54);
         else
-          v139 = 0;
-        pBlock = v139;
-        cQlocLocalisedText::sub_4251D0(v139, &NullStr);
-        v127 = pBlock;
+          qlocLocalisedText55 = 0;
+        pBlock = qlocLocalisedText55;
+        cQlocLocalisedText::sub_4251D0(qlocLocalisedText55, &NullStr);
+        qlocLocalisedText47 = pBlock;
       }
-      v252 = v127;
-      v140 = gQlocText;
+      v252 = qlocLocalisedText47;
+      qlocMessageText25 = gQlocText;
       if ( !gQlocText )
       {
-        v141 = (cQlocMessageText *)malloc(0x1B0u);
-        if ( v141 )
-          v140 = cQlocMessageText::cQlocMessageText(v141);
+        qlocMessageText26 = (cQlocMessageText *)malloc(0x1B0u);
+        if ( qlocMessageText26 )
+          qlocMessageText25 = cQlocMessageText::cQlocMessageText(qlocMessageText26);
         else
-          v140 = 0;
-        gQlocText = v140;
+          qlocMessageText25 = 0;
+        gQlocText = qlocMessageText25;
       }
       v231 = 1;
       *(float *)&Sizea = 0.0;
-      v134 = (int)v140;
+      qlocMessageText24 = (int)qlocMessageText25;
       L = cQlocLocalisedText::sub_4242D0((cQlocLocalisedText *)LODWORD(v260), v105);
-      v135 = cQlocLocalisedText::sub_4242D0(v252, (&off_81B578)[i]);
+      sub4242d0Ret9 = cQlocLocalisedText::sub_4242D0(v252, (&off_81B578)[i]);
     }
-    RenderQlocText(v134, v135, L, Sizea, v231, 0);
+    RenderQlocText(qlocMessageText24, sub4242d0Ret9, L, Sizea, v231, 0);
   }
   if ( !pBlock )
   {
-    v142 = (cQlocLocalisedText *)malloc(8u);
-    if ( v142 )
-      v143 = cQlocLocalisedText::cQlocLocalisedText(v142);
+    qlocLocalisedText56 = (cQlocLocalisedText *)malloc(8u);
+    if ( qlocLocalisedText56 )
+      qlocLocalisedText57 = cQlocLocalisedText::cQlocLocalisedText(qlocLocalisedText56);
     else
-      v143 = 0;
-    pBlock = v143;
-    cQlocLocalisedText::sub_4251D0(v143, &NullStr);
+      qlocLocalisedText57 = 0;
+    pBlock = qlocLocalisedText57;
+    cQlocLocalisedText::sub_4251D0(qlocLocalisedText57, &NullStr);
   }
-  v144 = gQlocText;
-  v145 = pBlock;
+  qlocMessageText27 = gQlocText;
+  qlocLocalisedText58 = pBlock;
   if ( !gQlocText )
   {
-    v146 = (cQlocMessageText *)malloc(0x1B0u);
-    if ( v146 )
-      v144 = cQlocMessageText::cQlocMessageText(v146);
+    qlocMessageText28 = (cQlocMessageText *)malloc(0x1B0u);
+    if ( qlocMessageText28 )
+      qlocMessageText27 = cQlocMessageText::cQlocMessageText(qlocMessageText28);
     else
-      v144 = 0;
-    gQlocText = v144;
+      qlocMessageText27 = 0;
+    gQlocText = qlocMessageText27;
   }
-  v147 = (int)v144;
-  v148 = cQlocLocalisedText::sub_4242D0(v145, "text_reset_default");
-  Render_Text_With_Position_Calc(v147, v148, 1);
-  v44 = gQlocText;
+  qlocMessageText29 = (int)qlocMessageText27;
+  sub4242d0Ret10 = cQlocLocalisedText::sub_4242D0(qlocLocalisedText58, "text_reset_default");
+  Render_Text_With_Position_Calc(qlocMessageText29, sub4242d0Ret10, 1);
+  qlocMessageText10 = gQlocText;
   if ( !gQlocText )
   {
-    v149 = (cQlocMessageText *)malloc(0x1B0u);
-    if ( v149 )
-      v44 = cQlocMessageText::cQlocMessageText(v149);
+    qlocMessageText30 = (cQlocMessageText *)malloc(0x1B0u);
+    if ( qlocMessageText30 )
+      qlocMessageText10 = cQlocMessageText::cQlocMessageText(qlocMessageText30);
     else
-      v44 = 0;
-    gQlocText = v44;
+      qlocMessageText10 = 0;
+    gQlocText = qlocMessageText10;
   }
-  if ( LOBYTE(v44->field_160) == 0xE )
+  if ( LOBYTE(qlocMessageText10->field_160) == 0xE )
   {
     if ( !pBlock )
     {
@@ -9523,56 +9490,56 @@ LABEL_247:
         v159 = 0;
       pBlock = v159;
       cQlocLocalisedText::sub_4251D0(v159, &NullStr);
-      v44 = gQlocText;
+      qlocMessageText10 = gQlocText;
     }
     v160 = pBlock;
-    if ( !v44 )
+    if ( !qlocMessageText10 )
     {
-      v161 = (cQlocMessageText *)malloc(0x1B0u);
-      if ( v161 )
-        v44 = cQlocMessageText::cQlocMessageText(v161);
+      qlocMessageText32 = (cQlocMessageText *)malloc(0x1B0u);
+      if ( qlocMessageText32 )
+        qlocMessageText10 = cQlocMessageText::cQlocMessageText(qlocMessageText32);
       else
-        v44 = 0;
-      gQlocText = v44;
+        qlocMessageText10 = 0;
+      gQlocText = qlocMessageText10;
     }
-    v162 = (_DWORD *)&v44->field_0;
-    v163 = cQlocLocalisedText::sub_4242D0(v160, "text_reset_default_tooltip");
-    v164 = Calculate_Text_Width_Multilang(v162, v163, 0.22499999);
+    v162 = (uint32_t *)&qlocMessageText10->field_0;
+    sub4242d0Ret12 = cQlocLocalisedText::sub_4242D0(v160, "text_reset_default_tooltip");
+    calculateTextWidthMultilangRet6 = Calculate_Text_Width_Multilang(v162, sub4242d0Ret12, 0.22499999);
     v165 = v162[0x23];
-    *((float *)&v258 + 1) = (512.0 - v164) * 0.5;
-    cQlocMessageText::renderTextWithBounds(v162, &v240, v163, *((float *)&v258 + 1), 290.0, v165, 0.22499999);
+    *((float *)&v258 + 1) = (512.0 - calculateTextWidthMultilangRet6) * 0.5;
+    cQlocMessageText::renderTextWithBounds(v162, &v240, sub4242d0Ret12, *((float *)&v258 + 1), 290.0, v165, 0.22499999);
 LABEL_321:
-    v44 = gQlocText;
+    qlocMessageText10 = gQlocText;
   }
   else if ( !dword_87A6F4 )
   {
     if ( !pBlock )
     {
-      v150 = (cQlocLocalisedText *)malloc(8u);
-      if ( v150 )
-        v151 = cQlocLocalisedText::cQlocLocalisedText(v150);
+      qlocLocalisedText59 = (cQlocLocalisedText *)malloc(8u);
+      if ( qlocLocalisedText59 )
+        v151 = cQlocLocalisedText::cQlocLocalisedText(qlocLocalisedText59);
       else
         v151 = 0;
       pBlock = v151;
       cQlocLocalisedText::sub_4251D0(v151, &NullStr);
-      v44 = gQlocText;
+      qlocMessageText10 = gQlocText;
     }
     v152 = pBlock;
-    if ( !v44 )
+    if ( !qlocMessageText10 )
     {
-      v153 = (cQlocMessageText *)malloc(0x1B0u);
-      if ( v153 )
-        v44 = cQlocMessageText::cQlocMessageText(v153);
+      qlocMessageText31 = (cQlocMessageText *)malloc(0x1B0u);
+      if ( qlocMessageText31 )
+        qlocMessageText10 = cQlocMessageText::cQlocMessageText(qlocMessageText31);
       else
-        v44 = 0;
-      gQlocText = v44;
+        qlocMessageText10 = 0;
+      gQlocText = qlocMessageText10;
     }
-    v154 = (_DWORD *)&v44->field_0;
-    v155 = cQlocLocalisedText::sub_4242D0(v152, "text_key_remap_tooltip");
-    v156 = Calculate_Text_Width_Multilang(v154, v155, 0.22499999);
+    v154 = (uint32_t *)&qlocMessageText10->field_0;
+    sub4242d0Ret11 = cQlocLocalisedText::sub_4242D0(v152, "text_key_remap_tooltip");
+    calculateTextWidthMultilangRet5 = Calculate_Text_Width_Multilang(v154, sub4242d0Ret11, 0.22499999);
     v157 = v154[0x23];
-    *((float *)&v258 + 1) = (512.0 - v156) * 0.5;
-    cQlocMessageText::renderTextWithBounds(v154, &v241, v155, *((float *)&v258 + 1), 290.0, v157, 0.22499999);
+    *((float *)&v258 + 1) = (512.0 - calculateTextWidthMultilangRet5) * 0.5;
+    cQlocMessageText::renderTextWithBounds(v154, &v241, sub4242d0Ret11, *((float *)&v258 + 1), 290.0, v157, 0.22499999);
     goto LABEL_321;
   }
   v166 = dword_87A6F0;
@@ -9606,10 +9573,10 @@ LABEL_321:
       }
       v173 = v167;
       a7c = cQlocLocalisedText::sub_4242D0(v170, "text_no");
-      v174 = cQlocLocalisedText::sub_4242D0(v173, "text_yes");
-      sprintf(v263, "^917536^%s  /^917535^%s", v174, a7c);
+      sub4242d0Ret13 = cQlocLocalisedText::sub_4242D0(v173, "text_yes");
+      sprintf(Buffer2, "^917536^%s  /^917535^%s", sub4242d0Ret13, a7c);
       v166 = dword_87A6F0;
-      v44 = gQlocText;
+      qlocMessageText10 = gQlocText;
     }
     if ( v166 == 1 )
     {
@@ -9639,9 +9606,9 @@ LABEL_321:
       }
       v181 = v175;
       a7d = cQlocLocalisedText::sub_4242D0(v178, "text_no");
-      v182 = cQlocLocalisedText::sub_4242D0(v181, "text_yes");
-      sprintf(v263, "^917535^%s  /^917536^%s", v182, a7d);
-      v44 = gQlocText;
+      sub4242d0Ret14 = cQlocLocalisedText::sub_4242D0(v181, "text_yes");
+      sprintf(Buffer2, "^917535^%s  /^917536^%s", sub4242d0Ret14, a7d);
+      qlocMessageText10 = gQlocText;
     }
     if ( !pBlock )
     {
@@ -9652,41 +9619,41 @@ LABEL_321:
         v184 = 0;
       pBlock = v184;
       cQlocLocalisedText::sub_4251D0(v184, &NullStr);
-      v44 = gQlocText;
+      qlocMessageText10 = gQlocText;
     }
     v185 = pBlock;
-    if ( !v44 )
+    if ( !qlocMessageText10 )
     {
-      v186 = (cQlocMessageText *)malloc(0x1B0u);
-      if ( v186 )
-        v44 = cQlocMessageText::cQlocMessageText(v186);
+      qlocMessageText33 = (cQlocMessageText *)malloc(0x1B0u);
+      if ( qlocMessageText33 )
+        qlocMessageText10 = cQlocMessageText::cQlocMessageText(qlocMessageText33);
       else
-        v44 = 0;
-      gQlocText = v44;
+        qlocMessageText10 = 0;
+      gQlocText = qlocMessageText10;
     }
-    v187 = (_DWORD *)&v44->field_0;
-    v188 = cQlocLocalisedText::sub_4242D0(v185, "text_confirm_reset_default");
-    v189 = Calculate_Text_Width_Multilang(v187, v188, 0.22499999);
+    v187 = (uint32_t *)&qlocMessageText10->field_0;
+    sub4242d0Ret15 = cQlocLocalisedText::sub_4242D0(v185, "text_confirm_reset_default");
+    calculateTextWidthMultilangRet7 = Calculate_Text_Width_Multilang(v187, sub4242d0Ret15, 0.22499999);
     v190 = v187[0x23];
-    *((float *)&v258 + 1) = (512.0 - v189) * 0.5;
-    cQlocMessageText::renderTextWithBounds(v187, &v238, v188, *((float *)&v258 + 1), 302.0, v190, 0.22499999);
-    v191 = gQlocText;
+    *((float *)&v258 + 1) = (512.0 - calculateTextWidthMultilangRet7) * 0.5;
+    cQlocMessageText::renderTextWithBounds(v187, &v238, sub4242d0Ret15, *((float *)&v258 + 1), 302.0, v190, 0.22499999);
+    qlocMessageText34 = gQlocText;
     if ( !gQlocText )
     {
-      v192 = (cQlocMessageText *)malloc(0x1B0u);
-      if ( v192 )
-        v191 = cQlocMessageText::cQlocMessageText(v192);
+      qlocMessageText35 = (cQlocMessageText *)malloc(0x1B0u);
+      if ( qlocMessageText35 )
+        qlocMessageText34 = cQlocMessageText::cQlocMessageText(qlocMessageText35);
       else
-        v191 = 0;
-      gQlocText = v191;
+        qlocMessageText34 = 0;
+      gQlocText = qlocMessageText34;
     }
-    v89 = (_DWORD *)&v191->field_0;
-    v191->unk_174[0] = 1;
-    v193 = Calculate_Text_Width_Multilang(v191, v263, 0.22499999);
+    v89 = (uint32_t *)&qlocMessageText34->field_0;
+    qlocMessageText34->unk_174[0] = 1;
+    calculateTextWidthMultilangRet8 = Calculate_Text_Width_Multilang(qlocMessageText34, Buffer2, 0.22499999);
     v194 = v89[0x23];
-    v92 = v263;
+    v92 = Buffer2;
     v93 = (float *)&v239;
-    *((float *)&v258 + 1) = (512.0 - v193) * 0.5;
+    *((float *)&v258 + 1) = (512.0 - calculateTextWidthMultilangRet8) * 0.5;
     a7 = 0.22499999;
     v230 = v194;
     Size = 315.0;
@@ -9694,30 +9661,30 @@ LABEL_321:
 LABEL_156:
     Lb = v94;
     cQlocMessageText::renderTextWithBounds(v89, v93, v92, Lb, Size, v230, a7);
-    v44 = gQlocText;
+    qlocMessageText10 = gQlocText;
   }
 LABEL_157:
-  if ( !v44 )
+  if ( !qlocMessageText10 )
   {
-    v95 = (cQlocMessageText *)malloc(0x1B0u);
-    if ( v95 )
-      v44 = cQlocMessageText::cQlocMessageText(v95);
+    qlocMessageText17 = (cQlocMessageText *)malloc(0x1B0u);
+    if ( qlocMessageText17 )
+      qlocMessageText10 = cQlocMessageText::cQlocMessageText(qlocMessageText17);
     else
-      v44 = 0;
-    gQlocText = v44;
+      qlocMessageText10 = 0;
+    gQlocText = qlocMessageText10;
   }
-  RenderMessageText((int)v44);
-  v96 = gQlocText;
+  RenderMessageText((int)qlocMessageText10);
+  qlocMessageText18 = gQlocText;
   if ( !gQlocText )
   {
-    v97 = (cQlocMessageText *)malloc(0x1B0u);
-    if ( v97 )
-      v96 = cQlocMessageText::cQlocMessageText(v97);
+    qlocMessageText19 = (cQlocMessageText *)malloc(0x1B0u);
+    if ( qlocMessageText19 )
+      qlocMessageText18 = cQlocMessageText::cQlocMessageText(qlocMessageText19);
     else
-      v96 = 0;
-    gQlocText = v96;
+      qlocMessageText18 = 0;
+    gQlocText = qlocMessageText18;
   }
-  Menu_ProcessInput(&v96->field_0, COERCE_FLOAT(v267), 1, 0);
+  Menu_ProcessInput(&qlocMessageText18->field_0, COERCE_FLOAT(v267), 1, 0);
   RenderParam1 = UI_getRenderParam1(1);
   RenderParam1[3] = 0.0;
   RenderParam1[4] = 0.0;
@@ -9729,38 +9696,38 @@ LABEL_157:
   if ( (Key.btn_trg_20.lo & 0x1000000) != 0 && !dword_87A6F4 && !dword_87A6F0 )
   {
     SndCall(0, 0x34u, 0, 0, 0, 0);
-    v197 = gQlocText;
+    pEmObject = gQlocText;
     if ( !gQlocText )
     {
-      v198 = (cQlocMessageText *)malloc(0x1B0u);
-      if ( v198 )
-        v197 = cQlocMessageText::cQlocMessageText(v198);
+      qlocMessageText36 = (cQlocMessageText *)malloc(0x1B0u);
+      if ( qlocMessageText36 )
+        pEmObject = cQlocMessageText::cQlocMessageText(qlocMessageText36);
       else
-        v197 = 0;
-      gQlocText = v197;
+        pEmObject = 0;
+      gQlocText = pEmObject;
     }
-    cEm_ProcessNextFrame(v197);
+    cEm_ProcessNextFrame(pEmObject);
     lo = Key.btn_trg_20.lo;
   }
   if ( (lo & 0x2000000) != 0 && !dword_87A6F4 && !dword_87A6F0 )
   {
     SndCall(0, 0x34u, 0, 0, 0, 0);
-    v199 = gQlocText;
+    qlocMessageText37 = gQlocText;
     if ( !gQlocText )
     {
-      v200 = (cQlocMessageText *)malloc(0x1B0u);
-      if ( v200 )
-        v199 = cQlocMessageText::cQlocMessageText(v200);
+      qlocMessageText38 = (cQlocMessageText *)malloc(0x1B0u);
+      if ( qlocMessageText38 )
+        qlocMessageText37 = cQlocMessageText::cQlocMessageText(qlocMessageText38);
       else
-        v199 = 0;
-      gQlocText = v199;
+        qlocMessageText37 = 0;
+      gQlocText = qlocMessageText37;
     }
-    UpdateSoundSequencer(v199);
+    UpdateSoundSequencer(qlocMessageText37);
     if ( !gQlocText )
     {
-      v201 = (cQlocMessageText *)malloc(0x1B0u);
-      if ( v201 )
-        gQlocText = cQlocMessageText::cQlocMessageText(v201);
+      qlocMessageText39 = (cQlocMessageText *)malloc(0x1B0u);
+      if ( qlocMessageText39 )
+        gQlocText = cQlocMessageText::cQlocMessageText(qlocMessageText39);
       else
         gQlocText = 0;
     }
@@ -9780,41 +9747,41 @@ LABEL_157:
       goto LABEL_413;
     }
     SndCall(0, 0x39u, 0, 0, 0, 0);
-    v202 = gQlocText;
+    qlocMessageText40 = gQlocText;
     if ( !gQlocText )
     {
-      v203 = (cQlocMessageText *)malloc(0x1B0u);
-      if ( v203 )
-        v202 = cQlocMessageText::cQlocMessageText(v203);
+      qlocMessageText41 = (cQlocMessageText *)malloc(0x1B0u);
+      if ( qlocMessageText41 )
+        qlocMessageText40 = cQlocMessageText::cQlocMessageText(qlocMessageText41);
       else
-        v202 = 0;
-      gQlocText = v202;
+        qlocMessageText40 = 0;
+      gQlocText = qlocMessageText40;
     }
-    v202->field_160 = 0;
-    v202->field_168 = 0;
-    v204 = gQlocText;
+    qlocMessageText40->field_160 = 0;
+    qlocMessageText40->field_168 = 0;
+    qlocMessageText42 = gQlocText;
     if ( !gQlocText )
     {
-      v205 = (cQlocMessageText *)malloc(0x1B0u);
-      if ( v205 )
-        v204 = cQlocMessageText::cQlocMessageText(v205);
+      qlocMessageText43 = (cQlocMessageText *)malloc(0x1B0u);
+      if ( qlocMessageText43 )
+        qlocMessageText42 = cQlocMessageText::cQlocMessageText(qlocMessageText43);
       else
-        v204 = 0;
-      gQlocText = v204;
+        qlocMessageText42 = 0;
+      gQlocText = qlocMessageText42;
     }
-    v206 = &v204->field_A4;
-    v207 = v204;
-    v208 = v204->field_A4;
-    HIDWORD(v258) = v207;
+    v206 = &qlocMessageText42->field_A4;
+    qlocMessageText44 = qlocMessageText42;
+    v208 = qlocMessageText42->field_A4;
+    HIDWORD(v258) = qlocMessageText44;
     if ( v208 != 0xFFFFFFFF )
     {
-      v209 = UI_getRenderParam1(v208);
-      SetupFadeTransition((int)v209, 2, 1, 0, 0);
-      Audio_Function_580970((int)v209);
-      v207 = (cQlocMessageText *)HIDWORD(v258);
+      uiGetRenderParam1Ret = UI_getRenderParam1(v208);
+      SetupFadeTransition((int)uiGetRenderParam1Ret, 2, 1, 0, 0);
+      Audio_Function_580970((int)uiGetRenderParam1Ret);
+      qlocMessageText44 = (cQlocMessageText *)HIDWORD(v258);
       *v206 = 0xFFFFFFFF;
     }
-    v207->field_F0[v207->field_170--] = 0;
+    qlocMessageText44->field_F0[qlocMessageText44->field_170--] = 0;
   }
   if ( dword_87A6F0 )
   {
@@ -9839,48 +9806,48 @@ LABEL_157:
     }
   }
 LABEL_413:
-  v211 = gQlocText;
+  qlocMessageText45 = gQlocText;
   if ( !gQlocText )
   {
-    v212 = (cQlocMessageText *)malloc(0x1B0u);
-    if ( v212 )
-      v211 = cQlocMessageText::cQlocMessageText(v212);
+    qlocMessageText46 = (cQlocMessageText *)malloc(0x1B0u);
+    if ( qlocMessageText46 )
+      qlocMessageText45 = cQlocMessageText::cQlocMessageText(qlocMessageText46);
     else
-      v211 = 0;
-    gQlocText = v211;
+      qlocMessageText45 = 0;
+    gQlocText = qlocMessageText45;
   }
-  v213 = LOBYTE(v211->field_160);
+  v213 = LOBYTE(qlocMessageText45->field_160);
   if ( v213 != 0xE )
   {
-    if ( LOBYTE(v211->field_160) < 0xEu && (Key.btn_trg_20.hi & 0x40000) != 0 && !dword_87A6F4 )
+    if ( LOBYTE(qlocMessageText45->field_160) < 0xEu && (Key.btn_trg_20.hi & 0x40000) != 0 && !dword_87A6F4 )
     {
-      qword_879848 = LOBYTE(v211->field_160);
+      qword_879848 = LOBYTE(qlocMessageText45->field_160);
       dword_87A6F4 = 1;
       dword_81B8F0 = v213;
 LABEL_431:
-      if ( !v211 )
+      if ( !qlocMessageText45 )
       {
-        v216 = (cQlocMessageText *)malloc(0x1B0u);
-        if ( v216 )
-          gQlocText = cQlocMessageText::cQlocMessageText(v216);
+        qlocMessageText47 = (cQlocMessageText *)malloc(0x1B0u);
+        if ( qlocMessageText47 )
+          gQlocText = cQlocMessageText::cQlocMessageText(qlocMessageText47);
         else
           gQlocText = 0;
       }
-      v218 = KeyboardRemapHandler((int)v267);
-      v219 = cQloc::GetQloc();
-      keyboard_4 = v219->keyboard_4;
+      keyboardRemapHandlerRet = KeyboardRemapHandler((int)v267);
+      qloc2 = cQloc::GetQloc();
+      keyboard = qloc2->keyboard_4;
       v221 = 0;
-      if ( keyboard_4 )
-        v221 = keyboard_4->field_911;
-      mouse_0 = v219->mouse_0;
-      if ( mouse_0 )
-        v221 |= mouse_0->field_7A;
+      if ( keyboard )
+        v221 = keyboard->field_911;
+      mouse = qloc2->mouse_0;
+      if ( mouse )
+        v221 |= mouse->field_7A;
       if ( !v221 && iLastUsedController == ControllerType_Mouse )
       {
-        v223 = cQloc::GetQloc();
-        cQloc::renderMouse(v223);
+        qloc3 = cQloc::GetQloc();
+        cQloc::renderMouse(qloc3);
       }
-      if ( v218 == 1 || v218 < 0 )
+      if ( keyboardRemapHandlerRet == 1 || keyboardRemapHandlerRet < 0 )
       {
         dword_81B8F0 = 0xFFFFFFFF;
         dword_87A6F4 = 0;
@@ -9889,8 +9856,8 @@ LABEL_431:
     }
     goto LABEL_429;
   }
-  v214 = cQloc::GetQloc();
-  cQloc::CopyStateMouse(v214, &v261);
+  qloc = cQloc::GetQloc();
+  cQloc::CopyStateMouse(qloc, &v261);
   if ( (Key.btn_trg_20.lo & 0x80000000) == 0 && (v261.buttonsPressed_hi_20 & 0x200) == 0 || dword_87A6F4 )
     goto LABEL_429;
   if ( !strcmp((const char *)&byte_879898, &NullStr) )
@@ -9901,8 +9868,8 @@ LABEL_431:
       {
         if ( dword_87A6F0 != 2 )
           return;
-        v217 = Data_Handler_2A5810();
-        Erase_Tree_Node_By_String_Key(v217, 0);
+        dataHandler2a5810Ret8 = Data_Handler_2A5810();
+        Erase_Tree_Node_By_String_Key(dataHandler2a5810Ret8, 0);
       }
       goto LABEL_428;
     }
@@ -9912,7 +9879,7 @@ LABEL_424:
 LABEL_429:
     if ( dword_87A6F4 != 1 )
       return;
-    v211 = gQlocText;
+    qlocMessageText45 = gQlocText;
     goto LABEL_431;
   }
   switch ( dword_87A6F0 )
@@ -9926,8 +9893,8 @@ LABEL_428:
       goto LABEL_429;
     case 2:
       a7e = InitWString_xref(v262, &byte_879898);
-      v215 = Data_Handler_2A5810();
-      Erase_Tree_Node_By_String_Key(v215, (int)a7e);
+      dataHandler2a5810Ret7 = Data_Handler_2A5810();
+      Erase_Tree_Node_By_String_Key(dataHandler2a5810Ret7, (int)a7e);
       StringBuffer_Clear((int)v262);
       goto LABEL_428;
   }
@@ -9941,15 +9908,6 @@ LABEL_428:
 // 34D1C5: conditional instruction was optimized away because edx.4==0
 // 34D1CE: conditional instruction was optimized away because edx.4==0
 // 34D1D7: conditional instruction was optimized away because edx.4==0
-// 70F1D0: using guessed type void *stdext::bad_alloc::`vftable';
-// 81B5E8: using guessed type int dword_81B5E8[];
-// 81B5EC: using guessed type int dword_81B5EC[27];
-// 81B658: using guessed type int dword_81B658[];
-// 81B6C8: using guessed type int dword_81B6C8;
-// 81B8F0: using guessed type int dword_81B8F0;
-// 879848: using guessed type __int64 qword_879848;
-// 87A6F0: using guessed type int dword_87A6F0;
-// 87A6F4: using guessed type int dword_87A6F4;
 
 //======================================================================
 // mouse_menu
@@ -9957,247 +9915,247 @@ LABEL_428:
 // 1.1.0 FO: 0x0034DD20 | RVA: 0x0034E920 | VA: 0x0074E920 | code: same
 // address taken by: controller_menu
 //======================================================================
-unsigned int mouse_menu()
+uint32_t mouse_menu()
 {
-  cQlocMessageText *v0; // eax
-  cQlocMessageText *v1; // eax
-  cQlocLocalisedText *v2; // eax
-  cQlocLocalisedText *v3; // eax
-  cQlocMessageText *v4; // eax
-  cQlocLocalisedText *v5; // edi
-  cQlocMessageText *v6; // eax
-  int v7; // esi
-  char *v8; // eax
-  cQlocLocalisedText *v9; // eax
-  cQlocLocalisedText *v10; // eax
-  cQlocMessageText *v11; // eax
-  cQlocLocalisedText *v12; // edi
-  cQlocMessageText *v13; // eax
-  int v14; // esi
-  char *v15; // eax
-  cQlocLocalisedText *v16; // eax
-  cQlocLocalisedText *v17; // eax
-  char *v18; // eax
-  cQlocLocalisedText *v19; // eax
-  cQlocLocalisedText *v20; // eax
-  char *v21; // ebx
-  cQlocLocalisedText *v22; // eax
-  cQlocLocalisedText *v23; // eax
-  cQlocMessageText *v24; // eax
-  cQlocLocalisedText *v25; // edi
-  cQlocMessageText *v26; // eax
-  int v27; // esi
-  char *v28; // eax
-  cQlocMessageText *v29; // eax
-  cQlocMessageText *v30; // eax
-  unsigned __int8 v31; // bl
-  cQlocLocalisedText *v32; // eax
-  cQlocLocalisedText *v33; // eax
-  cQlocLocalisedText *v34; // edi
-  cQlocMessageText *v35; // eax
-  _DWORD *v36; // esi
-  char *v37; // edi
-  double v38; // st7
-  uint32_t v39; // edx
-  cQlocMessageText *v40; // eax
-  cQlocMessageText *v41; // eax
-  float *RenderParam1; // eax
-  LO_KEY_BTN lo; // ecx
-  cQlocMessageText *v44; // eax
-  cQlocMessageText *v45; // eax
-  cQlocMessageText *v46; // eax
-  cQlocMessageText *v47; // eax
-  cQlocMessageText *v48; // eax
-  cQlocMessageText *v49; // eax
-  cQlocMessageText *v50; // eax
-  cQlocMessageText *v51; // eax
-  uint32_t *v52; // edi
-  cQlocMessageText *v53; // ebx
-  int v54; // eax
-  float *v55; // esi
-  cQlocMessageText *v56; // eax
-  cQlocMessageText *v57; // eax
-  int v58; // eax
-  int v59; // eax
-  unsigned int result; // eax
-  char v61; // cl
-  LO_KEY_BTN v62; // ecx
-  char v63; // al
-  cQlocMessageText *QlocMessage_Text_Instance; // eax
-  float a2; // [esp+1Ch] [ebp-38h] BYREF
-  float L; // [esp+20h] [ebp-34h]
-  int v67; // [esp+24h] [ebp-30h]
-  char Buffer[40]; // [esp+28h] [ebp-2Ch] BYREF
-  int savedregs; // [esp+54h] [ebp+0h] BYREF
+  cQlocMessageText *qlocMessageText;
+  cQlocMessageText *qlocMessageText2;
+  cQlocLocalisedText *qlocLocalisedText;
+  cQlocLocalisedText *qlocLocalisedText2;
+  cQlocMessageText *qlocMessageText3;
+  cQlocLocalisedText *qlocLocalisedText3;
+  cQlocMessageText *qlocMessageText4;
+  int qlocMessageText5;
+  char *sub4242d0Ret;
+  cQlocLocalisedText *qlocLocalisedText4;
+  cQlocLocalisedText *qlocLocalisedText5;
+  cQlocMessageText *qlocMessageText6;
+  cQlocLocalisedText *qlocLocalisedText6;
+  cQlocMessageText *qlocMessageText7;
+  int qlocMessageText8;
+  char *sub4242d0Ret2;
+  cQlocLocalisedText *qlocLocalisedText7;
+  cQlocLocalisedText *qlocLocalisedText8;
+  char *sub4242d0Ret3;
+  cQlocLocalisedText *qlocLocalisedText9;
+  cQlocLocalisedText *qlocLocalisedText10;
+  char *arg4;
+  cQlocLocalisedText *qlocLocalisedText11;
+  cQlocLocalisedText *qlocLocalisedText12;
+  cQlocMessageText *qlocMessageText9;
+  cQlocLocalisedText *qlocLocalisedText13;
+  cQlocMessageText *qlocMessageText10;
+  int qlocMessageText11;
+  char *sub4242d0Ret4;
+  cQlocMessageText *qlocMessageText12;
+  cQlocMessageText *qlocMessageText13;
+  uint8_t v31;
+  cQlocLocalisedText *qlocLocalisedText14;
+  cQlocLocalisedText *qlocLocalisedText15;
+  cQlocLocalisedText *qlocLocalisedText16;
+  cQlocMessageText *qlocMessageText14;
+  uint32_t *v36;
+  char *sub4242d0Ret5;
+  double calculateTextWidthMultilangRet;
+  uint32_t v39;
+  cQlocMessageText *qlocMessageText15;
+  cQlocMessageText *qlocMessageText16;
+  float *RenderParam1;
+  LO_KEY_BTN lo;
+  cQlocMessageText *pEmObject;
+  cQlocMessageText *qlocMessageText17;
+  cQlocMessageText *qlocMessageText18;
+  cQlocMessageText *qlocMessageText19;
+  cQlocMessageText *qlocMessageText20;
+  cQlocMessageText *qlocMessageText21;
+  cQlocMessageText *qlocMessageText22;
+  cQlocMessageText *qlocMessageText23;
+  uint32_t *v52;
+  cQlocMessageText *qlocMessageText24;
+  int v54;
+  float *uiGetRenderParam1Ret;
+  cQlocMessageText *qlocMessageText25;
+  cQlocMessageText *qlocMessageText26;
+  int v58;
+  int v59;
+  uint32_t result;
+  char v61;
+  LO_KEY_BTN v62;
+  char v63;
+  cQlocMessageText *QlocMessage_Text_Instance;
+  float a2;
+  float L;
+  int v67;
+  char Buffer[40];
+  int savedregs;
 
   if ( (dword_87A6FC & 1) == 0 )
   {
     dword_87A6FC |= 1u;
     byte_87A6F8 = byte_E2286B;
   }
-  v67 = (unsigned __int8)g_MOUSE_SENS;
-  sprintf(Buffer, "%i", (unsigned __int8)g_MOUSE_SENS);
-  v0 = gQlocText;
+  v67 = (uint8_t)g_MOUSE_SENS;
+  sprintf(Buffer, "%i", (uint8_t)g_MOUSE_SENS);
+  qlocMessageText = gQlocText;
   if ( !gQlocText )
   {
-    v1 = (cQlocMessageText *)malloc(0x1B0u);
-    if ( v1 )
-      v0 = cQlocMessageText::cQlocMessageText(v1);
+    qlocMessageText2 = (cQlocMessageText *)malloc(0x1B0u);
+    if ( qlocMessageText2 )
+      qlocMessageText = cQlocMessageText::cQlocMessageText(qlocMessageText2);
     else
-      v0 = 0;
-    gQlocText = v0;
+      qlocMessageText = 0;
+    gQlocText = qlocMessageText;
   }
-  InitializeUIRenderState((int)v0, 0x78, 1, 0x280, 0, 0x14, 5);
+  InitializeUIRenderState((int)qlocMessageText, 0x78, 1, 0x280, 0, 0x14, 5);
   if ( !pBlock )
   {
-    v2 = (cQlocLocalisedText *)malloc(8u);
-    if ( v2 )
-      v3 = cQlocLocalisedText::cQlocLocalisedText(v2);
+    qlocLocalisedText = (cQlocLocalisedText *)malloc(8u);
+    if ( qlocLocalisedText )
+      qlocLocalisedText2 = cQlocLocalisedText::cQlocLocalisedText(qlocLocalisedText);
     else
-      v3 = 0;
-    pBlock = v3;
-    cQlocLocalisedText::sub_4251D0(v3, &NullStr);
+      qlocLocalisedText2 = 0;
+    pBlock = qlocLocalisedText2;
+    cQlocLocalisedText::sub_4251D0(qlocLocalisedText2, &NullStr);
   }
-  v4 = gQlocText;
-  v5 = pBlock;
+  qlocMessageText3 = gQlocText;
+  qlocLocalisedText3 = pBlock;
   if ( !gQlocText )
   {
-    v6 = (cQlocMessageText *)malloc(0x1B0u);
-    if ( v6 )
-      v4 = cQlocMessageText::cQlocMessageText(v6);
+    qlocMessageText4 = (cQlocMessageText *)malloc(0x1B0u);
+    if ( qlocMessageText4 )
+      qlocMessageText3 = cQlocMessageText::cQlocMessageText(qlocMessageText4);
     else
-      v4 = 0;
-    gQlocText = v4;
+      qlocMessageText3 = 0;
+    gQlocText = qlocMessageText3;
   }
-  v7 = (int)v4;
-  v8 = cQlocLocalisedText::sub_4242D0(v5, "text_key_bindings");
-  Render_Text_With_Position_Calc(v7, v8, 1);
+  qlocMessageText5 = (int)qlocMessageText3;
+  sub4242d0Ret = cQlocLocalisedText::sub_4242D0(qlocLocalisedText3, "text_key_bindings");
+  Render_Text_With_Position_Calc(qlocMessageText5, sub4242d0Ret, 1);
   if ( !pBlock )
   {
-    v9 = (cQlocLocalisedText *)malloc(8u);
-    if ( v9 )
-      v10 = cQlocLocalisedText::cQlocLocalisedText(v9);
+    qlocLocalisedText4 = (cQlocLocalisedText *)malloc(8u);
+    if ( qlocLocalisedText4 )
+      qlocLocalisedText5 = cQlocLocalisedText::cQlocLocalisedText(qlocLocalisedText4);
     else
-      v10 = 0;
-    pBlock = v10;
-    cQlocLocalisedText::sub_4251D0(v10, &NullStr);
+      qlocLocalisedText5 = 0;
+    pBlock = qlocLocalisedText5;
+    cQlocLocalisedText::sub_4251D0(qlocLocalisedText5, &NullStr);
   }
-  v11 = gQlocText;
-  v12 = pBlock;
+  qlocMessageText6 = gQlocText;
+  qlocLocalisedText6 = pBlock;
   if ( !gQlocText )
   {
-    v13 = (cQlocMessageText *)malloc(0x1B0u);
-    if ( v13 )
-      v11 = cQlocMessageText::cQlocMessageText(v13);
+    qlocMessageText7 = (cQlocMessageText *)malloc(0x1B0u);
+    if ( qlocMessageText7 )
+      qlocMessageText6 = cQlocMessageText::cQlocMessageText(qlocMessageText7);
     else
-      v11 = 0;
-    gQlocText = v11;
+      qlocMessageText6 = 0;
+    gQlocText = qlocMessageText6;
   }
-  v14 = (int)v11;
-  v15 = cQlocLocalisedText::sub_4242D0(v12, "text_mouse_sensitivity");
-  RenderQlocText(v14, v15, Buffer, COERCE_INT(0.0), 1, 1);
+  qlocMessageText8 = (int)qlocMessageText6;
+  sub4242d0Ret2 = cQlocLocalisedText::sub_4242D0(qlocLocalisedText6, "text_mouse_sensitivity");
+  RenderQlocText(qlocMessageText8, sub4242d0Ret2, Buffer, COERCE_INT(0.0), 1, 1);
   if ( g_QlocMosueAiming )
   {
     if ( !pBlock )
     {
-      v16 = (cQlocLocalisedText *)malloc(8u);
-      if ( v16 )
-        v17 = cQlocLocalisedText::cQlocLocalisedText(v16);
+      qlocLocalisedText7 = (cQlocLocalisedText *)malloc(8u);
+      if ( qlocLocalisedText7 )
+        qlocLocalisedText8 = cQlocLocalisedText::cQlocLocalisedText(qlocLocalisedText7);
       else
-        v17 = 0;
-      pBlock = v17;
-      cQlocLocalisedText::sub_4251D0(v17, &NullStr);
+        qlocLocalisedText8 = 0;
+      pBlock = qlocLocalisedText8;
+      cQlocLocalisedText::sub_4251D0(qlocLocalisedText8, &NullStr);
     }
-    v18 = cQlocLocalisedText::sub_4242D0(pBlock, "text_modern");
+    sub4242d0Ret3 = cQlocLocalisedText::sub_4242D0(pBlock, "text_modern");
   }
   else
   {
     if ( !pBlock )
     {
-      v19 = (cQlocLocalisedText *)malloc(8u);
-      if ( v19 )
-        v20 = cQlocLocalisedText::cQlocLocalisedText(v19);
+      qlocLocalisedText9 = (cQlocLocalisedText *)malloc(8u);
+      if ( qlocLocalisedText9 )
+        qlocLocalisedText10 = cQlocLocalisedText::cQlocLocalisedText(qlocLocalisedText9);
       else
-        v20 = 0;
-      pBlock = v20;
-      cQlocLocalisedText::sub_4251D0(v20, &NullStr);
+        qlocLocalisedText10 = 0;
+      pBlock = qlocLocalisedText10;
+      cQlocLocalisedText::sub_4251D0(qlocLocalisedText10, &NullStr);
     }
-    v18 = cQlocLocalisedText::sub_4242D0(pBlock, "text_classic");
+    sub4242d0Ret3 = cQlocLocalisedText::sub_4242D0(pBlock, "text_classic");
   }
-  v21 = v18;
+  arg4 = sub4242d0Ret3;
   if ( !pBlock )
   {
-    v22 = (cQlocLocalisedText *)malloc(8u);
-    if ( v22 )
-      v23 = cQlocLocalisedText::cQlocLocalisedText(v22);
+    qlocLocalisedText11 = (cQlocLocalisedText *)malloc(8u);
+    if ( qlocLocalisedText11 )
+      qlocLocalisedText12 = cQlocLocalisedText::cQlocLocalisedText(qlocLocalisedText11);
     else
-      v23 = 0;
-    pBlock = v23;
-    cQlocLocalisedText::sub_4251D0(v23, &NullStr);
+      qlocLocalisedText12 = 0;
+    pBlock = qlocLocalisedText12;
+    cQlocLocalisedText::sub_4251D0(qlocLocalisedText12, &NullStr);
   }
-  v24 = gQlocText;
-  v25 = pBlock;
+  qlocMessageText9 = gQlocText;
+  qlocLocalisedText13 = pBlock;
   if ( !gQlocText )
   {
-    v26 = (cQlocMessageText *)malloc(0x1B0u);
-    if ( v26 )
-      v24 = cQlocMessageText::cQlocMessageText(v26);
+    qlocMessageText10 = (cQlocMessageText *)malloc(0x1B0u);
+    if ( qlocMessageText10 )
+      qlocMessageText9 = cQlocMessageText::cQlocMessageText(qlocMessageText10);
     else
-      v24 = 0;
-    gQlocText = v24;
+      qlocMessageText9 = 0;
+    gQlocText = qlocMessageText9;
   }
-  v27 = (int)v24;
-  v28 = cQlocLocalisedText::sub_4242D0(v25, "text_aiming_mode");
-  RenderQlocText(v27, v28, v21, COERCE_INT(0.0), 1, 1);
-  v29 = gQlocText;
+  qlocMessageText11 = (int)qlocMessageText9;
+  sub4242d0Ret4 = cQlocLocalisedText::sub_4242D0(qlocLocalisedText13, "text_aiming_mode");
+  RenderQlocText(qlocMessageText11, sub4242d0Ret4, arg4, COERCE_INT(0.0), 1, 1);
+  qlocMessageText12 = gQlocText;
   if ( !gQlocText )
   {
-    v30 = (cQlocMessageText *)malloc(0x1B0u);
-    if ( v30 )
-      v29 = cQlocMessageText::cQlocMessageText(v30);
+    qlocMessageText13 = (cQlocMessageText *)malloc(0x1B0u);
+    if ( qlocMessageText13 )
+      qlocMessageText12 = cQlocMessageText::cQlocMessageText(qlocMessageText13);
     else
-      v29 = 0;
-    gQlocText = v29;
+      qlocMessageText12 = 0;
+    gQlocText = qlocMessageText12;
   }
-  v31 = v29->field_160;
+  v31 = qlocMessageText12->field_160;
   if ( !pBlock )
   {
-    v32 = (cQlocLocalisedText *)malloc(8u);
-    if ( v32 )
-      v33 = cQlocLocalisedText::cQlocLocalisedText(v32);
+    qlocLocalisedText14 = (cQlocLocalisedText *)malloc(8u);
+    if ( qlocLocalisedText14 )
+      qlocLocalisedText15 = cQlocLocalisedText::cQlocLocalisedText(qlocLocalisedText14);
     else
-      v33 = 0;
-    pBlock = v33;
-    cQlocLocalisedText::sub_4251D0(v33, &NullStr);
-    v29 = gQlocText;
+      qlocLocalisedText15 = 0;
+    pBlock = qlocLocalisedText15;
+    cQlocLocalisedText::sub_4251D0(qlocLocalisedText15, &NullStr);
+    qlocMessageText12 = gQlocText;
   }
-  v34 = pBlock;
-  if ( !v29 )
+  qlocLocalisedText16 = pBlock;
+  if ( !qlocMessageText12 )
   {
-    v35 = (cQlocMessageText *)malloc(0x1B0u);
-    if ( v35 )
-      v29 = cQlocMessageText::cQlocMessageText(v35);
+    qlocMessageText14 = (cQlocMessageText *)malloc(0x1B0u);
+    if ( qlocMessageText14 )
+      qlocMessageText12 = cQlocMessageText::cQlocMessageText(qlocMessageText14);
     else
-      v29 = 0;
-    gQlocText = v29;
+      qlocMessageText12 = 0;
+    gQlocText = qlocMessageText12;
   }
-  v36 = (_DWORD *)&v29->field_0;
-  v37 = cQlocLocalisedText::sub_4242D0(v34, (&off_81B75C)[v31]);
-  v38 = Calculate_Text_Width_Multilang(v36, v37, 0.22499999);
+  v36 = (uint32_t *)&qlocMessageText12->field_0;
+  sub4242d0Ret5 = cQlocLocalisedText::sub_4242D0(qlocLocalisedText16, (&off_81B75C)[v31]);
+  calculateTextWidthMultilangRet = Calculate_Text_Width_Multilang(v36, sub4242d0Ret5, 0.22499999);
   v39 = v36[0x23];
-  L = (512.0 - v38) * 0.5;
-  cQlocMessageText::renderTextWithBounds(v36, &a2, v37, L, 290.0, v39, 0.22499999);
-  v40 = gQlocText;
+  L = (512.0 - calculateTextWidthMultilangRet) * 0.5;
+  cQlocMessageText::renderTextWithBounds(v36, &a2, sub4242d0Ret5, L, 290.0, v39, 0.22499999);
+  qlocMessageText15 = gQlocText;
   if ( !gQlocText )
   {
-    v41 = (cQlocMessageText *)malloc(0x1B0u);
-    if ( v41 )
-      v40 = cQlocMessageText::cQlocMessageText(v41);
+    qlocMessageText16 = (cQlocMessageText *)malloc(0x1B0u);
+    if ( qlocMessageText16 )
+      qlocMessageText15 = cQlocMessageText::cQlocMessageText(qlocMessageText16);
     else
-      v40 = 0;
-    gQlocText = v40;
+      qlocMessageText15 = 0;
+    gQlocText = qlocMessageText15;
   }
-  Menu_ProcessInput(&v40->field_0, COERCE_FLOAT(&savedregs), 1, 0);
+  Menu_ProcessInput(&qlocMessageText15->field_0, COERCE_FLOAT(&savedregs), 1, 0);
   RenderParam1 = UI_getRenderParam1(1);
   RenderParam1[3] = 0.0;
   RenderParam1[4] = 0.0;
@@ -10208,81 +10166,81 @@ unsigned int mouse_menu()
   lo = Key.btn_trg_20.lo;
   if ( (Key.btn_trg_20.lo & 0x1000000) != 0 )
   {
-    v44 = gQlocText;
+    pEmObject = gQlocText;
     if ( !gQlocText )
     {
-      v45 = (cQlocMessageText *)malloc(0x1B0u);
-      if ( v45 )
-        v44 = cQlocMessageText::cQlocMessageText(v45);
+      qlocMessageText17 = (cQlocMessageText *)malloc(0x1B0u);
+      if ( qlocMessageText17 )
+        pEmObject = cQlocMessageText::cQlocMessageText(qlocMessageText17);
       else
-        v44 = 0;
-      gQlocText = v44;
+        pEmObject = 0;
+      gQlocText = pEmObject;
     }
-    cEm_ProcessNextFrame(v44);
+    cEm_ProcessNextFrame(pEmObject);
     lo = Key.btn_trg_20.lo;
   }
   if ( (lo & 0x2000000) != 0 )
   {
-    v46 = gQlocText;
+    qlocMessageText18 = gQlocText;
     if ( !gQlocText )
     {
-      v47 = (cQlocMessageText *)malloc(0x1B0u);
-      if ( v47 )
-        v46 = cQlocMessageText::cQlocMessageText(v47);
+      qlocMessageText19 = (cQlocMessageText *)malloc(0x1B0u);
+      if ( qlocMessageText19 )
+        qlocMessageText18 = cQlocMessageText::cQlocMessageText(qlocMessageText19);
       else
-        v46 = 0;
-      gQlocText = v46;
+        qlocMessageText18 = 0;
+      gQlocText = qlocMessageText18;
     }
-    UpdateSoundSequencer(v46);
+    UpdateSoundSequencer(qlocMessageText18);
   }
   if ( KeyTrgCheck(KEY_CANCEL) )
   {
     SndCall(0, 0x39u, 0, 0, 0, 0);
-    v48 = gQlocText;
+    qlocMessageText20 = gQlocText;
     if ( !gQlocText )
     {
-      v49 = (cQlocMessageText *)malloc(0x1B0u);
-      if ( v49 )
-        v48 = cQlocMessageText::cQlocMessageText(v49);
+      qlocMessageText21 = (cQlocMessageText *)malloc(0x1B0u);
+      if ( qlocMessageText21 )
+        qlocMessageText20 = cQlocMessageText::cQlocMessageText(qlocMessageText21);
       else
-        v48 = 0;
-      gQlocText = v48;
+        qlocMessageText20 = 0;
+      gQlocText = qlocMessageText20;
     }
-    v48->field_160 = 0;
-    v48->field_168 = 0;
-    v50 = gQlocText;
+    qlocMessageText20->field_160 = 0;
+    qlocMessageText20->field_168 = 0;
+    qlocMessageText22 = gQlocText;
     if ( !gQlocText )
     {
-      v51 = (cQlocMessageText *)malloc(0x1B0u);
-      if ( v51 )
-        v50 = cQlocMessageText::cQlocMessageText(v51);
+      qlocMessageText23 = (cQlocMessageText *)malloc(0x1B0u);
+      if ( qlocMessageText23 )
+        qlocMessageText22 = cQlocMessageText::cQlocMessageText(qlocMessageText23);
       else
-        v50 = 0;
-      gQlocText = v50;
+        qlocMessageText22 = 0;
+      gQlocText = qlocMessageText22;
     }
-    v52 = &v50->field_A4;
-    v53 = v50;
-    v54 = v50->field_A4;
+    v52 = &qlocMessageText22->field_A4;
+    qlocMessageText24 = qlocMessageText22;
+    v54 = qlocMessageText22->field_A4;
     if ( v54 != 0xFFFFFFFF )
     {
-      v55 = UI_getRenderParam1(v54);
-      SetupFadeTransition((int)v55, 2, 1, 0, 0);
-      Audio_Function_580970((int)v55);
+      uiGetRenderParam1Ret = UI_getRenderParam1(v54);
+      SetupFadeTransition((int)uiGetRenderParam1Ret, 2, 1, 0, 0);
+      Audio_Function_580970((int)uiGetRenderParam1Ret);
       *v52 = 0xFFFFFFFF;
     }
-    v53->field_F0[v53->field_170--] = 0;
+    qlocMessageText24->field_F0[qlocMessageText24->field_170--] = 0;
   }
-  v56 = gQlocText;
+  qlocMessageText25 = gQlocText;
   if ( !gQlocText )
   {
-    v57 = (cQlocMessageText *)malloc(0x1B0u);
-    if ( v57 )
-      v56 = cQlocMessageText::cQlocMessageText(v57);
+    qlocMessageText26 = (cQlocMessageText *)malloc(0x1B0u);
+    if ( qlocMessageText26 )
+      qlocMessageText25 = cQlocMessageText::cQlocMessageText(qlocMessageText26);
     else
-      v56 = 0;
-    gQlocText = v56;
+      qlocMessageText25 = 0;
+    gQlocText = qlocMessageText25;
   }
-  v58 = LOBYTE(v56->field_160);
+  v58 = LOBYTE(qlocMessageText25->field_160);
   if ( v58 )
   {
     v59 = v58 - 1;
@@ -10342,12 +10300,6 @@ unsigned int mouse_menu()
   }
   return result;
 }
-// 81B8F4: using guessed type int dword_81B8F4;
-// 82CA29: using guessed type char g_MOUSE_SENS;
-// 87A6F8: using guessed type char byte_87A6F8;
-// 87A6FC: using guessed type int dword_87A6FC;
-// E22868: using guessed type char g_QlocMosueAiming;
-// E2286B: using guessed type char byte_E2286B;
 
 //======================================================================
 // controllerMenu_createTexts_34E280
@@ -10358,132 +10310,132 @@ unsigned int mouse_menu()
 //======================================================================
 cQlocMessageText *controllerMenu_createTexts_34E280()
 {
-  cQlocMessageText *v0; // eax
-  cQlocMessageText *v1; // eax
-  cQlocMessageText *v2; // eax
-  cQlocMessageText *v3; // eax
-  cQlocLocalisedText *v4; // eax
-  cQlocLocalisedText *v5; // eax
-  cQlocMessageText *v6; // eax
-  cQlocLocalisedText *v7; // edi
-  cQlocMessageText *v8; // eax
-  int v9; // esi
-  char *v10; // eax
-  cQlocLocalisedText *v11; // eax
-  cQlocLocalisedText *v12; // eax
-  cQlocMessageText *v13; // eax
-  cQlocLocalisedText *v14; // edi
-  cQlocMessageText *v15; // eax
-  _DWORD *v16; // esi
-  char *v17; // edi
-  double v18; // st7
-  uint32_t v19; // eax
-  cQlocMessageText *v20; // eax
-  cQlocMessageText *v21; // eax
-  float *RenderParam1; // eax
-  LO_KEY_BTN lo; // ecx
-  cQlocMessageText *v24; // eax
-  cQlocMessageText *v25; // eax
-  cQlocMessageText *v26; // eax
-  cQlocMessageText *v27; // eax
-  cQlocMessageText *v28; // eax
-  cQlocMessageText *v29; // eax
-  cQlocMessageText *v30; // eax
-  cQlocMessageText *v31; // eax
-  uint32_t *v32; // edi
-  cQlocMessageText *v33; // ebx
-  int v34; // eax
-  float *v35; // esi
-  cQlocMessageText *result; // eax
-  cQlocMessageText *v37; // eax
-  float a2; // [esp+1Ch] [ebp-8h] BYREF
-  float L; // [esp+20h] [ebp-4h]
-  int savedregs; // [esp+24h] [ebp+0h] BYREF
+  cQlocMessageText *qlocMessageText;
+  cQlocMessageText *qlocMessageText2;
+  cQlocMessageText *qlocMessageText3;
+  cQlocMessageText *qlocMessageText4;
+  cQlocLocalisedText *qlocLocalisedText;
+  cQlocLocalisedText *qlocLocalisedText2;
+  cQlocMessageText *qlocMessageText5;
+  cQlocLocalisedText *qlocLocalisedText3;
+  cQlocMessageText *qlocMessageText6;
+  int qlocMessageText7;
+  char *sub4242d0Ret;
+  cQlocLocalisedText *qlocLocalisedText4;
+  cQlocLocalisedText *qlocLocalisedText5;
+  cQlocMessageText *qlocMessageText8;
+  cQlocLocalisedText *qlocLocalisedText6;
+  cQlocMessageText *qlocMessageText9;
+  uint32_t *v16;
+  char *sub4242d0Ret2;
+  double calculateTextWidthMultilangRet;
+  uint32_t v19;
+  cQlocMessageText *qlocMessageText10;
+  cQlocMessageText *qlocMessageText11;
+  float *RenderParam1;
+  LO_KEY_BTN lo;
+  cQlocMessageText *pEmObject;
+  cQlocMessageText *qlocMessageText12;
+  cQlocMessageText *qlocMessageText13;
+  cQlocMessageText *qlocMessageText14;
+  cQlocMessageText *qlocMessageText15;
+  cQlocMessageText *qlocMessageText16;
+  cQlocMessageText *qlocMessageText17;
+  cQlocMessageText *qlocMessageText18;
+  uint32_t *v32;
+  cQlocMessageText *qlocMessageText19;
+  int v34;
+  float *uiGetRenderParam1Ret;
+  cQlocMessageText *result;
+  cQlocMessageText *qlocMessageText20;
+  float a2;
+  float L;
+  int savedregs;
 
-  v0 = gQlocText;
+  qlocMessageText = gQlocText;
   if ( !gQlocText )
   {
-    v1 = (cQlocMessageText *)malloc(0x1B0u);
-    if ( v1 )
-      v0 = cQlocMessageText::cQlocMessageText(v1);
+    qlocMessageText2 = (cQlocMessageText *)malloc(0x1B0u);
+    if ( qlocMessageText2 )
+      qlocMessageText = cQlocMessageText::cQlocMessageText(qlocMessageText2);
     else
-      v0 = 0;
-    gQlocText = v0;
+      qlocMessageText = 0;
+    gQlocText = qlocMessageText;
   }
-  InitializeUIRenderState((int)v0, 0x78, 1, 0x280, 0, 0x14, 5);
-  v2 = gQlocText;
+  InitializeUIRenderState((int)qlocMessageText, 0x78, 1, 0x280, 0, 0x14, 5);
+  qlocMessageText3 = gQlocText;
   if ( !gQlocText )
   {
-    v3 = (cQlocMessageText *)malloc(0x1B0u);
-    if ( v3 )
-      v2 = cQlocMessageText::cQlocMessageText(v3);
+    qlocMessageText4 = (cQlocMessageText *)malloc(0x1B0u);
+    if ( qlocMessageText4 )
+      qlocMessageText3 = cQlocMessageText::cQlocMessageText(qlocMessageText4);
     else
-      v2 = 0;
-    gQlocText = v2;
+      qlocMessageText3 = 0;
+    gQlocText = qlocMessageText3;
   }
-  v2->unk_7C[8] = 1;
+  qlocMessageText3->unk_7C[8] = 1;
   if ( !pBlock )
   {
-    v4 = (cQlocLocalisedText *)malloc(8u);
-    if ( v4 )
-      v5 = cQlocLocalisedText::cQlocLocalisedText(v4);
+    qlocLocalisedText = (cQlocLocalisedText *)malloc(8u);
+    if ( qlocLocalisedText )
+      qlocLocalisedText2 = cQlocLocalisedText::cQlocLocalisedText(qlocLocalisedText);
     else
-      v5 = 0;
-    pBlock = v5;
-    cQlocLocalisedText::sub_4251D0(v5, &NullStr);
+      qlocLocalisedText2 = 0;
+    pBlock = qlocLocalisedText2;
+    cQlocLocalisedText::sub_4251D0(qlocLocalisedText2, &NullStr);
   }
-  v6 = gQlocText;
-  v7 = pBlock;
+  qlocMessageText5 = gQlocText;
+  qlocLocalisedText3 = pBlock;
   if ( !gQlocText )
   {
-    v8 = (cQlocMessageText *)malloc(0x1B0u);
-    if ( v8 )
-      v6 = cQlocMessageText::cQlocMessageText(v8);
+    qlocMessageText6 = (cQlocMessageText *)malloc(0x1B0u);
+    if ( qlocMessageText6 )
+      qlocMessageText5 = cQlocMessageText::cQlocMessageText(qlocMessageText6);
     else
-      v6 = 0;
-    gQlocText = v6;
+      qlocMessageText5 = 0;
+    gQlocText = qlocMessageText5;
   }
-  v9 = (int)v6;
-  v10 = cQlocLocalisedText::sub_4242D0(v7, "text_button_config");
-  Render_Text_With_Position_Calc(v9, v10, 1);
+  qlocMessageText7 = (int)qlocMessageText5;
+  sub4242d0Ret = cQlocLocalisedText::sub_4242D0(qlocLocalisedText3, "text_button_config");
+  Render_Text_With_Position_Calc(qlocMessageText7, sub4242d0Ret, 1);
   if ( !pBlock )
   {
-    v11 = (cQlocLocalisedText *)malloc(8u);
-    if ( v11 )
-      v12 = cQlocLocalisedText::cQlocLocalisedText(v11);
+    qlocLocalisedText4 = (cQlocLocalisedText *)malloc(8u);
+    if ( qlocLocalisedText4 )
+      qlocLocalisedText5 = cQlocLocalisedText::cQlocLocalisedText(qlocLocalisedText4);
     else
-      v12 = 0;
-    pBlock = v12;
-    cQlocLocalisedText::sub_4251D0(v12, &NullStr);
+      qlocLocalisedText5 = 0;
+    pBlock = qlocLocalisedText5;
+    cQlocLocalisedText::sub_4251D0(qlocLocalisedText5, &NullStr);
   }
-  v13 = gQlocText;
-  v14 = pBlock;
+  qlocMessageText8 = gQlocText;
+  qlocLocalisedText6 = pBlock;
   if ( !gQlocText )
   {
-    v15 = (cQlocMessageText *)malloc(0x1B0u);
-    if ( v15 )
-      v13 = cQlocMessageText::cQlocMessageText(v15);
+    qlocMessageText9 = (cQlocMessageText *)malloc(0x1B0u);
+    if ( qlocMessageText9 )
+      qlocMessageText8 = cQlocMessageText::cQlocMessageText(qlocMessageText9);
     else
-      v13 = 0;
-    gQlocText = v13;
+      qlocMessageText8 = 0;
+    gQlocText = qlocMessageText8;
   }
-  v16 = (_DWORD *)&v13->field_0;
-  v17 = cQlocLocalisedText::sub_4242D0(v14, "text_button_config_tooltip");
-  v18 = Calculate_Text_Width_Multilang(v16, (int)v17, 0.22499999);
+  v16 = (uint32_t *)&qlocMessageText8->field_0;
+  sub4242d0Ret2 = cQlocLocalisedText::sub_4242D0(qlocLocalisedText6, "text_button_config_tooltip");
+  calculateTextWidthMultilangRet = Calculate_Text_Width_Multilang(v16, (int)sub4242d0Ret2, 0.22499999);
   v19 = v16[0x23];
-  L = (512.0 - v18) * 0.5;
-  cQlocMessageText::renderTextWithBounds(v16, &a2, v17, L, 290.0, v19, 0.22499999);
-  v20 = gQlocText;
+  L = (512.0 - calculateTextWidthMultilangRet) * 0.5;
+  cQlocMessageText::renderTextWithBounds(v16, &a2, sub4242d0Ret2, L, 290.0, v19, 0.22499999);
+  qlocMessageText10 = gQlocText;
   if ( !gQlocText )
   {
-    v21 = (cQlocMessageText *)malloc(0x1B0u);
-    if ( v21 )
-      v20 = cQlocMessageText::cQlocMessageText(v21);
+    qlocMessageText11 = (cQlocMessageText *)malloc(0x1B0u);
+    if ( qlocMessageText11 )
+      qlocMessageText10 = cQlocMessageText::cQlocMessageText(qlocMessageText11);
     else
-      v20 = 0;
-    gQlocText = v20;
+      qlocMessageText10 = 0;
+    gQlocText = qlocMessageText10;
   }
-  Menu_ProcessInput(&v20->field_0, COERCE_FLOAT(&savedregs), 1, 0);
+  Menu_ProcessInput(&qlocMessageText10->field_0, COERCE_FLOAT(&savedregs), 1, 0);
   RenderParam1 = UI_getRenderParam1(1);
   RenderParam1[3] = 0.0;
   RenderParam1[4] = 0.0;
@@ -10494,76 +10446,76 @@ cQlocMessageText *controllerMenu_createTexts_34E280()
   lo = Key.btn_trg_20.lo;
   if ( (Key.btn_trg_20.lo & 0x1000000) != 0 )
   {
-    v24 = gQlocText;
+    pEmObject = gQlocText;
     if ( !gQlocText )
     {
-      v25 = (cQlocMessageText *)malloc(0x1B0u);
-      if ( v25 )
-        v24 = cQlocMessageText::cQlocMessageText(v25);
+      qlocMessageText12 = (cQlocMessageText *)malloc(0x1B0u);
+      if ( qlocMessageText12 )
+        pEmObject = cQlocMessageText::cQlocMessageText(qlocMessageText12);
       else
-        v24 = 0;
-      gQlocText = v24;
+        pEmObject = 0;
+      gQlocText = pEmObject;
     }
-    cEm_ProcessNextFrame(v24);
+    cEm_ProcessNextFrame(pEmObject);
     lo = Key.btn_trg_20.lo;
   }
   if ( (lo & 0x2000000) != 0 )
   {
-    v26 = gQlocText;
+    qlocMessageText13 = gQlocText;
     if ( !gQlocText )
     {
-      v27 = (cQlocMessageText *)malloc(0x1B0u);
-      if ( v27 )
-        v26 = cQlocMessageText::cQlocMessageText(v27);
+      qlocMessageText14 = (cQlocMessageText *)malloc(0x1B0u);
+      if ( qlocMessageText14 )
+        qlocMessageText13 = cQlocMessageText::cQlocMessageText(qlocMessageText14);
       else
-        v26 = 0;
-      gQlocText = v26;
+        qlocMessageText13 = 0;
+      gQlocText = qlocMessageText13;
     }
-    UpdateSoundSequencer(v26);
+    UpdateSoundSequencer(qlocMessageText13);
   }
   if ( KeyTrgCheck(KEY_CANCEL) )
   {
     SndCall(0, 0x39u, 0, 0, 0, 0);
-    v28 = gQlocText;
+    qlocMessageText15 = gQlocText;
     if ( !gQlocText )
     {
-      v29 = (cQlocMessageText *)malloc(0x1B0u);
-      if ( v29 )
-        v28 = cQlocMessageText::cQlocMessageText(v29);
+      qlocMessageText16 = (cQlocMessageText *)malloc(0x1B0u);
+      if ( qlocMessageText16 )
+        qlocMessageText15 = cQlocMessageText::cQlocMessageText(qlocMessageText16);
       else
-        v28 = 0;
-      gQlocText = v28;
+        qlocMessageText15 = 0;
+      gQlocText = qlocMessageText15;
     }
-    v28->field_160 = 0;
-    v28->field_168 = 0;
-    v30 = gQlocText;
+    qlocMessageText15->field_160 = 0;
+    qlocMessageText15->field_168 = 0;
+    qlocMessageText17 = gQlocText;
     if ( !gQlocText )
     {
-      v31 = (cQlocMessageText *)malloc(0x1B0u);
-      if ( v31 )
-        v30 = cQlocMessageText::cQlocMessageText(v31);
+      qlocMessageText18 = (cQlocMessageText *)malloc(0x1B0u);
+      if ( qlocMessageText18 )
+        qlocMessageText17 = cQlocMessageText::cQlocMessageText(qlocMessageText18);
       else
-        v30 = 0;
-      gQlocText = v30;
+        qlocMessageText17 = 0;
+      gQlocText = qlocMessageText17;
     }
-    v32 = &v30->field_A4;
-    v33 = v30;
-    v34 = v30->field_A4;
+    v32 = &qlocMessageText17->field_A4;
+    qlocMessageText19 = qlocMessageText17;
+    v34 = qlocMessageText17->field_A4;
     if ( v34 != 0xFFFFFFFF )
     {
-      v35 = UI_getRenderParam1(v34);
-      SetupFadeTransition((int)v35, 2, 1, 0, 0);
-      Audio_Function_580970((int)v35);
+      uiGetRenderParam1Ret = UI_getRenderParam1(v34);
+      SetupFadeTransition((int)uiGetRenderParam1Ret, 2, 1, 0, 0);
+      Audio_Function_580970((int)uiGetRenderParam1Ret);
       *v32 = 0xFFFFFFFF;
     }
-    v33->field_F0[v33->field_170--] = 0;
+    qlocMessageText19->field_F0[qlocMessageText19->field_170--] = 0;
   }
   result = gQlocText;
   if ( !gQlocText )
   {
-    v37 = (cQlocMessageText *)malloc(0x1B0u);
-    if ( v37 )
-      result = cQlocMessageText::cQlocMessageText(v37);
+    qlocMessageText20 = (cQlocMessageText *)malloc(0x1B0u);
+    if ( qlocMessageText20 )
+      result = cQlocMessageText::cQlocMessageText(qlocMessageText20);
     else
       result = 0;
     gQlocText = result;
@@ -10581,13 +10533,14 @@ cQlocMessageText *controllerMenu_createTexts_34E280()
 // FO: 0x0034DB70 | RVA: 0x0034E770 | VA: 0x0074E770 | address: VERIFIED
 // 1.1.0 FO: 0x0034EAA0 | RVA: 0x0034F6A0 | VA: 0x0074F6A0 | code: same
 // called by: OptionScreen::move
+// call: int __usercall controller_menu@<eax>(OptionScreen *pOpt@<ecx>)
 //======================================================================
-int __usercall controller_menu@<eax>(OptionScreen *pOpt@<ecx>)
+int controller_menu(OptionScreen *pOpt)
 {
-  cQlocMessageText *v1; // esi
-  cQlocMessageText *v3; // eax
-  uint32_t v4; // eax
-  bool v5; // zf
+  cQlocMessageText *qlocMessageText;
+  cQlocMessageText *qlocMessageText2;
+  uint32_t v4;
+  bool flag;
   void (__cdecl **v6)(OptionScreen *); // eax
   Flags_CONFIG_0 v8; // eax
   cQlocMessageText *v9; // eax
@@ -10627,19 +10580,19 @@ int __usercall controller_menu@<eax>(OptionScreen *pOpt@<ecx>)
   const char **v43; // edi
   const char *v44; // eax
   cQloc *v45; // eax
-  _DWORD *v46; // eax
+  uint32_t *v46; // eax
   int *DeviceName; // eax
   char *v48; // esi
   cQlocMessageText *v49; // eax
   cQlocMessageText *v50; // eax
   cQlocMessageText *v51; // eax
   cQlocMessageText *v52; // eax
-  unsigned __int8 v53; // bl
+  uint8_t v53; // bl
   cQlocLocalisedText *v54; // eax
   cQlocLocalisedText *v55; // eax
   cQlocLocalisedText *v56; // edi
   cQlocMessageText *v57; // eax
-  _DWORD *v58; // esi
+  uint32_t *v58; // esi
   char *v59; // ecx
   cQlocLocalisedText *v60; // eax
   cQlocLocalisedText *v61; // eax
@@ -10649,7 +10602,7 @@ int __usercall controller_menu@<eax>(OptionScreen *pOpt@<ecx>)
   uint32_t v65; // edx
   cQlocMessageText *v66; // eax
   cQlocMessageText *v67; // eax
-  unsigned int v68; // eax
+  uint32_t v68; // eax
   LO_KEY_BTN lo; // ecx
   cQlocMessageText *v70; // eax
   cQlocMessageText *v71; // eax
@@ -10659,17 +10612,17 @@ int __usercall controller_menu@<eax>(OptionScreen *pOpt@<ecx>)
   cQlocMessageText *v75; // eax
   cQlocMessageText *v76; // eax
   cQlocMessageText *v77; // eax
-  unsigned __int8 v78; // dl
+  uint8_t v78; // dl
   char v79; // dl
   int v80; // ecx
   int v81; // edx
   int v82; // edx
-  _DWORD *v83; // ecx
+  uint32_t *v83; // ecx
   char *v84; // esi
   char v85; // dl
   cQlocMessageText *v86; // eax
   cQlocMessageText *v87; // eax
-  _DWORD *v88; // esi
+  uint32_t *v88; // esi
   cQlocMessageText *v89; // eax
   cQlocMessageText *v90; // eax
   cQlocMessageText *v91; // eax
@@ -10679,31 +10632,31 @@ int __usercall controller_menu@<eax>(OptionScreen *pOpt@<ecx>)
   const char *v95; // [esp+8h] [ebp-6Ch]
   float a2; // [esp+20h] [ebp-54h] BYREF
   float L; // [esp+24h] [ebp-50h]
-  _DWORD *v99; // [esp+28h] [ebp-4Ch] BYREF
+  uint32_t *v99; // [esp+28h] [ebp-4Ch] BYREF
   int v100; // [esp+2Ch] [ebp-48h]
   int v101; // [esp+30h] [ebp-44h]
   void *Block[4]; // [esp+38h] [ebp-3Ch] BYREF
   int v103; // [esp+48h] [ebp-2Ch]
-  unsigned int v104; // [esp+4Ch] [ebp-28h]
+  uint32_t v104; // [esp+4Ch] [ebp-28h]
   void *pBlock[4]; // [esp+54h] [ebp-20h] BYREF
   int v106; // [esp+64h] [ebp-10h]
-  unsigned int v107; // [esp+68h] [ebp-Ch]
+  uint32_t v107; // [esp+68h] [ebp-Ch]
   int savedregs; // [esp+74h] [ebp+0h] BYREF
 
-  v1 = gQlocText;
+  qlocMessageText = gQlocText;
   if ( !gQlocText )
   {
-    v3 = (cQlocMessageText *)malloc(0x1B0u);
-    if ( v3 )
-      v1 = cQlocMessageText::cQlocMessageText(v3);
+    qlocMessageText2 = (cQlocMessageText *)malloc(0x1B0u);
+    if ( qlocMessageText2 )
+      qlocMessageText = cQlocMessageText::cQlocMessageText(qlocMessageText2);
     else
-      v1 = 0;
-    gQlocText = v1;
+      qlocMessageText = 0;
+    gQlocText = qlocMessageText;
   }
-  v4 = v1->field_170;
-  v5 = v1->field_B0[v4] == 0;
-  v6 = (void (__cdecl **)(OptionScreen *))&v1->field_B0[v4];
-  if ( !v5 )
+  v4 = qlocMessageText->field_170;
+  flag = qlocMessageText->field_B0[v4] == 0;
+  v6 = (void (__cdecl **)(OptionScreen *))&qlocMessageText->field_B0[v4];
+  if ( !flag )
   {
     (*v6)(pOpt);
     return 1;
@@ -10715,7 +10668,7 @@ int __usercall controller_menu@<eax>(OptionScreen *pOpt@<ecx>)
     byte_87A704 = (v8 & 0x80000000) != 0;
   }
   memset(&byte_879898, 0, 0x200u);
-  v1->field_160 = (unsigned __int8)dword_87A700;
+  qlocMessageText->field_160 = (uint8_t)dword_87A700;
   v9 = gQlocText;
   if ( !gQlocText )
   {
@@ -10865,17 +10818,17 @@ int __usercall controller_menu@<eax>(OptionScreen *pOpt@<ecx>)
   v107 = 0xF;
   v106 = 0;
   LOBYTE(pBlock[0]) = 0;
-  if ( v99 != (_DWORD *)v100 )
+  if ( v99 != (uint32_t *)v100 )
   {
     do
     {
-      if ( (unsigned int)v43[5] < 0x10 )
+      if ( (uint32_t)v43[5] < 0x10 )
         v44 = (const char *)v43;
       else
         v44 = *v43;
       v95 = v44;
       v45 = cQloc::GetQloc();
-      v46 = (_DWORD *)cQloc::sub_9647D0(v45, v95);
+      v46 = (uint32_t *)cQloc::sub_9647D0(v45, v95);
       DeviceName = CEmGetDeviceName(v46, pBlock);
       v104 = 0xF;
       v103 = 0;
@@ -10936,7 +10889,7 @@ int __usercall controller_menu@<eax>(OptionScreen *pOpt@<ecx>)
       gQlocText = v51;
     }
     v59 = off_81B758[0];
-    v58 = (_DWORD *)&v51->field_0;
+    v58 = (uint32_t *)&v51->field_0;
   }
   else
   {
@@ -10961,7 +10914,7 @@ int __usercall controller_menu@<eax>(OptionScreen *pOpt@<ecx>)
         v51 = 0;
       gQlocText = v51;
     }
-    v58 = (_DWORD *)&v51->field_0;
+    v58 = (uint32_t *)&v51->field_0;
     v59 = (&off_81B74C)[v53];
   }
   v63 = cQlocLocalisedText::sub_4242D0(v56, v59);
@@ -11081,15 +11034,15 @@ LABEL_188:
     if ( v99 )
     {
       v94 = v100;
-      if ( v99 != (_DWORD *)v100 )
+      if ( v99 != (uint32_t *)v100 )
       {
         do
         {
-          if ( (unsigned int)v93[5] >= 0x10 )
+          if ( (uint32_t)v93[5] >= 0x10 )
             free(*v93);
           v93[5] = (void *)0xF;
           v93[4] = 0;
-          *(_BYTE *)v93 = 0;
+          *(uint8_t *)v93 = 0;
           v93 += 7;
         }
         while ( v93 != (void **)v94 );
@@ -11134,18 +11087,18 @@ LABEL_188:
     v89->field_B0[++v89->field_170] = (uint32_t)gamepad_menu;
     goto LABEL_187;
   }
-  if ( (char)v76->field_F0[v76->unk_A8[4]] != *(_DWORD *)v76->unk_A8 - 1 )
+  if ( (char)v76->field_F0[v76->unk_A8[4]] != *(uint32_t *)v76->unk_A8 - 1 )
   {
     v82 = 7 * (v80 - 3);
     v83 = &v99[7 * v80 - 0x15];
     if ( v99[v82 + 5] >= 0x10u )
-      v83 = (_DWORD *)*v83;
+      v83 = (uint32_t *)*v83;
     v84 = (char *)((char *)&byte_879898 - (char *)v83);
     do
     {
-      v85 = *(_BYTE *)v83;
-      *((_BYTE *)v83 + (_DWORD)v84) = *(_BYTE *)v83;
-      v83 = (_DWORD *)((char *)v83 + 1);
+      v85 = *(uint8_t *)v83;
+      *((uint8_t *)v83 + (uint32_t)v84) = *(uint8_t *)v83;
+      v83 = (uint32_t *)((char *)v83 + 1);
     }
     while ( v85 );
     v76->field_160 = 0;
@@ -11179,31 +11132,28 @@ LABEL_187:
   }
   return 0;
 }
-// 81B758: using guessed type char *off_81B758[3];
-// 87A700: using guessed type int dword_87A700;
-// 87A704: using guessed type char byte_87A704;
-// 87A708: using guessed type int dword_87A708;
 
 //======================================================================
 // OptionScreen::move
 // FO: 0x0034E860 | RVA: 0x0034F460 | VA: 0x0074F460 | address: VERIFIED
 // 1.1.0 FO: 0x0034F790 | RVA: 0x00350390 | VA: 0x00750390 | code: same
 // called by: gameOption, titleMain, titleOptionScreenState_2DDC90
+// call: __thiscall
 //======================================================================
-int __thiscall OptionScreen::move(OptionScreen *this)
+int OptionScreen::move(OptionScreen *this)
 {
-  int v2; // edi
-  int result; // eax
+  int topMenuRet;
+  int result;
 
-  v2 = 0;
+  topMenuRet = 0;
   SetSubMenuActive(1);
   uiActive = 1;
   if ( !this->_rno0_0 )
   {
-    v2 = top_menu(this);
-    if ( v2 == 1 )
+    topMenuRet = top_menu(this);
+    if ( topMenuRet == 1 )
       audio_menu();
-    return v2;
+    return topMenuRet;
   }
   if ( this->_rno0_0 != 1 )
   {
@@ -11212,7 +11162,7 @@ int __thiscall OptionScreen::move(OptionScreen *this)
       OptionScreen_HandleInput(this);
       return 0;
     }
-    return v2;
+    return topMenuRet;
   }
   switch ( this->_rno1_1 )
   {
@@ -11237,11 +11187,10 @@ int __thiscall OptionScreen::move(OptionScreen *this)
       result = 1;
       break;
     default:
-      return v2;
+      return topMenuRet;
   }
   return result;
 }
-// 806F39: using guessed type char uiActive;
 
 //======================================================================
 // dynInit_flt_879AB4_plusPi_6FECD0
@@ -11254,6 +11203,4 @@ void dynInit_flt_879AB4_plusPi_6FECD0()
 {
   flt_879AB4 = flt_81B784 + 3.141592741012573;
 }
-// 81B784: using guessed type float flt_81B784;
-// 879AB4: using guessed type float flt_879AB4;
 

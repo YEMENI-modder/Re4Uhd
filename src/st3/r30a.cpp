@@ -16,7 +16,7 @@ float flt_87C4F0; // weak | EXE VA 0x00C78C70 (1.1.0: 0x00C7C4F0) VERIFIED
 // 1.1.0 FO: 0x00439F30 | RVA: 0x0043AB30 | VA: 0x0083AB30 | code: same
 // address taken by: r30a_moveElevator
 //======================================================================
-void __cdecl r30a_setElvCamera(BOOL param)
+void r30a_setElvCamera(BOOL param)
 {
   pG->Flags_ROOM_0_174[0] &= ~0x80000000;
   if ( param )
@@ -48,21 +48,21 @@ LABEL_9:
 // 1.1.0 FO: 0x0043A040 | RVA: 0x0043AC40 | VA: 0x0083AC40 | code: same
 // address taken by: r30a_initElevator
 //======================================================================
-void __cdecl r30a_moveElevator(BOOL param)
+void r30a_moveElevator(BOOL param)
 {
-  cObjScr *ObjPtr; // ebx
-  cPlayer *v2; // ecx
-  unsigned int v3; // eax
-  cModel **models_8; // edx
-  double v5; // st7
-  double v6; // st7
-  unsigned int v7; // eax
-  cModel **v8; // ecx
-  unsigned int v9; // eax
-  cModel **v10; // ecx
-  unsigned int v11; // eax
-  cModel **v12; // ecx
-  Vec newPos; // [esp+Ch] [ebp-10h] BYREF
+  cObjScr *ObjPtr;
+  cPlayer *player;
+  uint32_t v3;
+  cModel **models;
+  double v5;
+  double v6;
+  uint32_t v7;
+  cModel **models2;
+  uint32_t v9;
+  cModel **models3;
+  uint32_t v11;
+  cModel **models4;
+  Vec newPos;
 
   ObjPtr = SmdGetObjPtr(0xA);
   SceEventStart(0);
@@ -88,23 +88,23 @@ void __cdecl r30a_moveElevator(BOOL param)
       ObjPtr->pModelInfo_15C->texanm_info_E8.scr_spd_u_14 = 0.050000001;
   }
   SceExec(0x14u, r30a_setElvCamera, (void *)param, 0, SCE_PRIO_2, 0);
-  v2 = pPL;
+  player = pPL;
   if ( pPL )
   {
     v3 = 0;
-    models_8 = g_R30a_work->sceObj_0.models_8;
-    while ( *models_8 )
+    models = g_R30a_work->sceObj_0.models_8;
+    while ( *models )
     {
       ++v3;
-      ++models_8;
+      ++models;
       if ( v3 >= 4 )
         goto LABEL_14;
     }
     g_R30a_work->sceObj_0.models_8[v3] = pPL;
-    v2 = pPL;
+    player = pPL;
   }
 LABEL_14:
-  v2->setNoSuspend(v2, 1);
+  player->setNoSuspend(player, 1);
   newPos.x = 37103.0;
   if ( param )
     v5 = 7741.0;
@@ -128,11 +128,11 @@ LABEL_14:
     if ( pSUB )
     {
       v7 = 0;
-      v8 = g_R30a_work->sceObj_0.models_8;
-      while ( *v8 )
+      models2 = g_R30a_work->sceObj_0.models_8;
+      while ( *models2 )
       {
         ++v7;
-        ++v8;
+        ++models2;
         if ( v7 >= 4 )
           goto LABEL_28;
       }
@@ -157,11 +157,11 @@ LABEL_28:
   if ( pPL )
   {
     v9 = 0;
-    v10 = g_R30a_work->sceObj_0.models_8;
-    while ( *v10 != pPL )
+    models3 = g_R30a_work->sceObj_0.models_8;
+    while ( *models3 != pPL )
     {
       ++v9;
-      ++v10;
+      ++models3;
       if ( v9 >= 4 )
         goto LABEL_42;
     }
@@ -174,11 +174,11 @@ LABEL_42:
     if ( pSUB )
     {
       v11 = 0;
-      v12 = g_R30a_work->sceObj_0.models_8;
-      while ( *v12 != pSUB )
+      models4 = g_R30a_work->sceObj_0.models_8;
+      while ( *models4 != pSUB )
       {
         ++v11;
-        ++v12;
+        ++models4;
         if ( v11 >= 4 )
           goto LABEL_49;
       }
@@ -198,10 +198,10 @@ LABEL_49:
 // 1.1.0 FO: 0x0043A470 | RVA: 0x0043B070 | VA: 0x0083B070 | code: same
 // called by: R30aInit
 //======================================================================
-void __cdecl r30a_initElevator()
+void r30a_initElevator()
 {
-  cObjScr *ObjPtr; // esi
-  Vec a3; // [esp+10h] [ebp-10h] BYREF
+  cObjScr *ObjPtr;
+  Vec vec2;
 
   SceAtDataSet_exec(1u, SCE_LEVEL_ANY, 0, r30a_moveElevator, 0, 1u);
   SceAtDataSet_exec(2u, SCE_LEVEL_ANY, 0, r30a_moveElevator, (void *)1, 1u);
@@ -210,10 +210,10 @@ void __cdecl r30a_initElevator()
   ObjPtr = SmdGetObjPtr(9);
   if ( ObjPtr )
   {
-    a3.x = 0.0;
-    a3.y = 11656.0;
-    a3.z = 0.0;
-    cSceObj::initMove1_pos(&g_R30a_work->sceObj_0, ObjPtr, 0xD2, &a3, 20.0, 20.0);
+    vec2.x = 0.0;
+    vec2.y = 11656.0;
+    vec2.z = 0.0;
+    cSceObj::initMove1_pos(&g_R30a_work->sceObj_0, ObjPtr, 0xD2, &vec2, 20.0, 20.0);
     cSceObj::setVibration(&g_R30a_work->sceObj_0, 8, 8, 2.0, 0.5, 2.0);
     SceAtSetParent_0(7u, ObjPtr, 0);
     SceAtSetEnable(7u, 1);
@@ -226,9 +226,9 @@ void __cdecl r30a_initElevator()
 // 1.1.0 FO: 0x0043A590 | RVA: 0x0043B190 | VA: 0x0083B190 | code: same
 // address taken by: R30aInit
 //======================================================================
-void __cdecl r30a_execEvent10()
+void r30a_execEvent10()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
 
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x40000000) == 0 )
   {
@@ -245,11 +245,11 @@ void __cdecl r30a_execEvent10()
 // 1.1.0 FO: 0x0043A610 | RVA: 0x0043B210 | VA: 0x0083B210 | code: same
 // address taken by: R30aInit
 //======================================================================
-void __cdecl R30aEventS00()
+void R30aEventS00()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  Vec pos; // [esp+0h] [ebp-1Ch] BYREF
-  Vec ang; // [esp+Ch] [ebp-10h] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  Vec pos;
+  Vec ang;
 
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x80000000) == 0 )
   {
@@ -274,23 +274,23 @@ void __cdecl R30aEventS00()
 // 1.1.0 FO: 0x0043A720 | RVA: 0x0043B320 | VA: 0x0083B320 | code: same
 // address taken by: R30aInit
 //======================================================================
-void __cdecl Evt_R30AS00_Func(Event *pEvent)
+void Evt_R30AS00_Func(Event *pEvent)
 {
-  Event *v1; // esi
-  uint32_t FuncType_F0; // eax
-  uint32_t v3; // eax
-  int NowCut_A0; // eax
-  int v5; // eax
-  cLight *KindLight; // eax
-  cLight *v7; // edi
-  int v8; // eax
-  cModel *pMod; // [esp+4h] [ebp-4h] BYREF
+  Event *event;
+  uint32_t FuncType;
+  uint32_t v3;
+  int NowCut;
+  int v5;
+  cLight *KindLight;
+  cLight *light;
+  int NowCut2;
+  cModel *pMod;
 
-  v1 = pEvent;
-  FuncType_F0 = pEvent->FuncType_F0;
-  if ( FuncType_F0 )
+  event = pEvent;
+  FuncType = pEvent->FuncType_F0;
+  if ( FuncType )
   {
-    v3 = FuncType_F0 - 1;
+    v3 = FuncType - 1;
     if ( v3 )
     {
       if ( v3 == 1 )
@@ -301,41 +301,41 @@ void __cdecl Evt_R30AS00_Func(Event *pEvent)
     }
     else
     {
-      NowCut_A0 = pEvent->NowCut_A0;
-      if ( !NowCut_A0 || (v5 = NowCut_A0 - 2) == 0 || v5 == 2 )
+      NowCut = pEvent->NowCut_A0;
+      if ( !NowCut || (v5 = NowCut - 2) == 0 || v5 == 2 )
       {
         pEvent = (Event *)LODWORD(pEvent->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pEvent, 0) )
         {
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0200", 0, 0) )
+          if ( Event::GetMod(event, (uint32_t *)&pEvent, "pl0200", 0, 0) )
           {
             KindLight = cLightMgr::getKindLight(&LightMgr, 1u);
-            v7 = KindLight;
+            light = KindLight;
             if ( KindLight )
             {
               cLight::setParent(KindLight, (cModel *)pEvent);
-              cLight::setTrans(v7, 1);
+              cLight::setTrans(light, 1);
             }
           }
         }
       }
-      v8 = v1->NowCut_A0;
-      if ( v8 )
+      NowCut2 = event->NowCut_A0;
+      if ( NowCut2 )
       {
-        if ( v8 == 7 )
+        if ( NowCut2 == 7 )
         {
-          pEvent = (Event *)LODWORD(v1->NowFrame_98);
+          pEvent = (Event *)LODWORD(event->NowFrame_98);
           if ( FixedFrame::operator==((float *)&pEvent, 0x32) )
             j_j_FadeSet(2, 0x1Eu, 0);
         }
       }
       else
       {
-        pEvent = (Event *)LODWORD(v1->NowFrame_98);
+        pEvent = (Event *)LODWORD(event->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pEvent, 0) )
         {
           FadeSet_0(2, 0x3Cu, 0);
-          if ( Event::GetMod(v1, (uint32_t *)&pMod, "em3900", 0, 0) )
+          if ( Event::GetMod(event, (uint32_t *)&pMod, "em3900", 0, 0) )
             ModelInfoSetTrans(pMod, 7u, 0);
         }
       }
@@ -354,7 +354,7 @@ void __cdecl Evt_R30AS00_Func(Event *pEvent)
 // 1.1.0 FO: 0x0043A8E0 | RVA: 0x0043B4E0 | VA: 0x0083B4E0 | code: same
 // address taken by: prologSt3
 //======================================================================
-void __cdecl R30aInit()
+void R30aInit()
 {
   g_R30a_work = (R30A_WORK_mb *)mem_calloc(0xF8u, 0, 0, 1, 0xDu);
   EventMgr::SetFunc(&EvtMgr, "evt_r30as00_func", Evt_R30AS00_Func);
@@ -391,6 +391,4 @@ void dynInit_flt_87C4F0_plusPi_700030()
 {
   flt_87C4F0 = flt_8207B4 + 3.141592741012573;
 }
-// 8207B4: using guessed type float flt_8207B4;
-// 87C4F0: using guessed type float flt_87C4F0;
 

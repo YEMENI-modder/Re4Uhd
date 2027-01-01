@@ -9,8 +9,9 @@
 // FO: 0x0030CFF0 | RVA: 0x0030DBF0 | VA: 0x0070DBF0 | address: VERIFIED
 // 1.1.0 FO: 0x0030DA10 | RVA: 0x0030E610 | VA: 0x0070E610 | code: same
 // called by: cModel::cModel
+// call: __thiscall
 //======================================================================
-cLightInfo *__thiscall cLightInfo::cLightInfo(cLightInfo *this)
+cLightInfo *cLightInfo::cLightInfo(cLightInfo *this)
 {
   this->pLight_30[0] = 0;
   this->pLight_30[1] = 0;
@@ -22,7 +23,7 @@ cLightInfo *__thiscall cLightInfo::cLightInfo(cLightInfo *this)
   this->pLight_30[7] = 0;
   this->Offset_58.z = 0.0;
   this->Offset_58.y = 0.0;
-  *(_DWORD *)&this->EnableMask_50 = 0;
+  *(uint32_t *)&this->EnableMask_50 = 0;
   this->Offset_58.x = 0.0;
   this->SelectMask_54 = 0;
   this->Size_64.z = 0.0;
@@ -36,8 +37,9 @@ cLightInfo *__thiscall cLightInfo::cLightInfo(cLightInfo *this)
 // FO: 0x0030D040 | RVA: 0x0030DC40 | VA: 0x0070DC40 | address: VERIFIED
 // 1.1.0 FO: 0x0030DA60 | RVA: 0x0030E660 | VA: 0x0070E660 | code: same
 // called by: BuyMenuSelect::init, EfmSeqSet, Espgen42_TransSub, Espgen43_TransSub, Espgen45_TransSub, LvUpMenuSelect::init, LvUpMenuSelect::move, SellMenuSelect::init (+189 more)
+// call: __thiscall
 //======================================================================
-BOOL __thiscall cLightInfo::init2(
+BOOL cLightInfo::init2(
         cLightInfo *this,
         uint8_t type,
         int16_t partsNo,
@@ -45,7 +47,7 @@ BOOL __thiscall cLightInfo::init2(
         Vec *pSize,
         uint8_t mask)
 {
-  float typea; // [esp+14h] [ebp+8h]
+  float typea;
 
   this->pLight_30[0] = 0;
   this->pLight_30[1] = 0;
@@ -86,21 +88,22 @@ BOOL __thiscall cLightInfo::init2(
 // FO: 0x0030D140 | RVA: 0x0030DD40 | VA: 0x0070DD40 | address: VERIFIED
 // 1.1.0 FO: 0x0030DB60 | RVA: 0x0030E760 | VA: 0x0070E760 | code: same
 // called by: SetCastShadowLight, commonModelTrans
+// call: __thiscall
 //======================================================================
-uint32_t __thiscall cLightInfo::getLightNum(cLightInfo *this)
+uint32_t cLightInfo::getLightNum(cLightInfo *this)
 {
-  cLight **pLight_30; // eax
-  unsigned __int8 v2; // dl
-  int v3; // ecx
+  cLight **pLight;
+  uint8_t v2;
+  int v3;
 
-  pLight_30 = this->pLight_30;
+  pLight = this->pLight_30;
   v2 = 0;
   v3 = 8;
   do
   {
-    if ( *pLight_30 )
+    if ( *pLight )
       ++v2;
-    ++pLight_30;
+    ++pLight;
     --v3;
   }
   while ( v3 );
@@ -112,24 +115,25 @@ uint32_t __thiscall cLightInfo::getLightNum(cLightInfo *this)
 // FO: 0x0030D170 | RVA: 0x0030DD70 | VA: 0x0070DD70 | address: VERIFIED
 // 1.1.0 FO: 0x0030DB90 | RVA: 0x0030E790 | VA: 0x0070E790 | code: same
 // called by: ShdInit, SmdSetParam, cModel::matUpdate, cModel::setPos, cObj04::move, cObjScr::move
+// call: __thiscall
 //======================================================================
-void __thiscall cLightInfo::updateMatrix(cLightInfo *this, cModel *pMod)
+void cLightInfo::updateMatrix(cLightInfo *this, cModel *pMod)
 {
-  int8_t PartsNo_52; // al
-  cParts *PartsPtr; // eax
-  Vec a; // [esp+Ch] [ebp-40h] BYREF
-  float src[3][4]; // [esp+18h] [ebp-34h] BYREF
+  int8_t PartsNo;
+  cParts *PartsPtr;
+  Vec a;
+  float src[3][4];
 
   a.x = pMod->scale_AC.x * this->Offset_58.x;
   a.y = pMod->scale_AC.y * this->Offset_58.y;
   a.z = pMod->scale_AC.z * this->Offset_58.z;
   RotVector(&a, &pMod->ang_A0, &a);
-  PartsNo_52 = this->PartsNo_52;
-  if ( PartsNo_52 )
+  PartsNo = this->PartsNo_52;
+  if ( PartsNo )
   {
     if ( !pMod->childParts_F4 )
       return;
-    PartsPtr = cModel::getPartsPtr(pMod, PartsNo_52 - 1);
+    PartsPtr = cModel::getPartsPtr(pMod, PartsNo - 1);
     PSVECAdd(&a, &PartsPtr->world_70, &a);
   }
   else
@@ -146,14 +150,15 @@ void __thiscall cLightInfo::updateMatrix(cLightInfo *this, cModel *pMod)
 // FO: 0x0030D270 | RVA: 0x0030DE70 | VA: 0x0070DE70 | address: VERIFIED
 // 1.1.0 FO: 0x0030DC90 | RVA: 0x0030E890 | VA: 0x0070E890 | code: same
 // called by: lightHitCheckCylinder, lightHitCheckSphere
+// call: __thiscall
 //======================================================================
-cCoord *__thiscall cLightInfo::getPos(cLightInfo *this, cModel *pMod, Vec *pos)
+cCoord *cLightInfo::getPos(cLightInfo *this, cModel *pMod, Vec *pos)
 {
-  int8_t PartsNo_52; // al
-  cCoord *PartsPtr; // edi
+  int8_t PartsNo;
+  cCoord *PartsPtr;
 
-  PartsNo_52 = this->PartsNo_52;
-  if ( PartsNo_52 <= 0 )
+  PartsNo = this->PartsNo_52;
+  if ( PartsNo <= 0 )
   {
     PSMTXMultVecSR(pMod->mat_C, &this->Offset_58, pos);
     PSVECAdd(pos, &pMod->pos_94, pos);
@@ -161,7 +166,7 @@ cCoord *__thiscall cLightInfo::getPos(cLightInfo *this, cModel *pMod, Vec *pos)
   }
   else
   {
-    PartsPtr = cModel::getPartsPtr(pMod, PartsNo_52 - 1);
+    PartsPtr = cModel::getPartsPtr(pMod, PartsNo - 1);
     if ( !PartsPtr )
     {
       cLog::err_nullsubver(

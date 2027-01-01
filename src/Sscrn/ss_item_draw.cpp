@@ -9,37 +9,38 @@
 // FO: 0x002CD5E0 | RVA: 0x002CE1E0 | VA: 0x006CE1E0 | address: VERIFIED
 // 1.1.0 FO: 0x002CDD40 | RVA: 0x002CE940 | VA: 0x006CE940 | code: same
 // called by: ss_Draw_tpl_trans
+// call: void __usercall ss_Draw_tpl_local(TEXPalette *a1@<ecx>, uint32_t a2@<edi>, int16_t x, int16_t y, int16_t w, int16_t h)
 //======================================================================
-void __usercall ss_Draw_tpl_local(TEXPalette *a1@<ecx>, uint32_t a2@<edi>, int16_t x, int16_t y, int16_t w, int16_t h)
+void ss_Draw_tpl_local(TEXPalette *tEXPalette, uint32_t id2, int16_t x, int16_t y, int16_t w, int16_t h)
 {
-  TEXDescriptor *v7; // eax
-  u16 **v8; // esi
-  TEXHeader *textureHeader; // eax
-  GXTexFmt format_4; // ecx
-  int *v11; // ecx
-  int v12; // eax
-  GXTexObj texobj; // [esp+4h] [ebp-30h] BYREF
-  GXTlutObj tlut_obj; // [esp+24h] [ebp-10h] BYREF
+  TEXDescriptor *tEXGetRet;
+  u16 **v8;
+  TEXHeader *textureHeader;
+  GXTexFmt format;
+  int *v11;
+  int v12;
+  GXTexObj texobj;
+  GXTlutObj tlut_obj;
 
-  if ( a1 )
+  if ( tEXPalette )
   {
-    calcTplAddr(a1);
-    v7 = TEXGet(a1, a2);
-    v8 = (u16 **)v7;
-    if ( v7 )
+    calcTplAddr(tEXPalette);
+    tEXGetRet = TEXGet(tEXPalette, id2);
+    v8 = (u16 **)tEXGetRet;
+    if ( tEXGetRet )
     {
-      textureHeader = v7->textureHeader;
+      textureHeader = tEXGetRet->textureHeader;
       if ( *v8 )
       {
-        format_4 = textureHeader->format_4;
-        if ( format_4 == 8 || format_4 == 9 )
+        format = textureHeader->format_4;
+        if ( format == 8 || format == 9 )
         {
           GXInitTexObjCI(
             &texobj,
             textureHeader->imgdata_8,
             textureHeader->w_2,
             textureHeader->h_0,
-            format_4,
+            format,
             (GXTexWrapMode)0,
             (GXTexWrapMode)0,
             0,
@@ -56,12 +57,12 @@ void __usercall ss_Draw_tpl_local(TEXPalette *a1@<ecx>, uint32_t a2@<edi>, int16
             textureHeader->imgdata_8,
             textureHeader->w_2,
             textureHeader->h_0,
-            format_4,
+            format,
             (GXTexWrapMode)0,
             (GXTexWrapMode)0,
             0);
         }
-        v11 = (int *)*((_DWORD *)*v8 + 2);
+        v11 = (int *)*((uint32_t *)*v8 + 2);
         v12 = 0;
         if ( v11 )
           v12 = *v11;
@@ -76,29 +77,30 @@ void __usercall ss_Draw_tpl_local(TEXPalette *a1@<ecx>, uint32_t a2@<edi>, int16
 // FO: 0x002CD720 | RVA: 0x002CE320 | VA: 0x006CE320 | address: VERIFIED
 // 1.1.0 FO: 0x002CDE80 | RVA: 0x002CEA80 | VA: 0x006CEA80 | code: same
 // called by: ss_Draw_line3d_trans
+// call: void __usercall ss_Draw_line3d_local( Vec *p0, Vec *p1@<edi>, float (*mat)[4], uint32_t col@<esi>, uint32_t blend@<eax>, int z_mode)
 //======================================================================
-void __usercall ss_Draw_line3d_local(
+void ss_Draw_line3d_local(
         Vec *p0,
-        Vec *p1@<edi>,
+        Vec *p1,
         float (*mat)[4],
-        uint32_t col@<esi>,
-        uint32_t blend@<eax>,
+        uint32_t col,
+        uint32_t blend,
         int z_mode)
 {
-  GXBlendFactor y; // [esp+4h] [ebp-10h]
+  GXBlendFactor y;
 
   switch ( blend )
   {
-    case 0u:
+    case 0:
       y = GX_BL_ZERO;
       goto LABEL_6;
-    case 1u:
+    case 1:
       GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
       break;
-    case 2u:
+    case 2:
       GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_ONE, GX_LO_CLEAR);
       break;
-    case 3u:
+    case 3:
       y = GX_BL_ONE;
 LABEL_6:
       GXSetBlendMode(GX_BM_BLEND, GX_BL_ONE, y, GX_LO_CLEAR);
@@ -135,18 +137,19 @@ LABEL_6:
 // FO: 0x002CD920 | RVA: 0x002CE520 | VA: 0x006CE520 | address: VERIFIED
 // 1.1.0 FO: 0x002CE080 | RVA: 0x002CEC80 | VA: 0x006CEC80 | code: same
 // called by: ss_Draw_tile3d_trans
+// call: void __usercall ss_Draw_tile3d_local( int a1@<eax>, float *a2@<ecx>, int a3@<esi>, float *a4, float *a5, float *a6, float (*mtx)[4], int r)
 //======================================================================
-void __usercall ss_Draw_tile3d_local(
-        int a1@<eax>,
-        float *a2@<ecx>,
-        int a3@<esi>,
+void ss_Draw_tile3d_local(
+        int a1,
+        float *a2,
+        int a3,
         float *a4,
         float *a5,
         float *a6,
         float (*mtx)[4],
         int r)
 {
-  GXBlendFactor y; // [esp+4h] [ebp-18h]
+  GXBlendFactor y;
 
   switch ( a1 )
   {
@@ -201,15 +204,15 @@ LABEL_6:
 // 1.1.0 FO: 0x002CE2E0 | RVA: 0x002CEEE0 | VA: 0x006CEEE0 | code: same
 // address taken by: ss_Draw_tpl
 //======================================================================
-void __cdecl ss_Draw_tpl_trans(void *a1)
+void ss_Draw_tpl_trans(void *a1)
 {
   ss_Draw_tpl_local(
     *(TEXPalette **)a1,
-    *((_DWORD *)a1 + 1),
-    *((_DWORD *)a1 + 2),
-    *((_DWORD *)a1 + 3),
-    *((_DWORD *)a1 + 4),
-    *((_DWORD *)a1 + 5));
+    *((uint32_t *)a1 + 1),
+    *((uint32_t *)a1 + 2),
+    *((uint32_t *)a1 + 3),
+    *((uint32_t *)a1 + 4),
+    *((uint32_t *)a1 + 5));
 }
 
 //======================================================================
@@ -218,7 +221,7 @@ void __cdecl ss_Draw_tpl_trans(void *a1)
 // 1.1.0 FO: 0x002CE310 | RVA: 0x002CEF10 | VA: 0x006CEF10 | code: same
 // address taken by: ss_Draw_line3d
 //======================================================================
-void __cdecl ss_Draw_line3d_trans(LINE3D_DATA_mb *p1)
+void ss_Draw_line3d_trans(LINE3D_DATA_mb *p1)
 {
   GXSetLineWidth_nullimpl(p1->line_width_1C, (GXTexOffset)0);
   ss_Draw_line3d_local(&p1->p0, &p1->p1, pG->Camera_74.v_mat_30, p1->col_18, p1->blend_20, p1->z_mode_24);
@@ -231,12 +234,12 @@ void __cdecl ss_Draw_line3d_trans(LINE3D_DATA_mb *p1)
 // 1.1.0 FO: 0x002CE370 | RVA: 0x002CEF70 | VA: 0x006CEF70 | code: same
 // address taken by: ss_Draw_tile3d
 //======================================================================
-void __cdecl ss_Draw_tile3d_trans(void *a1)
+void ss_Draw_tile3d_trans(void *a1)
 {
   ss_Draw_tile3d_local(
-    *((_DWORD *)a1 + 0xE),
+    *((uint32_t *)a1 + 0xE),
     (float *)a1,
-    *((_DWORD *)a1 + 0xC),
+    *((uint32_t *)a1 + 0xC),
     (float *)a1 + 3,
     (float *)a1 + 6,
     (float *)a1 + 9,
@@ -250,20 +253,20 @@ void __cdecl ss_Draw_tile3d_trans(void *a1)
 // 1.1.0 FO: 0x002CE3B0 | RVA: 0x002CEFB0 | VA: 0x006CEFB0 | code: same
 // called by: MessageDisplay::move
 //======================================================================
-void __cdecl ss_Draw_tpl(int a1, int a2, int a3, int argC, int a5, int a6, OT_TYPE type, uint16_t a4)
+void ss_Draw_tpl(int a1, int a2, int a3, int argC, int a5, int a6, OT_TYPE type, uint16_t no2)
 {
-  uint8_t *PrimBuff; // eax
+  uint8_t *PrimBuff;
 
   PrimBuff = GetPrimBuff(0x1C);
-  *(_DWORD *)PrimBuff = a1;
-  *((_DWORD *)PrimBuff + 2) = a3;
-  *((_DWORD *)PrimBuff + 1) = a2;
-  *((_DWORD *)PrimBuff + 4) = a5;
-  *((_DWORD *)PrimBuff + 3) = argC;
-  *((_DWORD *)PrimBuff + 5) = a6;
-  *((_WORD *)PrimBuff + 0xC) = type;
-  *((_WORD *)PrimBuff + 0xD) = a4;
-  AddOtDirect(type, PrimBuff, ss_Draw_tpl_trans, a4, 0x1000u, 0.0, 0);
+  *(uint32_t *)PrimBuff = a1;
+  *((uint32_t *)PrimBuff + 2) = a3;
+  *((uint32_t *)PrimBuff + 1) = a2;
+  *((uint32_t *)PrimBuff + 4) = a5;
+  *((uint32_t *)PrimBuff + 3) = argC;
+  *((uint32_t *)PrimBuff + 5) = a6;
+  *((uint16_t *)PrimBuff + 0xC) = type;
+  *((uint16_t *)PrimBuff + 0xD) = no2;
+  AddOtDirect(type, PrimBuff, ss_Draw_tpl_trans, no2, 0x1000u, 0.0, 0);
 }
 
 //======================================================================
@@ -272,7 +275,7 @@ void __cdecl ss_Draw_tpl(int a1, int a2, int a3, int argC, int a5, int a6, OT_TY
 // 1.1.0 FO: 0x002CE430 | RVA: 0x002CF030 | VA: 0x006CF030 | code: same
 // called by: Draw3DGridLines, drawCursor, drawGridLine, pieceFrameDisp
 //======================================================================
-void __cdecl ss_Draw_line3d(
+void ss_Draw_line3d(
         Vec *p0,
         Vec *p1,
         uint32_t col,
@@ -282,7 +285,7 @@ void __cdecl ss_Draw_line3d(
         OT_TYPE ot_type,
         uint16_t ot_num)
 {
-  LINE3D_DATA_mb *PrimBuff; // eax
+  LINE3D_DATA_mb *PrimBuff;
 
   PrimBuff = (LINE3D_DATA_mb *)GetPrimBuff(0x2C);
   PrimBuff->p0 = *p0;
@@ -302,37 +305,37 @@ void __cdecl ss_Draw_line3d(
 // 1.1.0 FO: 0x002CE4D0 | RVA: 0x002CF0D0 | VA: 0x006CF0D0 | code: same
 // called by: pieceFrameDisp
 //======================================================================
-void __cdecl ss_Draw_tile3d(
-        _DWORD *a1,
-        _DWORD *a2,
-        _DWORD *a3,
-        _DWORD *argC,
+void ss_Draw_tile3d(
+        uint32_t *a1,
+        uint32_t *a2,
+        uint32_t *a3,
+        uint32_t *argC,
         int a5,
         int a6,
         int a7,
         OT_TYPE type,
-        uint16_t a4)
+        uint16_t no2)
 {
-  uint8_t *PrimBuff; // eax
+  uint8_t *PrimBuff;
 
   PrimBuff = GetPrimBuff(0x40);
-  *(_DWORD *)PrimBuff = *a1;
-  *((_DWORD *)PrimBuff + 1) = a1[1];
-  *((_DWORD *)PrimBuff + 2) = a1[2];
-  *((_DWORD *)PrimBuff + 3) = *a2;
-  *((_DWORD *)PrimBuff + 4) = a2[1];
-  *((_DWORD *)PrimBuff + 5) = a2[2];
-  *((_DWORD *)PrimBuff + 6) = *a3;
-  *((_DWORD *)PrimBuff + 7) = a3[1];
-  *((_DWORD *)PrimBuff + 8) = a3[2];
-  *((_DWORD *)PrimBuff + 9) = *argC;
-  *((_DWORD *)PrimBuff + 0xA) = argC[1];
-  *((_DWORD *)PrimBuff + 0xB) = argC[2];
-  *((_DWORD *)PrimBuff + 0xD) = a6;
-  *((_DWORD *)PrimBuff + 0xC) = a5;
-  *((_DWORD *)PrimBuff + 0xE) = a7;
-  *((_WORD *)PrimBuff + 0x1E) = type;
-  *((_WORD *)PrimBuff + 0x1F) = a4;
-  AddOtDirect(type, PrimBuff, ss_Draw_tile3d_trans, a4, 0x1000u, 0.0, 0);
+  *(uint32_t *)PrimBuff = *a1;
+  *((uint32_t *)PrimBuff + 1) = a1[1];
+  *((uint32_t *)PrimBuff + 2) = a1[2];
+  *((uint32_t *)PrimBuff + 3) = *a2;
+  *((uint32_t *)PrimBuff + 4) = a2[1];
+  *((uint32_t *)PrimBuff + 5) = a2[2];
+  *((uint32_t *)PrimBuff + 6) = *a3;
+  *((uint32_t *)PrimBuff + 7) = a3[1];
+  *((uint32_t *)PrimBuff + 8) = a3[2];
+  *((uint32_t *)PrimBuff + 9) = *argC;
+  *((uint32_t *)PrimBuff + 0xA) = argC[1];
+  *((uint32_t *)PrimBuff + 0xB) = argC[2];
+  *((uint32_t *)PrimBuff + 0xD) = a6;
+  *((uint32_t *)PrimBuff + 0xC) = a5;
+  *((uint32_t *)PrimBuff + 0xE) = a7;
+  *((uint16_t *)PrimBuff + 0x1E) = type;
+  *((uint16_t *)PrimBuff + 0x1F) = no2;
+  AddOtDirect(type, PrimBuff, ss_Draw_tile3d_trans, no2, 0x1000u, 0.0, 0);
 }
 

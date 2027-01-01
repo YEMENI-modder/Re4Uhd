@@ -16,39 +16,39 @@ float flt_87C590; // weak | EXE VA 0x00C78D10 (1.1.0: 0x00C7C590) VERIFIED
 // 1.1.0 FO: 0x0044B130 | RVA: 0x0044BD30 | VA: 0x0084BD30 | code: same
 // called by: R220Init, r220_moveElevator, r220_operateElevator
 //======================================================================
-void __cdecl r220_moveElevatoDoor(char a1, char a2)
+void r220_moveElevatoDoor(char a1, char a2)
 {
-  cObjScr *ObjPtr; // esi
-  cObjScr *v3; // eax
-  cModel *v4; // edi
-  double v5; // st7
-  GLOBAL_WK *v6; // ecx
-  char v7; // bl
-  float v8; // [esp+18h] [ebp-3Ch]
-  float v9; // [esp+1Ch] [ebp-38h]
-  float v10; // [esp+1Ch] [ebp-38h]
-  Vec a_b; // [esp+20h] [ebp-34h] BYREF
-  Vec a3; // [esp+2Ch] [ebp-28h] BYREF
-  Vec v13; // [esp+38h] [ebp-1Ch] BYREF
-  Vec a; // [esp+44h] [ebp-10h] BYREF
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  cModel *arg0;
+  double v5;
+  GLOBAL_WK *game;
+  char v7;
+  float v8;
+  float v9;
+  float deltaTime;
+  Vec a_b;
+  Vec vec2;
+  Vec vec3;
+  Vec a;
 
   ObjPtr = SmdGetObjPtr(7);
-  v3 = SmdGetObjPtr(6);
-  v4 = v3;
-  if ( ObjPtr && v3 )
+  scrObj = SmdGetObjPtr(6);
+  arg0 = scrObj;
+  if ( ObjPtr && scrObj )
   {
     a.x = -195.0;
     a.y = ObjPtr->pos_94.y;
     a.z = 8986.0;
-    v13.x = -240.0;
-    v13.y = v3->pos_94.y;
-    v13.z = 9029.0;
+    vec3.x = -240.0;
+    vec3.y = scrObj->pos_94.y;
+    vec3.z = 9029.0;
     if ( a2 == 1 )
     {
       PSVECSubtract(&a, &ObjPtr->pos_94, &a_b);
-      PSVECSubtract(&v13, &v4->pos_94, &a3);
+      PSVECSubtract(&vec3, &arg0->pos_94, &vec2);
       cSceObj::initMove1_pos(&g_R220_work->sceObj_0, ObjPtr, 0x3C, &a_b, 30.0, 20.0);
-      cSceObj::initMove1_pos(&g_R220_work->sceObj_F8, v4, 0x1E, &a3, 30.0, 20.0);
+      cSceObj::initMove1_pos(&g_R220_work->sceObj_F8, arg0, 0x1E, &vec2, 30.0, 20.0);
       cSceObj::setVibration(&g_R220_work->sceObj_0, 0xA, 0xA, 1.0, 0.30000001, 1.0);
       cSceObj::setVibration(&g_R220_work->sceObj_F8, 0xA, 0xA, 1.0, 0.30000001, 1.0);
       if ( a1 == 1 )
@@ -71,25 +71,25 @@ void __cdecl r220_moveElevatoDoor(char a1, char a2)
       }
       SndCall(6u, 2u, 0, 0, 0, 0);
       v5 = 0.0;
-      v6 = pG;
+      game = pG;
       v7 = 0;
       while ( 1 )
       {
         v8 = v5;
         if ( v8 >= 60.0 )
           break;
-        v9 = v6->deltaTime_70 + 25.0;
+        v9 = game->deltaTime_70 + 25.0;
         if ( v9 > (double)v8 )
         {
-          v10 = 25.0 - v6->deltaTime_70;
-          if ( v10 < (double)v8 )
+          deltaTime = 25.0 - game->deltaTime_70;
+          if ( deltaTime < (double)v8 )
             v7 = 1;
         }
         cSceObj::move(&g_R220_work->sceObj_0);
         if ( v7 == 1 )
           cSceObj::move(&g_R220_work->sceObj_F8);
         SceSleep(1u);
-        v6 = pG;
+        game = pG;
         v5 = pG->deltaTime_70 + v8;
       }
     }
@@ -102,48 +102,48 @@ void __cdecl r220_moveElevatoDoor(char a1, char a2)
 // 1.1.0 FO: 0x0044B440 | RVA: 0x0044C040 | VA: 0x0084C040 | code: same
 // called by: r220_operateElevator
 //======================================================================
-void __cdecl r220_moveElevator(void *a1)
+void r220_moveElevator(void *a1)
 {
-  cObjScr *ObjPtr; // eax
-  cModel *v2; // esi
-  cPlayer *v3; // ecx
-  int v4; // eax
-  double v5; // st7
-  GLOBAL_WK *v6; // ecx
-  float v7; // [esp+14h] [ebp-11Ch]
-  float v8; // [esp+14h] [ebp-11Ch]
-  float v9; // [esp+18h] [ebp-118h]
-  bool v10; // [esp+27h] [ebp-109h]
-  cSceObj v11; // [esp+28h] [ebp-108h] BYREF
-  Vec a3; // [esp+120h] [ebp-10h] BYREF
+  cObjScr *ObjPtr;
+  cModel *model;
+  cPlayer *player;
+  int v4;
+  double v5;
+  GLOBAL_WK *game;
+  float v7;
+  float deltaTime;
+  float v9;
+  bool flag;
+  cSceObj v11;
+  Vec vec2;
 
   ObjPtr = SmdGetObjPtr(5);
-  v2 = ObjPtr;
+  model = ObjPtr;
   if ( ObjPtr )
   {
     ObjPtr->be_flag_4 |= 0x22u;
-    v10 = a1 == 0;
-    a3.x = 0.0;
-    a3.y = 3000.0;
-    a3.z = 0.0;
+    flag = a1 == 0;
+    vec2.x = 0.0;
+    vec2.y = 3000.0;
+    vec2.z = 0.0;
     cSceObj::cSceObj(&v11);
-    cSceObj::initMove1_pos(&v11, v2, 0x5A, &a3, 40.0, 0.0);
+    cSceObj::initMove1_pos(&v11, model, 0x5A, &vec2, 40.0, 0.0);
     cSceObj::setVibration(&v11, 0xA, 0xA, 2.0, 0.5, 2.0);
     SceEventStart(0);
-    v3 = pPL;
+    player = pPL;
     if ( pPL )
     {
       v4 = 0;
       while ( v11.models_8[v4] )
       {
-        if ( (unsigned int)++v4 >= 4 )
+        if ( (uint32_t)++v4 >= 4 )
           goto LABEL_8;
       }
       v11.models_8[v4] = pPL;
     }
 LABEL_8:
-    v3->setNoSuspend(v3, 1);
-    if ( v10 )
+    player->setNoSuspend(player, 1);
+    if ( flag )
     {
       CameraControl::CutCall(&CamCtrl, 1);
       r220_moveElevatoDoor(0, 0);
@@ -156,25 +156,25 @@ LABEL_8:
       cSceObj::setReverse(&v11, 1);
     }
     v5 = 0.0;
-    v6 = pG;
+    game = pG;
     while ( 1 )
     {
       v9 = v5;
       if ( v9 >= 90.0 )
         break;
-      if ( v10 )
+      if ( flag )
       {
-        v7 = v6->deltaTime_70 + 60.0;
+        v7 = game->deltaTime_70 + 60.0;
         if ( v7 > (double)v9 )
         {
-          v8 = 60.0 - v6->deltaTime_70;
-          if ( v8 < (double)v9 )
+          deltaTime = 60.0 - game->deltaTime_70;
+          if ( deltaTime < (double)v9 )
             FadeSet(FADE_NO_SCENARIO, 0, 0xFF000000, 0x1Eu, 0, 0);
         }
       }
       cSceObj::move(&v11);
       SceSleep(1u);
-      v6 = pG;
+      game = pG;
       v5 = pG->deltaTime_70 + v9;
     }
     SndStop(dword_87C588, 0);
@@ -211,14 +211,14 @@ void r220_operateElevator()
 // 1.1.0 FO: 0x0044B820 | RVA: 0x0044C420 | VA: 0x0084C420 | code: same
 // address taken by: prologSt2
 //======================================================================
-void __cdecl R220Init()
+void R220Init()
 {
-  WORD prevRoomId_4FB0; // ax
+  WORD prevRoomId;
 
   pG->Flags_SYSTEM_0_54 &= ~SYS_SCREEN_STOP;
   g_R220_work = (R220_WORK_mb *)mem_calloc(0x1F0u, 0, 0, 1, 0xDu);
-  prevRoomId_4FB0 = pG->prevRoomId_4FB0;
-  if ( (prevRoomId_4FB0 == 0x221 || prevRoomId_4FB0 == 0x22B)
+  prevRoomId = pG->prevRoomId_4FB0;
+  if ( (prevRoomId == ROOM_R221 || prevRoomId == ROOM_R22B)
     && (pG->Flags_SYSTEM_0_54 & (SYS_LOAD_GAME|SYS_CONTINUE)) == 0 )
   {
     r220_moveElevatoDoor(0, 1);
@@ -243,6 +243,4 @@ void dynInit_flt_87C590_plusPi_700150()
 {
   flt_87C590 = flt_825FC8 + 3.141592741012573;
 }
-// 825FC8: using guessed type float flt_825FC8;
-// 87C590: using guessed type float flt_87C590;
 

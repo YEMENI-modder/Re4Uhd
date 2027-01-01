@@ -23,50 +23,50 @@ float flt_87D194; // weak | EXE VA 0x00C79914 (1.1.0: 0x00C7D194) VERIFIED
 //======================================================================
 cObjScr *koya_init()
 {
-  cObjScr *ObjPtr; // eax
-  cObjScr *v1; // eax
-  cObjScr *v2; // eax
-  cObjScr *v3; // eax
-  cObjScr *v4; // eax
-  cObjScr *v5; // eax
-  cObjScr *v6; // eax
-  cObjScr *v7; // eax
-  cObjScr *v8; // eax
-  cObjScr *v9; // eax
-  cObjScr *v10; // eax
-  cObjScr *v11; // eax
-  cObjScr *v12; // eax
-  cObjScr *v13; // eax
-  cObjScr *result; // eax
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  cObjScr *scrObj2;
+  cObjScr *scrObj3;
+  cObjScr *scrObj4;
+  cObjScr *scrObj5;
+  cObjScr *scrObj6;
+  cObjScr *scrObj7;
+  cObjScr *scrObj8;
+  cObjScr *scrObj9;
+  cObjScr *scrObj10;
+  cObjScr *scrObj11;
+  cObjScr *scrObj12;
+  cObjScr *scrObj13;
+  cObjScr *result;
 
   ObjPtr = SmdGetObjPtr(1);
   ObjPtr->be_flag_4 |= 2u;
-  v1 = SmdGetObjPtr(4);
-  v1->be_flag_4 |= 2u;
-  v2 = SmdGetObjPtr(5);
-  v2->be_flag_4 |= 2u;
-  v3 = SmdGetObjPtr(0x27);
-  v3->be_flag_4 &= ~2u;
-  v4 = SmdGetObjPtr(0x26);
-  v4->be_flag_4 &= ~2u;
-  v5 = SmdGetObjPtr(2);
-  v5->be_flag_4 |= 2u;
-  v6 = SmdGetObjPtr(6);
-  v6->be_flag_4 |= 2u;
-  v7 = SmdGetObjPtr(7);
-  v7->be_flag_4 |= 2u;
-  v8 = SmdGetObjPtr(0x29);
-  v8->be_flag_4 &= ~2u;
-  v9 = SmdGetObjPtr(0x28);
-  v9->be_flag_4 &= ~2u;
-  v10 = SmdGetObjPtr(3);
-  v10->be_flag_4 |= 2u;
-  v11 = SmdGetObjPtr(8);
-  v11->be_flag_4 |= 2u;
-  v12 = SmdGetObjPtr(9);
-  v12->be_flag_4 |= 2u;
-  v13 = SmdGetObjPtr(0x2B);
-  v13->be_flag_4 &= ~2u;
+  scrObj = SmdGetObjPtr(4);
+  scrObj->be_flag_4 |= 2u;
+  scrObj2 = SmdGetObjPtr(5);
+  scrObj2->be_flag_4 |= 2u;
+  scrObj3 = SmdGetObjPtr(0x27);
+  scrObj3->be_flag_4 &= ~2u;
+  scrObj4 = SmdGetObjPtr(0x26);
+  scrObj4->be_flag_4 &= ~2u;
+  scrObj5 = SmdGetObjPtr(2);
+  scrObj5->be_flag_4 |= 2u;
+  scrObj6 = SmdGetObjPtr(6);
+  scrObj6->be_flag_4 |= 2u;
+  scrObj7 = SmdGetObjPtr(7);
+  scrObj7->be_flag_4 |= 2u;
+  scrObj8 = SmdGetObjPtr(0x29);
+  scrObj8->be_flag_4 &= ~2u;
+  scrObj9 = SmdGetObjPtr(0x28);
+  scrObj9->be_flag_4 &= ~2u;
+  scrObj10 = SmdGetObjPtr(3);
+  scrObj10->be_flag_4 |= 2u;
+  scrObj11 = SmdGetObjPtr(8);
+  scrObj11->be_flag_4 |= 2u;
+  scrObj12 = SmdGetObjPtr(9);
+  scrObj12->be_flag_4 |= 2u;
+  scrObj13 = SmdGetObjPtr(0x2B);
+  scrObj13->be_flag_4 &= ~2u;
   result = SmdGetObjPtr(0x2A);
   result->be_flag_4 &= ~2u;
   return result;
@@ -78,12 +78,12 @@ cObjScr *koya_init()
 // 1.1.0 FO: 0x004D2E30 | RVA: 0x004D3A30 | VA: 0x008D3A30 | code: same
 // address taken by: prologSt1
 //======================================================================
-void __cdecl R109Init()
+void R109Init()
 {
-  cObjScr *ObjPtr; // eax
-  cObjScr *v1; // eax
-  cEm *ppEm; // [esp+0h] [ebp-14h] BYREF
-  Vec newAng; // [esp+4h] [ebp-10h] BYREF
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  cEm *ppEm;
+  Vec newAng;
 
   g_R109_work = (R109_WORK_mb *)mem_calloc(0x18u, 0, 0, 1, 0xDu);
   ObjPtr = SmdGetObjPtr(0x21);
@@ -94,13 +94,13 @@ void __cdecl R109Init()
     newAng.z = -2.1205752;
     cModel::setAng(ObjPtr, &newAng);
   }
-  v1 = SmdGetObjPtr(0x22);
-  if ( v1 )
+  scrObj = SmdGetObjPtr(0x22);
+  if ( scrObj )
   {
     newAng.x = -1.2592191;
     newAng.y = 1.5707964;
     newAng.z = 1.2592191;
-    cModel::setAng(v1, &newAng);
+    cModel::setAng(scrObj, &newAng);
   }
   g_R109_work->satPtr_0[0] = cSatMgr::create(
                                &SatMgr,
@@ -165,6 +165,4 @@ void dynInit_flt_87D194_plusPi_700B30()
 {
   flt_87D194 = flt_827D20 + 3.141592741012573;
 }
-// 827D20: using guessed type float flt_827D20;
-// 87D194: using guessed type float flt_87D194;
 

@@ -21,12 +21,12 @@ char byte_E7DC8D; // weak | EXE VA 0x0127A40D (1.1.0: 0x0127DC8D) VERIFIED
 // 1.1.0 FO: 0x005E12C0 | RVA: 0x005E1EC0 | VA: 0x009E1EC0 | code: same
 // address taken by: R358Init
 //======================================================================
-void __cdecl R358EventS00_mb()
+void R358EventS00_mb()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  cEm *Ptr; // eax
-  Vec ang; // [esp+Ch] [ebp-1Ch] BYREF
-  Vec pos; // [esp+18h] [ebp-10h] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  cEm *Ptr;
+  Vec ang;
+  Vec pos;
 
   FadeSet(FADE_NO_SCENARIO, 0, 0xFF000000, 0, 0, 0);
   SceSleep(1u);
@@ -56,18 +56,18 @@ void __cdecl R358EventS00_mb()
 // 1.1.0 FO: 0x005E1400 | RVA: 0x005E2000 | VA: 0x009E2000 | code: same
 // address taken by: R358Init
 //======================================================================
-void __cdecl Evt_R333S00_Func_R358(Event *pEvent)
+void Evt_R333S00_Func_R358(Event *pEvent)
 {
-  Event *v1; // esi
-  uint32_t FuncType_F0; // eax
-  uint32_t v3; // eax
-  float NowFrame_98; // [esp+4h] [ebp-4h] BYREF
+  Event *event;
+  uint32_t FuncType;
+  uint32_t v3;
+  float NowFrame;
 
-  v1 = pEvent;
-  FuncType_F0 = pEvent->FuncType_F0;
-  if ( FuncType_F0 )
+  event = pEvent;
+  FuncType = pEvent->FuncType_F0;
+  if ( FuncType )
   {
-    v3 = FuncType_F0 - 1;
+    v3 = FuncType - 1;
     if ( v3 )
     {
       if ( v3 == 1 )
@@ -87,18 +87,18 @@ void __cdecl Evt_R333S00_Func_R358(Event *pEvent)
         pG->Flags_STOP_0_170 &= ~SPF_WATER;
         pG->Flags_DISP_0_58 &= ~DPF_WATER;
       }
-      if ( !v1->NowCut_A0 )
+      if ( !event->NowCut_A0 )
       {
-        NowFrame_98 = v1->NowFrame_98;
-        if ( FixedFrame::operator==(&NowFrame_98, 0) )
+        NowFrame = event->NowFrame_98;
+        if ( FixedFrame::operator==(&NowFrame, 0) )
         {
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0000", 0, 0) )
+          if ( Event::GetMod(event, (uint32_t *)&pEvent, "pl0000", 0, 0) )
             pEvent->be_flag_4 |= 0x100000u;
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0100", 0, 0) )
+          if ( Event::GetMod(event, (uint32_t *)&pEvent, "pl0100", 0, 0) )
             pEvent->be_flag_4 |= 0x100000u;
         }
-        NowFrame_98 = v1->NowFrame_98;
-        if ( NowFrame_98 >= 1.0 && !dword_E7DC7C )
+        NowFrame = event->NowFrame_98;
+        if ( NowFrame >= 1.0 && !dword_E7DC7C )
         {
           FadeSet_0(1, 5u, 0);
           dword_E7DC7C = 1;
@@ -111,7 +111,6 @@ void __cdecl Evt_R333S00_Func_R358(Event *pEvent)
     SmdSetTrans(3, 0);
   }
 }
-// E7DC7C: using guessed type int dword_E7DC7C;
 
 //======================================================================
 // Evt_R333S10_Func_R358
@@ -119,28 +118,28 @@ void __cdecl Evt_R333S00_Func_R358(Event *pEvent)
 // 1.1.0 FO: 0x005E1590 | RVA: 0x005E2190 | VA: 0x009E2190 | code: same
 // address taken by: R358Init
 //======================================================================
-void __cdecl Evt_R333S10_Func_R358(Event *pEvent)
+void Evt_R333S10_Func_R358(Event *pEvent)
 {
-  Event *v1; // esi
-  uint32_t FuncType_F0; // eax
-  uint32_t v3; // eax
-  int NowCut_A0; // eax
-  int v5; // edi
-  float NowFrame_98; // esi
-  int v7; // ebx
-  int v8; // [esp-8h] [ebp-10h]
-  uint32_t pAddr; // [esp+4h] [ebp-4h] BYREF
+  Event *event;
+  uint32_t FuncType;
+  uint32_t v3;
+  int NowCut;
+  int v5;
+  float NowFrame;
+  int Core_kind;
+  int v8;
+  uint32_t pAddr;
 
-  v1 = pEvent;
-  FuncType_F0 = pEvent->FuncType_F0;
-  if ( !FuncType_F0 )
+  event = pEvent;
+  FuncType = pEvent->FuncType_F0;
+  if ( !FuncType )
   {
     for ( pAddr = 0; pAddr < 0x20; ++pAddr )
     {
-      v7 = (unsigned __int8)(pAddr + 0xC);
+      Core_kind = (uint8_t)(pAddr + 0xC);
       EffectEspDelete(ESP_CORE_FLAG_NONE, pAddr + 0xC, 0, 0);
-      EffectEspgenDelete(ESP_CORE_FLAG_NONE, v7, 0);
-      EffectEfmDelete(ESP_CORE_FLAG_NONE, v7, 0);
+      EffectEspgenDelete(ESP_CORE_FLAG_NONE, Core_kind, 0);
+      EffectEfmDelete(ESP_CORE_FLAG_NONE, Core_kind, 0);
     }
     EffectEspDelete(ESP_CORE_FLAG_SST|ESP_CORE_FLAG_NO_SUSPEND, 0, 0, 0);
     EffectEspgenDelete(ESP_CORE_FLAG_SST|ESP_CORE_FLAG_NO_SUSPEND, 0, 0);
@@ -151,7 +150,7 @@ void __cdecl Evt_R333S10_Func_R358(Event *pEvent)
     st3_endCountDown();
     return;
   }
-  v3 = FuncType_F0 - 1;
+  v3 = FuncType - 1;
   if ( v3 )
   {
     if ( v3 == 1 )
@@ -161,17 +160,17 @@ void __cdecl Evt_R333S10_Func_R358(Event *pEvent)
     }
     return;
   }
-  NowCut_A0 = pEvent->NowCut_A0;
-  if ( NowCut_A0 >= 0 )
+  NowCut = pEvent->NowCut_A0;
+  if ( NowCut >= 0 )
   {
-    if ( NowCut_A0 <= 1 )
+    if ( NowCut <= 1 )
     {
       pG->Flags_STATUS_1_5020[0] |= STA_CAMERA_SET_ROOM;
       pG->Flags_DISP_0_58 |= DPF_WATER;
       SmdSetTrans(0xCE, 0);
       goto LABEL_11;
     }
-    if ( NowCut_A0 == 2 )
+    if ( NowCut == 2 )
     {
       Flags_STATUS_SetBit(STA_CAMERA_SET_ROOM_IDX);
       pG->Flags_DISP_0_58 |= DPF_WATER;
@@ -183,59 +182,57 @@ void __cdecl Evt_R333S10_Func_R358(Event *pEvent)
   pG->Flags_DISP_0_58 &= ~DPF_WATER;
   SmdSetTrans(0xCE, 1);
 LABEL_11:
-  if ( v1->NowCut_A0 == 0x10 || v1->NowCut_A0 == 0x12 )
+  if ( event->NowCut_A0 == 0x10 || event->NowCut_A0 == 0x12 )
   {
-    pAddr = LODWORD(v1->NowFrame_98);
-    if ( FixedFrame::operator==((float *)&pAddr, 0) && Event::GetMod(v1, &pAddr, "pl0100", 0, 0) )
-      *(_DWORD *)(pAddr + 0x32C) |= 0x40u;
+    pAddr = LODWORD(event->NowFrame_98);
+    if ( FixedFrame::operator==((float *)&pAddr, 0) && Event::GetMod(event, &pAddr, "pl0100", 0, 0) )
+      *(uint32_t *)(pAddr + 0x32C) |= 0x40u;
   }
   else
   {
-    pAddr = LODWORD(v1->NowFrame_98);
-    if ( FixedFrame::operator==((float *)&pAddr, 0) && Event::GetMod(v1, &pAddr, "pl0100", 0, 0) )
-      *(_DWORD *)(pAddr + 0x32C) &= ~0x40u;
+    pAddr = LODWORD(event->NowFrame_98);
+    if ( FixedFrame::operator==((float *)&pAddr, 0) && Event::GetMod(event, &pAddr, "pl0100", 0, 0) )
+      *(uint32_t *)(pAddr + 0x32C) &= ~0x40u;
   }
-  switch ( v1->NowCut_A0 )
+  switch ( event->NowCut_A0 )
   {
     case 0:
-      pAddr = LODWORD(v1->NowFrame_98);
+      pAddr = LODWORD(event->NowFrame_98);
       if ( FixedFrame::operator==((float *)&pAddr, 0) )
       {
-        if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0000", 0, 0) )
+        if ( Event::GetMod(event, (uint32_t *)&pEvent, "pl0000", 0, 0) )
           pEvent->be_flag_4 |= 0x100000u;
-        if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0100", 0, 0) )
+        if ( Event::GetMod(event, (uint32_t *)&pEvent, "pl0100", 0, 0) )
           pEvent->be_flag_4 |= 0x100000u;
-        if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evm8100", 0, 0) )
+        if ( Event::GetMod(event, (uint32_t *)&pEvent, "evm8100", 0, 0) )
           pEvent->be_flag_4 |= 0x80u;
       }
       break;
     case 0xD:
-      v8 = v1->MaxFrame_9C - 1;
-      pAddr = LODWORD(v1->NowFrame_98);
+      v8 = event->MaxFrame_9C - 1;
+      pAddr = LODWORD(event->NowFrame_98);
       if ( FixedFrame::operator==((float *)&pAddr, v8) )
         Filter0bCapture();
       break;
     case 0xE:
       v5 = dword_82F280;
-      NowFrame_98 = v1->NowFrame_98;
-      pAddr = LODWORD(NowFrame_98);
+      NowFrame = event->NowFrame_98;
+      pAddr = LODWORD(NowFrame);
       if ( FixedFrame::operator<=((float *)&pAddr, dword_82F280) )
       {
-        pAddr = LODWORD(NowFrame_98);
-        Filter0bSetAlpha(dword_82F27C - dword_82F27C * (int)NowFrame_98 / v5);
+        pAddr = LODWORD(NowFrame);
+        Filter0bSetAlpha(dword_82F27C - dword_82F27C * (int)NowFrame / v5);
       }
       break;
     case 0x13:
-      pAddr = LODWORD(v1->NowFrame_98);
+      pAddr = LODWORD(event->NowFrame_98);
       if ( FixedFrame::operator==((float *)&pAddr, 0x17C) )
-        j_j_FadeSet(2, v1->MaxFrame_9C - 0x17C, 0);
+        j_j_FadeSet(2, event->MaxFrame_9C - 0x17C, 0);
       break;
     default:
       return;
   }
 }
-// 82F27C: using guessed type int dword_82F27C;
-// 82F280: using guessed type int dword_82F280;
 
 //======================================================================
 // r358_setTexRender
@@ -245,36 +242,34 @@ LABEL_11:
 //======================================================================
 void r358_setTexRender()
 {
-  R358_WORK_mb *v0; // eax
-  cObjScr *ObjPtr; // eax
-  cObjScr *v2; // esi
+  R358_WORK_mb *r358Work;
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
 
   if ( GetTexRenderMgr(&g_R358_work->texRenderMgr_0) )
   {
-    v0 = g_R358_work;
-    *(_WORD *)&stru_E7DC88.num_0 = 1;
+    r358Work = g_R358_work;
+    *(uint16_t *)&stru_E7DC88.num_0 = 1;
     byte_E7DC8C = 0xF7;
     byte_E7DC8D = g_R358_work->texRenderMgr_0->m_Tex_no_28;
     g_R358_work->texRenderMgr_0->m_Rep_type_34 = 1;
-    EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 0, (ESP_CORE_FLG)(v0->texRenderMgr_0->m_Core_flg_2A | 1), 0, 0, 0);
+    EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 0, (ESP_CORE_FLG)(r358Work->texRenderMgr_0->m_Core_flg_2A | 1), 0, 0, 0);
   }
   else
   {
     cLog::err_nullsubver(0, 0, "setTexRender() : Manager alloc failed!!");
   }
   ObjPtr = SmdGetObjPtr(7);
-  v2 = ObjPtr;
+  scrObj = ObjPtr;
   if ( ObjPtr )
   {
     cModelInfo::setTexBlendTbl(ObjPtr->pModelInfo_15C, &stru_E7DC88);
-    cModelInfo::setBlendRatio(v2->pModelInfo_15C, 0xFFu);
-    v2->pModelInfo_15C->color_8C.a = 0xF0;
-    *(_WORD *)&v2->Shader_type_136 = 0x1E02;
-    v2->Refract_ratio_138 = 0x80;
+    cModelInfo::setBlendRatio(scrObj->pModelInfo_15C, 0xFFu);
+    scrObj->pModelInfo_15C->color_8C.a = 0xF0;
+    *(uint16_t *)&scrObj->Shader_type_136 = 0x1E02;
+    scrObj->Refract_ratio_138 = 0x80;
   }
 }
-// E7DC8C: using guessed type char byte_E7DC8C;
-// E7DC8D: using guessed type char byte_E7DC8D;
 
 //======================================================================
 // r358_exec_no_ret_exit
@@ -282,7 +277,7 @@ void r358_setTexRender()
 // 1.1.0 FO: 0x005E1AB0 | RVA: 0x005E26B0 | VA: 0x009E26B0 | code: same
 // address taken by: r358_exec_no_ret
 //======================================================================
-void __cdecl r358_exec_no_ret_exit()
+void r358_exec_no_ret_exit()
 {
   CameraControl::Comeback(&CamCtrl, 0);
   SceEventEnd(0);
@@ -297,7 +292,7 @@ void __cdecl r358_exec_no_ret_exit()
 //======================================================================
 void r358_exec_no_ret()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
 
   pG->Flags_KEY_LOCK_3_52F8[0] |= KYF_ST3_25;
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
@@ -405,7 +400,7 @@ void r358_useMes()
 {
   if ( CheckDoorJumpWithAshley() )
   {
-    if ( cItemMgr::num_0(&ItemMgr, 0x88u) )
+    if ( cItemMgr::num_0(&ItemMgr, ITEM_KEY_TO_JET_SKI) )
       SubScreenOpen(SS_OPEN_ITEM, SS_ATTR_EVENT);
   }
   else
@@ -428,7 +423,7 @@ void r358_useMes()
 // 1.1.0 FO: 0x005E1FD0 | RVA: 0x005E2BD0 | VA: 0x009E2BD0 | code: same
 // address taken by: R358Init
 //======================================================================
-void __cdecl __noreturn r358_kazekiri_task()
+void r358_kazekiri_task()
 {
   while ( 1 )
   {
@@ -447,11 +442,11 @@ void __cdecl __noreturn r358_kazekiri_task()
 // 1.1.0 FO: 0x005E2020 | RVA: 0x005E2C20 | VA: 0x009E2C20 | code: same
 // address taken by: R358Init
 //======================================================================
-void __cdecl r358_use_exec()
+void r358_use_exec()
 {
-  cEm *Ptr; // eax
+  cEm *Ptr;
 
-  while ( !cItemMgr::check(&ItemMgr, 0x88u) )
+  while ( !cItemMgr::check(&ItemMgr, ITEM_KEY_TO_JET_SKI) )
     SceSleep(1u);
   SndStrReq_0(g_R358_work->SndId_6C, 8, 0, 0);
   PlEndCamera();
@@ -483,11 +478,11 @@ void __cdecl r358_use_exec()
 // 1.1.0 FO: 0x005E2070 | RVA: 0x005E2C70 | VA: 0x009E2C70 | code: same
 // address taken by: prologSt3
 //======================================================================
-void __cdecl R358Init()
+void R358Init()
 {
-  cEm *Ptr; // eax
-  Vec v1; // [esp+10h] [ebp-1Ch] BYREF
-  Vec v2; // [esp+1Ch] [ebp-10h] BYREF
+  cEm *Ptr;
+  Vec vec2;
+  Vec vec3;
 
   dword_E7DC7C = 0;
   g_R358_work = (R358_WORK_mb *)mem_calloc(0x70u, 0, 0, 1, 0xDu);
@@ -513,14 +508,14 @@ void __cdecl R358Init()
   }
   ZFAR = 100000000.0;
   cEmWrap::setEm(&g_R358_work->emWrap_4, 0xFEu, 0xFFFFFFFF, 1, 1, 1);
-  v1.x = -674136.0;
-  v1.y = -26675.0;
-  v1.z = -551098.0;
-  cEmWrap::setPos(&g_R358_work->emWrap_4, &v1);
-  v2.x = 0.0;
-  v2.y = 2.2;
-  v2.z = 0.0;
-  cEmWrap::setAng(&g_R358_work->emWrap_4, &v2);
+  vec2.x = -674136.0;
+  vec2.y = -26675.0;
+  vec2.z = -551098.0;
+  cEmWrap::setPos(&g_R358_work->emWrap_4, &vec2);
+  vec3.x = 0.0;
+  vec3.y = 2.2;
+  vec3.z = 0.0;
+  cEmWrap::setAng(&g_R358_work->emWrap_4, &vec3);
   Ptr = cEmWrap::getPtr(&g_R358_work->emWrap_4);
   if ( Ptr )
     Ptr->__vftable[1].endEvent(Ptr, (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x1F]);
@@ -550,7 +545,6 @@ void __cdecl R358Init()
   }
   g_R358_work->SndHandleId_64 = SndCall(6u, 6u, 0, 0, 0, 0);
 }
-// E7DC7C: using guessed type int dword_E7DC7C;
 
 //======================================================================
 // dynInit_flt_E7DC80_plusPi_702FC0
@@ -563,6 +557,4 @@ void dynInit_flt_E7DC80_plusPi_702FC0()
 {
   flt_E7DC80 = flt_82F288 + 3.141592741012573;
 }
-// 82F288: using guessed type float flt_82F288;
-// E7DC80: using guessed type float flt_E7DC80;
 

@@ -23,9 +23,9 @@ float flt_87C614; // weak | EXE VA 0x00C78D94 (1.1.0: 0x00C7C614) VERIFIED
 //======================================================================
 void r225_gnd_open()
 {
-  cObjScr *ObjPtr; // eax
-  cObjScr *v1; // eax
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  ROOM_SAVE_DATA *RoomSavePtr;
 
   SceEventStart(0);
   CameraControl::CutCall(&CamCtrl, 7);
@@ -33,10 +33,10 @@ void r225_gnd_open()
   ObjPtr = SmdGetObjPtr(0x27);
   for ( ObjPtr->be_flag_4 |= 0x20u;
         SmdGetObjPtr(0x27)->pos_94.x < 1393.0;
-        v1->pos_94.x = pG->deltaTime_70 * 22.0 + v1->pos_94.x )
+        scrObj->pos_94.x = pG->deltaTime_70 * 22.0 + scrObj->pos_94.x )
   {
     SceSleep(1u);
-    v1 = SmdGetObjPtr(0x27);
+    scrObj = SmdGetObjPtr(0x27);
   }
   SmdGetObjPtr(0x27)->pos_94.x = 1393.0;
   SceSleep(0x23u);
@@ -53,43 +53,44 @@ void r225_gnd_open()
 // FO: 0x004546F0 | RVA: 0x004552F0 | VA: 0x008552F0 | address: VERIFIED
 // 1.1.0 FO: 0x00455960 | RVA: 0x00456560 | VA: 0x00856560 | code: same
 // address taken by: R225Init
+// call: void __usercall r225_operateCrank(int a1@<edi>, int a2@<esi>)
 //======================================================================
-void __usercall r225_operateCrank(int a1@<edi>, int a2@<esi>)
+void r225_operateCrank(int a1, int a2)
 {
-  int v2; // ebx
-  cObjScr *ObjPtr; // eax
-  cObj *SmdObjPtr_0x16_0; // ecx
-  Vec *p_ang_A0; // esi
-  cPlayer *v6; // edi
-  double v7; // st7
-  int v8; // esi
-  uint32_t *pRoom_40; // eax
-  uint32_t v10; // edx
-  uint32_t v11; // esi
-  uint32_t **p_pRoom_40; // ecx
-  uint32_t *v13; // ebx
-  int v14; // eax
-  uint16_t *v15; // edx
-  uint16_t *v16; // esi
-  double v17; // st6
-  cObjScr *v18; // eax
-  cObjScr *v19; // eax
-  unsigned int v20; // eax
-  GLOBAL_WK *v21; // ecx
-  double v22; // st7
-  bool v23; // [esp+14h] [ebp-34h]
-  int v24; // [esp+1Ch] [ebp-2Ch]
-  float v25; // [esp+20h] [ebp-28h]
-  float v26; // [esp+24h] [ebp-24h]
-  int v27; // [esp+28h] [ebp-20h]
-  float v28; // [esp+28h] [ebp-20h]
-  float v29; // [esp+28h] [ebp-20h]
-  float v30; // [esp+2Ch] [ebp-1Ch]
-  float v31; // [esp+2Ch] [ebp-1Ch]
-  float v32; // [esp+30h] [ebp-18h]
-  float v33; // [esp+34h] [ebp-14h]
-  float v34; // [esp+34h] [ebp-14h]
-  Vec newPos; // [esp+38h] [ebp-10h] BYREF
+  int v2;
+  cObjScr *ObjPtr;
+  cObj *SmdObjPtr_0x16;
+  Vec *p_ang;
+  cPlayer *player;
+  double v7;
+  int v8;
+  uint32_t *pRoom;
+  uint32_t v10;
+  uint32_t v11;
+  uint32_t **p_pRoom;
+  uint32_t *pRoom2;
+  int v14;
+  uint16_t *seq;
+  uint16_t *seq2;
+  double v17;
+  cObjScr *scrObj;
+  cObjScr *scrObj2;
+  uint32_t keyTrgCheckRet;
+  GLOBAL_WK *game;
+  double v22;
+  bool sw;
+  int v24;
+  float v25;
+  float v26;
+  int v27;
+  float v28;
+  float deltaTime;
+  float v30;
+  float v31;
+  float v32;
+  float v33;
+  float frame;
+  Vec newPos;
 
   pG->Flags_ROOM_0_174[0] |= 0x80000000;
   v32 = 0.0;
@@ -99,7 +100,7 @@ void __usercall r225_operateCrank(int a1@<edi>, int a2@<esi>)
   ObjPtr = SmdGetObjPtr(0x16);
   g_R225_work->SmdObjPtr_0x16_0 = ObjPtr;
   ObjPtr->be_flag_4 |= 0x20u;
-  ((void (__thiscall *)(cPlayer *, _DWORD, int, int))pPL->beginEvent)(pPL, 0, a1, a2);
+  ((void (__thiscall *)(cPlayer *, uint32_t, int, int))pPL->beginEvent)(pPL, 0, a1, a2);
   PlSetHand(1u, 0);
   g_R225_work->SmdObjPtr_0x16_0->beginEvent(g_R225_work->SmdObjPtr_0x16_0, 0);
   CameraControl::CutCall(&CamCtrl, 5);
@@ -118,15 +119,15 @@ void __usercall r225_operateCrank(int a1@<edi>, int a2@<esi>)
     (MOTION_FLAGS_mb)5u,
     (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x2B]));
   newPos.x = 82071.0;
-  SmdObjPtr_0x16_0 = g_R225_work->SmdObjPtr_0x16_0;
+  SmdObjPtr_0x16 = g_R225_work->SmdObjPtr_0x16_0;
   newPos.y = 1500.0;
   newPos.z = -18900.0;
   newPos.y = pPL->pos_94.y;
-  pPL->ang_A0.y = SmdObjPtr_0x16_0->ang_A0.y - flt_82613C * 90.0;
-  p_ang_A0 = &pPL->ang_A0;
-  v6 = pPL;
+  pPL->ang_A0.y = SmdObjPtr_0x16->ang_A0.y - flt_82613C * 90.0;
+  p_ang = &pPL->ang_A0;
+  player = pPL;
   cModel::setPos(pPL, &newPos);
-  cModel::setAng(v6, p_ang_A0);
+  cModel::setAng(player, p_ang);
   while ( 1 )
   {
     CameraControl::CutCall(&CamCtrl, 5);
@@ -165,103 +166,103 @@ void __usercall r225_operateCrank(int a1@<edi>, int a2@<esi>)
       switch ( v8 )
       {
         case 1:
-          pRoom_40 = pG->pRoom_40;
-          v10 = pRoom_40[0x21];
-          v11 = pRoom_40[0x2C];
-          p_pRoom_40 = &pG->pRoom_40;
+          pRoom = pG->pRoom_40;
+          v10 = pRoom[0x21];
+          v11 = pRoom[0x2C];
+          p_pRoom = &pG->pRoom_40;
           break;
         case 2:
-          pRoom_40 = pG->pRoom_40;
-          v10 = pRoom_40[0x22];
-          v11 = pRoom_40[0x2D];
-          p_pRoom_40 = &pG->pRoom_40;
+          pRoom = pG->pRoom_40;
+          v10 = pRoom[0x22];
+          v11 = pRoom[0x2D];
+          p_pRoom = &pG->pRoom_40;
           break;
         case 3:
-          pRoom_40 = pG->pRoom_40;
-          v10 = pRoom_40[0x23];
-          v11 = pRoom_40[0x2E];
-          p_pRoom_40 = &pG->pRoom_40;
+          pRoom = pG->pRoom_40;
+          v10 = pRoom[0x23];
+          v11 = pRoom[0x2E];
+          p_pRoom = &pG->pRoom_40;
           break;
         case 4:
-          pRoom_40 = pG->pRoom_40;
-          v10 = pRoom_40[0x24];
-          v11 = pRoom_40[0x2F];
-          p_pRoom_40 = &pG->pRoom_40;
+          pRoom = pG->pRoom_40;
+          v10 = pRoom[0x24];
+          v11 = pRoom[0x2F];
+          p_pRoom = &pG->pRoom_40;
           break;
         case 5:
-          pRoom_40 = pG->pRoom_40;
-          v10 = pRoom_40[0x25];
-          v11 = pRoom_40[0x30];
-          p_pRoom_40 = &pG->pRoom_40;
+          pRoom = pG->pRoom_40;
+          v10 = pRoom[0x25];
+          v11 = pRoom[0x30];
+          p_pRoom = &pG->pRoom_40;
           break;
         case 6:
-          pRoom_40 = pG->pRoom_40;
-          v10 = pRoom_40[0x26];
-          v11 = pRoom_40[0x31];
-          p_pRoom_40 = &pG->pRoom_40;
+          pRoom = pG->pRoom_40;
+          v10 = pRoom[0x26];
+          v11 = pRoom[0x31];
+          p_pRoom = &pG->pRoom_40;
           break;
         case 7:
-          pRoom_40 = pG->pRoom_40;
-          v10 = pRoom_40[0x27];
-          v11 = pRoom_40[0x32];
-          p_pRoom_40 = &pG->pRoom_40;
+          pRoom = pG->pRoom_40;
+          v10 = pRoom[0x27];
+          v11 = pRoom[0x32];
+          p_pRoom = &pG->pRoom_40;
           break;
         default:
-          pRoom_40 = pG->pRoom_40;
-          v10 = pRoom_40[0x20];
-          v11 = pRoom_40[0x2B];
-          p_pRoom_40 = &pG->pRoom_40;
+          pRoom = pG->pRoom_40;
+          v10 = pRoom[0x20];
+          v11 = pRoom[0x2B];
+          p_pRoom = &pG->pRoom_40;
           break;
       }
-      v13 = pRoom_40;
-      v14 = *(unsigned __int16 *)((char *)pRoom_40 + v10);
-      v15 = (uint16_t *)((char *)v13 + v10);
-      v16 = (uint16_t *)((char *)v13 + v11);
+      pRoom2 = pRoom;
+      v14 = *(uint16_t *)((char *)pRoom + v10);
+      seq = (uint16_t *)((char *)pRoom2 + v10);
+      seq2 = (uint16_t *)((char *)pRoom2 + v11);
       v30 = (float)v14;
       v33 = pPL->Motion_1D8.Seq_frame_B8 / (double)pPL->Motion_1D8.Seq_frame_num_BC;
       v17 = v30;
       v31 = v33 * v30;
-      v34 = v31 + pG->deltaTime_70;
-      if ( v34 >= v17 )
-        v34 = v7;
+      frame = v31 + pG->deltaTime_70;
+      if ( frame >= v17 )
+        frame = v7;
       cModel::motionSet(
         pPL,
-        (uint16_t *)((char *)*p_pRoom_40 + (*p_pRoom_40)[0x1F]),
+        (uint16_t *)((char *)*p_pRoom + (*p_pRoom)[0x1F]),
         3u,
-        (int)v34,
+        (int)frame,
         (MOTION_FLAGS_mb)5u,
-        v15);
+        seq);
       cModel::motionSet(
         g_R225_work->SmdObjPtr_0x16_0,
         (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x2A]),
         3u,
-        (int)v34,
+        (int)frame,
         (MOTION_FLAGS_mb)5u,
-        v16);
+        seq2);
       v2 = v27;
       v8 = v24;
     }
-    v18 = SmdGetObjPtr(0x27);
-    v18->be_flag_4 |= 0x20u;
+    scrObj = SmdGetObjPtr(0x27);
+    scrObj->be_flag_4 |= 0x20u;
     if ( SmdGetObjPtr(0x27)->pos_94.x >= 800.0 )
     {
       r225_gnd_open();
       break;
     }
-    v19 = SmdGetObjPtr(0x27);
-    v19->pos_94.x = (double)(v8 + 1) * 1.200000047683716 * pG->deltaTime_70 + v19->pos_94.x;
-    v20 = KeyTrgCheck(KEY_A);
-    v21 = pG;
-    if ( v20 )
+    scrObj2 = SmdGetObjPtr(0x27);
+    scrObj2->pos_94.x = (double)(v8 + 1) * 1.200000047683716 * pG->deltaTime_70 + scrObj2->pos_94.x;
+    keyTrgCheckRet = KeyTrgCheck(KEY_A);
+    game = pG;
+    if ( keyTrgCheckRet )
     {
       v28 = pG->deltaTime_70 + 0.0;
       if ( v28 > (double)v26 )
       {
-        v29 = 0.0 - pG->deltaTime_70;
-        if ( v29 < (double)v26 )
+        deltaTime = 0.0 - pG->deltaTime_70;
+        if ( deltaTime < (double)v26 )
         {
           VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 0x11u, 1u);
-          v21 = pG;
+          game = pG;
           v26 = 1.0 - pG->deltaTime_70 + 15.0;
         }
       }
@@ -269,13 +270,13 @@ void __usercall r225_operateCrank(int a1@<edi>, int a2@<esi>)
       v22 = 0.0;
       v25 = 0.0;
       if ( v32 > 159.0 )
-        v32 = 1.0 - v21->deltaTime_70 + 159.0;
+        v32 = 1.0 - game->deltaTime_70 + 159.0;
     }
     else
     {
       v22 = 0.0;
     }
-    v26 = v26 - v21->deltaTime_70;
+    v26 = v26 - game->deltaTime_70;
     if ( v22 > v26 )
       v26 = v22;
     cActionButton::setWii(
@@ -296,14 +297,13 @@ void __usercall r225_operateCrank(int a1@<edi>, int a2@<esi>)
   PlSetHand(0, 0);
   pPL->endEvent(pPL, 0);
   g_R225_work->SmdObjPtr_0x16_0->endEvent(g_R225_work->SmdObjPtr_0x16_0, 0);
-  v23 = (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x80000000) == 0;
-  SceAtSetEnable(4u, v23);
+  sw = (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x80000000) == 0;
+  SceAtSetEnable(4u, sw);
   CameraControl::Comeback(&CamCtrl, 0);
   pG->Flags_ROOM_0_174[0] &= ~0x80000000;
 }
 // 456560: could not find valid save-restore pair for edi
 // 456560: could not find valid save-restore pair for esi
-// 82613C: using guessed type float flt_82613C;
 
 //======================================================================
 // r225_open_door
@@ -313,12 +313,12 @@ void __usercall r225_operateCrank(int a1@<edi>, int a2@<esi>)
 //======================================================================
 void r225_open_door()
 {
-  cObjScr *ObjPtr; // eax
-  cObjScr *v1; // eax
-  GLOBAL_WK *v2; // ecx
-  float v3; // [esp+0h] [ebp-20h]
-  Vec pos; // [esp+4h] [ebp-1Ch] BYREF
-  Vec ang; // [esp+10h] [ebp-10h] BYREF
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  GLOBAL_WK *game;
+  float deltaTime;
+  Vec pos;
+  Vec ang;
 
   pG->Flags_KEY_LOCK_2_52F4[0] |= KYF_ST2_21;
   SceEventStart(0);
@@ -340,18 +340,18 @@ void r225_open_door()
   EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 0, ESP_CORE_FLAG_NO_SUSPEND, 2u, 0, 0);
   SndCall(6u, 3u, 0, 0, 0, 0);
   SceSleep(0x1Eu);
-  v3 = 0.0;
+  deltaTime = 0.0;
   dword_87C60C = SndCall(6u, 1u, 0, 0, 0, 0);
   ObjPtr = SmdGetObjPtr(0x25);
   ObjPtr->be_flag_4 |= 0x20u;
   while ( SmdGetObjPtr(0x25)->pos_94.y < 4579.0 )
   {
-    v3 = v3 + (50.0 - v3) * 0.1000000014901161 * pG->deltaTime_70;
-    v1 = SmdGetObjPtr(0x25);
-    v2 = pG;
-    v1->pos_94.y = pG->deltaTime_70 * v3 + v1->pos_94.y;
+    deltaTime = deltaTime + (50.0 - deltaTime) * 0.1000000014901161 * pG->deltaTime_70;
+    scrObj = SmdGetObjPtr(0x25);
+    game = pG;
+    scrObj->pos_94.y = pG->deltaTime_70 * deltaTime + scrObj->pos_94.y;
     if ( g_R225_work->SmdObjPtr_4 )
-      g_R225_work->SmdObjPtr_4->pos_94.y = v3 * v2->deltaTime_70 + g_R225_work->SmdObjPtr_4->pos_94.y;
+      g_R225_work->SmdObjPtr_4->pos_94.y = deltaTime * game->deltaTime_70 + g_R225_work->SmdObjPtr_4->pos_94.y;
     SceSleep(1u);
   }
   SndStop(dword_87C60C, 0);
@@ -372,11 +372,11 @@ void r225_open_door()
 // 1.1.0 FO: 0x004563E0 | RVA: 0x00456FE0 | VA: 0x00856FE0 | code: same
 // address taken by: R225Init
 //======================================================================
-void __cdecl r225_DoorMes_exec()
+void r225_DoorMes_exec()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
 
-  while ( !cItemMgr::check(&ItemMgr, 0x82u) )
+  while ( !cItemMgr::check(&ItemMgr, ITEM_DRAGON_DREAM) )
     SceSleep(1u);
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x40000000u;
@@ -391,13 +391,13 @@ void __cdecl r225_DoorMes_exec()
 //======================================================================
 char r225_DoorMes()
 {
-  uint16_t v0; // ax
+  uint16_t numRet;
 
   SceUpCut(0, 0xFFFFFFFF, 6, UP_CUT_ATTR_NONE);
-  v0 = cItemMgr::num_0(&ItemMgr, 0x82u);
-  if ( v0 )
-    LOBYTE(v0) = SubScreenOpen(SS_OPEN_ITEM, SS_ATTR_EVENT);
-  return v0;
+  numRet = cItemMgr::num_0(&ItemMgr, ITEM_DRAGON_DREAM);
+  if ( numRet )
+    LOBYTE(numRet) = SubScreenOpen(SS_OPEN_ITEM, SS_ATTR_EVENT);
+  return numRet;
 }
 
 //======================================================================
@@ -407,35 +407,35 @@ char r225_DoorMes()
 // called by: r225_checkGrave
 // address taken by: R225Init
 //======================================================================
-void __cdecl r225_moveGrave(void *a1)
+void r225_moveGrave(void *a1)
 {
-  cObjScr *ObjPtr; // esi
-  int v2; // eax
-  double v3; // st7
-  double v4; // st7
-  float v5; // [esp+18h] [ebp-118h]
-  float v6; // [esp+18h] [ebp-118h]
-  float v7; // [esp+24h] [ebp-10Ch]
-  float v8; // [esp+24h] [ebp-10Ch]
-  cSceObj v9; // [esp+28h] [ebp-108h] BYREF
-  Vec a3; // [esp+120h] [ebp-10h] BYREF
+  cObjScr *ObjPtr;
+  int v2;
+  double v3;
+  double v4;
+  float v5;
+  float deltaTime;
+  float v7;
+  float v8;
+  cSceObj v9;
+  Vec vec2;
 
   ObjPtr = SmdGetObjPtr(0x2E);
   if ( ObjPtr )
   {
     pPL->setNoSuspend(pPL, 1);
-    a3.x = 0.0;
-    a3.y = -3000.0;
-    a3.z = 0.0;
+    vec2.x = 0.0;
+    vec2.y = -3000.0;
+    vec2.z = 0.0;
     cSceObj::cSceObj(&v9);
-    cSceObj::initMove1_pos(&v9, ObjPtr, 0x78, &a3, 10.0, 0.0);
+    cSceObj::initMove1_pos(&v9, ObjPtr, 0x78, &vec2, 10.0, 0.0);
     cSceObj::setVibration(&v9, 0xA, 0xA, 2.0, 1.0, 4.0);
     if ( pPL )
     {
       v2 = 0;
       while ( v9.models_8[v2] )
       {
-        if ( (unsigned int)++v2 >= 4 )
+        if ( (uint32_t)++v2 >= 4 )
           goto LABEL_8;
       }
       v9.models_8[v2] = pPL;
@@ -443,7 +443,7 @@ void __cdecl r225_moveGrave(void *a1)
 LABEL_8:
     SceEventStart(0);
     pG->Flags_DISP_0_58 |= DPF_SHADOW;
-    if ( (_BYTE)a1 == 1 )
+    if ( (uint8_t)a1 == 1 )
     {
       CameraControl::CutCall(&CamCtrl, 6);
       v3 = 0.0;
@@ -457,8 +457,8 @@ LABEL_8:
         v5 = pG->deltaTime_70 + 90.0;
         if ( v5 > (double)v7 )
         {
-          v6 = 90.0 - pG->deltaTime_70;
-          if ( v6 < (double)v7 )
+          deltaTime = 90.0 - pG->deltaTime_70;
+          if ( deltaTime < (double)v7 )
             FadeSet(FADE_NO_SCENARIO, 0, 0xFF000000, 0x1Eu, 0, 0);
         }
         SceSleep(1u);
@@ -510,7 +510,7 @@ void r225_checkGrave()
 // GameCube name: first_cut_exit
 // address taken by: r225_first_cut
 //======================================================================
-void __cdecl r225_first_cut_exit()
+void r225_first_cut_exit()
 {
   CameraControl::Comeback(&CamCtrl, 0);
   SceEventEnd(0);
@@ -527,7 +527,7 @@ void __cdecl r225_first_cut_exit()
 //======================================================================
 void r225_first_cut()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x10000000u;
@@ -550,48 +550,48 @@ void r225_first_cut()
 // 1.1.0 FO: 0x00456930 | RVA: 0x00457530 | VA: 0x00857530 | code: same
 // address taken by: R225Init
 //======================================================================
-void __cdecl SceElevator_r225(int a1)
+void SceElevator_r225(int a1)
 {
-  cObjScr *ObjPtr; // esi
-  double i; // st7
-  double v3; // st7
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  double v5; // st7
-  float *p_x; // ebx
-  double v7; // st7
-  GLOBAL_WK *v8; // eax
-  float z; // ecx
-  BOOL v10; // edx
-  Vec *v11; // edi
-  double j; // st7
-  cPlayer *v13; // edi
-  Vec *a; // [esp+4h] [ebp-64h]
-  float v15; // [esp+1Ch] [ebp-4Ch]
-  float ida; // [esp+20h] [ebp-48h]
-  uint32_t id; // [esp+20h] [ebp-48h]
-  cPlayer *v18; // [esp+24h] [ebp-44h]
-  float v19; // [esp+24h] [ebp-44h]
-  float v20; // [esp+24h] [ebp-44h]
-  Vec *newPos; // [esp+28h] [ebp-40h]
-  char v22; // [esp+33h] [ebp-35h]
-  cPlayer *v23; // [esp+34h] [ebp-34h]
-  float v24; // [esp+34h] [ebp-34h]
-  float v25; // [esp+34h] [ebp-34h]
-  float v26; // [esp+34h] [ebp-34h]
-  float v27; // [esp+38h] [ebp-30h]
-  float v28; // [esp+38h] [ebp-30h]
-  float s_col; // [esp+3Ch] [ebp-2Ch]
-  float s_cola; // [esp+3Ch] [ebp-2Ch]
-  Vec v31; // [esp+40h] [ebp-28h] BYREF
-  Vec v32; // [esp+4Ch] [ebp-1Ch] BYREF
-  Vec v33; // [esp+58h] [ebp-10h] BYREF
+  cObjScr *ObjPtr;
+  double i;
+  double v3;
+  ROOM_SAVE_DATA *RoomSavePtr;
+  double v5;
+  float *p_x;
+  double v7;
+  GLOBAL_WK *game;
+  float z;
+  BOOL v10;
+  Vec *newPos2;
+  double j;
+  cPlayer *player;
+  Vec *a;
+  float calcStopDistRet;
+  float ida;
+  uint32_t id;
+  cPlayer *player2;
+  float pos_y;
+  float v20;
+  Vec *newPos;
+  char v22;
+  cPlayer *player3;
+  float v24;
+  float v25;
+  float j2;
+  float v27;
+  float v28;
+  float s_col;
+  float s_cola;
+  Vec vec2;
+  Vec vec3;
+  Vec vec4;
 
-  v18 = pPL;
-  ObjPtr = SmdGetObjPtr(*(_DWORD *)(a1 + 4));
+  player2 = pPL;
+  ObjPtr = SmdGetObjPtr(*(uint32_t *)(a1 + 4));
   if ( ObjPtr )
   {
     v22 = 0;
-    v15 = CalcStopDist(100.0, 2.0);
+    calcStopDistRet = CalcStopDist(100.0, 2.0);
     SceEventStart(0);
     ObjPtr->setNoSuspend(ObjPtr, 1);
     cModel::setPos(ObjPtr, (Vec *)(a1 + 8));
@@ -601,12 +601,12 @@ void __cdecl SceElevator_r225(int a1)
     cModel::setPos(pPL, (Vec *)(a1 + 0x14));
     cModel::setAng(pPL, (Vec *)(a1 + 0x20));
     pPL->be_flag_4 &= ~0x10u;
-    if ( *(_DWORD *)(a1 + 0x2C) != 0xFFFFFFFF )
-      CameraControl::CutCall(&CamCtrl, *(_BYTE *)(a1 + 0x2C));
-    if ( *(_DWORD *)a1 == 1 || *(_DWORD *)a1 == 3 )
+    if ( *(uint32_t *)(a1 + 0x2C) != 0xFFFFFFFF )
+      CameraControl::CutCall(&CamCtrl, *(uint8_t *)(a1 + 0x2C));
+    if ( *(uint32_t *)a1 == 1 || *(uint32_t *)a1 == 3 )
     {
       v27 = 0.0;
-      SndCall(6u, *(_WORD *)(a1 + 0x30), &ObjPtr->pos_94, 0, 0, 0);
+      SndCall(6u, *(uint16_t *)(a1 + 0x30), &ObjPtr->pos_94, 0, 0, 0);
       for ( i = 0.0; ; i = pG->deltaTime_70 + s_col )
       {
         s_col = i;
@@ -615,15 +615,15 @@ void __cdecl SceElevator_r225(int a1)
           break;
         cModel::setPos(ObjPtr, a);
         cModel::setPos(pPL, newPos);
-        v32.x = ObjPtr->pos_94.x;
-        v32.y = fRand1_1() * 10.0 * pG->deltaTime_70 + ObjPtr->pos_94.y;
-        v32.z = ObjPtr->pos_94.z;
-        cModel::setPos(ObjPtr, &v32);
-        v23 = pPL;
-        v33.x = pPL->pos_94.x;
-        v33.y = fRand1_1() * 10.0 * pG->deltaTime_70 + pPL->pos_94.y;
-        v33.z = pPL->pos_94.z;
-        cModel::setPos(v23, &v33);
+        vec3.x = ObjPtr->pos_94.x;
+        vec3.y = fRand1_1() * 10.0 * pG->deltaTime_70 + ObjPtr->pos_94.y;
+        vec3.z = ObjPtr->pos_94.z;
+        cModel::setPos(ObjPtr, &vec3);
+        player3 = pPL;
+        vec4.x = pPL->pos_94.x;
+        vec4.y = fRand1_1() * 10.0 * pG->deltaTime_70 + pPL->pos_94.y;
+        vec4.z = pPL->pos_94.z;
+        cModel::setPos(player3, &vec4);
         SceSleep(1u);
       }
       cModel::setPos(ObjPtr, a);
@@ -637,19 +637,19 @@ void __cdecl SceElevator_r225(int a1)
           if ( v27 > 100.0 )
           {
             v27 = 100.0;
-            v3 = (float)100.0;
+            v3 = 100.0f;
           }
-          if ( *(_DWORD *)a1 == 1 )
+          if ( *(uint32_t *)a1 == 1 )
             v3 = -v3;
           v24 = v3;
-          v33.x = ObjPtr->pos_94.x;
-          v33.y = pG->deltaTime_70 * v24 + ObjPtr->pos_94.y;
-          v33.z = ObjPtr->pos_94.z;
-          cModel::setPos(ObjPtr, &v33);
-          v32.x = pPL->pos_94.x;
-          v32.y = pG->deltaTime_70 * v24 + pPL->pos_94.y;
-          v32.z = pPL->pos_94.z;
-          cModel::setPos(pPL, &v32);
+          vec4.x = ObjPtr->pos_94.x;
+          vec4.y = pG->deltaTime_70 * v24 + ObjPtr->pos_94.y;
+          vec4.z = ObjPtr->pos_94.z;
+          cModel::setPos(ObjPtr, &vec4);
+          vec3.x = pPL->pos_94.x;
+          vec3.y = pG->deltaTime_70 * v24 + pPL->pos_94.y;
+          vec3.z = pPL->pos_94.z;
+          cModel::setPos(pPL, &vec3);
           if ( !v22 )
             break;
           if ( (Fade[2].be_flg_18 & 1) == 0 )
@@ -663,7 +663,7 @@ void __cdecl SceElevator_r225(int a1)
               while ( 1 )
                 SceSleep(1u);
             }
-            SceAtExecRoomJump(*(_WORD *)(a1 + 0x50), (Vec *)(a1 + 0x38), (Vec *)(a1 + 0x44), 0, 0);
+            SceAtExecRoomJump(*(uint16_t *)(a1 + 0x50), (Vec *)(a1 + 0x38), (Vec *)(a1 + 0x44), 0, 0);
             goto LABEL_23;
           }
 LABEL_18:
@@ -677,35 +677,35 @@ LABEL_18:
       }
     }
 LABEL_23:
-    if ( !*(_DWORD *)a1 || *(_DWORD *)a1 == 2 )
+    if ( !*(uint32_t *)a1 || *(uint32_t *)a1 == 2 )
     {
       pG->Flags_STATUS_1_5020[0] &= ~STA_SUSPEND;
       v28 = 100.0;
-      ida = v15 + 4000.0;
+      ida = calcStopDistRet + 4000.0;
       v5 = ida;
-      if ( !*(_DWORD *)a1 )
+      if ( !*(uint32_t *)a1 )
         v5 = -v5;
       v25 = v5;
       p_x = &ObjPtr->pos_94.x;
-      v33.x = ObjPtr->pos_94.x;
-      v33.y = v25 + ObjPtr->pos_94.y;
-      v33.z = ObjPtr->pos_94.z;
-      cModel::setPos(ObjPtr, &v33);
-      v33.x = v18->pos_94.x;
-      v33.y = pPL->pos_94.y + v25;
-      v33.z = v18->pos_94.z;
-      cModel::setPos(pPL, &v33);
+      vec4.x = ObjPtr->pos_94.x;
+      vec4.y = v25 + ObjPtr->pos_94.y;
+      vec4.z = ObjPtr->pos_94.z;
+      cModel::setPos(ObjPtr, &vec4);
+      vec4.x = player2->pos_94.x;
+      vec4.y = pPL->pos_94.y + v25;
+      vec4.z = player2->pos_94.z;
+      cModel::setPos(pPL, &vec4);
       CameraControl::Comeback(&CamCtrl, 0);
       FadeSet(FADE_NO_ROOM, 0xFF000000, 0, 0x1Eu, 0, 0x80000000);
-      id = SndCall(6u, *(_WORD *)(a1 + 0x30), &ObjPtr->pos_94, 0, 0, 0);
-      v32.x = 0.0;
-      v32.z = 0.0;
+      id = SndCall(6u, *(uint16_t *)(a1 + 0x30), &ObjPtr->pos_94, 0, 0, 0);
+      vec3.x = 0.0;
+      vec3.z = 0.0;
       while ( 1 )
       {
         v7 = v28;
-        v19 = *(float *)(a1 + 0xC) - ObjPtr->pos_94.y;
-        v20 = fabs(v19);
-        if ( v15 > (double)v20 )
+        pos_y = *(float *)(a1 + 0xC) - ObjPtr->pos_94.y;
+        v20 = fabs(pos_y);
+        if ( calcStopDistRet > (double)v20 )
         {
           v28 = v7 - (pG->deltaTime_70 + pG->deltaTime_70);
           if ( v28 >= 10.0 )
@@ -715,60 +715,60 @@ LABEL_23:
           else
           {
             v28 = 10.0;
-            v7 = (float)10.0;
+            v7 = 10.0f;
           }
         }
-        if ( *(_DWORD *)a1 )
+        if ( *(uint32_t *)a1 )
           v7 = -v7;
         s_cola = v7;
-        v33.x = *p_x;
-        v33.y = pG->deltaTime_70 * s_cola + ObjPtr->pos_94.y;
-        v33.z = ObjPtr->pos_94.z;
-        cModel::setPos(ObjPtr, &v33);
-        v31.x = pPL->pos_94.x;
-        v31.y = pG->deltaTime_70 * s_cola + pPL->pos_94.y;
-        v31.z = pPL->pos_94.z;
-        cModel::setPos(pPL, &v31);
-        v8 = pG;
-        v32.y = s_cola;
-        pG->Pl_adjust_4F74.x = v32.x;
-        z = v32.z;
-        v8->Pl_adjust_4F74.y = s_cola;
-        v8->Pl_adjust_4F74.z = z;
+        vec4.x = *p_x;
+        vec4.y = pG->deltaTime_70 * s_cola + ObjPtr->pos_94.y;
+        vec4.z = ObjPtr->pos_94.z;
+        cModel::setPos(ObjPtr, &vec4);
+        vec2.x = pPL->pos_94.x;
+        vec2.y = pG->deltaTime_70 * s_cola + pPL->pos_94.y;
+        vec2.z = pPL->pos_94.z;
+        cModel::setPos(pPL, &vec2);
+        game = pG;
+        vec3.y = s_cola;
+        pG->Pl_adjust_4F74.x = vec3.x;
+        z = vec3.z;
+        game->Pl_adjust_4F74.y = s_cola;
+        game->Pl_adjust_4F74.z = z;
         v10 = 0;
-        if ( !*(_DWORD *)a1 )
+        if ( !*(uint32_t *)a1 )
           v10 = *(float *)(a1 + 0xC) <= (double)ObjPtr->pos_94.y;
-        if ( *(_DWORD *)a1 == 2 && *(float *)(a1 + 0xC) >= (double)ObjPtr->pos_94.y || v10 )
+        if ( *(uint32_t *)a1 == 2 && *(float *)(a1 + 0xC) >= (double)ObjPtr->pos_94.y || v10 )
           break;
         SceSleep(1u);
       }
       if ( id )
         SndStop(id, 0);
-      SndCall(6u, *(_WORD *)(a1 + 0x34), &ObjPtr->pos_94, 0, 0, 0);
-      v11 = (Vec *)(a1 + 8);
+      SndCall(6u, *(uint16_t *)(a1 + 0x34), &ObjPtr->pos_94, 0, 0, 0);
+      newPos2 = (Vec *)(a1 + 8);
       cModel::setPos(ObjPtr, (Vec *)(a1 + 8));
       cModel::setPos(pPL, newPos);
       cModel::setAng(pPL, (Vec *)(a1 + 0x20));
-      for ( j = 0.0; ; j = pG->deltaTime_70 + v26 )
+      for ( j = 0.0; ; j = pG->deltaTime_70 + j2 )
       {
-        v26 = j;
-        if ( v26 >= 10.0 )
+        j2 = j;
+        if ( j2 >= 10.0 )
           break;
-        cModel::setPos(ObjPtr, v11);
+        cModel::setPos(ObjPtr, newPos2);
         cModel::setPos(pPL, newPos);
-        v31.x = *p_x;
-        v31.y = fRand1_1() * 10.0 * pG->deltaTime_70 + ObjPtr->pos_94.y;
-        v31.z = ObjPtr->pos_94.z;
-        cModel::setPos(ObjPtr, &v31);
-        v13 = pPL;
-        v33.x = pPL->pos_94.x;
-        v33.y = fRand1_1() * 10.0 * pG->deltaTime_70 + pPL->pos_94.y;
-        v33.z = pPL->pos_94.z;
-        cModel::setPos(v13, &v33);
+        vec2.x = *p_x;
+        vec2.y = fRand1_1() * 10.0 * pG->deltaTime_70 + ObjPtr->pos_94.y;
+        vec2.z = ObjPtr->pos_94.z;
+        cModel::setPos(ObjPtr, &vec2);
+        player = pPL;
+        vec4.x = pPL->pos_94.x;
+        vec4.y = fRand1_1() * 10.0 * pG->deltaTime_70 + pPL->pos_94.y;
+        vec4.z = pPL->pos_94.z;
+        cModel::setPos(player, &vec4);
         SceSleep(1u);
-        v11 = (Vec *)(a1 + 8);
+        newPos2 = (Vec *)(a1 + 8);
       }
-      cModel::setPos(ObjPtr, v11);
+      cModel::setPos(ObjPtr, newPos2);
       cModel::setPos(pPL, newPos);
     }
     pPL->be_flag_4 |= 0x10u;
@@ -783,20 +783,20 @@ LABEL_23:
 // 1.1.0 FO: 0x004571D0 | RVA: 0x00457DD0 | VA: 0x00857DD0 | code: same
 // address taken by: prologSt2
 //======================================================================
-void __cdecl R225Init()
+void R225Init()
 {
-  cObjScr *ObjPtr; // eax
-  cObjScr *v1; // eax
-  GLOBAL_WK *v2; // eax
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  cObjScr *v4; // eax
-  cObjScr *v5; // eax
-  cModel *v6; // eax
-  cModel *v7; // esi
-  GLOBAL_WK *v8; // eax
-  cEmHit *v9; // eax
-  Vec pPos; // [esp+4h] [ebp-1Ch] BYREF
-  Vec argC; // [esp+10h] [ebp-10h] BYREF
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  GLOBAL_WK *game;
+  ROOM_SAVE_DATA *RoomSavePtr;
+  cObjScr *scrObj2;
+  cObjScr *scrObj3;
+  cModel *model;
+  cModel *model2;
+  GLOBAL_WK *game2;
+  cEmHit *emHit;
+  Vec pPos;
+  Vec argC;
 
   g_R225_work = (R225_WORK_mb *)mem_calloc(8u, 0, 0, 1, 0xDu);
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x80000000) != 0 )
@@ -817,8 +817,8 @@ void __cdecl R225Init()
   }
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x40000000) != 0 )
   {
-    v1 = SmdGetObjPtr(0x25);
-    v1->be_flag_4 |= 0x20u;
+    scrObj = SmdGetObjPtr(0x25);
+    scrObj->be_flag_4 |= 0x20u;
     SmdGetObjPtr(0x25)->pos_94.y = 4579.0;
     SceAtSetEnable(0xDu, 0);
   }
@@ -828,17 +828,17 @@ void __cdecl R225Init()
     SceExec(0x14u, r225_DoorMes_exec, 0, 0, SCE_PRIO_2, 0);
     SceAtSetEnable(0xDu, 1);
   }
-  v2 = pG;
-  if ( pG->prevRoomId_4FB0 == 0x21B )
+  game = pG;
+  if ( pG->prevRoomId_4FB0 == ROOM_R21B )
   {
     RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
     RoomSavePtr->save_flg_4[0] |= 0x20000000u;
-    v2 = pG;
+    game = pG;
   }
-  if ( (cRoomData::getRoomSavePtr(&RoomData, v2->curRoomId_4FAC)->save_flg_4[0] & 0x20000000) != 0 )
+  if ( (cRoomData::getRoomSavePtr(&RoomData, game->curRoomId_4FAC)->save_flg_4[0] & 0x20000000) != 0 )
   {
-    v4 = SmdGetObjPtr(0x28);
-    v4->be_flag_4 |= 0x20u;
+    scrObj2 = SmdGetObjPtr(0x28);
+    scrObj2->be_flag_4 |= 0x20u;
     SmdGetObjPtr(0x28)->pos_94.x = 71275.0;
     SceAtSetEnable(9u, 1);
     SceAtSetEnable(8u, 1);
@@ -851,30 +851,30 @@ void __cdecl R225Init()
     SceAtSetEnable(0xBu, 1);
   }
   SceAtDataSet_exec(1u, SCE_LEVEL_ANY, 0, SceElevator_r225, &unk_8260E0, 1u);
-  if ( pG->prevRoomId_4FB0 == 0x226 && (pG->Flags_SYSTEM_0_54 & (SYS_CONTINUE|SYS_LOAD_GAME)) == 0 )
+  if ( pG->prevRoomId_4FB0 == ROOM_R226 && (pG->Flags_SYSTEM_0_54 & (SYS_CONTINUE|SYS_LOAD_GAME)) == 0 )
     SceExec(0x14u, SceElevator_r225, &unk_826088, 0, SCE_PRIO_2, 0);
   if ( !SceAtItemFlgCk_0(0x89u) )
   {
-    v5 = SmdGetObjPtr(0x2E);
-    if ( v5 )
-      SceAtSetParent_0(0x11u, v5, 0);
+    scrObj3 = SmdGetObjPtr(0x2E);
+    if ( scrObj3 )
+      SceAtSetParent_0(0x11u, scrObj3, 0);
     SceAtSetEnable(0x89u, 1);
-    v6 = SceAtItemModelPtr(0x89u);
-    v7 = v6;
-    if ( v6 )
+    model = SceAtItemModelPtr(0x89u);
+    model2 = model;
+    if ( model )
     {
-      v6->setNoSuspend(v6, 1);
-      v7->LightInfo_164.EnableMask_50 |= 0x10u;
+      model->setNoSuspend(model, 1);
+      model2->LightInfo_164.EnableMask_50 |= 0x10u;
     }
   }
   SceAtDataSet_exec(0, SCE_LEVEL_ANY, 0, r225_checkGrave, 0, 1u);
-  v8 = pG;
-  if ( pG->prevRoomId_4FB0 == 0x21D && (pG->Flags_SYSTEM_0_54 & (SYS_CONTINUE|SYS_LOAD_GAME)) == 0 )
+  game2 = pG;
+  if ( pG->prevRoomId_4FB0 == ROOM_R21D && (pG->Flags_SYSTEM_0_54 & (SYS_CONTINUE|SYS_LOAD_GAME)) == 0 )
   {
     SceExec(0x14u, r225_moveGrave, 0, 0, SCE_PRIO_2, 0);
-    v8 = pG;
+    game2 = pG;
   }
-  if ( (cRoomData::getRoomSavePtr(&RoomData, v8->curRoomId_4FAC)->save_flg_4[0] & 0x10000000) == 0 )
+  if ( (cRoomData::getRoomSavePtr(&RoomData, game2->curRoomId_4FAC)->save_flg_4[0] & 0x10000000) == 0 )
     SceAtDataSet_exec(0x10u, SCE_LEVEL_ANY, 0, r225_first_cut, 0, 1u);
   pPos.x = 24535.0;
   pPos.y = 5550.0;
@@ -882,15 +882,15 @@ void __cdecl R225Init()
   argC.x = 0.0;
   argC.y = -2.6500001;
   argC.z = 0.0;
-  v9 = SetEmHit(
+  emHit = SetEmHit(
          (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x35],
          (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x36],
          &pPos,
          &argC,
          2u);
-  if ( v9 )
+  if ( emHit )
     cEmHit::setBeetle(
-      v9,
+      emHit,
       (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x37]),
       (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x39]),
       (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x38]));
@@ -908,6 +908,4 @@ void dynInit_flt_87C614_plusPi_7001D0()
 {
   flt_87C614 = flt_826138 + 3.141592741012573;
 }
-// 826138: using guessed type float flt_826138;
-// 87C614: using guessed type float flt_87C614;
 

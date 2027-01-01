@@ -2194,7 +2194,7 @@ float flt_857090; // weak | EXE VA 0x00C53810 (1.1.0: 0x00C57090) VERIFIED
 // 1.1.0 FO: 0x001B0040 | RVA: 0x001B0C40 | VA: 0x005B0C40 | code: same
 // called by: SetObj18, em34_R0_Init
 //======================================================================
-void __cdecl Em34ClothSet1(cEm *pEm, CLOTH_INFO *pCloth)
+void Em34ClothSet1(cEm *pEm, CLOTH_INFO *pCloth)
 {
   pCloth->WindSin_48 = 0.0;
   pCloth->Gravity_3C = 20.0;
@@ -2229,7 +2229,7 @@ void __cdecl Em34ClothSet1(cEm *pEm, CLOTH_INFO *pCloth)
 // 1.1.0 FO: 0x001B0110 | RVA: 0x001B0D10 | VA: 0x005B0D10 | code: same
 // called by: cEm34::move, cObj18::move
 //======================================================================
-void __cdecl Em34ClothMove1(cEm *pEm, CLOTH_INFO *pCloth, bool a3)
+void Em34ClothMove1(cEm *pEm, CLOTH_INFO *pCloth, bool a3)
 {
   PenClothMove3(pEm, pCloth, 0, a3);
 }
@@ -2240,7 +2240,7 @@ void __cdecl Em34ClothMove1(cEm *pEm, CLOTH_INFO *pCloth, bool a3)
 // 1.1.0 FO: 0x001B0140 | RVA: 0x001B0D40 | VA: 0x005B0D40 | code: same
 // called by: cObj18::move
 //======================================================================
-void __cdecl Em34ClothReset(cEm *pEm)
+void Em34ClothReset(cEm *pEm)
 {
   pEm->be_flag_4 &= 0xFF1FFFFF;
 }
@@ -2251,7 +2251,7 @@ void __cdecl Em34ClothReset(cEm *pEm)
 // 1.1.0 FO: 0x001B0160 | RVA: 0x001B0D60 | VA: 0x005B0D60 | code: same
 // called by: SetObj18, em34_R0_Init
 //======================================================================
-void __cdecl Em34ClothSet2(cEm *pEm, CLOTH_INFO *pCloth)
+void Em34ClothSet2(cEm *pEm, CLOTH_INFO *pCloth)
 {
   pCloth->Gravity_3C = 15.0;
   pCloth->Rate_40 = 0.80000001;
@@ -2286,7 +2286,7 @@ void __cdecl Em34ClothSet2(cEm *pEm, CLOTH_INFO *pCloth)
 // 1.1.0 FO: 0x001B0230 | RVA: 0x001B0E30 | VA: 0x005B0E30 | code: same
 // called by: cEm34::move, cObj18::move
 //======================================================================
-void __cdecl Em34ClothMove2(cEm *pEm, CLOTH_INFO *pCloth, bool a3)
+void Em34ClothMove2(cEm *pEm, CLOTH_INFO *pCloth, bool a3)
 {
   PenClothMove3(pEm, pCloth, 0, a3);
 }
@@ -2297,7 +2297,7 @@ void __cdecl Em34ClothMove2(cEm *pEm, CLOTH_INFO *pCloth, bool a3)
 // 1.1.0 FO: 0x001B0260 | RVA: 0x001B0E60 | VA: 0x005B0E60 | code: same
 // called by: em10_R0_Init, em18_R0_Init
 //======================================================================
-void __cdecl Em18ClothSet(cEm *pEm, CLOTH_INFO *pCloth, uint32_t mode)
+void Em18ClothSet(cEm *pEm, CLOTH_INFO *pCloth, uint32_t mode)
 {
   pCloth->Gravity_3C = 20.0;
   pCloth->Rate_40 = 0.1;
@@ -2339,7 +2339,7 @@ void __cdecl Em18ClothSet(cEm *pEm, CLOTH_INFO *pCloth, uint32_t mode)
 // 1.1.0 FO: 0x001B0360 | RVA: 0x001B0F60 | VA: 0x005B0F60 | code: same
 // called by: cEm10::move, cEm18::move
 //======================================================================
-void __cdecl Em18ClothMove(cEm *pEm, CLOTH_INFO *pCloth)
+void Em18ClothMove(cEm *pEm, CLOTH_INFO *pCloth)
 {
   PenClothMove3(pEm, pCloth, 0, 1);
   pEm->be_flag_4 &= ~0xE00000u;
@@ -2351,7 +2351,7 @@ void __cdecl Em18ClothMove(cEm *pEm, CLOTH_INFO *pCloth)
 // 1.1.0 FO: 0x001B0390 | RVA: 0x001B0F90 | VA: 0x005B0F90 | code: same
 // called by: SetObj18, em34_R0_Init
 //======================================================================
-void __cdecl Em37HairSet(cEm *pEm, CLOTH_INFO *pCloth)
+void Em37HairSet(cEm *pEm, CLOTH_INFO *pCloth)
 {
   pCloth->Gravity_3C = 10.0;
   pCloth->Rate_40 = 0.80000001;
@@ -2386,7 +2386,7 @@ void __cdecl Em37HairSet(cEm *pEm, CLOTH_INFO *pCloth)
 // 1.1.0 FO: 0x001B0460 | RVA: 0x001B1060 | VA: 0x005B1060 | code: same
 // called by: cEm34::move, cObj18::move
 //======================================================================
-void __cdecl Em37HairMove(cEm *pEm, CLOTH_INFO *pCloth, bool a3)
+void Em37HairMove(cEm *pEm, CLOTH_INFO *pCloth, bool a3)
 {
   PenClothMove(pEm, pCloth, a3);
 }
@@ -2397,7 +2397,7 @@ void __cdecl Em37HairMove(cEm *pEm, CLOTH_INFO *pCloth, bool a3)
 // 1.1.0 FO: 0x001B0470 | RVA: 0x001B1070 | VA: 0x005B1070 | code: same
 // called by: cObj18::move
 //======================================================================
-void __cdecl Em37ClothReset(cEm *pEm)
+void Em37ClothReset(cEm *pEm)
 {
   pEm->be_flag_4 &= 0xFF1FFFFF;
 }
@@ -2408,7 +2408,7 @@ void __cdecl Em37ClothReset(cEm *pEm)
 // 1.1.0 FO: 0x001B0490 | RVA: 0x001B1090 | VA: 0x005B1090 | code: same
 // called by: SetObj18, em34_R0_Init
 //======================================================================
-void __cdecl Em37CoatSet(cEm *pEm, CLOTH_INFO *pCloth)
+void Em37CoatSet(cEm *pEm, CLOTH_INFO *pCloth)
 {
   pCloth->Gravity_3C = 15.0;
   pCloth->Rate_40 = 0.89999998;
@@ -2443,7 +2443,7 @@ void __cdecl Em37CoatSet(cEm *pEm, CLOTH_INFO *pCloth)
 // 1.1.0 FO: 0x001B0570 | RVA: 0x001B1170 | VA: 0x005B1170 | code: same
 // called by: cEm34::move, cObj18::move
 //======================================================================
-void __cdecl Em37CoatMove(cEm *pEm, CLOTH_INFO *pCloth, bool a3)
+void Em37CoatMove(cEm *pEm, CLOTH_INFO *pCloth, bool a3)
 {
   PenClothMove(pEm, pCloth, a3);
 }
@@ -2454,7 +2454,7 @@ void __cdecl Em37CoatMove(cEm *pEm, CLOTH_INFO *pCloth, bool a3)
 // 1.1.0 FO: 0x001B0580 | RVA: 0x001B1180 | VA: 0x005B1180 | code: same
 // called by: SetObj18, em34_R0_Init
 //======================================================================
-void __cdecl Em33ClothSet(cEm *pEm, CLOTH_INFO *pCloth, uint32_t mode)
+void Em33ClothSet(cEm *pEm, CLOTH_INFO *pCloth, uint32_t mode)
 {
   pCloth->Num_0 = 0x3C;
   pCloth->pCloth_4 = em33HairP;
@@ -2492,7 +2492,7 @@ void __cdecl Em33ClothSet(cEm *pEm, CLOTH_INFO *pCloth, uint32_t mode)
 // 1.1.0 FO: 0x001B0660 | RVA: 0x001B1260 | VA: 0x005B1260 | code: same
 // called by: cEm34::move, cObj18::move
 //======================================================================
-void __cdecl Em33ClothMove(cEm *pEm, CLOTH_INFO *pCloth, bool a3)
+void Em33ClothMove(cEm *pEm, CLOTH_INFO *pCloth, bool a3)
 {
   PenClothMove3(pEm, pCloth, 0, a3);
 }
@@ -2503,7 +2503,7 @@ void __cdecl Em33ClothMove(cEm *pEm, CLOTH_INFO *pCloth, bool a3)
 // 1.1.0 FO: 0x001B0690 | RVA: 0x001B1290 | VA: 0x005B1290 | code: same
 // called by: SetObj18, em34_R0_Init
 //======================================================================
-void __cdecl Em33ClothSet2(cEm *pEm, CLOTH_INFO *pCloth, uint32_t mode)
+void Em33ClothSet2(cEm *pEm, CLOTH_INFO *pCloth, uint32_t mode)
 {
   pCloth->Num_0 = 0x2E;
   pCloth->pCloth_4 = em33HairP2;
@@ -2541,10 +2541,10 @@ void __cdecl Em33ClothSet2(cEm *pEm, CLOTH_INFO *pCloth, uint32_t mode)
 // 1.1.0 FO: 0x001B0770 | RVA: 0x001B1370 | VA: 0x005B1370 | code: same
 // called by: cEm34::move, cObj18::move
 //======================================================================
-void __cdecl Em33ClothMove2(cEm *pEm, CLOTH_INFO *pCloth, bool a3)
+void Em33ClothMove2(cEm *pEm, CLOTH_INFO *pCloth, bool a3)
 {
-  cParts *PartsPtr; // esi
-  cParts *v4; // esi
+  cParts *PartsPtr;
+  cParts *part;
 
   PartsPtr = cModel::getPartsPtr(pEm, 0xA9);
   PartsPtr->ang_A0.z = cModel::getPartsPtr(pEm, 7)->ang_A0.z;
@@ -2555,15 +2555,15 @@ void __cdecl Em33ClothMove2(cEm *pEm, CLOTH_INFO *pCloth, bool a3)
   PartsPtr->world_70.x = PartsPtr->mat_C[0][3];
   PartsPtr->world_70.y = PartsPtr->mat_C[1][3];
   PartsPtr->world_70.z = PartsPtr->mat_C[2][3];
-  v4 = cModel::getPartsPtr(pEm, 0xB8);
-  v4->ang_A0.z = cModel::getPartsPtr(pEm, 0xB)->ang_A0.z;
-  RotMatrix(v4->l_mat_3C, &v4->ang_A0);
-  TransMatrix(v4->l_mat_3C, &v4->pos_94);
-  ScaleMatrix(v4->l_mat_3C, &v4->scale_AC);
-  PSMTXConcat(v4->pParent_6C->mat_C, v4->l_mat_3C, v4->mat_C);
-  v4->world_70.x = v4->mat_C[0][3];
-  v4->world_70.y = v4->mat_C[1][3];
-  v4->world_70.z = v4->mat_C[2][3];
+  part = cModel::getPartsPtr(pEm, 0xB8);
+  part->ang_A0.z = cModel::getPartsPtr(pEm, 0xB)->ang_A0.z;
+  RotMatrix(part->l_mat_3C, &part->ang_A0);
+  TransMatrix(part->l_mat_3C, &part->pos_94);
+  ScaleMatrix(part->l_mat_3C, &part->scale_AC);
+  PSMTXConcat(part->pParent_6C->mat_C, part->l_mat_3C, part->mat_C);
+  part->world_70.x = part->mat_C[0][3];
+  part->world_70.y = part->mat_C[1][3];
+  part->world_70.z = part->mat_C[2][3];
   PenClothMove3(pEm, pCloth, 0, a3);
 }
 
@@ -2573,7 +2573,7 @@ void __cdecl Em33ClothMove2(cEm *pEm, CLOTH_INFO *pCloth, bool a3)
 // 1.1.0 FO: 0x001B08C0 | RVA: 0x001B14C0 | VA: 0x005B14C0 | code: same
 // called by: cObj18::move
 //======================================================================
-void __cdecl Em33ClothReset(cEm *pEm)
+void Em33ClothReset(cEm *pEm)
 {
   pEm->be_flag_4 &= ~0xE00000u;
 }
@@ -2584,12 +2584,12 @@ void __cdecl Em33ClothReset(cEm *pEm)
 // 1.1.0 FO: 0x001B08E0 | RVA: 0x001B14E0 | VA: 0x005B14E0 | code: same
 // called by: SetObj18
 //======================================================================
-cObjChain *__cdecl Em2bShortRopeSet(cEm2b *pEm, CLOTH_INFO *pCloth, uint32_t pBin, uint32_t pTpl)
+cObjChain *Em2bShortRopeSet(cEm2b *pEm, CLOTH_INFO *pCloth, uint32_t pBin, uint32_t pTpl)
 {
-  cObjChain *v4; // ebx
-  Vec pPos2; // [esp+4h] [ebp-28h] BYREF
-  Vec ang; // [esp+10h] [ebp-1Ch] BYREF
-  Vec pos; // [esp+1Ch] [ebp-10h] BYREF
+  cObjChain *objChain;
+  Vec pPos2;
+  Vec ang;
+  Vec pos;
 
   pos.x = 0.0;
   pos.y = 0.0;
@@ -2597,8 +2597,8 @@ cObjChain *__cdecl Em2bShortRopeSet(cEm2b *pEm, CLOTH_INFO *pCloth, uint32_t pBi
   ang.x = 0.0;
   ang.y = 0.0;
   ang.z = 0.0;
-  v4 = SetChain((cModelData *)pBin, pTpl, &pos, &ang);
-  if ( !v4 )
+  objChain = SetChain((cModelData *)pBin, pTpl, &pos, &ang);
+  if ( !objChain )
     return 0;
   pCloth->Gravity_3C = 20.0;
   pCloth->Rate_40 = 0.80000001;
@@ -2624,15 +2624,15 @@ cObjChain *__cdecl Em2bShortRopeSet(cEm2b *pEm, CLOTH_INFO *pCloth, uint32_t pBi
   pCloth->Bundle_num_44 = 0x64;
   pCloth->Flag_5C = 0;
   pCloth->pPtbl_54 = 0;
-  cObjChain::setChain(v4, pCloth);
+  cObjChain::setChain(objChain, pCloth);
   pos.x = -290.0;
   pos.y = -162.95;
   pos.z = 655.0;
   pPos2.x = -290.0;
   pPos2.y = -412.32001;
   pPos2.z = 39.150002;
-  cObjChain::setParent2(v4, pEm, 3u, &pos, 4u, &pPos2, 0);
-  return v4;
+  cObjChain::setParent2(objChain, pEm, 3u, &pos, 4u, &pPos2, 0);
+  return objChain;
 }
 
 //======================================================================
@@ -2641,7 +2641,7 @@ cObjChain *__cdecl Em2bShortRopeSet(cEm2b *pEm, CLOTH_INFO *pCloth, uint32_t pBi
 // 1.1.0 FO: 0x001B0A70 | RVA: 0x001B1670 | VA: 0x005B1670 | code: same
 // called by: SetObj18, em30_R0_Init
 //======================================================================
-void __cdecl Em30ClothSet1(cEm *pEm, CLOTH_INFO *pCloth)
+void Em30ClothSet1(cEm *pEm, CLOTH_INFO *pCloth)
 {
   pCloth->Gravity_3C = 30.0;
   pCloth->Rate_40 = 0.89999998;
@@ -2676,7 +2676,7 @@ void __cdecl Em30ClothSet1(cEm *pEm, CLOTH_INFO *pCloth)
 // 1.1.0 FO: 0x001B0B50 | RVA: 0x001B1750 | VA: 0x005B1750 | code: same
 // called by: cEm30::move, cObj18::move
 //======================================================================
-void __cdecl Em30ClothMove1(cEm *pEm, CLOTH_INFO *pCloth, bool a3)
+void Em30ClothMove1(cEm *pEm, CLOTH_INFO *pCloth, bool a3)
 {
   PenClothMove3(pEm, pCloth, 0, a3);
 }
@@ -2687,7 +2687,7 @@ void __cdecl Em30ClothMove1(cEm *pEm, CLOTH_INFO *pCloth, bool a3)
 // 1.1.0 FO: 0x001B0B80 | RVA: 0x001B1780 | VA: 0x005B1780 | code: same
 // called by: SetObj18, em30_R0_Init
 //======================================================================
-void __cdecl Em30ClothSet2(cEm *pEm, CLOTH_INFO *pCloth)
+void Em30ClothSet2(cEm *pEm, CLOTH_INFO *pCloth)
 {
   pCloth->Gravity_3C = 15.0;
   pCloth->Rate_40 = 0.5;
@@ -2722,7 +2722,7 @@ void __cdecl Em30ClothSet2(cEm *pEm, CLOTH_INFO *pCloth)
 // 1.1.0 FO: 0x001B0C40 | RVA: 0x001B1840 | VA: 0x005B1840 | code: same
 // called by: cEm30::move, cObj18::move
 //======================================================================
-void __cdecl Em30ClothMove2(cEm *pEm, CLOTH_INFO *pCloth, bool a3)
+void Em30ClothMove2(cEm *pEm, CLOTH_INFO *pCloth, bool a3)
 {
   PenClothMove3(pEm, pCloth, 0, a3);
 }
@@ -2733,7 +2733,7 @@ void __cdecl Em30ClothMove2(cEm *pEm, CLOTH_INFO *pCloth, bool a3)
 // 1.1.0 FO: 0x001B0C70 | RVA: 0x001B1870 | VA: 0x005B1870 | code: same
 // called by: cObj18::move
 //======================================================================
-void __cdecl Em30ClothReset(cEm30 *pEm)
+void Em30ClothReset(cEm30 *pEm)
 {
   pEm->be_flag_4 &= 0xFF1FFFFF;
 }
@@ -2744,7 +2744,7 @@ void __cdecl Em30ClothReset(cEm30 *pEm)
 // 1.1.0 FO: 0x001B0C90 | RVA: 0x001B1890 | VA: 0x005B1890 | code: same
 // called by: em3f_R0_Init
 //======================================================================
-void __cdecl Em3fClothSet1(cEm *pEm, CLOTH_INFO *pCloth)
+void Em3fClothSet1(cEm *pEm, CLOTH_INFO *pCloth)
 {
   pCloth->Gravity_3C = 30.0;
   pCloth->Rate_40 = 0.89999998;
@@ -2779,7 +2779,7 @@ void __cdecl Em3fClothSet1(cEm *pEm, CLOTH_INFO *pCloth)
 // 1.1.0 FO: 0x001B0D70 | RVA: 0x001B1970 | VA: 0x005B1970 | code: same
 // called by: cEm3f::move
 //======================================================================
-void __cdecl Em3fClothMove1(cEm *pEm, CLOTH_INFO *pCloth)
+void Em3fClothMove1(cEm *pEm, CLOTH_INFO *pCloth)
 {
   PenClothMove3(pEm, pCloth, 0, 1);
 }
@@ -2790,7 +2790,7 @@ void __cdecl Em3fClothMove1(cEm *pEm, CLOTH_INFO *pCloth)
 // 1.1.0 FO: 0x001B0D90 | RVA: 0x001B1990 | VA: 0x005B1990 | code: same
 // called by: em3f_R0_Init
 //======================================================================
-void __cdecl Em3fClothSet2(cEm *pEm, CLOTH_INFO *pCloth)
+void Em3fClothSet2(cEm *pEm, CLOTH_INFO *pCloth)
 {
   pCloth->Gravity_3C = 10.0;
   pCloth->Rate_40 = 0.5;
@@ -2825,7 +2825,7 @@ void __cdecl Em3fClothSet2(cEm *pEm, CLOTH_INFO *pCloth)
 // 1.1.0 FO: 0x001B0E50 | RVA: 0x001B1A50 | VA: 0x005B1A50 | code: same
 // called by: cEm3f::move
 //======================================================================
-void __cdecl Em3fClothMove2(cEm *pEm, CLOTH_INFO *pCloth)
+void Em3fClothMove2(cEm *pEm, CLOTH_INFO *pCloth)
 {
   PenClothMove3(pEm, pCloth, 0, 1);
 }
@@ -2836,7 +2836,7 @@ void __cdecl Em3fClothMove2(cEm *pEm, CLOTH_INFO *pCloth)
 // 1.1.0 FO: 0x001B0E70 | RVA: 0x001B1A70 | VA: 0x005B1A70 | code: same
 // called by: cEm3f::move
 //======================================================================
-void __cdecl Em3fClothReset(cEm3f *pEm)
+void Em3fClothReset(cEm3f *pEm)
 {
   pEm->be_flag_4 &= 0xFF1FFFFF;
 }
@@ -2852,6 +2852,4 @@ void dynInit_flt_857090_plusPi_6FCC30()
 {
   flt_857090 = flt_7FFB34 + 3.141592741012573;
 }
-// 7FFB34: using guessed type float flt_7FFB34;
-// 857090: using guessed type float flt_857090;
 

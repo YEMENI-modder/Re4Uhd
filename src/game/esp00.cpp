@@ -13,8 +13,9 @@ float flt_857C68; // weak | EXE VA 0x00C543E8 (1.1.0: 0x00C57C68) VERIFIED
 // FO: 0x001E61B0 | RVA: 0x001E6DB0 | VA: 0x005E6DB0 | address: VERIFIED
 // 1.1.0 FO: 0x001E62E0 | RVA: 0x001E6EE0 | VA: 0x005E6EE0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEsp00 *__thiscall cEsp00::cEsp00(cEsp00 *this)
+cEsp00 *cEsp00::cEsp00(cEsp00 *this)
 {
   cEsp::cEsp(this);
   this->__vftable = &cEsp00::`vftable';
@@ -26,8 +27,9 @@ cEsp00 *__thiscall cEsp00::cEsp00(cEsp00 *this)
 // FO: 0x001E61E0 | RVA: 0x001E6DE0 | VA: 0x005E6DE0 | address: VERIFIED
 // 1.1.0 FO: 0x001E6310 | RVA: 0x001E6F10 | VA: 0x005E6F10 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEsp00::move(cEsp00 *this)
+void cEsp00::move(cEsp00 *this)
 {
   if ( cEsp::CommonMove(this) )
   {
@@ -42,18 +44,18 @@ void __thiscall cEsp00::move(cEsp00 *this)
 // 1.1.0 FO: 0x001E6340 | RVA: 0x001E6F40 | VA: 0x005E6F40 | code: same
 // address taken by: EffSetId
 //======================================================================
-cEsp *__cdecl Esp00_Create()
+cEsp *Esp00_Create()
 {
-  cEsp *v0; // eax
-  cEsp *v1; // esi
+  cEsp *esp;
+  cEsp *esp2;
 
-  v0 = cEsp::operator_new();
-  v1 = v0;
-  if ( !v0 )
+  esp = cEsp::operator_new();
+  esp2 = esp;
+  if ( !esp )
     return 0;
-  cEsp::cEsp(v0);
-  v1->__vftable = &cEsp00::`vftable';
-  return v1;
+  cEsp::cEsp(esp);
+  esp2->__vftable = &cEsp00::`vftable';
+  return esp2;
 }
 
 //======================================================================
@@ -62,8 +64,9 @@ cEsp *__cdecl Esp00_Create()
 // 1.1.0 FO: 0x001E6380 | RVA: 0x001E6F80 | VA: 0x005E6F80 | code: same
 // GameCube name: cEsp00::~cEsp00
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEsp00 *__thiscall cEsp00::cEsp00_dtor(cEsp00 *this, char a2)
+cEsp00 *cEsp00::cEsp00_dtor(cEsp00 *this, char a2)
 {
   cEsp::cEsp_dtor_0(this);
   if ( (a2 & 1) != 0 )
@@ -82,6 +85,4 @@ void dynInit_flt_857C68_plusPi_6FCEF0()
 {
   flt_857C68 = flt_8023F4 + 3.141592741012573;
 }
-// 8023F4: using guessed type float flt_8023F4;
-// 857C68: using guessed type float flt_857C68;
 

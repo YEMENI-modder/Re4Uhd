@@ -15,11 +15,11 @@ float flt_E7DAE8; // weak | EXE VA 0x0127A268 (1.1.0: 0x0127DAE8) VERIFIED
 // 1.1.0 FO: 0x005CDC00 | RVA: 0x005CE800 | VA: 0x009CE800 | code: same
 // address taken by: R342Init
 //======================================================================
-void __cdecl R342EventS00_mb()
+void R342EventS00_mb()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  Vec ang; // [esp+Ch] [ebp-1Ch] BYREF
-  Vec pos; // [esp+18h] [ebp-10h] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  Vec ang;
+  Vec pos;
 
   FadeSet(FADE_NO_SCENARIO, 0, 0xFF000000, 0, 0, 0);
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
@@ -44,23 +44,23 @@ void __cdecl R342EventS00_mb()
 // 1.1.0 FO: 0x005CDD10 | RVA: 0x005CE910 | VA: 0x009CE910 | code: same
 // address taken by: R342Init
 //======================================================================
-void __cdecl Evt_R30AS00_Func_R342(Event *pEvent)
+void Evt_R30AS00_Func_R342(Event *pEvent)
 {
-  Event *v1; // esi
-  uint32_t FuncType_F0; // eax
-  uint32_t v3; // eax
-  int NowCut_A0; // eax
-  int v5; // eax
-  cLight *KindLight; // eax
-  cLight *v7; // edi
-  int v8; // eax
-  cModel *pMod; // [esp+4h] [ebp-4h] BYREF
+  Event *event;
+  uint32_t FuncType;
+  uint32_t v3;
+  int NowCut;
+  int v5;
+  cLight *KindLight;
+  cLight *light;
+  int NowCut2;
+  cModel *pMod;
 
-  v1 = pEvent;
-  FuncType_F0 = pEvent->FuncType_F0;
-  if ( FuncType_F0 )
+  event = pEvent;
+  FuncType = pEvent->FuncType_F0;
+  if ( FuncType )
   {
-    v3 = FuncType_F0 - 1;
+    v3 = FuncType - 1;
     if ( v3 )
     {
       if ( v3 == 1 )
@@ -71,44 +71,44 @@ void __cdecl Evt_R30AS00_Func_R342(Event *pEvent)
     }
     else
     {
-      NowCut_A0 = pEvent->NowCut_A0;
-      if ( !NowCut_A0 || (v5 = NowCut_A0 - 2) == 0 || v5 == 2 )
+      NowCut = pEvent->NowCut_A0;
+      if ( !NowCut || (v5 = NowCut - 2) == 0 || v5 == 2 )
       {
         pEvent = (Event *)LODWORD(pEvent->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pEvent, 0) )
         {
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0200", 0, 0) )
+          if ( Event::GetMod(event, (uint32_t *)&pEvent, "pl0200", 0, 0) )
           {
             KindLight = cLightMgr::getKindLight(&LightMgr, 1u);
-            v7 = KindLight;
+            light = KindLight;
             if ( KindLight )
             {
               cLight::setParent(KindLight, (cModel *)pEvent);
-              cLight::setTrans(v7, 1);
+              cLight::setTrans(light, 1);
             }
           }
         }
       }
-      v8 = v1->NowCut_A0;
-      if ( v8 )
+      NowCut2 = event->NowCut_A0;
+      if ( NowCut2 )
       {
-        if ( v8 == 7 )
+        if ( NowCut2 == 7 )
         {
-          pEvent = (Event *)LODWORD(v1->NowFrame_98);
+          pEvent = (Event *)LODWORD(event->NowFrame_98);
           if ( FixedFrame::operator==((float *)&pEvent, 0x32) )
             j_j_FadeSet(2, 0x1Eu, 0);
         }
       }
       else
       {
-        pEvent = (Event *)LODWORD(v1->NowFrame_98);
+        pEvent = (Event *)LODWORD(event->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pEvent, 0) )
         {
           FadeSet_0(2, 0x3Cu, 0);
-          if ( Event::GetMod(v1, (uint32_t *)&pMod, "em3900", 0, 0) )
+          if ( Event::GetMod(event, (uint32_t *)&pMod, "em3900", 0, 0) )
             ModelInfoSetTrans(pMod, 7u, 0);
         }
-        pEvent = (Event *)LODWORD(v1->NowFrame_98);
+        pEvent = (Event *)LODWORD(event->NowFrame_98);
         if ( *(float *)&pEvent >= 2.0 && !dword_E7DAE4 )
         {
           FadeSet_0(1, 2u, 0);
@@ -123,7 +123,6 @@ void __cdecl Evt_R30AS00_Func_R342(Event *pEvent)
     pG->Flags_STATUS_1_5020[0] |= STA_CAMERA_SET_ROOM;
   }
 }
-// E7DAE4: using guessed type int dword_E7DAE4;
 
 //======================================================================
 // R342Init
@@ -131,7 +130,7 @@ void __cdecl Evt_R30AS00_Func_R342(Event *pEvent)
 // 1.1.0 FO: 0x005CDF20 | RVA: 0x005CEB20 | VA: 0x009CEB20 | code: same
 // address taken by: prologSt3
 //======================================================================
-void __cdecl R342Init()
+void R342Init()
 {
   dword_E7DAE4 = 0;
   EventMgr::SetFunc(&EvtMgr, "evt_r30as00_func", Evt_R30AS00_Func_R342);
@@ -140,7 +139,6 @@ void __cdecl R342Init()
   pG->Flags_SCENARIO_1_52D0[0] &= ~SCF_R316_TO_R30A_CUTBACK_EVENT;
   SceExec(0x14u, R342EventS00_mb, 0, 0, SCE_PRIO_2, 0);
 }
-// E7DAE4: using guessed type int dword_E7DAE4;
 
 //======================================================================
 // dynInit_flt_E7DAE8_plusPi_702DC0
@@ -153,6 +151,4 @@ void dynInit_flt_E7DAE8_plusPi_702DC0()
 {
   flt_E7DAE8 = flt_82EC9C + 3.141592741012573;
 }
-// 82EC9C: using guessed type float flt_82EC9C;
-// E7DAE8: using guessed type float flt_E7DAE8;
 

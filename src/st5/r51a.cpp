@@ -12,10 +12,11 @@ R51A_WORK_mb *g_R51a_work; // EXE VA 0x00C78668 (1.1.0: 0x00C7BEE8) LIKELY
 // FO: 0x003C5460 | RVA: 0x003C6060 | VA: 0x007C6060 | address: VERIFIED
 // 1.1.0 FO: 0x003C6580 | RVA: 0x003C7180 | VA: 0x007C7180 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall noxref_3C7180(cEmDoor *this)
+void noxref_3C7180(cEmDoor *this)
 {
-  cEm *ppEm; // [esp+0h] [ebp-4h] BYREF
+  cEm *ppEm;
 
   ppEm = this;
   getRoomEtcDoor(0, (cEmDoor **)&ppEm, 1);
@@ -28,11 +29,12 @@ void __thiscall noxref_3C7180(cEmDoor *this)
 // FO: 0x003C5490 | RVA: 0x003C6090 | VA: 0x007C6090 | address: VERIFIED
 // 1.1.0 FO: 0x003C65B0 | RVA: 0x003C71B0 | VA: 0x007C71B0 | code: same
 // address taken by: R51aInit
+// call: __thiscall
 //======================================================================
-void __thiscall R325EventS00_r51a(cEmDoor *this)
+void R325EventS00_r51a(cEmDoor *this)
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  cEm *ppEm; // [esp+10h] [ebp-4h] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  cEm *ppEm;
 
   ppEm = this;
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x80000000) != 0 )
@@ -57,12 +59,12 @@ void __thiscall R325EventS00_r51a(cEmDoor *this)
 // 1.1.0 FO: 0x003C66C0 | RVA: 0x003C72C0 | VA: 0x007C72C0 | code: same
 // address taken by: prologSt5
 //======================================================================
-void __cdecl R51aInit()
+void R51aInit()
 {
-  cEm *v0; // ecx
-  cEm *ppEm; // [esp+0h] [ebp-4h] BYREF
+  cEm *em;
+  cEm *ppEm;
 
-  ppEm = v0;
+  ppEm = em;
   g_R51a_work = (R51A_WORK_mb *)mem_calloc(0x10Cu, 0, 0, 1, 0xDu);
   EventMgr::SetFunc(&EvtMgr, "evt_r325s00_func", Evt_R325S00_Func_nullsub);
   EventMgr::SetFunc(&EvtMgr, "evt_r325s99_func", Evt_R325S00_Func_nullsub);

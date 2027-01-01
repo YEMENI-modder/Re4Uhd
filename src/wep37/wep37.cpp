@@ -9,29 +9,30 @@
 // FO: 0x0050D970 | RVA: 0x0050E570 | VA: 0x0090E570 | address: VERIFIED
 // 1.1.0 FO: 0x0050EBE0 | RVA: 0x0050F7E0 | VA: 0x0090F7E0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cObjHandWep37::setMotion(void *this, cPlayer *a2)
+void cObjHandWep37::setMotion(void *this, cPlayer *player)
 {
-  *a2->m_MotTbl_46C = (uint32_t)pG->pWep_44 + pG->pWep_44[4];
-  a2->m_MotTbl_46C[2] = (uint32_t)pG->pWep_44 + pG->pWep_44[5];
-  a2->m_MotTbl_46C[3] = (uint32_t)pG->pWep_44 + pG->pWep_44[0xB];
-  a2->m_MotTbl_46C[4] = (uint32_t)pG->pWep_44 + pG->pWep_44[5];
-  a2->m_MotTbl_46C[5] = (uint32_t)pG->pWep_44 + pG->pWep_44[5];
-  a2->m_MotTbl_46C[6] = (uint32_t)pG->pWep_44 + pG->pWep_44[7];
-  a2->m_MotTbl_46C[7] = (uint32_t)pG->pWep_44 + pG->pWep_44[0xD];
-  a2->m_MotTbl_46C[8] = (uint32_t)pG->pWep_44 + pG->pWep_44[6];
-  a2->m_MotTbl_46C[9] = (uint32_t)pG->pWep_44 + pG->pWep_44[0xC];
-  a2->m_MotTbl_46C[0xA] = (uint32_t)pG->pWep_44 + pG->pWep_44[6];
-  a2->m_MotTbl_46C[0xB] = (uint32_t)pG->pWep_44 + pG->pWep_44[8];
-  a2->m_MotTbl_46C[0xC] = (uint32_t)pG->pWep_44 + pG->pWep_44[0xE];
-  a2->m_MotTbl_46C[0xD] = (uint32_t)pG->pWep_44 + pG->pWep_44[9];
-  a2->m_MotTbl_46C[0xE] = (uint32_t)pG->pWep_44 + pG->pWep_44[0xF];
-  a2->m_MotTbl_46C[0xF] = (uint32_t)pG->pWep_44 + pG->pWep_44[0xA];
-  a2->m_MotTbl_46C[0x10] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x10];
-  a2->m_MotTbl_46C[0x12] = (uint32_t)pG->pWep_44 + pG->pWep_44[7];
-  a2->m_MotTbl_46C[0x13] = (uint32_t)pG->pWep_44 + pG->pWep_44[7];
-  a2->m_MotTbl_46C[0x3D] = (uint32_t)pG->pOption_50 + pG->pOption_50[0x5D];
-  (*(void (__thiscall **)(void *))(*(_DWORD *)this + 0x40))(this);
+  *player->m_MotTbl_46C = (uint32_t)pG->pWep_44 + pG->pWep_44[4];
+  player->m_MotTbl_46C[2] = (uint32_t)pG->pWep_44 + pG->pWep_44[5];
+  player->m_MotTbl_46C[3] = (uint32_t)pG->pWep_44 + pG->pWep_44[0xB];
+  player->m_MotTbl_46C[4] = (uint32_t)pG->pWep_44 + pG->pWep_44[5];
+  player->m_MotTbl_46C[5] = (uint32_t)pG->pWep_44 + pG->pWep_44[5];
+  player->m_MotTbl_46C[6] = (uint32_t)pG->pWep_44 + pG->pWep_44[7];
+  player->m_MotTbl_46C[7] = (uint32_t)pG->pWep_44 + pG->pWep_44[0xD];
+  player->m_MotTbl_46C[8] = (uint32_t)pG->pWep_44 + pG->pWep_44[6];
+  player->m_MotTbl_46C[9] = (uint32_t)pG->pWep_44 + pG->pWep_44[0xC];
+  player->m_MotTbl_46C[0xA] = (uint32_t)pG->pWep_44 + pG->pWep_44[6];
+  player->m_MotTbl_46C[0xB] = (uint32_t)pG->pWep_44 + pG->pWep_44[8];
+  player->m_MotTbl_46C[0xC] = (uint32_t)pG->pWep_44 + pG->pWep_44[0xE];
+  player->m_MotTbl_46C[0xD] = (uint32_t)pG->pWep_44 + pG->pWep_44[9];
+  player->m_MotTbl_46C[0xE] = (uint32_t)pG->pWep_44 + pG->pWep_44[0xF];
+  player->m_MotTbl_46C[0xF] = (uint32_t)pG->pWep_44 + pG->pWep_44[0xA];
+  player->m_MotTbl_46C[0x10] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x10];
+  player->m_MotTbl_46C[0x12] = (uint32_t)pG->pWep_44 + pG->pWep_44[7];
+  player->m_MotTbl_46C[0x13] = (uint32_t)pG->pWep_44 + pG->pWep_44[7];
+  player->m_MotTbl_46C[0x3D] = (uint32_t)pG->pOption_50 + pG->pOption_50[0x5D];
+  (*(void (__thiscall **)(void *))(*(uint32_t *)this + 0x40))(this);
 }
 
 //======================================================================
@@ -42,11 +43,11 @@ void __thiscall cObjHandWep37::setMotion(void *this, cPlayer *a2)
 //======================================================================
 int cObjHandWep37::setHand()
 {
-  cPlayer *v0; // esi
+  cPlayer *player;
 
-  v0 = pPL;
+  player = pPL;
   pPL->setRightHand(pPL, 0);
-  return ((int (__thiscall *)(cPlayer *, _DWORD))v0->setLeftHand)(v0, 0);
+  return ((int (__thiscall *)(cPlayer *, uint32_t))player->setLeftHand)(player, 0);
 }
 
 //======================================================================
@@ -65,8 +66,9 @@ void epilogPl_wep37()
 // FO: 0x0050DC20 | RVA: 0x0050E820 | VA: 0x0090E820 | address: VERIFIED
 // 1.1.0 FO: 0x0050EE90 | RVA: 0x0050FA90 | VA: 0x0090FA90 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cObjHand *__thiscall cObjHand::cObjHand_0(cObjHand *this)
+cObjHand *cObjHand::cObjHand_0(cObjHand *this)
 {
   cObjWep::cObjWep(this);
   this->__vftable = &cObjHand::`vftable';
@@ -79,8 +81,9 @@ cObjHand *__thiscall cObjHand::cObjHand_0(cObjHand *this)
 // 1.1.0 FO: 0x0050EEB0 | RVA: 0x0050FAB0 | VA: 0x0090FAB0 | code: same
 // GameCube name: cObjHand::~cObjHand
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cObjHand::cObjHand_dtor_0(cObjHand *this)
+void cObjHand::cObjHand_dtor_0(cObjHand *this)
 {
   this->be_flag_4 &= 0xFFFFF9FE;
   this->__vftable = (cObjWep_vtbl *)&cUnit::`vftable';
@@ -92,8 +95,9 @@ void __thiscall cObjHand::cObjHand_dtor_0(cObjHand *this)
 // 1.1.0 FO: 0x0050EED0 | RVA: 0x0050FAD0 | VA: 0x0090FAD0 | code: same
 // GameCube name: cObjHand::~cObjHand
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cObjHand *__thiscall cObjHand::cObjHand_dtor(cObjHand *this, int a2)
+cObjHand *cObjHand::cObjHand_dtor(cObjHand *this, int a2)
 {
   this->be_flag_4 &= 0xFFFFF9FE;
   this->__vftable = (cObjWep_vtbl *)&cUnit::`vftable';
@@ -105,16 +109,17 @@ cObjHand *__thiscall cObjHand::cObjHand_dtor(cObjHand *this, int a2)
 // FO: 0x0050DC80 | RVA: 0x0050E880 | VA: 0x0090E880 | address: VERIFIED
 // 1.1.0 FO: 0x0050EEF0 | RVA: 0x0050FAF0 | VA: 0x0090FAF0 | code: same
 // called by: nobody found
+// call: cObj *__usercall noxref_50FAF0@<eax>(cPlBody **a1@<esi>)
 //======================================================================
-cObj *__usercall noxref_50FAF0@<eax>(cPlBody **a1@<esi>)
+cObj *noxref_50FAF0(cPlBody **a1)
 {
-  cObj *Back; // edi
+  cObj *Back;
 
   Back = cManager_cObj_::createBack(&ObjMgr, 0x3D);
   Back->__vftable[2].endEvent(Back, (uint32_t)a1);
   cPlBody::initWepHand(a1[0x1F9], (uint32_t)pG->pOption_50 + pG->pOption_50[0x12]);
   ((void (__thiscall *)(cPlBody **, int))(*a1)->oldLhandNo_34)(a1, 1);
-  ((void (__thiscall *)(cPlBody **, _DWORD))(*a1)->m_pMod_38)(a1, 0);
+  ((void (__thiscall *)(cPlBody **, uint32_t))(*a1)->m_pMod_38)(a1, 0);
   return Back;
 }
 
@@ -123,8 +128,9 @@ cObj *__usercall noxref_50FAF0@<eax>(cPlBody **a1@<esi>)
 // FO: 0x0050DCE0 | RVA: 0x0050E8E0 | VA: 0x0090E8E0 | address: VERIFIED
 // 1.1.0 FO: 0x0050EF50 | RVA: 0x0050FB50 | VA: 0x0090FB50 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cObjWep *__thiscall cObjHandWep37::cObjHandWep37_0(cObjWep *this)
+cObjWep *cObjHandWep37::cObjHandWep37_0(cObjWep *this)
 {
   cObjWep::cObjWep(this);
   this->__vftable = &cObjHandWep37::`vftable';
@@ -136,10 +142,11 @@ cObjWep *__thiscall cObjHandWep37::cObjHandWep37_0(cObjWep *this)
 // FO: 0x0050DD00 | RVA: 0x0050E900 | VA: 0x0090E900 | address: VERIFIED
 // 1.1.0 FO: 0x0050EF70 | RVA: 0x0050FB70 | VA: 0x0090FB70 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cObjHandWep37::cObjHandWep37_dtor_0(cUnit_vtbl **this)
+void cObjHandWep37::cObjHandWep37_dtor_0(cUnit_vtbl **this)
 {
-  *(this + 1) = (cUnit_vtbl *)((unsigned int)*(this + 1) & 0xFFFFF9FE);
+  *(this + 1) = (cUnit_vtbl *)((uint32_t)*(this + 1) & 0xFFFFF9FE);
   *this = &cUnit::`vftable';
 }
 
@@ -148,10 +155,11 @@ void __thiscall cObjHandWep37::cObjHandWep37_dtor_0(cUnit_vtbl **this)
 // FO: 0x0050DD20 | RVA: 0x0050E920 | VA: 0x0090E920 | address: VERIFIED
 // 1.1.0 FO: 0x0050EF90 | RVA: 0x0050FB90 | VA: 0x0090FB90 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cUnit_vtbl **__thiscall cObjHandWep37::cObjHandWep37_dtor(cUnit_vtbl **this, int a2)
+cUnit_vtbl **cObjHandWep37::cObjHandWep37_dtor(cUnit_vtbl **this, int a2)
 {
-  *(this + 1) = (cUnit_vtbl *)((unsigned int)*(this + 1) & 0xFFFFF9FE);
+  *(this + 1) = (cUnit_vtbl *)((uint32_t)*(this + 1) & 0xFFFFF9FE);
   *this = &cUnit::`vftable';
   return this;
 }
@@ -162,9 +170,9 @@ cUnit_vtbl **__thiscall cObjHandWep37::cObjHandWep37_dtor(cUnit_vtbl **this, int
 // 1.1.0 FO: 0x0050EFB0 | RVA: 0x0050FBB0 | VA: 0x0090FBB0 | code: same
 // address taken by: prologPl_wep37
 //======================================================================
-void __cdecl Wep37_init(cPlayer *pEm)
+void Wep37_init(cPlayer *pEm)
 {
-  cObjWep *Back; // edi
+  cObjWep *Back;
 
   Back = (cObjWep *)cManager_cObj_::createBack(&ObjMgr, 0x3D);
   Back->init(Back, pEm);
@@ -180,14 +188,15 @@ void __cdecl Wep37_init(cPlayer *pEm)
 // FO: 0x0050DDC0 | RVA: 0x0050E9C0 | VA: 0x0090E9C0 | address: VERIFIED
 // 1.1.0 FO: 0x0050F030 | RVA: 0x0050FC30 | VA: 0x0090FC30 | code: same
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-cObjWep *__stdcall cObjHandWep37::cObjHandWep37(cObjWep *a1)
+cObjWep *cObjHandWep37::cObjHandWep37(cObjWep *wepObj)
 {
-  if ( !a1 )
+  if ( !wepObj )
     return 0;
-  cObjWep::cObjWep(a1);
-  a1->__vftable = &cObjHandWep37::`vftable';
-  return a1;
+  cObjWep::cObjWep(wepObj);
+  wepObj->__vftable = &cObjHandWep37::`vftable';
+  return wepObj;
 }
 
 //======================================================================
@@ -196,7 +205,7 @@ cObjWep *__stdcall cObjHandWep37::cObjHandWep37(cObjWep *a1)
 // 1.1.0 FO: 0x0050F060 | RVA: 0x0050FC60 | VA: 0x0090FC60 | code: same
 // address taken by: prologPl_wep37
 //======================================================================
-void __cdecl ObjHandWep37_init(cObj *pObj)
+void ObjHandWep37_init(cObj *pObj)
 {
   if ( pObj )
   {

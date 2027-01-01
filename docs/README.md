@@ -3,6 +3,7 @@
 | File | Topic |
 |---|---|
 | [overview.md](overview.md) | How the engine is organised |
+| [key-functions.md](key-functions.md) | What the most useful functions do, one line each |
 | [modding.md](modding.md) | Functions and tables for mods, with addresses |
 | [addresses.md](addresses.md) | Addresses and trust levels |
 | [versions.md](versions.md) | Differences between 1.0.6 and 1.1.0 |

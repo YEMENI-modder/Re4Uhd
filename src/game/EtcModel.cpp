@@ -117,8 +117,9 @@ float flt_858C90; // weak | EXE VA 0x00C55410 (1.1.0: 0x00C58C90) VERIFIED
 // FO: 0x00216B10 | RVA: 0x00217710 | VA: 0x00617710 | address: VERIFIED
 // 1.1.0 FO: 0x00216C40 | RVA: 0x00217840 | VA: 0x00617840 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEtcTbl::Init(cEtcTbl *this)
+void cEtcTbl::Init(cEtcTbl *this)
 {
   this->m_use_0 = 0;
   this->m_pEts_4 = 0;
@@ -130,8 +131,9 @@ void __thiscall cEtcTbl::Init(cEtcTbl *this)
 // FO: 0x00216B20 | RVA: 0x00217720 | VA: 0x00617720 | address: VERIFIED
 // 1.1.0 FO: 0x00216C50 | RVA: 0x00217850 | VA: 0x00617850 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-BOOL __thiscall cEtcTbl::isUse(cEtcTbl *this)
+BOOL cEtcTbl::isUse(cEtcTbl *this)
 {
   return this->m_use_0;
 }
@@ -141,8 +143,9 @@ BOOL __thiscall cEtcTbl::isUse(cEtcTbl *this)
 // FO: 0x00216B30 | RVA: 0x00217730 | VA: 0x00617730 | address: VERIFIED
 // 1.1.0 FO: 0x00216C60 | RVA: 0x00217860 | VA: 0x00617860 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void *__thiscall cEtcTbl::getPtr(cEtcTbl *this)
+void *cEtcTbl::getPtr(cEtcTbl *this)
 {
   return this->m_pPtr_8;
 }
@@ -152,8 +155,9 @@ void *__thiscall cEtcTbl::getPtr(cEtcTbl *this)
 // FO: 0x00216B40 | RVA: 0x00217740 | VA: 0x00617740 | address: VERIFIED
 // 1.1.0 FO: 0x00216C70 | RVA: 0x00217870 | VA: 0x00617870 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-ETS_DATA *__thiscall cEtcTbl::getEts(cEtcTbl *this)
+ETS_DATA *cEtcTbl::getEts(cEtcTbl *this)
 {
   return this->m_pEts_4;
 }
@@ -163,8 +167,9 @@ ETS_DATA *__thiscall cEtcTbl::getEts(cEtcTbl *this)
 // FO: 0x00216B50 | RVA: 0x00217750 | VA: 0x00617750 | address: VERIFIED
 // 1.1.0 FO: 0x00216C80 | RVA: 0x00217880 | VA: 0x00617880 | code: same
 // called by: EtcModelSet
+// call: __thiscall
 //======================================================================
-BOOL __thiscall cEtcTbl::RegistData(cEtcTbl *this, ETS_DATA *pEts, void *pPtr)
+BOOL cEtcTbl::RegistData(cEtcTbl *this, ETS_DATA *pEts, void *pPtr)
 {
   if ( this->m_use_0 )
   {
@@ -191,26 +196,26 @@ BOOL __thiscall cEtcTbl::RegistData(cEtcTbl *this, ETS_DATA *pEts, void *pPtr)
 // 1.1.0 FO: 0x00216CE0 | RVA: 0x002178E0 | VA: 0x006178E0 | code: same
 // called by: R506_setObjectVisible_3A9B30, cLantern::initLantern, checkNearOtherBarrel, getRoomEtc2
 //======================================================================
-BOOL __cdecl getRoomEtc(uint32_t no, ETCMODEL_ID id, void **pRet, BOOL bDispErr)
+BOOL getRoomEtc(uint32_t no, ETCMODEL_ID id, void **pRet, BOOL bDispErr)
 {
-  cEtcTbl *v4; // ecx
-  BOOL result; // eax
-  int EtcModelId_0; // esi
+  cEtcTbl *etcTbl;
+  BOOL result;
+  int EtcModelId;
 
-  v4 = &g_EtcTbl[no];
+  etcTbl = &g_EtcTbl[no];
   result = 1;
   *pRet = 0;
-  if ( v4->m_use_0 )
+  if ( etcTbl->m_use_0 )
   {
-    EtcModelId_0 = v4->m_pEts_4->EtcModelId_0;
-    if ( id == EtcModelId_0 )
+    EtcModelId = etcTbl->m_pEts_4->EtcModelId_0;
+    if ( id == EtcModelId )
     {
-      *pRet = v4->m_pPtr_8;
+      *pRet = etcTbl->m_pPtr_8;
     }
     else
     {
       if ( bDispErr )
-        cLog::err_nullsubver(6u, 0, "getRoomEtc() : no[%d] is ID diff[%02x/%02x].", no, id, EtcModelId_0);
+        cLog::err_nullsubver(6u, 0, "getRoomEtc() : no[%d] is ID diff[%02x/%02x].", no, id, EtcModelId);
       return 0;
     }
   }
@@ -229,15 +234,15 @@ BOOL __cdecl getRoomEtc(uint32_t no, ETCMODEL_ID id, void **pRet, BOOL bDispErr)
 // 1.1.0 FO: 0x00216D80 | RVA: 0x00217980 | VA: 0x00617980 | code: same
 // called by: nobody found
 //======================================================================
-BOOL __cdecl getRoomEtc2(uint32_t no, void **pRet, BOOL bDispErr)
+BOOL getRoomEtc2(uint32_t no, void **pRet, BOOL bDispErr)
 {
-  cEtcTbl *v3; // eax
+  cEtcTbl *etcTbl;
 
-  v3 = &g_EtcTbl[no];
+  etcTbl = &g_EtcTbl[no];
   *pRet = 0;
-  if ( v3->m_use_0 )
+  if ( etcTbl->m_use_0 )
   {
-    *pRet = v3->m_pPtr_8;
+    *pRet = etcTbl->m_pPtr_8;
     return 1;
   }
   else
@@ -253,8 +258,9 @@ BOOL __cdecl getRoomEtc2(uint32_t no, void **pRet, BOOL bDispErr)
 // FO: 0x00216CB0 | RVA: 0x002178B0 | VA: 0x006178B0 | address: VERIFIED
 // 1.1.0 FO: 0x00216DE0 | RVA: 0x002179E0 | VA: 0x006179E0 | code: same
 // called by: getRoomEtcBarred, getRoomEtcBox, getRoomEtcBreak, getRoomEtcDoor, getRoomEtcDram, getRoomEtcItem, getRoomEtcLadder, getRoomEtcOnLight (+5 more)
+// call: uint32_t __usercall getRoomEtcID@<eax>(uint32_t no@<eax>)
 //======================================================================
-uint32_t __usercall getRoomEtcID@<eax>(uint32_t no@<eax>)
+uint32_t getRoomEtcID(uint32_t no)
 {
   if ( g_EtcTbl[no].m_use_0 )
     return g_EtcTbl[no].m_pEts_4->EtcModelId_0;
@@ -268,19 +274,19 @@ uint32_t __usercall getRoomEtcID@<eax>(uint32_t no@<eax>)
 // 1.1.0 FO: 0x00216E20 | RVA: 0x00217A20 | VA: 0x00617A20 | code: same
 // called by: Et01_init, Et02_init, Et03_init, Et04_init, Et05_init, Et06_init, Et08_init, Et09_init (+82 more)
 //======================================================================
-uint32_t __cdecl GetEtcAddr(uint32_t addr, char *pName)
+uint32_t GetEtcAddr(uint32_t addr, char *pName)
 {
-  int v2; // edi
-  uint32_t v3; // esi
+  int v2;
+  uint32_t v3;
 
   v2 = 0;
   v3 = addr + 0x20;
-  if ( *(_DWORD *)addr )
+  if ( *(uint32_t *)addr )
   {
     while ( strcmp((const char *)(v3 + 0x20), pName) )
     {
-      v3 += *(_DWORD *)v3;
-      if ( (unsigned int)++v2 >= *(_DWORD *)addr )
+      v3 += *(uint32_t *)v3;
+      if ( (uint32_t)++v2 >= *(uint32_t *)addr )
         goto LABEL_4;
     }
     return v3 + 0x40;
@@ -299,19 +305,19 @@ LABEL_4:
 // 1.1.0 FO: 0x00216EC0 | RVA: 0x00217AC0 | VA: 0x00617AC0 | code: same
 // called by: systemRestartInit
 //======================================================================
-void __cdecl EtcModelInit()
+void EtcModelInit()
 {
-  void **p_m_pPtr_8; // eax
-  int v1; // ecx
+  void **p_m_pPtr;
+  int v1;
 
-  p_m_pPtr_8 = &g_EtcTbl[0].m_pPtr_8;
+  p_m_pPtr = &g_EtcTbl[0].m_pPtr_8;
   v1 = 0x40;
   do
   {
-    p_m_pPtr_8[0xFFFFFFFE] = 0;
-    p_m_pPtr_8[0xFFFFFFFF] = 0;
-    *p_m_pPtr_8 = 0;
-    p_m_pPtr_8 += 3;
+    p_m_pPtr[-2] = 0;
+    p_m_pPtr[-1] = 0;
+    *p_m_pPtr = 0;
+    p_m_pPtr += 3;
     --v1;
   }
   while ( v1 );
@@ -326,19 +332,19 @@ void __cdecl EtcModelInit()
 // 1.1.0 FO: 0x00216F10 | RVA: 0x00217B10 | VA: 0x00617B10 | code: same
 // called by: gameRoomInit
 //======================================================================
-void __cdecl EtcModelRoomInit()
+void EtcModelRoomInit()
 {
-  void **p_m_pPtr_8; // eax
-  int v1; // ecx
+  void **p_m_pPtr;
+  int v1;
 
-  p_m_pPtr_8 = &g_EtcTbl[0].m_pPtr_8;
+  p_m_pPtr = &g_EtcTbl[0].m_pPtr_8;
   v1 = 0x40;
   do
   {
-    p_m_pPtr_8[0xFFFFFFFE] = 0;
-    p_m_pPtr_8[0xFFFFFFFF] = 0;
-    *p_m_pPtr_8 = 0;
-    p_m_pPtr_8 += 3;
+    p_m_pPtr[-2] = 0;
+    p_m_pPtr[-1] = 0;
+    *p_m_pPtr = 0;
+    p_m_pPtr += 3;
     --v1;
   }
   while ( v1 );
@@ -353,7 +359,7 @@ void __cdecl EtcModelRoomInit()
 // 1.1.0 FO: 0x00216F60 | RVA: 0x00217B60 | VA: 0x00617B60 | code: same
 // called by: gameRoomInit
 //======================================================================
-BOOL __cdecl EtcModelDataLoad(uint32_t etm_addr)
+BOOL EtcModelDataLoad(uint32_t etm_addr)
 {
   g_addr = etm_addr;
   return 1;
@@ -365,7 +371,7 @@ BOOL __cdecl EtcModelDataLoad(uint32_t etm_addr)
 // 1.1.0 FO: 0x00216F80 | RVA: 0x00217B80 | VA: 0x00617B80 | code: same
 // called by: nobody found
 //======================================================================
-uint32_t __cdecl EtcModelGetLastNo()
+uint32_t EtcModelGetLastNo()
 {
   return g_LastNo;
 }
@@ -376,26 +382,26 @@ uint32_t __cdecl EtcModelGetLastNo()
 // 1.1.0 FO: 0x00216F90 | RVA: 0x00217B90 | VA: 0x00617B90 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et01_init(uint32_t addr, ETS_DATA *pDat, cEmBox **pRet)
+BOOL Et01_init(uint32_t addr, ETS_DATA *pDat, cEmBox **pRet)
 {
-  uint32_t EtcAddr; // eax
-  uint32_t v4; // esi
-  cEmBox *v6; // eax
-  cEmBox *v7; // esi
-  uint32_t ppTpl; // [esp+4h] [ebp-4h] BYREF
+  uint32_t EtcAddr;
+  uint32_t etcAddr;
+  cEmBox *emBox;
+  cEmBox *emBox2;
+  uint32_t ppTpl;
 
   EtcAddr = GetEtcAddr(addr, "et01.eff");
   EspDataLoad(EtcAddr, 0x59u, ESP_DATALOAD_MULTI_OK);
-  v4 = GetEtcAddr(addr, "et0100.bin");
+  etcAddr = GetEtcAddr(addr, "et0100.bin");
   if ( EspGetEfmTplAddr(4u, &ppTpl) )
   {
-    v6 = SetBox(v4, ppTpl, &pDat->position_1C, &pDat->rotation_10, 0, pDat->EtcModelNo_2);
-    v7 = v6;
-    if ( v6 )
+    emBox = SetBox(etcAddr, ppTpl, &pDat->position_1C, &pDat->rotation_10, 0, pDat->EtcModelNo_2);
+    emBox2 = emBox;
+    if ( emBox )
     {
-      cEmBox::setEff(v6, 0x59u);
-      v7->setNoSuspend(v7, 1);
-      *pRet = v7;
+      cEmBox::setEff(emBox, 0x59u);
+      emBox2->setNoSuspend(emBox2, 1);
+      *pRet = emBox2;
       return 1;
     }
     else
@@ -417,26 +423,26 @@ BOOL __cdecl Et01_init(uint32_t addr, ETS_DATA *pDat, cEmBox **pRet)
 // 1.1.0 FO: 0x00217070 | RVA: 0x00217C70 | VA: 0x00617C70 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et02_init(uint32_t addr, ETS_DATA *pDat, cEmBox **pRet)
+BOOL Et02_init(uint32_t addr, ETS_DATA *pDat, cEmBox **pRet)
 {
-  uint32_t EtcAddr; // eax
-  uint32_t v4; // esi
-  cEmBox *v6; // eax
-  cEmBox *v7; // esi
-  uint32_t ppTpl; // [esp+4h] [ebp-4h] BYREF
+  uint32_t EtcAddr;
+  uint32_t etcAddr;
+  cEmBox *emBox;
+  cEmBox *emBox2;
+  uint32_t ppTpl;
 
   EtcAddr = GetEtcAddr(addr, "et02.eff");
   EspDataLoad(EtcAddr, 0x5Au, ESP_DATALOAD_MULTI_OK);
-  v4 = GetEtcAddr(addr, "et0200.bin");
+  etcAddr = GetEtcAddr(addr, "et0200.bin");
   if ( EspGetEfmTplAddr(4u, &ppTpl) )
   {
-    v6 = SetBox(v4, ppTpl, &pDat->position_1C, &pDat->rotation_10, 1u, pDat->EtcModelNo_2);
-    v7 = v6;
-    if ( v6 )
+    emBox = SetBox(etcAddr, ppTpl, &pDat->position_1C, &pDat->rotation_10, 1u, pDat->EtcModelNo_2);
+    emBox2 = emBox;
+    if ( emBox )
     {
-      cEmBox::setEff(v6, 0x5Au);
-      v7->setNoSuspend(v7, 1);
-      *pRet = v7;
+      cEmBox::setEff(emBox, 0x5Au);
+      emBox2->setNoSuspend(emBox2, 1);
+      *pRet = emBox2;
       return 1;
     }
     else
@@ -458,30 +464,30 @@ BOOL __cdecl Et02_init(uint32_t addr, ETS_DATA *pDat, cEmBox **pRet)
 // 1.1.0 FO: 0x00217150 | RVA: 0x00217D50 | VA: 0x00617D50 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et03_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
+BOOL Et03_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 {
-  uint32_t EtcAddr; // eax
-  uint32_t v4; // eax
-  uint32_t v5; // esi
-  cEmDoor *v7; // eax
-  cEmDoor *v8; // esi
-  uint32_t ppTpl; // [esp+4h] [ebp-4h] BYREF
+  uint32_t EtcAddr;
+  uint32_t etcAddr;
+  uint32_t etcAddr2;
+  cEmDoor *emDoor;
+  cEmDoor *emDoor2;
+  uint32_t ppTpl;
 
   EtcAddr = GetEtcAddr(addr, "et03.eff");
   EspDataLoad(EtcAddr, 0x5Bu, ESP_DATALOAD_MULTI_OK);
-  v4 = GetEtcAddr(addr, "obm2b.eff");
-  EspDataLoad(v4, 0xCDu, ESP_DATALOAD_MULTI_OK);
-  v5 = GetEtcAddr(addr, "et0300.bin");
+  etcAddr = GetEtcAddr(addr, "obm2b.eff");
+  EspDataLoad(etcAddr, 0xCDu, ESP_DATALOAD_MULTI_OK);
+  etcAddr2 = GetEtcAddr(addr, "et0300.bin");
   if ( EspGetEfmTplAddr(0xAu, &ppTpl) )
   {
-    v7 = SetDoor(v5, ppTpl, &pDat->position_1C, &pDat->rotation_10, 0, pDat->EtcModelNo_2);
-    v8 = v7;
-    if ( v7 )
+    emDoor = SetDoor(etcAddr2, ppTpl, &pDat->position_1C, &pDat->rotation_10, 0, pDat->EtcModelNo_2);
+    emDoor2 = emDoor;
+    if ( emDoor )
     {
-      cEmDoor::setEff(v7, 0x5Bu);
-      v8->setNoSuspend(v8, 1);
-      cEmDoor::setYarare(v8);
-      *pRet = v8;
+      cEmDoor::setEff(emDoor, 0x5Bu);
+      emDoor2->setNoSuspend(emDoor2, 1);
+      cEmDoor::setYarare(emDoor2);
+      *pRet = emDoor2;
       return 1;
     }
     else
@@ -503,26 +509,26 @@ BOOL __cdecl Et03_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 // 1.1.0 FO: 0x00217260 | RVA: 0x00217E60 | VA: 0x00617E60 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et04_init(uint32_t addr, ETS_DATA *pDat, cEmRack **pRet)
+BOOL Et04_init(uint32_t addr, ETS_DATA *pDat, cEmRack **pRet)
 {
-  uint32_t EtcAddr; // eax
-  uint32_t v4; // esi
-  cEmRack *v6; // eax
-  cEmRack *v7; // esi
-  uint32_t ppTpl; // [esp+4h] [ebp-4h] BYREF
+  uint32_t EtcAddr;
+  uint32_t etcAddr;
+  cEmRack *emRack;
+  cEmRack *emRack2;
+  uint32_t ppTpl;
 
   EtcAddr = GetEtcAddr(addr, "et04.eff");
   EspDataLoad(EtcAddr, 0x5Cu, ESP_DATALOAD_MULTI_OK);
-  v4 = GetEtcAddr(addr, "et0400.bin");
+  etcAddr = GetEtcAddr(addr, "et0400.bin");
   if ( EspGetEfmTplAddr(0, &ppTpl) )
   {
-    v6 = SetRack(v4, ppTpl, &pDat->position_1C, &pDat->rotation_10, 0, pDat->EtcModelNo_2);
-    v7 = v6;
-    if ( v6 )
+    emRack = SetRack(etcAddr, ppTpl, &pDat->position_1C, &pDat->rotation_10, 0, pDat->EtcModelNo_2);
+    emRack2 = emRack;
+    if ( emRack )
     {
-      cEmRack::setEff(v6, 0x5Cu);
-      v7->setNoSuspend(v7, 1);
-      *pRet = v7;
+      cEmRack::setEff(emRack, 0x5Cu);
+      emRack2->setNoSuspend(emRack2, 1);
+      *pRet = emRack2;
       return 1;
     }
     else
@@ -544,26 +550,26 @@ BOOL __cdecl Et04_init(uint32_t addr, ETS_DATA *pDat, cEmRack **pRet)
 // 1.1.0 FO: 0x00217340 | RVA: 0x00217F40 | VA: 0x00617F40 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et05_init(uint32_t addr, ETS_DATA *pDat, cEmRack **pRet)
+BOOL Et05_init(uint32_t addr, ETS_DATA *pDat, cEmRack **pRet)
 {
-  uint32_t EtcAddr; // eax
-  uint32_t v4; // esi
-  cEmRack *v6; // eax
-  cEmRack *v7; // esi
-  uint32_t ppTpl; // [esp+4h] [ebp-4h] BYREF
+  uint32_t EtcAddr;
+  uint32_t etcAddr;
+  cEmRack *emRack;
+  cEmRack *emRack2;
+  uint32_t ppTpl;
 
   EtcAddr = GetEtcAddr(addr, "et05.eff");
   EspDataLoad(EtcAddr, 0x5Du, ESP_DATALOAD_MULTI_OK);
-  v4 = GetEtcAddr(addr, "et0500.bin");
+  etcAddr = GetEtcAddr(addr, "et0500.bin");
   if ( EspGetEfmTplAddr(3u, &ppTpl) )
   {
-    v6 = SetRack(v4, ppTpl, &pDat->position_1C, &pDat->rotation_10, 1u, pDat->EtcModelNo_2);
-    v7 = v6;
-    if ( v6 )
+    emRack = SetRack(etcAddr, ppTpl, &pDat->position_1C, &pDat->rotation_10, 1u, pDat->EtcModelNo_2);
+    emRack2 = emRack;
+    if ( emRack )
     {
-      cEmRack::setEff(v6, 0x5Du);
-      v7->setNoSuspend(v7, 1);
-      *pRet = v7;
+      cEmRack::setEff(emRack, 0x5Du);
+      emRack2->setNoSuspend(emRack2, 1);
+      *pRet = emRack2;
       return 1;
     }
     else
@@ -585,25 +591,25 @@ BOOL __cdecl Et05_init(uint32_t addr, ETS_DATA *pDat, cEmRack **pRet)
 // 1.1.0 FO: 0x00217420 | RVA: 0x00218020 | VA: 0x00618020 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et15_init(uint32_t addr, ETS_DATA *pDat, cEmRack **pRet)
+BOOL Et15_init(uint32_t addr, ETS_DATA *pDat, cEmRack **pRet)
 {
-  uint32_t EtcAddr; // eax
-  uint32_t v4; // edi
-  uint32_t v5; // eax
-  cEmRack *v6; // eax
-  cEmRack *v7; // esi
+  uint32_t EtcAddr;
+  uint32_t etcAddr;
+  uint32_t etcAddr2;
+  cEmRack *emRack;
+  cEmRack *emRack2;
 
   EtcAddr = GetEtcAddr(addr, "et15.eff");
   EspDataLoad(EtcAddr, 0x6Du, ESP_DATALOAD_MULTI_OK);
-  v4 = GetEtcAddr(addr, "et1500.bin");
-  v5 = GetEtcAddr(addr, "et1500.tpl");
-  v6 = SetRack(v4, v5, &pDat->position_1C, &pDat->rotation_10, 2u, pDat->EtcModelNo_2);
-  v7 = v6;
-  if ( v6 )
+  etcAddr = GetEtcAddr(addr, "et1500.bin");
+  etcAddr2 = GetEtcAddr(addr, "et1500.tpl");
+  emRack = SetRack(etcAddr, etcAddr2, &pDat->position_1C, &pDat->rotation_10, 2u, pDat->EtcModelNo_2);
+  emRack2 = emRack;
+  if ( emRack )
   {
-    cEmRack::setEff(v6, 0x6Du);
-    v7->setNoSuspend(v7, 1);
-    *pRet = v7;
+    cEmRack::setEff(emRack, 0x6Du);
+    emRack2->setNoSuspend(emRack2, 1);
+    *pRet = emRack2;
     return 1;
   }
   else
@@ -619,21 +625,21 @@ BOOL __cdecl Et15_init(uint32_t addr, ETS_DATA *pDat, cEmRack **pRet)
 // 1.1.0 FO: 0x002174E0 | RVA: 0x002180E0 | VA: 0x006180E0 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et06_init(uint32_t addr, ETS_DATA *pDat, cObjLadder **pRet)
+BOOL Et06_init(uint32_t addr, ETS_DATA *pDat, cObjLadder **pRet)
 {
-  cModelData *EtcAddr; // ebx
-  uint32_t v4; // eax
-  cObjLadder *v5; // edi
-  uint32_t v7; // eax
-  uint16_t *pMot[20]; // [esp+10h] [ebp-54h] BYREF
+  cModelData *EtcAddr;
+  uint32_t etcAddr;
+  cObjLadder *objLadder;
+  uint32_t etcAddr2;
+  uint16_t *pMot[20];
 
   EtcAddr = (cModelData *)GetEtcAddr(addr, "et0600.bin");
-  v4 = GetEtcAddr(addr, "et0600.tpl");
-  v5 = SetLadder(EtcAddr, v4, &pDat->position_1C, &pDat->rotation_10, pDat->EtcModelNo_2);
-  if ( v5 )
+  etcAddr = GetEtcAddr(addr, "et0600.tpl");
+  objLadder = SetLadder(EtcAddr, etcAddr, &pDat->position_1C, &pDat->rotation_10, pDat->EtcModelNo_2);
+  if ( objLadder )
   {
-    v7 = GetEtcAddr(addr, "et06.eff");
-    EspDataLoad(v7, 0x5Eu, ESP_DATALOAD_MULTI_OK);
+    etcAddr2 = GetEtcAddr(addr, "et06.eff");
+    EspDataLoad(etcAddr2, 0x5Eu, ESP_DATALOAD_MULTI_OK);
     pMot[0] = (uint16_t *)GetEtcAddr(addr, "pl00017.fcv");
     pMot[1] = (uint16_t *)GetEtcAddr(addr, "pl00018.fcv");
     pMot[2] = (uint16_t *)GetEtcAddr(addr, "pl00019.fcv");
@@ -654,10 +660,10 @@ BOOL __cdecl Et06_init(uint32_t addr, ETS_DATA *pDat, cObjLadder **pRet)
     pMot[0x11] = (uint16_t *)GetEtcAddr(addr, "pl01107.fcv");
     pMot[0x12] = (uint16_t *)GetEtcAddr(addr, "pl01108.fcv");
     pMot[0x13] = (uint16_t *)GetEtcAddr(addr, "pl01118.fcv");
-    cObjLadder::setMotion(v5, pMot);
-    cObjLadder::setLadderInfo(v5, 6u, 0);
-    v5->setNoSuspend(v5, 1);
-    *pRet = v5;
+    cObjLadder::setMotion(objLadder, pMot);
+    cObjLadder::setLadderInfo(objLadder, 6u, 0);
+    objLadder->setNoSuspend(objLadder, 1);
+    *pRet = objLadder;
     return 1;
   }
   else
@@ -673,21 +679,21 @@ BOOL __cdecl Et06_init(uint32_t addr, ETS_DATA *pDat, cObjLadder **pRet)
 // 1.1.0 FO: 0x00217750 | RVA: 0x00218350 | VA: 0x00618350 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et08_init(uint32_t addr, ETS_DATA *pDat, cObjLadder **pRet)
+BOOL Et08_init(uint32_t addr, ETS_DATA *pDat, cObjLadder **pRet)
 {
-  cModelData *EtcAddr; // ebx
-  uint32_t v4; // eax
-  cObjLadder *v5; // edi
-  uint32_t v7; // eax
-  uint16_t *pMot[20]; // [esp+10h] [ebp-54h] BYREF
+  cModelData *EtcAddr;
+  uint32_t etcAddr;
+  cObjLadder *objLadder;
+  uint32_t etcAddr2;
+  uint16_t *pMot[20];
 
   EtcAddr = (cModelData *)GetEtcAddr(addr, "et0800.bin");
-  v4 = GetEtcAddr(addr, "et0800.tpl");
-  v5 = SetLadder(EtcAddr, v4, &pDat->position_1C, &pDat->rotation_10, pDat->EtcModelNo_2);
-  if ( v5 )
+  etcAddr = GetEtcAddr(addr, "et0800.tpl");
+  objLadder = SetLadder(EtcAddr, etcAddr, &pDat->position_1C, &pDat->rotation_10, pDat->EtcModelNo_2);
+  if ( objLadder )
   {
-    v7 = GetEtcAddr(addr, "et08.eff");
-    EspDataLoad(v7, 0x60u, ESP_DATALOAD_MULTI_OK);
+    etcAddr2 = GetEtcAddr(addr, "et08.eff");
+    EspDataLoad(etcAddr2, 0x60u, ESP_DATALOAD_MULTI_OK);
     pMot[0] = (uint16_t *)GetEtcAddr(addr, "pl00017.fcv");
     pMot[1] = (uint16_t *)GetEtcAddr(addr, "pl00018.fcv");
     pMot[2] = (uint16_t *)GetEtcAddr(addr, "pl00019.fcv");
@@ -708,10 +714,10 @@ BOOL __cdecl Et08_init(uint32_t addr, ETS_DATA *pDat, cObjLadder **pRet)
     pMot[0x11] = (uint16_t *)GetEtcAddr(addr, "pl01107.fcv");
     pMot[0x12] = (uint16_t *)GetEtcAddr(addr, "pl01108.fcv");
     pMot[0x13] = (uint16_t *)GetEtcAddr(addr, "pl01118.fcv");
-    cObjLadder::setMotion(v5, pMot);
-    cObjLadder::setLadderInfo(v5, 8u, 1u);
-    v5->setNoSuspend(v5, 1);
-    *pRet = v5;
+    cObjLadder::setMotion(objLadder, pMot);
+    cObjLadder::setLadderInfo(objLadder, 8u, 1u);
+    objLadder->setNoSuspend(objLadder, 1);
+    *pRet = objLadder;
     return 1;
   }
   else
@@ -727,33 +733,33 @@ BOOL __cdecl Et08_init(uint32_t addr, ETS_DATA *pDat, cObjLadder **pRet)
 // 1.1.0 FO: 0x002179C0 | RVA: 0x002185C0 | VA: 0x006185C0 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et09_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
+BOOL Et09_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 {
-  uint32_t EtcAddr; // eax
-  uint32_t v4; // eax
-  uint32_t v5; // edi
-  uint32_t v6; // eax
-  cEmDoor *v7; // eax
-  cEmDoor *v8; // edi
-  cModelData *v10; // ebx
-  uint32_t v11; // eax
+  uint32_t EtcAddr;
+  uint32_t etcAddr;
+  uint32_t etcAddr2;
+  uint32_t etcAddr3;
+  cEmDoor *emDoor;
+  cEmDoor *emDoor2;
+  cModelData *modelData;
+  uint32_t etcAddr4;
 
   EtcAddr = GetEtcAddr(addr, "et09.eff");
   EspDataLoad(EtcAddr, 0x61u, ESP_DATALOAD_MULTI_OK);
-  v4 = GetEtcAddr(addr, "obm4c.eff");
-  EspDataLoad(v4, 0xCFu, ESP_DATALOAD_MULTI_OK);
-  v5 = GetEtcAddr(addr, "et0900.bin");
-  v6 = GetEtcAddr(addr, "et0900.tpl");
-  v7 = SetDoor(v5, v6, &pDat->position_1C, &pDat->rotation_10, 3u, pDat->EtcModelNo_2);
-  v8 = v7;
-  if ( v7 )
+  etcAddr = GetEtcAddr(addr, "obm4c.eff");
+  EspDataLoad(etcAddr, 0xCFu, ESP_DATALOAD_MULTI_OK);
+  etcAddr2 = GetEtcAddr(addr, "et0900.bin");
+  etcAddr3 = GetEtcAddr(addr, "et0900.tpl");
+  emDoor = SetDoor(etcAddr2, etcAddr3, &pDat->position_1C, &pDat->rotation_10, 3u, pDat->EtcModelNo_2);
+  emDoor2 = emDoor;
+  if ( emDoor )
   {
-    cEmDoor::setEff(v7, 0x61u);
-    v8->setNoSuspend(v8, 1);
-    v10 = (cModelData *)GetEtcAddr(addr, "obm4c00.bin");
-    v11 = GetEtcAddr(addr, "obm4c00.tpl");
-    cEmDoor::setChain(v8, v10, v11);
-    *pRet = v8;
+    cEmDoor::setEff(emDoor, 0x61u);
+    emDoor2->setNoSuspend(emDoor2, 1);
+    modelData = (cModelData *)GetEtcAddr(addr, "obm4c00.bin");
+    etcAddr4 = GetEtcAddr(addr, "obm4c00.tpl");
+    cEmDoor::setChain(emDoor2, modelData, etcAddr4);
+    *pRet = emDoor2;
     return 1;
   }
   else
@@ -769,26 +775,26 @@ BOOL __cdecl Et09_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 // 1.1.0 FO: 0x00217AC0 | RVA: 0x002186C0 | VA: 0x006186C0 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et0a_init(uint32_t addr, ETS_DATA *pDat, cEmTorch **pRet)
+BOOL Et0a_init(uint32_t addr, ETS_DATA *pDat, cEmTorch **pRet)
 {
-  uint32_t EtcAddr; // eax
-  uint32_t v4; // esi
-  cEmTorch *v6; // eax
-  cEmTorch *v7; // esi
-  uint32_t ppTpl; // [esp+4h] [ebp-4h] BYREF
+  uint32_t EtcAddr;
+  uint32_t etcAddr;
+  cEmTorch *emTorch;
+  cEmTorch *emTorch2;
+  uint32_t ppTpl;
 
   EtcAddr = GetEtcAddr(addr, "et0a.eff");
   EspDataLoad(EtcAddr, 0x62u, ESP_DATALOAD_MULTI_OK);
-  v4 = GetEtcAddr(addr, "et0a00.bin");
+  etcAddr = GetEtcAddr(addr, "et0a00.bin");
   if ( EspGetEfmTplAddr(0x4Bu, &ppTpl) )
   {
-    v6 = SetTorch(v4, ppTpl, &pDat->position_1C, &pDat->rotation_10, 5u, pDat->EtcModelNo_2);
-    v7 = v6;
-    if ( v6 )
+    emTorch = SetTorch(etcAddr, ppTpl, &pDat->position_1C, &pDat->rotation_10, 5u, pDat->EtcModelNo_2);
+    emTorch2 = emTorch;
+    if ( emTorch )
     {
-      cEmTorch::setEff(v6, 0x62u);
-      v7->setNoSuspend(v7, 1);
-      *pRet = v7;
+      cEmTorch::setEff(emTorch, 0x62u);
+      emTorch2->setNoSuspend(emTorch2, 1);
+      *pRet = emTorch2;
       return 1;
     }
     else
@@ -810,26 +816,26 @@ BOOL __cdecl Et0a_init(uint32_t addr, ETS_DATA *pDat, cEmTorch **pRet)
 // 1.1.0 FO: 0x00217BA0 | RVA: 0x002187A0 | VA: 0x006187A0 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et0b_init(uint32_t addr, ETS_DATA *pDat, cEmTorch **pRet)
+BOOL Et0b_init(uint32_t addr, ETS_DATA *pDat, cEmTorch **pRet)
 {
-  uint32_t EtcAddr; // eax
-  uint32_t v4; // esi
-  cEmTorch *v6; // eax
-  cEmTorch *v7; // esi
-  uint32_t ppTpl; // [esp+4h] [ebp-4h] BYREF
+  uint32_t EtcAddr;
+  uint32_t etcAddr;
+  cEmTorch *emTorch;
+  cEmTorch *emTorch2;
+  uint32_t ppTpl;
 
   EtcAddr = GetEtcAddr(addr, "et0b.eff");
   EspDataLoad(EtcAddr, 0x63u, ESP_DATALOAD_MULTI_OK);
-  v4 = GetEtcAddr(addr, "et0b00.bin");
+  etcAddr = GetEtcAddr(addr, "et0b00.bin");
   if ( EspGetEfmTplAddr(0xDu, &ppTpl) )
   {
-    v6 = SetTorch(v4, ppTpl, &pDat->position_1C, &pDat->rotation_10, 1u, pDat->EtcModelNo_2);
-    v7 = v6;
-    if ( v6 )
+    emTorch = SetTorch(etcAddr, ppTpl, &pDat->position_1C, &pDat->rotation_10, 1u, pDat->EtcModelNo_2);
+    emTorch2 = emTorch;
+    if ( emTorch )
     {
-      cEmTorch::setEff(v6, 0x63u);
-      v7->setNoSuspend(v7, 1);
-      *pRet = v7;
+      cEmTorch::setEff(emTorch, 0x63u);
+      emTorch2->setNoSuspend(emTorch2, 1);
+      *pRet = emTorch2;
       return 1;
     }
     else
@@ -851,23 +857,23 @@ BOOL __cdecl Et0b_init(uint32_t addr, ETS_DATA *pDat, cEmTorch **pRet)
 // 1.1.0 FO: 0x00217C80 | RVA: 0x00218880 | VA: 0x00618880 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et0c_init(uint32_t addr, ETS_DATA *pDat, cEmTorch **pRet)
+BOOL Et0c_init(uint32_t addr, ETS_DATA *pDat, cEmTorch **pRet)
 {
-  uint32_t EtcAddr; // esi
-  uint32_t v4; // eax
-  cEmTorch *v5; // esi
-  uint32_t v7; // eax
+  uint32_t EtcAddr;
+  uint32_t etcAddr;
+  cEmTorch *emTorch;
+  uint32_t etcAddr2;
 
   EtcAddr = GetEtcAddr(addr, "et0c00.bin");
-  v4 = GetEtcAddr(addr, "et0c00.tpl");
-  v5 = SetTorch(EtcAddr, v4, &pDat->position_1C, &pDat->rotation_10, 2u, pDat->EtcModelNo_2);
-  if ( v5 )
+  etcAddr = GetEtcAddr(addr, "et0c00.tpl");
+  emTorch = SetTorch(EtcAddr, etcAddr, &pDat->position_1C, &pDat->rotation_10, 2u, pDat->EtcModelNo_2);
+  if ( emTorch )
   {
-    v7 = GetEtcAddr(addr, "et0c.eff");
-    EspDataLoad(v7, 0x64u, ESP_DATALOAD_MULTI_OK);
-    cEmTorch::setEff(v5, 0x64u);
-    v5->setNoSuspend(v5, 1);
-    *pRet = v5;
+    etcAddr2 = GetEtcAddr(addr, "et0c.eff");
+    EspDataLoad(etcAddr2, 0x64u, ESP_DATALOAD_MULTI_OK);
+    cEmTorch::setEff(emTorch, 0x64u);
+    emTorch->setNoSuspend(emTorch, 1);
+    *pRet = emTorch;
     return 1;
   }
   else
@@ -883,26 +889,26 @@ BOOL __cdecl Et0c_init(uint32_t addr, ETS_DATA *pDat, cEmTorch **pRet)
 // 1.1.0 FO: 0x00217D40 | RVA: 0x00218940 | VA: 0x00618940 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et0d_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
+BOOL Et0d_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 {
-  uint32_t EtcAddr; // esi
-  uint32_t v4; // eax
-  cEmDoor *v5; // esi
-  uint32_t v7; // eax
-  uint32_t v8; // eax
+  uint32_t EtcAddr;
+  uint32_t etcAddr;
+  cEmDoor *emDoor;
+  uint32_t etcAddr2;
+  uint32_t etcAddr3;
 
   EtcAddr = GetEtcAddr(addr, "et0d00.bin");
-  v4 = GetEtcAddr(addr, "et0d00.tpl");
-  v5 = SetDoor(EtcAddr, v4, &pDat->position_1C, &pDat->rotation_10, 1u, pDat->EtcModelNo_2);
-  if ( v5 )
+  etcAddr = GetEtcAddr(addr, "et0d00.tpl");
+  emDoor = SetDoor(EtcAddr, etcAddr, &pDat->position_1C, &pDat->rotation_10, 1u, pDat->EtcModelNo_2);
+  if ( emDoor )
   {
-    v7 = GetEtcAddr(addr, "et0d.eff");
-    EspDataLoad(v7, 0x65u, ESP_DATALOAD_MULTI_OK);
-    v8 = GetEtcAddr(addr, "obm2b.eff");
-    EspDataLoad(v8, 0xCDu, ESP_DATALOAD_MULTI_OK);
-    cEmDoor::setEff(v5, 0x65u);
-    v5->setNoSuspend(v5, 1);
-    *pRet = v5;
+    etcAddr2 = GetEtcAddr(addr, "et0d.eff");
+    EspDataLoad(etcAddr2, 0x65u, ESP_DATALOAD_MULTI_OK);
+    etcAddr3 = GetEtcAddr(addr, "obm2b.eff");
+    EspDataLoad(etcAddr3, 0xCDu, ESP_DATALOAD_MULTI_OK);
+    cEmDoor::setEff(emDoor, 0x65u);
+    emDoor->setNoSuspend(emDoor, 1);
+    *pRet = emDoor;
     return 1;
   }
   else
@@ -918,26 +924,26 @@ BOOL __cdecl Et0d_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 // 1.1.0 FO: 0x00217E20 | RVA: 0x00218A20 | VA: 0x00618A20 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et10_init(uint32_t addr, ETS_DATA *pDat, cEmTorch **pRet)
+BOOL Et10_init(uint32_t addr, ETS_DATA *pDat, cEmTorch **pRet)
 {
-  uint32_t EtcAddr; // eax
-  uint32_t v4; // esi
-  cEmTorch *v6; // eax
-  cEmTorch *v7; // esi
-  uint32_t ppTpl; // [esp+4h] [ebp-4h] BYREF
+  uint32_t EtcAddr;
+  uint32_t etcAddr;
+  cEmTorch *emTorch;
+  cEmTorch *emTorch2;
+  uint32_t ppTpl;
 
   EtcAddr = GetEtcAddr(addr, "et10.eff");
   EspDataLoad(EtcAddr, 0x68u, ESP_DATALOAD_MULTI_OK);
-  v4 = GetEtcAddr(addr, "et1000.bin");
+  etcAddr = GetEtcAddr(addr, "et1000.bin");
   if ( EspGetEfmTplAddr(0xFu, &ppTpl) )
   {
-    v6 = SetTorch(v4, ppTpl, &pDat->position_1C, &pDat->rotation_10, 4u, pDat->EtcModelNo_2);
-    v7 = v6;
-    if ( v6 )
+    emTorch = SetTorch(etcAddr, ppTpl, &pDat->position_1C, &pDat->rotation_10, 4u, pDat->EtcModelNo_2);
+    emTorch2 = emTorch;
+    if ( emTorch )
     {
-      cEmTorch::setEff(v6, 0x68u);
-      v7->setNoSuspend(v7, 1);
-      *pRet = v7;
+      cEmTorch::setEff(emTorch, 0x68u);
+      emTorch2->setNoSuspend(emTorch2, 1);
+      *pRet = emTorch2;
       return 1;
     }
     else
@@ -959,19 +965,19 @@ BOOL __cdecl Et10_init(uint32_t addr, ETS_DATA *pDat, cEmTorch **pRet)
 // 1.1.0 FO: 0x00217F00 | RVA: 0x00218B00 | VA: 0x00618B00 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et0e_init(uint32_t addr, ETS_DATA *pDat, cEmSwitch **pRet)
+BOOL Et0e_init(uint32_t addr, ETS_DATA *pDat, cEmSwitch **pRet)
 {
-  uint32_t EtcAddr; // edi
-  uint32_t v4; // eax
-  cEmSwitch *v5; // esi
+  uint32_t EtcAddr;
+  uint32_t etcAddr;
+  cEmSwitch *emSwitch;
 
   EtcAddr = GetEtcAddr(addr, "et0e00.bin");
-  v4 = GetEtcAddr(addr, "et0e00.tpl");
-  v5 = SetEmSwitch(EtcAddr, v4, &pDat->position_1C, &pDat->rotation_10, pDat->EtcModelNo_2);
-  if ( v5 )
+  etcAddr = GetEtcAddr(addr, "et0e00.tpl");
+  emSwitch = SetEmSwitch(EtcAddr, etcAddr, &pDat->position_1C, &pDat->rotation_10, pDat->EtcModelNo_2);
+  if ( emSwitch )
   {
-    v5->setNoSuspend(v5, 1);
-    *pRet = v5;
+    emSwitch->setNoSuspend(emSwitch, 1);
+    *pRet = emSwitch;
     return 1;
   }
   else
@@ -987,22 +993,22 @@ BOOL __cdecl Et0e_init(uint32_t addr, ETS_DATA *pDat, cEmSwitch **pRet)
 // 1.1.0 FO: 0x00217F90 | RVA: 0x00218B90 | VA: 0x00618B90 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et0f_init(uint32_t addr, ETS_DATA *pDat, cEmBarred **pRet)
+BOOL Et0f_init(uint32_t addr, ETS_DATA *pDat, cEmBarred **pRet)
 {
-  cModelData *EtcAddr; // esi
-  uint32_t v4; // eax
-  cEmBarred *v5; // esi
-  uint32_t v7; // eax
+  cModelData *EtcAddr;
+  uint32_t etcAddr;
+  cEmBarred *emBarred;
+  uint32_t etcAddr2;
 
   EtcAddr = (cModelData *)GetEtcAddr(addr, "et0f00.bin");
-  v4 = GetEtcAddr(addr, "et0f00.tpl");
-  v5 = SetEmBarred(EtcAddr, v4, &pDat->position_1C, &pDat->rotation_10, pDat->EtcModelNo_2, 1u);
-  if ( v5 )
+  etcAddr = GetEtcAddr(addr, "et0f00.tpl");
+  emBarred = SetEmBarred(EtcAddr, etcAddr, &pDat->position_1C, &pDat->rotation_10, pDat->EtcModelNo_2, 1u);
+  if ( emBarred )
   {
-    v7 = GetEtcAddr(addr, "et0f.eff");
-    EspDataLoad(v7, 0x67u, ESP_DATALOAD_MULTI_OK);
-    cEmBarred::setEff(v5, 0x67u);
-    *pRet = v5;
+    etcAddr2 = GetEtcAddr(addr, "et0f.eff");
+    EspDataLoad(etcAddr2, 0x67u, ESP_DATALOAD_MULTI_OK);
+    cEmBarred::setEff(emBarred, 0x67u);
+    *pRet = emBarred;
     return 1;
   }
   else
@@ -1018,26 +1024,26 @@ BOOL __cdecl Et0f_init(uint32_t addr, ETS_DATA *pDat, cEmBarred **pRet)
 // 1.1.0 FO: 0x00218040 | RVA: 0x00218C40 | VA: 0x00618C40 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et11_init(uint32_t addr, ETS_DATA *pDat, cEmBox **pRet)
+BOOL Et11_init(uint32_t addr, ETS_DATA *pDat, cEmBox **pRet)
 {
-  uint32_t EtcAddr; // eax
-  uint32_t v4; // esi
-  cEmBox *v6; // eax
-  cEmBox *v7; // esi
-  uint32_t ppTpl; // [esp+4h] [ebp-4h] BYREF
+  uint32_t EtcAddr;
+  uint32_t etcAddr;
+  cEmBox *emBox;
+  cEmBox *emBox2;
+  uint32_t ppTpl;
 
   EtcAddr = GetEtcAddr(addr, "et11.eff");
   EspDataLoad(EtcAddr, 0x69u, ESP_DATALOAD_MULTI_OK);
-  v4 = GetEtcAddr(addr, "et1100.bin");
+  etcAddr = GetEtcAddr(addr, "et1100.bin");
   if ( EspGetEfmTplAddr(9u, &ppTpl) )
   {
-    v6 = SetBox(v4, ppTpl, &pDat->position_1C, &pDat->rotation_10, 3u, pDat->EtcModelNo_2);
-    v7 = v6;
-    if ( v6 )
+    emBox = SetBox(etcAddr, ppTpl, &pDat->position_1C, &pDat->rotation_10, 3u, pDat->EtcModelNo_2);
+    emBox2 = emBox;
+    if ( emBox )
     {
-      cEmBox::setEff(v6, 0x69u);
-      v7->setNoSuspend(v7, 1);
-      *pRet = v7;
+      cEmBox::setEff(emBox, 0x69u);
+      emBox2->setNoSuspend(emBox2, 1);
+      *pRet = emBox2;
       return 1;
     }
     else
@@ -1059,26 +1065,26 @@ BOOL __cdecl Et11_init(uint32_t addr, ETS_DATA *pDat, cEmBox **pRet)
 // 1.1.0 FO: 0x00218120 | RVA: 0x00218D20 | VA: 0x00618D20 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et12_init(uint32_t addr, ETS_DATA *pDat, cEmBarrel **pRet)
+BOOL Et12_init(uint32_t addr, ETS_DATA *pDat, cEmBarrel **pRet)
 {
-  uint32_t EtcAddr; // eax
-  uint32_t v4; // esi
-  cEmBarrel *v6; // eax
-  cEmBarrel *v7; // esi
-  uint32_t ppTpl; // [esp+4h] [ebp-4h] BYREF
+  uint32_t EtcAddr;
+  uint32_t etcAddr;
+  cEmBarrel *emBarrel;
+  cEmBarrel *emBarrel2;
+  uint32_t ppTpl;
 
   EtcAddr = GetEtcAddr(addr, "et12.eff");
   EspDataLoad(EtcAddr, 0x6Au, ESP_DATALOAD_MULTI_OK);
-  v4 = GetEtcAddr(addr, "et1200.bin");
+  etcAddr = GetEtcAddr(addr, "et1200.bin");
   if ( EspGetEfmTplAddr(0xBu, &ppTpl) )
   {
-    v6 = SetBarrel(v4, ppTpl, &pDat->position_1C, &pDat->rotation_10, 0, pDat->EtcModelNo_2);
-    v7 = v6;
-    if ( v6 )
+    emBarrel = SetBarrel(etcAddr, ppTpl, &pDat->position_1C, &pDat->rotation_10, 0, pDat->EtcModelNo_2);
+    emBarrel2 = emBarrel;
+    if ( emBarrel )
     {
-      cEmBarrel::setEff(v6, 0x6Au);
-      v7->setNoSuspend(v7, 1);
-      *pRet = v7;
+      cEmBarrel::setEff(emBarrel, 0x6Au);
+      emBarrel2->setNoSuspend(emBarrel2, 1);
+      *pRet = emBarrel2;
       return 1;
     }
     else
@@ -1100,30 +1106,30 @@ BOOL __cdecl Et12_init(uint32_t addr, ETS_DATA *pDat, cEmBarrel **pRet)
 // 1.1.0 FO: 0x00218200 | RVA: 0x00218E00 | VA: 0x00618E00 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et13_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
+BOOL Et13_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 {
-  uint32_t EtcAddr; // eax
-  uint32_t v4; // eax
-  uint32_t v5; // esi
-  cEmDoor *v7; // eax
-  cEmDoor *v8; // esi
-  uint32_t ppTpl; // [esp+4h] [ebp-4h] BYREF
+  uint32_t EtcAddr;
+  uint32_t etcAddr;
+  uint32_t etcAddr2;
+  cEmDoor *emDoor;
+  cEmDoor *emDoor2;
+  uint32_t ppTpl;
 
   EtcAddr = GetEtcAddr(addr, "et13.eff");
   EspDataLoad(EtcAddr, 0x6Bu, ESP_DATALOAD_MULTI_OK);
-  v4 = GetEtcAddr(addr, "obm2b.eff");
-  EspDataLoad(v4, 0xCDu, ESP_DATALOAD_MULTI_OK);
-  v5 = GetEtcAddr(addr, "et1300.bin");
+  etcAddr = GetEtcAddr(addr, "obm2b.eff");
+  EspDataLoad(etcAddr, 0xCDu, ESP_DATALOAD_MULTI_OK);
+  etcAddr2 = GetEtcAddr(addr, "et1300.bin");
   if ( EspGetEfmTplAddr(0xCu, &ppTpl) )
   {
-    v7 = SetDoor(v5, ppTpl, &pDat->position_1C, &pDat->rotation_10, 0, pDat->EtcModelNo_2);
-    v8 = v7;
-    if ( v7 )
+    emDoor = SetDoor(etcAddr2, ppTpl, &pDat->position_1C, &pDat->rotation_10, 0, pDat->EtcModelNo_2);
+    emDoor2 = emDoor;
+    if ( emDoor )
     {
-      cEmDoor::setEff(v7, 0x6Bu);
-      v8->setNoSuspend(v8, 1);
-      cEmDoor::setYarare(v8);
-      *pRet = v8;
+      cEmDoor::setEff(emDoor, 0x6Bu);
+      emDoor2->setNoSuspend(emDoor2, 1);
+      cEmDoor::setYarare(emDoor2);
+      *pRet = emDoor2;
       return 1;
     }
     else
@@ -1145,23 +1151,23 @@ BOOL __cdecl Et13_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 // 1.1.0 FO: 0x00218310 | RVA: 0x00218F10 | VA: 0x00618F10 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et14_init(uint32_t addr, ETS_DATA *pDat, cEmTorch **pRet)
+BOOL Et14_init(uint32_t addr, ETS_DATA *pDat, cEmTorch **pRet)
 {
-  uint32_t EtcAddr; // esi
-  uint32_t v4; // eax
-  cEmTorch *v5; // esi
-  uint32_t v7; // eax
+  uint32_t EtcAddr;
+  uint32_t etcAddr;
+  cEmTorch *emTorch;
+  uint32_t etcAddr2;
 
   EtcAddr = GetEtcAddr(addr, "et1400.bin");
-  v4 = GetEtcAddr(addr, "et1400.tpl");
-  v5 = SetTorch(EtcAddr, v4, &pDat->position_1C, &pDat->rotation_10, 0, pDat->EtcModelNo_2);
-  if ( v5 )
+  etcAddr = GetEtcAddr(addr, "et1400.tpl");
+  emTorch = SetTorch(EtcAddr, etcAddr, &pDat->position_1C, &pDat->rotation_10, 0, pDat->EtcModelNo_2);
+  if ( emTorch )
   {
-    v7 = GetEtcAddr(addr, "et14.eff");
-    EspDataLoad(v7, 0x6Cu, ESP_DATALOAD_MULTI_OK);
-    cEmTorch::setEff(v5, 0x6Cu);
-    v5->setNoSuspend(v5, 1);
-    *pRet = v5;
+    etcAddr2 = GetEtcAddr(addr, "et14.eff");
+    EspDataLoad(etcAddr2, 0x6Cu, ESP_DATALOAD_MULTI_OK);
+    cEmTorch::setEff(emTorch, 0x6Cu);
+    emTorch->setNoSuspend(emTorch, 1);
+    *pRet = emTorch;
     return 1;
   }
   else
@@ -1177,26 +1183,26 @@ BOOL __cdecl Et14_init(uint32_t addr, ETS_DATA *pDat, cEmTorch **pRet)
 // 1.1.0 FO: 0x002183D0 | RVA: 0x00218FD0 | VA: 0x00618FD0 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et16_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
+BOOL Et16_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 {
-  uint32_t EtcAddr; // esi
-  uint32_t v4; // eax
-  cEmDoor *v5; // esi
-  uint32_t v7; // eax
-  uint32_t v8; // eax
+  uint32_t EtcAddr;
+  uint32_t etcAddr;
+  cEmDoor *emDoor;
+  uint32_t etcAddr2;
+  uint32_t etcAddr3;
 
   EtcAddr = GetEtcAddr(addr, "et1600.bin");
-  v4 = GetEtcAddr(addr, "et1600.tpl");
-  v5 = SetDoor(EtcAddr, v4, &pDat->position_1C, &pDat->rotation_10, 1u, pDat->EtcModelNo_2);
-  if ( v5 )
+  etcAddr = GetEtcAddr(addr, "et1600.tpl");
+  emDoor = SetDoor(EtcAddr, etcAddr, &pDat->position_1C, &pDat->rotation_10, 1u, pDat->EtcModelNo_2);
+  if ( emDoor )
   {
-    v7 = GetEtcAddr(addr, "et16.eff");
-    EspDataLoad(v7, 0x6Eu, ESP_DATALOAD_MULTI_OK);
-    v8 = GetEtcAddr(addr, "obm2b.eff");
-    EspDataLoad(v8, 0xCDu, ESP_DATALOAD_MULTI_OK);
-    cEmDoor::setEff(v5, 0x6Eu);
-    v5->setNoSuspend(v5, 1);
-    *pRet = v5;
+    etcAddr2 = GetEtcAddr(addr, "et16.eff");
+    EspDataLoad(etcAddr2, 0x6Eu, ESP_DATALOAD_MULTI_OK);
+    etcAddr3 = GetEtcAddr(addr, "obm2b.eff");
+    EspDataLoad(etcAddr3, 0xCDu, ESP_DATALOAD_MULTI_OK);
+    cEmDoor::setEff(emDoor, 0x6Eu);
+    emDoor->setNoSuspend(emDoor, 1);
+    *pRet = emDoor;
     return 1;
   }
   else
@@ -1212,26 +1218,26 @@ BOOL __cdecl Et16_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 // 1.1.0 FO: 0x002184B0 | RVA: 0x002190B0 | VA: 0x006190B0 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et17_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
+BOOL Et17_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 {
-  uint32_t EtcAddr; // esi
-  uint32_t v4; // eax
-  cEmDoor *v5; // esi
-  uint32_t v7; // eax
-  uint32_t v8; // eax
+  uint32_t EtcAddr;
+  uint32_t etcAddr;
+  cEmDoor *emDoor;
+  uint32_t etcAddr2;
+  uint32_t etcAddr3;
 
   EtcAddr = GetEtcAddr(addr, "et1700.bin");
-  v4 = GetEtcAddr(addr, "et1700.tpl");
-  v5 = SetDoor(EtcAddr, v4, &pDat->position_1C, &pDat->rotation_10, 1u, pDat->EtcModelNo_2);
-  if ( v5 )
+  etcAddr = GetEtcAddr(addr, "et1700.tpl");
+  emDoor = SetDoor(EtcAddr, etcAddr, &pDat->position_1C, &pDat->rotation_10, 1u, pDat->EtcModelNo_2);
+  if ( emDoor )
   {
-    v7 = GetEtcAddr(addr, "et17.eff");
-    EspDataLoad(v7, 0x6Fu, ESP_DATALOAD_MULTI_OK);
-    v8 = GetEtcAddr(addr, "obm2b.eff");
-    EspDataLoad(v8, 0xCDu, ESP_DATALOAD_MULTI_OK);
-    cEmDoor::setEff(v5, 0x6Fu);
-    v5->setNoSuspend(v5, 1);
-    *pRet = v5;
+    etcAddr2 = GetEtcAddr(addr, "et17.eff");
+    EspDataLoad(etcAddr2, 0x6Fu, ESP_DATALOAD_MULTI_OK);
+    etcAddr3 = GetEtcAddr(addr, "obm2b.eff");
+    EspDataLoad(etcAddr3, 0xCDu, ESP_DATALOAD_MULTI_OK);
+    cEmDoor::setEff(emDoor, 0x6Fu);
+    emDoor->setNoSuspend(emDoor, 1);
+    *pRet = emDoor;
     return 1;
   }
   else
@@ -1247,30 +1253,30 @@ BOOL __cdecl Et17_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 // 1.1.0 FO: 0x00218590 | RVA: 0x00219190 | VA: 0x00619190 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et18_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
+BOOL Et18_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 {
-  uint32_t EtcAddr; // eax
-  uint32_t v4; // eax
-  uint32_t v5; // esi
-  cEmDoor *v7; // eax
-  cEmDoor *v8; // esi
-  uint32_t ppTpl; // [esp+4h] [ebp-4h] BYREF
+  uint32_t EtcAddr;
+  uint32_t etcAddr;
+  uint32_t etcAddr2;
+  cEmDoor *emDoor;
+  cEmDoor *emDoor2;
+  uint32_t ppTpl;
 
   EtcAddr = GetEtcAddr(addr, "et18.eff");
   EspDataLoad(EtcAddr, 0x70u, ESP_DATALOAD_MULTI_OK);
-  v4 = GetEtcAddr(addr, "obm2b.eff");
-  EspDataLoad(v4, 0xCDu, ESP_DATALOAD_MULTI_OK);
-  v5 = GetEtcAddr(addr, "et1800.bin");
+  etcAddr = GetEtcAddr(addr, "obm2b.eff");
+  EspDataLoad(etcAddr, 0xCDu, ESP_DATALOAD_MULTI_OK);
+  etcAddr2 = GetEtcAddr(addr, "et1800.bin");
   if ( EspGetEfmTplAddr(0x1Eu, &ppTpl) )
   {
-    v7 = SetDoor(v5, ppTpl, &pDat->position_1C, &pDat->rotation_10, 0, pDat->EtcModelNo_2);
-    v8 = v7;
-    if ( v7 )
+    emDoor = SetDoor(etcAddr2, ppTpl, &pDat->position_1C, &pDat->rotation_10, 0, pDat->EtcModelNo_2);
+    emDoor2 = emDoor;
+    if ( emDoor )
     {
-      cEmDoor::setEff(v7, 0x70u);
-      v8->setNoSuspend(v8, 1);
-      cEmDoor::setYarare(v8);
-      *pRet = v8;
+      cEmDoor::setEff(emDoor, 0x70u);
+      emDoor2->setNoSuspend(emDoor2, 1);
+      cEmDoor::setYarare(emDoor2);
+      *pRet = emDoor2;
       return 1;
     }
     else
@@ -1292,23 +1298,23 @@ BOOL __cdecl Et18_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 // 1.1.0 FO: 0x002186A0 | RVA: 0x002192A0 | VA: 0x006192A0 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et19_init(uint32_t addr, ETS_DATA *pDat, cEmTorch **pRet)
+BOOL Et19_init(uint32_t addr, ETS_DATA *pDat, cEmTorch **pRet)
 {
-  uint32_t EtcAddr; // esi
-  uint32_t v4; // eax
-  cEmTorch *v5; // esi
-  uint32_t v7; // eax
+  uint32_t EtcAddr;
+  uint32_t etcAddr;
+  cEmTorch *emTorch;
+  uint32_t etcAddr2;
 
   EtcAddr = GetEtcAddr(addr, "et1400.bin");
-  v4 = GetEtcAddr(addr, "et1400.tpl");
-  v5 = SetTorch(EtcAddr, v4, &pDat->position_1C, &pDat->rotation_10, 0, pDat->EtcModelNo_2);
-  if ( v5 )
+  etcAddr = GetEtcAddr(addr, "et1400.tpl");
+  emTorch = SetTorch(EtcAddr, etcAddr, &pDat->position_1C, &pDat->rotation_10, 0, pDat->EtcModelNo_2);
+  if ( emTorch )
   {
-    v7 = GetEtcAddr(addr, "et19.eff");
-    EspDataLoad(v7, 0x71u, ESP_DATALOAD_MULTI_OK);
-    cEmTorch::setEff(v5, 0x71u);
-    v5->setNoSuspend(v5, 1);
-    *pRet = v5;
+    etcAddr2 = GetEtcAddr(addr, "et19.eff");
+    EspDataLoad(etcAddr2, 0x71u, ESP_DATALOAD_MULTI_OK);
+    cEmTorch::setEff(emTorch, 0x71u);
+    emTorch->setNoSuspend(emTorch, 1);
+    *pRet = emTorch;
     return 1;
   }
   else
@@ -1324,23 +1330,23 @@ BOOL __cdecl Et19_init(uint32_t addr, ETS_DATA *pDat, cEmTorch **pRet)
 // 1.1.0 FO: 0x00218760 | RVA: 0x00219360 | VA: 0x00619360 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et1a_init(uint32_t addr, ETS_DATA *pDat, cEmItem **pRet)
+BOOL Et1a_init(uint32_t addr, ETS_DATA *pDat, cEmItem **pRet)
 {
-  uint32_t EtcAddr; // esi
-  uint32_t v4; // eax
-  cEmItem *v5; // esi
-  uint32_t v7; // eax
+  uint32_t EtcAddr;
+  uint32_t etcAddr;
+  cEmItem *emItem;
+  uint32_t etcAddr2;
 
   EtcAddr = GetEtcAddr(addr, "et1a00.bin");
-  v4 = GetEtcAddr(addr, "et1a00.tpl");
-  v5 = SetEmItem(EtcAddr, v4, &pDat->position_1C, &pDat->rotation_10, 1u, pDat->EtcModelNo_2);
-  if ( v5 )
+  etcAddr = GetEtcAddr(addr, "et1a00.tpl");
+  emItem = SetEmItem(EtcAddr, etcAddr, &pDat->position_1C, &pDat->rotation_10, 1u, pDat->EtcModelNo_2);
+  if ( emItem )
   {
-    v7 = GetEtcAddr(addr, "et1a.eff");
-    EspDataLoad(v7, 0x72u, ESP_DATALOAD_MULTI_OK);
-    cEmItem::setEff(v5, 0x72u);
-    v5->setNoSuspend(v5, 1);
-    *pRet = v5;
+    etcAddr2 = GetEtcAddr(addr, "et1a.eff");
+    EspDataLoad(etcAddr2, 0x72u, ESP_DATALOAD_MULTI_OK);
+    cEmItem::setEff(emItem, 0x72u);
+    emItem->setNoSuspend(emItem, 1);
+    *pRet = emItem;
     return 1;
   }
   else
@@ -1356,22 +1362,22 @@ BOOL __cdecl Et1a_init(uint32_t addr, ETS_DATA *pDat, cEmItem **pRet)
 // 1.1.0 FO: 0x00218820 | RVA: 0x00219420 | VA: 0x00619420 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et1b_init(uint32_t addr, ETS_DATA *pDat, cEmBarred **pRet)
+BOOL Et1b_init(uint32_t addr, ETS_DATA *pDat, cEmBarred **pRet)
 {
-  cModelData *EtcAddr; // esi
-  uint32_t v4; // eax
-  cEmBarred *v5; // esi
-  uint32_t v7; // eax
+  cModelData *EtcAddr;
+  uint32_t etcAddr;
+  cEmBarred *emBarred;
+  uint32_t etcAddr2;
 
   EtcAddr = (cModelData *)GetEtcAddr(addr, "et1b00.bin");
-  v4 = GetEtcAddr(addr, "et1b00.tpl");
-  v5 = SetEmBarred(EtcAddr, v4, &pDat->position_1C, &pDat->rotation_10, pDat->EtcModelNo_2, 0);
-  if ( v5 )
+  etcAddr = GetEtcAddr(addr, "et1b00.tpl");
+  emBarred = SetEmBarred(EtcAddr, etcAddr, &pDat->position_1C, &pDat->rotation_10, pDat->EtcModelNo_2, 0);
+  if ( emBarred )
   {
-    v7 = GetEtcAddr(addr, "et0f.eff");
-    EspDataLoad(v7, 0x67u, ESP_DATALOAD_MULTI_OK);
-    cEmBarred::setEff(v5, 0x67u);
-    *pRet = v5;
+    etcAddr2 = GetEtcAddr(addr, "et0f.eff");
+    EspDataLoad(etcAddr2, 0x67u, ESP_DATALOAD_MULTI_OK);
+    cEmBarred::setEff(emBarred, 0x67u);
+    *pRet = emBarred;
     return 1;
   }
   else
@@ -1387,23 +1393,23 @@ BOOL __cdecl Et1b_init(uint32_t addr, ETS_DATA *pDat, cEmBarred **pRet)
 // 1.1.0 FO: 0x002188D0 | RVA: 0x002194D0 | VA: 0x006194D0 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et1c_init(uint32_t addr, ETS_DATA *pDat, cEmTorch **pRet)
+BOOL Et1c_init(uint32_t addr, ETS_DATA *pDat, cEmTorch **pRet)
 {
-  uint32_t EtcAddr; // esi
-  uint32_t v4; // eax
-  cEmTorch *v5; // esi
-  uint32_t v7; // eax
+  uint32_t EtcAddr;
+  uint32_t etcAddr;
+  cEmTorch *emTorch;
+  uint32_t etcAddr2;
 
   EtcAddr = GetEtcAddr(addr, "et1c00.bin");
-  v4 = GetEtcAddr(addr, "et1c00.tpl");
-  v5 = SetTorch(EtcAddr, v4, &pDat->position_1C, &pDat->rotation_10, 2u, pDat->EtcModelNo_2);
-  if ( v5 )
+  etcAddr = GetEtcAddr(addr, "et1c00.tpl");
+  emTorch = SetTorch(EtcAddr, etcAddr, &pDat->position_1C, &pDat->rotation_10, 2u, pDat->EtcModelNo_2);
+  if ( emTorch )
   {
-    v7 = GetEtcAddr(addr, "et1c.eff");
-    EspDataLoad(v7, 0x74u, ESP_DATALOAD_MULTI_OK);
-    cEmTorch::setEff(v5, 0x74u);
-    v5->setNoSuspend(v5, 1);
-    *pRet = v5;
+    etcAddr2 = GetEtcAddr(addr, "et1c.eff");
+    EspDataLoad(etcAddr2, 0x74u, ESP_DATALOAD_MULTI_OK);
+    cEmTorch::setEff(emTorch, 0x74u);
+    emTorch->setNoSuspend(emTorch, 1);
+    *pRet = emTorch;
     return 1;
   }
   else
@@ -1419,26 +1425,26 @@ BOOL __cdecl Et1c_init(uint32_t addr, ETS_DATA *pDat, cEmTorch **pRet)
 // 1.1.0 FO: 0x00218990 | RVA: 0x00219590 | VA: 0x00619590 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et1e_init(uint32_t addr, ETS_DATA *pDat, cEmBox **pRet)
+BOOL Et1e_init(uint32_t addr, ETS_DATA *pDat, cEmBox **pRet)
 {
-  uint32_t EtcAddr; // eax
-  uint32_t v4; // esi
-  cEmBox *v6; // eax
-  cEmBox *v7; // esi
-  uint32_t ppTpl; // [esp+4h] [ebp-4h] BYREF
+  uint32_t EtcAddr;
+  uint32_t etcAddr;
+  cEmBox *emBox;
+  cEmBox *emBox2;
+  uint32_t ppTpl;
 
   EtcAddr = GetEtcAddr(addr, "et11.eff");
   EspDataLoad(EtcAddr, 0x69u, ESP_DATALOAD_MULTI_OK);
-  v4 = GetEtcAddr(addr, "et1e00.bin");
+  etcAddr = GetEtcAddr(addr, "et1e00.bin");
   if ( EspGetEfmTplAddr(9u, &ppTpl) )
   {
-    v6 = SetBox(v4, ppTpl, &pDat->position_1C, &pDat->rotation_10, 5u, pDat->EtcModelNo_2);
-    v7 = v6;
-    if ( v6 )
+    emBox = SetBox(etcAddr, ppTpl, &pDat->position_1C, &pDat->rotation_10, 5u, pDat->EtcModelNo_2);
+    emBox2 = emBox;
+    if ( emBox )
     {
-      cEmBox::setEff(v6, 0x69u);
-      v7->setNoSuspend(v7, 1);
-      *pRet = v7;
+      cEmBox::setEff(emBox, 0x69u);
+      emBox2->setNoSuspend(emBox2, 1);
+      *pRet = emBox2;
       return 1;
     }
     else
@@ -1460,25 +1466,25 @@ BOOL __cdecl Et1e_init(uint32_t addr, ETS_DATA *pDat, cEmBox **pRet)
 // 1.1.0 FO: 0x00218A70 | RVA: 0x00219670 | VA: 0x00619670 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et1f_init(uint32_t addr, ETS_DATA *pDat, cEmBox **pRet)
+BOOL Et1f_init(uint32_t addr, ETS_DATA *pDat, cEmBox **pRet)
 {
-  uint32_t EtcAddr; // eax
-  uint32_t v4; // edi
-  uint32_t v5; // eax
-  cEmBox *v6; // eax
-  cEmBox *v7; // esi
+  uint32_t EtcAddr;
+  uint32_t etcAddr;
+  uint32_t etcAddr2;
+  cEmBox *emBox;
+  cEmBox *emBox2;
 
   EtcAddr = GetEtcAddr(addr, "et1f.eff");
   EspDataLoad(EtcAddr, 0x77u, ESP_DATALOAD_MULTI_OK);
-  v4 = GetEtcAddr(addr, "et1f00.bin");
-  v5 = GetEtcAddr(addr, "et1f00.tpl");
-  v6 = SetBox(v4, v5, &pDat->position_1C, &pDat->rotation_10, 4u, pDat->EtcModelNo_2);
-  v7 = v6;
-  if ( v6 )
+  etcAddr = GetEtcAddr(addr, "et1f00.bin");
+  etcAddr2 = GetEtcAddr(addr, "et1f00.tpl");
+  emBox = SetBox(etcAddr, etcAddr2, &pDat->position_1C, &pDat->rotation_10, 4u, pDat->EtcModelNo_2);
+  emBox2 = emBox;
+  if ( emBox )
   {
-    cEmBox::setEff(v6, 0x77u);
-    v7->setNoSuspend(v7, 1);
-    *pRet = v7;
+    cEmBox::setEff(emBox, 0x77u);
+    emBox2->setNoSuspend(emBox2, 1);
+    *pRet = emBox2;
     return 1;
   }
   else
@@ -1494,30 +1500,30 @@ BOOL __cdecl Et1f_init(uint32_t addr, ETS_DATA *pDat, cEmBox **pRet)
 // 1.1.0 FO: 0x00218B30 | RVA: 0x00219730 | VA: 0x00619730 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et20_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
+BOOL Et20_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 {
-  uint32_t EtcAddr; // eax
-  uint32_t v4; // eax
-  uint32_t v5; // esi
-  cEmDoor *v7; // eax
-  cEmDoor *v8; // esi
-  uint32_t ppTpl; // [esp+4h] [ebp-4h] BYREF
+  uint32_t EtcAddr;
+  uint32_t etcAddr;
+  uint32_t etcAddr2;
+  cEmDoor *emDoor;
+  cEmDoor *emDoor2;
+  uint32_t ppTpl;
 
   EtcAddr = GetEtcAddr(addr, "et20.eff");
   EspDataLoad(EtcAddr, 0x78u, ESP_DATALOAD_MULTI_OK);
-  v4 = GetEtcAddr(addr, "obm2b.eff");
-  EspDataLoad(v4, 0xCDu, ESP_DATALOAD_MULTI_OK);
-  v5 = GetEtcAddr(addr, "et2000.bin");
+  etcAddr = GetEtcAddr(addr, "obm2b.eff");
+  EspDataLoad(etcAddr, 0xCDu, ESP_DATALOAD_MULTI_OK);
+  etcAddr2 = GetEtcAddr(addr, "et2000.bin");
   if ( EspGetEfmTplAddr(0x27u, &ppTpl) )
   {
-    v7 = SetDoor(v5, ppTpl, &pDat->position_1C, &pDat->rotation_10, 0, pDat->EtcModelNo_2);
-    v8 = v7;
-    if ( v7 )
+    emDoor = SetDoor(etcAddr2, ppTpl, &pDat->position_1C, &pDat->rotation_10, 0, pDat->EtcModelNo_2);
+    emDoor2 = emDoor;
+    if ( emDoor )
     {
-      cEmDoor::setEff(v7, 0x78u);
-      v8->setNoSuspend(v8, 1);
-      cEmDoor::setYarare(v8);
-      *pRet = v8;
+      cEmDoor::setEff(emDoor, 0x78u);
+      emDoor2->setNoSuspend(emDoor2, 1);
+      cEmDoor::setYarare(emDoor2);
+      *pRet = emDoor2;
       return 1;
     }
     else
@@ -1539,26 +1545,26 @@ BOOL __cdecl Et20_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 // 1.1.0 FO: 0x00218C40 | RVA: 0x00219840 | VA: 0x00619840 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et21_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
+BOOL Et21_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 {
-  uint32_t EtcAddr; // esi
-  uint32_t v4; // eax
-  cEmDoor *v5; // esi
-  uint32_t v7; // eax
-  uint32_t v8; // eax
+  uint32_t EtcAddr;
+  uint32_t etcAddr;
+  cEmDoor *emDoor;
+  uint32_t etcAddr2;
+  uint32_t etcAddr3;
 
   EtcAddr = GetEtcAddr(addr, "et2100.bin");
-  v4 = GetEtcAddr(addr, "et2100.tpl");
-  v5 = SetDoor(EtcAddr, v4, &pDat->position_1C, &pDat->rotation_10, 1u, pDat->EtcModelNo_2);
-  if ( v5 )
+  etcAddr = GetEtcAddr(addr, "et2100.tpl");
+  emDoor = SetDoor(EtcAddr, etcAddr, &pDat->position_1C, &pDat->rotation_10, 1u, pDat->EtcModelNo_2);
+  if ( emDoor )
   {
-    v7 = GetEtcAddr(addr, "et21.eff");
-    EspDataLoad(v7, 0x79u, ESP_DATALOAD_MULTI_OK);
-    v8 = GetEtcAddr(addr, "obm2b.eff");
-    EspDataLoad(v8, 0xCDu, ESP_DATALOAD_MULTI_OK);
-    cEmDoor::setEff(v5, 0x79u);
-    v5->setNoSuspend(v5, 1);
-    *pRet = v5;
+    etcAddr2 = GetEtcAddr(addr, "et21.eff");
+    EspDataLoad(etcAddr2, 0x79u, ESP_DATALOAD_MULTI_OK);
+    etcAddr3 = GetEtcAddr(addr, "obm2b.eff");
+    EspDataLoad(etcAddr3, 0xCDu, ESP_DATALOAD_MULTI_OK);
+    cEmDoor::setEff(emDoor, 0x79u);
+    emDoor->setNoSuspend(emDoor, 1);
+    *pRet = emDoor;
     return 1;
   }
   else
@@ -1574,30 +1580,30 @@ BOOL __cdecl Et21_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 // 1.1.0 FO: 0x00218D20 | RVA: 0x00219920 | VA: 0x00619920 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et22_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
+BOOL Et22_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 {
-  uint32_t EtcAddr; // eax
-  uint32_t v4; // eax
-  uint32_t v5; // esi
-  cEmDoor *v7; // eax
-  cEmDoor *v8; // esi
-  uint32_t ppTpl; // [esp+4h] [ebp-4h] BYREF
+  uint32_t EtcAddr;
+  uint32_t etcAddr;
+  uint32_t etcAddr2;
+  cEmDoor *emDoor;
+  cEmDoor *emDoor2;
+  uint32_t ppTpl;
 
   EtcAddr = GetEtcAddr(addr, "et22.eff");
   EspDataLoad(EtcAddr, 0x7Au, ESP_DATALOAD_MULTI_OK);
-  v4 = GetEtcAddr(addr, "obm2b.eff");
-  EspDataLoad(v4, 0xCDu, ESP_DATALOAD_MULTI_OK);
-  v5 = GetEtcAddr(addr, "et2200.bin");
+  etcAddr = GetEtcAddr(addr, "obm2b.eff");
+  EspDataLoad(etcAddr, 0xCDu, ESP_DATALOAD_MULTI_OK);
+  etcAddr2 = GetEtcAddr(addr, "et2200.bin");
   if ( EspGetEfmTplAddr(0x2Cu, &ppTpl) )
   {
-    v7 = SetDoor(v5, ppTpl, &pDat->position_1C, &pDat->rotation_10, 0, pDat->EtcModelNo_2);
-    v8 = v7;
-    if ( v7 )
+    emDoor = SetDoor(etcAddr2, ppTpl, &pDat->position_1C, &pDat->rotation_10, 0, pDat->EtcModelNo_2);
+    emDoor2 = emDoor;
+    if ( emDoor )
     {
-      cEmDoor::setEff(v7, 0x7Au);
-      v8->setNoSuspend(v8, 1);
-      cEmDoor::setYarare(v8);
-      *pRet = v8;
+      cEmDoor::setEff(emDoor, 0x7Au);
+      emDoor2->setNoSuspend(emDoor2, 1);
+      cEmDoor::setYarare(emDoor2);
+      *pRet = emDoor2;
       return 1;
     }
     else
@@ -1619,26 +1625,26 @@ BOOL __cdecl Et22_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 // 1.1.0 FO: 0x00218E30 | RVA: 0x00219A30 | VA: 0x00619A30 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et23_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
+BOOL Et23_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 {
-  uint32_t EtcAddr; // esi
-  uint32_t v4; // eax
-  cEmDoor *v5; // esi
-  uint32_t v7; // eax
-  uint32_t v8; // eax
+  uint32_t EtcAddr;
+  uint32_t etcAddr;
+  cEmDoor *emDoor;
+  uint32_t etcAddr2;
+  uint32_t etcAddr3;
 
   EtcAddr = GetEtcAddr(addr, "et2300.bin");
-  v4 = GetEtcAddr(addr, "et2300.tpl");
-  v5 = SetDoor(EtcAddr, v4, &pDat->position_1C, &pDat->rotation_10, 2u, pDat->EtcModelNo_2);
-  if ( v5 )
+  etcAddr = GetEtcAddr(addr, "et2300.tpl");
+  emDoor = SetDoor(EtcAddr, etcAddr, &pDat->position_1C, &pDat->rotation_10, 2u, pDat->EtcModelNo_2);
+  if ( emDoor )
   {
-    v7 = GetEtcAddr(addr, "et23.eff");
-    EspDataLoad(v7, 0x7Bu, ESP_DATALOAD_MULTI_OK);
-    v8 = GetEtcAddr(addr, "obm2b.eff");
-    EspDataLoad(v8, 0xCDu, ESP_DATALOAD_MULTI_OK);
-    cEmDoor::setEff(v5, 0x7Bu);
-    v5->setNoSuspend(v5, 1);
-    *pRet = v5;
+    etcAddr2 = GetEtcAddr(addr, "et23.eff");
+    EspDataLoad(etcAddr2, 0x7Bu, ESP_DATALOAD_MULTI_OK);
+    etcAddr3 = GetEtcAddr(addr, "obm2b.eff");
+    EspDataLoad(etcAddr3, 0xCDu, ESP_DATALOAD_MULTI_OK);
+    cEmDoor::setEff(emDoor, 0x7Bu);
+    emDoor->setNoSuspend(emDoor, 1);
+    *pRet = emDoor;
     return 1;
   }
   else
@@ -1654,26 +1660,26 @@ BOOL __cdecl Et23_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 // 1.1.0 FO: 0x00218F10 | RVA: 0x00219B10 | VA: 0x00619B10 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et24_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
+BOOL Et24_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 {
-  uint32_t EtcAddr; // esi
-  uint32_t v4; // eax
-  cEmDoor *v5; // esi
-  uint32_t v7; // eax
-  uint32_t v8; // eax
+  uint32_t EtcAddr;
+  uint32_t etcAddr;
+  cEmDoor *emDoor;
+  uint32_t etcAddr2;
+  uint32_t etcAddr3;
 
   EtcAddr = GetEtcAddr(addr, "et2400.bin");
-  v4 = GetEtcAddr(addr, "et2400.tpl");
-  v5 = SetDoor(EtcAddr, v4, &pDat->position_1C, &pDat->rotation_10, 1u, pDat->EtcModelNo_2);
-  if ( v5 )
+  etcAddr = GetEtcAddr(addr, "et2400.tpl");
+  emDoor = SetDoor(EtcAddr, etcAddr, &pDat->position_1C, &pDat->rotation_10, 1u, pDat->EtcModelNo_2);
+  if ( emDoor )
   {
-    v7 = GetEtcAddr(addr, "et24.eff");
-    EspDataLoad(v7, 0x7Cu, ESP_DATALOAD_MULTI_OK);
-    v8 = GetEtcAddr(addr, "obm2b.eff");
-    EspDataLoad(v8, 0xCDu, ESP_DATALOAD_MULTI_OK);
-    cEmDoor::setEff(v5, 0x7Cu);
-    v5->setNoSuspend(v5, 1);
-    *pRet = v5;
+    etcAddr2 = GetEtcAddr(addr, "et24.eff");
+    EspDataLoad(etcAddr2, 0x7Cu, ESP_DATALOAD_MULTI_OK);
+    etcAddr3 = GetEtcAddr(addr, "obm2b.eff");
+    EspDataLoad(etcAddr3, 0xCDu, ESP_DATALOAD_MULTI_OK);
+    cEmDoor::setEff(emDoor, 0x7Cu);
+    emDoor->setNoSuspend(emDoor, 1);
+    *pRet = emDoor;
     return 1;
   }
   else
@@ -1689,22 +1695,22 @@ BOOL __cdecl Et24_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 // 1.1.0 FO: 0x00218FF0 | RVA: 0x00219BF0 | VA: 0x00619BF0 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et26_init(uint32_t addr, ETS_DATA *pDat, cEmBarred **pRet)
+BOOL Et26_init(uint32_t addr, ETS_DATA *pDat, cEmBarred **pRet)
 {
-  cModelData *EtcAddr; // esi
-  uint32_t v4; // eax
-  cEmBarred *v5; // esi
-  uint32_t v7; // eax
+  cModelData *EtcAddr;
+  uint32_t etcAddr;
+  cEmBarred *emBarred;
+  uint32_t etcAddr2;
 
   EtcAddr = (cModelData *)GetEtcAddr(addr, "et2600.bin");
-  v4 = GetEtcAddr(addr, "et2600.tpl");
-  v5 = SetEmBarred(EtcAddr, v4, &pDat->position_1C, &pDat->rotation_10, pDat->EtcModelNo_2, 2u);
-  if ( v5 )
+  etcAddr = GetEtcAddr(addr, "et2600.tpl");
+  emBarred = SetEmBarred(EtcAddr, etcAddr, &pDat->position_1C, &pDat->rotation_10, pDat->EtcModelNo_2, 2u);
+  if ( emBarred )
   {
-    v7 = GetEtcAddr(addr, "et0f.eff");
-    EspDataLoad(v7, 0x67u, ESP_DATALOAD_MULTI_OK);
-    cEmBarred::setEff(v5, 0x67u);
-    *pRet = v5;
+    etcAddr2 = GetEtcAddr(addr, "et0f.eff");
+    EspDataLoad(etcAddr2, 0x67u, ESP_DATALOAD_MULTI_OK);
+    cEmBarred::setEff(emBarred, 0x67u);
+    *pRet = emBarred;
     return 1;
   }
   else
@@ -1720,26 +1726,26 @@ BOOL __cdecl Et26_init(uint32_t addr, ETS_DATA *pDat, cEmBarred **pRet)
 // 1.1.0 FO: 0x002190A0 | RVA: 0x00219CA0 | VA: 0x00619CA0 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et27_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
+BOOL Et27_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 {
-  uint32_t EtcAddr; // esi
-  uint32_t v4; // eax
-  cEmDoor *v5; // esi
-  uint32_t v7; // eax
-  uint32_t v8; // eax
+  uint32_t EtcAddr;
+  uint32_t etcAddr;
+  cEmDoor *emDoor;
+  uint32_t etcAddr2;
+  uint32_t etcAddr3;
 
   EtcAddr = GetEtcAddr(addr, "et2700.bin");
-  v4 = GetEtcAddr(addr, "et2700.tpl");
-  v5 = SetDoor(EtcAddr, v4, &pDat->position_1C, &pDat->rotation_10, 6u, pDat->EtcModelNo_2);
-  if ( v5 )
+  etcAddr = GetEtcAddr(addr, "et2700.tpl");
+  emDoor = SetDoor(EtcAddr, etcAddr, &pDat->position_1C, &pDat->rotation_10, 6u, pDat->EtcModelNo_2);
+  if ( emDoor )
   {
-    v7 = GetEtcAddr(addr, "et27.eff");
-    EspDataLoad(v7, 0x7Fu, ESP_DATALOAD_MULTI_OK);
-    v8 = GetEtcAddr(addr, "obm2b.eff");
-    EspDataLoad(v8, 0xCDu, ESP_DATALOAD_MULTI_OK);
-    cEmDoor::setEff(v5, 0x7Fu);
-    v5->setNoSuspend(v5, 1);
-    *pRet = v5;
+    etcAddr2 = GetEtcAddr(addr, "et27.eff");
+    EspDataLoad(etcAddr2, 0x7Fu, ESP_DATALOAD_MULTI_OK);
+    etcAddr3 = GetEtcAddr(addr, "obm2b.eff");
+    EspDataLoad(etcAddr3, 0xCDu, ESP_DATALOAD_MULTI_OK);
+    cEmDoor::setEff(emDoor, 0x7Fu);
+    emDoor->setNoSuspend(emDoor, 1);
+    *pRet = emDoor;
     return 1;
   }
   else
@@ -1755,22 +1761,22 @@ BOOL __cdecl Et27_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 // 1.1.0 FO: 0x00219180 | RVA: 0x00219D80 | VA: 0x00619D80 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et28_init(uint32_t addr, ETS_DATA *pDat, cEmBarred **pRet)
+BOOL Et28_init(uint32_t addr, ETS_DATA *pDat, cEmBarred **pRet)
 {
-  cModelData *EtcAddr; // esi
-  uint32_t v4; // eax
-  cEmBarred *v5; // esi
-  uint32_t v7; // eax
+  cModelData *EtcAddr;
+  uint32_t etcAddr;
+  cEmBarred *emBarred;
+  uint32_t etcAddr2;
 
   EtcAddr = (cModelData *)GetEtcAddr(addr, "et2800.bin");
-  v4 = GetEtcAddr(addr, "et2800.tpl");
-  v5 = SetEmBarred(EtcAddr, v4, &pDat->position_1C, &pDat->rotation_10, pDat->EtcModelNo_2, 3u);
-  if ( v5 )
+  etcAddr = GetEtcAddr(addr, "et2800.tpl");
+  emBarred = SetEmBarred(EtcAddr, etcAddr, &pDat->position_1C, &pDat->rotation_10, pDat->EtcModelNo_2, 3u);
+  if ( emBarred )
   {
-    v7 = GetEtcAddr(addr, "et0f.eff");
-    EspDataLoad(v7, 0x67u, ESP_DATALOAD_MULTI_OK);
-    cEmBarred::setEff(v5, 0x67u);
-    *pRet = v5;
+    etcAddr2 = GetEtcAddr(addr, "et0f.eff");
+    EspDataLoad(etcAddr2, 0x67u, ESP_DATALOAD_MULTI_OK);
+    cEmBarred::setEff(emBarred, 0x67u);
+    *pRet = emBarred;
     return 1;
   }
   else
@@ -1786,26 +1792,26 @@ BOOL __cdecl Et28_init(uint32_t addr, ETS_DATA *pDat, cEmBarred **pRet)
 // 1.1.0 FO: 0x00219230 | RVA: 0x00219E30 | VA: 0x00619E30 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et2a_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
+BOOL Et2a_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 {
-  uint32_t EtcAddr; // esi
-  uint32_t v4; // eax
-  cEmDoor *v5; // esi
-  uint32_t v7; // eax
-  uint32_t v8; // eax
+  uint32_t EtcAddr;
+  uint32_t etcAddr;
+  cEmDoor *emDoor;
+  uint32_t etcAddr2;
+  uint32_t etcAddr3;
 
   EtcAddr = GetEtcAddr(addr, "et2a00.bin");
-  v4 = GetEtcAddr(addr, "et2a00.tpl");
-  v5 = SetDoor(EtcAddr, v4, &pDat->position_1C, &pDat->rotation_10, 1u, pDat->EtcModelNo_2);
-  if ( v5 )
+  etcAddr = GetEtcAddr(addr, "et2a00.tpl");
+  emDoor = SetDoor(EtcAddr, etcAddr, &pDat->position_1C, &pDat->rotation_10, 1u, pDat->EtcModelNo_2);
+  if ( emDoor )
   {
-    v7 = GetEtcAddr(addr, "et0d.eff");
-    EspDataLoad(v7, 0x82u, ESP_DATALOAD_MULTI_OK);
-    v8 = GetEtcAddr(addr, "obm2b.eff");
-    EspDataLoad(v8, 0xCDu, ESP_DATALOAD_MULTI_OK);
-    cEmDoor::setEff(v5, 0x82u);
-    v5->setNoSuspend(v5, 1);
-    *pRet = v5;
+    etcAddr2 = GetEtcAddr(addr, "et0d.eff");
+    EspDataLoad(etcAddr2, 0x82u, ESP_DATALOAD_MULTI_OK);
+    etcAddr3 = GetEtcAddr(addr, "obm2b.eff");
+    EspDataLoad(etcAddr3, 0xCDu, ESP_DATALOAD_MULTI_OK);
+    cEmDoor::setEff(emDoor, 0x82u);
+    emDoor->setNoSuspend(emDoor, 1);
+    *pRet = emDoor;
     return 1;
   }
   else
@@ -1821,26 +1827,26 @@ BOOL __cdecl Et2a_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 // 1.1.0 FO: 0x00219310 | RVA: 0x00219F10 | VA: 0x00619F10 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et2b_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
+BOOL Et2b_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 {
-  uint32_t EtcAddr; // esi
-  uint32_t v4; // eax
-  cEmDoor *v5; // esi
-  uint32_t v7; // eax
-  uint32_t v8; // eax
+  uint32_t EtcAddr;
+  uint32_t etcAddr;
+  cEmDoor *emDoor;
+  uint32_t etcAddr2;
+  uint32_t etcAddr3;
 
   EtcAddr = GetEtcAddr(addr, "et2b00.bin");
-  v4 = GetEtcAddr(addr, "et2b00.tpl");
-  v5 = SetDoor(EtcAddr, v4, &pDat->position_1C, &pDat->rotation_10, 1u, pDat->EtcModelNo_2);
-  if ( v5 )
+  etcAddr = GetEtcAddr(addr, "et2b00.tpl");
+  emDoor = SetDoor(EtcAddr, etcAddr, &pDat->position_1C, &pDat->rotation_10, 1u, pDat->EtcModelNo_2);
+  if ( emDoor )
   {
-    v7 = GetEtcAddr(addr, "et0d.eff");
-    EspDataLoad(v7, 0x83u, ESP_DATALOAD_MULTI_OK);
-    v8 = GetEtcAddr(addr, "obm2b.eff");
-    EspDataLoad(v8, 0xCDu, ESP_DATALOAD_MULTI_OK);
-    cEmDoor::setEff(v5, 0x83u);
-    v5->setNoSuspend(v5, 1);
-    *pRet = v5;
+    etcAddr2 = GetEtcAddr(addr, "et0d.eff");
+    EspDataLoad(etcAddr2, 0x83u, ESP_DATALOAD_MULTI_OK);
+    etcAddr3 = GetEtcAddr(addr, "obm2b.eff");
+    EspDataLoad(etcAddr3, 0xCDu, ESP_DATALOAD_MULTI_OK);
+    cEmDoor::setEff(emDoor, 0x83u);
+    emDoor->setNoSuspend(emDoor, 1);
+    *pRet = emDoor;
     return 1;
   }
   else
@@ -1856,26 +1862,26 @@ BOOL __cdecl Et2b_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 // 1.1.0 FO: 0x002193F0 | RVA: 0x00219FF0 | VA: 0x00619FF0 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et2d_init(uint32_t addr, ETS_DATA *pDat, cEmBarrel **pRet)
+BOOL Et2d_init(uint32_t addr, ETS_DATA *pDat, cEmBarrel **pRet)
 {
-  uint32_t EtcAddr; // eax
-  uint32_t v4; // esi
-  cEmBarrel *v6; // eax
-  cEmBarrel *v7; // esi
-  uint32_t ppTpl; // [esp+4h] [ebp-4h] BYREF
+  uint32_t EtcAddr;
+  uint32_t etcAddr;
+  cEmBarrel *emBarrel;
+  cEmBarrel *emBarrel2;
+  uint32_t ppTpl;
 
   EtcAddr = GetEtcAddr(addr, "et2d.eff");
   EspDataLoad(EtcAddr, 0x85u, ESP_DATALOAD_MULTI_OK);
-  v4 = GetEtcAddr(addr, "et2d00.bin");
+  etcAddr = GetEtcAddr(addr, "et2d00.bin");
   if ( EspGetEfmTplAddr(0x44u, &ppTpl) )
   {
-    v6 = SetBarrel(v4, ppTpl, &pDat->position_1C, &pDat->rotation_10, 2u, pDat->EtcModelNo_2);
-    v7 = v6;
-    if ( v6 )
+    emBarrel = SetBarrel(etcAddr, ppTpl, &pDat->position_1C, &pDat->rotation_10, 2u, pDat->EtcModelNo_2);
+    emBarrel2 = emBarrel;
+    if ( emBarrel )
     {
-      cEmBarrel::setEff(v6, 0x85u);
-      v7->setNoSuspend(v7, 1);
-      *pRet = v7;
+      cEmBarrel::setEff(emBarrel, 0x85u);
+      emBarrel2->setNoSuspend(emBarrel2, 1);
+      *pRet = emBarrel2;
       return 1;
     }
     else
@@ -1897,25 +1903,25 @@ BOOL __cdecl Et2d_init(uint32_t addr, ETS_DATA *pDat, cEmBarrel **pRet)
 // 1.1.0 FO: 0x002194E0 | RVA: 0x0021A0E0 | VA: 0x0061A0E0 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et30_init(uint32_t addr, ETS_DATA *pDat, cEmRack **pRet)
+BOOL Et30_init(uint32_t addr, ETS_DATA *pDat, cEmRack **pRet)
 {
-  uint32_t EtcAddr; // eax
-  uint32_t v4; // edi
-  uint32_t v5; // eax
-  cEmRack *v6; // eax
-  cEmRack *v7; // esi
+  uint32_t EtcAddr;
+  uint32_t etcAddr;
+  uint32_t etcAddr2;
+  cEmRack *emRack;
+  cEmRack *emRack2;
 
   EtcAddr = GetEtcAddr(addr, "et30.eff");
   EspDataLoad(EtcAddr, 0x88u, ESP_DATALOAD_MULTI_OK);
-  v4 = GetEtcAddr(addr, "et3000.bin");
-  v5 = GetEtcAddr(addr, "et3000.tpl");
-  v6 = SetRack(v4, v5, &pDat->position_1C, &pDat->rotation_10, 3u, pDat->EtcModelNo_2);
-  v7 = v6;
-  if ( v6 )
+  etcAddr = GetEtcAddr(addr, "et3000.bin");
+  etcAddr2 = GetEtcAddr(addr, "et3000.tpl");
+  emRack = SetRack(etcAddr, etcAddr2, &pDat->position_1C, &pDat->rotation_10, 3u, pDat->EtcModelNo_2);
+  emRack2 = emRack;
+  if ( emRack )
   {
-    cEmRack::setEff(v6, 0x88u);
-    v7->setNoSuspend(v7, 1);
-    *pRet = v7;
+    cEmRack::setEff(emRack, 0x88u);
+    emRack2->setNoSuspend(emRack2, 1);
+    *pRet = emRack2;
     return 1;
   }
   else
@@ -1931,27 +1937,27 @@ BOOL __cdecl Et30_init(uint32_t addr, ETS_DATA *pDat, cEmRack **pRet)
 // 1.1.0 FO: 0x002195A0 | RVA: 0x0021A1A0 | VA: 0x0061A1A0 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et2e_init(uint32_t addr, ETS_DATA *pDat, cEmBox **pRet)
+BOOL Et2e_init(uint32_t addr, ETS_DATA *pDat, cEmBox **pRet)
 {
-  uint32_t EtcAddr; // eax
-  uint32_t v4; // esi
-  cEmBox *v6; // esi
-  uint32_t v7; // eax
-  uint32_t ppTpl; // [esp+8h] [ebp-4h] BYREF
+  uint32_t EtcAddr;
+  uint32_t etcAddr;
+  cEmBox *emBox;
+  uint32_t etcAddr2;
+  uint32_t ppTpl;
 
   EtcAddr = GetEtcAddr(addr, "et2e.eff");
   EspDataLoad(EtcAddr, 0x86u, ESP_DATALOAD_MULTI_OK);
-  v4 = GetEtcAddr(addr, "et2e00.bin");
+  etcAddr = GetEtcAddr(addr, "et2e00.bin");
   if ( EspGetEfmTplAddr(0x45u, &ppTpl) )
   {
-    v6 = SetBox(v4, ppTpl, &pDat->position_1C, &pDat->rotation_10, 6u, pDat->EtcModelNo_2);
-    if ( v6 )
+    emBox = SetBox(etcAddr, ppTpl, &pDat->position_1C, &pDat->rotation_10, 6u, pDat->EtcModelNo_2);
+    if ( emBox )
     {
-      v7 = GetEtcAddr(addr, "et2e01.bin");
-      cEmBox::setBreakModel(v6, v7, ppTpl);
-      cEmBox::setEff(v6, 0x86u);
-      v6->setNoSuspend(v6, 1);
-      *pRet = v6;
+      etcAddr2 = GetEtcAddr(addr, "et2e01.bin");
+      cEmBox::setBreakModel(emBox, etcAddr2, ppTpl);
+      cEmBox::setEff(emBox, 0x86u);
+      emBox->setNoSuspend(emBox, 1);
+      *pRet = emBox;
       return 1;
     }
     else
@@ -1973,27 +1979,27 @@ BOOL __cdecl Et2e_init(uint32_t addr, ETS_DATA *pDat, cEmBox **pRet)
 // 1.1.0 FO: 0x002196B0 | RVA: 0x0021A2B0 | VA: 0x0061A2B0 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et2f_init(uint32_t addr, ETS_DATA *pDat, cEmBox **pRet)
+BOOL Et2f_init(uint32_t addr, ETS_DATA *pDat, cEmBox **pRet)
 {
-  uint32_t EtcAddr; // eax
-  uint32_t v4; // esi
-  cEmBox *v6; // esi
-  uint32_t v7; // eax
-  uint32_t ppTpl; // [esp+8h] [ebp-4h] BYREF
+  uint32_t EtcAddr;
+  uint32_t etcAddr;
+  cEmBox *emBox;
+  uint32_t etcAddr2;
+  uint32_t ppTpl;
 
   EtcAddr = GetEtcAddr(addr, "et2f.eff");
   EspDataLoad(EtcAddr, 0x87u, ESP_DATALOAD_MULTI_OK);
-  v4 = GetEtcAddr(addr, "et2f00.bin");
+  etcAddr = GetEtcAddr(addr, "et2f00.bin");
   if ( EspGetEfmTplAddr(0x46u, &ppTpl) )
   {
-    v6 = SetBox(v4, ppTpl, &pDat->position_1C, &pDat->rotation_10, 7u, pDat->EtcModelNo_2);
-    if ( v6 )
+    emBox = SetBox(etcAddr, ppTpl, &pDat->position_1C, &pDat->rotation_10, 7u, pDat->EtcModelNo_2);
+    if ( emBox )
     {
-      v7 = GetEtcAddr(addr, "et2f01.bin");
-      cEmBox::setBreakModel(v6, v7, ppTpl);
-      cEmBox::setEff(v6, 0x87u);
-      v6->setNoSuspend(v6, 1);
-      *pRet = v6;
+      etcAddr2 = GetEtcAddr(addr, "et2f01.bin");
+      cEmBox::setBreakModel(emBox, etcAddr2, ppTpl);
+      cEmBox::setEff(emBox, 0x87u);
+      emBox->setNoSuspend(emBox, 1);
+      *pRet = emBox;
       return 1;
     }
     else
@@ -2015,26 +2021,26 @@ BOOL __cdecl Et2f_init(uint32_t addr, ETS_DATA *pDat, cEmBox **pRet)
 // 1.1.0 FO: 0x002197C0 | RVA: 0x0021A3C0 | VA: 0x0061A3C0 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et31_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
+BOOL Et31_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 {
-  uint32_t EtcAddr; // esi
-  uint32_t v4; // eax
-  cEmDoor *v5; // esi
-  uint32_t v7; // eax
-  uint32_t v8; // eax
+  uint32_t EtcAddr;
+  uint32_t etcAddr;
+  cEmDoor *emDoor;
+  uint32_t etcAddr2;
+  uint32_t etcAddr3;
 
   EtcAddr = GetEtcAddr(addr, "et3100.bin");
-  v4 = GetEtcAddr(addr, "et3100.tpl");
-  v5 = SetDoor(EtcAddr, v4, &pDat->position_1C, &pDat->rotation_10, 2u, pDat->EtcModelNo_2);
-  if ( v5 )
+  etcAddr = GetEtcAddr(addr, "et3100.tpl");
+  emDoor = SetDoor(EtcAddr, etcAddr, &pDat->position_1C, &pDat->rotation_10, 2u, pDat->EtcModelNo_2);
+  if ( emDoor )
   {
-    v7 = GetEtcAddr(addr, "et31.eff");
-    EspDataLoad(v7, 0x89u, ESP_DATALOAD_MULTI_OK);
-    v8 = GetEtcAddr(addr, "obm2b.eff");
-    EspDataLoad(v8, 0xCDu, ESP_DATALOAD_MULTI_OK);
-    cEmDoor::setEff(v5, 0x89u);
-    v5->setNoSuspend(v5, 1);
-    *pRet = v5;
+    etcAddr2 = GetEtcAddr(addr, "et31.eff");
+    EspDataLoad(etcAddr2, 0x89u, ESP_DATALOAD_MULTI_OK);
+    etcAddr3 = GetEtcAddr(addr, "obm2b.eff");
+    EspDataLoad(etcAddr3, 0xCDu, ESP_DATALOAD_MULTI_OK);
+    cEmDoor::setEff(emDoor, 0x89u);
+    emDoor->setNoSuspend(emDoor, 1);
+    *pRet = emDoor;
     return 1;
   }
   else
@@ -2050,27 +2056,27 @@ BOOL __cdecl Et31_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 // 1.1.0 FO: 0x002198A0 | RVA: 0x0021A4A0 | VA: 0x0061A4A0 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et32_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
+BOOL Et32_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 {
-  uint32_t EtcAddr; // esi
-  uint32_t v4; // eax
-  cEmDoor *v5; // esi
-  uint32_t v7; // eax
-  uint32_t v8; // eax
+  uint32_t EtcAddr;
+  uint32_t etcAddr;
+  cEmDoor *emDoor;
+  uint32_t etcAddr2;
+  uint32_t etcAddr3;
 
   EtcAddr = GetEtcAddr(addr, "et3200.bin");
-  v4 = GetEtcAddr(addr, "et3200.tpl");
-  v5 = SetDoor(EtcAddr, v4, &pDat->position_1C, &pDat->rotation_10, 4u, pDat->EtcModelNo_2);
-  if ( v5 )
+  etcAddr = GetEtcAddr(addr, "et3200.tpl");
+  emDoor = SetDoor(EtcAddr, etcAddr, &pDat->position_1C, &pDat->rotation_10, 4u, pDat->EtcModelNo_2);
+  if ( emDoor )
   {
-    v7 = GetEtcAddr(addr, "et32.eff");
-    EspDataLoad(v7, 0x8Au, ESP_DATALOAD_MULTI_OK);
-    v8 = GetEtcAddr(addr, "obm2b.eff");
-    EspDataLoad(v8, 0xCDu, ESP_DATALOAD_MULTI_OK);
-    cEmDoor::setEff(v5, 0x8Au);
-    v5->setNoSuspend(v5, 1);
-    cEmDoor::setYarare(v5);
-    *pRet = v5;
+    etcAddr2 = GetEtcAddr(addr, "et32.eff");
+    EspDataLoad(etcAddr2, 0x8Au, ESP_DATALOAD_MULTI_OK);
+    etcAddr3 = GetEtcAddr(addr, "obm2b.eff");
+    EspDataLoad(etcAddr3, 0xCDu, ESP_DATALOAD_MULTI_OK);
+    cEmDoor::setEff(emDoor, 0x8Au);
+    emDoor->setNoSuspend(emDoor, 1);
+    cEmDoor::setYarare(emDoor);
+    *pRet = emDoor;
     return 1;
   }
   else
@@ -2086,27 +2092,27 @@ BOOL __cdecl Et32_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 // 1.1.0 FO: 0x00219990 | RVA: 0x0021A590 | VA: 0x0061A590 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et33_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
+BOOL Et33_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 {
-  uint32_t EtcAddr; // esi
-  uint32_t v4; // eax
-  cEmDoor *v5; // esi
-  uint32_t v7; // eax
-  uint32_t v8; // eax
+  uint32_t EtcAddr;
+  uint32_t etcAddr;
+  cEmDoor *emDoor;
+  uint32_t etcAddr2;
+  uint32_t etcAddr3;
 
   EtcAddr = GetEtcAddr(addr, "et3300.bin");
-  v4 = GetEtcAddr(addr, "et3300.tpl");
-  v5 = SetDoor(EtcAddr, v4, &pDat->position_1C, &pDat->rotation_10, 1u, pDat->EtcModelNo_2);
-  if ( v5 )
+  etcAddr = GetEtcAddr(addr, "et3300.tpl");
+  emDoor = SetDoor(EtcAddr, etcAddr, &pDat->position_1C, &pDat->rotation_10, 1u, pDat->EtcModelNo_2);
+  if ( emDoor )
   {
-    v7 = GetEtcAddr(addr, "et0d.eff");
-    EspDataLoad(v7, 0x8Bu, ESP_DATALOAD_MULTI_OK);
-    v8 = GetEtcAddr(addr, "obm2b.eff");
-    EspDataLoad(v8, 0xCDu, ESP_DATALOAD_MULTI_OK);
-    cEmDoor::setEff(v5, 0x8Bu);
-    v5->setNoSuspend(v5, 1);
-    cEmDoor::setYarare(v5);
-    *pRet = v5;
+    etcAddr2 = GetEtcAddr(addr, "et0d.eff");
+    EspDataLoad(etcAddr2, 0x8Bu, ESP_DATALOAD_MULTI_OK);
+    etcAddr3 = GetEtcAddr(addr, "obm2b.eff");
+    EspDataLoad(etcAddr3, 0xCDu, ESP_DATALOAD_MULTI_OK);
+    cEmDoor::setEff(emDoor, 0x8Bu);
+    emDoor->setNoSuspend(emDoor, 1);
+    cEmDoor::setYarare(emDoor);
+    *pRet = emDoor;
     return 1;
   }
   else
@@ -2122,26 +2128,26 @@ BOOL __cdecl Et33_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 // 1.1.0 FO: 0x00219A80 | RVA: 0x0021A680 | VA: 0x0061A680 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et34_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
+BOOL Et34_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 {
-  uint32_t EtcAddr; // esi
-  uint32_t v4; // eax
-  cEmDoor *v5; // esi
-  uint32_t v7; // eax
-  uint32_t v8; // eax
+  uint32_t EtcAddr;
+  uint32_t etcAddr;
+  cEmDoor *emDoor;
+  uint32_t etcAddr2;
+  uint32_t etcAddr3;
 
   EtcAddr = GetEtcAddr(addr, "et3400.bin");
-  v4 = GetEtcAddr(addr, "et3400.tpl");
-  v5 = SetDoor(EtcAddr, v4, &pDat->position_1C, &pDat->rotation_10, 1u, pDat->EtcModelNo_2);
-  if ( v5 )
+  etcAddr = GetEtcAddr(addr, "et3400.tpl");
+  emDoor = SetDoor(EtcAddr, etcAddr, &pDat->position_1C, &pDat->rotation_10, 1u, pDat->EtcModelNo_2);
+  if ( emDoor )
   {
-    v7 = GetEtcAddr(addr, "et0d.eff");
-    EspDataLoad(v7, 0x8Cu, ESP_DATALOAD_MULTI_OK);
-    v8 = GetEtcAddr(addr, "obm2b.eff");
-    EspDataLoad(v8, 0xCDu, ESP_DATALOAD_MULTI_OK);
-    cEmDoor::setEff(v5, 0x8Cu);
-    v5->setNoSuspend(v5, 1);
-    *pRet = v5;
+    etcAddr2 = GetEtcAddr(addr, "et0d.eff");
+    EspDataLoad(etcAddr2, 0x8Cu, ESP_DATALOAD_MULTI_OK);
+    etcAddr3 = GetEtcAddr(addr, "obm2b.eff");
+    EspDataLoad(etcAddr3, 0xCDu, ESP_DATALOAD_MULTI_OK);
+    cEmDoor::setEff(emDoor, 0x8Cu);
+    emDoor->setNoSuspend(emDoor, 1);
+    *pRet = emDoor;
     return 1;
   }
   else
@@ -2157,23 +2163,23 @@ BOOL __cdecl Et34_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 // 1.1.0 FO: 0x00219B60 | RVA: 0x0021A760 | VA: 0x0061A760 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et37_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
+BOOL Et37_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 {
-  uint32_t EtcAddr; // esi
-  uint32_t v4; // eax
-  cEmDoor *v5; // esi
-  uint32_t v7; // eax
+  uint32_t EtcAddr;
+  uint32_t etcAddr;
+  cEmDoor *emDoor;
+  uint32_t etcAddr2;
 
   EtcAddr = GetEtcAddr(addr, "et3700.bin");
-  v4 = GetEtcAddr(addr, "et3700.tpl");
-  v5 = SetDoor(EtcAddr, v4, &pDat->position_1C, &pDat->rotation_10, 2u, pDat->EtcModelNo_2);
-  if ( v5 )
+  etcAddr = GetEtcAddr(addr, "et3700.tpl");
+  emDoor = SetDoor(EtcAddr, etcAddr, &pDat->position_1C, &pDat->rotation_10, 2u, pDat->EtcModelNo_2);
+  if ( emDoor )
   {
-    v7 = GetEtcAddr(addr, "et37.eff");
-    EspDataLoad(v7, 0x8Fu, ESP_DATALOAD_MULTI_OK);
-    cEmDoor::setEff(v5, 0x8Fu);
-    v5->setNoSuspend(v5, 1);
-    *pRet = v5;
+    etcAddr2 = GetEtcAddr(addr, "et37.eff");
+    EspDataLoad(etcAddr2, 0x8Fu, ESP_DATALOAD_MULTI_OK);
+    cEmDoor::setEff(emDoor, 0x8Fu);
+    emDoor->setNoSuspend(emDoor, 1);
+    *pRet = emDoor;
     return 1;
   }
   else
@@ -2189,23 +2195,23 @@ BOOL __cdecl Et37_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 // 1.1.0 FO: 0x00219C20 | RVA: 0x0021A820 | VA: 0x0061A820 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et38_init(uint32_t addr, ETS_DATA *pDat, cEmTorch **pRet)
+BOOL Et38_init(uint32_t addr, ETS_DATA *pDat, cEmTorch **pRet)
 {
-  uint32_t EtcAddr; // esi
-  uint32_t v4; // eax
-  cEmTorch *v5; // esi
-  uint32_t v7; // eax
+  uint32_t EtcAddr;
+  uint32_t etcAddr;
+  cEmTorch *emTorch;
+  uint32_t etcAddr2;
 
   EtcAddr = GetEtcAddr(addr, "et0c00.bin");
-  v4 = GetEtcAddr(addr, "et0c00.tpl");
-  v5 = SetTorch(EtcAddr, v4, &pDat->position_1C, &pDat->rotation_10, 2u, pDat->EtcModelNo_2);
-  if ( v5 )
+  etcAddr = GetEtcAddr(addr, "et0c00.tpl");
+  emTorch = SetTorch(EtcAddr, etcAddr, &pDat->position_1C, &pDat->rotation_10, 2u, pDat->EtcModelNo_2);
+  if ( emTorch )
   {
-    v7 = GetEtcAddr(addr, "et38.eff");
-    EspDataLoad(v7, 0x90u, ESP_DATALOAD_MULTI_OK);
-    cEmTorch::setEff(v5, 0x90u);
-    v5->setNoSuspend(v5, 1);
-    *pRet = v5;
+    etcAddr2 = GetEtcAddr(addr, "et38.eff");
+    EspDataLoad(etcAddr2, 0x90u, ESP_DATALOAD_MULTI_OK);
+    cEmTorch::setEff(emTorch, 0x90u);
+    emTorch->setNoSuspend(emTorch, 1);
+    *pRet = emTorch;
     return 1;
   }
   else
@@ -2221,26 +2227,26 @@ BOOL __cdecl Et38_init(uint32_t addr, ETS_DATA *pDat, cEmTorch **pRet)
 // 1.1.0 FO: 0x00219CE0 | RVA: 0x0021A8E0 | VA: 0x0061A8E0 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et39_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
+BOOL Et39_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 {
-  uint32_t EtcAddr; // esi
-  uint32_t v4; // eax
-  cEmDoor *v5; // esi
-  uint32_t v7; // eax
-  uint32_t v8; // eax
+  uint32_t EtcAddr;
+  uint32_t etcAddr;
+  cEmDoor *emDoor;
+  uint32_t etcAddr2;
+  uint32_t etcAddr3;
 
   EtcAddr = GetEtcAddr(addr, "et3900.bin");
-  v4 = GetEtcAddr(addr, "et3900.tpl");
-  v5 = SetDoor(EtcAddr, v4, &pDat->position_1C, &pDat->rotation_10, 5u, pDat->EtcModelNo_2);
-  if ( v5 )
+  etcAddr = GetEtcAddr(addr, "et3900.tpl");
+  emDoor = SetDoor(EtcAddr, etcAddr, &pDat->position_1C, &pDat->rotation_10, 5u, pDat->EtcModelNo_2);
+  if ( emDoor )
   {
-    v7 = GetEtcAddr(addr, "et0d.eff");
-    EspDataLoad(v7, 0x91u, ESP_DATALOAD_MULTI_OK);
-    v8 = GetEtcAddr(addr, "obm2b.eff");
-    EspDataLoad(v8, 0xCDu, ESP_DATALOAD_MULTI_OK);
-    cEmDoor::setEff(v5, 0x91u);
-    v5->setNoSuspend(v5, 1);
-    *pRet = v5;
+    etcAddr2 = GetEtcAddr(addr, "et0d.eff");
+    EspDataLoad(etcAddr2, 0x91u, ESP_DATALOAD_MULTI_OK);
+    etcAddr3 = GetEtcAddr(addr, "obm2b.eff");
+    EspDataLoad(etcAddr3, 0xCDu, ESP_DATALOAD_MULTI_OK);
+    cEmDoor::setEff(emDoor, 0x91u);
+    emDoor->setNoSuspend(emDoor, 1);
+    *pRet = emDoor;
     return 1;
   }
   else
@@ -2256,22 +2262,22 @@ BOOL __cdecl Et39_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 // 1.1.0 FO: 0x00219DC0 | RVA: 0x0021A9C0 | VA: 0x0061A9C0 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et3a_init(uint32_t addr, ETS_DATA *pDat, cEmBarred **pRet)
+BOOL Et3a_init(uint32_t addr, ETS_DATA *pDat, cEmBarred **pRet)
 {
-  cModelData *EtcAddr; // esi
-  uint32_t v4; // eax
-  cEmBarred *v5; // esi
-  uint32_t v7; // eax
+  cModelData *EtcAddr;
+  uint32_t etcAddr;
+  cEmBarred *emBarred;
+  uint32_t etcAddr2;
 
   EtcAddr = (cModelData *)GetEtcAddr(addr, "et3a00.bin");
-  v4 = GetEtcAddr(addr, "et3a00.tpl");
-  v5 = SetEmBarred(EtcAddr, v4, &pDat->position_1C, &pDat->rotation_10, pDat->EtcModelNo_2, 4u);
-  if ( v5 )
+  etcAddr = GetEtcAddr(addr, "et3a00.tpl");
+  emBarred = SetEmBarred(EtcAddr, etcAddr, &pDat->position_1C, &pDat->rotation_10, pDat->EtcModelNo_2, 4u);
+  if ( emBarred )
   {
-    v7 = GetEtcAddr(addr, "et3a.eff");
-    EspDataLoad(v7, 0x92u, ESP_DATALOAD_MULTI_OK);
-    cEmBarred::setEff(v5, 0x92u);
-    *pRet = v5;
+    etcAddr2 = GetEtcAddr(addr, "et3a.eff");
+    EspDataLoad(etcAddr2, 0x92u, ESP_DATALOAD_MULTI_OK);
+    cEmBarred::setEff(emBarred, 0x92u);
+    *pRet = emBarred;
     return 1;
   }
   else
@@ -2287,26 +2293,26 @@ BOOL __cdecl Et3a_init(uint32_t addr, ETS_DATA *pDat, cEmBarred **pRet)
 // 1.1.0 FO: 0x00219E70 | RVA: 0x0021AA70 | VA: 0x0061AA70 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et3b_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
+BOOL Et3b_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 {
-  uint32_t EtcAddr; // esi
-  uint32_t v4; // eax
-  cEmDoor *v5; // esi
-  uint32_t v7; // eax
-  uint32_t v8; // eax
+  uint32_t EtcAddr;
+  uint32_t etcAddr;
+  cEmDoor *emDoor;
+  uint32_t etcAddr2;
+  uint32_t etcAddr3;
 
   EtcAddr = GetEtcAddr(addr, "et3b00.bin");
-  v4 = GetEtcAddr(addr, "et3b00.tpl");
-  v5 = SetDoor(EtcAddr, v4, &pDat->position_1C, &pDat->rotation_10, 1u, pDat->EtcModelNo_2);
-  if ( v5 )
+  etcAddr = GetEtcAddr(addr, "et3b00.tpl");
+  emDoor = SetDoor(EtcAddr, etcAddr, &pDat->position_1C, &pDat->rotation_10, 1u, pDat->EtcModelNo_2);
+  if ( emDoor )
   {
-    v7 = GetEtcAddr(addr, "et0d.eff");
-    EspDataLoad(v7, 0x93u, ESP_DATALOAD_MULTI_OK);
-    v8 = GetEtcAddr(addr, "obm2b.eff");
-    EspDataLoad(v8, 0xCDu, ESP_DATALOAD_MULTI_OK);
-    cEmDoor::setEff(v5, 0x93u);
-    v5->setNoSuspend(v5, 1);
-    *pRet = v5;
+    etcAddr2 = GetEtcAddr(addr, "et0d.eff");
+    EspDataLoad(etcAddr2, 0x93u, ESP_DATALOAD_MULTI_OK);
+    etcAddr3 = GetEtcAddr(addr, "obm2b.eff");
+    EspDataLoad(etcAddr3, 0xCDu, ESP_DATALOAD_MULTI_OK);
+    cEmDoor::setEff(emDoor, 0x93u);
+    emDoor->setNoSuspend(emDoor, 1);
+    *pRet = emDoor;
     return 1;
   }
   else
@@ -2322,26 +2328,26 @@ BOOL __cdecl Et3b_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 // 1.1.0 FO: 0x00219F50 | RVA: 0x0021AB50 | VA: 0x0061AB50 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et3c_init(uint32_t addr, ETS_DATA *pDat, cEmBarrel **pRet)
+BOOL Et3c_init(uint32_t addr, ETS_DATA *pDat, cEmBarrel **pRet)
 {
-  uint32_t EtcAddr; // eax
-  uint32_t v4; // esi
-  cEmBarrel *v6; // eax
-  cEmBarrel *v7; // esi
-  uint32_t ppTpl; // [esp+4h] [ebp-4h] BYREF
+  uint32_t EtcAddr;
+  uint32_t etcAddr;
+  cEmBarrel *emBarrel;
+  cEmBarrel *emBarrel2;
+  uint32_t ppTpl;
 
   EtcAddr = GetEtcAddr(addr, "et3c.eff");
   EspDataLoad(EtcAddr, 0x94u, ESP_DATALOAD_MULTI_OK);
-  v4 = GetEtcAddr(addr, "et3c00.bin");
+  etcAddr = GetEtcAddr(addr, "et3c00.bin");
   if ( EspGetEfmTplAddr(0x51u, &ppTpl) )
   {
-    v6 = SetBarrel(v4, ppTpl, &pDat->position_1C, &pDat->rotation_10, 2u, pDat->EtcModelNo_2);
-    v7 = v6;
-    if ( v6 )
+    emBarrel = SetBarrel(etcAddr, ppTpl, &pDat->position_1C, &pDat->rotation_10, 2u, pDat->EtcModelNo_2);
+    emBarrel2 = emBarrel;
+    if ( emBarrel )
     {
-      cEmBarrel::setEff(v6, 0x94u);
-      v7->setNoSuspend(v7, 1);
-      *pRet = v7;
+      cEmBarrel::setEff(emBarrel, 0x94u);
+      emBarrel2->setNoSuspend(emBarrel2, 1);
+      *pRet = emBarrel2;
       return 1;
     }
     else
@@ -2363,30 +2369,30 @@ BOOL __cdecl Et3c_init(uint32_t addr, ETS_DATA *pDat, cEmBarrel **pRet)
 // 1.1.0 FO: 0x0021A040 | RVA: 0x0021AC40 | VA: 0x0061AC40 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et3d_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
+BOOL Et3d_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 {
-  uint32_t EtcAddr; // eax
-  uint32_t v4; // eax
-  uint32_t v5; // esi
-  cEmDoor *v7; // eax
-  cEmDoor *v8; // esi
-  uint32_t ppTpl; // [esp+4h] [ebp-4h] BYREF
+  uint32_t EtcAddr;
+  uint32_t etcAddr;
+  uint32_t etcAddr2;
+  cEmDoor *emDoor;
+  cEmDoor *emDoor2;
+  uint32_t ppTpl;
 
   EtcAddr = GetEtcAddr(addr, "et3d.eff");
   EspDataLoad(EtcAddr, 0x95u, ESP_DATALOAD_MULTI_OK);
-  v4 = GetEtcAddr(addr, "obm2b.eff");
-  EspDataLoad(v4, 0xCDu, ESP_DATALOAD_MULTI_OK);
-  v5 = GetEtcAddr(addr, "et3d00.bin");
+  etcAddr = GetEtcAddr(addr, "obm2b.eff");
+  EspDataLoad(etcAddr, 0xCDu, ESP_DATALOAD_MULTI_OK);
+  etcAddr2 = GetEtcAddr(addr, "et3d00.bin");
   if ( EspGetEfmTplAddr(0x55u, &ppTpl) )
   {
-    v7 = SetDoor(v5, ppTpl, &pDat->position_1C, &pDat->rotation_10, 0, pDat->EtcModelNo_2);
-    v8 = v7;
-    if ( v7 )
+    emDoor = SetDoor(etcAddr2, ppTpl, &pDat->position_1C, &pDat->rotation_10, 0, pDat->EtcModelNo_2);
+    emDoor2 = emDoor;
+    if ( emDoor )
     {
-      cEmDoor::setEff(v7, 0x95u);
-      v8->setNoSuspend(v8, 1);
-      cEmDoor::setYarare(v8);
-      *pRet = v8;
+      cEmDoor::setEff(emDoor, 0x95u);
+      emDoor2->setNoSuspend(emDoor2, 1);
+      cEmDoor::setYarare(emDoor2);
+      *pRet = emDoor2;
       return 1;
     }
     else
@@ -2408,26 +2414,26 @@ BOOL __cdecl Et3d_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 // 1.1.0 FO: 0x0021A150 | RVA: 0x0021AD50 | VA: 0x0061AD50 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et3e_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
+BOOL Et3e_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 {
-  uint32_t EtcAddr; // esi
-  uint32_t v4; // eax
-  cEmDoor *v5; // esi
-  uint32_t v7; // eax
-  uint32_t v8; // eax
+  uint32_t EtcAddr;
+  uint32_t etcAddr;
+  cEmDoor *emDoor;
+  uint32_t etcAddr2;
+  uint32_t etcAddr3;
 
   EtcAddr = GetEtcAddr(addr, "et3e00.bin");
-  v4 = GetEtcAddr(addr, "et3e00.tpl");
-  v5 = SetDoor(EtcAddr, v4, &pDat->position_1C, &pDat->rotation_10, 1u, pDat->EtcModelNo_2);
-  if ( v5 )
+  etcAddr = GetEtcAddr(addr, "et3e00.tpl");
+  emDoor = SetDoor(EtcAddr, etcAddr, &pDat->position_1C, &pDat->rotation_10, 1u, pDat->EtcModelNo_2);
+  if ( emDoor )
   {
-    v7 = GetEtcAddr(addr, "et0d.eff");
-    EspDataLoad(v7, 0x96u, ESP_DATALOAD_MULTI_OK);
-    v8 = GetEtcAddr(addr, "obm2b.eff");
-    EspDataLoad(v8, 0xCDu, ESP_DATALOAD_MULTI_OK);
-    cEmDoor::setEff(v5, 0x96u);
-    v5->setNoSuspend(v5, 1);
-    *pRet = v5;
+    etcAddr2 = GetEtcAddr(addr, "et0d.eff");
+    EspDataLoad(etcAddr2, 0x96u, ESP_DATALOAD_MULTI_OK);
+    etcAddr3 = GetEtcAddr(addr, "obm2b.eff");
+    EspDataLoad(etcAddr3, 0xCDu, ESP_DATALOAD_MULTI_OK);
+    cEmDoor::setEff(emDoor, 0x96u);
+    emDoor->setNoSuspend(emDoor, 1);
+    *pRet = emDoor;
     return 1;
   }
   else
@@ -2443,26 +2449,26 @@ BOOL __cdecl Et3e_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 // 1.1.0 FO: 0x0021A230 | RVA: 0x0021AE30 | VA: 0x0061AE30 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et3f_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
+BOOL Et3f_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 {
-  uint32_t EtcAddr; // esi
-  uint32_t v4; // eax
-  cEmDoor *v5; // esi
-  uint32_t v7; // eax
-  uint32_t v8; // eax
+  uint32_t EtcAddr;
+  uint32_t etcAddr;
+  cEmDoor *emDoor;
+  uint32_t etcAddr2;
+  uint32_t etcAddr3;
 
   EtcAddr = GetEtcAddr(addr, "et3f00.bin");
-  v4 = GetEtcAddr(addr, "et3f00.tpl");
-  v5 = SetDoor(EtcAddr, v4, &pDat->position_1C, &pDat->rotation_10, 1u, pDat->EtcModelNo_2);
-  if ( v5 )
+  etcAddr = GetEtcAddr(addr, "et3f00.tpl");
+  emDoor = SetDoor(EtcAddr, etcAddr, &pDat->position_1C, &pDat->rotation_10, 1u, pDat->EtcModelNo_2);
+  if ( emDoor )
   {
-    v7 = GetEtcAddr(addr, "et0d.eff");
-    EspDataLoad(v7, 0x97u, ESP_DATALOAD_MULTI_OK);
-    v8 = GetEtcAddr(addr, "obm2b.eff");
-    EspDataLoad(v8, 0xCDu, ESP_DATALOAD_MULTI_OK);
-    cEmDoor::setEff(v5, 0x97u);
-    v5->setNoSuspend(v5, 1);
-    *pRet = v5;
+    etcAddr2 = GetEtcAddr(addr, "et0d.eff");
+    EspDataLoad(etcAddr2, 0x97u, ESP_DATALOAD_MULTI_OK);
+    etcAddr3 = GetEtcAddr(addr, "obm2b.eff");
+    EspDataLoad(etcAddr3, 0xCDu, ESP_DATALOAD_MULTI_OK);
+    cEmDoor::setEff(emDoor, 0x97u);
+    emDoor->setNoSuspend(emDoor, 1);
+    *pRet = emDoor;
     return 1;
   }
   else
@@ -2478,30 +2484,30 @@ BOOL __cdecl Et3f_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 // 1.1.0 FO: 0x0021A310 | RVA: 0x0021AF10 | VA: 0x0061AF10 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et40_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
+BOOL Et40_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 {
-  uint32_t EtcAddr; // eax
-  uint32_t v4; // eax
-  uint32_t v5; // esi
-  cEmDoor *v7; // eax
-  cEmDoor *v8; // esi
-  uint32_t ppTpl; // [esp+4h] [ebp-4h] BYREF
+  uint32_t EtcAddr;
+  uint32_t etcAddr;
+  uint32_t etcAddr2;
+  cEmDoor *emDoor;
+  cEmDoor *emDoor2;
+  uint32_t ppTpl;
 
   EtcAddr = GetEtcAddr(addr, "et40.eff");
   EspDataLoad(EtcAddr, 0x98u, ESP_DATALOAD_MULTI_OK);
-  v4 = GetEtcAddr(addr, "obm2b.eff");
-  EspDataLoad(v4, 0xCDu, ESP_DATALOAD_MULTI_OK);
-  v5 = GetEtcAddr(addr, "et4000.bin");
+  etcAddr = GetEtcAddr(addr, "obm2b.eff");
+  EspDataLoad(etcAddr, 0xCDu, ESP_DATALOAD_MULTI_OK);
+  etcAddr2 = GetEtcAddr(addr, "et4000.bin");
   if ( EspGetEfmTplAddr(0x83u, &ppTpl) )
   {
-    v7 = SetDoor(v5, ppTpl, &pDat->position_1C, &pDat->rotation_10, 0, pDat->EtcModelNo_2);
-    v8 = v7;
-    if ( v7 )
+    emDoor = SetDoor(etcAddr2, ppTpl, &pDat->position_1C, &pDat->rotation_10, 0, pDat->EtcModelNo_2);
+    emDoor2 = emDoor;
+    if ( emDoor )
     {
-      cEmDoor::setEff(v7, 0x98u);
-      v8->setNoSuspend(v8, 1);
-      cEmDoor::setYarare(v8);
-      *pRet = v8;
+      cEmDoor::setEff(emDoor, 0x98u);
+      emDoor2->setNoSuspend(emDoor2, 1);
+      cEmDoor::setYarare(emDoor2);
+      *pRet = emDoor2;
       return 1;
     }
     else
@@ -2523,26 +2529,26 @@ BOOL __cdecl Et40_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 // 1.1.0 FO: 0x0021A430 | RVA: 0x0021B030 | VA: 0x0061B030 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et41_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
+BOOL Et41_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 {
-  uint32_t EtcAddr; // esi
-  uint32_t v4; // eax
-  cEmDoor *v5; // esi
-  uint32_t v7; // eax
-  uint32_t v8; // eax
+  uint32_t EtcAddr;
+  uint32_t etcAddr;
+  cEmDoor *emDoor;
+  uint32_t etcAddr2;
+  uint32_t etcAddr3;
 
   EtcAddr = GetEtcAddr(addr, "et4100.bin");
-  v4 = GetEtcAddr(addr, "et4100.tpl");
-  v5 = SetDoor(EtcAddr, v4, &pDat->position_1C, &pDat->rotation_10, 7u, pDat->EtcModelNo_2);
-  if ( v5 )
+  etcAddr = GetEtcAddr(addr, "et4100.tpl");
+  emDoor = SetDoor(EtcAddr, etcAddr, &pDat->position_1C, &pDat->rotation_10, 7u, pDat->EtcModelNo_2);
+  if ( emDoor )
   {
-    v7 = GetEtcAddr(addr, "et0d.eff");
-    EspDataLoad(v7, 0x99u, ESP_DATALOAD_MULTI_OK);
-    v8 = GetEtcAddr(addr, "obm2b.eff");
-    EspDataLoad(v8, 0xCDu, ESP_DATALOAD_MULTI_OK);
-    cEmDoor::setEff(v5, 0x99u);
-    v5->setNoSuspend(v5, 1);
-    *pRet = v5;
+    etcAddr2 = GetEtcAddr(addr, "et0d.eff");
+    EspDataLoad(etcAddr2, 0x99u, ESP_DATALOAD_MULTI_OK);
+    etcAddr3 = GetEtcAddr(addr, "obm2b.eff");
+    EspDataLoad(etcAddr3, 0xCDu, ESP_DATALOAD_MULTI_OK);
+    cEmDoor::setEff(emDoor, 0x99u);
+    emDoor->setNoSuspend(emDoor, 1);
+    *pRet = emDoor;
     return 1;
   }
   else
@@ -2558,29 +2564,29 @@ BOOL __cdecl Et41_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 // 1.1.0 FO: 0x0021A510 | RVA: 0x0021B110 | VA: 0x0061B110 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et42_init(uint32_t addr, ETS_DATA *pDat, cEmBar **pRet)
+BOOL Et42_init(uint32_t addr, ETS_DATA *pDat, cEmBar **pRet)
 {
-  uint32_t EtcAddr; // eax
-  cModelData *v4; // esi
-  cEmBar *v6; // eax
-  cEmBar *v7; // esi
-  uint16_t *v8; // eax
-  uint32_t ppTpl; // [esp+8h] [ebp-4h] BYREF
+  uint32_t EtcAddr;
+  cModelData *modelData;
+  cEmBar *emBar;
+  cEmBar *emBar2;
+  uint16_t *etcAddr;
+  uint32_t ppTpl;
 
   EtcAddr = GetEtcAddr(addr, "et42.eff");
   EspDataLoad(EtcAddr, 0x9Au, ESP_DATALOAD_MULTI_OK);
-  v4 = (cModelData *)GetEtcAddr(addr, "et4200.bin");
+  modelData = (cModelData *)GetEtcAddr(addr, "et4200.bin");
   if ( EspGetEfmTplAddr(0x5Du, &ppTpl) )
   {
-    v6 = SetBar(v4, ppTpl, &pDat->position_1C, &pDat->rotation_10, pDat->EtcModelNo_2);
-    v7 = v6;
-    if ( v6 )
+    emBar = SetBar(modelData, ppTpl, &pDat->position_1C, &pDat->rotation_10, pDat->EtcModelNo_2);
+    emBar2 = emBar;
+    if ( emBar )
     {
-      cEmBar::setEff(v6, 0x9Au);
-      v8 = (uint16_t *)GetEtcAddr(addr, "pl00591.fcv");
-      cEmBar::setMotion(v7, v8);
-      v7->setNoSuspend(v7, 1);
-      *pRet = v7;
+      cEmBar::setEff(emBar, 0x9Au);
+      etcAddr = (uint16_t *)GetEtcAddr(addr, "pl00591.fcv");
+      cEmBar::setMotion(emBar2, etcAddr);
+      emBar2->setNoSuspend(emBar2, 1);
+      *pRet = emBar2;
       return 1;
     }
     else
@@ -2602,22 +2608,22 @@ BOOL __cdecl Et42_init(uint32_t addr, ETS_DATA *pDat, cEmBar **pRet)
 // 1.1.0 FO: 0x0021A620 | RVA: 0x0021B220 | VA: 0x0061B220 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et43_init(uint32_t addr, ETS_DATA *pDat, cEmBarred **pRet)
+BOOL Et43_init(uint32_t addr, ETS_DATA *pDat, cEmBarred **pRet)
 {
-  cModelData *EtcAddr; // esi
-  uint32_t v4; // eax
-  cEmBarred *v5; // esi
-  uint32_t v7; // eax
+  cModelData *EtcAddr;
+  uint32_t etcAddr;
+  cEmBarred *emBarred;
+  uint32_t etcAddr2;
 
   EtcAddr = (cModelData *)GetEtcAddr(addr, "et4300.bin");
-  v4 = GetEtcAddr(addr, "et4300.tpl");
-  v5 = SetEmBarred(EtcAddr, v4, &pDat->position_1C, &pDat->rotation_10, pDat->EtcModelNo_2, 5u);
-  if ( v5 )
+  etcAddr = GetEtcAddr(addr, "et4300.tpl");
+  emBarred = SetEmBarred(EtcAddr, etcAddr, &pDat->position_1C, &pDat->rotation_10, pDat->EtcModelNo_2, 5u);
+  if ( emBarred )
   {
-    v7 = GetEtcAddr(addr, "et43.eff");
-    EspDataLoad(v7, 0x9Bu, ESP_DATALOAD_MULTI_OK);
-    cEmBarred::setEff(v5, 0x9Bu);
-    *pRet = v5;
+    etcAddr2 = GetEtcAddr(addr, "et43.eff");
+    EspDataLoad(etcAddr2, 0x9Bu, ESP_DATALOAD_MULTI_OK);
+    cEmBarred::setEff(emBarred, 0x9Bu);
+    *pRet = emBarred;
     return 1;
   }
   else
@@ -2633,26 +2639,26 @@ BOOL __cdecl Et43_init(uint32_t addr, ETS_DATA *pDat, cEmBarred **pRet)
 // 1.1.0 FO: 0x0021A6D0 | RVA: 0x0021B2D0 | VA: 0x0061B2D0 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et45_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
+BOOL Et45_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 {
-  uint32_t EtcAddr; // esi
-  uint32_t v4; // eax
-  cEmDoor *v5; // esi
-  uint32_t v7; // eax
-  uint32_t v8; // eax
+  uint32_t EtcAddr;
+  uint32_t etcAddr;
+  cEmDoor *emDoor;
+  uint32_t etcAddr2;
+  uint32_t etcAddr3;
 
   EtcAddr = GetEtcAddr(addr, "et4500.bin");
-  v4 = GetEtcAddr(addr, "et4500.tpl");
-  v5 = SetDoor(EtcAddr, v4, &pDat->position_1C, &pDat->rotation_10, 7u, pDat->EtcModelNo_2);
-  if ( v5 )
+  etcAddr = GetEtcAddr(addr, "et4500.tpl");
+  emDoor = SetDoor(EtcAddr, etcAddr, &pDat->position_1C, &pDat->rotation_10, 7u, pDat->EtcModelNo_2);
+  if ( emDoor )
   {
-    v7 = GetEtcAddr(addr, "et0d.eff");
-    EspDataLoad(v7, 0x9Du, ESP_DATALOAD_MULTI_OK);
-    v8 = GetEtcAddr(addr, "obm2b.eff");
-    EspDataLoad(v8, 0xCDu, ESP_DATALOAD_MULTI_OK);
-    cEmDoor::setEff(v5, 0x9Du);
-    v5->setNoSuspend(v5, 1);
-    *pRet = v5;
+    etcAddr2 = GetEtcAddr(addr, "et0d.eff");
+    EspDataLoad(etcAddr2, 0x9Du, ESP_DATALOAD_MULTI_OK);
+    etcAddr3 = GetEtcAddr(addr, "obm2b.eff");
+    EspDataLoad(etcAddr3, 0xCDu, ESP_DATALOAD_MULTI_OK);
+    cEmDoor::setEff(emDoor, 0x9Du);
+    emDoor->setNoSuspend(emDoor, 1);
+    *pRet = emDoor;
     return 1;
   }
   else
@@ -2668,27 +2674,27 @@ BOOL __cdecl Et45_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 // 1.1.0 FO: 0x0021A7B0 | RVA: 0x0021B3B0 | VA: 0x0061B3B0 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et46_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
+BOOL Et46_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 {
-  uint32_t EtcAddr; // esi
-  uint32_t v4; // eax
-  cEmDoor *v5; // esi
-  uint32_t v7; // eax
-  uint32_t v8; // eax
+  uint32_t EtcAddr;
+  uint32_t etcAddr;
+  cEmDoor *emDoor;
+  uint32_t etcAddr2;
+  uint32_t etcAddr3;
 
   EtcAddr = GetEtcAddr(addr, "et4600.bin");
-  v4 = GetEtcAddr(addr, "et4600.tpl");
-  v5 = SetDoor(EtcAddr, v4, &pDat->position_1C, &pDat->rotation_10, 4u, pDat->EtcModelNo_2);
-  if ( v5 )
+  etcAddr = GetEtcAddr(addr, "et4600.tpl");
+  emDoor = SetDoor(EtcAddr, etcAddr, &pDat->position_1C, &pDat->rotation_10, 4u, pDat->EtcModelNo_2);
+  if ( emDoor )
   {
-    v7 = GetEtcAddr(addr, "et46.eff");
-    EspDataLoad(v7, 0x9Eu, ESP_DATALOAD_MULTI_OK);
-    v8 = GetEtcAddr(addr, "obm2b.eff");
-    EspDataLoad(v8, 0xCDu, ESP_DATALOAD_MULTI_OK);
-    cEmDoor::setEff(v5, 0x9Eu);
-    v5->setNoSuspend(v5, 1);
-    cEmDoor::setYarare(v5);
-    *pRet = v5;
+    etcAddr2 = GetEtcAddr(addr, "et46.eff");
+    EspDataLoad(etcAddr2, 0x9Eu, ESP_DATALOAD_MULTI_OK);
+    etcAddr3 = GetEtcAddr(addr, "obm2b.eff");
+    EspDataLoad(etcAddr3, 0xCDu, ESP_DATALOAD_MULTI_OK);
+    cEmDoor::setEff(emDoor, 0x9Eu);
+    emDoor->setNoSuspend(emDoor, 1);
+    cEmDoor::setYarare(emDoor);
+    *pRet = emDoor;
     return 1;
   }
   else
@@ -2704,26 +2710,26 @@ BOOL __cdecl Et46_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 // 1.1.0 FO: 0x0021A8A0 | RVA: 0x0021B4A0 | VA: 0x0061B4A0 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et47_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
+BOOL Et47_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 {
-  uint32_t EtcAddr; // esi
-  uint32_t v4; // eax
-  cEmDoor *v5; // esi
-  uint32_t v7; // eax
-  uint32_t v8; // eax
+  uint32_t EtcAddr;
+  uint32_t etcAddr;
+  cEmDoor *emDoor;
+  uint32_t etcAddr2;
+  uint32_t etcAddr3;
 
   EtcAddr = GetEtcAddr(addr, "et4700.bin");
-  v4 = GetEtcAddr(addr, "et4700.tpl");
-  v5 = SetDoor(EtcAddr, v4, &pDat->position_1C, &pDat->rotation_10, 7u, pDat->EtcModelNo_2);
-  if ( v5 )
+  etcAddr = GetEtcAddr(addr, "et4700.tpl");
+  emDoor = SetDoor(EtcAddr, etcAddr, &pDat->position_1C, &pDat->rotation_10, 7u, pDat->EtcModelNo_2);
+  if ( emDoor )
   {
-    v7 = GetEtcAddr(addr, "et0d.eff");
-    EspDataLoad(v7, 0x9Fu, ESP_DATALOAD_MULTI_OK);
-    v8 = GetEtcAddr(addr, "obm2b.eff");
-    EspDataLoad(v8, 0xCDu, ESP_DATALOAD_MULTI_OK);
-    cEmDoor::setEff(v5, 0x9Fu);
-    v5->setNoSuspend(v5, 1);
-    *pRet = v5;
+    etcAddr2 = GetEtcAddr(addr, "et0d.eff");
+    EspDataLoad(etcAddr2, 0x9Fu, ESP_DATALOAD_MULTI_OK);
+    etcAddr3 = GetEtcAddr(addr, "obm2b.eff");
+    EspDataLoad(etcAddr3, 0xCDu, ESP_DATALOAD_MULTI_OK);
+    cEmDoor::setEff(emDoor, 0x9Fu);
+    emDoor->setNoSuspend(emDoor, 1);
+    *pRet = emDoor;
     return 1;
   }
   else
@@ -2739,26 +2745,26 @@ BOOL __cdecl Et47_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 // 1.1.0 FO: 0x0021A980 | RVA: 0x0021B580 | VA: 0x0061B580 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et49_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
+BOOL Et49_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 {
-  uint32_t EtcAddr; // esi
-  uint32_t v4; // eax
-  cEmDoor *v5; // esi
-  uint32_t v7; // eax
-  uint32_t v8; // eax
+  uint32_t EtcAddr;
+  uint32_t etcAddr;
+  cEmDoor *emDoor;
+  uint32_t etcAddr2;
+  uint32_t etcAddr3;
 
   EtcAddr = GetEtcAddr(addr, "et4900.bin");
-  v4 = GetEtcAddr(addr, "et4900.tpl");
-  v5 = SetDoor(EtcAddr, v4, &pDat->position_1C, &pDat->rotation_10, 1u, pDat->EtcModelNo_2);
-  if ( v5 )
+  etcAddr = GetEtcAddr(addr, "et4900.tpl");
+  emDoor = SetDoor(EtcAddr, etcAddr, &pDat->position_1C, &pDat->rotation_10, 1u, pDat->EtcModelNo_2);
+  if ( emDoor )
   {
-    v7 = GetEtcAddr(addr, "et0d.eff");
-    EspDataLoad(v7, 0xA1u, ESP_DATALOAD_MULTI_OK);
-    v8 = GetEtcAddr(addr, "obm2b.eff");
-    EspDataLoad(v8, 0xCDu, ESP_DATALOAD_MULTI_OK);
-    cEmDoor::setEff(v5, 0xA1u);
-    v5->setNoSuspend(v5, 1);
-    *pRet = v5;
+    etcAddr2 = GetEtcAddr(addr, "et0d.eff");
+    EspDataLoad(etcAddr2, 0xA1u, ESP_DATALOAD_MULTI_OK);
+    etcAddr3 = GetEtcAddr(addr, "obm2b.eff");
+    EspDataLoad(etcAddr3, 0xCDu, ESP_DATALOAD_MULTI_OK);
+    cEmDoor::setEff(emDoor, 0xA1u);
+    emDoor->setNoSuspend(emDoor, 1);
+    *pRet = emDoor;
     return 1;
   }
   else
@@ -2774,22 +2780,22 @@ BOOL __cdecl Et49_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 // 1.1.0 FO: 0x0021AA60 | RVA: 0x0021B660 | VA: 0x0061B660 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et4b_init(uint32_t addr, ETS_DATA *pDat, cEmBarred **pRet)
+BOOL Et4b_init(uint32_t addr, ETS_DATA *pDat, cEmBarred **pRet)
 {
-  cModelData *EtcAddr; // esi
-  uint32_t v4; // eax
-  cEmBarred *v5; // esi
-  uint32_t v7; // eax
+  cModelData *EtcAddr;
+  uint32_t etcAddr;
+  cEmBarred *emBarred;
+  uint32_t etcAddr2;
 
   EtcAddr = (cModelData *)GetEtcAddr(addr, "et4b00.bin");
-  v4 = GetEtcAddr(addr, "et4b00.tpl");
-  v5 = SetEmBarred(EtcAddr, v4, &pDat->position_1C, &pDat->rotation_10, pDat->EtcModelNo_2, 6u);
-  if ( v5 )
+  etcAddr = GetEtcAddr(addr, "et4b00.tpl");
+  emBarred = SetEmBarred(EtcAddr, etcAddr, &pDat->position_1C, &pDat->rotation_10, pDat->EtcModelNo_2, 6u);
+  if ( emBarred )
   {
-    v7 = GetEtcAddr(addr, "et4b.eff");
-    EspDataLoad(v7, 0xA3u, ESP_DATALOAD_MULTI_OK);
-    cEmBarred::setEff(v5, 0xA3u);
-    *pRet = v5;
+    etcAddr2 = GetEtcAddr(addr, "et4b.eff");
+    EspDataLoad(etcAddr2, 0xA3u, ESP_DATALOAD_MULTI_OK);
+    cEmBarred::setEff(emBarred, 0xA3u);
+    *pRet = emBarred;
     return 1;
   }
   else
@@ -2805,22 +2811,22 @@ BOOL __cdecl Et4b_init(uint32_t addr, ETS_DATA *pDat, cEmBarred **pRet)
 // 1.1.0 FO: 0x0021AB10 | RVA: 0x0021B710 | VA: 0x0061B710 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et4c_init(uint32_t addr, ETS_DATA *pDat, cEmBarred **pRet)
+BOOL Et4c_init(uint32_t addr, ETS_DATA *pDat, cEmBarred **pRet)
 {
-  cModelData *EtcAddr; // esi
-  uint32_t v4; // eax
-  cEmBarred *v5; // esi
-  uint32_t v7; // eax
+  cModelData *EtcAddr;
+  uint32_t etcAddr;
+  cEmBarred *emBarred;
+  uint32_t etcAddr2;
 
   EtcAddr = (cModelData *)GetEtcAddr(addr, "et4c00.bin");
-  v4 = GetEtcAddr(addr, "et4c00.tpl");
-  v5 = SetEmBarred(EtcAddr, v4, &pDat->position_1C, &pDat->rotation_10, pDat->EtcModelNo_2, 7u);
-  if ( v5 )
+  etcAddr = GetEtcAddr(addr, "et4c00.tpl");
+  emBarred = SetEmBarred(EtcAddr, etcAddr, &pDat->position_1C, &pDat->rotation_10, pDat->EtcModelNo_2, 7u);
+  if ( emBarred )
   {
-    v7 = GetEtcAddr(addr, "et4c.eff");
-    EspDataLoad(v7, 0xA4u, ESP_DATALOAD_MULTI_OK);
-    cEmBarred::setEff(v5, 0xA4u);
-    *pRet = v5;
+    etcAddr2 = GetEtcAddr(addr, "et4c.eff");
+    EspDataLoad(etcAddr2, 0xA4u, ESP_DATALOAD_MULTI_OK);
+    cEmBarred::setEff(emBarred, 0xA4u);
+    *pRet = emBarred;
     return 1;
   }
   else
@@ -2836,26 +2842,26 @@ BOOL __cdecl Et4c_init(uint32_t addr, ETS_DATA *pDat, cEmBarred **pRet)
 // 1.1.0 FO: 0x0021ABC0 | RVA: 0x0021B7C0 | VA: 0x0061B7C0 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et4d_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
+BOOL Et4d_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 {
-  uint32_t EtcAddr; // esi
-  uint32_t v4; // eax
-  cEmDoor *v5; // esi
-  uint32_t v7; // eax
-  uint32_t v8; // eax
+  uint32_t EtcAddr;
+  uint32_t etcAddr;
+  cEmDoor *emDoor;
+  uint32_t etcAddr2;
+  uint32_t etcAddr3;
 
   EtcAddr = GetEtcAddr(addr, "et4d00.bin");
-  v4 = GetEtcAddr(addr, "et4d00.tpl");
-  v5 = SetDoor(EtcAddr, v4, &pDat->position_1C, &pDat->rotation_10, 1u, pDat->EtcModelNo_2);
-  if ( v5 )
+  etcAddr = GetEtcAddr(addr, "et4d00.tpl");
+  emDoor = SetDoor(EtcAddr, etcAddr, &pDat->position_1C, &pDat->rotation_10, 1u, pDat->EtcModelNo_2);
+  if ( emDoor )
   {
-    v7 = GetEtcAddr(addr, "et0d.eff");
-    EspDataLoad(v7, 0xA5u, ESP_DATALOAD_MULTI_OK);
-    v8 = GetEtcAddr(addr, "obm2b.eff");
-    EspDataLoad(v8, 0xCDu, ESP_DATALOAD_MULTI_OK);
-    cEmDoor::setEff(v5, 0xA5u);
-    v5->setNoSuspend(v5, 1);
-    *pRet = v5;
+    etcAddr2 = GetEtcAddr(addr, "et0d.eff");
+    EspDataLoad(etcAddr2, 0xA5u, ESP_DATALOAD_MULTI_OK);
+    etcAddr3 = GetEtcAddr(addr, "obm2b.eff");
+    EspDataLoad(etcAddr3, 0xCDu, ESP_DATALOAD_MULTI_OK);
+    cEmDoor::setEff(emDoor, 0xA5u);
+    emDoor->setNoSuspend(emDoor, 1);
+    *pRet = emDoor;
     return 1;
   }
   else
@@ -2871,26 +2877,26 @@ BOOL __cdecl Et4d_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 // 1.1.0 FO: 0x0021ACA0 | RVA: 0x0021B8A0 | VA: 0x0061B8A0 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et4e_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
+BOOL Et4e_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 {
-  uint32_t EtcAddr; // esi
-  uint32_t v4; // eax
-  cEmDoor *v5; // esi
-  uint32_t v7; // eax
-  uint32_t v8; // eax
+  uint32_t EtcAddr;
+  uint32_t etcAddr;
+  cEmDoor *emDoor;
+  uint32_t etcAddr2;
+  uint32_t etcAddr3;
 
   EtcAddr = GetEtcAddr(addr, "et4e00.bin");
-  v4 = GetEtcAddr(addr, "et4e00.tpl");
-  v5 = SetDoor(EtcAddr, v4, &pDat->position_1C, &pDat->rotation_10, 5u, pDat->EtcModelNo_2);
-  if ( v5 )
+  etcAddr = GetEtcAddr(addr, "et4e00.tpl");
+  emDoor = SetDoor(EtcAddr, etcAddr, &pDat->position_1C, &pDat->rotation_10, 5u, pDat->EtcModelNo_2);
+  if ( emDoor )
   {
-    v7 = GetEtcAddr(addr, "et0d.eff");
-    EspDataLoad(v7, 0xA6u, ESP_DATALOAD_MULTI_OK);
-    v8 = GetEtcAddr(addr, "obm2b.eff");
-    EspDataLoad(v8, 0xCDu, ESP_DATALOAD_MULTI_OK);
-    cEmDoor::setEff(v5, 0xA6u);
-    v5->setNoSuspend(v5, 1);
-    *pRet = v5;
+    etcAddr2 = GetEtcAddr(addr, "et0d.eff");
+    EspDataLoad(etcAddr2, 0xA6u, ESP_DATALOAD_MULTI_OK);
+    etcAddr3 = GetEtcAddr(addr, "obm2b.eff");
+    EspDataLoad(etcAddr3, 0xCDu, ESP_DATALOAD_MULTI_OK);
+    cEmDoor::setEff(emDoor, 0xA6u);
+    emDoor->setNoSuspend(emDoor, 1);
+    *pRet = emDoor;
     return 1;
   }
   else
@@ -2906,22 +2912,22 @@ BOOL __cdecl Et4e_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 // 1.1.0 FO: 0x0021AD80 | RVA: 0x0021B980 | VA: 0x0061B980 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et4f_init(uint32_t addr, ETS_DATA *pDat, cEmBarred **pRet)
+BOOL Et4f_init(uint32_t addr, ETS_DATA *pDat, cEmBarred **pRet)
 {
-  cModelData *EtcAddr; // esi
-  uint32_t v4; // eax
-  cEmBarred *v5; // esi
-  uint32_t v7; // eax
+  cModelData *EtcAddr;
+  uint32_t etcAddr;
+  cEmBarred *emBarred;
+  uint32_t etcAddr2;
 
   EtcAddr = (cModelData *)GetEtcAddr(addr, "et4f00.bin");
-  v4 = GetEtcAddr(addr, "et4f00.tpl");
-  v5 = SetEmBarred(EtcAddr, v4, &pDat->position_1C, &pDat->rotation_10, pDat->EtcModelNo_2, 6u);
-  if ( v5 )
+  etcAddr = GetEtcAddr(addr, "et4f00.tpl");
+  emBarred = SetEmBarred(EtcAddr, etcAddr, &pDat->position_1C, &pDat->rotation_10, pDat->EtcModelNo_2, 6u);
+  if ( emBarred )
   {
-    v7 = GetEtcAddr(addr, "et4b.eff");
-    EspDataLoad(v7, 0xA7u, ESP_DATALOAD_MULTI_OK);
-    cEmBarred::setEff(v5, 0xA7u);
-    *pRet = v5;
+    etcAddr2 = GetEtcAddr(addr, "et4b.eff");
+    EspDataLoad(etcAddr2, 0xA7u, ESP_DATALOAD_MULTI_OK);
+    cEmBarred::setEff(emBarred, 0xA7u);
+    *pRet = emBarred;
     return 1;
   }
   else
@@ -2937,26 +2943,26 @@ BOOL __cdecl Et4f_init(uint32_t addr, ETS_DATA *pDat, cEmBarred **pRet)
 // 1.1.0 FO: 0x0021AE30 | RVA: 0x0021BA30 | VA: 0x0061BA30 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et59_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
+BOOL Et59_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 {
-  uint32_t EtcAddr; // esi
-  uint32_t v4; // eax
-  cEmDoor *v5; // esi
-  uint32_t v7; // eax
-  uint32_t v8; // eax
+  uint32_t EtcAddr;
+  uint32_t etcAddr;
+  cEmDoor *emDoor;
+  uint32_t etcAddr2;
+  uint32_t etcAddr3;
 
   EtcAddr = GetEtcAddr(addr, "et5900.bin");
-  v4 = GetEtcAddr(addr, "et5900.tpl");
-  v5 = SetDoor(EtcAddr, v4, &pDat->position_1C, &pDat->rotation_10, 1u, pDat->EtcModelNo_2);
-  if ( v5 )
+  etcAddr = GetEtcAddr(addr, "et5900.tpl");
+  emDoor = SetDoor(EtcAddr, etcAddr, &pDat->position_1C, &pDat->rotation_10, 1u, pDat->EtcModelNo_2);
+  if ( emDoor )
   {
-    v7 = GetEtcAddr(addr, "et0d.eff");
-    EspDataLoad(v7, 0xB1u, ESP_DATALOAD_MULTI_OK);
-    v8 = GetEtcAddr(addr, "obm2b.eff");
-    EspDataLoad(v8, 0xCDu, ESP_DATALOAD_MULTI_OK);
-    cEmDoor::setEff(v5, 0xB1u);
-    v5->setNoSuspend(v5, 1);
-    *pRet = v5;
+    etcAddr2 = GetEtcAddr(addr, "et0d.eff");
+    EspDataLoad(etcAddr2, 0xB1u, ESP_DATALOAD_MULTI_OK);
+    etcAddr3 = GetEtcAddr(addr, "obm2b.eff");
+    EspDataLoad(etcAddr3, 0xCDu, ESP_DATALOAD_MULTI_OK);
+    cEmDoor::setEff(emDoor, 0xB1u);
+    emDoor->setNoSuspend(emDoor, 1);
+    *pRet = emDoor;
     return 1;
   }
   else
@@ -2972,22 +2978,22 @@ BOOL __cdecl Et59_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 // 1.1.0 FO: 0x0021AF10 | RVA: 0x0021BB10 | VA: 0x0061BB10 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et61_init(uint32_t addr, ETS_DATA *pDat, cEmBarred **pRet)
+BOOL Et61_init(uint32_t addr, ETS_DATA *pDat, cEmBarred **pRet)
 {
-  cModelData *EtcAddr; // esi
-  uint32_t v4; // eax
-  cEmBarred *v5; // esi
-  uint32_t v7; // eax
+  cModelData *EtcAddr;
+  uint32_t etcAddr;
+  cEmBarred *emBarred;
+  uint32_t etcAddr2;
 
   EtcAddr = (cModelData *)GetEtcAddr(addr, "et6100.bin");
-  v4 = GetEtcAddr(addr, "et6100.tpl");
-  v5 = SetEmBarred(EtcAddr, v4, &pDat->position_1C, &pDat->rotation_10, pDat->EtcModelNo_2, 8u);
-  if ( v5 )
+  etcAddr = GetEtcAddr(addr, "et6100.tpl");
+  emBarred = SetEmBarred(EtcAddr, etcAddr, &pDat->position_1C, &pDat->rotation_10, pDat->EtcModelNo_2, 8u);
+  if ( emBarred )
   {
-    v7 = GetEtcAddr(addr, "et61.eff");
-    EspDataLoad(v7, 0xB9u, ESP_DATALOAD_MULTI_OK);
-    cEmBarred::setEff(v5, 0xB9u);
-    *pRet = v5;
+    etcAddr2 = GetEtcAddr(addr, "et61.eff");
+    EspDataLoad(etcAddr2, 0xB9u, ESP_DATALOAD_MULTI_OK);
+    cEmBarred::setEff(emBarred, 0xB9u);
+    *pRet = emBarred;
     return 1;
   }
   else
@@ -3003,26 +3009,26 @@ BOOL __cdecl Et61_init(uint32_t addr, ETS_DATA *pDat, cEmBarred **pRet)
 // 1.1.0 FO: 0x0021AFC0 | RVA: 0x0021BBC0 | VA: 0x0061BBC0 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et62_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
+BOOL Et62_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 {
-  uint32_t EtcAddr; // esi
-  uint32_t v4; // eax
-  cEmDoor *v5; // esi
-  uint32_t v7; // eax
-  uint32_t v8; // eax
+  uint32_t EtcAddr;
+  uint32_t etcAddr;
+  cEmDoor *emDoor;
+  uint32_t etcAddr2;
+  uint32_t etcAddr3;
 
   EtcAddr = GetEtcAddr(addr, "et6200.bin");
-  v4 = GetEtcAddr(addr, "et6200.tpl");
-  v5 = SetDoor(EtcAddr, v4, &pDat->position_1C, &pDat->rotation_10, 7u, pDat->EtcModelNo_2);
-  if ( v5 )
+  etcAddr = GetEtcAddr(addr, "et6200.tpl");
+  emDoor = SetDoor(EtcAddr, etcAddr, &pDat->position_1C, &pDat->rotation_10, 7u, pDat->EtcModelNo_2);
+  if ( emDoor )
   {
-    v7 = GetEtcAddr(addr, "et0d.eff");
-    EspDataLoad(v7, 0xBAu, ESP_DATALOAD_MULTI_OK);
-    v8 = GetEtcAddr(addr, "obm2b.eff");
-    EspDataLoad(v8, 0xCDu, ESP_DATALOAD_MULTI_OK);
-    cEmDoor::setEff(v5, 0xBAu);
-    v5->setNoSuspend(v5, 1);
-    *pRet = v5;
+    etcAddr2 = GetEtcAddr(addr, "et0d.eff");
+    EspDataLoad(etcAddr2, 0xBAu, ESP_DATALOAD_MULTI_OK);
+    etcAddr3 = GetEtcAddr(addr, "obm2b.eff");
+    EspDataLoad(etcAddr3, 0xCDu, ESP_DATALOAD_MULTI_OK);
+    cEmDoor::setEff(emDoor, 0xBAu);
+    emDoor->setNoSuspend(emDoor, 1);
+    *pRet = emDoor;
     return 1;
   }
   else
@@ -3038,26 +3044,26 @@ BOOL __cdecl Et62_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 // 1.1.0 FO: 0x0021B0A0 | RVA: 0x0021BCA0 | VA: 0x0061BCA0 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et63_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
+BOOL Et63_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 {
-  uint32_t EtcAddr; // esi
-  uint32_t v4; // eax
-  cEmDoor *v5; // esi
-  uint32_t v7; // eax
-  uint32_t v8; // eax
+  uint32_t EtcAddr;
+  uint32_t etcAddr;
+  cEmDoor *emDoor;
+  uint32_t etcAddr2;
+  uint32_t etcAddr3;
 
   EtcAddr = GetEtcAddr(addr, "et6300.bin");
-  v4 = GetEtcAddr(addr, "et6300.tpl");
-  v5 = SetDoor(EtcAddr, v4, &pDat->position_1C, &pDat->rotation_10, 1u, pDat->EtcModelNo_2);
-  if ( v5 )
+  etcAddr = GetEtcAddr(addr, "et6300.tpl");
+  emDoor = SetDoor(EtcAddr, etcAddr, &pDat->position_1C, &pDat->rotation_10, 1u, pDat->EtcModelNo_2);
+  if ( emDoor )
   {
-    v7 = GetEtcAddr(addr, "et0d.eff");
-    EspDataLoad(v7, 0xBBu, ESP_DATALOAD_MULTI_OK);
-    v8 = GetEtcAddr(addr, "obm2b.eff");
-    EspDataLoad(v8, 0xCDu, ESP_DATALOAD_MULTI_OK);
-    cEmDoor::setEff(v5, 0xBBu);
-    v5->setNoSuspend(v5, 1);
-    *pRet = v5;
+    etcAddr2 = GetEtcAddr(addr, "et0d.eff");
+    EspDataLoad(etcAddr2, 0xBBu, ESP_DATALOAD_MULTI_OK);
+    etcAddr3 = GetEtcAddr(addr, "obm2b.eff");
+    EspDataLoad(etcAddr3, 0xCDu, ESP_DATALOAD_MULTI_OK);
+    cEmDoor::setEff(emDoor, 0xBBu);
+    emDoor->setNoSuspend(emDoor, 1);
+    *pRet = emDoor;
     return 1;
   }
   else
@@ -3073,25 +3079,25 @@ BOOL __cdecl Et63_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 // 1.1.0 FO: 0x0021B180 | RVA: 0x0021BD80 | VA: 0x0061BD80 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et66_init(uint32_t addr, ETS_DATA *pDat, cEmRack **pRet)
+BOOL Et66_init(uint32_t addr, ETS_DATA *pDat, cEmRack **pRet)
 {
-  uint32_t EtcAddr; // eax
-  uint32_t v4; // edi
-  uint32_t v5; // eax
-  cEmRack *v6; // eax
-  cEmRack *v7; // esi
+  uint32_t EtcAddr;
+  uint32_t etcAddr;
+  uint32_t etcAddr2;
+  cEmRack *emRack;
+  cEmRack *emRack2;
 
   EtcAddr = GetEtcAddr(addr, "et66.eff");
   EspDataLoad(EtcAddr, 0xBEu, ESP_DATALOAD_MULTI_OK);
-  v4 = GetEtcAddr(addr, "et6600.bin");
-  v5 = GetEtcAddr(addr, "et6600.tpl");
-  v6 = SetRack(v4, v5, &pDat->position_1C, &pDat->rotation_10, 5u, pDat->EtcModelNo_2);
-  v7 = v6;
-  if ( v6 )
+  etcAddr = GetEtcAddr(addr, "et6600.bin");
+  etcAddr2 = GetEtcAddr(addr, "et6600.tpl");
+  emRack = SetRack(etcAddr, etcAddr2, &pDat->position_1C, &pDat->rotation_10, 5u, pDat->EtcModelNo_2);
+  emRack2 = emRack;
+  if ( emRack )
   {
-    cEmRack::setEff(v6, 0xBEu);
-    v7->setNoSuspend(v7, 1);
-    *pRet = v7;
+    cEmRack::setEff(emRack, 0xBEu);
+    emRack2->setNoSuspend(emRack2, 1);
+    *pRet = emRack2;
     return 1;
   }
   else
@@ -3107,22 +3113,22 @@ BOOL __cdecl Et66_init(uint32_t addr, ETS_DATA *pDat, cEmRack **pRet)
 // 1.1.0 FO: 0x0021B240 | RVA: 0x0021BE40 | VA: 0x0061BE40 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et67_init(uint32_t addr, ETS_DATA *pDat, cEmBarred **pRet)
+BOOL Et67_init(uint32_t addr, ETS_DATA *pDat, cEmBarred **pRet)
 {
-  cModelData *EtcAddr; // esi
-  uint32_t v4; // eax
-  cEmBarred *v5; // esi
-  uint32_t v7; // eax
+  cModelData *EtcAddr;
+  uint32_t etcAddr;
+  cEmBarred *emBarred;
+  uint32_t etcAddr2;
 
   EtcAddr = (cModelData *)GetEtcAddr(addr, "et6700.bin");
-  v4 = GetEtcAddr(addr, "et6700.tpl");
-  v5 = SetEmBarred(EtcAddr, v4, &pDat->position_1C, &pDat->rotation_10, pDat->EtcModelNo_2, 8u);
-  if ( v5 )
+  etcAddr = GetEtcAddr(addr, "et6700.tpl");
+  emBarred = SetEmBarred(EtcAddr, etcAddr, &pDat->position_1C, &pDat->rotation_10, pDat->EtcModelNo_2, 8u);
+  if ( emBarred )
   {
-    v7 = GetEtcAddr(addr, "et67.eff");
-    EspDataLoad(v7, 0xBFu, ESP_DATALOAD_MULTI_OK);
-    cEmBarred::setEff(v5, 0xBFu);
-    *pRet = v5;
+    etcAddr2 = GetEtcAddr(addr, "et67.eff");
+    EspDataLoad(etcAddr2, 0xBFu, ESP_DATALOAD_MULTI_OK);
+    cEmBarred::setEff(emBarred, 0xBFu);
+    *pRet = emBarred;
     return 1;
   }
   else
@@ -3138,26 +3144,26 @@ BOOL __cdecl Et67_init(uint32_t addr, ETS_DATA *pDat, cEmBarred **pRet)
 // 1.1.0 FO: 0x0021B2F0 | RVA: 0x0021BEF0 | VA: 0x0061BEF0 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et68_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
+BOOL Et68_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 {
-  uint32_t EtcAddr; // esi
-  uint32_t v4; // eax
-  cEmDoor *v5; // esi
-  uint32_t v7; // eax
-  uint32_t v8; // eax
+  uint32_t EtcAddr;
+  uint32_t etcAddr;
+  cEmDoor *emDoor;
+  uint32_t etcAddr2;
+  uint32_t etcAddr3;
 
   EtcAddr = GetEtcAddr(addr, "et6800.bin");
-  v4 = GetEtcAddr(addr, "et6800.tpl");
-  v5 = SetDoor(EtcAddr, v4, &pDat->position_1C, &pDat->rotation_10, 1u, pDat->EtcModelNo_2);
-  if ( v5 )
+  etcAddr = GetEtcAddr(addr, "et6800.tpl");
+  emDoor = SetDoor(EtcAddr, etcAddr, &pDat->position_1C, &pDat->rotation_10, 1u, pDat->EtcModelNo_2);
+  if ( emDoor )
   {
-    v7 = GetEtcAddr(addr, "et0d.eff");
-    EspDataLoad(v7, 0x65u, ESP_DATALOAD_MULTI_OK);
-    v8 = GetEtcAddr(addr, "obm2b.eff");
-    EspDataLoad(v8, 0xCDu, ESP_DATALOAD_MULTI_OK);
-    cEmDoor::setEff(v5, 0x65u);
-    v5->setNoSuspend(v5, 1);
-    *pRet = v5;
+    etcAddr2 = GetEtcAddr(addr, "et0d.eff");
+    EspDataLoad(etcAddr2, 0x65u, ESP_DATALOAD_MULTI_OK);
+    etcAddr3 = GetEtcAddr(addr, "obm2b.eff");
+    EspDataLoad(etcAddr3, 0xCDu, ESP_DATALOAD_MULTI_OK);
+    cEmDoor::setEff(emDoor, 0x65u);
+    emDoor->setNoSuspend(emDoor, 1);
+    *pRet = emDoor;
     return 1;
   }
   else
@@ -3173,26 +3179,26 @@ BOOL __cdecl Et68_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 // 1.1.0 FO: 0x0021B3D0 | RVA: 0x0021BFD0 | VA: 0x0061BFD0 | code: same
 // called by: EtcModelSet
 //======================================================================
-BOOL __cdecl Et69_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
+BOOL Et69_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 {
-  uint32_t EtcAddr; // esi
-  uint32_t v4; // eax
-  cEmDoor *v5; // esi
-  uint32_t v7; // eax
-  uint32_t v8; // eax
+  uint32_t EtcAddr;
+  uint32_t etcAddr;
+  cEmDoor *emDoor;
+  uint32_t etcAddr2;
+  uint32_t etcAddr3;
 
   EtcAddr = GetEtcAddr(addr, "et6900.bin");
-  v4 = GetEtcAddr(addr, "et6900.tpl");
-  v5 = SetDoor(EtcAddr, v4, &pDat->position_1C, &pDat->rotation_10, 1u, pDat->EtcModelNo_2);
-  if ( v5 )
+  etcAddr = GetEtcAddr(addr, "et6900.tpl");
+  emDoor = SetDoor(EtcAddr, etcAddr, &pDat->position_1C, &pDat->rotation_10, 1u, pDat->EtcModelNo_2);
+  if ( emDoor )
   {
-    v7 = GetEtcAddr(addr, "et0d.eff");
-    EspDataLoad(v7, 0x65u, ESP_DATALOAD_MULTI_OK);
-    v8 = GetEtcAddr(addr, "obm2b.eff");
-    EspDataLoad(v8, 0xCDu, ESP_DATALOAD_MULTI_OK);
-    cEmDoor::setEff(v5, 0x65u);
-    v5->setNoSuspend(v5, 1);
-    *pRet = v5;
+    etcAddr2 = GetEtcAddr(addr, "et0d.eff");
+    EspDataLoad(etcAddr2, 0x65u, ESP_DATALOAD_MULTI_OK);
+    etcAddr3 = GetEtcAddr(addr, "obm2b.eff");
+    EspDataLoad(etcAddr3, 0xCDu, ESP_DATALOAD_MULTI_OK);
+    cEmDoor::setEff(emDoor, 0x65u);
+    emDoor->setNoSuspend(emDoor, 1);
+    *pRet = emDoor;
     return 1;
   }
   else
@@ -3208,7 +3214,7 @@ BOOL __cdecl Et69_init(uint32_t addr, ETS_DATA *pDat, cEmDoor **pRet)
 // 1.1.0 FO: 0x0021B4B0 | RVA: 0x0021C0B0 | VA: 0x0061C0B0 | code: same
 // called by: R11cInit, R135Init, r400_setLadderMotion, r403_setLadderMotion, r500_setLadderMotion_mb, r504_setLadderMotion_mb, r505_setLadderMotion_mb, r518_setLadderMotion_mb (+1 more)
 //======================================================================
-BOOL __cdecl EtcGetDasAddr(uint32_t id, uint32_t *pRet_addr)
+BOOL EtcGetDasAddr(uint32_t id, uint32_t *pRet_addr)
 {
   if ( g_addr )
   {
@@ -3228,9 +3234,9 @@ BOOL __cdecl EtcGetDasAddr(uint32_t id, uint32_t *pRet_addr)
 // 1.1.0 FO: 0x0021B4E0 | RVA: 0x0021C0E0 | VA: 0x0061C0E0 | code: same
 // called by: SceAtCheck, SceAtLinkEtcDead, SetBar, SetBarrel, SetBox, SetDoor, SetEmBarred, SetEmItem (+36 more)
 //======================================================================
-uint16_t *__cdecl GetEtcFlgPtr(uint32_t etc_no, uint16_t room_no)
+uint16_t *GetEtcFlgPtr(uint32_t etc_no, uint16_t room_no)
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
 
   if ( etc_no >= 0x40 )
   {
@@ -3249,10 +3255,10 @@ uint16_t *__cdecl GetEtcFlgPtr(uint32_t etc_no, uint16_t room_no)
 // 1.1.0 FO: 0x0021B530 | RVA: 0x0021C130 | VA: 0x0061C130 | code: same
 // called by: Evt_R105S10_Func, Evt_R12bS10_Func, Evt_R12cS10_Func, R101Init, R105Init, R10fInit, R111Init, R11fInit (+39 more)
 //======================================================================
-BOOL __cdecl getRoomEtcWindow(uint32_t no, cEmWindow **ppEm, BOOL bErrDisp)
+BOOL getRoomEtcWindow(uint32_t no, cEmWindow **ppEm, BOOL bErrDisp)
 {
-  BOOL result; // eax
-  uint32_t RoomEtcID; // eax
+  BOOL result;
+  uint32_t RoomEtcID;
 
   result = 1;
   *ppEm = 0;
@@ -3350,10 +3356,10 @@ LABEL_3:
 // 1.1.0 FO: 0x0021BA90 | RVA: 0x0021C690 | VA: 0x0061C690 | code: same
 // called by: R20bInit, R233Init, R513Init, R513_cleanupEnemiesAndBoxes_3BD110, getRoomEtcBreak, r209_PotBreakCheck, r227_initCargoElv, r243_initCargoElv_mb (+1 more)
 //======================================================================
-BOOL __cdecl getRoomEtcBox(uint32_t no, cEmBox **ppEm, BOOL bErrDisp)
+BOOL getRoomEtcBox(uint32_t no, cEmBox **ppEm, BOOL bErrDisp)
 {
-  BOOL result; // eax
-  uint32_t RoomEtcID; // eax
+  BOOL result;
+  uint32_t RoomEtcID;
 
   result = 1;
   *ppEm = 0;
@@ -3385,10 +3391,10 @@ BOOL __cdecl getRoomEtcBox(uint32_t no, cEmBox **ppEm, BOOL bErrDisp)
 // 1.1.0 FO: 0x0021BC10 | RVA: 0x0021C810 | VA: 0x0061C810 | code: same
 // called by: Evt_R11CS20_Func, Evt_R11CS20_Func_R135, Evt_R11CS20_Func_R136, R101Init, R104Init, R105Init, R105Main, R106Init (+98 more)
 //======================================================================
-BOOL __cdecl getRoomEtcDoor(uint32_t no, cEmDoor **ppEm, BOOL bErrDisp)
+BOOL getRoomEtcDoor(uint32_t no, cEmDoor **ppEm, BOOL bErrDisp)
 {
-  BOOL result; // eax
-  uint32_t RoomEtcID; // eax
+  BOOL result;
+  uint32_t RoomEtcID;
 
   result = 1;
   *ppEm = 0;
@@ -3513,10 +3519,10 @@ LABEL_3:
 // 1.1.0 FO: 0x0021C310 | RVA: 0x0021CF10 | VA: 0x0061CF10 | code: same
 // called by: R101Init, R103Init, R106Init, R111Init, R113Init, R11cInit, R126Init, R127Init (+21 more)
 //======================================================================
-BOOL __cdecl getRoomEtcRack(uint32_t no, cEmRack **ppEm, BOOL bErrDisp)
+BOOL getRoomEtcRack(uint32_t no, cEmRack **ppEm, BOOL bErrDisp)
 {
-  BOOL result; // eax
-  uint32_t RoomEtcID; // eax
+  BOOL result;
+  uint32_t RoomEtcID;
 
   result = 1;
   *ppEm = 0;
@@ -3546,10 +3552,10 @@ BOOL __cdecl getRoomEtcRack(uint32_t no, cEmRack **ppEm, BOOL bErrDisp)
 // 1.1.0 FO: 0x0021C440 | RVA: 0x0021D040 | VA: 0x0061D040 | code: same
 // called by: R101Init, R11cInit, R11cMain, R11dInit, R126Init, R127Init, R135Init, R402ExecEvent01Main (+13 more)
 //======================================================================
-BOOL __cdecl getRoomEtcLadder(uint32_t no, cObjLadder **ppEm, BOOL bErrDisp)
+BOOL getRoomEtcLadder(uint32_t no, cObjLadder **ppEm, BOOL bErrDisp)
 {
-  BOOL result; // eax
-  uint32_t RoomEtcID; // eax
+  BOOL result;
+  uint32_t RoomEtcID;
 
   result = 1;
   *ppEm = 0;
@@ -3576,10 +3582,10 @@ BOOL __cdecl getRoomEtcLadder(uint32_t no, cObjLadder **ppEm, BOOL bErrDisp)
 // 1.1.0 FO: 0x0021C4F0 | RVA: 0x0021D0F0 | VA: 0x0061D0F0 | code: same
 // called by: R109Init, getRoomEtcBreak, getRoomEtcOnLight, koyaA_destroy, koyaB_destroy, koyaC_destroy, r131_koyaA_destroy, r131_koyaB_destroy (+6 more)
 //======================================================================
-BOOL __cdecl getRoomEtcTorch(uint32_t no, cEmTorch **ppEm, BOOL bErrDisp)
+BOOL getRoomEtcTorch(uint32_t no, cEmTorch **ppEm, BOOL bErrDisp)
 {
-  BOOL result; // eax
-  uint32_t RoomEtcID; // eax
+  BOOL result;
+  uint32_t RoomEtcID;
 
   result = 1;
   *ppEm = 0;
@@ -3612,10 +3618,10 @@ BOOL __cdecl getRoomEtcTorch(uint32_t no, cEmTorch **ppEm, BOOL bErrDisp)
 // 1.1.0 FO: 0x0021C6A0 | RVA: 0x0021D2A0 | VA: 0x0061D2A0 | code: same
 // called by: R201Init, R204Init, R227Init, R230Init, R243Init, R30dInit, R30dMain, R310Init (+5 more)
 //======================================================================
-BOOL __cdecl getRoomEtcSwitch(uint32_t no, cEmSwitch **ppEm, BOOL bErrDisp)
+BOOL getRoomEtcSwitch(uint32_t no, cEmSwitch **ppEm, BOOL bErrDisp)
 {
-  BOOL result; // eax
-  int EtcModelId_0; // eax
+  BOOL result;
+  int EtcModelId;
 
   result = 1;
   *ppEm = 0;
@@ -3629,14 +3635,14 @@ BOOL __cdecl getRoomEtcSwitch(uint32_t no, cEmSwitch **ppEm, BOOL bErrDisp)
     {
       if ( g_EtcTbl[no].m_use_0 )
       {
-        EtcModelId_0 = g_EtcTbl[no].m_pEts_4->EtcModelId_0;
+        EtcModelId = g_EtcTbl[no].m_pEts_4->EtcModelId_0;
       }
       else
       {
         cLog::err_nullsubver(6u, 0, "getRoomEtcID() : No[%d] not Initialized.", no);
-        EtcModelId_0 = 0x6A;
+        EtcModelId = 0x6A;
       }
-      cLog::err_nullsubver(6u, 0, "getRoomEtcSwitch() : no[%d] is ID diff[%02x].", no, EtcModelId_0);
+      cLog::err_nullsubver(6u, 0, "getRoomEtcSwitch() : no[%d] is ID diff[%02x].", no, EtcModelId);
     }
     return 0;
   }
@@ -3649,10 +3655,10 @@ BOOL __cdecl getRoomEtcSwitch(uint32_t no, cEmSwitch **ppEm, BOOL bErrDisp)
 // 1.1.0 FO: 0x0021C750 | RVA: 0x0021D350 | VA: 0x0061D350 | code: same
 // called by: Evt_R330S00_Func, Evt_R330S00_Func_R352, R201Init, R204Init, R208Init, R208Main, R20cDoorOpenCancel, R20cDoorOpenMain (+22 more)
 //======================================================================
-BOOL __cdecl getRoomEtcBarred(uint32_t no, cEmBarred **ppEm, BOOL bErrDisp)
+BOOL getRoomEtcBarred(uint32_t no, cEmBarred **ppEm, BOOL bErrDisp)
 {
-  BOOL result; // eax
-  uint32_t RoomEtcID; // eax
+  BOOL result;
+  uint32_t RoomEtcID;
 
   result = 1;
   *ppEm = 0;
@@ -3696,10 +3702,10 @@ LABEL_3:
 // 1.1.0 FO: 0x0021C990 | RVA: 0x0021D590 | VA: 0x0061D590 | code: same
 // called by: R11fInit, R137Init, R30fInit, R320Init, R348Init, R517_CleanupRoomAndOpenDoor, R518Init, R518_playSound_3C47C0 (+4 more)
 //======================================================================
-BOOL __cdecl getRoomEtcDram(uint32_t no, cEmBarrel **ppEm, BOOL bErrDisp)
+BOOL getRoomEtcDram(uint32_t no, cEmBarrel **ppEm, BOOL bErrDisp)
 {
-  BOOL result; // eax
-  uint32_t RoomEtcID; // eax
+  BOOL result;
+  uint32_t RoomEtcID;
 
   result = 1;
   *ppEm = 0;
@@ -3727,10 +3733,10 @@ BOOL __cdecl getRoomEtcDram(uint32_t no, cEmBarrel **ppEm, BOOL bErrDisp)
 // 1.1.0 FO: 0x0021CA70 | RVA: 0x0021D670 | VA: 0x0061D670 | code: same
 // called by: r103_setSubMissionTarget, subMissionSt1
 //======================================================================
-BOOL __cdecl getRoomEtcItem(uint32_t no, cEmItem **ppEm, BOOL bErrDisp)
+BOOL getRoomEtcItem(uint32_t no, cEmItem **ppEm, BOOL bErrDisp)
 {
-  BOOL result; // eax
-  int EtcModelId_0; // eax
+  BOOL result;
+  int EtcModelId;
 
   result = 1;
   *ppEm = 0;
@@ -3744,14 +3750,14 @@ BOOL __cdecl getRoomEtcItem(uint32_t no, cEmItem **ppEm, BOOL bErrDisp)
     {
       if ( g_EtcTbl[no].m_use_0 )
       {
-        EtcModelId_0 = g_EtcTbl[no].m_pEts_4->EtcModelId_0;
+        EtcModelId = g_EtcTbl[no].m_pEts_4->EtcModelId_0;
       }
       else
       {
         cLog::err_nullsubver(6u, 0, "getRoomEtcID() : No[%d] not Initialized.", no);
-        EtcModelId_0 = 0x6A;
+        EtcModelId = 0x6A;
       }
-      cLog::err_nullsubver(6u, 0, "getRoomEtcItem() : no[%d] is ID diff[%02x].", no, EtcModelId_0);
+      cLog::err_nullsubver(6u, 0, "getRoomEtcItem() : no[%d] is ID diff[%02x].", no, EtcModelId);
     }
     return 0;
   }
@@ -3764,54 +3770,54 @@ BOOL __cdecl getRoomEtcItem(uint32_t no, cEmItem **ppEm, BOOL bErrDisp)
 // 1.1.0 FO: 0x0021CB20 | RVA: 0x0021D720 | VA: 0x0061D720 | code: same
 // called by: EtcSetAddAmb
 //======================================================================
-ETC_AMB_TYPE __cdecl GetEtcAmbType()
+ETC_AMB_TYPE GetEtcAmbType()
 {
-  WORD curRoomId_4FAC; // ax
+  WORD curRoomId;
 
-  curRoomId_4FAC = pG->curRoomId_4FAC;
-  if ( curRoomId_4FAC != 0x400 && curRoomId_4FAC != 0x403 )
+  curRoomId = pG->curRoomId_4FAC;
+  if ( curRoomId != ROOM_R400 && curRoomId != ROOM_R403 )
   {
-    if ( curRoomId_4FAC == 0x402 )
+    if ( curRoomId == ROOM_R402 )
       return ETC_AMB_DAY3;
-    if ( curRoomId_4FAC >= 0x404u && curRoomId_4FAC <= 0x411u )
+    if ( curRoomId >= ROOM_R404 && curRoomId <= ROOM_R411 )
       return ETC_AMB_NIGHT;
-    switch ( curRoomId_4FAC )
+    switch ( curRoomId )
     {
-      case 0x331u:
+      case ROOM_R331:
         return ETC_AMB_DAY2;
-      case 0x108u:
-      case 0x502u:
+      case ROOM_R108:
+      case ROOM_R502:
         return ETC_AMB_NIGHT;
-      case 0x106u:
-      case 0x507u:
+      case ROOM_R106:
+      case ROOM_R507:
         return ETC_AMB_DAY4;
-      case 0x102u:
-      case 0x109u:
-      case 0x119u:
-      case 0x10Au:
-      case 0x10Bu:
-      case 0x327u:
-      case 0x30Fu:
-      case 0x334u:
-      case 0x31Du:
-      case 0x501u:
+      case ROOM_R102:
+      case ROOM_R109:
+      case ROOM_R119:
+      case ROOM_R10A:
+      case ROOM_R10B:
+      case ROOM_R327:
+      case ROOM_R30F:
+      case ROOM_R334:
+      case ROOM_R31D:
+      case ROOM_R501:
         return ETC_AMB_DAY2;
     }
-    if ( curRoomId_4FAC < 0x100u || curRoomId_4FAC > 0x10Bu )
+    if ( curRoomId < ROOM_R100 || curRoomId > ROOM_R10B )
     {
-      if ( (curRoomId_4FAC < 0x10Cu || curRoomId_4FAC > 0x11Eu)
-        && curRoomId_4FAC != 0x509
-        && curRoomId_4FAC != 0x503
-        && curRoomId_4FAC != 0x508
-        && curRoomId_4FAC != 0x50A )
+      if ( (curRoomId < ROOM_R10C || curRoomId > ROOM_R11E)
+        && curRoomId != ROOM_R509
+        && curRoomId != ROOM_R503
+        && curRoomId != ROOM_R508
+        && curRoomId != ROOM_R50A )
       {
-        if ( curRoomId_4FAC >= 0x200u && curRoomId_4FAC <= 0x22Au
-          || curRoomId_4FAC >= 0x50Cu && curRoomId_4FAC <= 0x510u )
+        if ( curRoomId >= ROOM_R200 && curRoomId <= ROOM_R22A
+          || curRoomId >= ROOM_R50C && curRoomId <= ROOM_R510 )
         {
           return ETC_AMB_DAY3;
         }
-        if ( curRoomId_4FAC < 0x300u )
-          return curRoomId_4FAC >= 0x511u;
+        if ( curRoomId < ROOM_R300 )
+          return curRoomId >= ROOM_R511;
       }
       return ETC_AMB_NIGHT;
     }
@@ -3825,29 +3831,29 @@ ETC_AMB_TYPE __cdecl GetEtcAmbType()
 // 1.1.0 FO: 0x0021CD50 | RVA: 0x0021D950 | VA: 0x0061D950 | code: same
 // called by: em10InitRtnSet, em10LostHeadCk, em10_R1_ThrowAxe
 //======================================================================
-BOOL __cdecl GetEm10EyeEffectEnable()
+BOOL GetEm10EyeEffectEnable()
 {
-  WORD curRoomId_4FAC; // ax
+  WORD curRoomId;
 
-  curRoomId_4FAC = pG->curRoomId_4FAC;
-  if ( curRoomId_4FAC == 0x108
-    || curRoomId_4FAC == 0x106
-    || curRoomId_4FAC == 0x102
-    || curRoomId_4FAC == 0x109
-    || curRoomId_4FAC == 0x119
-    || curRoomId_4FAC == 0x10A
-    || curRoomId_4FAC == 0x10B
-    || curRoomId_4FAC >= 0x100u && curRoomId_4FAC <= 0x10Bu )
+  curRoomId = pG->curRoomId_4FAC;
+  if ( curRoomId == ROOM_R108
+    || curRoomId == ROOM_R106
+    || curRoomId == ROOM_R102
+    || curRoomId == ROOM_R109
+    || curRoomId == ROOM_R119
+    || curRoomId == ROOM_R10A
+    || curRoomId == ROOM_R10B
+    || curRoomId >= ROOM_R100 && curRoomId <= ROOM_R10B )
   {
     return 0;
   }
-  if ( curRoomId_4FAC >= 0x10Cu && curRoomId_4FAC <= 0x11Eu )
+  if ( curRoomId >= ROOM_R10C && curRoomId <= ROOM_R11E )
     return 1;
-  if ( curRoomId_4FAC >= 0x200u && curRoomId_4FAC <= 0x22Au )
+  if ( curRoomId >= ROOM_R200 && curRoomId <= ROOM_R22A )
     return 0;
-  if ( curRoomId_4FAC >= 0x300u && curRoomId_4FAC < 0x500u )
+  if ( curRoomId >= ROOM_R300 && curRoomId < ROOM_R500 )
     return 1;
-  return (curRoomId_4FAC < 0x50Cu || curRoomId_4FAC > 0x510u) && curRoomId_4FAC >= 0x508u;
+  return (curRoomId < ROOM_R50C || curRoomId > ROOM_R510) && curRoomId >= ROOM_R508;
 }
 
 //======================================================================
@@ -3856,13 +3862,13 @@ BOOL __cdecl GetEm10EyeEffectEnable()
 // 1.1.0 FO: 0x0021CE60 | RVA: 0x0021DA60 | VA: 0x0061DA60 | code: same
 // called by: SetBar, SetBarrel, SetBox, SetDoor, SetEmHit, SetEmItem, SetRack, SetTorch (+1 more)
 //======================================================================
-void __cdecl EtcSetAddAmb(cModel *pMod, ETC_AMB_KIND kind)
+void EtcSetAddAmb(cModel *pMod, ETC_AMB_KIND kind)
 {
-  uint8_t v2; // bl
-  uint8_t v3; // dl
-  cModel *v4; // eax
-  uint8_t v5; // [esp+6h] [ebp-2h]
-  uint8_t v6; // [esp+7h] [ebp-1h]
+  uint8_t v2;
+  uint8_t v3;
+  cModel *model;
+  uint8_t v5;
+  uint8_t v6;
 
   v2 = 0;
   v6 = 0;
@@ -3897,24 +3903,24 @@ LABEL_3:
       v5 = v3;
       if ( v2 || v6 || v3 )
       {
-        v4 = pMod;
+        model = pMod;
         pMod->be_flag_4 |= 8u;
       }
       else
       {
-        v4 = pMod;
+        model = pMod;
         pMod->be_flag_4 &= ~8u;
       }
       break;
     default:
       cLog::err_nullsubver(6u, 0, "EtcSetAddAmb() : invalid type.");
-      v4 = pMod;
+      model = pMod;
       pMod->be_flag_4 &= ~8u;
       break;
   }
-  v4->AddAmb_r_139 = v2;
-  v4->AddAmb_g_13A = v6;
-  v4->AddAmb_b_13B = v5;
+  model->AddAmb_r_139 = v2;
+  model->AddAmb_g_13A = v6;
+  model->AddAmb_b_13B = v5;
 }
 
 //======================================================================
@@ -3923,8 +3929,9 @@ LABEL_3:
 // 1.1.0 FO: 0x0021CFE0 | RVA: 0x0021DBE0 | VA: 0x0061DBE0 | code: same
 // GameCube name: cEtcTbl::Init
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEtcTbl::Init_0(cEtcTbl *this)
+void cEtcTbl::Init_0(cEtcTbl *this)
 {
   this->m_use_0 = 0;
   this->m_pEts_4 = 0;
@@ -3936,338 +3943,339 @@ void __thiscall cEtcTbl::Init_0(cEtcTbl *this)
 // FO: 0x0021CEC0 | RVA: 0x0021DAC0 | VA: 0x0061DAC0 | address: VERIFIED
 // 1.1.0 FO: 0x0021CFF0 | RVA: 0x0021DBF0 | VA: 0x0061DBF0 | code: same
 // called by: EtcModelListSet
+// call: BOOL __usercall EtcModelSet@<eax>(ETS_DATA *pDat@<esi>)
 //======================================================================
-BOOL __usercall EtcModelSet@<eax>(ETS_DATA *pDat@<esi>)
+BOOL EtcModelSet(ETS_DATA *pDat)
 {
-  unsigned int EtcModelNo_2; // eax
-  BOOL result; // eax
-  BOOL v3; // eax
-  cEmBox *pRet; // [esp+0h] [ebp-4h] BYREF
+  uint32_t EtcModelNo;
+  BOOL result;
+  BOOL v3;
+  cEmBox *pRet;
 
-  EtcModelNo_2 = pDat->EtcModelNo_2;
+  EtcModelNo = pDat->EtcModelNo_2;
   pRet = 0;
-  if ( EtcModelNo_2 < 0x40 )
+  if ( EtcModelNo < 0x40 )
   {
     if ( g_addr )
     {
       switch ( pDat->EtcModelId_0 )
       {
-        case 0u:
+        case 0:
           v3 = Et00_init(g_addr, pDat, (void **)&pRet, 0);
           goto LABEL_6;
-        case 1u:
+        case 1:
           v3 = Et01_init(g_addr, pDat, &pRet);
           goto LABEL_6;
-        case 2u:
+        case 2:
           v3 = Et02_init(g_addr, pDat, &pRet);
           goto LABEL_6;
-        case 3u:
+        case 3:
           v3 = Et03_init(g_addr, pDat, (cEmDoor **)&pRet);
           goto LABEL_6;
-        case 4u:
+        case 4:
           v3 = Et04_init(g_addr, pDat, (cEmRack **)&pRet);
           goto LABEL_6;
-        case 5u:
+        case 5:
           v3 = Et05_init(g_addr, pDat, (cEmRack **)&pRet);
           goto LABEL_6;
-        case 6u:
+        case 6:
           v3 = Et06_init(g_addr, pDat, (cObjLadder **)&pRet);
           goto LABEL_6;
-        case 7u:
+        case 7:
           v3 = Et07_init(g_addr, pDat, (void **)&pRet, 1u);
           goto LABEL_6;
-        case 8u:
+        case 8:
           v3 = Et08_init(g_addr, pDat, (cObjLadder **)&pRet);
           goto LABEL_6;
-        case 9u:
+        case 9:
           v3 = Et09_init(g_addr, pDat, (cEmDoor **)&pRet);
           goto LABEL_6;
-        case 0xAu:
+        case 0xA:
           v3 = Et0a_init(g_addr, pDat, (cEmTorch **)&pRet);
           goto LABEL_6;
-        case 0xBu:
+        case 0xB:
           v3 = Et0b_init(g_addr, pDat, (cEmTorch **)&pRet);
           goto LABEL_6;
-        case 0xCu:
+        case 0xC:
           v3 = Et0c_init(g_addr, pDat, (cEmTorch **)&pRet);
           goto LABEL_6;
-        case 0xDu:
+        case 0xD:
           v3 = Et0d_init(g_addr, pDat, (cEmDoor **)&pRet);
           goto LABEL_6;
-        case 0xEu:
+        case 0xE:
           v3 = Et0e_init(g_addr, pDat, (cEmSwitch **)&pRet);
           goto LABEL_6;
-        case 0xFu:
+        case 0xF:
           v3 = Et0f_init(g_addr, pDat, (cEmBarred **)&pRet);
           goto LABEL_6;
-        case 0x10u:
+        case 0x10:
           v3 = Et10_init(g_addr, pDat, (cEmTorch **)&pRet);
           goto LABEL_6;
-        case 0x11u:
+        case 0x11:
           v3 = Et11_init(g_addr, pDat, &pRet);
           goto LABEL_6;
-        case 0x12u:
+        case 0x12:
           v3 = Et12_init(g_addr, pDat, (cEmBarrel **)&pRet);
           goto LABEL_6;
-        case 0x13u:
+        case 0x13:
           v3 = Et13_init(g_addr, pDat, (cEmDoor **)&pRet);
           goto LABEL_6;
-        case 0x14u:
+        case 0x14:
           v3 = Et14_init(g_addr, pDat, (cEmTorch **)&pRet);
           goto LABEL_6;
-        case 0x15u:
+        case 0x15:
           v3 = Et15_init(g_addr, pDat, (cEmRack **)&pRet);
           goto LABEL_6;
-        case 0x16u:
+        case 0x16:
           v3 = Et16_init(g_addr, pDat, (cEmDoor **)&pRet);
           goto LABEL_6;
-        case 0x17u:
+        case 0x17:
           v3 = Et17_init(g_addr, pDat, (cEmDoor **)&pRet);
           goto LABEL_6;
-        case 0x18u:
+        case 0x18:
           v3 = Et18_init(g_addr, pDat, (cEmDoor **)&pRet);
           goto LABEL_6;
-        case 0x19u:
+        case 0x19:
           v3 = Et19_init(g_addr, pDat, (cEmTorch **)&pRet);
           goto LABEL_6;
-        case 0x1Au:
+        case 0x1A:
           v3 = Et1a_init(g_addr, pDat, (cEmItem **)&pRet);
           goto LABEL_6;
-        case 0x1Bu:
+        case 0x1B:
           v3 = Et1b_init(g_addr, pDat, (cEmBarred **)&pRet);
           goto LABEL_6;
-        case 0x1Cu:
+        case 0x1C:
           v3 = Et1c_init(g_addr, pDat, (cEmTorch **)&pRet);
           goto LABEL_6;
-        case 0x1Du:
+        case 0x1D:
           v3 = Et1d_init(g_addr, pDat, (void **)&pRet, 2u);
           goto LABEL_6;
-        case 0x1Eu:
+        case 0x1E:
           v3 = Et1e_init(g_addr, pDat, &pRet);
           goto LABEL_6;
-        case 0x1Fu:
+        case 0x1F:
           v3 = Et1f_init(g_addr, pDat, &pRet);
           goto LABEL_6;
-        case 0x20u:
+        case 0x20:
           v3 = Et20_init(g_addr, pDat, (cEmDoor **)&pRet);
           goto LABEL_6;
-        case 0x21u:
+        case 0x21:
           v3 = Et21_init(g_addr, pDat, (cEmDoor **)&pRet);
           goto LABEL_6;
-        case 0x22u:
+        case 0x22:
           v3 = Et22_init(g_addr, pDat, (cEmDoor **)&pRet);
           goto LABEL_6;
-        case 0x23u:
+        case 0x23:
           v3 = Et23_init(g_addr, pDat, (cEmDoor **)&pRet);
           goto LABEL_6;
-        case 0x24u:
+        case 0x24:
           v3 = Et24_init(g_addr, pDat, (cEmDoor **)&pRet);
           goto LABEL_6;
-        case 0x25u:
+        case 0x25:
           v3 = Et25_init(g_addr, pDat, (void **)&pRet, 3u);
           goto LABEL_6;
-        case 0x26u:
+        case 0x26:
           v3 = Et26_init(g_addr, pDat, (cEmBarred **)&pRet);
           goto LABEL_6;
-        case 0x27u:
+        case 0x27:
           v3 = Et27_init(g_addr, pDat, (cEmDoor **)&pRet);
           goto LABEL_6;
-        case 0x28u:
+        case 0x28:
           v3 = Et28_init(g_addr, pDat, (cEmBarred **)&pRet);
           goto LABEL_6;
-        case 0x29u:
+        case 0x29:
           v3 = Et29_init(g_addr, pDat, (void **)&pRet, 4u);
           goto LABEL_6;
-        case 0x2Au:
+        case 0x2A:
           v3 = Et2a_init(g_addr, pDat, (cEmDoor **)&pRet);
           goto LABEL_6;
-        case 0x2Bu:
+        case 0x2B:
           v3 = Et2b_init(g_addr, pDat, (cEmDoor **)&pRet);
           goto LABEL_6;
-        case 0x2Cu:
+        case 0x2C:
           v3 = Et2c_init(g_addr, pDat, (void **)&pRet, 5u);
           goto LABEL_6;
-        case 0x2Du:
+        case 0x2D:
           v3 = Et2d_init(g_addr, pDat, (cEmBarrel **)&pRet);
           goto LABEL_6;
-        case 0x2Eu:
+        case 0x2E:
           v3 = Et2e_init(g_addr, pDat, &pRet);
           goto LABEL_6;
-        case 0x2Fu:
+        case 0x2F:
           v3 = Et2f_init(g_addr, pDat, &pRet);
           goto LABEL_6;
-        case 0x30u:
+        case 0x30:
           v3 = Et30_init(g_addr, pDat, (cEmRack **)&pRet);
           goto LABEL_6;
-        case 0x31u:
+        case 0x31:
           v3 = Et31_init(g_addr, pDat, (cEmDoor **)&pRet);
           goto LABEL_6;
-        case 0x32u:
+        case 0x32:
           v3 = Et32_init(g_addr, pDat, (cEmDoor **)&pRet);
           goto LABEL_6;
-        case 0x33u:
+        case 0x33:
           v3 = Et33_init(g_addr, pDat, (cEmDoor **)&pRet);
           goto LABEL_6;
-        case 0x34u:
+        case 0x34:
           v3 = Et34_init(g_addr, pDat, (cEmDoor **)&pRet);
           goto LABEL_6;
-        case 0x35u:
+        case 0x35:
           v3 = Et35_init(g_addr, pDat, (void **)&pRet, 6u);
           goto LABEL_6;
-        case 0x36u:
+        case 0x36:
           v3 = Et36_init(g_addr, pDat, (void **)&pRet, 7u);
           goto LABEL_6;
-        case 0x37u:
+        case 0x37:
           v3 = Et37_init(g_addr, pDat, (cEmDoor **)&pRet);
           goto LABEL_6;
-        case 0x38u:
+        case 0x38:
           v3 = Et38_init(g_addr, pDat, (cEmTorch **)&pRet);
           goto LABEL_6;
-        case 0x39u:
+        case 0x39:
           v3 = Et39_init(g_addr, pDat, (cEmDoor **)&pRet);
           goto LABEL_6;
-        case 0x3Au:
+        case 0x3A:
           v3 = Et3a_init(g_addr, pDat, (cEmBarred **)&pRet);
           goto LABEL_6;
-        case 0x3Bu:
+        case 0x3B:
           v3 = Et3b_init(g_addr, pDat, (cEmDoor **)&pRet);
           goto LABEL_6;
-        case 0x3Cu:
+        case 0x3C:
           v3 = Et3c_init(g_addr, pDat, (cEmBarrel **)&pRet);
           goto LABEL_6;
-        case 0x3Du:
+        case 0x3D:
           v3 = Et3d_init(g_addr, pDat, (cEmDoor **)&pRet);
           goto LABEL_6;
-        case 0x3Eu:
+        case 0x3E:
           v3 = Et3e_init(g_addr, pDat, (cEmDoor **)&pRet);
           goto LABEL_6;
-        case 0x3Fu:
+        case 0x3F:
           v3 = Et3f_init(g_addr, pDat, (cEmDoor **)&pRet);
           goto LABEL_6;
-        case 0x40u:
+        case 0x40:
           v3 = Et40_init(g_addr, pDat, (cEmDoor **)&pRet);
           goto LABEL_6;
-        case 0x41u:
+        case 0x41:
           v3 = Et41_init(g_addr, pDat, (cEmDoor **)&pRet);
           goto LABEL_6;
-        case 0x42u:
+        case 0x42:
           v3 = Et42_init(g_addr, pDat, (cEmBar **)&pRet);
           goto LABEL_6;
-        case 0x43u:
+        case 0x43:
           v3 = Et43_init(g_addr, pDat, (cEmBarred **)&pRet);
           goto LABEL_6;
-        case 0x44u:
+        case 0x44:
           v3 = Et44_init(g_addr, pDat, (void **)&pRet, 8u);
           goto LABEL_6;
-        case 0x45u:
+        case 0x45:
           v3 = Et45_init(g_addr, pDat, (cEmDoor **)&pRet);
           goto LABEL_6;
-        case 0x46u:
+        case 0x46:
           v3 = Et46_init(g_addr, pDat, (cEmDoor **)&pRet);
           goto LABEL_6;
-        case 0x47u:
+        case 0x47:
           v3 = Et47_init(g_addr, pDat, (cEmDoor **)&pRet);
           goto LABEL_6;
-        case 0x48u:
+        case 0x48:
           v3 = Et48_init(g_addr, pDat, (void **)&pRet, 9u);
           goto LABEL_6;
-        case 0x49u:
+        case 0x49:
           v3 = Et49_init(g_addr, pDat, (cEmDoor **)&pRet);
           goto LABEL_6;
-        case 0x4Au:
+        case 0x4A:
           v3 = Et4a_init(g_addr, pDat, (void **)&pRet, 0xAu);
           goto LABEL_6;
-        case 0x4Bu:
+        case 0x4B:
           v3 = Et4b_init(g_addr, pDat, (cEmBarred **)&pRet);
           goto LABEL_6;
-        case 0x4Cu:
+        case 0x4C:
           v3 = Et4c_init(g_addr, pDat, (cEmBarred **)&pRet);
           goto LABEL_6;
-        case 0x4Du:
+        case 0x4D:
           v3 = Et4d_init(g_addr, pDat, (cEmDoor **)&pRet);
           goto LABEL_6;
-        case 0x4Eu:
+        case 0x4E:
           v3 = Et4e_init(g_addr, pDat, (cEmDoor **)&pRet);
           goto LABEL_6;
-        case 0x4Fu:
+        case 0x4F:
           v3 = Et4f_init(g_addr, pDat, (cEmBarred **)&pRet);
           goto LABEL_6;
-        case 0x50u:
+        case 0x50:
           v3 = Et50_init(g_addr, pDat, (void **)&pRet, 0xBu);
           goto LABEL_6;
-        case 0x51u:
+        case 0x51:
           v3 = Et51_init(g_addr, pDat, (void **)&pRet, 0xCu);
           goto LABEL_6;
-        case 0x52u:
+        case 0x52:
           v3 = Et52_init(g_addr, pDat, (void **)&pRet, 0xDu);
           goto LABEL_6;
-        case 0x53u:
+        case 0x53:
           v3 = Et53_init(g_addr, pDat, (void **)&pRet, 0xEu);
           goto LABEL_6;
-        case 0x54u:
+        case 0x54:
           v3 = Et54_init(g_addr, pDat, (void **)&pRet, 0xFu);
           goto LABEL_6;
-        case 0x55u:
+        case 0x55:
           v3 = Et55_init(g_addr, pDat, (void **)&pRet, 0x10u);
           goto LABEL_6;
-        case 0x56u:
+        case 0x56:
           v3 = Et56_init(g_addr, pDat, (void **)&pRet, 0x11u);
           goto LABEL_6;
-        case 0x57u:
+        case 0x57:
           v3 = Et57_init(g_addr, pDat, (void **)&pRet, 0x12u);
           goto LABEL_6;
-        case 0x58u:
+        case 0x58:
           v3 = Et58_init(g_addr, pDat, (void **)&pRet, 0x13u);
           goto LABEL_6;
-        case 0x59u:
+        case 0x59:
           v3 = Et59_init(g_addr, pDat, (cEmDoor **)&pRet);
           goto LABEL_6;
-        case 0x5Au:
+        case 0x5A:
           v3 = Et5a_init(g_addr, pDat, (void **)&pRet, 0x14u);
           goto LABEL_6;
-        case 0x5Bu:
+        case 0x5B:
           v3 = Et5b_init(g_addr, pDat, (void **)&pRet, 0x15u);
           goto LABEL_6;
-        case 0x5Cu:
+        case 0x5C:
           v3 = Et5c_init(g_addr, pDat, (void **)&pRet, 0x16u);
           goto LABEL_6;
-        case 0x5Du:
+        case 0x5D:
           v3 = Et5d_init(g_addr, pDat, (void **)&pRet, 0x17u);
           goto LABEL_6;
-        case 0x5Eu:
+        case 0x5E:
           v3 = Et5e_init(g_addr, pDat, (void **)&pRet, 0x18u);
           goto LABEL_6;
-        case 0x5Fu:
+        case 0x5F:
           v3 = Et5f_init(g_addr, pDat, (void **)&pRet, 0x19u);
           goto LABEL_6;
-        case 0x60u:
+        case 0x60:
           v3 = Et60_init(g_addr, pDat, (void **)&pRet, 0x1Au);
           goto LABEL_6;
-        case 0x61u:
+        case 0x61:
           v3 = Et61_init(g_addr, pDat, (cEmBarred **)&pRet);
           goto LABEL_6;
-        case 0x62u:
+        case 0x62:
           v3 = Et62_init(g_addr, pDat, (cEmDoor **)&pRet);
           goto LABEL_6;
-        case 0x63u:
+        case 0x63:
           v3 = Et63_init(g_addr, pDat, (cEmDoor **)&pRet);
           goto LABEL_6;
-        case 0x64u:
+        case 0x64:
           v3 = Et64_init(g_addr, pDat, (void **)&pRet, 0x1Bu);
           goto LABEL_6;
-        case 0x65u:
+        case 0x65:
           v3 = Et65_init(g_addr, pDat, (void **)&pRet, 0x1Cu);
           goto LABEL_6;
-        case 0x66u:
+        case 0x66:
           v3 = Et66_init(g_addr, pDat, (cEmRack **)&pRet);
           goto LABEL_6;
-        case 0x67u:
+        case 0x67:
           v3 = Et67_init(g_addr, pDat, (cEmBarred **)&pRet);
           goto LABEL_6;
-        case 0x68u:
+        case 0x68:
           v3 = Et68_init(g_addr, pDat, (cEmDoor **)&pRet);
           goto LABEL_6;
-        case 0x69u:
+        case 0x69:
           v3 = Et69_init(g_addr, pDat, (cEmDoor **)&pRet);
 LABEL_6:
           if ( !v3 )
@@ -4290,7 +4298,7 @@ LABEL_114:
   }
   else
   {
-    cLog::err_nullsubver(0, 0, "EtcModelSet() : Invalid EtcModel No[%d](MAX:%d)", EtcModelNo_2, 0x40);
+    cLog::err_nullsubver(0, 0, "EtcModelSet() : Invalid EtcModel No[%d](MAX:%d)", EtcModelNo, 0x40);
     return 0;
   }
   return result;
@@ -4302,9 +4310,9 @@ LABEL_114:
 // 1.1.0 FO: 0x0021DC80 | RVA: 0x0021E880 | VA: 0x0061E880 | code: same
 // called by: SceAtCheck, SceAtLinkEtcDead, SceExecCheckCondition_sub, sceAtLink_check, sceAtSetItem
 //======================================================================
-BOOL __cdecl getRoomEtcBreak(uint32_t no, cEm **ppEm, BOOL bErrDisp)
+BOOL getRoomEtcBreak(uint32_t no, cEm **ppEm, BOOL bErrDisp)
 {
-  uint32_t RoomEtcID; // eax
+  uint32_t RoomEtcID;
 
   if ( getRoomEtcWindow(no, (cEmWindow **)ppEm, 0)
     || getRoomEtcBox(no, (cEmBox **)ppEm, 0)
@@ -4329,10 +4337,10 @@ BOOL __cdecl getRoomEtcBreak(uint32_t no, cEm **ppEm, BOOL bErrDisp)
 // 1.1.0 FO: 0x0021DD50 | RVA: 0x0021E950 | VA: 0x0061E950 | code: same
 // called by: Evt_R200S00_Func, Evt_R200S00_Func_R22E, Evt_R30AS00_Func, Evt_R30AS00_Func_R342, Evt_R30AS98_Func, setRoomEtcDisp
 //======================================================================
-BOOL __cdecl setRoomEtcBreakDisp(uint32_t no, BOOL bDisp, BOOL bErrDisp)
+BOOL setRoomEtcBreakDisp(uint32_t no, BOOL bDisp, BOOL bErrDisp)
 {
-  int EtcModelId_0; // eax
-  cEm *ppEm; // [esp+4h] [ebp-4h] BYREF
+  int EtcModelId;
+  cEm *ppEm;
 
   if ( getRoomEtcWindow(no, (cEmWindow **)&ppEm, 0)
     || getRoomEtcBox(no, (cEmBox **)&ppEm, 0)
@@ -4358,14 +4366,14 @@ BOOL __cdecl setRoomEtcBreakDisp(uint32_t no, BOOL bDisp, BOOL bErrDisp)
     {
       if ( g_EtcTbl[no].m_use_0 )
       {
-        EtcModelId_0 = g_EtcTbl[no].m_pEts_4->EtcModelId_0;
+        EtcModelId = g_EtcTbl[no].m_pEts_4->EtcModelId_0;
       }
       else
       {
         cLog::err_nullsubver(6u, 0, "getRoomEtcID() : No[%d] not Initialized.", no);
-        EtcModelId_0 = 0x6A;
+        EtcModelId = 0x6A;
       }
-      cLog::err_nullsubver(6u, 0, "setRoomEtcBreakDisp() : no[%d] is ID diff[%02x].", no, EtcModelId_0);
+      cLog::err_nullsubver(6u, 0, "setRoomEtcBreakDisp() : no[%d] is ID diff[%02x].", no, EtcModelId);
     }
     return 0;
   }
@@ -4377,9 +4385,9 @@ BOOL __cdecl setRoomEtcBreakDisp(uint32_t no, BOOL bDisp, BOOL bErrDisp)
 // 1.1.0 FO: 0x0021DEA0 | RVA: 0x0021EAA0 | VA: 0x0061EAA0 | code: same
 // called by: cLight::calcParent, cLight::calcPos, cLight::getNormal, lightMove
 //======================================================================
-BOOL __cdecl getRoomEtcOnLight(uint32_t no, cEm **ppEm, BOOL bErrDisp)
+BOOL getRoomEtcOnLight(uint32_t no, cEm **ppEm, BOOL bErrDisp)
 {
-  int EtcModelId_0; // eax
+  int EtcModelId;
 
   if ( getRoomEtcTorch(no, (cEmTorch **)ppEm, 0) )
     return 1;
@@ -4387,14 +4395,14 @@ BOOL __cdecl getRoomEtcOnLight(uint32_t no, cEm **ppEm, BOOL bErrDisp)
   {
     if ( g_EtcTbl[no].m_use_0 )
     {
-      EtcModelId_0 = g_EtcTbl[no].m_pEts_4->EtcModelId_0;
+      EtcModelId = g_EtcTbl[no].m_pEts_4->EtcModelId_0;
     }
     else
     {
       cLog::err_nullsubver(6u, 0, "getRoomEtcID() : No[%d] not Initialized.", no);
-      EtcModelId_0 = 0x6A;
+      EtcModelId = 0x6A;
     }
-    cLog::err_nullsubver(6u, 0, "getRoomEtcOnLight() : no[%d] is ID diff[%02x].", no, EtcModelId_0);
+    cLog::err_nullsubver(6u, 0, "getRoomEtcOnLight() : no[%d] is ID diff[%02x].", no, EtcModelId);
   }
   return 0;
 }
@@ -4405,15 +4413,15 @@ BOOL __cdecl getRoomEtcOnLight(uint32_t no, cEm **ppEm, BOOL bErrDisp)
 // 1.1.0 FO: 0x0021DF30 | RVA: 0x0021EB30 | VA: 0x0061EB30 | code: same
 // called by: gameRoomInit
 //======================================================================
-BOOL __cdecl EtcModelListSet(uint32_t ets_addr)
+BOOL EtcModelListSet(uint32_t ets_addr)
 {
-  unsigned int v1; // ebx
-  unsigned __int16 *v2; // edi
+  uint32_t v1;
+  uint16_t *v2;
 
   v1 = 0;
-  if ( *(_WORD *)ets_addr )
+  if ( *(uint16_t *)ets_addr )
   {
-    v2 = (unsigned __int16 *)(ets_addr + 0x12);
+    v2 = (uint16_t *)(ets_addr + 0x12);
     do
     {
       if ( EtcModelSet((ETS_DATA *)(v2 - 1)) && g_LastNo < *v2 )
@@ -4421,7 +4429,7 @@ BOOL __cdecl EtcModelListSet(uint32_t ets_addr)
       ++v1;
       v2 += 0x14;
     }
-    while ( v1 < *(unsigned __int16 *)ets_addr );
+    while ( v1 < *(uint16_t *)ets_addr );
   }
   return 1;
 }
@@ -4432,21 +4440,21 @@ BOOL __cdecl EtcModelListSet(uint32_t ets_addr)
 // 1.1.0 FO: 0x0021DF90 | RVA: 0x0021EB90 | VA: 0x0061EB90 | code: same
 // called by: Evt_R105S00_Func, Evt_R105S10_Func, Evt_R117S00_Func, Evt_R117S00_Func_R133, Evt_R119S00_Func, Evt_R119S00_Func_R131, Evt_R119S00_Func_R132, Evt_R11CS00_Func (+28 more)
 //======================================================================
-BOOL __cdecl setRoomEtcDisp(uint32_t no, BOOL bDisp, BOOL bErrDisp)
+BOOL setRoomEtcDisp(uint32_t no, BOOL bDisp, BOOL bErrDisp)
 {
-  _DWORD *m_pPtr_8; // eax
+  uint32_t *pPtr;
 
   if ( setRoomEtcBreakDisp(no, bDisp, 0) )
     return 1;
   if ( g_EtcTbl[no].m_use_0 )
   {
-    m_pPtr_8 = g_EtcTbl[no].m_pPtr_8;
+    pPtr = g_EtcTbl[no].m_pPtr_8;
     if ( bDisp )
     {
-      m_pPtr_8[1] |= 2u;
+      pPtr[1] |= 2u;
       return 1;
     }
-    m_pPtr_8[1] &= ~2u;
+    pPtr[1] &= ~2u;
     return 1;
   }
   if ( bErrDisp )
@@ -4461,7 +4469,7 @@ BOOL __cdecl setRoomEtcDisp(uint32_t no, BOOL bDisp, BOOL bErrDisp)
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-char *__cdecl wrap_strchr_21EAF0(const char *Str, int Val)
+char *wrap_strchr_21EAF0(const char *Str, int Val)
 {
   return strchr(Str, Val);
 }
@@ -4473,7 +4481,7 @@ char *__cdecl wrap_strchr_21EAF0(const char *Str, int Val)
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-char *__cdecl wrap_strstr_21EB00(const char *Str, const char *SubStr)
+char *wrap_strstr_21EB00(const char *Str, const char *SubStr)
 {
   return strstr(Str, SubStr);
 }
@@ -4496,9 +4504,9 @@ bool isLanguage_1_21EB10()
 // 1.1.0 FO: 0x0021E050 | RVA: 0x0021EC50 | VA: 0x0061EC50 | code: same
 // called by: Evt_R120S00_Func, Evt_R120S00_Func_R121, SceAtCheckHideProc
 //======================================================================
-void __cdecl Flags_DISP_UnsetBit(DISP_FLAG a1)
+void Flags_DISP_UnsetBit(DISP_FLAG a1)
 {
-  *((_DWORD *)&pG->Flags_DISP_0_58 + (a1 >> 5)) &= ~(0x80000000 >> (a1 & 0x1F));
+  *((uint32_t *)&pG->Flags_DISP_0_58 + (a1 >> 5)) &= ~(0x80000000 >> (a1 & 0x1F));
 }
 
 //======================================================================
@@ -4507,8 +4515,9 @@ void __cdecl Flags_DISP_UnsetBit(DISP_FLAG a1)
 // 1.1.0 FO: 0x0021E080 | RVA: 0x0021EC80 | VA: 0x0061EC80 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall sub_21EB50(_DWORD *this, int a2)
+void sub_21EB50(uint32_t *this, int a2)
 {
   if ( a2 == 1 )
     *(this + 1) |= 0x20u;
@@ -4522,8 +4531,9 @@ void __thiscall sub_21EB50(_DWORD *this, int a2)
 // 1.1.0 FO: 0x0021E0A0 | RVA: 0x0021ECA0 | VA: 0x0061ECA0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-bool __thiscall compare_21EB70(_DWORD *this, int a2)
+bool compare_21EB70(uint32_t *this, int a2)
 {
   return (*(this + 1) & 0x20) != 0;
 }
@@ -4534,8 +4544,9 @@ bool __thiscall compare_21EB70(_DWORD *this, int a2)
 // 1.1.0 FO: 0x0021E0B0 | RVA: 0x0021ECB0 | VA: 0x0061ECB0 | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall wrap_cModel_setPartsOffset_21EB80(cModel *this, cModelData *pMd)
+void wrap_cModel_setPartsOffset_21EB80(cModel *this, cModelData *pMd)
 {
   cModel::setPartsOffset(this, pMd);
 }
@@ -4545,13 +4556,14 @@ void __thiscall wrap_cModel_setPartsOffset_21EB80(cModel *this, cModelData *pMd)
 // FO: 0x0021DF90 | RVA: 0x0021EB90 | VA: 0x0061EB90 | address: VERIFIED
 // 1.1.0 FO: 0x0021E0C0 | RVA: 0x0021ECC0 | VA: 0x0061ECC0 | code: same
 // called by: Event::ControlTransFlag
+// call: __thiscall
 //======================================================================
-BOOL __thiscall cModel::isTrans(cModel *this)
+BOOL cModel::isTrans(cModel *this)
 {
-  UNIT_BE_FLAG be_flag_4; // eax
+  UNIT_BE_FLAG be_flag;
 
-  be_flag_4 = this->be_flag_4;
-  return (be_flag_4 & UNIT_BE_FLAG_TRANS) != 0 && be_flag_4;
+  be_flag = this->be_flag_4;
+  return (be_flag & UNIT_BE_FLAG_TRANS) != 0 && be_flag;
 }
 
 //======================================================================
@@ -4560,8 +4572,9 @@ BOOL __thiscall cModel::isTrans(cModel *this)
 // 1.1.0 FO: 0x0021E0E0 | RVA: 0x0021ECE0 | VA: 0x0061ECE0 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall sub_21EBB0(_DWORD *this, int a2, int a3, int a4)
+int sub_21EBB0(uint32_t *this, int a2, int a3, int a4)
 {
   *(this + a3 + 1) = a2;
   *(this + a3 + 6) = a4;
@@ -4574,10 +4587,11 @@ int __thiscall sub_21EBB0(_DWORD *this, int a2, int a3, int a4)
 // 1.1.0 FO: 0x0021E100 | RVA: 0x0021ED00 | VA: 0x0061ED00 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-unsigned int __thiscall copy1Fields_21EBD0(_DWORD *this, unsigned int a2, int a3)
+uint32_t copy1Fields_21EBD0(uint32_t *this, uint32_t a2, int a3)
 {
-  unsigned int result; // eax
+  uint32_t result;
 
   result = a2;
   if ( a2 < 0x80 )
@@ -4590,8 +4604,9 @@ unsigned int __thiscall copy1Fields_21EBD0(_DWORD *this, unsigned int a2, int a3
 // FO: 0x0021DFF0 | RVA: 0x0021EBF0 | VA: 0x0061EBF0 | address: VERIFIED
 // 1.1.0 FO: 0x0021E120 | RVA: 0x0021ED20 | VA: 0x0061ED20 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-char __thiscall get_bool_this_0D_21ED20(_BYTE *this)
+char get_bool_this_0D_21ED20(uint8_t *this)
 {
   return *(this + 0xD);
 }
@@ -4601,8 +4616,9 @@ char __thiscall get_bool_this_0D_21ED20(_BYTE *this)
 // FO: 0x0021E000 | RVA: 0x0021EC00 | VA: 0x0061EC00 | address: VERIFIED
 // 1.1.0 FO: 0x0021E130 | RVA: 0x0021ED30 | VA: 0x0061ED30 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-char __thiscall get_bool_this_0E_21ED30(_BYTE *this)
+char get_bool_this_0E_21ED30(uint8_t *this)
 {
   return *(this + 0xE);
 }
@@ -4613,8 +4629,9 @@ char __thiscall get_bool_this_0E_21ED30(_BYTE *this)
 // 1.1.0 FO: 0x0021E140 | RVA: 0x0021ED40 | VA: 0x0061ED40 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-char __thiscall field_set_0xE_21EC10(_BYTE *this, char a2)
+char field_set_0xE_21EC10(uint8_t *this, char a2)
 {
   *(this + 0xE) = a2;
   return a2;
@@ -4626,8 +4643,9 @@ char __thiscall field_set_0xE_21EC10(_BYTE *this, char a2)
 // 1.1.0 FO: 0x0021E150 | RVA: 0x0021ED50 | VA: 0x0061ED50 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-char __thiscall sub_21EC20(_BYTE *this, char a2)
+char sub_21EC20(uint8_t *this, char a2)
 {
   *(this + 0xD) += a2;
   return a2;
@@ -4639,8 +4657,9 @@ char __thiscall sub_21EC20(_BYTE *this, char a2)
 // 1.1.0 FO: 0x0021E160 | RVA: 0x0021ED60 | VA: 0x0061ED60 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-char __thiscall sub_21EC30(_BYTE *this, char a2)
+char sub_21EC30(uint8_t *this, char a2)
 {
   *(this + 0xE) += a2;
   return a2;
@@ -4652,10 +4671,11 @@ char __thiscall sub_21EC30(_BYTE *this, char a2)
 // 1.1.0 FO: 0x0021E170 | RVA: 0x0021ED70 | VA: 0x0061ED70 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-bool __thiscall sub_21EC40(_DWORD *this, unsigned int a2)
+bool sub_21EC40(uint32_t *this, uint32_t a2)
 {
-  return ((0x80000000 >> (a2 & 0x1F)) & *(_DWORD *)(*(this + 0xE) + 4 * (a2 >> 5) + 0x34)) != 0;
+  return ((0x80000000 >> (a2 & 0x1F)) & *(uint32_t *)(*(this + 0xE) + 4 * (a2 >> 5) + 0x34)) != 0;
 }
 
 //======================================================================
@@ -4664,16 +4684,17 @@ bool __thiscall sub_21EC40(_DWORD *this, unsigned int a2)
 // 1.1.0 FO: 0x0021E1A0 | RVA: 0x0021EDA0 | VA: 0x0061EDA0 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: char *__userpurge sub_21EC70@<eax>(char *result@<eax>, int a2@<ecx>, uint8_t *a3)
 //======================================================================
-char *__userpurge sub_21EC70@<eax>(char *result@<eax>, int a2@<ecx>, _BYTE *a3)
+char *sub_21EC70(char *result, int a2, uint8_t *a3)
 {
-  _BYTE *v3; // edx
-  char v4; // cl
+  uint8_t *v3;
+  char v4;
 
   v3 = a3;
   if ( a3 )
   {
-    result = (char *)(*(_DWORD *)(a2 + 0x38) + 0x20);
+    result = (char *)(*(uint32_t *)(a2 + 0x38) + 0x20);
     do
     {
       v4 = *result;
@@ -4690,16 +4711,17 @@ char *__userpurge sub_21EC70@<eax>(char *result@<eax>, int a2@<ecx>, _BYTE *a3)
 // 1.1.0 FO: 0x0021E1D0 | RVA: 0x0021EDD0 | VA: 0x0061EDD0 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: char *__userpurge sub_21ECA0@<eax>(char *result@<eax>, int a2@<ecx>, uint8_t *a3)
 //======================================================================
-char *__userpurge sub_21ECA0@<eax>(char *result@<eax>, int a2@<ecx>, _BYTE *a3)
+char *sub_21ECA0(char *result, int a2, uint8_t *a3)
 {
-  _BYTE *v3; // edx
-  char v4; // cl
+  uint8_t *v3;
+  char v4;
 
   v3 = a3;
   if ( a3 )
   {
-    result = (char *)(*(_DWORD *)(a2 + 0x38) + 0x28);
+    result = (char *)(*(uint32_t *)(a2 + 0x38) + 0x28);
     do
     {
       v4 = *result;
@@ -4715,8 +4737,9 @@ char *__userpurge sub_21ECA0@<eax>(char *result@<eax>, int a2@<ecx>, _BYTE *a3)
 // FO: 0x0021E0D0 | RVA: 0x0021ECD0 | VA: 0x0061ECD0 | address: VERIFIED
 // 1.1.0 FO: 0x0021E200 | RVA: 0x0021EE00 | VA: 0x0061EE00 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall get_dword_this_0D0_21EE00(_DWORD *this)
+int get_dword_this_0D0_21EE00(uint32_t *this)
 {
   return *(this + 0x34);
 }
@@ -4727,8 +4750,9 @@ int __thiscall get_dword_this_0D0_21EE00(_DWORD *this)
 // 1.1.0 FO: 0x0021E210 | RVA: 0x0021EE10 | VA: 0x0061EE10 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall field_set_5_21ECE0(_DWORD *this, int a2)
+int field_set_5_21ECE0(uint32_t *this, int a2)
 {
   *(this + 5) = a2;
   return a2;
@@ -4739,8 +4763,9 @@ int __thiscall field_set_5_21ECE0(_DWORD *this, int a2)
 // FO: 0x0021E0F0 | RVA: 0x0021ECF0 | VA: 0x0061ECF0 | address: VERIFIED
 // 1.1.0 FO: 0x0021E220 | RVA: 0x0021EE20 | VA: 0x0061EE20 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall get_dword_this_14_21EE20(_DWORD *this)
+int get_dword_this_14_21EE20(uint32_t *this)
 {
   return *(this + 5);
 }
@@ -4750,12 +4775,13 @@ int __thiscall get_dword_this_14_21EE20(_DWORD *this)
 // FO: 0x0021E100 | RVA: 0x0021ED00 | VA: 0x0061ED00 | address: VERIFIED
 // 1.1.0 FO: 0x0021E230 | RVA: 0x0021EE30 | VA: 0x0061EE30 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-char *__thiscall copyStringTo_offset0x18(char *this, char *a2)
+char *copyStringTo_offset0x18(char *this, char *a2)
 {
-  char *pSrc; // eax
-  int offset; // edx
-  char currentChar; // cl
+  char *pSrc;
+  int offset;
+  char currentChar;
 
   pSrc = a2;
   offset = this + 0x18 - a2;
@@ -4775,15 +4801,16 @@ char *__thiscall copyStringTo_offset0x18(char *this, char *a2)
 // 1.1.0 FO: 0x0021E260 | RVA: 0x0021EE60 | VA: 0x0061EE60 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-char *__thiscall sub_21ED30(char *this, int a2)
+char *sub_21ED30(char *this, int a2)
 {
-  char *result; // eax
-  int v3; // edx
-  char v4; // cl
+  char *result;
+  int v3;
+  char v4;
 
   result = this + 0x18;
-  v3 = a2 - (_DWORD)(this + 0x18);
+  v3 = a2 - (uint32_t)(this + 0x18);
   do
   {
     v4 = *result;
@@ -4800,8 +4827,9 @@ char *__thiscall sub_21ED30(char *this, int a2)
 // 1.1.0 FO: 0x0021E290 | RVA: 0x0021EE90 | VA: 0x0061EE90 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall copy1Fields_21ED60(_DWORD *this, int a2, int a3)
+int copy1Fields_21ED60(uint32_t *this, int a2, int a3)
 {
   *(this + a2 + 0x30) = a3;
   return a3;
@@ -4813,8 +4841,9 @@ int __thiscall copy1Fields_21ED60(_DWORD *this, int a2, int a3)
 // 1.1.0 FO: 0x0021E2B0 | RVA: 0x0021EEB0 | VA: 0x0061EEB0 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall sub_21ED80(_DWORD *this, int a2)
+int sub_21ED80(uint32_t *this, int a2)
 {
   return *(this + a2 + 0x30);
 }
@@ -4825,8 +4854,9 @@ int __thiscall sub_21ED80(_DWORD *this, int a2)
 // 1.1.0 FO: 0x0021E2D0 | RVA: 0x0021EED0 | VA: 0x0061EED0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall copy1Fields_21EDA0(_DWORD *this, int a2, int a3)
+int copy1Fields_21EDA0(uint32_t *this, int a2, int a3)
 {
   *(this + a2 + 0x32) = a3;
   return a3;
@@ -4838,8 +4868,9 @@ int __thiscall copy1Fields_21EDA0(_DWORD *this, int a2, int a3)
 // 1.1.0 FO: 0x0021E2F0 | RVA: 0x0021EEF0 | VA: 0x0061EEF0 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall sub_21EDC0(_DWORD *this, int a2)
+int sub_21EDC0(uint32_t *this, int a2)
 {
   return this[a2 + 0x32];
 }
@@ -4849,11 +4880,12 @@ int __thiscall sub_21EDC0(_DWORD *this, int a2)
 // FO: 0x0021E1E0 | RVA: 0x0021EDE0 | VA: 0x0061EDE0 | address: VERIFIED
 // 1.1.0 FO: 0x0021E310 | RVA: 0x0021EF10 | VA: 0x0061EF10 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-struct Concurrency::details::VirtualProcessor *__thiscall Concurrency::details::InternalContextBase::UNSAFE_CurrentVirtualProcessor(
+struct Concurrency::details::VirtualProcessor *Concurrency::details::InternalContextBase::UNSAFE_CurrentVirtualProcessor(
         Concurrency::details::InternalContextBase *this)
 {
-  return (struct Concurrency::details::VirtualProcessor *)*((_DWORD *)this + 0x28);
+  return (struct Concurrency::details::VirtualProcessor *)*((uint32_t *)this + 0x28);
 }
 
 //======================================================================
@@ -4861,8 +4893,9 @@ struct Concurrency::details::VirtualProcessor *__thiscall Concurrency::details::
 // FO: 0x0021E1F0 | RVA: 0x0021EDF0 | VA: 0x0061EDF0 | address: VERIFIED
 // 1.1.0 FO: 0x0021E320 | RVA: 0x0021EF20 | VA: 0x0061EF20 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall get_dword_this_0A4_21EF20(_DWORD *this)
+int get_dword_this_0A4_21EF20(uint32_t *this)
 {
   return *(this + 0x29);
 }
@@ -4873,8 +4906,9 @@ int __thiscall get_dword_this_0A4_21EF20(_DWORD *this)
 // 1.1.0 FO: 0x0021E330 | RVA: 0x0021EF30 | VA: 0x0061EF30 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall copy1Fields_21EE00(_DWORD *this, _DWORD *a2)
+uint32_t *copy1Fields_21EE00(uint32_t *this, uint32_t *a2)
 {
   *a2 = *(this + 0x26);
   return a2;
@@ -4886,10 +4920,11 @@ _DWORD *__thiscall copy1Fields_21EE00(_DWORD *this, _DWORD *a2)
 // 1.1.0 FO: 0x0021E350 | RVA: 0x0021EF50 | VA: 0x0061EF50 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall timer104_set_21EE20(float *this, int a2)
+void timer104_set_21EE20(float *this, int a2)
 {
-  float v2; // [esp+0h] [ebp-4h]
+  float v2;
 
   v2 = (float)a2;
   *(this + 0x41) = v2;
@@ -4903,8 +4938,9 @@ void __thiscall timer104_set_21EE20(float *this, int a2)
 // 1.1.0 FO: 0x0021E3A0 | RVA: 0x0021EFA0 | VA: 0x0061EFA0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall copy1Fields_21EE70(_DWORD *this, _DWORD *a2)
+uint32_t *copy1Fields_21EE70(uint32_t *this, uint32_t *a2)
 {
   *a2 = *(this + 0x41);
   return a2;
@@ -4916,8 +4952,9 @@ _DWORD *__thiscall copy1Fields_21EE70(_DWORD *this, _DWORD *a2)
 // 1.1.0 FO: 0x0021E3C0 | RVA: 0x0021EFC0 | VA: 0x0061EFC0 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall timer104_tick_21EE90(float *this)
+void timer104_tick_21EE90(float *this)
 {
   *(this + 0x41) = *(this + 0x41) - pG->deltaTime_70;
 }
@@ -4928,8 +4965,9 @@ void __thiscall timer104_tick_21EE90(float *this)
 // 1.1.0 FO: 0x0021E3E0 | RVA: 0x0021EFE0 | VA: 0x0061EFE0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall field_set_0x3C_21EEB0(_DWORD *this, int a2)
+int field_set_0x3C_21EEB0(uint32_t *this, int a2)
 {
   *(this + 0x3C) = a2;
   return a2;
@@ -4941,8 +4979,9 @@ int __thiscall field_set_0x3C_21EEB0(_DWORD *this, int a2)
 // 1.1.0 FO: 0x0021E400 | RVA: 0x0021F000 | VA: 0x0061F000 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall field_set_0x42_21EED0(_DWORD *this, int a2)
+int field_set_0x42_21EED0(uint32_t *this, int a2)
 {
   *(this + 0x42) = a2;
   return a2;
@@ -4953,8 +4992,9 @@ int __thiscall field_set_0x42_21EED0(_DWORD *this, int a2)
 // FO: 0x0021E2F0 | RVA: 0x0021EEF0 | VA: 0x0061EEF0 | address: VERIFIED
 // 1.1.0 FO: 0x0021E420 | RVA: 0x0021F020 | VA: 0x0061F020 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall get_dword_this_108_21F020(_DWORD *this)
+int get_dword_this_108_21F020(uint32_t *this)
 {
   return *(this + 0x42);
 }
@@ -4965,8 +5005,9 @@ int __thiscall get_dword_this_108_21F020(_DWORD *this)
 // 1.1.0 FO: 0x0021E430 | RVA: 0x0021F030 | VA: 0x0061F030 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall field_set_0x43_21EF00(_DWORD *this, int a2)
+int field_set_0x43_21EF00(uint32_t *this, int a2)
 {
   *(this + 0x43) = a2;
   return a2;
@@ -4978,8 +5019,9 @@ int __thiscall field_set_0x43_21EF00(_DWORD *this, int a2)
 // 1.1.0 FO: 0x0021E450 | RVA: 0x0021F050 | VA: 0x0061F050 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall sub_21EF20(_DWORD *this)
+int sub_21EF20(uint32_t *this)
 {
   return this[0x43];
 }
@@ -4990,8 +5032,9 @@ int __thiscall sub_21EF20(_DWORD *this)
 // 1.1.0 FO: 0x0021E460 | RVA: 0x0021F060 | VA: 0x0061F060 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-bool __thiscall compare_21EF30(_DWORD *this, unsigned int a2)
+bool compare_21EF30(uint32_t *this, uint32_t a2)
 {
   return ((0x80000000 >> (a2 & 0x1F)) & *(this + (a2 >> 5) + 0x11)) != 0;
 }
@@ -5002,13 +5045,14 @@ bool __thiscall compare_21EF30(_DWORD *this, unsigned int a2)
 // 1.1.0 FO: 0x0021E490 | RVA: 0x0021F090 | VA: 0x0061F090 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-char *__thiscall sub_21EF60(char *this, unsigned int a2)
+char *sub_21EF60(char *this, uint32_t a2)
 {
-  char *result; // eax
+  char *result;
 
   result = this + 4 * (a2 >> 5) + 0x44;
-  *(_DWORD *)result |= 0x80000000 >> (a2 & 0x1F);
+  *(uint32_t *)result |= 0x80000000 >> (a2 & 0x1F);
   return result;
 }
 
@@ -5018,13 +5062,14 @@ char *__thiscall sub_21EF60(char *this, unsigned int a2)
 // 1.1.0 FO: 0x0021E4C0 | RVA: 0x0021F0C0 | VA: 0x0061F0C0 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-char *__thiscall sub_21EF90(char *this, unsigned int a2)
+char *sub_21EF90(char *this, uint32_t a2)
 {
-  char *result; // eax
+  char *result;
 
   result = this + 4 * (a2 >> 5) + 0x44;
-  *(_DWORD *)result &= ~(0x80000000 >> (a2 & 0x1F));
+  *(uint32_t *)result &= ~(0x80000000 >> (a2 & 0x1F));
   return result;
 }
 
@@ -5054,12 +5099,13 @@ _DWORD *__thiscall set_bit_flag(_DWORD *bit_array_obj, unsigned int bit_index)
 // 1.1.0 FO: 0x0021E520 | RVA: 0x0021F120 | VA: 0x0061F120 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-char *__thiscall sub_21EFF0(char *this, char *a2)
+char *sub_21EFF0(char *this, char *a2)
 {
-  char *result; // eax
-  int v3; // edx
-  char v4; // cl
+  char *result;
+  int v3;
+  char v4;
 
   result = a2;
   v3 = this + 0x1C - a2;
@@ -5079,8 +5125,9 @@ char *__thiscall sub_21EFF0(char *this, char *a2)
 // 1.1.0 FO: 0x0021E550 | RVA: 0x0021F150 | VA: 0x0061F150 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall clear1Fields_21F020(_BYTE *this)
+void clear1Fields_21F020(uint8_t *this)
 {
   this[0x1C] = 0;
 }
@@ -5091,7 +5138,7 @@ void __thiscall clear1Fields_21F020(_BYTE *this)
 // 1.1.0 FO: 0x0021E560 | RVA: 0x0021F160 | VA: 0x0061F160 | code: same
 // called by: EventMgr::EvtSndStrPlay, SsTermMain::OpeMesMove
 //======================================================================
-int __cdecl j_j_SndStrReq(int blk, int no, float a3)
+int j_j_SndStrReq(int blk, int no, float a3)
 {
   return SndStrReq(blk, no, 1u, 0, 0, a3);
 }
@@ -5102,7 +5149,7 @@ int __cdecl j_j_SndStrReq(int blk, int no, float a3)
 // 1.1.0 FO: 0x0021E590 | RVA: 0x0021F190 | VA: 0x0061F190 | code: same
 // called by: EventMgr::EvtSndStrPlay
 //======================================================================
-bool __cdecl SndStrReq_param2(uint32_t snd_id)
+bool SndStrReq_param2(uint32_t snd_id)
 {
   return SndStrReq_0(snd_id, 2, 0, 0);
 }
@@ -5114,7 +5161,7 @@ bool __cdecl SndStrReq_param2(uint32_t snd_id)
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-bool __cdecl wrap_SndStrStatusCk_1_21F080(int blk, int no)
+bool wrap_SndStrStatusCk_1_21F080(int blk, int no)
 {
   return SndStrStatusCk_1(blk, no, 0x10u);
 }
@@ -5151,7 +5198,7 @@ bool __cdecl sound_status_check(uint32_t sound_id)
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl wrap_SndStrReq_21F0E0(int blk, int no)
+int wrap_SndStrReq_21F0E0(int blk, int no)
 {
   return SndStrReq(blk, no, 8u, 0, 0, 0.0);
 }
@@ -5162,7 +5209,7 @@ int __cdecl wrap_SndStrReq_21F0E0(int blk, int no)
 // 1.1.0 FO: 0x0021E640 | RVA: 0x0021F240 | VA: 0x0061F240 | code: same
 // called by: AdaResult::move, AdasReport::move, Evt_R11FS00_Func, Evt_R11FS00_Func_R137, Evt_R120S00_Func, Evt_R120S00_Func_R121, Evt_R120S01_Func, Evt_R120S01_Func_R121 (+42 more)
 //======================================================================
-void __cdecl j_j_FadeSet(int no, uint32_t time, uint32_t ctrl_flag)
+void j_j_FadeSet(int no, uint32_t time, uint32_t ctrl_flag)
 {
   FadeSet((FADE_NO)no, 0, 0xFF000000, time, 0, ctrl_flag);
 }
@@ -5173,7 +5220,7 @@ void __cdecl j_j_FadeSet(int no, uint32_t time, uint32_t ctrl_flag)
 // 1.1.0 FO: 0x0021E680 | RVA: 0x0021F280 | VA: 0x0061F280 | code: same
 // called by: AdasReport_playState_303D00, AdasReport_selectState_3038F0, Evt_R100S03_Func_R123, Evt_R100S20_Func_R124, Evt_R100S30_Func, Evt_R100S40_Func_R122, Evt_R101S21_Func_R126, Evt_R101S30_Func_R127 (+103 more)
 //======================================================================
-void __cdecl FadeSet_0(int no, uint32_t time, int a3)
+void FadeSet_0(int no, uint32_t time, int a3)
 {
   FadeSet((FADE_NO)no, 0xFF000000, 0, time, 0, a3 | 0x80000000);
 }
@@ -5200,8 +5247,6 @@ void dynInit_flt_858C90_plusPi_6FD650()
 {
   flt_858C90 = flt_8039B0 + 3.141592741012573;
 }
-// 8039B0: using guessed type float flt_8039B0;
-// 858C90: using guessed type float flt_858C90;
 
 //======================================================================
 // g_EtcTbl_initializer
@@ -5209,19 +5254,19 @@ void dynInit_flt_858C90_plusPi_6FD650()
 // 1.1.0 FO: 0x006FDDC0 | RVA: 0x006FE9C0 | VA: 0x00AFE9C0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl g_EtcTbl_initializer()
+void g_EtcTbl_initializer()
 {
-  int v0; // ecx
-  void **p_m_pPtr_8; // eax
+  int v0;
+  void **p_m_pPtr;
 
   v0 = 0x3F;
-  p_m_pPtr_8 = &g_EtcTbl[0].m_pPtr_8;
+  p_m_pPtr = &g_EtcTbl[0].m_pPtr_8;
   do
   {
-    p_m_pPtr_8[0xFFFFFFFE] = 0;
-    p_m_pPtr_8[0xFFFFFFFF] = 0;
-    *p_m_pPtr_8 = 0;
-    p_m_pPtr_8 += 3;
+    p_m_pPtr[-2] = 0;
+    p_m_pPtr[-1] = 0;
+    *p_m_pPtr = 0;
+    p_m_pPtr += 3;
     --v0;
   }
   while ( v0 >= 0 );

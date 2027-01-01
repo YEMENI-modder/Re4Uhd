@@ -14,22 +14,22 @@ float flt_859764; // weak | EXE VA 0x00C55EE4 (1.1.0: 0x00C59764) VERIFIED
 // 1.1.0 FO: 0x0023E5B0 | RVA: 0x0023F1B0 | VA: 0x0063F1B0 | code: same
 // called by: collision_point_cone_rev_play_face
 //======================================================================
-int __cdecl collision_point_cone_rev_play(GEOM_POINT *pPoint, GEOM_CONE_REV *pConeRev, float play)
+int collision_point_cone_rev_play(GEOM_POINT *pPoint, GEOM_CONE_REV *pConeRev, float play)
 {
-  Vec *p_normal; // edi
-  double v4; // st7
-  int result; // eax
-  float v6; // [esp+18h] [ebp-98h]
-  float v7; // [esp+18h] [ebp-98h]
-  float v8; // [esp+18h] [ebp-98h]
-  float v9; // [esp+18h] [ebp-98h]
-  float v10; // [esp+18h] [ebp-98h]
-  Vec dst; // [esp+1Ch] [ebp-94h] BYREF
-  Vec src; // [esp+28h] [ebp-88h] BYREF
-  Vec a; // [esp+34h] [ebp-7Ch] BYREF
-  Vec axb; // [esp+40h] [ebp-70h] BYREF
-  float inv[3][4]; // [esp+4Ch] [ebp-64h] BYREF
-  float m[3][4]; // [esp+7Ch] [ebp-34h] BYREF
+  Vec *p_normal;
+  double v4;
+  int result;
+  float sinRet;
+  float v7;
+  float v8;
+  float v9;
+  float v10;
+  Vec dst;
+  Vec src;
+  Vec a;
+  Vec axb;
+  float inv[3][4];
+  float m[3][4];
 
   a.x = 0.0;
   a.y = 1.0;
@@ -93,8 +93,8 @@ int __cdecl collision_point_cone_rev_play(GEOM_POINT *pPoint, GEOM_CONE_REV *pCo
   result = 0;
   if ( dst.y >= 0.0 && pConeRev->height >= (double)dst.y )
   {
-    v6 = sin(pConeRev->angle);
-    v7 = v6 * pConeRev->height;
+    sinRet = sin(pConeRev->angle);
+    v7 = sinRet * pConeRev->height;
     pConeRev->radius = v7;
     v8 = v7 * dst.y / pConeRev->height;
     v9 = v8 + play;
@@ -111,15 +111,15 @@ int __cdecl collision_point_cone_rev_play(GEOM_POINT *pPoint, GEOM_CONE_REV *pCo
 // 1.1.0 FO: 0x0023E930 | RVA: 0x0023F530 | VA: 0x0063F530 | code: same
 // called by: AreaViewCheck
 //======================================================================
-int __cdecl collision_point_cone_rev_play_face(
+int collision_point_cone_rev_play_face(
         GEOM_POINT *pPoint,
         GEOM_CONE_REV *pConeRev,
         float play,
         Vec *pDirection,
         float open_angle)
 {
-  int result; // eax
-  Vec dst; // [esp+Ch] [ebp-10h] BYREF
+  int result;
+  Vec dst;
 
   result = collision_point_cone_rev_play(pPoint, pConeRev, play);
   if ( result )
@@ -136,27 +136,27 @@ int __cdecl collision_point_cone_rev_play_face(
 // 1.1.0 FO: 0x0023E9E0 | RVA: 0x0023F5E0 | VA: 0x0063F5E0 | code: same
 // called by: VIEW::containCircleTrigger, VIEW::containPointTrigger, collision_circle_hexahedron, collision_cylinder_hexahedron, collision_line_hexahedron, collision_point_hexahedron_mat
 //======================================================================
-int __cdecl collision_point_hexahedron(GEOM_POINT *pPoint, GEOM_HEXAHEDRON *pHexahedron)
+int collision_point_hexahedron(GEOM_POINT *pPoint, GEOM_HEXAHEDRON *pHexahedron)
 {
-  GEOM_POINT *v2; // eax
-  unsigned int v3; // esi
-  GEOM_HEXAHEDRON *i; // ebx
-  Vec *vertex; // edx
-  Vec a; // [esp+10h] [ebp-10h] BYREF
+  GEOM_POINT *pPoint2;
+  uint32_t v3;
+  GEOM_HEXAHEDRON *i;
+  Vec *vertex;
+  Vec a;
 
-  v2 = pPoint;
+  pPoint2 = pPoint;
   v3 = 0;
   for ( i = pHexahedron; ; i = (GEOM_HEXAHEDRON *)((char *)i + 0xC) )
   {
     vertex = pHexahedron->vertex;
     if ( v3 >= 3 )
       vertex = &pHexahedron->vertex[6];
-    PSVECSubtract(&v2->pos, vertex, &a);
+    PSVECSubtract(&pPoint2->pos, vertex, &a);
     if ( PSVECDotProduct(&a, i->normal) > 0.0099999998 )
       break;
     if ( ++v3 >= 6 )
       return 1;
-    v2 = pPoint;
+    pPoint2 = pPoint;
   }
   return 0;
 }
@@ -167,14 +167,14 @@ int __cdecl collision_point_hexahedron(GEOM_POINT *pPoint, GEOM_HEXAHEDRON *pHex
 // 1.1.0 FO: 0x0023EA90 | RVA: 0x0023F690 | VA: 0x0063F690 | code: same
 // called by: nobody found
 //======================================================================
-int __cdecl collision_point_hexahedron_mat(
+int collision_point_hexahedron_mat(
         GEOM_POINT *pPoint,
         Mtx mat_point,
         GEOM_HEXAHEDRON *pHexahedron,
         Mtx mat_hexahedron)
 {
-  GEOM_HEXAHEDRON b; // [esp+8h] [ebp-C8h] BYREF
-  Vec dst; // [esp+C0h] [ebp-10h] BYREF
+  GEOM_HEXAHEDRON b;
+  Vec dst;
 
   dst = pPoint->pos;
   if ( mat_point )
@@ -189,20 +189,20 @@ int __cdecl collision_point_hexahedron_mat(
 // 1.1.0 FO: 0x0023EB30 | RVA: 0x0023F730 | VA: 0x0063F730 | code: same
 // called by: collision_circle_hexahedron, collision_cylinder_hexahedron, collision_line_hexahedron_mat
 //======================================================================
-int __cdecl collision_line_hexahedron(GEOM_LINE *pLine, GEOM_HEXAHEDRON *pHexahedron)
+int collision_line_hexahedron(GEOM_LINE *pLine, GEOM_HEXAHEDRON *pHexahedron)
 {
-  GEOM_HEXAHEDRON *v2; // ebx
-  int result; // eax
-  unsigned int v4; // edi
-  float v5; // [esp+14h] [ebp-58h]
-  float v6; // [esp+1Ch] [ebp-50h]
-  float scale; // [esp+1Ch] [ebp-50h]
-  Vec v8; // [esp+20h] [ebp-4Ch] BYREF
-  Vec v9; // [esp+2Ch] [ebp-40h] BYREF
-  Vec a_b; // [esp+38h] [ebp-34h] BYREF
-  Vec ab; // [esp+44h] [ebp-28h] BYREF
-  Vec dst; // [esp+50h] [ebp-1Ch] BYREF
-  Vec b; // [esp+5Ch] [ebp-10h] BYREF
+  GEOM_HEXAHEDRON *v2;
+  int result;
+  uint32_t v4;
+  float pSVECDotProductRet;
+  float pSVECDotProductRet2;
+  float scale;
+  Vec vec2;
+  Vec vec3;
+  Vec a_b;
+  Vec ab;
+  Vec dst;
+  Vec b;
 
   v2 = pHexahedron;
   PSVECAdd(pLine->pos, &pLine->pos[1], &ab);
@@ -224,18 +224,18 @@ int __cdecl collision_line_hexahedron(GEOM_LINE *pLine, GEOM_HEXAHEDRON *pHexahe
     v4 = 0;
     while ( 1 )
     {
-      v6 = PSVECDotProduct(v2->normal, &b);
+      pSVECDotProductRet2 = PSVECDotProduct(v2->normal, &b);
       if ( v4 >= 3 )
         PSVECSubtract(&pHexahedron->vertex[6], pLine->pos, &a_b);
       else
         PSVECSubtract(pHexahedron->vertex, pLine->pos, &a_b);
-      v5 = PSVECDotProduct(v2->normal, &a_b);
-      scale = v5 / v6;
+      pSVECDotProductRet = PSVECDotProduct(v2->normal, &a_b);
+      scale = pSVECDotProductRet / pSVECDotProductRet2;
       PSVECScale(&b, &dst, scale);
       PSVECAdd(&dst, pLine->pos, &dst);
-      PSVECSubtract(pLine->pos, &dst, &v9);
-      PSVECSubtract(&pLine->pos[1], &dst, &v8);
-      if ( PSVECDotProduct(&v9, &v8) < 0.0 )
+      PSVECSubtract(pLine->pos, &dst, &vec3);
+      PSVECSubtract(&pLine->pos[1], &dst, &vec2);
+      if ( PSVECDotProduct(&vec3, &vec2) < 0.0 )
       {
         if ( collision_point_hexahedron((GEOM_POINT *)&dst, pHexahedron) )
           break;
@@ -256,19 +256,19 @@ int __cdecl collision_line_hexahedron(GEOM_LINE *pLine, GEOM_HEXAHEDRON *pHexahe
 // 1.1.0 FO: 0x0023ED50 | RVA: 0x0023F950 | VA: 0x0063F950 | code: same
 // called by: nobody found
 //======================================================================
-int __cdecl collision_line_hexahedron_mat(
+int collision_line_hexahedron_mat(
         GEOM_LINE *pLine,
         Mtx mat_line,
         GEOM_HEXAHEDRON *pHexahedron,
         Mtx mat_hexahedron)
 {
-  float y; // edx
-  float z; // eax
-  float x; // ecx
-  float v7; // edx
-  float v8; // eax
-  GEOM_HEXAHEDRON pHexahedrona; // [esp+10h] [ebp-D4h] BYREF
-  GEOM_LINE dst; // [esp+C8h] [ebp-1Ch] BYREF
+  float y;
+  float z;
+  float x;
+  float v7;
+  float v8;
+  GEOM_HEXAHEDRON pHexahedrona;
+  GEOM_LINE dst;
 
   y = pLine->pos[0].y;
   z = pLine->pos[0].z;
@@ -296,10 +296,10 @@ int __cdecl collision_line_hexahedron_mat(
 // 1.1.0 FO: 0x0023EE20 | RVA: 0x0023FA20 | VA: 0x0063FA20 | code: same
 // called by: AddOtDirect, AddOtModelPosRadius, AddOtWorldPosRadius, EmFarDelete, EmFarDeleteNoWrap, R502_SelectAndDestroyEnemies, VIEW::containSphereTrigger, cEm26::move (+1 more)
 //======================================================================
-int __cdecl collision_sphere_hexahedron(GEOM_SPHERE *pSphere, GEOM_HEXAHEDRON *pHexahedron)
+int collision_sphere_hexahedron(GEOM_SPHERE *pSphere, GEOM_HEXAHEDRON *pHexahedron)
 {
-  int v2; // esi
-  Vec a; // [esp+Ch] [ebp-10h] BYREF
+  int v2;
+  Vec a;
 
   PSVECSubtract(&pSphere->pos.pos, pHexahedron->vertex, &a);
   v2 = 0;
@@ -309,7 +309,7 @@ int __cdecl collision_sphere_hexahedron(GEOM_SPHERE *pSphere, GEOM_HEXAHEDRON *p
       PSVECSubtract(&pSphere->pos.pos, &pHexahedron->vertex[6], &a);
     if ( pSphere->radius + 0.009999999776482582 < PSVECDotProduct(&a, &pHexahedron->normal[v2]) )
       break;
-    if ( (unsigned int)++v2 >= 6 )
+    if ( (uint32_t)++v2 >= 6 )
       return 1;
   }
   return 0;
@@ -321,14 +321,14 @@ int __cdecl collision_sphere_hexahedron(GEOM_SPHERE *pSphere, GEOM_HEXAHEDRON *p
 // 1.1.0 FO: 0x0023EEF0 | RVA: 0x0023FAF0 | VA: 0x0063FAF0 | code: same
 // called by: nobody found
 //======================================================================
-int __cdecl collision_sphere_hexahedron_mat(
+int collision_sphere_hexahedron_mat(
         GEOM_SPHERE *pSphere,
         Mtx mat_sphere,
         GEOM_HEXAHEDRON *pHexahedron,
         Mtx mat_hexahedron)
 {
-  GEOM_HEXAHEDRON pHexahedrona; // [esp+8h] [ebp-CCh] BYREF
-  GEOM_SPHERE pSpherea; // [esp+C0h] [ebp-14h] BYREF
+  GEOM_HEXAHEDRON pHexahedrona;
+  GEOM_SPHERE pSpherea;
 
   pSpherea = *pSphere;
   if ( mat_sphere )
@@ -343,18 +343,18 @@ int __cdecl collision_sphere_hexahedron_mat(
 // 1.1.0 FO: 0x0023EF90 | RVA: 0x0023FB90 | VA: 0x0063FB90 | code: same
 // called by: VIEW::containCylinder, collision_cylinder_hexahedron_mat
 //======================================================================
-int __cdecl collision_cylinder_hexahedron(GEOM_CYLINDER *pCylinder, GEOM_HEXAHEDRON *pHexahedron)
+int collision_cylinder_hexahedron(GEOM_CYLINDER *pCylinder, GEOM_HEXAHEDRON *pHexahedron)
 {
-  GEOM_HEXAHEDRON *v2; // ebx
-  Vec *p_normal; // edi
-  int result; // eax
-  unsigned int i; // edi
-  float scale; // [esp+10h] [ebp-54h]
-  Vec dst; // [esp+18h] [ebp-4Ch] BYREF
-  Vec b; // [esp+24h] [ebp-40h] BYREF
-  GEOM_LINE v9; // [esp+30h] [ebp-34h] BYREF
-  Vec a; // [esp+48h] [ebp-1Ch] BYREF
-  Vec ab; // [esp+54h] [ebp-10h] BYREF
+  GEOM_HEXAHEDRON *v2;
+  Vec *p_normal;
+  int result;
+  uint32_t i;
+  float scale;
+  Vec dst;
+  Vec b;
+  GEOM_LINE v9;
+  Vec a;
+  Vec ab;
 
   v2 = pHexahedron;
   p_normal = &pCylinder->normal;
@@ -409,14 +409,14 @@ int __cdecl collision_cylinder_hexahedron(GEOM_CYLINDER *pCylinder, GEOM_HEXAHED
 // 1.1.0 FO: 0x0023F1B0 | RVA: 0x0023FDB0 | VA: 0x0063FDB0 | code: same
 // called by: nobody found
 //======================================================================
-int __cdecl collision_cylinder_hexahedron_mat(
+int collision_cylinder_hexahedron_mat(
         GEOM_CYLINDER *pCylinder,
         Mtx mat_cylinder,
         GEOM_HEXAHEDRON *pHexahedron,
         Mtx mat_hexahedron)
 {
-  GEOM_HEXAHEDRON p_dst; // [esp+18h] [ebp-ECh] BYREF
-  GEOM_CYLINDER dst; // [esp+D0h] [ebp-34h] BYREF
+  GEOM_HEXAHEDRON p_dst;
+  GEOM_CYLINDER dst;
 
   qmemcpy(&dst, pCylinder, sizeof(dst));
   if ( mat_cylinder )
@@ -434,19 +434,19 @@ int __cdecl collision_cylinder_hexahedron_mat(
 // 1.1.0 FO: 0x0023F280 | RVA: 0x0023FE80 | VA: 0x0063FE80 | code: same
 // called by: collision_point_fan_mat
 //======================================================================
-int __cdecl collision_point_fan(GEOM_POINT *pPoint, GEOM_FAN *pFan)
+int collision_point_fan(GEOM_POINT *pPoint, GEOM_FAN *pFan)
 {
-  double v2; // st7
-  double v3; // st7
-  float v5; // [esp+8h] [ebp-14h]
-  float v6; // [esp+8h] [ebp-14h]
-  Vec a_b; // [esp+Ch] [ebp-10h] BYREF
+  double vecAngleRet;
+  double v3;
+  float v5;
+  float v6;
+  Vec a_b;
 
   if ( (double)pFan->radius < PSVECDistance(&pFan->pos, &pPoint->pos) )
     return 0;
   PSVECSubtract(&pPoint->pos, &pFan->pos, &a_b);
-  v2 = VecAngle(&a_b, &pFan->direction);
-  v5 = v2 + v2;
+  vecAngleRet = VecAngle(&a_b, &pFan->direction);
+  v5 = vecAngleRet + vecAngleRet;
   v3 = v5;
   if ( v5 < 0.0 )
     v3 = -v3;
@@ -460,10 +460,10 @@ int __cdecl collision_point_fan(GEOM_POINT *pPoint, GEOM_FAN *pFan)
 // 1.1.0 FO: 0x0023F340 | RVA: 0x0023FF40 | VA: 0x0063FF40 | code: same
 // called by: nobody found
 //======================================================================
-int __cdecl collision_point_fan_mat(GEOM_POINT *pPoint, Mtx mat_point, GEOM_FAN *pFan, Mtx mat_fan)
+int collision_point_fan_mat(GEOM_POINT *pPoint, Mtx mat_point, GEOM_FAN *pFan, Mtx mat_fan)
 {
-  _OWORD b[2]; // [esp+Ch] [ebp-30h] BYREF
-  Vec dst; // [esp+2Ch] [ebp-10h] BYREF
+  _OWORD b[2];
+  Vec dst;
 
   dst = pPoint->pos;
   if ( mat_point )
@@ -483,35 +483,35 @@ int __cdecl collision_point_fan_mat(GEOM_POINT *pPoint, Mtx mat_point, GEOM_FAN 
 // 1.1.0 FO: 0x0023F400 | RVA: 0x00240000 | VA: 0x00640000 | code: same
 // called by: collision_fan_circle_mat, collision_fanpole_cylinder
 //======================================================================
-int __cdecl collision_fan_circle(GEOM_FAN *pFan, GEOM_CIRCLE *pCircle)
+int collision_fan_circle(GEOM_FAN *pFan, GEOM_CIRCLE *pCircle)
 {
-  int result; // eax
-  double v3; // st7
-  double v4; // st7
-  unsigned int v5; // ebx
-  double angle; // st7
-  float v7; // [esp+10h] [ebp-B0h]
-  float v8; // [esp+14h] [ebp-ACh]
-  float v9; // [esp+18h] [ebp-A8h]
-  float v10; // [esp+18h] [ebp-A8h]
-  float v11; // [esp+18h] [ebp-A8h]
-  float v12; // [esp+18h] [ebp-A8h]
-  float v13; // [esp+18h] [ebp-A8h]
-  float scale; // [esp+1Ch] [ebp-A4h]
-  float v15; // [esp+1Ch] [ebp-A4h]
-  float v16; // [esp+1Ch] [ebp-A4h]
-  float rad; // [esp+1Ch] [ebp-A4h]
-  float v18; // [esp+1Ch] [ebp-A4h]
-  Vec ab; // [esp+20h] [ebp-A0h] BYREF
-  Vec v20; // [esp+2Ch] [ebp-94h] BYREF
-  Vec dst; // [esp+38h] [ebp-88h] BYREF
-  Vec b; // [esp+44h] [ebp-7Ch] BYREF
-  Vec src; // [esp+50h] [ebp-70h] BYREF
-  float m[3][4]; // [esp+5Ch] [ebp-64h] BYREF
-  Vec v25; // [esp+8Ch] [ebp-34h] BYREF
-  Vec a_b; // [esp+98h] [ebp-28h] BYREF
-  Vec v27; // [esp+A4h] [ebp-1Ch] BYREF
-  Vec v28; // [esp+B0h] [ebp-10h] BYREF
+  int result;
+  double vecAngleRet;
+  double v4;
+  uint32_t v5;
+  double angle;
+  float pSVECDotProductRet;
+  float pSVECDotProductRet2;
+  float pSVECDotProductRet3;
+  float scale2;
+  float pSVECDistanceRet;
+  float src2;
+  float sqrtfRet;
+  float scale;
+  float v15;
+  float v16;
+  float rad;
+  float pSVECDotProductRet4;
+  Vec ab;
+  Vec vec2;
+  Vec dst;
+  Vec b;
+  Vec src;
+  float m[3][4];
+  Vec vec3;
+  Vec a_b;
+  Vec vec4;
+  Vec vec5;
 
   PSVECSubtract(&pCircle->pos, &pFan->pos, &b);
   if ( 0.0 == b.x && 0.0 == b.y && 0.0 == b.z )
@@ -529,8 +529,8 @@ int __cdecl collision_fan_circle(GEOM_FAN *pFan, GEOM_CIRCLE *pCircle)
   PSVECAdd(&pCircle->pos, &b, &ab);
   if ( pFan->radius + pCircle->radius < PSVECDistance(&pFan->pos, &pCircle->pos) )
     return 0;
-  v3 = VecAngle(&b, &pFan->direction);
-  v15 = v3 + v3;
+  vecAngleRet = VecAngle(&b, &pFan->direction);
+  v15 = vecAngleRet + vecAngleRet;
   v4 = v15;
   if ( v15 < 0.0 )
     v4 = -v4;
@@ -546,16 +546,16 @@ int __cdecl collision_fan_circle(GEOM_FAN *pFan, GEOM_CIRCLE *pCircle)
     PSMTXRotRad(m, 0x79, rad);
     PSMTXMultVec(m, &pFan->direction, &src);
     PSVECSubtract(&pCircle->pos, &pFan->pos, &dst);
-    v18 = PSVECDotProduct(&src, &dst);
-    v9 = PSVECDotProduct(&src, &src);
-    v10 = v18 / v9;
-    PSVECScale(&src, &dst, v10);
-    PSVECAdd(&pFan->pos, &dst, &v20);
-    v11 = PSVECDistance(&v20, &pCircle->pos);
-    if ( pCircle->radius > (double)v11 )
+    pSVECDotProductRet4 = PSVECDotProduct(&src, &dst);
+    pSVECDotProductRet3 = PSVECDotProduct(&src, &src);
+    scale2 = pSVECDotProductRet4 / pSVECDotProductRet3;
+    PSVECScale(&src, &dst, scale2);
+    PSVECAdd(&pFan->pos, &dst, &vec2);
+    pSVECDistanceRet = PSVECDistance(&vec2, &pCircle->pos);
+    if ( pCircle->radius > (double)pSVECDistanceRet )
     {
-      v12 = pCircle->radius * pCircle->radius - v11 * v11;
-      v13 = SQRTF(v12);
+      src2 = pCircle->radius * pCircle->radius - pSVECDistanceRet * pSVECDistanceRet;
+      sqrtfRet = SQRTF(src2);
       if ( 0.0 == src.x && 0.0 == src.y && 0.0 == src.z )
       {
         src.z = 0.0;
@@ -566,14 +566,14 @@ int __cdecl collision_fan_circle(GEOM_FAN *pFan, GEOM_CIRCLE *pCircle)
       {
         PSVECNormalize(&src, &src);
       }
-      PSVECScale(&src, &src, v13);
-      PSVECAdd(&v20, &src, &v25);
-      PSVECSubtract(&v20, &src, &a_b);
-      PSVECSubtract(&v25, &pFan->pos, &v27);
-      PSVECSubtract(&a_b, &pFan->pos, &v28);
-      v7 = PSVECDotProduct(&v27, &src);
-      v8 = PSVECDotProduct(&v28, &src);
-      if ( v8 * v7 <= 0.0 || v7 > 0.0 )
+      PSVECScale(&src, &src, sqrtfRet);
+      PSVECAdd(&vec2, &src, &vec3);
+      PSVECSubtract(&vec2, &src, &a_b);
+      PSVECSubtract(&vec3, &pFan->pos, &vec4);
+      PSVECSubtract(&a_b, &pFan->pos, &vec5);
+      pSVECDotProductRet = PSVECDotProduct(&vec4, &src);
+      pSVECDotProductRet2 = PSVECDotProduct(&vec5, &src);
+      if ( pSVECDotProductRet2 * pSVECDotProductRet <= 0.0 || pSVECDotProductRet > 0.0 )
         break;
     }
     ++v5;
@@ -590,24 +590,24 @@ int __cdecl collision_fan_circle(GEOM_FAN *pFan, GEOM_CIRCLE *pCircle)
 // 1.1.0 FO: 0x0023F880 | RVA: 0x00240480 | VA: 0x00640480 | code: same
 // called by: nobody found
 //======================================================================
-int __cdecl collision_fan_circle_mat(GEOM_FAN *pFan, Mtx mat_fan, GEOM_CIRCLE *pCircle, Mtx mat_circle)
+int collision_fan_circle_mat(GEOM_FAN *pFan, Mtx mat_fan, GEOM_CIRCLE *pCircle, Mtx mat_circle)
 {
-  GEOM_CIRCLE *v4; // edx
-  _OWORD dst[2]; // [esp+18h] [ebp-40h] BYREF
-  GEOM_CIRCLE a; // [esp+38h] [ebp-20h] BYREF
+  GEOM_CIRCLE *pCircle2;
+  _OWORD dst[2];
+  GEOM_CIRCLE a;
 
-  v4 = pCircle;
+  pCircle2 = pCircle;
   qmemcpy(dst, pFan, sizeof(dst));
   if ( mat_fan )
   {
     PSMTXMultVec(mat_fan, &pFan->pos, (Vec *)dst);
     PSMTXMultVecSR(mat_fan, &pFan->direction, (Vec *)&dst[1]);
-    v4 = pCircle;
+    pCircle2 = pCircle;
   }
-  qmemcpy(&a, v4, sizeof(a));
+  qmemcpy(&a, pCircle2, sizeof(a));
   if ( mat_circle )
   {
-    PSMTXMultVec(mat_circle, &v4->pos, &a.pos);
+    PSMTXMultVec(mat_circle, &pCircle2->pos, &a.pos);
     PSMTXMultVecSR(mat_circle, &pCircle->direction, &a.direction);
   }
   return collision_fan_circle((GEOM_FAN *)dst, &a);
@@ -619,15 +619,15 @@ int __cdecl collision_fan_circle_mat(GEOM_FAN *pFan, Mtx mat_fan, GEOM_CIRCLE *p
 // 1.1.0 FO: 0x0023F960 | RVA: 0x00240560 | VA: 0x00640560 | code: same
 // called by: VIEW::containCircleTrigger, collision_circle_hexahedron_mat
 //======================================================================
-int __cdecl collision_circle_hexahedron(GEOM_CIRCLE *pCircle, GEOM_HEXAHEDRON *pHexahedron)
+int collision_circle_hexahedron(GEOM_CIRCLE *pCircle, GEOM_HEXAHEDRON *pHexahedron)
 {
-  GEOM_HEXAHEDRON *v2; // ebx
-  int result; // eax
-  unsigned int i; // edi
-  float y; // ecx
-  float z; // edx
-  GEOM_LINE ab; // [esp+14h] [ebp-28h] BYREF
-  Vec b; // [esp+2Ch] [ebp-10h] BYREF
+  GEOM_HEXAHEDRON *v2;
+  int result;
+  uint32_t i;
+  float y;
+  float z;
+  GEOM_LINE ab;
+  Vec b;
 
   v2 = pHexahedron;
   result = collision_point_hexahedron((GEOM_POINT *)pCircle, pHexahedron);
@@ -669,14 +669,14 @@ int __cdecl collision_circle_hexahedron(GEOM_CIRCLE *pCircle, GEOM_HEXAHEDRON *p
 // 1.1.0 FO: 0x0023FAA0 | RVA: 0x002406A0 | VA: 0x006406A0 | code: same
 // called by: nobody found
 //======================================================================
-int __cdecl collision_circle_hexahedron_mat(
+int collision_circle_hexahedron_mat(
         GEOM_CIRCLE *pCircle,
         Mtx mat_circle,
         GEOM_HEXAHEDRON *pHexahedron,
         Mtx mat_hexahedron)
 {
-  GEOM_HEXAHEDRON p_dst; // [esp+18h] [ebp-D8h] BYREF
-  GEOM_CIRCLE dst; // [esp+D0h] [ebp-20h] BYREF
+  GEOM_HEXAHEDRON p_dst;
+  GEOM_CIRCLE dst;
 
   qmemcpy(&dst, pCircle, sizeof(dst));
   if ( mat_circle )
@@ -694,11 +694,11 @@ int __cdecl collision_circle_hexahedron_mat(
 // 1.1.0 FO: 0x0023FB70 | RVA: 0x00240770 | VA: 0x00640770 | code: same
 // called by: collision_fanpole_cylinder_mat
 //======================================================================
-int __cdecl collision_fanpole_cylinder(GEOM_FANPOLE *pFanpole, GEOM_CYLINDER *pCylinder)
+int collision_fanpole_cylinder(GEOM_FANPOLE *pFanpole, GEOM_CYLINDER *pCylinder)
 {
-  int result; // eax
-  float y; // [esp+10h] [ebp+8h]
-  float a; // [esp+14h] [ebp+Ch]
+  int result;
+  float y;
+  float a;
 
   if ( pCylinder->pos.y >= (double)pFanpole->pos.y )
   {
@@ -725,29 +725,29 @@ int __cdecl collision_fanpole_cylinder(GEOM_FANPOLE *pFanpole, GEOM_CYLINDER *pC
 // 1.1.0 FO: 0x0023FC10 | RVA: 0x00240810 | VA: 0x00640810 | code: same
 // called by: nobody found
 //======================================================================
-int __cdecl collision_fanpole_cylinder_mat(
+int collision_fanpole_cylinder_mat(
         GEOM_FANPOLE *pFanpole,
         Mtx mat_fanpole,
         GEOM_CYLINDER *pCylinder,
         Mtx mat_cylinder)
 {
-  GEOM_CYLINDER *v4; // edx
-  GEOM_CYLINDER v6; // [esp+18h] [ebp-64h] BYREF
-  GEOM_FANPOLE dst; // [esp+48h] [ebp-34h] BYREF
+  GEOM_CYLINDER *pCylinder2;
+  GEOM_CYLINDER v6;
+  GEOM_FANPOLE dst;
 
-  v4 = pCylinder;
+  pCylinder2 = pCylinder;
   qmemcpy(&dst, pFanpole, 0x30u);
   if ( mat_fanpole )
   {
     PSMTXMultVec(mat_fanpole, &pFanpole->pos, &dst.pos);
     PSMTXMultVecSR(mat_fanpole, &pFanpole->direction, &dst.direction);
     PSMTXMultVecSR(mat_fanpole, &pFanpole->normal, &dst.normal);
-    v4 = pCylinder;
+    pCylinder2 = pCylinder;
   }
-  qmemcpy(&v6, v4, sizeof(v6));
+  qmemcpy(&v6, pCylinder2, sizeof(v6));
   if ( mat_cylinder )
   {
-    PSMTXMultVec(mat_cylinder, &v4->pos, &v6.pos);
+    PSMTXMultVec(mat_cylinder, &pCylinder2->pos, &v6.pos);
     PSMTXMultVecSR(mat_cylinder, &pCylinder->normal, &v6.normal);
   }
   return collision_fanpole_cylinder(&dst, &v6);
@@ -759,13 +759,13 @@ int __cdecl collision_fanpole_cylinder_mat(
 // 1.1.0 FO: 0x0023FD00 | RVA: 0x00240900 | VA: 0x00640900 | code: same
 // called by: collision_cylinder_cylinder_mat
 //======================================================================
-int __cdecl collision_cylinder_cylinder(GEOM_CYLINDER *pCylinder0, GEOM_CYLINDER *pCylinder1)
+int collision_cylinder_cylinder(GEOM_CYLINDER *pCylinder0, GEOM_CYLINDER *pCylinder1)
 {
-  double v2; // st7
-  float v4; // [esp+Ch] [ebp-20h]
-  float v5; // [esp+Ch] [ebp-20h]
-  Vec b; // [esp+10h] [ebp-1Ch] BYREF
-  Vec axb; // [esp+1Ch] [ebp-10h] BYREF
+  double v2;
+  float pSVECDotProductRet;
+  float v5;
+  Vec b;
+  Vec axb;
 
   PSVECCrossProduct(&pCylinder0->normal, &pCylinder1->normal, &axb);
   if ( 0.0 == axb.x && 0.0 == axb.y && 0.0 == axb.z )
@@ -779,9 +779,9 @@ int __cdecl collision_cylinder_cylinder(GEOM_CYLINDER *pCylinder0, GEOM_CYLINDER
     PSVECNormalize(&axb, &axb);
   }
   PSVECSubtract(&pCylinder0->pos, &pCylinder1->pos, &b);
-  v4 = PSVECDotProduct(&axb, &b);
-  v2 = v4;
-  if ( v4 < 0.0 )
+  pSVECDotProductRet = PSVECDotProduct(&axb, &b);
+  v2 = pSVECDotProductRet;
+  if ( pSVECDotProductRet < 0.0 )
     v2 = -v2;
   v5 = v2;
   return pCylinder1->radius + pCylinder0->radius > v5;
@@ -793,28 +793,28 @@ int __cdecl collision_cylinder_cylinder(GEOM_CYLINDER *pCylinder0, GEOM_CYLINDER
 // 1.1.0 FO: 0x0023FE20 | RVA: 0x00240A20 | VA: 0x00640A20 | code: same
 // called by: nobody found
 //======================================================================
-int __cdecl collision_cylinder_cylinder_mat(
+int collision_cylinder_cylinder_mat(
         GEOM_CYLINDER *pCylinder0,
         Mtx mat_cylinder0,
         GEOM_CYLINDER *pCylinder1,
         Mtx mat_cylinder1)
 {
-  GEOM_CYLINDER *v4; // edx
-  GEOM_CYLINDER dst; // [esp+18h] [ebp-64h] BYREF
-  GEOM_CYLINDER v7; // [esp+48h] [ebp-34h] BYREF
+  GEOM_CYLINDER *pCylinder12;
+  GEOM_CYLINDER dst;
+  GEOM_CYLINDER v7;
 
-  v4 = pCylinder1;
+  pCylinder12 = pCylinder1;
   qmemcpy(&dst, pCylinder0, sizeof(dst));
   if ( mat_cylinder0 )
   {
     PSMTXMultVec(mat_cylinder0, &pCylinder0->pos, &dst.pos);
     PSMTXMultVecSR(mat_cylinder0, &pCylinder0->normal, &dst.normal);
-    v4 = pCylinder1;
+    pCylinder12 = pCylinder1;
   }
-  qmemcpy(&v7, v4, sizeof(v7));
+  qmemcpy(&v7, pCylinder12, sizeof(v7));
   if ( mat_cylinder1 )
   {
-    PSMTXMultVec(mat_cylinder1, &v4->pos, &v7.pos);
+    PSMTXMultVec(mat_cylinder1, &pCylinder12->pos, &v7.pos);
     PSMTXMultVecSR(mat_cylinder1, &pCylinder1->normal, &v7.normal);
   }
   return collision_cylinder_cylinder(&dst, &v7);
@@ -831,6 +831,4 @@ void dynInit_flt_859764_plusPi_6FD950()
 {
   flt_859764 = flt_806958 + 3.141592741012573;
 }
-// 806958: using guessed type float flt_806958;
-// 859764: using guessed type float flt_859764;
 

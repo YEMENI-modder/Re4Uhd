@@ -16,27 +16,26 @@ uint32_t dword_E7B87C[5]; // weak | EXE VA 0x01277FFC (1.1.0: 0x0127B87C) VERIFI
 // 1.1.0 FO: 0x00578850 | RVA: 0x00579450 | VA: 0x00979450 | code: same
 // called by: SndWatcher, Snd_str_end_check, Snd_str_get_status, Snd_str_get_status_0, nextRoomStreamCheck
 //======================================================================
-SND_STR *__cdecl Snd_search_str_work_snd_id(int a1)
+SND_STR *Snd_search_str_work_snd_id(int a1)
 {
-  SND_STR *result; // eax
-  uint32_t *p_snd_id_54; // ecx
+  SND_STR *result;
+  uint32_t *p_snd_id;
 
   result = 0;
   if ( a1 )
   {
-    p_snd_id_54 = &Snd_str_cue_work_mb[0].snd_id_54;
-    while ( !*((_WORD *)p_snd_id_54 - 7) || *p_snd_id_54 != a1 )
+    p_snd_id = &Snd_str_cue_work_mb[0].snd_id_54;
+    while ( !*((uint16_t *)p_snd_id - 7) || *p_snd_id != a1 )
     {
-      p_snd_id_54 += 0x17;
+      p_snd_id += 0x17;
       result = (SND_STR *)((char *)result + 1);
-      if ( (int)p_snd_id_54 >= (int)dword_E7B87C )
+      if ( (int)p_snd_id >= (int)dword_E7B87C )
         return 0;
     }
-    return &Snd_str_cue_work_mb[(_DWORD)result];
+    return &Snd_str_cue_work_mb[(uint32_t)result];
   }
   return result;
 }
-// E7B87C: using guessed type uint32_t dword_E7B87C[5];
 
 //======================================================================
 // Snd_search_str_work_str_no_mb
@@ -44,7 +43,7 @@ SND_STR *__cdecl Snd_search_str_work_snd_id(int a1)
 // 1.1.0 FO: 0x005788A0 | RVA: 0x005794A0 | VA: 0x009794A0 | code: same
 // called by: Snd_get_play_type, Snd_str_pronounce_ck_type, Snd_str_reset_pan_type, str_type_sub, noxref_579FE0
 //======================================================================
-SND_STR *__cdecl Snd_search_str_work_str_no_mb(int a1)
+SND_STR *Snd_search_str_work_str_no_mb(int a1)
 {
   return &Snd_str_cue_work_mb[a1];
 }
@@ -55,12 +54,12 @@ SND_STR *__cdecl Snd_search_str_work_str_no_mb(int a1)
 // 1.1.0 FO: 0x005788C0 | RVA: 0x005794C0 | VA: 0x009794C0 | code: same
 // called by: str_player_ready
 //======================================================================
-BOOL __cdecl XAudio2_XACTSTR_IsInited(SND_STR *a1)
+BOOL XAudio2_XACTSTR_IsInited(SND_STR *sndStr)
 {
-  uint32_t xact_str_idx_4; // eax
+  uint32_t xact_str_idx;
 
-  xact_str_idx_4 = a1->xact_str_idx_4;
-  return g_xact_str_mb[xact_str_idx_4].FileData_24 && g_xact_str_mb[xact_str_idx_4].SoundBank_28;
+  xact_str_idx = sndStr->xact_str_idx_4;
+  return g_xact_str_mb[xact_str_idx].FileData_24 && g_xact_str_mb[xact_str_idx].SoundBank_28;
 }
 
 //======================================================================
@@ -69,18 +68,19 @@ BOOL __cdecl XAudio2_XACTSTR_IsInited(SND_STR *a1)
 // 1.1.0 FO: 0x00578900 | RVA: 0x00579500 | VA: 0x00979500 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: cb_audio_frame
+// call: __thiscall
 //======================================================================
-void __thiscall UpdateAudioCueStates(void *this)
+void UpdateAudioCueStates(void *this)
 {
-  uint32_t *v1; // esi
-  unsigned int State; // eax
+  uint32_t *v1;
+  uint32_t State;
 
   if ( !this && !dword_E7B6B0 )
   {
     v1 = &Snd_str_cue_work_mb[0].field_1C;
     do
     {
-      if ( *((_WORD *)v1 + 0x15) )
+      if ( *((uint16_t *)v1 + 0x15) )
       {
         if ( *v1 )
         {
@@ -98,8 +98,6 @@ void __thiscall UpdateAudioCueStates(void *this)
     while ( (int)v1 < (int)dword_E7B844 );
   }
 }
-// E7B6B0: using guessed type int dword_E7B6B0;
-// E7B844: using guessed type uint32_t dword_E7B844[10];
 
 //======================================================================
 // CheckSoundCueActive
@@ -110,18 +108,17 @@ void __thiscall UpdateAudioCueStates(void *this)
 //======================================================================
 int CheckSoundCueActive()
 {
-  uint16_t *p_be_flag_46; // eax
+  uint16_t *p_be_flag;
 
-  p_be_flag_46 = &Snd_str_cue_work_mb[0].be_flag_46;
-  while ( !*p_be_flag_46 )
+  p_be_flag = &Snd_str_cue_work_mb[0].be_flag_46;
+  while ( !*p_be_flag )
   {
-    p_be_flag_46 += 0x2E;
-    if ( (int)p_be_flag_46 >= (int)word_E7B86E )
+    p_be_flag += 0x2E;
+    if ( (int)p_be_flag >= (int)word_E7B86E )
       return 0;
   }
   return 1;
 }
-// E7B86E: using guessed type uint16_t word_E7B86E[7];
 
 //======================================================================
 // Snd_str_updateAll_5781E0
@@ -156,27 +153,26 @@ void Snd_str_updateAll_5781E0()
 //======================================================================
 void LoadXACTAudioFiles()
 {
-  SND_XACT_STR *v0; // edi
-  const char **v1; // esi
-  IXACT3WaveBank **v2; // [esp-10h] [ebp-A0h]
-  DVDFileInfo v3; // [esp+8h] [ebp-88h] BYREF
-  DVDFileInfo v4; // [esp+4Ch] [ebp-44h] BYREF
+  SND_XACT_STR *pSoundStruct;
+  const char **v1;
+  IXACT3WaveBank **v2;
+  DVDFileInfo v3;
+  DVDFileInfo v4;
 
-  v0 = g_xact_str_mb;
+  pSoundStruct = g_xact_str_mb;
   v1 = (const char **)off_82DA94;
   do
   {
-    LFS_OpenFile(v1[0xFFFFFFFF], &v4);
+    LFS_OpenFile(v1[-1], &v4);
     LFS_OpenFile(*v1, &v3);
-    CreateStreamingWaveBank((IXACT3Engine *)&v4, &v0->Params_0, v2);
-    Sound_LoadSoundBank(&v3, v0);
+    CreateStreamingWaveBank((IXACT3Engine *)&v4, &pSoundStruct->Params_0, v2);
+    Sound_LoadSoundBank(&v3, pSoundStruct);
     v1 += 2;
-    ++v0;
+    ++pSoundStruct;
   }
   while ( (int)v1 < (int)&unk_82DAA4 );
 }
 // 579636: variable 'v2' is possibly undefined
-// 82DA94: using guessed type char *off_82DA94[3];
 
 //======================================================================
 // Snd_findCueByParams
@@ -184,14 +180,14 @@ void LoadXACTAudioFiles()
 // 1.1.0 FO: 0x00578A80 | RVA: 0x00579680 | VA: 0x00979680 | code: same
 // called by: nobody found
 //======================================================================
-uint32_t __cdecl Snd_findCueByParams(int a1, int a2, int a3)
+uint32_t Snd_findCueByParams(int a1, int a2, int a3)
 {
-  int index; // ecx
-  uint32_t *pCueWork; // eax
+  int index;
+  uint32_t *pCueWork;
 
   index = 0;
   pCueWork = &Snd_str_cue_work_mb[0].xact_cue_idx_8;
-  while ( pCueWork[0xFFFFFFFF] != a2 || *pCueWork != a3 || pCueWork[0x13] != a1 )
+  while ( pCueWork[-1] != a2 || *pCueWork != a3 || pCueWork[0x13] != a1 )
   {
     pCueWork += 0x17;
     ++index;
@@ -200,7 +196,6 @@ uint32_t __cdecl Snd_findCueByParams(int a1, int a2, int a3)
   }
   return Snd_str_cue_work_mb[index].field_28;
 }
-// E7B830: using guessed type uint32_t dword_E7B830;
 
 //======================================================================
 // uses_Stop_578300
@@ -211,40 +206,40 @@ uint32_t __cdecl Snd_findCueByParams(int a1, int a2, int a3)
 //======================================================================
 HRESULT uses_Stop_578300()
 {
-  int v0; // edi
-  uint16_t *p_be_flag_46; // esi
-  HRESULT result; // eax
+  int v0;
+  uint16_t *p_be_flag;
+  HRESULT result;
 
   v0 = 0;
-  p_be_flag_46 = &Snd_str_cue_work_mb[0].be_flag_46;
+  p_be_flag = &Snd_str_cue_work_mb[0].be_flag_46;
   do
   {
-    if ( (*(_BYTE *)p_be_flag_46 & 0x10) != 0 )
+    if ( (*(uint8_t *)p_be_flag & 0x10) != 0 )
     {
-      result = g_xact_str_mb[*(_DWORD *)(p_be_flag_46 - 0x21)].SoundBank_28->Stop(
-                 g_xact_str_mb[*(_DWORD *)(p_be_flag_46 - 0x21)].SoundBank_28,
-                 p_be_flag_46[0xFFFFFFE1],
+      result = g_xact_str_mb[*(uint32_t *)(p_be_flag - 0x21)].SoundBank_28->Stop(
+                 g_xact_str_mb[*(uint32_t *)(p_be_flag - 0x21)].SoundBank_28,
+                 p_be_flag[-31],
                  0);
-      *p_be_flag_46 &= ~0x10u;
-      *((_BYTE *)p_be_flag_46 + 2) = 4;
-      *(_DWORD *)(p_be_flag_46 + 0xFFFFFFF1) = 1;
-      *(_DWORD *)(p_be_flag_46 + 0xFFFFFFEF) = v0;
+      *p_be_flag &= ~0x10u;
+      *((uint8_t *)p_be_flag + 2) = 4;
+      *(uint32_t *)(p_be_flag + 0xFFFFFFF1) = 1;
+      *(uint32_t *)(p_be_flag + 0xFFFFFFEF) = v0;
     }
-    p_be_flag_46 += 0x2E;
+    p_be_flag += 0x2E;
     ++v0;
   }
-  while ( (int)p_be_flag_46 < (int)word_E7B86E );
+  while ( (int)p_be_flag < (int)word_E7B86E );
   return result;
 }
-// E7B86E: using guessed type uint16_t word_E7B86E[7];
 
 //======================================================================
 // noxref_579750
 // FO: 0x00577770 | RVA: 0x00578370 | VA: 0x00978370 | address: VERIFIED
 // 1.1.0 FO: 0x00578B50 | RVA: 0x00579750 | VA: 0x00979750 | code: same
 // called by: nobody found
+// call: SND_STR *__usercall noxref_579750@<eax>(SND_STR *result@<eax>)
 //======================================================================
-SND_STR *__usercall noxref_579750@<eax>(SND_STR *result@<eax>)
+SND_STR *noxref_579750(SND_STR *result)
 {
   result->req_flag_18 &= ~1u;
   result->be_flag_46 |= 4u;
@@ -258,30 +253,30 @@ SND_STR *__usercall noxref_579750@<eax>(SND_STR *result@<eax>)
 // 1.1.0 FO: 0x00579270 | RVA: 0x00579E70 | VA: 0x00979E70 | code: same
 // called by: Snd_str_ax_voice_play, Snd_stream_player, noxref_5798A0
 //======================================================================
-int __cdecl Snd_str_work_calc_ax_vol(SND_STR *a1)
+int Snd_str_work_calc_ax_vol(SND_STR *sndStr)
 {
-  int v1; // edx
-  __int16 vol_str_se_4A_high; // cx
-  signed __int16 v3; // ax
-  signed __int16 v4; // ax
-  int result; // eax
+  int v1;
+  int16_t vol_str_se_4A_high;
+  int16_t v3;
+  int16_t v4;
+  int result;
 
-  if ( a1->str_type_50 == 4 )
+  if ( sndStr->str_type_50 == 4 )
   {
-    v1 = (unsigned __int64)(0x81020409LL * Snd_ctrl_work.vol_mas_se_42) >> 0x20;
+    v1 = (uint64_t)(0x81020409LL * Snd_ctrl_work.vol_mas_se_42) >> 0x20;
     vol_str_se_4A_high = SHIBYTE(Snd_ctrl_work.vol_str_se_4A);
   }
   else
   {
-    v1 = (unsigned __int64)(0x81020409LL * Snd_ctrl_work.vol_mas_bgm_40) >> 0x20;
+    v1 = (uint64_t)(0x81020409LL * Snd_ctrl_work.vol_mas_bgm_40) >> 0x20;
     vol_str_se_4A_high = SHIBYTE(Snd_ctrl_work.vol_str_bgm_48);
   }
-  v3 = vol_str_se_4A_high * ((v1 >> 6) + ((unsigned int)v1 >> 0x1F));
-  a1->out_vol_40 = v3;
-  v4 = SHIBYTE(a1->now_vol_4A) * (v3 / 0x7F);
-  a1->out_vol_40 = v4;
+  v3 = vol_str_se_4A_high * ((v1 >> 6) + ((uint32_t)v1 >> 0x1F));
+  sndStr->out_vol_40 = v3;
+  v4 = SHIBYTE(sndStr->now_vol_4A) * (v3 / 0x7F);
+  sndStr->out_vol_40 = v4;
   result = Snd_vol_syn_to_ax(v4 >> 8);
-  a1->ax_vol_3C = result;
+  sndStr->ax_vol_3C = result;
   return result;
 }
 
@@ -293,10 +288,10 @@ int __cdecl Snd_str_work_calc_ax_vol(SND_STR *a1)
 //======================================================================
 void *Snd_str_work_clear()
 {
-  int v0; // edi
-  SND_STR_gamecube *v1; // esi
-  int v2; // ebx
-  void *result; // eax
+  int v0;
+  SND_STR_gamecube *v1;
+  int v2;
+  void *result;
 
   v0 = 0;
   v1 = Snd_str_work;
@@ -318,9 +313,9 @@ void *Snd_str_work_clear()
 // 1.1.0 FO: 0x0057DAC0 | RVA: 0x0057E6C0 | VA: 0x0097E6C0 | code: same
 // called by: Snd_str_req_OG, str_req_sub
 //======================================================================
-SND_STR_gamecube *__cdecl Snd_search_str_work_snd_id_OG(int a1)
+SND_STR_gamecube *Snd_search_str_work_snd_id_OG(int a1)
 {
-  SND_STR_gamecube *result; // eax
+  SND_STR_gamecube *result;
 
   if ( !a1 )
     return 0;

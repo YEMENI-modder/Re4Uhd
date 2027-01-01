@@ -15,8 +15,9 @@ uint32_t dword_85902C[2]; // weak | EXE VA 0x00C557AC (1.1.0: 0x00C5902C) VERIFI
 // 1.1.0 FO: 0x0022B8C0 | RVA: 0x0022C4C0 | VA: 0x0062C4C0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-float *__thiscall clear2Fields_22C390(float *this)
+float *clear2Fields_22C390(float *this)
 {
   *(this + 8) = 0.0;
   *(this + 9) = 0.0;
@@ -28,39 +29,40 @@ float *__thiscall clear2Fields_22C390(float *this)
 // FO: 0x0022B7A0 | RVA: 0x0022C3A0 | VA: 0x0062C3A0 | address: VERIFIED
 // 1.1.0 FO: 0x0022B8D0 | RVA: 0x0022C4D0 | VA: 0x0062C4D0 | code: same
 // called by: AdaResult::move, AdasReport_messageState_3041F0, Event::ExePacket_Fade, Event::Run, Event::RunEvtCancel, Event::SetDiedemoExec, EventMgr::DelEvt, EventMgr::EvtReadExec (+251 more)
+// does: Starts a screen fade from one color to another.
 //======================================================================
-void __cdecl FadeSet(FADE_NO no, uint32_t s_col, uint32_t e_col, uint32_t time, uint32_t z, uint32_t ctrl_flag)
+void FadeSet(FADE_NO no, uint32_t s_col, uint32_t e_col, uint32_t time, uint32_t z, uint32_t ctrl_flag)
 {
-  FADE_WORK *v6; // eax
-  FADE_BE_FLAG v7; // dx
-  GLOBAL_WK *v8; // ecx
-  uint32_t s_col_0; // ecx
+  FADE_WORK *fade;
+  FADE_BE_FLAG v7;
+  GLOBAL_WK *game;
+  uint32_t s_col2;
 
-  v6 = &Fade[no];
+  fade = &Fade[no];
   v7 = FADE_BE_ALIVE;
   if ( (ctrl_flag & 0x80000000) == 0 )
     v7 = FADE_BE_ALIVE|FADE_BE_CONTINUE;
-  v6->be_flg_18 = v7;
+  fade->be_flg_18 = v7;
   if ( (ctrl_flag & 1) != 0 )
-    v6->be_flg_18 |= FADE_BE_SUPER;
+    fade->be_flg_18 |= FADE_BE_SUPER;
   if ( (ctrl_flag & 2) != 0 )
   {
-    v8 = pG;
-    v6->delay_24 = 2.0;
-    v6->delay_24 = 1.0 - v8->deltaTime_70 + 2.0;
+    game = pG;
+    fade->delay_24 = 2.0;
+    fade->delay_24 = 1.0 - game->deltaTime_70 + 2.0;
   }
   else
   {
-    v6->delay_24 = 0.0;
+    fade->delay_24 = 0.0;
   }
-  v6->state_1A = 0;
-  v6->s_col_0 = s_col;
-  v6->e_col_4 = e_col;
-  v6->time_1C = time;
-  v6->cnt_20 = 0.0;
-  s_col_0 = v6->s_col_0;
-  v6->pos_C.z = (float)z;
-  v6->col_8 = s_col_0;
+  fade->state_1A = 0;
+  fade->s_col_0 = s_col;
+  fade->e_col_4 = e_col;
+  fade->time_1C = time;
+  fade->cnt_20 = 0.0;
+  s_col2 = fade->s_col_0;
+  fade->pos_C.z = (float)z;
+  fade->col_8 = s_col2;
 }
 
 //======================================================================
@@ -68,8 +70,9 @@ void __cdecl FadeSet(FADE_NO no, uint32_t s_col, uint32_t e_col, uint32_t time, 
 // FO: 0x0022B860 | RVA: 0x0022C460 | VA: 0x0062C460 | address: VERIFIED
 // 1.1.0 FO: 0x0022B990 | RVA: 0x0022C590 | VA: 0x0062C590 | code: same
 // called by: AdasReport_playState_303D00, Event::RunEvtCancel, Event::SetDiedemoExec, EventMgr::DelEvt, EyeOfAdaResult, MenuTask, MovieBrowser::move, OpeSetOpenTermEnd (+26 more)
+// does: Removes a screen fade at once.
 //======================================================================
-void __cdecl FadeKill(FADE_NO no)
+void FadeKill(FADE_NO no)
 {
   Fade[no].be_flg_18 = 0;
 }
@@ -80,7 +83,7 @@ void __cdecl FadeKill(FADE_NO no)
 // 1.1.0 FO: 0x0022B9B0 | RVA: 0x0022C5B0 | VA: 0x0062C5B0 | code: same
 // called by: systemRestartInit
 //======================================================================
-void __cdecl FadeInit()
+void FadeInit()
 {
   bzero(Fade, 0xA0u);
   Fade[0].pos_C.z = 0.0;
@@ -94,21 +97,22 @@ void __cdecl FadeInit()
 // FO: 0x0022B8C0 | RVA: 0x0022C4C0 | VA: 0x0062C4C0 | address: VERIFIED
 // 1.1.0 FO: 0x0022B9F0 | RVA: 0x0022C5F0 | VA: 0x0062C5F0 | code: same
 // called by: FadeControl
+// call: void __usercall fadeDraw(FADE_WORK *pF@<esi>)
 //======================================================================
-void __usercall fadeDraw(FADE_WORK *pF@<esi>)
+void fadeDraw(FADE_WORK *pF)
 {
-  float b; // [esp+4h] [ebp-90h]
-  float r; // [esp+Ch] [ebp-88h]
-  float n; // [esp+10h] [ebp-84h]
-  float v4; // [esp+18h] [ebp-7Ch]
-  float v5; // [esp+1Ch] [ebp-78h]
-  float v6; // [esp+1Ch] [ebp-78h]
-  float v7; // [esp+1Ch] [ebp-78h]
-  float v8; // [esp+1Ch] [ebp-78h]
-  float v9; // [esp+1Ch] [ebp-78h]
-  float v10; // [esp+1Ch] [ebp-78h]
-  float m[4][4]; // [esp+20h] [ebp-74h] BYREF
-  float v12[3][4]; // [esp+60h] [ebp-34h] BYREF
+  float b;
+  float r;
+  float n;
+  float v4;
+  float v5;
+  float v6;
+  float v7;
+  float v8;
+  float v9;
+  float v10;
+  float m[4][4];
+  float mtx2[3][4];
 
   GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
   GXSetColorUpdate(1);
@@ -116,8 +120,8 @@ void __usercall fadeDraw(FADE_WORK *pF@<esi>)
   b = (float)Rmode.xfbHeight;
   C_MTXOrtho(m, 0.0, b, 0.0, r, 0.0, -10000.0);
   GXSetProjection(m, (GXProjectionType)1);
-  PSMTXIdentity(v12);
-  GXLoadPosMtxImm(v12, 0);
+  PSMTXIdentity(mtx2);
+  GXLoadPosMtxImm(mtx2, 0);
   GXSetCurrentMtx(0);
   GXSetCullMode((GXCullMode)0);
   GXSetZMode(1, (GXCompare)7, 0);
@@ -161,8 +165,9 @@ void __usercall fadeDraw(FADE_WORK *pF@<esi>)
 // FO: 0x0022BCC0 | RVA: 0x0022C8C0 | VA: 0x0062C8C0 | address: VERIFIED
 // 1.1.0 FO: 0x0022BDF0 | RVA: 0x0022C9F0 | VA: 0x0062C9F0 | code: same
 // called by: AdaResult::move, EyeOfAdaResult, MercResult::move, R513_spawnEnemies_3BEE40, SceChapterEnd, SceMissionEnd, SsTermMain::OpeMesMove, cCard::initialize (+7 more)
+// does: Removes all screen fades at once.
 //======================================================================
-void __cdecl FadeKillAll()
+void FadeKillAll()
 {
   Fade[0].be_flg_18 = 0;
   Fade[1].be_flg_18 = 0;
@@ -176,32 +181,32 @@ void __cdecl FadeKillAll()
 // 1.1.0 FO: 0x0022BE20 | RVA: 0x0022CA20 | VA: 0x0062CA20 | code: same
 // called by: WinMain
 //======================================================================
-void __cdecl FadeControl(uint32_t flag)
+void FadeControl(uint32_t flag)
 {
-  GLOBAL_WK *v1; // esi
-  uint32_t *p_time_1C; // edi
-  __int16 v3; // cx
-  double v4; // st6
-  int v5; // ecx
-  double v6; // st5
-  int v7; // ecx
-  double v8; // st4
-  double v9; // st5
-  int v10; // ecx
-  double v11; // st4
-  __int16 v12; // cx
-  int v13; // [esp+Ch] [ebp-8h]
-  int v14; // [esp+Ch] [ebp-8h]
-  int v15; // [esp+Ch] [ebp-8h]
-  int v16; // [esp+Ch] [ebp-8h]
-  int v17; // [esp+Ch] [ebp-8h]
-  float v18; // [esp+10h] [ebp-4h]
+  GLOBAL_WK *game;
+  uint32_t *p_time;
+  int16_t v3;
+  double v4;
+  int v5;
+  double v6;
+  int v7;
+  double v8;
+  double v9;
+  int v10;
+  double v11;
+  int16_t v12;
+  int v13;
+  int v14;
+  int v15;
+  int v16;
+  int v17;
+  float v18;
 
-  v1 = pG;
-  p_time_1C = &Fade[0].time_1C;
+  game = pG;
+  p_time = &Fade[0].time_1C;
   do
   {
-    v3 = *((_WORD *)p_time_1C + 0xFFFFFFFE);
+    v3 = *((uint16_t *)p_time + 0xFFFFFFFE);
     if ( flag )
     {
       if ( (v3 & 4) == 0 )
@@ -213,53 +218,52 @@ void __cdecl FadeControl(uint32_t flag)
     }
     if ( (v3 & 1) != 0 )
     {
-      if ( (double)(int)*p_time_1C <= *((float *)p_time_1C + 1) )
+      if ( (double)(int)*p_time <= *((float *)p_time + 1) )
       {
-        p_time_1C[0xFFFFFFFB] = p_time_1C[0xFFFFFFFA];
+        p_time[-5] = p_time[-6];
         if ( (v3 & 2) != 0 )
           v12 = v3 & 0xFFFE;
         else
           v12 = 0;
-        *((_WORD *)p_time_1C + 0xFFFFFFFE) = v12;
+        *((uint16_t *)p_time + 0xFFFFFFFE) = v12;
       }
       else
       {
-        v18 = *((float *)p_time_1C + 1) / (double)*p_time_1C;
+        v18 = *((float *)p_time + 1) / (double)*p_time;
         v4 = 1.0 - v18;
-        v5 = *((unsigned __int8 *)p_time_1C + 0xFFFFFFE5);
-        v13 = *((unsigned __int8 *)p_time_1C + 0xFFFFFFE9);
-        *((_BYTE *)p_time_1C + 0xFFFFFFEC) = (int)((double)*((unsigned __int8 *)p_time_1C + 0xFFFFFFE8) * v18
-                                                 + (double)*((unsigned __int8 *)p_time_1C + 0xFFFFFFE4) * v4);
+        v5 = *((uint8_t *)p_time + 0xFFFFFFE5);
+        v13 = *((uint8_t *)p_time + 0xFFFFFFE9);
+        *((uint8_t *)p_time + 0xFFFFFFEC) = (int)((double)*((uint8_t *)p_time + 0xFFFFFFE8) * v18
+                                                 + (double)*((uint8_t *)p_time + 0xFFFFFFE4) * v4);
         v6 = (double)v13;
         v14 = v5;
-        v7 = *((unsigned __int8 *)p_time_1C + 0xFFFFFFE6);
+        v7 = *((uint8_t *)p_time + 0xFFFFFFE6);
         v8 = (double)v14;
-        v15 = *((unsigned __int8 *)p_time_1C + 0xFFFFFFEA);
-        *((_BYTE *)p_time_1C + 0xFFFFFFED) = (int)(v6 * v18 + v8 * v4);
+        v15 = *((uint8_t *)p_time + 0xFFFFFFEA);
+        *((uint8_t *)p_time + 0xFFFFFFED) = (int)(v6 * v18 + v8 * v4);
         v9 = (double)v15;
         v16 = v7;
-        v10 = *((unsigned __int8 *)p_time_1C + 0xFFFFFFE7);
+        v10 = *((uint8_t *)p_time + 0xFFFFFFE7);
         v11 = (double)v16 * v4;
-        v17 = *((unsigned __int8 *)p_time_1C + 0xFFFFFFEB);
-        *((_BYTE *)p_time_1C + 0xFFFFFFEE) = (int)(v9 * v18 + v11);
-        *((_BYTE *)p_time_1C + 0xFFFFFFEF) = (int)(v18 * (double)v17 + v4 * (double)v10);
-        if ( *((float *)p_time_1C + 2) <= 0.0 )
-          *((float *)p_time_1C + 1) = v1->deltaTime_70 + *((float *)p_time_1C + 1);
+        v17 = *((uint8_t *)p_time + 0xFFFFFFEB);
+        *((uint8_t *)p_time + 0xFFFFFFEE) = (int)(v9 * v18 + v11);
+        *((uint8_t *)p_time + 0xFFFFFFEF) = (int)(v18 * (double)v17 + v4 * (double)v10);
+        if ( *((float *)p_time + 2) <= 0.0 )
+          *((float *)p_time + 1) = game->deltaTime_70 + *((float *)p_time + 1);
         else
-          *((float *)p_time_1C + 2) = *((float *)p_time_1C + 2) - v1->deltaTime_70;
+          *((float *)p_time + 2) = *((float *)p_time + 2) - game->deltaTime_70;
       }
     }
-    if ( (p_time_1C[0xFFFFFFFF] & 3) != 0 )
+    if ( (p_time[-1] & 3) != 0 )
     {
-      fadeDraw((FADE_WORK *)(p_time_1C - 7));
-      v1 = pG;
+      fadeDraw((FADE_WORK *)(p_time - 7));
+      game = pG;
     }
 LABEL_17:
-    p_time_1C += 0xA;
+    p_time += 0xA;
   }
-  while ( (int)p_time_1C < (int)dword_85902C );
+  while ( (int)p_time < (int)dword_85902C );
 }
-// 85902C: using guessed type uint32_t dword_85902C[2];
 
 //======================================================================
 // dynInit_flt_859010_plusPi_6FD6F0
@@ -272,6 +276,4 @@ void dynInit_flt_859010_plusPi_6FD6F0()
 {
   flt_859010 = flt_806150 + 3.141592741012573;
 }
-// 806150: using guessed type float flt_806150;
-// 859010: using guessed type float flt_859010;
 

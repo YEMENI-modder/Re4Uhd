@@ -10,19 +10,19 @@
 // 1.1.0 FO: 0x00250F20 | RVA: 0x00251B20 | VA: 0x00651B20 | code: same
 // called by: cLight07::move
 //======================================================================
-void __cdecl Light07_Move(cLight07 *pLi)
+void Light07_Move(cLight07 *pLi)
 {
-  cLight_MoveFree *p_MoveFree_78; // esi
-  float v2; // [esp+Ch] [ebp-18h]
-  float v3; // [esp+Ch] [ebp-18h]
-  float v4; // [esp+Ch] [ebp-18h]
-  float v5; // [esp+10h] [ebp-14h]
-  float v6; // [esp+10h] [ebp-14h]
-  float v7; // [esp+10h] [ebp-14h]
-  float v8; // [esp+10h] [ebp-14h]
-  Vec b; // [esp+14h] [ebp-10h] BYREF
+  cLight_MoveFree *p_MoveFree;
+  float cosRet;
+  float sinRet;
+  float v4;
+  float v5;
+  float sinRet2;
+  float cosRet2;
+  float cosRet3;
+  Vec b;
 
-  p_MoveFree_78 = &pLi->MoveFree_78;
+  p_MoveFree = &pLi->MoveFree_78;
   if ( !pLi->Rno0_138 )
   {
     pLi->DispCol_13C = pLi->Col_20;
@@ -33,20 +33,20 @@ void __cdecl Light07_Move(cLight07 *pLi)
   {
 LABEL_5:
     PSVECScale(&pLi->MoveFree_78.Lit07.Speed, &b, pG->deltaTime_70);
-    PSVECAdd((const Vec *)p_MoveFree_78, &b, (Vec *)p_MoveFree_78);
-    p_MoveFree_78->Lit02.Center_0 = LIMIT_ANGLE(p_MoveFree_78->Lit02.Center_0);
+    PSVECAdd((const Vec *)p_MoveFree, &b, (Vec *)p_MoveFree);
+    p_MoveFree->Lit02.Center_0 = LIMIT_ANGLE(p_MoveFree->Lit02.Center_0);
     pLi->MoveFree_78.Lit07.Rot.y = LIMIT_ANGLE(pLi->MoveFree_78.Lit07.Rot.y);
     pLi->MoveFree_78.Lit07.Rot.z = LIMIT_ANGLE(pLi->MoveFree_78.Lit07.Rot.z);
-    v2 = cos(p_MoveFree_78->Lit02.Center_0);
-    v5 = v2;
-    v3 = sin(pLi->MoveFree_78.Lit07.Rot.y);
-    pLi->TypeFree_38.Type05.Pos_0.x = v3 * v5 * 100000.0;
-    v6 = sin(p_MoveFree_78->Lit02.Center_0);
-    pLi->TypeFree_38.Type05.Pos_0.y = v6 * 100000.0;
-    v7 = cos(p_MoveFree_78->Lit02.Center_0);
-    v4 = v7;
-    v8 = cos(pLi->MoveFree_78.Lit07.Rot.y);
-    pLi->TypeFree_38.Type05.Pos_0.z = v8 * v4 * 100000.0;
+    cosRet = cos(p_MoveFree->Lit02.Center_0);
+    v5 = cosRet;
+    sinRet = sin(pLi->MoveFree_78.Lit07.Rot.y);
+    pLi->TypeFree_38.Type05.Pos_0.x = sinRet * v5 * 100000.0;
+    sinRet2 = sin(p_MoveFree->Lit02.Center_0);
+    pLi->TypeFree_38.Type05.Pos_0.y = sinRet2 * 100000.0;
+    cosRet2 = cos(p_MoveFree->Lit02.Center_0);
+    v4 = cosRet2;
+    cosRet3 = cos(pLi->MoveFree_78.Lit07.Rot.y);
+    pLi->TypeFree_38.Type05.Pos_0.z = cosRet3 * v4 * 100000.0;
   }
 }
 
@@ -55,8 +55,9 @@ LABEL_5:
 // FO: 0x00250F50 | RVA: 0x00251B50 | VA: 0x00651B50 | address: VERIFIED
 // 1.1.0 FO: 0x00251080 | RVA: 0x00251C80 | VA: 0x00651C80 | code: same
 // called by: cLightMgr::construct, j_j_cLight07::cLight07
+// call: __thiscall
 //======================================================================
-cLight07 *__thiscall cLight07::cLight07(cLight07 *this)
+cLight07 *cLight07::cLight07(cLight07 *this)
 {
   cLight::cLight(this);
   this->__vftable = &cLight07::`vftable';
@@ -69,8 +70,9 @@ cLight07 *__thiscall cLight07::cLight07(cLight07 *this)
 // 1.1.0 FO: 0x002510A0 | RVA: 0x00251CA0 | VA: 0x00651CA0 | code: same
 // GameCube name: cLight07::~cLight07
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cLight07::cLight07_dtor_0(cLight07 *this)
+void cLight07::cLight07_dtor_0(cLight07 *this)
 {
   this->be_flag_4 &= 0xFFFFF9FE;
   this->__vftable = &cUnit::`vftable';
@@ -82,8 +84,9 @@ void __thiscall cLight07::cLight07_dtor_0(cLight07 *this)
 // 1.1.0 FO: 0x002510C0 | RVA: 0x00251CC0 | VA: 0x00651CC0 | code: same
 // GameCube name: cLight07::~cLight07
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cLight07 *__thiscall cLight07::cLight07_dtor(cLight07 *this, int a2)
+cLight07 *cLight07::cLight07_dtor(cLight07 *this, int a2)
 {
   this->be_flag_4 &= 0xFFFFF9FE;
   this->__vftable = &cUnit::`vftable';
@@ -95,8 +98,9 @@ cLight07 *__thiscall cLight07::cLight07_dtor(cLight07 *this, int a2)
 // FO: 0x00250FB0 | RVA: 0x00251BB0 | VA: 0x00651BB0 | address: VERIFIED
 // 1.1.0 FO: 0x002510E0 | RVA: 0x00251CE0 | VA: 0x00651CE0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cLight07::move(cLight07 *this)
+void cLight07::move(cLight07 *this)
 {
   Light07_Move(this);
 }

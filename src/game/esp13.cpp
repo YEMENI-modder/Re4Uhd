@@ -13,8 +13,9 @@ float flt_857FCC; // weak | EXE VA 0x00C5474C (1.1.0: 0x00C57FCC) VERIFIED
 // FO: 0x001F55F0 | RVA: 0x001F61F0 | VA: 0x005F61F0 | address: VERIFIED
 // 1.1.0 FO: 0x001F5720 | RVA: 0x001F6320 | VA: 0x005F6320 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEsp13 *__thiscall cEsp13::cEsp13(cEsp13 *this)
+cEsp13 *cEsp13::cEsp13(cEsp13 *this)
 {
   cEsp::cEsp(this);
   this->__vftable = &cEsp13::`vftable';
@@ -26,8 +27,9 @@ cEsp13 *__thiscall cEsp13::cEsp13(cEsp13 *this)
 // FO: 0x001F5620 | RVA: 0x001F6220 | VA: 0x005F6220 | address: VERIFIED
 // 1.1.0 FO: 0x001F5750 | RVA: 0x001F6350 | VA: 0x005F6350 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEsp13::move(cEsp13 *this)
+void cEsp13::move(cEsp13 *this)
 {
   if ( cEsp::CommonMove(this) )
   {
@@ -41,8 +43,9 @@ void __thiscall cEsp13::move(cEsp13 *this)
 // FO: 0x001F5650 | RVA: 0x001F6250 | VA: 0x005F6250 | address: VERIFIED
 // 1.1.0 FO: 0x001F5780 | RVA: 0x001F6380 | VA: 0x005F6380 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-BOOL __thiscall cEsp13::SetFreeWork(cEsp13 *this, cEspSeqTbl *pSeq, uint32_t *pRand_seed)
+BOOL cEsp13::SetFreeWork(cEsp13 *this, cEspSeqTbl *pSeq, uint32_t *pRand_seed)
 {
   cLog::err_nullsubver(0, 0, "ESP : Invalid ID 'ESP13' ");
   return 0;
@@ -54,18 +57,18 @@ BOOL __thiscall cEsp13::SetFreeWork(cEsp13 *this, cEspSeqTbl *pSeq, uint32_t *pR
 // 1.1.0 FO: 0x001F57A0 | RVA: 0x001F63A0 | VA: 0x005F63A0 | code: same
 // address taken by: EffSetId
 //======================================================================
-cEsp *__cdecl Esp13_Create()
+cEsp *Esp13_Create()
 {
-  cEsp *v0; // eax
-  cEsp *v1; // esi
+  cEsp *esp;
+  cEsp *esp2;
 
-  v0 = cEsp::operator_new();
-  v1 = v0;
-  if ( !v0 )
+  esp = cEsp::operator_new();
+  esp2 = esp;
+  if ( !esp )
     return 0;
-  cEsp::cEsp(v0);
-  v1->__vftable = &cEsp13::`vftable';
-  return v1;
+  cEsp::cEsp(esp);
+  esp2->__vftable = &cEsp13::`vftable';
+  return esp2;
 }
 
 //======================================================================
@@ -74,8 +77,9 @@ cEsp *__cdecl Esp13_Create()
 // 1.1.0 FO: 0x001F57E0 | RVA: 0x001F63E0 | VA: 0x005F63E0 | code: same
 // GameCube name: cEsp13::~cEsp13
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEsp13 *__thiscall cEsp13::cEsp13_dtor(cEsp13 *this, char a2)
+cEsp13 *cEsp13::cEsp13_dtor(cEsp13 *this, char a2)
 {
   cEsp::cEsp_dtor_0(this);
   if ( (a2 & 1) != 0 )
@@ -94,6 +98,4 @@ void dynInit_flt_857FCC_plusPi_6FD150()
 {
   flt_857FCC = flt_802944 + 3.141592741012573;
 }
-// 802944: using guessed type float flt_802944;
-// 857FCC: using guessed type float flt_857FCC;
 

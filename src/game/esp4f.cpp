@@ -13,8 +13,9 @@ float flt_858050; // weak | EXE VA 0x00C547D0 (1.1.0: 0x00C58050) VERIFIED
 // FO: 0x001FDE70 | RVA: 0x001FEA70 | VA: 0x005FEA70 | address: VERIFIED
 // 1.1.0 FO: 0x001FDFA0 | RVA: 0x001FEBA0 | VA: 0x005FEBA0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEsp4f *__thiscall cEsp4f::cEsp4f(cEsp4f *this)
+cEsp4f *cEsp4f::cEsp4f(cEsp4f *this)
 {
   cEsp::cEsp(this);
   this->__vftable = &cEsp4f::`vftable';
@@ -26,20 +27,21 @@ cEsp4f *__thiscall cEsp4f::cEsp4f(cEsp4f *this)
 // FO: 0x001FDEA0 | RVA: 0x001FEAA0 | VA: 0x005FEAA0 | address: VERIFIED
 // 1.1.0 FO: 0x001FDFD0 | RVA: 0x001FEBD0 | VA: 0x005FEBD0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEsp4f::move(cEsp4f *this)
+void cEsp4f::move(cEsp4f *this)
 {
-  cParts *m_pParts_2C; // eax
-  float y; // ecx
-  float z; // edx
-  Vec dst; // [esp+4h] [ebp-10h] BYREF
+  cParts *pParts;
+  float y;
+  float z;
+  Vec dst;
 
   if ( cEsp::CommonMove(this) )
   {
     if ( !cEsp::AnmMove(this) )
       goto LABEL_7;
-    m_pParts_2C = this->m_pParts_2C;
-    if ( m_pParts_2C == pEffParentWorld )
+    pParts = this->m_pParts_2C;
+    if ( pParts == pEffParentWorld )
     {
       y = this->m_Pos_34.y;
       z = this->m_Pos_34.z;
@@ -49,7 +51,7 @@ void __thiscall cEsp4f::move(cEsp4f *this)
     }
     else
     {
-      PSMTXMultVec(m_pParts_2C->mat_C, &this->m_Pos_34, &dst);
+      PSMTXMultVec(pParts->mat_C, &this->m_Pos_34, &dst);
     }
     if ( EffAreaCheckNo(&dst, this->m_Free.area_no) )
 LABEL_7:
@@ -62,8 +64,9 @@ LABEL_7:
 // FO: 0x001FDF50 | RVA: 0x001FEB50 | VA: 0x005FEB50 | address: VERIFIED
 // 1.1.0 FO: 0x001FE080 | RVA: 0x001FEC80 | VA: 0x005FEC80 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-BOOL __thiscall cEsp4f::SetFreeWork(cEsp4f *this, cEspSeqTbl *pSeq, uint32_t *pRand_seed)
+BOOL cEsp4f::SetFreeWork(cEsp4f *this, cEspSeqTbl *pSeq, uint32_t *pRand_seed)
 {
   this->m_Free.area_no = pSeq->Work8[0];
   return 1;
@@ -75,18 +78,18 @@ BOOL __thiscall cEsp4f::SetFreeWork(cEsp4f *this, cEspSeqTbl *pSeq, uint32_t *pR
 // 1.1.0 FO: 0x001FE0B0 | RVA: 0x001FECB0 | VA: 0x005FECB0 | code: same
 // address taken by: EffSetId
 //======================================================================
-cEsp *__cdecl Esp4f_Create()
+cEsp *Esp4f_Create()
 {
-  cEsp *v0; // eax
-  cEsp *v1; // esi
+  cEsp *esp;
+  cEsp *esp2;
 
-  v0 = cEsp::operator_new();
-  v1 = v0;
-  if ( !v0 )
+  esp = cEsp::operator_new();
+  esp2 = esp;
+  if ( !esp )
     return 0;
-  cEsp::cEsp(v0);
-  v1->__vftable = &cEsp4f::`vftable';
-  return v1;
+  cEsp::cEsp(esp);
+  esp2->__vftable = &cEsp4f::`vftable';
+  return esp2;
 }
 
 //======================================================================
@@ -95,8 +98,9 @@ cEsp *__cdecl Esp4f_Create()
 // 1.1.0 FO: 0x001FE0F0 | RVA: 0x001FECF0 | VA: 0x005FECF0 | code: same
 // GameCube name: cEsp4f::~cEsp4f
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEsp4f *__thiscall cEsp4f::cEsp4f_dtor(cEsp4f *this, char a2)
+cEsp4f *cEsp4f::cEsp4f_dtor(cEsp4f *this, char a2)
 {
   cEsp::cEsp_dtor_0(this);
   if ( (a2 & 1) != 0 )
@@ -115,6 +119,4 @@ void dynInit_flt_858050_plusPi_6FD470()
 {
   flt_858050 = flt_80300C + 3.141592741012573;
 }
-// 80300C: using guessed type float flt_80300C;
-// 858050: using guessed type float flt_858050;
 

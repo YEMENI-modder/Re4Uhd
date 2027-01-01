@@ -17,7 +17,7 @@ float flt_E7D78C; // weak | EXE VA 0x01279F0C (1.1.0: 0x0127D78C) VERIFIED
 // 1.1.0 FO: 0x005A2350 | RVA: 0x005A2F50 | VA: 0x009A2F50 | code: same
 // address taken by: R130Init
 //======================================================================
-void __cdecl R130_bgm_ck_mb()
+void R130_bgm_ck_mb()
 {
   SceSleep(1u);
 }
@@ -30,16 +30,16 @@ void __cdecl R130_bgm_ck_mb()
 //======================================================================
 cObjScr *r130_ThunderFlagOn()
 {
-  cObjScr *ObjPtr; // eax
-  cObjScr *v1; // eax
-  cObjScr *result; // eax
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  cObjScr *result;
 
   ObjPtr = SmdGetObjPtr(0x2B);
   if ( ObjPtr )
     ObjPtr->pModelInfo_15C->color_8C.r = 0xDA;
-  v1 = SmdGetObjPtr(0x2B);
-  if ( v1 )
-    v1->pModelInfo_15C->color_8C.g = 0xF1;
+  scrObj = SmdGetObjPtr(0x2B);
+  if ( scrObj )
+    scrObj->pModelInfo_15C->color_8C.g = 0xF1;
   result = SmdGetObjPtr(0x2B);
   if ( result )
     result->pModelInfo_15C->color_8C.b = 0xFF;
@@ -54,16 +54,16 @@ cObjScr *r130_ThunderFlagOn()
 //======================================================================
 cObjScr *r130_ThunderFlagOff()
 {
-  cObjScr *ObjPtr; // eax
-  cObjScr *v1; // eax
-  cObjScr *result; // eax
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  cObjScr *result;
 
   ObjPtr = SmdGetObjPtr(0x2B);
   if ( ObjPtr )
     ObjPtr->pModelInfo_15C->color_8C.r = 0x18;
-  v1 = SmdGetObjPtr(0x2B);
-  if ( v1 )
-    v1->pModelInfo_15C->color_8C.g = 0x19;
+  scrObj = SmdGetObjPtr(0x2B);
+  if ( scrObj )
+    scrObj->pModelInfo_15C->color_8C.g = 0x19;
   result = SmdGetObjPtr(0x2B);
   if ( result )
     result->pModelInfo_15C->color_8C.b = 0x1A;
@@ -76,16 +76,16 @@ cObjScr *r130_ThunderFlagOff()
 // 1.1.0 FO: 0x005A2440 | RVA: 0x005A3040 | VA: 0x009A3040 | code: same
 // address taken by: R130Init
 //======================================================================
-void __cdecl __noreturn r130_ThunderMove()
+void r130_ThunderMove()
 {
-  int v0; // eax
-  GLOBAL_WK *v1; // ecx
-  double v2; // st7
-  float v3; // [esp+0h] [ebp-8h]
-  float v4; // [esp+0h] [ebp-8h]
-  int v5; // [esp+0h] [ebp-8h]
-  float v6; // [esp+4h] [ebp-4h]
-  float v7; // [esp+4h] [ebp-4h]
+  int v0;
+  GLOBAL_WK *game;
+  double v2;
+  float v3;
+  float deltaTime;
+  int v5;
+  float v6;
+  float v7;
 
   SceSleep(1u);
   v0 = 5 * (Rnd() % 0x1E) + 0x5A;
@@ -95,7 +95,7 @@ void __cdecl __noreturn r130_ThunderMove()
   EffSetToolStateCallBack(0, (uint32_t)r130_ThunderFlagOn, (uint32_t)r130_ThunderFlagOff);
   while ( 1 )
   {
-    v1 = pG;
+    game = pG;
     v3 = pG->deltaTime_70 + 0.0;
     if ( v3 <= (double)v6 )
     {
@@ -104,8 +104,8 @@ void __cdecl __noreturn r130_ThunderMove()
     else
     {
       v2 = v6;
-      v4 = 0.0 - pG->deltaTime_70;
-      if ( v4 < (double)v6 )
+      deltaTime = 0.0 - pG->deltaTime_70;
+      if ( deltaTime < (double)v6 )
       {
         EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 4u, ESP_CORE_FLAG_NO_SUSPEND, 0, 0, 0);
         v5 = 5 * (Rnd() % 0x1E) + 0x5A;
@@ -114,10 +114,10 @@ void __cdecl __noreturn r130_ThunderMove()
           v7 = 1.0 - pG->deltaTime_70 + v7;
         SceSndCallThunder();
         v2 = v7;
-        v1 = pG;
+        game = pG;
       }
     }
-    v6 = v2 - v1->deltaTime_70;
+    v6 = v2 - game->deltaTime_70;
     SceSleep(1u);
   }
 }
@@ -127,38 +127,39 @@ void __cdecl __noreturn r130_ThunderMove()
 // FO: 0x005A1170 | RVA: 0x005A1D70 | VA: 0x009A1D70 | address: VERIFIED
 // 1.1.0 FO: 0x005A2590 | RVA: 0x005A3190 | VA: 0x009A3190 | code: same
 // called by: R130Init
+// call: __stdcall
 //======================================================================
-void __stdcall r130_EmSetChange_mb()
+void r130_EmSetChange_mb()
 {
-  GLOBAL_WK *v0; // eax
-  GLOBAL_WK *v1; // eax
-  GLOBAL_WK *v2; // eax
-  GLOBAL_WK *v3; // eax
+  GLOBAL_WK *game;
+  GLOBAL_WK *game2;
+  GLOBAL_WK *game3;
+  GLOBAL_WK *game4;
 
-  v0 = pG;
+  game = pG;
   pG->Em_list_5410[0x40].flag_4 |= 0x40000000u;
-  v0->Em_list_5410[0x40].be_flag_0 = EM_BE_FLAG_ALIVE;
-  v0->Em_list_5410[0x40].s_pos_C.x = 0xE8AC;
-  v0->Em_list_5410[0x40].set_3 = 0;
-  v0->Em_list_5410[0x40].s_pos_C.y = 0x10B;
-  v0->Em_list_5410[0x40].s_pos_C.z = 0xFABC;
-  v1 = pG;
+  game->Em_list_5410[0x40].be_flag_0 = EM_BE_FLAG_ALIVE;
+  game->Em_list_5410[0x40].s_pos_C.x = 0xE8AC;
+  game->Em_list_5410[0x40].set_3 = 0;
+  game->Em_list_5410[0x40].s_pos_C.y = 0x10B;
+  game->Em_list_5410[0x40].s_pos_C.z = 0xFABC;
+  game2 = pG;
   pG->Em_list_5410[0x41].set_3 = 0;
-  v1->Em_list_5410[0x41].be_flag_0 = EM_BE_FLAG_ALIVE;
-  v1->Em_list_5410[0x41].s_pos_C.x = 0xEA32;
-  v1->Em_list_5410[0x41].s_pos_C.y = 0x18A;
-  v1->Em_list_5410[0x41].s_pos_C.z = 0xF85A;
-  v2 = pG;
+  game2->Em_list_5410[0x41].be_flag_0 = EM_BE_FLAG_ALIVE;
+  game2->Em_list_5410[0x41].s_pos_C.x = 0xEA32;
+  game2->Em_list_5410[0x41].s_pos_C.y = 0x18A;
+  game2->Em_list_5410[0x41].s_pos_C.z = 0xF85A;
+  game3 = pG;
   pG->Em_list_5410[0x3E].s_pos_C.x = 0xE854;
-  v2->Em_list_5410[0x3E].s_pos_C.y = 0x182;
-  v2->Em_list_5410[0x3E].set_3 = 0;
-  v2->Em_list_5410[0x3E].be_flag_0 = EM_BE_FLAG_ALIVE;
-  v2->Em_list_5410[0x3E].s_pos_C.z = 0xF5C8;
-  v3 = pG;
+  game3->Em_list_5410[0x3E].s_pos_C.y = 0x182;
+  game3->Em_list_5410[0x3E].set_3 = 0;
+  game3->Em_list_5410[0x3E].be_flag_0 = EM_BE_FLAG_ALIVE;
+  game3->Em_list_5410[0x3E].s_pos_C.z = 0xF5C8;
+  game4 = pG;
   pG->Em_list_5410[0x3F].set_3 = 0;
-  v3->Em_list_5410[0x3F].be_flag_0 = EM_BE_FLAG_ALIVE;
-  *(_DWORD *)&v3->Em_list_5410[0x3F].s_pos_C.x = 0x177E6D8;
-  v3->Em_list_5410[0x3F].s_pos_C.z = 0xF48C;
+  game4->Em_list_5410[0x3F].be_flag_0 = EM_BE_FLAG_ALIVE;
+  *(uint32_t *)&game4->Em_list_5410[0x3F].s_pos_C.x = 0x177E6D8;
+  game4->Em_list_5410[0x3F].s_pos_C.z = 0xF48C;
 }
 
 //======================================================================
@@ -167,23 +168,23 @@ void __stdcall r130_EmSetChange_mb()
 // 1.1.0 FO: 0x005A26A0 | RVA: 0x005A32A0 | VA: 0x009A32A0 | code: same
 // address taken by: R130Init
 //======================================================================
-void __cdecl R130EventS00_mb()
+void R130EventS00_mb()
 {
-  GLOBAL_WK *v0; // eax
-  Vec ang; // [esp+Ch] [ebp-1Ch] BYREF
-  Vec pos; // [esp+18h] [ebp-10h] BYREF
+  GLOBAL_WK *game;
+  Vec ang;
+  Vec pos;
 
   FadeSet(FADE_NO_SCENARIO, 0, 0xFF000000, 0, 0, 0);
   SceSleep(1u);
   pG->Flags_SYSTEM_0_54 |= SYS_SCREEN_STOP;
   pG->Flags_STATUS_1_5020[0] |= STA_CAMERA_SET_ROOM;
-  v0 = pG;
+  game = pG;
   if ( (pG->Flags_SYSTEM_0_54 & SYS_START_EVT_SKIP) == 0 )
   {
     EventMgr::EvtReadExec(&EvtMgr, "event/evd/r11bs00.evd", 0, 4u);
-    v0 = pG;
+    game = pG;
   }
-  v0->Flags_SYSTEM_0_54 &= ~SYS_SCREEN_STOP;
+  game->Flags_SYSTEM_0_54 &= ~SYS_SCREEN_STOP;
   pG->Flags_STATUS_1_5020[0] &= ~STA_CAMERA_SET_ROOM;
   pos.x = 0.0;
   pos.y = 0.0;
@@ -201,26 +202,26 @@ void __cdecl R130EventS00_mb()
 // 1.1.0 FO: 0x005A27A0 | RVA: 0x005A33A0 | VA: 0x009A33A0 | code: same
 // address taken by: R130Init
 //======================================================================
-void __cdecl Evt_R130S00_Func(Event *pEvent)
+void Evt_R130S00_Func(Event *pEvent)
 {
-  Event *v1; // esi
-  uint32_t FuncType_F0; // eax
-  uint32_t v3; // eax
-  bool v4; // al
-  int invisibleFactor; // [esp+0h] [ebp-10h]
-  float NowFrame_98; // [esp+Ch] [ebp-4h] BYREF
+  Event *event;
+  uint32_t FuncType;
+  uint32_t v3;
+  bool flag;
+  int invisibleFactor;
+  float NowFrame;
 
-  v1 = pEvent;
-  FuncType_F0 = pEvent->FuncType_F0;
-  if ( FuncType_F0 )
+  event = pEvent;
+  FuncType = pEvent->FuncType_F0;
+  if ( FuncType )
   {
-    v3 = FuncType_F0 - 1;
+    v3 = FuncType - 1;
     if ( v3 )
     {
       if ( v3 == 1 )
       {
         pEvent = (Event *)0xFF000000;
-        NowFrame_98 = 0.0;
+        NowFrame = 0.0;
         FadeSet(FADE_NO_SCENARIO, 0, 0xFF000000, 0, 0, 0);
         SetSstAddAreaFlag(0);
         SmdSetTrans(0x7C, 1);
@@ -229,58 +230,58 @@ void __cdecl Evt_R130S00_Func(Event *pEvent)
     else
     {
       SetSstAddAreaFlag(2u);
-      switch ( v1->NowCut_A0 )
+      switch ( event->NowCut_A0 )
       {
         case 0:
-          NowFrame_98 = v1->NowFrame_98;
-          if ( FixedFrame::operator==(&NowFrame_98, 0) )
+          NowFrame = event->NowFrame_98;
+          if ( FixedFrame::operator==(&NowFrame, 0) )
           {
             FadeSet_0(2, 0x1Eu, 0);
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0000", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "pl0000", 0, 0) )
               pEvent->be_flag_4 &= ~0x1000000u;
           }
-          NowFrame_98 = v1->NowFrame_98;
-          if ( FixedFrame::operator>=(&NowFrame_98, 2) && !dword_E7D788 )
+          NowFrame = event->NowFrame_98;
+          if ( FixedFrame::operator>=(&NowFrame, 2) && !dword_E7D788 )
           {
             FadeSet_0(1, 0xAu, 0);
             dword_E7D788 = 1;
           }
           break;
         case 2:
-          NowFrame_98 = v1->NowFrame_98;
-          v4 = FixedFrame::operator==(&NowFrame_98, 0x84);
+          NowFrame = event->NowFrame_98;
+          flag = FixedFrame::operator==(&NowFrame, 0x84);
           goto LABEL_18;
         case 3:
           invisibleFactor = 0x55;
           goto LABEL_17;
         case 4:
-          NowFrame_98 = v1->NowFrame_98;
-          v4 = FixedFrame::operator==(&NowFrame_98, 0x26);
+          NowFrame = event->NowFrame_98;
+          flag = FixedFrame::operator==(&NowFrame, 0x26);
           goto LABEL_18;
         case 5:
-          NowFrame_98 = v1->NowFrame_98;
-          v4 = FixedFrame::operator==(&NowFrame_98, 0x5D);
+          NowFrame = event->NowFrame_98;
+          flag = FixedFrame::operator==(&NowFrame, 0x5D);
           goto LABEL_18;
         case 8:
           SetNearClipDist(10.0);
           invisibleFactor = 0x68;
 LABEL_17:
-          NowFrame_98 = v1->NowFrame_98;
-          v4 = FixedFrame::operator==(&NowFrame_98, invisibleFactor);
+          NowFrame = event->NowFrame_98;
+          flag = FixedFrame::operator==(&NowFrame, invisibleFactor);
 LABEL_18:
-          if ( v4 )
+          if ( flag )
             EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 0xBu, ESP_CORE_FLAG_NO_SUSPEND, 0, 0, 0);
           break;
         default:
           break;
       }
-      switch ( v1->NowCut_A0 )
+      switch ( event->NowCut_A0 )
       {
         case 6:
-          NowFrame_98 = v1->NowFrame_98;
-          if ( FixedFrame::operator==(&NowFrame_98, 0) )
+          NowFrame = event->NowFrame_98;
+          if ( FixedFrame::operator==(&NowFrame, 0) )
           {
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0000", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "pl0000", 0, 0) )
             {
               TexRenderModSet(
                 (cModel *)pEvent,
@@ -338,10 +339,10 @@ LABEL_18:
           }
           break;
         case 7:
-          NowFrame_98 = v1->NowFrame_98;
-          if ( FixedFrame::operator==(&NowFrame_98, 0) )
+          NowFrame = event->NowFrame_98;
+          if ( FixedFrame::operator==(&NowFrame, 0) )
           {
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0000", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "pl0000", 0, 0) )
             {
               TexRenderModSet(
                 (cModel *)pEvent,
@@ -399,10 +400,10 @@ LABEL_18:
           }
           break;
         case 8:
-          NowFrame_98 = v1->NowFrame_98;
-          if ( FixedFrame::operator==(&NowFrame_98, 0) )
+          NowFrame = event->NowFrame_98;
+          if ( FixedFrame::operator==(&NowFrame, 0) )
           {
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0000", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "pl0000", 0, 0) )
             {
               TexRenderModSet(
                 (cModel *)pEvent,
@@ -471,10 +472,10 @@ LABEL_18:
           }
           break;
         default:
-          NowFrame_98 = v1->NowFrame_98;
-          if ( FixedFrame::operator==(&NowFrame_98, 0) )
+          NowFrame = event->NowFrame_98;
+          if ( FixedFrame::operator==(&NowFrame, 0) )
           {
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0000", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "pl0000", 0, 0) )
             {
               TexRenderModRes((cModel *)pEvent, 6u);
               TexRenderModRes((cModel *)pEvent, 7u);
@@ -491,10 +492,10 @@ LABEL_18:
       }
       if ( pG->subCostume_4FCB == 1 )
       {
-        NowFrame_98 = v1->NowFrame_98;
-        if ( FixedFrame::operator==(&NowFrame_98, 0) )
+        NowFrame = event->NowFrame_98;
+        if ( FixedFrame::operator==(&NowFrame, 0) )
         {
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0000", 0, 0) )
+          if ( Event::GetMod(event, (uint32_t *)&pEvent, "pl0000", 0, 0) )
           {
             ModelInfoSetTrans((cModel *)pEvent, 7u, 0);
             ModelInfoSetTrans((cModel *)pEvent, 8u, 0);
@@ -508,7 +509,6 @@ LABEL_18:
     SmdSetTrans(0x7C, 0);
   }
 }
-// E7D788: using guessed type int dword_E7D788;
 
 //======================================================================
 // r130_bort_pos_chk_mb
@@ -516,34 +516,34 @@ LABEL_18:
 // 1.1.0 FO: 0x005A3260 | RVA: 0x005A3E60 | VA: 0x009A3E60 | code: same
 // address taken by: R130Init
 //======================================================================
-void __cdecl __noreturn r130_bort_pos_chk_mb()
+void r130_bort_pos_chk_mb()
 {
-  GLOBAL_WK *v0; // ecx
-  bool v1; // bl
-  cEm *em_0x3C_24; // eax
-  double v3; // st7
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  float x; // [esp+8h] [ebp-10h]
-  float z; // [esp+10h] [ebp-8h]
-  float v7; // [esp+14h] [ebp-4h]
-  float v8; // [esp+14h] [ebp-4h]
+  GLOBAL_WK *game;
+  bool flag;
+  cEm *em_0x3C;
+  double v3;
+  ROOM_SAVE_DATA *RoomSavePtr;
+  float x;
+  float z;
+  float v7;
+  float v8;
 
-  v0 = pG;
-  v1 = (pG->Flags_STATUS_1_5020[0] & STA_PL_BOAT) != 0;
+  game = pG;
+  flag = (pG->Flags_STATUS_1_5020[0] & STA_PL_BOAT) != 0;
   while ( 1 )
   {
-    if ( v1 )
+    if ( flag )
     {
-      if ( (v0->Flags_STATUS_1_5020[0] & STA_PL_BOAT) == 0 )
+      if ( (game->Flags_STATUS_1_5020[0] & STA_PL_BOAT) == 0 )
       {
-        em_0x3C_24 = g_R130_work->em_0x3C_24;
-        x = em_0x3C_24->pos_94.x;
-        z = em_0x3C_24->pos_94.z;
-        v1 = 0;
+        em_0x3C = g_R130_work->em_0x3C_24;
+        x = em_0x3C->pos_94.x;
+        z = em_0x3C->pos_94.z;
+        flag = 0;
         v7 = (x - -49902.0) * (x - -49902.0) + (z - 22743.0) * (z - 22743.0);
         v3 = v7;
         v8 = (z - 148628.0) * (z - 148628.0) + (x - 126064.0) * (x - 126064.0);
-        RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, v0->curRoomId_4FAC);
+        RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, game->curRoomId_4FAC);
         if ( v8 <= v3 )
           RoomSavePtr->save_flg_4[0] &= ~0x20000000u;
         else
@@ -552,10 +552,10 @@ void __cdecl __noreturn r130_bort_pos_chk_mb()
     }
     else
     {
-      v1 = (v0->Flags_STATUS_1_5020[0] & STA_PL_BOAT) != 0;
+      flag = (game->Flags_STATUS_1_5020[0] & STA_PL_BOAT) != 0;
     }
     SceSleep(1u);
-    v0 = pG;
+    game = pG;
   }
 }
 
@@ -565,18 +565,18 @@ void __cdecl __noreturn r130_bort_pos_chk_mb()
 // 1.1.0 FO: 0x005A33A0 | RVA: 0x005A3FA0 | VA: 0x009A3FA0 | code: same
 // address taken by: prologSt1
 //======================================================================
-void __cdecl R130Init()
+void R130Init()
 {
-  GLOBAL_WK *v0; // esi
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  GLOBAL_WK *v2; // eax
-  ROOM_SAVE_DATA *v3; // eax
-  cObj1c *v4; // eax
-  cObj1c *v5; // eax
-  cObj1c *v6; // eax
-  cObj1c *v7; // eax
-  Vec pos; // [esp+0h] [ebp-1Ch] BYREF
-  Vec ang; // [esp+Ch] [ebp-10h] BYREF
+  GLOBAL_WK *game;
+  ROOM_SAVE_DATA *RoomSavePtr;
+  GLOBAL_WK *game2;
+  ROOM_SAVE_DATA *roomSave;
+  cObj1c *obj1c;
+  cObj1c *obj1c2;
+  cObj1c *obj1c3;
+  cObj1c *obj1c4;
+  Vec pos;
+  Vec ang;
 
   dword_E7D788 = 0;
   SceExec(0x14u, r130_bort_pos_chk_mb, 0, 0, SCE_PRIO_2, 0);
@@ -595,23 +595,23 @@ void __cdecl R130Init()
   pG->Flags_STATUS_1_5020[0] |= STA_ROOM_RAIN;
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x80000000) != 0 )
     SceExec(0x14u, R130_bgm_ck_mb, 0, 0, SCE_PRIO_2, 0);
-  v0 = pG;
+  game = pG;
   pG->Em_list_5410[0x3C].set_3 = 0;
   g_R130_work->em_0x3C_24 = EmSetFromList2(0x3Cu, 0);
-  v0->Em_list_5410[0x3C].set_3 = 1;
+  game->Em_list_5410[0x3C].set_3 = 1;
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x80000000) == 0 )
   {
     RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
     RoomSavePtr->save_flg_4[0] |= 0x80000000;
     SceExec(0x14u, R130EventS00_mb, 0, 0, SCE_PRIO_2, 0);
   }
-  v2 = pG;
-  if ( pG->prevRoomId_4FB0 == 0x11A )
+  game2 = pG;
+  if ( pG->prevRoomId_4FB0 == ROOM_R11A )
   {
-    v3 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-    v3->save_flg_4[0] |= 0x40000000u;
+    roomSave = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
+    roomSave->save_flg_4[0] |= 0x40000000u;
     r130_EmSetChange_mb();
-    v2 = pG;
+    game2 = pG;
   }
   pos.x = 60782.0;
   pos.y = -1300.0;
@@ -619,18 +619,18 @@ void __cdecl R130Init()
   ang.x = 0.0;
   ang.y = 0.0;
   ang.z = 0.0;
-  v4 = SetFloatIsland(
-         (cModelData *)((char *)v2->pRoom_40 + v2->pRoom_40[0x1F]),
-         (uint32_t)v2->pRoom_40 + v2->pRoom_40[0x20],
+  obj1c = SetFloatIsland(
+         (cModelData *)((char *)game2->pRoom_40 + game2->pRoom_40[0x1F]),
+         (uint32_t)game2->pRoom_40 + game2->pRoom_40[0x20],
          &pos,
          &ang);
-  if ( v4 )
+  if ( obj1c )
   {
-    v4->scale_AC.x = 1.5;
-    v4->scale_AC.y = 1.5;
-    v4->scale_AC.z = 1.5;
+    obj1c->scale_AC.x = 1.5;
+    obj1c->scale_AC.y = 1.5;
+    obj1c->scale_AC.z = 1.5;
     cObj1c::setMotion(
-      v4,
+      obj1c,
       (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x21]),
       (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x22]),
       (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x23]),
@@ -642,18 +642,18 @@ void __cdecl R130Init()
   ang.x = 0.0;
   ang.y = 3.1415927;
   ang.z = 0.0;
-  v5 = SetFloatIsland(
+  obj1c2 = SetFloatIsland(
          (cModelData *)((char *)pG->pRoom_40 + pG->pRoom_40[0x1F]),
          (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x20],
          &pos,
          &ang);
-  if ( v5 )
+  if ( obj1c2 )
   {
-    v5->scale_AC.x = 2.0;
-    v5->scale_AC.y = 2.0;
-    v5->scale_AC.z = 2.0;
+    obj1c2->scale_AC.x = 2.0;
+    obj1c2->scale_AC.y = 2.0;
+    obj1c2->scale_AC.z = 2.0;
     cObj1c::setMotion(
-      v5,
+      obj1c2,
       (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x21]),
       (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x22]),
       (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x23]),
@@ -665,18 +665,18 @@ void __cdecl R130Init()
   ang.x = 0.0;
   ang.y = 1.5707964;
   ang.z = 0.0;
-  v6 = SetFloatIsland(
+  obj1c3 = SetFloatIsland(
          (cModelData *)((char *)pG->pRoom_40 + pG->pRoom_40[0x1F]),
          (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x20],
          &pos,
          &ang);
-  if ( v6 )
+  if ( obj1c3 )
   {
-    v6->scale_AC.x = 1.7;
-    v6->scale_AC.y = 1.7;
-    v6->scale_AC.z = 1.7;
+    obj1c3->scale_AC.x = 1.7;
+    obj1c3->scale_AC.y = 1.7;
+    obj1c3->scale_AC.z = 1.7;
     cObj1c::setMotion(
-      v6,
+      obj1c3,
       (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x21]),
       (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x22]),
       (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x23]),
@@ -688,18 +688,18 @@ void __cdecl R130Init()
   ang.x = 0.0;
   ang.y = 0.78539819;
   ang.z = 0.0;
-  v7 = SetFloatIsland(
+  obj1c4 = SetFloatIsland(
          (cModelData *)((char *)pG->pRoom_40 + pG->pRoom_40[0x1F]),
          (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x20],
          &pos,
          &ang);
-  if ( v7 )
+  if ( obj1c4 )
   {
-    v7->scale_AC.x = 1.5;
-    v7->scale_AC.y = 1.5;
-    v7->scale_AC.z = 1.5;
+    obj1c4->scale_AC.x = 1.5;
+    obj1c4->scale_AC.y = 1.5;
+    obj1c4->scale_AC.z = 1.5;
     cObj1c::setMotion(
-      v7,
+      obj1c4,
       (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x21]),
       (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x22]),
       (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x23]),
@@ -709,7 +709,6 @@ void __cdecl R130Init()
   TexRenderInit(&g_R130_work->texRenderMgr_2C, 0xE0u, (RTX_REPTYPE)2);
   FlrAtSetDefVal(0, 0, 3u);
 }
-// E7D788: using guessed type int dword_E7D788;
 
 //======================================================================
 // dynInit_flt_E7D78C_plusPi_702840
@@ -722,6 +721,4 @@ void dynInit_flt_E7D78C_plusPi_702840()
 {
   flt_E7D78C = flt_82E4B4 + 3.141592741012573;
 }
-// 82E4B4: using guessed type float flt_82E4B4;
-// E7D78C: using guessed type float flt_E7D78C;
 

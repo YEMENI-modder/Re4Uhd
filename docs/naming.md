@@ -14,6 +14,12 @@
 
 The `gamecube_name` column has the name from the GameCube debug build for 9,314 functions, and those names are Capcom's. The parameter types inside `gamecube_symbol` were inferred by the authors of that repository, so do not treat them as evidence.
 
+## Local variables and arguments
+
+Names such as `player`, `dmg` or `bulletNumTotalRet` were made by a script from what the variable is read from. They are not original names. `...Ret` means "what that function returned", and a number at the end (`id2`) only avoids repeating a name. About 32,500 variables are still called `vN`, because the code does not say what they are: most of them are steps of a calculation.
+
+`// does:` lines are written here from reading the code. They are not comments from Capcom.
+
 ## Suffixes
 
 | Form | Meaning |

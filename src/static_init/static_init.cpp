@@ -508,8 +508,6 @@ void dynInit_flt_84F544_plusPi_6FBE50()
 {
   flt_84F544 = flt_7F3334 + 3.141592741012573;
 }
-// 7F3334: using guessed type float flt_7F3334;
-// 84F544: using guessed type float flt_84F544;
 
 //======================================================================
 // dynInit_flt_850164_plusPi_6FBE70
@@ -522,8 +520,6 @@ void dynInit_flt_850164_plusPi_6FBE70()
 {
   flt_850164 = flt_7F335C + 3.141592741012573;
 }
-// 7F335C: using guessed type float flt_7F335C;
-// 850164: using guessed type float flt_850164;
 
 //======================================================================
 // dynInit_flt_850170_plusPi_6FBE90
@@ -536,8 +532,6 @@ void dynInit_flt_850170_plusPi_6FBE90()
 {
   flt_850170 = flt_7F3850 + 3.141592741012573;
 }
-// 7F3850: using guessed type float flt_7F3850;
-// 850170: using guessed type float flt_850170;
 
 //======================================================================
 // dynInit_flt_850178_plusPi_6FBEB0
@@ -550,8 +544,6 @@ void dynInit_flt_850178_plusPi_6FBEB0()
 {
   flt_850178 = flt_7F38F4 + 3.141592741012573;
 }
-// 7F38F4: using guessed type float flt_7F38F4;
-// 850178: using guessed type float flt_850178;
 
 //======================================================================
 // dynInit_flt_850274_plusPi_6FC5B0
@@ -564,8 +556,6 @@ void dynInit_flt_850274_plusPi_6FC5B0()
 {
   flt_850274 = flt_7F960C + 3.141592741012573;
 }
-// 7F960C: using guessed type float flt_7F960C;
-// 850274: using guessed type float flt_850274;
 
 //======================================================================
 // dynInit_flt_850278_plusPi_6FC5D0
@@ -578,8 +568,6 @@ void dynInit_flt_850278_plusPi_6FC5D0()
 {
   flt_850278 = flt_7F9630 + 3.141592741012573;
 }
-// 7F9630: using guessed type float flt_7F9630;
-// 850278: using guessed type float flt_850278;
 
 //======================================================================
 // dynInit_flt_85027C_plusPi_6FC5F0
@@ -592,8 +580,6 @@ void dynInit_flt_85027C_plusPi_6FC5F0()
 {
   flt_85027C = flt_7F9654 + 3.141592741012573;
 }
-// 7F9654: using guessed type float flt_7F9654;
-// 85027C: using guessed type float flt_85027C;
 
 //======================================================================
 // dynInit_flt_850280_plusPi_6FC610
@@ -606,8 +592,6 @@ void dynInit_flt_850280_plusPi_6FC610()
 {
   flt_850280 = flt_7F9678 + 3.141592741012573;
 }
-// 7F9678: using guessed type float flt_7F9678;
-// 850280: using guessed type float flt_850280;
 
 //======================================================================
 // dynInit_flt_850284_plusPi_6FC630
@@ -620,8 +604,6 @@ void dynInit_flt_850284_plusPi_6FC630()
 {
   flt_850284 = flt_7F969C + 3.141592741012573;
 }
-// 7F969C: using guessed type float flt_7F969C;
-// 850284: using guessed type float flt_850284;
 
 //======================================================================
 // dynInit_flt_850288_plusPi_6FC650
@@ -634,8 +616,6 @@ void dynInit_flt_850288_plusPi_6FC650()
 {
   flt_850288 = flt_7F96C0 + 3.141592741012573;
 }
-// 7F96C0: using guessed type float flt_7F96C0;
-// 850288: using guessed type float flt_850288;
 
 //======================================================================
 // dynInit_flt_85028C_plusPi_6FC670
@@ -648,8 +628,6 @@ void dynInit_flt_85028C_plusPi_6FC670()
 {
   flt_85028C = flt_7F96E4 + 3.141592741012573;
 }
-// 7F96E4: using guessed type float flt_7F96E4;
-// 85028C: using guessed type float flt_85028C;
 
 //======================================================================
 // dynInit_flt_850290_plusPi_6FC690
@@ -662,8 +640,6 @@ void dynInit_flt_850290_plusPi_6FC690()
 {
   flt_850290 = flt_7F9708 + 3.141592741012573;
 }
-// 7F9708: using guessed type float flt_7F9708;
-// 850290: using guessed type float flt_850290;
 
 //======================================================================
 // dynInit_flt_850294_plusPi_6FC6B0
@@ -676,8 +652,6 @@ void dynInit_flt_850294_plusPi_6FC6B0()
 {
   flt_850294 = flt_7F972C + 3.141592741012573;
 }
-// 7F972C: using guessed type float flt_7F972C;
-// 850294: using guessed type float flt_850294;
 
 //======================================================================
 // dynInit_flt_850298_plusPi_6FC6D0
@@ -690,8 +664,6 @@ void dynInit_flt_850298_plusPi_6FC6D0()
 {
   flt_850298 = flt_7F9750 + 3.141592741012573;
 }
-// 7F9750: using guessed type float flt_7F9750;
-// 850298: using guessed type float flt_850298;
 
 //======================================================================
 // dynInit_flt_85029C_plusPi_6FC6F0
@@ -704,8 +676,6 @@ void dynInit_flt_85029C_plusPi_6FC6F0()
 {
   flt_85029C = flt_7F9774 + 3.141592741012573;
 }
-// 7F9774: using guessed type float flt_7F9774;
-// 85029C: using guessed type float flt_85029C;
 
 //======================================================================
 // dynInit_flt_8502A0_plusPi_6FC710
@@ -718,8 +688,6 @@ void dynInit_flt_8502A0_plusPi_6FC710()
 {
   flt_8502A0 = flt_7F9798 + 3.141592741012573;
 }
-// 7F9798: using guessed type float flt_7F9798;
-// 8502A0: using guessed type float flt_8502A0;
 
 //======================================================================
 // dynInit_flt_8502A4_plusPi_6FC730
@@ -732,8 +700,6 @@ void dynInit_flt_8502A4_plusPi_6FC730()
 {
   flt_8502A4 = flt_7F9800 + 3.141592741012573;
 }
-// 7F9800: using guessed type float flt_7F9800;
-// 8502A4: using guessed type float flt_8502A4;
 
 //======================================================================
 // dynInit_flt_8502A8_plusPi_6FC750
@@ -746,8 +712,6 @@ void dynInit_flt_8502A8_plusPi_6FC750()
 {
   flt_8502A8 = flt_7F9848 + 3.141592741012573;
 }
-// 7F9848: using guessed type float flt_7F9848;
-// 8502A8: using guessed type float flt_8502A8;
 
 //======================================================================
 // dynInit_flt_8502BC_plusPi_6FC770
@@ -760,8 +724,6 @@ void dynInit_flt_8502BC_plusPi_6FC770()
 {
   flt_8502BC = flt_7F98B0 + 3.141592741012573;
 }
-// 7F98B0: using guessed type float flt_7F98B0;
-// 8502BC: using guessed type float flt_8502BC;
 
 //======================================================================
 // dynInit_flt_8503C4_plusPi_6FC790
@@ -774,8 +736,6 @@ void dynInit_flt_8503C4_plusPi_6FC790()
 {
   flt_8503C4 = flt_7F98D4 + 3.141592741012573;
 }
-// 7F98D4: using guessed type float flt_7F98D4;
-// 8503C4: using guessed type float flt_8503C4;
 
 //======================================================================
 // dynInit_nullfunc_223_6FC7B0
@@ -800,8 +760,6 @@ void dynInit_flt_8503FC_plusPi_6FC7C0()
 {
   flt_8503FC = flt_7F98F8 + 3.141592741012573;
 }
-// 7F98F8: using guessed type float flt_7F98F8;
-// 8503FC: using guessed type float flt_8503FC;
 
 //======================================================================
 // dynInit_flt_850400_plusPi_6FC7E0
@@ -814,8 +772,6 @@ void dynInit_flt_850400_plusPi_6FC7E0()
 {
   flt_850400 = flt_7F991C + 3.141592741012573;
 }
-// 7F991C: using guessed type float flt_7F991C;
-// 850400: using guessed type float flt_850400;
 
 //======================================================================
 // dynInit_flt_8504C8_plusPi_6FC800
@@ -828,8 +784,6 @@ void dynInit_flt_8504C8_plusPi_6FC800()
 {
   flt_8504C8 = flt_7F999C + 3.141592741012573;
 }
-// 7F999C: using guessed type float flt_7F999C;
-// 8504C8: using guessed type float flt_8504C8;
 
 //======================================================================
 // dynInit_flt_850900_plusPi_6FC820
@@ -842,8 +796,6 @@ void dynInit_flt_850900_plusPi_6FC820()
 {
   flt_850900 = flt_7F9A64 + 3.141592741012573;
 }
-// 7F9A64: using guessed type float flt_7F9A64;
-// 850900: using guessed type float flt_850900;
 
 //======================================================================
 // SatMgr_initializer
@@ -878,8 +830,6 @@ void dynInit_flt_8509D4_plusPi_6FC860()
 {
   flt_8509D4 = flt_7F9D70 + 3.141592741012573;
 }
-// 7F9D70: using guessed type float flt_7F9D70;
-// 8509D4: using guessed type float flt_8509D4;
 
 //======================================================================
 // dynInit_flt_8509D8_plusPi_6FC880
@@ -892,8 +842,6 @@ void dynInit_flt_8509D8_plusPi_6FC880()
 {
   flt_8509D8 = flt_7F9DBC + 3.141592741012573;
 }
-// 7F9DBC: using guessed type float flt_7F9DBC;
-// 8509D8: using guessed type float flt_8509D8;
 
 //======================================================================
 // dynInit_nullfunc_224_6FC8A0
@@ -918,8 +866,6 @@ void dynInit_flt_850ACC_plusPi_6FC8B0()
 {
   flt_850ACC = flt_7F9DE8 + 3.141592741012573;
 }
-// 7F9DE8: using guessed type float flt_7F9DE8;
-// 850ACC: using guessed type float flt_850ACC;
 
 //======================================================================
 // dynInit_flt_850AD0_6FC8D0
@@ -932,8 +878,6 @@ void dynInit_flt_850AD0_6FC8D0()
 {
   flt_850AD0 = flt_7F9E04;
 }
-// 7F9E04: using guessed type float flt_7F9E04;
-// 850AD0: using guessed type float flt_850AD0;
 
 //======================================================================
 // dynInit_flt_850AC8_6FC8E0
@@ -946,8 +890,6 @@ void dynInit_flt_850AC8_6FC8E0()
 {
   flt_850AC8 = flt_7F9E00;
 }
-// 7F9E00: using guessed type float flt_7F9E00;
-// 850AC8: using guessed type float flt_850AC8;
 
 //======================================================================
 // dynInit_flt_850AC4_6FC8F0
@@ -960,8 +902,6 @@ void dynInit_flt_850AC4_6FC8F0()
 {
   flt_850AC4 = flt_7F9E0C;
 }
-// 7F9E0C: using guessed type float flt_7F9E0C;
-// 850AC4: using guessed type float flt_850AC4;
 
 //======================================================================
 // dynInit_flt_850AD8_plusPi_6FC900
@@ -974,8 +914,6 @@ void dynInit_flt_850AD8_plusPi_6FC900()
 {
   flt_850AD8 = flt_7FA0B0 + 3.141592741012573;
 }
-// 7FA0B0: using guessed type float flt_7FA0B0;
-// 850AD8: using guessed type float flt_850AD8;
 
 //======================================================================
 // dynInit_flt_850B08_plusPi_6FC920
@@ -988,8 +926,6 @@ void dynInit_flt_850B08_plusPi_6FC920()
 {
   flt_850B08 = flt_7FB99C + 3.141592741012573;
 }
-// 7FB99C: using guessed type float flt_7FB99C;
-// 850B08: using guessed type float flt_850B08;
 
 //======================================================================
 // dynInit_flt_850B0C_plusPi_6FC940
@@ -1002,8 +938,6 @@ void dynInit_flt_850B0C_plusPi_6FC940()
 {
   flt_850B0C = flt_7FBED4 + 3.141592741012573;
 }
-// 7FBED4: using guessed type float flt_7FBED4;
-// 850B0C: using guessed type float flt_850B0C;
 
 //======================================================================
 // dynInit_flt_850B50_plusPi_6FC960
@@ -1016,8 +950,6 @@ void dynInit_flt_850B50_plusPi_6FC960()
 {
   flt_850B50 = flt_7FBEFC + 3.141592741012573;
 }
-// 7FBEFC: using guessed type float flt_7FBEFC;
-// 850B50: using guessed type float flt_850B50;
 
 //======================================================================
 // dynInit_flt_850B54_plusPi_6FC980
@@ -1030,8 +962,6 @@ void dynInit_flt_850B54_plusPi_6FC980()
 {
   flt_850B54 = flt_7FBF4C + 3.141592741012573;
 }
-// 7FBF4C: using guessed type float flt_7FBF4C;
-// 850B54: using guessed type float flt_850B54;
 
 //======================================================================
 // dynInit_flt_850B60_plusPi_6FC9A0
@@ -1044,8 +974,6 @@ void dynInit_flt_850B60_plusPi_6FC9A0()
 {
   flt_850B60 = flt_7FBF80 + 3.141592741012573;
 }
-// 7FBF80: using guessed type float flt_7FBF80;
-// 850B60: using guessed type float flt_850B60;
 
 //======================================================================
 // dynInit_flt_850F28_plusPi_6FC9C0
@@ -1058,8 +986,6 @@ void dynInit_flt_850F28_plusPi_6FC9C0()
 {
   flt_850F28 = flt_7FBFA8 + 3.141592741012573;
 }
-// 7FBFA8: using guessed type float flt_7FBFA8;
-// 850F28: using guessed type float flt_850F28;
 
 //======================================================================
 // dynInit_flt_850FEC_plusPi_6FC9E0
@@ -1072,8 +998,6 @@ void dynInit_flt_850FEC_plusPi_6FC9E0()
 {
   flt_850FEC = flt_7FBFCC + 3.141592741012573;
 }
-// 7FBFCC: using guessed type float flt_7FBFCC;
-// 850FEC: using guessed type float flt_850FEC;
 
 //======================================================================
 // dynInit_flt_8510BC_plusPi_6FCA00
@@ -1086,8 +1010,6 @@ void dynInit_flt_8510BC_plusPi_6FCA00()
 {
   flt_8510BC = flt_7FC024 + 3.141592741012573;
 }
-// 7FC024: using guessed type float flt_7FC024;
-// 8510BC: using guessed type float flt_8510BC;
 
 //======================================================================
 // dynInit_flt_8510F8_plusPi_6FCA20
@@ -1100,8 +1022,6 @@ void dynInit_flt_8510F8_plusPi_6FCA20()
 {
   flt_8510F8 = flt_7FC1AC + 3.141592741012573;
 }
-// 7FC1AC: using guessed type float flt_7FC1AC;
-// 8510F8: using guessed type float flt_8510F8;
 
 //======================================================================
 // CtrlMgr_initializer
@@ -1125,8 +1045,6 @@ void dynInit_flt_851100_plusPi_6FCA50()
 {
   flt_851100 = flt_7FC1F0 + 3.141592741012573;
 }
-// 7FC1F0: using guessed type float flt_7FC1F0;
-// 851100: using guessed type float flt_851100;
 
 //======================================================================
 // dynInit_nullfunc_225_6FCA70
@@ -1151,8 +1069,6 @@ void dynInit_flt_851D18_plusPi_6FCA80()
 {
   flt_851D18 = flt_7FC23C + 3.141592741012573;
 }
-// 7FC23C: using guessed type float flt_7FC23C;
-// 851D18: using guessed type float flt_851D18;
 
 //======================================================================
 // dynInit_flt_851D64_plusPi_6FCAA0
@@ -1165,8 +1081,6 @@ void dynInit_flt_851D64_plusPi_6FCAA0()
 {
   flt_851D64 = flt_7FC474 + 3.141592741012573;
 }
-// 7FC474: using guessed type float flt_7FC474;
-// 851D64: using guessed type float flt_851D64;
 
 //======================================================================
 // DmgMgr_initializer
@@ -1207,7 +1121,7 @@ int EvtMgr_initializer()
 // 1.1.0 FO: 0x006FDE60 | RVA: 0x006FEA60 | VA: 0x00AFEA60 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl Fade_initializer()
+void Fade_initializer()
 {
   Fade[0].cnt_20 = 0.0;
   Fade[0].delay_24 = 0.0;
@@ -1230,8 +1144,6 @@ void dynInit_flt_859B90_plusPi_6FD9D0()
 {
   flt_859B90 = flt_8069F4 + 3.141592741012573;
 }
-// 8069F4: using guessed type float flt_8069F4;
-// 859B90: using guessed type float flt_859B90;
 
 //======================================================================
 // dynInit_flt_859B98_plusPi_6FD9F0
@@ -1244,8 +1156,6 @@ void dynInit_flt_859B98_plusPi_6FD9F0()
 {
   flt_859B98 = flt_806A18 + 3.141592741012573;
 }
-// 806A18: using guessed type float flt_806A18;
-// 859B98: using guessed type float flt_859B98;
 
 //======================================================================
 // dynInit_flt_859BA0_plusPi_6FDA10
@@ -1258,8 +1168,6 @@ void dynInit_flt_859BA0_plusPi_6FDA10()
 {
   flt_859BA0 = flt_806A3C + 3.141592741012573;
 }
-// 806A3C: using guessed type float flt_806A3C;
-// 859BA0: using guessed type float flt_859BA0;
 
 //======================================================================
 // dynInit_flt_859BA8_plusPi_6FDA30
@@ -1272,8 +1180,6 @@ void dynInit_flt_859BA8_plusPi_6FDA30()
 {
   flt_859BA8 = flt_806A94 + 3.141592741012573;
 }
-// 806A94: using guessed type float flt_806A94;
-// 859BA8: using guessed type float flt_859BA8;
 
 //======================================================================
 // dynInit_flt_859BC4_plusPi_6FDA50
@@ -1286,8 +1192,6 @@ void dynInit_flt_859BC4_plusPi_6FDA50()
 {
   flt_859BC4 = flt_806B6C + 3.141592741012573;
 }
-// 806B6C: using guessed type float flt_806B6C;
-// 859BC4: using guessed type float flt_859BC4;
 
 //======================================================================
 // LightMgr_initializer
@@ -1311,8 +1215,6 @@ void dynInit_flt_859BD0_plusPi_6FDA80()
 {
   flt_859BD0 = flt_806D94 + 3.141592741012573;
 }
-// 806D94: using guessed type float flt_806D94;
-// 859BD0: using guessed type float flt_859BD0;
 
 //======================================================================
 // dynInit_flt_859BD4_plusPi_6FDAA0
@@ -1325,8 +1227,6 @@ void dynInit_flt_859BD4_plusPi_6FDAA0()
 {
   flt_859BD4 = flt_806DB8 + 3.141592741012573;
 }
-// 806DB8: using guessed type float flt_806DB8;
-// 859BD4: using guessed type float flt_859BD4;
 
 //======================================================================
 // dynInit_flt_859BD8_plusPi_6FDAC0
@@ -1339,8 +1239,6 @@ void dynInit_flt_859BD8_plusPi_6FDAC0()
 {
   flt_859BD8 = flt_806DDC + 3.141592741012573;
 }
-// 806DDC: using guessed type float flt_806DDC;
-// 859BD8: using guessed type float flt_859BD8;
 
 //======================================================================
 // dynInit_flt_859BDC_plusPi_6FDAE0
@@ -1353,8 +1251,6 @@ void dynInit_flt_859BDC_plusPi_6FDAE0()
 {
   flt_859BDC = flt_806E28 + 3.141592741012573;
 }
-// 806E28: using guessed type float flt_806E28;
-// 859BDC: using guessed type float flt_859BDC;
 
 //======================================================================
 // dynInit_flt_859BE0_plusPi_6FDB00
@@ -1367,8 +1263,6 @@ void dynInit_flt_859BE0_plusPi_6FDB00()
 {
   flt_859BE0 = flt_806E90 + 3.141592741012573;
 }
-// 806E90: using guessed type float flt_806E90;
-// 859BE0: using guessed type float flt_859BE0;
 
 //======================================================================
 // dynInit_flt_859BE4_plusPi_6FDB20
@@ -1381,8 +1275,6 @@ void dynInit_flt_859BE4_plusPi_6FDB20()
 {
   flt_859BE4 = flt_806ED0 + 3.141592741012573;
 }
-// 806ED0: using guessed type float flt_806ED0;
-// 859BE4: using guessed type float flt_859BE4;
 
 //======================================================================
 // dynInit_flt_859BE8_plusPi_6FDB40
@@ -1395,8 +1287,6 @@ void dynInit_flt_859BE8_plusPi_6FDB40()
 {
   flt_859BE8 = flt_806EF4 + 3.141592741012573;
 }
-// 806EF4: using guessed type float flt_806EF4;
-// 859BE8: using guessed type float flt_859BE8;
 
 //======================================================================
 // dynInit_flt_863A68_plusPi_6FDB60
@@ -1409,8 +1299,6 @@ void dynInit_flt_863A68_plusPi_6FDB60()
 {
   flt_863A68 = flt_806F50 + 3.141592741012573;
 }
-// 806F50: using guessed type float flt_806F50;
-// 863A68: using guessed type float flt_863A68;
 
 //======================================================================
 // g_D3D_Laser_initializer
@@ -1418,15 +1306,12 @@ void dynInit_flt_863A68_plusPi_6FDB60()
 // 1.1.0 FO: 0x006FE2D0 | RVA: 0x006FEED0 | VA: 0x00AFEED0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl g_D3D_Laser_initializer()
+void g_D3D_Laser_initializer()
 {
   g_D3D_LaserR = 0.0;
   g_D3D_LaserG = 0.0;
   g_D3D_LaserB = 0.0;
 }
-// 863A6C: using guessed type float g_D3D_LaserR;
-// 863A70: using guessed type float g_D3D_LaserG;
-// 863A74: using guessed type float g_D3D_LaserB;
 
 //======================================================================
 // dynInit_flt_865CD8_plusPi_6FDBA0
@@ -1439,8 +1324,6 @@ void dynInit_flt_865CD8_plusPi_6FDBA0()
 {
   flt_865CD8 = flt_806F9C + 3.141592741012573;
 }
-// 806F9C: using guessed type float flt_806F9C;
-// 865CD8: using guessed type float flt_865CD8;
 
 //======================================================================
 // dynInit_flt_865DA8_plusPi_6FDBC0
@@ -1453,8 +1336,6 @@ void dynInit_flt_865DA8_plusPi_6FDBC0()
 {
   flt_865DA8 = flt_80707C + 3.141592741012573;
 }
-// 80707C: using guessed type float flt_80707C;
-// 865DA8: using guessed type float flt_865DA8;
 
 //======================================================================
 // dynInit_flt_865DDC_plusPi_6FDBE0
@@ -1467,8 +1348,6 @@ void dynInit_flt_865DDC_plusPi_6FDBE0()
 {
   flt_865DDC = flt_8070C8 + 3.141592741012573;
 }
-// 8070C8: using guessed type float flt_8070C8;
-// 865DDC: using guessed type float flt_865DDC;
 
 //======================================================================
 // dynInit_flt_865DE0_plusPi_6FDC00
@@ -1481,8 +1360,6 @@ void dynInit_flt_865DE0_plusPi_6FDC00()
 {
   flt_865DE0 = flt_8070EC + 3.141592741012573;
 }
-// 8070EC: using guessed type float flt_8070EC;
-// 865DE0: using guessed type float flt_865DE0;
 
 //======================================================================
 // dynInit_flt_865DE4_plusPi_6FDC20
@@ -1495,8 +1372,6 @@ void dynInit_flt_865DE4_plusPi_6FDC20()
 {
   flt_865DE4 = flt_80711C + 3.141592741012573;
 }
-// 80711C: using guessed type float flt_80711C;
-// 865DE4: using guessed type float flt_865DE4;
 
 //======================================================================
 // PartsMgr_initializer
@@ -1531,8 +1406,6 @@ void dynInit_flt_865DF4_plusPi_6FDC60()
 {
   flt_865DF4 = flt_807264 + 3.141592741012573;
 }
-// 807264: using guessed type float flt_807264;
-// 865DF4: using guessed type float flt_865DF4;
 
 //======================================================================
 // dynInit_flt_865DF8_6FDC80
@@ -1545,8 +1418,6 @@ void dynInit_flt_865DF8_6FDC80()
 {
   flt_865DF8 = flt_807280;
 }
-// 807280: using guessed type float flt_807280;
-// 865DF8: using guessed type float flt_865DF8;
 
 //======================================================================
 // dynInit_flt_865DF0_6FDC90
@@ -1559,8 +1430,6 @@ void dynInit_flt_865DF0_6FDC90()
 {
   flt_865DF0 = flt_80727C;
 }
-// 80727C: using guessed type float flt_80727C;
-// 865DF0: using guessed type float flt_865DF0;
 
 //======================================================================
 // dynInit_flt_865DEC_6FDCA0
@@ -1573,8 +1442,6 @@ void dynInit_flt_865DEC_6FDCA0()
 {
   flt_865DEC = flt_807288;
 }
-// 807288: using guessed type float flt_807288;
-// 865DEC: using guessed type float flt_865DEC;
 
 //======================================================================
 // dynInit_flt_865F10_plusPi_6FDCB0
@@ -1587,8 +1454,6 @@ void dynInit_flt_865F10_plusPi_6FDCB0()
 {
   flt_865F10 = flt_8076A8 + 3.141592741012573;
 }
-// 8076A8: using guessed type float flt_8076A8;
-// 865F10: using guessed type float flt_865F10;
 
 //======================================================================
 // ObjMgr_initializer
@@ -1612,8 +1477,6 @@ void dynInit_flt_865F4C_plusPi_6FDCE0()
 {
   flt_865F4C = flt_8076F0 + 3.141592741012573;
 }
-// 8076F0: using guessed type float flt_8076F0;
-// 865F4C: using guessed type float flt_865F4C;
 
 //======================================================================
 // dynInit_flt_865F50_plusPi_6FDD00
@@ -1626,8 +1489,6 @@ void dynInit_flt_865F50_plusPi_6FDD00()
 {
   flt_865F50 = flt_807720 + 3.141592741012573;
 }
-// 807720: using guessed type float flt_807720;
-// 865F50: using guessed type float flt_865F50;
 
 //======================================================================
 // dynInit_flt_865F54_plusPi_6FDD20
@@ -1640,8 +1501,6 @@ void dynInit_flt_865F54_plusPi_6FDD20()
 {
   flt_865F54 = flt_8077AC + 3.141592741012573;
 }
-// 8077AC: using guessed type float flt_8077AC;
-// 865F54: using guessed type float flt_865F54;
 
 //======================================================================
 // dynInit_flt_865F58_plusPi_6FDD40
@@ -1654,8 +1513,6 @@ void dynInit_flt_865F58_plusPi_6FDD40()
 {
   flt_865F58 = flt_8077EC + 3.141592741012573;
 }
-// 8077EC: using guessed type float flt_8077EC;
-// 865F58: using guessed type float flt_865F58;
 
 //======================================================================
 // dynInit_flt_865F60_plusPi_6FDD60
@@ -1668,8 +1525,6 @@ void dynInit_flt_865F60_plusPi_6FDD60()
 {
   flt_865F60 = flt_807810 + 3.141592741012573;
 }
-// 807810: using guessed type float flt_807810;
-// 865F60: using guessed type float flt_865F60;
 
 //======================================================================
 // dynInit_flt_865F64_plusPi_6FDD80
@@ -1682,8 +1537,6 @@ void dynInit_flt_865F64_plusPi_6FDD80()
 {
   flt_865F64 = flt_807834 + 3.141592741012573;
 }
-// 807834: using guessed type float flt_807834;
-// 865F64: using guessed type float flt_865F64;
 
 //======================================================================
 // dynInit_flt_865F68_plusPi_6FDDA0
@@ -1696,8 +1549,6 @@ void dynInit_flt_865F68_plusPi_6FDDA0()
 {
   flt_865F68 = flt_807874 + 3.141592741012573;
 }
-// 807874: using guessed type float flt_807874;
-// 865F68: using guessed type float flt_865F68;
 
 //======================================================================
 // dynInit_flt_865F6C_plusPi_6FDDC0
@@ -1710,8 +1561,6 @@ void dynInit_flt_865F6C_plusPi_6FDDC0()
 {
   flt_865F6C = flt_807924 + 3.141592741012573;
 }
-// 807924: using guessed type float flt_807924;
-// 865F6C: using guessed type float flt_865F6C;
 
 //======================================================================
 // cPlayer::SPEED_WALK_TURN::initializer
@@ -1723,7 +1572,6 @@ void cPlayer::SPEED_WALK_TURN::initializer()
 {
   cPlayer::SPEED_WALK_TURN = flt_807B50 * 0.800000011920929 / 120.0;
 }
-// 807B50: using guessed type float flt_807B50;
 
 //======================================================================
 // cPlayer::SPEED_RUN_TURN::initializer
@@ -1735,7 +1583,6 @@ void cPlayer::SPEED_RUN_TURN::initializer()
 {
   cPlayer::SPEED_RUN_TURN = flt_807B50 * 0.800000011920929 / 120.0;
 }
-// 807B50: using guessed type float flt_807B50;
 
 //======================================================================
 // dynInit_flt_8666E8_6FDF20
@@ -1748,8 +1595,6 @@ void dynInit_flt_8666E8_6FDF20()
 {
   flt_8666E8 = flt_807B78 * 1.5;
 }
-// 807B78: using guessed type float flt_807B78;
-// 8666E8: using guessed type float flt_8666E8;
 
 //======================================================================
 // dynInit_flt_866C28_plusPi_6FDFA0
@@ -1762,8 +1607,6 @@ void dynInit_flt_866C28_plusPi_6FDFA0()
 {
   flt_866C28 = flt_80C814 + 3.141592741012573;
 }
-// 80C814: using guessed type float flt_80C814;
-// 866C28: using guessed type float flt_866C28;
 
 //======================================================================
 // dynInit_flt_866CDC_plusPi_6FDFC0
@@ -1776,8 +1619,6 @@ void dynInit_flt_866CDC_plusPi_6FDFC0()
 {
   flt_866CDC = flt_80CCB0 + 3.141592741012573;
 }
-// 80CCB0: using guessed type float flt_80CCB0;
-// 866CDC: using guessed type float flt_866CDC;
 
 //======================================================================
 // dynInit_flt_866CE4_plusPi_6FDFE0
@@ -1790,8 +1631,6 @@ void dynInit_flt_866CE4_plusPi_6FDFE0()
 {
   flt_866CE4 = flt_80CD64 + 3.141592741012573;
 }
-// 80CD64: using guessed type float flt_80CD64;
-// 866CE4: using guessed type float flt_866CE4;
 
 //======================================================================
 // dynInit_flt_866CF0_plusPi_6FE000
@@ -1804,8 +1643,6 @@ void dynInit_flt_866CF0_plusPi_6FE000()
 {
   flt_866CF0 = flt_80CDA8 + 3.141592741012573;
 }
-// 80CDA8: using guessed type float flt_80CDA8;
-// 866CF0: using guessed type float flt_866CF0;
 
 //======================================================================
 // dynInit_flt_866D04_plusPi_6FE020
@@ -1818,8 +1655,6 @@ void dynInit_flt_866D04_plusPi_6FE020()
 {
   flt_866D04 = flt_80CDEC + 3.141592741012573;
 }
-// 80CDEC: using guessed type float flt_80CDEC;
-// 866D04: using guessed type float flt_866D04;
 
 //======================================================================
 // dynInit_flt_866D08_plusPi_6FE040
@@ -1832,8 +1667,6 @@ void dynInit_flt_866D08_plusPi_6FE040()
 {
   flt_866D08 = flt_811178 + 3.141592741012573;
 }
-// 811178: using guessed type float flt_811178;
-// 866D08: using guessed type float flt_866D08;
 
 //======================================================================
 // dynInit_flt_866D0C_plusPi_6FE060
@@ -1846,8 +1679,6 @@ void dynInit_flt_866D0C_plusPi_6FE060()
 {
   flt_866D0C = flt_8112EC + 3.141592741012573;
 }
-// 8112EC: using guessed type float flt_8112EC;
-// 866D0C: using guessed type float flt_866D0C;
 
 //======================================================================
 // dynInit_flt_866D18_plusPi_6FE080
@@ -1860,8 +1691,6 @@ void dynInit_flt_866D18_plusPi_6FE080()
 {
   flt_866D18 = flt_81136C + 3.141592741012573;
 }
-// 81136C: using guessed type float flt_81136C;
-// 866D18: using guessed type float flt_866D18;
 
 //======================================================================
 // dynInit_flt_866E30_plusPi_6FE0A0
@@ -1874,8 +1703,6 @@ void dynInit_flt_866E30_plusPi_6FE0A0()
 {
   flt_866E30 = flt_8113A4 + 3.141592741012573;
 }
-// 8113A4: using guessed type float flt_8113A4;
-// 866E30: using guessed type float flt_866E30;
 
 //======================================================================
 // dynInit_nullfunc_226_6FE1F0
@@ -1895,7 +1722,7 @@ int dynInit_nullfunc_226_6FE1F0()
 // 1.1.0 FO: 0x006FE9F0 | RVA: 0x006FF5F0 | VA: 0x00AFF5F0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl SceSys_initializer()
+void SceSys_initializer()
 {
   cDmgInfo::cDmgInfo(&SceSys.m_dmg_bak_7C);
 }
@@ -1906,19 +1733,19 @@ void __cdecl SceSys_initializer()
 // 1.1.0 FO: 0x006FEA20 | RVA: 0x006FF620 | VA: 0x00AFF620 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl Task_initializer()
+void Task_initializer()
 {
-  int v0; // ecx
-  float *p_SleepCtr_C; // eax
+  int v0;
+  float *p_SleepCtr;
 
   v0 = 0x13;
-  p_SleepCtr_C = &Task[0].SleepCtr_C;
+  p_SleepCtr = &Task[0].SleepCtr_C;
   do
   {
-    p_SleepCtr_C[0xFFFFFFFF] = 0.0;
-    p_SleepCtr_C += 0xD2;
+    p_SleepCtr[-1] = 0.0;
+    p_SleepCtr += 0xD2;
     --v0;
-    p_SleepCtr_C[0xFFFFFF2E] = 0.0;
+    p_SleepCtr[-210] = 0.0;
   }
   while ( v0 >= 0 );
 }
@@ -1929,7 +1756,7 @@ void __cdecl Task_initializer()
 // 1.1.0 FO: 0x006FEA50 | RVA: 0x006FF650 | VA: 0x00AFF650 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pCTask::initializer()
+void pCTask::initializer()
 {
   pCTask = CTASK_MAIN;
 }
@@ -1957,8 +1784,6 @@ void dynInit_flt_86CFF0_plusPi_6FE3D0()
 {
   flt_86CFF0 = flt_814920 + 3.141592741012573;
 }
-// 814920: using guessed type float flt_814920;
-// 86CFF0: using guessed type float flt_86CFF0;
 
 //======================================================================
 // dynInit_flt_86CFF8_plusPi_6FE3F0
@@ -1971,8 +1796,6 @@ void dynInit_flt_86CFF8_plusPi_6FE3F0()
 {
   flt_86CFF8 = flt_814A48 + 3.141592741012573;
 }
-// 814A48: using guessed type float flt_814A48;
-// 86CFF8: using guessed type float flt_86CFF8;
 
 //======================================================================
 // dynInit_flt_86CFFC_plusPi_6FE410
@@ -1985,8 +1808,6 @@ void dynInit_flt_86CFFC_plusPi_6FE410()
 {
   flt_86CFFC = flt_814AA0 + 3.141592741012573;
 }
-// 814AA0: using guessed type float flt_814AA0;
-// 86CFFC: using guessed type float flt_86CFFC;
 
 //======================================================================
 // dynInit_flt_86D00C_plusPi_6FE430
@@ -1999,8 +1820,6 @@ void dynInit_flt_86D00C_plusPi_6FE430()
 {
   flt_86D00C = flt_8152FC + 3.141592741012573;
 }
-// 8152FC: using guessed type float flt_8152FC;
-// 86D00C: using guessed type float flt_86D00C;
 
 //======================================================================
 // dynInit_flt_86D014_plusPi_6FE450
@@ -2013,8 +1832,6 @@ void dynInit_flt_86D014_plusPi_6FE450()
 {
   flt_86D014 = flt_8154EC + 3.141592741012573;
 }
-// 8154EC: using guessed type float flt_8154EC;
-// 86D014: using guessed type float flt_86D014;
 
 //======================================================================
 // dynInit_flt_86D140_plusPi_6FE470
@@ -2027,8 +1844,6 @@ void dynInit_flt_86D140_plusPi_6FE470()
 {
   flt_86D140 = flt_815550 + 3.141592741012573;
 }
-// 815550: using guessed type float flt_815550;
-// 86D140: using guessed type float flt_86D140;
 
 //======================================================================
 // dynInit_flt_86D18C_plusPi_6FE490
@@ -2041,8 +1856,6 @@ void dynInit_flt_86D18C_plusPi_6FE490()
 {
   flt_86D18C = flt_815630 + 3.141592741012573;
 }
-// 815630: using guessed type float flt_815630;
-// 86D18C: using guessed type float flt_86D18C;
 
 //======================================================================
 // dynInit_flt_86D3B0_plusPi_6FE600
@@ -2055,8 +1868,6 @@ void dynInit_flt_86D3B0_plusPi_6FE600()
 {
   flt_86D3B0 = flt_815658 + 3.141592741012573;
 }
-// 815658: using guessed type float flt_815658;
-// 86D3B0: using guessed type float flt_86D3B0;
 
 //======================================================================
 // dynInit_flt_86E368_plusPi_6FE680
@@ -2069,8 +1880,6 @@ void dynInit_flt_86E368_plusPi_6FE680()
 {
   flt_86E368 = flt_8157A4 + 3.141592741012573;
 }
-// 8157A4: using guessed type float flt_8157A4;
-// 86E368: using guessed type float flt_86E368;
 
 //======================================================================
 // dynInit_flt_86E454_plusPi_6FE6A0
@@ -2083,8 +1892,6 @@ void dynInit_flt_86E454_plusPi_6FE6A0()
 {
   flt_86E454 = flt_815A00 + 3.141592741012573;
 }
-// 815A00: using guessed type float flt_815A00;
-// 86E454: using guessed type float flt_86E454;
 
 //======================================================================
 // dynInit_flt_86E5B0_plusPi_6FE6E0
@@ -2097,8 +1904,6 @@ void dynInit_flt_86E5B0_plusPi_6FE6E0()
 {
   flt_86E5B0 = flt_815AD0 + 3.141592741012573;
 }
-// 815AD0: using guessed type float flt_815AD0;
-// 86E5B0: using guessed type float flt_86E5B0;
 
 //======================================================================
 // dynInit_flt_86F630_plusPi_6FE700
@@ -2111,8 +1916,6 @@ void dynInit_flt_86F630_plusPi_6FE700()
 {
   flt_86F630 = flt_815B24 + 3.141592741012573;
 }
-// 815B24: using guessed type float flt_815B24;
-// 86F630: using guessed type float flt_86F630;
 
 //======================================================================
 // dynInit_flt_86F980_plusPi_6FE720
@@ -2125,8 +1928,6 @@ void dynInit_flt_86F980_plusPi_6FE720()
 {
   flt_86F980 = flt_815B4C + 3.141592741012573;
 }
-// 815B4C: using guessed type float flt_815B4C;
-// 86F980: using guessed type float flt_86F980;
 
 //======================================================================
 // dynInit_flt_870A58_plusPi_6FE740
@@ -2139,8 +1940,6 @@ void dynInit_flt_870A58_plusPi_6FE740()
 {
   flt_870A58 = flt_815B74 + 3.141592741012573;
 }
-// 815B74: using guessed type float flt_815B74;
-// 870A58: using guessed type float flt_870A58;
 
 //======================================================================
 // dynInit_nullfunc_228_6FE760
@@ -2165,8 +1964,6 @@ void dynInit_flt_870F6C_plusPi_6FE770()
 {
   flt_870F6C = flt_815C98 + 3.141592741012573;
 }
-// 815C98: using guessed type float flt_815C98;
-// 870F6C: using guessed type float flt_870F6C;
 
 //======================================================================
 // dynInit_flt_870F70_plusPi_6FE790
@@ -2179,8 +1976,6 @@ void dynInit_flt_870F70_plusPi_6FE790()
 {
   flt_870F70 = flt_815CBC + 3.141592741012573;
 }
-// 815CBC: using guessed type float flt_815CBC;
-// 870F70: using guessed type float flt_870F70;
 
 //======================================================================
 // dynInit_flt_870F74_plusPi_6FE7B0
@@ -2193,8 +1988,6 @@ void dynInit_flt_870F74_plusPi_6FE7B0()
 {
   flt_870F74 = flt_815CEC + 3.141592741012573;
 }
-// 815CEC: using guessed type float flt_815CEC;
-// 870F74: using guessed type float flt_870F74;
 
 //======================================================================
 // dynInit_flt_870F78_plusPi_6FE7D0
@@ -2207,8 +2000,6 @@ void dynInit_flt_870F78_plusPi_6FE7D0()
 {
   flt_870F78 = flt_815D10 + 3.141592741012573;
 }
-// 815D10: using guessed type float flt_815D10;
-// 870F78: using guessed type float flt_870F78;
 
 //======================================================================
 // dynInit_flt_870F7C_plusPi_6FE7F0
@@ -2221,8 +2012,6 @@ void dynInit_flt_870F7C_plusPi_6FE7F0()
 {
   flt_870F7C = flt_815D34 + 3.141592741012573;
 }
-// 815D34: using guessed type float flt_815D34;
-// 870F7C: using guessed type float flt_870F7C;
 
 //======================================================================
 // dynInit_flt_870F8C_plusPi_6FE810
@@ -2235,8 +2024,6 @@ void dynInit_flt_870F8C_plusPi_6FE810()
 {
   flt_870F8C = flt_815D58 + 3.141592741012573;
 }
-// 815D58: using guessed type float flt_815D58;
-// 870F8C: using guessed type float flt_870F8C;
 
 //======================================================================
 // dynInit_flt_870F94_plusPi_6FE830
@@ -2249,8 +2036,6 @@ void dynInit_flt_870F94_plusPi_6FE830()
 {
   flt_870F94 = flt_815D94 + 3.141592741012573;
 }
-// 815D94: using guessed type float flt_815D94;
-// 870F94: using guessed type float flt_870F94;
 
 //======================================================================
 // dynInit_flt_870F98_plusPi_6FE850
@@ -2263,8 +2048,6 @@ void dynInit_flt_870F98_plusPi_6FE850()
 {
   flt_870F98 = flt_815EC8 + 3.141592741012573;
 }
-// 815EC8: using guessed type float flt_815EC8;
-// 870F98: using guessed type float flt_870F98;
 
 //======================================================================
 // dynInit_flt_870FD0_plusPi_6FE870
@@ -2277,8 +2060,6 @@ void dynInit_flt_870FD0_plusPi_6FE870()
 {
   flt_870FD0 = flt_815FF0 + 3.141592741012573;
 }
-// 815FF0: using guessed type float flt_815FF0;
-// 870FD0: using guessed type float flt_870FD0;
 
 //======================================================================
 // dynInit_flt_871004_plusPi_6FE890
@@ -2291,8 +2072,6 @@ void dynInit_flt_871004_plusPi_6FE890()
 {
   flt_871004 = flt_8161C4 + 3.141592741012573;
 }
-// 8161C4: using guessed type float flt_8161C4;
-// 871004: using guessed type float flt_871004;
 
 //======================================================================
 // dynInit_flt_871018_plusPi_6FE8B0
@@ -2305,8 +2084,6 @@ void dynInit_flt_871018_plusPi_6FE8B0()
 {
   flt_871018 = flt_81623C + 3.141592741012573;
 }
-// 81623C: using guessed type float flt_81623C;
-// 871018: using guessed type float flt_871018;
 
 //======================================================================
 // dynInit_flt_871020_plusPi_6FE8D0
@@ -2319,8 +2096,6 @@ void dynInit_flt_871020_plusPi_6FE8D0()
 {
   flt_871020 = flt_816260 + 3.141592741012573;
 }
-// 816260: using guessed type float flt_816260;
-// 871020: using guessed type float flt_871020;
 
 //======================================================================
 // dynInit_flt_871028_plusPi_6FE8F0
@@ -2333,8 +2108,6 @@ void dynInit_flt_871028_plusPi_6FE8F0()
 {
   flt_871028 = flt_816308 + 3.141592741012573;
 }
-// 816308: using guessed type float flt_816308;
-// 871028: using guessed type float flt_871028;
 
 //======================================================================
 // MapMgr_initializer
@@ -2358,8 +2131,6 @@ void dynInit_flt_871178_plusPi_6FE920()
 {
   flt_871178 = flt_8163F8 + 3.141592741012573;
 }
-// 8163F8: using guessed type float flt_8163F8;
-// 871178: using guessed type float flt_871178;
 
 //======================================================================
 // dynInit_flt_8714E4_plusPi_6FE940
@@ -2372,8 +2143,6 @@ void dynInit_flt_8714E4_plusPi_6FE940()
 {
   flt_8714E4 = flt_817484 + 3.141592741012573;
 }
-// 817484: using guessed type float flt_817484;
-// 8714E4: using guessed type float flt_8714E4;
 
 //======================================================================
 // dynInit_nullfunc_229_6FE960
@@ -2395,19 +2164,18 @@ int dynInit_nullfunc_229_6FE960()
 //======================================================================
 int cMes_initializer()
 {
-  Message *m_Msg_8; // eax
-  int i; // ecx
+  Message *Msg;
+  int i;
 
-  m_Msg_8 = cMesCtrl.m_Msg_8;
+  Msg = cMesCtrl.m_Msg_8;
   for ( i = 0xF; i >= 0; --i )
   {
-    m_Msg_8->__vftable = &Message::`vftable';
-    m_Msg_8->m_wait_cnt_96 = 0;
-    ++m_Msg_8;
+    Msg->__vftable = &Message::`vftable';
+    Msg->m_wait_cnt_96 = 0;
+    ++Msg;
   }
   return atexit(cMes_destructor);
 }
-// 725744: using guessed type void *Message::`vftable';
 
 //======================================================================
 // dynInit_flt_8790CC_plusPi_6FE9F0
@@ -2420,8 +2188,6 @@ void dynInit_flt_8790CC_plusPi_6FE9F0()
 {
   flt_8790CC = flt_81ABF0 + 3.141592741012573;
 }
-// 81ABF0: using guessed type float flt_81ABF0;
-// 8790CC: using guessed type float flt_8790CC;
 
 //======================================================================
 // dynInit_flt_8790D0_plusPi_6FEA10
@@ -2434,8 +2200,6 @@ void dynInit_flt_8790D0_plusPi_6FEA10()
 {
   flt_8790D0 = flt_81AC28 + 3.141592741012573;
 }
-// 81AC28: using guessed type float flt_81AC28;
-// 8790D0: using guessed type float flt_8790D0;
 
 //======================================================================
 // dynInit_flt_8790D8_plusPi_6FEA30
@@ -2448,8 +2212,6 @@ void dynInit_flt_8790D8_plusPi_6FEA30()
 {
   flt_8790D8 = flt_81AC70 + 3.141592741012573;
 }
-// 81AC70: using guessed type float flt_81AC70;
-// 8790D8: using guessed type float flt_8790D8;
 
 //======================================================================
 // dynInit_flt_8790E0_plusPi_6FEA50
@@ -2462,8 +2224,6 @@ void dynInit_flt_8790E0_plusPi_6FEA50()
 {
   flt_8790E0 = flt_81ACFC + 3.141592741012573;
 }
-// 81ACFC: using guessed type float flt_81ACFC;
-// 8790E0: using guessed type float flt_8790E0;
 
 //======================================================================
 // dynInit_flt_8790E4_plusPi_6FEA70
@@ -2476,8 +2236,6 @@ void dynInit_flt_8790E4_plusPi_6FEA70()
 {
   flt_8790E4 = flt_81AD4C + 3.141592741012573;
 }
-// 81AD4C: using guessed type float flt_81AD4C;
-// 8790E4: using guessed type float flt_8790E4;
 
 //======================================================================
 // dynInit_flt_8790E8_plusPi_6FEA90
@@ -2490,8 +2248,6 @@ void dynInit_flt_8790E8_plusPi_6FEA90()
 {
   flt_8790E8 = flt_81AD88 + 3.141592741012573;
 }
-// 81AD88: using guessed type float flt_81AD88;
-// 8790E8: using guessed type float flt_8790E8;
 
 //======================================================================
 // dynInit_flt_8790EC_plusPi_6FEAB0
@@ -2504,8 +2260,6 @@ void dynInit_flt_8790EC_plusPi_6FEAB0()
 {
   flt_8790EC = flt_81ADBC + 3.141592741012573;
 }
-// 81ADBC: using guessed type float flt_81ADBC;
-// 8790EC: using guessed type float flt_8790EC;
 
 //======================================================================
 // dynInit_flt_8790F0_plusPi_6FEAD0
@@ -2518,8 +2272,6 @@ void dynInit_flt_8790F0_plusPi_6FEAD0()
 {
   flt_8790F0 = flt_81ADF0 + 3.141592741012573;
 }
-// 81ADF0: using guessed type float flt_81ADF0;
-// 8790F0: using guessed type float flt_8790F0;
 
 //======================================================================
 // dynInit_flt_8790F4_plusPi_6FEAF0
@@ -2532,8 +2284,6 @@ void dynInit_flt_8790F4_plusPi_6FEAF0()
 {
   flt_8790F4 = flt_81AE14 + 3.141592741012573;
 }
-// 81AE14: using guessed type float flt_81AE14;
-// 8790F4: using guessed type float flt_8790F4;
 
 //======================================================================
 // dynInit_flt_8790F8_plusPi_6FEB10
@@ -2546,8 +2296,6 @@ void dynInit_flt_8790F8_plusPi_6FEB10()
 {
   flt_8790F8 = flt_81AE40 + 3.141592741012573;
 }
-// 81AE40: using guessed type float flt_81AE40;
-// 8790F8: using guessed type float flt_8790F8;
 
 //======================================================================
 // dynInit_flt_879100_plusPi_6FEB30
@@ -2560,8 +2308,6 @@ void dynInit_flt_879100_plusPi_6FEB30()
 {
   flt_879100 = flt_81AEBC + 3.141592741012573;
 }
-// 81AEBC: using guessed type float flt_81AEBC;
-// 879100: using guessed type float flt_879100;
 
 //======================================================================
 // dynInit_flt_87914C_plusPi_6FEB50
@@ -2574,8 +2320,6 @@ void dynInit_flt_87914C_plusPi_6FEB50()
 {
   flt_87914C = flt_81AEF8 + 3.141592741012573;
 }
-// 81AEF8: using guessed type float flt_81AEF8;
-// 87914C: using guessed type float flt_87914C;
 
 //======================================================================
 // dynInit_flt_879198_plusPi_6FEB70
@@ -2588,8 +2332,6 @@ void dynInit_flt_879198_plusPi_6FEB70()
 {
   flt_879198 = flt_81AF94 + 3.141592741012573;
 }
-// 81AF94: using guessed type float flt_81AF94;
-// 879198: using guessed type float flt_879198;
 
 //======================================================================
 // dynInit_flt_8791AC_plusPi_6FEB90
@@ -2602,8 +2344,6 @@ void dynInit_flt_8791AC_plusPi_6FEB90()
 {
   flt_8791AC = flt_81AFC4 + 3.141592741012573;
 }
-// 81AFC4: using guessed type float flt_81AFC4;
-// 8791AC: using guessed type float flt_8791AC;
 
 //======================================================================
 // dynInit_flt_8792DC_plusPi_6FEBB0
@@ -2616,8 +2356,6 @@ void dynInit_flt_8792DC_plusPi_6FEBB0()
 {
   flt_8792DC = flt_81B008 + 3.141592741012573;
 }
-// 81B008: using guessed type float flt_81B008;
-// 8792DC: using guessed type float flt_8792DC;
 
 //======================================================================
 // dynInit_flt_8792E0_plusPi_6FEBD0
@@ -2630,8 +2368,6 @@ void dynInit_flt_8792E0_plusPi_6FEBD0()
 {
   flt_8792E0 = flt_81B044 + 3.141592741012573;
 }
-// 81B044: using guessed type float flt_81B044;
-// 8792E0: using guessed type float flt_8792E0;
 
 //======================================================================
 // dynInit_flt_8793E0_plusPi_6FEBF0
@@ -2644,8 +2380,6 @@ void dynInit_flt_8793E0_plusPi_6FEBF0()
 {
   flt_8793E0 = flt_81B090 + 3.141592741012573;
 }
-// 81B090: using guessed type float flt_81B090;
-// 8793E0: using guessed type float flt_8793E0;
 
 //======================================================================
 // dynInit_flt_879418_plusPi_6FEC10
@@ -2658,8 +2392,6 @@ void dynInit_flt_879418_plusPi_6FEC10()
 {
   flt_879418 = flt_81B0CC + 3.141592741012573;
 }
-// 81B0CC: using guessed type float flt_81B0CC;
-// 879418: using guessed type float flt_879418;
 
 //======================================================================
 // dynInit_flt_879430_plusPi_6FEC30
@@ -2672,8 +2404,6 @@ void dynInit_flt_879430_plusPi_6FEC30()
 {
   flt_879430 = flt_81B16C + 3.141592741012573;
 }
-// 81B16C: using guessed type float flt_81B16C;
-// 879430: using guessed type float flt_879430;
 
 //======================================================================
 // dynInit_flt_879448_plusPi_6FEC50
@@ -2686,8 +2416,6 @@ void dynInit_flt_879448_plusPi_6FEC50()
 {
   flt_879448 = flt_81B234 + 3.141592741012573;
 }
-// 81B234: using guessed type float flt_81B234;
-// 879448: using guessed type float flt_879448;
 
 //======================================================================
 // dynInit_flt_879518_plusPi_6FEC70
@@ -2700,8 +2428,6 @@ void dynInit_flt_879518_plusPi_6FEC70()
 {
   flt_879518 = flt_81B268 + 3.141592741012573;
 }
-// 81B268: using guessed type float flt_81B268;
-// 879518: using guessed type float flt_879518;
 
 //======================================================================
 // dynInit_flt_879838_plusPi_6FEC90
@@ -2714,8 +2440,6 @@ void dynInit_flt_879838_plusPi_6FEC90()
 {
   flt_879838 = flt_81B29C + 3.141592741012573;
 }
-// 81B29C: using guessed type float flt_81B29C;
-// 879838: using guessed type float flt_879838;
 
 //======================================================================
 // dynInit_flt_87983C_plusPi_6FECB0
@@ -2728,8 +2452,6 @@ void dynInit_flt_87983C_plusPi_6FECB0()
 {
   flt_87983C = flt_81B2C4 + 3.141592741012573;
 }
-// 81B2C4: using guessed type float flt_81B2C4;
-// 87983C: using guessed type float flt_87983C;
 
 //======================================================================
 // mot3_initializer
@@ -2777,8 +2499,6 @@ void dynInit_flt_87BEE0_plusPi_6FF700()
 {
   flt_87BEE0 = flt_81EDD4 + 3.141592741012573;
 }
-// 81EDD4: using guessed type float flt_81EDD4;
-// 87BEE0: using guessed type float flt_87BEE0;
 
 //======================================================================
 // dynInit_flt_87BEEC_plusPi_6FF720
@@ -2791,8 +2511,6 @@ void dynInit_flt_87BEEC_plusPi_6FF720()
 {
   flt_87BEEC = flt_81EDF8 + 3.141592741012573;
 }
-// 81EDF8: using guessed type float flt_81EDF8;
-// 87BEEC: using guessed type float flt_87BEEC;
 
 //======================================================================
 // dynInit_flt_87BEFC_plusPi_6FF740
@@ -2805,8 +2523,6 @@ void dynInit_flt_87BEFC_plusPi_6FF740()
 {
   flt_87BEFC = flt_81EE1C + 3.141592741012573;
 }
-// 81EE1C: using guessed type float flt_81EE1C;
-// 87BEFC: using guessed type float flt_87BEFC;
 
 //======================================================================
 // dynInit_flt_87BF08_plusPi_6FF760
@@ -2819,8 +2535,6 @@ void dynInit_flt_87BF08_plusPi_6FF760()
 {
   flt_87BF08 = flt_81EEBC + 3.141592741012573;
 }
-// 81EEBC: using guessed type float flt_81EEBC;
-// 87BF08: using guessed type float flt_87BF08;
 
 //======================================================================
 // dynInit_flt_87BF14_plusPi_6FF780
@@ -2833,8 +2547,6 @@ void dynInit_flt_87BF14_plusPi_6FF780()
 {
   flt_87BF14 = flt_81EEF8 + 3.141592741012573;
 }
-// 81EEF8: using guessed type float flt_81EEF8;
-// 87BF14: using guessed type float flt_87BF14;
 
 //======================================================================
 // dynInit_flt_87BF20_plusPi_6FF7A0
@@ -2847,8 +2559,6 @@ void dynInit_flt_87BF20_plusPi_6FF7A0()
 {
   flt_87BF20 = flt_81EF34 + 3.141592741012573;
 }
-// 81EF34: using guessed type float flt_81EF34;
-// 87BF20: using guessed type float flt_87BF20;
 
 //======================================================================
 // dynInit_flt_87BF50_plusPi_6FF7C0
@@ -2861,8 +2571,6 @@ void dynInit_flt_87BF50_plusPi_6FF7C0()
 {
   flt_87BF50 = flt_81F00C + 3.141592741012573;
 }
-// 81F00C: using guessed type float flt_81F00C;
-// 87BF50: using guessed type float flt_87BF50;
 
 //======================================================================
 // dynInit_flt_87BF60_plusPi_6FF7E0
@@ -2875,8 +2583,6 @@ void dynInit_flt_87BF60_plusPi_6FF7E0()
 {
   flt_87BF60 = flt_81F064 + 3.141592741012573;
 }
-// 81F064: using guessed type float flt_81F064;
-// 87BF60: using guessed type float flt_87BF60;
 
 //======================================================================
 // dynInit_flt_87BF6C_plusPi_6FF800
@@ -2889,8 +2595,6 @@ void dynInit_flt_87BF6C_plusPi_6FF800()
 {
   flt_87BF6C = flt_81F088 + 3.141592741012573;
 }
-// 81F088: using guessed type float flt_81F088;
-// 87BF6C: using guessed type float flt_87BF6C;
 
 //======================================================================
 // dynInit_flt_87BF78_plusPi_6FF820
@@ -2903,8 +2607,6 @@ void dynInit_flt_87BF78_plusPi_6FF820()
 {
   flt_87BF78 = flt_81F0B4 + 3.141592741012573;
 }
-// 81F0B4: using guessed type float flt_81F0B4;
-// 87BF78: using guessed type float flt_87BF78;
 
 //======================================================================
 // dynInit_flt_87BF84_plusPi_6FF840
@@ -2917,8 +2619,6 @@ void dynInit_flt_87BF84_plusPi_6FF840()
 {
   flt_87BF84 = flt_81F0D8 + 3.141592741012573;
 }
-// 81F0D8: using guessed type float flt_81F0D8;
-// 87BF84: using guessed type float flt_87BF84;
 
 //======================================================================
 // dynInit_flt_87BF90_plusPi_6FF860
@@ -2931,8 +2631,6 @@ void dynInit_flt_87BF90_plusPi_6FF860()
 {
   flt_87BF90 = flt_81F0FC + 3.141592741012573;
 }
-// 81F0FC: using guessed type float flt_81F0FC;
-// 87BF90: using guessed type float flt_87BF90;
 
 //======================================================================
 // dynInit_flt_87BF98_plusPi_6FF880
@@ -2945,8 +2643,6 @@ void dynInit_flt_87BF98_plusPi_6FF880()
 {
   flt_87BF98 = flt_81F120 + 3.141592741012573;
 }
-// 81F120: using guessed type float flt_81F120;
-// 87BF98: using guessed type float flt_87BF98;
 
 //======================================================================
 // dynInit_flt_87BFA0_plusPi_6FF8A0
@@ -2959,8 +2655,6 @@ void dynInit_flt_87BFA0_plusPi_6FF8A0()
 {
   flt_87BFA0 = flt_81F19C + 3.141592741012573;
 }
-// 81F19C: using guessed type float flt_81F19C;
-// 87BFA0: using guessed type float flt_87BFA0;
 
 //======================================================================
 // dynInit_flt_87BFAC_plusPi_6FF8C0
@@ -2973,8 +2667,6 @@ void dynInit_flt_87BFAC_plusPi_6FF8C0()
 {
   flt_87BFAC = flt_81F208 + 3.141592741012573;
 }
-// 81F208: using guessed type float flt_81F208;
-// 87BFAC: using guessed type float flt_87BFAC;
 
 //======================================================================
 // dynInit_flt_82704C_700670
@@ -2987,7 +2679,6 @@ void dynInit_flt_82704C_700670()
 {
   flt_82704C = 0.01745329300562541 * 0.0;
 }
-// 82704C: using guessed type float flt_82704C;
 
 //======================================================================
 // dynInit_flt_87D1A0_plusPi_700B50
@@ -3000,8 +2691,6 @@ void dynInit_flt_87D1A0_plusPi_700B50()
 {
   flt_87D1A0 = flt_827D74 + 3.141592741012573;
 }
-// 827D74: using guessed type float flt_827D74;
-// 87D1A0: using guessed type float flt_87D1A0;
 
 //======================================================================
 // dynInit_flt_87D1B0_plusPi_700B70
@@ -3014,8 +2703,6 @@ void dynInit_flt_87D1B0_plusPi_700B70()
 {
   flt_87D1B0 = flt_827DB0 + 3.141592741012573;
 }
-// 827DB0: using guessed type float flt_827DB0;
-// 87D1B0: using guessed type float flt_87D1B0;
 
 //======================================================================
 // dynInit_flt_87D1B8_plusPi_700B90
@@ -3028,8 +2715,6 @@ void dynInit_flt_87D1B8_plusPi_700B90()
 {
   flt_87D1B8 = flt_827DD4 + 3.141592741012573;
 }
-// 827DD4: using guessed type float flt_827DD4;
-// 87D1B8: using guessed type float flt_87D1B8;
 
 //======================================================================
 // dynInit_flt_87D1BC_plusPi_700BB0
@@ -3042,8 +2727,6 @@ void dynInit_flt_87D1BC_plusPi_700BB0()
 {
   flt_87D1BC = flt_827E00 + 3.141592741012573;
 }
-// 827E00: using guessed type float flt_827E00;
-// 87D1BC: using guessed type float flt_87D1BC;
 
 //======================================================================
 // dynInit_flt_87D1C8_plusPi_700BD0
@@ -3056,8 +2739,6 @@ void dynInit_flt_87D1C8_plusPi_700BD0()
 {
   flt_87D1C8 = flt_827E64 + 3.141592741012573;
 }
-// 827E64: using guessed type float flt_827E64;
-// 87D1C8: using guessed type float flt_87D1C8;
 
 //======================================================================
 // dynInit_flt_87D1FC_plusPi_700BF0
@@ -3070,8 +2751,6 @@ void dynInit_flt_87D1FC_plusPi_700BF0()
 {
   flt_87D1FC = flt_827E88 + 3.141592741012573;
 }
-// 827E88: using guessed type float flt_827E88;
-// 87D1FC: using guessed type float flt_87D1FC;
 
 //======================================================================
 // dynInit_flt_87D204_plusPi_700C10
@@ -3084,8 +2763,6 @@ void dynInit_flt_87D204_plusPi_700C10()
 {
   flt_87D204 = flt_827EB0 + 3.141592741012573;
 }
-// 827EB0: using guessed type float flt_827EB0;
-// 87D204: using guessed type float flt_87D204;
 
 //======================================================================
 // dynInit_flt_87D230_plusPi_700C30
@@ -3098,8 +2775,6 @@ void dynInit_flt_87D230_plusPi_700C30()
 {
   flt_87D230 = flt_827ED8 + 3.141592741012573;
 }
-// 827ED8: using guessed type float flt_827ED8;
-// 87D230: using guessed type float flt_87D230;
 
 //======================================================================
 // dynInit_flt_87D23C_plusPi_700C50
@@ -3112,8 +2787,6 @@ void dynInit_flt_87D23C_plusPi_700C50()
 {
   flt_87D23C = flt_827EFC + 3.141592741012573;
 }
-// 827EFC: using guessed type float flt_827EFC;
-// 87D23C: using guessed type float flt_87D23C;
 
 //======================================================================
 // dynInit_flt_87D264_plusPi_700C70
@@ -3126,8 +2799,6 @@ void dynInit_flt_87D264_plusPi_700C70()
 {
   flt_87D264 = flt_827F7C + 3.141592741012573;
 }
-// 827F7C: using guessed type float flt_827F7C;
-// 87D264: using guessed type float flt_87D264;
 
 //======================================================================
 // dynInit_flt_87D290_plusPi_700C90
@@ -3140,8 +2811,6 @@ void dynInit_flt_87D290_plusPi_700C90()
 {
   flt_87D290 = flt_828034 + 3.141592741012573;
 }
-// 828034: using guessed type float flt_828034;
-// 87D290: using guessed type float flt_87D290;
 
 //======================================================================
 // dynInit_flt_87D298_plusPi_700CB0
@@ -3154,8 +2823,6 @@ void dynInit_flt_87D298_plusPi_700CB0()
 {
   flt_87D298 = flt_828074 + 3.141592741012573;
 }
-// 828074: using guessed type float flt_828074;
-// 87D298: using guessed type float flt_87D298;
 
 //======================================================================
 // dynInit_flt_87D29C_plusPi_700CD0
@@ -3168,8 +2835,6 @@ void dynInit_flt_87D29C_plusPi_700CD0()
 {
   flt_87D29C = flt_8280B8 + 3.141592741012573;
 }
-// 8280B8: using guessed type float flt_8280B8;
-// 87D29C: using guessed type float flt_87D29C;
 
 //======================================================================
 // dynInit_flt_87D2A0_plusPi_700CF0
@@ -3182,8 +2847,6 @@ void dynInit_flt_87D2A0_plusPi_700CF0()
 {
   flt_87D2A0 = flt_8280F8 + 3.141592741012573;
 }
-// 8280F8: using guessed type float flt_8280F8;
-// 87D2A0: using guessed type float flt_87D2A0;
 
 //======================================================================
 // dynInit_flt_87D2D8_plusPi_700D50
@@ -3196,8 +2859,6 @@ void dynInit_flt_87D2D8_plusPi_700D50()
 {
   flt_87D2D8 = flt_828874 + 3.141592741012573;
 }
-// 828874: using guessed type float flt_828874;
-// 87D2D8: using guessed type float flt_87D2D8;
 
 //======================================================================
 // dynInit_flt_87D2F8_plusPi_700D70
@@ -3210,8 +2871,6 @@ void dynInit_flt_87D2F8_plusPi_700D70()
 {
   flt_87D2F8 = flt_8288E8 + 3.141592741012573;
 }
-// 8288E8: using guessed type float flt_8288E8;
-// 87D2F8: using guessed type float flt_87D2F8;
 
 //======================================================================
 // dynInit_flt_87D308_plusPi_700D90
@@ -3224,8 +2883,6 @@ void dynInit_flt_87D308_plusPi_700D90()
 {
   flt_87D308 = flt_828B64 + 3.141592741012573;
 }
-// 828B64: using guessed type float flt_828B64;
-// 87D308: using guessed type float flt_87D308;
 
 //======================================================================
 // dynInit_flt_87D310_plusPi_700DB0
@@ -3238,8 +2895,6 @@ void dynInit_flt_87D310_plusPi_700DB0()
 {
   flt_87D310 = flt_828C5C + 3.141592741012573;
 }
-// 828C5C: using guessed type float flt_828C5C;
-// 87D310: using guessed type float flt_87D310;
 
 //======================================================================
 // dynInit_flt_87D340_plusPi_700DD0
@@ -3252,8 +2907,6 @@ void dynInit_flt_87D340_plusPi_700DD0()
 {
   flt_87D340 = flt_828CA4 + 3.141592741012573;
 }
-// 828CA4: using guessed type float flt_828CA4;
-// 87D340: using guessed type float flt_87D340;
 
 //======================================================================
 // dynInit_flt_87D344_plusPi_700DF0
@@ -3266,8 +2919,6 @@ void dynInit_flt_87D344_plusPi_700DF0()
 {
   flt_87D344 = flt_828CE4 + 3.141592741012573;
 }
-// 828CE4: using guessed type float flt_828CE4;
-// 87D344: using guessed type float flt_87D344;
 
 //======================================================================
 // dynInit_flt_87D348_plusPi_700E10
@@ -3280,8 +2931,6 @@ void dynInit_flt_87D348_plusPi_700E10()
 {
   flt_87D348 = flt_828D20 + 3.141592741012573;
 }
-// 828D20: using guessed type float flt_828D20;
-// 87D348: using guessed type float flt_87D348;
 
 //======================================================================
 // dynInit_flt_87D34C_plusPi_700E30
@@ -3294,8 +2943,6 @@ void dynInit_flt_87D34C_plusPi_700E30()
 {
   flt_87D34C = flt_828DE0 + 3.141592741012573;
 }
-// 828DE0: using guessed type float flt_828DE0;
-// 87D34C: using guessed type float flt_87D34C;
 
 //======================================================================
 // dynInit_flt_87D350_plusPi_700E50
@@ -3308,8 +2955,6 @@ void dynInit_flt_87D350_plusPi_700E50()
 {
   flt_87D350 = flt_828E38 + 3.141592741012573;
 }
-// 828E38: using guessed type float flt_828E38;
-// 87D350: using guessed type float flt_87D350;
 
 //======================================================================
 // dynInit_flt_87D354_plusPi_700E70
@@ -3322,8 +2967,6 @@ void dynInit_flt_87D354_plusPi_700E70()
 {
   flt_87D354 = flt_828F44 + 3.141592741012573;
 }
-// 828F44: using guessed type float flt_828F44;
-// 87D354: using guessed type float flt_87D354;
 
 //======================================================================
 // dynInit_flt_87D358_plusPi_700E90
@@ -3336,8 +2979,6 @@ void dynInit_flt_87D358_plusPi_700E90()
 {
   flt_87D358 = flt_829560 + 3.141592741012573;
 }
-// 829560: using guessed type float flt_829560;
-// 87D358: using guessed type float flt_87D358;
 
 //======================================================================
 // dynInit_nullfunc_230_700EB0
@@ -3362,8 +3003,6 @@ void dynInit_flt_87D37C_plusPi_700EC0()
 {
   flt_87D37C = flt_829674 + 3.141592741012573;
 }
-// 829674: using guessed type float flt_829674;
-// 87D37C: using guessed type float flt_87D37C;
 
 //======================================================================
 // dynInit_flt_87D380_plusPi_700EE0
@@ -3376,8 +3015,6 @@ void dynInit_flt_87D380_plusPi_700EE0()
 {
   flt_87D380 = flt_829714 + 3.141592741012573;
 }
-// 829714: using guessed type float flt_829714;
-// 87D380: using guessed type float flt_87D380;
 
 //======================================================================
 // dynInit_flt_87D384_plusPi_700F00
@@ -3390,8 +3027,6 @@ void dynInit_flt_87D384_plusPi_700F00()
 {
   flt_87D384 = flt_829944 + 3.141592741012573;
 }
-// 829944: using guessed type float flt_829944;
-// 87D384: using guessed type float flt_87D384;
 
 //======================================================================
 // dynInit_flt_87D388_plusPi_700F20
@@ -3404,8 +3039,6 @@ void dynInit_flt_87D388_plusPi_700F20()
 {
   flt_87D388 = flt_829A6C + 3.141592741012573;
 }
-// 829A6C: using guessed type float flt_829A6C;
-// 87D388: using guessed type float flt_87D388;
 
 //======================================================================
 // dynInit_flt_87D38C_plusPi_700F40
@@ -3418,8 +3051,6 @@ void dynInit_flt_87D38C_plusPi_700F40()
 {
   flt_87D38C = flt_829AAC + 3.141592741012573;
 }
-// 829AAC: using guessed type float flt_829AAC;
-// 87D38C: using guessed type float flt_87D38C;
 
 //======================================================================
 // dynInit_flt_87D394_plusPi_700F60
@@ -3432,8 +3063,6 @@ void dynInit_flt_87D394_plusPi_700F60()
 {
   flt_87D394 = flt_829B18 + 3.141592741012573;
 }
-// 829B18: using guessed type float flt_829B18;
-// 87D394: using guessed type float flt_87D394;
 
 //======================================================================
 // dynInit_flt_87D39C_plusPi_700F80
@@ -3446,8 +3075,6 @@ void dynInit_flt_87D39C_plusPi_700F80()
 {
   flt_87D39C = flt_829B3C + 3.141592741012573;
 }
-// 829B3C: using guessed type float flt_829B3C;
-// 87D39C: using guessed type float flt_87D39C;
 
 //======================================================================
 // dynInit_flt_87D3A0_plusPi_700FA0
@@ -3460,8 +3087,6 @@ void dynInit_flt_87D3A0_plusPi_700FA0()
 {
   flt_87D3A0 = flt_829BAC + 3.141592741012573;
 }
-// 829BAC: using guessed type float flt_829BAC;
-// 87D3A0: using guessed type float flt_87D3A0;
 
 //======================================================================
 // dynInit_flt_87D3A4_plusPi_700FC0
@@ -3474,8 +3099,6 @@ void dynInit_flt_87D3A4_plusPi_700FC0()
 {
   flt_87D3A4 = flt_829C10 + 3.141592741012573;
 }
-// 829C10: using guessed type float flt_829C10;
-// 87D3A4: using guessed type float flt_87D3A4;
 
 //======================================================================
 // dynInit_flt_87D3A8_plusPi_700FE0
@@ -3488,8 +3111,6 @@ void dynInit_flt_87D3A8_plusPi_700FE0()
 {
   flt_87D3A8 = flt_829C58 + 3.141592741012573;
 }
-// 829C58: using guessed type float flt_829C58;
-// 87D3A8: using guessed type float flt_87D3A8;
 
 //======================================================================
 // dynInit_flt_87D3AC_plusPi_701000
@@ -3502,8 +3123,6 @@ void dynInit_flt_87D3AC_plusPi_701000()
 {
   flt_87D3AC = flt_829CC4 + 3.141592741012573;
 }
-// 829CC4: using guessed type float flt_829CC4;
-// 87D3AC: using guessed type float flt_87D3AC;
 
 //======================================================================
 // dynInit_flt_87D3B0_plusPi_701020
@@ -3516,8 +3135,6 @@ void dynInit_flt_87D3B0_plusPi_701020()
 {
   flt_87D3B0 = flt_829D30 + 3.141592741012573;
 }
-// 829D30: using guessed type float flt_829D30;
-// 87D3B0: using guessed type float flt_87D3B0;
 
 //======================================================================
 // dynInit_flt_87D3B4_plusPi_701040
@@ -3530,8 +3147,6 @@ void dynInit_flt_87D3B4_plusPi_701040()
 {
   flt_87D3B4 = flt_829D54 + 3.141592741012573;
 }
-// 829D54: using guessed type float flt_829D54;
-// 87D3B4: using guessed type float flt_87D3B4;
 
 //======================================================================
 // dynInit_flt_87D3BC_plusPi_701060
@@ -3544,8 +3159,6 @@ void dynInit_flt_87D3BC_plusPi_701060()
 {
   flt_87D3BC = flt_829DC0 + 3.141592741012573;
 }
-// 829DC0: using guessed type float flt_829DC0;
-// 87D3BC: using guessed type float flt_87D3BC;
 
 //======================================================================
 // dynInit_flt_87D3C4_plusPi_701080
@@ -3558,8 +3171,6 @@ void dynInit_flt_87D3C4_plusPi_701080()
 {
   flt_87D3C4 = flt_829E30 + 3.141592741012573;
 }
-// 829E30: using guessed type float flt_829E30;
-// 87D3C4: using guessed type float flt_87D3C4;
 
 //======================================================================
 // dynInit_flt_87D3C8_plusPi_7010A0
@@ -3572,8 +3183,6 @@ void dynInit_flt_87D3C8_plusPi_7010A0()
 {
   flt_87D3C8 = flt_829E54 + 3.141592741012573;
 }
-// 829E54: using guessed type float flt_829E54;
-// 87D3C8: using guessed type float flt_87D3C8;
 
 //======================================================================
 // dynInit_flt_87D3D0_plusPi_7010C0
@@ -3586,8 +3195,6 @@ void dynInit_flt_87D3D0_plusPi_7010C0()
 {
   flt_87D3D0 = flt_829EA0 + 3.141592741012573;
 }
-// 829EA0: using guessed type float flt_829EA0;
-// 87D3D0: using guessed type float flt_87D3D0;
 
 //======================================================================
 // dynInit_flt_87D3DC_plusPi_7010E0
@@ -3600,8 +3207,6 @@ void dynInit_flt_87D3DC_plusPi_7010E0()
 {
   flt_87D3DC = flt_829EEC + 3.141592741012573;
 }
-// 829EEC: using guessed type float flt_829EEC;
-// 87D3DC: using guessed type float flt_87D3DC;
 
 //======================================================================
 // dynInit_flt_87D3E4_plusPi_701100
@@ -3614,8 +3219,6 @@ void dynInit_flt_87D3E4_plusPi_701100()
 {
   flt_87D3E4 = flt_829F38 + 3.141592741012573;
 }
-// 829F38: using guessed type float flt_829F38;
-// 87D3E4: using guessed type float flt_87D3E4;
 
 //======================================================================
 // dynInit_flt_87D3E8_plusPi_701120
@@ -3628,8 +3231,6 @@ void dynInit_flt_87D3E8_plusPi_701120()
 {
   flt_87D3E8 = flt_829FA8 + 3.141592741012573;
 }
-// 829FA8: using guessed type float flt_829FA8;
-// 87D3E8: using guessed type float flt_87D3E8;
 
 //======================================================================
 // dynInit_flt_87D3EC_plusPi_701140
@@ -3642,8 +3243,6 @@ void dynInit_flt_87D3EC_plusPi_701140()
 {
   flt_87D3EC = flt_829FF0 + 3.141592741012573;
 }
-// 829FF0: using guessed type float flt_829FF0;
-// 87D3EC: using guessed type float flt_87D3EC;
 
 //======================================================================
 // dynInit_flt_87D3F0_plusPi_701160
@@ -3656,8 +3255,6 @@ void dynInit_flt_87D3F0_plusPi_701160()
 {
   flt_87D3F0 = flt_82A054 + 3.141592741012573;
 }
-// 82A054: using guessed type float flt_82A054;
-// 87D3F0: using guessed type float flt_87D3F0;
 
 //======================================================================
 // dynInit_flt_87D3F4_plusPi_701180
@@ -3670,8 +3267,6 @@ void dynInit_flt_87D3F4_plusPi_701180()
 {
   flt_87D3F4 = flt_82A09C + 3.141592741012573;
 }
-// 82A09C: using guessed type float flt_82A09C;
-// 87D3F4: using guessed type float flt_87D3F4;
 
 //======================================================================
 // dynInit_flt_87D3F8_plusPi_7011A0
@@ -3684,8 +3279,6 @@ void dynInit_flt_87D3F8_plusPi_7011A0()
 {
   flt_87D3F8 = flt_82A0E4 + 3.141592741012573;
 }
-// 82A0E4: using guessed type float flt_82A0E4;
-// 87D3F8: using guessed type float flt_87D3F8;
 
 //======================================================================
 // dynInit_flt_87D3FC_plusPi_7011C0
@@ -3698,8 +3291,6 @@ void dynInit_flt_87D3FC_plusPi_7011C0()
 {
   flt_87D3FC = flt_82A12C + 3.141592741012573;
 }
-// 82A12C: using guessed type float flt_82A12C;
-// 87D3FC: using guessed type float flt_87D3FC;
 
 //======================================================================
 // dynInit_flt_87D400_plusPi_7011E0
@@ -3712,8 +3303,6 @@ void dynInit_flt_87D400_plusPi_7011E0()
 {
   flt_87D400 = flt_82A178 + 3.141592741012573;
 }
-// 82A178: using guessed type float flt_82A178;
-// 87D400: using guessed type float flt_87D400;
 
 //======================================================================
 // dynInit_flt_87D408_plusPi_701200
@@ -3726,8 +3315,6 @@ void dynInit_flt_87D408_plusPi_701200()
 {
   flt_87D408 = flt_82A1C4 + 3.141592741012573;
 }
-// 82A1C4: using guessed type float flt_82A1C4;
-// 87D408: using guessed type float flt_87D408;
 
 //======================================================================
 // dynInit_flt_87D410_plusPi_701220
@@ -3740,8 +3327,6 @@ void dynInit_flt_87D410_plusPi_701220()
 {
   flt_87D410 = flt_82A1E8 + 3.141592741012573;
 }
-// 82A1E8: using guessed type float flt_82A1E8;
-// 87D410: using guessed type float flt_87D410;
 
 //======================================================================
 // dynInit_flt_87D414_plusPi_701240
@@ -3754,8 +3339,6 @@ void dynInit_flt_87D414_plusPi_701240()
 {
   flt_87D414 = flt_82A258 + 3.141592741012573;
 }
-// 82A258: using guessed type float flt_82A258;
-// 87D414: using guessed type float flt_87D414;
 
 //======================================================================
 // dynInit_flt_87D418_plusPi_701260
@@ -3768,8 +3351,6 @@ void dynInit_flt_87D418_plusPi_701260()
 {
   flt_87D418 = flt_82A2B4 + 3.141592741012573;
 }
-// 82A2B4: using guessed type float flt_82A2B4;
-// 87D418: using guessed type float flt_87D418;
 
 //======================================================================
 // dynInit_flt_87D41C_plusPi_701280
@@ -3782,8 +3363,6 @@ void dynInit_flt_87D41C_plusPi_701280()
 {
   flt_87D41C = flt_82A300 + 3.141592741012573;
 }
-// 82A300: using guessed type float flt_82A300;
-// 87D41C: using guessed type float flt_87D41C;
 
 //======================================================================
 // dynInit_flt_87D420_plusPi_7012A0
@@ -3796,8 +3375,6 @@ void dynInit_flt_87D420_plusPi_7012A0()
 {
   flt_87D420 = flt_82A364 + 3.141592741012573;
 }
-// 82A364: using guessed type float flt_82A364;
-// 87D420: using guessed type float flt_87D420;
 
 //======================================================================
 // dynInit_flt_87D450_plusPi_7012C0
@@ -3810,8 +3387,6 @@ void dynInit_flt_87D450_plusPi_7012C0()
 {
   flt_87D450 = flt_82A3DC + 3.141592741012573;
 }
-// 82A3DC: using guessed type float flt_82A3DC;
-// 87D450: using guessed type float flt_87D450;
 
 //======================================================================
 // dynInit_flt_87D460_plusPi_7012E0
@@ -3824,8 +3399,6 @@ void dynInit_flt_87D460_plusPi_7012E0()
 {
   flt_87D460 = flt_82A428 + 3.141592741012573;
 }
-// 82A428: using guessed type float flt_82A428;
-// 87D460: using guessed type float flt_87D460;
 
 //======================================================================
 // dynInit_flt_87D468_plusPi_701300
@@ -3838,8 +3411,6 @@ void dynInit_flt_87D468_plusPi_701300()
 {
   flt_87D468 = flt_82A468 + 3.141592741012573;
 }
-// 82A468: using guessed type float flt_82A468;
-// 87D468: using guessed type float flt_87D468;
 
 //======================================================================
 // dynInit_flt_87D48C_plusPi_701320
@@ -3852,8 +3423,6 @@ void dynInit_flt_87D48C_plusPi_701320()
 {
   flt_87D48C = flt_82A4DC + 3.141592741012573;
 }
-// 82A4DC: using guessed type float flt_82A4DC;
-// 87D48C: using guessed type float flt_87D48C;
 
 //======================================================================
 // dynInit_flt_87D498_plusPi_701340
@@ -3866,8 +3435,6 @@ void dynInit_flt_87D498_plusPi_701340()
 {
   flt_87D498 = flt_82A524 + 3.141592741012573;
 }
-// 82A524: using guessed type float flt_82A524;
-// 87D498: using guessed type float flt_87D498;
 
 //======================================================================
 // dynInit_flt_87D49C_plusPi_701360
@@ -3880,8 +3447,6 @@ void dynInit_flt_87D49C_plusPi_701360()
 {
   flt_87D49C = flt_82A568 + 3.141592741012573;
 }
-// 82A568: using guessed type float flt_82A568;
-// 87D49C: using guessed type float flt_87D49C;
 
 //======================================================================
 // dynInit_flt_87D4D0_plusPi_701380
@@ -3894,8 +3459,6 @@ void dynInit_flt_87D4D0_plusPi_701380()
 {
   flt_87D4D0 = flt_82A5A8 + 3.141592741012573;
 }
-// 82A5A8: using guessed type float flt_82A5A8;
-// 87D4D0: using guessed type float flt_87D4D0;
 
 //======================================================================
 // dynInit_flt_87D4F0_plusPi_7013A0
@@ -3908,8 +3471,6 @@ void dynInit_flt_87D4F0_plusPi_7013A0()
 {
   flt_87D4F0 = flt_82A61C + 3.141592741012573;
 }
-// 82A61C: using guessed type float flt_82A61C;
-// 87D4F0: using guessed type float flt_87D4F0;
 
 //======================================================================
 // dynInit_flt_87D500_plusPi_7013C0
@@ -3922,8 +3483,6 @@ void dynInit_flt_87D500_plusPi_7013C0()
 {
   flt_87D500 = flt_82A6B0 + 3.141592741012573;
 }
-// 82A6B0: using guessed type float flt_82A6B0;
-// 87D500: using guessed type float flt_87D500;
 
 //======================================================================
 // dynInit_flt_87D508_plusPi_7013E0
@@ -3936,8 +3495,6 @@ void dynInit_flt_87D508_plusPi_7013E0()
 {
   flt_87D508 = flt_82A6D4 + 3.141592741012573;
 }
-// 82A6D4: using guessed type float flt_82A6D4;
-// 87D508: using guessed type float flt_87D508;
 
 //======================================================================
 // dynInit_flt_87D50C_plusPi_701400
@@ -3950,8 +3507,6 @@ void dynInit_flt_87D50C_plusPi_701400()
 {
   flt_87D50C = flt_82A718 + 3.141592741012573;
 }
-// 82A718: using guessed type float flt_82A718;
-// 87D50C: using guessed type float flt_87D50C;
 
 //======================================================================
 // dynInit_flt_87D510_plusPi_701420
@@ -3964,8 +3519,6 @@ void dynInit_flt_87D510_plusPi_701420()
 {
   flt_87D510 = flt_82A73C + 3.141592741012573;
 }
-// 82A73C: using guessed type float flt_82A73C;
-// 87D510: using guessed type float flt_87D510;
 
 //======================================================================
 // dynInit_flt_87D514_plusPi_701440
@@ -3978,8 +3531,6 @@ void dynInit_flt_87D514_plusPi_701440()
 {
   flt_87D514 = flt_82A760 + 3.141592741012573;
 }
-// 82A760: using guessed type float flt_82A760;
-// 87D514: using guessed type float flt_87D514;
 
 //======================================================================
 // dynInit_flt_87D538_plusPi_701460
@@ -3992,8 +3543,6 @@ void dynInit_flt_87D538_plusPi_701460()
 {
   flt_87D538 = flt_82A7DC + 3.141592741012573;
 }
-// 82A7DC: using guessed type float flt_82A7DC;
-// 87D538: using guessed type float flt_87D538;
 
 //======================================================================
 // dynInit_flt_87D544_plusPi_701480
@@ -4006,8 +3555,6 @@ void dynInit_flt_87D544_plusPi_701480()
 {
   flt_87D544 = flt_82A800 + 3.141592741012573;
 }
-// 82A800: using guessed type float flt_82A800;
-// 87D544: using guessed type float flt_87D544;
 
 //======================================================================
 // dynInit_flt_87D548_plusPi_7014A0
@@ -4020,8 +3567,6 @@ void dynInit_flt_87D548_plusPi_7014A0()
 {
   flt_87D548 = flt_82A824 + 3.141592741012573;
 }
-// 82A824: using guessed type float flt_82A824;
-// 87D548: using guessed type float flt_87D548;
 
 //======================================================================
 // dynInit_flt_87D54C_plusPi_7014C0
@@ -4034,8 +3579,6 @@ void dynInit_flt_87D54C_plusPi_7014C0()
 {
   flt_87D54C = flt_82A848 + 3.141592741012573;
 }
-// 82A848: using guessed type float flt_82A848;
-// 87D54C: using guessed type float flt_87D54C;
 
 //======================================================================
 // dynInit_flt_87D550_plusPi_7014E0
@@ -4048,8 +3591,6 @@ void dynInit_flt_87D550_plusPi_7014E0()
 {
   flt_87D550 = flt_82A88C + 3.141592741012573;
 }
-// 82A88C: using guessed type float flt_82A88C;
-// 87D550: using guessed type float flt_87D550;
 
 //======================================================================
 // dynInit_flt_87D554_plusPi_701500
@@ -4062,8 +3603,6 @@ void dynInit_flt_87D554_plusPi_701500()
 {
   flt_87D554 = flt_82A8FC + 3.141592741012573;
 }
-// 82A8FC: using guessed type float flt_82A8FC;
-// 87D554: using guessed type float flt_87D554;
 
 //======================================================================
 // dynInit_flt_87D558_plusPi_701520
@@ -4076,8 +3615,6 @@ void dynInit_flt_87D558_plusPi_701520()
 {
   flt_87D558 = flt_82A920 + 3.141592741012573;
 }
-// 82A920: using guessed type float flt_82A920;
-// 87D558: using guessed type float flt_87D558;
 
 //======================================================================
 // dynInit_flt_87D55C_plusPi_701540
@@ -4090,8 +3627,6 @@ void dynInit_flt_87D55C_plusPi_701540()
 {
   flt_87D55C = flt_82A964 + 3.141592741012573;
 }
-// 82A964: using guessed type float flt_82A964;
-// 87D55C: using guessed type float flt_87D55C;
 
 //======================================================================
 // dynInit_flt_87D564_plusPi_701560
@@ -4104,8 +3639,6 @@ void dynInit_flt_87D564_plusPi_701560()
 {
   flt_87D564 = flt_82A9D4 + 3.141592741012573;
 }
-// 82A9D4: using guessed type float flt_82A9D4;
-// 87D564: using guessed type float flt_87D564;
 
 //======================================================================
 // dynInit_flt_87D56C_plusPi_701580
@@ -4118,8 +3651,6 @@ void dynInit_flt_87D56C_plusPi_701580()
 {
   flt_87D56C = flt_82AA20 + 3.141592741012573;
 }
-// 82AA20: using guessed type float flt_82AA20;
-// 87D56C: using guessed type float flt_87D56C;
 
 //======================================================================
 // dynInit_flt_87D570_plusPi_7015A0
@@ -4132,8 +3663,6 @@ void dynInit_flt_87D570_plusPi_7015A0()
 {
   flt_87D570 = flt_82AA6C + 3.141592741012573;
 }
-// 82AA6C: using guessed type float flt_82AA6C;
-// 87D570: using guessed type float flt_87D570;
 
 //======================================================================
 // dynInit_flt_87D574_plusPi_7015C0
@@ -4146,8 +3675,6 @@ void dynInit_flt_87D574_plusPi_7015C0()
 {
   flt_87D574 = flt_82AAB0 + 3.141592741012573;
 }
-// 82AAB0: using guessed type float flt_82AAB0;
-// 87D574: using guessed type float flt_87D574;
 
 //======================================================================
 // dynInit_flt_87D578_plusPi_7015E0
@@ -4160,8 +3687,6 @@ void dynInit_flt_87D578_plusPi_7015E0()
 {
   flt_87D578 = flt_82AAD4 + 3.141592741012573;
 }
-// 82AAD4: using guessed type float flt_82AAD4;
-// 87D578: using guessed type float flt_87D578;
 
 //======================================================================
 // dynInit_flt_87D57C_plusPi_701600
@@ -4174,8 +3699,6 @@ void dynInit_flt_87D57C_plusPi_701600()
 {
   flt_87D57C = flt_82AB18 + 3.141592741012573;
 }
-// 82AB18: using guessed type float flt_82AB18;
-// 87D57C: using guessed type float flt_87D57C;
 
 //======================================================================
 // dynInit_flt_87D588_plusPi_701620
@@ -4188,8 +3711,6 @@ void dynInit_flt_87D588_plusPi_701620()
 {
   flt_87D588 = flt_82AB84 + 3.141592741012573;
 }
-// 82AB84: using guessed type float flt_82AB84;
-// 87D588: using guessed type float flt_87D588;
 
 //======================================================================
 // dynInit_flt_87D58C_plusPi_701640
@@ -4202,8 +3723,6 @@ void dynInit_flt_87D58C_plusPi_701640()
 {
   flt_87D58C = flt_82ABA8 + 3.141592741012573;
 }
-// 82ABA8: using guessed type float flt_82ABA8;
-// 87D58C: using guessed type float flt_87D58C;
 
 //======================================================================
 // dynInit_flt_87D590_plusPi_701660
@@ -4216,8 +3735,6 @@ void dynInit_flt_87D590_plusPi_701660()
 {
   flt_87D590 = flt_82ABE8 + 3.141592741012573;
 }
-// 82ABE8: using guessed type float flt_82ABE8;
-// 87D590: using guessed type float flt_87D590;
 
 //======================================================================
 // dynInit_flt_87D594_plusPi_701680
@@ -4230,8 +3747,6 @@ void dynInit_flt_87D594_plusPi_701680()
 {
   flt_87D594 = flt_82AC0C + 3.141592741012573;
 }
-// 82AC0C: using guessed type float flt_82AC0C;
-// 87D594: using guessed type float flt_87D594;
 
 //======================================================================
 // dynInit_flt_87D598_plusPi_7016A0
@@ -4244,8 +3759,6 @@ void dynInit_flt_87D598_plusPi_7016A0()
 {
   flt_87D598 = flt_82AC30 + 3.141592741012573;
 }
-// 82AC30: using guessed type float flt_82AC30;
-// 87D598: using guessed type float flt_87D598;
 
 //======================================================================
 // dynInit_flt_87D5B8_plusPi_7016C0
@@ -4258,8 +3771,6 @@ void dynInit_flt_87D5B8_plusPi_7016C0()
 {
   flt_87D5B8 = flt_82AC54 + 3.141592741012573;
 }
-// 82AC54: using guessed type float flt_82AC54;
-// 87D5B8: using guessed type float flt_87D5B8;
 
 //======================================================================
 // dynInit_nullfunc_231_702380
@@ -4308,8 +3819,6 @@ void dynInit_flt_E144E0_plusPi_7023D0()
 {
   flt_E144E0 = flt_82C4A0 + 3.141592741012573;
 }
-// 82C4A0: using guessed type float flt_82C4A0;
-// E144E0: using guessed type float flt_E144E0;
 
 //======================================================================
 // dynInit_flt_E6EEC4_plusPi_702510
@@ -4322,8 +3831,6 @@ void dynInit_flt_E6EEC4_plusPi_702510()
 {
   flt_E6EEC4 = flt_82CF18 + 3.141592741012573;
 }
-// 82CF18: using guessed type float flt_82CF18;
-// E6EEC4: using guessed type float flt_E6EEC4;
 
 //======================================================================
 // dynInit_flt_E76D98_plusPi_702530
@@ -4336,8 +3843,6 @@ void dynInit_flt_E76D98_plusPi_702530()
 {
   flt_E76D98 = flt_82CF3C + 3.141592741012573;
 }
-// 82CF3C: using guessed type float flt_82CF3C;
-// E76D98: using guessed type float flt_E76D98;
 
 //======================================================================
 // dynInit_nullfunc_234_7025D0

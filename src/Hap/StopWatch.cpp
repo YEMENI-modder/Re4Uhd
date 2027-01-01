@@ -9,11 +9,12 @@
 // FO: 0x005ECC70 | RVA: 0x005ED870 | VA: 0x009ED870 | address: VERIFIED
 // 1.1.0 FO: 0x005EE120 | RVA: 0x005EED20 | VA: 0x009EED20 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-BOOL __thiscall StopWatch::Init_mb(StopWatch *this)
+BOOL StopWatch::Init_mb(StopWatch *this)
 {
-  BOOL result; // eax
-  LARGE_INTEGER Frequency; // [esp+4h] [ebp-8h] BYREF
+  BOOL result;
+  LARGE_INTEGER Frequency;
 
   this->startTime_10.QuadPart = 0;
   this->duration_18.QuadPart = 0;
@@ -29,8 +30,9 @@ BOOL __thiscall StopWatch::Init_mb(StopWatch *this)
 // FO: 0x005ECCB0 | RVA: 0x005ED8B0 | VA: 0x009ED8B0 | address: VERIFIED
 // 1.1.0 FO: 0x005EE160 | RVA: 0x005EED60 | VA: 0x009EED60 | code: same
 // called by: WinMain, systemResetCheck_unused
+// call: __thiscall
 //======================================================================
-void __thiscall StopWatch::Start(StopWatch *this)
+void StopWatch::Start(StopWatch *this)
 {
   QueryPerformanceCounter(&this->startTime_10);
   printf("StopWatch::Start()\n");
@@ -41,10 +43,11 @@ void __thiscall StopWatch::Start(StopWatch *this)
 // FO: 0x005ECCD0 | RVA: 0x005ED8D0 | VA: 0x009ED8D0 | address: VERIFIED
 // 1.1.0 FO: 0x005EE180 | RVA: 0x005EED80 | VA: 0x009EED80 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall StopWatch::Stop(StopWatch *this)
+void StopWatch::Stop(StopWatch *this)
 {
-  LARGE_INTEGER PerformanceCount; // [esp+4h] [ebp-8h] BYREF
+  LARGE_INTEGER PerformanceCount;
 
   QueryPerformanceCounter(&PerformanceCount);
   this->duration_18.QuadPart = PerformanceCount.QuadPart - this->startTime_10.QuadPart;
@@ -56,8 +59,9 @@ void __thiscall StopWatch::Stop(StopWatch *this)
 // FO: 0x005ECD20 | RVA: 0x005ED920 | VA: 0x009ED920 | address: VERIFIED
 // 1.1.0 FO: 0x005EE1D0 | RVA: 0x005EEDD0 | VA: 0x009EEDD0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-LARGE_INTEGER __thiscall StopWatch::GetDuration_mb(StopWatch *this)
+LARGE_INTEGER StopWatch::GetDuration_mb(StopWatch *this)
 {
   return this->duration_18;
 }
@@ -67,8 +71,9 @@ LARGE_INTEGER __thiscall StopWatch::GetDuration_mb(StopWatch *this)
 // FO: 0x005ECD30 | RVA: 0x005ED930 | VA: 0x009ED930 | address: VERIFIED
 // 1.1.0 FO: 0x005EE1E0 | RVA: 0x005EEDE0 | VA: 0x009EEDE0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-double __thiscall StopWatch::GetSeconds_mb(StopWatch *this)
+double StopWatch::GetSeconds_mb(StopWatch *this)
 {
   return (double)this->duration_18.QuadPart / this->frequency_8;
 }
@@ -78,10 +83,11 @@ double __thiscall StopWatch::GetSeconds_mb(StopWatch *this)
 // FO: 0x005ECD50 | RVA: 0x005ED950 | VA: 0x009ED950 | address: VERIFIED
 // 1.1.0 FO: 0x005EE200 | RVA: 0x005EEE00 | VA: 0x009EEE00 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-StopWatch *__thiscall StopWatch::StopWatch_0(StopWatch *this)
+StopWatch *StopWatch::StopWatch_0(StopWatch *this)
 {
-  LARGE_INTEGER Frequency; // [esp+4h] [ebp-8h] BYREF
+  LARGE_INTEGER Frequency;
 
   this->startTime_10.QuadPart = 0;
   this->duration_18.QuadPart = 0;
@@ -97,10 +103,11 @@ StopWatch *__thiscall StopWatch::StopWatch_0(StopWatch *this)
 // FO: 0x005ECDA0 | RVA: 0x005ED9A0 | VA: 0x009ED9A0 | address: VERIFIED
 // 1.1.0 FO: 0x005EE250 | RVA: 0x005EEE50 | VA: 0x009EEE50 | code: same
 // called by: g_CommonStopWatch_initializer
+// call: __thiscall
 //======================================================================
-StopWatch *__thiscall StopWatch::StopWatch(StopWatch *this, const char *name)
+StopWatch *StopWatch::StopWatch(StopWatch *this, const char *name)
 {
-  LARGE_INTEGER Frequency; // [esp+Ch] [ebp-8h] BYREF
+  LARGE_INTEGER Frequency;
 
   this->startTime_10.QuadPart = 0;
   this->duration_18.QuadPart = 0;
@@ -117,8 +124,9 @@ StopWatch *__thiscall StopWatch::StopWatch(StopWatch *this, const char *name)
 // FO: 0x005ECE00 | RVA: 0x005EDA00 | VA: 0x009EDA00 | address: VERIFIED
 // 1.1.0 FO: 0x005EE2B0 | RVA: 0x005EEEB0 | VA: 0x009EEEB0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-float __thiscall StopWatch::GetSecondsFloat_mb(StopWatch *this)
+float StopWatch::GetSecondsFloat_mb(StopWatch *this)
 {
   return (double)this->duration_18.QuadPart / this->frequency_8;
 }

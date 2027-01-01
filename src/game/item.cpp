@@ -236,20 +236,22 @@ int tbl_num_1521 = 43; // weak | EXE VA 0x00C12A20 (1.1.0: 0x00C16230) VERIFIED
 // FO: 0x003040D0 | RVA: 0x00304CD0 | VA: 0x00704CD0 | address: VERIFIED
 // 1.1.0 FO: 0x00304AF0 | RVA: 0x003056F0 | VA: 0x007056F0 | code: same
 // called by: cItemMgr::use
+// does: Adds life to Leon or Ashley (chosen by ItemMgr.m_to_whom), capped at the maximum. Returns 0 if life is already full.
+// call: bool __usercall healing@<al>(int16_t life_add@<cx>)
 //======================================================================
-bool __usercall healing@<al>(int16_t life_add@<cx>)
+bool healing(int16_t life_add)
 {
-  int16_t playerHpMax_4FB6; // cx
-  int16_t subHpMax_4FBA; // cx
+  int16_t playerHpMax;
+  int16_t subHpMax;
 
   if ( !ItemMgr.m_to_whom_12 )
   {
     if ( pG->playerHpCur_4FB4 < pG->playerHpMax_4FB6 )
     {
       pG->playerHpCur_4FB4 += life_add;
-      playerHpMax_4FB6 = pG->playerHpMax_4FB6;
-      if ( pG->playerHpCur_4FB4 > playerHpMax_4FB6 )
-        pG->playerHpCur_4FB4 = playerHpMax_4FB6;
+      playerHpMax = pG->playerHpMax_4FB6;
+      if ( pG->playerHpCur_4FB4 > playerHpMax )
+        pG->playerHpCur_4FB4 = playerHpMax;
       return 1;
     }
     return 0;
@@ -257,9 +259,9 @@ bool __usercall healing@<al>(int16_t life_add@<cx>)
   if ( ItemMgr.m_to_whom_12 != 1 || pG->subHpCur_4FB8 >= pG->subHpMax_4FBA )
     return 0;
   pG->subHpCur_4FB8 += life_add;
-  subHpMax_4FBA = pG->subHpMax_4FBA;
-  if ( pG->subHpCur_4FB8 > subHpMax_4FBA )
-    pG->subHpCur_4FB8 = subHpMax_4FBA;
+  subHpMax = pG->subHpMax_4FBA;
+  if ( pG->subHpCur_4FB8 > subHpMax )
+    pG->subHpCur_4FB8 = subHpMax;
   return 1;
 }
 
@@ -268,8 +270,9 @@ bool __usercall healing@<al>(int16_t life_add@<cx>)
 // FO: 0x00304180 | RVA: 0x00304D80 | VA: 0x00704D80 | address: VERIFIED
 // 1.1.0 FO: 0x00304BA0 | RVA: 0x003057A0 | VA: 0x007057A0 | code: same
 // called by: LifeMeter::move
+// does: Converts a maximum life value into the number of life upgrades taken.
 //======================================================================
-int __cdecl lifeLevel(int level_up_num, int curr_life_max, int init_life_max)
+int lifeLevel(int level_up_num, int curr_life_max, int init_life_max)
 {
   return (int)((double)(level_up_num * (curr_life_max - init_life_max)) / (double)init_life_max + 0.5);
 }
@@ -279,91 +282,92 @@ int __cdecl lifeLevel(int level_up_num, int curr_life_max, int init_life_max)
 // FO: 0x003041B0 | RVA: 0x00304DB0 | VA: 0x00704DB0 | address: VERIFIED
 // 1.1.0 FO: 0x00304BD0 | RVA: 0x003057D0 | VA: 0x007057D0 | code: same
 // called by: BulletInfo::move, GetItemMaxQuantity, ItemExamine::idSet, ItemSelect::init, Merchant::buyup, Merchant::buyupPrice, Merchant::buyupPrice_0, Merchant::makeExerciseList (+57 more)
+// does: Fills ITEM_INFO for an item: type (1 weapon, 9 weapon part, 10 file...), default amount, maximum stack. Some amounts change on the easiest difficulty.
 //======================================================================
-void __cdecl itemInfo(ITEM_ID id, ITEM_INFO *info)
+void itemInfo(ITEM_ID id, ITEM_INFO *info)
 {
-  uint16_t v2; // si
+  uint16_t v2;
 
   switch ( id )
   {
-    case 0u:
-      *(_DWORD *)&info->type_2 = 0xA0502;
+    case ITEM_BULLET_45IN_H:
+      *(uint32_t *)&info->type_2 = 0xA0502;
       if ( pG->gameDifficulty_847C <= DIFFICULTY_VERYEASY )
       {
         info->defNum_3 = 0xA;
         info->maxNum_4 = 0x14;
       }
       break;
-    case 1u:
-    case 2u:
-    case 0xEu:
-    case 0x17u:
-    case 0x35u:
-    case 0x38u:
-    case 0x6Du:
-      *(_DWORD *)&info->type_2 = 0x10103;
+    case ITEM_GRENADE:
+    case ITEM_FLAME_GRENADE:
+    case ITEM_LIGHT_GRENADE:
+    case ITEM_ADA_RPG:
+    case ITEM_RPG7:
+    case ITEM_KNIFE:
+    case ITEM_OMAKE_RPG:
+      *(uint32_t *)&info->type_2 = 0x10103;
       break;
-    case 3u:
-    case 0x10u:
-    case 0x21u:
-    case 0x23u:
-    case 0x24u:
-    case 0x25u:
-    case 0x26u:
-    case 0x27u:
-    case 0x28u:
-    case 0x29u:
-    case 0x2Au:
-    case 0x2Cu:
-    case 0x2Du:
-    case 0x2Eu:
-    case 0x2Fu:
-    case 0x30u:
-    case 0x32u:
-    case 0x34u:
-    case 0x36u:
-    case 0x37u:
-    case 0x3Eu:
-    case 0x40u:
-    case 0x41u:
-    case 0x47u:
-    case 0x51u:
-    case 0x52u:
-    case 0x53u:
-    case 0x6Bu:
-    case 0x6Cu:
-    case 0x94u:
-    case 0x99u:
-    case 0xABu:
-      *(_DWORD *)&info->type_2 = 1;
+    case ITEM_VP70:
+    case ITEM_BOW_GUN:
+    case ITEM_FN57:
+    case ITEM_RUGER:
+    case ITEM_RUGER_SA:
+    case ITEM_MAUSER:
+    case ITEM_MAUSER_ST:
+    case ITEM_XD9:
+    case ITEM_NEW_WEAPON_SC:
+    case ITEM_CIVILIAN:
+    case ITEM_GOV:
+    case ITEM_SHOTGUN:
+    case ITEM_STRIKER:
+    case ITEM_S_FIELD:
+    case ITEM_HK_SNIPER:
+    case ITEM_STYER:
+    case ITEM_STYER_ST:
+    case ITEM_THOMPSON:
+    case ITEM_MINE:
+    case ITEM_SW500:
+    case ITEM_KRAUSER_MACHINE_GUN:
+    case ITEM_PUNISHER:
+    case ITEM_PRL_412:
+    case ITEM_ADA_SHOT_GUN:
+    case ITEM_HK_SNIPER_THERMO:
+    case ITEM_KRAUSER_BOW:
+    case ITEM_ADA_MACHINE_GUN:
+    case ITEM_S_FIELD_SC:
+    case ITEM_HK_SNIPER_SC:
+    case ITEM_RIOT_GUN:
+    case ITEM_S_FIELD_THERMO:
+    case ITEM_MINE_SC:
+      *(uint32_t *)&info->type_2 = 1;
       break;
-    case 4u:
-      *(_DWORD *)&info->type_2 = 0x320A02;
+    case ITEM_BULLET_9MM_H:
+      *(uint32_t *)&info->type_2 = 0x320A02;
       if ( pG->gameDifficulty_847C <= DIFFICULTY_VERYEASY )
       {
         info->defNum_3 = 0x14;
         info->maxNum_4 = 0x96;
       }
       break;
-    case 5u:
-    case 6u:
-    case 8u:
-    case 9u:
-    case 0xAu:
-    case 0x12u:
-    case 0x13u:
-    case 0x14u:
-    case 0x15u:
-    case 0x16u:
-    case 0x19u:
-    case 0x1Cu:
-    case 0x95u:
-    case 0x97u:
-    case 0xA8u:
-      *(_DWORD *)&info->type_2 = 0x10106;
+    case ITEM_SPRAY:
+    case ITEM_HERB_G:
+    case ITEM_HEN_EGG:
+    case ITEM_IODINE_EGG:
+    case ITEM_GOLDEN_EGG:
+    case ITEM_HERB_G_G:
+    case ITEM_HERB_G_G_G:
+    case ITEM_HERB_G_R:
+    case ITEM_HERB_G_R_Y:
+    case ITEM_HERB_G_Y:
+    case ITEM_HERB_R:
+    case ITEM_HERB_Y:
+    case ITEM_BLACK_BASS:
+    case ITEM_BLACK_BASS_L:
+    case ITEM_HERB_R_Y:
+      *(uint32_t *)&info->type_2 = 0x10106;
       break;
-    case 7u:
-      *(_WORD *)&info->type_2 = 0x502;
+    case ITEM_BULLET_223IN:
+      *(uint16_t *)&info->type_2 = 0x502;
       if ( pG->gameDifficulty_847C > DIFFICULTY_EASY )
         info->maxNum_4 = 0xA;
       else
@@ -371,19 +375,19 @@ void __cdecl itemInfo(ITEM_ID id, ITEM_INFO *info)
       if ( pG->gameDifficulty_847C <= DIFFICULTY_VERYEASY )
         info->defNum_3 = 0xA;
       break;
-    case 0xCu:
-      *(_DWORD *)&info->type_2 = 0x1010E;
+    case ITEM_PARASITE_SAMPLE:
+      *(uint32_t *)&info->type_2 = 0x1010E;
       break;
-    case 0x11u:
-      *(_DWORD *)&info->type_2 = 0x140502;
+    case ITEM_BULLET_BOW_GUN:
+      *(uint32_t *)&info->type_2 = 0x140502;
       if ( pG->gameDifficulty_847C <= DIFFICULTY_VERYEASY )
       {
         info->defNum_3 = 0xA;
         info->maxNum_4 = 0x28;
       }
       break;
-    case 0x18u:
-      *(_WORD *)&info->type_2 = 0xA02;
+    case ITEM_BULLET_12GG:
+      *(uint16_t *)&info->type_2 = 0xA02;
       if ( pG->gameDifficulty_847C > DIFFICULTY_EASY )
         info->maxNum_4 = 0xF;
       else
@@ -394,34 +398,34 @@ void __cdecl itemInfo(ITEM_ID id, ITEM_INFO *info)
         info->maxNum_4 = 0x32;
       }
       break;
-    case 0x1Au:
-      *(_DWORD *)&info->type_2 = 0xA0A02;
+    case ITEM_BULLET_5IN:
+      *(uint32_t *)&info->type_2 = 0xA0A02;
       if ( pG->gameDifficulty_847C <= DIFFICULTY_VERYEASY )
       {
         info->defNum_3 = 0x14;
         info->maxNum_4 = 0x14;
       }
       break;
-    case 0x20u:
-      *(_DWORD *)&info->type_2 = 0x643202;
+    case ITEM_BULLET_9MM_M:
+      *(uint32_t *)&info->type_2 = 0x643202;
       if ( pG->gameDifficulty_847C <= DIFFICULTY_VERYEASY )
       {
         info->defNum_3 = 0x64;
         info->maxNum_4 = 0xC8;
       }
       break;
-    case 0x22u:
-    case 0x3Fu:
-    case 0x42u:
-    case 0x43u:
-    case 0x44u:
-    case 0x45u:
-    case 0xAAu:
-    case 0xC5u:
-      *(_DWORD *)&info->type_2 = 9;
+    case ITEM_SCOPE_PRL_412:
+    case ITEM_SILENCER_9MM:
+    case ITEM_STOCK_MAUSER:
+    case ITEM_STOCK_STYER:
+    case ITEM_SCOPE_SNIPER:
+    case ITEM_SCOPE_HK_SNIPER:
+    case ITEM_SCOPE_MINE:
+    case ITEM_SCOPE_THERMO:
+      *(uint32_t *)&info->type_2 = 9;
       break;
-    case 0x46u:
-      *(_WORD *)&info->type_2 = 0x102;
+    case ITEM_BULLET_MINE_A:
+      *(uint16_t *)&info->type_2 = 0x102;
       v2 = 0xA;
       if ( pG->gameDifficulty_847C > DIFFICULTY_EASY )
         v2 = 5;
@@ -429,188 +433,188 @@ void __cdecl itemInfo(ITEM_ID id, ITEM_INFO *info)
       if ( pG->gameDifficulty_847C <= DIFFICULTY_VERYEASY )
         info->defNum_3 = 2;
       break;
-    case 0x48u:
-    case 0x49u:
-    case 0x4Au:
-    case 0x4Bu:
-    case 0x4Cu:
-    case 0x4Du:
-    case 0x4Eu:
-    case 0x4Fu:
-    case 0x50u:
-    case 0xACu:
-    case 0xADu:
-    case 0xAEu:
-    case 0xAFu:
-    case 0xB0u:
-    case 0xB1u:
-    case 0xB2u:
-    case 0xB3u:
-    case 0xB4u:
-    case 0xB5u:
-    case 0xB6u:
-    case 0xB7u:
-    case 0xF4u:
-    case 0xF5u:
-    case 0xF6u:
-    case 0xF7u:
-    case 0xF8u:
-    case 0xF9u:
-    case 0xFAu:
-    case 0xFBu:
-    case 0xFCu:
-    case 0xFDu:
-    case 0x106u:
-    case 0x107u:
-    case 0x108u:
-    case 0x109u:
-    case 0x10Au:
-      *(_DWORD *)&info->type_2 = 0x1010A;
+    case ITEM_FILE_13:
+    case ITEM_FILE_14:
+    case ITEM_FILE_15:
+    case ITEM_FILE_16:
+    case ITEM_FILE_17:
+    case ITEM_FILE_18:
+    case ITEM_FILE_19:
+    case ITEM_FILE_20:
+    case ITEM_FILE_21:
+    case ITEM_FILE_01:
+    case ITEM_FILE_02:
+    case ITEM_FILE_03:
+    case ITEM_FILE_04:
+    case ITEM_FILE_05:
+    case ITEM_FILE_06:
+    case ITEM_FILE_07:
+    case ITEM_FILE_08:
+    case ITEM_FILE_09:
+    case ITEM_FILE_10:
+    case ITEM_FILE_11:
+    case ITEM_FILE_12:
+    case ITEM_FILE_22:
+    case ITEM_FILE_23:
+    case ITEM_FILE_24:
+    case ITEM_FILE_25:
+    case ITEM_FILE_26:
+    case ITEM_FILE_27:
+    case ITEM_FILE_28:
+    case ITEM_FILE_29:
+    case ITEM_FILE_30:
+    case ITEM_FILE_31:
+    case ITEM_MISSION_DIRECTIVES_1:
+    case ITEM_MISSION_DIRECTIVES_2:
+    case ITEM_MISSION_DIRECTIVES_3:
+    case ITEM_MISSION_DIRECTIVES_4:
+    case ITEM_MISSION_DIRECTIVES_5:
+      *(uint32_t *)&info->type_2 = 0x1010A;
       break;
-    case 0x54u:
-    case 0x55u:
-    case 0x7Cu:
-    case 0x7Du:
-    case 0x7Eu:
-    case 0x7Fu:
-    case 0xA9u:
-    case 0xFEu:
-    case 0x10Bu:
-    case 0x10Cu:
-    case 0x10Du:
-    case 0x10Eu:
-    case 0x10Fu:
-      *(_DWORD *)&info->type_2 = 0x1010B;
+    case ITEM_TREASURE_MAP_2:
+    case ITEM_TREASURE_MAP_3:
+    case ITEM_ATTACHE_CASE_S:
+    case ITEM_ATTACHE_CASE_M:
+    case ITEM_ATTACHE_CASE_L:
+    case ITEM_ATTACHE_CASE_O:
+    case ITEM_TREASURE_MAP:
+    case ITEM_ASSAULT_JACKET:
+    case ITEM_MISSION1_TREASURE_MAP:
+    case ITEM_MISSION2_TREASURE_MAP:
+    case ITEM_MISSION3_TREASURE_MAP:
+    case ITEM_MISSION4_TREASURE_MAP:
+    case ITEM_MISSION5_TREASURE_MAP:
+      *(uint32_t *)&info->type_2 = 0x1010B;
       break;
-    case 0x56u:
-    case 0x57u:
-    case 0x5Fu:
-    case 0x60u:
-    case 0x61u:
-    case 0x77u:
-    case 0xA1u:
-    case 0xB9u:
-    case 0xBAu:
-    case 0xBBu:
-    case 0xC7u:
-    case 0xC8u:
-    case 0xC9u:
-    case 0xD2u:
-    case 0xD3u:
-    case 0xD4u:
-      *(_DWORD *)&info->type_2 = 0x3E7010C;
+    case ITEM_ORE_WHITE:
+    case ITEM_ORE_BLACK:
+    case ITEM_AGATE_GREEN:
+    case ITEM_GARNETT_RED:
+    case ITEM_AMBER_YELLOW:
+    case ITEM_RUBY:
+    case ITEM_SPINEL_02:
+    case ITEM_LANTERN_STONE_G:
+    case ITEM_LANTERN_STONE_R:
+    case ITEM_LANTERN_STONE_Y:
+    case ITEM_MASK_STONE_G:
+    case ITEM_MASK_STONE_R:
+    case ITEM_MASK_STONE_Y:
+    case ITEM_CAT_STONE_G:
+    case ITEM_CAT_STONE_R:
+    case ITEM_CAT_STONE_Y:
+      *(uint32_t *)&info->type_2 = 0x3E7010C;
       break;
-    case 0x58u:
-    case 0x59u:
-    case 0x5Au:
-    case 0x5Bu:
-    case 0x5Cu:
-    case 0x5Du:
-    case 0x5Eu:
-    case 0x62u:
-    case 0x63u:
-    case 0x64u:
-    case 0x65u:
-    case 0x66u:
-    case 0x67u:
-    case 0x68u:
-    case 0x70u:
-    case 0x89u:
-    case 0x8Au:
-    case 0x8Fu:
-    case 0x90u:
-    case 0x91u:
-    case 0x93u:
-    case 0x96u:
-    case 0x98u:
-    case 0x9Au:
-    case 0x9Bu:
-    case 0x9Cu:
-    case 0x9Du:
-    case 0x9Eu:
-    case 0x9Fu:
-    case 0xB8u:
-    case 0xBCu:
-    case 0xBDu:
-    case 0xBEu:
-    case 0xBFu:
-    case 0xC0u:
-    case 0xC1u:
-    case 0xC2u:
-    case 0xC6u:
-    case 0xCAu:
-    case 0xCBu:
-    case 0xCCu:
-    case 0xCDu:
-    case 0xCEu:
-    case 0xCFu:
-    case 0xD0u:
-    case 0xD1u:
-    case 0xD5u:
-    case 0xD6u:
-    case 0xD7u:
-    case 0xD8u:
-    case 0xD9u:
-    case 0xDAu:
-    case 0xDBu:
-      *(_DWORD *)&info->type_2 = 0x3E70105;
+    case ITEM_PEARL_PENDANT:
+    case ITEM_BRASS_FOB_WATCH:
+    case ITEM_SILVER_WHISTLE:
+    case ITEM_GOLD_DISH:
+    case ITEM_PLATINUM_CUP:
+    case ITEM_CRYSTAL_MASK:
+    case ITEM_BEER_STEIN:
+    case ITEM_BEER_STEIN_G:
+    case ITEM_BEER_STEIN_R:
+    case ITEM_BEER_STEIN_Y:
+    case ITEM_BEER_STEIN_G_R:
+    case ITEM_BEER_STEIN_G_Y:
+    case ITEM_BEER_STEIN_R_Y:
+    case ITEM_BEER_STEIN_G_R_Y:
+    case ITEM_PAGAN_ROD:
+    case ITEM_SMELLY_PENDANT:
+    case ITEM_SMELLY_FOB_WATCH:
+    case ITEM_GOLD_BRACELET:
+    case ITEM_PERFUME_BOTTLE:
+    case ITEM_PEARL_RUBY_MIRROR:
+    case ITEM_PLUSH_CHESSBOARD:
+    case ITEM_SAND_CLOCK:
+    case ITEM_EVIL_GEM:
+    case ITEM_POT_HOLED_CROWN:
+    case ITEM_KINGDOM_HEART:
+    case ITEM_ROYAL_CREST:
+    case ITEM_CROWN_HEART:
+    case ITEM_CROWN_CREST:
+    case ITEM_CROWN_HEART_CREST:
+    case ITEM_LANTERN:
+    case ITEM_LANTERN_G:
+    case ITEM_LANTERN_R:
+    case ITEM_LANTERN_Y:
+    case ITEM_LANTERN_G_R:
+    case ITEM_LANTERN_G_Y:
+    case ITEM_LANTERN_R_Y:
+    case ITEM_LANTERN_G_R_Y:
+    case ITEM_MASK:
+    case ITEM_MASK_G:
+    case ITEM_MASK_R:
+    case ITEM_MASK_Y:
+    case ITEM_MASK_G_R:
+    case ITEM_MASK_G_Y:
+    case ITEM_MASK_R_Y:
+    case ITEM_MASK_G_R_Y:
+    case ITEM_CAT_STATUE:
+    case ITEM_CAT_STATUE_G:
+    case ITEM_CAT_STATUE_R:
+    case ITEM_CAT_STATUE_Y:
+    case ITEM_CAT_STATUE_G_R:
+    case ITEM_CAT_STATUE_G_Y:
+    case ITEM_CAT_STATUE_R_Y:
+    case ITEM_CAT_STATUE_G_R_Y:
+      *(uint32_t *)&info->type_2 = 0x3E70105;
       break;
-    case 0x6Au:
-      *(_DWORD *)&info->type_2 = 0x643202;
+    case ITEM_BULLET_45IN_M:
+      *(uint32_t *)&info->type_2 = 0x643202;
       if ( pG->gameDifficulty_847C <= DIFFICULTY_VERYEASY )
       {
         info->defNum_3 = 0x64;
         info->maxNum_4 = 0xC8;
       }
       break;
-    case 0x71u:
-      *(_DWORD *)&info->type_2 = 0x3E70508;
+    case ITEM_INGOT_BAR:
+      *(uint32_t *)&info->type_2 = 0x3E70508;
       break;
-    case 0x72u:
-      *(_DWORD *)&info->type_2 = 0x140502;
+    case ITEM_BULLET_ARROW:
+      *(uint32_t *)&info->type_2 = 0x140502;
       if ( pG->gameDifficulty_847C <= DIFFICULTY_VERYEASY )
       {
         info->defNum_3 = 0xA;
         info->maxNum_4 = 0x28;
       }
       break;
-    case 0x73u:
-    case 0x75u:
-    case 0x78u:
-    case 0x79u:
-      *(_DWORD *)&info->type_2 = 0x3E71E08;
+    case ITEM_TIME_BONUS:
+    case ITEM_POINT_BONUS:
+    case ITEM_GOLD_BOX_S_STD:
+    case ITEM_GOLD_BOX_L_STD:
+      *(uint32_t *)&info->type_2 = 0x3E71E08;
       break;
-    case 0xA2u:
-      *(_DWORD *)&info->type_2 = 0x10105;
+    case ITEM_PEDESTAL:
+      *(uint32_t *)&info->type_2 = 0x10105;
       break;
-    case 0xDCu:
-    case 0xDDu:
-    case 0xDEu:
-    case 0xDFu:
-    case 0xE0u:
-    case 0xE1u:
-    case 0xE2u:
-    case 0xE3u:
-    case 0xE4u:
-    case 0xE5u:
-    case 0xE6u:
-    case 0xE7u:
-    case 0xE8u:
-    case 0xE9u:
-    case 0xEAu:
-    case 0xEBu:
-    case 0xECu:
-    case 0xEDu:
-    case 0xEEu:
-    case 0xEFu:
-    case 0xF0u:
-    case 0xF1u:
-    case 0xF2u:
-    case 0xF3u:
-      *(_DWORD *)&info->type_2 = 0x1010D;
+    case ITEM_BOTTLE_CAP_01:
+    case ITEM_BOTTLE_CAP_02:
+    case ITEM_BOTTLE_CAP_03:
+    case ITEM_BOTTLE_CAP_04:
+    case ITEM_BOTTLE_CAP_05:
+    case ITEM_BOTTLE_CAP_06:
+    case ITEM_BOTTLE_CAP_07:
+    case ITEM_BOTTLE_CAP_08:
+    case ITEM_BOTTLE_CAP_09:
+    case ITEM_BOTTLE_CAP_10:
+    case ITEM_BOTTLE_CAP_11:
+    case ITEM_BOTTLE_CAP_12:
+    case ITEM_BOTTLE_CAP_13:
+    case ITEM_BOTTLE_CAP_14:
+    case ITEM_BOTTLE_CAP_15:
+    case ITEM_BOTTLE_CAP_16:
+    case ITEM_BOTTLE_CAP_17:
+    case ITEM_BOTTLE_CAP_18:
+    case ITEM_BOTTLE_CAP_19:
+    case ITEM_BOTTLE_CAP_20:
+    case ITEM_BOTTLE_CAP_21:
+    case ITEM_BOTTLE_CAP_22:
+    case ITEM_BOTTLE_CAP_23:
+    case ITEM_BOTTLE_CAP_24:
+      *(uint32_t *)&info->type_2 = 0x1010D;
       break;
     default:
-      *(_DWORD *)&info->type_2 = 0x10107;
+      *(uint32_t *)&info->type_2 = 0x10107;
       break;
   }
 }
@@ -620,8 +624,10 @@ void __cdecl itemInfo(ITEM_ID id, ITEM_INFO *info)
 // FO: 0x00304710 | RVA: 0x00305310 | VA: 0x00705310 | address: VERIFIED
 // 1.1.0 FO: 0x00305130 | RVA: 0x00305D30 | VA: 0x00705D30 | code: same
 // called by: ITEM_AT, ITEM_PTR, ItemCombine::init, ItemSelect::init, Merchant::exerciseItemNo, Merchant::exerciseItemPtr, Merchant::levelupItemNo, Merchant::levelupItemPtr (+5 more)
+// does: Returns inventory slot `i`, or 0 if it is out of range.
+// call: __thiscall
 //======================================================================
-cItem *__thiscall cItemMgr::at(cItemMgr *this, int i)
+cItem *cItemMgr::at(cItemMgr *this, int i)
 {
   if ( i >= this->m_array_num_1C )
     return 0;
@@ -634,20 +640,21 @@ cItem *__thiscall cItemMgr::at(cItemMgr *this, int i)
 // FO: 0x00304740 | RVA: 0x00305340 | VA: 0x00705340 | address: VERIFIED
 // 1.1.0 FO: 0x00305160 | RVA: 0x00305D60 | VA: 0x00705D60 | code: same
 // called by: Merchant::makeExerciseList, Merchant::makeLevelUpList
+// call: __thiscall
 //======================================================================
-int __thiscall cItemMgr::searchAt(cItemMgr *this, cItem *pItem)
+int cItemMgr::searchAt(cItemMgr *this, cItem *pItem)
 {
-  int m_array_num_1C; // edx
-  int result; // eax
-  cItem *i; // ecx
+  int array_num;
+  int result;
+  cItem *i;
 
-  m_array_num_1C = this->m_array_num_1C;
+  array_num = this->m_array_num_1C;
   result = 0;
-  if ( m_array_num_1C <= 0 )
+  if ( array_num <= 0 )
     return 0xFFFFFFFF;
   for ( i = this->m_pItem_14; pItem != i; ++i )
   {
-    if ( ++result >= m_array_num_1C )
+    if ( ++result >= array_num )
       return 0xFFFFFFFF;
   }
   return result;
@@ -658,13 +665,14 @@ int __thiscall cItemMgr::searchAt(cItemMgr *this, cItem *pItem)
 // FO: 0x00304770 | RVA: 0x00305370 | VA: 0x00705370 | address: VERIFIED
 // 1.1.0 FO: 0x00305190 | RVA: 0x00305D90 | VA: 0x00705D90 | code: same
 // called by: gld_cmp
+// call: uint8_t __usercall gld_order@<al>(uint8_t no@<al>)
 //======================================================================
-uint8_t __usercall gld_order@<al>(uint8_t no@<al>)
+uint8_t gld_order(uint8_t no)
 {
-  cItem *v1; // edx
-  int v2; // eax
+  cItem *p_pItem;
+  int v2;
 
-  if ( no < ItemMgr.m_array_num_1C && (v1 = &ItemMgr.m_pItem_14[no]) != 0 )
+  if ( no < ItemMgr.m_array_num_1C && (p_pItem = &ItemMgr.m_pItem_14[no]) != 0 )
   {
     v2 = 0;
     if ( g_item_order_num <= 0 )
@@ -674,7 +682,7 @@ LABEL_7:
     }
     else
     {
-      while ( g_item_order[v2] != v1->id_0 )
+      while ( g_item_order[v2] != p_pItem->id_0 )
       {
         if ( ++v2 >= g_item_order_num )
           goto LABEL_7;
@@ -687,7 +695,6 @@ LABEL_7:
   }
   return v2;
 }
-// 816190: using guessed type int g_item_order_num;
 
 //======================================================================
 // gld_cmp
@@ -695,12 +702,12 @@ LABEL_7:
 // 1.1.0 FO: 0x003051F0 | RVA: 0x00305DF0 | VA: 0x00705DF0 | code: same
 // address taken by: cItemMgr::makeItemList
 //======================================================================
-int __cdecl gld_cmp(uint8_t *a, uint8_t *b)
+int gld_cmp(uint8_t *a, uint8_t *b)
 {
-  int v2; // esi
+  int gldOrderRet;
 
-  v2 = gld_order(*a);
-  return v2 - gld_order(*b);
+  gldOrderRet = gld_order(*a);
+  return gldOrderRet - gld_order(*b);
 }
 
 //======================================================================
@@ -709,23 +716,24 @@ int __cdecl gld_cmp(uint8_t *a, uint8_t *b)
 // 1.1.0 FO: 0x00305220 | RVA: 0x00305E20 | VA: 0x00705E20 | code: same
 // GameCube name: cItemMgr::search
 // called by: MapModeSelect::move, scf_check_treasure
+// call: __thiscall
 //======================================================================
-cItem *__thiscall cItemMgr::search_0(cItemMgr *this, ITEM_ID id, int8_t char_type)
+cItem *cItemMgr::search_0(cItemMgr *this, ITEM_ID id, int8_t char_type)
 {
-  cItem *result; // eax
-  int m_array_num_1C; // esi
-  int v5; // edx
+  cItem *result;
+  int array_num;
+  int v5;
 
   result = this->m_pItem_14;
-  m_array_num_1C = this->m_array_num_1C;
+  array_num = this->m_array_num_1C;
   v5 = 0;
-  if ( m_array_num_1C <= 0 )
+  if ( array_num <= 0 )
     return 0;
   while ( (result->be_flag_4 & 1) == 0 || result->chr_5 != char_type || result->id_0 != id )
   {
     ++v5;
     ++result;
-    if ( v5 >= m_array_num_1C )
+    if ( v5 >= array_num )
       return 0;
   }
   return result;
@@ -736,23 +744,25 @@ cItem *__thiscall cItemMgr::search_0(cItemMgr *this, ITEM_ID id, int8_t char_typ
 // FO: 0x00304860 | RVA: 0x00305460 | VA: 0x00705460 | address: VERIFIED
 // 1.1.0 FO: 0x00305280 | RVA: 0x00305E80 | VA: 0x00705E80 | code: same
 // called by: BulletInfo::move, CapSelect::move, InitializeItemsByDifficulty, MapModeSelect::move, Merchant::makeExerciseList, Merchant::stockNum, R22C_WORK::weaponSelect, SubScreenRoomInit (+20 more)
+// does: Finds the first inventory slot that holds item `id` for the current character.
+// call: __thiscall
 //======================================================================
-cItem *__thiscall cItemMgr::search(cItemMgr *this, ITEM_ID id)
+cItem *cItemMgr::search(cItemMgr *this, ITEM_ID id)
 {
-  int m_array_num_1C; // esi
-  cItem *result; // eax
-  int v4; // edx
+  int array_num;
+  cItem *result;
+  int v4;
 
-  m_array_num_1C = this->m_array_num_1C;
+  array_num = this->m_array_num_1C;
   result = this->m_pItem_14;
   v4 = 0;
-  if ( m_array_num_1C <= 0 )
+  if ( array_num <= 0 )
     return 0;
   while ( (result->be_flag_4 & 1) == 0 || result->chr_5 != this->m_char_13 || result->id_0 != id )
   {
     ++v4;
     ++result;
-    if ( v4 >= m_array_num_1C )
+    if ( v4 >= array_num )
       return 0;
   }
   return result;
@@ -763,34 +773,36 @@ cItem *__thiscall cItemMgr::search(cItemMgr *this, ITEM_ID id)
 // FO: 0x003048C0 | RVA: 0x003054C0 | VA: 0x007054C0 | address: VERIFIED
 // 1.1.0 FO: 0x003052E0 | RVA: 0x00305EE0 | VA: 0x00705EE0 | code: same
 // called by: SellConfirm::move, cItemMgr::reload_0, cItemMgr::trigger, pzzlEquipDisp
+// does: Finds the slot of item `id` with the smallest amount.
+// call: __thiscall
 //======================================================================
-cItem *__thiscall cItemMgr::minimumSearch(cItemMgr *this, ITEM_ID id)
+cItem *cItemMgr::minimumSearch(cItemMgr *this, ITEM_ID id)
 {
-  cItem *m_pItem_14; // edx
-  cItem *result; // eax
-  int num_2; // edi
-  int m_array_num_1C; // [esp+8h] [ebp-4h]
+  cItem *pItem;
+  cItem *result;
+  int num2;
+  int array_num;
 
-  m_pItem_14 = this->m_pItem_14;
+  pItem = this->m_pItem_14;
   result = 0;
-  num_2 = 0x989680;
+  num2 = 0x989680;
   if ( this->m_array_num_1C > 0 )
   {
-    m_array_num_1C = this->m_array_num_1C;
+    array_num = this->m_array_num_1C;
     do
     {
-      if ( (m_pItem_14->be_flag_4 & 1) != 0
-        && m_pItem_14->chr_5 == this->m_char_13
-        && id == m_pItem_14->id_0
-        && m_pItem_14->num_2 < num_2 )
+      if ( (pItem->be_flag_4 & 1) != 0
+        && pItem->chr_5 == this->m_char_13
+        && id == pItem->id_0
+        && pItem->num_2 < num2 )
       {
-        num_2 = m_pItem_14->num_2;
-        result = m_pItem_14;
+        num2 = pItem->num_2;
+        result = pItem;
       }
-      ++m_pItem_14;
-      --m_array_num_1C;
+      ++pItem;
+      --array_num;
     }
-    while ( m_array_num_1C );
+    while ( array_num );
   }
   return result;
 }
@@ -800,34 +812,36 @@ cItem *__thiscall cItemMgr::minimumSearch(cItemMgr *this, ITEM_ID id)
 // FO: 0x00304930 | RVA: 0x00305530 | VA: 0x00705530 | address: VERIFIED
 // 1.1.0 FO: 0x00305350 | RVA: 0x00305F50 | VA: 0x00705F50 | code: same
 // called by: nobody found
+// does: Finds the slot of item `id` with the largest amount.
+// call: __thiscall
 //======================================================================
-cItem *__thiscall cItemMgr::maximumSearch(cItemMgr *this, ITEM_ID id)
+cItem *cItemMgr::maximumSearch(cItemMgr *this, ITEM_ID id)
 {
-  cItem *m_pItem_14; // edx
-  cItem *result; // eax
-  int num_2; // edi
-  int m_array_num_1C; // [esp+8h] [ebp-4h]
+  cItem *pItem;
+  cItem *result;
+  int num2;
+  int array_num;
 
-  m_pItem_14 = this->m_pItem_14;
+  pItem = this->m_pItem_14;
   result = 0;
-  num_2 = 0xFF676980;
+  num2 = 0xFF676980;
   if ( this->m_array_num_1C > 0 )
   {
-    m_array_num_1C = this->m_array_num_1C;
+    array_num = this->m_array_num_1C;
     do
     {
-      if ( (m_pItem_14->be_flag_4 & 1) != 0
-        && m_pItem_14->chr_5 == this->m_char_13
-        && id == m_pItem_14->id_0
-        && num_2 < m_pItem_14->num_2 )
+      if ( (pItem->be_flag_4 & 1) != 0
+        && pItem->chr_5 == this->m_char_13
+        && id == pItem->id_0
+        && num2 < pItem->num_2 )
       {
-        num_2 = m_pItem_14->num_2;
-        result = m_pItem_14;
+        num2 = pItem->num_2;
+        result = pItem;
       }
-      ++m_pItem_14;
-      --m_array_num_1C;
+      ++pItem;
+      --array_num;
     }
-    while ( m_array_num_1C );
+    while ( array_num );
   }
   return result;
 }
@@ -838,7 +852,7 @@ cItem *__thiscall cItemMgr::maximumSearch(cItemMgr *this, ITEM_ID id)
 // 1.1.0 FO: 0x003053C0 | RVA: 0x00305FC0 | VA: 0x00705FC0 | code: same
 // address taken by: cItemMgr::ordering
 //======================================================================
-int __cdecl order_cmp(uint16_t *a, uint16_t *b)
+int order_cmp(uint16_t *a, uint16_t *b)
 {
   return b[2] - a[2];
 }
@@ -848,28 +862,29 @@ int __cdecl order_cmp(uint16_t *a, uint16_t *b)
 // FO: 0x003049C0 | RVA: 0x003055C0 | VA: 0x007055C0 | address: VERIFIED
 // 1.1.0 FO: 0x003053E0 | RVA: 0x00305FE0 | VA: 0x00705FE0 | code: same
 // called by: Merchant::makeExerciseList, Merchant::makeLevelUpList, PutInCase, cItemMgr::reload_0
+// call: __thiscall
 //======================================================================
-void __thiscall cItemMgr::ordering(cItemMgr *this, ITEM_ID id)
+void cItemMgr::ordering(cItemMgr *this, ITEM_ID id)
 {
-  cItem *m_pItem_14; // eax
-  size_t v3; // esi
-  int i; // edi
-  ITEM_ORDER *m_p_order_tbl_20; // [esp-10h] [ebp-18h]
+  cItem *pItem;
+  size_t v3;
+  int i;
+  ITEM_ORDER *p_order_tbl;
 
-  m_pItem_14 = this->m_pItem_14;
+  pItem = this->m_pItem_14;
   v3 = 0;
-  for ( i = 0; i < this->m_array_num_1C; ++m_pItem_14 )
+  for ( i = 0; i < this->m_array_num_1C; ++pItem )
   {
-    if ( (m_pItem_14->be_flag_4 & 1) != 0 && m_pItem_14->chr_5 == this->m_char_13 && id == m_pItem_14->id_0 )
+    if ( (pItem->be_flag_4 & 1) != 0 && pItem->chr_5 == this->m_char_13 && id == pItem->id_0 )
     {
-      this->m_p_order_tbl_20[v3].p_item_0 = m_pItem_14;
-      this->m_p_order_tbl_20[v3++].num_4 = m_pItem_14->num_2;
+      this->m_p_order_tbl_20[v3].p_item_0 = pItem;
+      this->m_p_order_tbl_20[v3++].num_4 = pItem->num_2;
     }
     ++i;
   }
-  m_p_order_tbl_20 = this->m_p_order_tbl_20;
+  p_order_tbl = this->m_p_order_tbl_20;
   this->m_order_tbl_num_24 = v3;
-  qsort(m_p_order_tbl_20, v3, 8u, (_CoreCrtNonSecureSearchSortCompareFunction)order_cmp);
+  qsort(p_order_tbl, v3, 8u, (_CoreCrtNonSecureSearchSortCompareFunction)order_cmp);
 }
 
 //======================================================================
@@ -877,34 +892,35 @@ void __thiscall cItemMgr::ordering(cItemMgr *this, ITEM_ID id)
 // FO: 0x00304A40 | RVA: 0x00305640 | VA: 0x00705640 | address: VERIFIED
 // 1.1.0 FO: 0x00305460 | RVA: 0x00306060 | VA: 0x00706060 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cItem *__thiscall cItemMgr::searchMax(cItemMgr *this, ITEM_ID id)
+cItem *cItemMgr::searchMax(cItemMgr *this, ITEM_ID id)
 {
-  cItem *m_pItem_14; // edx
-  cItem *result; // eax
-  int num_2; // edi
-  int m_array_num_1C; // [esp+8h] [ebp-4h]
+  cItem *pItem;
+  cItem *result;
+  int num2;
+  int array_num;
 
-  m_pItem_14 = this->m_pItem_14;
+  pItem = this->m_pItem_14;
   result = 0;
-  num_2 = 0xFF676980;
+  num2 = 0xFF676980;
   if ( this->m_array_num_1C > 0 )
   {
-    m_array_num_1C = this->m_array_num_1C;
+    array_num = this->m_array_num_1C;
     do
     {
-      if ( (m_pItem_14->be_flag_4 & 1) != 0
-        && m_pItem_14->chr_5 == this->m_char_13
-        && id == m_pItem_14->id_0
-        && num_2 < m_pItem_14->num_2 )
+      if ( (pItem->be_flag_4 & 1) != 0
+        && pItem->chr_5 == this->m_char_13
+        && id == pItem->id_0
+        && num2 < pItem->num_2 )
       {
-        num_2 = m_pItem_14->num_2;
-        result = m_pItem_14;
+        num2 = pItem->num_2;
+        result = pItem;
       }
-      ++m_pItem_14;
-      --m_array_num_1C;
+      ++pItem;
+      --array_num;
     }
-    while ( m_array_num_1C );
+    while ( array_num );
   }
   return result;
 }
@@ -914,34 +930,35 @@ cItem *__thiscall cItemMgr::searchMax(cItemMgr *this, ITEM_ID id)
 // FO: 0x00304AB0 | RVA: 0x003056B0 | VA: 0x007056B0 | address: VERIFIED
 // 1.1.0 FO: 0x003054D0 | RVA: 0x003060D0 | VA: 0x007060D0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cItem *__thiscall cItemMgr::searchMin(cItemMgr *this, ITEM_ID id)
+cItem *cItemMgr::searchMin(cItemMgr *this, ITEM_ID id)
 {
-  cItem *m_pItem_14; // edx
-  cItem *result; // eax
-  int num_2; // edi
-  int m_array_num_1C; // [esp+8h] [ebp-4h]
+  cItem *pItem;
+  cItem *result;
+  int num2;
+  int array_num;
 
-  m_pItem_14 = this->m_pItem_14;
+  pItem = this->m_pItem_14;
   result = 0;
-  num_2 = 0x989680;
+  num2 = 0x989680;
   if ( this->m_array_num_1C > 0 )
   {
-    m_array_num_1C = this->m_array_num_1C;
+    array_num = this->m_array_num_1C;
     do
     {
-      if ( (m_pItem_14->be_flag_4 & 1) != 0
-        && m_pItem_14->chr_5 == this->m_char_13
-        && id == m_pItem_14->id_0
-        && m_pItem_14->num_2 < num_2 )
+      if ( (pItem->be_flag_4 & 1) != 0
+        && pItem->chr_5 == this->m_char_13
+        && id == pItem->id_0
+        && pItem->num_2 < num2 )
       {
-        num_2 = m_pItem_14->num_2;
-        result = m_pItem_14;
+        num2 = pItem->num_2;
+        result = pItem;
       }
-      ++m_pItem_14;
-      --m_array_num_1C;
+      ++pItem;
+      --array_num;
     }
-    while ( m_array_num_1C );
+    while ( array_num );
   }
   return result;
 }
@@ -951,8 +968,10 @@ cItem *__thiscall cItemMgr::searchMin(cItemMgr *this, ITEM_ID id)
 // FO: 0x00304B20 | RVA: 0x00305720 | VA: 0x00705720 | address: VERIFIED
 // 1.1.0 FO: 0x00305540 | RVA: 0x00306140 | VA: 0x00706140 | code: same
 // called by: nobody found
+// does: Adds `peseta` to the player's money (pG->goldAmount). No upper limit is checked here.
+// call: bool __usercall addMoney@<al>(int peseta@<ecx>)
 //======================================================================
-bool __usercall addMoney@<al>(int peseta@<ecx>)
+bool addMoney(int peseta)
 {
   pG->goldAmount_4FA8 += peseta;
   return 1;
@@ -963,26 +982,28 @@ bool __usercall addMoney@<al>(int peseta@<ecx>)
 // FO: 0x00304B40 | RVA: 0x00305740 | VA: 0x00705740 | address: VERIFIED
 // 1.1.0 FO: 0x00305560 | RVA: 0x00306160 | VA: 0x00706160 | code: same
 // called by: MapModeSelect::init, PlClothMoveLeon, PlClothSetLeon, PlSetCostume, ReadPlayerData, noxref_27F020
+// does: Counts how many of item `id` the given character carries.
+// call: __thiscall
 //======================================================================
-uint16_t __thiscall cItemMgr::num(cItemMgr *this, ITEM_ID id, ITEM_CHAR_TYPE type)
+uint16_t cItemMgr::num(cItemMgr *this, ITEM_ID id, ITEM_CHAR_TYPE type)
 {
-  cItem *m_pItem_14; // edx
-  int m_array_num_1C; // ecx
-  uint16_t v5; // si
+  cItem *pItem;
+  int array_num;
+  uint16_t v5;
 
-  m_pItem_14 = this->m_pItem_14;
-  m_array_num_1C = this->m_array_num_1C;
-  if ( m_array_num_1C <= 0 )
+  pItem = this->m_pItem_14;
+  array_num = this->m_array_num_1C;
+  if ( array_num <= 0 )
     return 0;
   v5 = 0;
   do
   {
-    if ( (m_pItem_14->be_flag_4 & 1) != 0 && m_pItem_14->chr_5 == (_BYTE)type && m_pItem_14->id_0 == id )
-      v5 += m_pItem_14->num_2;
-    ++m_pItem_14;
-    --m_array_num_1C;
+    if ( (pItem->be_flag_4 & 1) != 0 && pItem->chr_5 == (uint8_t)type && pItem->id_0 == id )
+      v5 += pItem->num_2;
+    ++pItem;
+    --array_num;
   }
-  while ( m_array_num_1C );
+  while ( array_num );
   return v5;
 }
 
@@ -992,26 +1013,28 @@ uint16_t __thiscall cItemMgr::num(cItemMgr *this, ITEM_ID id, ITEM_CHAR_TYPE typ
 // 1.1.0 FO: 0x003055D0 | RVA: 0x003061D0 | VA: 0x007061D0 | code: same
 // GameCube name: cItemMgr::num
 // called by: GetDropBullet, GetDropBulletR11C, GetRecoveryPoint, MapModeSelect::init, MapModeSelect::move, Merchant::stockNum, PlIsArmor, R207Init (+71 more)
+// does: Counts how many of item `id` the current character carries.
+// call: __thiscall
 //======================================================================
-uint16_t __thiscall cItemMgr::num_0(cItemMgr *this, ITEM_ID id)
+uint16_t cItemMgr::num_0(cItemMgr *this, ITEM_ID id)
 {
-  cItem *m_pItem_14; // edx
-  uint16_t v3; // di
-  int m_array_num_1C; // esi
+  cItem *pItem;
+  uint16_t v3;
+  int array_num;
 
-  m_pItem_14 = this->m_pItem_14;
+  pItem = this->m_pItem_14;
   if ( this->m_array_num_1C <= 0 )
     return 0;
   v3 = 0;
-  m_array_num_1C = this->m_array_num_1C;
+  array_num = this->m_array_num_1C;
   do
   {
-    if ( (m_pItem_14->be_flag_4 & 1) != 0 && m_pItem_14->chr_5 == this->m_char_13 && m_pItem_14->id_0 == id )
-      v3 += m_pItem_14->num_2;
-    ++m_pItem_14;
-    --m_array_num_1C;
+    if ( (pItem->be_flag_4 & 1) != 0 && pItem->chr_5 == this->m_char_13 && pItem->id_0 == id )
+      v3 += pItem->num_2;
+    ++pItem;
+    --array_num;
   }
-  while ( m_array_num_1C );
+  while ( array_num );
   return v3;
 }
 
@@ -1021,12 +1044,13 @@ uint16_t __thiscall cItemMgr::num_0(cItemMgr *this, ITEM_ID id)
 // 1.1.0 FO: 0x00305640 | RVA: 0x00306240 | VA: 0x00706240 | code: same
 // GameCube name: cItemMgr::num
 // called by: pzzlEquipDisp
+// call: __thiscall
 //======================================================================
-uint16_t __thiscall cItemMgr::num_1(cItemMgr *this, cItem *pItem)
+uint16_t cItemMgr::num_1(cItemMgr *this, cItem *pItem)
 {
-  uint16_t result; // ax
+  uint16_t result;
 
-  result = (unsigned __int16)pItem;
+  result = (uint16_t)pItem;
   if ( pItem )
     return pItem->num_2;
   return result;
@@ -1037,18 +1061,19 @@ uint16_t __thiscall cItemMgr::num_1(cItemMgr *this, cItem *pItem)
 // FO: 0x00304C40 | RVA: 0x00305840 | VA: 0x00705840 | address: VERIFIED
 // 1.1.0 FO: 0x00305660 | RVA: 0x00306260 | VA: 0x00706260 | code: same
 // called by: itemCommandType
+// does: Tells whether item `id` appears in any entry of the combination table (combination_info).
 //======================================================================
-bool __cdecl itemCombineCheck(ITEM_ID id)
+bool itemCombineCheck(ITEM_ID id)
 {
-  ITEM_COMBINATION *v1; // eax
-  int v2; // ecx
+  ITEM_COMBINATION *itemCombination;
+  int v2;
 
-  v1 = combination_info;
+  itemCombination = combination_info;
   v2 = 0;
-  while ( id != v1->item0_id_0 && id != v1->item1_id_2 )
+  while ( id != itemCombination->item0_id_0 && id != itemCombination->item1_id_2 )
   {
     ++v2;
-    ++v1;
+    ++itemCombination;
     if ( v2 >= 0x4B )
       return 0;
   }
@@ -1060,34 +1085,36 @@ bool __cdecl itemCombineCheck(ITEM_ID id)
 // FO: 0x00304C80 | RVA: 0x00305880 | VA: 0x00705880 | address: VERIFIED
 // 1.1.0 FO: 0x003056A0 | RVA: 0x003062A0 | VA: 0x007062A0 | code: same
 // called by: cItemMgr::combine, cItemMgr::partsCombine, cItemMgr::weaponId
+// does: Looks up the result of combining two items, in either order, in combination_info (75 entries).
+// call: bool __usercall itemCombine@<al>(ITEM_ID srcA@<si>, ITEM_ID srcB@<dx>, ITEM_ID *dst@<edi>)
 //======================================================================
-bool __usercall itemCombine@<al>(ITEM_ID srcA@<si>, ITEM_ID srcB@<dx>, ITEM_ID *dst@<edi>)
+bool itemCombine(ITEM_ID srcA, ITEM_ID srcB, ITEM_ID *dst)
 {
-  ITEM_COMBINATION *v3; // eax
-  int i; // ecx
-  ITEM_COMBINATION *v5; // eax
-  int v6; // ecx
+  ITEM_COMBINATION *itemCombination;
+  int i;
+  ITEM_COMBINATION *itemCombination2;
+  int v6;
 
-  v3 = combination_info;
+  itemCombination = combination_info;
   for ( i = 0; i < 0x4B; ++i )
   {
-    if ( srcA == v3->item0_id_0 && srcB == v3->item1_id_2 )
+    if ( srcA == itemCombination->item0_id_0 && srcB == itemCombination->item1_id_2 )
     {
-      *dst = v3->result_item_id_4;
+      *dst = itemCombination->result_item_id_4;
       return 1;
     }
-    ++v3;
+    ++itemCombination;
   }
-  v5 = combination_info;
+  itemCombination2 = combination_info;
   v6 = 0;
-  while ( srcB != v5->item0_id_0 || srcA != v5->item1_id_2 )
+  while ( srcB != itemCombination2->item0_id_0 || srcA != itemCombination2->item1_id_2 )
   {
     ++v6;
-    ++v5;
+    ++itemCombination2;
     if ( v6 >= 0x4B )
       return 0;
   }
-  *dst = v5->result_item_id_4;
+  *dst = itemCombination2->result_item_id_4;
   return 1;
 }
 
@@ -1097,23 +1124,24 @@ bool __usercall itemCombine@<al>(ITEM_ID srcA@<si>, ITEM_ID srcB@<dx>, ITEM_ID *
 // 1.1.0 FO: 0x00305700 | RVA: 0x00306300 | VA: 0x00706300 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cItem *__thiscall cItemMgr::sub_704FB0(cItemMgr *this)
+cItem *cItemMgr::sub_704FB0(cItemMgr *this)
 {
-  cItem *result; // eax
-  int m_array_num_1C; // ecx
+  cItem *result;
+  int array_num;
 
   result = this->m_pItem_14;
-  m_array_num_1C = this->m_array_num_1C;
-  if ( m_array_num_1C > 0 )
+  array_num = this->m_array_num_1C;
+  if ( array_num > 0 )
   {
     result = (cItem *)((char *)result + 4);
     do
     {
       ++result;
-      --m_array_num_1C;
+      --array_num;
     }
-    while ( m_array_num_1C );
+    while ( array_num );
   }
   return result;
 }
@@ -1123,13 +1151,15 @@ cItem *__thiscall cItemMgr::sub_704FB0(cItemMgr *this)
 // FO: 0x00304D00 | RVA: 0x00305900 | VA: 0x00705900 | address: VERIFIED
 // 1.1.0 FO: 0x00305720 | RVA: 0x00306320 | VA: 0x00706320 | code: same
 // called by: sceAtFunc_use
+// does: Marks item `id` as usable in the current room.
+// call: __thiscall
 //======================================================================
-void __thiscall cItemMgr::available(cItemMgr *this, ITEM_ID id)
+void cItemMgr::available(cItemMgr *this, ITEM_ID id)
 {
-  uint32_t *v2; // edx
+  uint32_t *p_pAvailable;
 
-  v2 = &this->m_pAvailable_0[id >> 5];
-  *v2 |= 0x80000000 >> (id & 0x1F);
+  p_pAvailable = &this->m_pAvailable_0[id >> 5];
+  *p_pAvailable |= 0x80000000 >> (id & 0x1F);
 }
 
 //======================================================================
@@ -1137,10 +1167,11 @@ void __thiscall cItemMgr::available(cItemMgr *this, ITEM_ID id)
 // FO: 0x00304D30 | RVA: 0x00305930 | VA: 0x00705930 | address: VERIFIED
 // 1.1.0 FO: 0x00305750 | RVA: 0x00306350 | VA: 0x00706350 | code: same
 // called by: SceAtCheck, cItemMgr::use
+// call: __thiscall
 //======================================================================
-void __thiscall cItemMgr::flagclear(cItemMgr *this)
+void cItemMgr::flagclear(cItemMgr *this)
 {
-  int i; // eax
+  int i;
 
   for ( i = 0; i < this->m_flag_num_4; ++i )
     this->m_pAvailable_0[i] = 0;
@@ -1151,8 +1182,10 @@ void __thiscall cItemMgr::flagclear(cItemMgr *this)
 // FO: 0x00304D60 | RVA: 0x00305960 | VA: 0x00705960 | address: VERIFIED
 // 1.1.0 FO: 0x00305780 | RVA: 0x00306380 | VA: 0x00706380 | code: same
 // called by: ExitGameAfterItemCheck, R20bDoorEventMain, R21aDoorMain, R308CardKeyUse, R502_startEvent_3A3210, R504_Event_Function_E1E0, R508_GondolaActivationSequence, R50a_Event_Function_5550 (+33 more)
+// does: Returns 1 once if item `id` was just used, then clears the record. Rooms use it to react to key items.
+// call: __thiscall
 //======================================================================
-bool __thiscall cItemMgr::check(cItemMgr *this, ITEM_ID id)
+bool cItemMgr::check(cItemMgr *this, ITEM_ID id)
 {
   if ( id != this->used_id_8 )
     return 0;
@@ -1166,7 +1199,7 @@ bool __thiscall cItemMgr::check(cItemMgr *this, ITEM_ID id)
 // 1.1.0 FO: 0x003057B0 | RVA: 0x003063B0 | VA: 0x007063B0 | code: same
 // called by: nobody found
 //======================================================================
-ITEM_ID __cdecl bareHand()
+ITEM_ID bareHand()
 {
   return 0x800;
 }
@@ -1176,11 +1209,13 @@ ITEM_ID __cdecl bareHand()
 // FO: 0x00304DA0 | RVA: 0x003059A0 | VA: 0x007059A0 | address: VERIFIED
 // 1.1.0 FO: 0x003057C0 | RVA: 0x003063C0 | VA: 0x007063C0 | code: same
 // called by: cItemMgr::combine
+// does: Moves rounds from an ammo slot into a weapon until its capacity (`charge_num`) is reached.
+// call: bool __usercall reload_main@<al>(cItem *pItem_A, cItem *pItem_B@<edi>, int charge_num@<edx>)
 //======================================================================
-bool __usercall reload_main@<al>(cItem *pItem_A, cItem *pItem_B@<edi>, int charge_num@<edx>)
+bool reload_main(cItem *pItem_A, cItem *pItem_B, int charge_num)
 {
-  int v3; // esi
-  int v4; // eax
+  int v3;
+  int v4;
 
   v3 = pItem_A->weapon_6[1] >> 3;
   v4 = charge_num - v3;
@@ -1200,8 +1235,9 @@ bool __usercall reload_main@<al>(cItem *pItem_A, cItem *pItem_B@<edi>, int charg
 // FO: 0x00304E00 | RVA: 0x00305A00 | VA: 0x00705A00 | address: VERIFIED
 // 1.1.0 FO: 0x00305820 | RVA: 0x00306420 | VA: 0x00706420 | code: same
 // called by: R22C_WORK::itemSave, cGameSave::alloc
+// call: __thiscall
 //======================================================================
-uint32_t __thiscall cItemMgr::saveDataSize(cItemMgr *this)
+uint32_t cItemMgr::saveDataSize(cItemMgr *this)
 {
   return 0x1204;
 }
@@ -1211,34 +1247,35 @@ uint32_t __thiscall cItemMgr::saveDataSize(cItemMgr *this)
 // FO: 0x00304E10 | RVA: 0x00305A10 | VA: 0x00705A10 | address: VERIFIED
 // 1.1.0 FO: 0x00305830 | RVA: 0x00306430 | VA: 0x00706430 | code: same
 // called by: R22C_WORK::weaponSelect, adaModelInit, hunkModelInit, klauserModelInit, leonModelInit, r22c_talkWepMan, wep13Init, wep19Init (+5 more)
+// does: Converts a weapon number and type into an item id (wep_info table).
 //======================================================================
-ITEM_ID __cdecl WeaponNo2WeaponId(uint8_t wep_no, uint8_t wep_type)
+ITEM_ID WeaponNo2WeaponId(uint8_t wep_no, uint8_t wep_type)
 {
-  int v2; // eax
-  uint8_t *i; // ecx
+  int v2;
+  uint8_t *i;
 
   v2 = 0;
   if ( tbl_num_1558 <= 0 )
     return 0xFFFF;
-  for ( i = &wep_info[0].weapon_type_4; wep_no != i[0xFFFFFFFF] || wep_type != *i; i += 0x16 )
+  for ( i = &wep_info[0].weapon_type_4; wep_no != i[-1] || wep_type != *i; i += 0x16 )
   {
     if ( ++v2 >= tbl_num_1558 )
       return 0xFFFF;
   }
   return wep_info[v2].weapon_id_0;
 }
-// 81621C: using guessed type int tbl_num_1558;
 
 //======================================================================
 // WeaponId2WeaponNo
 // FO: 0x00304E70 | RVA: 0x00305A70 | VA: 0x00705A70 | address: VERIFIED
 // 1.1.0 FO: 0x00305890 | RVA: 0x00306490 | VA: 0x00706490 | code: same
 // called by: BulletInfo::move, SsPzzlMain::move, SubScreenExec, SubScreenExit, SubScreenTask, WeaponChange, getPowerRatio, playerModelInit (+1 more)
+// does: Converts a weapon item id into its weapon number, the index used by the damage tables.
 //======================================================================
-uint8_t __cdecl WeaponId2WeaponNo(ITEM_ID item_id)
+uint8_t WeaponId2WeaponNo(ITEM_ID item_id)
 {
-  int v1; // eax
-  WEAPON_INFO *i; // ecx
+  int v1;
+  WEAPON_INFO *i;
 
   v1 = 0;
   if ( tbl_num_1562 <= 0 )
@@ -1250,18 +1287,18 @@ uint8_t __cdecl WeaponId2WeaponNo(ITEM_ID item_id)
   }
   return wep_info[v1].weapon_no_3;
 }
-// 816220: using guessed type int tbl_num_1562;
 
 //======================================================================
 // WeaponId2WeaponType
 // FO: 0x00304EC0 | RVA: 0x00305AC0 | VA: 0x00705AC0 | address: VERIFIED
 // 1.1.0 FO: 0x003058E0 | RVA: 0x003064E0 | VA: 0x007064E0 | code: same
 // called by: BulletInfo::move, SsPzzlMain::move, SubScreenExec, SubScreenExit, WeaponChange, playerModelInit
+// does: Converts a weapon item id into its weapon type (wep_info table).
 //======================================================================
-uint8_t __cdecl WeaponId2WeaponType(ITEM_ID item_id)
+uint8_t WeaponId2WeaponType(ITEM_ID item_id)
 {
-  int v1; // eax
-  WEAPON_INFO *i; // ecx
+  int v1;
+  WEAPON_INFO *i;
 
   v1 = 0;
   if ( tbl_num_1566 <= 0 )
@@ -1273,43 +1310,43 @@ uint8_t __cdecl WeaponId2WeaponType(ITEM_ID item_id)
   }
   return wep_info[v1].weapon_type_4;
 }
-// 816224: using guessed type int tbl_num_1566;
 
 //======================================================================
 // WeaponId2BulletId
 // FO: 0x00304F10 | RVA: 0x00305B10 | VA: 0x00705B10 | address: VERIFIED
 // 1.1.0 FO: 0x00305930 | RVA: 0x00306530 | VA: 0x00706530 | code: same
 // called by: BulletInfo::move, Merchant::buyup, Merchant::buyupPrice_0, Merchant::sell, Merchant::sellPrice, cItemMgr::combine, cItemMgr::reload_0, cItemMgr::reloadable_0
+// does: Returns the item id of the ammo that a weapon uses.
 //======================================================================
-ITEM_ID __cdecl WeaponId2BulletId(ITEM_ID item_id, uint8_t bllt_type)
+ITEM_ID WeaponId2BulletId(ITEM_ID item_id, uint8_t bllt_type)
 {
-  int v2; // eax
-  uint8_t *i; // ecx
+  int v2;
+  uint8_t *i;
 
   v2 = 0;
   if ( tbl_num_1570 <= 0 )
     return 0xFFFF;
-  for ( i = &wep_info[0].bullet_type_2; item_id != *((_WORD *)i + 0xFFFFFFFF) || bllt_type != *i; i += 0x16 )
+  for ( i = &wep_info[0].bullet_type_2; item_id != *((uint16_t *)i + 0xFFFFFFFF) || bllt_type != *i; i += 0x16 )
   {
     if ( ++v2 >= tbl_num_1570 )
       return 0xFFFF;
   }
   return wep_info[v2].bullet_id_6;
 }
-// 816228: using guessed type int tbl_num_1570;
 
 //======================================================================
 // WeaponId2ChargeNum
 // FO: 0x00304F70 | RVA: 0x00305B70 | VA: 0x00705B70 | address: VERIFIED
 // 1.1.0 FO: 0x00305990 | RVA: 0x00306590 | VA: 0x00706590 | code: same
 // called by: BulletInfo::move, LvUpConfirm::move, Merchant::sell, Merchant::sellPrice, cItemMgr::bulletNum_1, cItemMgr::combine, cItemMgr::construct, cItemMgr::reload_0 (+11 more)
+// does: Returns the magazine capacity of a weapon at a capacity level (wep_info table). Doubled on the easiest difficulty; 0x8000 is a special "no count" value.
 //======================================================================
-uint16_t __cdecl WeaponId2ChargeNum(ITEM_ID item_id, int level)
+uint16_t WeaponId2ChargeNum(ITEM_ID item_id, int level)
 {
-  int v2; // eax
-  WEAPON_INFO *i; // ecx
-  uint16_t result; // ax
-  int v5; // eax
+  int v2;
+  WEAPON_INFO *i;
+  uint16_t result;
+  int v5;
 
   v2 = 0;
   if ( tbl_num_1574 <= 0 )
@@ -1327,26 +1364,26 @@ uint16_t __cdecl WeaponId2ChargeNum(ITEM_ID item_id, int level)
     result *= 2;
   return result;
 }
-// 81622C: using guessed type int tbl_num_1574;
 
 //======================================================================
 // WeaponId2MaxLevel
 // FO: 0x00305000 | RVA: 0x00305C00 | VA: 0x00705C00 | address: VERIFIED
 // 1.1.0 FO: 0x00305A20 | RVA: 0x00306620 | VA: 0x00706620 | code: same
 // called by: ItemExamine::idSet, LvUpItemSelect::move, Merchant::specialTunable, Merchant::specialTuned, Merchant::stockSpecial, cItem::specialTuned, dispBuyItemList, dispLvUpItemList (+3 more)
+// does: Returns the highest upgrade level of a weapon for one stat (wep_level_info table); 1 if it cannot be upgraded.
 //======================================================================
-uint8_t __cdecl WeaponId2MaxLevel(ITEM_ID item_id, int type)
+uint8_t WeaponId2MaxLevel(ITEM_ID item_id, int type)
 {
-  int v2; // ecx
-  WEAPON_LEVEL *v3; // eax
+  int v2;
+  WEAPON_LEVEL *weaponLevel;
 
   v2 = 0;
-  v3 = wep_level_info;
-  while ( item_id != v3->id_0 )
+  weaponLevel = wep_level_info;
+  while ( item_id != weaponLevel->id_0 )
   {
-    ++v3;
+    ++weaponLevel;
     ++v2;
-    if ( (int)v3 >= (int)&wep_level_info_end )
+    if ( (int)weaponLevel >= (int)&wep_level_info_end )
       return 1;
   }
   return wep_level_info[v2].level_2[type];
@@ -1359,9 +1396,9 @@ uint8_t __cdecl WeaponId2MaxLevel(ITEM_ID item_id, int type)
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl getItemDefaultCount_305C40(ITEM_ID id)
+int getItemDefaultCount_305C40(ITEM_ID id)
 {
-  ITEM_INFO info; // [esp+0h] [ebp-8h] BYREF
+  ITEM_INFO info;
 
   itemInfo(id, &info);
   return info.defNum_3;
@@ -1372,10 +1409,11 @@ int __cdecl getItemDefaultCount_305C40(ITEM_ID id)
 // FO: 0x00305070 | RVA: 0x00305C70 | VA: 0x00705C70 | address: VERIFIED
 // 1.1.0 FO: 0x00305A90 | RVA: 0x00306690 | VA: 0x00706690 | code: same
 // called by: cItemMgr::combine, cItemMgr::get
+// does: Returns the maximum stack size of an item.
 //======================================================================
-uint16_t __cdecl GetItemMaxQuantity(ITEM_ID id)
+uint16_t GetItemMaxQuantity(ITEM_ID id)
 {
-  ITEM_INFO itemInfo; // [esp+0h] [ebp-8h] BYREF
+  ITEM_INFO itemInfo;
 
   itemInfo(id, &itemInfo);
   return itemInfo.maxNum_4;
@@ -1386,34 +1424,35 @@ uint16_t __cdecl GetItemMaxQuantity(ITEM_ID id)
 // FO: 0x003050A0 | RVA: 0x00305CA0 | VA: 0x00705CA0 | address: VERIFIED
 // 1.1.0 FO: 0x00305AC0 | RVA: 0x003066C0 | VA: 0x007066C0 | code: same
 // called by: ItemExamine::idSet, LvUpItemSelect::move, dispBuyItemList, dispLvUpItemList, dispSellItemList, levelItemDisp, weaponLevelDisp
+// does: Returns the firepower number for a weapon level, relative to WeaponLevelTbl[2][0]. Mines use fixed values (2, 4, 6).
 //======================================================================
-float __cdecl getPowerRatio(ITEM_ID id, int level)
+float getPowerRatio(ITEM_ID id, int level)
 {
-  double v2; // st7
-  ITEM_INFO info; // [esp+4h] [ebp-8h] BYREF
+  double v2;
+  ITEM_INFO info;
 
   itemInfo(id, &info);
   if ( info.type_2 == 1 )
   {
-    if ( id == 0x36 || id == 0xAB )
+    if ( id == ITEM_MINE || id == ITEM_MINE_SC )
     {
       switch ( level )
       {
         case 1:
           *(float *)&info.id_0 = 2.0;
-          v2 = (float)2.0;
+          v2 = 2.0f;
           break;
         case 2:
           *(float *)&info.id_0 = 4.0;
-          v2 = (float)4.0;
+          v2 = 4.0f;
           break;
         case 3:
         case 4:
           *(float *)&info.id_0 = 6.0;
-          v2 = (float)6.0;
+          v2 = 6.0f;
           break;
         default:
-          v2 = (float)0.0;
+          v2 = 0.0f;
           break;
       }
     }
@@ -1429,20 +1468,20 @@ float __cdecl getPowerRatio(ITEM_ID id, int level)
   }
   return v2;
 }
-// 800B14: using guessed type float flt_800B14[];
 
 //======================================================================
 // getSpeedRatio
 // FO: 0x003051A0 | RVA: 0x00305DA0 | VA: 0x00705DA0 | address: VERIFIED
 // 1.1.0 FO: 0x00305BC0 | RVA: 0x003067C0 | VA: 0x007067C0 | code: same
 // called by: ItemExamine::idSet, LvUpItemSelect::move, dispBuyItemList, dispLvUpItemList, dispSellItemList, levelItemDisp, weaponLevelDisp
+// does: Returns the firing speed of a weapon level in seconds (table value in frames / 30).
 //======================================================================
-float __cdecl getSpeedRatio(ITEM_ID id, int level)
+float getSpeedRatio(ITEM_ID id, int level)
 {
-  int v3; // eax
-  WEAPON_INFO *v4; // ecx
-  uint8_t weapon_no_3; // al
-  ITEM_INFO info; // [esp+4h] [ebp-8h] BYREF
+  int v3;
+  WEAPON_INFO *weaponInfo;
+  uint8_t weapon_no;
+  ITEM_INFO info;
 
   itemInfo(id, &info);
   if ( info.type_2 == 1 )
@@ -1451,21 +1490,21 @@ float __cdecl getSpeedRatio(ITEM_ID id, int level)
     if ( tbl_num_1562 <= 0 )
     {
 LABEL_7:
-      weapon_no_3 = 0xFF;
+      weapon_no = 0xFF;
     }
     else
     {
-      v4 = wep_info;
-      while ( id != v4->weapon_id_0 )
+      weaponInfo = wep_info;
+      while ( id != weaponInfo->weapon_id_0 )
       {
         ++v3;
-        ++v4;
+        ++weaponInfo;
         if ( v3 >= tbl_num_1562 )
           goto LABEL_7;
       }
-      weapon_no_3 = wep_info[v3].weapon_no_3;
+      weapon_no = wep_info[v3].weapon_no_3;
     }
-    *(float *)&info.id_0 = flt_71E01C[4 * weapon_no_3 + weapon_no_3 + level] / 30.0;
+    *(float *)&info.id_0 = flt_71E01C[4 * weapon_no + weapon_no + level] / 30.0;
     return *(float *)&info.id_0;
   }
   else
@@ -1473,21 +1512,20 @@ LABEL_7:
     return 0.0;
   }
 }
-// 71E01C: using guessed type float flt_71E01C[];
-// 816220: using guessed type int tbl_num_1562;
 
 //======================================================================
 // getReloadRatio
 // FO: 0x00305230 | RVA: 0x00305E30 | VA: 0x00705E30 | address: VERIFIED
 // 1.1.0 FO: 0x00305C50 | RVA: 0x00306850 | VA: 0x00706850 | code: same
 // called by: ItemExamine::idSet, LvUpItemSelect::move, dispBuyItemList, dispLvUpItemList, dispSellItemList, levelItemDisp, weaponLevelDisp
+// does: Returns the reload time of a weapon level in seconds (PlReloadSpeedTbl, frames / 30).
 //======================================================================
-float __cdecl getReloadRatio(ITEM_ID id, int level)
+float getReloadRatio(ITEM_ID id, int level)
 {
-  int v3; // eax
-  WEAPON_INFO *v4; // ecx
-  uint8_t weapon_no_3; // al
-  ITEM_INFO info; // [esp+4h] [ebp-8h] BYREF
+  int v3;
+  WEAPON_INFO *weaponInfo;
+  uint8_t weapon_no;
+  ITEM_INFO info;
 
   itemInfo(id, &info);
   if ( info.type_2 == 1 )
@@ -1496,21 +1534,21 @@ float __cdecl getReloadRatio(ITEM_ID id, int level)
     if ( tbl_num_1562 <= 0 )
     {
 LABEL_7:
-      weapon_no_3 = 0xFF;
+      weapon_no = 0xFF;
     }
     else
     {
-      v4 = wep_info;
-      while ( id != v4->weapon_id_0 )
+      weaponInfo = wep_info;
+      while ( id != weaponInfo->weapon_id_0 )
       {
         ++v3;
-        ++v4;
+        ++weaponInfo;
         if ( v3 >= tbl_num_1562 )
           goto LABEL_7;
       }
-      weapon_no_3 = wep_info[v3].weapon_no_3;
+      weapon_no = wep_info[v3].weapon_no_3;
     }
-    *(float *)&info.id_0 = PlReloadSpeedTbl[0][2 * weapon_no_3 + weapon_no_3 + level] / 30.0;
+    *(float *)&info.id_0 = PlReloadSpeedTbl[0][2 * weapon_no + weapon_no + level] / 30.0;
     return *(float *)&info.id_0;
   }
   else
@@ -1518,17 +1556,17 @@ LABEL_7:
     return 0.0;
   }
 }
-// 816220: using guessed type int tbl_num_1562;
 
 //======================================================================
 // getBulletRatio
 // FO: 0x003052C0 | RVA: 0x00305EC0 | VA: 0x00705EC0 | address: VERIFIED
 // 1.1.0 FO: 0x00305CE0 | RVA: 0x003068E0 | VA: 0x007068E0 | code: same
 // called by: ItemExamine::idSet, LvUpItemSelect::move, dispBuyItemList, dispLvUpItemList, dispSellItemList, levelItemDisp, weaponLevelDisp
+// does: Returns the magazine capacity of a weapon level as a float.
 //======================================================================
-float __cdecl getBulletRatio(ITEM_ID id, int level)
+float getBulletRatio(ITEM_ID id, int level)
 {
-  ITEM_INFO info; // [esp+4h] [ebp-8h] BYREF
+  ITEM_INFO info;
 
   itemInfo(id, &info);
   if ( info.type_2 == 1 )
@@ -1542,22 +1580,24 @@ float __cdecl getBulletRatio(ITEM_ID id, int level)
 // FO: 0x00305310 | RVA: 0x00305F10 | VA: 0x00705F10 | address: VERIFIED
 // 1.1.0 FO: 0x00305D30 | RVA: 0x00306930 | VA: 0x00706930 | code: same
 // called by: R22C_WORK::weaponSelect, cItemMgr::gameInit, r22c_gameEnd, r22c_talkWepMan
+// does: Empties every inventory slot and clears the usable-item flags.
+// call: __thiscall
 //======================================================================
-void __thiscall cItemMgr::clear(cItemMgr *this)
+void cItemMgr::clear(cItemMgr *this)
 {
-  int v1; // eax
-  uint8_t *p_be_flag_4; // edx
-  int v3; // eax
+  int v1;
+  uint8_t *p_be_flag;
+  int v3;
 
   v1 = 0;
   if ( this->m_array_num_1C > 0 )
   {
-    p_be_flag_4 = &this->m_pItem_14->be_flag_4;
+    p_be_flag = &this->m_pItem_14->be_flag_4;
     do
     {
-      *p_be_flag_4 = 0;
+      *p_be_flag = 0;
       ++v1;
-      p_be_flag_4 += 0xE;
+      p_be_flag += 0xE;
     }
     while ( v1 < this->m_array_num_1C );
   }
@@ -1580,10 +1620,12 @@ void __thiscall cItemMgr::clear(cItemMgr *this)
 // FO: 0x00305370 | RVA: 0x00305F70 | VA: 0x00705F70 | address: VERIFIED
 // 1.1.0 FO: 0x00305D90 | RVA: 0x00306990 | VA: 0x00706990 | code: same
 // called by: GameContinue, cItemMgr::gameInit, gameRoomInit, r20d_checkDoor
+// does: On room entry: clears the usable-item flags and selects Leon's or Ashley's inventory.
+// call: __thiscall
 //======================================================================
-void __thiscall cItemMgr::roomInit(cItemMgr *this)
+void cItemMgr::roomInit(cItemMgr *this)
 {
-  int i; // eax
+  int i;
 
   for ( i = 0; i < this->m_flag_num_4; ++i )
     this->m_pAvailable_0[i] = 0;
@@ -1596,39 +1638,41 @@ void __thiscall cItemMgr::roomInit(cItemMgr *this)
 // FO: 0x003053D0 | RVA: 0x00305FD0 | VA: 0x00705FD0 | address: VERIFIED
 // 1.1.0 FO: 0x00305DF0 | RVA: 0x003069F0 | VA: 0x007069F0 | code: same
 // called by: Title_task
+// does: Allocates the inventory (384 slots) and its helper tables.
+// call: __thiscall
 //======================================================================
-bool __thiscall cItemMgr::init(cItemMgr *this)
+bool cItemMgr::init(cItemMgr *this)
 {
-  ITEM_ORDER *v2; // eax
-  cItem *m_pItem_14; // ecx
-  int v4; // eax
-  uint8_t *p_be_flag_4; // ecx
-  uint32_t *v6; // eax
-  int i; // eax
+  ITEM_ORDER *itemOrder;
+  cItem *pItem;
+  int v4;
+  uint8_t *p_be_flag;
+  uint32_t *memAllocRet;
+  int i;
 
   this->m_array_num_1C = 0x180;
   this->m_pItem_14 = (cItem *)mem_alloc(0x1500u, 0, 0, 1, 0xDu);
-  v2 = (ITEM_ORDER *)mem_alloc(8 * this->m_array_num_1C, 0, 0, 1, 0xDu);
-  m_pItem_14 = this->m_pItem_14;
-  this->m_p_order_tbl_20 = v2;
-  if ( !m_pItem_14 )
+  itemOrder = (ITEM_ORDER *)mem_alloc(8 * this->m_array_num_1C, 0, 0, 1, 0xDu);
+  pItem = this->m_pItem_14;
+  this->m_p_order_tbl_20 = itemOrder;
+  if ( !pItem )
     return 0;
   v4 = 0;
   if ( this->m_array_num_1C > 0 )
   {
-    p_be_flag_4 = &m_pItem_14->be_flag_4;
+    p_be_flag = &pItem->be_flag_4;
     do
     {
-      *p_be_flag_4 = 0;
+      *p_be_flag = 0;
       ++v4;
-      p_be_flag_4 += 0xE;
+      p_be_flag += 0xE;
     }
     while ( v4 < this->m_array_num_1C );
   }
   this->m_flag_num_4 = 9;
-  v6 = (uint32_t *)mem_alloc(0x24u, 0, 0, 1, 0xDu);
-  this->m_pAvailable_0 = v6;
-  if ( !v6 )
+  memAllocRet = (uint32_t *)mem_alloc(0x24u, 0, 0, 1, 0xDu);
+  this->m_pAvailable_0 = memAllocRet;
+  if ( !memAllocRet )
   {
     Mem_free(this->m_pItem_14);
     Mem_free(this->m_p_order_tbl_20);
@@ -1645,47 +1689,49 @@ bool __thiscall cItemMgr::init(cItemMgr *this)
 // FO: 0x003054C0 | RVA: 0x003060C0 | VA: 0x007060C0 | address: VERIFIED
 // 1.1.0 FO: 0x00305EE0 | RVA: 0x00306AE0 | VA: 0x00706AE0 | code: same
 // called by: ItemCombine::move, ItemSelect::init, itemFrameInit, itemFrameSet, itemListMake
+// does: Builds the list of slots to show on the key items / treasures screen and counts both kinds.
+// call: __thiscall
 //======================================================================
-int __thiscall cItemMgr::makeItemList(cItemMgr *this, uint8_t *p_list, uint32_t flag, int8_t *key_cnt, int8_t *gld_cnt)
+int cItemMgr::makeItemList(cItemMgr *this, uint8_t *p_list, uint32_t flag, int8_t *key_cnt, int8_t *gld_cnt)
 {
-  int v6; // ebx
-  cItem *m_pItem_14; // edi
-  uint8_t *p_chr_5; // edi
-  int v9; // ebx
-  cItem *v10; // edi
-  ITEM_INFO info; // [esp+Ch] [ebp-Ch] BYREF
-  int v13; // [esp+14h] [ebp-4h]
-  uint32_t flaga; // [esp+24h] [ebp+Ch]
+  int v6;
+  cItem *pItem;
+  uint8_t *p_chr;
+  int v9;
+  cItem *pItem2;
+  ITEM_INFO info;
+  int v13;
+  uint32_t flaga;
 
   v6 = 0;
-  m_pItem_14 = this->m_pItem_14;
+  pItem = this->m_pItem_14;
   *gld_cnt = 0;
   *key_cnt = 0;
   v13 = 0;
   if ( this->m_array_num_1C > 0 )
   {
-    p_chr_5 = &m_pItem_14->chr_5;
+    p_chr = &pItem->chr_5;
     do
     {
       if ( flag )
       {
-        if ( (p_chr_5[0xFFFFFFFF] & 1) != 0 && *p_chr_5 == this->m_char_13 )
+        if ( (p_chr[-1] & 1) != 0 && *p_chr == this->m_char_13 )
           p_list[v6] = v6;
         else
           p_list[v6] = 0xFF;
         ++v13;
       }
-      else if ( (p_chr_5[0xFFFFFFFF] & 1) != 0 && *p_chr_5 == this->m_char_13 )
+      else if ( (p_chr[-1] & 1) != 0 && *p_chr == this->m_char_13 )
       {
-        itemInfo(*(_WORD *)(p_chr_5 + 0xFFFFFFFB), &info);
+        itemInfo(*(uint16_t *)(p_chr + 0xFFFFFFFB), &info);
         switch ( info.type_2 )
         {
-          case 0u:
-          case 7u:
+          case 0:
+          case 7:
             p_list[(*key_cnt)++] = v6;
             break;
-          case 5u:
-          case 0xCu:
+          case 5:
+          case 0xC:
             ++*gld_cnt;
             break;
           default:
@@ -1693,23 +1739,23 @@ int __thiscall cItemMgr::makeItemList(cItemMgr *this, uint8_t *p_list, uint32_t 
         }
       }
       ++v6;
-      p_chr_5 += 0xE;
+      p_chr += 0xE;
     }
     while ( v6 < this->m_array_num_1C );
   }
   v9 = 0;
   if ( !flag )
   {
-    v10 = this->m_pItem_14;
+    pItem2 = this->m_pItem_14;
     flaga = 0;
     v13 = *gld_cnt + *key_cnt;
     if ( this->m_array_num_1C > 0 )
     {
       do
       {
-        if ( (v10->be_flag_4 & 1) != 0 && v10->chr_5 == this->m_char_13 )
+        if ( (pItem2->be_flag_4 & 1) != 0 && pItem2->chr_5 == this->m_char_13 )
         {
-          itemInfo(v10->id_0, &info);
+          itemInfo(pItem2->id_0, &info);
           if ( info.type_2 == 5 || info.type_2 == 0xC )
           {
             p_list[flaga + *key_cnt] = v9;
@@ -1717,7 +1763,7 @@ int __thiscall cItemMgr::makeItemList(cItemMgr *this, uint8_t *p_list, uint32_t 
           }
         }
         ++v9;
-        ++v10;
+        ++pItem2;
       }
       while ( v9 < this->m_array_num_1C );
     }
@@ -1731,79 +1777,81 @@ int __thiscall cItemMgr::makeItemList(cItemMgr *this, uint8_t *p_list, uint32_t 
 // FO: 0x00305670 | RVA: 0x00306270 | VA: 0x00706270 | address: VERIFIED
 // 1.1.0 FO: 0x00306090 | RVA: 0x00306C90 | VA: 0x00706C90 | code: same
 // called by: ItemCommand::move, PieceCommand::move, cItemMgr::use_0, sceAtGetItem, sceAtGetItem_NoModel
+// does: Uses one item from a slot: healing amounts for herbs, sprays, eggs and fish are in this switch.
+// call: __thiscall
 //======================================================================
-bool __thiscall cItemMgr::use(cItemMgr *this, cItem *pItem)
+bool cItemMgr::use(cItemMgr *this, cItem *pItem)
 {
-  bool result; // al
-  unsigned int id_0; // ebx
-  uint16_t num_2; // dx
-  char v6; // bl
-  int v7; // eax
-  int v8; // eax
-  int v9; // eax
-  int16_t v10; // cx
-  bool v11; // zf
-  bool v12; // al
-  int16_t v13; // cx
-  int16_t v14; // cx
-  ITEM_INFO info; // [esp+8h] [ebp-8h] BYREF
+  bool result;
+  uint32_t id2;
+  uint16_t num2;
+  char v6;
+  int v7;
+  int v8;
+  int v9;
+  int16_t life_add;
+  bool flag;
+  bool healingRet;
+  int16_t life_add2;
+  int16_t life_add3;
+  ITEM_INFO info;
 
   if ( !pItem )
     return 0;
-  id_0 = pItem->id_0;
+  id2 = pItem->id_0;
   itemInfo(pItem->id_0, &info);
   if ( info.type_2 == 1 )
     return 0;
-  num_2 = pItem->num_2;
-  if ( !num_2 )
+  num2 = pItem->num_2;
+  if ( !num2 )
     return 0;
-  switch ( id_0 )
+  switch ( id2 )
   {
-    case 1u:
-    case 2u:
-    case 0xEu:
-    case 0x17u:
-    case 0x35u:
-      pItem->num_2 = num_2 - 1;
+    case 1:
+    case 2:
+    case 0xE:
+    case 0x17:
+    case 0x35:
+      pItem->num_2 = num2 - 1;
       goto LABEL_40;
-    case 5u:
-    case 0x14u:
-      v13 = 0x960;
+    case 5:
+    case 0x14:
+      life_add2 = 0x960;
       goto LABEL_26;
-    case 6u:
-      v13 = 0x258;
+    case 6:
+      life_add2 = 0x258;
       goto LABEL_26;
-    case 8u:
-      v13 = 0x190;
+    case 8:
+      life_add2 = 0x190;
 LABEL_26:
-      if ( !healing(v13) )
+      if ( !healing(life_add2) )
         return 0;
       --pItem->num_2;
       goto LABEL_40;
-    case 9u:
-      v14 = 0x320;
+    case 9:
+      life_add3 = 0x320;
       goto LABEL_29;
-    case 0xAu:
-    case 0x13u:
-    case 0x97u:
-      v12 = healing(0x960);
+    case 0xA:
+    case 0x13:
+    case 0x97:
+      healingRet = healing(0x960);
       goto LABEL_23;
-    case 0x12u:
-      v14 = 0x514;
+    case 0x12:
+      life_add3 = 0x514;
       goto LABEL_29;
-    case 0x15u:
-    case 0x16u:
+    case 0x15:
+    case 0x16:
       v6 = 0;
       if ( !this->m_to_whom_12 )
       {
         if ( pG->curPlType_4FC8 != PlayerType_Ashley )
         {
-          *(_DWORD *)&info.id_0 = 4 * (5 * pG->playerHpMax_4FB6 - 0x1770);
+          *(uint32_t *)&info.id_0 = 4 * (5 * pG->playerHpMax_4FB6 - 0x1770);
           v7 = (int)((double)*(int *)&info.id_0 / 1200.0 + 0.5);
           if ( v7 < 0x14 )
           {
             pG->playerHpMax_4FB6 = 0x4B0;
-            *(_DWORD *)&info.id_0 = (0x4B0 * v7 + 0x4B0) / 0x14;
+            *(uint32_t *)&info.id_0 = (0x4B0 * v7 + 0x4B0) / 0x14;
             pG->playerHpMax_4FB6 += (int)((double)*(int *)&info.id_0 + 0.5);
             v6 = 1;
           }
@@ -1814,48 +1862,48 @@ LABEL_26:
       if ( pG->curPlType_4FC8 == PlayerType_Ashley )
       {
 LABEL_12:
-        *(_DWORD *)&info.id_0 = 5 * pG->playerHpMax_4FB6 - 0xBB8;
+        *(uint32_t *)&info.id_0 = 5 * pG->playerHpMax_4FB6 - 0xBB8;
         v8 = (int)((double)*(int *)&info.id_0 / 600.0 + 0.5);
         if ( v8 < 5 )
         {
           pG->playerHpMax_4FB6 = 0x258;
-          *(_DWORD *)&info.id_0 = (0x258 * v8 + 0x258) / 5;
+          *(uint32_t *)&info.id_0 = (0x258 * v8 + 0x258) / 5;
           pG->playerHpMax_4FB6 += (int)((double)*(int *)&info.id_0 + 0.5);
           v6 = 1;
         }
         goto LABEL_16;
       }
-      *(_DWORD *)&info.id_0 = 5 * pG->subHpMax_4FBA - 0xBB8;
+      *(uint32_t *)&info.id_0 = 5 * pG->subHpMax_4FBA - 0xBB8;
       v9 = (int)((double)*(int *)&info.id_0 / 600.0 + 0.5);
       if ( v9 < 5 )
       {
         pG->subHpMax_4FBA = 0x258;
-        *(_DWORD *)&info.id_0 = (0x258 * v9 + 0x258) / 5;
+        *(uint32_t *)&info.id_0 = (0x258 * v9 + 0x258) / 5;
         pG->subHpMax_4FBA += (int)((double)*(int *)&info.id_0 + 0.5);
         v6 = 1;
       }
 LABEL_16:
       if ( pItem->id_0 == 0x15 )
       {
-        v10 = 0x960;
+        life_add = 0x960;
       }
       else
       {
         if ( pItem->id_0 != 0x16 )
           goto LABEL_21;
-        v10 = 0x258;
+        life_add = 0x258;
       }
-      v11 = !healing(v10);
-      v12 = 1;
-      if ( !v11 )
+      flag = !healing(life_add);
+      healingRet = 1;
+      if ( !flag )
         goto LABEL_22;
 LABEL_21:
-      v12 = 0;
+      healingRet = 0;
 LABEL_22:
       if ( v6 )
         goto LABEL_24;
 LABEL_23:
-      if ( !v12 )
+      if ( !healingRet )
         return 0;
 LABEL_24:
       --pItem->num_2;
@@ -1864,14 +1912,14 @@ LABEL_40:
         pItem->be_flag_4 = 0;
       result = 1;
       break;
-    case 0x95u:
-      v14 = 0x384;
+    case 0x95:
+      life_add3 = 0x384;
 LABEL_29:
-      if ( !healing(v14) )
+      if ( !healing(life_add3) )
         return 0;
       goto LABEL_39;
     default:
-      if ( ((0x80000000 >> (id_0 & 0x1F)) & this->m_pAvailable_0[id_0 >> 5]) == 0 )
+      if ( ((0x80000000 >> (id2 & 0x1F)) & this->m_pAvailable_0[id2 >> 5]) == 0 )
         return 0;
       cItemMgr::flagclear(this);
       this->used_id_8 = pItem->id_0;
@@ -1888,68 +1936,70 @@ LABEL_39:
 // FO: 0x00305B00 | RVA: 0x00306700 | VA: 0x00706700 | address: VERIFIED
 // 1.1.0 FO: 0x00306520 | RVA: 0x00307120 | VA: 0x00707120 | code: same
 // called by: SsItemExamine::move, cItemMgr::arm, cItemMgr::combine, cItemMgr::partsCombine, cItemMgr::reload_0, cItemMgr::reloadable_0
+// does: Returns the effective item id of a weapon, taking attached parts (stock, scope...) into account.
+// call: __thiscall
 //======================================================================
-ITEM_ID __thiscall cItemMgr::weaponId(cItemMgr *this, cItem *pItem)
+ITEM_ID cItemMgr::weaponId(cItemMgr *this, cItem *pItem)
 {
-  cItem *m_pItem_14; // esi
-  int m_array_num_1C; // edi
-  signed int v4; // eax
-  cItem *v5; // ecx
-  ITEM_ID id_0; // bx
-  uint8_t *p_chr_5; // ebx
-  ITEM_ID v9; // si
-  ITEM_ID v10; // [esp-8h] [ebp-2Ch]
-  ITEM_INFO v11; // [esp+Ch] [ebp-18h] BYREF
-  cItemMgr *v12; // [esp+14h] [ebp-10h]
-  ITEM_INFO info; // [esp+18h] [ebp-Ch] BYREF
-  unsigned int v14; // [esp+20h] [ebp-4h]
+  cItem *pItem2;
+  int array_num;
+  int v4;
+  cItem *item;
+  ITEM_ID id2;
+  uint8_t *p_chr;
+  ITEM_ID v9;
+  ITEM_ID id3;
+  ITEM_INFO v11;
+  cItemMgr *itemMgr;
+  ITEM_INFO info;
+  uint32_t v14;
 
-  m_pItem_14 = this->m_pItem_14;
-  m_array_num_1C = this->m_array_num_1C;
+  pItem2 = this->m_pItem_14;
+  array_num = this->m_array_num_1C;
   v4 = 0;
-  v12 = this;
-  if ( m_array_num_1C <= 0 )
+  itemMgr = this;
+  if ( array_num <= 0 )
   {
 LABEL_5:
     v14 = 0xFFFFFFFF;
   }
   else
   {
-    v5 = m_pItem_14;
-    while ( pItem != v5 )
+    item = pItem2;
+    while ( pItem != item )
     {
       ++v4;
-      ++v5;
-      if ( v4 >= m_array_num_1C )
+      ++item;
+      if ( v4 >= array_num )
         goto LABEL_5;
     }
     v14 = v4;
   }
-  id_0 = pItem->id_0;
-  v10 = pItem->id_0;
+  id2 = pItem->id_0;
+  id3 = pItem->id_0;
   pItem = (cItem *)pItem->id_0;
-  itemInfo(v10, &info);
+  itemInfo(id3, &info);
   if ( info.type_2 != 1 )
-    return id_0;
-  if ( m_array_num_1C > 0 )
+    return id2;
+  if ( array_num > 0 )
   {
-    p_chr_5 = &m_pItem_14->chr_5;
-    *(_DWORD *)&info.id_0 = m_array_num_1C;
+    p_chr = &pItem2->chr_5;
+    *(uint32_t *)&info.id_0 = array_num;
     do
     {
-      if ( (p_chr_5[0xFFFFFFFF] & 1) != 0 && *p_chr_5 == v12->m_char_13 )
+      if ( (p_chr[-1] & 1) != 0 && *p_chr == itemMgr->m_char_13 )
       {
-        v9 = *(_WORD *)(p_chr_5 + 0xFFFFFFFB);
+        v9 = *(uint16_t *)(p_chr + 0xFFFFFFFB);
         itemInfo(v9, &v11);
-        if ( v11.type_2 == 9 && *(_WORD *)(p_chr_5 + 1) == 1 && v14 == *(unsigned __int16 *)(p_chr_5 + 3) )
+        if ( v11.type_2 == 9 && *(uint16_t *)(p_chr + 1) == 1 && v14 == *(uint16_t *)(p_chr + 3) )
           itemCombine((ITEM_ID)pItem, v9, (ITEM_ID *)&pItem);
       }
-      p_chr_5 += 0xE;
-      --*(_DWORD *)&info.id_0;
+      p_chr += 0xE;
+      --*(uint32_t *)&info.id_0;
     }
-    while ( *(_DWORD *)&info.id_0 );
+    while ( *(uint32_t *)&info.id_0 );
   }
-  return (unsigned __int16)pItem;
+  return (uint16_t)pItem;
 }
 
 //======================================================================
@@ -1957,51 +2007,53 @@ LABEL_5:
 // FO: 0x00305C00 | RVA: 0x00306800 | VA: 0x00706800 | address: VERIFIED
 // 1.1.0 FO: 0x00306620 | RVA: 0x00307220 | VA: 0x00707220 | code: same
 // called by: pzzlEquipDisp
+// does: Returns the `no`-th part attached to a weapon, or 0.
+// call: __thiscall
 //======================================================================
-cItem *__thiscall cItemMgr::weaponParts(cItemMgr *this, cItem *pWep, int no)
+cItem *cItemMgr::weaponParts(cItemMgr *this, cItem *pWep, int no)
 {
-  cItem *m_pItem_14; // esi
-  int m_array_num_1C; // edi
-  int v6; // ebx
-  signed int v7; // eax
-  cItem *v8; // ecx
-  int v9; // ecx
-  ITEM_INFO info; // [esp+Ch] [ebp-10h] BYREF
-  cItemMgr *v12; // [esp+14h] [ebp-8h]
-  int v13; // [esp+18h] [ebp-4h]
-  unsigned int pWepa; // [esp+24h] [ebp+8h]
+  cItem *pItem;
+  int array_num;
+  int v6;
+  int v7;
+  cItem *item;
+  int v9;
+  ITEM_INFO info;
+  cItemMgr *itemMgr;
+  int v13;
+  uint32_t pWepa;
 
-  m_pItem_14 = this->m_pItem_14;
-  m_array_num_1C = this->m_array_num_1C;
+  pItem = this->m_pItem_14;
+  array_num = this->m_array_num_1C;
   v6 = 0;
   v7 = 0;
-  v12 = this;
-  if ( m_array_num_1C <= 0 )
+  itemMgr = this;
+  if ( array_num <= 0 )
   {
 LABEL_5:
     pWepa = 0xFFFFFFFF;
   }
   else
   {
-    v8 = m_pItem_14;
-    while ( pWep != v8 )
+    item = pItem;
+    while ( pWep != item )
     {
       ++v7;
-      ++v8;
-      if ( v7 >= m_array_num_1C )
+      ++item;
+      if ( v7 >= array_num )
         goto LABEL_5;
     }
     pWepa = v7;
   }
   v13 = 0;
-  if ( !pWep || m_array_num_1C <= 0 )
+  if ( !pWep || array_num <= 0 )
     return 0;
   while ( 1 )
   {
-    if ( (m_pItem_14->be_flag_4 & 1) != 0 && m_pItem_14->chr_5 == v12->m_char_13 )
+    if ( (pItem->be_flag_4 & 1) != 0 && pItem->chr_5 == itemMgr->m_char_13 )
     {
-      itemInfo(m_pItem_14->id_0, &info);
-      if ( info.type_2 == 9 && m_pItem_14->weapon_6[0] == 1 && pWepa == m_pItem_14->weapon_6[1] )
+      itemInfo(pItem->id_0, &info);
+      if ( info.type_2 == 9 && pItem->weapon_6[0] == 1 && pWepa == pItem->weapon_6[1] )
       {
         v9 = v13++;
         if ( v9 == no )
@@ -2009,11 +2061,11 @@ LABEL_5:
       }
     }
     ++v6;
-    ++m_pItem_14;
-    if ( v6 >= m_array_num_1C )
+    ++pItem;
+    if ( v6 >= array_num )
       return 0;
   }
-  return m_pItem_14;
+  return pItem;
 }
 
 //======================================================================
@@ -2022,41 +2074,42 @@ LABEL_5:
 // 1.1.0 FO: 0x00306700 | RVA: 0x00307300 | VA: 0x00707300 | code: same
 // GameCube name: cItemMgr::bulletNum
 // called by: cItemMgr::bulletNumCurrent, cItemMgr::bulletNum_0
+// call: __thiscall
 //======================================================================
-uint16_t __thiscall cItemMgr::bulletNum_1(cItemMgr *this, cItem *pWep)
+uint16_t cItemMgr::bulletNum_1(cItemMgr *this, cItem *pWep)
 {
-  uint16_t result; // ax
-  int id_0; // esi
-  ITEM_INFO info; // [esp+8h] [ebp-8h] BYREF
+  uint16_t result;
+  int id2;
+  ITEM_INFO info;
 
   if ( !pWep )
     return 0;
-  id_0 = pWep->id_0;
+  id2 = pWep->id_0;
   itemInfo(pWep->id_0, &info);
   if ( info.type_2 == 1 )
   {
-    switch ( id_0 )
+    switch ( id2 )
     {
       case 0x10:
-        result = cItemMgr::num_0(this, 0x11u);
+        result = cItemMgr::num_0(this, ITEM_BULLET_BOW_GUN);
         break;
       case 0x34:
       case 0x37:
       case 0x53:
-        if ( WeaponId2ChargeNum(id_0, (char)(((pWep->weapon_6[0] >> 0xC) & 0xF) + 1)) == 0x8000 )
+        if ( WeaponId2ChargeNum(id2, (char)(((pWep->weapon_6[0] >> 0xC) & 0xF) + 1)) == 0x8000 )
           result = 1;
         else
           result = pWep->weapon_6[1] >> 3;
         break;
       case 0x52:
-        result = cItemMgr::num_0(this, 0x72u);
+        result = cItemMgr::num_0(this, ITEM_BULLET_ARROW);
         break;
       default:
         result = pWep->weapon_6[1] >> 3;
         break;
     }
   }
-  else if ( info.type_2 == 3 || info.type_2 == 6 && (unsigned int)(id_0 - 8) <= 2 )
+  else if ( info.type_2 == 3 || info.type_2 == 6 && (uint32_t)(id2 - 8) <= 2 )
   {
     return pWep->num_2;
   }
@@ -2072,28 +2125,30 @@ uint16_t __thiscall cItemMgr::bulletNum_1(cItemMgr *this, cItem *pWep)
 // FO: 0x00305E80 | RVA: 0x00306A80 | VA: 0x00706A80 | address: VERIFIED
 // 1.1.0 FO: 0x003068A0 | RVA: 0x003074A0 | VA: 0x007074A0 | code: same
 // called by: R22C_WORK::itemSave, cGameSave::save
+// does: Writes the whole inventory into the save data.
+// call: __thiscall
 //======================================================================
-uint16_t __thiscall cItemMgr::save(cItemMgr *this, uint16_t *a2)
+uint16_t cItemMgr::save(cItemMgr *this, uint16_t *a2)
 {
-  cItem *m_pItem_14; // ecx
-  uint16_t *v4; // esi
-  int v5; // edi
-  uint16_t *p_num_2; // esi
-  int v7; // edi
-  uint16_t *v8; // ebx
-  uint16_t v9; // ax
-  cItemMgr *v10; // eax
-  uint16_t result; // ax
-  ITEM_INFO info; // [esp+Ch] [ebp-14h] BYREF
-  cItem *v13; // [esp+14h] [ebp-Ch]
-  cItemMgr *v14; // [esp+18h] [ebp-8h]
-  int v15; // [esp+1Ch] [ebp-4h]
+  cItem *pItem;
+  uint16_t *v4;
+  int v5;
+  uint16_t *p_num;
+  int v7;
+  uint16_t *v8;
+  uint16_t v9;
+  cItemMgr *itemMgr;
+  uint16_t result;
+  ITEM_INFO info;
+  cItem *item;
+  cItemMgr *itemMgr2;
+  int v15;
 
-  m_pItem_14 = this->m_pItem_14;
+  pItem = this->m_pItem_14;
   v4 = a2 + 2;
-  v14 = this;
-  *(_DWORD *)&info.id_0 = a2 + 2;
-  v13 = m_pItem_14;
+  itemMgr2 = this;
+  *(uint32_t *)&info.id_0 = a2 + 2;
+  item = pItem;
   a2[1] = 0xFFFF;
   v5 = 0x180;
   do
@@ -2108,59 +2163,59 @@ uint16_t __thiscall cItemMgr::save(cItemMgr *this, uint16_t *a2)
   if ( this->m_array_num_1C <= 0 )
   {
     *a2 = this->m_wep_id_10;
-    return (unsigned __int16)a2;
+    return (uint16_t)a2;
   }
   else
   {
-    p_num_2 = &v13->num_2;
-    v7 = *(_DWORD *)&info.id_0 + 2;
+    p_num = &item->num_2;
+    v7 = *(uint32_t *)&info.id_0 + 2;
     do
     {
       v8 = (uint16_t *)(v7 - 2);
       bzero((void *)(v7 - 2), 0xCu);
-      if ( (p_num_2[1] & 1) != 0 )
+      if ( (p_num[1] & 1) != 0 )
       {
-        v9 = p_num_2[0xFFFFFFFF];
+        v9 = p_num[-1];
         *v8 = v9;
-        if ( *((_BYTE *)p_num_2 + 3) == 1 )
+        if ( *((uint8_t *)p_num + 3) == 1 )
           *v8 = v9 | 0x8000;
-        itemInfo(p_num_2[0xFFFFFFFF], &info);
+        itemInfo(p_num[-1], &info);
         switch ( info.type_2 )
         {
-          case 1u:
-            *(_WORD *)v7 = p_num_2[2];
-            *(_WORD *)(v7 + 2) = p_num_2[3];
+          case 1:
+            *(uint16_t *)v7 = p_num[2];
+            *(uint16_t *)(v7 + 2) = p_num[3];
             break;
-          case 9u:
-            *(_WORD *)v7 = p_num_2[2];
-            *(_WORD *)(v7 + 2) = p_num_2[3];
+          case 9:
+            *(uint16_t *)v7 = p_num[2];
+            *(uint16_t *)(v7 + 2) = p_num[3];
             break;
-          case 0xAu:
-            *(_WORD *)v7 = *p_num_2;
-            *(_WORD *)(v7 + 2) = *((unsigned __int8 *)p_num_2 + 4);
+          case 0xA:
+            *(uint16_t *)v7 = *p_num;
+            *(uint16_t *)(v7 + 2) = *((uint8_t *)p_num + 4);
             break;
           default:
-            *(_WORD *)v7 = *p_num_2;
+            *(uint16_t *)v7 = *p_num;
             break;
         }
-        *(_BYTE *)(v7 + 6) = *((_BYTE *)p_num_2 + 8);
-        *(_BYTE *)(v7 + 7) = *((_BYTE *)p_num_2 + 9);
-        *(_BYTE *)(v7 + 8) = *((_BYTE *)p_num_2 + 0xA);
-        *(_BYTE *)(v7 + 9) = *((_BYTE *)p_num_2 + 0xB);
+        *(uint8_t *)(v7 + 6) = *((uint8_t *)p_num + 8);
+        *(uint8_t *)(v7 + 7) = *((uint8_t *)p_num + 9);
+        *(uint8_t *)(v7 + 8) = *((uint8_t *)p_num + 0xA);
+        *(uint8_t *)(v7 + 9) = *((uint8_t *)p_num + 0xB);
       }
       else
       {
         *v8 = 0xFFFF;
       }
-      v10 = v14;
-      if ( p_num_2 + 0xFFFFFFFF == (uint16_t *)v14->m_pWep_C )
+      itemMgr = itemMgr2;
+      if ( p_num + 0xFFFFFFFF == (uint16_t *)itemMgr2->m_pWep_C )
         a2[1] = v15;
       v7 += 0xC;
-      p_num_2 += 7;
+      p_num += 7;
       ++v15;
     }
-    while ( v15 < v10->m_array_num_1C );
-    result = v10->m_wep_id_10;
+    while ( v15 < itemMgr->m_array_num_1C );
+    result = itemMgr->m_wep_id_10;
     *a2 = result;
   }
   return result;
@@ -2171,33 +2226,34 @@ uint16_t __thiscall cItemMgr::save(cItemMgr *this, uint16_t *a2)
 // FO: 0x00306040 | RVA: 0x00306C40 | VA: 0x00706C40 | address: VERIFIED
 // 1.1.0 FO: 0x00306A60 | RVA: 0x00307660 | VA: 0x00707660 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-bool __thiscall cItemMgr::offboardCheck(cItemMgr *this)
+bool cItemMgr::offboardCheck(cItemMgr *this)
 {
-  int m_array_num_1C; // ebx
-  cItem *m_pItem_14; // esi
-  int v3; // edi
-  ITEM_INFO info; // [esp+Ch] [ebp-Ch] BYREF
-  cItemMgr *v6; // [esp+14h] [ebp-4h]
+  int array_num;
+  cItem *pItem;
+  int v3;
+  ITEM_INFO info;
+  cItemMgr *itemMgr;
 
-  m_array_num_1C = this->m_array_num_1C;
-  m_pItem_14 = this->m_pItem_14;
+  array_num = this->m_array_num_1C;
+  pItem = this->m_pItem_14;
   v3 = 0;
-  v6 = this;
-  if ( m_array_num_1C <= 0 )
+  itemMgr = this;
+  if ( array_num <= 0 )
     return 0;
   while ( 1 )
   {
-    if ( (m_pItem_14->be_flag_4 & 1) == 0 || m_pItem_14->chr_5 != this->m_char_13 )
+    if ( (pItem->be_flag_4 & 1) == 0 || pItem->chr_5 != this->m_char_13 )
       goto LABEL_9;
-    itemInfo(m_pItem_14->id_0, &info);
-    if ( info.type_2 && (info.type_2 <= 3u || info.type_2 == 6) && !m_pItem_14->onboard_D )
+    itemInfo(pItem->id_0, &info);
+    if ( info.type_2 && (info.type_2 <= 3u || info.type_2 == 6) && !pItem->onboard_D )
       return 1;
-    this = v6;
+    this = itemMgr;
 LABEL_9:
     ++v3;
-    ++m_pItem_14;
-    if ( v3 >= m_array_num_1C )
+    ++pItem;
+    if ( v3 >= array_num )
       return 0;
   }
 }
@@ -2207,38 +2263,40 @@ LABEL_9:
 // FO: 0x003060D0 | RVA: 0x00306CD0 | VA: 0x00706CD0 | address: VERIFIED
 // 1.1.0 FO: 0x00306AF0 | RVA: 0x003076F0 | VA: 0x007076F0 | code: same
 // called by: cItemMgr::construct
+// does: Counts the files (notes) the current character owns.
+// call: __thiscall
 //======================================================================
-int __thiscall cItemMgr::countFiles(cItemMgr *this)
+int cItemMgr::countFiles(cItemMgr *this)
 {
-  int m_array_num_1C; // edi
-  int result; // eax
-  int v3; // esi
-  cItem *m_pItem_14; // ebx
-  ITEM_INFO info; // [esp+8h] [ebp-10h] BYREF
-  cItemMgr *v6; // [esp+10h] [ebp-8h]
-  int v7; // [esp+14h] [ebp-4h]
+  int array_num;
+  int result;
+  int v3;
+  cItem *pItem;
+  ITEM_INFO info;
+  cItemMgr *itemMgr;
+  int v7;
 
-  m_array_num_1C = ItemMgr.m_array_num_1C;
+  array_num = ItemMgr.m_array_num_1C;
   result = 0;
   v3 = 0;
-  v6 = this;
+  itemMgr = this;
   v7 = 0;
   if ( ItemMgr.m_array_num_1C > 0 )
   {
-    m_pItem_14 = ItemMgr.m_pItem_14;
+    pItem = ItemMgr.m_pItem_14;
     do
     {
-      if ( (*(v3 >= m_array_num_1C ? (uint8_t *)4 : &m_pItem_14->be_flag_4) & 1) != 0
-        && *(v3 >= m_array_num_1C ? (uint8_t *)5 : &m_pItem_14->chr_5) == v6->m_char_13 )
+      if ( (*(v3 >= array_num ? (uint8_t *)4 : &pItem->be_flag_4) & 1) != 0
+        && *(v3 >= array_num ? (uint8_t *)5 : &pItem->chr_5) == itemMgr->m_char_13 )
       {
-        itemInfo((v3 >= m_array_num_1C ? 0 : m_pItem_14)->id_0, &info);
+        itemInfo((v3 >= array_num ? 0 : pItem)->id_0, &info);
         if ( info.type_2 == 0xA )
           ++v7;
       }
       ++v3;
-      ++m_pItem_14;
+      ++pItem;
     }
-    while ( v3 < m_array_num_1C );
+    while ( v3 < array_num );
     return v7;
   }
   return result;
@@ -2249,34 +2307,35 @@ int __thiscall cItemMgr::countFiles(cItemMgr *this)
 // FO: 0x00306160 | RVA: 0x00306D60 | VA: 0x00706D60 | address: VERIFIED
 // 1.1.0 FO: 0x00306B80 | RVA: 0x00307780 | VA: 0x00707780 | code: same
 // called by: BuyItemNum::move, PutInCase, cItemMgr::get, cItemMgr::load
+// call: __thiscall
 //======================================================================
-void __thiscall cItemMgr::construct(cItemMgr *this, cItem *pItem, ITEM_ID id)
+void cItemMgr::construct(cItemMgr *this, cItem *pItem, ITEM_ID id)
 {
-  uint16_t v3; // cx
-  int v4; // eax
-  int v5; // edx
-  uint16_t v6; // ax
-  uint16_t v7; // cx
-  int v8; // edi
-  ITEM_INFO info; // [esp+8h] [ebp-Ch] BYREF
-  cItemMgr *v10; // [esp+10h] [ebp-4h]
+  uint16_t v3;
+  int v4;
+  int v5;
+  uint16_t v6;
+  uint16_t v7;
+  int level2;
+  ITEM_INFO info;
+  cItemMgr *itemMgr;
 
-  v10 = this;
+  itemMgr = this;
   pItem->id_0 = id;
   pItem->be_flag_4 = 1;
   pItem->num_2 = 0;
-  *(_DWORD *)&pItem->pos_x_A = 0;
+  *(uint32_t *)&pItem->pos_x_A = 0;
   pItem->chr_5 = this->m_char_13;
   itemInfo(id, &info);
   if ( info.type_2 != 1 )
     goto LABEL_23;
-  if ( id == 0x34 )
+  if ( id == ITEM_THOMPSON )
   {
     v3 = 0x6006;
   }
   else
   {
-    if ( id == 0x40 )
+    if ( id == ITEM_PUNISHER )
     {
       pItem->id_0 = 0x21;
       if ( (pG->Flags_SCENARIO_1_52D0[0] & SCF_ST1_SUB_PERFECT) != 0 )
@@ -2321,19 +2380,19 @@ LABEL_11:
     pItem->weapon_6[0] = v7;
     pItem->weapon_6[0] = v7 & 0xFFF | ((ada_weapon_level[v5].bullet_5 - 1) << 0xC);
   }
-  v8 = (char)(((pItem->weapon_6[0] >> 0xC) & 0xF) + 1);
+  level2 = (char)(((pItem->weapon_6[0] >> 0xC) & 0xF) + 1);
   pItem->weapon_6[1] &= 0xFFF8u;
-  if ( WeaponId2ChargeNum(id, v8) == 0x8000 )
+  if ( WeaponId2ChargeNum(id, level2) == 0x8000 )
     pItem->weapon_6[1] = (8 * WeaponId2ChargeNum(id, 1)) | pItem->weapon_6[1] & 7;
   else
-    pItem->weapon_6[1] = (8 * WeaponId2ChargeNum(id, v8)) | pItem->weapon_6[1] & 7;
+    pItem->weapon_6[1] = (8 * WeaponId2ChargeNum(id, level2)) | pItem->weapon_6[1] & 7;
 LABEL_23:
   itemInfo(id, &info);
   if ( info.type_2 == 9 )
-    *(_DWORD *)pItem->weapon_6 = 0xFFFF0000;
+    *(uint32_t *)pItem->weapon_6 = 0xFFFF0000;
   itemInfo(id, &info);
   if ( info.type_2 == 0xA )
-    LOBYTE(pItem->weapon_6[0]) = cItemMgr::countFiles(v10);
+    LOBYTE(pItem->weapon_6[0]) = cItemMgr::countFiles(itemMgr);
 }
 
 //======================================================================
@@ -2341,54 +2400,56 @@ LABEL_23:
 // FO: 0x00306460 | RVA: 0x00307060 | VA: 0x00707060 | address: VERIFIED
 // 1.1.0 FO: 0x00306E80 | RVA: 0x00307A80 | VA: 0x00707A80 | code: same
 // called by: PutInCase, R22C_WORK::itemCopy, SsFileMain::init, SsPzzlMain::init, buyItem, cCap::receiveItem, cItemMgr::combine, cItemMgr::gameInit (+13 more)
+// does: Gives an item to the player. Money, time and point bonuses are applied at once; other items go into a slot.
+// call: __thiscall
 //======================================================================
-bool __thiscall cItemMgr::get(cItemMgr *this, ITEM_ID id, uint16_t num)
+bool cItemMgr::get(cItemMgr *this, ITEM_ID id, uint16_t num)
 {
-  ITEM_ID v3; // bx
-  bool result; // al
-  uint16_t v6; // ax
-  cItem *m_pItem_14; // edi
-  int v8; // ebx
-  int maxNum_4; // eax
-  ITEM_ID id_0; // si
-  int num_2; // eax
-  cItem *v12; // edi
-  int v13; // eax
-  ITEM_INFO v14; // [esp+8h] [ebp-10h] BYREF
-  ITEM_INFO info; // [esp+10h] [ebp-8h] BYREF
+  ITEM_ID id2;
+  bool result;
+  uint16_t num2;
+  cItem *pItem;
+  int v8;
+  int maxNum;
+  ITEM_ID id3;
+  int num3;
+  cItem *pItem2;
+  int v13;
+  ITEM_INFO v14;
+  ITEM_INFO info;
 
-  v3 = id;
+  id2 = id;
   switch ( id )
   {
-    case 0x71u:
+    case ITEM_INGOT_BAR:
       if ( num )
         pG->goldAmount_4FA8 += 0x3E8 * num;
       else
         pG->goldAmount_4FA8 += 0x1388;
       result = 1;
       break;
-    case 0x73u:
+    case ITEM_TIME_BONUS:
       this->m_bonus_time_28 = num;
       MercSysSetAddTime(num);
       pG->time_bonus_4F82 = this->m_bonus_time_28;
       result = 1;
       break;
-    case 0x75u:
-      v6 = num;
+    case ITEM_POINT_BONUS:
+      num2 = num;
       if ( !num )
-        v6 = 0x1E;
-      this->m_bonus_point_2C = v6;
-      MercSysSetBonusTime(0x1E * v6);
+        num2 = 0x1E;
+      this->m_bonus_point_2C = num2;
+      MercSysSetBonusTime(0x1E * num2);
       result = 1;
       break;
-    case 0x78u:
+    case ITEM_GOLD_BOX_S_STD:
       if ( num )
         pG->goldAmount_4FA8 += 0xA * num;
       else
         pG->goldAmount_4FA8 += 0x12C;
       result = 1;
       break;
-    case 0x79u:
+    case ITEM_GOLD_BOX_L_STD:
       if ( num )
         pG->goldAmount_4FA8 += 0x64 * num;
       else
@@ -2399,53 +2460,53 @@ bool __thiscall cItemMgr::get(cItemMgr *this, ITEM_ID id, uint16_t num)
       itemInfo(id, &info);
       switch ( info.type_2 )
       {
-        case 5u:
-        case 0xAu:
-        case 0xCu:
-        case 0xDu:
-          m_pItem_14 = this->m_pItem_14;
+        case 5:
+        case 0xA:
+        case 0xC:
+        case 0xD:
+          pItem = this->m_pItem_14;
           v8 = 0;
           if ( this->m_array_num_1C <= 0 )
             goto LABEL_27;
-          while ( (m_pItem_14->be_flag_4 & 1) == 0 || m_pItem_14->chr_5 != this->m_char_13 || id != m_pItem_14->id_0 )
+          while ( (pItem->be_flag_4 & 1) == 0 || pItem->chr_5 != this->m_char_13 || id != pItem->id_0 )
           {
 LABEL_26:
             ++v8;
-            ++m_pItem_14;
+            ++pItem;
             if ( v8 >= this->m_array_num_1C )
             {
 LABEL_27:
-              v3 = id;
+              id2 = id;
               goto LABEL_28;
             }
           }
           if ( !num )
           {
-            itemInfo(m_pItem_14->id_0, &info);
+            itemInfo(pItem->id_0, &info);
             num = info.defNum_3;
           }
           itemInfo(id, &v14);
           switch ( v14.type_2 )
           {
-            case 5u:
-            case 0xCu:
-              id_0 = m_pItem_14->id_0;
-              itemInfo(m_pItem_14->id_0, &v14);
-              num_2 = m_pItem_14->num_2;
-              if ( num_2 + num > v14.maxNum_4 )
+            case 5:
+            case 0xC:
+              id3 = pItem->id_0;
+              itemInfo(pItem->id_0, &v14);
+              num3 = pItem->num_2;
+              if ( num3 + num > v14.maxNum_4 )
               {
-                m_pItem_14->num_2 = GetItemMaxQuantity(id_0);
+                pItem->num_2 = GetItemMaxQuantity(id3);
 LABEL_36:
                 result = 1;
               }
               else
               {
-                m_pItem_14->num_2 = num + num_2;
+                pItem->num_2 = num + num3;
                 result = 1;
               }
               break;
-            case 0xAu:
-            case 0xDu:
+            case 0xA:
+            case 0xD:
               goto LABEL_36;
             default:
               goto LABEL_26;
@@ -2453,35 +2514,35 @@ LABEL_36:
           break;
         default:
 LABEL_28:
-          itemInfo(v3, &info);
+          itemInfo(id2, &info);
           if ( info.type_2 == 1 || info.type_2 == 9 )
           {
-            maxNum_4 = 1;
+            maxNum = 1;
             num = 1;
           }
           else
           {
             if ( !num )
               num = info.defNum_3;
-            maxNum_4 = info.maxNum_4;
+            maxNum = info.maxNum_4;
           }
-          if ( num > maxNum_4 )
-            num = maxNum_4;
-          v12 = this->m_pItem_14;
+          if ( num > maxNum )
+            num = maxNum;
+          pItem2 = this->m_pItem_14;
           v13 = 0;
           this->m_pNew_18 = 0;
           if ( this->m_array_num_1C <= 0 )
             goto LABEL_45;
-          while ( (v12->be_flag_4 & 1) != 0 )
+          while ( (pItem2->be_flag_4 & 1) != 0 )
           {
             ++v13;
-            ++v12;
+            ++pItem2;
             if ( v13 >= this->m_array_num_1C )
               return this->m_pNew_18 != 0;
           }
-          this->m_pNew_18 = v12;
-          cItemMgr::construct(this, v12, v3);
-          v12->num_2 = num;
+          this->m_pNew_18 = pItem2;
+          cItemMgr::construct(this, pItem2, id2);
+          pItem2->num_2 = num;
 LABEL_45:
           result = this->m_pNew_18 != 0;
           break;
@@ -2497,13 +2558,15 @@ LABEL_45:
 // 1.1.0 FO: 0x00307250 | RVA: 0x00307E50 | VA: 0x00707E50 | code: same
 // GameCube name: cItemMgr::use
 // called by: nobody found
+// does: Finds item `id` in the inventory and uses it.
+// call: __thiscall
 //======================================================================
-bool __thiscall cItemMgr::use_0(cItemMgr *this, ITEM_ID id)
+bool cItemMgr::use_0(cItemMgr *this, ITEM_ID id)
 {
-  cItem *v3; // eax
+  cItem *item;
 
-  v3 = cItemMgr::search(this, id);
-  return cItemMgr::use(this, v3);
+  item = cItemMgr::search(this, id);
+  return cItemMgr::use(this, item);
 }
 
 //======================================================================
@@ -2511,32 +2574,34 @@ bool __thiscall cItemMgr::use_0(cItemMgr *this, ITEM_ID id)
 // FO: 0x00306860 | RVA: 0x00307460 | VA: 0x00707460 | address: VERIFIED
 // 1.1.0 FO: 0x00307280 | RVA: 0x00307E80 | VA: 0x00707E80 | code: same
 // called by: cItemMgr::combine
+// does: Attaches a part to a weapon and detaches it from its previous weapon.
+// call: __thiscall
 //======================================================================
-bool __thiscall cItemMgr::partsCombine(cItemMgr *this, cItem *pWeapon, cItem *pParts)
+bool cItemMgr::partsCombine(cItemMgr *this, cItem *pWeapon, cItem *pParts)
 {
-  bool result; // al
-  cItem *m_pWep_C; // ecx
-  int v6; // eax
-  cItem *v7; // eax
-  int m_array_num_1C; // edx
-  cItem *m_pItem_14; // edi
-  signed int v10; // eax
-  cItem *v11; // ecx
-  int v12; // esi
-  uint8_t *p_chr_5; // esi
-  int v14; // eax
-  int v15; // ecx
-  _WORD *v16; // eax
-  cItem *v17; // edx
-  int v18; // eax
-  cItem *v19; // ecx
-  cItem *v20; // eax
-  _DWORD v21[2]; // [esp+Ch] [ebp-20h]
-  ITEM_INFO info; // [esp+14h] [ebp-18h] BYREF
-  int v23; // [esp+1Ch] [ebp-10h]
-  unsigned int v24; // [esp+20h] [ebp-Ch]
-  int v25; // [esp+24h] [ebp-8h]
-  ITEM_ID dst; // [esp+28h] [ebp-4h] BYREF
+  bool result;
+  cItem *pWep;
+  int weapon;
+  cItem *item;
+  int array_num;
+  cItem *pItem;
+  int v10;
+  cItem *pItem2;
+  int v12;
+  uint8_t *p_chr;
+  int v14;
+  int v15;
+  uint16_t *v16;
+  cItem *item2;
+  int v18;
+  cItem *pItem3;
+  cItem *pWep2;
+  uint32_t v21[2];
+  ITEM_INFO info;
+  int array_num2;
+  uint32_t v24;
+  int v25;
+  ITEM_ID dst;
 
   result = itemCombine(pWeapon->id_0, pParts->id_0, &dst);
   HIBYTE(dst) = result;
@@ -2545,32 +2610,32 @@ bool __thiscall cItemMgr::partsCombine(cItemMgr *this, cItem *pWeapon, cItem *pP
     if ( pParts->weapon_6[0] )
     {
       pParts->weapon_6[0] = 0;
-      m_pWep_C = this->m_pWep_C;
-      if ( m_pWep_C )
+      pWep = this->m_pWep_C;
+      if ( pWep )
       {
-        v6 = pParts->weapon_6[1];
-        v7 = v6 >= this->m_array_num_1C ? 0 : &this->m_pItem_14[v6];
-        if ( m_pWep_C == v7 )
+        weapon = pParts->weapon_6[1];
+        item = weapon >= this->m_array_num_1C ? 0 : &this->m_pItem_14[weapon];
+        if ( pWep == item )
           this->m_wep_id_10 = cItemMgr::weaponId(this, this->m_pWep_C);
       }
       pParts->weapon_6[1] = 0xFFFF;
     }
-    m_array_num_1C = this->m_array_num_1C;
-    m_pItem_14 = this->m_pItem_14;
+    array_num = this->m_array_num_1C;
+    pItem = this->m_pItem_14;
     v10 = 0;
-    if ( m_array_num_1C <= 0 )
+    if ( array_num <= 0 )
     {
 LABEL_14:
       v24 = 0xFFFFFFFF;
     }
     else
     {
-      v11 = this->m_pItem_14;
-      while ( pWeapon != v11 )
+      pItem2 = this->m_pItem_14;
+      while ( pWeapon != pItem2 )
       {
         ++v10;
-        ++v11;
-        if ( v10 >= m_array_num_1C )
+        ++pItem2;
+        if ( v10 >= array_num )
           goto LABEL_14;
       }
       v24 = v10;
@@ -2579,39 +2644,39 @@ LABEL_14:
     v21[0] = 0;
     v21[1] = 0;
     v25 = 0;
-    if ( m_array_num_1C > 0 )
+    if ( array_num > 0 )
     {
-      p_chr_5 = &m_pItem_14->chr_5;
-      v23 = m_array_num_1C;
+      p_chr = &pItem->chr_5;
+      array_num2 = array_num;
       do
       {
-        if ( (p_chr_5[0xFFFFFFFF] & 1) != 0 && *p_chr_5 == this->m_char_13 )
+        if ( (p_chr[-1] & 1) != 0 && *p_chr == this->m_char_13 )
         {
-          itemInfo(*(_WORD *)(p_chr_5 + 0xFFFFFFFB), &info);
-          if ( info.type_2 == 9 && *(_WORD *)(p_chr_5 + 1) == 1 && v24 == *(unsigned __int16 *)(p_chr_5 + 3) )
+          itemInfo(*(uint16_t *)(p_chr + 0xFFFFFFFB), &info);
+          if ( info.type_2 == 9 && *(uint16_t *)(p_chr + 1) == 1 && v24 == *(uint16_t *)(p_chr + 3) )
           {
             v14 = v25;
-            v21[v25] = p_chr_5 + 0xFFFFFFFB;
+            v21[v25] = p_chr + 0xFFFFFFFB;
             v25 = v14 + 1;
           }
         }
-        p_chr_5 += 0xE;
-        --v23;
+        p_chr += 0xE;
+        --array_num2;
       }
-      while ( v23 );
+      while ( array_num2 );
       v12 = v21[0];
     }
     v15 = 0;
     if ( v25 <= 0 )
     {
-      v17 = pParts;
+      item2 = pParts;
     }
     else
     {
       do
       {
-        v16 = (_WORD *)v21[v15];
-        v17 = pParts;
+        v16 = (uint16_t *)v21[v15];
+        item2 = pParts;
         if ( *v16 == pParts->id_0 )
         {
           v16[3] = 0;
@@ -2624,7 +2689,7 @@ LABEL_14:
       v12 = v21[0];
     }
     if ( v25 == 1 && v12 )
-      *(_DWORD *)(v12 + 6) = 0xFFFF0000;
+      *(uint32_t *)(v12 + 6) = 0xFFFF0000;
     v18 = 0;
     if ( this->m_array_num_1C <= 0 )
     {
@@ -2633,21 +2698,21 @@ LABEL_39:
     }
     else
     {
-      v19 = this->m_pItem_14;
-      while ( pWeapon != v19 )
+      pItem3 = this->m_pItem_14;
+      while ( pWeapon != pItem3 )
       {
         ++v18;
-        ++v19;
+        ++pItem3;
         if ( v18 >= this->m_array_num_1C )
           goto LABEL_39;
       }
     }
-    v17->weapon_6[1] = v18;
-    v17->weapon_6[0] = 1;
-    v20 = this->m_pWep_C;
-    if ( v20 )
+    item2->weapon_6[1] = v18;
+    item2->weapon_6[0] = 1;
+    pWep2 = this->m_pWep_C;
+    if ( pWep2 )
     {
-      if ( v20 == pWeapon )
+      if ( pWep2 == pWeapon )
         this->m_wep_id_10 = cItemMgr::weaponId(this, this->m_pWep_C);
     }
     return HIBYTE(dst);
@@ -2660,11 +2725,13 @@ LABEL_39:
 // FO: 0x00306A80 | RVA: 0x00307680 | VA: 0x00707680 | address: VERIFIED
 // 1.1.0 FO: 0x003074A0 | RVA: 0x003080A0 | VA: 0x007080A0 | code: same
 // called by: LvUpConfirm::move, PieceCommand::move, R22C_WORK::weaponSelect, SellConfirm::move, SsPzzlMain::quit, WeaponChange, cItemMgr::erase, cItemMgr::gameInit (+12 more)
+// does: Equips a weapon or grenade and copies its four upgrade levels into pG.
+// call: __thiscall
 //======================================================================
-bool __thiscall cItemMgr::arm(cItemMgr *this, cItem *pItem)
+bool cItemMgr::arm(cItemMgr *this, cItem *pItem)
 {
-  ITEM_ID id_0; // bx
-  ITEM_INFO info; // [esp+8h] [ebp-8h] BYREF
+  ITEM_ID id2;
+  ITEM_INFO info;
 
   if ( pItem )
   {
@@ -2674,9 +2741,9 @@ bool __thiscall cItemMgr::arm(cItemMgr *this, cItem *pItem)
     }
     else
     {
-      id_0 = pItem->id_0;
+      id2 = pItem->id_0;
       itemInfo(pItem->id_0, &info);
-      if ( info.type_2 == 1 || (itemInfo(id_0, &info), info.type_2 == 3) || j_j_itemInfo_0(id_0) == 6 )
+      if ( info.type_2 == 1 || (itemInfo(id2, &info), info.type_2 == 3) || j_j_itemInfo_0(id2) == 6 )
       {
         this->m_pWep_C = pItem;
         this->m_wep_id_10 = cItemMgr::weaponId(this, pItem);
@@ -2711,44 +2778,46 @@ bool __thiscall cItemMgr::arm(cItemMgr *this, cItem *pItem)
 // 1.1.0 FO: 0x003075F0 | RVA: 0x003081F0 | VA: 0x007081F0 | code: same
 // GameCube name: cItemMgr::reloadable
 // called by: cItemMgr::reload_0, cItemMgr::reloadable
+// does: Tells whether a weapon is not full and ammo for it is in the inventory.
+// call: __thiscall
 //======================================================================
-bool __thiscall cItemMgr::reloadable_0(cItemMgr *this, cItem *pItem, uint32_t flag)
+bool cItemMgr::reloadable_0(cItemMgr *this, cItem *pItem, uint32_t flag)
 {
-  ITEM_ID v4; // di
-  int v5; // ebx
-  uint8_t v6; // bl
-  ITEM_ID v7; // ax
-  ITEM_ID id_0; // ax
-  ITEM_ID v9; // ax
-  bool v11; // [esp+Bh] [ebp-1h]
+  ITEM_ID weaponIdRet;
+  int level2;
+  uint8_t bllt_type;
+  ITEM_ID weaponId2BulletIdRet;
+  ITEM_ID id2;
+  ITEM_ID weaponId2BulletIdRet2;
+  bool flag2;
 
-  v11 = 0;
+  flag2 = 0;
   if ( !pItem )
     return 0;
-  v4 = cItemMgr::weaponId(this, pItem);
-  if ( v4 == 0x52 || v4 == 0x10 )
+  weaponIdRet = cItemMgr::weaponId(this, pItem);
+  if ( weaponIdRet == ITEM_KRAUSER_BOW || weaponIdRet == ITEM_BOW_GUN )
     return 0;
-  v5 = (char)(((pItem->weapon_6[0] >> 0xC) & 0xF) + 1);
-  if ( WeaponId2ChargeNum(v4, v5) == 0x8000 )
+  level2 = (char)(((pItem->weapon_6[0] >> 0xC) & 0xF) + 1);
+  if ( WeaponId2ChargeNum(weaponIdRet, level2) == 0x8000 )
     return 1;
-  if ( (unsigned __int16)(pItem->weapon_6[1] >> 3) < WeaponId2ChargeNum(v4, v5) )
+  if ( (uint16_t)(pItem->weapon_6[1] >> 3) < WeaponId2ChargeNum(weaponIdRet, level2) )
   {
-    v6 = pItem->weapon_6[1] & 7;
-    v7 = WeaponId2BulletId(v4, v6);
-    if ( cItemMgr::search(this, v7) )
+    bllt_type = pItem->weapon_6[1] & 7;
+    weaponId2BulletIdRet = WeaponId2BulletId(weaponIdRet, bllt_type);
+    if ( cItemMgr::search(this, weaponId2BulletIdRet) )
       return 1;
     if ( flag )
     {
-      id_0 = pItem->id_0;
-      if ( pItem->id_0 == 0x36 || id_0 == 0xAB )
+      id2 = pItem->id_0;
+      if ( pItem->id_0 == 0x36 || id2 == ITEM_MINE_SC )
       {
-        v9 = WeaponId2BulletId(id_0, v6 == 0);
-        if ( cItemMgr::search(this, v9) )
+        weaponId2BulletIdRet2 = WeaponId2BulletId(id2, bllt_type == 0);
+        if ( cItemMgr::search(this, weaponId2BulletIdRet2) )
           return 1;
       }
     }
   }
-  return v11;
+  return flag2;
 }
 
 //======================================================================
@@ -2757,28 +2826,29 @@ bool __thiscall cItemMgr::reloadable_0(cItemMgr *this, cItem *pItem, uint32_t fl
 // 1.1.0 FO: 0x00307730 | RVA: 0x00308330 | VA: 0x00708330 | code: same
 // GameCube name: cItemMgr::bulletNum
 // called by: adaModelInit, cItemMgr::bulletNumCurrent, cItemMgr::bulletNumTotal, hunkModelInit, klauserModelInit, leonModelInit, wep13Init, wep19Init (+5 more)
+// call: __thiscall
 //======================================================================
-uint16_t __thiscall cItemMgr::bulletNum_0(cItemMgr *this, ITEM_ID wep_id)
+uint16_t cItemMgr::bulletNum_0(cItemMgr *this, ITEM_ID wep_id)
 {
-  cItem *m_pItem_14; // esi
-  int m_array_num_1C; // ebx
-  uint16_t v6; // [esp+8h] [ebp-4h]
+  cItem *pItem;
+  int array_num;
+  uint16_t v6;
 
-  m_pItem_14 = this->m_pItem_14;
+  pItem = this->m_pItem_14;
   v6 = 0;
-  if ( wep_id == 0x6D )
+  if ( wep_id == ITEM_OMAKE_RPG )
     return 1;
   if ( this->m_array_num_1C > 0 )
   {
-    m_array_num_1C = this->m_array_num_1C;
+    array_num = this->m_array_num_1C;
     do
     {
-      if ( (m_pItem_14->be_flag_4 & 1) != 0 && m_pItem_14->chr_5 == this->m_char_13 && m_pItem_14->id_0 == wep_id )
-        v6 += cItemMgr::bulletNum_1(this, m_pItem_14);
-      ++m_pItem_14;
-      --m_array_num_1C;
+      if ( (pItem->be_flag_4 & 1) != 0 && pItem->chr_5 == this->m_char_13 && pItem->id_0 == wep_id )
+        v6 += cItemMgr::bulletNum_1(this, pItem);
+      ++pItem;
+      --array_num;
     }
-    while ( m_array_num_1C );
+    while ( array_num );
   }
   return v6;
 }
@@ -2788,25 +2858,27 @@ uint16_t __thiscall cItemMgr::bulletNum_0(cItemMgr *this, ITEM_ID wep_id)
 // FO: 0x00306D90 | RVA: 0x00307990 | VA: 0x00707990 | address: VERIFIED
 // 1.1.0 FO: 0x003077B0 | RVA: 0x003083B0 | VA: 0x007083B0 | code: same
 // called by: cGameSave::load, r22c_gameEnd
+// does: Rebuilds the inventory from the save data.
+// call: __thiscall
 //======================================================================
-uint16_t __thiscall cItemMgr::load(cItemMgr *this, uint16_t *a2)
+uint16_t cItemMgr::load(cItemMgr *this, uint16_t *a2)
 {
-  int v2; // edx
-  cItem *m_pItem_14; // esi
-  uint16_t *v4; // ebx
-  uint16_t v5; // ax
-  int v6; // edi
-  uint16_t v7; // cx
-  int v8; // eax
-  uint16_t result; // ax
-  ITEM_ID id_0; // [esp-10h] [ebp-24h]
-  ITEM_INFO info; // [esp+4h] [ebp-10h] BYREF
-  cItemMgr *v12; // [esp+Ch] [ebp-8h]
-  int v13; // [esp+10h] [ebp-4h]
+  int v2;
+  cItem *pItem;
+  uint16_t *v4;
+  uint16_t v5;
+  int v6;
+  uint16_t v7;
+  int v8;
+  uint16_t result;
+  ITEM_ID id2;
+  ITEM_INFO info;
+  cItemMgr *itemMgr;
+  int v13;
 
   v2 = 0;
-  m_pItem_14 = this->m_pItem_14;
-  v12 = this;
+  pItem = this->m_pItem_14;
+  itemMgr = this;
   this->m_pWep_C = 0;
   v13 = 0;
   if ( this->m_array_num_1C > 0 )
@@ -2814,47 +2886,47 @@ uint16_t __thiscall cItemMgr::load(cItemMgr *this, uint16_t *a2)
     v4 = a2 + 3;
     do
     {
-      v5 = v4[0xFFFFFFFF];
+      v5 = v4[-1];
       if ( v5 == 0xFFFF )
       {
-        m_pItem_14->be_flag_4 = 0;
+        pItem->be_flag_4 = 0;
       }
       else
       {
-        v6 = v4[0xFFFFFFFF] >> 0xF;
-        cItemMgr::construct(this, m_pItem_14, v5 & 0x7FFF);
-        id_0 = m_pItem_14->id_0;
-        m_pItem_14->chr_5 = (v6 & 1) != 0;
-        itemInfo(id_0, &info);
+        v6 = v4[-1] >> 0xF;
+        cItemMgr::construct(this, pItem, v5 & 0x7FFF);
+        id2 = pItem->id_0;
+        pItem->chr_5 = (v6 & 1) != 0;
+        itemInfo(id2, &info);
         if ( info.type_2 == 1 || info.type_2 == 9 )
         {
-          m_pItem_14->weapon_6[0] = *v4;
+          pItem->weapon_6[0] = *v4;
           v7 = v4[1];
-          m_pItem_14->num_2 = 1;
-          m_pItem_14->weapon_6[1] = v7;
+          pItem->num_2 = 1;
+          pItem->weapon_6[1] = v7;
         }
         else if ( info.type_2 == 0xA )
         {
-          m_pItem_14->num_2 = *v4;
-          LOBYTE(m_pItem_14->weapon_6[0]) = *((_BYTE *)v4 + 2);
+          pItem->num_2 = *v4;
+          LOBYTE(pItem->weapon_6[0]) = *((uint8_t *)v4 + 2);
         }
         else
         {
-          m_pItem_14->num_2 = *v4;
+          pItem->num_2 = *v4;
         }
-        m_pItem_14->pos_x_A = *((_BYTE *)v4 + 6);
-        m_pItem_14->pos_y_B = *((_BYTE *)v4 + 7);
-        this = v12;
-        m_pItem_14->orientation_C = *((_BYTE *)v4 + 8);
+        pItem->pos_x_A = *((uint8_t *)v4 + 6);
+        pItem->pos_y_B = *((uint8_t *)v4 + 7);
+        this = itemMgr;
+        pItem->orientation_C = *((uint8_t *)v4 + 8);
         v2 = v13;
-        m_pItem_14->onboard_D = *((_BYTE *)v4 + 9);
+        pItem->onboard_D = *((uint8_t *)v4 + 9);
       }
       v8 = a2[1];
-      if ( (_WORD)v8 != 0xFFFF && v2 == v8 )
-        this->m_pWep_C = m_pItem_14;
+      if ( (uint16_t)v8 != 0xFFFF && v2 == v8 )
+        this->m_pWep_C = pItem;
       ++v2;
       v4 += 6;
-      ++m_pItem_14;
+      ++pItem;
       v13 = v2;
     }
     while ( v2 < this->m_array_num_1C );
@@ -2869,40 +2941,42 @@ uint16_t __thiscall cItemMgr::load(cItemMgr *this, uint16_t *a2)
 // FO: 0x00306EF0 | RVA: 0x00307AF0 | VA: 0x00707AF0 | address: VERIFIED
 // 1.1.0 FO: 0x00307910 | RVA: 0x00308510 | VA: 0x00708510 | code: same
 // called by: r206_item_chk, r234_item_chk_mb
+// does: Moves Ashley's items to Leon's inventory and recalculates their position in the case.
+// call: __thiscall
 //======================================================================
-bool __thiscall cItemMgr::takeOver(cItemMgr *this)
+bool cItemMgr::takeOver(cItemMgr *this)
 {
-  bool result; // al
-  int v2; // ebx
-  double v3; // st7
-  double v4; // st6
-  int v5; // esi
-  char *v6; // esi
-  ITEM_ID v7; // di
-  int v8; // ecx
-  double v9; // st5
-  char v10; // al
-  char v11; // al
-  bool v12; // cc
-  cItem *v13; // edi
-  ITEM_ID id_0; // bx
-  ITEM_ID v15; // di
-  cItemMgr *v16; // ecx
-  ITEM_ID v17; // [esp-10h] [ebp-48h]
-  ITEM_INFO v18; // [esp+4h] [ebp-34h] BYREF
-  ITEM_INFO v19; // [esp+Ch] [ebp-2Ch] BYREF
-  ITEM_INFO v20; // [esp+14h] [ebp-24h] BYREF
-  ITEM_INFO info; // [esp+1Ch] [ebp-1Ch] BYREF
-  cItemMgr *v22; // [esp+24h] [ebp-14h]
-  float v23; // [esp+28h] [ebp-10h]
-  int v24; // [esp+2Ch] [ebp-Ch]
-  float v25; // [esp+30h] [ebp-8h]
-  bool v26; // [esp+37h] [ebp-1h]
+  bool result;
+  int v2;
+  double v3;
+  double v4;
+  int v5;
+  char *v6;
+  ITEM_ID id2;
+  int v8;
+  double v9;
+  char v10;
+  char v11;
+  bool flag;
+  cItem *item;
+  ITEM_ID id3;
+  ITEM_ID id4;
+  cItemMgr *itemMgr;
+  ITEM_ID id5;
+  ITEM_INFO v18;
+  ITEM_INFO v19;
+  ITEM_INFO v20;
+  ITEM_INFO info;
+  cItemMgr *itemMgr2;
+  float v23;
+  int v24;
+  float v25;
+  bool flag2;
 
-  v22 = this;
+  itemMgr2 = this;
   result = 0;
   v2 = 0;
-  v26 = 0;
+  flag2 = 0;
   v25 = 0.0;
   if ( ItemMgr.m_array_num_1C > 0 )
   {
@@ -2915,18 +2989,18 @@ bool __thiscall cItemMgr::takeOver(cItemMgr *this)
       v6 = (char *)ItemMgr.m_pItem_14 + v5;
       if ( (v6[4] & 1) != 0 && v6[5] == 1 )
       {
-        v7 = *(_WORD *)v6;
-        itemInfo(*(_WORD *)v6, &info);
+        id2 = *(uint16_t *)v6;
+        itemInfo(*(uint16_t *)v6, &info);
         switch ( info.type_2 )
         {
-          case 1u:
-          case 2u:
-          case 3u:
-          case 4u:
-          case 6u:
+          case 1:
+          case 2:
+          case 3:
+          case 4:
+          case 6:
             v8 = v6[0xB];
             LODWORD(v25) = v6[0xA];
-            v26 = 1;
+            flag2 = 1;
             v23 = (double)SLODWORD(v25) * v3;
             v25 = (double)v8 * v3;
             v9 = v23 * v4;
@@ -2940,17 +3014,17 @@ bool __thiscall cItemMgr::takeOver(cItemMgr *this)
               case 2:
               case 3:
                 v11 = v10 + 1;
-                v12 = v11 <= 3;
+                flag = v11 <= 3;
                 goto LABEL_9;
               case 4:
               case 5:
               case 6:
               case 7:
                 v11 = v10 + 1;
-                v12 = v11 <= 7;
+                flag = v11 <= 7;
 LABEL_9:
                 v6[0xC] = v11;
-                if ( !v12 )
+                if ( !flag )
                   v6[0xC] = v11 - 4;
                 break;
               default:
@@ -2958,18 +3032,18 @@ LABEL_9:
             }
             v6[0xD] = 0;
             break;
-          case 5u:
-          case 0xCu:
-            v13 = cItemMgr::search(&ItemMgr, v7);
-            if ( v13 )
+          case 5:
+          case 0xC:
+            item = cItemMgr::search(&ItemMgr, id2);
+            if ( item )
             {
-              id_0 = v13->id_0;
-              v13->num_2 += *((_WORD *)v6 + 1);
-              itemInfo(id_0, &v20);
-              if ( v13->num_2 > v20.maxNum_4 )
+              id3 = item->id_0;
+              item->num_2 += *((uint16_t *)v6 + 1);
+              itemInfo(id3, &v20);
+              if ( item->num_2 > v20.maxNum_4 )
               {
-                itemInfo(id_0, &v19);
-                v13->num_2 = v19.maxNum_4;
+                itemInfo(id3, &v19);
+                item->num_2 = v19.maxNum_4;
               }
               v2 = LODWORD(v25);
               v6[4] = 0;
@@ -2978,15 +3052,15 @@ LABEL_9:
           default:
             break;
         }
-        v15 = *(_WORD *)v6;
-        v17 = *(_WORD *)v6;
+        id4 = *(uint16_t *)v6;
+        id5 = *(uint16_t *)v6;
         v6[5] = 0;
-        itemInfo(v17, &v18);
+        itemInfo(id5, &v18);
         if ( v18.type_2 == 0xA )
         {
-          v16 = v22;
+          itemMgr = itemMgr2;
           v6[5] = 1;
-          cItemMgr::get(v16, v15, 0);
+          cItemMgr::get(itemMgr, id4, 0);
           v3 = 0.5;
           v4 = 2.0;
         }
@@ -2997,7 +3071,7 @@ LABEL_9:
       v24 += 0xE;
     }
     while ( v2 < ItemMgr.m_array_num_1C );
-    return v26;
+    return flag2;
   }
   return result;
 }
@@ -3007,50 +3081,52 @@ LABEL_9:
 // FO: 0x00307140 | RVA: 0x00307D40 | VA: 0x00707D40 | address: VERIFIED
 // 1.1.0 FO: 0x00307B60 | RVA: 0x00308760 | VA: 0x00708760 | code: same
 // called by: cItemMgr::combine, cItemMgr::dump, cItemMgr::dumpAll, cItemMgr::dumpType, cItemMgr::dump_0, cItemMgr::offboardDump, cItemMgr::set_ada, cItemMgr::set_game (+4 more)
+// does: Frees an inventory slot. If it held a weapon, its parts are detached first.
+// call: __thiscall
 //======================================================================
-void __thiscall cItemMgr::erase(cItemMgr *this, cItem *pItem)
+void cItemMgr::erase(cItemMgr *this, cItem *pItem)
 {
-  ITEM_ID id_0; // si
-  int v4; // eax
-  cItem *m_pItem_14; // ecx
-  cItem *v6; // esi
-  int i; // edi
-  ITEM_ID v8; // [esp-8h] [ebp-24h]
-  ITEM_INFO v9; // [esp+Ch] [ebp-10h] BYREF
-  ITEM_INFO info; // [esp+14h] [ebp-8h] BYREF
+  ITEM_ID id2;
+  int v4;
+  cItem *pItem2;
+  cItem *pItem3;
+  int i;
+  ITEM_ID id3;
+  ITEM_INFO v9;
+  ITEM_INFO info;
 
-  id_0 = pItem->id_0;
-  v8 = pItem->id_0;
+  id2 = pItem->id_0;
+  id3 = pItem->id_0;
   pItem->be_flag_4 = 0;
-  itemInfo(v8, &info);
-  if ( info.type_2 == 1 || id_0 == 0x6D )
+  itemInfo(id3, &info);
+  if ( info.type_2 == 1 || id2 == ITEM_OMAKE_RPG )
   {
     v4 = 0;
     if ( ItemMgr.m_array_num_1C <= 0 )
     {
 LABEL_9:
-      *(_DWORD *)&info.id_0 = 0xFFFFFFFF;
+      *(uint32_t *)&info.id_0 = 0xFFFFFFFF;
     }
     else
     {
-      m_pItem_14 = ItemMgr.m_pItem_14;
-      while ( pItem != m_pItem_14 )
+      pItem2 = ItemMgr.m_pItem_14;
+      while ( pItem != pItem2 )
       {
         ++v4;
-        ++m_pItem_14;
+        ++pItem2;
         if ( v4 >= ItemMgr.m_array_num_1C )
           goto LABEL_9;
       }
-      *(_DWORD *)&info.id_0 = v4;
+      *(uint32_t *)&info.id_0 = v4;
     }
-    v6 = this->m_pItem_14;
-    for ( i = 0; i < this->m_array_num_1C; ++v6 )
+    pItem3 = this->m_pItem_14;
+    for ( i = 0; i < this->m_array_num_1C; ++pItem3 )
     {
-      if ( (v6->be_flag_4 & 1) != 0 && v6->chr_5 == this->m_char_13 )
+      if ( (pItem3->be_flag_4 & 1) != 0 && pItem3->chr_5 == this->m_char_13 )
       {
-        itemInfo(v6->id_0, &v9);
-        if ( v9.type_2 == 9 && v6->weapon_6[0] == 1 && *(_DWORD *)&info.id_0 == v6->weapon_6[1] )
-          *(_DWORD *)v6->weapon_6 = 0xFFFF0000;
+        itemInfo(pItem3->id_0, &v9);
+        if ( v9.type_2 == 9 && pItem3->weapon_6[0] == 1 && *(uint32_t *)&info.id_0 == pItem3->weapon_6[1] )
+          *(uint32_t *)pItem3->weapon_6 = 0xFFFF0000;
       }
       ++i;
     }
@@ -3071,16 +3147,18 @@ LABEL_9:
 // 1.1.0 FO: 0x00307CB0 | RVA: 0x003088B0 | VA: 0x007088B0 | code: same
 // GameCube name: cItemMgr::dump
 // called by: SellConfirm::move, cItemMgr::trigger_0
+// does: Removes one unit from a slot and frees the slot when it reaches zero.
+// call: __thiscall
 //======================================================================
-bool __thiscall cItemMgr::dump_0(cItemMgr *this, cItem *pItem)
+bool cItemMgr::dump_0(cItemMgr *this, cItem *pItem)
 {
-  uint16_t num_2; // dx
+  uint16_t num2;
 
   if ( !pItem )
     return 0;
-  num_2 = pItem->num_2;
-  if ( num_2 )
-    pItem->num_2 = num_2 - 1;
+  num2 = pItem->num_2;
+  if ( num2 )
+    pItem->num_2 = num2 - 1;
   if ( !pItem->num_2 )
     cItemMgr::erase(this, pItem);
   return 1;
@@ -3091,8 +3169,10 @@ bool __thiscall cItemMgr::dump_0(cItemMgr *this, cItem *pItem)
 // FO: 0x003072D0 | RVA: 0x00307ED0 | VA: 0x00707ED0 | address: VERIFIED
 // 1.1.0 FO: 0x00307CF0 | RVA: 0x003088F0 | VA: 0x007088F0 | code: same
 // called by: ItemCommand::move, PieceCommand::move, SellConfirm::move, SsPzzlMain::quit
+// does: Removes a whole stack from the inventory.
+// call: __thiscall
 //======================================================================
-bool __thiscall cItemMgr::dumpAll(cItemMgr *this, cItem *pItem)
+bool cItemMgr::dumpAll(cItemMgr *this, cItem *pItem)
 {
   if ( !pItem )
     return 0;
@@ -3106,23 +3186,25 @@ bool __thiscall cItemMgr::dumpAll(cItemMgr *this, cItem *pItem)
 // FO: 0x00307300 | RVA: 0x00307F00 | VA: 0x00707F00 | address: VERIFIED
 // 1.1.0 FO: 0x00307D20 | RVA: 0x00308920 | VA: 0x00708920 | code: same
 // called by: cGameSave::load
+// does: Removes every item of one type (see itemInfo) from the inventory.
+// call: __thiscall
 //======================================================================
-bool __thiscall cItemMgr::dumpType(cItemMgr *this, uint32_t type)
+bool cItemMgr::dumpType(cItemMgr *this, uint32_t type)
 {
-  cItem *m_pItem_14; // esi
-  int i; // ebx
-  ITEM_INFO info; // [esp+Ch] [ebp-8h] BYREF
+  cItem *pItem;
+  int i;
+  ITEM_INFO info;
 
-  m_pItem_14 = this->m_pItem_14;
-  for ( i = 0; i < this->m_array_num_1C; ++m_pItem_14 )
+  pItem = this->m_pItem_14;
+  for ( i = 0; i < this->m_array_num_1C; ++pItem )
   {
-    if ( (m_pItem_14->be_flag_4 & 1) != 0 && m_pItem_14->chr_5 == this->m_char_13 )
+    if ( (pItem->be_flag_4 & 1) != 0 && pItem->chr_5 == this->m_char_13 )
     {
-      itemInfo(m_pItem_14->id_0, &info);
+      itemInfo(pItem->id_0, &info);
       if ( type == info.type_2 )
       {
-        m_pItem_14->num_2 = 0;
-        cItemMgr::erase(this, m_pItem_14);
+        pItem->num_2 = 0;
+        cItemMgr::erase(this, pItem);
       }
     }
     ++i;
@@ -3135,131 +3217,133 @@ bool __thiscall cItemMgr::dumpType(cItemMgr *this, uint32_t type)
 // FO: 0x00307380 | RVA: 0x00307F80 | VA: 0x00707F80 | address: VERIFIED
 // 1.1.0 FO: 0x00307DA0 | RVA: 0x003089A0 | VA: 0x007089A0 | code: same
 // called by: ItemCombine::move, PieceCombine::move, cItemMgr::combine_0, cItemMgr::reload_0, pzlPlayer::cmbPiece
+// does: Combines two slots: merges equal stacks, mixes items, attaches parts, or reloads a weapon.
+// call: __thiscall
 //======================================================================
-bool __thiscall cItemMgr::combine(cItemMgr *this, cItem *pItem_A, cItem *pItem_B, uint32_t reload_flag)
+bool cItemMgr::combine(cItemMgr *this, cItem *pItem_A, cItem *pItem_B, uint32_t reload_flag)
 {
-  cItem *v6; // esi
-  ITEM_ID id_0; // ax
-  ITEM_ID v8; // di
-  ITEM_ID v9; // di
-  int v10; // edi
-  uint16_t v11; // ax
-  uint16_t v12; // di
-  uint16_t v13; // ax
-  cItemMgr *v14; // ecx
-  cItem *m_pWep_C; // eax
-  bool v16; // zf
-  int v18; // edi
-  uint16_t v19; // ax
-  uint16_t v20; // di
-  uint16_t v21; // ax
-  cItemMgr *v22; // ecx
-  ITEM_ID v23; // si
-  cItemMgr *v24; // edi
-  uint16_t ItemMaxQuantity; // ax
-  int num_2; // ecx
-  int v27; // eax
-  int v28; // edx
-  ITEM_ID v29; // [esp-8h] [ebp-30h]
-  ITEM_INFO v30; // [esp+Ch] [ebp-1Ch] BYREF
-  ITEM_INFO info; // [esp+14h] [ebp-14h] BYREF
-  ITEM_ID a3[2]; // [esp+1Ch] [ebp-Ch]
-  cItemMgr *v33; // [esp+20h] [ebp-8h]
-  bool v34; // [esp+27h] [ebp-1h]
-  ITEM_ID a1; // [esp+30h] [ebp+8h]
-  ITEM_ID pItem_2; // [esp+36h] [ebp+Eh]
-  ITEM_ID pItem_2a; // [esp+36h] [ebp+Eh]
+  cItem *item;
+  ITEM_ID id2;
+  ITEM_ID id3;
+  ITEM_ID id4;
+  int v10;
+  uint16_t weaponId2ChargeNumRet;
+  uint16_t num2;
+  uint16_t v13;
+  cItemMgr *itemMgr;
+  cItem *pWep;
+  bool flag;
+  int v18;
+  uint16_t weaponId2ChargeNumRet2;
+  uint16_t num3;
+  uint16_t v21;
+  cItemMgr *itemMgr2;
+  ITEM_ID reload_flag2;
+  cItemMgr *itemMgr3;
+  uint16_t ItemMaxQuantity;
+  int num4;
+  int v27;
+  int num5;
+  ITEM_ID id5;
+  ITEM_INFO v30;
+  ITEM_INFO info;
+  ITEM_ID a3[2];
+  cItemMgr *itemMgr4;
+  bool flag2;
+  ITEM_ID a1;
+  ITEM_ID pItem_2;
+  ITEM_ID pItem_2a;
 
-  v33 = this;
-  v34 = 0;
+  itemMgr4 = this;
+  flag2 = 0;
   if ( !pItem_A )
     return 0;
-  v6 = pItem_B;
+  item = pItem_B;
   if ( !pItem_B || pItem_A == pItem_B && pItem_A->num_2 <= 1u )
     return 0;
   if ( reload_flag )
   {
-    *(_DWORD *)a3 = cItemMgr::weaponId(this, pItem_A);
+    *(uint32_t *)a3 = cItemMgr::weaponId(this, pItem_A);
     a1 = cItemMgr::weaponId(this, pItem_B);
   }
   else
   {
-    id_0 = pItem_B->id_0;
-    *(_DWORD *)a3 = pItem_A->id_0;
-    a1 = id_0;
+    id2 = pItem_B->id_0;
+    *(uint32_t *)a3 = pItem_A->id_0;
+    a1 = id2;
   }
-  v8 = pItem_A->id_0;
+  id3 = pItem_A->id_0;
   itemInfo(pItem_A->id_0, &info);
   if ( info.type_2 != 1 )
   {
     itemInfo(pItem_B->id_0, &v30);
     if ( v30.type_2 != 1 )
     {
-      itemInfo(v8, &v30);
-      if ( v30.type_2 == 2 || j_j_itemInfo_0(v8) == 3 )
+      itemInfo(id3, &v30);
+      if ( v30.type_2 == 2 || j_j_itemInfo_0(id3) == 3 )
       {
         if ( a3[0] == a1 )
         {
-          ItemMaxQuantity = GetItemMaxQuantity(v8);
-          num_2 = pItem_A->num_2;
-          v27 = ItemMaxQuantity - num_2;
+          ItemMaxQuantity = GetItemMaxQuantity(id3);
+          num4 = pItem_A->num_2;
+          v27 = ItemMaxQuantity - num4;
           if ( v27 )
           {
-            v28 = pItem_B->num_2;
-            if ( v28 >= v27 )
+            num5 = pItem_B->num_2;
+            if ( num5 >= v27 )
             {
-              pItem_A->num_2 = v27 + num_2;
+              pItem_A->num_2 = v27 + num4;
               pItem_B->num_2 -= v27;
             }
             else
             {
-              pItem_A->num_2 = num_2 + v28;
+              pItem_A->num_2 = num4 + num5;
               pItem_B->num_2 = 0;
             }
-            v34 = 1;
+            flag2 = 1;
           }
           else
           {
-            v34 = 0;
+            flag2 = 0;
           }
         }
       }
       else
       {
-        v34 = itemCombine(a3[0], a1, (ITEM_ID *)&reload_flag);
-        if ( v34 )
+        flag2 = itemCombine(a3[0], a1, (ITEM_ID *)&reload_flag);
+        if ( flag2 )
         {
           --pItem_A->num_2;
           --pItem_B->num_2;
           if ( pItem_A->num_2 )
           {
-            cItemMgr::get(v33, reload_flag, 1u);
+            cItemMgr::get(itemMgr4, reload_flag, 1u);
           }
           else
           {
-            v23 = reload_flag;
+            reload_flag2 = reload_flag;
             itemInfo(reload_flag, &v30);
-            if ( v30.type_2 == 5 && (v24 = v33, cItemMgr::search(v33, v23)) )
+            if ( v30.type_2 == 5 && (itemMgr3 = itemMgr4, cItemMgr::search(itemMgr4, reload_flag2)) )
             {
-              cItemMgr::get(v24, v23, 1u);
+              cItemMgr::get(itemMgr3, reload_flag2, 1u);
             }
             else
             {
-              pItem_A->id_0 = v23;
+              pItem_A->id_0 = reload_flag2;
               pItem_A->num_2 = 1;
             }
           }
         }
-        v6 = pItem_B;
+        item = pItem_B;
       }
       goto LABEL_40;
     }
-    *(_DWORD *)&info.id_0 = (char)(((pItem_B->weapon_6[0] >> 0xC) & 0xF) + 1);
-    itemInfo(v8, &v30);
+    *(uint32_t *)&info.id_0 = (char)(((pItem_B->weapon_6[0] >> 0xC) & 0xF) + 1);
+    itemInfo(id3, &v30);
     if ( v30.type_2 != 2 )
     {
-      if ( j_j_itemInfo_0(v8) == 9 )
-        v34 = cItemMgr::partsCombine(v33, pItem_B, pItem_A);
+      if ( j_j_itemInfo_0(id3) == 9 )
+        flag2 = cItemMgr::partsCombine(itemMgr4, pItem_B, pItem_A);
       goto LABEL_40;
     }
     if ( reload_flag )
@@ -3268,38 +3352,38 @@ bool __thiscall cItemMgr::combine(cItemMgr *this, cItem *pItem_A, cItem *pItem_B
       pItem_2a = WeaponId2BulletId(a1, pItem_B->weapon_6[1] & 7);
       if ( a3[0] == pItem_2a )
       {
-        v19 = WeaponId2ChargeNum(a1, *(int *)&info.id_0);
-        v34 = reload_main(v6, pItem_A, v19);
+        weaponId2ChargeNumRet2 = WeaponId2ChargeNum(a1, *(int *)&info.id_0);
+        flag2 = reload_main(item, pItem_A, weaponId2ChargeNumRet2);
         goto LABEL_40;
       }
       LOBYTE(reload_flag) = v18 == 0;
       if ( a3[0] != WeaponId2BulletId(a1, v18 == 0) )
         goto LABEL_40;
-      v20 = pItem_A->num_2;
+      num3 = pItem_A->num_2;
       pItem_A->id_0 = pItem_2a;
-      v21 = v6->weapon_6[1] >> 3;
+      v21 = item->weapon_6[1] >> 3;
       pItem_A->num_2 = v21;
       if ( !v21 )
-        cItemMgr::erase(v33, pItem_A);
-      v22 = v33;
-      v6->weapon_6[1] = (8 * v20) | reload_flag & 7;
-      m_pWep_C = v22->m_pWep_C;
-      v16 = v6 == m_pWep_C;
+        cItemMgr::erase(itemMgr4, pItem_A);
+      itemMgr2 = itemMgr4;
+      item->weapon_6[1] = (8 * num3) | reload_flag & 7;
+      pWep = itemMgr2->m_pWep_C;
+      flag = item == pWep;
       goto LABEL_17;
     }
 LABEL_25:
-    v34 = 0;
+    flag2 = 0;
     return 0;
   }
-  v9 = pItem_B->id_0;
-  v29 = pItem_B->id_0;
-  *(_DWORD *)&info.id_0 = (char)(((pItem_A->weapon_6[0] >> 0xC) & 0xF) + 1);
-  itemInfo(v29, &v30);
+  id4 = pItem_B->id_0;
+  id5 = pItem_B->id_0;
+  *(uint32_t *)&info.id_0 = (char)(((pItem_A->weapon_6[0] >> 0xC) & 0xF) + 1);
+  itemInfo(id5, &v30);
   if ( v30.type_2 != 2 )
   {
-    itemInfo(v9, &v30);
+    itemInfo(id4, &v30);
     if ( v30.type_2 == 9 )
-      v34 = cItemMgr::partsCombine(v33, pItem_A, pItem_B);
+      flag2 = cItemMgr::partsCombine(itemMgr4, pItem_A, pItem_B);
     goto LABEL_40;
   }
   if ( !reload_flag )
@@ -3311,30 +3395,30 @@ LABEL_25:
     LOBYTE(reload_flag) = v10 == 0;
     if ( a1 != WeaponId2BulletId(a3[0], v10 == 0) )
       goto LABEL_40;
-    v12 = v6->num_2;
-    v6->id_0 = pItem_2;
+    num2 = item->num_2;
+    item->id_0 = pItem_2;
     v13 = pItem_A->weapon_6[1] >> 3;
-    v6->num_2 = v13;
+    item->num_2 = v13;
     if ( !v13 )
-      cItemMgr::erase(v33, v6);
-    v14 = v33;
-    pItem_A->weapon_6[1] = (8 * v12) | reload_flag & 7;
-    m_pWep_C = v14->m_pWep_C;
-    v16 = pItem_A == m_pWep_C;
+      cItemMgr::erase(itemMgr4, item);
+    itemMgr = itemMgr4;
+    pItem_A->weapon_6[1] = (8 * num2) | reload_flag & 7;
+    pWep = itemMgr->m_pWep_C;
+    flag = pItem_A == pWep;
 LABEL_17:
-    if ( v16 )
-      pG->bullet_type_4FC2 = m_pWep_C->weapon_6[1] & 7;
-    v34 = 1;
+    if ( flag )
+      pG->bullet_type_4FC2 = pWep->weapon_6[1] & 7;
+    flag2 = 1;
     goto LABEL_40;
   }
-  v11 = WeaponId2ChargeNum(a3[0], *(int *)&info.id_0);
-  v34 = reload_main(pItem_A, v6, v11);
+  weaponId2ChargeNumRet = WeaponId2ChargeNum(a3[0], *(int *)&info.id_0);
+  flag2 = reload_main(pItem_A, item, weaponId2ChargeNumRet);
 LABEL_40:
   if ( !pItem_A->num_2 )
-    cItemMgr::erase(v33, pItem_A);
-  if ( !v6->num_2 )
-    cItemMgr::erase(v33, v6);
-  return v34;
+    cItemMgr::erase(itemMgr4, pItem_A);
+  if ( !item->num_2 )
+    cItemMgr::erase(itemMgr4, item);
+  return flag2;
 }
 
 //======================================================================
@@ -3342,8 +3426,9 @@ LABEL_40:
 // FO: 0x00307870 | RVA: 0x00308470 | VA: 0x00708470 | address: VERIFIED
 // 1.1.0 FO: 0x00308290 | RVA: 0x00308E90 | VA: 0x00708E90 | code: same
 // called by: cObjWep::reloadable
+// call: __thiscall
 //======================================================================
-bool __thiscall cItemMgr::reloadable(cItemMgr *this)
+bool cItemMgr::reloadable(cItemMgr *this)
 {
   return cItemMgr::reloadable_0(this, this->m_pWep_C, 0);
 }
@@ -3353,50 +3438,53 @@ bool __thiscall cItemMgr::reloadable(cItemMgr *this)
 // FO: 0x00307880 | RVA: 0x00308480 | VA: 0x00708480 | address: VERIFIED
 // 1.1.0 FO: 0x003082A0 | RVA: 0x00308EA0 | VA: 0x00708EA0 | code: same
 // called by: GetBulletPoint, GetDropBullet, GetDropBulletR11C
+// does: Counts all ammo of one kind: loose rounds plus rounds loaded in weapons.
+// call: __thiscall
 //======================================================================
-uint16_t __thiscall cItemMgr::bulletNumTotal(cItemMgr *this, ITEM_ID bllt_id)
+uint16_t cItemMgr::bulletNumTotal(cItemMgr *this, ITEM_ID bllt_id)
 {
-  WEAPON_INFO *v3; // esi
-  int v4; // edi
-  uint16_t v6; // [esp+4h] [ebp-4h]
+  WEAPON_INFO *weaponInfo;
+  int v4;
+  uint16_t numRet;
 
-  v6 = cItemMgr::num_0(this, bllt_id);
+  numRet = cItemMgr::num_0(this, bllt_id);
   if ( tbl_num_1521 > 0 )
   {
-    v3 = wep_info;
+    weaponInfo = wep_info;
     v4 = tbl_num_1521;
     do
     {
-      if ( bllt_id == v3->bullet_id_6 )
-        v6 += cItemMgr::bulletNum_0(this, v3->weapon_id_0);
-      ++v3;
+      if ( bllt_id == weaponInfo->bullet_id_6 )
+        numRet += cItemMgr::bulletNum_0(this, weaponInfo->weapon_id_0);
+      ++weaponInfo;
       --v4;
     }
     while ( v4 );
   }
-  return v6;
+  return numRet;
 }
-// 816230: using guessed type int tbl_num_1521;
 
 //======================================================================
 // cItemMgr::bulletNumCurrent
 // FO: 0x00307900 | RVA: 0x00308500 | VA: 0x00708500 | address: VERIFIED
 // 1.1.0 FO: 0x00308320 | RVA: 0x00308F20 | VA: 0x00708F20 | code: same
 // called by: PlWepHitCheck2, SubScreenExit, cItemMgr::reload_0, cItemMgr::trigger_0, cObjWep::bulletNum, em10HeadLockCk, em22LockCk, em2cLockCk (+10 more)
+// does: Returns the rounds left in the equipped weapon, or the number of grenades left.
+// call: __thiscall
 //======================================================================
-uint16_t __thiscall cItemMgr::bulletNumCurrent(cItemMgr *this)
+uint16_t cItemMgr::bulletNumCurrent(cItemMgr *this)
 {
-  ITEM_ID m_wep_id_10; // di
-  ITEM_INFO info; // [esp+4h] [ebp-8h] BYREF
+  ITEM_ID wep_id;
+  ITEM_INFO info;
 
   if ( this->m_char_13 == 1 )
     return 0;
-  m_wep_id_10 = this->m_wep_id_10;
-  itemInfo(m_wep_id_10, &info);
+  wep_id = this->m_wep_id_10;
+  itemInfo(wep_id, &info);
   if ( info.type_2 == 1 )
     return cItemMgr::bulletNum_1(this, this->m_pWep_C);
   if ( info.type_2 == 3 || info.type_2 == 6 )
-    return cItemMgr::bulletNum_0(this, m_wep_id_10);
+    return cItemMgr::bulletNum_0(this, wep_id);
   return 0;
 }
 
@@ -3405,31 +3493,32 @@ uint16_t __thiscall cItemMgr::bulletNumCurrent(cItemMgr *this)
 // FO: 0x00307980 | RVA: 0x00308580 | VA: 0x00708580 | address: VERIFIED
 // 1.1.0 FO: 0x003083A0 | RVA: 0x00308FA0 | VA: 0x00708FA0 | code: same
 // called by: PieceSelect::move
+// call: __thiscall
 //======================================================================
-bool __thiscall cItemMgr::offboardDump(cItemMgr *this, cItem *p_get_item)
+bool cItemMgr::offboardDump(cItemMgr *this, cItem *p_get_item)
 {
-  cItem *m_pItem_14; // esi
-  int i; // ebx
-  ITEM_INFO info; // [esp+Ch] [ebp-8h] BYREF
+  cItem *pItem;
+  int i;
+  ITEM_INFO info;
 
-  m_pItem_14 = this->m_pItem_14;
-  for ( i = 0; i < this->m_array_num_1C; ++m_pItem_14 )
+  pItem = this->m_pItem_14;
+  for ( i = 0; i < this->m_array_num_1C; ++pItem )
   {
-    if ( (m_pItem_14->be_flag_4 & 1) != 0 && m_pItem_14->chr_5 == this->m_char_13 )
+    if ( (pItem->be_flag_4 & 1) != 0 && pItem->chr_5 == this->m_char_13 )
     {
-      itemInfo(m_pItem_14->id_0, &info);
+      itemInfo(pItem->id_0, &info);
       switch ( info.type_2 )
       {
-        case 1u:
-        case 2u:
-        case 3u:
-        case 6u:
-        case 9u:
-          if ( !m_pItem_14->onboard_D )
+        case 1:
+        case 2:
+        case 3:
+        case 6:
+        case 9:
+          if ( !pItem->onboard_D )
           {
-            if ( p_get_item != m_pItem_14 )
-              cItemMgr::erase(this, m_pItem_14);
-            if ( this->m_pWep_C == m_pItem_14 )
+            if ( p_get_item != pItem )
+              cItemMgr::erase(this, pItem);
+            if ( this->m_pWep_C == pItem )
             {
               this->m_pWep_C = 0;
               this->m_wep_id_10 = 0x800;
@@ -3450,20 +3539,22 @@ bool __thiscall cItemMgr::offboardDump(cItemMgr *this, cItem *p_get_item)
 // FO: 0x00307A40 | RVA: 0x00308640 | VA: 0x00708640 | address: VERIFIED
 // 1.1.0 FO: 0x00308460 | RVA: 0x00309060 | VA: 0x00709060 | code: same
 // called by: R308CardKeyUse, cItemMgr::set_char, cItemMgr::set_debug, cItemMgr::set_stage2, cItemMgr::trigger_0, r11e_checkDoor102KeyUse, r306_checkDoor30bKeyUse
+// does: Removes one unit of item `id` from the inventory.
+// call: __thiscall
 //======================================================================
-bool __thiscall cItemMgr::dump(cItemMgr *this, ITEM_ID id)
+bool cItemMgr::dump(cItemMgr *this, ITEM_ID id)
 {
-  cItem *v3; // eax
-  uint16_t num_2; // cx
+  cItem *item;
+  uint16_t num2;
 
-  v3 = cItemMgr::search(this, id);
-  if ( !v3 )
+  item = cItemMgr::search(this, id);
+  if ( !item )
     return 0;
-  num_2 = v3->num_2;
-  if ( num_2 )
-    v3->num_2 = num_2 - 1;
-  if ( !v3->num_2 )
-    cItemMgr::erase(this, v3);
+  num2 = item->num_2;
+  if ( num2 )
+    item->num_2 = num2 - 1;
+  if ( !item->num_2 )
+    cItemMgr::erase(this, item);
   return 1;
 }
 
@@ -3473,15 +3564,16 @@ bool __thiscall cItemMgr::dump(cItemMgr *this, ITEM_ID id)
 // 1.1.0 FO: 0x003084B0 | RVA: 0x003090B0 | VA: 0x007090B0 | code: same
 // GameCube name: cItemMgr::combine
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-bool __thiscall cItemMgr::combine_0(cItemMgr *this, ITEM_ID id_A, ITEM_ID id_B, uint32_t reload_flag)
+bool cItemMgr::combine_0(cItemMgr *this, ITEM_ID id_A, ITEM_ID id_B, uint32_t reload_flag)
 {
-  cItem *v5; // edi
-  cItem *v6; // eax
+  cItem *item;
+  cItem *item2;
 
-  v5 = cItemMgr::search(this, id_A);
-  v6 = cItemMgr::search(this, id_B);
-  return cItemMgr::combine(this, v5, v6, reload_flag);
+  item = cItemMgr::search(this, id_A);
+  item2 = cItemMgr::search(this, id_B);
+  return cItemMgr::combine(this, item, item2, reload_flag);
 }
 
 //======================================================================
@@ -3490,34 +3582,36 @@ bool __thiscall cItemMgr::combine_0(cItemMgr *this, ITEM_ID id_A, ITEM_ID id_B, 
 // 1.1.0 FO: 0x003084F0 | RVA: 0x003090F0 | VA: 0x007090F0 | code: same
 // GameCube name: cItemMgr::trigger
 // called by: cItemMgr::trigger, cItemMgr::trigger_1
+// does: Spends one round (or one grenade/arrow) from a slot. Returns 0 when it is empty.
+// call: __thiscall
 //======================================================================
-bool __thiscall cItemMgr::trigger_0(cItemMgr *this, cItem *pItem)
+bool cItemMgr::trigger_0(cItemMgr *this, cItem *pItem)
 {
-  int id_0; // esi
-  uint16_t v5; // cx
-  ITEM_INFO info; // [esp+8h] [ebp-8h] BYREF
+  int id2;
+  uint16_t weapon;
+  ITEM_INFO info;
 
   if ( !pItem )
     return 0;
-  id_0 = pItem->id_0;
-  if ( (_WORD)id_0 == 0x6D || WeaponId2ChargeNum(id_0, (char)(((pItem->weapon_6[0] >> 0xC) & 0xF) + 1)) == 0x8000 )
+  id2 = pItem->id_0;
+  if ( (uint16_t)id2 == 0x6D || WeaponId2ChargeNum(id2, (char)(((pItem->weapon_6[0] >> 0xC) & 0xF) + 1)) == 0x8000 )
     return 1;
-  itemInfo(id_0, &info);
+  itemInfo(id2, &info);
   if ( info.type_2 == 1 )
   {
-    if ( (_WORD)id_0 == 0x52 )
-      return cItemMgr::dump(this, 0x72u);
-    if ( (_WORD)id_0 == 0x10 )
-      return cItemMgr::dump(this, 0x11u);
-    v5 = pItem->weapon_6[1];
-    if ( !(v5 >> 3) )
+    if ( (uint16_t)id2 == 0x52 )
+      return cItemMgr::dump(this, ITEM_BULLET_ARROW);
+    if ( (uint16_t)id2 == 0x10 )
+      return cItemMgr::dump(this, ITEM_BULLET_BOW_GUN);
+    weapon = pItem->weapon_6[1];
+    if ( !(weapon >> 3) )
       return 0;
-    pItem->weapon_6[1] = v5 & 7 | (8 * (v5 >> 3) - 8);
+    pItem->weapon_6[1] = weapon & 7 | (8 * (weapon >> 3) - 8);
     return 1;
   }
   if ( info.type_2 != 3 && info.type_2 != 6 )
     return 0;
-  if ( id_0 == 0x17 || id_0 == 0x35 )
+  if ( id2 == 0x17 || id2 == 0x35 )
     cItemMgr::arm(&ItemMgr, 0);
   return cItemMgr::dump_0(this, pItem);
 }
@@ -3527,81 +3621,83 @@ bool __thiscall cItemMgr::trigger_0(cItemMgr *this, cItem *pItem)
 // FO: 0x00307C30 | RVA: 0x00308830 | VA: 0x00708830 | address: VERIFIED
 // 1.1.0 FO: 0x00308650 | RVA: 0x00309250 | VA: 0x00709250 | code: same
 // called by: cItemMgr::gameInit, cItemMgr::setUp, cItemMgr::set_debug
+// does: Gives the starting inventory of the main game.
+// call: __thiscall
 //======================================================================
-int8_t __thiscall cItemMgr::set_game(cItemMgr *this, int trial_flag)
+int8_t cItemMgr::set_game(cItemMgr *this, int trial_flag)
 {
-  cItem *v3; // eax
-  uint16_t num_2; // cx
-  cItem *v5; // eax
-  uint16_t v6; // cx
-  cItem *v7; // eax
-  uint16_t v8; // cx
-  cItem *v9; // eax
-  uint16_t v10; // cx
-  int i; // esi
-  cItem *m_pNew_18; // [esp-4h] [ebp-28h]
-  __int16 v14; // [esp+8h] [ebp-1Ch]
-  __int16 v15; // [esp+Ah] [ebp-1Ah]
-  void *v16; // [esp+Ch] [ebp-18h]
-  void *v17; // [esp+10h] [ebp-14h]
-  void *v18; // [esp+14h] [ebp-10h]
-  void *v19; // [esp+18h] [ebp-Ch]
-  void *v20; // [esp+1Ch] [ebp-8h]
+  cItem *item;
+  uint16_t num2;
+  cItem *item2;
+  uint16_t num3;
+  cItem *item3;
+  uint16_t num4;
+  cItem *item4;
+  uint16_t num5;
+  int i;
+  cItem *pNew;
+  int16_t v14;
+  int16_t v15;
+  void *v16;
+  void *v17;
+  void *v18;
+  void *v19;
+  void *v20;
 
-  v3 = cItemMgr::search(this, 0x7Cu);
-  if ( v3 )
+  item = cItemMgr::search(this, ITEM_ATTACHE_CASE_S);
+  if ( item )
   {
-    num_2 = v3->num_2;
-    if ( num_2 )
-      v3->num_2 = num_2 - 1;
-    if ( !v3->num_2 )
-      cItemMgr::erase(this, v3);
+    num2 = item->num_2;
+    if ( num2 )
+      item->num_2 = num2 - 1;
+    if ( !item->num_2 )
+      cItemMgr::erase(this, item);
   }
-  v5 = cItemMgr::search(this, 0x7Du);
-  if ( v5 )
+  item2 = cItemMgr::search(this, ITEM_ATTACHE_CASE_M);
+  if ( item2 )
   {
-    v6 = v5->num_2;
-    if ( v6 )
-      v5->num_2 = v6 - 1;
-    if ( !v5->num_2 )
-      cItemMgr::erase(this, v5);
+    num3 = item2->num_2;
+    if ( num3 )
+      item2->num_2 = num3 - 1;
+    if ( !item2->num_2 )
+      cItemMgr::erase(this, item2);
   }
-  v7 = cItemMgr::search(this, 0x7Eu);
-  if ( v7 )
+  item3 = cItemMgr::search(this, ITEM_ATTACHE_CASE_L);
+  if ( item3 )
   {
-    v8 = v7->num_2;
-    if ( v8 )
-      v7->num_2 = v8 - 1;
-    if ( !v7->num_2 )
-      cItemMgr::erase(this, v7);
+    num4 = item3->num_2;
+    if ( num4 )
+      item3->num_2 = num4 - 1;
+    if ( !item3->num_2 )
+      cItemMgr::erase(this, item3);
   }
-  v9 = cItemMgr::search(this, 0x7Fu);
-  if ( v9 )
+  item4 = cItemMgr::search(this, ITEM_ATTACHE_CASE_O);
+  if ( item4 )
   {
-    v10 = v9->num_2;
-    if ( v10 )
-      v9->num_2 = v10 - 1;
-    if ( !v9->num_2 )
-      cItemMgr::erase(this, v9);
+    num5 = item4->num_2;
+    if ( num5 )
+      item4->num_2 = num5 - 1;
+    if ( !item4->num_2 )
+      cItemMgr::erase(this, item4);
   }
-  cItemMgr::get(this, 0x7Cu, 0);
-  cItemMgr::get(this, 0x23u, 1u);
-  m_pNew_18 = this->m_pNew_18;
-  *(_DWORD *)&m_pNew_18->pos_x_A = 0x1000102;
-  cItemMgr::arm(this, m_pNew_18);
+  cItemMgr::get(this, ITEM_ATTACHE_CASE_S, 0);
+  cItemMgr::get(this, ITEM_RUGER, 1u);
+  pNew = this->m_pNew_18;
+  *(uint32_t *)&pNew->pos_x_A = 0x1000102;
+  cItemMgr::arm(this, pNew);
   if ( pG->gameDifficulty_847C > DIFFICULTY_EASY )
   {
-    cItemMgr::get(this, 4u, 0x14u);
-    *(_DWORD *)&this->m_pNew_18->pos_x_A = 0x1000007;
-    cItemMgr::get(this, 5u, 1u);
-    *(_DWORD *)&this->m_pNew_18->pos_x_A = 0x1000306;
+    cItemMgr::get(this, ITEM_BULLET_9MM_H, 0x14u);
+    *(uint32_t *)&this->m_pNew_18->pos_x_A = 0x1000007;
+    cItemMgr::get(this, ITEM_SPRAY, 1u);
+    *(uint32_t *)&this->m_pNew_18->pos_x_A = 0x1000306;
   }
   else
   {
-    PutInCase(0x2Cu, 1u, 0);
-    PutInCase(5u, 1u, 0);
-    PutInCase(4u, 0x14u, 0);
-    PutInCase(0x18u, 0xFu, 0);
+    PutInCase(ITEM_SHOTGUN, 1u, 0);
+    PutInCase(ITEM_SPRAY, 1u, 0);
+    PutInCase(ITEM_BULLET_9MM_H, 0x14u, 0);
+    PutInCase(ITEM_BULLET_12GG, 0xFu, 0);
   }
   if ( trial_flag )
   {
@@ -3623,109 +3719,111 @@ int8_t __thiscall cItemMgr::set_game(cItemMgr *this, int trial_flag)
 // FO: 0x00307E70 | RVA: 0x00308A70 | VA: 0x00708A70 | address: VERIFIED
 // 1.1.0 FO: 0x00308890 | RVA: 0x00309490 | VA: 0x00709490 | code: same
 // called by: cItemMgr::gameInit
+// does: Gives the starting inventory of Ada's two scenarios (`mode` selects which one).
+// call: __thiscall
 //======================================================================
-int8_t __thiscall cItemMgr::set_ada(cItemMgr *this, int no, int mode)
+int8_t cItemMgr::set_ada(cItemMgr *this, int no, int mode)
 {
-  cItem *v4; // eax
-  uint16_t v5; // cx
-  cItem *v6; // eax
-  uint16_t v7; // cx
-  cItem *v8; // eax
-  uint16_t v9; // cx
-  cItem *v10; // eax
-  uint16_t v11; // cx
-  int j; // edi
-  int v13; // ecx
-  cItem *v14; // edi
-  int v15; // eax
-  ITEM_ID v16; // cx
-  int v17; // eax
-  cItem *v18; // edi
-  int v19; // ecx
-  ITEM_ID v20; // cx
-  int v21; // ecx
-  cItem *v22; // eax
-  int v23; // edi
-  cItem *v24; // eax
-  uint16_t num_2; // cx
-  cItem *v26; // eax
-  uint16_t v27; // cx
-  cItem *v28; // eax
-  uint16_t v29; // cx
-  cItem *v30; // eax
-  uint16_t v31; // cx
-  int i; // edi
-  int m_array_num_1C; // ecx
-  cItem *m_pItem_14; // edi
-  int v35; // eax
-  ITEM_ID id_0; // cx
-  int v37; // eax
-  cItem *v38; // edi
-  int v39; // ecx
-  ITEM_ID v40; // cx
-  int v41; // eax
-  cItem *v42; // edi
-  int v43; // ecx
-  ITEM_ID v44; // cx
-  int v45; // eax
-  int v46; // ecx
-  cItem *v47; // edx
-  __int16 v48; // dx
-  cItem *v49; // ecx
-  int v50; // edi
-  int v51; // edi
-  cItem *v52; // eax
-  int v53; // ecx
-  int v54; // edi
-  int v55; // ecx
-  __int16 v57; // [esp+Ch] [ebp-28h]
-  _WORD v58[7]; // [esp+Eh] [ebp-26h]
-  int v59; // [esp+1Ch] [ebp-18h]
-  int v60; // [esp+20h] [ebp-14h]
-  int v61; // [esp+24h] [ebp-10h]
-  int v62; // [esp+28h] [ebp-Ch]
-  __int16 v63; // [esp+2Ch] [ebp-8h]
-  __int16 v64; // [esp+2Eh] [ebp-6h]
+  cItem *item;
+  uint16_t num2;
+  cItem *item2;
+  uint16_t num3;
+  cItem *item3;
+  uint16_t num4;
+  cItem *item4;
+  uint16_t num5;
+  int j;
+  int array_num;
+  cItem *pItem;
+  int v15;
+  ITEM_ID id2;
+  int array_num2;
+  cItem *pItem2;
+  int v19;
+  ITEM_ID id3;
+  int array_num3;
+  cItem *pItem3;
+  int v23;
+  cItem *item5;
+  uint16_t num6;
+  cItem *item6;
+  uint16_t num7;
+  cItem *item7;
+  uint16_t num8;
+  cItem *item8;
+  uint16_t num9;
+  int i;
+  int array_num4;
+  cItem *pItem4;
+  int v35;
+  ITEM_ID id4;
+  int array_num5;
+  cItem *pItem5;
+  int v39;
+  ITEM_ID id5;
+  int array_num6;
+  cItem *pItem6;
+  int v43;
+  ITEM_ID id6;
+  int array_num7;
+  int v46;
+  cItem *pItem7;
+  int16_t v48;
+  cItem *pItem8;
+  int v50;
+  int array_num8;
+  cItem *pItem9;
+  int v53;
+  int array_num9;
+  int v55;
+  int16_t v57;
+  uint16_t v58[7];
+  int v59;
+  int v60;
+  int v61;
+  int v62;
+  int16_t v63;
+  int16_t v64;
 
   if ( !mode )
   {
-    v24 = cItemMgr::search(this, 0x7Cu);
-    if ( v24 )
+    item5 = cItemMgr::search(this, ITEM_ATTACHE_CASE_S);
+    if ( item5 )
     {
-      num_2 = v24->num_2;
-      if ( num_2 )
-        v24->num_2 = num_2 - 1;
-      if ( !v24->num_2 )
-        cItemMgr::erase(this, v24);
+      num6 = item5->num_2;
+      if ( num6 )
+        item5->num_2 = num6 - 1;
+      if ( !item5->num_2 )
+        cItemMgr::erase(this, item5);
     }
-    v26 = cItemMgr::search(this, 0x7Du);
-    if ( v26 )
+    item6 = cItemMgr::search(this, ITEM_ATTACHE_CASE_M);
+    if ( item6 )
     {
-      v27 = v26->num_2;
-      if ( v27 )
-        v26->num_2 = v27 - 1;
-      if ( !v26->num_2 )
-        cItemMgr::erase(this, v26);
+      num7 = item6->num_2;
+      if ( num7 )
+        item6->num_2 = num7 - 1;
+      if ( !item6->num_2 )
+        cItemMgr::erase(this, item6);
     }
-    v28 = cItemMgr::search(this, 0x7Eu);
-    if ( v28 )
+    item7 = cItemMgr::search(this, ITEM_ATTACHE_CASE_L);
+    if ( item7 )
     {
-      v29 = v28->num_2;
-      if ( v29 )
-        v28->num_2 = v29 - 1;
-      if ( !v28->num_2 )
-        cItemMgr::erase(this, v28);
+      num8 = item7->num_2;
+      if ( num8 )
+        item7->num_2 = num8 - 1;
+      if ( !item7->num_2 )
+        cItemMgr::erase(this, item7);
     }
-    v30 = cItemMgr::search(this, 0x7Fu);
-    if ( v30 )
+    item8 = cItemMgr::search(this, ITEM_ATTACHE_CASE_O);
+    if ( item8 )
     {
-      v31 = v30->num_2;
-      if ( v31 )
-        v30->num_2 = v31 - 1;
-      if ( !v30->num_2 )
-        cItemMgr::erase(this, v30);
+      num9 = item8->num_2;
+      if ( num9 )
+        item8->num_2 = num9 - 1;
+      if ( !item8->num_2 )
+        cItemMgr::erase(this, item8);
     }
-    cItemMgr::get(this, 0x7Cu, 0);
+    cItemMgr::get(this, ITEM_ATTACHE_CASE_S, 0);
     v57 = 0x21;
     v58[0] = 1;
     v58[2] = 1;
@@ -3742,135 +3840,135 @@ int8_t __thiscall cItemMgr::set_ada(cItemMgr *this, int no, int mode)
     v64 = 1;
     for ( i = 0; i < 9; ++i )
       PutInCase(v58[2 * i - 1], v58[2 * i], 0);
-    m_array_num_1C = this->m_array_num_1C;
-    m_pItem_14 = this->m_pItem_14;
+    array_num4 = this->m_array_num_1C;
+    pItem4 = this->m_pItem_14;
     v35 = 0;
-    if ( m_array_num_1C <= 0 )
+    if ( array_num4 <= 0 )
     {
 LABEL_70:
-      m_pItem_14 = 0;
+      pItem4 = 0;
     }
     else
     {
-      while ( (m_pItem_14->be_flag_4 & 1) == 0 || m_pItem_14->chr_5 != this->m_char_13 || m_pItem_14->id_0 != 0x21 )
+      while ( (pItem4->be_flag_4 & 1) == 0 || pItem4->chr_5 != this->m_char_13 || pItem4->id_0 != 0x21 )
       {
         ++v35;
-        ++m_pItem_14;
-        if ( v35 >= m_array_num_1C )
+        ++pItem4;
+        if ( v35 >= array_num4 )
           goto LABEL_70;
       }
     }
-    id_0 = m_pItem_14->id_0;
-    m_pItem_14->weapon_6[0] = 0x3125;
-    m_pItem_14->weapon_6[1] = (8 * WeaponId2ChargeNum(id_0, 4)) | m_pItem_14->weapon_6[1] & 7;
-    v37 = this->m_array_num_1C;
-    v38 = this->m_pItem_14;
+    id4 = pItem4->id_0;
+    pItem4->weapon_6[0] = 0x3125;
+    pItem4->weapon_6[1] = (8 * WeaponId2ChargeNum(id4, 4)) | pItem4->weapon_6[1] & 7;
+    array_num5 = this->m_array_num_1C;
+    pItem5 = this->m_pItem_14;
     v39 = 0;
-    if ( v37 <= 0 )
+    if ( array_num5 <= 0 )
     {
 LABEL_76:
-      v38 = 0;
+      pItem5 = 0;
     }
     else
     {
-      while ( (v38->be_flag_4 & 1) == 0 || v38->chr_5 != this->m_char_13 || v38->id_0 != 0x30 )
+      while ( (pItem5->be_flag_4 & 1) == 0 || pItem5->chr_5 != this->m_char_13 || pItem5->id_0 != 0x30 )
       {
         ++v39;
-        ++v38;
-        if ( v39 >= v37 )
+        ++pItem5;
+        if ( v39 >= array_num5 )
           goto LABEL_76;
       }
     }
-    v40 = v38->id_0;
-    v38->weapon_6[0] = 0x2105;
-    v38->weapon_6[1] = (8 * WeaponId2ChargeNum(v40, 3)) | v38->weapon_6[1] & 7;
-    v41 = this->m_array_num_1C;
-    v42 = this->m_pItem_14;
+    id5 = pItem5->id_0;
+    pItem5->weapon_6[0] = 0x2105;
+    pItem5->weapon_6[1] = (8 * WeaponId2ChargeNum(id5, 3)) | pItem5->weapon_6[1] & 7;
+    array_num6 = this->m_array_num_1C;
+    pItem6 = this->m_pItem_14;
     v43 = 0;
-    if ( v41 <= 0 )
+    if ( array_num6 <= 0 )
     {
 LABEL_82:
-      v42 = 0;
+      pItem6 = 0;
     }
     else
     {
-      while ( (v42->be_flag_4 & 1) == 0 || v42->chr_5 != this->m_char_13 || v42->id_0 != 0x2F )
+      while ( (pItem6->be_flag_4 & 1) == 0 || pItem6->chr_5 != this->m_char_13 || pItem6->id_0 != 0x2F )
       {
         ++v43;
-        ++v42;
-        if ( v43 >= v41 )
+        ++pItem6;
+        if ( v43 >= array_num6 )
           goto LABEL_82;
       }
     }
-    v44 = v42->id_0;
-    v42->weapon_6[0] = 0x1105;
-    v42->weapon_6[1] = (8 * WeaponId2ChargeNum(v44, 2)) | v42->weapon_6[1] & 7;
-    v45 = this->m_array_num_1C;
+    id6 = pItem6->id_0;
+    pItem6->weapon_6[0] = 0x1105;
+    pItem6->weapon_6[1] = (8 * WeaponId2ChargeNum(id6, 2)) | pItem6->weapon_6[1] & 7;
+    array_num7 = this->m_array_num_1C;
     v46 = 0;
-    if ( v45 <= 0 )
+    if ( array_num7 <= 0 )
     {
 LABEL_87:
       v48 = 0xFFFF;
     }
     else
     {
-      v47 = this->m_pItem_14;
-      while ( v42 != v47 )
+      pItem7 = this->m_pItem_14;
+      while ( pItem6 != pItem7 )
       {
         ++v46;
-        ++v47;
-        if ( v46 >= v45 )
+        ++pItem7;
+        if ( v46 >= array_num7 )
           goto LABEL_87;
       }
       v48 = v46;
     }
-    v49 = this->m_pItem_14;
+    pItem8 = this->m_pItem_14;
     v50 = 0;
-    if ( v45 <= 0 )
+    if ( array_num7 <= 0 )
     {
 LABEL_93:
-      v49 = 0;
+      pItem8 = 0;
     }
     else
     {
-      while ( (v49->be_flag_4 & 1) == 0 || v49->chr_5 != this->m_char_13 || v49->id_0 != 0x45 )
+      while ( (pItem8->be_flag_4 & 1) == 0 || pItem8->chr_5 != this->m_char_13 || pItem8->id_0 != 0x45 )
       {
         ++v50;
-        ++v49;
-        if ( v50 >= v45 )
+        ++pItem8;
+        if ( v50 >= array_num7 )
           goto LABEL_93;
       }
     }
-    v49->weapon_6[1] = v48;
-    v51 = this->m_array_num_1C;
-    v52 = this->m_pItem_14;
+    pItem8->weapon_6[1] = v48;
+    array_num8 = this->m_array_num_1C;
+    pItem9 = this->m_pItem_14;
     v53 = 0;
-    if ( v51 <= 0 )
+    if ( array_num8 <= 0 )
     {
 LABEL_99:
-      v52 = 0;
+      pItem9 = 0;
     }
     else
     {
-      while ( (v52->be_flag_4 & 1) == 0 || v52->chr_5 != this->m_char_13 || v52->id_0 != 0x45 )
+      while ( (pItem9->be_flag_4 & 1) == 0 || pItem9->chr_5 != this->m_char_13 || pItem9->id_0 != 0x45 )
       {
         ++v53;
-        ++v52;
-        if ( v53 >= v51 )
+        ++pItem9;
+        if ( v53 >= array_num8 )
           goto LABEL_99;
       }
     }
-    v52->weapon_6[0] = 1;
-    v54 = this->m_array_num_1C;
-    v22 = this->m_pItem_14;
+    pItem9->weapon_6[0] = 1;
+    array_num9 = this->m_array_num_1C;
+    pItem3 = this->m_pItem_14;
     v55 = 0;
-    if ( v54 > 0 )
+    if ( array_num9 > 0 )
     {
-      while ( (v22->be_flag_4 & 1) == 0 || v22->chr_5 != this->m_char_13 || v22->id_0 != 0x21 )
+      while ( (pItem3->be_flag_4 & 1) == 0 || pItem3->chr_5 != this->m_char_13 || pItem3->id_0 != 0x21 )
       {
         ++v55;
-        ++v22;
-        if ( v55 >= v54 )
+        ++pItem3;
+        if ( v55 >= array_num9 )
           goto LABEL_105;
       }
       goto LABEL_106;
@@ -3879,43 +3977,43 @@ LABEL_99:
   }
   if ( mode == 1 )
   {
-    v4 = cItemMgr::search(this, 0x7Cu);
-    if ( v4 )
+    item = cItemMgr::search(this, ITEM_ATTACHE_CASE_S);
+    if ( item )
     {
-      v5 = v4->num_2;
-      if ( v5 )
-        v4->num_2 = v5 - 1;
-      if ( !v4->num_2 )
-        cItemMgr::erase(this, v4);
+      num2 = item->num_2;
+      if ( num2 )
+        item->num_2 = num2 - 1;
+      if ( !item->num_2 )
+        cItemMgr::erase(this, item);
     }
-    v6 = cItemMgr::search(this, 0x7Du);
-    if ( v6 )
+    item2 = cItemMgr::search(this, ITEM_ATTACHE_CASE_M);
+    if ( item2 )
     {
-      v7 = v6->num_2;
-      if ( v7 )
-        v6->num_2 = v7 - 1;
-      if ( !v6->num_2 )
-        cItemMgr::erase(this, v6);
+      num3 = item2->num_2;
+      if ( num3 )
+        item2->num_2 = num3 - 1;
+      if ( !item2->num_2 )
+        cItemMgr::erase(this, item2);
     }
-    v8 = cItemMgr::search(this, 0x7Eu);
-    if ( v8 )
+    item3 = cItemMgr::search(this, ITEM_ATTACHE_CASE_L);
+    if ( item3 )
     {
-      v9 = v8->num_2;
-      if ( v9 )
-        v8->num_2 = v9 - 1;
-      if ( !v8->num_2 )
-        cItemMgr::erase(this, v8);
+      num4 = item3->num_2;
+      if ( num4 )
+        item3->num_2 = num4 - 1;
+      if ( !item3->num_2 )
+        cItemMgr::erase(this, item3);
     }
-    v10 = cItemMgr::search(this, 0x7Fu);
-    if ( v10 )
+    item4 = cItemMgr::search(this, ITEM_ATTACHE_CASE_O);
+    if ( item4 )
     {
-      v11 = v10->num_2;
-      if ( v11 )
-        v10->num_2 = v11 - 1;
-      if ( !v10->num_2 )
-        cItemMgr::erase(this, v10);
+      num5 = item4->num_2;
+      if ( num5 )
+        item4->num_2 = num5 - 1;
+      if ( !item4->num_2 )
+        cItemMgr::erase(this, item4);
     }
-    cItemMgr::get(this, 0x7Cu, 0);
+    cItemMgr::get(this, ITEM_ATTACHE_CASE_S, 0);
     v59 = 0x10027;
     v60 = 0x10047;
     v61 = 0x1E0004;
@@ -3923,67 +4021,67 @@ LABEL_99:
     v63 = 5;
     v64 = 1;
     for ( j = 0; j < 5; ++j )
-      PutInCase(*((_WORD *)&v59 + 2 * j), *((_WORD *)&v59 + 2 * j + 1), 0);
-    v13 = this->m_array_num_1C;
-    v14 = this->m_pItem_14;
+      PutInCase(*((uint16_t *)&v59 + 2 * j), *((uint16_t *)&v59 + 2 * j + 1), 0);
+    array_num = this->m_array_num_1C;
+    pItem = this->m_pItem_14;
     v15 = 0;
-    if ( v13 <= 0 )
+    if ( array_num <= 0 )
     {
 LABEL_30:
-      v14 = 0;
+      pItem = 0;
     }
     else
     {
-      while ( (v14->be_flag_4 & 1) == 0 || v14->chr_5 != this->m_char_13 || v14->id_0 != 0x27 )
+      while ( (pItem->be_flag_4 & 1) == 0 || pItem->chr_5 != this->m_char_13 || pItem->id_0 != 0x27 )
       {
         ++v15;
-        ++v14;
-        if ( v15 >= v13 )
+        ++pItem;
+        if ( v15 >= array_num )
           goto LABEL_30;
       }
     }
-    v16 = v14->id_0;
-    v14->weapon_6[0] = 0x2122;
-    v14->weapon_6[1] = (8 * WeaponId2ChargeNum(v16, 3)) | v14->weapon_6[1] & 7;
-    v17 = this->m_array_num_1C;
-    v18 = this->m_pItem_14;
+    id2 = pItem->id_0;
+    pItem->weapon_6[0] = 0x2122;
+    pItem->weapon_6[1] = (8 * WeaponId2ChargeNum(id2, 3)) | pItem->weapon_6[1] & 7;
+    array_num2 = this->m_array_num_1C;
+    pItem2 = this->m_pItem_14;
     v19 = 0;
-    if ( v17 <= 0 )
+    if ( array_num2 <= 0 )
     {
 LABEL_36:
-      v18 = 0;
+      pItem2 = 0;
     }
     else
     {
-      while ( (v18->be_flag_4 & 1) == 0 || v18->chr_5 != this->m_char_13 || v18->id_0 != 0x47 )
+      while ( (pItem2->be_flag_4 & 1) == 0 || pItem2->chr_5 != this->m_char_13 || pItem2->id_0 != 0x47 )
       {
         ++v19;
-        ++v18;
-        if ( v19 >= v17 )
+        ++pItem2;
+        if ( v19 >= array_num2 )
           goto LABEL_36;
       }
     }
-    v20 = v18->id_0;
-    v18->weapon_6[0] = 0x3002;
-    v18->weapon_6[1] = (8 * WeaponId2ChargeNum(v20, 4)) | v18->weapon_6[1] & 7;
-    v21 = this->m_array_num_1C;
-    v22 = this->m_pItem_14;
+    id3 = pItem2->id_0;
+    pItem2->weapon_6[0] = 0x3002;
+    pItem2->weapon_6[1] = (8 * WeaponId2ChargeNum(id3, 4)) | pItem2->weapon_6[1] & 7;
+    array_num3 = this->m_array_num_1C;
+    pItem3 = this->m_pItem_14;
     v23 = 0;
-    if ( v21 > 0 )
+    if ( array_num3 > 0 )
     {
-      while ( (v22->be_flag_4 & 1) == 0 || v22->chr_5 != this->m_char_13 || v22->id_0 != 0x27 )
+      while ( (pItem3->be_flag_4 & 1) == 0 || pItem3->chr_5 != this->m_char_13 || pItem3->id_0 != 0x27 )
       {
         ++v23;
-        ++v22;
-        if ( v23 >= v21 )
+        ++pItem3;
+        if ( v23 >= array_num3 )
           goto LABEL_105;
       }
       goto LABEL_106;
     }
 LABEL_105:
-    v22 = 0;
+    pItem3 = 0;
 LABEL_106:
-    cItemMgr::arm(this, v22);
+    cItemMgr::arm(this, pItem3);
   }
   return 0;
 }
@@ -3993,83 +4091,85 @@ LABEL_106:
 // FO: 0x00308560 | RVA: 0x00309160 | VA: 0x00709160 | address: VERIFIED
 // 1.1.0 FO: 0x00308F80 | RVA: 0x00309B80 | VA: 0x00709B80 | code: same
 // called by: cItemMgr::gameInit, cItemMgr::setUp
+// does: Gives the starting inventory of each Mercenaries character.
+// call: __thiscall
 //======================================================================
-int8_t __thiscall cItemMgr::set_char(cItemMgr *this, int no)
+int8_t cItemMgr::set_char(cItemMgr *this, int no)
 {
-  int i; // edi
-  cItem *v4; // edi
-  ITEM_ID id_0; // cx
-  cItem *v6; // edi
-  ITEM_ID v7; // dx
-  cItem *v8; // eax
-  int j; // edi
-  cItem *v10; // edi
-  ITEM_ID v11; // cx
-  cItem *v12; // edi
-  ITEM_ID v13; // dx
-  cItem *v14; // edi
-  int m_array_num_1C; // eax
-  int v16; // ecx
-  cItem *m_pItem_14; // edx
-  uint16_t v18; // di
-  int k; // edi
-  cItem *v20; // edi
-  ITEM_ID v21; // dx
-  int m; // edi
-  int n; // edi
-  cItem *v24; // edi
-  ITEM_ID v25; // dx
-  int v26; // ecx
-  int v27; // eax
-  cItem *v28; // edx
-  uint16_t v29; // di
-  cItem *v30; // edi
-  ITEM_ID v31; // cx
-  cItem *v32; // edi
-  _DWORD v34[2]; // [esp+4h] [ebp-38h]
-  int v35; // [esp+Ch] [ebp-30h]
-  int v36; // [esp+10h] [ebp-2Ch]
-  int v37; // [esp+14h] [ebp-28h]
-  int v38; // [esp+18h] [ebp-24h]
-  int v39; // [esp+1Ch] [ebp-20h]
-  void *v40; // [esp+20h] [ebp-1Ch]
-  int v41; // [esp+24h] [ebp-18h]
-  int v42; // [esp+28h] [ebp-14h]
-  int v43; // [esp+2Ch] [ebp-10h]
-  int v44; // [esp+30h] [ebp-Ch]
-  int v45; // [esp+34h] [ebp-8h]
+  int i;
+  cItem *item;
+  ITEM_ID id2;
+  cItem *item2;
+  ITEM_ID id3;
+  cItem *pItem;
+  int j;
+  cItem *item3;
+  ITEM_ID id4;
+  cItem *item4;
+  ITEM_ID id5;
+  cItem *item5;
+  int array_num;
+  int v16;
+  cItem *pItem2;
+  uint16_t v18;
+  int k;
+  cItem *item6;
+  ITEM_ID id6;
+  int m;
+  int n;
+  cItem *item7;
+  ITEM_ID id7;
+  int array_num2;
+  int v27;
+  cItem *pItem3;
+  uint16_t v29;
+  cItem *item8;
+  ITEM_ID id8;
+  cItem *item9;
+  uint32_t v34[2];
+  int v35;
+  int v36;
+  int v37;
+  int v38;
+  int v39;
+  void *v40;
+  int v41;
+  int v42;
+  int v43;
+  int v44;
+  int v45;
 
   switch ( no )
   {
     case 0:
-      cItemMgr::dump(this, 0x7Cu);
-      cItemMgr::dump(this, 0x7Du);
-      cItemMgr::dump(this, 0x7Eu);
-      cItemMgr::dump(this, 0x7Fu);
-      cItemMgr::get(this, 0x7Cu, 0);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_S);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_M);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_L);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_O);
+      cItemMgr::get(this, ITEM_ATTACHE_CASE_S, 0);
       v41 = 0x10027;
       v42 = 0x10094;
       v43 = 0x1E0004;
       v44 = 0xA0018;
       v45 = 0x10005;
       for ( i = 0; i < 5; ++i )
-        PutInCase(*((_WORD *)&v41 + 2 * i), *((_WORD *)&v41 + 2 * i + 1), 0);
-      v4 = cItemMgr::search(this, 0x27u);
-      id_0 = v4->id_0;
-      v4->weapon_6[0] = 0x2114;
-      v4->weapon_6[1] = (8 * WeaponId2ChargeNum(id_0, 3)) | v4->weapon_6[1] & 7;
-      v6 = cItemMgr::search(this, 0x94u);
-      v7 = v6->id_0;
-      v6->weapon_6[0] = 0x3204;
-      v6->weapon_6[1] = (8 * WeaponId2ChargeNum(v7, 4)) | v6->weapon_6[1] & 7;
-      v8 = cItemMgr::search(this, 0x27u);
+        PutInCase(*((uint16_t *)&v41 + 2 * i), *((uint16_t *)&v41 + 2 * i + 1), 0);
+      item = cItemMgr::search(this, ITEM_XD9);
+      id2 = item->id_0;
+      item->weapon_6[0] = 0x2114;
+      item->weapon_6[1] = (8 * WeaponId2ChargeNum(id2, 3)) | item->weapon_6[1] & 7;
+      item2 = cItemMgr::search(this, ITEM_RIOT_GUN);
+      id3 = item2->id_0;
+      item2->weapon_6[0] = 0x3204;
+      item2->weapon_6[1] = (8 * WeaponId2ChargeNum(id3, 4)) | item2->weapon_6[1] & 7;
+      pItem = cItemMgr::search(this, ITEM_XD9);
       goto LABEL_28;
     case 2:
-      cItemMgr::dump(this, 0x7Cu);
-      cItemMgr::dump(this, 0x7Du);
-      cItemMgr::dump(this, 0x7Eu);
-      cItemMgr::dump(this, 0x7Fu);
-      cItemMgr::get(this, 0x7Cu, 0);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_S);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_M);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_L);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_O);
+      cItemMgr::get(this, ITEM_ATTACHE_CASE_S, 0);
       v35 = 0x10021;
       v36 = 0x10030;
       v37 = 0x1002F;
@@ -4082,28 +4182,28 @@ int8_t __thiscall cItemMgr::set_char(cItemMgr *this, int no)
       v44 = 0x10002;
       v45 = 0x10005;
       for ( j = 0; j < 0xB; ++j )
-        PutInCase(*((_WORD *)&v35 + 2 * j), *((_WORD *)&v35 + 2 * j + 1), 0);
-      v10 = cItemMgr::search(this, 0x21u);
-      v11 = v10->id_0;
-      v10->weapon_6[0] = 0x3126;
-      v10->weapon_6[1] = v10->weapon_6[1] & 7 | (8 * WeaponId2ChargeNum(v11, 4));
-      v12 = cItemMgr::search(this, 0x30u);
-      v13 = v12->id_0;
-      v12->weapon_6[0] = 0x2104;
-      v12->weapon_6[1] = v12->weapon_6[1] & 7 | (8 * WeaponId2ChargeNum(v13, 3));
-      v14 = cItemMgr::search(this, 0x2Fu);
-      v14->weapon_6[0] = 0x1115;
-      v14->weapon_6[1] = v14->weapon_6[1] & 7 | (8 * WeaponId2ChargeNum(v14->id_0, 2));
-      m_array_num_1C = this->m_array_num_1C;
+        PutInCase(*((uint16_t *)&v35 + 2 * j), *((uint16_t *)&v35 + 2 * j + 1), 0);
+      item3 = cItemMgr::search(this, ITEM_FN57);
+      id4 = item3->id_0;
+      item3->weapon_6[0] = 0x3126;
+      item3->weapon_6[1] = item3->weapon_6[1] & 7 | (8 * WeaponId2ChargeNum(id4, 4));
+      item4 = cItemMgr::search(this, ITEM_STYER);
+      id5 = item4->id_0;
+      item4->weapon_6[0] = 0x2104;
+      item4->weapon_6[1] = item4->weapon_6[1] & 7 | (8 * WeaponId2ChargeNum(id5, 3));
+      item5 = cItemMgr::search(this, ITEM_HK_SNIPER);
+      item5->weapon_6[0] = 0x1115;
+      item5->weapon_6[1] = item5->weapon_6[1] & 7 | (8 * WeaponId2ChargeNum(item5->id_0, 2));
+      array_num = this->m_array_num_1C;
       v16 = 0;
-      if ( m_array_num_1C <= 0 )
+      if ( array_num <= 0 )
         goto LABEL_11;
-      m_pItem_14 = this->m_pItem_14;
-      while ( v14 != m_pItem_14 )
+      pItem2 = this->m_pItem_14;
+      while ( item5 != pItem2 )
       {
         ++v16;
-        ++m_pItem_14;
-        if ( v16 >= m_array_num_1C )
+        ++pItem2;
+        if ( v16 >= array_num )
         {
 LABEL_11:
           v18 = 0xFFFF;
@@ -4112,16 +4212,16 @@ LABEL_11:
       }
       v18 = v16;
 LABEL_12:
-      cItemMgr::search(this, 0x45u)->weapon_6[1] = v18;
-      cItemMgr::search(this, 0x45u)->weapon_6[0] = 1;
-      v8 = cItemMgr::search(this, 0x21u);
+      cItemMgr::search(this, ITEM_SCOPE_HK_SNIPER)->weapon_6[1] = v18;
+      cItemMgr::search(this, ITEM_SCOPE_HK_SNIPER)->weapon_6[0] = 1;
+      pItem = cItemMgr::search(this, ITEM_FN57);
       goto LABEL_28;
     case 3:
-      cItemMgr::dump(this, 0x7Cu);
-      cItemMgr::dump(this, 0x7Du);
-      cItemMgr::dump(this, 0x7Eu);
-      cItemMgr::dump(this, 0x7Fu);
-      cItemMgr::get(this, 0x7Cu, 0);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_S);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_M);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_L);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_O);
+      cItemMgr::get(this, ITEM_ATTACHE_CASE_S, 0);
       v40 = byte_F3E4 + 0xC50;
       v41 = 0x320020;
       v42 = 0x10001;
@@ -4129,19 +4229,19 @@ LABEL_12:
       v44 = 0x10001;
       v45 = 0x10005;
       for ( k = 0; k < 6; ++k )
-        PutInCase(*((_WORD *)&v40 + 2 * k), *((_WORD *)&v40 + 2 * k + 1), 0);
-      v20 = cItemMgr::search(this, 0x3Eu);
-      v21 = v20->id_0;
-      v20->weapon_6[0] = 0x2204;
-      v20->weapon_6[1] = v20->weapon_6[1] & 7 | (8 * WeaponId2ChargeNum(v21, 3));
-      v8 = cItemMgr::search(this, 0x3Eu);
+        PutInCase(*((uint16_t *)&v40 + 2 * k), *((uint16_t *)&v40 + 2 * k + 1), 0);
+      item6 = cItemMgr::search(this, ITEM_KRAUSER_MACHINE_GUN);
+      id6 = item6->id_0;
+      item6->weapon_6[0] = 0x2204;
+      item6->weapon_6[1] = item6->weapon_6[1] & 7 | (8 * WeaponId2ChargeNum(id6, 3));
+      pItem = cItemMgr::search(this, ITEM_KRAUSER_MACHINE_GUN);
       goto LABEL_28;
     case 4:
-      cItemMgr::dump(this, 0x7Cu);
-      cItemMgr::dump(this, 0x7Du);
-      cItemMgr::dump(this, 0x7Eu);
-      cItemMgr::dump(this, 0x7Fu);
-      cItemMgr::get(this, 0x7Cu, 0);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_S);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_M);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_L);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_O);
+      cItemMgr::get(this, ITEM_ATTACHE_CASE_S, 0);
       v39 = 0x10052;
       v40 = &loc_13FFAE + 4;
       v41 = 0xA0072;
@@ -4150,15 +4250,15 @@ LABEL_12:
       v44 = 0x1000E;
       v45 = 0x10005;
       for ( m = 0; m < 7; ++m )
-        PutInCase(*((_WORD *)&v39 + 2 * m), *((_WORD *)&v39 + 2 * m + 1), 0);
-      v8 = cItemMgr::search(this, 0x52u);
+        PutInCase(*((uint16_t *)&v39 + 2 * m), *((uint16_t *)&v39 + 2 * m + 1), 0);
+      pItem = cItemMgr::search(this, ITEM_KRAUSER_BOW);
       goto LABEL_28;
     case 5:
-      cItemMgr::dump(this, 0x7Cu);
-      cItemMgr::dump(this, 0x7Du);
-      cItemMgr::dump(this, 0x7Eu);
-      cItemMgr::dump(this, 0x7Fu);
-      cItemMgr::get(this, 0x7Cu, 0);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_S);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_M);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_L);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_O);
+      cItemMgr::get(this, ITEM_ATTACHE_CASE_S, 0);
       v34[0] = 0x10023;
       v34[1] = 0x1002A;
       v35 = 0x1002F;
@@ -4174,24 +4274,24 @@ LABEL_12:
       v45 = 0x10005;
       for ( n = 0; n < 0xD; ++n )
         PutInCase(v34[n], HIWORD(v34[n]), 0);
-      v24 = cItemMgr::search(this, 0x23u);
-      v25 = v24->id_0;
-      v24->weapon_6[0] = 0x5226;
-      v24->weapon_6[1] = v24->weapon_6[1] & 7 | (8 * WeaponId2ChargeNum(v25, 6));
-      v26 = this->m_array_num_1C;
+      item7 = cItemMgr::search(this, ITEM_RUGER);
+      id7 = item7->id_0;
+      item7->weapon_6[0] = 0x5226;
+      item7->weapon_6[1] = item7->weapon_6[1] & 7 | (8 * WeaponId2ChargeNum(id7, 6));
+      array_num2 = this->m_array_num_1C;
       v27 = 0;
-      if ( v26 <= 0 )
+      if ( array_num2 <= 0 )
         goto LABEL_26;
-      v28 = this->m_pItem_14;
+      pItem3 = this->m_pItem_14;
       break;
     default:
       return 0;
   }
-  while ( v24 != v28 )
+  while ( item7 != pItem3 )
   {
     ++v27;
-    ++v28;
-    if ( v27 >= v26 )
+    ++pItem3;
+    if ( v27 >= array_num2 )
     {
 LABEL_26:
       v29 = 0xFFFF;
@@ -4200,18 +4300,18 @@ LABEL_26:
   }
   v29 = v27;
 LABEL_27:
-  cItemMgr::search(this, 0x3Fu)->weapon_6[1] = v29;
-  cItemMgr::search(this, 0x3Fu)->weapon_6[0] = 1;
-  v30 = cItemMgr::search(this, 0x2Au);
-  v31 = v30->id_0;
-  v30->weapon_6[0] = 0x1101;
-  v30->weapon_6[1] = v30->weapon_6[1] & 7 | (8 * WeaponId2ChargeNum(v31, 2));
-  v32 = cItemMgr::search(this, 0x2Fu);
-  v32->weapon_6[0] = 0x5115;
-  v32->weapon_6[1] = v32->weapon_6[1] & 7 | (8 * WeaponId2ChargeNum(0x2Fu, 6));
-  v8 = cItemMgr::search(this, 0x23u);
+  cItemMgr::search(this, ITEM_SILENCER_9MM)->weapon_6[1] = v29;
+  cItemMgr::search(this, ITEM_SILENCER_9MM)->weapon_6[0] = 1;
+  item8 = cItemMgr::search(this, ITEM_GOV);
+  id8 = item8->id_0;
+  item8->weapon_6[0] = 0x1101;
+  item8->weapon_6[1] = item8->weapon_6[1] & 7 | (8 * WeaponId2ChargeNum(id8, 2));
+  item9 = cItemMgr::search(this, ITEM_HK_SNIPER);
+  item9->weapon_6[0] = 0x5115;
+  item9->weapon_6[1] = item9->weapon_6[1] & 7 | (8 * WeaponId2ChargeNum(ITEM_HK_SNIPER, 6));
+  pItem = cItemMgr::search(this, ITEM_RUGER);
 LABEL_28:
-  cItemMgr::arm(this, v8);
+  cItemMgr::arm(this, pItem);
   return 0;
 }
 
@@ -4220,120 +4320,121 @@ LABEL_28:
 // FO: 0x00308D20 | RVA: 0x00309920 | VA: 0x00709920 | address: VERIFIED
 // 1.1.0 FO: 0x00309740 | RVA: 0x0030A340 | VA: 0x0070A340 | code: same
 // called by: cItemMgr::setUp
+// call: __thiscall
 //======================================================================
-int8_t __thiscall cItemMgr::set_stage1(cItemMgr *this, int no)
+int8_t cItemMgr::set_stage1(cItemMgr *this, int no)
 {
-  int8_t result; // al
-  cItem *v4; // eax
-  uint16_t v5; // cx
-  cItem *v6; // eax
-  uint16_t v7; // cx
-  cItem *v8; // eax
-  uint16_t v9; // cx
-  cItem *v10; // eax
-  uint16_t v11; // cx
-  int j; // edi
-  cItem *v13; // edi
-  cItem *v14; // edi
-  int v15; // eax
-  int v16; // ecx
-  cItem *v17; // edx
-  uint16_t v18; // di
-  cItem *v19; // edi
-  cItem *v20; // eax
-  int v21; // ecx
-  cItem *v22; // eax
-  uint16_t num_2; // cx
-  cItem *v24; // eax
-  uint16_t v25; // cx
-  cItem *v26; // eax
-  uint16_t v27; // cx
-  cItem *v28; // eax
-  uint16_t v29; // cx
-  int i; // edi
-  cItem *v31; // edi
-  cItem *v32; // edi
-  int m_array_num_1C; // ecx
-  int v34; // eax
-  cItem *m_pItem_14; // edx
-  uint16_t v36; // di
-  cItem *v37; // eax
-  int v38; // ecx
-  cItem *v39; // eax
-  uint16_t v40; // cx
-  cItem *v41; // eax
-  uint16_t v42; // cx
-  cItem *v43; // eax
-  uint16_t v44; // cx
-  cItem *v45; // eax
-  uint16_t v46; // cx
-  int k; // edi
-  cItem *v48; // eax
-  int v49; // ecx
-  int v50; // [esp+Ch] [ebp-58h]
-  int v51; // [esp+10h] [ebp-54h]
-  int v52; // [esp+14h] [ebp-50h]
-  int v53; // [esp+18h] [ebp-4Ch]
-  int v54; // [esp+1Ch] [ebp-48h]
-  int v55; // [esp+20h] [ebp-44h]
-  int v56; // [esp+24h] [ebp-40h]
-  int v57; // [esp+28h] [ebp-3Ch]
-  void *v58; // [esp+2Ch] [ebp-38h]
-  void *v59; // [esp+30h] [ebp-34h]
-  int v60; // [esp+34h] [ebp-30h]
-  int v61; // [esp+38h] [ebp-2Ch]
-  int v62; // [esp+3Ch] [ebp-28h]
-  int v63; // [esp+40h] [ebp-24h]
-  int v64; // [esp+44h] [ebp-20h]
-  int v65; // [esp+48h] [ebp-1Ch]
-  int v66; // [esp+4Ch] [ebp-18h]
-  int v67; // [esp+50h] [ebp-14h]
-  int v68; // [esp+54h] [ebp-10h]
-  int v69; // [esp+58h] [ebp-Ch]
-  int v70; // [esp+5Ch] [ebp-8h]
+  int8_t result;
+  cItem *item;
+  uint16_t num2;
+  cItem *item2;
+  uint16_t num3;
+  cItem *item3;
+  uint16_t num4;
+  cItem *item4;
+  uint16_t num5;
+  int j;
+  cItem *item5;
+  cItem *item6;
+  int array_num;
+  int v16;
+  cItem *pItem;
+  uint16_t v18;
+  cItem *item7;
+  cItem *pItem2;
+  int v21;
+  cItem *item8;
+  uint16_t num6;
+  cItem *item9;
+  uint16_t num7;
+  cItem *item10;
+  uint16_t num8;
+  cItem *item11;
+  uint16_t num9;
+  int i;
+  cItem *item12;
+  cItem *item13;
+  int array_num2;
+  int v34;
+  cItem *pItem3;
+  uint16_t v36;
+  cItem *pItem4;
+  int v38;
+  cItem *item14;
+  uint16_t num10;
+  cItem *item15;
+  uint16_t num11;
+  cItem *item16;
+  uint16_t num12;
+  cItem *item17;
+  uint16_t num13;
+  int k;
+  cItem *pItem5;
+  int v49;
+  int v50;
+  int v51;
+  int v52;
+  int v53;
+  int v54;
+  int v55;
+  int v56;
+  int v57;
+  void *v58;
+  void *v59;
+  int v60;
+  int v61;
+  int v62;
+  int v63;
+  int v64;
+  int v65;
+  int v66;
+  int v67;
+  int v68;
+  int v69;
+  int v70;
 
   result = 0;
   if ( no )
   {
     if ( no == 1 )
     {
-      v22 = cItemMgr::search(this, 0x7Cu);
-      if ( v22 )
+      item8 = cItemMgr::search(this, ITEM_ATTACHE_CASE_S);
+      if ( item8 )
       {
-        num_2 = v22->num_2;
-        if ( num_2 )
-          v22->num_2 = num_2 - 1;
-        if ( !v22->num_2 )
-          cItemMgr::erase(this, v22);
+        num6 = item8->num_2;
+        if ( num6 )
+          item8->num_2 = num6 - 1;
+        if ( !item8->num_2 )
+          cItemMgr::erase(this, item8);
       }
-      v24 = cItemMgr::search(this, 0x7Du);
-      if ( v24 )
+      item9 = cItemMgr::search(this, ITEM_ATTACHE_CASE_M);
+      if ( item9 )
       {
-        v25 = v24->num_2;
-        if ( v25 )
-          v24->num_2 = v25 - 1;
-        if ( !v24->num_2 )
-          cItemMgr::erase(this, v24);
+        num7 = item9->num_2;
+        if ( num7 )
+          item9->num_2 = num7 - 1;
+        if ( !item9->num_2 )
+          cItemMgr::erase(this, item9);
       }
-      v26 = cItemMgr::search(this, 0x7Eu);
-      if ( v26 )
+      item10 = cItemMgr::search(this, ITEM_ATTACHE_CASE_L);
+      if ( item10 )
       {
-        v27 = v26->num_2;
-        if ( v27 )
-          v26->num_2 = v27 - 1;
-        if ( !v26->num_2 )
-          cItemMgr::erase(this, v26);
+        num8 = item10->num_2;
+        if ( num8 )
+          item10->num_2 = num8 - 1;
+        if ( !item10->num_2 )
+          cItemMgr::erase(this, item10);
       }
-      v28 = cItemMgr::search(this, 0x7Fu);
-      if ( v28 )
+      item11 = cItemMgr::search(this, ITEM_ATTACHE_CASE_O);
+      if ( item11 )
       {
-        v29 = v28->num_2;
-        if ( v29 )
-          v28->num_2 = v29 - 1;
-        if ( !v28->num_2 )
-          cItemMgr::erase(this, v28);
+        num9 = item11->num_2;
+        if ( num9 )
+          item11->num_2 = num9 - 1;
+        if ( !item11->num_2 )
+          cItemMgr::erase(this, item11);
       }
-      cItemMgr::get(this, 0x7Du, 0);
+      cItemMgr::get(this, ITEM_ATTACHE_CASE_M, 0);
       v50 = 0x10025;
       v51 = 0x1002C;
       v52 = 0x1002E;
@@ -4356,95 +4457,95 @@ int8_t __thiscall cItemMgr::set_stage1(cItemMgr *this, int no)
       v69 = 0x10015;
       v70 = 0x10005;
       for ( i = 0; i < 0x15; ++i )
-        PutInCase(*((_WORD *)&v50 + 2 * i), *((_WORD *)&v50 + 2 * i + 1), 1u);
-      v31 = cItemMgr::search(this, 0x2Cu);
-      v31->weapon_6[0] = v31->weapon_6[0] & 0xFF0 | 0x1002;
-      v31->weapon_6[1] = (8 * WeaponId2ChargeNum(0x2Cu, 2)) | v31->weapon_6[1] & 7;
-      v32 = cItemMgr::search(this, 0x2Eu);
-      v32->weapon_6[0] = v32->weapon_6[0] & 0xFFF | 0x2000;
-      v32->weapon_6[1] = (8 * WeaponId2ChargeNum(0x2Eu, 3)) | v32->weapon_6[1] & 7;
-      m_array_num_1C = this->m_array_num_1C;
+        PutInCase(*((uint16_t *)&v50 + 2 * i), *((uint16_t *)&v50 + 2 * i + 1), 1u);
+      item12 = cItemMgr::search(this, ITEM_SHOTGUN);
+      item12->weapon_6[0] = item12->weapon_6[0] & 0xFF0 | 0x1002;
+      item12->weapon_6[1] = (8 * WeaponId2ChargeNum(ITEM_SHOTGUN, 2)) | item12->weapon_6[1] & 7;
+      item13 = cItemMgr::search(this, ITEM_S_FIELD);
+      item13->weapon_6[0] = item13->weapon_6[0] & 0xFFF | 0x2000;
+      item13->weapon_6[1] = (8 * WeaponId2ChargeNum(ITEM_S_FIELD, 3)) | item13->weapon_6[1] & 7;
+      array_num2 = this->m_array_num_1C;
       v34 = 0;
-      if ( m_array_num_1C <= 0 )
+      if ( array_num2 <= 0 )
       {
 LABEL_65:
         v36 = 0xFFFF;
       }
       else
       {
-        m_pItem_14 = this->m_pItem_14;
-        while ( v32 != m_pItem_14 )
+        pItem3 = this->m_pItem_14;
+        while ( item13 != pItem3 )
         {
           ++v34;
-          ++m_pItem_14;
-          if ( v34 >= m_array_num_1C )
+          ++pItem3;
+          if ( v34 >= array_num2 )
             goto LABEL_65;
         }
         v36 = v34;
       }
-      cItemMgr::search(this, 0x44u)->weapon_6[1] = v36;
-      cItemMgr::search(this, 0x44u)->weapon_6[0] = 1;
-      v37 = ItemMgr.m_pItem_14;
+      cItemMgr::search(this, ITEM_SCOPE_SNIPER)->weapon_6[1] = v36;
+      cItemMgr::search(this, ITEM_SCOPE_SNIPER)->weapon_6[0] = 1;
+      pItem4 = ItemMgr.m_pItem_14;
       v38 = 0;
       if ( ItemMgr.m_array_num_1C <= 0 )
       {
 LABEL_71:
-        v37 = 0;
+        pItem4 = 0;
       }
       else
       {
-        while ( (v37->be_flag_4 & 1) == 0 || v37->chr_5 != ItemMgr.m_char_13 || v37->id_0 != 0x25 )
+        while ( (pItem4->be_flag_4 & 1) == 0 || pItem4->chr_5 != ItemMgr.m_char_13 || pItem4->id_0 != 0x25 )
         {
           ++v38;
-          ++v37;
+          ++pItem4;
           if ( v38 >= ItemMgr.m_array_num_1C )
             goto LABEL_71;
         }
       }
-      cItemMgr::arm(this, v37);
+      cItemMgr::arm(this, pItem4);
       pG->goldAmount_4FA8 = 0x2710;
     }
     else
     {
       if ( no != 2 )
         return result;
-      v4 = cItemMgr::search(this, 0x7Cu);
-      if ( v4 )
+      item = cItemMgr::search(this, ITEM_ATTACHE_CASE_S);
+      if ( item )
       {
-        v5 = v4->num_2;
-        if ( v5 )
-          v4->num_2 = v5 - 1;
-        if ( !v4->num_2 )
-          cItemMgr::erase(this, v4);
+        num2 = item->num_2;
+        if ( num2 )
+          item->num_2 = num2 - 1;
+        if ( !item->num_2 )
+          cItemMgr::erase(this, item);
       }
-      v6 = cItemMgr::search(this, 0x7Du);
-      if ( v6 )
+      item2 = cItemMgr::search(this, ITEM_ATTACHE_CASE_M);
+      if ( item2 )
       {
-        v7 = v6->num_2;
-        if ( v7 )
-          v6->num_2 = v7 - 1;
-        if ( !v6->num_2 )
-          cItemMgr::erase(this, v6);
+        num3 = item2->num_2;
+        if ( num3 )
+          item2->num_2 = num3 - 1;
+        if ( !item2->num_2 )
+          cItemMgr::erase(this, item2);
       }
-      v8 = cItemMgr::search(this, 0x7Eu);
-      if ( v8 )
+      item3 = cItemMgr::search(this, ITEM_ATTACHE_CASE_L);
+      if ( item3 )
       {
-        v9 = v8->num_2;
-        if ( v9 )
-          v8->num_2 = v9 - 1;
-        if ( !v8->num_2 )
-          cItemMgr::erase(this, v8);
+        num4 = item3->num_2;
+        if ( num4 )
+          item3->num_2 = num4 - 1;
+        if ( !item3->num_2 )
+          cItemMgr::erase(this, item3);
       }
-      v10 = cItemMgr::search(this, 0x7Fu);
-      if ( v10 )
+      item4 = cItemMgr::search(this, ITEM_ATTACHE_CASE_O);
+      if ( item4 )
       {
-        v11 = v10->num_2;
-        if ( v11 )
-          v10->num_2 = v11 - 1;
-        if ( !v10->num_2 )
-          cItemMgr::erase(this, v10);
+        num5 = item4->num_2;
+        if ( num5 )
+          item4->num_2 = num5 - 1;
+        if ( !item4->num_2 )
+          cItemMgr::erase(this, item4);
       }
-      cItemMgr::get(this, 0x7Du, 0);
+      cItemMgr::get(this, ITEM_ATTACHE_CASE_M, 0);
       v51 = 0x10025;
       v52 = 0x1002C;
       v53 = 0x1002E;
@@ -4466,97 +4567,97 @@ LABEL_71:
       v69 = 0x10015;
       v70 = 0x10015;
       for ( j = 0; j < 0x14; ++j )
-        PutInCase(*((_WORD *)&v51 + 2 * j), *((_WORD *)&v51 + 2 * j + 1), 1u);
-      v13 = cItemMgr::search(this, 0x2Cu);
-      v13->weapon_6[0] = v13->weapon_6[0] & 0xFF0 | 0x1002;
-      v13->weapon_6[1] = (8 * WeaponId2ChargeNum(0x2Cu, 2)) | v13->weapon_6[1] & 7;
-      v14 = cItemMgr::search(this, 0x2Eu);
-      v14->weapon_6[0] = v14->weapon_6[0] & 0xFFF | 0x2000;
-      v14->weapon_6[1] = (8 * WeaponId2ChargeNum(0x2Eu, 3)) | v14->weapon_6[1] & 7;
-      v15 = this->m_array_num_1C;
+        PutInCase(*((uint16_t *)&v51 + 2 * j), *((uint16_t *)&v51 + 2 * j + 1), 1u);
+      item5 = cItemMgr::search(this, ITEM_SHOTGUN);
+      item5->weapon_6[0] = item5->weapon_6[0] & 0xFF0 | 0x1002;
+      item5->weapon_6[1] = (8 * WeaponId2ChargeNum(ITEM_SHOTGUN, 2)) | item5->weapon_6[1] & 7;
+      item6 = cItemMgr::search(this, ITEM_S_FIELD);
+      item6->weapon_6[0] = item6->weapon_6[0] & 0xFFF | 0x2000;
+      item6->weapon_6[1] = (8 * WeaponId2ChargeNum(ITEM_S_FIELD, 3)) | item6->weapon_6[1] & 7;
+      array_num = this->m_array_num_1C;
       v16 = 0;
-      if ( v15 <= 0 )
+      if ( array_num <= 0 )
       {
 LABEL_30:
         v18 = 0xFFFF;
       }
       else
       {
-        v17 = this->m_pItem_14;
-        while ( v14 != v17 )
+        pItem = this->m_pItem_14;
+        while ( item6 != pItem )
         {
           ++v16;
-          ++v17;
-          if ( v16 >= v15 )
+          ++pItem;
+          if ( v16 >= array_num )
             goto LABEL_30;
         }
         v18 = v16;
       }
-      cItemMgr::search(this, 0x44u)->weapon_6[1] = v18;
-      cItemMgr::search(this, 0x44u)->weapon_6[0] = 1;
-      v19 = cItemMgr::search(this, 0x25u);
-      v19->weapon_6[0] = 0x3112;
-      v19->weapon_6[1] = (8 * WeaponId2ChargeNum(0x25u, 4)) | v19->weapon_6[1] & 7;
-      v20 = ItemMgr.m_pItem_14;
+      cItemMgr::search(this, ITEM_SCOPE_SNIPER)->weapon_6[1] = v18;
+      cItemMgr::search(this, ITEM_SCOPE_SNIPER)->weapon_6[0] = 1;
+      item7 = cItemMgr::search(this, ITEM_MAUSER);
+      item7->weapon_6[0] = 0x3112;
+      item7->weapon_6[1] = (8 * WeaponId2ChargeNum(ITEM_MAUSER, 4)) | item7->weapon_6[1] & 7;
+      pItem2 = ItemMgr.m_pItem_14;
       v21 = 0;
       if ( ItemMgr.m_array_num_1C <= 0 )
       {
 LABEL_36:
-        v20 = 0;
+        pItem2 = 0;
       }
       else
       {
-        while ( (v20->be_flag_4 & 1) == 0 || v20->chr_5 != ItemMgr.m_char_13 || v20->id_0 != 0x25 )
+        while ( (pItem2->be_flag_4 & 1) == 0 || pItem2->chr_5 != ItemMgr.m_char_13 || pItem2->id_0 != 0x25 )
         {
           ++v21;
-          ++v20;
+          ++pItem2;
           if ( v21 >= ItemMgr.m_array_num_1C )
             goto LABEL_36;
         }
       }
-      cItemMgr::arm(this, v20);
+      cItemMgr::arm(this, pItem2);
       pG->goldAmount_4FA8 = 0x2710;
     }
   }
   else
   {
-    v39 = cItemMgr::search(this, 0x7Cu);
-    if ( v39 )
+    item14 = cItemMgr::search(this, ITEM_ATTACHE_CASE_S);
+    if ( item14 )
     {
-      v40 = v39->num_2;
-      if ( v40 )
-        v39->num_2 = v40 - 1;
-      if ( !v39->num_2 )
-        cItemMgr::erase(this, v39);
+      num10 = item14->num_2;
+      if ( num10 )
+        item14->num_2 = num10 - 1;
+      if ( !item14->num_2 )
+        cItemMgr::erase(this, item14);
     }
-    v41 = cItemMgr::search(this, 0x7Du);
-    if ( v41 )
+    item15 = cItemMgr::search(this, ITEM_ATTACHE_CASE_M);
+    if ( item15 )
     {
-      v42 = v41->num_2;
-      if ( v42 )
-        v41->num_2 = v42 - 1;
-      if ( !v41->num_2 )
-        cItemMgr::erase(this, v41);
+      num11 = item15->num_2;
+      if ( num11 )
+        item15->num_2 = num11 - 1;
+      if ( !item15->num_2 )
+        cItemMgr::erase(this, item15);
     }
-    v43 = cItemMgr::search(this, 0x7Eu);
-    if ( v43 )
+    item16 = cItemMgr::search(this, ITEM_ATTACHE_CASE_L);
+    if ( item16 )
     {
-      v44 = v43->num_2;
-      if ( v44 )
-        v43->num_2 = v44 - 1;
-      if ( !v43->num_2 )
-        cItemMgr::erase(this, v43);
+      num12 = item16->num_2;
+      if ( num12 )
+        item16->num_2 = num12 - 1;
+      if ( !item16->num_2 )
+        cItemMgr::erase(this, item16);
     }
-    v45 = cItemMgr::search(this, 0x7Fu);
-    if ( v45 )
+    item17 = cItemMgr::search(this, ITEM_ATTACHE_CASE_O);
+    if ( item17 )
     {
-      v46 = v45->num_2;
-      if ( v46 )
-        v45->num_2 = v46 - 1;
-      if ( !v45->num_2 )
-        cItemMgr::erase(this, v45);
+      num13 = item17->num_2;
+      if ( num13 )
+        item17->num_2 = num13 - 1;
+      if ( !item17->num_2 )
+        cItemMgr::erase(this, item17);
     }
-    cItemMgr::get(this, 0x7Du, 0);
+    cItemMgr::get(this, ITEM_ATTACHE_CASE_M, 0);
     v52 = 0x10023;
     v53 = 0x1002C;
     v54 = 0x1002E;
@@ -4577,25 +4678,25 @@ LABEL_36:
     v69 = 0x10015;
     v70 = 0x10005;
     for ( k = 0; k < 0x13; ++k )
-      PutInCase(*((_WORD *)&v52 + 2 * k), *((_WORD *)&v52 + 2 * k + 1), 1u);
-    v48 = ItemMgr.m_pItem_14;
+      PutInCase(*((uint16_t *)&v52 + 2 * k), *((uint16_t *)&v52 + 2 * k + 1), 1u);
+    pItem5 = ItemMgr.m_pItem_14;
     v49 = 0;
     if ( ItemMgr.m_array_num_1C <= 0 )
     {
 LABEL_101:
-      v48 = 0;
+      pItem5 = 0;
     }
     else
     {
-      while ( (v48->be_flag_4 & 1) == 0 || v48->chr_5 != ItemMgr.m_char_13 || v48->id_0 != 0x23 )
+      while ( (pItem5->be_flag_4 & 1) == 0 || pItem5->chr_5 != ItemMgr.m_char_13 || pItem5->id_0 != 0x23 )
       {
         ++v49;
-        ++v48;
+        ++pItem5;
         if ( v49 >= ItemMgr.m_array_num_1C )
           goto LABEL_101;
       }
     }
-    cItemMgr::arm(this, v48);
+    cItemMgr::arm(this, pItem5);
     pG->goldAmount_4FA8 = 0;
   }
   return 1;
@@ -4606,67 +4707,68 @@ LABEL_101:
 // FO: 0x00309630 | RVA: 0x0030A230 | VA: 0x0070A230 | address: VERIFIED
 // 1.1.0 FO: 0x0030A050 | RVA: 0x0030AC50 | VA: 0x0070AC50 | code: same
 // called by: cItemMgr::setUp
+// call: __thiscall
 //======================================================================
-int8_t __thiscall cItemMgr::set_stage2(cItemMgr *this, int no)
+int8_t cItemMgr::set_stage2(cItemMgr *this, int no)
 {
-  int8_t v2; // bl
-  int i; // edi
-  cItem *v5; // edi
-  cItem *v6; // edi
-  int m_array_num_1C; // eax
-  int v8; // ecx
-  cItem *m_pItem_14; // edx
-  uint16_t v10; // di
-  cItem *v11; // edi
-  cItem *v12; // edi
-  int v13; // eax
-  int v14; // ecx
-  cItem *v15; // edx
-  uint16_t v16; // di
-  cItem *v17; // eax
-  int j; // edi
-  cItem *v19; // edi
-  cItem *v20; // edi
-  cItem *v21; // eax
-  int k; // edi
-  cItem *v23; // eax
-  cItem *v24; // edi
-  cItem *v25; // eax
-  int m; // edi
-  cItem *v27; // edi
-  ITEM_ID id_0; // cx
-  _DWORD v30[11]; // [esp+8h] [ebp-84h]
-  int v31; // [esp+34h] [ebp-58h]
-  int v32; // [esp+38h] [ebp-54h]
-  int v33; // [esp+3Ch] [ebp-50h]
-  int v34; // [esp+40h] [ebp-4Ch]
-  int v35; // [esp+44h] [ebp-48h]
-  void *v36; // [esp+48h] [ebp-44h]
-  int v37; // [esp+4Ch] [ebp-40h]
-  int v38; // [esp+50h] [ebp-3Ch]
-  int v39; // [esp+54h] [ebp-38h]
-  int v40; // [esp+58h] [ebp-34h]
-  int v41; // [esp+5Ch] [ebp-30h]
-  int v42; // [esp+60h] [ebp-2Ch]
-  int v43; // [esp+64h] [ebp-28h]
-  int v44; // [esp+68h] [ebp-24h]
-  int v45; // [esp+6Ch] [ebp-20h]
-  int v46; // [esp+70h] [ebp-1Ch]
-  int v47; // [esp+74h] [ebp-18h]
-  int v48; // [esp+78h] [ebp-14h]
-  void *v49; // [esp+7Ch] [ebp-10h]
-  int v50; // [esp+80h] [ebp-Ch]
-  int v51; // [esp+84h] [ebp-8h]
+  int8_t v2;
+  int i;
+  cItem *item;
+  cItem *item2;
+  int array_num;
+  int v8;
+  cItem *pItem;
+  uint16_t v10;
+  cItem *item3;
+  cItem *item4;
+  int array_num2;
+  int v14;
+  cItem *pItem2;
+  uint16_t v16;
+  cItem *item5;
+  int j;
+  cItem *item6;
+  cItem *item7;
+  cItem *item8;
+  int k;
+  cItem *item9;
+  cItem *item10;
+  cItem *item11;
+  int m;
+  cItem *item12;
+  ITEM_ID id2;
+  uint32_t v30[11];
+  int v31;
+  int v32;
+  int v33;
+  int v34;
+  int v35;
+  void *v36;
+  int v37;
+  int v38;
+  int v39;
+  int v40;
+  int v41;
+  int v42;
+  int v43;
+  int v44;
+  int v45;
+  int v46;
+  int v47;
+  int v48;
+  void *v49;
+  int v50;
+  int v51;
 
   v2 = 0;
   switch ( no )
   {
     case 0:
-      cItemMgr::dump(this, 0x7Cu);
-      cItemMgr::dump(this, 0x7Du);
-      cItemMgr::dump(this, 0x7Eu);
-      cItemMgr::dump(this, 0x7Fu);
-      cItemMgr::get(this, 0x7Du, 0);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_S);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_M);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_L);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_O);
+      cItemMgr::get(this, ITEM_ATTACHE_CASE_M, 0);
       v2 = 1;
       v31 = 0x10025;
       v32 = 0x10030;
@@ -4684,25 +4786,25 @@ int8_t __thiscall cItemMgr::set_stage2(cItemMgr *this, int no)
       v44 = 0x10043;
       v45 = 0x10044;
       for ( i = 0; i < 0xF; ++i )
-        PutInCase(*((_WORD *)&v31 + 2 * i), *((_WORD *)&v31 + 2 * i + 1), 1u);
-      v5 = cItemMgr::search(this, 0x25u);
-      v5->weapon_6[0] = 0x1111;
-      v5->weapon_6[1] = (8 * WeaponId2ChargeNum(0x25u, 2)) | v5->weapon_6[1] & 7;
-      v6 = cItemMgr::search(this, 0x30u);
-      v6->weapon_6[0] = 0x2202;
-      v6->weapon_6[1] = (8 * WeaponId2ChargeNum(0x30u, 3)) | v6->weapon_6[1] & 7;
-      m_array_num_1C = this->m_array_num_1C;
+        PutInCase(*((uint16_t *)&v31 + 2 * i), *((uint16_t *)&v31 + 2 * i + 1), 1u);
+      item = cItemMgr::search(this, ITEM_MAUSER);
+      item->weapon_6[0] = 0x1111;
+      item->weapon_6[1] = (8 * WeaponId2ChargeNum(ITEM_MAUSER, 2)) | item->weapon_6[1] & 7;
+      item2 = cItemMgr::search(this, ITEM_STYER);
+      item2->weapon_6[0] = 0x2202;
+      item2->weapon_6[1] = (8 * WeaponId2ChargeNum(ITEM_STYER, 3)) | item2->weapon_6[1] & 7;
+      array_num = this->m_array_num_1C;
       v8 = 0;
-      if ( m_array_num_1C <= 0 )
+      if ( array_num <= 0 )
         goto LABEL_8;
-      m_pItem_14 = this->m_pItem_14;
+      pItem = this->m_pItem_14;
       break;
     case 1:
-      cItemMgr::dump(this, 0x7Cu);
-      cItemMgr::dump(this, 0x7Du);
-      cItemMgr::dump(this, 0x7Eu);
-      cItemMgr::dump(this, 0x7Fu);
-      cItemMgr::get(this, 0x7Eu, 0);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_S);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_M);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_L);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_O);
+      cItemMgr::get(this, ITEM_ATTACHE_CASE_L, 0);
       v2 = 2;
       v30[0] = 0x10027;
       v30[1] = 0x10094;
@@ -4732,25 +4834,25 @@ int8_t __thiscall cItemMgr::set_stage2(cItemMgr *this, int no)
       v45 = 0x10015;
       for ( j = 0; j < 0x1A; ++j )
         PutInCase(v30[j], HIWORD(v30[j]), 2u);
-      v19 = cItemMgr::search(this, 0x30u);
-      v19->weapon_6[0] = 0x3204;
-      v19->weapon_6[1] = (8 * WeaponId2ChargeNum(0x30u, 4)) | v19->weapon_6[1] & 7;
-      cItemMgr::search(this, 0x27u)->weapon_6[0] = 0x3113;
-      cItemMgr::search(this, 0x2Fu)->weapon_6[0] = 0x3103;
-      v20 = cItemMgr::search(this, 0x94u);
-      v20->weapon_6[0] = 0x3103;
-      v20->weapon_6[1] = (8 * WeaponId2ChargeNum(0x94u, 4)) | v20->weapon_6[1] & 7;
-      cItemMgr::search(this, 0x29u)->weapon_6[0] = 0x2102;
-      v21 = cItemMgr::search(&ItemMgr, 0x27u);
-      cItemMgr::arm(this, v21);
+      item6 = cItemMgr::search(this, ITEM_STYER);
+      item6->weapon_6[0] = 0x3204;
+      item6->weapon_6[1] = (8 * WeaponId2ChargeNum(ITEM_STYER, 4)) | item6->weapon_6[1] & 7;
+      cItemMgr::search(this, ITEM_XD9)->weapon_6[0] = 0x3113;
+      cItemMgr::search(this, ITEM_HK_SNIPER)->weapon_6[0] = 0x3103;
+      item7 = cItemMgr::search(this, ITEM_RIOT_GUN);
+      item7->weapon_6[0] = 0x3103;
+      item7->weapon_6[1] = (8 * WeaponId2ChargeNum(ITEM_RIOT_GUN, 4)) | item7->weapon_6[1] & 7;
+      cItemMgr::search(this, ITEM_CIVILIAN)->weapon_6[0] = 0x2102;
+      item8 = cItemMgr::search(&ItemMgr, ITEM_XD9);
+      cItemMgr::arm(this, item8);
       pG->goldAmount_4FA8 = 0x4E20;
       return v2;
     case 2:
-      cItemMgr::dump(this, 0x7Cu);
-      cItemMgr::dump(this, 0x7Du);
-      cItemMgr::dump(this, 0x7Eu);
-      cItemMgr::dump(this, 0x7Fu);
-      cItemMgr::get(this, 0x7Du, 0);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_S);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_M);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_L);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_O);
+      cItemMgr::get(this, ITEM_ATTACHE_CASE_M, 0);
       v2 = 1;
       v46 = 0x1002C;
       v47 = 0x10030;
@@ -4759,20 +4861,20 @@ int8_t __thiscall cItemMgr::set_stage2(cItemMgr *this, int no)
       v50 = 0xA0018;
       v51 = 0xA0018;
       for ( k = 0; k < 6; ++k )
-        PutInCase(*((_WORD *)&v46 + 2 * k), *((_WORD *)&v46 + 2 * k + 1), 1u);
-      v23 = cItemMgr::search(this, 0x30u);
-      v23->weapon_6[0] = v23->weapon_6[0] & 0xFFF | 0x1000;
-      v24 = cItemMgr::search(this, 0x2Cu);
-      v24->weapon_6[0] = 0x4000;
-      v24->weapon_6[1] = (8 * WeaponId2ChargeNum(v24->id_0, 5)) | v24->weapon_6[1] & 7;
-      v25 = cItemMgr::search(&ItemMgr, 0x2Cu);
+        PutInCase(*((uint16_t *)&v46 + 2 * k), *((uint16_t *)&v46 + 2 * k + 1), 1u);
+      item9 = cItemMgr::search(this, ITEM_STYER);
+      item9->weapon_6[0] = item9->weapon_6[0] & 0xFFF | 0x1000;
+      item10 = cItemMgr::search(this, ITEM_SHOTGUN);
+      item10->weapon_6[0] = 0x4000;
+      item10->weapon_6[1] = (8 * WeaponId2ChargeNum(item10->id_0, 5)) | item10->weapon_6[1] & 7;
+      item11 = cItemMgr::search(&ItemMgr, ITEM_SHOTGUN);
       goto LABEL_26;
     case 3:
-      cItemMgr::dump(this, 0x7Cu);
-      cItemMgr::dump(this, 0x7Du);
-      cItemMgr::dump(this, 0x7Eu);
-      cItemMgr::dump(this, 0x7Fu);
-      cItemMgr::get(this, 0x7Du, 0);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_S);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_M);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_L);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_O);
+      cItemMgr::get(this, ITEM_ATTACHE_CASE_M, 0);
       v2 = 1;
       v47 = 0x10023;
       v48 = 0x1002E;
@@ -4780,23 +4882,23 @@ int8_t __thiscall cItemMgr::set_stage2(cItemMgr *this, int no)
       v50 = 0x320004;
       v51 = 0xA0007;
       for ( m = 0; m < 5; ++m )
-        PutInCase(*((_WORD *)&v47 + 2 * m), *((_WORD *)&v47 + 2 * m + 1), 1u);
-      v27 = cItemMgr::search(this, 0x2Eu);
-      id_0 = v27->id_0;
-      v27->weapon_6[0] = 0x4000;
-      v27->weapon_6[1] = (8 * WeaponId2ChargeNum(id_0, 5)) | v27->weapon_6[1] & 7;
-      v25 = cItemMgr::search(&ItemMgr, 0x23u);
+        PutInCase(*((uint16_t *)&v47 + 2 * m), *((uint16_t *)&v47 + 2 * m + 1), 1u);
+      item12 = cItemMgr::search(this, ITEM_S_FIELD);
+      id2 = item12->id_0;
+      item12->weapon_6[0] = 0x4000;
+      item12->weapon_6[1] = (8 * WeaponId2ChargeNum(id2, 5)) | item12->weapon_6[1] & 7;
+      item11 = cItemMgr::search(&ItemMgr, ITEM_RUGER);
 LABEL_26:
-      cItemMgr::arm(this, v25);
+      cItemMgr::arm(this, item11);
       return v2;
     default:
       return v2;
   }
-  while ( v6 != m_pItem_14 )
+  while ( item2 != pItem )
   {
     ++v8;
-    ++m_pItem_14;
-    if ( v8 >= m_array_num_1C )
+    ++pItem;
+    if ( v8 >= array_num )
     {
 LABEL_8:
       v10 = 0xFFFF;
@@ -4805,37 +4907,37 @@ LABEL_8:
   }
   v10 = v8;
 LABEL_9:
-  cItemMgr::search(this, 0x43u)->weapon_6[1] = v10;
-  cItemMgr::search(this, 0x43u)->weapon_6[0] = 1;
-  v11 = cItemMgr::search(this, 0x2Cu);
-  v11->weapon_6[0] = 0x2102;
-  v11->weapon_6[1] = (8 * WeaponId2ChargeNum(0x2Cu, 3)) | v11->weapon_6[1] & 7;
-  v12 = cItemMgr::search(this, 0x2Eu);
-  v12->weapon_6[0] = 0x2102;
-  v12->weapon_6[1] = (8 * WeaponId2ChargeNum(0x2Eu, 3)) | v12->weapon_6[1] & 7;
-  v13 = this->m_array_num_1C;
+  cItemMgr::search(this, ITEM_STOCK_STYER)->weapon_6[1] = v10;
+  cItemMgr::search(this, ITEM_STOCK_STYER)->weapon_6[0] = 1;
+  item3 = cItemMgr::search(this, ITEM_SHOTGUN);
+  item3->weapon_6[0] = 0x2102;
+  item3->weapon_6[1] = (8 * WeaponId2ChargeNum(ITEM_SHOTGUN, 3)) | item3->weapon_6[1] & 7;
+  item4 = cItemMgr::search(this, ITEM_S_FIELD);
+  item4->weapon_6[0] = 0x2102;
+  item4->weapon_6[1] = (8 * WeaponId2ChargeNum(ITEM_S_FIELD, 3)) | item4->weapon_6[1] & 7;
+  array_num2 = this->m_array_num_1C;
   v14 = 0;
-  if ( v13 <= 0 )
+  if ( array_num2 <= 0 )
   {
 LABEL_13:
     v16 = 0xFFFF;
   }
   else
   {
-    v15 = this->m_pItem_14;
-    while ( v12 != v15 )
+    pItem2 = this->m_pItem_14;
+    while ( item4 != pItem2 )
     {
       ++v14;
-      ++v15;
-      if ( v14 >= v13 )
+      ++pItem2;
+      if ( v14 >= array_num2 )
         goto LABEL_13;
     }
     v16 = v14;
   }
-  cItemMgr::search(this, 0x44u)->weapon_6[1] = v16;
-  cItemMgr::search(this, 0x44u)->weapon_6[0] = 1;
-  v17 = cItemMgr::search(&ItemMgr, 0x25u);
-  cItemMgr::arm(this, v17);
+  cItemMgr::search(this, ITEM_SCOPE_SNIPER)->weapon_6[1] = v16;
+  cItemMgr::search(this, ITEM_SCOPE_SNIPER)->weapon_6[0] = 1;
+  item5 = cItemMgr::search(&ItemMgr, ITEM_MAUSER);
+  cItemMgr::arm(this, item5);
   pG->goldAmount_4FA8 = 0x9C40;
   return v2;
 }
@@ -4845,162 +4947,163 @@ LABEL_13:
 // FO: 0x00309E00 | RVA: 0x0030AA00 | VA: 0x0070AA00 | address: VERIFIED
 // 1.1.0 FO: 0x0030A820 | RVA: 0x0030B420 | VA: 0x0070B420 | code: same
 // called by: cItemMgr::setUp
+// call: __thiscall
 //======================================================================
-int8_t __thiscall cItemMgr::set_stage3(cItemMgr *this, int no)
+int8_t cItemMgr::set_stage3(cItemMgr *this, int no)
 {
-  int8_t result; // al
-  cItem *v4; // eax
-  uint16_t num_2; // cx
-  cItem *v6; // eax
-  uint16_t v7; // cx
-  cItem *v8; // eax
-  uint16_t v9; // cx
-  cItem *v10; // eax
-  uint16_t v11; // cx
-  int i; // edi
-  int m_array_num_1C; // ecx
-  cItem *m_pItem_14; // edi
-  int v15; // eax
-  int v16; // eax
-  cItem *v17; // edi
-  int v18; // ecx
-  int v19; // eax
-  int v20; // ecx
-  cItem *v21; // edx
-  cItem *v22; // edx
-  int v23; // edi
-  int v24; // edi
-  cItem *v25; // eax
-  int v26; // ecx
-  int v27; // ecx
-  cItem *v28; // edi
-  int v29; // eax
-  int v30; // eax
-  cItem *v31; // edi
-  int v32; // ecx
-  int v33; // ecx
-  cItem *v34; // eax
-  int v35; // edi
-  cItem *v36; // edi
-  int v37; // eax
-  int v38; // ecx
-  cItem *v39; // edx
-  cItem *v40; // edx
-  int v41; // edi
-  int v42; // edi
-  cItem *v43; // eax
-  int v44; // ecx
-  cItem *v45; // eax
-  int v46; // ecx
-  cItem *v47; // eax
-  uint16_t v48; // cx
-  cItem *v49; // eax
-  uint16_t v50; // cx
-  cItem *v51; // eax
-  uint16_t v52; // cx
-  cItem *v53; // eax
-  uint16_t v54; // cx
-  int j; // edi
-  int v56; // ecx
-  cItem *v57; // edi
-  int v58; // eax
-  int v59; // eax
-  cItem *v60; // edi
-  int v61; // ecx
-  int v62; // eax
-  int v63; // ecx
-  cItem *v64; // edx
-  cItem *v65; // edx
-  int v66; // edi
-  int v67; // edi
-  cItem *v68; // eax
-  int v69; // ecx
-  int v70; // ecx
-  cItem *v71; // edi
-  int v72; // eax
-  int v73; // eax
-  cItem *v74; // edi
-  int v75; // ecx
-  int v76; // ecx
-  cItem *v77; // eax
-  int v78; // edi
-  cItem *v79; // edi
-  int v80; // eax
-  int v81; // ecx
-  cItem *v82; // edx
-  cItem *v83; // edx
-  int v84; // edi
-  int v85; // edi
-  cItem *v86; // eax
-  int v87; // ecx
-  int v88; // ecx
-  __int16 v89; // [esp+Ch] [ebp-40h]
-  __int16 v90; // [esp+Eh] [ebp-3Eh]
-  __int16 v91; // [esp+10h] [ebp-3Ch]
-  __int16 v92; // [esp+12h] [ebp-3Ah]
-  __int16 v93; // [esp+14h] [ebp-38h]
-  __int16 v94; // [esp+16h] [ebp-36h]
-  __int16 v95; // [esp+18h] [ebp-34h]
-  __int16 v96; // [esp+1Ah] [ebp-32h]
-  __int16 v97; // [esp+1Ch] [ebp-30h]
-  __int16 v98; // [esp+1Eh] [ebp-2Eh]
-  int v99; // [esp+20h] [ebp-2Ch]
-  void *v100; // [esp+24h] [ebp-28h]
-  void *v101; // [esp+28h] [ebp-24h]
-  int v102; // [esp+2Ch] [ebp-20h]
-  int v103; // [esp+30h] [ebp-1Ch]
-  int v104; // [esp+34h] [ebp-18h]
-  __int16 v105; // [esp+38h] [ebp-14h]
-  __int16 v106; // [esp+3Ah] [ebp-12h]
-  __int16 v107; // [esp+3Ch] [ebp-10h]
-  __int16 v108; // [esp+3Eh] [ebp-Eh]
-  __int16 v109; // [esp+40h] [ebp-Ch]
-  __int16 v110; // [esp+42h] [ebp-Ah]
-  __int16 v111; // [esp+44h] [ebp-8h]
-  __int16 v112; // [esp+46h] [ebp-6h]
+  int8_t result;
+  cItem *item;
+  uint16_t num2;
+  cItem *item2;
+  uint16_t num3;
+  cItem *item3;
+  uint16_t num4;
+  cItem *item4;
+  uint16_t num5;
+  int i;
+  int array_num;
+  cItem *pItem;
+  int v15;
+  int array_num2;
+  cItem *pItem2;
+  int v18;
+  int array_num3;
+  int v20;
+  cItem *pItem3;
+  cItem *pItem4;
+  int v23;
+  int array_num4;
+  cItem *pItem5;
+  int v26;
+  int array_num5;
+  cItem *pItem6;
+  int v29;
+  int array_num6;
+  cItem *pItem7;
+  int v32;
+  int array_num7;
+  cItem *pItem8;
+  int v35;
+  cItem *item5;
+  int array_num8;
+  int v38;
+  cItem *pItem9;
+  cItem *pItem10;
+  int v41;
+  int array_num9;
+  cItem *pItem11;
+  int v44;
+  cItem *pItem12;
+  int v46;
+  cItem *item6;
+  uint16_t num6;
+  cItem *item7;
+  uint16_t num7;
+  cItem *item8;
+  uint16_t num8;
+  cItem *item9;
+  uint16_t num9;
+  int j;
+  int array_num10;
+  cItem *pItem13;
+  int v58;
+  int array_num11;
+  cItem *pItem14;
+  int v61;
+  int array_num12;
+  int v63;
+  cItem *pItem15;
+  cItem *pItem16;
+  int v66;
+  int array_num13;
+  cItem *pItem17;
+  int v69;
+  int array_num14;
+  cItem *pItem18;
+  int v72;
+  int array_num15;
+  cItem *pItem19;
+  int v75;
+  int array_num16;
+  cItem *pItem20;
+  int v78;
+  cItem *item10;
+  int array_num17;
+  int v81;
+  cItem *pItem21;
+  cItem *pItem22;
+  int v84;
+  int array_num18;
+  cItem *pItem23;
+  int v87;
+  int v88;
+  int16_t v89;
+  int16_t v90;
+  int16_t v91;
+  int16_t v92;
+  int16_t v93;
+  int16_t v94;
+  int16_t v95;
+  int16_t v96;
+  int16_t v97;
+  int16_t v98;
+  int v99;
+  void *v100;
+  void *v101;
+  int v102;
+  int v103;
+  int v104;
+  int16_t v105;
+  int16_t v106;
+  int16_t v107;
+  int16_t v108;
+  int16_t v109;
+  int16_t v110;
+  int16_t v111;
+  int16_t v112;
 
   result = 0;
   if ( no )
   {
     if ( no != 1 )
       return result;
-    v4 = cItemMgr::search(this, 0x7Cu);
-    if ( v4 )
+    item = cItemMgr::search(this, ITEM_ATTACHE_CASE_S);
+    if ( item )
     {
-      num_2 = v4->num_2;
-      if ( num_2 )
-        v4->num_2 = num_2 - 1;
-      if ( !v4->num_2 )
-        cItemMgr::erase(this, v4);
+      num2 = item->num_2;
+      if ( num2 )
+        item->num_2 = num2 - 1;
+      if ( !item->num_2 )
+        cItemMgr::erase(this, item);
     }
-    v6 = cItemMgr::search(this, 0x7Du);
-    if ( v6 )
+    item2 = cItemMgr::search(this, ITEM_ATTACHE_CASE_M);
+    if ( item2 )
     {
-      v7 = v6->num_2;
-      if ( v7 )
-        v6->num_2 = v7 - 1;
-      if ( !v6->num_2 )
-        cItemMgr::erase(this, v6);
+      num3 = item2->num_2;
+      if ( num3 )
+        item2->num_2 = num3 - 1;
+      if ( !item2->num_2 )
+        cItemMgr::erase(this, item2);
     }
-    v8 = cItemMgr::search(this, 0x7Eu);
-    if ( v8 )
+    item3 = cItemMgr::search(this, ITEM_ATTACHE_CASE_L);
+    if ( item3 )
     {
-      v9 = v8->num_2;
-      if ( v9 )
-        v8->num_2 = v9 - 1;
-      if ( !v8->num_2 )
-        cItemMgr::erase(this, v8);
+      num4 = item3->num_2;
+      if ( num4 )
+        item3->num_2 = num4 - 1;
+      if ( !item3->num_2 )
+        cItemMgr::erase(this, item3);
     }
-    v10 = cItemMgr::search(this, 0x7Fu);
-    if ( v10 )
+    item4 = cItemMgr::search(this, ITEM_ATTACHE_CASE_O);
+    if ( item4 )
     {
-      v11 = v10->num_2;
-      if ( v11 )
-        v10->num_2 = v11 - 1;
-      if ( !v10->num_2 )
-        cItemMgr::erase(this, v10);
+      num5 = item4->num_2;
+      if ( num5 )
+        item4->num_2 = num5 - 1;
+      if ( !item4->num_2 )
+        cItemMgr::erase(this, item4);
     }
-    cItemMgr::get(this, 0x7Eu, 0);
+    cItemMgr::get(this, ITEM_ATTACHE_CASE_L, 0);
     v89 = 0x27;
     v90 = 1;
     v91 = 0x30;
@@ -5027,225 +5130,225 @@ int8_t __thiscall cItemMgr::set_stage3(cItemMgr *this, int no)
     v112 = 1;
     for ( i = 0; i < 0xF; ++i )
       PutInCase(*(&v89 + 2 * i), *(&v90 + 2 * i), 2u);
-    m_array_num_1C = this->m_array_num_1C;
-    m_pItem_14 = this->m_pItem_14;
+    array_num = this->m_array_num_1C;
+    pItem = this->m_pItem_14;
     v15 = 0;
-    if ( m_array_num_1C <= 0 )
+    if ( array_num <= 0 )
     {
 LABEL_30:
-      m_pItem_14 = 0;
+      pItem = 0;
     }
     else
     {
-      while ( (m_pItem_14->be_flag_4 & 1) == 0 || m_pItem_14->chr_5 != this->m_char_13 || m_pItem_14->id_0 != 0x27 )
+      while ( (pItem->be_flag_4 & 1) == 0 || pItem->chr_5 != this->m_char_13 || pItem->id_0 != 0x27 )
       {
         ++v15;
-        ++m_pItem_14;
-        if ( v15 >= m_array_num_1C )
+        ++pItem;
+        if ( v15 >= array_num )
           goto LABEL_30;
       }
     }
-    m_pItem_14->weapon_6[0] = 0x3213;
-    m_pItem_14->weapon_6[1] = m_pItem_14->weapon_6[1] & 7 | (8 * WeaponId2ChargeNum(0x27u, 4));
-    v16 = this->m_array_num_1C;
-    v17 = this->m_pItem_14;
+    pItem->weapon_6[0] = 0x3213;
+    pItem->weapon_6[1] = pItem->weapon_6[1] & 7 | (8 * WeaponId2ChargeNum(ITEM_XD9, 4));
+    array_num2 = this->m_array_num_1C;
+    pItem2 = this->m_pItem_14;
     v18 = 0;
-    if ( v16 <= 0 )
+    if ( array_num2 <= 0 )
     {
 LABEL_36:
-      v17 = 0;
+      pItem2 = 0;
     }
     else
     {
-      while ( (v17->be_flag_4 & 1) == 0 || v17->chr_5 != this->m_char_13 || v17->id_0 != 0x30 )
+      while ( (pItem2->be_flag_4 & 1) == 0 || pItem2->chr_5 != this->m_char_13 || pItem2->id_0 != 0x30 )
       {
         ++v18;
-        ++v17;
-        if ( v18 >= v16 )
+        ++pItem2;
+        if ( v18 >= array_num2 )
           goto LABEL_36;
       }
     }
-    v17->weapon_6[0] = 0x5225;
-    v17->weapon_6[1] = v17->weapon_6[1] & 7 | (8 * WeaponId2ChargeNum(0x30u, 6));
-    v19 = this->m_array_num_1C;
+    pItem2->weapon_6[0] = 0x5225;
+    pItem2->weapon_6[1] = pItem2->weapon_6[1] & 7 | (8 * WeaponId2ChargeNum(ITEM_STYER, 6));
+    array_num3 = this->m_array_num_1C;
     v20 = 0;
-    if ( v19 <= 0 )
+    if ( array_num3 <= 0 )
     {
 LABEL_41:
       LOWORD(v20) = 0xFFFF;
     }
     else
     {
-      v21 = this->m_pItem_14;
-      while ( v17 != v21 )
+      pItem3 = this->m_pItem_14;
+      while ( pItem2 != pItem3 )
       {
         ++v20;
-        ++v21;
-        if ( v20 >= v19 )
+        ++pItem3;
+        if ( v20 >= array_num3 )
           goto LABEL_41;
       }
     }
-    v22 = this->m_pItem_14;
+    pItem4 = this->m_pItem_14;
     v23 = 0;
-    if ( v19 <= 0 )
+    if ( array_num3 <= 0 )
     {
 LABEL_47:
-      v22 = 0;
+      pItem4 = 0;
     }
     else
     {
-      while ( (v22->be_flag_4 & 1) == 0 || v22->chr_5 != this->m_char_13 || v22->id_0 != 0x43 )
+      while ( (pItem4->be_flag_4 & 1) == 0 || pItem4->chr_5 != this->m_char_13 || pItem4->id_0 != 0x43 )
       {
         ++v23;
-        ++v22;
-        if ( v23 >= v19 )
+        ++pItem4;
+        if ( v23 >= array_num3 )
           goto LABEL_47;
       }
     }
-    v22->weapon_6[1] = v20;
-    v24 = this->m_array_num_1C;
-    v25 = this->m_pItem_14;
+    pItem4->weapon_6[1] = v20;
+    array_num4 = this->m_array_num_1C;
+    pItem5 = this->m_pItem_14;
     v26 = 0;
-    if ( v24 <= 0 )
+    if ( array_num4 <= 0 )
     {
 LABEL_53:
-      v25 = 0;
+      pItem5 = 0;
     }
     else
     {
-      while ( (v25->be_flag_4 & 1) == 0 || v25->chr_5 != this->m_char_13 || v25->id_0 != 0x43 )
+      while ( (pItem5->be_flag_4 & 1) == 0 || pItem5->chr_5 != this->m_char_13 || pItem5->id_0 != 0x43 )
       {
         ++v26;
-        ++v25;
-        if ( v26 >= v24 )
+        ++pItem5;
+        if ( v26 >= array_num4 )
           goto LABEL_53;
       }
     }
-    v25->weapon_6[0] = 1;
-    v27 = this->m_array_num_1C;
-    v28 = this->m_pItem_14;
+    pItem5->weapon_6[0] = 1;
+    array_num5 = this->m_array_num_1C;
+    pItem6 = this->m_pItem_14;
     v29 = 0;
-    if ( v27 <= 0 )
+    if ( array_num5 <= 0 )
     {
 LABEL_59:
-      v28 = 0;
+      pItem6 = 0;
     }
     else
     {
-      while ( (v28->be_flag_4 & 1) == 0 || v28->chr_5 != this->m_char_13 || v28->id_0 != 0x2D )
+      while ( (pItem6->be_flag_4 & 1) == 0 || pItem6->chr_5 != this->m_char_13 || pItem6->id_0 != 0x2D )
       {
         ++v29;
-        ++v28;
-        if ( v29 >= v27 )
+        ++pItem6;
+        if ( v29 >= array_num5 )
           goto LABEL_59;
       }
     }
-    v28->weapon_6[0] = 0x2102;
-    v28->weapon_6[1] = v28->weapon_6[1] & 7 | (8 * WeaponId2ChargeNum(0x2Du, 3));
-    v30 = this->m_array_num_1C;
-    v31 = this->m_pItem_14;
+    pItem6->weapon_6[0] = 0x2102;
+    pItem6->weapon_6[1] = pItem6->weapon_6[1] & 7 | (8 * WeaponId2ChargeNum(ITEM_STRIKER, 3));
+    array_num6 = this->m_array_num_1C;
+    pItem7 = this->m_pItem_14;
     v32 = 0;
-    if ( v30 <= 0 )
+    if ( array_num6 <= 0 )
     {
 LABEL_65:
-      v31 = 0;
+      pItem7 = 0;
     }
     else
     {
-      while ( (v31->be_flag_4 & 1) == 0 || v31->chr_5 != this->m_char_13 || v31->id_0 != 0x29 )
+      while ( (pItem7->be_flag_4 & 1) == 0 || pItem7->chr_5 != this->m_char_13 || pItem7->id_0 != 0x29 )
       {
         ++v32;
-        ++v31;
-        if ( v32 >= v30 )
+        ++pItem7;
+        if ( v32 >= array_num6 )
           goto LABEL_65;
       }
     }
-    v31->weapon_6[0] = 0x2204;
-    v31->weapon_6[1] = v31->weapon_6[1] & 7 | (8 * WeaponId2ChargeNum(0x29u, 3));
-    v33 = this->m_array_num_1C;
-    v34 = this->m_pItem_14;
+    pItem7->weapon_6[0] = 0x2204;
+    pItem7->weapon_6[1] = pItem7->weapon_6[1] & 7 | (8 * WeaponId2ChargeNum(ITEM_CIVILIAN, 3));
+    array_num7 = this->m_array_num_1C;
+    pItem8 = this->m_pItem_14;
     v35 = 0;
-    if ( v33 <= 0 )
+    if ( array_num7 <= 0 )
     {
 LABEL_71:
-      v36 = 0;
+      item5 = 0;
     }
     else
     {
-      while ( (v34->be_flag_4 & 1) == 0 || v34->chr_5 != this->m_char_13 || v34->id_0 != 0x2F )
+      while ( (pItem8->be_flag_4 & 1) == 0 || pItem8->chr_5 != this->m_char_13 || pItem8->id_0 != 0x2F )
       {
         ++v35;
-        ++v34;
-        if ( v35 >= v33 )
+        ++pItem8;
+        if ( v35 >= array_num7 )
           goto LABEL_71;
       }
-      v36 = v34;
+      item5 = pItem8;
     }
-    v36->weapon_6[0] = 0x4204;
-    v36->weapon_6[1] = v36->weapon_6[1] & 7 | (8 * WeaponId2ChargeNum(0x2Fu, 5));
-    v37 = this->m_array_num_1C;
+    item5->weapon_6[0] = 0x4204;
+    item5->weapon_6[1] = item5->weapon_6[1] & 7 | (8 * WeaponId2ChargeNum(ITEM_HK_SNIPER, 5));
+    array_num8 = this->m_array_num_1C;
     v38 = 0;
-    if ( v37 <= 0 )
+    if ( array_num8 <= 0 )
     {
 LABEL_76:
       LOWORD(v38) = 0xFFFF;
     }
     else
     {
-      v39 = this->m_pItem_14;
-      while ( v36 != v39 )
+      pItem9 = this->m_pItem_14;
+      while ( item5 != pItem9 )
       {
         ++v38;
-        ++v39;
-        if ( v38 >= v37 )
+        ++pItem9;
+        if ( v38 >= array_num8 )
           goto LABEL_76;
       }
     }
-    v40 = this->m_pItem_14;
+    pItem10 = this->m_pItem_14;
     v41 = 0;
-    if ( v37 <= 0 )
+    if ( array_num8 <= 0 )
     {
 LABEL_82:
-      v40 = 0;
+      pItem10 = 0;
     }
     else
     {
-      while ( (v40->be_flag_4 & 1) == 0 || v40->chr_5 != this->m_char_13 || v40->id_0 != 0xC5 )
+      while ( (pItem10->be_flag_4 & 1) == 0 || pItem10->chr_5 != this->m_char_13 || pItem10->id_0 != 0xC5 )
       {
         ++v41;
-        ++v40;
-        if ( v41 >= v37 )
+        ++pItem10;
+        if ( v41 >= array_num8 )
           goto LABEL_82;
       }
     }
-    v40->weapon_6[1] = v38;
-    v42 = this->m_array_num_1C;
-    v43 = this->m_pItem_14;
+    pItem10->weapon_6[1] = v38;
+    array_num9 = this->m_array_num_1C;
+    pItem11 = this->m_pItem_14;
     v44 = 0;
-    if ( v42 <= 0 )
+    if ( array_num9 <= 0 )
     {
 LABEL_88:
-      v43 = 0;
+      pItem11 = 0;
     }
     else
     {
-      while ( (v43->be_flag_4 & 1) == 0 || v43->chr_5 != this->m_char_13 || v43->id_0 != 0xC5 )
+      while ( (pItem11->be_flag_4 & 1) == 0 || pItem11->chr_5 != this->m_char_13 || pItem11->id_0 != 0xC5 )
       {
         ++v44;
-        ++v43;
-        if ( v44 >= v42 )
+        ++pItem11;
+        if ( v44 >= array_num9 )
           goto LABEL_88;
       }
     }
-    v43->weapon_6[0] = 1;
-    v45 = ItemMgr.m_pItem_14;
+    pItem11->weapon_6[0] = 1;
+    pItem12 = ItemMgr.m_pItem_14;
     v46 = 0;
     if ( ItemMgr.m_array_num_1C > 0 )
     {
-      while ( (v45->be_flag_4 & 1) == 0 || v45->chr_5 != ItemMgr.m_char_13 || v45->id_0 != 0x27 )
+      while ( (pItem12->be_flag_4 & 1) == 0 || pItem12->chr_5 != ItemMgr.m_char_13 || pItem12->id_0 != 0x27 )
       {
         ++v46;
-        ++v45;
+        ++pItem12;
         if ( v46 >= ItemMgr.m_array_num_1C )
           goto LABEL_189;
       }
@@ -5254,43 +5357,43 @@ LABEL_88:
   }
   else
   {
-    v47 = cItemMgr::search(this, 0x7Cu);
-    if ( v47 )
+    item6 = cItemMgr::search(this, ITEM_ATTACHE_CASE_S);
+    if ( item6 )
     {
-      v48 = v47->num_2;
-      if ( v48 )
-        v47->num_2 = v48 - 1;
-      if ( !v47->num_2 )
-        cItemMgr::erase(this, v47);
+      num6 = item6->num_2;
+      if ( num6 )
+        item6->num_2 = num6 - 1;
+      if ( !item6->num_2 )
+        cItemMgr::erase(this, item6);
     }
-    v49 = cItemMgr::search(this, 0x7Du);
-    if ( v49 )
+    item7 = cItemMgr::search(this, ITEM_ATTACHE_CASE_M);
+    if ( item7 )
     {
-      v50 = v49->num_2;
-      if ( v50 )
-        v49->num_2 = v50 - 1;
-      if ( !v49->num_2 )
-        cItemMgr::erase(this, v49);
+      num7 = item7->num_2;
+      if ( num7 )
+        item7->num_2 = num7 - 1;
+      if ( !item7->num_2 )
+        cItemMgr::erase(this, item7);
     }
-    v51 = cItemMgr::search(this, 0x7Eu);
-    if ( v51 )
+    item8 = cItemMgr::search(this, ITEM_ATTACHE_CASE_L);
+    if ( item8 )
     {
-      v52 = v51->num_2;
-      if ( v52 )
-        v51->num_2 = v52 - 1;
-      if ( !v51->num_2 )
-        cItemMgr::erase(this, v51);
+      num8 = item8->num_2;
+      if ( num8 )
+        item8->num_2 = num8 - 1;
+      if ( !item8->num_2 )
+        cItemMgr::erase(this, item8);
     }
-    v53 = cItemMgr::search(this, 0x7Fu);
-    if ( v53 )
+    item9 = cItemMgr::search(this, ITEM_ATTACHE_CASE_O);
+    if ( item9 )
     {
-      v54 = v53->num_2;
-      if ( v54 )
-        v53->num_2 = v54 - 1;
-      if ( !v53->num_2 )
-        cItemMgr::erase(this, v53);
+      num9 = item9->num_2;
+      if ( num9 )
+        item9->num_2 = num9 - 1;
+      if ( !item9->num_2 )
+        cItemMgr::erase(this, item9);
     }
-    cItemMgr::get(this, 0x7Eu, 0);
+    cItemMgr::get(this, ITEM_ATTACHE_CASE_L, 0);
     v91 = 0x27;
     v92 = 1;
     v93 = 0x30;
@@ -5315,225 +5418,225 @@ LABEL_88:
     v112 = 1;
     for ( j = 0; j < 0xE; ++j )
       PutInCase(*(&v91 + 2 * j), *(&v92 + 2 * j), 2u);
-    v56 = this->m_array_num_1C;
-    v57 = this->m_pItem_14;
+    array_num10 = this->m_array_num_1C;
+    pItem13 = this->m_pItem_14;
     v58 = 0;
-    if ( v56 <= 0 )
+    if ( array_num10 <= 0 )
     {
 LABEL_125:
-      v57 = 0;
+      pItem13 = 0;
     }
     else
     {
-      while ( (v57->be_flag_4 & 1) == 0 || v57->chr_5 != this->m_char_13 || v57->id_0 != 0x27 )
+      while ( (pItem13->be_flag_4 & 1) == 0 || pItem13->chr_5 != this->m_char_13 || pItem13->id_0 != 0x27 )
       {
         ++v58;
-        ++v57;
-        if ( v58 >= v56 )
+        ++pItem13;
+        if ( v58 >= array_num10 )
           goto LABEL_125;
       }
     }
-    v57->weapon_6[0] = 0x3213;
-    v57->weapon_6[1] = v57->weapon_6[1] & 7 | (8 * WeaponId2ChargeNum(0x27u, 4));
-    v59 = this->m_array_num_1C;
-    v60 = this->m_pItem_14;
+    pItem13->weapon_6[0] = 0x3213;
+    pItem13->weapon_6[1] = pItem13->weapon_6[1] & 7 | (8 * WeaponId2ChargeNum(ITEM_XD9, 4));
+    array_num11 = this->m_array_num_1C;
+    pItem14 = this->m_pItem_14;
     v61 = 0;
-    if ( v59 <= 0 )
+    if ( array_num11 <= 0 )
     {
 LABEL_131:
-      v60 = 0;
+      pItem14 = 0;
     }
     else
     {
-      while ( (v60->be_flag_4 & 1) == 0 || v60->chr_5 != this->m_char_13 || v60->id_0 != 0x30 )
+      while ( (pItem14->be_flag_4 & 1) == 0 || pItem14->chr_5 != this->m_char_13 || pItem14->id_0 != 0x30 )
       {
         ++v61;
-        ++v60;
-        if ( v61 >= v59 )
+        ++pItem14;
+        if ( v61 >= array_num11 )
           goto LABEL_131;
       }
     }
-    v60->weapon_6[0] = 0x5225;
-    v60->weapon_6[1] = v60->weapon_6[1] & 7 | (8 * WeaponId2ChargeNum(0x30u, 6));
-    v62 = this->m_array_num_1C;
+    pItem14->weapon_6[0] = 0x5225;
+    pItem14->weapon_6[1] = pItem14->weapon_6[1] & 7 | (8 * WeaponId2ChargeNum(ITEM_STYER, 6));
+    array_num12 = this->m_array_num_1C;
     v63 = 0;
-    if ( v62 <= 0 )
+    if ( array_num12 <= 0 )
     {
 LABEL_136:
       LOWORD(v63) = 0xFFFF;
     }
     else
     {
-      v64 = this->m_pItem_14;
-      while ( v60 != v64 )
+      pItem15 = this->m_pItem_14;
+      while ( pItem14 != pItem15 )
       {
         ++v63;
-        ++v64;
-        if ( v63 >= v62 )
+        ++pItem15;
+        if ( v63 >= array_num12 )
           goto LABEL_136;
       }
     }
-    v65 = this->m_pItem_14;
+    pItem16 = this->m_pItem_14;
     v66 = 0;
-    if ( v62 <= 0 )
+    if ( array_num12 <= 0 )
     {
 LABEL_142:
-      v65 = 0;
+      pItem16 = 0;
     }
     else
     {
-      while ( (v65->be_flag_4 & 1) == 0 || v65->chr_5 != this->m_char_13 || v65->id_0 != 0x43 )
+      while ( (pItem16->be_flag_4 & 1) == 0 || pItem16->chr_5 != this->m_char_13 || pItem16->id_0 != 0x43 )
       {
         ++v66;
-        ++v65;
-        if ( v66 >= v62 )
+        ++pItem16;
+        if ( v66 >= array_num12 )
           goto LABEL_142;
       }
     }
-    v65->weapon_6[1] = v63;
-    v67 = this->m_array_num_1C;
-    v68 = this->m_pItem_14;
+    pItem16->weapon_6[1] = v63;
+    array_num13 = this->m_array_num_1C;
+    pItem17 = this->m_pItem_14;
     v69 = 0;
-    if ( v67 <= 0 )
+    if ( array_num13 <= 0 )
     {
 LABEL_148:
-      v68 = 0;
+      pItem17 = 0;
     }
     else
     {
-      while ( (v68->be_flag_4 & 1) == 0 || v68->chr_5 != this->m_char_13 || v68->id_0 != 0x43 )
+      while ( (pItem17->be_flag_4 & 1) == 0 || pItem17->chr_5 != this->m_char_13 || pItem17->id_0 != 0x43 )
       {
         ++v69;
-        ++v68;
-        if ( v69 >= v67 )
+        ++pItem17;
+        if ( v69 >= array_num13 )
           goto LABEL_148;
       }
     }
-    v68->weapon_6[0] = 1;
-    v70 = this->m_array_num_1C;
-    v71 = this->m_pItem_14;
+    pItem17->weapon_6[0] = 1;
+    array_num14 = this->m_array_num_1C;
+    pItem18 = this->m_pItem_14;
     v72 = 0;
-    if ( v70 <= 0 )
+    if ( array_num14 <= 0 )
     {
 LABEL_154:
-      v71 = 0;
+      pItem18 = 0;
     }
     else
     {
-      while ( (v71->be_flag_4 & 1) == 0 || v71->chr_5 != this->m_char_13 || v71->id_0 != 0x2D )
+      while ( (pItem18->be_flag_4 & 1) == 0 || pItem18->chr_5 != this->m_char_13 || pItem18->id_0 != 0x2D )
       {
         ++v72;
-        ++v71;
-        if ( v72 >= v70 )
+        ++pItem18;
+        if ( v72 >= array_num14 )
           goto LABEL_154;
       }
     }
-    v71->weapon_6[0] = 0x2102;
-    v71->weapon_6[1] = v71->weapon_6[1] & 7 | (8 * WeaponId2ChargeNum(0x2Du, 3));
-    v73 = this->m_array_num_1C;
-    v74 = this->m_pItem_14;
+    pItem18->weapon_6[0] = 0x2102;
+    pItem18->weapon_6[1] = pItem18->weapon_6[1] & 7 | (8 * WeaponId2ChargeNum(ITEM_STRIKER, 3));
+    array_num15 = this->m_array_num_1C;
+    pItem19 = this->m_pItem_14;
     v75 = 0;
-    if ( v73 <= 0 )
+    if ( array_num15 <= 0 )
     {
 LABEL_160:
-      v74 = 0;
+      pItem19 = 0;
     }
     else
     {
-      while ( (v74->be_flag_4 & 1) == 0 || v74->chr_5 != this->m_char_13 || v74->id_0 != 0x29 )
+      while ( (pItem19->be_flag_4 & 1) == 0 || pItem19->chr_5 != this->m_char_13 || pItem19->id_0 != 0x29 )
       {
         ++v75;
-        ++v74;
-        if ( v75 >= v73 )
+        ++pItem19;
+        if ( v75 >= array_num15 )
           goto LABEL_160;
       }
     }
-    v74->weapon_6[0] = 0x2204;
-    v74->weapon_6[1] = v74->weapon_6[1] & 7 | (8 * WeaponId2ChargeNum(0x29u, 3));
-    v76 = this->m_array_num_1C;
-    v77 = this->m_pItem_14;
+    pItem19->weapon_6[0] = 0x2204;
+    pItem19->weapon_6[1] = pItem19->weapon_6[1] & 7 | (8 * WeaponId2ChargeNum(ITEM_CIVILIAN, 3));
+    array_num16 = this->m_array_num_1C;
+    pItem20 = this->m_pItem_14;
     v78 = 0;
-    if ( v76 <= 0 )
+    if ( array_num16 <= 0 )
     {
 LABEL_166:
-      v79 = 0;
+      item10 = 0;
     }
     else
     {
-      while ( (v77->be_flag_4 & 1) == 0 || v77->chr_5 != this->m_char_13 || v77->id_0 != 0x2F )
+      while ( (pItem20->be_flag_4 & 1) == 0 || pItem20->chr_5 != this->m_char_13 || pItem20->id_0 != 0x2F )
       {
         ++v78;
-        ++v77;
-        if ( v78 >= v76 )
+        ++pItem20;
+        if ( v78 >= array_num16 )
           goto LABEL_166;
       }
-      v79 = v77;
+      item10 = pItem20;
     }
-    v79->weapon_6[0] = 0x4204;
-    v79->weapon_6[1] = v79->weapon_6[1] & 7 | (8 * WeaponId2ChargeNum(0x2Fu, 5));
-    v80 = this->m_array_num_1C;
+    item10->weapon_6[0] = 0x4204;
+    item10->weapon_6[1] = item10->weapon_6[1] & 7 | (8 * WeaponId2ChargeNum(ITEM_HK_SNIPER, 5));
+    array_num17 = this->m_array_num_1C;
     v81 = 0;
-    if ( v80 <= 0 )
+    if ( array_num17 <= 0 )
     {
 LABEL_171:
       LOWORD(v81) = 0xFFFF;
     }
     else
     {
-      v82 = this->m_pItem_14;
-      while ( v79 != v82 )
+      pItem21 = this->m_pItem_14;
+      while ( item10 != pItem21 )
       {
         ++v81;
-        ++v82;
-        if ( v81 >= v80 )
+        ++pItem21;
+        if ( v81 >= array_num17 )
           goto LABEL_171;
       }
     }
-    v83 = this->m_pItem_14;
+    pItem22 = this->m_pItem_14;
     v84 = 0;
-    if ( v80 <= 0 )
+    if ( array_num17 <= 0 )
     {
 LABEL_177:
-      v83 = 0;
+      pItem22 = 0;
     }
     else
     {
-      while ( (v83->be_flag_4 & 1) == 0 || v83->chr_5 != this->m_char_13 || v83->id_0 != 0x45 )
+      while ( (pItem22->be_flag_4 & 1) == 0 || pItem22->chr_5 != this->m_char_13 || pItem22->id_0 != 0x45 )
       {
         ++v84;
-        ++v83;
-        if ( v84 >= v80 )
+        ++pItem22;
+        if ( v84 >= array_num17 )
           goto LABEL_177;
       }
     }
-    v83->weapon_6[1] = v81;
-    v85 = this->m_array_num_1C;
-    v86 = this->m_pItem_14;
+    pItem22->weapon_6[1] = v81;
+    array_num18 = this->m_array_num_1C;
+    pItem23 = this->m_pItem_14;
     v87 = 0;
-    if ( v85 <= 0 )
+    if ( array_num18 <= 0 )
     {
 LABEL_183:
-      v86 = 0;
+      pItem23 = 0;
     }
     else
     {
-      while ( (v86->be_flag_4 & 1) == 0 || v86->chr_5 != this->m_char_13 || v86->id_0 != 0x45 )
+      while ( (pItem23->be_flag_4 & 1) == 0 || pItem23->chr_5 != this->m_char_13 || pItem23->id_0 != 0x45 )
       {
         ++v87;
-        ++v86;
-        if ( v87 >= v85 )
+        ++pItem23;
+        if ( v87 >= array_num18 )
           goto LABEL_183;
       }
     }
-    v86->weapon_6[0] = 1;
-    v45 = ItemMgr.m_pItem_14;
+    pItem23->weapon_6[0] = 1;
+    pItem12 = ItemMgr.m_pItem_14;
     v88 = 0;
     if ( ItemMgr.m_array_num_1C > 0 )
     {
-      while ( (v45->be_flag_4 & 1) == 0 || v45->chr_5 != ItemMgr.m_char_13 || v45->id_0 != 0x27 )
+      while ( (pItem12->be_flag_4 & 1) == 0 || pItem12->chr_5 != ItemMgr.m_char_13 || pItem12->id_0 != 0x27 )
       {
         ++v88;
-        ++v45;
+        ++pItem12;
         if ( v88 >= ItemMgr.m_array_num_1C )
           goto LABEL_189;
       }
@@ -5541,9 +5644,9 @@ LABEL_183:
     }
   }
 LABEL_189:
-  v45 = 0;
+  pItem12 = 0;
 LABEL_190:
-  cItemMgr::arm(this, v45);
+  cItemMgr::arm(this, pItem12);
   result = 2;
   pG->goldAmount_4FA8 = 0x9C40;
   return result;
@@ -5554,97 +5657,99 @@ LABEL_190:
 // FO: 0x0030AAA0 | RVA: 0x0030B6A0 | VA: 0x0070B6A0 | address: VERIFIED
 // 1.1.0 FO: 0x0030B4C0 | RVA: 0x0030C0C0 | VA: 0x0070C0C0 | code: same
 // called by: R22C_WORK::weaponSelect, cItemMgr::setUp, r22c_talkWepMan
+// does: Gives the inventory used in the shooting range.
+// call: __thiscall
 //======================================================================
-int8_t __thiscall cItemMgr::set_range(cItemMgr *this, int no)
+int8_t cItemMgr::set_range(cItemMgr *this, int no)
 {
-  int8_t result; // al
-  cItem *v4; // eax
-  uint16_t num_2; // cx
-  cItem *v6; // eax
-  uint16_t v7; // cx
-  cItem *v8; // eax
-  uint16_t v9; // cx
-  cItem *v10; // eax
-  uint16_t v11; // cx
-  int i; // esi
-  int m_array_num_1C; // ecx
-  cItem *m_pItem_14; // esi
-  int v15; // eax
-  unsigned int v16; // eax
-  int v17; // eax
-  cItem *v18; // esi
-  int v19; // ecx
-  unsigned int v20; // eax
-  cItem *v21; // eax
-  int v22; // ecx
-  cItem *v23; // eax
-  uint16_t v24; // cx
-  cItem *v25; // eax
-  uint16_t v26; // cx
-  cItem *v27; // eax
-  uint16_t v28; // cx
-  cItem *v29; // eax
-  uint16_t v30; // cx
-  int j; // esi
-  int v32; // ecx
-  cItem *v33; // esi
-  int v34; // eax
-  unsigned int v35; // eax
-  int v36; // eax
-  cItem *v37; // esi
-  int v38; // ecx
-  unsigned int v39; // eax
-  int v40; // ecx
-  int v41; // [esp+Ch] [ebp-20h]
-  int v42; // [esp+10h] [ebp-1Ch]
-  int v43; // [esp+14h] [ebp-18h]
-  int v44; // [esp+18h] [ebp-14h]
-  void *v45; // [esp+1Ch] [ebp-10h]
-  int v46; // [esp+20h] [ebp-Ch]
-  int v47; // [esp+24h] [ebp-8h]
+  int8_t result;
+  cItem *item;
+  uint16_t num2;
+  cItem *item2;
+  uint16_t num3;
+  cItem *item3;
+  uint16_t num4;
+  cItem *item4;
+  uint16_t num5;
+  int i;
+  int array_num;
+  cItem *pItem;
+  int v15;
+  uint32_t weapon;
+  int array_num2;
+  cItem *pItem2;
+  int v19;
+  uint32_t weapon2;
+  cItem *pItem3;
+  int v22;
+  cItem *item5;
+  uint16_t num6;
+  cItem *item6;
+  uint16_t num7;
+  cItem *item7;
+  uint16_t num8;
+  cItem *item8;
+  uint16_t num9;
+  int j;
+  int array_num3;
+  cItem *pItem4;
+  int v34;
+  uint32_t weapon3;
+  int array_num4;
+  cItem *pItem5;
+  int v38;
+  uint32_t weapon4;
+  int v40;
+  int v41;
+  int v42;
+  int v43;
+  int v44;
+  void *v45;
+  int v46;
+  int v47;
 
   result = 0;
   if ( no )
   {
     if ( no != 1 )
       return result;
-    v4 = cItemMgr::search(this, 0x7Cu);
-    if ( v4 )
+    item = cItemMgr::search(this, ITEM_ATTACHE_CASE_S);
+    if ( item )
     {
-      num_2 = v4->num_2;
-      if ( num_2 )
-        v4->num_2 = num_2 - 1;
-      if ( !v4->num_2 )
-        cItemMgr::erase(this, v4);
+      num2 = item->num_2;
+      if ( num2 )
+        item->num_2 = num2 - 1;
+      if ( !item->num_2 )
+        cItemMgr::erase(this, item);
     }
-    v6 = cItemMgr::search(this, 0x7Du);
-    if ( v6 )
+    item2 = cItemMgr::search(this, ITEM_ATTACHE_CASE_M);
+    if ( item2 )
     {
-      v7 = v6->num_2;
-      if ( v7 )
-        v6->num_2 = v7 - 1;
-      if ( !v6->num_2 )
-        cItemMgr::erase(this, v6);
+      num3 = item2->num_2;
+      if ( num3 )
+        item2->num_2 = num3 - 1;
+      if ( !item2->num_2 )
+        cItemMgr::erase(this, item2);
     }
-    v8 = cItemMgr::search(this, 0x7Eu);
-    if ( v8 )
+    item3 = cItemMgr::search(this, ITEM_ATTACHE_CASE_L);
+    if ( item3 )
     {
-      v9 = v8->num_2;
-      if ( v9 )
-        v8->num_2 = v9 - 1;
-      if ( !v8->num_2 )
-        cItemMgr::erase(this, v8);
+      num4 = item3->num_2;
+      if ( num4 )
+        item3->num_2 = num4 - 1;
+      if ( !item3->num_2 )
+        cItemMgr::erase(this, item3);
     }
-    v10 = cItemMgr::search(this, 0x7Fu);
-    if ( v10 )
+    item4 = cItemMgr::search(this, ITEM_ATTACHE_CASE_O);
+    if ( item4 )
     {
-      v11 = v10->num_2;
-      if ( v11 )
-        v10->num_2 = v11 - 1;
-      if ( !v10->num_2 )
-        cItemMgr::erase(this, v10);
+      num5 = item4->num_2;
+      if ( num5 )
+        item4->num_2 = num5 - 1;
+      if ( !item4->num_2 )
+        cItemMgr::erase(this, item4);
     }
-    cItemMgr::get(this, 0x7Du, 0);
+    cItemMgr::get(this, ITEM_ATTACHE_CASE_M, 0);
     v41 = 0x10023;
     v42 = 0x1002E;
     v43 = 0x10001;
@@ -5653,60 +5758,60 @@ int8_t __thiscall cItemMgr::set_range(cItemMgr *this, int no)
     v46 = 0xA0007;
     v47 = 0xA0007;
     for ( i = 0; i < 7; ++i )
-      PutInCase(*((_WORD *)&v41 + 2 * i), *((_WORD *)&v41 + 2 * i + 1), 1u);
-    m_array_num_1C = this->m_array_num_1C;
-    m_pItem_14 = this->m_pItem_14;
+      PutInCase(*((uint16_t *)&v41 + 2 * i), *((uint16_t *)&v41 + 2 * i + 1), 1u);
+    array_num = this->m_array_num_1C;
+    pItem = this->m_pItem_14;
     v15 = 0;
-    if ( m_array_num_1C <= 0 )
+    if ( array_num <= 0 )
     {
 LABEL_30:
-      m_pItem_14 = 0;
+      pItem = 0;
     }
     else
     {
-      while ( (m_pItem_14->be_flag_4 & 1) == 0 || m_pItem_14->chr_5 != this->m_char_13 || m_pItem_14->id_0 != 0x23 )
+      while ( (pItem->be_flag_4 & 1) == 0 || pItem->chr_5 != this->m_char_13 || pItem->id_0 != 0x23 )
       {
         ++v15;
-        ++m_pItem_14;
-        if ( v15 >= m_array_num_1C )
+        ++pItem;
+        if ( v15 >= array_num )
           goto LABEL_30;
       }
     }
-    v16 = m_pItem_14->weapon_6[0];
-    LOWORD(v16) = m_pItem_14->weapon_6[0] & 0xF | 0x2120;
-    m_pItem_14->weapon_6[0] = v16;
-    m_pItem_14->weapon_6[1] = (8 * WeaponId2ChargeNum(0x23u, (char)(((v16 >> 0xC) & 0xF) + 1)))
-                            | m_pItem_14->weapon_6[1] & 7;
-    v17 = this->m_array_num_1C;
-    v18 = this->m_pItem_14;
+    weapon = pItem->weapon_6[0];
+    LOWORD(weapon) = pItem->weapon_6[0] & 0xF | 0x2120;
+    pItem->weapon_6[0] = weapon;
+    pItem->weapon_6[1] = (8 * WeaponId2ChargeNum(ITEM_RUGER, (char)(((weapon >> 0xC) & 0xF) + 1)))
+                            | pItem->weapon_6[1] & 7;
+    array_num2 = this->m_array_num_1C;
+    pItem2 = this->m_pItem_14;
     v19 = 0;
-    if ( v17 <= 0 )
+    if ( array_num2 <= 0 )
     {
 LABEL_36:
-      v18 = 0;
+      pItem2 = 0;
     }
     else
     {
-      while ( (v18->be_flag_4 & 1) == 0 || v18->chr_5 != this->m_char_13 || v18->id_0 != 0x2E )
+      while ( (pItem2->be_flag_4 & 1) == 0 || pItem2->chr_5 != this->m_char_13 || pItem2->id_0 != 0x2E )
       {
         ++v19;
-        ++v18;
-        if ( v19 >= v17 )
+        ++pItem2;
+        if ( v19 >= array_num2 )
           goto LABEL_36;
       }
     }
-    v20 = v18->weapon_6[0];
-    LOWORD(v20) = (unsigned __int8)v18->weapon_6[0] | 0x5100;
-    v18->weapon_6[0] = v20;
-    v18->weapon_6[1] = (8 * WeaponId2ChargeNum(0x2Eu, (char)(((v20 >> 0xC) & 0xF) + 1))) | v18->weapon_6[1] & 7;
-    v21 = ItemMgr.m_pItem_14;
+    weapon2 = pItem2->weapon_6[0];
+    LOWORD(weapon2) = (uint8_t)pItem2->weapon_6[0] | 0x5100;
+    pItem2->weapon_6[0] = weapon2;
+    pItem2->weapon_6[1] = (8 * WeaponId2ChargeNum(ITEM_S_FIELD, (char)(((weapon2 >> 0xC) & 0xF) + 1))) | pItem2->weapon_6[1] & 7;
+    pItem3 = ItemMgr.m_pItem_14;
     v22 = 0;
     if ( ItemMgr.m_array_num_1C > 0 )
     {
-      while ( (v21->be_flag_4 & 1) == 0 || v21->chr_5 != ItemMgr.m_char_13 || v21->id_0 != 0x23 )
+      while ( (pItem3->be_flag_4 & 1) == 0 || pItem3->chr_5 != ItemMgr.m_char_13 || pItem3->id_0 != 0x23 )
       {
         ++v22;
-        ++v21;
+        ++pItem3;
         if ( v22 >= ItemMgr.m_array_num_1C )
           goto LABEL_82;
       }
@@ -5715,43 +5820,43 @@ LABEL_36:
   }
   else
   {
-    v23 = cItemMgr::search(this, 0x7Cu);
-    if ( v23 )
+    item5 = cItemMgr::search(this, ITEM_ATTACHE_CASE_S);
+    if ( item5 )
     {
-      v24 = v23->num_2;
-      if ( v24 )
-        v23->num_2 = v24 - 1;
-      if ( !v23->num_2 )
-        cItemMgr::erase(this, v23);
+      num6 = item5->num_2;
+      if ( num6 )
+        item5->num_2 = num6 - 1;
+      if ( !item5->num_2 )
+        cItemMgr::erase(this, item5);
     }
-    v25 = cItemMgr::search(this, 0x7Du);
-    if ( v25 )
+    item6 = cItemMgr::search(this, ITEM_ATTACHE_CASE_M);
+    if ( item6 )
     {
-      v26 = v25->num_2;
-      if ( v26 )
-        v25->num_2 = v26 - 1;
-      if ( !v25->num_2 )
-        cItemMgr::erase(this, v25);
+      num7 = item6->num_2;
+      if ( num7 )
+        item6->num_2 = num7 - 1;
+      if ( !item6->num_2 )
+        cItemMgr::erase(this, item6);
     }
-    v27 = cItemMgr::search(this, 0x7Eu);
-    if ( v27 )
+    item7 = cItemMgr::search(this, ITEM_ATTACHE_CASE_L);
+    if ( item7 )
     {
-      v28 = v27->num_2;
-      if ( v28 )
-        v27->num_2 = v28 - 1;
-      if ( !v27->num_2 )
-        cItemMgr::erase(this, v27);
+      num8 = item7->num_2;
+      if ( num8 )
+        item7->num_2 = num8 - 1;
+      if ( !item7->num_2 )
+        cItemMgr::erase(this, item7);
     }
-    v29 = cItemMgr::search(this, 0x7Fu);
-    if ( v29 )
+    item8 = cItemMgr::search(this, ITEM_ATTACHE_CASE_O);
+    if ( item8 )
     {
-      v30 = v29->num_2;
-      if ( v30 )
-        v29->num_2 = v30 - 1;
-      if ( !v29->num_2 )
-        cItemMgr::erase(this, v29);
+      num9 = item8->num_2;
+      if ( num9 )
+        item8->num_2 = num9 - 1;
+      if ( !item8->num_2 )
+        cItemMgr::erase(this, item8);
     }
-    cItemMgr::get(this, 0x7Du, 0);
+    cItemMgr::get(this, ITEM_ATTACHE_CASE_M, 0);
     v42 = 0x1002C;
     v43 = 0x10030;
     v44 = 0x10001;
@@ -5759,59 +5864,59 @@ LABEL_36:
     v46 = 0xA0018;
     v47 = 0xA0018;
     for ( j = 0; j < 6; ++j )
-      PutInCase(*((_WORD *)&v42 + 2 * j), *((_WORD *)&v42 + 2 * j + 1), 1u);
-    v32 = this->m_array_num_1C;
-    v33 = this->m_pItem_14;
+      PutInCase(*((uint16_t *)&v42 + 2 * j), *((uint16_t *)&v42 + 2 * j + 1), 1u);
+    array_num3 = this->m_array_num_1C;
+    pItem4 = this->m_pItem_14;
     v34 = 0;
-    if ( v32 <= 0 )
+    if ( array_num3 <= 0 )
     {
 LABEL_70:
-      v33 = 0;
+      pItem4 = 0;
     }
     else
     {
-      while ( (v33->be_flag_4 & 1) == 0 || v33->chr_5 != this->m_char_13 || v33->id_0 != 0x2C )
+      while ( (pItem4->be_flag_4 & 1) == 0 || pItem4->chr_5 != this->m_char_13 || pItem4->id_0 != 0x2C )
       {
         ++v34;
-        ++v33;
-        if ( v34 >= v32 )
+        ++pItem4;
+        if ( v34 >= array_num3 )
           goto LABEL_70;
       }
     }
-    v35 = v33->weapon_6[0];
-    LOWORD(v35) = (unsigned __int8)v33->weapon_6[0] | 0x3100;
-    v33->weapon_6[0] = v35;
-    v33->weapon_6[1] = (8 * WeaponId2ChargeNum(0x2Cu, (char)(((v35 >> 0xC) & 0xF) + 1))) | v33->weapon_6[1] & 7;
-    v36 = this->m_array_num_1C;
-    v37 = this->m_pItem_14;
+    weapon3 = pItem4->weapon_6[0];
+    LOWORD(weapon3) = (uint8_t)pItem4->weapon_6[0] | 0x3100;
+    pItem4->weapon_6[0] = weapon3;
+    pItem4->weapon_6[1] = (8 * WeaponId2ChargeNum(ITEM_SHOTGUN, (char)(((weapon3 >> 0xC) & 0xF) + 1))) | pItem4->weapon_6[1] & 7;
+    array_num4 = this->m_array_num_1C;
+    pItem5 = this->m_pItem_14;
     v38 = 0;
-    if ( v36 <= 0 )
+    if ( array_num4 <= 0 )
     {
 LABEL_76:
-      v37 = 0;
+      pItem5 = 0;
     }
     else
     {
-      while ( (v37->be_flag_4 & 1) == 0 || v37->chr_5 != this->m_char_13 || v37->id_0 != 0x30 )
+      while ( (pItem5->be_flag_4 & 1) == 0 || pItem5->chr_5 != this->m_char_13 || pItem5->id_0 != 0x30 )
       {
         ++v38;
-        ++v37;
-        if ( v38 >= v36 )
+        ++pItem5;
+        if ( v38 >= array_num4 )
           goto LABEL_76;
       }
     }
-    v39 = v37->weapon_6[0];
-    LOWORD(v39) = v39 & 0xFFF | 0x1000;
-    v37->weapon_6[0] = v39;
-    v37->weapon_6[1] = (8 * WeaponId2ChargeNum(0x30u, (char)(((v39 >> 0xC) & 0xF) + 1))) | v37->weapon_6[1] & 7;
-    v21 = ItemMgr.m_pItem_14;
+    weapon4 = pItem5->weapon_6[0];
+    LOWORD(weapon4) = weapon4 & 0xFFF | 0x1000;
+    pItem5->weapon_6[0] = weapon4;
+    pItem5->weapon_6[1] = (8 * WeaponId2ChargeNum(ITEM_STYER, (char)(((weapon4 >> 0xC) & 0xF) + 1))) | pItem5->weapon_6[1] & 7;
+    pItem3 = ItemMgr.m_pItem_14;
     v40 = 0;
     if ( ItemMgr.m_array_num_1C > 0 )
     {
-      while ( (v21->be_flag_4 & 1) == 0 || v21->chr_5 != ItemMgr.m_char_13 || v21->id_0 != 0x2C )
+      while ( (pItem3->be_flag_4 & 1) == 0 || pItem3->chr_5 != ItemMgr.m_char_13 || pItem3->id_0 != 0x2C )
       {
         ++v40;
-        ++v21;
+        ++pItem3;
         if ( v40 >= ItemMgr.m_array_num_1C )
           goto LABEL_82;
       }
@@ -5819,9 +5924,9 @@ LABEL_76:
     }
   }
 LABEL_82:
-  v21 = 0;
+  pItem3 = 0;
 LABEL_83:
-  cItemMgr::arm(this, v21);
+  cItemMgr::arm(this, pItem3);
   return 1;
 }
 
@@ -5830,92 +5935,94 @@ LABEL_83:
 // FO: 0x0030B070 | RVA: 0x0030BC70 | VA: 0x0070BC70 | address: VERIFIED
 // 1.1.0 FO: 0x0030BA90 | RVA: 0x0030C690 | VA: 0x0070C690 | code: same
 // called by: cItemMgr::setUp
+// does: Gives one of the developers' test inventories.
+// call: __thiscall
 //======================================================================
-int8_t __thiscall cItemMgr::set_debug(cItemMgr *this, int no)
+int8_t cItemMgr::set_debug(cItemMgr *this, int no)
 {
-  int8_t v2; // bl
-  int i; // edi
-  cItem *v5; // eax
-  int j; // edi
-  int k; // edi
-  int m; // edi
-  int n; // edi
-  int ii; // edi
-  cItem *v11; // edi
-  int m_array_num_1C; // ecx
-  int v13; // eax
-  cItem *m_pItem_14; // edx
-  uint16_t v15; // di
-  int jj; // edi
-  int kk; // edi
-  int mm; // edi
-  int nn; // edi
-  int i1; // edi
-  int i2; // edi
-  cItem *v22; // edi
-  ITEM_ID id_0; // dx
-  cItem *v24; // edi
-  cItem *v25; // edi
-  ITEM_ID v26; // cx
-  int v27; // eax
-  int v28; // ecx
-  cItem *v29; // edx
-  uint16_t v30; // di
-  cItem *v31; // edi
-  int v33; // [esp+8h] [ebp-124h]
-  int v34; // [esp+Ch] [ebp-120h]
-  int v35; // [esp+10h] [ebp-11Ch]
-  int v36; // [esp+14h] [ebp-118h]
-  int v37; // [esp+18h] [ebp-114h]
-  int v38; // [esp+1Ch] [ebp-110h]
-  int v39; // [esp+20h] [ebp-10Ch]
-  int v40; // [esp+24h] [ebp-108h]
-  int v41; // [esp+28h] [ebp-104h]
-  void *v42; // [esp+2Ch] [ebp-100h]
-  int v43; // [esp+30h] [ebp-FCh]
-  int v44; // [esp+34h] [ebp-F8h]
-  _DWORD v45[30]; // [esp+38h] [ebp-F4h]
-  int v46; // [esp+B0h] [ebp-7Ch]
-  int v47; // [esp+B4h] [ebp-78h]
-  void *v48; // [esp+B8h] [ebp-74h]
-  int v49; // [esp+BCh] [ebp-70h]
-  int v50; // [esp+C0h] [ebp-6Ch]
-  int v51; // [esp+C4h] [ebp-68h]
-  int v52; // [esp+C8h] [ebp-64h]
-  void *v53; // [esp+CCh] [ebp-60h]
-  void *v54; // [esp+D0h] [ebp-5Ch]
-  int v55; // [esp+D4h] [ebp-58h]
-  int v56; // [esp+D8h] [ebp-54h]
-  int v57; // [esp+DCh] [ebp-50h]
-  void *v58; // [esp+E0h] [ebp-4Ch]
-  int v59; // [esp+E4h] [ebp-48h]
-  int v60; // [esp+E8h] [ebp-44h]
-  int v61; // [esp+ECh] [ebp-40h]
-  int v62; // [esp+F0h] [ebp-3Ch]
-  void *v63; // [esp+F4h] [ebp-38h]
-  int v64; // [esp+F8h] [ebp-34h]
-  int v65; // [esp+FCh] [ebp-30h]
-  int v66; // [esp+100h] [ebp-2Ch]
-  int v67; // [esp+104h] [ebp-28h]
-  void *v68; // [esp+108h] [ebp-24h]
-  int v69; // [esp+10Ch] [ebp-20h]
-  int v70; // [esp+110h] [ebp-1Ch]
-  int v71; // [esp+114h] [ebp-18h]
-  int v72; // [esp+118h] [ebp-14h]
-  void *v73; // [esp+11Ch] [ebp-10h]
-  int v74; // [esp+120h] [ebp-Ch]
-  int v75; // [esp+124h] [ebp-8h]
+  int8_t v2;
+  int i;
+  cItem *pItem;
+  int j;
+  int k;
+  int m;
+  int n;
+  int ii;
+  cItem *item;
+  int array_num;
+  int v13;
+  cItem *pItem2;
+  uint16_t v15;
+  int jj;
+  int kk;
+  int mm;
+  int nn;
+  int i1;
+  int i2;
+  cItem *item2;
+  ITEM_ID id2;
+  cItem *item3;
+  cItem *item4;
+  ITEM_ID id3;
+  int array_num2;
+  int v28;
+  cItem *pItem3;
+  uint16_t v30;
+  cItem *item5;
+  int v33;
+  int v34;
+  int v35;
+  int v36;
+  int v37;
+  int v38;
+  int v39;
+  int v40;
+  int v41;
+  void *v42;
+  int v43;
+  int v44;
+  uint32_t v45[30];
+  int v46;
+  int v47;
+  void *v48;
+  int v49;
+  int v50;
+  int v51;
+  int v52;
+  void *v53;
+  void *v54;
+  int v55;
+  int v56;
+  int v57;
+  void *v58;
+  int v59;
+  int v60;
+  int v61;
+  int v62;
+  void *v63;
+  int v64;
+  int v65;
+  int v66;
+  int v67;
+  void *v68;
+  int v69;
+  int v70;
+  int v71;
+  int v72;
+  void *v73;
+  int v74;
+  int v75;
 
   v2 = 0;
   switch ( no )
   {
     case 0:
       cItemMgr::set_game(this, 0);
-      cItemMgr::dump(this, 0x7Cu);
-      cItemMgr::dump(this, 0x7Du);
-      cItemMgr::dump(this, 0x7Eu);
-      cItemMgr::dump(this, 0x7Fu);
-      cItemMgr::get(this, 0x7Eu, 0);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_S);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_M);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_L);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_O);
+      cItemMgr::get(this, ITEM_ATTACHE_CASE_L, 0);
       v2 = 2;
       v51 = 0xF0018;
       v52 = 0xA0000;
@@ -5943,15 +6050,15 @@ int8_t __thiscall cItemMgr::set_debug(cItemMgr *this, int no)
       v74 = 0x10012;
       v75 = 0x10013;
       for ( i = 0; i < 0x19; ++i )
-        PutInCase(*((_WORD *)&v51 + 2 * i), *((_WORD *)&v51 + 2 * i + 1), 2u);
-      v5 = cItemMgr::search(&ItemMgr, 0x23u);
+        PutInCase(*((uint16_t *)&v51 + 2 * i), *((uint16_t *)&v51 + 2 * i + 1), 2u);
+      pItem = cItemMgr::search(&ItemMgr, ITEM_RUGER);
       goto LABEL_49;
     case 1:
-      cItemMgr::dump(this, 0x7Cu);
-      cItemMgr::dump(this, 0x7Du);
-      cItemMgr::dump(this, 0x7Eu);
-      cItemMgr::dump(this, 0x7Fu);
-      cItemMgr::get(this, 0x7Fu, 0);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_S);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_M);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_L);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_O);
+      cItemMgr::get(this, ITEM_ATTACHE_CASE_O, 0);
       v2 = 3;
       v48 = byte_F3E4 + 0xC37;
       v49 = 0x10030;
@@ -5982,15 +6089,15 @@ int8_t __thiscall cItemMgr::set_debug(cItemMgr *this, int no)
       v74 = 0x1000E;
       v75 = 0x1000E;
       for ( j = 0; j < 0x1C; ++j )
-        PutInCase(*((_WORD *)&v48 + 2 * j), *((_WORD *)&v48 + 2 * j + 1), 3u);
-      v5 = cItemMgr::search(&ItemMgr, 0x25u);
+        PutInCase(*((uint16_t *)&v48 + 2 * j), *((uint16_t *)&v48 + 2 * j + 1), 3u);
+      pItem = cItemMgr::search(&ItemMgr, ITEM_MAUSER);
       goto LABEL_49;
     case 2:
-      cItemMgr::dump(this, 0x7Cu);
-      cItemMgr::dump(this, 0x7Du);
-      cItemMgr::dump(this, 0x7Eu);
-      cItemMgr::dump(this, 0x7Fu);
-      cItemMgr::get(this, 0x7Eu, 0);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_S);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_M);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_L);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_O);
+      cItemMgr::get(this, ITEM_ATTACHE_CASE_L, 0);
       v2 = 2;
       v48 = byte_F3E4 + 0xC3F;
       v49 = 0x1002F;
@@ -6021,15 +6128,15 @@ int8_t __thiscall cItemMgr::set_debug(cItemMgr *this, int no)
       v74 = 0x1000E;
       v75 = 0x1000E;
       for ( k = 0; k < 0x1C; ++k )
-        PutInCase(*((_WORD *)&v48 + 2 * k), *((_WORD *)&v48 + 2 * k + 1), 2u);
-      v5 = cItemMgr::search(&ItemMgr, 0x23u);
+        PutInCase(*((uint16_t *)&v48 + 2 * k), *((uint16_t *)&v48 + 2 * k + 1), 2u);
+      pItem = cItemMgr::search(&ItemMgr, ITEM_RUGER);
       goto LABEL_49;
     case 3:
-      cItemMgr::dump(this, 0x7Cu);
-      cItemMgr::dump(this, 0x7Du);
-      cItemMgr::dump(this, 0x7Eu);
-      cItemMgr::dump(this, 0x7Fu);
-      cItemMgr::get(this, 0x7Du, 0);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_S);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_M);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_L);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_O);
+      cItemMgr::get(this, ITEM_ATTACHE_CASE_M, 0);
       v2 = 1;
       v33 = 0x10023;
       v34 = 0x10003;
@@ -6044,15 +6151,15 @@ int8_t __thiscall cItemMgr::set_debug(cItemMgr *this, int no)
       v43 = 0xA0000;
       v44 = 0xA001A;
       for ( m = 0; m < 0xC; ++m )
-        PutInCase(*((_WORD *)&v33 + 2 * m), *((_WORD *)&v33 + 2 * m + 1), 1u);
-      v5 = cItemMgr::search(&ItemMgr, 0x23u);
+        PutInCase(*((uint16_t *)&v33 + 2 * m), *((uint16_t *)&v33 + 2 * m + 1), 1u);
+      pItem = cItemMgr::search(&ItemMgr, ITEM_RUGER);
       goto LABEL_49;
     case 4:
-      cItemMgr::dump(this, 0x7Cu);
-      cItemMgr::dump(this, 0x7Du);
-      cItemMgr::dump(this, 0x7Eu);
-      cItemMgr::dump(this, 0x7Fu);
-      cItemMgr::get(this, 0x7Fu, 0);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_S);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_M);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_L);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_O);
+      cItemMgr::get(this, ITEM_ATTACHE_CASE_O, 0);
       v2 = 3;
       v35 = 0x10030;
       v36 = 0x10034;
@@ -6065,15 +6172,15 @@ int8_t __thiscall cItemMgr::set_debug(cItemMgr *this, int no)
       v43 = 0xA0018;
       v44 = 0xA0007;
       for ( n = 0; n < 0xA; ++n )
-        PutInCase(*((_WORD *)&v35 + 2 * n), *((_WORD *)&v35 + 2 * n + 1), 3u);
-      v5 = cItemMgr::search(&ItemMgr, 0x30u);
+        PutInCase(*((uint16_t *)&v35 + 2 * n), *((uint16_t *)&v35 + 2 * n + 1), 3u);
+      pItem = cItemMgr::search(&ItemMgr, ITEM_STYER);
       goto LABEL_49;
     case 5:
-      cItemMgr::dump(this, 0x7Cu);
-      cItemMgr::dump(this, 0x7Du);
-      cItemMgr::dump(this, 0x7Eu);
-      cItemMgr::dump(this, 0x7Fu);
-      cItemMgr::get(this, 0x7Fu, 0);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_S);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_M);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_L);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_O);
+      cItemMgr::get(this, ITEM_ATTACHE_CASE_O, 0);
       v2 = 3;
       v46 = 0x10036;
       v47 = 0x10017;
@@ -6106,20 +6213,20 @@ int8_t __thiscall cItemMgr::set_debug(cItemMgr *this, int no)
       v74 = 0x1000A;
       v75 = 0x1000A;
       for ( ii = 0; ii < 0x1E; ++ii )
-        PutInCase(*((_WORD *)&v46 + 2 * ii), *((_WORD *)&v46 + 2 * ii + 1), 3u);
-      v11 = cItemMgr::search(this, 0x36u);
-      v11->weapon_6[0] = 0x2102;
-      v11->weapon_6[1] = v11->weapon_6[1] & 7 | (8 * WeaponId2ChargeNum(0x36u, 3));
-      m_array_num_1C = this->m_array_num_1C;
+        PutInCase(*((uint16_t *)&v46 + 2 * ii), *((uint16_t *)&v46 + 2 * ii + 1), 3u);
+      item = cItemMgr::search(this, ITEM_MINE);
+      item->weapon_6[0] = 0x2102;
+      item->weapon_6[1] = item->weapon_6[1] & 7 | (8 * WeaponId2ChargeNum(ITEM_MINE, 3));
+      array_num = this->m_array_num_1C;
       v13 = 0;
-      if ( m_array_num_1C <= 0 )
+      if ( array_num <= 0 )
         goto LABEL_23;
-      m_pItem_14 = this->m_pItem_14;
-      while ( v11 != m_pItem_14 )
+      pItem2 = this->m_pItem_14;
+      while ( item != pItem2 )
       {
         ++v13;
-        ++m_pItem_14;
-        if ( v13 >= m_array_num_1C )
+        ++pItem2;
+        if ( v13 >= array_num )
         {
 LABEL_23:
           v15 = 0xFFFF;
@@ -6128,16 +6235,16 @@ LABEL_23:
       }
       v15 = v13;
 LABEL_24:
-      cItemMgr::search(this, 0xAAu)->weapon_6[1] = v15;
-      cItemMgr::search(this, 0xAAu)->weapon_6[0] = 1;
-      v5 = cItemMgr::search(&ItemMgr, 0x36u);
+      cItemMgr::search(this, ITEM_SCOPE_MINE)->weapon_6[1] = v15;
+      cItemMgr::search(this, ITEM_SCOPE_MINE)->weapon_6[0] = 1;
+      pItem = cItemMgr::search(&ItemMgr, ITEM_MINE);
       goto LABEL_49;
     case 6:
-      cItemMgr::dump(this, 0x7Cu);
-      cItemMgr::dump(this, 0x7Du);
-      cItemMgr::dump(this, 0x7Eu);
-      cItemMgr::dump(this, 0x7Fu);
-      cItemMgr::get(this, 0x7Cu, 0);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_S);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_M);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_L);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_O);
+      cItemMgr::get(this, ITEM_ATTACHE_CASE_S, 0);
       v2 = 0;
       v46 = 0x320004;
       v47 = 0xF0018;
@@ -6170,14 +6277,14 @@ LABEL_24:
       v74 = 0xA0007;
       v75 = 0xA0000;
       for ( jj = 0; jj < 0x1E; ++jj )
-        PutInCase(*((_WORD *)&v46 + 2 * jj), *((_WORD *)&v46 + 2 * jj + 1), 0);
+        PutInCase(*((uint16_t *)&v46 + 2 * jj), *((uint16_t *)&v46 + 2 * jj + 1), 0);
       goto LABEL_34;
     case 7:
-      cItemMgr::dump(this, 0x7Cu);
-      cItemMgr::dump(this, 0x7Du);
-      cItemMgr::dump(this, 0x7Eu);
-      cItemMgr::dump(this, 0x7Fu);
-      cItemMgr::get(this, 0x7Cu, 0);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_S);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_M);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_L);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_O);
+      cItemMgr::get(this, ITEM_ATTACHE_CASE_S, 0);
       v2 = 0;
       v46 = 0x10005;
       v47 = 0x10015;
@@ -6210,14 +6317,14 @@ LABEL_24:
       v74 = 0x10019;
       v75 = 0x10006;
       for ( kk = 0; kk < 0x1E; ++kk )
-        PutInCase(*((_WORD *)&v46 + 2 * kk), *((_WORD *)&v46 + 2 * kk + 1), 0);
+        PutInCase(*((uint16_t *)&v46 + 2 * kk), *((uint16_t *)&v46 + 2 * kk + 1), 0);
       goto LABEL_34;
     case 8:
-      cItemMgr::dump(this, 0x7Cu);
-      cItemMgr::dump(this, 0x7Du);
-      cItemMgr::dump(this, 0x7Eu);
-      cItemMgr::dump(this, 0x7Fu);
-      cItemMgr::get(this, 0x7Cu, 0);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_S);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_M);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_L);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_O);
+      cItemMgr::get(this, ITEM_ATTACHE_CASE_S, 0);
       v2 = 0;
       v46 = 0x10001;
       v47 = 0x10001;
@@ -6250,16 +6357,16 @@ LABEL_24:
       v74 = 0x1000E;
       v75 = 0x1000E;
       for ( mm = 0; mm < 0x1E; ++mm )
-        PutInCase(*((_WORD *)&v46 + 2 * mm), *((_WORD *)&v46 + 2 * mm + 1), 0);
+        PutInCase(*((uint16_t *)&v46 + 2 * mm), *((uint16_t *)&v46 + 2 * mm + 1), 0);
 LABEL_34:
       cItemMgr::arm(this, 0);
       return v2;
     case 9:
-      cItemMgr::dump(this, 0x7Cu);
-      cItemMgr::dump(this, 0x7Du);
-      cItemMgr::dump(this, 0x7Eu);
-      cItemMgr::dump(this, 0x7Fu);
-      cItemMgr::get(this, 0x7Cu, 0);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_S);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_M);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_L);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_O);
+      cItemMgr::get(this, ITEM_ATTACHE_CASE_S, 0);
       v2 = 0;
       v45[0] = 0x10008;
       v45[1] = 0x10008;
@@ -6326,11 +6433,11 @@ LABEL_34:
       cItemMgr::arm(this, 0);
       return v2;
     case 0xA:
-      cItemMgr::dump(this, 0x7Cu);
-      cItemMgr::dump(this, 0x7Du);
-      cItemMgr::dump(this, 0x7Eu);
-      cItemMgr::dump(this, 0x7Fu);
-      cItemMgr::get(this, 0x7Cu, 0);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_S);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_M);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_L);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_O);
+      cItemMgr::get(this, ITEM_ATTACHE_CASE_S, 0);
       v2 = 0;
       v34 = 0x10097;
       v35 = 0x10097;
@@ -6344,15 +6451,15 @@ LABEL_34:
       v43 = 0x10095;
       v44 = 0x10095;
       for ( i1 = 0; i1 < 0xB; ++i1 )
-        PutInCase(*((_WORD *)&v34 + 2 * i1), *((_WORD *)&v34 + 2 * i1 + 1), 0);
+        PutInCase(*((uint16_t *)&v34 + 2 * i1), *((uint16_t *)&v34 + 2 * i1 + 1), 0);
       cItemMgr::arm(this, 0);
       return v2;
     case 0xB:
-      cItemMgr::dump(this, 0x7Cu);
-      cItemMgr::dump(this, 0x7Du);
-      cItemMgr::dump(this, 0x7Eu);
-      cItemMgr::dump(this, 0x7Fu);
-      cItemMgr::get(this, 0x7Fu, 0);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_S);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_M);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_L);
+      cItemMgr::dump(this, ITEM_ATTACHE_CASE_O);
+      cItemMgr::get(this, ITEM_ATTACHE_CASE_O, 0);
       v2 = 3;
       v46 = 0x10027;
       v47 = 0x10030;
@@ -6385,32 +6492,32 @@ LABEL_34:
       v74 = 0x10015;
       v75 = 0x10015;
       for ( i2 = 0; i2 < 0x1E; ++i2 )
-        PutInCase(*((_WORD *)&v46 + 2 * i2), *((_WORD *)&v46 + 2 * i2 + 1), 3u);
-      v22 = cItemMgr::search(this, 0x27u);
-      id_0 = v22->id_0;
-      v22->weapon_6[0] = 0x2122;
-      v22->weapon_6[1] = v22->weapon_6[1] & 7 | (8 * WeaponId2ChargeNum(id_0, 3));
-      v24 = cItemMgr::search(this, 0x30u);
-      v24->weapon_6[0] = 0x2105;
-      v24->weapon_6[1] = v24->weapon_6[1] & 7 | (8 * WeaponId2ChargeNum(v24->id_0, 3));
-      v25 = cItemMgr::search(this, 0x2Fu);
-      v26 = v25->id_0;
-      v25->weapon_6[0] = 0x1105;
-      v25->weapon_6[1] = v25->weapon_6[1] & 7 | (8 * WeaponId2ChargeNum(v26, 2));
-      v27 = this->m_array_num_1C;
+        PutInCase(*((uint16_t *)&v46 + 2 * i2), *((uint16_t *)&v46 + 2 * i2 + 1), 3u);
+      item2 = cItemMgr::search(this, ITEM_XD9);
+      id2 = item2->id_0;
+      item2->weapon_6[0] = 0x2122;
+      item2->weapon_6[1] = item2->weapon_6[1] & 7 | (8 * WeaponId2ChargeNum(id2, 3));
+      item3 = cItemMgr::search(this, ITEM_STYER);
+      item3->weapon_6[0] = 0x2105;
+      item3->weapon_6[1] = item3->weapon_6[1] & 7 | (8 * WeaponId2ChargeNum(item3->id_0, 3));
+      item4 = cItemMgr::search(this, ITEM_HK_SNIPER);
+      id3 = item4->id_0;
+      item4->weapon_6[0] = 0x1105;
+      item4->weapon_6[1] = item4->weapon_6[1] & 7 | (8 * WeaponId2ChargeNum(id3, 2));
+      array_num2 = this->m_array_num_1C;
       v28 = 0;
-      if ( v27 <= 0 )
+      if ( array_num2 <= 0 )
         goto LABEL_47;
-      v29 = this->m_pItem_14;
+      pItem3 = this->m_pItem_14;
       break;
     default:
       return v2;
   }
-  while ( v25 != v29 )
+  while ( item4 != pItem3 )
   {
     ++v28;
-    ++v29;
-    if ( v28 >= v27 )
+    ++pItem3;
+    if ( v28 >= array_num2 )
     {
 LABEL_47:
       v30 = 0xFFFF;
@@ -6419,14 +6526,14 @@ LABEL_47:
   }
   v30 = v28;
 LABEL_48:
-  cItemMgr::search(this, 0x45u)->weapon_6[1] = v30;
-  cItemMgr::search(this, 0x45u)->weapon_6[0] = 1;
-  v31 = cItemMgr::search(this, 0x47u);
-  v31->weapon_6[0] = 0x3002;
-  v31->weapon_6[1] = v31->weapon_6[1] & 7 | (8 * WeaponId2ChargeNum(v31->id_0, 4));
-  v5 = cItemMgr::search(this, 0x27u);
+  cItemMgr::search(this, ITEM_SCOPE_HK_SNIPER)->weapon_6[1] = v30;
+  cItemMgr::search(this, ITEM_SCOPE_HK_SNIPER)->weapon_6[0] = 1;
+  item5 = cItemMgr::search(this, ITEM_ADA_SHOT_GUN);
+  item5->weapon_6[0] = 0x3002;
+  item5->weapon_6[1] = item5->weapon_6[1] & 7 | (8 * WeaponId2ChargeNum(item5->id_0, 4));
+  pItem = cItemMgr::search(this, ITEM_XD9);
 LABEL_49:
-  cItemMgr::arm(this, v5);
+  cItemMgr::arm(this, pItem);
   return v2;
 }
 
@@ -6435,10 +6542,12 @@ LABEL_49:
 // FO: 0x0030C510 | RVA: 0x0030D110 | VA: 0x0070D110 | address: VERIFIED
 // 1.1.0 FO: 0x0030CF30 | RVA: 0x0030DB30 | VA: 0x0070DB30 | code: same
 // called by: nobody found
+// does: Gives a preset inventory by number (new game, stage 1-3 starts, and others).
+// call: __thiscall
 //======================================================================
-int8_t __thiscall cItemMgr::setUp(cItemMgr *this, int set_no)
+int8_t cItemMgr::setUp(cItemMgr *this, int set_no)
 {
-  int8_t result; // al
+  int8_t result;
 
   result = 0;
   switch ( set_no )
@@ -6529,32 +6638,34 @@ int8_t __thiscall cItemMgr::setUp(cItemMgr *this, int set_no)
 // FO: 0x0030C710 | RVA: 0x0030D310 | VA: 0x0070D310 | address: VERIFIED
 // 1.1.0 FO: 0x0030D130 | RVA: 0x0030DD30 | VA: 0x0070DD30 | code: same
 // called by: gameInit
+// does: Sets up the inventory for a new game, choosing the preset for the main game, Ada's scenarios or Mercenaries.
+// call: __thiscall
 //======================================================================
-void __thiscall cItemMgr::gameInit(cItemMgr *this)
+void cItemMgr::gameInit(cItemMgr *this)
 {
-  cItemMgr *v2; // ecx
-  Flags_SYSTEM_0 Flags_SYSTEM_0_54; // eax
-  int v4; // eax
-  WEAPON_INFO *v5; // ecx
-  uint8_t weapon_no_3; // al
-  int v7; // edx
-  int v8; // eax
-  WEAPON_INFO *v9; // ecx
+  cItemMgr *itemMgr;
+  Flags_SYSTEM_0 flagsSystem;
+  int v4;
+  WEAPON_INFO *weaponInfo;
+  uint8_t weapon_no;
+  int v7;
+  int v8;
+  WEAPON_INFO *weaponInfo2;
 
   cItemMgr::clear(this);
-  cItemMgr::roomInit(v2);
-  Flags_SYSTEM_0_54 = pG->Flags_SYSTEM_0_54;
-  if ( (Flags_SYSTEM_0_54 & SYS_OMAKE_ADA_GAME) != 0 || (Flags_SYSTEM_0_54 & (SYS_PS2_ADA_GAME|SYS_OMAKE_ETC_GAME)) != 0 )
+  cItemMgr::roomInit(itemMgr);
+  flagsSystem = pG->Flags_SYSTEM_0_54;
+  if ( (flagsSystem & SYS_OMAKE_ADA_GAME) != 0 || (flagsSystem & (SYS_PS2_ADA_GAME|SYS_OMAKE_ETC_GAME)) != 0 )
   {
     if ( (pG->Flags_SYSTEM_0_54 & SYS_OMAKE_ADA_GAME) != 0 )
     {
       cItemMgr::set_ada(this, 2, 0);
     }
-    else if ( (Flags_SYSTEM_0_54 & SYS_OMAKE_ETC_GAME) != 0 )
+    else if ( (flagsSystem & SYS_OMAKE_ETC_GAME) != 0 )
     {
       cItemMgr::set_char(this, pG->curPlType_4FC8);
     }
-    else if ( (Flags_SYSTEM_0_54 & SYS_PS2_ADA_GAME) != 0 )
+    else if ( (flagsSystem & SYS_PS2_ADA_GAME) != 0 )
     {
       cItemMgr::set_ada(this, 2, 1);
     }
@@ -6564,8 +6675,8 @@ void __thiscall cItemMgr::gameInit(cItemMgr *this)
     cItemMgr::set_game(this, pG->Flags_SYSTEM_0_54 & SYS_OMAKE_ADA_GAME);
     pG->peseta_bak_8454 = 0;
     pG->goldAmount_4FA8 = 0;
-    cItemMgr::get(this, 0xACu, 1u);
-    cItemMgr::get(this, 0xADu, 1u);
+    cItemMgr::get(this, ITEM_FILE_01, 1u);
+    cItemMgr::get(this, ITEM_FILE_02, 1u);
     if ( pG->curPlType_4FC8 == PlayerType_Ashley )
     {
       this->m_char_13 = 1;
@@ -6576,22 +6687,22 @@ void __thiscall cItemMgr::gameInit(cItemMgr *this)
   if ( tbl_num_1562 <= 0 )
   {
 LABEL_15:
-    weapon_no_3 = 0xFF;
+    weapon_no = 0xFF;
   }
   else
   {
-    v5 = wep_info;
-    while ( ItemMgr.m_wep_id_10 != v5->weapon_id_0 )
+    weaponInfo = wep_info;
+    while ( ItemMgr.m_wep_id_10 != weaponInfo->weapon_id_0 )
     {
       ++v4;
-      ++v5;
+      ++weaponInfo;
       if ( v4 >= tbl_num_1562 )
         goto LABEL_15;
     }
-    weapon_no_3 = wep_info[v4].weapon_no_3;
+    weapon_no = wep_info[v4].weapon_no_3;
   }
   v7 = tbl_num_1566;
-  pG->weapon_no_4FC0 = weapon_no_3;
+  pG->weapon_no_4FC0 = weapon_no;
   v8 = 0;
   if ( v7 <= 0 )
   {
@@ -6600,11 +6711,11 @@ LABEL_20:
   }
   else
   {
-    v9 = wep_info;
-    while ( ItemMgr.m_wep_id_10 != v9->weapon_id_0 )
+    weaponInfo2 = wep_info;
+    while ( ItemMgr.m_wep_id_10 != weaponInfo2->weapon_id_0 )
     {
       ++v8;
-      ++v9;
+      ++weaponInfo2;
       if ( v8 >= v7 )
         goto LABEL_20;
     }
@@ -6612,8 +6723,6 @@ LABEL_20:
   }
 }
 // 30DD38: variable 'v2' is possibly undefined
-// 816220: using guessed type int tbl_num_1562;
-// 816224: using guessed type int tbl_num_1566;
 
 //======================================================================
 // cItemMgr::reload_0
@@ -6621,57 +6730,59 @@ LABEL_20:
 // 1.1.0 FO: 0x0030D2D0 | RVA: 0x0030DED0 | VA: 0x0070DED0 | code: same
 // GameCube name: cItemMgr::reload
 // called by: PieceCommand::move, cItemMgr::reload
+// does: Reloads a weapon from the ammo in the inventory.
+// call: __thiscall
 //======================================================================
-bool __thiscall cItemMgr::reload_0(cItemMgr *this, cItem *pItem, uint32_t flag)
+bool cItemMgr::reload_0(cItemMgr *this, cItem *pItem, uint32_t flag)
 {
-  bool v3; // zf
-  ITEM_ID v7; // bx
-  ITEM_ID v8; // bx
-  uint16_t v9; // ax
-  cItem *m_pWep_C; // eax
-  cItemMgr *v11; // ecx
-  cItem *v12; // eax
-  cItemMgr *v13; // ecx
-  ITEM_INFO info; // [esp+4h] [ebp-Ch] BYREF
-  bool v15; // [esp+Fh] [ebp-1h]
-  char pItem_A; // [esp+18h] [ebp+8h]
+  bool flag2;
+  ITEM_ID weaponIdRet;
+  ITEM_ID weaponId2BulletIdRet;
+  uint16_t v9;
+  cItem *pWep;
+  cItemMgr *itemMgr;
+  cItem *item;
+  cItemMgr *itemMgr2;
+  ITEM_INFO info;
+  bool flag3;
+  char pItem2;
 
-  v3 = (pG->Flags_STATUS_0_501C[0] & STA_SUB_SCRN) == 0;
-  v15 = 0;
-  if ( !v3 )
+  flag2 = (pG->Flags_STATUS_0_501C[0] & STA_SUB_SCRN) == 0;
+  flag3 = 0;
+  if ( !flag2 )
     return 0;
   if ( !pItem )
     return 0;
-  v7 = cItemMgr::weaponId(this, pItem);
-  itemInfo(v7, &info);
+  weaponIdRet = cItemMgr::weaponId(this, pItem);
+  itemInfo(weaponIdRet, &info);
   if ( info.type_2 == 1 )
   {
-    if ( WeaponId2ChargeNum(v7, (char)(((pItem->weapon_6[0] >> 0xC) & 0xF) + 1)) == 0x8000 )
+    if ( WeaponId2ChargeNum(weaponIdRet, (char)(((pItem->weapon_6[0] >> 0xC) & 0xF) + 1)) == 0x8000 )
       return 1;
-    pItem_A = pItem->weapon_6[1] & 7;
-    v8 = WeaponId2BulletId(v7, pItem->weapon_6[1] & 7);
+    pItem2 = pItem->weapon_6[1] & 7;
+    weaponId2BulletIdRet = WeaponId2BulletId(weaponIdRet, pItem->weapon_6[1] & 7);
     if ( flag
       && (pItem->id_0 == 0x36 || pItem->id_0 == 0xAB)
       && !cItemMgr::bulletNumCurrent(&ItemMgr)
-      && !cItemMgr::num_0(&ItemMgr, v8) )
+      && !cItemMgr::num_0(&ItemMgr, weaponId2BulletIdRet) )
     {
-      v9 = pItem->weapon_6[1] & 0xFFF8 | (pItem_A == 0);
+      v9 = pItem->weapon_6[1] & 0xFFF8 | (pItem2 == 0);
       pItem->weapon_6[1] = v9;
-      v8 = WeaponId2BulletId(pItem->id_0, v9 & 7);
-      m_pWep_C = this->m_pWep_C;
-      if ( pItem == m_pWep_C )
-        pG->bullet_type_4FC2 = m_pWep_C->weapon_6[1] & 7;
+      weaponId2BulletIdRet = WeaponId2BulletId(pItem->id_0, v9 & 7);
+      pWep = this->m_pWep_C;
+      if ( pItem == pWep )
+        pG->bullet_type_4FC2 = pWep->weapon_6[1] & 7;
     }
-    cItemMgr::ordering(this, v8);
-    for ( ; cItemMgr::reloadable_0(this, pItem, flag); v15 = 1 )
+    cItemMgr::ordering(this, weaponId2BulletIdRet);
+    for ( ; cItemMgr::reloadable_0(this, pItem, flag); flag3 = 1 )
     {
-      if ( !cItemMgr::num_0(this, v8) )
+      if ( !cItemMgr::num_0(this, weaponId2BulletIdRet) )
         break;
-      v12 = cItemMgr::minimumSearch(v11, v8);
-      cItemMgr::combine(v13, pItem, v12, 1u);
+      item = cItemMgr::minimumSearch(itemMgr, weaponId2BulletIdRet);
+      cItemMgr::combine(itemMgr2, pItem, item, 1u);
     }
   }
-  return v15;
+  return flag3;
 }
 // 30E028: variable 'v11' is possibly undefined
 // 30E02F: variable 'v13' is possibly undefined
@@ -6681,38 +6792,40 @@ bool __thiscall cItemMgr::reload_0(cItemMgr *this, cItem *pItem, uint32_t flag)
 // FO: 0x0030CAA0 | RVA: 0x0030D6A0 | VA: 0x0070D6A0 | address: VERIFIED
 // 1.1.0 FO: 0x0030D4C0 | RVA: 0x0030E0C0 | VA: 0x0070E0C0 | code: same
 // called by: cObjWep::trigger, itemThrow
+// does: Spends one round of the equipped weapon.
+// call: __thiscall
 //======================================================================
-bool __thiscall cItemMgr::trigger(cItemMgr *this)
+bool cItemMgr::trigger(cItemMgr *this)
 {
-  ITEM_ID m_wep_id_10; // di
-  bool result; // al
-  cItem *m_pWep_C; // eax
-  cItem *v5; // ecx
-  cItem *v6; // eax
-  cItemMgr *v7; // ecx
-  ITEM_INFO info; // [esp+8h] [ebp-8h] BYREF
+  ITEM_ID wep_id;
+  bool result;
+  cItem *pWep;
+  cItem *pWep2;
+  cItem *item;
+  cItemMgr *itemMgr;
+  ITEM_INFO info;
 
-  m_wep_id_10 = this->m_wep_id_10;
-  itemInfo(m_wep_id_10, &info);
+  wep_id = this->m_wep_id_10;
+  itemInfo(wep_id, &info);
   if ( info.type_2 == 1 )
     return cItemMgr::trigger_0(this, this->m_pWep_C);
   if ( info.type_2 != 3 && info.type_2 != 6 )
     return 0;
-  m_pWep_C = this->m_pWep_C;
-  if ( m_pWep_C && m_pWep_C->be_flag_4 && m_wep_id_10 == m_pWep_C->id_0 )
+  pWep = this->m_pWep_C;
+  if ( pWep && pWep->be_flag_4 && wep_id == pWep->id_0 )
   {
     result = cItemMgr::trigger_0(this, this->m_pWep_C);
-    v5 = this->m_pWep_C;
-    if ( v5 )
+    pWep2 = this->m_pWep_C;
+    if ( pWep2 )
     {
-      if ( v5->id_0 != 0x6D )
+      if ( pWep2->id_0 != 0x6D )
         this->m_pWep_C = 0;
     }
   }
   else
   {
-    v6 = cItemMgr::minimumSearch(this, m_wep_id_10);
-    return cItemMgr::trigger_0(v7, v6);
+    item = cItemMgr::minimumSearch(this, wep_id);
+    return cItemMgr::trigger_0(itemMgr, item);
   }
   return result;
 }
@@ -6724,13 +6837,14 @@ bool __thiscall cItemMgr::trigger(cItemMgr *this)
 // 1.1.0 FO: 0x0030D580 | RVA: 0x0030E180 | VA: 0x0070E180 | code: same
 // GameCube name: cItemMgr::trigger
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-bool __thiscall cItemMgr::trigger_1(cItemMgr *this, ITEM_ID id)
+bool cItemMgr::trigger_1(cItemMgr *this, ITEM_ID id)
 {
-  cItem *v3; // eax
+  cItem *item;
 
-  v3 = cItemMgr::search(this, id);
-  return cItemMgr::trigger_0(this, v3);
+  item = cItemMgr::search(this, id);
+  return cItemMgr::trigger_0(this, item);
 }
 
 //======================================================================
@@ -6738,8 +6852,10 @@ bool __thiscall cItemMgr::trigger_1(cItemMgr *this, ITEM_ID id)
 // FO: 0x0030CB90 | RVA: 0x0030D790 | VA: 0x0070D790 | address: VERIFIED
 // 1.1.0 FO: 0x0030D5B0 | RVA: 0x0030E1B0 | VA: 0x0070E1B0 | code: same
 // called by: cObjAdaBow::moveReload, cObjCivilian::moveReload, cObjFn57::moveReload, cObjGovernmentWep06::moveReload, cObjGovernmentWep44::moveReload, cObjHkSniper::moveReload, cObjHkSniperWep40::moveReload, cObjHkSniperWep47::moveReload (+20 more)
+// does: Reloads the equipped weapon.
+// call: __thiscall
 //======================================================================
-bool __thiscall cItemMgr::reload(cItemMgr *this)
+bool cItemMgr::reload(cItemMgr *this)
 {
   return cItemMgr::reload_0(this, this->m_pWep_C, 0);
 }
@@ -6750,8 +6866,9 @@ bool __thiscall cItemMgr::reload(cItemMgr *this)
 // 1.1.0 FO: 0x0030D5C0 | RVA: 0x0030E1C0 | VA: 0x0070E1C0 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall sub_30D7A0(_DWORD *this, int a2)
+void sub_30D7A0(uint32_t *this, int a2)
 {
   if ( a2 )
     *(this + 1) |= 2u;
@@ -6765,8 +6882,9 @@ void __thiscall sub_30D7A0(_DWORD *this, int a2)
 // 1.1.0 FO: 0x0030D5E0 | RVA: 0x0030E1E0 | VA: 0x0070E1E0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall field_set_2_30D7C0(_DWORD *this, int a2)
+int field_set_2_30D7C0(uint32_t *this, int a2)
 {
   *(this + 2) = a2;
   return a2;
@@ -6778,8 +6896,9 @@ int __thiscall field_set_2_30D7C0(_DWORD *this, int a2)
 // 1.1.0 FO: 0x0030D5F0 | RVA: 0x0030E1F0 | VA: 0x0070E1F0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall field_set_3_30D7D0(float *this, float a2)
+void field_set_3_30D7D0(float *this, float a2)
 {
   *(this + 3) = a2;
 }

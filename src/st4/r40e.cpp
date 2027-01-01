@@ -21,7 +21,7 @@ int dword_87C0F8; // weak | EXE VA 0x00C78878 (1.1.0: 0x00C7C0F8) VERIFIED
 // 1.1.0 FO: 0x003E3950 | RVA: 0x003E4550 | VA: 0x007E4550 | code: same
 // address taken by: prologSt4
 //======================================================================
-void __cdecl R40eMain()
+void R40eMain()
 {
   if ( DebugTrg(1u) )
     pG->Flags_ROOM_0_174[0] |= 0x40000000u;
@@ -34,7 +34,7 @@ void __cdecl R40eMain()
 // name: LIKELY (was unnamed in the original listing)
 // address taken by: R40eInit, r40e_checkEmDead
 //======================================================================
-void __cdecl __noreturn R40e_itemFlagWatchLoop_3E33E0()
+void R40e_itemFlagWatchLoop_3E33E0()
 {
   while ( 1 )
   {
@@ -54,7 +54,7 @@ void __cdecl __noreturn R40e_itemFlagWatchLoop_3E33E0()
 // 1.1.0 FO: 0x003E3A00 | RVA: 0x003E4600 | VA: 0x007E4600 | code: same
 // address taken by: r40e_execShowView
 //======================================================================
-void __cdecl r40e_execShowView_end()
+void r40e_execShowView_end()
 {
   SndStrReq_0(g_R40e_work->SndId_500, 4, 0x32, 0);
   CameraControl::Comeback(&CamCtrl, 0);
@@ -67,9 +67,9 @@ void __cdecl r40e_execShowView_end()
 // 1.1.0 FO: 0x003E3A40 | RVA: 0x003E4640 | VA: 0x007E4640 | code: same
 // address taken by: R40eInit
 //======================================================================
-void __cdecl r40e_execShowView()
+void r40e_execShowView()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x10000000u;
@@ -90,7 +90,7 @@ void __cdecl r40e_execShowView()
 // 1.1.0 FO: 0x003E3B30 | RVA: 0x003E4730 | VA: 0x007E4730 | code: same
 // address taken by: r40e_checkEmDead, r40e_moveElevator
 //======================================================================
-void __cdecl r40e_setElvCamera(int a1)
+void r40e_setElvCamera(int a1)
 {
   pG->Flags_ROOM_0_174[0] &= ~0x80000000;
   if ( !a1 )
@@ -136,15 +136,15 @@ LABEL_14:
 // 1.1.0 FO: 0x003E3CB0 | RVA: 0x003E48B0 | VA: 0x007E48B0 | code: same
 // address taken by: r40e_initElevator
 //======================================================================
-void __cdecl r40e_moveElevator(unsigned int param)
+void r40e_moveElevator(uint32_t param)
 {
-  cObjScr *ObjPtr; // ebx
-  cPlayer *v2; // ecx
-  unsigned int v3; // eax
-  cModel **models_8; // edx
-  R40E_WORK_mb *v5; // ecx
-  unsigned int v6; // eax
-  cModel **v7; // ecx
+  cObjScr *ObjPtr;
+  cPlayer *player;
+  uint32_t v3;
+  cModel **models;
+  R40E_WORK_mb *r40eWork;
+  uint32_t v6;
+  cModel **models2;
 
   ObjPtr = SmdGetObjPtr(0xA);
   SceEventStart(param == 2);
@@ -169,23 +169,23 @@ void __cdecl r40e_moveElevator(unsigned int param)
   SceExec(0x14u, r40e_setElvCamera, (void *)param, 0, SCE_PRIO_2, 0);
   if ( param <= 1 )
   {
-    v2 = pPL;
+    player = pPL;
     if ( pPL )
     {
       v3 = 0;
-      models_8 = g_R40e_work->SceObj_0.models_8;
-      while ( *models_8 )
+      models = g_R40e_work->SceObj_0.models_8;
+      while ( *models )
       {
         ++v3;
-        ++models_8;
+        ++models;
         if ( v3 >= 4 )
           goto LABEL_16;
       }
       g_R40e_work->SceObj_0.models_8[v3] = pPL;
-      v2 = pPL;
+      player = pPL;
     }
 LABEL_16:
-    v2->setNoSuspend(v2, 1);
+    player->setNoSuspend(player, 1);
   }
   dword_87C0E8 = SndCall(6u, 0, 0, 0, 0, 0);
   if ( param <= 1 )
@@ -197,13 +197,13 @@ LABEL_16:
   {
     cSceObj::move(&g_R40e_work->SceObj_0);
     SceSleep(1u);
-    v5 = g_R40e_work;
+    r40eWork = g_R40e_work;
     g_R40e_work->SceObj_0.deltaTimeRelated_18 = 90.0;
-    v5->SceObj_0.deltaTimeRelated_18 = 1.0 - pG->deltaTime_70 + 90.0;
-    while ( cSceObj::move(&v5->SceObj_0) || (pG->Flags_ROOM_0_174[0] & 0x80000000) == 0 )
+    r40eWork->SceObj_0.deltaTimeRelated_18 = 1.0 - pG->deltaTime_70 + 90.0;
+    while ( cSceObj::move(&r40eWork->SceObj_0) || (pG->Flags_ROOM_0_174[0] & 0x80000000) == 0 )
     {
       SceSleep(1u);
-      v5 = g_R40e_work;
+      r40eWork = g_R40e_work;
     }
   }
   SndStop(dword_87C0E8, 0);
@@ -214,11 +214,11 @@ LABEL_16:
   if ( pPL )
   {
     v6 = 0;
-    v7 = g_R40e_work->SceObj_0.models_8;
-    while ( *v7 != pPL )
+    models2 = g_R40e_work->SceObj_0.models_8;
+    while ( *models2 != pPL )
     {
       ++v6;
-      ++v7;
+      ++models2;
       if ( v6 >= 4 )
         goto LABEL_34;
     }
@@ -235,18 +235,18 @@ LABEL_34:
 // 1.1.0 FO: 0x003E3F60 | RVA: 0x003E4B60 | VA: 0x007E4B60 | code: same
 // called by: R40eInit
 //======================================================================
-__int16 r40e_initElevator()
+int16_t r40e_initElevator()
 {
-  cObjScr *ObjPtr; // eax
-  Vec a3; // [esp+Ch] [ebp-10h] BYREF
+  cObjScr *ObjPtr;
+  Vec vec2;
 
   SceAtDataSet_exec(1u, SCE_LEVEL_ANY, 0, r40e_moveElevator, 0, 1u);
   SceAtDataSet_exec(2u, SCE_LEVEL_ANY, 0, r40e_moveElevator, (void *)1, 1u);
   ObjPtr = SmdGetObjPtr(9);
-  a3.x = 0.0;
-  a3.y = 11656.0;
-  a3.z = 0.0;
-  cSceObj::initMove1_pos(&g_R40e_work->SceObj_0, ObjPtr, 0xD2, &a3, 20.0, 20.0);
+  vec2.x = 0.0;
+  vec2.y = 11656.0;
+  vec2.z = 0.0;
+  cSceObj::initMove1_pos(&g_R40e_work->SceObj_0, ObjPtr, 0xD2, &vec2, 20.0, 20.0);
   return cSceObj::setVibration(&g_R40e_work->SceObj_0, 8, 8, 2.0, 0.5, 2.0);
 }
 
@@ -255,16 +255,17 @@ __int16 r40e_initElevator()
 // FO: 0x003E2EA0 | RVA: 0x003E3AA0 | VA: 0x007E3AA0 | address: VERIFIED
 // 1.1.0 FO: 0x003E4040 | RVA: 0x003E4C40 | VA: 0x007E4C40 | code: same
 // address taken by: R40eInit, r40e_execEmAppear_end
+// call: void __usercall r40e_checkEmDead(int a1@<esi>)
 //======================================================================
-void __usercall r40e_checkEmDead(int a1@<esi>)
+void r40e_checkEmDead(int a1)
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  cObjScr *ObjPtr; // esi
-  R40E_WORK_mb *v3; // ecx
-  R40E_WORK_mb *v4; // ecx
-  unsigned int v5; // eax
-  cModel **models_8; // ecx
-  cEmWrap v8; // [esp+0h] [ebp-Ch] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  cObjScr *ObjPtr;
+  R40E_WORK_mb *r40eWork;
+  R40E_WORK_mb *r40eWork2;
+  uint32_t v5;
+  cModel **models;
+  cEmWrap v8;
 
   SceSleep(1u);
   SndRoomStrStart(1u, 0, 1);
@@ -279,9 +280,9 @@ void __usercall r40e_checkEmDead(int a1@<esi>)
   RoomSavePtr->save_flg_4[0] |= 0x20000000u;
   ObjPtr = SmdGetObjPtr(0xA);
   SceEventStart(1);
-  v3 = g_R40e_work;
+  r40eWork = g_R40e_work;
   pG->Flags_ROOM_0_174[0] &= ~0x80000000;
-  cSceObj::setReverse(&v3->SceObj_0, 1);
+  cSceObj::setReverse(&r40eWork->SceObj_0, 1);
   if ( ObjPtr )
   {
     ObjPtr->pModelInfo_15C->texanm_info_E8.flg_0 |= 1u;
@@ -291,27 +292,27 @@ void __usercall r40e_checkEmDead(int a1@<esi>)
   dword_87C0E8 = SndCall(6u, 0, 0, 0, 0, 0);
   cSceObj::move(&g_R40e_work->SceObj_0);
   SceSleep(1u);
-  v4 = g_R40e_work;
+  r40eWork2 = g_R40e_work;
   g_R40e_work->SceObj_0.deltaTimeRelated_18 = 90.0;
-  v4->SceObj_0.deltaTimeRelated_18 = 1.0 - pG->deltaTime_70 + 90.0;
-  while ( cSceObj::move(&v4->SceObj_0) || (pG->Flags_ROOM_0_174[0] & 0x80000000) == 0 )
+  r40eWork2->SceObj_0.deltaTimeRelated_18 = 1.0 - pG->deltaTime_70 + 90.0;
+  while ( cSceObj::move(&r40eWork2->SceObj_0) || (pG->Flags_ROOM_0_174[0] & 0x80000000) == 0 )
   {
     SceSleep(1u);
-    v4 = g_R40e_work;
+    r40eWork2 = g_R40e_work;
   }
   SndStop(dword_87C0E8, 0);
   SndCall(6u, 1u, 0, 0, 0, 0);
   if ( ObjPtr )
     ObjPtr->pModelInfo_15C->texanm_info_E8.scr_spd_u_14 = 0.0;
-  ((void (__thiscall *)(cPlayer *, _DWORD, int))pPL->setNoSuspend)(pPL, 0, a1);
+  ((void (__thiscall *)(cPlayer *, uint32_t, int))pPL->setNoSuspend)(pPL, 0, a1);
   if ( pPL )
   {
     v5 = 0;
-    models_8 = g_R40e_work->SceObj_0.models_8;
-    while ( *models_8 != pPL )
+    models = g_R40e_work->SceObj_0.models_8;
+    while ( *models != pPL )
     {
       ++v5;
-      ++models_8;
+      ++models;
       if ( v5 >= 4 )
         goto LABEL_17;
     }
@@ -332,13 +333,13 @@ LABEL_17:
 // name: LIKELY (was R40e_playAdaEndingMovie_3E3D40; GameCube code match)
 // address taken by: R40EExecEventS00
 //======================================================================
-void __cdecl r40e_gameResult()
+void r40e_gameResult()
 {
-  Flags_STOP_0 Flags_STOP_0_170; // edx
-  AdaResult *v1; // esi
-  cDataSwap v2; // [esp+Ch] [ebp-20h] BYREF
-  uint32_t size; // [esp+24h] [ebp-8h] BYREF
-  int v4; // [esp+28h] [ebp-4h]
+  Flags_STOP_0 flagsStop;
+  AdaResult *pAddr;
+  cDataSwap v2;
+  uint32_t size;
+  int v4;
 
   cDataSwap::cDataSwap(&v2);
   dword_87C0F8 = pG->Flags_DISP_0_58;
@@ -346,11 +347,11 @@ void __cdecl r40e_gameResult()
   pG->Flags_DISP_0_58 &= ~DPF_ID_SYSTEM;
   pG->Flags_DISP_0_58 &= ~DPF_MESSAGE;
   pG->Flags_DISP_0_58 &= ~DPF_COCKPIT;
-  Flags_STOP_0_170 = pG->Flags_STOP_0_170;
+  flagsStop = pG->Flags_STOP_0_170;
   pG->Flags_STOP_0_170 = 0xFFFFFFFF;
   pG->Flags_STOP_0_170 &= ~SPF_SCE;
   pG->Flags_STOP_0_170 &= ~SPF_ID_SYSTEM;
-  dword_87C0F4 = Flags_STOP_0_170;
+  dword_87C0F4 = flagsStop;
   SceSleep(2u);
   pG->Flags_ROOM_0_174[0] &= ~0x20000000u;
   size = 0xFF000000;
@@ -393,12 +394,12 @@ void __cdecl r40e_gameResult()
     cDvd::FileExistCheck(&Dvd, aSs_3, &size);
     size += dword_81F3F4 + 0x34;
     cDataSwap::SwapOut(&v2, (uint32_t)pG->pRoom_40, size, 0);
-    v1 = (AdaResult *)operator new(0x34u);
-    AdaResult::init(v1);
-    while ( AdaResult::move(v1, 3u) )
+    pAddr = (AdaResult *)operator new(0x34u);
+    AdaResult::init(pAddr);
+    while ( AdaResult::move(pAddr, 3u) )
       SceSleep(1u);
-    AdaResult::quit(v1);
-    operator delete(v1);
+    AdaResult::quit(pAddr);
+    operator delete(pAddr);
     cDataSwap::SwapIn(&v2);
   }
   size = 0xFF000000;
@@ -408,9 +409,6 @@ void __cdecl r40e_gameResult()
   pG->Flags_SYSTEM_0_54 |= SYS_SOFT_RESET;
   cDataSwap::cDataSwap_dtor_nullsub(&v2);
 }
-// 81F3F4: using guessed type int dword_81F3F4;
-// 87C0F4: using guessed type int dword_87C0F4;
-// 87C0F8: using guessed type int dword_87C0F8;
 
 //======================================================================
 // EvtTexRenderCamTrans_1
@@ -418,14 +416,15 @@ void __cdecl r40e_gameResult()
 // 1.1.0 FO: 0x003E4630 | RVA: 0x003E5230 | VA: 0x007E5230 | code: same
 // GameCube name: EvtTexRenderCamTrans
 // called by: nobody found
+// call: void __usercall EvtTexRenderCamTrans_1(Event *a1@<esi>, int a2)
 //======================================================================
-void __usercall EvtTexRenderCamTrans_1(Event *a1@<esi>, int a2)
+void EvtTexRenderCamTrans_1(Event *pEvt, int a2)
 {
-  bool Bin; // al
-  cModel *pMod; // [esp+0h] [ebp-8h] BYREF
-  uint32_t *pDat; // [esp+4h] [ebp-4h] BYREF
+  bool Bin;
+  cModel *pMod;
+  uint32_t *pDat;
 
-  if ( Event::GetMod(a1, (uint32_t *)&pMod, "pl0d00", 0, 0) )
+  if ( Event::GetMod(pEvt, (uint32_t *)&pMod, "pl0d00", 0, 0) )
     TexRenderModAddOt(0, pMod);
   switch ( a2 )
   {
@@ -442,7 +441,7 @@ void __usercall EvtTexRenderCamTrans_1(Event *a1@<esi>, int a2)
       return;
   }
   if ( Bin )
-    TexRenderCamAddOt(0, &g_R40e_work->EvtCamStruct_17C, a1, pDat);
+    TexRenderCamAddOt(0, &g_R40e_work->EvtCamStruct_17C, pEvt, pDat);
 }
 
 //======================================================================
@@ -451,9 +450,9 @@ void __usercall EvtTexRenderCamTrans_1(Event *a1@<esi>, int a2)
 // 1.1.0 FO: 0x003E46E0 | RVA: 0x003E52E0 | VA: 0x007E52E0 | code: same
 // called by: r40e_execEmAppear
 //======================================================================
-void __cdecl r40e_execEmAppear_end()
+void r40e_execEmAppear_end()
 {
-  cEmWrap v0; // [esp+8h] [ebp-Ch] BYREF
+  cEmWrap v0;
 
   SceEventEnd(0);
   pG->Flags_STATUS_2_5024[0] &= ~STA_ESP_COMPULSION_NOSUSPEND;
@@ -475,9 +474,9 @@ void __cdecl r40e_execEmAppear_end()
 //======================================================================
 void r40e_execEmAppear()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  char v1[12]; // [esp+0h] [ebp-1Ch] BYREF
-  Vec newPos; // [esp+Ch] [ebp-10h] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  char v1[12];
+  Vec newPos;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x40000000u;
@@ -510,9 +509,9 @@ void r40e_execEmAppear()
 //======================================================================
 void R40EExecEventS00()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  uint32_t EmIdFromList; // eax
-  uint8_t v2; // al
+  ROOM_SAVE_DATA *RoomSavePtr;
+  uint32_t EmIdFromList;
+  uint8_t emIdFromList;
 
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x80000000) == 0 )
   {
@@ -527,7 +526,7 @@ LABEL_6:
       return;
     }
     SndCall(6u, 2u, 0, 0, 0, 0);
-    if ( cItemMgr::num_0(&ItemMgr, 0xCu) < 5u && (pG->Flags_ROOM_0_174[0] & 0x40000000) == 0 )
+    if ( cItemMgr::num_0(&ItemMgr, ITEM_PARASITE_SAMPLE) < 5u && (pG->Flags_ROOM_0_174[0] & 0x40000000) == 0 )
     {
       SceMesSet(2u, 0, 1, 0x64, 0x14F - SLOBYTE(cMesCtrl.m_Msg_8[0].m_line_gap_7A) - cMesCtrl.m_Msg_8[0].m_font_h_1D);
       goto LABEL_6;
@@ -537,8 +536,8 @@ LABEL_6:
     EmIdFromList = GetEmIdFromList(0xDDu);
     SceDestroyEm(EmIdFromList, 0xFFFFFFFF);
     SceSleep(1u);
-    v2 = GetEmIdFromList(0xDDu);
-    EventMgr::EvtReadExec(&EvtMgr, "event/evd/r40es00.evd", v2, 0);
+    emIdFromList = GetEmIdFromList(0xDDu);
+    EventMgr::EvtReadExec(&EvtMgr, "event/evd/r40es00.evd", emIdFromList, 0);
     FadeSet(FADE_NO_SYSTEM, 0, 0xFF000000, 0, 0, 0);
     SceSleep(1u);
     SceExec(0x14u, r40e_gameResult, 0, 0, SCE_PRIO_2, 0);
@@ -552,38 +551,38 @@ LABEL_6:
 // 1.1.0 FO: 0x003E4B20 | RVA: 0x003E5720 | VA: 0x007E5720 | code: same
 // address taken by: R40eInit
 //======================================================================
-void __cdecl Evt_R40ES00_Func(Event *pEvent)
+void Evt_R40ES00_Func(Event *pEvent)
 {
-  Event *v1; // esi
-  uint32_t FuncType_F0; // eax
-  uint32_t v3; // eax
-  int NowCut_A0; // eax
-  int *p_ChangeNowCut_10C; // eax
-  int v6; // eax
-  uint32_t *v7; // ecx
-  bool Bin; // al
-  uint32_t NowFrame_98_low; // [esp+8h] [ebp-8h] BYREF
-  uint32_t pAddr; // [esp+Ch] [ebp-4h] BYREF
+  Event *event2;
+  uint32_t FuncType;
+  uint32_t v3;
+  int NowCut;
+  int *p_ChangeNowCut;
+  int v6;
+  uint32_t *pDat;
+  bool Bin;
+  uint32_t NowFrame_98_low;
+  uint32_t pAddr;
 
-  v1 = pEvent;
-  FuncType_F0 = pEvent->FuncType_F0;
-  if ( !FuncType_F0 )
+  event2 = pEvent;
+  FuncType = pEvent->FuncType_F0;
+  if ( !FuncType )
   {
     ZFAR = 100000000.0;
     pG->Flags_STATUS_1_5020[0] |= STA_CAMERA_SET_ROOM;
     return;
   }
-  v3 = FuncType_F0 - 1;
+  v3 = FuncType - 1;
   if ( v3 )
   {
     if ( v3 == 1 )
       pG->Flags_STATUS_1_5020[0] &= ~STA_CAMERA_SET_ROOM;
     return;
   }
-  NowCut_A0 = pEvent->NowCut_A0;
-  if ( NowCut_A0 )
+  NowCut = pEvent->NowCut_A0;
+  if ( NowCut )
   {
-    if ( NowCut_A0 == 8 )
+    if ( NowCut == 8 )
     {
       pAddr = LODWORD(pEvent->NowFrame_98);
       if ( FixedFrame::operator==((float *)&pAddr, 0x9B) )
@@ -595,74 +594,74 @@ void __cdecl Evt_R40ES00_Func(Event *pEvent)
     pAddr = LODWORD(pEvent->NowFrame_98);
     if ( FixedFrame::operator==((float *)&pAddr, 0) )
     {
-      if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0d00", 0, 0) )
+      if ( Event::GetMod(event2, (uint32_t *)&pEvent, "pl0d00", 0, 0) )
         LOBYTE(pEvent[1].MaxCut_A4) = 0x40;
-      if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0c00", 0, 0) )
+      if ( Event::GetMod(event2, (uint32_t *)&pEvent, "pl0c00", 0, 0) )
         LOBYTE(pEvent[1].MaxCut_A4) = 1;
-      if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evmb900", 0, 0) )
+      if ( Event::GetMod(event2, (uint32_t *)&pEvent, "evmb900", 0, 0) )
         LOBYTE(pEvent[1].MaxCut_A4) = 2;
-      if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0c00", 0, 0) )
+      if ( Event::GetMod(event2, (uint32_t *)&pEvent, "pl0c00", 0, 0) )
       {
-        p_ChangeNowCut_10C = &pEvent[2].ChangeNowCut_10C;
+        p_ChangeNowCut = &pEvent[2].ChangeNowCut_10C;
         if ( pEvent != (Event *)0xFFFFFCD4 )
         {
           if ( LODWORD(pEvent[3].MatCamOya_50[1][3]) )
           {
             LODWORD(pEvent[3].MatCamOya_50[2][0]) |= 0x4000000u;
-            *(_DWORD *)(p_ChangeNowCut_10C[0x1C] + 4) &= ~2u;
+            *(uint32_t *)(p_ChangeNowCut[0x1C] + 4) &= ~2u;
           }
         }
       }
       FadeSet_0(2, 0x3Cu, 0);
     }
   }
-  if ( v1->NowCut_A0 == 3 )
+  if ( event2->NowCut_A0 == 3 )
   {
-    NowFrame_98_low = LODWORD(v1->NowFrame_98);
+    NowFrame_98_low = LODWORD(event2->NowFrame_98);
     if ( FixedFrame::operator==((float *)&NowFrame_98_low, 0)
-      && Event::GetMod(v1, (uint32_t *)&pEvent, "evmc100", 0, 0) )
+      && Event::GetMod(event2, (uint32_t *)&pEvent, "evmc100", 0, 0) )
     {
       TexRenderModSet((cModel *)pEvent, 0, g_R40e_work->TexBlendTbl_FC, g_R40e_work->TexRenderMgr_F8, 1, 1, 1, 1, 1.0);
     }
-    if ( Event::GetMod(v1, &NowFrame_98_low, "pl0d00", 0, 0) )
+    if ( Event::GetMod(event2, &NowFrame_98_low, "pl0d00", 0, 0) )
       TexRenderModAddOt(0, (cModel *)NowFrame_98_low);
     Bin = EventMgr::GetBin(&EvtMgr, &pAddr, "event/r40e/s00/cam/etc_s00_003.fcv", 0);
     goto LABEL_46;
   }
-  v6 = v1->NowCut_A0 - 5;
-  if ( v1->NowCut_A0 == 5 )
+  v6 = event2->NowCut_A0 - 5;
+  if ( event2->NowCut_A0 == 5 )
   {
-    NowFrame_98_low = LODWORD(v1->NowFrame_98);
+    NowFrame_98_low = LODWORD(event2->NowFrame_98);
     if ( FixedFrame::operator==((float *)&NowFrame_98_low, 0)
-      && Event::GetMod(v1, (uint32_t *)&pEvent, "evmc100", 0, 0) )
+      && Event::GetMod(event2, (uint32_t *)&pEvent, "evmc100", 0, 0) )
     {
       TexRenderModSet((cModel *)pEvent, 0, g_R40e_work->TexBlendTbl_FC, g_R40e_work->TexRenderMgr_F8, 1, 1, 1, 1, 1.0);
     }
-    if ( Event::GetMod(v1, &NowFrame_98_low, "pl0d00", 0, 0) )
+    if ( Event::GetMod(event2, &NowFrame_98_low, "pl0d00", 0, 0) )
       TexRenderModAddOt(0, (cModel *)NowFrame_98_low);
     Bin = EventMgr::GetBin(&EvtMgr, &pAddr, "event/r40e/s00/cam/etc_s00_005.fcv", 0);
 LABEL_46:
     if ( !Bin )
       return;
-    v7 = (uint32_t *)pAddr;
+    pDat = (uint32_t *)pAddr;
     goto LABEL_48;
   }
-  pAddr = LODWORD(v1->NowFrame_98);
+  pAddr = LODWORD(event2->NowFrame_98);
   if ( v6 != 2 )
   {
-    if ( FixedFrame::operator==((float *)&pAddr, 0) && Event::GetMod(v1, (uint32_t *)&pEvent, "evmc100", 0, 0) )
+    if ( FixedFrame::operator==((float *)&pAddr, 0) && Event::GetMod(event2, (uint32_t *)&pEvent, "evmc100", 0, 0) )
       TexRenderModRes((cModel *)pEvent, 0);
     return;
   }
-  if ( FixedFrame::operator==((float *)&pAddr, 0) && Event::GetMod(v1, (uint32_t *)&pEvent, "evmc100", 0, 0) )
+  if ( FixedFrame::operator==((float *)&pAddr, 0) && Event::GetMod(event2, (uint32_t *)&pEvent, "evmc100", 0, 0) )
     TexRenderModSet((cModel *)pEvent, 0, g_R40e_work->TexBlendTbl_FC, g_R40e_work->TexRenderMgr_F8, 1, 1, 1, 1, 1.0);
-  if ( Event::GetMod(v1, &pAddr, "pl0d00", 0, 0) )
+  if ( Event::GetMod(event2, &pAddr, "pl0d00", 0, 0) )
     TexRenderModAddOt(0, (cModel *)pAddr);
   if ( EventMgr::GetBin(&EvtMgr, &NowFrame_98_low, "event/r40e/s00/cam/etc_s00_007.fcv", 0) )
   {
-    v7 = (uint32_t *)NowFrame_98_low;
+    pDat = (uint32_t *)NowFrame_98_low;
 LABEL_48:
-    TexRenderCamAddOt(0, &g_R40e_work->EvtCamStruct_17C, v1, v7);
+    TexRenderCamAddOt(0, &g_R40e_work->EvtCamStruct_17C, event2, pDat);
   }
 }
 
@@ -672,9 +671,9 @@ LABEL_48:
 // 1.1.0 FO: 0x003E4FB0 | RVA: 0x003E5BB0 | VA: 0x007E5BB0 | code: same
 // address taken by: prologSt4
 //======================================================================
-void __cdecl R40eInit()
+void R40eInit()
 {
-  uint8_t EmIdFromList; // al
+  uint8_t EmIdFromList;
 
   g_R40e_work = (R40E_WORK_mb *)mem_calloc(0x504u, 0, 0, 1, 0xDu);
   r40e_initElevator();
@@ -717,6 +716,4 @@ void dynInit_flt_87C0EC_plusPi_6FF9E0()
 {
   flt_87C0EC = flt_81F3CC + 3.141592741012573;
 }
-// 81F3CC: using guessed type float flt_81F3CC;
-// 87C0EC: using guessed type float flt_87C0EC;
 

@@ -42,10 +42,10 @@ __int64 qword_E22A48; // weak | EXE VA 0x0121F1C8 (1.1.0: 0x01222A48) VERIFIED
 // 1.1.0 FO: 0x005643A0 | RVA: 0x00564FA0 | VA: 0x00964FA0 | code: same
 // called by: systemRestartInit, systemStartInit
 //======================================================================
-void __cdecl PadInit()
+void PadInit()
 {
-  int v0; // eax
-  int v1; // ecx
+  int v0;
+  int v1;
 
   v0 = 0;
   v1 = 0;
@@ -69,11 +69,6 @@ void __cdecl PadInit()
   g_QlocPad_BtnsOn = 0;
   g_QlocPad0_BtnsOn = 0;
 }
-// 82CA48: using guessed type int dword_82CA48[];
-// 82CA4C: using guessed type int dword_82CA4C[];
-// E22878: using guessed type int dword_E22878;
-// E22880: using guessed type __int16 g_QlocPad0_BtnsOn;
-// E2291C: using guessed type int Vib_level;
 
 //======================================================================
 // sub_563C80
@@ -110,19 +105,19 @@ char __cdecl sub_563C80(char a1)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl PadDebugDump_563CD0(int a1)
+int PadDebugDump_563CD0(int a1)
 {
-  _DWORD v2[11]; // [esp+0h] [ebp-4Ch] BYREF
+  uint32_t pDestBuffer[11];
 
-  cEm_CopyData(&a1, v2);
+  cEm_CopyData(&a1, pDestBuffer);
   OSReport("::CTRL DATA::\n");
-  OSReport("AnalogX: %i\n", v2[0]);
-  OSReport("AnalogY: %i\n", v2[1]);
-  OSReport("AnalogRX: %i\n", v2[3]);
-  OSReport("AnalogRY: %i\n", v2[4]);
-  OSReport("AnalogZ: %i\n", v2[2]);
-  OSReport("AnalogRZ: %i\n", v2[5]);
-  OSReport("Buttons: %08x\n", v2[0xA]);
+  OSReport("AnalogX: %i\n", pDestBuffer[0]);
+  OSReport("AnalogY: %i\n", pDestBuffer[1]);
+  OSReport("AnalogRX: %i\n", pDestBuffer[3]);
+  OSReport("AnalogRY: %i\n", pDestBuffer[4]);
+  OSReport("AnalogZ: %i\n", pDestBuffer[2]);
+  OSReport("AnalogRZ: %i\n", pDestBuffer[5]);
+  OSReport("Buttons: %08x\n", pDestBuffer[0xA]);
   OSReport("::END CTRL DATA::\n");
   return CEmReleaseDevice(&a1);
 }
@@ -133,18 +128,18 @@ int __cdecl PadDebugDump_563CD0(int a1)
 // 1.1.0 FO: 0x00564540 | RVA: 0x00565140 | VA: 0x00965140 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl KEY_ReportData(KEY *a1)
+void KEY_ReportData(KEY *key)
 {
   OSReport("::KEY DATA::\n");
-  OSReport("AnalogLX: %i\n", a1->AnalogLX_0);
-  OSReport("AnalogLY: %i\n", a1->AnalogLY_4);
-  OSReport("AnalogRX: %i\n", a1->AnalogRX_8);
-  OSReport("AnalogRY: %i\n", a1->AnalogRY_9);
-  OSReport("Triggered: %08x\n", a1->btn_trg_20.lo);
-  OSReport("On: %08x\n", a1->btn_on_18.lo);
-  OSReport("Released: %08x\n", a1->btn_rel_28.lo);
-  OSReport("Repeat: %08x\n", a1->btn_rep_30.lo);
-  OSReport("Repeat2: %08x\n", a1->btn_rep2_38.lo);
+  OSReport("AnalogLX: %i\n", key->AnalogLX_0);
+  OSReport("AnalogLY: %i\n", key->AnalogLY_4);
+  OSReport("AnalogRX: %i\n", key->AnalogRX_8);
+  OSReport("AnalogRY: %i\n", key->AnalogRY_9);
+  OSReport("Triggered: %08x\n", key->btn_trg_20.lo);
+  OSReport("On: %08x\n", key->btn_on_18.lo);
+  OSReport("Released: %08x\n", key->btn_rel_28.lo);
+  OSReport("Repeat: %08x\n", key->btn_rep_30.lo);
+  OSReport("Repeat2: %08x\n", key->btn_rep2_38.lo);
   OSReport("::END KEY DATA::\n--------\n");
 }
 
@@ -155,12 +150,12 @@ void __cdecl KEY_ReportData(KEY *a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: PadRead, call_ProcessControllerInput_564240
 //======================================================================
-int __cdecl ProcessControllerInput(int a1, int a2, _DWORD *a3)
+int ProcessControllerInput(int a1, int a2, uint32_t *a3)
 {
-  unsigned int v3; // esi
-  unsigned int v5; // edi
-  int v6; // ecx
-  unsigned int v7; // edx
+  uint32_t v3;
+  uint32_t v5;
+  int v6;
+  uint32_t v7;
 
   v3 = 0;
   if ( !a2 )
@@ -302,7 +297,7 @@ int __cdecl ProcessControllerInput(int a1, int a2, _DWORD *a3)
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-double __cdecl call_ProcessControllerInput_564240(int a1, int a2, _DWORD *a3)
+double call_ProcessControllerInput_564240(int a1, int a2, uint32_t *a3)
 {
   return (float)((double)ProcessControllerInput(a1, a2, a3) / 65534.0);
 }
@@ -312,27 +307,27 @@ double __cdecl call_ProcessControllerInput_564240(int a1, int a2, _DWORD *a3)
 // FO: 0x00563680 | RVA: 0x00564280 | VA: 0x00964280 | address: VERIFIED
 // 1.1.0 FO: 0x00564A10 | RVA: 0x00565610 | VA: 0x00965610 | code: same
 // called by: KeyStop, PadRead, R513_moveObject_3B9390, sceAtFunc_item
+// does: Clears the button input, except the bits given.
 //======================================================================
-void __cdecl KeyClear(uint64_t un_stop_bit)
+void KeyClear(uint64_t un_stop_bit)
 {
-  uint64_t v1; // kr00_8
+  uint64_t v1;
 
   v1 = un_stop_bit;
   if ( un_stop_bit )
     un_stop_mask_453 = un_stop_bit;
   else
     v1 = un_stop_mask_453;
-  *(_QWORD *)&Key.btn_on_18 &= v1;
-  *(_QWORD *)&Key.btn_trg_20 &= v1;
-  *(_QWORD *)&Key.btn_rel_28 &= v1;
-  *(_QWORD *)&Key.btn_rep_30 &= v1;
-  *(_QWORD *)&Key.btn_rep2_38 &= v1;
-  *(_WORD *)&Key.triggerLeft_A = 0;
+  *(uint64_t *)&Key.btn_on_18 &= v1;
+  *(uint64_t *)&Key.btn_trg_20 &= v1;
+  *(uint64_t *)&Key.btn_rel_28 &= v1;
+  *(uint64_t *)&Key.btn_rep_30 &= v1;
+  *(uint64_t *)&Key.btn_rep2_38 &= v1;
+  *(uint16_t *)&Key.triggerLeft_A = 0;
   pG->Flags_STATUS_0_501C[0] &= ~STA_PL_ACTION;
   pG->Flags_STATUS_0_501C[0] &= ~STA_PL_CHECK;
   pG->Flags_STATUS_0_501C[0] &= ~STA_PL_CHECK2;
 }
-// E22A28: using guessed type __int64 un_stop_mask_453;
 
 //======================================================================
 // Controller_SetVibration
@@ -340,13 +335,13 @@ void __cdecl KeyClear(uint64_t un_stop_bit)
 // 1.1.0 FO: 0x00564AE0 | RVA: 0x005656E0 | VA: 0x009656E0 | code: same
 // called by: wrap_Controller_SetVibration_564440
 //======================================================================
-int __cdecl Controller_SetVibration(DWORD controllerIndex, int vibrationMode)
+int Controller_SetVibration(DWORD controllerIndex, int vibrationMode)
 {
-  int result; // eax
-  XINPUT_VIBRATION *v3; // edi
-  DWORD ActivePad_mb; // eax
-  XINPUT_STATE pState; // [esp+8h] [ebp-20h] BYREF
-  XINPUT_VIBRATION pVibration[3]; // [esp+18h] [ebp-10h] BYREF
+  int result;
+  XINPUT_VIBRATION *v3;
+  DWORD ActivePad_mb;
+  XINPUT_STATE pState;
+  XINPUT_VIBRATION pVibration[3];
 
   result = 0;
   v3 = &pVibration[controllerIndex];
@@ -383,7 +378,6 @@ LABEL_10:
   }
   return result;
 }
-// E22A34: using guessed type int dword_E22A34[5];
 
 //======================================================================
 // wrap_Controller_SetVibration_564440
@@ -392,9 +386,9 @@ LABEL_10:
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl wrap_Controller_SetVibration_564440(DWORD dwUserIndex, int a2)
+int wrap_Controller_SetVibration_564440(DWORD dwUserIndex, int vibrationMode)
 {
-  return Controller_SetVibration(dwUserIndex, a2);
+  return Controller_SetVibration(dwUserIndex, vibrationMode);
 }
 
 //======================================================================
@@ -415,10 +409,10 @@ int return_1_564450()
 // 1.1.0 FO: 0x00564BF0 | RVA: 0x005657F0 | VA: 0x009657F0 | code: same
 // called by: nobody found
 //======================================================================
-PAD_MOTOR *__cdecl PullVibWork()
+PAD_MOTOR *PullVibWork()
 {
-  PAD_MOTOR *result; // eax
-  int v1; // ecx
+  PAD_MOTOR *result;
+  int v1;
 
   result = Joy[0].motor_6C;
   v1 = 0xA;
@@ -433,8 +427,8 @@ PAD_MOTOR *__cdecl PullVibWork()
     if ( !v1 )
       return 0;
   }
-  *(_DWORD *)&result->flag_0 = 0;
-  *(_DWORD *)&result->time_4 = 0;
+  *(uint32_t *)&result->flag_0 = 0;
+  *(uint32_t *)&result->time_4 = 0;
   result->level_8 = 0;
   result->fade_C = 0;
   return result;
@@ -445,38 +439,39 @@ PAD_MOTOR *__cdecl PullVibWork()
 // FO: 0x005638B0 | RVA: 0x005644B0 | VA: 0x009644B0 | address: VERIFIED
 // 1.1.0 FO: 0x00564C40 | RVA: 0x00565840 | VA: 0x00965840 | code: same
 // called by: gamepad_menu, obj43DmCk
+// does: Starts a controller vibration, if the option is on.
 //======================================================================
-void __cdecl VibSet(uint32_t time, uint32_t level, uint32_t delay, uint32_t flag)
+void VibSet(uint32_t time, uint32_t level, uint32_t delay, uint32_t flag)
 {
-  PAD_MOTOR *motor_6C; // eax
-  int v5; // ecx
-  __int16 v6; // cx
+  PAD_MOTOR *motor;
+  int v5;
+  int16_t time2;
 
-  motor_6C = Joy[0].motor_6C;
+  motor = Joy[0].motor_6C;
   v5 = 0xA;
   if ( (pSys->flags_CONFIG_0[0] & CFG_VIBRATION) != 0 )
   {
     while ( 1 )
     {
       --v5;
-      if ( !motor_6C->time_4 )
+      if ( !motor->time_4 )
         break;
-      ++motor_6C;
+      ++motor;
       if ( !v5 )
         return;
     }
-    *(_DWORD *)&motor_6C->flag_0 = 0;
-    *(_DWORD *)&motor_6C->time_4 = 0;
-    motor_6C->level_8 = 0;
-    motor_6C->fade_C = 0;
-    v6 = time;
+    *(uint32_t *)&motor->flag_0 = 0;
+    *(uint32_t *)&motor->time_4 = 0;
+    motor->level_8 = 0;
+    motor->fade_C = 0;
+    time2 = time;
     if ( time > 0xFF )
-      v6 = 0xFF;
-    motor_6C->flag_0 = flag;
-    motor_6C->time_4 = v6;
-    motor_6C->delay_2 = delay;
-    motor_6C->level_8 = level << 7;
-    motor_6C->fade_C = 0;
+      time2 = 0xFF;
+    motor->flag_0 = flag;
+    motor->time_4 = time2;
+    motor->delay_2 = delay;
+    motor->level_8 = level << 7;
+    motor->fade_C = 0;
   }
 }
 
@@ -486,41 +481,41 @@ void __cdecl VibSet(uint32_t time, uint32_t level, uint32_t delay, uint32_t flag
 // 1.1.0 FO: 0x00564CD0 | RVA: 0x005658D0 | VA: 0x009658D0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl VibSetFade(uint32_t time, uint32_t start, uint32_t end, uint32_t delay, uint32_t flag)
+void VibSetFade(uint32_t time, uint32_t start, uint32_t end, uint32_t delay, uint32_t flag)
 {
-  PAD_MOTOR *motor_6C; // ecx
-  int v6; // eax
-  uint32_t v7; // edx
-  uint32_t v8; // edi
+  PAD_MOTOR *motor;
+  int v6;
+  uint32_t start2;
+  uint32_t end2;
 
-  motor_6C = Joy[0].motor_6C;
+  motor = Joy[0].motor_6C;
   v6 = 0xA;
   if ( (pSys->flags_CONFIG_0[0] & CFG_VIBRATION) != 0 )
   {
     while ( 1 )
     {
       --v6;
-      if ( !motor_6C->time_4 )
+      if ( !motor->time_4 )
         break;
-      ++motor_6C;
+      ++motor;
       if ( !v6 )
         return;
     }
-    v7 = start;
-    *(_DWORD *)&motor_6C->flag_0 = 0;
-    *(_DWORD *)&motor_6C->time_4 = 0;
-    motor_6C->level_8 = 0;
-    motor_6C->fade_C = 0;
+    start2 = start;
+    *(uint32_t *)&motor->flag_0 = 0;
+    *(uint32_t *)&motor->time_4 = 0;
+    motor->level_8 = 0;
+    motor->fade_C = 0;
     if ( start > 0xFF )
-      v7 = 0xFF;
-    v8 = end;
+      start2 = 0xFF;
+    end2 = end;
     if ( end > 0xFF )
-      v8 = 0xFF;
-    motor_6C->flag_0 = flag;
-    motor_6C->time_4 = (int)((double)time / pG->deltaTime_70);
-    motor_6C->delay_2 = delay;
-    motor_6C->level_8 = v7 << 7;
-    motor_6C->fade_C = ((v8 - v7) << 7) / time;
+      end2 = 0xFF;
+    motor->flag_0 = flag;
+    motor->time_4 = (int)((double)time / pG->deltaTime_70);
+    motor->delay_2 = delay;
+    motor->level_8 = start2 << 7;
+    motor->fade_C = ((end2 - start2) << 7) / time;
   }
 }
 
@@ -530,54 +525,54 @@ void __cdecl VibSetFade(uint32_t time, uint32_t start, uint32_t end, uint32_t de
 // 1.1.0 FO: 0x00564DD0 | RVA: 0x005659D0 | VA: 0x009659D0 | code: same
 // called by: VibSetData
 //======================================================================
-void __cdecl VibSetDataCore(VIB_INFO *pInfo, uint32_t flag)
+void VibSetDataCore(VIB_INFO *pInfo, uint32_t flag)
 {
-  uint16_t *p_time; // edi
-  bool v3; // zf
-  PAD_MOTOR *motor_6C; // ecx
-  int v5; // eax
-  int v6; // esi
-  GLOBAL_WK *v7; // ebx
-  int v8; // edx
-  uint16_t v9; // ax
-  int v10; // [esp+8h] [ebp-8h]
+  uint16_t *p_time;
+  bool flag2;
+  PAD_MOTOR *motor;
+  int v5;
+  int v6;
+  GLOBAL_WK *game;
+  int v8;
+  uint16_t v9;
+  int v10;
 
   v10 = 0;
   if ( pInfo->num )
   {
     p_time = &pInfo->data.time;
 LABEL_3:
-    v3 = (pSys->flags_CONFIG_0[0] & CFG_VIBRATION) == 0;
-    motor_6C = Joy[0].motor_6C;
+    flag2 = (pSys->flags_CONFIG_0[0] & CFG_VIBRATION) == 0;
+    motor = Joy[0].motor_6C;
     v5 = 0xA;
-    while ( !v3 )
+    while ( !flag2 )
     {
       --v5;
-      if ( !motor_6C->time_4 )
+      if ( !motor->time_4 )
       {
-        *(_DWORD *)&motor_6C->flag_0 = 0;
-        *(_DWORD *)&motor_6C->time_4 = 0;
-        motor_6C->level_8 = 0;
-        motor_6C->fade_C = 0;
-        v6 = 0x20 * *((unsigned __int8 *)p_time + 2);
-        v7 = pG;
-        v8 = ((0x20 * *((unsigned __int8 *)p_time + 3) - v6) << 7) / *p_time;
-        motor_6C->flag_0 = flag | p_time[0xFFFFFFFE];
-        if ( 0.0 == v7->deltaTime_70 )
+        *(uint32_t *)&motor->flag_0 = 0;
+        *(uint32_t *)&motor->time_4 = 0;
+        motor->level_8 = 0;
+        motor->fade_C = 0;
+        v6 = 0x20 * *((uint8_t *)p_time + 2);
+        game = pG;
+        v8 = ((0x20 * *((uint8_t *)p_time + 3) - v6) << 7) / *p_time;
+        motor->flag_0 = flag | p_time[-2];
+        if ( 0.0 == game->deltaTime_70 )
           v9 = *p_time;
         else
-          v9 = (int)((double)*p_time / v7->deltaTime_70);
-        motor_6C->time_4 = v9;
-        motor_6C->delay_2 = p_time[0xFFFFFFFF];
-        motor_6C->level_8 = v6 << 7;
-        motor_6C->fade_C = v8;
+          v9 = (int)((double)*p_time / game->deltaTime_70);
+        motor->time_4 = v9;
+        motor->delay_2 = p_time[-1];
+        motor->level_8 = v6 << 7;
+        motor->fade_C = v8;
         p_time += 4;
         if ( ++v10 < pInfo->num )
           goto LABEL_3;
         return;
       }
-      ++motor_6C;
-      v3 = v5 == 0;
+      ++motor;
+      flag2 = v5 == 0;
     }
   }
 }
@@ -588,13 +583,13 @@ LABEL_3:
 // 1.1.0 FO: 0x00564F00 | RVA: 0x00565B00 | VA: 0x00965B00 | code: same
 // called by: LockOnCursor::move, Obj41AtkCk, PlBombHitCk, Pl_R0_Die, R226Main, R318EventLaserMove, cEm4e_gatlingGunFire, cObj12::throwMove (+163 more)
 //======================================================================
-void __cdecl VibSetData(uint32_t addr, uint32_t index, uint32_t flag)
+void VibSetData(uint32_t addr, uint32_t index, uint32_t flag)
 {
-  int v3; // eax
+  int v3;
 
-  if ( index < *(_DWORD *)addr )
+  if ( index < *(uint32_t *)addr )
   {
-    v3 = *(_DWORD *)(addr + 4 * index + 4);
+    v3 = *(uint32_t *)(addr + 4 * index + 4);
     if ( v3 )
       VibSetDataCore((VIB_INFO *)(addr + v3), flag);
   }
@@ -606,11 +601,11 @@ void __cdecl VibSetData(uint32_t addr, uint32_t index, uint32_t flag)
 // 1.1.0 FO: 0x00564F30 | RVA: 0x00565B30 | VA: 0x00965B30 | code: same
 // called by: SceEventStart, SceUpCutStart, VibControl, cDvd::ErrCheck, gameOption, systemSoftReset
 //======================================================================
-void __cdecl VibSetClear()
+void VibSetClear()
 {
-  DWORD ActivePad_mb; // eax
-  XINPUT_STATE pState; // [esp+4h] [ebp-20h] BYREF
-  XINPUT_VIBRATION pVibration; // [esp+14h] [ebp-10h] BYREF
+  DWORD ActivePad_mb;
+  XINPUT_STATE pState;
+  XINPUT_VIBRATION pVibration;
 
   memset(Joy[0].motor_6C, 0, sizeof(Joy[0].motor_6C));
   memset(&pState, 0, sizeof(pState));
@@ -630,8 +625,6 @@ void __cdecl VibSetClear()
   Joy[0].motor_state_68 = 0;
   Vib_level = 0;
 }
-// E2291C: using guessed type int Vib_level;
-// E22A34: using guessed type int dword_E22A34[5];
 
 //======================================================================
 // VibSetClearType
@@ -639,19 +632,19 @@ void __cdecl VibSetClear()
 // 1.1.0 FO: 0x00565000 | RVA: 0x00565C00 | VA: 0x00965C00 | code: same
 // called by: plem10_NeckHang, plem22_JumpAtkHit, plem2b_Strangle, plem36_CatchHit, plem36_D_CatchHit, subem10_NeckHang_Ashley
 //======================================================================
-void __cdecl VibSetClearType(uint32_t type)
+void VibSetClearType(uint32_t type)
 {
-  PAD_MOTOR *motor_6C; // eax
-  int v2; // ecx
+  PAD_MOTOR *motor;
+  int v2;
 
-  motor_6C = Joy[0].motor_6C;
+  motor = Joy[0].motor_6C;
   v2 = 0xA;
   do
   {
     --v2;
-    if ( (motor_6C->flag_0 & type & 0xF) != 0 )
-      motor_6C->time_4 = 0;
-    ++motor_6C;
+    if ( (motor->flag_0 & type & 0xF) != 0 )
+      motor->time_4 = 0;
+    ++motor;
   }
   while ( v2 );
 }
@@ -662,7 +655,7 @@ void __cdecl VibSetClearType(uint32_t type)
 // 1.1.0 FO: 0x005650D0 | RVA: 0x00565CD0 | VA: 0x00965CD0 | code: same
 // called by: nobody found
 //======================================================================
-bool __cdecl PadCheckStatus()
+bool PadCheckStatus()
 {
   return 0;
 }
@@ -672,10 +665,11 @@ bool __cdecl PadCheckStatus()
 // FO: 0x00563D50 | RVA: 0x00564950 | VA: 0x00964950 | address: VERIFIED
 // 1.1.0 FO: 0x005650E0 | RVA: 0x00565CE0 | VA: 0x00965CE0 | code: same
 // called by: ButtonCount, Event::ExecActBtn, Evt_R317S13_Func, ItemCommand::move, MovieBrowser_handleListInput_3CB990, MovieBrowser_handleSelectInput_3CBBC0, PieceCommand::move, R100_DifficultySelect (+42 more)
+// does: Tells whether a button was pressed in this frame.
 //======================================================================
-unsigned int __cdecl KeyTrgCheck(KEY_BTNS a1)
+uint32_t KeyTrgCheck(KEY_BTNS a1)
 {
-  if ( (a1 & *(_QWORD *)&Key.btn_trg_20) != 0 )
+  if ( (a1 & *(uint64_t *)&Key.btn_trg_20) != 0 )
     return 0xFFFFFFFF;
   else
     return 0;
@@ -686,10 +680,11 @@ unsigned int __cdecl KeyTrgCheck(KEY_BTNS a1)
 // FO: 0x00563D80 | RVA: 0x00564980 | VA: 0x00964980 | address: VERIFIED
 // 1.1.0 FO: 0x00565110 | RVA: 0x00565D10 | VA: 0x00965D10 | code: same
 // called by: cActionButton::checkButton
+// does: Tells whether a button is held.
 //======================================================================
-unsigned int __cdecl KeyOnCheck(KEY_BTNS a1)
+uint32_t KeyOnCheck(KEY_BTNS a1)
 {
-  if ( (a1 & *(_QWORD *)&Key.btn_on_18) != 0 )
+  if ( (a1 & *(uint64_t *)&Key.btn_on_18) != 0 )
     return 0xFFFFFFFF;
   else
     return 0;
@@ -700,10 +695,11 @@ unsigned int __cdecl KeyOnCheck(KEY_BTNS a1)
 // FO: 0x00563DB0 | RVA: 0x005649B0 | VA: 0x009649B0 | address: VERIFIED
 // 1.1.0 FO: 0x00565140 | RVA: 0x00565D40 | VA: 0x00965D40 | code: same
 // called by: CapSelect::move, ItemCommand::move, PieceCommand::move, itemSelect, pzlPlayer::movePiece, pzlPlayer::selPiece, sscrnMainMenu
+// does: Tells whether a button was pressed or auto-repeated (menus).
 //======================================================================
-unsigned int __cdecl KeyRepCheck(KEY_BTNS a1)
+uint32_t KeyRepCheck(KEY_BTNS a1)
 {
-  if ( (a1 & *(_QWORD *)&Key.btn_rep_30) != 0 )
+  if ( (a1 & *(uint64_t *)&Key.btn_rep_30) != 0 )
     return 0xFFFFFFFF;
   else
     return 0;
@@ -719,7 +715,6 @@ void PadDPDPowerOn()
 {
   WPadDPDPowerFlag = 1;
 }
-// 82CADC: using guessed type int WPadDPDPowerFlag;
 
 //======================================================================
 // PadDPDPowerOff
@@ -731,7 +726,6 @@ void PadDPDPowerOff()
 {
   WPadDPDPowerFlag = 0;
 }
-// 82CADC: using guessed type int WPadDPDPowerFlag;
 
 //======================================================================
 // GetConstantOne
@@ -752,11 +746,10 @@ int GetConstantOne()
 // name: LIKELY (was unnamed in the original listing)
 // called by: tvModePC_Startup_maybe
 //======================================================================
-__int16 GetPadButtonsOn()
+int16_t GetPadButtonsOn()
 {
   return g_QlocPad0_BtnsOn;
 }
-// E22880: using guessed type __int16 g_QlocPad0_BtnsOn;
 
 //======================================================================
 // field_get_0_564A20
@@ -764,10 +757,11 @@ __int16 GetPadButtonsOn()
 // 1.1.0 FO: 0x005651B0 | RVA: 0x00565DB0 | VA: 0x00965DB0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall field_get_0_564A20(void *this)
+int field_get_0_564A20(void *this)
 {
-  return *(_DWORD *)this;
+  return *(uint32_t *)this;
 }
 
 //======================================================================
@@ -811,7 +805,7 @@ double __cdecl math_fast_power(float base_value, int exponent)
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-errno_t __cdecl wrap_strcpy_s_564A90(char *Destination, char *Source)
+errno_t wrap_strcpy_s_564A90(char *Destination, char *Source)
 {
   return strcpy_s(Destination, 0x80u, Source);
 }
@@ -822,9 +816,9 @@ errno_t __cdecl wrap_strcpy_s_564A90(char *Destination, char *Source)
 // 1.1.0 FO: 0x00565240 | RVA: 0x00565E40 | VA: 0x00965E40 | code: same
 // called by: PadRead
 //======================================================================
-int __cdecl minmax(int a1, int a2, int a3)
+int minmax(int a1, int a2, int a3)
 {
-  int result; // eax
+  int result;
 
   result = a3;
   if ( a1 <= a3 )
@@ -854,22 +848,22 @@ void __cdecl math_power_wrapper(float base_value, int exponent)
 // 1.1.0 FO: 0x00565750 | RVA: 0x00566350 | VA: 0x00966350 | code: same
 // called by: PadDInputDeviceEnumCb
 //======================================================================
-int __cdecl PadDInputInitInstance(int a1)
+int PadDInputInitInstance(int a1)
 {
-  IDirectInput8A *v1; // eax
-  HWND v2; // edi
-  int v3; // eax
-  int v5; // eax
-  int v6; // eax
-  int v7; // eax
-  void *v8; // eax
-  cEm *v9; // esi
-  cQloc *Qloc; // eax
-  float v11; // [esp+Ch] [ebp-148h] BYREF
-  int v12; // [esp+10h] [ebp-144h] BYREF
-  int v13; // [esp+14h] [ebp-140h]
-  _DWORD v14[5]; // [esp+3Ch] [ebp-118h] BYREF
-  CHAR OutputString[256]; // [esp+50h] [ebp-104h] BYREF
+  IDirectInput8A *v1;
+  HWND v2;
+  int v3;
+  int v5;
+  int v6;
+  int v7;
+  void *mallocRet;
+  cEm *em;
+  cQloc *Qloc;
+  float v11;
+  int v12;
+  int v13;
+  uint32_t v14[5];
+  CHAR OutputString[256];
 
   v1 = ppvOut;
   v2 = g_D3D_hWnd;
@@ -888,17 +882,17 @@ LABEL_5:
     OutputDebugStringA(OutputString);
     return 0;
   }
-  v5 = (*(int (__stdcall **)(float, void *))(*(_DWORD *)LODWORD(v11) + 0x2C))(COERCE_FLOAT(LODWORD(v11)), &unk_7B9C54);
+  v5 = (*(int (__stdcall **)(float, void *))(*(uint32_t *)LODWORD(v11) + 0x2C))(COERCE_FLOAT(LODWORD(v11)), &unk_7B9C54);
   if ( v5 >= 0 )
   {
-    v6 = (*(int (__stdcall **)(float, HWND, int))(*(_DWORD *)LODWORD(v11) + 0x34))(COERCE_FLOAT(LODWORD(v11)), v2, 9);
+    v6 = (*(int (__stdcall **)(float, HWND, int))(*(uint32_t *)LODWORD(v11) + 0x34))(COERCE_FLOAT(LODWORD(v11)), v2, 9);
     if ( v6 < 0 )
     {
       sprintf_3(OutputString, "Error - SetCooperativeLevel() HRESULT=%08X\n", v6);
       OutputDebugStringA(OutputString);
     }
     v12 = 0x2C;
-    v7 = (*(int (__stdcall **)(float, int *))(*(_DWORD *)LODWORD(v11) + 0xC))(COERCE_FLOAT(LODWORD(v11)), &v12);
+    v7 = (*(int (__stdcall **)(float, int *))(*(uint32_t *)LODWORD(v11) + 0xC))(COERCE_FLOAT(LODWORD(v11)), &v12);
     if ( v7 < 0 )
     {
       sprintf_3(OutputString, "Error - GetCapabilities() HRESULT=%08X\n", v7);
@@ -909,19 +903,19 @@ LABEL_5:
       v14[0] = 0x14;
       v14[1] = 0x10;
       memset(&v14[2], 0, 0xC);
-      (*(void (__stdcall **)(float, int, _DWORD *))(*(_DWORD *)LODWORD(v11) + 0x18))(COERCE_FLOAT(LODWORD(v11)), 9, v14);
+      (*(void (__stdcall **)(float, int, uint32_t *))(*(uint32_t *)LODWORD(v11) + 0x18))(COERCE_FLOAT(LODWORD(v11)), 9, v14);
     }
-    (*(void (__stdcall **)(float))(*(_DWORD *)LODWORD(v11) + 0x1C))(COERCE_FLOAT(LODWORD(v11)));
-    v8 = malloc(0x1B0u);
-    if ( v8 )
-      v9 = (cEm *)THIS_PTR_ADDR_28CEF0_xref(v8);
+    (*(void (__stdcall **)(float))(*(uint32_t *)LODWORD(v11) + 0x1C))(COERCE_FLOAT(LODWORD(v11)));
+    mallocRet = malloc(0x1B0u);
+    if ( mallocRet )
+      em = (cEm *)THIS_PTR_ADDR_28CEF0_xref(mallocRet);
     else
-      v9 = 0;
-    memset(v9, 0, 0x1B0u);
-    v9->world_old2_88.z = v11;
-    InitializeCEmObject(v9);
+      em = 0;
+    memset(em, 0, 0x1B0u);
+    em->world_old2_88.z = v11;
+    InitializeCEmObject(em);
     Qloc = cQloc::GetQloc();
-    FormatGuidString(Qloc, v9);
+    FormatGuidString(Qloc, em);
     return 0;
   }
   else
@@ -938,7 +932,7 @@ LABEL_5:
 // 1.1.0 FO: 0x005659E0 | RVA: 0x005665E0 | VA: 0x009665E0 | code: same
 // called by: DiedemoExec, MessageControl::MesSet, OpeSetOpenTerm, R127Init, R237Init, R334_bullCrashSequence_425630, R334_killPlayer_4255E0, R513_moveObject_3BF770 (+31 more)
 //======================================================================
-void __cdecl KeyStop(uint64_t un_stop_bit)
+void KeyStop(uint64_t un_stop_bit)
 {
   pG->Flags_STOP_0_170 |= SPF_KEY;
   KeyClear(un_stop_bit);
@@ -950,55 +944,55 @@ void __cdecl KeyStop(uint64_t un_stop_bit)
 // 1.1.0 FO: 0x00565A10 | RVA: 0x00566610 | VA: 0x00966610 | code: same
 // called by: PadRead
 //======================================================================
-void __cdecl VibControl()
+void VibControl()
 {
-  uint16_t *p_time_4; // esi
-  uint16_t v1; // ax
-  uint16_t v2; // cx
-  signed int v3; // edi
-  int v4; // ebx
-  uint8_t v5; // al
-  BOOL v6; // esi
-  DWORD ActivePad_mb; // eax
-  int v8; // esi
-  DWORD v9; // eax
-  DWORD v10; // eax
-  DWORD v11; // eax
-  signed int v12; // [esp+8h] [ebp-28h]
-  uint8_t motor_state_68; // [esp+Fh] [ebp-21h]
-  XINPUT_STATE pState; // [esp+10h] [ebp-20h] BYREF
-  XINPUT_VIBRATION pVibration; // [esp+20h] [ebp-10h] BYREF
+  uint16_t *p_time;
+  uint16_t v1;
+  uint16_t v2;
+  int v3;
+  int v4;
+  uint8_t v5;
+  BOOL v6;
+  DWORD ActivePad_mb;
+  int v8;
+  DWORD qlocGetActivePadRet;
+  DWORD qlocGetActivePadRet2;
+  DWORD qlocGetActivePadRet3;
+  int v12;
+  uint8_t motor_state;
+  XINPUT_STATE pState;
+  XINPUT_VIBRATION pVibration;
 
-  motor_state_68 = Joy[0].motor_state_68;
+  motor_state = Joy[0].motor_state_68;
   v12 = 0;
-  p_time_4 = &Joy[0].motor_6C[0].time_4;
+  p_time = &Joy[0].motor_6C[0].time_4;
   do
   {
-    v1 = *p_time_4;
-    if ( *p_time_4 )
+    v1 = *p_time;
+    if ( *p_time )
     {
-      v2 = p_time_4[0xFFFFFFFF];
+      v2 = p_time[-1];
       if ( v2 )
       {
-        p_time_4[0xFFFFFFFF] = v2 - 1;
+        p_time[-1] = v2 - 1;
       }
       else
       {
-        *((_DWORD *)p_time_4 + 1) += *((_DWORD *)p_time_4 + 2);
-        v3 = *((_DWORD *)p_time_4 + 1);
-        *p_time_4 = v1 - 1;
-        if ( (p_time_4[0xFFFFFFFE] & 0x8000u) != 0 )
+        *((uint32_t *)p_time + 1) += *((uint32_t *)p_time + 2);
+        v3 = *((uint32_t *)p_time + 1);
+        *p_time = v1 - 1;
+        if ( (p_time[-2] & 0x8000u) != 0 )
         {
           v4 = Rnd() << 8;
-          v3 = (v4 + (unsigned int)Rnd()) % (v3 + 1);
+          v3 = (v4 + (uint32_t)Rnd()) % (v3 + 1);
         }
         if ( v12 < v3 )
           v12 = v3;
       }
     }
-    p_time_4 += 8;
+    p_time += 8;
   }
-  while ( (int)p_time_4 < (int)&Joy[0].PAD_unk_10C[4] );
+  while ( (int)p_time < (int)&Joy[0].PAD_unk_10C[4] );
   Vib_level += v12;
   if ( Vib_level < 0x7F80 )
   {
@@ -1010,7 +1004,7 @@ void __cdecl VibControl()
     v5 = 1;
   }
   Joy[0].motor_state_68 = v5;
-  if ( v5 == motor_state_68 )
+  if ( v5 == motor_state )
   {
     if ( !v5 )
       VibSetClear();
@@ -1055,8 +1049,8 @@ LABEL_22:
           pVibration = (XINPUT_VIBRATION)0x4E209C40;
           dword_E22A34[0] = 3;
 LABEL_31:
-          v9 = QlocGetActivePad_mb();
-          XInputSetState(v9, &pVibration);
+          qlocGetActivePadRet = QlocGetActivePad_mb();
+          XInputSetState(qlocGetActivePadRet, &pVibration);
           goto LABEL_32;
         }
         if ( !v8 )
@@ -1076,8 +1070,8 @@ LABEL_32:
         if ( dword_E22A34[0] <= 0 || (--dword_E22A34[0], dword_E22A34[0] <= 0) )
         {
           pVibration = 0;
-          v10 = QlocGetActivePad_mb();
-          XInputSetState(v10, &pVibration);
+          qlocGetActivePadRet2 = QlocGetActivePad_mb();
+          XInputSetState(qlocGetActivePadRet2, &pVibration);
         }
       }
       return;
@@ -1088,8 +1082,8 @@ LABEL_32:
       if ( dword_E22A34[0] <= 0 || (--dword_E22A34[0], dword_E22A34[0] <= 0) )
       {
         pVibration = 0;
-        v11 = QlocGetActivePad_mb();
-        XInputSetState(v11, &pVibration);
+        qlocGetActivePadRet3 = QlocGetActivePad_mb();
+        XInputSetState(qlocGetActivePadRet3, &pVibration);
       }
     }
     pVibration = 0;
@@ -1098,25 +1092,23 @@ LABEL_32:
   }
 }
 // 56671A: conditional instruction was optimized away because esi.4==0
-// E224B0: using guessed type int WPadMode;
-// E2291C: using guessed type int Vib_level;
-// E22A34: using guessed type int dword_E22A34[5];
 
 //======================================================================
 // PadDInputDeviceEnumCb
 // FO: 0x005649F0 | RVA: 0x005655F0 | VA: 0x009655F0 | address: VERIFIED
 // 1.1.0 FO: 0x00565D80 | RVA: 0x00566980 | VA: 0x00966980 | code: same
 // address taken by: PadDInputRescan_inlined, cQloc::PadDInputInit, cQloc::PadDInputRead
+// call: __stdcall
 //======================================================================
-BOOL __stdcall PadDInputDeviceEnumCb(int a1, int a2)
+BOOL PadDInputDeviceEnumCb(int a1, int a2)
 {
-  cQloc *Qloc; // eax
-  CHAR OutputString[256]; // [esp+8h] [ebp-208h] BYREF
-  char Buffer[260]; // [esp+108h] [ebp-108h] BYREF
+  cQloc *Qloc;
+  CHAR OutputString[256];
+  char Buffer[260];
 
   sprintf_3(OutputString, "Started enumerating controllers!!!\n");
   OutputDebugStringA(OutputString);
-  if ( Check_Hardware_Device_WMI((_DWORD *)(a1 + 0x14)) )
+  if ( Check_Hardware_Device_WMI((uint32_t *)(a1 + 0x14)) )
   {
     OSReport("Found XInput device\n");
     return 1;
@@ -1125,34 +1117,34 @@ BOOL __stdcall PadDInputDeviceEnumCb(int a1, int a2)
   SafeStringFormat(
     Buffer,
     "%08X-%04X-%04X-%02X%02X-%02X%02X%02X%02X%02X%02X",
-    *(_DWORD *)(a1 + 4),
-    *(unsigned __int16 *)(a1 + 8),
-    *(unsigned __int16 *)(a1 + 0xA),
-    *(unsigned __int8 *)(a1 + 0xC),
-    *(unsigned __int8 *)(a1 + 0xD),
-    *(unsigned __int8 *)(a1 + 0xE),
-    *(unsigned __int8 *)(a1 + 0xF),
-    *(unsigned __int8 *)(a1 + 0x10),
-    *(unsigned __int8 *)(a1 + 0x11),
-    *(unsigned __int8 *)(a1 + 0x12),
-    *(unsigned __int8 *)(a1 + 0x13));
+    *(uint32_t *)(a1 + 4),
+    *(uint16_t *)(a1 + 8),
+    *(uint16_t *)(a1 + 0xA),
+    *(uint8_t *)(a1 + 0xC),
+    *(uint8_t *)(a1 + 0xD),
+    *(uint8_t *)(a1 + 0xE),
+    *(uint8_t *)(a1 + 0xF),
+    *(uint8_t *)(a1 + 0x10),
+    *(uint8_t *)(a1 + 0x11),
+    *(uint8_t *)(a1 + 0x12),
+    *(uint8_t *)(a1 + 0x13));
   OSReport("InstanceName: %s\n", (const char *)(a1 + 0x28));
   OSReport("Drv: - InstanceGUID={%s}\n", Buffer);
   memset(Buffer, 0, sizeof(Buffer));
   SafeStringFormat(
     Buffer,
     "%08X-%04X-%04X-%02X%02X-%02X%02X%02X%02X%02X%02X",
-    *(_DWORD *)(a1 + 0x14),
-    *(unsigned __int16 *)(a1 + 0x18),
-    *(unsigned __int16 *)(a1 + 0x1A),
-    *(unsigned __int8 *)(a1 + 0x1C),
-    *(unsigned __int8 *)(a1 + 0x1D),
-    *(unsigned __int8 *)(a1 + 0x1E),
-    *(unsigned __int8 *)(a1 + 0x1F),
-    *(unsigned __int8 *)(a1 + 0x20),
-    *(unsigned __int8 *)(a1 + 0x21),
-    *(unsigned __int8 *)(a1 + 0x22),
-    *(unsigned __int8 *)(a1 + 0x23));
+    *(uint32_t *)(a1 + 0x14),
+    *(uint16_t *)(a1 + 0x18),
+    *(uint16_t *)(a1 + 0x1A),
+    *(uint8_t *)(a1 + 0x1C),
+    *(uint8_t *)(a1 + 0x1D),
+    *(uint8_t *)(a1 + 0x1E),
+    *(uint8_t *)(a1 + 0x1F),
+    *(uint8_t *)(a1 + 0x20),
+    *(uint8_t *)(a1 + 0x21),
+    *(uint8_t *)(a1 + 0x22),
+    *(uint8_t *)(a1 + 0x23));
   OSReport("ProductName: %s\n", (const char *)(a1 + 0x12C));
   OSReport("Drv: - ProductGUID={%s}\n", Buffer);
   Qloc = cQloc::GetQloc();
@@ -1164,10 +1156,11 @@ BOOL __stdcall PadDInputDeviceEnumCb(int a1, int a2)
 // FO: 0x00564C00 | RVA: 0x00565800 | VA: 0x00965800 | address: VERIFIED
 // 1.1.0 FO: 0x00565F90 | RVA: 0x00566B90 | VA: 0x00966B90 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-IDirectInput8A *__thiscall PadDInputRescan_inlined(_BYTE *this)
+IDirectInput8A *PadDInputRescan_inlined(uint8_t *this)
 {
-  IDirectInput8A *result; // eax
+  IDirectInput8A *result;
 
   result = ppvOut;
   if ( ppvOut )
@@ -1188,30 +1181,30 @@ IDirectInput8A *__thiscall PadDInputRescan_inlined(_BYTE *this)
 // 1.1.0 FO: 0x00566420 | RVA: 0x00567020 | VA: 0x00967020 | code: same
 // called by: PadRead
 //======================================================================
-int __cdecl PadXInputRead(char *a1)
+int PadXInputRead(char *a1)
 {
-  DWORD v1; // ebx
-  char *v2; // esi
-  cQloc *Qloc; // eax
-  DWORD *v4; // esi
-  DWORD v5; // edi
-  DWORD v6; // eax
-  BOOL v7; // edx
-  BOOL v9; // ecx
-  DWORD v10; // edx
-  DWORD v11; // eax
-  double v12; // st7
-  double v13; // st7
-  __int16 v14; // dx
-  double v15; // st7
-  __int16 v16; // cx
-  double v17; // st7
-  __int16 v18; // ax
-  __int16 v19; // ax
-  __int16 v20; // cx
-  DWORD v21; // eax
-  bool v22; // cf
-  XINPUT_STATE pState; // [esp+Ch] [ebp-14h] BYREF
+  DWORD v1;
+  char *v2;
+  cQloc *Qloc;
+  DWORD *v4;
+  DWORD v5;
+  DWORD v6;
+  BOOL v7;
+  BOOL v9;
+  DWORD v10;
+  DWORD v11;
+  double normalizeWithDeadzoneRet;
+  double normalizeWithDeadzoneRet2;
+  int16_t v14;
+  double normalizeWithDeadzoneRet3;
+  int16_t v16;
+  double normalizeWithDeadzoneRet4;
+  int16_t v18;
+  int16_t v19;
+  int16_t v20;
+  DWORD v21;
+  bool flag;
+  XINPUT_STATE pState;
 
   v1 = 0;
   v2 = a1;
@@ -1250,49 +1243,49 @@ int __cdecl PadXInputRead(char *a1)
           v4[1] = 1;
           XInputGetCapabilities(v1, 1u, (XINPUT_CAPABILITIES *)v4 + 0xFFFFFFFF);
         }
-        v10 = *(_DWORD *)&pState.Gamepad.sThumbLX;
-        v11 = *(_DWORD *)&pState.Gamepad.sThumbRX;
-        *(v4 - 18) = *(_DWORD *)&pState.Gamepad.wButtons;
+        v10 = *(uint32_t *)&pState.Gamepad.sThumbLX;
+        v11 = *(uint32_t *)&pState.Gamepad.sThumbRX;
+        *(v4 - 18) = *(uint32_t *)&pState.Gamepad.wButtons;
         *(v4 - 17) = v10;
         *(v4 - 16) = v11;
         if ( (pG->Flags_STATUS_1_5020[0] & STA_PL_SPEAR_SET) != 0 )
         {
           *((float *)v4 + 0xFFFFFFF1) = NormalizeWithDeadzone(
-                                          *((_WORD *)v4 + 0xFFFFFFDE),
+                                          *((uint16_t *)v4 + 0xFFFFFFDE),
                                           (int)((double)g_XInputDeadzone_LS * 0.5));
           *((float *)v4 + 0xFFFFFFF2) = NormalizeWithDeadzone(
-                                          *((_WORD *)v4 + 0xFFFFFFDF),
+                                          *((uint16_t *)v4 + 0xFFFFFFDF),
                                           (int)((double)g_XInputDeadzone_LS * 0.5));
           *((float *)v4 + 0xFFFFFFF3) = NormalizeWithDeadzone(
-                                          *((_WORD *)v4 + 0xFFFFFFE0),
+                                          *((uint16_t *)v4 + 0xFFFFFFE0),
                                           (int)((double)g_XInputDeadzone_RS * 0.5));
-          v12 = NormalizeWithDeadzone(*((_WORD *)v4 + 0xFFFFFFE1), (int)((double)g_XInputDeadzone_RS * 0.5));
+          normalizeWithDeadzoneRet = NormalizeWithDeadzone(*((uint16_t *)v4 + 0xFFFFFFE1), (int)((double)g_XInputDeadzone_RS * 0.5));
         }
         else
         {
-          v13 = NormalizeWithDeadzone(*((_WORD *)v4 + 0xFFFFFFDE), g_XInputDeadzone_LS);
-          v14 = *((_WORD *)v4 + 0xFFFFFFDF);
-          *((float *)v4 + 0xFFFFFFF1) = v13;
-          v15 = NormalizeWithDeadzone(v14, g_XInputDeadzone_LS);
-          v16 = *((_WORD *)v4 + 0xFFFFFFE0);
-          *((float *)v4 + 0xFFFFFFF2) = v15;
-          v17 = NormalizeWithDeadzone(v16, g_XInputDeadzone_RS);
-          v18 = *((_WORD *)v4 + 0xFFFFFFE1);
-          *((float *)v4 + 0xFFFFFFF3) = v17;
-          v12 = NormalizeWithDeadzone(v18, g_XInputDeadzone_RS);
+          normalizeWithDeadzoneRet2 = NormalizeWithDeadzone(*((uint16_t *)v4 + 0xFFFFFFDE), g_XInputDeadzone_LS);
+          v14 = *((uint16_t *)v4 + 0xFFFFFFDF);
+          *((float *)v4 + 0xFFFFFFF1) = normalizeWithDeadzoneRet2;
+          normalizeWithDeadzoneRet3 = NormalizeWithDeadzone(v14, g_XInputDeadzone_LS);
+          v16 = *((uint16_t *)v4 + 0xFFFFFFE0);
+          *((float *)v4 + 0xFFFFFFF2) = normalizeWithDeadzoneRet3;
+          normalizeWithDeadzoneRet4 = NormalizeWithDeadzone(v16, g_XInputDeadzone_RS);
+          v18 = *((uint16_t *)v4 + 0xFFFFFFE1);
+          *((float *)v4 + 0xFFFFFFF3) = normalizeWithDeadzoneRet4;
+          normalizeWithDeadzoneRet = NormalizeWithDeadzone(v18, g_XInputDeadzone_RS);
         }
-        *((float *)v4 + 0xFFFFFFF4) = v12;
-        v19 = *((_WORD *)v4 + 0xFFFFFFDC);
-        v20 = v19 & (v19 ^ *((_WORD *)v4 + 0xFFFFFFEA));
-        v22 = *((_BYTE *)v4 + 0xFFFFFFBA) > 30u;
-        *((_WORD *)v4 + 0xFFFFFFEA) = v19;
-        v21 = v22;
-        *((_WORD *)v4 + 0xFFFFFFF0) = v20;
-        v4[0xFFFFFFF9] = v22 && v4[0xFFFFFFF6] == 0;
-        v22 = *((_BYTE *)v4 + 0xFFFFFFBB) > 30u;
-        v4[0xFFFFFFF6] = v21;
-        v4[0xFFFFFFFA] = v22 && v4[0xFFFFFFF7] == 0;
-        v4[0xFFFFFFF7] = v22;
+        *((float *)v4 + 0xFFFFFFF4) = normalizeWithDeadzoneRet;
+        v19 = *((uint16_t *)v4 + 0xFFFFFFDC);
+        v20 = v19 & (v19 ^ *((uint16_t *)v4 + 0xFFFFFFEA));
+        flag = *((uint8_t *)v4 + 0xFFFFFFBA) > 30u;
+        *((uint16_t *)v4 + 0xFFFFFFEA) = v19;
+        v21 = flag;
+        *((uint16_t *)v4 + 0xFFFFFFF0) = v20;
+        v4[-7] = flag && v4[-10] == 0;
+        flag = *((uint8_t *)v4 + 0xFFFFFFBB) > 30u;
+        v4[-10] = v21;
+        v4[-6] = flag && v4[-9] == 0;
+        v4[-9] = flag;
         v4[3] = v1;
       }
       else if ( v7 )
@@ -1306,352 +1299,348 @@ int __cdecl PadXInputRead(char *a1)
   }
   return 1;
 }
-// 82CA40: using guessed type __int16 g_XInputDeadzone_LS;
-// 82CA44: using guessed type __int16 g_XInputDeadzone_RS;
-// E2286A: using guessed type char g_IgnoreInputs;
-// E22870: using guessed type int dword_E22870;
-// E22874: using guessed type int dword_E22874;
 
 //======================================================================
 // PadRead
 // FO: 0x005653D0 | RVA: 0x00565FD0 | VA: 0x00965FD0 | address: VERIFIED
 // 1.1.0 FO: 0x00566760 | RVA: 0x00567360 | VA: 0x00967360 | code: same
 // called by: WinMain, cDvd::ErrCheck
+// does: Reads keyboard, mouse and controller and fills the Joy and Key structures.
 //======================================================================
-void __cdecl PadRead()
+void PadRead()
 {
-  cQloc *Qloc; // eax
-  cQloc *v1; // eax
-  uint32_t v2; // eax
-  unsigned __int16 *v3; // eax
-  uint16_t v4; // si
-  int v5; // ecx
-  int v6; // eax
-  uint32_t v7; // ebx
-  uint8_t motor_state_68; // cl
-  _DWORD *v9; // edi
-  JOY *v10; // eax
-  JOY_BTN v11; // edx
-  bool v12; // zf
-  float *v13; // edi
-  int v14; // eax
-  JOY *v15; // esi
-  int v16; // eax
-  double v17; // st6
-  int v18; // ebx
-  double v19; // st7
-  char leftStick_X_0; // al
-  GLOBAL_WK *v21; // edi
-  unsigned __int8 v22; // cl
-  int v23; // eax
-  int v24; // ecx
-  char leftStick_Y_4; // al
-  int v26; // eax
-  int v27; // ecx
-  int v28; // eax
-  int v29; // ecx
-  int v30; // eax
-  int v31; // ecx
-  int v32; // eax
-  int v33; // ecx
-  int v34; // edx
-  char v35; // al
-  int v36; // eax
-  int v37; // ecx
-  int v38; // eax
-  int v39; // ecx
-  char v40; // cl
-  int v41; // eax
-  uint32_t v42; // edi
-  char *v43; // eax
-  char *Element; // eax
-  float v45; // edx
-  float v46; // ecx
-  JOY_BTN v47; // edi
-  int *p_p_flag_0; // ecx
-  int v49; // esi
-  _DWORD *v50; // ecx
-  void *v51; // eax
-  float *v52; // eax
-  int v53; // ebx
-  int v54; // edx
-  float *v55; // esi
-  int v56; // eax
-  int v57; // eax
-  int v58; // eax
-  int8_t v59; // bl
-  int v60; // eax
-  __int64 v61; // rax
-  __int64 v62; // rax
-  __int64 v63; // rax
-  __int64 v64; // rax
-  char *ArrayElementByIndex; // esi
-  int v66; // eax
-  int v67; // eax
-  __int64 v68; // rax
-  JOY *v69; // esi
-  double v70; // st7
-  double v71; // st5
-  int8_t rightStick_X_8; // al
-  char v73; // cl
-  int8_t rightStick_Y_9; // al
-  JOY_BTN on_14; // eax
-  int v76; // ebx
-  cQlocKeyboard *keyboard_4; // ecx
-  cQlocMouse *mouse_0; // ecx
-  cQlocMouse *v79; // ecx
-  double v80; // st7
-  double v81; // st6
-  double v82; // st7
-  double v83; // st4
-  double v84; // st6
-  double v85; // st7
-  unsigned int v86; // eax
-  double v87; // st5
-  unsigned int v88; // eax
-  double v89; // st7
-  double v90; // st7
-  double v91; // st6
-  double v92; // st4
-  double v93; // rt2
-  double v94; // st6
-  _DWORD *v95; // eax
-  float *ConditionalPointer; // esi
-  int *v97; // eax
-  float v98; // edi
-  int *v99; // eax
-  int v100; // eax
-  unsigned int v101; // ebx
-  int *v102; // eax
-  int *v103; // eax
-  int v104; // eax
-  __int64 v105; // rax
-  QlocKeyState v106; // ebx
-  QlocKeyState v107; // ecx
-  double v108; // st6
-  double v109; // st6
-  double v110; // st7
-  _DWORD *v111; // eax
-  float v112; // esi
-  _DWORD *v113; // eax
-  _DWORD *v114; // eax
-  unsigned int v115; // edi
-  int v116; // esi
-  int *v117; // eax
-  float v118; // ecx
-  int *v119; // eax
-  _DWORD *v120; // esi
-  int *v121; // eax
-  int *v122; // ecx
-  int *v123; // eax
-  _DWORD *v124; // esi
-  int *v125; // eax
-  int *v126; // ecx
-  int *v127; // eax
-  _DWORD *v128; // edi
-  int v129; // esi
-  int *v130; // eax
-  int *v131; // ecx
-  unsigned int v132; // edi
-  int *v133; // eax
-  int v134; // eax
-  double v135; // st7
-  QlocKeyState v136; // esi
-  HI_KEY_BTN hi; // eax
-  int v138; // eax
-  int v139; // eax
-  int v140; // eax
-  int v141; // eax
-  int8_t v142; // al
-  float *v143; // esi
-  int *v144; // eax
-  float v145; // edx
-  int *v146; // eax
-  int v147; // ecx
-  unsigned int v148; // eax
-  int v149; // ecx
-  int v150; // eax
-  unsigned int v151; // ebx
-  double v152; // st7
-  double v153; // st6
-  int v154; // eax
-  int v155; // eax
-  double mouse_lZ; // st5
-  int v157; // eax
-  double v158; // rtt
-  double v159; // st6
-  double v160; // st7
-  double v161; // rt0
-  double v162; // rt1
-  double v163; // st5
-  double v164; // st4
-  int v165; // eax
-  double v166; // rt2
-  double v167; // st4
-  double v168; // st5
-  double v169; // rtt
-  double v170; // st4
-  double v171; // st4
-  int v172; // eax
-  int v173; // ecx
-  double v174; // st5
-  int v175; // eax
-  int v176; // ecx
-  int v177; // eax
-  Flags_STATUS_0 v178; // eax
-  int v179; // eax
-  int8_t v180; // al
-  unsigned int v181; // edx
-  _DWORD *v182; // eax
-  _DWORD *v183; // eax
-  _DWORD *v184; // esi
-  int *v185; // eax
-  int *v186; // ecx
-  float *v187; // eax
-  int *v188; // eax
-  int v189; // eax
-  QlocKeyState v190; // eax
-  int *v191; // eax
-  int *v192; // edx
-  float *v193; // eax
-  int v194; // ecx
-  __int64 v195; // rax
-  unsigned __int32 lo; // edx
-  cQloc *v197; // eax
-  cQloc *v198; // esi
-  cQloc *v199; // ebx
-  void **v200; // eax
-  int v201; // edi
-  cQlocInner *p_inner_8; // esi
-  JOY_BTN v203; // edi
-  int v204; // eax
-  char *v205; // edx
-  char v206; // cl
-  unsigned int v207; // esi
-  const char *v208; // ecx
-  JOY_BTN v209; // ebx
-  const char *v210; // edi
-  cQloc *v211; // eax
-  cQloc *v212; // esi
-  const void *v213; // eax
-  unsigned int v214; // edi
-  int v215; // esi
-  _DWORD *v216; // eax
-  float v217; // eax
-  _DWORD *v218; // eax
-  const char *v219; // eax
-  _DWORD *v220; // eax
-  __int64 v221; // rcx
-  float v222; // ecx
-  float v223; // eax
-  int *v224; // eax
-  float *v225; // ecx
-  HI_KEY_BTN v226; // eax
-  float v227; // ecx
-  float v228; // eax
-  int *v229; // edx
-  float *v230; // eax
-  int *v231; // eax
-  double v232; // st7
-  double v233; // st6
-  int v234; // eax
-  float v235; // ecx
-  float v236; // eax
-  int *v237; // edx
-  float *v238; // eax
-  int *v239; // eax
-  int v240; // eax
-  float v241; // ecx
-  float v242; // eax
-  float v243; // eax
-  int *v244; // ecx
-  int v245; // esi
-  int v246; // eax
-  int v247; // eax
-  float *v248; // edi
-  float v249; // ecx
-  float v250; // eax
-  float v251; // eax
-  float *v252; // ecx
-  int v253; // esi
-  int v254; // eax
-  int v255; // eax
-  float v256; // ecx
-  float v257; // eax
-  uint32_t v258; // edx
-  uint32_t *p_joyNo; // eax
-  uint32_t v260; // eax
-  int v261; // eax
-  float v262; // ecx
-  float v263; // eax
-  JOY *v264; // edx
-  JOY **v265; // eax
-  JOY *v266; // eax
-  int v267; // eax
-  float v268; // ecx
-  float v269; // eax
-  int *v270; // edx
-  int **v271; // eax
-  int *v272; // eax
-  int v273; // eax
-  void **v274; // esi
-  void **v275; // edi
-  JOY_BTN *p_on_14; // esi
-  int v277; // edi
-  int v278; // eax
-  int v279; // edi
-  int v280; // ebx
-  char *v281; // edi
-  char *v282; // eax
-  char *v283; // eax
-  HI_KEY_BTN v284; // edi
-  LO_KEY_BTN v285; // ecx
-  unsigned int v286; // eax
-  int *v287; // esi
-  int *v288; // edx
-  float v289; // edx
-  int **v290; // esi
-  unsigned int v291; // edx
-  unsigned int v292; // ebx
-  int v293; // esi
-  char SystemVcnt; // al
-  JOY *v295; // edi
-  JOY *v296; // edx
-  cQlocMouse *v297; // ecx
-  GLOBAL_WK *v298; // eax
-  uint8_t pad_type_B; // [esp-10h] [ebp-58Ch]
-  const char *v300; // [esp-10h] [ebp-58Ch]
-  const char *v301; // [esp-10h] [ebp-58Ch]
-  uint8_t v302; // [esp-10h] [ebp-58Ch]
-  __int64 v303; // [esp+8h] [ebp-574h] BYREF
-  __int64 v304; // [esp+10h] [ebp-56Ch] BYREF
-  _DWORD *v305; // [esp+18h] [ebp-564h] BYREF
-  void **v306; // [esp+1Ch] [ebp-560h]
-  uint32_t v307; // [esp+20h] [ebp-55Ch]
-  int v308; // [esp+24h] [ebp-558h]
-  int *v309; // [esp+28h] [ebp-554h] BYREF
-  int *v310; // [esp+2Ch] [ebp-550h] BYREF
-  int *v311; // [esp+30h] [ebp-54Ch] BYREF
-  __int64 v312; // [esp+34h] [ebp-548h] BYREF
-  __int64 v313; // [esp+3Ch] [ebp-540h] BYREF
-  uint8_t v314; // [esp+47h] [ebp-535h]
-  int *v315; // [esp+48h] [ebp-534h] BYREF
-  char v316; // [esp+4Fh] [ebp-52Dh]
-  float v317; // [esp+50h] [ebp-52Ch] BYREF
-  uint32_t joyNo; // [esp+54h] [ebp-528h] BYREF
-  int v319; // [esp+5Ch] [ebp-520h] BYREF
-  _DWORD *mouse_lX_low; // [esp+60h] [ebp-51Ch] BYREF
-  unsigned __int64 v321; // [esp+64h] [ebp-518h] BYREF
-  _DWORD *p_flag_0; // [esp+6Ch] [ebp-510h] BYREF
-  JOY_BTN prev_on; // [esp+70h] [ebp-50Ch]
-  JOY *v324; // [esp+74h] [ebp-508h] BYREF
-  char v325; // [esp+7Bh] [ebp-501h]
-  float v326; // [esp+7Ch] [ebp-500h] BYREF
-  _DWORD v327[6]; // [esp+80h] [ebp-4FCh] BYREF
-  cQlocMouseState v328; // [esp+98h] [ebp-4E4h] BYREF
-  cQlocMouseState a2; // [esp+C8h] [ebp-4B4h] BYREF
-  QlocKeyState v330[256]; // [esp+F8h] [ebp-484h] BYREF
-  char v331[128]; // [esp+4F8h] [ebp-84h] BYREF
+  cQloc *Qloc;
+  cQloc *qloc;
+  uint32_t joyNo2;
+  uint16_t *v3;
+  uint16_t v4;
+  int v5;
+  int v6;
+  uint32_t joyNo3;
+  uint8_t motor_state;
+  uint32_t *p_flag;
+  JOY *joy;
+  JOY_BTN v11;
+  bool flag;
+  float *v13;
+  int v14;
+  JOY *joy2;
+  int v16;
+  double v17;
+  int v18;
+  double v19;
+  char leftStick_X;
+  GLOBAL_WK *game;
+  uint8_t v22;
+  int v23;
+  int v24;
+  char leftStick_Y;
+  int v26;
+  int v27;
+  int v28;
+  int v29;
+  int v30;
+  int v31;
+  int v32;
+  int v33;
+  int v34;
+  char leftStick_Y2;
+  int v36;
+  int v37;
+  int v38;
+  int v39;
+  char v40;
+  int v41;
+  uint32_t joyNo4;
+  char *dataHandler2a5810Ret;
+  char *Element;
+  float v45;
+  float v46;
+  JOY_BTN v47;
+  int *p_p_flag_0;
+  int v49;
+  uint32_t *v50;
+  void *v51;
+  float *v52;
+  int v53;
+  int v54;
+  float *arrayElementByIndex;
+  int v56;
+  int v57;
+  int v58;
+  int8_t v59;
+  int v60;
+  int64_t v61;
+  int64_t v62;
+  int64_t v63;
+  int64_t v64;
+  char *ArrayElementByIndex;
+  int v66;
+  int v67;
+  int64_t v68;
+  JOY *joy3;
+  double v70;
+  double v71;
+  int8_t rightStick_X;
+  char v73;
+  int8_t rightStick_Y;
+  JOY_BTN on;
+  int v76;
+  cQlocKeyboard *keyboard;
+  cQlocMouse *mouse;
+  cQlocMouse *qlocMouse;
+  double v80;
+  double v81;
+  double v82;
+  double v83;
+  double v84;
+  double v85;
+  uint32_t v86;
+  double v87;
+  uint32_t v88;
+  double v89;
+  double v90;
+  double v91;
+  double v92;
+  double v93;
+  double v94;
+  uint32_t *dataHandler2a5810Ret2;
+  float *ConditionalPointer;
+  int *v97;
+  float v98;
+  int *v99;
+  int v100;
+  uint32_t v101;
+  int *v102;
+  int *v103;
+  int v104;
+  int64_t v105;
+  QlocKeyState v106;
+  QlocKeyState v107;
+  double v108;
+  double v109;
+  double v110;
+  uint32_t *dataHandler2a5810Ret3;
+  float v112;
+  uint32_t *dataHandler2a5810Ret4;
+  uint32_t *dataHandler2a5810Ret5;
+  uint32_t v115;
+  int v116;
+  int *v117;
+  float v118;
+  int *v119;
+  uint32_t *mouse_lX_low2;
+  int *v121;
+  int *v122;
+  int *v123;
+  uint32_t *mouse_lX_low3;
+  int *v125;
+  int *v126;
+  int *v127;
+  uint32_t *mouse_lX_low4;
+  int v129;
+  int *v130;
+  int *v131;
+  uint32_t v132;
+  int *v133;
+  int v134;
+  double v135;
+  QlocKeyState v136;
+  HI_KEY_BTN hi;
+  int v138;
+  int v139;
+  int v140;
+  int v141;
+  int8_t minmaxRet;
+  float *mouse_lX_low5;
+  int *v144;
+  float v145;
+  int *v146;
+  int v147;
+  uint32_t v148;
+  int v149;
+  int v150;
+  uint32_t v151;
+  double v152;
+  double v153;
+  int v154;
+  int v155;
+  double mouse_lZ;
+  int v157;
+  double v158;
+  double v159;
+  double v160;
+  double v161;
+  double v162;
+  double v163;
+  double v164;
+  int v165;
+  double v166;
+  double v167;
+  double v168;
+  double v169;
+  double v170;
+  double v171;
+  int v172;
+  int v173;
+  double v174;
+  int v175;
+  int v176;
+  int v177;
+  Flags_STATUS_0 flagsStatus;
+  int v179;
+  int8_t minmaxRet2;
+  uint32_t v181;
+  uint32_t *dataHandler2a5810Ret6;
+  uint32_t *conditionalPointer;
+  uint32_t *v184;
+  int *v185;
+  int *v186;
+  float *v187;
+  int *v188;
+  int v189;
+  QlocKeyState v190;
+  int *v191;
+  int *v192;
+  float *v193;
+  int v194;
+  int64_t v195;
+  uint32_t lo;
+  cQloc *qloc2;
+  cQloc *qloc3;
+  cQloc *qloc4;
+  void **v200;
+  int v201;
+  cQlocInner *p_inner;
+  JOY_BTN v203;
+  int v204;
+  char *v205;
+  char v206;
+  uint32_t v207;
+  const char *v208;
+  JOY_BTN prev_on2;
+  const char *v210;
+  cQloc *qloc5;
+  cQloc *qloc6;
+  const void *sub9647d0Ret;
+  uint32_t v214;
+  int v215;
+  uint32_t *dataHandler2a5810Ret7;
+  float v217;
+  uint32_t *dataHandler2a5810Ret8;
+  const char *v219;
+  uint32_t *dataHandler2a5810Ret9;
+  int64_t v221;
+  float v222;
+  float v223;
+  int *v224;
+  float *v225;
+  HI_KEY_BTN v226;
+  float v227;
+  float v228;
+  int *v229;
+  float *v230;
+  int *v231;
+  double v232;
+  double v233;
+  int v234;
+  float v235;
+  float v236;
+  int *v237;
+  float *v238;
+  int *v239;
+  int v240;
+  float v241;
+  float v242;
+  float v243;
+  int *v244;
+  int v245;
+  int v246;
+  int v247;
+  float *mouse_lX_low6;
+  float v249;
+  float v250;
+  float v251;
+  float *v252;
+  int v253;
+  int v254;
+  int v255;
+  float v256;
+  float v257;
+  uint32_t v258;
+  uint32_t *p_joyNo;
+  uint32_t v260;
+  int v261;
+  float v262;
+  float v263;
+  JOY *joy4;
+  JOY **v265;
+  JOY *joy5;
+  int v267;
+  float v268;
+  float v269;
+  int *v270;
+  int **v271;
+  int *v272;
+  int v273;
+  void **pAddr;
+  void **v275;
+  JOY_BTN *p_on;
+  int v277;
+  int v278;
+  int v279;
+  int v280;
+  char *v281;
+  char *dataHandler2a5810Ret10;
+  char *v283;
+  HI_KEY_BTN v284;
+  LO_KEY_BTN v285;
+  uint32_t v286;
+  int *v287;
+  int *v288;
+  float v289;
+  int **v290;
+  uint32_t v291;
+  uint32_t v292;
+  int v293;
+  char SystemVcnt;
+  JOY *joy6;
+  JOY *joy7;
+  cQlocMouse *qlocMouse2;
+  GLOBAL_WK *game2;
+  uint8_t pad_type;
+  const char *v300;
+  const char *v301;
+  uint8_t elementIndex;
+  int64_t v303;
+  int64_t v304;
+  uint32_t *v305;
+  void **v306;
+  uint32_t v307;
+  int v308;
+  int *v309;
+  int *v310;
+  int *v311;
+  int64_t v312;
+  int64_t v313;
+  uint8_t motor_state2;
+  int *v315;
+  char v316;
+  float v317;
+  uint32_t joyNo;
+  int v319;
+  uint32_t *mouse_lX_low;
+  uint64_t v321;
+  uint32_t *p_flag2;
+  JOY_BTN prev_on;
+  JOY *joy8;
+  char v325;
+  float v326;
+  uint32_t pDestBuffer[6];
+  cQlocMouseState v328;
+  cQlocMouseState a2;
+  QlocKeyState v330[256];
+  char v331[128];
 
   if ( (pG->Flags_STATUS_0_501C[0] & STA_PAD_SENSITIVE) != 0 )
   {
@@ -1677,15 +1666,15 @@ void __cdecl PadRead()
     Joy[0].trg_18 = 0;
     return;
   }
-  v1 = cQloc::GetQloc();
-  cQloc::sub_964490(v1);
-  qword_E22A48 = (__int64)Key.btn_rep_30;
+  qloc = cQloc::GetQloc();
+  cQloc::sub_964490(qloc);
+  qword_E22A48 = (int64_t)Key.btn_rep_30;
   for ( joyNo = 0; (int)joyNo < 4; ++joyNo )
   {
-    v2 = joyNo;
+    joyNo2 = joyNo;
     if ( joyNo > 3 )
-      v2 = 3;
-    v3 = (unsigned __int16 *)((char *)&unk_E22670 + 0x58 * v2);
+      joyNo2 = 3;
+    v3 = (uint16_t *)((char *)&unk_E22670 + 0x58 * joyNo2);
     v4 = 0;
     v5 = 0;
     dword_E22808 = (int)v3;
@@ -1704,25 +1693,25 @@ void __cdecl PadRead()
     }
     if ( !joyNo )
       g_QlocPad0_BtnsOn = v4;
-    v7 = joyNo;
-    motor_state_68 = Joy[joyNo].motor_state_68;
+    joyNo3 = joyNo;
+    motor_state = Joy[joyNo].motor_state_68;
     prev_on = Joy[joyNo].on_14;
-    v314 = motor_state_68;
-    p_flag_0 = &Joy[joyNo].motor_6C[0].flag_0;
-    qmemcpy(&v330[0x80], p_flag_0, 0x200u);
-    v324 = &Joy[joyNo];
-    memset(v324, 0, sizeof(JOY));
-    v9 = p_flag_0;
-    v10 = v324;
-    Joy[v7].motor_state_68 = v314;
+    motor_state2 = motor_state;
+    p_flag2 = &Joy[joyNo].motor_6C[0].flag_0;
+    qmemcpy(&v330[0x80], p_flag2, 0x200u);
+    joy8 = &Joy[joyNo];
+    memset(joy8, 0, sizeof(JOY));
+    p_flag = p_flag2;
+    joy = joy8;
+    Joy[joyNo3].motor_state_68 = motor_state2;
     v11 = g_QlocPad_BtnsOn;
-    qmemcpy(v9, &v330[0x80], 0x200u);
-    v12 = iLastUsedController == ControllerType_Mouse;
-    v10->old_10 = prev_on;
-    v10->on_14 = v11;
-    if ( v12 || iLastUsedController == ControllerType_Keyboard )
+    qmemcpy(p_flag, &v330[0x80], 0x200u);
+    flag = iLastUsedController == ControllerType_Mouse;
+    joy->old_10 = prev_on;
+    joy->on_14 = v11;
+    if ( flag || iLastUsedController == ControllerType_Keyboard )
     {
-      v15 = v324;
+      joy2 = joy8;
     }
     else
     {
@@ -1737,8 +1726,8 @@ void __cdecl PadRead()
       {
         LOBYTE(v14) = 0x7F;
       }
-      v15 = v324;
-      v324->leftStick_X_0 = (char)v14;
+      joy2 = joy8;
+      joy8->leftStick_X_0 = (char)v14;
       v16 = (int)(v13[4] * 127.0999984741211);
       if ( v16 <= 0x7F )
       {
@@ -1749,7 +1738,7 @@ void __cdecl PadRead()
       {
         LOBYTE(v16) = 0x7F;
       }
-      v15->leftStick_Y_4 = (char)v16;
+      joy2->leftStick_Y_4 = (char)v16;
       v17 = v13[5] * 127.0999984741211;
       if ( (int)v17 <= 0x7F )
       {
@@ -1761,7 +1750,7 @@ void __cdecl PadRead()
       {
         LOBYTE(v18) = 0x7F;
       }
-      v15->rightStick_X_8 = v18;
+      joy2->rightStick_X_8 = v18;
       v19 = 127.0999984741211 * v13[6];
       if ( (int)v19 <= 0x7F )
       {
@@ -1773,42 +1762,42 @@ void __cdecl PadRead()
       {
         prev_on = JOY_DPAD_LEFT|JOY_DPAD_RIGHT|JOY_DPAD_DOWN|JOY_DPAD_UP|JOY_RT|JOY_RB|JOY_LB;
       }
-      leftStick_X_0 = v15->leftStick_X_0;
-      v21 = pG;
-      v15->rightStick_Y_9 = prev_on;
-      v22 = leftStick_X_0 + 0x1F;
-      if ( (v21->Flags_STATUS_1_5020[0] & STA_PL_SPEAR_SET) != 0 )
+      leftStick_X = joy2->leftStick_X_0;
+      game = pG;
+      joy2->rightStick_Y_9 = prev_on;
+      v22 = leftStick_X + 0x1F;
+      if ( (game->Flags_STATUS_1_5020[0] & STA_PL_SPEAR_SET) != 0 )
       {
         if ( v22 > 0x3Eu )
         {
-          if ( leftStick_X_0 < 0 )
-            v24 = 2 * leftStick_X_0 + 0x40;
+          if ( leftStick_X < 0 )
+            v24 = 2 * leftStick_X + 0x40;
           else
-            v24 = 2 * leftStick_X_0 - 0x40;
+            v24 = 2 * leftStick_X - 0x40;
           v23 = v24 / 3;
         }
         else
         {
           LOBYTE(v23) = 0;
         }
-        p_flag_0 = (_DWORD *)(char)v23;
-        v15->leftStick_X_0 = (int)((double)(char)v23 * v21->deltaTime_70);
-        leftStick_Y_4 = v15->leftStick_Y_4;
-        if ( (unsigned __int8)(leftStick_Y_4 + 0x1F) > 0x3Eu )
+        p_flag2 = (uint32_t *)(char)v23;
+        joy2->leftStick_X_0 = (int)((double)(char)v23 * game->deltaTime_70);
+        leftStick_Y = joy2->leftStick_Y_4;
+        if ( (uint8_t)(leftStick_Y + 0x1F) > 0x3Eu )
         {
-          if ( leftStick_Y_4 < 0 )
-            v27 = 2 * leftStick_Y_4 + 0x40;
+          if ( leftStick_Y < 0 )
+            v27 = 2 * leftStick_Y + 0x40;
           else
-            v27 = 2 * leftStick_Y_4 - 0x40;
+            v27 = 2 * leftStick_Y - 0x40;
           v26 = v27 / 3;
         }
         else
         {
           LOBYTE(v26) = 0;
         }
-        p_flag_0 = (_DWORD *)(char)v26;
-        v15->leftStick_Y_4 = (int)((double)(char)v26 * v21->deltaTime_70);
-        if ( (unsigned __int8)(v18 + 0x1F) > 62u )
+        p_flag2 = (uint32_t *)(char)v26;
+        joy2->leftStick_Y_4 = (int)((double)(char)v26 * game->deltaTime_70);
+        if ( (uint8_t)(v18 + 0x1F) > 62u )
         {
           if ( (v18 & 0x80u) != 0 )
             v29 = 2 * (char)v18 + 0x40;
@@ -1820,9 +1809,9 @@ void __cdecl PadRead()
         {
           LOBYTE(v28) = 0;
         }
-        p_flag_0 = (_DWORD *)(char)v28;
-        v15->rightStick_X_8 = (int)((double)(char)v28 * v21->deltaTime_70);
-        if ( (unsigned __int8)(prev_on + 0x1F) > 0x3Eu )
+        p_flag2 = (uint32_t *)(char)v28;
+        joy2->rightStick_X_8 = (int)((double)(char)v28 * game->deltaTime_70);
+        if ( (uint8_t)(prev_on + 0x1F) > 0x3Eu )
         {
           if ( (prev_on & 0x80u) != 0 )
             v31 = 2 * (char)prev_on + 0x40;
@@ -1834,17 +1823,17 @@ void __cdecl PadRead()
         {
           LOBYTE(v30) = 0;
         }
-        p_flag_0 = (_DWORD *)(char)v30;
-        v15->rightStick_Y_9 = (int)((double)(char)v30 * v21->deltaTime_70);
+        p_flag2 = (uint32_t *)(char)v30;
+        joy2->rightStick_Y_9 = (int)((double)(char)v30 * game->deltaTime_70);
       }
       else
       {
         if ( v22 > 62u )
         {
-          if ( leftStick_X_0 < 0 )
-            v33 = 2 * leftStick_X_0 + 0x40;
+          if ( leftStick_X < 0 )
+            v33 = 2 * leftStick_X + 0x40;
           else
-            v33 = 2 * leftStick_X_0 - 0x40;
+            v33 = 2 * leftStick_X - 0x40;
           v32 = v33 / 3;
         }
         else
@@ -1852,22 +1841,22 @@ void __cdecl PadRead()
           LOBYTE(v32) = 0;
         }
         v34 = (char)v32;
-        v35 = v15->leftStick_Y_4;
-        v15->leftStick_X_0 = v34;
-        if ( (unsigned __int8)(v35 + 0x1F) > 62u )
+        leftStick_Y2 = joy2->leftStick_Y_4;
+        joy2->leftStick_X_0 = v34;
+        if ( (uint8_t)(leftStick_Y2 + 0x1F) > 62u )
         {
-          if ( v35 < 0 )
-            v37 = 2 * v35 + 0x40;
+          if ( leftStick_Y2 < 0 )
+            v37 = 2 * leftStick_Y2 + 0x40;
           else
-            v37 = 2 * v35 - 0x40;
+            v37 = 2 * leftStick_Y2 - 0x40;
           v36 = v37 / 3;
         }
         else
         {
           LOBYTE(v36) = 0;
         }
-        v15->leftStick_Y_4 = (char)v36;
-        if ( (unsigned __int8)(v18 + 0x1F) > 0x3Eu )
+        joy2->leftStick_Y_4 = (char)v36;
+        if ( (uint8_t)(v18 + 0x1F) > 0x3Eu )
         {
           if ( (v18 & 0x80u) != 0 )
             v39 = 2 * (char)v18 + 0x40;
@@ -1879,41 +1868,41 @@ void __cdecl PadRead()
         {
           LOBYTE(v38) = 0;
         }
-        v15->rightStick_X_8 = v38;
-        if ( (unsigned __int8)(prev_on + 0x1F) > 0x3Eu )
+        joy2->rightStick_X_8 = v38;
+        if ( (uint8_t)(prev_on + 0x1F) > 0x3Eu )
         {
           if ( (prev_on & 0x80u) != 0 )
             v40 = 2 * prev_on + 0x40;
           else
             v40 = 2 * prev_on - 0x40;
-          v15->rightStick_Y_9 = v40 / 3;
+          joy2->rightStick_Y_9 = v40 / 3;
         }
         else
         {
-          v15->rightStick_Y_9 = 0;
+          joy2->rightStick_Y_9 = 0;
         }
       }
     }
     v41 = dword_E22808;
-    v42 = joyNo;
-    v15->triggerLeft_A = *(_BYTE *)(dword_E22808 + 2);
-    v15->triggerRight_B = *(_BYTE *)(v41 + 3);
-    *(_WORD *)&v15->analogA_C = 0;
-    if ( v42 && v42 == QlocGetActivePad_mb() )
+    joyNo4 = joyNo;
+    joy2->triggerLeft_A = *(uint8_t *)(dword_E22808 + 2);
+    joy2->triggerRight_B = *(uint8_t *)(v41 + 3);
+    *(uint16_t *)&joy2->analogA_C = 0;
+    if ( joyNo4 && joyNo4 == QlocGetActivePad_mb() )
     {
-      v15->motor_state_68 = Joy[0].motor_state_68;
-      qmemcpy(v15->motor_6C, Joy[0].motor_6C, 0x200u);
+      joy2->motor_state_68 = Joy[0].motor_state_68;
+      qmemcpy(joy2->motor_6C, Joy[0].motor_6C, 0x200u);
     }
-    pad_type_B = pSys->pad_type_B;
-    v43 = (char *)Data_Handler_2A5810();
-    Element = cEm_GetElement(v43, pad_type_B);
+    pad_type = pSys->pad_type_B;
+    dataHandler2a5810Ret = (char *)Data_Handler_2A5810();
+    Element = cEm_GetElement(dataHandler2a5810Ret, pad_type);
     if ( iLastUsedController == ControllerType_XInput && pSys->pad_type_B == 2 )
     {
       v45 = *((float *)Element + 1);
       v46 = *(float *)(LODWORD(v45) + 4);
-      while ( !*(_BYTE *)(LODWORD(v46) + 0x21) )
+      while ( !*(uint8_t *)(LODWORD(v46) + 0x21) )
       {
-        if ( *(_QWORD *)(LODWORD(v46) + 0x10) >= 0x10u )
+        if ( *(uint64_t *)(LODWORD(v46) + 0x10) >= 0x10u )
         {
           v45 = v46;
           v46 = *(float *)LODWORD(v46);
@@ -1924,50 +1913,50 @@ void __cdecl PadRead()
         }
       }
       v47 = *((JOY_BTN *)Element + 1);
-      *(float *)&p_flag_0 = v45;
+      *(float *)&p_flag2 = v45;
       prev_on = v47;
-      if ( LODWORD(v45) == v47 || *(_QWORD *)(LODWORD(v45) + 0x10) > 0x10u )
+      if ( LODWORD(v45) == v47 || *(uint64_t *)(LODWORD(v45) + 0x10) > 0x10u )
       {
-        mouse_lX_low = (_DWORD *)v47;
+        mouse_lX_low = (uint32_t *)v47;
         p_p_flag_0 = (int *)&mouse_lX_low;
       }
       else
       {
-        p_p_flag_0 = (int *)&p_flag_0;
+        p_p_flag_0 = (int *)&p_flag2;
       }
       v49 = *p_p_flag_0;
-      v50 = (_DWORD *)v47;
+      v50 = (uint32_t *)v47;
       v51 = *(void **)(v47 + 4);
-      while ( !*((_BYTE *)v51 + 0x21) )
+      while ( !*((uint8_t *)v51 + 0x21) )
       {
-        if ( *((_QWORD *)v51 + 2) >= 0x800u )
+        if ( *((uint64_t *)v51 + 2) >= 0x800u )
         {
           v50 = v51;
           v51 = *(void **)v51;
         }
         else
         {
-          v51 = (void *)*((_DWORD *)v51 + 2);
+          v51 = (void *)*((uint32_t *)v51 + 2);
         }
       }
-      p_flag_0 = v50;
-      if ( v50 == (_DWORD *)v47 || *((_QWORD *)v50 + 2) > 0x800u )
+      p_flag2 = v50;
+      if ( v50 == (uint32_t *)v47 || *((uint64_t *)v50 + 2) > 0x800u )
       {
         v317 = *(float *)&v47;
         v52 = &v317;
       }
       else
       {
-        v52 = (float *)&p_flag_0;
+        v52 = (float *)&p_flag2;
       }
-      v53 = *(_DWORD *)v52;
-      if ( v49 != prev_on && (v54 = *(_DWORD *)(v49 + 0x18), (v54 & Joy[0].on_14) != 0) && (v54 & Joy[0].old_10) != 0
-        || v53 != prev_on && (*(_DWORD *)(v53 + 0x18) & Joy[0].on_14) != 0
+      v53 = *(uint32_t *)v52;
+      if ( v49 != prev_on && (v54 = *(uint32_t *)(v49 + 0x18), (v54 & Joy[0].on_14) != 0) && (v54 & Joy[0].old_10) != 0
+        || v53 != prev_on && (*(uint32_t *)(v53 + 0x18) & Joy[0].on_14) != 0
         || (pG->Flags_STATUS_1_5020[0] & STA_PL_SPEAR_SET) != 0 )
       {
         if ( (pG->Flags_STATUS_1_5020[0] & STA_PL_SPEAR_SET) != 0 )
         {
-          *(_WORD *)&Joy[0].rightStick_X_8 = 0;
+          *(uint16_t *)&Joy[0].rightStick_X_8 = 0;
           ArrayElementByIndex = GetArrayElementByIndex(0);
           v66 = (int)(*((float *)ArrayElementByIndex + 5) * 127.0999984741211);
           if ( v66 <= 0x7F )
@@ -1991,7 +1980,7 @@ void __cdecl PadRead()
             LOBYTE(v67) = 0x7F;
           }
           Joy[0].leftStick_Y_4 = (char)v67;
-          if ( (unsigned __int8)(LOBYTE(Joy[0].leftStick_X_0) + 0x1F) > 0x3Eu )
+          if ( (uint8_t)(LOBYTE(Joy[0].leftStick_X_0) + 0x1F) > 0x3Eu )
           {
             if ( SLOBYTE(Joy[0].leftStick_X_0) < 0 )
             {
@@ -2007,9 +1996,9 @@ void __cdecl PadRead()
           {
             LOBYTE(v68) = 0;
           }
-          p_flag_0 = (_DWORD *)(char)v68;
+          p_flag2 = (uint32_t *)(char)v68;
           Joy[0].leftStick_X_0 = (int)((double)(char)v68 * pG->deltaTime_70);
-          if ( (unsigned __int8)(LOBYTE(Joy[0].leftStick_Y_4) + 0x1F) > 0x3Eu )
+          if ( (uint8_t)(LOBYTE(Joy[0].leftStick_Y_4) + 0x1F) > 0x3Eu )
           {
             if ( SLOBYTE(Joy[0].leftStick_Y_4) < 0 )
             {
@@ -2025,15 +2014,15 @@ void __cdecl PadRead()
           {
             LOBYTE(v64) = 0;
           }
-          p_flag_0 = (_DWORD *)(char)v64;
+          p_flag2 = (uint32_t *)(char)v64;
           Joy[0].leftStick_Y_4 = (int)((double)(char)v64 * pG->deltaTime_70);
           Joy[0].rightStick_X_8 = (int)(pG->deltaTime_70 * 0.0);
           LODWORD(v64) = (int)(0.0 * pG->deltaTime_70);
         }
         else
         {
-          v55 = (float *)GetArrayElementByIndex(0);
-          v56 = (int)(v55[5] * 127.0999984741211);
+          arrayElementByIndex = (float *)GetArrayElementByIndex(0);
+          v56 = (int)(arrayElementByIndex[5] * 127.0999984741211);
           if ( v56 <= 0x7F )
           {
             if ( v56 < (int)0xFFFFFF81 )
@@ -2044,7 +2033,7 @@ void __cdecl PadRead()
             LOBYTE(v56) = 0x7F;
           }
           Joy[0].leftStick_X_0 = (char)v56;
-          v57 = (int)(v55[6] * 127.0999984741211);
+          v57 = (int)(arrayElementByIndex[6] * 127.0999984741211);
           if ( v57 <= 0x7F )
           {
             if ( v57 < (int)0xFFFFFF81 )
@@ -2055,19 +2044,19 @@ void __cdecl PadRead()
             LOBYTE(v57) = 0x7F;
           }
           Joy[0].leftStick_Y_4 = (char)v57;
-          v58 = (int)(v55[3] * 127.0999984741211);
+          v58 = (int)(arrayElementByIndex[3] * 127.0999984741211);
           if ( v58 <= 0x7F )
           {
             v59 = 0x81;
             if ( v58 >= (int)0xFFFFFF81 )
-              v59 = (int)(v55[3] * 127.0999984741211);
+              v59 = (int)(arrayElementByIndex[3] * 127.0999984741211);
           }
           else
           {
             v59 = 0x7F;
           }
           Joy[0].rightStick_X_8 = v59;
-          v60 = (int)(127.0999984741211 * v55[4]);
+          v60 = (int)(127.0999984741211 * arrayElementByIndex[4]);
           if ( v60 <= 0x7F )
           {
             Joy[0].rightStick_Y_9 = 0x81;
@@ -2078,7 +2067,7 @@ void __cdecl PadRead()
           {
             Joy[0].rightStick_Y_9 = 0x7F;
           }
-          if ( (unsigned __int8)(LOBYTE(Joy[0].leftStick_X_0) + 0x1F) > 0x3Eu )
+          if ( (uint8_t)(LOBYTE(Joy[0].leftStick_X_0) + 0x1F) > 0x3Eu )
           {
             if ( SLOBYTE(Joy[0].leftStick_X_0) < 0 )
             {
@@ -2095,7 +2084,7 @@ void __cdecl PadRead()
             LOBYTE(v61) = 0;
           }
           Joy[0].leftStick_X_0 = (char)v61;
-          if ( (unsigned __int8)(LOBYTE(Joy[0].leftStick_Y_4) + 0x1F) > 0x3Eu )
+          if ( (uint8_t)(LOBYTE(Joy[0].leftStick_Y_4) + 0x1F) > 0x3Eu )
           {
             if ( SLOBYTE(Joy[0].leftStick_Y_4) < 0 )
             {
@@ -2112,7 +2101,7 @@ void __cdecl PadRead()
             LOBYTE(v62) = 0;
           }
           Joy[0].leftStick_Y_4 = (char)v62;
-          if ( (unsigned __int8)(v59 + 0x1F) > 0x3Eu )
+          if ( (uint8_t)(v59 + 0x1F) > 0x3Eu )
           {
             if ( v59 < 0 )
             {
@@ -2129,7 +2118,7 @@ void __cdecl PadRead()
             LOBYTE(v63) = 0;
           }
           Joy[0].rightStick_X_8 = v63;
-          if ( (unsigned __int8)(Joy[0].rightStick_Y_9 + 0x1F) > 0x3Eu )
+          if ( (uint8_t)(Joy[0].rightStick_Y_9 + 0x1F) > 0x3Eu )
           {
             if ( Joy[0].rightStick_Y_9 < 0 )
             {
@@ -2149,84 +2138,84 @@ void __cdecl PadRead()
         Joy[0].rightStick_Y_9 = v64;
       }
     }
-    v69 = v324;
-    if ( v324->triggerLeft_A > 0x1Eu )
-      v324->on_14 |= 0x80u;
-    if ( v69->triggerRight_B > 0x1Eu )
-      v69->on_14 |= 0x10u;
-    *(float *)&v324 = (float)v69->leftStick_X_0;
-    *(float *)&prev_on = (float)v69->leftStick_Y_4;
-    *(float *)&p_flag_0 = atan2f(*(float *)&prev_on, *(float *)&v324);
-    *(float *)&v319 = -*(float *)&p_flag_0;
-    *(float *)&p_flag_0 = *(float *)&v324 * *(float *)&v324 + *(float *)&prev_on * *(float *)&prev_on;
-    if ( *(float *)&p_flag_0 > flt_82CA2C * flt_82CA2C )
+    joy3 = joy8;
+    if ( joy8->triggerLeft_A > 0x1Eu )
+      joy8->on_14 |= 0x80u;
+    if ( joy3->triggerRight_B > 0x1Eu )
+      joy3->on_14 |= 0x10u;
+    *(float *)&joy8 = (float)joy3->leftStick_X_0;
+    *(float *)&prev_on = (float)joy3->leftStick_Y_4;
+    *(float *)&p_flag2 = atan2f(*(float *)&prev_on, *(float *)&joy8);
+    *(float *)&v319 = -*(float *)&p_flag2;
+    *(float *)&p_flag2 = *(float *)&joy8 * *(float *)&joy8 + *(float *)&prev_on * *(float *)&prev_on;
+    if ( *(float *)&p_flag2 > flt_82CA2C * flt_82CA2C )
     {
       v70 = *(float *)&v319;
       v71 = flt_82CA30 * 0.01745329300562541;
       if ( *(float *)&v319 >= 0.0 )
       {
         if ( v71 > v70 )
-          v69->on_14 |= 0x80000u;
+          joy3->on_14 |= 0x80000u;
         if ( flt_82CA34 * 0.01745329300562541 < v70 )
-          v69->on_14 |= 0x40000u;
+          joy3->on_14 |= 0x40000u;
         if ( flt_82CA38 * 0.01745329300562541 < v70 && 0.01745329300562541 * flt_82CA3C > v70 )
-          v69->on_14 |= 0x10000u;
+          joy3->on_14 |= 0x10000u;
       }
       else
       {
         if ( -v71 < v70 )
-          v69->on_14 |= 0x80000u;
+          joy3->on_14 |= 0x80000u;
         if ( -(flt_82CA34 * 0.01745329300562541) > v70 )
-          v69->on_14 |= 0x40000u;
+          joy3->on_14 |= 0x40000u;
         if ( -(flt_82CA38 * 0.01745329300562541) > v70 && -(0.01745329300562541 * flt_82CA3C) < v70 )
-          v69->on_14 |= 0x20000u;
+          joy3->on_14 |= 0x20000u;
       }
     }
-    rightStick_X_8 = v69->rightStick_X_8;
+    rightStick_X = joy3->rightStick_X_8;
     v73 = v316;
-    if ( rightStick_X_8 >= v316 )
+    if ( rightStick_X >= v316 )
     {
-      if ( v325 >= rightStick_X_8 )
-        v69->rightStick_X_8 = 0;
+      if ( v325 >= rightStick_X )
+        joy3->rightStick_X_8 = 0;
       else
-        v69->on_14 |= 0x200000u;
+        joy3->on_14 |= 0x200000u;
     }
     else
     {
-      v69->on_14 |= 0x100000u;
+      joy3->on_14 |= 0x100000u;
     }
-    rightStick_Y_9 = v69->rightStick_Y_9;
-    if ( rightStick_Y_9 >= v73 )
+    rightStick_Y = joy3->rightStick_Y_9;
+    if ( rightStick_Y >= v73 )
     {
-      if ( v325 >= rightStick_Y_9 )
-        v69->rightStick_Y_9 = 0;
+      if ( v325 >= rightStick_Y )
+        joy3->rightStick_Y_9 = 0;
       else
-        v69->on_14 |= 0x800000u;
+        joy3->on_14 |= 0x800000u;
     }
     else
     {
-      v69->on_14 |= 0x400000u;
+      joy3->on_14 |= 0x400000u;
     }
     if ( pSys->pad_type_B == 2 && SLOBYTE(Joy[0].on_14) < 0 )
     {
-      on_14 = Joy[0].on_14;
+      on = Joy[0].on_14;
       if ( (Joy[0].on_14 & 0x800000) != 0 )
       {
-        on_14 = Joy[0].on_14 | 0x80000;
+        on = Joy[0].on_14 | 0x80000;
         Joy[0].on_14 |= 0x80000u;
       }
-      if ( (on_14 & 0x400000) != 0 )
+      if ( (on & 0x400000) != 0 )
       {
-        on_14 |= 0x40000u;
-        Joy[0].on_14 = on_14;
+        on |= 0x40000u;
+        Joy[0].on_14 = on;
       }
-      if ( (on_14 & 0x100000) != 0 )
+      if ( (on & 0x100000) != 0 )
       {
-        on_14 |= 0x10000u;
-        Joy[0].on_14 = on_14;
+        on |= 0x10000u;
+        Joy[0].on_14 = on;
       }
-      if ( (on_14 & 0x200000) != 0 )
-        Joy[0].on_14 = on_14 | 0x20000;
+      if ( (on & 0x200000) != 0 )
+        Joy[0].on_14 = on | 0x20000;
     }
   }
   ResetJoypadState();
@@ -2247,17 +2236,17 @@ void __cdecl PadRead()
         v325 = (pG->Flags_STATUS_3_5028[0] & STA_TYPEWRITER) != 0;
     }
   }
-  if ( (unsigned int)iLastUsedController <= ControllerType_Mouse )
+  if ( (uint32_t)iLastUsedController <= ControllerType_Mouse )
   {
-    keyboard_4 = cQloc::GetQloc()->keyboard_4;
-    if ( keyboard_4 )
-      cQlocKeyboard::CopyState(keyboard_4, v330);
-    mouse_0 = cQloc::GetQloc()->mouse_0;
-    if ( mouse_0 )
-      cQlocMouse::CopyState(mouse_0, &a2);
-    v79 = cQloc::GetQloc()->mouse_0;
-    if ( v79 )
-      cQlocMouse::CopyPrevState(v79, &v328);
+    keyboard = cQloc::GetQloc()->keyboard_4;
+    if ( keyboard )
+      cQlocKeyboard::CopyState(keyboard, v330);
+    mouse = cQloc::GetQloc()->mouse_0;
+    if ( mouse )
+      cQlocMouse::CopyState(mouse, &a2);
+    qlocMouse = cQloc::GetQloc()->mouse_0;
+    if ( qlocMouse )
+      cQlocMouse::CopyPrevState(qlocMouse, &v328);
     v321 = 1;
     if ( v330[DIK_LALT] == KEY_STATE_PRESS || v330[DIK_LALT] == KEY_STATE_HELD || v330[DIK_LALT] == KEY_STATE_RELEASE )
       v330[DIK_TAB] = KEY_STATE_NONE;
@@ -2270,33 +2259,33 @@ void __cdecl PadRead()
     else
     {
       v86 = 2;
-      mouse_lX_low = (_DWORD *)LODWORD(a2.mouse_lX);
-      *(float *)&v324 = 1.0;
+      mouse_lX_low = (uint32_t *)LODWORD(a2.mouse_lX);
+      *(float *)&joy8 = 1.0;
       while ( 1 )
       {
         v87 = *(float *)&mouse_lX_low;
         if ( (v86 & 1) != 0 )
-          *(float *)&v324 = *(float *)&v324 * v87;
+          *(float *)&joy8 = *(float *)&joy8 * v87;
         v86 >>= 1;
         if ( !v86 )
           break;
         *(float *)&mouse_lX_low = v87 * v87;
       }
       v88 = 2;
-      v317 = *(float *)&v324;
-      mouse_lX_low = (_DWORD *)LODWORD(a2.mouse_lY);
-      *(float *)&v324 = 1.0;
+      v317 = *(float *)&joy8;
+      mouse_lX_low = (uint32_t *)LODWORD(a2.mouse_lY);
+      *(float *)&joy8 = 1.0;
       while ( 1 )
       {
         v89 = *(float *)&mouse_lX_low;
         if ( (v88 & 1) != 0 )
-          *(float *)&v324 = *(float *)&v324 * v89;
+          *(float *)&joy8 = *(float *)&joy8 * v89;
         v88 >>= 1;
         if ( !v88 )
           break;
         *(float *)&mouse_lX_low = v89 * v89;
       }
-      *(float *)&v319 = *(float *)&v324 + v317;
+      *(float *)&v319 = *(float *)&joy8 + v317;
       *(float *)&v319 = sqrt(*(float *)&v319);
       v317 = *(float *)&v319;
       *(float *)&v319 = (float)GetSystemVcnt();
@@ -2316,32 +2305,32 @@ void __cdecl PadRead()
       {
         v82 = *(float *)&joyNo;
 LABEL_237:
-        v319 = (unsigned __int8)g_MOUSE_SENS;
-        *(float *)&prev_on = (double)(unsigned __int8)g_MOUSE_SENS / 15.0;
+        v319 = (uint8_t)g_MOUSE_SENS;
+        *(float *)&prev_on = (double)(uint8_t)g_MOUSE_SENS / 15.0;
         v83 = v81 / 50.0 * *(float *)&prev_on;
         v84 = *(float *)&prev_on;
         if ( g_QlocMosueAiming )
         {
-          *(float *)&v324 = v83 * 0.5;
+          *(float *)&joy8 = v83 * 0.5;
           v85 = v82 / 50.0 * v84 * -0.5;
         }
         else
         {
-          *(float *)&v324 = v83;
+          *(float *)&joy8 = v83;
           v85 = -(v82 / 50.0 * v84);
         }
         *(float *)&prev_on = v85;
         if ( (pG->Flags_STATUS_1_5020[0] & STA_PL_SPEAR_SET) != 0 )
-          *(float *)&v324 = *(float *)&v324 + *(float *)&v324;
+          *(float *)&joy8 = *(float *)&joy8 + *(float *)&joy8;
         if ( !QTEactive )
           goto LABEL_304;
-        v95 = Data_Handler_2A5810();
-        ConditionalPointer = (float *)GetConditionalPointer(v95);
+        dataHandler2a5810Ret2 = Data_Handler_2A5810();
+        ConditionalPointer = (float *)GetConditionalPointer(dataHandler2a5810Ret2);
         v313 = 0x400000000000LL;
         *(float *)&v97 = COERCE_FLOAT(FindTreeLowerBound(ConditionalPointer, &v313));
         v98 = ConditionalPointer[1];
         v319 = (int)v97;
-        if ( v97 == (int *)LODWORD(v98) || *((_QWORD *)v97 + 2) > 0x400000000000uLL )
+        if ( v97 == (int *)LODWORD(v98) || *((uint64_t *)v97 + 2) > 0x400000000000uLL )
         {
           v317 = v98;
           v99 = (int *)&v317;
@@ -2351,12 +2340,12 @@ LABEL_237:
           v99 = &v319;
         }
         v100 = *v99;
-        v101 = *(_DWORD *)(v100 + 0x18);
-        HIDWORD(v312) = *(_DWORD *)(v100 + 0x1C);
+        v101 = *(uint32_t *)(v100 + 0x18);
+        HIDWORD(v312) = *(uint32_t *)(v100 + 0x1C);
         v313 = 0x800000000000LL;
         *(float *)&v102 = COERCE_FLOAT(FindTreeLowerBound(ConditionalPointer, &v313));
         v319 = (int)v102;
-        if ( v102 == (int *)LODWORD(v98) || *((_QWORD *)v102 + 2) > 0x800000000000uLL )
+        if ( v102 == (int *)LODWORD(v98) || *((uint64_t *)v102 + 2) > 0x800000000000uLL )
         {
           v317 = v98;
           v103 = (int *)&v317;
@@ -2366,8 +2355,8 @@ LABEL_237:
           v103 = &v319;
         }
         v104 = *v103;
-        HIDWORD(v105) = *(_DWORD *)(v104 + 0x18);
-        LODWORD(v105) = *(_DWORD *)(v104 + 0x1C);
+        HIDWORD(v105) = *(uint32_t *)(v104 + 0x18);
+        LODWORD(v105) = *(uint32_t *)(v104 + 0x1C);
         if ( !__PAIR64__(v101, HIDWORD(v312)) || HIDWORD(v312) || v101 > 0xFF )
           v101 = 0x2D;
         if ( !v105 )
@@ -2380,14 +2369,14 @@ LABEL_237:
         v106 = v330[v101];
         if ( v106 == KEY_STATE_PRESS )
         {
-          if ( pG->curRoomId_4FAC == 0x21B )
+          if ( pG->curRoomId_4FAC == ROOM_R21B )
             Key.btn_on_18.lo |= 0x80000000;
           Key.btn_on_18.lo |= 0x80000u;
           Joy[0].on_14 |= 0x80000u;
         }
         if ( v106 == KEY_STATE_HELD )
         {
-          if ( pG->curRoomId_4FAC == 0x21B )
+          if ( pG->curRoomId_4FAC == ROOM_R21B )
             Key.btn_on_18.lo |= 0x80000000;
           Key.btn_on_18.lo |= 0x80000u;
           Joy[0].on_14 |= 0x80000u;
@@ -2412,7 +2401,7 @@ LABEL_237:
           {
 LABEL_291:
             Joy[0].on_14 &= 0xFFFFFF6F;
-            *(_WORD *)&Key.triggerLeft_A = 0;
+            *(uint16_t *)&Key.triggerLeft_A = 0;
             Key.btn_on_18.lo &= 0xFFFFF7EF;
 LABEL_303:
             v76 = v321;
@@ -2421,7 +2410,7 @@ LABEL_304:
               v108 = 20.0;
             else
               v108 = 70.0;
-            flt_E22930 = *(float *)&v324 / v108 + flt_E22930;
+            flt_E22930 = *(float *)&joy8 / v108 + flt_E22930;
             flt_E22934 = flt_E22934 - *(float *)&prev_on / v108;
             if ( flt_E22930 <= 1.0 )
             {
@@ -2449,19 +2438,19 @@ LABEL_304:
             {
               flt_E22930 = 0.0;
               flt_E22934 = 0.0;
-              v111 = Data_Handler_2A5810();
-              v112 = COERCE_FLOAT(THIS_PTR_ADDR_28E500_xref(v111));
+              dataHandler2a5810Ret3 = Data_Handler_2A5810();
+              v112 = COERCE_FLOAT(THIS_PTR_ADDR_28E500_xref(dataHandler2a5810Ret3));
               *(float *)&mouse_lX_low = v112;
-              v113 = Data_Handler_2A5810();
-              *(float *)&p_flag_0 = COERCE_FLOAT(GetConditionalPointer(v113));
+              dataHandler2a5810Ret4 = Data_Handler_2A5810();
+              *(float *)&p_flag2 = COERCE_FLOAT(GetConditionalPointer(dataHandler2a5810Ret4));
             }
             else
             {
-              v114 = Data_Handler_2A5810();
-              v112 = COERCE_FLOAT(GetConditionalPointer(v114));
+              dataHandler2a5810Ret5 = Data_Handler_2A5810();
+              v112 = COERCE_FLOAT(GetConditionalPointer(dataHandler2a5810Ret5));
               *(float *)&mouse_lX_low = v112;
             }
-            if ( v112 != 0.0 && *(_DWORD *)(LODWORD(v112) + 8) )
+            if ( v112 != 0.0 && *(uint32_t *)(LODWORD(v112) + 8) )
             {
               joyNo = 0;
               while ( 1 )
@@ -2482,12 +2471,12 @@ LABEL_359:
                 {
                   if ( v76 == 0x800 && !HIDWORD(v321) )
                   {
-                    v124 = mouse_lX_low;
+                    mouse_lX_low3 = mouse_lX_low;
                     v304 = 0x800;
                     *(float *)&v125 = COERCE_FLOAT(FindTreeLowerBound(mouse_lX_low, &v304));
-                    v126 = (int *)v124[1];
+                    v126 = (int *)mouse_lX_low3[1];
                     v319 = (int)v125;
-                    if ( v125 == v126 || *((_QWORD *)v125 + 2) > 0x800u )
+                    if ( v125 == v126 || *((uint64_t *)v125 + 2) > 0x800u )
                     {
                       v310 = v126;
                       v127 = (int *)&v310;
@@ -2496,7 +2485,7 @@ LABEL_359:
                     {
                       v127 = &v319;
                     }
-                    if ( v330[*(_DWORD *)(*v127 + 0x18) & 0x1FF] == KEY_STATE_PRESS )
+                    if ( v330[*(uint32_t *)(*v127 + 0x18) & 0x1FF] == KEY_STATE_PRESS )
                     {
                       Key.triggerLeft_A = 0xFF;
                       Key.btn_on_18.lo = LO_KEY_Z;
@@ -2511,12 +2500,12 @@ LABEL_359:
                 }
                 else
                 {
-                  v120 = mouse_lX_low;
+                  mouse_lX_low2 = mouse_lX_low;
                   v303 = 0x10;
                   *(float *)&v121 = COERCE_FLOAT(FindTreeLowerBound(mouse_lX_low, &v303));
-                  v122 = (int *)v120[1];
+                  v122 = (int *)mouse_lX_low2[1];
                   v319 = (int)v121;
-                  if ( v121 == v122 || *((_QWORD *)v121 + 2) > 0x10u )
+                  if ( v121 == v122 || *((uint64_t *)v121 + 2) > 0x10u )
                   {
                     v309 = v122;
                     v123 = (int *)&v309;
@@ -2525,7 +2514,7 @@ LABEL_359:
                   {
                     v123 = &v319;
                   }
-                  if ( v330[*(_DWORD *)(*v123 + 0x18) & 0x1FF] == KEY_STATE_PRESS )
+                  if ( v330[*(uint32_t *)(*v123 + 0x18) & 0x1FF] == KEY_STATE_PRESS )
                   {
                     Key.triggerRight_B = 0xFF;
                     Key.btn_on_18.lo = LO_KEY_Z;
@@ -2545,14 +2534,14 @@ LABEL_359:
                   if ( v330[(*FindLowerBoundInTree(mouse_lX_low, &v311, &v312))[6] & 0x1FF] == KEY_STATE_HELD )
                     Key.btn_on_18.lo |= KEY_OK;
 LABEL_382:
-                  v128 = mouse_lX_low;
+                  mouse_lX_low4 = mouse_lX_low;
                   v129 = 0;
                   *(float *)&v319 = 0.0;
                   *(float *)&v130 = COERCE_FLOAT(FindTreeLowerBound(mouse_lX_low, &v321));
-                  v131 = (int *)v128[1];
+                  v131 = (int *)mouse_lX_low4[1];
                   v132 = HIDWORD(v321);
                   v319 = (int)v130;
-                  if ( v130 == v131 || __PAIR64__(HIDWORD(v321), v76) < *((_QWORD *)v130 + 2) )
+                  if ( v130 == v131 || __PAIR64__(HIDWORD(v321), v76) < *((uint64_t *)v130 + 2) )
                   {
                     v315 = v131;
                     v133 = (int *)&v315;
@@ -2564,7 +2553,7 @@ LABEL_382:
                   v134 = *v133;
                   if ( (int *)v134 != v131 )
                   {
-                    v129 = *(_DWORD *)(v134 + 0x18) & 0x1FF;
+                    v129 = *(uint32_t *)(v134 + 0x18) & 0x1FF;
                     *(float *)&v319 = 0.0;
                   }
                   if ( (v76 == 0x10 && !HIDWORD(v321) || v76 == 0x800 && !HIDWORD(v321))
@@ -2577,8 +2566,8 @@ LABEL_382:
                     flt_E22934 = 0.0;
                     Joy[0].leftStick_Y_4 = 0;
                     Key.AnalogLY_4 = 0;
-                    *(_WORD *)&Joy[0].rightStick_X_8 = 0;
-                    *(_WORD *)&Key.AnalogRX_8 = 0;
+                    *(uint16_t *)&Joy[0].rightStick_X_8 = 0;
+                    *(uint16_t *)&Key.AnalogRX_8 = 0;
                   }
                   else
                   {
@@ -2694,23 +2683,23 @@ LABEL_440:
                     }
                     if ( v76 == 0x4000 && !HIDWORD(v321) )
                     {
-                      v142 = minmax(0xF83E, 0xFFFFFF81, 0x7F);
+                      minmaxRet = minmax(0xF83E, 0xFFFFFF81, 0x7F);
 LABEL_457:
-                      Joy[0].rightStick_Y_9 = v142;
+                      Joy[0].rightStick_Y_9 = minmaxRet;
                       goto LABEL_458;
                     }
                     if ( v76 == 0x8000 && !HIDWORD(v321) )
                     {
-                      v142 = minmax(0xFFFF07C2, 0xFFFFFF81, 0x7F);
+                      minmaxRet = minmax(0xFFFF07C2, 0xFFFFFF81, 0x7F);
                       goto LABEL_457;
                     }
                   }
 LABEL_458:
-                  v143 = (float *)mouse_lX_low;
+                  mouse_lX_low5 = (float *)mouse_lX_low;
                   *(float *)&v144 = COERCE_FLOAT(FindTreeLowerBound(mouse_lX_low, &v321));
-                  v145 = v143[1];
+                  v145 = mouse_lX_low5[1];
                   v319 = (int)v144;
-                  if ( v144 == (int *)LODWORD(v145) || __PAIR64__(v132, v76) < *((_QWORD *)v144 + 2) )
+                  if ( v144 == (int *)LODWORD(v145) || __PAIR64__(v132, v76) < *((uint64_t *)v144 + 2) )
                   {
                     v326 = v145;
                     v146 = (int *)&v326;
@@ -2727,8 +2716,8 @@ LABEL_458:
                   }
                   else
                   {
-                    v150 = *(_DWORD *)(v147 + 0x18);
-                    v149 = *(_DWORD *)(v147 + 0x1C);
+                    v150 = *(uint32_t *)(v147 + 0x18);
+                    v149 = *(uint32_t *)(v147 + 0x1C);
                     v148 = v150 & 0xFFFFFE00;
                   }
                   LODWORD(v313) = a2.buttonsRaw_hi_18 & v148;
@@ -2744,7 +2733,7 @@ LABEL_458:
                     flt_E22934 = 0.0;
                     if ( v321 == 0x10 )
                     {
-                      *(float *)&v324 = 0.0;
+                      *(float *)&joy8 = 0.0;
                       *(float *)&prev_on = 0.0;
                     }
                   }
@@ -2802,7 +2791,7 @@ LABEL_458:
                   v157 = HIDWORD(v321);
                   if ( v313 )
                   {
-                    *(_QWORD *)&Key.btn_on_18 |= v321;
+                    *(uint64_t *)&Key.btn_on_18 |= v321;
                     if ( v321 == 1 || v321 == 2 || v321 == 8 || v321 == 4 )
                       goto LABEL_506;
                     if ( v321 == 0x10 )
@@ -2814,7 +2803,7 @@ LABEL_458:
                           v158 = v153;
                           v159 = v152;
                           v160 = v158;
-                          *(float *)&v324 = v159;
+                          *(float *)&joy8 = v159;
                           *(float *)&prev_on = v159;
                           goto LABEL_508;
                         }
@@ -2840,14 +2829,14 @@ LABEL_509:
                     if ( v321 == 0x800 )
                     {
 LABEL_511:
-                      v163 = *(float *)&v324;
-                      flt_E22930 = *(float *)&v324;
+                      v163 = *(float *)&joy8;
+                      flt_E22930 = *(float *)&joy8;
                       v164 = *(float *)&prev_on;
                       flt_E22934 = *(float *)&prev_on;
                     }
                     else
                     {
-                      v163 = *(float *)&v324;
+                      v163 = *(float *)&joy8;
                       v164 = *(float *)&prev_on;
                     }
                     if ( v321 == 0x8000000 || v321 == 0x4000000 )
@@ -2898,7 +2887,7 @@ LABEL_511:
                     {
                       v168 = v164;
                     }
-                    if ( (_DWORD)v321 == 0x1000000 && !v157 || (_DWORD)v321 == 0x2000000 && !v157 )
+                    if ( (uint32_t)v321 == 0x1000000 && !v157 || (uint32_t)v321 == 0x2000000 && !v157 )
                     {
                       v174 = v168 * v153;
                       if ( g_QlocMosueAiming )
@@ -2936,7 +2925,7 @@ LABEL_511:
                       }
                     }
                   }
-                  if ( !(_DWORD)v321 && (v157 == 0x20 || v321 == 0x1000000000LL) && v152 != flt_E22930 )
+                  if ( !(uint32_t)v321 && (v157 == 0x20 || v321 == 0x1000000000LL) && v152 != flt_E22930 )
                   {
                     v177 = (int)(flt_E22930 * v153);
                     if ( v177 <= 0x7F )
@@ -2951,8 +2940,8 @@ LABEL_511:
                       Key.AnalogRX_8 = 0x7F;
                     }
                   }
-                  v178 = pG->Flags_STATUS_0_501C[0];
-                  if ( (v178 & STA_CAM_SHOULDER) == 0 && (v178 & STA_SCOPE_CAMERA) == 0 )
+                  flagsStatus = pG->Flags_STATUS_0_501C[0];
+                  if ( (flagsStatus & STA_CAM_SHOULDER) == 0 && (flagsStatus & STA_SCOPE_CAMERA) == 0 )
                   {
                     if ( (v321 == 0x4000 || v321 == 0x8000) && flt_E22934 != v152 )
                     {
@@ -2975,15 +2964,15 @@ LABEL_511:
                   {
                     if ( v321 == 0x4000 )
                     {
-                      v180 = minmax(0x7F, 0xFFFFFF81, 0x7F);
+                      minmaxRet2 = minmax(0x7F, 0xFFFFFF81, 0x7F);
                       goto LABEL_564;
                     }
                     if ( v321 == 0x8000 )
                     {
-                      v180 = minmax(0xFFFFFF81, 0xFFFFFF81, 0x7F);
+                      minmaxRet2 = minmax(0xFFFFFF81, 0xFFFFFF81, 0x7F);
 LABEL_564:
-                      Key.AnalogRY_9 = v180;
-                      Joy[0].rightStick_Y_9 = v180;
+                      Key.AnalogRY_9 = minmaxRet2;
+                      Joy[0].rightStick_Y_9 = minmaxRet2;
                     }
                   }
 LABEL_567:
@@ -3002,10 +2991,10 @@ LABEL_568:
               }
               v115 = HIDWORD(v321);
               v116 = v76;
-              *(float *)&v117 = COERCE_FLOAT(FindTreeLowerBound(p_flag_0, &v321));
-              v118 = *((float *)p_flag_0 + 1);
+              *(float *)&v117 = COERCE_FLOAT(FindTreeLowerBound(p_flag2, &v321));
+              v118 = *((float *)p_flag2 + 1);
               v319 = (int)v117;
-              if ( v117 == (int *)LODWORD(v118) || __PAIR64__(v115, v76) < *((_QWORD *)v117 + 2) )
+              if ( v117 == (int *)LODWORD(v118) || __PAIR64__(v115, v76) < *((uint64_t *)v117 + 2) )
               {
                 v317 = v118;
                 v119 = (int *)&v317;
@@ -3014,7 +3003,7 @@ LABEL_568:
               {
                 v119 = &v319;
               }
-              if ( v330[*(_DWORD *)(*v119 + 0x18) & 0x1FF] != KEY_STATE_HELD )
+              if ( v330[*(uint32_t *)(*v119 + 0x18) & 0x1FF] != KEY_STATE_HELD )
               {
 LABEL_353:
                 if ( (a2.buttonsRaw_hi_18 & 0x200) != 0
@@ -3057,18 +3046,18 @@ LABEL_349:
 LABEL_569:
             if ( pzzlActive )
             {
-              v182 = Data_Handler_2A5810();
-              v183 = GetConditionalPointer(v182);
-              v184 = v183;
-              if ( v183 )
+              dataHandler2a5810Ret6 = Data_Handler_2A5810();
+              conditionalPointer = GetConditionalPointer(dataHandler2a5810Ret6);
+              v184 = conditionalPointer;
+              if ( conditionalPointer )
               {
-                if ( v183[2] )
+                if ( conditionalPointer[2] )
                 {
                   v312 = 0x100000;
-                  *(float *)&v185 = COERCE_FLOAT(FindTreeLowerBound(v183, &v312));
+                  *(float *)&v185 = COERCE_FLOAT(FindTreeLowerBound(conditionalPointer, &v312));
                   v186 = (int *)v184[1];
                   v326 = *(float *)&v185;
-                  if ( v185 == v186 || *((_QWORD *)v185 + 2) > 0x100000u )
+                  if ( v185 == v186 || *((uint64_t *)v185 + 2) > 0x100000u )
                   {
                     v315 = v186;
                     v187 = (float *)&v315;
@@ -3094,7 +3083,7 @@ LABEL_569:
                   *(float *)&v191 = COERCE_FLOAT(FindTreeLowerBound(v184, &v312));
                   v192 = (int *)v184[1];
                   v326 = *(float *)&v191;
-                  if ( v191 == v192 || *((_QWORD *)v191 + 2) > 0x100000u )
+                  if ( v191 == v192 || *((uint64_t *)v191 + 2) > 0x100000u )
                   {
                     v315 = v192;
                     v193 = (float *)&v315;
@@ -3103,16 +3092,16 @@ LABEL_569:
                   {
                     v193 = &v326;
                   }
-                  v194 = *(_DWORD *)v193;
+                  v194 = *(uint32_t *)v193;
                   if ( *(int **)v193 != v192 )
                   {
-                    HIDWORD(v195) = *(_DWORD *)(v194 + 0x1C);
-                    LODWORD(v195) = *(_DWORD *)(v194 + 0x18) & 0xFFFFFE00;
+                    HIDWORD(v195) = *(uint32_t *)(v194 + 0x1C);
+                    LODWORD(v195) = *(uint32_t *)(v194 + 0x18) & 0xFFFFFE00;
                     if ( v195 )
                     {
-                      if ( (*(_QWORD *)&a2.buttonsPressed_hi_20 & v195) != 0 )
+                      if ( (*(uint64_t *)&a2.buttonsPressed_hi_20 & v195) != 0 )
                         Key.btn_trg_20.lo |= 0x100000u;
-                      if ( (*(_QWORD *)&a2.buttonsRaw_hi_18 & v195) != 0 )
+                      if ( (*(uint64_t *)&a2.buttonsRaw_hi_18 & v195) != 0 )
                         Key.btn_on_18.lo |= 0x100000u;
                     }
                   }
@@ -3174,22 +3163,22 @@ LABEL_592:
     goto LABEL_833;
   if ( !g_QlocClass )
   {
-    v197 = (cQloc *)malloc(0x2114u);
-    v198 = v197;
-    if ( v197 )
+    qloc2 = (cQloc *)malloc(0x2114u);
+    qloc3 = qloc2;
+    if ( qloc2 )
     {
-      v197->mouse_0 = 0;
-      v197->keyboard_4 = 0;
-      cQlocInner::cQlocInner(&v197->inner_8);
+      qloc2->mouse_0 = 0;
+      qloc2->keyboard_4 = 0;
+      cQlocInner::cQlocInner(&qloc2->inner_8);
     }
     else
     {
-      v198 = 0;
+      qloc3 = 0;
     }
-    g_QlocClass = v198;
-    memset(v198, 0, sizeof(cQloc));
+    g_QlocClass = qloc3;
+    memset(qloc3, 0, sizeof(cQloc));
   }
-  v199 = g_QlocClass;
+  qloc4 = g_QlocClass;
   v200 = 0;
   v201 = 0;
   v305 = 0;
@@ -3197,23 +3186,23 @@ LABEL_592:
   v307 = 0;
   if ( g_QlocClass->inner_8.field_2100 > 0 )
   {
-    p_inner_8 = &g_QlocClass->inner_8;
+    p_inner = &g_QlocClass->inner_8;
     do
     {
-      if ( p_inner_8->field_0[0].field_80 )
+      if ( p_inner->field_0[0].field_80 )
       {
         a2.buttonsPressed_lo_24 = 0;
         a2.buttonsReleased_hi_28 = 0xF;
         a2.unk_14[0] = 0;
-        std::wstring::assign(a2.unk_14, p_inner_8, strlen((const char *)p_inner_8));
+        std::wstring::assign(a2.unk_14, p_inner, strlen((const char *)p_inner));
         std::vector<std::wstring>::push_back((int *)&v305, (void **)a2.unk_14);
         if ( a2.buttonsReleased_hi_28 >= 0x10 )
           free(*(void **)a2.unk_14);
       }
       ++v201;
-      p_inner_8 = (cQlocInner *)((char *)p_inner_8 + 0x84);
+      p_inner = (cQlocInner *)((char *)p_inner + 0x84);
     }
-    while ( v201 < v199->inner_8.field_2100 );
+    while ( v201 < qloc4->inner_8.field_2100 );
     v200 = (void **)v305;
   }
   v203 = (JOY_BTN)v200;
@@ -3227,42 +3216,42 @@ LABEL_592:
     v205 = &v331[-lastUsedControllerID];
     do
     {
-      v206 = *(_BYTE *)v204;
-      v205[v204] = *(_BYTE *)v204;
+      v206 = *(uint8_t *)v204;
+      v205[v204] = *(uint8_t *)v204;
       ++v204;
     }
     while ( v206 );
-    v207 = *(_DWORD *)(v203 + 0x14);
+    v207 = *(uint32_t *)(v203 + 0x14);
     if ( v207 < 0x10 )
       v208 = (const char *)v203;
     else
       v208 = *(const char **)v203;
     if ( strcmp(v331, v208) )
       goto LABEL_825;
-    v209 = prev_on;
+    prev_on2 = prev_on;
     if ( v207 < 0x10 )
       v210 = (const char *)prev_on;
     else
       v210 = *(const char **)prev_on;
     if ( !g_QlocClass )
     {
-      v211 = (cQloc *)malloc(0x2114u);
-      v212 = v211;
-      if ( v211 )
+      qloc5 = (cQloc *)malloc(0x2114u);
+      qloc6 = qloc5;
+      if ( qloc5 )
       {
-        v211->mouse_0 = 0;
-        v211->keyboard_4 = 0;
-        cQlocInner::cQlocInner(&v211->inner_8);
+        qloc5->mouse_0 = 0;
+        qloc5->keyboard_4 = 0;
+        cQlocInner::cQlocInner(&qloc5->inner_8);
       }
       else
       {
-        v212 = 0;
+        qloc6 = 0;
       }
-      g_QlocClass = v212;
-      memset(v212, 0, sizeof(cQloc));
+      g_QlocClass = qloc6;
+      memset(qloc6, 0, sizeof(cQloc));
     }
-    v213 = (const void *)cQloc::sub_9647D0(g_QlocClass, v210);
-    cEm_CopyData(v213, v327);
+    sub9647d0Ret = (const void *)cQloc::sub_9647D0(g_QlocClass, v210);
+    cEm_CopyData(sub9647d0Ret, pDestBuffer);
     v214 = 0;
     v215 = 1;
     if ( uiActive
@@ -3270,37 +3259,37 @@ LABEL_592:
       || (pG->Flags_STATUS_2_5024[0] & STA_TITLE) != 0
       || (pSys->SystemSave_flags_28 & 0x1000000) != 0 )
     {
-      if ( *(_DWORD *)(v209 + 0x14) < 0x10u )
-        v219 = (const char *)v209;
+      if ( *(uint32_t *)(prev_on2 + 0x14) < 0x10u )
+        v219 = (const char *)prev_on2;
       else
-        v219 = *(const char **)v209;
+        v219 = *(const char **)prev_on2;
       v301 = v219;
-      v220 = Data_Handler_2A5810();
-      v217 = COERCE_FLOAT(FindStringInCollection(v220, v301));
+      dataHandler2a5810Ret9 = Data_Handler_2A5810();
+      v217 = COERCE_FLOAT(FindStringInCollection(dataHandler2a5810Ret9, v301));
     }
-    else if ( *(_DWORD *)(v209 + 0x14) < 0x10u )
+    else if ( *(uint32_t *)(prev_on2 + 0x14) < 0x10u )
     {
-      v218 = Data_Handler_2A5810();
-      v217 = COERCE_FLOAT(FindResourceByName(v218, (const char *)v209));
+      dataHandler2a5810Ret8 = Data_Handler_2A5810();
+      v217 = COERCE_FLOAT(FindResourceByName(dataHandler2a5810Ret8, (const char *)prev_on2));
     }
     else
     {
-      v300 = *(const char **)v209;
-      v216 = Data_Handler_2A5810();
-      v217 = COERCE_FLOAT(FindResourceByName(v216, v300));
+      v300 = *(const char **)prev_on2;
+      dataHandler2a5810Ret7 = Data_Handler_2A5810();
+      v217 = COERCE_FLOAT(FindResourceByName(dataHandler2a5810Ret7, v300));
     }
     HIDWORD(v221) = Key.btn_on_18.lo;
     *(float *)&mouse_lX_low = v217;
-    p_flag_0 = (_DWORD *)0x40;
+    p_flag2 = (uint32_t *)0x40;
     do
     {
       v222 = *((float *)mouse_lX_low + 1);
       v223 = *(float *)(LODWORD(v222) + 4);
-      if ( !*(_BYTE *)(LODWORD(v223) + 0x21) )
+      if ( !*(uint8_t *)(LODWORD(v223) + 0x21) )
       {
         do
         {
-          if ( *(_QWORD *)(LODWORD(v223) + 0x10) >= __PAIR64__(v214, v215) )
+          if ( *(uint64_t *)(LODWORD(v223) + 0x10) >= __PAIR64__(v214, v215) )
           {
             v222 = v223;
             v223 = *(float *)LODWORD(v223);
@@ -3310,12 +3299,12 @@ LABEL_592:
             v223 = *(float *)(LODWORD(v223) + 8);
           }
         }
-        while ( !*(_BYTE *)(LODWORD(v223) + 0x21) );
+        while ( !*(uint8_t *)(LODWORD(v223) + 0x21) );
         HIDWORD(v221) = Key.btn_on_18.lo;
       }
       v224 = (int *)mouse_lX_low[1];
       v326 = v222;
-      if ( (int *)LODWORD(v222) == v224 || __PAIR64__(v214, v215) < *(_QWORD *)(LODWORD(v222) + 0x10) )
+      if ( (int *)LODWORD(v222) == v224 || __PAIR64__(v214, v215) < *(uint64_t *)(LODWORD(v222) + 0x10) )
       {
         v315 = v224;
         v225 = (float *)&v315;
@@ -3328,7 +3317,7 @@ LABEL_592:
       if ( (int *)v221 != v224 )
       {
         HIDWORD(v221) = Key.btn_on_18.lo;
-        if ( (*(_QWORD *)&v328.field_10 & *(_QWORD *)(v221 + 0x18)) != 0 )
+        if ( (*(uint64_t *)&v328.field_10 & *(uint64_t *)(v221 + 0x18)) != 0 )
         {
           HIDWORD(v221) = v215 | Key.btn_on_18.lo;
           v226 = v214 | Key.btn_on_18.hi;
@@ -3392,9 +3381,9 @@ LABEL_678:
 LABEL_686:
       v214 = __PAIR64__(v214, v215) >> 0x1F;
       v215 *= 2;
-      p_flag_0 = (_DWORD *)((char *)p_flag_0 + 0xFFFFFFFF);
+      p_flag2 = (uint32_t *)((char *)p_flag2 + 0xFFFFFFFF);
     }
-    while ( *(float *)&p_flag_0 != 0.0 );
+    while ( *(float *)&p_flag2 != 0.0 );
     v321 = __PAIR64__(v214, v215);
     if ( (v221 & 0x800000000000000LL) == 0 && (v221 & 0x400000000000000LL) == 0
       || (v221 & 0x80000000000LL) != 0
@@ -3405,9 +3394,9 @@ LABEL_686:
     }
     v227 = *((float *)mouse_lX_low + 1);
     v228 = *(float *)(LODWORD(v227) + 4);
-    while ( !*(_BYTE *)(LODWORD(v228) + 0x21) )
+    while ( !*(uint8_t *)(LODWORD(v228) + 0x21) )
     {
-      if ( *(_QWORD *)(LODWORD(v228) + 0x10) >= 0x4000000u )
+      if ( *(uint64_t *)(LODWORD(v228) + 0x10) >= 0x4000000u )
       {
         v227 = v228;
         v228 = *(float *)LODWORD(v228);
@@ -3419,7 +3408,7 @@ LABEL_686:
     }
     v229 = (int *)mouse_lX_low[1];
     v326 = v227;
-    if ( (int *)LODWORD(v227) == v229 || *(_QWORD *)(LODWORD(v227) + 0x10) > 0x4000000u )
+    if ( (int *)LODWORD(v227) == v229 || *(uint64_t *)(LODWORD(v227) + 0x10) > 0x4000000u )
     {
       v310 = v229;
       v230 = (float *)&v310;
@@ -3438,7 +3427,7 @@ LABEL_707:
     else
     {
       v232 = 65534.0;
-      v326 = (double)ProcessControllerInput(v231[6], v231[7], v327) / 65534.0;
+      v326 = (double)ProcessControllerInput(v231[6], v231[7], pDestBuffer) / 65534.0;
       v233 = 127.0999984741211;
       v234 = (int)(v326 * 127.0999984741211);
       if ( v234 <= 0x7F )
@@ -3464,9 +3453,9 @@ LABEL_707:
       {
         v241 = *((float *)mouse_lX_low + 1);
         v242 = *(float *)(LODWORD(v241) + 4);
-        while ( !*(_BYTE *)(LODWORD(v242) + 0x21) )
+        while ( !*(uint8_t *)(LODWORD(v242) + 0x21) )
         {
-          if ( *(_QWORD *)(LODWORD(v242) + 0x10) >= 0x1000000u )
+          if ( *(uint64_t *)(LODWORD(v242) + 0x10) >= 0x1000000u )
           {
             v241 = v242;
             v242 = *(float *)LODWORD(v242);
@@ -3478,7 +3467,7 @@ LABEL_707:
         }
         v243 = *((float *)mouse_lX_low + 1);
         v326 = v241;
-        if ( LODWORD(v241) == LODWORD(v243) || *(_QWORD *)(LODWORD(v241) + 0x10) > 0x1000000u )
+        if ( LODWORD(v241) == LODWORD(v243) || *(uint64_t *)(LODWORD(v241) + 0x10) > 0x1000000u )
         {
           *(float *)&v319 = v243;
           v244 = &v319;
@@ -3490,7 +3479,7 @@ LABEL_707:
         v245 = *v244;
         if ( *v244 != LODWORD(v243) )
         {
-          v326 = (double)ProcessControllerInput(*(_DWORD *)(v245 + 0x18), *(_DWORD *)(v245 + 0x1C), v327) / v232;
+          v326 = (double)ProcessControllerInput(*(uint32_t *)(v245 + 0x18), *(uint32_t *)(v245 + 0x1C), pDestBuffer) / v232;
           v246 = (int)(-v326 * v233);
           if ( v246 <= 0x7F )
           {
@@ -3502,7 +3491,7 @@ LABEL_707:
           {
             Joy[0].rightStick_Y_9 = 0x7F;
           }
-          v326 = (double)ProcessControllerInput(*(_DWORD *)(v245 + 0x18), *(_DWORD *)(v245 + 0x1C), v327) / v232;
+          v326 = (double)ProcessControllerInput(*(uint32_t *)(v245 + 0x18), *(uint32_t *)(v245 + 0x1C), pDestBuffer) / v232;
           v247 = (int)(-v326 * v233);
           if ( v247 <= 0x7F )
           {
@@ -3521,9 +3510,9 @@ LABEL_707:
     {
       v235 = *((float *)mouse_lX_low + 1);
       v236 = *(float *)(LODWORD(v235) + 4);
-      while ( !*(_BYTE *)(LODWORD(v236) + 0x21) )
+      while ( !*(uint8_t *)(LODWORD(v236) + 0x21) )
       {
-        if ( *(_QWORD *)(LODWORD(v236) + 0x10) >= 0x1000000u )
+        if ( *(uint64_t *)(LODWORD(v236) + 0x10) >= 0x1000000u )
         {
           v235 = v236;
           v236 = *(float *)LODWORD(v236);
@@ -3535,7 +3524,7 @@ LABEL_707:
       }
       v237 = (int *)mouse_lX_low[1];
       v326 = v235;
-      if ( (int *)LODWORD(v235) == v237 || *(_QWORD *)(LODWORD(v235) + 0x10) > 0x1000000u )
+      if ( (int *)LODWORD(v235) == v237 || *(uint64_t *)(LODWORD(v235) + 0x10) > 0x1000000u )
       {
         v309 = v237;
         v238 = (float *)&v309;
@@ -3547,7 +3536,7 @@ LABEL_707:
       v239 = *(int **)v238;
       if ( v239 != v237 )
       {
-        v326 = (double)ProcessControllerInput(v239[6], v239[7], v327) / v232;
+        v326 = (double)ProcessControllerInput(v239[6], v239[7], pDestBuffer) / v232;
         v240 = (int)(-v326 * v233);
         if ( v240 <= 0x7F )
         {
@@ -3566,12 +3555,12 @@ LABEL_707:
        || (v221 & 0x1000000000LL) != 0
        || (pG->Flags_STATUS_0_501C[0] & STA_CAM_SHOULDER) != 0) )
     {
-      v248 = (float *)mouse_lX_low;
+      mouse_lX_low6 = (float *)mouse_lX_low;
       v256 = *((float *)mouse_lX_low + 1);
       v257 = *(float *)(LODWORD(v256) + 4);
-      while ( !*(_BYTE *)(LODWORD(v257) + 0x21) )
+      while ( !*(uint8_t *)(LODWORD(v257) + 0x21) )
       {
-        if ( *(_DWORD *)(LODWORD(v257) + 0x14) < 0x10u )
+        if ( *(uint32_t *)(LODWORD(v257) + 0x14) < 0x10u )
         {
           v257 = *(float *)(LODWORD(v257) + 8);
         }
@@ -3583,7 +3572,7 @@ LABEL_707:
       }
       v258 = mouse_lX_low[1];
       v326 = v256;
-      if ( LODWORD(v256) == v258 || *(_QWORD *)(LODWORD(v256) + 0x10) > 0x1000000000uLL )
+      if ( LODWORD(v256) == v258 || *(uint64_t *)(LODWORD(v256) + 0x10) > 0x1000000000uLL )
       {
         joyNo = v258;
         p_joyNo = &joyNo;
@@ -3595,7 +3584,7 @@ LABEL_707:
       v260 = *p_joyNo;
       if ( v260 != v258 )
       {
-        v326 = (double)ProcessControllerInput(*(_DWORD *)(v260 + 0x18), *(_DWORD *)(v260 + 0x1C), v327) / v232;
+        v326 = (double)ProcessControllerInput(*(uint32_t *)(v260 + 0x18), *(uint32_t *)(v260 + 0x1C), pDestBuffer) / v232;
         v261 = (int)(v326 * v233);
         if ( v261 <= 0x7F )
         {
@@ -3611,12 +3600,12 @@ LABEL_707:
     }
     else
     {
-      v248 = (float *)mouse_lX_low;
+      mouse_lX_low6 = (float *)mouse_lX_low;
       v249 = *((float *)mouse_lX_low + 1);
       v250 = *(float *)(LODWORD(v249) + 4);
-      while ( !*(_BYTE *)(LODWORD(v250) + 0x21) )
+      while ( !*(uint8_t *)(LODWORD(v250) + 0x21) )
       {
-        if ( *(_DWORD *)(LODWORD(v250) + 0x14) < 0x10u )
+        if ( *(uint32_t *)(LODWORD(v250) + 0x14) < 0x10u )
         {
           v250 = *(float *)(LODWORD(v250) + 8);
         }
@@ -3628,7 +3617,7 @@ LABEL_707:
       }
       v251 = *((float *)mouse_lX_low + 1);
       v326 = v249;
-      if ( LODWORD(v249) == LODWORD(v251) || *(_QWORD *)(LODWORD(v249) + 0x10) > 0x1000000000uLL )
+      if ( LODWORD(v249) == LODWORD(v251) || *(uint64_t *)(LODWORD(v249) + 0x10) > 0x1000000000uLL )
       {
         v317 = v251;
         v252 = &v317;
@@ -3637,10 +3626,10 @@ LABEL_707:
       {
         v252 = &v326;
       }
-      v253 = *(_DWORD *)v252;
-      if ( *(_DWORD *)v252 != LODWORD(v251) )
+      v253 = *(uint32_t *)v252;
+      if ( *(uint32_t *)v252 != LODWORD(v251) )
       {
-        v326 = (double)ProcessControllerInput(*(_DWORD *)(v253 + 0x18), *(_DWORD *)(v253 + 0x1C), v327) / v232;
+        v326 = (double)ProcessControllerInput(*(uint32_t *)(v253 + 0x18), *(uint32_t *)(v253 + 0x1C), pDestBuffer) / v232;
         v254 = (int)(v326 * v233);
         if ( v254 <= 0x7F )
         {
@@ -3652,7 +3641,7 @@ LABEL_707:
         {
           Joy[0].rightStick_X_8 = 0x7F;
         }
-        v326 = (double)ProcessControllerInput(*(_DWORD *)(v253 + 0x18), *(_DWORD *)(v253 + 0x1C), v327) / v232;
+        v326 = (double)ProcessControllerInput(*(uint32_t *)(v253 + 0x18), *(uint32_t *)(v253 + 0x1C), pDestBuffer) / v232;
         v255 = (int)(v326 * v233);
         if ( v255 <= 0x7F )
         {
@@ -3672,11 +3661,11 @@ LABEL_707:
        || (HIDWORD(v221) = BYTE4(v221) & 0x10, v221)
        || (pG->Flags_STATUS_0_501C[0] & STA_CAM_SHOULDER) != 0) )
     {
-      v268 = v248[1];
+      v268 = mouse_lX_low6[1];
       v269 = *(float *)(LODWORD(v268) + 4);
-      while ( !*(_BYTE *)(LODWORD(v269) + 0x21) )
+      while ( !*(uint8_t *)(LODWORD(v269) + 0x21) )
       {
-        if ( *(_QWORD *)(LODWORD(v269) + 0x10) >= 0x4000u )
+        if ( *(uint64_t *)(LODWORD(v269) + 0x10) >= 0x4000u )
         {
           v268 = v269;
           v269 = *(float *)LODWORD(v269);
@@ -3686,9 +3675,9 @@ LABEL_707:
           v269 = *(float *)(LODWORD(v269) + 8);
         }
       }
-      v270 = (int *)*((_DWORD *)v248 + 1);
+      v270 = (int *)*((uint32_t *)mouse_lX_low6 + 1);
       v326 = v268;
-      if ( (int *)LODWORD(v268) == v270 || *(_QWORD *)(LODWORD(v268) + 0x10) > 0x4000u )
+      if ( (int *)LODWORD(v268) == v270 || *(uint64_t *)(LODWORD(v268) + 0x10) > 0x4000u )
       {
         v311 = v270;
         v271 = &v311;
@@ -3700,7 +3689,7 @@ LABEL_707:
       v272 = *v271;
       if ( v272 != v270 )
       {
-        v326 = (double)ProcessControllerInput(v272[6], v272[7], v327) / v232;
+        v326 = (double)ProcessControllerInput(v272[6], v272[7], pDestBuffer) / v232;
         v273 = (int)(v233 * -v326);
         if ( v273 <= 0x7F )
         {
@@ -3716,11 +3705,11 @@ LABEL_707:
     }
     else
     {
-      v262 = v248[1];
+      v262 = mouse_lX_low6[1];
       v263 = *(float *)(LODWORD(v262) + 4);
-      while ( !*(_BYTE *)(LODWORD(v263) + 0x21) )
+      while ( !*(uint8_t *)(LODWORD(v263) + 0x21) )
       {
-        if ( *(_QWORD *)(LODWORD(v263) + 0x10) >= 0x4000u )
+        if ( *(uint64_t *)(LODWORD(v263) + 0x10) >= 0x4000u )
         {
           v262 = v263;
           v263 = *(float *)LODWORD(v263);
@@ -3730,21 +3719,21 @@ LABEL_707:
           v263 = *(float *)(LODWORD(v263) + 8);
         }
       }
-      v264 = (JOY *)*((_DWORD *)v248 + 1);
+      joy4 = (JOY *)*((uint32_t *)mouse_lX_low6 + 1);
       v326 = v262;
-      if ( (JOY *)LODWORD(v262) == v264 || *(_QWORD *)(LODWORD(v262) + 0x10) > 0x4000u )
+      if ( (JOY *)LODWORD(v262) == joy4 || *(uint64_t *)(LODWORD(v262) + 0x10) > 0x4000u )
       {
-        v324 = v264;
-        v265 = &v324;
+        joy8 = joy4;
+        v265 = &joy8;
       }
       else
       {
         v265 = (JOY **)&v326;
       }
-      v266 = *v265;
-      if ( v266 != v264 )
+      joy5 = *v265;
+      if ( joy5 != joy4 )
       {
-        v326 = (double)ProcessControllerInput(v266->trg_18, v266->rel_1C, v327) / v232;
+        v326 = (double)ProcessControllerInput(joy5->trg_18, joy5->rel_1C, pDestBuffer) / v232;
         v267 = (int)(v233 * -v326);
         if ( v267 <= 0x7F )
         {
@@ -3769,7 +3758,7 @@ LABEL_825:
     break;
   }
 LABEL_826:
-  v274 = (void **)v305;
+  pAddr = (void **)v305;
   if ( v305 )
   {
     v275 = v306;
@@ -3777,87 +3766,87 @@ LABEL_826:
     {
       do
       {
-        if ( (unsigned int)v274[5] >= 0x10 )
-          free(*v274);
-        v274[5] = (void *)0xF;
-        v274[4] = 0;
-        *(_BYTE *)v274 = 0;
-        v274 += 7;
+        if ( (uint32_t)pAddr[5] >= 0x10 )
+          free(*pAddr);
+        pAddr[5] = (void *)0xF;
+        pAddr[4] = 0;
+        *(uint8_t *)pAddr = 0;
+        pAddr += 7;
       }
-      while ( v274 != v275 );
-      v274 = (void **)v305;
+      while ( pAddr != v275 );
+      pAddr = (void **)v305;
     }
-    operator delete(v274);
+    operator delete(pAddr);
   }
 LABEL_833:
-  p_on_14 = &Joy[0].on_14;
+  p_on = &Joy[0].on_14;
   do
   {
-    v277 = *p_on_14 ^ *((_DWORD *)p_on_14 + 0xFFFFFFFF);
-    v278 = p_on_14[0xFFFFFFFF] & v277;
-    v279 = *p_on_14 & v277;
-    *((_DWORD *)p_on_14 + 2) = v278;
-    *((_DWORD *)p_on_14 + 1) = v279;
+    v277 = *p_on ^ *((uint32_t *)p_on + 0xFFFFFFFF);
+    v278 = p_on[-1] & v277;
+    v279 = *p_on & v277;
+    *((uint32_t *)p_on + 2) = v278;
+    *((uint32_t *)p_on + 1) = v279;
     v280 = 1;
-    *((_DWORD *)p_on_14 + 3) = 0;
-    *((_DWORD *)p_on_14 + 4) = 0;
-    v281 = (char *)(p_on_14 + 0xD);
-    p_flag_0 = (_DWORD *)0x20;
+    *((uint32_t *)p_on + 3) = 0;
+    *((uint32_t *)p_on + 4) = 0;
+    v281 = (char *)(p_on + 0xD);
+    p_flag2 = (uint32_t *)0x20;
     do
     {
-      if ( (v280 & *p_on_14) != 0 )
+      if ( (v280 & *p_on) != 0 )
       {
-        if ( (v280 & p_on_14[1]) != 0 )
+        if ( (v280 & p_on[1]) != 0 )
         {
-          *((_DWORD *)p_on_14 + 3) |= v280;
-          *((_DWORD *)p_on_14 + 4) |= v280;
-          v281[0xFFFFFFE0] -= GetSystemVcnt();
+          *((uint32_t *)p_on + 3) |= v280;
+          *((uint32_t *)p_on + 4) |= v280;
+          v281[-32] -= GetSystemVcnt();
           *v281 -= GetSystemVcnt();
         }
         else
         {
-          if ( v281[0xFFFFFFE0] <= 0 )
+          if ( v281[-32] <= 0 )
           {
-            *((_DWORD *)p_on_14 + 3) |= v280;
-            v281[0xFFFFFFE0] = 6;
+            *((uint32_t *)p_on + 3) |= v280;
+            v281[-32] = 6;
           }
           if ( *v281 <= 0 )
           {
-            *((_DWORD *)p_on_14 + 4) |= v280;
+            *((uint32_t *)p_on + 4) |= v280;
             *v281 = 3;
           }
-          v281[0xFFFFFFE0] -= GetSystemVcnt();
+          v281[-32] -= GetSystemVcnt();
           *v281 -= GetSystemVcnt();
         }
       }
       else
       {
-        v281[0xFFFFFFE0] = 0x18;
+        v281[-32] = 0x18;
         *v281 = 0x12;
       }
       v280 *= 2;
       ++v281;
-      p_flag_0 = (_DWORD *)((char *)p_flag_0 + 0xFFFFFFFF);
+      p_flag2 = (uint32_t *)((char *)p_flag2 + 0xFFFFFFFF);
     }
-    while ( *(float *)&p_flag_0 != 0.0 );
-    p_on_14 += 0x9C;
+    while ( *(float *)&p_flag2 != 0.0 );
+    p_on += 0x9C;
   }
-  while ( (int)p_on_14 < (int)&flt_8639DC );
-  v302 = pSys->pad_type_B;
-  v282 = (char *)Data_Handler_2A5810();
-  *(float *)&v283 = COERCE_FLOAT(cEm_GetElement(v282, v302));
+  while ( (int)p_on < (int)&flt_8639DC );
+  elementIndex = pSys->pad_type_B;
+  dataHandler2a5810Ret10 = (char *)Data_Handler_2A5810();
+  *(float *)&v283 = COERCE_FLOAT(cEm_GetElement(dataHandler2a5810Ret10, elementIndex));
   v284 = Key.btn_on_18.hi;
   v285 = Key.btn_on_18.lo;
   mouse_lX_low = v283;
   v286 = HIDWORD(v321);
-  p_flag_0 = (_DWORD *)0x40;
+  p_flag2 = (uint32_t *)0x40;
   do
   {
     v287 = (int *)mouse_lX_low[1];
     v288 = (int *)v287[1];
-    while ( !*((_BYTE *)v288 + 0x21) )
+    while ( !*((uint8_t *)v288 + 0x21) )
     {
-      if ( v288[5] > v286 || v288[5] >= v286 && (v286 = HIDWORD(v321), v288[4] >= (unsigned int)v321) )
+      if ( v288[5] > v286 || v288[5] >= v286 && (v286 = HIDWORD(v321), v288[4] >= (uint32_t)v321) )
       {
         v287 = v288;
         v288 = (int *)*v288;
@@ -3869,7 +3858,7 @@ LABEL_833:
     }
     v289 = *((float *)mouse_lX_low + 1);
     v311 = v287;
-    if ( v287 == (int *)LODWORD(v289) || __PAIR64__(v286, v321) < *((_QWORD *)v287 + 2) )
+    if ( v287 == (int *)LODWORD(v289) || __PAIR64__(v286, v321) < *((uint64_t *)v287 + 2) )
     {
       v326 = v289;
       v290 = (int **)&v326;
@@ -3889,23 +3878,23 @@ LABEL_833:
       v284 |= v286;
       Key.btn_on_18.lo = v285;
       Key.btn_on_18.hi = v284;
-      if ( (_DWORD)v321 == 1 && !v286
-        || (_DWORD)v321 == 2 && !v286
-        || (_DWORD)v321 == 8 && !v286
-        || (_DWORD)v321 == 4 && !v286
-        || (_DWORD)v321 == 0x10 && !v286
-        || (_DWORD)v321 == 0x800 && !v286 )
+      if ( (uint32_t)v321 == 1 && !v286
+        || (uint32_t)v321 == 2 && !v286
+        || (uint32_t)v321 == 8 && !v286
+        || (uint32_t)v321 == 4 && !v286
+        || (uint32_t)v321 == 0x10 && !v286
+        || (uint32_t)v321 == 0x800 && !v286 )
       {
         flt_E22930 = 0.0;
         flt_E22934 = 0.0;
       }
     }
     v286 = __PAIR64__(v286, v291) >> 0x1F;
-    v12 = p_flag_0 == (_DWORD *)1;
-    p_flag_0 = (_DWORD *)((char *)p_flag_0 + 0xFFFFFFFF);
+    flag = p_flag2 == (uint32_t *)1;
+    p_flag2 = (uint32_t *)((char *)p_flag2 + 0xFFFFFFFF);
     v321 = __PAIR64__(v286, 2 * v291);
   }
-  while ( !v12 );
+  while ( !flag );
   if ( (v285 & 0x10) != 0 )
   {
     if ( (v285 & 0x1000000) != 0 )
@@ -3993,7 +3982,7 @@ LABEL_833:
   Key.btn_rep_30.hi = 0;
   Key.btn_rep2_38.lo = 0;
   Key.btn_rep2_38.hi = 0;
-  v324 = 0;
+  joy8 = 0;
   while ( 1 )
   {
     if ( v292 & v284 | v293 & v285 )
@@ -4005,7 +3994,7 @@ LABEL_833:
         Key.btn_rep2_38.lo |= v293;
         Key.btn_rep2_38.hi |= v292;
       }
-      else if ( Key.rep_timer_40[(_DWORD)v324] <= 0 )
+      else if ( Key.rep_timer_40[(uint32_t)joy8] <= 0 )
       {
         if ( (pG->Flags_STATUS_2_5024[0] & STA_INTO_SHOP) == 0 && (v293 & 0xF000000) != 0 )
         {
@@ -4015,39 +4004,39 @@ LABEL_833:
         Key.btn_rep_30.lo |= v293;
         Key.btn_rep_30.hi |= v292;
         if ( QTEactive )
-          Key.rep_timer_40[(_DWORD)v324] = 0x78;
+          Key.rep_timer_40[(uint32_t)joy8] = 0x78;
         else
-          Key.rep_timer_40[(_DWORD)v324] = 0xFFFFFFFA * (ConfigGetVariableFramerate() == 0x1E) != 0 ? 0xA : 0x14;
+          Key.rep_timer_40[(uint32_t)joy8] = 0xFFFFFFFA * (ConfigGetVariableFramerate() == 0x1E) != 0 ? 0xA : 0x14;
       }
       SystemVcnt = GetSystemVcnt();
-      v295 = v324;
-      Key.rep_timer_40[(_DWORD)v324] -= SystemVcnt;
-      Key.rep2_timer_80[(_DWORD)v295] -= GetSystemVcnt();
+      joy6 = joy8;
+      Key.rep_timer_40[(uint32_t)joy8] -= SystemVcnt;
+      Key.rep2_timer_80[(uint32_t)joy6] -= GetSystemVcnt();
     }
     else
     {
-      Key.rep_timer_40[(_DWORD)v324] = QTEactive
+      Key.rep_timer_40[(uint32_t)joy8] = QTEactive
                                      ? 0xD0
                                      : 0xFFFFFFE8 * (ConfigGetVariableFramerate() == 0x1E) != 0
                                      ? 15
                                      : 0x1E;
-      v296 = v324;
-      Key.rep2_timer_80[(_DWORD)v324] = 0x36;
-      v295 = v296;
+      joy7 = joy8;
+      Key.rep2_timer_80[(uint32_t)joy8] = 0x36;
+      joy6 = joy7;
     }
     v292 = __PAIR64__(v292, v293) >> 0x1F;
     v293 *= 2;
-    v324 = (JOY *)((char *)&v295->leftStick_X_0 + 1);
-    if ( (int)&v295->leftStick_X_0 + 1 >= 0x40 )
+    joy8 = (JOY *)((char *)&joy6->leftStick_X_0 + 1);
+    if ( (int)&joy6->leftStick_X_0 + 1 >= 0x40 )
       break;
     v284 = Key.btn_on_18.hi;
     v285 = Key.btn_on_18.lo;
   }
   if ( v325 )
   {
-    v297 = cQloc::GetQloc()->mouse_0;
-    if ( v297 )
-      cQlocMouse::CopyState(v297, &v328);
+    qlocMouse2 = cQloc::GetQloc()->mouse_0;
+    if ( qlocMouse2 )
+      cQlocMouse::CopyState(qlocMouse2, &v328);
     if ( v328.mouse_lZ < 0.0 )
     {
       Key.btn_trg_20.lo |= 0x2000000u;
@@ -4063,12 +4052,12 @@ LABEL_833:
       Key.btn_rep2_38.lo |= 0x1000000u;
     }
   }
-  v298 = pG;
+  game2 = pG;
   if ( (pG->Flags_STOP_0_170 & SPF_KEY) != 0 )
   {
     pG->Flags_STOP_0_170 |= SPF_KEY;
     KeyClear(0);
-    v298 = pG;
+    game2 = pG;
   }
   else if ( iLastUsedController == ControllerType_XInput )
   {
@@ -4081,10 +4070,10 @@ LABEL_833:
     Key.wpad_rightStick_X_C0 = Joy[0].wpad_rightStick_X_26C;
     Key.wpad_rightStick_Y_C4 = Joy[0].wpad_rightStick_Y_26D;
   }
-  *(_WORD *)&Key.analogA_C = 0;
-  if ( (v298->Flags_STOP_0_170 & SPF_PL) != 0 )
+  *(uint16_t *)&Key.analogA_C = 0;
+  if ( (game2->Flags_STOP_0_170 & SPF_PL) != 0 )
   {
-    v298->Flags_STATUS_0_501C[0] &= ~STA_PL_ACTION;
+    game2->Flags_STATUS_0_501C[0] &= ~STA_PL_ACTION;
     pG->Flags_STATUS_0_501C[0] &= ~STA_PL_CHECK;
     pG->Flags_STATUS_0_501C[0] &= ~STA_PL_CHECK2;
   }
@@ -4099,31 +4088,6 @@ LABEL_833:
 // 5687D3: conditional instruction was optimized away because edx.4==0
 // 568CD6: conditional instruction was optimized away because ebx.4==0
 // 568FD9: conditional instruction was optimized away because %var_518.8 is in (1..2|==4|==8)
-// 806F39: using guessed type char uiActive;
-// 806F3A: using guessed type char pzzlActive;
-// 82CA29: using guessed type char g_MOUSE_SENS;
-// 82CA2C: using guessed type float flt_82CA2C;
-// 82CA30: using guessed type float flt_82CA30;
-// 82CA34: using guessed type float flt_82CA34;
-// 82CA38: using guessed type float flt_82CA38;
-// 82CA3C: using guessed type float flt_82CA3C;
-// 82CA48: using guessed type int dword_82CA48[];
-// 82CA4C: using guessed type int dword_82CA4C[];
-// 8639DC: using guessed type float flt_8639DC;
-// 863A55: using guessed type char ProfileChangeReset_maybe;
-// 863A58: using guessed type char QTEactive;
-// 863A5A: using guessed type char isBottleCap;
-// 863A5C: using guessed type int lastUsedControllerID;
-// CECB40: using guessed type char g_SubMenuActive;
-// CED6DC: using guessed type int flagInMap;
-// E22808: using guessed type int dword_E22808;
-// E22868: using guessed type char g_QlocMosueAiming;
-// E2286B: using guessed type char byte_E2286B;
-// E22878: using guessed type int dword_E22878;
-// E22880: using guessed type __int16 g_QlocPad0_BtnsOn;
-// E22930: using guessed type float flt_E22930;
-// E22934: using guessed type float flt_E22934;
-// E22A48: using guessed type __int64 qword_E22A48;
 
 //======================================================================
 // dynInit_flt_E22928_plusPi_702430
@@ -4136,8 +4100,6 @@ void dynInit_flt_E22928_plusPi_702430()
 {
   flt_E22928 = flt_82CDE4 + 3.141592741012573;
 }
-// 82CDE4: using guessed type float flt_82CDE4;
-// E22928: using guessed type float flt_E22928;
 
 //======================================================================
 // dynInit_flt_E2292C_702450
@@ -4150,8 +4112,6 @@ void dynInit_flt_E2292C_702450()
 {
   flt_E2292C = flt_82CE00;
 }
-// 82CE00: using guessed type float flt_82CE00;
-// E2292C: using guessed type float flt_E2292C;
 
 //======================================================================
 // dynInit_flt_E22924_702460
@@ -4164,8 +4124,6 @@ void dynInit_flt_E22924_702460()
 {
   flt_E22924 = flt_82CDFC;
 }
-// 82CDFC: using guessed type float flt_82CDFC;
-// E22924: using guessed type float flt_E22924;
 
 //======================================================================
 // dynInit_flt_E22920_702470
@@ -4178,8 +4136,6 @@ void dynInit_flt_E22920_702470()
 {
   flt_E22920 = flt_82CE08;
 }
-// 82CE08: using guessed type float flt_82CE08;
-// E22920: using guessed type float flt_E22920;
 
 //======================================================================
 // dynInit_flt_E22930_702480
@@ -4195,7 +4151,4 @@ int dynInit_flt_E22930_702480()
   dword_E22938 = 0;
   return 0;
 }
-// E22930: using guessed type float flt_E22930;
-// E22934: using guessed type float flt_E22934;
-// E22938: using guessed type int dword_E22938;
 

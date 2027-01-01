@@ -15,11 +15,11 @@ float flt_E7DAD0; // weak | EXE VA 0x0127A250 (1.1.0: 0x0127DAD0) VERIFIED
 // 1.1.0 FO: 0x005CD540 | RVA: 0x005CE140 | VA: 0x009CE140 | code: same
 // address taken by: R340Init
 //======================================================================
-void __cdecl R340EventS00_mb()
+void R340EventS00_mb()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  Vec ang; // [esp+Ch] [ebp-1Ch] BYREF
-  Vec pos; // [esp+18h] [ebp-10h] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  Vec ang;
+  Vec pos;
 
   FadeSet(FADE_NO_SCENARIO, 0, 0xFF000000, 0, 0, 0);
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
@@ -43,11 +43,11 @@ void __cdecl R340EventS00_mb()
 // 1.1.0 FO: 0x005CD640 | RVA: 0x005CE240 | VA: 0x009CE240 | code: same
 // address taken by: R340Init
 //======================================================================
-void __cdecl Evt_R310S00_Func_R340(Event *pEvent)
+void Evt_R310S00_Func_R340(Event *pEvent)
 {
-  Event *v1; // esi
+  Event *event;
 
-  v1 = pEvent;
+  event = pEvent;
   if ( pEvent->FuncType_F0 == 1 && !pEvent->NowCut_A0 )
   {
     pEvent = (Event *)LODWORD(pEvent->NowFrame_98);
@@ -55,16 +55,16 @@ void __cdecl Evt_R310S00_Func_R340(Event *pEvent)
     {
       *(float *)&pEvent = -1.7014118e38;
       FadeSet(FADE_NO_ROOM, 0, 0xFF000000, 0, 0, 0);
-      if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0100", 0, 0) )
+      if ( Event::GetMod(event, (uint32_t *)&pEvent, "pl0100", 0, 0) )
         pEvent[2].ChangeNowCut_10C |= 0x40u;
     }
-    pEvent = (Event *)LODWORD(v1->NowFrame_98);
+    pEvent = (Event *)LODWORD(event->NowFrame_98);
     if ( FixedFrame::operator==((float *)&pEvent, 0x32) )
     {
       *(float *)&pEvent = 0.0;
       FadeSet(FADE_NO_ROOM, 0xFF000000, 0, 0x28u, 0, 0x80000000);
     }
-    pEvent = (Event *)LODWORD(v1->NowFrame_98);
+    pEvent = (Event *)LODWORD(event->NowFrame_98);
     if ( *(float *)&pEvent >= 2.0 && !dword_E7DACC )
     {
       FadeSet_0(1, 2u, 0);
@@ -72,7 +72,6 @@ void __cdecl Evt_R310S00_Func_R340(Event *pEvent)
     }
   }
 }
-// E7DACC: using guessed type int dword_E7DACC;
 
 //======================================================================
 // R340Init
@@ -80,13 +79,12 @@ void __cdecl Evt_R310S00_Func_R340(Event *pEvent)
 // 1.1.0 FO: 0x005CD770 | RVA: 0x005CE370 | VA: 0x009CE370 | code: same
 // address taken by: prologSt3
 //======================================================================
-void __cdecl R340Init()
+void R340Init()
 {
   dword_E7DACC = 0;
   EventMgr::SetFunc(&EvtMgr, "evt_r310s00_func", Evt_R310S00_Func_R340);
   SceExec(0x14u, R340EventS00_mb, 0, 0, SCE_PRIO_2, 0);
 }
-// E7DACC: using guessed type int dword_E7DACC;
 
 //======================================================================
 // dynInit_flt_E7DAD0_plusPi_702D80
@@ -99,6 +97,4 @@ void dynInit_flt_E7DAD0_plusPi_702D80()
 {
   flt_E7DAD0 = flt_82EC54 + 3.141592741012573;
 }
-// 82EC54: using guessed type float flt_82EC54;
-// E7DAD0: using guessed type float flt_E7DAD0;
 

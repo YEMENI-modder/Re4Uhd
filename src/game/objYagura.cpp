@@ -12,8 +12,9 @@ void (__cdecl *ObjYagura_R0_move_tbl[1])(cObjYagura *pObj) = { &objYagura_R0_Set
 // FO: 0x0033DA00 | RVA: 0x0033E600 | VA: 0x0073E600 | address: VERIFIED
 // 1.1.0 FO: 0x0033E8F0 | RVA: 0x0033F4F0 | VA: 0x0073F4F0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cObjYagura::move(cObjYagura *this)
+void cObjYagura::move(cObjYagura *this)
 {
   ObjYagura_R0_move_tbl[this->r_no_0_FC](this);
 }
@@ -24,7 +25,7 @@ void __thiscall cObjYagura::move(cObjYagura *this)
 // 1.1.0 FO: 0x0033E910 | RVA: 0x0033F510 | VA: 0x0073F510 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl objYagura_R0_Set(cObjYagura *pObj)
+void objYagura_R0_Set(cObjYagura *pObj)
 {
   if ( pObj->Motion_1D8.fcvDataPtr_0 )
   {
@@ -42,8 +43,9 @@ void __cdecl objYagura_R0_Set(cObjYagura *pObj)
 // FO: 0x0033DA70 | RVA: 0x0033E670 | VA: 0x0073E670 | address: VERIFIED
 // 1.1.0 FO: 0x0033E960 | RVA: 0x0033F560 | VA: 0x0073F560 | code: same
 // called by: R224Init
+// call: __thiscall
 //======================================================================
-void __thiscall cObjYagura::setMotionVib(cObjYagura *this, uint16_t *mot_vib)
+void cObjYagura::setMotionVib(cObjYagura *this, uint16_t *mot_vib)
 {
   this->Mot_vib_34C = mot_vib;
 }
@@ -53,14 +55,15 @@ void __thiscall cObjYagura::setMotionVib(cObjYagura *this, uint16_t *mot_vib)
 // FO: 0x0033DA90 | RVA: 0x0033E690 | VA: 0x0073E690 | address: VERIFIED
 // 1.1.0 FO: 0x0033E980 | RVA: 0x0033F580 | VA: 0x0073F580 | code: same
 // called by: em2b_R1_BaseAtk
+// call: __thiscall
 //======================================================================
-void __thiscall cObjYagura::setVib(cObjYagura *this)
+void cObjYagura::setVib(cObjYagura *this)
 {
-  uint16_t *Mot_vib_34C; // eax
+  uint16_t *Mot_vib;
 
-  Mot_vib_34C = this->Mot_vib_34C;
-  if ( Mot_vib_34C )
-    MotionSetCore(this, &this->Motion_1D8, Mot_vib_34C, 0, 0, (MOTION_FLAGS_mb)0, 0.0, 0);
+  Mot_vib = this->Mot_vib_34C;
+  if ( Mot_vib )
+    MotionSetCore(this, &this->Motion_1D8, Mot_vib, 0, 0, (MOTION_FLAGS_mb)0, 0.0, 0);
 }
 
 //======================================================================
@@ -69,63 +72,63 @@ void __thiscall cObjYagura::setVib(cObjYagura *this)
 // 1.1.0 FO: 0x0033E9C0 | RVA: 0x0033F5C0 | VA: 0x0073F5C0 | code: same
 // called by: R224Init
 //======================================================================
-cObjYagura *__cdecl SetYagura(cModelData *bin, uint32_t tpl, Vec *pPos, Vec *pAng)
+cObjYagura *SetYagura(cModelData *bin, uint32_t tpl, Vec *pPos, Vec *pAng)
 {
-  cObjYagura *v4; // eax
-  cObjYagura *v5; // esi
-  float y; // edx
-  float z; // eax
-  Vec a4; // [esp+34h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+40h] [ebp-10h] BYREF
+  cObjYagura *objYagura;
+  cObjYagura *pObj2;
+  float y;
+  float z;
+  Vec vec2;
+  Vec vec3;
 
-  v4 = (cObjYagura *)cManager_cObj_::create(&ObjMgr, 0x39);
-  v5 = v4;
-  if ( !v4 )
+  objYagura = (cObjYagura *)cManager_cObj_::create(&ObjMgr, 0x39);
+  pObj2 = objYagura;
+  if ( !objYagura )
     return 0;
-  if ( !cModel::modelInit(v4, bin, tpl) )
+  if ( !cModel::modelInit(objYagura, bin, tpl) )
   {
     cLog::err_nullsubver(0, 0, "SetLadder() failed.");
-    cObjMgr::destroy(&ObjMgr, v5);
+    cObjMgr::destroy(&ObjMgr, pObj2);
     return 0;
   }
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 5000.0;
-  a5.y = 5000.0;
-  a5.z = 5000.0;
-  cLightInfo::init2(&v5->LightInfo_164, 0, 1, &a4, &a5, 0x10u);
-  cAtariInfo::init0(&v5->atari_2B4, 0.0, 1000.0, -700.0, 350.0, 700.0, 700.0, 1000.0, 0, 2u, 0);
-  v5->atari_2B4.m_flag_1A &= ~0x100u;
-  v5->atari_2B4.m_flag_1A &= ~0x200u;
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 5000.0;
+  vec3.y = 5000.0;
+  vec3.z = 5000.0;
+  cLightInfo::init2(&pObj2->LightInfo_164, 0, 1, &vec2, &vec3, 0x10u);
+  cAtariInfo::init0(&pObj2->atari_2B4, 0.0, 1000.0, -700.0, 350.0, 700.0, 700.0, 1000.0, 0, 2u, 0);
+  pObj2->atari_2B4.m_flag_1A &= ~0x100u;
+  pObj2->atari_2B4.m_flag_1A &= ~0x200u;
   if ( pPos )
   {
-    v5->pos_94 = *pPos;
+    pObj2->pos_94 = *pPos;
   }
   else
   {
-    v5->pos_94.x = 0.0;
-    v5->pos_94.y = 0.0;
-    v5->pos_94.z = 0.0;
+    pObj2->pos_94.x = 0.0;
+    pObj2->pos_94.y = 0.0;
+    pObj2->pos_94.z = 0.0;
   }
-  y = v5->pos_94.y;
-  z = v5->pos_94.z;
-  v5->pos_old_110.x = v5->pos_94.x;
-  v5->pos_old_110.y = y;
-  v5->pos_old_110.z = z;
+  y = pObj2->pos_94.y;
+  z = pObj2->pos_94.z;
+  pObj2->pos_old_110.x = pObj2->pos_94.x;
+  pObj2->pos_old_110.y = y;
+  pObj2->pos_old_110.z = z;
   if ( pAng )
   {
-    v5->ang_A0 = *pAng;
+    pObj2->ang_A0 = *pAng;
   }
   else
   {
-    v5->ang_A0.x = 0.0;
-    v5->ang_A0.y = 0.0;
-    v5->ang_A0.z = 0.0;
+    pObj2->ang_A0.x = 0.0;
+    pObj2->ang_A0.y = 0.0;
+    pObj2->ang_A0.z = 0.0;
   }
-  v5->Mot_vib_34C = 0;
-  *(_DWORD *)&v5->r_no_0_FC = 0;
-  return v5;
+  pObj2->Mot_vib_34C = 0;
+  *(uint32_t *)&pObj2->r_no_0_FC = 0;
+  return pObj2;
 }
 
 //======================================================================
@@ -151,7 +154,6 @@ char uiActive_Get_mb()
 {
   return uiActive;
 }
-// 806F39: using guessed type char uiActive;
 
 //======================================================================
 // R500_InitializeParams
@@ -159,10 +161,11 @@ char uiActive_Get_mb()
 // 1.1.0 FO: 0x0033EC00 | RVA: 0x0033F800 | VA: 0x0073F800 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: graphics_menu
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall R500_InitializeParams(_DWORD *this)
+uint32_t *R500_InitializeParams(uint32_t *this)
 {
-  _DWORD *result; // eax
+  uint32_t *result;
 
   result = this;
   *this = 0x500;
@@ -193,7 +196,7 @@ _DWORD *__thiscall R500_InitializeParams(_DWORD *this)
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl Fade_getActiveBits_33E9A0(int a1)
+int Fade_getActiveBits_33E9A0(int a1)
 {
   return Fade[a1].be_flg_18 & 3;
 }
@@ -204,8 +207,9 @@ int __cdecl Fade_getActiveBits_33E9A0(int a1)
 // 1.1.0 FO: 0x0033ECB0 | RVA: 0x0033F8B0 | VA: 0x0073F8B0 | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall wrap_CountDown_save_33E9C0(char *this)
+void wrap_CountDown_save_33E9C0(char *this)
 {
   CountDown::save((CountDown *)(this + 0x98), (COUNT_DOWN_SAVE *)(this + 0xAC));
 }
@@ -227,12 +231,13 @@ void __thiscall cEm_load_countdown_data(cEm *cEm_obj)
 // FO: 0x0033DE00 | RVA: 0x0033EA00 | VA: 0x0073EA00 | address: VERIFIED
 // 1.1.0 FO: 0x0033ECF0 | RVA: 0x0033F8F0 | VA: 0x0073F8F0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-Concurrency::details::_ReaderWriterLock *__thiscall Concurrency::details::_ReaderWriterLock::_ReaderWriterLock(
+Concurrency::details::_ReaderWriterLock *Concurrency::details::_ReaderWriterLock::_ReaderWriterLock(
         Concurrency::details::_ReaderWriterLock *this)
 {
-  *(_DWORD *)this = 0;
-  *((_DWORD *)this + 1) = 0;
+  *(uint32_t *)this = 0;
+  *((uint32_t *)this + 1) = 0;
   return this;
 }
 
@@ -242,10 +247,11 @@ Concurrency::details::_ReaderWriterLock *__thiscall Concurrency::details::_Reade
 // 1.1.0 FO: 0x0033ED20 | RVA: 0x0033F920 | VA: 0x0073F920 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-char __thiscall copy1Fields_33EA30(_BYTE *this, char a2)
+char copy1Fields_33EA30(uint8_t *this, char a2)
 {
-  char result; // al
+  char result;
 
   result = a2;
   this[0x7A] = a2;
@@ -258,8 +264,9 @@ char __thiscall copy1Fields_33EA30(_BYTE *this, char a2)
 // 1.1.0 FO: 0x0033ED30 | RVA: 0x0033F930 | VA: 0x0073F930 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-char __thiscall field_set_0x911_33EA40(_BYTE *this, char a2)
+char field_set_0x911_33EA40(uint8_t *this, char a2)
 {
   *(this + 0x911) = a2;
   return a2;
@@ -272,12 +279,11 @@ char __thiscall field_set_0x911_33EA40(_BYTE *this, char a2)
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-char __cdecl set_g_MOUSE_SENS_33EA60(char a1)
+char set_g_MOUSE_SENS_33EA60(char a1)
 {
   g_MOUSE_SENS = a1;
   return a1;
 }
-// 82CA29: using guessed type char g_MOUSE_SENS;
 
 //======================================================================
 // GetMouseSens_maybe
@@ -289,7 +295,6 @@ char GetMouseSens_maybe()
 {
   return g_MOUSE_SENS;
 }
-// 82CA29: using guessed type char g_MOUSE_SENS;
 
 //======================================================================
 // get_byte_E2286B_33EA80
@@ -302,23 +307,23 @@ char get_byte_E2286B_33EA80()
 {
   return byte_E2286B;
 }
-// E2286B: using guessed type char byte_E2286B;
 
 //======================================================================
 // cQloc::a_73F980
 // FO: 0x0033DE90 | RVA: 0x0033EA90 | VA: 0x0073EA90 | address: VERIFIED
 // 1.1.0 FO: 0x0033ED80 | RVA: 0x0033F980 | VA: 0x0073F980 | code: same
 // called by: KeyboardRemapHandler
+// call: __thiscall
 //======================================================================
-void __thiscall cQloc::a_73F980(cQloc *this, uint8_t a2)
+void cQloc::a_73F980(cQloc *this, uint8_t a2)
 {
-  cQlocKeyboard *keyboard_4; // ecx
+  cQlocKeyboard *keyboard;
 
   if ( this->mouse_0 )
     this->mouse_0->field_7A = a2;
-  keyboard_4 = this->keyboard_4;
-  if ( keyboard_4 )
-    keyboard_4->field_911 = a2;
+  keyboard = this->keyboard_4;
+  if ( keyboard )
+    keyboard->field_911 = a2;
 }
 
 //======================================================================
@@ -327,11 +332,12 @@ void __thiscall cQloc::a_73F980(cQloc *this, uint8_t a2)
 // 1.1.0 FO: 0x0033EDB0 | RVA: 0x0033F9B0 | VA: 0x0073F9B0 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-float *__thiscall sub_33EAC0(float *this, float a2, float a3, float a4, float a5, char a6)
+float *sub_33EAC0(float *this, float a2, float a3, float a4, float a5, char a6)
 {
   *this = a2;
-  *((_BYTE *)this + 0x10) = a6;
+  *((uint8_t *)this + 0x10) = a6;
   *(this + 1) = a3;
   *(this + 2) = a4;
   *(this + 3) = a5;
@@ -356,10 +362,11 @@ bool __thiscall cEm_check_buffer_condition(cEm *cEm_obj)
 // 1.1.0 FO: 0x0033EE10 | RVA: 0x0033FA10 | VA: 0x0073FA10 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall timer178_set_33EB20(float *this, int a2)
+void timer178_set_33EB20(float *this, int a2)
 {
-  float v2; // [esp+0h] [ebp-4h]
+  float v2;
 
   v2 = (float)a2;
   *(this + 0x5E) = v2;
@@ -373,8 +380,9 @@ void __thiscall timer178_set_33EB20(float *this, int a2)
 // 1.1.0 FO: 0x0033EE60 | RVA: 0x0033FA60 | VA: 0x0073FA60 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall timer178_tick_33EB70(float *this)
+int timer178_tick_33EB70(float *this)
 {
   if ( *(this + 0x5E) > 0.0 )
     *(this + 0x5E) = *(this + 0x5E) - pG->deltaTime_70;
@@ -387,10 +395,11 @@ int __thiscall timer178_tick_33EB70(float *this)
 // 1.1.0 FO: 0x0033EEA0 | RVA: 0x0033FAA0 | VA: 0x0073FAA0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-char __thiscall copy1Fields_33EBB0(_BYTE *this, char a2)
+char copy1Fields_33EBB0(uint8_t *this, char a2)
 {
-  char result; // al
+  char result;
 
   result = a2;
   this[0x84] = a2;
@@ -403,8 +412,9 @@ char __thiscall copy1Fields_33EBB0(_BYTE *this, char a2)
 // 1.1.0 FO: 0x0033EEC0 | RVA: 0x0033FAC0 | VA: 0x0073FAC0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall clear2Fields_33EBD0(_DWORD *this)
+int clear2Fields_33EBD0(uint32_t *this)
 {
   *(this + 0x58) = 0;
   *(this + 0x5A) = 0;
@@ -417,8 +427,9 @@ int __thiscall clear2Fields_33EBD0(_DWORD *this)
 // 1.1.0 FO: 0x0033EEE0 | RVA: 0x0033FAE0 | VA: 0x0073FAE0 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-uint32_t __thiscall menuStack_push_33EBF0(_DWORD *this, int a2)
+uint32_t menuStack_push_33EBF0(uint32_t *this, int a2)
 {
   this[++this[0x5C] + 0x2C] = a2;
   return SndCall(0, 0x36u, 0, 0, 0, 0);
@@ -430,17 +441,18 @@ uint32_t __thiscall menuStack_push_33EBF0(_DWORD *this, int a2)
 // 1.1.0 FO: 0x0033EF20 | RVA: 0x0033FB20 | VA: 0x0073FB20 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-char __thiscall sub_33EC30(_DWORD *this, int a2)
+char sub_33EC30(uint32_t *this, int a2)
 {
-  int v2; // eax
-  bool v3; // zf
+  int v2;
+  bool flag;
   void (__cdecl **v4)(int); // eax
 
   v2 = *(this + 0x5C);
-  v3 = *(this + v2 + 0x2C) == 0;
+  flag = *(this + v2 + 0x2C) == 0;
   v4 = (void (__cdecl **)(int))(this + v2 + 0x2C);
-  if ( v3 )
+  if ( flag )
     return 0;
   (*v4)(a2);
   return 1;
@@ -480,8 +492,9 @@ int __thiscall uses_UI_getRenderParam1_SetupFadeTransition_33EC70(_DWORD *this, 
 // 1.1.0 FO: 0x0033EFD0 | RVA: 0x0033FBD0 | VA: 0x0073FBD0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall field_set_0x58_33ECE0(_DWORD *this, unsigned __int8 a2)
+int field_set_0x58_33ECE0(uint32_t *this, uint8_t a2)
 {
   *(this + 0x58) = a2;
   return a2;
@@ -492,8 +505,9 @@ int __thiscall field_set_0x58_33ECE0(_DWORD *this, unsigned __int8 a2)
 // FO: 0x0033E100 | RVA: 0x0033ED00 | VA: 0x0073ED00 | address: VERIFIED
 // 1.1.0 FO: 0x0033EFF0 | RVA: 0x0033FBF0 | VA: 0x0073FBF0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-char __thiscall get_bool_this_160_33FBF0(_BYTE *this)
+char get_bool_this_160_33FBF0(uint8_t *this)
 {
   return *(this + 0x160);
 }
@@ -503,14 +517,15 @@ char __thiscall get_bool_this_160_33FBF0(_BYTE *this)
 // FO: 0x0033E110 | RVA: 0x0033ED10 | VA: 0x0073ED10 | address: VERIFIED
 // 1.1.0 FO: 0x0033F000 | RVA: 0x0033FC00 | VA: 0x0073FC00 | code: same
 // called by: controllerMenu_createTexts_34E280, controller_menu, gamepad_menu, graphics_menu, keyboard_remap_menu, mouse_menu, retry_load_menu, top_menu
+// call: __thiscall
 //======================================================================
-uint32_t __thiscall cEm_ProcessNextFrame(cEm *pEmObject)
+uint32_t cEm_ProcessNextFrame(cEm *pEmObject)
 {
-  float v2; // eax
-  float v3; // edx
-  cModelInfo *pShadowModelInfo_160; // eax
-  float v5; // edx
-  int v6; // edx
+  float v2;
+  float v3;
+  cModelInfo *pShadowModelInfo;
+  float v5;
+  int v6;
 
   if ( (int)--pEmObject->pShadowModelInfo_160 < 0 )
   {
@@ -520,28 +535,28 @@ uint32_t __thiscall cEm_ProcessNextFrame(cEm *pEmObject)
     if ( SLODWORD(v3) < SLODWORD(v2) )
       LODWORD(pEmObject->LightInfo_164.mat_0[0][1]) = LODWORD(v2) - LODWORD(v3);
   }
-  pShadowModelInfo_160 = pEmObject->pShadowModelInfo_160;
+  pShadowModelInfo = pEmObject->pShadowModelInfo_160;
   v5 = pEmObject->LightInfo_164.mat_0[0][1];
-  if ( (int)pShadowModelInfo_160 <= SLODWORD(v5) )
+  if ( (int)pShadowModelInfo <= SLODWORD(v5) )
   {
     v6 = LODWORD(v5) - 1;
     LODWORD(pEmObject->LightInfo_164.mat_0[0][1]) = v6;
     if ( v6 < 0 )
       pEmObject->LightInfo_164.mat_0[0][1] = 0.0;
   }
-  if ( *((_DWORD *)&pEmObject->Wall_norm_11C.y + (_DWORD)pShadowModelInfo_160) == LODWORD(pEmObject->pos_94.x) )
+  if ( *((uint32_t *)&pEmObject->Wall_norm_11C.y + (uint32_t)pShadowModelInfo) == LODWORD(pEmObject->pos_94.x) )
   {
     do
     {
-      pShadowModelInfo_160 = (cModelInfo *)((char *)pShadowModelInfo_160 + 0xFFFFFFFF);
-      pEmObject->pShadowModelInfo_160 = pShadowModelInfo_160;
-      if ( (int)pShadowModelInfo_160 < 0 )
+      pShadowModelInfo = (cModelInfo *)((char *)pShadowModelInfo + 0xFFFFFFFF);
+      pEmObject->pShadowModelInfo_160 = pShadowModelInfo;
+      if ( (int)pShadowModelInfo < 0 )
       {
-        pShadowModelInfo_160 = (cModelInfo *)(LODWORD(pEmObject->LightInfo_164.mat_0[0][2]) - 1);
-        pEmObject->pShadowModelInfo_160 = pShadowModelInfo_160;
+        pShadowModelInfo = (cModelInfo *)(LODWORD(pEmObject->LightInfo_164.mat_0[0][2]) - 1);
+        pEmObject->pShadowModelInfo_160 = pShadowModelInfo;
       }
     }
-    while ( *((_DWORD *)&pEmObject->Wall_norm_11C.y + (int)pEmObject->pShadowModelInfo_160) == LODWORD(pEmObject->pos_94.x) );
+    while ( *((uint32_t *)&pEmObject->Wall_norm_11C.y + (int)pEmObject->pShadowModelInfo_160) == LODWORD(pEmObject->pos_94.x) );
   }
   return SndCall(0, 0x34u, 0, 0, 0, 0);
 }
@@ -552,13 +567,14 @@ uint32_t __thiscall cEm_ProcessNextFrame(cEm *pEmObject)
 // 1.1.0 FO: 0x0033F0D0 | RVA: 0x0033FCD0 | VA: 0x0073FCD0 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: controllerMenu_createTexts_34E280, controller_menu, gamepad_menu, graphics_menu, keyboard_remap_menu, mouse_menu, retry_load_menu, top_menu
+// call: __thiscall
 //======================================================================
-uint32_t __thiscall UpdateSoundSequencer(_DWORD *this)
+uint32_t UpdateSoundSequencer(uint32_t *this)
 {
-  int v1; // edx
-  int v2; // eax
-  int v3; // edx
-  int v4; // eax
+  int v1;
+  int v2;
+  int v3;
+  int v4;
 
   v1 = this[0x5B];
   if ( ++this[0x58] == v1 )
@@ -597,35 +613,35 @@ uint32_t __thiscall UpdateSoundSequencer(_DWORD *this)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-uint8_t __cdecl uses_IsAsianLanguage_33EEC0(_BYTE *a1)
+uint8_t uses_IsAsianLanguage_33EEC0(uint8_t *a1)
 {
-  uint8_t result; // al
+  uint8_t result;
 
   result = pSys->language_8;
   switch ( result )
   {
-    case 0u:
+    case 0:
       *a1 = 0x6A;
       return result;
-    case 1u:
+    case 1:
 LABEL_14:
       *a1 = 0x65;
       return result;
-    case 2u:
+    case 2:
       goto LABEL_16;
-    case 3u:
+    case 3:
       *a1 = 0x67;
       return result;
-    case 4u:
+    case 4:
       *a1 = 0x66;
       return result;
-    case 5u:
+    case 5:
       *a1 = 0x73;
-      return (unsigned __int8)a1;
-    case 8u:
+      return (uint8_t)a1;
+    case 8:
       *a1 = 0x69;
       return result;
-    case 9u:
+    case 9:
       goto LABEL_14;
   }
   result = IsAsianLanguage();
@@ -633,7 +649,7 @@ LABEL_14:
   {
 LABEL_16:
     *a1 = 0x65;
-    return (unsigned __int8)a1;
+    return (uint8_t)a1;
   }
   return result;
 }

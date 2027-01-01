@@ -17,9 +17,9 @@ float flt_87C100; // weak | EXE VA 0x00C78880 (1.1.0: 0x00C7C100) VERIFIED
 //======================================================================
 void R40fBombSet()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  Vec v1; // [esp+0h] [ebp-1Ch] BYREF
-  Vec v2; // [esp+Ch] [ebp-10h] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  Vec vec2;
+  Vec vec3;
 
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x1000000) == 0 )
   {
@@ -30,14 +30,14 @@ void R40fBombSet()
     cEmWrap::setEm(&g_R40f_work->EmWrap_60[6], 0xAFu, 0xFFFFFFFF, 1, 1, 1);
     cEmWrap::setFlag(&g_R40f_work->EmWrap_60[5], 1);
     cEmWrap::setFlag(&g_R40f_work->EmWrap_60[6], 1);
-    v2.x = -6970.0;
-    v2.y = -2000.0;
-    v2.z = -1215.0;
-    v1.x = -9220.0;
-    v1.y = -2000.0;
-    v1.z = -2190.0;
-    cEmWrap::setGoto(&g_R40f_work->EmWrap_60[5], &v2, 1);
-    cEmWrap::setGoto(&g_R40f_work->EmWrap_60[6], &v1, 1);
+    vec3.x = -6970.0;
+    vec3.y = -2000.0;
+    vec3.z = -1215.0;
+    vec2.x = -9220.0;
+    vec2.y = -2000.0;
+    vec2.z = -2190.0;
+    cEmWrap::setGoto(&g_R40f_work->EmWrap_60[5], &vec3, 1);
+    cEmWrap::setGoto(&g_R40f_work->EmWrap_60[6], &vec2, 1);
   }
 }
 
@@ -49,18 +49,18 @@ void R40fBombSet()
 //======================================================================
 void R40fDoorEventEmMove()
 {
-  cEmWrap *p_EmWrap_30; // esi
-  int v1; // esi
-  Vec v2; // [esp+4h] [ebp-10h] BYREF
+  cEmWrap *p_EmWrap;
+  int v1;
+  Vec vec2;
 
-  v2.x = 6630.0;
-  v2.y = 0.0;
-  v2.z = 3660.0;
+  vec2.x = 6630.0;
+  vec2.y = 0.0;
+  vec2.z = 3660.0;
   cEmWrap::setEm(&g_R40f_work->EmWrap_30, 0xA4u, 0xFFFFFFFF, 1, 1, 1);
-  p_EmWrap_30 = &g_R40f_work->EmWrap_30;
+  p_EmWrap = &g_R40f_work->EmWrap_30;
   cEmWrap::setNoSuspend(&g_R40f_work->EmWrap_30, 1u);
-  cEmWrap::setGoto(p_EmWrap_30, &v2, 4);
-  while ( cEmWrap::ckGoto(p_EmWrap_30) )
+  cEmWrap::setGoto(p_EmWrap, &vec2, 4);
+  while ( cEmWrap::ckGoto(p_EmWrap) )
     SceSleep(1u);
   v1 = 0x14;
   do
@@ -77,10 +77,10 @@ void R40fDoorEventEmMove()
 // 1.1.0 FO: 0x003E5440 | RVA: 0x003E6040 | VA: 0x007E6040 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl R40fDoorOpened(char a1)
+void R40fDoorOpened(char a1)
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  ROOM_SAVE_DATA *v2; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
+  ROOM_SAVE_DATA *roomSave;
 
   if ( a1 == 1 )
   {
@@ -94,8 +94,8 @@ void __cdecl R40fDoorOpened(char a1)
   {
     SceAtSetEnable(0xDu, 0);
     SceAtSetEnable(1u, 1);
-    v2 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-    v2->save_flg_4[0] &= ~0x4000000u;
+    roomSave = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
+    roomSave->save_flg_4[0] &= ~0x4000000u;
     pG->Flags_KEY_LOCK_3_52F8[0] |= KYF_ST4_00;
   }
 }
@@ -106,9 +106,9 @@ void __cdecl R40fDoorOpened(char a1)
 // 1.1.0 FO: 0x003E54F0 | RVA: 0x003E60F0 | VA: 0x007E60F0 | code: same
 // called by: R40fDoorEvent00Main
 //======================================================================
-void __cdecl R40fDoorEvent00End()
+void R40fDoorEvent00End()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
 
   SceAtSetEnable(0xDu, 1);
   SceAtSetEnable(1u, 0);
@@ -131,18 +131,18 @@ void __cdecl R40fDoorEvent00End()
 // 1.1.0 FO: 0x003E55E0 | RVA: 0x003E61E0 | VA: 0x007E61E0 | code: same
 // called by: R40fDoorSwitchMain
 //======================================================================
-void __cdecl R40fDoorSwitchEnd()
+void R40fDoorSwitchEnd()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  R40F_WORK_mb *v1; // ecx
-  ROOM_SAVE_DATA *v2; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
+  R40F_WORK_mb *r40fWork;
+  ROOM_SAVE_DATA *roomSave;
 
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x2000000) == 0 )
   {
     RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-    v1 = g_R40f_work;
+    r40fWork = g_R40f_work;
     RoomSavePtr->save_flg_4[0] |= 0x2000000u;
-    cEmWrap::setFlag(v1->EmWrap_60, 1);
+    cEmWrap::setFlag(r40fWork->EmWrap_60, 1);
     cEmWrap::setFlag(&g_R40f_work->EmWrap_60[1], 1);
     cEmWrap::setFlag(&g_R40f_work->EmWrap_60[2], 1);
     cEmWrap::setFlag(&g_R40f_work->EmWrap_60[3], 1);
@@ -155,8 +155,8 @@ void __cdecl R40fDoorSwitchEnd()
   }
   SceAtSetEnable(0xDu, 0);
   SceAtSetEnable(1u, 1);
-  v2 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-  v2->save_flg_4[0] &= ~0x4000000u;
+  roomSave = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
+  roomSave->save_flg_4[0] &= ~0x4000000u;
   pG->Flags_KEY_LOCK_3_52F8[0] |= KYF_ST4_00;
   EffectEspDelete(ESP_CORE_FLAG_EVENT_EFFECT|ESP_CORE_FLAG_NO_SUSPEND, 2u, 0, 0);
   EffectEspgenDelete(ESP_CORE_FLAG_EVENT_EFFECT|ESP_CORE_FLAG_NO_SUSPEND, 2u, 0);
@@ -175,7 +175,7 @@ void __cdecl R40fDoorSwitchEnd()
 //======================================================================
 void R40fDoorEvent00Main()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
 
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x4000000) == 0
     && (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x10000000) == 0 )
@@ -207,10 +207,10 @@ void R40fDoorEvent00Main()
 //======================================================================
 void R40fDoorSwitchMain()
 {
-  int v0; // esi
-  int v1; // esi
-  Vec v2; // [esp+0h] [ebp-1Ch] BYREF
-  Vec v3; // [esp+Ch] [ebp-10h] BYREF
+  int v0;
+  int v1;
+  Vec vec2;
+  Vec vec3;
 
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x4000000) != 0 )
   {
@@ -251,17 +251,17 @@ void R40fDoorSwitchMain()
       cEmWrap::setFlag(&g_R40f_work->EmWrap_60[2], 1);
       cEmWrap::setFlag(&g_R40f_work->EmWrap_60[3], 1);
       cEmWrap::setFlag(&g_R40f_work->EmWrap_60[4], 1);
-      v2.x = 14280.0;
-      v2.y = 0.0;
-      v2.z = 3170.0;
-      v3.x = 10814.0;
-      v3.y = 0.0;
-      v3.z = 6055.0;
-      cEmWrap::setGoto(g_R40f_work->EmWrap_60, &v2, 1);
-      cEmWrap::setGoto(&g_R40f_work->EmWrap_60[1], &v2, 1);
-      cEmWrap::setGoto(&g_R40f_work->EmWrap_60[2], &v3, 1);
-      cEmWrap::setGoto(&g_R40f_work->EmWrap_60[3], &v3, 1);
-      cEmWrap::setGoto(&g_R40f_work->EmWrap_60[4], &v3, 1);
+      vec2.x = 14280.0;
+      vec2.y = 0.0;
+      vec2.z = 3170.0;
+      vec3.x = 10814.0;
+      vec3.y = 0.0;
+      vec3.z = 6055.0;
+      cEmWrap::setGoto(g_R40f_work->EmWrap_60, &vec2, 1);
+      cEmWrap::setGoto(&g_R40f_work->EmWrap_60[1], &vec2, 1);
+      cEmWrap::setGoto(&g_R40f_work->EmWrap_60[2], &vec3, 1);
+      cEmWrap::setGoto(&g_R40f_work->EmWrap_60[3], &vec3, 1);
+      cEmWrap::setGoto(&g_R40f_work->EmWrap_60[4], &vec3, 1);
       v0 = 0x14;
       do
       {
@@ -303,10 +303,10 @@ void R40fDoorSwitchMain()
 // 1.1.0 FO: 0x003E5EA0 | RVA: 0x003E6AA0 | VA: 0x007E6AA0 | code: same
 // address taken by: prologSt4
 //======================================================================
-void __cdecl R40fInit()
+void R40fInit()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  ROOM_SAVE_DATA *v1; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
+  ROOM_SAVE_DATA *roomSave;
 
   g_R40f_work = (R40F_WORK_mb *)mem_calloc(0xB4u, 0, 0, 1, 0xDu);
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x10000000) == 0 )
@@ -326,8 +326,8 @@ void __cdecl R40fInit()
     EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 1u, ESP_CORE_FLAG_EVENT_EFFECT|ESP_CORE_FLAG_NO_SUSPEND, 2u, 0, 0);
     SceAtSetEnable(0xDu, 0);
     SceAtSetEnable(1u, 1);
-    v1 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-    v1->save_flg_4[0] &= ~0x4000000u;
+    roomSave = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
+    roomSave->save_flg_4[0] &= ~0x4000000u;
     pG->Flags_KEY_LOCK_3_52F8[0] |= KYF_ST4_00;
   }
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x1000000) == 0 )
@@ -346,6 +346,4 @@ void dynInit_flt_87C100_plusPi_6FFA00()
 {
   flt_87C100 = flt_81F414 + 3.141592741012573;
 }
-// 81F414: using guessed type float flt_81F414;
-// 87C100: using guessed type float flt_87C100;
 

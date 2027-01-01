@@ -33,7 +33,7 @@ float flt_87C368; // weak | EXE VA 0x00C78AE8 (1.1.0: 0x00C7C368) VERIFIED
 // 1.1.0 FO: 0x00418A60 | RVA: 0x00419660 | VA: 0x00819660 | code: same
 // called by: nobody found
 //======================================================================
-cEm *__cdecl setem(int a1, int a2)
+cEm *setem(int a1, int a2)
 {
   if ( SceCountEmAlive(0x10, 0x20) < 0xA || !a2 )
     cEmWrap::setEm(&g_R30f_work->emWraps_8[a1], a1 + 0x78, 6, 0, 1, 1);
@@ -46,38 +46,39 @@ cEm *__cdecl setem(int a1, int a2)
 // 1.1.0 FO: 0x00418AD0 | RVA: 0x004196D0 | VA: 0x008196D0 | code: same
 // GameCube name: reva_common_move
 // called by: lift_start_task, r30f_switch
+// call: void __usercall reva_common_move_r30f(int a1@<eax>, float a2, float a3)
 //======================================================================
-void __usercall reva_common_move_r30f(int a1@<eax>, float a2, float a3)
+void reva_common_move_r30f(int scrObj, float a2, float a3)
 {
-  int v4; // esi
-  double v5; // st7
-  double v6; // st6
-  float *p_deltaTime_70; // ecx
-  int v8; // edx
-  double v9; // st5
-  double v10; // st5
-  float v11; // [esp+4h] [ebp-8h]
-  float v12; // [esp+8h] [ebp-4h]
+  int v4;
+  double v5;
+  double v6;
+  float *p_deltaTime;
+  int v8;
+  double v9;
+  double v10;
+  float v11;
+  float v12;
 
   v12 = 0.0;
-  *(_DWORD *)(a1 + 4) |= 0x20u;
-  SndCall(6u, 0x1Eu, (Vec *)(a1 + 0x94), 0, 0, 0);
-  v4 = *(_DWORD *)(a1 + 0xF4);
+  ((cObjScr *)scrObj)->be_flag_4 |= 0x20u;
+  SndCall(6u, 0x1Eu, (Vec *)(scrObj + 0x94), 0, 0, 0);
+  v4 = *(uint32_t *)(scrObj + 0xF4);
   v11 = flt_8203F0;
   v5 = a3;
-  v6 = (float)0.0;
+  v6 = 0.0f;
   while ( 1 )
   {
-    p_deltaTime_70 = &pG->deltaTime_70;
+    p_deltaTime = &pG->deltaTime_70;
     if ( a2 >= v5 )
     {
       v8 = 0;
-      v9 = *(float *)(v4 + 0xA8) - v6 * *p_deltaTime_70;
+      v9 = *(float *)(v4 + 0xA8) - v6 * *p_deltaTime;
     }
     else
     {
       v8 = 1;
-      v9 = v6 * *p_deltaTime_70 + *(float *)(v4 + 0xA8);
+      v9 = v6 * *p_deltaTime + *(float *)(v4 + 0xA8);
     }
     *(float *)(v4 + 0xA8) = v9;
     if ( v6 >= 0.0 )
@@ -97,27 +98,27 @@ LABEL_11:
   if ( v10 > v5 )
   {
 LABEL_10:
-    v12 = v6 + v11 * 1.850000023841858 * *p_deltaTime_70;
+    v12 = v6 + v11 * 1.850000023841858 * *p_deltaTime;
     goto LABEL_11;
   }
 LABEL_8:
   *(float *)(v4 + 0xA8) = v5;
 }
-// 8203F0: using guessed type float flt_8203F0;
 
 //======================================================================
 // EmHitUpdate
 // FO: 0x004179D0 | RVA: 0x004185D0 | VA: 0x008185D0 | address: VERIFIED
 // 1.1.0 FO: 0x00418BF0 | RVA: 0x004197F0 | VA: 0x008197F0 | code: same
 // called by: nobody found
+// call: void __usercall EmHitUpdate(cModel *a1@<esi>)
 //======================================================================
-void __usercall EmHitUpdate(cModel *a1@<esi>)
+void EmHitUpdate(cModel *model)
 {
-  RotMatrix(a1->mat_C, &a1->ang_A0);
-  TransMatrix(a1->mat_C, &a1->pos_94);
-  ScaleMatrix(a1->mat_C, &a1->scale_AC);
-  cModel::partsMatCalc(a1);
-  cModel::partsWorldCalc(a1);
+  RotMatrix(model->mat_C, &model->ang_A0);
+  TransMatrix(model->mat_C, &model->pos_94);
+  ScaleMatrix(model->mat_C, &model->scale_AC);
+  cModel::partsMatCalc(model);
+  cModel::partsWorldCalc(model);
 }
 
 //======================================================================
@@ -128,30 +129,30 @@ void __usercall EmHitUpdate(cModel *a1@<esi>)
 //======================================================================
 cEmHit *last_bomb()
 {
-  R30F_WORK_mb *v0; // eax
-  cParts *nextParts_F4; // eax
-  float z; // edx
-  R30F_WORK_mb *v3; // eax
-  cEmHit *result; // eax
-  Vec pPos; // [esp+4h] [ebp-10h] BYREF
+  R30F_WORK_mb *r30fWork;
+  cParts *nextParts;
+  float z;
+  R30F_WORK_mb *r30fWork2;
+  cEmHit *result;
+  Vec pPos;
 
   cDmgInfo::set(&pPL->m_DmgInfo_328, 0, 0x80u);
   cDmgInfo::set(&pSUB->m_DmgInfo_328, 0, 0x80u);
-  v0 = g_R30f_work;
+  r30fWork = g_R30f_work;
   g_R30f_work->emHitPtr_4BC->hp_324 = 0;
-  v0->emHitPtr_4C0->hp_324 = 0;
-  nextParts_F4 = v0->SmdObjPtr_0->childParts_F4->nextParts_F4;
-  pPos.x = nextParts_F4->world_70.x;
-  pPos.y = nextParts_F4->world_70.y;
-  z = nextParts_F4->world_70.z;
+  r30fWork->emHitPtr_4C0->hp_324 = 0;
+  nextParts = r30fWork->SmdObjPtr_0->childParts_F4->nextParts_F4;
+  pPos.x = nextParts->world_70.x;
+  pPos.y = nextParts->world_70.y;
+  z = nextParts->world_70.z;
   pPos.y = pPos.y + 1000.0;
   pPos.z = z;
-  PlWepHitCheck2(0, &pPos, &pPos, 0x13u, 2u, 15500.0);
+  PlWepHitCheck2(0, &pPos, &pPos, WEP_HAND_GRENADE, 2u, 15500.0);
   pPos.y = pPos.y + 2000.0;
-  PlWepHitCheck2(0, &pPos, &pPos, 0x13u, 2u, 15500.0);
-  v3 = g_R30f_work;
+  PlWepHitCheck2(0, &pPos, &pPos, WEP_HAND_GRENADE, 2u, 15500.0);
+  r30fWork2 = g_R30f_work;
   g_R30f_work->emHitPtr_4BC->hp_324 = 1;
-  result = v3->emHitPtr_4C0;
+  result = r30fWork2->emHitPtr_4C0;
   result->hp_324 = 1;
   return result;
 }
@@ -162,21 +163,22 @@ cEmHit *last_bomb()
 // 1.1.0 FO: 0x00418D90 | RVA: 0x00419990 | VA: 0x00819990 | code: same
 // GameCube name: Hit
 // called by: track_move
+// call: void __usercall r30f_Hit(int a1@<edi>)
 //======================================================================
-void __usercall r30f_Hit(int a1@<edi>)
+void r30f_Hit(int a1)
 {
-  int *p_healthValue_mb_4D4; // esi
-  int WepDmVal; // eax
-  bool v3; // sf
+  int *p_healthValue_mb;
+  int WepDmVal;
+  bool flag;
 
-  p_healthValue_mb_4D4 = &g_R30f_work->healthValue_mb_4D4;
+  p_healthValue_mb = &g_R30f_work->healthValue_mb_4D4;
   WepDmVal = GetWepDmVal(
                *((cEm **)&g_R30f_work->emHitPtr_4BC + a1),
-               *(unsigned __int8 *)(*((_DWORD *)&g_R30f_work->emHitPtr_4BC + a1) + 0x32E),
-               *(float *)(*(_DWORD *)(*((_DWORD *)&g_R30f_work->emHitPtr_4BC + a1) + 0x340) + 0x28) < 64000000.0);
-  v3 = *p_healthValue_mb_4D4 - WepDmVal < 0;
-  *p_healthValue_mb_4D4 -= WepDmVal;
-  if ( !v3 )
+               *(uint8_t *)(*((uint32_t *)&g_R30f_work->emHitPtr_4BC + a1) + 0x32E),
+               *(float *)(*(uint32_t *)(*((uint32_t *)&g_R30f_work->emHitPtr_4BC + a1) + 0x340) + 0x28) < 64000000.0);
+  flag = *p_healthValue_mb - WepDmVal < 0;
+  *p_healthValue_mb -= WepDmVal;
+  if ( !flag )
   {
     EmDmBloodSet2(*((cEm **)&g_R30f_work->emHitPtr_4BC + a1), 1u, 6u, 0, ESP_CORE_FLAG_NONE, 0);
     EmDmBloodSet2(*((cEm **)&g_R30f_work->emHitPtr_4BC + a1), 1u, 0xDu, 0, ESP_CORE_FLAG_NONE, 0);
@@ -189,9 +191,9 @@ void __usercall r30f_Hit(int a1@<edi>)
 // 1.1.0 FO: 0x00418E40 | RVA: 0x00419A40 | VA: 0x00819A40 | code: same
 // address taken by: track_move
 //======================================================================
-void __cdecl track_destroy()
+void track_destroy()
 {
-  __int64 ctr; // [esp+0h] [ebp-Ch]
+  int64_t ctr;
 
   SceEventStart(1);
   CameraControl::CutCall(&CamCtrl, 0x12);
@@ -213,7 +215,7 @@ void __cdecl track_destroy()
     0,
     0,
     0);
-  ctr = (__int64)MotionGetMaxFrame(&g_R30f_work->SmdObjPtr_0->Motion_1D8);
+  ctr = (int64_t)MotionGetMaxFrame(&g_R30f_work->SmdObjPtr_0->Motion_1D8);
   SceSleep(ctr);
   if ( pSUB )
     pSUB->setNoSuspend(pSUB, 0);
@@ -228,7 +230,7 @@ void __cdecl track_destroy()
 // 1.1.0 FO: 0x00418FA0 | RVA: 0x00419BA0 | VA: 0x00819BA0 | code: same
 // address taken by: track_move
 //======================================================================
-void __cdecl pl_gurd()
+void pl_gurd()
 {
   KeyStop(0xF12000EFCF1000uLL);
   pG->Flags_STOP_0_170 |= SPF_ACTBTN;
@@ -242,61 +244,61 @@ void __cdecl pl_gurd()
 // 1.1.0 FO: 0x00418FF0 | RVA: 0x00419BF0 | VA: 0x00819BF0 | code: same
 // address taken by: R30fMain, R30f_ride
 //======================================================================
-void __cdecl __noreturn track_move()
+void track_move()
 {
-  R30F_WORK_mb *v0; // ecx
-  uint32_t v1; // eax
-  R30F_WORK_mb *v2; // eax
-  R30F_WORK_mb *v3; // eax
-  cEmHit *v4; // eax
-  cEmHit *v5; // eax
-  R30F_WORK_mb *v6; // ecx
-  double v7; // st7
-  double v8; // st6
-  cParts *nextParts_F4; // eax
-  float z; // eax
-  cParts *v11; // eax
-  float v12; // eax
-  R30F_WORK_mb *v13; // ecx
-  float *emHitPtr_4BC; // eax
-  cModel *v15; // esi
-  R30F_WORK_mb *v16; // ecx
-  float *emHitPtr_4C0; // eax
-  cModel *v18; // esi
-  R30F_WORK_mb *v19; // ecx
-  int healthValue_mb_4D4; // esi
-  int v21; // edi
-  R30F_WORK_mb *v22; // eax
-  R30F_WORK_mb *v23; // eax
-  GLOBAL_WK *v24; // ecx
-  double v25; // st7
-  double v26; // st6
-  float extent; // [esp+1Ch] [ebp-64h]
-  float extenta; // [esp+1Ch] [ebp-64h]
-  MOTION_INFO *radius; // [esp+24h] [ebp-5Ch]
-  float XZAngle; // [esp+38h] [ebp-48h]
-  int MaxFrame; // [esp+40h] [ebp-40h]
-  uint32_t ctr[2]; // [esp+44h] [ebp-3Ch]
-  int ctr_4; // [esp+48h] [ebp-38h]
-  float v34; // [esp+4Ch] [ebp-34h]
-  float v35; // [esp+50h] [ebp-30h]
-  float v36; // [esp+54h] [ebp-2Ch]
-  float v37; // [esp+54h] [ebp-2Ch]
-  float v38; // [esp+54h] [ebp-2Ch]
-  float v39; // [esp+54h] [ebp-2Ch]
-  float v40; // [esp+54h] [ebp-2Ch]
-  float v41; // [esp+54h] [ebp-2Ch]
-  float v42; // [esp+54h] [ebp-2Ch]
-  float v43; // [esp+54h] [ebp-2Ch]
-  float v44; // [esp+54h] [ebp-2Ch]
-  Vec src; // [esp+58h] [ebp-28h] BYREF
-  Vec dst; // [esp+64h] [ebp-1Ch] BYREF
-  Vec pPos; // [esp+70h] [ebp-10h] BYREF
+  R30F_WORK_mb *r30fWork;
+  uint32_t sndCallRet;
+  R30F_WORK_mb *r30fWork2;
+  R30F_WORK_mb *r30fWork3;
+  cEmHit *emHit;
+  cEmHit *emHit2;
+  R30F_WORK_mb *r30fWork4;
+  double v7;
+  double v8;
+  cParts *nextParts;
+  float z;
+  cParts *nextParts2;
+  float world_z;
+  R30F_WORK_mb *r30fWork5;
+  float *emHitPtr;
+  cModel *emHitPtr2;
+  R30F_WORK_mb *r30fWork6;
+  float *emHitPtr3;
+  cModel *emHitPtr4;
+  R30F_WORK_mb *r30fWork7;
+  int healthValue_mb;
+  int v21;
+  R30F_WORK_mb *r30fWork8;
+  R30F_WORK_mb *r30fWork9;
+  GLOBAL_WK *game;
+  double v25;
+  double v26;
+  float extent;
+  float extenta;
+  MOTION_INFO *radius;
+  float XZAngle;
+  int MaxFrame;
+  uint32_t ctr[2];
+  int ctr_4;
+  float v34;
+  float v35;
+  float v36;
+  float deltaTime;
+  float v38;
+  float deltaTime2;
+  float MaxFrame2;
+  float v41;
+  float deltaTime3;
+  float v43;
+  float deltaTime4;
+  Vec src;
+  Vec dst;
+  Vec pPos;
 
   SceSleep(1u);
-  v0 = g_R30f_work;
+  r30fWork = g_R30f_work;
   g_R30f_work->SmdObjPtr_0->be_flag_4 |= 2u;
-  if ( v0->field_4B8 == 1 )
+  if ( r30fWork->field_4B8 == 1 )
   {
     SceEventStart(1);
     CameraControl::clearAttachCamera(&CamCtrl);
@@ -309,56 +311,56 @@ void __cdecl __noreturn track_move()
       0);
     g_R30f_work->SmdObjPtr_0->setNoSuspend(g_R30f_work->SmdObjPtr_0, 1);
     EstSet_0(g_R30f_work->SmdObjPtr_0, 0xFFFFFFFF, 0, 0, 1u, 0x15u, ESP_CORE_FLAG_NO_SUSPEND, 6u, 0, 0);
-    v1 = SndCall(6u, 0x12u, &g_R30f_work->SmdObjPtr_0->childParts_F4->nextParts_F4->world_70, 0, 0x80000000, 0);
+    sndCallRet = SndCall(6u, 0x12u, &g_R30f_work->SmdObjPtr_0->childParts_F4->nextParts_F4->world_70, 0, 0x80000000, 0);
     radius = &g_R30f_work->SmdObjPtr_0->Motion_1D8;
-    dword_87C34C = v1;
-    *(_QWORD *)ctr = (__int64)MotionGetMaxFrame(radius);
+    dword_87C34C = sndCallRet;
+    *(uint64_t *)ctr = (int64_t)MotionGetMaxFrame(radius);
     SceSleep(ctr[0]);
     EffectEspDelete(ESP_CORE_FLAG_NO_SUSPEND, 6u, 0, 0);
     EffectEspgenDelete(ESP_CORE_FLAG_NO_SUSPEND, 6u, 0);
     EffectEfmDelete(ESP_CORE_FLAG_NO_SUSPEND, 6u, 0);
     SceEventEnd(0);
-    v0 = g_R30f_work;
+    r30fWork = g_R30f_work;
   }
-  v0->SmdObjPtr_0->setNoSuspend(v0->SmdObjPtr_0, 0);
-  v2 = g_R30f_work;
+  r30fWork->SmdObjPtr_0->setNoSuspend(r30fWork->SmdObjPtr_0, 0);
+  r30fWork2 = g_R30f_work;
   g_R30f_work->SmdObjPtr_0->Motion_1D8.Seq_speed_C0 = 1.0;
-  if ( !v2->field_4B8 )
+  if ( !r30fWork2->field_4B8 )
   {
     cModel::motionSet(
-      v2->SmdObjPtr_0,
+      r30fWork2->SmdObjPtr_0,
       (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x3B]),
       0,
       0,
       (MOTION_FLAGS_mb)0x200u,
       0);
-    v2 = g_R30f_work;
+    r30fWork2 = g_R30f_work;
   }
-  if ( v2->field_4B8 == 1 )
+  if ( r30fWork2->field_4B8 == 1 )
   {
     cModel::motionSet(
-      v2->SmdObjPtr_0,
+      r30fWork2->SmdObjPtr_0,
       (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x3E]),
       0,
       0,
       (MOTION_FLAGS_mb)0x200u,
       0);
-    v2 = g_R30f_work;
+    r30fWork2 = g_R30f_work;
   }
-  if ( v2->field_4B8 == 2 )
+  if ( r30fWork2->field_4B8 == 2 )
   {
     cModel::motionSet(
-      v2->SmdObjPtr_0,
+      r30fWork2->SmdObjPtr_0,
       (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x2E]),
       0,
       0,
       (MOTION_FLAGS_mb)0x200u,
       0);
-    v2 = g_R30f_work;
+    r30fWork2 = g_R30f_work;
   }
-  EstSet_0(v2->SmdObjPtr_0, 0xFFFFFFFF, 0, 0, 1u, 5u, ESP_CORE_FLAG_NONE, 2u, 0, 0);
+  EstSet_0(r30fWork2->SmdObjPtr_0, 0xFFFFFFFF, 0, 0, 1u, 5u, ESP_CORE_FLAG_NONE, 2u, 0, 0);
   SndCall(6u, 0x16u, &g_R30f_work->SmdObjPtr_0->childParts_F4->nextParts_F4->world_70, 0, 0, 0);
-  v3 = g_R30f_work;
+  r30fWork3 = g_R30f_work;
   if ( g_R30f_work->field_4B8 != 1 )
   {
     dword_87C34C = SndCall(
@@ -368,34 +370,34 @@ void __cdecl __noreturn track_move()
                      0,
                      0x80000000,
                      0);
-    v3 = g_R30f_work;
+    r30fWork3 = g_R30f_work;
   }
-  MaxFrame = (__int64)MotionGetMaxFrame(&v3->SmdObjPtr_0->Motion_1D8);
-  v4 = SetEmHit(
+  MaxFrame = (int64_t)MotionGetMaxFrame(&r30fWork3->SmdObjPtr_0->Motion_1D8);
+  emHit = SetEmHit(
          (uint32_t)pG->pCore_48 + pG->pCore_48[8],
          (uint32_t)pG->pCore_48 + pG->pCore_48[9],
          &g_R30f_work->SmdObjPtr_0->pos_94,
          &g_R30f_work->SmdObjPtr_0->ang_A0,
          1u);
   extent = flt_820410;
-  g_R30f_work->emHitPtr_4BC = v4;
-  YarareInitCube(v4, flt_87C364, flt_87C368, flt_820404, flt_820408, flt_82040C, extent, 0, 1u);
-  v5 = SetEmHit(
+  g_R30f_work->emHitPtr_4BC = emHit;
+  YarareInitCube(emHit, flt_87C364, flt_87C368, flt_820404, flt_820408, flt_82040C, extent, 0, 1u);
+  emHit2 = SetEmHit(
          (uint32_t)pG->pCore_48 + pG->pCore_48[8],
          (uint32_t)pG->pCore_48 + pG->pCore_48[9],
          &g_R30f_work->SmdObjPtr_0->pos_94,
          &g_R30f_work->SmdObjPtr_0->ang_A0,
          1u);
   extenta = flt_820400;
-  g_R30f_work->emHitPtr_4C0 = v5;
-  YarareInitCube(v5, flt_87C35C, flt_87C360, flt_8203F4, flt_8203F8, flt_8203FC, extenta, 0, 1u);
-  v6 = g_R30f_work;
+  g_R30f_work->emHitPtr_4C0 = emHit2;
+  YarareInitCube(emHit2, flt_87C35C, flt_87C360, flt_8203F4, flt_8203F8, flt_8203FC, extenta, 0, 1u);
+  r30fWork4 = g_R30f_work;
   g_R30f_work->healthValue_mb_4D4 = 0x1F4;
   if ( pG->dynamicDifficultyLevel_4F98 >= 9u )
   {
-    v6->healthValue_mb_4D4 = 0x3E8;
-    if ( v6->field_4B8 == 2 )
-      v6->healthValue_mb_4D4 = 0x384;
+    r30fWork4->healthValue_mb_4D4 = 0x3E8;
+    if ( r30fWork4->field_4B8 == 2 )
+      r30fWork4->healthValue_mb_4D4 = 0x384;
   }
   v7 = 0.0;
   ctr_4 = 0;
@@ -404,33 +406,33 @@ void __cdecl __noreturn track_move()
   while ( 1 )
   {
     v8 = v35;
-    if ( v6->field_4B8 != 2 && (double)MaxFrame > v8 )
+    if ( r30fWork4->field_4B8 != 2 && (double)MaxFrame > v8 )
     {
-      v6->emHitPtr_4BC->hp_324 = 0;
-      v6->emHitPtr_4C0->hp_324 = 0;
-      nextParts_F4 = v6->SmdObjPtr_0->childParts_F4->nextParts_F4;
-      pPos.x = nextParts_F4->world_70.x;
-      pPos.y = nextParts_F4->world_70.y;
-      z = nextParts_F4->world_70.z;
+      r30fWork4->emHitPtr_4BC->hp_324 = 0;
+      r30fWork4->emHitPtr_4C0->hp_324 = 0;
+      nextParts = r30fWork4->SmdObjPtr_0->childParts_F4->nextParts_F4;
+      pPos.x = nextParts->world_70.x;
+      pPos.y = nextParts->world_70.y;
+      z = nextParts->world_70.z;
       pPos.y = pPos.y + 1000.0;
       pPos.z = z;
-      PlWepHitCheck2(0, &pPos, &pPos, 0x13u, 2u, 5500.0);
+      PlWepHitCheck2(0, &pPos, &pPos, WEP_HAND_GRENADE, 2u, 5500.0);
       pPos.y = pPos.y + 2000.0;
-      PlWepHitCheck2(0, &pPos, &pPos, 0x13u, 2u, 5500.0);
+      PlWepHitCheck2(0, &pPos, &pPos, WEP_HAND_GRENADE, 2u, 5500.0);
       v7 = 0.0;
-      v6 = g_R30f_work;
+      r30fWork4 = g_R30f_work;
       v8 = v35;
       g_R30f_work->emHitPtr_4BC->hp_324 = 1;
-      v6->emHitPtr_4C0->hp_324 = 1;
+      r30fWork4->emHitPtr_4C0->hp_324 = 1;
     }
     v36 = pG->deltaTime_70 + 90.0;
     if ( v36 > v8 )
     {
-      v37 = 90.0 - pG->deltaTime_70;
-      if ( v37 < v8 )
+      deltaTime = 90.0 - pG->deltaTime_70;
+      if ( deltaTime < v8 )
       {
-        SndCall(6u, 0x16u, &v6->SmdObjPtr_0->childParts_F4->nextParts_F4->world_70, 0, 0, 0);
-        v6 = g_R30f_work;
+        SndCall(6u, 0x16u, &r30fWork4->SmdObjPtr_0->childParts_F4->nextParts_F4->world_70, 0, 0, 0);
+        r30fWork4 = g_R30f_work;
         v8 = v35;
         v7 = 0.0;
       }
@@ -438,116 +440,116 @@ void __cdecl __noreturn track_move()
     v38 = pG->deltaTime_70 + 180.0;
     if ( v38 > v8 )
     {
-      v39 = 180.0 - pG->deltaTime_70;
-      if ( v39 < v8 )
+      deltaTime2 = 180.0 - pG->deltaTime_70;
+      if ( deltaTime2 < v8 )
       {
-        SndCall(6u, 0x16u, &v6->SmdObjPtr_0->childParts_F4->nextParts_F4->world_70, 0, 0, 0);
+        SndCall(6u, 0x16u, &r30fWork4->SmdObjPtr_0->childParts_F4->nextParts_F4->world_70, 0, 0, 0);
         v7 = 0.0;
-        v6 = g_R30f_work;
+        r30fWork4 = g_R30f_work;
       }
     }
-    v11 = v6->SmdObjPtr_0->childParts_F4->nextParts_F4;
-    pPos.x = v11->world_70.x;
-    pPos.y = v11->world_70.y;
-    v12 = v11->world_70.z;
+    nextParts2 = r30fWork4->SmdObjPtr_0->childParts_F4->nextParts_F4;
+    pPos.x = nextParts2->world_70.x;
+    pPos.y = nextParts2->world_70.y;
+    world_z = nextParts2->world_70.z;
     dst.x = v7;
     dst.y = v7;
-    pPos.z = v12;
+    pPos.z = world_z;
     dst.z = v7;
     src.x = v7;
     src.y = v7;
     src.z = 1.0;
-    PSMTXMultVec(v6->SmdObjPtr_0->childParts_F4->nextParts_F4->mat_C, &src, &src);
+    PSMTXMultVec(r30fWork4->SmdObjPtr_0->childParts_F4->nextParts_F4->mat_C, &src, &src);
     PSMTXMultVec(g_R30f_work->SmdObjPtr_0->childParts_F4->nextParts_F4->mat_C, &dst, &dst);
     XZAngle = GetXZAngle(&dst, &src);
-    v13 = g_R30f_work;
+    r30fWork5 = g_R30f_work;
     g_R30f_work->emHitPtr_4BC->pos_94 = pPos;
-    emHitPtr_4BC = (float *)v13->emHitPtr_4BC;
-    emHitPtr_4BC[0x28] = 0.0;
-    emHitPtr_4BC[0x29] = XZAngle;
-    emHitPtr_4BC[0x2A] = 0.0;
-    v15 = v13->emHitPtr_4BC;
-    RotMatrix(v15->mat_C, &v15->ang_A0);
-    TransMatrix(v15->mat_C, &v15->pos_94);
-    ScaleMatrix(v15->mat_C, &v15->scale_AC);
-    cModel::partsMatCalc(v15);
-    cModel::partsWorldCalc(v15);
-    v16 = g_R30f_work;
+    emHitPtr = (float *)r30fWork5->emHitPtr_4BC;
+    emHitPtr[0x28] = 0.0;
+    emHitPtr[0x29] = XZAngle;
+    emHitPtr[0x2A] = 0.0;
+    emHitPtr2 = r30fWork5->emHitPtr_4BC;
+    RotMatrix(emHitPtr2->mat_C, &emHitPtr2->ang_A0);
+    TransMatrix(emHitPtr2->mat_C, &emHitPtr2->pos_94);
+    ScaleMatrix(emHitPtr2->mat_C, &emHitPtr2->scale_AC);
+    cModel::partsMatCalc(emHitPtr2);
+    cModel::partsWorldCalc(emHitPtr2);
+    r30fWork6 = g_R30f_work;
     g_R30f_work->emHitPtr_4C0->pos_94 = pPos;
-    emHitPtr_4C0 = (float *)v16->emHitPtr_4C0;
-    emHitPtr_4C0[0x28] = 0.0;
-    emHitPtr_4C0[0x29] = XZAngle;
-    emHitPtr_4C0[0x2A] = 0.0;
-    v18 = v16->emHitPtr_4C0;
-    RotMatrix(v18->mat_C, &v18->ang_A0);
-    TransMatrix(v18->mat_C, &v18->pos_94);
-    ScaleMatrix(v18->mat_C, &v18->scale_AC);
-    cModel::partsMatCalc(v18);
-    cModel::partsWorldCalc(v18);
-    v19 = g_R30f_work;
-    healthValue_mb_4D4 = g_R30f_work->healthValue_mb_4D4;
-    v40 = (float)MaxFrame;
-    if ( v40 > (double)v35 )
+    emHitPtr3 = (float *)r30fWork6->emHitPtr_4C0;
+    emHitPtr3[0x28] = 0.0;
+    emHitPtr3[0x29] = XZAngle;
+    emHitPtr3[0x2A] = 0.0;
+    emHitPtr4 = r30fWork6->emHitPtr_4C0;
+    RotMatrix(emHitPtr4->mat_C, &emHitPtr4->ang_A0);
+    TransMatrix(emHitPtr4->mat_C, &emHitPtr4->pos_94);
+    ScaleMatrix(emHitPtr4->mat_C, &emHitPtr4->scale_AC);
+    cModel::partsMatCalc(emHitPtr4);
+    cModel::partsWorldCalc(emHitPtr4);
+    r30fWork7 = g_R30f_work;
+    healthValue_mb = g_R30f_work->healthValue_mb_4D4;
+    MaxFrame2 = (float)MaxFrame;
+    if ( MaxFrame2 > (double)v35 )
     {
       if ( cEmHit::ckStatus(g_R30f_work->emHitPtr_4BC) == 1 )
       {
         v21 = 0;
         goto LABEL_32;
       }
-      v19 = g_R30f_work;
+      r30fWork7 = g_R30f_work;
     }
-    if ( v40 > (double)v35 )
+    if ( MaxFrame2 > (double)v35 )
     {
-      if ( cEmHit::ckStatus(v19->emHitPtr_4C0) == 1 )
+      if ( cEmHit::ckStatus(r30fWork7->emHitPtr_4C0) == 1 )
       {
         v21 = 1;
 LABEL_32:
         r30f_Hit(v21);
       }
-      v19 = g_R30f_work;
+      r30fWork7 = g_R30f_work;
     }
-    if ( healthValue_mb_4D4 > 0 && v19->healthValue_mb_4D4 <= 0 )
+    if ( healthValue_mb > 0 && r30fWork7->healthValue_mb_4D4 <= 0 )
     {
-      if ( v19->field_4B8 == 2 )
-        EstSet_0(v19->SmdObjPtr_0, 0xFFFFFFFF, 0, 0, 1u, 0x19u, ESP_CORE_FLAG_NO_SUSPEND, 4u, 0, 0);
+      if ( r30fWork7->field_4B8 == 2 )
+        EstSet_0(r30fWork7->SmdObjPtr_0, 0xFFFFFFFF, 0, 0, 1u, 0x19u, ESP_CORE_FLAG_NO_SUSPEND, 4u, 0, 0);
       else
-        EstSet_0(v19->SmdObjPtr_0, 0xFFFFFFFF, 0, 0, 1u, 7u, ESP_CORE_FLAG_NO_SUSPEND, 4u, 0, 0);
+        EstSet_0(r30fWork7->SmdObjPtr_0, 0xFFFFFFFF, 0, 0, 1u, 7u, ESP_CORE_FLAG_NO_SUSPEND, 4u, 0, 0);
       SndStop(dword_87C34C, 0);
       SndCall(6u, 0x13u, &g_R30f_work->SmdObjPtr_0->childParts_F4->nextParts_F4->world_70, 0, 0x80000000, 0);
     }
-    if ( v40 <= (double)v35 && !ctr_4 )
+    if ( MaxFrame2 <= (double)v35 && !ctr_4 )
     {
       ctr_4 = 1;
       EffectEspDelete(ESP_CORE_FLAG_NONE, 2u, 0, 0);
       EffectEspgenDelete(ESP_CORE_FLAG_NONE, 2u, 0);
       EffectEfmDelete(ESP_CORE_FLAG_NONE, 2u, 0);
-      v22 = g_R30f_work;
+      r30fWork8 = g_R30f_work;
       if ( g_R30f_work->healthValue_mb_4D4 > 0 )
       {
         KeyStop(0xF12000EFCF1000uLL);
         pG->Flags_STOP_0_170 |= SPF_ACTBTN;
-        v23 = g_R30f_work;
+        r30fWork9 = g_R30f_work;
         if ( !g_R30f_work->field_4B8 )
         {
           CameraControl::CutCall(&CamCtrl, 8);
-          v23 = g_R30f_work;
+          r30fWork9 = g_R30f_work;
         }
-        if ( v23->field_4B8 == 1 )
+        if ( r30fWork9->field_4B8 == 1 )
         {
           CameraControl::CutCall(&CamCtrl, 9);
-          v23 = g_R30f_work;
+          r30fWork9 = g_R30f_work;
         }
-        if ( v23->field_4B8 == 2 )
+        if ( r30fWork9->field_4B8 == 2 )
         {
           CameraControl::CutCall(&CamCtrl, 0xA);
-          v23 = g_R30f_work;
+          r30fWork9 = g_R30f_work;
         }
         pG->Flags_ROOM_0_174[0] |= 0x800000u;
         v34 = 0.0;
-        if ( !v23->field_4B8 )
+        if ( !r30fWork9->field_4B8 )
         {
           cModel::motionSet(
-            v23->SmdObjPtr_0,
+            r30fWork9->SmdObjPtr_0,
             (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x3D]),
             0,
             0,
@@ -565,12 +567,12 @@ LABEL_32:
             0,
             g_R30f_work->SmdObjPtr_0,
             0);
-          v23 = g_R30f_work;
+          r30fWork9 = g_R30f_work;
         }
-        if ( v23->field_4B8 == 1 )
+        if ( r30fWork9->field_4B8 == 1 )
         {
           cModel::motionSet(
-            v23->SmdObjPtr_0,
+            r30fWork9->SmdObjPtr_0,
             (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x40]),
             0,
             0,
@@ -588,12 +590,12 @@ LABEL_32:
             0,
             g_R30f_work->SmdObjPtr_0,
             0);
-          v23 = g_R30f_work;
+          r30fWork9 = g_R30f_work;
         }
-        if ( v23->field_4B8 == 2 )
+        if ( r30fWork9->field_4B8 == 2 )
         {
           cModel::motionSet(
-            v23->SmdObjPtr_0,
+            r30fWork9->SmdObjPtr_0,
             (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x37]),
             0,
             0,
@@ -614,24 +616,24 @@ LABEL_32:
             (MOTION_FLAGS_mb)1u,
             0);
           EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 0x18u, ESP_CORE_FLAG_NONE, 0, 0, 0);
-          v22 = g_R30f_work;
+          r30fWork8 = g_R30f_work;
         }
-        if ( v22->field_4B8 == 1 )
+        if ( r30fWork8->field_4B8 == 1 )
         {
           cModel::motionSet(
-            v22->SmdObjPtr_0,
+            r30fWork8->SmdObjPtr_0,
             (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x3F]),
             0,
             0,
             (MOTION_FLAGS_mb)1u,
             0);
           SceExec(0x14u, track_destroy, 0, 0, SCE_PRIO_2, 0);
-          v22 = g_R30f_work;
+          r30fWork8 = g_R30f_work;
         }
-        if ( v22->field_4B8 == 2 )
+        if ( r30fWork8->field_4B8 == 2 )
         {
           cModel::motionSet(
-            v22->SmdObjPtr_0,
+            r30fWork8->SmdObjPtr_0,
             (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x2F]),
             0,
             0,
@@ -650,9 +652,9 @@ LABEL_32:
             0);
           last_bomb();
           SceExec(0x14u, pl_gurd, 0, 0, SCE_PRIO_2, 0);
-          v22 = g_R30f_work;
+          r30fWork8 = g_R30f_work;
         }
-        if ( !v22->field_4B8 )
+        if ( !r30fWork8->field_4B8 )
         {
           SndStop(dword_87C34C, 0);
           SndCall(6u, 0x14u, &g_R30f_work->SmdObjPtr_0->childParts_F4->nextParts_F4->world_70, 0, 0x80000000, 0);
@@ -666,7 +668,7 @@ LABEL_64:
       goto LABEL_64;
     }
 LABEL_65:
-    v24 = pG;
+    game = pG;
     v35 = pG->deltaTime_70 + v35;
     v34 = pG->deltaTime_70 + v34;
     v25 = v34;
@@ -676,43 +678,31 @@ LABEL_65:
       v41 = pG->deltaTime_70 + 30.0;
       if ( v41 > v25 )
       {
-        v42 = 30.0 - pG->deltaTime_70;
-        if ( v42 < v25 )
+        deltaTime3 = 30.0 - pG->deltaTime_70;
+        if ( deltaTime3 < v25 )
         {
           PlWepHitCheck2(0, &pPL->pos_94, &pPL->pos_94, 0x12u, 2u, 6000.0);
           pG->playerHpCur_4FB4 = 0;
           PlSetDamage(7, 0, 0);
           EstSet_0(0, 0xFFFFFFFF, &pPL->pos_94, 0, 0, 0x27u, ESP_CORE_FLAG_NONE, 0xAu, 0, 0);
           v25 = v34;
-          v24 = pG;
+          game = pG;
           v26 = 30.0;
         }
       }
-      v43 = v24->deltaTime_70 + v26;
+      v43 = game->deltaTime_70 + v26;
       if ( v43 > v25 )
       {
-        v44 = v26 - v24->deltaTime_70;
-        if ( v44 < v25 )
+        deltaTime4 = v26 - game->deltaTime_70;
+        if ( deltaTime4 < v25 )
           DiedemoExec(0, 0);
       }
     }
     SceSleep(1u);
     v7 = 0.0;
-    v6 = g_R30f_work;
+    r30fWork4 = g_R30f_work;
   }
 }
-// 8203F4: using guessed type float flt_8203F4;
-// 8203F8: using guessed type float flt_8203F8;
-// 8203FC: using guessed type float flt_8203FC;
-// 820400: using guessed type float flt_820400;
-// 820404: using guessed type float flt_820404;
-// 820408: using guessed type float flt_820408;
-// 82040C: using guessed type float flt_82040C;
-// 820410: using guessed type float flt_820410;
-// 87C35C: using guessed type float flt_87C35C;
-// 87C360: using guessed type float flt_87C360;
-// 87C364: using guessed type float flt_87C364;
-// 87C368: using guessed type float flt_87C368;
 
 //======================================================================
 // plemRide_r30f
@@ -721,11 +711,11 @@ LABEL_65:
 // GameCube name: plemRide
 // address taken by: R30f_ride2
 //======================================================================
-void __cdecl plemRide_r30f(cPlayer *a1)
+void plemRide_r30f(cPlayer *pEm)
 {
-  if ( a1->r_no_2_FE )
+  if ( pEm->r_no_2_FE )
   {
-    if ( a1->r_no_2_FE != 1 )
+    if ( pEm->r_no_2_FE != 1 )
       return;
   }
   else
@@ -742,17 +732,17 @@ void __cdecl plemRide_r30f(cPlayer *a1)
       (MOTION_FLAGS_mb)0x201u,
       0.0,
       0);
-    ++a1->r_no_2_FE;
-    a1->m_Work7_mb_424 = 0.0;
+    ++pEm->r_no_2_FE;
+    pEm->m_Work7_mb_424 = 0.0;
   }
-  a1->m_Work7_mb_424 = pG->deltaTime_70 + a1->m_Work7_mb_424;
-  if ( MotionMove(a1, 0) || FixedFrame::operator==(&a1->m_Work7_mb_424, 0x3C) )
+  pEm->m_Work7_mb_424 = pG->deltaTime_70 + pEm->m_Work7_mb_424;
+  if ( MotionMove(pEm, 0) || FixedFrame::operator==(&pEm->m_Work7_mb_424, 0x3C) )
   {
     cDmgInfo::clear(&pPL->m_DmgInfo_328);
     pPL->atari_2B4.m_flag_1A |= 0x100u;
     cAtariInfo::setPriority(&pPL->atari_2B4, PRI_NORMAL);
     EndPlDamage();
-    cDmgInfo::set(&a1->m_DmgInfo_328, 0, 0x1Eu);
+    cDmgInfo::set(&pEm->m_DmgInfo_328, 0, 0x1Eu);
     pG->Flags_ROOM_0_174[0] |= 0x2000000u;
   }
 }
@@ -765,18 +755,18 @@ void __cdecl plemRide_r30f(cPlayer *a1)
 //======================================================================
 void R30f_ride2()
 {
-  cParts *childParts_F4; // eax
-  float z; // edx
-  cPlayer *v2; // esi
-  Vec newAng; // [esp+8h] [ebp-58h] BYREF
-  Vec a; // [esp+14h] [ebp-4Ch] BYREF
-  Vec b; // [esp+20h] [ebp-40h] BYREF
-  float m[3][4]; // [esp+2Ch] [ebp-34h] BYREF
+  cParts *childParts;
+  float z;
+  cPlayer *player;
+  Vec newAng;
+  Vec a;
+  Vec b;
+  float m[3][4];
 
-  childParts_F4 = g_R30f_work->objBullPtr_4->childParts_F4;
-  a.x = childParts_F4->pos_94.x;
-  a.y = childParts_F4->pos_94.y;
-  z = childParts_F4->pos_94.z;
+  childParts = g_R30f_work->objBullPtr_4->childParts_F4;
+  a.x = childParts->pos_94.x;
+  a.y = childParts->pos_94.y;
+  z = childParts->pos_94.z;
   newAng.z = 0.0;
   newAng.x = 0.0;
   newAng.y = 1.572;
@@ -787,10 +777,10 @@ void R30f_ride2()
   PSMTXRotRad(m, 0x79, 1.572);
   PSMTXMultVec(m, &b, &b);
   PSVECAdd(&a, &b, &b);
-  v2 = pPL;
+  player = pPL;
   b.z = pPL->pos_94.z - a.z + b.z;
   cModel::setPos(pPL, &b);
-  cModel::setAng(v2, &newAng);
+  cModel::setAng(player, &newAng);
   pPL->m_DmgInfo_328.m_Timer_5 = 2;
   SetPlDamage(0, plemRide_r30f);
 }
@@ -801,14 +791,14 @@ void R30f_ride2()
 // 1.1.0 FO: 0x0041A290 | RVA: 0x0041AE90 | VA: 0x0081AE90 | code: same
 // address taken by: R30f_ride
 //======================================================================
-void __cdecl door1_break()
+void door1_break()
 {
-  cObjScr *ObjPtr; // esi
-  double v1; // st7
-  float v2; // [esp+Ch] [ebp-20h]
-  float v3; // [esp+Ch] [ebp-20h]
-  Vec b; // [esp+10h] [ebp-1Ch] BYREF
-  Vec src; // [esp+1Ch] [ebp-10h] BYREF
+  cObjScr *ObjPtr;
+  double v1;
+  float v2;
+  float v3;
+  Vec b;
+  Vec src;
 
   ObjPtr = SmdGetObjPtr(0x1B);
   SceSleep(0x32u);
@@ -845,14 +835,14 @@ void __cdecl door1_break()
 // 1.1.0 FO: 0x0041A440 | RVA: 0x0041B040 | VA: 0x0081B040 | code: same
 // address taken by: R30f_ride
 //======================================================================
-void __cdecl door2_break()
+void door2_break()
 {
-  cObjScr *ObjPtr; // esi
-  double v1; // st7
-  float v2; // [esp+Ch] [ebp-20h]
-  float v3; // [esp+Ch] [ebp-20h]
-  Vec b; // [esp+10h] [ebp-1Ch] BYREF
-  Vec src; // [esp+1Ch] [ebp-10h] BYREF
+  cObjScr *ObjPtr;
+  double v1;
+  float v2;
+  float ang_y;
+  Vec b;
+  Vec src;
 
   ObjPtr = SmdGetObjPtr(0x1C);
   SceSleep(0x32u);
@@ -876,9 +866,9 @@ void __cdecl door2_break()
     PSVECAdd(&ObjPtr->pos_94, &b, &ObjPtr->pos_94);
     src.y = src.y - pG->deltaTime_70 * 40.0;
     v1 = v2;
-    v3 = pG->deltaTime_70 * v2 + ObjPtr->ang_A0.y;
-    ObjPtr->ang_A0.y = v3;
-    if ( v3 > 3.141592741012573 )
+    ang_y = pG->deltaTime_70 * v2 + ObjPtr->ang_A0.y;
+    ObjPtr->ang_A0.y = ang_y;
+    if ( ang_y > 3.141592741012573 )
       ObjPtr->ang_A0.y = 3.1415927;
     v2 = v1 + pG->deltaTime_70 * 0.02999999932944775;
     SceSleep(1u);
@@ -892,9 +882,9 @@ void __cdecl door2_break()
 // 1.1.0 FO: 0x0041A610 | RVA: 0x0041B210 | VA: 0x0081B210 | code: same
 // address taken by: R30f_ride
 //======================================================================
-void __cdecl door3_break()
+void door3_break()
 {
-  Vec pPos; // [esp+4h] [ebp-10h] BYREF
+  Vec pPos;
 
   SceSleep(0x32u);
   SmdSetTrans(0x1D, 0);
@@ -914,14 +904,14 @@ void __cdecl door3_break()
 // 1.1.0 FO: 0x0041A6F0 | RVA: 0x0041B2F0 | VA: 0x0081B2F0 | code: changed
 // address taken by: R30f_ride
 //======================================================================
-void __cdecl door4_break()
+void door4_break()
 {
-  cObjScr *ObjPtr; // esi
-  double v1; // st7
-  float v2; // [esp+Ch] [ebp-20h]
-  float v3; // [esp+Ch] [ebp-20h]
-  Vec b; // [esp+10h] [ebp-1Ch] BYREF
-  Vec src; // [esp+1Ch] [ebp-10h] BYREF
+  cObjScr *ObjPtr;
+  double v1;
+  float v2;
+  float ang_y;
+  Vec b;
+  Vec src;
 
   ObjPtr = SmdGetObjPtr(0x1A);
   SceSleep(0xAu);
@@ -947,9 +937,9 @@ void __cdecl door4_break()
     PSVECAdd(&ObjPtr->pos_94, &b, &ObjPtr->pos_94);
     src.y = src.y - pG->deltaTime_70 * 40.0;
     v1 = v2;
-    v3 = pG->deltaTime_70 * v2 + ObjPtr->ang_A0.y;
-    ObjPtr->ang_A0.y = v3;
-    if ( v3 > 3.141592741012573 )
+    ang_y = pG->deltaTime_70 * v2 + ObjPtr->ang_A0.y;
+    ObjPtr->ang_A0.y = ang_y;
+    if ( ang_y > 3.141592741012573 )
       ObjPtr->ang_A0.y = 3.1415927;
     v2 = v1 + pG->deltaTime_70 * 0.02999999932944775;
     SceSleep(1u);
@@ -1056,8 +1046,9 @@ void setArea5()
 // FO: 0x00419900 | RVA: 0x0041A500 | VA: 0x0081A500 | address: VERIFIED
 // 1.1.0 FO: 0x0041AB20 | RVA: 0x0041B720 | VA: 0x0081B720 | code: same
 // called by: nobody found
+// call: void __usercall AreaSet(int a1@<eax>)
 //======================================================================
-void __usercall AreaSet(int a1@<eax>)
+void AreaSet(int a1)
 {
   switch ( a1 )
   {
@@ -1116,27 +1107,28 @@ void __usercall AreaSet(int a1@<eax>)
 // FO: 0x00419A80 | RVA: 0x0041A680 | VA: 0x0081A680 | address: VERIFIED
 // 1.1.0 FO: 0x0041ACA0 | RVA: 0x0041B8A0 | VA: 0x0081B8A0 | code: same
 // called by: R30fMain
+// call: char __usercall em_destroy_area@<al>(uint32_t a1@<eax>)
 //======================================================================
-char __usercall em_destroy_area@<al>(uint32_t a1@<eax>)
+char em_destroy_area(uint32_t at_no)
 {
-  SCE_AT_DATA *v1; // edi
-  unsigned int i; // esi
-  int v3; // eax
-  cEm *Ptr; // eax
+  SCE_AT_DATA *atData;
+  uint32_t i;
+  int areaHitCheckRet;
+  cEm *Ptr;
 
-  v1 = SceAtPtr(a1);
+  atData = SceAtPtr(at_no);
   for ( i = 0; i < 0x5A; ++i )
   {
-    LOBYTE(v3) = cEmWrap::isAlive(&g_R30f_work->emWraps_8[i]);
-    if ( (_BYTE)v3 )
+    LOBYTE(areaHitCheckRet) = cEmWrap::isAlive(&g_R30f_work->emWraps_8[i]);
+    if ( (uint8_t)areaHitCheckRet )
     {
       Ptr = cEmWrap::getPtr(&g_R30f_work->emWraps_8[i]);
-      v3 = AreaHitCheck(&v1->HitData_4, &Ptr->pos_94);
-      if ( v3 )
-        LOBYTE(v3) = cEmWrap::destroy(&g_R30f_work->emWraps_8[i]);
+      areaHitCheckRet = AreaHitCheck(&atData->HitData_4, &Ptr->pos_94);
+      if ( areaHitCheckRet )
+        LOBYTE(areaHitCheckRet) = cEmWrap::destroy(&g_R30f_work->emWraps_8[i]);
     }
   }
-  return v3;
+  return areaHitCheckRet;
 }
 
 //======================================================================
@@ -1147,13 +1139,13 @@ char __usercall em_destroy_area@<al>(uint32_t a1@<eax>)
 //======================================================================
 char em_destroy()
 {
-  unsigned int i; // esi
-  int v1; // eax
+  uint32_t i;
+  int v1;
 
   for ( i = 0; i < 0x5A; ++i )
   {
     LOBYTE(v1) = cEmWrap::isAlive(&g_R30f_work->emWraps_8[i]);
-    if ( (_BYTE)v1 )
+    if ( (uint8_t)v1 )
     {
       LOBYTE(v1) = cEmWrap::ckResetEnable(&g_R30f_work->emWraps_8[i]);
       if ( v1 )
@@ -1209,17 +1201,17 @@ void lift_stop_event()
 // 1.1.0 FO: 0x0041AF40 | RVA: 0x0041BB40 | VA: 0x0081BB40 | code: same
 // address taken by: R30fMain
 //======================================================================
-void __cdecl lift_stop_task()
+void lift_stop_task()
 {
-  cObjScr *ObjPtr; // edi
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  cObjScr *v2; // eax
-  GLOBAL_WK *v3; // ecx
-  char i; // bl
-  cObjBull *objBullPtr_4; // ecx
-  float v6; // [esp+Ch] [ebp-8h]
-  float v7; // [esp+Ch] [ebp-8h]
-  float v8; // [esp+10h] [ebp-4h]
+  cObjScr *ObjPtr;
+  ROOM_SAVE_DATA *RoomSavePtr;
+  cObjScr *scrObj;
+  GLOBAL_WK *game;
+  char i;
+  cObjBull *objBullPtr;
+  float v6;
+  float deltaTime;
+  float v8;
 
   ObjPtr = SmdGetObjPtr(0xD);
   ObjPtr->be_flag_4 |= 0x20u;
@@ -1240,8 +1232,8 @@ void __cdecl lift_stop_task()
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x40000000u;
   cGameSave::save(&GameSave, pSaveData, 0xFFFFFFFF);
-  v2 = SmdGetObjPtr(0x12);
-  v2->be_flag_4 |= 0x20u;
+  scrObj = SmdGetObjPtr(0x12);
+  scrObj->be_flag_4 |= 0x20u;
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x80000000) == 0 )
     SmdGetObjPtr(0x12)->childParts_F4->ang_A0.z = 1.38;
   dword_87C350 = SndCall(6u, 0x1Cu, &ObjPtr->pos_94, 0, 0, 0);
@@ -1250,34 +1242,34 @@ void __cdecl lift_stop_task()
   SceAtSetEnable(0x11u, 1);
   SceAtSetEnable(0x12u, 1);
   SceAtDataSet_exec(0xCu, SCE_LEVEL_ANY, 0, R30f_ride2, 0, 1u);
-  v3 = pG;
+  game = pG;
   v8 = 0.0;
-  for ( i = 0; (pG->Flags_ROOM_0_174[0] & 0x100000) == 0; v3 = pG )
+  for ( i = 0; (pG->Flags_ROOM_0_174[0] & 0x100000) == 0; game = pG )
   {
-    v8 = v3->deltaTime_70 + v8;
-    v6 = v3->deltaTime_70 + 60.0;
+    v8 = game->deltaTime_70 + v8;
+    v6 = game->deltaTime_70 + 60.0;
     if ( v6 > (double)v8 )
     {
-      v7 = 60.0 - v3->deltaTime_70;
-      if ( v7 < (double)v8 )
+      deltaTime = 60.0 - game->deltaTime_70;
+      if ( deltaTime < (double)v8 )
       {
-        if ( (cRoomData::getRoomSavePtr(&RoomData, v3->curRoomId_4FAC)->save_flg_4[0] & 0x40000000) != 0
+        if ( (cRoomData::getRoomSavePtr(&RoomData, game->curRoomId_4FAC)->save_flg_4[0] & 0x40000000) != 0
           && (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x80000000) != 0 )
         {
           EffectEspDelete(ESP_CORE_FLAG_NO_SUSPEND, 4u, 0, 0);
           EffectEspgenDelete(ESP_CORE_FLAG_NO_SUSPEND, 4u, 0);
           EffectEfmDelete(ESP_CORE_FLAG_NO_SUSPEND, 4u, 0);
           g_R30f_work->SmdObjPtr_0->be_flag_4 &= ~2u;
-          v3 = pG;
+          game = pG;
         }
         else
         {
           lift_stop_event();
-          v3 = pG;
+          game = pG;
         }
       }
     }
-    if ( (cRoomData::getRoomSavePtr(&RoomData, v3->curRoomId_4FAC)->save_flg_4[0] & 0x80000000) == 0 )
+    if ( (cRoomData::getRoomSavePtr(&RoomData, game->curRoomId_4FAC)->save_flg_4[0] & 0x80000000) == 0 )
     {
       if ( ObjPtr->pos_94.y <= -36243.0 )
       {
@@ -1300,8 +1292,8 @@ void __cdecl lift_stop_task()
         ObjPtr->pos_94.y = ObjPtr->pos_94.y - 150.0;
       }
     }
-    objBullPtr_4 = g_R30f_work->objBullPtr_4;
-    if ( objBullPtr_4->r_no_0_FC == 6 && *cObjBull::getMoveFrameToLift(objBullPtr_4) > 550.0 )
+    objBullPtr = g_R30f_work->objBullPtr_4;
+    if ( objBullPtr->r_no_0_FC == 6 && *cObjBull::getMoveFrameToLift(objBullPtr) > 550.0 )
     {
       SceAtSetEnable(6u, 0);
       SceAtSetEnable(0xCu, 1);
@@ -1327,14 +1319,14 @@ void __cdecl lift_stop_task()
 // 1.1.0 FO: 0x0041B400 | RVA: 0x0041C000 | VA: 0x0081C000 | code: changed
 // address taken by: R30fMain
 //======================================================================
-void __cdecl em_set()
+void em_set()
 {
-  cEm *Ptr; // eax
-  cEm *v1; // eax
-  cEm *v2; // eax
-  cEm *v3; // eax
-  cEm *v4; // eax
-  cEm *v5; // eax
+  cEm *Ptr;
+  cEm *em;
+  cEm *em2;
+  cEm *em3;
+  cEm *em4;
+  cEm *em5;
 
   if ( SceCountEmAlive(0x10, 0x20) < 0xA )
     cEmWrap::setEm(&g_R30f_work->emWraps_8[0x50], 0xC8u, 6, 0, 1, 1);
@@ -1343,29 +1335,29 @@ void __cdecl em_set()
     Ptr->setNoSuspend(Ptr, 1);
   if ( SceCountEmAlive(0x10, 0x20) < 0xA )
     cEmWrap::setEm(&g_R30f_work->emWraps_8[0x51], 0xC9u, 6, 0, 1, 1);
-  v1 = cEmWrap::getPtr(&g_R30f_work->emWraps_8[0x51]);
-  if ( v1 )
-    v1->setNoSuspend(v1, 1);
+  em = cEmWrap::getPtr(&g_R30f_work->emWraps_8[0x51]);
+  if ( em )
+    em->setNoSuspend(em, 1);
   if ( SceCountEmAlive(0x10, 0x20) < 0xA )
     cEmWrap::setEm(&g_R30f_work->emWraps_8[0x54], 0xCCu, 6, 0, 1, 1);
-  v2 = cEmWrap::getPtr(&g_R30f_work->emWraps_8[0x54]);
-  if ( v2 )
-    v2->setNoSuspend(v2, 1);
+  em2 = cEmWrap::getPtr(&g_R30f_work->emWraps_8[0x54]);
+  if ( em2 )
+    em2->setNoSuspend(em2, 1);
   if ( SceCountEmAlive(0x10, 0x20) < 0xA )
     cEmWrap::setEm(&g_R30f_work->emWraps_8[0x55], 0xCDu, 6, 0, 1, 1);
-  v3 = cEmWrap::getPtr(&g_R30f_work->emWraps_8[0x55]);
-  if ( v3 )
-    v3->setNoSuspend(v3, 1);
+  em3 = cEmWrap::getPtr(&g_R30f_work->emWraps_8[0x55]);
+  if ( em3 )
+    em3->setNoSuspend(em3, 1);
   if ( SceCountEmAlive(0x10, 0x20) < 0xA )
     cEmWrap::setEm(&g_R30f_work->emWraps_8[0x13], 0x8Bu, 6, 0, 1, 1);
-  v4 = cEmWrap::getPtr(&g_R30f_work->emWraps_8[0x13]);
-  if ( v4 )
-    v4->setNoSuspend(v4, 1);
+  em4 = cEmWrap::getPtr(&g_R30f_work->emWraps_8[0x13]);
+  if ( em4 )
+    em4->setNoSuspend(em4, 1);
   if ( SceCountEmAlive(0x10, 0x20) < 0xA )
     cEmWrap::setEm(&g_R30f_work->emWraps_8[0x12], 0x8Au, 6, 0, 1, 1);
-  v5 = cEmWrap::getPtr(&g_R30f_work->emWraps_8[0x12]);
-  if ( v5 )
-    v5->setNoSuspend(v5, 1);
+  em5 = cEmWrap::getPtr(&g_R30f_work->emWraps_8[0x12]);
+  if ( em5 )
+    em5->setNoSuspend(em5, 1);
   SceSleep(0xAu);
   SceEventStart(0);
   g_R30f_work->objBullPtr_4->setNoSuspend(g_R30f_work->objBullPtr_4, 1);
@@ -1407,19 +1399,19 @@ void __cdecl em_set()
 // 1.1.0 FO: 0x0041B850 | RVA: 0x0041C450 | VA: 0x0081C450 | code: same
 // address taken by: R30fMain
 //======================================================================
-void __cdecl lift_start_task()
+void lift_start_task()
 {
-  cObjScr *ObjPtr; // eax
-  char v1; // bl
-  cObjScr *v2; // eax
-  cObjScr *v3; // eax
-  cObjScr *v4; // eax
-  float scale; // [esp+18h] [ebp-3Ch]
-  float v6; // [esp+1Ch] [ebp-38h]
-  Vec a; // [esp+20h] [ebp-34h] BYREF
-  Vec b; // [esp+2Ch] [ebp-28h] BYREF
-  Vec src; // [esp+38h] [ebp-1Ch] BYREF
-  Vec v10; // [esp+44h] [ebp-10h] BYREF
+  cObjScr *ObjPtr;
+  char v1;
+  cObjScr *scrObj;
+  cObjScr *scrObj2;
+  cObjScr *scrObj3;
+  float scale;
+  float scale2;
+  Vec a;
+  Vec b;
+  Vec src;
+  Vec vec2;
 
   SceSleep(1u);
   SceEventStart(1);
@@ -1433,18 +1425,18 @@ void __cdecl lift_start_task()
   src.y = -33039.0;
   src.z = -24540.0;
   v1 = 0;
-  v10.x = 28406.0;
-  v10.y = -40949.0;
-  v10.z = -24540.0;
-  v6 = 0.0;
+  vec2.x = 28406.0;
+  vec2.y = -40949.0;
+  vec2.z = -24540.0;
+  scale2 = 0.0;
   CameraControl::CutCall(&CamCtrl, 6);
   dword_87C344 = SndCall(6u, 0xCu, 0, 0, 0, 0);
   dword_87C348 = SndCall(6u, 0xDu, 0, 0, 0, 0);
   while ( !CameraControl::IsMotionEnd(&CamCtrl) )
   {
-    if ( v6 >= 1.0 )
+    if ( scale2 >= 1.0 )
     {
-      v6 = 1.0;
+      scale2 = 1.0;
       if ( !v1 )
       {
         v1 = 1;
@@ -1456,22 +1448,22 @@ void __cdecl lift_start_task()
     }
     else
     {
-      v6 = v6 + pG->deltaTime_70 * 0.01250000018626451;
-      scale = 1.0 - v6;
+      scale2 = scale2 + pG->deltaTime_70 * 0.01250000018626451;
+      scale = 1.0 - scale2;
       PSVECScale(&src, &a, scale);
-      PSVECScale(&v10, &b, v6);
-      v2 = SmdGetObjPtr(0x1E);
-      PSVECAdd(&a, &b, &v2->pos_94);
+      PSVECScale(&vec2, &b, scale2);
+      scrObj = SmdGetObjPtr(0x1E);
+      PSVECAdd(&a, &b, &scrObj->pos_94);
     }
     SceSleep(1u);
   }
-  SmdGetObjPtr(0x1E)->pos_94 = v10;
+  SmdGetObjPtr(0x1E)->pos_94 = vec2;
   CameraControl::CutCall(&CamCtrl, 7);
-  v3 = SmdGetObjPtr(0x12);
-  reva_common_move_r30f((int)v3, 0.0, 1.38);
+  scrObj2 = SmdGetObjPtr(0x12);
+  reva_common_move_r30f((int)scrObj2, 0.0, 1.38);
   SceSleep(3u);
-  v4 = SmdGetObjPtr(0x12);
-  SndCall(6u, 0x22u, &v4->pos_94, 0, 0, 0);
+  scrObj3 = SmdGetObjPtr(0x12);
+  SndCall(6u, 0x22u, &scrObj3->pos_94, 0, 0, 0);
   EffectEspDelete(ESP_CORE_FLAG_NO_DELETE|ESP_CORE_FLAG_NO_SUSPEND, 3u, 0, 0);
   EffectEspgenDelete(ESP_CORE_FLAG_NO_DELETE|ESP_CORE_FLAG_NO_SUSPEND, 3u, 0);
   EffectEfmDelete(ESP_CORE_FLAG_NO_DELETE|ESP_CORE_FLAG_NO_SUSPEND, 3u, 0);
@@ -1494,9 +1486,9 @@ void __cdecl lift_start_task()
 //======================================================================
 void r30f_switch()
 {
-  cObjScr *ObjPtr; // eax
-  cObjScr *v1; // eax
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  ROOM_SAVE_DATA *RoomSavePtr;
 
   SceEventStart(1);
   CameraControl::CutCall(&CamCtrl, 0x11);
@@ -1510,8 +1502,8 @@ void r30f_switch()
     EffectEspgenDelete(ESP_CORE_FLAG_NO_DELETE|ESP_CORE_FLAG_NO_SUSPEND, 3u, 0);
     EffectEfmDelete(ESP_CORE_FLAG_NO_DELETE|ESP_CORE_FLAG_NO_SUSPEND, 3u, 0);
     EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 0, ESP_CORE_FLAG_NO_DELETE|ESP_CORE_FLAG_NO_SUSPEND, 3u, 0, 0);
-    v1 = SmdGetObjPtr(0x12);
-    SndCall(6u, 0x22u, &v1->pos_94, 0, 0, 0);
+    scrObj = SmdGetObjPtr(0x12);
+    SndCall(6u, 0x22u, &scrObj->pos_94, 0, 0, 0);
     SceSleep(0xFu);
     SceMesSet(1u, 0, 1, 0x64, 0x14F - SLOBYTE(cMesCtrl.m_Msg_8[0].m_line_gap_7A) - cMesCtrl.m_Msg_8[0].m_font_h_1D);
     RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
@@ -1527,18 +1519,19 @@ void r30f_switch()
 // FO: 0x0041ABB0 | RVA: 0x0041B7B0 | VA: 0x0081B7B0 | address: VERIFIED
 // 1.1.0 FO: 0x0041BDD0 | RVA: 0x0041C9D0 | VA: 0x0081C9D0 | code: same
 // called by: nobody found
+// call: void __usercall addPos(cModel *a1@<esi>, Vec *b)
 //======================================================================
-void __usercall addPos(cModel *a1@<esi>, Vec *b)
+void addPos(cModel *model, Vec *b)
 {
-  float x; // ecx
-  Vec a; // [esp+0h] [ebp-10h] BYREF
+  float x;
+  Vec a;
 
-  x = a1->pos_94.x;
-  a.y = a1->pos_94.y;
+  x = model->pos_94.x;
+  a.y = model->pos_94.y;
   a.x = x;
-  a.z = a1->pos_94.z;
+  a.z = model->pos_94.z;
   PSVECAdd(&a, b, &a);
-  cModel::setPos(a1, &a);
+  cModel::setPos(model, &a);
 }
 
 //======================================================================
@@ -1546,8 +1539,9 @@ void __usercall addPos(cModel *a1@<esi>, Vec *b)
 // FO: 0x0041AC20 | RVA: 0x0041B820 | VA: 0x0081B820 | address: VERIFIED
 // 1.1.0 FO: 0x0041BE40 | RVA: 0x0041CA40 | VA: 0x0081CA40 | code: same
 // called by: nobody found
+// call: float *__usercall addPos_sca@<eax>(float *result@<eax>, float *a2@<ecx>)
 //======================================================================
-float *__usercall addPos_sca@<eax>(float *result@<eax>, float *a2@<ecx>)
+float *addPos_sca(float *result, float *a2)
 {
   result[5] = *a2 + result[5];
   result[6] = result[6] + a2[2];
@@ -1566,57 +1560,58 @@ float *__usercall addPos_sca@<eax>(float *result@<eax>, float *a2@<ecx>)
 // FO: 0x0041AC90 | RVA: 0x0041B890 | VA: 0x0081B890 | address: VERIFIED
 // 1.1.0 FO: 0x0041BEB0 | RVA: 0x0041CAB0 | VA: 0x0081CAB0 | code: same
 // called by: adjust_func
+// call: SCE_AT_DATA *__usercall setLiftMoveAdd@<eax>(const Vec *a1@<esi>)
 //======================================================================
-SCE_AT_DATA *__usercall setLiftMoveAdd@<eax>(const Vec *a1@<esi>)
+SCE_AT_DATA *setLiftMoveAdd(const Vec *vec2)
 {
-  float y; // edx
-  cPlayer *v2; // edi
-  float x; // ecx
-  float v4; // edx
-  float v5; // ecx
-  float z; // edx
-  cSubChar *v7; // edi
-  cObjScr *ObjPtr; // edi
-  float v9; // ecx
-  float v10; // edx
-  unsigned int i; // ebx
-  cEm *Ptr; // edi
-  float v13; // ecx
-  float v14; // edx
-  SCE_AT_DATA *v15; // eax
-  cSat *v16; // edi
-  cSat *v17; // ebx
-  SCE_AT_DATA *v18; // eax
-  cSat *v19; // edi
-  SCE_AT_DATA *v20; // eax
-  cSat *v21; // edi
-  SCE_AT_DATA *v22; // eax
-  cSat *v23; // edi
-  SCE_AT_DATA *v24; // eax
-  cSat *v25; // edi
-  SCE_AT_DATA *v26; // eax
-  cSat *v27; // edi
-  SCE_AT_DATA *v28; // eax
-  cSat *v29; // edi
-  SCE_AT_DATA *v30; // eax
-  cSat *v31; // edi
-  SCE_AT_DATA *v32; // eax
-  SCE_AT_DATA *v33; // eax
-  SCE_AT_DATA *result; // eax
-  Vec ab; // [esp+4h] [ebp-28h] BYREF
-  Vec b; // [esp+10h] [ebp-1Ch] BYREF
-  Vec a; // [esp+1Ch] [ebp-10h] BYREF
+  float y;
+  cPlayer *player;
+  float x;
+  float v4;
+  float pos_y;
+  float z;
+  cSubChar *partner;
+  cObjScr *ObjPtr;
+  float pos_y2;
+  float pos_z;
+  uint32_t i;
+  cEm *Ptr;
+  float pos_y3;
+  float pos_z2;
+  SCE_AT_DATA *atData;
+  cSat *sat;
+  cSat *sat2;
+  SCE_AT_DATA *atData2;
+  cSat *sat3;
+  SCE_AT_DATA *atData3;
+  cSat *sat4;
+  SCE_AT_DATA *atData4;
+  cSat *sat5;
+  SCE_AT_DATA *atData5;
+  cSat *sat6;
+  SCE_AT_DATA *atData6;
+  cSat *sat7;
+  SCE_AT_DATA *atData7;
+  cSat *sat8;
+  SCE_AT_DATA *atData8;
+  cSat *sat9;
+  SCE_AT_DATA *atData9;
+  SCE_AT_DATA *atData10;
+  SCE_AT_DATA *result;
+  Vec ab;
+  Vec b;
+  Vec a;
 
   y = pPL->pos_94.y;
   a.x = pPL->pos_94.x;
   a.y = y;
-  v2 = pPL;
+  player = pPL;
   a.z = pPL->pos_94.z;
-  PSVECAdd(&a, a1, &a);
-  cModel::setPos(v2, &a);
-  x = a1->x;
-  v4 = a1->y;
-  b.z = a1->z;
+  PSVECAdd(&a, vec2, &a);
+  cModel::setPos(player, &a);
+  x = vec2->x;
+  v4 = vec2->y;
+  b.z = vec2->z;
   b.x = x;
   b.y = v4;
   if ( CamCtrl.m_pExtraCamera_250 )
@@ -1627,22 +1622,22 @@ SCE_AT_DATA *__usercall setLiftMoveAdd@<eax>(const Vec *a1@<esi>)
   pG->Pl_adjust_4F74 = b;
   if ( pSUB )
   {
-    v5 = pSUB->pos_94.y;
+    pos_y = pSUB->pos_94.y;
     a.x = pSUB->pos_94.x;
     z = pSUB->pos_94.z;
-    v7 = pSUB;
-    a.y = v5;
+    partner = pSUB;
+    a.y = pos_y;
     a.z = z;
-    PSVECAdd(&a, a1, &a);
-    cModel::setPos(v7, &a);
+    PSVECAdd(&a, vec2, &a);
+    cModel::setPos(partner, &a);
   }
   ObjPtr = SmdGetObjPtr(0x1E);
-  v9 = ObjPtr->pos_94.y;
-  v10 = ObjPtr->pos_94.z;
+  pos_y2 = ObjPtr->pos_94.y;
+  pos_z = ObjPtr->pos_94.z;
   a.x = ObjPtr->pos_94.x;
-  a.y = v9;
-  a.z = v10;
-  PSVECAdd(&a, a1, &a);
+  a.y = pos_y2;
+  a.z = pos_z;
+  PSVECAdd(&a, vec2, &a);
   cModel::setPos(ObjPtr, &a);
   for ( i = 0; i < 0x5A; ++i )
   {
@@ -1650,128 +1645,128 @@ SCE_AT_DATA *__usercall setLiftMoveAdd@<eax>(const Vec *a1@<esi>)
       && (cEmWrap::getPtr(&g_R30f_work->emWraps_8[i])->be_flag_4 & 2) != 0 )
     {
       Ptr = cEmWrap::getPtr(&g_R30f_work->emWraps_8[i]);
-      v13 = Ptr->pos_94.y;
-      v14 = Ptr->pos_94.z;
+      pos_y3 = Ptr->pos_94.y;
+      pos_z2 = Ptr->pos_94.z;
       ab.x = Ptr->pos_94.x;
-      ab.y = v13;
-      ab.z = v14;
-      PSVECAdd(&ab, a1, &ab);
+      ab.y = pos_y3;
+      ab.z = pos_z2;
+      PSVECAdd(&ab, vec2, &ab);
       cModel::setPos(Ptr, &ab);
     }
   }
-  v15 = SceAtPtr(7u);
-  v16 = *(cSat **)v15->EventParameters_5C.buffer;
-  v17 = *(cSat **)&v15->EventParameters_5C.buffer[4];
-  if ( v16 )
+  atData = SceAtPtr(7u);
+  sat = *(cSat **)atData->EventParameters_5C.buffer;
+  sat2 = *(cSat **)&atData->EventParameters_5C.buffer[4];
+  if ( sat )
   {
-    a.x = v16->mat_60[0][3];
-    a.y = *(float *)(*(_DWORD *)v15->EventParameters_5C.buffer + 0x7C);
-    a.z = *(float *)(*(_DWORD *)v15->EventParameters_5C.buffer + 0x8C);
-    PSVECAdd(&a, a1, &a);
-    cSat::setCoord(v16, &a, &vecZero);
-    if ( v17 )
-      cSat::setCoord(v17, &a, &vecZero);
+    a.x = sat->mat_60[0][3];
+    a.y = *(float *)(*(uint32_t *)atData->EventParameters_5C.buffer + 0x7C);
+    a.z = *(float *)(*(uint32_t *)atData->EventParameters_5C.buffer + 0x8C);
+    PSVECAdd(&a, vec2, &a);
+    cSat::setCoord(sat, &a, &vecZero);
+    if ( sat2 )
+      cSat::setCoord(sat2, &a, &vecZero);
   }
-  v18 = SceAtPtr(0xEu);
-  v19 = *(cSat **)v18->EventParameters_5C.buffer;
-  if ( v19 )
+  atData2 = SceAtPtr(0xEu);
+  sat3 = *(cSat **)atData2->EventParameters_5C.buffer;
+  if ( sat3 )
   {
-    a.x = v19->mat_60[0][3];
-    a.y = *(float *)(*(_DWORD *)v18->EventParameters_5C.buffer + 0x7C);
-    a.z = *(float *)(*(_DWORD *)v18->EventParameters_5C.buffer + 0x8C);
-    PSVECAdd(&a, a1, &a);
-    cSat::setCoord(v19, &a, &vecZero);
+    a.x = sat3->mat_60[0][3];
+    a.y = *(float *)(*(uint32_t *)atData2->EventParameters_5C.buffer + 0x7C);
+    a.z = *(float *)(*(uint32_t *)atData2->EventParameters_5C.buffer + 0x8C);
+    PSVECAdd(&a, vec2, &a);
+    cSat::setCoord(sat3, &a, &vecZero);
   }
-  v20 = SceAtPtr(0x10u);
-  v21 = *(cSat **)v20->EventParameters_5C.buffer;
-  if ( v21 )
+  atData3 = SceAtPtr(0x10u);
+  sat4 = *(cSat **)atData3->EventParameters_5C.buffer;
+  if ( sat4 )
   {
-    a.x = v21->mat_60[0][3];
-    a.y = *(float *)(*(_DWORD *)v20->EventParameters_5C.buffer + 0x7C);
-    a.z = *(float *)(*(_DWORD *)v20->EventParameters_5C.buffer + 0x8C);
-    PSVECAdd(&a, a1, &a);
-    cSat::setCoord(v21, &a, &vecZero);
+    a.x = sat4->mat_60[0][3];
+    a.y = *(float *)(*(uint32_t *)atData3->EventParameters_5C.buffer + 0x7C);
+    a.z = *(float *)(*(uint32_t *)atData3->EventParameters_5C.buffer + 0x8C);
+    PSVECAdd(&a, vec2, &a);
+    cSat::setCoord(sat4, &a, &vecZero);
   }
-  v22 = SceAtPtr(0x13u);
-  v23 = *(cSat **)v22->EventParameters_5C.buffer;
-  if ( v23 )
+  atData4 = SceAtPtr(0x13u);
+  sat5 = *(cSat **)atData4->EventParameters_5C.buffer;
+  if ( sat5 )
   {
-    a.x = v23->mat_60[0][3];
-    a.y = *(float *)(*(_DWORD *)v22->EventParameters_5C.buffer + 0x7C);
-    a.z = *(float *)(*(_DWORD *)v22->EventParameters_5C.buffer + 0x8C);
-    PSVECAdd(&a, a1, &a);
-    cSat::setCoord(v23, &a, &vecZero);
+    a.x = sat5->mat_60[0][3];
+    a.y = *(float *)(*(uint32_t *)atData4->EventParameters_5C.buffer + 0x7C);
+    a.z = *(float *)(*(uint32_t *)atData4->EventParameters_5C.buffer + 0x8C);
+    PSVECAdd(&a, vec2, &a);
+    cSat::setCoord(sat5, &a, &vecZero);
   }
-  v24 = SceAtPtr(0x14u);
-  v25 = *(cSat **)v24->EventParameters_5C.buffer;
-  if ( v25 )
+  atData5 = SceAtPtr(0x14u);
+  sat6 = *(cSat **)atData5->EventParameters_5C.buffer;
+  if ( sat6 )
   {
-    a.x = v25->mat_60[0][3];
-    a.y = *(float *)(*(_DWORD *)v24->EventParameters_5C.buffer + 0x7C);
-    a.z = *(float *)(*(_DWORD *)v24->EventParameters_5C.buffer + 0x8C);
-    PSVECAdd(&a, a1, &a);
-    cSat::setCoord(v25, &a, &vecZero);
+    a.x = sat6->mat_60[0][3];
+    a.y = *(float *)(*(uint32_t *)atData5->EventParameters_5C.buffer + 0x7C);
+    a.z = *(float *)(*(uint32_t *)atData5->EventParameters_5C.buffer + 0x8C);
+    PSVECAdd(&a, vec2, &a);
+    cSat::setCoord(sat6, &a, &vecZero);
   }
-  v26 = SceAtPtr(0x11u);
-  v27 = *(cSat **)v26->EventParameters_5C.buffer;
-  if ( v27 )
+  atData6 = SceAtPtr(0x11u);
+  sat7 = *(cSat **)atData6->EventParameters_5C.buffer;
+  if ( sat7 )
   {
-    a.x = v27->mat_60[0][3];
-    a.y = *(float *)(*(_DWORD *)v26->EventParameters_5C.buffer + 0x7C);
-    a.z = *(float *)(*(_DWORD *)v26->EventParameters_5C.buffer + 0x8C);
-    PSVECAdd(&a, a1, &a);
-    cSat::setCoord(v27, &a, &vecZero);
+    a.x = sat7->mat_60[0][3];
+    a.y = *(float *)(*(uint32_t *)atData6->EventParameters_5C.buffer + 0x7C);
+    a.z = *(float *)(*(uint32_t *)atData6->EventParameters_5C.buffer + 0x8C);
+    PSVECAdd(&a, vec2, &a);
+    cSat::setCoord(sat7, &a, &vecZero);
   }
-  v28 = SceAtPtr(0x12u);
-  v29 = *(cSat **)v28->EventParameters_5C.buffer;
-  if ( v29 )
+  atData7 = SceAtPtr(0x12u);
+  sat8 = *(cSat **)atData7->EventParameters_5C.buffer;
+  if ( sat8 )
   {
-    a.x = v29->mat_60[0][3];
-    a.y = *(float *)(*(_DWORD *)v28->EventParameters_5C.buffer + 0x7C);
-    a.z = *(float *)(*(_DWORD *)v28->EventParameters_5C.buffer + 0x8C);
-    PSVECAdd(&a, a1, &a);
-    cSat::setCoord(v29, &a, &vecZero);
+    a.x = sat8->mat_60[0][3];
+    a.y = *(float *)(*(uint32_t *)atData7->EventParameters_5C.buffer + 0x7C);
+    a.z = *(float *)(*(uint32_t *)atData7->EventParameters_5C.buffer + 0x8C);
+    PSVECAdd(&a, vec2, &a);
+    cSat::setCoord(sat8, &a, &vecZero);
   }
-  v30 = SceAtPtr(6u);
-  v31 = *(cSat **)v30->EventParameters_5C.buffer;
-  if ( v31 )
+  atData8 = SceAtPtr(6u);
+  sat9 = *(cSat **)atData8->EventParameters_5C.buffer;
+  if ( sat9 )
   {
-    a.x = v31->mat_60[0][3];
-    a.y = *(float *)(*(_DWORD *)v30->EventParameters_5C.buffer + 0x7C);
-    a.z = *(float *)(*(_DWORD *)v30->EventParameters_5C.buffer + 0x8C);
-    PSVECAdd(&a, a1, &a);
-    cSat::setCoord(v31, &a, &vecZero);
+    a.x = sat9->mat_60[0][3];
+    a.y = *(float *)(*(uint32_t *)atData8->EventParameters_5C.buffer + 0x7C);
+    a.z = *(float *)(*(uint32_t *)atData8->EventParameters_5C.buffer + 0x8C);
+    PSVECAdd(&a, vec2, &a);
+    cSat::setCoord(sat9, &a, &vecZero);
   }
-  v32 = SceAtPtr(6u);
-  v32->HitData_4.xz4_4.xz[0][0] = v32->HitData_4.xz4_4.xz[0][0] + a1->x;
-  v32->HitData_4.xz4_4.xz[0][1] = a1->z + v32->HitData_4.xz4_4.xz[0][1];
-  v32->HitData_4.xz4_4.xz[1][0] = a1->x + v32->HitData_4.xz4_4.xz[1][0];
-  v32->HitData_4.xz4_4.xz[1][1] = a1->z + v32->HitData_4.xz4_4.xz[1][1];
-  v32->HitData_4.xz4_4.xz[2][0] = a1->x + v32->HitData_4.xz4_4.xz[2][0];
-  v32->HitData_4.xz4_4.xz[2][1] = a1->z + v32->HitData_4.xz4_4.xz[2][1];
-  v32->HitData_4.xz4_4.xz[3][0] = a1->x + v32->HitData_4.xz4_4.xz[3][0];
-  v32->HitData_4.xz4_4.xz[3][1] = a1->z + v32->HitData_4.xz4_4.xz[3][1];
-  v32->HitData_4.xz4_4.floor = a1->y + v32->HitData_4.xz4_4.floor;
-  v33 = SceAtPtr(0xCu);
-  v33->HitData_4.xz4_4.xz[0][0] = a1->x + v33->HitData_4.xz4_4.xz[0][0];
-  v33->HitData_4.xz4_4.xz[0][1] = v33->HitData_4.xz4_4.xz[0][1] + a1->z;
-  v33->HitData_4.xz4_4.xz[1][0] = v33->HitData_4.xz4_4.xz[1][0] + a1->x;
-  v33->HitData_4.xz4_4.xz[1][1] = v33->HitData_4.xz4_4.xz[1][1] + a1->z;
-  v33->HitData_4.xz4_4.xz[2][0] = v33->HitData_4.xz4_4.xz[2][0] + a1->x;
-  v33->HitData_4.xz4_4.xz[2][1] = v33->HitData_4.xz4_4.xz[2][1] + a1->z;
-  v33->HitData_4.xz4_4.xz[3][0] = v33->HitData_4.xz4_4.xz[3][0] + a1->x;
-  v33->HitData_4.xz4_4.xz[3][1] = v33->HitData_4.xz4_4.xz[3][1] + a1->z;
-  v33->HitData_4.xz4_4.floor = v33->HitData_4.xz4_4.floor + a1->y;
+  atData9 = SceAtPtr(6u);
+  atData9->HitData_4.xz4_4.xz[0][0] = atData9->HitData_4.xz4_4.xz[0][0] + vec2->x;
+  atData9->HitData_4.xz4_4.xz[0][1] = vec2->z + atData9->HitData_4.xz4_4.xz[0][1];
+  atData9->HitData_4.xz4_4.xz[1][0] = vec2->x + atData9->HitData_4.xz4_4.xz[1][0];
+  atData9->HitData_4.xz4_4.xz[1][1] = vec2->z + atData9->HitData_4.xz4_4.xz[1][1];
+  atData9->HitData_4.xz4_4.xz[2][0] = vec2->x + atData9->HitData_4.xz4_4.xz[2][0];
+  atData9->HitData_4.xz4_4.xz[2][1] = vec2->z + atData9->HitData_4.xz4_4.xz[2][1];
+  atData9->HitData_4.xz4_4.xz[3][0] = vec2->x + atData9->HitData_4.xz4_4.xz[3][0];
+  atData9->HitData_4.xz4_4.xz[3][1] = vec2->z + atData9->HitData_4.xz4_4.xz[3][1];
+  atData9->HitData_4.xz4_4.floor = vec2->y + atData9->HitData_4.xz4_4.floor;
+  atData10 = SceAtPtr(0xCu);
+  atData10->HitData_4.xz4_4.xz[0][0] = vec2->x + atData10->HitData_4.xz4_4.xz[0][0];
+  atData10->HitData_4.xz4_4.xz[0][1] = atData10->HitData_4.xz4_4.xz[0][1] + vec2->z;
+  atData10->HitData_4.xz4_4.xz[1][0] = atData10->HitData_4.xz4_4.xz[1][0] + vec2->x;
+  atData10->HitData_4.xz4_4.xz[1][1] = atData10->HitData_4.xz4_4.xz[1][1] + vec2->z;
+  atData10->HitData_4.xz4_4.xz[2][0] = atData10->HitData_4.xz4_4.xz[2][0] + vec2->x;
+  atData10->HitData_4.xz4_4.xz[2][1] = atData10->HitData_4.xz4_4.xz[2][1] + vec2->z;
+  atData10->HitData_4.xz4_4.xz[3][0] = atData10->HitData_4.xz4_4.xz[3][0] + vec2->x;
+  atData10->HitData_4.xz4_4.xz[3][1] = atData10->HitData_4.xz4_4.xz[3][1] + vec2->z;
+  atData10->HitData_4.xz4_4.floor = atData10->HitData_4.xz4_4.floor + vec2->y;
   result = SceAtPtr(0xBu);
-  result->HitData_4.xz4_4.xz[0][0] = a1->x + result->HitData_4.xz4_4.xz[0][0];
-  result->HitData_4.xz4_4.xz[0][1] = result->HitData_4.xz4_4.xz[0][1] + a1->z;
-  result->HitData_4.xz4_4.xz[1][0] = a1->x + result->HitData_4.xz4_4.xz[1][0];
-  result->HitData_4.xz4_4.xz[1][1] = result->HitData_4.xz4_4.xz[1][1] + a1->z;
-  result->HitData_4.xz4_4.xz[2][0] = a1->x + result->HitData_4.xz4_4.xz[2][0];
-  result->HitData_4.xz4_4.xz[2][1] = result->HitData_4.xz4_4.xz[2][1] + a1->z;
-  result->HitData_4.xz4_4.xz[3][0] = a1->x + result->HitData_4.xz4_4.xz[3][0];
-  result->HitData_4.xz4_4.xz[3][1] = result->HitData_4.xz4_4.xz[3][1] + a1->z;
-  result->HitData_4.xz4_4.floor = a1->y + result->HitData_4.xz4_4.floor;
+  result->HitData_4.xz4_4.xz[0][0] = vec2->x + result->HitData_4.xz4_4.xz[0][0];
+  result->HitData_4.xz4_4.xz[0][1] = result->HitData_4.xz4_4.xz[0][1] + vec2->z;
+  result->HitData_4.xz4_4.xz[1][0] = vec2->x + result->HitData_4.xz4_4.xz[1][0];
+  result->HitData_4.xz4_4.xz[1][1] = result->HitData_4.xz4_4.xz[1][1] + vec2->z;
+  result->HitData_4.xz4_4.xz[2][0] = vec2->x + result->HitData_4.xz4_4.xz[2][0];
+  result->HitData_4.xz4_4.xz[2][1] = result->HitData_4.xz4_4.xz[2][1] + vec2->z;
+  result->HitData_4.xz4_4.xz[3][0] = vec2->x + result->HitData_4.xz4_4.xz[3][0];
+  result->HitData_4.xz4_4.xz[3][1] = result->HitData_4.xz4_4.xz[3][1] + vec2->z;
+  result->HitData_4.xz4_4.floor = vec2->y + result->HitData_4.xz4_4.floor;
   return result;
 }
 
@@ -1780,8 +1775,9 @@ SCE_AT_DATA *__usercall setLiftMoveAdd@<eax>(const Vec *a1@<esi>)
 // FO: 0x0041B340 | RVA: 0x0041BF40 | VA: 0x0081BF40 | address: VERIFIED
 // 1.1.0 FO: 0x0041C560 | RVA: 0x0041D160 | VA: 0x0081D160 | code: same
 // address taken by: R30fInit
+// call: __stdcall
 //======================================================================
-void __stdcall em_set2()
+void em_set2()
 {
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x80000000) == 0 )
   {
@@ -1839,29 +1835,29 @@ void __stdcall em_set2()
 // 1.1.0 FO: 0x0041C950 | RVA: 0x0041D550 | VA: 0x0081D550 | code: same
 // address taken by: R30fMain
 //======================================================================
-void __cdecl gate_open()
+void gate_open()
 {
-  cObjScr *ObjPtr; // eax
-  cObjScr *v1; // eax
-  cObjScr *v2; // eax
-  cObjScr *v3; // eax
-  cObjScr *v4; // eax
-  float v5; // [esp+0h] [ebp-4h]
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  cObjScr *scrObj2;
+  cObjScr *scrObj3;
+  cObjScr *scrObj4;
+  float v5;
 
   SceSleep(0xFu);
   ObjPtr = SmdGetObjPtr(0x17);
   SndCall(6u, 0x10u, &ObjPtr->pos_94, 0, 0, 0);
-  v1 = SmdGetObjPtr(0x17);
-  v1->be_flag_4 |= 0x20u;
-  v2 = SmdGetObjPtr(0x18);
+  scrObj = SmdGetObjPtr(0x17);
+  scrObj->be_flag_4 |= 0x20u;
+  scrObj2 = SmdGetObjPtr(0x18);
   v5 = 0.0;
-  v2->be_flag_4 |= 0x20u;
+  scrObj2->be_flag_4 |= 0x20u;
   do
   {
-    v3 = SmdGetObjPtr(0x17);
-    v3->pos_94.z = pG->deltaTime_70 * 100.0 + v3->pos_94.z;
-    v4 = SmdGetObjPtr(0x18);
-    v4->pos_94.z = v4->pos_94.z - pG->deltaTime_70 * 100.0;
+    scrObj3 = SmdGetObjPtr(0x17);
+    scrObj3->pos_94.z = pG->deltaTime_70 * 100.0 + scrObj3->pos_94.z;
+    scrObj4 = SmdGetObjPtr(0x18);
+    scrObj4->pos_94.z = scrObj4->pos_94.z - pG->deltaTime_70 * 100.0;
     SceSleep(1u);
     v5 = pG->deltaTime_70 + v5;
   }
@@ -1878,185 +1874,185 @@ void __cdecl gate_open()
 // 1.1.0 FO: 0x0041CA80 | RVA: 0x0041D680 | VA: 0x0081D680 | code: same
 // address taken by: prologSt3
 //======================================================================
-void __cdecl R30fMain()
+void R30fMain()
 {
-  cObjBull *objBullPtr_4; // ecx
-  int v1; // edi
-  unsigned int i; // esi
-  char *v3; // eax
-  int v4; // eax
-  float *MoveFrameRtn; // eax
-  GLOBAL_WK *v6; // edx
-  cObjBull *v7; // ecx
-  float *v8; // eax
-  cObjBull *v9; // ecx
-  float *v10; // eax
-  cObjBull *v11; // ecx
-  float *v12; // eax
-  cObjBull *v13; // ecx
-  float *v14; // eax
-  cObjBull *v15; // ecx
-  float *v16; // eax
-  cObjBull *v17; // ecx
-  float *v18; // eax
-  cObjBull *v19; // ecx
-  float *v20; // eax
-  cObjBull *v21; // ecx
-  float *v22; // eax
-  cObjBull *v23; // ecx
-  float *v24; // eax
-  cObjBull *v25; // ecx
-  float *v26; // eax
-  cObjBull *v27; // ecx
-  float *v28; // eax
-  cObjBull *v29; // ecx
-  float *v30; // eax
-  cObjBull *v31; // ecx
-  float *v32; // eax
-  cObjBull *v33; // ecx
-  float *v34; // eax
-  cObjBull *v35; // ecx
-  float *v36; // eax
-  cObjBull *v37; // ecx
-  float *v38; // eax
-  cObjBull *v39; // ecx
-  float *v40; // eax
-  cObjBull *v41; // ecx
-  float *v42; // eax
-  cObjBull *v43; // ecx
-  float *v44; // eax
-  cObjBull *v45; // ecx
-  float *v46; // eax
-  float *p_deltaTimeRelated_4B0; // ecx
-  R30F_WORK_mb *v48; // eax
-  cEm *Ptr; // eax
-  cEm *v50; // eax
-  R30F_WORK_mb *v51; // esi
-  float *p_deltaTimeRelated_4B4; // ecx
-  cSat *v53; // eax
-  float *v54; // esi
-  BOOL v55; // eax
-  GLOBAL_WK *v56; // edx
-  uint32_t v57; // ecx
-  DWORD v58; // eax
-  cObjBull *v59; // ecx
-  float *MoveFrameToLift; // eax
-  cObjBull *v61; // ecx
-  float *v62; // eax
-  cObjBull *v63; // ecx
-  float *v64; // eax
-  cObjBull *v65; // ecx
-  float *v66; // eax
-  cObjBull *v67; // ecx
-  float *v68; // eax
-  cObjBull *v69; // ecx
-  float *v70; // eax
-  cObjBull *v71; // ecx
-  float *v72; // eax
-  cObjBull *v73; // ecx
-  float *v74; // eax
-  cObjBull *v75; // ecx
-  float *v76; // eax
-  cObjBull *v77; // ecx
-  float *v78; // eax
-  cObjBull *v79; // ecx
-  float *v80; // eax
-  cObjBull *v81; // ecx
-  float *v82; // eax
-  cObjBull *v83; // ecx
-  float *v84; // eax
-  cObjBull *v85; // ecx
-  float *v86; // eax
-  cObjBull *v87; // ecx
-  float *v88; // eax
-  cObjBull *v89; // ecx
-  cObjBull *v90; // ecx
-  float *v91; // ecx
-  cObjBull *v92; // ecx
-  cObjBull *v93; // ecx
-  cObjBull *v94; // ecx
-  float v95; // [esp+8h] [ebp-14h]
-  float v96; // [esp+8h] [ebp-14h]
-  float v97; // [esp+8h] [ebp-14h]
-  float v98; // [esp+8h] [ebp-14h]
-  float v99; // [esp+8h] [ebp-14h]
-  float v100; // [esp+8h] [ebp-14h]
-  float v101; // [esp+8h] [ebp-14h]
-  float v102; // [esp+8h] [ebp-14h]
-  float v103; // [esp+8h] [ebp-14h]
-  float v104; // [esp+8h] [ebp-14h]
-  float v105; // [esp+8h] [ebp-14h]
-  float v106; // [esp+8h] [ebp-14h]
-  float v107; // [esp+8h] [ebp-14h]
-  float v108; // [esp+8h] [ebp-14h]
-  float v109; // [esp+8h] [ebp-14h]
-  float v110; // [esp+8h] [ebp-14h]
-  float v111; // [esp+8h] [ebp-14h]
-  float v112; // [esp+8h] [ebp-14h]
-  float v113; // [esp+8h] [ebp-14h]
-  float v114; // [esp+8h] [ebp-14h]
-  float v115; // [esp+8h] [ebp-14h]
-  float v116; // [esp+8h] [ebp-14h]
-  float v117; // [esp+8h] [ebp-14h]
-  float v118; // [esp+8h] [ebp-14h]
-  float v119; // [esp+8h] [ebp-14h]
-  float v120; // [esp+8h] [ebp-14h]
-  float v121; // [esp+8h] [ebp-14h]
-  float v122; // [esp+8h] [ebp-14h]
-  float v123; // [esp+8h] [ebp-14h]
-  float v124; // [esp+8h] [ebp-14h]
-  float v125; // [esp+8h] [ebp-14h]
-  float v126; // [esp+8h] [ebp-14h]
-  float v127; // [esp+8h] [ebp-14h]
-  float v128; // [esp+8h] [ebp-14h]
-  float v129; // [esp+8h] [ebp-14h]
-  float v130; // [esp+8h] [ebp-14h]
-  float v131; // [esp+8h] [ebp-14h]
-  float v132; // [esp+8h] [ebp-14h]
-  float v133; // [esp+8h] [ebp-14h]
-  float v134; // [esp+8h] [ebp-14h]
-  float v135; // [esp+8h] [ebp-14h]
-  float v136; // [esp+8h] [ebp-14h]
-  float v137; // [esp+8h] [ebp-14h]
-  float v138; // [esp+8h] [ebp-14h]
-  float v139; // [esp+8h] [ebp-14h]
-  float v140; // [esp+8h] [ebp-14h]
-  float v141; // [esp+8h] [ebp-14h]
-  float v142; // [esp+8h] [ebp-14h]
-  float v143; // [esp+8h] [ebp-14h]
-  float v144; // [esp+8h] [ebp-14h]
-  float v145; // [esp+8h] [ebp-14h]
-  float v146; // [esp+8h] [ebp-14h]
-  float v147; // [esp+8h] [ebp-14h]
-  float v148; // [esp+8h] [ebp-14h]
-  float v149; // [esp+8h] [ebp-14h]
-  float v150; // [esp+8h] [ebp-14h]
-  float v151; // [esp+8h] [ebp-14h]
-  float v152; // [esp+8h] [ebp-14h]
-  float v153; // [esp+8h] [ebp-14h]
-  float v154; // [esp+8h] [ebp-14h]
-  float v155; // [esp+8h] [ebp-14h]
-  float v156; // [esp+8h] [ebp-14h]
-  float v157; // [esp+8h] [ebp-14h]
-  float v158; // [esp+8h] [ebp-14h]
-  float v159; // [esp+8h] [ebp-14h]
-  float v160; // [esp+8h] [ebp-14h]
-  float v161; // [esp+8h] [ebp-14h]
-  float v162; // [esp+8h] [ebp-14h]
-  float v163; // [esp+8h] [ebp-14h]
-  float v164; // [esp+8h] [ebp-14h]
-  float v165; // [esp+8h] [ebp-14h]
-  float v166; // [esp+8h] [ebp-14h]
-  float v167; // [esp+8h] [ebp-14h]
-  float v168; // [esp+8h] [ebp-14h]
-  float v169; // [esp+8h] [ebp-14h]
-  float v170; // [esp+8h] [ebp-14h]
-  Vec v171; // [esp+Ch] [ebp-10h] BYREF
+  cObjBull *objBullPtr;
+  int v1;
+  uint32_t i;
+  char *v3;
+  int v4;
+  float *MoveFrameRtn;
+  GLOBAL_WK *game;
+  cObjBull *objBullPtr2;
+  float *moveFrameRtn;
+  cObjBull *objBullPtr3;
+  float *moveFrameRtn2;
+  cObjBull *objBullPtr4;
+  float *moveFrameRtn3;
+  cObjBull *objBullPtr5;
+  float *moveFrameRtn4;
+  cObjBull *objBullPtr6;
+  float *moveFrameRtn5;
+  cObjBull *objBullPtr7;
+  float *moveFrameRtn6;
+  cObjBull *objBullPtr8;
+  float *moveFrameRtn7;
+  cObjBull *objBullPtr9;
+  float *moveFrameRtn8;
+  cObjBull *objBullPtr10;
+  float *moveFrameRtn9;
+  cObjBull *objBullPtr11;
+  float *moveFrameRtn10;
+  cObjBull *objBullPtr12;
+  float *moveFrameRtn11;
+  cObjBull *objBullPtr13;
+  float *moveFrameRtn12;
+  cObjBull *objBullPtr14;
+  float *moveFrameRtn13;
+  cObjBull *objBullPtr15;
+  float *moveFrameRtn14;
+  cObjBull *objBullPtr16;
+  float *moveFrameRtn15;
+  cObjBull *objBullPtr17;
+  float *moveFrameRtn16;
+  cObjBull *objBullPtr18;
+  float *moveFrameRtn17;
+  cObjBull *objBullPtr19;
+  float *moveFrameRtn18;
+  cObjBull *objBullPtr20;
+  float *moveFrameRtn19;
+  cObjBull *objBullPtr21;
+  float *moveFrameRtn20;
+  float *p_deltaTimeRelated;
+  R30F_WORK_mb *r30fWork;
+  cEm *Ptr;
+  cEm *em;
+  R30F_WORK_mb *r30fWork2;
+  float *p_deltaTimeRelated2;
+  cSat *sat;
+  float *p_deltaTimeRelated3;
+  BOOL ckLiftWaitRet;
+  GLOBAL_WK *game2;
+  uint32_t id2;
+  DWORD flagsRoom;
+  cObjBull *objBullPtr22;
+  float *MoveFrameToLift;
+  cObjBull *objBullPtr23;
+  float *moveFrameToLift;
+  cObjBull *objBullPtr24;
+  float *moveFrameToLift2;
+  cObjBull *objBullPtr25;
+  float *moveFrameToLift3;
+  cObjBull *objBullPtr26;
+  float *moveFrameToLift4;
+  cObjBull *objBullPtr27;
+  float *moveFrameToLift5;
+  cObjBull *objBullPtr28;
+  float *moveFrameToLift6;
+  cObjBull *objBullPtr29;
+  float *moveFrameToLift7;
+  cObjBull *objBullPtr30;
+  float *moveFrameToLift8;
+  cObjBull *objBullPtr31;
+  float *moveFrameToLift9;
+  cObjBull *objBullPtr32;
+  float *moveFrameToLift10;
+  cObjBull *objBullPtr33;
+  float *moveFrameToLift11;
+  cObjBull *objBullPtr34;
+  float *moveFrameToLift12;
+  cObjBull *objBullPtr35;
+  float *moveFrameToLift13;
+  cObjBull *objBullPtr36;
+  float *moveFrameToLift14;
+  cObjBull *objBullPtr37;
+  cObjBull *objBullPtr38;
+  float *moveFrameToLift15;
+  cObjBull *objBullPtr39;
+  cObjBull *objBullPtr40;
+  cObjBull *objBullPtr41;
+  float v95;
+  float deltaTime;
+  float v97;
+  float deltaTime2;
+  float v99;
+  float deltaTime3;
+  float v101;
+  float deltaTime4;
+  float v103;
+  float deltaTime5;
+  float v105;
+  float deltaTime6;
+  float v107;
+  float deltaTime7;
+  float v109;
+  float deltaTime8;
+  float v111;
+  float deltaTime9;
+  float v113;
+  float deltaTime10;
+  float v115;
+  float deltaTime11;
+  float v117;
+  float deltaTime12;
+  float v119;
+  float deltaTime13;
+  float v121;
+  float deltaTime14;
+  float v123;
+  float deltaTime15;
+  float v125;
+  float deltaTime16;
+  float v127;
+  float deltaTime17;
+  float v129;
+  float deltaTime18;
+  float v131;
+  float deltaTime19;
+  float v133;
+  float deltaTime20;
+  float v135;
+  float deltaTime21;
+  float v137;
+  float deltaTime22;
+  float v139;
+  float deltaTime23;
+  float v141;
+  float deltaTime24;
+  float v143;
+  float deltaTime25;
+  float v145;
+  float deltaTime26;
+  float v147;
+  float deltaTime27;
+  float v149;
+  float deltaTime28;
+  float v151;
+  float deltaTime29;
+  float v153;
+  float deltaTime30;
+  float v155;
+  float deltaTime31;
+  float v157;
+  float deltaTime32;
+  float v159;
+  float deltaTime33;
+  float v161;
+  float deltaTime34;
+  float v163;
+  float deltaTime35;
+  float v165;
+  float deltaTime36;
+  float v167;
+  float deltaTime37;
+  float v169;
+  float deltaTime38;
+  Vec vec2;
 
   if ( cObjBull::ckGoal(g_R30f_work->objBullPtr_4) )
     SceAtExecute(0);
-  objBullPtr_4 = g_R30f_work->objBullPtr_4;
-  if ( objBullPtr_4->r_no_0_FC != 5 && !((int)*cObjBull::getMoveFrameRtn(objBullPtr_4) % 0x1E) )
+  objBullPtr = g_R30f_work->objBullPtr_4;
+  if ( objBullPtr->r_no_0_FC != 5 && !((int)*cObjBull::getMoveFrameRtn(objBullPtr) % 0x1E) )
   {
     v1 = 0x5A;
     do
@@ -2069,10 +2065,10 @@ void __cdecl R30fMain()
           v3 = (char *)pSUB;
           if ( !pSUB )
             v3 = (char *)pPL;
-          v171 = *(Vec *)(v3 + 0x94);
-          v171.x = fRand1_1() * 3000.0 + v171.x;
-          v171.z = fRand1_1() * 3000.0 + v171.z;
-          cEmWrap::setGoto(&g_R30f_work->emWraps_8[i], &v171, 0xC);
+          vec2 = *(Vec *)(v3 + 0x94);
+          vec2.x = fRand1_1() * 3000.0 + vec2.x;
+          vec2.z = fRand1_1() * 3000.0 + vec2.z;
+          cEmWrap::setGoto(&g_R30f_work->emWraps_8[i], &vec2, 0xC);
         }
         if ( cEmWrap::isAlive(&g_R30f_work->emWraps_8[i]) )
         {
@@ -2086,59 +2082,59 @@ void __cdecl R30fMain()
     while ( v1 );
   }
   MoveFrameRtn = cObjBull::getMoveFrameRtn(g_R30f_work->objBullPtr_4);
-  v6 = pG;
+  game = pG;
   v95 = pG->deltaTime_70 + 1.0;
   if ( v95 > (double)*MoveFrameRtn )
   {
-    v96 = 1.0 - pG->deltaTime_70;
-    if ( v96 < (double)*MoveFrameRtn )
+    deltaTime = 1.0 - pG->deltaTime_70;
+    if ( deltaTime < (double)*MoveFrameRtn )
     {
       SndRoomStrStart(1u, 0, 1);
-      v6 = pG;
+      game = pG;
     }
   }
-  v7 = g_R30f_work->objBullPtr_4;
-  if ( v7->r_no_0_FC == 2 )
+  objBullPtr2 = g_R30f_work->objBullPtr_4;
+  if ( objBullPtr2->r_no_0_FC == 2 )
   {
-    v8 = cObjBull::getMoveFrameRtn(v7);
-    v6 = pG;
+    moveFrameRtn = cObjBull::getMoveFrameRtn(objBullPtr2);
+    game = pG;
     v97 = pG->deltaTime_70 + 480.0;
-    if ( v97 > (double)*v8 )
+    if ( v97 > (double)*moveFrameRtn )
     {
-      v98 = 480.0 - pG->deltaTime_70;
-      if ( v98 < (double)*v8 )
+      deltaTime2 = 480.0 - pG->deltaTime_70;
+      if ( deltaTime2 < (double)*moveFrameRtn )
       {
         SndStrReq(1, 0xE9, 0x80000003, 0, 0, 0.0);
-        v6 = pG;
+        game = pG;
       }
     }
   }
-  v9 = g_R30f_work->objBullPtr_4;
-  if ( v9->r_no_0_FC == 2 )
+  objBullPtr3 = g_R30f_work->objBullPtr_4;
+  if ( objBullPtr3->r_no_0_FC == 2 )
   {
-    v10 = cObjBull::getMoveFrameRtn(v9);
-    v6 = pG;
+    moveFrameRtn2 = cObjBull::getMoveFrameRtn(objBullPtr3);
+    game = pG;
     v99 = pG->deltaTime_70 + 510.0;
-    if ( v99 > (double)*v10 )
+    if ( v99 > (double)*moveFrameRtn2 )
     {
-      v100 = 510.0 - pG->deltaTime_70;
-      if ( v100 < (double)*v10 )
+      deltaTime3 = 510.0 - pG->deltaTime_70;
+      if ( deltaTime3 < (double)*moveFrameRtn2 )
       {
         SceExec(0x14u, em_set, 0, 0, SCE_PRIO_2, 0);
-        v6 = pG;
+        game = pG;
       }
     }
   }
-  v11 = g_R30f_work->objBullPtr_4;
-  if ( v11->r_no_0_FC == 2 )
+  objBullPtr4 = g_R30f_work->objBullPtr_4;
+  if ( objBullPtr4->r_no_0_FC == 2 )
   {
-    v12 = cObjBull::getMoveFrameRtn(v11);
-    v6 = pG;
+    moveFrameRtn3 = cObjBull::getMoveFrameRtn(objBullPtr4);
+    game = pG;
     v101 = pG->deltaTime_70 + 620.0;
-    if ( v101 > (double)*v12 )
+    if ( v101 > (double)*moveFrameRtn3 )
     {
-      v102 = 620.0 - pG->deltaTime_70;
-      if ( v102 < (double)*v12 )
+      deltaTime4 = 620.0 - pG->deltaTime_70;
+      if ( deltaTime4 < (double)*moveFrameRtn3 )
       {
         if ( SceCountEmAlive(0x10, 0x20) < 0xA )
           cEmWrap::setEm(&g_R30f_work->emWraps_8[0x52], 0xCAu, 6, 0, 1, 1);
@@ -2146,54 +2142,54 @@ void __cdecl R30fMain()
         if ( SceCountEmAlive(0x10, 0x20) < 0xA )
           cEmWrap::setEm(&g_R30f_work->emWraps_8[0x53], 0xCBu, 6, 0, 1, 1);
         cEmWrap::getPtr(&g_R30f_work->emWraps_8[0x53]);
-        v6 = pG;
+        game = pG;
       }
     }
   }
-  v13 = g_R30f_work->objBullPtr_4;
-  if ( v13->r_no_0_FC == 2 )
+  objBullPtr5 = g_R30f_work->objBullPtr_4;
+  if ( objBullPtr5->r_no_0_FC == 2 )
   {
-    v14 = cObjBull::getMoveFrameRtn(v13);
-    v6 = pG;
+    moveFrameRtn4 = cObjBull::getMoveFrameRtn(objBullPtr5);
+    game = pG;
     v103 = pG->deltaTime_70 + 720.0;
-    if ( v103 > (double)*v14 )
+    if ( v103 > (double)*moveFrameRtn4 )
     {
-      v104 = 720.0 - pG->deltaTime_70;
-      if ( v104 < (double)*v14 )
+      deltaTime5 = 720.0 - pG->deltaTime_70;
+      if ( deltaTime5 < (double)*moveFrameRtn4 )
       {
         if ( SceCountEmAlive(0x10, 0x20) < 0xA )
           cEmWrap::setEm(&g_R30f_work->emWraps_8[0x14], 0x8Cu, 6, 0, 1, 1);
         cEmWrap::getPtr(&g_R30f_work->emWraps_8[0x14]);
-        v6 = pG;
+        game = pG;
       }
     }
   }
-  v15 = g_R30f_work->objBullPtr_4;
-  if ( v15->r_no_0_FC == 2 )
+  objBullPtr6 = g_R30f_work->objBullPtr_4;
+  if ( objBullPtr6->r_no_0_FC == 2 )
   {
-    v16 = cObjBull::getMoveFrameRtn(v15);
-    v6 = pG;
+    moveFrameRtn5 = cObjBull::getMoveFrameRtn(objBullPtr6);
+    game = pG;
     v105 = pG->deltaTime_70 + 880.0;
-    if ( v105 > (double)*v16 )
+    if ( v105 > (double)*moveFrameRtn5 )
     {
-      v106 = 880.0 - pG->deltaTime_70;
-      if ( v106 < (double)*v16 )
+      deltaTime6 = 880.0 - pG->deltaTime_70;
+      if ( deltaTime6 < (double)*moveFrameRtn5 )
       {
         em_destroy();
-        v6 = pG;
+        game = pG;
       }
     }
   }
-  v17 = g_R30f_work->objBullPtr_4;
-  if ( v17->r_no_0_FC == 2 )
+  objBullPtr7 = g_R30f_work->objBullPtr_4;
+  if ( objBullPtr7->r_no_0_FC == 2 )
   {
-    v18 = cObjBull::getMoveFrameRtn(v17);
-    v6 = pG;
+    moveFrameRtn6 = cObjBull::getMoveFrameRtn(objBullPtr7);
+    game = pG;
     v107 = pG->deltaTime_70 + 900.0;
-    if ( v107 > (double)*v18 )
+    if ( v107 > (double)*moveFrameRtn6 )
     {
-      v108 = 900.0 - pG->deltaTime_70;
-      if ( v108 < (double)*v18 )
+      deltaTime7 = 900.0 - pG->deltaTime_70;
+      if ( deltaTime7 < (double)*moveFrameRtn6 )
       {
         if ( SceCountEmAlive(0x10, 0x20) < 0xA )
           cEmWrap::setEm(&g_R30f_work->emWraps_8[6], 0x7Eu, 6, 0, 1, 1);
@@ -2201,20 +2197,20 @@ void __cdecl R30fMain()
         if ( SceCountEmAlive(0x10, 0x20) < 0xA )
           cEmWrap::setEm(&g_R30f_work->emWraps_8[0x16], 0x8Eu, 6, 0, 1, 1);
         cEmWrap::getPtr(&g_R30f_work->emWraps_8[0x16]);
-        v6 = pG;
+        game = pG;
       }
     }
   }
-  v19 = g_R30f_work->objBullPtr_4;
-  if ( v19->r_no_0_FC == 4 )
+  objBullPtr8 = g_R30f_work->objBullPtr_4;
+  if ( objBullPtr8->r_no_0_FC == 4 )
   {
-    v20 = cObjBull::getMoveFrameRtn(v19);
-    v6 = pG;
+    moveFrameRtn7 = cObjBull::getMoveFrameRtn(objBullPtr8);
+    game = pG;
     v109 = pG->deltaTime_70 + 1.0;
-    if ( v109 > (double)*v20 )
+    if ( v109 > (double)*moveFrameRtn7 )
     {
-      v110 = 1.0 - pG->deltaTime_70;
-      if ( v110 < (double)*v20 )
+      deltaTime8 = 1.0 - pG->deltaTime_70;
+      if ( deltaTime8 < (double)*moveFrameRtn7 )
       {
         if ( SceCountEmAlive(0x10, 0x20) < 0xA )
           cEmWrap::setEm(&g_R30f_work->emWraps_8[0x3B], 0xB3u, 6, 0, 1, 1);
@@ -2222,20 +2218,20 @@ void __cdecl R30fMain()
         if ( SceCountEmAlive(0x10, 0x20) < 0xA )
           cEmWrap::setEm(&g_R30f_work->emWraps_8[0x3C], 0xB4u, 6, 0, 1, 1);
         cEmWrap::getPtr(&g_R30f_work->emWraps_8[0x3C]);
-        v6 = pG;
+        game = pG;
       }
     }
   }
-  v21 = g_R30f_work->objBullPtr_4;
-  if ( v21->r_no_0_FC == 4 )
+  objBullPtr9 = g_R30f_work->objBullPtr_4;
+  if ( objBullPtr9->r_no_0_FC == 4 )
   {
-    v22 = cObjBull::getMoveFrameRtn(v21);
-    v6 = pG;
+    moveFrameRtn8 = cObjBull::getMoveFrameRtn(objBullPtr9);
+    game = pG;
     v111 = pG->deltaTime_70 + 99.0;
-    if ( v111 > (double)*v22 )
+    if ( v111 > (double)*moveFrameRtn8 )
     {
-      v112 = 99.0 - pG->deltaTime_70;
-      if ( v112 < (double)*v22 )
+      deltaTime9 = 99.0 - pG->deltaTime_70;
+      if ( deltaTime9 < (double)*moveFrameRtn8 )
       {
         if ( SceCountEmAlive(0x10, 0x20) < 0xA )
           cEmWrap::setEm(&g_R30f_work->emWraps_8[0xB], 0x83u, 6, 0, 1, 1);
@@ -2246,20 +2242,20 @@ void __cdecl R30fMain()
         if ( SceCountEmAlive(0x10, 0x20) < 0xA )
           cEmWrap::setEm(&g_R30f_work->emWraps_8[0xD], 0x85u, 6, 0, 1, 1);
         cEmWrap::getPtr(&g_R30f_work->emWraps_8[0xD]);
-        v6 = pG;
+        game = pG;
       }
     }
   }
-  v23 = g_R30f_work->objBullPtr_4;
-  if ( v23->r_no_0_FC == 4 )
+  objBullPtr10 = g_R30f_work->objBullPtr_4;
+  if ( objBullPtr10->r_no_0_FC == 4 )
   {
-    v24 = cObjBull::getMoveFrameRtn(v23);
-    v6 = pG;
+    moveFrameRtn9 = cObjBull::getMoveFrameRtn(objBullPtr10);
+    game = pG;
     v113 = pG->deltaTime_70 + 110.0;
-    if ( v113 > (double)*v24 )
+    if ( v113 > (double)*moveFrameRtn9 )
     {
-      v114 = 110.0 - pG->deltaTime_70;
-      if ( v114 < (double)*v24 )
+      deltaTime10 = 110.0 - pG->deltaTime_70;
+      if ( deltaTime10 < (double)*moveFrameRtn9 )
       {
         if ( SceCountEmAlive(0x10, 0x20) < 0xA )
           cEmWrap::setEm(&g_R30f_work->emWraps_8[0xE], 0x86u, 6, 0, 1, 1);
@@ -2270,59 +2266,59 @@ void __cdecl R30fMain()
         if ( SceCountEmAlive(0x10, 0x20) < 0xA )
           cEmWrap::setEm(&g_R30f_work->emWraps_8[0x3D], 0xB5u, 6, 0, 1, 1);
         cEmWrap::getPtr(&g_R30f_work->emWraps_8[0x3D]);
-        v6 = pG;
+        game = pG;
       }
     }
   }
-  v25 = g_R30f_work->objBullPtr_4;
-  if ( v25->r_no_0_FC == 4 )
+  objBullPtr11 = g_R30f_work->objBullPtr_4;
+  if ( objBullPtr11->r_no_0_FC == 4 )
   {
-    v26 = cObjBull::getMoveFrameRtn(v25);
-    v6 = pG;
+    moveFrameRtn10 = cObjBull::getMoveFrameRtn(objBullPtr11);
+    game = pG;
     v115 = pG->deltaTime_70 + 239.0;
-    if ( v115 > (double)*v26 )
+    if ( v115 > (double)*moveFrameRtn10 )
     {
-      v116 = 239.0 - pG->deltaTime_70;
-      if ( v116 < (double)*v26 )
+      deltaTime11 = 239.0 - pG->deltaTime_70;
+      if ( deltaTime11 < (double)*moveFrameRtn10 )
       {
         SceCountEmAlive(0x10, 0x20);
         cEmWrap::setEm(&g_R30f_work->emWraps_8[0x15], 0x8Du, 6, 0, 1, 1);
         cEmWrap::getPtr(&g_R30f_work->emWraps_8[0x15]);
         cEmWrap::setFlag(&g_R30f_work->emWraps_8[0x15], 1);
-        v6 = pG;
+        game = pG;
       }
     }
   }
-  v27 = g_R30f_work->objBullPtr_4;
-  if ( v27->r_no_0_FC == 4 )
+  objBullPtr12 = g_R30f_work->objBullPtr_4;
+  if ( objBullPtr12->r_no_0_FC == 4 )
   {
-    v28 = cObjBull::getMoveFrameRtn(v27);
-    v6 = pG;
+    moveFrameRtn11 = cObjBull::getMoveFrameRtn(objBullPtr12);
+    game = pG;
     v117 = pG->deltaTime_70 + 248.0;
-    if ( v117 > (double)*v28 )
+    if ( v117 > (double)*moveFrameRtn11 )
     {
-      v118 = 248.0 - pG->deltaTime_70;
-      if ( v118 < (double)*v28 )
+      deltaTime12 = 248.0 - pG->deltaTime_70;
+      if ( deltaTime12 < (double)*moveFrameRtn11 )
       {
         SceCountEmAlive(0x10, 0x20);
         cEmWrap::setEm(&g_R30f_work->emWraps_8[0xF], 0x87u, 6, 0, 1, 1);
         cEmWrap::getPtr(&g_R30f_work->emWraps_8[0xF]);
         cEmWrap::setFlag(&g_R30f_work->emWraps_8[0xF], 1);
         setArea2();
-        v6 = pG;
+        game = pG;
       }
     }
   }
-  v29 = g_R30f_work->objBullPtr_4;
-  if ( v29->r_no_0_FC == 4 )
+  objBullPtr13 = g_R30f_work->objBullPtr_4;
+  if ( objBullPtr13->r_no_0_FC == 4 )
   {
-    v30 = cObjBull::getMoveFrameRtn(v29);
-    v6 = pG;
+    moveFrameRtn12 = cObjBull::getMoveFrameRtn(objBullPtr13);
+    game = pG;
     v119 = pG->deltaTime_70 + 510.0;
-    if ( v119 > (double)*v30 )
+    if ( v119 > (double)*moveFrameRtn12 )
     {
-      v120 = 510.0 - pG->deltaTime_70;
-      if ( v120 < (double)*v30 )
+      deltaTime13 = 510.0 - pG->deltaTime_70;
+      if ( deltaTime13 < (double)*moveFrameRtn12 )
       {
         if ( SceCountEmAlive(0x10, 0x20) < 0xA )
           cEmWrap::setEm(&g_R30f_work->emWraps_8[0x38], 0xB0u, 6, 0, 1, 1);
@@ -2330,20 +2326,20 @@ void __cdecl R30fMain()
         if ( SceCountEmAlive(0x10, 0x20) < 0xA )
           cEmWrap::setEm(&g_R30f_work->emWraps_8[0x39], 0xB1u, 6, 0, 1, 1);
         cEmWrap::getPtr(&g_R30f_work->emWraps_8[0x39]);
-        v6 = pG;
+        game = pG;
       }
     }
   }
-  v31 = g_R30f_work->objBullPtr_4;
-  if ( v31->r_no_0_FC == 4 )
+  objBullPtr14 = g_R30f_work->objBullPtr_4;
+  if ( objBullPtr14->r_no_0_FC == 4 )
   {
-    v32 = cObjBull::getMoveFrameRtn(v31);
-    v6 = pG;
+    moveFrameRtn13 = cObjBull::getMoveFrameRtn(objBullPtr14);
+    game = pG;
     v121 = pG->deltaTime_70 + 560.0;
-    if ( v121 > (double)*v32 )
+    if ( v121 > (double)*moveFrameRtn13 )
     {
-      v122 = 560.0 - pG->deltaTime_70;
-      if ( v122 < (double)*v32 )
+      deltaTime14 = 560.0 - pG->deltaTime_70;
+      if ( deltaTime14 < (double)*moveFrameRtn13 )
       {
         if ( SceCountEmAlive(0x10, 0x20) < 0xA )
           cEmWrap::setEm(&g_R30f_work->emWraps_8[0x4D], 0xC5u, 6, 0, 1, 1);
@@ -2351,37 +2347,37 @@ void __cdecl R30fMain()
         if ( SceCountEmAlive(0x10, 0x20) < 0xA )
           cEmWrap::setEm(&g_R30f_work->emWraps_8[0x40], 0xB8u, 6, 0, 1, 1);
         cEmWrap::getPtr(&g_R30f_work->emWraps_8[0x40]);
-        v6 = pG;
+        game = pG;
       }
     }
   }
-  v33 = g_R30f_work->objBullPtr_4;
-  if ( v33->r_no_0_FC == 4 )
+  objBullPtr15 = g_R30f_work->objBullPtr_4;
+  if ( objBullPtr15->r_no_0_FC == 4 )
   {
-    v34 = cObjBull::getMoveFrameRtn(v33);
-    v6 = pG;
+    moveFrameRtn14 = cObjBull::getMoveFrameRtn(objBullPtr15);
+    game = pG;
     v123 = pG->deltaTime_70 + 830.0;
-    if ( v123 > (double)*v34 )
+    if ( v123 > (double)*moveFrameRtn14 )
     {
-      v124 = 830.0 - pG->deltaTime_70;
-      if ( v124 < (double)*v34 )
+      deltaTime15 = 830.0 - pG->deltaTime_70;
+      if ( deltaTime15 < (double)*moveFrameRtn14 )
       {
         em_destroy_area(3u);
         em_destroy();
-        v6 = pG;
+        game = pG;
       }
     }
   }
-  v35 = g_R30f_work->objBullPtr_4;
-  if ( v35->r_no_0_FC == 4 )
+  objBullPtr16 = g_R30f_work->objBullPtr_4;
+  if ( objBullPtr16->r_no_0_FC == 4 )
   {
-    v36 = cObjBull::getMoveFrameRtn(v35);
-    v6 = pG;
+    moveFrameRtn15 = cObjBull::getMoveFrameRtn(objBullPtr16);
+    game = pG;
     v125 = pG->deltaTime_70 + 1080.0;
-    if ( v125 > (double)*v36 )
+    if ( v125 > (double)*moveFrameRtn15 )
     {
-      v126 = 1080.0 - pG->deltaTime_70;
-      if ( v126 < (double)*v36 )
+      deltaTime16 = 1080.0 - pG->deltaTime_70;
+      if ( deltaTime16 < (double)*moveFrameRtn15 )
       {
         if ( SceCountEmAlive(0x10, 0x20) < 0xA )
           cEmWrap::setEm(&g_R30f_work->emWraps_8[0x49], 0xC1u, 6, 0, 1, 1);
@@ -2395,58 +2391,58 @@ void __cdecl R30fMain()
         if ( SceCountEmAlive(0x10, 0x20) < 0xA )
           cEmWrap::setEm(&g_R30f_work->emWraps_8[0x4C], 0xC4u, 6, 0, 1, 1);
         cEmWrap::getPtr(&g_R30f_work->emWraps_8[0x4C]);
-        v6 = pG;
+        game = pG;
       }
     }
   }
-  v37 = g_R30f_work->objBullPtr_4;
-  if ( v37->r_no_0_FC == 4 )
+  objBullPtr17 = g_R30f_work->objBullPtr_4;
+  if ( objBullPtr17->r_no_0_FC == 4 )
   {
-    v38 = cObjBull::getMoveFrameRtn(v37);
-    v6 = pG;
+    moveFrameRtn16 = cObjBull::getMoveFrameRtn(objBullPtr17);
+    game = pG;
     v127 = pG->deltaTime_70 + 1150.0;
-    if ( v127 > (double)*v38 )
+    if ( v127 > (double)*moveFrameRtn16 )
     {
-      v128 = 1150.0 - pG->deltaTime_70;
-      if ( v128 < (double)*v38 )
+      deltaTime17 = 1150.0 - pG->deltaTime_70;
+      if ( deltaTime17 < (double)*moveFrameRtn16 )
       {
         if ( SceCountEmAlive(0x10, 0x20) < 0xA )
           cEmWrap::setEm(&g_R30f_work->emWraps_8[7], 0x7Fu, 6, 0, 1, 1);
         cEmWrap::getPtr(&g_R30f_work->emWraps_8[7]);
         cEmWrap::setFlag(&g_R30f_work->emWraps_8[7], 1);
-        v6 = pG;
+        game = pG;
       }
     }
   }
-  v39 = g_R30f_work->objBullPtr_4;
-  if ( v39->r_no_0_FC == 4 )
+  objBullPtr18 = g_R30f_work->objBullPtr_4;
+  if ( objBullPtr18->r_no_0_FC == 4 )
   {
-    v40 = cObjBull::getMoveFrameRtn(v39);
-    v6 = pG;
+    moveFrameRtn17 = cObjBull::getMoveFrameRtn(objBullPtr18);
+    game = pG;
     v129 = pG->deltaTime_70 + 1200.0;
-    if ( v129 > (double)*v40 )
+    if ( v129 > (double)*moveFrameRtn17 )
     {
-      v130 = 1200.0 - pG->deltaTime_70;
-      if ( v130 < (double)*v40 )
+      deltaTime18 = 1200.0 - pG->deltaTime_70;
+      if ( deltaTime18 < (double)*moveFrameRtn17 )
       {
         if ( SceCountEmAlive(0x10, 0x20) < 0xA )
           cEmWrap::setEm(&g_R30f_work->emWraps_8[8], 0x80u, 6, 0, 1, 1);
         cEmWrap::getPtr(&g_R30f_work->emWraps_8[8]);
         cEmWrap::setFlag(&g_R30f_work->emWraps_8[8], 1);
-        v6 = pG;
+        game = pG;
       }
     }
   }
-  v41 = g_R30f_work->objBullPtr_4;
-  if ( v41->r_no_0_FC == 4 )
+  objBullPtr19 = g_R30f_work->objBullPtr_4;
+  if ( objBullPtr19->r_no_0_FC == 4 )
   {
-    v42 = cObjBull::getMoveFrameRtn(v41);
-    v6 = pG;
+    moveFrameRtn18 = cObjBull::getMoveFrameRtn(objBullPtr19);
+    game = pG;
     v131 = pG->deltaTime_70 + 1200.0;
-    if ( v131 > (double)*v42 )
+    if ( v131 > (double)*moveFrameRtn18 )
     {
-      v132 = 1200.0 - pG->deltaTime_70;
-      if ( v132 < (double)*v42 )
+      deltaTime19 = 1200.0 - pG->deltaTime_70;
+      if ( deltaTime19 < (double)*moveFrameRtn18 )
       {
         if ( SceCountEmAlive(0x10, 0x20) < 0xA )
           cEmWrap::setEm(&g_R30f_work->emWraps_8[0x2F], 0xA7u, 6, 0, 1, 1);
@@ -2458,72 +2454,72 @@ void __cdecl R30fMain()
           cEmWrap::setEm(&g_R30f_work->emWraps_8[0x3A], 0xB2u, 6, 0, 1, 1);
         cEmWrap::getPtr(&g_R30f_work->emWraps_8[0x3A]);
         setArea2();
-        v6 = pG;
+        game = pG;
       }
     }
   }
-  v43 = g_R30f_work->objBullPtr_4;
-  if ( v43->r_no_0_FC == 4 )
+  objBullPtr20 = g_R30f_work->objBullPtr_4;
+  if ( objBullPtr20->r_no_0_FC == 4 )
   {
-    v44 = cObjBull::getMoveFrameRtn(v43);
-    v6 = pG;
+    moveFrameRtn19 = cObjBull::getMoveFrameRtn(objBullPtr20);
+    game = pG;
     v133 = pG->deltaTime_70 + 1800.0;
-    if ( v133 > (double)*v44 )
+    if ( v133 > (double)*moveFrameRtn19 )
     {
-      v134 = 1800.0 - pG->deltaTime_70;
-      if ( v134 < (double)*v44 )
+      deltaTime20 = 1800.0 - pG->deltaTime_70;
+      if ( deltaTime20 < (double)*moveFrameRtn19 )
       {
         cSatMgr::destroy(&SatMgr, g_R30f_work->satPtr_49C);
-        v6 = pG;
+        game = pG;
       }
     }
   }
-  v45 = g_R30f_work->objBullPtr_4;
-  if ( v45->r_no_0_FC == 4 )
+  objBullPtr21 = g_R30f_work->objBullPtr_4;
+  if ( objBullPtr21->r_no_0_FC == 4 )
   {
-    v46 = cObjBull::getMoveFrameRtn(v45);
-    v6 = pG;
+    moveFrameRtn20 = cObjBull::getMoveFrameRtn(objBullPtr21);
+    game = pG;
     v135 = pG->deltaTime_70 + 1830.0;
-    if ( v135 > (double)*v46 )
+    if ( v135 > (double)*moveFrameRtn20 )
     {
-      v136 = 1830.0 - pG->deltaTime_70;
-      if ( v136 < (double)*v46 )
+      deltaTime21 = 1830.0 - pG->deltaTime_70;
+      if ( deltaTime21 < (double)*moveFrameRtn20 )
       {
         SceExec(0x14u, lift_start_task, 0, 0, SCE_PRIO_2, 0);
-        v6 = pG;
+        game = pG;
       }
     }
   }
   if ( g_R30f_work->objBullPtr_4->r_no_0_FC == 5 )
   {
-    p_deltaTimeRelated_4B0 = &g_R30f_work->deltaTimeRelated_4B0;
-    v137 = v6->deltaTime_70 + 0.0;
+    p_deltaTimeRelated = &g_R30f_work->deltaTimeRelated_4B0;
+    v137 = game->deltaTime_70 + 0.0;
     if ( v137 > (double)g_R30f_work->deltaTimeRelated_4B0 )
     {
-      v138 = 0.0 - v6->deltaTime_70;
-      if ( v138 < (double)*p_deltaTimeRelated_4B0 )
+      deltaTime22 = 0.0 - game->deltaTime_70;
+      if ( deltaTime22 < (double)*p_deltaTimeRelated )
       {
         em_destroy_area(4u);
         em_destroy();
         SceExec(0x14u, lift_stop_task, 0, 0, SCE_PRIO_2, 0);
-        p_deltaTimeRelated_4B0 = &g_R30f_work->deltaTimeRelated_4B0;
+        p_deltaTimeRelated = &g_R30f_work->deltaTimeRelated_4B0;
         g_R30f_work->deltaTimeRelated_4B0 = pG->deltaTime_70 + g_R30f_work->deltaTimeRelated_4B0;
-        v6 = pG;
+        game = pG;
       }
     }
-    if ( (v6->Flags_ROOM_0_174[0] & 0x1000000) != 0 )
+    if ( (game->Flags_ROOM_0_174[0] & 0x1000000) != 0 )
     {
-      *p_deltaTimeRelated_4B0 = v6->deltaTime_70 + *p_deltaTimeRelated_4B0;
-      v6 = pG;
+      *p_deltaTimeRelated = game->deltaTime_70 + *p_deltaTimeRelated;
+      game = pG;
     }
-    if ( (cRoomData::getRoomSavePtr(&RoomData, v6->curRoomId_4FAC)->save_flg_4[0] & 0x80000000) != 0
+    if ( (cRoomData::getRoomSavePtr(&RoomData, game->curRoomId_4FAC)->save_flg_4[0] & 0x80000000) != 0
       && (pG->Flags_ROOM_0_174[2] & 0x80000000) != 0
       && FixedFrame::operator==(&g_R30f_work->deltaTimeRelated_4B4, 0) )
     {
       cGameSave::save(&GameSave, pSaveData, 0xFFFFFFFF);
-      v48 = g_R30f_work;
+      r30fWork = g_R30f_work;
       g_R30f_work->deltaTimeRelated_4B4 = 90.0;
-      v48->deltaTimeRelated_4B4 = 1.0 - pG->deltaTime_70 + 90.0;
+      r30fWork->deltaTimeRelated_4B4 = 1.0 - pG->deltaTime_70 + 90.0;
       em_destroy_area(0x15u);
       SceAtSetEnable(8u, 0);
       SceAtSetEnable(9u, 0);
@@ -2531,8 +2527,8 @@ void __cdecl R30fMain()
     v139 = pG->deltaTime_70 + 990.0;
     if ( v139 > (double)g_R30f_work->deltaTimeRelated_4B0 )
     {
-      v140 = 990.0 - pG->deltaTime_70;
-      if ( v140 < (double)g_R30f_work->deltaTimeRelated_4B0 )
+      deltaTime23 = 990.0 - pG->deltaTime_70;
+      if ( deltaTime23 < (double)g_R30f_work->deltaTimeRelated_4B0 )
       {
         if ( SceCountEmAlive(0x10, 0x20) < 0xA )
           cEmWrap::setEm(&g_R30f_work->emWraps_8[0x1D], 0x95u, 6, 0, 1, 1);
@@ -2549,8 +2545,8 @@ void __cdecl R30fMain()
     v141 = pG->deltaTime_70 + 1690.0;
     if ( v141 > (double)g_R30f_work->deltaTimeRelated_4B0 )
     {
-      v142 = 1690.0 - pG->deltaTime_70;
-      if ( v142 < (double)g_R30f_work->deltaTimeRelated_4B0 )
+      deltaTime24 = 1690.0 - pG->deltaTime_70;
+      if ( deltaTime24 < (double)g_R30f_work->deltaTimeRelated_4B0 )
       {
         if ( SceCountEmAlive(0x10, 0x20) < 0xA )
           cEmWrap::setEm(&g_R30f_work->emWraps_8[0x24], 0x9Cu, 6, 0, 1, 1);
@@ -2559,59 +2555,59 @@ void __cdecl R30fMain()
         cEmWrap::setFindPL(&g_R30f_work->emWraps_8[0x24]);
         if ( cEmWrap::isActive(&g_R30f_work->emWraps_8[0x24]) )
         {
-          v50 = cEmWrap::getPtr(&g_R30f_work->emWraps_8[0x24]);
-          v50->flag_3D0 |= 0x40u;
+          em = cEmWrap::getPtr(&g_R30f_work->emWraps_8[0x24]);
+          em->flag_3D0 |= 0x40u;
         }
       }
     }
-    v51 = g_R30f_work;
-    p_deltaTimeRelated_4B4 = &g_R30f_work->deltaTimeRelated_4B4;
+    r30fWork2 = g_R30f_work;
+    p_deltaTimeRelated2 = &g_R30f_work->deltaTimeRelated_4B4;
     if ( g_R30f_work->deltaTimeRelated_4B4 > 0.0 )
     {
-      *p_deltaTimeRelated_4B4 = *p_deltaTimeRelated_4B4 - pG->deltaTime_70;
-      if ( FixedFrame::operator==(p_deltaTimeRelated_4B4, 0) )
+      *p_deltaTimeRelated2 = *p_deltaTimeRelated2 - pG->deltaTime_70;
+      if ( FixedFrame::operator==(p_deltaTimeRelated2, 0) )
       {
         dword_87C344 = SndCall(6u, 0xCu, 0, 0, 0, 0);
         dword_87C348 = SndCall(6u, 0xDu, 0, 0, 0, 0);
         pG->Flags_ROOM_0_174[0] |= 0x8000000u;
         setArea3();
-        v53 = cSatMgr::create(
+        sat = cSatMgr::create(
                 &SatMgr,
                 (cSatFile *)((char *)pG->pRoom_40 + pG->pRoom_40[5]),
                 0,
                 &vecZero,
                 &vecZero,
                 4u);
-        v51 = g_R30f_work;
-        g_R30f_work->satPtr_4A4 = v53;
+        r30fWork2 = g_R30f_work;
+        g_R30f_work->satPtr_4A4 = sat;
       }
-      v54 = &v51->deltaTimeRelated_4B4;
-      if ( FixedFrame::operator==(v54, 0)
-        || FixedFrame::operator==(v54, 0x1E)
-        || FixedFrame::operator==(v54, 0x3C)
-        || FixedFrame::operator==(v54, 0x46)
-        || FixedFrame::operator==(v54, 0x50) )
+      p_deltaTimeRelated3 = &r30fWork2->deltaTimeRelated_4B4;
+      if ( FixedFrame::operator==(p_deltaTimeRelated3, 0)
+        || FixedFrame::operator==(p_deltaTimeRelated3, 0x1E)
+        || FixedFrame::operator==(p_deltaTimeRelated3, 0x3C)
+        || FixedFrame::operator==(p_deltaTimeRelated3, 0x46)
+        || FixedFrame::operator==(p_deltaTimeRelated3, 0x50) )
       {
         em_destroy_area(0x15u);
       }
     }
   }
-  v55 = cObjBull::ckLiftWait(g_R30f_work->objBullPtr_4);
-  v56 = pG;
-  if ( v55 )
+  ckLiftWaitRet = cObjBull::ckLiftWait(g_R30f_work->objBullPtr_4);
+  game2 = pG;
+  if ( ckLiftWaitRet )
   {
     if ( (pG->Flags_ROOM_0_174[0] & 0x80000) == 0 )
     {
-      v57 = dword_87C344;
+      id2 = dword_87C344;
       pG->Flags_ROOM_0_174[0] |= 0x80000u;
-      SndStop(v57, 0);
+      SndStop(id2, 0);
       SndStop(dword_87C348, 0);
       SndCall(6u, 0xEu, 0, 0, 0, 0);
       SndCall(6u, 0xFu, 0, 0, 0, 0);
-      v56 = pG;
+      game2 = pG;
     }
-    v58 = v56->Flags_ROOM_0_174[0];
-    if ( (v58 & 0x2000000) != 0 && (v58 & 0x100000) == 0 )
+    flagsRoom = game2->Flags_ROOM_0_174[0];
+    if ( (flagsRoom & 0x2000000) != 0 && (flagsRoom & 0x100000) == 0 )
     {
       if ( cPlayer::checkEvent(pPL) && pPL->pos_94.y > -8800.0 )
       {
@@ -2623,24 +2619,24 @@ void __cdecl R30fMain()
         SceAtSetEnable(0x11u, 0);
         SceAtSetEnable(0x12u, 0);
       }
-      v56 = pG;
+      game2 = pG;
     }
-    if ( (v56->Flags_ROOM_0_174[0] & 0x200000) != 0 )
+    if ( (game2->Flags_ROOM_0_174[0] & 0x200000) != 0 )
     {
-      v56->Flags_ROOM_0_174[0] |= 0x400000u;
-      v56 = pG;
+      game2->Flags_ROOM_0_174[0] |= 0x400000u;
+      game2 = pG;
     }
   }
-  v59 = g_R30f_work->objBullPtr_4;
-  if ( v59->r_no_0_FC == 7 )
+  objBullPtr22 = g_R30f_work->objBullPtr_4;
+  if ( objBullPtr22->r_no_0_FC == 7 )
   {
-    MoveFrameToLift = cObjBull::getMoveFrameToLift(v59);
-    v56 = pG;
+    MoveFrameToLift = cObjBull::getMoveFrameToLift(objBullPtr22);
+    game2 = pG;
     v143 = pG->deltaTime_70 + 1.0;
     if ( v143 > (double)*MoveFrameToLift )
     {
-      v144 = 1.0 - pG->deltaTime_70;
-      if ( v144 < (double)*MoveFrameToLift )
+      deltaTime25 = 1.0 - pG->deltaTime_70;
+      if ( deltaTime25 < (double)*MoveFrameToLift )
       {
         cSatMgr::destroy(&SatMgr, g_R30f_work->satPtr_4A0);
         g_R30f_work->satPtr_4A8 = cSatMgr::create(
@@ -2650,39 +2646,39 @@ void __cdecl R30fMain()
                                     &vecZero,
                                     &vecZero,
                                     5u);
-        v56 = pG;
+        game2 = pG;
       }
     }
   }
-  v61 = g_R30f_work->objBullPtr_4;
-  if ( v61->r_no_0_FC == 7 )
+  objBullPtr23 = g_R30f_work->objBullPtr_4;
+  if ( objBullPtr23->r_no_0_FC == 7 )
   {
-    v62 = cObjBull::getMoveFrameToLift(v61);
-    v56 = pG;
+    moveFrameToLift = cObjBull::getMoveFrameToLift(objBullPtr23);
+    game2 = pG;
     v145 = pG->deltaTime_70 + 150.0;
-    if ( v145 > (double)*v62 )
+    if ( v145 > (double)*moveFrameToLift )
     {
-      v146 = 150.0 - pG->deltaTime_70;
-      if ( v146 < (double)*v62 )
+      deltaTime26 = 150.0 - pG->deltaTime_70;
+      if ( deltaTime26 < (double)*moveFrameToLift )
       {
         setArea4();
         SceAtSetEnable(0xEu, 0);
         SceAtSetEnable(0x14u, 0);
         SceAtSetEnable(0x13u, 0);
-        v56 = pG;
+        game2 = pG;
       }
     }
   }
-  v63 = g_R30f_work->objBullPtr_4;
-  if ( v63->r_no_0_FC == 7 )
+  objBullPtr24 = g_R30f_work->objBullPtr_4;
+  if ( objBullPtr24->r_no_0_FC == 7 )
   {
-    v64 = cObjBull::getMoveFrameToLift(v63);
-    v56 = pG;
+    moveFrameToLift2 = cObjBull::getMoveFrameToLift(objBullPtr24);
+    game2 = pG;
     v147 = pG->deltaTime_70 + 1.0;
-    if ( v147 > (double)*v64 )
+    if ( v147 > (double)*moveFrameToLift2 )
     {
-      v148 = 1.0 - pG->deltaTime_70;
-      if ( v148 < (double)*v64 )
+      deltaTime27 = 1.0 - pG->deltaTime_70;
+      if ( deltaTime27 < (double)*moveFrameToLift2 )
       {
         if ( SceCountEmAlive(0x10, 0x20) < 0xA )
           cEmWrap::setEm(&g_R30f_work->emWraps_8[9], 0x81u, 6, 0, 1, 1);
@@ -2698,70 +2694,70 @@ void __cdecl R30fMain()
         cEmWrap::getPtr(&g_R30f_work->emWraps_8[0x2A]);
         em_destroy_area(5u);
         em_destroy();
-        v56 = pG;
+        game2 = pG;
       }
     }
   }
-  v65 = g_R30f_work->objBullPtr_4;
-  if ( v65->r_no_0_FC == 7 )
+  objBullPtr25 = g_R30f_work->objBullPtr_4;
+  if ( objBullPtr25->r_no_0_FC == 7 )
   {
-    v66 = cObjBull::getMoveFrameToLift(v65);
-    v56 = pG;
+    moveFrameToLift3 = cObjBull::getMoveFrameToLift(objBullPtr25);
+    game2 = pG;
     v149 = pG->deltaTime_70 + 320.0;
-    if ( v149 > (double)*v66 )
+    if ( v149 > (double)*moveFrameToLift3 )
     {
-      v150 = 320.0 - pG->deltaTime_70;
-      if ( v150 < (double)*v66 )
+      deltaTime28 = 320.0 - pG->deltaTime_70;
+      if ( deltaTime28 < (double)*moveFrameToLift3 )
       {
         cEmWrap::setFlag(&g_R30f_work->emWraps_8[0xA], 1);
-        v56 = pG;
+        game2 = pG;
       }
     }
   }
-  v67 = g_R30f_work->objBullPtr_4;
-  if ( v67->r_no_0_FC == 7 )
+  objBullPtr26 = g_R30f_work->objBullPtr_4;
+  if ( objBullPtr26->r_no_0_FC == 7 )
   {
-    v68 = cObjBull::getMoveFrameToLift(v67);
-    v56 = pG;
+    moveFrameToLift4 = cObjBull::getMoveFrameToLift(objBullPtr26);
+    game2 = pG;
     v151 = pG->deltaTime_70 + 450.0;
-    if ( v151 > (double)*v68 )
+    if ( v151 > (double)*moveFrameToLift4 )
     {
-      v152 = 450.0 - pG->deltaTime_70;
-      if ( v152 < (double)*v68 )
+      deltaTime29 = 450.0 - pG->deltaTime_70;
+      if ( deltaTime29 < (double)*moveFrameToLift4 )
       {
         cEmWrap::setFlag(&g_R30f_work->emWraps_8[9], 1);
-        v56 = pG;
+        game2 = pG;
       }
     }
   }
-  v69 = g_R30f_work->objBullPtr_4;
-  if ( v69->r_no_0_FC == 7 )
+  objBullPtr27 = g_R30f_work->objBullPtr_4;
+  if ( objBullPtr27->r_no_0_FC == 7 )
   {
-    v70 = cObjBull::getMoveFrameToLift(v69);
-    v56 = pG;
+    moveFrameToLift5 = cObjBull::getMoveFrameToLift(objBullPtr27);
+    game2 = pG;
     v153 = pG->deltaTime_70 + 600.0;
-    if ( v153 > (double)*v70 )
+    if ( v153 > (double)*moveFrameToLift5 )
     {
-      v154 = 600.0 - pG->deltaTime_70;
-      if ( v154 < (double)*v70 )
+      deltaTime30 = 600.0 - pG->deltaTime_70;
+      if ( deltaTime30 < (double)*moveFrameToLift5 )
       {
         if ( SceCountEmAlive(0x10, 0x20) < 0xA )
           cEmWrap::setEm(&g_R30f_work->emWraps_8[0x10], 0x88u, 6, 0, 1, 1);
         cEmWrap::getPtr(&g_R30f_work->emWraps_8[0x10]);
-        v56 = pG;
+        game2 = pG;
       }
     }
   }
-  v71 = g_R30f_work->objBullPtr_4;
-  if ( v71->r_no_0_FC == 7 )
+  objBullPtr28 = g_R30f_work->objBullPtr_4;
+  if ( objBullPtr28->r_no_0_FC == 7 )
   {
-    v72 = cObjBull::getMoveFrameToLift(v71);
-    v56 = pG;
+    moveFrameToLift6 = cObjBull::getMoveFrameToLift(objBullPtr28);
+    game2 = pG;
     v155 = pG->deltaTime_70 + 620.0;
-    if ( v155 > (double)*v72 )
+    if ( v155 > (double)*moveFrameToLift6 )
     {
-      v156 = 620.0 - pG->deltaTime_70;
-      if ( v156 < (double)*v72 )
+      deltaTime31 = 620.0 - pG->deltaTime_70;
+      if ( deltaTime31 < (double)*moveFrameToLift6 )
       {
         if ( SceCountEmAlive(0x10, 0x20) < 0xA )
           cEmWrap::setEm(&g_R30f_work->emWraps_8[0x11], 0x89u, 6, 0, 1, 1);
@@ -2769,62 +2765,62 @@ void __cdecl R30fMain()
         if ( SceCountEmAlive(0x10, 0x20) < 0xA )
           cEmWrap::setEm(&g_R30f_work->emWraps_8[0x17], 0x8Fu, 6, 0, 1, 1);
         cEmWrap::getPtr(&g_R30f_work->emWraps_8[0x17]);
-        v56 = pG;
+        game2 = pG;
       }
     }
   }
-  v73 = g_R30f_work->objBullPtr_4;
-  if ( v73->r_no_0_FC == 7 )
+  objBullPtr29 = g_R30f_work->objBullPtr_4;
+  if ( objBullPtr29->r_no_0_FC == 7 )
   {
-    v74 = cObjBull::getMoveFrameToLift(v73);
-    v56 = pG;
+    moveFrameToLift7 = cObjBull::getMoveFrameToLift(objBullPtr29);
+    game2 = pG;
     v157 = pG->deltaTime_70 + 660.0;
-    if ( v157 > (double)*v74 )
+    if ( v157 > (double)*moveFrameToLift7 )
     {
-      v158 = 660.0 - pG->deltaTime_70;
-      if ( v158 < (double)*v74 )
+      deltaTime32 = 660.0 - pG->deltaTime_70;
+      if ( deltaTime32 < (double)*moveFrameToLift7 )
       {
         if ( SceCountEmAlive(0x10, 0x20) < 0xA )
           cEmWrap::setEm(&g_R30f_work->emWraps_8[0x27], 0x9Fu, 6, 0, 1, 1);
         cEmWrap::getPtr(&g_R30f_work->emWraps_8[0x27]);
-        v56 = pG;
+        game2 = pG;
         if ( pG->dynamicDifficultyLevel_4F98 > 5u )
         {
           if ( SceCountEmAlive(0x10, 0x20) < 0xA )
             cEmWrap::setEm(&g_R30f_work->emWraps_8[0x20], 0x98u, 6, 0, 1, 1);
           cEmWrap::getPtr(&g_R30f_work->emWraps_8[0x20]);
-          v56 = pG;
+          game2 = pG;
         }
       }
     }
   }
-  v75 = g_R30f_work->objBullPtr_4;
-  if ( v75->r_no_0_FC == 8 )
+  objBullPtr30 = g_R30f_work->objBullPtr_4;
+  if ( objBullPtr30->r_no_0_FC == 8 )
   {
-    v76 = cObjBull::getMoveFrameToLift(v75);
-    v56 = pG;
+    moveFrameToLift8 = cObjBull::getMoveFrameToLift(objBullPtr30);
+    game2 = pG;
     v159 = pG->deltaTime_70 + 1.0;
-    if ( v159 > (double)*v76 )
+    if ( v159 > (double)*moveFrameToLift8 )
     {
-      v160 = 1.0 - pG->deltaTime_70;
-      if ( v160 < (double)*v76 )
+      deltaTime33 = 1.0 - pG->deltaTime_70;
+      if ( deltaTime33 < (double)*moveFrameToLift8 )
       {
         cEmWrap::setFlag(&g_R30f_work->emWraps_8[0x28], 1);
         cEmWrap::setFlag(&g_R30f_work->emWraps_8[0x2A], 1);
-        v56 = pG;
+        game2 = pG;
       }
     }
   }
-  v77 = g_R30f_work->objBullPtr_4;
-  if ( v77->r_no_0_FC == 9 )
+  objBullPtr31 = g_R30f_work->objBullPtr_4;
+  if ( objBullPtr31->r_no_0_FC == 9 )
   {
-    v78 = cObjBull::getMoveFrameToLift(v77);
-    v56 = pG;
+    moveFrameToLift9 = cObjBull::getMoveFrameToLift(objBullPtr31);
+    game2 = pG;
     v161 = pG->deltaTime_70 + 1.0;
-    if ( v161 > (double)*v78 )
+    if ( v161 > (double)*moveFrameToLift9 )
     {
-      v162 = 1.0 - pG->deltaTime_70;
-      if ( v162 < (double)*v78 )
+      deltaTime34 = 1.0 - pG->deltaTime_70;
+      if ( deltaTime34 < (double)*moveFrameToLift9 )
       {
         if ( pG->dynamicDifficultyLevel_4F98 > 8u )
         {
@@ -2835,105 +2831,105 @@ void __cdecl R30fMain()
         if ( SceCountEmAlive(0x10, 0x20) < 0xA )
           cEmWrap::setEm(&g_R30f_work->emWraps_8[0x2C], 0xA4u, 6, 0, 1, 1);
         cEmWrap::getPtr(&g_R30f_work->emWraps_8[0x2C]);
-        v56 = pG;
+        game2 = pG;
         if ( pG->dynamicDifficultyLevel_4F98 > 6u )
         {
           if ( SceCountEmAlive(0x10, 0x20) < 0xA )
             cEmWrap::setEm(&g_R30f_work->emWraps_8[0x34], 0xACu, 6, 0, 1, 1);
           cEmWrap::getPtr(&g_R30f_work->emWraps_8[0x34]);
-          v56 = pG;
+          game2 = pG;
         }
-        if ( v56->dynamicDifficultyLevel_4F98 > 4u )
+        if ( game2->dynamicDifficultyLevel_4F98 > 4u )
         {
           if ( SceCountEmAlive(0x10, 0x20) < 0xA )
             cEmWrap::setEm(&g_R30f_work->emWraps_8[0x33], 0xABu, 6, 0, 1, 1);
           cEmWrap::getPtr(&g_R30f_work->emWraps_8[0x33]);
-          v56 = pG;
+          game2 = pG;
         }
       }
     }
   }
-  v79 = g_R30f_work->objBullPtr_4;
-  if ( v79->r_no_0_FC == 9 )
+  objBullPtr32 = g_R30f_work->objBullPtr_4;
+  if ( objBullPtr32->r_no_0_FC == 9 )
   {
-    v80 = cObjBull::getMoveFrameToLift(v79);
-    v56 = pG;
+    moveFrameToLift10 = cObjBull::getMoveFrameToLift(objBullPtr32);
+    game2 = pG;
     v163 = pG->deltaTime_70 + 200.0;
-    if ( v163 > (double)*v80 )
+    if ( v163 > (double)*moveFrameToLift10 )
     {
-      v164 = 200.0 - pG->deltaTime_70;
-      if ( v164 < (double)*v80 )
+      deltaTime35 = 200.0 - pG->deltaTime_70;
+      if ( deltaTime35 < (double)*moveFrameToLift10 )
       {
         setArea5();
-        v56 = pG;
+        game2 = pG;
       }
     }
   }
-  if ( v56->dynamicDifficultyLevel_4F98 > 8u )
+  if ( game2->dynamicDifficultyLevel_4F98 > 8u )
   {
-    v81 = g_R30f_work->objBullPtr_4;
-    if ( v81->r_no_0_FC == 9 )
+    objBullPtr33 = g_R30f_work->objBullPtr_4;
+    if ( objBullPtr33->r_no_0_FC == 9 )
     {
-      v82 = cObjBull::getMoveFrameToLift(v81);
-      if ( FixedFrame::operator==(v82, 0x50) )
+      moveFrameToLift11 = cObjBull::getMoveFrameToLift(objBullPtr33);
+      if ( FixedFrame::operator==(moveFrameToLift11, 0x50) )
         cEmWrap::setFlag(&g_R30f_work->emWraps_8[0x2B], 1);
-      v56 = pG;
+      game2 = pG;
     }
   }
-  v83 = g_R30f_work->objBullPtr_4;
-  if ( v83->r_no_0_FC == 9 )
+  objBullPtr34 = g_R30f_work->objBullPtr_4;
+  if ( objBullPtr34->r_no_0_FC == 9 )
   {
-    v84 = cObjBull::getMoveFrameToLift(v83);
-    v56 = pG;
+    moveFrameToLift12 = cObjBull::getMoveFrameToLift(objBullPtr34);
+    game2 = pG;
     v165 = pG->deltaTime_70 + 170.0;
-    if ( v165 > (double)*v84 )
+    if ( v165 > (double)*moveFrameToLift12 )
     {
-      v166 = 170.0 - pG->deltaTime_70;
-      if ( v166 < (double)*v84 )
+      deltaTime36 = 170.0 - pG->deltaTime_70;
+      if ( deltaTime36 < (double)*moveFrameToLift12 )
       {
         cEmWrap::setFlag(&g_R30f_work->emWraps_8[0x2C], 1);
-        v56 = pG;
+        game2 = pG;
       }
     }
   }
-  v85 = g_R30f_work->objBullPtr_4;
-  if ( v85->r_no_0_FC == 9 )
+  objBullPtr35 = g_R30f_work->objBullPtr_4;
+  if ( objBullPtr35->r_no_0_FC == 9 )
   {
-    v86 = cObjBull::getMoveFrameToLift(v85);
-    v56 = pG;
+    moveFrameToLift13 = cObjBull::getMoveFrameToLift(objBullPtr35);
+    game2 = pG;
     v167 = pG->deltaTime_70 + 110.0;
-    if ( v167 > (double)*v86 )
+    if ( v167 > (double)*moveFrameToLift13 )
     {
-      v168 = 110.0 - pG->deltaTime_70;
-      if ( v168 < (double)*v86 && pG->dynamicDifficultyLevel_4F98 > 6u )
+      deltaTime37 = 110.0 - pG->deltaTime_70;
+      if ( deltaTime37 < (double)*moveFrameToLift13 && pG->dynamicDifficultyLevel_4F98 > 6u )
       {
         cEmWrap::setFlag(&g_R30f_work->emWraps_8[0x34], 1);
-        v56 = pG;
+        game2 = pG;
       }
     }
   }
-  if ( v56->dynamicDifficultyLevel_4F98 > 4u )
+  if ( game2->dynamicDifficultyLevel_4F98 > 4u )
   {
-    v87 = g_R30f_work->objBullPtr_4;
-    if ( v87->r_no_0_FC == 9 )
+    objBullPtr36 = g_R30f_work->objBullPtr_4;
+    if ( objBullPtr36->r_no_0_FC == 9 )
     {
-      v88 = cObjBull::getMoveFrameToLift(v87);
-      if ( FixedFrame::operator==(v88, 0xD2) )
+      moveFrameToLift14 = cObjBull::getMoveFrameToLift(objBullPtr36);
+      if ( FixedFrame::operator==(moveFrameToLift14, 0xD2) )
         cEmWrap::setFlag(&g_R30f_work->emWraps_8[0x33], 1);
     }
   }
-  v89 = g_R30f_work->objBullPtr_4;
-  if ( v89->r_no_0_FC == 9 )
-    cObjBull::getMoveFrameToLift(v89);
-  v90 = g_R30f_work->objBullPtr_4;
-  if ( v90->r_no_0_FC == 9 )
+  objBullPtr37 = g_R30f_work->objBullPtr_4;
+  if ( objBullPtr37->r_no_0_FC == 9 )
+    cObjBull::getMoveFrameToLift(objBullPtr37);
+  objBullPtr38 = g_R30f_work->objBullPtr_4;
+  if ( objBullPtr38->r_no_0_FC == 9 )
   {
-    v91 = cObjBull::getMoveFrameToLift(v90);
+    moveFrameToLift15 = cObjBull::getMoveFrameToLift(objBullPtr38);
     v169 = pG->deltaTime_70 + 500.0;
-    if ( v169 > (double)*v91 )
+    if ( v169 > (double)*moveFrameToLift15 )
     {
-      v170 = 500.0 - pG->deltaTime_70;
-      if ( v170 < (double)*v91 && pG->dynamicDifficultyLevel_4F98 > 2u )
+      deltaTime38 = 500.0 - pG->deltaTime_70;
+      if ( deltaTime38 < (double)*moveFrameToLift15 && pG->dynamicDifficultyLevel_4F98 > 2u )
       {
         if ( SceCountEmAlive(0x10, 0x20) < 0xA )
           cEmWrap::setEm(&g_R30f_work->emWraps_8[0x36], 0xAEu, 6, 0, 1, 1);
@@ -2941,17 +2937,17 @@ void __cdecl R30fMain()
       }
     }
   }
-  v92 = g_R30f_work->objBullPtr_4;
-  if ( v92->r_no_0_FC == 4 )
-    cObjBull::getMoveFrameToLift(v92);
-  v93 = g_R30f_work->objBullPtr_4;
-  if ( v93->r_no_0_FC == 4 && *cObjBull::getMoveFrameToLift(v93) >= 769.0 && (pG->Flags_ROOM_0_174[0] & 0x40000) == 0 )
+  objBullPtr39 = g_R30f_work->objBullPtr_4;
+  if ( objBullPtr39->r_no_0_FC == 4 )
+    cObjBull::getMoveFrameToLift(objBullPtr39);
+  objBullPtr40 = g_R30f_work->objBullPtr_4;
+  if ( objBullPtr40->r_no_0_FC == 4 && *cObjBull::getMoveFrameToLift(objBullPtr40) >= 769.0 && (pG->Flags_ROOM_0_174[0] & 0x40000) == 0 )
   {
     pG->Flags_ROOM_0_174[0] |= 0x40000u;
     SceExec(0x14u, track_move, 0, 0, SCE_PRIO_2, 0);
   }
-  v94 = g_R30f_work->objBullPtr_4;
-  if ( v94->r_no_0_FC == 4 && *cObjBull::getMoveFrameToLift(v94) >= 1459.0 && (pG->Flags_ROOM_0_174[0] & 0x20000) == 0 )
+  objBullPtr41 = g_R30f_work->objBullPtr_4;
+  if ( objBullPtr41->r_no_0_FC == 4 && *cObjBull::getMoveFrameToLift(objBullPtr41) >= 1459.0 && (pG->Flags_ROOM_0_174[0] & 0x20000) == 0 )
   {
     pG->Flags_ROOM_0_174[0] |= 0x20000u;
     SceExec(0x14u, track_move, 0, 0, SCE_PRIO_2, 0);
@@ -2967,27 +2963,26 @@ void __cdecl R30fMain()
 //======================================================================
 void adjust_func(void)
 {
-  cObjScr *ObjPtr; // eax
-  R30F_WORK_mb *v1; // eax
-  Vec v2; // [esp-Ch] [ebp-1Ch]
+  cObjScr *ObjPtr;
+  R30F_WORK_mb *r30fWork;
+  Vec add;
 
-  v2.x = 0.0;
-  v2.y = 0.0;
-  v2.z = 0.0;
-  adjust_add_set(v2);
+  add.x = 0.0;
+  add.y = 0.0;
+  add.z = 0.0;
+  adjust_add_set(add);
   if ( (pG->Flags_ROOM_0_174[0] & 0x400000) == 0 )
   {
     ObjPtr = SmdGetObjPtr(0x1E);
     ObjPtr->be_flag_4 |= 0x20u;
     PSVECSubtract(&g_R30f_work->objBullPtr_4->childParts_F4->pos_94, &g_R30f_work->field_4EC, &g_R30f_work->field_500);
     setLiftMoveAdd(&g_R30f_work->field_500);
-    v1 = g_R30f_work;
+    r30fWork = g_R30f_work;
     g_R30f_work->field_500.y = g_R30f_work->field_500.y * flt_820414;
-    adjust_add_set(v1->field_500);
+    adjust_add_set(r30fWork->field_500);
     g_R30f_work->field_4EC = g_R30f_work->objBullPtr_4->childParts_F4->pos_94;
   }
 }
-// 820414: using guessed type float flt_820414;
 
 //======================================================================
 // R30f_ride
@@ -2995,59 +2990,59 @@ void adjust_func(void)
 // 1.1.0 FO: 0x0041F690 | RVA: 0x00420290 | VA: 0x00820290 | code: same
 // address taken by: R30fInit
 //======================================================================
-void __cdecl __noreturn R30f_ride()
+void R30f_ride()
 {
-  cPlayer *v0; // esi
-  cPlayer *v1; // edi
-  cSubChar *v2; // edi
-  uint32_t *pRoom_40; // edx
-  uint32_t v4; // edx
-  int v5; // esi
-  cObjBull *objBullPtr_4; // ecx
-  float *MoveFrameToLift; // ecx
-  cObjBull *v8; // ecx
-  float *v9; // ecx
-  cObjBull *v10; // ecx
-  float *v11; // ecx
-  cObjBull *v12; // ecx
-  float *v13; // ecx
-  cObjBull *v14; // ecx
-  float *v15; // ecx
-  cObjBull *v16; // ecx
-  float *v17; // ecx
-  cObjBull *v18; // ecx
-  float *v19; // ecx
-  cObjBull *v20; // ecx
-  float *v21; // ecx
-  cObjBull *v22; // ecx
-  float *v23; // ecx
-  Vec v24; // [esp+Ch] [ebp-7Ch]
-  int v25; // [esp+24h] [ebp-64h]
-  uint32_t ctr[2]; // [esp+28h] [ebp-60h]
-  float ctr_4; // [esp+2Ch] [ebp-5Ch]
-  float ctr_4a; // [esp+2Ch] [ebp-5Ch]
-  float ctr_4b; // [esp+2Ch] [ebp-5Ch]
-  float ctr_4c; // [esp+2Ch] [ebp-5Ch]
-  float ctr_4d; // [esp+2Ch] [ebp-5Ch]
-  float ctr_4e; // [esp+2Ch] [ebp-5Ch]
-  float ctr_4f; // [esp+2Ch] [ebp-5Ch]
-  float ctr_4g; // [esp+2Ch] [ebp-5Ch]
-  float ctr_4h; // [esp+2Ch] [ebp-5Ch]
-  float ctr_4i; // [esp+2Ch] [ebp-5Ch]
-  float ctr_4j; // [esp+2Ch] [ebp-5Ch]
-  float ctr_4k; // [esp+2Ch] [ebp-5Ch]
-  float ctr_4l; // [esp+2Ch] [ebp-5Ch]
-  float ctr_4m; // [esp+2Ch] [ebp-5Ch]
-  float ctr_4n; // [esp+2Ch] [ebp-5Ch]
-  float ctr_4o; // [esp+2Ch] [ebp-5Ch]
-  float ctr_4p; // [esp+2Ch] [ebp-5Ch]
-  float ctr_4q; // [esp+2Ch] [ebp-5Ch]
-  Vec ang; // [esp+30h] [ebp-58h] BYREF
-  Vec a; // [esp+3Ch] [ebp-4Ch] BYREF
-  Vec b; // [esp+48h] [ebp-40h] BYREF
-  float m[3][4]; // [esp+54h] [ebp-34h] BYREF
+  cPlayer *player;
+  cPlayer *player2;
+  cSubChar *partner;
+  uint32_t *pRoom;
+  uint32_t v4;
+  int v5;
+  cObjBull *objBullPtr;
+  float *MoveFrameToLift;
+  cObjBull *objBullPtr2;
+  float *moveFrameToLift;
+  cObjBull *objBullPtr3;
+  float *moveFrameToLift2;
+  cObjBull *objBullPtr4;
+  float *moveFrameToLift3;
+  cObjBull *objBullPtr5;
+  float *moveFrameToLift4;
+  cObjBull *objBullPtr6;
+  float *moveFrameToLift5;
+  cObjBull *objBullPtr7;
+  float *moveFrameToLift6;
+  cObjBull *objBullPtr8;
+  float *moveFrameToLift7;
+  cObjBull *objBullPtr9;
+  float *moveFrameToLift8;
+  Vec add;
+  int v25;
+  uint32_t ctr[2];
+  float ctr_4;
+  float ctr_4a;
+  float ctr_4b;
+  float ctr_4c;
+  float ctr_4d;
+  float ctr_4e;
+  float ctr_4f;
+  float ctr_4g;
+  float ctr_4h;
+  float ctr_4i;
+  float ctr_4j;
+  float ctr_4k;
+  float ctr_4l;
+  float ctr_4m;
+  float ctr_4n;
+  float ctr_4o;
+  float ctr_4p;
+  float ctr_4q;
+  Vec ang;
+  Vec a;
+  Vec b;
+  float m[3][4];
 
-  v0 = pPL;
+  player = pPL;
   pG->Flags_SCENARIO_0_52CC[0] |= SCF_NO_ASHLEY_DIST_CK;
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x40000000) != 0 )
   {
@@ -3061,8 +3056,8 @@ void __cdecl __noreturn R30f_ride()
     SceEventStart(0);
     SndStrReq(1, 0xE6, 0x80000003, 0, 0, 0.0);
     g_R30f_work->objBullPtr_4->setNoSuspend(g_R30f_work->objBullPtr_4, 1);
-    v0->setRightHand(v0, 1);
-    cPlWep::setTrans(v0->Wep_7D8, 0, 0);
+    player->setRightHand(player, 1);
+    cPlWep::setTrans(player->Wep_7D8, 0, 0);
     PlSetHand(1u, 0);
     SubCharCtrl(SCC_AUX_MOT, 0);
     a = g_R30f_work->objBullPtr_4->childParts_F4->pos_94;
@@ -3073,14 +3068,14 @@ void __cdecl __noreturn R30f_ride()
     PSMTXRotRad(m, 0x79, ang.y);
     PSMTXMultVec(m, &b, &b);
     PSVECAdd(&a, &b, &b);
-    v1 = pPL;
+    player2 = pPL;
     cModel::setPos(pPL, &b);
-    cModel::setAng(v1, &ang);
+    cModel::setAng(player2, &ang);
     if ( pSUB )
     {
-      v2 = pSUB;
+      partner = pSUB;
       cModel::setPos(pSUB, &a);
-      cModel::setAng(v2, &ang);
+      cModel::setAng(partner, &ang);
     }
     pPL->setNoSuspend(pPL, 1);
     if ( pSUB )
@@ -3096,11 +3091,11 @@ void __cdecl __noreturn R30f_ride()
       0);
     if ( pSUB )
     {
-      pRoom_40 = pG->pRoom_40;
+      pRoom = pG->pRoom_40;
       if ( pG->plCostume_4FC9 == 2 )
-        v4 = pRoom_40[0x44];
+        v4 = pRoom[0x44];
       else
-        v4 = pRoom_40[0x28];
+        v4 = pRoom[0x28];
       MotionSetCore(
         pSUB,
         &pSUB->Motion_1D8,
@@ -3111,7 +3106,7 @@ void __cdecl __noreturn R30f_ride()
         0.0,
         0);
     }
-    *(_QWORD *)ctr = (__int64)MotionGetMaxFrame(&pPL->Motion_1D8);
+    *(uint64_t *)ctr = (int64_t)MotionGetMaxFrame(&pPL->Motion_1D8);
     SceSleep(ctr[0]);
     pPL->setNoSuspend(pPL, 0);
     if ( pSUB )
@@ -3119,8 +3114,8 @@ void __cdecl __noreturn R30f_ride()
     g_R30f_work->objBullPtr_4->setNoSuspend(g_R30f_work->objBullPtr_4, 0);
     SceEventEnd(0);
     PlSetHand(0, 0);
-    v0->setRightHand(v0, 1);
-    cPlWep::setTrans(v0->Wep_7D8, 1, 0);
+    player->setRightHand(player, 1);
+    cPlWep::setTrans(player->Wep_7D8, 1, 0);
   }
   pG->Flags_ROOM_0_174[0] |= 0x2000000u;
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x40000000) != 0
@@ -3140,10 +3135,10 @@ void __cdecl __noreturn R30f_ride()
   v25 = 0;
   while ( 1 )
   {
-    objBullPtr_4 = g_R30f_work->objBullPtr_4;
-    if ( objBullPtr_4->r_no_0_FC == 1 )
+    objBullPtr = g_R30f_work->objBullPtr_4;
+    if ( objBullPtr->r_no_0_FC == 1 )
     {
-      MoveFrameToLift = cObjBull::getMoveFrameToLift(objBullPtr_4);
+      MoveFrameToLift = cObjBull::getMoveFrameToLift(objBullPtr);
       ctr_4 = pG->deltaTime_70 + 1.0;
       if ( ctr_4 > (double)*MoveFrameToLift )
       {
@@ -3155,30 +3150,30 @@ void __cdecl __noreturn R30f_ride()
         }
       }
     }
-    v8 = g_R30f_work->objBullPtr_4;
-    if ( v8->r_no_0_FC == 3 )
+    objBullPtr2 = g_R30f_work->objBullPtr_4;
+    if ( objBullPtr2->r_no_0_FC == 3 )
     {
-      v9 = cObjBull::getMoveFrameToLift(v8);
+      moveFrameToLift = cObjBull::getMoveFrameToLift(objBullPtr2);
       ctr_4b = pG->deltaTime_70 + 1.0;
-      if ( ctr_4b > (double)*v9 )
+      if ( ctr_4b > (double)*moveFrameToLift )
       {
         ctr_4c = 1.0 - pG->deltaTime_70;
-        if ( ctr_4c < (double)*v9 )
+        if ( ctr_4c < (double)*moveFrameToLift )
         {
           if ( pSUB )
             SndCall(6u, 0x1Fu, &pSUB->pos_94, 0, 0, 0);
         }
       }
     }
-    v10 = g_R30f_work->objBullPtr_4;
-    if ( v10->r_no_0_FC == 3 )
+    objBullPtr3 = g_R30f_work->objBullPtr_4;
+    if ( objBullPtr3->r_no_0_FC == 3 )
     {
-      v11 = cObjBull::getMoveFrameToLift(v10);
+      moveFrameToLift2 = cObjBull::getMoveFrameToLift(objBullPtr3);
       ctr_4d = pG->deltaTime_70 + 53.0;
-      if ( ctr_4d > (double)*v11 )
+      if ( ctr_4d > (double)*moveFrameToLift2 )
       {
         ctr_4e = 53.0 - pG->deltaTime_70;
-        if ( ctr_4e < (double)*v11 )
+        if ( ctr_4e < (double)*moveFrameToLift2 )
         {
           if ( g_R30f_work->field_4F8 <= 1 )
           {
@@ -3190,45 +3185,45 @@ void __cdecl __noreturn R30f_ride()
         }
       }
     }
-    v12 = g_R30f_work->objBullPtr_4;
-    if ( v12->r_no_0_FC == 8 )
+    objBullPtr4 = g_R30f_work->objBullPtr_4;
+    if ( objBullPtr4->r_no_0_FC == 8 )
     {
-      v13 = cObjBull::getMoveFrameToLift(v12);
+      moveFrameToLift3 = cObjBull::getMoveFrameToLift(objBullPtr4);
       ctr_4f = pG->deltaTime_70 + 1.0;
-      if ( ctr_4f > (double)*v13 )
+      if ( ctr_4f > (double)*moveFrameToLift3 )
       {
         ctr_4g = 1.0 - pG->deltaTime_70;
-        if ( ctr_4g < (double)*v13 )
+        if ( ctr_4g < (double)*moveFrameToLift3 )
         {
           if ( pSUB )
             SndCall(6u, 0x1Fu, &pSUB->pos_94, 0, 0, 0);
         }
       }
     }
-    v14 = g_R30f_work->objBullPtr_4;
-    if ( v14->r_no_0_FC == 0xA )
+    objBullPtr5 = g_R30f_work->objBullPtr_4;
+    if ( objBullPtr5->r_no_0_FC == 0xA )
     {
-      v15 = cObjBull::getMoveFrameToLift(v14);
+      moveFrameToLift4 = cObjBull::getMoveFrameToLift(objBullPtr5);
       ctr_4h = pG->deltaTime_70 + 1.0;
-      if ( ctr_4h > (double)*v15 )
+      if ( ctr_4h > (double)*moveFrameToLift4 )
       {
         ctr_4i = 1.0 - pG->deltaTime_70;
-        if ( ctr_4i < (double)*v15 )
+        if ( ctr_4i < (double)*moveFrameToLift4 )
         {
           if ( pSUB )
             SndCall(6u, 0x1Fu, &pSUB->pos_94, 0, 0, 0);
         }
       }
     }
-    v16 = g_R30f_work->objBullPtr_4;
-    if ( v16->r_no_0_FC == 0xA )
+    objBullPtr6 = g_R30f_work->objBullPtr_4;
+    if ( objBullPtr6->r_no_0_FC == 0xA )
     {
-      v17 = cObjBull::getMoveFrameToLift(v16);
+      moveFrameToLift5 = cObjBull::getMoveFrameToLift(objBullPtr6);
       ctr_4j = pG->deltaTime_70 + 53.0;
-      if ( ctr_4j > (double)*v17 )
+      if ( ctr_4j > (double)*moveFrameToLift5 )
       {
         ctr_4k = 53.0 - pG->deltaTime_70;
-        if ( ctr_4k < (double)*v17 )
+        if ( ctr_4k < (double)*moveFrameToLift5 )
         {
           if ( g_R30f_work->field_4FC <= 1 )
           {
@@ -3242,43 +3237,43 @@ void __cdecl __noreturn R30f_ride()
     }
     if ( g_R30f_work->healthValue_mb_4D4 <= 0 )
     {
-      v18 = g_R30f_work->objBullPtr_4;
-      if ( v18->r_no_0_FC == 0xB )
+      objBullPtr7 = g_R30f_work->objBullPtr_4;
+      if ( objBullPtr7->r_no_0_FC == 0xB )
       {
-        v19 = cObjBull::getMoveFrameToLift(v18);
+        moveFrameToLift6 = cObjBull::getMoveFrameToLift(objBullPtr7);
         ctr_4l = pG->deltaTime_70 + 220.0;
-        if ( ctr_4l > (double)*v19 )
+        if ( ctr_4l > (double)*moveFrameToLift6 )
         {
           ctr_4m = 220.0 - pG->deltaTime_70;
-          if ( ctr_4m < (double)*v19 )
+          if ( ctr_4m < (double)*moveFrameToLift6 )
           {
             if ( pSUB )
               SndCall(6u, 0x1Fu, &pSUB->pos_94, 0, 0, 0);
           }
         }
       }
-      v20 = g_R30f_work->objBullPtr_4;
-      if ( v20->r_no_0_FC == 0xB )
+      objBullPtr8 = g_R30f_work->objBullPtr_4;
+      if ( objBullPtr8->r_no_0_FC == 0xB )
       {
-        v21 = cObjBull::getMoveFrameToLift(v20);
+        moveFrameToLift7 = cObjBull::getMoveFrameToLift(objBullPtr8);
         ctr_4n = pG->deltaTime_70 + 245.0;
-        if ( ctr_4n > (double)*v21 )
+        if ( ctr_4n > (double)*moveFrameToLift7 )
         {
           ctr_4o = 245.0 - pG->deltaTime_70;
-          if ( ctr_4o < (double)*v21 )
+          if ( ctr_4o < (double)*moveFrameToLift7 )
             SndStrReq(1, 0xEE, 0x80000003, 0, 0, 0.0);
         }
       }
     }
-    v22 = g_R30f_work->objBullPtr_4;
-    if ( v22->r_no_0_FC == 0xB )
+    objBullPtr9 = g_R30f_work->objBullPtr_4;
+    if ( objBullPtr9->r_no_0_FC == 0xB )
     {
-      v23 = cObjBull::getMoveFrameToLift(v22);
+      moveFrameToLift8 = cObjBull::getMoveFrameToLift(objBullPtr9);
       ctr_4p = pG->deltaTime_70 + 320.0;
-      if ( ctr_4p > (double)*v23 )
+      if ( ctr_4p > (double)*moveFrameToLift8 )
       {
         ctr_4q = 320.0 - pG->deltaTime_70;
-        if ( ctr_4q < (double)*v23 )
+        if ( ctr_4q < (double)*moveFrameToLift8 )
           SceAtExecute(0);
       }
     }
@@ -3319,10 +3314,10 @@ void __cdecl __noreturn R30f_ride()
       b.x = 0.0;
       b.y = 0.0;
       b.z = 0.0;
-      v24.x = 0.0;
-      v24.y = 0.0;
-      v24.z = 0.0;
-      adjust_add_set(v24);
+      add.x = 0.0;
+      add.y = 0.0;
+      add.z = 0.0;
+      adjust_add_set(add);
     }
     if ( cObjBull::ckTruckGo(g_R30f_work->objBullPtr_4) )
     {
@@ -3344,31 +3339,31 @@ void __cdecl __noreturn R30f_ride()
 // 1.1.0 FO: 0x00420360 | RVA: 0x00420F60 | VA: 0x00820F60 | code: same
 // address taken by: prologSt3
 //======================================================================
-void __cdecl R30fInit()
+void R30fInit()
 {
-  cObjScr *ObjPtr; // eax
-  uint32_t v1; // esi
-  cObjBull *v2; // eax
-  cModel **p_objBullPtr_4; // esi
-  cObj *v4; // eax
-  Vec v5; // [esp-Ch] [ebp-78h]
-  cEm *ppEm; // [esp+10h] [ebp-5Ch] BYREF
-  Vec pPos; // [esp+14h] [ebp-58h] BYREF
-  Vec pAng; // [esp+20h] [ebp-4Ch] BYREF
-  Vec pos; // [esp+2Ch] [ebp-40h] BYREF
-  uint16_t *mot_tbl[12]; // [esp+38h] [ebp-34h] BYREF
+  cObjScr *ObjPtr;
+  uint32_t no2;
+  cObjBull *objBull;
+  cModel **p_objBullPtr;
+  cObj *obj;
+  Vec add;
+  cEm *ppEm;
+  Vec pPos;
+  Vec pAng;
+  Vec pos;
+  uint16_t *mot_tbl[12];
 
   if ( getRoomEtcDram(0, (cEmBarrel **)&ppEm, 1) )
     cEmMgr::destroy(&EmMgr, ppEm);
-  v5.x = 0.0;
-  v5.y = 0.0;
-  v5.z = 0.0;
-  adjust_add_set(v5);
+  add.x = 0.0;
+  add.y = 0.0;
+  add.z = 0.0;
+  adjust_add_set(add);
   g_R30f_work = (R30F_WORK_mb *)mem_calloc(0x50Cu, 0, 0, 1, 0xDu);
   EmReadSearch(0x1Fu, 0, 0);
   ObjPtr = SmdGetObjPtr(0x1E);
   SceAtSetParent_0(0x17u, ObjPtr, 0);
-  v1 = 0;
+  no2 = 0;
   setArea1();
   g_R30f_work->satPtr_4A0 = cSatMgr::create(
                               &SatMgr,
@@ -3389,7 +3384,7 @@ void __cdecl R30fInit()
   SceAtDataSet_exec(0xFu, SCE_LEVEL_ANY, 0, em_set2, 0, 1u);
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x40000000) != 0 )
   {
-    v1 = 2;
+    no2 = 2;
     setArea2();
     g_R30f_work->field_4B8 = 2;
     SceExec(0x14u, R30f_ride, 0, 0, SCE_PRIO_2, 0);
@@ -3410,15 +3405,15 @@ void __cdecl R30fInit()
   pAng.x = 0.0;
   pAng.y = 0.0;
   pAng.z = 0.0;
-  v2 = SetBull(
+  objBull = SetBull(
          (cModelData *)((char *)pG->pRoom_40 + pG->pRoom_40[0x1F]),
          (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x20],
          &pPos,
          &pAng,
-         v1);
-  p_objBullPtr_4 = &g_R30f_work->objBullPtr_4;
-  g_R30f_work->objBullPtr_4 = v2;
-  if ( v2 )
+         no2);
+  p_objBullPtr = &g_R30f_work->objBullPtr_4;
+  g_R30f_work->objBullPtr_4 = objBull;
+  if ( objBull )
   {
     mot_tbl[0] = (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x21]);
     mot_tbl[1] = (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x22]);
@@ -3432,30 +3427,30 @@ void __cdecl R30fInit()
     mot_tbl[9] = (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x2C]);
     mot_tbl[0xA] = (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x2D]);
     mot_tbl[0xB] = (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x36]);
-    cObjBull::setMotion(v2, mot_tbl);
+    cObjBull::setMotion(objBull, mot_tbl);
     g_R30f_work->objBullPtr_4->setNoSuspend(g_R30f_work->objBullPtr_4, 0);
-    p_objBullPtr_4 = &g_R30f_work->objBullPtr_4;
+    p_objBullPtr = &g_R30f_work->objBullPtr_4;
     if ( !g_R30f_work->objBullPtr_4->Motion_1D8.attachCamera_CC )
     {
-      p_objBullPtr_4 = &g_R30f_work->objBullPtr_4;
-      (*p_objBullPtr_4)->Motion_1D8.attachCamera_CC = (ATTACH_CAMERA *)mem_alloc(0x98u, 0, 0, 1, 0xDu);
+      p_objBullPtr = &g_R30f_work->objBullPtr_4;
+      (*p_objBullPtr)->Motion_1D8.attachCamera_CC = (ATTACH_CAMERA *)mem_alloc(0x98u, 0, 0, 1, 0xDu);
     }
   }
-  EstSet_0(*p_objBullPtr_4, 0xFFFFFFFF, 0, 0, 1u, 0x11u, ESP_CORE_FLAG_NO_DELETE|ESP_CORE_FLAG_NO_SUSPEND, 0, 0, 0);
+  EstSet_0(*p_objBullPtr, 0xFFFFFFFF, 0, 0, 1u, 0x11u, ESP_CORE_FLAG_NO_DELETE|ESP_CORE_FLAG_NO_SUSPEND, 0, 0, 0);
   SceAtDataSet_exec(2u, SCE_LEVEL_ANY, 0, R30f_ride, 0, 1u);
   SceAtDataSet_exec(0xAu, SCE_LEVEL_ANY, 0, r30f_switch, 0, 1u);
   pos.x = 0.0;
   pos.y = 0.0;
   pos.z = 0.0;
-  v4 = SetObjSmd(
+  obj = SetObjSmd(
          (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x30],
          (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x31],
          &pos,
          &pos,
          0x10u,
          1);
-  g_R30f_work->SmdObjPtr_0 = v4;
-  if ( v4 )
+  g_R30f_work->SmdObjPtr_0 = obj;
+  if ( obj )
     g_R30f_work->SmdObjPtr_0->Motion_1D8.attachCamera_CC = (ATTACH_CAMERA *)mem_alloc(0x98u, 0, 0, 1, 0xDu);
   g_R30f_work->satPtr_49C = cSatMgr::create(
                               &SatMgr,
@@ -3477,6 +3472,4 @@ void dynInit_flt_87C354_plusPi_6FFD90()
 {
   flt_87C354 = flt_82041C + 3.141592741012573;
 }
-// 82041C: using guessed type float flt_82041C;
-// 87C354: using guessed type float flt_87C354;
 

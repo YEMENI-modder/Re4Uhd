@@ -20,7 +20,6 @@ void __cdecl R616Init()
 {
   g_R616_work = (int)mem_calloc(1u, 0, 0, 1, 0xDu);
 }
-// 87BC7C: using guessed type int g_R616_work;
 
 //======================================================================
 // dynInit_flt_87BC80_plusPi_6FF280
@@ -33,6 +32,4 @@ void dynInit_flt_87BC80_plusPi_6FF280()
 {
   flt_87BC80 = flt_81E2EC + 3.141592741012573;
 }
-// 81E2EC: using guessed type float flt_81E2EC;
-// 87BC80: using guessed type float flt_87BC80;
 

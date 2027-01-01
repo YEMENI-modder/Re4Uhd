@@ -16,9 +16,9 @@ float flt_87C4B0; // weak | EXE VA 0x00C78C30 (1.1.0: 0x00C7C4B0) VERIFIED
 // 1.1.0 FO: 0x00435660 | RVA: 0x00436260 | VA: 0x00836260 | code: same
 // address taken by: R305Init
 //======================================================================
-void __cdecl r305_RoomExitFunc()
+void r305_RoomExitFunc()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x80000000;
@@ -30,7 +30,7 @@ void __cdecl r305_RoomExitFunc()
 // 1.1.0 FO: 0x00435690 | RVA: 0x00436290 | VA: 0x00836290 | code: same
 // address taken by: R305Init
 //======================================================================
-void __cdecl r305_ItemBoxOpen(int no)
+void r305_ItemBoxOpen(int no)
 {
   switch ( no )
   {
@@ -52,7 +52,7 @@ void __cdecl r305_ItemBoxOpen(int no)
 // 1.1.0 FO: 0x00435700 | RVA: 0x00436300 | VA: 0x00836300 | code: same
 // address taken by: R305Init
 //======================================================================
-void __cdecl r305_ItemBoxOpened(int no)
+void r305_ItemBoxOpened(int no)
 {
   switch ( no )
   {
@@ -73,13 +73,14 @@ void __cdecl r305_ItemBoxOpened(int no)
 // FO: 0x00434560 | RVA: 0x00435160 | VA: 0x00835160 | address: VERIFIED
 // 1.1.0 FO: 0x00435780 | RVA: 0x00436380 | VA: 0x00836380 | code: same
 // called by: R305Init
+// call: __thiscall
 //======================================================================
-void __thiscall cR305Shutter::init(cR305Shutter *this)
+void cR305Shutter::init(cR305Shutter *this)
 {
-  cObjScr *ObjPtr; // eax
-  cObj *SmdObjPtr_4; // eax
-  float z; // eax
-  Vec pPos; // [esp+4h] [ebp-10h] BYREF
+  cObjScr *ObjPtr;
+  cObj *SmdObjPtr;
+  float z;
+  Vec pPos;
 
   pPos.x = 0.0;
   pPos.y = 0.0;
@@ -90,10 +91,10 @@ void __thiscall cR305Shutter::init(cR305Shutter *this)
   if ( ObjPtr )
   {
     ObjPtr->be_flag_4 |= 0x20u;
-    SmdObjPtr_4 = this->SmdObjPtr_4;
-    this->pos_8.x = SmdObjPtr_4->pos_94.x;
-    this->pos_8.y = SmdObjPtr_4->pos_94.y;
-    z = SmdObjPtr_4->pos_94.z;
+    SmdObjPtr = this->SmdObjPtr_4;
+    this->pos_8.x = SmdObjPtr->pos_94.x;
+    this->pos_8.y = SmdObjPtr->pos_94.y;
+    z = SmdObjPtr->pos_94.z;
     this->height_14 = 2700.0;
     this->pos_8.z = z;
     this->satPtr_20 = cSatMgr::create(
@@ -120,18 +121,19 @@ void __thiscall cR305Shutter::init(cR305Shutter *this)
 // FO: 0x00434670 | RVA: 0x00435270 | VA: 0x00835270 | address: VERIFIED
 // 1.1.0 FO: 0x00435890 | RVA: 0x00436490 | VA: 0x00836490 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cR305Shutter::setOpen(cR305Shutter *this)
+void cR305Shutter::setOpen(cR305Shutter *this)
 {
-  uint32_t status_28; // eax
+  uint32_t status;
 
   if ( this->field_1C )
   {
-    status_28 = this->status_28;
-    if ( status_28 != 2 && status_28 != 3 && status_28 != 1 && this->r_no_0 != 1 )
+    status = this->status_28;
+    if ( status != 2 && status != 3 && status != 1 && this->r_no_0 != 1 )
     {
       this->status_28 = 4;
-      *(_WORD *)&this->r_no_0 = 1;
+      *(uint16_t *)&this->r_no_0 = 1;
     }
   }
 }
@@ -141,18 +143,19 @@ void __thiscall cR305Shutter::setOpen(cR305Shutter *this)
 // FO: 0x004346B0 | RVA: 0x004352B0 | VA: 0x008352B0 | address: VERIFIED
 // 1.1.0 FO: 0x004358D0 | RVA: 0x004364D0 | VA: 0x008364D0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cR305Shutter::setClose(cR305Shutter *this)
+void cR305Shutter::setClose(cR305Shutter *this)
 {
-  uint32_t status_28; // eax
+  uint32_t status;
 
   if ( this->field_1C )
   {
-    status_28 = this->status_28;
-    if ( status_28 != 2 && status_28 != 3 && status_28 && this->r_no_0 != 2 )
+    status = this->status_28;
+    if ( status != 2 && status != 3 && status && this->r_no_0 != 2 )
     {
       this->status_28 = 4;
-      *(_WORD *)&this->r_no_0 = 2;
+      *(uint16_t *)&this->r_no_0 = 2;
     }
   }
 }
@@ -162,8 +165,9 @@ void __thiscall cR305Shutter::setClose(cR305Shutter *this)
 // FO: 0x004346F0 | RVA: 0x004352F0 | VA: 0x008352F0 | address: VERIFIED
 // 1.1.0 FO: 0x00435910 | RVA: 0x00436510 | VA: 0x00836510 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-uint32_t __thiscall cR305Shutter::getStatus(cR305Shutter *this)
+uint32_t cR305Shutter::getStatus(cR305Shutter *this)
 {
   if ( this->field_1C )
     return this->status_28;
@@ -177,9 +181,9 @@ uint32_t __thiscall cR305Shutter::getStatus(cR305Shutter *this)
 // 1.1.0 FO: 0x00435930 | RVA: 0x00436530 | VA: 0x00836530 | code: same
 // address taken by: R305Init
 //======================================================================
-void __cdecl r305_GanadoDieCheck()
+void r305_GanadoDieCheck()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
 
   while ( cEmWrap::isActive(g_R305_work->emWrap_0) || cEmWrap::isActive(&g_R305_work->emWrap_0[1]) )
     SceSleep(1u);
@@ -214,32 +218,32 @@ void __cdecl r305_GanadoDieCheck()
 // 1.1.0 FO: 0x00435B20 | RVA: 0x00436720 | VA: 0x00836720 | code: same
 // address taken by: R305Init
 //======================================================================
-void __cdecl r305_ShutterCtrl()
+void r305_ShutterCtrl()
 {
-  R305_WORK_mb *v0; // ecx
-  int v1; // ebx
-  uint32_t status_28; // eax
-  uint32_t v3; // eax
-  uint32_t v4; // eax
-  cEm *Ptr; // eax
-  cEm *v6; // eax
-  int v7; // esi
-  int v8; // edi
-  R305_WORK_mb *v9; // eax
-  uint32_t v10; // ecx
-  double v11; // st7
-  R305_WORK_mb *v12; // eax
-  uint32_t v13; // ecx
-  R305_WORK_mb *v14; // eax
-  uint32_t v15; // ecx
-  float v16; // [esp+4h] [ebp-28h]
-  float v17; // [esp+4h] [ebp-28h]
-  int v18; // [esp+8h] [ebp-24h]
-  int v19; // [esp+Ch] [ebp-20h]
-  float v20; // [esp+10h] [ebp-1Ch]
-  _DWORD v21[5]; // [esp+14h] [ebp-18h]
+  R305_WORK_mb *r305Work;
+  int v1;
+  uint32_t status;
+  uint32_t status2;
+  uint32_t v4;
+  cEm *Ptr;
+  cEm *em;
+  int v7;
+  int v8;
+  R305_WORK_mb *r305Work2;
+  uint32_t status3;
+  double v11;
+  R305_WORK_mb *r305Work3;
+  uint32_t status4;
+  R305_WORK_mb *r305Work4;
+  uint32_t status5;
+  float v16;
+  float deltaTime;
+  int v18;
+  int v19;
+  float v20;
+  uint32_t v21[5];
 
-  v0 = g_R305_work;
+  r305Work = g_R305_work;
   v20 = 0.0;
   v1 = 0;
   v18 = 0;
@@ -251,11 +255,11 @@ void __cdecl r305_ShutterCtrl()
   v21[4] = 4;
   if ( g_R305_work->shutter_B4.field_1C )
   {
-    status_28 = g_R305_work->shutter_B4.status_28;
-    if ( status_28 != 2 && status_28 != 3 && status_28 != 1 && g_R305_work->shutter_B4.r_no_0 != 1 )
+    status = g_R305_work->shutter_B4.status_28;
+    if ( status != 2 && status != 3 && status != 1 && g_R305_work->shutter_B4.r_no_0 != 1 )
     {
       g_R305_work->shutter_B4.status_28 = 4;
-      *(_WORD *)&v0->shutter_B4.r_no_0 = 1;
+      *(uint16_t *)&r305Work->shutter_B4.r_no_0 = 1;
     }
   }
   while ( 1 )
@@ -266,13 +270,13 @@ void __cdecl r305_ShutterCtrl()
       {
         if ( v20 <= 0.0 )
         {
-          if ( v0->shutter_B4.field_1C )
+          if ( r305Work->shutter_B4.field_1C )
           {
-            v3 = v0->shutter_B4.status_28;
-            if ( v3 != 2 && v3 != 3 && v3 && v0->shutter_B4.r_no_0 != 2 )
+            status2 = r305Work->shutter_B4.status_28;
+            if ( status2 != 2 && status2 != 3 && status2 && r305Work->shutter_B4.r_no_0 != 2 )
             {
-              v0->shutter_B4.status_28 = 4;
-              *(_WORD *)&v0->shutter_B4.r_no_0 = 2;
+              r305Work->shutter_B4.status_28 = 4;
+              *(uint16_t *)&r305Work->shutter_B4.r_no_0 = 2;
             }
           }
           v19 = 2;
@@ -294,12 +298,12 @@ void __cdecl r305_ShutterCtrl()
     }
     else
     {
-      v4 = v0->shutter_B4.field_1C ? v0->shutter_B4.status_28 : 0xFFFFFFFF;
+      v4 = r305Work->shutter_B4.field_1C ? r305Work->shutter_B4.status_28 : 0xFFFFFFFF;
       if ( v4 )
       {
         if ( v4 == 1 )
         {
-          if ( cEmWrap::isActive(v0->emWrap_0) )
+          if ( cEmWrap::isActive(r305Work->emWrap_0) )
           {
             Ptr = cEmWrap::getPtr(g_R305_work->emWrap_0);
             if ( ((int (__thiscall *)(cEm *))Ptr->__vftable[4].cUnit_dtor)(Ptr) == 1 )
@@ -310,8 +314,8 @@ void __cdecl r305_ShutterCtrl()
           }
           if ( cEmWrap::isActive(&g_R305_work->emWrap_0[1]) )
           {
-            v6 = cEmWrap::getPtr(&g_R305_work->emWrap_0[1]);
-            if ( ((int (__thiscall *)(cEm *))v6->__vftable[4].cUnit_dtor)(v6) == 1 )
+            em = cEmWrap::getPtr(&g_R305_work->emWrap_0[1]);
+            if ( ((int (__thiscall *)(cEm *))em->__vftable[4].cUnit_dtor)(em) == 1 )
             {
               cEmWrap::setFlag(&g_R305_work->emWrap_0[1], 1);
               v20 = 1.0 - pG->deltaTime_70 + 40.0;
@@ -339,14 +343,14 @@ void __cdecl r305_ShutterCtrl()
           ++v1;
         }
         while ( v1 < 5 );
-        v9 = g_R305_work;
+        r305Work2 = g_R305_work;
         if ( g_R305_work->shutter_B4.field_1C )
         {
-          v10 = g_R305_work->shutter_B4.status_28;
-          if ( v10 != 2 && v10 != 3 && v10 != 1 && g_R305_work->shutter_B4.r_no_0 != 1 )
+          status3 = g_R305_work->shutter_B4.status_28;
+          if ( status3 != 2 && status3 != 3 && status3 != 1 && g_R305_work->shutter_B4.r_no_0 != 1 )
           {
             g_R305_work->shutter_B4.status_28 = 4;
-            *(_WORD *)&v9->shutter_B4.r_no_0 = 1;
+            *(uint16_t *)&r305Work2->shutter_B4.r_no_0 = 1;
           }
         }
       }
@@ -357,21 +361,21 @@ void __cdecl r305_ShutterCtrl()
     {
       v11 = v20;
       v16 = pG->deltaTime_70 + 0.0;
-      if ( v16 <= (double)v20 || (v17 = 0.0 - pG->deltaTime_70, v17 >= v11) )
+      if ( v16 <= (double)v20 || (deltaTime = 0.0 - pG->deltaTime_70, deltaTime >= v11) )
       {
         if ( v11 > 30.0 )
           v20 = 1.0 - pG->deltaTime_70 + 30.0;
       }
       else
       {
-        v12 = g_R305_work;
+        r305Work3 = g_R305_work;
         if ( g_R305_work->shutter_B4.field_1C )
         {
-          v13 = g_R305_work->shutter_B4.status_28;
-          if ( v13 != 2 && v13 != 3 && v13 && g_R305_work->shutter_B4.r_no_0 != 2 )
+          status4 = g_R305_work->shutter_B4.status_28;
+          if ( status4 != 2 && status4 != 3 && status4 && g_R305_work->shutter_B4.r_no_0 != 2 )
           {
             g_R305_work->shutter_B4.status_28 = 4;
-            *(_WORD *)&v12->shutter_B4.r_no_0 = 2;
+            *(uint16_t *)&r305Work3->shutter_B4.r_no_0 = 2;
           }
         }
       }
@@ -379,20 +383,20 @@ void __cdecl r305_ShutterCtrl()
     SceSleep(1u);
     if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x40000000) != 0 )
       break;
-    v0 = g_R305_work;
+    r305Work = g_R305_work;
     v1 = 0;
   }
-  v14 = g_R305_work;
+  r305Work4 = g_R305_work;
   if ( g_R305_work->shutter_B4.field_1C )
   {
-    v15 = g_R305_work->shutter_B4.status_28;
-    if ( v15 != 2 && v15 != 3 && v15 != 1 && g_R305_work->shutter_B4.r_no_0 != 1 )
+    status5 = g_R305_work->shutter_B4.status_28;
+    if ( status5 != 2 && status5 != 3 && status5 != 1 && g_R305_work->shutter_B4.r_no_0 != 1 )
     {
       g_R305_work->shutter_B4.status_28 = 4;
-      *(_WORD *)&v14->shutter_B4.r_no_0 = 1;
+      *(uint16_t *)&r305Work4->shutter_B4.r_no_0 = 1;
     }
   }
-  cSatMgr::destroy(&SatMgr, v14->satPtr_E8);
+  cSatMgr::destroy(&SatMgr, r305Work4->satPtr_E8);
 }
 // 4367B7: conditional instruction was optimized away because %var_20.4==2
 
@@ -401,17 +405,18 @@ void __cdecl r305_ShutterCtrl()
 // FO: 0x00434EC0 | RVA: 0x00435AC0 | VA: 0x00835AC0 | address: VERIFIED
 // 1.1.0 FO: 0x004360E0 | RVA: 0x00436CE0 | VA: 0x00836CE0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cR305Shutter::open(cR305Shutter *this)
+void cR305Shutter::open(cR305Shutter *this)
 {
-  uint32_t v2; // eax
-  uint32_t v3; // eax
-  cObj *SmdObjPtr_4; // ecx
-  double v5; // st7
-  uint32_t SndHandleId_30; // eax
-  float v7; // [esp+4h] [ebp-4h]
-  float v8; // [esp+4h] [ebp-4h]
-  float v9; // [esp+4h] [ebp-4h]
+  uint32_t v2;
+  uint32_t roomSeCallRet;
+  cObj *SmdObjPtr;
+  double pos_y;
+  uint32_t SndHandleId;
+  float pos_x;
+  float height;
+  float pos_z;
 
   if ( this->r_no_1 )
   {
@@ -419,12 +424,12 @@ void __thiscall cR305Shutter::open(cR305Shutter *this)
     {
       if ( this->r_no_1 == 2 )
       {
-        v7 = fRand1_1() * 20.0 + this->pos_8.x;
-        this->SmdObjPtr_4->pos_94.x = v7;
-        v8 = fRand0_1() * 20.0 + this->pos_8.y + this->height_14;
-        this->SmdObjPtr_4->pos_94.y = v8;
-        v9 = fRand1_1() * 20.0 + this->pos_8.z;
-        this->SmdObjPtr_4->pos_94.z = v9;
+        pos_x = fRand1_1() * 20.0 + this->pos_8.x;
+        this->SmdObjPtr_4->pos_94.x = pos_x;
+        height = fRand0_1() * 20.0 + this->pos_8.y + this->height_14;
+        this->SmdObjPtr_4->pos_94.y = height;
+        pos_z = fRand1_1() * 20.0 + this->pos_8.z;
+        this->SmdObjPtr_4->pos_94.z = pos_z;
         v2 = this->field_2C;
         if ( v2 )
         {
@@ -444,23 +449,23 @@ void __thiscall cR305Shutter::open(cR305Shutter *this)
   else
   {
     SndStop(this->SndHandleId_30, 0);
-    v3 = RoomSeCall(3u, &this->SmdObjPtr_4->pos_94, 0, 0, this->SmdObjPtr_4);
+    roomSeCallRet = RoomSeCall(3u, &this->SmdObjPtr_4->pos_94, 0, 0, this->SmdObjPtr_4);
     ++this->r_no_1;
-    this->SndHandleId_30 = v3;
+    this->SndHandleId_30 = roomSeCallRet;
   }
   this->SmdObjPtr_4->pos_94.y = this->SmdObjPtr_4->pos_94.y + 200.0;
-  SmdObjPtr_4 = this->SmdObjPtr_4;
-  v5 = this->height_14 + this->pos_8.y;
-  if ( SmdObjPtr_4->pos_94.y > v5 )
+  SmdObjPtr = this->SmdObjPtr_4;
+  pos_y = this->height_14 + this->pos_8.y;
+  if ( SmdObjPtr->pos_94.y > pos_y )
   {
-    SmdObjPtr_4->pos_94.y = v5;
+    SmdObjPtr->pos_94.y = pos_y;
     this->satPtr_20->m_Flag_2A &= ~4u;
     this->satPtr_24->m_Flag_2A &= ~4u;
     SceAtSetEnable(4u, 0);
-    SndHandleId_30 = this->SndHandleId_30;
+    SndHandleId = this->SndHandleId_30;
     ++this->r_no_1;
     this->field_2C = 5;
-    SndStop(SndHandleId_30, 0);
+    SndStop(SndHandleId, 0);
     this->SndHandleId_30 = RoomSeCall(4u, &this->SmdObjPtr_4->pos_94, 0, 0, this->SmdObjPtr_4);
   }
 }
@@ -470,52 +475,53 @@ void __thiscall cR305Shutter::open(cR305Shutter *this)
 // FO: 0x004350A0 | RVA: 0x00435CA0 | VA: 0x00835CA0 | address: VERIFIED
 // 1.1.0 FO: 0x004362C0 | RVA: 0x00436EC0 | VA: 0x00836EC0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cR305Shutter::close(cR305Shutter *this)
+void cR305Shutter::close(cR305Shutter *this)
 {
-  uint32_t SndHandleId_30; // eax
-  uint32_t v3; // eax
-  cObj *SmdObjPtr_4; // ecx
-  cObj *v5; // eax
-  uint32_t v6; // eax
-  float v7; // [esp+4h] [ebp-4h]
-  float v8; // [esp+4h] [ebp-4h]
-  float v9; // [esp+4h] [ebp-4h]
+  uint32_t SndHandleId;
+  uint32_t roomSeCallRet;
+  cObj *SmdObjPtr;
+  cObj *SmdObjPtr2;
+  uint32_t v6;
+  float pos_x;
+  float pos_y;
+  float pos_z;
 
   switch ( this->r_no_1 )
   {
-    case 0u:
+    case 0:
       this->satPtr_20->m_Flag_2A |= 4u;
       this->satPtr_24->m_Flag_2A |= 4u;
       SceAtSetEnable(4u, 1);
-      SndHandleId_30 = this->SndHandleId_30;
+      SndHandleId = this->SndHandleId_30;
       this->field_18 = -40.0;
-      SndStop(SndHandleId_30, 0);
-      v3 = RoomSeCall(5u, &this->SmdObjPtr_4->pos_94, 0, 0, this->SmdObjPtr_4);
+      SndStop(SndHandleId, 0);
+      roomSeCallRet = RoomSeCall(5u, &this->SmdObjPtr_4->pos_94, 0, 0, this->SmdObjPtr_4);
       ++this->r_no_1;
-      this->SndHandleId_30 = v3;
+      this->SndHandleId_30 = roomSeCallRet;
       goto LABEL_3;
-    case 1u:
+    case 1:
 LABEL_3:
       this->SmdObjPtr_4->pos_94.y = this->field_18 + this->SmdObjPtr_4->pos_94.y;
-      SmdObjPtr_4 = this->SmdObjPtr_4;
+      SmdObjPtr = this->SmdObjPtr_4;
       this->field_18 = this->field_18 - 40.0;
-      if ( this->pos_8.y > (double)SmdObjPtr_4->pos_94.y )
+      if ( this->pos_8.y > (double)SmdObjPtr->pos_94.y )
       {
-        SmdObjPtr_4->pos_94.y = this->pos_8.y;
-        v5 = this->SmdObjPtr_4;
+        SmdObjPtr->pos_94.y = this->pos_8.y;
+        SmdObjPtr2 = this->SmdObjPtr_4;
         ++this->r_no_1;
         this->field_2C = 5;
-        this->SndHandleId_30 = RoomSeCall(6u, &v5->pos_94, 0, 0, v5);
+        this->SndHandleId_30 = RoomSeCall(6u, &SmdObjPtr2->pos_94, 0, 0, SmdObjPtr2);
       }
       return;
-    case 2u:
-      v7 = fRand1_1() * 20.0 + this->pos_8.x;
-      this->SmdObjPtr_4->pos_94.x = v7;
-      v8 = fRand0_1() * 20.0 + this->pos_8.y;
-      this->SmdObjPtr_4->pos_94.y = v8;
-      v9 = fRand1_1() * 20.0 + this->pos_8.z;
-      this->SmdObjPtr_4->pos_94.z = v9;
+    case 2:
+      pos_x = fRand1_1() * 20.0 + this->pos_8.x;
+      this->SmdObjPtr_4->pos_94.x = pos_x;
+      pos_y = fRand0_1() * 20.0 + this->pos_8.y;
+      this->SmdObjPtr_4->pos_94.y = pos_y;
+      pos_z = fRand1_1() * 20.0 + this->pos_8.z;
+      this->SmdObjPtr_4->pos_94.z = pos_z;
       v6 = this->field_2C;
       if ( v6 )
         goto LABEL_8;
@@ -523,7 +529,7 @@ LABEL_3:
       ++this->r_no_1;
       this->field_2C = 0x1E;
       break;
-    case 3u:
+    case 3:
       v6 = this->field_2C;
       if ( v6 )
       {
@@ -546,27 +552,28 @@ LABEL_8:
 // FO: 0x00435290 | RVA: 0x00435E90 | VA: 0x00835E90 | address: VERIFIED
 // 1.1.0 FO: 0x004364B0 | RVA: 0x004370B0 | VA: 0x008370B0 | code: same
 // called by: R305Init
+// call: __thiscall
 //======================================================================
-void __thiscall cR305Shutter::setOpened(cR305Shutter *this)
+void cR305Shutter::setOpened(cR305Shutter *this)
 {
-  cObj *SmdObjPtr_4; // eax
-  double v3; // st7
-  uint32_t SndHandleId_30; // [esp-10h] [ebp-18h]
-  float v5; // [esp+4h] [ebp-4h]
+  cObj *SmdObjPtr;
+  double pos_y;
+  uint32_t SndHandleId;
+  float v5;
 
   if ( this->field_1C )
   {
-    SmdObjPtr_4 = this->SmdObjPtr_4;
-    v3 = this->height_14 + this->pos_8.y;
+    SmdObjPtr = this->SmdObjPtr_4;
+    pos_y = this->height_14 + this->pos_8.y;
     this->status_28 = 1;
-    v5 = v3;
-    SmdObjPtr_4->pos_94.y = v5;
+    v5 = pos_y;
+    SmdObjPtr->pos_94.y = v5;
     this->satPtr_20->m_Flag_2A &= ~4u;
     this->satPtr_24->m_Flag_2A &= ~4u;
     SceAtSetEnable(4u, 0);
-    SndHandleId_30 = this->SndHandleId_30;
-    *(_WORD *)&this->r_no_0 = 0;
-    SndStop(SndHandleId_30, 0);
+    SndHandleId = this->SndHandleId_30;
+    *(uint16_t *)&this->r_no_0 = 0;
+    SndStop(SndHandleId, 0);
   }
 }
 
@@ -575,25 +582,26 @@ void __thiscall cR305Shutter::setOpened(cR305Shutter *this)
 // FO: 0x00435300 | RVA: 0x00435F00 | VA: 0x00835F00 | address: VERIFIED
 // 1.1.0 FO: 0x00436520 | RVA: 0x00437120 | VA: 0x00837120 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cR305Shutter::setClosed(cR305Shutter *this)
+void cR305Shutter::setClosed(cR305Shutter *this)
 {
-  cObj *SmdObjPtr_4; // eax
-  double y; // st7
-  uint32_t SndHandleId_30; // [esp-10h] [ebp-14h]
+  cObj *SmdObjPtr;
+  double y;
+  uint32_t SndHandleId;
 
   if ( this->field_1C )
   {
-    SmdObjPtr_4 = this->SmdObjPtr_4;
+    SmdObjPtr = this->SmdObjPtr_4;
     y = this->pos_8.y;
     this->status_28 = 0;
-    SmdObjPtr_4->pos_94.y = y;
+    SmdObjPtr->pos_94.y = y;
     this->satPtr_20->m_Flag_2A |= 4u;
     this->satPtr_24->m_Flag_2A |= 4u;
     SceAtSetEnable(4u, 1);
-    SndHandleId_30 = this->SndHandleId_30;
-    *(_WORD *)&this->r_no_0 = 0;
-    SndStop(SndHandleId_30, 0);
+    SndHandleId = this->SndHandleId_30;
+    *(uint16_t *)&this->r_no_0 = 0;
+    SndStop(SndHandleId, 0);
   }
 }
 
@@ -603,11 +611,11 @@ void __thiscall cR305Shutter::setClosed(cR305Shutter *this)
 // 1.1.0 FO: 0x00436580 | RVA: 0x00437180 | VA: 0x00837180 | code: same
 // address taken by: prologSt3
 //======================================================================
-void __cdecl R305Init()
+void R305Init()
 {
-  cSat *v0; // eax
-  R305_WORK_mb *v1; // ecx
-  Vec pPos; // [esp+0h] [ebp-10h] BYREF
+  cSat *sat;
+  R305_WORK_mb *r305Work;
+  Vec pPos;
 
   g_R305_work = (R305_WORK_mb *)mem_calloc(0xECu, 0, 0, 1, 0xDu);
   cR305Shutter::init(&g_R305_work->shutter_B4);
@@ -620,10 +628,10 @@ void __cdecl R305Init()
     pPos.x = 0.0;
     pPos.y = 0.0;
     pPos.z = 0.0;
-    v0 = cSatMgr::create(&SatMgr, (cSatFile *)((char *)pG->pRoom_40 + pG->pRoom_40[5]), 0, &pPos, &pPos, 2u);
-    v1 = g_R305_work;
-    g_R305_work->satPtr_E8 = v0;
-    if ( cEmWrap::setEm(v1->emWrap_0, 0x2Au, 6, 0, 1, 0) )
+    sat = cSatMgr::create(&SatMgr, (cSatFile *)((char *)pG->pRoom_40 + pG->pRoom_40[5]), 0, &pPos, &pPos, 2u);
+    r305Work = g_R305_work;
+    g_R305_work->satPtr_E8 = sat;
+    if ( cEmWrap::setEm(r305Work->emWrap_0, 0x2Au, 6, 0, 1, 0) )
     {
       cEmWrap::getPos(g_R305_work->emWrap_0, g_R305_work->emWrap_position_3C);
       cEmWrap::getAng(g_R305_work->emWrap_0, g_R305_work->emWrap_angle_78);
@@ -652,13 +660,13 @@ void __cdecl R305Init()
 // FO: 0x00435600 | RVA: 0x00436200 | VA: 0x00836200 | address: VERIFIED
 // 1.1.0 FO: 0x00436820 | RVA: 0x00437420 | VA: 0x00837420 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cR305Shutter::move(cR305Shutter *this)
+void cR305Shutter::move(cR305Shutter *this)
 {
   if ( this->field_1C )
     funcs_837430[this->r_no_0](this);
 }
-// 820640: using guessed type void (__thiscall *funcs_837430[3])(cR305Shutter *this);
 
 //======================================================================
 // R305Main
@@ -666,12 +674,11 @@ void __thiscall cR305Shutter::move(cR305Shutter *this)
 // 1.1.0 FO: 0x00436840 | RVA: 0x00437440 | VA: 0x00837440 | code: same
 // address taken by: prologSt3
 //======================================================================
-void __cdecl R305Main()
+void R305Main()
 {
   if ( g_R305_work->shutter_B4.field_1C )
     funcs_837430[g_R305_work->shutter_B4.r_no_0](&g_R305_work->shutter_B4);
 }
-// 820640: using guessed type void (__thiscall *funcs_837430[3])(cR305Shutter *this);
 
 //======================================================================
 // dynInit_flt_87C4B0_plusPi_6FFF90
@@ -684,6 +691,4 @@ void dynInit_flt_87C4B0_plusPi_6FFF90()
 {
   flt_87C4B0 = flt_820654 + 3.141592741012573;
 }
-// 820654: using guessed type float flt_820654;
-// 87C4B0: using guessed type float flt_87C4B0;
 

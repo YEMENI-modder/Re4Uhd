@@ -90,7 +90,7 @@ char byte_87C8FD; // weak | EXE VA 0x00C7907D (1.1.0: 0x00C7C8FD) VERIFIED
 // 1.1.0 FO: 0x00466DD0 | RVA: 0x004679D0 | VA: 0x008679D0 | code: same
 // address taken by: R213Init
 //======================================================================
-void __cdecl R213OpenedBoxTreasure(int a1)
+void R213OpenedBoxTreasure(int a1)
 {
   switch ( a1 )
   {
@@ -112,7 +112,7 @@ void __cdecl R213OpenedBoxTreasure(int a1)
 // 1.1.0 FO: 0x00466E50 | RVA: 0x00467A50 | VA: 0x00867A50 | code: same
 // address taken by: R213Init
 //======================================================================
-void __cdecl R213OpenBoxTreasure(int a1)
+void R213OpenBoxTreasure(int a1)
 {
   switch ( a1 )
   {
@@ -134,7 +134,7 @@ void __cdecl R213OpenBoxTreasure(int a1)
 // 1.1.0 FO: 0x00466ED0 | RVA: 0x00467AD0 | VA: 0x00867AD0 | code: same
 // called by: R213Event, R213Init
 //======================================================================
-void __cdecl R213EmSet()
+void R213EmSet()
 {
   if ( pG->languageId_4FA3 )
   {
@@ -174,10 +174,10 @@ void __cdecl R213EmSet()
 // name: LIKELY (was noxref_467CD0; GameCube st2/r213.cpp)
 // called by: nobody found
 //======================================================================
-void __cdecl r213_StatusSetSwitch(int a1)
+void r213_StatusSetSwitch(int a1)
 {
-  cObjScr *ObjPtr; // eax
-  Vec newAng; // [esp+0h] [ebp-10h] BYREF
+  cObjScr *ObjPtr;
+  Vec newAng;
 
   if ( a1 == 1 )
   {
@@ -197,19 +197,20 @@ void __cdecl r213_StatusSetSwitch(int a1)
 // FO: 0x00465ED0 | RVA: 0x00466AD0 | VA: 0x00866AD0 | address: VERIFIED
 // 1.1.0 FO: 0x00467140 | RVA: 0x00467D40 | VA: 0x00867D40 | code: same
 // called by: R213ChainInit, R213EventSwitchEnd
+// call: __fastcall
 //======================================================================
-void __fastcall R213StatusSetChain(int a2, int emHit_no, int chain_no, int idx, unsigned int a5)
+void R213StatusSetChain(int a2, int emHit_no, int chain_no, int idx, uint32_t flag_index)
 {
-  cObjChain *v7; // eax
-  cObjChain *v8; // edi
-  cObjScr *ObjPtr; // eax
-  cEmHit *v10; // edi
-  R213_WORK_mb *v11; // ecx
-  cEmHit *v12; // eax
-  cObjChain *v13; // ebx
-  Vec pos; // [esp+30h] [ebp-34h] BYREF
-  Vec ang; // [esp+3Ch] [ebp-28h] BYREF
-  Vec pPos[2]; // [esp+48h] [ebp-1Ch] BYREF
+  cObjChain *objChain;
+  cObjChain *pEm;
+  cObjScr *ObjPtr;
+  cEmHit *emHit;
+  R213_WORK_mb *r213Work;
+  cEmHit *emHit2;
+  cObjChain *chain;
+  Vec pos;
+  Vec ang;
+  Vec pPos[2];
 
   pPos[0].x = -19550.0;
   pPos[0].y = 5730.0;
@@ -250,52 +251,52 @@ void __fastcall R213StatusSetChain(int a2, int emHit_no, int chain_no, int idx, 
       Cloth.Bundle_num_44 = 0xC8;
       Cloth.Flag_5C = 0;
       Cloth.pPtbl_54 = 0;
-      v7 = SetChain(
+      objChain = SetChain(
              (cModelData *)((char *)pG->pRoom_40 + pG->pRoom_40[0x1F]),
              (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x20],
              &pos,
              &ang);
-      v8 = v7;
-      g_R213_work->chain_A0[chain_no] = v7;
-      if ( v7 )
+      pEm = objChain;
+      g_R213_work->chain_A0[chain_no] = objChain;
+      if ( objChain )
       {
-        v7->setNoSuspend(v7, 1);
-        cObjChain::setChain(v8, &Cloth);
-        PenClothFixSet((cEm *)v8, &Cloth, 0x10u, &pPos[chain_no]);
+        objChain->setNoSuspend(objChain, 1);
+        cObjChain::setChain(pEm, &Cloth);
+        PenClothFixSet((cEm *)pEm, &Cloth, 0x10u, &pPos[chain_no]);
       }
       break;
     case 1:
       ObjPtr = SmdGetObjPtr(idx);
       if ( ObjPtr )
       {
-        v10 = SetEmHit(
+        emHit = SetEmHit(
                 (uint32_t)pG->pCore_48 + pG->pCore_48[8],
                 (uint32_t)pG->pCore_48 + pG->pCore_48[9],
                 &ObjPtr->pos_94,
                 0,
                 1u);
-        g_R213_work->emHit_8[emHit_no] = v10;
-        if ( v10 )
+        g_R213_work->emHit_8[emHit_no] = emHit;
+        if ( emHit )
         {
-          YarareInit(v10, -300.0, 0.0, 0.0, 500.0, 0.0, 0, 1u);
-          v10->hp_324 = 1;
+          YarareInit(emHit, -300.0, 0.0, 0.0, 500.0, 0.0, 0, 1u);
+          emHit->hp_324 = 1;
         }
       }
       break;
     case 2:
     case 3:
-      RoomFlagSet_mb(a5, pG->curRoomId_4FAC);
-      v11 = g_R213_work;
-      v12 = g_R213_work->emHit_8[emHit_no];
-      if ( v12 )
-        v12->hp_324 = 0;
-      v13 = v11->chain_A0[chain_no];
-      if ( v13 )
+      RoomFlagSet_mb(flag_index, pG->curRoomId_4FAC);
+      r213Work = g_R213_work;
+      emHit2 = g_R213_work->emHit_8[emHit_no];
+      if ( emHit2 )
+        emHit2->hp_324 = 0;
+      chain = r213Work->chain_A0[chain_no];
+      if ( chain )
       {
         if ( a2 == 3 )
-          v13->be_flag_4 &= ~2u;
+          chain->be_flag_4 &= ~2u;
         else
-          PenClothFixClear((cEm *)v13, &Cloth, 0x10u);
+          PenClothFixClear((cEm *)chain, &Cloth, 0x10u);
       }
       SmdSetTrans(idx, 0);
       break;
@@ -303,7 +304,6 @@ void __fastcall R213StatusSetChain(int a2, int emHit_no, int chain_no, int idx, 
       return;
   }
 }
-// 826570: using guessed type int NumClothTbl;
 
 //======================================================================
 // R213ChainAngSet
@@ -311,23 +311,23 @@ void __fastcall R213StatusSetChain(int a2, int emHit_no, int chain_no, int idx, 
 // 1.1.0 FO: 0x004674D0 | RVA: 0x004680D0 | VA: 0x008680D0 | code: same
 // called by: R213BridgeAngSet
 //======================================================================
-void __cdecl R213ChainAngSet(int a1, int a2, char a3)
+void R213ChainAngSet(int a1, int idx2, char a3)
 {
-  cObjScr *ObjPtr; // eax
-  cObjScr *v4; // esi
-  cObjChain *v5; // edi
-  cObjScr *v6; // esi
-  cParts *PartsPtr; // ecx
-  float v8; // [esp+0h] [ebp-78h]
-  float idx; // [esp+4h] [ebp-74h]
-  Vec a; // [esp+8h] [ebp-70h] BYREF
-  Vec newAng; // [esp+14h] [ebp-64h] BYREF
-  Vec newPos; // [esp+20h] [ebp-58h] BYREF
-  float m[3][4]; // [esp+2Ch] [ebp-4Ch] BYREF
-  Vec src; // [esp+5Ch] [ebp-1Ch] BYREF
-  float v15; // [esp+68h] [ebp-10h]
-  float v16; // [esp+6Ch] [ebp-Ch]
-  float v17; // [esp+70h] [ebp-8h]
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  cObjChain *chain;
+  cObjScr *scrObj2;
+  cParts *PartsPtr;
+  float v8;
+  float idx;
+  Vec a;
+  Vec newAng;
+  Vec newPos;
+  float m[3][4];
+  Vec src;
+  float v15;
+  float v16;
+  float v17;
 
   src.x = -180.0;
   src.y = 5500.0;
@@ -336,38 +336,38 @@ void __cdecl R213ChainAngSet(int a1, int a2, char a3)
   v16 = 5500.0;
   v17 = 900.0;
   ObjPtr = SmdGetObjPtr(0x3B);
-  v4 = ObjPtr;
+  scrObj = ObjPtr;
   if ( ObjPtr )
   {
-    v5 = g_R213_work->chain_A0[a1];
-    if ( v5 )
+    chain = g_R213_work->chain_A0[a1];
+    if ( chain )
     {
       RotMatrix(m, &ObjPtr->ang_A0);
       PSMTXMultVec(m, &src + a1, &a);
-      PSVECAdd(&a, &v4->pos_94, &a);
-      cModel::setPos(v5, &a);
-      newPos.x = v5->ang_A0.x;
-      newPos.y = v5->ang_A0.y;
-      v8 = v4->ang_A0.z * 0.2199999988079071;
+      PSVECAdd(&a, &scrObj->pos_94, &a);
+      cModel::setPos(chain, &a);
+      newPos.x = chain->ang_A0.x;
+      newPos.y = chain->ang_A0.y;
+      v8 = scrObj->ang_A0.z * 0.2199999988079071;
       newPos.z = v8 - 1.570796370506287;
-      cModel::setAng(v5, &newPos);
+      cModel::setAng(chain, &newPos);
       if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x800000) != 0 )
       {
-        v6 = SmdGetObjPtr(a2);
-        if ( v6 )
+        scrObj2 = SmdGetObjPtr(idx2);
+        if ( scrObj2 )
         {
-          PartsPtr = cModel::getPartsPtr(v5, 0x11);
-          if ( v6->pos_94.x < (double)PartsPtr->world_70.x || a3 )
+          PartsPtr = cModel::getPartsPtr(chain, 0x11);
+          if ( scrObj2->pos_94.x < (double)PartsPtr->world_70.x || a3 )
           {
             newPos.x = PartsPtr->world_70.x;
-            newPos.y = v6->pos_94.y;
-            newPos.z = v6->pos_94.z;
-            idx = GetXYAngle(&v6->pos_94, &v5->pos_94);
-            cModel::setPos(v6, &newPos);
-            newAng.x = v6->ang_A0.x;
-            newAng.y = v6->ang_A0.y;
+            newPos.y = scrObj2->pos_94.y;
+            newPos.z = scrObj2->pos_94.z;
+            idx = GetXYAngle(&scrObj2->pos_94, &chain->pos_94);
+            cModel::setPos(scrObj2, &newPos);
+            newAng.x = scrObj2->ang_A0.x;
+            newAng.y = scrObj2->ang_A0.y;
             newAng.z = idx;
-            cModel::setAng(v6, &newAng);
+            cModel::setAng(scrObj2, &newAng);
           }
         }
       }
@@ -380,51 +380,52 @@ void __cdecl R213ChainAngSet(int a1, int a2, char a3)
 // FO: 0x00466490 | RVA: 0x00467090 | VA: 0x00867090 | address: VERIFIED
 // 1.1.0 FO: 0x00467700 | RVA: 0x00468300 | VA: 0x00868300 | code: same
 // called by: R213BridgeManager
+// call: void __usercall R213ChainDamageCheck(int a1@<edi>, int a2, int idx, int emHit_no)
 //======================================================================
-void __usercall R213ChainDamageCheck(int a1@<edi>, int a2, int idx, int emHit_no)
+void R213ChainDamageCheck(int flag_index, int a2, int idx, int emHit_no)
 {
-  uint16_t curRoomId_4FAC; // si
-  cEmHit *v5; // esi
-  uint8_t m_Wep_6; // cl
-  __int16 WepDmVal; // ax
-  R213_WORK_mb *v8; // ecx
-  cEmHit *v9; // eax
-  cEm *v10; // ecx
-  Vec pPos; // [esp+8h] [ebp-34h] BYREF
-  Vec pAng; // [esp+14h] [ebp-28h] BYREF
-  float v13; // [esp+20h] [ebp-1Ch]
-  float v14; // [esp+24h] [ebp-18h]
-  float v15; // [esp+28h] [ebp-14h]
-  float v16; // [esp+2Ch] [ebp-10h]
-  float v17; // [esp+30h] [ebp-Ch]
-  float v18; // [esp+34h] [ebp-8h]
+  uint16_t curRoomId;
+  cEmHit *emHit;
+  uint8_t Wep;
+  int16_t WepDmVal;
+  R213_WORK_mb *r213Work;
+  cEmHit *emHit2;
+  cEm *chain;
+  Vec pPos;
+  Vec pAng;
+  float v13;
+  float v14;
+  float v15;
+  float v16;
+  float v17;
+  float v18;
 
-  curRoomId_4FAC = pG->curRoomId_4FAC;
-  if ( a1 >= 0x20 )
+  curRoomId = pG->curRoomId_4FAC;
+  if ( flag_index >= 0x20 )
   {
     OSReport("HALT %s(%d)\n", "c:\\dev\\bio4_pc\\project\\bio4pc\\src\\flag_rsf.h", 0x19);
     MEMORY[0x11111111] = 0;
   }
-  if ( ((0x80000000 >> (a1 & 0x1F))
-      & cRoomData::getRoomSavePtr(&RoomData, curRoomId_4FAC)->save_flg_4[(unsigned int)a1 >> 5]) == 0 )
+  if ( ((0x80000000 >> (flag_index & 0x1F))
+      & cRoomData::getRoomSavePtr(&RoomData, curRoomId)->save_flg_4[(uint32_t)flag_index >> 5]) == 0 )
   {
-    v5 = g_R213_work->emHit_8[emHit_no];
-    if ( v5 )
+    emHit = g_R213_work->emHit_8[emHit_no];
+    if ( emHit )
     {
       if ( cEmHit::ckStatus(g_R213_work->emHit_8[emHit_no]) == 1 )
       {
-        EmDmBloodSet2(v5, 1u, 9u, 0, ESP_CORE_FLAG_NONE, 4u);
-        m_Wep_6 = v5->m_DmgInfo_328.m_Wep_6;
+        EmDmBloodSet2(emHit, 1u, 9u, 0, ESP_CORE_FLAG_NONE, 4u);
+        Wep = emHit->m_DmgInfo_328.m_Wep_6;
         WepDmVal = 0x64;
-        if ( m_Wep_6 < 0x31u )
-          WepDmVal = GetWepDmVal(v5, m_Wep_6, 0);
-        v5->hp_324 -= WepDmVal;
-        if ( v5->hp_324 <= 0 )
+        if ( Wep < 0x31u )
+          WepDmVal = GetWepDmVal(emHit, Wep, 0);
+        emHit->hp_324 -= WepDmVal;
+        if ( emHit->hp_324 <= 0 )
         {
-          v5->hp_324 = 0;
-          if ( EmGetDmPos(v5, &pPos, &pAng) )
+          emHit->hp_324 = 0;
+          if ( EmGetDmPos(emHit, &pPos, &pAng) )
           {
-            SndCall(6u, 0xAu, &v5->pos_94, 0, 0, 0);
+            SndCall(6u, 0xAu, &emHit->pos_94, 0, 0, 0);
             pAng.x = 0.0;
             pAng.y = 0.0;
             pAng.z = 0.0;
@@ -435,14 +436,14 @@ void __usercall R213ChainDamageCheck(int a1@<edi>, int a2, int idx, int emHit_no
             v16 = -19550.0;
             v17 = 5730.0;
             v18 = -52100.0;
-            RoomFlagSet_mb(a1, pG->curRoomId_4FAC);
-            v8 = g_R213_work;
-            v9 = g_R213_work->emHit_8[emHit_no];
-            if ( v9 )
-              v9->hp_324 = 0;
-            v10 = (cEm *)v8->chain_A0[a2];
-            if ( v10 )
-              PenClothFixClear(v10, &Cloth, 0x10u);
+            RoomFlagSet_mb(flag_index, pG->curRoomId_4FAC);
+            r213Work = g_R213_work;
+            emHit2 = g_R213_work->emHit_8[emHit_no];
+            if ( emHit2 )
+              emHit2->hp_324 = 0;
+            chain = (cEm *)r213Work->chain_A0[a2];
+            if ( chain )
+              PenClothFixClear(chain, &Cloth, 0x10u);
             SmdSetTrans(idx, 0);
           }
         }
@@ -457,7 +458,7 @@ void __usercall R213ChainDamageCheck(int a1@<edi>, int a2, int idx, int emHit_no
 // 1.1.0 FO: 0x00467940 | RVA: 0x00468540 | VA: 0x00868540 | code: same
 // called by: R213BridgeInit
 //======================================================================
-void __cdecl R213ChainBreakNumCalc()
+void R213ChainBreakNumCalc()
 {
   g_R213_work->chainBreakNum_B4 = 0;
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x10000000) != 0 )
@@ -472,9 +473,9 @@ void __cdecl R213ChainBreakNumCalc()
 // 1.1.0 FO: 0x004679D0 | RVA: 0x004685D0 | VA: 0x008685D0 | code: same
 // address taken by: R213Init
 //======================================================================
-void __cdecl __noreturn R213SceBgmCheck()
+void R213SceBgmCheck()
 {
-  char i; // bl
+  char i;
 
   for ( i = 0; ; i = 1 )
   {
@@ -503,7 +504,7 @@ LABEL_7:
 //======================================================================
 void R213Event()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
 
   SceSleep(1u);
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x80000000) == 0 )
@@ -525,22 +526,22 @@ void R213Event()
 // 1.1.0 FO: 0x00467B00 | RVA: 0x00468700 | VA: 0x00868700 | code: same
 // address taken by: R213Init
 //======================================================================
-void __cdecl Evt_R213S00_Func(Event *pEvent)
+void Evt_R213S00_Func(Event *pEvent)
 {
-  Event *v1; // esi
+  Event *event;
 
-  v1 = pEvent;
+  event = pEvent;
   if ( pEvent->FuncType_F0 == 1 )
   {
     SetSstAddAreaFlag(0x800u);
-    switch ( v1->NowCut_A0 )
+    switch ( event->NowCut_A0 )
     {
       case 0:
         SetSstAddAreaFlag(0);
-        pEvent = (Event *)LODWORD(v1->NowFrame_98);
+        pEvent = (Event *)LODWORD(event->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pEvent, 0) )
         {
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "em2d00", 0, 0) )
+          if ( Event::GetMod(event, (uint32_t *)&pEvent, "em2d00", 0, 0) )
             pEvent->be_flag_4 |= 0x10u;
           EffectEspDelete(ESP_CORE_FLAG_SST|ESP_CORE_FLAG_NO_SUSPEND, 1u, 0, 0);
           EffectEspgenDelete(ESP_CORE_FLAG_SST|ESP_CORE_FLAG_NO_SUSPEND, 1u, 0);
@@ -555,7 +556,7 @@ void __cdecl Evt_R213S00_Func(Event *pEvent)
         }
         goto LABEL_15;
       case 1:
-        pEvent = (Event *)LODWORD(v1->NowFrame_98);
+        pEvent = (Event *)LODWORD(event->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pEvent, 0) )
         {
           EffectEspDelete(ESP_CORE_FLAG_SST|ESP_CORE_FLAG_NO_SUSPEND, 1u, 0, 0);
@@ -622,62 +623,63 @@ LABEL_15:
 // FO: 0x00466CE0 | RVA: 0x004678E0 | VA: 0x008678E0 | address: VERIFIED
 // 1.1.0 FO: 0x00467F50 | RVA: 0x00468B50 | VA: 0x00868B50 | code: same
 // called by: R213BridgeInit
+// call: void __usercall R213ChainInit(int emHit_no@<ecx>, uint32_t a2@<esi>, int chain_no, int idx)
 //======================================================================
-void __usercall R213ChainInit(int emHit_no@<ecx>, unsigned int a2@<esi>, int chain_no, int idx)
+void R213ChainInit(int emHit_no, uint32_t flag_index, int chain_no, int idx)
 {
-  uint16_t curRoomId_4FAC; // bx
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  ROOM_SAVE_DATA *v7; // eax
-  R213_WORK_mb *v8; // eax
-  cEmHit *v9; // edi
-  cEm *v10; // eax
-  R213_WORK_mb *v11; // eax
-  cEmHit *v12; // edi
-  cObjChain *v13; // eax
-  unsigned int v14; // [esp+0h] [ebp-28h]
-  uint16_t v15; // [esp+0h] [ebp-28h]
-  WORD v16; // [esp+0h] [ebp-28h]
+  uint16_t curRoomId;
+  ROOM_SAVE_DATA *RoomSavePtr;
+  ROOM_SAVE_DATA *roomSave;
+  R213_WORK_mb *r213Work;
+  cEmHit *emHit;
+  cEm *chain;
+  R213_WORK_mb *r213Work2;
+  cEmHit *emHit2;
+  cObjChain *chain2;
+  uint32_t v14;
+  uint16_t curRoomId2;
+  WORD curRoomId3;
 
   R213StatusSetChain(0, emHit_no, chain_no, idx, v14);
-  curRoomId_4FAC = pG->curRoomId_4FAC;
-  if ( (int)a2 >= 0x20 )
+  curRoomId = pG->curRoomId_4FAC;
+  if ( (int)flag_index >= 0x20 )
   {
     OSReport("HALT %s(%d)\n", "c:\\dev\\bio4_pc\\project\\bio4pc\\src\\flag_rsf.h", 0x19);
     MEMORY[0x11111111] = 0;
   }
-  RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, curRoomId_4FAC);
-  v15 = pG->curRoomId_4FAC;
-  if ( ((0x80000000 >> (a2 & 0x1F)) & RoomSavePtr->save_flg_4[a2 >> 5]) != 0 )
+  RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, curRoomId);
+  curRoomId2 = pG->curRoomId_4FAC;
+  if ( ((0x80000000 >> (flag_index & 0x1F)) & RoomSavePtr->save_flg_4[flag_index >> 5]) != 0 )
   {
-    v7 = cRoomData::getRoomSavePtr(&RoomData, v15);
-    v16 = pG->curRoomId_4FAC;
-    if ( (v7->save_flg_4[0] & 0x1000000) != 0 )
+    roomSave = cRoomData::getRoomSavePtr(&RoomData, curRoomId2);
+    curRoomId3 = pG->curRoomId_4FAC;
+    if ( (roomSave->save_flg_4[0] & 0x1000000) != 0 )
     {
-      RoomFlagSet_mb(a2, v16);
-      v11 = g_R213_work;
-      v12 = g_R213_work->emHit_8[emHit_no];
-      if ( v12 )
-        v12->hp_324 = 0;
-      v13 = v11->chain_A0[chain_no];
-      if ( v13 )
-        v13->be_flag_4 &= ~2u;
+      RoomFlagSet_mb(flag_index, curRoomId3);
+      r213Work2 = g_R213_work;
+      emHit2 = g_R213_work->emHit_8[emHit_no];
+      if ( emHit2 )
+        emHit2->hp_324 = 0;
+      chain2 = r213Work2->chain_A0[chain_no];
+      if ( chain2 )
+        chain2->be_flag_4 &= ~2u;
     }
     else
     {
-      RoomFlagSet_mb(a2, v16);
-      v8 = g_R213_work;
-      v9 = g_R213_work->emHit_8[emHit_no];
-      if ( v9 )
-        v9->hp_324 = 0;
-      v10 = (cEm *)v8->chain_A0[chain_no];
-      if ( v10 )
-        PenClothFixClear(v10, &Cloth, 0x10u);
+      RoomFlagSet_mb(flag_index, curRoomId3);
+      r213Work = g_R213_work;
+      emHit = g_R213_work->emHit_8[emHit_no];
+      if ( emHit )
+        emHit->hp_324 = 0;
+      chain = (cEm *)r213Work->chain_A0[chain_no];
+      if ( chain )
+        PenClothFixClear(chain, &Cloth, 0x10u);
     }
     SmdSetTrans(idx, 0);
   }
-  else if ( (cRoomData::getRoomSavePtr(&RoomData, v15)->save_flg_4[0] & 0x40000000) != 0 )
+  else if ( (cRoomData::getRoomSavePtr(&RoomData, curRoomId2)->save_flg_4[0] & 0x40000000) != 0 )
   {
-    R213StatusSetChain(1, emHit_no, chain_no, idx, a2);
+    R213StatusSetChain(1, emHit_no, chain_no, idx, flag_index);
   }
 }
 // 468B71: variable 'v14' is possibly undefined
@@ -688,13 +690,13 @@ void __usercall R213ChainInit(int emHit_no@<ecx>, unsigned int a2@<esi>, int cha
 // 1.1.0 FO: 0x00468160 | RVA: 0x00468D60 | VA: 0x00868D60 | code: same
 // called by: R213BridgeAngMove, R213BridgeInit, R213EventBridgeDownEnd, R213EventChainBreakEnd, R213EventSwitchEnd, R213StatusSetBridge
 //======================================================================
-void __cdecl R213BridgeAngSet(float a1)
+void R213BridgeAngSet(float a1)
 {
-  cObjScr *ObjPtr; // eax
-  Vec *p_ang_A0; // esi
-  cSat *satPtr_9C; // ecx
-  float v4; // [esp+0h] [ebp-14h]
-  Vec newAng; // [esp+4h] [ebp-10h] BYREF
+  cObjScr *ObjPtr;
+  Vec *p_ang;
+  cSat *satPtr;
+  float v4;
+  Vec newAng;
 
   if ( a1 > 1.570796370506287 )
     a1 = 1.5707964;
@@ -705,13 +707,13 @@ void __cdecl R213BridgeAngSet(float a1)
   if ( ObjPtr )
   {
     newAng.x = ObjPtr->ang_A0.x;
-    p_ang_A0 = &ObjPtr->ang_A0;
+    p_ang = &ObjPtr->ang_A0;
     newAng.y = ObjPtr->ang_A0.y;
     newAng.z = a1 * -1.0;
     cModel::setAng(ObjPtr, &newAng);
-    satPtr_9C = g_R213_work->satPtr_9C;
-    if ( satPtr_9C )
-      cSat::setCoord(satPtr_9C, &pos, p_ang_A0);
+    satPtr = g_R213_work->satPtr_9C;
+    if ( satPtr )
+      cSat::setCoord(satPtr, &pos, p_ang);
   }
   R213ChainAngSet(0, 0x40, 0);
   R213ChainAngSet(1, 0x41, 0);
@@ -725,9 +727,9 @@ void __cdecl R213BridgeAngSet(float a1)
 //======================================================================
 void R213SuBreakModel()
 {
-  R213_WORK_mb *v0; // eax
-  cSat *satPtr_88; // ecx
-  cSat *satPtr_94; // ecx
+  R213_WORK_mb *r213Work;
+  cSat *satPtr;
+  cSat *satPtr2;
 
   SmdSetTrans(0x11, 0);
   SmdSetTrans(0x12, 0);
@@ -739,20 +741,20 @@ void R213SuBreakModel()
   SceAtSetEnable(0x8Cu, 1);
   SceAtSetEnable(0x8Du, 1);
   SceAtSetEnable(0x8Eu, 1);
-  v0 = g_R213_work;
-  satPtr_88 = g_R213_work->satPtr_88;
-  if ( satPtr_88 )
-    satPtr_88->m_Flag_2A &= ~4u;
-  satPtr_94 = v0->satPtr_94;
-  if ( satPtr_94 )
-    satPtr_94->m_Flag_2A &= ~4u;
+  r213Work = g_R213_work;
+  satPtr = g_R213_work->satPtr_88;
+  if ( satPtr )
+    satPtr->m_Flag_2A &= ~4u;
+  satPtr2 = r213Work->satPtr_94;
+  if ( satPtr2 )
+    satPtr2->m_Flag_2A &= ~4u;
   if ( pG->languageId_4FA3 )
   {
-    cEmWrap::setFlag(&v0->emWrap_1C, 0x20000000);
+    cEmWrap::setFlag(&r213Work->emWrap_1C, 0x20000000);
     cEmWrap::setFlag(&g_R213_work->emWrap_28, 0x20000000);
-    v0 = g_R213_work;
+    r213Work = g_R213_work;
   }
-  cEmWrap::setFlag(&v0->emWrap_34, 0x20000000);
+  cEmWrap::setFlag(&r213Work->emWrap_34, 0x20000000);
   cEmWrap::setFlag(&g_R213_work->emWrap_4C, 0x20000000);
   cEmWrap::setFlag(&g_R213_work->emWrap_58, 0x20000000);
   cEmWrap::setFlag(&g_R213_work->emWrap_70, 0x20000000);
@@ -769,7 +771,7 @@ void R213SuBreakModel()
 // 1.1.0 FO: 0x00468440 | RVA: 0x00469040 | VA: 0x00869040 | code: same
 // called by: R213EventSuBreakMain
 //======================================================================
-void __cdecl R213EventSuBreakEnd()
+void R213EventSuBreakEnd()
 {
   SndStrReq_0(g_R213_work->SndHandleId_B8, 8, 0, 0);
   R213SuBreakModel();
@@ -786,54 +788,55 @@ void __cdecl R213EventSuBreakEnd()
 // FO: 0x00467250 | RVA: 0x00467E50 | VA: 0x00867E50 | address: VERIFIED
 // 1.1.0 FO: 0x004684C0 | RVA: 0x004690C0 | VA: 0x008690C0 | code: same
 // called by: nobody found
+// call: void __usercall R213StatusSetBridge(int a1@<ecx>, int a2@<edx>)
 //======================================================================
-void __usercall R213StatusSetBridge(int a1@<ecx>, int a2@<edx>)
+void R213StatusSetBridge(int a1, int a2)
 {
-  R213_WORK_mb *v2; // eax
-  cSat *v3; // ecx
-  cSat *v4; // ecx
-  double v5; // st7
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  cSat *satPtr_8C; // ecx
-  cSat *satPtr_90; // ecx
+  R213_WORK_mb *r213Work;
+  cSat *satPtr;
+  cSat *satPtr2;
+  double v5;
+  ROOM_SAVE_DATA *RoomSavePtr;
+  cSat *satPtr3;
+  cSat *satPtr4;
 
   if ( a2 == 2 )
   {
     RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
     RoomSavePtr->save_flg_4[0] |= 0x8000000u;
-    v2 = g_R213_work;
-    satPtr_8C = g_R213_work->satPtr_8C;
-    if ( satPtr_8C )
-      satPtr_8C->m_Flag_2A &= ~4u;
-    satPtr_90 = v2->satPtr_90;
-    if ( satPtr_90 )
-      satPtr_90->m_Flag_2A |= 4u;
+    r213Work = g_R213_work;
+    satPtr3 = g_R213_work->satPtr_8C;
+    if ( satPtr3 )
+      satPtr3->m_Flag_2A &= ~4u;
+    satPtr4 = r213Work->satPtr_90;
+    if ( satPtr4 )
+      satPtr4->m_Flag_2A |= 4u;
     v5 = 1.5707964;
   }
   else
   {
-    v2 = g_R213_work;
-    v3 = g_R213_work->satPtr_8C;
-    if ( v3 )
-      v3->m_Flag_2A |= 4u;
-    v4 = v2->satPtr_90;
-    if ( v4 )
-      v4->m_Flag_2A &= ~4u;
+    r213Work = g_R213_work;
+    satPtr = g_R213_work->satPtr_8C;
+    if ( satPtr )
+      satPtr->m_Flag_2A |= 4u;
+    satPtr2 = r213Work->satPtr_90;
+    if ( satPtr2 )
+      satPtr2->m_Flag_2A &= ~4u;
     if ( a2 )
     {
       if ( a2 != 1 )
         goto LABEL_17;
-      v5 = (double)(int)v2->chainBreakNum_B4 * 0.001745329326569974 + 0.7853981852531433;
+      v5 = (double)(int)r213Work->chainBreakNum_B4 * 0.001745329326569974 + 0.7853981852531433;
     }
     else
     {
       v5 = 0.34906587;
     }
   }
-  v2->bridgeAng_A8 = v5;
+  r213Work->bridgeAng_A8 = v5;
 LABEL_17:
-  v2->curBridgeAng_mb_AC = v2->bridgeAng_A8;
-  R213BridgeAngSet(v2->bridgeAng_A8);
+  r213Work->curBridgeAng_mb_AC = r213Work->bridgeAng_A8;
+  R213BridgeAngSet(r213Work->bridgeAng_A8);
 }
 // 469151: conditional instruction was optimized away because edx.4>=3u
 
@@ -843,59 +846,59 @@ LABEL_17:
 // 1.1.0 FO: 0x004685B0 | RVA: 0x004691B0 | VA: 0x008691B0 | code: same
 // called by: R213EventBridgeDownMain, R213EventChainBreakMove, R213EventSwitchMain
 //======================================================================
-void __cdecl R213BridgeAngMove(float a1, char a2)
+void R213BridgeAngMove(float a1, char a2)
 {
-  R213_WORK_mb *v2; // ecx
-  float *p_curBridgeAng_mb_AC; // edx
-  float *p_bridgeAng_A8; // ecx
-  GLOBAL_WK *v5; // eax
-  double v6; // st7
-  GLOBAL_WK *v7; // ecx
-  float v8; // [esp+4h] [ebp-8h]
-  float v9; // [esp+8h] [ebp-4h]
-  float v10; // [esp+8h] [ebp-4h]
-  float v11; // [esp+14h] [ebp+8h]
+  R213_WORK_mb *r213Work;
+  float *p_curBridgeAng_mb;
+  float *p_bridgeAng;
+  GLOBAL_WK *game;
+  double v6;
+  GLOBAL_WK *game2;
+  float v8;
+  float v9;
+  float v10;
+  float v11;
 
-  v2 = g_R213_work;
-  p_curBridgeAng_mb_AC = &g_R213_work->curBridgeAng_mb_AC;
+  r213Work = g_R213_work;
+  p_curBridgeAng_mb = &g_R213_work->curBridgeAng_mb_AC;
   if ( a1 >= (double)g_R213_work->curBridgeAng_mb_AC )
   {
-    *p_curBridgeAng_mb_AC = a1;
-    p_bridgeAng_A8 = &v2->bridgeAng_A8;
+    *p_curBridgeAng_mb = a1;
+    p_bridgeAng = &r213Work->bridgeAng_A8;
     v9 = 0.5;
     v11 = 2.0;
-    if ( *p_curBridgeAng_mb_AC > (double)*p_bridgeAng_A8 )
+    if ( *p_curBridgeAng_mb > (double)*p_bridgeAng )
     {
       do
       {
-        v5 = pG;
-        *p_bridgeAng_A8 = 3.141592741012573 * v9 / 180.0 * pG->deltaTime_70 + *p_bridgeAng_A8;
-        v9 = v9 + v5->deltaTime_70 * 0.05000000074505806;
-        if ( *p_curBridgeAng_mb_AC <= (double)*p_bridgeAng_A8 )
-          *p_bridgeAng_A8 = *p_curBridgeAng_mb_AC;
-        R213BridgeAngSet(*p_bridgeAng_A8);
+        game = pG;
+        *p_bridgeAng = 3.141592741012573 * v9 / 180.0 * pG->deltaTime_70 + *p_bridgeAng;
+        v9 = v9 + game->deltaTime_70 * 0.05000000074505806;
+        if ( *p_curBridgeAng_mb <= (double)*p_bridgeAng )
+          *p_bridgeAng = *p_curBridgeAng_mb;
+        R213BridgeAngSet(*p_bridgeAng);
         SceSleep(1u);
-        p_bridgeAng_A8 = &g_R213_work->bridgeAng_A8;
-        p_curBridgeAng_mb_AC = &g_R213_work->curBridgeAng_mb_AC;
+        p_bridgeAng = &g_R213_work->bridgeAng_A8;
+        p_curBridgeAng_mb = &g_R213_work->curBridgeAng_mb_AC;
       }
       while ( g_R213_work->curBridgeAng_mb_AC > (double)g_R213_work->bridgeAng_A8 );
     }
     if ( a2 == 1 )
       EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 0xDu, ESP_CORE_FLAG_NO_SUSPEND, 6u, 0, 0);
     v6 = 0.0;
-    v7 = pG;
+    game2 = pG;
     while ( 1 )
     {
       v10 = v6;
       if ( v10 >= 10.0 )
         break;
-      v11 = v11 - v7->deltaTime_70 * 0.2000000029802322;
+      v11 = v11 - game2->deltaTime_70 * 0.2000000029802322;
       if ( v11 < 0.1000000014901161 )
         v11 = 0.1;
       v8 = fRand1_1() * v11 * 3.141592741012573 / 180.0 + g_R213_work->bridgeAng_A8;
       R213BridgeAngSet(v8);
       SceSleep(1u);
-      v7 = pG;
+      game2 = pG;
       v6 = pG->deltaTime_70 + v10;
     }
     R213BridgeAngSet(g_R213_work->bridgeAng_A8);
@@ -908,15 +911,15 @@ void __cdecl R213BridgeAngMove(float a1, char a2)
 // 1.1.0 FO: 0x004687B0 | RVA: 0x004693B0 | VA: 0x008693B0 | code: same
 // called by: R213EventSwitchMain
 //======================================================================
-void __cdecl R213EventSwitchEnd()
+void R213EventSwitchEnd()
 {
-  cObjScr *ObjPtr; // eax
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  R213_WORK_mb *v2; // ecx
-  cSat *satPtr_8C; // eax
-  cSat *satPtr_90; // eax
-  float v5; // [esp+4h] [ebp-14h]
-  Vec newAng; // [esp+8h] [ebp-10h] BYREF
+  cObjScr *ObjPtr;
+  ROOM_SAVE_DATA *RoomSavePtr;
+  R213_WORK_mb *r213Work;
+  cSat *satPtr;
+  cSat *satPtr2;
+  float v5;
+  Vec newAng;
 
   ObjPtr = SmdGetObjPtr(0x1E);
   if ( ObjPtr )
@@ -934,16 +937,16 @@ void __cdecl R213EventSwitchEnd()
     R213StatusSetChain(1, 2, 1, 0x41, 4u);
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x1000000) == 0 )
   {
-    v2 = g_R213_work;
-    satPtr_8C = g_R213_work->satPtr_8C;
-    if ( satPtr_8C )
-      satPtr_8C->m_Flag_2A |= 4u;
-    satPtr_90 = v2->satPtr_90;
-    if ( satPtr_90 )
-      satPtr_90->m_Flag_2A &= ~4u;
-    v5 = (double)(int)v2->chainBreakNum_B4 * 0.001745329326569974 + 0.7853981852531433;
-    v2->bridgeAng_A8 = v5;
-    v2->curBridgeAng_mb_AC = v5;
+    r213Work = g_R213_work;
+    satPtr = g_R213_work->satPtr_8C;
+    if ( satPtr )
+      satPtr->m_Flag_2A |= 4u;
+    satPtr2 = r213Work->satPtr_90;
+    if ( satPtr2 )
+      satPtr2->m_Flag_2A &= ~4u;
+    v5 = (double)(int)r213Work->chainBreakNum_B4 * 0.001745329326569974 + 0.7853981852531433;
+    r213Work->bridgeAng_A8 = v5;
+    r213Work->curBridgeAng_mb_AC = v5;
     R213BridgeAngSet(v5);
   }
   EffectEspDelete(ESP_CORE_FLAG_NO_SUSPEND, 6u, 0, 0);
@@ -959,55 +962,55 @@ void __cdecl R213EventSwitchEnd()
 // 1.1.0 FO: 0x004689A0 | RVA: 0x004695A0 | VA: 0x008695A0 | code: same
 // called by: R213EventBridgeDownMain
 //======================================================================
-void __cdecl R213EventBridgeDownEnd()
+void R213EventBridgeDownEnd()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  R213_WORK_mb *v1; // eax
-  cSat *satPtr_8C; // ecx
-  cSat *satPtr_90; // ecx
-  ROOM_SAVE_DATA *v4; // eax
-  R213_WORK_mb *v5; // ecx
-  cEmHit *v6; // eax
-  cObjChain *v7; // ecx
-  ROOM_SAVE_DATA *v8; // eax
-  R213_WORK_mb *v9; // ecx
-  cEmHit *v10; // eax
-  cObjChain *v11; // ecx
+  ROOM_SAVE_DATA *RoomSavePtr;
+  R213_WORK_mb *r213Work;
+  cSat *satPtr;
+  cSat *satPtr2;
+  ROOM_SAVE_DATA *roomSave;
+  R213_WORK_mb *r213Work2;
+  cEmHit *emHit;
+  cObjChain *chain;
+  ROOM_SAVE_DATA *roomSave2;
+  R213_WORK_mb *r213Work3;
+  cEmHit *emHit2;
+  cObjChain *chain2;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x8000000u;
-  v1 = g_R213_work;
-  satPtr_8C = g_R213_work->satPtr_8C;
-  if ( satPtr_8C )
-    satPtr_8C->m_Flag_2A &= ~4u;
-  satPtr_90 = v1->satPtr_90;
-  if ( satPtr_90 )
-    satPtr_90->m_Flag_2A |= 4u;
-  v1->bridgeAng_A8 = 1.5707964;
-  v1->curBridgeAng_mb_AC = 1.5707964;
+  r213Work = g_R213_work;
+  satPtr = g_R213_work->satPtr_8C;
+  if ( satPtr )
+    satPtr->m_Flag_2A &= ~4u;
+  satPtr2 = r213Work->satPtr_90;
+  if ( satPtr2 )
+    satPtr2->m_Flag_2A |= 4u;
+  r213Work->bridgeAng_A8 = 1.5707964;
+  r213Work->curBridgeAng_mb_AC = 1.5707964;
   R213BridgeAngSet(1.5707964);
   EffectEspDelete(ESP_CORE_FLAG_NO_SUSPEND, 7u, 0, 0);
   EffectEspgenDelete(ESP_CORE_FLAG_NO_SUSPEND, 7u, 0);
   EffectEfmDelete(ESP_CORE_FLAG_NO_SUSPEND, 7u, 0);
-  v4 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-  v4->save_flg_4[0] |= 0x10000000u;
-  v5 = g_R213_work;
-  v6 = g_R213_work->emHit_8[1];
-  if ( v6 )
-    v6->hp_324 = 0;
-  v7 = v5->chain_A0[0];
-  if ( v7 )
-    v7->be_flag_4 &= ~2u;
+  roomSave = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
+  roomSave->save_flg_4[0] |= 0x10000000u;
+  r213Work2 = g_R213_work;
+  emHit = g_R213_work->emHit_8[1];
+  if ( emHit )
+    emHit->hp_324 = 0;
+  chain = r213Work2->chain_A0[0];
+  if ( chain )
+    chain->be_flag_4 &= ~2u;
   SmdSetTrans(0x40, 0);
-  v8 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-  v8->save_flg_4[0] |= 0x8000000u;
-  v9 = g_R213_work;
-  v10 = g_R213_work->emHit_8[2];
-  if ( v10 )
-    v10->hp_324 = 0;
-  v11 = v9->chain_A0[1];
-  if ( v11 )
-    v11->be_flag_4 &= ~2u;
+  roomSave2 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
+  roomSave2->save_flg_4[0] |= 0x8000000u;
+  r213Work3 = g_R213_work;
+  emHit2 = g_R213_work->emHit_8[2];
+  if ( emHit2 )
+    emHit2->hp_324 = 0;
+  chain2 = r213Work3->chain_A0[1];
+  if ( chain2 )
+    chain2->be_flag_4 &= ~2u;
   SmdSetTrans(0x41, 0);
   CameraControl::Comeback(&CamCtrl, 0);
   SceEventEnd(0);
@@ -1019,24 +1022,24 @@ void __cdecl R213EventBridgeDownEnd()
 // 1.1.0 FO: 0x00468BC0 | RVA: 0x004697C0 | VA: 0x008697C0 | code: same
 // address taken by: R213SuMove
 //======================================================================
-void __cdecl R213EventSuBreakMain()
+void R213EventSuBreakMain()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  cEmHit *v1; // esi
-  double i; // st7
-  float v3; // [esp+8h] [ebp-4h]
+  ROOM_SAVE_DATA *RoomSavePtr;
+  cEmHit *emHit;
+  double i;
+  float i2;
 
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x20000000) == 0 )
   {
     RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
     RoomSavePtr->save_flg_4[0] |= 0x20000000u;
     SceEventStart(1);
-    v1 = g_R213_work->emHit_8[0];
-    if ( v1 )
+    emHit = g_R213_work->emHit_8[0];
+    if ( emHit )
     {
-      EffectEspDelete(ESP_CORE_FLAG_NONE, 2u, v1, 0);
-      EffectEspgenDelete(ESP_CORE_FLAG_NONE, 2u, v1);
-      EffectEfmDelete(ESP_CORE_FLAG_NONE, 2u, v1);
+      EffectEspDelete(ESP_CORE_FLAG_NONE, 2u, emHit, 0);
+      EffectEspgenDelete(ESP_CORE_FLAG_NONE, 2u, emHit);
+      EffectEfmDelete(ESP_CORE_FLAG_NONE, 2u, emHit);
     }
     EffectEspDelete(ESP_CORE_FLAG_NO_SUSPEND, 2u, 0, 0);
     EffectEspgenDelete(ESP_CORE_FLAG_NO_SUSPEND, 2u, 0);
@@ -1047,10 +1050,10 @@ void __cdecl R213EventSuBreakMain()
     SceSetEventCancel(1, R213EventSuBreakEnd, 0, 0xFFFFFFFF, 1);
     g_R213_work->SndHandleId_B8 = SndStrPlayBlock(1, 4, 0.0);
     CameraControl::CutCall(&CamCtrl, 5);
-    for ( i = 0.0; ; i = pG->deltaTime_70 + v3 )
+    for ( i = 0.0; ; i = pG->deltaTime_70 + i2 )
     {
-      v3 = i;
-      if ( v3 >= 210.0 )
+      i2 = i;
+      if ( i2 >= 210.0 )
         break;
       SceSleep(1u);
     }
@@ -1067,16 +1070,16 @@ void __cdecl R213EventSuBreakMain()
 //======================================================================
 void R213EventSwitchMain()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  cObjScr *ObjPtr; // eax
-  cModel *v2; // esi
-  cObjScr *v3; // eax
-  ROOM_SAVE_DATA *v4; // eax
-  cObjScr *v5; // eax
-  cObjScr *v6; // eax
-  Vec *p_pos_94; // esi
-  float v8; // [esp+Ch] [ebp-14h]
-  Vec newAng; // [esp+10h] [ebp-10h] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  cObjScr *ObjPtr;
+  cModel *model;
+  cObjScr *scrObj;
+  ROOM_SAVE_DATA *roomSave;
+  cObjScr *scrObj2;
+  cObjScr *scrObj3;
+  Vec *p_pos;
+  float v8;
+  Vec newAng;
 
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x40000000) == 0 )
   {
@@ -1091,46 +1094,46 @@ void R213EventSwitchMain()
       SceAtSetEnable(4u, 0);
       SceSetEventCancel(1, R213EventSwitchEnd, 0, 0xFFFFFFFF, 1);
       ObjPtr = SmdGetObjPtr(0x1E);
-      v2 = ObjPtr;
+      model = ObjPtr;
       if ( ObjPtr )
       {
         SndCall(6u, 0, &ObjPtr->pos_94, 0, 0, 0);
-        newAng.x = pG->deltaTime_70 * 0.06981317202250163 + v2->ang_A0.x;
-        newAng.y = v2->ang_A0.y;
-        newAng.z = v2->ang_A0.z;
-        cModel::setAng(v2, &newAng);
-        while ( v2->ang_A0.x < 1.570796370506287 )
+        newAng.x = pG->deltaTime_70 * 0.06981317202250163 + model->ang_A0.x;
+        newAng.y = model->ang_A0.y;
+        newAng.z = model->ang_A0.z;
+        cModel::setAng(model, &newAng);
+        while ( model->ang_A0.x < 1.570796370506287 )
         {
           SceSleep(1u);
-          newAng.x = pG->deltaTime_70 * 0.06981317202250163 + v2->ang_A0.x;
-          newAng.y = v2->ang_A0.y;
-          newAng.z = v2->ang_A0.z;
-          cModel::setAng(v2, &newAng);
+          newAng.x = pG->deltaTime_70 * 0.06981317202250163 + model->ang_A0.x;
+          newAng.y = model->ang_A0.y;
+          newAng.z = model->ang_A0.z;
+          cModel::setAng(model, &newAng);
         }
         newAng.x = 1.5707964;
-        newAng.y = v2->ang_A0.y;
-        newAng.z = v2->ang_A0.z;
-        cModel::setAng(v2, &newAng);
+        newAng.y = model->ang_A0.y;
+        newAng.z = model->ang_A0.z;
+        cModel::setAng(model, &newAng);
       }
       if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x1000000) == 0 )
       {
         CameraControl::CutCall(&CamCtrl, 4);
         SceSleep(0xAu);
-        v3 = SmdGetObjPtr(0x3B);
-        if ( v3 )
-          SndCall(6u, 7u, &v3->pos_94, 0, 0, 0);
+        scrObj = SmdGetObjPtr(0x3B);
+        if ( scrObj )
+          SndCall(6u, 7u, &scrObj->pos_94, 0, 0, 0);
         R213BridgeAngMove(0.78539819, 1);
         SceSleep(0x14u);
         CameraControl::CutCall(&CamCtrl, 7);
         SceSleep(0xAu);
-        v4 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-        v4->save_flg_4[0] |= 0x800000u;
-        v5 = SmdGetObjPtr(0x40);
-        EstSet_0(0, 0xFFFFFFFF, &v5->pos_94, &v5->ang_A0, 1u, 0xCu, ESP_CORE_FLAG_NO_SUSPEND, 6u, 0, 0);
-        v6 = SmdGetObjPtr(0x41);
-        p_pos_94 = &v6->pos_94;
-        EstSet_0(0, 0xFFFFFFFF, &v6->pos_94, &v6->ang_A0, 1u, 0xCu, ESP_CORE_FLAG_NO_SUSPEND, 6u, 0, 0);
-        SndCall(6u, 8u, p_pos_94, 0, 0, 0);
+        roomSave = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
+        roomSave->save_flg_4[0] |= 0x800000u;
+        scrObj2 = SmdGetObjPtr(0x40);
+        EstSet_0(0, 0xFFFFFFFF, &scrObj2->pos_94, &scrObj2->ang_A0, 1u, 0xCu, ESP_CORE_FLAG_NO_SUSPEND, 6u, 0, 0);
+        scrObj3 = SmdGetObjPtr(0x41);
+        p_pos = &scrObj3->pos_94;
+        EstSet_0(0, 0xFFFFFFFF, &scrObj3->pos_94, &scrObj3->ang_A0, 1u, 0xCu, ESP_CORE_FLAG_NO_SUSPEND, 6u, 0, 0);
+        SndCall(6u, 8u, p_pos, 0, 0, 0);
         v8 = g_R213_work->bridgeAng_A8 + 0.001745329326569974;
         R213BridgeAngMove(v8, 0);
         while ( !CameraControl::IsMotionEnd(&CamCtrl) )
@@ -1154,10 +1157,10 @@ void R213EventSwitchMain()
 // 1.1.0 FO: 0x004691C0 | RVA: 0x00469DC0 | VA: 0x00869DC0 | code: same
 // address taken by: R213EventChainBreakEnd
 //======================================================================
-void __cdecl R213EventBridgeDownMain()
+void R213EventBridgeDownMain()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  cObjScr *ObjPtr; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
+  cObjScr *ObjPtr;
 
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x1000000) == 0 )
   {
@@ -1185,49 +1188,49 @@ void __cdecl R213EventBridgeDownMain()
 // 1.1.0 FO: 0x00469310 | RVA: 0x00469F10 | VA: 0x00869F10 | code: same
 // address taken by: R213SuInit
 //======================================================================
-void __cdecl R213SuMove()
+void R213SuMove()
 {
-  cObjScr *ObjPtr; // ebx
-  cObjScr *v1; // eax
-  float *v2; // edi
-  double v3; // st7
-  GLOBAL_WK *v4; // ecx
-  cEmHit *v5; // esi
-  uint8_t m_Wep_6; // al
-  int v7; // edi
-  int WepDmVal; // eax
-  float *v9; // [esp+8h] [ebp-40h]
-  float v10; // [esp+Ch] [ebp-3Ch]
-  float v11; // [esp+10h] [ebp-38h]
-  float v12; // [esp+14h] [ebp-34h]
-  float v13; // [esp+1Ch] [ebp-2Ch]
-  float v14; // [esp+1Ch] [ebp-2Ch]
-  int v15; // [esp+1Ch] [ebp-2Ch]
-  float v16; // [esp+20h] [ebp-28h]
-  float v17; // [esp+24h] [ebp-24h]
-  int v18; // [esp+28h] [ebp-20h]
-  float v19; // [esp+28h] [ebp-20h]
-  float v20; // [esp+28h] [ebp-20h]
-  float v21; // [esp+28h] [ebp-20h]
-  Vec pAng; // [esp+2Ch] [ebp-1Ch] BYREF
-  Vec pPos; // [esp+38h] [ebp-10h] BYREF
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  float *v2;
+  double v3;
+  GLOBAL_WK *game;
+  cEmHit *emHit;
+  uint8_t Wep;
+  int v7;
+  int WepDmVal;
+  float *v9;
+  float v10;
+  float v11;
+  float v12;
+  float sinRet;
+  float v14;
+  int WepDmVal2;
+  float v16;
+  float v17;
+  int v18;
+  float sinRet2;
+  float cosRet;
+  float v21;
+  Vec pAng;
+  Vec pPos;
 
   ObjPtr = SmdGetObjPtr(0x11);
-  v1 = SmdGetObjPtr(0x12);
-  v2 = (float *)v1;
-  v9 = (float *)v1;
-  if ( ObjPtr && v1 )
+  scrObj = SmdGetObjPtr(0x12);
+  v2 = (float *)scrObj;
+  v9 = (float *)scrObj;
+  if ( ObjPtr && scrObj )
   {
     v3 = 0.0;
     ObjPtr->be_flag_4 |= 0x20u;
     v10 = 0.0;
-    v1->be_flag_4 |= 0x20u;
+    scrObj->be_flag_4 |= 0x20u;
     v11 = 0.0;
     v12 = 0.0;
     v17 = 0.0;
     while ( 1 )
     {
-      v4 = pG;
+      game = pG;
       v17 = v17 - pG->deltaTime_70;
       if ( v3 >= v17 )
       {
@@ -1236,58 +1239,58 @@ void __cdecl R213SuMove()
         if ( v18 > 1 )
           v17 = 1.0 - pG->deltaTime_70 + v17;
         SndCall(6u, 3u, &ObjPtr->pos_94, 0, 0, 0);
-        v4 = pG;
+        game = pG;
       }
-      v10 = v4->deltaTime_70 * flt_8265C0 + v10;
-      v11 = v4->deltaTime_70 * flt_8265BC + v11;
-      v12 = v4->deltaTime_70 * flt_8265B8 + v12;
-      v19 = sin(v10);
-      v16 = v19 * flt_8265B4 + 1.0;
+      v10 = game->deltaTime_70 * flt_8265C0 + v10;
+      v11 = game->deltaTime_70 * flt_8265BC + v11;
+      v12 = game->deltaTime_70 * flt_8265B8 + v12;
+      sinRet2 = sin(v10);
+      v16 = sinRet2 * flt_8265B4 + 1.0;
       ObjPtr->scale_AC.x = v16;
-      v20 = cos(v11);
-      v21 = v20 * flt_8265B0 + 1.0;
+      cosRet = cos(v11);
+      v21 = cosRet * flt_8265B0 + 1.0;
       ObjPtr->scale_AC.y = v21;
-      v13 = sin(v12);
-      v14 = v13 * flt_8265AC + 1.0;
+      sinRet = sin(v12);
+      v14 = sinRet * flt_8265AC + 1.0;
       ObjPtr->scale_AC.z = v14;
       v2[0x2B] = v16;
       v2[0x2C] = v21;
       v2[0x2D] = v14;
       if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x20000000) == 0 )
       {
-        v5 = g_R213_work->emHit_8[0];
-        if ( v5 )
+        emHit = g_R213_work->emHit_8[0];
+        if ( emHit )
         {
           if ( cEmHit::ckStatus(g_R213_work->emHit_8[0]) == 1 )
           {
-            switch ( v5->m_DmgInfo_328.m_Wep_6 )
+            switch ( emHit->m_DmgInfo_328.m_Wep_6 )
             {
-              case 0xBu:
-              case 0xCu:
-              case 0x1Bu:
-              case 0x27u:
-                EmDmBloodSet2(v5, 1u, 0x10u, 0, ESP_CORE_FLAG_NONE, 2u);
+              case 0xB:
+              case 0xC:
+              case 0x1B:
+              case 0x27:
+                EmDmBloodSet2(emHit, 1u, 0x10u, 0, ESP_CORE_FLAG_NONE, 2u);
                 break;
               default:
-                EmDmBloodSet2(v5, 1u, 6u, 0, ESP_CORE_FLAG_NONE, 2u);
+                EmDmBloodSet2(emHit, 1u, 6u, 0, ESP_CORE_FLAG_NONE, 2u);
                 break;
             }
-            if ( EmGetDmPos(v5, &pPos, &pAng) )
+            if ( EmGetDmPos(emHit, &pPos, &pAng) )
               SndCall(6u, 0xBu, &pPos, 0, 0, 0);
-            m_Wep_6 = v5->m_DmgInfo_328.m_Wep_6;
+            Wep = emHit->m_DmgInfo_328.m_Wep_6;
             LOWORD(v7) = 0x64;
-            if ( m_Wep_6 < 0x31u )
+            if ( Wep < 0x31u )
             {
-              WepDmVal = GetWepDmVal(v5, m_Wep_6, 0);
+              WepDmVal = GetWepDmVal(emHit, Wep, 0);
               LOWORD(v7) = WepDmVal;
-              v15 = WepDmVal;
-              if ( GetWepSizeGroup(v5->m_DmgInfo_328.m_Wep_6) == PL_WEP_SIZE_SMALL )
-                v7 = (__int64)((double)v15 * 0.6399999856948853);
+              WepDmVal2 = WepDmVal;
+              if ( GetWepSizeGroup(emHit->m_DmgInfo_328.m_Wep_6) == PL_WEP_SIZE_SMALL )
+                v7 = (int64_t)((double)WepDmVal2 * 0.6399999856948853);
             }
-            v5->hp_324 -= v7;
-            if ( v5->hp_324 <= 0 )
+            emHit->hp_324 -= v7;
+            if ( emHit->hp_324 <= 0 )
             {
-              v5->hp_324 = 0;
+              emHit->hp_324 = 0;
               SceExec(0x14u, R213EventSuBreakMain, 0, 0, SCE_PRIO_2, 0);
               return;
             }
@@ -1300,12 +1303,6 @@ void __cdecl R213SuMove()
     }
   }
 }
-// 8265AC: using guessed type float flt_8265AC;
-// 8265B0: using guessed type float flt_8265B0;
-// 8265B4: using guessed type float flt_8265B4;
-// 8265B8: using guessed type float flt_8265B8;
-// 8265BC: using guessed type float flt_8265BC;
-// 8265C0: using guessed type float flt_8265C0;
 
 //======================================================================
 // R213EventChainBreakEnd
@@ -1313,23 +1310,23 @@ void __cdecl R213SuMove()
 // 1.1.0 FO: 0x004696D0 | RVA: 0x0046A2D0 | VA: 0x0086A2D0 | code: same
 // called by: R213EventChainBreakMove
 //======================================================================
-void __cdecl R213EventChainBreakEnd()
+void R213EventChainBreakEnd()
 {
-  R213_WORK_mb *v0; // eax
-  cSat *satPtr_8C; // ecx
-  cSat *satPtr_90; // ecx
-  float v3; // [esp+4h] [ebp-4h]
+  R213_WORK_mb *r213Work;
+  cSat *satPtr;
+  cSat *satPtr2;
+  float v3;
 
-  v0 = g_R213_work;
-  satPtr_8C = g_R213_work->satPtr_8C;
-  if ( satPtr_8C )
-    satPtr_8C->m_Flag_2A |= 4u;
-  satPtr_90 = v0->satPtr_90;
-  if ( satPtr_90 )
-    satPtr_90->m_Flag_2A &= ~4u;
-  v3 = (double)(int)v0->chainBreakNum_B4 * 0.001745329326569974 + 0.7853981852531433;
-  v0->bridgeAng_A8 = v3;
-  v0->curBridgeAng_mb_AC = v3;
+  r213Work = g_R213_work;
+  satPtr = g_R213_work->satPtr_8C;
+  if ( satPtr )
+    satPtr->m_Flag_2A |= 4u;
+  satPtr2 = r213Work->satPtr_90;
+  if ( satPtr2 )
+    satPtr2->m_Flag_2A &= ~4u;
+  v3 = (double)(int)r213Work->chainBreakNum_B4 * 0.001745329326569974 + 0.7853981852531433;
+  r213Work->bridgeAng_A8 = v3;
+  r213Work->curBridgeAng_mb_AC = v3;
   R213BridgeAngSet(v3);
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x10000000) != 0
     && (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x8000000) != 0 )
@@ -1348,12 +1345,12 @@ void __cdecl R213EventChainBreakEnd()
 //======================================================================
 void R213SuInit()
 {
-  cObjScr *ObjPtr; // eax
-  cObjScr *v1; // esi
-  cModelInfo *pModelInfo_15C; // ecx
-  cObjScr *v3; // eax
-  cEmHit *v4; // eax
-  cEm *v5; // esi
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  cModelInfo *pModelInfo;
+  cObjScr *scrObj2;
+  cEmHit *emHit;
+  cEm *pEm;
 
   g_R213_work->texRenderMgr_0 = 0;
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x20000000) != 0 )
@@ -1372,7 +1369,7 @@ void R213SuInit()
     SceAtSetEnable(0x8Eu, 0);
     if ( GetTexRenderMgr(&g_R213_work->texRenderMgr_0) )
     {
-      *(_WORD *)&stru_87C8F8.num_0 = 1;
+      *(uint16_t *)&stru_87C8F8.num_0 = 1;
       byte_87C8FC = 0xF7;
       byte_87C8FD = g_R213_work->texRenderMgr_0->m_Tex_no_28;
       EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 0, (ESP_CORE_FLG)(g_R213_work->texRenderMgr_0->m_Core_flg_2A | 1), 2u, 0, 0);
@@ -1382,45 +1379,42 @@ void R213SuInit()
       cLog::err_nullsubver(0, 0, "R213Init() : Manager alloc failed!!");
     }
     ObjPtr = SmdGetObjPtr(0x12);
-    v1 = ObjPtr;
+    scrObj = ObjPtr;
     if ( ObjPtr )
     {
       cModelInfo::setTexBlendTbl(ObjPtr->pModelInfo_15C, &stru_87C8F8);
-      cModelInfo::setBlendRatio(v1->pModelInfo_15C, 0xFFu);
-      pModelInfo_15C = v1->pModelInfo_15C;
-      *(_WORD *)&v1->Shader_type_136 = 0xF01;
-      v1->Refract_ratio_138 = 0xB4;
-      cModelInfo::setSpecular(pModelInfo_15C, 0xFFu, 0xFFu, 0xFFu);
+      cModelInfo::setBlendRatio(scrObj->pModelInfo_15C, 0xFFu);
+      pModelInfo = scrObj->pModelInfo_15C;
+      *(uint16_t *)&scrObj->Shader_type_136 = 0xF01;
+      scrObj->Refract_ratio_138 = 0xB4;
+      cModelInfo::setSpecular(pModelInfo, 0xFFu, 0xFFu, 0xFFu);
     }
     EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 5u, ESP_CORE_FLAG_NO_SUSPEND, 2u, 0, 0);
     SceExec(0x14u, R213SuMove, 0, 0, SCE_PRIO_2, 0);
-    v3 = SmdGetObjPtr(0x12);
-    if ( v3 )
+    scrObj2 = SmdGetObjPtr(0x12);
+    if ( scrObj2 )
     {
-      v4 = SetEmHit(
+      emHit = SetEmHit(
              (uint32_t)pG->pCore_48 + pG->pCore_48[8],
              (uint32_t)pG->pCore_48 + pG->pCore_48[9],
-             &v3->pos_94,
+             &scrObj2->pos_94,
              0,
              1u);
-      v5 = v4;
-      g_R213_work->emHit_8[0] = v4;
-      if ( v4 )
+      pEm = emHit;
+      g_R213_work->emHit_8[0] = emHit;
+      if ( emHit )
       {
-        dword_87C868 = (int)&v4->Be_flg_408;
-        YarareInit(v4, 0.0, -9000.0, 0.0, 6000.0, 15000.0, 0, 0x81u);
-        YarareAdd(v5, (YARARE_INFO *)(dword_87C868 + 0x1C), 200.0, -12000.0, 600.0, 5000.0, 0.0, 0, 0x81u);
-        YarareAdd(v5, (YARARE_INFO *)(dword_87C868 + 0x50), 100.0, -15000.0, 800.0, 3700.0, 0.0, 0, 0x81u);
-        YarareAdd(v5, (YARARE_INFO *)(dword_87C868 + 0x84), 300.0, -17500.0, 500.0, 2900.0, 0.0, 0, 0x81u);
-        YarareAdd(v5, (YARARE_INFO *)(dword_87C868 + 0xB8), 500.0, -20000.0, 300.0, 1800.0, 0.0, 0, 0x81u);
-        v5->hp_324 = 0x1770;
+        dword_87C868 = (int)&emHit->Be_flg_408;
+        YarareInit(emHit, 0.0, -9000.0, 0.0, 6000.0, 15000.0, 0, 0x81u);
+        YarareAdd(pEm, (YARARE_INFO *)(dword_87C868 + 0x1C), 200.0, -12000.0, 600.0, 5000.0, 0.0, 0, 0x81u);
+        YarareAdd(pEm, (YARARE_INFO *)(dword_87C868 + 0x50), 100.0, -15000.0, 800.0, 3700.0, 0.0, 0, 0x81u);
+        YarareAdd(pEm, (YARARE_INFO *)(dword_87C868 + 0x84), 300.0, -17500.0, 500.0, 2900.0, 0.0, 0, 0x81u);
+        YarareAdd(pEm, (YARARE_INFO *)(dword_87C868 + 0xB8), 500.0, -20000.0, 300.0, 1800.0, 0.0, 0, 0x81u);
+        pEm->hp_324 = 0x1770;
       }
     }
   }
 }
-// 87C868: using guessed type int dword_87C868;
-// 87C8FC: using guessed type char byte_87C8FC;
-// 87C8FD: using guessed type char byte_87C8FD;
 
 //======================================================================
 // R213EventChainBreakMove
@@ -1428,7 +1422,7 @@ void R213SuInit()
 // 1.1.0 FO: 0x00469C00 | RVA: 0x0046A800 | VA: 0x0086A800 | code: same
 // address taken by: R213BridgeManager
 //======================================================================
-void __cdecl R213EventChainBreakMove(void *a1)
+void R213EventChainBreakMove(void *a1)
 {
   SceEventStart(1);
   SceSetEventCancel(1, R213EventChainBreakEnd, 0, 0xFFFFFFFF, 1);
@@ -1450,40 +1444,40 @@ void __cdecl R213EventChainBreakMove(void *a1)
 // 1.1.0 FO: 0x00469CC0 | RVA: 0x0046A8C0 | VA: 0x0086A8C0 | code: same
 // address taken by: R213BridgeInit
 //======================================================================
-void __cdecl R213BridgeManager()
+void R213BridgeManager()
 {
-  uint32_t chainBreakNum_B4; // esi
-  bool v1; // zf
-  R213_WORK_mb *v2; // eax
-  BOOL v3; // esi
-  int v4; // [esp+0h] [ebp-8h]
-  bool v5; // [esp+5h] [ebp-3h]
+  uint32_t chainBreakNum;
+  bool flag;
+  R213_WORK_mb *r213Work;
+  BOOL param2;
+  int v4;
+  bool flag2;
 
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x1000000) == 0 )
   {
     while ( 1 )
     {
-      chainBreakNum_B4 = g_R213_work->chainBreakNum_B4;
+      chainBreakNum = g_R213_work->chainBreakNum_B4;
       cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-      v5 = (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x8000000) != 0;
+      flag2 = (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x8000000) != 0;
       R213ChainDamageCheck(3, 0, 0x40, 1);
       R213ChainDamageCheck(4, 1, 0x41, 2);
       g_R213_work->chainBreakNum_B4 = 0;
       if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x10000000) != 0 )
         ++g_R213_work->chainBreakNum_B4;
-      v1 = (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x8000000) == 0;
-      v2 = g_R213_work;
-      if ( !v1 )
+      flag = (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x8000000) == 0;
+      r213Work = g_R213_work;
+      if ( !flag )
         ++g_R213_work->chainBreakNum_B4;
-      v4 = v2->chainBreakNum_B4 - chainBreakNum_B4;
+      v4 = r213Work->chainBreakNum_B4 - chainBreakNum;
       if ( v4 > 0 )
       {
-        v3 = 0;
-        v2->bridgeChainBreakAngle_mb_B0 = (double)v4 * 0.001745329326569974 + v2->bridgeAng_A8;
+        param2 = 0;
+        r213Work->bridgeChainBreakAngle_mb_B0 = (double)v4 * 0.001745329326569974 + r213Work->bridgeAng_A8;
         cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
         if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x8000000) != 0 )
-          v3 = !v5;
-        SceExec(0x14u, R213EventChainBreakMove, (void *)v3, 0, SCE_PRIO_2, 0);
+          param2 = !flag2;
+        SceExec(0x14u, R213EventChainBreakMove, (void *)param2, 0, SCE_PRIO_2, 0);
       }
       if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x10000000) != 0
         && (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x8000000) != 0 )
@@ -1503,20 +1497,20 @@ void __cdecl R213BridgeManager()
 //======================================================================
 void R213BridgeInit()
 {
-  cObjScr *ObjPtr; // eax
-  ROOM_SAVE_DATA *v1; // eax
-  R213_WORK_mb *v2; // ecx
-  bool v3; // zf
-  cSat *v4; // eax
-  cSat *v5; // eax
-  double v6; // st7
-  cSat *v7; // eax
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  cSat *satPtr_8C; // eax
-  cSat *satPtr_90; // eax
-  float v11; // [esp+0h] [ebp-18h]
-  float v12; // [esp+4h] [ebp-14h]
-  Vec newAng; // [esp+8h] [ebp-10h] BYREF
+  cObjScr *ObjPtr;
+  ROOM_SAVE_DATA *roomSave;
+  R213_WORK_mb *r213Work;
+  bool flag;
+  cSat *satPtr;
+  cSat *satPtr2;
+  double v6;
+  cSat *satPtr3;
+  ROOM_SAVE_DATA *RoomSavePtr;
+  cSat *satPtr4;
+  cSat *satPtr5;
+  float v11;
+  float v12;
+  Vec newAng;
 
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x40000000) != 0 )
   {
@@ -1540,44 +1534,44 @@ void R213BridgeInit()
   {
     RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
     RoomSavePtr->save_flg_4[0] |= 0x8000000u;
-    v2 = g_R213_work;
-    satPtr_8C = g_R213_work->satPtr_8C;
-    if ( satPtr_8C )
-      satPtr_8C->m_Flag_2A &= ~4u;
-    satPtr_90 = v2->satPtr_90;
-    if ( satPtr_90 )
-      satPtr_90->m_Flag_2A |= 4u;
+    r213Work = g_R213_work;
+    satPtr4 = g_R213_work->satPtr_8C;
+    if ( satPtr4 )
+      satPtr4->m_Flag_2A &= ~4u;
+    satPtr5 = r213Work->satPtr_90;
+    if ( satPtr5 )
+      satPtr5->m_Flag_2A |= 4u;
     v6 = 1.5707964;
   }
   else
   {
     SceExec(0x14u, R213BridgeManager, 0, 0, SCE_PRIO_2, 0);
-    v1 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-    v2 = g_R213_work;
-    v3 = (v1->save_flg_4[0] & 0x40000000) == 0;
-    v4 = g_R213_work->satPtr_8C;
-    if ( v3 )
+    roomSave = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
+    r213Work = g_R213_work;
+    flag = (roomSave->save_flg_4[0] & 0x40000000) == 0;
+    satPtr = g_R213_work->satPtr_8C;
+    if ( flag )
     {
-      if ( v4 )
-        v4->m_Flag_2A |= 4u;
-      v5 = v2->satPtr_90;
-      if ( v5 )
-        v5->m_Flag_2A &= ~4u;
+      if ( satPtr )
+        satPtr->m_Flag_2A |= 4u;
+      satPtr2 = r213Work->satPtr_90;
+      if ( satPtr2 )
+        satPtr2->m_Flag_2A &= ~4u;
       v6 = 0.34906587;
     }
     else
     {
-      if ( v4 )
-        v4->m_Flag_2A |= 4u;
-      v7 = v2->satPtr_90;
-      if ( v7 )
-        v7->m_Flag_2A &= ~4u;
-      v12 = (double)(int)v2->chainBreakNum_B4 * 0.001745329326569974 + 0.7853981852531433;
+      if ( satPtr )
+        satPtr->m_Flag_2A |= 4u;
+      satPtr3 = r213Work->satPtr_90;
+      if ( satPtr3 )
+        satPtr3->m_Flag_2A &= ~4u;
+      v12 = (double)(int)r213Work->chainBreakNum_B4 * 0.001745329326569974 + 0.7853981852531433;
       v6 = v12;
     }
   }
-  v2->bridgeAng_A8 = v6;
-  v2->curBridgeAng_mb_AC = v6;
+  r213Work->bridgeAng_A8 = v6;
+  r213Work->curBridgeAng_mb_AC = v6;
   v11 = v6;
   R213BridgeAngSet(v11);
 }
@@ -1589,28 +1583,28 @@ void R213BridgeInit()
 // called by: R213SuInit, R238SuInit
 // address taken by: prologSt2
 //======================================================================
-void __cdecl R213Init()
+void R213Init()
 {
-  R213_WORK_mb *v0; // eax
-  cEm *v1; // [esp+4h] [ebp-24h] BYREF
-  cEm *ppEm; // [esp+8h] [ebp-20h] BYREF
-  Vec pAng; // [esp+Ch] [ebp-1Ch] BYREF
-  Vec pPos; // [esp+18h] [ebp-10h] BYREF
+  R213_WORK_mb *r213Work;
+  cEm *pDoor;
+  cEm *ppEm;
+  Vec pAng;
+  Vec pPos;
 
-  v0 = (R213_WORK_mb *)mem_calloc(0xBCu, 0, 0, 1, 0xDu);
+  r213Work = (R213_WORK_mb *)mem_calloc(0xBCu, 0, 0, 1, 0xDu);
   pPos.x = 0.0;
   pPos.y = 0.0;
   pPos.z = 0.0;
-  g_R213_work = v0;
+  g_R213_work = r213Work;
   pAng.x = 0.0;
   pAng.y = 0.0;
   pAng.z = 0.0;
-  v0->satPtr_88 = 0;
-  v0->satPtr_94 = 0;
-  v0->satPtr_8C = 0;
-  v0->field_98 = 0;
-  v0->satPtr_90 = 0;
-  v0->satPtr_9C = 0;
+  r213Work->satPtr_88 = 0;
+  r213Work->satPtr_94 = 0;
+  r213Work->satPtr_8C = 0;
+  r213Work->field_98 = 0;
+  r213Work->satPtr_90 = 0;
+  r213Work->satPtr_9C = 0;
   g_R213_work->satPtr_88 = cSatMgr::create(
                              &SatMgr,
                              (cSatFile *)((char *)pG->pRoom_40 + pG->pRoom_40[5]),
@@ -1647,8 +1641,8 @@ void __cdecl R213Init()
                              &::pAng,
                              2u);
   EventMgr::SetFunc(&EvtMgr, "evt_r213s00_func", Evt_R213S00_Func);
-  if ( getRoomEtcDoor(0x22u, (cEmDoor **)&ppEm, 1) && getRoomEtcDoor(0x23u, (cEmDoor **)&v1, 1) )
-    cEmDoor::setDoor((cEmDoor *)ppEm, (cEmDoor *)v1);
+  if ( getRoomEtcDoor(0x22u, (cEmDoor **)&ppEm, 1) && getRoomEtcDoor(0x23u, (cEmDoor **)&pDoor, 1) )
+    cEmDoor::setDoor((cEmDoor *)ppEm, (cEmDoor *)pDoor);
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x80000000) != 0 )
   {
     SceAtSetEnable(2u, 0);
@@ -1692,7 +1686,7 @@ void __thiscall cEmWrap_SetPosAng(cEmWrap *emWrap, Vec *position, float y_angle)
 // FO: 0x004692B0 | RVA: 0x00469EB0 | VA: 0x00869EB0 | address: VERIFIED
 // 1.1.0 FO: 0x0046A520 | RVA: 0x0046B120 | VA: 0x0086B120 | code: same
 //======================================================================
-void *__cdecl operator new(unsigned int a1, void *a2)
+void *operator new(uint32_t a1, void *a2)
 {
   return a2;
 }
@@ -1702,7 +1696,7 @@ void *__cdecl operator new(unsigned int a1, void *a2)
 // FO: 0x004692C0 | RVA: 0x00469EC0 | VA: 0x00869EC0 | address: VERIFIED
 // 1.1.0 FO: 0x0046A530 | RVA: 0x0046B130 | VA: 0x0086B130 | code: same
 //======================================================================
-void *__cdecl operator new(unsigned int a1, void *a2)
+void *operator new(uint32_t a1, void *a2)
 {
   return a2;
 }
@@ -1718,6 +1712,4 @@ void dynInit_flt_87C8DC_plusPi_7002F0()
 {
   flt_87C8DC = flt_826578 + 3.141592741012573;
 }
-// 826578: using guessed type float flt_826578;
-// 87C8DC: using guessed type float flt_87C8DC;
 

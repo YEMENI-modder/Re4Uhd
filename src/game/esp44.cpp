@@ -13,8 +13,9 @@ float flt_858020; // weak | EXE VA 0x00C547A0 (1.1.0: 0x00C58020) VERIFIED
 // FO: 0x001FB020 | RVA: 0x001FBC20 | VA: 0x005FBC20 | address: VERIFIED
 // 1.1.0 FO: 0x001FB150 | RVA: 0x001FBD50 | VA: 0x005FBD50 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEsp44 *__thiscall cEsp44::cEsp44(cEsp44 *this)
+cEsp44 *cEsp44::cEsp44(cEsp44 *this)
 {
   cEsp::cEsp(this);
   this->__vftable = &cEsp44::`vftable';
@@ -26,8 +27,9 @@ cEsp44 *__thiscall cEsp44::cEsp44(cEsp44 *this)
 // FO: 0x001FB060 | RVA: 0x001FBC60 | VA: 0x005FBC60 | address: VERIFIED
 // 1.1.0 FO: 0x001FB190 | RVA: 0x001FBD90 | VA: 0x005FBD90 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-BOOL __thiscall cEsp44::SetFreeWork(cEsp44 *this, cEspSeqTbl *pSeq, uint32_t *pRand_seed)
+BOOL cEsp44::SetFreeWork(cEsp44 *this, cEspSeqTbl *pSeq, uint32_t *pRand_seed)
 {
   if ( !EspGenGetMoveLoop() )
     EffCallRoomSeFunc(pSeq->Work8[0], &this->m_Pos_34);
@@ -40,18 +42,18 @@ BOOL __thiscall cEsp44::SetFreeWork(cEsp44 *this, cEspSeqTbl *pSeq, uint32_t *pR
 // 1.1.0 FO: 0x001FB1D0 | RVA: 0x001FBDD0 | VA: 0x005FBDD0 | code: same
 // address taken by: EffSetId
 //======================================================================
-cEsp *__cdecl Esp44_Create()
+cEsp *Esp44_Create()
 {
-  cEsp *v0; // eax
-  cEsp *v1; // esi
+  cEsp *esp;
+  cEsp *esp2;
 
-  v0 = cEsp::operator_new();
-  v1 = v0;
-  if ( !v0 )
+  esp = cEsp::operator_new();
+  esp2 = esp;
+  if ( !esp )
     return 0;
-  cEsp::cEsp(v0);
-  v1->__vftable = &cEsp44::`vftable';
-  return v1;
+  cEsp::cEsp(esp);
+  esp2->__vftable = &cEsp44::`vftable';
+  return esp2;
 }
 
 //======================================================================
@@ -60,8 +62,9 @@ cEsp *__cdecl Esp44_Create()
 // 1.1.0 FO: 0x001FB210 | RVA: 0x001FBE10 | VA: 0x005FBE10 | code: same
 // GameCube name: cEsp44::~cEsp44
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEsp44 *__thiscall cEsp44::cEsp44_dtor(cEsp44 *this, char a2)
+cEsp44 *cEsp44::cEsp44_dtor(cEsp44 *this, char a2)
 {
   cEsp::cEsp_dtor_0(this);
   if ( (a2 & 1) != 0 )
@@ -75,8 +78,9 @@ cEsp44 *__thiscall cEsp44::cEsp44_dtor(cEsp44 *this, char a2)
 // 1.1.0 FO: 0x001FB240 | RVA: 0x001FBE40 | VA: 0x005FBE40 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-float *__thiscall sub_1FBD10(float *this)
+float *sub_1FBD10(float *this)
 {
   *(this + 0xB) = 1.0;
   return this;
@@ -87,8 +91,9 @@ float *__thiscall sub_1FBD10(float *this)
 // FO: 0x001FB120 | RVA: 0x001FBD20 | VA: 0x005FBD20 | address: VERIFIED
 // 1.1.0 FO: 0x001FB250 | RVA: 0x001FBE50 | VA: 0x005FBE50 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-ESP44_WK *__thiscall cEsp44::GetpFreeWork(cEsp44 *this)
+ESP44_WK *cEsp44::GetpFreeWork(cEsp44 *this)
 {
   return &this->m_Free;
 }
@@ -104,6 +109,4 @@ void dynInit_flt_858020_plusPi_6FD310()
 {
   flt_858020 = flt_802D3C + 3.141592741012573;
 }
-// 802D3C: using guessed type float flt_802D3C;
-// 858020: using guessed type float flt_858020;
 

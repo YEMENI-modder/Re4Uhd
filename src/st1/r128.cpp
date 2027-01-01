@@ -18,17 +18,17 @@ float flt_E7D6F4; // weak | EXE VA 0x01279E74 (1.1.0: 0x0127D6F4) VERIFIED
 // 1.1.0 FO: 0x00594E10 | RVA: 0x00595A10 | VA: 0x00995A10 | code: same
 // address taken by: r128_setRollingStone
 //======================================================================
-void __cdecl __noreturn r128_checkRollingStone_mb()
+void r128_checkRollingStone_mb()
 {
-  cEmRock *rollingStoneEmRock_10; // eax
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  cEmRock *rollingStoneEmRock;
+  ROOM_SAVE_DATA *RoomSavePtr;
 
   while ( 1 )
   {
-    rollingStoneEmRock_10 = g_R128_work->rollingStoneEmRock_10;
-    if ( rollingStoneEmRock_10 )
+    rollingStoneEmRock = g_R128_work->rollingStoneEmRock_10;
+    if ( rollingStoneEmRock )
     {
-      if ( (rollingStoneEmRock_10->flag_3D0 & 1) != 0 )
+      if ( (rollingStoneEmRock->flag_3D0 & 1) != 0 )
       {
         RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
         RoomSavePtr->save_flg_4[0] |= 0x20000000u;
@@ -46,12 +46,12 @@ void __cdecl __noreturn r128_checkRollingStone_mb()
 //======================================================================
 void r128_setRollingStone()
 {
-  cEmRock *v0; // esi
-  uint32_t ppTpl; // [esp+Ch] [ebp-60h] BYREF
-  Vec pPos; // [esp+10h] [ebp-5Ch] BYREF
-  Vec pAng; // [esp+1Ch] [ebp-50h] BYREF
-  uint16_t *pTbl[8]; // [esp+28h] [ebp-44h] BYREF
-  EM_LIST pData; // [esp+48h] [ebp-24h] BYREF
+  cEmRock *emRock;
+  uint32_t ppTpl;
+  Vec pPos;
+  Vec pAng;
+  uint16_t *pTbl[8];
+  EM_LIST pData;
 
   pPos.x = 19880.0;
   pPos.y = 6030.0;
@@ -62,9 +62,9 @@ void r128_setRollingStone()
   EspDataLoad((uint32_t)pG->pRoom_40 + pG->pRoom_40[0x2E], 0xCCu, ESP_DATALOAD_MULTI_OK);
   if ( EspGetEfmTplAddr(0x20u, &ppTpl) )
   {
-    v0 = SetRock((cModelData *)((char *)pG->pRoom_40 + pG->pRoom_40[0x20]), ppTpl, &pPos, &pAng, 1u);
-    g_R128_work->rollingStoneEmRock_10 = v0;
-    if ( v0 )
+    emRock = SetRock((cModelData *)((char *)pG->pRoom_40 + pG->pRoom_40[0x20]), ppTpl, &pPos, &pAng, 1u);
+    g_R128_work->rollingStoneEmRock_10 = emRock;
+    if ( emRock )
     {
       pTbl[0] = (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x21]);
       pTbl[1] = (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x22]);
@@ -74,43 +74,43 @@ void r128_setRollingStone()
       pTbl[5] = (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x26]);
       pTbl[6] = (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x27]);
       pTbl[7] = (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x28]);
-      *(_DWORD *)&pData.be_flag_0 = (char *)pG->pRoom_40 + pG->pRoom_40[0x29];
+      *(uint32_t *)&pData.be_flag_0 = (char *)pG->pRoom_40 + pG->pRoom_40[0x29];
       pData.flag_4 = (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x2A];
-      *(_DWORD *)&pData.hp_8 = (char *)pG->pRoom_40 + pG->pRoom_40[0x2B];
-      *(_DWORD *)&pData.s_pos_C.x = (char *)pG->pRoom_40 + pG->pRoom_40[0x2C];
-      *(_DWORD *)&pData.s_pos_C.z = (char *)pG->pRoom_40 + pG->pRoom_40[0x2D];
-      *(_DWORD *)&pData.s_ang_12.y = (char *)pG->pRoom_40 + pG->pRoom_40[0x2F];
-      *(_DWORD *)&pData.room_18 = (char *)pG->pRoom_40 + pG->pRoom_40[0x30];
-      *(_DWORD *)pData.Dummy_1C = (char *)pG->pRoom_40 + pG->pRoom_40[0x31];
-      cEmRock::setPlMotion(v0, pTbl);
-      cEmRock::setScale(v0, 4.1999998);
+      *(uint32_t *)&pData.hp_8 = (char *)pG->pRoom_40 + pG->pRoom_40[0x2B];
+      *(uint32_t *)&pData.s_pos_C.x = (char *)pG->pRoom_40 + pG->pRoom_40[0x2C];
+      *(uint32_t *)&pData.s_pos_C.z = (char *)pG->pRoom_40 + pG->pRoom_40[0x2D];
+      *(uint32_t *)&pData.s_ang_12.y = (char *)pG->pRoom_40 + pG->pRoom_40[0x2F];
+      *(uint32_t *)&pData.room_18 = (char *)pG->pRoom_40 + pG->pRoom_40[0x30];
+      *(uint32_t *)pData.Dummy_1C = (char *)pG->pRoom_40 + pG->pRoom_40[0x31];
+      cEmRock::setPlMotion(emRock, pTbl);
+      cEmRock::setScale(emRock, 4.1999998);
     }
-    *(_WORD *)&pData.id_1 = 0x312;
+    *(uint16_t *)&pData.id_1 = 0x312;
     pData.set_3 = 0x1C;
     pData.flag_4 = 0;
-    *(_DWORD *)&pData.s_pos_C.x = 0x193078D;
-    *(_DWORD *)&pData.s_pos_C.z = 0xFE1D;
-    *(_DWORD *)&pData.s_ang_12.y = 0x1C7;
+    *(uint32_t *)&pData.s_pos_C.x = 0x193078D;
+    *(uint32_t *)&pData.s_pos_C.z = 0xFE1D;
+    *(uint32_t *)&pData.s_ang_12.y = 0x1C7;
     pData.hp_8 = 0;
     pData.Guard_r_1A = 1;
     pData.Character_B = 1;
     EmSetEvent(&pData);
-    *(_WORD *)&pData.id_1 = 0x112;
+    *(uint16_t *)&pData.id_1 = 0x112;
     pData.set_3 = 0x1C;
     pData.flag_4 = 0;
-    *(_DWORD *)&pData.s_pos_C.x = 0x193081A;
-    *(_DWORD *)&pData.s_pos_C.z = 0xFE28;
-    *(_DWORD *)&pData.s_ang_12.y = 0xF82E;
+    *(uint32_t *)&pData.s_pos_C.x = 0x193081A;
+    *(uint32_t *)&pData.s_pos_C.z = 0xFE28;
+    *(uint32_t *)&pData.s_ang_12.y = 0xF82E;
     pData.hp_8 = 0;
     pData.Guard_r_1A = 1;
     pData.Character_B = 1;
     EmSetEvent(&pData);
-    *(_WORD *)&pData.id_1 = 0x12;
+    *(uint16_t *)&pData.id_1 = 0x12;
     pData.set_3 = 0x1C;
     pData.flag_4 = 0;
-    *(_DWORD *)&pData.s_pos_C.x = 0x19A06EC;
-    *(_DWORD *)&pData.s_pos_C.z = 0xFE3E;
-    *(_DWORD *)&pData.s_ang_12.y = 0x999;
+    *(uint32_t *)&pData.s_pos_C.x = 0x19A06EC;
+    *(uint32_t *)&pData.s_pos_C.z = 0xFE3E;
+    *(uint32_t *)&pData.s_ang_12.y = 0x999;
     pData.hp_8 = 0;
     pData.Guard_r_1A = 1;
     pData.Character_B = 1;
@@ -131,15 +131,15 @@ void r128_setRollingStone()
 //======================================================================
 void r128_ctrlEm0_mb()
 {
-  cEmWrap v0; // [esp+0h] [ebp-1Ch] BYREF
-  Vec v1; // [esp+Ch] [ebp-10h] BYREF
+  cEmWrap v0;
+  Vec vec2;
 
-  v1.x = 118015.0;
-  v1.y = -7720.0;
-  v1.z = -18544.0;
+  vec2.x = 118015.0;
+  vec2.y = -7720.0;
+  vec2.z = -18544.0;
   cEmWrap::cEmWrap(&v0);
   cEmWrap::setPtr(&v0, 0x8F, 0xFFFFFFFF, 0);
-  cEmWrap::setGoto(&v0, &v1, 1);
+  cEmWrap::setGoto(&v0, &vec2, 1);
 }
 
 //======================================================================
@@ -150,22 +150,22 @@ void r128_ctrlEm0_mb()
 //======================================================================
 void r128_ctrlEm1_mb()
 {
-  cEmWrap v0; // [esp+0h] [ebp-28h] BYREF
-  Vec v1; // [esp+Ch] [ebp-1Ch] BYREF
-  Vec v2; // [esp+18h] [ebp-10h] BYREF
+  cEmWrap v0;
+  Vec vec2;
+  Vec vec3;
 
-  v2.x = 120200.0;
-  v2.y = -7720.0;
-  v2.z = -23730.0;
+  vec3.x = 120200.0;
+  vec3.y = -7720.0;
+  vec3.z = -23730.0;
   cEmWrap::cEmWrap(&v0);
   cEmWrap::setPtr(&v0, 0x8C, 0xFFFFFFFF, 0);
-  cEmWrap::setGoto(&v0, &v2, 1);
+  cEmWrap::setGoto(&v0, &vec3, 1);
   while ( cEmWrap::ckGoto(&v0) )
     SceSleep(1u);
-  v1.x = 0.0;
-  v1.y = 1.3049999;
-  v1.z = 0.0;
-  cEmWrap::setAng(&v0, &v1);
+  vec2.x = 0.0;
+  vec2.y = 1.3049999;
+  vec2.z = 0.0;
+  cEmWrap::setAng(&v0, &vec2);
 }
 
 //======================================================================
@@ -173,47 +173,48 @@ void r128_ctrlEm1_mb()
 // FO: 0x00593EF0 | RVA: 0x00594AF0 | VA: 0x00994AF0 | address: VERIFIED
 // 1.1.0 FO: 0x00595310 | RVA: 0x00595F10 | VA: 0x00995F10 | code: same
 // called by: r128_openShelf_mb, r128_openedShelf_mb
+// call: void __usercall r128_openShelf_main_mb(int a1@<eax>, char a2)
 //======================================================================
-void __usercall r128_openShelf_main_mb(int a1@<eax>, char a2)
+void r128_openShelf_main_mb(int a1, char a2)
 {
-  cObjScr *ObjPtr; // eax
-  cObjScr *v3; // esi
-  cObjScr *v4; // eax
-  cObjScr *v5; // edi
-  double v6; // st7
-  int v7; // ebx
-  int v8; // [esp-8h] [ebp-18h]
-  float v9; // [esp+8h] [ebp-8h]
-  float v10; // [esp+8h] [ebp-8h]
-  float v11; // [esp+Ch] [ebp-4h]
-  float v12; // [esp+Ch] [ebp-4h]
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  cObjScr *scrObj2;
+  cObjScr *scrObj3;
+  double v6;
+  int v7;
+  int idx2;
+  float v9;
+  float v10;
+  float v11;
+  float v12;
 
   if ( a1 )
   {
     if ( a1 != 1 )
       return;
     ObjPtr = SmdGetObjPtr(0x2B);
-    v8 = 0x2C;
+    idx2 = 0x2C;
   }
   else
   {
     ObjPtr = SmdGetObjPtr(0x29);
-    v8 = 0x2A;
+    idx2 = 0x2A;
   }
-  v3 = ObjPtr;
-  v4 = SmdGetObjPtr(v8);
-  v5 = v4;
-  if ( v3 && v4 )
+  scrObj = ObjPtr;
+  scrObj2 = SmdGetObjPtr(idx2);
+  scrObj3 = scrObj2;
+  if ( scrObj && scrObj2 )
   {
     v6 = flt_82E22C;
-    v3->be_flag_4 |= 0x20u;
-    v4->be_flag_4 |= 0x20u;
+    scrObj->be_flag_4 |= 0x20u;
+    scrObj2->be_flag_4 |= 0x20u;
     v11 = -110.0 * v6;
     v9 = v6 * 110.0;
     if ( a2 == 1 )
     {
-      v3->childParts_F4->ang_A0.y = v11;
-      v4->childParts_F4->ang_A0.y = v9;
+      scrObj->childParts_F4->ang_A0.y = v11;
+      scrObj2->childParts_F4->ang_A0.y = v9;
     }
     else
     {
@@ -223,8 +224,8 @@ void __usercall r128_openShelf_main_mb(int a1@<eax>, char a2)
       v7 = 0x1E;
       do
       {
-        v3->childParts_F4->ang_A0.y = v3->childParts_F4->ang_A0.y + v12;
-        v5->childParts_F4->ang_A0.y = v10 + v5->childParts_F4->ang_A0.y;
+        scrObj->childParts_F4->ang_A0.y = scrObj->childParts_F4->ang_A0.y + v12;
+        scrObj3->childParts_F4->ang_A0.y = v10 + scrObj3->childParts_F4->ang_A0.y;
         SceSleep(1u);
         --v7;
       }
@@ -232,7 +233,6 @@ void __usercall r128_openShelf_main_mb(int a1@<eax>, char a2)
     }
   }
 }
-// 82E22C: using guessed type float flt_82E22C;
 
 //======================================================================
 // r128_openedShelf_mb
@@ -240,7 +240,7 @@ void __usercall r128_openShelf_main_mb(int a1@<eax>, char a2)
 // 1.1.0 FO: 0x00595470 | RVA: 0x00596070 | VA: 0x00996070 | code: same
 // address taken by: R128Init
 //======================================================================
-void __cdecl r128_openedShelf_mb(int a1)
+void r128_openedShelf_mb(int a1)
 {
   r128_openShelf_main_mb(a1, 1);
 }
@@ -251,7 +251,7 @@ void __cdecl r128_openedShelf_mb(int a1)
 // 1.1.0 FO: 0x00595490 | RVA: 0x00596090 | VA: 0x00996090 | code: same
 // address taken by: R128Init
 //======================================================================
-void __cdecl r128_openShelf_mb(int a1)
+void r128_openShelf_mb(int a1)
 {
   r128_openShelf_main_mb(a1, 0);
 }
@@ -262,7 +262,7 @@ void __cdecl r128_openShelf_mb(int a1)
 // 1.1.0 FO: 0x005954B0 | RVA: 0x005960B0 | VA: 0x009960B0 | code: same
 // address taken by: R128Init
 //======================================================================
-void __cdecl r128_ctrlBgm_mb(char a1)
+void r128_ctrlBgm_mb(char a1)
 {
   if ( a1 == 1 )
   {
@@ -285,14 +285,14 @@ void __cdecl r128_ctrlBgm_mb(char a1)
 // 1.1.0 FO: 0x00595500 | RVA: 0x00596100 | VA: 0x00996100 | code: same
 // address taken by: R128Init
 //======================================================================
-void __cdecl r128_Event_mb()
+void r128_Event_mb()
 {
-  char *v0; // eax
-  Event *ppEvt; // [esp+4h] [ebp-28h] BYREF
-  GXColor e_col; // [esp+8h] [ebp-24h]
-  GXColor v3; // [esp+Ch] [ebp-20h]
-  Vec pos; // [esp+10h] [ebp-1Ch] BYREF
-  Vec ang; // [esp+1Ch] [ebp-10h] BYREF
+  char *nameChangeRet;
+  Event *ppEvt;
+  GXColor e_col;
+  GXColor v3;
+  Vec pos;
+  Vec ang;
 
   pos.x = 0.0;
   pos.y = 0.0;
@@ -310,8 +310,8 @@ void __cdecl r128_Event_mb()
   SceSleep(2u);
   EmReadInit();
   cDataUnit::setCommand(g_R128_work->dataUnit_8, CMND_MRAM_LOAD, 0, 1u);
-  v0 = EventMgr::NameChange(&EvtMgr, "evd/r106s00.evd");
-  __GXLoadImagePack(((unsigned __int8)((v0[4] == 0x73) + 0xD) << 0x18) + 0x106000, 0);
+  nameChangeRet = EventMgr::NameChange(&EvtMgr, "evd/r106s00.evd");
+  __GXLoadImagePack(((uint8_t)((nameChangeRet[4] == 0x73) + 0xD) << 0x18) + 0x106000, 0);
   while ( !cDataUnit::waitLoadOk(g_R128_work->dataUnit_8) )
     ;
   if ( EventMgr::SetEvt(&EvtMgr, (EvdHead *)g_R128_work->dataUnit_8->m_addr_10, &ppEvt) )
@@ -337,16 +337,16 @@ void __cdecl r128_Event_mb()
 // name: LIKELY (was uses_fRand0_1_594F00; copy of r106_shakeClosetBody in st1/r106.cpp)
 // address taken by: r128_setCloset_mb
 //======================================================================
-void __cdecl r128_shakeClosetBody(float *a1)
+void r128_shakeClosetBody(float *a1)
 {
-  double v2; // st7
-  double v3; // st7
-  float v4; // [esp+Ch] [ebp-8h]
-  float v5; // [esp+10h] [ebp-4h]
-  float v6; // [esp+1Ch] [ebp+8h]
-  float v7; // [esp+1Ch] [ebp+8h]
-  float v8; // [esp+1Ch] [ebp+8h]
-  float v9; // [esp+1Ch] [ebp+8h]
+  double v2;
+  double v3;
+  float v4;
+  float v5;
+  float v6;
+  float v7;
+  float v8;
+  float v9;
 
   v4 = fRand0_1() * (0.8999999761581421 * flt_82E22C) + flt_82E22C * 0.4000000059604645;
   v5 = fRand0_1() * (0.5 * flt_82E22C) + flt_82E22C * 0.25;
@@ -380,7 +380,6 @@ void __cdecl r128_shakeClosetBody(float *a1)
   }
   a1[0x28] = v3;
 }
-// 82E22C: using guessed type float flt_82E22C;
 
 //======================================================================
 // r128_shakeClosetDoorR
@@ -389,17 +388,17 @@ void __cdecl r128_shakeClosetBody(float *a1)
 // name: LIKELY (was uses_fRand0_1_595040; copy of r106_shakeClosetDoorR in st1/r106.cpp)
 // address taken by: r128_setCloset_mb
 //======================================================================
-void __cdecl r128_shakeClosetDoorR(float *a1)
+void r128_shakeClosetDoorR(float *a1)
 {
-  double v2; // st7
-  double v3; // st7
-  double v4; // [esp+Ch] [ebp-Ch]
-  float v5; // [esp+10h] [ebp-8h]
-  float v6; // [esp+14h] [ebp-4h]
-  float v7; // [esp+20h] [ebp+8h]
-  float v8; // [esp+20h] [ebp+8h]
-  float v9; // [esp+20h] [ebp+8h]
-  float v10; // [esp+20h] [ebp+8h]
+  double v2;
+  double v3;
+  double v4;
+  float v5;
+  float v6;
+  float v7;
+  float v8;
+  float v9;
+  float v10;
 
   v4 = flt_82E22C + flt_82E22C;
   v5 = fRand0_1() * v4 + v4;
@@ -434,7 +433,6 @@ void __cdecl r128_shakeClosetDoorR(float *a1)
   }
   a1[0x29] = v3;
 }
-// 82E22C: using guessed type float flt_82E22C;
 
 //======================================================================
 // r128_shakeClosetDoorL
@@ -443,17 +441,17 @@ void __cdecl r128_shakeClosetDoorR(float *a1)
 // name: LIKELY (was uses_fRand0_1_595160; copy of r106_shakeClosetDoorL in st1/r106.cpp)
 // address taken by: r128_setCloset_mb
 //======================================================================
-void __cdecl r128_shakeClosetDoorL(float *a1)
+void r128_shakeClosetDoorL(float *a1)
 {
-  double v2; // st7
-  double v3; // st7
-  double v4; // [esp+Ch] [ebp-Ch]
-  float v5; // [esp+10h] [ebp-8h]
-  float v6; // [esp+14h] [ebp-4h]
-  float v7; // [esp+20h] [ebp+8h]
-  float v8; // [esp+20h] [ebp+8h]
-  float v9; // [esp+20h] [ebp+8h]
-  float v10; // [esp+20h] [ebp+8h]
+  double v2;
+  double v3;
+  double v4;
+  float v5;
+  float v6;
+  float v7;
+  float v8;
+  float v9;
+  float v10;
 
   v4 = flt_82E22C * 4.0;
   v5 = fRand0_1() * v4 - v4;
@@ -488,7 +486,6 @@ void __cdecl r128_shakeClosetDoorL(float *a1)
   }
   a1[0x29] = v3;
 }
-// 82E22C: using guessed type float flt_82E22C;
 
 //======================================================================
 // r128_setCloset_mb
@@ -496,18 +493,18 @@ void __cdecl r128_shakeClosetDoorL(float *a1)
 // 1.1.0 FO: 0x00595AA0 | RVA: 0x005966A0 | VA: 0x009966A0 | code: same
 // address taken by: R128Init
 //======================================================================
-void __cdecl r128_setCloset_mb()
+void r128_setCloset_mb()
 {
-  cObj *v0; // eax
-  cObj *v1; // esi
-  cParts *PartsAddr; // edi
-  cParts *v3; // ebx
-  cParts *v4; // eax
-  int v5; // esi
-  cParts *param; // [esp+0h] [ebp-2Ch]
-  Vec v7; // [esp+4h] [ebp-28h] BYREF
-  Vec pos; // [esp+10h] [ebp-1Ch] BYREF
-  Vec ang; // [esp+1Ch] [ebp-10h] BYREF
+  cObj *obj;
+  cObj *obj2;
+  cParts *PartsAddr;
+  cParts *part;
+  cParts *part2;
+  int v5;
+  cParts *param;
+  Vec vec2;
+  Vec pos;
+  Vec ang;
 
   pos.x = 158202.0;
   pos.y = -9297.0;
@@ -515,33 +512,33 @@ void __cdecl r128_setCloset_mb()
   ang.x = 0.0;
   ang.y = flt_82E22C * -90.0;
   ang.z = 0.0;
-  v0 = SetObjSmd(
+  obj = SetObjSmd(
          (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x34],
          (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x35],
          &pos,
          &ang,
          0x10u,
          1);
-  v1 = v0;
-  if ( v0 )
+  obj2 = obj;
+  if ( obj )
   {
-    g_R128_work->objSmd_C = v0;
-    v0->be_flag_4 |= 0x1000u;
-    PartsAddr = GetPartsAddr(v0->childParts_F4, 0);
-    v3 = GetPartsAddr(v1->childParts_F4, 2u);
-    v4 = GetPartsAddr(v1->childParts_F4, 1u);
+    g_R128_work->objSmd_C = obj;
+    obj->be_flag_4 |= 0x1000u;
+    PartsAddr = GetPartsAddr(obj->childParts_F4, 0);
+    part = GetPartsAddr(obj2->childParts_F4, 2u);
+    part2 = GetPartsAddr(obj2->childParts_F4, 1u);
     v5 = 0;
-    param = v4;
+    param = part2;
     while ( (pG->Flags_SCENARIO_0_52CC[0] & SCF_R106_EVENT) == 0 )
     {
       if ( v5 <= 0 )
       {
-        v7.x = 157059.0;
-        v7.y = -9245.0;
-        v7.z = -43597.0;
-        SndCall(6u, 4u, &v7, 0, 0, 0);
+        vec2.x = 157059.0;
+        vec2.y = -9245.0;
+        vec2.z = -43597.0;
+        SndCall(6u, 4u, &vec2, 0, 0, 0);
         SceExec(0x14u, r128_shakeClosetBody, PartsAddr, 0, SCE_PRIO_2, 0);
-        SceExec(0x14u, r128_shakeClosetDoorR, v3, 0, SCE_PRIO_2, 0);
+        SceExec(0x14u, r128_shakeClosetDoorR, part, 0, SCE_PRIO_2, 0);
         SceExec(0x14u, r128_shakeClosetDoorL, param, 0, SCE_PRIO_2, 0);
         v5 = (Rnd() >> 2) + 5;
       }
@@ -550,7 +547,6 @@ void __cdecl r128_setCloset_mb()
     }
   }
 }
-// 82E22C: using guessed type float flt_82E22C;
 
 //======================================================================
 // Evt_R106S00_Func_R128
@@ -558,18 +554,18 @@ void __cdecl r128_setCloset_mb()
 // 1.1.0 FO: 0x00595CA0 | RVA: 0x005968A0 | VA: 0x009968A0 | code: same
 // address taken by: R128Init
 //======================================================================
-void __cdecl Evt_R106S00_Func_R128(Event *pEvent)
+void Evt_R106S00_Func_R128(Event *pEvent)
 {
-  Event *v1; // esi
-  uint32_t FuncType_F0; // eax
-  uint32_t v3; // eax
-  float NowFrame_98; // [esp+4h] [ebp-4h] BYREF
+  Event *event;
+  uint32_t FuncType;
+  uint32_t v3;
+  float NowFrame;
 
-  v1 = pEvent;
-  FuncType_F0 = pEvent->FuncType_F0;
-  if ( FuncType_F0 )
+  event = pEvent;
+  FuncType = pEvent->FuncType_F0;
+  if ( FuncType )
   {
-    v3 = FuncType_F0 - 1;
+    v3 = FuncType - 1;
     if ( v3 )
     {
       if ( v3 == 1 )
@@ -580,22 +576,22 @@ void __cdecl Evt_R106S00_Func_R128(Event *pEvent)
       switch ( pEvent->NowCut_A0 )
       {
         case 0:
-          NowFrame_98 = pEvent->NowFrame_98;
-          if ( FixedFrame::operator==(&NowFrame_98, 0) && Event::GetMod(v1, (uint32_t *)&pEvent, "obm4000", 0, 0) )
+          NowFrame = pEvent->NowFrame_98;
+          if ( FixedFrame::operator==(&NowFrame, 0) && Event::GetMod(event, (uint32_t *)&pEvent, "obm4000", 0, 0) )
           {
             Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
             pEvent->be_flag_4 |= 2u;
           }
-          NowFrame_98 = v1->NowFrame_98;
-          if ( FixedFrame::operator>=(&NowFrame_98, 2) && !dword_E7D6F0 )
+          NowFrame = event->NowFrame_98;
+          if ( FixedFrame::operator>=(&NowFrame, 2) && !dword_E7D6F0 )
           {
             FadeSet_0(1, 7u, 0);
             dword_E7D6F0 = 1;
           }
           break;
         case 0x10:
-          NowFrame_98 = pEvent->NowFrame_98;
-          if ( FixedFrame::operator==(&NowFrame_98, 0) )
+          NowFrame = pEvent->NowFrame_98;
+          if ( FixedFrame::operator==(&NowFrame, 0) )
           {
             EffectEspDelete(ESP_CORE_FLAG_NONE, 0x15u, 0, 0);
             EffectEspgenDelete(ESP_CORE_FLAG_NONE, 0x15u, 0);
@@ -603,23 +599,23 @@ void __cdecl Evt_R106S00_Func_R128(Event *pEvent)
           }
           break;
         case 0x11:
-          NowFrame_98 = pEvent->NowFrame_98;
-          if ( FixedFrame::operator==(&NowFrame_98, 0) && Event::GetMod(v1, (uint32_t *)&pEvent, "obm4000", 0, 0) )
+          NowFrame = pEvent->NowFrame_98;
+          if ( FixedFrame::operator==(&NowFrame, 0) && Event::GetMod(event, (uint32_t *)&pEvent, "obm4000", 0, 0) )
           {
             Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
             pEvent->be_flag_4 &= ~2u;
           }
           break;
         case 0x12:
-          NowFrame_98 = pEvent->NowFrame_98;
-          if ( FixedFrame::operator==(&NowFrame_98, 0x41) )
+          NowFrame = pEvent->NowFrame_98;
+          if ( FixedFrame::operator==(&NowFrame, 0x41) )
           {
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0000", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "pl0000", 0, 0) )
             {
               Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
               pEvent->be_flag_4 |= 2u;
             }
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0400", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "pl0400", 0, 0) )
             {
               Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
               pEvent->be_flag_4 |= 2u;
@@ -629,10 +625,10 @@ void __cdecl Evt_R106S00_Func_R128(Event *pEvent)
         default:
           break;
       }
-      NowFrame_98 = v1->NowFrame_98;
-      if ( FixedFrame::operator==(&NowFrame_98, 0) && Event::GetMod(v1, (uint32_t *)&pEvent, "wep0200", 0, 0) )
+      NowFrame = event->NowFrame_98;
+      if ( FixedFrame::operator==(&NowFrame, 0) && Event::GetMod(event, (uint32_t *)&pEvent, "wep0200", 0, 0) )
       {
-        if ( v1->NowCut_A0 < 4 )
+        if ( event->NowCut_A0 < 4 )
         {
           Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
           pEvent->be_flag_4 |= 2u;
@@ -650,7 +646,6 @@ void __cdecl Evt_R106S00_Func_R128(Event *pEvent)
     g_R128_work->objSmd_C->be_flag_4 &= ~2u;
   }
 }
-// E7D6F0: using guessed type int dword_E7D6F0;
 
 //======================================================================
 // r128_setEm
@@ -658,16 +653,16 @@ void __cdecl Evt_R106S00_Func_R128(Event *pEvent)
 // 1.1.0 FO: 0x00595FD0 | RVA: 0x00596BD0 | VA: 0x00996BD0 | code: same
 // called by: R128Init
 //======================================================================
-void __cdecl r128_setEm()
+void r128_setEm()
 {
-  EM_LIST pData; // [esp+4h] [ebp-24h] BYREF
+  EM_LIST pData;
 
   pData.s_ang_12.z = 0;
   pData.s_ang_12.y = 0xE112;
   pData.s_ang_12.x = 0;
   pData.s_pos_C.z = 0xF5D0;
-  *(_DWORD *)&pData.s_pos_C.x = 0xFDC21E5C;
-  *(_WORD *)&pData.id_1 = 0x29;
+  *(uint32_t *)&pData.s_pos_C.x = 0xFDC21E5C;
+  *(uint16_t *)&pData.id_1 = 0x29;
   pData.set_3 = 1;
   pData.flag_4 = 0;
   pData.Character_B = 0;
@@ -676,8 +671,8 @@ void __cdecl r128_setEm()
   EmSetEvent(&pData);
   pData.s_ang_12.y = 0xE112;
   pData.s_pos_C.z = 0xF5D0;
-  *(_DWORD *)&pData.s_pos_C.x = 0xFDC21E2B;
-  *(_WORD *)&pData.id_1 = 0x29;
+  *(uint32_t *)&pData.s_pos_C.x = 0xFDC21E2B;
+  *(uint16_t *)&pData.id_1 = 0x29;
   pData.set_3 = 1;
   pData.flag_4 = 0;
   pData.Character_B = 0;
@@ -686,8 +681,8 @@ void __cdecl r128_setEm()
   EmSetEvent(&pData);
   pData.s_ang_12.y = 0xE112;
   pData.s_pos_C.z = 0xF5CD;
-  *(_DWORD *)&pData.s_pos_C.x = 0xFDC21EDE;
-  *(_WORD *)&pData.id_1 = 0x29;
+  *(uint32_t *)&pData.s_pos_C.x = 0xFDC21EDE;
+  *(uint16_t *)&pData.id_1 = 0x29;
   pData.set_3 = 1;
   pData.flag_4 = 0;
   pData.Character_B = 0;
@@ -696,18 +691,18 @@ void __cdecl r128_setEm()
   EmSetEvent(&pData);
   pData.s_ang_12.y = 0xF223;
   pData.s_pos_C.z = 0xF2E0;
-  *(_DWORD *)&pData.s_pos_C.x = 0xFCC72C94;
-  *(_WORD *)&pData.id_1 = 0x12E;
+  *(uint32_t *)&pData.s_pos_C.x = 0xFCC72C94;
+  *(uint16_t *)&pData.id_1 = 0x12E;
   pData.set_3 = 0;
   pData.flag_4 = 0;
   pData.Character_B = 0;
   pData.hp_8 = 0x3E8;
   pData.Guard_r_1A = 0;
   EmSetEvent(&pData);
-  *(_DWORD *)&pData.s_pos_C.x = 0xFD6E2B67;
+  *(uint32_t *)&pData.s_pos_C.x = 0xFD6E2B67;
   pData.s_pos_C.z = 0xF23A;
   pData.s_ang_12.y = 0x3BBB;
-  *(_WORD *)&pData.id_1 = 0x2E;
+  *(uint16_t *)&pData.id_1 = 0x2E;
   pData.set_3 = 1;
   pData.flag_4 = 0;
   pData.Character_B = 0;
@@ -716,8 +711,8 @@ void __cdecl r128_setEm()
   EmSetEvent(&pData);
   pData.s_ang_12.y = 0xDA50;
   pData.s_pos_C.z = 0xF32A;
-  *(_DWORD *)&pData.s_pos_C.x = 0xFD702AA7;
-  *(_WORD *)&pData.id_1 = 0x12E;
+  *(uint32_t *)&pData.s_pos_C.x = 0xFD702AA7;
+  *(uint16_t *)&pData.id_1 = 0x12E;
   pData.set_3 = 1;
   pData.flag_4 = 0;
   pData.Character_B = 0;
@@ -732,15 +727,15 @@ void __cdecl r128_setEm()
 // 1.1.0 FO: 0x00596200 | RVA: 0x00596E00 | VA: 0x00996E00 | code: same
 // address taken by: prologSt1
 //======================================================================
-void __cdecl R128Init()
+void R128Init()
 {
-  char *v0; // eax
-  cDataUnit *v1; // eax
-  double v2; // st7
-  cEmHit *v3; // eax
-  cEm *ppEm; // [esp+10h] [ebp-20h] BYREF
-  Vec pPos; // [esp+14h] [ebp-1Ch] BYREF
-  Vec argC; // [esp+20h] [ebp-10h] BYREF
+  char *nameChangeRet;
+  cDataUnit *dataUnit;
+  double v2;
+  cEmHit *emHit;
+  cEm *ppEm;
+  Vec pPos;
+  Vec argC;
 
   dword_E7D6F0 = 0;
   g_R128_work = (R128_WORK_mb *)mem_calloc(0x14u, 0, 0, 1, 0xDu);
@@ -757,10 +752,10 @@ void __cdecl R128Init()
   SceSetItemEvent(6, 0x85, 0, 6, r128_openShelf_mb, r128_openedShelf_mb, 0, 0);
   SceSetItemEvent(7, 0x86, 1u, 7, r128_openShelf_mb, r128_openedShelf_mb, (void *)1, 0);
   SceExec(0x14u, r128_Event_mb, 0, 0, SCE_PRIO_2, 0);
-  v0 = EventMgr::NameChange(&EvtMgr, "evd/r106s00.evd");
-  v1 = cDataCtrl::setData(&DC, v0);
-  g_R128_work->dataUnit_8 = v1;
-  cDataUnit::setCommand(v1, CMND_ARAM_LOAD, 0, 0);
+  nameChangeRet = EventMgr::NameChange(&EvtMgr, "evd/r106s00.evd");
+  dataUnit = cDataCtrl::setData(&DC, nameChangeRet);
+  g_R128_work->dataUnit_8 = dataUnit;
+  cDataUnit::setCommand(dataUnit, CMND_ARAM_LOAD, 0, 0);
   EmReadSearch(0x12u, 0, 0x3C0000u);
   EmReadSearch(0x29u, 0, 0);
   EmReadSearch(0x2Au, 0, 0);
@@ -785,20 +780,19 @@ void __cdecl R128Init()
   argC.x = v2;
   argC.y = 2.75;
   argC.z = v2;
-  v3 = SetEmHit(
+  emHit = SetEmHit(
          (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x36],
          (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x37],
          &pPos,
          &argC,
          2u);
-  if ( v3 )
+  if ( emHit )
     cEmHit::setBeetle(
-      v3,
+      emHit,
       (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x38]),
       (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x3A]),
       (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x39]));
 }
-// E7D6F0: using guessed type int dword_E7D6F0;
 
 //======================================================================
 // dynInit_flt_E7D6F4_plusPi_702700
@@ -811,6 +805,4 @@ void dynInit_flt_E7D6F4_plusPi_702700()
 {
   flt_E7D6F4 = flt_82E228 + 3.141592741012573;
 }
-// 82E228: using guessed type float flt_82E228;
-// E7D6F4: using guessed type float flt_E7D6F4;
 

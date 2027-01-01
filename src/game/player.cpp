@@ -184,19 +184,20 @@ Vec dd0_1223; // idb | EXE VA 0x00C7728C (1.1.0: 0x00C7AB0C) LIKELY
 // FO: 0x003614C0 | RVA: 0x003620C0 | VA: 0x007620C0 | address: VERIFIED
 // 1.1.0 FO: 0x00362400 | RVA: 0x00363000 | VA: 0x00763000 | code: same
 // called by: PlayerInit
+// does: Sets the starting life of each character: Leon 1200, Ashley 600, Ada 1560 (1200 in Separate Ways), HUNK 1680, Krauser 2400, Wesker and Mercenaries Leon 1860.
 //======================================================================
-void __cdecl PlayerLifeReset()
+void PlayerLifeReset()
 {
-  GLOBAL_WK *v0; // eax
-  int16_t v1; // cx
+  GLOBAL_WK *game;
+  int16_t v1;
 
-  v0 = pG;
+  game = pG;
   switch ( pG->curPlType_4FC8 )
   {
     case PlayerType_Leon:
       pG->playerHpMax_4FB6 = 0x4B0;
       pG->playerHpCur_4FB4 = 0x4B0;
-      v0 = pG;
+      game = pG;
       if ( (pG->Flags_SYSTEM_0_54 & SYS_OMAKE_ETC_GAME) != 0 )
         goto LABEL_3;
       goto LABEL_8;
@@ -206,7 +207,7 @@ void __cdecl PlayerLifeReset()
     case PlayerType_Ada:
       pG->playerHpMax_4FB6 = 0x618;
       pG->playerHpCur_4FB4 = 0x618;
-      v0 = pG;
+      game = pG;
       if ( (pG->Flags_SYSTEM_0_54 & SYS_PS2_ADA_GAME) != 0 )
         goto LABEL_6;
       goto LABEL_8;
@@ -224,7 +225,7 @@ LABEL_3:
 LABEL_6:
       v1 = 0x4B0;
 LABEL_7:
-      v0->playerHpMax_4FB6 = v1;
+      game->playerHpMax_4FB6 = v1;
       pG->playerHpCur_4FB4 = v1;
 LABEL_8:
       pG->subHpMax_4FBA = 0x258;
@@ -238,51 +239,53 @@ LABEL_8:
 // FO: 0x003615D0 | RVA: 0x003621D0 | VA: 0x007621D0 | address: VERIFIED
 // 1.1.0 FO: 0x00362510 | RVA: 0x00363110 | VA: 0x00763110 | code: same
 // called by: cPlAda::cPlAda, cPlAshley::cPlAshley, cPlHunk::cPlHunk, cPlKlauser::cPlKlauser, cPlLeon::cPlLeon, cPlWesker::cPlWesker
+// does: Creates the player's helper objects (weapon, body, push, waist, neck).
+// call: __thiscall
 //======================================================================
-void __thiscall cPlayer::init0(cPlayer *this)
+void cPlayer::init0(cPlayer *this)
 {
-  cPlWep *v2; // eax
-  cPlWep *v3; // eax
-  cPlBody *v4; // eax
-  cPlBody *v5; // eax
-  cPlPush *v6; // eax
-  cPlWaist *v7; // eax
-  cPlWaist *v8; // eax
-  cMotBase *v9; // eax
+  cPlWep *plWep;
+  cPlWep *plWep2;
+  cPlBody *plBody;
+  cPlBody *plBody2;
+  cPlPush *plPush;
+  cPlWaist *plWaist;
+  cPlWaist *plWaist2;
+  cMotBase *motBase;
 
-  v2 = (cPlWep *)operator new(0x50u);
-  if ( v2 )
-    v3 = cPlWep::cPlWep(v2);
+  plWep = (cPlWep *)operator new(0x50u);
+  if ( plWep )
+    plWep2 = cPlWep::cPlWep(plWep);
   else
-    v3 = 0;
-  this->Wep_7D8 = v3;
-  v4 = (cPlBody *)operator new(0xF0u);
-  if ( v4 )
-    v5 = cPlBody::cPlBody(v4, this);
+    plWep2 = 0;
+  this->Wep_7D8 = plWep2;
+  plBody = (cPlBody *)operator new(0xF0u);
+  if ( plBody )
+    plBody2 = cPlBody::cPlBody(plBody, this);
   else
-    v5 = 0;
-  this->Body_7E4 = v5;
-  v6 = (cPlPush *)operator new(0x10u);
-  if ( v6 )
+    plBody2 = 0;
+  this->Body_7E4 = plBody2;
+  plPush = (cPlPush *)operator new(0x10u);
+  if ( plPush )
   {
-    v6->m_pEm_0 = this;
-    v6->m_Ctr_8 = 0;
-    v6->m_Target_4 = 0;
+    plPush->m_pEm_0 = this;
+    plPush->m_Ctr_8 = 0;
+    plPush->m_Target_4 = 0;
   }
   else
   {
-    v6 = 0;
+    plPush = 0;
   }
-  this->Push_7F0 = v6;
-  v7 = (cPlWaist *)operator new(0xCu);
-  if ( v7 )
-    v8 = cPlWaist::cPlWaist(v7);
+  this->Push_7F0 = plPush;
+  plWaist = (cPlWaist *)operator new(0xCu);
+  if ( plWaist )
+    plWaist2 = cPlWaist::cPlWaist(plWaist);
   else
-    v8 = 0;
-  this->Waist_7E0 = v8;
-  v9 = (cMotBase *)operator new(0x38u);
-  if ( v9 )
-    this->MotBase_7F4 = cMotBase::cMotBase(v9);
+    plWaist2 = 0;
+  this->Waist_7E0 = plWaist2;
+  motBase = (cMotBase *)operator new(0x38u);
+  if ( motBase )
+    this->MotBase_7F4 = cMotBase::cMotBase(motBase);
   else
     this->MotBase_7F4 = 0;
 }
@@ -292,10 +295,12 @@ void __thiscall cPlayer::init0(cPlayer *this)
 // FO: 0x003616B0 | RVA: 0x003622B0 | VA: 0x007622B0 | address: VERIFIED
 // 1.1.0 FO: 0x003625F0 | RVA: 0x003631F0 | VA: 0x007631F0 | code: same
 // called by: cPlAda::cPlAda, cPlAshley::cPlAshley, cPlHunk::cPlHunk, cPlKlauser::cPlKlauser, cPlLeon::cPlLeon, cPlWesker::cPlWesker
+// does: Places the player at the saved room entry position and resets his state.
+// call: __thiscall
 //======================================================================
-void __thiscall cPlayer::startUp(cPlayer *this)
+void cPlayer::startUp(cPlayer *this)
 {
-  cPlayer_vtbl *v2; // edx
+  cPlayer_vtbl *v2;
   void (__thiscall *move)(cModel *__hidden); // eax
   float x; // ecx
   float y; // edx
@@ -309,7 +314,7 @@ void __thiscall cPlayer::startUp(cPlayer *this)
   this->m_Frame_544 = 0.0;
   this->m_Hokan_549 = 0;
   move = v2->move;
-  *(_DWORD *)&this->r_no_0_FC = 0x1000000;
+  *(uint32_t *)&this->r_no_0_FC = 0x1000000;
   move(this);
   cModel::motionMove(this);
   cModel::motionMove(this);
@@ -331,16 +336,17 @@ void __thiscall cPlayer::startUp(cPlayer *this)
 // FO: 0x003617A0 | RVA: 0x003623A0 | VA: 0x007623A0 | address: VERIFIED
 // 1.1.0 FO: 0x003626E0 | RVA: 0x003632E0 | VA: 0x007632E0 | code: same
 // address taken by: cPlayer::boatRide, cPlayer::init1
+// does: Runs the current movement state from Pl_func_move_tbl.
 //======================================================================
-void __cdecl pl_R0_Move(cPlayer *pEm)
+void pl_R0_Move(cPlayer *pEm)
 {
-  int r_no_1_FD; // edx
+  int r_no_1;
 
   if ( !pEm->m_ConDmFlag_570 )
     pEm->m_ConDmTimer_572 = 0;
-  r_no_1_FD = pEm->r_no_1_FD;
+  r_no_1 = pEm->r_no_1_FD;
   pEm->m_ConDmFlag_570 = 0;
-  Pl_func_move_tbl[r_no_1_FD](pEm);
+  Pl_func_move_tbl[r_no_1](pEm);
 }
 
 //======================================================================
@@ -349,48 +355,48 @@ void __cdecl pl_R0_Move(cPlayer *pEm)
 // 1.1.0 FO: 0x00362730 | RVA: 0x00363330 | VA: 0x00763330 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pl_R1_Walk(cPlayer *pEm)
+void pl_R1_Walk(cPlayer *pEm)
 {
-  _WORD *v2; // eax
-  uint8_t m_Hokan_549; // cl
-  int v4; // edi
-  char lo; // cl
-  double v6; // st7
-  cPlayer *a1; // [esp+20h] [ebp+8h]
+  uint16_t *v2;
+  uint8_t Hokan;
+  int frame;
+  char lo;
+  double v6;
+  cPlayer *Seq_frame_num;
 
   if ( !pEm->r_no_2_FE )
   {
     if ( (pEm->r_no_3_FF & 4) != 0 )
     {
       if ( dmMotCk() )
-        v2 = (_WORD *)pEm->m_MotTbl_46C[6];
+        v2 = (uint16_t *)pEm->m_MotTbl_46C[6];
       else
-        v2 = (_WORD *)((char *)pG->pOption_50 + pG->pOption_50[0x38]);
-      m_Hokan_549 = pEm->m_Hokan_549;
-      v4 = (__int64)((double)(*v2 & 0x3FFF) * pEm->m_Frame_544 * 0.00390625);
+        v2 = (uint16_t *)((char *)pG->pOption_50 + pG->pOption_50[0x38]);
+      Hokan = pEm->m_Hokan_549;
+      frame = (int64_t)((double)(*v2 & 0x3FFF) * pEm->m_Frame_544 * 0.00390625);
     }
     else
     {
-      LOWORD(v4) = 0;
-      m_Hokan_549 = 8;
+      LOWORD(frame) = 0;
+      Hokan = 8;
     }
     cPlayer::motionSet(
       pEm,
-      *((unsigned __int16 **)pEm->m_MotTbl_46C + 2),
-      *((unsigned __int16 **)pEm->m_MotTbl_46C + 3),
-      *((unsigned __int16 **)pEm->m_MotTbl_46C + 0x61),
-      *((unsigned __int16 **)pEm->m_MotTbl_46C + 0x62),
-      m_Hokan_549,
-      v4,
+      *((uint16_t **)pEm->m_MotTbl_46C + 2),
+      *((uint16_t **)pEm->m_MotTbl_46C + 3),
+      *((uint16_t **)pEm->m_MotTbl_46C + 0x61),
+      *((uint16_t **)pEm->m_MotTbl_46C + 0x62),
+      Hokan,
+      frame,
       (MOTION_FLAGS_mb)0);
     if ( dmMotCk() )
-      cPlNeck::init(pEm->Neck_7DC, pEm->m_MotTbl_46C[0x39], pEm->m_MotTbl_46C[0x3A], v4);
+      cPlNeck::init(pEm->Neck_7DC, pEm->m_MotTbl_46C[0x39], pEm->m_MotTbl_46C[0x3A], frame);
     else
       cPlNeck::init(
         pEm->Neck_7DC,
         (uint32_t)pG->pOption_50 + pG->pOption_50[0x42],
         (uint32_t)pG->pOption_50 + pG->pOption_50[0x43],
-        v4);
+        frame);
     cPlayer::adaDressMotReset(pEm);
     pEm->r_no_2_FE = 1;
   }
@@ -405,10 +411,10 @@ void __cdecl pl_R1_Walk(cPlayer *pEm)
       if ( !joyKamae() )
       {
         v6 = pEm->Motion_1D8.Seq_frame_B8 * 255.0;
-        a1 = (cPlayer *)pEm->Motion_1D8.Seq_frame_num_BC;
-        *(_DWORD *)&pEm->r_no_0_FC = 0x4020300;
+        Seq_frame_num = (cPlayer *)pEm->Motion_1D8.Seq_frame_num_BC;
+        *(uint32_t *)&pEm->r_no_0_FC = 0x4020300;
         pEm->m_Hokan_549 = 5;
-        pEm->m_Frame_544 = (float)(unsigned __int8)(int)(v6 / (double)(int)a1);
+        pEm->m_Frame_544 = (float)(uint8_t)(int)(v6 / (double)(int)Seq_frame_num);
         return;
       }
       lo = Key.btn_on_18.lo;
@@ -427,11 +433,10 @@ void __cdecl pl_R1_Walk(cPlayer *pEm)
     }
     else
     {
-      *(_DWORD *)&pEm->r_no_0_FC = 0;
+      *(uint32_t *)&pEm->r_no_0_FC = 0;
     }
   }
 }
-// E224B0: using guessed type int WPadMode;
 
 //======================================================================
 // pl_R1_Back
@@ -439,18 +444,18 @@ void __cdecl pl_R1_Walk(cPlayer *pEm)
 // 1.1.0 FO: 0x00362A20 | RVA: 0x00363620 | VA: 0x00763620 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pl_R1_Back(cPlayer *pEm)
+void pl_R1_Back(cPlayer *pEm)
 {
-  char lo; // cl
+  char lo;
 
   if ( !pEm->r_no_2_FE )
   {
     cPlayer::motionSet(
       pEm,
-      *((unsigned __int16 **)pEm->m_MotTbl_46C + 8),
-      *((unsigned __int16 **)pEm->m_MotTbl_46C + 9),
-      *((unsigned __int16 **)pEm->m_MotTbl_46C + 0x63),
-      *((unsigned __int16 **)pEm->m_MotTbl_46C + 0x64),
+      *((uint16_t **)pEm->m_MotTbl_46C + 8),
+      *((uint16_t **)pEm->m_MotTbl_46C + 9),
+      *((uint16_t **)pEm->m_MotTbl_46C + 0x63),
+      *((uint16_t **)pEm->m_MotTbl_46C + 0x64),
       8u,
       0,
       (MOTION_FLAGS_mb)0);
@@ -478,30 +483,30 @@ void __cdecl pl_R1_Back(cPlayer *pEm)
     }
     else
     {
-      *(_DWORD *)&pEm->r_no_0_FC = 0;
+      *(uint32_t *)&pEm->r_no_0_FC = 0;
     }
   }
 }
-// E224B0: using guessed type int WPadMode;
 
 //======================================================================
 // pl_R1_Run
 // FO: 0x00361C30 | RVA: 0x00362830 | VA: 0x00762830 | address: VERIFIED
 // 1.1.0 FO: 0x00362B70 | RVA: 0x00363770 | VA: 0x00763770 | code: same
 // called by: nobody found
+// does: State code of running, including the breathing sound at low life.
 //======================================================================
-void __cdecl pl_R1_Run(cPlayer *pEm)
+void pl_R1_Run(cPlayer *pEm)
 {
-  uint8_t r_no_3_FF; // al
-  _WORD *v3; // eax
-  uint8_t m_Hokan_549; // cl
-  int m_Frame_544; // edi
-  cParts *PartsPtr; // eax
-  double v7; // st7
-  double v8; // st7
-  double v9; // st7
-  cPlayer *a1a; // [esp+24h] [ebp+8h]
-  int a1b; // [esp+24h] [ebp+8h]
+  uint8_t r_no_3;
+  uint16_t *v3;
+  uint8_t Hokan;
+  int Frame;
+  cParts *PartsPtr;
+  double v7;
+  double v8;
+  double v9;
+  cPlayer *a1a;
+  int a1b;
 
   if ( !pEm->r_no_2_FE )
     goto LABEL_4;
@@ -540,43 +545,43 @@ LABEL_18:
       goto LABEL_31;
     }
 LABEL_4:
-    r_no_3_FF = pEm->r_no_3_FF;
-    if ( (r_no_3_FF & 4) != 0 )
+    r_no_3 = pEm->r_no_3_FF;
+    if ( (r_no_3 & 4) != 0 )
     {
       if ( dmMotCk() )
-        v3 = (_WORD *)pEm->m_MotTbl_46C[6];
+        v3 = (uint16_t *)pEm->m_MotTbl_46C[6];
       else
-        v3 = (_WORD *)((char *)pG->pOption_50 + pG->pOption_50[0x38]);
-      m_Hokan_549 = pEm->m_Hokan_549;
-      m_Frame_544 = (__int64)((double)(*v3 & 0x3FFF) * pEm->m_Frame_544 * 0.00390625);
+        v3 = (uint16_t *)((char *)pG->pOption_50 + pG->pOption_50[0x38]);
+      Hokan = pEm->m_Hokan_549;
+      Frame = (int64_t)((double)(*v3 & 0x3FFF) * pEm->m_Frame_544 * 0.00390625);
     }
-    else if ( (r_no_3_FF & 2) != 0 )
+    else if ( (r_no_3 & 2) != 0 )
     {
-      m_Hokan_549 = pEm->m_Hokan_549;
-      m_Frame_544 = (__int64)pEm->m_Frame_544;
+      Hokan = pEm->m_Hokan_549;
+      Frame = (int64_t)pEm->m_Frame_544;
     }
     else
     {
-      LOWORD(m_Frame_544) = 0;
-      m_Hokan_549 = 8;
+      LOWORD(Frame) = 0;
+      Hokan = 8;
     }
     cPlayer::motionSet(
       pEm,
-      *((unsigned __int16 **)pEm->m_MotTbl_46C + 6),
-      *((unsigned __int16 **)pEm->m_MotTbl_46C + 7),
-      *((unsigned __int16 **)pEm->m_MotTbl_46C + 0x65),
-      *((unsigned __int16 **)pEm->m_MotTbl_46C + 0x66),
-      m_Hokan_549,
-      m_Frame_544,
+      *((uint16_t **)pEm->m_MotTbl_46C + 6),
+      *((uint16_t **)pEm->m_MotTbl_46C + 7),
+      *((uint16_t **)pEm->m_MotTbl_46C + 0x65),
+      *((uint16_t **)pEm->m_MotTbl_46C + 0x66),
+      Hokan,
+      Frame,
       (MOTION_FLAGS_mb)0);
     if ( dmMotCk() )
-      cPlNeck::init(pEm->Neck_7DC, pEm->m_MotTbl_46C[0x41], pEm->m_MotTbl_46C[0x42], m_Frame_544);
+      cPlNeck::init(pEm->Neck_7DC, pEm->m_MotTbl_46C[0x41], pEm->m_MotTbl_46C[0x42], Frame);
     else
       cPlNeck::init(
         pEm->Neck_7DC,
         (uint32_t)pG->pOption_50 + pG->pOption_50[0x44],
         (uint32_t)pG->pOption_50 + pG->pOption_50[0x45],
-        m_Frame_544);
+        Frame);
     pEm->Waist_7E0->field_4 = 0.0;
     pEm->m_Work0_408 = 0.0;
     breath_ctr_1215 = 0;
@@ -593,9 +598,9 @@ LABEL_31:
   {
     v7 = pEm->Motion_1D8.Seq_frame_B8 * 255.0;
     a1a = (cPlayer *)pEm->Motion_1D8.Seq_frame_num_BC;
-    *(_DWORD *)&pEm->r_no_0_FC = 0x4000100;
+    *(uint32_t *)&pEm->r_no_0_FC = 0x4000100;
     pEm->m_Hokan_549 = 5;
-    pEm->m_Frame_544 = (float)(unsigned __int8)(int)(v7 / (double)(int)a1a);
+    pEm->m_Frame_544 = (float)(uint8_t)(int)(v7 / (double)(int)a1a);
     return;
   }
   if ( (Key.btn_on_18.lo & KEY_RIGHT) != 0 )
@@ -613,7 +618,7 @@ LABEL_40:
   pEm->ang_A0.y = LIMIT_ANGLE(pEm->ang_A0.y);
   if ( joyKamae() )
   {
-    *(_DWORD *)&pEm->r_no_0_FC = 0;
+    *(uint32_t *)&pEm->r_no_0_FC = 0;
     cPlayer::checkCtrl(pEm);
   }
   else if ( (Key.btn_on_18.lo & KEY_RUN) != 0 && (Key.btn_on_18.lo & KEY_FORWARD) != 0 )
@@ -625,17 +630,14 @@ LABEL_40:
     v9 = pEm->Motion_1D8.Seq_frame_B8 * 255.0;
     a1b = pEm->Motion_1D8.Seq_frame_num_BC;
     pEm->m_Hokan_549 = 5;
-    *(_DWORD *)&pEm->r_no_0_FC = 0x4000100;
-    pEm->m_Frame_544 = (float)(unsigned __int8)(int)(v9 / (double)a1b);
+    *(uint32_t *)&pEm->r_no_0_FC = 0x4000100;
+    pEm->m_Frame_544 = (float)(uint8_t)(int)(v9 / (double)a1b);
   }
   else
   {
-    *(_DWORD *)&pEm->r_no_0_FC = 0;
+    *(uint32_t *)&pEm->r_no_0_FC = 0;
   }
 }
-// 81BD90: using guessed type float pl_speed2_xxx_1216;
-// 87AB09: using guessed type char breath_ctr_1215;
-// E224B0: using guessed type int WPadMode;
 
 //======================================================================
 // pl_R1_Turn
@@ -643,45 +645,45 @@ LABEL_40:
 // 1.1.0 FO: 0x00363080 | RVA: 0x00363C80 | VA: 0x00763C80 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pl_R1_Turn(cPlayer *pEm)
+void pl_R1_Turn(cPlayer *pEm)
 {
   switch ( pEm->r_no_2_FE )
   {
-    case 0u:
+    case 0:
       cPlayer::motionSet(
         pEm,
-        *((unsigned __int16 **)pEm->m_MotTbl_46C + 0xD),
-        *((unsigned __int16 **)pEm->m_MotTbl_46C + 0xE),
-        *((unsigned __int16 **)pEm->m_MotTbl_46C + 0x67),
-        *((unsigned __int16 **)pEm->m_MotTbl_46C + 0x6A),
+        *((uint16_t **)pEm->m_MotTbl_46C + 0xD),
+        *((uint16_t **)pEm->m_MotTbl_46C + 0xE),
+        *((uint16_t **)pEm->m_MotTbl_46C + 0x67),
+        *((uint16_t **)pEm->m_MotTbl_46C + 0x6A),
         7u,
         0,
         (MOTION_FLAGS_mb)0);
       pEm->Neck_7DC->dword14 = 0;
       pEm->r_no_2_FE = 1;
       goto LABEL_3;
-    case 1u:
+    case 1:
 LABEL_3:
       if ( (Key.btn_on_18.lo & 4) == 0 )
-        *(_DWORD *)&pEm->r_no_0_FC = 0;
+        *(uint32_t *)&pEm->r_no_0_FC = 0;
       break;
-    case 2u:
+    case 2:
       cPlayer::motionSet(
         pEm,
-        *((unsigned __int16 **)pEm->m_MotTbl_46C + 0xF),
-        *((unsigned __int16 **)pEm->m_MotTbl_46C + 0x10),
-        *((unsigned __int16 **)pEm->m_MotTbl_46C + 0x69),
-        *((unsigned __int16 **)pEm->m_MotTbl_46C + 0x6A),
+        *((uint16_t **)pEm->m_MotTbl_46C + 0xF),
+        *((uint16_t **)pEm->m_MotTbl_46C + 0x10),
+        *((uint16_t **)pEm->m_MotTbl_46C + 0x69),
+        *((uint16_t **)pEm->m_MotTbl_46C + 0x6A),
         7u,
         0,
         (MOTION_FLAGS_mb)0);
       pEm->Neck_7DC->dword14 = 0;
       pEm->r_no_2_FE = 3;
       goto LABEL_6;
-    case 3u:
+    case 3:
 LABEL_6:
       if ( (Key.btn_on_18.lo & 8) == 0 )
-        *(_DWORD *)&pEm->r_no_0_FC = 0;
+        *(uint32_t *)&pEm->r_no_0_FC = 0;
       break;
     default:
       break;
@@ -696,12 +698,13 @@ LABEL_6:
 // FO: 0x00362270 | RVA: 0x00362E70 | VA: 0x00762E70 | address: VERIFIED
 // 1.1.0 FO: 0x003631B0 | RVA: 0x00363DB0 | VA: 0x00763DB0 | code: same
 // called by: nobody found
+// does: State code of the quick 180-degree turn.
 //======================================================================
-void __cdecl pl_R1_Turn180(cPlayer *pEm)
+void pl_R1_Turn180(cPlayer *pEm)
 {
-  uint32_t v1; // edi
-  int v2; // eax
-  Vec src; // [esp+Ch] [ebp-10h] BYREF
+  uint32_t motionMoveRet;
+  int v2;
+  Vec src;
 
   if ( pEm->r_no_2_FE )
   {
@@ -716,10 +719,10 @@ LABEL_3:
   {
     cPlayer::motionSet(
       pEm,
-      *((unsigned __int16 **)pEm->m_MotTbl_46C + 0xB),
-      *((unsigned __int16 **)pEm->m_MotTbl_46C + 0xC),
-      *((unsigned __int16 **)pEm->m_MotTbl_46C + 0x6B),
-      *((unsigned __int16 **)pEm->m_MotTbl_46C + 0x6C),
+      *((uint16_t **)pEm->m_MotTbl_46C + 0xB),
+      *((uint16_t **)pEm->m_MotTbl_46C + 0xC),
+      *((uint16_t **)pEm->m_MotTbl_46C + 0x6B),
+      *((uint16_t **)pEm->m_MotTbl_46C + 0x6C),
       5u,
       0,
       (MOTION_FLAGS_mb)0);
@@ -740,7 +743,7 @@ LABEL_3:
   {
     CamCtrlShoulderSetAim(&dd0_1223);
   }
-  v1 = cModel::motionMove(pEm);
+  motionMoveRet = cModel::motionMove(pEm);
   switch ( pG->curPlType_4FC8 )
   {
     case PlayerType_Ashley:
@@ -756,12 +759,12 @@ LABEL_3:
       v2 = dmMotCk() ? 0x10 : 0x13;
       break;
   }
-  if ( (double)(unsigned int)v2 <= pEm->Motion_1D8.Seq_frame_B8 && ((Key.btn_on_18.lo & 0x10F) != 0 || joyKamae()) )
-    v1 |= 1u;
-  if ( !v1 )
+  if ( (double)(uint32_t)v2 <= pEm->Motion_1D8.Seq_frame_B8 && ((Key.btn_on_18.lo & 0x10F) != 0 || joyKamae()) )
+    motionMoveRet |= 1u;
+  if ( !motionMoveRet )
     goto LABEL_3;
   pEm->m_BbtnCnt_54A = 0;
-  *(_DWORD *)&pEm->r_no_0_FC = 0;
+  *(uint32_t *)&pEm->r_no_0_FC = 0;
   CamCtrlShoulderSetSearchFrame(0);
 }
 
@@ -770,17 +773,18 @@ LABEL_3:
 // FO: 0x003624B0 | RVA: 0x003630B0 | VA: 0x007630B0 | address: VERIFIED
 // 1.1.0 FO: 0x003633F0 | RVA: 0x00363FF0 | VA: 0x00763FF0 | code: same
 // called by: nobody found
+// does: State code of aiming and firing: calls the current weapon's move function.
 //======================================================================
-void __cdecl pl_R1_Weapon(cPlayer *pEm)
+void pl_R1_Weapon(cPlayer *pEm)
 {
-  int v1; // edi
-  GAME_DIFFICULTY gameDifficulty_847C; // al
-  int v3; // [esp+4h] [ebp-14h] BYREF
-  Vec b; // [esp+8h] [ebp-10h] BYREF
+  int v1;
+  GAME_DIFFICULTY gameDifficulty;
+  int v3;
+  Vec b;
 
   if ( pG->curPlType_4FC8 == PlayerType_Ashley )
   {
-    *(_DWORD *)&pEm->r_no_0_FC = 0;
+    *(uint32_t *)&pEm->r_no_0_FC = 0;
   }
   else
   {
@@ -788,7 +792,7 @@ void __cdecl pl_R1_Weapon(cPlayer *pEm)
     if ( WPadMode == 1 )
     {
       v1 = 0xA;
-      if ( pG->weapon_no_4FC0 == 0x2E )
+      if ( pG->weapon_no_4FC0 == WEP_NEW_WEAPON_SC )
         v1 = 8;
       WPadAimStatus = 1;
       if ( (PlGetStatus() & 0x20) != 0 )
@@ -798,8 +802,8 @@ void __cdecl pl_R1_Weapon(cPlayer *pEm)
           if ( IsLockedWiiSight(pEm, &b, (cEm *)v3) )
           {
             if ( !isScreenPointWeapon(pG->weapon_no_4FC0)
-              || (gameDifficulty_847C = pG->gameDifficulty_847C, gameDifficulty_847C == DIFFICULTY_VERYEASY)
-              || gameDifficulty_847C == DIFFICULTY_EASY
+              || (gameDifficulty = pG->gameDifficulty_847C, gameDifficulty == DIFFICULTY_VERYEASY)
+              || gameDifficulty == DIFFICULTY_EASY
               || PSVECDistance(&pG->Camera_74.CamPoint_A4.Campos_0, &b) < 20000.0 )
             {
               WPadAimStatus = 2;
@@ -811,8 +815,6 @@ void __cdecl pl_R1_Weapon(cPlayer *pEm)
     pEm->checkXbutton(pEm);
   }
 }
-// E224B0: using guessed type int WPadMode;
-// E22898: using guessed type int WPadAimStatus;
 
 //======================================================================
 // pl_R1_Boat
@@ -820,7 +822,7 @@ void __cdecl pl_R1_Weapon(cPlayer *pEm)
 // 1.1.0 FO: 0x00363570 | RVA: 0x00364170 | VA: 0x00764170 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pl_R1_Boat(cPlayer *pEm)
+void pl_R1_Boat(cPlayer *pEm)
 {
   BoatMoveFunc(pEm);
 }
@@ -830,8 +832,9 @@ void __cdecl pl_R1_Boat(cPlayer *pEm)
 // FO: 0x00362640 | RVA: 0x00363240 | VA: 0x00763240 | address: VERIFIED
 // 1.1.0 FO: 0x00363580 | RVA: 0x00364180 | VA: 0x00764180 | code: same
 // called by: pl_R1_Ladder
+// call: void __usercall headAttack_mb(cPlayer *pEm@<eax>)
 //======================================================================
-void __usercall headAttack_mb(cPlayer *pEm@<eax>)
+void headAttack_mb(cPlayer *pEm)
 {
   if ( pEm && pG->subCostume_4FCB == 2 && pG->curPlType_4FC8 == PlayerType_Ashley )
     SndCall(1u, 0x53u, &pEm->pos_94, 0, 0, 0);
@@ -842,8 +845,9 @@ void __usercall headAttack_mb(cPlayer *pEm@<eax>)
 // FO: 0x00362690 | RVA: 0x00363290 | VA: 0x00763290 | address: VERIFIED
 // 1.1.0 FO: 0x003635D0 | RVA: 0x003641D0 | VA: 0x007641D0 | code: same
 // called by: nobody found
+// does: State code of the whistle: plays the sound at frame 20.
 //======================================================================
-void __cdecl pl_R1_Whistle(cPlayer *pEm)
+void pl_R1_Whistle(cPlayer *pEm)
 {
   if ( pEm->r_no_2_FE )
   {
@@ -862,7 +866,7 @@ void __cdecl pl_R1_Whistle(cPlayer *pEm)
     pG->Flags_STATUS_0_501C[0] |= STA_PL_FIRE;
   }
   if ( cModel::motionMove(pEm) )
-    *(_DWORD *)&pEm->r_no_0_FC = 0;
+    *(uint32_t *)&pEm->r_no_0_FC = 0;
 }
 
 //======================================================================
@@ -871,7 +875,7 @@ void __cdecl pl_R1_Whistle(cPlayer *pEm)
 // 1.1.0 FO: 0x003636A0 | RVA: 0x003642A0 | VA: 0x007642A0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pl_R1_Aux(cPlayer *pEm)
+void pl_R1_Aux(cPlayer *pEm)
 {
   pEm->pFuncAux_78C(pEm);
 }
@@ -881,18 +885,19 @@ void __cdecl pl_R1_Aux(cPlayer *pEm)
 // FO: 0x00362780 | RVA: 0x00363380 | VA: 0x00763380 | address: VERIFIED
 // 1.1.0 FO: 0x003636C0 | RVA: 0x003642C0 | VA: 0x007642C0 | code: same
 // called by: pl_R1_Fance
+// call: BOOL __usercall fanceWidthCheck@<eax>(cPlayer *pEm@<esi>)
 //======================================================================
-BOOL __usercall fanceWidthCheck@<eax>(cPlayer *pEm@<esi>)
+BOOL fanceWidthCheck(cPlayer *pEm)
 {
-  float v2; // [esp+4h] [ebp-2Ch]
-  Vec ang; // [esp+8h] [ebp-28h] BYREF
-  Vec ab; // [esp+14h] [ebp-1Ch] BYREF
-  Vec a; // [esp+20h] [ebp-10h] BYREF
+  float atan2fRet;
+  Vec ang;
+  Vec ab;
+  Vec a;
 
   ang.z = 0.0;
   ang.x = 0.0;
-  v2 = atan2f(-pEm->m_ActNorm_7C4.z, -pEm->m_ActNorm_7C4.x);
-  ang.y = v2;
+  atan2fRet = atan2f(-pEm->m_ActNorm_7C4.z, -pEm->m_ActNorm_7C4.x);
+  ang.y = atan2fRet;
   a.x = -1200.0;
   a.y = 500.0;
   a.z = -500.0;
@@ -912,51 +917,52 @@ BOOL __usercall fanceWidthCheck@<eax>(cPlayer *pEm@<esi>)
 // FO: 0x003628E0 | RVA: 0x003634E0 | VA: 0x007634E0 | address: VERIFIED
 // 1.1.0 FO: 0x00363820 | RVA: 0x00364420 | VA: 0x00764420 | code: same
 // called by: pl_R1_Fance
+// call: __thiscall
 //======================================================================
-void __thiscall fanceAdjust(cPlayer *pEm)
+void fanceAdjust(cPlayer *pEm)
 {
-  Vec *p_ang_A0; // edi
-  Vec *p_pos_94; // esi
-  uint32_t v4; // eax
-  uint32_t v5; // eax
-  Vec ab; // [esp+4h] [ebp-1Ch] BYREF
-  Vec a; // [esp+10h] [ebp-10h] BYREF
+  Vec *p_ang;
+  Vec *p_pos;
+  uint32_t hitCheck2Ret;
+  uint32_t hitCheck2Ret2;
+  Vec ab;
+  Vec a;
 
   a.x = 300.0;
   a.y = 400.0;
-  p_ang_A0 = &pEm->ang_A0;
+  p_ang = &pEm->ang_A0;
   a.z = 0.0;
   RotVector(&a, &pEm->ang_A0, &a);
-  p_pos_94 = &pEm->pos_94;
-  PSVECAdd(&a, p_pos_94, &a);
+  p_pos = &pEm->pos_94;
+  PSVECAdd(&a, p_pos, &a);
   ab.x = 300.0;
   ab.y = 400.0;
   ab.z = 1000.0;
-  RotVector(&ab, p_ang_A0, &ab);
-  PSVECAdd(&ab, p_pos_94, &ab);
-  v4 = cSatMgr::hitCheck2(&SatMgr, &a, &ab, 0, 0, 0, 0);
-  if ( !v4 || (v4 & 0x20) != 0 )
+  RotVector(&ab, p_ang, &ab);
+  PSVECAdd(&ab, p_pos, &ab);
+  hitCheck2Ret = cSatMgr::hitCheck2(&SatMgr, &a, &ab, 0, 0, 0, 0);
+  if ( !hitCheck2Ret || (hitCheck2Ret & 0x20) != 0 )
   {
     a.x = -700.0;
     a.y = 400.0;
     a.z = 0.0;
-    RotVector(&a, p_ang_A0, &a);
-    PSVECAdd(&a, p_pos_94, &a);
+    RotVector(&a, p_ang, &a);
+    PSVECAdd(&a, p_pos, &a);
     ab.x = -700.0;
     ab.y = 400.0;
     ab.z = 1000.0;
-    RotVector(&ab, p_ang_A0, &ab);
-    PSVECAdd(&ab, p_pos_94, &ab);
-    v5 = cSatMgr::hitCheck2(&SatMgr, &a, &ab, 0, 0, 0, 0);
-    if ( v5 )
+    RotVector(&ab, p_ang, &ab);
+    PSVECAdd(&ab, p_pos, &ab);
+    hitCheck2Ret2 = cSatMgr::hitCheck2(&SatMgr, &a, &ab, 0, 0, 0, 0);
+    if ( hitCheck2Ret2 )
     {
-      if ( (v5 & 0x20) == 0 )
+      if ( (hitCheck2Ret2 & 0x20) == 0 )
       {
         a.x = 50.0;
         a.y = 0.0;
         a.z = 0.0;
-        RotVector(&a, p_ang_A0, &a);
-        PSVECAdd(p_pos_94, &a, p_pos_94);
+        RotVector(&a, p_ang, &a);
+        PSVECAdd(p_pos, &a, p_pos);
       }
     }
   }
@@ -965,8 +971,8 @@ void __thiscall fanceAdjust(cPlayer *pEm)
     a.x = -50.0;
     a.y = 0.0;
     a.z = 0.0;
-    RotVector(&a, p_ang_A0, &a);
-    PSVECAdd(p_pos_94, &a, p_pos_94);
+    RotVector(&a, p_ang, &a);
+    PSVECAdd(p_pos, &a, p_pos);
   }
 }
 
@@ -976,16 +982,16 @@ void __thiscall fanceAdjust(cPlayer *pEm)
 // 1.1.0 FO: 0x00363A20 | RVA: 0x00364620 | VA: 0x00764620 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pl_R0_Dijection(cPlayer *pEm)
+void pl_R0_Dijection(cPlayer *pEm)
 {
-  cPlBody *Body_7E4; // eax
+  cPlBody *Body;
 
   if ( !pEm->r_no_1_FD )
   {
     cPlayer::endCamera(pEm);
-    Body_7E4 = pEm->Body_7E4;
-    if ( Body_7E4->m_pKnife_2C )
-      Body_7E4->m_pKnife_2C->be_flag_4 &= ~8u;
+    Body = pEm->Body_7E4;
+    if ( Body->m_pKnife_2C )
+      Body->m_pKnife_2C->be_flag_4 &= ~8u;
     MotionSetCore(
       pEm,
       &pEm->Motion_1D8,
@@ -1008,16 +1014,16 @@ void __cdecl pl_R0_Dijection(cPlayer *pEm)
 // 1.1.0 FO: 0x00363B00 | RVA: 0x00364700 | VA: 0x00764700 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pl_R1_BoatDrive(cPlayer *pEm)
+void pl_R1_BoatDrive(cPlayer *pEm)
 {
   if ( !pEm->r_no_2_FE )
   {
     cPlayer::motionSet(
       pEm,
-      *(unsigned __int16 **)pEm->m_MotTbl_46C,
-      *((unsigned __int16 **)pEm->m_MotTbl_46C + 1),
-      (unsigned __int16 *)((char *)pG->pOption_50 + pG->pOption_50[0x32]),
-      (unsigned __int16 *)((char *)pG->pOption_50 + pG->pOption_50[0x33]),
+      *(uint16_t **)pEm->m_MotTbl_46C,
+      *((uint16_t **)pEm->m_MotTbl_46C + 1),
+      (uint16_t *)((char *)pG->pOption_50 + pG->pOption_50[0x32]),
+      (uint16_t *)((char *)pG->pOption_50 + pG->pOption_50[0x33]),
       3u,
       0,
       (MOTION_FLAGS_mb)0);
@@ -1032,11 +1038,12 @@ void __cdecl pl_R1_BoatDrive(cPlayer *pEm)
 // FO: 0x00362C40 | RVA: 0x00363840 | VA: 0x00763840 | address: VERIFIED
 // 1.1.0 FO: 0x00363B80 | RVA: 0x00364780 | VA: 0x00764780 | code: same
 // called by: pl_R1_Fall, pl_R1_JumpFall
+// call: BOOL __usercall fallCheck@<eax>(cPlayer *pEm@<esi>)
 //======================================================================
-BOOL __usercall fallCheck@<eax>(cPlayer *pEm@<esi>)
+BOOL fallCheck(cPlayer *pEm)
 {
-  Vec pNorm; // [esp+4h] [ebp-1Ch] BYREF
-  Vec pos0; // [esp+10h] [ebp-10h] BYREF
+  Vec pNorm;
+  Vec pos0;
 
   pos0.x = pEm->pos_94.x;
   pos0.y = cModel::getPartsPtr(pEm, 4)->world_old_7C.y;
@@ -1053,11 +1060,12 @@ BOOL __usercall fallCheck@<eax>(cPlayer *pEm@<esi>)
 // FO: 0x00362D20 | RVA: 0x00363920 | VA: 0x00763920 | address: VERIFIED
 // 1.1.0 FO: 0x00363C60 | RVA: 0x00364860 | VA: 0x00764860 | code: same
 // called by: pl_R1_Fance
+// call: float __usercall getHeighAdjust@<st0>(cPlayer *pEm@<esi>)
 //======================================================================
-float __usercall getHeighAdjust@<st0>(cPlayer *pEm@<esi>)
+float getHeighAdjust(cPlayer *pEm)
 {
-  float Floor; // [esp+Ch] [ebp-14h]
-  Vec a; // [esp+10h] [ebp-10h] BYREF
+  float Floor;
+  Vec a;
 
   PSVECScale(&pEm->m_ActNorm_7C4, &a, -1000.0);
   PSVECAdd(&a, &pEm->m_ActCross_7B8, &a);
@@ -1070,20 +1078,21 @@ float __usercall getHeighAdjust@<st0>(cPlayer *pEm@<esi>)
 // FO: 0x00362DD0 | RVA: 0x003639D0 | VA: 0x007639D0 | address: VERIFIED
 // 1.1.0 FO: 0x00363D10 | RVA: 0x00364910 | VA: 0x00764910 | code: same
 // called by: R356Init, WeaponChange, cPlayer::beginEvent, cPlayer::setDamage
+// call: __thiscall
 //======================================================================
-void __thiscall cPlayer::resetAim(cPlayer *this)
+void cPlayer::resetAim(cPlayer *this)
 {
-  cPlWaist *Waist_7E0; // eax
-  cPlNeck *Neck_7DC; // ecx
+  cPlWaist *Waist;
+  cPlNeck *Neck;
 
-  Waist_7E0 = this->Waist_7E0;
-  if ( Waist_7E0 )
-    Waist_7E0->field_4 = 0.0;
-  Neck_7DC = this->Neck_7DC;
-  if ( Neck_7DC )
+  Waist = this->Waist_7E0;
+  if ( Waist )
+    Waist->field_4 = 0.0;
+  Neck = this->Neck_7DC;
+  if ( Neck )
   {
-    Neck_7DC->pos_X_1C = 0.0;
-    Neck_7DC->pos_Y_10 = 0.0;
+    Neck->pos_X_1C = 0.0;
+    Neck->pos_Y_10 = 0.0;
   }
 }
 
@@ -1093,10 +1102,11 @@ void __thiscall cPlayer::resetAim(cPlayer *this)
 // 1.1.0 FO: 0x00363D40 | RVA: 0x00364940 | VA: 0x00764940 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall clear1Fields_363A00(void *this)
+void clear1Fields_363A00(void *this)
 {
-  *(_DWORD *)this = 0;
+  *(uint32_t *)this = 0;
 }
 
 //======================================================================
@@ -1104,8 +1114,9 @@ void __thiscall clear1Fields_363A00(void *this)
 // FO: 0x00362E10 | RVA: 0x00363A10 | VA: 0x00763A10 | address: VERIFIED
 // 1.1.0 FO: 0x00363D50 | RVA: 0x00364950 | VA: 0x00764950 | code: same
 // called by: gameInit
+// does: Resets the player's life and weapon data for a new game.
 //======================================================================
-void __cdecl PlayerInit()
+void PlayerInit()
 {
   PlayerLifeReset();
   pG->playerHpMax_4FB6 = pG->playerHpCur_4FB4;
@@ -1118,29 +1129,30 @@ void __cdecl PlayerInit()
 // FO: 0x00362E50 | RVA: 0x00363A50 | VA: 0x00763A50 | address: VERIFIED
 // 1.1.0 FO: 0x00363D90 | RVA: 0x00364990 | VA: 0x00764990 | code: same
 // called by: cPlAda::cPlAda, cPlAshley::cPlAshley, cPlHunk::cPlHunk, cPlKlauser::cPlKlauser, cPlLeon::cPlLeon, cPlWesker::cPlWesker
+// call: __thiscall
 //======================================================================
-void __thiscall cPlayer::init1(cPlayer *this)
+void cPlayer::init1(cPlayer *this)
 {
-  cPlNeck *v2; // eax
-  cPlNeck *v3; // eax
-  Vec a4; // [esp+30h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+3Ch] [ebp-10h] BYREF
+  cPlNeck *plNeck;
+  cPlNeck *plNeck2;
+  Vec vec2;
+  Vec vec3;
 
-  v2 = (cPlNeck *)operator new(0x20u);
-  if ( v2 )
-    v3 = cPlNeck::cPlNeck(v2, this);
+  plNeck = (cPlNeck *)operator new(0x20u);
+  if ( plNeck )
+    plNeck2 = cPlNeck::cPlNeck(plNeck, this);
   else
-    v3 = 0;
+    plNeck2 = 0;
   this->be_flag_4 |= 0x7000000u;
-  a4.x = 0.0;
-  a4.y = 0.0;
-  this->Neck_7DC = v3;
-  a4.z = 0.0;
-  a5.x = 1000.0;
-  a5.y = 1000.0;
-  a5.z = 0.0;
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  this->Neck_7DC = plNeck2;
+  vec2.z = 0.0;
+  vec3.x = 1000.0;
+  vec3.y = 1000.0;
+  vec3.z = 0.0;
   this->ot_type_12F = 7;
-  cLightInfo::init2(&this->LightInfo_164, 0, 1, &a4, &a5, 1u);
+  cLightInfo::init2(&this->LightInfo_164, 0, 1, &vec2, &vec3, 1u);
   this->State_30C.m_LightFlag_4 |= 1u;
   cAtariInfo::init0(&this->atari_2B4, 0.0, -200.0, 0.0, 400.0, 200.0, 400.0, 800.0, 1, 0x1000u, 0xAu);
   this->target_offset0_388.x = 0.0;
@@ -1180,19 +1192,21 @@ void __thiscall cPlayer::init1(cPlayer *this)
 // FO: 0x003631E0 | RVA: 0x00363DE0 | VA: 0x00763DE0 | address: VERIFIED
 // 1.1.0 FO: 0x00364120 | RVA: 0x00364D20 | VA: 0x00764D20 | code: same
 // called by: cPlAda::setMotion, cPlAshley::move, cPlHunk::setMotion, cPlKlauser::move, cPlLeon::setMotion, cPlWesker::setMotion
+// does: Per-frame update of the player.
+// call: __thiscall
 //======================================================================
-void __thiscall cPlayer::move(cPlayer *this)
+void cPlayer::move(cPlayer *this)
 {
-  cObjWep *m_pWep_34; // eax
-  cPlWep *Wep_7D8; // eax
-  cPlWep *v4; // eax
-  cPlBody *Body_7E4; // edx
-  int v6; // edi
-  bool isKamae; // [esp+0h] [ebp-24h]
-  bool v8; // [esp+0h] [ebp-24h]
-  Vec pos_94; // [esp+10h] [ebp-14h]
-  float Ret; // [esp+1Ch] [ebp-8h] BYREF
-  BOOL v11; // [esp+20h] [ebp-4h]
+  cObjWep *pWep;
+  cPlWep *Wep;
+  cPlWep *Wep2;
+  cPlBody *Body;
+  int v6;
+  bool isKamae;
+  bool isKamaeRet;
+  Vec pos3;
+  float Ret;
+  BOOL v11;
 
   pG->Flags_STATUS_1_5020[0] &= ~STA_SUBCHAR_CTRL;
   pG->Flags_STATUS_0_501C[0] &= ~STA_PL_FIRE;
@@ -1215,16 +1229,16 @@ void __thiscall cPlayer::move(cPlayer *this)
   pG->Flags_STATUS_2_5024[0] &= ~STA_PL_DONT_FIRE;
   if ( HIBYTE(pG->curRoomId_4FAC) == 1 && !LOBYTE(pG->curRoomId_4FAC) )
     cPlayer::dontFireCheck(this);
-  m_pWep_34 = this->Wep_7D8->m_pWep_34;
-  if ( m_pWep_34 )
-    m_pWep_34->m_SightEm_368 = 0;
-  Wep_7D8 = this->Wep_7D8;
-  if ( Wep_7D8->field_42 > 0 )
-    --Wep_7D8->field_42;
-  v4 = this->Wep_7D8;
-  if ( v4->field_42 <= 0 )
+  pWep = this->Wep_7D8->m_pWep_34;
+  if ( pWep )
+    pWep->m_SightEm_368 = 0;
+  Wep = this->Wep_7D8;
+  if ( Wep->field_42 > 0 )
+    --Wep->field_42;
+  Wep2 = this->Wep_7D8;
+  if ( Wep2->field_42 <= 0 )
   {
-    v4->field_42 = 0;
+    Wep2->field_42 = 0;
     this->Wep_7D8->field_43 = 0;
   }
   if ( this->r_no_0_FC )
@@ -1233,9 +1247,9 @@ void __thiscall cPlayer::move(cPlayer *this)
   cDmgInfo::move(&this->m_DmgInfo_328);
   cPlayer::keyConfig(this);
   cPlayer::dmgCheck(this);
-  Body_7E4 = this->Body_7E4;
-  if ( Body_7E4->m_pFace_10 )
-    ShapeMove(Body_7E4->m_pFace_10);
+  Body = this->Body_7E4;
+  if ( Body->m_pFace_10 )
+    ShapeMove(Body->m_pFace_10);
   v11 = (int)this->pos_94.x != (int)this->pos_old_110.x
      || (int)this->pos_94.y != (int)this->pos_old_110.y
      || (int)this->pos_94.z != (int)this->pos_old_110.z
@@ -1289,8 +1303,8 @@ LABEL_38:
   {
     if ( WPadMode == 1 )
     {
-      v8 = cPlayer::isKamae(this);
-      cPlBody::move(this->Body_7E4, v8);
+      isKamaeRet = cPlayer::isKamae(this);
+      cPlBody::move(this->Body_7E4, isKamaeRet);
     }
     else
     {
@@ -1301,12 +1315,12 @@ LABEL_38:
   cModel::partsWorldCalc(this);
   cModel::partsFixAdjust(this);
   PartsWorldPosCalc(this);
-  pos_94 = this->pos_94;
+  pos3 = this->pos_94;
   EmAtCheck(this);
   cSatMgr::check(&SatMgr, this, this->m_pSatMask_788);
-  v6 = (int)pos_94.x != (int)this->pos_94.x
-    || (int)pos_94.y != (int)this->pos_94.y
-    || (int)pos_94.z != (int)this->pos_94.z
+  v6 = (int)pos3.x != (int)this->pos_94.x
+    || (int)pos3.y != (int)this->pos_94.y
+    || (int)pos3.z != (int)this->pos_94.z
     || v11;
   cAtariInfo::move(&this->atari_2B4);
   PartsWorldPosCalc(this);
@@ -1321,7 +1335,6 @@ LABEL_38:
     PlWaterProc(this);
   this->be_flag_4 &= ~0x20000000u;
 }
-// E224B0: using guessed type int WPadMode;
 
 //======================================================================
 // pl_R1_Footwork
@@ -1329,14 +1342,14 @@ LABEL_38:
 // 1.1.0 FO: 0x00364740 | RVA: 0x00365340 | VA: 0x00765340 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pl_R1_Footwork(cPlayer *pEm)
+void pl_R1_Footwork(cPlayer *pEm)
 {
-  double v1; // st7
-  float a3; // [esp+4h] [ebp-14h]
+  double v1;
+  float a3;
 
   switch ( pEm->r_no_2_FE )
   {
-    case 0u:
+    case 0:
       pEm->field_320 = 0;
       wep_pitch.y = 0.0;
       wep_pitch.x = 0.0;
@@ -1345,20 +1358,20 @@ void __cdecl pl_R1_Footwork(cPlayer *pEm)
       if ( (pEm->r_no_3_FF & 1) != 0 )
         cPlayer::motionSet(
           pEm,
-          *(unsigned __int16 **)pEm->m_MotTbl_46C,
-          *((unsigned __int16 **)pEm->m_MotTbl_46C + 1),
-          *((unsigned __int16 **)pEm->m_MotTbl_46C + 0x5F),
-          *((unsigned __int16 **)pEm->m_MotTbl_46C + 0x60),
+          *(uint16_t **)pEm->m_MotTbl_46C,
+          *((uint16_t **)pEm->m_MotTbl_46C + 1),
+          *((uint16_t **)pEm->m_MotTbl_46C + 0x5F),
+          *((uint16_t **)pEm->m_MotTbl_46C + 0x60),
           pEm->m_Hokan_549,
           (int)pEm->m_Frame_544,
           (MOTION_FLAGS_mb)4u);
       else
         cPlayer::motionSet(
           pEm,
-          *(unsigned __int16 **)pEm->m_MotTbl_46C,
-          *((unsigned __int16 **)pEm->m_MotTbl_46C + 1),
-          *((unsigned __int16 **)pEm->m_MotTbl_46C + 0x5F),
-          *((unsigned __int16 **)pEm->m_MotTbl_46C + 0x60),
+          *(uint16_t **)pEm->m_MotTbl_46C,
+          *((uint16_t **)pEm->m_MotTbl_46C + 1),
+          *((uint16_t **)pEm->m_MotTbl_46C + 0x5F),
+          *((uint16_t **)pEm->m_MotTbl_46C + 0x60),
           8u,
           0,
           (MOTION_FLAGS_mb)4u);
@@ -1373,14 +1386,14 @@ void __cdecl pl_R1_Footwork(cPlayer *pEm)
       cPlayer::adaDressMotReset(pEm);
       pEm->r_no_2_FE = 1;
       goto LABEL_15;
-    case 1u:
+    case 1:
 LABEL_15:
       cModel::motionMove(pEm);
       if ( WPadMode != 1 )
         break;
       v1 = 0.1;
       goto LABEL_17;
-    case 2u:
+    case 2:
       if ( cModel::motionMove(pEm) )
         pEm->r_no_2_FE = 0;
       if ( WPadMode == 1 )
@@ -1395,13 +1408,11 @@ LABEL_17:
   if ( !cPlayer::actionSelect(pEm) )
   {
     if ( (Key.btn_on_18.lo & 1) != 0 && (Key.btn_on_18.lo & 0x40) != 0 && !joyKamae() )
-      *(_DWORD *)&pEm->r_no_0_FC = 0x300;
+      *(uint32_t *)&pEm->r_no_0_FC = 0x300;
     else
       cPlayer::checkCtrl(pEm);
   }
 }
-// 8666DC: using guessed type char PlKnifeToWepReady;
-// E224B0: using guessed type int WPadMode;
 
 //======================================================================
 // pl_R1_Ladder
@@ -1409,15 +1420,15 @@ LABEL_17:
 // 1.1.0 FO: 0x00364960 | RVA: 0x00365560 | VA: 0x00765560 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pl_R1_Ladder(cPlayer *pEm)
+void pl_R1_Ladder(cPlayer *pEm)
 {
-  uint32_t *pOption_50; // ecx
-  bool v2; // zf
+  uint32_t *pOption;
+  bool flag;
 
   pG->Flags_STATUS_1_5020[0] |= STA_PL_LADDER;
   switch ( pEm->r_no_2_FE )
   {
-    case 0u:
+    case 0:
       pEm->m_Fwork0_448 = pEm->pos_94.y;
       cModel::motionSet(
         pEm,
@@ -1430,7 +1441,7 @@ void __cdecl pl_R1_Ladder(cPlayer *pEm)
       pEm->stat_468 &= ~0x800u;
       pEm->r_no_2_FE = 1;
       goto LABEL_3;
-    case 1u:
+    case 1:
 LABEL_3:
       if ( pEm->Motion_1D8.Seq_frame_B8 > 11.7 && pEm->Motion_1D8.Seq_frame_B8 < 12.3 )
       {
@@ -1441,20 +1452,20 @@ LABEL_3:
       if ( cModel::motionMove(pEm) )
       {
         pEm->m_Fwork0_448 = pEm->m_Fwork0_448 + 500.0;
-        pOption_50 = pG->pOption_50;
+        pOption = pG->pOption_50;
         if ( pEm->m_Work0_428 )
         {
-          cModel::motionSet(pEm, (uint16_t *)((char *)pOption_50 + pOption_50[0x28]), 3u, 0, (MOTION_FLAGS_mb)5u, 0);
+          cModel::motionSet(pEm, (uint16_t *)((char *)pOption + pOption[0x28]), 3u, 0, (MOTION_FLAGS_mb)5u, 0);
           pEm->r_no_2_FE = 2;
         }
         else
         {
-          cModel::motionSet(pEm, (uint16_t *)((char *)pOption_50 + pOption_50[0x29]), 5u, 0, (MOTION_FLAGS_mb)1u, 0);
+          cModel::motionSet(pEm, (uint16_t *)((char *)pOption + pOption[0x29]), 5u, 0, (MOTION_FLAGS_mb)1u, 0);
           pEm->r_no_2_FE = 3;
         }
       }
       return;
-    case 2u:
+    case 2:
       if ( pEm->Motion_1D8.Seq_frame_B8 > 0.69999999 && pEm->Motion_1D8.Seq_frame_B8 < 1.3 )
       {
         SndCall(6u, 0x60u, &pEm->pos_94, 0, 0, 0);
@@ -1469,9 +1480,9 @@ LABEL_3:
       }
       if ( cModel::motionMove(pEm) )
       {
-        v2 = pEm->m_Work0_428-- == 1;
+        flag = pEm->m_Work0_428-- == 1;
         pEm->m_Fwork0_448 = pEm->m_Fwork0_448 + 1000.0;
-        if ( v2 )
+        if ( flag )
         {
           cModel::motionSet(
             pEm,
@@ -1485,7 +1496,7 @@ LABEL_3:
         }
       }
       return;
-    case 3u:
+    case 3:
       if ( pEm->Motion_1D8.Seq_frame_B8 > 0.69999999 && pEm->Motion_1D8.Seq_frame_B8 < 1.3 )
       {
         SndCall(6u, 0x60u, &pEm->pos_94, 0, 0, 0);
@@ -1522,10 +1533,10 @@ LABEL_3:
         cDmgInfo::clear(&pEm->m_DmgInfo_328);
         pEm->atari_2B4.m_flag_1A |= 0x300u;
         pEm->stat_468 |= 0x800u;
-        *(_DWORD *)&pEm->r_no_0_FC = 0;
+        *(uint32_t *)&pEm->r_no_0_FC = 0;
       }
       return;
-    case 0xAu:
+    case 0xA:
       pEm->m_Fwork0_448 = pEm->pos_94.y;
       cModel::motionSet(
         pEm,
@@ -1538,7 +1549,7 @@ LABEL_3:
       pEm->stat_468 &= ~0x800u;
       pEm->r_no_2_FE = 0xB;
       goto LABEL_37;
-    case 0xBu:
+    case 0xB:
 LABEL_37:
       if ( pEm->Motion_1D8.Seq_frame_B8 > 7.699999809265137 && pEm->Motion_1D8.Seq_frame_B8 < 8.3000002 )
       {
@@ -1572,7 +1583,7 @@ LABEL_37:
         0);
       pEm->r_no_2_FE = 0xC;
       break;
-    case 0xCu:
+    case 0xC:
       if ( pEm->Motion_1D8.Seq_frame_B8 > 0.69999999 && pEm->Motion_1D8.Seq_frame_B8 < 1.3 )
       {
         SndCall(6u, 0x60u, &pEm->pos_94, 0, 0, 0);
@@ -1587,9 +1598,9 @@ LABEL_37:
       }
       if ( !cModel::motionMove(pEm) )
         return;
-      v2 = pEm->m_Work0_428-- == 1;
+      flag = pEm->m_Work0_428-- == 1;
       pEm->m_Fwork0_448 = pEm->m_Fwork0_448 - 1000.0;
-      if ( !v2 )
+      if ( !flag )
         return;
       cModel::motionSet(
         pEm,
@@ -1602,7 +1613,7 @@ LABEL_58:
       cModel::motionMove(pEm);
       pEm->r_no_2_FE = 0xD;
       break;
-    case 0xDu:
+    case 0xD:
       if ( pEm->Motion_1D8.Seq_frame_B8 > 3.700000047683716 && pEm->Motion_1D8.Seq_frame_B8 < 4.3000002 )
       {
         SndCall(5u, 2u, &pEm->pos_94, 0, 0, 0);
@@ -1626,7 +1637,7 @@ LABEL_58:
         pEm->m_Fwork0_448 = pEm->m_Fwork0_448 - 500.0;
         cDmgInfo::clear(&pEm->m_DmgInfo_328);
         pEm->atari_2B4.m_flag_1A |= 0x300u;
-        *(_DWORD *)&pEm->r_no_0_FC = 0;
+        *(uint32_t *)&pEm->r_no_0_FC = 0;
       }
       return;
     default:
@@ -1640,21 +1651,21 @@ LABEL_58:
 // 1.1.0 FO: 0x00365380 | RVA: 0x00365F80 | VA: 0x00765F80 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pl_R1_Crouch(cPlayer *pEm)
+void pl_R1_Crouch(cPlayer *pEm)
 {
-  char lo; // cl
-  cParts *childParts_F4; // eax
-  cParts *v3; // eax
-  char v4; // cl
-  cParts *v5; // eax
-  cParts *v6; // eax
-  uint8_t r_no_2_FE; // al
-  Vec Pos_move; // [esp+Ch] [ebp-1Ch] BYREF
-  Vec Ang_move; // [esp+18h] [ebp-10h] BYREF
+  char lo;
+  cParts *childParts;
+  cParts *childParts2;
+  char v4;
+  cParts *childParts3;
+  cParts *childParts4;
+  uint8_t r_no_2;
+  Vec Pos_move;
+  Vec Ang_move;
 
   switch ( pEm->r_no_2_FE )
   {
-    case 0u:
+    case 0:
       pEm->field_320 = 0;
       cPlayer::endCamera(pEm);
       CameraControl::resetCameraAngle(&CamCtrl);
@@ -1670,7 +1681,7 @@ void __cdecl pl_R1_Crouch(cPlayer *pEm)
       pEm->m_Fwork0_448 = pEm->ang_A0.y;
       pEm->r_no_2_FE = 1;
       goto LABEL_3;
-    case 1u:
+    case 1:
 LABEL_3:
       if ( cModel::motionMove(pEm) )
       {
@@ -1685,20 +1696,20 @@ LABEL_3:
         pEm->r_no_2_FE = 0xA;
       }
       break;
-    case 0xAu:
+    case 0xA:
       lo = Key.btn_on_18.lo;
       if ( (Key.btn_on_18.lo & 4) != 0 )
       {
-        childParts_F4 = pEm->childParts_F4;
+        childParts = pEm->childParts_F4;
         pEm->ang_A0.y = pEm->ang_A0.y - cPlayer::SPEED_WALK_TURN;
-        childParts_F4->ang_A0.y = childParts_F4->ang_A0.y + cPlayer::SPEED_WALK_TURN;
+        childParts->ang_A0.y = childParts->ang_A0.y + cPlayer::SPEED_WALK_TURN;
         lo = Key.btn_on_18.lo;
       }
       if ( (lo & 8) != 0 )
       {
-        v3 = pEm->childParts_F4;
+        childParts2 = pEm->childParts_F4;
         pEm->ang_A0.y = pEm->ang_A0.y + cPlayer::SPEED_WALK_TURN;
-        v3->ang_A0.y = v3->ang_A0.y - cPlayer::SPEED_WALK_TURN;
+        childParts2->ang_A0.y = childParts2->ang_A0.y - cPlayer::SPEED_WALK_TURN;
       }
       if ( pEm->childParts_F4->ang_A0.y > 1.0471976 )
       {
@@ -1724,21 +1735,21 @@ LABEL_3:
       }
       cModel::motionMove(pEm);
       break;
-    case 0xBu:
-    case 0xCu:
+    case 0xB:
+    case 0xC:
       v4 = Key.btn_on_18.lo;
       if ( (Key.btn_on_18.lo & 4) != 0 )
       {
-        v5 = pEm->childParts_F4;
+        childParts3 = pEm->childParts_F4;
         pEm->ang_A0.y = pEm->ang_A0.y - cPlayer::SPEED_WALK_TURN;
-        v5->ang_A0.y = v5->ang_A0.y + cPlayer::SPEED_WALK_TURN;
+        childParts3->ang_A0.y = childParts3->ang_A0.y + cPlayer::SPEED_WALK_TURN;
         v4 = Key.btn_on_18.lo;
       }
       if ( (v4 & 8) != 0 )
       {
-        v6 = pEm->childParts_F4;
+        childParts4 = pEm->childParts_F4;
         pEm->ang_A0.y = pEm->ang_A0.y + cPlayer::SPEED_WALK_TURN;
-        v6->ang_A0.y = v6->ang_A0.y - cPlayer::SPEED_WALK_TURN;
+        childParts4->ang_A0.y = childParts4->ang_A0.y - cPlayer::SPEED_WALK_TURN;
       }
       MotionGetSpeed(pEm, &pEm->Motion_1D8, 0, &Pos_move, &Ang_move);
       pEm->childParts_F4->ang_A0.y = pEm->childParts_F4->ang_A0.y + Ang_move.y;
@@ -1755,20 +1766,20 @@ LABEL_3:
         pEm->r_no_2_FE = 0xA;
       }
       break;
-    case 0x14u:
+    case 0x14:
       cModel::motionMove(pEm);
       pEm->childParts_F4->ang_A0.y = pEm->childParts_F4->ang_A0.y * 0.5;
       if ( MotionCheckCrossFrame(&pEm->Motion_1D8, 8.0) )
       {
         pEm->childParts_F4->ang_A0.y = 0.0;
-        *(_DWORD *)&pEm->r_no_0_FC = 0x20000;
+        *(uint32_t *)&pEm->r_no_0_FC = 0x20000;
       }
       break;
     default:
       break;
   }
-  r_no_2_FE = pEm->r_no_2_FE;
-  if ( r_no_2_FE >= 0xAu && r_no_2_FE < 0x14u )
+  r_no_2 = pEm->r_no_2_FE;
+  if ( r_no_2 >= 0xAu && r_no_2 < 0x14u )
   {
     if ( KeyTrgCheck(KEY_B|KEY_CK) )
     {
@@ -1786,7 +1797,7 @@ LABEL_3:
     if ( joyKamae() )
     {
       pEm->stat_468 &= ~0x1000u;
-      *(_DWORD *)&pEm->r_no_0_FC = 0x600;
+      *(uint32_t *)&pEm->r_no_0_FC = 0x600;
     }
   }
 }
@@ -1797,7 +1808,7 @@ LABEL_3:
 // 1.1.0 FO: 0x00365830 | RVA: 0x00366430 | VA: 0x00766430 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pl_R1_JumpFall(cPlayer *pEm)
+void pl_R1_JumpFall(cPlayer *pEm)
 {
   if ( pEm->r_no_2_FE )
   {
@@ -1807,7 +1818,7 @@ void __cdecl pl_R1_JumpFall(cPlayer *pEm)
       {
         cModel::motionMove(pEm);
         if ( pEm->Motion_1D8.Seq_frame_B8 >= 20.0 )
-          *(_DWORD *)&pEm->r_no_0_FC = 0x20000;
+          *(uint32_t *)&pEm->r_no_0_FC = 0x20000;
       }
       return;
     }
@@ -1862,14 +1873,14 @@ void __cdecl pl_R1_JumpFall(cPlayer *pEm)
 // 1.1.0 FO: 0x00365A60 | RVA: 0x00366660 | VA: 0x00766660 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pl_R1_LevelUp(cPlayer *pEm)
+void pl_R1_LevelUp(cPlayer *pEm)
 {
-  uint32_t *m_MotTbl2_470; // ecx
-  uint16_t *v2; // eax
-  uint16_t *v3; // ecx
-  cMotBase *MotBase_7F4; // ecx
-  Vec ang0; // [esp+10h] [ebp-1Ch] BYREF
-  Vec a; // [esp+1Ch] [ebp-10h] BYREF
+  uint32_t *MotTbl2;
+  uint16_t *pMot;
+  uint16_t *pSeq;
+  cMotBase *MotBase;
+  Vec ang0;
+  Vec a;
 
   cDmgInfo::set(&pEm->m_DmgInfo_328, 0, 0xAu);
   if ( pEm->r_no_2_FE )
@@ -1881,33 +1892,33 @@ void __cdecl pl_R1_LevelUp(cPlayer *pEm)
   {
     pEm->stat_468 &= ~0x800u;
     pEm->atari_2B4.m_flag_1A &= 0xFCFFu;
-    m_MotTbl2_470 = pEm->m_MotTbl2_470;
+    MotTbl2 = pEm->m_MotTbl2_470;
     if ( pEm->m_Work0_428 == 1 )
     {
-      v2 = (uint16_t *)*m_MotTbl2_470;
-      v3 = (uint16_t *)m_MotTbl2_470[1];
+      pMot = (uint16_t *)*MotTbl2;
+      pSeq = (uint16_t *)MotTbl2[1];
     }
     else
     {
-      v2 = (uint16_t *)m_MotTbl2_470[8];
-      v3 = (uint16_t *)m_MotTbl2_470[9];
+      pMot = (uint16_t *)MotTbl2[8];
+      pSeq = (uint16_t *)MotTbl2[9];
     }
-    MotionSetCore(pEm, &pEm->Motion_1D8, v2, v3, 6u, (MOTION_FLAGS_mb)5u, 0.0, 0);
+    MotionSetCore(pEm, &pEm->Motion_1D8, pMot, pSeq, 6u, (MOTION_FLAGS_mb)5u, 0.0, 0);
     pEm->Neck_7DC->dword14 = 0;
     PSVECScale(&pEm->m_ActNorm_7C4, &a, 400.0);
     PSVECAdd(&a, &pEm->m_ActCross_7B8, &a);
-    MotBase_7F4 = pEm->MotBase_7F4;
+    MotBase = pEm->MotBase_7F4;
     a.y = pEm->pos_94.y;
     ang0.x = 0.0;
     ang0.y = pEm->m_Fwork0_448;
     ang0.z = 0.0;
-    cMotBase::set_0(MotBase_7F4, pEm, &a, &ang0, 0xAu);
+    cMotBase::set_0(MotBase, pEm, &a, &ang0, 0xAu);
     pEm->r_no_2_FE = 1;
   }
   if ( cModel::motionMove(pEm) )
   {
     pEm->stat_468 &= ~0x800u;
-    *(_DWORD *)&pEm->r_no_0_FC = 0;
+    *(uint32_t *)&pEm->r_no_0_FC = 0;
     pEm->atari_2B4.m_flag_1A |= 0x300u;
   }
 }
@@ -1918,11 +1929,11 @@ void __cdecl pl_R1_LevelUp(cPlayer *pEm)
 // 1.1.0 FO: 0x00365BF0 | RVA: 0x003667F0 | VA: 0x007667F0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pl_R1_LevelDown(cPlayer *pEm)
+void pl_R1_LevelDown(cPlayer *pEm)
 {
-  cMotBase *MotBase_7F4; // ecx
-  Vec ang0; // [esp+10h] [ebp-1Ch] BYREF
-  Vec a; // [esp+1Ch] [ebp-10h] BYREF
+  cMotBase *MotBase;
+  Vec ang0;
+  Vec a;
 
   cDmgInfo::set(&pEm->m_DmgInfo_328, 0, 0xAu);
   if ( pEm->r_no_2_FE )
@@ -1948,10 +1959,10 @@ void __cdecl pl_R1_LevelDown(cPlayer *pEm)
     PSVECAdd(&a, &pEm->m_ActCross_7B8, &a);
     a.y = pEm->pos_94.y;
     ang0.x = 0.0;
-    MotBase_7F4 = pEm->MotBase_7F4;
+    MotBase = pEm->MotBase_7F4;
     ang0.y = pEm->m_Fwork0_448;
     ang0.z = 0.0;
-    cMotBase::set_0(MotBase_7F4, pEm, &a, &ang0, 0xAu);
+    cMotBase::set_0(MotBase, pEm, &a, &ang0, 0xAu);
     pEm->r_no_2_FE = 1;
   }
   if ( cModel::motionMove(pEm) )
@@ -1959,7 +1970,7 @@ void __cdecl pl_R1_LevelDown(cPlayer *pEm)
     if ( pEm->m_Work0_428 == 1 )
       pEm->pos_94.y = pEm->pos_94.y - 1000.0;
     pEm->stat_468 |= 0x800u;
-    *(_DWORD *)&pEm->r_no_0_FC = 0;
+    *(uint32_t *)&pEm->r_no_0_FC = 0;
     pEm->atari_2B4.m_flag_1A |= 0x300u;
   }
 }
@@ -1970,17 +1981,17 @@ void __cdecl pl_R1_LevelDown(cPlayer *pEm)
 // 1.1.0 FO: 0x00365D90 | RVA: 0x00366990 | VA: 0x00766990 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pl_R1_ObjPush(cPlayer *pEm)
+void pl_R1_ObjPush(cPlayer *pEm)
 {
-  cPlPush *Push_7F0; // ecx
-  cEmRack *m_Target_4; // eax
-  cParts *PartsPtr; // eax
-  cEmRack *v4; // eax
-  cParts *v5; // eax
+  cPlPush *Push;
+  cEmRack *Target2;
+  cParts *PartsPtr;
+  cEmRack *Target3;
+  cParts *part;
 
   switch ( pEm->r_no_2_FE )
   {
-    case 0u:
+    case 0:
       CameraControl::startPushObject(&CamCtrl);
       MotionSetCore(
         pEm,
@@ -1996,19 +2007,19 @@ void __cdecl pl_R1_ObjPush(cPlayer *pEm)
       pEm->m_Work0_428 = 0;
       pEm->r_no_2_FE = 1;
       goto LABEL_3;
-    case 1u:
+    case 1:
 LABEL_3:
       if ( cModel::motionMove(pEm) )
         pEm->r_no_2_FE = 0x14;
       if ( (Key.btn_on_18.lo & 0x400) == 0
-        || (Push_7F0 = pEm->Push_7F0, (m_Target_4 = Push_7F0->m_Target_4) == 0)
-        || m_Target_4->hp_324 <= 0
-        || !cPlPush::plAdjust(Push_7F0) )
+        || (Push = pEm->Push_7F0, (Target2 = Push->m_Target_4) == 0)
+        || Target2->hp_324 <= 0
+        || !cPlPush::plAdjust(Push) )
       {
         pEm->r_no_2_FE = 0x32;
       }
       return;
-    case 0x14u:
+    case 0x14:
       cPlPush::pushTargetInit(pEm->Push_7F0, 0);
       pEm->atari_2B4.m_flag_1A &= ~0x200u;
       MotionSetCore(
@@ -2025,9 +2036,9 @@ LABEL_3:
       pEm->m_Work0_428 = 0;
       pEm->r_no_2_FE = 0x15;
       goto LABEL_11;
-    case 0x15u:
+    case 0x15:
 LABEL_11:
-      if ( (Key.btn_on_18.lo & 0x400) == 0 || (v4 = pEm->Push_7F0->m_Target_4) == 0 || v4->hp_324 <= 0 )
+      if ( (Key.btn_on_18.lo & 0x400) == 0 || (Target3 = pEm->Push_7F0->m_Target_4) == 0 || Target3->hp_324 <= 0 )
       {
         cPlPush::stopTarget(pEm->Push_7F0);
         pEm->atari_2B4.m_flag_1A |= 0x200u;
@@ -2035,8 +2046,8 @@ LABEL_11:
       }
       if ( cModel::motionMove(pEm) )
       {
-        v5 = cModel::getPartsPtr(pEm, 0);
-        SndCall(6u, 0x55u, &v5->world_70, 0, 0, 0);
+        part = cModel::getPartsPtr(pEm, 0);
+        SndCall(6u, 0x55u, &part->world_70, 0, 0, 0);
       }
       cPlPush::plAdjust(pEm->Push_7F0);
       if ( cPlPush::pushTarget(pEm->Push_7F0) )
@@ -2054,12 +2065,12 @@ LABEL_11:
         pEm->r_no_2_FE = 0x16;
       }
       return;
-    case 0x16u:
+    case 0x16:
       cModel::motionMove(pEm);
       if ( (Key.btn_on_18.lo & 0x400) == 0 || cPlPush::isBroken_mb(pEm->Push_7F0) )
         pEm->r_no_2_FE = 0x28;
       return;
-    case 0x28u:
+    case 0x28:
       CameraControl::endPushObject(&CamCtrl);
       pEm->stat_468 &= ~8u;
       MotionSetCore(
@@ -2072,12 +2083,12 @@ LABEL_11:
         0.0,
         0);
       goto LABEL_24;
-    case 0x32u:
+    case 0x32:
       CameraControl::endPushObject(&CamCtrl);
       pEm->stat_468 &= ~8u;
       MotionSetCore(pEm, &pEm->Motion_1D8, *(uint16_t **)pEm->m_MotTbl_46C, 0, 0xFu, (MOTION_FLAGS_mb)5u, 0.0, 0);
 LABEL_24:
-      *(_DWORD *)&pEm->r_no_0_FC = 0x20000;
+      *(uint32_t *)&pEm->r_no_0_FC = 0x20000;
       break;
     default:
       return;
@@ -2090,23 +2101,23 @@ LABEL_24:
 // 1.1.0 FO: 0x00366160 | RVA: 0x00366D60 | VA: 0x00766D60 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pl_R1_Fance(cPlayer *pEm)
+void pl_R1_Fance(cPlayer *pEm)
 {
-  GLOBAL_WK *v1; // eax
-  PlayerType curPlType_4FC8; // cl
-  uint8_t r_no_3_FF; // cl
-  uint32_t *pOption_50; // ecx
-  uint32_t v5; // edx
-  uint32_t *v6; // eax
-  uint32_t v7; // ecx
-  uint32_t *v8; // ecx
-  double HeighAdjust; // st7
-  cMotBase *MotBase_7F4; // ecx
-  uint32_t v11; // edi
-  double Seq_frame_B8; // st7
-  bool v13; // c0
-  Vec ang0; // [esp+14h] [ebp-1Ch] BYREF
-  Vec a; // [esp+20h] [ebp-10h] BYREF
+  GLOBAL_WK *game;
+  PlayerType curPlType;
+  uint8_t r_no_3;
+  uint32_t *pOption;
+  uint32_t v5;
+  uint32_t *v6;
+  uint32_t v7;
+  uint32_t *pOption2;
+  double HeighAdjust;
+  cMotBase *MotBase;
+  uint32_t motionMoveRet;
+  double Seq_frame;
+  bool flag;
+  Vec ang0;
+  Vec a;
 
   if ( pEm->r_no_2_FE )
   {
@@ -2116,17 +2127,17 @@ void __cdecl pl_R1_Fance(cPlayer *pEm)
   }
   pEm->atari_2B4.m_flag_1A &= ~0x100u;
   cAtariInfo::setPriority(&pEm->atari_2B4, PRI_LV2);
-  v1 = pG;
-  curPlType_4FC8 = pG->curPlType_4FC8;
-  if ( curPlType_4FC8 == PlayerType_Ashley || curPlType_4FC8 == PlayerType_Ada || curPlType_4FC8 == PlayerType_Krauser )
+  game = pG;
+  curPlType = pG->curPlType_4FC8;
+  if ( curPlType == PlayerType_Ashley || curPlType == PlayerType_Ada || curPlType == PlayerType_Krauser )
     goto LABEL_13;
-  r_no_3_FF = pEm->r_no_3_FF;
-  if ( (r_no_3_FF & 4) != 0 )
+  r_no_3 = pEm->r_no_3_FF;
+  if ( (r_no_3 & 4) != 0 )
   {
-    pOption_50 = pG->pOption_50;
-    v5 = pOption_50[0x56];
-    v6 = pOption_50;
-    v7 = pOption_50[0x55];
+    pOption = pG->pOption_50;
+    v5 = pOption[0x56];
+    v6 = pOption;
+    v7 = pOption[0x55];
 LABEL_14:
     MotionSetCore(
       pEm,
@@ -2139,18 +2150,18 @@ LABEL_14:
       0);
     goto LABEL_15;
   }
-  if ( (r_no_3_FF & 2) != 0 )
+  if ( (r_no_3 & 2) != 0 )
   {
 LABEL_13:
-    v8 = v1->pOption_50;
-    v5 = v8[0x54];
-    v6 = v8;
-    v7 = v8[0x53];
+    pOption2 = game->pOption_50;
+    v5 = pOption2[0x54];
+    v6 = pOption2;
+    v7 = pOption2[0x53];
     goto LABEL_14;
   }
   if ( fanceWidthCheck(pEm) )
   {
-    v1 = pG;
+    game = pG;
     goto LABEL_13;
   }
   MotionSetCore(
@@ -2180,35 +2191,35 @@ LABEL_15:
   }
   ang0.x = 0.0;
   ang0.y = pEm->m_Fwork0_448;
-  MotBase_7F4 = pEm->MotBase_7F4;
+  MotBase = pEm->MotBase_7F4;
   ang0.z = 0.0;
-  cMotBase::set_0(MotBase_7F4, pEm, &a, &ang0, 0xAu);
+  cMotBase::set_0(MotBase, pEm, &a, &ang0, 0xAu);
   PlFanceFlag = 0;
   pEm->r_no_2_FE = 1;
 LABEL_19:
   if ( (pEm->r_no_3_FF & 1) == 0 && pEm->Motion_1D8.Seq_frame_B8 <= 24.0 )
     fanceAdjust(pEm);
 LABEL_22:
-  v11 = cModel::motionMove(pEm);
+  motionMoveRet = cModel::motionMove(pEm);
   if ( (Key.btn_on_18.lo & 0x10F) != 0 )
   {
-    Seq_frame_B8 = pEm->Motion_1D8.Seq_frame_B8;
+    Seq_frame = pEm->Motion_1D8.Seq_frame_B8;
     if ( pG->curPlType_4FC8 == PlayerType_Ashley || pG->curPlType_4FC8 == PlayerType_Ada )
-      v13 = Seq_frame_B8 < 60.0;
+      flag = Seq_frame < 60.0;
     else
-      v13 = Seq_frame_B8 < 30.0;
-    if ( !v13 )
-      v11 |= 1u;
+      flag = Seq_frame < 30.0;
+    if ( !flag )
+      motionMoveRet |= 1u;
   }
   if ( pEm->Motion_1D8.Seq_frame_B8 > 27.70000076293945 && pEm->Motion_1D8.Seq_frame_B8 < 28.29999923706055 )
     SndCall(5u, 0xEu, &pEm->pos_94, 0, 0, 0);
   if ( pEm->Motion_1D8.Seq_frame_B8 > 29.70000076293945 && pEm->Motion_1D8.Seq_frame_B8 < 30.29999923706055 )
     SndCall(5u, 0xDu, &pEm->pos_94, 0, 0, 0);
-  if ( v11 )
+  if ( motionMoveRet )
   {
     cAtariInfo::setPriority(&pEm->atari_2B4, PRI_NORMAL);
     pEm->atari_2B4.m_flag_1A |= 0x100u;
-    *(_DWORD *)&pEm->r_no_0_FC = 0;
+    *(uint32_t *)&pEm->r_no_0_FC = 0;
   }
   cDmgInfo::set(&pEm->m_DmgInfo_328, 0, 2u);
 }
@@ -2219,22 +2230,22 @@ LABEL_22:
 // 1.1.0 FO: 0x003664E0 | RVA: 0x003670E0 | VA: 0x007670E0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pl_R1_Fall(cPlayer *pEm)
+void pl_R1_Fall(cPlayer *pEm)
 {
-  PlayerType curPlType_4FC8; // al
-  double v2; // st7
-  cMotBase *MotBase_7F4; // ecx
-  int v4; // [esp+18h] [ebp-54h]
-  EST_ID id[4]; // [esp+1Ch] [ebp-50h] BYREF
-  Vec ang0; // [esp+20h] [ebp-4Ch] BYREF
-  Vec a; // [esp+2Ch] [ebp-40h] BYREF
-  Vec src; // [esp+38h] [ebp-34h] BYREF
-  Vec dst; // [esp+44h] [ebp-28h] BYREF
-  Vec ang; // [esp+50h] [ebp-1Ch] BYREF
-  Vec ab; // [esp+5Ch] [ebp-10h] BYREF
+  PlayerType curPlType;
+  double v2;
+  cMotBase *MotBase;
+  int v4;
+  EST_ID id[4];
+  Vec ang0;
+  Vec a;
+  Vec src;
+  Vec dst;
+  Vec ang;
+  Vec ab;
 
-  curPlType_4FC8 = pG->curPlType_4FC8;
-  if ( curPlType_4FC8 && (curPlType_4FC8 <= PlayerType_Ada || curPlType_4FC8 > PlayerType_Wesker) )
+  curPlType = pG->curPlType_4FC8;
+  if ( curPlType && (curPlType <= PlayerType_Ada || curPlType > PlayerType_Wesker) )
     v4 = 0x1E;
   else
     v4 = 0x14;
@@ -2250,7 +2261,7 @@ void __cdecl pl_R1_Fall(cPlayer *pEm)
           cAtariInfo::setPriority(&pEm->atari_2B4, PRI_NORMAL);
           pEm->atari_2B4.m_flag_1A |= 0x300u;
           cDmgInfo::clear(&pEm->m_DmgInfo_328);
-          *(_DWORD *)&pEm->r_no_0_FC = 0;
+          *(uint32_t *)&pEm->r_no_0_FC = 0;
         }
       }
       return;
@@ -2270,18 +2281,18 @@ void __cdecl pl_R1_Fall(cPlayer *pEm)
     pEm->atari_2B4.m_flag_1A &= 0xFCFFu;
     pEm->Neck_7DC->dword14 = 0;
     cAtariInfo::setPriority(&pEm->atari_2B4, PRI_LV2);
-    if ( pSUB && pSUB->id_100 != 2 )
+    if ( pSUB && pSUB->id_100 != EM_LEON )
       cSubChar::registPlAction(pSUB, &pEm->pos_94, pEm->ang_A0.y, 0);
     pEm->stat_468 &= ~0x800u;
     pEm->m_Work0_428 = 0;
     PSVECScale(&pEm->m_ActNorm_7C4, &a, 400.0);
     PSVECAdd(&a, &pEm->m_ActCross_7B8, &a);
-    MotBase_7F4 = pEm->MotBase_7F4;
+    MotBase = pEm->MotBase_7F4;
     a.y = pEm->pos_94.y;
     ang0.x = 0.0;
     ang0.y = pEm->m_Fwork0_448;
     ang0.z = 0.0;
-    cMotBase::set_0(MotBase_7F4, pEm, &a, &ang0, 0xAu);
+    cMotBase::set_0(MotBase, pEm, &a, &ang0, 0xAu);
     v2 = 0.0;
     pEm->r_no_2_FE = 3;
   }
@@ -2355,17 +2366,18 @@ void __cdecl pl_R1_Fall(cPlayer *pEm)
 // FO: 0x00365B80 | RVA: 0x00366780 | VA: 0x00766780 | address: VERIFIED
 // 1.1.0 FO: 0x00366AC0 | RVA: 0x003676C0 | VA: 0x007676C0 | code: same
 // address taken by: cPlayer::boatRide
+// does: Runs the current state of the player in the boat.
 //======================================================================
-void __cdecl pl_R0_Boat(cPlayer *a1)
+void pl_R0_Boat(cPlayer *player)
 {
-  int r_no_1_FD; // ecx
+  int r_no_1;
 
-  if ( !a1->m_ConDmFlag_570 )
-    a1->m_ConDmTimer_572 = 0;
-  r_no_1_FD = a1->r_no_1_FD;
-  a1->m_ConDmFlag_570 = 0;
-  pl_move_func_tbl_1272[r_no_1_FD](a1);
-  cPlWep::move(a1->Wep_7D8);
+  if ( !player->m_ConDmFlag_570 )
+    player->m_ConDmTimer_572 = 0;
+  r_no_1 = player->r_no_1_FD;
+  player->m_ConDmFlag_570 = 0;
+  pl_move_func_tbl_1272[r_no_1](player);
+  cPlWep::move(player->Wep_7D8);
 }
 
 //======================================================================
@@ -2373,13 +2385,15 @@ void __cdecl pl_R0_Boat(cPlayer *a1)
 // FO: 0x00365BE0 | RVA: 0x003667E0 | VA: 0x007667E0 | address: VERIFIED
 // 1.1.0 FO: 0x00366B20 | RVA: 0x00367720 | VA: 0x00767720 | code: same
 // called by: nobody found
+// does: Switches the player between boat and normal movement.
+// call: __thiscall
 //======================================================================
-void __thiscall cPlayer::boatRide(cPlayer *this, cObj *pBoat)
+void cPlayer::boatRide(cPlayer *this, cObj *pBoat)
 {
   Pl_func_tbl[0] = pl_R0_Boat;
   if ( !pBoat )
     Pl_func_tbl[0] = pl_R0_Move;
-  *(_DWORD *)&this->r_no_0_FC = 0;
+  *(uint32_t *)&this->r_no_0_FC = 0;
 }
 
 //======================================================================
@@ -2388,8 +2402,9 @@ void __thiscall cPlayer::boatRide(cPlayer *this, cObj *pBoat)
 // 1.1.0 FO: 0x00366B60 | RVA: 0x00367760 | VA: 0x00767760 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall zeroInit_366820(_DWORD *this)
+uint32_t *zeroInit_366820(uint32_t *this)
 {
   *this = 0;
   return this;
@@ -2400,11 +2415,12 @@ _DWORD *__thiscall zeroInit_366820(_DWORD *this)
 // FO: 0x00365C30 | RVA: 0x00366830 | VA: 0x00766830 | address: VERIFIED
 // 1.1.0 FO: 0x00366B70 | RVA: 0x00367770 | VA: 0x00767770 | code: same
 // called by: cPlAda::cPlAda, cPlAshley::cPlAshley, cPlHunk::cPlHunk, cPlKlauser::cPlKlauser, cPlLeon::cPlLeon, cPlWesker::cPlWesker
+// call: __thiscall
 //======================================================================
-cPlayer *__thiscall cPlayer::cPlayer(cPlayer *this)
+cPlayer *cPlayer::cPlayer(cPlayer *this)
 {
-  uint32_t *v2; // eax
-  uint32_t *v3; // eax
+  uint32_t *memAllocRet;
+  uint32_t *memAllocRet2;
 
   cEm::cEm(this);
   this->__vftable = (cPlayer_vtbl *)&cPlayer::`vftable';
@@ -2421,16 +2437,15 @@ cPlayer *__thiscall cPlayer::cPlayer(cPlayer *this)
   pPL = this;
   this->hp_324 = pG->playerHpCur_4FB4;
   this->pFile_380 = PLAYER_ADDR;
-  v2 = (uint32_t *)mem_alloc(0x1B4u, 0, 0, 1, 0xDu);
-  this->m_MotTbl_46C = v2;
-  bzero(v2, 0x1B4u);
-  v3 = (uint32_t *)mem_alloc(0x30u, 0, 0, 1, 0xDu);
-  this->m_MotTbl2_470 = v3;
-  bzero(v3, 0x30u);
+  memAllocRet = (uint32_t *)mem_alloc(0x1B4u, 0, 0, 1, 0xDu);
+  this->m_MotTbl_46C = memAllocRet;
+  bzero(memAllocRet, 0x1B4u);
+  memAllocRet2 = (uint32_t *)mem_alloc(0x30u, 0, 0, 1, 0xDu);
+  this->m_MotTbl2_470 = memAllocRet2;
+  bzero(memAllocRet2, 0x30u);
   this->stat_468 |= 1u;
   return this;
 }
-// 72814C: using guessed type void *cPlayer::`vftable';
 
 //======================================================================
 // cPlayer::cPlayer_dtor
@@ -2438,8 +2453,9 @@ cPlayer *__thiscall cPlayer::cPlayer(cPlayer *this)
 // 1.1.0 FO: 0x00366C90 | RVA: 0x00367890 | VA: 0x00767890 | code: same
 // GameCube name: cPlayer::~cPlayer
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cPlayer *__thiscall cPlayer::cPlayer_dtor(cPlayer *this, int a2)
+cPlayer *cPlayer::cPlayer_dtor(cPlayer *this, int a2)
 {
   this->be_flag_4 &= 0xFFFFF9FE;
   this->__vftable = (cPlayer_vtbl *)&cUnit::`vftable';
@@ -2452,8 +2468,9 @@ cPlayer *__thiscall cPlayer::cPlayer_dtor(cPlayer *this, int a2)
 // 1.1.0 FO: 0x00366CB0 | RVA: 0x003678B0 | VA: 0x007678B0 | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall wrap_LifeMeter_fix_366970(LifeMeter *this, uint32_t flag)
+void wrap_LifeMeter_fix_366970(LifeMeter *this, uint32_t flag)
 {
   LifeMeter::fix(this, flag);
 }
@@ -2464,8 +2481,9 @@ void __thiscall wrap_LifeMeter_fix_366970(LifeMeter *this, uint32_t flag)
 // 1.1.0 FO: 0x00366CC0 | RVA: 0x003678C0 | VA: 0x007678C0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-float *__thiscall clear1Fields_366980(float *this)
+float *clear1Fields_366980(float *this)
 {
   *(this + 0xF) = 0.0;
   return this;
@@ -2482,6 +2500,4 @@ void dynInit_flt_87A7E0_plusPi_6FEDD0()
 {
   flt_87A7E0 = flt_81BD28 + 3.141592741012573;
 }
-// 81BD28: using guessed type float flt_81BD28;
-// 87A7E0: using guessed type float flt_87A7E0;
 

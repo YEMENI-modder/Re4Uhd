@@ -121,10 +121,11 @@ _UNKNOWN unk_F10000; // weak
 // 1.1.0 FO: 0x003B72B0 | RVA: 0x003B7EB0 | VA: 0x007B7EB0 | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall wrap_CountDown_warnTime_3B6D90(_DWORD *this, int a2, int a3, int a4)
+void wrap_CountDown_warnTime_3B6D90(uint32_t *this, int min2, int sec, int ces)
 {
-  CountDown::warnTime((CountDown *)(this + 0x26), a2, a3, a4);
+  CountDown::warnTime((CountDown *)(this + 0x26), min2, sec, ces);
 }
 
 //======================================================================
@@ -133,7 +134,7 @@ void __thiscall wrap_CountDown_warnTime_3B6D90(_DWORD *this, int a2, int a3, int
 // 1.1.0 FO: 0x003B72D0 | RVA: 0x003B7ED0 | VA: 0x007B7ED0 | code: same
 // address taken by: R513Init
 //======================================================================
-void __noreturn FlagClearThread()
+void FlagClearThread()
 {
   while ( 1 )
   {
@@ -141,7 +142,6 @@ void __noreturn FlagClearThread()
     SceSleep(1u);
   }
 }
-// 3B7ED0: using guessed type void __noreturn FlagClearThread();
 
 //======================================================================
 // R513_cleanupInactiveEmWrap
@@ -151,8 +151,8 @@ void __noreturn FlagClearThread()
 //======================================================================
 bool R513_cleanupInactiveEmWrap()
 {
-  int i; // esi
-  bool isAlive; // al
+  int i;
+  bool isAlive;
 
   for ( i = 0; i < 0x44; ++i )
   {
@@ -163,7 +163,7 @@ bool R513_cleanupInactiveEmWrap()
       if ( !isAlive )
       {
         isAlive = cEmWrap::ckResetEnable(&g_R513_work->EmWrap_0[i]);
-        if ( *(_DWORD *)&isAlive )
+        if ( *(uint32_t *)&isAlive )
           isAlive = cEmWrap::destroy(&g_R513_work->EmWrap_0[i]);
       }
     }
@@ -180,19 +180,19 @@ bool R513_cleanupInactiveEmWrap()
 //======================================================================
 void R50a_Event_Function_7F60()
 {
-  int v0; // ebx
-  int i; // edi
-  int v2; // esi
-  cEm4e *Ptr; // eax
-  int v4; // ecx
-  int j; // esi
-  _DWORD v6[8]; // [esp+Ch] [ebp-44h]
-  _DWORD v7[3]; // [esp+2Ch] [ebp-24h]
-  int v8; // [esp+38h] [ebp-18h]
-  int v9; // [esp+3Ch] [ebp-14h]
-  int v10; // [esp+40h] [ebp-10h]
-  int v11; // [esp+44h] [ebp-Ch]
-  int v12; // [esp+48h] [ebp-8h]
+  int v0;
+  int i;
+  int v2;
+  cEm4e *Ptr;
+  int v4;
+  int j;
+  uint32_t v6[8];
+  uint32_t v7[3];
+  int v8;
+  int v9;
+  int v10;
+  int v11;
+  int v12;
 
   v0 = 0;
   v7[0] = 0x3B;
@@ -244,10 +244,10 @@ void R50a_Event_Function_7F60()
 //======================================================================
 cEm *R513_ConfigureSpecificEnemies()
 {
-  int enemyIndex; // esi
-  cEm *enemyPtr; // eax
-  cEm_vtbl *v2; // edx
-  _DWORD enemyIDs[3]; // [esp+4h] [ebp-10h]
+  int enemyIndex;
+  cEm *enemyPtr;
+  cEm_vtbl *v2;
+  uint32_t enemyIDs[3];
 
   enemyIDs[0] = 0x3D;
   enemyIDs[1] = 0x3E;
@@ -259,7 +259,7 @@ cEm *R513_ConfigureSpecificEnemies()
     {
       v2 = enemyPtr->__vftable;
       enemyPtr->flag_3D0 |= 1u;
-      enemyPtr = (cEm *)((int (__thiscall *)(cEm *, _DWORD))v2->setNoSuspend)(enemyPtr, 0);
+      enemyPtr = (cEm *)((int (__thiscall *)(cEm *, uint32_t))v2->setNoSuspend)(enemyPtr, 0);
     }
   }
   return enemyPtr;
@@ -273,19 +273,19 @@ cEm *R513_ConfigureSpecificEnemies()
 //======================================================================
 cObjScr *R513_Event_Function_8190()
 {
-  uint32_t *pRoom_40; // eax
-  uint32_t *v1; // ecx
-  uint32_t v2; // edx
-  int v3; // edi
-  uint32_t v4; // eax
-  int v5; // esi
-  cObjBattery *v6; // eax
-  R513_WORK_mb *v7; // ecx
-  cObjScr *ObjPtr; // eax
-  cObjScr *result; // eax
-  cModelData *bin[2]; // [esp+0h] [ebp-18h]
-  uint32_t tpl[2]; // [esp+8h] [ebp-10h]
-  uint32_t type[2]; // [esp+10h] [ebp-8h]
+  uint32_t *pRoom;
+  uint32_t *pRoom2;
+  uint32_t v2;
+  int v3;
+  uint32_t v4;
+  int v5;
+  cObjBattery *objBattery;
+  R513_WORK_mb *r513Work;
+  cObjScr *ObjPtr;
+  cObjScr *result;
+  cModelData *bin[2];
+  uint32_t tpl[2];
+  uint32_t type[2];
 
   if ( (dword_87BE64 & 1) == 0 )
   {
@@ -297,29 +297,29 @@ cObjScr *R513_Event_Function_8190()
     flt_87BE5C = 0.0;
   }
   type[1] = 1;
-  pRoom_40 = pG->pRoom_40;
-  v1 = pRoom_40;
-  bin[0] = (cModelData *)((char *)pRoom_40 + pRoom_40[0x33]);
-  bin[1] = (cModelData *)((char *)pRoom_40 + pRoom_40[0x31]);
-  v2 = pRoom_40[0x34];
+  pRoom = pG->pRoom_40;
+  pRoom2 = pRoom;
+  bin[0] = (cModelData *)((char *)pRoom + pRoom[0x33]);
+  bin[1] = (cModelData *)((char *)pRoom + pRoom[0x31]);
+  v2 = pRoom[0x34];
   v3 = 0;
-  v4 = (uint32_t)pRoom_40 + pRoom_40[0x32];
+  v4 = (uint32_t)pRoom + pRoom[0x32];
   type[0] = 0;
-  tpl[0] = (uint32_t)v1 + v2;
+  tpl[0] = (uint32_t)pRoom2 + v2;
   tpl[1] = v4;
   v5 = 0;
   do
   {
-    v6 = SetObjBattery(
+    objBattery = SetObjBattery(
            bin[v5],
            tpl[v5],
            (Vec *)((char *)&unk_81E920 + v3),
            (Vec *)((char *)&unk_87BE48 + v3),
            type[v5]);
-    v7 = g_R513_work;
-    g_R513_work->ObjBattery_344[v5] = v6;
-    v6->be_flag_4 &= ~0x20u;
-    v7->ObjBattery_344[v5]->be_flag_4 &= ~2u;
+    r513Work = g_R513_work;
+    g_R513_work->ObjBattery_344[v5] = objBattery;
+    objBattery->be_flag_4 &= ~0x20u;
+    r513Work->ObjBattery_344[v5]->be_flag_4 &= ~2u;
     v3 += 0xC;
     ++v5;
   }
@@ -330,12 +330,6 @@ cObjScr *R513_Event_Function_8190()
   result->be_flag_4 &= ~2u;
   return result;
 }
-// 87BE4C: using guessed type float flt_87BE4C;
-// 87BE50: using guessed type float flt_87BE50;
-// 87BE54: using guessed type float flt_87BE54;
-// 87BE58: using guessed type float flt_87BE58;
-// 87BE5C: using guessed type float flt_87BE5C;
-// 87BE64: using guessed type int dword_87BE64;
 
 //======================================================================
 // R513_createObject_3B71C0
@@ -344,12 +338,12 @@ cObjScr *R513_Event_Function_8190()
 // name: LIKELY (was unnamed in the original listing)
 // called by: R513Init
 //======================================================================
-cObjScr *__cdecl R513_createObject_3B71C0(char a1)
+cObjScr *R513_createObject_3B71C0(char a1)
 {
-  int v1; // ebx
-  int v2; // edi
-  cEm *v3; // eax
-  cEm *v4; // esi
+  int v1;
+  int v2;
+  cEm *em;
+  cEm *pEm;
   void (__thiscall *setNoSuspend)(cModel *__hidden, BOOL); // eax
   cObjScr *result; // eax
   float start_seq_frame; // [esp+4h] [ebp-38h]
@@ -368,30 +362,30 @@ cObjScr *__cdecl R513_createObject_3B71C0(char a1)
   pAng.z = 0.0;
   do
   {
-    v3 = (cEm *)SetObjGon(
+    em = (cEm *)SetObjGon(
                   (cModelData *)((char *)pG->pRoom_40 + pG->pRoom_40[0x1F]),
                   (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x20],
                   &pPos,
                   &pAng,
                   gondolaNo);
-    v4 = v3;
-    *(cEm **)((char *)&g_R513_work->EmWrap_0[0].m_pEm_0 + v2) = v3;
-    if ( v3 )
+    pEm = em;
+    *(cEm **)((char *)&g_R513_work->EmWrap_0[0].m_pEm_0 + v2) = em;
+    if ( em )
     {
-      setNoSuspend = v3->setNoSuspend;
-      v4->be_flag_4 |= 0x1000u;
-      setNoSuspend(v4, 1);
+      setNoSuspend = em->setNoSuspend;
+      pEm->be_flag_4 |= 0x1000u;
+      setNoSuspend(pEm, 1);
       start_seq_frame = (float)(v1 / 4);
       MotionSetCore(
-        v4,
-        &v4->Motion_1D8,
+        pEm,
+        &pEm->Motion_1D8,
         (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x24]),
         0,
         0,
         (MOTION_FLAGS_mb)4u,
         start_seq_frame,
         0);
-      LODWORD(v4->yarare_344.offset_0.y) = a1 != 0;
+      LODWORD(pEm->yarare_344.offset_0.y) = a1 != 0;
     }
     ++gondolaNo;
     v2 += 4;
@@ -414,12 +408,12 @@ cObjScr *__cdecl R513_createObject_3B71C0(char a1)
 //======================================================================
 void R513_setTriggers_3B7340()
 {
-  int i; // esi
-  int j; // ebx
-  cModel *v2; // ecx
-  int k; // edi
-  uint32_t v4; // esi
-  int at_no[3]; // [esp+4h] [ebp-10h]
+  int i;
+  int j;
+  cModel *model;
+  int k;
+  uint32_t at_no2;
+  int at_no[3];
 
   at_no[0] = 0;
   at_no[1] = 1;
@@ -430,18 +424,18 @@ void R513_setTriggers_3B7340()
   {
     for ( j = 0x330; j < 0x340; j += 4 )
     {
-      v2 = *(cEm **)((char *)&g_R513_work->EmWrap_0[0].m_pEm_0 + j);
-      if ( v2 )
+      model = *(cEm **)((char *)&g_R513_work->EmWrap_0[0].m_pEm_0 + j);
+      if ( model )
       {
-        cModel::getPartsPtr(v2, 1);
+        cModel::getPartsPtr(model, 1);
         for ( k = 0; k < 3; ++k )
         {
-          v4 = at_no[k];
-          SceAtSetEnable(v4, 1);
+          at_no2 = at_no[k];
+          SceAtSetEnable(at_no2, 1);
           if ( (pG->Flags_STATUS_0_501C[0] & STA_RIDE_GONDOLA) != 0 )
-            SceAtSetActType(v4, ACT_GET_OFF);
+            SceAtSetActType(at_no2, ACT_GET_OFF);
           else
-            SceAtSetActType(v4, ACT_RIDE);
+            SceAtSetActType(at_no2, ACT_RIDE);
         }
       }
     }
@@ -455,23 +449,23 @@ void R513_setTriggers_3B7340()
 // name: GUESS (was unnamed in the original listing)
 // address taken by: R513Init
 //======================================================================
-void __cdecl R513_startEvent_3B7450(int a1)
+void R513_startEvent_3B7450(int a1)
 {
-  uint32_t *pRoom_40; // eax
-  uint32_t *v2; // ecx
-  uint32_t v3; // edx
-  uint32_t v4; // eax
-  int v5; // edi
-  int i; // esi
-  int v7; // ecx
-  char v8; // bl
-  bool v9; // bl
-  int v10; // edi
-  int j; // esi
-  cModel *v12; // ecx
-  cParts *PartsPtr; // eax
-  cObj *v14; // eax
-  cObj *v15; // esi
+  uint32_t *pRoom;
+  uint32_t *pRoom2;
+  uint32_t v3;
+  uint32_t v4;
+  int v5;
+  int i;
+  int v7;
+  char flagsStatus;
+  bool flag;
+  int v10;
+  int j;
+  cModel *model;
+  cParts *PartsPtr;
+  cObj *obj;
+  cObj *obj2;
   void (__thiscall *setNoSuspend)(cModel *__hidden, BOOL); // eax
   int v17; // edi
   cObjGon *v18; // ecx
@@ -504,28 +498,28 @@ void __cdecl R513_startEvent_3B7450(int a1)
   uint16_t *pMot[3]; // [esp+F4h] [ebp-1Ch]
   Vec v46; // [esp+100h] [ebp-10h] BYREF
 
-  pRoom_40 = pG->pRoom_40;
-  v2 = pRoom_40;
-  v28[0] = (uint16_t *)((char *)pRoom_40 + pRoom_40[0x28]);
-  v28[1] = (uint16_t *)((char *)pRoom_40 + pRoom_40[0x29]);
-  v28[2] = (uint16_t *)((char *)pRoom_40 + pRoom_40[0x2A]);
-  v28[3] = (uint16_t *)((char *)pRoom_40 + pRoom_40[0x2B]);
-  v28[4] = (uint16_t *)((char *)pRoom_40 + pRoom_40[0x2C]);
-  v28[5] = (uint16_t *)((char *)pRoom_40 + pRoom_40[0x2D]);
-  pMot[0] = (uint16_t *)((char *)pRoom_40 + pRoom_40[0x21]);
-  pMot[1] = (uint16_t *)((char *)pRoom_40 + pRoom_40[0x22]);
-  pMot[2] = (uint16_t *)((char *)pRoom_40 + pRoom_40[0x23]);
-  LODWORD(v46.x) = (char *)pRoom_40 + pRoom_40[0x25];
-  v3 = pRoom_40[0x26];
-  v4 = pRoom_40[0x27];
+  pRoom = pG->pRoom_40;
+  pRoom2 = pRoom;
+  v28[0] = (uint16_t *)((char *)pRoom + pRoom[0x28]);
+  v28[1] = (uint16_t *)((char *)pRoom + pRoom[0x29]);
+  v28[2] = (uint16_t *)((char *)pRoom + pRoom[0x2A]);
+  v28[3] = (uint16_t *)((char *)pRoom + pRoom[0x2B]);
+  v28[4] = (uint16_t *)((char *)pRoom + pRoom[0x2C]);
+  v28[5] = (uint16_t *)((char *)pRoom + pRoom[0x2D]);
+  pMot[0] = (uint16_t *)((char *)pRoom + pRoom[0x21]);
+  pMot[1] = (uint16_t *)((char *)pRoom + pRoom[0x22]);
+  pMot[2] = (uint16_t *)((char *)pRoom + pRoom[0x23]);
+  LODWORD(v46.x) = (char *)pRoom + pRoom[0x25];
+  v3 = pRoom[0x26];
+  v4 = pRoom[0x27];
   v27[0] = 12200.0;
   v27[1] = -13000.0;
   v27[2] = -21600.0;
   v5 = a1;
   v27[3] = 12200.0;
-  LODWORD(v46.y) = (char *)v2 + v3;
+  LODWORD(v46.y) = (char *)pRoom2 + v3;
   v27[4] = -5600.0;
-  LODWORD(v46.z) = (char *)v2 + v4;
+  LODWORD(v46.z) = (char *)pRoom2 + v4;
   v27[5] = -5050.0;
   v27[6] = 12200.0;
   v27[7] = -11000.0;
@@ -568,22 +562,22 @@ void __cdecl R513_startEvent_3B7450(int a1)
   {
     v7 = *(int *)((char *)&g_R513_work->EmWrap_0[0].m_pEm_0 + i);
     if ( v7 )
-      (*(void (__thiscall **)(int, _DWORD))(*(_DWORD *)v7 + 0x14))(v7, 0);
+      (*(void (__thiscall **)(int, uint32_t))(*(uint32_t *)v7 + 0x14))(v7, 0);
   }
   v24 = 1.0e12;
-  v8 = pG->Flags_STATUS_0_501C[0];
+  flagsStatus = pG->Flags_STATUS_0_501C[0];
   pPL->flags_3E8 &= ~1u;
-  v9 = (v8 & 0x20) != 0;
+  flag = (flagsStatus & 0x20) != 0;
   v23 = 4;
-  if ( !v9 )
+  if ( !flag )
   {
     v10 = 0;
     for ( j = 0x330; j < 0x340; j += 4 )
     {
-      v12 = *(cEm **)((char *)&g_R513_work->EmWrap_0[0].m_pEm_0 + j);
-      if ( v12 )
+      model = *(cEm **)((char *)&g_R513_work->EmWrap_0[0].m_pEm_0 + j);
+      if ( model )
       {
-        PartsPtr = cModel::getPartsPtr(v12, 1);
+        PartsPtr = cModel::getPartsPtr(model, 1);
         Distance_0 = GetDistance_0(&pPL->pos_94, &PartsPtr->world_70);
         if ( Distance_0 <= (double)v24 )
         {
@@ -595,33 +589,33 @@ void __cdecl R513_startEvent_3B7450(int a1)
     }
     v5 = a1;
   }
-  v14 = SetObjSmd(
+  obj = SetObjSmd(
           (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x1F],
           (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x20],
           &newPos,
           &newAng,
           0x10u,
           1);
-  v15 = v14;
-  if ( v14 )
+  obj2 = obj;
+  if ( obj )
   {
-    setNoSuspend = v14->setNoSuspend;
-    v15->be_flag_4 |= 0x1000u;
-    setNoSuspend(v15, 1);
-    MotionSetCore(v15, &v15->Motion_1D8, (&(&pMot[2 * v9])[v9])[v5], 0, 0, (MOTION_FLAGS_mb)1u, 0.0, 0);
+    setNoSuspend = obj->setNoSuspend;
+    obj2->be_flag_4 |= 0x1000u;
+    setNoSuspend(obj2, 1);
+    MotionSetCore(obj2, &obj2->Motion_1D8, (&(&pMot[2 * flag])[flag])[v5], 0, 0, (MOTION_FLAGS_mb)1u, 0.0, 0);
   }
   pPL->beginEvent(pPL, 0);
   pPL->atari_2B4.m_flag_1A &= ~0x100u;
   pPL->setNoSuspend(pPL, 1);
   cModel::setPos(pPL, &newPos);
   cModel::setAng(pPL, &newAng);
-  v17 = v9 + v5 + 2 * v9;
+  v17 = flag + v5 + 2 * flag;
   MotionSetCore(pPL, &pPL->Motion_1D8, v28[v17], 0, 0, (MOTION_FLAGS_mb)0x201u, 0.0, 0);
   while ( !MotionGetState(pPL) )
     SceSleep(1u);
-  if ( v15 )
-    cObjMgr::destroy(&ObjMgr, v15);
-  if ( v9 )
+  if ( obj2 )
+    cObjMgr::destroy(&ObjMgr, obj2);
+  if ( flag )
   {
     p_world_70 = (Vec *)&v27[3 * v17];
   }
@@ -636,7 +630,7 @@ void __cdecl R513_startEvent_3B7450(int a1)
   }
   cModel::setPos(pPL, p_world_70);
 LABEL_24:
-  if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x2000000) != 0 && v9 && a1 == 1 )
+  if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x2000000) != 0 && flag && a1 == 1 )
   {
     v46.x = v39;
     v46.y = -2.8;
@@ -654,7 +648,7 @@ LABEL_24:
   {
     v21 = *(int *)((char *)&g_R513_work->EmWrap_0[0].m_pEm_0 + k);
     if ( v21 )
-      (*(void (__thiscall **)(int, int))(*(_DWORD *)v21 + 0x14))(v21, 1);
+      (*(void (__thiscall **)(int, int))(*(uint32_t *)v21 + 0x14))(v21, 1);
   }
   SceEventEnd(0);
   SceExit();
@@ -665,22 +659,23 @@ LABEL_24:
 // FO: 0x003B6E70 | RVA: 0x003B7A70 | VA: 0x007B7A70 | address: VERIFIED
 // 1.1.0 FO: 0x003B7F90 | RVA: 0x003B8B90 | VA: 0x007B8B90 | code: same
 // called by: nobody found
+// call: void __usercall noxref_3B8B90(int a1@<eax>, int a2@<edi>, int a3)
 //======================================================================
-void __usercall noxref_3B8B90(int a1@<eax>, int a2@<edi>, int a3)
+void noxref_3B8B90(int a1, int a2, int a3)
 {
-  cEm *v4; // eax
-  int v5; // esi
+  cEm *em;
+  int v5;
 
-  v4 = EmSetEvent(&pG->Em_list_5410[a3]);
-  if ( v4 == errEm )
+  em = EmSetEvent(&pG->Em_list_5410[a3]);
+  if ( em == errEm )
   {
     cLog::err_nullsubver(0, 0, "R513EmSetSub : EmSetEvent error");
   }
   else
   {
-    v4->emListIndex_3A0 = a3;
+    em->emListIndex_3A0 = a3;
     v5 = a1;
-    cEmWrap::setPtr_0(&g_R513_work->EmWrap_0[v5], v4, 1);
+    cEmWrap::setPtr_0(&g_R513_work->EmWrap_0[v5], em, 1);
     cEmWrap::setFlag(&g_R513_work->EmWrap_0[v5], 1);
     if ( a2 )
     {
@@ -699,52 +694,52 @@ void __usercall noxref_3B8B90(int a1@<eax>, int a2@<edi>, int a3)
 // name: LIKELY (was unnamed in the original listing)
 // address taken by: R513Init
 //======================================================================
-void __cdecl R513_spawnEnemies_3B7B40()
+void R513_spawnEnemies_3B7B40()
 {
-  cEm *v0; // eax
-  R513_WORK_mb *v1; // ecx
-  cEm *v2; // eax
-  cEmWrap *v3; // ecx
-  cEm *v4; // eax
-  cEmWrap *v5; // ecx
+  cEm *em;
+  R513_WORK_mb *r513Work;
+  cEm *em2;
+  cEmWrap *p_EmWrap;
+  cEm *em3;
+  cEmWrap *p_EmWrap2;
 
   SceSleep(1u);
-  v0 = EmSetEvent(&pG->Em_list_5410[0x5D]);
-  if ( v0 == errEm )
+  em = EmSetEvent(&pG->Em_list_5410[0x5D]);
+  if ( em == errEm )
   {
     cLog::err_nullsubver(0, 0, "R513EmSetSub : EmSetEvent error");
   }
   else
   {
-    v1 = g_R513_work;
-    v0->emListIndex_3A0 = 0x5D;
-    cEmWrap::setPtr_0(v1->EmWrap_0, v0, 1);
+    r513Work = g_R513_work;
+    em->emListIndex_3A0 = 0x5D;
+    cEmWrap::setPtr_0(r513Work->EmWrap_0, em, 1);
     cEmWrap::setFlag(g_R513_work->EmWrap_0, 1);
     cEmWrap::setFindPL(g_R513_work->EmWrap_0);
   }
-  v2 = EmSetEvent(&pG->Em_list_5410[0x5E]);
-  if ( v2 == errEm )
+  em2 = EmSetEvent(&pG->Em_list_5410[0x5E]);
+  if ( em2 == errEm )
   {
     cLog::err_nullsubver(0, 0, "R513EmSetSub : EmSetEvent error");
   }
   else
   {
-    v3 = &g_R513_work->EmWrap_0[1];
-    v2->emListIndex_3A0 = 0x5E;
-    cEmWrap::setPtr_0(v3, v2, 1);
+    p_EmWrap = &g_R513_work->EmWrap_0[1];
+    em2->emListIndex_3A0 = 0x5E;
+    cEmWrap::setPtr_0(p_EmWrap, em2, 1);
     cEmWrap::setFlag(&g_R513_work->EmWrap_0[1], 1);
     cEmWrap::setGoto(&g_R513_work->EmWrap_0[1], &pPL->pos_94, 8);
   }
-  v4 = EmSetEvent(&pG->Em_list_5410[0x60]);
-  if ( v4 == errEm )
+  em3 = EmSetEvent(&pG->Em_list_5410[0x60]);
+  if ( em3 == errEm )
   {
     cLog::err_nullsubver(0, 0, "R513EmSetSub : EmSetEvent error");
   }
   else
   {
-    v5 = &g_R513_work->EmWrap_0[3];
-    v4->emListIndex_3A0 = 0x60;
-    cEmWrap::setPtr_0(v5, v4, 1);
+    p_EmWrap2 = &g_R513_work->EmWrap_0[3];
+    em3->emListIndex_3A0 = 0x60;
+    cEmWrap::setPtr_0(p_EmWrap2, em3, 1);
     cEmWrap::setFlag(&g_R513_work->EmWrap_0[3], 1);
     cEmWrap::setFindPL(&g_R513_work->EmWrap_0[3]);
   }
@@ -765,7 +760,6 @@ void R513_removeEnemies_3B7D00()
   SceSleep(1u);
   SceExit();
 }
-// 81E8F8: using guessed type int dword_81E8F8;
 
 //======================================================================
 // R513_spawnEnemies_3B7D40
@@ -776,86 +770,86 @@ void R513_removeEnemies_3B7D00()
 //======================================================================
 void R513_spawnEnemies_3B7D40()
 {
-  cEm *v0; // eax
-  cEmWrap *v1; // ecx
-  cEm *v2; // eax
-  cEmWrap *v3; // ecx
-  cEm *v4; // eax
-  cEmWrap *v5; // ecx
-  cEm *v6; // eax
-  cEmWrap *v7; // ecx
-  cEm *v8; // eax
-  cEmWrap *v9; // ecx
-  cEm *v10; // eax
-  cEmWrap *v11; // ecx
-  cEm *v12; // eax
-  cEmWrap *v13; // ecx
+  cEm *em;
+  cEmWrap *p_EmWrap;
+  cEm *em2;
+  cEmWrap *p_EmWrap2;
+  cEm *em3;
+  cEmWrap *p_EmWrap3;
+  cEm *em4;
+  cEmWrap *p_EmWrap4;
+  cEm *em5;
+  cEmWrap *p_EmWrap5;
+  cEm *em6;
+  cEmWrap *p_EmWrap6;
+  cEm *em7;
+  cEmWrap *p_EmWrap7;
 
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x2000000) == 0 )
   {
     EmFarDelete(dword_81E8F8 - 5, 0x44, 0, g_R513_work->EmWrap_0);
-    v4 = EmSetEvent(&pG->Em_list_5410[0x68]);
-    if ( v4 == errEm )
+    em3 = EmSetEvent(&pG->Em_list_5410[0x68]);
+    if ( em3 == errEm )
     {
       cLog::err_nullsubver(0, 0, "R513EmSetSub : EmSetEvent error");
     }
     else
     {
-      v5 = &g_R513_work->EmWrap_0[0xB];
-      v4->emListIndex_3A0 = 0x68;
-      cEmWrap::setPtr_0(v5, v4, 1);
+      p_EmWrap3 = &g_R513_work->EmWrap_0[0xB];
+      em3->emListIndex_3A0 = 0x68;
+      cEmWrap::setPtr_0(p_EmWrap3, em3, 1);
       cEmWrap::setFlag(&g_R513_work->EmWrap_0[0xB], 1);
       cEmWrap::setGoto(&g_R513_work->EmWrap_0[0xB], &pPL->pos_94, 0xF);
     }
     SceSleep(1u);
-    v6 = EmSetEvent(&pG->Em_list_5410[0x69]);
-    if ( v6 == errEm )
+    em4 = EmSetEvent(&pG->Em_list_5410[0x69]);
+    if ( em4 == errEm )
     {
       cLog::err_nullsubver(0, 0, "R513EmSetSub : EmSetEvent error");
     }
     else
     {
-      v7 = &g_R513_work->EmWrap_0[0xC];
-      v6->emListIndex_3A0 = 0x69;
-      cEmWrap::setPtr_0(v7, v6, 1);
+      p_EmWrap4 = &g_R513_work->EmWrap_0[0xC];
+      em4->emListIndex_3A0 = 0x69;
+      cEmWrap::setPtr_0(p_EmWrap4, em4, 1);
       cEmWrap::setFlag(&g_R513_work->EmWrap_0[0xC], 1);
       cEmWrap::setGoto(&g_R513_work->EmWrap_0[0xC], &pPL->pos_94, 0xF);
     }
     SceSleep(1u);
-    v8 = EmSetEvent(&pG->Em_list_5410[0x6A]);
-    if ( v8 == errEm )
+    em5 = EmSetEvent(&pG->Em_list_5410[0x6A]);
+    if ( em5 == errEm )
     {
       cLog::err_nullsubver(0, 0, "R513EmSetSub : EmSetEvent error");
     }
     else
     {
-      v9 = &g_R513_work->EmWrap_0[0xD];
-      v8->emListIndex_3A0 = 0x6A;
-      cEmWrap::setPtr_0(v9, v8, 1);
+      p_EmWrap5 = &g_R513_work->EmWrap_0[0xD];
+      em5->emListIndex_3A0 = 0x6A;
+      cEmWrap::setPtr_0(p_EmWrap5, em5, 1);
       cEmWrap::setFlag(&g_R513_work->EmWrap_0[0xD], 1);
       cEmWrap::setGoto(&g_R513_work->EmWrap_0[0xD], &pPL->pos_94, 0xF);
     }
     SceSleep(1u);
-    v10 = EmSetEvent(&pG->Em_list_5410[0x6D]);
-    if ( v10 == errEm )
+    em6 = EmSetEvent(&pG->Em_list_5410[0x6D]);
+    if ( em6 == errEm )
     {
       cLog::err_nullsubver(0, 0, "R513EmSetSub : EmSetEvent error");
     }
     else
     {
-      v11 = &g_R513_work->EmWrap_0[0x10];
-      v10->emListIndex_3A0 = 0x6D;
-      cEmWrap::setPtr_0(v11, v10, 1);
+      p_EmWrap6 = &g_R513_work->EmWrap_0[0x10];
+      em6->emListIndex_3A0 = 0x6D;
+      cEmWrap::setPtr_0(p_EmWrap6, em6, 1);
       cEmWrap::setFlag(&g_R513_work->EmWrap_0[0x10], 1);
       cEmWrap::setFindPL(&g_R513_work->EmWrap_0[0x10]);
     }
     SceSleep(1u);
-    v12 = EmSetEvent(&pG->Em_list_5410[0x7A]);
-    if ( v12 != errEm )
+    em7 = EmSetEvent(&pG->Em_list_5410[0x7A]);
+    if ( em7 != errEm )
     {
-      v13 = &g_R513_work->EmWrap_0[0x1D];
-      v12->emListIndex_3A0 = 0x7A;
-      cEmWrap::setPtr_0(v13, v12, 1);
+      p_EmWrap7 = &g_R513_work->EmWrap_0[0x1D];
+      em7->emListIndex_3A0 = 0x7A;
+      cEmWrap::setPtr_0(p_EmWrap7, em7, 1);
       cEmWrap::setFlag(&g_R513_work->EmWrap_0[0x1D], 1);
       cEmWrap::setFindPL(&g_R513_work->EmWrap_0[0x1D]);
       goto LABEL_7;
@@ -863,36 +857,35 @@ void R513_spawnEnemies_3B7D40()
     goto LABEL_21;
   }
   EmFarDelete(dword_81E8F8 - 2, 0x44, 0, g_R513_work->EmWrap_0);
-  v0 = EmSetEvent(&pG->Em_list_5410[0x85]);
-  if ( v0 == errEm )
+  em = EmSetEvent(&pG->Em_list_5410[0x85]);
+  if ( em == errEm )
   {
     cLog::err_nullsubver(0, 0, "R513EmSetSub : EmSetEvent error");
   }
   else
   {
-    v1 = &g_R513_work->EmWrap_0[0x28];
-    v0->emListIndex_3A0 = 0x85;
-    cEmWrap::setPtr_0(v1, v0, 1);
+    p_EmWrap = &g_R513_work->EmWrap_0[0x28];
+    em->emListIndex_3A0 = 0x85;
+    cEmWrap::setPtr_0(p_EmWrap, em, 1);
     cEmWrap::setFlag(&g_R513_work->EmWrap_0[0x28], 1);
     cEmWrap::setFindPL(&g_R513_work->EmWrap_0[0x28]);
   }
   SceSleep(1u);
-  v2 = EmSetEvent(&pG->Em_list_5410[0x85]);
-  if ( v2 == errEm )
+  em2 = EmSetEvent(&pG->Em_list_5410[0x85]);
+  if ( em2 == errEm )
   {
 LABEL_21:
     cLog::err_nullsubver(0, 0, "R513EmSetSub : EmSetEvent error");
     goto LABEL_7;
   }
-  v3 = &g_R513_work->EmWrap_0[0x29];
-  v2->emListIndex_3A0 = 0x85;
-  cEmWrap::setPtr_0(v3, v2, 1);
+  p_EmWrap2 = &g_R513_work->EmWrap_0[0x29];
+  em2->emListIndex_3A0 = 0x85;
+  cEmWrap::setPtr_0(p_EmWrap2, em2, 1);
   cEmWrap::setFlag(&g_R513_work->EmWrap_0[0x29], 1);
   cEmWrap::setFindPL(&g_R513_work->EmWrap_0[0x29]);
 LABEL_7:
   SceExit();
 }
-// 81E8F8: using guessed type int dword_81E8F8;
 
 //======================================================================
 // R513_spawnEnemies_3B81E0
@@ -903,58 +896,58 @@ LABEL_7:
 //======================================================================
 void R513_spawnEnemies_3B81E0()
 {
-  cEm *v0; // eax
-  cEmWrap *v1; // ecx
-  cEm *v2; // eax
-  cEmWrap *v3; // ecx
-  cEm *v4; // eax
-  cEmWrap *v5; // ecx
-  cEm *v6; // eax
-  cEmWrap *v7; // ecx
-  cEm *v8; // eax
-  cEmWrap *v9; // ecx
-  cEm *v10; // eax
-  cEmWrap *v11; // ecx
-  cEm *v12; // eax
-  cEmWrap *v13; // ecx
+  cEm *em;
+  cEmWrap *p_EmWrap;
+  cEm *em2;
+  cEmWrap *p_EmWrap2;
+  cEm *em3;
+  cEmWrap *p_EmWrap3;
+  cEm *em4;
+  cEmWrap *p_EmWrap4;
+  cEm *em5;
+  cEmWrap *p_EmWrap5;
+  cEm *em6;
+  cEmWrap *p_EmWrap6;
+  cEm *em7;
+  cEmWrap *p_EmWrap7;
 
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x2000000) == 0 )
   {
     EmFarDelete(dword_81E8F8 - 5, 0x44, 0, g_R513_work->EmWrap_0);
-    v8 = EmSetEvent(&pG->Em_list_5410[0x6C]);
-    if ( v8 == errEm )
+    em5 = EmSetEvent(&pG->Em_list_5410[0x6C]);
+    if ( em5 == errEm )
     {
       cLog::err_nullsubver(0, 0, "R513EmSetSub : EmSetEvent error");
     }
     else
     {
-      v9 = &g_R513_work->EmWrap_0[0xF];
-      v8->emListIndex_3A0 = 0x6C;
-      cEmWrap::setPtr_0(v9, v8, 1);
+      p_EmWrap5 = &g_R513_work->EmWrap_0[0xF];
+      em5->emListIndex_3A0 = 0x6C;
+      cEmWrap::setPtr_0(p_EmWrap5, em5, 1);
       cEmWrap::setFlag(&g_R513_work->EmWrap_0[0xF], 1);
       cEmWrap::setFindPL(&g_R513_work->EmWrap_0[0xF]);
     }
     SceSleep(1u);
-    v10 = EmSetEvent(&pG->Em_list_5410[0x6E]);
-    if ( v10 == errEm )
+    em6 = EmSetEvent(&pG->Em_list_5410[0x6E]);
+    if ( em6 == errEm )
     {
       cLog::err_nullsubver(0, 0, "R513EmSetSub : EmSetEvent error");
     }
     else
     {
-      v11 = &g_R513_work->EmWrap_0[0x11];
-      v10->emListIndex_3A0 = 0x6E;
-      cEmWrap::setPtr_0(v11, v10, 1);
+      p_EmWrap6 = &g_R513_work->EmWrap_0[0x11];
+      em6->emListIndex_3A0 = 0x6E;
+      cEmWrap::setPtr_0(p_EmWrap6, em6, 1);
       cEmWrap::setFlag(&g_R513_work->EmWrap_0[0x11], 1);
       cEmWrap::setFindPL(&g_R513_work->EmWrap_0[0x11]);
     }
     SceSleep(1u);
-    v12 = EmSetEvent(&pG->Em_list_5410[0x70]);
-    if ( v12 != errEm )
+    em7 = EmSetEvent(&pG->Em_list_5410[0x70]);
+    if ( em7 != errEm )
     {
-      v13 = &g_R513_work->EmWrap_0[0x13];
-      v12->emListIndex_3A0 = 0x70;
-      cEmWrap::setPtr_0(v13, v12, 1);
+      p_EmWrap7 = &g_R513_work->EmWrap_0[0x13];
+      em7->emListIndex_3A0 = 0x70;
+      cEmWrap::setPtr_0(p_EmWrap7, em7, 1);
       cEmWrap::setFlag(&g_R513_work->EmWrap_0[0x13], 1);
       cEmWrap::setFindPL(&g_R513_work->EmWrap_0[0x13]);
       goto LABEL_13;
@@ -962,64 +955,63 @@ void R513_spawnEnemies_3B81E0()
     goto LABEL_21;
   }
   EmFarDelete(dword_81E8F8 - 4, 0x44, 0, g_R513_work->EmWrap_0);
-  v0 = EmSetEvent(&pG->Em_list_5410[0x76]);
-  if ( v0 == errEm )
+  em = EmSetEvent(&pG->Em_list_5410[0x76]);
+  if ( em == errEm )
   {
     cLog::err_nullsubver(0, 0, "R513EmSetSub : EmSetEvent error");
   }
   else
   {
-    v1 = &g_R513_work->EmWrap_0[0x19];
-    v0->emListIndex_3A0 = 0x76;
-    cEmWrap::setPtr_0(v1, v0, 1);
+    p_EmWrap = &g_R513_work->EmWrap_0[0x19];
+    em->emListIndex_3A0 = 0x76;
+    cEmWrap::setPtr_0(p_EmWrap, em, 1);
     cEmWrap::setFlag(&g_R513_work->EmWrap_0[0x19], 1);
     cEmWrap::setFindPL(&g_R513_work->EmWrap_0[0x19]);
   }
   SceSleep(1u);
-  v2 = EmSetEvent(&pG->Em_list_5410[0x8A]);
-  if ( v2 == errEm )
+  em2 = EmSetEvent(&pG->Em_list_5410[0x8A]);
+  if ( em2 == errEm )
   {
     cLog::err_nullsubver(0, 0, "R513EmSetSub : EmSetEvent error");
   }
   else
   {
-    v3 = &g_R513_work->EmWrap_0[0x2D];
-    v2->emListIndex_3A0 = 0x8A;
-    cEmWrap::setPtr_0(v3, v2, 1);
+    p_EmWrap2 = &g_R513_work->EmWrap_0[0x2D];
+    em2->emListIndex_3A0 = 0x8A;
+    cEmWrap::setPtr_0(p_EmWrap2, em2, 1);
     cEmWrap::setFlag(&g_R513_work->EmWrap_0[0x2D], 1);
     cEmWrap::setFindPL(&g_R513_work->EmWrap_0[0x2D]);
   }
   SceSleep(1u);
-  v4 = EmSetEvent(&pG->Em_list_5410[0x8B]);
-  if ( v4 == errEm )
+  em3 = EmSetEvent(&pG->Em_list_5410[0x8B]);
+  if ( em3 == errEm )
   {
     cLog::err_nullsubver(0, 0, "R513EmSetSub : EmSetEvent error");
   }
   else
   {
-    v5 = &g_R513_work->EmWrap_0[0x2E];
-    v4->emListIndex_3A0 = 0x8B;
-    cEmWrap::setPtr_0(v5, v4, 1);
+    p_EmWrap3 = &g_R513_work->EmWrap_0[0x2E];
+    em3->emListIndex_3A0 = 0x8B;
+    cEmWrap::setPtr_0(p_EmWrap3, em3, 1);
     cEmWrap::setFlag(&g_R513_work->EmWrap_0[0x2E], 1);
     cEmWrap::setFindPL(&g_R513_work->EmWrap_0[0x2E]);
   }
   SceSleep(1u);
-  v6 = EmSetEvent(&pG->Em_list_5410[0x8C]);
-  if ( v6 == errEm )
+  em4 = EmSetEvent(&pG->Em_list_5410[0x8C]);
+  if ( em4 == errEm )
   {
 LABEL_21:
     cLog::err_nullsubver(0, 0, "R513EmSetSub : EmSetEvent error");
     goto LABEL_13;
   }
-  v7 = &g_R513_work->EmWrap_0[0x2F];
-  v6->emListIndex_3A0 = 0x8C;
-  cEmWrap::setPtr_0(v7, v6, 1);
+  p_EmWrap4 = &g_R513_work->EmWrap_0[0x2F];
+  em4->emListIndex_3A0 = 0x8C;
+  cEmWrap::setPtr_0(p_EmWrap4, em4, 1);
   cEmWrap::setFlag(&g_R513_work->EmWrap_0[0x2F], 1);
   cEmWrap::setFindPL(&g_R513_work->EmWrap_0[0x2F]);
 LABEL_13:
   SceExit();
 }
-// 81E8F8: using guessed type int dword_81E8F8;
 
 //======================================================================
 // R513_spawnEnemies_3B8630
@@ -1030,26 +1022,25 @@ LABEL_13:
 //======================================================================
 void R513_spawnEnemies_3B8630()
 {
-  cEm *v0; // eax
-  cEmWrap *v1; // ecx
+  cEm *em;
+  cEmWrap *p_EmWrap;
 
   EmFarDelete(dword_81E8F8 - 1, 0x44, 0, g_R513_work->EmWrap_0);
-  v0 = EmSetEvent(&pG->Em_list_5410[0x83]);
-  if ( v0 == errEm )
+  em = EmSetEvent(&pG->Em_list_5410[0x83]);
+  if ( em == errEm )
   {
     cLog::err_nullsubver(0, 0, "R513EmSetSub : EmSetEvent error");
   }
   else
   {
-    v1 = &g_R513_work->EmWrap_0[0x26];
-    v0->emListIndex_3A0 = 0x83;
-    cEmWrap::setPtr_0(v1, v0, 1);
+    p_EmWrap = &g_R513_work->EmWrap_0[0x26];
+    em->emListIndex_3A0 = 0x83;
+    cEmWrap::setPtr_0(p_EmWrap, em, 1);
     cEmWrap::setFlag(&g_R513_work->EmWrap_0[0x26], 1);
     cEmWrap::setGoto(&g_R513_work->EmWrap_0[0x26], &pPL->pos_94, 0xF);
   }
   SceExit();
 }
-// 81E8F8: using guessed type int dword_81E8F8;
 
 //======================================================================
 // R513_spawnEnemies_3B8700
@@ -1060,42 +1051,41 @@ void R513_spawnEnemies_3B8630()
 //======================================================================
 void R513_spawnEnemies_3B8700()
 {
-  cEm *v0; // eax
-  cEmWrap *v1; // ecx
-  cEm *v2; // eax
-  cEmWrap *v3; // ecx
+  cEm *em;
+  cEmWrap *p_EmWrap;
+  cEm *em2;
+  cEmWrap *p_EmWrap2;
 
   EmFarDelete(dword_81E8F8 - 2, 0x44, 0, g_R513_work->EmWrap_0);
-  v0 = EmSetEvent(&pG->Em_list_5410[0x73]);
-  if ( v0 == errEm )
+  em = EmSetEvent(&pG->Em_list_5410[0x73]);
+  if ( em == errEm )
   {
     cLog::err_nullsubver(0, 0, "R513EmSetSub : EmSetEvent error");
   }
   else
   {
-    v1 = &g_R513_work->EmWrap_0[0x16];
-    v0->emListIndex_3A0 = 0x73;
-    cEmWrap::setPtr_0(v1, v0, 1);
+    p_EmWrap = &g_R513_work->EmWrap_0[0x16];
+    em->emListIndex_3A0 = 0x73;
+    cEmWrap::setPtr_0(p_EmWrap, em, 1);
     cEmWrap::setFlag(&g_R513_work->EmWrap_0[0x16], 1);
     cEmWrap::setGoto(&g_R513_work->EmWrap_0[0x16], &pPL->pos_94, 0xF);
   }
   SceSleep(1u);
-  v2 = EmSetEvent(&pG->Em_list_5410[0x74]);
-  if ( v2 == errEm )
+  em2 = EmSetEvent(&pG->Em_list_5410[0x74]);
+  if ( em2 == errEm )
   {
     cLog::err_nullsubver(0, 0, "R513EmSetSub : EmSetEvent error");
   }
   else
   {
-    v3 = &g_R513_work->EmWrap_0[0x17];
-    v2->emListIndex_3A0 = 0x74;
-    cEmWrap::setPtr_0(v3, v2, 1);
+    p_EmWrap2 = &g_R513_work->EmWrap_0[0x17];
+    em2->emListIndex_3A0 = 0x74;
+    cEmWrap::setPtr_0(p_EmWrap2, em2, 1);
     cEmWrap::setFlag(&g_R513_work->EmWrap_0[0x17], 1);
     cEmWrap::setGoto(&g_R513_work->EmWrap_0[0x17], &pPL->pos_94, 8);
   }
   SceExit();
 }
-// 81E8F8: using guessed type int dword_81E8F8;
 
 //======================================================================
 // R513_spawnEnemies_3B8870
@@ -1106,76 +1096,75 @@ void R513_spawnEnemies_3B8700()
 //======================================================================
 void R513_spawnEnemies_3B8870()
 {
-  cEm *v0; // eax
-  cEmWrap *v1; // ecx
-  cEm *v2; // eax
-  cEmWrap *v3; // ecx
-  cEm *v4; // eax
-  cEmWrap *v5; // ecx
-  cEm *v6; // eax
-  cEmWrap *v7; // ecx
+  cEm *em;
+  cEmWrap *p_EmWrap;
+  cEm *em2;
+  cEmWrap *p_EmWrap2;
+  cEm *em3;
+  cEmWrap *p_EmWrap3;
+  cEm *em4;
+  cEmWrap *p_EmWrap4;
 
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x2000000) == 0 )
     SceExit();
   EmFarDelete(dword_81E8F8 - 4, 0x44, 0, g_R513_work->EmWrap_0);
-  v0 = EmSetEvent(&pG->Em_list_5410[0x7D]);
-  if ( v0 == errEm )
+  em = EmSetEvent(&pG->Em_list_5410[0x7D]);
+  if ( em == errEm )
   {
     cLog::err_nullsubver(0, 0, "R513EmSetSub : EmSetEvent error");
   }
   else
   {
-    v1 = &g_R513_work->EmWrap_0[0x20];
-    v0->emListIndex_3A0 = 0x7D;
-    cEmWrap::setPtr_0(v1, v0, 1);
+    p_EmWrap = &g_R513_work->EmWrap_0[0x20];
+    em->emListIndex_3A0 = 0x7D;
+    cEmWrap::setPtr_0(p_EmWrap, em, 1);
     cEmWrap::setFlag(&g_R513_work->EmWrap_0[0x20], 1);
     cEmWrap::setFindPL(&g_R513_work->EmWrap_0[0x20]);
   }
   SceSleep(1u);
-  v2 = EmSetEvent(&pG->Em_list_5410[0x7E]);
-  if ( v2 == errEm )
+  em2 = EmSetEvent(&pG->Em_list_5410[0x7E]);
+  if ( em2 == errEm )
   {
     cLog::err_nullsubver(0, 0, "R513EmSetSub : EmSetEvent error");
   }
   else
   {
-    v3 = &g_R513_work->EmWrap_0[0x21];
-    v2->emListIndex_3A0 = 0x7E;
-    cEmWrap::setPtr_0(v3, v2, 1);
+    p_EmWrap2 = &g_R513_work->EmWrap_0[0x21];
+    em2->emListIndex_3A0 = 0x7E;
+    cEmWrap::setPtr_0(p_EmWrap2, em2, 1);
     cEmWrap::setFlag(&g_R513_work->EmWrap_0[0x21], 1);
     cEmWrap::setFindPL(&g_R513_work->EmWrap_0[0x21]);
   }
   SceSleep(1u);
-  v4 = EmSetEvent(&pG->Em_list_5410[0x7F]);
-  if ( v4 == errEm )
+  em3 = EmSetEvent(&pG->Em_list_5410[0x7F]);
+  if ( em3 == errEm )
   {
     cLog::err_nullsubver(0, 0, "R513EmSetSub : EmSetEvent error");
   }
   else
   {
-    v5 = &g_R513_work->EmWrap_0[0x22];
-    v4->emListIndex_3A0 = 0x7F;
-    cEmWrap::setPtr_0(v5, v4, 1);
+    p_EmWrap3 = &g_R513_work->EmWrap_0[0x22];
+    em3->emListIndex_3A0 = 0x7F;
+    cEmWrap::setPtr_0(p_EmWrap3, em3, 1);
     cEmWrap::setFlag(&g_R513_work->EmWrap_0[0x22], 1);
     cEmWrap::setFindPL(&g_R513_work->EmWrap_0[0x22]);
   }
   SceSleep(1u);
-  v6 = EmSetEvent(&pG->Em_list_5410[0x80]);
-  if ( v6 == errEm )
+  em4 = EmSetEvent(&pG->Em_list_5410[0x80]);
+  if ( em4 == errEm )
   {
     cLog::err_nullsubver(0, 0, "R513EmSetSub : EmSetEvent error");
   }
   else
   {
-    v7 = &g_R513_work->EmWrap_0[0x23];
-    v6->emListIndex_3A0 = 0x80;
-    cEmWrap::setPtr_0(v7, v6, 1);
+    p_EmWrap4 = &g_R513_work->EmWrap_0[0x23];
+    em4->emListIndex_3A0 = 0x80;
+    cEmWrap::setPtr_0(p_EmWrap4, em4, 1);
     cEmWrap::setFlag(&g_R513_work->EmWrap_0[0x23], 1);
     cEmWrap::setFindPL(&g_R513_work->EmWrap_0[0x23]);
   }
   SceExit();
 }
-// 81E8F8: using guessed type int dword_81E8F8;
 
 //======================================================================
 // R513_spawnEnemies_3B8B10
@@ -1186,42 +1175,41 @@ void R513_spawnEnemies_3B8870()
 //======================================================================
 void R513_spawnEnemies_3B8B10()
 {
-  cEm *v0; // eax
-  cEmWrap *v1; // ecx
-  cEm *v2; // eax
-  cEmWrap *v3; // ecx
+  cEm *em;
+  cEmWrap *p_EmWrap;
+  cEm *em2;
+  cEmWrap *p_EmWrap2;
 
   EmFarDelete(dword_81E8F8 - 2, 0x44, 0, g_R513_work->EmWrap_0);
-  v0 = EmSetEvent(&pG->Em_list_5410[0x7B]);
-  if ( v0 == errEm )
+  em = EmSetEvent(&pG->Em_list_5410[0x7B]);
+  if ( em == errEm )
   {
     cLog::err_nullsubver(0, 0, "R513EmSetSub : EmSetEvent error");
   }
   else
   {
-    v1 = &g_R513_work->EmWrap_0[0x1E];
-    v0->emListIndex_3A0 = 0x7B;
-    cEmWrap::setPtr_0(v1, v0, 1);
+    p_EmWrap = &g_R513_work->EmWrap_0[0x1E];
+    em->emListIndex_3A0 = 0x7B;
+    cEmWrap::setPtr_0(p_EmWrap, em, 1);
     cEmWrap::setFlag(&g_R513_work->EmWrap_0[0x1E], 1);
     cEmWrap::setFindPL(&g_R513_work->EmWrap_0[0x1E]);
   }
   SceSleep(1u);
-  v2 = EmSetEvent(&pG->Em_list_5410[0x7C]);
-  if ( v2 == errEm )
+  em2 = EmSetEvent(&pG->Em_list_5410[0x7C]);
+  if ( em2 == errEm )
   {
     cLog::err_nullsubver(0, 0, "R513EmSetSub : EmSetEvent error");
   }
   else
   {
-    v3 = &g_R513_work->EmWrap_0[0x1F];
-    v2->emListIndex_3A0 = 0x7C;
-    cEmWrap::setPtr_0(v3, v2, 1);
+    p_EmWrap2 = &g_R513_work->EmWrap_0[0x1F];
+    em2->emListIndex_3A0 = 0x7C;
+    cEmWrap::setPtr_0(p_EmWrap2, em2, 1);
     cEmWrap::setFlag(&g_R513_work->EmWrap_0[0x1F], 1);
     cEmWrap::setFindPL(&g_R513_work->EmWrap_0[0x1F]);
   }
   SceExit();
 }
-// 81E8F8: using guessed type int dword_81E8F8;
 
 //======================================================================
 // R513_spawnEnemies_3B8C60
@@ -1232,50 +1220,50 @@ void R513_spawnEnemies_3B8B10()
 //======================================================================
 void R513_spawnEnemies_3B8C60()
 {
-  cEm *v0; // eax
-  cEmWrap *v1; // ecx
-  cEm *v2; // eax
-  cEmWrap *v3; // ecx
-  cEm *v4; // eax
-  cEmWrap *v5; // ecx
+  cEm *em;
+  cEmWrap *p_EmWrap;
+  cEm *em2;
+  cEmWrap *p_EmWrap2;
+  cEm *em3;
+  cEmWrap *p_EmWrap3;
 
   SceDestroyEm(0x10, 0x20);
-  v0 = EmSetEvent(&pG->Em_list_5410[0x8D]);
-  if ( v0 == errEm )
+  em = EmSetEvent(&pG->Em_list_5410[0x8D]);
+  if ( em == errEm )
   {
     cLog::err_nullsubver(0, 0, "R513EmSetSub : EmSetEvent error");
   }
   else
   {
-    v1 = &g_R513_work->EmWrap_0[0x30];
-    v0->emListIndex_3A0 = 0x8D;
-    cEmWrap::setPtr_0(v1, v0, 1);
+    p_EmWrap = &g_R513_work->EmWrap_0[0x30];
+    em->emListIndex_3A0 = 0x8D;
+    cEmWrap::setPtr_0(p_EmWrap, em, 1);
     cEmWrap::setFlag(&g_R513_work->EmWrap_0[0x30], 1);
     cEmWrap::setFindPL(&g_R513_work->EmWrap_0[0x30]);
   }
-  v2 = EmSetEvent(&pG->Em_list_5410[0x8E]);
-  if ( v2 == errEm )
+  em2 = EmSetEvent(&pG->Em_list_5410[0x8E]);
+  if ( em2 == errEm )
   {
     cLog::err_nullsubver(0, 0, "R513EmSetSub : EmSetEvent error");
   }
   else
   {
-    v3 = &g_R513_work->EmWrap_0[0x31];
-    v2->emListIndex_3A0 = 0x8E;
-    cEmWrap::setPtr_0(v3, v2, 1);
+    p_EmWrap2 = &g_R513_work->EmWrap_0[0x31];
+    em2->emListIndex_3A0 = 0x8E;
+    cEmWrap::setPtr_0(p_EmWrap2, em2, 1);
     cEmWrap::setFlag(&g_R513_work->EmWrap_0[0x31], 1);
     cEmWrap::setFindPL(&g_R513_work->EmWrap_0[0x31]);
   }
-  v4 = EmSetEvent(&pG->Em_list_5410[0x8F]);
-  if ( v4 == errEm )
+  em3 = EmSetEvent(&pG->Em_list_5410[0x8F]);
+  if ( em3 == errEm )
   {
     cLog::err_nullsubver(0, 0, "R513EmSetSub : EmSetEvent error");
   }
   else
   {
-    v5 = &g_R513_work->EmWrap_0[0x32];
-    v4->emListIndex_3A0 = 0x8F;
-    cEmWrap::setPtr_0(v5, v4, 1);
+    p_EmWrap3 = &g_R513_work->EmWrap_0[0x32];
+    em3->emListIndex_3A0 = 0x8F;
+    cEmWrap::setPtr_0(p_EmWrap3, em3, 1);
     cEmWrap::setFlag(&g_R513_work->EmWrap_0[0x32], 1);
     cEmWrap::setFindPL(&g_R513_work->EmWrap_0[0x32]);
   }
@@ -1289,7 +1277,7 @@ void R513_spawnEnemies_3B8C60()
 //======================================================================
 char noxref_3B9F30()
 {
-  char result; // al
+  char result;
 
   if ( cEmWrap::isAlive(&g_R513_work->EmWrap_0[0x30]) )
     cEmWrap::destroy(&g_R513_work->EmWrap_0[0x30]);
@@ -1310,65 +1298,65 @@ char noxref_3B9F30()
 //======================================================================
 void R513_spawnEnemies_3B8EA0()
 {
-  cEm *v0; // eax
-  cEmWrap *v1; // ecx
-  cEm *v2; // eax
-  cEmWrap *v3; // ecx
-  cEm *v4; // eax
-  cEmWrap *v5; // ecx
-  cEm *v6; // eax
-  cEmWrap *v7; // ecx
+  cEm *em;
+  cEmWrap *p_EmWrap;
+  cEm *em2;
+  cEmWrap *p_EmWrap2;
+  cEm *em3;
+  cEmWrap *p_EmWrap3;
+  cEm *em4;
+  cEmWrap *p_EmWrap4;
 
   SceDestroyEm(0x10, 0x20);
-  v0 = EmSetEvent(&pG->Em_list_5410[0x71]);
-  if ( v0 == errEm )
+  em = EmSetEvent(&pG->Em_list_5410[0x71]);
+  if ( em == errEm )
   {
     cLog::err_nullsubver(0, 0, "R513EmSetSub : EmSetEvent error");
   }
   else
   {
-    v1 = &g_R513_work->EmWrap_0[0x14];
-    v0->emListIndex_3A0 = 0x71;
-    cEmWrap::setPtr_0(v1, v0, 1);
+    p_EmWrap = &g_R513_work->EmWrap_0[0x14];
+    em->emListIndex_3A0 = 0x71;
+    cEmWrap::setPtr_0(p_EmWrap, em, 1);
     cEmWrap::setFlag(&g_R513_work->EmWrap_0[0x14], 1);
     cEmWrap::setFindPL(&g_R513_work->EmWrap_0[0x14]);
   }
-  v2 = EmSetEvent(&pG->Em_list_5410[0x81]);
-  if ( v2 == errEm )
+  em2 = EmSetEvent(&pG->Em_list_5410[0x81]);
+  if ( em2 == errEm )
   {
     cLog::err_nullsubver(0, 0, "R513EmSetSub : EmSetEvent error");
   }
   else
   {
-    v3 = &g_R513_work->EmWrap_0[0x24];
-    v2->emListIndex_3A0 = 0x81;
-    cEmWrap::setPtr_0(v3, v2, 1);
+    p_EmWrap2 = &g_R513_work->EmWrap_0[0x24];
+    em2->emListIndex_3A0 = 0x81;
+    cEmWrap::setPtr_0(p_EmWrap2, em2, 1);
     cEmWrap::setFlag(&g_R513_work->EmWrap_0[0x24], 1);
     cEmWrap::setFindPL(&g_R513_work->EmWrap_0[0x24]);
   }
-  v4 = EmSetEvent(&pG->Em_list_5410[0x82]);
-  if ( v4 == errEm )
+  em3 = EmSetEvent(&pG->Em_list_5410[0x82]);
+  if ( em3 == errEm )
   {
     cLog::err_nullsubver(0, 0, "R513EmSetSub : EmSetEvent error");
   }
   else
   {
-    v5 = &g_R513_work->EmWrap_0[0x25];
-    v4->emListIndex_3A0 = 0x82;
-    cEmWrap::setPtr_0(v5, v4, 1);
+    p_EmWrap3 = &g_R513_work->EmWrap_0[0x25];
+    em3->emListIndex_3A0 = 0x82;
+    cEmWrap::setPtr_0(p_EmWrap3, em3, 1);
     cEmWrap::setFlag(&g_R513_work->EmWrap_0[0x25], 1);
     cEmWrap::setFindPL(&g_R513_work->EmWrap_0[0x25]);
   }
-  v6 = EmSetEvent(&pG->Em_list_5410[0x84]);
-  if ( v6 == errEm )
+  em4 = EmSetEvent(&pG->Em_list_5410[0x84]);
+  if ( em4 == errEm )
   {
     cLog::err_nullsubver(0, 0, "R513EmSetSub : EmSetEvent error");
   }
   else
   {
-    v7 = &g_R513_work->EmWrap_0[0x27];
-    v6->emListIndex_3A0 = 0x84;
-    cEmWrap::setPtr_0(v7, v6, 1);
+    p_EmWrap4 = &g_R513_work->EmWrap_0[0x27];
+    em4->emListIndex_3A0 = 0x84;
+    cEmWrap::setPtr_0(p_EmWrap4, em4, 1);
     cEmWrap::setFlag(&g_R513_work->EmWrap_0[0x27], 1);
     cEmWrap::setFindPL(&g_R513_work->EmWrap_0[0x27]);
   }
@@ -1380,7 +1368,7 @@ void R513_spawnEnemies_3B8EA0()
 // 1.1.0 FO: 0x003B95F0 | RVA: 0x003BA1F0 | VA: 0x007BA1F0 | code: same
 // address taken by: R513Init
 //======================================================================
-void __cdecl after_func(int a1)
+void after_func(int a1)
 {
   if ( a1 == 0xAD )
     OpenBoxMain(OpenBoxUpZP, 1, 0x5B, 2, 0xFFFFFFFF, 0xFFFFFFFF);
@@ -1394,7 +1382,7 @@ void __cdecl after_func(int a1)
 // name: LIKELY (was unnamed in the original listing)
 // address taken by: R513Init
 //======================================================================
-void __cdecl R513_openBoxAD_3B9100(int a1)
+void R513_openBoxAD_3B9100(int a1)
 {
   if ( a1 == 0xAD )
     OpenBoxMain(OpenBoxUpZP, 0, 0x5B, 2, 0xFFFFFFFF, 0xFFFFFFFF);
@@ -1406,25 +1394,25 @@ void __cdecl R513_openBoxAD_3B9100(int a1)
 // 1.1.0 FO: 0x003B9650 | RVA: 0x003BA250 | VA: 0x007BA250 | code: same
 // called by: R513_MainBattleManager, R513_setPosAng_3BDBC0
 //======================================================================
-int __cdecl r513_em_near_delete(float a1, int em_wrap_no)
+int r513_em_near_delete(float a1, int em_wrap_no)
 {
-  int v2; // ebx
-  int v3; // esi
-  int v4; // edi
-  cEm *Ptr; // eax
-  double v7; // [esp+4h] [ebp-10h]
-  double v8; // [esp+4h] [ebp-10h]
-  double v9; // [esp+Ch] [ebp-8h]
-  double v10; // [esp+Ch] [ebp-8h]
-  double v11; // [esp+Ch] [ebp-8h]
-  float em_wrap_noa; // [esp+20h] [ebp+Ch]
+  int v2;
+  int v3;
+  int em_wrap_no2;
+  cEm *Ptr;
+  double v7;
+  double v8;
+  double v9;
+  double v10;
+  double v11;
+  float em_wrap_noa;
 
   v2 = 0;
   SceCountEmAliveGanado();
   if ( em_wrap_no > 0 )
   {
     v3 = 0;
-    v4 = em_wrap_no;
+    em_wrap_no2 = em_wrap_no;
     do
     {
       if ( cEmWrap::isActive(&g_R513_work->EmWrap_0[v3])
@@ -1433,12 +1421,12 @@ int __cdecl r513_em_near_delete(float a1, int em_wrap_no)
       {
         switch ( cEmWrap::getType(&g_R513_work->EmWrap_0[v3]) )
         {
-          case 2u:
-          case 5u:
-          case 6u:
-          case 0xAu:
-          case 0xDu:
-          case 0x16u:
+          case 2:
+          case 5:
+          case 6:
+          case 0xA:
+          case 0xD:
+          case 0x16:
             break;
           default:
             Ptr = cEmWrap::getPtr(&g_R513_work->EmWrap_0[v3]);
@@ -1460,9 +1448,9 @@ int __cdecl r513_em_near_delete(float a1, int em_wrap_no)
         }
       }
       ++v3;
-      --v4;
+      --em_wrap_no2;
     }
-    while ( v4 );
+    while ( em_wrap_no2 );
   }
   return v2;
 }
@@ -1474,110 +1462,110 @@ int __cdecl r513_em_near_delete(float a1, int em_wrap_no)
 // name: GUESS (was unnamed in the original listing)
 // called by: R513_MainBattleManager, R513_setPosAng_3BDBC0
 //======================================================================
-void __cdecl R513_moveObject_3B9390(int a1)
+void R513_moveObject_3B9390(int a1)
 {
-  cObjBattery *v1; // esi
-  cObjScr *v2; // eax
-  cObjScr *v3; // eax
-  cObjScr *v4; // eax
-  cObjScr *v5; // eax
-  cObjScr *v6; // eax
-  cObjScr *v7; // eax
-  cObjScr *v8; // eax
-  cObjScr *v9; // eax
-  cObjScr *v10; // eax
-  cObjScr *v11; // eax
-  cObjScr *ObjPtr; // eax
-  cObjScr *v13; // eax
-  cObjScr *v14; // eax
-  cObjScr *v15; // eax
-  cObjScr *v16; // eax
-  cObjScr *v17; // eax
-  cObjScr *v18; // eax
-  cObjScr *v19; // eax
-  float x; // ecx
-  float z; // eax
-  float *BarrelMtx; // eax
-  int v23; // [esp-8h] [ebp-28h]
-  uint64_t v24; // [esp-8h] [ebp-28h]
-  Vec newPos; // [esp+10h] [ebp-10h] BYREF
+  cObjBattery *ObjBattery;
+  cObjScr *scrObj;
+  cObjScr *scrObj2;
+  cObjScr *scrObj3;
+  cObjScr *scrObj4;
+  cObjScr *scrObj5;
+  cObjScr *scrObj6;
+  cObjScr *scrObj7;
+  cObjScr *scrObj8;
+  cObjScr *scrObj9;
+  cObjScr *scrObj10;
+  cObjScr *ObjPtr;
+  cObjScr *scrObj11;
+  cObjScr *scrObj12;
+  cObjScr *scrObj13;
+  cObjScr *scrObj14;
+  cObjScr *scrObj15;
+  cObjScr *scrObj16;
+  cObjScr *scrObj17;
+  float x;
+  float z;
+  float *BarrelMtx;
+  int type2;
+  uint64_t un_stop_bit;
+  Vec newPos;
 
-  v1 = g_R513_work->ObjBattery_344[a1];
-  v1->be_flag_4 |= 0x1022u;
-  *(_WORD *)&v1->r_no_0_FC = 0;
-  v1->r_no_2_FE = 0;
+  ObjBattery = g_R513_work->ObjBattery_344[a1];
+  ObjBattery->be_flag_4 |= 0x1022u;
+  *(uint16_t *)&ObjBattery->r_no_0_FC = 0;
+  ObjBattery->r_no_2_FE = 0;
   if ( a1 == 1 )
   {
     ObjPtr = SmdGetObjPtr(0xA3);
     ObjPtr->be_flag_4 |= 0x20u;
-    v13 = SmdGetObjPtr(0xA3);
-    v13->be_flag_4 &= ~2u;
-    v14 = SmdGetObjPtr(0xA2);
-    v14->be_flag_4 |= 0x20u;
-    v15 = SmdGetObjPtr(0xA2);
-    v15->be_flag_4 &= ~2u;
-    v16 = SmdGetObjPtr(0xA6);
-    v16->be_flag_4 |= 0x20u;
-    v17 = SmdGetObjPtr(0xA6);
-    v17->be_flag_4 &= ~2u;
-    v18 = SmdGetObjPtr(0xA8);
-    v18->be_flag_4 |= 0x20u;
-    v19 = SmdGetObjPtr(0xA8);
-    v19->be_flag_4 &= ~2u;
+    scrObj11 = SmdGetObjPtr(0xA3);
+    scrObj11->be_flag_4 &= ~2u;
+    scrObj12 = SmdGetObjPtr(0xA2);
+    scrObj12->be_flag_4 |= 0x20u;
+    scrObj13 = SmdGetObjPtr(0xA2);
+    scrObj13->be_flag_4 &= ~2u;
+    scrObj14 = SmdGetObjPtr(0xA6);
+    scrObj14->be_flag_4 |= 0x20u;
+    scrObj15 = SmdGetObjPtr(0xA6);
+    scrObj15->be_flag_4 &= ~2u;
+    scrObj16 = SmdGetObjPtr(0xA8);
+    scrObj16->be_flag_4 |= 0x20u;
+    scrObj17 = SmdGetObjPtr(0xA8);
+    scrObj17->be_flag_4 &= ~2u;
     SceAtSetEnable(0x16u, 0);
   }
   else
   {
-    v2 = SmdGetObjPtr(0xA1);
-    v2->be_flag_4 |= 0x20u;
-    v3 = SmdGetObjPtr(0xA1);
-    v3->be_flag_4 &= ~2u;
-    v4 = SmdGetObjPtr(0xA0);
-    v4->be_flag_4 |= 0x20u;
-    v5 = SmdGetObjPtr(0xA0);
-    v5->be_flag_4 &= ~2u;
-    v6 = SmdGetObjPtr(0x9F);
-    v6->be_flag_4 |= 0x20u;
-    v7 = SmdGetObjPtr(0x9F);
-    v7->be_flag_4 &= ~2u;
-    v8 = SmdGetObjPtr(0xA5);
-    v8->be_flag_4 |= 0x20u;
-    v9 = SmdGetObjPtr(0xA5);
-    v9->be_flag_4 &= ~2u;
-    v10 = SmdGetObjPtr(0xA7);
-    v10->be_flag_4 |= 0x20u;
-    v11 = SmdGetObjPtr(0xA7);
-    v11->be_flag_4 &= ~2u;
+    scrObj = SmdGetObjPtr(0xA1);
+    scrObj->be_flag_4 |= 0x20u;
+    scrObj2 = SmdGetObjPtr(0xA1);
+    scrObj2->be_flag_4 &= ~2u;
+    scrObj3 = SmdGetObjPtr(0xA0);
+    scrObj3->be_flag_4 |= 0x20u;
+    scrObj4 = SmdGetObjPtr(0xA0);
+    scrObj4->be_flag_4 &= ~2u;
+    scrObj5 = SmdGetObjPtr(0x9F);
+    scrObj5->be_flag_4 |= 0x20u;
+    scrObj6 = SmdGetObjPtr(0x9F);
+    scrObj6->be_flag_4 &= ~2u;
+    scrObj7 = SmdGetObjPtr(0xA5);
+    scrObj7->be_flag_4 |= 0x20u;
+    scrObj8 = SmdGetObjPtr(0xA5);
+    scrObj8->be_flag_4 &= ~2u;
+    scrObj9 = SmdGetObjPtr(0xA7);
+    scrObj9->be_flag_4 |= 0x20u;
+    scrObj10 = SmdGetObjPtr(0xA7);
+    scrObj10->be_flag_4 &= ~2u;
     SceAtSetEnable(0x15u, 0);
   }
   pG->Flags_STOP_0_170 |= SPF_PL;
   pG->Flags_DISP_0_58 |= DPF_PL;
   pG->Flags_STOP_0_170 |= SPF_ACTBTN;
   cDmgInfo::set(&pPL->m_DmgInfo_328, 0, 0x80u);
-  cObjBattery::yarareOnOff(v1, 1);
-  v1->matUpdate(v1);
-  x = v1->pos_94.x;
-  z = v1->pos_94.z;
-  newPos.y = v1->pos_94.y;
+  cObjBattery::yarareOnOff(ObjBattery, 1);
+  ObjBattery->matUpdate(ObjBattery);
+  x = ObjBattery->pos_94.x;
+  z = ObjBattery->pos_94.z;
+  newPos.y = ObjBattery->pos_94.y;
   newPos.x = x;
   newPos.y = newPos.y - 1000.0;
   newPos.z = z;
   cModel::setPos(pPL, &newPos);
   if ( !a1 )
   {
-    v23 = 0;
+    type2 = 0;
     goto LABEL_8;
   }
   if ( a1 == 1 )
   {
-    v23 = 1;
+    type2 = 1;
 LABEL_8:
-    BarrelMtx = (float *)cObjBattery::getBarrelMtx(v1);
-    CameraControl::startBattery(&CamCtrl, (float (*)[4])BarrelMtx, v23);
+    BarrelMtx = (float *)cObjBattery::getBarrelMtx(ObjBattery);
+    CameraControl::startBattery(&CamCtrl, (float (*)[4])BarrelMtx, type2);
   }
-  HIDWORD(v24) = &unk_F10000;
-  LODWORD(v24) = 0x2FCF1000;
-  KeyClear(v24);
+  HIDWORD(un_stop_bit) = &unk_F10000;
+  LODWORD(un_stop_bit) = 0x2FCF1000;
+  KeyClear(un_stop_bit);
 }
 
 //======================================================================
@@ -1586,59 +1574,60 @@ LABEL_8:
 // 1.1.0 FO: 0x003B9B70 | RVA: 0x003BA770 | VA: 0x007BA770 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: R513_BossDefeatSequence, R513_BossFallAnimationSequence, R513_MainBattleManager, R513_removeEnemies_3BDE40, R513_setPosAng_3BDBC0
+// call: void __usercall R513_moveObject_3B9650(int a1@<eax>)
 //======================================================================
-void __usercall R513_moveObject_3B9650(int a1@<eax>)
+void R513_moveObject_3B9650(int a1)
 {
-  cObjBattery *v1; // esi
-  cObjScr *v2; // eax
-  cObjScr *v3; // eax
-  cObjScr *v4; // eax
-  cObjScr *v5; // eax
-  cObjScr *v6; // eax
-  uint8_t r_no_2_FE; // al
-  cObjScr *ObjPtr; // eax
-  cObjScr *v9; // eax
-  cObjScr *v10; // eax
-  cObjScr *v11; // eax
-  bool v12; // [esp-4h] [ebp-Ch]
+  cObjBattery *ObjBattery;
+  cObjScr *scrObj;
+  cObjScr *scrObj2;
+  cObjScr *scrObj3;
+  cObjScr *scrObj4;
+  cObjScr *scrObj5;
+  uint8_t r_no_2;
+  cObjScr *ObjPtr;
+  cObjScr *scrObj6;
+  cObjScr *scrObj7;
+  cObjScr *scrObj8;
+  bool sw;
 
-  v1 = g_R513_work->ObjBattery_344[a1];
-  v1->be_flag_4 &= 0xFFFFFFDD;
+  ObjBattery = g_R513_work->ObjBattery_344[a1];
+  ObjBattery->be_flag_4 &= 0xFFFFFFDD;
   if ( a1 == 1 )
   {
     ObjPtr = SmdGetObjPtr(0xA3);
     ObjPtr->be_flag_4 |= 2u;
-    v9 = SmdGetObjPtr(0xA2);
-    v9->be_flag_4 |= 2u;
-    v10 = SmdGetObjPtr(0xA6);
-    v10->be_flag_4 |= 2u;
-    v11 = SmdGetObjPtr(0xA8);
-    v11->be_flag_4 |= 2u;
+    scrObj6 = SmdGetObjPtr(0xA2);
+    scrObj6->be_flag_4 |= 2u;
+    scrObj7 = SmdGetObjPtr(0xA6);
+    scrObj7->be_flag_4 |= 2u;
+    scrObj8 = SmdGetObjPtr(0xA8);
+    scrObj8->be_flag_4 |= 2u;
     SceAtSetEnable(0x16u, 1);
   }
   else
   {
-    v2 = SmdGetObjPtr(0xA1);
-    v2->be_flag_4 |= 2u;
-    v3 = SmdGetObjPtr(0xA0);
-    v3->be_flag_4 |= 2u;
-    v4 = SmdGetObjPtr(0x9F);
-    v4->be_flag_4 |= 2u;
-    v5 = SmdGetObjPtr(0xA5);
-    v5->be_flag_4 |= 2u;
-    v6 = SmdGetObjPtr(0xA7);
-    v6->be_flag_4 |= 2u;
-    v12 = (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x1000000) == 0;
-    SceAtSetEnable(0x15u, v12);
-    r_no_2_FE = v1->r_no_2_FE;
-    if ( r_no_2_FE == 2 || r_no_2_FE == 3 )
-      SndCall(6u, 0x11u, &v1->pos_94, 0, 0, 0);
+    scrObj = SmdGetObjPtr(0xA1);
+    scrObj->be_flag_4 |= 2u;
+    scrObj2 = SmdGetObjPtr(0xA0);
+    scrObj2->be_flag_4 |= 2u;
+    scrObj3 = SmdGetObjPtr(0x9F);
+    scrObj3->be_flag_4 |= 2u;
+    scrObj4 = SmdGetObjPtr(0xA5);
+    scrObj4->be_flag_4 |= 2u;
+    scrObj5 = SmdGetObjPtr(0xA7);
+    scrObj5->be_flag_4 |= 2u;
+    sw = (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x1000000) == 0;
+    SceAtSetEnable(0x15u, sw);
+    r_no_2 = ObjBattery->r_no_2_FE;
+    if ( r_no_2 == 2 || r_no_2 == 3 )
+      SndCall(6u, 0x11u, &ObjBattery->pos_94, 0, 0, 0);
   }
   pG->Flags_STOP_0_170 &= ~SPF_PL;
   pG->Flags_DISP_0_58 &= ~DPF_PL;
   pG->Flags_STOP_0_170 &= ~SPF_ACTBTN;
   cDmgInfo::clear(&pPL->m_DmgInfo_328);
-  cObjBattery::yarareOnOff(v1, 0);
+  cObjBattery::yarareOnOff(ObjBattery, 0);
   CameraControl::endBattery(&CamCtrl);
 }
 
@@ -1649,78 +1638,78 @@ void __usercall R513_moveObject_3B9650(int a1@<eax>)
 // name: LIKELY (was unnamed in the original listing)
 // address taken by: R513_execTask_3BA290
 //======================================================================
-void __cdecl R513_setSnipePositions_3B9800(void *a1)
+void R513_setSnipePositions_3B9800(void *a1)
 {
-  double v1; // st7
-  double v2; // st7
-  GLOBAL_WK *v3; // ecx
-  int i; // edi
-  double v5; // st6
-  cEm4e *Ptr; // eax
-  cEm4e *v7; // esi
-  int v8; // ecx
-  int j; // eax
-  float v10; // [esp+Ch] [ebp-1Ch]
-  float v11; // [esp+10h] [ebp-18h]
-  float v12; // [esp+10h] [ebp-18h]
-  float v13; // [esp+10h] [ebp-18h]
-  __int16 v14; // [esp+14h] [ebp-14h]
-  char v15; // [esp+16h] [ebp-12h]
-  _DWORD v16[3]; // [esp+18h] [ebp-10h]
+  double deltaTime;
+  double v2;
+  GLOBAL_WK *game;
+  int i;
+  double v5;
+  cEm4e *Ptr;
+  cEm4e *em4e;
+  int v8;
+  int j;
+  float v10;
+  float v11;
+  float v12;
+  float deltaTime2;
+  int16_t v14;
+  char v15;
+  uint32_t v16[3];
 
-  v1 = 0.0;
+  deltaTime = 0.0;
   v16[0] = 0x3D;
   v16[1] = 0x3E;
   v16[2] = 0x40;
   v14 = 0;
   v15 = 0;
 LABEL_2:
-  v10 = v1;
+  v10 = deltaTime;
   SceSleep(1u);
   v2 = v10;
-  v3 = pG;
+  game = pG;
   for ( i = 0; i < 3; ++i )
   {
-    if ( *((_BYTE *)&v14 + i) != 1 )
+    if ( *((uint8_t *)&v14 + i) != 1 )
     {
       v11 = (float)dword_81E9DC[i];
       v5 = v11;
-      v12 = v3->deltaTime_70 + v11;
+      v12 = game->deltaTime_70 + v11;
       if ( v12 > v2 )
       {
-        v13 = v5 - v3->deltaTime_70;
-        if ( v13 < v2 )
+        deltaTime2 = v5 - game->deltaTime_70;
+        if ( deltaTime2 < v2 )
         {
           Ptr = (cEm4e *)cEmWrap::getPtr(&g_R513_work->EmWrap_0[v16[i]]);
-          v7 = Ptr;
+          em4e = Ptr;
           if ( Ptr )
           {
             cEm4e::SniperModeEnd(Ptr);
             if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x800000) != 0
-              || (v8 = 3 * ((_DWORD)a1 + 2 * (_DWORD)a1 + i), 0.0 == flt_81E958[v8])
+              || (v8 = 3 * ((uint32_t)a1 + 2 * (uint32_t)a1 + i), 0.0 == flt_81E958[v8])
               && 0.0 == flt_81E95C[v8]
               && flt_81E960[v8] == 0.0 )
             {
-              cEm4e::SetSnipePos(v7, 0, 0);
+              cEm4e::SetSnipePos(em4e, 0, 0);
             }
             else
             {
-              cEm4e::SetSnipePos(v7, &flt_81E958[v8], 0);
+              cEm4e::SetSnipePos(em4e, &flt_81E958[v8], 0);
             }
-            cEm4e::setDelay(v7, dword_81E93C[2 * i], dword_81E940[2 * i]);
+            cEm4e::setDelay(em4e, dword_81E93C[2 * i], dword_81E940[2 * i]);
           }
-          v3 = pG;
+          game = pG;
           v2 = v10;
-          *((_BYTE *)&v14 + i) = 1;
+          *((uint8_t *)&v14 + i) = 1;
         }
       }
     }
   }
   for ( j = 0; j < 3; ++j )
   {
-    if ( !*((_BYTE *)&v14 + j) )
+    if ( !*((uint8_t *)&v14 + j) )
     {
-      v1 = v2 + v3->deltaTime_70;
+      deltaTime = v2 + game->deltaTime_70;
       goto LABEL_2;
     }
   }
@@ -1745,12 +1734,6 @@ LABEL_2:
   }
   SceExit();
 }
-// 81E93C: using guessed type int dword_81E93C[];
-// 81E940: using guessed type int dword_81E940[6];
-// 81E958: using guessed type float flt_81E958[];
-// 81E95C: using guessed type float flt_81E95C[];
-// 81E960: using guessed type float flt_81E960[];
-// 81E9DC: using guessed type int dword_81E9DC[4];
 
 //======================================================================
 // R513_setSnipePositions_3B9A90
@@ -1761,23 +1744,23 @@ LABEL_2:
 //======================================================================
 void R513_setSnipePositions_3B9A90()
 {
-  double v0; // st7
-  GLOBAL_WK *v1; // ecx
-  int v2; // edi
-  float *v3; // ebx
-  double v4; // st6
-  cEm4e *Ptr; // eax
-  cEm4e *v6; // esi
-  int i; // eax
-  float v8; // [esp+0h] [ebp-28h]
-  float v9; // [esp+4h] [ebp-24h]
-  float v10; // [esp+4h] [ebp-24h]
-  float v11; // [esp+4h] [ebp-24h]
-  _DWORD v12[5]; // [esp+8h] [ebp-20h]
-  int v13; // [esp+1Ch] [ebp-Ch]
-  char v14; // [esp+20h] [ebp-8h]
+  double v0;
+  GLOBAL_WK *game;
+  int v2;
+  float *v3;
+  double v4;
+  cEm4e *Ptr;
+  cEm4e *em4e;
+  int i;
+  float deltaTime;
+  float v9;
+  float v10;
+  float deltaTime2;
+  uint32_t v12[5];
+  int v13;
+  char v14;
 
-  v8 = 0.0;
+  deltaTime = 0.0;
   v12[0] = 0x3B;
   v12[1] = 0x3C;
   v12[2] = 0x3F;
@@ -1787,36 +1770,36 @@ void R513_setSnipePositions_3B9A90()
   v14 = 0;
   SceSleep(1u);
 LABEL_2:
-  v0 = v8;
-  v1 = pG;
+  v0 = deltaTime;
+  game = pG;
   v2 = 0;
   v3 = (float *)&unk_81EA34;
   do
   {
-    if ( *((_BYTE *)&v13 + v2) != 1 )
+    if ( *((uint8_t *)&v13 + v2) != 1 )
     {
       v9 = (float)dword_81EA1C[v2];
       v4 = v9;
-      v10 = v1->deltaTime_70 + v9;
+      v10 = game->deltaTime_70 + v9;
       if ( v10 > v0 )
       {
-        v11 = v4 - v1->deltaTime_70;
-        if ( v11 < v0 )
+        deltaTime2 = v4 - game->deltaTime_70;
+        if ( deltaTime2 < v0 )
         {
           Ptr = (cEm4e *)cEmWrap::getPtr(&g_R513_work->EmWrap_0[v12[v2]]);
-          v6 = Ptr;
+          em4e = Ptr;
           if ( Ptr )
           {
             cEm4e::SniperModeEnd(Ptr);
             if ( 0.0 == *v3 && 0.0 == v3[1] && v3[2] == 0.0 )
-              cEm4e::SetSnipePos(v6, 0, 0);
+              cEm4e::SetSnipePos(em4e, 0, 0);
             else
-              cEm4e::SetSnipePos(v6, v3, 0);
-            cEm4e::setDelay(v6, dword_81E9EC[2 * v2], dword_81E9F0[2 * v2]);
+              cEm4e::SetSnipePos(em4e, v3, 0);
+            cEm4e::setDelay(em4e, dword_81E9EC[2 * v2], dword_81E9F0[2 * v2]);
           }
-          v1 = pG;
-          v0 = v8;
-          *((_BYTE *)&v13 + v2) = 1;
+          game = pG;
+          v0 = deltaTime;
+          *((uint8_t *)&v13 + v2) = 1;
         }
       }
     }
@@ -1826,9 +1809,9 @@ LABEL_2:
   while ( (int)v3 < (int)flt_81EA70 );
   for ( i = 0; i < 5; ++i )
   {
-    if ( !*((_BYTE *)&v13 + i) )
+    if ( !*((uint8_t *)&v13 + i) )
     {
-      v8 = v0 + v1->deltaTime_70;
+      deltaTime = v0 + game->deltaTime_70;
       SceSleep(1u);
       goto LABEL_2;
     }
@@ -1836,10 +1819,6 @@ LABEL_2:
   g_R513_work->field_398 = 1;
   SceExit();
 }
-// 81E9EC: using guessed type int dword_81E9EC[];
-// 81E9F0: using guessed type int dword_81E9F0[11];
-// 81EA1C: using guessed type int dword_81EA1C[6];
-// 81EA70: using guessed type float flt_81EA70[3];
 
 //======================================================================
 // R513_setSnipePositions_3B9C90
@@ -1848,25 +1827,25 @@ LABEL_2:
 // name: LIKELY (was unnamed in the original listing)
 // address taken by: R513_execTask_3BCBB0
 //======================================================================
-void __cdecl R513_setSnipePositions_3B9C90()
+void R513_setSnipePositions_3B9C90()
 {
-  double v0; // st7
-  GLOBAL_WK *v1; // ecx
-  int v2; // edi
-  float *v3; // ebx
-  double v4; // st6
-  cEm4e *Ptr; // eax
-  cEm4e *v6; // esi
-  int i; // eax
-  float v8; // [esp+0h] [ebp-28h]
-  float v9; // [esp+4h] [ebp-24h]
-  float v10; // [esp+4h] [ebp-24h]
-  float v11; // [esp+4h] [ebp-24h]
-  _DWORD v12[5]; // [esp+8h] [ebp-20h]
-  int v13; // [esp+1Ch] [ebp-Ch]
-  char v14; // [esp+20h] [ebp-8h]
+  double v0;
+  GLOBAL_WK *game;
+  int v2;
+  float *v3;
+  double v4;
+  cEm4e *Ptr;
+  cEm4e *em4e;
+  int i;
+  float deltaTime;
+  float v9;
+  float v10;
+  float deltaTime2;
+  uint32_t v12[5];
+  int v13;
+  char v14;
 
-  v8 = 0.0;
+  deltaTime = 0.0;
   v12[0] = 0x3B;
   v12[1] = 0x3C;
   v12[2] = 0x3F;
@@ -1876,36 +1855,36 @@ void __cdecl R513_setSnipePositions_3B9C90()
   v14 = 0;
   SceSleep(1u);
 LABEL_2:
-  v0 = v8;
-  v1 = pG;
+  v0 = deltaTime;
+  game = pG;
   v2 = 0;
   v3 = (float *)&unk_81EAC4;
   do
   {
-    if ( *((_BYTE *)&v13 + v2) != 1 )
+    if ( *((uint8_t *)&v13 + v2) != 1 )
     {
       v9 = (float)dword_81EAAC[v2];
       v4 = v9;
-      v10 = v1->deltaTime_70 + v9;
+      v10 = game->deltaTime_70 + v9;
       if ( v10 > v0 )
       {
-        v11 = v4 - v1->deltaTime_70;
-        if ( v11 < v0 )
+        deltaTime2 = v4 - game->deltaTime_70;
+        if ( deltaTime2 < v0 )
         {
           Ptr = (cEm4e *)cEmWrap::getPtr(&g_R513_work->EmWrap_0[v12[v2]]);
-          v6 = Ptr;
+          em4e = Ptr;
           if ( Ptr )
           {
             cEm4e::SniperModeEnd(Ptr);
             if ( 0.0 == *v3 && 0.0 == v3[1] && v3[2] == 0.0 )
-              cEm4e::SetSnipePos(v6, 0, 0);
+              cEm4e::SetSnipePos(em4e, 0, 0);
             else
-              cEm4e::SetSnipePos(v6, v3, 0);
-            cEm4e::setDelay(v6, dword_81EA7C[2 * v2], dword_81EA80[2 * v2]);
+              cEm4e::SetSnipePos(em4e, v3, 0);
+            cEm4e::setDelay(em4e, dword_81EA7C[2 * v2], dword_81EA80[2 * v2]);
           }
-          v1 = pG;
-          v0 = v8;
-          *((_BYTE *)&v13 + v2) = 1;
+          game = pG;
+          v0 = deltaTime;
+          *((uint8_t *)&v13 + v2) = 1;
         }
       }
     }
@@ -1915,9 +1894,9 @@ LABEL_2:
   while ( (int)v3 < (int)flt_81EB00 );
   for ( i = 0; i < 5; ++i )
   {
-    if ( !*((_BYTE *)&v13 + i) )
+    if ( !*((uint8_t *)&v13 + i) )
     {
-      v8 = v0 + v1->deltaTime_70;
+      deltaTime = v0 + game->deltaTime_70;
       SceSleep(1u);
       goto LABEL_2;
     }
@@ -1925,10 +1904,6 @@ LABEL_2:
   g_R513_work->field_398 = 2;
   SceExit();
 }
-// 81EA7C: using guessed type int dword_81EA7C[];
-// 81EA80: using guessed type int dword_81EA80[11];
-// 81EAAC: using guessed type int dword_81EAAC[6];
-// 81EB00: using guessed type float flt_81EB00[3];
 
 //======================================================================
 // R513_setSnipePositions_3B9E90
@@ -1939,23 +1914,23 @@ LABEL_2:
 //======================================================================
 void R513_setSnipePositions_3B9E90()
 {
-  double v0; // st7
-  GLOBAL_WK *v1; // ecx
-  int v2; // edi
-  float *v3; // ebx
-  double v4; // st6
-  cEm4e *Ptr; // eax
-  cEm4e *v6; // esi
-  int i; // eax
-  float v8; // [esp+0h] [ebp-28h]
-  float v9; // [esp+4h] [ebp-24h]
-  float v10; // [esp+4h] [ebp-24h]
-  float v11; // [esp+4h] [ebp-24h]
-  _DWORD v12[5]; // [esp+8h] [ebp-20h]
-  int v13; // [esp+1Ch] [ebp-Ch]
-  char v14; // [esp+20h] [ebp-8h]
+  double v0;
+  GLOBAL_WK *game;
+  int v2;
+  float *v3;
+  double v4;
+  cEm4e *Ptr;
+  cEm4e *em4e;
+  int i;
+  float deltaTime;
+  float v9;
+  float v10;
+  float deltaTime2;
+  uint32_t v12[5];
+  int v13;
+  char v14;
 
-  v8 = 0.0;
+  deltaTime = 0.0;
   v12[0] = 0x3B;
   v12[1] = 0x3C;
   v12[2] = 0x3F;
@@ -1965,36 +1940,36 @@ void R513_setSnipePositions_3B9E90()
   v14 = 0;
   SceSleep(1u);
 LABEL_2:
-  v0 = v8;
-  v1 = pG;
+  v0 = deltaTime;
+  game = pG;
   v2 = 0;
   v3 = (float *)&unk_81EB54;
   do
   {
-    if ( *((_BYTE *)&v13 + v2) != 1 )
+    if ( *((uint8_t *)&v13 + v2) != 1 )
     {
       v9 = (float)dword_81EB3C[v2];
       v4 = v9;
-      v10 = v1->deltaTime_70 + v9;
+      v10 = game->deltaTime_70 + v9;
       if ( v10 > v0 )
       {
-        v11 = v4 - v1->deltaTime_70;
-        if ( v11 < v0 )
+        deltaTime2 = v4 - game->deltaTime_70;
+        if ( deltaTime2 < v0 )
         {
           Ptr = (cEm4e *)cEmWrap::getPtr(&g_R513_work->EmWrap_0[v12[v2]]);
-          v6 = Ptr;
+          em4e = Ptr;
           if ( Ptr )
           {
             cEm4e::SniperModeEnd(Ptr);
             if ( 0.0 == *v3 && 0.0 == v3[1] && v3[2] == 0.0 )
-              cEm4e::SetSnipePos(v6, 0, 0);
+              cEm4e::SetSnipePos(em4e, 0, 0);
             else
-              cEm4e::SetSnipePos(v6, v3, 0);
-            cEm4e::setDelay(v6, dword_81EB0C[2 * v2], dword_81EB10[2 * v2]);
+              cEm4e::SetSnipePos(em4e, v3, 0);
+            cEm4e::setDelay(em4e, dword_81EB0C[2 * v2], dword_81EB10[2 * v2]);
           }
-          v1 = pG;
-          v0 = v8;
-          *((_BYTE *)&v13 + v2) = 1;
+          game = pG;
+          v0 = deltaTime;
+          *((uint8_t *)&v13 + v2) = 1;
         }
       }
     }
@@ -2004,9 +1979,9 @@ LABEL_2:
   while ( (int)v3 < (int)flt_81EB90 );
   for ( i = 0; i < 5; ++i )
   {
-    if ( !*((_BYTE *)&v13 + i) )
+    if ( !*((uint8_t *)&v13 + i) )
     {
-      v8 = v0 + v1->deltaTime_70;
+      deltaTime = v0 + game->deltaTime_70;
       SceSleep(1u);
       goto LABEL_2;
     }
@@ -2014,10 +1989,6 @@ LABEL_2:
   g_R513_work->field_398 = 3;
   SceExit();
 }
-// 81EB0C: using guessed type int dword_81EB0C[];
-// 81EB10: using guessed type int dword_81EB10[11];
-// 81EB3C: using guessed type int dword_81EB3C[6];
-// 81EB90: using guessed type float flt_81EB90[3];
 
 //======================================================================
 // R513_setSnipePositions_3BA090
@@ -2028,23 +1999,23 @@ LABEL_2:
 //======================================================================
 void R513_setSnipePositions_3BA090()
 {
-  double v0; // st7
-  GLOBAL_WK *v1; // ecx
-  int v2; // edi
-  float *v3; // ebx
-  double v4; // st6
-  cEm4e *Ptr; // eax
-  cEm4e *v6; // esi
-  int i; // eax
-  float v8; // [esp+0h] [ebp-28h]
-  float v9; // [esp+4h] [ebp-24h]
-  float v10; // [esp+4h] [ebp-24h]
-  float v11; // [esp+4h] [ebp-24h]
-  _DWORD v12[5]; // [esp+8h] [ebp-20h]
-  int v13; // [esp+1Ch] [ebp-Ch]
-  char v14; // [esp+20h] [ebp-8h]
+  double v0;
+  GLOBAL_WK *game;
+  int v2;
+  float *v3;
+  double v4;
+  cEm4e *Ptr;
+  cEm4e *em4e;
+  int i;
+  float deltaTime;
+  float v9;
+  float v10;
+  float deltaTime2;
+  uint32_t v12[5];
+  int v13;
+  char v14;
 
-  v8 = 0.0;
+  deltaTime = 0.0;
   v12[0] = 0x3B;
   v12[1] = 0x3C;
   v12[2] = 0x3F;
@@ -2054,36 +2025,36 @@ void R513_setSnipePositions_3BA090()
   v14 = 0;
   SceSleep(1u);
 LABEL_2:
-  v0 = v8;
-  v1 = pG;
+  v0 = deltaTime;
+  game = pG;
   v2 = 0;
   v3 = (float *)&unk_81EBE4;
   do
   {
-    if ( *((_BYTE *)&v13 + v2) != 1 )
+    if ( *((uint8_t *)&v13 + v2) != 1 )
     {
       v9 = (float)dword_81EBCC[v2];
       v4 = v9;
-      v10 = v1->deltaTime_70 + v9;
+      v10 = game->deltaTime_70 + v9;
       if ( v10 > v0 )
       {
-        v11 = v4 - v1->deltaTime_70;
-        if ( v11 < v0 )
+        deltaTime2 = v4 - game->deltaTime_70;
+        if ( deltaTime2 < v0 )
         {
           Ptr = (cEm4e *)cEmWrap::getPtr(&g_R513_work->EmWrap_0[v12[v2]]);
-          v6 = Ptr;
+          em4e = Ptr;
           if ( Ptr )
           {
             cEm4e::SniperModeEnd(Ptr);
             if ( 0.0 == *v3 && 0.0 == v3[1] && v3[2] == 0.0 )
-              cEm4e::SetSnipePos(v6, 0, 0x5A);
+              cEm4e::SetSnipePos(em4e, 0, 0x5A);
             else
-              cEm4e::SetSnipePos(v6, v3, 0);
-            cEm4e::setDelay(v6, dword_81EB9C[2 * v2], dword_81EBA0[2 * v2]);
+              cEm4e::SetSnipePos(em4e, v3, 0);
+            cEm4e::setDelay(em4e, dword_81EB9C[2 * v2], dword_81EBA0[2 * v2]);
           }
-          v1 = pG;
-          v0 = v8;
-          *((_BYTE *)&v13 + v2) = 1;
+          game = pG;
+          v0 = deltaTime;
+          *((uint8_t *)&v13 + v2) = 1;
         }
       }
     }
@@ -2093,9 +2064,9 @@ LABEL_2:
   while ( (int)v3 < (int)flt_81EC20 );
   for ( i = 0; i < 5; ++i )
   {
-    if ( !*((_BYTE *)&v13 + i) )
+    if ( !*((uint8_t *)&v13 + i) )
     {
-      v8 = v0 + v1->deltaTime_70;
+      deltaTime = v0 + game->deltaTime_70;
       SceSleep(1u);
       goto LABEL_2;
     }
@@ -2103,10 +2074,6 @@ LABEL_2:
   g_R513_work->field_398 = 4;
   SceExit();
 }
-// 81EB9C: using guessed type int dword_81EB9C[];
-// 81EBA0: using guessed type int dword_81EBA0[11];
-// 81EBCC: using guessed type int dword_81EBCC[6];
-// 81EC20: using guessed type float flt_81EC20[3];
 
 //======================================================================
 // R513_execTask_3BA290
@@ -2115,16 +2082,16 @@ LABEL_2:
 // name: LIKELY (was unnamed in the original listing)
 // address taken by: R513Init, R513_endEvent_3BC220, R513_setPosAng_3BDBC0
 //======================================================================
-void __cdecl __noreturn R513_execTask_3BA290()
+void R513_execTask_3BA290()
 {
-  R513_WORK_mb *v0; // ecx
-  uint32_t v1; // esi
-  uint32_t v2; // eax
-  uint32_t v3; // eax
+  R513_WORK_mb *r513Work;
+  uint32_t v1;
+  uint32_t v2;
+  uint32_t v3;
 
   while ( 1 )
   {
-    v0 = g_R513_work;
+    r513Work = g_R513_work;
     v1 = g_R513_work->field_398;
     if ( pPL->pos_94.x <= -500.0 )
       goto LABEL_6;
@@ -2139,7 +2106,7 @@ LABEL_6:
     else
       g_R513_work->field_398 = 5;
 LABEL_7:
-    v2 = v0->field_398;
+    v2 = r513Work->field_398;
     if ( v1 != v2 )
     {
       v3 = v2 - 5;
@@ -2168,16 +2135,16 @@ LABEL_7:
 //======================================================================
 void R513_setSnipePositions_3BA370()
 {
-  uint32_t *v0; // edi
-  _DWORD *v1; // ebx
-  cEm4e *Ptr; // esi
-  cObjBattery *v3; // eax
-  double v4; // st7
-  double v5; // st7
-  float v6; // [esp+Ch] [ebp-20h]
-  float v7; // [esp+Ch] [ebp-20h]
-  float v8[3]; // [esp+10h] [ebp-1Ch] BYREF
-  _DWORD v9[3]; // [esp+1Ch] [ebp-10h] BYREF
+  uint32_t *v0;
+  uint32_t *v1;
+  cEm4e *Ptr;
+  cObjBattery *ObjBattery;
+  double v4;
+  double v5;
+  float v6;
+  float v7;
+  float v8[3];
+  uint32_t v9[3];
 
   v9[0] = 0x3D;
   v9[1] = 0x3E;
@@ -2189,10 +2156,10 @@ void R513_setSnipePositions_3BA370()
     Ptr = (cEm4e *)cEmWrap::getPtr(&g_R513_work->EmWrap_0[*v1]);
     if ( Ptr )
     {
-      v3 = g_R513_work->ObjBattery_344[0];
-      v8[0] = v3->pos_94.x;
-      v8[1] = v3->pos_94.y;
-      v8[2] = v3->pos_94.z;
+      ObjBattery = g_R513_work->ObjBattery_344[0];
+      v8[0] = ObjBattery->pos_94.x;
+      v8[1] = ObjBattery->pos_94.y;
+      v8[2] = ObjBattery->pos_94.z;
       v6 = fRand1_1() * flt_81EC2C;
       v4 = v6;
       if ( v6 <= 0.0 )
@@ -2209,8 +2176,6 @@ void R513_setSnipePositions_3BA370()
   }
   while ( (int)v0 < (int)&dword_81EC48 );
 }
-// 81EC2C: using guessed type float flt_81EC2C;
-// 81EC48: using guessed type uint32_t dword_81EC48;
 
 //======================================================================
 // R513_setSnipePositions_3BA490
@@ -2221,12 +2186,12 @@ void R513_setSnipePositions_3BA370()
 //======================================================================
 void R513_setSnipePositions_3BA490()
 {
-  uint32_t *v0; // edi
-  _DWORD *v1; // ebx
-  cEm *Ptr; // eax
-  cEm4e *v3; // esi
-  Vec pos_94; // [esp+Ch] [ebp-24h] BYREF
-  _DWORD v5[5]; // [esp+18h] [ebp-18h] BYREF
+  uint32_t *v0;
+  uint32_t *v1;
+  cEm *Ptr;
+  cEm4e *em4e;
+  Vec pos3;
+  uint32_t v5[5];
 
   v5[0] = 0x3B;
   v5[1] = 0x3C;
@@ -2238,24 +2203,22 @@ void R513_setSnipePositions_3BA490()
   do
   {
     Ptr = cEmWrap::getPtr(&g_R513_work->EmWrap_0[*v1]);
-    v3 = (cEm4e *)Ptr;
+    em4e = (cEm4e *)Ptr;
     if ( Ptr )
     {
-      if ( !*(_DWORD *)&Ptr[1].invisible_trg_14C )
+      if ( !*(uint32_t *)&Ptr[1].invisible_trg_14C )
       {
-        pos_94 = g_R513_work->ObjBattery_344[1]->pos_94;
-        pos_94.x = fRand1_1() * flt_81EC4C + pos_94.x;
-        cEm4e::SetSnipePos(v3, &pos_94.x, 0);
+        pos3 = g_R513_work->ObjBattery_344[1]->pos_94;
+        pos3.x = fRand1_1() * flt_81EC4C + pos3.x;
+        cEm4e::SetSnipePos(em4e, &pos3.x, 0);
       }
-      cEm4e::setDelay(v3, *v0, v0[1]);
+      cEm4e::setDelay(em4e, *v0, v0[1]);
     }
     v0 += 2;
     ++v1;
   }
   while ( (int)v0 < (int)dword_81EC78 );
 }
-// 81EC4C: using guessed type float flt_81EC4C;
-// 81EC78: using guessed type uint32_t dword_81EC78[2];
 
 //======================================================================
 // uses_cRoomData_getRoomSavePtr_3BA5A0
@@ -2264,13 +2227,13 @@ void R513_setSnipePositions_3BA490()
 // name: GUESS (was unnamed in the original listing)
 // called by: R513_spawnEnemies_3BA800
 //======================================================================
-uint32_t *__cdecl uses_cRoomData_getRoomSavePtr_3BA5A0(int a1)
+uint32_t *uses_cRoomData_getRoomSavePtr_3BA5A0(int a1)
 {
-  int i; // ebx
-  int v2; // esi
-  uint16_t curRoomId_4FAC; // di
-  uint32_t *result; // eax
-  _DWORD v5[6]; // [esp+Ch] [ebp-1Ch]
+  int i;
+  int v2;
+  uint16_t curRoomId;
+  uint32_t *result;
+  uint32_t v5[6];
 
   v5[0] = 0xF;
   v5[1] = 0x10;
@@ -2281,7 +2244,7 @@ uint32_t *__cdecl uses_cRoomData_getRoomSavePtr_3BA5A0(int a1)
   for ( i = 0; i < 6; ++i )
   {
     v2 = v5[i];
-    curRoomId_4FAC = pG->curRoomId_4FAC;
+    curRoomId = pG->curRoomId_4FAC;
     if ( (a1 & 1) != 0 )
     {
       if ( v2 >= 0x20 )
@@ -2289,7 +2252,7 @@ uint32_t *__cdecl uses_cRoomData_getRoomSavePtr_3BA5A0(int a1)
         OSReport("HALT %s(%d)\n", "c:\\dev\\bio4_pc\\project\\bio4pc\\src\\flag_rsf.h", 0x11);
         MEMORY[0x11111111] = 0;
       }
-      result = &cRoomData::getRoomSavePtr(&RoomData, curRoomId_4FAC)->save_flg_4[(unsigned int)v2 >> 5];
+      result = &cRoomData::getRoomSavePtr(&RoomData, curRoomId)->save_flg_4[(uint32_t)v2 >> 5];
       *result |= 0x80000000 >> (v2 & 0x1F);
     }
     else
@@ -2299,7 +2262,7 @@ uint32_t *__cdecl uses_cRoomData_getRoomSavePtr_3BA5A0(int a1)
         OSReport("HALT %s(%d)\n", "c:\\dev\\bio4_pc\\project\\bio4pc\\src\\flag_rsf.h", 0x15);
         MEMORY[0x11111111] = 0;
       }
-      result = &cRoomData::getRoomSavePtr(&RoomData, curRoomId_4FAC)->save_flg_4[(unsigned int)v2 >> 5];
+      result = &cRoomData::getRoomSavePtr(&RoomData, curRoomId)->save_flg_4[(uint32_t)v2 >> 5];
       *result &= ~(0x80000000 >> (v2 & 0x1F));
     }
     a1 >>= 1;
@@ -2313,13 +2276,13 @@ uint32_t *__cdecl uses_cRoomData_getRoomSavePtr_3BA5A0(int a1)
 // 1.1.0 FO: 0x003BAC10 | RVA: 0x003BB810 | VA: 0x007BB810 | code: same
 // called by: R513Init
 //======================================================================
-void __cdecl R516_CheckRoomFlags(int a1)
+void R516_CheckRoomFlags(int a1)
 {
-  int flagIndex; // ebx
-  int flagID; // esi
-  uint16_t curRoomId_4FAC; // di
-  int v4; // [esp+10h] [ebp-20h]
-  _DWORD flagIDs[6]; // [esp+14h] [ebp-1Ch]
+  int flagIndex;
+  int flagID;
+  uint16_t curRoomId;
+  int __rol4__Ret;
+  uint32_t flagIDs[6];
 
   flagIDs[0] = 0xF;
   flagIDs[1] = 0x10;
@@ -2327,23 +2290,23 @@ void __cdecl R516_CheckRoomFlags(int a1)
   flagIDs[3] = 0x12;
   flagIDs[4] = 0x13;
   flagIDs[5] = 0x14;
-  *(_DWORD *)a1 = 0;
+  *(uint32_t *)a1 = 0;
   flagIndex = 0;
-  v4 = 1;
+  __rol4__Ret = 1;
   do
   {
     flagID = flagIDs[flagIndex];
-    curRoomId_4FAC = pG->curRoomId_4FAC;
+    curRoomId = pG->curRoomId_4FAC;
     if ( flagID >= 0x20 )
     {
       OSReport("HALT %s(%d)\n", "c:\\dev\\bio4_pc\\project\\bio4pc\\src\\flag_rsf.h", 0x19);
       MEMORY[0x11111111] = 0;
     }
     if ( ((0x80000000 >> (flagID & 0x1F))
-        & cRoomData::getRoomSavePtr(&RoomData, curRoomId_4FAC)->save_flg_4[(unsigned int)flagID >> 5]) != 0 )
-      *(_DWORD *)a1 |= v4;
+        & cRoomData::getRoomSavePtr(&RoomData, curRoomId)->save_flg_4[(uint32_t)flagID >> 5]) != 0 )
+      *(uint32_t *)a1 |= __rol4__Ret;
     ++flagIndex;
-    v4 = __ROL4__(v4, 1);
+    __rol4__Ret = __ROL4__(__rol4__Ret, 1);
   }
   while ( flagIndex < 6 );
 }
@@ -2355,25 +2318,25 @@ void __cdecl R516_CheckRoomFlags(int a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: R513_setPosAng_3BDBC0
 //======================================================================
-void __cdecl R513_spawnEnemies_3BA800()
+void R513_spawnEnemies_3BA800()
 {
-  bool v0; // cc
-  signed int v1; // esi
-  R513_WORK_mb *v2; // ecx
-  int v3; // eax
-  int v4; // edi
-  int v5; // ebx
-  int v6; // esi
-  cEm *v7; // eax
-  int v8; // esi
-  cEm *Ptr; // eax
-  R513_WORK_mb *v10; // eax
-  signed int v11; // [esp+0h] [ebp-2Ch]
-  int v12; // [esp+4h] [ebp-28h]
-  _DWORD v13[4]; // [esp+8h] [ebp-24h]
-  _DWORD v14[4]; // [esp+18h] [ebp-14h]
+  bool flag;
+  int v1;
+  R513_WORK_mb *r513Work;
+  int v3;
+  int v4;
+  int v5;
+  int v6;
+  cEm *em;
+  int v8;
+  cEm *Ptr;
+  R513_WORK_mb *r513Work2;
+  int v11;
+  int v12;
+  uint32_t v13[4];
+  uint32_t v14[4];
 
-  v0 = g_R513_work->field_3B4 < 0x32;
+  flag = g_R513_work->field_3B4 < 0x32;
   v14[0] = 0x33;
   v14[1] = 0x34;
   v14[2] = 0x35;
@@ -2382,45 +2345,45 @@ void __cdecl R513_spawnEnemies_3BA800()
   v13[1] = 0x91;
   v13[2] = 0x92;
   v13[3] = 0x97;
-  if ( v0 )
+  if ( flag )
   {
     v1 = SceCountEmAlive(0x10, 0x20);
     v11 = v1;
     if ( v1 < 4 )
     {
-      v2 = g_R513_work;
+      r513Work = g_R513_work;
       v3 = dword_87BE68;
       v4 = 0;
       v12 = 0;
       do
       {
-        if ( !cEmWrap::isAlive(&v2->EmWrap_0[v14[v3]]) )
+        if ( !cEmWrap::isAlive(&r513Work->EmWrap_0[v14[v3]]) )
         {
           v5 = v13[dword_87BE68];
           v6 = v14[dword_87BE68];
-          v7 = EmSetEvent(&pG->Em_list_5410[v5]);
-          if ( v7 == errEm )
+          em = EmSetEvent(&pG->Em_list_5410[v5]);
+          if ( em == errEm )
           {
             cLog::err_nullsubver(0, 0, "R513EmSetSub : EmSetEvent error");
           }
           else
           {
-            v7->emListIndex_3A0 = v5;
+            em->emListIndex_3A0 = v5;
             v8 = v6;
-            cEmWrap::setPtr_0(&g_R513_work->EmWrap_0[v8], v7, 1);
+            cEmWrap::setPtr_0(&g_R513_work->EmWrap_0[v8], em, 1);
             cEmWrap::setFlag(&g_R513_work->EmWrap_0[v8], 1);
           }
           cEmWrap::setGoto(&g_R513_work->EmWrap_0[v14[dword_87BE68]], &stru_81EC80[dword_87BE68], 1);
           Ptr = cEmWrap::getPtr(&g_R513_work->EmWrap_0[v14[dword_87BE68]]);
           if ( Ptr )
             Ptr->characterNum_3D8 = 1;
-          v10 = g_R513_work;
+          r513Work2 = g_R513_work;
           ++g_R513_work->field_3B4;
           ++v12;
-          uses_cRoomData_getRoomSavePtr_3BA5A0(v10->field_3B4);
+          uses_cRoomData_getRoomSavePtr_3BA5A0(r513Work2->field_3B4);
           v1 = v11;
         }
-        v2 = g_R513_work;
+        r513Work = g_R513_work;
         if ( g_R513_work->field_3B4 >= 0x32 )
           break;
         if ( v12 >= 4 - v1 )
@@ -2433,7 +2396,6 @@ void __cdecl R513_spawnEnemies_3BA800()
     }
   }
 }
-// 87BE68: using guessed type int dword_87BE68;
 
 //======================================================================
 // R513_spawnEnemies_3BAA50
@@ -2442,26 +2404,26 @@ void __cdecl R513_spawnEnemies_3BA800()
 // name: LIKELY (was unnamed in the original listing)
 // called by: R513_MainBattleManager
 //======================================================================
-void __cdecl R513_spawnEnemies_3BAA50()
+void R513_spawnEnemies_3BAA50()
 {
-  bool v0; // cc
-  int v1; // edi
-  int v2; // ebx
-  int i; // esi
-  R513_WORK_mb *v4; // ecx
-  int v5; // eax
-  int v6; // ebx
-  int v7; // esi
-  cEm *v8; // eax
-  int v9; // esi
-  cEmWrap *v10; // ecx
-  cEm *Ptr; // eax
-  int v12; // [esp+0h] [ebp-2Ch]
-  int v13; // [esp+4h] [ebp-28h]
-  _DWORD v14[4]; // [esp+8h] [ebp-24h]
-  _DWORD v15[4]; // [esp+18h] [ebp-14h]
+  bool flag;
+  int v1;
+  int v2;
+  int i;
+  R513_WORK_mb *r513Work;
+  int v5;
+  int v6;
+  int v7;
+  cEm *em;
+  int v9;
+  cEmWrap *p_EmWrap;
+  cEm *Ptr;
+  int v12;
+  int v13;
+  uint32_t v14[4];
+  uint32_t v15[4];
 
-  v0 = g_R513_work->field_3B8 < 0x32;
+  flag = g_R513_work->field_3B8 < 0x32;
   v15[0] = 0x36;
   v15[1] = 0x37;
   v15[2] = 0x38;
@@ -2470,7 +2432,7 @@ void __cdecl R513_spawnEnemies_3BAA50()
   v14[1] = 0x94;
   v14[2] = 0x95;
   v14[3] = 0x96;
-  if ( v0 )
+  if ( flag )
   {
     v1 = 0;
     v2 = 0;
@@ -2482,42 +2444,42 @@ void __cdecl R513_spawnEnemies_3BAA50()
     v12 = v2;
     if ( v2 < 4 )
     {
-      v4 = g_R513_work;
+      r513Work = g_R513_work;
       v5 = dword_87BE6C;
       v13 = 0;
       do
       {
-        if ( cEmWrap::isAlive(&v4->EmWrap_0[v15[v5]]) )
+        if ( cEmWrap::isAlive(&r513Work->EmWrap_0[v15[v5]]) )
         {
-          v4 = g_R513_work;
+          r513Work = g_R513_work;
         }
         else
         {
           v6 = v14[dword_87BE6C];
           v7 = v15[dword_87BE6C];
-          v8 = EmSetEvent(&pG->Em_list_5410[v6]);
-          if ( v8 == errEm )
+          em = EmSetEvent(&pG->Em_list_5410[v6]);
+          if ( em == errEm )
           {
             cLog::err_nullsubver(0, 0, "R513EmSetSub : EmSetEvent error");
           }
           else
           {
             v9 = v7;
-            v10 = &g_R513_work->EmWrap_0[v9];
-            v8->emListIndex_3A0 = v6;
-            cEmWrap::setPtr_0(v10, v8, 1);
+            p_EmWrap = &g_R513_work->EmWrap_0[v9];
+            em->emListIndex_3A0 = v6;
+            cEmWrap::setPtr_0(p_EmWrap, em, 1);
             cEmWrap::setFlag(&g_R513_work->EmWrap_0[v9], 1);
           }
           cEmWrap::setGoto(&g_R513_work->EmWrap_0[v15[dword_87BE6C]], &stru_81ECBC[dword_87BE6C], 1);
           Ptr = cEmWrap::getPtr(&g_R513_work->EmWrap_0[v15[dword_87BE6C]]);
           if ( Ptr )
             Ptr->characterNum_3D8 = 1;
-          v4 = g_R513_work;
+          r513Work = g_R513_work;
           ++v13;
           ++g_R513_work->field_3B8;
           v2 = v12;
         }
-        if ( v4->field_3B8 >= 0x32 )
+        if ( r513Work->field_3B8 >= 0x32 )
           break;
         if ( v13 >= 4 - v2 )
           break;
@@ -2529,7 +2491,6 @@ void __cdecl R513_spawnEnemies_3BAA50()
     }
   }
 }
-// 87BE6C: using guessed type int dword_87BE6C;
 
 //======================================================================
 // R513_destroyEnemies36to39_3BACA0
@@ -2540,10 +2501,10 @@ void __cdecl R513_spawnEnemies_3BAA50()
 //======================================================================
 char R513_destroyEnemies36to39_3BACA0()
 {
-  int i; // edi
-  int v1; // esi
-  char result; // al
-  _DWORD v3[4]; // [esp+8h] [ebp-14h]
+  int i;
+  int v1;
+  char result;
+  uint32_t v3[4];
 
   v3[0] = 0x36;
   v3[1] = 0x37;
@@ -2568,28 +2529,28 @@ char R513_destroyEnemies36to39_3BACA0()
 //======================================================================
 void R513_cameraCut_3BAD30()
 {
-  cEm4e *Ptr; // esi
-  cParts *PartsPtr; // eax
-  double v2; // st7
-  GLOBAL_WK *v3; // ecx
-  cParts *v4; // edi
-  double v5; // st7
-  _DWORD *v6; // eax
-  int v7; // ecx
-  float *v8; // edi
-  _DWORD *pFile_380; // eax
-  int v10; // edx
-  float a3; // [esp+0h] [ebp-58h]
-  float scale; // [esp+4h] [ebp-54h]
-  cEsp *ppEsp; // [esp+10h] [ebp-48h] BYREF
-  float v14; // [esp+14h] [ebp-44h]
-  float v15; // [esp+18h] [ebp-40h]
-  float v16; // [esp+1Ch] [ebp-3Ch]
-  float v17; // [esp+20h] [ebp-38h]
-  Vec a2; // [esp+24h] [ebp-34h] BYREF
-  Vec a; // [esp+30h] [ebp-28h] BYREF
-  Vec v; // [esp+3Ch] [ebp-1Ch] BYREF
-  Vec b; // [esp+48h] [ebp-10h] BYREF
+  cEm4e *Ptr;
+  cParts *PartsPtr;
+  double v2;
+  GLOBAL_WK *game;
+  cParts *part;
+  double v5;
+  uint32_t *pFile;
+  int v7;
+  float *v8;
+  uint32_t *pFile2;
+  int v10;
+  float limitAngleRet;
+  float scale;
+  cEsp *ppEsp;
+  float v14;
+  float scale2;
+  float v16;
+  float v17;
+  Vec vec2;
+  Vec a;
+  Vec v;
+  Vec b;
 
   Ptr = (cEm4e *)cEmWrap::getPtr(&g_R513_work->EmWrap_0[g_R513_work->field_381]);
   if ( Ptr )
@@ -2609,26 +2570,26 @@ void R513_cameraCut_3BAD30()
       default:
         return;
     }
-    a2.x = -15680.0;
-    a2.y = -5800.0;
-    a2.z = -12830.0;
+    vec2.x = -15680.0;
+    vec2.y = -5800.0;
+    vec2.z = -12830.0;
     v16 = 0.0;
     PartsPtr = cModel::getPartsPtr(Ptr, 4);
     v2 = 0.0;
-    v3 = pG;
-    v4 = PartsPtr;
+    game = pG;
+    part = PartsPtr;
     while ( 1 )
     {
       v14 = v2;
       if ( v14 >= 10.0 )
         break;
-      v17 = v3->deltaTime_70 * 0.1963495463132858;
+      v17 = game->deltaTime_70 * 0.1963495463132858;
       scale = v17;
-      v17 = Ptr->ang_A0.y + v4->ang_A0.y;
-      a3 = LIMIT_ANGLE(v17);
-      v17 = Muku(&Ptr->pos_94, &a2, a3, scale);
-      v15 = v17 + v4->ang_A0.y;
-      v4->ang_A0.y = LIMIT_ANGLE(v15);
+      v17 = Ptr->ang_A0.y + part->ang_A0.y;
+      limitAngleRet = LIMIT_ANGLE(v17);
+      v17 = Muku(&Ptr->pos_94, &vec2, limitAngleRet, scale);
+      scale2 = v17 + part->ang_A0.y;
+      part->ang_A0.y = LIMIT_ANGLE(scale2);
       SceSleep(1u);
       v5 = v17;
       if ( v17 < 0.0 )
@@ -2636,7 +2597,7 @@ void R513_cameraCut_3BAD30()
       v17 = v5;
       if ( flt_81E904 > (double)v17 )
         break;
-      v3 = pG;
+      game = pG;
       v2 = pG->deltaTime_70 + v14;
     }
     while ( !CameraControl::IsMotionEnd(&CamCtrl) )
@@ -2645,20 +2606,20 @@ void R513_cameraCut_3BAD30()
       {
         if ( v16 < 20.0 )
         {
-          pFile_380 = Ptr->pFile_380;
-          v10 = pFile_380[0x14];
+          pFile2 = Ptr->pFile_380;
+          v10 = pFile2[0x14];
           v16 = 0.0;
-          cEm4e::setMotionNo(Ptr, (uint16_t *)((char *)pFile_380 + v10));
+          cEm4e::setMotionNo(Ptr, (uint16_t *)((char *)pFile2 + v10));
           EstSet_0(Ptr, 0xFFFFFFFF, 0, 0, 0x36u, 0, ESP_CORE_FLAG_NO_SUSPEND, 0, 0, 0);
           SndCall(6u, 4u, &Ptr->pos_94, 0, 0, 0);
         }
       }
       else if ( v16 < 3.0 )
       {
-        v6 = Ptr->pFile_380;
-        v7 = v6[0xF];
+        pFile = Ptr->pFile_380;
+        v7 = pFile[0xF];
         v16 = 0.0;
-        cEm4e::setMotionNo(Ptr, (uint16_t *)((char *)v6 + v7));
+        cEm4e::setMotionNo(Ptr, (uint16_t *)((char *)pFile + v7));
         EstSet_0(Ptr, 0xFFFFFFFF, 0, 0, 0x35u, 0, ESP_CORE_FLAG_NO_SUSPEND, 0, 0, 0);
         SndCall(6u, 9u, &Ptr->pos_94, 0, 0, 0);
         if ( EspEstSetSelect(0x35u, 3u, 0, &ppEsp, 0) )
@@ -2673,8 +2634,8 @@ void R513_cameraCut_3BAD30()
           PSMTXMultVec((const float (*)[4])v8, &b, &b);
           PSMTXMultVec((const float (*)[4])v8, &a, &a);
           PSVECSubtract(&a, &b, &v);
-          v15 = 3000.0 / PSVECMag(&v);
-          PSVECScale(&v, &v, v15);
+          scale2 = 3000.0 / PSVECMag(&v);
+          PSVECScale(&v, &v, scale2);
           ppEsp->m_Pos_34 = b;
           ppEsp->m_Speed_40 = v;
           ppEsp->m_Eff_core_4.Core_flg_0 |= 1u;
@@ -2688,7 +2649,6 @@ void R513_cameraCut_3BAD30()
     SceSleep(0xAu);
   }
 }
-// 81E904: using guessed type float flt_81E904;
 
 //======================================================================
 // R513_BossDefeatSequence
@@ -2696,18 +2656,18 @@ void R513_cameraCut_3BAD30()
 // 1.1.0 FO: 0x003BB6C0 | RVA: 0x003BC2C0 | VA: 0x007BC2C0 | code: same
 // called by: R513_BossFallAnimationSequence
 //======================================================================
-void __cdecl R513_BossDefeatSequence()
+void R513_BossDefeatSequence()
 {
-  cEm4e *boss4ePtr; // eax
-  cEm4e *boss4eInstance; // esi
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  cPlayer *playerPtr; // esi
-  cObjScr *ObjPtr; // eax
-  cObjScr *v5; // eax
-  cObjScr *v6; // eax
-  cObjScr *v7; // eax
-  R513_WORK_mb *v8; // ecx
-  Vec newPosition; // [esp+8h] [ebp-10h] BYREF
+  cEm4e *boss4ePtr;
+  cEm4e *boss4eInstance;
+  ROOM_SAVE_DATA *RoomSavePtr;
+  cPlayer *playerPtr;
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  cObjScr *scrObj2;
+  cObjScr *scrObj3;
+  R513_WORK_mb *r513Work;
+  Vec newPosition;
 
   CameraControl::Comeback(&CamCtrl, 0);
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x1000000) == 0 )
@@ -2746,14 +2706,14 @@ void __cdecl R513_BossDefeatSequence()
   pG->Flags_STATUS_2_5024[0] &= ~STA_ESP_COMPULSION_NOSUSPEND;
   ObjPtr = SmdGetObjPtr(0xA1);
   ObjPtr->be_flag_4 &= ~2u;
-  v5 = SmdGetObjPtr(0x9F);
-  v5->be_flag_4 &= ~2u;
-  v6 = SmdGetObjPtr(0xA5);
-  v6->be_flag_4 &= ~2u;
-  v7 = SmdGetObjPtr(0xA7);
-  v8 = g_R513_work;
-  v7->be_flag_4 &= ~2u;
-  cObjBattery::setBreak(v8->ObjBattery_344[0]);
+  scrObj = SmdGetObjPtr(0x9F);
+  scrObj->be_flag_4 &= ~2u;
+  scrObj2 = SmdGetObjPtr(0xA5);
+  scrObj2->be_flag_4 &= ~2u;
+  scrObj3 = SmdGetObjPtr(0xA7);
+  r513Work = g_R513_work;
+  scrObj3->be_flag_4 &= ~2u;
+  cObjBattery::setBreak(r513Work->ObjBattery_344[0]);
   EffectEspDelete(ESP_CORE_FLAG_NO_SUSPEND, 6u, 0, 0);
   EffectEspgenDelete(ESP_CORE_FLAG_NO_SUSPEND, 6u, 0);
   EffectEfmDelete(ESP_CORE_FLAG_NO_SUSPEND, 6u, 0);
@@ -2772,23 +2732,23 @@ void __cdecl R513_BossDefeatSequence()
 // 1.1.0 FO: 0x003BB970 | RVA: 0x003BC570 | VA: 0x007BC570 | code: same
 // address taken by: R513_removeEnemies_3BDE40
 //======================================================================
-void __cdecl R513_BossFallAnimationSequence()
+void R513_BossFallAnimationSequence()
 {
-  ROOM_SAVE_DATA *roomSavePtr; // eax
-  cPlayer *playerPtr; // esi
-  double i; // st7
-  cParts *PartsPtr; // eax
-  cObjScr *ObjPtr; // eax
-  cObjScr *v5; // eax
-  cObjScr *v6; // eax
-  cObjScr *v7; // eax
-  double j; // st7
-  double v9; // st7
-  float v10; // [esp+8h] [ebp-18h]
-  float v11; // [esp+8h] [ebp-18h]
-  float v12; // [esp+Ch] [ebp-14h]
-  float v13; // [esp+Ch] [ebp-14h]
-  Vec newPosition; // [esp+10h] [ebp-10h] BYREF
+  ROOM_SAVE_DATA *roomSavePtr;
+  cPlayer *playerPtr;
+  double i;
+  cParts *PartsPtr;
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  cObjScr *scrObj2;
+  cObjScr *scrObj3;
+  double j;
+  double v9;
+  float v10;
+  float deltaTime;
+  float i2;
+  float j2;
+  Vec newPosition;
 
   SceEventStart(0);
   SceSetEventCancel(1, R513_BossDefeatSequence, 0, 0xFFFFFFFF, 1);
@@ -2810,19 +2770,19 @@ void __cdecl R513_BossFallAnimationSequence()
   playerPtr->setNoSuspend(playerPtr, 1);
   cPlayer::motionSet(
     playerPtr,
-    *(unsigned __int16 **)playerPtr->m_MotTbl_46C,
-    *((unsigned __int16 **)playerPtr->m_MotTbl_46C + 1),
-    *((unsigned __int16 **)playerPtr->m_MotTbl_46C + 0x5F),
-    *((unsigned __int16 **)playerPtr->m_MotTbl_46C + 0x60),
+    *(uint16_t **)playerPtr->m_MotTbl_46C,
+    *((uint16_t **)playerPtr->m_MotTbl_46C + 1),
+    *((uint16_t **)playerPtr->m_MotTbl_46C + 0x5F),
+    *((uint16_t **)playerPtr->m_MotTbl_46C + 0x60),
     0,
     0,
     (MOTION_FLAGS_mb)0);
   CameraControl::Comeback(&CamCtrl, 0);
   CameraControl::CutCall(&CamCtrl, 0x21);
-  for ( i = 0.0; ; i = pG->deltaTime_70 + v12 )
+  for ( i = 0.0; ; i = pG->deltaTime_70 + i2 )
   {
-    v12 = i;
-    if ( v12 >= 20.0 )
+    i2 = i;
+    if ( i2 >= 20.0 )
       break;
     SceSleep(1u);
   }
@@ -2839,33 +2799,33 @@ void __cdecl R513_BossFallAnimationSequence()
   SndCall(1u, 0x11u, &PartsPtr->world_70, 0, 0, playerPtr);
   ObjPtr = SmdGetObjPtr(0xA1);
   ObjPtr->be_flag_4 &= ~2u;
-  v5 = SmdGetObjPtr(0x9F);
-  v5->be_flag_4 &= ~2u;
-  v6 = SmdGetObjPtr(0xA5);
-  v6->be_flag_4 &= ~2u;
-  v7 = SmdGetObjPtr(0xA7);
-  v7->be_flag_4 &= ~2u;
+  scrObj = SmdGetObjPtr(0x9F);
+  scrObj->be_flag_4 &= ~2u;
+  scrObj2 = SmdGetObjPtr(0xA5);
+  scrObj2->be_flag_4 &= ~2u;
+  scrObj3 = SmdGetObjPtr(0xA7);
+  scrObj3->be_flag_4 &= ~2u;
   EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 0xEu, ESP_CORE_FLAG_NO_SUSPEND, 6u, 0, 0);
   SndCall(6u, 0x13u, 0, 0, 0, 0);
   SeAtSetOnOff(3u, 1u);
-  for ( j = 0.0; ; j = pG->deltaTime_70 + v13 )
+  for ( j = 0.0; ; j = pG->deltaTime_70 + j2 )
   {
-    v13 = j;
-    v9 = v13;
-    if ( v13 >= 20.0 )
+    j2 = j;
+    v9 = j2;
+    if ( j2 >= 20.0 )
       break;
     if ( playerPtr->Motion_1D8.Seq_frame_B8 > 11.7 && playerPtr->Motion_1D8.Seq_frame_B8 < 12.3 )
     {
       EstSet_0(0, 0xFFFFFFFF, &playerPtr->pos_94, 0, 3u, 0x13u, ESP_CORE_FLAG_NONE, 0, 0, 0);
       SndCall(5u, 5u, &playerPtr->pos_94, 0, 0, playerPtr);
-      v9 = v13;
+      v9 = j2;
     }
     playerPtr->pos_94.y = playerPtr->pos_94.y - pG->deltaTime_70 * 40.0;
     v10 = pG->deltaTime_70 + 15.0;
     if ( v10 > v9 )
     {
-      v11 = 15.0 - pG->deltaTime_70;
-      if ( v11 < v9 )
+      deltaTime = 15.0 - pG->deltaTime_70;
+      if ( deltaTime < v9 )
         SndCall(1u, 0x49u, &playerPtr->pos_94, 0, 0, playerPtr);
     }
     SceSleep(1u);
@@ -2884,9 +2844,9 @@ void __cdecl R513_BossFallAnimationSequence()
 // name: LIKELY (was unnamed in the original listing)
 // address taken by: R513_endEvent_3BCF00
 //======================================================================
-void __cdecl R513_waitItem33_enableTrigger_3BB890()
+void R513_waitItem33_enableTrigger_3BB890()
 {
-  while ( !cItemMgr::num_0(&ItemMgr, 0x33u) )
+  while ( !cItemMgr::num_0(&ItemMgr, ITEM_R513_KEY_0B) )
     SceSleep(1u);
   SceAtSetEnable(0x1Cu, 1);
   pG->Flags_SCENARIO_6_52E4[0] |= SCF_c4;
@@ -2901,7 +2861,7 @@ void __cdecl R513_waitItem33_enableTrigger_3BB890()
 //======================================================================
 uint32_t noxref_3BCA10()
 {
-  uint32_t result; // eax
+  uint32_t result;
 
   result = SndCall(6u, 0x18u, 0, 0, 0, 0);
   g_R513_work->SndHandleId_3A0 = result;
@@ -2917,10 +2877,10 @@ uint32_t noxref_3BCA10()
 //======================================================================
 cObjScr *R513_toggleSoundArea_3BB920()
 {
-  int i; // edi
-  int v1; // esi
-  cObjScr *ObjPtr; // eax
-  cObjScr *result; // eax
+  int i;
+  int v1;
+  cObjScr *ObjPtr;
+  cObjScr *result;
 
   SeAtSetOnOff(0, 1u);
   SeAtSetOnOff(1u, 1u);
@@ -2931,7 +2891,7 @@ cObjScr *R513_toggleSoundArea_3BB920()
     if ( v1 )
     {
       MotionPlay(*(cModel **)((char *)&g_R513_work->EmWrap_0[0].m_pEm_0 + i));
-      *(_WORD *)(v1 + 0x218) &= ~2u;
+      *(uint16_t *)(v1 + 0x218) &= ~2u;
     }
   }
   SmdGetObjPtr(0x40)->pModelInfo_15C->texanm_info_E8.flg_0 = 1;
@@ -2955,137 +2915,137 @@ cObjScr *R513_toggleSoundArea_3BB920()
 // name: GUESS (was unnamed in the original listing)
 // address taken by: R513_startEvent_3BE1F0
 //======================================================================
-void __cdecl R513_spawnEnemies_3BBA20()
+void R513_spawnEnemies_3BBA20()
 {
-  cEm *v0; // eax
-  cEmWrap *v1; // ecx
-  cEm *v2; // eax
-  cEmWrap *v3; // ecx
-  cEm *v4; // eax
-  cEmWrap *v5; // ecx
-  cEm *v6; // eax
-  cEmWrap *v7; // ecx
-  cEm *v8; // eax
-  cEmWrap *v9; // ecx
-  cEm *v10; // eax
-  cEmWrap *v11; // ecx
-  cEm *v12; // eax
-  cEmWrap *v13; // ecx
-  Vec v14; // [esp+0h] [ebp-10h] BYREF
+  cEm *em;
+  cEmWrap *p_EmWrap;
+  cEm *em2;
+  cEmWrap *p_EmWrap2;
+  cEm *em3;
+  cEmWrap *p_EmWrap3;
+  cEm *em4;
+  cEmWrap *p_EmWrap4;
+  cEm *em5;
+  cEmWrap *p_EmWrap5;
+  cEm *em6;
+  cEmWrap *p_EmWrap6;
+  cEm *em7;
+  cEmWrap *p_EmWrap7;
+  Vec vec2;
 
-  v14.x = 14800.0;
-  v14.y = -11000.0;
-  v14.z = -3040.0;
-  v0 = EmSetEvent(&pG->Em_list_5410[0x62]);
-  if ( v0 == errEm )
+  vec2.x = 14800.0;
+  vec2.y = -11000.0;
+  vec2.z = -3040.0;
+  em = EmSetEvent(&pG->Em_list_5410[0x62]);
+  if ( em == errEm )
   {
     cLog::err_nullsubver(0, 0, "R513EmSetSub : EmSetEvent error");
   }
   else
   {
-    v1 = &g_R513_work->EmWrap_0[5];
-    v0->emListIndex_3A0 = 0x62;
-    cEmWrap::setPtr_0(v1, v0, 1);
+    p_EmWrap = &g_R513_work->EmWrap_0[5];
+    em->emListIndex_3A0 = 0x62;
+    cEmWrap::setPtr_0(p_EmWrap, em, 1);
     cEmWrap::setFlag(&g_R513_work->EmWrap_0[5], 1);
     cEmWrap::setFindPL(&g_R513_work->EmWrap_0[5]);
   }
   cEmWrap::setNoSuspend(&g_R513_work->EmWrap_0[5], 1u);
-  cEmWrap::setGoto(&g_R513_work->EmWrap_0[5], &v14, 0xC);
+  cEmWrap::setGoto(&g_R513_work->EmWrap_0[5], &vec2, 0xC);
   SceSleep(1u);
-  v2 = EmSetEvent(&pG->Em_list_5410[0x63]);
-  if ( v2 == errEm )
+  em2 = EmSetEvent(&pG->Em_list_5410[0x63]);
+  if ( em2 == errEm )
   {
     cLog::err_nullsubver(0, 0, "R513EmSetSub : EmSetEvent error");
   }
   else
   {
-    v3 = &g_R513_work->EmWrap_0[6];
-    v2->emListIndex_3A0 = 0x63;
-    cEmWrap::setPtr_0(v3, v2, 1);
+    p_EmWrap2 = &g_R513_work->EmWrap_0[6];
+    em2->emListIndex_3A0 = 0x63;
+    cEmWrap::setPtr_0(p_EmWrap2, em2, 1);
     cEmWrap::setFlag(&g_R513_work->EmWrap_0[6], 1);
   }
   cEmWrap::setNoSuspend(&g_R513_work->EmWrap_0[6], 1u);
-  cEmWrap::setGoto(&g_R513_work->EmWrap_0[6], &v14, 0xC);
+  cEmWrap::setGoto(&g_R513_work->EmWrap_0[6], &vec2, 0xC);
   SceSleep(1u);
-  v4 = EmSetEvent(&pG->Em_list_5410[0x64]);
-  if ( v4 == errEm )
+  em3 = EmSetEvent(&pG->Em_list_5410[0x64]);
+  if ( em3 == errEm )
   {
     cLog::err_nullsubver(0, 0, "R513EmSetSub : EmSetEvent error");
   }
   else
   {
-    v5 = &g_R513_work->EmWrap_0[7];
-    v4->emListIndex_3A0 = 0x64;
-    cEmWrap::setPtr_0(v5, v4, 1);
+    p_EmWrap3 = &g_R513_work->EmWrap_0[7];
+    em3->emListIndex_3A0 = 0x64;
+    cEmWrap::setPtr_0(p_EmWrap3, em3, 1);
     cEmWrap::setFlag(&g_R513_work->EmWrap_0[7], 1);
     cEmWrap::setFindPL(&g_R513_work->EmWrap_0[7]);
   }
   cEmWrap::setNoSuspend(&g_R513_work->EmWrap_0[7], 1u);
-  cEmWrap::setGoto(&g_R513_work->EmWrap_0[7], &v14, 0xC);
+  cEmWrap::setGoto(&g_R513_work->EmWrap_0[7], &vec2, 0xC);
   SceSleep(1u);
-  v6 = EmSetEvent(&pG->Em_list_5410[0x65]);
-  if ( v6 == errEm )
+  em4 = EmSetEvent(&pG->Em_list_5410[0x65]);
+  if ( em4 == errEm )
   {
     cLog::err_nullsubver(0, 0, "R513EmSetSub : EmSetEvent error");
   }
   else
   {
-    v7 = &g_R513_work->EmWrap_0[8];
-    v6->emListIndex_3A0 = 0x65;
-    cEmWrap::setPtr_0(v7, v6, 1);
+    p_EmWrap4 = &g_R513_work->EmWrap_0[8];
+    em4->emListIndex_3A0 = 0x65;
+    cEmWrap::setPtr_0(p_EmWrap4, em4, 1);
     cEmWrap::setFlag(&g_R513_work->EmWrap_0[8], 1);
     cEmWrap::setFindPL(&g_R513_work->EmWrap_0[8]);
   }
   cEmWrap::setNoSuspend(&g_R513_work->EmWrap_0[8], 1u);
-  cEmWrap::setGoto(&g_R513_work->EmWrap_0[8], &v14, 0xC);
+  cEmWrap::setGoto(&g_R513_work->EmWrap_0[8], &vec2, 0xC);
   SceSleep(1u);
-  v8 = EmSetEvent(&pG->Em_list_5410[0x66]);
-  if ( v8 == errEm )
+  em5 = EmSetEvent(&pG->Em_list_5410[0x66]);
+  if ( em5 == errEm )
   {
     cLog::err_nullsubver(0, 0, "R513EmSetSub : EmSetEvent error");
   }
   else
   {
-    v9 = &g_R513_work->EmWrap_0[9];
-    v8->emListIndex_3A0 = 0x66;
-    cEmWrap::setPtr_0(v9, v8, 1);
+    p_EmWrap5 = &g_R513_work->EmWrap_0[9];
+    em5->emListIndex_3A0 = 0x66;
+    cEmWrap::setPtr_0(p_EmWrap5, em5, 1);
     cEmWrap::setFlag(&g_R513_work->EmWrap_0[9], 1);
     cEmWrap::setFindPL(&g_R513_work->EmWrap_0[9]);
   }
   cEmWrap::setNoSuspend(&g_R513_work->EmWrap_0[9], 1u);
-  cEmWrap::setGoto(&g_R513_work->EmWrap_0[9], &v14, 0xC);
+  cEmWrap::setGoto(&g_R513_work->EmWrap_0[9], &vec2, 0xC);
   SceSleep(1u);
-  v10 = EmSetEvent(&pG->Em_list_5410[0x67]);
-  if ( v10 == errEm )
+  em6 = EmSetEvent(&pG->Em_list_5410[0x67]);
+  if ( em6 == errEm )
   {
     cLog::err_nullsubver(0, 0, "R513EmSetSub : EmSetEvent error");
   }
   else
   {
-    v11 = &g_R513_work->EmWrap_0[0xA];
-    v10->emListIndex_3A0 = 0x67;
-    cEmWrap::setPtr_0(v11, v10, 1);
+    p_EmWrap6 = &g_R513_work->EmWrap_0[0xA];
+    em6->emListIndex_3A0 = 0x67;
+    cEmWrap::setPtr_0(p_EmWrap6, em6, 1);
     cEmWrap::setFlag(&g_R513_work->EmWrap_0[0xA], 1);
     cEmWrap::setFindPL(&g_R513_work->EmWrap_0[0xA]);
   }
   cEmWrap::setNoSuspend(&g_R513_work->EmWrap_0[0xA], 1u);
-  cEmWrap::setGoto(&g_R513_work->EmWrap_0[0xA], &v14, 0xC);
+  cEmWrap::setGoto(&g_R513_work->EmWrap_0[0xA], &vec2, 0xC);
   SceSleep(1u);
-  v12 = EmSetEvent(&pG->Em_list_5410[0x72]);
-  if ( v12 == errEm )
+  em7 = EmSetEvent(&pG->Em_list_5410[0x72]);
+  if ( em7 == errEm )
   {
     cLog::err_nullsubver(0, 0, "R513EmSetSub : EmSetEvent error");
   }
   else
   {
-    v13 = &g_R513_work->EmWrap_0[0x15];
-    v12->emListIndex_3A0 = 0x72;
-    cEmWrap::setPtr_0(v13, v12, 1);
+    p_EmWrap7 = &g_R513_work->EmWrap_0[0x15];
+    em7->emListIndex_3A0 = 0x72;
+    cEmWrap::setPtr_0(p_EmWrap7, em7, 1);
     cEmWrap::setFlag(&g_R513_work->EmWrap_0[0x15], 1);
     cEmWrap::setFindPL(&g_R513_work->EmWrap_0[0x15]);
   }
   cEmWrap::setNoSuspend(&g_R513_work->EmWrap_0[0x15], 1u);
-  cEmWrap::setGoto(&g_R513_work->EmWrap_0[0x15], &v14, 0xC);
+  cEmWrap::setGoto(&g_R513_work->EmWrap_0[0x15], &vec2, 0xC);
   SceSleep(1u);
   SceExit();
 }
@@ -3099,80 +3059,80 @@ void __cdecl R513_spawnEnemies_3BBA20()
 //======================================================================
 void R513_spawnEnemies_3BBF60()
 {
-  cEm *v0; // eax
-  cEmWrap *v1; // ecx
-  cEm *v2; // eax
-  cEmWrap *v3; // ecx
-  cEm *v4; // eax
-  cEmWrap *v5; // ecx
-  cEm *v6; // eax
-  cEmWrap *v7; // ecx
-  cEm *v8; // eax
-  cEmWrap *v9; // ecx
+  cEm *em;
+  cEmWrap *p_EmWrap;
+  cEm *em2;
+  cEmWrap *p_EmWrap2;
+  cEm *em3;
+  cEmWrap *p_EmWrap3;
+  cEm *em4;
+  cEmWrap *p_EmWrap4;
+  cEm *em5;
+  cEmWrap *p_EmWrap5;
 
   SceDestroyEm(0x10, 0x20);
-  v0 = EmSetEvent(&pG->Em_list_5410[0x6B]);
-  if ( v0 == errEm )
+  em = EmSetEvent(&pG->Em_list_5410[0x6B]);
+  if ( em == errEm )
   {
     cLog::err_nullsubver(0, 0, "R513EmSetSub : EmSetEvent error");
   }
   else
   {
-    v1 = &g_R513_work->EmWrap_0[0xE];
-    v0->emListIndex_3A0 = 0x6B;
-    cEmWrap::setPtr_0(v1, v0, 1);
+    p_EmWrap = &g_R513_work->EmWrap_0[0xE];
+    em->emListIndex_3A0 = 0x6B;
+    cEmWrap::setPtr_0(p_EmWrap, em, 1);
     cEmWrap::setFlag(&g_R513_work->EmWrap_0[0xE], 1);
     cEmWrap::setFindPL(&g_R513_work->EmWrap_0[0xE]);
   }
-  v2 = EmSetEvent(&pG->Em_list_5410[0x79]);
-  if ( v2 == errEm )
+  em2 = EmSetEvent(&pG->Em_list_5410[0x79]);
+  if ( em2 == errEm )
   {
     cLog::err_nullsubver(0, 0, "R513EmSetSub : EmSetEvent error");
   }
   else
   {
-    v3 = &g_R513_work->EmWrap_0[0x1C];
-    v2->emListIndex_3A0 = 0x79;
-    cEmWrap::setPtr_0(v3, v2, 1);
+    p_EmWrap2 = &g_R513_work->EmWrap_0[0x1C];
+    em2->emListIndex_3A0 = 0x79;
+    cEmWrap::setPtr_0(p_EmWrap2, em2, 1);
     cEmWrap::setFlag(&g_R513_work->EmWrap_0[0x1C], 1);
     cEmWrap::setFindPL(&g_R513_work->EmWrap_0[0x1C]);
   }
-  v4 = EmSetEvent(&pG->Em_list_5410[0x87]);
-  if ( v4 == errEm )
+  em3 = EmSetEvent(&pG->Em_list_5410[0x87]);
+  if ( em3 == errEm )
   {
     cLog::err_nullsubver(0, 0, "R513EmSetSub : EmSetEvent error");
   }
   else
   {
-    v5 = &g_R513_work->EmWrap_0[0x2A];
-    v4->emListIndex_3A0 = 0x87;
-    cEmWrap::setPtr_0(v5, v4, 1);
+    p_EmWrap3 = &g_R513_work->EmWrap_0[0x2A];
+    em3->emListIndex_3A0 = 0x87;
+    cEmWrap::setPtr_0(p_EmWrap3, em3, 1);
     cEmWrap::setFlag(&g_R513_work->EmWrap_0[0x2A], 1);
     cEmWrap::setFindPL(&g_R513_work->EmWrap_0[0x2A]);
   }
-  v6 = EmSetEvent(&pG->Em_list_5410[0x88]);
-  if ( v6 == errEm )
+  em4 = EmSetEvent(&pG->Em_list_5410[0x88]);
+  if ( em4 == errEm )
   {
     cLog::err_nullsubver(0, 0, "R513EmSetSub : EmSetEvent error");
   }
   else
   {
-    v7 = &g_R513_work->EmWrap_0[0x2B];
-    v6->emListIndex_3A0 = 0x88;
-    cEmWrap::setPtr_0(v7, v6, 1);
+    p_EmWrap4 = &g_R513_work->EmWrap_0[0x2B];
+    em4->emListIndex_3A0 = 0x88;
+    cEmWrap::setPtr_0(p_EmWrap4, em4, 1);
     cEmWrap::setFlag(&g_R513_work->EmWrap_0[0x2B], 1);
     cEmWrap::setFindPL(&g_R513_work->EmWrap_0[0x2B]);
   }
-  v8 = EmSetEvent(&pG->Em_list_5410[0x89]);
-  if ( v8 == errEm )
+  em5 = EmSetEvent(&pG->Em_list_5410[0x89]);
+  if ( em5 == errEm )
   {
     cLog::err_nullsubver(0, 0, "R513EmSetSub : EmSetEvent error");
   }
   else
   {
-    v9 = &g_R513_work->EmWrap_0[0x2C];
-    v8->emListIndex_3A0 = 0x89;
-    cEmWrap::setPtr_0(v9, v8, 1);
+    p_EmWrap5 = &g_R513_work->EmWrap_0[0x2C];
+    em5->emListIndex_3A0 = 0x89;
+    cEmWrap::setPtr_0(p_EmWrap5, em5, 1);
     cEmWrap::setFlag(&g_R513_work->EmWrap_0[0x2C], 1);
     cEmWrap::setFindPL(&g_R513_work->EmWrap_0[0x2C]);
   }
@@ -3185,16 +3145,16 @@ void R513_spawnEnemies_3BBF60()
 // name: LIKELY (was unnamed in the original listing)
 // called by: R513_startEvent_3BE1F0
 //======================================================================
-void __cdecl R513_endEvent_3BC220()
+void R513_endEvent_3BC220()
 {
-  cModel *v0; // eax
+  cModel *model;
 
   R513_SpawnSecondaryEnemies();
   pG->Flags_STATUS_2_5024[0] &= ~STA_ESP_COMPULSION_NOSUSPEND;
-  v0 = SceAtItemModelPtr(0x81u);
-  if ( v0 )
+  model = SceAtItemModelPtr(0x81u);
+  if ( model )
   {
-    v0->setNoSuspend(v0, 0);
+    model->setNoSuspend(model, 0);
     EffectEspDelete(ESP_CORE_FLAG_NONE, g_R513_work->espCoreKind_380, 0, 0);
     EffectEspgenDelete(ESP_CORE_FLAG_NONE, g_R513_work->espCoreKind_380, 0);
     EffectEfmDelete(ESP_CORE_FLAG_NONE, g_R513_work->espCoreKind_380, 0);
@@ -3217,7 +3177,7 @@ void __cdecl R513_endEvent_3BC220()
 // name: LIKELY (was unnamed in the original listing)
 // address taken by: R513_endEvent_3BCF00
 //======================================================================
-void __cdecl R513_removeEnemies_3BC390()
+void R513_removeEnemies_3BC390()
 {
   while ( pPL->pos_94.z <= -2500.0 || pPL->pos_94.y <= 300.0 )
     SceSleep(1u);
@@ -3234,14 +3194,14 @@ void __cdecl R513_removeEnemies_3BC390()
 //======================================================================
 int R513_moveObject_3BC400()
 {
-  int i; // esi
-  cObjScr *ObjPtr; // eax
-  cModel_vtbl *v2; // edx
-  int result; // eax
+  int i;
+  cObjScr *ObjPtr;
+  cModel_vtbl *v2;
+  int result;
 
   for ( i = 0; i < 0x24; ++i )
   {
-    ObjPtr = SmdGetObjPtr((unsigned __int8)byte_729DA4[i]);
+    ObjPtr = SmdGetObjPtr((uint8_t)byte_729DA4[i]);
     v2 = ObjPtr->__vftable;
     ObjPtr->be_flag_4 |= 2u;
     ObjPtr->pos_94.x = 0.0;
@@ -3262,22 +3222,22 @@ int R513_moveObject_3BC400()
 // name: LIKELY (was unnamed in the original listing)
 // address taken by: R513_CameraSequenceEvent
 //======================================================================
-void __cdecl __noreturn R513_moveObject_3BC470()
+void R513_moveObject_3BC470()
 {
-  int i; // esi
-  cObjScr *ObjPtr; // eax
-  int v2; // esi
-  cObjScr *v3; // ecx
-  GLOBAL_WK *v4; // edx
-  float v5; // [esp+4h] [ebp-Ch]
-  float v6; // [esp+4h] [ebp-Ch]
-  float v7; // [esp+8h] [ebp-8h]
-  float v8; // [esp+Ch] [ebp-4h]
+  int i;
+  cObjScr *ObjPtr;
+  int v2;
+  cObjScr *scrObj;
+  GLOBAL_WK *game;
+  float v5;
+  float v6;
+  float v7;
+  float deltaTime;
 
-  v8 = 0.0;
+  deltaTime = 0.0;
   for ( i = 0; i < 0x24; ++i )
   {
-    ObjPtr = SmdGetObjPtr((unsigned __int8)byte_729DA4[i]);
+    ObjPtr = SmdGetObjPtr((uint8_t)byte_729DA4[i]);
     ObjPtr->be_flag_4 |= 0x20u;
     ObjPtr->pos_94.x = ObjPtr->pos_94.x + flt_81ED10;
   }
@@ -3287,32 +3247,25 @@ void __cdecl __noreturn R513_moveObject_3BC470()
     v7 = fRand1_1() * flt_81ED0C;
     do
     {
-      v3 = SmdGetObjPtr((unsigned __int8)byte_729DA4[v2]);
-      v3->pos_94.z = v7;
-      v4 = pG;
-      v3->ang_A0.x = 3.141592741012573 / flt_81ED08 * pG->deltaTime_70 + v3->ang_A0.x;
-      v5 = flt_81ED04 * v8 + flt_81ED00;
-      v6 = 3.141592741012573 / v5 * v4->deltaTime_70 + v3->ang_A0.z;
-      v3->ang_A0.z = v6;
+      scrObj = SmdGetObjPtr((uint8_t)byte_729DA4[v2]);
+      scrObj->pos_94.z = v7;
+      game = pG;
+      scrObj->ang_A0.x = 3.141592741012573 / flt_81ED08 * pG->deltaTime_70 + scrObj->ang_A0.x;
+      v5 = flt_81ED04 * deltaTime + flt_81ED00;
+      v6 = 3.141592741012573 / v5 * game->deltaTime_70 + scrObj->ang_A0.z;
+      scrObj->ang_A0.z = v6;
       if ( v6 < 2.5132742 )
       {
-        v3->pos_94.x = v4->deltaTime_70 * flt_81ECFC + v3->pos_94.x;
-        v3->pos_94.y = v4->deltaTime_70 * flt_81ECF8 + v3->pos_94.y;
+        scrObj->pos_94.x = game->deltaTime_70 * flt_81ECFC + scrObj->pos_94.x;
+        scrObj->pos_94.y = game->deltaTime_70 * flt_81ECF8 + scrObj->pos_94.y;
       }
       ++v2;
     }
     while ( v2 < 0x24 );
-    v8 = v8 + pG->deltaTime_70;
+    deltaTime = deltaTime + pG->deltaTime_70;
     SceSleep(1u);
   }
 }
-// 81ECF8: using guessed type float flt_81ECF8;
-// 81ECFC: using guessed type float flt_81ECFC;
-// 81ED00: using guessed type float flt_81ED00;
-// 81ED04: using guessed type float flt_81ED04;
-// 81ED08: using guessed type float flt_81ED08;
-// 81ED0C: using guessed type float flt_81ED0C;
-// 81ED10: using guessed type float flt_81ED10;
 
 //======================================================================
 // R513_useItemPrompt_3BC5F0
@@ -3327,7 +3280,7 @@ void R513_useItemPrompt_3BC5F0()
   CameraControl::CutCall(&CamCtrl, 0x10);
   SceSleep(1u);
   SceMesSet(0, 0, 1, 0x64, 0x14F - SLOBYTE(cMesCtrl.m_Msg_8[0].m_line_gap_7A) - cMesCtrl.m_Msg_8[0].m_font_h_1D);
-  if ( cItemMgr::num_0(&ItemMgr, 0x31u) )
+  if ( cItemMgr::num_0(&ItemMgr, ITEM_R513_KEY_0A) )
   {
     FadeSet(FADE_NO_SCENARIO, 0, 0xFF000000, 0, 0, 0);
     SubScreenOpen(SS_OPEN_ITEM, SS_ATTR_EVENT);
@@ -3350,7 +3303,7 @@ void R513_useItemPrompt_3BC6C0()
   CameraControl::CutCall(&CamCtrl, 0x12);
   SceSleep(1u);
   SceMesSet(2u, 0, 1, 0x64, 0x14F - SLOBYTE(cMesCtrl.m_Msg_8[0].m_line_gap_7A) - cMesCtrl.m_Msg_8[0].m_font_h_1D);
-  if ( cItemMgr::num_0(&ItemMgr, 0x33u) )
+  if ( cItemMgr::num_0(&ItemMgr, ITEM_R513_KEY_0B) )
   {
     FadeSet(FADE_NO_SCENARIO, 0, 0xFF000000, 0, 0, 0);
     SubScreenOpen(SS_OPEN_ITEM, SS_ATTR_EVENT);
@@ -3367,10 +3320,10 @@ void R513_useItemPrompt_3BC6C0()
 // name: LIKELY (was unnamed in the original listing)
 // address taken by: R513_batteryCameraStart_3BF570
 //======================================================================
-void __cdecl R513_playSoundThreeTimes_3BC790()
+void R513_playSoundThreeTimes_3BC790()
 {
-  int v0; // esi
-  float v1; // [esp+4h] [ebp-4h]
+  int v0;
+  float v1;
 
   v0 = 0;
   v1 = 0.0;
@@ -3390,7 +3343,6 @@ void __cdecl R513_playSoundThreeTimes_3BC790()
   }
   SceExit();
 }
-// 81ED14: using guessed type int dword_81ED14;
 
 //======================================================================
 // R513_autosaveOnFlag_3BC830
@@ -3399,10 +3351,10 @@ void __cdecl R513_playSoundThreeTimes_3BC790()
 // name: LIKELY (was unnamed in the original listing)
 // address taken by: R513Init
 //======================================================================
-void __cdecl R513_autosaveOnFlag_3BC830()
+void R513_autosaveOnFlag_3BC830()
 {
-  GLOBAL_WK *i; // eax
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  GLOBAL_WK *i;
+  ROOM_SAVE_DATA *RoomSavePtr;
 
   for ( i = pG; (pG->Flags_ROOM_0_174[2] & 0x80000000) == 0; i = pG )
     SceSleep(1u);
@@ -3421,8 +3373,8 @@ void __cdecl R513_autosaveOnFlag_3BC830()
 //======================================================================
 void R513_setTriggers_3BC8B0()
 {
-  int i; // esi
-  int at_no[42]; // [esp+4h] [ebp-ACh]
+  int i;
+  int at_no[42];
 
   at_no[0] = 0x81;
   at_no[1] = 0x82;
@@ -3477,21 +3429,21 @@ void R513_setTriggers_3BC8B0()
 // name: LIKELY (was unnamed in the original listing)
 // address taken by: R513_batteryCameraStart_3BF570
 //======================================================================
-void __cdecl __noreturn R513_effects_3BCAA0()
+void R513_effects_3BCAA0()
 {
-  bool v0; // bl
-  BOOL v1; // eax
-  bool v2; // [esp+7h] [ebp-1h]
+  bool flag;
+  BOOL effAreaCheckNoRet;
+  bool flag2;
 
-  v0 = 0;
+  flag = 0;
   while ( 1 )
   {
-    v2 = v0;
-    v1 = EffAreaCheckNo(&pPL->pos_94, 0);
-    v0 = v1;
-    if ( v1 == v2 )
+    flag2 = flag;
+    effAreaCheckNoRet = EffAreaCheckNo(&pPL->pos_94, 0);
+    flag = effAreaCheckNoRet;
+    if ( effAreaCheckNoRet == flag2 )
       goto LABEL_6;
-    if ( v1 )
+    if ( effAreaCheckNoRet )
     {
       EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 0x20u, ESP_CORE_FLAG_NONE, 5u, 0, 0);
       SceSleep(1u);
@@ -3513,16 +3465,16 @@ LABEL_6:
 // 1.1.0 FO: 0x003BD070 | RVA: 0x003BDC70 | VA: 0x007BDC70 | code: same
 // address taken by: prologSt5
 //======================================================================
-void __cdecl R513Main()
+void R513Main()
 {
-  R513_WORK_mb *v0; // eax
+  R513_WORK_mb *r513Work;
 
   R513_setTriggers_3B7340();
-  v0 = g_R513_work;
+  r513Work = g_R513_work;
   ++g_R513_work->field_3B0;
-  if ( v0->field_3B0 > 0x96 )
+  if ( r513Work->field_3B0 > 0x96 )
   {
-    v0->field_3B0 = 0;
+    r513Work->field_3B0 = 0;
     if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x20000) == 0 )
       R513_cleanupInactiveEmWrap();
   }
@@ -3535,14 +3487,14 @@ void __cdecl R513Main()
 // name: LIKELY (was unnamed in the original listing)
 // address taken by: R513_MainBattleManager, R513_endEvent_3BCF00
 //======================================================================
-void __cdecl __noreturn R513_execTask_3BCBB0()
+void R513_execTask_3BCBB0()
 {
-  R513_WORK_mb *v0; // ecx
-  uint32_t v1; // esi
+  R513_WORK_mb *r513Work;
+  uint32_t v1;
 
   while ( 1 )
   {
-    v0 = g_R513_work;
+    r513Work = g_R513_work;
     v1 = g_R513_work->field_398;
     if ( pPL->pos_94.z >= -17800.0 )
     {
@@ -3559,18 +3511,18 @@ void __cdecl __noreturn R513_execTask_3BCBB0()
     {
       g_R513_work->field_398 = 1;
     }
-    if ( v1 != v0->field_398 )
+    if ( v1 != r513Work->field_398 )
     {
       R513_setSnipePositions_3BA490();
       switch ( g_R513_work->field_398 )
       {
-        case 2u:
+        case 2:
           SceExec(0x14u, R513_setSnipePositions_3B9C90, 0, 0, SCE_PRIO_2, 0);
           break;
-        case 3u:
+        case 3:
           SceExec(0x14u, R513_setSnipePositions_3B9E90, 0, 0, SCE_PRIO_2, 0);
           break;
-        case 4u:
+        case 4:
           SceExec(0x14u, R513_setSnipePositions_3BA090, 0, 0, SCE_PRIO_2, 0);
           break;
         default:
@@ -3589,28 +3541,28 @@ void __cdecl __noreturn R513_execTask_3BCBB0()
 // name: LIKELY (was unnamed in the original listing)
 // called by: R513_startEvent_3BCDA0
 //======================================================================
-void __cdecl R513_spawnEnemies_3BCCC0()
+void R513_spawnEnemies_3BCCC0()
 {
-  uint32_t SndHandleId_3A0; // eax
-  cEm *v1; // eax
-  cEmWrap *v2; // ecx
+  uint32_t SndHandleId;
+  cEm *em;
+  cEmWrap *p_EmWrap;
 
-  SndHandleId_3A0 = g_R513_work->SndHandleId_3A0;
-  if ( SndHandleId_3A0 )
-    SndStop(SndHandleId_3A0, 0);
+  SndHandleId = g_R513_work->SndHandleId_3A0;
+  if ( SndHandleId )
+    SndStop(SndHandleId, 0);
   R513_toggleSoundArea_3BB920();
   CameraControl::Comeback(&CamCtrl, 0);
   SceEventEnd(0);
-  v1 = EmSetEvent(&pG->Em_list_5410[0x72]);
-  if ( v1 == errEm )
+  em = EmSetEvent(&pG->Em_list_5410[0x72]);
+  if ( em == errEm )
   {
     cLog::err_nullsubver(0, 0, "R513EmSetSub : EmSetEvent error");
   }
   else
   {
-    v2 = &g_R513_work->EmWrap_0[0x15];
-    v1->emListIndex_3A0 = 0x72;
-    cEmWrap::setPtr_0(v2, v1, 1);
+    p_EmWrap = &g_R513_work->EmWrap_0[0x15];
+    em->emListIndex_3A0 = 0x72;
+    cEmWrap::setPtr_0(p_EmWrap, em, 1);
     cEmWrap::setFlag(&g_R513_work->EmWrap_0[0x15], 1);
     cEmWrap::setFindPL(&g_R513_work->EmWrap_0[0x15]);
   }
@@ -3624,11 +3576,11 @@ void __cdecl R513_spawnEnemies_3BCCC0()
 // name: LIKELY (was unnamed in the original listing)
 // address taken by: R513_removeEnemies_3BDE40
 //======================================================================
-void __cdecl R513_startEvent_3BCDA0()
+void R513_startEvent_3BCDA0()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  int i; // edi
-  int v2; // esi
+  ROOM_SAVE_DATA *RoomSavePtr;
+  int i;
+  int v2;
 
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x100000) != 0 )
     SceExit();
@@ -3645,7 +3597,7 @@ void __cdecl R513_startEvent_3BCDA0()
     if ( v2 )
     {
       MotionPlay(*(cModel **)((char *)&g_R513_work->EmWrap_0[0].m_pEm_0 + i));
-      *(_WORD *)(v2 + 0x218) |= 2u;
+      *(uint16_t *)(v2 + 0x218) |= 2u;
     }
   }
   SceSleep(2u);
@@ -3663,13 +3615,13 @@ void __cdecl R513_startEvent_3BCDA0()
 // name: LIKELY (was unnamed in the original listing)
 // called by: R513_startEvent_3BE900
 //======================================================================
-void __cdecl R513_endEvent_3BCF00()
+void R513_endEvent_3BCF00()
 {
-  cModel *v0; // eax
-  int i; // esi
-  cEm *Ptr; // eax
-  cEm_vtbl *v3; // edx
-  _DWORD v4[5]; // [esp+0h] [ebp-18h]
+  cModel *model;
+  int i;
+  cEm *Ptr;
+  cEm_vtbl *v3;
+  uint32_t v4[5];
 
   pG->Flags_STATUS_2_5024[0] &= ~STA_ESP_COMPULSION_NOSUSPEND;
   v4[0] = 0x3B;
@@ -3677,10 +3629,10 @@ void __cdecl R513_endEvent_3BCF00()
   v4[2] = 0x3F;
   v4[3] = 0x41;
   v4[4] = 0x42;
-  v0 = SceAtItemModelPtr(0x82u);
-  if ( v0 )
+  model = SceAtItemModelPtr(0x82u);
+  if ( model )
   {
-    v0->setNoSuspend(v0, 0);
+    model->setNoSuspend(model, 0);
     EffectEspDelete(ESP_CORE_FLAG_NONE, g_R513_work->espCoreKind_380, 0, 0);
     EffectEspgenDelete(ESP_CORE_FLAG_NONE, g_R513_work->espCoreKind_380, 0);
     EffectEfmDelete(ESP_CORE_FLAG_NONE, g_R513_work->espCoreKind_380, 0);
@@ -3716,15 +3668,15 @@ void __cdecl R513_endEvent_3BCF00()
 //======================================================================
 void R513_cleanupEnemiesAndBoxes_3BD110()
 {
-  int i; // edi
-  int v1; // esi
-  cEm *v2; // ebx
-  cObj *m_pAlive_14; // esi
-  cEm *v4; // edi
-  cObj *v5; // ecx
-  Vec *p_pos_94; // [esp+10h] [ebp-30h]
-  cEm *ppEm; // [esp+18h] [ebp-28h] BYREF
-  _DWORD v8[8]; // [esp+1Ch] [ebp-24h]
+  int i;
+  int v1;
+  cEm *em;
+  cObj *pAlive;
+  cEm *em2;
+  cObj *obj;
+  Vec *p_pos;
+  cEm *ppEm;
+  uint32_t v8[8];
 
   v8[0] = 0x3B;
   v8[1] = 0x3C;
@@ -3743,40 +3695,40 @@ void R513_cleanupEnemiesAndBoxes_3BD110()
   getRoomEtcBox(4u, (cEmBox **)&ppEm, 1);
   ppEm->be_flag_4 &= ~2u;
   ppEm->be_flag_4 &= ~0x20u;
-  v2 = ppEm;
+  em = ppEm;
   getRoomEtcBox(5u, (cEmBox **)&ppEm, 1);
   ppEm->be_flag_4 &= ~2u;
   ppEm->be_flag_4 &= ~0x20u;
-  p_pos_94 = &ppEm->pos_94;
+  p_pos = &ppEm->pos_94;
   getRoomEtcBox(6u, (cEmBox **)&ppEm, 1);
   ppEm->be_flag_4 &= ~2u;
   ppEm->be_flag_4 &= ~0x20u;
-  m_pAlive_14 = ObjMgr.m_pAlive_14;
-  v4 = ppEm;
-  while ( m_pAlive_14 )
+  pAlive = ObjMgr.m_pAlive_14;
+  em2 = ppEm;
+  while ( pAlive )
   {
-    v5 = 0;
-    if ( v2->pos_94.x == m_pAlive_14->pos_94.x
-      && v2->pos_94.y == m_pAlive_14->pos_94.y
-      && v2->pos_94.z == m_pAlive_14->pos_94.z )
+    obj = 0;
+    if ( em->pos_94.x == pAlive->pos_94.x
+      && em->pos_94.y == pAlive->pos_94.y
+      && em->pos_94.z == pAlive->pos_94.z )
     {
-      v5 = m_pAlive_14;
+      obj = pAlive;
     }
-    if ( p_pos_94->x == m_pAlive_14->pos_94.x
-      && p_pos_94->y == m_pAlive_14->pos_94.y
-      && p_pos_94->z == m_pAlive_14->pos_94.z )
+    if ( p_pos->x == pAlive->pos_94.x
+      && p_pos->y == pAlive->pos_94.y
+      && p_pos->z == pAlive->pos_94.z )
     {
-      v5 = m_pAlive_14;
+      obj = pAlive;
     }
-    if ( v4->pos_94.x == m_pAlive_14->pos_94.x
-      && v4->pos_94.y == m_pAlive_14->pos_94.y
-      && v4->pos_94.z == m_pAlive_14->pos_94.z )
+    if ( em2->pos_94.x == pAlive->pos_94.x
+      && em2->pos_94.y == pAlive->pos_94.y
+      && em2->pos_94.z == pAlive->pos_94.z )
     {
-      v5 = m_pAlive_14;
+      obj = pAlive;
     }
-    m_pAlive_14 = (cObj *)m_pAlive_14->pNext_8;
-    if ( v5 )
-      cObjMgr::destroy(&ObjMgr, v5);
+    pAlive = (cObj *)pAlive->pNext_8;
+    if ( obj )
+      cObjMgr::destroy(&ObjMgr, obj);
   }
   R513_setTriggers_3BC8B0();
 }
@@ -3790,30 +3742,30 @@ void R513_cleanupEnemiesAndBoxes_3BD110()
 //======================================================================
 cSat *R513_createSatCollision_3BD380()
 {
-  R513_WORK_mb *v0; // eax
-  cSat *v1; // eax
-  R513_WORK_mb *v2; // ecx
-  cSat **v3; // esi
-  cSat *v4; // eax
-  R513_WORK_mb *v5; // ecx
-  cSat *v6; // eax
-  cSat *result; // eax
-  cSat *v8; // ecx
-  cSat *v9; // esi
-  Vec pPos; // [esp+4h] [ebp-1Ch] BYREF
-  Vec pAng; // [esp+10h] [ebp-10h] BYREF
+  R513_WORK_mb *r513Work;
+  cSat *sat;
+  R513_WORK_mb *r513Work2;
+  cSat **p_Sat;
+  cSat *sat2;
+  R513_WORK_mb *r513Work3;
+  cSat *Sat;
+  cSat *result;
+  cSat *Sat2;
+  cSat *sat3;
+  Vec pPos;
+  Vec pAng;
 
-  v0 = g_R513_work;
+  r513Work = g_R513_work;
   pPos.x = 0.0;
   pPos.y = 0.0;
   pPos.z = 0.0;
   pAng.x = 0.0;
   g_R513_work->Sat_34C[0] = 0;
   pAng.y = 0.0;
-  v0->Sat_34C[1] = 0;
+  r513Work->Sat_34C[1] = 0;
   pAng.z = 0.0;
-  v0->Sat_34C[2] = 0;
-  v0->Sat_34C[3] = 0;
+  r513Work->Sat_34C[2] = 0;
+  r513Work->Sat_34C[3] = 0;
   g_R513_work->Sat_34C[0] = cSatMgr::create(
                               &SatMgr,
                               (cSatFile *)((char *)pG->pRoom_40 + pG->pRoom_40[5]),
@@ -3828,25 +3780,25 @@ cSat *R513_createSatCollision_3BD380()
                               &pPos,
                               &pAng,
                               0xAu);
-  v1 = cSatMgr::create(&SatMgr, (cSatFile *)((char *)pG->pRoom_40 + pG->pRoom_40[5]), 0, &pPos, &pAng, 0xBu);
-  v2 = g_R513_work;
-  g_R513_work->Sat_34C[2] = v1;
-  v3 = &v2->Sat_34C[3];
-  v4 = cSatMgr::create(&SatMgr, (cSatFile *)((char *)pG->pRoom_40 + pG->pRoom_40[5]), 0, &pPos, &pAng, 0xCu);
-  v5 = g_R513_work;
-  *v3 = v4;
-  v6 = v5->Sat_34C[0];
-  if ( v6 )
-    v6->m_Flag_2A |= 4u;
-  result = v5->Sat_34C[1];
+  sat = cSatMgr::create(&SatMgr, (cSatFile *)((char *)pG->pRoom_40 + pG->pRoom_40[5]), 0, &pPos, &pAng, 0xBu);
+  r513Work2 = g_R513_work;
+  g_R513_work->Sat_34C[2] = sat;
+  p_Sat = &r513Work2->Sat_34C[3];
+  sat2 = cSatMgr::create(&SatMgr, (cSatFile *)((char *)pG->pRoom_40 + pG->pRoom_40[5]), 0, &pPos, &pAng, 0xCu);
+  r513Work3 = g_R513_work;
+  *p_Sat = sat2;
+  Sat = r513Work3->Sat_34C[0];
+  if ( Sat )
+    Sat->m_Flag_2A |= 4u;
+  result = r513Work3->Sat_34C[1];
   if ( result )
     result->m_Flag_2A |= 4u;
-  v8 = v5->Sat_34C[2];
-  if ( v8 )
-    v8->m_Flag_2A |= 4u;
-  v9 = *v3;
-  if ( v9 )
-    v9->m_Flag_2A |= 4u;
+  Sat2 = r513Work3->Sat_34C[2];
+  if ( Sat2 )
+    Sat2->m_Flag_2A |= 4u;
+  sat3 = *p_Sat;
+  if ( sat3 )
+    sat3->m_Flag_2A |= 4u;
   return result;
 }
 
@@ -3858,26 +3810,26 @@ cSat *R513_createSatCollision_3BD380()
 //======================================================================
 cSat *noxref_3BE640()
 {
-  R513_WORK_mb *v0; // ecx
-  cSat *v1; // eax
-  cSat *v2; // eax
-  cSat *v3; // eax
-  cSat *result; // eax
+  R513_WORK_mb *r513Work;
+  cSat *Sat;
+  cSat *Sat2;
+  cSat *Sat3;
+  cSat *result;
 
-  v0 = g_R513_work;
-  v1 = g_R513_work->Sat_34C[0];
-  if ( v1 )
-    v1->m_Flag_2A &= ~4u;
-  v2 = v0->Sat_34C[1];
-  if ( v2 )
-    v2->m_Flag_2A &= ~4u;
-  v3 = v0->Sat_34C[2];
-  if ( v3 )
-    v3->m_Flag_2A &= ~4u;
-  result = v0->Sat_34C[3];
+  r513Work = g_R513_work;
+  Sat = g_R513_work->Sat_34C[0];
+  if ( Sat )
+    Sat->m_Flag_2A &= ~4u;
+  Sat2 = r513Work->Sat_34C[1];
+  if ( Sat2 )
+    Sat2->m_Flag_2A &= ~4u;
+  Sat3 = r513Work->Sat_34C[2];
+  if ( Sat3 )
+    Sat3->m_Flag_2A &= ~4u;
+  result = r513Work->Sat_34C[3];
   if ( result )
     result->m_Flag_2A &= ~4u;
-  v0->Sat_34C[3]->m_Flag_2A |= 4u;
+  r513Work->Sat_34C[3]->m_Flag_2A |= 4u;
   return result;
 }
 
@@ -3890,31 +3842,31 @@ cSat *noxref_3BE640()
 //======================================================================
 int R513_createEatCollision_3BD580()
 {
-  R513_WORK_mb *v0; // eax
-  cSat *v1; // eax
-  R513_WORK_mb *v2; // ecx
-  int result; // eax
-  cSat **Eat_358; // ecx
-  cSat *v5; // edx
-  Vec pPos; // [esp+4h] [ebp-1Ch] BYREF
-  Vec pAng; // [esp+10h] [ebp-10h] BYREF
+  R513_WORK_mb *r513Work;
+  cSat *sat;
+  R513_WORK_mb *r513Work2;
+  int result;
+  cSat **Eat;
+  cSat *sat2;
+  Vec pPos;
+  Vec pAng;
 
-  v0 = g_R513_work;
+  r513Work = g_R513_work;
   pPos.x = 0.0;
   pPos.y = 0.0;
   pPos.z = 0.0;
   pAng.x = 0.0;
   g_R513_work->Eat_358[0] = 0;
   pAng.y = 0.0;
-  v0->Eat_358[1] = 0;
+  r513Work->Eat_358[1] = 0;
   pAng.z = 0.0;
-  v0->Eat_358[2] = 0;
-  v0->Eat_358[3] = 0;
-  v0->Eat_358[4] = 0;
-  v0->Eat_358[5] = 0;
-  v0->Eat_358[6] = 0;
-  v0->Eat_358[7] = 0;
-  v0->Eat_358[8] = 0;
+  r513Work->Eat_358[2] = 0;
+  r513Work->Eat_358[3] = 0;
+  r513Work->Eat_358[4] = 0;
+  r513Work->Eat_358[5] = 0;
+  r513Work->Eat_358[6] = 0;
+  r513Work->Eat_358[7] = 0;
+  r513Work->Eat_358[8] = 0;
   g_R513_work->Eat_358[0] = cSatMgr::create(
                               &EatMgr,
                               (cSatFile *)((char *)pG->pRoom_40 + pG->pRoom_40[0x12]),
@@ -3971,15 +3923,15 @@ int R513_createEatCollision_3BD580()
                               &pPos,
                               &pAng,
                               8u);
-  v1 = cSatMgr::create(&EatMgr, (cSatFile *)((char *)pG->pRoom_40 + pG->pRoom_40[0x12]), 0, &pPos, &pAng, 9u);
-  v2 = g_R513_work;
-  g_R513_work->Eat_358[8] = v1;
+  sat = cSatMgr::create(&EatMgr, (cSatFile *)((char *)pG->pRoom_40 + pG->pRoom_40[0x12]), 0, &pPos, &pAng, 9u);
+  r513Work2 = g_R513_work;
+  g_R513_work->Eat_358[8] = sat;
   result = 0;
-  Eat_358 = v2->Eat_358;
+  Eat = r513Work2->Eat_358;
   do
   {
-    v5 = *Eat_358;
-    if ( *Eat_358 )
+    sat2 = *Eat;
+    if ( *Eat )
     {
       switch ( result )
       {
@@ -3988,15 +3940,15 @@ int R513_createEatCollision_3BD580()
         case 4:
         case 6:
         case 7:
-          v5->m_Flag_2A &= ~4u;
+          sat2->m_Flag_2A &= ~4u;
           break;
         default:
-          v5->m_Flag_2A |= 4u;
+          sat2->m_Flag_2A |= 4u;
           break;
       }
     }
     ++result;
-    ++Eat_358;
+    ++Eat;
   }
   while ( result < 9 );
   return result;
@@ -4010,43 +3962,43 @@ int R513_createEatCollision_3BD580()
 //======================================================================
 cSat *R513_ckFlagEat()
 {
-  R513_WORK_mb *v0; // eax
-  cSat *v1; // ecx
-  cSat *v2; // ecx
-  cSat *v3; // ecx
-  cSat *v4; // ecx
-  cSat *v5; // ecx
-  cSat *v6; // ecx
-  cSat *v7; // ecx
-  cSat *v8; // ecx
-  cSat *result; // eax
+  R513_WORK_mb *r513Work;
+  cSat *Eat;
+  cSat *Eat2;
+  cSat *Eat3;
+  cSat *Eat4;
+  cSat *Eat5;
+  cSat *Eat6;
+  cSat *Eat7;
+  cSat *Eat8;
+  cSat *result;
 
-  v0 = g_R513_work;
-  v1 = g_R513_work->Eat_358[0];
-  if ( v1 )
-    v1->m_Flag_2A &= ~4u;
-  v2 = v0->Eat_358[1];
-  if ( v2 )
-    v2->m_Flag_2A &= ~4u;
-  v3 = v0->Eat_358[2];
-  if ( v3 )
-    v3->m_Flag_2A &= ~4u;
-  v4 = v0->Eat_358[3];
-  if ( v4 )
-    v4->m_Flag_2A &= ~4u;
-  v5 = v0->Eat_358[4];
-  if ( v5 )
-    v5->m_Flag_2A &= ~4u;
-  v6 = v0->Eat_358[5];
-  if ( v6 )
-    v6->m_Flag_2A &= ~4u;
-  v7 = v0->Eat_358[6];
-  if ( v7 )
-    v7->m_Flag_2A &= ~4u;
-  v8 = v0->Eat_358[7];
-  if ( v8 )
-    v8->m_Flag_2A &= ~4u;
-  result = v0->Eat_358[8];
+  r513Work = g_R513_work;
+  Eat = g_R513_work->Eat_358[0];
+  if ( Eat )
+    Eat->m_Flag_2A &= ~4u;
+  Eat2 = r513Work->Eat_358[1];
+  if ( Eat2 )
+    Eat2->m_Flag_2A &= ~4u;
+  Eat3 = r513Work->Eat_358[2];
+  if ( Eat3 )
+    Eat3->m_Flag_2A &= ~4u;
+  Eat4 = r513Work->Eat_358[3];
+  if ( Eat4 )
+    Eat4->m_Flag_2A &= ~4u;
+  Eat5 = r513Work->Eat_358[4];
+  if ( Eat5 )
+    Eat5->m_Flag_2A &= ~4u;
+  Eat6 = r513Work->Eat_358[5];
+  if ( Eat6 )
+    Eat6->m_Flag_2A &= ~4u;
+  Eat7 = r513Work->Eat_358[6];
+  if ( Eat7 )
+    Eat7->m_Flag_2A &= ~4u;
+  Eat8 = r513Work->Eat_358[7];
+  if ( Eat8 )
+    Eat8->m_Flag_2A &= ~4u;
+  result = r513Work->Eat_358[8];
   if ( result )
     result->m_Flag_2A &= ~4u;
   return result;
@@ -4060,16 +4012,16 @@ cSat *R513_ckFlagEat()
 //======================================================================
 cSat *noxref_3BEA40()
 {
-  R513_WORK_mb *v0; // eax
-  cSat *result; // eax
+  R513_WORK_mb *r513Work;
+  cSat *result;
 
-  v0 = g_R513_work;
+  r513Work = g_R513_work;
   g_R513_work->Sat_34C[1]->m_Flag_2A &= ~4u;
-  v0->Eat_358[3]->m_Flag_2A &= ~4u;
-  v0->Sat_34C[0]->m_Flag_2A &= ~4u;
-  v0->Eat_358[2]->m_Flag_2A &= ~4u;
-  v0->Sat_34C[2]->m_Flag_2A &= ~4u;
-  result = v0->Eat_358[5];
+  r513Work->Eat_358[3]->m_Flag_2A &= ~4u;
+  r513Work->Sat_34C[0]->m_Flag_2A &= ~4u;
+  r513Work->Eat_358[2]->m_Flag_2A &= ~4u;
+  r513Work->Sat_34C[2]->m_Flag_2A &= ~4u;
+  result = r513Work->Eat_358[5];
   result->m_Flag_2A &= ~4u;
   return result;
 }
@@ -4082,18 +4034,18 @@ cSat *noxref_3BEA40()
 //======================================================================
 cSat *noxref_3BEAC0()
 {
-  R513_WORK_mb *v0; // eax
-  cSat *result; // eax
+  R513_WORK_mb *r513Work;
+  cSat *result;
 
-  v0 = g_R513_work;
+  r513Work = g_R513_work;
   g_R513_work->Eat_358[0]->m_Flag_2A &= ~4u;
-  v0->Eat_358[1]->m_Flag_2A &= ~4u;
-  v0->Eat_358[2]->m_Flag_2A &= ~4u;
-  v0->Eat_358[3]->m_Flag_2A &= ~4u;
-  v0->Eat_358[4]->m_Flag_2A &= ~4u;
-  v0->Eat_358[5]->m_Flag_2A &= ~4u;
-  v0->Eat_358[6]->m_Flag_2A &= ~4u;
-  result = v0->Eat_358[7];
+  r513Work->Eat_358[1]->m_Flag_2A &= ~4u;
+  r513Work->Eat_358[2]->m_Flag_2A &= ~4u;
+  r513Work->Eat_358[3]->m_Flag_2A &= ~4u;
+  r513Work->Eat_358[4]->m_Flag_2A &= ~4u;
+  r513Work->Eat_358[5]->m_Flag_2A &= ~4u;
+  r513Work->Eat_358[6]->m_Flag_2A &= ~4u;
+  result = r513Work->Eat_358[7];
   result->m_Flag_2A &= ~4u;
   return result;
 }
@@ -4105,16 +4057,16 @@ cSat *noxref_3BEAC0()
 // name: GUESS (was unnamed in the original listing)
 // called by: R513_setPosAng_3BDBC0
 //======================================================================
-void __cdecl uses_cEmWrap_getPtr_3BDA30()
+void uses_cEmWrap_getPtr_3BDA30()
 {
-  R513_WORK_mb *v0; // ecx
-  int i; // esi
-  cEm *Ptr; // eax
-  cSat *v3; // eax
-  _DWORD v4[3]; // [esp+4h] [ebp-1Ch]
-  _DWORD v5[3]; // [esp+10h] [ebp-10h]
+  R513_WORK_mb *r513Work;
+  int i;
+  cEm *Ptr;
+  cSat *sat;
+  uint32_t v4[3];
+  uint32_t v5[3];
 
-  v0 = g_R513_work;
+  r513Work = g_R513_work;
   v5[0] = 0x3D;
   v5[1] = 0x3E;
   v5[2] = 0x40;
@@ -4123,14 +4075,14 @@ void __cdecl uses_cEmWrap_getPtr_3BDA30()
   v4[2] = 5;
   for ( i = 0; i < 3; ++i )
   {
-    Ptr = cEmWrap::getPtr(&v0->EmWrap_0[v5[i]]);
-    v0 = g_R513_work;
+    Ptr = cEmWrap::getPtr(&r513Work->EmWrap_0[v5[i]]);
+    r513Work = g_R513_work;
     if ( Ptr )
     {
       if ( Ptr->hp_324 > 0 )
       {
-        v3 = g_R513_work->Eat_358[v4[i]];
-        v3->m_Flag_2A |= 4u;
+        sat = g_R513_work->Eat_358[v4[i]];
+        sat->m_Flag_2A |= 4u;
       }
     }
   }
@@ -4142,14 +4094,14 @@ void __cdecl uses_cEmWrap_getPtr_3BDA30()
 // 1.1.0 FO: 0x003BE000 | RVA: 0x003BEC00 | VA: 0x007BEC00 | code: same
 // called by: R513_MainBattleManager
 //======================================================================
-void __cdecl R513_CheckEnemyHealthAndFlags()
+void R513_CheckEnemyHealthAndFlags()
 {
-  R513_WORK_mb *R513_workPtr; // ecx
-  int enemyIndex; // esi
-  cEm *enemyPtr; // eax
-  cSat *v3; // eax
-  _DWORD flagIndices[5]; // [esp+4h] [ebp-2Ch]
-  _DWORD enemyIDs[5]; // [esp+18h] [ebp-18h]
+  R513_WORK_mb *R513_workPtr;
+  int enemyIndex;
+  cEm *enemyPtr;
+  cSat *sat;
+  uint32_t flagIndices[5];
+  uint32_t enemyIDs[5];
 
   R513_workPtr = g_R513_work;
   enemyIDs[0] = 0x3B;
@@ -4170,8 +4122,8 @@ void __cdecl R513_CheckEnemyHealthAndFlags()
     {
       if ( enemyPtr->hp_324 > 0 )
       {
-        v3 = g_R513_work->Eat_358[flagIndices[enemyIndex]];
-        v3->m_Flag_2A |= 4u;
+        sat = g_R513_work->Eat_358[flagIndices[enemyIndex]];
+        sat->m_Flag_2A |= 4u;
       }
     }
   }
@@ -4184,12 +4136,12 @@ void __cdecl R513_CheckEnemyHealthAndFlags()
 // name: LIKELY (was unnamed in the original listing)
 // address taken by: R513Init, R513_startEvent_3BF200
 //======================================================================
-void __cdecl R513_setPosAng_3BDBC0()
+void R513_setPosAng_3BDBC0()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  R513_WORK_mb *v1; // eax
-  SCE_TASK *v2; // eax
-  R513_WORK_mb *v3; // ecx
+  ROOM_SAVE_DATA *RoomSavePtr;
+  R513_WORK_mb *r513Work;
+  SCE_TASK *sceTask;
+  R513_WORK_mb *r513Work2;
 
   g_R513_work->PlayerPos_3A4 = pPL->pos_94;
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x800000) == 0 )
@@ -4198,21 +4150,21 @@ void __cdecl R513_setPosAng_3BDBC0()
   RoomSavePtr->save_flg_4[0] |= 0x800000u;
   R513_moveObject_3B9390(0);
   R513_setSnipePositions_3BA370();
-  v1 = g_R513_work;
+  r513Work = g_R513_work;
   if ( g_R513_work->UnkTaskPtr_388 )
   {
     SceKill(g_R513_work->UnkTaskPtr_388);
-    v1 = g_R513_work;
+    r513Work = g_R513_work;
     g_R513_work->UnkTaskPtr_388 = 0;
   }
-  v1->Eat_358[0]->m_Flag_2A &= ~4u;
-  v1->Eat_358[1]->m_Flag_2A &= ~4u;
-  v1->Eat_358[2]->m_Flag_2A &= ~4u;
-  v1->Eat_358[3]->m_Flag_2A &= ~4u;
-  v1->Eat_358[4]->m_Flag_2A &= ~4u;
-  v1->Eat_358[5]->m_Flag_2A &= ~4u;
-  v1->Eat_358[6]->m_Flag_2A &= ~4u;
-  v1->Eat_358[7]->m_Flag_2A &= ~4u;
+  r513Work->Eat_358[0]->m_Flag_2A &= ~4u;
+  r513Work->Eat_358[1]->m_Flag_2A &= ~4u;
+  r513Work->Eat_358[2]->m_Flag_2A &= ~4u;
+  r513Work->Eat_358[3]->m_Flag_2A &= ~4u;
+  r513Work->Eat_358[4]->m_Flag_2A &= ~4u;
+  r513Work->Eat_358[5]->m_Flag_2A &= ~4u;
+  r513Work->Eat_358[6]->m_Flag_2A &= ~4u;
+  r513Work->Eat_358[7]->m_Flag_2A &= ~4u;
   pG->Flags_STATUS_2_5024[0] |= STA_57;
   while ( 1 )
   {
@@ -4231,10 +4183,10 @@ void __cdecl R513_setPosAng_3BDBC0()
   pG->Flags_STATUS_2_5024[0] &= ~STA_57;
   uses_cEmWrap_getPtr_3BDA30();
   g_R513_work->field_398 = 0xFFFFFFFF;
-  v2 = SceExec(0x14u, R513_execTask_3BA290, 0, 0, SCE_PRIO_2, 0);
-  v3 = g_R513_work;
-  g_R513_work->UnkTaskPtr_388 = v2;
-  cModel::setPos(pPL, &v3->PlayerPos_3A4);
+  sceTask = SceExec(0x14u, R513_execTask_3BA290, 0, 0, SCE_PRIO_2, 0);
+  r513Work2 = g_R513_work;
+  g_R513_work->UnkTaskPtr_388 = sceTask;
+  cModel::setPos(pPL, &r513Work2->PlayerPos_3A4);
   R513_moveObject_3B9650(0);
   SceExit();
 }
@@ -4246,22 +4198,22 @@ void __cdecl R513_setPosAng_3BDBC0()
 // name: LIKELY (was unnamed in the original listing)
 // address taken by: R513Init, R513_InitializeSpecialEvent
 //======================================================================
-void __cdecl R513_removeEnemies_3BDE40()
+void R513_removeEnemies_3BDE40()
 {
-  R513_WORK_mb *v0; // edx
-  int v1; // edi
-  char v2; // bl
-  int v3; // esi
-  cEm *Ptr; // eax
-  int v5; // eax
-  int v6; // esi
-  int v7; // ecx
-  uint8_t v8; // al
-  cEm *v9; // eax
-  int v10; // [esp+Ch] [ebp-1Ch]
-  int v11; // [esp+10h] [ebp-18h]
-  char v12; // [esp+17h] [ebp-11h]
-  _DWORD v13[3]; // [esp+18h] [ebp-10h]
+  R513_WORK_mb *r513Work;
+  int v1;
+  char v2;
+  int v3;
+  cEm *Ptr;
+  int v5;
+  int v6;
+  int v7;
+  uint8_t v8;
+  cEm *em;
+  int v10;
+  int v11;
+  char v12;
+  uint32_t v13[3];
 
   v13[0] = 0x3D;
   v13[1] = 0x3E;
@@ -4270,15 +4222,15 @@ void __cdecl R513_removeEnemies_3BDE40()
   v10 = 0;
   while ( 1 )
   {
-    v0 = g_R513_work;
+    r513Work = g_R513_work;
     v1 = 0;
     v2 = 1;
     v11 = 0;
     do
     {
       v3 = v13[v1];
-      Ptr = cEmWrap::getPtr(&v0->EmWrap_0[v3]);
-      v0 = g_R513_work;
+      Ptr = cEmWrap::getPtr(&r513Work->EmWrap_0[v3]);
+      r513Work = g_R513_work;
       if ( Ptr && Ptr->hp_324 > 0 )
       {
         v2 = 0;
@@ -4312,7 +4264,7 @@ void __cdecl R513_removeEnemies_3BDE40()
           v7 = 2;
         }
         g_R513_work->Sat_34C[v5]->m_Flag_2A &= ~4u;
-        v0->Eat_358[v7]->m_Flag_2A &= ~4u;
+        r513Work->Eat_358[v7]->m_Flag_2A &= ~4u;
       }
       ++v1;
     }
@@ -4322,11 +4274,11 @@ void __cdecl R513_removeEnemies_3BDE40()
     if ( !v12 && v11 == 1 )
     {
       v8 = v13[v10];
-      v0->field_381 = v8;
-      v9 = cEmWrap::getPtr(&v0->EmWrap_0[v8]);
-      if ( v9 )
+      r513Work->field_381 = v8;
+      em = cEmWrap::getPtr(&r513Work->EmWrap_0[v8]);
+      if ( em )
       {
-        v9->flag_3D0 |= 0x10u;
+        em->flag_3D0 |= 0x10u;
         v12 = 1;
       }
     }
@@ -4359,8 +4311,8 @@ void __cdecl R513_removeEnemies_3BDE40()
 //======================================================================
 void R513_InitializeSpecialEvent()
 {
-  cModel *itemModelPtr; // esi
-  uint8_t espCoreKind; // al
+  cModel *itemModelPtr;
+  uint8_t espCoreKind;
 
   SceAtSetEnable(0x12u, 0);
   pG->Flags_STATUS_2_5024[0] |= STA_ESP_COMPULSION_NOSUSPEND;
@@ -4400,34 +4352,34 @@ void R513_InitializeSpecialEvent()
 //======================================================================
 void R513_startEvent_3BE1F0()
 {
-  uint32_t *pRoom_40; // eax
-  uint32_t v1; // esi
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  int i; // esi
-  cEm *Ptr; // eax
-  int j; // esi
-  cEm4e *v6; // eax
-  cEm4e *v7; // eax
-  cEm4e *v8; // esi
-  cEm4e *v9; // eax
-  uint16_t curRoomId_4FAC; // [esp+8h] [ebp-30h]
-  Vec newPos; // [esp+10h] [ebp-28h] BYREF
-  Vec newAng; // [esp+1Ch] [ebp-1Ch] BYREF
-  _DWORD v13[3]; // [esp+28h] [ebp-10h]
+  uint32_t *pRoom;
+  uint32_t v1;
+  ROOM_SAVE_DATA *RoomSavePtr;
+  int i;
+  cEm *Ptr;
+  int j;
+  cEm4e *em4e;
+  cEm4e *em4e2;
+  cEm4e *em4e3;
+  cEm4e *em4e4;
+  uint16_t curRoomId;
+  Vec newPos;
+  Vec newAng;
+  uint32_t v13[3];
 
-  pRoom_40 = pG->pRoom_40;
-  LODWORD(newAng.x) = (char *)pRoom_40 + pRoom_40[0x40];
-  v1 = pRoom_40[0x3B];
-  LODWORD(newAng.z) = (char *)pRoom_40 + pRoom_40[0x3F];
-  curRoomId_4FAC = pG->curRoomId_4FAC;
+  pRoom = pG->pRoom_40;
+  LODWORD(newAng.x) = (char *)pRoom + pRoom[0x40];
+  v1 = pRoom[0x3B];
+  LODWORD(newAng.z) = (char *)pRoom + pRoom[0x3F];
+  curRoomId = pG->curRoomId_4FAC;
   v13[0] = 0x3D;
   v13[1] = 0x3E;
   v13[2] = 0x40;
   LODWORD(newPos.x) = 9;
   LODWORD(newPos.y) = 0xA;
   LODWORD(newPos.z) = 0xC;
-  LODWORD(newAng.y) = (char *)pRoom_40 + v1;
-  if ( (cRoomData::getRoomSavePtr(&RoomData, curRoomId_4FAC)->save_flg_4[0] & 0x10000000) != 0 )
+  LODWORD(newAng.y) = (char *)pRoom + v1;
+  if ( (cRoomData::getRoomSavePtr(&RoomData, curRoomId)->save_flg_4[0] & 0x10000000) != 0 )
     SceExit();
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x10000000u;
@@ -4449,19 +4401,19 @@ void R513_startEvent_3BE1F0()
   }
   for ( j = 0; j < 3; ++j )
   {
-    v6 = (cEm4e *)cEmWrap::getPtr(&g_R513_work->EmWrap_0[v13[j]]);
-    if ( v6 )
-      cEm4e::setMotionNo(v6, *(uint16_t **)((char *)&newAng.x + j * 4));
-    CameraControl::CutCall(&CamCtrl, *((_BYTE *)&newPos.x + j * 4));
+    em4e = (cEm4e *)cEmWrap::getPtr(&g_R513_work->EmWrap_0[v13[j]]);
+    if ( em4e )
+      cEm4e::setMotionNo(em4e, *(uint16_t **)((char *)&newAng.x + j * 4));
+    CameraControl::CutCall(&CamCtrl, *((uint8_t *)&newPos.x + j * 4));
     while ( !CameraControl::IsMotionEnd(&CamCtrl) )
       SceSleep(1u);
   }
-  v7 = (cEm4e *)cEmWrap::getPtr(&g_R513_work->EmWrap_0[0x3D]);
-  v8 = v7;
-  if ( v7 )
+  em4e2 = (cEm4e *)cEmWrap::getPtr(&g_R513_work->EmWrap_0[0x3D]);
+  em4e3 = em4e2;
+  if ( em4e2 )
   {
-    cEm4e::SetSnipePos(v7, 0, 0);
-    cEm4e::SniperModeStart(v8, 0);
+    cEm4e::SetSnipePos(em4e2, 0, 0);
+    cEm4e::SniperModeStart(em4e3, 0);
   }
   CameraControl::CutCall(&CamCtrl, 0x1C);
   cEmWrap::setNoSuspend(&g_R513_work->EmWrap_0[5], 0);
@@ -4490,9 +4442,9 @@ void R513_startEvent_3BE1F0()
     0);
   while ( !CameraControl::IsMotionEnd(&CamCtrl) )
     SceSleep(1u);
-  v9 = (cEm4e *)cEmWrap::getPtr(&g_R513_work->EmWrap_0[0x3D]);
-  if ( v9 )
-    cEm4e::SniperModeEnd(v9);
+  em4e4 = (cEm4e *)cEmWrap::getPtr(&g_R513_work->EmWrap_0[0x3D]);
+  if ( em4e4 )
+    cEm4e::SniperModeEnd(em4e4);
   SceSetEventCancel(0, 0, 0, 0xFFFFFFFF, 1);
   R513_endEvent_3BC220();
 }
@@ -4506,15 +4458,15 @@ void R513_startEvent_3BE1F0()
 //======================================================================
 void R513_removeEnemies_3BE640()
 {
-  cModel *v0; // esi
-  uint8_t v1; // al
-  R513_WORK_mb *v2; // eax
-  cObjScr *ObjPtr; // eax
-  cObjScr *v4; // eax
-  int i; // esi
-  int j; // esi
-  cEm *Ptr; // edi
-  _DWORD v8[5]; // [esp+1Ch] [ebp-18h]
+  cModel *model;
+  uint8_t espPullCoreKindRet;
+  R513_WORK_mb *r513Work;
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  int i;
+  int j;
+  cEm *Ptr;
+  uint32_t v8[5];
 
   pG->Flags_SCENARIO_6_52E4[0] |= SCF_c3;
   SceAtSetEnable(0x13u, 0);
@@ -4525,34 +4477,34 @@ void R513_removeEnemies_3BE640()
   pPL->setNoSuspend(pPL, 1);
   EventMgr::EvtPosSet(&EvtMgr, 29000.0, -2000.0, -32510.0, 1.5707964);
   pG->Flags_STATUS_2_5024[0] |= STA_ESP_COMPULSION_NOSUSPEND;
-  v0 = SceAtItemModelPtr(0x82u);
-  if ( v0 )
+  model = SceAtItemModelPtr(0x82u);
+  if ( model )
   {
-    v0->setNoSuspend(v0, 1);
-    v1 = EspPullCoreKind();
-    g_R513_work->espCoreKind_380 = v1;
+    model->setNoSuspend(model, 1);
+    espPullCoreKindRet = EspPullCoreKind();
+    g_R513_work->espCoreKind_380 = espPullCoreKindRet;
     EstSet_0(
-      v0,
+      model,
       0xFFFFFFFF,
       0,
       0,
       0,
       0x2Du,
       ESP_CORE_FLAG_NO_DELETE|ESP_CORE_FLAG_HIDE_IN_THERMO|ESP_CORE_FLAG_NO_SUSPEND,
-      v1,
+      espPullCoreKindRet,
       0,
       0);
   }
-  v2 = g_R513_work;
+  r513Work = g_R513_work;
   g_R513_work->Eat_358[0]->m_Flag_2A |= 4u;
-  v2->Eat_358[1]->m_Flag_2A |= 4u;
-  v2->Eat_358[2]->m_Flag_2A |= 4u;
-  v2->Eat_358[3]->m_Flag_2A |= 4u;
-  v2->Eat_358[4]->m_Flag_2A |= 4u;
+  r513Work->Eat_358[1]->m_Flag_2A |= 4u;
+  r513Work->Eat_358[2]->m_Flag_2A |= 4u;
+  r513Work->Eat_358[3]->m_Flag_2A |= 4u;
+  r513Work->Eat_358[4]->m_Flag_2A |= 4u;
   ObjPtr = SmdGetObjPtr(0xAE);
   ObjPtr->be_flag_4 &= ~2u;
-  v4 = SmdGetObjPtr(0xAF);
-  v4->be_flag_4 &= ~2u;
+  scrObj = SmdGetObjPtr(0xAF);
+  scrObj->be_flag_4 &= ~2u;
   v8[0] = 0x3B;
   v8[1] = 0x3C;
   v8[2] = 0x3F;
@@ -4580,29 +4532,29 @@ void R513_removeEnemies_3BE640()
 //======================================================================
 void R513_startEvent_3BE900()
 {
-  uint32_t *pRoom_40; // eax
-  uint32_t v1; // edi
-  char *v2; // esi
-  uint16_t *v3; // edi
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  int i; // esi
-  cEm *Ptr; // eax
-  cEm4e *v7; // eax
-  int j; // esi
-  cEm4e *v9; // eax
-  uint16_t curRoomId_4FAC; // [esp-4h] [ebp-4Ch]
-  _DWORD v11[5]; // [esp+8h] [ebp-40h]
-  _DWORD v12[5]; // [esp+1Ch] [ebp-2Ch]
-  _DWORD v13[5]; // [esp+30h] [ebp-18h]
+  uint32_t *pRoom;
+  uint32_t v1;
+  char *v2;
+  uint16_t *v3;
+  ROOM_SAVE_DATA *RoomSavePtr;
+  int i;
+  cEm *Ptr;
+  cEm4e *em4e;
+  int j;
+  cEm4e *em4e2;
+  uint16_t curRoomId;
+  uint32_t v11[5];
+  uint32_t v12[5];
+  uint32_t v13[5];
 
-  pRoom_40 = pG->pRoom_40;
-  v12[0] = (char *)pRoom_40 + pRoom_40[0x41];
-  v12[1] = (char *)pRoom_40 + pRoom_40[0x3E];
-  v1 = pRoom_40[0x42];
-  v12[2] = (char *)pRoom_40 + pRoom_40[0x3C];
-  v2 = (char *)pRoom_40 + pRoom_40[0x3D];
-  v3 = (uint16_t *)((char *)pRoom_40 + v1);
-  curRoomId_4FAC = pG->curRoomId_4FAC;
+  pRoom = pG->pRoom_40;
+  v12[0] = (char *)pRoom + pRoom[0x41];
+  v12[1] = (char *)pRoom + pRoom[0x3E];
+  v1 = pRoom[0x42];
+  v12[2] = (char *)pRoom + pRoom[0x3C];
+  v2 = (char *)pRoom + pRoom[0x3D];
+  v3 = (uint16_t *)((char *)pRoom + v1);
+  curRoomId = pG->curRoomId_4FAC;
   v13[0] = 0x3B;
   v13[1] = 0x3C;
   v13[2] = 0x3F;
@@ -4615,7 +4567,7 @@ void R513_startEvent_3BE900()
   v11[4] = 0x24;
   v12[3] = v2;
   v12[4] = v3;
-  if ( (cRoomData::getRoomSavePtr(&RoomData, curRoomId_4FAC)->save_flg_4[0] & 0x8000000) != 0 )
+  if ( (cRoomData::getRoomSavePtr(&RoomData, curRoomId)->save_flg_4[0] & 0x8000000) != 0 )
     SceExit();
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x8000000u;
@@ -4632,16 +4584,16 @@ void R513_startEvent_3BE900()
   }
   CameraControl::CutCall(&CamCtrl, 0x24);
   SceSleep(0x1Eu);
-  v7 = (cEm4e *)cEmWrap::getPtr(&g_R513_work->EmWrap_0[0x42]);
-  if ( v7 )
-    cEm4e::setMotionNo(v7, v3);
+  em4e = (cEm4e *)cEmWrap::getPtr(&g_R513_work->EmWrap_0[0x42]);
+  if ( em4e )
+    cEm4e::setMotionNo(em4e, v3);
   while ( !CameraControl::IsMotionEnd(&CamCtrl) )
     SceSleep(1u);
   for ( j = 0; j < 4; ++j )
   {
-    v9 = (cEm4e *)cEmWrap::getPtr(&g_R513_work->EmWrap_0[v13[j]]);
-    if ( v9 )
-      cEm4e::setMotionNo(v9, (uint16_t *)v12[j]);
+    em4e2 = (cEm4e *)cEmWrap::getPtr(&g_R513_work->EmWrap_0[v13[j]]);
+    if ( em4e2 )
+      cEm4e::setMotionNo(em4e2, (uint16_t *)v12[j]);
     CameraControl::CutCall(&CamCtrl, v11[j]);
     while ( !CameraControl::IsMotionEnd(&CamCtrl) )
       SceSleep(1u);
@@ -4658,33 +4610,33 @@ void R513_startEvent_3BE900()
 //======================================================================
 cSat *R513_ckFlagSAT()
 {
-  int i; // esi
-  cObjScr *ObjPtr; // eax
-  R513_WORK_mb *v2; // ecx
-  cSat *v3; // eax
-  cSat *v4; // eax
-  cSat *v5; // eax
-  cSat *v6; // eax
+  int i;
+  cObjScr *ObjPtr;
+  R513_WORK_mb *r513Work;
+  cSat *Sat;
+  cSat *Sat2;
+  cSat *Sat3;
+  cSat *Sat4;
 
   for ( i = 0; i < 0x24; ++i )
   {
-    ObjPtr = SmdGetObjPtr((unsigned __int8)byte_729DA4[i]);
+    ObjPtr = SmdGetObjPtr((uint8_t)byte_729DA4[i]);
     ObjPtr->be_flag_4 &= ~2u;
   }
-  v2 = g_R513_work;
-  v3 = g_R513_work->Sat_34C[0];
-  if ( v3 )
-    v3->m_Flag_2A &= ~4u;
-  v4 = v2->Sat_34C[1];
-  if ( v4 )
-    v4->m_Flag_2A &= ~4u;
-  v5 = v2->Sat_34C[2];
-  if ( v5 )
-    v5->m_Flag_2A &= ~4u;
-  v6 = v2->Sat_34C[3];
-  if ( v6 )
-    v6->m_Flag_2A &= ~4u;
-  v2->Sat_34C[3]->m_Flag_2A |= 4u;
+  r513Work = g_R513_work;
+  Sat = g_R513_work->Sat_34C[0];
+  if ( Sat )
+    Sat->m_Flag_2A &= ~4u;
+  Sat2 = r513Work->Sat_34C[1];
+  if ( Sat2 )
+    Sat2->m_Flag_2A &= ~4u;
+  Sat3 = r513Work->Sat_34C[2];
+  if ( Sat3 )
+    Sat3->m_Flag_2A &= ~4u;
+  Sat4 = r513Work->Sat_34C[3];
+  if ( Sat4 )
+    Sat4->m_Flag_2A &= ~4u;
+  r513Work->Sat_34C[3]->m_Flag_2A |= 4u;
   return R513_ckFlagEat();
 }
 
@@ -4734,15 +4686,15 @@ void R513_removeEnemies_3BEC60()
 // name: LIKELY (was unnamed in the original listing)
 // called by: R513_CameraSequenceEvent
 //======================================================================
-void __cdecl R513_spawnEnemies_3BEE40()
+void R513_spawnEnemies_3BEE40()
 {
-  DWORD a; // eax
-  R513_WORK_mb *v1; // ecx
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  cPlayer *v3; // esi
-  cEsp *ppEsp; // [esp+Ch] [ebp-20h] BYREF
-  Vec newPos; // [esp+10h] [ebp-1Ch] BYREF
-  Vec newAng; // [esp+1Ch] [ebp-10h] BYREF
+  DWORD a;
+  R513_WORK_mb *r513Work;
+  ROOM_SAVE_DATA *RoomSavePtr;
+  cPlayer *player;
+  cEsp *ppEsp;
+  Vec newPos;
+  Vec newAng;
 
   a = pG->Flags_ROOM_0_174[0];
   if ( (a & 0x10000000) != 0 )
@@ -4769,22 +4721,22 @@ void __cdecl R513_spawnEnemies_3BEE40()
   pPL->endEvent(pPL, 0);
   ppEsp = 0;
   FadeSet(FADE_NO_SCENARIO, 0, 0xFF000000, 0, 0, 0);
-  v1 = g_R513_work;
+  r513Work = g_R513_work;
   pG->Em_list_5410[0x20].be_flag_0 &= ~2u;
-  cEmWrap::setEm(&v1->EmWrap_0[0x43], 0x20u, 0xFFFFFFFF, 1, 1, 1);
+  cEmWrap::setEm(&r513Work->EmWrap_0[0x43], 0x20u, 0xFFFFFFFF, 1, 1, 1);
   FadeKill(FADE_NO_SCENARIO);
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x20000u;
   CameraControl::Comeback(&CamCtrl, 0);
   newPos.x = 42558.0;
   newPos.y = -2000.0;
-  v3 = pPL;
+  player = pPL;
   newPos.z = -33038.0;
   cModel::setPos(pPL, &newPos);
   newAng.x = 0.0;
   newAng.y = 1.4299999;
   newAng.z = 0.0;
-  cModel::setAng(v3, &newAng);
+  cModel::setAng(player, &newAng);
   SceEventEnd(0);
   SceExit();
 }
@@ -4795,9 +4747,9 @@ void __cdecl R513_spawnEnemies_3BEE40()
 // 1.1.0 FO: 0x003BF590 | RVA: 0x003C0190 | VA: 0x007C0190 | code: same
 // address taken by: R513Init, R513_countdownTask_3BF400
 //======================================================================
-void __cdecl R513_CameraSequenceEvent()
+void R513_CameraSequenceEvent()
 {
-  ROOM_SAVE_DATA *roomSavePtr; // eax
+  ROOM_SAVE_DATA *roomSavePtr;
 
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x4000000) != 0 )
     SceExit();
@@ -4827,13 +4779,13 @@ void __cdecl R513_CameraSequenceEvent()
 // name: LIKELY (was unnamed in the original listing)
 // address taken by: R513Init
 //======================================================================
-void __cdecl R513_startEvent_3BF200()
+void R513_startEvent_3BF200()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  cObjScr *ObjPtr; // eax
-  cObjScr *v2; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
 
-  while ( !cItemMgr::check(&ItemMgr, 0x31u) )
+  while ( !cItemMgr::check(&ItemMgr, ITEM_R513_KEY_0A) )
     SceSleep(1u);
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x400000u;
@@ -4853,11 +4805,11 @@ void __cdecl R513_startEvent_3BF200()
     (MOTION_FLAGS_mb)1u,
     0.0,
     0);
-  v2 = SmdGetObjPtr(0xA5);
-  v2->be_flag_4 |= 0x22u;
+  scrObj = SmdGetObjPtr(0xA5);
+  scrObj->be_flag_4 |= 0x22u;
   MotionSetCore(
-    v2,
-    &v2->Motion_1D8,
+    scrObj,
+    &scrObj->Motion_1D8,
     (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x4C]),
     0,
     0,
@@ -4882,10 +4834,10 @@ void __cdecl R513_startEvent_3BF200()
 // name: GUESS (was unnamed in the original listing)
 // address taken by: R513_batteryCameraStart_3BF570
 //======================================================================
-void __cdecl R513_countdownTask_3BF400()
+void R513_countdownTask_3BF400()
 {
-  int v0; // esi
-  char v1; // bl
+  int v0;
+  char v1;
 
   v0 = 0;
   v1 = 1;
@@ -4935,26 +4887,26 @@ void __cdecl R513_countdownTask_3BF400()
 //======================================================================
 void R513_batteryCameraStart_3BF570()
 {
-  SCE_TASK *v0; // eax
-  R513_WORK_mb *v1; // ecx
-  uint32_t SndId_39C; // eax
-  float *BarrelMtx; // eax
+  SCE_TASK *sceTask;
+  R513_WORK_mb *r513Work;
+  uint32_t SndId;
+  float *BarrelMtx;
 
   EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 0x1Cu, ESP_CORE_FLAG_NONE, 0, 0, 0);
   SceExec(0x14u, R513_playSoundThreeTimes_3BC790, 0, 0, SCE_PRIO_2, 0);
   SceExec(0x14u, R513_countdownTask_3BF400, 0, 0, SCE_PRIO_2, 0);
-  v0 = SceExec(0x14u, R513_effects_3BCAA0, 0, 0, SCE_PRIO_2, 0);
-  v1 = g_R513_work;
-  g_R513_work->UnkTaskPtr_394 = v0;
-  SndId_39C = v1->SndId_39C;
-  if ( SndId_39C )
+  sceTask = SceExec(0x14u, R513_effects_3BCAA0, 0, 0, SCE_PRIO_2, 0);
+  r513Work = g_R513_work;
+  g_R513_work->UnkTaskPtr_394 = sceTask;
+  SndId = r513Work->SndId_39C;
+  if ( SndId )
   {
-    SndStrReq_0(SndId_39C, 8, 0, 0);
-    v1 = g_R513_work;
+    SndStrReq_0(SndId, 8, 0, 0);
+    r513Work = g_R513_work;
   }
   if ( (pG->Flags_ROOM_0_174[0] & 0x400000) != 0 )
   {
-    BarrelMtx = (float *)cObjBattery::getBarrelMtx(v1->ObjBattery_344[1]);
+    BarrelMtx = (float *)cObjBattery::getBarrelMtx(r513Work->ObjBattery_344[1]);
     CameraControl::startBattery(&CamCtrl, (float (*)[4])BarrelMtx, 1);
     SceEventEnd(0);
   }
@@ -4973,7 +4925,7 @@ void R513_batteryCameraStart_3BF570()
 // name: LIKELY (was unnamed in the original listing)
 // address taken by: R513_moveObject_3BF770
 //======================================================================
-void __cdecl R513_startEvent_3BF6A0()
+void R513_startEvent_3BF6A0()
 {
   SceEventStart(1);
   SceSetEventCancel(1, sub_3BF690, 0, 0xFFFFFFFF, 1);
@@ -4993,21 +4945,21 @@ void __cdecl R513_startEvent_3BF6A0()
 // name: GUESS (was unnamed in the original listing)
 // address taken by: R513_MainBattleManager
 //======================================================================
-void __cdecl __noreturn R513_moveObject_3BF770()
+void R513_moveObject_3BF770()
 {
-  int v0; // esi
-  cEm *Ptr; // eax
-  cEm *v2; // eax
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  char v4; // bl
-  int i; // edi
-  int v6; // esi
-  cEm *v7; // eax
-  int v8; // ecx
-  cObjScr *ObjPtr; // eax
-  _DWORD v10[5]; // [esp+Ch] [ebp-20h]
-  int v11; // [esp+20h] [ebp-Ch]
-  char v12; // [esp+24h] [ebp-8h]
+  int v0;
+  cEm *Ptr;
+  cEm *em;
+  ROOM_SAVE_DATA *RoomSavePtr;
+  char v4;
+  int i;
+  int v6;
+  cEm *em2;
+  int v8;
+  cObjScr *ObjPtr;
+  uint32_t v10[5];
+  int v11;
+  char v12;
 
   v10[0] = 0x3B;
   v10[1] = 0x3C;
@@ -5038,8 +4990,8 @@ void __cdecl __noreturn R513_moveObject_3BF770()
       SceExec(0x14u, R513_startEvent_3BF6A0, 0, 0, SCE_PRIO_2, 0);
     }
 LABEL_9:
-    v2 = cEmWrap::getPtr(&g_R513_work->EmWrap_0[0x42]);
-    if ( v2 && v2->hp_324 <= 0 )
+    em = cEmWrap::getPtr(&g_R513_work->EmWrap_0[0x42]);
+    if ( em && em->hp_324 <= 0 )
     {
       SceAtSetEnable(0x1Bu, 0);
       SceAtSetEnable(0x23u, 0);
@@ -5053,10 +5005,10 @@ LABEL_9:
     for ( i = 0; i < 5; ++i )
     {
       v6 = v10[i];
-      v7 = cEmWrap::getPtr(&g_R513_work->EmWrap_0[v6]);
-      if ( !v7 || v7->hp_324 <= 0 )
+      em2 = cEmWrap::getPtr(&g_R513_work->EmWrap_0[v6]);
+      if ( !em2 || em2->hp_324 <= 0 )
       {
-        if ( *((_BYTE *)&v11 + i) )
+        if ( *((uint8_t *)&v11 + i) )
           continue;
         switch ( v6 )
         {
@@ -5084,9 +5036,9 @@ LABEL_9:
           ObjPtr = SmdGetObjPtr(0xAE);
           ObjPtr->be_flag_4 |= 2u;
         }
-        *((_BYTE *)&v11 + i) = 1;
+        *((uint8_t *)&v11 + i) = 1;
       }
-      if ( !*((_BYTE *)&v11 + i) )
+      if ( !*((uint8_t *)&v11 + i) )
         v4 = 0;
     }
     if ( v4 )
@@ -5105,18 +5057,18 @@ LABEL_9:
 // 1.1.0 FO: 0x003BFF80 | RVA: 0x003C0B80 | VA: 0x007C0B80 | code: same
 // address taken by: R513Init, R513_ActivateObjectsAndStartBattle
 //======================================================================
-void __cdecl R513_MainBattleManager()
+void R513_MainBattleManager()
 {
-  ROOM_SAVE_DATA *roomSavePtr; // eax
-  SCE_TASK *v1; // eax
-  R513_WORK_mb *R513_workPtr; // ecx
-  GLOBAL_WK *v3; // eax
-  GLOBAL_WK *v4; // eax
-  double i; // st7
-  SCE_TASK *v6; // eax
-  R513_WORK_mb *v7; // ecx
-  GLOBAL_WK *v8; // eax
-  float v9; // [esp+Ch] [ebp-8h]
+  ROOM_SAVE_DATA *roomSavePtr;
+  SCE_TASK *sceTask;
+  R513_WORK_mb *R513_workPtr;
+  GLOBAL_WK *game;
+  GLOBAL_WK *game2;
+  double i;
+  SCE_TASK *sceTask2;
+  R513_WORK_mb *r513Work;
+  GLOBAL_WK *game3;
+  float i2;
 
   g_R513_work->PlayerPos_3A4 = pPL->pos_94;
   pG->Flags_STATUS_2_5024[0] |= STA_TIMER_NO_PAUSE;
@@ -5139,9 +5091,9 @@ void __cdecl R513_MainBattleManager()
   else
   {
     pG->Flags_ROOM_0_174[0] |= 0x8000000u;
-    v1 = SceExec(0x14u, R513_moveObject_3BF770, 0, 0, SCE_PRIO_2, 0);
+    sceTask = SceExec(0x14u, R513_moveObject_3BF770, 0, 0, SCE_PRIO_2, 0);
     R513_workPtr = g_R513_work;
-    g_R513_work->UnkTaskPtr_390 = v1;
+    g_R513_work->UnkTaskPtr_390 = sceTask;
   }
   R513_workPtr->Eat_358[0]->m_Flag_2A &= ~4u;
   R513_workPtr->Eat_358[1]->m_Flag_2A &= ~4u;
@@ -5158,13 +5110,13 @@ void __cdecl R513_MainBattleManager()
   if ( KeyTrgCheck_0(KEY_CANCEL) )
   {
 LABEL_11:
-    v3 = pG;
+    game = pG;
   }
   else
   {
     while ( 1 )
     {
-      v3 = pG;
+      game = pG;
       if ( (pG->Flags_ROOM_0_174[0] & 0x4000000) != 0 )
         break;
       SceSleep(1u);
@@ -5175,38 +5127,38 @@ LABEL_11:
         goto LABEL_11;
     }
   }
-  v3->Flags_STATUS_2_5024[0] &= ~STA_57;
+  game->Flags_STATUS_2_5024[0] &= ~STA_57;
   R513_CheckEnemyHealthAndFlags();
   R513_destroyEnemies36to39_3BACA0();
-  v4 = pG;
+  game2 = pG;
   if ( (pG->Flags_ROOM_0_174[0] & 0x4000000) != 0 )
   {
-    for ( i = 0.0; ; i = pG->deltaTime_70 + v9 )
+    for ( i = 0.0; ; i = pG->deltaTime_70 + i2 )
     {
-      v9 = i;
-      if ( v9 >= 45.0 )
+      i2 = i;
+      if ( i2 >= 45.0 )
         break;
       SubScreenWait(5);
       SceSleep(1u);
     }
     SubScreenWait(1);
-    v4 = pG;
+    game2 = pG;
   }
-  v4->Flags_STATUS_2_5024[0] &= ~STA_TIMER_NO_PAUSE;
+  game2->Flags_STATUS_2_5024[0] &= ~STA_TIMER_NO_PAUSE;
   g_R513_work->field_398 = 0xFFFFFFFF;
-  v6 = SceExec(0x14u, R513_execTask_3BCBB0, 0, 0, SCE_PRIO_2, 0);
-  v7 = g_R513_work;
-  g_R513_work->UnkTaskPtr_38C = v6;
-  cModel::setPos(pPL, &v7->PlayerPos_3A4);
+  sceTask2 = SceExec(0x14u, R513_execTask_3BCBB0, 0, 0, SCE_PRIO_2, 0);
+  r513Work = g_R513_work;
+  g_R513_work->UnkTaskPtr_38C = sceTask2;
+  cModel::setPos(pPL, &r513Work->PlayerPos_3A4);
   R513_moveObject_3B9650(1);
-  v8 = pG;
+  game3 = pG;
   if ( (pG->Flags_ROOM_0_174[0] & 0x4000000) != 0 )
   {
     SceAtSetEnable(0x16u, 0);
     SceAtSetEnable(0x18u, 0);
-    v8 = pG;
+    game3 = pG;
   }
-  v8->Flags_ROOM_0_174[0] &= ~0x400000u;
+  game3->Flags_ROOM_0_174[0] &= ~0x400000u;
   SceExit();
 }
 
@@ -5216,13 +5168,13 @@ LABEL_11:
 // 1.1.0 FO: 0x003C0350 | RVA: 0x003C0F50 | VA: 0x007C0F50 | code: same
 // address taken by: R513Init
 //======================================================================
-void __cdecl R513_ActivateObjectsAndStartBattle()
+void R513_ActivateObjectsAndStartBattle()
 {
-  ROOM_SAVE_DATA *roomSavePtr; // eax
-  cObjScr *objA8Ptr; // eax
-  cObjScr *ObjPtr; // eax
+  ROOM_SAVE_DATA *roomSavePtr;
+  cObjScr *objA8Ptr;
+  cObjScr *ObjPtr;
 
-  while ( !cItemMgr::check(&ItemMgr, 0x33u) )
+  while ( !cItemMgr::check(&ItemMgr, ITEM_R513_KEY_0B) )
     SceSleep(1u);
   roomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   roomSavePtr->save_flg_4[0] |= 0x200000u;
@@ -5270,20 +5222,20 @@ void __cdecl R513_ActivateObjectsAndStartBattle()
 // 1.1.0 FO: 0x003C0550 | RVA: 0x003C1150 | VA: 0x007C1150 | code: same
 // address taken by: prologSt5
 //======================================================================
-void __cdecl R513Init()
+void R513Init()
 {
-  uint32_t *pRoom_40; // eax
-  R513_WORK_mb *v1; // eax
-  cObjScr *ObjPtr; // eax
-  cObjScr *v3; // eax
-  cObjScr *v4; // eax
-  cObjScr *v5; // eax
-  cObjScr *v6; // eax
-  cObjScr *v7; // eax
-  cObjScr *v8; // eax
-  cObjScr *v9; // eax
-  cObjScr *v10; // eax
-  cEm *ppEm; // [esp+18h] [ebp-8h] BYREF
+  uint32_t *pRoom;
+  R513_WORK_mb *r513Work;
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  cObjScr *scrObj2;
+  cObjScr *scrObj3;
+  cObjScr *scrObj4;
+  cObjScr *scrObj5;
+  cObjScr *scrObj6;
+  cObjScr *scrObj7;
+  cObjScr *scrObj8;
+  cEm *ppEm;
 
   g_R513_work = (R513_WORK_mb *)mem_calloc(0x3BCu, 0, 0, 1, 0xDu);
   R516_CheckRoomFlags((int)&g_R513_work->field_3B4);
@@ -5319,17 +5271,17 @@ void __cdecl R513Init()
     0,
     0,
     0);
-  pRoom_40 = pG->pRoom_40;
+  pRoom = pG->pRoom_40;
   WireSetMot(
     WireIdR51C_00,
-    (uint32_t)pRoom_40 + pRoom_40[0x47],
-    (uint32_t)pRoom_40 + pRoom_40[0x43],
-    (uint32_t)pRoom_40 + pRoom_40[0x48],
-    (uint32_t)pRoom_40 + pRoom_40[0x44],
-    (uint32_t)pRoom_40 + pRoom_40[0x49],
-    (uint32_t)pRoom_40 + pRoom_40[0x45],
-    (uint32_t)pRoom_40 + pRoom_40[0x4A],
-    (uint32_t)pRoom_40 + pRoom_40[0x46]);
+    (uint32_t)pRoom + pRoom[0x47],
+    (uint32_t)pRoom + pRoom[0x43],
+    (uint32_t)pRoom + pRoom[0x48],
+    (uint32_t)pRoom + pRoom[0x44],
+    (uint32_t)pRoom + pRoom[0x49],
+    (uint32_t)pRoom + pRoom[0x45],
+    (uint32_t)pRoom + pRoom[0x4A],
+    (uint32_t)pRoom + pRoom[0x46]);
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x100000) != 0 )
   {
     R513_createObject_3B71C0(1);
@@ -5365,43 +5317,43 @@ void __cdecl R513Init()
   R513_createEatCollision_3BD580();
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x100000) != 0 )
   {
-    v1 = g_R513_work;
+    r513Work = g_R513_work;
     g_R513_work->Sat_34C[1]->m_Flag_2A &= ~4u;
-    v1->Eat_358[3]->m_Flag_2A &= ~4u;
-    v1->Sat_34C[0]->m_Flag_2A &= ~4u;
-    v1->Eat_358[2]->m_Flag_2A &= ~4u;
-    v1->Sat_34C[2]->m_Flag_2A &= ~4u;
-    v1->Eat_358[5]->m_Flag_2A &= ~4u;
+    r513Work->Eat_358[3]->m_Flag_2A &= ~4u;
+    r513Work->Sat_34C[0]->m_Flag_2A &= ~4u;
+    r513Work->Eat_358[2]->m_Flag_2A &= ~4u;
+    r513Work->Sat_34C[2]->m_Flag_2A &= ~4u;
+    r513Work->Eat_358[5]->m_Flag_2A &= ~4u;
   }
   R513_Event_Function_8190();
   R50a_Event_Function_7F60();
   ObjPtr = SmdGetObjPtr(0xAE);
   ObjPtr->be_flag_4 |= 2u;
-  v3 = SmdGetObjPtr(0xAF);
-  v3->be_flag_4 |= 2u;
+  scrObj = SmdGetObjPtr(0xAF);
+  scrObj->be_flag_4 |= 2u;
   SceAtDataSet_exec(0x15u, SCE_LEVEL_ANY, 0, R513_setPosAng_3BDBC0, 0, 1u);
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x400000) != 0 )
   {
     SceAtSetEnable(0x17u, 0);
-    v4 = SmdGetObjPtr(0xA7);
-    v4->pos_94.x = -14942.521;
-    v4->pos_94.y = -4104.8599;
-    v4->pos_94.z = -12725.28;
-    v4->be_flag_4 |= 0x22u;
+    scrObj2 = SmdGetObjPtr(0xA7);
+    scrObj2->pos_94.x = -14942.521;
+    scrObj2->pos_94.y = -4104.8599;
+    scrObj2->pos_94.z = -12725.28;
+    scrObj2->be_flag_4 |= 0x22u;
     MotionSetCore(
-      v4,
-      &v4->Motion_1D8,
+      scrObj2,
+      &scrObj2->Motion_1D8,
       (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x4B]),
       0,
       0,
       (MOTION_FLAGS_mb)1u,
       0.0,
       0);
-    v5 = SmdGetObjPtr(0xA5);
-    v5->be_flag_4 |= 0x22u;
+    scrObj3 = SmdGetObjPtr(0xA5);
+    scrObj3->be_flag_4 |= 0x22u;
     MotionSetCore(
-      v5,
-      &v5->Motion_1D8,
+      scrObj3,
+      &scrObj3->Motion_1D8,
       (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x4C]),
       0,
       0,
@@ -5430,14 +5382,14 @@ void __cdecl R513Init()
   {
     SceAtSetEnable(0x15u, 0);
     SceAtSetEnable(0x17u, 0);
-    v6 = SmdGetObjPtr(0xA1);
-    v6->be_flag_4 &= ~2u;
-    v7 = SmdGetObjPtr(0x9F);
-    v7->be_flag_4 &= ~2u;
-    v8 = SmdGetObjPtr(0xA5);
-    v8->be_flag_4 &= ~2u;
-    v9 = SmdGetObjPtr(0xA7);
-    v9->be_flag_4 &= ~2u;
+    scrObj4 = SmdGetObjPtr(0xA1);
+    scrObj4->be_flag_4 &= ~2u;
+    scrObj5 = SmdGetObjPtr(0x9F);
+    scrObj5->be_flag_4 &= ~2u;
+    scrObj6 = SmdGetObjPtr(0xA5);
+    scrObj6->be_flag_4 &= ~2u;
+    scrObj7 = SmdGetObjPtr(0xA7);
+    scrObj7->be_flag_4 &= ~2u;
     EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 0x1Du, ESP_CORE_FLAG_NO_SUSPEND, 0, 0, 0);
     SceAtSetEnable(0x1Fu, 1);
     SceAtSetEnable(0x20u, 1);
@@ -5482,8 +5434,8 @@ void __cdecl R513Init()
     ppEm->pos_94.y = ppEm->pos_94.y - 1000000.0;
     getRoomEtcBox(6u, (cEmBox **)&ppEm, 1);
     ppEm->pos_94.y = ppEm->pos_94.y - 1000000.0;
-    v10 = SmdGetObjPtr(0xAF);
-    v10->be_flag_4 &= ~2u;
+    scrObj8 = SmdGetObjPtr(0xAF);
+    scrObj8->be_flag_4 &= ~2u;
   }
   else
   {
@@ -5510,6 +5462,4 @@ void dynInit_flt_87BE40_plusPi_6FF640()
 {
   flt_87BE40 = flt_81E900 + 3.141592741012573;
 }
-// 81E900: using guessed type float flt_81E900;
-// 87BE40: using guessed type float flt_87BE40;
 

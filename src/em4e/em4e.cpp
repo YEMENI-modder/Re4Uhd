@@ -17,9 +17,9 @@ ATK_INFO stru_7F97EC = { 250.0, PL_DM_AUTO, 100u, 0u, 10u, 0u, 0u }; // idb | EX
 // 1.1.0 FO: 0x00184400 | RVA: 0x00185000 | VA: 0x00585000 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl em4e_R0_Move(cEm4e *a1)
+void em4e_R0_Move(cEm4e *em4e)
 {
-  em4e_R1_move_tbl[a1->r_no_1_FD](a1);
+  em4e_R1_move_tbl[em4e->r_no_1_FD](em4e);
 }
 
 //======================================================================
@@ -29,37 +29,37 @@ void __cdecl em4e_R0_Move(cEm4e *a1)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-void __cdecl em4e_updateMotionState_184F50(cEm4e *a1)
+void em4e_updateMotionState_184F50(cEm4e *pEm)
 {
-  _DWORD v1[2]; // [esp+10h] [ebp-8h]
+  uint32_t v1[2];
 
-  if ( a1->r_no_0_FC != 3 )
+  if ( pEm->r_no_0_FC != 3 )
   {
-    if ( a1->motionData_530 == (uint16_t *)0xFFFFFFFF )
-      *(_DWORD *)&a1->r_no_0_FC = 1;
-    if ( a1->r_no_2_FE != 1 )
+    if ( pEm->motionData_530 == (uint16_t *)0xFFFFFFFF )
+      *(uint32_t *)&pEm->r_no_0_FC = 1;
+    if ( pEm->r_no_2_FE != 1 )
     {
-      MotionSetCore(a1, &a1->Motion_1D8, a1->motionData_530, 0, 0, (MOTION_FLAGS_mb)0x11u, 0.0, 0);
-      ++a1->r_no_2_FE;
-      if ( !a1->field_968 )
+      MotionSetCore(pEm, &pEm->Motion_1D8, pEm->motionData_530, 0, 0, (MOTION_FLAGS_mb)0x11u, 0.0, 0);
+      ++pEm->r_no_2_FE;
+      if ( !pEm->field_968 )
       {
         v1[0] = 8;
         v1[1] = 6;
-        if ( (a1->flag_3D0 & 1) == 0 )
-          a1->field_97C = 1;
-        a1->SndHandleId_980 = SndCall(6u, v1[a1->set_395], &a1->pos_94, 0, 0, 0);
-        a1->field_968 = 1;
+        if ( (pEm->flag_3D0 & 1) == 0 )
+          pEm->field_97C = 1;
+        pEm->SndHandleId_980 = SndCall(6u, v1[pEm->set_395], &pEm->pos_94, 0, 0, 0);
+        pEm->field_968 = 1;
       }
     }
-    if ( a1->field_97C == 1 && (a1->flag_3D0 & 1) != 0 )
+    if ( pEm->field_97C == 1 && (pEm->flag_3D0 & 1) != 0 )
     {
-      SndStop(a1->SndHandleId_980, 0);
-      a1->field_97C = 0;
+      SndStop(pEm->SndHandleId_980, 0);
+      pEm->field_97C = 0;
     }
-    if ( MotionMove(a1, 0) )
+    if ( MotionMove(pEm, 0) )
     {
-      *(_DWORD *)&a1->r_no_0_FC = 1;
-      SndCall(6u, 7u, &a1->pos_94, 0, 0, 0);
+      *(uint32_t *)&pEm->r_no_0_FC = 1;
+      SndCall(6u, 7u, &pEm->pos_94, 0, 0, 0);
     }
   }
 }
@@ -70,11 +70,10 @@ void __cdecl em4e_updateMotionState_184F50(cEm4e *a1)
 // 1.1.0 FO: 0x00184590 | RVA: 0x00185190 | VA: 0x00585190 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl em4e_R0_Damage(cEm4e *a1)
+void em4e_R0_Damage(cEm4e *em4e)
 {
-  em4e_R1_dm_tbl[a1->r_no_1_FD](a1);
+  em4e_R1_dm_tbl[em4e->r_no_1_FD](em4e);
 }
-// 1851C0: using guessed type int __cdecl nullfunc_13(_DWORD);
 
 //======================================================================
 // em4e_R0_Die
@@ -82,13 +81,13 @@ void __cdecl em4e_R0_Damage(cEm4e *a1)
 // 1.1.0 FO: 0x001845D0 | RVA: 0x001851D0 | VA: 0x005851D0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl em4e_R0_Die(cEm4e *a1)
+void em4e_R0_Die(cEm4e *em4e)
 {
-  int r_no_1_FD; // ecx
+  int r_no_1;
 
-  r_no_1_FD = a1->r_no_1_FD;
-  a1->Motion_1D8.Mot_flag_44 &= ~0x2000000u;
-  em4e_R1_die_tbl[r_no_1_FD](a1);
+  r_no_1 = em4e->r_no_1_FD;
+  em4e->Motion_1D8.Mot_flag_44 &= ~0x2000000u;
+  em4e_R1_die_tbl[r_no_1](em4e);
 }
 
 //======================================================================
@@ -96,14 +95,15 @@ void __cdecl em4e_R0_Die(cEm4e *a1)
 // FO: 0x00184520 | RVA: 0x00185120 | VA: 0x00585120 | address: VERIFIED
 // 1.1.0 FO: 0x00184600 | RVA: 0x00185200 | VA: 0x00585200 | code: same
 // called by: R513_BossDefeatSequence, R513_cameraCut_3BAD30
+// call: __thiscall
 //======================================================================
-void __thiscall cEm4e::setBreak(cEm4e *this)
+void cEm4e::setBreak(cEm4e *this)
 {
   if ( this->r_no_0_FC != 3 )
   {
     this->hp_324 = 0;
     EmSetDie(this);
-    *(_DWORD *)&this->r_no_0_FC = 3;
+    *(uint32_t *)&this->r_no_0_FC = 3;
   }
 }
 
@@ -114,22 +114,22 @@ void __thiscall cEm4e::setBreak(cEm4e *this)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-void __cdecl em4e_startBreakEffect_185160(cEm4e *a1)
+void em4e_startBreakEffect_185160(cEm4e *em4e)
 {
-  bool v1; // zf
-  unsigned int owner[2]; // [esp+4h] [ebp-8h]
+  bool flag;
+  uint32_t owner[2];
 
-  v1 = a1->r_no_2_FE == 0;
+  flag = em4e->r_no_2_FE == 0;
   owner[0] = 0x35;
   owner[1] = 0x36;
-  if ( v1 )
+  if ( flag )
   {
-    EstSet_0(0, 0xFFFFFFFF, &a1->pos_94, &a1->ang_A0, owner[a1->type_101], 4u, ESP_CORE_FLAG_NONE, 0, 0, 0);
-    SndStop(a1->SndHandleId_40C, 0);
-    SndCall(6u, 0x13u, &a1->pos_94, 0, 0, 0);
-    a1->be_flag_4 &= ~2u;
-    a1->atari_2B4.m_flag_1A &= 0xFCFFu;
-    ++a1->r_no_2_FE;
+    EstSet_0(0, 0xFFFFFFFF, &em4e->pos_94, &em4e->ang_A0, owner[em4e->type_101], 4u, ESP_CORE_FLAG_NONE, 0, 0, 0);
+    SndStop(em4e->SndHandleId_40C, 0);
+    SndCall(6u, 0x13u, &em4e->pos_94, 0, 0, 0);
+    em4e->be_flag_4 &= ~2u;
+    em4e->atari_2B4.m_flag_1A &= 0xFCFFu;
+    ++em4e->r_no_2_FE;
   }
 }
 
@@ -138,13 +138,14 @@ void __cdecl em4e_startBreakEffect_185160(cEm4e *a1)
 // FO: 0x00184610 | RVA: 0x00185210 | VA: 0x00585210 | address: VERIFIED
 // 1.1.0 FO: 0x001846F0 | RVA: 0x001852F0 | VA: 0x005852F0 | code: same
 // called by: cEm4e::move
+// call: __thiscall
 //======================================================================
-void __thiscall cEm4e::CannonBomb(cEm4e *this)
+void cEm4e::CannonBomb(cEm4e *this)
 {
-  uint32_t *pdword53C; // eax
-  float x; // eax
-  float z; // edx
-  Vec pPos; // [esp+Ch] [ebp-10h] BYREF
+  uint32_t *pdword53C;
+  float x;
+  float z;
+  Vec pPos;
 
   if ( this->field_544 )
   {
@@ -224,17 +225,18 @@ void __cdecl createEspEffect_0x35(float _x, float _y, float _z, float effSpeedX,
 // FO: 0x001848E0 | RVA: 0x001854E0 | VA: 0x005854E0 | address: VERIFIED
 // 1.1.0 FO: 0x001849C0 | RVA: 0x001855C0 | VA: 0x005855C0 | code: same
 // called by: R513_cameraCut_3BAD30, R513_startEvent_3BE1F0, R513_startEvent_3BE900
+// call: __thiscall
 //======================================================================
-uint16_t *__thiscall cEm4e::setMotionNo(cEm4e *this, uint16_t *a2)
+uint16_t *cEm4e::setMotionNo(cEm4e *this, uint16_t *a2)
 {
-  uint16_t *result; // eax
+  uint16_t *result;
 
   if ( this->r_no_0_FC != 3 )
   {
     result = a2;
     this->motionData_530 = a2;
     if ( a2 != (uint16_t *)0xFFFFFFFF )
-      *(_DWORD *)&this->r_no_0_FC = 0x201;
+      *(uint32_t *)&this->r_no_0_FC = 0x201;
   }
   return result;
 }
@@ -244,8 +246,9 @@ uint16_t *__thiscall cEm4e::setMotionNo(cEm4e *this, uint16_t *a2)
 // FO: 0x00184920 | RVA: 0x00185520 | VA: 0x00585520 | address: VERIFIED
 // 1.1.0 FO: 0x00184A00 | RVA: 0x00185600 | VA: 0x00585600 | code: same
 // called by: R513_setSnipePositions_3B9800, R513_setSnipePositions_3B9A90, R513_setSnipePositions_3B9C90, R513_setSnipePositions_3B9E90, R513_setSnipePositions_3BA090, R513_setSnipePositions_3BA370, R513_setSnipePositions_3BA490
+// call: __thiscall
 //======================================================================
-void __thiscall cEm4e::setDelay(cEm4e *this, uint32_t a2, uint32_t a3)
+void cEm4e::setDelay(cEm4e *this, uint32_t a2, uint32_t a3)
 {
   this->delayParams_534[0] = a2;
   this->delayParams_534[1] = a3;
@@ -259,18 +262,19 @@ void __thiscall cEm4e::setDelay(cEm4e *this, uint32_t a2, uint32_t a3)
 // 1.1.0 FO: 0x00184A40 | RVA: 0x00185640 | VA: 0x00585640 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: em4e_act_gatlingFire_186EE0
+// call: __thiscall
 //======================================================================
-int __thiscall em4e_fireEffect_185560(cEm *this)
+int em4e_fireEffect_185560(cEm *this)
 {
-  cParts *PartsPtr; // edi
-  cObj08 *v3; // edi
-  float v5; // [esp+14h] [ebp-38h]
-  float v6; // [esp+14h] [ebp-38h]
-  float v7; // [esp+14h] [ebp-38h]
-  Vec pAng; // [esp+18h] [ebp-34h] BYREF
-  Vec src; // [esp+24h] [ebp-28h] BYREF
-  Vec dst; // [esp+30h] [ebp-1Ch] BYREF
-  Vec pSpd; // [esp+3Ch] [ebp-10h] BYREF
+  cParts *PartsPtr;
+  cObj08 *obj08;
+  float v5;
+  float v6;
+  float v7;
+  Vec pAng;
+  Vec src;
+  Vec dst;
+  Vec pSpd;
 
   EstSet_0(this, 0xFFFFFFFF, 0, 0, 0x36u, 0, ESP_CORE_FLAG_NONE, 0, this, 0);
   SndCall(6u, 4u, &this->pos_94, 0, 0, 0);
@@ -287,7 +291,7 @@ int __thiscall em4e_fireEffect_185560(cEm *this)
   PSMTXMultVec(PartsPtr->mat_C, &src, &src);
   PSMTXMultVec(PartsPtr->mat_C, &dst, &dst);
   pAng = PartsPtr->ang_A0;
-  v3 = SetObj08(
+  obj08 = SetObj08(
          this,
          (cModelData *)((char *)pG->pCore_48 + pG->pCore_48[8]),
          (uint32_t *)((char *)pG->pCore_48 + pG->pCore_48[9]),
@@ -295,8 +299,8 @@ int __thiscall em4e_fireEffect_185560(cEm *this)
          &pAng,
          0xC0000000,
          &stru_7F97EC);
-  *((_DWORD *)this + 0x14F) = v3;
-  if ( v3 )
+  *((uint32_t *)this + 0x14F) = obj08;
+  if ( obj08 )
   {
     pSpd.x = dst.x - src.x;
     pSpd.y = dst.y - src.y;
@@ -306,10 +310,10 @@ int __thiscall em4e_fireEffect_185560(cEm *this)
     pSpd.x = pSpd.x / v7 * 1000.0;
     pSpd.y = pSpd.y / v7 * 1000.0;
     pSpd.z = 1000.0 * (pSpd.z / v7);
-    SetObj08Spd(v3, &pSpd, 0.0, 100.0, 0x12C);
-    *((_DWORD *)this + 0x150) = RoomSeCall(
+    SetObj08Spd(obj08, &pSpd, 0.0, 100.0, 0x12C);
+    *((uint32_t *)this + 0x150) = RoomSeCall(
                                   0x1Au,
-                                  (Vec *)(*((_DWORD *)this + 0x14F) + 0x94),
+                                  (Vec *)(*((uint32_t *)this + 0x14F) + 0x94),
                                   0,
                                   0,
                                   *((cModel **)this + 0x14F));
@@ -333,24 +337,25 @@ int __thiscall em4e_fireEffect_185560(cEm *this)
 // FO: 0x00184C20 | RVA: 0x00185820 | VA: 0x00585820 | address: VERIFIED
 // 1.1.0 FO: 0x00184D00 | RVA: 0x00185900 | VA: 0x00585900 | code: same
 // called by: R513_startEvent_3BE1F0
+// call: __thiscall
 //======================================================================
-void __thiscall cEm4e::SniperModeStart(cEm4e *this, int a2)
+void cEm4e::SniperModeStart(cEm4e *this, int a2)
 {
-  uint32_t flag_3D0; // eax
-  bool v4; // zf
+  uint32_t flag;
+  bool flag2;
 
   if ( this->hp_324 )
   {
-    flag_3D0 = this->flag_3D0;
-    if ( (flag_3D0 & 0x20) == 0 )
+    flag = this->flag_3D0;
+    if ( (flag & 0x20) == 0 )
     {
-      v4 = this->type_101 == 0;
-      this->flag_3D0 = flag_3D0 | 0x20;
-      if ( v4 )
+      flag2 = this->type_101 == 0;
+      this->flag_3D0 = flag | 0x20;
+      if ( flag2 )
         MotionSetCore(
           this,
           &this->Motion_1D8,
-          (uint16_t *)((char *)this->pFile_380 + *((_DWORD *)this->pFile_380 + 0xF)),
+          (uint16_t *)((char *)this->pFile_380 + *((uint32_t *)this->pFile_380 + 0xF)),
           0,
           0,
           (MOTION_FLAGS_mb)5u,
@@ -360,7 +365,7 @@ void __thiscall cEm4e::SniperModeStart(cEm4e *this, int a2)
         MotionSetCore(
           this,
           &this->Motion_1D8,
-          (uint16_t *)((char *)this->pFile_380 + *((_DWORD *)this->pFile_380 + 0x11)),
+          (uint16_t *)((char *)this->pFile_380 + *((uint32_t *)this->pFile_380 + 0x11)),
           0,
           0,
           (MOTION_FLAGS_mb)1u,
@@ -381,14 +386,15 @@ void __thiscall cEm4e::SniperModeStart(cEm4e *this, int a2)
 // FO: 0x00184D20 | RVA: 0x00185920 | VA: 0x00585920 | address: VERIFIED
 // 1.1.0 FO: 0x00184E00 | RVA: 0x00185A00 | VA: 0x00585A00 | code: same
 // called by: R513_setSnipePositions_3B9800, R513_setSnipePositions_3B9A90, R513_setSnipePositions_3B9C90, R513_setSnipePositions_3B9E90, R513_setSnipePositions_3BA090, R513_startEvent_3BE1F0
+// call: __thiscall
 //======================================================================
-void __thiscall cEm4e::SniperModeEnd(cEm4e *this)
+void cEm4e::SniperModeEnd(cEm4e *this)
 {
   if ( this->hp_324 )
   {
     this->flag_3D0 &= ~0x20u;
     SndStop(this->SndHandleId_40C, 0);
-    *(_DWORD *)&this->r_no_0_FC = 1;
+    *(uint32_t *)&this->r_no_0_FC = 1;
   }
 }
 
@@ -397,43 +403,44 @@ void __thiscall cEm4e::SniperModeEnd(cEm4e *this)
 // FO: 0x00184D60 | RVA: 0x00185960 | VA: 0x00585960 | address: VERIFIED
 // 1.1.0 FO: 0x00184E40 | RVA: 0x00185A40 | VA: 0x00585A40 | code: same
 // called by: cEm4e::SetSnipePos
+// call: __thiscall
 //======================================================================
-void __thiscall cEm4e::setTurnRound(cEm4e *this, Vec *a)
+void cEm4e::setTurnRound(cEm4e *this, Vec *a)
 {
-  cParts *PartsPtr; // edi
-  cParts *v4; // edi
-  double v5; // st7
-  double v6; // st7
-  float a3; // [esp+0h] [ebp-28h]
-  float v8; // [esp+14h] [ebp-14h]
-  float v9; // [esp+14h] [ebp-14h]
-  float v10; // [esp+14h] [ebp-14h]
-  float v11; // [esp+14h] [ebp-14h]
-  float v12; // [esp+14h] [ebp-14h]
-  float v13; // [esp+14h] [ebp-14h]
-  float v14; // [esp+14h] [ebp-14h]
-  Vec a_b; // [esp+18h] [ebp-10h] BYREF
+  cParts *PartsPtr;
+  cParts *part;
+  double v5;
+  double v6;
+  float limitAngleRet;
+  float ang_y;
+  float mukuRet;
+  float ang_y2;
+  float src2;
+  float sqrtfRet;
+  float atan2fRet;
+  float v14;
+  Vec a_b;
 
   PartsPtr = cModel::getPartsPtr(this, 4);
-  v8 = this->ang_A0.y + PartsPtr->ang_A0.y;
-  a3 = LIMIT_ANGLE(v8);
-  v9 = Muku(&this->pos_94, a, a3, 3.1415927);
-  v10 = pG->deltaTime_70 * v9 + PartsPtr->ang_A0.y;
-  PartsPtr->ang_A0.y = v10;
-  PartsPtr->ang_A0.y = LIMIT_ANGLE(v10);
-  v4 = cModel::getPartsPtr(this, 5);
-  PSVECSubtract(a, &v4->world_70, &a_b);
-  v11 = a_b.z * a_b.z + a_b.x * a_b.x;
-  v12 = SQRTF(v11);
-  v13 = atan2f(v12, a_b.y);
-  v14 = -v13;
+  ang_y = this->ang_A0.y + PartsPtr->ang_A0.y;
+  limitAngleRet = LIMIT_ANGLE(ang_y);
+  mukuRet = Muku(&this->pos_94, a, limitAngleRet, 3.1415927);
+  ang_y2 = pG->deltaTime_70 * mukuRet + PartsPtr->ang_A0.y;
+  PartsPtr->ang_A0.y = ang_y2;
+  PartsPtr->ang_A0.y = LIMIT_ANGLE(ang_y2);
+  part = cModel::getPartsPtr(this, 5);
+  PSVECSubtract(a, &part->world_70, &a_b);
+  src2 = a_b.z * a_b.z + a_b.x * a_b.x;
+  sqrtfRet = SQRTF(src2);
+  atan2fRet = atan2f(sqrtfRet, a_b.y);
+  v14 = -atan2fRet;
   v5 = v14;
-  v4->ang_A0.x = v14;
+  part->ang_A0.x = v14;
   if ( this->type_101 )
   {
     if ( v5 > 0.383972446123759 )
-      v4->ang_A0.x = 0.38397244;
-    if ( v4->ang_A0.x < -1.396263440450032 )
+      part->ang_A0.x = 0.38397244;
+    if ( part->ang_A0.x < -1.396263440450032 )
     {
       v6 = -1.3962635;
       goto LABEL_10;
@@ -442,12 +449,12 @@ void __thiscall cEm4e::setTurnRound(cEm4e *this, Vec *a)
   else
   {
     if ( v5 > 0.2792526880900065 )
-      v4->ang_A0.x = 0.27925268;
-    if ( v4->ang_A0.x < -0.8726646502812704 )
+      part->ang_A0.x = 0.27925268;
+    if ( part->ang_A0.x < -0.8726646502812704 )
     {
       v6 = -0.87266463;
 LABEL_10:
-      v4->ang_A0.x = v6;
+      part->ang_A0.x = v6;
     }
   }
 }
@@ -457,41 +464,42 @@ LABEL_10:
 // FO: 0x00184F30 | RVA: 0x00185B30 | VA: 0x00585B30 | address: VERIFIED
 // 1.1.0 FO: 0x00185010 | RVA: 0x00185C10 | VA: 0x00585C10 | code: same
 // called by: R513_setSnipePositions_3B9800, R513_setSnipePositions_3B9A90, R513_setSnipePositions_3B9C90, R513_setSnipePositions_3B9E90, R513_setSnipePositions_3BA090, R513_setSnipePositions_3BA370, R513_setSnipePositions_3BA490, R513_startEvent_3BE1F0
+// call: __thiscall
 //======================================================================
-void __thiscall cEm4e::SetSnipePos(cEm4e *this, float *a2, int arg4)
+void cEm4e::SetSnipePos(cEm4e *this, float *a2, int arg4)
 {
-  Vec *p_pos_94; // edi
-  float z; // eax
-  cPlayer *v6; // eax
-  cParts *PartsPtr; // eax
-  float a3; // [esp+0h] [ebp-30h]
-  float v9; // [esp+14h] [ebp-1Ch]
-  float v10; // [esp+18h] [ebp-18h]
-  float v11; // [esp+1Ch] [ebp-14h]
-  float v12; // [esp+1Ch] [ebp-14h]
-  float v13; // [esp+1Ch] [ebp-14h]
-  float v14; // [esp+1Ch] [ebp-14h]
-  float v15; // [esp+1Ch] [ebp-14h]
-  float v16; // [esp+1Ch] [ebp-14h]
-  Vec a_b; // [esp+20h] [ebp-10h] BYREF
+  Vec *p_pos;
+  float z;
+  cPlayer *player;
+  cParts *PartsPtr;
+  float limitAngleRet;
+  float mukuRet;
+  float v10;
+  float arg42;
+  float v12;
+  float src2;
+  float sqrtfRet;
+  float atan2fRet;
+  float v16;
+  Vec a_b;
 
   if ( this->hp_324 )
   {
-    p_pos_94 = &this->targetEm_558.pos_94;
+    p_pos = &this->targetEm_558.pos_94;
     if ( a2 )
     {
       this->field_554 = 1;
-      p_pos_94->x = *a2;
+      p_pos->x = *a2;
       this->targetEm_558.pos_94.y = a2[1];
       z = a2[2];
     }
     else
     {
       this->field_554 = 0;
-      v6 = pPL;
-      p_pos_94->x = pPL->pos_94.x;
-      this->targetEm_558.pos_94.y = v6->pos_94.y;
-      z = v6->pos_94.z;
+      player = pPL;
+      p_pos->x = pPL->pos_94.x;
+      this->targetEm_558.pos_94.y = player->pos_94.y;
+      z = player->pos_94.z;
     }
     this->targetEm_558.pos_94.z = z;
     if ( arg4 )
@@ -499,22 +507,22 @@ void __thiscall cEm4e::SetSnipePos(cEm4e *this, float *a2, int arg4)
       a_b.x = 0.0;
       a_b.y = 0.0;
       a_b.z = 0.0;
-      v11 = (float)arg4;
-      this->deltaTimeRelated_96C = v11;
+      arg42 = (float)arg4;
+      this->deltaTimeRelated_96C = arg42;
       if ( arg4 > 1 )
-        this->deltaTimeRelated_96C = v11 + 1.0 - pG->deltaTime_70;
+        this->deltaTimeRelated_96C = arg42 + 1.0 - pG->deltaTime_70;
       v12 = this->ang_A0.y + cModel::getPartsPtr(this, 4)->ang_A0.y;
-      a3 = LIMIT_ANGLE(v12);
-      v9 = Muku(&this->pos_94, &this->targetEm_558.pos_94, a3, 3.1415927);
+      limitAngleRet = LIMIT_ANGLE(v12);
+      mukuRet = Muku(&this->pos_94, &this->targetEm_558.pos_94, limitAngleRet, 3.1415927);
       PartsPtr = cModel::getPartsPtr(this, 5);
       PSVECSubtract(&this->pos_94, &PartsPtr->world_70, &a_b);
-      v13 = a_b.z * a_b.z + a_b.x * a_b.x;
-      v14 = SQRTF(v13);
-      v10 = (float)(unsigned int)arg4;
-      v15 = atan2f(v14, a_b.y);
-      v16 = -v15 - a_b.x;
+      src2 = a_b.z * a_b.z + a_b.x * a_b.x;
+      sqrtfRet = SQRTF(src2);
+      v10 = (float)(uint32_t)arg4;
+      atan2fRet = atan2f(sqrtfRet, a_b.y);
+      v16 = -atan2fRet - a_b.x;
       this->field_970 = LIMIT_ANGLE(v16) / v10;
-      this->field_974 = v9 / v10;
+      this->field_974 = mukuRet / v10;
     }
     else
     {
@@ -528,10 +536,11 @@ void __thiscall cEm4e::SetSnipePos(cEm4e *this, float *a2, int arg4)
 // FO: 0x00185160 | RVA: 0x00185D60 | VA: 0x00585D60 | address: VERIFIED
 // 1.1.0 FO: 0x00185240 | RVA: 0x00185E40 | VA: 0x00585E40 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cPlayer *__thiscall cEm4e::getMyTarget(cEm4e *this)
+cPlayer *cEm4e::getMyTarget(cEm4e *this)
 {
-  cPlayer *result; // eax
+  cPlayer *result;
 
   result = pPL;
   if ( this->field_554 )
@@ -544,8 +553,9 @@ cPlayer *__thiscall cEm4e::getMyTarget(cEm4e *this)
 // FO: 0x00185180 | RVA: 0x00185D80 | VA: 0x00585D80 | address: VERIFIED
 // 1.1.0 FO: 0x00185260 | RVA: 0x00185E60 | VA: 0x00585E60 | code: same
 // called by: R50a_Event_Function_7F60
+// call: __thiscall
 //======================================================================
-void __thiscall cEm4e::setGatlingSound(cEm4e *this, int a2)
+void cEm4e::setGatlingSound(cEm4e *this, int a2)
 {
   if ( !this->type_101 )
     this->gatlingSoundId_984 = 4 * (a2 != 0) + 9;
@@ -557,81 +567,81 @@ void __thiscall cEm4e::setGatlingSound(cEm4e *this, int a2)
 // 1.1.0 FO: 0x00185290 | RVA: 0x00185E90 | VA: 0x00585E90 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl em4e_R0_Init(cEm4e *pEm)
+void em4e_R0_Init(cEm4e *pEm)
 {
-  _DWORD *pFile_380; // eax
-  float v2; // edx
-  int v3; // ecx
-  float v4; // ecx
-  float v5; // edx
-  int v6; // eax
-  double v7; // st7
-  cParts *PartsPtr; // eax
-  float x; // edi
-  float y; // ebx
-  float z; // ecx
-  cParts *v12; // eax
-  float v13; // edx
-  cParts *v14; // eax
-  float v15; // ecx
-  _DWORD *v16; // eax
-  float v17; // ecx
-  int v18; // edx
-  float v19; // edx
-  float v20; // ecx
-  int type_101; // eax
-  int set_395; // edx
-  Vec a4; // [esp+30h] [ebp-20h] BYREF
-  uint16_t *pMot; // [esp+3Ch] [ebp-14h]
-  Vec a5; // [esp+40h] [ebp-10h] BYREF
+  uint32_t *pFile;
+  float v2;
+  int v3;
+  float v4;
+  float v5;
+  int type2;
+  double v7;
+  cParts *PartsPtr;
+  float x;
+  float y;
+  float z;
+  cParts *part;
+  float v13;
+  cParts *part2;
+  float v15;
+  uint32_t *pFile2;
+  float v17;
+  int v18;
+  float v19;
+  float v20;
+  int type3;
+  int set;
+  Vec vec2;
+  uint16_t *pMot;
+  Vec vec3;
 
-  pFile_380 = pEm->pFile_380;
-  LODWORD(v2) = (char *)pFile_380 + pFile_380[6];
-  LODWORD(a5.y) = (char *)pFile_380 + pFile_380[4];
-  v3 = pFile_380[5];
-  a5.z = v2;
-  LODWORD(v4) = (char *)pFile_380 + v3;
-  LODWORD(v5) = (char *)pFile_380 + pFile_380[7];
-  v6 = 4 * pEm->type_101;
-  a4.y = v4;
-  a4.z = v5;
-  if ( cModel::modelInit(pEm, *(cModelData **)((char *)&a5.y + v6), *(_DWORD *)((char *)&a4.y + v6)) )
+  pFile = pEm->pFile_380;
+  LODWORD(v2) = (char *)pFile + pFile[6];
+  LODWORD(vec3.y) = (char *)pFile + pFile[4];
+  v3 = pFile[5];
+  vec3.z = v2;
+  LODWORD(v4) = (char *)pFile + v3;
+  LODWORD(v5) = (char *)pFile + pFile[7];
+  type2 = 4 * pEm->type_101;
+  vec2.y = v4;
+  vec2.z = v5;
+  if ( cModel::modelInit(pEm, *(cModelData **)((char *)&vec3.y + type2), *(uint32_t *)((char *)&vec2.y + type2)) )
   {
     v7 = 0.0;
     if ( pEm->set_395 == 1 )
     {
-      a5.x = 0.0;
-      a5.y = 0.0;
-      a5.z = 0.0;
+      vec3.x = 0.0;
+      vec3.y = 0.0;
+      vec3.z = 0.0;
       PartsPtr = cModel::getPartsPtr(pEm, 2);
-      x = a5.x;
-      y = a5.y;
-      z = a5.z;
-      PartsPtr->scale_AC.x = a5.x;
+      x = vec3.x;
+      y = vec3.y;
+      z = vec3.z;
+      PartsPtr->scale_AC.x = vec3.x;
       PartsPtr->scale_AC.y = y;
       PartsPtr->scale_AC.z = z;
-      v12 = cModel::getPartsPtr(pEm, 1);
-      v13 = a5.z;
-      v12->scale_AC.x = x;
-      v12->scale_AC.y = y;
-      v12->scale_AC.z = v13;
+      part = cModel::getPartsPtr(pEm, 1);
+      v13 = vec3.z;
+      part->scale_AC.x = x;
+      part->scale_AC.y = y;
+      part->scale_AC.z = v13;
       if ( !pEm->type_101 )
       {
-        v14 = cModel::getPartsPtr(pEm, 8);
-        v15 = a5.z;
-        v14->scale_AC.x = x;
-        v14->scale_AC.y = y;
-        v14->scale_AC.z = v15;
+        part2 = cModel::getPartsPtr(pEm, 8);
+        v15 = vec3.z;
+        part2->scale_AC.x = x;
+        part2->scale_AC.y = y;
+        part2->scale_AC.z = v15;
       }
       v7 = 0.0;
     }
-    a4.x = v7;
-    a4.y = v7;
-    a4.z = v7;
-    a5.x = 3000.0;
-    a5.y = 3000.0;
-    a5.z = 3000.0;
-    cLightInfo::init2(&pEm->LightInfo_164, 0, 1, &a4, &a5, 4u);
+    vec2.x = v7;
+    vec2.y = v7;
+    vec2.z = v7;
+    vec3.x = 3000.0;
+    vec3.y = 3000.0;
+    vec3.z = 3000.0;
+    cLightInfo::init2(&pEm->LightInfo_164, 0, 1, &vec2, &vec3, 4u);
     cAtariInfo::init0(&pEm->atari_2B4, 0.0, 1000.0, 0.0, 600.0, 600.0, 600.0, 1000.0, 0, 0x2000u, 0xAu);
     cAtariInfo::setPriority(&pEm->atari_2B4, PRI_LV3);
     pEm->atari_2B4.m_flag_1A &= ~0x100u;
@@ -646,24 +656,24 @@ void __cdecl em4e_R0_Init(cEm4e *pEm)
       YarareAddCube(pEm, pEm->yarareInfo_418, 0.0, 0.0, 0.0, 1200.0, 2400.0, 900.0, 5, 1u);
       YarareAddCube(pEm, &pEm->yarareInfo_418[1], 0.0, -400.0, 600.0, 600.0, 2600.0, 600.0, 6, 1u);
     }
-    EspDataLoad((uint32_t)pEm->pFile_380 + *((_DWORD *)pEm->pFile_380 + 0xA), 0x35u, ESP_DATALOAD_MULTI_OK);
-    EspDataLoad((uint32_t)pEm->pFile_380 + *((_DWORD *)pEm->pFile_380 + 0xB), 0x36u, ESP_DATALOAD_MULTI_OK);
+    EspDataLoad((uint32_t)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0xA), 0x35u, ESP_DATALOAD_MULTI_OK);
+    EspDataLoad((uint32_t)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0xB), 0x36u, ESP_DATALOAD_MULTI_OK);
     pEm->SndHandleId_40C = 0;
     pEm->field_51C = pEm->pos_94;
     cEm::setStatus(pEm, EM_STATUS_ACTIVE);
-    v16 = pEm->pFile_380;
-    *(_DWORD *)&pEm->r_no_0_FC = 1;
-    LODWORD(v17) = (char *)v16 + v16[0x12];
-    pMot = (uint16_t *)((char *)v16 + v16[0xD]);
-    v18 = v16[0xC];
-    a5.x = v17;
-    LODWORD(v19) = (char *)v16 + v18;
-    LODWORD(v20) = (char *)v16 + v16[0x11];
-    type_101 = pEm->type_101;
-    a5.y = v19;
-    set_395 = pEm->set_395;
-    a5.z = v20;
-    MotionSetCore(pEm, &pEm->Motion_1D8, (&(&pMot)[2 * set_395])[type_101], 0, 0, (MOTION_FLAGS_mb)5u, 0.0, 0);
+    pFile2 = pEm->pFile_380;
+    *(uint32_t *)&pEm->r_no_0_FC = 1;
+    LODWORD(v17) = (char *)pFile2 + pFile2[0x12];
+    pMot = (uint16_t *)((char *)pFile2 + pFile2[0xD]);
+    v18 = pFile2[0xC];
+    vec3.x = v17;
+    LODWORD(v19) = (char *)pFile2 + v18;
+    LODWORD(v20) = (char *)pFile2 + pFile2[0x11];
+    type3 = pEm->type_101;
+    vec3.y = v19;
+    set = pEm->set_395;
+    vec3.z = v20;
+    MotionSetCore(pEm, &pEm->Motion_1D8, (&(&pMot)[2 * set])[type3], 0, 0, (MOTION_FLAGS_mb)5u, 0.0, 0);
     MotionMove(pEm, 0);
     em4e_R1_move_tbl[pEm->r_no_1_FD](pEm);
     pEm->field_52C = pEm->hp_324;
@@ -684,38 +694,39 @@ void __cdecl em4e_R0_Init(cEm4e *pEm)
 // FO: 0x001856B0 | RVA: 0x001862B0 | VA: 0x005862B0 | address: VERIFIED
 // 1.1.0 FO: 0x00185790 | RVA: 0x00186390 | VA: 0x00586390 | code: same
 // called by: cEm4e_updateTargetAndFire, em4e_act_gatlingFire_186EE0, em4e_act_lookAt_186C90
+// call: void __usercall cEm4e_UpdateLookAtTarget(cEm4e *em@<esi>)
 //======================================================================
-void __usercall cEm4e_UpdateLookAtTarget(cEm4e *em@<esi>)
+void cEm4e_UpdateLookAtTarget(cEm4e *em)
 {
-  bool isPlayerTarget; // zf
-  cPlayer *currentTarget; // ecx
-  bool hasRotationTime; // c0
-  cParts *bodyPart; // edi
-  cParts *PartsPtr; // eax
-  cParts *headPart; // edi
-  double v7; // st7
-  double v8; // st6
-  double v9; // st5
-  double v10; // st6
-  double v11; // st7
-  double v12; // st7
-  cParts *v13; // edi
-  double v14; // st7
-  cEm *playerPtr_410; // eax
-  cParts *v16; // edi
-  double v17; // st7
-  double v18; // st6
-  double v19; // st5
-  double v20; // st6
-  double v21; // st7
-  float targetAngleY; // [esp+0h] [ebp-40h]
-  float rotationSpeed; // [esp+4h] [ebp-3Ch]
-  float a4a; // [esp+4h] [ebp-3Ch]
-  float maxUpAngle[2]; // [esp+10h] [ebp-30h]
-  float maxDownAngle[2]; // [esp+18h] [ebp-28h]
-  float tempAngle; // [esp+20h] [ebp-20h]
-  Vec directionVector; // [esp+24h] [ebp-1Ch] BYREF
-  Vec targetPosition; // [esp+30h] [ebp-10h] BYREF
+  bool isPlayerTarget;
+  cPlayer *currentTarget;
+  bool hasRotationTime;
+  cParts *bodyPart;
+  cParts *PartsPtr;
+  cParts *headPart;
+  double tempAngle2;
+  double v8;
+  double v9;
+  double v10;
+  double v11;
+  double pos_z;
+  cParts *part2;
+  double tempAngle3;
+  cEm *playerPtr;
+  cParts *part3;
+  double tempAngle4;
+  double v18;
+  double v19;
+  double v20;
+  double v21;
+  float targetAngleY;
+  float rotationSpeed;
+  float a4a;
+  float maxUpAngle[2];
+  float maxDownAngle[2];
+  float tempAngle;
+  Vec directionVector;
+  Vec targetPosition;
 
   isPlayerTarget = em->field_554 == 0;          // Enemy look-at function: Controls body and head rotation to track player/target
   currentTarget = pPL;
@@ -743,10 +754,10 @@ void __usercall cEm4e_UpdateLookAtTarget(cEm4e *em@<esi>)
     tempAngle = SQRTF(tempAngle);
     tempAngle = atan2f(tempAngle, directionVector.y);
     tempAngle = -tempAngle * 0.1000000014901161 + headPart->ang_A0.x * 0.8999999761581421;
-    v7 = tempAngle;
+    tempAngle2 = tempAngle;
     headPart->ang_A0.x = tempAngle;
     v8 = maxUpAngle[em->type_101] * 3.141592741012573 / 180.0;
-    if ( v7 <= v8 )
+    if ( tempAngle2 <= v8 )
     {
       v10 = 3.141592741012573;
     }
@@ -763,40 +774,40 @@ void __usercall cEm4e_UpdateLookAtTarget(cEm4e *em@<esi>)
   }
   else
   {
-    v12 = em->pos_94.z - currentTarget->pos_94.z;
-    tempAngle = v12 * v12 + (em->pos_94.x - currentTarget->pos_94.x) * (em->pos_94.x - currentTarget->pos_94.x);
+    pos_z = em->pos_94.z - currentTarget->pos_94.z;
+    tempAngle = pos_z * pos_z + (em->pos_94.x - currentTarget->pos_94.x) * (em->pos_94.x - currentTarget->pos_94.x);
     tempAngle = SQRTF(tempAngle);
     if ( tempAngle < 5000.0 )
       tempAngle = 5000.0;
-    v13 = cModel::getPartsPtr(em, 4);
+    part2 = cModel::getPartsPtr(em, 4);
     tempAngle = tempAngle * 0.000199999994947575;
     tempAngle = 1.0 / tempAngle * 0.01963495463132858;
     rotationSpeed = tempAngle;
-    tempAngle = em->ang_A0.y + v13->ang_A0.y;
+    tempAngle = em->ang_A0.y + part2->ang_A0.y;
     targetAngleY = LIMIT_ANGLE(tempAngle);
     tempAngle = Muku(&em->pos_94, &em->playerPtr_410->pos_94, targetAngleY, rotationSpeed);
-    tempAngle = pG->deltaTime_70 * tempAngle + v13->ang_A0.y;
-    v14 = tempAngle;
-    v13->ang_A0.y = tempAngle;
-    a4a = v14;
-    v13->ang_A0.y = LIMIT_ANGLE(a4a);
-    playerPtr_410 = em->playerPtr_410;
-    targetPosition.x = playerPtr_410->pos_94.x;
+    tempAngle = pG->deltaTime_70 * tempAngle + part2->ang_A0.y;
+    tempAngle3 = tempAngle;
+    part2->ang_A0.y = tempAngle;
+    a4a = tempAngle3;
+    part2->ang_A0.y = LIMIT_ANGLE(a4a);
+    playerPtr = em->playerPtr_410;
+    targetPosition.x = playerPtr->pos_94.x;
     isPlayerTarget = em->field_554 == 0;
-    targetPosition.y = playerPtr_410->pos_94.y;
-    targetPosition.z = playerPtr_410->pos_94.z;
+    targetPosition.y = playerPtr->pos_94.y;
+    targetPosition.z = playerPtr->pos_94.z;
     if ( isPlayerTarget )
       targetPosition.y = targetPosition.y + 1400.0;
-    v16 = cModel::getPartsPtr(em, 5);
-    PSVECSubtract(&targetPosition, &v16->world_70, &directionVector);
+    part3 = cModel::getPartsPtr(em, 5);
+    PSVECSubtract(&targetPosition, &part3->world_70, &directionVector);
     tempAngle = directionVector.z * directionVector.z + directionVector.x * directionVector.x;
     tempAngle = SQRTF(tempAngle);
     tempAngle = atan2f(tempAngle, directionVector.y);
-    tempAngle = -tempAngle * 0.1000000014901161 + v16->ang_A0.x * 0.8999999761581421;
-    v17 = tempAngle;
-    v16->ang_A0.x = tempAngle;
+    tempAngle = -tempAngle * 0.1000000014901161 + part3->ang_A0.x * 0.8999999761581421;
+    tempAngle4 = tempAngle;
+    part3->ang_A0.x = tempAngle;
     v18 = maxUpAngle[em->type_101] * 3.141592741012573 / 180.0;
-    if ( v17 <= v18 )
+    if ( tempAngle4 <= v18 )
     {
       v20 = 3.141592741012573;
     }
@@ -804,11 +815,11 @@ void __usercall cEm4e_UpdateLookAtTarget(cEm4e *em@<esi>)
     {
       v19 = v18;
       v20 = 3.141592741012573;
-      v16->ang_A0.x = v19;
+      part3->ang_A0.x = v19;
     }
     v21 = v20 * maxDownAngle[em->type_101] / 180.0;
-    if ( v16->ang_A0.x < v21 )
-      v16->ang_A0.x = v21;
+    if ( part3->ang_A0.x < v21 )
+      part3->ang_A0.x = v21;
   }
 }
 // 186390: could not find valid save-restore pair for edi
@@ -896,12 +907,13 @@ int __usercall cEm4e_gatlingGunFire@<eax>(cEm4e *pEnemy@<esi>)
 // FO: 0x00185F10 | RVA: 0x00186B10 | VA: 0x00586B10 | address: VERIFIED
 // 1.1.0 FO: 0x00185FF0 | RVA: 0x00186BF0 | VA: 0x00586BF0 | code: same
 // called by: cEm4e::move
+// call: int __usercall cEm4e_updateTargetAndFire@<eax>(cEm4e *em@<eax>)
 //======================================================================
-int __usercall cEm4e_updateTargetAndFire@<eax>(cEm4e *em@<eax>)
+int cEm4e_updateTargetAndFire(cEm4e *em)
 {
-  bool hasTarget; // zf
-  cPlayer *pTarget; // eax
-  double v4; // st7
+  bool hasTarget;
+  cPlayer *pTarget;
+  double v4;
 
   hasTarget = em->field_554 == 0;
   pTarget = pPL;
@@ -931,8 +943,9 @@ int __usercall cEm4e_updateTargetAndFire@<eax>(cEm4e *em@<eax>)
 // FO: 0x00185FA0 | RVA: 0x00186BA0 | VA: 0x00586BA0 | address: VERIFIED
 // 1.1.0 FO: 0x00186080 | RVA: 0x00186C80 | VA: 0x00586C80 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEm4e *__thiscall cEm4e::cEm4e(cEm4e *this)
+cEm4e *cEm4e::cEm4e(cEm4e *this)
 {
   cEm::cEm(this);
   this->__vftable = &cEm4e::`vftable';
@@ -985,86 +998,86 @@ void callcnv_83 cEm4e::move(cEm4e *this)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-void __cdecl em4e_act_lookAt_186C90(cEm4e *a1)
+void em4e_act_lookAt_186C90(cEm4e *em4e)
 {
-  _DWORD *pFile_380; // eax
-  uint16_t *v3; // edx
-  int v4; // ecx
-  uint16_t *v5; // ecx
-  uint16_t *v6; // edx
-  bool v7; // zf
-  cPlayer *p_targetEm_558; // eax
-  int v9; // eax
-  uint16_t *v10[2]; // [esp+10h] [ebp-10h]
-  uint16_t *pMot[2]; // [esp+18h] [ebp-8h]
-  float v12; // [esp+28h] [ebp+8h]
+  uint32_t *pFile;
+  uint16_t *v3;
+  int v4;
+  uint16_t *v5;
+  uint16_t *v6;
+  bool flag;
+  cPlayer *p_targetEm;
+  int delayParams;
+  uint16_t *v10[2];
+  uint16_t *pMot[2];
+  float v12;
 
-  pFile_380 = a1->pFile_380;
-  v3 = (uint16_t *)((char *)pFile_380 + pFile_380[0x11]);
-  v10[0] = (uint16_t *)((char *)pFile_380 + pFile_380[0xC]);
-  v4 = pFile_380[0xE];
+  pFile = em4e->pFile_380;
+  v3 = (uint16_t *)((char *)pFile + pFile[0x11]);
+  v10[0] = (uint16_t *)((char *)pFile + pFile[0xC]);
+  v4 = pFile[0xE];
   v10[1] = v3;
-  v5 = (uint16_t *)((char *)pFile_380 + v4);
-  v6 = (uint16_t *)((char *)pFile_380 + pFile_380[0x13]);
-  v7 = a1->field_554 == 0;
-  p_targetEm_558 = pPL;
+  v5 = (uint16_t *)((char *)pFile + v4);
+  v6 = (uint16_t *)((char *)pFile + pFile[0x13]);
+  flag = em4e->field_554 == 0;
+  p_targetEm = pPL;
   pMot[0] = v5;
   pMot[1] = v6;
-  if ( !v7 )
-    p_targetEm_558 = (cPlayer *)&a1->targetEm_558;
-  a1->playerPtr_410 = p_targetEm_558;
-  switch ( a1->r_no_2_FE )
+  if ( !flag )
+    p_targetEm = (cPlayer *)&em4e->targetEm_558;
+  em4e->playerPtr_410 = p_targetEm;
+  switch ( em4e->r_no_2_FE )
   {
-    case 0u:
+    case 0:
       goto LABEL_8;
-    case 1u:
+    case 1:
       goto LABEL_13;
-    case 2u:
-      MotionSetCore(a1, &a1->Motion_1D8, pMot[a1->type_101], 0, 0, (MOTION_FLAGS_mb)1u, 0.0, 0);
-      ++a1->r_no_2_FE;
+    case 2:
+      MotionSetCore(em4e, &em4e->Motion_1D8, pMot[em4e->type_101], 0, 0, (MOTION_FLAGS_mb)1u, 0.0, 0);
+      ++em4e->r_no_2_FE;
       goto LABEL_5;
-    case 3u:
+    case 3:
 LABEL_5:
-      if ( MotionMove(a1, 0) )
-        *(_DWORD *)&a1->r_no_0_FC = 1;
+      if ( MotionMove(em4e, 0) )
+        *(uint32_t *)&em4e->r_no_0_FC = 1;
       break;
     default:
-      a1->r_no_2_FE = 0;
+      em4e->r_no_2_FE = 0;
 LABEL_8:
-      if ( (a1->flag_3D0 & 1) != 0 )
+      if ( (em4e->flag_3D0 & 1) != 0 )
       {
-        a1->field_968 = 1;
-        MotionSetCore(a1, &a1->Motion_1D8, v10[a1->type_101], 0, 0, (MOTION_FLAGS_mb)5u, 0.0, 0);
-        ++a1->r_no_2_FE;
-        if ( a1->field_964 )
+        em4e->field_968 = 1;
+        MotionSetCore(em4e, &em4e->Motion_1D8, v10[em4e->type_101], 0, 0, (MOTION_FLAGS_mb)5u, 0.0, 0);
+        ++em4e->r_no_2_FE;
+        if ( em4e->field_964 )
         {
-          a1->field_988 = 0.0;
-          a1->field_964 = 0;
+          em4e->field_988 = 0.0;
+          em4e->field_964 = 0;
         }
         else
         {
-          v9 = a1->delayParams_534[1];
-          v12 = (float)v9;
-          a1->field_988 = v12;
-          if ( v9 > 1 )
-            a1->field_988 = v12 + 1.0 - pG->deltaTime_70;
+          delayParams = em4e->delayParams_534[1];
+          v12 = (float)delayParams;
+          em4e->field_988 = v12;
+          if ( delayParams > 1 )
+            em4e->field_988 = v12 + 1.0 - pG->deltaTime_70;
         }
 LABEL_13:
-        if ( a1->field_988 >= 1.0 )
+        if ( em4e->field_988 >= 1.0 )
         {
-          cEm4e_UpdateLookAtTarget(a1);
-          a1->field_988 = a1->field_988 - pG->deltaTime_70;
+          cEm4e_UpdateLookAtTarget(em4e);
+          em4e->field_988 = em4e->field_988 - pG->deltaTime_70;
         }
         else
         {
-          *(_DWORD *)&a1->r_no_0_FC = 0x101;
+          *(uint32_t *)&em4e->r_no_0_FC = 0x101;
         }
       }
       break;
   }
-  if ( a1->r_no_2_FE != 3 )
-    MotionMove(a1, 0);
-  PosToPos(&a1->pos_94, &a1->field_51C, &a1->pos_94, 0.0099999998);
+  if ( em4e->r_no_2_FE != 3 )
+    MotionMove(em4e, 0);
+  PosToPos(&em4e->pos_94, &em4e->field_51C, &em4e->pos_94, 0.0099999998);
 }
 
 //======================================================================
@@ -1074,150 +1087,150 @@ LABEL_13:
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-void __cdecl em4e_act_gatlingFire_186EE0(cEm4e *a1)
+void em4e_act_gatlingFire_186EE0(cEm4e *em4e)
 {
-  cPlayer *p_targetEm_558; // eax
-  uint8_t r_no_2_FE; // al
-  _DWORD *pFile_380; // eax
-  signed int v4; // ecx
-  int v5; // eax
-  float *v6; // ecx
-  _DWORD *v7; // eax
-  double v8; // st7
-  bool v9; // zf
-  float start_seq_frame; // [esp+0h] [ebp-14h]
+  cPlayer *p_targetEm;
+  uint8_t r_no_2;
+  uint32_t *pFile;
+  int delayParams;
+  int v5;
+  float *v6;
+  uint32_t *pFile2;
+  double v8;
+  bool flag;
+  float start_seq_frame;
 
-  p_targetEm_558 = pPL;
-  if ( a1->field_554 )
-    p_targetEm_558 = (cPlayer *)&a1->targetEm_558;
-  a1->playerPtr_410 = p_targetEm_558;
-  r_no_2_FE = a1->r_no_2_FE;
-  switch ( r_no_2_FE )
+  p_targetEm = pPL;
+  if ( em4e->field_554 )
+    p_targetEm = (cPlayer *)&em4e->targetEm_558;
+  em4e->playerPtr_410 = p_targetEm;
+  r_no_2 = em4e->r_no_2_FE;
+  switch ( r_no_2 )
   {
-    case 0u:
-      if ( a1->type_101 != 1 || !a1->pdword53C )
+    case 0:
+      if ( em4e->type_101 != 1 || !em4e->pdword53C )
       {
-        a1->r_no_2_FE = r_no_2_FE + 1;
-        a1->field_988 = 32.0;
-        a1->field_988 = 1.0 - pG->deltaTime_70 + 32.0;
-        pFile_380 = a1->pFile_380;
+        em4e->r_no_2_FE = r_no_2 + 1;
+        em4e->field_988 = 32.0;
+        em4e->field_988 = 1.0 - pG->deltaTime_70 + 32.0;
+        pFile = em4e->pFile_380;
         start_seq_frame = 0.0;
-        if ( a1->type_101 )
+        if ( em4e->type_101 )
         {
           MotionSetCore(
-            a1,
-            &a1->Motion_1D8,
-            (uint16_t *)((char *)pFile_380 + pFile_380[0x11]),
+            em4e,
+            &em4e->Motion_1D8,
+            (uint16_t *)((char *)pFile + pFile[0x11]),
             0,
             0,
             (MOTION_FLAGS_mb)1u,
             start_seq_frame,
             0);
-          v4 = a1->delayParams_534[0];
-          v5 = *(_WORD *)((_BYTE *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x14)) & 0x3FFF;
-          if ( v5 <= v4 )
-            FixedFrame::operator=(&a1->field_988, v4 - v5);
+          delayParams = em4e->delayParams_534[0];
+          v5 = *(uint16_t *)((uint8_t *)em4e->pFile_380 + *((uint32_t *)em4e->pFile_380 + 0x14)) & 0x3FFF;
+          if ( v5 <= delayParams )
+            FixedFrame::operator=(&em4e->field_988, delayParams - v5);
           else
-            a1->field_988 = 0.0;
-          a1->field_988 = (double)((Rnd() & 0xF) + 8) + a1->field_988;
+            em4e->field_988 = 0.0;
+          em4e->field_988 = (double)((Rnd() & 0xF) + 8) + em4e->field_988;
         }
         else
         {
           MotionSetCore(
-            a1,
-            &a1->Motion_1D8,
-            (uint16_t *)((char *)pFile_380 + pFile_380[0xF]),
+            em4e,
+            &em4e->Motion_1D8,
+            (uint16_t *)((char *)pFile + pFile[0xF]),
             0,
             0,
             (MOTION_FLAGS_mb)5u,
             start_seq_frame,
             0);
-          if ( !a1->field_408 )
+          if ( !em4e->field_408 )
           {
-            a1->field_408 = 1;
-            a1->SndHandleId_40C = SndCall(6u, 0x24u, &a1->pos_94, 0, 0, 0);
+            em4e->field_408 = 1;
+            em4e->SndHandleId_40C = SndCall(6u, 0x24u, &em4e->pos_94, 0, 0, 0);
           }
         }
         goto LABEL_14;
       }
       MotionSetCore(
-        a1,
-        &a1->Motion_1D8,
-        (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x11)),
+        em4e,
+        &em4e->Motion_1D8,
+        (uint16_t *)((char *)em4e->pFile_380 + *((uint32_t *)em4e->pFile_380 + 0x11)),
         0,
         0,
         (MOTION_FLAGS_mb)5u,
         0.0,
         0);
-      MotionMove(a1, 0);
+      MotionMove(em4e, 0);
       break;
-    case 1u:
+    case 1:
 LABEL_14:
-      cEm4e_UpdateLookAtTarget(a1);
-      v6 = &a1->field_988;
-      if ( a1->field_988 >= 1.0 )
+      cEm4e_UpdateLookAtTarget(em4e);
+      v6 = &em4e->field_988;
+      if ( em4e->field_988 >= 1.0 )
       {
         *v6 = *v6 - pG->deltaTime_70;
-        MotionMove(a1, 0);
+        MotionMove(em4e, 0);
       }
       else
       {
-        v7 = a1->pFile_380;
-        if ( a1->type_101 )
+        pFile2 = em4e->pFile_380;
+        if ( em4e->type_101 )
         {
-          a1->r_no_2_FE += 2;
-          MotionSetCore(a1, &a1->Motion_1D8, (uint16_t *)((char *)v7 + v7[0x14]), 0, 0, (MOTION_FLAGS_mb)1u, 0.0, 0);
-          em4e_fireEffect_185560(a1);
-          a1->field_544 = 1;
+          em4e->r_no_2_FE += 2;
+          MotionSetCore(em4e, &em4e->Motion_1D8, (uint16_t *)((char *)pFile2 + pFile2[0x14]), 0, 0, (MOTION_FLAGS_mb)1u, 0.0, 0);
+          em4e_fireEffect_185560(em4e);
+          em4e->field_544 = 1;
         }
         else
         {
-          ++a1->r_no_2_FE;
-          FixedFrame::operator=(v6, a1->delayParams_534[0] - (*(_WORD *)((_BYTE *)v7 + v7[0x10]) & 0x3FFF) - 0x20);
-          a1->field_414 = 0.0;
+          ++em4e->r_no_2_FE;
+          FixedFrame::operator=(v6, em4e->delayParams_534[0] - (*(uint16_t *)((uint8_t *)pFile2 + pFile2[0x10]) & 0x3FFF) - 0x20);
+          em4e->field_414 = 0.0;
         }
       }
       break;
-    case 2u:
-      cEm4e_UpdateLookAtTarget(a1);
-      if ( FixedFrame::operator==(&a1->field_414, 2) )
+    case 2:
+      cEm4e_UpdateLookAtTarget(em4e);
+      if ( FixedFrame::operator==(&em4e->field_414, 2) )
       {
-        cEm4e_gatlingGunFire(a1);
+        cEm4e_gatlingGunFire(em4e);
         v8 = 0.0;
       }
       else
       {
-        v8 = pG->deltaTime_70 + a1->field_414;
+        v8 = pG->deltaTime_70 + em4e->field_414;
       }
-      a1->field_414 = v8;
-      if ( a1->field_988 >= 1.0 )
+      em4e->field_414 = v8;
+      if ( em4e->field_988 >= 1.0 )
       {
-        a1->field_988 = a1->field_988 - pG->deltaTime_70;
-        MotionMove(a1, 0);
+        em4e->field_988 = em4e->field_988 - pG->deltaTime_70;
+        MotionMove(em4e, 0);
       }
-      else if ( !a1->type_101 )
+      else if ( !em4e->type_101 )
       {
         MotionSetCore(
-          a1,
-          &a1->Motion_1D8,
-          (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x10)),
+          em4e,
+          &em4e->Motion_1D8,
+          (uint16_t *)((char *)em4e->pFile_380 + *((uint32_t *)em4e->pFile_380 + 0x10)),
           0,
           0,
           (MOTION_FLAGS_mb)1u,
           0.0,
           0);
-        ++a1->r_no_2_FE;
+        ++em4e->r_no_2_FE;
       }
       break;
-    case 3u:
-      if ( MotionMove(a1, 0) )
+    case 3:
+      if ( MotionMove(em4e, 0) )
       {
-        v9 = a1->type_101 == 0;
-        *(_DWORD *)&a1->r_no_0_FC = 1;
-        if ( v9 )
+        flag = em4e->type_101 == 0;
+        *(uint32_t *)&em4e->r_no_0_FC = 1;
+        if ( flag )
         {
-          SndStop(a1->SndHandleId_40C, 0);
-          a1->field_408 = 0;
+          SndStop(em4e->SndHandleId_40C, 0);
+          em4e->field_408 = 0;
         }
       }
       break;
@@ -1231,14 +1244,15 @@ LABEL_14:
 // FO: 0x00186700 | RVA: 0x00187300 | VA: 0x00587300 | address: VERIFIED
 // 1.1.0 FO: 0x001867E0 | RVA: 0x001873E0 | VA: 0x005873E0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEm4e::cEm4e_dtor_0(cEm4e *this)
+void cEm4e::cEm4e_dtor_0(cEm4e *this)
 {
-  uint32_t *pdword53C; // eax
+  uint32_t *pdword53C;
 
   this->__vftable = &cEm4e::`vftable';
   pdword53C = this->pdword53C;
-  if ( pdword53C && *((_BYTE *)pdword53C + 0x100) == 8 )
+  if ( pdword53C && *((uint8_t *)pdword53C + 0x100) == 8 )
     cObjMgr::destroy(&ObjMgr, (cObj *)this->pdword53C);
   this->be_flag_4 &= 0xFFFFF9FE;
   this->__vftable = (cEm_vtbl *)&cUnit::`vftable';
@@ -1249,14 +1263,15 @@ void __thiscall cEm4e::cEm4e_dtor_0(cEm4e *this)
 // FO: 0x00186750 | RVA: 0x00187350 | VA: 0x00587350 | address: VERIFIED
 // 1.1.0 FO: 0x00186830 | RVA: 0x00187430 | VA: 0x00587430 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEm4e *__thiscall cEm4e::cEm4e_dtor(cEm4e *this, int a2)
+cEm4e *cEm4e::cEm4e_dtor(cEm4e *this, int a2)
 {
-  uint32_t *pdword53C; // eax
+  uint32_t *pdword53C;
 
   this->__vftable = &cEm4e::`vftable';
   pdword53C = this->pdword53C;
-  if ( pdword53C && *((_BYTE *)pdword53C + 0x100) == 8 )
+  if ( pdword53C && *((uint8_t *)pdword53C + 0x100) == 8 )
     cObjMgr::destroy(&ObjMgr, (cObj *)this->pdword53C);
   this->be_flag_4 &= 0xFFFFF9FE;
   this->__vftable = (cEm_vtbl *)&cUnit::`vftable';
@@ -1268,14 +1283,15 @@ cEm4e *__thiscall cEm4e::cEm4e_dtor(cEm4e *this, int a2)
 // FO: 0x001867A0 | RVA: 0x001873A0 | VA: 0x005873A0 | address: VERIFIED
 // 1.1.0 FO: 0x00186880 | RVA: 0x00187480 | VA: 0x00587480 | code: same
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-cEm4e *__stdcall cEm4e::cEm4e_0(cEm4e *a1)
+cEm4e *cEm4e::cEm4e_0(cEm4e *em4e)
 {
-  if ( !a1 )
+  if ( !em4e )
     return 0;
-  cEm::cEm(a1);
-  a1->__vftable = &cEm4e::`vftable';
-  return a1;
+  cEm::cEm(em4e);
+  em4e->__vftable = &cEm4e::`vftable';
+  return em4e;
 }
 
 //======================================================================
@@ -1284,14 +1300,14 @@ cEm4e *__stdcall cEm4e::cEm4e_0(cEm4e *a1)
 // 1.1.0 FO: 0x001868B0 | RVA: 0x001874B0 | VA: 0x005874B0 | code: same
 // address taken by: prologEm4e
 //======================================================================
-cEm4e *__cdecl Em4eInit(cEm4e *a1)
+cEm4e *Em4eInit(cEm4e *em4e)
 {
-  cEm4e *result; // eax
+  cEm4e *result;
 
-  if ( a1 )
+  if ( em4e )
   {
-    result = (cEm4e *)cEm::cEm(a1);
-    a1->__vftable = &cEm4e::`vftable';
+    result = (cEm4e *)cEm::cEm(em4e);
+    em4e->__vftable = &cEm4e::`vftable';
   }
   return result;
 }

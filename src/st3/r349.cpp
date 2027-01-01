@@ -19,11 +19,11 @@ char byte_E7DB75; // weak | EXE VA 0x0127A2F5 (1.1.0: 0x0127DB75) VERIFIED
 // 1.1.0 FO: 0x005D7B10 | RVA: 0x005D8710 | VA: 0x009D8710 | code: same
 // address taken by: R349Init
 //======================================================================
-void __cdecl R349EventS00_mb()
+void R349EventS00_mb()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  Vec ang; // [esp+Ch] [ebp-1Ch] BYREF
-  Vec pos; // [esp+18h] [ebp-10h] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  Vec ang;
+  Vec pos;
 
   FadeSet(FADE_NO_SCENARIO, 0, 0xFF000000, 0, 0, 0);
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
@@ -47,21 +47,21 @@ void __cdecl R349EventS00_mb()
 // 1.1.0 FO: 0x005D7C10 | RVA: 0x005D8810 | VA: 0x009D8810 | code: same
 // address taken by: R349Init
 //======================================================================
-void __cdecl Evt_R321S00_Func_R349(Event *pEvent)
+void Evt_R321S00_Func_R349(Event *pEvent)
 {
-  Event *v1; // esi
-  uint32_t FuncType_F0; // eax
-  uint32_t v3; // eax
-  cLight *KindLight; // eax
-  cLight *v5; // edi
-  int NowCut_A0; // eax
-  uint32_t pAddr; // [esp+4h] [ebp-4h] BYREF
+  Event *event;
+  uint32_t FuncType;
+  uint32_t v3;
+  cLight *KindLight;
+  cLight *light;
+  int NowCut;
+  uint32_t pAddr;
 
-  v1 = pEvent;
-  FuncType_F0 = pEvent->FuncType_F0;
-  if ( FuncType_F0 )
+  event = pEvent;
+  FuncType = pEvent->FuncType_F0;
+  if ( FuncType )
   {
-    v3 = FuncType_F0 - 1;
+    v3 = FuncType - 1;
     if ( v3 )
     {
       if ( v3 == 1 )
@@ -79,25 +79,25 @@ void __cdecl Evt_R321S00_Func_R349(Event *pEvent)
         pAddr = LODWORD(pEvent->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pAddr, 0) )
         {
-          if ( Event::GetMod(v1, &pAddr, "pl0000", 0, 0) )
+          if ( Event::GetMod(event, &pAddr, "pl0000", 0, 0) )
           {
             KindLight = cLightMgr::getKindLight(&LightMgr, 1u);
-            v5 = KindLight;
+            light = KindLight;
             if ( KindLight )
             {
               cLight::setPartsNo(KindLight, 4u);
-              cLight::setParent(v5, (cModel *)pAddr);
-              cLight::setTrans(v5, 1);
+              cLight::setParent(light, (cModel *)pAddr);
+              cLight::setTrans(light, 1);
             }
           }
         }
       }
-      NowCut_A0 = v1->NowCut_A0;
-      if ( NowCut_A0 )
+      NowCut = event->NowCut_A0;
+      if ( NowCut )
       {
-        if ( NowCut_A0 == 0x1C )
+        if ( NowCut == 0x1C )
         {
-          pAddr = LODWORD(v1->NowFrame_98);
+          pAddr = LODWORD(event->NowFrame_98);
           if ( FixedFrame::operator==((float *)&pAddr, 0) )
           {
             SmdSetTrans(0xA, 0);
@@ -107,36 +107,36 @@ void __cdecl Evt_R321S00_Func_R349(Event *pEvent)
       }
       else
       {
-        pAddr = LODWORD(v1->NowFrame_98);
+        pAddr = LODWORD(event->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pAddr, 0) )
         {
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evm3200", 0, 0) )
+          if ( Event::GetMod(event, (uint32_t *)&pEvent, "evm3200", 0, 0) )
             LOBYTE(pEvent[1].MaxCut_A4) = 0x40;
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evmc400", 0, 0) )
+          if ( Event::GetMod(event, (uint32_t *)&pEvent, "evmc400", 0, 0) )
             pEvent->be_flag_4 |= 0x10u;
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "em1e00", 0, 0) )
+          if ( Event::GetMod(event, (uint32_t *)&pEvent, "em1e00", 0, 0) )
             pEvent->be_flag_4 |= 0x10u;
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "em1g00", 0, 0) )
+          if ( Event::GetMod(event, (uint32_t *)&pEvent, "em1g00", 0, 0) )
             pEvent->be_flag_4 |= 0x10u;
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evm3200", 0, 0) )
+          if ( Event::GetMod(event, (uint32_t *)&pEvent, "evm3200", 0, 0) )
             pEvent->be_flag_4 |= 0x10u;
         }
-        pAddr = LODWORD(v1->NowFrame_98);
+        pAddr = LODWORD(event->NowFrame_98);
         if ( *(float *)&pAddr >= 2.0 && !dword_E7DB64 )
         {
           FadeSet_0(1, 2u, 0);
           dword_E7DB64 = 1;
         }
       }
-      if ( v1->NowCut_A0 < 0x11 )
+      if ( event->NowCut_A0 < 0x11 )
       {
-        pAddr = LODWORD(v1->NowFrame_98);
+        pAddr = LODWORD(event->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pAddr, 0) )
           SmdSetTrans(0xF, 1);
       }
       else
       {
-        pAddr = LODWORD(v1->NowFrame_98);
+        pAddr = LODWORD(event->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pAddr, 0) )
           SmdSetTrans(0xF, 0);
       }
@@ -147,7 +147,6 @@ void __cdecl Evt_R321S00_Func_R349(Event *pEvent)
     SmdSetTrans(0x17, 0);
   }
 }
-// E7DB64: using guessed type int dword_E7DB64;
 
 //======================================================================
 // r349_setTexRender
@@ -157,35 +156,33 @@ void __cdecl Evt_R321S00_Func_R349(Event *pEvent)
 //======================================================================
 void r349_setTexRender()
 {
-  R349_WORK_mb *v0; // eax
-  cObjScr *ObjPtr; // eax
-  cObjScr *v2; // esi
+  R349_WORK_mb *r349Work;
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
 
   if ( GetTexRenderMgr(&g_R349_work->texRenderMgr_0) )
   {
-    v0 = g_R349_work;
-    *(_WORD *)&stru_E7DB70.num_0 = 1;
+    r349Work = g_R349_work;
+    *(uint16_t *)&stru_E7DB70.num_0 = 1;
     byte_E7DB74 = 0xF7;
     byte_E7DB75 = g_R349_work->texRenderMgr_0->m_Tex_no_28;
     g_R349_work->texRenderMgr_0->m_Rep_type_34 = 1;
-    EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 0, (ESP_CORE_FLG)(v0->texRenderMgr_0->m_Core_flg_2A | 1), 0, 0, 0);
+    EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 0, (ESP_CORE_FLG)(r349Work->texRenderMgr_0->m_Core_flg_2A | 1), 0, 0, 0);
   }
   else
   {
     cLog::err_nullsubver(0, 0, "setTexRender() : Manager alloc failed!!");
   }
   ObjPtr = SmdGetObjPtr(0);
-  v2 = ObjPtr;
+  scrObj = ObjPtr;
   if ( ObjPtr )
   {
     cModelInfo::setTexBlendTbl(ObjPtr->pModelInfo_15C, &stru_E7DB70);
-    cModelInfo::setBlendRatio(v2->pModelInfo_15C, 0xFFu);
-    cModelInfo::setBlendType(v2->pModelInfo_15C, TEXANM_BLND_ALPHA);
-    v2->pModelInfo_15C->color_8C.a = 0xF0;
+    cModelInfo::setBlendRatio(scrObj->pModelInfo_15C, 0xFFu);
+    cModelInfo::setBlendType(scrObj->pModelInfo_15C, TEXANM_BLND_ALPHA);
+    scrObj->pModelInfo_15C->color_8C.a = 0xF0;
   }
 }
-// E7DB74: using guessed type char byte_E7DB74;
-// E7DB75: using guessed type char byte_E7DB75;
 
 //======================================================================
 // R349Init
@@ -193,7 +190,7 @@ void r349_setTexRender()
 // 1.1.0 FO: 0x005D8000 | RVA: 0x005D8C00 | VA: 0x009D8C00 | code: same
 // address taken by: prologSt3
 //======================================================================
-void __cdecl R349Init()
+void R349Init()
 {
   pG->Flags_DEBUG_1_64 |= DBG_WARN_LEVEL_LOW;
   dword_E7DB64 = 0;
@@ -202,7 +199,6 @@ void __cdecl R349Init()
   SceExec(0x14u, R349EventS00_mb, 0, 0, SCE_PRIO_2, 0);
   EventMgr::SetFunc(&EvtMgr, "evt_r321s00_func", Evt_R321S00_Func_R349);
 }
-// E7DB64: using guessed type int dword_E7DB64;
 
 //======================================================================
 // dynInit_flt_E7DB68_plusPi_702EA0
@@ -215,6 +211,4 @@ void dynInit_flt_E7DB68_plusPi_702EA0()
 {
   flt_E7DB68 = flt_82EFAC + 3.141592741012573;
 }
-// 82EFAC: using guessed type float flt_82EFAC;
-// E7DB68: using guessed type float flt_E7DB68;
 

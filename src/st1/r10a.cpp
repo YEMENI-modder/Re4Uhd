@@ -65,18 +65,18 @@ char EmSetZouenB()
 // 1.1.0 FO: 0x004D33C0 | RVA: 0x004D3FC0 | VA: 0x008D3FC0 | code: same
 // address taken by: prologSt1
 //======================================================================
-void __cdecl R10aMain()
+void R10aMain()
 {
-  cEmRock *emRock_F4; // eax
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  cEmRock *emRock;
+  ROOM_SAVE_DATA *RoomSavePtr;
 
   setPlWaterOtType();
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x20000000) == 0 )
   {
-    emRock_F4 = g_R10a_work->emRock_F4;
-    if ( emRock_F4 )
+    emRock = g_R10a_work->emRock_F4;
+    if ( emRock )
     {
-      if ( (emRock_F4->flag_3D0 & 1) != 0 )
+      if ( (emRock->flag_3D0 & 1) != 0 )
       {
         RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
         RoomSavePtr->save_flg_4[0] |= 0x20000000u;
@@ -90,10 +90,11 @@ void __cdecl R10aMain()
 // FO: 0x004D21D0 | RVA: 0x004D2DD0 | VA: 0x008D2DD0 | address: VERIFIED
 // 1.1.0 FO: 0x004D3440 | RVA: 0x004D4040 | VA: 0x008D4040 | code: same
 // address taken by: R10aInit
+// call: __stdcall
 //======================================================================
-void __stdcall r10a_StrStart()
+void r10a_StrStart()
 {
-  char v0; // bl
+  char v0;
 
   if ( (pG->Flags_ROOM_0_174[0] & 0x80000000) == 0 )
   {
@@ -128,10 +129,10 @@ LABEL_8:
 //======================================================================
 char r10a_zouen_ck()
 {
-  unsigned int isActive; // esi
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  ROOM_SAVE_DATA *v2; // eax
-  ROOM_SAVE_DATA *v3; // eax
+  uint32_t isActive;
+  ROOM_SAVE_DATA *RoomSavePtr;
+  ROOM_SAVE_DATA *roomSave;
+  ROOM_SAVE_DATA *roomSave2;
 
   isActive = cEmWrap::isActive(g_R10a_work->emWrap_4);
   if ( cEmWrap::isActive(&g_R10a_work->emWrap_4[1]) )
@@ -173,14 +174,14 @@ char r10a_zouen_ck()
     RoomSavePtr->save_flg_4[0] |= 0x40000000u;
     EmSetZouenB();
   }
-  v2 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-  if ( (v2->save_flg_4[0] & 0x80000000) == 0 && isActive <= 5 )
+  roomSave = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
+  if ( (roomSave->save_flg_4[0] & 0x80000000) == 0 && isActive <= 5 )
   {
-    v3 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-    v3->save_flg_4[0] |= 0x80000000;
-    LOBYTE(v2) = EmSetZouenA();
+    roomSave2 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
+    roomSave2->save_flg_4[0] |= 0x80000000;
+    LOBYTE(roomSave) = EmSetZouenA();
   }
-  return (char)v2;
+  return (char)roomSave;
 }
 
 //======================================================================
@@ -189,14 +190,14 @@ char r10a_zouen_ck()
 // 1.1.0 FO: 0x004D3760 | RVA: 0x004D4360 | VA: 0x008D4360 | code: same
 // address taken by: prologSt1
 //======================================================================
-void __cdecl R10aInit()
+void R10aInit()
 {
-  cEmRock *v0; // esi
-  uint32_t ppTpl; // [esp+Ch] [ebp-60h] BYREF
-  Vec pPos; // [esp+10h] [ebp-5Ch] BYREF
-  Vec pAng; // [esp+1Ch] [ebp-50h] BYREF
-  uint16_t *pTbl[8]; // [esp+28h] [ebp-44h] BYREF
-  EM_LIST pData; // [esp+48h] [ebp-24h] BYREF
+  cEmRock *emRock;
+  uint32_t ppTpl;
+  Vec pPos;
+  Vec pAng;
+  uint16_t *pTbl[8];
+  EM_LIST pData;
 
   g_R10a_work = (R10A_WORK_mb *)mem_calloc(0xF8u, 0, 0, 1, 0xDu);
   cEatMgr::registEffInfo(&EatMgr, EAT_ET_WATER, &stru_72E990);
@@ -217,9 +218,9 @@ void __cdecl R10aInit()
       cLog::err_nullsubver(0, 0, "IWA init: EFM[%02x] TPL not regist.", 0x20);
       return;
     }
-    v0 = SetRock((cModelData *)((char *)pG->pRoom_40 + pG->pRoom_40[0x20]), ppTpl, &pPos, &pAng, 1u);
-    g_R10a_work->emRock_F4 = v0;
-    if ( v0 )
+    emRock = SetRock((cModelData *)((char *)pG->pRoom_40 + pG->pRoom_40[0x20]), ppTpl, &pPos, &pAng, 1u);
+    g_R10a_work->emRock_F4 = emRock;
+    if ( emRock )
     {
       pTbl[0] = (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x21]);
       pTbl[1] = (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x22]);
@@ -229,43 +230,43 @@ void __cdecl R10aInit()
       pTbl[5] = (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x26]);
       pTbl[6] = (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x27]);
       pTbl[7] = (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x28]);
-      *(_DWORD *)&pData.be_flag_0 = (char *)pG->pRoom_40 + pG->pRoom_40[0x29];
+      *(uint32_t *)&pData.be_flag_0 = (char *)pG->pRoom_40 + pG->pRoom_40[0x29];
       pData.flag_4 = (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x2A];
-      *(_DWORD *)&pData.hp_8 = (char *)pG->pRoom_40 + pG->pRoom_40[0x2B];
-      *(_DWORD *)&pData.s_pos_C.x = (char *)pG->pRoom_40 + pG->pRoom_40[0x2C];
-      *(_DWORD *)&pData.s_pos_C.z = (char *)pG->pRoom_40 + pG->pRoom_40[0x2D];
-      *(_DWORD *)&pData.s_ang_12.y = (char *)pG->pRoom_40 + pG->pRoom_40[0x2F];
-      *(_DWORD *)&pData.room_18 = (char *)pG->pRoom_40 + pG->pRoom_40[0x30];
-      *(_DWORD *)pData.Dummy_1C = (char *)pG->pRoom_40 + pG->pRoom_40[0x31];
-      cEmRock::setPlMotion(v0, pTbl);
-      cEmRock::setScale(v0, 4.1999998);
+      *(uint32_t *)&pData.hp_8 = (char *)pG->pRoom_40 + pG->pRoom_40[0x2B];
+      *(uint32_t *)&pData.s_pos_C.x = (char *)pG->pRoom_40 + pG->pRoom_40[0x2C];
+      *(uint32_t *)&pData.s_pos_C.z = (char *)pG->pRoom_40 + pG->pRoom_40[0x2D];
+      *(uint32_t *)&pData.s_ang_12.y = (char *)pG->pRoom_40 + pG->pRoom_40[0x2F];
+      *(uint32_t *)&pData.room_18 = (char *)pG->pRoom_40 + pG->pRoom_40[0x30];
+      *(uint32_t *)pData.Dummy_1C = (char *)pG->pRoom_40 + pG->pRoom_40[0x31];
+      cEmRock::setPlMotion(emRock, pTbl);
+      cEmRock::setScale(emRock, 4.1999998);
     }
-    *(_WORD *)&pData.id_1 = 0x112;
+    *(uint16_t *)&pData.id_1 = 0x112;
     pData.set_3 = 0x1C;
     pData.flag_4 = 0;
-    *(_DWORD *)&pData.s_pos_C.x = 0x63DEE9D;
-    *(_DWORD *)&pData.s_pos_C.z = 0x18F0;
-    *(_DWORD *)&pData.s_ang_12.y = 0x3E9;
+    *(uint32_t *)&pData.s_pos_C.x = 0x63DEE9D;
+    *(uint32_t *)&pData.s_pos_C.z = 0x18F0;
+    *(uint32_t *)&pData.s_ang_12.y = 0x3E9;
     pData.hp_8 = 0;
     pData.Guard_r_1A = 1;
     pData.Character_B = 1;
     EmSetEvent(&pData);
-    *(_WORD *)&pData.id_1 = 0x12;
+    *(uint16_t *)&pData.id_1 = 0x12;
     pData.set_3 = 0x1C;
     pData.flag_4 = 0;
-    *(_DWORD *)&pData.s_pos_C.x = 0x63DEF16;
-    *(_DWORD *)&pData.s_pos_C.z = 0x18E3;
-    *(_DWORD *)&pData.s_ang_12.y = 0xF9F5;
+    *(uint32_t *)&pData.s_pos_C.x = 0x63DEF16;
+    *(uint32_t *)&pData.s_pos_C.z = 0x18E3;
+    *(uint32_t *)&pData.s_ang_12.y = 0xF9F5;
     pData.hp_8 = 0;
     pData.Guard_r_1A = 1;
     pData.Character_B = 1;
     EmSetEvent(&pData);
-    *(_WORD *)&pData.id_1 = 0x312;
+    *(uint16_t *)&pData.id_1 = 0x312;
     pData.set_3 = 0x1C;
     pData.flag_4 = 0;
-    *(_DWORD *)&pData.s_pos_C.x = 0x63DEE32;
-    *(_DWORD *)&pData.s_pos_C.z = 0x1909;
-    *(_DWORD *)&pData.s_ang_12.y = 0x5B0;
+    *(uint32_t *)&pData.s_pos_C.x = 0x63DEE32;
+    *(uint32_t *)&pData.s_pos_C.z = 0x1909;
+    *(uint32_t *)&pData.s_ang_12.y = 0x5B0;
     pData.hp_8 = 0;
     pData.Guard_r_1A = 1;
     pData.Character_B = 1;

@@ -37,7 +37,7 @@ bool r405_snd_tbl_set()
 //======================================================================
 bool R405_autosave_3DFB20()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x10000000u;
@@ -52,19 +52,19 @@ bool R405_autosave_3DFB20()
 //======================================================================
 void r405_setTexRender()
 {
-  R405_WORK_mb *v0; // eax
-  cObjScr *ObjPtr; // esi
-  R405_WORK_mb *v2; // eax
-  cObjScr *v3; // esi
+  R405_WORK_mb *r405Work;
+  cObjScr *ObjPtr;
+  R405_WORK_mb *r405Work2;
+  cObjScr *scrObj;
 
   if ( GetTexRenderMgr(&g_R405_work->TexRenderMgr_0) )
   {
-    v0 = g_R405_work;
-    *(_WORD *)&stru_87C04C.num_0 = 1;
+    r405Work = g_R405_work;
+    *(uint16_t *)&stru_87C04C.num_0 = 1;
     byte_87C050 = 0xF7;
     byte_87C051 = g_R405_work->TexRenderMgr_0->m_Tex_no_28;
     g_R405_work->TexRenderMgr_0->m_Rep_type_34 = 1;
-    EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 0, (ESP_CORE_FLG)(v0->TexRenderMgr_0->m_Core_flg_2A | 1), 0, 0, 0);
+    EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 0, (ESP_CORE_FLG)(r405Work->TexRenderMgr_0->m_Core_flg_2A | 1), 0, 0, 0);
   }
   else
   {
@@ -75,26 +75,22 @@ void r405_setTexRender()
   cModelInfo::setBlendRatio(ObjPtr->pModelInfo_15C, 0xFFu);
   if ( GetTexRenderMgr(&g_R405_work->TexRenderMgr_4) )
   {
-    v2 = g_R405_work;
-    *(_WORD *)&stru_87C024.num_0 = 1;
+    r405Work2 = g_R405_work;
+    *(uint16_t *)&stru_87C024.num_0 = 1;
     byte_87C028 = 0xF7;
     byte_87C029 = g_R405_work->TexRenderMgr_4->m_Tex_no_28;
     g_R405_work->TexRenderMgr_4->m_Rep_type_34 = 1;
-    EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 4u, (ESP_CORE_FLG)(v2->TexRenderMgr_4->m_Core_flg_2A | 1), 0, 0, 0);
+    EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 4u, (ESP_CORE_FLG)(r405Work2->TexRenderMgr_4->m_Core_flg_2A | 1), 0, 0, 0);
   }
   else
   {
     cLog::err_nullsubver(0, 0, "R300Init() : Manager alloc failed!!");
   }
-  v3 = SmdGetObjPtr(0xE);
-  cModelInfo::setTexBlendTbl(v3->pModelInfo_15C, &stru_87C024);
-  cModelInfo::setBlendRatio(v3->pModelInfo_15C, 0xFFu);
-  cModelInfo::setBlendType(v3->pModelInfo_15C, TEXANM_BLND_ALPHA);
+  scrObj = SmdGetObjPtr(0xE);
+  cModelInfo::setTexBlendTbl(scrObj->pModelInfo_15C, &stru_87C024);
+  cModelInfo::setBlendRatio(scrObj->pModelInfo_15C, 0xFFu);
+  cModelInfo::setBlendType(scrObj->pModelInfo_15C, TEXANM_BLND_ALPHA);
 }
-// 87C028: using guessed type char byte_87C028;
-// 87C029: using guessed type char byte_87C029;
-// 87C050: using guessed type char byte_87C050;
-// 87C051: using guessed type char byte_87C051;
 
 //======================================================================
 // R405ExecEventS00
@@ -102,10 +98,10 @@ void r405_setTexRender()
 // 1.1.0 FO: 0x003E02B0 | RVA: 0x003E0EB0 | VA: 0x007E0EB0 | code: same
 // address taken by: R405Init
 //======================================================================
-void __cdecl R405ExecEventS00()
+void R405ExecEventS00()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  uint8_t EmIdFromList; // al
+  ROOM_SAVE_DATA *RoomSavePtr;
+  uint8_t EmIdFromList;
 
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x80000000) == 0 )
   {
@@ -132,29 +128,29 @@ void __cdecl R405ExecEventS00()
 // 1.1.0 FO: 0x003E03D0 | RVA: 0x003E0FD0 | VA: 0x007E0FD0 | code: same
 // address taken by: R405Init
 //======================================================================
-void __cdecl Evt_R405S00_Func(Event *pEvent)
+void Evt_R405S00_Func(Event *pEvent)
 {
-  Event *v1; // esi
-  int *p_ChangeNowCut_10C; // eax
-  float NowFrame_98; // [esp+4h] [ebp-4h] BYREF
+  Event *event;
+  int *p_ChangeNowCut;
+  float NowFrame;
 
-  v1 = pEvent;
+  event = pEvent;
   if ( pEvent->FuncType_F0 == 1 && !pEvent->NowCut_A0 )
   {
-    NowFrame_98 = pEvent->NowFrame_98;
-    if ( FixedFrame::operator==(&NowFrame_98, 0) )
+    NowFrame = pEvent->NowFrame_98;
+    if ( FixedFrame::operator==(&NowFrame, 0) )
     {
-      if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0c00", 0, 0) )
+      if ( Event::GetMod(event, (uint32_t *)&pEvent, "pl0c00", 0, 0) )
         LOBYTE(pEvent[1].MaxCut_A4) = 1;
-      if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0c00", 0, 0) )
+      if ( Event::GetMod(event, (uint32_t *)&pEvent, "pl0c00", 0, 0) )
       {
-        p_ChangeNowCut_10C = &pEvent[2].ChangeNowCut_10C;
+        p_ChangeNowCut = &pEvent[2].ChangeNowCut_10C;
         if ( pEvent != (Event *)0xFFFFFCD4 )
         {
           if ( LODWORD(pEvent[3].MatCamOya_50[1][3]) )
           {
             LODWORD(pEvent[3].MatCamOya_50[2][0]) |= 0x4000000u;
-            *(_DWORD *)(p_ChangeNowCut_10C[0x1C] + 4) &= ~2u;
+            *(uint32_t *)(p_ChangeNowCut[0x1C] + 4) &= ~2u;
           }
         }
       }
@@ -168,17 +164,17 @@ void __cdecl Evt_R405S00_Func(Event *pEvent)
 // 1.1.0 FO: 0x003E0480 | RVA: 0x003E1080 | VA: 0x007E1080 | code: same
 // called by: R405Main
 //======================================================================
-cEm *__cdecl R405_EmSetEvent(EM_LIST *pData)
+cEm *R405_EmSetEvent(EM_LIST *pData)
 {
-  cEm *result; // eax
-  cEm *v2; // esi
+  cEm *result;
+  cEm *em;
 
   result = EmSetEvent(pData);
-  v2 = result;
+  em = result;
   if ( result )
   {
     result->__vftable[1].matUpdate(result);
-    return v2;
+    return em;
   }
   return result;
 }
@@ -192,28 +188,28 @@ cEm *__cdecl R405_EmSetEvent(EM_LIST *pData)
 //======================================================================
 void r405_em_set3()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  uint32_t v1; // esi
-  char v2[12]; // [esp+0h] [ebp-24h] BYREF
-  char v3[12]; // [esp+Ch] [ebp-18h] BYREF
-  char v4[12]; // [esp+18h] [ebp-Ch] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  uint32_t sceCountEmAliveRet;
+  char v2[12];
+  char v3[12];
+  char v4[12];
 
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x20000000) == 0 )
   {
     RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
     RoomSavePtr->save_flg_4[0] |= 0x20000000u;
-    v1 = SceCountEmAlive(0x10, 0x20);
+    sceCountEmAliveRet = SceCountEmAlive(0x10, 0x20);
     cEmWrap::cEmWrap((cEmWrap *)v4);
     cEmWrap::cEmWrap((cEmWrap *)v3);
     cEmWrap::cEmWrap((cEmWrap *)v2);
-    if ( v1 <= 0xA )
+    if ( sceCountEmAliveRet <= 0xA )
     {
       cEmWrap::setEm((cEmWrap *)v4, 0x22u, 0xFFFFFFFF, 1, 1, 1);
       cEmWrap::setGoto((cEmWrap *)v4, &pPL->pos_94, 7);
     }
-    if ( v1 <= 9 )
+    if ( sceCountEmAliveRet <= 9 )
       cEmWrap::setEm((cEmWrap *)v3, 0x23u, 0xFFFFFFFF, 1, 1, 1);
-    if ( v1 <= 8 )
+    if ( sceCountEmAliveRet <= 8 )
       cEmWrap::setEm((cEmWrap *)v2, 0x24u, 0xFFFFFFFF, 1, 1, 1);
   }
 }
@@ -224,9 +220,9 @@ void r405_em_set3()
 // 1.1.0 FO: 0x003E05C0 | RVA: 0x003E11C0 | VA: 0x007E11C0 | code: same
 // address taken by: r405_em_set
 //======================================================================
-void __cdecl __noreturn r405_StrCheck()
+void r405_StrCheck()
 {
-  char i; // bl
+  char i;
 
   for ( i = 0; ; i = 1 )
   {
@@ -253,11 +249,11 @@ LABEL_7:
 // 1.1.0 FO: 0x003E0630 | RVA: 0x003E1230 | VA: 0x007E1230 | code: same
 // address taken by: prologSt4
 //======================================================================
-void __cdecl R405Main()
+void R405Main()
 {
-  signed int v0; // eax
-  GLOBAL_WK *v1; // esi
-  R405_WORK_mb *v2; // eax
+  int v0;
+  GLOBAL_WK *game;
+  R405_WORK_mb *r405Work;
 
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x40000000) != 0
     && g_R405_work->field_8 < 5 )
@@ -270,7 +266,7 @@ void __cdecl R405Main()
     }
     if ( SceCountEmAlive(0x10, 0x20) <= 8 )
     {
-      v1 = pG;
+      game = pG;
       if ( (pG->Flags_ROOM_0_174[2] & 0x20000000) != 0 )
       {
         R405_EmSetEvent(&pG->Em_list_5410[0x10]);
@@ -278,19 +274,19 @@ void __cdecl R405Main()
       }
       else if ( Flags_ROOM_CheckBit(0x43u) )
       {
-        R405_EmSetEvent(&v1->Em_list_5410[0x13]);
+        R405_EmSetEvent(&game->Em_list_5410[0x13]);
         R405_EmSetEvent(&pG->Em_list_5410[0x14]);
       }
       else
       {
         if ( !Flags_ROOM_CheckBit(0x41u) )
           return;
-        R405_EmSetEvent(&v1->Em_list_5410[0x25]);
+        R405_EmSetEvent(&game->Em_list_5410[0x25]);
         R405_EmSetEvent(&pG->Em_list_5410[0x26]);
       }
-      v2 = g_R405_work;
+      r405Work = g_R405_work;
       ++g_R405_work->field_8;
-      v2->field_C = 0xF0;
+      r405Work->field_C = 0xF0;
     }
   }
 }
@@ -303,14 +299,14 @@ void __cdecl R405Main()
 //======================================================================
 void r405_em_set()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  cObjScr *ObjPtr; // eax
-  cObjScr *v2; // eax
-  int v3; // esi
-  cObjScr *v4; // eax
-  char v5[12]; // [esp+0h] [ebp-24h] BYREF
-  char v6[12]; // [esp+Ch] [ebp-18h] BYREF
-  char v7[12]; // [esp+18h] [ebp-Ch] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  int v3;
+  cObjScr *scrObj2;
+  char v5[12];
+  char v6[12];
+  char v7[12];
 
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x40000000) == 0 )
   {
@@ -336,13 +332,13 @@ void r405_em_set()
     CameraControl::CutCall(&CamCtrl, 0xE);
     ObjPtr = SmdGetObjPtr(0x42);
     ObjPtr->be_flag_4 |= 0x20u;
-    v2 = SmdGetObjPtr(0x42);
-    SndCall(6u, 0xDu, &v2->pos_94, 0, 0, 0);
+    scrObj = SmdGetObjPtr(0x42);
+    SndCall(6u, 0xDu, &scrObj->pos_94, 0, 0, 0);
     v3 = 0x19;
     do
     {
-      v4 = SmdGetObjPtr(0x42);
-      v4->pos_94.y = v4->pos_94.y + 120.0;
+      scrObj2 = SmdGetObjPtr(0x42);
+      scrObj2->pos_94.y = scrObj2->pos_94.y + 120.0;
       SceSleep(1u);
       --v3;
     }
@@ -363,12 +359,12 @@ void r405_em_set()
 // 1.1.0 FO: 0x003E09F0 | RVA: 0x003E15F0 | VA: 0x007E15F0 | code: same
 // address taken by: prologSt4
 //======================================================================
-void __cdecl R405Init()
+void R405Init()
 {
-  uint8_t EmIdFromList; // al
-  uint32_t *pRoom_40; // eax
-  cObjScr *ObjPtr; // eax
-  cObjScr *v3; // eax
+  uint8_t EmIdFromList;
+  uint32_t *pRoom;
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
 
   g_R405_work = (R405_WORK_mb *)mem_calloc(0x10u, 0, 0, 1, 0xDu);
   st4_initAdaGame();
@@ -396,15 +392,15 @@ void __cdecl R405Init()
     EventMgr::EvtReadAram(&EvtMgr, "event/evd/r405s00.evd", EmIdFromList, 0, EvtReadNoBlock, 0);
   }
   cEatMgr::registEffInfo(&EatMgr, EAT_ET_WATER, &stru_72A2A8);
-  pRoom_40 = pG->pRoom_40;
+  pRoom = pG->pRoom_40;
   if ( pG->curPlType_4FC8 == PlayerType_Ada )
     PlRegistMotion(
-      (uint32_t)pRoom_40 + pRoom_40[0x21],
-      (uint32_t)pRoom_40 + pRoom_40[0x22],
-      (uint32_t)pRoom_40 + pRoom_40[0x23],
-      (uint32_t)pRoom_40 + pRoom_40[0x24],
-      (uint32_t)pRoom_40 + pRoom_40[0x25],
-      (uint32_t)pRoom_40 + pRoom_40[0x26],
+      (uint32_t)pRoom + pRoom[0x21],
+      (uint32_t)pRoom + pRoom[0x22],
+      (uint32_t)pRoom + pRoom[0x23],
+      (uint32_t)pRoom + pRoom[0x24],
+      (uint32_t)pRoom + pRoom[0x25],
+      (uint32_t)pRoom + pRoom[0x26],
       0,
       0,
       0,
@@ -413,8 +409,8 @@ void __cdecl R405Init()
       0);
   else
     PlRegistMotion(
-      (uint32_t)pRoom_40 + pRoom_40[0x1F],
-      (uint32_t)pRoom_40 + pRoom_40[0x20],
+      (uint32_t)pRoom + pRoom[0x1F],
+      (uint32_t)pRoom + pRoom[0x20],
       0,
       0,
       0,
@@ -427,12 +423,12 @@ void __cdecl R405Init()
       0);
   r405_setTexRender();
   SceSetRoomExitFunc(r405_snd_tbl_set, 0);
-  if ( pG->prevRoomId_4FB0 == 0x406 )
+  if ( pG->prevRoomId_4FB0 == ROOM_R406 )
   {
     ObjPtr = SmdGetObjPtr(0x42);
     ObjPtr->be_flag_4 |= 0x20u;
-    v3 = SmdGetObjPtr(0x42);
-    v3->pos_94.y = v3->pos_94.y + 3000.0;
+    scrObj = SmdGetObjPtr(0x42);
+    scrObj->pos_94.y = scrObj->pos_94.y + 3000.0;
   }
 }
 
@@ -447,6 +443,4 @@ void dynInit_flt_87C078_plusPi_6FF920()
 {
   flt_87C078 = flt_81F2DC + 3.141592741012573;
 }
-// 81F2DC: using guessed type float flt_81F2DC;
-// 87C078: using guessed type float flt_87C078;
 

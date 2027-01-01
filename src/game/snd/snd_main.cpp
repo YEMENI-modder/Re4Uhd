@@ -53,7 +53,7 @@ int noxref_56D880()
 // 1.1.0 FO: 0x0056CC90 | RVA: 0x0056D890 | VA: 0x0096D890 | code: same
 // called by: nobody found
 //======================================================================
-int __cdecl Snd_set_sound_mode(uint32_t a1)
+int Snd_set_sound_mode(uint32_t a1)
 {
   Snd_ctrl_work.snd_mode_4 = a1;
   __RAS_OSDisableInterrupts_begin();

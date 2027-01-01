@@ -67,14 +67,12 @@ float x_old_642; // weak | EXE VA 0x00C55BE0 (1.1.0: 0x00C59460) VERIFIED
 // 1.1.0 FO: 0x00233B50 | RVA: 0x00234750 | VA: 0x00634750 | code: same
 // called by: FilterRoomInit
 //======================================================================
-void __cdecl Filter07RoomInit()
+void Filter07RoomInit()
 {
   filter07_buff = 0;
   filter07_noize = 0;
   filter07_pLit = 0;
 }
-// 859444: using guessed type int filter07_noize;
-// 859448: using guessed type int filter07_pLit;
 
 //======================================================================
 // Filter07GetEFB
@@ -82,13 +80,13 @@ void __cdecl Filter07RoomInit()
 // 1.1.0 FO: 0x00233B70 | RVA: 0x00234770 | VA: 0x00634770 | code: same
 // called by: Filter07DrawBuffer
 //======================================================================
-void __cdecl Filter07GetEFB(unsigned int a1, unsigned int a2)
+void Filter07GetEFB(uint32_t a1, uint32_t a2)
 {
   GXSetCopyFilter_nullsub(0, Rmode.sample_pattern, 0, &vfilter_631);
-  GXSetTexCopySrc(0, 0, (unsigned int)(__int64)Screen.width / a1, (unsigned int)(__int64)Screen.height / a1);
+  GXSetTexCopySrc(0, 0, (uint32_t)(int64_t)Screen.width / a1, (uint32_t)(int64_t)Screen.height / a1);
   GXSetTexCopyDst(
-    ((unsigned int)(__int64)Screen.width >> 1) / a2,
-    ((unsigned int)(__int64)Screen.height >> 1) / a2,
+    ((uint32_t)(int64_t)Screen.width >> 1) / a2,
+    ((uint32_t)(int64_t)Screen.height >> 1) / a2,
     (GXTexFmt)0x29,
     1);
   j_j_GXCopyTex(filter07_buff, 0, 0);
@@ -103,29 +101,29 @@ void __cdecl Filter07GetEFB(unsigned int a1, unsigned int a2)
 // 1.1.0 FO: 0x00233CC0 | RVA: 0x002348C0 | VA: 0x006348C0 | code: same
 // called by: Filter07DrawBuffer
 //======================================================================
-void __cdecl Filter07GXDraw(float a1, float a2, float z, float a4, float a5, float a6, float a7, int a8, int a9)
+void Filter07GXDraw(float a1, float a2, float z, float a4, float a5, float a6, float a7, int a8, int a9)
 {
-  unsigned int v9; // ecx
-  double height; // st7
-  double v11; // st7
-  u8 v12; // si
-  float y; // [esp+Ch] [ebp-54h]
-  float ya; // [esp+Ch] [ebp-54h]
-  float x; // [esp+18h] [ebp-48h]
-  float v16; // [esp+1Ch] [ebp-44h]
-  f32 v17; // [esp+24h] [ebp-3Ch]
-  float v18; // [esp+24h] [ebp-3Ch]
-  float v19; // [esp+24h] [ebp-3Ch]
-  f32 v20; // [esp+24h] [ebp-3Ch]
-  float v21; // [esp+2Ch] [ebp-34h]
-  float v22; // [esp+2Ch] [ebp-34h]
-  float v23; // [esp+2Ch] [ebp-34h]
-  f32 v24; // [esp+2Ch] [ebp-34h]
-  float v25; // [esp+2Ch] [ebp-34h]
-  float a_4a; // [esp+34h] [ebp-2Ch]
-  float a_4; // [esp+34h] [ebp-2Ch]
-  f32 a_4b; // [esp+34h] [ebp-2Ch]
-  GXTexObj obj; // [esp+3Ch] [ebp-24h] BYREF
+  uint32_t v9;
+  double height;
+  double v11;
+  u8 v12;
+  float y;
+  float ya;
+  float x;
+  float a3;
+  f32 v17;
+  float v18;
+  float v19;
+  f32 v20;
+  float a10;
+  float v22;
+  float v23;
+  f32 v24;
+  float v25;
+  float a_4a;
+  float a_4;
+  f32 a_4b;
+  GXTexObj obj;
 
   height = Screen.height;
   if ( a9 )
@@ -133,8 +131,8 @@ void __cdecl Filter07GXDraw(float a1, float a2, float z, float a4, float a5, flo
     j_j_GXInitTexObj(
       &obj,
       filter07_buff,
-      ((unsigned int)(__int64)Screen.width >> 1) / v9,
-      ((unsigned int)(__int64)height >> 1) / v9,
+      ((uint32_t)(int64_t)Screen.width >> 1) / v9,
+      ((uint32_t)(int64_t)height >> 1) / v9,
       (GXTexFmt)0,
       9,
       0,
@@ -148,8 +146,8 @@ void __cdecl Filter07GXDraw(float a1, float a2, float z, float a4, float a5, flo
     j_j_GXInitTexObj(
       &obj,
       filter07_buff,
-      ((unsigned int)(__int64)Screen.width >> 1) / v9,
-      ((unsigned int)(__int64)height >> 1) / v9,
+      ((uint32_t)(int64_t)Screen.width >> 1) / v9,
+      ((uint32_t)(int64_t)height >> 1) / v9,
       (GXTexFmt)1,
       8,
       0,
@@ -160,16 +158,16 @@ void __cdecl Filter07GXDraw(float a1, float a2, float z, float a4, float a5, flo
   GXInitTexObjLOD_nullsub(&obj, (GXTexFilter)1, (GXTexFilter)1, 0.0, 0.0, 0.0, 0, 0, GX_ANISO_1);
   GXLoadTexObj(&obj, (GXTexMapID)0);
   a_4a = g_rateHeight * 448.0;
-  a_4 = 448.0 * (a_4a - (double)(unsigned int)dwBackBufferHeight) / (a_4a + a_4a);
+  a_4 = 448.0 * (a_4a - (double)(uint32_t)dwBackBufferHeight) / (a_4a + a_4a);
   GXBegin(GX_QUADS, GX_VTXFMT0, 4u);
-  v21 = 0.0;
-  v16 = 0.0;
+  a10 = 0.0;
+  a3 = 0.0;
   v11 = a2;
   if ( a2 == 0.0 )
-    v21 = a_4;
-  if ( (double)(unsigned int)(__int64)Screen.height / a7 + v11 == Screen.height )
-    v16 = a_4;
-  v22 = v11 + 0.0 + v21;
+    a10 = a_4;
+  if ( (double)(uint32_t)(int64_t)Screen.height / a7 + v11 == Screen.height )
+    a3 = a_4;
+  v22 = v11 + 0.0 + a10;
   x = a1 + 0.0;
   GXPosition3f32(x, v22, z);
   v12 = (int)a6;
@@ -178,27 +176,25 @@ void __cdecl Filter07GXDraw(float a1, float a2, float z, float a4, float a5, flo
   a_4b = a4 + 0.0;
   GXTexCoord2f32(a_4b, v17);
   y = v22;
-  v23 = (double)(unsigned int)(__int64)Screen.width / a7 + a1;
+  v23 = (double)(uint32_t)(int64_t)Screen.width / a7 + a1;
   GXPosition3f32(v23, y, z);
   GXColor4u8(0xFFu, 0xFFu, 0xFFu, v12);
   v24 = a4 + 1.0;
   GXTexCoord2f32(v24, v17);
-  v18 = (double)(unsigned int)(__int64)Screen.height / a7 + a2 - v16;
+  v18 = (double)(uint32_t)(int64_t)Screen.height / a7 + a2 - a3;
   ya = v18;
-  v19 = (double)(unsigned int)(__int64)Screen.width / a7 + a1;
+  v19 = (double)(uint32_t)(int64_t)Screen.width / a7 + a1;
   GXPosition3f32(v19, ya, z);
   GXColor4u8(0xFFu, 0xFFu, 0xFFu, v12);
   v20 = a5 + 1.0;
   GXTexCoord2f32(v24, v20);
-  v25 = (double)(unsigned int)(__int64)Screen.height / a7 + a2 - v16;
+  v25 = (double)(uint32_t)(int64_t)Screen.height / a7 + a2 - a3;
   GXPosition3f32(x, v25, z);
   GXColor4u8(0xFFu, 0xFFu, 0xFFu, v12);
   GXTexCoord2f32(a_4b, v20);
   GXEnd(a8);
 }
 // 234926: variable 'v9' is possibly undefined
-// CBDD3C: using guessed type float g_rateHeight;
-// CEDA98: using guessed type int dwBackBufferHeight;
 
 //======================================================================
 // Filter07DrawBuffer
@@ -206,31 +202,31 @@ void __cdecl Filter07GXDraw(float a1, float a2, float z, float a4, float a5, flo
 // 1.1.0 FO: 0x00234220 | RVA: 0x00234E20 | VA: 0x00634E20 | code: same
 // called by: Filter07Render
 //======================================================================
-void __cdecl Filter07DrawBuffer()
+void Filter07DrawBuffer()
 {
-  int v0; // eax
-  int v1; // edi
-  int i; // esi
-  double v3; // st7
-  float b; // [esp+18h] [ebp-A0h]
-  float r; // [esp+20h] [ebp-98h]
-  float v6; // [esp+30h] [ebp-88h]
-  unsigned int v7; // [esp+38h] [ebp-80h]
-  float amb_color; // [esp+3Ch] [ebp-7Ch]
-  float v9; // [esp+40h] [ebp-78h]
-  float m[4][4]; // [esp+44h] [ebp-74h] BYREF
-  float v11[3][4]; // [esp+84h] [ebp-34h] BYREF
+  int v0;
+  int v1;
+  int i;
+  double v3;
+  float b;
+  float r;
+  float v6;
+  uint32_t v7;
+  float amb_color;
+  float v9;
+  float m[4][4];
+  float mtx2[3][4];
 
   GXSetAlphaCompare((GXCompare)7, 0, (GXAlphaOp)1, (GXCompare)7, 0);
   GXSetColorUpdate(1);
   GXSetAlphaUpdate(0);
   GXSetCullMode((GXCullMode)0);
-  b = (float)(unsigned int)(__int64)Screen.height;
-  r = (float)(unsigned int)(__int64)Screen.width;
+  b = (float)(uint32_t)(int64_t)Screen.height;
+  r = (float)(uint32_t)(int64_t)Screen.width;
   C_MTXOrtho(m, 0.0, b, 0.0, r, 0.0, -65536.0);
   GXSetProjection(m, (GXProjectionType)1);
-  PSMTXIdentity(v11);
-  GXLoadPosMtxImm(v11, 0);
+  PSMTXIdentity(mtx2);
+  GXLoadPosMtxImm(mtx2, 0);
   GXSetCurrentMtx(0);
   GXSetBlendMode(GX_BM_BLEND, GX_BL_ONE, GX_BL_ZERO, GX_LO_CLEAR);
   GXSetNumTevStages(1u);
@@ -342,13 +338,6 @@ LABEL_17:
   GXSetAlphaUpdate(1);
 }
 // 2350C7: conditional instruction was optimized away because edi.4 is in (1..8)
-// 71C868: using guessed type float level_tbl3_0[39];
-// 80648C: using guessed type int FocusLevel07_641;
-// 806490: using guessed type int nFeedLp07_646;
-// 859454: using guessed type float ppy_645;
-// 859458: using guessed type float ppx_644;
-// 85945C: using guessed type float y_old_643;
-// 859460: using guessed type float x_old_642;
 
 //======================================================================
 // Filter07Init
@@ -356,14 +345,12 @@ LABEL_17:
 // 1.1.0 FO: 0x002347B0 | RVA: 0x002353B0 | VA: 0x006353B0 | code: same
 // called by: FilterInit
 //======================================================================
-void __cdecl Filter07Init()
+void Filter07Init()
 {
   filter07_buff = 0;
   filter07_noize = 0;
   filter07_pLit = 0;
 }
-// 859444: using guessed type int filter07_noize;
-// 859448: using guessed type int filter07_pLit;
 
 //======================================================================
 // Filter07Render
@@ -371,7 +358,7 @@ void __cdecl Filter07Init()
 // 1.1.0 FO: 0x002347D0 | RVA: 0x002353D0 | VA: 0x006353D0 | code: same
 // address taken by: Filter07Trans
 //======================================================================
-void __cdecl Filter07Render(void *param)
+void Filter07Render(void *param)
 {
   filter07_buff = (void *)GetDrawTmpBufAddr(0xA);
   if ( filter07_buff )
@@ -384,7 +371,6 @@ void __cdecl Filter07Render(void *param)
     cLightMgr::setFog(&LightMgr);
   }
 }
-// 663B: using guessed type int __cdecl j_DCInvalidateRange_nullsub(_DWORD, _DWORD);
 
 //======================================================================
 // Filter07Trans
@@ -392,7 +378,7 @@ void __cdecl Filter07Render(void *param)
 // 1.1.0 FO: 0x00234870 | RVA: 0x00235470 | VA: 0x00635470 | code: same
 // called by: FilterTrans
 //======================================================================
-void __cdecl Filter07Trans()
+void Filter07Trans()
 {
   if ( use_filter7_627 )
   {
@@ -415,8 +401,6 @@ void __cdecl Filter07Trans()
     }
   }
 }
-// 806494: using guessed type int use_filter7_627;
-// 859444: using guessed type int filter07_noize;
 
 //======================================================================
 // dynInit_flt_85944C_plusPi_6FD850
@@ -429,6 +413,4 @@ void dynInit_flt_85944C_plusPi_6FD850()
 {
   flt_85944C = flt_80649C + 3.141592741012573;
 }
-// 80649C: using guessed type float flt_80649C;
-// 85944C: using guessed type float flt_85944C;
 

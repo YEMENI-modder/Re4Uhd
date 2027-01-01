@@ -14,50 +14,50 @@ float flt_850190; // weak | EXE VA 0x00C4C910 (1.1.0: 0x00C50190) VERIFIED
 // 1.1.0 FO: 0x0007C970 | RVA: 0x0007D570 | VA: 0x0047D570 | code: same
 // called by: Em12Set
 //======================================================================
-_DWORD *__cdecl Em12WeaponSet(_DWORD *a1)
+uint32_t *Em12WeaponSet(uint32_t *em10)
 {
-  int v2; // edx
+  int v2;
 
-  a1[0x15E] = a1[0xE0] + *(_DWORD *)(a1[0xE0] + 0x950);
-  a1[0x15F] = a1[0xE0] + *(_DWORD *)(a1[0xE0] + 0x954);
-  a1[0x160] = a1[0xE0] + *(_DWORD *)(a1[0xE0] + 0x958);
-  a1[0x161] = a1[0xE0] + *(_DWORD *)(a1[0xE0] + 0x95C);
-  a1[0x162] = a1[0xE0] + *(_DWORD *)(a1[0xE0] + 0x960);
-  a1[0x163] = a1[0xE0] + *(_DWORD *)(a1[0xE0] + 0x964);
-  a1[0x164] = a1[0xE0] + *(_DWORD *)(a1[0xE0] + 0x968);
-  a1[0x165] = a1[0xE0] + *(_DWORD *)(a1[0xE0] + 0x96C);
-  a1[0x166] = a1[0xE0] + *(_DWORD *)(a1[0xE0] + 0x970);
-  a1[0x167] = a1[0xE0] + *(_DWORD *)(a1[0xE0] + 0x974);
-  a1[0x168] = a1[0xE0] + *(_DWORD *)(a1[0xE0] + 0x978);
-  a1[0x169] = a1[0xE0] + *(_DWORD *)(a1[0xE0] + 0x97C);
-  a1[0x16A] = a1[0xE0] + *(_DWORD *)(a1[0xE0] + 0x980);
-  a1[0x16B] = a1[0xE0] + *(_DWORD *)(a1[0xE0] + 0x984);
-  a1[0x16C] = a1[0xE0] + *(_DWORD *)(a1[0xE0] + 0x988);
-  a1[0x16D] = a1[0xE0] + *(_DWORD *)(a1[0xE0] + 0x98C);
-  a1[0x16E] = a1[0xE0] + *(_DWORD *)(a1[0xE0] + 0x990);
-  a1[0x16F] = a1[0xE0] + *(_DWORD *)(a1[0xE0] + 0x994);
-  a1[0x170] = a1[0xE0] + *(_DWORD *)(a1[0xE0] + 0x998);
-  a1[0x171] = a1[0xE0] + *(_DWORD *)(a1[0xE0] + 0x99C);
-  a1[0x172] = a1[0xE0] + *(_DWORD *)(a1[0xE0] + 0x9A0);
-  a1[0x173] = a1[0xE0] + *(_DWORD *)(a1[0xE0] + 0x9A4);
-  a1[0x174] = a1[0xE0] + *(_DWORD *)(a1[0xE0] + 0x9A8);
-  a1[0x175] = a1[0xE0] + *(_DWORD *)(a1[0xE0] + 0x9AC);
-  a1[0x176] = a1[0xE0] + *(_DWORD *)(a1[0xE0] + 0x9B0);
-  a1[0x177] = a1[0xE0] + *(_DWORD *)(a1[0xE0] + 0x9B4);
-  a1[0x178] = 0;
-  a1[0x179] = 0;
-  a1[0x17A] = 0;
-  a1[0x17B] = 0;
-  a1[0x17C] = a1[0xE0] + *(_DWORD *)(a1[0xE0] + 0x9C0);
-  v2 = a1[0xE0] + *(_DWORD *)(a1[0xE0] + 0x9C4);
-  a1[0x17E] = 0;
-  a1[0x17D] = v2;
-  a1[0x17F] = 0;
-  a1[0x180] = 0;
-  a1[0x181] = 0;
-  a1[0x182] = 0;
-  a1[0x183] = 0;
-  return a1;
+  ((cEm10 *)em10)->Wmd_578[0] = em10[0xE0] + *(uint32_t *)(em10[0xE0] + 0x950);
+  ((cEm10 *)em10)->Wmd_578[1] = em10[0xE0] + *(uint32_t *)(em10[0xE0] + 0x954);
+  ((cEm10 *)em10)->Wmd_578[2] = em10[0xE0] + *(uint32_t *)(em10[0xE0] + 0x958);
+  ((cEm10 *)em10)->Wmd_578[3] = em10[0xE0] + *(uint32_t *)(em10[0xE0] + 0x95C);
+  ((cEm10 *)em10)->Wmd_578[4] = em10[0xE0] + *(uint32_t *)(em10[0xE0] + 0x960);
+  ((cEm10 *)em10)->Wmd_578[5] = em10[0xE0] + *(uint32_t *)(em10[0xE0] + 0x964);
+  ((cEm10 *)em10)->Wmd_578[6] = em10[0xE0] + *(uint32_t *)(em10[0xE0] + 0x968);
+  ((cEm10 *)em10)->Wmd_578[7] = em10[0xE0] + *(uint32_t *)(em10[0xE0] + 0x96C);
+  ((cEm10 *)em10)->Wmd_578[8] = em10[0xE0] + *(uint32_t *)(em10[0xE0] + 0x970);
+  ((cEm10 *)em10)->Wmd_578[9] = em10[0xE0] + *(uint32_t *)(em10[0xE0] + 0x974);
+  ((cEm10 *)em10)->Wmd_578[10] = em10[0xE0] + *(uint32_t *)(em10[0xE0] + 0x978);
+  ((cEm10 *)em10)->Wmd_578[11] = em10[0xE0] + *(uint32_t *)(em10[0xE0] + 0x97C);
+  ((cEm10 *)em10)->Wmd_578[12] = em10[0xE0] + *(uint32_t *)(em10[0xE0] + 0x980);
+  ((cEm10 *)em10)->Wmd_578[13] = em10[0xE0] + *(uint32_t *)(em10[0xE0] + 0x984);
+  ((cEm10 *)em10)->Wmd_578[14] = em10[0xE0] + *(uint32_t *)(em10[0xE0] + 0x988);
+  ((cEm10 *)em10)->Wmd_578[15] = em10[0xE0] + *(uint32_t *)(em10[0xE0] + 0x98C);
+  ((cEm10 *)em10)->Wmd_578[16] = em10[0xE0] + *(uint32_t *)(em10[0xE0] + 0x990);
+  ((cEm10 *)em10)->Wmd_578[17] = em10[0xE0] + *(uint32_t *)(em10[0xE0] + 0x994);
+  ((cEm10 *)em10)->Wmd_578[18] = em10[0xE0] + *(uint32_t *)(em10[0xE0] + 0x998);
+  ((cEm10 *)em10)->Wmd_578[19] = em10[0xE0] + *(uint32_t *)(em10[0xE0] + 0x99C);
+  ((cEm10 *)em10)->Wmd_578[20] = em10[0xE0] + *(uint32_t *)(em10[0xE0] + 0x9A0);
+  ((cEm10 *)em10)->Wmd_578[21] = em10[0xE0] + *(uint32_t *)(em10[0xE0] + 0x9A4);
+  ((cEm10 *)em10)->Wmd_578[22] = em10[0xE0] + *(uint32_t *)(em10[0xE0] + 0x9A8);
+  ((cEm10 *)em10)->Wmd_578[23] = em10[0xE0] + *(uint32_t *)(em10[0xE0] + 0x9AC);
+  ((cEm10 *)em10)->Wmd_578[24] = em10[0xE0] + *(uint32_t *)(em10[0xE0] + 0x9B0);
+  ((cEm10 *)em10)->Wmd_578[25] = em10[0xE0] + *(uint32_t *)(em10[0xE0] + 0x9B4);
+  ((cEm10 *)em10)->Wmd_578[26] = 0;
+  ((cEm10 *)em10)->Wmd_578[27] = 0;
+  ((cEm10 *)em10)->Wmd_578[28] = 0;
+  ((cEm10 *)em10)->Wmd_578[29] = 0;
+  ((cEm10 *)em10)->Wmd_578[30] = em10[0xE0] + *(uint32_t *)(em10[0xE0] + 0x9C0);
+  v2 = em10[0xE0] + *(uint32_t *)(em10[0xE0] + 0x9C4);
+  ((cEm10 *)em10)->Wmd_578[32] = 0;
+  ((cEm10 *)em10)->Wmd_578[31] = v2;
+  ((cEm10 *)em10)->Wmd_578[33] = 0;
+  ((cEm10 *)em10)->Wmd_578[34] = 0;
+  ((cEm10 *)em10)->Wmd_578[35] = 0;
+  ((cEm10 *)em10)->Wmd_578[36] = 0;
+  ((cEm10 *)em10)->Wmd_578[37] = 0;
+  return em10;
 }
 
 //======================================================================
@@ -66,105 +66,105 @@ _DWORD *__cdecl Em12WeaponSet(_DWORD *a1)
 // 1.1.0 FO: 0x0007CC90 | RVA: 0x0007D890 | VA: 0x0047D890 | code: same
 // address taken by: prologEm12set
 //======================================================================
-_DWORD *__cdecl Em12Set(cEm10 *a1)
+uint32_t *Em12Set(cEm10 *em10)
 {
-  _DWORD *pFile_380; // eax
-  cModelData *v2; // edx
-  int v4; // [esp-4h] [ebp-Ch]
+  uint32_t *pFile;
+  cModelData *modelData;
+  int v4;
 
-  if ( a1->type_101 == 1 )
+  if ( em10->type_101 == 1 )
   {
-    a1->Md_4D4[0] = (cModelData *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x1D9));
-    a1->Md_4D4[1] = (cModelData *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x1D8));
-    a1->Md_4D4[2] = (cModelData *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x1DA));
-    a1->Md_4D4[5] = (cModelData *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x1D9));
-    a1->Md_4D4[3] = (cModelData *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x1DB));
-    a1->Md_4D4[4] = (cModelData *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x1DB));
+    em10->Md_4D4[0] = (cModelData *)((char *)em10->pFile_380 + *((uint32_t *)em10->pFile_380 + 0x1D9));
+    em10->Md_4D4[1] = (cModelData *)((char *)em10->pFile_380 + *((uint32_t *)em10->pFile_380 + 0x1D8));
+    em10->Md_4D4[2] = (cModelData *)((char *)em10->pFile_380 + *((uint32_t *)em10->pFile_380 + 0x1DA));
+    em10->Md_4D4[5] = (cModelData *)((char *)em10->pFile_380 + *((uint32_t *)em10->pFile_380 + 0x1D9));
+    em10->Md_4D4[3] = (cModelData *)((char *)em10->pFile_380 + *((uint32_t *)em10->pFile_380 + 0x1DB));
+    em10->Md_4D4[4] = (cModelData *)((char *)em10->pFile_380 + *((uint32_t *)em10->pFile_380 + 0x1DB));
     v4 = 1;
     goto LABEL_8;
   }
-  if ( a1->type_101 == 3 )
+  if ( em10->type_101 == 3 )
   {
-    a1->Md_4D4[0] = (cModelData *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x1DD));
-    a1->Md_4D4[1] = (cModelData *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x1DC));
-    a1->Md_4D4[2] = (cModelData *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x1DE));
-    a1->Md_4D4[3] = (cModelData *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x1DF));
-    a1->Md_4D4[4] = (cModelData *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x1DF));
-    a1->Md_4D4[5] = (cModelData *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x1DD));
+    em10->Md_4D4[0] = (cModelData *)((char *)em10->pFile_380 + *((uint32_t *)em10->pFile_380 + 0x1DD));
+    em10->Md_4D4[1] = (cModelData *)((char *)em10->pFile_380 + *((uint32_t *)em10->pFile_380 + 0x1DC));
+    em10->Md_4D4[2] = (cModelData *)((char *)em10->pFile_380 + *((uint32_t *)em10->pFile_380 + 0x1DE));
+    em10->Md_4D4[3] = (cModelData *)((char *)em10->pFile_380 + *((uint32_t *)em10->pFile_380 + 0x1DF));
+    em10->Md_4D4[4] = (cModelData *)((char *)em10->pFile_380 + *((uint32_t *)em10->pFile_380 + 0x1DF));
+    em10->Md_4D4[5] = (cModelData *)((char *)em10->pFile_380 + *((uint32_t *)em10->pFile_380 + 0x1DD));
     v4 = 2;
     goto LABEL_8;
   }
-  pFile_380 = a1->pFile_380;
-  if ( a1->type_101 == 4 )
+  pFile = em10->pFile_380;
+  if ( em10->type_101 == 4 )
   {
-    a1->Md_4D4[0] = (cModelData *)((char *)pFile_380 + pFile_380[0x1E1]);
-    a1->Md_4D4[1] = (cModelData *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x1E0));
-    a1->Md_4D4[2] = (cModelData *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x1E2));
-    a1->Md_4D4[3] = (cModelData *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x1E3));
-    a1->Md_4D4[4] = (cModelData *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x1E3));
-    a1->Md_4D4[5] = (cModelData *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x1E1));
+    em10->Md_4D4[0] = (cModelData *)((char *)pFile + pFile[0x1E1]);
+    em10->Md_4D4[1] = (cModelData *)((char *)em10->pFile_380 + *((uint32_t *)em10->pFile_380 + 0x1E0));
+    em10->Md_4D4[2] = (cModelData *)((char *)em10->pFile_380 + *((uint32_t *)em10->pFile_380 + 0x1E2));
+    em10->Md_4D4[3] = (cModelData *)((char *)em10->pFile_380 + *((uint32_t *)em10->pFile_380 + 0x1E3));
+    em10->Md_4D4[4] = (cModelData *)((char *)em10->pFile_380 + *((uint32_t *)em10->pFile_380 + 0x1E3));
+    em10->Md_4D4[5] = (cModelData *)((char *)em10->pFile_380 + *((uint32_t *)em10->pFile_380 + 0x1E1));
     v4 = 3;
 LABEL_8:
-    a1->Md_4D4[6] = (cModelData *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x1C0));
-    a1->Md_4D4[7] = (cModelData *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x1C1));
-    a1->Md_4D4[8] = (cModelData *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x1C2));
-    a1->Md_4D4[9] = (cModelData *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x1C3));
-    a1->Md_4D4[0xA] = (cModelData *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x1C4));
-    a1->Md_4D4[0xB] = (cModelData *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x1C5));
-    a1->Md_4D4[0xC] = (cModelData *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x1C6));
-    a1->Md_4D4[0xD] = (cModelData *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x1C7));
-    a1->Md_4D4[0xE] = (cModelData *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x1C8));
-    v2 = (cModelData *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x1C8));
+    em10->Md_4D4[6] = (cModelData *)((char *)em10->pFile_380 + *((uint32_t *)em10->pFile_380 + 0x1C0));
+    em10->Md_4D4[7] = (cModelData *)((char *)em10->pFile_380 + *((uint32_t *)em10->pFile_380 + 0x1C1));
+    em10->Md_4D4[8] = (cModelData *)((char *)em10->pFile_380 + *((uint32_t *)em10->pFile_380 + 0x1C2));
+    em10->Md_4D4[9] = (cModelData *)((char *)em10->pFile_380 + *((uint32_t *)em10->pFile_380 + 0x1C3));
+    em10->Md_4D4[0xA] = (cModelData *)((char *)em10->pFile_380 + *((uint32_t *)em10->pFile_380 + 0x1C4));
+    em10->Md_4D4[0xB] = (cModelData *)((char *)em10->pFile_380 + *((uint32_t *)em10->pFile_380 + 0x1C5));
+    em10->Md_4D4[0xC] = (cModelData *)((char *)em10->pFile_380 + *((uint32_t *)em10->pFile_380 + 0x1C6));
+    em10->Md_4D4[0xD] = (cModelData *)((char *)em10->pFile_380 + *((uint32_t *)em10->pFile_380 + 0x1C7));
+    em10->Md_4D4[0xE] = (cModelData *)((char *)em10->pFile_380 + *((uint32_t *)em10->pFile_380 + 0x1C8));
+    modelData = (cModelData *)((char *)em10->pFile_380 + *((uint32_t *)em10->pFile_380 + 0x1C8));
     goto LABEL_9;
   }
-  a1->type_101 = 0;
-  a1->Md_4D4[0] = (cModelData *)((char *)pFile_380 + pFile_380[0x1BD]);
-  a1->Md_4D4[1] = (cModelData *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x1BC));
-  a1->Md_4D4[2] = (cModelData *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x1BE));
-  a1->Md_4D4[3] = (cModelData *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x1BF));
-  a1->Md_4D4[4] = (cModelData *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x1BF));
-  a1->Md_4D4[5] = (cModelData *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x1BD));
-  a1->Md_4D4[6] = (cModelData *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x1C0));
-  a1->Md_4D4[7] = (cModelData *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x1C1));
-  a1->Md_4D4[8] = (cModelData *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x1C2));
-  a1->Md_4D4[9] = (cModelData *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x1C3));
-  a1->Md_4D4[0xA] = (cModelData *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x1C4));
-  a1->Md_4D4[0xB] = (cModelData *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x1C5));
-  a1->Md_4D4[0xC] = (cModelData *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x1C6));
-  a1->Md_4D4[0xD] = (cModelData *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x1C7));
-  a1->Md_4D4[0xE] = (cModelData *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x1C8));
-  v2 = (cModelData *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x1C8));
+  em10->type_101 = 0;
+  em10->Md_4D4[0] = (cModelData *)((char *)pFile + pFile[0x1BD]);
+  em10->Md_4D4[1] = (cModelData *)((char *)em10->pFile_380 + *((uint32_t *)em10->pFile_380 + 0x1BC));
+  em10->Md_4D4[2] = (cModelData *)((char *)em10->pFile_380 + *((uint32_t *)em10->pFile_380 + 0x1BE));
+  em10->Md_4D4[3] = (cModelData *)((char *)em10->pFile_380 + *((uint32_t *)em10->pFile_380 + 0x1BF));
+  em10->Md_4D4[4] = (cModelData *)((char *)em10->pFile_380 + *((uint32_t *)em10->pFile_380 + 0x1BF));
+  em10->Md_4D4[5] = (cModelData *)((char *)em10->pFile_380 + *((uint32_t *)em10->pFile_380 + 0x1BD));
+  em10->Md_4D4[6] = (cModelData *)((char *)em10->pFile_380 + *((uint32_t *)em10->pFile_380 + 0x1C0));
+  em10->Md_4D4[7] = (cModelData *)((char *)em10->pFile_380 + *((uint32_t *)em10->pFile_380 + 0x1C1));
+  em10->Md_4D4[8] = (cModelData *)((char *)em10->pFile_380 + *((uint32_t *)em10->pFile_380 + 0x1C2));
+  em10->Md_4D4[9] = (cModelData *)((char *)em10->pFile_380 + *((uint32_t *)em10->pFile_380 + 0x1C3));
+  em10->Md_4D4[0xA] = (cModelData *)((char *)em10->pFile_380 + *((uint32_t *)em10->pFile_380 + 0x1C4));
+  em10->Md_4D4[0xB] = (cModelData *)((char *)em10->pFile_380 + *((uint32_t *)em10->pFile_380 + 0x1C5));
+  em10->Md_4D4[0xC] = (cModelData *)((char *)em10->pFile_380 + *((uint32_t *)em10->pFile_380 + 0x1C6));
+  em10->Md_4D4[0xD] = (cModelData *)((char *)em10->pFile_380 + *((uint32_t *)em10->pFile_380 + 0x1C7));
+  em10->Md_4D4[0xE] = (cModelData *)((char *)em10->pFile_380 + *((uint32_t *)em10->pFile_380 + 0x1C8));
+  modelData = (cModelData *)((char *)em10->pFile_380 + *((uint32_t *)em10->pFile_380 + 0x1C8));
   v4 = 0;
 LABEL_9:
-  a1->Md_4D4[0xF] = v2;
-  a1->Md_4D4[0x10] = 0;
-  a1->Md_4D4[0x11] = 0;
-  a1->Md_4D4[0x12] = 0;
-  a1->Md_4D4[0x13] = 0;
-  a1->Md_4D4[0x14] = 0;
-  a1->Md_4D4[0x15] = 0;
-  a1->Md_4D4[0x16] = 0;
-  a1->Md_4D4[0x17] = 0;
-  a1->Md_4D4[0x18] = 0;
-  a1->Md_4D4[0x19] = 0;
-  a1->Md_4D4[0x1A] = 0;
-  a1->Md_4D4[0x1B] = 0;
-  a1->Md_4D4[0x1C] = 0;
-  a1->Md_4D4[0x1D] = 0;
-  a1->Md_4D4[0x1E] = 0;
-  a1->Md_4D4[0x1F] = 0;
-  a1->Md_4D4[0x20] = 0;
-  a1->Md_4D4[0x21] = 0;
-  a1->Md_4D4[0x22] = 0;
-  a1->Md_4D4[0x23] = 0;
-  a1->Md_4D4[0x24] = 0;
-  a1->Md_4D4[0x25] = 0;
-  a1->Md_4D4[0x26] = 0;
-  a1->Md_4D4[0x27] = 0;
-  a1->Md_4D4[0x28] = 0;
-  Em10SetSeTbl(a1, v4);
-  a1->Ganado_81C = 0;
-  return Em12WeaponSet(a1);
+  em10->Md_4D4[0xF] = modelData;
+  em10->Md_4D4[0x10] = 0;
+  em10->Md_4D4[0x11] = 0;
+  em10->Md_4D4[0x12] = 0;
+  em10->Md_4D4[0x13] = 0;
+  em10->Md_4D4[0x14] = 0;
+  em10->Md_4D4[0x15] = 0;
+  em10->Md_4D4[0x16] = 0;
+  em10->Md_4D4[0x17] = 0;
+  em10->Md_4D4[0x18] = 0;
+  em10->Md_4D4[0x19] = 0;
+  em10->Md_4D4[0x1A] = 0;
+  em10->Md_4D4[0x1B] = 0;
+  em10->Md_4D4[0x1C] = 0;
+  em10->Md_4D4[0x1D] = 0;
+  em10->Md_4D4[0x1E] = 0;
+  em10->Md_4D4[0x1F] = 0;
+  em10->Md_4D4[0x20] = 0;
+  em10->Md_4D4[0x21] = 0;
+  em10->Md_4D4[0x22] = 0;
+  em10->Md_4D4[0x23] = 0;
+  em10->Md_4D4[0x24] = 0;
+  em10->Md_4D4[0x25] = 0;
+  em10->Md_4D4[0x26] = 0;
+  em10->Md_4D4[0x27] = 0;
+  em10->Md_4D4[0x28] = 0;
+  Em10SetSeTbl(em10, v4);
+  em10->Ganado_81C = 0;
+  return Em12WeaponSet(em10);
 }
 
 //======================================================================
@@ -173,14 +173,14 @@ LABEL_9:
 // 1.1.0 FO: 0x0007D200 | RVA: 0x0007DE00 | VA: 0x0047DE00 | code: same
 // address taken by: prologEm12set
 //======================================================================
-cEm *__cdecl Em12Init(cEm *a1)
+cEm *Em12Init(cEm *em)
 {
-  cEm *result; // eax
+  cEm *result;
 
-  if ( a1 )
+  if ( em )
   {
-    result = cEm::cEm(a1);
-    a1->__vftable = &cEm10::`vftable';
+    result = cEm::cEm(em);
+    em->__vftable = &cEm10::`vftable';
   }
   return result;
 }
@@ -194,9 +194,8 @@ cEm *__cdecl Em12Init(cEm *a1)
 void prologEm12set()
 {
   EmInitFunc = (void (__cdecl *)(cEm *))Em12Init;
-  EmSetFunc = (int (__cdecl *)(_DWORD))Em12Set;
+  EmSetFunc = (int (__cdecl *)(uint32_t))Em12Set;
 }
-// 85017C: using guessed type int (__cdecl *EmSetFunc)(_DWORD);
 
 //======================================================================
 // dynInit_flt_850190_plusPi_6FBF30
@@ -209,6 +208,4 @@ void dynInit_flt_850190_plusPi_6FBF30()
 {
   flt_850190 = flt_7F44D8 + 3.141592741012573;
 }
-// 7F44D8: using guessed type float flt_7F44D8;
-// 850190: using guessed type float flt_850190;
 

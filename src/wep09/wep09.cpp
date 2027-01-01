@@ -21,9 +21,9 @@ void epilogPl_wep09()
 // 1.1.0 FO: 0x00522E80 | RVA: 0x00523A80 | VA: 0x00923A80 | code: same
 // called by: nobody found
 //======================================================================
-cObj *__cdecl noxref_523A80(uint32_t a1)
+cObj *noxref_523A80(uint32_t a1)
 {
-  cObj *Back; // esi
+  cObj *Back;
 
   Back = cManager_cObj_::createBack(&ObjMgr, 0x28);
   Back->__vftable[2].endEvent(Back, a1);
@@ -36,9 +36,9 @@ cObj *__cdecl noxref_523A80(uint32_t a1)
 // 1.1.0 FO: 0x00522EB0 | RVA: 0x00523AB0 | VA: 0x00923AB0 | code: same
 // address taken by: prologPl_wep09
 //======================================================================
-void __cdecl Wep09_init(cPlayer *pEm)
+void Wep09_init(cPlayer *pEm)
 {
-  cObjWep *Back; // esi
+  cObjWep *Back;
 
   Back = (cObjWep *)cManager_cObj_::createBack(&ObjMgr, 0x28);
   Back->init(Back, pEm);

@@ -34,12 +34,12 @@ float flt_87CF30; // weak | EXE VA 0x00C796B0 (1.1.0: 0x00C7CF30) VERIFIED
 // 1.1.0 FO: 0x00491E60 | RVA: 0x00492A60 | VA: 0x00892A60 | code: same
 // address taken by: prologSt2
 //======================================================================
-void __cdecl R20fMain()
+void R20fMain()
 {
-  cEm *v0; // ecx
-  cEm *ppEm; // [esp+0h] [ebp-4h] BYREF
+  cEm *em;
+  cEm *ppEm;
 
-  ppEm = v0;
+  ppEm = em;
   if ( (pG->Flags_KEY_LOCK_2_52F4[0] & KYF_ST2_35) == 0 )
   {
     getRoomEtcDoor(0xFu, (cEmDoor **)&ppEm, 1);
@@ -57,33 +57,34 @@ void __cdecl R20fMain()
 // FO: 0x00490C50 | RVA: 0x00491850 | VA: 0x00891850 | address: VERIFIED
 // 1.1.0 FO: 0x00491EC0 | RVA: 0x00492AC0 | VA: 0x00892AC0 | code: same
 // called by: R20fSwitchMain
+// call: void __usercall R20fSwitchMove(cObj *a1@<esi>, char a2)
 //======================================================================
-void __usercall R20fSwitchMove(cObj *a1@<esi>, char a2)
+void R20fSwitchMove(cObj *obj, char a2)
 {
-  double v2; // st7
-  cModel_vtbl *v3; // eax
-  double z; // st7
-  float v5; // [esp+4h] [ebp-4h]
+  double v2;
+  cModel_vtbl *v3;
+  double z;
+  float v5;
 
-  if ( a1 )
+  if ( obj )
   {
-    SndCall(6u, 0, &a1->pos_94, 0, 0, 0);
+    SndCall(6u, 0, &obj->pos_94, 0, 0, 0);
     CameraControl::CutCall(&CamCtrl, 7);
     while ( 1 )
     {
       if ( a2 == 1 )
-        v2 = 0.06981317202250163 * pG->deltaTime_70 + a1->ang_A0.z;
+        v2 = 0.06981317202250163 * pG->deltaTime_70 + obj->ang_A0.z;
       else
-        v2 = a1->ang_A0.z - 0.06981317202250163 * pG->deltaTime_70;
-      v3 = a1->__vftable;
-      a1->ang_A0.z = v2;
-      v3->matUpdate(a1);
-      z = a1->ang_A0.z;
+        v2 = obj->ang_A0.z - 0.06981317202250163 * pG->deltaTime_70;
+      v3 = obj->__vftable;
+      obj->ang_A0.z = v2;
+      v3->matUpdate(obj);
+      z = obj->ang_A0.z;
       if ( a2 == 1 )
       {
         if ( z >= 1.570796370506287 )
         {
-          a1->ang_A0.z = 1.5707964;
+          obj->ang_A0.z = 1.5707964;
           return;
         }
       }
@@ -92,7 +93,7 @@ void __usercall R20fSwitchMove(cObj *a1@<esi>, char a2)
         v5 = 3.141592741012573 * 0.0 / 180.0;
         if ( v5 >= z )
         {
-          a1->ang_A0.z = 0.0 * 3.141592741012573 / 180.0;
+          obj->ang_A0.z = 0.0 * 3.141592741012573 / 180.0;
           return;
         }
       }
@@ -108,9 +109,9 @@ void __usercall R20fSwitchMove(cObj *a1@<esi>, char a2)
 // GameCube name: SceBgmCheck
 // address taken by: R20fInit
 //======================================================================
-void __cdecl __noreturn R20fSceBgmCheck()
+void R20fSceBgmCheck()
 {
-  char i; // bl
+  char i;
 
   for ( i = 0; ; i = 1 )
   {
@@ -137,9 +138,9 @@ LABEL_7:
 // 1.1.0 FO: 0x00492050 | RVA: 0x00492C50 | VA: 0x00892C50 | code: same
 // called by: R20fEmSetMain
 //======================================================================
-void __cdecl R20fEmResetA0()
+void R20fEmResetA0()
 {
-  Vec pos; // [esp+0h] [ebp-10h] BYREF
+  Vec pos;
 
   pos.x = 49000.0;
   pos.y = 3500.0;
@@ -155,7 +156,7 @@ void __cdecl R20fEmResetA0()
 // 1.1.0 FO: 0x00492100 | RVA: 0x00492D00 | VA: 0x00892D00 | code: same
 // address taken by: R20fEmResetB0, R20fEmResetB1
 //======================================================================
-bool __cdecl R20fCkEmGuard()
+bool R20fCkEmGuard()
 {
   return pPL->pos_94.y < 3000.0;
 }
@@ -166,7 +167,7 @@ bool __cdecl R20fCkEmGuard()
 // 1.1.0 FO: 0x00492130 | RVA: 0x00492D30 | VA: 0x00892D30 | code: same
 // called by: R20fEmSetMain
 //======================================================================
-void __cdecl R20fEmResetB0()
+void R20fEmResetB0()
 {
   cEmWrap::setEm(&g_R20f_work->emWrap_76C, 0xE9u, 0xFFFFFFFF, 0, 1, 1);
   cEmWrap::setEm(&g_R20f_work->emWrap_778, 0xEAu, 0xFFFFFFFF, 0, 1, 1);
@@ -196,7 +197,7 @@ void __cdecl R20fEmResetB0()
 // 1.1.0 FO: 0x00492200 | RVA: 0x00492E00 | VA: 0x00892E00 | code: same
 // called by: R20fEmSetMain
 //======================================================================
-void __cdecl R20fEmResetB1()
+void R20fEmResetB1()
 {
   cEmWrap::setEm(&g_R20f_work->emWrap_79C, 0xEDu, 0xFFFFFFFF, 0, 1, 1);
   cEmGuard::SetGuard(
@@ -216,7 +217,7 @@ void __cdecl R20fEmResetB1()
 // 1.1.0 FO: 0x00492270 | RVA: 0x00492E70 | VA: 0x00892E70 | code: same
 // called by: R20fEmSetMain
 //======================================================================
-void __cdecl R20fEmWanderingSet()
+void R20fEmWanderingSet()
 {
   cEmPatrol::SetPatrol(&g_R20f_work->emPatrol_4, 0xDC, stru_827100, 4, 0, 0);
   cEmPatrol::SetPatrol(&g_R20f_work->emPatrol_120, 0xE1, stru_8270E4, 2, 0, 0);
@@ -234,12 +235,12 @@ void __cdecl R20fEmWanderingSet()
 // 1.1.0 FO: 0x00492390 | RVA: 0x00492F90 | VA: 0x00892F90 | code: same
 // address taken by: R20fInit
 //======================================================================
-void __cdecl __noreturn R20fEmSetMain()
+void R20fEmSetMain()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  ROOM_SAVE_DATA *v1; // eax
-  int v2; // esi
-  ROOM_SAVE_DATA *v3; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
+  ROOM_SAVE_DATA *roomSave;
+  int v2;
+  ROOM_SAVE_DATA *roomSave2;
 
   SceSleep(1u);
   if ( !pG->languageId_4FA3 )
@@ -274,8 +275,8 @@ void __cdecl __noreturn R20fEmSetMain()
       if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x10000000) == 0
         && (pG->Flags_ROOM_0_174[2] & 0x80000000) != 0 )
       {
-        v1 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-        v1->save_flg_4[0] |= 0x10000000u;
+        roomSave = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
+        roomSave->save_flg_4[0] |= 0x10000000u;
         R20fEmResetB0();
       }
       if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x8000000) == 0
@@ -292,8 +293,8 @@ void __cdecl __noreturn R20fEmSetMain()
           ++v2;
         if ( v2 >= 3 )
         {
-          v3 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-          v3->save_flg_4[0] |= 0x8000000u;
+          roomSave2 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
+          roomSave2->save_flg_4[0] |= 0x8000000u;
           R20fEmResetB1();
         }
       }
@@ -308,21 +309,21 @@ void __cdecl __noreturn R20fEmSetMain()
 // 1.1.0 FO: 0x00492770 | RVA: 0x00493370 | VA: 0x00893370 | code: same
 // called by: R20fInit, R20fSwitchMain
 //======================================================================
-void __cdecl R20fSwitchEnd(void *a1)
+void R20fSwitchEnd(void *a1)
 {
-  cObjScr *ObjPtr; // esi
-  cObjScr *v2; // edi
-  R20F_WORK_mb *v3; // eax
-  cSat *satPtr_7CC; // ecx
-  cSat *satPtr_7D0; // ecx
-  cSat *satPtr_7D4; // ecx
-  cSat *satPtr_7DC; // ecx
-  cSat *satPtr_7E0; // eax
-  Vec newAng; // [esp+8h] [ebp-1Ch] BYREF
-  Vec newPos; // [esp+14h] [ebp-10h] BYREF
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  R20F_WORK_mb *r20fWork;
+  cSat *satPtr;
+  cSat *satPtr2;
+  cSat *satPtr3;
+  cSat *satPtr4;
+  cSat *satPtr5;
+  Vec newAng;
+  Vec newPos;
 
   ObjPtr = SmdGetObjPtr(0x18);
-  v2 = SmdGetObjPtr(0x19);
+  scrObj = SmdGetObjPtr(0x19);
   EffectEspDelete(ESP_CORE_FLAG_NO_SUSPEND, 2u, 0, 0);
   EffectEspgenDelete(ESP_CORE_FLAG_NO_SUSPEND, 2u, 0);
   EffectEfmDelete(ESP_CORE_FLAG_NO_SUSPEND, 2u, 0);
@@ -333,30 +334,30 @@ void __cdecl R20fSwitchEnd(void *a1)
     newPos.z = ObjPtr->pos_94.z;
     cModel::setPos(ObjPtr, &newPos);
   }
-  if ( v2 )
+  if ( scrObj )
   {
-    newAng.x = v2->ang_A0.x;
-    newAng.y = v2->ang_A0.y;
+    newAng.x = scrObj->ang_A0.x;
+    newAng.y = scrObj->ang_A0.y;
     newAng.z = 1.5707964;
-    cModel::setAng(v2, &newAng);
+    cModel::setAng(scrObj, &newAng);
   }
-  v3 = g_R20f_work;
-  satPtr_7CC = g_R20f_work->satPtr_7CC;
-  if ( satPtr_7CC )
-    satPtr_7CC->m_Flag_2A &= ~4u;
-  satPtr_7D0 = v3->satPtr_7D0;
-  if ( satPtr_7D0 )
-    satPtr_7D0->m_Flag_2A |= 4u;
-  satPtr_7D4 = v3->satPtr_7D4;
-  if ( satPtr_7D4 )
-    satPtr_7D4->m_Flag_2A |= 4u;
-  satPtr_7DC = v3->satPtr_7DC;
-  if ( satPtr_7DC )
-    satPtr_7DC->m_Flag_2A |= 4u;
-  satPtr_7E0 = v3->satPtr_7E0;
-  if ( satPtr_7E0 )
-    satPtr_7E0->m_Flag_2A |= 4u;
-  if ( (_BYTE)a1 )
+  r20fWork = g_R20f_work;
+  satPtr = g_R20f_work->satPtr_7CC;
+  if ( satPtr )
+    satPtr->m_Flag_2A &= ~4u;
+  satPtr2 = r20fWork->satPtr_7D0;
+  if ( satPtr2 )
+    satPtr2->m_Flag_2A |= 4u;
+  satPtr3 = r20fWork->satPtr_7D4;
+  if ( satPtr3 )
+    satPtr3->m_Flag_2A |= 4u;
+  satPtr4 = r20fWork->satPtr_7DC;
+  if ( satPtr4 )
+    satPtr4->m_Flag_2A |= 4u;
+  satPtr5 = r20fWork->satPtr_7E0;
+  if ( satPtr5 )
+    satPtr5->m_Flag_2A |= 4u;
+  if ( (uint8_t)a1 )
   {
     CameraControl::Comeback(&CamCtrl, 0);
     SceEventEnd(0);
@@ -372,15 +373,15 @@ void __cdecl R20fSwitchEnd(void *a1)
 //======================================================================
 void R20fSwitchMain()
 {
-  cObjScr *ObjPtr; // edi
-  cObjScr *v1; // esi
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  double v3; // st7
-  float v4; // [esp+8h] [ebp-14h]
-  Vec newPos; // [esp+Ch] [ebp-10h] BYREF
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  ROOM_SAVE_DATA *RoomSavePtr;
+  double v3;
+  float v4;
+  Vec newPos;
 
   ObjPtr = SmdGetObjPtr(0x18);
-  v1 = SmdGetObjPtr(0x19);
+  scrObj = SmdGetObjPtr(0x19);
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x40000000) == 0 )
   {
     RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
@@ -388,8 +389,8 @@ void R20fSwitchMain()
     SceAtSetEnable(5u, 0);
     SceEventStart(1);
     SceSetEventCancel(1, R20fSwitchEnd, (void *)1, 0xFFFFFFFF, 1);
-    if ( v1 )
-      R20fSwitchMove(v1, 1);
+    if ( scrObj )
+      R20fSwitchMove(scrObj, 1);
     SceSleep(0x14u);
     CameraControl::CutCall(&CamCtrl, 6);
     EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 0, ESP_CORE_FLAG_NO_SUSPEND, 2u, 0, 0);
@@ -426,38 +427,38 @@ void R20fSwitchMain()
 // 1.1.0 FO: 0x00492B20 | RVA: 0x00493720 | VA: 0x00893720 | code: same
 // address taken by: prologSt2
 //======================================================================
-void __cdecl R20fInit()
+void R20fInit()
 {
-  R20F_WORK_mb *v0; // eax
-  cObjScr *ObjPtr; // ebx
-  cObjScr *v2; // eax
-  cModel *v3; // edi
-  R20F_WORK_mb *v4; // eax
-  cSat *satPtr_7CC; // ecx
-  cSat *satPtr_7D0; // ecx
-  cSat *satPtr_7D4; // ecx
-  cSat *satPtr_7DC; // ecx
-  cSat *satPtr_7E0; // eax
-  uint8_t EmIdFromList; // al
-  cEm *ppEm; // [esp+4h] [ebp-2Ch] BYREF
-  Vec newPos; // [esp+8h] [ebp-28h] BYREF
-  Vec pPos; // [esp+14h] [ebp-1Ch] BYREF
-  Vec pAng; // [esp+20h] [ebp-10h] BYREF
+  R20F_WORK_mb *r20fWork;
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  cModel *model;
+  R20F_WORK_mb *r20fWork2;
+  cSat *satPtr;
+  cSat *satPtr2;
+  cSat *satPtr3;
+  cSat *satPtr4;
+  cSat *satPtr5;
+  uint8_t EmIdFromList;
+  cEm *ppEm;
+  Vec newPos;
+  Vec pPos;
+  Vec pAng;
 
-  v0 = (R20F_WORK_mb *)mem_calloc(0x7E4u, 0, 0, 1, 0xDu);
+  r20fWork = (R20F_WORK_mb *)mem_calloc(0x7E4u, 0, 0, 1, 0xDu);
   pPos.x = 0.0;
   pPos.y = 0.0;
   pPos.z = 0.0;
-  g_R20f_work = v0;
+  g_R20f_work = r20fWork;
   pAng.x = 0.0;
   pAng.y = 0.0;
   pAng.z = 0.0;
-  v0->satPtr_7CC = 0;
-  v0->field_7D8 = 0;
-  v0->satPtr_7D0 = 0;
-  v0->satPtr_7DC = 0;
-  v0->satPtr_7D4 = 0;
-  v0->satPtr_7E0 = 0;
+  r20fWork->satPtr_7CC = 0;
+  r20fWork->field_7D8 = 0;
+  r20fWork->satPtr_7D0 = 0;
+  r20fWork->satPtr_7DC = 0;
+  r20fWork->satPtr_7D4 = 0;
+  r20fWork->satPtr_7E0 = 0;
   g_R20f_work->satPtr_7CC = cSatMgr::create(
                               &SatMgr,
                               (cSatFile *)((char *)pG->pRoom_40 + pG->pRoom_40[5]),
@@ -504,9 +505,9 @@ void __cdecl R20fInit()
       0,
       0);
   ObjPtr = SmdGetObjPtr(0x18);
-  v2 = SmdGetObjPtr(0x19);
-  v3 = v2;
-  if ( ObjPtr && v2 )
+  scrObj = SmdGetObjPtr(0x19);
+  model = scrObj;
+  if ( ObjPtr && scrObj )
   {
     if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x40000000) != 0 )
     {
@@ -518,30 +519,30 @@ void __cdecl R20fInit()
       newPos.y = 0.0;
       newPos.z = ObjPtr->pos_94.z;
       cModel::setPos(ObjPtr, &newPos);
-      newPos.x = v3->ang_A0.x;
-      newPos.y = v3->ang_A0.y;
-      newPos.z = v3->ang_A0.z;
-      cModel::setAng(v3, &newPos);
-      v4 = g_R20f_work;
-      satPtr_7CC = g_R20f_work->satPtr_7CC;
-      if ( satPtr_7CC )
-        satPtr_7CC->m_Flag_2A |= 4u;
-      satPtr_7D0 = v4->satPtr_7D0;
-      if ( satPtr_7D0 )
-        satPtr_7D0->m_Flag_2A &= ~4u;
-      satPtr_7D4 = v4->satPtr_7D4;
-      if ( satPtr_7D4 )
-        satPtr_7D4->m_Flag_2A &= ~4u;
-      satPtr_7DC = v4->satPtr_7DC;
-      if ( satPtr_7DC )
-        satPtr_7DC->m_Flag_2A &= ~4u;
-      satPtr_7E0 = v4->satPtr_7E0;
-      if ( satPtr_7E0 )
-        satPtr_7E0->m_Flag_2A &= ~4u;
+      newPos.x = model->ang_A0.x;
+      newPos.y = model->ang_A0.y;
+      newPos.z = model->ang_A0.z;
+      cModel::setAng(model, &newPos);
+      r20fWork2 = g_R20f_work;
+      satPtr = g_R20f_work->satPtr_7CC;
+      if ( satPtr )
+        satPtr->m_Flag_2A |= 4u;
+      satPtr2 = r20fWork2->satPtr_7D0;
+      if ( satPtr2 )
+        satPtr2->m_Flag_2A &= ~4u;
+      satPtr3 = r20fWork2->satPtr_7D4;
+      if ( satPtr3 )
+        satPtr3->m_Flag_2A &= ~4u;
+      satPtr4 = r20fWork2->satPtr_7DC;
+      if ( satPtr4 )
+        satPtr4->m_Flag_2A &= ~4u;
+      satPtr5 = r20fWork2->satPtr_7E0;
+      if ( satPtr5 )
+        satPtr5->m_Flag_2A &= ~4u;
       SceAtDataSet_exec(5u, SCE_LEVEL_ANY, 0, R20fSwitchMain, 0, 1u);
     }
     ObjPtr->matUpdate(ObjPtr);
-    v3->matUpdate(v3);
+    model->matUpdate(model);
   }
   if ( checkEmListNo(pG->curRoomId_4FAC) == 3 && (pG->Flags_STATUS_3_5028[0] & STA_SUB_ASHLEY) == 0 )
   {
@@ -568,6 +569,4 @@ void dynInit_flt_87CF30_plusPi_700690()
 {
   flt_87CF30 = flt_827140 + 3.141592741012573;
 }
-// 827140: using guessed type float flt_827140;
-// 87CF30: using guessed type float flt_87CF30;
 

@@ -12,101 +12,102 @@ _Cloth ClothWk[8]; // EXE VA 0x00C4D2E8 (1.1.0: 0x00C50B68) LIKELY
 // FO: 0x0019F620 | RVA: 0x001A0220 | VA: 0x005A0220 | address: VERIFIED
 // 1.1.0 FO: 0x0019F700 | RVA: 0x001A0300 | VA: 0x005A0300 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall Cloth::collision(_Cloth *this, GEOM_CAPSULE *pCsl)
+void Cloth::collision(_Cloth *this, GEOM_CAPSULE *pCsl)
 {
-  GEOM_CAPSULE *v2; // esi
-  char *v4; // eax
-  int v5; // ecx
-  int divH_2; // eax
-  int v7; // ebx
-  int v8; // esi
-  double v9; // st7
-  bool v10; // zf
-  double y; // st7
-  int v12; // eax
-  int v13; // ebx
-  unsigned int v14; // eax
-  const Vec *v15; // ecx
-  Vec *v16; // esi
-  double v17; // st7
-  float v18; // [esp+0h] [ebp-94h]
-  char *pAddr; // [esp+10h] [ebp-84h]
-  Vec *pSpd_18; // [esp+14h] [ebp-80h]
-  float scale; // [esp+14h] [ebp-80h]
-  float v22; // [esp+14h] [ebp-80h]
-  int v23; // [esp+18h] [ebp-7Ch]
-  int v24; // [esp+18h] [ebp-7Ch]
-  Vec *pVer_10; // [esp+1Ch] [ebp-78h]
-  float v26; // [esp+1Ch] [ebp-78h]
-  float v27; // [esp+20h] [ebp-74h]
-  float v28; // [esp+20h] [ebp-74h]
-  float v29; // [esp+20h] [ebp-74h]
-  float v30; // [esp+20h] [ebp-74h]
-  float v31; // [esp+20h] [ebp-74h]
-  float v32; // [esp+20h] [ebp-74h]
-  Vec b; // [esp+24h] [ebp-70h] BYREF
-  Vec v34; // [esp+30h] [ebp-64h] BYREF
-  Vec v35; // [esp+3Ch] [ebp-58h] BYREF
-  Vec src; // [esp+48h] [ebp-4Ch] BYREF
-  Vec v; // [esp+54h] [ebp-40h] BYREF
-  float inv[3][4]; // [esp+60h] [ebp-34h] BYREF
+  GEOM_CAPSULE *pCsl2;
+  char *memAllocRet;
+  int v5;
+  int divH;
+  int v7;
+  int v8;
+  double v9;
+  bool flag;
+  double y;
+  int divH2;
+  int v13;
+  uint32_t v14;
+  const Vec *vec2;
+  Vec *p_pSpd;
+  double v17;
+  float scale2;
+  char *pAddr;
+  Vec *pSpd;
+  float scale;
+  float v22;
+  int v23;
+  int v24;
+  Vec *pVer;
+  float v26;
+  float pSVECMagRet;
+  float v28;
+  float pSVECMagRet2;
+  float v30;
+  float pSVECMagRet3;
+  float v32;
+  Vec b;
+  Vec src2;
+  Vec vec3;
+  Vec src;
+  Vec v;
+  float inv[3][4];
 
-  v2 = pCsl;
-  v4 = (char *)mem_alloc(0xC * this->divH_2 * this->divV_3, 0, 0, 1, 0xDu);
-  pSpd_18 = this->pSpd_18;
+  pCsl2 = pCsl;
+  memAllocRet = (char *)mem_alloc(0xC * this->divH_2 * this->divV_3, 0, 0, 1, 0xDu);
+  pSpd = this->pSpd_18;
   v5 = 0;
-  pAddr = v4;
-  pVer_10 = this->pVer_10;
+  pAddr = memAllocRet;
+  pVer = this->pVer_10;
   v23 = 0;
   if ( this->divV_3 )
   {
     do
     {
-      divH_2 = this->divH_2;
+      divH = this->divH_2;
       v7 = 0;
       if ( this->divH_2 )
       {
         do
         {
-          if ( (unsigned int)v5 >= 2 )
+          if ( (uint32_t)v5 >= 2 )
           {
-            v8 = v7 + v5 * divH_2;
-            PSVECScale(&pSpd_18[v8], &b, 0.059999999);
-            PSVECAdd(&pVer_10[v8], &b, (Vec *)&pAddr[v8 * 0xC]);
+            v8 = v7 + v5 * divH;
+            PSVECScale(&pSpd[v8], &b, 0.059999999);
+            PSVECAdd(&pVer[v8], &b, (Vec *)&pAddr[v8 * 0xC]);
             v5 = v23;
           }
-          divH_2 = this->divH_2;
+          divH = this->divH_2;
           ++v7;
         }
-        while ( v7 < divH_2 );
-        v2 = pCsl;
+        while ( v7 < divH );
+        pCsl2 = pCsl;
       }
       v23 = ++v5;
     }
     while ( v5 < this->divV_3 );
   }
   PSMTXInverse(this->mat_1C, inv);
-  PSMTXMultVec(inv, &v2->pos, &src);
+  PSMTXMultVec(inv, &pCsl2->pos, &src);
   scale = 1.0 / this->Scale_C;
   PSVECScale(&src, &src, scale);
-  v9 = v2->radius / this->Scale_C;
-  v35.y = src.y;
-  v10 = this->divV_3 == 0;
-  v34 = src;
-  v35.x = src.x;
-  v35.z = src.z;
+  v9 = pCsl2->radius / this->Scale_C;
+  vec3.y = src.y;
+  flag = this->divV_3 == 0;
+  src2 = src;
+  vec3.x = src.x;
+  vec3.z = src.z;
   v24 = 0;
   v26 = v9;
-  v22 = v2->height / this->Scale_C;
+  v22 = pCsl2->height / this->Scale_C;
   y = src.y;
-  v35.y = src.y + v26;
-  v34.y = v22 - v26 + src.y;
-  if ( !v10 )
+  vec3.y = src.y + v26;
+  src2.y = v22 - v26 + src.y;
+  if ( !flag )
   {
     while ( 1 )
     {
-      v12 = this->divH_2;
+      divH2 = this->divH_2;
       v13 = 0;
       if ( this->divH_2 )
         break;
@@ -116,18 +117,18 @@ LABEL_37:
     }
     while ( 1 )
     {
-      v14 = 0xC * (v13 + v24 * v12);
-      v15 = (const Vec *)&pAddr[v14];
-      v16 = &this->pSpd_18[v14 / 0xC];
-      if ( *(float *)&pAddr[v14 + 4] < y || v15->y > y + v22 )
+      v14 = 0xC * (v13 + v24 * divH2);
+      vec2 = (const Vec *)&pAddr[v14];
+      p_pSpd = &this->pSpd_18[v14 / 0xC];
+      if ( *(float *)&pAddr[v14 + 4] < y || vec2->y > y + v22 )
         goto LABEL_36;
-      if ( v35.y < (double)v15->y )
+      if ( vec3.y < (double)vec2->y )
       {
-        if ( v34.y < (double)v15->y )
+        if ( src2.y < (double)vec2->y )
         {
-          PSVECSubtract(v15, &v34, &v);
-          v31 = PSVECMag(&v);
-          if ( v26 <= (double)v31 )
+          PSVECSubtract(vec2, &src2, &v);
+          pSVECMagRet3 = PSVECMag(&v);
+          if ( v26 <= (double)pSVECMagRet3 )
             goto LABEL_36;
           if ( 0.0 == v.x && 0.0 == v.y && 0.0 == v.z )
           {
@@ -139,14 +140,14 @@ LABEL_37:
           {
             PSVECNormalize(&v, &v);
           }
-          v32 = (v26 - v31) / 0.006000000052154064;
+          v32 = (v26 - pSVECMagRet3) / 0.006000000052154064;
           v17 = v32;
           goto LABEL_28;
         }
-        src.y = v15->y;
-        PSVECSubtract(v15, &src, &v);
-        v29 = PSVECMag(&v);
-        if ( v26 > (double)v29 )
+        src.y = vec2->y;
+        PSVECSubtract(vec2, &src, &v);
+        pSVECMagRet2 = PSVECMag(&v);
+        if ( v26 > (double)pSVECMagRet2 )
         {
           if ( 0.0 == v.x && 0.0 == v.y && 0.0 == v.z )
           {
@@ -158,16 +159,16 @@ LABEL_37:
           {
             PSVECNormalize(&v, &v);
           }
-          v30 = (v26 - v29) / 0.006000000052154064;
+          v30 = (v26 - pSVECMagRet2) / 0.006000000052154064;
           v17 = v30;
           goto LABEL_28;
         }
       }
       else
       {
-        PSVECSubtract(v15, &v35, &v);
-        v27 = PSVECMag(&v);
-        if ( v26 > (double)v27 )
+        PSVECSubtract(vec2, &vec3, &v);
+        pSVECMagRet = PSVECMag(&v);
+        if ( v26 > (double)pSVECMagRet )
         {
           if ( 0.0 == v.x && 0.0 == v.y && 0.0 == v.z )
           {
@@ -179,18 +180,18 @@ LABEL_37:
           {
             PSVECNormalize(&v, &v);
           }
-          v28 = (v26 - v27) / 0.006000000052154064;
+          v28 = (v26 - pSVECMagRet) / 0.006000000052154064;
           v17 = v28;
 LABEL_28:
-          v18 = v17;
-          PSVECScale(&v, &v, v18);
-          PSVECAdd(v16, &v, v16);
+          scale2 = v17;
+          PSVECScale(&v, &v, scale2);
+          PSVECAdd(p_pSpd, &v, p_pSpd);
         }
       }
 LABEL_36:
-      v12 = this->divH_2;
+      divH2 = this->divH_2;
       y = src.y;
-      if ( ++v13 >= v12 )
+      if ( ++v13 >= divH2 )
         goto LABEL_37;
     }
   }
@@ -204,7 +205,7 @@ LABEL_38:
 // 1.1.0 FO: 0x0019FC00 | RVA: 0x001A0800 | VA: 0x005A0800 | code: same
 // called by: gameInit, systemRestartInit
 //======================================================================
-void __cdecl ClothInit()
+void ClothInit()
 {
   ClothWk[0].be_flag_0 = 0;
   ClothWk[1].be_flag_0 = 0;
@@ -222,7 +223,7 @@ void __cdecl ClothInit()
 // 1.1.0 FO: 0x0019FC40 | RVA: 0x001A0840 | VA: 0x005A0840 | code: same
 // called by: gameRoomInit
 //======================================================================
-void __cdecl ClothRoomInit()
+void ClothRoomInit()
 {
   ClothWk[0].be_flag_0 = 0;
   ClothWk[1].be_flag_0 = 0;
@@ -239,18 +240,19 @@ void __cdecl ClothRoomInit()
 // FO: 0x0019FBA0 | RVA: 0x001A07A0 | VA: 0x005A07A0 | address: VERIFIED
 // 1.1.0 FO: 0x0019FC80 | RVA: 0x001A0880 | VA: 0x005A0880 | code: same
 // called by: cEsp4e::move
+// call: __thiscall
 //======================================================================
-void __thiscall Cloth::SetPosAng(_Cloth *this, Vec ang, Vec pos)
+void Cloth::SetPosAng(_Cloth *this, Vec ang, Vec pos)
 {
-  float *v3; // esi
-  Vec vec; // [esp+4h] [ebp-1Ch] BYREF
-  Vec a2; // [esp+10h] [ebp-10h] BYREF
+  float *mat;
+  Vec vec;
+  Vec ang2;
 
-  a2 = ang;
+  ang2 = ang;
   vec = pos;
-  v3 = this->mat_1C[0];
-  RotMatrix(this->mat_1C, &a2);
-  TransMatrix((float (*)[4])v3, &vec);
+  mat = this->mat_1C[0];
+  RotMatrix(this->mat_1C, &ang2);
+  TransMatrix((float (*)[4])mat, &vec);
 }
 
 //======================================================================
@@ -258,8 +260,9 @@ void __thiscall Cloth::SetPosAng(_Cloth *this, Vec ang, Vec pos)
 // FO: 0x0019FC20 | RVA: 0x001A0820 | VA: 0x005A0820 | address: VERIFIED
 // 1.1.0 FO: 0x0019FD00 | RVA: 0x001A0900 | VA: 0x005A0900 | code: same
 // called by: cEsp4e::Destruct
+// call: __thiscall
 //======================================================================
-void __thiscall Cloth::Destroy(_Cloth *this)
+void Cloth::Destroy(_Cloth *this)
 {
   Mem_free(this->m_pMem_6C);
   this->be_flag_0 = 0;
@@ -270,14 +273,15 @@ void __thiscall Cloth::Destroy(_Cloth *this)
 // FO: 0x0019FC40 | RVA: 0x001A0840 | VA: 0x005A0840 | address: VERIFIED
 // 1.1.0 FO: 0x0019FD20 | RVA: 0x001A0920 | VA: 0x005A0920 | code: same
 // called by: ClothTexSetUp
+// call: uint32_t *__usercall ClothCalcTplAddr@<eax>(uint32_t *result@<eax>)
 //======================================================================
-_DWORD *__usercall ClothCalcTplAddr@<eax>(_DWORD *result@<eax>)
+uint32_t *ClothCalcTplAddr(uint32_t *result)
 {
-  unsigned int v1; // esi
-  int v2; // ecx
-  int v3; // edx
-  int v4; // ecx
-  char *v5; // edx
+  uint32_t v1;
+  int v2;
+  int v3;
+  int v4;
+  char *v5;
 
   if ( result )
   {
@@ -288,15 +292,15 @@ _DWORD *__usercall ClothCalcTplAddr@<eax>(_DWORD *result@<eax>)
       for ( *result = 0; v1 < result[1]; ++v1 )
       {
         v2 = result[2];
-        *(_DWORD *)(v2 + 8 * v1) += result;
-        *(_DWORD *)(*(_DWORD *)(v2 + 8 * v1) + 8) += result;
-        v3 = *(_DWORD *)(v2 + 8 * v1 + 4);
+        *(uint32_t *)(v2 + 8 * v1) += result;
+        *(uint32_t *)(*(uint32_t *)(v2 + 8 * v1) + 8) += result;
+        v3 = *(uint32_t *)(v2 + 8 * v1 + 4);
         v4 = v2 + 8 * v1;
         if ( v3 )
         {
           v5 = (char *)result + v3;
-          *(_DWORD *)(v4 + 4) = v5;
-          *((_DWORD *)v5 + 2) += result;
+          *(uint32_t *)(v4 + 4) = v5;
+          *((uint32_t *)v5 + 2) += result;
         }
       }
     }
@@ -310,30 +314,30 @@ _DWORD *__usercall ClothCalcTplAddr@<eax>(_DWORD *result@<eax>)
 // 1.1.0 FO: 0x0019FD80 | RVA: 0x001A0980 | VA: 0x005A0980 | code: same
 // called by: cEsp4e::SetFreeWork
 //======================================================================
-BOOL __cdecl ClothTexSetUp(uint8_t *pTexData, GXTexObj *pTobjC, GXTexObj *pTobjA, GXTlutObj *pTlobjC)
+BOOL ClothTexSetUp(uint8_t *pTexData, GXTexObj *pTobjC, GXTexObj *pTobjA, GXTlutObj *pTlobjC)
 {
-  TEXPalette *v4; // eax
-  TEXDescriptor *v5; // esi
-  TEXHeader *textureHeader; // eax
-  GXTexFmt format_4; // ecx
+  TEXPalette *tEXPalette;
+  TEXDescriptor *tEXGetRet;
+  TEXHeader *textureHeader;
+  GXTexFmt format;
 
-  v4 = (TEXPalette *)ClothCalcTplAddr(pTexData);
-  v5 = TEXGet(v4, 0);
-  textureHeader = v5->textureHeader;
-  format_4 = v5->textureHeader->format_4;
-  if ( format_4 == 8 || format_4 == 9 )
+  tEXPalette = (TEXPalette *)ClothCalcTplAddr(pTexData);
+  tEXGetRet = TEXGet(tEXPalette, 0);
+  textureHeader = tEXGetRet->textureHeader;
+  format = tEXGetRet->textureHeader->format_4;
+  if ( format == 8 || format == 9 )
   {
     GXInitTexObjCI(
       pTobjC,
       textureHeader->imgdata_8,
       textureHeader->w_2,
       textureHeader->h_0,
-      format_4,
+      format,
       (GXTexWrapMode)0,
       (GXTexWrapMode)0,
       0,
       0);
-    GXInitTlutObj_nullsub(pTlobjC, v5->CLUTHeader->data, v5->CLUTHeader->format, v5->CLUTHeader->numEntries);
+    GXInitTlutObj_nullsub(pTlobjC, tEXGetRet->CLUTHeader->data, tEXGetRet->CLUTHeader->format, tEXGetRet->CLUTHeader->numEntries);
     GXLoadTlut_nullsub(pTlobjC, 0);
     return 1;
   }
@@ -344,7 +348,7 @@ BOOL __cdecl ClothTexSetUp(uint8_t *pTexData, GXTexObj *pTobjC, GXTexObj *pTobjA
       textureHeader->imgdata_8,
       textureHeader->w_2,
       textureHeader->h_0,
-      format_4,
+      format,
       (GXTexWrapMode)0,
       (GXTexWrapMode)0,
       0);
@@ -357,102 +361,103 @@ BOOL __cdecl ClothTexSetUp(uint8_t *pTexData, GXTexObj *pTobjC, GXTexObj *pTobjA
 // FO: 0x0019FD60 | RVA: 0x001A0960 | VA: 0x005A0960 | address: VERIFIED
 // 1.1.0 FO: 0x0019FE40 | RVA: 0x001A0A40 | VA: 0x005A0A40 | code: same
 // called by: Cloth::Set, cEsp4e::move
+// call: __thiscall
 //======================================================================
-void __thiscall Cloth::calcSpeed(_Cloth *this, float mul)
+void Cloth::calcSpeed(_Cloth *this, float mul)
 {
-  int v3; // edx
-  int divH_2; // eax
-  int v5; // ecx
-  int v6; // esi
-  Vec *v7; // eax
-  int v8; // [esp+10h] [ebp-28h]
-  Vec *pVer_10; // [esp+14h] [ebp-24h]
-  int v10; // [esp+18h] [ebp-20h]
-  float v11; // [esp+18h] [ebp-20h]
-  int v12; // [esp+1Ch] [ebp-1Ch]
-  Vec *pSpd_18; // [esp+20h] [ebp-18h]
-  float v14; // [esp+24h] [ebp-14h]
-  float scale; // [esp+24h] [ebp-14h]
-  float v16; // [esp+24h] [ebp-14h]
-  float v17; // [esp+24h] [ebp-14h]
-  float v18; // [esp+24h] [ebp-14h]
-  float v19; // [esp+24h] [ebp-14h]
-  float v20; // [esp+24h] [ebp-14h]
-  Vec a; // [esp+28h] [ebp-10h] BYREF
+  int v3;
+  int divH;
+  int v5;
+  int v6;
+  Vec *vec2;
+  int v8;
+  Vec *pVer;
+  int divH2;
+  float scale2;
+  int v12;
+  Vec *pSpd;
+  float pSVECMagRet;
+  float scale;
+  float pSVECMagRet2;
+  float scale3;
+  float pSVECMagRet3;
+  float scale4;
+  float pSVECMagRet4;
+  Vec a;
 
   v3 = 0;
-  pVer_10 = this->pVer_10;
-  pSpd_18 = this->pSpd_18;
+  pVer = this->pVer_10;
+  pSpd = this->pSpd_18;
   v12 = 0;
   if ( this->divV_3 )
   {
     do
     {
-      divH_2 = this->divH_2;
+      divH = this->divH_2;
       v5 = 0;
       v8 = 0;
       if ( this->divH_2 )
       {
         do
         {
-          if ( v3 || !v5 || v5 == divH_2 - 1 )
+          if ( v3 || !v5 || v5 == divH - 1 )
           {
-            v10 = this->divH_2;
-            v6 = v5 + v3 * v10;
+            divH2 = this->divH_2;
+            v6 = v5 + v3 * divH2;
             if ( v5 )
             {
-              PSVECSubtract(&pVer_10[v6 - 1], &pVer_10[v6], &a);
-              v14 = PSVECMag(&a);
-              if ( this->Wgap_4 < (double)v14 )
+              PSVECSubtract(&pVer[v6 - 1], &pVer[v6], &a);
+              pSVECMagRet = PSVECMag(&a);
+              if ( this->Wgap_4 < (double)pSVECMagRet )
               {
-                scale = (v14 - this->Wgap_4) * 7.5 / v14;
+                scale = (pSVECMagRet - this->Wgap_4) * 7.5 / pSVECMagRet;
                 PSVECScale(&a, &a, scale);
-                PSVECAdd(&a, &pSpd_18[v6], &pSpd_18[v6]);
+                PSVECAdd(&a, &pSpd[v6], &pSpd[v6]);
               }
             }
             if ( v8 != this->divH_2 - 1 )
             {
-              PSVECSubtract(&pVer_10[v6 + 1], &pVer_10[v6], &a);
-              v16 = PSVECMag(&a);
-              if ( this->Wgap_4 < (double)v16 )
+              PSVECSubtract(&pVer[v6 + 1], &pVer[v6], &a);
+              pSVECMagRet2 = PSVECMag(&a);
+              if ( this->Wgap_4 < (double)pSVECMagRet2 )
               {
-                v17 = (v16 - this->Wgap_4) * 7.5 / v16;
-                PSVECScale(&a, &a, v17);
-                PSVECAdd(&a, &pSpd_18[v6], &pSpd_18[v6]);
+                scale3 = (pSVECMagRet2 - this->Wgap_4) * 7.5 / pSVECMagRet2;
+                PSVECScale(&a, &a, scale3);
+                PSVECAdd(&a, &pSpd[v6], &pSpd[v6]);
               }
             }
             if ( v12 )
             {
-              PSVECSubtract(&pVer_10[v6 - v10], &pVer_10[v6], &a);
-              v18 = PSVECMag(&a);
-              if ( this->Hgap_8 < (double)v18 )
+              PSVECSubtract(&pVer[v6 - divH2], &pVer[v6], &a);
+              pSVECMagRet3 = PSVECMag(&a);
+              if ( this->Hgap_8 < (double)pSVECMagRet3 )
               {
-                v19 = (v18 - this->Hgap_8) * 7.5 / v18;
-                PSVECScale(&a, &a, v19);
-                PSVECAdd(&a, &pSpd_18[v6], &pSpd_18[v6]);
+                scale4 = (pSVECMagRet3 - this->Hgap_8) * 7.5 / pSVECMagRet3;
+                PSVECScale(&a, &a, scale4);
+                PSVECAdd(&a, &pSpd[v6], &pSpd[v6]);
               }
             }
             if ( v12 != this->divV_3 - 1 )
             {
-              PSVECSubtract(&pVer_10[v6 + v10], &pVer_10[v6], &a);
-              v20 = PSVECMag(&a);
-              if ( this->Hgap_8 < (double)v20 )
+              PSVECSubtract(&pVer[v6 + divH2], &pVer[v6], &a);
+              pSVECMagRet4 = PSVECMag(&a);
+              if ( this->Hgap_8 < (double)pSVECMagRet4 )
               {
-                v11 = (v20 - this->Hgap_8) * 7.5 / v20;
-                PSVECScale(&a, &a, v11);
-                PSVECAdd(&a, &pSpd_18[v6], &pSpd_18[v6]);
+                scale2 = (pSVECMagRet4 - this->Hgap_8) * 7.5 / pSVECMagRet4;
+                PSVECScale(&a, &a, scale2);
+                PSVECAdd(&a, &pSpd[v6], &pSpd[v6]);
               }
             }
-            v7 = &pSpd_18[v6];
-            v7->y = v7->y - 0.5;
-            PSVECScale(v7, v7, mul);
+            vec2 = &pSpd[v6];
+            vec2->y = vec2->y - 0.5;
+            PSVECScale(vec2, vec2, mul);
             v5 = v8;
             v3 = v12;
           }
-          divH_2 = this->divH_2;
+          divH = this->divH_2;
           v8 = ++v5;
         }
-        while ( v5 < divH_2 );
+        while ( v5 < divH );
       }
       v12 = ++v3;
     }
@@ -466,22 +471,22 @@ void __thiscall Cloth::calcSpeed(_Cloth *this, float mul)
 // 1.1.0 FO: 0x001A01B0 | RVA: 0x001A0DB0 | VA: 0x005A0DB0 | code: same
 // called by: cEsp4e::SetFreeWork
 //======================================================================
-BOOL __cdecl PullCloth(_Cloth **ppCl)
+BOOL PullCloth(_Cloth **ppCl)
 {
-  _Cloth *v1; // ecx
-  int v2; // eax
+  _Cloth *_Cloth2;
+  int v2;
 
   *ppCl = 0;
-  v1 = ClothWk;
+  _Cloth2 = ClothWk;
   v2 = 0;
-  while ( (v1->be_flag_0 & 1) != 0 )
+  while ( (_Cloth2->be_flag_0 & 1) != 0 )
   {
     ++v2;
-    ++v1;
+    ++_Cloth2;
     if ( v2 >= 8 )
       return 0;
   }
-  *ppCl = v1;
+  *ppCl = _Cloth2;
   return 1;
 }
 
@@ -490,8 +495,9 @@ BOOL __cdecl PullCloth(_Cloth **ppCl)
 // FO: 0x001A0110 | RVA: 0x001A0D10 | VA: 0x005A0D10 | address: VERIFIED
 // 1.1.0 FO: 0x001A01F0 | RVA: 0x001A0DF0 | VA: 0x005A0DF0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-bool __thiscall Cloth::isAlive(_Cloth *this)
+bool Cloth::isAlive(_Cloth *this)
 {
   return this->be_flag_0 & 1;
 }
@@ -501,16 +507,17 @@ bool __thiscall Cloth::isAlive(_Cloth *this)
 // FO: 0x001A0120 | RVA: 0x001A0D20 | VA: 0x005A0D20 | address: VERIFIED
 // 1.1.0 FO: 0x001A0200 | RVA: 0x001A0E00 | VA: 0x005A0E00 | code: same
 // called by: Cloth::Set, cEsp4e::move
+// call: __thiscall
 //======================================================================
-void __thiscall Cloth::move(_Cloth *this)
+void Cloth::move(_Cloth *this)
 {
-  int v2; // ecx
-  bool v3; // zf
-  int divH_2; // eax
-  int v5; // ebx
-  int v6; // esi
-  int v7; // [esp+10h] [ebp-14h]
-  Vec b; // [esp+14h] [ebp-10h] BYREF
+  int v2;
+  bool flag;
+  int divH;
+  int v5;
+  int v6;
+  int v7;
+  Vec b;
 
   v2 = 0;
   v7 = 0;
@@ -518,9 +525,9 @@ void __thiscall Cloth::move(_Cloth *this)
   {
     while ( this->isWave_70 )
     {
-      if ( (unsigned int)v2 > 2 )
+      if ( (uint32_t)v2 > 2 )
       {
-        v3 = v2 == 3;
+        flag = v2 == 3;
         goto LABEL_6;
       }
 LABEL_9:
@@ -528,24 +535,24 @@ LABEL_9:
       if ( v2 >= this->divV_3 )
         return;
     }
-    v3 = v2 == 0;
+    flag = v2 == 0;
 LABEL_6:
-    if ( !v3 )
+    if ( !flag )
     {
-      divH_2 = this->divH_2;
+      divH = this->divH_2;
       v5 = 0;
       if ( this->divH_2 )
       {
         do
         {
-          v6 = v5 + v2 * divH_2;
+          v6 = v5 + v2 * divH;
           PSVECScale(&this->pSpd_18[v6], &b, 0.059999999);
           PSVECAdd(&this->pVer_10[v6], &b, &this->pVer_10[v6]);
-          divH_2 = this->divH_2;
+          divH = this->divH_2;
           v2 = v7;
           ++v5;
         }
-        while ( v5 < divH_2 );
+        while ( v5 < divH );
       }
     }
     goto LABEL_9;
@@ -557,23 +564,24 @@ LABEL_6:
 // FO: 0x001A0200 | RVA: 0x001A0E00 | VA: 0x005A0E00 | address: VERIFIED
 // 1.1.0 FO: 0x001A02E0 | RVA: 0x001A0EE0 | VA: 0x005A0EE0 | code: same
 // called by: cEsp4e::move
+// call: __thiscall
 //======================================================================
-void __thiscall Cloth::calcNormal(_Cloth *this)
+void Cloth::calcNormal(_Cloth *this)
 {
-  int v2; // ecx
-  int v3; // ebx
-  int v4; // esi
-  Vec *pNor_14; // ecx
-  _DWORD *p_x; // eax
-  _DWORD *v7; // ecx
-  Vec *v8; // eax
-  int v9; // ebx
-  int divH_2; // [esp+4h] [ebp-34h]
-  int v11; // [esp+8h] [ebp-30h]
-  int v12; // [esp+Ch] [ebp-2Ch]
-  Vec b; // [esp+10h] [ebp-28h] BYREF
-  Vec a; // [esp+1Ch] [ebp-1Ch] BYREF
-  Vec axb; // [esp+28h] [ebp-10h] BYREF
+  int v2;
+  int v3;
+  int divH;
+  Vec *pNor;
+  uint32_t *p_x;
+  uint32_t *v7;
+  Vec *p_pNor;
+  int v9;
+  int divH2;
+  int v11;
+  int v12;
+  Vec b;
+  Vec a;
+  Vec axb;
 
   v2 = 0;
   v11 = 0;
@@ -587,29 +595,29 @@ void __thiscall Cloth::calcNormal(_Cloth *this)
       {
         do
         {
-          v4 = v3 + v2 * this->divH_2;
-          divH_2 = this->divH_2;
+          divH = v3 + v2 * this->divH_2;
+          divH2 = this->divH_2;
           if ( v2 == this->divV_3 - 1 )
           {
-            pNor_14 = this->pNor_14;
-            p_x = (_DWORD *)&pNor_14[v4 - this->divH_2].x;
-            v7 = (_DWORD *)&pNor_14[v4].x;
+            pNor = this->pNor_14;
+            p_x = (uint32_t *)&pNor[divH - this->divH_2].x;
+            v7 = (uint32_t *)&pNor[divH].x;
             *v7 = *p_x;
             v7[1] = p_x[1];
             v7[2] = p_x[2];
           }
           else if ( v3 == this->divH_2 - 1 )
           {
-            v8 = &this->pNor_14[v4];
-            v8->x = v8[0xFFFFFFFF].x;
-            v8->y = v8[0xFFFFFFFF].y;
-            v8->z = v8[0xFFFFFFFF].z;
+            p_pNor = &this->pNor_14[divH];
+            p_pNor->x = p_pNor[-1].x;
+            p_pNor->y = p_pNor[-1].y;
+            p_pNor->z = p_pNor[-1].z;
           }
           else
           {
-            v9 = v4;
-            PSVECSubtract(&this->pVer_10[v4 + 1], &this->pVer_10[v4], &b);
-            PSVECSubtract(&this->pVer_10[v4 + divH_2], &this->pVer_10[v4], &a);
+            v9 = divH;
+            PSVECSubtract(&this->pVer_10[divH + 1], &this->pVer_10[divH], &b);
+            PSVECSubtract(&this->pVer_10[divH + divH2], &this->pVer_10[divH], &a);
             PSVECCrossProduct(&a, &b, &axb);
             if ( 0.0 == axb.x && 0.0 == axb.y && 0.0 == axb.z )
             {
@@ -639,14 +647,15 @@ void __thiscall Cloth::calcNormal(_Cloth *this)
 // FO: 0x001A03E0 | RVA: 0x001A0FE0 | VA: 0x005A0FE0 | address: VERIFIED
 // 1.1.0 FO: 0x001A04C0 | RVA: 0x001A10C0 | VA: 0x005A10C0 | code: same
 // called by: cEsp4e::move
+// call: __thiscall
 //======================================================================
-void __thiscall Cloth::disturbance(_Cloth *this, uint32_t w, uint32_t h, float pow)
+void Cloth::disturbance(_Cloth *this, uint32_t w, uint32_t h, float pow)
 {
-  uint32_t v4; // eax
+  uint32_t divH;
 
-  v4 = w + h * this->divH_2;
-  this->pSpd_18[v4].z = this->pSpd_18[v4].z + pow;
-  this->pSpd_18[v4].y = pow * 0.5 + this->pSpd_18[v4].y;
+  divH = w + h * this->divH_2;
+  this->pSpd_18[divH].z = this->pSpd_18[divH].z + pow;
+  this->pSpd_18[divH].y = pow * 0.5 + this->pSpd_18[divH].y;
 }
 
 //======================================================================
@@ -654,8 +663,9 @@ void __thiscall Cloth::disturbance(_Cloth *this, uint32_t w, uint32_t h, float p
 // FO: 0x001A0430 | RVA: 0x001A1030 | VA: 0x005A1030 | address: VERIFIED
 // 1.1.0 FO: 0x001A0510 | RVA: 0x001A1110 | VA: 0x005A1110 | code: same
 // called by: cEsp4e::SetFreeWork
+// call: __thiscall
 //======================================================================
-void __thiscall Cloth::Set(
+void Cloth::Set(
         _Cloth *this,
         Vec ang,
         Vec pos,
@@ -669,49 +679,49 @@ void __thiscall Cloth::Set(
         GXTlutObj *pTlobjC_arg,
         BOOL bWave)
 {
-  int v13; // ebx
-  Vec *v14; // eax
-  Vec *v15; // edi
-  Vec *v16; // ebx
-  int v17; // ecx
-  int v18; // edi
-  double divH_2; // st7
-  double v20; // st7
-  float v21; // [esp+1Ch] [ebp-4Ch]
-  Vec *v22; // [esp+34h] [ebp-34h]
-  int v23; // [esp+38h] [ebp-30h]
-  int v24; // [esp+3Ch] [ebp-2Ch]
-  int v25; // [esp+40h] [ebp-28h]
-  float v26; // [esp+48h] [ebp-20h]
-  float v27; // [esp+48h] [ebp-20h]
-  Vec a2; // [esp+4Ch] [ebp-1Ch] BYREF
-  Vec vec; // [esp+58h] [ebp-10h] BYREF
+  int v13;
+  Vec *vec2;
+  Vec *vec3;
+  Vec *vec4;
+  int v17;
+  int v18;
+  double divH;
+  double Wgap;
+  float v21;
+  Vec *vec5;
+  int v23;
+  int v24;
+  int v25;
+  float v26;
+  float sinRet;
+  Vec vec6;
+  Vec vec;
 
-  a2.x = ang.x;
-  a2.y = ang.y;
+  vec6.x = ang.x;
+  vec6.y = ang.y;
   this->Wgap_4 = w_gap;
   vec.x = pos.x;
   this->Hgap_8 = h_gap;
   this->Scale_C = scale;
   vec.y = pos.y;
-  a2.z = ang.z;
+  vec6.z = ang.z;
   this->divV_3 = h_num;
   vec.z = pos.z;
   this->divH_2 = w_num;
   this->isWave_70 = bWave;
-  RotMatrix(this->mat_1C, &a2);
+  RotMatrix(this->mat_1C, &vec6);
   TransMatrix(this->mat_1C, &vec);
   v13 = h_num * w_num;
-  v14 = (Vec *)mem_alloc(0x24 * v13, 0, 0, 1, 0xDu);
-  this->m_pMem_6C = v14;
-  if ( !v14 )
+  vec2 = (Vec *)mem_alloc(0x24 * v13, 0, 0, 1, 0xDu);
+  this->m_pMem_6C = vec2;
+  if ( !vec2 )
     this->be_flag_0 = 0;
-  v15 = &v14[v13];
-  v16 = &v14[2 * v13];
-  v22 = v14;
-  this->pVer_10 = v14;
-  this->pNor_14 = v15;
-  this->pSpd_18 = v16;
+  vec3 = &vec2[v13];
+  vec4 = &vec2[2 * v13];
+  vec5 = vec2;
+  this->pVer_10 = vec2;
+  this->pNor_14 = vec3;
+  this->pSpd_18 = vec4;
   v23 = 0;
   if ( h_num )
   {
@@ -724,32 +734,32 @@ void __thiscall Cloth::Set(
       {
         do
         {
-          v14->x = (double)v24 * this->Wgap_4;
+          vec2->x = (double)v24 * this->Wgap_4;
           v21 = (float)v25;
-          v14->y = v21 * this->Hgap_8;
+          vec2->y = v21 * this->Hgap_8;
           if ( bWave && (!v23 || v25 == 0xFFFFFFFF || v25 == 0xFFFFFFFE || v25 == 0xFFFFFFFD) )
           {
             v26 = (double)(v17 % 6u) * 6.283185482025146 / 6.0;
-            v27 = sin(v26);
-            v14 = v22;
-            v22->z = v27 * -2.0;
+            sinRet = sin(v26);
+            vec2 = vec5;
+            vec5->z = sinRet * -2.0;
             v17 = v24;
           }
           else
           {
-            v14->z = 0.0;
+            vec2->z = 0.0;
           }
-          v16->x = 0.0;
-          v16->y = 0.0;
-          v16->z = 0.0;
-          v15->x = 0.0;
-          v15->y = 0.0;
+          vec4->x = 0.0;
+          vec4->y = 0.0;
+          vec4->z = 0.0;
+          vec3->x = 0.0;
+          vec3->y = 0.0;
           ++v17;
-          v15->z = 1.0;
-          ++v14;
-          ++v15;
-          ++v16;
-          v22 = v14;
+          vec3->z = 1.0;
+          ++vec2;
+          ++vec3;
+          ++vec4;
+          vec5 = vec2;
           v24 = v17;
         }
         while ( v17 < w_num );
@@ -771,15 +781,15 @@ void __thiscall Cloth::Set(
   this->center_4C.y = 0.0;
   this->center_4C.z = 0.0;
   PSMTXMultVec(this->mat_1C, &this->center_4C, &this->center_4C);
-  divH_2 = (double)this->divH_2;
+  divH = (double)this->divH_2;
   this->pTlobjC_60 = pTlobjC_arg;
   this->blendMode_74 = 0;
-  v20 = divH_2 * this->Wgap_4;
+  Wgap = divH * this->Wgap_4;
   this->pTobjC_5C = pTobjC_arg;
   this->pTobjA_64 = pTobjA_arg;
   this->be_flag_0 = 0x31;
   this->color_68 = (GXColor)0xFFFFFFFF;
-  this->radius_58 = v20 * 0.5 * this->Scale_C;
+  this->radius_58 = Wgap * 0.5 * this->Scale_C;
 }
 
 //======================================================================
@@ -788,36 +798,36 @@ void __thiscall Cloth::Set(
 // 1.1.0 FO: 0x001A0810 | RVA: 0x001A1410 | VA: 0x005A1410 | code: same
 // address taken by: ClothDraw
 //======================================================================
-void __cdecl clothTrans(_Cloth *pCL)
+void clothTrans(_Cloth *pCL)
 {
-  GXTexObj *pTobjC_5C; // ebx
-  const GXTlutObj *pTlobjC_60; // edi
-  float y; // eax
-  double x; // st7
-  u8 v5; // di
-  int divH_2; // edi
-  int j; // ebx
-  int v8; // eax
-  int v9; // ecx
-  int v10; // ecx
-  Vec *v11; // edi
-  int v12; // [esp+18h] [ebp-3E0h]
-  GXTexObj *pTobjA_64; // [esp+1Ch] [ebp-3DCh]
-  f32 v14; // [esp+1Ch] [ebp-3DCh]
-  float v15; // [esp+20h] [ebp-3D8h]
-  int i; // [esp+20h] [ebp-3D8h]
-  int v17; // [esp+24h] [ebp-3D4h]
-  f32 v18; // [esp+24h] [ebp-3D4h]
-  struct cModel pMod; // [esp+28h] [ebp-3D0h] BYREF
-  Vec a4; // [esp+34Ch] [ebp-ACh] BYREF
-  Vec a5; // [esp+358h] [ebp-A0h] BYREF
-  float v22[3][4]; // [esp+364h] [ebp-94h] BYREF
-  float src[3][4]; // [esp+394h] [ebp-64h] BYREF
-  float m[3][4]; // [esp+3C4h] [ebp-34h] BYREF
+  GXTexObj *pTobjC;
+  const GXTlutObj *pTlobjC;
+  float y;
+  double x;
+  u8 nStages;
+  int divH;
+  int j;
+  int v8;
+  int v9;
+  int v10;
+  Vec *p_pNor;
+  int v12;
+  GXTexObj *pTobjA;
+  f32 v14;
+  float x2;
+  int i;
+  int v17;
+  f32 v18;
+  struct cModel pMod;
+  Vec vec2;
+  Vec vec3;
+  float v22[3][4];
+  float src[3][4];
+  float m[3][4];
 
-  pTobjC_5C = pCL->pTobjC_5C;
-  pTlobjC_60 = (const GXTlutObj *)pCL->pTlobjC_60;
-  pTobjA_64 = pCL->pTobjA_64;
+  pTobjC = pCL->pTobjC_5C;
+  pTlobjC = (const GXTlutObj *)pCL->pTlobjC_60;
+  pTobjA = pCL->pTobjA_64;
   v12 = 0x22;
   CameraSetProjection(1u);
   PSMTXIdentity(v22);
@@ -836,13 +846,13 @@ void __cdecl clothTrans(_Cloth *pCL)
   GXSetTevOrder((GXTevStageID)0, (GXTexCoordID)0, (GXTexMapID)0, (GXChannelID)4);
   cModel::cModel(&pMod);
   PSMTXIdentity(pMod.mat_C);
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 10000.0;
-  a5.y = 10000.0;
-  a5.z = 10000.0;
-  cLightInfo::init2(&pMod.LightInfo_164, 1u, 0, &a4, &a5, 0x10u);
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 10000.0;
+  vec3.y = 10000.0;
+  vec3.z = 10000.0;
+  cLightInfo::init2(&pMod.LightInfo_164, 1u, 0, &vec2, &vec3, 0x10u);
   y = pCL->center_4C.y;
   pMod.pos_94.x = pCL->center_4C.x;
   pMod.pos_94.z = pCL->center_4C.z;
@@ -851,13 +861,13 @@ void __cdecl clothTrans(_Cloth *pCL)
   x = pMod.LightInfo_164.Size_64.x;
   if ( pMod.LightInfo_164.Size_64.y >= (double)pMod.LightInfo_164.Size_64.x )
     x = pMod.LightInfo_164.Size_64.y;
-  v15 = x;
-  commonClothLightSet(pMod.LightInfo_164.pLight_30, 8, pMod.pos_94, v15);
+  x2 = x;
+  commonClothLightSet(pMod.LightInfo_164.pLight_30, 8, pMod.pos_94, x2);
   GXSetChanMatColor((GXChannelID)4, pCL->color_68);
   GXSetNumTexGens(1u);
-  GXLoadTexObj(pTobjC_5C, (GXTexMapID)0);
-  if ( pTlobjC_60 )
-    GXLoadTlut_nullsub(pTlobjC_60, 0);
+  GXLoadTexObj(pTobjC, (GXTexMapID)0);
+  if ( pTlobjC )
+    GXLoadTlut_nullsub(pTlobjC, 0);
   GXLoadTexMtxImm(v22[0], 0x1Eu, (GXTexMtxType)1);
   GXSetTexCoordGen2((GXTexCoordID)0, (GXTexGenType)1, (GXTexGenSrc)4, 0x1Eu);
   if ( pCL->blendMode_74 )
@@ -869,19 +879,19 @@ void __cdecl clothTrans(_Cloth *pCL)
   {
     GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
   }
-  v5 = 1;
+  nStages = 1;
   GXSetAlphaCompare((GXCompare)4, 4u, (GXAlphaOp)1, (GXCompare)4, 0xFFu);
-  if ( pTobjA_64 )
+  if ( pTobjA )
   {
     GXSetZCompLoc_nullsub(0);
     GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
-    GXLoadTexObj(pTobjA_64, (GXTexMapID)1);
+    GXLoadTexObj(pTobjA, (GXTexMapID)1);
     GXSetTevOrder((GXTevStageID)1, (GXTexCoordID)0, (GXTexMapID)1, (GXChannelID)4);
     GXSetTevOp((GXTevStageID)1, (GXTevMode)0);
-    v5 = 2;
+    nStages = 2;
     v12 = 0x23;
   }
-  GXSetNumTevStages(v5);
+  GXSetNumTevStages(nStages);
   PSMTXScale(m, pCL->Scale_C, pCL->Scale_C, pCL->Scale_C);
   PSMTXConcat(pCL->mat_1C, m, src);
   PSMTXConcat(pG->Camera_74.v_mat_30, src, m);
@@ -900,28 +910,28 @@ void __cdecl clothTrans(_Cloth *pCL)
   for ( i = 0; i < pCL->divV_3 - 1; ++i )
   {
     GXBegin(GX_TRIANGLESTRIP, GX_VTXFMT0, 2 * pCL->divH_2);
-    divH_2 = pCL->divH_2;
-    for ( j = 0; j < 2 * divH_2; ++j )
+    divH = pCL->divH_2;
+    for ( j = 0; j < 2 * divH; ++j )
     {
       v8 = j / 2;
       if ( (j & 1) != 0 )
       {
         v17 = 1;
-        v9 = v8 + divH_2 * (i + 1);
+        v9 = v8 + divH * (i + 1);
       }
       else
       {
         v17 = 0;
-        v9 = v8 + i * divH_2;
+        v9 = v8 + i * divH;
       }
       v10 = v9;
-      v11 = &pCL->pNor_14[v10];
+      p_pNor = &pCL->pNor_14[v10];
       GXPosition3f32(pCL->pVer_10[v10].x, pCL->pVer_10[v10].y, pCL->pVer_10[v10].z);
-      GXNormal3f32(v11->x, v11->y, v11->z);
+      GXNormal3f32(p_pNor->x, p_pNor->y, p_pNor->z);
       v18 = (double)(v17 + i) / (double)(pCL->divV_3 - 1);
       v14 = (double)(j / 2) / (double)(pCL->divH_2 - 1);
       GXTexCoord2f32(v14, v18);
-      divH_2 = pCL->divH_2;
+      divH = pCL->divH_2;
     }
     GXEnd(v12);
   }
@@ -933,18 +943,18 @@ void __cdecl clothTrans(_Cloth *pCL)
 // 1.1.0 FO: 0x001A0E20 | RVA: 0x001A1A20 | VA: 0x005A1A20 | code: same
 // called by: Trans
 //======================================================================
-void __cdecl ClothDraw()
+void ClothDraw()
 {
-  _Cloth *v0; // esi
-  int v1; // edi
+  _Cloth *data2;
+  int v1;
 
-  v0 = ClothWk;
+  data2 = ClothWk;
   v1 = 8;
   do
   {
-    if ( (v0->be_flag_0 & 0x20) != 0 )
-      AddOtDirect(OT_TYPE_MODEL, v0, (OT_FUNC *)clothTrans, 0, 0x1000u, 0.0, 0);
-    ++v0;
+    if ( (data2->be_flag_0 & 0x20) != 0 )
+      AddOtDirect(OT_TYPE_MODEL, data2, (OT_FUNC *)clothTrans, 0, 0x1000u, 0.0, 0);
+    ++data2;
     --v1;
   }
   while ( v1 );

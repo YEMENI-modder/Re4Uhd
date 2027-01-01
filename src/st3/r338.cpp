@@ -16,9 +16,9 @@ float flt_E7DAB8; // weak | EXE VA 0x0127A238 (1.1.0: 0x0127DAB8) VERIFIED
 // 1.1.0 FO: 0x005CCEA0 | RVA: 0x005CDAA0 | VA: 0x009CDAA0 | code: same
 // address taken by: R338Init
 //======================================================================
-void __cdecl r338_checkImprisonDoorKeyUse_mb()
+void r338_checkImprisonDoorKeyUse_mb()
 {
-  while ( !cItemMgr::check(&ItemMgr, 0x83u) )
+  while ( !cItemMgr::check(&ItemMgr, ITEM_KEY_TO_R30C) )
     SceSleep(1u);
   pG->Flags_KEY_LOCK_0_52EC[0] |= KYF_R30C_DOOR;
   SceAtSetEnable(3u, 0);
@@ -31,9 +31,9 @@ void __cdecl r338_checkImprisonDoorKeyUse_mb()
 // 1.1.0 FO: 0x005CCF10 | RVA: 0x005CDB10 | VA: 0x009CDB10 | code: same
 // address taken by: R338Init
 //======================================================================
-void __cdecl r338_checkImprisonDoor_mb()
+void r338_checkImprisonDoor_mb()
 {
-  if ( cItemMgr::num_0(&ItemMgr, 0x83u) )
+  if ( cItemMgr::num_0(&ItemMgr, ITEM_KEY_TO_R30C) )
   {
     SceUpCut(3, 0xFFFFFFFF, 0, UP_CUT_ATTR_CUT_FIX);
     SubScreenOpen(SS_OPEN_ITEM, SS_ATTR_EVENT);
@@ -51,11 +51,11 @@ void __cdecl r338_checkImprisonDoor_mb()
 // 1.1.0 FO: 0x005CCF70 | RVA: 0x005CDB70 | VA: 0x009CDB70 | code: same
 // address taken by: R338Init
 //======================================================================
-void __cdecl R338EventS00_mb()
+void R338EventS00_mb()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  Vec ang; // [esp+Ch] [ebp-1Ch] BYREF
-  Vec pos; // [esp+18h] [ebp-10h] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  Vec ang;
+  Vec pos;
 
   FadeSet(FADE_NO_SCENARIO, 0, 0xFF000000, 0, 0, 0);
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
@@ -80,23 +80,23 @@ void __cdecl R338EventS00_mb()
 // 1.1.0 FO: 0x005CD080 | RVA: 0x005CDC80 | VA: 0x009CDC80 | code: same
 // address taken by: R338Init
 //======================================================================
-void __cdecl Evt_R30CS00_Func_R338(Event *pEvent)
+void Evt_R30CS00_Func_R338(Event *pEvent)
 {
-  Event *v1; // esi
-  int NowCut_A0; // eax
+  Event *event;
+  int NowCut;
 
-  v1 = pEvent;
+  event = pEvent;
   if ( pEvent->FuncType_F0 == 1 )
   {
-    NowCut_A0 = pEvent->NowCut_A0;
-    if ( NowCut_A0 )
+    NowCut = pEvent->NowCut_A0;
+    if ( NowCut )
     {
-      if ( NowCut_A0 == 1 )
+      if ( NowCut == 1 )
       {
         pEvent = (Event *)LODWORD(pEvent->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pEvent, 0) )
         {
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0100", 0, 0) )
+          if ( Event::GetMod(event, (uint32_t *)&pEvent, "pl0100", 0, 0) )
             pEvent[2].ChangeNowCut_10C &= ~0x40u;
         }
       }
@@ -104,9 +104,9 @@ void __cdecl Evt_R30CS00_Func_R338(Event *pEvent)
     else
     {
       pEvent = (Event *)LODWORD(pEvent->NowFrame_98);
-      if ( FixedFrame::operator==((float *)&pEvent, 0) && Event::GetMod(v1, (uint32_t *)&pEvent, "pl0100", 0, 0) )
+      if ( FixedFrame::operator==((float *)&pEvent, 0) && Event::GetMod(event, (uint32_t *)&pEvent, "pl0100", 0, 0) )
         pEvent[2].ChangeNowCut_10C |= 0x40u;
-      pEvent = (Event *)LODWORD(v1->NowFrame_98);
+      pEvent = (Event *)LODWORD(event->NowFrame_98);
       if ( *(float *)&pEvent >= 2.0 && !dword_E7DAB4 )
       {
         FadeSet_0(1, 0x14u, 0);
@@ -115,7 +115,6 @@ void __cdecl Evt_R30CS00_Func_R338(Event *pEvent)
     }
   }
 }
-// E7DAB4: using guessed type int dword_E7DAB4;
 
 //======================================================================
 // r338_ItemBoxOpen_mb
@@ -145,7 +144,7 @@ void r338_ItemBoxOpened_mb()
 // 1.1.0 FO: 0x005CD1E0 | RVA: 0x005CDDE0 | VA: 0x009CDDE0 | code: same
 // address taken by: prologSt3
 //======================================================================
-void __cdecl R338Init()
+void R338Init()
 {
   dword_E7DAB4 = 0;
   g_R338_work = (R338_WORK_mb *)mem_calloc(0x30u, 0, 0, 1, 0xDu);
@@ -160,7 +159,6 @@ void __cdecl R338Init()
   SceExec(0x14u, R338EventS00_mb, 0, 0, SCE_PRIO_2, 0);
   SceSetItemEvent(7, 0x80, 2u, 3, r338_ItemBoxOpen_mb, r338_ItemBoxOpened_mb, (void *)0xF, 0);
 }
-// E7DAB4: using guessed type int dword_E7DAB4;
 
 //======================================================================
 // dynInit_flt_E7DAB8_plusPi_702D40
@@ -173,6 +171,4 @@ void dynInit_flt_E7DAB8_plusPi_702D40()
 {
   flt_E7DAB8 = flt_82EC0C + 3.141592741012573;
 }
-// 82EC0C: using guessed type float flt_82EC0C;
-// E7DAB8: using guessed type float flt_E7DAB8;
 

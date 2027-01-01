@@ -14,67 +14,68 @@ float flt_87C0D0; // weak | EXE VA 0x00C78850 (1.1.0: 0x00C7C0D0) VERIFIED
 // FO: 0x003E1240 | RVA: 0x003E1E40 | VA: 0x007E1E40 | address: VERIFIED
 // 1.1.0 FO: 0x003E23E0 | RVA: 0x003E2FE0 | VA: 0x007E2FE0 | code: same
 // called by: r40c_OpenBoxTreasure
+// call: void __usercall R40cOpenBoxMain( int a1@<esi>, OpenBoxType type, bool a3, int16_t arg8, int a5, int itemAtNo0, uint16_t call_no)
 //======================================================================
-void __usercall R40cOpenBoxMain(
-        int a1@<esi>,
+void R40cOpenBoxMain(
+        int a1,
         OpenBoxType type,
-        bool a3,
-        __int16 arg8,
+        bool openedFlag,
+        int16_t arg8,
         int a5,
         int itemAtNo0,
         uint16_t call_no)
 {
-  cObjScr *ObjPtr; // edi
-  cObjScr *v8; // ebx
-  OpenBoxType v9; // eax
-  cSceObj v10; // [esp+18h] [ebp-114h] BYREF
-  Vec a_b; // [esp+110h] [ebp-1Ch] BYREF
-  Vec a4; // [esp+11Ch] [ebp-10h] BYREF
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  OpenBoxType type2;
+  cSceObj v10;
+  Vec a_b;
+  Vec vec2;
 
   ObjPtr = 0;
-  v8 = 0;
+  scrObj = 0;
   if ( a1 != 0xFFFFFFFF )
     ObjPtr = SmdGetObjPtr(a1);
   if ( a5 != 0xFFFFFFFF )
-    v8 = SmdGetObjPtr(a5);
+    scrObj = SmdGetObjPtr(a5);
   if ( ObjPtr )
     ObjPtr->be_flag_4 |= 0x20u;
-  if ( v8 )
-    v8->be_flag_4 |= 0x20u;
-  v9 = type;
-  if ( type >= OpenBoxHandleL && type <= OpenBoxHandleR && ObjPtr && v8 )
+  if ( scrObj )
+    scrObj->be_flag_4 |= 0x20u;
+  type2 = type;
+  if ( type >= OpenBoxHandleL && type <= OpenBoxHandleR && ObjPtr && scrObj )
   {
-    a4.x = 0.0;
-    a4.y = 0.0;
-    a4.z = 0.0;
-    PSVECSubtract(&v8->pos_94, &ObjPtr->pos_94, &a_b);
-    cModel::setParent(v8, ObjPtr, &a_b, &a4);
-    v9 = type;
+    vec2.x = 0.0;
+    vec2.y = 0.0;
+    vec2.z = 0.0;
+    PSVECSubtract(&scrObj->pos_94, &ObjPtr->pos_94, &a_b);
+    cModel::setParent(scrObj, ObjPtr, &a_b, &vec2);
+    type2 = type;
   }
-  if ( a3 )
+  if ( openedFlag )
   {
-    OpenBoxMain(v9, a3, arg8, a1, a5, itemAtNo0);
+    OpenBoxMain(type2, openedFlag, arg8, a1, a5, itemAtNo0);
   }
   else
   {
     if ( call_no != 0xFFFF )
     {
       SndCall(6u, call_no, 0, 0, 0, 0);
-      v9 = type;
+      type2 = type;
     }
-    if ( v9 >= OpenBoxHandleL && v9 <= OpenBoxHandleR && ObjPtr && v8 )
+    if ( type2 >= OpenBoxHandleL && type2 <= OpenBoxHandleR && ObjPtr && scrObj )
     {
       cSceObj::cSceObj(&v10);
-      a4.x = 0.0;
-      a4.y = 0.0;
-      a4.z = -3.1415927;
-      cSceObj::initMove1_ang(&v10, v8, 0x28, &a4, 20.0, 20.0, 4);
+      vec2.x = 0.0;
+      vec2.y = 0.0;
+      vec2.z = -3.1415927;
+      cSceObj::initMove1_ang(&v10, scrObj, 0x28, &vec2, 20.0, 20.0, 4);
       while ( cSceObj::move(&v10) == 1 )
         SceSleep(1u);
       SceSleep(0xFu);
-      v9 = type;
+      type2 = type;
     }
-    OpenBoxMain(v9, 0, arg8, a1, a5, itemAtNo0);
+    OpenBoxMain(type2, 0, arg8, a1, a5, itemAtNo0);
   }
 }
 
@@ -84,30 +85,30 @@ void __usercall R40cOpenBoxMain(
 // 1.1.0 FO: 0x003E25F0 | RVA: 0x003E31F0 | VA: 0x007E31F0 | code: same
 // address taken by: R40cInit
 //======================================================================
-void __cdecl r40c_OpenedBoxTreasure(int a1)
+void r40c_OpenedBoxTreasure(int a1)
 {
-  cObjScr *ObjPtr; // esi
-  cObjScr *v2; // edi
-  Vec a_b; // [esp+0h] [ebp-1Ch] BYREF
-  Vec ang0; // [esp+Ch] [ebp-10h] BYREF
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  Vec a_b;
+  Vec ang0;
 
   if ( a1 == 0x80 )
   {
     ObjPtr = SmdGetObjPtr(0x15);
-    v2 = SmdGetObjPtr(0x14);
+    scrObj = SmdGetObjPtr(0x14);
     if ( ObjPtr )
       ObjPtr->be_flag_4 |= 0x20u;
-    if ( v2 )
-      v2->be_flag_4 |= 0x20u;
+    if ( scrObj )
+      scrObj->be_flag_4 |= 0x20u;
     if ( ObjPtr )
     {
-      if ( v2 )
+      if ( scrObj )
       {
         ang0.x = 0.0;
         ang0.y = 0.0;
         ang0.z = 0.0;
-        PSVECSubtract(&v2->pos_94, &ObjPtr->pos_94, &a_b);
-        cModel::setParent(v2, ObjPtr, &a_b, &ang0);
+        PSVECSubtract(&scrObj->pos_94, &ObjPtr->pos_94, &a_b);
+        cModel::setParent(scrObj, ObjPtr, &a_b, &ang0);
       }
     }
     OpenBoxMain(OpenBoxHandleL, 1, 0xA, 0x15, 0x14, 0xFFFFFFFF);
@@ -120,7 +121,7 @@ void __cdecl r40c_OpenedBoxTreasure(int a1)
 // 1.1.0 FO: 0x003E26C0 | RVA: 0x003E32C0 | VA: 0x007E32C0 | code: same
 // address taken by: R40cInit
 //======================================================================
-void __cdecl r40c_OpenBoxTreasure(int a1)
+void r40c_OpenBoxTreasure(int a1)
 {
   if ( a1 == 0x80 )
     R40cOpenBoxMain(0x15, OpenBoxHandleL, 0, 0xA, 0x14, 0xFFFFFFFF, 9u);
@@ -132,12 +133,11 @@ void __cdecl r40c_OpenBoxTreasure(int a1)
 // 1.1.0 FO: 0x003E2700 | RVA: 0x003E3300 | VA: 0x007E3300 | code: same
 // address taken by: prologSt4
 //======================================================================
-void __cdecl R40cInit()
+void R40cInit()
 {
   g_R40c_work = (int)mem_calloc(1u, 0, 0, 1, 0xDu);
   SceSetItemEvent(1, 0x80, 1u, 3, r40c_OpenBoxTreasure, r40c_OpenedBoxTreasure, (void *)0x80, 1);
 }
-// 87C0CC: using guessed type int g_R40c_work;
 
 //======================================================================
 // dynInit_flt_87C0D0_plusPi_6FF9A0
@@ -150,6 +150,4 @@ void dynInit_flt_87C0D0_plusPi_6FF9A0()
 {
   flt_87C0D0 = flt_81F36C + 3.141592741012573;
 }
-// 81F36C: using guessed type float flt_81F36C;
-// 87C0D0: using guessed type float flt_87C0D0;
 

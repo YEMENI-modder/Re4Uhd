@@ -21,8 +21,9 @@ float flt_857FE8; // weak | EXE VA 0x00C54768 (1.1.0: 0x00C57FE8) VERIFIED
 // FO: 0x001F7910 | RVA: 0x001F8510 | VA: 0x005F8510 | address: VERIFIED
 // 1.1.0 FO: 0x001F7A40 | RVA: 0x001F8640 | VA: 0x005F8640 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEsp18 *__thiscall cEsp18::cEsp18(cEsp18 *this)
+cEsp18 *cEsp18::cEsp18(cEsp18 *this)
 {
   cEsp::cEsp(this);
   this->__vftable = &cEsp18::`vftable';
@@ -34,8 +35,9 @@ cEsp18 *__thiscall cEsp18::cEsp18(cEsp18 *this)
 // FO: 0x001F7940 | RVA: 0x001F8540 | VA: 0x005F8540 | address: VERIFIED
 // 1.1.0 FO: 0x001F7A70 | RVA: 0x001F8670 | VA: 0x005F8670 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEsp18::move(cEsp18 *this)
+void cEsp18::move(cEsp18 *this)
 {
   if ( cEsp::CommonMove(this) )
   {
@@ -49,8 +51,9 @@ void __thiscall cEsp18::move(cEsp18 *this)
 // FO: 0x001F7970 | RVA: 0x001F8570 | VA: 0x005F8570 | address: VERIFIED
 // 1.1.0 FO: 0x001F7AA0 | RVA: 0x001F86A0 | VA: 0x005F86A0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-BOOL __thiscall cEsp18::SetFreeWork(cEsp18 *this, cEspSeqTbl *pSeq, uint32_t *pRand_seed)
+BOOL cEsp18::SetFreeWork(cEsp18 *this, cEspSeqTbl *pSeq, uint32_t *pRand_seed)
 {
   this->m_Free.base_pos = this->m_Pos_34;
   this->m_Free.blur_rate = -pSeq->Vec0_D8.x;
@@ -63,84 +66,84 @@ BOOL __thiscall cEsp18::SetFreeWork(cEsp18 *this, cEspSeqTbl *pSeq, uint32_t *pR
 // 1.1.0 FO: 0x001F7AF0 | RVA: 0x001F86F0 | VA: 0x005F86F0 | code: same
 // address taken by: EffSetId
 //======================================================================
-void __cdecl Esp18_Trans(cEsp18 *pEsp)
+void Esp18_Trans(cEsp18 *pEsp)
 {
-  uint8_t m_Parts_no_30; // al
-  int Cx_4; // edx
-  double m_Size_base_y_78; // st7
-  int Cy_6; // eax
-  double v5; // st5
-  uint32_t m_Tool_flg_20; // ecx
-  uint8_t v7; // al
-  double v8; // st6
-  double v9; // st7
-  double v10; // rt0
-  double v11; // st6
-  double v12; // st7
-  BOOL v13; // edi
-  int DrawTmpBufAddr; // eax
-  void *v15; // esi
-  double v16; // st6
-  double z_low; // st7
-  double v18; // st7
-  float v19; // esi
-  uint8_t v20; // al
-  double v21; // st3
-  double v22; // st7
-  u8 v23; // di
-  TEX_WK *TexWk; // esi
-  TEXDescriptor *v25; // edi
-  TEXHeader *textureHeader; // eax
-  GXTexFmt format_4; // ecx
-  f32 t; // [esp+4h] [ebp-278h]
-  f32 b; // [esp+8h] [ebp-274h]
-  float r; // [esp+10h] [ebp-26Ch]
-  float n; // [esp+14h] [ebp-268h]
-  float *rad; // [esp+18h] [ebp-264h]
-  cAnm *ppAnm; // [esp+24h] [ebp-258h] BYREF
-  float v34; // [esp+28h] [ebp-254h]
-  float v35; // [esp+2Ch] [ebp-250h]
-  float v36; // [esp+30h] [ebp-24Ch]
-  ESP_ID id[4]; // [esp+34h] [ebp-248h]
-  f32 v38; // [esp+38h] [ebp-244h]
-  f32 v39; // [esp+3Ch] [ebp-240h]
-  f32 v40; // [esp+40h] [ebp-23Ch]
-  GXColor mat_color; // [esp+44h] [ebp-238h]
-  GXColor color; // [esp+48h] [ebp-234h]
-  f32 v43; // [esp+4Ch] [ebp-230h]
-  f32 v44; // [esp+50h] [ebp-22Ch]
-  f32 v45; // [esp+54h] [ebp-228h]
-  f32 v46; // [esp+58h] [ebp-224h]
-  f32 v47; // [esp+5Ch] [ebp-220h]
-  float v48; // [esp+60h] [ebp-21Ch]
-  float v49; // [esp+64h] [ebp-218h]
-  float v50; // [esp+68h] [ebp-214h]
-  int Height_2; // [esp+6Ch] [ebp-210h]
-  float m_Col_a_98; // [esp+70h] [ebp-20Ch]
-  u8 nTexGens[4]; // [esp+74h] [ebp-208h]
-  int width; // [esp+78h] [ebp-204h]
-  f32 v55; // [esp+7Ch] [ebp-200h]
-  GXTexObj v56; // [esp+80h] [ebp-1FCh] BYREF
-  GXTlutObj tlut_obj; // [esp+A0h] [ebp-1DCh] BYREF
-  Vec dst; // [esp+ACh] [ebp-1D0h] BYREF
-  float m[4][4]; // [esp+B8h] [ebp-1C4h] BYREF
-  float v60[3][4]; // [esp+F8h] [ebp-184h] BYREF
-  Mtx xPose; // [esp+128h] [ebp-154h] BYREF
-  float v62[13]; // [esp+158h] [ebp-124h] BYREF
-  float a_4; // [esp+18Ch] [ebp-F0h]
-  float a_8; // [esp+190h] [ebp-ECh]
-  float a_12; // [esp+194h] [ebp-E8h]
-  float v66; // [esp+198h] [ebp-E4h]
-  float v67; // [esp+19Ch] [ebp-E0h]
-  float v68; // [esp+1A0h] [ebp-DCh]
-  float v69; // [esp+1A4h] [ebp-D8h]
-  float v70; // [esp+1A8h] [ebp-D4h]
-  float v71; // [esp+1ACh] [ebp-D0h]
-  float v72; // [esp+1B0h] [ebp-CCh]
-  float v73; // [esp+1B4h] [ebp-C8h]
-  float v74[24]; // [esp+1B8h] [ebp-C4h] BYREF
-  float ab[4][4]; // [esp+218h] [ebp-64h] BYREF
-  GXTexObj v76; // [esp+258h] [ebp-24h] BYREF
+  uint8_t Parts_no;
+  int Cx;
+  double Size_base_y;
+  int Cy;
+  double Height;
+  uint32_t Tool_flg;
+  uint8_t Parts_no2;
+  double v8;
+  double v9;
+  double v10;
+  double v11;
+  double v12;
+  BOOL v13;
+  int DrawTmpBufAddr;
+  void *DrawTmpBufAddr2;
+  double Col_a;
+  double z_low;
+  double v18;
+  float v19;
+  uint8_t Parts_no3;
+  double v21;
+  double v22;
+  u8 nStages;
+  TEX_WK *TexWk;
+  TEXDescriptor *tEXGetRet;
+  TEXHeader *textureHeader;
+  GXTexFmt format;
+  f32 t;
+  f32 b;
+  float r;
+  float n;
+  float *rad;
+  cAnm *ppAnm;
+  float Size_mul;
+  float Size_mul2;
+  float v36;
+  ESP_ID id[4];
+  f32 v38;
+  f32 v39;
+  f32 v40;
+  GXColor mat_color;
+  GXColor color;
+  f32 v43;
+  f32 v44;
+  f32 v45;
+  f32 v46;
+  f32 v47;
+  float v48;
+  float v49;
+  float v50;
+  int Height2;
+  float Col_a2;
+  u8 nTexGens[4];
+  int width;
+  f32 v55;
+  GXTexObj v56;
+  GXTlutObj tlut_obj;
+  Vec dst;
+  float m[4][4];
+  float v60[3][4];
+  Mtx xPose;
+  float v62[13];
+  float a_4;
+  float a_8;
+  float a_12;
+  float v66;
+  float v67;
+  float v68;
+  float v69;
+  float v70;
+  float v71;
+  float v72;
+  float v73;
+  float v74[24];
+  float ab[4][4];
+  GXTexObj v76;
 
   if ( !cEsp::ChannelSet(pEsp) )
     return;
@@ -153,8 +156,8 @@ void __cdecl Esp18_Trans(cEsp18 *pEsp)
   GXSetAlphaCompare((GXCompare)4, 1u, (GXAlphaOp)1, (GXCompare)4, 1u);
   GXSetZMode(1, (GXCompare)3, 0);
   CameraCurrentProjection();
-  m_Parts_no_30 = pEsp->m_Parts_no_30;
-  if ( m_Parts_no_30 > 0xFDu || m_Parts_no_30 < 0xF8u )
+  Parts_no = pEsp->m_Parts_no_30;
+  if ( Parts_no > 0xFDu || Parts_no < 0xF8u )
   {
     rad = pEsp->m_Mat_C4[0];
     if ( (pEsp->m_Tool_flg_20 & 1) != 0 )
@@ -203,42 +206,42 @@ void __cdecl Esp18_Trans(cEsp18 *pEsp)
   GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, (GXCompCnt)1, (GXCompType)4, 0);
   GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_NRM, (GXCompCnt)0, (GXCompType)1, 0);
   GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX0, (GXCompCnt)1, (GXCompType)4, 0);
-  Cx_4 = ppAnm->Cx_4;
-  v34 = pEsp->m_Size_base_x_74 * pEsp->m_Size_mul_7C;
-  m_Size_base_y_78 = pEsp->m_Size_base_y_78;
-  Height_2 = -Cx_4;
-  v35 = m_Size_base_y_78 * pEsp->m_Size_mul_7C;
-  Cy_6 = ppAnm->Cy_6;
-  v50 = (float)-Cx_4;
-  Height_2 = Cy_6;
-  v49 = (float)Cy_6;
+  Cx = ppAnm->Cx_4;
+  Size_mul = pEsp->m_Size_base_x_74 * pEsp->m_Size_mul_7C;
+  Size_base_y = pEsp->m_Size_base_y_78;
+  Height2 = -Cx;
+  Size_mul2 = Size_base_y * pEsp->m_Size_mul_7C;
+  Cy = ppAnm->Cy_6;
+  v50 = (float)-Cx;
+  Height2 = Cy;
+  v49 = (float)Cy;
   if ( 0.0 == v50 )
   {
-    Height_2 = -ppAnm->Width_0;
-    v50 = (double)Height_2 * 0.5;
+    Height2 = -ppAnm->Width_0;
+    v50 = (double)Height2 * 0.5;
   }
   if ( 0.0 == v49 )
   {
-    Height_2 = ppAnm->Height_2;
-    v49 = 0.5 * (double)Height_2;
+    Height2 = ppAnm->Height_2;
+    v49 = 0.5 * (double)Height2;
   }
-  Height_2 = ppAnm->Width_0;
-  v5 = (double)Height_2;
-  Height_2 = ppAnm->Height_2;
-  m_Tool_flg_20 = pEsp->m_Tool_flg_20;
-  v7 = pEsp->m_Parts_no_30;
-  v36 = v50 * v34 / v5;
-  *(float *)&Height_2 = v49 * v35 / (double)Height_2;
-  if ( (m_Tool_flg_20 & 2) == 0 )
+  Height2 = ppAnm->Width_0;
+  Height = (double)Height2;
+  Height2 = ppAnm->Height_2;
+  Tool_flg = pEsp->m_Tool_flg_20;
+  Parts_no2 = pEsp->m_Parts_no_30;
+  v36 = v50 * Size_mul / Height;
+  *(float *)&Height2 = v49 * Size_mul2 / (double)Height2;
+  if ( (Tool_flg & 2) == 0 )
   {
-    if ( v7 > 0xFDu )
+    if ( Parts_no2 > 0xFDu )
       goto LABEL_26;
-    if ( v7 >= 0xF8u && (m_Tool_flg_20 & 4) == 0 )
+    if ( Parts_no2 >= 0xF8u && (Tool_flg & 4) == 0 )
       goto LABEL_27;
-    if ( v7 < 0xF8u )
+    if ( Parts_no2 < 0xF8u )
     {
 LABEL_26:
-      if ( (m_Tool_flg_20 & 4) != 0 )
+      if ( (Tool_flg & 4) != 0 )
       {
 LABEL_27:
         v38 = 0.0;
@@ -268,14 +271,14 @@ LABEL_27:
     v44 = 0.0;
     goto LABEL_29;
   }
-  if ( v7 > 0xFDu )
+  if ( Parts_no2 > 0xFDu )
     goto LABEL_19;
-  if ( v7 >= 0xF8u && (m_Tool_flg_20 & 4) == 0 )
+  if ( Parts_no2 >= 0xF8u && (Tool_flg & 4) == 0 )
     goto LABEL_20;
-  if ( v7 < 0xF8u )
+  if ( Parts_no2 < 0xF8u )
   {
 LABEL_19:
-    if ( (m_Tool_flg_20 & 4) != 0 )
+    if ( (Tool_flg & 4) != 0 )
     {
 LABEL_20:
       v55 = 1.0 + 0.0;
@@ -314,7 +317,7 @@ LABEL_29:
     tmp_0_812 |= 1u;
     LODWORD(dst.z) = esp18_lp_810;
     v10 = v8;
-    v11 = v9 / (double)(unsigned int)esp18_lp_810;
+    v11 = v9 / (double)(uint32_t)esp18_lp_810;
     v12 = v10;
     esp18_div_811 = v11;
   }
@@ -337,36 +340,36 @@ LABEL_29:
       {
         DrawTmpBufAddr = GetDrawTmpBufAddr(1);
       }
-      v15 = (void *)DrawTmpBufAddr;
+      DrawTmpBufAddr2 = (void *)DrawTmpBufAddr;
       *(float *)&width = g_rateHeight * 448.0;
-      m_Col_a_98 = 448.0 * (*(float *)&width - (double)(unsigned int)dwBackBufferHeight) / (*(float *)&width * 2.0);
-      v16 = m_Col_a_98;
-      *(float *)nTexGens = m_Col_a_98;
+      Col_a2 = 448.0 * (*(float *)&width - (double)(uint32_t)dwBackBufferHeight) / (*(float *)&width * 2.0);
+      Col_a = Col_a2;
+      *(float *)nTexGens = Col_a2;
       if ( v13 && v49 == 0.0 )
       {
         if ( !DrawTmpBufAddr )
           return;
-        if ( v16 > 0.0 )
+        if ( Col_a > 0.0 )
         {
-          m_Col_a_98 = 0.0;
-          v16 = (float)0.0;
+          Col_a2 = 0.0;
+          Col_a = 0.0f;
         }
         width = (int)Screen.width;
-        GXSetTexCopySrc(0, 0, width, (int)(2.0 * v16 + Screen.height));
-        LODWORD(dst.z) = (unsigned int)(__int64)Screen.height >> 1;
+        GXSetTexCopySrc(0, 0, width, (int)(2.0 * Col_a + Screen.height));
+        LODWORD(dst.z) = (uint32_t)(int64_t)Screen.height >> 1;
         z_low = (double)SLODWORD(dst.z);
         width = HIWORD(v55) | 0xC00;
-        *(_QWORD *)&dst.y = (__int64)Screen.width;
+        *(uint64_t *)&dst.y = (int64_t)Screen.width;
         GXSetTexCopyDst(LODWORD(dst.y) >> 1, (int)(z_low - *(float *)nTexGens), (GXTexFmt)6, 1);
-        j_j_GXCopyTex(v15, 0, 0);
+        j_j_GXCopyTex(DrawTmpBufAddr2, 0, 0);
         GXPixModeSync_nullsub();
         GXInvalidateTexAll_nullsub();
       }
-      LODWORD(dst.z) = (unsigned int)(__int64)Screen.height >> 1;
+      LODWORD(dst.z) = (uint32_t)(int64_t)Screen.height >> 1;
       v18 = (double)SLODWORD(dst.z);
       width = HIWORD(v55) | 0xC00;
-      *(_QWORD *)&dst.y = (__int64)Screen.width;
-      j_j_GXInitTexObj(&v56, v15, LODWORD(dst.y) >> 1, (int)(v18 - *(float *)nTexGens), (GXTexFmt)6, 8, 0, 0, 0, 0x64);
+      *(uint64_t *)&dst.y = (int64_t)Screen.width;
+      j_j_GXInitTexObj(&v56, DrawTmpBufAddr2, LODWORD(dst.y) >> 1, (int)(v18 - *(float *)nTexGens), (GXTexFmt)6, 8, 0, 0, 0, 0x64);
       GXLoadTexObj(&v56, (GXTexMapID)1);
       qmemcpy(&g_Get_tex_obj, &v56, sizeof(g_Get_tex_obj));
       *(float *)&width = sin(v50);
@@ -375,8 +378,8 @@ LABEL_29:
       v19 = v49;
       dst.z = v49;
       *(float *)&width = *(float *)&width * prm3_814_0 * pEsp->m_Col_a_98 * 0.009999999776482582;
-      v20 = pEsp->m_Parts_no_30;
-      m_Col_a_98 = esp18_mul_rate_815
+      Parts_no3 = pEsp->m_Parts_no_30;
+      Col_a2 = esp18_mul_rate_815
                  * 0.5
                  * esp18_div_811
                  * (double)LODWORD(v49)
@@ -396,8 +399,8 @@ LABEL_29:
       v74[0x17] = 0.0;
       v74[0x11] = 1.0;
       v74[0x16] = 1.0;
-      v74[0] = m_Col_a_98;
-      v74[5] = m_Col_a_98;
+      v74[0] = Col_a2;
+      v74[5] = Col_a2;
       v74[1] = 0.0;
       v74[2] = 0.0;
       v74[3] = 0.0;
@@ -422,7 +425,7 @@ LABEL_29:
       v62[0xA] = 1.0;
       v21 = *(float *)nTexGens;
       *(float *)nTexGens = 448.0 - (v21 + v21);
-      if ( v20 > 0xFDu || v20 < 0xF8u )
+      if ( Parts_no3 > 0xFDu || Parts_no3 < 0xF8u )
       {
         *(float *)nTexGens = *(float *)&width / (448.0 - v21) * e18my_817;
         *(float *)nTexGens = *(float *)nTexGens + 0.5;
@@ -430,7 +433,7 @@ LABEL_29:
         *(float *)nTexGens = v48 * 0.001953125 * e18mx_816;
         *(float *)nTexGens = *(float *)nTexGens + 0.5;
         r = *(float *)nTexGens;
-        *(float *)nTexGens = (double)(unsigned int)dwBackBufferWidth / (double)(unsigned int)dwBackBufferHeight * -0.375;
+        *(float *)nTexGens = (double)(uint32_t)dwBackBufferWidth / (double)(uint32_t)dwBackBufferHeight * -0.375;
         C_MTXLightPerspective(v60, pG->Camera_74.CamPoint_A4.Fovy_1C, 1.3333334, 0.5, *(float *)nTexGens, r, n);
         PSMTXConcat(v60, pEsp->m_Mat_C4, ab);
         GXLoadTexMtxImm(ab[0], 0x1Eu, (GXTexMtxType)0);
@@ -479,28 +482,28 @@ LABEL_29:
       GXSetTexCoordGen2((GXTexCoordID)1, (GXTexGenType)1, (GXTexGenSrc)4, 0x3Cu);
       GXSetIndTexOrder((GXIndTexStageID)0, (GXTexCoordID)1, (GXTexMapID)0);
       GXSetIndTexCoordScale_nullsub((GXIndTexStageID)0, (GXIndTexScale)0, (GXIndTexScale)0);
-      m_Col_a_98 = pEsp->m_Col_a_98;
-      *(_DWORD *)nTexGens = 2;
-      if ( m_Col_a_98 <= 16.0 )
+      Col_a2 = pEsp->m_Col_a_98;
+      *(uint32_t *)nTexGens = 2;
+      if ( Col_a2 <= 16.0 )
       {
-        m_Col_a_98 = m_Col_a_98 - 4.0;
+        Col_a2 = Col_a2 - 4.0;
         v22 = 0.0;
-        if ( m_Col_a_98 >= 0.0 )
-          v22 = m_Col_a_98 * 21.25;
+        if ( Col_a2 >= 0.0 )
+          v22 = Col_a2 * 21.25;
       }
       else
       {
         v22 = 255.0;
       }
-      m_Col_a_98 = v22;
+      Col_a2 = v22;
       LODWORD(dst.z) = (int)pEsp->m_Col_r_8C;
       mat_color.r = LOBYTE(dst.z);
       LODWORD(dst.z) = (int)pEsp->m_Col_g_90;
       mat_color.g = LOBYTE(dst.z);
       LODWORD(dst.z) = (int)pEsp->m_Col_b_94;
       mat_color.b = LOBYTE(dst.z);
-      dst.z = 1.0 / (double)(unsigned int)(LODWORD(v19) + 2);
-      LODWORD(dst.z) = (int)(dst.z * m_Col_a_98);
+      dst.z = 1.0 / (double)(uint32_t)(LODWORD(v19) + 2);
+      LODWORD(dst.z) = (int)(dst.z * Col_a2);
       mat_color.a = LOBYTE(dst.z);
       GXSetChanMatColor((GXChannelID)4, mat_color);
       GXSetTevOrder((GXTevStageID)0, (GXTexCoordID)0, (GXTexMapID)1, (GXChannelID)4);
@@ -514,7 +517,7 @@ LABEL_29:
       GXSetTevAlphaIn_nullsub((GXTevStageID)0, (GXTevAlphaArg)7, (GXTevAlphaArg)7, (GXTevAlphaArg)7, (GXTevAlphaArg)5);
       GXSetTevAlphaOp((GXTevStageID)0, (GXTevOp)0, (GXTevBias)0, (GXTevScale)0, 1u, (GXTevRegID)0);
       id[0] = pEsp->m_Tex_id_16;
-      v23 = 1;
+      nStages = 1;
       TexWk = EspGetTexWk(id[0], 1);
       if ( TexWk )
       {
@@ -524,26 +527,26 @@ LABEL_29:
         }
         else
         {
-          v25 = TEXGet((TEXPalette *)TexWk->Tpl_addr_48, pEsp->m_Ptn_no_BC);
-          textureHeader = v25->textureHeader;
-          format_4 = v25->textureHeader->format_4;
-          if ( format_4 == 8 || format_4 == 9 )
+          tEXGetRet = TEXGet((TEXPalette *)TexWk->Tpl_addr_48, pEsp->m_Ptn_no_BC);
+          textureHeader = tEXGetRet->textureHeader;
+          format = tEXGetRet->textureHeader->format_4;
+          if ( format == 8 || format == 9 )
           {
             GXInitTexObjCI(
               &v76,
               textureHeader->imgdata_8,
               textureHeader->w_2,
               textureHeader->h_0,
-              format_4,
+              format,
               (GXTexWrapMode)0,
               (GXTexWrapMode)0,
               0,
               1u);
             GXInitTlutObj_nullsub(
               &tlut_obj,
-              v25->CLUTHeader->data,
-              v25->CLUTHeader->format,
-              v25->CLUTHeader->numEntries);
+              tEXGetRet->CLUTHeader->data,
+              tEXGetRet->CLUTHeader->format,
+              tEXGetRet->CLUTHeader->numEntries);
             GXLoadTlut_nullsub(&tlut_obj, 1u);
           }
           else
@@ -553,7 +556,7 @@ LABEL_29:
               textureHeader->imgdata_8,
               textureHeader->w_2,
               textureHeader->h_0,
-              format_4,
+              format,
               (GXTexWrapMode)0,
               (GXTexWrapMode)0,
               0);
@@ -579,27 +582,27 @@ LABEL_29:
             GXSetTevAlphaOp((GXTevStageID)1, (GXTevOp)0, (GXTevBias)0, (GXTevScale)2, 1u, (GXTevRegID)0);
           else
             GXSetTevAlphaOp((GXTevStageID)1, (GXTevOp)0, (GXTevBias)0, (GXTevScale)0, 1u, (GXTevRegID)0);
-          v23 = 2;
-          *(_DWORD *)nTexGens = 3;
+          nStages = 2;
+          *(uint32_t *)nTexGens = 3;
         }
       }
-      GXSetNumTevStages(v23);
+      GXSetNumTevStages(nStages);
       GXSetNumTexGens(nTexGens[0]);
       GXBegin(GX_TRIANGLEFAN, GX_VTXFMT0, 4u);
-      *(float *)nTexGens = *(float *)&width + *(float *)&Height_2;
-      m_Col_a_98 = v48 + v36;
-      GXPosition3f32(m_Col_a_98, *(float *)nTexGens, 1.0);
+      *(float *)nTexGens = *(float *)&width + *(float *)&Height2;
+      Col_a2 = v48 + v36;
+      GXPosition3f32(Col_a2, *(float *)nTexGens, 1.0);
       GXNormal3s8(0, 1, 0);
       GXTexCoord2f32(v38, v40);
-      v48 = v36 + v34 + v48;
+      v48 = v36 + Size_mul + v48;
       GXPosition3f32(v48, *(float *)nTexGens, 1.0);
       GXNormal3s8(0, 1, 0);
       GXTexCoord2f32(v47, v45);
-      *(float *)&width = *(float *)&Height_2 - v35 + *(float *)&width;
+      *(float *)&width = *(float *)&Height2 - Size_mul2 + *(float *)&width;
       GXPosition3f32(v48, *(float *)&width, 1.0);
       GXNormal3s8(0, 1, 0);
       GXTexCoord2f32(v39, v43);
-      GXPosition3f32(m_Col_a_98, *(float *)&width, 1.0);
+      GXPosition3f32(Col_a2, *(float *)&width, 1.0);
       GXNormal3s8(0, 1, 0);
       GXTexCoord2f32(v44, v46);
       GXEnd((pEsp->m_Tool_flg_20 & 0x40 | 0x280) >> 6);
@@ -611,7 +614,7 @@ LABEL_29:
       cLightMgr::setFog(&LightMgr);
       LODWORD(dst.z) = esp18_lp_810;
       ++LODWORD(v49);
-      v50 = 6.283185482025146 / (double)(unsigned int)esp18_lp_810 + v50;
+      v50 = 6.283185482025146 / (double)(uint32_t)esp18_lp_810 + v50;
       if ( LODWORD(v49) >= esp18_lp_810 )
         break;
       v12 = 0.0;
@@ -620,17 +623,6 @@ LABEL_29:
 }
 // 1F8A9C: conditional instruction was optimized away because al.1<FEu
 // 1F8B50: conditional instruction was optimized away because al.1<FEu
-// 802A88: using guessed type float e18mx_816;
-// 802A8C: using guessed type float e18my_817;
-// 802A90: using guessed type float esp18_mul_rate_815;
-// 802A94: using guessed type float prm3_814_0;
-// 802A98: using guessed type float prm2_813_0;
-// 802A9C: using guessed type int esp18_lp_810;
-// 857FE0: using guessed type float esp18_div_811;
-// 857FE4: using guessed type int tmp_0_812;
-// CBDD3C: using guessed type float g_rateHeight;
-// CED9F0: using guessed type int dwBackBufferWidth;
-// CEDA98: using guessed type int dwBackBufferHeight;
 
 //======================================================================
 // Esp18_Create
@@ -638,18 +630,18 @@ LABEL_29:
 // 1.1.0 FO: 0x001F9230 | RVA: 0x001F9E30 | VA: 0x005F9E30 | code: same
 // address taken by: EffSetId
 //======================================================================
-cEsp *__cdecl Esp18_Create()
+cEsp *Esp18_Create()
 {
-  cEsp *v0; // eax
-  cEsp *v1; // esi
+  cEsp *esp;
+  cEsp *esp2;
 
-  v0 = cEsp::operator_new();
-  v1 = v0;
-  if ( !v0 )
+  esp = cEsp::operator_new();
+  esp2 = esp;
+  if ( !esp )
     return 0;
-  cEsp::cEsp(v0);
-  v1->__vftable = &cEsp18::`vftable';
-  return v1;
+  cEsp::cEsp(esp);
+  esp2->__vftable = &cEsp18::`vftable';
+  return esp2;
 }
 
 //======================================================================
@@ -658,8 +650,9 @@ cEsp *__cdecl Esp18_Create()
 // 1.1.0 FO: 0x001F9270 | RVA: 0x001F9E70 | VA: 0x005F9E70 | code: same
 // GameCube name: cEsp18::~cEsp18
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEsp18 *__thiscall cEsp18::cEsp18_dtor(cEsp18 *this, char a2)
+cEsp18 *cEsp18::cEsp18_dtor(cEsp18 *this, char a2)
 {
   cEsp::cEsp_dtor_0(this);
   if ( (a2 & 1) != 0 )
@@ -672,8 +665,9 @@ cEsp18 *__thiscall cEsp18::cEsp18_dtor(cEsp18 *this, char a2)
 // FO: 0x001F9170 | RVA: 0x001F9D70 | VA: 0x005F9D70 | address: VERIFIED
 // 1.1.0 FO: 0x001F92A0 | RVA: 0x001F9EA0 | VA: 0x005F9EA0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-ESP18_WK *__thiscall cEsp18::GetpFreeWork(cEsp18 *this)
+ESP18_WK *cEsp18::GetpFreeWork(cEsp18 *this)
 {
   return &this->m_Free;
 }
@@ -689,6 +683,4 @@ void dynInit_flt_857FE8_plusPi_6FD1F0()
 {
   flt_857FE8 = flt_802AA4 + 3.141592741012573;
 }
-// 802AA4: using guessed type float flt_802AA4;
-// 857FE8: using guessed type float flt_857FE8;
 

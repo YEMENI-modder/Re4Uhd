@@ -14,12 +14,11 @@ int g_pDrawTmpBuffer; // weak | EXE VA 0x00C6A838 (1.1.0: 0x00C6E0B8) VERIFIED
 // 1.1.0 FO: 0x002E0C50 | RVA: 0x002E1850 | VA: 0x006E1850 | code: same
 // called by: Render, Render_done, after_render_proc
 //======================================================================
-int __cdecl SetDrawTmpBufType(int a1)
+int SetDrawTmpBufType(int a1)
 {
   g_Type = a1;
   return a1;
 }
-// 86E0B4: using guessed type int g_Type;
 
 //======================================================================
 // GetDrawTmpBufType
@@ -31,7 +30,6 @@ int GetDrawTmpBufType()
 {
   return g_Type;
 }
-// 86E0B4: using guessed type int g_Type;
 
 //======================================================================
 // AllocDrawTmpBuf
@@ -45,9 +43,6 @@ int AllocDrawTmpBuf()
   g_Type = 0;
   return DRTEMP_ADDR;
 }
-// 865CB4: using guessed type int DRTEMP_ADDR;
-// 86E0B4: using guessed type int g_Type;
-// 86E0B8: using guessed type int g_pDrawTmpBuffer;
 
 //======================================================================
 // GetDrawTmpBufAddr
@@ -55,13 +50,11 @@ int AllocDrawTmpBuf()
 // 1.1.0 FO: 0x002E0C90 | RVA: 0x002E1890 | VA: 0x006E1890 | code: same
 // called by: Esp08_TransShimmer, Esp0f_Trans, Esp18_Trans, EspCommonTransNega, EspCommonTransShimmer, Espgen42_TransSub, Espgen45_TransSub, Filter01Render (+12 more)
 //======================================================================
-int __cdecl GetDrawTmpBufAddr(int a1)
+int GetDrawTmpBufAddr(int a1)
 {
   g_Type = a1;
   return g_pDrawTmpBuffer;
 }
-// 86E0B4: using guessed type int g_Type;
-// 86E0B8: using guessed type int g_pDrawTmpBuffer;
 
 //======================================================================
 // sub_2E0F70
@@ -69,8 +62,9 @@ int __cdecl GetDrawTmpBufAddr(int a1)
 // 1.1.0 FO: 0x002E0CB0 | RVA: 0x002E18B0 | VA: 0x006E18B0 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall sub_2E0F70(_BYTE *this)
+int sub_2E0F70(uint8_t *this)
 {
   return *(this + 4) & 1;
 }
@@ -81,8 +75,9 @@ int __thiscall sub_2E0F70(_BYTE *this)
 // 1.1.0 FO: 0x002E0CC0 | RVA: 0x002E18C0 | VA: 0x006E18C0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall compare_2E0F80(unsigned __int8 *this)
+int compare_2E0F80(uint8_t *this)
 {
   return (*(this + 4) >> 1) & 1;
 }
@@ -93,8 +88,9 @@ int __thiscall compare_2E0F80(unsigned __int8 *this)
 // 1.1.0 FO: 0x002E0CD0 | RVA: 0x002E18D0 | VA: 0x006E18D0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall field_get_2_2E0F90(_DWORD *this)
+int field_get_2_2E0F90(uint32_t *this)
 {
   return *(this + 2);
 }
@@ -105,8 +101,9 @@ int __thiscall field_get_2_2E0F90(_DWORD *this)
 // 1.1.0 FO: 0x002E0CE0 | RVA: 0x002E18E0 | VA: 0x006E18E0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-double __thiscall field_get_3_2E0FA0(float *this)
+double field_get_3_2E0FA0(float *this)
 {
   return *(this + 3);
 }
@@ -116,8 +113,9 @@ double __thiscall field_get_3_2E0FA0(float *this)
 // FO: 0x002E0390 | RVA: 0x002E0F90 | VA: 0x006E0F90 | address: VERIFIED
 // 1.1.0 FO: 0x002E0CF0 | RVA: 0x002E18F0 | VA: 0x006E18F0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-char __thiscall get_bool_this_12C_2E18F0(_BYTE *this)
+char get_bool_this_12C_2E18F0(uint8_t *this)
 {
   return *(this + 0x12C);
 }
@@ -127,10 +125,11 @@ char __thiscall get_bool_this_12C_2E18F0(_BYTE *this)
 // FO: 0x002E03A0 | RVA: 0x002E0FA0 | VA: 0x006E0FA0 | address: VERIFIED
 // 1.1.0 FO: 0x002E0D00 | RVA: 0x002E1900 | VA: 0x006E1900 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall DName::isNoTE(DName *this)
+int DName::isNoTE(DName *this)
 {
-  return (*((_DWORD *)this + 1) >> 0xC) & 1;
+  return (*((uint32_t *)this + 1) >> 0xC) & 1;
 }
 
 //======================================================================
@@ -139,8 +138,9 @@ int __thiscall DName::isNoTE(DName *this)
 // 1.1.0 FO: 0x002E0D10 | RVA: 0x002E1910 | VA: 0x006E1910 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall field_set_0_2E0FD0(_DWORD *this, int a2)
+uint32_t *field_set_0_2E0FD0(uint32_t *this, int a2)
 {
   *this = a2;
   return this;
@@ -152,8 +152,9 @@ _DWORD *__thiscall field_set_0_2E0FD0(_DWORD *this, int a2)
 // 1.1.0 FO: 0x002E0D30 | RVA: 0x002E1930 | VA: 0x006E1930 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall iterator_inc_2E0FF0(_DWORD *this, int a2)
+uint32_t *iterator_inc_2E0FF0(uint32_t *this, int a2)
 {
   ++*this;
   return this;
@@ -165,10 +166,11 @@ _DWORD *__thiscall iterator_inc_2E0FF0(_DWORD *this, int a2)
 // 1.1.0 FO: 0x002E0D40 | RVA: 0x002E1940 | VA: 0x006E1940 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall field_get_0_2E1000(void *this)
+int field_get_0_2E1000(void *this)
 {
-  return *(_DWORD *)this;
+  return *(uint32_t *)this;
 }
 
 //======================================================================
@@ -202,11 +204,12 @@ int __thiscall sub_2E1010(int *this)
 // 1.1.0 FO: 0x002E0DD0 | RVA: 0x002E19D0 | VA: 0x006E19D0 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall sub_2E1090(int *this)
+int sub_2E1090(int *this)
 {
-  int v1; // eax
-  _DWORD v3[10]; // [esp+0h] [ebp-2Ch]
+  int v1;
+  uint32_t v3[10];
 
   v1 = *this;
   v3[0] = 0x1E;
@@ -228,8 +231,9 @@ int __thiscall sub_2E1090(int *this)
 // 1.1.0 FO: 0x002E0E60 | RVA: 0x002E1A60 | VA: 0x006E1A60 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall field_set_0_2E1120(_DWORD *this, int a2)
+uint32_t *field_set_0_2E1120(uint32_t *this, int a2)
 {
   *this = a2;
   return this;
@@ -241,8 +245,9 @@ _DWORD *__thiscall field_set_0_2E1120(_DWORD *this, int a2)
 // 1.1.0 FO: 0x002E0E80 | RVA: 0x002E1A80 | VA: 0x006E1A80 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall iterator_inc_2E1140(_DWORD *this, int a2)
+uint32_t *iterator_inc_2E1140(uint32_t *this, int a2)
 {
   ++*this;
   return this;
@@ -254,11 +259,12 @@ _DWORD *__thiscall iterator_inc_2E1140(_DWORD *this, int a2)
 // 1.1.0 FO: 0x002E0E90 | RVA: 0x002E1A90 | VA: 0x006E1A90 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall sub_2E1150(int *this)
+int sub_2E1150(int *this)
 {
-  int v1; // eax
-  _DWORD v3[8]; // [esp+0h] [ebp-24h]
+  int v1;
+  uint32_t v3[8];
 
   v1 = *this;
   v3[0] = 0;
@@ -278,8 +284,9 @@ int __thiscall sub_2E1150(int *this)
 // 1.1.0 FO: 0x002E0F10 | RVA: 0x002E1B10 | VA: 0x006E1B10 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall field_set_0_2E11D0(_DWORD *this, int a2)
+uint32_t *field_set_0_2E11D0(uint32_t *this, int a2)
 {
   *this = a2;
   return this;
@@ -291,8 +298,9 @@ _DWORD *__thiscall field_set_0_2E11D0(_DWORD *this, int a2)
 // 1.1.0 FO: 0x002E0F30 | RVA: 0x002E1B30 | VA: 0x006E1B30 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall iterator_inc_2E11F0(_DWORD *this, int a2)
+uint32_t *iterator_inc_2E11F0(uint32_t *this, int a2)
 {
   ++*this;
   return this;
@@ -304,11 +312,12 @@ _DWORD *__thiscall iterator_inc_2E11F0(_DWORD *this, int a2)
 // 1.1.0 FO: 0x002E0F40 | RVA: 0x002E1B40 | VA: 0x006E1B40 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall sub_2E1200(int *this)
+int sub_2E1200(int *this)
 {
-  int v1; // eax
-  _DWORD v3[4]; // [esp+0h] [ebp-14h]
+  int v1;
+  uint32_t v3[4];
 
   v1 = *this;
   v3[0] = 0;
@@ -324,11 +333,12 @@ int __thiscall sub_2E1200(int *this)
 // 1.1.0 FO: 0x002E0F90 | RVA: 0x002E1B90 | VA: 0x006E1B90 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall sub_2E1250(int *this)
+int sub_2E1250(int *this)
 {
-  int v1; // eax
-  _DWORD v3[4]; // [esp+0h] [ebp-14h]
+  int v1;
+  uint32_t v3[4];
 
   v1 = *this;
   v3[0] = 0xC;
@@ -344,11 +354,12 @@ int __thiscall sub_2E1250(int *this)
 // 1.1.0 FO: 0x002E0FE0 | RVA: 0x002E1BE0 | VA: 0x006E1BE0 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall sub_2E12A0(int *this)
+int sub_2E12A0(int *this)
 {
-  int v1; // eax
-  _DWORD v3[4]; // [esp+0h] [ebp-14h]
+  int v1;
+  uint32_t v3[4];
 
   v1 = *this;
   v3[0] = 0x1C;
@@ -364,10 +375,11 @@ int __thiscall sub_2E12A0(int *this)
 // 1.1.0 FO: 0x002E1030 | RVA: 0x002E1C30 | VA: 0x006E1C30 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall copy1Fields_2E12F0(_DWORD *this, int a2)
+uint32_t *copy1Fields_2E12F0(uint32_t *this, int a2)
 {
-  _DWORD *result; // eax
+  uint32_t *result;
 
   result = this;
   *this = a2;
@@ -380,8 +392,9 @@ _DWORD *__thiscall copy1Fields_2E12F0(_DWORD *this, int a2)
 // 1.1.0 FO: 0x002E1050 | RVA: 0x002E1C50 | VA: 0x006E1C50 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall iterator_inc_2E1310(_DWORD *this, int a2)
+uint32_t *iterator_inc_2E1310(uint32_t *this, int a2)
 {
   ++*this;
   return this;
@@ -393,11 +406,12 @@ _DWORD *__thiscall iterator_inc_2E1310(_DWORD *this, int a2)
 // 1.1.0 FO: 0x002E1060 | RVA: 0x002E1C60 | VA: 0x006E1C60 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall sub_2E1320(int *this)
+int sub_2E1320(int *this)
 {
-  int v1; // eax
-  _DWORD v3[3]; // [esp+0h] [ebp-10h]
+  int v1;
+  uint32_t v3[3];
 
   v1 = *this;
   v3[0] = 1;
@@ -412,11 +426,12 @@ int __thiscall sub_2E1320(int *this)
 // 1.1.0 FO: 0x002E10B0 | RVA: 0x002E1CB0 | VA: 0x006E1CB0 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall sub_2E1370(int *this)
+int sub_2E1370(int *this)
 {
-  int v1; // eax
-  _DWORD v3[3]; // [esp+0h] [ebp-10h]
+  int v1;
+  uint32_t v3[3];
 
   v1 = *this;
   v3[0] = 2;
@@ -431,11 +446,12 @@ int __thiscall sub_2E1370(int *this)
 // 1.1.0 FO: 0x002E1100 | RVA: 0x002E1D00 | VA: 0x006E1D00 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall sub_2E13C0(int *this)
+int sub_2E13C0(int *this)
 {
-  int v1; // eax
-  _DWORD v3[3]; // [esp+0h] [ebp-10h]
+  int v1;
+  uint32_t v3[3];
 
   v1 = *this;
   v3[0] = 3;
@@ -450,11 +466,12 @@ int __thiscall sub_2E13C0(int *this)
 // 1.1.0 FO: 0x002E1150 | RVA: 0x002E1D50 | VA: 0x006E1D50 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall sub_2E1410(int *this)
+int sub_2E1410(int *this)
 {
-  int v1; // eax
-  _DWORD v3[3]; // [esp+0h] [ebp-10h]
+  int v1;
+  uint32_t v3[3];
 
   v1 = *this;
   v3[0] = 1;
@@ -469,8 +486,9 @@ int __thiscall sub_2E1410(int *this)
 // 1.1.0 FO: 0x002E11A0 | RVA: 0x002E1DA0 | VA: 0x006E1DA0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall field_set_0_2E1460(_DWORD *this, int a2)
+uint32_t *field_set_0_2E1460(uint32_t *this, int a2)
 {
   *this = a2;
   return this;
@@ -482,8 +500,9 @@ _DWORD *__thiscall field_set_0_2E1460(_DWORD *this, int a2)
 // 1.1.0 FO: 0x002E11C0 | RVA: 0x002E1DC0 | VA: 0x006E1DC0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall iterator_inc_2E1480(_DWORD *this, int a2)
+uint32_t *iterator_inc_2E1480(uint32_t *this, int a2)
 {
   ++*this;
   return this;
@@ -495,9 +514,10 @@ _DWORD *__thiscall iterator_inc_2E1480(_DWORD *this, int a2)
 // 1.1.0 FO: 0x002E11D0 | RVA: 0x002E1DD0 | VA: 0x006E1DD0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall field_get_0_2E1490(void *this)
+int field_get_0_2E1490(void *this)
 {
-  return *(_DWORD *)this;
+  return *(uint32_t *)this;
 }
 

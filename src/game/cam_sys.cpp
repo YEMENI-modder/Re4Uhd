@@ -10,43 +10,43 @@
 // 1.1.0 FO: 0x0019D8C0 | RVA: 0x0019E4C0 | VA: 0x0059E4C0 | code: same
 // called by: CameraBinocular::CameraBinocular, CameraBinocular::move, CameraCamposDistance, CameraCamposRot, CameraDolly, CameraMotion::move, CameraRotAxisPosRad, CameraSetWithUp (+66 more)
 //======================================================================
-void __cdecl CameraSetOrientationUp(CAMERA *pCam)
+void CameraSetOrientationUp(CAMERA *pCam)
 {
-  Vec *p_Look_D0; // ebx
-  Vec *p_Right_DC; // edi
+  Vec *p_Look;
+  Vec *p_Right;
 
-  p_Look_D0 = &pCam->Look_D0;
+  p_Look = &pCam->Look_D0;
   PSVECSubtract(&pCam->CamPoint_A4.Campos_0, &pCam->CamPoint_A4.Target_C, &pCam->Look_D0);
   if ( 0.0 == pCam->Look_D0.x && 0.0 == pCam->Look_D0.y && 0.0 == pCam->Look_D0.z )
   {
     pCam->Look_D0.z = 0.0;
     pCam->Look_D0.y = 0.0;
-    p_Look_D0->x = 0.0;
+    p_Look->x = 0.0;
   }
   else
   {
-    PSVECNormalize(p_Look_D0, p_Look_D0);
+    PSVECNormalize(p_Look, p_Look);
   }
-  p_Right_DC = &pCam->Right_DC;
-  PSVECCrossProduct(&pCam->Up_C4, p_Look_D0, &pCam->Right_DC);
+  p_Right = &pCam->Right_DC;
+  PSVECCrossProduct(&pCam->Up_C4, p_Look, &pCam->Right_DC);
   if ( 0.0 == pCam->Right_DC.x && 0.0 == pCam->Right_DC.y && 0.0 == pCam->Right_DC.z )
   {
     pCam->Right_DC.z = 0.0;
     pCam->Right_DC.y = 0.0;
-    p_Right_DC->x = 0.0;
+    p_Right->x = 0.0;
   }
   else
   {
     PSVECNormalize(&pCam->Right_DC, &pCam->Right_DC);
   }
-  PSVECCrossProduct(p_Look_D0, &pCam->Right_DC, &pCam->Up_C4);
-  pCam->mat_0[0][0] = p_Right_DC->x;
+  PSVECCrossProduct(p_Look, &pCam->Right_DC, &pCam->Up_C4);
+  pCam->mat_0[0][0] = p_Right->x;
   pCam->mat_0[1][0] = pCam->Right_DC.y;
   pCam->mat_0[2][0] = pCam->Right_DC.z;
   pCam->mat_0[0][1] = pCam->Up_C4.x;
   pCam->mat_0[1][1] = pCam->Up_C4.y;
   pCam->mat_0[2][1] = pCam->Up_C4.z;
-  pCam->mat_0[0][2] = p_Look_D0->x;
+  pCam->mat_0[0][2] = p_Look->x;
   pCam->mat_0[1][2] = pCam->Look_D0.y;
   pCam->mat_0[2][2] = pCam->Look_D0.z;
   pCam->mat_0[0][3] = pCam->CamPoint_A4.Campos_0.x;
@@ -60,23 +60,23 @@ void __cdecl CameraSetOrientationUp(CAMERA *pCam)
 // 1.1.0 FO: 0x0019DA60 | RVA: 0x0019E660 | VA: 0x0059E660 | code: same
 // called by: CameraAttachedToMotion::move, CameraControl::Move, CameraControl::r0_Fix, CameraGameInit, CameraMotion::getLastFrame, CameraMotion::move, CameraSetCutData, CameraSetWithRoll (+8 more)
 //======================================================================
-void __cdecl CameraSetOrientationRoll(CAMERA *pCam)
+void CameraSetOrientationRoll(CAMERA *pCam)
 {
-  double v1; // st7
-  float x; // edx
-  float y; // eax
-  float z; // ecx
-  double v5; // st7
-  float v6; // edx
-  float v7; // eax
-  float v8; // ecx
-  float v9; // edx
-  float v10; // eax
-  float v11; // ecx
-  Vec b; // [esp+Ch] [ebp-58h] BYREF
-  Vec a; // [esp+18h] [ebp-4Ch] BYREF
-  Vec axb; // [esp+24h] [ebp-40h] BYREF
-  float m[3][4]; // [esp+30h] [ebp-34h] BYREF
+  double v1;
+  float x;
+  float y;
+  float z;
+  double Campos_z;
+  float v6;
+  float v7;
+  float v8;
+  float v9;
+  float v10;
+  float v11;
+  Vec b;
+  Vec a;
+  Vec axb;
+  float m[3][4];
 
   a.x = 0.0;
   a.y = 1.0;
@@ -149,10 +149,10 @@ void __cdecl CameraSetOrientationRoll(CAMERA *pCam)
   pCam->mat_0[2][2] = b.z;
   pCam->mat_0[0][3] = pCam->CamPoint_A4.Campos_0.x;
   pCam->mat_0[1][3] = pCam->CamPoint_A4.Campos_0.y;
-  v5 = pCam->CamPoint_A4.Campos_0.z;
+  Campos_z = pCam->CamPoint_A4.Campos_0.z;
   pCam->Up_C4.x = x;
   v6 = b.x;
-  pCam->mat_0[2][3] = v5;
+  pCam->mat_0[2][3] = Campos_z;
   pCam->Up_C4.y = y;
   v7 = b.y;
   pCam->Up_C4.z = z;
@@ -174,21 +174,21 @@ void __cdecl CameraSetOrientationRoll(CAMERA *pCam)
 // 1.1.0 FO: 0x0019DD80 | RVA: 0x0019E980 | VA: 0x0059E980 | code: same
 // called by: CameraGetRoll, CameraScope::move
 //======================================================================
-void __cdecl CameraSetOrientationZeroRoll(CAMERA *pCam)
+void CameraSetOrientationZeroRoll(CAMERA *pCam)
 {
-  double v1; // st7
-  float x; // eax
-  float y; // ecx
-  float z; // edx
-  double v5; // st7
-  float v6; // eax
-  float v7; // ecx
-  float v8; // eax
-  float v9; // ecx
-  float v10; // edx
-  Vec b; // [esp+4h] [ebp-28h] BYREF
-  Vec a; // [esp+10h] [ebp-1Ch] BYREF
-  Vec axb; // [esp+1Ch] [ebp-10h] BYREF
+  double v1;
+  float x;
+  float y;
+  float z;
+  double Campos_z;
+  float v6;
+  float v7;
+  float v8;
+  float v9;
+  float v10;
+  Vec b;
+  Vec a;
+  Vec axb;
 
   a.x = 0.0;
   a.y = 1.0;
@@ -258,10 +258,10 @@ void __cdecl CameraSetOrientationZeroRoll(CAMERA *pCam)
   pCam->mat_0[2][2] = b.z;
   pCam->mat_0[0][3] = pCam->CamPoint_A4.Campos_0.x;
   pCam->mat_0[1][3] = pCam->CamPoint_A4.Campos_0.y;
-  v5 = pCam->CamPoint_A4.Campos_0.z;
+  Campos_z = pCam->CamPoint_A4.Campos_0.z;
   pCam->Up_C4.x = x;
   v6 = b.x;
-  pCam->mat_0[2][3] = v5;
+  pCam->mat_0[2][3] = Campos_z;
   pCam->Up_C4.y = y;
   v7 = b.y;
   pCam->Look_D0.x = v6;
@@ -282,11 +282,11 @@ void __cdecl CameraSetOrientationZeroRoll(CAMERA *pCam)
 // 1.1.0 FO: 0x0019E050 | RVA: 0x0019EC50 | VA: 0x0059EC50 | code: same
 // called by: CameraCamposRot, CameraRotAxisPosRad, CameraTargetRot
 //======================================================================
-float __cdecl CameraGetRoll(CAMERA *pCam)
+float CameraGetRoll(CAMERA *pCam)
 {
-  CAMERA src; // [esp+8h] [ebp-138h] BYREF
-  Vec dst; // [esp+100h] [ebp-40h] BYREF
-  float inv[3][4]; // [esp+10Ch] [ebp-34h] BYREF
+  CAMERA src;
+  Vec dst;
+  float inv[3][4];
 
   dst.x = 1.0;
   dst.y = 0.0;
@@ -305,9 +305,9 @@ float __cdecl CameraGetRoll(CAMERA *pCam)
 // 1.1.0 FO: 0x0019E110 | RVA: 0x0019ED10 | VA: 0x0059ED10 | code: same
 // called by: nobody found
 //======================================================================
-float __cdecl CameraGetYawXZ(CAMERA *pCam)
+float CameraGetYawXZ(CAMERA *pCam)
 {
-  Vec look; // [esp+4h] [ebp-10h] BYREF
+  Vec look;
 
   CameraGetLookVec(pCam, &look);
   return atan2f(look.z, look.x);
@@ -319,9 +319,9 @@ float __cdecl CameraGetYawXZ(CAMERA *pCam)
 // 1.1.0 FO: 0x0019E160 | RVA: 0x0019ED60 | VA: 0x0059ED60 | code: same
 // called by: CameraBinocular::move, ItemExamine::move
 //======================================================================
-void __cdecl CameraRotAxisPosRad(CAMERA *pCam, Vec *vec, Vec *pos, float rad)
+void CameraRotAxisPosRad(CAMERA *pCam, Vec *vec, Vec *pos, float rad)
 {
-  Mtx m; // [esp+8h] [ebp-34h] BYREF
+  Mtx m;
 
   MtxRotAxisPosRad(m, vec, pos, rad);
   PSMTXMultVec(m, &pCam->CamPoint_A4.Target_C, &pCam->CamPoint_A4.Target_C);
@@ -337,38 +337,38 @@ void __cdecl CameraRotAxisPosRad(CAMERA *pCam, Vec *vec, Vec *pos, float rad)
 // 1.1.0 FO: 0x0019E210 | RVA: 0x0019EE10 | VA: 0x0059EE10 | code: same
 // called by: CameraBinocular::move
 //======================================================================
-void __cdecl CameraTargetRot(CAMERA *pCam, uint8_t axis, float rad)
+void CameraTargetRot(CAMERA *pCam, uint8_t axis, float rad)
 {
-  double v3; // st7
-  Vec v4; // [esp+Ch] [ebp-40h] BYREF
-  float m[3][4]; // [esp+18h] [ebp-34h] BYREF
+  double v3;
+  Vec vec2;
+  float m[3][4];
 
   switch ( axis )
   {
     case 'X':
     case 'x':
-      v4.x = pCam->mat_0[0][0];
-      v4.y = pCam->mat_0[1][0];
+      vec2.x = pCam->mat_0[0][0];
+      vec2.y = pCam->mat_0[1][0];
       v3 = pCam->mat_0[2][0];
       goto LABEL_5;
     case 'Y':
     case 'y':
-      v4.x = pCam->mat_0[0][1];
-      v4.y = pCam->mat_0[1][1];
+      vec2.x = pCam->mat_0[0][1];
+      vec2.y = pCam->mat_0[1][1];
       v3 = pCam->mat_0[2][1];
       goto LABEL_5;
     case 'Z':
     case 'z':
-      v4.x = pCam->mat_0[0][2];
-      v4.y = pCam->mat_0[1][2];
+      vec2.x = pCam->mat_0[0][2];
+      vec2.y = pCam->mat_0[1][2];
       v3 = pCam->mat_0[2][2];
 LABEL_5:
-      v4.z = v3;
+      vec2.z = v3;
       break;
     default:
       break;
   }
-  MtxRotAxisPosRad(m, &v4, &pCam->CamPoint_A4.Campos_0, rad);
+  MtxRotAxisPosRad(m, &vec2, &pCam->CamPoint_A4.Campos_0, rad);
   PSMTXMultVec(m, &pCam->CamPoint_A4.Target_C, &pCam->CamPoint_A4.Target_C);
   PSMTXMultVec(m, &pCam->CamPoint_A4.Campos_0, &pCam->CamPoint_A4.Campos_0);
   PSMTXMultVecSR(m, &pCam->Up_C4, &pCam->Up_C4);
@@ -382,38 +382,38 @@ LABEL_5:
 // 1.1.0 FO: 0x0019E360 | RVA: 0x0019EF60 | VA: 0x0059EF60 | code: same
 // called by: ItemExamine::move
 //======================================================================
-void __cdecl CameraCamposRot(CAMERA *pCam, uint8_t axis, float rad)
+void CameraCamposRot(CAMERA *pCam, uint8_t axis, float rad)
 {
-  double v3; // st7
-  Vec v4; // [esp+Ch] [ebp-40h] BYREF
-  Mtx m; // [esp+18h] [ebp-34h] BYREF
+  double v3;
+  Vec vec2;
+  Mtx m;
 
   switch ( axis )
   {
     case 'X':
     case 'x':
-      v4.x = pCam->mat_0[0][0];
-      v4.y = pCam->mat_0[1][0];
+      vec2.x = pCam->mat_0[0][0];
+      vec2.y = pCam->mat_0[1][0];
       v3 = pCam->mat_0[2][0];
       goto LABEL_5;
     case 'Y':
     case 'y':
-      v4.x = pCam->mat_0[0][1];
-      v4.y = pCam->mat_0[1][1];
+      vec2.x = pCam->mat_0[0][1];
+      vec2.y = pCam->mat_0[1][1];
       v3 = pCam->mat_0[2][1];
       goto LABEL_5;
     case 'Z':
     case 'z':
-      v4.x = pCam->mat_0[0][2];
-      v4.y = pCam->mat_0[1][2];
+      vec2.x = pCam->mat_0[0][2];
+      vec2.y = pCam->mat_0[1][2];
       v3 = pCam->mat_0[2][2];
 LABEL_5:
-      v4.z = v3;
+      vec2.z = v3;
       break;
     default:
       break;
   }
-  MtxRotAxisPosRad(m, &v4, &pCam->CamPoint_A4.Target_C, rad);
+  MtxRotAxisPosRad(m, &vec2, &pCam->CamPoint_A4.Target_C, rad);
   PSMTXMultVec(m, &pCam->CamPoint_A4.Target_C, &pCam->CamPoint_A4.Target_C);
   PSMTXMultVec(m, &pCam->CamPoint_A4.Campos_0, &pCam->CamPoint_A4.Campos_0);
   PSMTXMultVecSR(m, &pCam->Up_C4, &pCam->Up_C4);
@@ -427,7 +427,7 @@ LABEL_5:
 // 1.1.0 FO: 0x0019E4B0 | RVA: 0x0019F0B0 | VA: 0x0059F0B0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl CameraDolly(CAMERA *pCam, Vec *speed)
+void CameraDolly(CAMERA *pCam, Vec *speed)
 {
   PSVECAdd(&pCam->CamPoint_A4.Campos_0, speed, &pCam->CamPoint_A4.Campos_0);
   PSVECAdd(&pCam->CamPoint_A4.Target_C, speed, &pCam->CamPoint_A4.Target_C);
@@ -440,9 +440,9 @@ void __cdecl CameraDolly(CAMERA *pCam, Vec *speed)
 // 1.1.0 FO: 0x0019E500 | RVA: 0x0019F100 | VA: 0x0059F100 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl CameraTargetDistance(CAMERA *pCam, float distance)
+void CameraTargetDistance(CAMERA *pCam, float distance)
 {
-  Vec src; // [esp+8h] [ebp-10h] BYREF
+  Vec src;
 
   src.x = pCam->mat_0[0][2];
   src.y = pCam->mat_0[1][2];
@@ -459,9 +459,9 @@ void __cdecl CameraTargetDistance(CAMERA *pCam, float distance)
 // 1.1.0 FO: 0x0019E590 | RVA: 0x0019F190 | VA: 0x0059F190 | code: same
 // called by: ItemExamine::move
 //======================================================================
-void __cdecl CameraCamposDistance(CAMERA *pCam, float distance)
+void CameraCamposDistance(CAMERA *pCam, float distance)
 {
-  Vec b; // [esp+8h] [ebp-10h] BYREF
+  Vec b;
 
   b.x = pCam->mat_0[0][2];
   b.y = pCam->mat_0[1][2];
@@ -478,9 +478,9 @@ void __cdecl CameraCamposDistance(CAMERA *pCam, float distance)
 // 1.1.0 FO: 0x0019E620 | RVA: 0x0019F220 | VA: 0x0059F220 | code: same
 // called by: CameraGameInit
 //======================================================================
-void __cdecl CameraSetWithRoll(CAMERA *pCam, Vec *campos, Vec *target, float roll, float fovy)
+void CameraSetWithRoll(CAMERA *pCam, Vec *campos, Vec *target, float roll, float fovy)
 {
-  float z; // ecx
+  float z;
 
   pCam->CamPoint_A4.Campos_0 = *campos;
   pCam->CamPoint_A4.Target_C.x = target->x;
@@ -498,9 +498,9 @@ void __cdecl CameraSetWithRoll(CAMERA *pCam, Vec *campos, Vec *target, float rol
 // 1.1.0 FO: 0x0019E6A0 | RVA: 0x0019F2A0 | VA: 0x0059F2A0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl CameraSetWithUp(CAMERA *pCam, Vec *campos, Vec *target, Vec *up, float fovy)
+void CameraSetWithUp(CAMERA *pCam, Vec *campos, Vec *target, Vec *up, float fovy)
 {
-  float z; // ecx
+  float z;
 
   pCam->CamPoint_A4.Campos_0 = *campos;
   pCam->CamPoint_A4.Target_C = *target;
@@ -518,8 +518,9 @@ void __cdecl CameraSetWithUp(CAMERA *pCam, Vec *campos, Vec *target, Vec *up, fl
 // 1.1.0 FO: 0x0019E730 | RVA: 0x0019F330 | VA: 0x0059F330 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-char *__thiscall ptr_add_19F250(char *this)
+char *ptr_add_19F250(char *this)
 {
   return this + 0x1C;
 }

@@ -13,8 +13,9 @@ float flt_857F78; // weak | EXE VA 0x00C546F8 (1.1.0: 0x00C57F78) VERIFIED
 // FO: 0x001E77D0 | RVA: 0x001E83D0 | VA: 0x005E83D0 | address: VERIFIED
 // 1.1.0 FO: 0x001E7900 | RVA: 0x001E8500 | VA: 0x005E8500 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-ESP02_WK *__thiscall cEsp02::GetpFreeWork(cEsp02 *this)
+ESP02_WK *cEsp02::GetpFreeWork(cEsp02 *this)
 {
   return &this->m_Free;
 }
@@ -24,8 +25,9 @@ ESP02_WK *__thiscall cEsp02::GetpFreeWork(cEsp02 *this)
 // FO: 0x001E77E0 | RVA: 0x001E83E0 | VA: 0x005E83E0 | address: VERIFIED
 // 1.1.0 FO: 0x001E7910 | RVA: 0x001E8510 | VA: 0x005E8510 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEsp02 *__thiscall cEsp02::cEsp02(cEsp02 *this)
+cEsp02 *cEsp02::cEsp02(cEsp02 *this)
 {
   cEsp::cEsp(this);
   this->__vftable = &cEsp02::`vftable';
@@ -37,23 +39,24 @@ cEsp02 *__thiscall cEsp02::cEsp02(cEsp02 *this)
 // FO: 0x001E7810 | RVA: 0x001E8410 | VA: 0x005E8410 | address: VERIFIED
 // 1.1.0 FO: 0x001E7940 | RVA: 0x001E8540 | VA: 0x005E8540 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEsp02::move(cEsp02 *this)
+void cEsp02::move(cEsp02 *this)
 {
-  cParts *m_pParts_2C; // eax
-  ESP02_WK *p_m_Free; // ebx
-  uint8_t m_Release_time_31; // cl
-  uint16_t m_Life_max_B8; // ax
-  Vec *p_BasePos; // ebx
+  cParts *pParts;
+  ESP02_WK *p_m_Free;
+  uint8_t Release_time;
+  uint16_t Life_max;
+  Vec *p_BasePos;
 
-  m_pParts_2C = this->m_pParts_2C;
+  pParts = this->m_pParts_2C;
   p_m_Free = &this->m_Free;
-  if ( m_pParts_2C != pEffParentWorld )
+  if ( pParts != pEffParentWorld )
   {
-    m_Release_time_31 = this->m_Release_time_31;
-    if ( m_Release_time_31 != 0xFF && m_Release_time_31 <= (unsigned int)this->m_Life_time_BA )
+    Release_time = this->m_Release_time_31;
+    if ( Release_time != 0xFF && Release_time <= (uint32_t)this->m_Life_time_BA )
     {
-      PSMTXCopy(m_pParts_2C->mat_C, p_m_Free->ParMat);
+      PSMTXCopy(pParts->mat_C, p_m_Free->ParMat);
       this->m_pParts_2C = (cParts *)pEffParentWorld;
     }
   }
@@ -66,8 +69,8 @@ void __thiscall cEsp02::move(cEsp02 *this)
   }
   if ( cEsp::ColorUpdate(this) )
   {
-    m_Life_max_B8 = this->m_Life_max_B8;
-    if ( m_Life_max_B8 && m_Life_max_B8 <= this->m_Life_time_BA || (++this->m_Life_time_BA, !cEsp::AnmMove(this)) )
+    Life_max = this->m_Life_max_B8;
+    if ( Life_max && Life_max <= this->m_Life_time_BA || (++this->m_Life_time_BA, !cEsp::AnmMove(this)) )
     {
 LABEL_7:
       PushEsp(this);
@@ -87,16 +90,17 @@ LABEL_7:
 // FO: 0x001E7950 | RVA: 0x001E8550 | VA: 0x005E8550 | address: VERIFIED
 // 1.1.0 FO: 0x001E7A80 | RVA: 0x001E8680 | VA: 0x005E8680 | code: same
 // called by: Esp02_Trans
+// call: BOOL __usercall EspStrip02_setup@<eax>(cEsp02 *pEsp@<esi>)
 //======================================================================
-BOOL __usercall EspStrip02_setup@<eax>(cEsp02 *pEsp@<esi>)
+BOOL EspStrip02_setup(cEsp02 *pEsp)
 {
-  uint8_t m_Parts_no_30; // al
-  float m[3][4]; // [esp+4h] [ebp-64h] BYREF
-  float ab[3][4]; // [esp+34h] [ebp-34h] BYREF
+  uint8_t Parts_no;
+  float m[3][4];
+  float ab[3][4];
 
   CameraCurrentProjection();
-  m_Parts_no_30 = pEsp->m_Parts_no_30;
-  if ( m_Parts_no_30 > 0xFDu || m_Parts_no_30 < 0xF8u )
+  Parts_no = pEsp->m_Parts_no_30;
+  if ( Parts_no > 0xFDu || Parts_no < 0xF8u )
   {
     PSMTXIdentity(pEsp->m_Mat_C4);
     RotMatrix(pEsp->m_Mat_C4, &pEsp->m_Ang_5C);
@@ -136,48 +140,49 @@ BOOL __usercall EspStrip02_setup@<eax>(cEsp02 *pEsp@<esi>)
 // FO: 0x001E7B10 | RVA: 0x001E8710 | VA: 0x005E8710 | address: VERIFIED
 // 1.1.0 FO: 0x001E7C40 | RVA: 0x001E8840 | VA: 0x005E8840 | code: same
 // called by: Esp02_Trans
+// call: void __usercall esp02Trans_sub(cEsp02 *pEsp@<esi>)
 //======================================================================
-void __usercall esp02Trans_sub(cEsp02 *pEsp@<esi>)
+void esp02Trans_sub(cEsp02 *pEsp)
 {
-  double v1; // st7
-  float v2; // [esp+0h] [ebp-168h]
-  float z; // [esp+4h] [ebp-164h]
-  float v4; // [esp+4h] [ebp-164h]
-  float v5; // [esp+4h] [ebp-164h]
-  float mat_color; // [esp+8h] [ebp-160h]
-  GXColor mat_colora; // [esp+8h] [ebp-160h]
-  float v8; // [esp+Ch] [ebp-15Ch]
-  float v9; // [esp+Ch] [ebp-15Ch]
-  Vec v10; // [esp+14h] [ebp-154h] BYREF
-  Vec unit; // [esp+20h] [ebp-148h] BYREF
-  Vec src; // [esp+2Ch] [ebp-13Ch] BYREF
-  Vec v13; // [esp+38h] [ebp-130h] BYREF
-  Vec v14; // [esp+44h] [ebp-124h] BYREF
-  Vec axb; // [esp+50h] [ebp-118h] BYREF
-  Vec a; // [esp+5Ch] [ebp-10Ch] BYREF
-  Vec v17; // [esp+68h] [ebp-100h] BYREF
-  Vec ab; // [esp+11Ch] [ebp-4Ch] BYREF
-  Vec v19; // [esp+128h] [ebp-40h] BYREF
-  Vec v20; // [esp+134h] [ebp-34h] BYREF
-  Vec v21; // [esp+140h] [ebp-28h] BYREF
-  Vec b; // [esp+14Ch] [ebp-1Ch] BYREF
-  Vec dst; // [esp+158h] [ebp-10h] BYREF
+  double v1;
+  float scale;
+  float z;
+  float v4;
+  float v5;
+  float mat_color;
+  GXColor mat_colora;
+  float v8;
+  float v9;
+  Vec a2;
+  Vec unit;
+  Vec src;
+  Vec vec2;
+  Vec vec3;
+  Vec axb;
+  Vec a;
+  Vec vec4;
+  Vec ab;
+  Vec vec5;
+  Vec vec6;
+  Vec vec7;
+  Vec b;
+  Vec dst;
 
-  v13.x = -pEsp->m_Size_base_x_74;
-  v13.y = 0.0;
-  v13.z = 0.0;
-  PSMTXMultVecSR(pEsp->m_Mat_C4, &v13, &v13);
-  v14.x = 0.0;
-  v14.y = 0.0;
-  v14.z = 0.0;
-  PSMTXMultVec(pEsp->m_Mat_C4, &v14, &v14);
-  a.x = v14.x + v13.x;
-  v17 = v14;
-  a.y = v14.y + v13.y;
-  a.z = v14.z + v13.z;
-  PSVECSubtract(&v17, &a, &src);
-  v10 = a;
-  PSVECCrossProduct(&src, &v10, &axb);
+  vec2.x = -pEsp->m_Size_base_x_74;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  PSMTXMultVecSR(pEsp->m_Mat_C4, &vec2, &vec2);
+  vec3.x = 0.0;
+  vec3.y = 0.0;
+  vec3.z = 0.0;
+  PSMTXMultVec(pEsp->m_Mat_C4, &vec3, &vec3);
+  a.x = vec3.x + vec2.x;
+  vec4 = vec3;
+  a.y = vec3.y + vec2.y;
+  a.z = vec3.z + vec2.z;
+  PSVECSubtract(&vec4, &a, &src);
+  a2 = a;
+  PSVECCrossProduct(&src, &a2, &axb);
   if ( 0.0 != axb.x )
     goto LABEL_8;
   if ( 0.0 == axb.y && 0.0 == axb.z )
@@ -195,12 +200,12 @@ LABEL_8:
   }
   mat_color = pEsp->m_Size_base_y_78 * 0.5;
   PSVECScale(&axb, &b, mat_color);
-  v2 = -mat_color;
-  PSVECScale(&axb, &dst, v2);
+  scale = -mat_color;
+  PSVECScale(&axb, &dst, scale);
   PSVECAdd(&a, &b, &ab);
-  PSVECAdd(&a, &dst, &v19);
-  PSVECAdd(&v17, &b, &v20);
-  PSVECAdd(&v17, &dst, &v21);
+  PSVECAdd(&a, &dst, &vec5);
+  PSVECAdd(&vec4, &b, &vec6);
+  PSVECAdd(&vec4, &dst, &vec7);
   v1 = 0.0;
   if ( 0.0 == src.x && 0.0 == src.y && 0.0 == src.z )
   {
@@ -233,15 +238,16 @@ LABEL_8:
 // FO: 0x001E8090 | RVA: 0x001E8C90 | VA: 0x005E8C90 | address: VERIFIED
 // 1.1.0 FO: 0x001E81C0 | RVA: 0x001E8DC0 | VA: 0x005E8DC0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-BOOL __thiscall cEsp02::SetFreeWork(cEsp02 *this, cEspSeqTbl *pSeq, uint32_t *pRand_seed)
+BOOL cEsp02::SetFreeWork(cEsp02 *this, cEspSeqTbl *pSeq, uint32_t *pRand_seed)
 {
-  uint8_t m_Parts_no_30; // al
+  uint8_t Parts_no;
 
   this->m_Free.BasePos = this->m_Pos_34;
   PSMTXIdentity(this->m_Free.ParMat);
-  m_Parts_no_30 = this->m_Parts_no_30;
-  if ( m_Parts_no_30 > 0xFDu || m_Parts_no_30 < 0xF8u )
+  Parts_no = this->m_Parts_no_30;
+  if ( Parts_no > 0xFDu || Parts_no < 0xF8u )
     return 1;
   cLog::err_nullsubver(0, 0, "EspStrip_Trans():SCREEN MODE is invalid.");
   return 0;
@@ -253,18 +259,18 @@ BOOL __thiscall cEsp02::SetFreeWork(cEsp02 *this, cEspSeqTbl *pSeq, uint32_t *pR
 // 1.1.0 FO: 0x001E8230 | RVA: 0x001E8E30 | VA: 0x005E8E30 | code: same
 // address taken by: EffSetId
 //======================================================================
-cEsp *__cdecl Esp02_Create()
+cEsp *Esp02_Create()
 {
-  cEsp *v0; // eax
-  cEsp *v1; // esi
+  cEsp *esp;
+  cEsp *esp2;
 
-  v0 = cEsp::operator_new();
-  v1 = v0;
-  if ( !v0 )
+  esp = cEsp::operator_new();
+  esp2 = esp;
+  if ( !esp )
     return 0;
-  cEsp::cEsp(v0);
-  v1->__vftable = &cEsp02::`vftable';
-  return v1;
+  cEsp::cEsp(esp);
+  esp2->__vftable = &cEsp02::`vftable';
+  return esp2;
 }
 
 //======================================================================
@@ -273,8 +279,9 @@ cEsp *__cdecl Esp02_Create()
 // 1.1.0 FO: 0x001E8270 | RVA: 0x001E8E70 | VA: 0x005E8E70 | code: same
 // GameCube name: cEsp02::~cEsp02
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEsp02 *__thiscall cEsp02::cEsp02_dtor(cEsp02 *this, char a2)
+cEsp02 *cEsp02::cEsp02_dtor(cEsp02 *this, char a2)
 {
   cEsp::cEsp_dtor_0(this);
   if ( (a2 & 1) != 0 )
@@ -288,7 +295,7 @@ cEsp02 *__thiscall cEsp02::cEsp02_dtor(cEsp02 *this, char a2)
 // 1.1.0 FO: 0x001E82A0 | RVA: 0x001E8EA0 | VA: 0x005E8EA0 | code: same
 // address taken by: EffSetId
 //======================================================================
-void __cdecl Esp02_Trans(cEsp02 *pEsp)
+void Esp02_Trans(cEsp02 *pEsp)
 {
   if ( EspStrip02_setup(pEsp) )
     esp02Trans_sub(pEsp);
@@ -305,6 +312,4 @@ void dynInit_flt_857F78_plusPi_6FCF30()
 {
   flt_857F78 = flt_802474 + 3.141592741012573;
 }
-// 802474: using guessed type float flt_802474;
-// 857F78: using guessed type float flt_857F78;
 

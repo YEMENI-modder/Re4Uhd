@@ -10,10 +10,11 @@
 // 1.1.0 FO: 0x00023920 | RVA: 0x00024520 | VA: 0x00424520 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall sub_24510(_DWORD *this)
+int sub_24510(uint32_t *this)
 {
-  int result; // eax
+  int result;
 
   result = *(this + 1);
   *(float *)(result + 8) = 0.0;
@@ -29,16 +30,16 @@ int __thiscall sub_24510(_DWORD *this)
 //======================================================================
 BOOL uses_GetModuleHandleA_GetModuleFileNameA_24520()
 {
-  HMODULE ModuleHandleA; // eax
-  PSTR v1; // eax
-  CHAR Filename[260]; // [esp+0h] [ebp-108h] BYREF
+  HMODULE ModuleHandleA;
+  PSTR strStrIARet;
+  CHAR Filename[260];
 
   ModuleHandleA = GetModuleHandleA(0);
   GetModuleFileNameA(ModuleHandleA, Filename, 0x104u);
   PathRemoveFileSpecA(Filename);
-  v1 = StrStrIA(Filename, "\\Bin");
-  if ( v1 )
-    *v1 = 0;
+  strStrIARet = StrStrIA(Filename, "\\Bin");
+  if ( strStrIARet )
+    *strStrIARet = 0;
   return SetCurrentDirectoryA(Filename);
 }
 
@@ -49,7 +50,7 @@ BOOL uses_GetModuleHandleA_GetModuleFileNameA_24520()
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl wrap_MessageBoxA_245B0(LPCSTR lpCaption, LPCSTR lpText)
+int wrap_MessageBoxA_245B0(LPCSTR lpCaption, LPCSTR lpText)
 {
   return MessageBoxA(0, lpText, lpCaption, 0);
 }
@@ -63,7 +64,7 @@ int __cdecl wrap_MessageBoxA_245B0(LPCSTR lpCaption, LPCSTR lpText)
 //======================================================================
 char mapSteamLanguageToGame_245D0()
 {
-  char result; // al
+  char result;
 
   if ( !gGameState || !gSteam )
     return 2;
@@ -98,8 +99,9 @@ char mapSteamLanguageToGame_245D0()
 // FO: 0x00023A30 | RVA: 0x00024630 | VA: 0x00424630 | address: VERIFIED
 // 1.1.0 FO: 0x00023A60 | RVA: 0x00024660 | VA: 0x00424660 | code: same
 // called by: WinMain
+// call: __thiscall
 //======================================================================
-Bio4Module *__thiscall InitSteamService_Callback(Bio4Module *this)
+Bio4Module *InitSteamService_Callback(Bio4Module *this)
 {
   LOBYTE(this->WndMoving_0) = 0;
   this->ScreenX_4 = 0;
@@ -117,8 +119,9 @@ Bio4Module *__thiscall InitSteamService_Callback(Bio4Module *this)
 // FO: 0x00023A70 | RVA: 0x00024670 | VA: 0x00424670 | address: VERIFIED
 // 1.1.0 FO: 0x00023AA0 | RVA: 0x000246A0 | VA: 0x004246A0 | code: same
 // called by: WinMain
+// call: __thiscall
 //======================================================================
-void *__thiscall ExitSteamFunction(SteamLeaderboard *this)
+void *ExitSteamFunction(SteamLeaderboard *this)
 {
   Steam_Shutdown();
   gGameState = 0;
@@ -142,8 +145,9 @@ int Steam_Update_maybe()
 // 1.1.0 FO: 0x00024040 | RVA: 0x00024C40 | VA: 0x00424C40 | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: RegisterRE4Wnd
+// call: __stdcall
 //======================================================================
-LRESULT __stdcall wrap_WndProc_24C30(HWND hWnd, UINT Msg, WPARAM wParam, LPARAM lParam)
+LRESULT wrap_WndProc_24C30(HWND hWnd, UINT Msg, WPARAM wParam, LPARAM lParam)
 {
   return WndProc((GSteam *)gGameState, hWnd, Msg, wParam, lParam);
 }
@@ -153,19 +157,20 @@ LRESULT __stdcall wrap_WndProc_24C30(HWND hWnd, UINT Msg, WPARAM wParam, LPARAM 
 // FO: 0x00024040 | RVA: 0x00024C40 | VA: 0x00424C40 | address: VERIFIED
 // 1.1.0 FO: 0x00024070 | RVA: 0x00024C70 | VA: 0x00424C70 | code: same
 // called by: InitCurrentDirAndSteam
+// call: __thiscall
 //======================================================================
-char __thiscall RegisterRE4Wnd(Bio4Module *this)
+char RegisterRE4Wnd(Bio4Module *this)
 {
-  HINSTANCE pWndModule_10; // [esp-8h] [ebp-34h]
-  WNDCLASSA WndClass; // [esp+4h] [ebp-28h] BYREF
+  HINSTANCE pWndModule;
+  WNDCLASSA WndClass;
 
-  pWndModule_10 = this->pWndModule_10;
+  pWndModule = this->pWndModule_10;
   WndClass.style = 3;
   WndClass.lpfnWndProc = Window_Proc_Wrapper;
   WndClass.cbClsExtra = 0;
   WndClass.cbWndExtra = 0;
-  WndClass.hInstance = pWndModule_10;
-  WndClass.hIcon = LoadIconA(pWndModule_10, (LPCSTR)0x65);
+  WndClass.hInstance = pWndModule;
+  WndClass.hIcon = LoadIconA(pWndModule, (LPCSTR)0x65);
   WndClass.hCursor = 0;
   WndClass.hbrBackground = (HBRUSH)GetStockObject(5);
   WndClass.lpszMenuName = 0;
@@ -181,21 +186,22 @@ char __thiscall RegisterRE4Wnd(Bio4Module *this)
 // FO: 0x000240D0 | RVA: 0x00024CD0 | VA: 0x00424CD0 | address: VERIFIED
 // 1.1.0 FO: 0x00024100 | RVA: 0x00024D00 | VA: 0x00424D00 | code: same
 // called by: WinMain
+// call: __thiscall
 //======================================================================
-bool __thiscall InitCurrentDirAndSteam(Bio4Module *this, int a2, int a3, int _x, int _y, HINSTANCE dll)
+bool InitCurrentDirAndSteam(Bio4Module *this, int a2, int a3, int _x, int _y, HINSTANCE dll)
 {
-  HMODULE ModuleHandleA; // eax
-  PSTR v8; // eax
-  int v9; // eax
-  int v10; // eax
-  CHAR Filename[260]; // [esp+4h] [ebp-108h] BYREF
+  HMODULE ModuleHandleA;
+  PSTR strStrIARet;
+  int v9;
+  int v10;
+  CHAR Filename[260];
 
   ModuleHandleA = GetModuleHandleA(0);
   GetModuleFileNameA(ModuleHandleA, Filename, 0x104u);
   PathRemoveFileSpecA(Filename);
-  v8 = StrStrIA(Filename, "\\Bin");
-  if ( v8 )
-    *v8 = 0;
+  strStrIARet = StrStrIA(Filename, "\\Bin");
+  if ( strStrIARet )
+    *strStrIARet = 0;
   SetCurrentDirectoryA(Filename);
   v9 = Steam_Init(gSteam) - 1;
   if ( v9 )
@@ -230,11 +236,11 @@ bool __thiscall InitCurrentDirAndSteam(Bio4Module *this, int a2, int a3, int _x,
 // name: LIKELY (was unnamed in the original listing)
 // called by: cQlocLocalisedText::a_4254F0, wrap_CalculateCRC32_250C0
 //======================================================================
-unsigned int __cdecl CalculateCRC32(_BYTE *a1, unsigned int a2)
+uint32_t CalculateCRC32(uint8_t *a1, uint32_t a2)
 {
-  _BYTE *v2; // edx
-  unsigned int result; // eax
-  char i; // cl
+  uint8_t *v2;
+  uint32_t result;
+  char i;
 
   v2 = a1;
   result = a2;
@@ -242,13 +248,12 @@ unsigned int __cdecl CalculateCRC32(_BYTE *a1, unsigned int a2)
   {
     for ( i = *a1; i; ++v2 )
     {
-      result = dword_7F3380[(unsigned __int8)(result ^ i)] ^ (result >> 8);
+      result = dword_7F3380[(uint8_t)(result ^ i)] ^ (result >> 8);
       i = v2[1];
     }
   }
   return result;
 }
-// 7F3380: using guessed type int dword_7F3380[308];
 
 //======================================================================
 // sub_24E30
@@ -256,13 +261,14 @@ unsigned int __cdecl CalculateCRC32(_BYTE *a1, unsigned int a2)
 // 1.1.0 FO: 0x00024260 | RVA: 0x00024E60 | VA: 0x00424E60 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-char __thiscall sub_24E30(_DWORD *this)
+char sub_24E30(uint32_t *this)
 {
-  int v2; // esi
-  int v3; // eax
-  int v4; // edx
-  int v5; // eax
+  int v2;
+  int v3;
+  int v4;
+  int v5;
 
   if ( *this != 0x54434944 || *(this + 1) != 0x1000 )
     return 0;
@@ -273,8 +279,8 @@ char __thiscall sub_24E30(_DWORD *this)
     do
     {
       v4 = *(this + 3);
-      if ( *(_DWORD *)(v3 + v4 + 4) )
-        *(_DWORD *)(v3 + v4 + 4) += 0xFFFFFFFB - v3 - v4;
+      if ( *(uint32_t *)(v3 + v4 + 4) )
+        *(uint32_t *)(v3 + v4 + 4) += 0xFFFFFFFB - v3 - v4;
       ++v2;
       v3 += 8;
     }
@@ -282,7 +288,7 @@ char __thiscall sub_24E30(_DWORD *this)
   }
   v5 = *(this + 3);
   if ( v5 )
-    *(this + 3) = v5 - (_DWORD)this - 0xD;
+    *(this + 3) = v5 - (uint32_t)this - 0xD;
   return 1;
 }
 
@@ -292,13 +298,14 @@ char __thiscall sub_24E30(_DWORD *this)
 // 1.1.0 FO: 0x000242E0 | RVA: 0x00024EE0 | VA: 0x00424EE0 | code: changed
 // name: UNKNOWN
 // called by: cQlocLocalisedText::a_4254F0, sub_25070
+// call: __thiscall
 //======================================================================
-int __thiscall sub_24EB0(int *this, int a2)
+int sub_24EB0(int *this, int a2)
 {
-  int result; // eax
-  int v3; // edx
-  _DWORD *v4; // esi
-  _DWORD *i; // ecx
+  int result;
+  int v3;
+  uint32_t *v4;
+  uint32_t *i;
 
   result = 0;
   if ( a2 != 0x55D57D9F )
@@ -310,7 +317,7 @@ int __thiscall sub_24EB0(int *this, int a2)
     }
     else
     {
-      v4 = (_DWORD *)*(this + 3);
+      v4 = (uint32_t *)*(this + 3);
       for ( i = v4; *i != a2; i += 2 )
       {
         if ( ++result >= v3 )
@@ -329,13 +336,13 @@ int __thiscall sub_24EB0(int *this, int a2)
 // name: UNKNOWN
 // called by: nobody found
 //======================================================================
-_BYTE *__cdecl sub_24F00(_BYTE *a1, int a2)
+uint8_t *sub_24F00(uint8_t *a1, int a2)
 {
-  _BYTE *result; // eax
-  char v3; // cl
-  char v4; // dl
-  char v5; // cl
-  char v6; // cl
+  uint8_t *result;
+  char v3;
+  char v4;
+  char v5;
+  char v6;
 
   if ( a2 == 2 )
   {
@@ -346,7 +353,7 @@ _BYTE *__cdecl sub_24F00(_BYTE *a1, int a2)
   }
   else
   {
-    result = (_BYTE *)(a2 - 4);
+    result = (uint8_t *)(a2 - 4);
     if ( a2 == 4 )
     {
       v3 = *a1;
@@ -464,14 +471,14 @@ bool isLanguage_7_24FC0()
 // 1.1.0 FO: 0x00024400 | RVA: 0x00025000 | VA: 0x00425000 | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall stdext_bad_alloc_ctor_24FD0(_DWORD *this)
+uint32_t *stdext_bad_alloc_ctor_24FD0(uint32_t *this)
 {
   *(this + 1) = "bad allocation";
   *this = &stdext::bad_alloc::`vftable';
   return this;
 }
-// 70F1D0: using guessed type void *stdext::bad_alloc::`vftable';
 
 //======================================================================
 // wrap_strlen_24FF0
@@ -480,7 +487,7 @@ _DWORD *__thiscall stdext_bad_alloc_ctor_24FD0(_DWORD *this)
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl wrap_strlen_24FF0(const char *a1)
+uint32_t wrap_strlen_24FF0(const char *a1)
 {
   return strlen(a1);
 }
@@ -490,8 +497,9 @@ unsigned int __cdecl wrap_strlen_24FF0(const char *a1)
 // FO: 0x00024410 | RVA: 0x00025010 | VA: 0x00425010 | address: VERIFIED
 // 1.1.0 FO: 0x00024450 | RVA: 0x00025050 | VA: 0x00425050 | code: same
 // called by: KeyboardRemapHandler, Menu_ProcessInput, brightness_menu, cCard::cardMesSet, cCard::cardMesSet_0, cQlocLeaderboards::a_9E8ED0, cQlocLocalisedText::create, controllerMenu_createTexts_34E280 (+7 more)
+// call: __thiscall
 //======================================================================
-cQlocLocalisedText *__thiscall cQlocLocalisedText::cQlocLocalisedText(cQlocLocalisedText *this)
+cQlocLocalisedText *cQlocLocalisedText::cQlocLocalisedText(cQlocLocalisedText *this)
 {
   this->ptr_0 = 0;
   this->ptr_4 = 0;
@@ -505,8 +513,9 @@ cQlocLocalisedText *__thiscall cQlocLocalisedText::cQlocLocalisedText(cQlocLocal
 // 1.1.0 FO: 0x00024470 | RVA: 0x00025070 | VA: 0x00425070 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall sub_25040(void **this)
+void sub_25040(void **this)
 {
   if ( *this )
     *this = 0;

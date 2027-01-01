@@ -22,12 +22,13 @@ float flt_857220; // weak | EXE VA 0x00C539A0 (1.1.0: 0x00C57220) VERIFIED
 // FO: 0x001AF380 | RVA: 0x001AFF80 | VA: 0x005AFF80 | address: VERIFIED
 // 1.1.0 FO: 0x001AF4B0 | RVA: 0x001B00B0 | VA: 0x005B00B0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEmShield *__thiscall cEmShield::cEmShield_0(cEmShield *this)
+cEmShield *cEmShield::cEmShield_0(cEmShield *this)
 {
   cModel::cModel(this);
   this->m_DmgInfo_328.m_Dist_mb_0 = 0.0;
-  *(_WORD *)&this->m_DmgInfo_328.m_Flag_4 = 0;
+  *(uint16_t *)&this->m_DmgInfo_328.m_Flag_4 = 0;
   this->kindid_12E = 0;
   this->be_flag_4 = UNIT_BE_FLAG_ALIVE|UNIT_BE_FLAG_MOVE;
   this->__vftable = &cEmShield::`vftable';
@@ -40,8 +41,9 @@ cEmShield *__thiscall cEmShield::cEmShield_0(cEmShield *this)
 // 1.1.0 FO: 0x001AF4F0 | RVA: 0x001B00F0 | VA: 0x005B00F0 | code: same
 // GameCube name: cEmShield::~cEmShield
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEmShield::cEmShield_dtor_0(cEmShield *this)
+void cEmShield::cEmShield_dtor_0(cEmShield *this)
 {
   this->be_flag_4 &= 0xFFFFF9FE;
   this->__vftable = (cEm_vtbl *)&cUnit::`vftable';
@@ -53,8 +55,9 @@ void __thiscall cEmShield::cEmShield_dtor_0(cEmShield *this)
 // 1.1.0 FO: 0x001AF510 | RVA: 0x001B0110 | VA: 0x005B0110 | code: same
 // GameCube name: cEmShield::~cEmShield
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEmShield *__thiscall cEmShield::cEmShield_dtor(cEmShield *this, int a2)
+cEmShield *cEmShield::cEmShield_dtor(cEmShield *this, int a2)
 {
   this->be_flag_4 &= 0xFFFFF9FE;
   this->__vftable = (cEm_vtbl *)&cUnit::`vftable';
@@ -66,8 +69,9 @@ cEmShield *__thiscall cEmShield::cEmShield_dtor(cEmShield *this, int a2)
 // FO: 0x001DADA0 | RVA: 0x001DB9A0 | VA: 0x005DB9A0 | address: VERIFIED
 // 1.1.0 FO: 0x001DAED0 | RVA: 0x001DBAD0 | VA: 0x005DBAD0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEmShield::beginEvent(cEmShield *this, uint32_t flag)
+void cEmShield::beginEvent(cEmShield *this, uint32_t flag)
 {
   if ( !this->pEm_oya_430 )
     cEmMgr::destroy(&EmMgr, this);
@@ -78,114 +82,115 @@ void __thiscall cEmShield::beginEvent(cEmShield *this, uint32_t flag)
 // FO: 0x001DADC0 | RVA: 0x001DB9C0 | VA: 0x005DB9C0 | address: VERIFIED
 // 1.1.0 FO: 0x001DAEF0 | RVA: 0x001DBAF0 | VA: 0x005DBAF0 | code: same
 // called by: cEmShield::move
+// call: void __usercall emShieldDmCk(cEmShield *pEm@<esi>)
 //======================================================================
-void __usercall emShieldDmCk(cEmShield *pEm@<esi>)
+void emShieldDmCk(cEmShield *pEm)
 {
-  uint8_t m_Wep_6; // al
-  YARARE_INFO *m_pDamageYarare_18; // ebx
-  cParts *PartsPtr; // eax
-  cEm *pEm_oya_430; // ecx
-  uint8_t v5; // al
-  cEmShield *v6; // ecx
-  bool v7; // cc
-  cParts *v8; // eax
-  Vec *p_world_70; // edi
-  cEm *v10; // eax
-  cParts *v11; // eax
-  Vec *v12; // edi
-  cParts *v13; // eax
-  Vec *v14; // edi
-  cEm *v15; // eax
-  int16_t parts_no_26; // ax
-  cParts *v17; // edi
-  uint8_t v18; // al
-  bool v19; // zf
-  cParts *v20; // eax
-  cParts *v21; // eax
-  uint8_t v22; // al
-  cParts *v23; // eax
-  Vec *v24; // edi
-  cEm *v25; // eax
-  cEm *v26; // eax
-  float *v27; // [esp+0h] [ebp-20h]
-  Vec ang; // [esp+4h] [ebp-1Ch] BYREF
-  Vec pOfs; // [esp+10h] [ebp-10h] BYREF
+  uint8_t Wep;
+  YARARE_INFO *pDamageYarare;
+  cParts *PartsPtr;
+  cEm *pEm_oya;
+  uint8_t rndRet;
+  cEmShield *emShield;
+  bool flag;
+  cParts *part;
+  Vec *p_world;
+  cEm *pEm_oya2;
+  cParts *part2;
+  Vec *p_world2;
+  cParts *part3;
+  Vec *p_world3;
+  cEm *pEm_oya3;
+  int16_t parts_no;
+  cParts *part4;
+  uint8_t rndRet2;
+  bool flag2;
+  cParts *part5;
+  cParts *part6;
+  uint8_t rndRet3;
+  cParts *part7;
+  Vec *p_world4;
+  cEm *pEm_oya4;
+  cEm *pEm_oya5;
+  float *v27;
+  Vec ang;
+  Vec pOfs;
 
   if ( pEm->m_DmgInfo_328.m_Flag_4 )
   {
-    m_Wep_6 = pEm->m_DmgInfo_328.m_Wep_6;
-    m_pDamageYarare_18 = pEm->m_DmgInfo_328.m_pDamageYarare_18;
-    *(_WORD *)&pEm->m_DmgInfo_328.m_Flag_4 = 0x100;
-    if ( m_Wep_6 != 0x14
-      && m_Wep_6 != 0x16
-      && m_Wep_6 != 0x17
-      && m_Wep_6 != 0x2A
-      && m_Wep_6 != 0xE
-      && m_Wep_6 != 0x19
-      && m_Wep_6 != 0x1F
-      && m_Wep_6 != 0x20 )
+    Wep = pEm->m_DmgInfo_328.m_Wep_6;
+    pDamageYarare = pEm->m_DmgInfo_328.m_pDamageYarare_18;
+    *(uint16_t *)&pEm->m_DmgInfo_328.m_Flag_4 = 0x100;
+    if ( Wep != 0x14
+      && Wep != 0x16
+      && Wep != 0x17
+      && Wep != 0x2A
+      && Wep != 0xE
+      && Wep != 0x19
+      && Wep != 0x1F
+      && Wep != 0x20 )
     {
       PartsPtr = cModel::getPartsPtr(pEm, 0);
-      pEm_oya_430 = pEm->pEm_oya_430;
-      if ( pEm_oya_430 )
-        SndCall(8u, 0xACu, &PartsPtr->world_70, pEm_oya_430->id_100, 0, pEm);
+      pEm_oya = pEm->pEm_oya_430;
+      if ( pEm_oya )
+        SndCall(8u, 0xACu, &PartsPtr->world_70, pEm_oya->id_100, 0, pEm);
       switch ( pEm->m_DmgInfo_328.m_Wep_6 )
       {
-        case 5u:
-        case 6u:
-        case 9u:
-        case 0xAu:
-        case 0xFu:
-        case 0x28u:
-        case 0x2Cu:
-          if ( !m_pDamageYarare_18->parts_no_26 )
+        case 5:
+        case 6:
+        case 9:
+        case 0xA:
+        case 0xF:
+        case 0x28:
+        case 0x2C:
+          if ( !pDamageYarare->parts_no_26 )
             goto LABEL_43;
           ++pEm->Break_num_428;
-          v5 = Rnd();
-          v6 = pEm;
-          v7 = pEm->Break_num_428 < 4;
-          pEm->Parts_hp_424 = v5 % 3 + 2;
-          if ( v7 )
+          rndRet = Rnd();
+          emShield = pEm;
+          flag = pEm->Break_num_428 < 4;
+          pEm->Parts_hp_424 = rndRet % 3 + 2;
+          if ( flag )
             goto LABEL_17;
-          v8 = cModel::getPartsPtr(pEm, 0);
-          p_world_70 = &v8->world_70;
-          pOfs = v8->world_70;
-          Matrix2AxisAngle(v8->mat_C, &ang);
+          part = cModel::getPartsPtr(pEm, 0);
+          p_world = &part->world_70;
+          pOfs = part->world_70;
+          Matrix2AxisAngle(part->mat_C, &ang);
           EstSet_0(0, 0xFFFFFFFF, &pOfs, &ang, 0x10u, 0x62u, ESP_CORE_FLAG_NONE, 0, 0, 0);
-          v10 = pEm->pEm_oya_430;
-          if ( !v10 )
+          pEm_oya2 = pEm->pEm_oya_430;
+          if ( !pEm_oya2 )
             goto LABEL_38;
-          SndCall(8u, 0xAEu, p_world_70, v10->id_100, 0, pEm);
+          SndCall(8u, 0xAEu, p_world, pEm_oya2->id_100, 0, pEm);
           pEm->hp_324 = 0;
-          *(_DWORD *)&pEm->r_no_0_FC = 0x201;
+          *(uint32_t *)&pEm->r_no_0_FC = 0x201;
           break;
-        case 7u:
-        case 8u:
-        case 0x21u:
-          if ( m_pDamageYarare_18->len_28 <= 64000000.0 )
+        case 7:
+        case 8:
+        case 0x21:
+          if ( pDamageYarare->len_28 <= 64000000.0 )
           {
-            if ( pEm->Break_num_428 >= 4 || m_pDamageYarare_18->len_28 < 12250000.0 )
+            if ( pEm->Break_num_428 >= 4 || pDamageYarare->len_28 < 12250000.0 )
             {
-              v21 = cModel::getPartsPtr(pEm, 0);
-              v14 = &v21->world_70;
-              pOfs = v21->world_70;
-              Matrix2AxisAngle(v21->mat_C, &ang);
+              part6 = cModel::getPartsPtr(pEm, 0);
+              p_world3 = &part6->world_70;
+              pOfs = part6->world_70;
+              Matrix2AxisAngle(part6->mat_C, &ang);
               EstSet_0(0, 0xFFFFFFFF, &pOfs, &ang, 0x10u, 0x62u, ESP_CORE_FLAG_NONE, 0, 0, 0);
               pEm->hp_324 = 0;
-              *(_DWORD *)&pEm->r_no_0_FC = 0x201;
-              v15 = pEm->pEm_oya_430;
-              if ( v15 )
+              *(uint32_t *)&pEm->r_no_0_FC = 0x201;
+              pEm_oya3 = pEm->pEm_oya_430;
+              if ( pEm_oya3 )
                 goto LABEL_20;
             }
             else
             {
-              parts_no_26 = m_pDamageYarare_18->parts_no_26;
-              if ( parts_no_26 )
+              parts_no = pDamageYarare->parts_no_26;
+              if ( parts_no )
               {
-                v17 = cModel::getPartsPtr(pEm, parts_no_26 - 1);
-                pOfs = v17->world_70;
-                Matrix2AxisAngle(v17->mat_C, &ang);
-                if ( m_pDamageYarare_18->parts_no_26 == 5 )
+                part4 = cModel::getPartsPtr(pEm, parts_no - 1);
+                pOfs = part4->world_70;
+                Matrix2AxisAngle(part4->mat_C, &ang);
+                if ( pDamageYarare->parts_no_26 == 5 )
                   EstSet_0(0, 0xFFFFFFFF, &pOfs, &ang, 0x10u, 0x63u, ESP_CORE_FLAG_NONE, 0, 0, 0);
                 else
                   EstSet_0(0, 0xFFFFFFFF, &pOfs, &ang, 0x10u, 0x61u, ESP_CORE_FLAG_NONE, 0, 0, 0);
@@ -193,83 +198,83 @@ void __usercall emShieldDmCk(cEmShield *pEm@<esi>)
                 if ( pEm->Parts_hp_424 <= 0 )
                 {
                   ++pEm->Break_num_428;
-                  v17->scale_AC.x = 0.0;
-                  v17->scale_AC.y = 0.0;
-                  v17->scale_AC.z = 0.0;
-                  m_pDamageYarare_18->flag_24 &= ~1u;
-                  v18 = Rnd();
-                  v19 = pEm->pEm_oya_430 == 0;
-                  pEm->Parts_hp_424 = v18 % 3 + 2;
-                  if ( !v19 )
+                  part4->scale_AC.x = 0.0;
+                  part4->scale_AC.y = 0.0;
+                  part4->scale_AC.z = 0.0;
+                  pDamageYarare->flag_24 &= ~1u;
+                  rndRet2 = Rnd();
+                  flag2 = pEm->pEm_oya_430 == 0;
+                  pEm->Parts_hp_424 = rndRet2 % 3 + 2;
+                  if ( !flag2 )
                   {
-                    v20 = cModel::getPartsPtr(pEm, 0);
-                    SndCall(8u, 0xADu, &v20->world_70, pEm->pEm_oya_430->id_100, 0, pEm);
+                    part5 = cModel::getPartsPtr(pEm, 0);
+                    SndCall(8u, 0xADu, &part5->world_70, pEm->pEm_oya_430->id_100, 0, pEm);
                   }
                 }
               }
             }
           }
           break;
-        case 0xDu:
-        case 0x12u:
-        case 0x13u:
-        case 0x15u:
-        case 0x1Cu:
-        case 0x29u:
-        case 0x2Du:
-          v13 = cModel::getPartsPtr(pEm, 0);
-          v14 = &v13->world_70;
-          pOfs = v13->world_70;
-          Matrix2AxisAngle(v13->mat_C, &ang);
+        case 0xD:
+        case 0x12:
+        case 0x13:
+        case 0x15:
+        case 0x1C:
+        case 0x29:
+        case 0x2D:
+          part3 = cModel::getPartsPtr(pEm, 0);
+          p_world3 = &part3->world_70;
+          pOfs = part3->world_70;
+          Matrix2AxisAngle(part3->mat_C, &ang);
           EstSet_0(0, 0xFFFFFFFF, &pOfs, &ang, 0x10u, 0x62u, ESP_CORE_FLAG_NONE, 0, 0, 0);
           pEm->hp_324 = 0;
-          *(_DWORD *)&pEm->r_no_0_FC = 0x201;
-          v15 = pEm->pEm_oya_430;
-          if ( v15 )
+          *(uint32_t *)&pEm->r_no_0_FC = 0x201;
+          pEm_oya3 = pEm->pEm_oya_430;
+          if ( pEm_oya3 )
 LABEL_20:
-            SndCall(8u, 0xAEu, v14, v15->id_100, 0, pEm);
+            SndCall(8u, 0xAEu, p_world3, pEm_oya3->id_100, 0, pEm);
           break;
         default:
-          if ( m_pDamageYarare_18->parts_no_26 && (--pEm->Parts_hp_424, pEm->Parts_hp_424 <= 0) )
+          if ( pDamageYarare->parts_no_26 && (--pEm->Parts_hp_424, pEm->Parts_hp_424 <= 0) )
           {
             ++pEm->Break_num_428;
-            v22 = Rnd();
-            v6 = pEm;
-            v7 = pEm->Break_num_428 < 4;
-            pEm->Parts_hp_424 = v22 % 3 + 2;
-            if ( v7 )
+            rndRet3 = Rnd();
+            emShield = pEm;
+            flag = pEm->Break_num_428 < 4;
+            pEm->Parts_hp_424 = rndRet3 % 3 + 2;
+            if ( flag )
             {
 LABEL_17:
-              v11 = cModel::getPartsPtr(v6, m_pDamageYarare_18->parts_no_26 - 1);
-              v12 = &v11->world_70;
-              pOfs = v11->world_70;
-              v27 = (float *)v11;
-              Matrix2AxisAngle(v11->mat_C, &ang);
-              if ( m_pDamageYarare_18->parts_no_26 == 5 )
+              part2 = cModel::getPartsPtr(emShield, pDamageYarare->parts_no_26 - 1);
+              p_world2 = &part2->world_70;
+              pOfs = part2->world_70;
+              v27 = (float *)part2;
+              Matrix2AxisAngle(part2->mat_C, &ang);
+              if ( pDamageYarare->parts_no_26 == 5 )
                 EstSet_0(0, 0xFFFFFFFF, &pOfs, &ang, 0x10u, 0x63u, ESP_CORE_FLAG_NONE, 0, 0, 0);
               else
                 EstSet_0(0, 0xFFFFFFFF, &pOfs, &ang, 0x10u, 0x61u, ESP_CORE_FLAG_NONE, 0, 0, 0);
-              v26 = pEm->pEm_oya_430;
-              if ( v26 )
-                SndCall(8u, 0xADu, v12, v26->id_100, 0, pEm);
+              pEm_oya5 = pEm->pEm_oya_430;
+              if ( pEm_oya5 )
+                SndCall(8u, 0xADu, p_world2, pEm_oya5->id_100, 0, pEm);
               v27[0x2B] = 0.0;
               v27[0x2C] = 0.0;
               v27[0x2D] = 0.0;
-              m_pDamageYarare_18->flag_24 &= ~1u;
+              pDamageYarare->flag_24 &= ~1u;
             }
             else
             {
-              v23 = cModel::getPartsPtr(pEm, 0);
-              v24 = &v23->world_70;
-              pOfs = v23->world_70;
-              Matrix2AxisAngle(v23->mat_C, &ang);
+              part7 = cModel::getPartsPtr(pEm, 0);
+              p_world4 = &part7->world_70;
+              pOfs = part7->world_70;
+              Matrix2AxisAngle(part7->mat_C, &ang);
               EstSet_0(0, 0xFFFFFFFF, &pOfs, &ang, 0x10u, 0x62u, ESP_CORE_FLAG_NONE, 0, 0, 0);
-              v25 = pEm->pEm_oya_430;
-              if ( v25 )
-                SndCall(8u, 0xAEu, v24, v25->id_100, 0, pEm);
+              pEm_oya4 = pEm->pEm_oya_430;
+              if ( pEm_oya4 )
+                SndCall(8u, 0xAEu, p_world4, pEm_oya4->id_100, 0, pEm);
 LABEL_38:
               pEm->hp_324 = 0;
-              *(_DWORD *)&pEm->r_no_0_FC = 0x201;
+              *(uint32_t *)&pEm->r_no_0_FC = 0x201;
             }
           }
           else
@@ -288,42 +293,43 @@ LABEL_43:
 // FO: 0x001DB550 | RVA: 0x001DC150 | VA: 0x005DC150 | address: VERIFIED
 // 1.1.0 FO: 0x001DB680 | RVA: 0x001DC280 | VA: 0x005DC280 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEmShield::move(cEmShield *this)
+void cEmShield::move(cEmShield *this)
 {
-  UNIT_BE_FLAG be_flag_4; // eax
-  cEm *pEm_oya_430; // ecx
-  UNIT_BE_FLAG v4; // eax
-  int16_t always2_timer_458; // ax
-  int16_t v6; // ax
-  cParts *PartsPtr; // eax
-  cEm *v8; // eax
-  Vec dst; // [esp+4h] [ebp-10h] BYREF
+  UNIT_BE_FLAG be_flag;
+  cEm *pEm_oya;
+  UNIT_BE_FLAG v4;
+  int16_t always2_timer;
+  int16_t v6;
+  cParts *PartsPtr;
+  cEm *pEm_oya2;
+  Vec dst;
 
   emShieldDmCk(this);
   EmShield_R0_move_tbl[this->r_no_0_FC](this);
-  be_flag_4 = this->be_flag_4;
-  if ( (be_flag_4 & 0x201) == 1 )
+  be_flag = this->be_flag_4;
+  if ( (be_flag & 0x201) == 1 )
   {
-    pEm_oya_430 = this->pEm_oya_430;
-    if ( pEm_oya_430 )
+    pEm_oya = this->pEm_oya_430;
+    if ( pEm_oya )
     {
-      this->invisible_factor_154 = pEm_oya_430->invisible_factor_154;
+      this->invisible_factor_154 = pEm_oya->invisible_factor_154;
       this->invisible_factor2_158 = this->pEm_oya_430->invisible_factor2_158;
       if ( (this->pEm_oya_430->be_flag_4 & 2) != 0 )
-        v4 = be_flag_4 | 2;
+        v4 = be_flag | 2;
       else
-        v4 = be_flag_4 & 0xFFFFFFFD;
+        v4 = be_flag & 0xFFFFFFFD;
       this->be_flag_4 = v4;
     }
     if ( (this->Be_flg_408 & 2) != 0 )
       this->be_flag_4 &= ~2u;
     if ( (this->be_flag_4 & 2) != 0 && this->eff_id_always2_4A9 != 0xFF && this->est_id_always2_4AA != 0xFF )
     {
-      always2_timer_458 = this->always2_timer_458;
-      if ( always2_timer_458 )
+      always2_timer = this->always2_timer_458;
+      if ( always2_timer )
       {
-        v6 = always2_timer_458 - 1;
+        v6 = always2_timer - 1;
         this->always2_timer_458 = v6;
         if ( !v6 )
         {
@@ -344,18 +350,18 @@ void __thiscall cEmShield::move(cEmShield *this)
         }
       }
     }
-    v8 = this->pEm_oya_430;
-    if ( v8 )
+    pEm_oya2 = this->pEm_oya_430;
+    if ( pEm_oya2 )
     {
-      if ( v8->hp_324 > 0 )
+      if ( pEm_oya2->hp_324 > 0 )
       {
-        if ( (v8->be_flag_4 & 0x201) != 1 )
+        if ( (pEm_oya2->be_flag_4 & 0x201) != 1 )
           cEmMgr::destroy(&EmMgr, this);
       }
       else
       {
         this->hp_324 = 0;
-        *(_DWORD *)&this->r_no_0_FC = 0x201;
+        *(uint32_t *)&this->r_no_0_FC = 0x201;
       }
     }
   }
@@ -368,9 +374,9 @@ void __thiscall cEmShield::move(cEmShield *this)
 // 1.1.0 FO: 0x001DB860 | RVA: 0x001DC460 | VA: 0x005DC460 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl emShield_R0_Init(cEmShield *pEm)
+void emShield_R0_Init(cEmShield *pEm)
 {
-  *(_DWORD *)&pEm->r_no_0_FC = 1;
+  *(uint32_t *)&pEm->r_no_0_FC = 1;
 }
 
 //======================================================================
@@ -379,7 +385,7 @@ void __cdecl emShield_R0_Init(cEmShield *pEm)
 // 1.1.0 FO: 0x001DB880 | RVA: 0x001DC480 | VA: 0x005DC480 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl emShield_R0_Move(cEmShield *pEm)
+void emShield_R0_Move(cEmShield *pEm)
 {
   EmShield_R1_move_tbl[pEm->r_no_1_FD](pEm);
 }
@@ -390,7 +396,7 @@ void __cdecl emShield_R0_Move(cEmShield *pEm)
 // 1.1.0 FO: 0x001DB8B0 | RVA: 0x001DC4B0 | VA: 0x005DC4B0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl emShield_R1_Set(cEmShield *pEm)
+void emShield_R1_Set(cEmShield *pEm)
 {
   if ( pEm->Motion_1D8.fcvDataPtr_0 )
   {
@@ -412,10 +418,10 @@ void __cdecl emShield_R1_Set(cEmShield *pEm)
 // 1.1.0 FO: 0x001DB930 | RVA: 0x001DC530 | VA: 0x005DC530 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl emShield_R1_LostWait(cEmShield *pEm)
+void emShield_R1_LostWait(cEmShield *pEm)
 {
-  float v1; // [esp+8h] [ebp-14h]
-  Vec pos2d; // [esp+Ch] [ebp-10h] BYREF
+  float v1;
+  Vec pos2d;
 
   if ( pEm->r_no_2_FE )
   {
@@ -437,7 +443,7 @@ void __cdecl emShield_R1_LostWait(cEmShield *pEm)
     {
       pEm->invisible_factor_154 = 0.0;
 LABEL_10:
-      *(_DWORD *)&pEm->r_no_0_FC = 0x201;
+      *(uint32_t *)&pEm->r_no_0_FC = 0x201;
       goto LABEL_11;
     }
   }
@@ -462,7 +468,7 @@ LABEL_11:
 // 1.1.0 FO: 0x001DBAD0 | RVA: 0x001DC6D0 | VA: 0x005DC6D0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl emShield_R1_Lost(cEmShield *pEm)
+void emShield_R1_Lost(cEmShield *pEm)
 {
   if ( !pEm->r_no_2_FE )
   {
@@ -483,72 +489,72 @@ void __cdecl emShield_R1_Lost(cEmShield *pEm)
 // 1.1.0 FO: 0x001DBB60 | RVA: 0x001DC760 | VA: 0x005DC760 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl emShield_R1_Fall(cEmShield *pEm)
+void emShield_R1_Fall(cEmShield *pEm)
 {
-  Vec *v1; // ebx
-  Vec *p_a; // edi
-  float v3; // edx
-  float v4; // eax
-  unsigned int i; // edi
-  Vec *v6; // eax
-  float *p_y; // edi
-  int v8; // ebx
-  int v9; // ecx
-  Vec *v10; // edi
-  Vec *v11; // ebx
-  double v12; // st7
-  float *v13; // edi
-  bool v14; // zf
-  cParts *PartsPtr; // eax
-  uint8_t eff_id_fall_4A1; // cl
-  uint8_t est_id_fall_4A2; // al
-  Vec *v18; // ebx
-  double v19; // st7
-  double v20; // st7
-  double v21; // st6
-  double v22; // st5
-  float v23; // eax
-  double v24; // st4
-  float v25; // ecx
-  double v26; // st3
-  double v27; // st2
-  double v28; // st1
-  cParts *v29; // edi
-  uint8_t eff_id_water_4A7; // cl
-  uint8_t est_id_water_4A8; // al
-  double v32; // [esp+18h] [ebp-F4h]
-  float v33; // [esp+1Ch] [ebp-F0h]
-  float v34; // [esp+24h] [ebp-E8h]
-  float v35; // [esp+24h] [ebp-E8h]
-  float scale; // [esp+24h] [ebp-E8h]
-  int v37; // [esp+28h] [ebp-E4h]
-  int v38; // [esp+28h] [ebp-E4h]
-  int v39; // [esp+2Ch] [ebp-E0h]
-  int j; // [esp+2Ch] [ebp-E0h]
-  Vec b; // [esp+30h] [ebp-DCh] BYREF
-  Vec axb; // [esp+3Ch] [ebp-D0h] BYREF
-  Vec unit; // [esp+48h] [ebp-C4h] BYREF
-  Vec src; // [esp+54h] [ebp-B8h] BYREF
-  Vec v45; // [esp+60h] [ebp-ACh] BYREF
-  float v46; // [esp+6Ch] [ebp-A0h]
-  float v47; // [esp+70h] [ebp-9Ch]
-  float v48; // [esp+74h] [ebp-98h]
-  float v49; // [esp+78h] [ebp-94h]
-  float v50; // [esp+7Ch] [ebp-90h]
-  float v51; // [esp+80h] [ebp-8Ch]
-  Vec a; // [esp+84h] [ebp-88h] BYREF
-  float x; // [esp+9Ch] [ebp-70h]
-  float y; // [esp+A0h] [ebp-6Ch] BYREF
-  float z; // [esp+A4h] [ebp-68h]
-  _DWORD v56[2]; // [esp+A8h] [ebp-64h]
-  Vec v57; // [esp+B0h] [ebp-5Ch] BYREF
-  Vec v58; // [esp+C8h] [ebp-44h]
-  Vec v59[2]; // [esp+DCh] [ebp-30h] BYREF
-  Vec v60; // [esp+F4h] [ebp-18h]
+  Vec *src2;
+  Vec *p_a;
+  float v3;
+  float v4;
+  uint32_t i;
+  Vec *vec2;
+  float *p_y;
+  int v8;
+  int j2;
+  Vec *a_b;
+  Vec *ab;
+  double v12;
+  float *v13;
+  bool flag;
+  cParts *PartsPtr;
+  uint8_t eff_id_fall;
+  uint8_t est_id_fall;
+  Vec *vec3;
+  double v19;
+  double y2;
+  double x2;
+  double z2;
+  float v23;
+  double v24;
+  float v25;
+  double v26;
+  double v27;
+  double v28;
+  cParts *part;
+  uint8_t eff_id_water;
+  uint8_t est_id_water;
+  double v32;
+  float v33;
+  float pSVECMagRet;
+  float v35;
+  float scale;
+  int v37;
+  int v38;
+  int v39;
+  int j;
+  Vec b;
+  Vec axb;
+  Vec unit;
+  Vec src;
+  Vec vec4;
+  float v46;
+  float v47;
+  float v48;
+  float v49;
+  float v50;
+  float v51;
+  Vec a;
+  float x;
+  float y;
+  float z;
+  uint32_t v56[2];
+  Vec vec5;
+  Vec vec6;
+  Vec vec7[2];
+  Vec vec8;
 
-  v45.x = -200.0;
-  v45.y = 30.0;
-  v45.z = 500.0;
+  vec4.x = -200.0;
+  vec4.y = 30.0;
+  vec4.z = 500.0;
   v46 = -200.0;
   pEm->hp_324 = 0;
   v47 = 30.0;
@@ -557,39 +563,39 @@ void __cdecl emShield_R1_Fall(cEmShield *pEm)
   v50 = 30.0;
   v51 = 0.0;
   cEm::setStatus(pEm, EM_STATUS_LOCKOFF);
-  v1 = &v45;
+  src2 = &vec4;
   p_a = &a;
   v33 = cSatMgr::getFloor(&EatMgr, &pEm->pos_94, 0, 600.0, 100000.0, 0) + 80.0;
   v39 = 3;
   x = pEm->spd_460[0].x;
   y = pEm->spd_460[0].y;
   z = pEm->spd_460[0].z;
-  v58.x = pEm->spd_460[1].x;
-  v58.y = pEm->spd_460[1].y;
-  v58.z = pEm->spd_460[1].z;
-  v60.x = pEm->spd_460[2].x;
-  v60.y = pEm->spd_460[2].y;
-  v60.z = pEm->spd_460[2].z;
+  vec6.x = pEm->spd_460[1].x;
+  vec6.y = pEm->spd_460[1].y;
+  vec6.z = pEm->spd_460[1].z;
+  vec8.x = pEm->spd_460[2].x;
+  vec8.y = pEm->spd_460[2].y;
+  vec8.z = pEm->spd_460[2].z;
   do
   {
-    PSMTXMultVec(pEm->mat_C, v1, p_a);
+    PSMTXMultVec(pEm->mat_C, src2, p_a);
     v3 = p_a->y;
     v4 = p_a->z;
     p_a[1].x = p_a->x;
     p_a[1].y = v3;
     p_a[1].z = v4;
     p_a = (Vec *)((char *)p_a + 0x2C);
-    ++v1;
+    ++src2;
     --v39;
   }
   while ( v39 );
   for ( i = 0; i < 3; ++i )
   {
     if ( i == 2 )
-      v6 = &a;
+      vec2 = &a;
     else
-      v6 = (Vec *)((char *)&v57 + 0x2C * i);
-    *(float *)&v56[0xB * i] = GetDistance3((Vec *)((char *)&a + 0x2C * i), v6);
+      vec2 = (Vec *)((char *)&vec5 + 0x2C * i);
+    *(float *)&v56[0xB * i] = GetDistance3((Vec *)((char *)&a + 0x2C * i), vec2);
   }
   p_y = &y;
   v8 = 3;
@@ -605,32 +611,32 @@ void __cdecl emShield_R1_Fall(cEmShield *pEm)
   v37 = 0x1E;
   do
   {
-    v9 = 0;
-    for ( j = 0; ; v9 = j )
+    j2 = 0;
+    for ( j = 0; ; j2 = j )
     {
-      v10 = (Vec *)((char *)&a + 0x2C * v9);
-      v11 = &a;
-      if ( v9 != 2 )
-        v11 = (Vec *)((char *)&v57 + 0x2C * v9);
-      PSVECSubtract(v11, (Vec *)((char *)&a + 0x2C * v9), &b);
-      v34 = PSVECMag(&b);
-      v12 = v34;
-      v35 = (v10[3].x - v34) * 0.5;
+      a_b = (Vec *)((char *)&a + 0x2C * j2);
+      ab = &a;
+      if ( j2 != 2 )
+        ab = (Vec *)((char *)&vec5 + 0x2C * j2);
+      PSVECSubtract(ab, (Vec *)((char *)&a + 0x2C * j2), &b);
+      pSVECMagRet = PSVECMag(&b);
+      v12 = pSVECMagRet;
+      v35 = (a_b[3].x - pSVECMagRet) * 0.5;
       scale = 1.0 / v12 * v35;
       PSVECScale(&b, &b, scale);
-      PSVECAdd(v11, &b, v11);
-      PSVECSubtract(v10, &b, v10);
-      if ( v33 > (double)v10->y )
+      PSVECAdd(ab, &b, ab);
+      PSVECSubtract(a_b, &b, a_b);
+      if ( v33 > (double)a_b->y )
       {
-        v10->y = v33;
-        LODWORD(v10[3].y) = 1;
+        a_b->y = v33;
+        LODWORD(a_b[3].y) = 1;
       }
-      if ( v11->y < (double)v33 )
+      if ( ab->y < (double)v33 )
       {
-        v11->y = v33;
-        LODWORD(v11[3].y) = 1;
+        ab->y = v33;
+        LODWORD(ab[3].y) = 1;
       }
-      if ( (unsigned int)++j >= 3 )
+      if ( (uint32_t)++j >= 3 )
         break;
     }
     --v37;
@@ -640,30 +646,30 @@ void __cdecl emShield_R1_Fall(cEmShield *pEm)
   v38 = 3;
   do
   {
-    if ( *((_DWORD *)v13 + 3) )
+    if ( *((uint32_t *)v13 + 3) )
     {
       if ( !pEm->se_ck_fall_493 && *v13 < -50.0 )
       {
-        v14 = pEm->Water_ck_4AC == 0;
+        flag = pEm->Water_ck_4AC == 0;
         pEm->se_ck_fall_493 = 1;
-        if ( v14 && pEm->pEm_old_434 )
+        if ( flag && pEm->pEm_old_434 )
         {
           PartsPtr = cModel::getPartsPtr(pEm, 0);
           SndCall(8u, 0xAFu, &PartsPtr->world_70, pEm->pEm_old_434->id_100, 0, pEm);
         }
-        eff_id_fall_4A1 = pEm->eff_id_fall_4A1;
-        if ( eff_id_fall_4A1 != 0xFF )
+        eff_id_fall = pEm->eff_id_fall_4A1;
+        if ( eff_id_fall != 0xFF )
         {
-          est_id_fall_4A2 = pEm->est_id_fall_4A2;
-          if ( est_id_fall_4A2 != 0xFF )
-            EstSet_0(pEm, 0xFFFFFFFF, 0, 0, eff_id_fall_4A1, est_id_fall_4A2, ESP_CORE_FLAG_NONE, 0, pEm, 0);
+          est_id_fall = pEm->est_id_fall_4A2;
+          if ( est_id_fall != 0xFF )
+            EstSet_0(pEm, 0xFFFFFFFF, 0, 0, eff_id_fall, est_id_fall, ESP_CORE_FLAG_NONE, 0, pEm, 0);
         }
       }
       EffectEspDelete(ESP_CORE_FLAG_NONE, pEm->EffKindId_4AB, pEm, 0);
       EffectEspgenDelete(ESP_CORE_FLAG_NONE, pEm->EffKindId_4AB, pEm);
       EffectEfmDelete(ESP_CORE_FLAG_NONE, pEm->EffKindId_4AB, pEm);
-      v18 = (Vec *)(v13 + 0xFFFFFFFF);
-      v13[0xFFFFFFFF] = (fRand0_1() * 0.2000000029802322 + 0.5) * v13[0xFFFFFFFF];
+      vec3 = (Vec *)(v13 + 0xFFFFFFFF);
+      v13[-1] = (fRand0_1() * 0.2000000029802322 + 0.5) * v13[-1];
       *v13 = -((fRand0_1() * 0.2000000029802322 + 0.5) * *v13);
       v13[1] = (fRand0_1() * 0.2000000029802322 + 0.5) * v13[1];
       if ( pEm->Gravity_45C >= (double)*v13 && *v13 > 0.0 )
@@ -671,10 +677,10 @@ void __cdecl emShield_R1_Fall(cEmShield *pEm)
     }
     else
     {
-      v18 = (Vec *)(v13 + 0xFFFFFFFF);
+      vec3 = (Vec *)(v13 + 0xFFFFFFFF);
       PSVECSubtract((const Vec *)(v13 + 0xFFFFFFF9), (const Vec *)(v13 + 0xFFFFFFFC), (Vec *)(v13 + 0xFFFFFFFF));
     }
-    PSVECScale(v18, v18, 0.99900001);
+    PSVECScale(vec3, vec3, 0.99900001);
     v13 += 0xB;
     --v38;
   }
@@ -682,10 +688,10 @@ void __cdecl emShield_R1_Fall(cEmShield *pEm)
   pEm->spd_460[0].x = x;
   pEm->spd_460[0].y = y;
   pEm->spd_460[0].z = z;
-  pEm->spd_460[1] = v58;
-  pEm->spd_460[2] = v60;
-  PSVECSubtract(&a, &v57, &unit);
-  PSVECSubtract(v59, &v57, &src);
+  pEm->spd_460[1] = vec6;
+  pEm->spd_460[2] = vec8;
+  PSVECSubtract(&a, &vec5, &unit);
+  PSVECSubtract(vec7, &vec5, &src);
   PSVECCrossProduct(&unit, &src, &axb);
   PSVECCrossProduct(&axb, &unit, &src);
   v19 = 0.0;
@@ -730,54 +736,54 @@ void __cdecl emShield_R1_Fall(cEmShield *pEm)
   pEm->mat_C[0][2] = unit.x;
   pEm->mat_C[1][2] = unit.y;
   pEm->mat_C[2][2] = unit.z;
-  PSVECScale(&v45, &b, -1.0);
+  PSVECScale(&vec4, &b, -1.0);
   TransMatrix(pEm->mat_C, &a);
   PSMTXMultVec(pEm->mat_C, &b, &b);
   TransMatrix(pEm->mat_C, &b);
-  v20 = y;
-  v21 = x;
-  v22 = z;
+  y2 = y;
+  x2 = x;
+  z2 = z;
   v23 = b.y;
-  v24 = v58.x;
+  v24 = vec6.x;
   v25 = b.z;
-  v26 = v58.y;
-  v27 = v58.z;
+  v26 = vec6.y;
+  v27 = vec6.z;
   pEm->pos_94.x = b.x;
-  v28 = v60.x;
+  v28 = vec8.x;
   pEm->pos_94.y = v23;
-  v32 = v60.y;
+  v32 = vec8.y;
   pEm->pos_94.z = v25;
   *((float *)&v32 + 1) = v27 * v27
                        + v26 * v26
                        + v24 * v24
-                       + v22 * v22
-                       + v20 * v20
-                       + v21 * v21
+                       + z2 * z2
+                       + y2 * y2
+                       + x2 * x2
                        + v28 * v28
                        + v32 * v32
-                       + v60.z * v60.z;
+                       + vec8.z * vec8.z;
   if ( *((float *)&v32 + 1) < 25.0 )
   {
     pEm->pos_94.x = pEm->mat_C[0][3];
     pEm->pos_94.y = pEm->mat_C[1][3];
     pEm->pos_94.z = pEm->mat_C[2][3];
     Matrix2AxisAngle(pEm->mat_C, &pEm->ang_A0);
-    *(_DWORD *)&pEm->r_no_0_FC = 0x101;
+    *(uint32_t *)&pEm->r_no_0_FC = 0x101;
   }
   cModel::partsWorldCalc(pEm);
   if ( !pEm->Water_ck_4AC )
   {
-    v29 = cModel::getPartsPtr(pEm, 0);
+    part = cModel::getPartsPtr(pEm, 0);
     if ( CheckInWater(pEm, 0) )
     {
-      eff_id_water_4A7 = pEm->eff_id_water_4A7;
-      if ( eff_id_water_4A7 != 0xFF )
+      eff_id_water = pEm->eff_id_water_4A7;
+      if ( eff_id_water != 0xFF )
       {
-        est_id_water_4A8 = pEm->est_id_water_4A8;
-        if ( est_id_water_4A8 != 0xFF )
-          EstSet_0(0, 0xFFFFFFFF, &pEm->pos_94, 0, eff_id_water_4A7, est_id_water_4A8, ESP_CORE_FLAG_NONE, 0, 0, 0);
+        est_id_water = pEm->est_id_water_4A8;
+        if ( est_id_water != 0xFF )
+          EstSet_0(0, 0xFFFFFFFF, &pEm->pos_94, 0, eff_id_water, est_id_water, ESP_CORE_FLAG_NONE, 0, 0, 0);
       }
-      SndCall(6u, 0x17u, &v29->world_70, 0, 0, pEm);
+      SndCall(6u, 0x17u, &part->world_70, 0, 0, pEm);
       pEm->Water_ck_4AC = 1;
     }
   }
@@ -788,8 +794,9 @@ void __cdecl emShield_R1_Fall(cEmShield *pEm)
 // FO: 0x001DC450 | RVA: 0x001DD050 | VA: 0x005DD050 | address: VERIFIED
 // 1.1.0 FO: 0x001DC580 | RVA: 0x001DD180 | VA: 0x005DD180 | code: same
 // called by: em10ShieldSet
+// call: __thiscall
 //======================================================================
-void __thiscall cEmShield::setParent(cEmShield *this, cEm *pEm, uint32_t oya_parts, uint32_t mode)
+void cEmShield::setParent(cEmShield *this, cEm *pEm, uint32_t oya_parts, uint32_t mode)
 {
   this->oya_parts_438 = oya_parts;
   this->pEm_oya_430 = pEm;
@@ -797,7 +804,7 @@ void __thiscall cEmShield::setParent(cEmShield *this, cEm *pEm, uint32_t oya_par
     this->Be_flg_408 |= 1u;
   else
     this->Be_flg_408 &= ~1u;
-  *(_DWORD *)&this->r_no_0_FC = 0x301;
+  *(uint32_t *)&this->r_no_0_FC = 0x301;
 }
 
 //======================================================================
@@ -805,22 +812,23 @@ void __thiscall cEmShield::setParent(cEmShield *this, cEm *pEm, uint32_t oya_par
 // FO: 0x001DC4B0 | RVA: 0x001DD0B0 | VA: 0x005DD0B0 | address: VERIFIED
 // 1.1.0 FO: 0x001DC5E0 | RVA: 0x001DD1E0 | VA: 0x005DD1E0 | code: same
 // called by: em10LostHead, em10_R1_Die_Cramp, em10_R1_Die_Down, em10_R1_Die_Normal, em10_R1_Die_RunDown, em10_R1_Dm_Blow, em10_R1_Dm_FS, em10_R1_Dm_Fence (+13 more)
+// call: __thiscall
 //======================================================================
-void __thiscall cEmShield::setFall(cEmShield *this, Vec *pSpd, float gravity)
+void cEmShield::setFall(cEmShield *this, Vec *pSpd, float gravity)
 {
-  double v3; // st7
-  unsigned int v5; // edi
-  double x; // st6
-  float v7; // [esp+10h] [ebp-44h]
-  float v8; // [esp+10h] [ebp-44h]
-  float rad; // [esp+10h] [ebp-44h]
-  float v10; // [esp+10h] [ebp-44h]
-  float v11; // [esp+10h] [ebp-44h]
-  float v12; // [esp+10h] [ebp-44h]
-  uint32_t *v13; // [esp+10h] [ebp-44h]
-  float v14; // [esp+10h] [ebp-44h]
-  Vec dst; // [esp+14h] [ebp-40h] BYREF
-  float m[3][4]; // [esp+20h] [ebp-34h] BYREF
+  double v3;
+  uint32_t v5;
+  double x;
+  float atan2fRet;
+  float v8;
+  float rad;
+  float atan2fRet2;
+  float v11;
+  float rad2;
+  uint32_t *v13;
+  float v14;
+  Vec dst;
+  float m[3][4];
 
   v3 = 0.0;
   v5 = 0;
@@ -834,12 +842,12 @@ void __thiscall cEmShield::setFall(cEmShield *this, Vec *pSpd, float gravity)
       {
         if ( v3 != x || v3 != pSpd->z )
         {
-          v10 = atan2f(pSpd->z, pSpd->x);
-          v3 = v10;
+          atan2fRet2 = atan2f(pSpd->z, pSpd->x);
+          v3 = atan2fRet2;
         }
         v11 = v3;
-        v12 = v11 + 1.570796370506287;
-        PSMTXRotRad(m, 0x79, v12);
+        rad2 = v11 + 1.570796370506287;
+        PSMTXRotRad(m, 0x79, rad2);
         PSMTXMultVec(m, pSpd, &dst);
         this->spd_460[1] = dst;
       }
@@ -854,8 +862,8 @@ void __thiscall cEmShield::setFall(cEmShield *this, Vec *pSpd, float gravity)
         }
         if ( v3 != x || v3 != pSpd->z )
         {
-          v7 = atan2f(pSpd->z, pSpd->x);
-          v3 = v7;
+          atan2fRet = atan2f(pSpd->z, pSpd->x);
+          v3 = atan2fRet;
         }
         v8 = v3;
         rad = v8 - 1.570796370506287;
@@ -885,7 +893,7 @@ LABEL_16:
   this->pos_94.y = this->mat_C[1][3];
   this->pos_94.z = this->mat_C[2][3];
   Matrix2AxisAngle(this->mat_C, &this->ang_A0);
-  *(_DWORD *)&this->r_no_0_FC = 0x401;
+  *(uint32_t *)&this->r_no_0_FC = 0x401;
 }
 
 //======================================================================
@@ -893,8 +901,9 @@ LABEL_16:
 // FO: 0x001DC760 | RVA: 0x001DD360 | VA: 0x005DD360 | address: VERIFIED
 // 1.1.0 FO: 0x001DC890 | RVA: 0x001DD490 | VA: 0x005DD490 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEmShield::setSeFall(cEmShield *this, uint8_t se_id, uint8_t se_no, uint8_t em_id)
+void cEmShield::setSeFall(cEmShield *this, uint8_t se_id, uint8_t se_no, uint8_t em_id)
 {
   this->se_id_fall_490 = se_id;
   this->se_no_fall_491 = se_no;
@@ -907,8 +916,9 @@ void __thiscall cEmShield::setSeFall(cEmShield *this, uint8_t se_id, uint8_t se_
 // FO: 0x001DC7A0 | RVA: 0x001DD3A0 | VA: 0x005DD3A0 | address: VERIFIED
 // 1.1.0 FO: 0x001DC8D0 | RVA: 0x001DD4D0 | VA: 0x005DD4D0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEmShield::setSeDamage(cEmShield *this, uint8_t se_id, uint8_t se_no, uint8_t em_id)
+void cEmShield::setSeDamage(cEmShield *this, uint8_t se_id, uint8_t se_no, uint8_t em_id)
 {
   this->se_id_dm_497 = se_id;
   this->se_no_dm_498 = se_no;
@@ -920,8 +930,9 @@ void __thiscall cEmShield::setSeDamage(cEmShield *this, uint8_t se_id, uint8_t s
 // FO: 0x001DC7D0 | RVA: 0x001DD3D0 | VA: 0x005DD3D0 | address: VERIFIED
 // 1.1.0 FO: 0x001DC900 | RVA: 0x001DD500 | VA: 0x005DD500 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEmShield::setSeHit(cEmShield *this, uint8_t se_id, uint8_t se_no, uint8_t em_id)
+void cEmShield::setSeHit(cEmShield *this, uint8_t se_id, uint8_t se_no, uint8_t em_id)
 {
   this->se_id_hit_494 = se_id;
   this->se_no_hit_495 = se_no;
@@ -933,8 +944,9 @@ void __thiscall cEmShield::setSeHit(cEmShield *this, uint8_t se_id, uint8_t se_n
 // FO: 0x001DC800 | RVA: 0x001DD400 | VA: 0x005DD400 | address: VERIFIED
 // 1.1.0 FO: 0x001DC930 | RVA: 0x001DD530 | VA: 0x005DD530 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEmShield::setSeHitWall(cEmShield *this, uint8_t se_id, uint8_t se_no, uint8_t em_id)
+void cEmShield::setSeHitWall(cEmShield *this, uint8_t se_id, uint8_t se_no, uint8_t em_id)
 {
   this->se_id_hit_w_49E = se_id;
   this->se_no_hit_w_49F = se_no;
@@ -946,8 +958,9 @@ void __thiscall cEmShield::setSeHitWall(cEmShield *this, uint8_t se_id, uint8_t 
 // FO: 0x001DC830 | RVA: 0x001DD430 | VA: 0x005DD430 | address: VERIFIED
 // 1.1.0 FO: 0x001DC960 | RVA: 0x001DD560 | VA: 0x005DD560 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEmShield::setSeThrow(cEmShield *this, uint8_t se_id, uint8_t se_no, uint8_t em_id, uint8_t wait)
+void cEmShield::setSeThrow(cEmShield *this, uint8_t se_id, uint8_t se_no, uint8_t em_id, uint8_t wait)
 {
   this->se_id_throw_49A = se_id;
   this->se_no_throw_49B = se_no;
@@ -960,8 +973,9 @@ void __thiscall cEmShield::setSeThrow(cEmShield *this, uint8_t se_id, uint8_t se
 // FO: 0x001DC870 | RVA: 0x001DD470 | VA: 0x005DD470 | address: VERIFIED
 // 1.1.0 FO: 0x001DC9A0 | RVA: 0x001DD5A0 | VA: 0x005DD5A0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEmShield::setEffFall(cEmShield *this, uint8_t eff_id, uint8_t est_id)
+void cEmShield::setEffFall(cEmShield *this, uint8_t eff_id, uint8_t est_id)
 {
   this->eff_id_fall_4A1 = eff_id;
   this->est_id_fall_4A2 = est_id;
@@ -972,8 +986,9 @@ void __thiscall cEmShield::setEffFall(cEmShield *this, uint8_t eff_id, uint8_t e
 // FO: 0x001DC890 | RVA: 0x001DD490 | VA: 0x005DD490 | address: VERIFIED
 // 1.1.0 FO: 0x001DC9C0 | RVA: 0x001DD5C0 | VA: 0x005DD5C0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEmShield::setEffDamage(cEmShield *this, uint8_t eff_id, uint8_t est_id)
+void cEmShield::setEffDamage(cEmShield *this, uint8_t eff_id, uint8_t est_id)
 {
   this->eff_id_dm_4A5 = eff_id;
   this->est_id_dm_4A6 = est_id;
@@ -984,8 +999,9 @@ void __thiscall cEmShield::setEffDamage(cEmShield *this, uint8_t eff_id, uint8_t
 // FO: 0x001DC8B0 | RVA: 0x001DD4B0 | VA: 0x005DD4B0 | address: VERIFIED
 // 1.1.0 FO: 0x001DC9E0 | RVA: 0x001DD5E0 | VA: 0x005DD5E0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEmShield::setEffHit(cEmShield *this, uint8_t eff_id, uint8_t est_id)
+void cEmShield::setEffHit(cEmShield *this, uint8_t eff_id, uint8_t est_id)
 {
   this->eff_id_hit_4A3 = eff_id;
   this->est_id_hit_4A4 = est_id;
@@ -996,8 +1012,9 @@ void __thiscall cEmShield::setEffHit(cEmShield *this, uint8_t eff_id, uint8_t es
 // FO: 0x001DC8D0 | RVA: 0x001DD4D0 | VA: 0x005DD4D0 | address: VERIFIED
 // 1.1.0 FO: 0x001DCA00 | RVA: 0x001DD600 | VA: 0x005DD600 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEmShield::setEffWater(cEmShield *this, uint8_t eff_id, uint8_t est_id)
+void cEmShield::setEffWater(cEmShield *this, uint8_t eff_id, uint8_t est_id)
 {
   this->eff_id_water_4A7 = eff_id;
   this->est_id_water_4A8 = est_id;
@@ -1008,8 +1025,9 @@ void __thiscall cEmShield::setEffWater(cEmShield *this, uint8_t eff_id, uint8_t 
 // FO: 0x001DC8F0 | RVA: 0x001DD4F0 | VA: 0x005DD4F0 | address: VERIFIED
 // 1.1.0 FO: 0x001DCA20 | RVA: 0x001DD620 | VA: 0x005DD620 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEmShield::setEffAlways(cEmShield *this, uint8_t eff_id, EST_ID est_id)
+void cEmShield::setEffAlways(cEmShield *this, uint8_t eff_id, EST_ID est_id)
 {
   EstSet_0(this, 0xFFFFFFFF, 0, 0, eff_id, est_id, ESP_CORE_FLAG_NO_DELETE, this->EffKindId_4AB, this, 0);
 }
@@ -1019,8 +1037,9 @@ void __thiscall cEmShield::setEffAlways(cEmShield *this, uint8_t eff_id, EST_ID 
 // FO: 0x001DC930 | RVA: 0x001DD530 | VA: 0x005DD530 | address: VERIFIED
 // 1.1.0 FO: 0x001DCA60 | RVA: 0x001DD660 | VA: 0x005DD660 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEmShield::setEffAlways2(
+void cEmShield::setEffAlways2(
         cEmShield *this,
         uint8_t eff_id,
         uint8_t est_id,
@@ -1041,8 +1060,9 @@ void __thiscall cEmShield::setEffAlways2(
 // FO: 0x001DC9A0 | RVA: 0x001DD5A0 | VA: 0x005DD5A0 | address: VERIFIED
 // 1.1.0 FO: 0x001DCAD0 | RVA: 0x001DD6D0 | VA: 0x005DD6D0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEmShield::setTransMode(cEmShield *this, uint32_t mode)
+void cEmShield::setTransMode(cEmShield *this, uint32_t mode)
 {
   if ( mode )
     this->Be_flg_408 &= ~2u;
@@ -1055,12 +1075,13 @@ void __thiscall cEmShield::setTransMode(cEmShield *this, uint32_t mode)
 // FO: 0x001DC9D0 | RVA: 0x001DD5D0 | VA: 0x005DD5D0 | address: VERIFIED
 // 1.1.0 FO: 0x001DCB00 | RVA: 0x001DD700 | VA: 0x005DD700 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEmShield::setLost(cEmShield *this)
+void cEmShield::setLost(cEmShield *this)
 {
   this->be_flag_4 &= ~2u;
   this->hp_324 = 0;
-  *(_DWORD *)&this->r_no_0_FC = 0x201;
+  *(uint32_t *)&this->r_no_0_FC = 0x201;
 }
 
 //======================================================================
@@ -1069,26 +1090,26 @@ void __thiscall cEmShield::setLost(cEmShield *this)
 // 1.1.0 FO: 0x001DCB20 | RVA: 0x001DD720 | VA: 0x005DD720 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl emShield_R1_Parent(cEmShield *pEm)
+void emShield_R1_Parent(cEmShield *pEm)
 {
-  cEm *pEm_oya_430; // ebx
-  float *v2; // edi
-  cParts *PartsPtr; // eax
-  float *p_Fall_wait_42C; // ecx
-  Vec src; // [esp+10h] [ebp-58h] BYREF
-  Vec unit; // [esp+1Ch] [ebp-4Ch] BYREF
-  Vec v7; // [esp+28h] [ebp-40h] BYREF
-  float ab[3][4]; // [esp+34h] [ebp-34h] BYREF
+  cEm *pEm_oya;
+  float *mat;
+  cParts *PartsPtr;
+  float *p_Fall_wait;
+  Vec src;
+  Vec unit;
+  Vec vec2;
+  float ab[3][4];
 
-  pEm_oya_430 = pEm->pEm_oya_430;
-  v2 = pEm->mat_C[0];
+  pEm_oya = pEm->pEm_oya_430;
+  mat = pEm->mat_C[0];
   RotMatrix(pEm->mat_C, &pEm->ang_A0);
   TransMatrix(pEm->mat_C, &pEm->pos_94);
   ScaleMatrix(pEm->mat_C, &pEm->scale_AC);
-  if ( pEm_oya_430 && pEm_oya_430->childParts_F4 )
+  if ( pEm_oya && pEm_oya->childParts_F4 )
   {
-    PartsPtr = cModel::getPartsPtr(pEm_oya_430, pEm->oya_parts_438);
-    PSMTXConcat(PartsPtr->mat_C, (const float (*)[4])v2, ab);
+    PartsPtr = cModel::getPartsPtr(pEm_oya, pEm->oya_parts_438);
+    PSMTXConcat(PartsPtr->mat_C, (const float (*)[4])mat, ab);
     if ( (pEm->Be_flg_408 & 1) == 0 )
     {
       src.x = ab[0][0];
@@ -1097,29 +1118,29 @@ void __cdecl emShield_R1_Parent(cEmShield *pEm)
       unit.x = ab[0][1];
       unit.y = ab[1][1];
       unit.z = ab[2][1];
-      v7.x = ab[0][2];
-      v7.y = ab[1][2];
-      v7.z = ab[2][2];
+      vec2.x = ab[0][2];
+      vec2.y = ab[1][2];
+      vec2.z = ab[2][2];
       if ( 0.0 == ab[0][0] && 0.0 == ab[1][0] && 0.0 == ab[2][0] )
         src.x = 1.0;
       PSVECNormalize(&src, &src);
       if ( 0.0 == unit.x && 0.0 == unit.y && 0.0 == unit.z )
         unit.y = 1.0;
       PSVECNormalize(&unit, &unit);
-      if ( 0.0 != v7.x || 0.0 != v7.y )
+      if ( 0.0 != vec2.x || 0.0 != vec2.y )
         goto LABEL_18;
-      if ( 0.0 == v7.z )
-        v7.z = 1.0;
-      if ( 0.0 == v7.z )
+      if ( 0.0 == vec2.z )
+        vec2.z = 1.0;
+      if ( 0.0 == vec2.z )
       {
-        v7.z = 0.0;
-        v7.y = 0.0;
-        v7.x = 0.0;
+        vec2.z = 0.0;
+        vec2.y = 0.0;
+        vec2.x = 0.0;
       }
       else
       {
 LABEL_18:
-        PSVECNormalize(&v7, &v7);
+        PSVECNormalize(&vec2, &vec2);
       }
       ab[0][0] = src.x;
       ab[1][0] = src.y;
@@ -1127,11 +1148,11 @@ LABEL_18:
       ab[0][1] = unit.x;
       ab[1][1] = unit.y;
       ab[2][1] = unit.z;
-      ab[0][2] = v7.x;
-      ab[1][2] = v7.y;
-      ab[2][2] = v7.z;
+      ab[0][2] = vec2.x;
+      ab[1][2] = vec2.y;
+      ab[2][2] = vec2.z;
     }
-    PSMTXCopy(ab, (float (*)[4])v2);
+    PSMTXCopy(ab, (float (*)[4])mat);
   }
   if ( pEm->Motion_1D8.fcvDataPtr_0 )
   {
@@ -1143,11 +1164,11 @@ LABEL_18:
     cModel::partsMatCalc(pEm);
   }
   cModel::partsWorldCalc(pEm);
-  p_Fall_wait_42C = &pEm->Fall_wait_42C;
+  p_Fall_wait = &pEm->Fall_wait_42C;
   if ( pEm->Fall_wait_42C > 0.0 )
   {
-    *p_Fall_wait_42C = *p_Fall_wait_42C - pG->deltaTime_70;
-    if ( FixedFrame::operator==(p_Fall_wait_42C, 0) )
+    *p_Fall_wait = *p_Fall_wait - pG->deltaTime_70;
+    if ( FixedFrame::operator==(p_Fall_wait, 0) )
       cEmShield::setFall(pEm, 0, 20.0);
   }
 }
@@ -1158,12 +1179,12 @@ LABEL_18:
 // 1.1.0 FO: 0x001DCE70 | RVA: 0x001DDA70 | VA: 0x005DDA70 | code: same
 // called by: em10ShieldSet
 //======================================================================
-cEmShield *__cdecl SetShield(cModelData *bin, uint32_t tpl, Vec *pPos, Vec *pAng)
+cEmShield *SetShield(cModelData *bin, uint32_t tpl, Vec *pPos, Vec *pAng)
 {
-  cEmShield *Back; // esi
-  uint8_t v6; // al
-  Vec a4; // [esp+38h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+44h] [ebp-10h] BYREF
+  cEmShield *Back;
+  uint8_t rndRet;
+  Vec vec2;
+  Vec vec3;
 
   Back = (cEmShield *)cManager_cEm_::createBack(&EmMgr, 0x60u);
   if ( !Back )
@@ -1189,14 +1210,14 @@ cEmShield *__cdecl SetShield(cModelData *bin, uint32_t tpl, Vec *pPos, Vec *pAng
   YarareAddCube(Back, &Back->YarareTbl_4B4[7], 0.0, 0.0, 0.0, 150.0, 90.0, 250.0, 9, 1u);
   YarareAddCube(Back, &Back->YarareTbl_4B4[8], -50.0, 0.0, 0.0, 150.0, 90.0, 250.0, 0xA, 1u);
   cAtariInfo::init0(&Back->atari_2B4, 0.0, 0.0, 0.0, 150.0, 150.0, 150.0, 300.0, 1, 0x2000u, 0xAu);
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 2000.0;
-  a5.y = 2000.0;
-  a5.z = 2000.0;
-  *(_DWORD *)&Back->hp_324 = 0x3E803E8;
-  cLightInfo::init2(&Back->LightInfo_164, 0, 1, &a4, &a5, 2u);
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 2000.0;
+  vec3.y = 2000.0;
+  vec3.z = 2000.0;
+  *(uint32_t *)&Back->hp_324 = 0x3E803E8;
+  cLightInfo::init2(&Back->LightInfo_164, 0, 1, &vec2, &vec3, 2u);
   Back->target_offset0_388.x = 0.0;
   Back->target_offset0_388.y = 0.0;
   Back->target_offset0_388.z = 0.0;
@@ -1219,25 +1240,25 @@ cEmShield *__cdecl SetShield(cModelData *bin, uint32_t tpl, Vec *pPos, Vec *pAng
   Back->pEm_oya_430 = 0;
   Back->pEm_old_434 = 0;
   Back->pAtk_4B0 = 0;
-  v6 = Rnd();
+  rndRet = Rnd();
   Back->Gravity_45C = 20.0;
   Back->always2_offset_448.x = 0.0;
   Back->always2_offset_448.y = 0.0;
   Back->always2_offset_448.z = 0.0;
-  *(_DWORD *)&Back->se_id_fall_490 = 0xFFFF;
-  *(_DWORD *)&Back->se_id_hit_494 = 0xFF00FFFF;
-  *(_DWORD *)&Back->se_no_dm_498 = 0xFFFF00FF;
-  *(_DWORD *)&Back->em_id_throw_49C = 0xFFFF0400;
+  *(uint32_t *)&Back->se_id_fall_490 = 0xFFFF;
+  *(uint32_t *)&Back->se_id_hit_494 = 0xFF00FFFF;
+  *(uint32_t *)&Back->se_no_dm_498 = 0xFFFF00FF;
+  *(uint32_t *)&Back->em_id_throw_49C = 0xFFFF0400;
   Back->seid_throw_43C = 0;
-  *(_DWORD *)&Back->em_id_hit_w_4A0 = 0xFFFFFF00;
+  *(uint32_t *)&Back->em_id_hit_w_4A0 = 0xFFFFFF00;
   Back->est_id_hit_4A4 = 0xFF;
-  *(_DWORD *)&Back->eff_id_dm_4A5 = 0xFFFFFFFF;
-  *(_WORD *)&Back->eff_id_always2_4A9 = 0xFFFF;
+  *(uint32_t *)&Back->eff_id_dm_4A5 = 0xFFFFFFFF;
+  *(uint16_t *)&Back->eff_id_always2_4A9 = 0xFFFF;
   Back->always2_parts_454 = 0xFF;
   Back->EffKindId_4AB = 0x32;
-  Back->Parts_hp_424 = v6 % 3 + 2;
-  *(_DWORD *)&Back->always2_wait_456 = 0;
-  *(_DWORD *)&Back->r_no_0_FC = 1;
+  Back->Parts_hp_424 = rndRet % 3 + 2;
+  *(uint32_t *)&Back->always2_wait_456 = 0;
+  *(uint32_t *)&Back->r_no_0_FC = 1;
   EmShield_R1_move_tbl[0](Back);
   return Back;
 }
@@ -1254,6 +1275,4 @@ void dynInit_flt_857220_plusPi_6FCE10()
 {
   flt_857220 = flt_801800 + 3.141592741012573;
 }
-// 801800: using guessed type float flt_801800;
-// 857220: using guessed type float flt_857220;
 

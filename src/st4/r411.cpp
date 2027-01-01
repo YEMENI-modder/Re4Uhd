@@ -14,10 +14,11 @@ float flt_87C118; // weak | EXE VA 0x00C78898 (1.1.0: 0x00C7C118) VERIFIED
 // FO: 0x003E4FF0 | RVA: 0x003E5BF0 | VA: 0x007E5BF0 | address: VERIFIED
 // 1.1.0 FO: 0x003E6190 | RVA: 0x003E6D90 | VA: 0x007E6D90 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall r411_lockDoor(cEmDoor *this)
+void r411_lockDoor(cEmDoor *this)
 {
-  cEm *ppEm; // [esp+0h] [ebp-4h] BYREF
+  cEm *ppEm;
 
   ppEm = this;
   if ( getRoomEtcDoor(1u, (cEmDoor **)&ppEm, 1) )
@@ -31,13 +32,13 @@ void __thiscall r411_lockDoor(cEmDoor *this)
 // 1.1.0 FO: 0x003E61D0 | RVA: 0x003E6DD0 | VA: 0x007E6DD0 | code: same
 // called by: r411_checkEmSet1
 //======================================================================
-void __cdecl r411_checkEmSet1_end()
+void r411_checkEmSet1_end()
 {
-  char v0[12]; // [esp+0h] [ebp-3Ch] BYREF
-  char v1[12]; // [esp+Ch] [ebp-30h] BYREF
-  char v2[12]; // [esp+18h] [ebp-24h] BYREF
-  char v3[12]; // [esp+24h] [ebp-18h] BYREF
-  char v4[12]; // [esp+30h] [ebp-Ch] BYREF
+  char v0[12];
+  char v1[12];
+  char v2[12];
+  char v3[12];
+  char v4[12];
 
   cEmWrap::cEmWrap((cEmWrap *)v4);
   cEmWrap::cEmWrap((cEmWrap *)v3);
@@ -66,10 +67,10 @@ void __cdecl r411_checkEmSet1_end()
 //======================================================================
 void r411_checkEmSet2()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  uint32_t EmIdFromList; // eax
-  char v2[12]; // [esp+0h] [ebp-18h] BYREF
-  char v3[12]; // [esp+Ch] [ebp-Ch] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  uint32_t EmIdFromList;
+  char v2[12];
+  char v3[12];
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x40000000u;
@@ -91,10 +92,10 @@ void r411_checkEmSet2()
 // 1.1.0 FO: 0x003E63D0 | RVA: 0x003E6FD0 | VA: 0x007E6FD0 | code: same
 // address taken by: r411_checkDoorUnlock
 //======================================================================
-void __cdecl r411_checkEmSet3()
+void r411_checkEmSet3()
 {
-  uint32_t EmIdFromList; // esi
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  uint32_t EmIdFromList;
+  ROOM_SAVE_DATA *RoomSavePtr;
 
   while ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x80000000) == 0 )
     SceSleep(1u);
@@ -114,11 +115,11 @@ void __cdecl r411_checkEmSet3()
 // 1.1.0 FO: 0x003E64B0 | RVA: 0x003E70B0 | VA: 0x007E70B0 | code: same
 // address taken by: R411Init, r411_checkEmSet1
 //======================================================================
-void __cdecl r411_checkDoorUnlock()
+void r411_checkDoorUnlock()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  __int16 v1[6]; // [esp+0h] [ebp-10h] BYREF
-  cEm *ppEm; // [esp+Ch] [ebp-4h] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  int16_t v1[6];
+  cEm *ppEm;
 
   SceSleep(1u);
   cEmWrap::cEmWrap((cEmWrap *)v1);
@@ -142,13 +143,13 @@ void __cdecl r411_checkDoorUnlock()
 //======================================================================
 void r411_checkEmSet1()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  char v1[12]; // [esp+0h] [ebp-4Ch] BYREF
-  char v2[12]; // [esp+Ch] [ebp-40h] BYREF
-  char v3[12]; // [esp+18h] [ebp-34h] BYREF
-  char v4[12]; // [esp+24h] [ebp-28h] BYREF
-  char v5[12]; // [esp+30h] [ebp-1Ch] BYREF
-  Vec ret_pos; // [esp+3Ch] [ebp-10h] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  char v1[12];
+  char v2[12];
+  char v3[12];
+  char v4[12];
+  char v5[12];
+  Vec ret_pos;
 
   SceUpCut(0, 0xFFFFFFFF, 0, UP_CUT_ATTR_NONE);
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
@@ -195,13 +196,13 @@ void r411_checkEmSet1()
 // 1.1.0 FO: 0x003E6850 | RVA: 0x003E7450 | VA: 0x007E7450 | code: same
 // address taken by: prologSt4
 //======================================================================
-void __cdecl R411Init()
+void R411Init()
 {
-  cEm *v0; // ecx
-  uint8_t EmIdFromList; // al
-  cEm *ppEm; // [esp+0h] [ebp-4h] BYREF
+  cEm *em;
+  uint8_t EmIdFromList;
+  cEm *ppEm;
 
-  ppEm = v0;
+  ppEm = em;
   g_R411_work = (int)mem_calloc(1u, 0, 0, 1, 0xDu);
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x80000000) != 0 )
   {
@@ -230,7 +231,6 @@ void __cdecl R411Init()
   EmReadSearch(EmIdFromList, 0, 0);
 }
 // 3E7453: variable 'v0' is possibly undefined
-// 87C114: using guessed type int g_R411_work;
 
 //======================================================================
 // dynInit_flt_87C118_plusPi_6FFA40
@@ -243,6 +243,4 @@ void dynInit_flt_87C118_plusPi_6FFA40()
 {
   flt_87C118 = flt_81F45C + 3.141592741012573;
 }
-// 81F45C: using guessed type float flt_81F45C;
-// 87C118: using guessed type float flt_87C118;
 

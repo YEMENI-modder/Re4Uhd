@@ -32,10 +32,10 @@ void R509EventS00_mb()
 // 1.1.0 FO: 0x003AF480 | RVA: 0x003B0080 | VA: 0x007B0080 | code: same
 // address taken by: R509Init
 //======================================================================
-void __cdecl __noreturn r509_ThunderMove_mb()
+void r509_ThunderMove_mb()
 {
-  int v0; // [esp+0h] [ebp-8h]
-  float v1; // [esp+4h] [ebp-4h]
+  int v0;
+  float v1;
 
   SceSleep(1u);
   v1 = 0.0;
@@ -64,10 +64,10 @@ void __cdecl __noreturn r509_ThunderMove_mb()
 // 1.1.0 FO: 0x003AF550 | RVA: 0x003B0150 | VA: 0x007B0150 | code: same
 // address taken by: prologSt5
 //======================================================================
-void __cdecl R509Init()
+void R509Init()
 {
-  cObjScr *ObjPtr; // eax
-  double v1; // st7
+  cObjScr *ObjPtr;
+  double v1;
 
   g_R509_work = (int)mem_calloc(1u, 0, 0, 1, 0xDu);
   ObjPtr = SmdGetObjPtr(0x34);
@@ -84,7 +84,6 @@ void __cdecl R509Init()
   SmdSetTrans(0x3A, 0);
   SmdSetTrans(0x3B, 0);
 }
-// 87BD6C: using guessed type int g_R509_work;
 
 //======================================================================
 // dynInit_flt_87BD70_plusPi_6FF500
@@ -97,6 +96,4 @@ void dynInit_flt_87BD70_plusPi_6FF500()
 {
   flt_87BD70 = flt_81E6B0 + 3.141592741012573;
 }
-// 81E6B0: using guessed type float flt_81E6B0;
-// 87BD70: using guessed type float flt_87BD70;
 

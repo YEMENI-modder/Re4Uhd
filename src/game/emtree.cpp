@@ -25,12 +25,13 @@ float flt_85722C; // weak | EXE VA 0x00C539AC (1.1.0: 0x00C5722C) VERIFIED
 // FO: 0x001AF000 | RVA: 0x001AFC00 | VA: 0x005AFC00 | address: VERIFIED
 // 1.1.0 FO: 0x001AF130 | RVA: 0x001AFD30 | VA: 0x005AFD30 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEmTree *__thiscall cEmTree::cEmTree_0(cEmTree *this)
+cEmTree *cEmTree::cEmTree_0(cEmTree *this)
 {
   cModel::cModel(this);
   this->m_DmgInfo_328.m_Dist_mb_0 = 0.0;
-  *(_WORD *)&this->m_DmgInfo_328.m_Flag_4 = 0;
+  *(uint16_t *)&this->m_DmgInfo_328.m_Flag_4 = 0;
   this->kindid_12E = 0;
   this->be_flag_4 = UNIT_BE_FLAG_ALIVE|UNIT_BE_FLAG_MOVE;
   this->__vftable = &cEmTree::`vftable';
@@ -43,8 +44,9 @@ cEmTree *__thiscall cEmTree::cEmTree_0(cEmTree *this)
 // 1.1.0 FO: 0x001AF170 | RVA: 0x001AFD70 | VA: 0x005AFD70 | code: same
 // GameCube name: cEmTree::~cEmTree
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEmTree::cEmTree_dtor_0(cEmTree *this)
+void cEmTree::cEmTree_dtor_0(cEmTree *this)
 {
   this->be_flag_4 &= 0xFFFFF9FE;
   this->__vftable = (cEm_vtbl *)&cUnit::`vftable';
@@ -56,8 +58,9 @@ void __thiscall cEmTree::cEmTree_dtor_0(cEmTree *this)
 // 1.1.0 FO: 0x001AF190 | RVA: 0x001AFD90 | VA: 0x005AFD90 | code: same
 // GameCube name: cEmTree::~cEmTree
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEmTree *__thiscall cEmTree::cEmTree_dtor(cEmTree *this, int a2)
+cEmTree *cEmTree::cEmTree_dtor(cEmTree *this, int a2)
 {
   this->be_flag_4 &= 0xFFFFF9FE;
   this->__vftable = (cEm_vtbl *)&cUnit::`vftable';
@@ -69,16 +72,17 @@ cEmTree *__thiscall cEmTree::cEmTree_dtor(cEmTree *this, int a2)
 // FO: 0x001DF560 | RVA: 0x001E0160 | VA: 0x005E0160 | address: VERIFIED
 // 1.1.0 FO: 0x001DF690 | RVA: 0x001E0290 | VA: 0x005E0290 | code: same
 // called by: nobody found
+// call: void __usercall emTreeDmCk(cEmTree *pEm@<eax>)
 //======================================================================
-void __usercall emTreeDmCk(cEmTree *pEm@<eax>)
+void emTreeDmCk(cEmTree *pEm)
 {
-  bool v1; // zf
+  bool flag;
 
   if ( pEm->m_DmgInfo_328.m_Flag_4 )
   {
-    v1 = pEm->m_DmgInfo_328.m_Wep_6 == 0x10;
+    flag = pEm->m_DmgInfo_328.m_Wep_6 == 0x10;
     pEm->m_DmgInfo_328.m_Flag_4 = 0;
-    if ( v1 )
+    if ( flag )
       pEm->m_DmgInfo_328.m_Timer_5 = 0x11;
     EmDmBloodSet2(pEm, 1u, 0xCu, 0, ESP_CORE_FLAG_NONE, 0);
   }
@@ -89,18 +93,19 @@ void __usercall emTreeDmCk(cEmTree *pEm@<eax>)
 // FO: 0x001DF5B0 | RVA: 0x001E01B0 | VA: 0x005E01B0 | address: VERIFIED
 // 1.1.0 FO: 0x001DF6E0 | RVA: 0x001E02E0 | VA: 0x005E02E0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEmTree::move(cEmTree *this)
+void cEmTree::move(cEmTree *this)
 {
-  bool v2; // zf
-  cEm *pEm_oya_424; // eax
+  bool flag;
+  cEm *pEm_oya;
 
   this->Motion_1D8.Mot_flag_44 &= ~0x40000000u;
   if ( this->m_DmgInfo_328.m_Flag_4 )
   {
-    v2 = this->m_DmgInfo_328.m_Wep_6 == 0x10;
+    flag = this->m_DmgInfo_328.m_Wep_6 == 0x10;
     this->m_DmgInfo_328.m_Flag_4 = 0;
-    if ( v2 )
+    if ( flag )
       this->m_DmgInfo_328.m_Timer_5 = 0x11;
     EmDmBloodSet2(this, 1u, 0xCu, 0, ESP_CORE_FLAG_NONE, 0);
   }
@@ -108,10 +113,10 @@ void __thiscall cEmTree::move(cEmTree *this)
   if ( (this->be_flag_4 & 0x201) == 1 )
   {
     cAtariInfo::move(&this->atari_2B4);
-    pEm_oya_424 = this->pEm_oya_424;
-    if ( pEm_oya_424 )
+    pEm_oya = this->pEm_oya_424;
+    if ( pEm_oya )
     {
-      this->invisible_factor_154 = pEm_oya_424->invisible_factor_154;
+      this->invisible_factor_154 = pEm_oya->invisible_factor_154;
       this->invisible_factor2_158 = this->pEm_oya_424->invisible_factor2_158;
       if ( (this->pEm_oya_424->be_flag_4 & 2) != 0 )
         this->be_flag_4 |= 2u;
@@ -129,9 +134,9 @@ void __thiscall cEmTree::move(cEmTree *this)
 // 1.1.0 FO: 0x001DF7D0 | RVA: 0x001E03D0 | VA: 0x005E03D0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl emTree_R0_Init(cEmTree *pEm)
+void emTree_R0_Init(cEmTree *pEm)
 {
-  *(_DWORD *)&pEm->r_no_0_FC = 1;
+  *(uint32_t *)&pEm->r_no_0_FC = 1;
 }
 
 //======================================================================
@@ -140,7 +145,7 @@ void __cdecl emTree_R0_Init(cEmTree *pEm)
 // 1.1.0 FO: 0x001DF7F0 | RVA: 0x001E03F0 | VA: 0x005E03F0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl emTree_R0_Move(cEmTree *pEm)
+void emTree_R0_Move(cEmTree *pEm)
 {
   EmTree_R1_move_tbl[pEm->r_no_1_FD](pEm);
 }
@@ -151,7 +156,7 @@ void __cdecl emTree_R0_Move(cEmTree *pEm)
 // 1.1.0 FO: 0x001DF820 | RVA: 0x001E0420 | VA: 0x005E0420 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl emTree_R1_Set(cEmTree *pEm)
+void emTree_R1_Set(cEmTree *pEm)
 {
   if ( pEm->Motion_1D8.fcvDataPtr_0 )
   {
@@ -173,10 +178,10 @@ void __cdecl emTree_R1_Set(cEmTree *pEm)
 // 1.1.0 FO: 0x001DF8A0 | RVA: 0x001E04A0 | VA: 0x005E04A0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl emTree_R1_LostWait(cEmTree *pEm)
+void emTree_R1_LostWait(cEmTree *pEm)
 {
-  float v1; // [esp+8h] [ebp-14h]
-  Vec pos2d; // [esp+Ch] [ebp-10h] BYREF
+  float v1;
+  Vec pos2d;
 
   if ( pEm->r_no_2_FE )
   {
@@ -197,7 +202,7 @@ void __cdecl emTree_R1_LostWait(cEmTree *pEm)
     {
       pEm->invisible_factor_154 = 0.0;
 LABEL_10:
-      *(_DWORD *)&pEm->r_no_0_FC = 0x201;
+      *(uint32_t *)&pEm->r_no_0_FC = 0x201;
       goto LABEL_11;
     }
   }
@@ -222,7 +227,7 @@ LABEL_11:
 // 1.1.0 FO: 0x001DFA30 | RVA: 0x001E0630 | VA: 0x005E0630 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl emTree_R1_Lost(cEmTree *pEm)
+void emTree_R1_Lost(cEmTree *pEm)
 {
   if ( pEm->r_no_2_FE )
   {
@@ -250,67 +255,67 @@ void __cdecl emTree_R1_Lost(cEmTree *pEm)
 // 1.1.0 FO: 0x001DFAE0 | RVA: 0x001E06E0 | VA: 0x005E06E0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl emTree_R1_Fall(cEmTree *pEm)
+void emTree_R1_Fall(cEmTree *pEm)
 {
-  Vec *v1; // ebx
-  Vec *p_a; // edi
-  float v3; // edx
-  float v4; // eax
-  unsigned int i; // edi
-  Vec *v6; // eax
-  float *p_y; // edi
-  int v8; // ebx
-  int v9; // ecx
-  Vec *v10; // edi
-  Vec *v11; // ebx
-  double v12; // st7
-  float *v13; // edi
-  uint8_t se_id_fall_464; // al
-  Vec *v15; // ebx
-  double v16; // st7
-  double v17; // st7
-  double v18; // st6
-  double v19; // st5
-  float v20; // ecx
-  double v21; // st4
-  float v22; // edx
-  double v23; // st3
-  double v24; // st2
-  double v25; // st1
-  double v26; // st0
-  float v27; // [esp+1Ch] [ebp-F0h]
-  float v28; // [esp+1Ch] [ebp-F0h]
-  int v29; // [esp+20h] [ebp-ECh]
-  float v30; // [esp+28h] [ebp-E4h]
-  float v31; // [esp+28h] [ebp-E4h]
-  float scale; // [esp+28h] [ebp-E4h]
-  int v33; // [esp+2Ch] [ebp-E0h]
-  int j; // [esp+2Ch] [ebp-E0h]
-  unsigned int v35; // [esp+2Ch] [ebp-E0h]
-  Vec b; // [esp+30h] [ebp-DCh] BYREF
-  Vec axb; // [esp+3Ch] [ebp-D0h] BYREF
-  Vec unit; // [esp+48h] [ebp-C4h] BYREF
-  Vec src; // [esp+54h] [ebp-B8h] BYREF
-  Vec v40; // [esp+60h] [ebp-ACh] BYREF
-  float v41; // [esp+6Ch] [ebp-A0h]
-  float v42; // [esp+70h] [ebp-9Ch]
-  float v43; // [esp+74h] [ebp-98h]
-  float v44; // [esp+78h] [ebp-94h]
-  float v45; // [esp+7Ch] [ebp-90h]
-  float v46; // [esp+80h] [ebp-8Ch]
-  Vec a; // [esp+84h] [ebp-88h] BYREF
-  float x; // [esp+9Ch] [ebp-70h]
-  float y; // [esp+A0h] [ebp-6Ch] BYREF
-  float z; // [esp+A4h] [ebp-68h]
-  _DWORD v51[2]; // [esp+A8h] [ebp-64h]
-  Vec v52; // [esp+B0h] [ebp-5Ch] BYREF
-  Vec v53; // [esp+C8h] [ebp-44h]
-  Vec v54[2]; // [esp+DCh] [ebp-30h] BYREF
-  Vec v55; // [esp+F4h] [ebp-18h]
+  Vec *src2;
+  Vec *p_a;
+  float v3;
+  float v4;
+  uint32_t i;
+  Vec *vec2;
+  float *p_y;
+  int v8;
+  int j2;
+  Vec *a_b;
+  Vec *ab;
+  double v12;
+  float *v13;
+  uint8_t se_id_fall;
+  Vec *vec3;
+  double v16;
+  double y2;
+  double x2;
+  double z2;
+  float v20;
+  double v21;
+  float v22;
+  double v23;
+  double v24;
+  double v25;
+  double v26;
+  float v27;
+  float v28;
+  int v29;
+  float pSVECMagRet;
+  float v31;
+  float scale;
+  int v33;
+  int j;
+  uint32_t v35;
+  Vec b;
+  Vec axb;
+  Vec unit;
+  Vec src;
+  Vec vec4;
+  float v41;
+  float v42;
+  float v43;
+  float v44;
+  float v45;
+  float v46;
+  Vec a;
+  float x;
+  float y;
+  float z;
+  uint32_t v51[2];
+  Vec vec5;
+  Vec vec6;
+  Vec vec7[2];
+  Vec vec8;
 
-  v40.x = 0.0;
-  v40.y = 7000.0;
-  v40.z = 0.0;
+  vec4.x = 0.0;
+  vec4.y = 7000.0;
+  vec4.z = 0.0;
   v41 = 0.0;
   pEm->hp_324 = 0;
   v42 = 0.0;
@@ -318,39 +323,39 @@ void __cdecl emTree_R1_Fall(cEmTree *pEm)
   v44 = 500.0;
   v45 = 3500.0;
   v46 = 0.0;
-  v1 = &v40;
+  src2 = &vec4;
   p_a = &a;
   v27 = cSatMgr::getFloor(&EatMgr, &pEm->pos_94, 0, 600.0, 100000.0, 0) + 300.0;
   v33 = 3;
   x = pEm->spd_434[0].x;
   y = pEm->spd_434[0].y;
   z = pEm->spd_434[0].z;
-  v53.x = pEm->spd_434[1].x;
-  v53.y = pEm->spd_434[1].y;
-  v53.z = pEm->spd_434[1].z;
-  v55.x = pEm->spd_434[2].x;
-  v55.y = pEm->spd_434[2].y;
-  v55.z = pEm->spd_434[2].z;
+  vec6.x = pEm->spd_434[1].x;
+  vec6.y = pEm->spd_434[1].y;
+  vec6.z = pEm->spd_434[1].z;
+  vec8.x = pEm->spd_434[2].x;
+  vec8.y = pEm->spd_434[2].y;
+  vec8.z = pEm->spd_434[2].z;
   do
   {
-    PSMTXMultVec(pEm->mat_C, v1, p_a);
+    PSMTXMultVec(pEm->mat_C, src2, p_a);
     v3 = p_a->y;
     v4 = p_a->z;
     p_a[1].x = p_a->x;
     p_a[1].y = v3;
     p_a[1].z = v4;
     p_a = (Vec *)((char *)p_a + 0x2C);
-    ++v1;
+    ++src2;
     --v33;
   }
   while ( v33 );
   for ( i = 0; i < 3; ++i )
   {
     if ( i == 2 )
-      v6 = &a;
+      vec2 = &a;
     else
-      v6 = (Vec *)((char *)&v52 + 0x2C * i);
-    *(float *)&v51[0xB * i] = GetDistance3((Vec *)((char *)&a + 0x2C * i), v6);
+      vec2 = (Vec *)((char *)&vec5 + 0x2C * i);
+    *(float *)&v51[0xB * i] = GetDistance3((Vec *)((char *)&a + 0x2C * i), vec2);
   }
   p_y = &y;
   v8 = 3;
@@ -366,32 +371,32 @@ void __cdecl emTree_R1_Fall(cEmTree *pEm)
   v29 = 0x1E;
   do
   {
-    v9 = 0;
-    for ( j = 0; ; v9 = j )
+    j2 = 0;
+    for ( j = 0; ; j2 = j )
     {
-      v10 = (Vec *)((char *)&a + 0x2C * v9);
-      v11 = &a;
-      if ( v9 != 2 )
-        v11 = (Vec *)((char *)&v52 + 0x2C * v9);
-      PSVECSubtract(v11, (Vec *)((char *)&a + 0x2C * v9), &b);
-      v30 = PSVECMag(&b);
-      v12 = v30;
-      v31 = (v10[3].x - v30) * 0.5;
+      a_b = (Vec *)((char *)&a + 0x2C * j2);
+      ab = &a;
+      if ( j2 != 2 )
+        ab = (Vec *)((char *)&vec5 + 0x2C * j2);
+      PSVECSubtract(ab, (Vec *)((char *)&a + 0x2C * j2), &b);
+      pSVECMagRet = PSVECMag(&b);
+      v12 = pSVECMagRet;
+      v31 = (a_b[3].x - pSVECMagRet) * 0.5;
       scale = 1.0 / v12 * v31;
       PSVECScale(&b, &b, scale);
-      PSVECAdd(v11, &b, v11);
-      PSVECSubtract(v10, &b, v10);
-      if ( v27 > (double)v10->y )
+      PSVECAdd(ab, &b, ab);
+      PSVECSubtract(a_b, &b, a_b);
+      if ( v27 > (double)a_b->y )
       {
-        v10->y = v27;
-        LODWORD(v10[3].y) = 1;
+        a_b->y = v27;
+        LODWORD(a_b[3].y) = 1;
       }
-      if ( v11->y < (double)v27 )
+      if ( ab->y < (double)v27 )
       {
-        v11->y = v27;
-        LODWORD(v11[3].y) = 1;
+        ab->y = v27;
+        LODWORD(ab[3].y) = 1;
       }
-      if ( (unsigned int)++j >= 3 )
+      if ( (uint32_t)++j >= 3 )
         break;
     }
     --v29;
@@ -401,27 +406,27 @@ void __cdecl emTree_R1_Fall(cEmTree *pEm)
   v13 = &y;
   do
   {
-    if ( *((_DWORD *)v13 + 3) )
+    if ( *((uint32_t *)v13 + 3) )
     {
       if ( !pEm->se_ck_fall_467 && *v13 < -50.0 )
       {
-        se_id_fall_464 = pEm->se_id_fall_464;
+        se_id_fall = pEm->se_id_fall_464;
         pEm->se_ck_fall_467 = 1;
-        if ( se_id_fall_464 != 0xFF )
-          SndCall(se_id_fall_464, pEm->se_no_fall_465, &pEm->pos_94, pEm->em_id_fall_466, 0, pEm);
+        if ( se_id_fall != 0xFF )
+          SndCall(se_id_fall, pEm->se_no_fall_465, &pEm->pos_94, pEm->em_id_fall_466, 0, pEm);
         if ( pEm->eff_id_fall_476 != 0xFF && pEm->est_id_fall_477 != 0xFF )
         {
           EstSet_0(pEm, 0xFFFFFFFF, 0, 0, pEm->eff_id_fall_476, pEm->est_id_fall_477, ESP_CORE_FLAG_NONE, 0, pEm, 0);
           pEm->be_flag_4 &= ~2u;
-          *(_DWORD *)&pEm->r_no_0_FC = 0x201;
+          *(uint32_t *)&pEm->r_no_0_FC = 0x201;
           return;
         }
       }
       EffectEspDelete(ESP_CORE_FLAG_NONE, pEm->EffKindId_47C, pEm, 0);
       EffectEspgenDelete(ESP_CORE_FLAG_NONE, pEm->EffKindId_47C, pEm);
       EffectEfmDelete(ESP_CORE_FLAG_NONE, pEm->EffKindId_47C, pEm);
-      v15 = (Vec *)(v13 + 0xFFFFFFFF);
-      v13[0xFFFFFFFF] = (fRand0_1() * 0.2000000029802322 + 0.5) * v13[0xFFFFFFFF];
+      vec3 = (Vec *)(v13 + 0xFFFFFFFF);
+      v13[-1] = (fRand0_1() * 0.2000000029802322 + 0.5) * v13[-1];
       *v13 = -((fRand0_1() * 0.2000000029802322 + 0.5) * *v13);
       v13[1] = (fRand0_1() * 0.2000000029802322 + 0.5) * v13[1];
       if ( *v13 <= 20.0 && *v13 > 0.0 )
@@ -429,10 +434,10 @@ void __cdecl emTree_R1_Fall(cEmTree *pEm)
     }
     else
     {
-      v15 = (Vec *)(v13 + 0xFFFFFFFF);
+      vec3 = (Vec *)(v13 + 0xFFFFFFFF);
       PSVECSubtract((const Vec *)(v13 + 0xFFFFFFF9), (const Vec *)(v13 + 0xFFFFFFFC), (Vec *)(v13 + 0xFFFFFFFF));
     }
-    PSVECScale(v15, v15, 0.99900001);
+    PSVECScale(vec3, vec3, 0.99900001);
     v13 += 0xB;
     ++v35;
   }
@@ -440,10 +445,10 @@ void __cdecl emTree_R1_Fall(cEmTree *pEm)
   pEm->spd_434[0].x = x;
   pEm->spd_434[0].y = y;
   pEm->spd_434[0].z = z;
-  pEm->spd_434[1] = v53;
-  pEm->spd_434[2] = v55;
-  PSVECSubtract(&a, &v52, &unit);
-  PSVECSubtract(v54, &v52, &src);
+  pEm->spd_434[1] = vec6;
+  pEm->spd_434[2] = vec8;
+  PSVECSubtract(&a, &vec5, &unit);
+  PSVECSubtract(vec7, &vec5, &src);
   PSVECCrossProduct(&src, &unit, &axb);
   PSVECCrossProduct(&unit, &axb, &src);
   v16 = 0.0;
@@ -488,31 +493,31 @@ void __cdecl emTree_R1_Fall(cEmTree *pEm)
   pEm->mat_C[0][2] = axb.x;
   pEm->mat_C[1][2] = axb.y;
   pEm->mat_C[2][2] = axb.z;
-  PSVECScale(&v40, &b, -1.0);
+  PSVECScale(&vec4, &b, -1.0);
   TransMatrix(pEm->mat_C, &a);
   PSMTXMultVec(pEm->mat_C, &b, &b);
   TransMatrix(pEm->mat_C, &b);
-  v17 = y;
-  v18 = x;
-  v19 = z;
+  y2 = y;
+  x2 = x;
+  z2 = z;
   v20 = b.y;
-  v21 = v53.x;
+  v21 = vec6.x;
   v22 = b.z;
-  v23 = v53.y;
+  v23 = vec6.y;
   pEm->pos_94.x = b.x;
-  v24 = v53.z;
+  v24 = vec6.z;
   pEm->pos_94.y = v20;
-  v25 = v55.x;
-  v26 = v55.y;
+  v25 = vec8.x;
+  v26 = vec8.y;
   pEm->pos_94.z = v22;
-  v28 = v24 * v24 + v23 * v23 + v21 * v21 + v19 * v19 + v17 * v17 + v18 * v18 + v25 * v25 + v26 * v26 + v55.z * v55.z;
+  v28 = v24 * v24 + v23 * v23 + v21 * v21 + z2 * z2 + y2 * y2 + x2 * x2 + v25 * v25 + v26 * v26 + vec8.z * vec8.z;
   if ( v28 < 25.0 )
   {
     pEm->pos_94.x = pEm->mat_C[0][3];
     pEm->pos_94.y = pEm->mat_C[1][3];
     pEm->pos_94.z = pEm->mat_C[2][3];
     Matrix2AxisAngle(pEm->mat_C, &pEm->ang_A0);
-    *(_DWORD *)&pEm->r_no_0_FC = 0x101;
+    *(uint32_t *)&pEm->r_no_0_FC = 0x101;
   }
   cModel::partsWorldCalc(pEm);
 }
@@ -522,8 +527,9 @@ void __cdecl emTree_R1_Fall(cEmTree *pEm)
 // FO: 0x001E0360 | RVA: 0x001E0F60 | VA: 0x005E0F60 | address: VERIFIED
 // 1.1.0 FO: 0x001E0490 | RVA: 0x001E1090 | VA: 0x005E1090 | code: same
 // called by: em2b_R1_GetTree
+// call: __thiscall
 //======================================================================
-void __thiscall cEmTree::setParent(cEmTree *this, cEm *pEm, uint32_t oya_parts, uint32_t mode)
+void cEmTree::setParent(cEmTree *this, cEm *pEm, uint32_t oya_parts, uint32_t mode)
 {
   this->oya_parts_42C = oya_parts;
   this->pEm_oya_424 = pEm;
@@ -532,7 +538,7 @@ void __thiscall cEmTree::setParent(cEmTree *this, cEm *pEm, uint32_t oya_parts, 
   else
     this->Be_flg_408 &= ~1u;
   this->atari_2B4.m_flag_1A &= ~0x200u;
-  *(_DWORD *)&this->r_no_0_FC = 0x301;
+  *(uint32_t *)&this->r_no_0_FC = 0x301;
 }
 
 //======================================================================
@@ -540,11 +546,12 @@ void __thiscall cEmTree::setParent(cEmTree *this, cEm *pEm, uint32_t oya_parts, 
 // FO: 0x001E03C0 | RVA: 0x001E0FC0 | VA: 0x005E0FC0 | address: VERIFIED
 // 1.1.0 FO: 0x001E04F0 | RVA: 0x001E10F0 | VA: 0x005E10F0 | code: same
 // called by: em2b_R1_Dm_Bomb, em2b_R1_Dm_Flash, em2b_R1_Dm_Tree, em2b_R1_TreeAtk
+// call: __thiscall
 //======================================================================
-void __thiscall cEmTree::clearParent(cEmTree *this)
+void cEmTree::clearParent(cEmTree *this)
 {
   this->pEm_oya_424 = 0;
-  *(_DWORD *)&this->r_no_0_FC = 1;
+  *(uint32_t *)&this->r_no_0_FC = 1;
 }
 
 //======================================================================
@@ -552,23 +559,24 @@ void __thiscall cEmTree::clearParent(cEmTree *this)
 // FO: 0x001E03E0 | RVA: 0x001E0FE0 | VA: 0x005E0FE0 | address: VERIFIED
 // 1.1.0 FO: 0x001E0510 | RVA: 0x001E1110 | VA: 0x005E1110 | code: same
 // called by: emTree_R1_Parent, emTree_R1_Shot, emTree_R1_Throw
+// call: __thiscall
 //======================================================================
-void __thiscall cEmTree::setFall(cEmTree *this)
+void cEmTree::setFall(cEmTree *this)
 {
-  float *p_y; // edi
-  int v3; // ebx
-  cParts *PartsPtr; // edi
+  float *p_y;
+  int v3;
+  cParts *PartsPtr;
 
   this->Motion_1D8.fcvDataPtr_0 = 0;
   p_y = &this->spd_434[0].y;
   v3 = 3;
   do
   {
-    p_y[0xFFFFFFFF] = fRand1_1() * 10.0;
+    p_y[-1] = fRand1_1() * 10.0;
     *p_y = fRand1_1() * 10.0 + 50.0;
     p_y += 3;
     --v3;
-    p_y[0xFFFFFFFE] = fRand1_1() * 10.0;
+    p_y[-2] = fRand1_1() * 10.0;
   }
   while ( v3 );
   this->pEm_oya_424 = 0;
@@ -584,7 +592,7 @@ void __thiscall cEmTree::setFall(cEmTree *this)
   PartsPtr->ang_A0.z = 0.0;
   RotMatrix(PartsPtr->l_mat_3C, &PartsPtr->ang_A0);
   TransMatrix(PartsPtr->l_mat_3C, &PartsPtr->pos_94);
-  *(_DWORD *)&this->r_no_0_FC = 0x401;
+  *(uint32_t *)&this->r_no_0_FC = 0x401;
 }
 
 //======================================================================
@@ -592,21 +600,22 @@ void __thiscall cEmTree::setFall(cEmTree *this)
 // FO: 0x001E0500 | RVA: 0x001E1100 | VA: 0x005E1100 | address: VERIFIED
 // 1.1.0 FO: 0x001E0630 | RVA: 0x001E1230 | VA: 0x005E1230 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEmTree::setThrow(cEmTree *this, Vec *pSpd, ATK_INFO *pAtk)
+void cEmTree::setThrow(cEmTree *this, Vec *pSpd, ATK_INFO *pAtk)
 {
-  float y; // edx
-  float z; // eax
-  double v6; // st7
-  cEm *pEm_oya_424; // eax
-  double x; // st7
-  double v9; // st6
-  float v10; // eax
-  float v11; // ecx
-  cEm *v12; // eax
-  float v13; // [esp+10h] [ebp-44h]
-  Vec src; // [esp+14h] [ebp-40h] BYREF
-  float m[3][4]; // [esp+20h] [ebp-34h] BYREF
+  float y;
+  float z;
+  double fRand1Ret;
+  cEm *pEm_oya;
+  double x;
+  double v9;
+  float pos_y;
+  float pos_z;
+  cEm *pEm_oya2;
+  float atan2fRet;
+  Vec src;
+  float m[3][4];
 
   if ( pSpd )
   {
@@ -620,11 +629,11 @@ void __thiscall cEmTree::setThrow(cEmTree *this, Vec *pSpd, ATK_INFO *pAtk)
   {
     src.x = fRand1_1() * 10.0 + 20.0;
     src.y = fRand1_1() * 10.0 + 75.0;
-    v6 = fRand1_1();
-    pEm_oya_424 = this->pEm_oya_424;
-    src.z = v6 * 10.0 + 350.0;
-    if ( pEm_oya_424 )
-      PSMTXMultVecSR(pEm_oya_424->mat_C, &src, &src);
+    fRand1Ret = fRand1_1();
+    pEm_oya = this->pEm_oya_424;
+    src.z = fRand1Ret * 10.0 + 350.0;
+    if ( pEm_oya )
+      PSMTXMultVecSR(pEm_oya->mat_C, &src, &src);
     else
       PSMTXMultVecSR(this->mat_C, &src, &src);
   }
@@ -634,8 +643,8 @@ void __thiscall cEmTree::setThrow(cEmTree *this, Vec *pSpd, ATK_INFO *pAtk)
   v9 = src.z;
   this->throw_v_458.z = src.z;
   this->ang_A0.x = 0.0;
-  v13 = atan2f(v9, x);
-  this->ang_A0.y = v13;
+  atan2fRet = atan2f(v9, x);
+  this->ang_A0.y = atan2fRet;
   this->ang_A0.z = 0.0;
   this->pos_94.x = this->mat_C[0][3];
   this->pos_94.y = this->mat_C[1][3];
@@ -644,20 +653,20 @@ void __thiscall cEmTree::setThrow(cEmTree *this, Vec *pSpd, ATK_INFO *pAtk)
   PSMTXRotRad(m, 0x7A, 1.5707964);
   PSMTXConcat(this->mat_C, m, this->mat_C);
   TransMatrix(this->mat_C, &this->pos_94);
-  v10 = this->pos_94.y;
-  v11 = this->pos_94.z;
+  pos_y = this->pos_94.y;
+  pos_z = this->pos_94.z;
   this->pos_old_110.x = this->pos_94.x;
-  this->pos_old_110.y = v10;
-  this->pos_old_110.z = v11;
-  v12 = this->pEm_oya_424;
-  if ( v12 )
-    this->pEm_old_428 = v12;
+  this->pos_old_110.y = pos_y;
+  this->pos_old_110.z = pos_z;
+  pEm_oya2 = this->pEm_oya_424;
+  if ( pEm_oya2 )
+    this->pEm_old_428 = pEm_oya2;
   this->pEm_oya_424 = 0;
   if ( pAtk )
     this->pAtk_480 = pAtk;
   else
     this->pAtk_480 = emTreeAtk;
-  *(_DWORD *)&this->r_no_0_FC = 0x501;
+  *(uint32_t *)&this->r_no_0_FC = 0x501;
 }
 
 //======================================================================
@@ -665,24 +674,25 @@ void __thiscall cEmTree::setThrow(cEmTree *this, Vec *pSpd, ATK_INFO *pAtk)
 // FO: 0x001E0700 | RVA: 0x001E1300 | VA: 0x005E1300 | address: VERIFIED
 // 1.1.0 FO: 0x001E0830 | RVA: 0x001E1430 | VA: 0x005E1430 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEmTree::setShot(cEmTree *this, Vec *pSpd, ATK_INFO *pAtk)
+void cEmTree::setShot(cEmTree *this, Vec *pSpd, ATK_INFO *pAtk)
 {
-  float y; // edx
-  float z; // eax
-  double v6; // st7
-  cEm *pEm_oya_424; // eax
-  double x; // st7
-  double v9; // st6
-  float v10; // eax
-  float v11; // ecx
-  cEm *v12; // eax
-  float v13; // [esp+10h] [ebp-44h]
-  float v14; // [esp+10h] [ebp-44h]
-  float v15; // [esp+10h] [ebp-44h]
-  float v16; // [esp+10h] [ebp-44h]
-  Vec src; // [esp+14h] [ebp-40h] BYREF
-  float m[3][4]; // [esp+20h] [ebp-34h] BYREF
+  float y;
+  float z;
+  double fRand1Ret;
+  cEm *pEm_oya;
+  double x;
+  double v9;
+  float pos_y;
+  float pos_z;
+  cEm *pEm_oya2;
+  float src2;
+  float sqrtfRet;
+  float atan2fRet;
+  float atan2fRet2;
+  Vec src;
+  float m[3][4];
 
   if ( pSpd )
   {
@@ -696,11 +706,11 @@ void __thiscall cEmTree::setShot(cEmTree *this, Vec *pSpd, ATK_INFO *pAtk)
   {
     src.x = fRand1_1() * 10.0 + 20.0;
     src.y = fRand1_1() * 10.0 + 75.0;
-    v6 = fRand1_1();
-    pEm_oya_424 = this->pEm_oya_424;
-    src.z = v6 * 10.0 + 350.0;
-    if ( pEm_oya_424 )
-      PSMTXMultVecSR(pEm_oya_424->mat_C, &src, &src);
+    fRand1Ret = fRand1_1();
+    pEm_oya = this->pEm_oya_424;
+    src.z = fRand1Ret * 10.0 + 350.0;
+    if ( pEm_oya )
+      PSMTXMultVecSR(pEm_oya->mat_C, &src, &src);
     else
       PSMTXMultVecSR(this->mat_C, &src, &src);
   }
@@ -709,12 +719,12 @@ void __thiscall cEmTree::setShot(cEmTree *this, Vec *pSpd, ATK_INFO *pAtk)
   this->throw_v_458.y = src.y;
   v9 = src.z;
   this->throw_v_458.z = src.z;
-  v13 = x * x + v9 * v9;
-  v14 = SQRTF(v13);
-  v15 = atan2f(v14, src.y);
-  this->ang_A0.x = -v15;
-  v16 = atan2f(src.z, src.x);
-  this->ang_A0.y = v16;
+  src2 = x * x + v9 * v9;
+  sqrtfRet = SQRTF(src2);
+  atan2fRet = atan2f(sqrtfRet, src.y);
+  this->ang_A0.x = -atan2fRet;
+  atan2fRet2 = atan2f(src.z, src.x);
+  this->ang_A0.y = atan2fRet2;
   this->ang_A0.z = 0.0;
   this->pos_94.x = this->mat_C[0][3];
   this->pos_94.y = this->mat_C[1][3];
@@ -723,19 +733,19 @@ void __thiscall cEmTree::setShot(cEmTree *this, Vec *pSpd, ATK_INFO *pAtk)
   PSMTXRotRad(m, 0x7A, 1.5707964);
   PSMTXConcat(this->mat_C, m, this->mat_C);
   TransMatrix(this->mat_C, &this->pos_94);
-  v10 = this->pos_94.y;
-  v11 = this->pos_94.z;
+  pos_y = this->pos_94.y;
+  pos_z = this->pos_94.z;
   this->pos_old_110.x = this->pos_94.x;
-  this->pos_old_110.y = v10;
-  this->pos_old_110.z = v11;
-  v12 = this->pEm_oya_424;
-  if ( v12 )
-    this->pEm_old_428 = v12;
+  this->pos_old_110.y = pos_y;
+  this->pos_old_110.z = pos_z;
+  pEm_oya2 = this->pEm_oya_424;
+  if ( pEm_oya2 )
+    this->pEm_old_428 = pEm_oya2;
   if ( pAtk )
     this->pAtk_480 = pAtk;
   else
     this->pAtk_480 = emTreeAtk;
-  *(_DWORD *)&this->r_no_0_FC = 0x601;
+  *(uint32_t *)&this->r_no_0_FC = 0x601;
 }
 
 //======================================================================
@@ -743,8 +753,9 @@ void __thiscall cEmTree::setShot(cEmTree *this, Vec *pSpd, ATK_INFO *pAtk)
 // FO: 0x001E0930 | RVA: 0x001E1530 | VA: 0x005E1530 | address: VERIFIED
 // 1.1.0 FO: 0x001E0A60 | RVA: 0x001E1660 | VA: 0x005E1660 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEmTree::setSeFall(cEmTree *this, uint8_t se_id, uint8_t se_no, uint8_t em_id)
+void cEmTree::setSeFall(cEmTree *this, uint8_t se_id, uint8_t se_no, uint8_t em_id)
 {
   this->se_id_fall_464 = se_id;
   this->se_no_fall_465 = se_no;
@@ -757,8 +768,9 @@ void __thiscall cEmTree::setSeFall(cEmTree *this, uint8_t se_id, uint8_t se_no, 
 // FO: 0x001E0970 | RVA: 0x001E1570 | VA: 0x005E1570 | address: VERIFIED
 // 1.1.0 FO: 0x001E0AA0 | RVA: 0x001E16A0 | VA: 0x005E16A0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEmTree::setSeDamage(cEmTree *this, uint8_t se_id, uint8_t se_no, uint8_t em_id)
+void cEmTree::setSeDamage(cEmTree *this, uint8_t se_id, uint8_t se_no, uint8_t em_id)
 {
   this->se_id_dm_46C = se_id;
   this->se_no_dm_46D = se_no;
@@ -770,8 +782,9 @@ void __thiscall cEmTree::setSeDamage(cEmTree *this, uint8_t se_id, uint8_t se_no
 // FO: 0x001E09A0 | RVA: 0x001E15A0 | VA: 0x005E15A0 | address: VERIFIED
 // 1.1.0 FO: 0x001E0AD0 | RVA: 0x001E16D0 | VA: 0x005E16D0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEmTree::setSeHit(cEmTree *this, uint8_t se_id, uint8_t se_no, uint8_t em_id)
+void cEmTree::setSeHit(cEmTree *this, uint8_t se_id, uint8_t se_no, uint8_t em_id)
 {
   this->se_id_hit_469 = se_id;
   this->se_no_hit_46A = se_no;
@@ -783,8 +796,9 @@ void __thiscall cEmTree::setSeHit(cEmTree *this, uint8_t se_id, uint8_t se_no, u
 // FO: 0x001E09D0 | RVA: 0x001E15D0 | VA: 0x005E15D0 | address: VERIFIED
 // 1.1.0 FO: 0x001E0B00 | RVA: 0x001E1700 | VA: 0x005E1700 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEmTree::setSeHitWall(cEmTree *this, uint8_t se_id, uint8_t se_no, uint8_t em_id)
+void cEmTree::setSeHitWall(cEmTree *this, uint8_t se_id, uint8_t se_no, uint8_t em_id)
 {
   this->se_id_hit_w_473 = se_id;
   this->se_no_hit_w_474 = se_no;
@@ -796,8 +810,9 @@ void __thiscall cEmTree::setSeHitWall(cEmTree *this, uint8_t se_id, uint8_t se_n
 // FO: 0x001E0A00 | RVA: 0x001E1600 | VA: 0x005E1600 | address: VERIFIED
 // 1.1.0 FO: 0x001E0B30 | RVA: 0x001E1730 | VA: 0x005E1730 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEmTree::setSeThrow(cEmTree *this, uint8_t se_id, uint8_t se_no, uint8_t em_id, uint8_t wait)
+void cEmTree::setSeThrow(cEmTree *this, uint8_t se_id, uint8_t se_no, uint8_t em_id, uint8_t wait)
 {
   this->se_id_throw_46F = se_id;
   this->se_no_throw_470 = se_no;
@@ -810,8 +825,9 @@ void __thiscall cEmTree::setSeThrow(cEmTree *this, uint8_t se_id, uint8_t se_no,
 // FO: 0x001E0A40 | RVA: 0x001E1640 | VA: 0x005E1640 | address: VERIFIED
 // 1.1.0 FO: 0x001E0B70 | RVA: 0x001E1770 | VA: 0x005E1770 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEmTree::setEffFall(cEmTree *this, uint8_t eff_id, uint8_t est_id)
+void cEmTree::setEffFall(cEmTree *this, uint8_t eff_id, uint8_t est_id)
 {
   this->eff_id_fall_476 = eff_id;
   this->est_id_fall_477 = est_id;
@@ -822,8 +838,9 @@ void __thiscall cEmTree::setEffFall(cEmTree *this, uint8_t eff_id, uint8_t est_i
 // FO: 0x001E0A60 | RVA: 0x001E1660 | VA: 0x005E1660 | address: VERIFIED
 // 1.1.0 FO: 0x001E0B90 | RVA: 0x001E1790 | VA: 0x005E1790 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEmTree::setEffDamage(cEmTree *this, uint8_t eff_id, uint8_t est_id)
+void cEmTree::setEffDamage(cEmTree *this, uint8_t eff_id, uint8_t est_id)
 {
   this->eff_id_dm_47A = eff_id;
   this->est_id_dm_47B = est_id;
@@ -834,8 +851,9 @@ void __thiscall cEmTree::setEffDamage(cEmTree *this, uint8_t eff_id, uint8_t est
 // FO: 0x001E0A80 | RVA: 0x001E1680 | VA: 0x005E1680 | address: VERIFIED
 // 1.1.0 FO: 0x001E0BB0 | RVA: 0x001E17B0 | VA: 0x005E17B0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEmTree::setEffHit(cEmTree *this, uint8_t eff_id, uint8_t est_id)
+void cEmTree::setEffHit(cEmTree *this, uint8_t eff_id, uint8_t est_id)
 {
   this->eff_id_hit_478 = eff_id;
   this->est_id_hit_479 = est_id;
@@ -846,8 +864,9 @@ void __thiscall cEmTree::setEffHit(cEmTree *this, uint8_t eff_id, uint8_t est_id
 // FO: 0x001E0AA0 | RVA: 0x001E16A0 | VA: 0x005E16A0 | address: VERIFIED
 // 1.1.0 FO: 0x001E0BD0 | RVA: 0x001E17D0 | VA: 0x005E17D0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEmTree::setEffAlways(cEmTree *this, uint8_t eff_id, EST_ID est_id)
+void cEmTree::setEffAlways(cEmTree *this, uint8_t eff_id, EST_ID est_id)
 {
   EstSet_0(this, 0xFFFFFFFF, 0, 0, eff_id, est_id, ESP_CORE_FLAG_NONE, this->EffKindId_47C, this, 0);
 }
@@ -857,8 +876,9 @@ void __thiscall cEmTree::setEffAlways(cEmTree *this, uint8_t eff_id, EST_ID est_
 // FO: 0x001E0AE0 | RVA: 0x001E16E0 | VA: 0x005E16E0 | address: VERIFIED
 // 1.1.0 FO: 0x001E0C10 | RVA: 0x001E1810 | VA: 0x005E1810 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEmTree::setTransMode(cEmTree *this, uint32_t mode)
+void cEmTree::setTransMode(cEmTree *this, uint32_t mode)
 {
   if ( mode )
     this->Be_flg_408 &= ~2u;
@@ -871,13 +891,14 @@ void __thiscall cEmTree::setTransMode(cEmTree *this, uint32_t mode)
 // FO: 0x001E0B10 | RVA: 0x001E1710 | VA: 0x005E1710 | address: VERIFIED
 // 1.1.0 FO: 0x001E0C40 | RVA: 0x001E1840 | VA: 0x005E1840 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEm *__thiscall cEmTree::ckThrowParent(cEmTree *this)
+cEm *cEmTree::ckThrowParent(cEmTree *this)
 {
-  uint8_t r_no_1_FD; // al
+  uint8_t r_no_1;
 
-  r_no_1_FD = this->r_no_1_FD;
-  if ( r_no_1_FD == 5 || r_no_1_FD == 6 )
+  r_no_1 = this->r_no_1_FD;
+  if ( r_no_1 == 5 || r_no_1 == 6 )
     return this->pEm_old_428;
   else
     return 0;
@@ -888,8 +909,9 @@ cEm *__thiscall cEmTree::ckThrowParent(cEmTree *this)
 // FO: 0x001E0B30 | RVA: 0x001E1730 | VA: 0x005E1730 | address: VERIFIED
 // 1.1.0 FO: 0x001E0C60 | RVA: 0x001E1860 | VA: 0x005E1860 | code: same
 // called by: em2bSearchTree
+// call: __thiscall
 //======================================================================
-BOOL __thiscall cEmTree::ckCatch(cEmTree *this)
+BOOL cEmTree::ckCatch(cEmTree *this)
 {
   return this->Catch_ck_47D == 0;
 }
@@ -899,8 +921,9 @@ BOOL __thiscall cEmTree::ckCatch(cEmTree *this)
 // FO: 0x001E0B40 | RVA: 0x001E1740 | VA: 0x005E1740 | address: VERIFIED
 // 1.1.0 FO: 0x001E0C70 | RVA: 0x001E1870 | VA: 0x005E1870 | code: same
 // called by: em2b_R1_GetTree
+// call: __thiscall
 //======================================================================
-void __thiscall cEmTree::setCatch(cEmTree *this)
+void cEmTree::setCatch(cEmTree *this)
 {
   this->Catch_ck_47D = 1;
 }
@@ -910,13 +933,14 @@ void __thiscall cEmTree::setCatch(cEmTree *this)
 // FO: 0x001E0B50 | RVA: 0x001E1750 | VA: 0x005E1750 | address: VERIFIED
 // 1.1.0 FO: 0x001E0C80 | RVA: 0x001E1880 | VA: 0x005E1880 | code: same
 // called by: cEm2b::move, cEm2b::setEventDie, em2b_R1_Die_Event, em2b_R1_TreeAtk
+// call: __thiscall
 //======================================================================
-void __thiscall cEmTree::setLost(cEmTree *this)
+void cEmTree::setLost(cEmTree *this)
 {
   this->be_flag_4 &= ~2u;
   this->atari_2B4.m_flag_1A &= ~0x200u;
   this->hp_324 = 0;
-  *(_DWORD *)&this->r_no_0_FC = 0x201;
+  *(uint32_t *)&this->r_no_0_FC = 0x201;
 }
 
 //======================================================================
@@ -925,26 +949,26 @@ void __thiscall cEmTree::setLost(cEmTree *this)
 // 1.1.0 FO: 0x001E0CB0 | RVA: 0x001E18B0 | VA: 0x005E18B0 | code: same
 // called by: emTree_R1_Shot
 //======================================================================
-void __cdecl emTree_R1_Parent(cEmTree *pEm)
+void emTree_R1_Parent(cEmTree *pEm)
 {
-  cEm *pEm_oya_424; // ebx
-  float *v2; // edi
-  cParts *PartsPtr; // eax
-  float *p_Fall_wait_420; // ecx
-  Vec src; // [esp+Ch] [ebp-58h] BYREF
-  Vec unit; // [esp+18h] [ebp-4Ch] BYREF
-  Vec v7; // [esp+24h] [ebp-40h] BYREF
-  float ab[3][4]; // [esp+30h] [ebp-34h] BYREF
+  cEm *pEm_oya;
+  float *mat;
+  cParts *PartsPtr;
+  float *p_Fall_wait;
+  Vec src;
+  Vec unit;
+  Vec vec2;
+  float ab[3][4];
 
-  pEm_oya_424 = pEm->pEm_oya_424;
-  v2 = pEm->mat_C[0];
+  pEm_oya = pEm->pEm_oya_424;
+  mat = pEm->mat_C[0];
   RotMatrix(pEm->mat_C, &pEm->ang_A0);
   TransMatrix(pEm->mat_C, &pEm->pos_94);
   ScaleMatrix(pEm->mat_C, &pEm->scale_AC);
-  if ( pEm_oya_424 && pEm_oya_424->childParts_F4 )
+  if ( pEm_oya && pEm_oya->childParts_F4 )
   {
-    PartsPtr = cModel::getPartsPtr(pEm_oya_424, pEm->oya_parts_42C);
-    PSMTXConcat(PartsPtr->mat_C, (const float (*)[4])v2, ab);
+    PartsPtr = cModel::getPartsPtr(pEm_oya, pEm->oya_parts_42C);
+    PSMTXConcat(PartsPtr->mat_C, (const float (*)[4])mat, ab);
     if ( (pEm->Be_flg_408 & 1) == 0 )
     {
       src.x = ab[0][0];
@@ -953,29 +977,29 @@ void __cdecl emTree_R1_Parent(cEmTree *pEm)
       unit.x = ab[0][1];
       unit.y = ab[1][1];
       unit.z = ab[2][1];
-      v7.x = ab[0][2];
-      v7.y = ab[1][2];
-      v7.z = ab[2][2];
+      vec2.x = ab[0][2];
+      vec2.y = ab[1][2];
+      vec2.z = ab[2][2];
       if ( 0.0 == ab[0][0] && 0.0 == ab[1][0] && 0.0 == ab[2][0] )
         src.x = 1.0;
       PSVECNormalize(&src, &src);
       if ( 0.0 == unit.x && 0.0 == unit.y && 0.0 == unit.z )
         unit.y = 1.0;
       PSVECNormalize(&unit, &unit);
-      if ( 0.0 != v7.x || 0.0 != v7.y )
+      if ( 0.0 != vec2.x || 0.0 != vec2.y )
         goto LABEL_18;
-      if ( 0.0 == v7.z )
-        v7.z = 1.0;
-      if ( 0.0 == v7.z )
+      if ( 0.0 == vec2.z )
+        vec2.z = 1.0;
+      if ( 0.0 == vec2.z )
       {
-        v7.z = 0.0;
-        v7.y = 0.0;
-        v7.x = 0.0;
+        vec2.z = 0.0;
+        vec2.y = 0.0;
+        vec2.x = 0.0;
       }
       else
       {
 LABEL_18:
-        PSVECNormalize(&v7, &v7);
+        PSVECNormalize(&vec2, &vec2);
       }
       ab[0][0] = src.x;
       ab[1][0] = src.y;
@@ -983,11 +1007,11 @@ LABEL_18:
       ab[0][1] = unit.x;
       ab[1][1] = unit.y;
       ab[2][1] = unit.z;
-      ab[0][2] = v7.x;
-      ab[1][2] = v7.y;
-      ab[2][2] = v7.z;
+      ab[0][2] = vec2.x;
+      ab[1][2] = vec2.y;
+      ab[2][2] = vec2.z;
     }
-    PSMTXCopy(ab, (float (*)[4])v2);
+    PSMTXCopy(ab, (float (*)[4])mat);
   }
   if ( pEm->Motion_1D8.fcvDataPtr_0 )
   {
@@ -999,11 +1023,11 @@ LABEL_18:
     cModel::partsMatCalc(pEm);
   }
   cModel::partsWorldCalc(pEm);
-  p_Fall_wait_420 = &pEm->Fall_wait_420;
+  p_Fall_wait = &pEm->Fall_wait_420;
   if ( pEm->Fall_wait_420 > 0.0 )
   {
-    *p_Fall_wait_420 = *p_Fall_wait_420 - pG->deltaTime_70;
-    if ( FixedFrame::operator==(p_Fall_wait_420, 0) )
+    *p_Fall_wait = *p_Fall_wait - pG->deltaTime_70;
+    if ( FixedFrame::operator==(p_Fall_wait, 0) )
       cEmTree::setFall(pEm);
   }
 }
@@ -1014,26 +1038,26 @@ LABEL_18:
 // 1.1.0 FO: 0x001E0FF0 | RVA: 0x001E1BF0 | VA: 0x005E1BF0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl emTree_R1_Throw(cEmTree *pEm)
+void emTree_R1_Throw(cEmTree *pEm)
 {
-  int throw_se_wait_472; // eax
-  uint8_t se_id_throw_46F; // cl
-  uint8_t se_no_throw_470; // al
-  uint8_t se_id_hit_w_473; // cl
-  uint8_t se_no_hit_w_474; // al
-  ATK_INFO *pAtk_480; // eax
-  uint8_t se_id_hit_469; // al
-  uint8_t se_no_hit_46A; // cl
-  uint8_t eff_id_hit_478; // al
-  float v10; // [esp+14h] [ebp-68h]
-  float v11; // [esp+14h] [ebp-68h]
-  float v12; // [esp+14h] [ebp-68h]
-  float v13; // [esp+14h] [ebp-68h]
-  Vec b; // [esp+18h] [ebp-64h] BYREF
-  Vec a_b; // [esp+24h] [ebp-58h] BYREF
-  Vec a; // [esp+30h] [ebp-4Ch] BYREF
-  Vec src; // [esp+3Ch] [ebp-40h] BYREF
-  float m[3][4]; // [esp+48h] [ebp-34h] BYREF
+  int throw_se_wait;
+  uint8_t se_id_throw;
+  uint8_t se_no_throw;
+  uint8_t se_id_hit_w;
+  uint8_t se_no_hit_w;
+  ATK_INFO *pAtk2;
+  uint8_t se_id_hit;
+  uint8_t se_no_hit;
+  uint8_t eff_id_hit;
+  float throw_se_wait2;
+  float atan2fRet;
+  float pSVECDotProductRet;
+  float acosRet;
+  Vec b;
+  Vec a_b;
+  Vec a;
+  Vec src;
+  float m[3][4];
 
   if ( pEm->r_no_2_FE )
   {
@@ -1047,17 +1071,17 @@ void __cdecl emTree_R1_Throw(cEmTree *pEm)
   }
   if ( pEm->Timer_40C <= 0.0 )
   {
-    throw_se_wait_472 = pEm->throw_se_wait_472;
-    v10 = (float)throw_se_wait_472;
-    pEm->Timer_40C = v10;
-    if ( throw_se_wait_472 > 1 )
-      pEm->Timer_40C = v10 + 1.0 - pG->deltaTime_70;
-    se_id_throw_46F = pEm->se_id_throw_46F;
-    if ( se_id_throw_46F != 0xFF )
+    throw_se_wait = pEm->throw_se_wait_472;
+    throw_se_wait2 = (float)throw_se_wait;
+    pEm->Timer_40C = throw_se_wait2;
+    if ( throw_se_wait > 1 )
+      pEm->Timer_40C = throw_se_wait2 + 1.0 - pG->deltaTime_70;
+    se_id_throw = pEm->se_id_throw_46F;
+    if ( se_id_throw != 0xFF )
     {
-      se_no_throw_470 = pEm->se_no_throw_470;
-      if ( se_no_throw_470 != 0xFF )
-        pEm->seid_throw_430 = SndCall(se_id_throw_46F, se_no_throw_470, &pEm->pos_94, pEm->em_id_throw_471, 0, pEm);
+      se_no_throw = pEm->se_no_throw_470;
+      if ( se_no_throw != 0xFF )
+        pEm->seid_throw_430 = SndCall(se_id_throw, se_no_throw, &pEm->pos_94, pEm->em_id_throw_471, 0, pEm);
     }
   }
   else
@@ -1071,41 +1095,41 @@ LABEL_12:
   if ( cSatMgr::hitCheck(&EatMgr, &pEm->pos_old_110, &pEm->pos_94, 0, 0, (SAT_TYPE)0, 0) )
   {
     cEmTree::setFall(pEm);
-    se_id_hit_w_473 = pEm->se_id_hit_w_473;
-    if ( se_id_hit_w_473 != 0xFF )
+    se_id_hit_w = pEm->se_id_hit_w_473;
+    if ( se_id_hit_w != 0xFF )
     {
-      se_no_hit_w_474 = pEm->se_no_hit_w_474;
-      if ( se_no_hit_w_474 != 0xFF )
-        SndCall(se_id_hit_w_473, se_no_hit_w_474, &pEm->pos_94, pEm->em_id_hit_w_475, 0, pEm);
+      se_no_hit_w = pEm->se_no_hit_w_474;
+      if ( se_no_hit_w != 0xFF )
+        SndCall(se_id_hit_w, se_no_hit_w, &pEm->pos_94, pEm->em_id_hit_w_475, 0, pEm);
     }
     SndStop(pEm->seid_throw_430, 0);
   }
   else
   {
-    pAtk_480 = pEm->pAtk_480;
-    if ( pAtk_480 && EmAtkHitCk(pAtk_480, &pEm->pos_94, &pEm->pos_old_110, 1u) )
+    pAtk2 = pEm->pAtk_480;
+    if ( pAtk2 && EmAtkHitCk(pAtk2, &pEm->pos_94, &pEm->pos_old_110, 1u) )
     {
       VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 7u, 1u);
-      se_id_hit_469 = pEm->se_id_hit_469;
-      if ( se_id_hit_469 != 0xFF )
+      se_id_hit = pEm->se_id_hit_469;
+      if ( se_id_hit != 0xFF )
       {
-        se_no_hit_46A = pEm->se_no_hit_46A;
-        if ( se_no_hit_46A != 0xFF )
-          SndCall(se_id_hit_469, se_no_hit_46A, &pEm->pos_94, pEm->em_id_hit_46B, 0, pEm);
+        se_no_hit = pEm->se_no_hit_46A;
+        if ( se_no_hit != 0xFF )
+          SndCall(se_id_hit, se_no_hit, &pEm->pos_94, pEm->em_id_hit_46B, 0, pEm);
       }
       SndStop(pEm->seid_throw_430, 0);
       QuakeExec(0, 0, 5, 22.0, 2u);
-      eff_id_hit_478 = pEm->eff_id_hit_478;
-      if ( eff_id_hit_478 == 0xFF || pEm->est_id_hit_479 == 0xFF )
+      eff_id_hit = pEm->eff_id_hit_478;
+      if ( eff_id_hit == 0xFF || pEm->est_id_hit_479 == 0xFF )
         EmPlBloodSet2(pEm, &pEm->pos_94, 1u, 0xFFu, 0xFFu);
       else
-        EmPlBloodSet2(pEm, &pEm->pos_94, 1u, eff_id_hit_478, pEm->est_id_hit_479);
+        EmPlBloodSet2(pEm, &pEm->pos_94, 1u, eff_id_hit, pEm->est_id_hit_479);
       cEmTree::setFall(pEm);
     }
   }
   PSVECSubtract(&pEm->pos_94, &pEm->pos_old_110, &a_b);
-  v11 = atan2f(a_b.z, a_b.x);
-  PSMTXRotRad(m, 0x79, v11);
+  atan2fRet = atan2f(a_b.z, a_b.x);
+  PSMTXRotRad(m, 0x79, atan2fRet);
   a.x = 0.0;
   a.y = 1.0;
   src.z = 1.0;
@@ -1123,18 +1147,18 @@ LABEL_12:
   {
     PSVECNormalize(&src, &src);
   }
-  v12 = PSVECDotProduct(&a, &src);
-  if ( v12 >= -1.0 )
+  pSVECDotProductRet = PSVECDotProduct(&a, &src);
+  if ( pSVECDotProductRet >= -1.0 )
   {
-    if ( v12 > 1.0 )
-      v12 = 1.0;
+    if ( pSVECDotProductRet > 1.0 )
+      pSVECDotProductRet = 1.0;
   }
   else
   {
-    v12 = -1.0;
+    pSVECDotProductRet = -1.0;
   }
-  v13 = acos(v12);
-  if ( v13 > 0.0099999998 && v13 < 3.131592750549316 )
+  acosRet = acos(pSVECDotProductRet);
+  if ( acosRet > 0.0099999998 && acosRet < 3.131592750549316 )
   {
     PSVECCrossProduct(&a, &src, &a);
     PSMTXRotAxisRad(m, &a, 0.62831855);
@@ -1150,66 +1174,66 @@ LABEL_12:
 // 1.1.0 FO: 0x001E14B0 | RVA: 0x001E20B0 | VA: 0x005E20B0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl emTree_R1_Shot(cEmTree *pEm)
+void emTree_R1_Shot(cEmTree *pEm)
 {
-  double v1; // st7
-  int throw_se_wait_472; // eax
-  uint8_t se_id_throw_46F; // cl
-  uint8_t se_no_throw_470; // al
-  Vec *p_pos_94; // edi
-  uint8_t se_id_hit_w_473; // cl
-  uint8_t se_no_hit_w_474; // al
-  float y; // ecx
-  float z; // edx
-  YARARE_INFO *v10; // ebx
-  uint8_t se_id_hit_469; // al
-  uint8_t se_no_hit_46A; // cl
-  uint8_t eff_id_hit_478; // al
-  int16_t parts_no_26; // ax
-  int v15; // ebx
-  cParts *PartsPtr; // eax
-  double v17; // st7
-  cPlayer *v18; // ecx
-  float v19; // [esp+14h] [ebp-68h]
-  const Vec *p_offset_0; // [esp+14h] [ebp-68h]
-  float v21; // [esp+14h] [ebp-68h]
-  float v22; // [esp+14h] [ebp-68h]
-  float v23; // [esp+14h] [ebp-68h]
-  float v24; // [esp+14h] [ebp-68h]
-  Vec pNorm; // [esp+18h] [ebp-64h] BYREF
-  Vec v26; // [esp+24h] [ebp-58h] BYREF
-  Vec b; // [esp+30h] [ebp-4Ch] BYREF
-  Vec pCross; // [esp+3Ch] [ebp-40h] BYREF
-  float inv[3][4]; // [esp+48h] [ebp-34h] BYREF
+  double v1;
+  int throw_se_wait;
+  uint8_t se_id_throw;
+  uint8_t se_no_throw;
+  Vec *p_pos;
+  uint8_t se_id_hit_w;
+  uint8_t se_no_hit_w;
+  float y;
+  float z;
+  YARARE_INFO *yarareInfo;
+  uint8_t se_id_hit;
+  uint8_t se_no_hit;
+  uint8_t eff_id_hit;
+  int16_t parts_no;
+  int idx2;
+  cParts *PartsPtr;
+  double v17;
+  cPlayer *player;
+  float throw_se_wait2;
+  const Vec *p_offset;
+  float src2;
+  float sqrtfRet;
+  float atan2fRet;
+  float atan2fRet2;
+  Vec pNorm;
+  Vec vec2;
+  Vec b;
+  Vec pCross;
+  float inv[3][4];
 
   switch ( pEm->r_no_2_FE )
   {
-    case 0u:
+    case 0:
       pEm->Timer_40C = 0.0;
       pEm->Timer2_410 = 90.0;
       pEm->Timer2_410 = 1.0 - pG->deltaTime_70 + 90.0;
       ++pEm->r_no_2_FE;
       goto LABEL_3;
-    case 1u:
+    case 1:
 LABEL_3:
       if ( pEm->Timer_40C <= 0.0 )
       {
-        throw_se_wait_472 = pEm->throw_se_wait_472;
-        v19 = (float)throw_se_wait_472;
-        pEm->Timer_40C = v19;
+        throw_se_wait = pEm->throw_se_wait_472;
+        throw_se_wait2 = (float)throw_se_wait;
+        pEm->Timer_40C = throw_se_wait2;
         v1 = 0.0;
-        if ( throw_se_wait_472 > 1 )
-          pEm->Timer_40C = 1.0 - pG->deltaTime_70 + v19;
-        se_id_throw_46F = pEm->se_id_throw_46F;
-        if ( se_id_throw_46F != 0xFF )
+        if ( throw_se_wait > 1 )
+          pEm->Timer_40C = 1.0 - pG->deltaTime_70 + throw_se_wait2;
+        se_id_throw = pEm->se_id_throw_46F;
+        if ( se_id_throw != 0xFF )
         {
-          se_no_throw_470 = pEm->se_no_throw_470;
-          if ( se_no_throw_470 != 0xFF )
+          se_no_throw = pEm->se_no_throw_470;
+          if ( se_no_throw != 0xFF )
           {
             v1 = 0.0;
             pEm->seid_throw_430 = SndCall(
-                                    se_id_throw_46F,
-                                    se_no_throw_470,
+                                    se_id_throw,
+                                    se_no_throw,
                                     &pEm->pos_94,
                                     pEm->em_id_throw_471,
                                     0,
@@ -1224,7 +1248,7 @@ LABEL_3:
       }
       if ( v1 >= pEm->Timer2_410 )
       {
-        *(_DWORD *)&pEm->r_no_0_FC = 0x201;
+        *(uint32_t *)&pEm->r_no_0_FC = 0x201;
       }
       else
       {
@@ -1232,21 +1256,21 @@ LABEL_3:
 LABEL_17:
         pEm->throw_v_458.y = pEm->throw_v_458.y - pG->deltaTime_70 * 0.0;
         PSVECScale(&pEm->throw_v_458, &b, pG->deltaTime_70);
-        p_pos_94 = &pEm->pos_94;
+        p_pos = &pEm->pos_94;
         PSVECAdd(&pEm->pos_94, &b, &pEm->pos_94);
         if ( cSatMgr::hitCheck(&EatMgr, &pEm->pos_old_110, &pEm->pos_94, &pCross, 0, (SAT_TYPE)0, 0) )
         {
-          se_id_hit_w_473 = pEm->se_id_hit_w_473;
-          if ( se_id_hit_w_473 != 0xFF )
+          se_id_hit_w = pEm->se_id_hit_w_473;
+          if ( se_id_hit_w != 0xFF )
           {
-            se_no_hit_w_474 = pEm->se_no_hit_w_474;
-            if ( se_no_hit_w_474 != 0xFF )
-              SndCall(se_id_hit_w_473, se_no_hit_w_474, &pEm->pos_94, pEm->em_id_hit_w_475, 0, pEm);
+            se_no_hit_w = pEm->se_no_hit_w_474;
+            if ( se_no_hit_w != 0xFF )
+              SndCall(se_id_hit_w, se_no_hit_w, &pEm->pos_94, pEm->em_id_hit_w_475, 0, pEm);
           }
           SndStop(pEm->seid_throw_430, 0);
           y = pCross.y;
           z = pCross.z;
-          p_pos_94->x = pCross.x;
+          p_pos->x = pCross.x;
           pEm->pos_94.y = y;
           pEm->pos_94.z = z;
           TransMatrix(pEm->mat_C, &pEm->pos_94);
@@ -1254,41 +1278,41 @@ LABEL_17:
           pEm->r_no_2_FE = 2;
         }
         else if ( pEm->pAtk_480
-               && (v10 = EmAtkLineHitCk(&pEm->pos_old_110, &pEm->pos_94, &v26, &pNorm, 0),
-                   (p_offset_0 = &v10->offset_0) != 0) )
+               && (yarareInfo = EmAtkLineHitCk(&pEm->pos_old_110, &pEm->pos_94, &vec2, &pNorm, 0),
+                   (p_offset = &yarareInfo->offset_0) != 0) )
         {
           VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 7u, 1u);
-          se_id_hit_469 = pEm->se_id_hit_469;
-          if ( se_id_hit_469 != 0xFF )
+          se_id_hit = pEm->se_id_hit_469;
+          if ( se_id_hit != 0xFF )
           {
-            se_no_hit_46A = pEm->se_no_hit_46A;
-            if ( se_no_hit_46A != 0xFF )
-              SndCall(se_id_hit_469, se_no_hit_46A, &pEm->pos_94, pEm->em_id_hit_46B, 0, pEm);
+            se_no_hit = pEm->se_no_hit_46A;
+            if ( se_no_hit != 0xFF )
+              SndCall(se_id_hit, se_no_hit, &pEm->pos_94, pEm->em_id_hit_46B, 0, pEm);
           }
           SndStop(pEm->seid_throw_430, 0);
           QuakeExec(0, 0, 5, 22.0, 2u);
-          eff_id_hit_478 = pEm->eff_id_hit_478;
-          if ( eff_id_hit_478 == 0xFF || pEm->est_id_hit_479 == 0xFF )
+          eff_id_hit = pEm->eff_id_hit_478;
+          if ( eff_id_hit == 0xFF || pEm->est_id_hit_479 == 0xFF )
             EmPlBloodSet2(pEm, &pEm->pos_94, 1u, 0xFFu, 0xFFu);
           else
-            EmPlBloodSet2(pEm, &pEm->pos_94, 1u, eff_id_hit_478, pEm->est_id_hit_479);
-          EmAtkSetDamagePL(v10, pEm->pAtk_480, &pEm->pos_old_110, &pEm->pos_94);
-          if ( (v10->flag_24 & 0x4000) != 0 )
+            EmPlBloodSet2(pEm, &pEm->pos_94, 1u, eff_id_hit, pEm->est_id_hit_479);
+          EmAtkSetDamagePL(yarareInfo, pEm->pAtk_480, &pEm->pos_old_110, &pEm->pos_94);
+          if ( (yarareInfo->flag_24 & 0x4000) != 0 )
           {
-            parts_no_26 = v10->parts_no_26;
-            if ( parts_no_26 )
-              v15 = parts_no_26 - 1;
+            parts_no = yarareInfo->parts_no_26;
+            if ( parts_no )
+              idx2 = parts_no - 1;
             else
-              v15 = 0;
-            PartsPtr = cModel::getPartsPtr(pPL, v15);
+              idx2 = 0;
+            PartsPtr = cModel::getPartsPtr(pPL, idx2);
             PSMTXInverse(PartsPtr->mat_C, inv);
-            PSMTXMultVec(inv, p_offset_0 + 1, &pEm->pos_94);
-            v21 = pEm->pos_94.z * pEm->pos_94.z + p_pos_94->x * p_pos_94->x;
-            v22 = SQRTF(v21);
-            v23 = atan2f(v22, -pEm->pos_94.y);
-            pEm->ang_A0.x = -v23;
-            v24 = atan2f(-pEm->pos_94.z, -p_pos_94->x);
-            pEm->ang_A0.y = v24;
+            PSMTXMultVec(inv, p_offset + 1, &pEm->pos_94);
+            src2 = pEm->pos_94.z * pEm->pos_94.z + p_pos->x * p_pos->x;
+            sqrtfRet = SQRTF(src2);
+            atan2fRet = atan2f(sqrtfRet, -pEm->pos_94.y);
+            pEm->ang_A0.x = -atan2fRet;
+            atan2fRet2 = atan2f(-pEm->pos_94.z, -p_pos->x);
+            pEm->ang_A0.y = atan2fRet2;
             v17 = 0.0;
             pEm->ang_A0.z = 0.0;
             if ( pG->playerHpCur_4FB4 > 0 )
@@ -1297,12 +1321,12 @@ LABEL_17:
               v17 = 1.0 - pG->deltaTime_70 + 30.0;
             }
             pEm->Fall_wait_420 = v17;
-            v18 = pPL;
+            player = pPL;
             pEm->Be_flg_408 &= ~1u;
-            pEm->pEm_oya_424 = v18;
-            pEm->oya_parts_42C = v15;
+            pEm->pEm_oya_424 = player;
+            pEm->oya_parts_42C = idx2;
             pEm->atari_2B4.m_flag_1A &= ~0x200u;
-            *(_DWORD *)&pEm->r_no_0_FC = 0x301;
+            *(uint32_t *)&pEm->r_no_0_FC = 0x301;
             emTree_R1_Parent(pEm);
           }
           else
@@ -1317,14 +1341,14 @@ LABEL_17:
         }
       }
       return;
-    case 2u:
+    case 2:
       pEm->Timer_40C = 60.0;
       pEm->Timer_40C = 1.0 - pG->deltaTime_70 + 60.0;
       pEm->pEm_old_428 = 0;
       ++pEm->r_no_2_FE;
       pEm->hp_324 = 0;
       goto LABEL_14;
-    case 3u:
+    case 3:
 LABEL_14:
       cModel::partsWorldCalc(pEm);
       if ( pEm->Timer_40C <= 0.0 )
@@ -1348,11 +1372,11 @@ LABEL_14:
 // 1.1.0 FO: 0x001E1B50 | RVA: 0x001E2750 | VA: 0x005E2750 | code: same
 // called by: R119Init, R131Init, R132Init
 //======================================================================
-cEmTree *__cdecl SetTree(cModelData *bin, uint32_t tpl, Vec *pPos, Vec *pAng)
+cEmTree *SetTree(cModelData *bin, uint32_t tpl, Vec *pPos, Vec *pAng)
 {
-  cEmTree *Back; // esi
-  Vec a4; // [esp+38h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+44h] [ebp-10h] BYREF
+  cEmTree *Back;
+  Vec vec2;
+  Vec vec3;
 
   Back = (cEmTree *)cManager_cEm_::createBack(&EmMgr, 0x59u);
   if ( !Back )
@@ -1369,14 +1393,14 @@ cEmTree *__cdecl SetTree(cModelData *bin, uint32_t tpl, Vec *pPos, Vec *pAng)
   }
   YarareInit(Back, 0.0, 0.0, 0.0, 250.0, 10000.0, 1, 1u);
   cAtariInfo::init0(&Back->atari_2B4, 0.0, 5000.0, 0.0, 200.0, 200.0, 200.0, 5000.0, 0, 2u, 0);
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 20000.0;
-  a5.y = 20000.0;
-  a5.z = 20000.0;
-  *(_DWORD *)&Back->hp_324 = 0x3E803E8;
-  cLightInfo::init2(&Back->LightInfo_164, 0, 1, &a4, &a5, 0x10u);
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 20000.0;
+  vec3.y = 20000.0;
+  vec3.z = 20000.0;
+  *(uint32_t *)&Back->hp_324 = 0x3E803E8;
+  cLightInfo::init2(&Back->LightInfo_164, 0, 1, &vec2, &vec3, 0x10u);
   Back->target_offset0_388.x = 0.0;
   Back->target_offset0_388.y = 0.0;
   Back->target_offset0_388.z = 0.0;
@@ -1397,17 +1421,17 @@ cEmTree *__cdecl SetTree(cModelData *bin, uint32_t tpl, Vec *pPos, Vec *pAng)
   Back->pEm_old_428 = 0;
   Back->pAtk_480 = 0;
   Back->Catch_ck_47D = 0;
-  *(_DWORD *)&Back->se_id_fall_464 = 0xFFFF;
-  *(_DWORD *)&Back->se_id_hit_469 = 0xFF00FFFF;
-  *(_DWORD *)&Back->se_no_dm_46D = 0xFFFF00FF;
-  *(_DWORD *)&Back->em_id_throw_471 = 0xFFFF0400;
+  *(uint32_t *)&Back->se_id_fall_464 = 0xFFFF;
+  *(uint32_t *)&Back->se_id_hit_469 = 0xFF00FFFF;
+  *(uint32_t *)&Back->se_no_dm_46D = 0xFFFF00FF;
+  *(uint32_t *)&Back->em_id_throw_471 = 0xFFFF0400;
   Back->seid_throw_430 = 0;
-  *(_WORD *)&Back->eff_id_dm_47A = 0xFFFF;
-  *(_DWORD *)&Back->em_id_hit_w_475 = 0xFFFFFF00;
+  *(uint16_t *)&Back->eff_id_dm_47A = 0xFFFF;
+  *(uint32_t *)&Back->em_id_hit_w_475 = 0xFFFFFF00;
   Back->est_id_hit_479 = 0xFF;
   Back->Motion_1D8.fcvDataPtr_0 = 0;
   Back->EffKindId_47C = 0x32;
-  *(_DWORD *)&Back->r_no_0_FC = 1;
+  *(uint32_t *)&Back->r_no_0_FC = 1;
   EmTree_R1_move_tbl[0](Back);
   return Back;
 }
@@ -1424,6 +1448,4 @@ void dynInit_flt_85722C_plusPi_6FCE70()
 {
   flt_85722C = flt_8018DC + 3.141592741012573;
 }
-// 8018DC: using guessed type float flt_8018DC;
-// 85722C: using guessed type float flt_85722C;
 

@@ -16,11 +16,11 @@ float flt_E7D820; // weak | EXE VA 0x01279FA0 (1.1.0: 0x0127D820) VERIFIED
 // 1.1.0 FO: 0x005B0300 | RVA: 0x005B0F00 | VA: 0x009B0F00 | code: same
 // address taken by: R22fInit
 //======================================================================
-void __cdecl R22fEventS00_mb()
+void R22fEventS00_mb()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  Vec ang; // [esp+Ch] [ebp-1Ch] BYREF
-  Vec pos; // [esp+18h] [ebp-10h] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  Vec ang;
+  Vec pos;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x10000000u;
@@ -44,17 +44,17 @@ void __cdecl R22fEventS00_mb()
 // 1.1.0 FO: 0x005B0400 | RVA: 0x005B1000 | VA: 0x009B1000 | code: same
 // address taken by: R22fInit
 //======================================================================
-void __cdecl Evt_R203S00_Func_R22F(Event *pEvent)
+void Evt_R203S00_Func_R22F(Event *pEvent)
 {
-  Event *v1; // esi
+  Event *event;
 
-  v1 = pEvent;
+  event = pEvent;
   if ( pEvent->FuncType_F0 == 1 && !pEvent->NowCut_A0 )
   {
     pEvent = (Event *)LODWORD(pEvent->NowFrame_98);
-    if ( FixedFrame::operator==((float *)&pEvent, 0) && Event::GetMod(v1, (uint32_t *)&pEvent, "pl0400", 0, 0) )
+    if ( FixedFrame::operator==((float *)&pEvent, 0) && Event::GetMod(event, (uint32_t *)&pEvent, "pl0400", 0, 0) )
       LOBYTE(pEvent[1].MaxCut_A4) = 2;
-    pEvent = (Event *)LODWORD(v1->NowFrame_98);
+    pEvent = (Event *)LODWORD(event->NowFrame_98);
     if ( *(float *)&pEvent >= 2.0 && !dword_E7D81C )
     {
       FadeSet_0(1, 0x14u, 0);
@@ -62,7 +62,6 @@ void __cdecl Evt_R203S00_Func_R22F(Event *pEvent)
     }
   }
 }
-// E7D81C: using guessed type int dword_E7D81C;
 
 //======================================================================
 // R22fInit
@@ -70,14 +69,13 @@ void __cdecl Evt_R203S00_Func_R22F(Event *pEvent)
 // 1.1.0 FO: 0x005B04C0 | RVA: 0x005B10C0 | VA: 0x009B10C0 | code: same
 // address taken by: prologSt2
 //======================================================================
-void __cdecl R22fInit()
+void R22fInit()
 {
   dword_E7D81C = 0;
   g_R22f_work = (R22F_WORK_mb *)mem_calloc(0xACu, 0, 0, 1, 0xDu);
   SceExec(0x14u, R22fEventS00_mb, 0, 0, SCE_PRIO_2, 0);
   EventMgr::SetFunc(&EvtMgr, "evt_r203s00_func", Evt_R203S00_Func_R22F);
 }
-// E7D81C: using guessed type int dword_E7D81C;
 
 //======================================================================
 // dynInit_flt_E7D820_plusPi_702960
@@ -90,6 +88,4 @@ void dynInit_flt_E7D820_plusPi_702960()
 {
   flt_E7D820 = flt_82E734 + 3.141592741012573;
 }
-// 82E734: using guessed type float flt_82E734;
-// E7D820: using guessed type float flt_E7D820;
 

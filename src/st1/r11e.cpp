@@ -31,42 +31,42 @@ int dword_87D094; // weak | EXE VA 0x00C79814 (1.1.0: 0x00C7D094) VERIFIED
 // 1.1.0 FO: 0x004B8440 | RVA: 0x004B9040 | VA: 0x008B9040 | code: same
 // address taken by: r11e_EmSet_exit
 //======================================================================
-void __cdecl funcAshley(cModel *a1)
+void funcAshley(cModel *model)
 {
-  switch ( a1->r_no_2_FE )
+  switch ( model->r_no_2_FE )
   {
-    case 0u:
+    case 0:
       SubCharSetHand(3u);
-      cModel::motionSet(a1, (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x2B]), 0xAu, 0, (MOTION_FLAGS_mb)1u, 0);
-      a1->r_no_2_FE = 1;
+      cModel::motionSet(model, (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x2B]), 0xAu, 0, (MOTION_FLAGS_mb)1u, 0);
+      model->r_no_2_FE = 1;
       goto LABEL_3;
-    case 1u:
+    case 1:
 LABEL_3:
-      if ( cModel::motionMove(a1) )
-        a1->r_no_2_FE = 2;
+      if ( cModel::motionMove(model) )
+        model->r_no_2_FE = 2;
       goto LABEL_11;
-    case 2u:
-      cModel::motionSet(a1, (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x2C]), 0xAu, 0, (MOTION_FLAGS_mb)1u, 0);
-      a1->r_no_2_FE = 3;
+    case 2:
+      cModel::motionSet(model, (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x2C]), 0xAu, 0, (MOTION_FLAGS_mb)1u, 0);
+      model->r_no_2_FE = 3;
       goto LABEL_6;
-    case 3u:
+    case 3:
 LABEL_6:
-      if ( cModel::motionMove(a1) )
-        a1->r_no_2_FE = 4;
+      if ( cModel::motionMove(model) )
+        model->r_no_2_FE = 4;
       goto LABEL_11;
-    case 4u:
-      cModel::motionSet(a1, (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x2D]), 0xAu, 0, (MOTION_FLAGS_mb)1u, 0);
-      a1->r_no_2_FE = 5;
+    case 4:
+      cModel::motionSet(model, (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x2D]), 0xAu, 0, (MOTION_FLAGS_mb)1u, 0);
+      model->r_no_2_FE = 5;
       goto LABEL_9;
     default:
 LABEL_9:
-      if ( cModel::motionMove(a1) )
+      if ( cModel::motionMove(model) )
       {
-        *(_DWORD *)&a1->r_no_0_FC = 0;
+        *(uint32_t *)&model->r_no_0_FC = 0;
         SubCharSetHand(0);
       }
 LABEL_11:
-      a1->ang_A0.y = Muku(&a1->pos_94, &stru_827854, a1->ang_A0.y, 0.62831855) + a1->ang_A0.y;
+      model->ang_A0.y = Muku(&model->pos_94, &stru_827854, model->ang_A0.y, 0.62831855) + model->ang_A0.y;
       return;
   }
 }
@@ -77,7 +77,7 @@ LABEL_11:
 // 1.1.0 FO: 0x004B85D0 | RVA: 0x004B91D0 | VA: 0x008B91D0 | code: same
 // address taken by: prologSt1
 //======================================================================
-void __cdecl R11eMain()
+void R11eMain()
 {
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x2000000) != 0
     && !SceCountEmAlive(0x2B, 0xFFFFFFFF) )
@@ -178,21 +178,21 @@ void r11e_sakuB_delete()
 // 1.1.0 FO: 0x004B8900 | RVA: 0x004B9500 | VA: 0x008B9500 | code: same
 // address taken by: R11eInit
 //======================================================================
-void __cdecl r11e_move_sasaeki1()
+void r11e_move_sasaeki1()
 {
-  cObjScr *ObjPtr; // esi
-  cObjScr *v1; // edi
-  cEmHit *v2; // eax
-  cEmRock *v3; // eax
-  cEmHit *v4; // eax
-  cEmRock *v5; // eax
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  ROOM_SAVE_DATA *v7; // eax
-  uint32_t ppTpl; // [esp+2Ch] [ebp-28h] BYREF
-  cEmHit *v9; // [esp+30h] [ebp-24h]
-  cEmHit *v10; // [esp+34h] [ebp-20h]
-  Vec pAng; // [esp+38h] [ebp-1Ch] BYREF
-  Vec pPos; // [esp+44h] [ebp-10h] BYREF
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  cEmHit *emHit;
+  cEmRock *emRock;
+  cEmHit *emHit2;
+  cEmRock *emRock2;
+  ROOM_SAVE_DATA *RoomSavePtr;
+  ROOM_SAVE_DATA *roomSave;
+  uint32_t ppTpl;
+  cEmHit *emHit3;
+  cEmHit *emHit4;
+  Vec pAng;
+  Vec pPos;
 
   if ( (dword_87D094 & 1) == 0 )
   {
@@ -201,9 +201,9 @@ void __cdecl r11e_move_sasaeki1()
     stru_87D084.z = 0.0;
   }
   ObjPtr = SmdGetObjPtr(0x23);
-  v1 = SmdGetObjPtr(0x24);
-  v9 = 0;
-  v10 = 0;
+  scrObj = SmdGetObjPtr(0x24);
+  emHit3 = 0;
+  emHit4 = 0;
   EspDataLoad((uint32_t)pG->pRoom_40 + pG->pRoom_40[0x22], 0xCCu, ESP_DATALOAD_MULTI_OK);
   if ( EspGetEfmTplAddr(0x20u, &ppTpl) )
   {
@@ -213,27 +213,27 @@ void __cdecl r11e_move_sasaeki1()
     }
     else
     {
-      v2 = SetEmHit(
+      emHit = SetEmHit(
              (uint32_t)pG->pCore_48 + pG->pCore_48[8],
              (uint32_t)pG->pCore_48 + pG->pCore_48[9],
              &ObjPtr->pos_94,
              &ObjPtr->ang_A0,
              0);
       ObjPtr->be_flag_4 |= 0x20u;
-      v9 = v2;
-      YarareInitCube(v2, 0.0, 0.0, 0.0, 2000.0, 800.0, 2000.0, 0, 1u);
+      emHit3 = emHit;
+      YarareInitCube(emHit, 0.0, 0.0, 0.0, 2000.0, 800.0, 2000.0, 0, 1u);
       pPos.x = -8182.04;
       pPos.y = 0.0;
       pPos.z = 21888.119;
       pAng.x = 0.0;
       pAng.y = 1.5707964;
       pAng.z = 0.0;
-      v3 = SetRock((cModelData *)((char *)pG->pRoom_40 + pG->pRoom_40[0x23]), ppTpl, &pPos, &pAng, 3u);
-      g_R11e_work->emRockPtr_0[0] = v3;
-      if ( v3 )
+      emRock = SetRock((cModelData *)((char *)pG->pRoom_40 + pG->pRoom_40[0x23]), ppTpl, &pPos, &pAng, 3u);
+      g_R11e_work->emRockPtr_0[0] = emRock;
+      if ( emRock )
       {
         cEmRock::setDropMot(
-          v3,
+          emRock,
           (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x24]),
           (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x25]),
           (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x26]),
@@ -243,31 +243,31 @@ void __cdecl r11e_move_sasaeki1()
     }
     if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x4000000) != 0 )
     {
-      v1->be_flag_4 &= ~2u;
+      scrObj->be_flag_4 &= ~2u;
     }
     else
     {
-      v4 = SetEmHit(
+      emHit2 = SetEmHit(
              (uint32_t)pG->pCore_48 + pG->pCore_48[8],
              (uint32_t)pG->pCore_48 + pG->pCore_48[9],
-             &v1->pos_94,
-             &v1->ang_A0,
+             &scrObj->pos_94,
+             &scrObj->ang_A0,
              0);
-      v1->be_flag_4 |= 0x20u;
-      v10 = v4;
-      YarareInitCube(v4, 0.0, 0.0, 0.0, 2000.0, 800.0, 2000.0, 0, 1u);
+      scrObj->be_flag_4 |= 0x20u;
+      emHit4 = emHit2;
+      YarareInitCube(emHit2, 0.0, 0.0, 0.0, 2000.0, 800.0, 2000.0, 0, 1u);
       pPos.x = 31737.52;
       pPos.y = 0.0;
       pPos.z = 28681.43;
       pAng.x = 0.0;
       pAng.y = 0.01745329300562541 * 0.0;
       pAng.z = 0.0;
-      v5 = SetRock((cModelData *)((char *)pG->pRoom_40 + pG->pRoom_40[0x23]), ppTpl, &pPos, &pAng, 3u);
-      g_R11e_work->emRockPtr_0[1] = v5;
-      if ( v5 )
+      emRock2 = SetRock((cModelData *)((char *)pG->pRoom_40 + pG->pRoom_40[0x23]), ppTpl, &pPos, &pAng, 3u);
+      g_R11e_work->emRockPtr_0[1] = emRock2;
+      if ( emRock2 )
       {
         cEmRock::setDropMot(
-          v5,
+          emRock2,
           (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x24]),
           (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x25]),
           (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x26]),
@@ -278,7 +278,7 @@ void __cdecl r11e_move_sasaeki1()
     while ( 1 )
     {
       if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x8000000) == 0
-        && cEmHit::ckStatus(v9) == 1 )
+        && cEmHit::ckStatus(emHit3) == 1 )
       {
         RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
         RoomSavePtr->save_flg_4[0] |= 0x8000000u;
@@ -287,12 +287,12 @@ void __cdecl r11e_move_sasaeki1()
         g_R11e_work->emRockPtr_0[0]->flag_3D0 |= 1u;
       }
       if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x4000000) == 0
-        && cEmHit::ckStatus(v10) == 1 )
+        && cEmHit::ckStatus(emHit4) == 1 )
       {
-        v7 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-        v7->save_flg_4[0] |= 0x4000000u;
+        roomSave = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
+        roomSave->save_flg_4[0] |= 0x4000000u;
         EstSet_0(0, 0xFFFFFFFF, &stru_827864, &stru_87D084, 1u, 0, ESP_CORE_FLAG_NONE, 0, 0, 0);
-        v1->be_flag_4 &= ~2u;
+        scrObj->be_flag_4 &= ~2u;
         g_R11e_work->emRockPtr_0[1]->flag_3D0 |= 1u;
       }
       SceSleep(1u);
@@ -300,7 +300,6 @@ void __cdecl r11e_move_sasaeki1()
   }
   cLog::err_nullsubver(0, 0, "IWA init: EFM[%02x] TPL not regist.", 0x20);
 }
-// 87D094: using guessed type int dword_87D094;
 
 //======================================================================
 // r11e_EmSet_exit
@@ -308,20 +307,20 @@ void __cdecl r11e_move_sasaeki1()
 // 1.1.0 FO: 0x004B8E40 | RVA: 0x004B9A40 | VA: 0x008B9A40 | code: same
 // called by: r11e_EmSet
 //======================================================================
-void __cdecl r11e_EmSet_exit()
+void r11e_EmSet_exit()
 {
-  cEm *Ptr; // eax
-  cEm *v1; // eax
-  cEm *v2; // eax
-  char v3[12]; // [esp+0h] [ebp-1Ch] BYREF
-  Vec newPos; // [esp+Ch] [ebp-10h] BYREF
+  cEm *Ptr;
+  cEm *em;
+  cEm *em2;
+  char v3[12];
+  Vec newPos;
 
   Ptr = cEmWrap::getPtr(&g_R11e_work->emWrap_0xF1_28);
   EffectEspDelete(ESP_CORE_FLAG_NO_SUSPEND, 0, Ptr, 0);
-  v1 = cEmWrap::getPtr(&g_R11e_work->emWrap_0xF1_28);
-  EffectEspgenDelete(ESP_CORE_FLAG_NO_SUSPEND, 0, v1);
-  v2 = cEmWrap::getPtr(&g_R11e_work->emWrap_0xF1_28);
-  EffectEfmDelete(ESP_CORE_FLAG_NO_SUSPEND, 0, v2);
+  em = cEmWrap::getPtr(&g_R11e_work->emWrap_0xF1_28);
+  EffectEspgenDelete(ESP_CORE_FLAG_NO_SUSPEND, 0, em);
+  em2 = cEmWrap::getPtr(&g_R11e_work->emWrap_0xF1_28);
+  EffectEfmDelete(ESP_CORE_FLAG_NO_SUSPEND, 0, em2);
   CameraControl::Comeback(&CamCtrl, 0);
   SceEventEnd(0);
   cEmWrap::setNoSuspend(&g_R11e_work->emWrap_0xF1_28, 0);
@@ -370,20 +369,20 @@ void __cdecl r11e_EmSet_exit()
 //======================================================================
 void r11e_EmSet()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  R11E_WORK_mb *v1; // ecx
-  GLOBAL_WK *v2; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
+  R11E_WORK_mb *r11eWork;
+  GLOBAL_WK *game;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-  v1 = g_R11e_work;
+  r11eWork = g_R11e_work;
   RoomSavePtr->save_flg_4[0] |= 0x2000000u;
-  cEmWrap::setEm(&v1->emWrap_0xF1_28, 0xF1u, 0xFFFFFFFF, 1, 1, 1);
-  v2 = pG;
+  cEmWrap::setEm(&r11eWork->emWrap_0xF1_28, 0xF1u, 0xFFFFFFFF, 1, 1, 1);
+  game = pG;
   pG->Em_list_5410[0xF0].be_flag_0 |= 1u;
-  *(_DWORD *)&v2->Em_list_5410[0xF0].s_pos_C.x = 0x8FF5B;
-  v2->Em_list_5410[0xF0].s_pos_C.z = 0xC06;
-  v2->Em_list_5410[0xF0].s_ang_12.y = 0x3FA4;
-  v2->Em_list_5410[0xF0].set_3 = 1;
+  *(uint32_t *)&game->Em_list_5410[0xF0].s_pos_C.x = 0x8FF5B;
+  game->Em_list_5410[0xF0].s_pos_C.z = 0xC06;
+  game->Em_list_5410[0xF0].s_ang_12.y = 0x3FA4;
+  game->Em_list_5410[0xF0].set_3 = 1;
   SceEventStart(0);
   SndStrReq_0(g_R11e_work->SndHandleId_34, 2, 0, 0);
   cEmWrap::setNoSuspend(&g_R11e_work->emWrap_0xF1_28, 1u);
@@ -407,11 +406,11 @@ void r11e_EmSet()
 // 1.1.0 FO: 0x004B9270 | RVA: 0x004B9E70 | VA: 0x008B9E70 | code: same
 // address taken by: R11eInit
 //======================================================================
-void __cdecl r11e_checkDoor102KeyUse()
+void r11e_checkDoor102KeyUse()
 {
-  while ( !cItemMgr::check(&ItemMgr, 0x8Bu) )
+  while ( !cItemMgr::check(&ItemMgr, ITEM_KEY_TO_SHRINE) )
     SceSleep(1u);
-  cItemMgr::dump(&ItemMgr, 0x8Bu);
+  cItemMgr::dump(&ItemMgr, ITEM_KEY_TO_SHRINE);
   SndCall(6u, 5u, 0, 0, 0, 0);
   SceMesSet(1u, 0, 1, 0x64, 0x14F - SLOBYTE(cMesCtrl.m_Msg_8[0].m_line_gap_7A) - cMesCtrl.m_Msg_8[0].m_font_h_1D);
   pG->Flags_KEY_LOCK_0_52EC[0] |= KYF_R11E_TO_R10F_DOOR;
@@ -426,7 +425,7 @@ void __cdecl r11e_checkDoor102KeyUse()
 //======================================================================
 void r11e_checkDoor()
 {
-  if ( cItemMgr::num_0(&ItemMgr, 0x8Bu) )
+  if ( cItemMgr::num_0(&ItemMgr, ITEM_KEY_TO_SHRINE) )
   {
     SndCall(6u, 4u, 0, 0, 0, 0);
     SubScreenOpen(SS_OPEN_ITEM, SS_ATTR_EVENT);
@@ -445,8 +444,8 @@ void r11e_checkDoor()
 //======================================================================
 void r11e_koyaA_destroy()
 {
-  Vec pAng; // [esp+0h] [ebp-1Ch] BYREF
-  Vec pOfs; // [esp+Ch] [ebp-10h] BYREF
+  Vec pAng;
+  Vec pOfs;
 
   pOfs.x = 13370.0;
   pOfs.y = -70.0;
@@ -467,8 +466,8 @@ void r11e_koyaA_destroy()
 //======================================================================
 void r11e_koyaB_destroy()
 {
-  Vec pAng; // [esp+0h] [ebp-1Ch] BYREF
-  Vec pOfs; // [esp+Ch] [ebp-10h] BYREF
+  Vec pAng;
+  Vec pOfs;
 
   pOfs.x = 20500.0;
   pOfs.y = -60.0;
@@ -489,9 +488,9 @@ void r11e_koyaB_destroy()
 //======================================================================
 void r11e_sakuA_destroy()
 {
-  cEm *ppEm; // [esp+0h] [ebp-20h] BYREF
-  Vec pAng; // [esp+4h] [ebp-1Ch] BYREF
-  Vec pOfs; // [esp+10h] [ebp-10h] BYREF
+  cEm *ppEm;
+  Vec pAng;
+  Vec pOfs;
 
   pOfs.x = 1329.0;
   pOfs.y = 0.0;
@@ -518,9 +517,9 @@ void r11e_sakuA_destroy()
 //======================================================================
 void r11e_sakuB_destroy()
 {
-  cEm *ppEm; // [esp+0h] [ebp-20h] BYREF
-  Vec pAng; // [esp+4h] [ebp-1Ch] BYREF
-  Vec pOfs; // [esp+10h] [ebp-10h] BYREF
+  cEm *ppEm;
+  Vec pAng;
+  Vec pOfs;
 
   pOfs.x = 44629.0;
   pOfs.y = 0.0;
@@ -545,12 +544,12 @@ void r11e_sakuB_destroy()
 // 1.1.0 FO: 0x004B9730 | RVA: 0x004BA330 | VA: 0x008BA330 | code: same
 // address taken by: R11eInit
 //======================================================================
-void __cdecl __noreturn r11e_str_check()
+void r11e_str_check()
 {
-  uint32_t v0; // edi
-  char v1; // bl
-  __int16 *v2; // esi
-  char i; // [esp+Fh] [ebp-1h]
+  uint32_t v0;
+  char v1;
+  int16_t *v2;
+  char i;
 
   for ( i = 0; ; i = 1 )
   {
@@ -562,11 +561,11 @@ void __cdecl __noreturn r11e_str_check()
       {
         do
         {
-          v2 = (__int16 *)((char *)EmMgr.m_Array_4 + v0 * EmMgr.m_blockSize_C);
-          if ( *((_BYTE *)v2 + 0x100) == 0x2B
+          v2 = (int16_t *)((char *)EmMgr.m_Array_4 + v0 * EmMgr.m_blockSize_C);
+          if ( *((uint8_t *)v2 + 0x100) == 0x2B
             && cEm::checkStatus((cEm *)((char *)EmMgr.m_Array_4 + v0 * EmMgr.m_blockSize_C), EM_STATUS_ACTIVE)
             && v2[0x192] > 0
-            && (*((_DWORD *)v2 + 1) & 0x201) == 1 )
+            && (*((uint32_t *)v2 + 1) & 0x201) == 1 )
           {
             v1 = 1;
           }
@@ -597,55 +596,55 @@ LABEL_14:
 // 1.1.0 FO: 0x004B9810 | RVA: 0x004BA410 | VA: 0x008BA410 | code: same
 // address taken by: R11eInit
 //======================================================================
-void __cdecl __noreturn r11e_koya_destroy_check()
+void r11e_koya_destroy_check()
 {
-  GLOBAL_WK *v0; // eax
-  bool v1; // zf
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  ROOM_SAVE_DATA *v3; // eax
-  ROOM_SAVE_DATA *v4; // eax
-  ROOM_SAVE_DATA *v5; // eax
+  GLOBAL_WK *game;
+  bool flag;
+  ROOM_SAVE_DATA *RoomSavePtr;
+  ROOM_SAVE_DATA *roomSave;
+  ROOM_SAVE_DATA *roomSave2;
+  ROOM_SAVE_DATA *roomSave3;
 
   while ( 1 )
   {
-    v0 = pG;
+    game = pG;
     if ( (pG->Flags_ROOM_0_174[0] & 0x80000000) != 0 )
     {
-      v1 = (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x80000000) == 0;
-      v0 = pG;
-      if ( v1 )
+      flag = (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x80000000) == 0;
+      game = pG;
+      if ( flag )
       {
         RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
         RoomSavePtr->save_flg_4[0] |= 0x80000000;
         r11e_koyaA_destroy();
-        v0 = pG;
+        game = pG;
       }
     }
-    if ( (v0->Flags_ROOM_0_174[0] & 0x40000000) != 0 )
+    if ( (game->Flags_ROOM_0_174[0] & 0x40000000) != 0 )
     {
-      if ( (cRoomData::getRoomSavePtr(&RoomData, v0->curRoomId_4FAC)->save_flg_4[0] & 0x40000000) == 0 )
+      if ( (cRoomData::getRoomSavePtr(&RoomData, game->curRoomId_4FAC)->save_flg_4[0] & 0x40000000) == 0 )
       {
-        v3 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-        v3->save_flg_4[0] |= 0x40000000u;
+        roomSave = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
+        roomSave->save_flg_4[0] |= 0x40000000u;
         r11e_koyaB_destroy();
       }
-      v0 = pG;
+      game = pG;
     }
-    if ( (v0->Flags_ROOM_0_174[0] & 0x20000000) != 0 )
+    if ( (game->Flags_ROOM_0_174[0] & 0x20000000) != 0 )
     {
-      if ( (cRoomData::getRoomSavePtr(&RoomData, v0->curRoomId_4FAC)->save_flg_4[0] & 0x20000000) == 0 )
+      if ( (cRoomData::getRoomSavePtr(&RoomData, game->curRoomId_4FAC)->save_flg_4[0] & 0x20000000) == 0 )
       {
-        v4 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-        v4->save_flg_4[0] |= 0x20000000u;
+        roomSave2 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
+        roomSave2->save_flg_4[0] |= 0x20000000u;
         r11e_sakuA_destroy();
       }
-      v0 = pG;
+      game = pG;
     }
-    if ( (v0->Flags_ROOM_0_174[0] & 0x10000000) != 0
-      && (cRoomData::getRoomSavePtr(&RoomData, v0->curRoomId_4FAC)->save_flg_4[0] & 0x10000000) == 0 )
+    if ( (game->Flags_ROOM_0_174[0] & 0x10000000) != 0
+      && (cRoomData::getRoomSavePtr(&RoomData, game->curRoomId_4FAC)->save_flg_4[0] & 0x10000000) == 0 )
     {
-      v5 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-      v5->save_flg_4[0] |= 0x10000000u;
+      roomSave3 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
+      roomSave3->save_flg_4[0] |= 0x10000000u;
       r11e_sakuB_destroy();
     }
     SceSleep(1u);
@@ -658,12 +657,12 @@ void __cdecl __noreturn r11e_koya_destroy_check()
 // 1.1.0 FO: 0x004B99B0 | RVA: 0x004BA5B0 | VA: 0x008BA5B0 | code: same
 // address taken by: prologSt1
 //======================================================================
-void __cdecl R11eInit()
+void R11eInit()
 {
-  cEm *v0; // ecx
-  cEm *ppEm; // [esp+4h] [ebp-4h] BYREF
+  cEm *em;
+  cEm *ppEm;
 
-  ppEm = v0;
+  ppEm = em;
   g_R11e_work = (R11E_WORK_mb *)mem_calloc(0x38u, 0, 0, 1, 0xDu);
   EmReadSearch(0x2Bu, 0, 0);
   if ( (pG->Flags_KEY_LOCK_0_52EC[0] & KYF_R11E_TO_R10F_DOOR) == 0 )
@@ -793,6 +792,4 @@ void dynInit_flt_87D06C_plusPi_700910()
 {
   flt_87D06C = flt_8277F4 + 3.141592741012573;
 }
-// 8277F4: using guessed type float flt_8277F4;
-// 87D06C: using guessed type float flt_87D06C;
 

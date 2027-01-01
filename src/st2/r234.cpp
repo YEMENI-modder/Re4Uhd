@@ -16,10 +16,10 @@ float flt_E7D8A4; // weak | EXE VA 0x0127A024 (1.1.0: 0x0127D8A4) VERIFIED
 // 1.1.0 FO: 0x005B7E10 | RVA: 0x005B8A10 | VA: 0x009B8A10 | code: same
 // address taken by: R234Init
 //======================================================================
-void __cdecl R234EventS00_mb()
+void R234EventS00_mb()
 {
-  Vec ang; // [esp+Ch] [ebp-1Ch] BYREF
-  Vec pos; // [esp+18h] [ebp-10h] BYREF
+  Vec ang;
+  Vec pos;
 
   FadeSet(FADE_NO_SCENARIO, 0, 0xFF000000, 0, 0, 0);
   EventMgr::EvtReadExec(&EvtMgr, "event/evd/r206s00.evd", 0, 0);
@@ -42,7 +42,7 @@ void __cdecl R234EventS00_mb()
 //======================================================================
 void r234_openTerm_mb()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x1000000u;
@@ -57,14 +57,14 @@ void r234_openTerm_mb()
 //======================================================================
 SCE_AT_DATA *r234_GetKeyItemAtari_mb()
 {
-  SCE_AT_DATA *v0; // eax
-  SCE_AT_DATA *result; // eax
+  SCE_AT_DATA *atData;
+  SCE_AT_DATA *result;
 
-  v0 = sceAtSetOtStart();
-  result = sceAtGetOtAddr(v0);
+  atData = sceAtSetOtStart();
+  result = sceAtGetOtAddr(atData);
   if ( !result )
     return 0;
-  while ( result->id_35 != SCE_TYPE_ITEM || *(_WORD *)&result->EventParameters_5C.buffer[0x1C] != 0xA3 )
+  while ( result->id_35 != SCE_TYPE_ITEM || *(uint16_t *)&result->EventParameters_5C.buffer[0x1C] != 0xA3 )
   {
     result = sceAtGetOtAddr(result);
     if ( !result )
@@ -79,22 +79,22 @@ SCE_AT_DATA *r234_GetKeyItemAtari_mb()
 // 1.1.0 FO: 0x005B7F70 | RVA: 0x005B8B70 | VA: 0x009B8B70 | code: same
 // address taken by: R234Init
 //======================================================================
-void __cdecl Evt_R206S00_Func_R234(Event *pEvent)
+void Evt_R206S00_Func_R234(Event *pEvent)
 {
-  Event *v1; // esi
-  uint32_t FuncType_F0; // eax
-  uint32_t v3; // eax
-  uint32_t tplPtr; // [esp+8h] [ebp-8h] BYREF
-  uint32_t pAddr; // [esp+Ch] [ebp-4h] BYREF
+  Event *event2;
+  uint32_t FuncType;
+  uint32_t v3;
+  uint32_t tplPtr;
+  uint32_t pAddr;
 
-  v1 = pEvent;
-  FuncType_F0 = pEvent->FuncType_F0;
-  if ( !FuncType_F0 )
+  event2 = pEvent;
+  FuncType = pEvent->FuncType_F0;
+  if ( !FuncType )
   {
     setRoomEtcDisp(0x11u, 0, 1);
     return;
   }
-  v3 = FuncType_F0 - 1;
+  v3 = FuncType - 1;
   if ( v3 )
   {
     if ( v3 == 1 )
@@ -130,20 +130,20 @@ void __cdecl Evt_R206S00_Func_R234(Event *pEvent)
         SmdSetTrans(8, 0);
       break;
   }
-  if ( v1->NowCut_A0 == 0xF || v1->NowCut_A0 == 0x11 )
+  if ( event2->NowCut_A0 == 0xF || event2->NowCut_A0 == 0x11 )
   {
-    if ( Event::GetMod(v1, (uint32_t *)&pEvent, "obm5500", 0, 0) )
+    if ( Event::GetMod(event2, (uint32_t *)&pEvent, "obm5500", 0, 0) )
       ModelInfoSetTrans((cModel *)pEvent, 1u, 0);
   }
-  else if ( Event::GetMod(v1, (uint32_t *)&pEvent, "obm5500", 0, 0) )
+  else if ( Event::GetMod(event2, (uint32_t *)&pEvent, "obm5500", 0, 0) )
   {
     ModelInfoSetTrans((cModel *)pEvent, 1u, 1);
   }
-  if ( v1->NowCut_A0 >= 0xD )
+  if ( event2->NowCut_A0 >= 0xD )
   {
-    tplPtr = LODWORD(v1->NowFrame_98);
+    tplPtr = LODWORD(event2->NowFrame_98);
     if ( FixedFrame::operator==((float *)&tplPtr, 0)
-      && Event::GetMod(v1, &pAddr, "ev0401", 0, 0)
+      && Event::GetMod(event2, &pAddr, "ev0401", 0, 0)
       && EventMgr::GetBin(&EvtMgr, &tplPtr, "event/model/ev0400/ev0401_blood.tpl", 0) )
     {
       goto LABEL_27;
@@ -151,16 +151,16 @@ void __cdecl Evt_R206S00_Func_R234(Event *pEvent)
   }
   else
   {
-    tplPtr = LODWORD(v1->NowFrame_98);
+    tplPtr = LODWORD(event2->NowFrame_98);
     if ( FixedFrame::operator==((float *)&tplPtr, 0)
-      && Event::GetMod(v1, &pAddr, "ev0401", 0, 0)
+      && Event::GetMod(event2, &pAddr, "ev0401", 0, 0)
       && EventMgr::GetBin(&EvtMgr, &tplPtr, "event/model/ev0400/ev0401.tpl", 0) )
     {
 LABEL_27:
       cModelInfo::setTplAddr((cModelInfo *)pAddr, tplPtr);
     }
   }
-  switch ( v1->NowCut_A0 )
+  switch ( event2->NowCut_A0 )
   {
     case 5:
     case 7:
@@ -168,10 +168,10 @@ LABEL_27:
     case 0xC:
     case 0xE:
     case 0xF:
-      tplPtr = LODWORD(v1->NowFrame_98);
+      tplPtr = LODWORD(event2->NowFrame_98);
       if ( FixedFrame::operator==((float *)&tplPtr, 0) )
       {
-        if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evmc800", 0, 0) )
+        if ( Event::GetMod(event2, (uint32_t *)&pEvent, "evmc800", 0, 0) )
         {
           pEvent[1].Name_18[7] = 1;
           TexRenderModSet(
@@ -202,10 +202,10 @@ LABEL_27:
       }
       break;
     default:
-      tplPtr = LODWORD(v1->NowFrame_98);
+      tplPtr = LODWORD(event2->NowFrame_98);
       if ( FixedFrame::operator==((float *)&tplPtr, 0) )
       {
-        if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evmc800", 0, 0) )
+        if ( Event::GetMod(event2, (uint32_t *)&pEvent, "evmc800", 0, 0) )
           TexRenderModRes((cModel *)pEvent, 0);
         EffectEspDelete((ESP_CORE_FLG)(g_R234_work->texRenderMgr_CC->m_Core_flg_2A | 0x3001), 2u, 0, 0);
         EffectEspgenDelete((ESP_CORE_FLG)(g_R234_work->texRenderMgr_CC->m_Core_flg_2A | 0x3001), 2u, 0);
@@ -214,7 +214,6 @@ LABEL_27:
       break;
   }
 }
-// E7D8A0: using guessed type int dword_E7D8A0;
 
 //======================================================================
 // Evt_R206S10_Func_R234
@@ -222,14 +221,14 @@ LABEL_27:
 // 1.1.0 FO: 0x005B8470 | RVA: 0x005B9070 | VA: 0x009B9070 | code: same
 // address taken by: R234Init
 //======================================================================
-void __cdecl Evt_R206S10_Func_R234(Event *pEvent)
+void Evt_R206S10_Func_R234(Event *pEvent)
 {
-  uint32_t FuncType_F0; // eax
+  uint32_t FuncType;
 
-  FuncType_F0 = pEvent->FuncType_F0;
-  if ( FuncType_F0 )
+  FuncType = pEvent->FuncType_F0;
+  if ( FuncType )
   {
-    if ( FuncType_F0 == 2 )
+    if ( FuncType == 2 )
       setRoomEtcDisp(0x11u, 1, 1);
   }
   else
@@ -247,7 +246,7 @@ void __cdecl Evt_R206S10_Func_R234(Event *pEvent)
 // 1.1.0 FO: 0x005B84E0 | RVA: 0x005B90E0 | VA: 0x009B90E0 | code: same
 // address taken by: R234Init
 //======================================================================
-void __cdecl Evt_R206S20_Func_R234(Event *pEvent)
+void Evt_R206S20_Func_R234(Event *pEvent)
 {
   if ( pEvent->FuncType_F0 == 1 )
   {
@@ -300,9 +299,9 @@ void r234_checkDoorToR20c_mb()
 // 1.1.0 FO: 0x005B85A0 | RVA: 0x005B91A0 | VA: 0x009B91A0 | code: same
 // address taken by: r234_asl_call_mb
 //======================================================================
-void __cdecl r234_asl_call_end_mb()
+void r234_asl_call_end_mb()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
 
   CameraControl::Comeback(&CamCtrl, 0);
   SceEventEnd(0);
@@ -318,14 +317,14 @@ void __cdecl r234_asl_call_end_mb()
 // 1.1.0 FO: 0x005B8600 | RVA: 0x005B9200 | VA: 0x009B9200 | code: same
 // address taken by: R234Init
 //======================================================================
-void __cdecl r234_asl_call_mb()
+void r234_asl_call_mb()
 {
-  R234_WORK_mb *v0; // eax
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  R234_WORK_mb *r234Work;
+  ROOM_SAVE_DATA *RoomSavePtr;
 
-  v0 = g_R234_work;
+  r234Work = g_R234_work;
   g_R234_work->field_B4 = 0x5A;
-  SndStop(v0->SndHandleId_B0, 0);
+  SndStop(r234Work->SndHandleId_B0, 0);
   if ( pSUB )
     pSUB->setNoSuspend(pSUB, 1);
   SceEventStart(1);
@@ -362,27 +361,27 @@ void r234_checkDoor2_mb()
 //======================================================================
 void r234_openShelf_mb()
 {
-  cObjScr *ObjPtr; // eax
-  cModel *v1; // esi
-  cParts *childParts_F4; // ecx
+  cObjScr *ObjPtr;
+  cModel *model;
+  cParts *childParts;
 
   OpenBoxMain(OpenBoxFall, 0, 0x15, 9, 0xFFFFFFFF, 0xFFFFFFFF);
   ObjPtr = SmdGetObjPtr(9);
-  v1 = ObjPtr;
+  model = ObjPtr;
   if ( ObjPtr )
   {
-    childParts_F4 = ObjPtr->childParts_F4;
+    childParts = ObjPtr->childParts_F4;
     ObjPtr->pos_94.x = -401.0;
     ObjPtr->pos_94.y = 8028.0;
     ObjPtr->pos_94.z = -4054.0;
     ObjPtr->ang_A0.x = 1.5592;
     ObjPtr->ang_A0.y = 1.42932;
     ObjPtr->ang_A0.z = 0.0;
-    childParts_F4->ang_A0.x = 0.0;
+    childParts->ang_A0.x = 0.0;
     ObjPtr->childParts_F4->ang_A0.y = 0.0;
     ObjPtr->childParts_F4->ang_A0.z = 0.0;
     cModel::setPos(ObjPtr, &ObjPtr->pos_94);
-    cModel::setAng(v1, &v1->ang_A0);
+    cModel::setAng(model, &model->ang_A0);
   }
 }
 
@@ -394,27 +393,27 @@ void r234_openShelf_mb()
 //======================================================================
 void r234_openedShelf_mb()
 {
-  cObjScr *ObjPtr; // eax
-  cModel *v1; // esi
-  cParts *childParts_F4; // ecx
+  cObjScr *ObjPtr;
+  cModel *model;
+  cParts *childParts;
 
   OpenBoxMain(OpenBoxFall, 1, 0x15, 9, 0xFFFFFFFF, 0xFFFFFFFF);
   ObjPtr = SmdGetObjPtr(9);
-  v1 = ObjPtr;
+  model = ObjPtr;
   if ( ObjPtr )
   {
-    childParts_F4 = ObjPtr->childParts_F4;
+    childParts = ObjPtr->childParts_F4;
     ObjPtr->pos_94.x = -401.0;
     ObjPtr->pos_94.y = 8028.0;
     ObjPtr->pos_94.z = -4054.0;
     ObjPtr->ang_A0.x = 1.5592;
     ObjPtr->ang_A0.y = 1.42932;
     ObjPtr->ang_A0.z = 0.0;
-    childParts_F4->ang_A0.x = 0.0;
+    childParts->ang_A0.x = 0.0;
     ObjPtr->childParts_F4->ang_A0.y = 0.0;
     ObjPtr->childParts_F4->ang_A0.z = 0.0;
     cModel::setPos(ObjPtr, &ObjPtr->pos_94);
-    cModel::setAng(v1, &v1->ang_A0);
+    cModel::setAng(model, &model->ang_A0);
   }
 }
 
@@ -424,17 +423,17 @@ void r234_openedShelf_mb()
 // 1.1.0 FO: 0x005B8890 | RVA: 0x005B9490 | VA: 0x009B9490 | code: same
 // address taken by: R234Init
 //======================================================================
-void __cdecl r234_destroy_key_atari_mb()
+void r234_destroy_key_atari_mb()
 {
-  SCE_AT_DATA *v0; // eax
-  SCE_AT_DATA *OtAddr; // eax
+  SCE_AT_DATA *atData;
+  SCE_AT_DATA *OtAddr;
 
   SceSleep(1u);
-  v0 = sceAtSetOtStart();
-  OtAddr = sceAtGetOtAddr(v0);
+  atData = sceAtSetOtStart();
+  OtAddr = sceAtGetOtAddr(atData);
   if ( OtAddr )
   {
-    while ( OtAddr->id_35 != SCE_TYPE_ITEM || *(_WORD *)&OtAddr->EventParameters_5C.buffer[0x1C] != 0xA3 )
+    while ( OtAddr->id_35 != SCE_TYPE_ITEM || *(uint16_t *)&OtAddr->EventParameters_5C.buffer[0x1C] != 0xA3 )
     {
       OtAddr = sceAtGetOtAddr(OtAddr);
       if ( !OtAddr )
@@ -456,10 +455,10 @@ LABEL_5:
 // called by: r234_gouryuu_event_mb
 // address taken by: R234Init
 //======================================================================
-void __cdecl r234_item_chk_mb()
+void r234_item_chk_mb()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  ROOM_SAVE_DATA *v1; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
+  ROOM_SAVE_DATA *roomSave;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x400000u;
@@ -475,8 +474,8 @@ void __cdecl r234_item_chk_mb()
     FadeKillAll();
     FadeSet(FADE_NO_SYSTEM, 0xFF000000, 0, 3u, 0, 0x80000002);
   }
-  v1 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-  v1->save_flg_4[0] |= 0x1000000u;
+  roomSave = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
+  roomSave->save_flg_4[0] |= 0x1000000u;
   OpeSetOpenTerm(OpeMdtNo_OC204, 0, 0.0, 0.0, 0.0, 0.0);
 }
 
@@ -486,7 +485,7 @@ void __cdecl r234_item_chk_mb()
 // 1.1.0 FO: 0x005B8A20 | RVA: 0x005B9620 | VA: 0x009B9620 | code: same
 // address taken by: R234Init
 //======================================================================
-void __cdecl r234_gouryuu_event_mb()
+void r234_gouryuu_event_mb()
 {
   pG->Flags_KEY_LOCK_2_52F4[0] |= KYF_ST2_15;
   pG->Flags_KEY_LOCK_2_52F4[0] |= KYF_ST2_16;
@@ -503,10 +502,10 @@ void __cdecl r234_gouryuu_event_mb()
 // 1.1.0 FO: 0x005B8AB0 | RVA: 0x005B96B0 | VA: 0x009B96B0 | code: same
 // address taken by: prologSt2
 //======================================================================
-void __cdecl R234Init()
+void R234Init()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  ROOM_SAVE_DATA *v1; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
+  ROOM_SAVE_DATA *roomSave;
 
   dword_E7D8A0 = 0;
   g_R234_work = (R234_WORK_mb *)mem_calloc(0x4D4u, 0, 0, 1, 0xDu);
@@ -522,11 +521,11 @@ void __cdecl R234Init()
     FadeSet(FADE_NO_SCENARIO, 0, 0xFF000000, 0, 0, 0);
     SceExec(0x14u, r234_item_chk_mb, 0, 0, SCE_PRIO_2, 0);
   }
-  if ( pG->prevRoomId_4FB0 == 0x20D
+  if ( pG->prevRoomId_4FB0 == ROOM_R20D
     && (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x8000000) == 0 )
   {
-    v1 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-    v1->save_flg_4[0] |= 0x8000000u;
+    roomSave = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
+    roomSave->save_flg_4[0] |= 0x8000000u;
     SceExec(0x14u, r234_gouryuu_event_mb, 0, 0, SCE_PRIO_2, 0);
     pG->Flags_SCENARIO_1_52D0[0] |= SCF_R206_ASHLEY_RESCUE;
     pG->Flags_STATUS_3_5028[0] |= STA_SUB_ASHLEY;
@@ -550,7 +549,6 @@ void __cdecl R234Init()
     SceAtDataSet_exec(8u, SCE_LEVEL_ANY, 0, r234_asl_call_mb, 0, 1u);
   TexRenderInit(&g_R234_work->texRenderMgr_CC, 0, (RTX_REPTYPE)2);
 }
-// E7D8A0: using guessed type int dword_E7D8A0;
 
 //======================================================================
 // dynInit_flt_E7D8A4_plusPi_702A00
@@ -563,6 +561,4 @@ void dynInit_flt_E7D8A4_plusPi_702A00()
 {
   flt_E7D8A4 = flt_82E888 + 3.141592741012573;
 }
-// 82E888: using guessed type float flt_82E888;
-// E7D8A4: using guessed type float flt_E7D8A4;
 

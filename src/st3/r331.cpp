@@ -17,9 +17,9 @@ float flt_87C1BC; // weak | EXE VA 0x00C7893C (1.1.0: 0x00C7C1BC) VERIFIED
 //======================================================================
 void R331ExecEventS00()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  Vec pos; // [esp+0h] [ebp-1Ch] BYREF
-  Vec ang; // [esp+Ch] [ebp-10h] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  Vec pos;
+  Vec ang;
 
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x80000000) == 0 )
   {
@@ -49,11 +49,11 @@ void R331ExecEventS00()
 // 1.1.0 FO: 0x003F6480 | RVA: 0x003F7080 | VA: 0x007F7080 | code: same
 // address taken by: R331Init
 //======================================================================
-void __cdecl R331ExecEventS10()
+void R331ExecEventS10()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  Vec ang; // [esp+8h] [ebp-1Ch] BYREF
-  Vec pos; // [esp+14h] [ebp-10h] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  Vec ang;
+  Vec pos;
 
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x40000000) == 0 )
   {
@@ -83,26 +83,26 @@ void __cdecl R331ExecEventS10()
 // 1.1.0 FO: 0x003F65E0 | RVA: 0x003F71E0 | VA: 0x007F71E0 | code: same
 // address taken by: R331Init
 //======================================================================
-void __cdecl Evt_R331S00_Func(Event *pEvent)
+void Evt_R331S00_Func(Event *pEvent)
 {
-  uint32_t FuncType_F0; // eax
-  uint32_t v2; // eax
-  cSmdWork *WorkPtr; // edi
-  cObjScr *ObjPtr; // eax
-  cModel *v5; // esi
-  int NowCut_A0; // eax
-  cObjScr *v7; // eax
-  cObjScr *v8; // esi
-  int v9; // [esp-8h] [ebp-2Ch]
-  float NowFrame_98; // [esp+4h] [ebp-20h] BYREF
-  Vec newAng; // [esp+8h] [ebp-1Ch] BYREF
-  Vec newPos; // [esp+14h] [ebp-10h] BYREF
+  uint32_t FuncType;
+  uint32_t v2;
+  cSmdWork *WorkPtr;
+  cObjScr *ObjPtr;
+  cModel *model;
+  int NowCut;
+  cObjScr *scrObj;
+  cObjScr *pMod;
+  int v9;
+  float NowFrame;
+  Vec newAng;
+  Vec newPos;
 
   newPos.x = 0.0;
   newPos.y = 0.0;
-  FuncType_F0 = pEvent->FuncType_F0;
+  FuncType = pEvent->FuncType_F0;
   newPos.z = 0.0;
-  v2 = FuncType_F0 - 1;
+  v2 = FuncType - 1;
   newAng.x = 0.0;
   newAng.y = 0.0;
   newAng.z = 0.0;
@@ -112,13 +112,13 @@ void __cdecl Evt_R331S00_Func(Event *pEvent)
     {
       WorkPtr = SmdGetWorkPtr(0x24);
       ObjPtr = SmdGetObjPtr(0x24);
-      v5 = ObjPtr;
+      model = ObjPtr;
       if ( ObjPtr )
       {
         if ( WorkPtr )
         {
           cModel::setPos(ObjPtr, &WorkPtr->Pos_0);
-          cModel::setAng(v5, &WorkPtr->Ang_C);
+          cModel::setAng(model, &WorkPtr->Ang_C);
         }
       }
       pG->Flags_SYSTEM_0_54 |= SYS_SCREEN_STOP;
@@ -126,31 +126,31 @@ void __cdecl Evt_R331S00_Func(Event *pEvent)
   }
   else
   {
-    NowCut_A0 = pEvent->NowCut_A0;
-    if ( NowCut_A0 )
+    NowCut = pEvent->NowCut_A0;
+    if ( NowCut )
     {
-      if ( NowCut_A0 == 4 )
+      if ( NowCut == 4 )
       {
         v9 = pEvent->MaxFrame_9C - 0x28;
-        NowFrame_98 = pEvent->NowFrame_98;
-        if ( FixedFrame::operator==(&NowFrame_98, v9) )
+        NowFrame = pEvent->NowFrame_98;
+        if ( FixedFrame::operator==(&NowFrame, v9) )
           j_j_FadeSet(2, 0x28u, 0);
       }
     }
     else
     {
-      NowFrame_98 = pEvent->NowFrame_98;
-      if ( FixedFrame::operator==(&NowFrame_98, 0) )
+      NowFrame = pEvent->NowFrame_98;
+      if ( FixedFrame::operator==(&NowFrame, 0) )
       {
-        v7 = SmdGetObjPtr(0x24);
-        v8 = v7;
-        if ( v7 )
+        scrObj = SmdGetObjPtr(0x24);
+        pMod = scrObj;
+        if ( scrObj )
         {
-          Event::SetMod(pEvent, "scr0000", (uint32_t)v7, 5u, 0, 2u, 0);
-          cModel::setPos(v8, &newPos);
-          cModel::setAng(v8, &newAng);
-          v8->be_flag_4 |= 0x20u;
-          Event::EspSetModelPtr(pEvent, v8);
+          Event::SetMod(pEvent, "scr0000", (uint32_t)scrObj, 5u, 0, 2u, 0);
+          cModel::setPos(pMod, &newPos);
+          cModel::setAng(pMod, &newAng);
+          pMod->be_flag_4 |= 0x20u;
+          Event::EspSetModelPtr(pEvent, pMod);
         }
       }
     }
@@ -163,44 +163,44 @@ void __cdecl Evt_R331S00_Func(Event *pEvent)
 // 1.1.0 FO: 0x003F6780 | RVA: 0x003F7380 | VA: 0x007F7380 | code: same
 // address taken by: R331Init
 //======================================================================
-void __cdecl Evt_R331S10_Func(Event *pEvent)
+void Evt_R331S10_Func(Event *pEvent)
 {
-  uint32_t FuncType_F0; // eax
-  uint32_t v2; // eax
-  cSmdWork *WorkPtr; // ebx
-  cObjScr *ObjPtr; // eax
-  cModel *v5; // esi
-  int NowCut_A0; // eax
-  cObjScr *v7; // eax
-  cObjScr *v8; // esi
-  int v9; // [esp-8h] [ebp-2Ch]
-  float NowFrame_98; // [esp+4h] [ebp-20h] BYREF
-  Vec newAng; // [esp+8h] [ebp-1Ch] BYREF
-  Vec newPos; // [esp+14h] [ebp-10h] BYREF
+  uint32_t FuncType;
+  uint32_t v2;
+  cSmdWork *WorkPtr;
+  cObjScr *ObjPtr;
+  cModel *model;
+  int NowCut;
+  cObjScr *scrObj;
+  cObjScr *pMod;
+  int v9;
+  float NowFrame;
+  Vec newAng;
+  Vec newPos;
 
   newPos.x = 0.0;
-  FuncType_F0 = pEvent->FuncType_F0;
+  FuncType = pEvent->FuncType_F0;
   newPos.y = 0.0;
   newPos.z = 0.0;
   newAng.x = 0.0;
   newAng.y = 0.0;
   newAng.z = 0.0;
-  if ( FuncType_F0 )
+  if ( FuncType )
   {
-    v2 = FuncType_F0 - 1;
+    v2 = FuncType - 1;
     if ( v2 )
     {
       if ( v2 == 1 )
       {
         WorkPtr = SmdGetWorkPtr(0x24);
         ObjPtr = SmdGetObjPtr(0x24);
-        v5 = ObjPtr;
+        model = ObjPtr;
         if ( ObjPtr )
         {
           if ( WorkPtr )
           {
             cModel::setPos(ObjPtr, &WorkPtr->Pos_0);
-            cModel::setAng(v5, &WorkPtr->Ang_C);
+            cModel::setAng(model, &WorkPtr->Ang_C);
           }
         }
         st3_setCountDownTimer(g_R331_work->CountDownTimer_0 - pEvent->MaxTotalFrame_94);
@@ -210,31 +210,31 @@ void __cdecl Evt_R331S10_Func(Event *pEvent)
     }
     else
     {
-      NowCut_A0 = pEvent->NowCut_A0;
-      if ( NowCut_A0 )
+      NowCut = pEvent->NowCut_A0;
+      if ( NowCut )
       {
-        if ( NowCut_A0 == 2 )
+        if ( NowCut == 2 )
         {
           v9 = pEvent->MaxFrame_9C - 0x28;
-          NowFrame_98 = pEvent->NowFrame_98;
-          if ( FixedFrame::operator==(&NowFrame_98, v9) )
+          NowFrame = pEvent->NowFrame_98;
+          if ( FixedFrame::operator==(&NowFrame, v9) )
             j_j_FadeSet(2, 0x28u, 0);
         }
       }
       else
       {
-        NowFrame_98 = pEvent->NowFrame_98;
-        if ( FixedFrame::operator==(&NowFrame_98, 0) )
+        NowFrame = pEvent->NowFrame_98;
+        if ( FixedFrame::operator==(&NowFrame, 0) )
         {
-          v7 = SmdGetObjPtr(0x24);
-          v8 = v7;
-          if ( v7 )
+          scrObj = SmdGetObjPtr(0x24);
+          pMod = scrObj;
+          if ( scrObj )
           {
-            Event::SetMod(pEvent, "scr0000", (uint32_t)v7, 5u, 0, 2u, 0);
-            cModel::setPos(v8, &newPos);
-            cModel::setAng(v8, &newAng);
-            v8->be_flag_4 |= 0x20u;
-            Event::EspSetModelPtr(pEvent, v8);
+            Event::SetMod(pEvent, "scr0000", (uint32_t)scrObj, 5u, 0, 2u, 0);
+            cModel::setPos(pMod, &newPos);
+            cModel::setAng(pMod, &newAng);
+            pMod->be_flag_4 |= 0x20u;
+            Event::EspSetModelPtr(pEvent, pMod);
           }
           FadeSet_0(2, 0x28u, 0);
         }
@@ -253,7 +253,7 @@ void __cdecl Evt_R331S10_Func(Event *pEvent)
 // 1.1.0 FO: 0x003F6980 | RVA: 0x003F7580 | VA: 0x007F7580 | code: same
 // address taken by: prologSt3
 //======================================================================
-void __cdecl R331Init()
+void R331Init()
 {
   g_R331_work = (R331_WORK_mb *)mem_calloc(4u, 0, 0, 1, 0xDu);
   EventMgr::SetFunc(&EvtMgr, "evt_r331s00_func", Evt_R331S00_Func);
@@ -281,8 +281,9 @@ void __cdecl R331Init()
 // 1.1.0 FO: 0x003F6A80 | RVA: 0x003F7680 | VA: 0x007F7680 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall field_set_0_3F64E0(_DWORD *this, int a2)
+int field_set_0_3F64E0(uint32_t *this, int a2)
 {
   *this = a2;
   return a2;
@@ -294,8 +295,9 @@ int __thiscall field_set_0_3F64E0(_DWORD *this, int a2)
 // 1.1.0 FO: 0x003F6A90 | RVA: 0x003F7690 | VA: 0x007F7690 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall field_set_0_3F64F0(_DWORD *this, int a2)
+int field_set_0_3F64F0(uint32_t *this, int a2)
 {
   *this = a2;
   return a2;
@@ -312,6 +314,4 @@ void dynInit_flt_87C1BC_plusPi_6FFB80()
 {
   flt_87C1BC = flt_81F8B0 + 3.141592741012573;
 }
-// 81F8B0: using guessed type float flt_81F8B0;
-// 87C1BC: using guessed type float flt_87C1BC;
 

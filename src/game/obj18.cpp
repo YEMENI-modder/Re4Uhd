@@ -31,11 +31,11 @@ float flt_866590; // weak | EXE VA 0x00C62D10 (1.1.0: 0x00C66590) VERIFIED
 // name: UNKNOWN
 // called by: nobody found
 //======================================================================
-_DWORD *__cdecl sub_270700(int a1, unsigned int a2)
+uint32_t *sub_270700(int a1, uint32_t a2)
 {
-  _DWORD *result; // eax
+  uint32_t *result;
 
-  result = (_DWORD *)(a1 + 4 * (a2 >> 5));
+  result = (uint32_t *)(a1 + 4 * (a2 >> 5));
   *result ^= 0x80000000 >> (a2 & 0x1F);
   return result;
 }
@@ -46,15 +46,15 @@ _DWORD *__cdecl sub_270700(int a1, unsigned int a2)
 // 1.1.0 FO: 0x0026FDA0 | RVA: 0x002709A0 | VA: 0x006709A0 | code: same
 // called by: Event::ExeEndEvt
 //======================================================================
-bool __cdecl DelObj18(cObj18 *pObj)
+bool DelObj18(cObj18 *pObj)
 {
-  cObjChain *pObjChain_39C; // eax
+  cObjChain *pObjChain;
 
   if ( pObj )
   {
-    pObjChain_39C = pObj->pObjChain_39C;
-    if ( pObjChain_39C )
-      cObjMgr::destroy(&ObjMgr, pObjChain_39C);
+    pObjChain = pObj->pObjChain_39C;
+    if ( pObjChain )
+      cObjMgr::destroy(&ObjMgr, pObjChain);
     return 1;
   }
   else
@@ -70,7 +70,7 @@ bool __cdecl DelObj18(cObj18 *pObj)
 // 1.1.0 FO: 0x0026FDF0 | RVA: 0x002709F0 | VA: 0x006709F0 | code: same
 // called by: Event::ExeEndEvt, Event::ExePacket_Pos
 //======================================================================
-void __cdecl OyaSetObj18(cObj18 *pObj, cEm *pEm, uint32_t oya_parts)
+void OyaSetObj18(cObj18 *pObj, cEm *pEm, uint32_t oya_parts)
 {
   if ( pObj && pObj->kindid_12E == 1 && pObj->id_100 == 0x18 )
   {
@@ -86,15 +86,15 @@ void __cdecl OyaSetObj18(cObj18 *pObj, cEm *pEm, uint32_t oya_parts)
 // 1.1.0 FO: 0x0026FE40 | RVA: 0x00270A40 | VA: 0x00670A40 | code: same
 // called by: Event::ControlTransFlag
 //======================================================================
-BOOL __cdecl obj18GetOya(cModel **pOya, cObj18 *pObj)
+BOOL obj18GetOya(cModel **pOya, cObj18 *pObj)
 {
-  cEm *pEm_oya_33C; // eax
+  cEm *pEm_oya;
 
   *pOya = 0;
-  pEm_oya_33C = pObj->pEm_oya_33C;
-  if ( !pEm_oya_33C || !pEm_oya_33C->childParts_F4 )
+  pEm_oya = pObj->pEm_oya_33C;
+  if ( !pEm_oya || !pEm_oya->childParts_F4 )
     return 0;
-  *pOya = pEm_oya_33C;
+  *pOya = pEm_oya;
   return 1;
 }
 
@@ -103,28 +103,29 @@ BOOL __cdecl obj18GetOya(cModel **pOya, cObj18 *pObj)
 // FO: 0x0026FC00 | RVA: 0x00270800 | VA: 0x00670800 | address: VERIFIED
 // 1.1.0 FO: 0x0026FE80 | RVA: 0x00270A80 | VA: 0x00670A80 | code: same
 // called by: cObj18::move
+// call: void __usercall obj18SetOya(cObj18 *pObj@<esi>)
 //======================================================================
-void __usercall obj18SetOya(cObj18 *pObj@<esi>)
+void obj18SetOya(cObj18 *pObj)
 {
-  cEm *pEm_oya_33C; // ecx
-  cParts *PartsPtr; // eax
-  double v3; // st7
-  double v4; // st7
-  cEm *v5; // eax
-  float v6; // [esp+Ch] [ebp-98h]
-  Quaternion v7; // [esp+10h] [ebp-94h] BYREF
-  Quaternion q; // [esp+20h] [ebp-84h] BYREF
-  Quaternion r; // [esp+30h] [ebp-74h] BYREF
-  Vec vec; // [esp+40h] [ebp-64h] BYREF
-  Vec src; // [esp+4Ch] [ebp-58h] BYREF
-  Vec v12; // [esp+58h] [ebp-4Ch] BYREF
-  Vec unit; // [esp+64h] [ebp-40h] BYREF
-  float ab[3][4]; // [esp+70h] [ebp-34h] BYREF
+  cEm *pEm_oya;
+  cParts *PartsPtr;
+  double v3;
+  double oya_hokan;
+  cEm *pEm_oya2;
+  float oya_hokan2;
+  Quaternion v7;
+  Quaternion q;
+  Quaternion r;
+  Vec vec;
+  Vec src;
+  Vec vec2;
+  Vec unit;
+  float ab[3][4];
 
-  pEm_oya_33C = pObj->pEm_oya_33C;
-  if ( pEm_oya_33C && pEm_oya_33C->childParts_F4 )
+  pEm_oya = pObj->pEm_oya_33C;
+  if ( pEm_oya && pEm_oya->childParts_F4 )
   {
-    PartsPtr = cModel::getPartsPtr(pEm_oya_33C, pObj->oya_parts_340);
+    PartsPtr = cModel::getPartsPtr(pEm_oya, pObj->oya_parts_340);
     PSMTXConcat(PartsPtr->mat_C, pObj->mat_C, ab);
     src.x = ab[0][0];
     src.y = ab[1][0];
@@ -132,9 +133,9 @@ void __usercall obj18SetOya(cObj18 *pObj@<esi>)
     unit.x = ab[0][1];
     unit.y = ab[1][1];
     unit.z = ab[2][1];
-    v12.x = ab[0][2];
-    v12.y = ab[1][2];
-    v12.z = ab[2][2];
+    vec2.x = ab[0][2];
+    vec2.y = ab[1][2];
+    vec2.z = ab[2][2];
     v3 = 0.0;
     if ( 0.0 == ab[0][0] && 0.0 == ab[1][0] && 0.0 == ab[2][0] )
     {
@@ -158,15 +159,15 @@ void __usercall obj18SetOya(cObj18 *pObj@<esi>)
       PSVECNormalize(&unit, &unit);
       v3 = 0.0;
     }
-    if ( v3 == v12.x && v3 == v12.y && v3 == v12.z )
+    if ( v3 == vec2.x && v3 == vec2.y && v3 == vec2.z )
     {
-      v12.z = v3;
-      v12.y = v3;
-      v12.x = v3;
+      vec2.z = v3;
+      vec2.y = v3;
+      vec2.x = v3;
     }
     else
     {
-      PSVECNormalize(&v12, &v12);
+      PSVECNormalize(&vec2, &vec2);
     }
     ab[0][0] = src.x;
     ab[1][0] = src.y;
@@ -174,14 +175,14 @@ void __usercall obj18SetOya(cObj18 *pObj@<esi>)
     ab[0][1] = unit.x;
     ab[1][1] = unit.y;
     ab[2][1] = unit.z;
-    ab[0][2] = v12.x;
-    ab[1][2] = v12.y;
-    ab[2][2] = v12.z;
+    ab[0][2] = vec2.x;
+    ab[1][2] = vec2.y;
+    ab[2][2] = vec2.z;
     if ( pObj->oya_hokan_344 < 1.0 )
     {
-      v6 = pObj->oya_hokan_add_348 + pObj->oya_hokan_344;
-      pObj->oya_hokan_344 = v6;
-      if ( v6 >= 1.0 )
+      oya_hokan2 = pObj->oya_hokan_add_348 + pObj->oya_hokan_344;
+      pObj->oya_hokan_344 = oya_hokan2;
+      if ( oya_hokan2 >= 1.0 )
       {
         pObj->be_flag_32C &= ~8u;
         pObj->oya_hokan_344 = 1.0;
@@ -189,10 +190,10 @@ void __usercall obj18SetOya(cObj18 *pObj@<esi>)
     }
     if ( (pObj->be_flag_32C & 8) != 0 )
     {
-      v4 = 1.0 - pObj->oya_hokan_344;
-      vec.x = pObj->oya_hokan_344 * ab[0][3] + pObj->hokan_mat_360[0][3] * v4;
-      vec.y = pObj->oya_hokan_344 * ab[1][3] + pObj->hokan_mat_360[1][3] * v4;
-      vec.z = v4 * pObj->hokan_mat_360[2][3] + pObj->oya_hokan_344 * ab[2][3];
+      oya_hokan = 1.0 - pObj->oya_hokan_344;
+      vec.x = pObj->oya_hokan_344 * ab[0][3] + pObj->hokan_mat_360[0][3] * oya_hokan;
+      vec.y = pObj->oya_hokan_344 * ab[1][3] + pObj->hokan_mat_360[1][3] * oya_hokan;
+      vec.z = oya_hokan * pObj->hokan_mat_360[2][3] + pObj->oya_hokan_344 * ab[2][3];
       C_QUATMtx(&r, ab);
       C_QUATMtx(&v7, pObj->hokan_mat_360);
       C_QUATSlerp(&r, &v7, &q, pObj->oya_hokan_344);
@@ -204,10 +205,10 @@ void __usercall obj18SetOya(cObj18 *pObj@<esi>)
     {
       PSMTXCopy(ab, pObj->mat_C);
     }
-    v5 = pObj->pEm_oya_33C;
-    if ( v5 )
+    pEm_oya2 = pObj->pEm_oya_33C;
+    if ( pEm_oya2 )
     {
-      if ( (v5->LightInfo_164.EnableMask_50 & 2) != 0 )
+      if ( (pEm_oya2->LightInfo_164.EnableMask_50 & 2) != 0 )
         pObj->LightInfo_164.EnableMask_50 = pObj->LightInfo_164.EnableMask_50 & 0xED | 2;
     }
   }
@@ -219,7 +220,7 @@ void __usercall obj18SetOya(cObj18 *pObj@<esi>)
 // 1.1.0 FO: 0x00270220 | RVA: 0x00270E20 | VA: 0x00670E20 | code: same
 // called by: Event::ExePacket_SetOm
 //======================================================================
-void __cdecl Obj18CmfSet(cObj18 *pObj, EvtCommonFlag flag)
+void Obj18CmfSet(cObj18 *pObj, EvtCommonFlag flag)
 {
   if ( pObj && pObj->kindid_12E == 1 && pObj->id_100 == 0x18 )
     pObj->CommonFlag_398 = flag;
@@ -231,7 +232,7 @@ void __cdecl Obj18CmfSet(cObj18 *pObj, EvtCommonFlag flag)
 // 1.1.0 FO: 0x00270250 | RVA: 0x00270E50 | VA: 0x00670E50 | code: same
 // called by: Event::ControlTransFlag, Event::MotClear
 //======================================================================
-EvtCommonFlag __cdecl Obj18CmfGet(cObj18 *pObj)
+EvtCommonFlag Obj18CmfGet(cObj18 *pObj)
 {
   if ( pObj && pObj->kindid_12E == 1 && pObj->id_100 == 0x18 )
     return pObj->CommonFlag_398;
@@ -245,20 +246,20 @@ EvtCommonFlag __cdecl Obj18CmfGet(cObj18 *pObj)
 // 1.1.0 FO: 0x00270290 | RVA: 0x00270E90 | VA: 0x00670E90 | code: same
 // called by: Evt_R100S03_Func, Evt_R100S03_Func_R123, Evt_R105S10_Func, Evt_R106S00_Func, Evt_R106S00_Func_R128, Evt_R117S00_Func, Evt_R117S00_Func_R133, Evt_R11CS00_Func (+24 more)
 //======================================================================
-void __cdecl Obj18CmfOn(cObj18 *pMod, EvtCommonFlag flag)
+void Obj18CmfOn(cObj18 *pMod, EvtCommonFlag flag)
 {
-  cObj18 *v2; // eax
-  cObj18 *CommonFlag_398; // ecx
+  cObj18 *obj18;
+  cObj18 *CommonFlag;
 
-  v2 = pMod;
+  obj18 = pMod;
   if ( pMod && pMod->kindid_12E == 1 && pMod->id_100 == 0x18 )
-    CommonFlag_398 = (cObj18 *)pMod->CommonFlag_398;
+    CommonFlag = (cObj18 *)pMod->CommonFlag_398;
   else
-    CommonFlag_398 = 0;
-  pMod = CommonFlag_398;
-  *(&pMod + (flag >> 5)) = (cObj18 *)((0x80000000 >> (flag & 0x1F)) | (unsigned int)*(&pMod + (flag >> 5)));
-  if ( v2 && v2->kindid_12E == 1 && v2->id_100 == 0x18 )
-    v2->CommonFlag_398 = (EvtCommonFlag)pMod;
+    CommonFlag = 0;
+  pMod = CommonFlag;
+  *(&pMod + (flag >> 5)) = (cObj18 *)((0x80000000 >> (flag & 0x1F)) | (uint32_t)*(&pMod + (flag >> 5)));
+  if ( obj18 && obj18->kindid_12E == 1 && obj18->id_100 == 0x18 )
+    obj18->CommonFlag_398 = (EvtCommonFlag)pMod;
 }
 
 //======================================================================
@@ -267,20 +268,20 @@ void __cdecl Obj18CmfOn(cObj18 *pMod, EvtCommonFlag flag)
 // 1.1.0 FO: 0x00270310 | RVA: 0x00270F10 | VA: 0x00670F10 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl Obj18CmfOff(cObj18 *pMod, EvtCommonFlag flag)
+void Obj18CmfOff(cObj18 *pMod, EvtCommonFlag flag)
 {
-  cObj18 *v2; // eax
-  cObj18 *CommonFlag_398; // ecx
+  cObj18 *obj18;
+  cObj18 *CommonFlag;
 
-  v2 = pMod;
+  obj18 = pMod;
   if ( pMod && pMod->kindid_12E == 1 && pMod->id_100 == 0x18 )
-    CommonFlag_398 = (cObj18 *)pMod->CommonFlag_398;
+    CommonFlag = (cObj18 *)pMod->CommonFlag_398;
   else
-    CommonFlag_398 = 0;
-  pMod = CommonFlag_398;
-  *(&pMod + (flag >> 5)) = (cObj18 *)(~(0x80000000 >> (flag & 0x1F)) & (unsigned int)*(&pMod + (flag >> 5)));
-  if ( v2 && v2->kindid_12E == 1 && v2->id_100 == 0x18 )
-    v2->CommonFlag_398 = (EvtCommonFlag)pMod;
+    CommonFlag = 0;
+  pMod = CommonFlag;
+  *(&pMod + (flag >> 5)) = (cObj18 *)(~(0x80000000 >> (flag & 0x1F)) & (uint32_t)*(&pMod + (flag >> 5)));
+  if ( obj18 && obj18->kindid_12E == 1 && obj18->id_100 == 0x18 )
+    obj18->CommonFlag_398 = (EvtCommonFlag)pMod;
 }
 
 //======================================================================
@@ -289,16 +290,16 @@ void __cdecl Obj18CmfOff(cObj18 *pMod, EvtCommonFlag flag)
 // 1.1.0 FO: 0x00270390 | RVA: 0x00270F90 | VA: 0x00670F90 | code: same
 // called by: nobody found
 //======================================================================
-uint32_t __cdecl Obj18CmfCk(cObj18 *pMod, EvtCommonFlag flag)
+uint32_t Obj18CmfCk(cObj18 *pMod, EvtCommonFlag flag)
 {
-  cObj18 *CommonFlag_398; // eax
+  cObj18 *CommonFlag;
 
   if ( pMod && pMod->kindid_12E == 1 && pMod->id_100 == 0x18 )
-    CommonFlag_398 = (cObj18 *)pMod->CommonFlag_398;
+    CommonFlag = (cObj18 *)pMod->CommonFlag_398;
   else
-    CommonFlag_398 = 0;
-  pMod = CommonFlag_398;
-  return (unsigned int)*(&pMod + (flag >> 5)) & (0x80000000 >> (flag & 0x1F));
+    CommonFlag = 0;
+  pMod = CommonFlag;
+  return (uint32_t)*(&pMod + (flag >> 5)) & (0x80000000 >> (flag & 0x1F));
 }
 
 //======================================================================
@@ -307,20 +308,20 @@ uint32_t __cdecl Obj18CmfCk(cObj18 *pMod, EvtCommonFlag flag)
 // 1.1.0 FO: 0x002703F0 | RVA: 0x00270FF0 | VA: 0x00670FF0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl Obj18CmfXor(cObj18 *pMod, EvtCommonFlag flag)
+void Obj18CmfXor(cObj18 *pMod, EvtCommonFlag flag)
 {
-  cObj18 *v2; // eax
-  cObj18 *CommonFlag_398; // ecx
+  cObj18 *obj18;
+  cObj18 *CommonFlag;
 
-  v2 = pMod;
+  obj18 = pMod;
   if ( pMod && pMod->kindid_12E == 1 && pMod->id_100 == 0x18 )
-    CommonFlag_398 = (cObj18 *)pMod->CommonFlag_398;
+    CommonFlag = (cObj18 *)pMod->CommonFlag_398;
   else
-    CommonFlag_398 = 0;
-  pMod = CommonFlag_398;
-  *(&pMod + (flag >> 5)) = (cObj18 *)((0x80000000 >> (flag & 0x1F)) ^ (unsigned int)*(&pMod + (flag >> 5)));
-  if ( v2 && v2->kindid_12E == 1 && v2->id_100 == 0x18 )
-    v2->CommonFlag_398 = (EvtCommonFlag)pMod;
+    CommonFlag = 0;
+  pMod = CommonFlag;
+  *(&pMod + (flag >> 5)) = (cObj18 *)((0x80000000 >> (flag & 0x1F)) ^ (uint32_t)*(&pMod + (flag >> 5)));
+  if ( obj18 && obj18->kindid_12E == 1 && obj18->id_100 == 0x18 )
+    obj18->CommonFlag_398 = (EvtCommonFlag)pMod;
 }
 
 //======================================================================
@@ -328,10 +329,11 @@ void __cdecl Obj18CmfXor(cObj18 *pMod, EvtCommonFlag flag)
 // FO: 0x002701F0 | RVA: 0x00270DF0 | VA: 0x00670DF0 | address: VERIFIED
 // 1.1.0 FO: 0x00270470 | RVA: 0x00271070 | VA: 0x00671070 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cObj18::move(cObj18 *this)
+void cObj18::move(cObj18 *this)
 {
-  cEm *pEm_oya_33C; // eax
+  cEm *pEm_oya;
 
   if ( this->Motion_1D8.fcvDataPtr_0 )
   {
@@ -345,8 +347,8 @@ void __thiscall cObj18::move(cObj18 *this)
     ScaleMatrix(this->l_mat_3C, &this->scale_AC);
     PSMTXCopy(this->l_mat_3C, this->mat_C);
   }
-  pEm_oya_33C = this->pEm_oya_33C;
-  if ( pEm_oya_33C && (pEm_oya_33C->be_flag_4 & 0x201) != 1 )
+  pEm_oya = this->pEm_oya_33C;
+  if ( pEm_oya && (pEm_oya->be_flag_4 & 0x201) != 1 )
     this->pEm_oya_33C = 0;
   obj18SetOya(this);
   if ( !this->pDblJnt_2B0 )
@@ -412,94 +414,94 @@ void __thiscall cObj18::move(cObj18 *this)
 // 1.1.0 FO: 0x00270760 | RVA: 0x00271360 | VA: 0x00671360 | code: same
 // called by: Event::ExePacket_SetOm
 //======================================================================
-cObj18 *__cdecl SetObj18(cModelData *bin, int tpl, Vec *pos, Vec *ang, OBJ18_TYPE obj18_type)
+cObj18 *SetObj18(cModelData *bin, int tpl, Vec *pos, Vec *ang, OBJ18_TYPE obj18_type)
 {
-  cObj18 *result; // eax
-  cObj18 *v6; // esi
-  const Vec *pModelInfo_15C; // eax
-  double x; // st7
-  float y; // edx
-  float z; // eax
-  OBJ18_TYPE obj18_type_394; // eax
-  cObjChain *v12; // eax
-  cObjChain *v13; // eax
-  uint32_t pTpl; // [esp+8h] [ebp-28h] BYREF
-  uint32_t pBin; // [esp+Ch] [ebp-24h] BYREF
-  char a6[4]; // [esp+10h] [ebp-20h]
-  Vec a_b; // [esp+14h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+20h] [ebp-10h] BYREF
+  cObj18 *result;
+  cObj18 *obj18;
+  const Vec *pModelInfo;
+  double x;
+  float y;
+  float z;
+  OBJ18_TYPE obj18_type2;
+  cObjChain *objChain;
+  cObjChain *objChain2;
+  uint32_t pTpl;
+  uint32_t pBin;
+  char tpl2[4];
+  Vec a_b;
+  Vec vec2;
 
-  *(_DWORD *)a6 = tpl;
+  *(uint32_t *)tpl2 = tpl;
   result = (cObj18 *)cManager_cObj_::createBack(&ObjMgr, 0x18);
-  v6 = result;
+  obj18 = result;
   if ( result )
   {
     memset(&result->be_flag_32C, 0, 0x88u);
-    if ( cModel::modelInit(v6, bin, *(uint32_t *)a6) )
+    if ( cModel::modelInit(obj18, bin, *(uint32_t *)tpl2) )
     {
-      v6->atari_2B4.m_flag_1A &= 0xFCFFu;
-      a6[0] = 4;
+      obj18->atari_2B4.m_flag_1A &= 0xFCFFu;
+      tpl2[0] = 4;
       switch ( obj18_type )
       {
         case OBJ18_TYPE_LEON:
-          a6[0] = pG->curPlType_4FC8 != PlayerType_Leon ? 0x40 : 1;
+          tpl2[0] = pG->curPlType_4FC8 != PlayerType_Leon ? 0x40 : 1;
           break;
         case OBJ18_TYPE_ASHLEY:
-          a6[0] = pG->curPlType_4FC8 != PlayerType_Ashley ? 0x40 : 1;
+          tpl2[0] = pG->curPlType_4FC8 != PlayerType_Ashley ? 0x40 : 1;
           break;
         case OBJ18_TYPE_ADA:
-          a6[0] = pG->curPlType_4FC8 != PlayerType_Ada ? 0x40 : 1;
+          tpl2[0] = pG->curPlType_4FC8 != PlayerType_Ada ? 0x40 : 1;
           break;
         case OBJ18_TYPE_ADA_SKIRT:
-          a6[0] = pG->curPlType_4FC8 != PlayerType_Ada ? 0x40 : 1;
+          tpl2[0] = pG->curPlType_4FC8 != PlayerType_Ada ? 0x40 : 1;
           break;
         case OBJ18_TYPE_LUIS:
-          a6[0] = 0x40;
+          tpl2[0] = 0x40;
           break;
         case OBJ18_TYPE_PLXX:
-          a6[0] = 0x40;
+          tpl2[0] = 0x40;
           break;
         case OBJ18_TYPE_GANADO:
-          a6[0] = 2;
+          tpl2[0] = 2;
           break;
         case OBJ18_TYPE_TRADER:
-          a6[0] = 2;
+          tpl2[0] = 2;
           break;
         case OBJ18_TYPE_MAYOR1:
-          a6[0] = 2;
+          tpl2[0] = 2;
           break;
         case OBJ18_TYPE_MAYOR2:
-          a6[0] = 2;
+          tpl2[0] = 2;
           break;
         case OBJ18_TYPE_ELGIGANTE:
-          a6[0] = 2;
+          tpl2[0] = 2;
           break;
         case OBJ18_TYPE_INSECTBOSS0:
-          a6[0] = 0x20;
+          tpl2[0] = 0x20;
           break;
         case OBJ18_TYPE_INSECTBOSS1:
-          a6[0] = 4;
+          tpl2[0] = 4;
           break;
         case OBJ18_TYPE_INSECTBOSS0S:
-          a6[0] = 0x20;
+          tpl2[0] = 0x20;
           break;
         case OBJ18_TYPE_INSECTBOSS1S:
-          a6[0] = 4;
+          tpl2[0] = 4;
           break;
         case OBJ18_TYPE_NO2:
-          a6[0] = 2;
+          tpl2[0] = 2;
           break;
         case OBJ18_TYPE_NO3:
-          a6[0] = 2;
+          tpl2[0] = 2;
           break;
         case OBJ18_TYPE_SADDLER:
-          a6[0] = 2;
+          tpl2[0] = 2;
           break;
         case OBJ18_TYPE_EMXX:
-          a6[0] = 2;
+          tpl2[0] = 2;
           break;
         case OBJ18_TYPE_EVXX:
-          a6[0] = 2;
+          tpl2[0] = 2;
           break;
         default:
           if ( obj18_type )
@@ -507,154 +509,154 @@ cObj18 *__cdecl SetObj18(cModelData *bin, int tpl, Vec *pos, Vec *ang, OBJ18_TYP
             switch ( obj18_type )
             {
               case OBJ18_TYPE_ETXX:
-                a6[0] = 4;
+                tpl2[0] = 4;
                 break;
               case OBJ18_TYPE_SCRXX:
-                a6[0] = 0x10;
+                tpl2[0] = 0x10;
                 break;
               case OBJ18_TYPE_WEPXX:
-                a6[0] = 1;
+                tpl2[0] = 1;
                 break;
               case OBJ18_TYPE_EFFECT:
-                a6[0] = 8;
+                tpl2[0] = 8;
                 break;
             }
           }
           else
           {
-            a6[0] = 4;
+            tpl2[0] = 4;
           }
           break;
       }
-      v6->obj18_type_394 = obj18_type;
-      pModelInfo_15C = (const Vec *)v6->pModelInfo_15C;
-      a5.x = pModelInfo_15C[6].z;
-      x = pModelInfo_15C[7].x;
-      pModelInfo_15C = (const Vec *)((char *)pModelInfo_15C + 0x44);
-      a5.y = x;
-      a5.z = pModelInfo_15C[1].z;
-      PSVECSubtract(pModelInfo_15C, &v6->childParts_F4->pos_94, &a_b);
-      cLightInfo::init2(&v6->LightInfo_164, 2u, 1, &a_b, &a5, a6[0]);
+      obj18->obj18_type_394 = obj18_type;
+      pModelInfo = (const Vec *)obj18->pModelInfo_15C;
+      vec2.x = pModelInfo[6].z;
+      x = pModelInfo[7].x;
+      pModelInfo = (const Vec *)((char *)pModelInfo + 0x44);
+      vec2.y = x;
+      vec2.z = pModelInfo[1].z;
+      PSVECSubtract(pModelInfo, &obj18->childParts_F4->pos_94, &a_b);
+      cLightInfo::init2(&obj18->LightInfo_164, 2u, 1, &a_b, &vec2, tpl2[0]);
       if ( pos )
       {
-        v6->pos_94 = *pos;
+        obj18->pos_94 = *pos;
       }
       else
       {
-        v6->pos_94.x = 0.0;
-        v6->pos_94.y = 0.0;
-        v6->pos_94.z = 0.0;
+        obj18->pos_94.x = 0.0;
+        obj18->pos_94.y = 0.0;
+        obj18->pos_94.z = 0.0;
       }
-      y = v6->pos_94.y;
-      z = v6->pos_94.z;
-      v6->pos_old_110.x = v6->pos_94.x;
-      v6->pos_old_110.y = y;
-      v6->pos_old_110.z = z;
+      y = obj18->pos_94.y;
+      z = obj18->pos_94.z;
+      obj18->pos_old_110.x = obj18->pos_94.x;
+      obj18->pos_old_110.y = y;
+      obj18->pos_old_110.z = z;
       if ( ang )
       {
-        v6->ang_A0 = *ang;
+        obj18->ang_A0 = *ang;
       }
       else
       {
-        v6->ang_A0.x = 0.0;
-        v6->ang_A0.y = 0.0;
-        v6->ang_A0.z = 0.0;
+        obj18->ang_A0.x = 0.0;
+        obj18->ang_A0.y = 0.0;
+        obj18->ang_A0.z = 0.0;
       }
-      obj18_type_394 = v6->obj18_type_394;
-      v6->oya_hokan_344 = 1.0;
-      v6->pEm_oya_33C = 0;
-      v6->oya_parts_340 = 0;
-      v6->oya_hokan_add_348 = 0.0;
-      v6->ObjChainFlagCommon_3A0 = 0;
-      switch ( obj18_type_394 )
+      obj18_type2 = obj18->obj18_type_394;
+      obj18->oya_hokan_344 = 1.0;
+      obj18->pEm_oya_33C = 0;
+      obj18->oya_parts_340 = 0;
+      obj18->oya_hokan_add_348 = 0.0;
+      obj18->ObjChainFlagCommon_3A0 = 0;
+      switch ( obj18_type2 )
       {
         case OBJ18_TYPE_LEON:
           if ( pG->curPlType_4FC8 )
             goto LABEL_82;
-          PlClothSetLeon((cEm *)v6, &Evt_leonHair, &Evt_leonJacket, &Evt_leonHolster);
-          result = v6;
+          PlClothSetLeon((cEm *)obj18, &Evt_leonHair, &Evt_leonJacket, &Evt_leonHolster);
+          result = obj18;
           break;
         case OBJ18_TYPE_ASHLEY:
-          PlClothSetGirl((cEm *)v6, &Evt_girlHair, &Evt_girlSkirt, &Evt_girlSweater, 1u);
-          result = v6;
+          PlClothSetGirl((cEm *)obj18, &Evt_girlHair, &Evt_girlSkirt, &Evt_girlSweater, 1u);
+          result = obj18;
           break;
         case OBJ18_TYPE_ADA:
-          PlClothSetAda((cEm *)v6, &Evt_adaRibbon, &Evt_adaDress, &Evt_adaHair, 1u);
+          PlClothSetAda((cEm *)obj18, &Evt_adaRibbon, &Evt_adaDress, &Evt_adaHair, 1u);
           if ( pG->subCostume_4FCB == 1 )
             goto LABEL_82;
           if ( !EventMgr::GetBin(&EvtMgr, &pBin, "em/pl02/pl020f.bin", 0) )
             goto LABEL_82;
           if ( !EventMgr::GetBin(&EvtMgr, &pTpl, "em/pl02/pl020a.tpl", 0) )
             goto LABEL_82;
-          v12 = AdaRibbonSet((cEm *)v6, &Evt_adaRibbon, pBin, (_DWORD *)pTpl);
-          v6->pObjChain_39C = v12;
-          if ( !v12 )
+          objChain = AdaRibbonSet((cEm *)obj18, &Evt_adaRibbon, pBin, (uint32_t *)pTpl);
+          obj18->pObjChain_39C = objChain;
+          if ( !objChain )
             goto LABEL_82;
-          v12->setNoSuspend(v12, 1);
-          v6->pObjChain_39C->LightInfo_164.EnableMask_50 = v6->LightInfo_164.EnableMask_50;
-          result = v6;
+          objChain->setNoSuspend(objChain, 1);
+          obj18->pObjChain_39C->LightInfo_164.EnableMask_50 = obj18->LightInfo_164.EnableMask_50;
+          result = obj18;
           break;
         case OBJ18_TYPE_LUIS:
-          PlClothSetLuis((cEm *)v6, &Evt_luisHair);
-          result = v6;
+          PlClothSetLuis((cEm *)obj18, &Evt_luisHair);
+          result = obj18;
           break;
         case OBJ18_TYPE_MAYOR1:
-          Em34ClothSet2((cEm *)v6, &Obj18Cloth2);
-          Em34ClothSet1((cEm *)v6, &Obj18Cloth1);
-          result = v6;
+          Em34ClothSet2((cEm *)obj18, &Obj18Cloth2);
+          Em34ClothSet1((cEm *)obj18, &Obj18Cloth1);
+          result = obj18;
           break;
         case OBJ18_TYPE_NO2:
-          Em37HairSet((cEm *)v6, &Obj18Cloth1);
-          Em37CoatSet((cEm *)v6, &Obj18Cloth2);
-          result = v6;
+          Em37HairSet((cEm *)obj18, &Obj18Cloth1);
+          Em37CoatSet((cEm *)obj18, &Obj18Cloth2);
+          result = obj18;
           break;
         case OBJ18_TYPE_SADDLER:
-          Em30ClothSet1((cEm *)v6, &Obj18Cloth1);
-          Em30ClothSet2((cEm *)v6, &Obj18Cloth2);
-          result = v6;
+          Em30ClothSet1((cEm *)obj18, &Obj18Cloth1);
+          Em30ClothSet2((cEm *)obj18, &Obj18Cloth2);
+          result = obj18;
           break;
         case OBJ18_TYPE_ELGIGANTE:
           if ( EventMgr::GetBin(&EvtMgr, &pBin, "obj/objmodel/obm0700.bin", 0)
             && EventMgr::GetBin(&EvtMgr, &pTpl, "obj/objmodel/obm0700.tpl", 0) )
           {
-            v13 = Em2bShortRopeSet((cEm2b *)v6, &Obj18Cloth1, pBin, pTpl);
-            v6->pObjChain_39C = v13;
-            if ( v13 )
-              v13->setNoSuspend(v13, 1);
+            objChain2 = Em2bShortRopeSet((cEm2b *)obj18, &Obj18Cloth1, pBin, pTpl);
+            obj18->pObjChain_39C = objChain2;
+            if ( objChain2 )
+              objChain2->setNoSuspend(objChain2, 1);
             goto LABEL_82;
           }
           cLog::err_nullsubver(0, 0, "Event::ExePacket_Mot : dat failed");
           result = 0;
           break;
         case OBJ18_TYPE_INSECTBOSS0:
-          Em33ClothSet((cEm *)v6, &Obj18Cloth3, 0);
-          Em33ClothSet2((cEm *)v6, &Obj18Cloth4, 0);
-          result = v6;
+          Em33ClothSet((cEm *)obj18, &Obj18Cloth3, 0);
+          Em33ClothSet2((cEm *)obj18, &Obj18Cloth4, 0);
+          result = obj18;
           break;
         case OBJ18_TYPE_INSECTBOSS1:
-          Em33ClothSet((cEm *)v6, &Obj18Cloth5, 0);
-          Em33ClothSet2((cEm *)v6, &Obj18Cloth6, 0);
-          result = v6;
+          Em33ClothSet((cEm *)obj18, &Obj18Cloth5, 0);
+          Em33ClothSet2((cEm *)obj18, &Obj18Cloth6, 0);
+          result = obj18;
           break;
         case OBJ18_TYPE_INSECTBOSS0S:
-          Em33ClothSet((cEm *)v6, &Obj18Cloth3, 1u);
-          Em33ClothSet2((cEm *)v6, &Obj18Cloth4, 1u);
-          result = v6;
+          Em33ClothSet((cEm *)obj18, &Obj18Cloth3, 1u);
+          Em33ClothSet2((cEm *)obj18, &Obj18Cloth4, 1u);
+          result = obj18;
           break;
         case OBJ18_TYPE_INSECTBOSS1S:
-          Em33ClothSet((cEm *)v6, &Obj18Cloth5, 1u);
-          Em33ClothSet2((cEm *)v6, &Obj18Cloth6, 1u);
-          result = v6;
+          Em33ClothSet((cEm *)obj18, &Obj18Cloth5, 1u);
+          Em33ClothSet2((cEm *)obj18, &Obj18Cloth6, 1u);
+          result = obj18;
           break;
         default:
 LABEL_82:
-          result = v6;
+          result = obj18;
           break;
       }
     }
     else
     {
-      cObjMgr::destroy(&ObjMgr, v6);
+      cObjMgr::destroy(&ObjMgr, obj18);
       return 0;
     }
   }
@@ -672,6 +674,4 @@ void dynInit_flt_866590_plusPi_6FDE40()
 {
   flt_866590 = flt_807AAC + 3.141592741012573;
 }
-// 807AAC: using guessed type float flt_807AAC;
-// 866590: using guessed type float flt_866590;
 

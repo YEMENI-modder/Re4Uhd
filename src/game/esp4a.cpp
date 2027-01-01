@@ -13,8 +13,9 @@ float flt_85803C; // weak | EXE VA 0x00C547BC (1.1.0: 0x00C5803C) VERIFIED
 // FO: 0x001FCA20 | RVA: 0x001FD620 | VA: 0x005FD620 | address: VERIFIED
 // 1.1.0 FO: 0x001FCB50 | RVA: 0x001FD750 | VA: 0x005FD750 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEsp4a *__thiscall cEsp4a::cEsp4a(cEsp4a *this)
+cEsp4a *cEsp4a::cEsp4a(cEsp4a *this)
 {
   cEsp::cEsp(this);
   this->__vftable = &cEsp4a::`vftable';
@@ -26,12 +27,13 @@ cEsp4a *__thiscall cEsp4a::cEsp4a(cEsp4a *this)
 // FO: 0x001FCA50 | RVA: 0x001FD650 | VA: 0x005FD650 | address: VERIFIED
 // 1.1.0 FO: 0x001FCB80 | RVA: 0x001FD780 | VA: 0x005FD780 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEsp4a::move(cEsp4a *this)
+void cEsp4a::move(cEsp4a *this)
 {
-  double v2; // st7
-  float v3; // [esp+Ch] [ebp-8h]
-  float Scale; // [esp+10h] [ebp-4h]
+  double v2;
+  float pSVECDistanceRet;
+  float Scale;
 
   if ( (pG->Flags_STATUS_0_501C[0] & STA_DIEDEMO) != 0 )
   {
@@ -42,11 +44,11 @@ void __thiscall cEsp4a::move(cEsp4a *this)
     Scale = this->m_Col_a_98 + this->m_Col_a_98;
     if ( 0.0 != this->m_Free.range )
     {
-      v3 = PSVECDistance(&pG->Camera_74.CamPoint_A4.Campos_0, &this->m_Pos_34);
-      if ( this->m_Free.range <= (double)v3 )
+      pSVECDistanceRet = PSVECDistance(&pG->Camera_74.CamPoint_A4.Campos_0, &this->m_Pos_34);
+      if ( this->m_Free.range <= (double)pSVECDistanceRet )
         v2 = 0.0;
       else
-        v2 = (this->m_Free.range - v3) / this->m_Free.range * Scale;
+        v2 = (this->m_Free.range - pSVECDistanceRet) / this->m_Free.range * Scale;
       Scale = v2;
     }
     QuakeExec(0, 0, 1, Scale, this->m_Free.quake_type);
@@ -58,8 +60,9 @@ void __thiscall cEsp4a::move(cEsp4a *this)
 // FO: 0x001FCB50 | RVA: 0x001FD750 | VA: 0x005FD750 | address: VERIFIED
 // 1.1.0 FO: 0x001FCC80 | RVA: 0x001FD880 | VA: 0x005FD880 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-BOOL __thiscall cEsp4a::SetFreeWork(cEsp4a *this, cEspSeqTbl *pSeq, uint32_t *pRand_seed)
+BOOL cEsp4a::SetFreeWork(cEsp4a *this, cEspSeqTbl *pSeq, uint32_t *pRand_seed)
 {
   if ( pSeq->Work8[0] )
   {
@@ -91,18 +94,18 @@ BOOL __thiscall cEsp4a::SetFreeWork(cEsp4a *this, cEspSeqTbl *pSeq, uint32_t *pR
 // 1.1.0 FO: 0x001FCD00 | RVA: 0x001FD900 | VA: 0x005FD900 | code: same
 // address taken by: EffSetId
 //======================================================================
-cEsp *__cdecl Esp4a_Create()
+cEsp *Esp4a_Create()
 {
-  cEsp *v0; // eax
-  cEsp *v1; // esi
+  cEsp *esp;
+  cEsp *esp2;
 
-  v0 = cEsp::operator_new();
-  v1 = v0;
-  if ( !v0 )
+  esp = cEsp::operator_new();
+  esp2 = esp;
+  if ( !esp )
     return 0;
-  cEsp::cEsp(v0);
-  v1->__vftable = &cEsp4a::`vftable';
-  return v1;
+  cEsp::cEsp(esp);
+  esp2->__vftable = &cEsp4a::`vftable';
+  return esp2;
 }
 
 //======================================================================
@@ -111,8 +114,9 @@ cEsp *__cdecl Esp4a_Create()
 // 1.1.0 FO: 0x001FCD40 | RVA: 0x001FD940 | VA: 0x005FD940 | code: same
 // GameCube name: cEsp4a::~cEsp4a
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEsp4a *__thiscall cEsp4a::cEsp4a_dtor(cEsp4a *this, char a2)
+cEsp4a *cEsp4a::cEsp4a_dtor(cEsp4a *this, char a2)
 {
   cEsp::cEsp_dtor_0(this);
   if ( (a2 & 1) != 0 )
@@ -131,6 +135,4 @@ void dynInit_flt_85803C_plusPi_6FD3D0()
 {
   flt_85803C = flt_802ECC + 3.141592741012573;
 }
-// 802ECC: using guessed type float flt_802ECC;
-// 85803C: using guessed type float flt_85803C;
 

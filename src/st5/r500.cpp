@@ -16,12 +16,13 @@ float flt_87BCF0; // weak | EXE VA 0x00C78470 (1.1.0: 0x00C7BCF0) VERIFIED
 // FO: 0x0039B1D0 | RVA: 0x0039BDD0 | VA: 0x0079BDD0 | address: VERIFIED
 // 1.1.0 FO: 0x0039C2F0 | RVA: 0x0039CEF0 | VA: 0x0079CEF0 | code: same
 // called by: R500Init
+// call: __thiscall
 //======================================================================
-void __thiscall r500_setLadderMotion_mb(void *this)
+void r500_setLadderMotion_mb(void *this)
 {
-  cEm *ppEm; // [esp+0h] [ebp-5Ch] BYREF
-  uint32_t addr; // [esp+4h] [ebp-58h] BYREF
-  uint16_t *pMot[20]; // [esp+8h] [ebp-54h] BYREF
+  cEm *ppEm;
+  uint32_t addr;
+  uint16_t *pMot[20];
 
   if ( getRoomEtcLadder((uint32_t)this, (cObjLadder **)&ppEm, 1) && pG->curPlType_4FC8 == PlayerType_Ada )
   {
@@ -58,28 +59,28 @@ void __thiscall r500_setLadderMotion_mb(void *this)
 // 1.1.0 FO: 0x0039C520 | RVA: 0x0039D120 | VA: 0x0079D120 | code: same
 // address taken by: R500Init
 //======================================================================
-void __cdecl r500_DoorCk_mb()
+void r500_DoorCk_mb()
 {
-  cEm *v0; // [esp+0h] [ebp-8h] BYREF
-  cEm *ppEm; // [esp+4h] [ebp-4h] BYREF
+  cEm *em;
+  cEm *ppEm;
 
   if ( !getRoomEtcDoor(2u, (cEmDoor **)&ppEm, 1) )
     SceExit();
-  if ( !getRoomEtcDoor(3u, (cEmDoor **)&v0, 1) )
+  if ( !getRoomEtcDoor(3u, (cEmDoor **)&em, 1) )
     SceExit();
   while ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x40000000) == 0
        && (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x20000000) == 0 )
   {
     cEmDoor::setOpenLock((cEmDoor *)ppEm, 0);
-    cEmDoor::setOpenLock((cEmDoor *)v0, 0);
+    cEmDoor::setOpenLock((cEmDoor *)em, 0);
     SceSleep(1u);
   }
   SceSleep(1u);
   cEmDoor::setCloseLock((cEmDoor *)ppEm);
-  cEmDoor::setCloseLock((cEmDoor *)v0);
+  cEmDoor::setCloseLock((cEmDoor *)em);
   SceSleep(0x1Eu);
   cEmDoor::setNormal((cEmDoor *)ppEm);
-  cEmDoor::setNormal((cEmDoor *)v0);
+  cEmDoor::setNormal((cEmDoor *)em);
   SceExit();
 }
 
@@ -145,13 +146,13 @@ void __cdecl R500_disableTriggersAfterDelay_39C230()
 // 1.1.0 FO: 0x0039C720 | RVA: 0x0039D320 | VA: 0x0079D320 | code: same
 // address taken by: R500_SpawnEnemies
 //======================================================================
-void __cdecl R500_emWrapFindPlayer(void *_i)
+void R500_emWrapFindPlayer(void *_i)
 {
-  int i; // esi
-  cEm *Ptr; // edi
+  int i;
+  cEm *Ptr;
 
   i = (int)_i;
-  if ( !cEmWrap::isAlive(&g_R500_work->emWrap_14[(_DWORD)_i]) )
+  if ( !cEmWrap::isAlive(&g_R500_work->emWrap_14[(uint32_t)_i]) )
     SceExit();
   Ptr = cEmWrap::getPtr(&g_R500_work->emWrap_14[i]);
   if ( !Ptr )
@@ -317,24 +318,24 @@ char R500_SpawnEm_47()
 // 1.1.0 FO: 0x0039CEE0 | RVA: 0x0039DAE0 | VA: 0x0079DAE0 | code: same
 // called by: R500Init
 //======================================================================
-void __cdecl R500_initField358()
+void R500_initField358()
 {
-  R500_WORK_mb *v0; // eax
+  R500_WORK_mb *r500Work;
 
-  v0 = g_R500_work;
+  r500Work = g_R500_work;
   g_R500_work->field_358 = 2;
-  v0->field_370 = 2;
-  v0->field_380 = 2;
-  v0->field_350 = 5;
-  v0->field_360 = 3;
-  v0->field_368 = 4;
-  v0->field_378 = 3;
-  v0->field_34C = 0;
-  v0->field_354 = 0;
-  v0->field_35C = 0;
-  v0->field_364 = 0;
-  v0->field_36C = 0;
-  v0->field_374 = 0;
+  r500Work->field_370 = 2;
+  r500Work->field_380 = 2;
+  r500Work->field_350 = 5;
+  r500Work->field_360 = 3;
+  r500Work->field_368 = 4;
+  r500Work->field_378 = 3;
+  r500Work->field_34C = 0;
+  r500Work->field_354 = 0;
+  r500Work->field_35C = 0;
+  r500Work->field_364 = 0;
+  r500Work->field_36C = 0;
+  r500Work->field_374 = 0;
 }
 
 //======================================================================
@@ -403,29 +404,29 @@ char R500_cleanupResetableEmWraps()
 // 1.1.0 FO: 0x0039D0A0 | RVA: 0x0039DCA0 | VA: 0x0079DCA0 | code: same
 // called by: R500_SceInit, R500_enableTrigger32_39DCB0, R500_enableTrigger36_39DBF0, R500_execTask_39E690, R500_initModel, R500_initModel1
 //======================================================================
-void __cdecl R500_initObjSmdModel()
+void R500_initObjSmdModel()
 {
-  cObj *objSmdPtr_10; // eax
-  cModelInfo *v1; // eax
-  cModelInfo *v2; // eax
-  cModelInfo *v3; // eax
-  cModelInfo *v4; // eax
-  cModelInfo *v5; // eax
-  cModelInfo *v6; // eax
-  R500_WORK_mb *v7; // eax
-  Vec pos; // [esp+0h] [ebp-1Ch] BYREF
-  Vec ang; // [esp+Ch] [ebp-10h] BYREF
+  cObj *objSmdPtr;
+  cModelInfo *modelInfo;
+  cModelInfo *modelInfo2;
+  cModelInfo *modelInfo3;
+  cModelInfo *modelInfo4;
+  cModelInfo *modelInfo5;
+  cModelInfo *modelInfo6;
+  R500_WORK_mb *r500Work;
+  Vec pos;
+  Vec ang;
 
-  objSmdPtr_10 = g_R500_work->objSmdPtr_10;
+  objSmdPtr = g_R500_work->objSmdPtr_10;
   pos.x = 0.0;
   pos.y = 0.0;
   pos.z = 0.0;
   ang.x = 0.0;
   ang.y = 0.0;
   ang.z = 0.0;
-  if ( objSmdPtr_10 )
+  if ( objSmdPtr )
   {
-    cObjMgr::destroy(&ObjMgr, objSmdPtr_10);
+    cObjMgr::destroy(&ObjMgr, objSmdPtr);
     g_R500_work->objSmdPtr_10 = 0;
   }
   g_R500_work->objSmdPtr_10 = SetObjSmd(
@@ -435,47 +436,47 @@ void __cdecl R500_initObjSmdModel()
                                 &ang,
                                 0x10u,
                                 1);
-  v1 = cModInfoMgr::create(
+  modelInfo = cModInfoMgr::create(
          &ModInfoMgr,
          (cModelData *)((char *)pG->pRoom_40 + pG->pRoom_40[0x42]),
          (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x3D]);
-  if ( v1 )
-    cModel::addModel(g_R500_work->objSmdPtr_10, v1);
-  v2 = cModInfoMgr::create(
+  if ( modelInfo )
+    cModel::addModel(g_R500_work->objSmdPtr_10, modelInfo);
+  modelInfo2 = cModInfoMgr::create(
          &ModInfoMgr,
          (cModelData *)((char *)pG->pRoom_40 + pG->pRoom_40[0x40]),
          (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x3F]);
-  if ( v2 )
-    cModel::addModel(g_R500_work->objSmdPtr_10, v2);
-  v3 = cModInfoMgr::create(
+  if ( modelInfo2 )
+    cModel::addModel(g_R500_work->objSmdPtr_10, modelInfo2);
+  modelInfo3 = cModInfoMgr::create(
          &ModInfoMgr,
          (cModelData *)((char *)pG->pRoom_40 + pG->pRoom_40[0x3E]),
          (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x3F]);
-  if ( v3 )
-    cModel::addModel(g_R500_work->objSmdPtr_10, v3);
-  v4 = cModInfoMgr::create(
+  if ( modelInfo3 )
+    cModel::addModel(g_R500_work->objSmdPtr_10, modelInfo3);
+  modelInfo4 = cModInfoMgr::create(
          &ModInfoMgr,
          (cModelData *)((char *)pG->pRoom_40 + pG->pRoom_40[0x41]),
          (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x3F]);
-  if ( v4 )
-    cModel::addModel(g_R500_work->objSmdPtr_10, v4);
-  v5 = cModInfoMgr::create(
+  if ( modelInfo4 )
+    cModel::addModel(g_R500_work->objSmdPtr_10, modelInfo4);
+  modelInfo5 = cModInfoMgr::create(
          &ModInfoMgr,
          (cModelData *)((char *)pG->pRoom_40 + pG->pRoom_40[0x44]),
          (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x43]);
-  if ( v5 )
-    cModel::addModel(g_R500_work->objSmdPtr_10, v5);
-  v6 = cModInfoMgr::create(
+  if ( modelInfo5 )
+    cModel::addModel(g_R500_work->objSmdPtr_10, modelInfo5);
+  modelInfo6 = cModInfoMgr::create(
          &ModInfoMgr,
          (cModelData *)((char *)pG->pRoom_40 + pG->pRoom_40[0x45]),
          (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x43]);
-  if ( v6 )
-    cModel::addModel(g_R500_work->objSmdPtr_10, v6);
-  v7 = g_R500_work;
+  if ( modelInfo6 )
+    cModel::addModel(g_R500_work->objSmdPtr_10, modelInfo6);
+  r500Work = g_R500_work;
   g_R500_work->objSmdPtr_10->be_flag_4 |= 0x1000u;
-  v7->objSmdPtr_10->LightInfo_164.EnableMask_50 = 4;
-  v7->objSmdPtr_10->be_flag_4 |= 0x10u;
-  v7->objSmdPtr_10->be_flag_4 &= ~2u;
+  r500Work->objSmdPtr_10->LightInfo_164.EnableMask_50 = 4;
+  r500Work->objSmdPtr_10->be_flag_4 |= 0x10u;
+  r500Work->objSmdPtr_10->be_flag_4 &= ~2u;
 }
 
 //======================================================================
@@ -484,7 +485,7 @@ void __cdecl R500_initObjSmdModel()
 // 1.1.0 FO: 0x0039D340 | RVA: 0x0039DF40 | VA: 0x0079DF40 | code: same
 // address taken by: R500_InitializeCutscene, R500_InitializeCutscene_36, R500_SetupEnemiesAndModel, R500_SetupEnemiesAndModel33, R500_execTask_39E690, R500_removeEnemies_39EA30, noxref_39F730
 //======================================================================
-void __cdecl R500_SmdClear()
+void R500_SmdClear()
 {
   while ( 1 )
   {
@@ -566,9 +567,9 @@ void R500_showMessage_39CFB0()
 // 1.1.0 FO: 0x0039D520 | RVA: 0x0039E120 | VA: 0x0079E120 | code: same
 // address taken by: R500Init
 //======================================================================
-void __cdecl ExitGameAfterItemCheck()
+void ExitGameAfterItemCheck()
 {
-  while ( !cItemMgr::check(&ItemMgr, 0x3Bu) )
+  while ( !cItemMgr::check(&ItemMgr, ITEM_CULT_KEY) )
     SceSleep(1u);
   SndCall(6u, 0x25u, 0, 0, 0, 0);
   SceMesSet(0x14u, 0, 1, 0x64, 0x14F - SLOBYTE(cMesCtrl.m_Msg_8[0].m_line_gap_7A) - cMesCtrl.m_Msg_8[0].m_font_h_1D);
@@ -587,7 +588,7 @@ void __cdecl ExitGameAfterItemCheck()
 void R500_openItemScreen_39D0A0()
 {
   SceUpCut(1, 0xE, 0x28, UP_CUT_ATTR_CUT_FIX);
-  if ( cItemMgr::num_0(&ItemMgr, 0x3Bu) )
+  if ( cItemMgr::num_0(&ItemMgr, ITEM_CULT_KEY) )
     SubScreenOpen(SS_OPEN_ITEM, SS_ATTR_EVENT);
   else
     CameraControl::Comeback(&CamCtrl, 0);
@@ -614,7 +615,7 @@ void R500_executeTrigger_39D100()
 // name: LIKELY (was unnamed in the original listing)
 // address taken by: R500Init
 //======================================================================
-void __cdecl R500_bindEnemyWraps_39D120()
+void R500_bindEnemyWraps_39D120()
 {
   SceSleep(1u);
   cEmWrap::setPtr(&g_R500_work->emWrap_14[6], 0x14, 0xFFFFFFFF, 1);
@@ -646,27 +647,28 @@ void R500_showMessage_39D1F0()
 // 1.1.0 FO: 0x0039D750 | RVA: 0x0039E350 | VA: 0x0079E350 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: R500_AmbientSoundLoop
+// call: char __usercall R500_trapFlagLoop_39D230@<al>(uint32_t *a1@<esi>)
 //======================================================================
-char __usercall R500_trapFlagLoop_39D230@<al>(_DWORD *a1@<esi>)
+char R500_trapFlagLoop_39D230(uint32_t *a1)
 {
-  DWORD v1; // eax
-  int v2; // edx
-  int v3; // eax
-  int v5; // edx
-  int v6; // eax
-  int v7; // edx
-  int v8; // eax
-  int v9; // edx
-  int v10; // eax
-  int v11; // edx
-  int v12; // eax
-  int v13; // edx
-  int v14; // eax
-  int v15; // edx
-  int v16; // eax
+  DWORD flagsRoom;
+  int v2;
+  int v3;
+  int v5;
+  int v6;
+  int v7;
+  int v8;
+  int v9;
+  int v10;
+  int v11;
+  int v12;
+  int v13;
+  int v14;
+  int v15;
+  int v16;
 
-  v1 = pG->Flags_ROOM_0_174[2];
-  if ( (v1 & 0x2000000) != 0 )
+  flagsRoom = pG->Flags_ROOM_0_174[2];
+  if ( (flagsRoom & 0x2000000) != 0 )
   {
     v2 = dword_81E46C;
     v3 = dword_81E470;
@@ -675,7 +677,7 @@ char __usercall R500_trapFlagLoop_39D230@<al>(_DWORD *a1@<esi>)
     a1[2] = v3;
     return 1;
   }
-  else if ( (v1 & 0x1000000) != 0 )
+  else if ( (flagsRoom & 0x1000000) != 0 )
   {
     v5 = dword_81E478;
     v6 = dword_81E47C;
@@ -684,7 +686,7 @@ char __usercall R500_trapFlagLoop_39D230@<al>(_DWORD *a1@<esi>)
     a1[2] = v6;
     return 1;
   }
-  else if ( (v1 & 0x800000) != 0 )
+  else if ( (flagsRoom & 0x800000) != 0 )
   {
     v7 = dword_81E484;
     v8 = dword_81E488;
@@ -693,7 +695,7 @@ char __usercall R500_trapFlagLoop_39D230@<al>(_DWORD *a1@<esi>)
     a1[2] = v8;
     return 1;
   }
-  else if ( (v1 & 0x400000) != 0 )
+  else if ( (flagsRoom & 0x400000) != 0 )
   {
     v9 = dword_81E490;
     v10 = dword_81E494;
@@ -702,7 +704,7 @@ char __usercall R500_trapFlagLoop_39D230@<al>(_DWORD *a1@<esi>)
     a1[2] = v10;
     return 1;
   }
-  else if ( (v1 & 0x200000) != 0 )
+  else if ( (flagsRoom & 0x200000) != 0 )
   {
     v11 = dword_81E49C;
     v12 = dword_81E4A0;
@@ -734,27 +736,6 @@ char __usercall R500_trapFlagLoop_39D230@<al>(_DWORD *a1@<esi>)
     return 0;
   }
 }
-// 81E468: using guessed type int dword_81E468;
-// 81E46C: using guessed type int dword_81E46C;
-// 81E470: using guessed type int dword_81E470;
-// 81E474: using guessed type int dword_81E474;
-// 81E478: using guessed type int dword_81E478;
-// 81E47C: using guessed type int dword_81E47C;
-// 81E480: using guessed type int dword_81E480;
-// 81E484: using guessed type int dword_81E484;
-// 81E488: using guessed type int dword_81E488;
-// 81E48C: using guessed type int dword_81E48C;
-// 81E490: using guessed type int dword_81E490;
-// 81E494: using guessed type int dword_81E494;
-// 81E498: using guessed type int dword_81E498;
-// 81E49C: using guessed type int dword_81E49C;
-// 81E4A0: using guessed type int dword_81E4A0;
-// 81E4A4: using guessed type int dword_81E4A4;
-// 81E4A8: using guessed type int dword_81E4A8;
-// 81E4AC: using guessed type int dword_81E4AC;
-// 81E4B0: using guessed type int dword_81E4B0;
-// 81E4B4: using guessed type int dword_81E4B4;
-// 81E4B8: using guessed type int dword_81E4B8;
 
 //======================================================================
 // R500_AmbientSoundLoop
@@ -762,54 +743,54 @@ char __usercall R500_trapFlagLoop_39D230@<al>(_DWORD *a1@<esi>)
 // 1.1.0 FO: 0x0039D8B0 | RVA: 0x0039E4B0 | VA: 0x0079E4B0 | code: same
 // address taken by: R500_execTask_39E690
 //======================================================================
-void __cdecl __noreturn R500_AmbientSoundLoop()
+void R500_AmbientSoundLoop()
 {
-  int v0; // ebx
-  uint8_t v1; // al
-  int i; // ecx
-  int v3; // esi
-  uint32_t v4; // edi
-  int j; // edi
-  uint8_t v6; // al
-  int v7; // esi
-  uint32_t v8; // edi
-  Vec soundPosition; // [esp+Ch] [ebp-10h] BYREF
+  int v0;
+  uint8_t rndRet;
+  int i;
+  int v3;
+  uint32_t ctr;
+  int j;
+  uint8_t rndRet2;
+  int v7;
+  uint32_t ctr2;
+  Vec soundPosition;
 
   v0 = 0;
-  v1 = Rnd();
+  rndRet = Rnd();
   for ( i = 0x64; ; i = 0x50 )
   {
-    SceSleep(v1 % i + 0xA);
+    SceSleep(rndRet % i + 0xA);
     if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x40000000) != 0 )
     {
       v3 = Rnd() % 3;
-      v4 = Rnd() % 0xA + 5;
+      ctr = Rnd() % 0xA + 5;
       if ( v3 == 1 && GetPositionByRoomFlags(&soundPosition) == 1 )
       {
         v0 = 1;
         SndCall(6u, 8u, &soundPosition, 0, 0, 0);
-        SceSleep(v4);
+        SceSleep(ctr);
       }
     }
     for ( j = Rnd() & 3; j; --j )
     {
       if ( !g_R500_work->objSmdPtr_10 && GetPositionByRoomFlags(&soundPosition) == 1 )
         SndCall(6u, 0xAu, &soundPosition, 0, 0, 0);
-      v6 = Rnd();
-      SceSleep(v6 % 0xA + 5);
+      rndRet2 = Rnd();
+      SceSleep(rndRet2 % 0xA + 5);
     }
     if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x40000000) != 0 )
     {
       v7 = Rnd() % 3;
-      v8 = Rnd() % 0xA + 5;
+      ctr2 = Rnd() % 0xA + 5;
       if ( v7 == 1 && !v0 && GetPositionByRoomFlags(&soundPosition) == 1 )
       {
         SndCall(6u, 8u, &soundPosition, 0, 0, 0);
-        SceSleep(v8);
+        SceSleep(ctr2);
       }
       v0 = 0;
     }
-    v1 = Rnd();
+    rndRet = Rnd();
   }
 }
 
@@ -819,32 +800,33 @@ void __cdecl __noreturn R500_AmbientSoundLoop()
 // 1.1.0 FO: 0x0039DAB0 | RVA: 0x0039E6B0 | VA: 0x0079E6B0 | code: same
 // name: LIKELY (was R500_effects_39D590; identical copy in st1/r101.cpp)
 // called by: R500_EnemyMonitorAndTrajectoryLoop
+// call: void __usercall r500_setFlameBottle(Vec *a1@<ecx>, Vec *a2@<edi>)
 //======================================================================
-void __usercall r500_setFlameBottle(Vec *a1@<ecx>, Vec *a2@<edi>)
+void r500_setFlameBottle(Vec *vec2, Vec *vec3)
 {
-  SCE_AT_DATA *v3; // eax
-  cObj01 *v4; // esi
-  Vec spd; // [esp+14h] [ebp-1Ch] BYREF
-  Vec ang; // [esp+20h] [ebp-10h] BYREF
+  SCE_AT_DATA *atData;
+  cObj01 *obj01;
+  Vec spd;
+  Vec ang;
 
-  v3 = SceAtPtr(0x15u);
-  AreaGetInsidePos(a2, &v3->HitData_4);
-  CalcParabolaVector(&spd, a1, a2, 2000.0);
+  atData = SceAtPtr(0x15u);
+  AreaGetInsidePos(vec3, &atData->HitData_4);
+  CalcParabolaVector(&spd, vec2, vec3, 2000.0);
   ang.x = 0.0;
   ang.y = 0.0;
   ang.z = 0.0;
-  v4 = SetObj01(
+  obj01 = SetObj01(
          (cModelData *)((char *)pG->pRoom_40 + pG->pRoom_40[0x25]),
          (uint32_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x26]),
-         a1,
+         vec2,
          &ang,
          &spd,
          20.0,
          50.0,
          0xD2,
          5u);
-  Obj01SetEst(v4, 1u, 0x12u, 2u, 1u, 0x11u, 0, 0x14u, 0, 0);
-  EstSet_0(v4, 0xFFFFFFFF, 0, 0, 1u, 0x10u, ESP_CORE_FLAG_NONE, 0, v4, 0);
+  Obj01SetEst(obj01, 1u, 0x12u, 2u, 1u, 0x11u, 0, 0x14u, 0, 0);
+  EstSet_0(obj01, 0xFFFFFFFF, 0, 0, 1u, 0x10u, ESP_CORE_FLAG_NONE, 0, obj01, 0);
 }
 
 //======================================================================
@@ -853,12 +835,12 @@ void __usercall r500_setFlameBottle(Vec *a1@<ecx>, Vec *a2@<edi>)
 // 1.1.0 FO: 0x0039DBC0 | RVA: 0x0039E7C0 | VA: 0x0079E7C0 | code: same
 // address taken by: R500Init
 //======================================================================
-void __cdecl __noreturn R500_EnemyMonitorAndTrajectoryLoop()
+void R500_EnemyMonitorAndTrajectoryLoop()
 {
-  char v0; // bl
-  float v1; // [esp+4h] [ebp-20h]
-  Vec startPos; // [esp+8h] [ebp-1Ch] BYREF
-  Vec targetPos; // [esp+14h] [ebp-10h] BYREF
+  char v0;
+  float v1;
+  Vec startPos;
+  Vec targetPos;
 
   v1 = 0.0;
   v0 = 0;
@@ -935,7 +917,7 @@ void R500_EndCutscene()
 // 1.1.0 FO: 0x0039DDE0 | RVA: 0x0039E9E0 | VA: 0x0079E9E0 | code: same
 // address taken by: R500Init
 //======================================================================
-void __cdecl Evt_R600S03_Func(Event *pEvent)
+void Evt_R600S03_Func(Event *pEvent)
 {
   if ( pEvent->FuncType_F0 == 2 )
     FadeSet(FADE_NO_SCENARIO, 0, 0xFF000000, 0, 0, 0);
@@ -947,9 +929,9 @@ void __cdecl Evt_R600S03_Func(Event *pEvent)
 // 1.1.0 FO: 0x0039DE30 | RVA: 0x0039EA30 | VA: 0x0079EA30 | code: same
 // address taken by: R500Init
 //======================================================================
-void __cdecl Evt_R600S10_Func(Event *pEvent)
+void Evt_R600S10_Func(Event *pEvent)
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
 
   if ( pEvent->FuncType_F0 == 3 )
   {
@@ -966,10 +948,10 @@ void __cdecl Evt_R600S10_Func(Event *pEvent)
 //======================================================================
 char R500_DestroyAllEnemies()
 {
-  int enemyIndex; // esi
-  char isAliveResult; // al
-  cEm *enemyPtr; // eax
-  R500_WORK_mb *R500_workPtr; // ecx
+  int enemyIndex;
+  char isAliveResult;
+  cEm *enemyPtr;
+  R500_WORK_mb *R500_workPtr;
 
   for ( enemyIndex = 0; enemyIndex < 0x44; ++enemyIndex )
   {
@@ -1398,18 +1380,18 @@ cEm *__cdecl R500_SpawnEnemies(int R500_eventId)
 // 1.1.0 FO: 0x0039EB30 | RVA: 0x0039F730 | VA: 0x0079F730 | code: same
 // called by: nobody found
 //======================================================================
-SCE_TASK *__cdecl noxref_39F730(unsigned __int16 *mot)
+SCE_TASK *noxref_39F730(uint16_t *mot)
 {
-  R500_WORK_mb *v1; // ecx
+  R500_WORK_mb *r500Work;
 
-  v1 = g_R500_work;
+  r500Work = g_R500_work;
   if ( !g_R500_work->objSmdPtr_10 )
   {
     SceExit();
-    v1 = g_R500_work;
+    r500Work = g_R500_work;
   }
-  v1->objSmdPtr_10->be_flag_4 |= 2u;
-  cModel::motionSet(v1->objSmdPtr_10, mot, 0, 0, (MOTION_FLAGS_mb)1u, 0);
+  r500Work->objSmdPtr_10->be_flag_4 |= 2u;
+  cModel::motionSet(r500Work->objSmdPtr_10, mot, 0, 0, (MOTION_FLAGS_mb)1u, 0);
   return SceExec(0x14u, R500_SmdClear, 0, 0, SCE_PRIO_2, 0);
 }
 
@@ -1420,21 +1402,21 @@ SCE_TASK *__cdecl noxref_39F730(unsigned __int16 *mot)
 // name: LIKELY (was unnamed in the original listing)
 // address taken by: R500EventS10_mb
 //======================================================================
-void __cdecl R500_execTask_39E690()
+void R500_execTask_39E690()
 {
-  uint16_t *v0; // esi
-  R500_WORK_mb *v1; // ecx
+  uint16_t *mot;
+  R500_WORK_mb *r500Work;
 
   R500_initObjSmdModel();
-  v0 = (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x3B]);
-  v1 = g_R500_work;
+  mot = (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x3B]);
+  r500Work = g_R500_work;
   if ( !g_R500_work->objSmdPtr_10 )
   {
     SceExit();
-    v1 = g_R500_work;
+    r500Work = g_R500_work;
   }
-  v1->objSmdPtr_10->be_flag_4 |= 2u;
-  cModel::motionSet(v1->objSmdPtr_10, v0, 0, 0, (MOTION_FLAGS_mb)1u, 0);
+  r500Work->objSmdPtr_10->be_flag_4 |= 2u;
+  cModel::motionSet(r500Work->objSmdPtr_10, mot, 0, 0, (MOTION_FLAGS_mb)1u, 0);
   SceExec(0x14u, R500_SmdClear, 0, 0, SCE_PRIO_2, 0);
   SceSleep(0x50u);
   SceExec(0x14u, R500_AmbientSoundLoop, 0, 0, SCE_PRIO_2, 0);
@@ -1482,8 +1464,8 @@ void R500_InitializeCutscene()
 //======================================================================
 void R500_SetupEnemiesAndModel()
 {
-  uint16_t *motionDataPtr; // esi
-  R500_WORK_mb *R500_workPtr; // ecx
+  uint16_t *motionDataPtr;
+  R500_WORK_mb *R500_workPtr;
 
   motionDataPtr = (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x37]);
   R500_workPtr = g_R500_work;
@@ -1540,8 +1522,8 @@ void R500_InitializeCutscene_36()
 //======================================================================
 void R500_SetupEnemiesAndModel33()
 {
-  uint16_t *motionDataPtr; // esi
-  R500_WORK_mb *R500_workPtr; // ecx
+  uint16_t *motionDataPtr;
+  R500_WORK_mb *R500_workPtr;
 
   motionDataPtr = (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x33]);
   R500_workPtr = g_R500_work;
@@ -1567,18 +1549,18 @@ void R500_SetupEnemiesAndModel33()
 //======================================================================
 void R500_removeEnemies_39EA30()
 {
-  uint16_t *v0; // esi
-  R500_WORK_mb *v1; // ecx
+  uint16_t *mot;
+  R500_WORK_mb *r500Work;
 
-  v0 = (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x34]);
-  v1 = g_R500_work;
+  mot = (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x34]);
+  r500Work = g_R500_work;
   if ( !g_R500_work->objSmdPtr_10 )
   {
     SceExit();
-    v1 = g_R500_work;
+    r500Work = g_R500_work;
   }
-  v1->objSmdPtr_10->be_flag_4 |= 2u;
-  cModel::motionSet(v1->objSmdPtr_10, v0, 0, 0, (MOTION_FLAGS_mb)1u, 0);
+  r500Work->objSmdPtr_10->be_flag_4 |= 2u;
+  cModel::motionSet(r500Work->objSmdPtr_10, mot, 0, 0, (MOTION_FLAGS_mb)1u, 0);
   SceExec(0x14u, R500_SmdClear, 0, 0, SCE_PRIO_2, 0);
   EmFarDelete(4, 0x44, 1, g_R500_work->emWrap_14);
   R500_SpawnEnemies(0x2A);
@@ -1591,11 +1573,11 @@ void R500_removeEnemies_39EA30()
 // 1.1.0 FO: 0x0039EFF0 | RVA: 0x0039FBF0 | VA: 0x0079FBF0 | code: same
 // address taken by: R500_TimerHandler
 //======================================================================
-void __cdecl R500_StartCutsceneSequence()
+void R500_StartCutsceneSequence()
 {
-  cEm *enemyPtr; // esi
-  cModel *modelPtr; // esi
-  uint8_t espCoreKind; // al
+  cEm *enemyPtr;
+  cModel *modelPtr;
+  uint8_t espCoreKind;
 
   while ( !SceCheckEventStart() )
     SceSleep(1u);
@@ -1639,14 +1621,14 @@ void __cdecl R500_StartCutsceneSequence()
 // 1.1.0 FO: 0x0039F150 | RVA: 0x0039FD50 | VA: 0x0079FD50 | code: same
 // address taken by: R500Init
 //======================================================================
-void __cdecl R500EventS10_mb()
+void R500EventS10_mb()
 {
-  cEm *EmPtrFromList; // eax
-  cEm *v1; // eax
-  cEm *v2; // eax
-  cEm *v3; // eax
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  Vec pos; // [esp+Ch] [ebp-10h] BYREF
+  cEm *EmPtrFromList;
+  cEm *em;
+  cEm *em2;
+  cEm *em3;
+  ROOM_SAVE_DATA *RoomSavePtr;
+  Vec pos;
 
   SceEventStart(0);
   SceSleep(1u);
@@ -1666,12 +1648,12 @@ void __cdecl R500EventS10_mb()
   SceAtExecute(0xACu);
   EmPtrFromList = GetEmPtrFromList(0x14u);
   ((void (__thiscall *)(cEm *, void *, int))EmPtrFromList->__vftable[1].setNoItem)(EmPtrFromList, &unk_81E450, 0xC);
-  v1 = GetEmPtrFromList(0x15u);
-  ((void (__thiscall *)(cEm *, void *, int))v1->__vftable[1].setNoItem)(v1, &unk_81E45C, 0xC);
-  v2 = GetEmPtrFromList(0x16u);
-  v2->__vftable[1].matUpdate(v2);
-  v3 = GetEmPtrFromList(0x17u);
-  v3->__vftable[1].matUpdate(v3);
+  em = GetEmPtrFromList(0x15u);
+  ((void (__thiscall *)(cEm *, void *, int))em->__vftable[1].setNoItem)(em, &unk_81E45C, 0xC);
+  em2 = GetEmPtrFromList(0x16u);
+  em2->__vftable[1].matUpdate(em2);
+  em3 = GetEmPtrFromList(0x17u);
+  em3->__vftable[1].matUpdate(em3);
   SceExec(0x14u, R500_execTask_39E690, 0, 0, SCE_PRIO_2, 0);
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x80000000;
@@ -1729,15 +1711,15 @@ void __cdecl R500_TimerHandler()
 //======================================================================
 void R500_InitializeCutsceneSequence()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  Vec *angleVector; // esi
-  cModel *currentModel; // edi
-  cObjLadder *v3; // ecx
-  cObjLadder *v4; // ecx
-  cPlayer *v5; // edi
-  float *v6; // esi
-  cEmWindow *ppEm[3]; // [esp+0h] [ebp-10h] BYREF
-  cModel *rackModel; // [esp+Ch] [ebp-4h] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  Vec *angleVector;
+  cModel *currentModel;
+  cObjLadder *objLadder;
+  cObjLadder *objLadder2;
+  cPlayer *player;
+  float *l_mat;
+  cEmWindow *ppEm[3];
+  cModel *rackModel;
 
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x40000000) != 0 )
     SceExit();
@@ -1789,19 +1771,19 @@ void R500_InitializeCutsceneSequence()
     cEmWindow::SetBreakModel(ppEm[0]);
   if ( g_R500_work->objLadder_0[0] )
     cObjLadder::setOn(g_R500_work->objLadder_0[0]);
-  v3 = g_R500_work->objLadder_0[1];
-  if ( v3 )
-    cObjLadder::setOn(v3);
-  v4 = g_R500_work->objLadder_0[2];
-  if ( v4 )
-    cObjLadder::setOn(v4);
+  objLadder = g_R500_work->objLadder_0[1];
+  if ( objLadder )
+    cObjLadder::setOn(objLadder);
+  objLadder2 = g_R500_work->objLadder_0[2];
+  if ( objLadder2 )
+    cObjLadder::setOn(objLadder2);
   g_R500_work->field_38C = 1;
-  v5 = pPL;
-  v6 = pPL->l_mat_3C[0];
+  player = pPL;
+  l_mat = pPL->l_mat_3C[0];
   RotMatrix(pPL->l_mat_3C, &pPL->ang_A0);
-  TransMatrix((float (*)[4])v6, &v5->pos_94);
-  ScaleMatrix((float (*)[4])v6, &v5->scale_AC);
-  PSMTXCopy((const float (*)[4])v6, v5->mat_C);
+  TransMatrix((float (*)[4])l_mat, &player->pos_94);
+  ScaleMatrix((float (*)[4])l_mat, &player->scale_AC);
+  PSMTXCopy((const float (*)[4])l_mat, player->mat_C);
   CameraQuasiFPS::setPlayerLocation(&CamCtrl.m_QuasiFPS_278, pPL->mat_C, pPL->pFloor_norm_128);
   CameraControl::roomInit(&CamCtrl);
   SceEventEnd(0);
@@ -1833,14 +1815,14 @@ void R500_InitializeCutsceneSequence()
 // 1.1.0 FO: 0x0039FA70 | RVA: 0x003A0670 | VA: 0x007A0670 | code: same
 // address taken by: prologSt5
 //======================================================================
-void __cdecl R500Init()
+void R500Init()
 {
-  cEm *v0; // eax
-  R500_WORK_mb *v1; // eax
-  cEmRack *ppEm; // [esp+14h] [ebp-2Ch] BYREF
-  Vec v3; // [esp+18h] [ebp-28h] BYREF
-  Vec pos; // [esp+24h] [ebp-1Ch] BYREF
-  Vec ang; // [esp+30h] [ebp-10h] BYREF
+  cEm *em;
+  R500_WORK_mb *r500Work;
+  cEmRack *ppEm;
+  Vec vec2;
+  Vec pos;
+  Vec ang;
 
   g_R500_work = (R500_WORK_mb *)mem_calloc(0x398u, 0, 0, 1, 0xDu);
   SceExec(0x14u, R500_SetupEnemyWrappers, 0, 0, SCE_PRIO_2, 0);
@@ -1850,13 +1832,13 @@ void __cdecl R500Init()
   ang.x = 0.0;
   ang.y = -1.5707964;
   ang.z = 0.0;
-  v0 = (cEm *)SetObj00(
+  em = (cEm *)SetObj00(
                 (cModelData *)((char *)pG->pRoom_40 + pG->pRoom_40[0x20]),
                 (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x21],
                 &pos,
                 &ang);
-  g_R500_work->obj00Ptr_C = v0;
-  v0->setNoSuspend(v0, 1);
+  g_R500_work->obj00Ptr_C = em;
+  em->setNoSuspend(em, 1);
   EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 0, ESP_CORE_FLAG_NO_DELETE|ESP_CORE_FLAG_NO_SUSPEND, 0, 0, 0);
   SceAtDataSet_exec(0x20u, SCE_LEVEL_ANY, 0, ExecuteSceneAction0x20, 0, 1u);
   if ( getRoomEtcDoor(0xBu, (cEmDoor **)&ppEm, 1) )
@@ -1900,10 +1882,10 @@ void __cdecl R500Init()
   {
     SndBgmTblSet(0x500u, 1u);
     SndRoomBgmStart(0, 0);
-    v3.x = -2880.0;
-    v3.y = 1550.0;
-    v3.z = 2810.0;
-    SndCall(6u, 0x58u, &v3, 0, 0, 0);
+    vec2.x = -2880.0;
+    vec2.y = 1550.0;
+    vec2.z = 2810.0;
+    SndCall(6u, 0x58u, &vec2, 0, 0, 0);
   }
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x40000000) != 0 )
   {
@@ -1954,9 +1936,9 @@ void __cdecl R500Init()
     SceExec(0x14u, ExitGameAfterItemCheck, 0, 0, SCE_PRIO_2, 0);
   }
   SceExec(0x14u, R500_EnemyMonitorAndTrajectoryLoop, 0, 0, SCE_PRIO_2, 0);
-  v1 = g_R500_work;
+  r500Work = g_R500_work;
   g_R500_work->field_384 = 0;
-  v1->field_388 = 0x96;
+  r500Work->field_388 = 0x96;
   WireSetMot(
     WireIdR500_00,
     (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x39],
@@ -1980,6 +1962,4 @@ void dynInit_flt_87BCF0_plusPi_6FF3C0()
 {
   flt_87BCF0 = flt_81E4C0 + 3.141592741012573;
 }
-// 81E4C0: using guessed type float flt_81E4C0;
-// 87BCF0: using guessed type float flt_87BCF0;
 

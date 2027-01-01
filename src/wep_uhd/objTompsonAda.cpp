@@ -12,13 +12,14 @@ float flt_7314AC[4] = { 40.0, 34.0, 28.0, 0.0 }; // weak | EXE VA 0x00B3004C (1.
 // FO: 0x00506FA0 | RVA: 0x00507BA0 | VA: 0x00907BA0 | address: VERIFIED
 // 1.1.0 FO: 0x00508210 | RVA: 0x00508E10 | VA: 0x00908E10 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cObjTompsonAda::init(cObjTompsonAda *this, cModel *pMod)
+void cObjTompsonAda::init(cObjTompsonAda *this, cModel *pMod)
 {
-  cParts *PartsPtr; // eax
-  cParts *childParts_F4; // edx
-  Vec a4; // [esp+8h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+14h] [ebp-10h] BYREF
+  cParts *PartsPtr;
+  cParts *childParts;
+  Vec vec2;
+  Vec vec3;
 
   if ( cModel::modelInit(
          this,
@@ -27,15 +28,15 @@ void __thiscall cObjTompsonAda::init(cObjTompsonAda *this, cModel *pMod)
   {
     this->atari_2B4.m_flag_1A &= 0xFCFFu;
     PartsPtr = cModel::getPartsPtr(pMod, 0xA);
-    childParts_F4 = this->childParts_F4;
-    a4.x = 0.0;
-    a4.y = 0.0;
-    childParts_F4->pParent_6C = PartsPtr;
-    a4.z = 0.0;
-    a5.x = 500.0;
-    a5.y = 0.0;
-    a5.z = 0.0;
-    cLightInfo::init2(&this->LightInfo_164, 1u, 1, &a4, &a5, 1u);
+    childParts = this->childParts_F4;
+    vec2.x = 0.0;
+    vec2.y = 0.0;
+    childParts->pParent_6C = PartsPtr;
+    vec2.z = 0.0;
+    vec3.x = 500.0;
+    vec3.y = 0.0;
+    vec3.z = 0.0;
+    cLightInfo::init2(&this->LightInfo_164, 1u, 1, &vec2, &vec3, 1u);
     this->m_pParent_34C = pMod;
     this->itemId_350 = 0x34;
     this->motionDataBackup_32C = (uint16_t *)((char *)pG->pWep_44 + pG->pWep_44[0x29]);
@@ -56,13 +57,14 @@ void __thiscall cObjTompsonAda::init(cObjTompsonAda *this, cModel *pMod)
 // FO: 0x00507100 | RVA: 0x00507D00 | VA: 0x00907D00 | address: VERIFIED
 // 1.1.0 FO: 0x00508370 | RVA: 0x00508F70 | VA: 0x00908F70 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cObjTompsonAda::moveReload(cObjTompsonAda *this)
+void cObjTompsonAda::moveReload(cObjTompsonAda *this)
 {
-  uint32_t *pWep_44; // edx
-  uint32_t v3; // eax
-  uint16_t *v4; // eax
-  uint16_t v5; // ax
+  uint32_t *pWep;
+  uint32_t v3;
+  uint16_t *mot;
+  uint16_t call_no;
 
   if ( this->r_no_1_353 )
   {
@@ -72,52 +74,52 @@ void __thiscall cObjTompsonAda::moveReload(cObjTompsonAda *this)
   }
   if ( pG->weapon_lv_reload_4FCA == 1 )
   {
-    pWep_44 = pG->pWep_44;
-    v3 = pWep_44[0x2B];
+    pWep = pG->pWep_44;
+    v3 = pWep[0x2B];
     goto LABEL_9;
   }
   if ( pG->weapon_lv_reload_4FCA != 2 )
   {
-    pWep_44 = pG->pWep_44;
-    v3 = pWep_44[0x28];
+    pWep = pG->pWep_44;
+    v3 = pWep[0x28];
 LABEL_9:
-    v4 = (uint16_t *)((char *)pWep_44 + v3);
+    mot = (uint16_t *)((char *)pWep + v3);
     goto LABEL_10;
   }
-  v4 = (uint16_t *)((char *)pG->pWep_44 + pG->pWep_44[0x2C]);
+  mot = (uint16_t *)((char *)pG->pWep_44 + pG->pWep_44[0x2C]);
 LABEL_10:
-  cModel::motionSet(this, v4, 0, 0, (MOTION_FLAGS_mb)1u, 0);
+  cModel::motionSet(this, mot, 0, 0, (MOTION_FLAGS_mb)1u, 0);
   if ( pG->weapon_lv_reload_4FCA == 1 )
   {
-    v5 = 0x20;
+    call_no = 0x20;
   }
   else if ( pG->weapon_lv_reload_4FCA == 2 )
   {
-    v5 = 0x21;
+    call_no = 0x21;
   }
   else
   {
-    v5 = 2;
+    call_no = 2;
   }
-  this->m_StopSeId_358 = SndCall(2u, v5, &this->childParts_F4->cObjWep::cObj::cModel::world_70, 0, 0, 0);
+  this->m_StopSeId_358 = SndCall(2u, call_no, &this->childParts_F4->cObjWep::cObj::cModel::world_70, 0, 0, 0);
   this->r_no_1_353 = 1;
 }
-// 7314AC: using guessed type float flt_7314AC[4];
 
 //======================================================================
 // cObjTompsonAda::setCartridge
 // FO: 0x00507220 | RVA: 0x00507E20 | VA: 0x00907E20 | address: VERIFIED
 // 1.1.0 FO: 0x00508490 | RVA: 0x00509090 | VA: 0x00909090 | code: same
 // called by: cObjTompsonAda::moveFire
+// call: __thiscall
 //======================================================================
-void __thiscall cObjTompsonAda::setCartridge(cObjTompsonAda *this)
+void cObjTompsonAda::setCartridge(cObjTompsonAda *this)
 {
-  float *v1; // esi
-  cWepItem *v2; // eax
-  cWepItem *v3; // esi
-  Vec ang; // [esp+14h] [ebp-28h] BYREF
-  Vec src; // [esp+20h] [ebp-1Ch] BYREF
-  Vec dst; // [esp+2Ch] [ebp-10h] BYREF
+  float *v1;
+  cWepItem *wepItem;
+  cWepItem *wepItem2;
+  Vec ang;
+  Vec src;
+  Vec dst;
 
   src.x = -216.0;
   v1 = cModel::getPartsPtr(pPL, 0xA)->mat_C[0];
@@ -130,11 +132,11 @@ void __thiscall cObjTompsonAda::setCartridge(cObjTompsonAda *this)
   dst.x = 3.0;
   dst.y = 60.0;
   dst.z = 60.0;
-  dst.x = fRand1_1() * 15.0 + (float)3.0;
+  dst.x = fRand1_1() * 15.0 + 3.0f;
   dst.y = fRand1_1() * 15.0 + dst.y;
   dst.z = fRand1_1() * 15.0 + dst.z;
   PSMTXMultVecSR((const float (*)[4])v1, &dst, &dst);
-  v2 = SetObj10(
+  wepItem = SetObj10(
          (cModelData *)((char *)pG->pWep_44 + pG->pWep_44[0xA]),
          (uint32_t *)((char *)pG->pWep_44 + pG->pWep_44[0xB]),
          &src,
@@ -144,11 +146,11 @@ void __thiscall cObjTompsonAda::setCartridge(cObjTompsonAda *this)
          50.0,
          0x28,
          3u);
-  v3 = v2;
-  if ( v2 )
+  wepItem2 = wepItem;
+  if ( wepItem )
   {
-    Obj10SetEst(v2, 0, 0, 0, 0, 0, 0, 0x13u, 0, 0);
-    v3->type_101 = 1;
+    Obj10SetEst(wepItem, 0, 0, 0, 0, 0, 0, 0x13u, 0, 0);
+    wepItem2->type_101 = 1;
   }
 }
 
@@ -157,13 +159,14 @@ void __thiscall cObjTompsonAda::setCartridge(cObjTompsonAda *this)
 // FO: 0x005073A0 | RVA: 0x00507FA0 | VA: 0x00907FA0 | address: VERIFIED
 // 1.1.0 FO: 0x00508610 | RVA: 0x00509210 | VA: 0x00909210 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cObjTompsonAda::setMotion(cObjTompsonAda *this, cPlayer *pEm)
+void cObjTompsonAda::setMotion(cObjTompsonAda *this, cPlayer *pEm)
 {
-  int plCostume_4FC9; // eax
-  uint32_t *pWep_44; // eax
-  uint32_t v4; // edx
-  bool v5; // zf
+  int plCostume;
+  uint32_t *pWep;
+  uint32_t v4;
+  bool flag;
 
   *pEm->m_MotTbl_46C = (uint32_t)pG->pWep_44 + pG->pWep_44[0xD];
   pEm->m_MotTbl_46C[1] = 0;
@@ -191,22 +194,22 @@ void __thiscall cObjTompsonAda::setMotion(cObjTompsonAda *this, cPlayer *pEm)
   pEm->m_MotTbl_46C[0x42] = 0;
   pEm->m_MotTbl_46C[0x3F] = 0;
   pEm->m_MotTbl_46C[0x40] = 0;
-  plCostume_4FC9 = pG->plCostume_4FC9;
-  if ( (_BYTE)plCostume_4FC9 == 3 )
+  plCostume = pG->plCostume_4FC9;
+  if ( (uint8_t)plCostume == 3 )
   {
-    pWep_44 = pG->pWep_44;
-    v4 = pWep_44[0x3B];
+    pWep = pG->pWep_44;
+    v4 = pWep[0x3B];
   }
   else
   {
-    v5 = (_BYTE)plCostume_4FC9 == 1;
-    pWep_44 = pG->pWep_44;
-    if ( v5 )
-      v4 = pWep_44[0x3A];
+    flag = (uint8_t)plCostume == 1;
+    pWep = pG->pWep_44;
+    if ( flag )
+      v4 = pWep[0x3A];
     else
-      v4 = pWep_44[0xC];
+      v4 = pWep[0xC];
   }
-  cPlBody::initWepHand(pEm->Body_7E4, (uint32_t)pWep_44 + v4);
+  cPlBody::initWepHand(pEm->Body_7E4, (uint32_t)pWep + v4);
   pEm->setRightHand(pEm, 1);
   pEm->setLeftHand(pEm, 8);
 }
@@ -216,8 +219,9 @@ void __thiscall cObjTompsonAda::setMotion(cObjTompsonAda *this, cPlayer *pEm)
 // FO: 0x005076A0 | RVA: 0x005082A0 | VA: 0x009082A0 | address: VERIFIED
 // 1.1.0 FO: 0x00508910 | RVA: 0x00509510 | VA: 0x00909510 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-bool __thiscall cObjTompsonAda::reloadable(cObjTompsonAda *this)
+bool cObjTompsonAda::reloadable(cObjTompsonAda *this)
 {
   return 0;
 }
@@ -238,18 +242,19 @@ void epilogPl_wep49()
 // FO: 0x005076E0 | RVA: 0x005082E0 | VA: 0x009082E0 | address: VERIFIED
 // 1.1.0 FO: 0x00508950 | RVA: 0x00509550 | VA: 0x00909550 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cObjTompsonAda::moveFire(cObjTompsonAda *this)
+void cObjTompsonAda::moveFire(cObjTompsonAda *this)
 {
-  uint16_t *v2; // eax
+  uint16_t *pMot;
 
   if ( !this->r_no_1_353 )
   {
     if ( cItemMgr::bulletNum(&ItemMgr) )
-      v2 = (uint16_t *)((char *)pG->pWep_44 + pG->pWep_44[0x27]);
+      pMot = (uint16_t *)((char *)pG->pWep_44 + pG->pWep_44[0x27]);
     else
-      v2 = (uint16_t *)((char *)pG->pWep_44 + pG->pWep_44[0x2A]);
-    MotionSetCore(this, &this->Motion_1D8, v2, 0, 0, (MOTION_FLAGS_mb)0, 0.0, 0);
+      pMot = (uint16_t *)((char *)pG->pWep_44 + pG->pWep_44[0x2A]);
+    MotionSetCore(this, &this->Motion_1D8, pMot, 0, 0, (MOTION_FLAGS_mb)0, 0.0, 0);
     EstSet_0(this, 0xFFFFFFFF, 0, 0, 0x49u, 0, ESP_CORE_FLAG_NONE, 0, this, 0);
     SndCall(2u, 0, &this->childParts_F4->cObjWep::cObj::cModel::world_70, 0, 0, 0);
     SndCall(2u, 0x15u, &this->pos_94, 0, 0, 0);
@@ -266,9 +271,9 @@ void __thiscall cObjTompsonAda::moveFire(cObjTompsonAda *this)
 // 1.1.0 FO: 0x00508A70 | RVA: 0x00509670 | VA: 0x00909670 | code: same
 // called by: nobody found
 //======================================================================
-cObj *__cdecl noxref_509670(uint32_t a1)
+cObj *noxref_509670(uint32_t a1)
 {
-  cObj *Back; // esi
+  cObj *Back;
 
   Back = cManager_cObj_::createBack(&ObjMgr, 0x25);
   Back->__vftable[2].endEvent(Back, a1);
@@ -280,8 +285,9 @@ cObj *__cdecl noxref_509670(uint32_t a1)
 // FO: 0x00507830 | RVA: 0x00508430 | VA: 0x00908430 | address: VERIFIED
 // 1.1.0 FO: 0x00508AA0 | RVA: 0x005096A0 | VA: 0x009096A0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cObjTompsonAda *__thiscall cObjTompsonAda::cObjTompsonAda_0(cObjTompsonAda *this)
+cObjTompsonAda *cObjTompsonAda::cObjTompsonAda_0(cObjTompsonAda *this)
 {
   cObjWep::cObjWep(this);
   this->__vftable = &cObjTompsonAda::`vftable';
@@ -293,8 +299,9 @@ cObjTompsonAda *__thiscall cObjTompsonAda::cObjTompsonAda_0(cObjTompsonAda *this
 // FO: 0x00507850 | RVA: 0x00508450 | VA: 0x00908450 | address: VERIFIED
 // 1.1.0 FO: 0x00508AC0 | RVA: 0x005096C0 | VA: 0x009096C0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cObjTompsonAda::cObjTompsonAda_dtor_0(cObjTompsonAda *this)
+void cObjTompsonAda::cObjTompsonAda_dtor_0(cObjTompsonAda *this)
 {
   this->be_flag_4 &= 0xFFFFF9FE;
   this->__vftable = (cObjWep_vtbl *)&cUnit::`vftable';
@@ -305,8 +312,9 @@ void __thiscall cObjTompsonAda::cObjTompsonAda_dtor_0(cObjTompsonAda *this)
 // FO: 0x00507870 | RVA: 0x00508470 | VA: 0x00908470 | address: VERIFIED
 // 1.1.0 FO: 0x00508AE0 | RVA: 0x005096E0 | VA: 0x009096E0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cObjTompsonAda *__thiscall cObjTompsonAda::cObjTompsonAda_dtor(cObjTompsonAda *this, int a2)
+cObjTompsonAda *cObjTompsonAda::cObjTompsonAda_dtor(cObjTompsonAda *this, int a2)
 {
   this->be_flag_4 &= 0xFFFFF9FE;
   this->__vftable = (cObjWep_vtbl *)&cUnit::`vftable';
@@ -319,9 +327,9 @@ cObjTompsonAda *__thiscall cObjTompsonAda::cObjTompsonAda_dtor(cObjTompsonAda *t
 // 1.1.0 FO: 0x00508B00 | RVA: 0x00509700 | VA: 0x00909700 | code: same
 // address taken by: prologPl_wep49
 //======================================================================
-void __cdecl Wep49_init(cPlayer *pEm)
+void Wep49_init(cPlayer *pEm)
 {
-  cObjWep *Back; // esi
+  cObjWep *Back;
 
   Back = (cObjWep *)cManager_cObj_::createBack(&ObjMgr, 0x25);
   Back->init(Back, pEm);
@@ -335,14 +343,15 @@ void __cdecl Wep49_init(cPlayer *pEm)
 // FO: 0x00507900 | RVA: 0x00508500 | VA: 0x00908500 | address: VERIFIED
 // 1.1.0 FO: 0x00508B70 | RVA: 0x00509770 | VA: 0x00909770 | code: same
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-cObjTompsonAda *__stdcall cObjTompsonAda::cObjTompsonAda(cObjTompsonAda *a1)
+cObjTompsonAda *cObjTompsonAda::cObjTompsonAda(cObjTompsonAda *objTompsonAda)
 {
-  if ( !a1 )
+  if ( !objTompsonAda )
     return 0;
-  cObjWep::cObjWep(a1);
-  a1->__vftable = &cObjTompsonAda::`vftable';
-  return a1;
+  cObjWep::cObjWep(objTompsonAda);
+  objTompsonAda->__vftable = &cObjTompsonAda::`vftable';
+  return objTompsonAda;
 }
 
 //======================================================================
@@ -351,7 +360,7 @@ cObjTompsonAda *__stdcall cObjTompsonAda::cObjTompsonAda(cObjTompsonAda *a1)
 // 1.1.0 FO: 0x00508BA0 | RVA: 0x005097A0 | VA: 0x009097A0 | code: same
 // address taken by: prologPl_wep49
 //======================================================================
-void __cdecl ObjTompsonAda_init(cObj *pObj)
+void ObjTompsonAda_init(cObj *pObj)
 {
   if ( pObj )
   {

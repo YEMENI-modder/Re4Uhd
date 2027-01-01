@@ -14,49 +14,50 @@ float flt_87A718; // weak | EXE VA 0x00C76E98 (1.1.0: 0x00C7A718) VERIFIED
 // FO: 0x0034FBA0 | RVA: 0x003507A0 | VA: 0x007507A0 | address: VERIFIED
 // 1.1.0 FO: 0x00350AD0 | RVA: 0x003516D0 | VA: 0x007516D0 | code: same
 // called by: nobody found
+// does: State code of the player's normal hit reaction.
 //======================================================================
-void __cdecl damageNormal(cPlayer *pEm)
+void damageNormal(cPlayer *pEm)
 {
-  uint16_t *v1; // edi
-  GLOBAL_WK *v2; // ecx
-  uint16_t *v3; // eax
-  double v4; // st7
-  uint32_t *pOption_50; // edx
-  uint32_t v6; // eax
-  uint32_t v7; // edi
-  uint32_t *v8; // edx
-  uint32_t *v9; // edx
-  uint32_t v10; // eax
-  uint32_t v11; // edi
-  double v12; // st7
-  cParts *PartsPtr; // eax
-  float *p_y; // edi
-  cParts *v15; // eax
-  cParts *v16; // eax
-  float add; // [esp+10h] [ebp-38h]
-  float v18; // [esp+20h] [ebp-28h]
-  float Ret; // [esp+24h] [ebp-24h] BYREF
-  EST_ID id[4]; // [esp+28h] [ebp-20h]
-  Vec pAng; // [esp+2Ch] [ebp-1Ch] BYREF
-  Vec pPos; // [esp+38h] [ebp-10h] BYREF
+  uint16_t *pSeq;
+  GLOBAL_WK *game;
+  uint16_t *pMot;
+  double v4;
+  uint32_t *pOption;
+  uint32_t v6;
+  uint32_t v7;
+  uint32_t *pOption2;
+  uint32_t *pOption3;
+  uint32_t v10;
+  uint32_t v11;
+  double v12;
+  cParts *PartsPtr;
+  float *p_y;
+  cParts *part;
+  cParts *part2;
+  float add;
+  float muku2Ret;
+  float Ret;
+  EST_ID id[4];
+  Vec pAng;
+  Vec pPos;
 
-  v1 = 0;
+  pSeq = 0;
   switch ( pEm->r_no_2_FE )
   {
-    case 0u:
+    case 0:
       cPlayer::beginDamage(pEm);
-      v2 = pG;
+      game = pG;
       if ( pG->playerHpCur_4FB4 <= 0 )
       {
         pEm->r_no_3_FF = 6;
-        v2 = pG;
+        game = pG;
       }
       if ( pEm->r_no_3_FF > 6u )
       {
         pEm->r_no_3_FF = 0;
-        v2 = pG;
+        game = pG;
 LABEL_12:
-        v3 = (uint16_t *)((char *)v2->pOption_50 + v2->pOption_50[0x48]);
+        pMot = (uint16_t *)((char *)game->pOption_50 + game->pOption_50[0x48]);
         pEm->m_Work0_408 = 30.0;
         v4 = 1.0 - pG->deltaTime_70 + 30.0;
       }
@@ -64,57 +65,57 @@ LABEL_12:
       {
         switch ( pEm->r_no_3_FF )
         {
-          case 0u:
+          case 0:
             goto LABEL_12;
-          case 1u:
-            v3 = (uint16_t *)((char *)v2->pOption_50 + v2->pOption_50[0x49]);
+          case 1:
+            pMot = (uint16_t *)((char *)game->pOption_50 + game->pOption_50[0x49]);
             goto LABEL_7;
-          case 2u:
-          case 4u:
-            pOption_50 = v2->pOption_50;
-            v6 = pOption_50[0x4A];
-            v7 = pOption_50[0x64];
+          case 2:
+          case 4:
+            pOption = game->pOption_50;
+            v6 = pOption[0x4A];
+            v7 = pOption[0x64];
             pEm->m_Work0_408 = 35.0;
-            v3 = (uint16_t *)((char *)pOption_50 + v6);
-            v1 = (uint16_t *)((char *)pOption_50 + v7);
+            pMot = (uint16_t *)((char *)pOption + v6);
+            pSeq = (uint16_t *)((char *)pOption + v7);
             v4 = 1.0 - pG->deltaTime_70 + 35.0;
             break;
-          case 3u:
-          case 5u:
-            v8 = v2->pOption_50;
-            v3 = (uint16_t *)((char *)v8 + v8[0x4B]);
-            v1 = (uint16_t *)((char *)v8 + v8[0x65]);
+          case 3:
+          case 5:
+            pOption2 = game->pOption_50;
+            pMot = (uint16_t *)((char *)pOption2 + pOption2[0x4B]);
+            pSeq = (uint16_t *)((char *)pOption2 + pOption2[0x65]);
 LABEL_7:
             pEm->m_Work0_408 = 35.0;
             v4 = 1.0 - pG->deltaTime_70 + 35.0;
             break;
-          case 6u:
-            v9 = v2->pOption_50;
-            v10 = v9[0x4C];
-            v11 = v9[0x4D];
+          case 6:
+            pOption3 = game->pOption_50;
+            v10 = pOption3[0x4C];
+            v11 = pOption3[0x4D];
             pEm->m_Work0_408 = 999.0;
-            v3 = (uint16_t *)((char *)v9 + v10);
-            v1 = (uint16_t *)((char *)v9 + v11);
+            pMot = (uint16_t *)((char *)pOption3 + v10);
+            pSeq = (uint16_t *)((char *)pOption3 + v11);
             v4 = 1.0 - pG->deltaTime_70 + 999.0;
             break;
         }
       }
       pEm->m_Work0_408 = v4;
-      MotionSetCore(pEm, &pEm->Motion_1D8, v3, v1, 5u, (MOTION_FLAGS_mb)1u, 0.0, 0);
+      MotionSetCore(pEm, &pEm->Motion_1D8, pMot, pSeq, 5u, (MOTION_FLAGS_mb)1u, 0.0, 0);
       if ( 123.0 == pEm->m_Fwork0_448 )
       {
         pEm->m_Work1_42C = 0;
       }
       else
       {
-        v18 = Muku2(pEm->ang_A0.y, pEm->m_Fwork0_448, 3.1415927);
-        *(float *)id = v18 + pEm->ang_A0.y;
+        muku2Ret = Muku2(pEm->ang_A0.y, pEm->m_Fwork0_448, 3.1415927);
+        *(float *)id = muku2Ret + pEm->ang_A0.y;
         v12 = *(float *)id;
         pEm->ang_A0.y = *(float *)id;
         add = v12;
         pEm->ang_A0.y = LIMIT_ANGLE(add);
         PartsPtr = cModel::getPartsPtr(pEm, 0);
-        PartsPtr->ang_A0.y = PartsPtr->ang_A0.y - v18;
+        PartsPtr->ang_A0.y = PartsPtr->ang_A0.y - muku2Ret;
         pEm->m_Work1_42C = 1;
       }
       if ( pEm->r_no_3_FF != 6 )
@@ -129,7 +130,7 @@ LABEL_7:
       }
       pEm->r_no_2_FE = 1;
       goto LABEL_23;
-    case 1u:
+    case 1:
 LABEL_23:
       if ( pEm->Motion_1D8.Seq_frame_B8 > 19.700001 && pEm->Motion_1D8.Seq_frame_B8 < 20.299999 )
         pEm->setFace(pEm, FACE_NORMAL);
@@ -139,23 +140,23 @@ LABEL_23:
       {
         if ( pEm->r_no_3_FF == 6 )
         {
-          *(_DWORD *)&pEm->r_no_0_FC = 0x202;
+          *(uint32_t *)&pEm->r_no_0_FC = 0x202;
         }
         else
         {
-          *(_WORD *)&pEm->m_DmgInfo_328.m_Flag_4 = 0x500;
+          *(uint16_t *)&pEm->m_DmgInfo_328.m_Flag_4 = 0x500;
           EndPlDamage();
-          *(_DWORD *)&pEm->r_no_0_FC = 0;
+          *(uint32_t *)&pEm->r_no_0_FC = 0;
         }
       }
       if ( pEm->m_Work1_42C )
       {
         p_y = &cModel::getPartsPtr(pEm, 0)->ang_A0.y;
-        v15 = cModel::getPartsPtr(pEm, 0);
-        *p_y = Muku2(v15->ang_A0.y, 0.0, 0.31415927) + *p_y;
+        part = cModel::getPartsPtr(pEm, 0);
+        *p_y = Muku2(part->ang_A0.y, 0.0, 0.31415927) + *p_y;
       }
       return;
-    case 0xAu:
+    case 0xA:
       MotionSetCore(
         pEm,
         &pEm->Motion_1D8,
@@ -169,7 +170,7 @@ LABEL_23:
       EstSet_0(pEm, 0xFFFFFFFF, 0, 0, 3u, id[0], ESP_CORE_FLAG_NONE, 0, pEm, 0);
       pEm->r_no_2_FE = 0xB;
       goto LABEL_37;
-    case 0xBu:
+    case 0xB:
 LABEL_37:
       if ( pEm->Motion_1D8.Seq_frame_B8 > 34.700001 && pEm->Motion_1D8.Seq_frame_B8 < 35.299999 )
         SndCall(5u, 3u, &pEm->pos_94, 0, 0, 0);
@@ -177,8 +178,8 @@ LABEL_37:
         SndCall(5u, 2u, &pEm->pos_94, 0, 0, 0);
       if ( pEm->Motion_1D8.Seq_frame_B8 > 59.70000076293945 && pEm->Motion_1D8.Seq_frame_B8 < 60.29999923706055 )
       {
-        v16 = cModel::getPartsPtr(pEm, 2);
-        SndCall(1u, 0x29u, &v16->world_70, 0, 0, 0);
+        part2 = cModel::getPartsPtr(pEm, 2);
+        SndCall(1u, 0x29u, &part2->world_70, 0, 0, 0);
       }
       if ( GetWaterHeight(&pEm->pos_94, &Ret)
         && pEm->pos_94.y < (double)Ret
@@ -196,9 +197,9 @@ LABEL_37:
       }
       if ( cModel::motionMove(pEm) )
       {
-        *(_WORD *)&pEm->m_DmgInfo_328.m_Flag_4 = 0x500;
+        *(uint16_t *)&pEm->m_DmgInfo_328.m_Flag_4 = 0x500;
         EndPlDamage();
-        *(_DWORD *)&pEm->r_no_0_FC = 0;
+        *(uint32_t *)&pEm->r_no_0_FC = 0;
       }
       break;
     default:
@@ -212,39 +213,40 @@ LABEL_37:
 // FO: 0x00350390 | RVA: 0x00350F90 | VA: 0x00750F90 | address: VERIFIED
 // 1.1.0 FO: 0x003512C0 | RVA: 0x00351EC0 | VA: 0x00751EC0 | code: same
 // called by: nobody found
+// does: State code of the player being knocked down.
 //======================================================================
-void __cdecl damageBlow(cPlayer *pEm)
+void damageBlow(cPlayer *pEm)
 {
-  int32_t v2; // eax
-  uint32_t *pOption_50; // ecx
-  uint32_t v4; // eax
-  uint32_t v5; // ecx
-  EST_ID v6; // cl
-  cParts *PartsPtr; // eax
-  cParts *v8; // eax
-  cParts *v9; // eax
-  Vec *add; // [esp+8h] [ebp-14h]
-  float v11; // [esp+14h] [ebp-8h]
-  float Ret; // [esp+18h] [ebp-4h] BYREF
-  float pEma; // [esp+24h] [ebp+8h]
-  EST_ID pEmb; // [esp+24h] [ebp+8h]
+  int32_t v2;
+  uint32_t *pOption;
+  uint32_t v4;
+  uint32_t v5;
+  EST_ID id2;
+  cParts *PartsPtr;
+  cParts *part;
+  cParts *part2;
+  Vec *add;
+  float v11;
+  float Ret;
+  float pEma;
+  EST_ID pEmb;
 
   switch ( pEm->r_no_2_FE )
   {
-    case 0u:
+    case 0:
       cPlayer::beginDamage(pEm);
       v2 = pG->playerHpCur_4FB4 <= 0;
       pEm->m_Work0_428 = v2;
-      pOption_50 = pG->pOption_50;
+      pOption = pG->pOption_50;
       if ( v2 )
       {
-        v4 = pOption_50[0x4E];
-        v5 = pOption_50[0x66];
+        v4 = pOption[0x4E];
+        v5 = pOption[0x66];
       }
       else
       {
-        v4 = pOption_50[0x51];
-        v5 = pOption_50[0x67];
+        v4 = pOption[0x51];
+        v5 = pOption[0x67];
       }
       MotionSetCore(
         pEm,
@@ -257,10 +259,10 @@ void __cdecl damageBlow(cPlayer *pEm)
         0);
       add = &pEm->pos_94;
       if ( pEm->m_Work0_428 )
-        v6 = ChkWaterEffectEnable(add) + 0xD;
+        id2 = ChkWaterEffectEnable(add) + 0xD;
       else
-        v6 = ChkWaterEffectEnable(add) + 5;
-      EstSet_0(pEm, 0xFFFFFFFF, 0, 0, 3u, v6, ESP_CORE_FLAG_NONE, 0, pEm, 0);
+        id2 = ChkWaterEffectEnable(add) + 5;
+      EstSet_0(pEm, 0xFFFFFFFF, 0, 0, 3u, id2, ESP_CORE_FLAG_NONE, 0, pEm, 0);
       if ( 123.0 == pEm->m_Fwork0_448 )
       {
         pEm->m_Work1_42C = 0;
@@ -277,8 +279,8 @@ void __cdecl damageBlow(cPlayer *pEm)
       }
       if ( pEm->m_Work0_428 )
       {
-        v8 = cModel::getPartsPtr(pEm, 2);
-        SndCall(1u, 0x4Au, &v8->world_70, 0, 0, 0);
+        part = cModel::getPartsPtr(pEm, 2);
+        SndCall(1u, 0x4Au, &part->world_70, 0, 0, 0);
       }
       else
       {
@@ -289,7 +291,7 @@ void __cdecl damageBlow(cPlayer *pEm)
       pEm->m_Work2_430 = 0;
       pEm->r_no_2_FE = 1;
       goto LABEL_15;
-    case 1u:
+    case 1:
 LABEL_15:
       if ( MotionCheckCrossFrame(&pEm->Motion_1D8, 20.0) )
         pEm->setFace(pEm, FACE_NORMAL);
@@ -306,12 +308,12 @@ LABEL_15:
       if ( cModel::motionMove(pEm) )
       {
         if ( pEm->m_Work0_428 )
-          *(_DWORD *)&pEm->r_no_0_FC = 0x202;
+          *(uint32_t *)&pEm->r_no_0_FC = 0x202;
         else
           pEm->r_no_2_FE = 0xA;
       }
       return;
-    case 0xAu:
+    case 0xA:
       MotionSetCore(
         pEm,
         &pEm->Motion_1D8,
@@ -325,7 +327,7 @@ LABEL_15:
       EstSet_0(pEm, 0xFFFFFFFF, 0, 0, 3u, pEmb, ESP_CORE_FLAG_NONE, 0, pEm, 0);
       pEm->r_no_2_FE = 0xB;
       goto LABEL_31;
-    case 0xBu:
+    case 0xB:
 LABEL_31:
       if ( pEm->Motion_1D8.Seq_frame_B8 > 34.700001 && pEm->Motion_1D8.Seq_frame_B8 < 35.299999 )
         SndCall(5u, 3u, &pEm->pos_94, 0, 0, 0);
@@ -333,8 +335,8 @@ LABEL_31:
         SndCall(5u, 2u, &pEm->pos_94, 0, 0, 0);
       if ( pEm->Motion_1D8.Seq_frame_B8 > 59.70000076293945 && pEm->Motion_1D8.Seq_frame_B8 < 60.29999923706055 )
       {
-        v9 = cModel::getPartsPtr(pEm, 2);
-        SndCall(1u, 0x29u, &v9->world_70, 0, 0, 0);
+        part2 = cModel::getPartsPtr(pEm, 2);
+        SndCall(1u, 0x29u, &part2->world_70, 0, 0, 0);
       }
       if ( GetWaterHeight(&pEm->pos_94, &Ret)
         && pEm->pos_94.y < (double)Ret
@@ -352,9 +354,9 @@ LABEL_31:
       }
       if ( cModel::motionMove(pEm) )
       {
-        *(_WORD *)&pEm->m_DmgInfo_328.m_Flag_4 = 0x500;
+        *(uint16_t *)&pEm->m_DmgInfo_328.m_Flag_4 = 0x500;
         EndPlDamage();
-        *(_DWORD *)&pEm->r_no_0_FC = 0;
+        *(uint32_t *)&pEm->r_no_0_FC = 0;
       }
       break;
     default:
@@ -367,12 +369,13 @@ LABEL_31:
 // FO: 0x00350A20 | RVA: 0x00351620 | VA: 0x00751620 | address: VERIFIED
 // 1.1.0 FO: 0x00351950 | RVA: 0x00352550 | VA: 0x00752550 | code: same
 // called by: nobody found
+// does: State code of the player being thrown by an explosion.
 //======================================================================
-void __cdecl damageBlast(cPlayer *pEm)
+void damageBlast(cPlayer *pEm)
 {
-  cParts *PartsPtr; // eax
-  float v3; // [esp+14h] [ebp-4h]
-  float pEma; // [esp+20h] [ebp+8h]
+  cParts *PartsPtr;
+  float v3;
+  float pEma;
 
   if ( pEm->r_no_2_FE )
   {
@@ -413,9 +416,9 @@ void __cdecl damageBlast(cPlayer *pEm)
     pEm->setFace(pEm, FACE_NORMAL);
   if ( cModel::motionMove(pEm) )
   {
-    *(_WORD *)&pEm->m_DmgInfo_328.m_Flag_4 = 0x500;
+    *(uint16_t *)&pEm->m_DmgInfo_328.m_Flag_4 = 0x500;
     EndPlDamage();
-    *(_DWORD *)&pEm->r_no_0_FC = 0;
+    *(uint32_t *)&pEm->r_no_0_FC = 0;
   }
 }
 
@@ -424,13 +427,14 @@ void __cdecl damageBlast(cPlayer *pEm)
 // FO: 0x00350BD0 | RVA: 0x003517D0 | VA: 0x007517D0 | address: VERIFIED
 // 1.1.0 FO: 0x00351B00 | RVA: 0x00352700 | VA: 0x00752700 | code: same
 // called by: nobody found
+// does: State code of the player's death.
 //======================================================================
-void __cdecl Pl_R0_Die(cPlayer *pEm)
+void Pl_R0_Die(cPlayer *pEm)
 {
-  cPlBody *Body_7E4; // edx
-  cParts *PartsPtr; // eax
-  GLOBAL_WK *v4; // ecx
-  EST_ID pEma; // [esp+14h] [ebp+8h]
+  cPlBody *Body;
+  cParts *PartsPtr;
+  GLOBAL_WK *game;
+  EST_ID pEma;
 
   if ( pEm->r_no_1_FD )
   {
@@ -455,9 +459,9 @@ void __cdecl Pl_R0_Die(cPlayer *pEm)
       0);
     pEma = ChkWaterEffectEnable(&pEm->pos_94) + 3;
     EstSet_0(pEm, 0xFFFFFFFF, 0, 0, 3u, pEma, ESP_CORE_FLAG_NONE, 0, pEm, 0);
-    Body_7E4 = pEm->Body_7E4;
+    Body = pEm->Body_7E4;
     pEm->m_DmgInfo_328.m_Timer_5 |= 0x80u;
-    if ( Body_7E4->m_pHead_24 )
+    if ( Body->m_pHead_24 )
     {
       PartsPtr = cModel::getPartsPtr(pEm, 4);
       SndCall(1u, 0xDu, &PartsPtr->world_70, 0, 0, 0);
@@ -467,13 +471,13 @@ void __cdecl Pl_R0_Die(cPlayer *pEm)
     pEm->r_no_1_FD = 1;
     pEm->m_Work0_428 = 0;
   }
-  v4 = pG;
-  if ( (unsigned __int8)(pG->curPlType_4FC8 - 1) > 1u )
+  game = pG;
+  if ( (uint8_t)(pG->curPlType_4FC8 - 1) > 1u )
   {
     if ( pEm->Motion_1D8.Seq_frame_B8 > 39.700001 && pEm->Motion_1D8.Seq_frame_B8 < 40.299999 )
     {
       VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 3u, 1u);
-      v4 = pG;
+      game = pG;
     }
     if ( pEm->Motion_1D8.Seq_frame_B8 <= 69.699997 || pEm->Motion_1D8.Seq_frame_B8 >= 70.300003 )
       goto LABEL_21;
@@ -483,12 +487,12 @@ void __cdecl Pl_R0_Die(cPlayer *pEm)
     if ( pEm->Motion_1D8.Seq_frame_B8 > 32.700001 && pEm->Motion_1D8.Seq_frame_B8 < 33.299999 )
     {
       VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 3u, 1u);
-      v4 = pG;
+      game = pG;
     }
     if ( pEm->Motion_1D8.Seq_frame_B8 <= 58.70000076293945 || pEm->Motion_1D8.Seq_frame_B8 >= 59.29999923706055 )
       goto LABEL_21;
   }
-  VibSetData((uint32_t)v4->pCore_48 + v4->pCore_48[7], 3u, 1u);
+  VibSetData((uint32_t)game->pCore_48 + game->pCore_48[7], 3u, 1u);
 LABEL_21:
   if ( cModel::motionMove(pEm) )
     pEm->r_no_1_FD = 2;
@@ -499,8 +503,9 @@ LABEL_21:
 // FO: 0x00350E60 | RVA: 0x00351A60 | VA: 0x00751A60 | address: VERIFIED
 // 1.1.0 FO: 0x00351D90 | RVA: 0x00352990 | VA: 0x00752990 | code: same
 // called by: nobody found
+// does: Runs the current damage state from funcTbl_768.
 //======================================================================
-void __cdecl Pl_R0_Damage(cPlayer *pEm)
+void Pl_R0_Damage(cPlayer *pEm)
 {
   funcTbl_768[pEm->r_no_1_FD](pEm);
 }
@@ -511,8 +516,9 @@ void __cdecl Pl_R0_Damage(cPlayer *pEm)
 // 1.1.0 FO: 0x00351DC0 | RVA: 0x003529C0 | VA: 0x007529C0 | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall wrap_cModel_motionSet_351A90(
+void wrap_cModel_motionSet_351A90(
         cModel *this,
         uint16_t *mot,
         uint8_t hokan,
@@ -534,6 +540,4 @@ void dynInit_flt_87A718_plusPi_6FED10()
 {
   flt_87A718 = flt_81B990 + 3.141592741012573;
 }
-// 81B990: using guessed type float flt_81B990;
-// 87A718: using guessed type float flt_87A718;
 

@@ -74,8 +74,8 @@ R120_WORK_mb *g_R120_work; // EXE VA 0x00C79978 (1.1.0: 0x00C7D1F8) LIKELY
 //======================================================================
 void R120Event()
 {
-  Vec ang; // [esp+Ch] [ebp-1Ch] BYREF
-  Vec pos; // [esp+18h] [ebp-10h] BYREF
+  Vec ang;
+  Vec pos;
 
   SceEventStart(0);
   SceSleep(1u);
@@ -116,7 +116,6 @@ void R120Event()
   ang.z = 0.0;
   SceAtExecRoomJump(0x100u, &pos, &ang, 0, 2);
 }
-// CED694: using guessed type int dword_CED694;
 
 //======================================================================
 // EventCarInit
@@ -124,39 +123,39 @@ void R120Event()
 // 1.1.0 FO: 0x004DE0D0 | RVA: 0x004DECD0 | VA: 0x008DECD0 | code: same
 // called by: Evt_R100S40_Func, Evt_R100S40_Func_R122, Evt_R120S00_Func, Evt_R120S01_Func
 //======================================================================
-char __cdecl EventCarInit(Event *a1)
+char EventCarInit(Event *event)
 {
-  cParts *PartsPtr; // eax
-  cParts *v2; // eax
-  cParts *v3; // eax
-  cParts *v4; // eax
-  cParts *v5; // eax
-  cParts *v6; // eax
-  cParts *v7; // eax
-  char result; // al
-  uint32_t pAddr; // [esp+8h] [ebp-4h] BYREF
+  cParts *PartsPtr;
+  cParts *part;
+  cParts *part2;
+  cParts *part3;
+  cParts *part4;
+  cParts *part5;
+  cParts *part6;
+  char result;
+  uint32_t pAddr;
 
-  if ( Event::GetMod(a1, &pAddr, "pl0000", 0, 0) )
+  if ( Event::GetMod(event, &pAddr, "pl0000", 0, 0) )
   {
-    *(_DWORD *)(pAddr + 4) |= 0x100000u;
-    *(_BYTE *)(pAddr + 0x12F) = 1;
+    *(uint32_t *)(pAddr + 4) |= 0x100000u;
+    *(uint8_t *)(pAddr + 0x12F) = 1;
   }
-  if ( Event::GetMod(a1, &pAddr, "pl0700", 0, 0) )
+  if ( Event::GetMod(event, &pAddr, "pl0700", 0, 0) )
   {
-    *(_DWORD *)(pAddr + 4) |= 0x10u;
-    *(_DWORD *)(pAddr + 4) |= 0x4000000u;
-    *(_DWORD *)(pAddr + 4) |= 0x1000000u;
+    *(uint32_t *)(pAddr + 4) |= 0x10u;
+    *(uint32_t *)(pAddr + 4) |= 0x4000000u;
+    *(uint32_t *)(pAddr + 4) |= 0x1000000u;
   }
-  if ( Event::GetMod(a1, &pAddr, "pl0700a", 0, 0) )
+  if ( Event::GetMod(event, &pAddr, "pl0700a", 0, 0) )
   {
-    *(_DWORD *)(pAddr + 4) |= 0x10u;
-    *(_DWORD *)(pAddr + 4) |= 0x4000000u;
-    *(_DWORD *)(pAddr + 4) |= 0x1000000u;
+    *(uint32_t *)(pAddr + 4) |= 0x10u;
+    *(uint32_t *)(pAddr + 4) |= 0x4000000u;
+    *(uint32_t *)(pAddr + 4) |= 0x1000000u;
   }
-  if ( Event::GetMod(a1, &pAddr, "obm1a00", 0, 0) )
+  if ( Event::GetMod(event, &pAddr, "obm1a00", 0, 0) )
   {
-    *(_DWORD *)(pAddr + 4) |= 0x10u;
-    *(_BYTE *)(pAddr + 0x12F) = 4;
+    *(uint32_t *)(pAddr + 4) |= 0x10u;
+    *(uint8_t *)(pAddr + 0x12F) = 4;
     PartsPtr = cModel::getPartsPtr((cModel *)pAddr, 0x12);
     if ( PartsPtr )
     {
@@ -164,86 +163,86 @@ char __cdecl EventCarInit(Event *a1)
       PartsPtr->scale_AC.y = 0.0;
       PartsPtr->scale_AC.z = 0.0;
     }
-    v2 = cModel::getPartsPtr((cModel *)pAddr, 0x13);
-    if ( v2 )
+    part = cModel::getPartsPtr((cModel *)pAddr, 0x13);
+    if ( part )
     {
-      v2->scale_AC.x = 0.0;
-      v2->scale_AC.y = 0.0;
-      v2->scale_AC.z = 0.0;
+      part->scale_AC.x = 0.0;
+      part->scale_AC.y = 0.0;
+      part->scale_AC.z = 0.0;
     }
-    v3 = cModel::getPartsPtr((cModel *)pAddr, 0x14);
-    if ( v3 )
+    part2 = cModel::getPartsPtr((cModel *)pAddr, 0x14);
+    if ( part2 )
     {
-      v3->scale_AC.x = 0.0;
-      v3->scale_AC.y = 0.0;
-      v3->scale_AC.z = 0.0;
+      part2->scale_AC.x = 0.0;
+      part2->scale_AC.y = 0.0;
+      part2->scale_AC.z = 0.0;
     }
-    v4 = cModel::getPartsPtr((cModel *)pAddr, 0x15);
-    if ( v4 )
+    part3 = cModel::getPartsPtr((cModel *)pAddr, 0x15);
+    if ( part3 )
     {
-      v4->scale_AC.x = 0.0;
-      v4->scale_AC.y = 0.0;
-      v4->scale_AC.z = 0.0;
+      part3->scale_AC.x = 0.0;
+      part3->scale_AC.y = 0.0;
+      part3->scale_AC.z = 0.0;
     }
-    v5 = cModel::getPartsPtr((cModel *)pAddr, 0x16);
-    if ( v5 )
+    part4 = cModel::getPartsPtr((cModel *)pAddr, 0x16);
+    if ( part4 )
     {
-      v5->scale_AC.x = 0.0;
-      v5->scale_AC.y = 0.0;
-      v5->scale_AC.z = 0.0;
+      part4->scale_AC.x = 0.0;
+      part4->scale_AC.y = 0.0;
+      part4->scale_AC.z = 0.0;
     }
-    v6 = cModel::getPartsPtr((cModel *)pAddr, 0x17);
-    if ( v6 )
+    part5 = cModel::getPartsPtr((cModel *)pAddr, 0x17);
+    if ( part5 )
     {
-      v6->scale_AC.x = 0.0;
-      v6->scale_AC.y = 0.0;
-      v6->scale_AC.z = 0.0;
+      part5->scale_AC.x = 0.0;
+      part5->scale_AC.y = 0.0;
+      part5->scale_AC.z = 0.0;
     }
-    v7 = cModel::getPartsPtr((cModel *)pAddr, 0xF);
-    if ( v7 )
+    part6 = cModel::getPartsPtr((cModel *)pAddr, 0xF);
+    if ( part6 )
     {
-      v7->scale_AC.x = 0.0;
-      v7->scale_AC.y = 0.0;
-      v7->scale_AC.z = 0.0;
+      part6->scale_AC.x = 0.0;
+      part6->scale_AC.y = 0.0;
+      part6->scale_AC.z = 0.0;
     }
   }
-  if ( Event::GetMod(a1, &pAddr, "obm3000a", 0, 0) )
+  if ( Event::GetMod(event, &pAddr, "obm3000a", 0, 0) )
   {
-    *(_BYTE *)(pAddr + 0x12F) = 1;
-    *(_BYTE *)(pAddr + 0x12C) = 1;
-    *(_BYTE *)(pAddr + 0x1B4) = 2;
+    *(uint8_t *)(pAddr + 0x12F) = 1;
+    *(uint8_t *)(pAddr + 0x12C) = 1;
+    *(uint8_t *)(pAddr + 0x1B4) = 2;
   }
-  if ( Event::GetMod(a1, &pAddr, "obm3000b", 0, 0) )
+  if ( Event::GetMod(event, &pAddr, "obm3000b", 0, 0) )
   {
-    *(_BYTE *)(pAddr + 0x12F) = 1;
-    *(_BYTE *)(pAddr + 0x12C) = 1;
-    *(_BYTE *)(pAddr + 0x1B4) = 2;
+    *(uint8_t *)(pAddr + 0x12F) = 1;
+    *(uint8_t *)(pAddr + 0x12C) = 1;
+    *(uint8_t *)(pAddr + 0x1B4) = 2;
   }
-  if ( Event::GetMod(a1, &pAddr, "obm3000c", 0, 0) )
+  if ( Event::GetMod(event, &pAddr, "obm3000c", 0, 0) )
   {
-    *(_BYTE *)(pAddr + 0x12F) = 1;
-    *(_BYTE *)(pAddr + 0x12C) = 1;
-    *(_BYTE *)(pAddr + 0x1B4) = 2;
+    *(uint8_t *)(pAddr + 0x12F) = 1;
+    *(uint8_t *)(pAddr + 0x12C) = 1;
+    *(uint8_t *)(pAddr + 0x1B4) = 2;
   }
-  if ( Event::GetMod(a1, &pAddr, "obm3000d", 0, 0) )
+  if ( Event::GetMod(event, &pAddr, "obm3000d", 0, 0) )
   {
-    *(_BYTE *)(pAddr + 0x12F) = 1;
-    *(_BYTE *)(pAddr + 0x12C) = 1;
-    *(_BYTE *)(pAddr + 0x1B4) = 2;
+    *(uint8_t *)(pAddr + 0x12F) = 1;
+    *(uint8_t *)(pAddr + 0x12C) = 1;
+    *(uint8_t *)(pAddr + 0x1B4) = 2;
   }
-  if ( Event::GetMod(a1, &pAddr, "obm3000e", 0, 0) )
+  if ( Event::GetMod(event, &pAddr, "obm3000e", 0, 0) )
   {
-    *(_BYTE *)(pAddr + 0x12F) = 1;
-    *(_BYTE *)(pAddr + 0x12C) = 1;
-    *(_BYTE *)(pAddr + 0x1B4) = 2;
+    *(uint8_t *)(pAddr + 0x12F) = 1;
+    *(uint8_t *)(pAddr + 0x12C) = 1;
+    *(uint8_t *)(pAddr + 0x1B4) = 2;
   }
-  result = Event::GetMod(a1, &pAddr, "obm3000f", 0, 0);
+  result = Event::GetMod(event, &pAddr, "obm3000f", 0, 0);
   if ( result == 1 )
   {
     result = pAddr;
-    *(_BYTE *)(pAddr + 0x12F) = 1;
-    *(_BYTE *)(pAddr + 0x12C) = 1;
-    *(_BYTE *)(pAddr + 0x1B4) = 2;
+    *(uint8_t *)(pAddr + 0x12F) = 1;
+    *(uint8_t *)(pAddr + 0x12C) = 1;
+    *(uint8_t *)(pAddr + 0x1B4) = 2;
   }
   return result;
 }
@@ -253,20 +252,21 @@ char __cdecl EventCarInit(Event *a1)
 // FO: 0x004DD220 | RVA: 0x004DDE20 | VA: 0x008DDE20 | address: VERIFIED
 // 1.1.0 FO: 0x004DE490 | RVA: 0x004DF090 | VA: 0x008DF090 | code: same
 // called by: Evt_R120S00_Func, Evt_R120S01_Func
+// call: char __usercall EvtTexRenderCamTrans@<al>(cModel *a1@<ecx>, Event *a2@<esi>)
 //======================================================================
-char __usercall EvtTexRenderCamTrans@<al>(cModel *a1@<ecx>, Event *a2@<esi>)
+char EvtTexRenderCamTrans(cModel *model, Event *event)
 {
-  char result; // al
-  cModel *pMod; // [esp+0h] [ebp-4h] BYREF
+  char result;
+  cModel *pMod;
 
-  pMod = a1;
-  if ( Event::GetMod(a2, (uint32_t *)&pMod, "obm3010f", 0, 0) )
+  pMod = model;
+  if ( Event::GetMod(event, (uint32_t *)&pMod, "obm3010f", 0, 0) )
   {
     pMod->be_flag_4 |= 2u;
     TexRenderModAddOtMirror(0x10, pMod);
     pMod->be_flag_4 &= ~2u;
   }
-  result = Event::GetMod(a2, (uint32_t *)&pMod, "pl0010", 0, 0);
+  result = Event::GetMod(event, (uint32_t *)&pMod, "pl0010", 0, 0);
   if ( result == 1 )
   {
     pMod->be_flag_4 |= 2u;
@@ -283,35 +283,35 @@ char __usercall EvtTexRenderCamTrans@<al>(cModel *a1@<ecx>, Event *a2@<esi>)
 // 1.1.0 FO: 0x004DE520 | RVA: 0x004DF120 | VA: 0x008DF120 | code: same
 // address taken by: R120Init
 //======================================================================
-void __cdecl Evt_R120S00_Func(Event *pEvent)
+void Evt_R120S00_Func(Event *pEvent)
 {
-  cModel *v1; // ecx
-  Event *v2; // esi
-  int i; // esi
-  int j; // esi
-  int k; // esi
-  int m; // esi
-  int n; // esi
-  int ii; // esi
-  cLight *KindLight; // eax
-  cLight *v10; // edi
-  int NowCut_A0; // eax
-  int v12; // eax
-  int v13; // eax
-  int v14; // eax
-  bool Mod; // al
-  int jj; // esi
-  int kk; // esi
-  int mm; // esi
-  int nn; // esi
-  int i1; // esi
-  int i2; // esi
-  uint32_t pAddr; // [esp+4h] [ebp-4h] BYREF
+  cModel *model;
+  Event *event;
+  int i;
+  int j;
+  int k;
+  int m;
+  int n;
+  int ii;
+  cLight *KindLight;
+  cLight *light;
+  int NowCut;
+  int v12;
+  int NowCut2;
+  int v14;
+  bool Mod;
+  int jj;
+  int kk;
+  int mm;
+  int nn;
+  int i1;
+  int i2;
+  uint32_t pAddr;
 
-  v2 = pEvent;
+  event = pEvent;
   switch ( pEvent->FuncType_F0 )
   {
-    case 0u:
+    case 0:
       for ( i = 0x1C; i <= 0x1F; ++i )
         SmdSetTrans(i, 0);
       for ( j = 0x25; j <= 0x29; ++j )
@@ -326,50 +326,50 @@ void __cdecl Evt_R120S00_Func(Event *pEvent)
         SmdSetTrans(ii, 0);
       IDSystem::dispSw(&IdSys, IDC_LIFE_METER, 0);
       return;
-    case 1u:
+    case 1:
       if ( pEvent->NowCut_A0 == 1 || pEvent->NowCut_A0 == 8 )
       {
         pAddr = LODWORD(pEvent->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pAddr, 0) )
         {
-          if ( Event::GetMod(v2, &pAddr, "obm3000c", 0, 0) )
+          if ( Event::GetMod(event, &pAddr, "obm3000c", 0, 0) )
           {
             KindLight = cLightMgr::getKindLight(&LightMgr, 1u);
-            v10 = KindLight;
+            light = KindLight;
             if ( KindLight )
             {
               cLight::setParent(KindLight, (cModel *)pAddr);
-              cLight::setTrans(v10, 1);
+              cLight::setTrans(light, 1);
             }
           }
         }
       }
-      if ( !v2->NowCut_A0 )
-        EvtTexRenderCamTrans(v1, v2);
-      NowCut_A0 = v2->NowCut_A0;
-      if ( NowCut_A0 )
+      if ( !event->NowCut_A0 )
+        EvtTexRenderCamTrans(model, event);
+      NowCut = event->NowCut_A0;
+      if ( NowCut )
       {
-        v12 = NowCut_A0 - 1;
+        v12 = NowCut - 1;
         if ( v12 )
         {
           if ( v12 == 7 )
           {
-            pAddr = LODWORD(v2->NowFrame_98);
+            pAddr = LODWORD(event->NowFrame_98);
             if ( FixedFrame::operator==((float *)&pAddr, 0x32) )
               j_j_FadeSet(2, 0x3Cu, 0);
           }
         }
         else
         {
-          pAddr = LODWORD(v2->NowFrame_98);
+          pAddr = LODWORD(event->NowFrame_98);
           if ( FixedFrame::operator==((float *)&pAddr, 0) )
           {
-            if ( Event::GetMod(v2, (uint32_t *)&pEvent, "pl0010", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "pl0010", 0, 0) )
             {
               pEvent->be_flag_4 &= ~0x20u;
               pEvent->be_flag_4 &= ~2u;
             }
-            if ( Event::GetMod(v2, (uint32_t *)&pEvent, "obm3010f", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "obm3010f", 0, 0) )
             {
               pEvent->be_flag_4 &= ~0x20u;
               pEvent->be_flag_4 &= ~2u;
@@ -379,54 +379,54 @@ void __cdecl Evt_R120S00_Func(Event *pEvent)
       }
       else
       {
-        pAddr = LODWORD(v2->NowFrame_98);
+        pAddr = LODWORD(event->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pAddr, 0) )
         {
           j_j_FadeSet(2, 0, 0);
-          if ( Event::GetMod(v2, (uint32_t *)&pEvent, "pl0010", 0, 0) )
+          if ( Event::GetMod(event, (uint32_t *)&pEvent, "pl0010", 0, 0) )
           {
             pEvent->be_flag_4 |= 0x100000u;
             pEvent[1].Name_18[7] = 4;
             Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
             LOBYTE(pEvent[1].MaxCut_A4) = 0x20;
           }
-          if ( Event::GetMod(v2, (uint32_t *)&pEvent, "obm3010f", 0, 0) )
+          if ( Event::GetMod(event, (uint32_t *)&pEvent, "obm3010f", 0, 0) )
           {
             pEvent[1].Name_18[7] = 1;
             pEvent[1].Name_18[4] = 1;
             Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
           }
-          EventCarInit(v2);
-          if ( Event::GetMod(v2, (uint32_t *)&pEvent, "pl0010", 0, 0) )
+          EventCarInit(event);
+          if ( Event::GetMod(event, (uint32_t *)&pEvent, "pl0010", 0, 0) )
             pEvent->be_flag_4 |= 2u;
-          if ( Event::GetMod(v2, (uint32_t *)&pEvent, "obm3010f", 0, 0) )
+          if ( Event::GetMod(event, (uint32_t *)&pEvent, "obm3010f", 0, 0) )
             pEvent->be_flag_4 |= 2u;
-          if ( Event::GetMod(v2, (uint32_t *)&pEvent, "obm1a00", 0, 0) )
+          if ( Event::GetMod(event, (uint32_t *)&pEvent, "obm1a00", 0, 0) )
           {
             pEvent->be_flag_4 &= ~0x10u;
             pEvent->be_flag_4 |= 0x80u;
           }
         }
-        pAddr = LODWORD(v2->NowFrame_98);
+        pAddr = LODWORD(event->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pAddr, 0x78) )
           FadeSet_0(2, 0x3Cu, 0);
       }
-      v13 = v2->NowCut_A0;
-      if ( v13 )
+      NowCut2 = event->NowCut_A0;
+      if ( NowCut2 )
       {
-        v14 = v13 - 2;
+        v14 = NowCut2 - 2;
         if ( v14 && v14 != 4 )
         {
-          pAddr = LODWORD(v2->NowFrame_98);
+          pAddr = LODWORD(event->NowFrame_98);
           if ( FixedFrame::operator==((float *)&pAddr, 0) )
           {
-            if ( Event::GetMod(v2, (uint32_t *)&pEvent, "obm3000a", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "obm3000a", 0, 0) )
             {
               Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
               pEvent->be_flag_4 |= 2u;
               pEvent->be_flag_4 |= 0x20u;
             }
-            if ( Event::GetMod(v2, (uint32_t *)&pEvent, "obm3000f", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "obm3000f", 0, 0) )
             {
               Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
               pEvent->be_flag_4 |= 2u;
@@ -435,18 +435,18 @@ void __cdecl Evt_R120S00_Func(Event *pEvent)
           }
           return;
         }
-        pAddr = LODWORD(v2->NowFrame_98);
+        pAddr = LODWORD(event->NowFrame_98);
         if ( !FixedFrame::operator==((float *)&pAddr, 0) )
           return;
-        Mod = Event::GetMod(v2, (uint32_t *)&pEvent, "obm3000a", 0, 0);
+        Mod = Event::GetMod(event, (uint32_t *)&pEvent, "obm3000a", 0, 0);
       }
       else
       {
-        pAddr = LODWORD(v2->NowFrame_98);
+        pAddr = LODWORD(event->NowFrame_98);
         if ( !FixedFrame::operator==((float *)&pAddr, 0) )
           return;
         Flags_DISP_SetBit(DPF_SCR_IDX);
-        Mod = Event::GetMod(v2, (uint32_t *)&pEvent, "obm3000f", 0, 0);
+        Mod = Event::GetMod(event, (uint32_t *)&pEvent, "obm3000f", 0, 0);
       }
       if ( Mod )
       {
@@ -454,7 +454,7 @@ void __cdecl Evt_R120S00_Func(Event *pEvent)
         pEvent->be_flag_4 &= ~2u;
       }
       return;
-    case 2u:
+    case 2:
       for ( jj = 0x1C; jj <= 0x1F; ++jj )
         SmdSetTrans(jj, 1);
       for ( kk = 0x25; kk <= 0x29; ++kk )
@@ -469,7 +469,7 @@ void __cdecl Evt_R120S00_Func(Event *pEvent)
         SmdSetTrans(i2, 1);
       pG->Flags_DISP_0_58 &= ~DPF_SCR;
       return;
-    case 3u:
+    case 3:
       pG->Flags_SCENARIO_1_52D0[0] |= SCF_R120_EVENT_CANCEL;
       return;
     default:
@@ -484,30 +484,30 @@ void __cdecl Evt_R120S00_Func(Event *pEvent)
 // 1.1.0 FO: 0x004DEB70 | RVA: 0x004DF770 | VA: 0x008DF770 | code: same
 // address taken by: R120Init
 //======================================================================
-void __cdecl Evt_R120S01_Func(Event *pEvent)
+void Evt_R120S01_Func(Event *pEvent)
 {
-  Event *v1; // esi
-  int i; // esi
-  int j; // esi
-  int k; // esi
-  int m; // esi
-  int n; // esi
-  int ii; // esi
-  int jj; // esi
-  int v9; // eax
-  cModel *v10; // ecx
-  int kk; // esi
-  int mm; // esi
-  int nn; // esi
-  int i1; // esi
-  int i2; // esi
-  int i3; // esi
-  float NowFrame_98; // [esp+4h] [ebp-4h] BYREF
+  Event *event;
+  int i;
+  int j;
+  int k;
+  int m;
+  int n;
+  int ii;
+  int jj;
+  int v9;
+  cModel *model;
+  int kk;
+  int mm;
+  int nn;
+  int i1;
+  int i2;
+  int i3;
+  float NowFrame;
 
-  v1 = pEvent;
+  event = pEvent;
   switch ( pEvent->FuncType_F0 )
   {
-    case 0u:
+    case 0:
       for ( i = 0x1C; i <= 0x1F; ++i )
         SmdSetTrans(i, 0);
       for ( j = 0x25; j <= 0x29; ++j )
@@ -523,45 +523,45 @@ void __cdecl Evt_R120S01_Func(Event *pEvent)
       for ( jj = 0x17; jj <= 0x1A; ++jj )
         SmdSetTrans(jj, 0);
       return;
-    case 1u:
+    case 1:
       if ( pEvent->NowCut_A0 == 3 )
       {
-        NowFrame_98 = pEvent->NowFrame_98;
-        if ( !FixedFrame::operator==(&NowFrame_98, 0) )
+        NowFrame = pEvent->NowFrame_98;
+        if ( !FixedFrame::operator==(&NowFrame, 0) )
           goto LABEL_46;
-        if ( Event::GetMod(v1, (uint32_t *)&pEvent, "obm3000a", 0, 0) )
+        if ( Event::GetMod(event, (uint32_t *)&pEvent, "obm3000a", 0, 0) )
         {
           Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
           pEvent->be_flag_4 &= ~2u;
         }
-        if ( !Event::GetMod(v1, (uint32_t *)&pEvent, "obm3000e", 0, 0) )
+        if ( !Event::GetMod(event, (uint32_t *)&pEvent, "obm3000e", 0, 0) )
           goto LABEL_46;
         goto LABEL_45;
       }
       v9 = pEvent->NowCut_A0 - 5;
       if ( pEvent->NowCut_A0 != 5 )
       {
-        NowFrame_98 = pEvent->NowFrame_98;
+        NowFrame = pEvent->NowFrame_98;
         if ( v9 != 9 )
         {
-          if ( FixedFrame::operator==(&NowFrame_98, 0) )
+          if ( FixedFrame::operator==(&NowFrame, 0) )
           {
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "obm3000a", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "obm3000a", 0, 0) )
             {
               Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
               pEvent->be_flag_4 |= 2u;
             }
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "obm3000b", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "obm3000b", 0, 0) )
             {
               Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
               pEvent->be_flag_4 |= 2u;
             }
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "obm3000e", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "obm3000e", 0, 0) )
             {
               Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
               pEvent->be_flag_4 |= 2u;
             }
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "obm3000f", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "obm3000f", 0, 0) )
             {
               Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
               pEvent->be_flag_4 |= 2u;
@@ -569,121 +569,121 @@ void __cdecl Evt_R120S01_Func(Event *pEvent)
           }
           goto LABEL_46;
         }
-        if ( !FixedFrame::operator==(&NowFrame_98, 0) )
+        if ( !FixedFrame::operator==(&NowFrame, 0) )
           goto LABEL_46;
-        if ( Event::GetMod(v1, (uint32_t *)&pEvent, "obm3000a", 0, 0) )
+        if ( Event::GetMod(event, (uint32_t *)&pEvent, "obm3000a", 0, 0) )
         {
           Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
           pEvent->be_flag_4 &= ~2u;
         }
-        if ( Event::GetMod(v1, (uint32_t *)&pEvent, "obm3000b", 0, 0) )
+        if ( Event::GetMod(event, (uint32_t *)&pEvent, "obm3000b", 0, 0) )
         {
           Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
           pEvent->be_flag_4 &= ~2u;
         }
-        if ( Event::GetMod(v1, (uint32_t *)&pEvent, "obm3000e", 0, 0) )
+        if ( Event::GetMod(event, (uint32_t *)&pEvent, "obm3000e", 0, 0) )
         {
           Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
           pEvent->be_flag_4 &= ~2u;
         }
-        if ( !Event::GetMod(v1, (uint32_t *)&pEvent, "obm3000f", 0, 0) )
+        if ( !Event::GetMod(event, (uint32_t *)&pEvent, "obm3000f", 0, 0) )
           goto LABEL_46;
 LABEL_45:
         Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
         pEvent->be_flag_4 &= ~2u;
         goto LABEL_46;
       }
-      NowFrame_98 = pEvent->NowFrame_98;
-      if ( FixedFrame::operator==(&NowFrame_98, 0) && Event::GetMod(v1, (uint32_t *)&pEvent, "obm3000f", 0, 0) )
+      NowFrame = pEvent->NowFrame_98;
+      if ( FixedFrame::operator==(&NowFrame, 0) && Event::GetMod(event, (uint32_t *)&pEvent, "obm3000f", 0, 0) )
         goto LABEL_45;
 LABEL_46:
-      switch ( v1->NowCut_A0 )
+      switch ( event->NowCut_A0 )
       {
         case 0:
-          NowFrame_98 = v1->NowFrame_98;
-          if ( FixedFrame::operator==(&NowFrame_98, 0) )
+          NowFrame = event->NowFrame_98;
+          if ( FixedFrame::operator==(&NowFrame, 0) )
           {
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0010", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "pl0010", 0, 0) )
             {
               pEvent->be_flag_4 |= 0x100000u;
               pEvent[1].Name_18[7] = 4;
               Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
               LOBYTE(pEvent[1].MaxCut_A4) = 0x20;
             }
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "obm3010f", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "obm3010f", 0, 0) )
             {
               pEvent[1].Name_18[7] = 1;
               pEvent[1].Name_18[4] = 1;
               Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
             }
-            EventCarInit(v1);
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0010", 0, 0) )
+            EventCarInit(event);
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "pl0010", 0, 0) )
             {
               Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
               pEvent->be_flag_4 &= ~2u;
             }
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "obm3010f", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "obm3010f", 0, 0) )
             {
               Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
               pEvent->be_flag_4 &= ~2u;
             }
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evm0000", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "evm0000", 0, 0) )
               LOBYTE(pEvent[1].MaxCut_A4) = 0x20;
             FadeSet_0(2, 0x96u, 0);
           }
           break;
         case 2:
-          NowFrame_98 = v1->NowFrame_98;
-          if ( FixedFrame::operator==(&NowFrame_98, 0) )
+          NowFrame = event->NowFrame_98;
+          if ( FixedFrame::operator==(&NowFrame, 0) )
           {
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0010", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "pl0010", 0, 0) )
             {
               Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
               pEvent->be_flag_4 |= 2u;
             }
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "obm3010f", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "obm3010f", 0, 0) )
             {
               Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
               pEvent->be_flag_4 |= 2u;
             }
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "obm3000f", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "obm3000f", 0, 0) )
               goto LABEL_65;
           }
           break;
         case 3:
-          NowFrame_98 = v1->NowFrame_98;
-          if ( FixedFrame::operator==(&NowFrame_98, 0) )
+          NowFrame = event->NowFrame_98;
+          if ( FixedFrame::operator==(&NowFrame, 0) )
           {
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0010", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "pl0010", 0, 0) )
             {
               Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
               pEvent->be_flag_4 &= ~2u;
             }
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "obm3010f", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "obm3010f", 0, 0) )
             {
               Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
               pEvent->be_flag_4 &= ~2u;
             }
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "obm3000f", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "obm3000f", 0, 0) )
               goto LABEL_72;
           }
           break;
         case 6:
-          NowFrame_98 = v1->NowFrame_98;
-          if ( FixedFrame::operator==(&NowFrame_98, 0) )
+          NowFrame = event->NowFrame_98;
+          if ( FixedFrame::operator==(&NowFrame, 0) )
           {
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0010", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "pl0010", 0, 0) )
             {
               Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
               pEvent->be_flag_4 |= 2u;
             }
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "obm3010f", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "obm3010f", 0, 0) )
             {
               Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
               pEvent->be_flag_4 |= 2u;
               pEvent[1].ModTbl_48.entries_4[2].name_0[0x17] = 0xC0;
             }
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "obm3000f", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "obm3000f", 0, 0) )
             {
 LABEL_65:
               Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
@@ -692,21 +692,21 @@ LABEL_65:
           }
           break;
         case 7:
-          NowFrame_98 = v1->NowFrame_98;
-          if ( FixedFrame::operator==(&NowFrame_98, 0) )
+          NowFrame = event->NowFrame_98;
+          if ( FixedFrame::operator==(&NowFrame, 0) )
           {
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0010", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "pl0010", 0, 0) )
             {
               Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
               pEvent->be_flag_4 &= ~2u;
             }
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "obm3010f", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "obm3010f", 0, 0) )
             {
               Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
               pEvent->be_flag_4 &= ~2u;
               pEvent[1].ModTbl_48.entries_4[2].name_0[0x17] = 0xFF;
             }
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "obm3000f", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "obm3000f", 0, 0) )
             {
 LABEL_72:
               Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
@@ -715,17 +715,17 @@ LABEL_72:
           }
           break;
         case 0xE:
-          NowFrame_98 = v1->NowFrame_98;
-          if ( FixedFrame::operator==(&NowFrame_98, 0x172) )
+          NowFrame = event->NowFrame_98;
+          if ( FixedFrame::operator==(&NowFrame, 0x172) )
             j_j_FadeSet(2, 0xD7u, 0);
           break;
         default:
           break;
       }
-      if ( v1->NowCut_A0 == 2 || v1->NowCut_A0 == 6 )
-        EvtTexRenderCamTrans(v10, v1);
+      if ( event->NowCut_A0 == 2 || event->NowCut_A0 == 6 )
+        EvtTexRenderCamTrans(model, event);
       return;
-    case 2u:
+    case 2:
       for ( kk = 0x1C; kk <= 0x1F; ++kk )
         SmdSetTrans(kk, 1);
       for ( mm = 0x25; mm <= 0x29; ++mm )
@@ -741,7 +741,7 @@ LABEL_72:
       pG->Flags_DISP_0_58 &= ~DPF_SCR;
       pG->Flags_SYSTEM_0_54 |= SYS_SCREEN_STOP;
       return;
-    case 3u:
+    case 3:
       pG->Flags_SCENARIO_1_52D0[0] |= SCF_R120_EVENT_CANCEL;
       return;
     default:
@@ -756,7 +756,7 @@ LABEL_72:
 // 1.1.0 FO: 0x004DF600 | RVA: 0x004E0200 | VA: 0x008E0200 | code: same
 // address taken by: prologSt1
 //======================================================================
-void __cdecl R120Init()
+void R120Init()
 {
   g_R120_work = (R120_WORK_mb *)mem_calloc(0x408u, 0, 0, 1, 0xDu);
   EventMgr::SetFunc(&EvtMgr, "evt_r120s00_func", Evt_R120S00_Func);
@@ -770,10 +770,11 @@ void __cdecl R120Init()
 // FO: 0x004DE420 | RVA: 0x004DF020 | VA: 0x008DF020 | address: VERIFIED
 // 1.1.0 FO: 0x004DF690 | RVA: 0x004E0290 | VA: 0x008E0290 | code: same
 // called by: nobody found
+// call: int __usercall st1_set@<eax>(int a1@<eax>, void (__stdcall *a2)()@<ecx>, void (__stdcall *a3)())
 //======================================================================
-int __usercall st1_set@<eax>(int a1@<eax>, void (__stdcall *a2)()@<ecx>, void (__stdcall *a3)())
+int st1_set(int a1, void (*a2)(), void (*a3)())
 {
-  int result; // eax
+  int result;
 
   result = a1;
   St1_data_tbl[result].pInit_4 = a2;
@@ -787,7 +788,7 @@ int __usercall st1_set@<eax>(int a1@<eax>, void (__stdcall *a2)()@<ecx>, void (_
 // 1.1.0 FO: 0x004DF6C0 | RVA: 0x004E02C0 | VA: 0x008E02C0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl prologSt1()
+void prologSt1()
 {
   St1_data_tbl[0].pInit_4 = R100Init;
   St1_data_tbl[0].pMain_8 = R100Main;

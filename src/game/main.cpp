@@ -44,7 +44,7 @@ StopWatch g_CommonStopWatch; // idb | EXE VA 0x01210BF8 (1.1.0: 0x01214478) LIKE
 // 1.1.0 FO: 0x00251590 | RVA: 0x00252190 | VA: 0x00652190 | code: same
 // called by: cSofdec::DispReset, tvModePC_Startup_maybe
 //======================================================================
-void __cdecl SetSystemVcnt(int v_cnt)
+void SetSystemVcnt(int v_cnt)
 {
   system_vcnt = v_cnt;
   if ( v_cnt <= 0 )
@@ -57,7 +57,7 @@ void __cdecl SetSystemVcnt(int v_cnt)
 // 1.1.0 FO: 0x002515B0 | RVA: 0x002521B0 | VA: 0x006521B0 | code: same
 // called by: GXCopyDisp_Impl, PadRead, cDvd::ErrCheck, cSofdec::initSync
 //======================================================================
-int __cdecl GetSystemVcnt()
+int GetSystemVcnt()
 {
   return system_vcnt;
 }
@@ -73,7 +73,6 @@ int SetSoftResetEnable()
   g_SoftResetEnable = 1;
   return nullfunc_51();
 }
-// 863A54: using guessed type char g_SoftResetEnable;
 
 //======================================================================
 // GetSoftResetEnable
@@ -85,7 +84,6 @@ char GetSoftResetEnable()
 {
   return g_SoftResetEnable;
 }
-// 863A54: using guessed type char g_SoftResetEnable;
 
 //======================================================================
 // setLanguage
@@ -93,7 +91,7 @@ char GetSoftResetEnable()
 // 1.1.0 FO: 0x00251600 | RVA: 0x00252200 | VA: 0x00652200 | code: changed
 // called by: systemStartInit
 //======================================================================
-void __cdecl setLanguage()
+void setLanguage()
 {
   pSys->eff_country_9 = 2;
   switch ( GameLangId() )
@@ -131,7 +129,7 @@ void __cdecl setLanguage()
 //======================================================================
 uint32_t NowLoadingCreate()
 {
-  uint32_t result; // eax
+  uint32_t result;
 
   g_IsNowLoading = 0;
   g_NowLoadingTextures[0].texturePtr_0 = 0;
@@ -158,10 +156,6 @@ uint32_t NowLoadingCreate()
     g_IsNotLoading = 1;
   return result;
 }
-// 85A673: using guessed type char g_IsNowLoading;
-// 8639C8: using guessed type float flt_8639C8;
-// 863A38: using guessed type int dword_863A38;
-// 863A66: using guessed type char g_IsNotLoading;
 
 //======================================================================
 // NowLoadingRelease_maybe
@@ -174,7 +168,6 @@ void NowLoadingRelease_maybe()
   g_IsNotLoading = 0;
   D3DTextureReleaseSet(6, g_NowLoadingTextures);
 }
-// 863A66: using guessed type char g_IsNotLoading;
 
 //======================================================================
 // NowLoadingOn
@@ -182,13 +175,13 @@ void NowLoadingRelease_maybe()
 // 1.1.0 FO: 0x00251790 | RVA: 0x00252390 | VA: 0x00652390 | code: same
 // called by: AdasReport::move, R120Event, SceMissionEnd, Title_task, gameDiedemo, gameDoordemo, gameStageInit, retry_load_menu (+3 more)
 //======================================================================
-char __cdecl NowLoadingOn(int a1, char a2)
+char NowLoadingOn(int a1, char a2)
 {
-  DWORD v2; // eax
+  DWORD oSGetTickRet;
 
   if ( !g_IsNotLoading || g_IsNowLoading )
   {
-    LOBYTE(v2) = a2;
+    LOBYTE(oSGetTickRet) = a2;
     if ( a2 && !g_IsNoLoading )
       g_IsNoLoading = a2;
   }
@@ -196,23 +189,15 @@ char __cdecl NowLoadingOn(int a1, char a2)
   {
     g_IsNoLoading = a2;
     dword_85A67C = a1;
-    v2 = OSGetTick();
+    oSGetTickRet = OSGetTick();
     flt_863A34 = 0.0;
-    g_NowLoadingStartTick = v2;
+    g_NowLoadingStartTick = oSGetTickRet;
     byte_862FD4 = 0;
     byte_85A671 = 0;
     g_IsNowLoading = 1;
   }
-  return v2;
+  return oSGetTickRet;
 }
-// 85A5B8: using guessed type int g_NowLoadingStartTick;
-// 85A671: using guessed type char byte_85A671;
-// 85A672: using guessed type char g_IsNoLoading;
-// 85A673: using guessed type char g_IsNowLoading;
-// 85A67C: using guessed type int dword_85A67C;
-// 862FD4: using guessed type char byte_862FD4;
-// 863A34: using guessed type float flt_863A34;
-// 863A66: using guessed type char g_IsNotLoading;
 
 //======================================================================
 // NowLoadingOff
@@ -224,7 +209,6 @@ void NowLoadingOff()
 {
   g_IsNowLoading = 0;
 }
-// 85A673: using guessed type char g_IsNowLoading;
 
 //======================================================================
 // NowLoadingTrans
@@ -234,16 +218,16 @@ void NowLoadingOff()
 //======================================================================
 void NowLoadingTrans()
 {
-  int State; // eax
-  double v1; // st7
-  char v2; // bl
-  DWORD v3; // ecx
-  double v4; // st7
-  unsigned __int8 v5; // al
-  D3DTextureLoadData_mb *v6; // ecx
-  double textureHeight_8; // st6
-  float v8; // [esp+0h] [ebp-8h]
-  float v9; // [esp+4h] [ebp-4h]
+  int State;
+  double v1;
+  char v2;
+  DWORD oSGetTickRet;
+  double v4;
+  uint8_t v5;
+  D3DTextureLoadData_mb *v6;
+  double textureHeight;
+  float v8;
+  float v9;
 
   if ( g_IsNowLoading )
   {
@@ -268,8 +252,8 @@ void NowLoadingTrans()
         v2 = (int)((v1 - 0.5 + v1 - 0.5) * 128.0) + 0x7F;
       else
         v2 = 0xFF - (int)((v1 + v1) * 128.0);
-      v3 = OSGetTick();
-      v8 = (double)(v3 - g_NowLoadingStartTick) / 1000.0;
+      oSGetTickRet = OSGetTick();
+      v8 = (double)(oSGetTickRet - g_NowLoadingStartTick) / 1000.0;
       v4 = 0.06666667;
       if ( v8 < 0.06666667 )
         v4 = v8;
@@ -277,23 +261,23 @@ void NowLoadingTrans()
       flt_863A34 = v9 + flt_863A34;
       if ( flt_863A34 >= 1.0 )
         flt_863A34 = flt_863A34 - 1.0;
-      g_NowLoadingStartTick = v3;
+      g_NowLoadingStartTick = oSGetTickRet;
       v5 = 0;
       switch ( pSys->language_8 )
       {
-        case 0u:
+        case 0:
           v5 = 4;
           break;
-        case 3u:
+        case 3:
           v5 = 2;
           break;
-        case 4u:
+        case 4:
           v5 = 1;
           break;
-        case 5u:
+        case 5:
           v5 = 5;
           break;
-        case 8u:
+        case 8:
           v5 = 3;
           break;
         default:
@@ -303,10 +287,10 @@ void NowLoadingTrans()
       dword_863A38 = (int)v6;
       dword_8639F8 = v5 + 0x6D;
       flt_8639C8 = 1184.0 - (double)v6->textureWidth_4;
-      textureHeight_8 = (double)v6->textureHeight_8;
+      textureHeight = (double)v6->textureHeight_8;
       word_8639ED = 0xFFFF;
       byte_8639EC = 0xFF;
-      flt_8639CC = 666.0 - textureHeight_8;
+      flt_8639CC = 666.0 - textureHeight;
       byte_8639EF = v2;
       flt_8639D8 = 0.0;
       flt_8639D4 = 0.0;
@@ -317,24 +301,6 @@ void NowLoadingTrans()
     }
   }
 }
-// 85A5B8: using guessed type int g_NowLoadingStartTick;
-// 85A671: using guessed type char byte_85A671;
-// 85A672: using guessed type char g_IsNoLoading;
-// 85A673: using guessed type char g_IsNowLoading;
-// 85A67C: using guessed type int dword_85A67C;
-// 862FD4: using guessed type char byte_862FD4;
-// 8639C8: using guessed type float flt_8639C8;
-// 8639CC: using guessed type float flt_8639CC;
-// 8639D4: using guessed type float flt_8639D4;
-// 8639D8: using guessed type float flt_8639D8;
-// 8639DC: using guessed type float flt_8639DC;
-// 8639E0: using guessed type float flt_8639E0;
-// 8639EC: using guessed type char byte_8639EC;
-// 8639ED: using guessed type __int16 word_8639ED;
-// 8639EF: using guessed type char byte_8639EF;
-// 8639F8: using guessed type int dword_8639F8;
-// 863A34: using guessed type float flt_863A34;
-// 863A38: using guessed type int dword_863A38;
 
 //======================================================================
 // NowLoadingDisp_Maybe
@@ -342,7 +308,7 @@ void NowLoadingTrans()
 // 1.1.0 FO: 0x00251AF0 | RVA: 0x002526F0 | VA: 0x006526F0 | code: same
 // called by: D3D_Shader6D, D3D_Shader6E, D3D_Shader6F, D3D_Shader70, D3D_Shader71, D3D_Shader72
 //======================================================================
-LPDIRECT3DTEXTURE9 __cdecl NowLoadingDisp_Maybe(int a1)
+LPDIRECT3DTEXTURE9 NowLoadingDisp_Maybe(int a1)
 {
   return g_NowLoadingTextures[a1].texturePtr_0;
 }
@@ -352,8 +318,9 @@ LPDIRECT3DTEXTURE9 __cdecl NowLoadingDisp_Maybe(int a1)
 // FO: 0x002519B0 | RVA: 0x002525B0 | VA: 0x006525B0 | address: VERIFIED
 // 1.1.0 FO: 0x00251B20 | RVA: 0x00252720 | VA: 0x00652720 | code: same
 // address taken by: CreateMainLoopThread
+// call: __stdcall
 //======================================================================
-DWORD __stdcall StartAddress(LPVOID lpThreadParameter)
+DWORD StartAddress(LPVOID lpThreadParameter)
 {
   return 0;
 }
@@ -390,8 +357,9 @@ void __noreturn CreateMainLoopThread()
 // 1.1.0 FO: 0x00251B90 | RVA: 0x00252790 | VA: 0x00652790 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-bool __thiscall iterator_eq_252620(_DWORD *this, _DWORD *a2)
+bool iterator_eq_252620(uint32_t *this, uint32_t *a2)
 {
   return *this == *a2;
 }
@@ -402,10 +370,11 @@ bool __thiscall iterator_eq_252620(_DWORD *this, _DWORD *a2)
 // 1.1.0 FO: 0x00251C00 | RVA: 0x00252800 | VA: 0x00652800 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall field_get_0_252690(void *this)
+int field_get_0_252690(void *this)
 {
-  return *(_DWORD *)this;
+  return *(uint32_t *)this;
 }
 
 //======================================================================
@@ -414,8 +383,9 @@ int __thiscall field_get_0_252690(void *this)
 // 1.1.0 FO: 0x00251C10 | RVA: 0x00252810 | VA: 0x00652810 | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-void __stdcall allocator_deallocate_2526A0(void *Block, int a2)
+void allocator_deallocate_2526A0(void *Block, int a2)
 {
   free(Block);
 }
@@ -426,8 +396,9 @@ void __stdcall allocator_deallocate_2526A0(void *Block, int a2)
 // 1.1.0 FO: 0x00251C30 | RVA: 0x00252830 | VA: 0x00652830 | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-void __stdcall allocator_deallocate_2526C0(void *Block, int a2)
+void allocator_deallocate_2526C0(void *Block, int a2)
 {
   free(Block);
 }
@@ -438,8 +409,9 @@ void __stdcall allocator_deallocate_2526C0(void *Block, int a2)
 // 1.1.0 FO: 0x00251C50 | RVA: 0x00252850 | VA: 0x00652850 | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-void __stdcall allocator_deallocate_2526E0(void *Block, int a2)
+void allocator_deallocate_2526E0(void *Block, int a2)
 {
   free(Block);
 }
@@ -451,7 +423,7 @@ void __stdcall allocator_deallocate_2526E0(void *Block, int a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl ptr_plus_0x15_252700(int a1)
+int ptr_plus_0x15_252700(int a1)
 {
   return a1 + 0x15;
 }
@@ -463,7 +435,7 @@ int __cdecl ptr_plus_0x15_252700(int a1)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl ptr_plus_4_252720(int a1)
+int ptr_plus_4_252720(int a1)
 {
   return a1 + 4;
 }
@@ -475,7 +447,7 @@ int __cdecl ptr_plus_4_252720(int a1)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl ptr_plus_8_252730(int a1)
+int ptr_plus_8_252730(int a1)
 {
   return a1 + 8;
 }
@@ -487,7 +459,7 @@ int __cdecl ptr_plus_8_252730(int a1)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl ptr_plus_0xC_252740(int a1)
+int ptr_plus_0xC_252740(int a1)
 {
   return a1 + 0xC;
 }
@@ -498,8 +470,9 @@ int __cdecl ptr_plus_0xC_252740(int a1)
 // 1.1.0 FO: 0x00251CD0 | RVA: 0x002528D0 | VA: 0x006528D0 | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-void __stdcall allocator_deallocate_252760(void *Block, int a2)
+void allocator_deallocate_252760(void *Block, int a2)
 {
   free(Block);
 }
@@ -510,8 +483,9 @@ void __stdcall allocator_deallocate_252760(void *Block, int a2)
 // 1.1.0 FO: 0x00251CF0 | RVA: 0x002528F0 | VA: 0x006528F0 | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-void __stdcall allocator_deallocate_252780(void *Block, int a2)
+void allocator_deallocate_252780(void *Block, int a2)
 {
   free(Block);
 }
@@ -522,8 +496,9 @@ void __stdcall allocator_deallocate_252780(void *Block, int a2)
 // 1.1.0 FO: 0x00251D20 | RVA: 0x00252920 | VA: 0x00652920 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-bool __thiscall iterator_ne_2527B0(_DWORD *this, _DWORD *a2)
+bool iterator_ne_2527B0(uint32_t *this, uint32_t *a2)
 {
   return *this != *a2;
 }
@@ -534,8 +509,9 @@ bool __thiscall iterator_ne_2527B0(_DWORD *this, _DWORD *a2)
 // 1.1.0 FO: 0x00251D40 | RVA: 0x00252940 | VA: 0x00652940 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall field_set_0_2527D0(_DWORD *this, int a2, int a3)
+uint32_t *field_set_0_2527D0(uint32_t *this, int a2, int a3)
 {
   *this = a2;
   return this;
@@ -547,14 +523,14 @@ _DWORD *__thiscall field_set_0_2527D0(_DWORD *this, int a2, int a3)
 // 1.1.0 FO: 0x00251D60 | RVA: 0x00252960 | VA: 0x00652960 | code: same
 // called by: std::_Tree::erase
 //======================================================================
-int __cdecl std::_Tree_val<std::_Tmap_traits<unsigned long,Mapping::LevelMap *,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,Mapping::LevelMap *>>,0>>::_Max(
+int std::_Tree_val<std::_Tmap_traits<unsigned long,Mapping::LevelMap *,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,Mapping::LevelMap *>>,0>>::_Max(
         int a1)
 {
-  int result; // eax
-  int i; // ecx
+  int result;
+  int i;
 
   result = a1;
-  for ( i = *(_DWORD *)(a1 + 8); !*(_BYTE *)(i + 0x15); i = *(_DWORD *)(i + 8) )
+  for ( i = *(uint32_t *)(a1 + 8); !*(uint8_t *)(i + 0x15); i = *(uint32_t *)(i + 8) )
     result = i;
   return result;
 }
@@ -565,22 +541,22 @@ int __cdecl std::_Tree_val<std::_Tmap_traits<unsigned long,Mapping::LevelMap *,s
 // 1.1.0 FO: 0x00251D90 | RVA: 0x00252990 | VA: 0x00652990 | code: same
 // called by: std::_Tree::erase
 //======================================================================
-_DWORD *__cdecl std::_Tree_val<std::_Tmap_traits<unsigned long,Mapping::LevelMap *,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,Mapping::LevelMap *>>,0>>::_Min(
-        _DWORD *a1)
+uint32_t *std::_Tree_val<std::_Tmap_traits<unsigned long,Mapping::LevelMap *,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,Mapping::LevelMap *>>,0>>::_Min(
+        uint32_t *a1)
 {
-  _DWORD *result; // eax
-  int *v2; // ecx
+  uint32_t *result;
+  int *v2;
 
   result = a1;
   v2 = (int *)*a1;
-  if ( !*(_BYTE *)(*a1 + 0x15) )
+  if ( !*(uint8_t *)(*a1 + 0x15) )
   {
     do
     {
       result = v2;
       v2 = (int *)*v2;
     }
-    while ( !*((_BYTE *)v2 + 0x15) );
+    while ( !*((uint8_t *)v2 + 0x15) );
   }
   return result;
 }
@@ -590,26 +566,27 @@ _DWORD *__cdecl std::_Tree_val<std::_Tmap_traits<unsigned long,Mapping::LevelMap
 // FO: 0x00251C50 | RVA: 0x00252850 | VA: 0x00652850 | address: VERIFIED
 // 1.1.0 FO: 0x00251DC0 | RVA: 0x002529C0 | VA: 0x006529C0 | code: same
 // called by: copy1Fields_253CA0, std::_Tree::erase, sub_2532E0
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tmap_traits<unsigned int,CellFile *,std::less<unsigned int>,std::allocator<std::pair<unsigned int const,CellFile *>>,0>>,std::_Iterator_base0>::operator++(
-        _DWORD *this)
+uint32_t *std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tmap_traits<uint32_t,CellFile *,std::less<uint32_t>,std::allocator<std::pair<uint32_t const,CellFile *>>,0>>,std::_Iterator_base0>::operator++(
+        uint32_t *this)
 {
-  _DWORD *result; // eax
-  int v2; // edx
-  int **v3; // ecx
-  int *j; // edx
-  int i; // edx
+  uint32_t *result;
+  int v2;
+  int **v3;
+  int *j;
+  int i;
 
   result = this;
   v2 = *this;
-  if ( !*(_BYTE *)(*this + 0x15) )
+  if ( !*(uint8_t *)(*this + 0x15) )
   {
     v3 = *(int ***)(v2 + 8);
-    if ( *((_BYTE *)v3 + 0x15) )
+    if ( *((uint8_t *)v3 + 0x15) )
     {
-      for ( i = *(_DWORD *)(v2 + 4); !*(_BYTE *)(i + 0x15); i = *(_DWORD *)(i + 4) )
+      for ( i = *(uint32_t *)(v2 + 4); !*(uint8_t *)(i + 0x15); i = *(uint32_t *)(i + 4) )
       {
-        if ( *result != *(_DWORD *)(i + 8) )
+        if ( *result != *(uint32_t *)(i + 8) )
           break;
         *result = i;
       }
@@ -617,7 +594,7 @@ _DWORD *__thiscall std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tmap
     }
     else
     {
-      for ( j = *v3; !*((_BYTE *)j + 0x15); j = (int *)*j )
+      for ( j = *v3; !*((uint8_t *)j + 0x15); j = (int *)*j )
         v3 = (int **)j;
       *result = v3;
     }
@@ -631,8 +608,9 @@ _DWORD *__thiscall std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tmap
 // 1.1.0 FO: 0x00251EC0 | RVA: 0x00252AC0 | VA: 0x00652AC0 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall sub_252950(_DWORD *this, char a2)
+uint32_t *sub_252950(uint32_t *this, char a2)
 {
   if ( (a2 & 1) != 0 )
     operator delete(this);
@@ -648,13 +626,13 @@ _DWORD *__thiscall sub_252950(_DWORD *this, char a2)
 //======================================================================
 void call_free_pBlock_252980()
 {
-  cQlocLocalisedText *v0; // esi
+  cQlocLocalisedText *Block2;
 
   if ( pBlock )
   {
-    v0 = pBlock;
+    Block2 = pBlock;
     free_pBlock((void **)&pBlock->ptr_0);
-    free(v0);
+    free(Block2);
     pBlock = 0;
   }
 }
@@ -668,7 +646,7 @@ void call_free_pBlock_252980()
 //======================================================================
 int postVSyncCallback_1()
 {
-  int result; // eax
+  int result;
 
   ++vsync_cnt;
   result = system_vcnt;
@@ -689,7 +667,7 @@ int postVSyncCallback_1()
 //======================================================================
 int postVSyncCallback_0()
 {
-  int result; // eax
+  int result;
 
   ++vsync_cnt;
   result = system_vcnt;
@@ -707,9 +685,9 @@ int postVSyncCallback_0()
 // 1.1.0 FO: 0x00251FA0 | RVA: 0x00252BA0 | VA: 0x00652BA0 | code: same
 // address taken by: restartVSyncTimer_252A70, systemStartInit
 //======================================================================
-int __cdecl postVSyncCallback()
+int postVSyncCallback()
 {
-  int result; // eax
+  int result;
 
   ++vsync_cnt;
   result = system_vcnt;
@@ -728,9 +706,9 @@ int __cdecl postVSyncCallback()
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl restartVSyncTimer_252A70(int a1)
+int restartVSyncTimer_252A70(int a1)
 {
-  DWORD v2; // eax
+  DWORD oSGetTickRet;
 
   setVSyncCallback(0);
   ReleaseObjectPtr(dword_862FD8);
@@ -738,8 +716,8 @@ int __cdecl restartVSyncTimer_252A70(int a1)
   {
     setVSyncCallback(0);
     VISetPostRetraceCallback(0, 0);
-    v2 = OSGetTick();
-    return CreateTimerThread(dword_862FD8, v2, 0x10, 0, (int)postVSyncCallback_0);
+    oSGetTickRet = OSGetTick();
+    return CreateTimerThread(dword_862FD8, oSGetTickRet, 0x10, 0, (int)postVSyncCallback_0);
   }
   else
   {
@@ -747,7 +725,6 @@ int __cdecl restartVSyncTimer_252A70(int a1)
     return ReleaseObjectPtr(dword_862FD8);
   }
 }
-// 862FD8: using guessed type int dword_862FD8[12];
 
 //======================================================================
 // systemScreenInit
@@ -755,7 +732,7 @@ int __cdecl restartVSyncTimer_252A70(int a1)
 // 1.1.0 FO: 0x00252070 | RVA: 0x00252C70 | VA: 0x00652C70 | code: same
 // called by: systemStartInit, systemWorkInit
 //======================================================================
-void __cdecl systemScreenInit()
+void systemScreenInit()
 {
   ZNEAR = 100.0;
   ZFAR = 1000000.0;
@@ -777,7 +754,7 @@ void __cdecl systemScreenInit()
 // 1.1.0 FO: 0x00252130 | RVA: 0x00252D30 | VA: 0x00652D30 | code: same
 // called by: systemRestartInit
 //======================================================================
-void __cdecl systemWorkInit()
+void systemWorkInit()
 {
   systemScreenInit();
   pG->PrintNo_8688 = 1;
@@ -806,7 +783,6 @@ void __cdecl systemWorkInit()
   pG->languageId_4FA3 = pSys->language_8;
   pSys->flags_CONFIG_0[0] |= CFG_VIBRATION;
 }
-// 806F7C: using guessed type int dword_806F7C;
 
 //======================================================================
 // systemResetCommon
@@ -814,10 +790,10 @@ void __cdecl systemWorkInit()
 // 1.1.0 FO: 0x002522A0 | RVA: 0x00252EA0 | VA: 0x00652EA0 | code: same
 // called by: WiiMenuReturn, WinMain, checkHardReset, systemHardReset_maybe, systemQuitCheck_unused, systemSoftReset
 //======================================================================
-void __cdecl systemResetCommon()
+void systemResetCommon()
 {
-  int i; // eax
-  bool v1; // zf
+  int i;
+  bool flag;
 
   if ( !strcmp(RK_head_check, "_reset_keep_") )
   {
@@ -837,8 +813,8 @@ void __cdecl systemResetCommon()
     pRK->field_88 = pSys->field_20;
     pRK->field_8C = pSys->field_24;
     for ( i = 0xA; i < 0x1E; ++i )
-      *(_DWORD *)&pRK->head_0[i * 4] = pSys->flags_EXTRA_4[i];
-    v1 = g_SoftResetEnable == 0;
+      *(uint32_t *)&pRK->head_0[i * 4] = pSys->flags_EXTRA_4[i];
+    flag = g_SoftResetEnable == 0;
     pRK->SndMode_91 = pSys->SndMode_C;
     pRK->field_94 = pSys->SystemSave_flags_28;
     pRK->adasReportNo_93 = pSys->adasReportNo_D;
@@ -849,11 +825,10 @@ void __cdecl systemResetCommon()
     pRK->field_A4 = pSys->field_88;
     pRK->field_A8 = pSys->field_8C;
     pRK->field_AC = pSys->field_90;
-    if ( !v1 )
+    if ( !flag )
       pRK->reset_flag_10 = 1;
   }
 }
-// 863A54: using guessed type char g_SoftResetEnable;
 
 //======================================================================
 // systemHardReset_maybe
@@ -862,7 +837,7 @@ void __cdecl systemResetCommon()
 // GameCube name: systemHardReset
 // called by: nobody found
 //======================================================================
-void __cdecl systemHardReset_maybe()
+void systemHardReset_maybe()
 {
   systemVISetBlack(1);
   VIFlush_nullsub();
@@ -876,8 +851,9 @@ void __cdecl systemHardReset_maybe()
 // FO: 0x00252470 | RVA: 0x00253070 | VA: 0x00653070 | address: VERIFIED
 // 1.1.0 FO: 0x002525E0 | RVA: 0x002531E0 | VA: 0x006531E0 | code: same
 // called by: WinMain, systemResetCheck_unused
+// does: Resets the game back to the title flow.
 //======================================================================
-void __cdecl systemSoftReset()
+void systemSoftReset()
 {
   systemVISetBlack(1);
   VIFlush_nullsub();
@@ -912,8 +888,9 @@ void __cdecl systemSoftReset()
 // 1.1.0 FO: 0x00252700 | RVA: 0x00253300 | VA: 0x00653300 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall field_get_1_253190(_DWORD *this)
+int field_get_1_253190(uint32_t *this)
 {
   return *(this + 1);
 }
@@ -924,8 +901,9 @@ int __thiscall field_get_1_253190(_DWORD *this)
 // 1.1.0 FO: 0x00252710 | RVA: 0x00253310 | VA: 0x00653310 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall sub_2531A0(_DWORD *this)
+int sub_2531A0(uint32_t *this)
 {
   return this[1] + 8;
 }
@@ -936,8 +914,9 @@ int __thiscall sub_2531A0(_DWORD *this)
 // 1.1.0 FO: 0x00252720 | RVA: 0x00253320 | VA: 0x00653320 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall sub_2531B0(_DWORD *this)
+int sub_2531B0(uint32_t *this)
 {
   return *(this + 1) + 4;
 }
@@ -948,8 +927,9 @@ int __thiscall sub_2531B0(_DWORD *this)
 // 1.1.0 FO: 0x00252750 | RVA: 0x00253350 | VA: 0x00653350 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall field_set_0_2531E0(_DWORD *this, int a2, int a3)
+uint32_t *field_set_0_2531E0(uint32_t *this, int a2, int a3)
 {
   *this = a2;
   return this;
@@ -959,36 +939,37 @@ _DWORD *__thiscall field_set_0_2531E0(_DWORD *this, int a2, int a3)
 // std::_Tree::_Lrotate
 // FO: 0x00252600 | RVA: 0x00253200 | VA: 0x00653200 | address: VERIFIED
 // 1.1.0 FO: 0x00252770 | RVA: 0x00253370 | VA: 0x00653370 | code: same
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall std::_Tree<std::_Tset_traits<std::pair<int,int>,std::less<std::pair<int,int>>,std::allocator<std::pair<int,int>>,0>>::_Lrotate(
-        _DWORD *this,
+uint32_t *std::_Tree<std::_Tset_traits<std::pair<int,int>,std::less<std::pair<int,int>>,std::allocator<std::pair<int,int>>,0>>::_Lrotate(
+        uint32_t *this,
         int a2)
 {
-  _DWORD *result; // eax
-  int v3; // ecx
-  _DWORD *v4; // ecx
+  uint32_t *result;
+  int v3;
+  uint32_t *v4;
 
-  result = *(_DWORD **)(a2 + 8);
-  *(_DWORD *)(a2 + 8) = *result;
-  if ( !*(_BYTE *)(*result + 0x15) )
-    *(_DWORD *)(*result + 4) = a2;
-  result[1] = *(_DWORD *)(a2 + 4);
+  result = *(uint32_t **)(a2 + 8);
+  *(uint32_t *)(a2 + 8) = *result;
+  if ( !*(uint8_t *)(*result + 0x15) )
+    *(uint32_t *)(*result + 4) = a2;
+  result[1] = *(uint32_t *)(a2 + 4);
   v3 = *(this + 1);
-  if ( a2 == *(_DWORD *)(v3 + 4) )
+  if ( a2 == *(uint32_t *)(v3 + 4) )
   {
-    *(_DWORD *)(v3 + 4) = result;
+    *(uint32_t *)(v3 + 4) = result;
     *result = a2;
-    *(_DWORD *)(a2 + 4) = result;
+    *(uint32_t *)(a2 + 4) = result;
   }
   else
   {
-    v4 = *(_DWORD **)(a2 + 4);
+    v4 = *(uint32_t **)(a2 + 4);
     if ( a2 == *v4 )
       *v4 = result;
     else
       v4[2] = result;
     *result = a2;
-    *(_DWORD *)(a2 + 4) = result;
+    *(uint32_t *)(a2 + 4) = result;
   }
   return result;
 }
@@ -997,37 +978,38 @@ _DWORD *__thiscall std::_Tree<std::_Tset_traits<std::pair<int,int>,std::less<std
 // std::_Tree::_Rrotate
 // FO: 0x00252670 | RVA: 0x00253270 | VA: 0x00653270 | address: VERIFIED
 // 1.1.0 FO: 0x002527E0 | RVA: 0x002533E0 | VA: 0x006533E0 | code: same
+// call: __thiscall
 //======================================================================
-int __thiscall std::_Tree<std::_Tmap_traits<unsigned long,Mapping::LevelMap *,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,Mapping::LevelMap *>>,0>>::_Rrotate(
-        _DWORD *this,
-        _DWORD *a2)
+int std::_Tree<std::_Tmap_traits<unsigned long,Mapping::LevelMap *,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,Mapping::LevelMap *>>,0>>::_Rrotate(
+        uint32_t *this,
+        uint32_t *a2)
 {
-  int result; // eax
-  int v3; // esi
-  int v4; // ecx
-  _DWORD *v5; // ecx
+  int result;
+  int v3;
+  int v4;
+  uint32_t *v5;
 
   result = *a2;
-  *a2 = *(_DWORD *)(*a2 + 8);
-  v3 = *(_DWORD *)(result + 8);
-  if ( !*(_BYTE *)(v3 + 0x15) )
-    *(_DWORD *)(v3 + 4) = a2;
-  *(_DWORD *)(result + 4) = a2[1];
+  *a2 = *(uint32_t *)(*a2 + 8);
+  v3 = *(uint32_t *)(result + 8);
+  if ( !*(uint8_t *)(v3 + 0x15) )
+    *(uint32_t *)(v3 + 4) = a2;
+  *(uint32_t *)(result + 4) = a2[1];
   v4 = *(this + 1);
-  if ( a2 == *(_DWORD **)(v4 + 4) )
+  if ( a2 == *(uint32_t **)(v4 + 4) )
   {
-    *(_DWORD *)(v4 + 4) = result;
-    *(_DWORD *)(result + 8) = a2;
+    *(uint32_t *)(v4 + 4) = result;
+    *(uint32_t *)(result + 8) = a2;
     a2[1] = result;
   }
   else
   {
-    v5 = (_DWORD *)a2[1];
-    if ( a2 == (_DWORD *)v5[2] )
+    v5 = (uint32_t *)a2[1];
+    if ( a2 == (uint32_t *)v5[2] )
       v5[2] = result;
     else
       *v5 = result;
-    *(_DWORD *)(result + 8) = a2;
+    *(uint32_t *)(result + 8) = a2;
     a2[1] = result;
   }
   return result;
@@ -1039,10 +1021,11 @@ int __thiscall std::_Tree<std::_Tmap_traits<unsigned long,Mapping::LevelMap *,st
 // 1.1.0 FO: 0x00252850 | RVA: 0x00253450 | VA: 0x00653450 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall sub_2532E0(_DWORD *this)
+uint32_t *sub_2532E0(uint32_t *this)
 {
-  std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tmap_traits<unsigned int,CellFile *,std::less<unsigned int>,std::allocator<std::pair<unsigned int const,CellFile *>>,0>>,std::_Iterator_base0>::operator++(this);
+  std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tmap_traits<uint32_t,CellFile *,std::less<uint32_t>,std::allocator<std::pair<uint32_t const,CellFile *>>,0>>,std::_Iterator_base0>::operator++(this);
   return this;
 }
 
@@ -1053,9 +1036,9 @@ _DWORD *__thiscall sub_2532E0(_DWORD *this)
 // name: UNKNOWN
 // called by: nobody found
 //======================================================================
-_BYTE *__cdecl sub_253320(_BYTE *a1, _BYTE *a2)
+uint8_t *sub_253320(uint8_t *a1, uint8_t *a2)
 {
-  char v3; // cl
+  char v3;
 
   v3 = *a1;
   *a1 = *a2;
@@ -1068,8 +1051,9 @@ _BYTE *__cdecl sub_253320(_BYTE *a1, _BYTE *a2)
 // FO: 0x00252760 | RVA: 0x00253360 | VA: 0x00653360 | address: VERIFIED
 // 1.1.0 FO: 0x002528D0 | RVA: 0x002534D0 | VA: 0x006534D0 | code: same
 // called by: WinMain
+// does: One-time start-up of the game systems.
 //======================================================================
-void __cdecl systemStartInit()
+void systemStartInit()
 {
   bzero(pG, 0x8690u);
   hVsyncEvent = CreateEventA(0, 0, 0, "VsyncEvent");
@@ -1117,10 +1101,6 @@ void __cdecl systemStartInit()
   nullf_573F50((int)setGameWaitPlay);
   NowLoadingCreate();
 }
-// 62F8: using guessed type int j_LCEnable(void);
-// 862FD8: using guessed type int dword_862FD8[12];
-// 863A64: using guessed type char bGameWaitPlay;
-// 863A65: using guessed type char reset_check_2133;
 
 //======================================================================
 // systemRestartInit
@@ -1128,9 +1108,9 @@ void __cdecl systemStartInit()
 // 1.1.0 FO: 0x00252A80 | RVA: 0x00253680 | VA: 0x00653680 | code: same
 // called by: WinMain
 //======================================================================
-void __cdecl systemRestartInit()
+void systemRestartInit()
 {
-  int i; // esi
+  int i;
 
   InitArrayStructure();
   PadInit();
@@ -1184,7 +1164,6 @@ void __cdecl systemRestartInit()
     GXCopyDisp(pCurrent_buff, 1);
   pG->Flags_DEBUG_3_6C |= DBG_FOG_FAR_GREEN;
 }
-// 863A60: using guessed type int g_IsStartErrorHandling;
 
 //======================================================================
 // checkHardReset
@@ -1192,7 +1171,7 @@ void __cdecl systemRestartInit()
 // 1.1.0 FO: 0x00252C90 | RVA: 0x00253890 | VA: 0x00653890 | code: same
 // called by: cDvd::ErrCheck, cDvd::readProcMain
 //======================================================================
-bool __cdecl checkHardReset()
+bool checkHardReset()
 {
   if ( reset_check_2133 != 1 )
     return 0;
@@ -1216,7 +1195,6 @@ bool __cdecl checkHardReset()
   reset_check_2133 = 0;
   return 1;
 }
-// 863A65: using guessed type char reset_check_2133;
 
 //======================================================================
 // systemQuitCheck_unused
@@ -1242,7 +1220,6 @@ char systemQuitCheck_unused()
   reset_check_2133 = 0;
   return 1;
 }
-// 863A65: using guessed type char reset_check_2133;
 
 //======================================================================
 // systemResetCheck_unused
@@ -1251,7 +1228,7 @@ char systemQuitCheck_unused()
 // GameCube name: systemResetCheck
 // called by: nobody found
 //======================================================================
-bool __cdecl systemResetCheck_unused()
+bool systemResetCheck_unused()
 {
   if ( (pG->Flags_SYSTEM_0_54 & SYS_SOFT_RESET) != 0 )
   {
@@ -1270,7 +1247,6 @@ bool __cdecl systemResetCheck_unused()
   }
   return 0;
 }
-// 863A64: using guessed type char bGameWaitPlay;
 
 //======================================================================
 // WiiMenuReturn
@@ -1297,19 +1273,20 @@ void WiiMenuReturn()
 // FO: 0x00252D00 | RVA: 0x00253900 | VA: 0x00653900 | address: VERIFIED
 // 1.1.0 FO: 0x00252E70 | RVA: 0x00253A70 | VA: 0x00653A70 | code: same
 // called by: std::_Tree::clear
+// call: __stdcall
 //======================================================================
-void __stdcall std::_Tree<std::_Tmap_traits<unsigned long,Mapping::ActMap *,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,Mapping::ActMap *>>,0>>::_Erase(
+void std::_Tree<std::_Tmap_traits<unsigned long,Mapping::ActMap *,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,Mapping::ActMap *>>,0>>::_Erase(
         void **Block)
 {
-  void **v1; // edi
-  void **i; // esi
+  void **Block2;
+  void **i;
 
-  v1 = Block;
-  for ( i = Block; !*((_BYTE *)i + 0x15); v1 = i )
+  Block2 = Block;
+  for ( i = Block; !*((uint8_t *)i + 0x15); Block2 = i )
   {
     std::_Tree<std::_Tmap_traits<unsigned long,Mapping::ActMap *,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,Mapping::ActMap *>>,0>>::_Erase((void **)i[2]);
     i = (void **)*i;
-    free(v1);
+    free(Block2);
   }
 }
 
@@ -1319,8 +1296,9 @@ void __stdcall std::_Tree<std::_Tmap_traits<unsigned long,Mapping::ActMap *,std:
 // 1.1.0 FO: 0x00252EC0 | RVA: 0x00253AC0 | VA: 0x00653AC0 | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall wrap_free_253950(void **this)
+void wrap_free_253950(void **this)
 {
   free(*(this + 1));
 }
@@ -1331,8 +1309,9 @@ void __thiscall wrap_free_253950(void **this)
 // 1.1.0 FO: 0x00252ED0 | RVA: 0x00253AD0 | VA: 0x00653AD0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall field_set_0_253960(_DWORD *this, int a2, int a3)
+uint32_t *field_set_0_253960(uint32_t *this, int a2, int a3)
 {
   *this = a2;
   return this;
@@ -1344,10 +1323,11 @@ _DWORD *__thiscall field_set_0_253960(_DWORD *this, int a2, int a3)
 // 1.1.0 FO: 0x00252F00 | RVA: 0x00253B00 | VA: 0x00653B00 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall sub_253990(_DWORD **this, _DWORD *a2)
+uint32_t *sub_253990(uint32_t **this, uint32_t *a2)
 {
-  _DWORD *result; // eax
+  uint32_t *result;
 
   result = a2;
   *a2 = *this[1];
@@ -1358,105 +1338,106 @@ _DWORD *__thiscall sub_253990(_DWORD **this, _DWORD *a2)
 // std::_Tree::erase
 // FO: 0x00252DC0 | RVA: 0x002539C0 | VA: 0x006539C0 | address: VERIFIED
 // 1.1.0 FO: 0x00252F30 | RVA: 0x00253B30 | VA: 0x00653B30 | code: same
+// call: __thiscall
 //======================================================================
-int *__thiscall std::_Tree<std::_Tmap_traits<unsigned int,TriggerSystem::CTrigger *,std::less<unsigned int>,std::allocator<std::pair<unsigned int const,TriggerSystem::CTrigger *>>,0>>::erase(
-        _DWORD *this,
+int *std::_Tree<std::_Tmap_traits<uint32_t,TriggerSystem::CTrigger *,std::less<uint32_t>,std::allocator<std::pair<uint32_t const,TriggerSystem::CTrigger *>>,0>>::erase(
+        uint32_t *this,
         int *a2,
         int a3)
 {
-  int *v3; // ebx
-  int v4; // edi
-  int v5; // eax
-  int v6; // esi
-  _DWORD *v7; // ecx
-  int v8; // eax
-  _DWORD *v9; // eax
-  int v10; // ecx
-  int v11; // ecx
-  int *v12; // ecx
-  char v13; // cl
-  _DWORD *i; // ecx
-  _BYTE *v15; // eax
-  int v16; // eax
-  _BYTE *Block; // [esp+10h] [ebp-8h]
+  int *v3;
+  int v4;
+  int v5;
+  int v6;
+  uint32_t *v7;
+  int v8;
+  uint32_t *v9;
+  int v10;
+  int v11;
+  int *v12;
+  char v13;
+  uint32_t *i;
+  uint8_t *v15;
+  int v16;
+  uint8_t *Block;
 
   v3 = (int *)a3;
-  if ( *(_BYTE *)(a3 + 0x15) )
+  if ( *(uint8_t *)(a3 + 0x15) )
     std::_Xout_of_range("invalid map/set<T> iterator");
-  Block = (_BYTE *)a3;
-  std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tmap_traits<unsigned int,CellFile *,std::less<unsigned int>,std::allocator<std::pair<unsigned int const,CellFile *>>,0>>,std::_Iterator_base0>::operator++(&a3);
-  if ( *(_BYTE *)(*v3 + 0x15) )
+  Block = (uint8_t *)a3;
+  std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tmap_traits<uint32_t,CellFile *,std::less<uint32_t>,std::allocator<std::pair<uint32_t const,CellFile *>>,0>>,std::_Iterator_base0>::operator++(&a3);
+  if ( *(uint8_t *)(*v3 + 0x15) )
   {
     v4 = v3[2];
 LABEL_8:
     v6 = v3[1];
-    if ( !*(_BYTE *)(v4 + 0x15) )
-      *(_DWORD *)(v4 + 4) = v6;
+    if ( !*(uint8_t *)(v4 + 0x15) )
+      *(uint32_t *)(v4 + 4) = v6;
     v7 = this;
     v8 = *(this + 1);
     if ( *(int **)(v8 + 4) == v3 )
     {
-      *(_DWORD *)(v8 + 4) = v4;
+      *(uint32_t *)(v8 + 4) = v4;
     }
     else if ( *(int **)v6 == v3 )
     {
-      *(_DWORD *)v6 = v4;
+      *(uint32_t *)v6 = v4;
     }
     else
     {
-      *(_DWORD *)(v6 + 8) = v4;
+      *(uint32_t *)(v6 + 8) = v4;
     }
     if ( *(int **)*(this + 1) == v3 )
     {
-      if ( *(_BYTE *)(v4 + 0x15) )
+      if ( *(uint8_t *)(v4 + 0x15) )
       {
-        v9 = (_DWORD *)v6;
+        v9 = (uint32_t *)v6;
       }
       else
       {
-        v9 = std::_Tree_val<std::_Tmap_traits<unsigned long,Mapping::LevelMap *,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,Mapping::LevelMap *>>,0>>::_Min((_DWORD *)v4);
+        v9 = std::_Tree_val<std::_Tmap_traits<unsigned long,Mapping::LevelMap *,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,Mapping::LevelMap *>>,0>>::_Min((uint32_t *)v4);
         v7 = this;
       }
-      *(_DWORD *)v7[1] = v9;
+      *(uint32_t *)v7[1] = v9;
     }
     v10 = v7[1];
     if ( *(int **)(v10 + 8) == v3 )
     {
-      if ( *(_BYTE *)(v4 + 0x15) )
-        *(_DWORD *)(v10 + 8) = v6;
+      if ( *(uint8_t *)(v4 + 0x15) )
+        *(uint32_t *)(v10 + 8) = v6;
       else
-        *(_DWORD *)(v10 + 8) = std::_Tree_val<std::_Tmap_traits<unsigned long,Mapping::LevelMap *,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,Mapping::LevelMap *>>,0>>::_Max(v4);
+        *(uint32_t *)(v10 + 8) = std::_Tree_val<std::_Tmap_traits<unsigned long,Mapping::LevelMap *,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,Mapping::LevelMap *>>,0>>::_Max(v4);
     }
     goto LABEL_35;
   }
-  if ( *(_BYTE *)(v3[2] + 0x15) )
+  if ( *(uint8_t *)(v3[2] + 0x15) )
   {
     v4 = *v3;
     goto LABEL_8;
   }
   v5 = a3;
-  v4 = *(_DWORD *)(a3 + 8);
+  v4 = *(uint32_t *)(a3 + 8);
   if ( (int *)a3 == v3 )
     goto LABEL_8;
-  *(_DWORD *)(*v3 + 4) = a3;
-  *(_DWORD *)v5 = *v3;
+  *(uint32_t *)(*v3 + 4) = a3;
+  *(uint32_t *)v5 = *v3;
   if ( v5 == v3[2] )
   {
     v6 = v5;
   }
   else
   {
-    v6 = *(_DWORD *)(v5 + 4);
-    if ( !*(_BYTE *)(v4 + 0x15) )
-      *(_DWORD *)(v4 + 4) = v6;
-    *(_DWORD *)v6 = v4;
-    *(_DWORD *)(v5 + 8) = v3[2];
-    *(_DWORD *)(v3[2] + 4) = v5;
+    v6 = *(uint32_t *)(v5 + 4);
+    if ( !*(uint8_t *)(v4 + 0x15) )
+      *(uint32_t *)(v4 + 4) = v6;
+    *(uint32_t *)v6 = v4;
+    *(uint32_t *)(v5 + 8) = v3[2];
+    *(uint32_t *)(v3[2] + 4) = v5;
   }
   v11 = *(this + 1);
   if ( *(int **)(v11 + 4) == v3 )
   {
-    *(_DWORD *)(v11 + 4) = v5;
+    *(uint32_t *)(v11 + 4) = v5;
   }
   else
   {
@@ -1466,48 +1447,48 @@ LABEL_8:
     else
       v12[2] = v5;
   }
-  *(_DWORD *)(v5 + 4) = v3[1];
-  v13 = *(_BYTE *)(v5 + 0x14);
-  *(_BYTE *)(v5 + 0x14) = *((_BYTE *)v3 + 0x14);
-  *((_BYTE *)v3 + 0x14) = v13;
+  *(uint32_t *)(v5 + 4) = v3[1];
+  v13 = *(uint8_t *)(v5 + 0x14);
+  *(uint8_t *)(v5 + 0x14) = *((uint8_t *)v3 + 0x14);
+  *((uint8_t *)v3 + 0x14) = v13;
 LABEL_35:
   if ( Block[0x14] == 1 )
   {
-    for ( i = this; v4 != *(_DWORD *)(i[1] + 4); v6 = *(_DWORD *)(v6 + 4) )
+    for ( i = this; v4 != *(uint32_t *)(i[1] + 4); v6 = *(uint32_t *)(v6 + 4) )
     {
-      if ( *(_BYTE *)(v4 + 0x14) != 1 )
+      if ( *(uint8_t *)(v4 + 0x14) != 1 )
         break;
-      v15 = *(_BYTE **)v6;
-      if ( v4 == *(_DWORD *)v6 )
+      v15 = *(uint8_t **)v6;
+      if ( v4 == *(uint32_t *)v6 )
       {
-        v15 = *(_BYTE **)(v6 + 8);
+        v15 = *(uint8_t **)(v6 + 8);
         if ( !v15[0x14] )
         {
           v15[0x14] = 1;
-          *(_BYTE *)(v6 + 0x14) = 0;
+          *(uint8_t *)(v6 + 0x14) = 0;
           std::_Tree<std::_Tset_traits<std::pair<int,int>,std::less<std::pair<int,int>>,std::allocator<std::pair<int,int>>,0>>::_Lrotate(
             i,
             v6);
-          v15 = *(_BYTE **)(v6 + 8);
+          v15 = *(uint8_t **)(v6 + 8);
           i = this;
         }
         if ( v15[0x15] )
           goto LABEL_53;
-        if ( *(_BYTE *)(*(_DWORD *)v15 + 0x14) != 1 || *(_BYTE *)(*((_DWORD *)v15 + 2) + 0x14) != 1 )
+        if ( *(uint8_t *)(*(uint32_t *)v15 + 0x14) != 1 || *(uint8_t *)(*((uint32_t *)v15 + 2) + 0x14) != 1 )
         {
-          if ( *(_BYTE *)(*((_DWORD *)v15 + 2) + 0x14) == 1 )
+          if ( *(uint8_t *)(*((uint32_t *)v15 + 2) + 0x14) == 1 )
           {
-            *(_BYTE *)(*(_DWORD *)v15 + 0x14) = 1;
+            *(uint8_t *)(*(uint32_t *)v15 + 0x14) = 1;
             v15[0x14] = 0;
             std::_Tree<std::_Tmap_traits<unsigned long,Mapping::LevelMap *,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,Mapping::LevelMap *>>,0>>::_Rrotate(
               i,
               v15);
-            v15 = *(_BYTE **)(v6 + 8);
+            v15 = *(uint8_t **)(v6 + 8);
             i = this;
           }
-          v15[0x14] = *(_BYTE *)(v6 + 0x14);
-          *(_BYTE *)(v6 + 0x14) = 1;
-          *(_BYTE *)(*((_DWORD *)v15 + 2) + 0x14) = 1;
+          v15[0x14] = *(uint8_t *)(v6 + 0x14);
+          *(uint8_t *)(v6 + 0x14) = 1;
+          *(uint8_t *)(*((uint32_t *)v15 + 2) + 0x14) = 1;
           std::_Tree<std::_Tset_traits<std::pair<int,int>,std::less<std::pair<int,int>>,std::allocator<std::pair<int,int>>,0>>::_Lrotate(
             i,
             v6);
@@ -1519,33 +1500,33 @@ LABEL_35:
         if ( !v15[0x14] )
         {
           v15[0x14] = 1;
-          *(_BYTE *)(v6 + 0x14) = 0;
+          *(uint8_t *)(v6 + 0x14) = 0;
           std::_Tree<std::_Tmap_traits<unsigned long,Mapping::LevelMap *,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,Mapping::LevelMap *>>,0>>::_Rrotate(
             i,
-            (_DWORD *)v6);
-          v15 = *(_BYTE **)v6;
+            (uint32_t *)v6);
+          v15 = *(uint8_t **)v6;
           i = this;
         }
         if ( v15[0x15] )
           goto LABEL_53;
-        if ( *(_BYTE *)(*((_DWORD *)v15 + 2) + 0x14) != 1 || *(_BYTE *)(*(_DWORD *)v15 + 0x14) != 1 )
+        if ( *(uint8_t *)(*((uint32_t *)v15 + 2) + 0x14) != 1 || *(uint8_t *)(*(uint32_t *)v15 + 0x14) != 1 )
         {
-          if ( *(_BYTE *)(*(_DWORD *)v15 + 0x14) == 1 )
+          if ( *(uint8_t *)(*(uint32_t *)v15 + 0x14) == 1 )
           {
-            *(_BYTE *)(*((_DWORD *)v15 + 2) + 0x14) = 1;
+            *(uint8_t *)(*((uint32_t *)v15 + 2) + 0x14) = 1;
             v15[0x14] = 0;
             std::_Tree<std::_Tset_traits<std::pair<int,int>,std::less<std::pair<int,int>>,std::allocator<std::pair<int,int>>,0>>::_Lrotate(
               i,
               (int)v15);
-            v15 = *(_BYTE **)v6;
+            v15 = *(uint8_t **)v6;
             i = this;
           }
-          v15[0x14] = *(_BYTE *)(v6 + 0x14);
-          *(_BYTE *)(v6 + 0x14) = 1;
-          *(_BYTE *)(*(_DWORD *)v15 + 0x14) = 1;
+          v15[0x14] = *(uint8_t *)(v6 + 0x14);
+          *(uint8_t *)(v6 + 0x14) = 1;
+          *(uint8_t *)(*(uint32_t *)v15 + 0x14) = 1;
           std::_Tree<std::_Tmap_traits<unsigned long,Mapping::LevelMap *,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,Mapping::LevelMap *>>,0>>::_Rrotate(
             i,
-            (_DWORD *)v6);
+            (uint32_t *)v6);
           break;
         }
       }
@@ -1553,7 +1534,7 @@ LABEL_35:
 LABEL_53:
       v4 = v6;
     }
-    *(_BYTE *)(v4 + 0x14) = 1;
+    *(uint8_t *)(v4 + 0x14) = 1;
   }
   free(Block);
   v16 = *(this + 2);
@@ -1584,8 +1565,9 @@ _DWORD *__thiscall copy1Fields_253CA0(_DWORD *this, _DWORD *a2, int a3)
 // 1.1.0 FO: 0x00253250 | RVA: 0x00253E50 | VA: 0x00653E50 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall copy1Fields_253CE0(_DWORD *this, _DWORD *a2)
+uint32_t *copy1Fields_253CE0(uint32_t *this, uint32_t *a2)
 {
   *a2 = *(this + 1);
   return a2;
@@ -1596,25 +1578,26 @@ _DWORD *__thiscall copy1Fields_253CE0(_DWORD *this, _DWORD *a2)
 // FO: 0x00253100 | RVA: 0x00253D00 | VA: 0x00653D00 | address: VERIFIED
 // 1.1.0 FO: 0x00253270 | RVA: 0x00253E70 | VA: 0x00653E70 | code: same
 // called by: ReleaseBlock0, std::_Tree::erase
+// call: __thiscall
 //======================================================================
-int __thiscall std::_Tree<std::_Tmap_traits<unsigned long,Mapping::ActMap *,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,Mapping::ActMap *>>,0>>::clear(
-        _DWORD *this)
+int std::_Tree<std::_Tmap_traits<unsigned long,Mapping::ActMap *,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,Mapping::ActMap *>>,0>>::clear(
+        uint32_t *this)
 {
-  _DWORD *v2; // ebx
-  _DWORD *i; // esi
-  int result; // eax
+  uint32_t *Block2;
+  uint32_t *i;
+  int result;
 
-  v2 = *(_DWORD **)(*(this + 1) + 4);
-  for ( i = v2; !*((_BYTE *)i + 0x15); v2 = i )
+  Block2 = *(uint32_t **)(*(this + 1) + 4);
+  for ( i = Block2; !*((uint8_t *)i + 0x15); Block2 = i )
   {
     std::_Tree<std::_Tmap_traits<unsigned long,Mapping::ActMap *,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,Mapping::ActMap *>>,0>>::_Erase((void **)i[2]);
-    i = (_DWORD *)*i;
-    free(v2);
+    i = (uint32_t *)*i;
+    free(Block2);
   }
-  *(_DWORD *)(*(this + 1) + 4) = *(this + 1);
-  *(_DWORD *)*(this + 1) = *(this + 1);
+  *(uint32_t *)(*(this + 1) + 4) = *(this + 1);
+  *(uint32_t *)*(this + 1) = *(this + 1);
   result = *(this + 1);
-  *(_DWORD *)(result + 8) = result;
+  *(uint32_t *)(result + 8) = result;
   *(this + 2) = 0;
   return result;
 }
@@ -1625,14 +1608,15 @@ int __thiscall std::_Tree<std::_Tmap_traits<unsigned long,Mapping::ActMap *,std:
 // 1.1.0 FO: 0x002532D0 | RVA: 0x00253ED0 | VA: 0x00653ED0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall vector_tidy_253D60(int this)
+void vector_tidy_253D60(int this)
 {
-  if ( *(_DWORD *)this )
+  if ( *(uint32_t *)this )
     free(*(void **)this);
-  *(_DWORD *)this = 0;
-  *(_DWORD *)(this + 4) = 0;
-  *(_DWORD *)(this + 8) = 0;
+  *(uint32_t *)this = 0;
+  *(uint32_t *)(this + 4) = 0;
+  *(uint32_t *)(this + 8) = 0;
 }
 
 //======================================================================
@@ -1641,42 +1625,44 @@ void __thiscall vector_tidy_253D60(int this)
 // 1.1.0 FO: 0x00253310 | RVA: 0x00253F10 | VA: 0x00653F10 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall vector_tidy_253DA0(int this)
+void vector_tidy_253DA0(int this)
 {
-  if ( *(_DWORD *)this )
+  if ( *(uint32_t *)this )
     free(*(void **)this);
-  *(_DWORD *)this = 0;
-  *(_DWORD *)(this + 4) = 0;
-  *(_DWORD *)(this + 8) = 0;
+  *(uint32_t *)this = 0;
+  *(uint32_t *)(this + 4) = 0;
+  *(uint32_t *)(this + 8) = 0;
 }
 
 //======================================================================
 // std::_Tree::erase
 // FO: 0x002531E0 | RVA: 0x00253DE0 | VA: 0x00653DE0 | address: VERIFIED
 // 1.1.0 FO: 0x00253350 | RVA: 0x00253F50 | VA: 0x00653F50 | code: same
+// call: __thiscall
 //======================================================================
-int *__thiscall std::_Tree<std::_Tmap_traits<unsigned long,Mapping::LevelMap *,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,Mapping::LevelMap *>>,0>>::erase(
-        _DWORD *this,
+int *std::_Tree<std::_Tmap_traits<unsigned long,Mapping::LevelMap *,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,Mapping::LevelMap *>>,0>>::erase(
+        uint32_t *this,
         int *a2,
-        _DWORD *a3,
-        _DWORD *a4)
+        uint32_t *a3,
+        uint32_t *a4)
 {
-  _DWORD *v5; // eax
-  _DWORD *v6; // ecx
-  int v8; // edx
-  int **v9; // eax
-  _DWORD *v10; // ecx
-  int *j; // eax
-  int i; // eax
-  int v13; // [esp+4h] [ebp-4h] BYREF
+  uint32_t *v5;
+  uint32_t *v6;
+  int v8;
+  int **v9;
+  uint32_t *v10;
+  int *j;
+  int i;
+  int v13;
 
-  v5 = (_DWORD *)*(this + 1);
+  v5 = (uint32_t *)*(this + 1);
   v6 = a3;
-  if ( a3 == (_DWORD *)*v5 && a4 == v5 )
+  if ( a3 == (uint32_t *)*v5 && a4 == v5 )
   {
     std::_Tree<std::_Tmap_traits<unsigned long,Mapping::ActMap *,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,Mapping::ActMap *>>,0>>::clear(this);
-    *a2 = *(_DWORD *)*(this + 1);
+    *a2 = *(uint32_t *)*(this + 1);
     return a2;
   }
   else
@@ -1684,28 +1670,28 @@ int *__thiscall std::_Tree<std::_Tmap_traits<unsigned long,Mapping::LevelMap *,s
     for ( ; a3 != a4; v6 = a3 )
     {
       v8 = (int)v6;
-      if ( !*((_BYTE *)v6 + 0x15) )
+      if ( !*((uint8_t *)v6 + 0x15) )
       {
         v9 = (int **)v6[2];
-        if ( *((_BYTE *)v9 + 0x15) )
+        if ( *((uint8_t *)v9 + 0x15) )
         {
-          for ( i = v6[1]; !*(_BYTE *)(i + 0x15); i = *(_DWORD *)(i + 4) )
+          for ( i = v6[1]; !*(uint8_t *)(i + 0x15); i = *(uint32_t *)(i + 4) )
           {
-            if ( v6 != *(_DWORD **)(i + 8) )
+            if ( v6 != *(uint32_t **)(i + 8) )
               break;
-            v6 = (_DWORD *)i;
+            v6 = (uint32_t *)i;
           }
-          a3 = (_DWORD *)i;
+          a3 = (uint32_t *)i;
         }
         else
         {
-          v10 = (_DWORD *)v6[2];
-          for ( j = *v9; !*((_BYTE *)j + 0x15); j = (int *)*j )
+          v10 = (uint32_t *)v6[2];
+          for ( j = *v9; !*((uint8_t *)j + 0x15); j = (int *)*j )
             v10 = j;
           a3 = v10;
         }
       }
-      std::_Tree<std::_Tmap_traits<unsigned int,TriggerSystem::CTrigger *,std::less<unsigned int>,std::allocator<std::pair<unsigned int const,TriggerSystem::CTrigger *>>,0>>::erase(
+      std::_Tree<std::_Tmap_traits<uint32_t,TriggerSystem::CTrigger *,std::less<uint32_t>,std::allocator<std::pair<uint32_t const,TriggerSystem::CTrigger *>>,0>>::erase(
         this,
         &v13,
         v8);
@@ -1721,14 +1707,15 @@ int *__thiscall std::_Tree<std::_Tmap_traits<unsigned long,Mapping::LevelMap *,s
 // 1.1.0 FO: 0x00253440 | RVA: 0x00254040 | VA: 0x00654040 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall vector_tidy_253ED0(int this)
+void vector_tidy_253ED0(int this)
 {
-  if ( *(_DWORD *)this )
+  if ( *(uint32_t *)this )
     free(*(void **)this);
-  *(_DWORD *)this = 0;
-  *(_DWORD *)(this + 4) = 0;
-  *(_DWORD *)(this + 8) = 0;
+  *(uint32_t *)this = 0;
+  *(uint32_t *)(this + 4) = 0;
+  *(uint32_t *)(this + 8) = 0;
 }
 
 //======================================================================
@@ -1737,14 +1724,15 @@ void __thiscall vector_tidy_253ED0(int this)
 // 1.1.0 FO: 0x00253480 | RVA: 0x00254080 | VA: 0x00654080 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall vector_tidy_253F10(int this)
+void vector_tidy_253F10(int this)
 {
-  if ( *(_DWORD *)this )
+  if ( *(uint32_t *)this )
     free(*(void **)this);
-  *(_DWORD *)this = 0;
-  *(_DWORD *)(this + 4) = 0;
-  *(_DWORD *)(this + 8) = 0;
+  *(uint32_t *)this = 0;
+  *(uint32_t *)(this + 4) = 0;
+  *(uint32_t *)(this + 8) = 0;
 }
 
 //======================================================================
@@ -1753,17 +1741,18 @@ void __thiscall vector_tidy_253F10(int this)
 // 1.1.0 FO: 0x002534C0 | RVA: 0x002540C0 | VA: 0x006540C0 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int *__thiscall sub_253F50(int this)
+int *sub_253F50(int this)
 {
-  int v2; // [esp+0h] [ebp-4h] BYREF
+  int v2;
 
   v2 = this;
   return std::_Tree<std::_Tmap_traits<unsigned long,Mapping::LevelMap *,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,Mapping::LevelMap *>>,0>>::erase(
-           (_DWORD *)this,
+           (uint32_t *)this,
            &v2,
-           **(_DWORD ***)(this + 4),
-           *(_DWORD **)(this + 4));
+           **(uint32_t ***)(this + 4),
+           *(uint32_t **)(this + 4));
 }
 
 //======================================================================
@@ -1772,16 +1761,17 @@ int *__thiscall sub_253F50(int this)
 // 1.1.0 FO: 0x00253500 | RVA: 0x00254100 | VA: 0x00654100 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall sub_253F90(int this)
+void sub_253F90(int this)
 {
-  int v2; // [esp+4h] [ebp-4h] BYREF
+  int v2;
 
   std::_Tree<std::_Tmap_traits<unsigned long,Mapping::LevelMap *,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,Mapping::LevelMap *>>,0>>::erase(
-    (_DWORD *)this,
+    (uint32_t *)this,
     &v2,
-    **(_DWORD ***)(this + 4),
-    *(_DWORD **)(this + 4));
+    **(uint32_t ***)(this + 4),
+    *(uint32_t **)(this + 4));
   free(*(void **)(this + 4));
 }
 
@@ -1791,14 +1781,15 @@ void __thiscall sub_253F90(int this)
 // 1.1.0 FO: 0x00253540 | RVA: 0x00254140 | VA: 0x00654140 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall vector_tidy_253FD0(int this)
+void vector_tidy_253FD0(int this)
 {
-  if ( *(_DWORD *)this )
+  if ( *(uint32_t *)this )
     free(*(void **)this);
-  *(_DWORD *)this = 0;
-  *(_DWORD *)(this + 4) = 0;
-  *(_DWORD *)(this + 8) = 0;
+  *(uint32_t *)this = 0;
+  *(uint32_t *)(this + 4) = 0;
+  *(uint32_t *)(this + 8) = 0;
 }
 
 //======================================================================
@@ -1827,14 +1818,15 @@ void __thiscall sub_254020(int this)
 // 1.1.0 FO: 0x002535D0 | RVA: 0x002541D0 | VA: 0x006541D0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall vector_tidy_254060(int this)
+void vector_tidy_254060(int this)
 {
-  if ( *(_DWORD *)this )
+  if ( *(uint32_t *)this )
     free(*(void **)this);
-  *(_DWORD *)this = 0;
-  *(_DWORD *)(this + 4) = 0;
-  *(_DWORD *)(this + 8) = 0;
+  *(uint32_t *)this = 0;
+  *(uint32_t *)(this + 4) = 0;
+  *(uint32_t *)(this + 8) = 0;
 }
 
 //======================================================================
@@ -1843,14 +1835,15 @@ void __thiscall vector_tidy_254060(int this)
 // 1.1.0 FO: 0x00253610 | RVA: 0x00254210 | VA: 0x00654210 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall vector_tidy_2540A0(int this)
+void vector_tidy_2540A0(int this)
 {
-  if ( *(_DWORD *)this )
+  if ( *(uint32_t *)this )
     free(*(void **)this);
-  *(_DWORD *)this = 0;
-  *(_DWORD *)(this + 4) = 0;
-  *(_DWORD *)(this + 8) = 0;
+  *(uint32_t *)this = 0;
+  *(uint32_t *)(this + 4) = 0;
+  *(uint32_t *)(this + 8) = 0;
 }
 
 //======================================================================
@@ -1874,70 +1867,71 @@ void __thiscall vector_tidy_2540E0(int this)
 // FO: 0x00253520 | RVA: 0x00254120 | VA: 0x00654120 | address: VERIFIED
 // 1.1.0 FO: 0x00253690 | RVA: 0x00254290 | VA: 0x00654290 | code: same
 // called by: WinMain, call_ReleaseBlock0_2542E0, call_ReleaseBlock0_254310
+// call: __thiscall
 //======================================================================
-void __thiscall ReleaseBlock0(int this)
+void ReleaseBlock0(int this)
 {
-  int v2; // [esp+Ch] [ebp-4h] BYREF
+  int v2;
 
-  std::_Tree<std::_Tmap_traits<unsigned long,Mapping::ActMap *,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,Mapping::ActMap *>>,0>>::clear((_DWORD *)(this + 0x180));
-  std::_Tree<std::_Tmap_traits<unsigned long,Mapping::ActMap *,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,Mapping::ActMap *>>,0>>::clear((_DWORD *)(this + 0x190));
-  if ( *(_DWORD *)(this + 0x1A0) )
+  std::_Tree<std::_Tmap_traits<unsigned long,Mapping::ActMap *,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,Mapping::ActMap *>>,0>>::clear((uint32_t *)(this + 0x180));
+  std::_Tree<std::_Tmap_traits<unsigned long,Mapping::ActMap *,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,Mapping::ActMap *>>,0>>::clear((uint32_t *)(this + 0x190));
+  if ( *(uint32_t *)(this + 0x1A0) )
     free(*(void **)(this + 0x1A0));
-  *(_DWORD *)(this + 0x1A0) = 0;
-  *(_DWORD *)(this + 0x1A4) = 0;
-  *(_DWORD *)(this + 0x1A8) = 0;
+  *(uint32_t *)(this + 0x1A0) = 0;
+  *(uint32_t *)(this + 0x1A4) = 0;
+  *(uint32_t *)(this + 0x1A8) = 0;
   std::_Tree<std::_Tmap_traits<unsigned long,Mapping::LevelMap *,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,Mapping::LevelMap *>>,0>>::erase(
-    (_DWORD *)(this + 0x190),
+    (uint32_t *)(this + 0x190),
     &v2,
-    **(_DWORD ***)(this + 0x194),
-    *(_DWORD **)(this + 0x194));
+    **(uint32_t ***)(this + 0x194),
+    *(uint32_t **)(this + 0x194));
   free(*(void **)(this + 0x194));
   std::_Tree<std::_Tmap_traits<unsigned long,Mapping::LevelMap *,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,Mapping::LevelMap *>>,0>>::erase(
-    (_DWORD *)(this + 0x180),
+    (uint32_t *)(this + 0x180),
     &v2,
-    **(_DWORD ***)(this + 0x184),
-    *(_DWORD **)(this + 0x184));
+    **(uint32_t ***)(this + 0x184),
+    *(uint32_t **)(this + 0x184));
   free(*(void **)(this + 0x184));
-  if ( *(_DWORD *)(this + 0x70) )
+  if ( *(uint32_t *)(this + 0x70) )
     free(*(void **)(this + 0x70));
-  *(_DWORD *)(this + 0x70) = 0;
-  *(_DWORD *)(this + 0x74) = 0;
-  *(_DWORD *)(this + 0x78) = 0;
-  if ( *(_DWORD *)(this + 0x60) )
+  *(uint32_t *)(this + 0x70) = 0;
+  *(uint32_t *)(this + 0x74) = 0;
+  *(uint32_t *)(this + 0x78) = 0;
+  if ( *(uint32_t *)(this + 0x60) )
     free(*(void **)(this + 0x60));
-  *(_DWORD *)(this + 0x60) = 0;
-  *(_DWORD *)(this + 0x64) = 0;
-  *(_DWORD *)(this + 0x68) = 0;
-  if ( *(_DWORD *)(this + 0x50) )
+  *(uint32_t *)(this + 0x60) = 0;
+  *(uint32_t *)(this + 0x64) = 0;
+  *(uint32_t *)(this + 0x68) = 0;
+  if ( *(uint32_t *)(this + 0x50) )
     free(*(void **)(this + 0x50));
-  *(_DWORD *)(this + 0x50) = 0;
-  *(_DWORD *)(this + 0x54) = 0;
-  *(_DWORD *)(this + 0x58) = 0;
-  if ( *(_DWORD *)(this + 0x40) )
+  *(uint32_t *)(this + 0x50) = 0;
+  *(uint32_t *)(this + 0x54) = 0;
+  *(uint32_t *)(this + 0x58) = 0;
+  if ( *(uint32_t *)(this + 0x40) )
     free(*(void **)(this + 0x40));
-  *(_DWORD *)(this + 0x40) = 0;
-  *(_DWORD *)(this + 0x44) = 0;
-  *(_DWORD *)(this + 0x48) = 0;
-  if ( *(_DWORD *)(this + 0x30) )
+  *(uint32_t *)(this + 0x40) = 0;
+  *(uint32_t *)(this + 0x44) = 0;
+  *(uint32_t *)(this + 0x48) = 0;
+  if ( *(uint32_t *)(this + 0x30) )
     free(*(void **)(this + 0x30));
-  *(_DWORD *)(this + 0x30) = 0;
-  *(_DWORD *)(this + 0x34) = 0;
-  *(_DWORD *)(this + 0x38) = 0;
-  if ( *(_DWORD *)(this + 0x20) )
+  *(uint32_t *)(this + 0x30) = 0;
+  *(uint32_t *)(this + 0x34) = 0;
+  *(uint32_t *)(this + 0x38) = 0;
+  if ( *(uint32_t *)(this + 0x20) )
     free(*(void **)(this + 0x20));
-  *(_DWORD *)(this + 0x20) = 0;
-  *(_DWORD *)(this + 0x24) = 0;
-  *(_DWORD *)(this + 0x28) = 0;
-  if ( *(_DWORD *)(this + 0x10) )
+  *(uint32_t *)(this + 0x20) = 0;
+  *(uint32_t *)(this + 0x24) = 0;
+  *(uint32_t *)(this + 0x28) = 0;
+  if ( *(uint32_t *)(this + 0x10) )
     free(*(void **)(this + 0x10));
-  *(_DWORD *)(this + 0x10) = 0;
-  *(_DWORD *)(this + 0x14) = 0;
-  *(_DWORD *)(this + 0x18) = 0;
-  if ( *(_DWORD *)this )
+  *(uint32_t *)(this + 0x10) = 0;
+  *(uint32_t *)(this + 0x14) = 0;
+  *(uint32_t *)(this + 0x18) = 0;
+  if ( *(uint32_t *)this )
     free(*(void **)this);
-  *(_DWORD *)this = 0;
-  *(_DWORD *)(this + 4) = 0;
-  *(_DWORD *)(this + 8) = 0;
+  *(uint32_t *)this = 0;
+  *(uint32_t *)(this + 4) = 0;
+  *(uint32_t *)(this + 8) = 0;
 }
 
 //======================================================================
@@ -1946,8 +1940,9 @@ void __thiscall ReleaseBlock0(int this)
 // 1.1.0 FO: 0x00253850 | RVA: 0x00254450 | VA: 0x00654450 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void *__thiscall call_ReleaseBlock0_2542E0(void *Block, char a2)
+void *call_ReleaseBlock0_2542E0(void *Block, char a2)
 {
   ReleaseBlock0((int)Block);
   if ( (a2 & 1) != 0 )
@@ -1964,13 +1959,13 @@ void *__thiscall call_ReleaseBlock0_2542E0(void *Block, char a2)
 //======================================================================
 void call_ReleaseBlock0_254310()
 {
-  cQlocMessageText *v0; // esi
+  cQlocMessageText *Block2;
 
   if ( gQlocText )
   {
-    v0 = gQlocText;
+    Block2 = gQlocText;
     ReleaseBlock0((int)gQlocText);
-    free(v0);
+    free(Block2);
     gQlocText = 0;
   }
 }
@@ -1980,38 +1975,40 @@ void call_ReleaseBlock0_254310()
 // FO: 0x00253740 | RVA: 0x00254340 | VA: 0x00654340 | address: VERIFIED
 // 1.1.0 FO: 0x002538B0 | RVA: 0x002544B0 | VA: 0x006544B0 | code: same
 // called by: sub_670F90
+// does: Entry point of the program: starts all systems and runs the main loop.
+// call: int __userpurge WinMain@<eax>(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nShowCmd)
 //======================================================================
-int __userpurge WinMain@<eax>(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nShowCmd)
+int WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nShowCmd)
 {
-  DWORD v5; // eax
-  int i; // eax
-  HANDLE CurrentThread; // eax
-  DWORD_PTR v8; // esi
-  HANDLE v9; // eax
-  HANDLE v10; // eax
-  DWORD_PTR v11; // esi
-  double v12; // st7
-  double v13; // st7
-  double v14; // st6
-  HANDLE v15; // eax
-  Flags_STATUS_3 state; // eax
-  GLOBAL_WK *v17; // eax
-  cQlocMessageText *v18; // esi
-  cQloc *Qloc; // eax
-  cQlocLocalisedText *v20; // esi
-  _BYTE v21[8]; // [esp+24h] [ebp-1CCh] BYREF
-  LARGE_INTEGER v22; // [esp+2Ch] [ebp-1C4h] BYREF
-  LARGE_INTEGER l; // [esp+34h] [ebp-1BCh] BYREF
-  LARGE_INTEGER v24; // [esp+3Ch] [ebp-1B4h] BYREF
-  LARGE_INTEGER v25; // [esp+44h] [ebp-1ACh] BYREF
-  LARGE_INTEGER v26; // [esp+4Ch] [ebp-1A4h] BYREF
-  LARGE_INTEGER PerformanceCount; // [esp+54h] [ebp-19Ch] BYREF
-  double v28; // [esp+5Ch] [ebp-194h]
-  double targetFrameTime_; // [esp+64h] [ebp-18Ch]
-  Bio4Module m; // [esp+6Ch] [ebp-184h] BYREF
-  GXTexObj v31; // [esp+15Ch] [ebp-94h] BYREF
-  float v32[4][4]; // [esp+17Ch] [ebp-74h] BYREF
-  float mm[3][4]; // [esp+1BCh] [ebp-34h] BYREF
+  DWORD oSGetTickRet;
+  int i;
+  HANDLE CurrentThread;
+  DWORD_PTR setThreadAffinityMaskRet;
+  HANDLE currentThread;
+  HANDLE currentThread2;
+  DWORD_PTR setThreadAffinityMaskRet2;
+  double v12;
+  double v13;
+  double targetFrameTime_2;
+  HANDLE currentThread3;
+  Flags_STATUS_3 state;
+  GLOBAL_WK *game;
+  cQlocMessageText *Block2;
+  cQloc *Qloc;
+  cQlocLocalisedText *Block3;
+  uint8_t v21[8];
+  LARGE_INTEGER v22;
+  LARGE_INTEGER l;
+  LARGE_INTEGER v24;
+  LARGE_INTEGER v25;
+  LARGE_INTEGER v26;
+  LARGE_INTEGER PerformanceCount;
+  double v28;
+  double targetFrameTime_;
+  Bio4Module m;
+  GXTexObj v31;
+  float mtx2[4][4];
+  float mm[3][4];
 
   InitializeCriticalSection(&CriticalSection);
   InitSteamService_Callback(&m);
@@ -2034,9 +2031,9 @@ LABEL_4:
     {
       g_IsNoLoading = 1;
       dword_85A67C = 0;
-      v5 = OSGetTick();
+      oSGetTickRet = OSGetTick();
       flt_863A34 = 0.0;
-      g_NowLoadingStartTick = v5;
+      g_NowLoadingStartTick = oSGetTickRet;
       byte_862FD4 = 0;
       byte_85A671 = 0;
       g_IsNowLoading = 1;
@@ -2068,7 +2065,7 @@ LABEL_4:
       pSys->field_20 = pRK->field_88;
       pSys->field_24 = pRK->field_8C;
       for ( i = 0xB; i < 0x1F; ++i )
-        pSys->flags_CONFIG_0[i] = *(_DWORD *)&pRK->head_0[i * 4 - 4];
+        pSys->flags_CONFIG_0[i] = *(uint32_t *)&pRK->head_0[i * 4 - 4];
       if ( (pRK->flags_SYSTEM_20 & 0x80000000) != 0 )
         pG->Flags_SYSTEM_0_54 |= SYS_OMAKE_ADA_GAME;
       if ( (pRK->flags_SYSTEM_20 & 0x40000000) != 0 )
@@ -2099,11 +2096,11 @@ LABEL_4:
     QueryPerformanceFrequency(&Frequency);
     gFrequencyTick = (double)Frequency.QuadPart / 60.0;
     CurrentThread = GetCurrentThread();
-    v8 = SetThreadAffinityMask(CurrentThread, 0);
+    setThreadAffinityMaskRet = SetThreadAffinityMask(CurrentThread, 0);
     QueryPerformanceFrequency(&PerformanceFrequency);
     QueryPerformanceCounter(&::PerformanceCount);
-    v9 = GetCurrentThread();
-    SetThreadAffinityMask(v9, v8);
+    currentThread = GetCurrentThread();
+    SetThreadAffinityMask(currentThread, setThreadAffinityMaskRet);
     while ( sKeepRunning )
     {
       if ( gGameState->ExitState_C )
@@ -2119,8 +2116,8 @@ LABEL_4:
         dword_865A3C |= 1u;
         PerformanceCurTicks = ::PerformanceCount.QuadPart;
       }
-      v10 = GetCurrentThread();
-      v11 = SetThreadAffinityMask(v10, 0);
+      currentThread2 = GetCurrentThread();
+      setThreadAffinityMaskRet2 = SetThreadAffinityMask(currentThread2, 0);
       QueryPerformanceCounter(&PerformanceCount);
       if ( ConfigGetVariableFramerate() )
       {
@@ -2142,27 +2139,27 @@ LABEL_4:
         QueryPerformanceCounter(&PerformanceCount);
         v13 = ((double)PerformanceCount.QuadPart - (double)PerformanceCurTicks) / (double)PerformanceFrequency.QuadPart;
         v28 = v13;
-        v14 = targetFrameTime_;
+        targetFrameTime_2 = targetFrameTime_;
         if ( targetFrameTime_ > v13 || v13 < 0.01666666753590107 )
         {
           Sleep(0);
           v13 = v28;
-          v14 = targetFrameTime_;
+          targetFrameTime_2 = targetFrameTime_;
         }
       }
-      while ( v14 > v13 || v13 < 0.01666666753590107 );
-      if ( 0.0 == v14 )
+      while ( targetFrameTime_2 > v13 || v13 < 0.01666666753590107 );
+      if ( 0.0 == targetFrameTime_2 )
       {
         if ( v13 > 0.03333333507180214 )
           v13 = 0.03333333507180214;
       }
       else
       {
-        v13 = v14;
+        v13 = targetFrameTime_2;
       }
       pG->deltaTime_70 = v13 * 30.0;
-      v15 = GetCurrentThread();
-      SetThreadAffinityMask(v15, v11);
+      currentThread3 = GetCurrentThread();
+      SetThreadAffinityMask(currentThread3, setThreadAffinityMaskRet2);
       PerformanceCurTicks = PerformanceCount.QuadPart;
       nullfunc_83();
       QueryPerformanceCounter(&l);
@@ -2188,13 +2185,13 @@ LABEL_4:
       }
       TaskScheduler();
       ProcessTickGet(5u, "TaskScheduler");
-      v17 = pG;
+      game = pG;
       if ( (pG->Flags_SYSTEM_0_54 & SYS_TRANS_STOP) == 0 || (pG->Flags_STATUS_0_501C[0] & STA_SUB_SCRN) != 0 )
       {
         IDSystem::move(&IdSys);
-        v17 = pG;
+        game = pG;
       }
-      if ( (v17->Flags_SYSTEM_0_54 & SYS_TRANS_STOP) == 0 || (v17->Flags_STATUS_0_501C[0] & STA_SUB_SCRN) != 0 )
+      if ( (game->Flags_SYSTEM_0_54 & SYS_TRANS_STOP) == 0 || (game->Flags_STATUS_0_501C[0] & STA_SUB_SCRN) != 0 )
         IDSystem::trans(&IdSys);
       QueryPerformanceCounter(&v25);
       dbl_862FC0 = (double)v25.QuadPart / gFrequencyTick;
@@ -2232,8 +2229,8 @@ LABEL_4:
         HIDWORD(targetFrameTime_) = (int)Screen.width;
         j_j_GXInitTexObj(&v31, v21, SWORD2(targetFrameTime_), (int)Screen.height, (GXTexFmt)6, 8, 0, 0, 0, 0x64);
         GXLoadTexObj(&v31, (GXTexMapID)0);
-        C_MTXOrtho(v32, 0.0, Screen.height, 0.0, Screen.width, 1.0, 10000.0);
-        GXSetProjection(v32, (GXProjectionType)1);
+        C_MTXOrtho(mtx2, 0.0, Screen.height, 0.0, Screen.width, 1.0, 10000.0);
+        GXSetProjection(mtx2, (GXProjectionType)1);
         PSMTXTrans(mm, 0.0, 0.0, -4.0);
         GXLoadPosMtxImm(mm, 0);
         GXSetCurrentMtx(0);
@@ -2310,9 +2307,9 @@ LABEL_4:
     }
     if ( gQlocText )
     {
-      v18 = gQlocText;
+      Block2 = gQlocText;
       ReleaseBlock0((int)gQlocText);
-      free(v18);
+      free(Block2);
       gQlocText = 0;
     }
     FreeBlock130();
@@ -2323,9 +2320,9 @@ LABEL_4:
       CreateMainLoopThread();
     if ( pBlock )
     {
-      v20 = pBlock;
+      Block3 = pBlock;
       free_pBlock((void **)&pBlock->ptr_0);
-      free(v20);
+      free(Block3);
       pBlock = 0;
     }
     ExitSteamFunction((SteamLeaderboard *)&m);
@@ -2337,27 +2334,6 @@ LABEL_4:
     return 0xFFFFFFFF;
   }
 }
-// 9CFA: using guessed type int j_Init_KeyIconMapping(void);
-// 806F38: using guessed type char sKeepRunning;
-// 85A5B0: using guessed type double g_GPUUsage;
-// 85A5B8: using guessed type int g_NowLoadingStartTick;
-// 85A5C8: using guessed type double dbl_85A5C8;
-// 85A671: using guessed type char byte_85A671;
-// 85A672: using guessed type char g_IsNoLoading;
-// 85A673: using guessed type char g_IsNowLoading;
-// 85A67C: using guessed type int dword_85A67C;
-// 862EE8: using guessed type double dbl_862EE8;
-// 862FC0: using guessed type double dbl_862FC0;
-// 862FC8: using guessed type double gFrequencyTick;
-// 862FD4: using guessed type char byte_862FD4;
-// 863A20: using guessed type double g_CPUUsage;
-// 863A34: using guessed type float flt_863A34;
-// 863A40: using guessed type int pr_vsync_cnt;
-// 863A64: using guessed type char bGameWaitPlay;
-// 863A65: using guessed type char reset_check_2133;
-// 863A66: using guessed type char g_IsNotLoading;
-// 865A30: using guessed type __int64 PerformanceCurTicks;
-// 865A3C: using guessed type int dword_865A3C;
 
 //======================================================================
 // strrchr
@@ -2365,7 +2341,7 @@ LABEL_4:
 // 1.1.0 FO: 0x00254A90 | RVA: 0x00255690 | VA: 0x00655690 | code: same
 // called by: SubScreenAramRead, SubScreenExit, mem_alloc, sscrnDataFilename
 //======================================================================
-char *__cdecl strrchr(const char *Str, int Ch)
+char *strrchr(const char *Str, int Ch)
 {
   return strrchr(Str, Ch);
 }
@@ -2375,10 +2351,11 @@ char *__cdecl strrchr(const char *Str, int Ch)
 // FO: 0x00254930 | RVA: 0x00255530 | VA: 0x00655530 | address: VERIFIED
 // 1.1.0 FO: 0x00254AA0 | RVA: 0x002556A0 | VA: 0x006556A0 | code: same
 // called by: nobody found
+// call: uint32_t *__usercall noxref_2556A0@<eax>(int a1@<eax>, int a2@<ecx>)
 //======================================================================
-_DWORD *__usercall noxref_2556A0@<eax>(int a1@<eax>, int a2@<ecx>)
+uint32_t *noxref_2556A0(int size, int startAddr)
 {
-  return Memory_AllocateAligned(a2, a1, 0);
+  return Memory_AllocateAligned(startAddr, size, 0);
 }
 
 //======================================================================

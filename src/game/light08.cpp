@@ -10,10 +10,10 @@
 // 1.1.0 FO: 0x002510F0 | RVA: 0x00251CF0 | VA: 0x00651CF0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl Light08_Move(cLight08 *pLi)
+void Light08_Move(cLight08 *pLi)
 {
-  cEm *EmPtr; // eax
-  cParts *PartsPtr; // eax
+  cEm *EmPtr;
+  cParts *PartsPtr;
 
   if ( !pLi->MoveFree_78.Lit08.type )
   {
@@ -32,8 +32,9 @@ void __cdecl Light08_Move(cLight08 *pLi)
 // FO: 0x00251010 | RVA: 0x00251C10 | VA: 0x00651C10 | address: VERIFIED
 // 1.1.0 FO: 0x00251140 | RVA: 0x00251D40 | VA: 0x00651D40 | code: same
 // called by: cLightMgr::construct, j_j_cLight08::cLight08
+// call: __thiscall
 //======================================================================
-cLight08 *__thiscall cLight08::cLight08(cLight08 *this)
+cLight08 *cLight08::cLight08(cLight08 *this)
 {
   cLight::cLight(this);
   this->__vftable = &cLight08::`vftable';
@@ -46,8 +47,9 @@ cLight08 *__thiscall cLight08::cLight08(cLight08 *this)
 // 1.1.0 FO: 0x00251160 | RVA: 0x00251D60 | VA: 0x00651D60 | code: same
 // GameCube name: cLight08::~cLight08
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cLight08::cLight08_dtor_0(cLight08 *this)
+void cLight08::cLight08_dtor_0(cLight08 *this)
 {
   this->be_flag_4 &= 0xFFFFF9FE;
   this->__vftable = &cUnit::`vftable';
@@ -59,8 +61,9 @@ void __thiscall cLight08::cLight08_dtor_0(cLight08 *this)
 // 1.1.0 FO: 0x00251180 | RVA: 0x00251D80 | VA: 0x00651D80 | code: same
 // GameCube name: cLight08::~cLight08
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cLight08 *__thiscall cLight08::cLight08_dtor(cLight08 *this, int a2)
+cLight08 *cLight08::cLight08_dtor(cLight08 *this, int a2)
 {
   this->be_flag_4 &= 0xFFFFF9FE;
   this->__vftable = &cUnit::`vftable';
@@ -72,11 +75,12 @@ cLight08 *__thiscall cLight08::cLight08_dtor(cLight08 *this, int a2)
 // FO: 0x00251070 | RVA: 0x00251C70 | VA: 0x00651C70 | address: VERIFIED
 // 1.1.0 FO: 0x002511A0 | RVA: 0x00251DA0 | VA: 0x00651DA0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cLight08::move(cLight08 *this)
+void cLight08::move(cLight08 *this)
 {
-  cEm *EmPtr; // eax
-  cParts *PartsPtr; // eax
+  cEm *EmPtr;
+  cParts *PartsPtr;
 
   if ( !this->MoveFree_78.Lit01.Col.r )
   {

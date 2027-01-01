@@ -16,10 +16,10 @@ float flt_E7DB48; // weak | EXE VA 0x0127A2C8 (1.1.0: 0x0127DB48) VERIFIED
 // 1.1.0 FO: 0x005D2170 | RVA: 0x005D2D70 | VA: 0x009D2D70 | code: same
 // address taken by: prologSt3
 //======================================================================
-void __cdecl R347Main()
+void R347Main()
 {
-  unsigned int i; // esi
-  unsigned int j; // esi
+  uint32_t i;
+  uint32_t j;
 
   for ( i = 0; i < 8; ++i )
     cR31CPost::move(&g_R347_work->Post_18[i]);
@@ -33,10 +33,10 @@ void __cdecl R347Main()
 // 1.1.0 FO: 0x005D21E0 | RVA: 0x005D2DE0 | VA: 0x009D2DE0 | code: same
 // address taken by: R347Init
 //======================================================================
-void __cdecl R347EventS01_mb()
+void R347EventS01_mb()
 {
-  Vec ang; // [esp+Ch] [ebp-1Ch] BYREF
-  Vec pos; // [esp+18h] [ebp-10h] BYREF
+  Vec ang;
+  Vec pos;
 
   FadeSet(FADE_NO_SCENARIO, 0, 0xFF000000, 0, 0, 0);
   EventMgr::EvtReadExec(&EvtMgr, "event/evd/r31cs01.evd", 0, 0);
@@ -57,22 +57,22 @@ void __cdecl R347EventS01_mb()
 // 1.1.0 FO: 0x005D22B0 | RVA: 0x005D2EB0 | VA: 0x009D2EB0 | code: same
 // address taken by: R347Init
 //======================================================================
-void __cdecl Evt_R31CS01_Func_R347(Event *pEvent)
+void Evt_R31CS01_Func_R347(Event *pEvent)
 {
-  Event *v1; // esi
-  int NowCut_A0; // eax
-  uint32_t MaxFrame_9C; // ecx
-  cObjScr *ObjPtr; // eax
-  cObjScr *v5; // eax
-  float NowFrame_98; // [esp+Ch] [ebp-4h] BYREF
+  Event *event;
+  int NowCut;
+  uint32_t MaxFrame;
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  float NowFrame;
 
-  v1 = pEvent;
+  event = pEvent;
   switch ( pEvent->FuncType_F0 )
   {
-    case 0u:
+    case 0:
       pG->Flags_ROOM_0_174[0] &= ~0x10000000u;
       break;
-    case 1u:
+    case 1:
       if ( !pEvent->NowCut_A0 )
       {
         pEvent = (Event *)LODWORD(pEvent->NowFrame_98);
@@ -82,52 +82,52 @@ void __cdecl Evt_R31CS01_Func_R347(Event *pEvent)
           dword_E7DB44 = 1;
         }
       }
-      NowCut_A0 = v1->NowCut_A0;
-      if ( NowCut_A0 )
+      NowCut = event->NowCut_A0;
+      if ( NowCut )
       {
-        if ( NowCut_A0 == 4 )
+        if ( NowCut == 4 )
         {
           ObjPtr = SmdGetObjPtr(0x97);
           if ( ObjPtr )
             ObjPtr->be_flag_4 &= ~2u;
         }
-        else if ( NowCut_A0 == 7 )
+        else if ( NowCut == 7 )
         {
-          NowFrame_98 = v1->NowFrame_98;
-          if ( FixedFrame::operator>=(&NowFrame_98, 0x3C) )
+          NowFrame = event->NowFrame_98;
+          if ( FixedFrame::operator>=(&NowFrame, 0x3C) )
           {
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "em3900d", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "em3900d", 0, 0) )
             {
-              MaxFrame_9C = v1->MaxFrame_9C;
-              NowFrame_98 = v1->NowFrame_98;
-              NowFrame_98 = NowFrame_98 - 60.0;
-              NowFrame_98 = NowFrame_98 / (double)(int)(MaxFrame_9C - 0x3C);
-              *(float *)&pEvent[1].StatusFlag_44 = 1.0 - NowFrame_98;
+              MaxFrame = event->MaxFrame_9C;
+              NowFrame = event->NowFrame_98;
+              NowFrame = NowFrame - 60.0;
+              NowFrame = NowFrame / (double)(int)(MaxFrame - 0x3C);
+              *(float *)&pEvent[1].StatusFlag_44 = 1.0 - NowFrame;
             }
-            Event::GetMod(v1, (uint32_t *)&pEvent, "em3900e", 0, 0);
+            Event::GetMod(event, (uint32_t *)&pEvent, "em3900e", 0, 0);
           }
         }
       }
       else
       {
-        if ( Event::GetMod(v1, (uint32_t *)&pEvent, "em3900c", 0, 0) )
+        if ( Event::GetMod(event, (uint32_t *)&pEvent, "em3900c", 0, 0) )
           pEvent[1].Name_18[7] = 1;
-        if ( Event::GetMod(v1, (uint32_t *)&pEvent, "em3900d", 0, 0) )
+        if ( Event::GetMod(event, (uint32_t *)&pEvent, "em3900d", 0, 0) )
           pEvent[1].Name_18[7] = 1;
-        if ( Event::GetMod(v1, (uint32_t *)&pEvent, "em3900e", 0, 0) )
+        if ( Event::GetMod(event, (uint32_t *)&pEvent, "em3900e", 0, 0) )
           pEvent[1].Name_18[7] = 1;
-        if ( Event::GetMod(v1, (uint32_t *)&pEvent, "em3900f", 0, 0) )
+        if ( Event::GetMod(event, (uint32_t *)&pEvent, "em3900f", 0, 0) )
           pEvent[1].Name_18[7] = 1;
-        if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evmb800", 0, 0) )
+        if ( Event::GetMod(event, (uint32_t *)&pEvent, "evmb800", 0, 0) )
           pEvent->be_flag_4 |= 0x10u;
       }
       break;
-    case 2u:
-      v5 = SmdGetObjPtr(0x97);
-      if ( v5 )
-        v5->be_flag_4 |= 2u;
+    case 2:
+      scrObj = SmdGetObjPtr(0x97);
+      if ( scrObj )
+        scrObj->be_flag_4 |= 2u;
       break;
-    case 3u:
+    case 3:
       if ( (pEvent->StatusFlag_44 & 0x4000) == 0 )
         EventMgr::EvtSndStrPlay(&EvtMgr, EvtMgr.NowExeEvtName_1C, 1, 0x8B, EvtTsfTask, 0.0);
       break;
@@ -135,7 +135,6 @@ void __cdecl Evt_R31CS01_Func_R347(Event *pEvent)
       return;
   }
 }
-// E7DB44: using guessed type int dword_E7DB44;
 
 //======================================================================
 // R347Init
@@ -143,7 +142,7 @@ void __cdecl Evt_R31CS01_Func_R347(Event *pEvent)
 // 1.1.0 FO: 0x005D2590 | RVA: 0x005D3190 | VA: 0x009D3190 | code: same
 // address taken by: prologSt3
 //======================================================================
-void __cdecl R347Init()
+void R347Init()
 {
   dword_E7DB44 = 0;
   g_R347_work = (R347_WORK_mb *)mem_calloc(0x59Cu, 0, 0, 1, 0xDu);
@@ -151,7 +150,6 @@ void __cdecl R347Init()
   SceExec(0x14u, R347EventS01_mb, 0, 0, SCE_PRIO_2, 0);
   pG->Flags_SCENARIO_2_52D4[0] |= SCF_R31C_IN;
 }
-// E7DB44: using guessed type int dword_E7DB44;
 
 //======================================================================
 // dynInit_flt_E7DB48_plusPi_702E60
@@ -164,6 +162,4 @@ void dynInit_flt_E7DB48_plusPi_702E60()
 {
   flt_E7DB48 = flt_82EE60 + 3.141592741012573;
 }
-// 82EE60: using guessed type float flt_82EE60;
-// E7DB48: using guessed type float flt_E7DB48;
 

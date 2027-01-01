@@ -164,8 +164,9 @@ char donfire_1055; // weak | EXE VA 0x00C75FB6 (1.1.0: 0x00C79836) VERIFIED
 // FO: 0x0033BD50 | RVA: 0x0033C950 | VA: 0x0073C950 | address: VERIFIED
 // 1.1.0 FO: 0x0033CC40 | RVA: 0x0033D840 | VA: 0x0073D840 | code: same
 // called by: OpeSetOpenTerm, SceAdaHookShot, Wep41_equipWeapon, Wep42_equipWeapon, Wep45_equipWeapon, cObjAdaAllow::init, cObjAllow::init, wep19_equipWeapon (+1 more)
+// call: __thiscall
 //======================================================================
-void __thiscall cObjWep::parentSet(cObjWep *this, cModel *pMod, uint32_t parts_no, Vec *pOffset, Vec *pAng)
+void cObjWep::parentSet(cObjWep *this, cModel *pMod, uint32_t parts_no, Vec *pOffset, Vec *pAng)
 {
   this->m_pParent_34C = pMod;
   this->childParts_F4->cObj::cModel::pParent_6C = cModel::getPartsPtr(pMod, parts_no);
@@ -178,23 +179,24 @@ void __thiscall cObjWep::parentSet(cObjWep *this, cModel *pMod, uint32_t parts_n
 // FO: 0x0033BDE0 | RVA: 0x0033C9E0 | VA: 0x0073C9E0 | address: VERIFIED
 // 1.1.0 FO: 0x0033CCD0 | RVA: 0x0033D8D0 | VA: 0x0073D8D0 | code: same
 // called by: cObjLauncher::drop
+// call: __thiscall
 //======================================================================
-void __thiscall cObjWep::parentRelease(cObjWep *this)
+void cObjWep::parentRelease(cObjWep *this)
 {
-  cParts *childParts_F4; // edx
-  cCoord *pParent_6C; // eax
-  float z; // eax
+  cParts *childParts;
+  cCoord *pParent;
+  float z;
 
-  childParts_F4 = this->childParts_F4;
-  pParent_6C = childParts_F4->pParent_6C;
-  this->pos_94.x = pParent_6C->world_70.x;
-  this->pos_94.y = pParent_6C->world_70.y;
-  z = pParent_6C->world_70.z;
+  childParts = this->childParts_F4;
+  pParent = childParts->pParent_6C;
+  this->pos_94.x = pParent->world_70.x;
+  this->pos_94.y = pParent->world_70.y;
+  z = pParent->world_70.z;
   this->ang_A0.x = 0.0;
   this->pos_94.z = z;
   this->ang_A0.y = 0.0;
   this->ang_A0.z = 0.0;
-  childParts_F4->pParent_6C = this;
+  childParts->pParent_6C = this;
   this->childParts_F4->pos_94.x = 0.0;
   this->childParts_F4->pos_94.y = 0.0;
   this->childParts_F4->pos_94.z = 0.0;
@@ -209,22 +211,23 @@ void __thiscall cObjWep::parentRelease(cObjWep *this)
 // FO: 0x0033BEA0 | RVA: 0x0033CAA0 | VA: 0x0073CAA0 | address: VERIFIED
 // 1.1.0 FO: 0x0033CD90 | RVA: 0x0033D990 | VA: 0x0073D990 | code: same
 // called by: cObjAdaBow::interrupt, cObjAdaBow::moveDown, cObjBow::init, cObjBow::interrupt, cObjBow::moveDown, cObjCivilian::init, cObjFn57::init, cObjGovernmentWep06::init (+34 more)
+// call: __thiscall
 //======================================================================
-void __thiscall cObjWep::resetMotion(cObjWep *this)
+void cObjWep::resetMotion(cObjWep *this)
 {
-  uint16_t *motionData_330; // eax
-  uint32_t m_StopSeId_358; // eax
+  uint16_t *motionData;
+  uint32_t StopSeId;
 
-  if ( !cItemMgr::bulletNum(&ItemMgr) && (motionData_330 = this->motionData_330) != 0
-    || (motionData_330 = this->motionDataBackup_32C) != 0 )
+  if ( !cItemMgr::bulletNum(&ItemMgr) && (motionData = this->motionData_330) != 0
+    || (motionData = this->motionDataBackup_32C) != 0 )
   {
-    cModel::motionSet(this, motionData_330, 0, 0, (MOTION_FLAGS_mb)1u, 0);
+    cModel::motionSet(this, motionData, 0, 0, (MOTION_FLAGS_mb)1u, 0);
     cModel::motionMove(this);
   }
-  m_StopSeId_358 = this->m_StopSeId_358;
-  if ( m_StopSeId_358 )
-    SndStop(m_StopSeId_358, 0);
-  *(_WORD *)&this->r_no_0_352 = 0;
+  StopSeId = this->m_StopSeId_358;
+  if ( StopSeId )
+    SndStop(StopSeId, 0);
+  *(uint16_t *)&this->r_no_0_352 = 0;
   this->Motion_1D8.Seq_speed_C0 = 1.0;
 }
 
@@ -233,8 +236,10 @@ void __thiscall cObjWep::resetMotion(cObjWep *this)
 // FO: 0x0033BF20 | RVA: 0x0033CB20 | VA: 0x0073CB20 | address: VERIFIED
 // 1.1.0 FO: 0x0033CE10 | RVA: 0x0033DA10 | VA: 0x0073DA10 | code: same
 // called by: wep02_r3_fire00, wep07_r3_fire00, wep09_r3_fire00, wep11_r3_fire00, wep13_r3_fire00, wep14_r3_fire00, wep17_r3_fire00, wep28_r3_fire00 (+2 more)
+// does: Spends one round of the equipped weapon.
+// call: __thiscall
 //======================================================================
-bool __thiscall cObjWep::trigger(cObjWep *this)
+bool cObjWep::trigger(cObjWep *this)
 {
   return cItemMgr::trigger(&ItemMgr);
 }
@@ -244,8 +249,10 @@ bool __thiscall cObjWep::trigger(cObjWep *this)
 // FO: 0x0033BF30 | RVA: 0x0033CB30 | VA: 0x0073CB30 | address: VERIFIED
 // 1.1.0 FO: 0x0033CE20 | RVA: 0x0033DA20 | VA: 0x0073DA20 | code: same
 // called by: cObjAdaBow::interrupt, cObjHandGreWep19::setHand, cObjHandGreWep30::setHand, cObjHandGreWep41::setHand, cObjHandGreWep42::setHand, cObjHandGreWep45::setHand, cObjLauncher::init, wep02_r2_set (+14 more)
+// does: Tells whether the equipped weapon still has rounds.
+// call: __thiscall
 //======================================================================
-bool __thiscall cObjWep::bulletNum(cObjWep *this)
+bool cObjWep::bulletNum(cObjWep *this)
 {
   return cItemMgr::bulletNumCurrent(&ItemMgr) != 0;
 }
@@ -255,8 +262,10 @@ bool __thiscall cObjWep::bulletNum(cObjWep *this)
 // FO: 0x0033BF50 | RVA: 0x0033CB50 | VA: 0x0073CB50 | address: VERIFIED
 // 1.1.0 FO: 0x0033CE40 | RVA: 0x0033DA40 | VA: 0x0073DA40 | code: same
 // called by: cObjTompson::setMotion
+// does: Tells whether the equipped weapon can be reloaded.
+// call: __thiscall
 //======================================================================
-bool __thiscall cObjWep::reloadable(cObjWep *this)
+bool cObjWep::reloadable(cObjWep *this)
 {
   return cItemMgr::reloadable(&ItemMgr);
 }
@@ -266,13 +275,14 @@ bool __thiscall cObjWep::reloadable(cObjWep *this)
 // FO: 0x0033BF60 | RVA: 0x0033CB60 | VA: 0x0073CB60 | address: VERIFIED
 // 1.1.0 FO: 0x0033CE50 | RVA: 0x0033DA50 | VA: 0x0073DA50 | code: same
 // called by: cObjWep::drawLaserSight
+// call: void __usercall drawPoint(Vec *lcross@<esi>)
 //======================================================================
-void __usercall drawPoint(Vec *lcross@<esi>)
+void drawPoint(Vec *lcross)
 {
-  double v1; // st7
-  cEsp *ppEsp; // [esp+0h] [ebp-18h] BYREF
-  float v3; // [esp+4h] [ebp-14h]
-  Vec v; // [esp+8h] [ebp-10h] BYREF
+  double v1;
+  cEsp *ppEsp;
+  float v3;
+  Vec v;
 
   if ( EspEstSetSelect(0, 80u, 0, &ppEsp, 1) )
   {
@@ -313,38 +323,32 @@ void __usercall drawPoint(Vec *lcross@<esi>)
     }
   }
 }
-// 806F48: using guessed type int g_D3D_LaserAlpha;
-// 81B288: using guessed type float laset_max_size_1060;
-// 81B28C: using guessed type float laset_base_size_1061;
-// 81B290: using guessed type float laset_max_dist_1059;
-// 863A6C: using guessed type float g_D3D_LaserR;
-// 863A70: using guessed type float g_D3D_LaserG;
-// 863A74: using guessed type float g_D3D_LaserB;
 
 //======================================================================
 // cObjWep::getMarkerPos
 // FO: 0x0033C170 | RVA: 0x0033CD70 | VA: 0x0073CD70 | address: VERIFIED
 // 1.1.0 FO: 0x0033D060 | RVA: 0x0033DC60 | VA: 0x0073DC60 | code: same
 // called by: cObjLauncher::ckBoss, cObjWep::drawLaserSight
+// call: __thiscall
 //======================================================================
-void __thiscall cObjWep::getMarkerPos(cObjWep *this, Vec *lpos, Vec *lcross)
+void cObjWep::getMarkerPos(cObjWep *this, Vec *lpos, Vec *lcross)
 {
-  uint8_t weapon_no_4FC0; // dl
-  BOOL v4; // eax
-  float *v5; // edi
-  double v6; // st7
-  float y; // eax
-  float z; // ecx
-  float x; // edx
-  float v10; // eax
-  float v11; // ecx
-  float v12; // [esp+18h] [ebp-38h]
-  float v13; // [esp+18h] [ebp-38h]
-  float scale; // [esp+18h] [ebp-38h]
-  Vec a; // [esp+1Ch] [ebp-34h] BYREF
-  Vec Target_C; // [esp+28h] [ebp-28h] BYREF
-  Vec Campos_0; // [esp+34h] [ebp-1Ch] BYREF
-  Vec src; // [esp+40h] [ebp-10h] BYREF
+  uint8_t weapon_no;
+  BOOL idx2;
+  float *v5;
+  double v6;
+  float y;
+  float z;
+  float x;
+  float v10;
+  float v11;
+  float v12;
+  float v13;
+  float scale;
+  Vec a;
+  Vec Target2;
+  Vec Campos;
+  Vec src;
 
   if ( (dword_879814 & 1) == 0 )
   {
@@ -498,14 +502,14 @@ void __thiscall cObjWep::getMarkerPos(cObjWep *this, Vec *lpos, Vec *lcross)
     flt_879794 = 28.0;
     flt_879798 = 134.0;
   }
-  weapon_no_4FC0 = pG->weapon_no_4FC0;
-  switch ( weapon_no_4FC0 )
+  weapon_no = pG->weapon_no_4FC0;
+  switch ( weapon_no )
   {
-    case 9u:
-    case 0xAu:
-    case 0xDu:
+    case WEP_RIFLE:
+    case WEP_RIFLE_SEMI_AUTO:
+    case WEP_ROCKET_LAUNCHER_SPECIAL:
       goto LABEL_5;
-    case 0xEu:
+    case WEP_MINE_THROWER:
       if ( pG->weapon_type_4FC1 != 1 )
         goto LABEL_6;
 LABEL_5:
@@ -513,10 +517,10 @@ LABEL_5:
       break;
     default:
 LABEL_6:
-      v4 = weapon_no_4FC0 == 0xE || weapon_no_4FC0 == 0x2E;
-      v5 = cModel::getPartsPtr(this, v4)->mat_C[0];
+      idx2 = weapon_no == WEP_MINE_THROWER || weapon_no == WEP_NEW_WEAPON_SC;
+      v5 = cModel::getPartsPtr(this, idx2)->mat_C[0];
       PSMTXMultVec((const float (*)[4])v5, &stru_879550 + pG->weapon_no_4FC0, lpos);
-      if ( pG->weapon_no_4FC0 == 0x1C )
+      if ( pG->weapon_no_4FC0 == WEP_KRAUSER_S_BOW )
         v6 = 50000.0;
       else
         v6 = -50000.0;
@@ -528,8 +532,8 @@ LABEL_6:
       PSVECAdd(&a, lpos, lcross);
       if ( WPadMode == 1 )
       {
-        Campos_0 = pG->Camera_74.CamPoint_A4.Campos_0;
-        Target_C = pG->Camera_74.CamPoint_A4.Target_C;
+        Campos = pG->Camera_74.CamPoint_A4.Campos_0;
+        Target2 = pG->Camera_74.CamPoint_A4.Target_C;
         scale = PSVECDistance(lpos, lcross);
         CamPos2ScrnVec(WPadAimScreenX, WPadAimScreenY, &src);
         if ( 0.0 == src.x && 0.0 == src.y && 0.0 == src.z )
@@ -543,15 +547,15 @@ LABEL_6:
           PSVECNormalize(&src, &src);
         }
         PSVECScale(&src, &src, scale);
-        PSVECAdd(&Campos_0, &src, &Target_C);
-        y = Campos_0.y;
-        z = Campos_0.z;
-        lpos->x = Campos_0.x;
-        x = Target_C.x;
+        PSVECAdd(&Campos, &src, &Target2);
+        y = Campos.y;
+        z = Campos.z;
+        lpos->x = Campos.x;
+        x = Target2.x;
         lpos->y = y;
-        v10 = Target_C.y;
+        v10 = Target2.y;
         lpos->z = z;
-        v11 = Target_C.z;
+        v11 = Target2.z;
         lcross->x = x;
         lcross->y = v10;
         lcross->z = v11;
@@ -559,162 +563,15 @@ LABEL_6:
       break;
   }
 }
-// 82CAC0: using guessed type float WPadAimScreenX;
-// 82CAC4: using guessed type float WPadAimScreenY;
-// 87955C: using guessed type float flt_87955C;
-// 879560: using guessed type float flt_879560;
-// 879564: using guessed type float flt_879564;
-// 879568: using guessed type float flt_879568;
-// 87956C: using guessed type float flt_87956C;
-// 879570: using guessed type float flt_879570;
-// 879574: using guessed type float flt_879574;
-// 879578: using guessed type float flt_879578;
-// 87957C: using guessed type float flt_87957C;
-// 879580: using guessed type float flt_879580;
-// 879584: using guessed type float flt_879584;
-// 879588: using guessed type float flt_879588;
-// 87958C: using guessed type float flt_87958C;
-// 879590: using guessed type float flt_879590;
-// 879594: using guessed type float flt_879594;
-// 879598: using guessed type float flt_879598;
-// 87959C: using guessed type float flt_87959C;
-// 8795A0: using guessed type float flt_8795A0;
-// 8795A4: using guessed type float flt_8795A4;
-// 8795A8: using guessed type float flt_8795A8;
-// 8795AC: using guessed type float flt_8795AC;
-// 8795B0: using guessed type float flt_8795B0;
-// 8795B4: using guessed type float flt_8795B4;
-// 8795B8: using guessed type float flt_8795B8;
-// 8795BC: using guessed type float flt_8795BC;
-// 8795C0: using guessed type float flt_8795C0;
-// 8795C4: using guessed type float flt_8795C4;
-// 8795C8: using guessed type float flt_8795C8;
-// 8795CC: using guessed type float flt_8795CC;
-// 8795D0: using guessed type float flt_8795D0;
-// 8795D4: using guessed type float flt_8795D4;
-// 8795D8: using guessed type float flt_8795D8;
-// 8795DC: using guessed type float flt_8795DC;
-// 8795E0: using guessed type float flt_8795E0;
-// 8795E4: using guessed type float flt_8795E4;
-// 8795E8: using guessed type float flt_8795E8;
-// 8795EC: using guessed type float flt_8795EC;
-// 8795F0: using guessed type float flt_8795F0;
-// 8795F4: using guessed type float flt_8795F4;
-// 8795F8: using guessed type float flt_8795F8;
-// 8795FC: using guessed type float flt_8795FC;
-// 879600: using guessed type float flt_879600;
-// 879604: using guessed type float flt_879604;
-// 879608: using guessed type float flt_879608;
-// 87960C: using guessed type float flt_87960C;
-// 879610: using guessed type float flt_879610;
-// 879614: using guessed type float flt_879614;
-// 879618: using guessed type float flt_879618;
-// 87961C: using guessed type float flt_87961C;
-// 879620: using guessed type float flt_879620;
-// 879624: using guessed type float flt_879624;
-// 879628: using guessed type float flt_879628;
-// 87962C: using guessed type float flt_87962C;
-// 879630: using guessed type float flt_879630;
-// 879634: using guessed type float flt_879634;
-// 879638: using guessed type float flt_879638;
-// 87963C: using guessed type float flt_87963C;
-// 879640: using guessed type float flt_879640;
-// 879644: using guessed type float flt_879644;
-// 879648: using guessed type float flt_879648;
-// 87964C: using guessed type float flt_87964C;
-// 879650: using guessed type float flt_879650;
-// 879654: using guessed type float flt_879654;
-// 879658: using guessed type float flt_879658;
-// 87965C: using guessed type float flt_87965C;
-// 879660: using guessed type float flt_879660;
-// 879664: using guessed type float flt_879664;
-// 879668: using guessed type float flt_879668;
-// 87966C: using guessed type float flt_87966C;
-// 879670: using guessed type float flt_879670;
-// 879674: using guessed type float flt_879674;
-// 879678: using guessed type float flt_879678;
-// 87967C: using guessed type float flt_87967C;
-// 879680: using guessed type float flt_879680;
-// 879684: using guessed type float flt_879684;
-// 879688: using guessed type float flt_879688;
-// 87968C: using guessed type float flt_87968C;
-// 879690: using guessed type float flt_879690;
-// 879694: using guessed type float flt_879694;
-// 879698: using guessed type float flt_879698;
-// 87969C: using guessed type float flt_87969C;
-// 8796A0: using guessed type float flt_8796A0;
-// 8796A4: using guessed type float flt_8796A4;
-// 8796A8: using guessed type float flt_8796A8;
-// 8796AC: using guessed type float flt_8796AC;
-// 8796B0: using guessed type float flt_8796B0;
-// 8796B4: using guessed type float flt_8796B4;
-// 8796B8: using guessed type float flt_8796B8;
-// 8796BC: using guessed type float flt_8796BC;
-// 8796C0: using guessed type float flt_8796C0;
-// 8796C4: using guessed type float flt_8796C4;
-// 8796C8: using guessed type float flt_8796C8;
-// 8796CC: using guessed type float flt_8796CC;
-// 8796D0: using guessed type float flt_8796D0;
-// 8796D4: using guessed type float flt_8796D4;
-// 8796D8: using guessed type float flt_8796D8;
-// 8796DC: using guessed type float flt_8796DC;
-// 8796E0: using guessed type float flt_8796E0;
-// 8796E4: using guessed type float flt_8796E4;
-// 8796E8: using guessed type float flt_8796E8;
-// 8796EC: using guessed type float flt_8796EC;
-// 8796F0: using guessed type float flt_8796F0;
-// 8796F4: using guessed type float flt_8796F4;
-// 8796F8: using guessed type float flt_8796F8;
-// 8796FC: using guessed type float flt_8796FC;
-// 879700: using guessed type float flt_879700;
-// 879704: using guessed type float flt_879704;
-// 879708: using guessed type float flt_879708;
-// 87970C: using guessed type float flt_87970C;
-// 879710: using guessed type float flt_879710;
-// 879714: using guessed type float flt_879714;
-// 879718: using guessed type float flt_879718;
-// 87971C: using guessed type float flt_87971C;
-// 879720: using guessed type float flt_879720;
-// 879724: using guessed type float flt_879724;
-// 879728: using guessed type float flt_879728;
-// 87972C: using guessed type float flt_87972C;
-// 879730: using guessed type float flt_879730;
-// 879734: using guessed type float flt_879734;
-// 879738: using guessed type float flt_879738;
-// 87973C: using guessed type float flt_87973C;
-// 879740: using guessed type float flt_879740;
-// 879744: using guessed type float flt_879744;
-// 879748: using guessed type float flt_879748;
-// 87974C: using guessed type float flt_87974C;
-// 879750: using guessed type float flt_879750;
-// 879754: using guessed type float flt_879754;
-// 879758: using guessed type float flt_879758;
-// 87975C: using guessed type float flt_87975C;
-// 879760: using guessed type float flt_879760;
-// 879764: using guessed type float flt_879764;
-// 879768: using guessed type float flt_879768;
-// 87976C: using guessed type float flt_87976C;
-// 879770: using guessed type float flt_879770;
-// 879774: using guessed type float flt_879774;
-// 879778: using guessed type float flt_879778;
-// 87977C: using guessed type float flt_87977C;
-// 879780: using guessed type float flt_879780;
-// 879784: using guessed type float flt_879784;
-// 879788: using guessed type float flt_879788;
-// 87978C: using guessed type float flt_87978C;
-// 879790: using guessed type float flt_879790;
-// 879794: using guessed type float flt_879794;
-// 879798: using guessed type float flt_879798;
-// 879814: using guessed type int dword_879814;
-// E224B0: using guessed type int WPadMode;
 
 //======================================================================
 // cObjHand::keyKamae
 // FO: 0x0033CA20 | RVA: 0x0033D620 | VA: 0x0073D620 | address: VERIFIED
 // 1.1.0 FO: 0x0033D910 | RVA: 0x0033E510 | VA: 0x0073E510 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-bool __thiscall cObjHand::keyKamae(cObjHand *this)
+bool cObjHand::keyKamae(cObjHand *this)
 {
   return (pG->Flags_STATUS_3_5028[0] & STA_KLAUSER_TRANSFORM) != 0 && (Key.btn_on_18.lo & 0x10) != 0;
 }
@@ -724,16 +581,17 @@ bool __thiscall cObjHand::keyKamae(cObjHand *this)
 // FO: 0x0033CA60 | RVA: 0x0033D660 | VA: 0x0073D660 | address: VERIFIED
 // 1.1.0 FO: 0x0033D950 | RVA: 0x0033E550 | VA: 0x0073E550 | code: same
 // called by: Draw_line3d_222
+// call: void __usercall Draw_line3d_local_222(Vec *p0@<edi>, Vec *p1@<esi>, Mtx mat, uint32_t col, uint32_t blend)
 //======================================================================
-void __usercall Draw_line3d_local_222(Vec *p0@<edi>, Vec *p1@<esi>, Mtx mat, uint32_t col, uint32_t blend)
+void Draw_line3d_local_222(Vec *p0, Vec *p1, Mtx mat, uint32_t col, uint32_t blend)
 {
-  float z; // ecx
-  double v6; // st7
-  float scale; // [esp+8h] [ebp-34h]
-  float v8; // [esp+18h] [ebp-24h]
-  float v9; // [esp+18h] [ebp-24h]
-  Vec ab; // [esp+20h] [ebp-1Ch] BYREF
-  Vec b; // [esp+2Ch] [ebp-10h] BYREF
+  float z;
+  double v6;
+  float scale;
+  float v8;
+  float v9;
+  Vec ab;
+  Vec b;
 
   GXSetBlendMode(GX_BM_BLEND, GX_BL_ONE, (GXBlendFactor)(blend != 0), GX_LO_CLEAR);
   CameraCurrentProjection();
@@ -786,11 +644,10 @@ void __usercall Draw_line3d_local_222(Vec *p0@<edi>, Vec *p1@<esi>, Mtx mat, uin
   GXColor4u8(
     (int)(v9 * (double)BYTE2(col)),
     (int)(v9 * (double)BYTE1(col)),
-    (int)((double)(unsigned __int8)col * v9),
+    (int)((double)(uint8_t)col * v9),
     (int)(255.0 * v9));
   GXEnd(0x2F);
 }
-// 81B294: using guessed type float max_laser_dist_1081;
 
 //======================================================================
 // Draw_line3d_222
@@ -798,7 +655,7 @@ void __usercall Draw_line3d_local_222(Vec *p0@<edi>, Vec *p1@<esi>, Mtx mat, uin
 // 1.1.0 FO: 0x0033DCF0 | RVA: 0x0033E8F0 | VA: 0x0073E8F0 | code: same
 // called by: em39MarkerMove
 //======================================================================
-void __cdecl Draw_line3d_222(Vec *p0, Vec *p1, uint32_t col, uint32_t blend)
+void Draw_line3d_222(Vec *p0, Vec *p1, uint32_t col, uint32_t blend)
 {
   Draw_line3d_local_222(p0, p1, pG->Camera_74.v_mat_30, col, blend);
 }
@@ -808,8 +665,9 @@ void __cdecl Draw_line3d_222(Vec *p0, Vec *p1, uint32_t col, uint32_t blend)
 // FO: 0x0033CE40 | RVA: 0x0033DA40 | VA: 0x0073DA40 | address: VERIFIED
 // 1.1.0 FO: 0x0033DD30 | RVA: 0x0033E930 | VA: 0x0073E930 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cFlag_cObjWep::FLAG_::reset(cFlag_cObjWep::FLAG_ *this)
+void cFlag_cObjWep::FLAG_::reset(cFlag_cObjWep::FLAG_ *this)
 {
   *this = 0;
 }
@@ -819,10 +677,11 @@ void __thiscall cFlag_cObjWep::FLAG_::reset(cFlag_cObjWep::FLAG_ *this)
 // FO: 0x0033CE50 | RVA: 0x0033DA50 | VA: 0x0073DA50 | address: VERIFIED
 // 1.1.0 FO: 0x0033DD40 | RVA: 0x0033E940 | VA: 0x0073E940 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cFlag_cObjWep::FLAG_ *__thiscall cFlag_cObjWep::FLAG_::off(cFlag_cObjWep::FLAG_ *this, cObjWep::FLAG a2)
+cFlag_cObjWep::FLAG_ *cFlag_cObjWep::FLAG_::off(cFlag_cObjWep::FLAG_ *this, cObjWep::FLAG a2)
 {
-  cFlag_cObjWep::FLAG_ *result; // eax
+  cFlag_cObjWep::FLAG_ *result;
 
   result = this;
   if ( a2 < 8 )
@@ -835,11 +694,12 @@ cFlag_cObjWep::FLAG_ *__thiscall cFlag_cObjWep::FLAG_::off(cFlag_cObjWep::FLAG_ 
 // FO: 0x0033CE80 | RVA: 0x0033DA80 | VA: 0x0073DA80 | address: VERIFIED
 // 1.1.0 FO: 0x0033DD70 | RVA: 0x0033E970 | VA: 0x0073E970 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-BOOL __thiscall cFlag_cObjWep::FLAG_::check(cFlag_cObjWep::FLAG_ *this, cObjWep::FLAG a2)
+BOOL cFlag_cObjWep::FLAG_::check(cFlag_cObjWep::FLAG_ *this, cObjWep::FLAG a2)
 {
   if ( a2 < 8 )
-    return *(unsigned __int8 *)this & (1 << a2);
+    return *(uint8_t *)this & (1 << a2);
   else
     return 0;
 }
@@ -849,8 +709,9 @@ BOOL __thiscall cFlag_cObjWep::FLAG_::check(cFlag_cObjWep::FLAG_ *this, cObjWep:
 // FO: 0x0033CEB0 | RVA: 0x0033DAB0 | VA: 0x0073DAB0 | address: VERIFIED
 // 1.1.0 FO: 0x0033DDA0 | RVA: 0x0033E9A0 | VA: 0x0073E9A0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cFlag_cObjWep::ETCFLAG_::reset(_BYTE *this)
+void cFlag_cObjWep::ETCFLAG_::reset(uint8_t *this)
 {
   *this = 0;
 }
@@ -860,8 +721,9 @@ void __thiscall cFlag_cObjWep::ETCFLAG_::reset(_BYTE *this)
 // FO: 0x0033CEC0 | RVA: 0x0033DAC0 | VA: 0x0073DAC0 | address: VERIFIED
 // 1.1.0 FO: 0x0033DDB0 | RVA: 0x0033E9B0 | VA: 0x0073E9B0 | code: same
 // called by: R332RocketShootEnd, R332RocketShootMain, R356RocketShootEnd, R356RocketShootMain, Wep28_init, Wep41_equipWeapon, Wep42_equipWeapon, Wep45_equipWeapon (+44 more)
+// call: __thiscall
 //======================================================================
-void __thiscall cObjWep::setDisp(cObjWep *this, int level, bool onoff)
+void cObjWep::setDisp(cObjWep *this, int level, bool onoff)
 {
   if ( onoff )
   {
@@ -903,8 +765,9 @@ void __thiscall cObjWep::setDisp(cObjWep *this, int level, bool onoff)
 // FO: 0x0033CF40 | RVA: 0x0033DB40 | VA: 0x0073DB40 | address: VERIFIED
 // 1.1.0 FO: 0x0033DE30 | RVA: 0x0033EA30 | VA: 0x0073EA30 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cObjWep::endReload(cObjWep *this, BOOL motOnly)
+void cObjWep::endReload(cObjWep *this, BOOL motOnly)
 {
   cObjWep::resetMotion(this);
   if ( !motOnly )
@@ -916,21 +779,23 @@ void __thiscall cObjWep::endReload(cObjWep *this, BOOL motOnly)
 // FO: 0x0033CF70 | RVA: 0x0033DB70 | VA: 0x0073DB70 | address: VERIFIED
 // 1.1.0 FO: 0x0033DE60 | RVA: 0x0033EA60 | VA: 0x0073EA60 | code: same
 // called by: cObjWep::move, cPlayer::setLaserSight, wep11_r3_fire00, wep11_r3_fire10
+// does: Draws the laser line and dot of a weapon.
+// call: __thiscall
 //======================================================================
-void __thiscall cObjWep::drawLaserSight(cObjWep *this, bool disp, bool keep, bool a4)
+void cObjWep::drawLaserSight(cObjWep *this, bool disp, bool keep, bool a4)
 {
-  uint32_t WepTargetPos; // eax
-  cEm *m_SightEm_368; // ecx
-  uint32_t v7; // edi
-  EAT_EFFECT_TYPE EffectType; // eax
-  AtEffInfo *EffInfo; // eax
-  double v10; // st7
-  GLOBAL_WK *v11; // ecx
-  float v12; // [esp+10h] [ebp-1Ch]
-  float v13; // [esp+10h] [ebp-1Ch]
-  uint32_t pAttr; // [esp+14h] [ebp-18h] BYREF
-  int v15; // [esp+18h] [ebp-14h]
-  Vec b; // [esp+1Ch] [ebp-10h] BYREF
+  uint32_t WepTargetPos;
+  cEm *SightEm;
+  uint32_t WepTargetPos2;
+  EAT_EFFECT_TYPE EffectType;
+  AtEffInfo *EffInfo;
+  double v10;
+  GLOBAL_WK *game;
+  float v12;
+  float rate;
+  uint32_t pAttr;
+  int v15;
+  Vec b;
 
   if ( keep )
     goto LABEL_22;
@@ -938,14 +803,14 @@ void __thiscall cObjWep::drawLaserSight(cObjWep *this, bool disp, bool keep, boo
   cModel::partsWorldCalc(this);
   cObjWep::getMarkerPos(this, &lpos_1053, &lcross_1054);
   WepTargetPos = GetWepTargetPos(&lpos_1053, &lcross_1054, 0, pG->weapon_no_4FC0, &this->m_SightEm_368, &pAttr);
-  m_SightEm_368 = this->m_SightEm_368;
-  v7 = WepTargetPos;
-  if ( m_SightEm_368 && cEm::checkStatus(m_SightEm_368, EM_STATUS_DONT_FIRE) )
+  SightEm = this->m_SightEm_368;
+  WepTargetPos2 = WepTargetPos;
+  if ( SightEm && cEm::checkStatus(SightEm, EM_STATUS_DONT_FIRE) )
     donfire_1055 = 1;
   v12 = (lcross_1054.z - lpos_1053.z) * (lcross_1054.z - lpos_1053.z)
       + (lcross_1054.y - lpos_1053.y) * (lcross_1054.y - lpos_1053.y)
       + (lcross_1054.x - lpos_1053.x) * (lcross_1054.x - lpos_1053.x);
-  if ( v7 == 1 )
+  if ( WepTargetPos2 == 1 )
   {
     *(float *)&v15 = (lpos_1053.y - lcross_1054.y) * (lpos_1053.y - lcross_1054.y)
                    + (lpos_1053.x - lcross_1054.x) * (lpos_1053.x - lcross_1054.x)
@@ -955,7 +820,7 @@ void __thiscall cObjWep::drawLaserSight(cObjWep *this, bool disp, bool keep, boo
     if ( EffInfo && (EffInfo->flag & 2) != 0 && *(float *)&v15 < 400000000.0 )
       donfire_1055 = 1;
   }
-  else if ( v7 == 2 && WPadMode != 1 && disp && v12 > 250000.0 )
+  else if ( WepTargetPos2 == 2 && WPadMode != 1 && disp && v12 > 250000.0 )
   {
     drawPoint(&lcross_1054);
   }
@@ -986,17 +851,17 @@ LABEL_22:
       {
         v10 = 1.0;
       }
-      v13 = v10;
+      rate = v10;
       if ( g_D3D_LaserAlpha == 0xFFFFFFFF )
       {
-        EspDrawLaserLine(lpos_1053, lcross_1054, v13);
+        EspDrawLaserLine(lpos_1053, lcross_1054, rate);
       }
       else
       {
         v15 = (int)g_D3D_LaserR;
         EspDrawLaserLine2(lpos_1053, lcross_1054, v15, (int)g_D3D_LaserG, (int)g_D3D_LaserB, g_D3D_LaserAlpha);
       }
-      v11 = pG;
+      game = pG;
       if ( (HIBYTE(pG->curRoomId_4FAC) != 2 || LOBYTE(pG->curRoomId_4FAC) != 0x2C && LOBYTE(pG->curRoomId_4FAC) != 0x28)
         && !a4 )
       {
@@ -1004,7 +869,7 @@ LABEL_22:
       }
       if ( g_D3D_LaserAlpha == 0xFFFFFFFF )
       {
-        EspDrawLaserLine(lpos_1053, lcross_1054, v13);
+        EspDrawLaserLine(lpos_1053, lcross_1054, rate);
       }
       else
       {
@@ -1012,27 +877,22 @@ LABEL_22:
         EspDrawLaserLine2(lpos_1053, lcross_1054, v15, (int)g_D3D_LaserG, (int)g_D3D_LaserB, g_D3D_LaserAlpha);
       }
     }
-    v11 = pG;
+    game = pG;
 LABEL_41:
     if ( donfire_1055 )
-      v11->Flags_STATUS_2_5024[0] |= STA_PL_DONT_FIRE;
+      game->Flags_STATUS_2_5024[0] |= STA_PL_DONT_FIRE;
     this->m_ShotPos_35C = lcross_1054;
   }
 }
-// 806F48: using guessed type int g_D3D_LaserAlpha;
-// 863A6C: using guessed type float g_D3D_LaserR;
-// 863A70: using guessed type float g_D3D_LaserG;
-// 863A74: using guessed type float g_D3D_LaserB;
-// 879836: using guessed type char donfire_1055;
-// E224B0: using guessed type int WPadMode;
 
 //======================================================================
 // cObjWep::interrupt
 // FO: 0x0033D5C0 | RVA: 0x0033E1C0 | VA: 0x0073E1C0 | address: VERIFIED
 // 1.1.0 FO: 0x0033E4B0 | RVA: 0x0033F0B0 | VA: 0x0073F0B0 | code: same
 // called by: cObjAdaBow::interrupt, cObjBow::interrupt, cObjLaser::interrupt, cObjLauncher::interrupt, cObjMine::interrupt, cObjTompson::interrupt, cObjTompsonAda::reloadable
+// call: __thiscall
 //======================================================================
-void __thiscall cObjWep::interrupt(cObjWep *this)
+void cObjWep::interrupt(cObjWep *this)
 {
   this->flag_354 |= 0x18u;
   this->be_flag_4 |= 2u;
@@ -1049,10 +909,11 @@ void __thiscall cObjWep::interrupt(cObjWep *this)
 // 1.1.0 FO: 0x0033E500 | RVA: 0x0033F100 | VA: 0x0073F100 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_BYTE *__thiscall zeroInit_33E210(_BYTE *this)
+uint8_t *zeroInit_33E210(uint8_t *this)
 {
-  _BYTE *result; // eax
+  uint8_t *result;
 
   result = this;
   *this = 0;
@@ -1065,8 +926,9 @@ _BYTE *__thiscall zeroInit_33E210(_BYTE *this)
 // 1.1.0 FO: 0x0033E510 | RVA: 0x0033F110 | VA: 0x0073F110 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_BYTE *__thiscall zeroInit_33E220(_BYTE *this)
+uint8_t *zeroInit_33E220(uint8_t *this)
 {
   *this = 0;
   return this;
@@ -1077,23 +939,24 @@ _BYTE *__thiscall zeroInit_33E220(_BYTE *this)
 // FO: 0x0033D630 | RVA: 0x0033E230 | VA: 0x0073E230 | address: VERIFIED
 // 1.1.0 FO: 0x0033E520 | RVA: 0x0033F120 | VA: 0x0073F120 | code: same
 // called by: ObjAdaAllow_init, ObjAdaBow_init, ObjCivilian_init, ObjFn57_init, ObjGovernmentWep06_init, ObjGovernmentWep44_init, ObjHandGreWep19_init, ObjHandGreWep30_init (+126 more)
+// call: __thiscall
 //======================================================================
-cObjWep *__thiscall cObjWep::cObjWep(cObjWep *this)
+cObjWep *cObjWep::cObjWep(cObjWep *this)
 {
-  Vec a4; // [esp+8h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+14h] [ebp-10h] BYREF
+  Vec vec2;
+  Vec vec3;
 
   cObj::cObj(this);
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 500.0;
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 500.0;
   this->__vftable = &cObjWep::`vftable';
-  a5.y = 0.0;
-  a5.z = 0.0;
-  *(_WORD *)&this->flag_354 = 0;
+  vec3.y = 0.0;
+  vec3.z = 0.0;
+  *(uint16_t *)&this->flag_354 = 0;
   this->atari_2B4.m_flag_1A &= 0xFCFFu;
-  cLightInfo::init2(&this->LightInfo_164, 1u, 1, &a4, &a5, 1u);
+  cLightInfo::init2(&this->LightInfo_164, 1u, 1, &vec2, &vec3, 1u);
   this->be_flag_4 |= 0x2000000u;
   this->Motion_1D8.fcvDataPtr_0 = 0;
   this->motionData_330 = 0;
@@ -1110,8 +973,10 @@ cObjWep *__thiscall cObjWep::cObjWep(cObjWep *this)
 // FO: 0x0033D750 | RVA: 0x0033E350 | VA: 0x0073E350 | address: VERIFIED
 // 1.1.0 FO: 0x0033E640 | RVA: 0x0033F240 | VA: 0x0073F240 | code: same
 // called by: nobody found
+// does: Sets the sway size and sway speed of a weapon, given in degrees.
+// call: __thiscall
 //======================================================================
-void __thiscall cObjWep::setAbility(cObjWep *this, float b1, float b2, float s1, float s2)
+void cObjWep::setAbility(cObjWep *this, float b1, float b2, float s1, float s2)
 {
   this->bureX_334 = b1 * 0.01745329300562541;
   this->bureY_338 = b2 * 0.01745329300562541;
@@ -1124,8 +989,10 @@ void __thiscall cObjWep::setAbility(cObjWep *this, float b1, float b2, float s1,
 // FO: 0x0033D7A0 | RVA: 0x0033E3A0 | VA: 0x0073E3A0 | address: VERIFIED
 // 1.1.0 FO: 0x0033E690 | RVA: 0x0033F290 | VA: 0x0073F290 | code: same
 // called by: nobody found
+// does: Tells whether the aim button is held.
+// call: __thiscall
 //======================================================================
-bool __thiscall cObjWep::keyKamae(cObjWep *this)
+bool cObjWep::keyKamae(cObjWep *this)
 {
   return (Key.btn_on_18.lo & KEY_KAMAE) != 0;
 }
@@ -1135,8 +1002,9 @@ bool __thiscall cObjWep::keyKamae(cObjWep *this)
 // FO: 0x0033D7D0 | RVA: 0x0033E3D0 | VA: 0x0073E3D0 | address: VERIFIED
 // 1.1.0 FO: 0x0033E6C0 | RVA: 0x0033F2C0 | VA: 0x0073F2C0 | code: same
 // called by: cObjAdaAllow::init, cObjAdaBow::init, cObjAllow::init, cObjBow::init, cObjCivilian::init, cObjGovernmentWep06::init, cObjGovernmentWep44::init, cObjRuger::init (+3 more)
+// call: __thiscall
 //======================================================================
-void __thiscall cObjWep::init(cObjWep *this, cModel *pMod)
+void cObjWep::init(cObjWep *this, cModel *pMod)
 {
   this->bureX_334 = 0.10000737;
   this->bureY_338 = 0.049916416;
@@ -1150,8 +1018,9 @@ void __thiscall cObjWep::init(cObjWep *this, cModel *pMod)
 // 1.1.0 FO: 0x0033E700 | RVA: 0x0033F300 | VA: 0x0073F300 | code: same
 // GameCube name: cObjWep::~cObjWep
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cObjWep *__thiscall cObjWep::cObjWep_dtor(cObjWep *this, int a2)
+cObjWep *cObjWep::cObjWep_dtor(cObjWep *this, int a2)
 {
   this->be_flag_4 &= 0xFFFFF9FE;
   this->__vftable = (cObjWep_vtbl *)&cUnit::`vftable';
@@ -1163,34 +1032,36 @@ cObjWep *__thiscall cObjWep::cObjWep_dtor(cObjWep *this, int a2)
 // FO: 0x0033D830 | RVA: 0x0033E430 | VA: 0x0073E430 | address: VERIFIED
 // 1.1.0 FO: 0x0033E720 | RVA: 0x0033F320 | VA: 0x0073F320 | code: same
 // called by: nobody found
+// does: Per-frame update of a weapon object, by state (ready, fire, reload...).
+// call: __thiscall
 //======================================================================
-void __thiscall cObjWep::move(cObjWep *this)
+void cObjWep::move(cObjWep *this)
 {
-  void (*moveReady)(void); // edx
-  cFlag_cObjWep::FLAG_ flag_354; // al
-  cModel *m_pParent_34C; // eax
-  UNIT_BE_FLAG be_flag_4; // eax
-  cModel *v6; // eax
-  WORD curRoomId_4FAC; // ax
+  void (*moveReady)(void);
+  cFlag_cObjWep::FLAG_ flag;
+  cModel *pParent;
+  UNIT_BE_FLAG be_flag;
+  cModel *pParent2;
+  WORD curRoomId;
 
   switch ( this->r_no_0_352 )
   {
-    case 1u:
+    case 1:
       moveReady = (void (*)(void))this->moveReady;
       goto LABEL_8;
-    case 2u:
+    case 2:
       moveReady = (void (*)(void))this->moveSet;
       goto LABEL_8;
-    case 3u:
+    case 3:
       moveReady = (void (*)(void))this->moveFire;
       goto LABEL_8;
-    case 4u:
+    case 4:
       moveReady = (void (*)(void))this->moveDown;
       goto LABEL_8;
-    case 5u:
+    case 5:
       moveReady = (void (*)(void))this->moveReload;
       goto LABEL_8;
-    case 6u:
+    case 6:
       moveReady = (void (*)(void))this->moveDrop;
 LABEL_8:
       moveReady();
@@ -1199,13 +1070,13 @@ LABEL_8:
       break;
   }
   this->moveAll(this);
-  flag_354 = this->flag_354;
-  if ( (flag_354 & 4) != 0
-    && (flag_354 & 8) != 0
-    && (flag_354 & 0x10) != 0
-    && ((m_pParent_34C = this->m_pParent_34C) == 0
-     || (be_flag_4 = m_pParent_34C->be_flag_4, (be_flag_4 & 2) != 0)
-     && be_flag_4
+  flag = this->flag_354;
+  if ( (flag & 4) != 0
+    && (flag & 8) != 0
+    && (flag & 0x10) != 0
+    && ((pParent = this->m_pParent_34C) == 0
+     || (be_flag = pParent->be_flag_4, (be_flag & 2) != 0)
+     && be_flag
      && (pG->Flags_DISP_0_58 & DPF_PL) == 0) )
   {
     this->be_flag_4 |= 2u;
@@ -1214,15 +1085,15 @@ LABEL_8:
   {
     this->be_flag_4 &= ~2u;
   }
-  v6 = this->m_pParent_34C;
-  if ( v6 )
+  pParent2 = this->m_pParent_34C;
+  if ( pParent2 )
   {
-    this->invisible_factor_154 = v6->invisible_factor_154;
-    this->invisible_factor2_158 = v6->invisible_factor2_158;
+    this->invisible_factor_154 = pParent2->invisible_factor_154;
+    this->invisible_factor2_158 = pParent2->invisible_factor2_158;
   }
   this->ot_type_12F = pPL->ot_type_12F;
-  curRoomId_4FAC = pG->curRoomId_4FAC;
-  if ( curRoomId_4FAC == 0x513 || curRoomId_4FAC == 0x321 || curRoomId_4FAC == 0x519 )
+  curRoomId = pG->curRoomId_4FAC;
+  if ( curRoomId == ROOM_R513 || curRoomId == ROOM_R321 || curRoomId == ROOM_R519 )
     this->TevScaleGroup_12D = pPL->TevScaleGroup_12D;
   if ( this->Motion_1D8.fcvDataPtr_0 )
     MotionMove(this, 0);

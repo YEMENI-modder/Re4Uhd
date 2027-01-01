@@ -17,11 +17,11 @@ float flt_E7D810; // weak | EXE VA 0x01279F90 (1.1.0: 0x0127D810) VERIFIED
 // 1.1.0 FO: 0x005AF9D0 | RVA: 0x005B05D0 | VA: 0x009B05D0 | code: same
 // called by: r22e_openBox_mb
 //======================================================================
-void __cdecl r22e_openBox_main_mb(int a1, char a2)
+void r22e_openBox_main_mb(int a1, char a2)
 {
-  cObjScr *ObjPtr; // eax
-  cObjScr *v3; // esi
-  int v4; // edi
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  int v4;
 
   if ( a1 )
   {
@@ -30,7 +30,7 @@ void __cdecl r22e_openBox_main_mb(int a1, char a2)
   else
   {
     ObjPtr = SmdGetObjPtr(0x36);
-    v3 = ObjPtr;
+    scrObj = ObjPtr;
     if ( ObjPtr )
     {
       ObjPtr->be_flag_4 |= 0x20u;
@@ -44,7 +44,7 @@ void __cdecl r22e_openBox_main_mb(int a1, char a2)
         v4 = 0x1E;
         do
         {
-          v3->childParts_F4->ang_A0.x = v3->childParts_F4->ang_A0.x + 0.05666666850447655;
+          scrObj->childParts_F4->ang_A0.x = scrObj->childParts_F4->ang_A0.x + 0.05666666850447655;
           SceSleep(1u);
           --v4;
         }
@@ -60,9 +60,9 @@ void __cdecl r22e_openBox_main_mb(int a1, char a2)
 // 1.1.0 FO: 0x005AFA80 | RVA: 0x005B0680 | VA: 0x009B0680 | code: same
 // address taken by: R22eInit
 //======================================================================
-void __cdecl r22e_openedBox_mb(int a1)
+void r22e_openedBox_mb(int a1)
 {
-  cObjScr *ObjPtr; // eax
+  cObjScr *ObjPtr;
 
   if ( a1 )
   {
@@ -85,7 +85,7 @@ void __cdecl r22e_openedBox_mb(int a1)
 // 1.1.0 FO: 0x005AFAD0 | RVA: 0x005B06D0 | VA: 0x009B06D0 | code: same
 // address taken by: R22eInit
 //======================================================================
-void __cdecl r22e_openBox_mb(int a1)
+void r22e_openBox_mb(int a1)
 {
   r22e_openBox_main_mb(a1, 0);
 }
@@ -96,11 +96,11 @@ void __cdecl r22e_openBox_mb(int a1)
 // 1.1.0 FO: 0x005AFAF0 | RVA: 0x005B06F0 | VA: 0x009B06F0 | code: same
 // address taken by: R22eInit
 //======================================================================
-void __cdecl R22EEventS00_mb()
+void R22EEventS00_mb()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  Vec ang; // [esp+Ch] [ebp-1Ch] BYREF
-  Vec pos; // [esp+18h] [ebp-10h] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  Vec ang;
+  Vec pos;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x20000000u;
@@ -128,35 +128,35 @@ void __cdecl R22EEventS00_mb()
 // 1.1.0 FO: 0x005AFC10 | RVA: 0x005B0810 | VA: 0x009B0810 | code: same
 // address taken by: R22eInit
 //======================================================================
-void __cdecl Evt_R200S00_Func_R22E(Event *pEvent)
+void Evt_R200S00_Func_R22E(Event *pEvent)
 {
-  Event *v1; // esi
-  uint32_t FuncType_F0; // eax
-  uint32_t v3; // eax
-  cObjScr *ObjPtr; // eax
-  cObjScr *v5; // eax
-  cParts *childParts_F4; // eax
-  cObjScr *v7; // eax
-  cObjScr *v8; // eax
-  cParts *v9; // ecx
-  cObjScr *v10; // eax
-  cObjScr *v11; // eax
-  cObjScr *v12; // eax
-  Vec *p_ang_A0; // esi
-  cSubChar *v14; // edi
-  uint32_t NowCut_A0; // edi
-  cObjScr *v16; // eax
-  cObjScr *v17; // eax
-  cObjScr *v18; // eax
-  cObjScr *v19; // eax
-  cObjScr *v20; // eax
-  float NowFrame_98; // [esp+4h] [ebp-4h] BYREF
+  Event *event;
+  uint32_t FuncType;
+  uint32_t v3;
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  cParts *childParts;
+  cObjScr *scrObj2;
+  cObjScr *scrObj3;
+  cParts *childParts2;
+  cObjScr *scrObj4;
+  cObjScr *scrObj5;
+  cObjScr *scrObj6;
+  Vec *p_ang;
+  cSubChar *partner;
+  uint32_t NowCut;
+  cObjScr *scrObj7;
+  cObjScr *scrObj8;
+  cObjScr *scrObj9;
+  cObjScr *scrObj10;
+  cObjScr *scrObj11;
+  float NowFrame;
 
-  v1 = pEvent;
-  FuncType_F0 = pEvent->FuncType_F0;
-  if ( FuncType_F0 )
+  event = pEvent;
+  FuncType = pEvent->FuncType_F0;
+  if ( FuncType )
   {
-    v3 = FuncType_F0 - 1;
+    v3 = FuncType - 1;
     if ( v3 )
     {
       if ( v3 == 1 )
@@ -164,38 +164,38 @@ void __cdecl Evt_R200S00_Func_R22E(Event *pEvent)
         ObjPtr = SmdGetObjPtr(8);
         if ( ObjPtr )
           ObjPtr->be_flag_4 |= 0x20u;
-        v5 = SmdGetObjPtr(8);
-        if ( v5 )
+        scrObj = SmdGetObjPtr(8);
+        if ( scrObj )
         {
-          childParts_F4 = v5->childParts_F4;
-          NowFrame_98 = flt_82E6F0 * -50.0;
-          childParts_F4->ang_A0.x = NowFrame_98;
+          childParts = scrObj->childParts_F4;
+          NowFrame = flt_82E6F0 * -50.0;
+          childParts->ang_A0.x = NowFrame;
         }
-        v7 = SmdGetObjPtr(9);
-        if ( v7 )
-          v7->be_flag_4 |= 0x20u;
-        v8 = SmdGetObjPtr(9);
-        if ( v8 )
+        scrObj2 = SmdGetObjPtr(9);
+        if ( scrObj2 )
+          scrObj2->be_flag_4 |= 0x20u;
+        scrObj3 = SmdGetObjPtr(9);
+        if ( scrObj3 )
         {
-          v9 = v8->childParts_F4;
-          NowFrame_98 = flt_82E6F0 * 50.0;
-          v9->ang_A0.x = NowFrame_98;
+          childParts2 = scrObj3->childParts_F4;
+          NowFrame = flt_82E6F0 * 50.0;
+          childParts2->ang_A0.x = NowFrame;
         }
-        v10 = SmdGetObjPtr(0x18);
-        if ( v10 )
-          v10->setNoSuspend(v10, 1);
-        v11 = SmdGetObjPtr(0x33);
-        if ( v11 )
-          v11->setNoSuspend(v11, 1);
-        v12 = SmdGetObjPtr(0x34);
-        if ( v12 )
-          v12->setNoSuspend(v12, 1);
+        scrObj4 = SmdGetObjPtr(0x18);
+        if ( scrObj4 )
+          scrObj4->setNoSuspend(scrObj4, 1);
+        scrObj5 = SmdGetObjPtr(0x33);
+        if ( scrObj5 )
+          scrObj5->setNoSuspend(scrObj5, 1);
+        scrObj6 = SmdGetObjPtr(0x34);
+        if ( scrObj6 )
+          scrObj6->setNoSuspend(scrObj6, 1);
         if ( pSUB )
         {
-          p_ang_A0 = &pPL->ang_A0;
-          v14 = pSUB;
+          p_ang = &pPL->ang_A0;
+          partner = pSUB;
           cModel::setPos(pSUB, &pPL->pos_94);
-          cModel::setAng(v14, p_ang_A0);
+          cModel::setAng(partner, p_ang);
         }
         setRoomEtcBreakDisp(6u, 1, 1);
         SndRoomStrStop(3);
@@ -203,69 +203,69 @@ void __cdecl Evt_R200S00_Func_R22E(Event *pEvent)
     }
     else
     {
-      NowCut_A0 = pEvent->NowCut_A0;
-      switch ( NowCut_A0 )
+      NowCut = pEvent->NowCut_A0;
+      switch ( NowCut )
       {
-        case 0u:
-          NowFrame_98 = pEvent->NowFrame_98;
-          if ( FixedFrame::operator==(&NowFrame_98, 0) )
+        case 0:
+          NowFrame = pEvent->NowFrame_98;
+          if ( FixedFrame::operator==(&NowFrame, 0) )
           {
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0000", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "pl0000", 0, 0) )
               pEvent[1].Name_18[7] = 1;
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0100", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "pl0100", 0, 0) )
               pEvent[1].Name_18[7] = 1;
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evm0900", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "evm0900", 0, 0) )
             {
               Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
               pEvent->be_flag_4 |= 2u;
             }
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evm0910", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "evm0910", 0, 0) )
             {
               Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
               pEvent->be_flag_4 |= 2u;
             }
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evm1000", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "evm1000", 0, 0) )
               pEvent->be_flag_4 |= 0x10u;
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evm1010", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "evm1010", 0, 0) )
               pEvent->be_flag_4 |= 0x10u;
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evm1100", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "evm1100", 0, 0) )
               pEvent->be_flag_4 |= 0x10u;
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evm1110", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "evm1110", 0, 0) )
               pEvent->be_flag_4 |= 0x10u;
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evm1120", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "evm1120", 0, 0) )
               pEvent->be_flag_4 |= 0x10u;
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evm1300", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "evm1300", 0, 0) )
               pEvent->be_flag_4 |= 0x10u;
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evm1310", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "evm1310", 0, 0) )
               pEvent->be_flag_4 |= 0x10u;
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evm1500", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "evm1500", 0, 0) )
               pEvent->be_flag_4 |= 0x10u;
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evm1510", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "evm1510", 0, 0) )
               pEvent->be_flag_4 |= 0x10u;
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evm1600", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "evm1600", 0, 0) )
               pEvent->be_flag_4 |= 0x10u;
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evm1610", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "evm1610", 0, 0) )
               pEvent->be_flag_4 |= 0x10u;
           }
-          NowFrame_98 = v1->NowFrame_98;
-          if ( FixedFrame::operator>=(&NowFrame_98, 2) && !dword_E7D80C )
+          NowFrame = event->NowFrame_98;
+          if ( FixedFrame::operator>=(&NowFrame, 2) && !dword_E7D80C )
           {
             FadeSet_0(1, 7u, 0);
             dword_E7D80C = 1;
           }
           break;
-        case 3u:
-        case 6u:
-        case 0xAu:
-        case 0x10u:
-        case 0x13u:
-          NowFrame_98 = pEvent->NowFrame_98;
-          if ( FixedFrame::operator==(&NowFrame_98, 0) )
-            EventCutEstSet(1u, NowCut_A0);
+        case 3:
+        case 6:
+        case 0xA:
+        case 0x10:
+        case 0x13:
+          NowFrame = pEvent->NowFrame_98;
+          if ( FixedFrame::operator==(&NowFrame, 0) )
+            EventCutEstSet(1u, NowCut);
           break;
-        case 0x14u:
-          NowFrame_98 = pEvent->NowFrame_98;
-          if ( FixedFrame::operator==(&NowFrame_98, 2) )
+        case 0x14:
+          NowFrame = pEvent->NowFrame_98;
+          if ( FixedFrame::operator==(&NowFrame, 2) )
             SndRoomStrStop(3);
           break;
         default:
@@ -275,29 +275,27 @@ void __cdecl Evt_R200S00_Func_R22E(Event *pEvent)
   }
   else
   {
-    v16 = SmdGetObjPtr(8);
-    if ( v16 )
-      v16->setNoSuspend(v16, 0);
-    v17 = SmdGetObjPtr(9);
-    if ( v17 )
-      v17->setNoSuspend(v17, 0);
-    v18 = SmdGetObjPtr(0x18);
-    if ( v18 )
-      v18->setNoSuspend(v18, 0);
-    v19 = SmdGetObjPtr(0x33);
-    if ( v19 )
-      v19->setNoSuspend(v19, 0);
-    v20 = SmdGetObjPtr(0x34);
-    if ( v20 )
-      v20->setNoSuspend(v20, 0);
+    scrObj7 = SmdGetObjPtr(8);
+    if ( scrObj7 )
+      scrObj7->setNoSuspend(scrObj7, 0);
+    scrObj8 = SmdGetObjPtr(9);
+    if ( scrObj8 )
+      scrObj8->setNoSuspend(scrObj8, 0);
+    scrObj9 = SmdGetObjPtr(0x18);
+    if ( scrObj9 )
+      scrObj9->setNoSuspend(scrObj9, 0);
+    scrObj10 = SmdGetObjPtr(0x33);
+    if ( scrObj10 )
+      scrObj10->setNoSuspend(scrObj10, 0);
+    scrObj11 = SmdGetObjPtr(0x34);
+    if ( scrObj11 )
+      scrObj11->setNoSuspend(scrObj11, 0);
     EffectEspDelete(ESP_CORE_FLAG_NO_SUSPEND, g_R22e_work->espCoreKind_10, 0, 0);
     EffectEspgenDelete(ESP_CORE_FLAG_NO_SUSPEND, g_R22e_work->espCoreKind_10, 0);
     EffectEfmDelete(ESP_CORE_FLAG_NO_SUSPEND, g_R22e_work->espCoreKind_10, 0);
     setRoomEtcBreakDisp(6u, 0, 1);
   }
 }
-// 82E6F0: using guessed type float flt_82E6F0;
-// E7D80C: using guessed type int dword_E7D80C;
 
 //======================================================================
 // R22eInit
@@ -305,22 +303,21 @@ void __cdecl Evt_R200S00_Func_R22E(Event *pEvent)
 // 1.1.0 FO: 0x005B0230 | RVA: 0x005B0E30 | VA: 0x009B0E30 | code: same
 // address taken by: prologSt2
 //======================================================================
-void __cdecl R22eInit()
+void R22eInit()
 {
-  R22E_WORK_mb *v0; // esi
-  uint8_t v1; // al
+  R22E_WORK_mb *r22eWork;
+  uint8_t espPullCoreKindRet;
 
   dword_E7D80C = 0;
   g_R22e_work = (R22E_WORK_mb *)mem_calloc(0x30u, 0, 0, 1, 0xDu);
   SceExec(0x14u, R22EEventS00_mb, 0, 0, SCE_PRIO_2, 0);
   EventMgr::SetFunc(&EvtMgr, "evt_r200s00_func", Evt_R200S00_Func_R22E);
   SceSetItemEvent(8, 0x84, 5u, 6, r22e_openBox_mb, r22e_openedBox_mb, 0, 0);
-  v0 = g_R22e_work;
-  v1 = EspPullCoreKind();
-  v0->espCoreKind_10 = v1;
-  EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 2u, ESP_CORE_FLAG_NO_SUSPEND, v1, 0, 0);
+  r22eWork = g_R22e_work;
+  espPullCoreKindRet = EspPullCoreKind();
+  r22eWork->espCoreKind_10 = espPullCoreKindRet;
+  EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 2u, ESP_CORE_FLAG_NO_SUSPEND, espPullCoreKindRet, 0, 0);
 }
-// E7D80C: using guessed type int dword_E7D80C;
 
 //======================================================================
 // dynInit_flt_E7D810_plusPi_702940
@@ -333,6 +330,4 @@ void dynInit_flt_E7D810_plusPi_702940()
 {
   flt_E7D810 = flt_82E6EC + 3.141592741012573;
 }
-// 82E6EC: using guessed type float flt_82E6EC;
-// E7D810: using guessed type float flt_E7D810;
 

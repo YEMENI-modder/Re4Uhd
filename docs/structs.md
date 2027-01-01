@@ -32,6 +32,6 @@ Build for **32-bit**, because the layouts assume 4-byte pointers. This was compi
 
 ## Enums
 
-`include/bio4_enums.h` holds the known values, each with its source.
+`include/bio4_enums.h` holds the known values, each with its source. `include/bio4_ids.h` has names for enemy, item, weapon and room numbers.
 
 **Careful when comparing with the GameCube repository:** there, most flags such as `STA_*` and `SPF_*` are a bit number. Here they are a mask, ready for `&` and `|`. For example, `STA_PL_BOAT` is 42 there and `0x200000` here. To convert: `0x80000000 >> (bit number & 31)`.

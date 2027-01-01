@@ -20,16 +20,16 @@ float flt_87C498; // weak | EXE VA 0x00C78C18 (1.1.0: 0x00C7C498) VERIFIED
 // 1.1.0 FO: 0x00434300 | RVA: 0x00434F00 | VA: 0x00834F00 | code: same
 // called by: r303_openTana
 //======================================================================
-void __cdecl r303_TanaMove(char a1)
+void r303_TanaMove(char a1)
 {
-  cObjScr *ObjPtr; // eax
-  cObjScr *v2; // esi
-  double v3; // st7
-  float v4; // [esp+Ch] [ebp+8h]
-  float v5; // [esp+Ch] [ebp+8h]
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  double v3;
+  float ang_y;
+  float ang_y2;
 
   ObjPtr = SmdGetObjPtr(0x17);
-  v2 = ObjPtr;
+  scrObj = ObjPtr;
   ObjPtr->be_flag_4 |= 0x20u;
   if ( a1 == 1 )
   {
@@ -38,21 +38,21 @@ void __cdecl r303_TanaMove(char a1)
   else
   {
     SndCall(6u, 0x1Cu, &ObjPtr->pos_94, 0, 0, 0);
-    v4 = pG->deltaTime_70 * 0.09000000357627869 + v2->ang_A0.y;
-    v2->ang_A0.y = v4;
+    ang_y = pG->deltaTime_70 * 0.09000000357627869 + scrObj->ang_A0.y;
+    scrObj->ang_A0.y = ang_y;
     v3 = 2.8299999;
-    if ( v4 <= 2.8299999 )
+    if ( ang_y <= 2.8299999 )
     {
       do
       {
         SceSleep(1u);
-        v5 = pG->deltaTime_70 * 0.09000000357627869 + v2->ang_A0.y;
-        v2->ang_A0.y = v5;
+        ang_y2 = pG->deltaTime_70 * 0.09000000357627869 + scrObj->ang_A0.y;
+        scrObj->ang_A0.y = ang_y2;
         v3 = 2.8299999;
       }
-      while ( v5 <= 2.8299999 );
+      while ( ang_y2 <= 2.8299999 );
     }
-    v2->ang_A0.y = v3;
+    scrObj->ang_A0.y = v3;
   }
 }
 
@@ -75,7 +75,7 @@ void r303_openTana()
 //======================================================================
 cObjScr *r303_openedTana()
 {
-  cObjScr *result; // eax
+  cObjScr *result;
 
   result = SmdGetObjPtr(0x17);
   result->be_flag_4 |= 0x20u;
@@ -89,7 +89,7 @@ cObjScr *r303_openedTana()
 // 1.1.0 FO: 0x00434430 | RVA: 0x00435030 | VA: 0x00835030 | code: same
 // address taken by: R303Init
 //======================================================================
-void __cdecl r303_DuraluminCaseOpen(int smdId0)
+void r303_DuraluminCaseOpen(int smdId0)
 {
   OpenBoxMain(OpenBoxPartsUpXP, 0, 0x18, smdId0, 0xFFFFFFFF, 0xFFFFFFFF);
 }
@@ -100,7 +100,7 @@ void __cdecl r303_DuraluminCaseOpen(int smdId0)
 // 1.1.0 FO: 0x00434460 | RVA: 0x00435060 | VA: 0x00835060 | code: same
 // address taken by: R303Init
 //======================================================================
-void __cdecl r303_DuraluminCaseOpened(int smdId0)
+void r303_DuraluminCaseOpened(int smdId0)
 {
   OpenBoxMain(OpenBoxPartsUpXP, 1, 0xFFFFFFFF, smdId0, 0xFFFFFFFF, 0xFFFFFFFF);
 }
@@ -111,7 +111,7 @@ void __cdecl r303_DuraluminCaseOpened(int smdId0)
 // 1.1.0 FO: 0x00434490 | RVA: 0x00435090 | VA: 0x00835090 | code: same
 // address taken by: R303Init
 //======================================================================
-void __cdecl r303_DustBoxOpen(int smdId0)
+void r303_DustBoxOpen(int smdId0)
 {
   OpenBoxMain(OpenBoxPartsUpXM, 0, 4, smdId0, 0xFFFFFFFF, 0xFFFFFFFF);
 }
@@ -122,7 +122,7 @@ void __cdecl r303_DustBoxOpen(int smdId0)
 // 1.1.0 FO: 0x004344C0 | RVA: 0x004350C0 | VA: 0x008350C0 | code: same
 // address taken by: R303Init
 //======================================================================
-void __cdecl r303_DustBoxOpened(int smdId0)
+void r303_DustBoxOpened(int smdId0)
 {
   OpenBoxMain(OpenBoxPartsUpXM, 1, 0xFFFFFFFF, smdId0, 0xFFFFFFFF, 0xFFFFFFFF);
 }
@@ -136,7 +136,7 @@ void __cdecl r303_DustBoxOpened(int smdId0)
 //======================================================================
 int r303_oneshot_bgm()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x10000000u;
@@ -150,35 +150,35 @@ int r303_oneshot_bgm()
 // GameCube name: door_down
 // address taken by: R303Init
 //======================================================================
-void __noreturn r303_door_down()
+void r303_door_down()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  cEm *v1; // esi
-  cObjScr *ObjPtr; // eax
-  cObjScr *v3; // eax
-  cObjScr *v4; // eax
-  float v5; // [esp+4h] [ebp-24h]
-  float v6; // [esp+8h] [ebp-20h]
-  Vec newPos; // [esp+Ch] [ebp-1Ch] BYREF
-  Vec newAng; // [esp+18h] [ebp-10h] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  cEm *em;
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  cObjScr *scrObj2;
+  float v5;
+  float deltaTime;
+  Vec newPos;
+  Vec newAng;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x80000000;
   SmdGetObjPtr(0xB)->type_101 = 0;
-  v1 = setEm(0x24u, 0xFFFFFFFF, 1, 1, 1);
-  v1->flag_3D0 |= 1u;
-  EstSet_0(v1, 0xFFFFFFFF, 0, 0, 1u, 0x10u, ESP_CORE_FLAG_NONE, 0, v1, 0);
+  em = setEm(0x24u, 0xFFFFFFFF, 1, 1, 1);
+  em->flag_3D0 |= 1u;
+  EstSet_0(em, 0xFFFFFFFF, 0, 0, 1u, 0x10u, ESP_CORE_FLAG_NONE, 0, em, 0);
   EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 2u, ESP_CORE_FLAG_NONE, 0, 0, 0);
   v5 = 0.0099999998;
-  v6 = 0.0;
+  deltaTime = 0.0;
   ObjPtr = SmdGetObjPtr(0xB);
   SndCall(6u, 2u, &ObjPtr->pos_94, 0, 0, 0);
   while ( 1 )
   {
-    if ( v6 <= 60.0 )
-      v6 = v6 + pG->deltaTime_70;
+    if ( deltaTime <= 60.0 )
+      deltaTime = deltaTime + pG->deltaTime_70;
     else
-      v1->hp_324 = 0;
+      em->hp_324 = 0;
     newPos = SmdGetObjPtr(0xB)->pos_94;
     newAng = SmdGetObjPtr(0xB)->ang_A0;
     newPos.x = newPos.x + (stru_8205D8.x - newPos.x) * 0.4000000059604645 * pG->deltaTime_70;
@@ -190,14 +190,13 @@ void __noreturn r303_door_down()
     if ( stru_8205E4.z < (double)newAng.z )
       newAng.z = stru_8205E4.z;
     v5 = v5 + pG->deltaTime_70 * 0.02999999932944775;
-    v3 = SmdGetObjPtr(0xB);
-    cModel::setPos(v3, &newPos);
-    v4 = SmdGetObjPtr(0xB);
-    cModel::setAng(v4, &newAng);
+    scrObj = SmdGetObjPtr(0xB);
+    cModel::setPos(scrObj, &newPos);
+    scrObj2 = SmdGetObjPtr(0xB);
+    cModel::setAng(scrObj2, &newAng);
     SceSleep(1u);
   }
 }
-// 435150: using guessed type void __noreturn r303_door_down();
 
 //======================================================================
 // r303_setTexRender
@@ -208,18 +207,18 @@ void __noreturn r303_door_down()
 //======================================================================
 void r303_setTexRender()
 {
-  R303_WORK_mb *v0; // eax
-  cObjScr *ObjPtr; // esi
-  cObjScr *v2; // esi
+  R303_WORK_mb *r303Work;
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
 
   if ( GetTexRenderMgr(&g_R303_work->texRenderMgr_0) )
   {
-    v0 = g_R303_work;
-    *(_WORD *)&stru_87C46C.num_0 = 1;
+    r303Work = g_R303_work;
+    *(uint16_t *)&stru_87C46C.num_0 = 1;
     byte_87C470 = 0xF7;
     byte_87C471 = g_R303_work->texRenderMgr_0->m_Tex_no_28;
     g_R303_work->texRenderMgr_0->m_Rep_type_34 = 1;
-    EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 0, (ESP_CORE_FLG)(v0->texRenderMgr_0->m_Core_flg_2A | 1), 0, 0, 0);
+    EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 0, (ESP_CORE_FLG)(r303Work->texRenderMgr_0->m_Core_flg_2A | 1), 0, 0, 0);
   }
   else
   {
@@ -229,13 +228,11 @@ void r303_setTexRender()
   cModelInfo::setTexBlendTbl(ObjPtr->pModelInfo_15C, &stru_87C46C);
   cModelInfo::setBlendRatio(ObjPtr->pModelInfo_15C, 0xFFu);
   cModelInfo::setBlendType(ObjPtr->pModelInfo_15C, TEXANM_BLND_ALPHA_TEX);
-  v2 = SmdGetObjPtr(0x10);
-  cModelInfo::setTexBlendTbl(v2->pModelInfo_15C, &stru_87C46C);
-  cModelInfo::setBlendRatio(v2->pModelInfo_15C, 0xFFu);
-  cModelInfo::setBlendType(v2->pModelInfo_15C, TEXANM_BLND_ALPHA_TEX);
+  scrObj = SmdGetObjPtr(0x10);
+  cModelInfo::setTexBlendTbl(scrObj->pModelInfo_15C, &stru_87C46C);
+  cModelInfo::setBlendRatio(scrObj->pModelInfo_15C, 0xFFu);
+  cModelInfo::setBlendType(scrObj->pModelInfo_15C, TEXANM_BLND_ALPHA_TEX);
 }
-// 87C470: using guessed type char byte_87C470;
-// 87C471: using guessed type char byte_87C471;
 
 //======================================================================
 // R303Init
@@ -243,10 +240,10 @@ void r303_setTexRender()
 // 1.1.0 FO: 0x00434950 | RVA: 0x00435550 | VA: 0x00835550 | code: same
 // address taken by: prologSt3
 //======================================================================
-void __cdecl R303Init()
+void R303Init()
 {
-  cObjScr *ObjPtr; // eax
-  cObjScr *v1; // eax
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
 
   g_R303_work = (R303_WORK_mb *)mem_calloc(4u, 0, 0, 1, 0xDu);
   r303_setTexRender();
@@ -255,8 +252,8 @@ void __cdecl R303Init()
   {
     ObjPtr = SmdGetObjPtr(0xB);
     cModel::setPos(ObjPtr, &stru_8205D8);
-    v1 = SmdGetObjPtr(0xB);
-    cModel::setAng(v1, &stru_8205E4);
+    scrObj = SmdGetObjPtr(0xB);
+    cModel::setAng(scrObj, &stru_8205E4);
   }
   else
   {
@@ -269,7 +266,6 @@ void __cdecl R303Init()
     SceAtDataSet_exec(6u, SCE_LEVEL_ANY, 0, r303_oneshot_bgm, 0, 1u);
   pG->Flags_SCENARIO_2_52D4[0] |= SCF_R303_IN;
 }
-// 435150: using guessed type void __noreturn r303_door_down();
 
 //======================================================================
 // dynInit_flt_87C498_plusPi_6FFF50
@@ -282,6 +278,4 @@ void dynInit_flt_87C498_plusPi_6FFF50()
 {
   flt_87C498 = flt_8205F4 + 3.141592741012573;
 }
-// 8205F4: using guessed type float flt_8205F4;
-// 87C498: using guessed type float flt_87C498;
 

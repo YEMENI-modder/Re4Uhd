@@ -249,7 +249,7 @@ void **sub_66C23D()
 // name: CERTAIN (was unnamed in the original listing)
 // called by: sub_66C23D
 //======================================================================
-unsigned int wrap_flsall_66C5CF()
+uint32_t wrap_flsall_66C5CF()
 {
   return flsall(1);
 }
@@ -262,7 +262,7 @@ unsigned int wrap_flsall_66C5CF()
 //======================================================================
 int noxref_66E4D8(char *Format, ...)
 {
-  va_list ArgList; // [esp+Ch] [ebp+Ch] BYREF
+  va_list ArgList;
 
   va_start(ArgList, Format);
   return vprintf_0(Format, ArgList);
@@ -276,7 +276,7 @@ int noxref_66E4D8(char *Format, ...)
 //======================================================================
 int noxref_66E4ED(char *Format, ...)
 {
-  va_list ArgList; // [esp+Ch] [ebp+Ch] BYREF
+  va_list ArgList;
 
   va_start(ArgList, Format);
   return _vprintf_p(Format, ArgList);
@@ -290,7 +290,7 @@ int noxref_66E4ED(char *Format, ...)
 //======================================================================
 int noxref_66E502(char *Format, _locale_t Locale, ...)
 {
-  va_list ArgList; // [esp+10h] [ebp+10h] BYREF
+  va_list ArgList;
 
   va_start(ArgList, Locale);
   return _vprintf_l_0(Format, Locale, ArgList);
@@ -302,15 +302,14 @@ int noxref_66E502(char *Format, _locale_t Locale, ...)
 // 1.1.0 FO: 0x0066D994 | RVA: 0x0066E594 | VA: 0x00A6E594 | code: same
 // called by: nobody found
 //======================================================================
-int __cdecl noxref_66E594(int a1)
+int noxref_66E594(int a1)
 {
-  int result; // eax
+  int result;
 
   result = dword_105B884;
   dword_105B884 = a1;
   return result;
 }
-// 105B884: using guessed type int dword_105B884;
 
 //======================================================================
 // noxref_66E7D2
@@ -320,7 +319,7 @@ int __cdecl noxref_66E594(int a1)
 //======================================================================
 int noxref_66E7D2(char *Format, _locale_t Locale, ...)
 {
-  va_list ArgList; // [esp+10h] [ebp+10h] BYREF
+  va_list ArgList;
 
   va_start(ArgList, Locale);
   return _vprintf_p_l_0(Format, Locale, ArgList);
@@ -334,7 +333,7 @@ int noxref_66E7D2(char *Format, _locale_t Locale, ...)
 //======================================================================
 int noxref_66E7EB(char *Format, ...)
 {
-  va_list ArgList; // [esp+Ch] [ebp+Ch] BYREF
+  va_list ArgList;
 
   va_start(ArgList, Format);
   return _vprintf_p_l_0(Format, 0, ArgList);
@@ -346,7 +345,7 @@ int noxref_66E7EB(char *Format, ...)
 // 1.1.0 FO: 0x0066DC50 | RVA: 0x0066E850 | VA: 0x00A6E850 | code: same
 // called by: nobody found
 //======================================================================
-int __cdecl noxref_66E850(double a1, double a2)
+int noxref_66E850(double a1, double a2)
 {
   return _ctrandisp2(a1, a2);
 }
@@ -356,8 +355,9 @@ int __cdecl noxref_66E850(double a1, double a2)
 // FO: 0x0066C7AA | RVA: 0x0066D3AA | VA: 0x00A6D3AA | address: VERIFIED
 // 1.1.0 FO: 0x0066DC5A | RVA: 0x0066E85A | VA: 0x00A6E85A | code: same
 // called by: CameraGetRoll, CameraGetYawXZ, CameraQuasiFPS::calcBaseMatrix, EmAtkLineHitCk, EmAtkLineHitCkSub, Esp07_ChkGnd, Esp07_HitWall, EspSetEatEffect (+193 more)
+// call: float __usercall atan2f@<st0>(double a1@<st1>, double a2@<st0>)
 //======================================================================
-float __usercall atan2f@<st0>(double a1@<st1>, double a2@<st0>)
+float atan2f(double a1, double a2)
 {
   _cintrindisp2(a1, a2);
   return a2;
@@ -369,13 +369,13 @@ float __usercall atan2f@<st0>(double a1@<st1>, double a2@<st0>)
 // 1.1.0 FO: 0x0066E6C3 | RVA: 0x0066F2C3 | VA: 0x00A6F2C3 | code: same
 // called by: nobody found
 //======================================================================
-PVOID __cdecl noxref_66F2C3(PVOID Ptr)
+PVOID noxref_66F2C3(PVOID Ptr)
 {
-  PVOID v1; // esi
+  PVOID decodePointerRet;
 
-  v1 = DecodePointer(dword_105C3D8);
+  decodePointerRet = DecodePointer(dword_105C3D8);
   dword_105C3D8 = EncodePointer(Ptr);
-  return v1;
+  return decodePointerRet;
 }
 
 //======================================================================
@@ -402,7 +402,7 @@ PVOID call_DecodePointer_66DE40()
 // 1.1.0 FO: 0x006705B1 | RVA: 0x006711B1 | VA: 0x00A711B1 | code: same
 // called by: nobody found
 //======================================================================
-int __cdecl noxref_6711B1(_DWORD *a1)
+int noxref_6711B1(uint32_t *a1)
 {
   if ( a1 && dword_105B8B0 )
   {
@@ -416,7 +416,6 @@ int __cdecl noxref_6711B1(_DWORD *a1)
     return 0x16;
   }
 }
-// 105B8B0: using guessed type int dword_105B8B0;
 
 //======================================================================
 // noxref_6711E1
@@ -424,7 +423,7 @@ int __cdecl noxref_6711B1(_DWORD *a1)
 // 1.1.0 FO: 0x006705E1 | RVA: 0x006711E1 | VA: 0x00A711E1 | code: same
 // called by: nobody found
 //======================================================================
-int __cdecl noxref_6711E1(char **a1)
+int noxref_6711E1(char **a1)
 {
   if ( a1 && _pgmptr )
   {
@@ -445,14 +444,15 @@ int __cdecl noxref_6711E1(char **a1)
 // 1.1.0 FO: 0x00671840 | RVA: 0x00672440 | VA: 0x00A72440 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: BOOL __usercall sub_670F90@<eax>(int16_t a1@<ax>)
 //======================================================================
-BOOL __usercall sub_670F90@<eax>(__int16 a1@<ax>)
+BOOL sub_670F90(int16_t a1)
 {
   return MEMORY[0] == a1
       && *MEMORY[0x3C] == 0x4550
-      && *(_WORD *)(MEMORY[0x3C] + 0x18) == 0x10B
-      && *(_DWORD *)(MEMORY[0x3C] + 0x74) > 0xEu
-      && *(_DWORD *)(MEMORY[0x3C] + 0xE8) != 0;
+      && *(uint16_t *)(MEMORY[0x3C] + 0x18) == 0x10B
+      && *(uint32_t *)(MEMORY[0x3C] + 0x74) > 0xEu
+      && *(uint32_t *)(MEMORY[0x3C] + 0xE8) != 0;
 }
 
 //======================================================================
@@ -461,15 +461,14 @@ BOOL __usercall sub_670F90@<eax>(__int16 a1@<ax>)
 // 1.1.0 FO: 0x006733E2 | RVA: 0x00673FE2 | VA: 0x00A73FE2 | code: same
 // called by: nobody found
 //======================================================================
-int __cdecl noxref_673FE2(int a1)
+int noxref_673FE2(int a1)
 {
-  int result; // eax
+  int result;
 
   result = _maxwait;
   _maxwait = a1;
   return result;
 }
-// 105B8CC: using guessed type int _maxwait;
 
 //======================================================================
 // sub_673170
@@ -477,13 +476,14 @@ int __cdecl noxref_673FE2(int a1)
 // 1.1.0 FO: 0x00673A20 | RVA: 0x00674620 | VA: 0x00A74620 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: uint32_t *__usercall sub_673170@<eax>(uint32_t a1@<eax>, int a2@<ebp>)
 //======================================================================
-_DWORD *__usercall sub_673170@<eax>(unsigned int a1@<eax>, int a2@<ebp>)
+uint32_t *sub_673170(uint32_t a1, int a2)
 {
-  *(_DWORD *)a1 = a2;
-  *(_DWORD *)(a1 - 0x10) = a1 ^ __security_cookie;// 设置安全cookie用于栈保护
-  *(_DWORD *)(a1 - 4) = 0xFFFFFFFF;
-  return (_DWORD *)(a1 - 0xC);
+  *(uint32_t *)a1 = a2;
+  *(uint32_t *)(a1 - 0x10) = a1 ^ __security_cookie;
+  *(uint32_t *)(a1 - 4) = 0xFFFFFFFF;
+  return (uint32_t *)(a1 - 0xC);
 }
 
 //======================================================================
@@ -492,16 +492,17 @@ _DWORD *__usercall sub_673170@<eax>(unsigned int a1@<eax>, int a2@<ebp>)
 // 1.1.0 FO: 0x00673A50 | RVA: 0x00674650 | VA: 0x00A74650 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: uint32_t *__usercall sub_6731A0@<eax>(uint32_t a1@<eax>, int a2@<ebp>)
 //======================================================================
-_DWORD *__usercall sub_6731A0@<eax>(unsigned int a1@<eax>, int a2@<ebp>)
+uint32_t *sub_6731A0(uint32_t a1, int a2)
 {
-  int v3; // [esp-10h] [ebp-10h] BYREF
+  int v3;
 
-  *(_DWORD *)a1 = a2;
-  *(_DWORD *)(a1 - 0x14) = a1 ^ __security_cookie;
-  *(_DWORD *)(a1 - 0x10) = &v3;
-  *(_DWORD *)(a1 - 4) = 0xFFFFFFFF;
-  return (_DWORD *)(a1 - 0xC);
+  *(uint32_t *)a1 = a2;
+  *(uint32_t *)(a1 - 0x14) = a1 ^ __security_cookie;
+  *(uint32_t *)(a1 - 0x10) = &v3;
+  *(uint32_t *)(a1 - 4) = 0xFFFFFFFF;
+  return (uint32_t *)(a1 - 0xC);
 }
 
 //======================================================================
@@ -525,7 +526,6 @@ int noxref_6746D0()
 {
   return dword_130DCF8;
 }
-// 130DCF8: using guessed type int dword_130DCF8;
 
 //======================================================================
 // return_0_67345A
@@ -545,27 +545,27 @@ int return_0_67345A()
 // 1.1.0 FO: 0x00674B1D | RVA: 0x0067571D | VA: 0x00A7571D | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: std_bad_alloc_dtor_66A842, std_bad_alloc_vf0_66A84D, std_bad_exception_dtor_6871DC, std_bad_exception_vf0_6871E7, std_invalid_argument_vf0_66AD02, std_length_error_vf0_66AD23, std_logic_error_vf0_66ACE1, std_out_of_range_vf0_66AD44 (+6 more)
+// call: __thiscall
 //======================================================================
-void __thiscall std_exception_dtor_67426D(void **this)
+void std_exception_dtor_67426D(void **this)
 {
   *this = &std::exception::`vftable';
   std::exception::_Tidy(this);
 }
-// 7BC37C: using guessed type void *std::exception::`vftable';
 
 //======================================================================
 // noxref_675728
 // FO: 0x00673678 | RVA: 0x00674278 | VA: 0x00A74278 | address: VERIFIED
 // 1.1.0 FO: 0x00674B28 | RVA: 0x00675728 | VA: 0x00A75728 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-std::exception *__thiscall noxref_675728(std::exception *this, char *a2)
+std::exception *noxref_675728(std::exception *this, char *a2)
 {
   std::exception::exception(this, (const char **)&a2);
-  *(_DWORD *)this = &std::bad_cast::`vftable';
+  *(uint32_t *)this = &std::bad_cast::`vftable';
   return this;
 }
-// 7BC39C: using guessed type void *std::bad_cast::`vftable';
 
 //======================================================================
 // std_bad_typeid_ctor_6742A1
@@ -573,28 +573,28 @@ std::exception *__thiscall noxref_675728(std::exception *this, char *a2)
 // 1.1.0 FO: 0x00674B51 | RVA: 0x00675751 | VA: 0x00A75751 | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: noxref_67577A
+// call: __thiscall
 //======================================================================
-std::exception *__thiscall std_bad_typeid_ctor_6742A1(std::exception *this, char *a2)
+std::exception *std_bad_typeid_ctor_6742A1(std::exception *this, char *a2)
 {
   std::exception::exception(this, (const char **)&a2);
-  *(_DWORD *)this = &std::bad_typeid::`vftable';
+  *(uint32_t *)this = &std::bad_typeid::`vftable';
   return this;
 }
-// 7BC3A8: using guessed type void *std::bad_typeid::`vftable';
 
 //======================================================================
 // noxref_67577A
 // FO: 0x006736CA | RVA: 0x006742CA | VA: 0x00A742CA | address: VERIFIED
 // 1.1.0 FO: 0x00674B7A | RVA: 0x0067577A | VA: 0x00A7577A | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-std::exception *__thiscall noxref_67577A(std::exception *this, char *a2)
+std::exception *noxref_67577A(std::exception *this, char *a2)
 {
   std_bad_typeid_ctor_6742A1(this, a2);
-  *(_DWORD *)this = &std::__non_rtti_object::`vftable';
+  *(uint32_t *)this = &std::__non_rtti_object::`vftable';
   return this;
 }
-// 7BC3B4: using guessed type void *std::__non_rtti_object::`vftable';
 
 //======================================================================
 // std_exception_vf0_6742F2
@@ -602,8 +602,9 @@ std::exception *__thiscall noxref_67577A(std::exception *this, char *a2)
 // 1.1.0 FO: 0x00674BA2 | RVA: 0x006757A2 | VA: 0x00A757A2 | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void **__thiscall std_exception_vf0_6742F2(void **this, char a2)
+void **std_exception_vf0_6742F2(void **this, char a2)
 {
   *this = &std::exception::`vftable';
   std::exception::_Tidy(this);
@@ -611,7 +612,6 @@ void **__thiscall std_exception_vf0_6742F2(void **this, char a2)
     operator delete(this);
   return this;
 }
-// 7BC37C: using guessed type void *std::exception::`vftable';
 
 //======================================================================
 // std_bad_cast_vf0_67433E
@@ -619,8 +619,9 @@ void **__thiscall std_exception_vf0_6742F2(void **this, char a2)
 // 1.1.0 FO: 0x00674BEE | RVA: 0x006757EE | VA: 0x00A757EE | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void **__thiscall std_bad_cast_vf0_67433E(void **this, char a2)
+void **std_bad_cast_vf0_67433E(void **this, char a2)
 {
   *this = &std::exception::`vftable';
   std::exception::_Tidy(this);
@@ -628,21 +629,20 @@ void **__thiscall std_bad_cast_vf0_67433E(void **this, char a2)
     operator delete(this);
   return this;
 }
-// 7BC37C: using guessed type void *std::exception::`vftable';
 
 //======================================================================
 // noxref_675815
 // FO: 0x00673765 | RVA: 0x00674365 | VA: 0x00A74365 | address: VERIFIED
 // 1.1.0 FO: 0x00674C15 | RVA: 0x00675815 | VA: 0x00A75815 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-std::exception *__thiscall noxref_675815(std::exception *this, struct exception *a2)
+std::exception *noxref_675815(std::exception *this, struct exception *a2)
 {
   std::exception::exception(this, a2);
-  *(_DWORD *)this = &std::bad_cast::`vftable';
+  *(uint32_t *)this = &std::bad_cast::`vftable';
   return this;
 }
-// 7BC39C: using guessed type void *std::bad_cast::`vftable';
 
 //======================================================================
 // std_bad_typeid_vf0_674382
@@ -650,8 +650,9 @@ std::exception *__thiscall noxref_675815(std::exception *this, struct exception 
 // 1.1.0 FO: 0x00674C32 | RVA: 0x00675832 | VA: 0x00A75832 | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void **__thiscall std_bad_typeid_vf0_674382(void **this, char a2)
+void **std_bad_typeid_vf0_674382(void **this, char a2)
 {
   *this = &std::exception::`vftable';
   std::exception::_Tidy(this);
@@ -659,7 +660,6 @@ void **__thiscall std_bad_typeid_vf0_674382(void **this, char a2)
     operator delete(this);
   return this;
 }
-// 7BC37C: using guessed type void *std::exception::`vftable';
 
 //======================================================================
 // std_bad_typeid_ctor_6743A9
@@ -667,14 +667,14 @@ void **__thiscall std_bad_typeid_vf0_674382(void **this, char a2)
 // 1.1.0 FO: 0x00674C59 | RVA: 0x00675859 | VA: 0x00A75859 | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: noxref_67589D
+// call: __thiscall
 //======================================================================
-std::exception *__thiscall std_bad_typeid_ctor_6743A9(std::exception *this, struct exception *a2)
+std::exception *std_bad_typeid_ctor_6743A9(std::exception *this, struct exception *a2)
 {
   std::exception::exception(this, a2);
-  *(_DWORD *)this = &std::bad_typeid::`vftable';
+  *(uint32_t *)this = &std::bad_typeid::`vftable';
   return this;
 }
-// 7BC3A8: using guessed type void *std::bad_typeid::`vftable';
 
 //======================================================================
 // std___non_rtti_object_vf0_6743C6
@@ -682,8 +682,9 @@ std::exception *__thiscall std_bad_typeid_ctor_6743A9(std::exception *this, stru
 // 1.1.0 FO: 0x00674C76 | RVA: 0x00675876 | VA: 0x00A75876 | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void **__thiscall std___non_rtti_object_vf0_6743C6(void **this, char a2)
+void **std___non_rtti_object_vf0_6743C6(void **this, char a2)
 {
   *this = &std::exception::`vftable';
   std::exception::_Tidy(this);
@@ -691,21 +692,20 @@ void **__thiscall std___non_rtti_object_vf0_6743C6(void **this, char a2)
     operator delete(this);
   return this;
 }
-// 7BC37C: using guessed type void *std::exception::`vftable';
 
 //======================================================================
 // noxref_67589D
 // FO: 0x006737ED | RVA: 0x006743ED | VA: 0x00A743ED | address: VERIFIED
 // 1.1.0 FO: 0x00674C9D | RVA: 0x0067589D | VA: 0x00A7589D | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-std::exception *__thiscall noxref_67589D(std::exception *this, struct exception *a2)
+std::exception *noxref_67589D(std::exception *this, struct exception *a2)
 {
   std_bad_typeid_ctor_6743A9(this, a2);
-  *(_DWORD *)this = &std::__non_rtti_object::`vftable';
+  *(uint32_t *)this = &std::__non_rtti_object::`vftable';
   return this;
 }
-// 7BC3B4: using guessed type void *std::__non_rtti_object::`vftable';
 
 //======================================================================
 // _crt_debugger_hook
@@ -717,7 +717,6 @@ void _crt_debugger_hook()
 {
   _debugger_hook_dummy = 0;
 }
-// 130DCEC: using guessed type int _debugger_hook_dummy;
 
 //======================================================================
 // __sse2_available_init
@@ -730,7 +729,6 @@ int __sse2_available_init()
   __sse2_available = IsProcessorFeaturePresent(0xAu);
   return 0;
 }
-// 130DCE0: using guessed type int __sse2_available;
 
 //======================================================================
 // wrap_DecodePointer_674FA3
@@ -796,8 +794,6 @@ void crt_DeleteCriticalSection_675710()
 // 676C0E: positive sp value 8 has been found
 // 676BC0: could not find valid save-restore pair for edi
 // 676BC0: could not find valid save-restore pair for esi
-// 130DBE0: using guessed type int __pioinfo[];
-// 130DCE0: using guessed type int __sse2_available;
 
 //======================================================================
 // noxref_676FB0
@@ -823,7 +819,6 @@ int sub_6775DF()
 {
   return __flsindex;
 }
-// 836C04: using guessed type int __flsindex;
 
 //======================================================================
 // set__pnhHeap_67A70D
@@ -832,7 +827,7 @@ int sub_6775DF()
 // name: CERTAIN (was unnamed in the original listing)
 // called by: call_DecodePointer_66DE40
 //======================================================================
-void *__cdecl set__pnhHeap_67A70D(void *a1)
+void *set__pnhHeap_67A70D(void *a1)
 {
   _pnhHeap = a1;
   return a1;
@@ -850,7 +845,6 @@ int call_IsProcessorFeaturePresent_67ACE2()
   dword_130DB88 = IsProcessorFeaturePresent(0xAu);
   return 0;
 }
-// 130DB88: using guessed type int dword_130DB88;
 
 //======================================================================
 // call_rtindfpop_67B920
@@ -858,20 +852,20 @@ int call_IsProcessorFeaturePresent_67ACE2()
 // 1.1.0 FO: 0x0067C190 | RVA: 0x0067CD90 | VA: 0x00A7CD90 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
+// call: long double __usercall call_rtindfpop_67B920@<st0>( int a1@<ebp>, int16_t a2@<fpstat>, long double a3@<st1>, long double result@<st0>)
 //======================================================================
-long double __usercall call_rtindfpop_67B920@<st0>(
-        int a1@<ebp>,
-        __int16 a2@<fpstat>,
-        long double a3@<st1>,
-        long double result@<st0>)
+long double call_rtindfpop_67B920(
+        int a1,
+        int16_t a2,
+        long double a3,
+        long double result)
 {
-  *(_WORD *)(a1 - 0xA0) = a2;
-  if ( (*(_BYTE *)(a1 - 0x9F) & 0x41) == 0 )
+  *(uint16_t *)(a1 - 0xA0) = a2;
+  if ( (*(uint8_t *)(a1 - 0x9F) & 0x41) == 0 )
     return __FYL2X__(a3, result);
   _rtindfpop();
   return result;
 }
-// 67D0B6: using guessed type long double _rtindfpop(void);
 
 //======================================================================
 // set_dword_105C3D8_67D038
@@ -880,7 +874,7 @@ long double __usercall call_rtindfpop_67B920@<st0>(
 // name: CERTAIN (was unnamed in the original listing)
 // called by: call_DecodePointer_66DE40
 //======================================================================
-void *__cdecl set_dword_105C3D8_67D038(void *a1)
+void *set_dword_105C3D8_67D038(void *a1)
 {
   dword_105C3D8 = a1;
   return a1;
@@ -893,7 +887,7 @@ void *__cdecl set_dword_105C3D8_67D038(void *a1)
 // name: CERTAIN (was unnamed in the original listing)
 // called by: call_DecodePointer_66DE40
 //======================================================================
-void *__cdecl set_Target_682855(void *a1)
+void *set_Target_682855(void *a1)
 {
   Target = a1;
   return a1;
@@ -905,7 +899,7 @@ void *__cdecl set_Target_682855(void *a1)
 // 1.1.0 FO: 0x00683134 | RVA: 0x00683D34 | VA: 0x00A83D34 | code: same
 // called by: sub_670F90
 //======================================================================
-void __cdecl _RTC_Initialize()
+void _RTC_Initialize()
 {
   void (**v0)(void); // edi
 
@@ -921,7 +915,6 @@ void __cdecl _RTC_Initialize()
     while ( v0 < (void (**)(void))dword_7F11B8 );
   }
 }
-// 7F11B8: using guessed type int (*dword_7F11B8[66])(void);
 
 //======================================================================
 // noxref_6711E1_helper_68297A
@@ -930,7 +923,7 @@ void __cdecl _RTC_Initialize()
 // name: GUESS (was unnamed in the original listing)
 // address taken by: noxref_6711E1
 //======================================================================
-void __cdecl noxref_6711E1_helper_68297A()
+void noxref_6711E1_helper_68297A()
 {
   void (**v0)(void); // edi
 
@@ -946,7 +939,6 @@ void __cdecl noxref_6711E1_helper_68297A()
     while ( v0 < dword_7F13C0 );
   }
 }
-// 7F13C0: using guessed type void (*dword_7F13C0[66])(void);
 
 //======================================================================
 // __CxxSetUnhandledExceptionFilter
@@ -966,10 +958,11 @@ int __CxxSetUnhandledExceptionFilter()
 // 1.1.0 FO: 0x00686630 | RVA: 0x00687230 | VA: 0x00A87230 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: uint32_t *__usercall sub_685E50@<eax>(uint32_t *result@<eax>, int a2@<edx>, uint32_t a3@<ecx>)
 //======================================================================
-_DWORD *__usercall sub_685E50@<eax>(_DWORD *result@<eax>, int a2@<edx>, unsigned int a3@<ecx>)
+uint32_t *sub_685E50(uint32_t *result, int a2, uint32_t a3)
 {
-  if ( (unsigned int)result >= a3 || *result != a2 )
+  if ( (uint32_t)result >= a3 || *result != a2 )
     return 0;
   return result;
 }
@@ -980,7 +973,7 @@ _DWORD *__usercall sub_685E50@<eax>(_DWORD *result@<eax>, int a2@<edx>, unsigned
 // 1.1.0 FO: 0x006868E0 | RVA: 0x006874E0 | VA: 0x00A874E0 | code: same
 // called by: nobody found
 //======================================================================
-char *__cdecl noxref_6874E0(char *a1)
+char *noxref_6874E0(char *a1)
 {
   _pgmptr = a1;
   return a1;
@@ -991,14 +984,14 @@ char *__cdecl noxref_6874E0(char *a1)
 // FO: 0x006865BE | RVA: 0x006871BE | VA: 0x00A871BE | address: VERIFIED
 // 1.1.0 FO: 0x0068798E | RVA: 0x0068858E | VA: 0x00A8858E | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-std::exception *__thiscall noxref_68858E(std::exception *this, char *a2)
+std::exception *noxref_68858E(std::exception *this, char *a2)
 {
   std::exception::exception(this, (const char **)&a2);
-  *(_DWORD *)this = &std::bad_exception::`vftable';
+  *(uint32_t *)this = &std::bad_exception::`vftable';
   return this;
 }
-// 7C78D8: using guessed type void *std::bad_exception::`vftable';
 
 //======================================================================
 // std_bad_exception_dtor_6871DC
@@ -1006,13 +999,13 @@ std::exception *__thiscall noxref_68858E(std::exception *this, char *a2)
 // 1.1.0 FO: 0x006879AC | RVA: 0x006885AC | VA: 0x00A885AC | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall std_bad_exception_dtor_6871DC(void **this)
+void std_bad_exception_dtor_6871DC(void **this)
 {
   *this = &std::bad_exception::`vftable';
   std_exception_dtor_67426D(this);
 }
-// 7C78D8: using guessed type void *std::bad_exception::`vftable';
 
 //======================================================================
 // std_bad_exception_vf0_6871E7
@@ -1020,8 +1013,9 @@ void __thiscall std_bad_exception_dtor_6871DC(void **this)
 // 1.1.0 FO: 0x006879B7 | RVA: 0x006885B7 | VA: 0x00A885B7 | code: changed
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void **__thiscall std_bad_exception_vf0_6871E7(void **this, char a2)
+void **std_bad_exception_vf0_6871E7(void **this, char a2)
 {
   *this = &std::bad_exception::`vftable';
   std_exception_dtor_67426D(this);
@@ -1029,7 +1023,6 @@ void **__thiscall std_bad_exception_vf0_6871E7(void **this, char a2)
     operator delete(this);
   return this;
 }
-// 7C78D8: using guessed type void *std::bad_exception::`vftable';
 
 //======================================================================
 // std_bad_exception_ctor_6882E8
@@ -1037,14 +1030,14 @@ void **__thiscall std_bad_exception_vf0_6871E7(void **this, char a2)
 // 1.1.0 FO: 0x00688AB8 | RVA: 0x006896B8 | VA: 0x00A896B8 | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-std::exception *__thiscall std_bad_exception_ctor_6882E8(std::exception *this, struct exception *a2)
+std::exception *std_bad_exception_ctor_6882E8(std::exception *this, struct exception *a2)
 {
   std::exception::exception(this, a2);
-  *(_DWORD *)this = &std::bad_exception::`vftable';
+  *(uint32_t *)this = &std::bad_exception::`vftable';
   return this;
 }
-// 7C78D8: using guessed type void *std::bad_exception::`vftable';
 
 //======================================================================
 // sub_6892C0
@@ -1104,8 +1097,9 @@ int return_0_689746()
 // 1.1.0 FO: 0x0068A760 | RVA: 0x0068B360 | VA: 0x00A8B360 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: int __usercall sub_689F90@<eax>(int a1@<eax>, int a2@<ecx>)
 //======================================================================
-int __usercall sub_689F90@<eax>(int a1@<eax>, int a2@<ecx>)
+int sub_689F90(int a1, int a2)
 {
   LOBYTE(a2) = a1 > 0;
   return 2 * a2 - 1;
@@ -1117,19 +1111,20 @@ int __usercall sub_689F90@<eax>(int a1@<eax>, int a2@<ecx>)
 // 1.1.0 FO: 0x0068A770 | RVA: 0x0068B370 | VA: 0x00A8B370 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: int __usercall sub_689FA0@<eax>(char a1@<zf>, uint8_t a2@<al>, uint8_t *a3@<ecx>, int a4@<esi>)
 //======================================================================
-int __usercall sub_689FA0@<eax>(char a1@<zf>, unsigned __int8 a2@<al>, unsigned __int8 *a3@<ecx>, int a4@<esi>)
+int sub_689FA0(char a1, uint8_t a2, uint8_t *a3, int a4)
 {
-  int v4; // eax
-  BOOL v5; // edx
-  int result; // eax
+  int v4;
+  BOOL v5;
+  int result;
 
   if ( a1 )
     return 0;
   v4 = a2 - *a3;
   if ( !v4 || (v5 = v4 > 0, result = 2 * v5 - 1, 2 * v5 == 1) )
   {
-    result = *(unsigned __int8 *)(a4 + 1) - a3[1];
+    result = *(uint8_t *)(a4 + 1) - a3[1];
     if ( result )
       return 2 * (result > 0) - 1;
   }
@@ -1142,17 +1137,18 @@ int __usercall sub_689FA0@<eax>(char a1@<zf>, unsigned __int8 a2@<al>, unsigned 
 // 1.1.0 FO: 0x0068A7E0 | RVA: 0x0068B3E0 | VA: 0x00A8B3E0 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: int __usercall sub_68A010@<eax>(int a1@<ecx>, int a2@<esi>)
 //======================================================================
-int __usercall sub_68A010@<eax>(int a1@<ecx>, int a2@<esi>)
+int sub_68A010(int a1, int a2)
 {
-  int v2; // eax
-  BOOL v3; // edx
-  int result; // eax
+  int v2;
+  BOOL v3;
+  int result;
 
-  v2 = *(unsigned __int8 *)(a2 + 2) - *(unsigned __int8 *)(a1 + 2);
+  v2 = *(uint8_t *)(a2 + 2) - *(uint8_t *)(a1 + 2);
   if ( !v2 || (v3 = v2 > 0, result = 2 * v3 - 1, 2 * v3 == 1) )
   {
-    result = *(unsigned __int8 *)(a2 + 3) - *(unsigned __int8 *)(a1 + 3);
+    result = *(uint8_t *)(a2 + 3) - *(uint8_t *)(a1 + 3);
     if ( result )
       return 2 * (result > 0) - 1;
   }
@@ -2743,15 +2739,15 @@ char **get_off_836DF0_68CA36()
 {
   return off_836DF0;
 }
-// 836DF0: using guessed type char *off_836DF0[44];
 
 //======================================================================
 // and_100_68E820
 // FO: 0x0068C850 | RVA: 0x0068D450 | VA: 0x00A8D450 | address: VERIFIED
 // 1.1.0 FO: 0x0068DC20 | RVA: 0x0068E820 | VA: 0x00A8E820 | code: same
 // called by: nobody found
+// call: uint32_t __usercall and_100_68E820@<eax>(uint32_t a1@<eax>)
 //======================================================================
-unsigned int __usercall and_100_68E820@<eax>(unsigned int a1@<eax>)
+uint32_t and_100_68E820(uint32_t a1)
 {
   return (a1 >> 8) & 1;
 }
@@ -2774,8 +2770,9 @@ int return_1_68D579()
 // 1.1.0 FO: 0x0068DD4D | RVA: 0x0068E94D | VA: 0x00A8E94D | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-char __thiscall field_get_4_68D57D(_BYTE *this)
+char field_get_4_68D57D(uint8_t *this)
 {
   return *(this + 4);
 }
@@ -2786,8 +2783,9 @@ char __thiscall field_get_4_68D57D(_BYTE *this)
 // 1.1.0 FO: 0x0068DE05 | RVA: 0x0068EA05 | VA: 0x00A8EA05 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall field_get_2_68D635(_DWORD *this)
+int field_get_2_68D635(uint32_t *this)
 {
   return *(this + 2);
 }
@@ -2798,8 +2796,9 @@ int __thiscall field_get_2_68D635(_DWORD *this)
 // 1.1.0 FO: 0x0068E360 | RVA: 0x0068EF60 | VA: 0x00A8EF60 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall field_get_2_68DB90(_DWORD *this)
+int field_get_2_68DB90(uint32_t *this)
 {
   return *(this + 2);
 }
@@ -2811,13 +2810,12 @@ int __thiscall field_get_2_68DB90(_DWORD *this)
 // name: UNKNOWN
 // called by: nobody found
 //======================================================================
-DName *__cdecl sub_68E3C2(DName *a1, char a2, int a3)
+DName *sub_68E3C2(DName *a1, char a2, int a3)
 {
   DName::operator=(a2);
   DName::operator+(a1, a3);
   return a1;
 }
-// 68F0C5: using guessed type _DWORD __stdcall DName::operator=(char);
 
 //======================================================================
 // sub_693842
@@ -2826,90 +2824,90 @@ DName *__cdecl sub_68E3C2(DName *a1, char a2, int a3)
 // name: UNKNOWN
 // called by: crt_LocaleUpdate__LocaleUpdate_69480B, sub_6775DF
 //======================================================================
-int __cdecl sub_693842(unsigned __int16 *a1, unsigned int *a2)
+int sub_693842(uint16_t *a1, uint32_t *a2)
 {
-  unsigned __int16 v2; // bx
-  int v3; // ebx
-  int v4; // eax
-  int v5; // ebx
-  int v6; // eax
-  int result; // eax
-  int v8; // edi
-  unsigned int *v9; // esi
-  int v10; // eax
-  bool i; // zf
-  int v12; // eax
-  unsigned int v13; // edx
-  unsigned int *v14; // ecx
-  bool v15; // cf
-  unsigned int v16; // edi
-  int v17; // eax
-  int v18; // edx
-  int *v19; // ebx
-  int v20; // edx
-  unsigned int *v21; // ecx
-  int v22; // esi
-  int v23; // eax
-  unsigned int *v24; // ebx
-  bool n; // zf
-  int v26; // eax
-  unsigned int v27; // edx
-  unsigned int *v28; // ecx
-  unsigned int v29; // edi
-  int ii; // ecx
-  unsigned int *v31; // ecx
-  unsigned int v32; // esi
-  int v33; // edi
-  int v34; // eax
-  int v35; // edx
-  int *v36; // ebx
-  int v37; // edx
-  unsigned int *v38; // ecx
-  int v39; // eax
-  int v40; // edx
-  int *v41; // ebx
-  int v42; // edx
-  unsigned int *v43; // ecx
-  int v44; // eax
-  int v45; // edx
-  int v46; // edx
-  unsigned int *v47; // ecx
-  unsigned int v48; // ebx
-  unsigned int v49; // edx
-  int v50; // [esp+8h] [ebp-38h]
-  char v51; // [esp+10h] [ebp-30h]
-  int v52; // [esp+10h] [ebp-30h]
-  int v53; // [esp+14h] [ebp-2Ch]
-  unsigned int v54; // [esp+14h] [ebp-2Ch]
-  char v55; // [esp+14h] [ebp-2Ch]
-  unsigned int v56; // [esp+14h] [ebp-2Ch]
-  unsigned int v57; // [esp+14h] [ebp-2Ch]
-  unsigned int v58; // [esp+14h] [ebp-2Ch]
-  int v59; // [esp+18h] [ebp-28h]
-  unsigned int v60; // [esp+18h] [ebp-28h]
-  int v61; // [esp+18h] [ebp-28h]
-  unsigned int v62; // [esp+18h] [ebp-28h]
-  unsigned int v63; // [esp+18h] [ebp-28h]
-  unsigned int v64; // [esp+18h] [ebp-28h]
-  int v65; // [esp+1Ch] [ebp-24h]
-  unsigned int v66; // [esp+20h] [ebp-20h]
-  int m; // [esp+20h] [ebp-20h]
-  int jj; // [esp+20h] [ebp-20h]
-  int k; // [esp+20h] [ebp-20h]
-  int j; // [esp+20h] [ebp-20h]
-  int v71; // [esp+24h] [ebp-1Ch]
-  unsigned int v72; // [esp+28h] [ebp-18h]
-  int v73; // [esp+2Ch] [ebp-14h]
-  unsigned int v74; // [esp+30h] [ebp-10h] BYREF
-  unsigned int v75; // [esp+34h] [ebp-Ch]
-  int v76; // [esp+38h] [ebp-8h] BYREF
+  uint16_t v2;
+  int v3;
+  int v4;
+  int v5;
+  int v6;
+  int result;
+  int v8;
+  uint32_t *v9;
+  int v10;
+  bool i;
+  int v12;
+  uint32_t v13;
+  uint32_t *v14;
+  bool flag;
+  uint32_t v16;
+  int v17;
+  int v18;
+  int *v19;
+  int v20;
+  uint32_t *v21;
+  int v22;
+  int v23;
+  uint32_t *v24;
+  bool n;
+  int v26;
+  uint32_t v27;
+  uint32_t *v28;
+  uint32_t v29;
+  int ii;
+  uint32_t *v31;
+  uint32_t v32;
+  int v33;
+  int v34;
+  int v35;
+  int *v36;
+  int v37;
+  uint32_t *v38;
+  int v39;
+  int v40;
+  int *v41;
+  int v42;
+  uint32_t *v43;
+  int v44;
+  int v45;
+  int v46;
+  uint32_t *v47;
+  uint32_t v48;
+  uint32_t v49;
+  int v50;
+  char v51;
+  int v52;
+  int v53;
+  uint32_t v54;
+  char v55;
+  uint32_t v56;
+  uint32_t v57;
+  uint32_t v58;
+  int v59;
+  uint32_t v60;
+  int v61;
+  uint32_t v62;
+  uint32_t v63;
+  uint32_t v64;
+  int v65;
+  uint32_t v66;
+  int m;
+  int jj;
+  int k;
+  int j;
+  int v71;
+  uint32_t v72;
+  int v73;
+  uint32_t v74;
+  uint32_t v75;
+  int v76;
 
   v2 = a1[5];
   v50 = v2 & 0x8000;
-  v74 = *(_DWORD *)(a1 + 3);
+  v74 = *(uint32_t *)(a1 + 3);
   v3 = (v2 & 0x7FFF) - 0x3FFF;
   v4 = *a1 << 0x10;
-  v75 = *(_DWORD *)(a1 + 1);
+  v75 = *(uint32_t *)(a1 + 1);
   v76 = v4;
   if ( v3 != 0xFFFFC001 )
   {
@@ -2937,7 +2935,7 @@ int __cdecl sub_693842(unsigned __int16 *a1, unsigned int *a2)
       v66 = v13 + *v14;
       if ( v66 >= *v14 )
       {
-        v15 = v66 < v13;
+        flag = v66 < v13;
         goto LABEL_18;
       }
 LABEL_19:
@@ -2954,9 +2952,9 @@ LABEL_19:
         v66 = v16;
         if ( v16 >= *v14 )
         {
-          v15 = v16 == 0;
+          flag = v16 == 0;
 LABEL_18:
-          if ( !v15 )
+          if ( !flag )
             continue;
         }
         goto LABEL_19;
@@ -2986,7 +2984,7 @@ LABEL_21:
             v64 = v58 << (0x20 - v45);
           }
           v46 = 2;
-          v47 = (unsigned int *)(&v76 - v44);
+          v47 = (uint32_t *)(&v76 - v44);
           do
           {
             if ( v46 < v44 )
@@ -3011,11 +3009,11 @@ LABEL_21:
           {
             v41 = (int *)(&v74 + k);
             v57 = ~(0xFFFFFFFF << v40) & *v41;
-            *v41 = v63 | ((unsigned int)*v41 >> v40);
+            *v41 = v63 | ((uint32_t)*v41 >> v40);
             v63 = v57 << (0x20 - v40);
           }
           v42 = 2;
-          v43 = (unsigned int *)(&v76 - v39);
+          v43 = (uint32_t *)(&v76 - v39);
           do
           {
             if ( v42 < v39 )
@@ -3041,11 +3039,11 @@ LABEL_21:
       {
         v19 = (int *)(&v74 + m);
         v54 = ~(0xFFFFFFFF << v18) & *v19;
-        *v19 = v60 | ((unsigned int)*v19 >> v18);
+        *v19 = v60 | ((uint32_t)*v19 >> v18);
         v60 = v54 << (0x20 - v18);
       }
       v20 = 2;
-      v21 = (unsigned int *)(&v76 - v17);
+      v21 = (uint32_t *)(&v76 - v17);
       do
       {
         if ( v20 < v17 )
@@ -3097,11 +3095,11 @@ LABEL_51:
       {
         v36 = (int *)(&v74 + jj);
         v56 = ~(0xFFFFFFFF << v35) & *v36;
-        *v36 = v62 | ((unsigned int)*v36 >> v35);
+        *v36 = v62 | ((uint32_t)*v36 >> v35);
         v62 = v56 << (0x20 - v35);
       }
       v37 = 2;
-      v38 = (unsigned int *)(&v76 - v34);
+      v38 = (uint32_t *)(&v76 - v34);
       do
       {
         if ( v37 < v34 )
@@ -3151,12 +3149,6 @@ LABEL_78:
   }
   return result;
 }
-// 836EA4: using guessed type int dword_836EA4;
-// 836EA8: using guessed type int dword_836EA8;
-// 836EAC: using guessed type int dword_836EAC;
-// 836EB0: using guessed type int dword_836EB0;
-// 836EB4: using guessed type int dword_836EB4;
-// 836EB8: using guessed type int dword_836EB8;
 
 //======================================================================
 // sub_693D93
@@ -3165,90 +3157,90 @@ LABEL_78:
 // name: UNKNOWN
 // called by: crt_LocaleUpdate__LocaleUpdate_69498A
 //======================================================================
-int __cdecl sub_693D93(unsigned __int16 *a1, unsigned int *a2)
+int sub_693D93(uint16_t *a1, uint32_t *a2)
 {
-  unsigned __int16 v2; // bx
-  int v3; // ebx
-  int v4; // eax
-  int v5; // ebx
-  int v6; // eax
-  int result; // eax
-  int v8; // edi
-  unsigned int *v9; // esi
-  int v10; // eax
-  bool i; // zf
-  int v12; // eax
-  unsigned int v13; // edx
-  unsigned int *v14; // ecx
-  bool v15; // cf
-  unsigned int v16; // edi
-  int v17; // eax
-  int v18; // edx
-  int *v19; // ebx
-  int v20; // edx
-  unsigned int *v21; // ecx
-  int v22; // esi
-  int v23; // eax
-  unsigned int *v24; // ebx
-  bool n; // zf
-  int v26; // eax
-  unsigned int v27; // edx
-  unsigned int *v28; // ecx
-  unsigned int v29; // edi
-  int ii; // ecx
-  unsigned int *v31; // ecx
-  unsigned int v32; // esi
-  int v33; // edi
-  int v34; // eax
-  int v35; // edx
-  int *v36; // ebx
-  int v37; // edx
-  unsigned int *v38; // ecx
-  int v39; // eax
-  int v40; // edx
-  int *v41; // ebx
-  int v42; // edx
-  unsigned int *v43; // ecx
-  int v44; // eax
-  int v45; // edx
-  int v46; // edx
-  unsigned int *v47; // ecx
-  unsigned int v48; // ebx
-  unsigned int v49; // edx
-  int v50; // [esp+8h] [ebp-38h]
-  char v51; // [esp+10h] [ebp-30h]
-  int v52; // [esp+10h] [ebp-30h]
-  int v53; // [esp+14h] [ebp-2Ch]
-  unsigned int v54; // [esp+14h] [ebp-2Ch]
-  char v55; // [esp+14h] [ebp-2Ch]
-  unsigned int v56; // [esp+14h] [ebp-2Ch]
-  unsigned int v57; // [esp+14h] [ebp-2Ch]
-  unsigned int v58; // [esp+14h] [ebp-2Ch]
-  int v59; // [esp+18h] [ebp-28h]
-  unsigned int v60; // [esp+18h] [ebp-28h]
-  int v61; // [esp+18h] [ebp-28h]
-  unsigned int v62; // [esp+18h] [ebp-28h]
-  unsigned int v63; // [esp+18h] [ebp-28h]
-  unsigned int v64; // [esp+18h] [ebp-28h]
-  int v65; // [esp+1Ch] [ebp-24h]
-  unsigned int v66; // [esp+20h] [ebp-20h]
-  int m; // [esp+20h] [ebp-20h]
-  int jj; // [esp+20h] [ebp-20h]
-  int k; // [esp+20h] [ebp-20h]
-  int j; // [esp+20h] [ebp-20h]
-  int v71; // [esp+24h] [ebp-1Ch]
-  unsigned int v72; // [esp+28h] [ebp-18h]
-  int v73; // [esp+2Ch] [ebp-14h]
-  unsigned int v74; // [esp+30h] [ebp-10h] BYREF
-  unsigned int v75; // [esp+34h] [ebp-Ch]
-  int v76; // [esp+38h] [ebp-8h] BYREF
+  uint16_t v2;
+  int v3;
+  int v4;
+  int v5;
+  int v6;
+  int result;
+  int v8;
+  uint32_t *v9;
+  int v10;
+  bool i;
+  int v12;
+  uint32_t v13;
+  uint32_t *v14;
+  bool flag;
+  uint32_t v16;
+  int v17;
+  int v18;
+  int *v19;
+  int v20;
+  uint32_t *v21;
+  int v22;
+  int v23;
+  uint32_t *v24;
+  bool n;
+  int v26;
+  uint32_t v27;
+  uint32_t *v28;
+  uint32_t v29;
+  int ii;
+  uint32_t *v31;
+  uint32_t v32;
+  int v33;
+  int v34;
+  int v35;
+  int *v36;
+  int v37;
+  uint32_t *v38;
+  int v39;
+  int v40;
+  int *v41;
+  int v42;
+  uint32_t *v43;
+  int v44;
+  int v45;
+  int v46;
+  uint32_t *v47;
+  uint32_t v48;
+  uint32_t v49;
+  int v50;
+  char v51;
+  int v52;
+  int v53;
+  uint32_t v54;
+  char v55;
+  uint32_t v56;
+  uint32_t v57;
+  uint32_t v58;
+  int v59;
+  uint32_t v60;
+  int v61;
+  uint32_t v62;
+  uint32_t v63;
+  uint32_t v64;
+  int v65;
+  uint32_t v66;
+  int m;
+  int jj;
+  int k;
+  int j;
+  int v71;
+  uint32_t v72;
+  int v73;
+  uint32_t v74;
+  uint32_t v75;
+  int v76;
 
   v2 = a1[5];
   v50 = v2 & 0x8000;
-  v74 = *(_DWORD *)(a1 + 3);
+  v74 = *(uint32_t *)(a1 + 3);
   v3 = (v2 & 0x7FFF) - 0x3FFF;
   v4 = *a1 << 0x10;
-  v75 = *(_DWORD *)(a1 + 1);
+  v75 = *(uint32_t *)(a1 + 1);
   v76 = v4;
   if ( v3 != 0xFFFFC001 )
   {
@@ -3276,7 +3268,7 @@ int __cdecl sub_693D93(unsigned __int16 *a1, unsigned int *a2)
       v66 = v13 + *v14;
       if ( v66 >= *v14 )
       {
-        v15 = v66 < v13;
+        flag = v66 < v13;
         goto LABEL_18;
       }
 LABEL_19:
@@ -3293,9 +3285,9 @@ LABEL_19:
         v66 = v16;
         if ( v16 >= *v14 )
         {
-          v15 = v16 == 0;
+          flag = v16 == 0;
 LABEL_18:
-          if ( !v15 )
+          if ( !flag )
             continue;
         }
         goto LABEL_19;
@@ -3325,7 +3317,7 @@ LABEL_21:
             v64 = v58 << (0x20 - v45);
           }
           v46 = 2;
-          v47 = (unsigned int *)(&v76 - v44);
+          v47 = (uint32_t *)(&v76 - v44);
           do
           {
             if ( v46 < v44 )
@@ -3350,11 +3342,11 @@ LABEL_21:
           {
             v41 = (int *)(&v74 + k);
             v57 = ~(0xFFFFFFFF << v40) & *v41;
-            *v41 = v63 | ((unsigned int)*v41 >> v40);
+            *v41 = v63 | ((uint32_t)*v41 >> v40);
             v63 = v57 << (0x20 - v40);
           }
           v42 = 2;
-          v43 = (unsigned int *)(&v76 - v39);
+          v43 = (uint32_t *)(&v76 - v39);
           do
           {
             if ( v42 < v39 )
@@ -3380,11 +3372,11 @@ LABEL_21:
       {
         v19 = (int *)(&v74 + m);
         v54 = ~(0xFFFFFFFF << v18) & *v19;
-        *v19 = v60 | ((unsigned int)*v19 >> v18);
+        *v19 = v60 | ((uint32_t)*v19 >> v18);
         v60 = v54 << (0x20 - v18);
       }
       v20 = 2;
-      v21 = (unsigned int *)(&v76 - v17);
+      v21 = (uint32_t *)(&v76 - v17);
       do
       {
         if ( v20 < v17 )
@@ -3436,11 +3428,11 @@ LABEL_51:
       {
         v36 = (int *)(&v74 + jj);
         v56 = ~(0xFFFFFFFF << v35) & *v36;
-        *v36 = v62 | ((unsigned int)*v36 >> v35);
+        *v36 = v62 | ((uint32_t)*v36 >> v35);
         v62 = v56 << (0x20 - v35);
       }
       v37 = 2;
-      v38 = (unsigned int *)(&v76 - v34);
+      v38 = (uint32_t *)(&v76 - v34);
       do
       {
         if ( v37 < v34 )
@@ -3490,12 +3482,6 @@ LABEL_78:
   }
   return result;
 }
-// 836EBC: using guessed type int dword_836EBC;
-// 836EC0: using guessed type int dword_836EC0;
-// 836EC4: using guessed type int dword_836EC4;
-// 836EC8: using guessed type int dword_836EC8;
-// 836ECC: using guessed type int dword_836ECC;
-// 836ED0: using guessed type int dword_836ED0;
 
 //======================================================================
 // crt_LocaleUpdate__LocaleUpdate_69480B
@@ -3504,22 +3490,22 @@ LABEL_78:
 // name: GUESS (was unnamed in the original listing)
 // called by: noxref_695C83, sub_6775DF
 //======================================================================
-int __cdecl crt_LocaleUpdate__LocaleUpdate_69480B(unsigned int *a1, int a2, struct localeinfo_struct *a3)
+int crt_LocaleUpdate__LocaleUpdate_69480B(uint32_t *a1, int a2, struct localeinfo_struct *a3)
 {
-  int v3; // eax
-  char v6[4]; // [esp+Ch] [ebp-28h] BYREF
-  _LocaleUpdate v7; // [esp+10h] [ebp-24h] BYREF
-  int v8; // [esp+20h] [ebp-14h]
-  unsigned __int16 v9[6]; // [esp+24h] [ebp-10h] BYREF
+  int v3;
+  char v6[4];
+  _LocaleUpdate v7;
+  int strgtold12LRet;
+  uint16_t v9[6];
 
   _LocaleUpdate::_LocaleUpdate(&v7, a3);
-  v8 = __strgtold12_l(v9, v6, a2, 0, 0, 0, 0, &v7);
+  strgtold12LRet = __strgtold12_l(v9, v6, a2, 0, 0, 0, 0, &v7);
   v3 = sub_693842(v9, a1);
-  if ( (v8 & 3) != 0 )
+  if ( (strgtold12LRet & 3) != 0 )
   {
-    if ( (v8 & 1) != 0 )
+    if ( (strgtold12LRet & 1) != 0 )
       goto LABEL_8;
-    if ( (v8 & 2) != 0 )
+    if ( (strgtold12LRet & 2) != 0 )
       goto LABEL_3;
   }
   else
@@ -3543,7 +3529,6 @@ LABEL_8:
     v7.ptd->_ownlocale &= ~2u;
   return 0;
 }
-// 679722: using guessed type _DWORD __cdecl __strgtold12_l(_DWORD, _DWORD, _DWORD, _DWORD, _DWORD, _DWORD, _DWORD, _DWORD);
 
 //======================================================================
 // noxref_695C83
@@ -3551,7 +3536,7 @@ LABEL_8:
 // 1.1.0 FO: 0x00695083 | RVA: 0x00695C83 | VA: 0x00A95C83 | code: same
 // called by: nobody found
 //======================================================================
-int __cdecl noxref_695C83(unsigned int *a1, int a2)
+int noxref_695C83(uint32_t *a1, int a2)
 {
   return crt_LocaleUpdate__LocaleUpdate_69480B(a1, a2, 0);
 }
@@ -3563,22 +3548,22 @@ int __cdecl noxref_695C83(unsigned int *a1, int a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: noxref_695E02, sub_6775DF
 //======================================================================
-int __cdecl crt_LocaleUpdate__LocaleUpdate_69498A(unsigned int *a1, int a2, struct localeinfo_struct *a3)
+int crt_LocaleUpdate__LocaleUpdate_69498A(uint32_t *a1, int a2, struct localeinfo_struct *a3)
 {
-  int v3; // eax
-  char v6[4]; // [esp+Ch] [ebp-28h] BYREF
-  _LocaleUpdate v7; // [esp+10h] [ebp-24h] BYREF
-  int v8; // [esp+20h] [ebp-14h]
-  unsigned __int16 v9[6]; // [esp+24h] [ebp-10h] BYREF
+  int v3;
+  char v6[4];
+  _LocaleUpdate v7;
+  int strgtold12LRet;
+  uint16_t v9[6];
 
   _LocaleUpdate::_LocaleUpdate(&v7, a3);
-  v8 = __strgtold12_l(v9, v6, a2, 0, 0, 0, 0, &v7);
+  strgtold12LRet = __strgtold12_l(v9, v6, a2, 0, 0, 0, 0, &v7);
   v3 = sub_693D93(v9, a1);
-  if ( (v8 & 3) != 0 )
+  if ( (strgtold12LRet & 3) != 0 )
   {
-    if ( (v8 & 1) != 0 )
+    if ( (strgtold12LRet & 1) != 0 )
       goto LABEL_8;
-    if ( (v8 & 2) != 0 )
+    if ( (strgtold12LRet & 2) != 0 )
       goto LABEL_3;
   }
   else
@@ -3602,7 +3587,6 @@ LABEL_8:
     v7.ptd->_ownlocale &= ~2u;
   return 0;
 }
-// 679722: using guessed type _DWORD __cdecl __strgtold12_l(_DWORD, _DWORD, _DWORD, _DWORD, _DWORD, _DWORD, _DWORD, _DWORD);
 
 //======================================================================
 // noxref_695E02
@@ -3610,7 +3594,7 @@ LABEL_8:
 // 1.1.0 FO: 0x00695202 | RVA: 0x00695E02 | VA: 0x00A95E02 | code: same
 // called by: nobody found
 //======================================================================
-int __cdecl noxref_695E02(unsigned int *a1, int a2)
+int noxref_695E02(uint32_t *a1, int a2)
 {
   return crt_LocaleUpdate__LocaleUpdate_69498A(a1, a2, 0);
 }
@@ -3621,18 +3605,18 @@ int __cdecl noxref_695E02(unsigned int *a1, int a2)
 // 1.1.0 FO: 0x006955B7 | RVA: 0x006961B7 | VA: 0x00A961B7 | code: same
 // called by: sub_6775DF
 //======================================================================
-int __cdecl __crtMessageBoxW(int a1, int a2, int a3)
+int __crtMessageBoxW(int a1, int a2, int a3)
 {
-  HMODULE LibraryW; // eax
-  HMODULE v4; // ebx
-  FARPROC ProcAddress; // eax
-  FARPROC v6; // eax
-  FARPROC v7; // eax
-  FARPROC v8; // eax
-  FARPROC v9; // eax
-  int (*v10)(void); // edi
-  int (__stdcall *v11)(int, int, _BYTE *, int, char *); // eax
-  int (__stdcall *v12)(int, int, _BYTE *, int, char *); // ebx
+  HMODULE LibraryW;
+  HMODULE LibraryW2;
+  FARPROC ProcAddress;
+  FARPROC procAddress;
+  FARPROC procAddress2;
+  FARPROC procAddress3;
+  FARPROC procAddress4;
+  int (*v10)(void);
+  int (__stdcall *v11)(int, int, uint8_t *, int, char *); // eax
+  int (__stdcall *v12)(int, int, uint8_t *, int, char *); // ebx
   int v13; // eax
   int (*v14)(void); // eax
   int (__stdcall *v15)(int); // eax
@@ -3642,7 +3626,7 @@ int __cdecl __crtMessageBoxW(int a1, int a2, int a3)
   int v20; // [esp+14h] [ebp-1Ch]
   PVOID v21; // [esp+18h] [ebp-18h]
   int v22; // [esp+1Ch] [ebp-14h]
-  _BYTE v23[12]; // [esp+20h] [ebp-10h] BYREF
+  uint8_t v23[12]; // [esp+20h] [ebp-10h] BYREF
 
   v19 = a1;
   v20 = a2;
@@ -3651,29 +3635,29 @@ int __cdecl __crtMessageBoxW(int a1, int a2, int a3)
   if ( !dword_105C570 )
   {
     LibraryW = LoadLibraryW(L"USER32.DLL");
-    v4 = LibraryW;
+    LibraryW2 = LibraryW;
     if ( !LibraryW )
       return 0;
     ProcAddress = GetProcAddress(LibraryW, "MessageBoxW");
     if ( !ProcAddress )
       return 0;
     dword_105C570 = EncodePointer(ProcAddress);
-    v6 = GetProcAddress(v4, "GetActiveWindow");
-    dword_105C574 = EncodePointer(v6);
-    v7 = GetProcAddress(v4, "GetLastActivePopup");
-    dword_105C578 = EncodePointer(v7);
-    v8 = GetProcAddress(v4, "GetUserObjectInformationW");
-    dword_105C580 = EncodePointer(v8);
+    procAddress = GetProcAddress(LibraryW2, "GetActiveWindow");
+    dword_105C574 = EncodePointer(procAddress);
+    procAddress2 = GetProcAddress(LibraryW2, "GetLastActivePopup");
+    dword_105C578 = EncodePointer(procAddress2);
+    procAddress3 = GetProcAddress(LibraryW2, "GetUserObjectInformationW");
+    dword_105C580 = EncodePointer(procAddress3);
     if ( dword_105C580 )
     {
-      v9 = GetProcAddress(v4, "GetProcessWindowStation");
-      dword_105C57C = EncodePointer(v9);
+      procAddress4 = GetProcAddress(LibraryW2, "GetProcessWindowStation");
+      dword_105C57C = EncodePointer(procAddress4);
     }
   }
   if ( dword_105C57C == v21
     || dword_105C580 == v21
     || (v10 = (int (*)(void))DecodePointer(dword_105C57C),
-        v11 = (int (__stdcall *)(int, int, _BYTE *, int, char *))DecodePointer(dword_105C580),
+        v11 = (int (__stdcall *)(int, int, uint8_t *, int, char *))DecodePointer(dword_105C580),
         v12 = v11,
         !v10)
     || !v11
@@ -3713,12 +3697,11 @@ int __cdecl __crtMessageBoxW(int a1, int a2, int a3)
 // 1.1.0 FO: 0x00695855 | RVA: 0x00696455 | VA: 0x00A96455 | code: same
 // called by: nobody found
 //======================================================================
-int __cdecl noxref_696455(int a1)
+int noxref_696455(int a1)
 {
   __app_type = a1;
   return a1;
 }
-// 836120: using guessed type int __app_type;
 
 //======================================================================
 // return_0_696C36
@@ -3738,8 +3721,9 @@ int return_0_696C36()
 // FO: 0x00696A20 | RVA: 0x00697620 | VA: 0x00A97620 | address: VERIFIED
 // 1.1.0 FO: 0x00697DF0 | RVA: 0x006989F0 | VA: 0x00A989F0 | code: same
 // called by: nobody found
+// call: int __usercall and_3F_6989F0@<eax>(char a1@<al>)
 //======================================================================
-int __usercall and_3F_6989F0@<eax>(char a1@<al>)
+int and_3F_6989F0(char a1)
 {
   return a1 & 0x3F;
 }
@@ -3750,9 +3734,9 @@ int __usercall and_3F_6989F0@<eax>(char a1@<al>)
 // 1.1.0 FO: 0x0069873B | RVA: 0x0069933B | VA: 0x00A9933B | code: same
 // called by: nobody found
 //======================================================================
-int __cdecl noxref_69933B(LPCWSTR lpFileName, int a2, int a3, int a4)
+int noxref_69933B(LPCWSTR lpFileName, int a2, int a3, int a4)
 {
-  int v5; // [esp+0h] [ebp-4h] BYREF
+  int v5;
 
   v5 = 0xFFFFFFFF;
   if ( _sopen_helper_0(lpFileName, a2, a3, a4, (int)&v5, 0) )
@@ -3768,7 +3752,7 @@ int __cdecl noxref_69933B(LPCWSTR lpFileName, int a2, int a3, int a4)
 // name: CERTAIN (was unnamed in the original listing)
 // called by: get_off_836DF0_68CA36
 //======================================================================
-int __cdecl wrap__sopen_helper_0_697F9D(int a1, LPCWSTR lpFileName, int a3, int a4, int a5)
+int wrap__sopen_helper_0_697F9D(int a1, LPCWSTR lpFileName, int a3, int a4, int a5)
 {
   return _sopen_helper_0(lpFileName, a3, a4, a5, a1, 1);
 }
@@ -3782,7 +3766,7 @@ int __cdecl wrap__sopen_helper_0_697F9D(int a1, LPCWSTR lpFileName, int a3, int 
 //======================================================================
 HANDLE call_CloseHandle_698198()
 {
-  HANDLE result; // eax
+  HANDLE result;
 
   result = hConsoleOutput;
   if ( hConsoleOutput != (HANDLE)0xFFFFFFFF && hConsoleOutput != (HANDLE)0xFFFFFFFE )
@@ -3795,13 +3779,14 @@ HANDLE call_CloseHandle_698198()
 // FO: 0x00698090 | RVA: 0x00698C90 | VA: 0x00A98C90 | address: VERIFIED
 // 1.1.0 FO: 0x00699460 | RVA: 0x0069A060 | VA: 0x00A9A060 | code: same
 // called by: nobody found
+// call: __fastcall
 //======================================================================
-unsigned int __fastcall convertFlags16to32(int a1, __int16 a2)
+uint32_t convertFlags16to32(int a1, int16_t a2)
 {
-  unsigned int flagsOut; // eax
-  int v3; // ecx
-  int v4; // edx
-  int v5; // edx
+  uint32_t flagsOut;
+  int v3;
+  int v4;
+  int v5;
 
   flagsOut = 0x10;
   if ( (a2 & 0x200) != 0 )
@@ -3858,7 +3843,7 @@ unsigned int __fastcall convertFlags16to32(int a1, __int16 a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: and_3F_6989F0, noxref_696455
 //======================================================================
-int __cdecl crt_errno_69A0BD(_DWORD *a1)
+int crt_errno_69A0BD(uint32_t *a1)
 {
   if ( a1 )
   {
@@ -3879,17 +3864,16 @@ int __cdecl crt_errno_69A0BD(_DWORD *a1)
 // 1.1.0 FO: 0x0069DDA0 | RVA: 0x0069E9A0 | VA: 0x00A9E9A0 | code: same
 // called by: GXInit_Impl
 //======================================================================
-unsigned int NVAPI_Init()
+uint32_t NVAPI_Init()
 {
-  unsigned int v1; // [esp+0h] [ebp-8h]
-  HMODULE v2; // [esp+4h] [ebp-4h] BYREF
+  uint32_t loadModuleRet;
+  HMODULE v2;
 
-  v1 = LoadModule(&v2);
-  if ( v1 == 0xFFFFFFF2 )
-    v1 = 0;
-  if ( !v1 )
-    g_module_RefCount = (unsigned int *)((char *)g_module_RefCount + 0xFFFFFFFF);
-  return v1;
+  loadModuleRet = LoadModule(&v2);
+  if ( loadModuleRet == 0xFFFFFFF2 )
+    loadModuleRet = 0;
+  if ( !loadModuleRet )
+    g_module_RefCount = (uint32_t *)((char *)g_module_RefCount + 0xFFFFFFFF);
+  return loadModuleRet;
 }
-// 105C5E8: using guessed type unsigned int *g_module_RefCount;
 

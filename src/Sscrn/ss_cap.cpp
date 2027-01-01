@@ -42,10 +42,11 @@ int dword_87B140; // idb | EXE VA 0x00C778C0 (1.1.0: 0x00C7B140) VERIFIED
 // FO: 0x00368560 | RVA: 0x00369160 | VA: 0x00769160 | address: VERIFIED
 // 1.1.0 FO: 0x00369530 | RVA: 0x0036A130 | VA: 0x0076A130 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall SsCapInit::init(SsCapInit *this, SUB_SCREEN *a2)
+void SsCapInit::init(SsCapInit *this, SUB_SCREEN *subScreen)
 {
-  this->field_10 = a2->open_flag_2C != SS_OPEN_CAP ? 0 : 2;
+  this->field_10 = subScreen->open_flag_2C != SS_OPEN_CAP ? 0 : 2;
 }
 
 //======================================================================
@@ -54,12 +55,12 @@ void __thiscall SsCapInit::init(SsCapInit *this, SUB_SCREEN *a2)
 // 1.1.0 FO: 0x00369560 | RVA: 0x0036A160 | VA: 0x0076A160 | code: same
 // called by: nobody found
 //======================================================================
-int __cdecl noxref_36A160(int a1)
+int noxref_36A160(int a1)
 {
-  int result; // eax
+  int result;
 
   FadeSet(FADE_NO_SYSTEM, 0, 0xFF000000, 7u, 0, 0);
-  *(_BYTE *)(a1 + 0x262) = 0;
+  *(uint8_t *)(a1 + 0x262) = 0;
   return result;
 }
 
@@ -69,14 +70,14 @@ int __cdecl noxref_36A160(int a1)
 // 1.1.0 FO: 0x003695B0 | RVA: 0x0036A1B0 | VA: 0x0076A1B0 | code: same
 // address taken by: SsCapMain::quit
 //======================================================================
-char __cdecl sscrn_cap_out(int a1)
+char sscrn_cap_out(int a1)
 {
   if ( (Fade[0].be_flg_18 & 1) != 0 )
     return 0;
   IDSystem::dispSw(&IdSub, IDC_SSCRN_MAIN_MENU, 1);
-  *(_WORD *)(a1 + 0x266) = 0;
-  *(_BYTE *)(a1 + 0x265) = 0;
-  *(_BYTE *)(a1 + 0x41) = 0;
+  *(uint16_t *)(a1 + 0x266) = 0;
+  *(uint8_t *)(a1 + 0x265) = 0;
+  *(uint8_t *)(a1 + 0x41) = 0;
   LifeMeter::fix(&Cckpt.m_LifeMeter_0, 0);
   FadeSet(FADE_NO_SYSTEM, 0xFF000000, 0, 7u, 0, 0x80000000);
   g_cap_bak = 1;
@@ -89,37 +90,38 @@ char __cdecl sscrn_cap_out(int a1)
 // FO: 0x00368680 | RVA: 0x00369280 | VA: 0x00769280 | address: VERIFIED
 // 1.1.0 FO: 0x00369650 | RVA: 0x0036A250 | VA: 0x0076A250 | code: same
 // called by: CapSelect::move
+// call: int __usercall dispCapList@<eax>(SUB_SCREEN *a1@<eax>)
 //======================================================================
-int __usercall dispCapList@<eax>(SUB_SCREEN *a1@<eax>)
+int dispCapList(SUB_SCREEN *subScreen)
 {
-  SSCRN_CAP *cap_30C; // edi
-  int i; // ebx
-  ID_UNIT *v3; // esi
-  ID_UNIT *v4; // esi
-  ID_UNIT *v5; // eax
-  int result; // eax
+  SSCRN_CAP *cap;
+  int i;
+  ID_UNIT *unit;
+  ID_UNIT *unit2;
+  ID_UNIT *unit3;
+  int result;
 
-  cap_30C = a1->cap_30C;
+  cap = subScreen->cap_30C;
   for ( i = 0; i < 0x18; ++i )
   {
-    v3 = IDSystem::unitPtr(&IdSub, i + 1, IDC_SSCRN_0);
+    unit = IDSystem::unitPtr(&IdSub, i + 1, IDC_SSCRN_0);
     if ( cItemMgr::search(&ItemMgr, cap_tbl[i]) )
     {
-      v3->be_flag_0 |= 8u;
-      v3->tex_flag_8B |= 2u;
-      v3->texNo_7A = LOBYTE(cap_tbl[i]) + 0x25;
+      unit->be_flag_0 |= 8u;
+      unit->tex_flag_8B |= 2u;
+      unit->texNo_7A = LOBYTE(cap_tbl[i]) + 0x25;
     }
     else
     {
-      v3->be_flag_0 &= ~8u;
+      unit->be_flag_0 &= ~8u;
     }
   }
-  v4 = IDSystem::unitPtr(&IdSub, 0xFEu, IDC_SSCRN_0);
-  v5 = IDSystem::unitPtr(&IdSub, cap_30C->m_cap_no_2 + 1, IDC_SSCRN_0);
-  v4->pos0_94.x = v5->pos0_94.x;
-  v4->pos0_94.y = v5->pos0_94.y;
-  result = LODWORD(v5->pos0_94.z);
-  LODWORD(v4->pos0_94.z) = result;
+  unit2 = IDSystem::unitPtr(&IdSub, 0xFEu, IDC_SSCRN_0);
+  unit3 = IDSystem::unitPtr(&IdSub, cap->m_cap_no_2 + 1, IDC_SSCRN_0);
+  unit2->pos0_94.x = unit3->pos0_94.x;
+  unit2->pos0_94.y = unit3->pos0_94.y;
+  result = LODWORD(unit3->pos0_94.z);
+  LODWORD(unit2->pos0_94.z) = result;
   return result;
 }
 
@@ -128,10 +130,11 @@ int __usercall dispCapList@<eax>(SUB_SCREEN *a1@<eax>)
 // FO: 0x00368780 | RVA: 0x00369380 | VA: 0x00769380 | address: VERIFIED
 // 1.1.0 FO: 0x00369750 | RVA: 0x0036A350 | VA: 0x0076A350 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-Widget_SUB_SCREEN *__thiscall Widget_SUBSCREEN__ctor_mb(Widget_SUB_SCREEN *this, int a2)
+Widget_SUB_SCREEN *Widget_SUBSCREEN__ctor_mb(Widget_SUB_SCREEN *this, int a2)
 {
-  int i; // eax
+  int i;
 
   this->maxNumChildren_4 = a2;
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
@@ -141,23 +144,22 @@ Widget_SUB_SCREEN *__thiscall Widget_SUBSCREEN__ctor_mb(Widget_SUB_SCREEN *this,
     this->children_8[i] = 0;
   return this;
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
 
 //======================================================================
 // Widget_SUBSCREEN___Widget_dtor_0
 // FO: 0x003687E0 | RVA: 0x003693E0 | VA: 0x007693E0 | address: VERIFIED
 // 1.1.0 FO: 0x003697B0 | RVA: 0x0036A3B0 | VA: 0x0076A3B0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall Widget_SUBSCREEN___Widget_dtor_0(Widget_SUB_SCREEN *this)
+void Widget_SUBSCREEN___Widget_dtor_0(Widget_SUB_SCREEN *this)
 {
-  Widget_SUB_SCREEN **children_8; // [esp-4h] [ebp-4h]
+  Widget_SUB_SCREEN **children;
 
-  children_8 = this->children_8;
+  children = this->children_8;
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
-  Mem_free(children_8);
+  Mem_free(children);
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
 
 //======================================================================
 // sub_369430
@@ -165,10 +167,11 @@ void __thiscall Widget_SUBSCREEN___Widget_dtor_0(Widget_SUB_SCREEN *this)
 // 1.1.0 FO: 0x003697D0 | RVA: 0x0036A3D0 | VA: 0x0076A3D0 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall sub_369430(_DWORD *this, int a2)
+int sub_369430(uint32_t *this, int a2)
 {
-  (*(void (__thiscall **)(_DWORD *, int))(*this + 0xC))(this, a2);
+  (*(void (__thiscall **)(uint32_t *, int))(*this + 0xC))(this, a2);
   return *(this + 3);
 }
 
@@ -178,14 +181,15 @@ int __thiscall sub_369430(_DWORD *this, int a2)
 // 1.1.0 FO: 0x00369800 | RVA: 0x0036A400 | VA: 0x0076A400 | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall Widget_SUB_SCREEN_vf1_369460(_DWORD *this, int a2, int a3)
+int Widget_SUB_SCREEN_vf1_369460(uint32_t *this, int a2, int a3)
 {
-  int result; // eax
+  int result;
 
   result = a2;
   if ( a2 < *(this + 1) )
-    *(_DWORD *)(*(this + 2) + 4 * a2) = a3;
+    *(uint32_t *)(*(this + 2) + 4 * a2) = a3;
   return result;
 }
 
@@ -194,19 +198,19 @@ int __thiscall Widget_SUB_SCREEN_vf1_369460(_DWORD *this, int a2, int a3)
 // FO: 0x00368880 | RVA: 0x00369480 | VA: 0x00769480 | address: VERIFIED
 // 1.1.0 FO: 0x00369850 | RVA: 0x0036A450 | VA: 0x0076A450 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-Widget_SUB_SCREEN *__thiscall Widget_SUBSCREEN_::Widget_dtor(Widget_SUB_SCREEN *this, char a2)
+Widget_SUB_SCREEN *Widget_SUBSCREEN_::Widget_dtor(Widget_SUB_SCREEN *this, char a2)
 {
-  Widget_SUB_SCREEN **children_8; // [esp-4h] [ebp-8h]
+  Widget_SUB_SCREEN **children;
 
-  children_8 = this->children_8;
+  children = this->children_8;
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
-  Mem_free(children_8);
+  Mem_free(children);
   if ( (a2 & 1) != 0 )
     operator delete(this);
   return this;
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
 
 //======================================================================
 // sub_3694F0
@@ -214,10 +218,11 @@ Widget_SUB_SCREEN *__thiscall Widget_SUBSCREEN_::Widget_dtor(Widget_SUB_SCREEN *
 // 1.1.0 FO: 0x00369890 | RVA: 0x0036A490 | VA: 0x0076A490 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall sub_3694F0(_DWORD *this, int a2)
+int sub_3694F0(uint32_t *this, int a2)
 {
-  return *(_DWORD *)(*(this + 2) + 4 * a2);
+  return *(uint32_t *)(*(this + 2) + 4 * a2);
 }
 
 //======================================================================
@@ -225,10 +230,11 @@ int __thiscall sub_3694F0(_DWORD *this, int a2)
 // FO: 0x003688E0 | RVA: 0x003694E0 | VA: 0x007694E0 | address: VERIFIED
 // 1.1.0 FO: 0x003698B0 | RVA: 0x0036A4B0 | VA: 0x0076A4B0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-SWidget *__thiscall SWidget::SWidget(SWidget *this, int a2)
+SWidget *SWidget::SWidget(SWidget *this, int a2)
 {
-  int i; // eax
+  int i;
 
   this->maxNumChildren_4 = a2;
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
@@ -239,34 +245,33 @@ SWidget *__thiscall SWidget::SWidget(SWidget *this, int a2)
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&SWidget::`vftable';
   return this;
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
-// 7282A0: using guessed type void *SWidget::`vftable';
 
 //======================================================================
 // SWidget::SWidget_dtor_0
 // FO: 0x00368950 | RVA: 0x00369550 | VA: 0x00769550 | address: VERIFIED
 // 1.1.0 FO: 0x00369920 | RVA: 0x0036A520 | VA: 0x0076A520 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall SWidget::SWidget_dtor_0(SWidget *this)
+void SWidget::SWidget_dtor_0(SWidget *this)
 {
-  Widget_SUB_SCREEN **children_8; // [esp-4h] [ebp-4h]
+  Widget_SUB_SCREEN **children;
 
-  children_8 = this->children_8;
+  children = this->children_8;
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
-  Mem_free(children_8);
+  Mem_free(children);
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
 
 //======================================================================
 // SsItemExamine::SsItemExamine
 // FO: 0x00368970 | RVA: 0x00369570 | VA: 0x00769570 | address: VERIFIED
 // 1.1.0 FO: 0x00369940 | RVA: 0x0036A540 | VA: 0x0076A540 | code: same
 // called by: SsCapMain::init, SsItemMain::init, SsPzzlMain::init
+// call: __thiscall
 //======================================================================
-SsItemExamine *__thiscall SsItemExamine::SsItemExamine(SsItemExamine *this)
+SsItemExamine *SsItemExamine::SsItemExamine(SsItemExamine *this)
 {
-  int i; // eax
+  int i;
 
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
   this->next_C = this;
@@ -277,34 +282,33 @@ SsItemExamine *__thiscall SsItemExamine::SsItemExamine(SsItemExamine *this)
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&SsItemExamine::`vftable';
   return this;
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
-// 7282B8: using guessed type void *SsItemExamine::`vftable';
 
 //======================================================================
 // SsItemExamine::SsItemExamine_dtor_0
 // FO: 0x003689D0 | RVA: 0x003695D0 | VA: 0x007695D0 | address: VERIFIED
 // 1.1.0 FO: 0x003699A0 | RVA: 0x0036A5A0 | VA: 0x0076A5A0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall SsItemExamine::SsItemExamine_dtor_0(SsItemExamine *this)
+void SsItemExamine::SsItemExamine_dtor_0(SsItemExamine *this)
 {
-  Widget_SUB_SCREEN **children_8; // [esp-4h] [ebp-4h]
+  Widget_SUB_SCREEN **children;
 
-  children_8 = this->children_8;
+  children = this->children_8;
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
-  Mem_free(children_8);
+  Mem_free(children);
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
 
 //======================================================================
 // CapSelect::CapSelect
 // FO: 0x003689F0 | RVA: 0x003695F0 | VA: 0x007695F0 | address: VERIFIED
 // 1.1.0 FO: 0x003699C0 | RVA: 0x0036A5C0 | VA: 0x0076A5C0 | code: same
 // called by: SsCapMain::init
+// call: __thiscall
 //======================================================================
-CapSelect *__thiscall CapSelect::CapSelect(CapSelect *this)
+CapSelect *CapSelect::CapSelect(CapSelect *this)
 {
-  int i; // eax
+  int i;
 
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
   this->next_C = this;
@@ -315,8 +319,6 @@ CapSelect *__thiscall CapSelect::CapSelect(CapSelect *this)
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&CapSelect::`vftable';
   return this;
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
-// 7282D0: using guessed type void *CapSelect::`vftable';
 
 //======================================================================
 // CapSelect::CapSelect_dtor_0
@@ -324,71 +326,72 @@ CapSelect *__thiscall CapSelect::CapSelect(CapSelect *this)
 // 1.1.0 FO: 0x00369A20 | RVA: 0x0036A620 | VA: 0x0076A620 | code: same
 // GameCube name: CapSelect::~CapSelect
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall CapSelect::CapSelect_dtor_0(CapSelect *this)
+void CapSelect::CapSelect_dtor_0(CapSelect *this)
 {
-  Widget_SUB_SCREEN **children_8; // [esp-4h] [ebp-4h]
+  Widget_SUB_SCREEN **children;
 
-  children_8 = this->children_8;
+  children = this->children_8;
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
-  Mem_free(children_8);
+  Mem_free(children);
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
 
 //======================================================================
 // SsCapMain::init
 // FO: 0x00368A70 | RVA: 0x00369670 | VA: 0x00769670 | address: VERIFIED
 // 1.1.0 FO: 0x00369A40 | RVA: 0x0036A640 | VA: 0x0076A640 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall SsCapMain::init(SsCapMain *this, SUB_SCREEN *a2)
+void SsCapMain::init(SsCapMain *this, SUB_SCREEN *subScreen)
 {
-  CapSelect *v3; // eax
-  CapSelect *v4; // eax
-  SsItemExamine *v5; // eax
-  SsItemExamine *v6; // eax
-  int dword14; // ecx
-  int dword18; // eax
-  SSCRN_CAP *v10; // eax
+  CapSelect *capSelect;
+  CapSelect *capSelect2;
+  SsItemExamine *ssItemExamine;
+  SsItemExamine *ssItemExamine2;
+  int dword14;
+  int dword18;
+  SSCRN_CAP *sscrnCap;
 
-  v3 = (CapSelect *)operator new(0x14u);
-  if ( v3 )
-    v4 = CapSelect::CapSelect(v3);
+  capSelect = (CapSelect *)operator new(0x14u);
+  if ( capSelect )
+    capSelect2 = CapSelect::CapSelect(capSelect);
   else
-    v4 = 0;
-  this->dword14 = v4;
-  v5 = (SsItemExamine *)operator new(0x70u);
-  if ( v5 )
-    v6 = SsItemExamine::SsItemExamine(v5);
+    capSelect2 = 0;
+  this->dword14 = capSelect2;
+  ssItemExamine = (SsItemExamine *)operator new(0x70u);
+  if ( ssItemExamine )
+    ssItemExamine2 = SsItemExamine::SsItemExamine(ssItemExamine);
   else
-    v6 = 0;
+    ssItemExamine2 = 0;
   dword14 = this->dword14;
-  this->dword18 = v6;
+  this->dword18 = ssItemExamine2;
   if ( *(int *)(dword14 + 4) > 0 )
-    **(_DWORD **)(dword14 + 8) = v6;
+    **(uint32_t **)(dword14 + 8) = ssItemExamine2;
   dword18 = this->dword18;
   if ( *(int *)(dword18 + 4) > 0 )
-    **(_DWORD **)(dword18 + 8) = this->dword14;
-  IdTexDataLoad((uint32_t)&a2->pCapDat_1FC[*((_DWORD *)a2->pCapDat_1FC + 5)], (TEX_OWNER)9);
+    **(uint32_t **)(dword18 + 8) = this->dword14;
+  IdTexDataLoad((uint32_t)&subScreen->pCapDat_1FC[*((uint32_t *)subScreen->pCapDat_1FC + 5)], (TEX_OWNER)9);
   IDSystem::set(
     &IdSub,
-    (ID_FILE_HEADER *)&a2->pCapDat_1FC[*((_DWORD *)a2->pCapDat_1FC + 6)],
+    (ID_FILE_HEADER *)&subScreen->pCapDat_1FC[*((uint32_t *)subScreen->pCapDat_1FC + 6)],
     0xFFu,
     IDC_SSCRN_0,
     0xCu,
     6u,
     0);
-  sscrnLightCreate(a2, (unsigned __int16 *)&a2->cmmnPointer_1D8[*((_DWORD *)a2->cmmnPointer_1D8 + 0x14)]);
-  MesData.m_Data_4[2] = (MdtHeader_mb *)&a2->pCapDat_1FC[*((_DWORD *)a2->pCapDat_1FC + 4)];
+  sscrnLightCreate(subScreen, (uint16_t *)&subScreen->cmmnPointer_1D8[*((uint32_t *)subScreen->cmmnPointer_1D8 + 0x14)]);
+  MesData.m_Data_4[2] = (MdtHeader_mb *)&subScreen->pCapDat_1FC[*((uint32_t *)subScreen->pCapDat_1FC + 4)];
   MesData.m_flag_18[2] = 1;
-  sscrnMainMenuInit(a2, 0);
+  sscrnMainMenuInit(subScreen, 0);
   this->dword10 = 0;
-  v10 = (SSCRN_CAP *)mem_alloc(3u, 0, 0, 1, 0xDu);
-  a2->cap_30C = v10;
-  v10->m_cap_row_0 = 0;
-  a2->cap_30C->m_cap_col_1 = 0;
-  a2->cap_30C->m_cap_no_2 = 0;
-  if ( a2->open_flag_2C == SS_OPEN_CAP )
+  sscrnCap = (SSCRN_CAP *)mem_alloc(3u, 0, 0, 1, 0xDu);
+  subScreen->cap_30C = sscrnCap;
+  sscrnCap->m_cap_row_0 = 0;
+  subScreen->cap_30C->m_cap_col_1 = 0;
+  subScreen->cap_30C->m_cap_no_2 = 0;
+  if ( subScreen->open_flag_2C == SS_OPEN_CAP )
     this->dword1C = this->dword18;
   else
     this->dword1C = this->dword14;
@@ -399,29 +402,30 @@ void __thiscall SsCapMain::init(SsCapMain *this, SUB_SCREEN *a2)
 // FO: 0x00368BE0 | RVA: 0x003697E0 | VA: 0x007697E0 | address: VERIFIED
 // 1.1.0 FO: 0x00369BB0 | RVA: 0x0036A7B0 | VA: 0x0076A7B0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall SsCapMain::quit(SsCapMain *this, SUB_SCREEN *a2)
+void SsCapMain::quit(SsCapMain *this, SUB_SCREEN *subScreen)
 {
-  void (__thiscall ***dword14)(_DWORD, int); // ecx
-  void (__thiscall ***dword18)(_DWORD, int); // ecx
+  void (__thiscall ***dword14)(uint32_t, int); // ecx
+  void (__thiscall ***dword18)(uint32_t, int); // ecx
 
-  sscrnLightClear(a2);
-  sscrnLightCreate(a2, (unsigned __int16 *)&a2->cmmnPointer_1D8[*((_DWORD *)a2->cmmnPointer_1D8 + 0x12)]);
-  if ( *(_DWORD *)(this->dword14 + 0x10) == 1 )
+  sscrnLightClear(subScreen);
+  sscrnLightCreate(subScreen, (uint16_t *)&subScreen->cmmnPointer_1D8[*((uint32_t *)subScreen->cmmnPointer_1D8 + 0x12)]);
+  if ( *(uint32_t *)(this->dword14 + 0x10) == 1 )
   {
     FadeSet(FADE_NO_SYSTEM, 0, 0xFF000000, 7u, 0, 0);
-    a2->menu_old_262 = 0;
-    a2->scrn_out_func_48 = sscrn_cap_out;
+    subScreen->menu_old_262 = 0;
+    subScreen->scrn_out_func_48 = sscrn_cap_out;
   }
   else
   {
-    a2->scrn_out_func_48 = 0;
+    subScreen->scrn_out_func_48 = 0;
   }
-  Mem_free(a2->cap_30C);
-  dword14 = (void (__thiscall ***)(_DWORD, int))this->dword14;
+  Mem_free(subScreen->cap_30C);
+  dword14 = (void (__thiscall ***)(uint32_t, int))this->dword14;
   if ( dword14 )
     (**dword14)(dword14, 1);
-  dword18 = (void (__thiscall ***)(_DWORD, int))this->dword18;
+  dword18 = (void (__thiscall ***)(uint32_t, int))this->dword18;
   if ( dword18 )
     (**dword18)(dword18, 1);
   this->dword1C = 0;
@@ -432,17 +436,18 @@ void __thiscall SsCapMain::quit(SsCapMain *this, SUB_SCREEN *a2)
 // FO: 0x00368CB0 | RVA: 0x003698B0 | VA: 0x007698B0 | address: VERIFIED
 // 1.1.0 FO: 0x00369C80 | RVA: 0x0036A880 | VA: 0x0076A880 | code: same
 // called by: BuyItemNum::move, BuyMenuSelect::move, CapSelect::move, CaseChange::move, FileSelect::move, ItemCombine::move, ItemCommand::move, ItemSelect::move (+16 more)
+// call: __thiscall
 //======================================================================
-void __thiscall Widget_SUBSCREEN___transit(Widget_SUB_SCREEN *this, int a2, SUB_SCREEN *a3)
+void Widget_SUBSCREEN___transit(Widget_SUB_SCREEN *this, int a2, SUB_SCREEN *subScreen)
 {
-  Widget_SUB_SCREEN *v4; // ecx
+  Widget_SUB_SCREEN *children;
 
   if ( this->children_8[a2] )
   {
-    this->quit(this, a3);
-    v4 = this->children_8[a2];
-    this->next_C = v4;
-    v4->init(v4, a3);
+    this->quit(this, subScreen);
+    children = this->children_8[a2];
+    this->next_C = children;
+    children->init(children, subScreen);
     this->next_C->next_C = this->next_C;
   }
 }
@@ -452,38 +457,38 @@ void __thiscall Widget_SUBSCREEN___transit(Widget_SUB_SCREEN *this, int a2, SUB_
 // FO: 0x00368D00 | RVA: 0x00369900 | VA: 0x00769900 | address: VERIFIED
 // 1.1.0 FO: 0x00369CD0 | RVA: 0x0036A8D0 | VA: 0x0076A8D0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-SWidget *__thiscall SWidget::SWidget_dtor(SWidget *this, char a2)
+SWidget *SWidget::SWidget_dtor(SWidget *this, char a2)
 {
-  Widget_SUB_SCREEN **children_8; // [esp-4h] [ebp-8h]
+  Widget_SUB_SCREEN **children;
 
-  children_8 = this->children_8;
+  children = this->children_8;
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
-  Mem_free(children_8);
+  Mem_free(children);
   if ( (a2 & 1) != 0 )
     operator delete(this);
   return this;
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
 
 //======================================================================
 // SsItemExamine::SsItemExamine_dtor
 // FO: 0x00368D40 | RVA: 0x00369940 | VA: 0x00769940 | address: VERIFIED
 // 1.1.0 FO: 0x00369D10 | RVA: 0x0036A910 | VA: 0x0076A910 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall SsItemExamine::SsItemExamine_dtor(_DWORD *this, char a2)
+uint32_t *SsItemExamine::SsItemExamine_dtor(uint32_t *this, char a2)
 {
-  void *v4; // [esp-4h] [ebp-8h]
+  void *pAddr;
 
-  v4 = (void *)*(this + 2);
+  pAddr = (void *)*(this + 2);
   *this = &Widget<SUB_SCREEN>::`vftable';
-  Mem_free(v4);
+  Mem_free(pAddr);
   if ( (a2 & 1) != 0 )
     operator delete(this);
   return this;
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
 
 //======================================================================
 // CapSelect::CapSelect_dtor
@@ -491,40 +496,41 @@ _DWORD *__thiscall SsItemExamine::SsItemExamine_dtor(_DWORD *this, char a2)
 // 1.1.0 FO: 0x00369D50 | RVA: 0x0036A950 | VA: 0x0076A950 | code: same
 // GameCube name: CapSelect::~CapSelect
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall CapSelect::CapSelect_dtor(_DWORD *this, char a2)
+uint32_t *CapSelect::CapSelect_dtor(uint32_t *this, char a2)
 {
-  void *v4; // [esp-4h] [ebp-8h]
+  void *pAddr;
 
-  v4 = (void *)*(this + 2);
+  pAddr = (void *)*(this + 2);
   *this = &Widget<SUB_SCREEN>::`vftable';
-  Mem_free(v4);
+  Mem_free(pAddr);
   if ( (a2 & 1) != 0 )
     operator delete(this);
   return this;
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
 
 //======================================================================
 // SsCapInit::move
 // FO: 0x00368DC0 | RVA: 0x003699C0 | VA: 0x007699C0 | address: VERIFIED
 // 1.1.0 FO: 0x00369D90 | RVA: 0x0036A990 | VA: 0x0076A990 | code: changed
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall SsCapInit::move(SsCapInit *this, SUB_SCREEN *a2)
+void SsCapInit::move(SsCapInit *this, SUB_SCREEN *pSscrn)
 {
-  char v3; // al
-  int mram_size; // [esp+4h] [ebp-8h] BYREF
-  GXColor s_col; // [esp+8h] [ebp-4h] BYREF
+  char filename;
+  int mram_size;
+  GXColor s_col;
 
   switch ( this->field_10 )
   {
-    case 0u:
+    case 0:
       s_col = 0;
       FadeSet(FADE_NO_SYSTEM, 0, 0xFF000000, 5u, 0, 0);
       ++this->field_10;
       goto LABEL_3;
-    case 1u:
+    case 1:
 LABEL_3:
       if ( (Fade[0].be_flg_18 & 1) != 0 )
         return;
@@ -535,37 +541,37 @@ LABEL_5:
       IDSystem::dispSw(&IdSub, IDC_SSCRN_PESETA, 0);
       IDSystem::dispSw(&IdSub, IDC_SSCRN_MAIN_MENU, 0);
       IDSystem::dispSw(&IdSys, IDC_LASER_GAUGE, 0);
-      sscrnDataFilename(a2, "ss_cap.dat");
-      dword_87B140 = DvdReadN(a2->filename_0, (uint32_t)a2->pzzlPointer_1DC, 0, 0, 0, 0x10u);
+      sscrnDataFilename(pSscrn, "ss_cap.dat");
+      dword_87B140 = DvdReadN(pSscrn->filename_0, (uint32_t)pSscrn->pzzlPointer_1DC, 0, 0, 0, 0x10u);
       if ( dword_87B140 > 0 )
       {
         IdSubErase();
         IdNumErase();
         IdFreeBuffer();
         sscrnModelClear();
-        sscrnLightClear(a2);
-        a2->alpha_flag_265 = 1;
-        a2->alpha_cnt_266 = 0;
-        a2->trans_off_41 = 1;
+        sscrnLightClear(pSscrn);
+        pSscrn->alpha_flag_265 = 1;
+        pSscrn->alpha_cnt_266 = 0;
+        pSscrn->trans_off_41 = 1;
         ++this->field_10;
         dword_87B134 = 0;
 LABEL_7:
         if ( cDvd::ReadCheck(&Dvd, dword_87B140, (uint32_t *)&mram_size, (uint32_t *)&s_col, 0) == 1 )
         {
-          a2->pCapDat_1FC = a2->pzzlPointer_1DC;
+          pSscrn->pCapDat_1FC = pSscrn->pzzlPointer_1DC;
           ++this->field_10;
-          switch ( a2->filename_0[4] )
+          switch ( pSscrn->filename_0[4] )
           {
             case 'e':
               dword_87B134 = 0x36000003;
               break;
             case 'h':
-              v3 = a2->filename_0[5];
-              if ( v3 == 0x74 )
+              filename = pSscrn->filename_0[5];
+              if ( filename == 0x74 )
               {
                 dword_87B134 = 0x36000006;
               }
-              else if ( v3 == 0x73 )
+              else if ( filename == 0x73 )
               {
                 dword_87B134 = 0x36000009;
               }
@@ -592,18 +598,18 @@ LABEL_7:
         }
       }
       return;
-    case 2u:
+    case 2:
       goto LABEL_5;
-    case 3u:
+    case 3:
       goto LABEL_7;
-    case 4u:
+    case 4:
       if ( FindImageInPack(dword_87B134) )
         ++this->field_10;
       return;
-    case 5u:
+    case 5:
       dword_87B134 = 0;
       FadeSet_0(0, 5u, 0);
-      Widget_SUB_SCREEN_::transit(this, 0, a2);
+      Widget_SUB_SCREEN_::transit(this, 0, pSscrn);
       return;
     default:
       return;
@@ -615,14 +621,15 @@ LABEL_7:
 // FO: 0x003690B0 | RVA: 0x00369CB0 | VA: 0x00769CB0 | address: VERIFIED
 // 1.1.0 FO: 0x0036A0B0 | RVA: 0x0036ACB0 | VA: 0x0076ACB0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall SsCapMain::move(SsCapMain *this, SUB_SCREEN *a2)
+void SsCapMain::move(SsCapMain *this, SUB_SCREEN *subScreen)
 {
-  DWORD *dword1C; // ebx
-  int dword14; // eax
-  int v5; // eax
-  int v6; // [esp-10h] [ebp-14h]
-  SUB_SCREEN *v7; // [esp-Ch] [ebp-10h]
+  DWORD *dword1C;
+  int dword14;
+  int v5;
+  int v6;
+  SUB_SCREEN *subScreen2;
 
   if ( this->dword1C )
   {
@@ -630,25 +637,25 @@ void __thiscall SsCapMain::move(SsCapMain *this, SUB_SCREEN *a2)
     if ( !this->dword10 )
     {
       dword1C = (DWORD *)this->dword1C;
-      (*(void (__thiscall **)(DWORD *, SUB_SCREEN *))(*dword1C + 0xC))(dword1C, a2);
+      (*(void (__thiscall **)(DWORD *, SUB_SCREEN *))(*dword1C + 0xC))(dword1C, subScreen);
       this->field_20 = dword1C[3];
       dword14 = this->dword14;
       if ( this->dword1C == dword14 )
       {
-        v5 = *(_DWORD *)(dword14 + 0x10) - 1;
+        v5 = *(uint32_t *)(dword14 + 0x10) - 1;
         if ( !v5 )
         {
-          v7 = a2;
+          subScreen2 = subScreen;
           v6 = 1;
           goto LABEL_8;
         }
         if ( v5 == 1 )
         {
-          v7 = a2;
+          subScreen2 = subScreen;
           v6 = 0;
 LABEL_8:
-          a2->close_flag_34 |= 0x80000u;
-          Widget_SUB_SCREEN_::transit(this, v6, v7);
+          subScreen->close_flag_34 |= 0x80000u;
+          Widget_SUB_SCREEN_::transit(this, v6, subScreen2);
         }
       }
       this->dword1C = this->field_20;
@@ -661,20 +668,21 @@ LABEL_8:
 // FO: 0x00369140 | RVA: 0x00369D40 | VA: 0x00769D40 | address: VERIFIED
 // 1.1.0 FO: 0x0036A140 | RVA: 0x0036AD40 | VA: 0x0076AD40 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall CapSelect::move(CapSelect *this, SUB_SCREEN *a2)
+void CapSelect::move(CapSelect *this, SUB_SCREEN *subScreen)
 {
-  SSCRN_CAP *cap_30C; // esi
-  cItem *v4; // eax
-  cModel *v5; // eax
-  int m_cap_no_2; // edi
-  char m_cap_row_0; // al
-  char m_cap_col_1; // al
-  char v9; // cl
-  int8_t v10; // al
+  SSCRN_CAP *cap;
+  cItem *item;
+  cModel *model;
+  int cap_no;
+  char cap_row;
+  char cap_col;
+  char cap_col2;
+  int8_t cap_row2;
 
-  cap_30C = a2->cap_30C;
-  dispCapList(a2);
+  cap = subScreen->cap_30C;
+  dispCapList(subScreen);
   this->field_10 = 0;
   if ( (Key.btn_trg_20.lo & KEY_SSCRN) != 0 )
   {
@@ -687,57 +695,57 @@ void __thiscall CapSelect::move(CapSelect *this, SUB_SCREEN *a2)
   }
   else if ( (Key.btn_trg_20.lo & KEY_OK) != 0 )
   {
-    v4 = cItemMgr::search(&ItemMgr, cap_tbl[cap_30C->m_cap_no_2]);
-    a2->p_exam_item_244 = v4;
-    if ( v4 )
+    item = cItemMgr::search(&ItemMgr, cap_tbl[cap->m_cap_no_2]);
+    subScreen->p_exam_item_244 = item;
+    if ( item )
     {
       if ( MapMgr.m_nArray_8 > 2 )
-        v5 = (cMap *)((char *)MapMgr.m_Array_4 + 2 * MapMgr.m_blockSize_C);
+        model = (cMap *)((char *)MapMgr.m_Array_4 + 2 * MapMgr.m_blockSize_C);
       else
-        v5 = 0;
-      a2->p_exam_model_248 = v5;
-      Widget_SUB_SCREEN_::transit(this, 0, a2);
+        model = 0;
+      subScreen->p_exam_model_248 = model;
+      Widget_SUB_SCREEN_::transit(this, 0, subScreen);
       SndCall(0, 0x1Au, 0, 0, 0, 0);
     }
   }
   else
   {
-    m_cap_no_2 = cap_30C->m_cap_no_2;
+    cap_no = cap->m_cap_no_2;
     if ( KeyRepCheck(KEY_D) )
-      --cap_30C->m_cap_row_0;
+      --cap->m_cap_row_0;
     if ( KeyRepCheck(KEY_U) )
-      ++cap_30C->m_cap_row_0;
-    m_cap_row_0 = cap_30C->m_cap_row_0;
-    if ( cap_30C->m_cap_row_0 >= 0 )
+      ++cap->m_cap_row_0;
+    cap_row = cap->m_cap_row_0;
+    if ( cap->m_cap_row_0 >= 0 )
     {
-      if ( m_cap_row_0 > 3 )
-        m_cap_row_0 = 0;
+      if ( cap_row > 3 )
+        cap_row = 0;
     }
     else
     {
-      m_cap_row_0 = 3;
+      cap_row = 3;
     }
-    cap_30C->m_cap_row_0 = m_cap_row_0;
+    cap->m_cap_row_0 = cap_row;
     if ( KeyRepCheck(KEY_L) )
-      --cap_30C->m_cap_col_1;
+      --cap->m_cap_col_1;
     if ( KeyRepCheck(KEY_R) )
-      ++cap_30C->m_cap_col_1;
-    m_cap_col_1 = cap_30C->m_cap_col_1;
-    if ( m_cap_col_1 >= 0 )
+      ++cap->m_cap_col_1;
+    cap_col = cap->m_cap_col_1;
+    if ( cap_col >= 0 )
     {
-      if ( m_cap_col_1 <= 5 )
-        v9 = cap_30C->m_cap_col_1;
+      if ( cap_col <= 5 )
+        cap_col2 = cap->m_cap_col_1;
       else
-        v9 = 0;
+        cap_col2 = 0;
     }
     else
     {
-      v9 = 5;
+      cap_col2 = 5;
     }
-    v10 = v9 + 6 * cap_30C->m_cap_row_0;
-    cap_30C->m_cap_no_2 = v10;
-    cap_30C->m_cap_col_1 = v9;
-    if ( m_cap_no_2 != v10 )
+    cap_row2 = cap_col2 + 6 * cap->m_cap_row_0;
+    cap->m_cap_no_2 = cap_row2;
+    cap->m_cap_col_1 = cap_col2;
+    if ( cap_no != cap_row2 )
       SndCall(0, 0xAu, 0, 0, 0, 0);
   }
 }
@@ -749,7 +757,7 @@ void __thiscall CapSelect::move(CapSelect *this, SUB_SCREEN *a2)
 // name: UNKNOWN
 // called by: nobody found
 //======================================================================
-BOOL __cdecl sub_369FD0(int a1, unsigned __int16 *a2)
+BOOL sub_369FD0(int a1, uint16_t *a2)
 {
   return FixedFrame::operator==(a2, a1);
 }
@@ -761,7 +769,7 @@ BOOL __cdecl sub_369FD0(int a1, unsigned __int16 *a2)
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-void *__cdecl wrap_memchr_369FF0(void *Buf, size_t MaxCount, char *a3)
+void *wrap_memchr_369FF0(void *Buf, size_t MaxCount, char *a3)
 {
   return memchr(Buf, *a3, MaxCount);
 }
@@ -771,8 +779,9 @@ void *__cdecl wrap_memchr_369FF0(void *Buf, size_t MaxCount, char *a3)
 // FO: 0x003693E0 | RVA: 0x00369FE0 | VA: 0x00769FE0 | address: VERIFIED
 // 1.1.0 FO: 0x0036A3E0 | RVA: 0x0036AFE0 | VA: 0x0076AFE0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-char __thiscall get_bool_this_0FC_36AFE0(_BYTE *this)
+char get_bool_this_0FC_36AFE0(uint8_t *this)
 {
   return *(this + 0xFC);
 }
@@ -783,8 +792,9 @@ char __thiscall get_bool_this_0FC_36AFE0(_BYTE *this)
 // 1.1.0 FO: 0x0036A3F0 | RVA: 0x0036AFF0 | VA: 0x0076AFF0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-char __thiscall field_set_0xFC_36A050(_BYTE *this, char a2)
+char field_set_0xFC_36A050(uint8_t *this, char a2)
 {
   *(this + 0xFC) = a2;
   return a2;
@@ -796,8 +806,9 @@ char __thiscall field_set_0xFC_36A050(_BYTE *this, char a2)
 // 1.1.0 FO: 0x0036A410 | RVA: 0x0036B010 | VA: 0x0076B010 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-char __thiscall sub_36A070(_BYTE *this, int a2)
+char sub_36A070(uint8_t *this, int a2)
 {
   return *(this + 0x100 * a2 + 0x104);
 }
@@ -808,8 +819,9 @@ char __thiscall sub_36A070(_BYTE *this, int a2)
 // 1.1.0 FO: 0x0036A430 | RVA: 0x0036B030 | VA: 0x0076B030 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall copy1Fields_36A090(_BYTE *this, char a2, int a3)
+int copy1Fields_36A090(uint8_t *this, char a2, int a3)
 {
   *(this + 0x100 * a3 + 0x104) = a2;
   return a3 << 8;
@@ -821,10 +833,11 @@ int __thiscall copy1Fields_36A090(_BYTE *this, char a2, int a3)
 // 1.1.0 FO: 0x0036A450 | RVA: 0x0036B050 | VA: 0x0076B050 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: FileSelect::move, InitializeItemsByDifficulty
+// call: int __usercall getStageCount_36A0B0@<eax>(int a1@<eax>)
 //======================================================================
-int __usercall getStageCount_36A0B0@<eax>(int a1@<eax>)
+int getStageCount_36A0B0(int a1)
 {
-  int result; // eax
+  int result;
 
   switch ( a1 )
   {
@@ -853,10 +866,11 @@ int __usercall getStageCount_36A0B0@<eax>(int a1@<eax>)
 // 1.1.0 FO: 0x0036A4B0 | RVA: 0x0036B0B0 | VA: 0x0076B0B0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: FileSelect::move, dispFileList
+// call: __fastcall
 //======================================================================
-int __fastcall getStageCountForMenu_36A110(int a1, int a2)
+int getStageCountForMenu_36A110(int a1, int a2)
 {
-  int result; // eax
+  int result;
 
   switch ( a2 )
   {
@@ -887,8 +901,9 @@ int __fastcall getStageCountForMenu_36A110(int a1, int a2)
 // 1.1.0 FO: 0x0036A530 | RVA: 0x0036B130 | VA: 0x0076B130 | code: same
 // name: GUESS (was unnamed in the original listing)
 // address taken by: InitializeItemsByDifficulty
+// call: int __usercall InitializeItemsByDifficulty_helper_36A190@<eax>(uint8_t *a1, uint8_t *a2)
 //======================================================================
-int __usercall InitializeItemsByDifficulty_helper_36A190@<eax>(unsigned __int8 *a1, unsigned __int8 *a2)
+int InitializeItemsByDifficulty_helper_36A190(uint8_t *a1, uint8_t *a2)
 {
   return a1[2] - a2[2];
 }
@@ -901,29 +916,29 @@ int __usercall InitializeItemsByDifficulty_helper_36A190@<eax>(unsigned __int8 *
 //======================================================================
 void InitializeItemsByDifficulty()
 {
-  int difficultyLevel; // edi
-  _BYTE *v1; // esi
-  ITEM_ID *v2; // ebx
-  cItem *v3; // eax
-  int DifficultyMapping; // eax
-  int v5; // edx
-  size_t v6; // eax
-  int v7; // [esp+Ch] [ebp-88h]
-  _DWORD v8[19]; // [esp+10h] [ebp-84h] BYREF
-  __int16 v9; // [esp+5Ch] [ebp-38h]
-  int v10; // [esp+5Eh] [ebp-36h]
-  int v11; // [esp+62h] [ebp-32h]
-  int v12; // [esp+66h] [ebp-2Eh]
-  int v13; // [esp+6Ah] [ebp-2Ah]
-  int v14; // [esp+6Eh] [ebp-26h]
-  int v15; // [esp+72h] [ebp-22h]
-  int v16; // [esp+76h] [ebp-1Eh]
-  int v17; // [esp+7Ah] [ebp-1Ah]
-  int v18; // [esp+7Eh] [ebp-16h]
-  int v19; // [esp+82h] [ebp-12h]
-  int v20; // [esp+86h] [ebp-Eh]
-  int v21; // [esp+8Ah] [ebp-Ah]
-  __int16 v22; // [esp+8Eh] [ebp-6h]
+  int difficultyLevel;
+  uint8_t *v1;
+  ITEM_ID *v2;
+  cItem *item;
+  int DifficultyMapping;
+  int v5;
+  size_t v6;
+  int v7;
+  uint32_t v8[19];
+  int16_t v9;
+  int v10;
+  int v11;
+  int v12;
+  int v13;
+  int v14;
+  int v15;
+  int v16;
+  int v17;
+  int v18;
+  int v19;
+  int v20;
+  int v21;
+  int16_t v22;
 
   v8[0] = 0xAD00AC;
   v8[1] = 0xAF00AE;
@@ -965,15 +980,15 @@ void InitializeItemsByDifficulty()
       v2 = (ITEM_ID *)&v8[8 * difficultyLevel];
       do
       {
-        v3 = cItemMgr::search(&ItemMgr, *v2);
-        if ( v3 )
+        item = cItemMgr::search(&ItemMgr, *v2);
+        if ( item )
         {
-          *((_WORD *)v1 + 0xFFFFFFFF) = v3->id_0;
-          *v1 = v3->weapon_6[0];
+          *((uint16_t *)v1 + 0xFFFFFFFF) = item->id_0;
+          *v1 = item->weapon_6[0];
         }
         else
         {
-          *((_WORD *)v1 + 0xFFFFFFFF) = 0xFFFF;
+          *((uint16_t *)v1 + 0xFFFFFFFF) = 0xFFFF;
           *v1 = 0xFF;
         }
         ++v7;
@@ -1005,29 +1020,29 @@ void InitializeItemsByDifficulty()
   }
 }
 // 36B298: variable 'v5' is possibly undefined
-// 87B148: using guessed type __int16 word_87B148[];
 
 //======================================================================
 // noxref_36B390
 // FO: 0x00369790 | RVA: 0x0036A390 | VA: 0x0076A390 | address: VERIFIED
 // 1.1.0 FO: 0x0036A790 | RVA: 0x0036B390 | VA: 0x0076B390 | code: same
 // called by: nobody found
+// call: int16_t __usercall noxref_36B390@<ax>(int a1@<eax>, int a2)
 //======================================================================
-__int16 __usercall noxref_36B390@<ax>(int a1@<eax>, int a2)
+int16_t noxref_36B390(int a1, int a2)
 {
   return word_87B148[0x20 * a1 + 2 * a2];
 }
-// 87B148: using guessed type __int16 word_87B148[];
 
 //======================================================================
 // SsCapInit::SsCapInit
 // FO: 0x00371C70 | RVA: 0x00372870 | VA: 0x00772870 | address: VERIFIED
 // 1.1.0 FO: 0x00372D00 | RVA: 0x00373900 | VA: 0x00773900 | code: same
 // called by: SubScreenTask
+// call: __thiscall
 //======================================================================
-SsCapInit *__thiscall SsCapInit::SsCapInit(SsCapInit *this)
+SsCapInit *SsCapInit::SsCapInit(SsCapInit *this)
 {
-  int i; // eax
+  int i;
 
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
   this->next_C = this;
@@ -1038,8 +1053,6 @@ SsCapInit *__thiscall SsCapInit::SsCapInit(SsCapInit *this)
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&SsCapInit::`vftable';
   return this;
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
-// 7288B0: using guessed type void *SsCapInit::`vftable';
 
 //======================================================================
 // SsCapInit::SsCapInit_dtor_0
@@ -1047,26 +1060,27 @@ SsCapInit *__thiscall SsCapInit::SsCapInit(SsCapInit *this)
 // 1.1.0 FO: 0x00372D60 | RVA: 0x00373960 | VA: 0x00773960 | code: same
 // GameCube name: SsCapInit::~SsCapInit
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall SsCapInit::SsCapInit_dtor_0(SsCapInit *this)
+void SsCapInit::SsCapInit_dtor_0(SsCapInit *this)
 {
-  Widget_SUB_SCREEN **children_8; // [esp-4h] [ebp-4h]
+  Widget_SUB_SCREEN **children;
 
-  children_8 = this->children_8;
+  children = this->children_8;
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
-  Mem_free(children_8);
+  Mem_free(children);
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
 
 //======================================================================
 // SsCapMain::SsCapMain
 // FO: 0x00371CF0 | RVA: 0x003728F0 | VA: 0x007728F0 | address: VERIFIED
 // 1.1.0 FO: 0x00372D80 | RVA: 0x00373980 | VA: 0x00773980 | code: same
 // called by: SubScreenTask
+// call: __thiscall
 //======================================================================
-SsCapMain *__thiscall SsCapMain::SsCapMain(SsCapMain *this)
+SsCapMain *SsCapMain::SsCapMain(SsCapMain *this)
 {
-  int i; // eax
+  int i;
 
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
   this->next_C = this;
@@ -1077,8 +1091,6 @@ SsCapMain *__thiscall SsCapMain::SsCapMain(SsCapMain *this)
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&SsCapMain::`vftable';
   return this;
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
-// 7288C8: using guessed type void *SsCapMain::`vftable';
 
 //======================================================================
 // SsCapMain::SsCapMain_dtor_0
@@ -1086,16 +1098,16 @@ SsCapMain *__thiscall SsCapMain::SsCapMain(SsCapMain *this)
 // 1.1.0 FO: 0x00372DE0 | RVA: 0x003739E0 | VA: 0x007739E0 | code: same
 // GameCube name: SsCapMain::~SsCapMain
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall SsCapMain::SsCapMain_dtor_0(SsCapMain *this)
+void SsCapMain::SsCapMain_dtor_0(SsCapMain *this)
 {
-  Widget_SUB_SCREEN **children_8; // [esp-4h] [ebp-4h]
+  Widget_SUB_SCREEN **children;
 
-  children_8 = this->children_8;
+  children = this->children_8;
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
-  Mem_free(children_8);
+  Mem_free(children);
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
 
 //======================================================================
 // SsCapInit::SsCapInit_dtor
@@ -1103,19 +1115,19 @@ void __thiscall SsCapMain::SsCapMain_dtor_0(SsCapMain *this)
 // 1.1.0 FO: 0x00373BB0 | RVA: 0x003747B0 | VA: 0x007747B0 | code: same
 // GameCube name: SsCapInit::~SsCapInit
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-SsCapInit *__thiscall SsCapInit::SsCapInit_dtor(SsCapInit *this, char a2)
+SsCapInit *SsCapInit::SsCapInit_dtor(SsCapInit *this, char a2)
 {
-  Widget_SUB_SCREEN **children_8; // [esp-4h] [ebp-8h]
+  Widget_SUB_SCREEN **children;
 
-  children_8 = this->children_8;
+  children = this->children_8;
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
-  Mem_free(children_8);
+  Mem_free(children);
   if ( (a2 & 1) != 0 )
     operator delete(this);
   return this;
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
 
 //======================================================================
 // SsCapMain::SsCapMain_dtor
@@ -1123,19 +1135,19 @@ SsCapInit *__thiscall SsCapInit::SsCapInit_dtor(SsCapInit *this, char a2)
 // 1.1.0 FO: 0x00373BF0 | RVA: 0x003747F0 | VA: 0x007747F0 | code: same
 // GameCube name: SsCapMain::~SsCapMain
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-SsCapMain *__thiscall SsCapMain::SsCapMain_dtor(SsCapMain *this, char a2)
+SsCapMain *SsCapMain::SsCapMain_dtor(SsCapMain *this, char a2)
 {
-  Widget_SUB_SCREEN **children_8; // [esp-4h] [ebp-8h]
+  Widget_SUB_SCREEN **children;
 
-  children_8 = this->children_8;
+  children = this->children_8;
   this->__vftable = (Widget_SUB_SCREEN_vtbl *)&Widget<SUB_SCREEN>::`vftable';
-  Mem_free(children_8);
+  Mem_free(children);
   if ( (a2 & 1) != 0 )
     operator delete(this);
   return this;
 }
-// 728288: using guessed type void *Widget<SUB_SCREEN>::`vftable';
 
 //======================================================================
 // dynInit_flt_87B138_plusPi_6FEE20
@@ -1148,6 +1160,4 @@ void dynInit_flt_87B138_plusPi_6FEE20()
 {
   flt_87B138 = flt_81BED0 + 3.141592741012573;
 }
-// 81BED0: using guessed type float flt_81BED0;
-// 87B138: using guessed type float flt_87B138;
 

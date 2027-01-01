@@ -15,18 +15,18 @@ float flt_87A71C; // weak | EXE VA 0x00C76E9C (1.1.0: 0x00C7A71C) VERIFIED
 // 1.1.0 FO: 0x00351DD0 | RVA: 0x003529D0 | VA: 0x007529D0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pl_R1_Event_Normal(cPlayer *pEm)
+void pl_R1_Event_Normal(cPlayer *pEm)
 {
-  uint32_t m_Flag_464; // eax
+  uint32_t Flag;
 
   if ( !pEm->r_no_2_FE )
     pEm->r_no_2_FE = 1;
   if ( cModel::motionMove(pEm) )
   {
-    m_Flag_464 = pEm->m_Flag_464;
-    if ( (m_Flag_464 & 0x100) != 0 )
+    Flag = pEm->m_Flag_464;
+    if ( (Flag & 0x100) != 0 )
     {
-      pEm->m_Flag_464 = m_Flag_464 & 0xFFFFFEFF;
+      pEm->m_Flag_464 = Flag & 0xFFFFFEFF;
       pEm->r_no_0_FC = 0;
       pEm->r_no_1_FD = 0;
       pEm->r_no_2_FE = 0;
@@ -41,14 +41,14 @@ void __cdecl pl_R1_Event_Normal(cPlayer *pEm)
 // 1.1.0 FO: 0x00351E40 | RVA: 0x00352A40 | VA: 0x00752A40 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pl_R1_Event_ToWalk(cPlayer *pEm)
+void pl_R1_Event_ToWalk(cPlayer *pEm)
 {
-  double v2; // st7
-  double v3; // st7
-  float a1a; // [esp+1Ch] [ebp+8h]
-  float a1b; // [esp+1Ch] [ebp+8h]
-  float a1c; // [esp+1Ch] [ebp+8h]
-  float a1d; // [esp+1Ch] [ebp+8h]
+  double v2;
+  double v3;
+  float a1a;
+  float a1b;
+  float a1c;
+  float a1d;
 
   if ( pEm->r_no_2_FE )
   {
@@ -103,7 +103,7 @@ LABEL_9:
 // 1.1.0 FO: 0x00352070 | RVA: 0x00352C70 | VA: 0x00752C70 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl pl_R1_Event_Smooth(cPlayer *pEm)
+void pl_R1_Event_Smooth(cPlayer *pEm)
 {
   if ( pEm->r_no_2_FE )
   {
@@ -130,7 +130,7 @@ void __cdecl pl_R1_Event_Smooth(cPlayer *pEm)
 // 1.1.0 FO: 0x003520E0 | RVA: 0x00352CE0 | VA: 0x00752CE0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl Pl_R0_Event(cPlayer *pEm)
+void Pl_R0_Event(cPlayer *pEm)
 {
   funcTbl_723[pEm->r_no_1_FD](pEm);
 }
@@ -141,8 +141,9 @@ void __cdecl Pl_R0_Event(cPlayer *pEm)
 // 1.1.0 FO: 0x00352110 | RVA: 0x00352D10 | VA: 0x00752D10 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall clear1Fields_351DE0(_BYTE *this)
+void clear1Fields_351DE0(uint8_t *this)
 {
   *(this + 0x42) = 0;
 }
@@ -152,8 +153,9 @@ void __thiscall clear1Fields_351DE0(_BYTE *this)
 // FO: 0x003511F0 | RVA: 0x00351DF0 | VA: 0x00751DF0 | address: VERIFIED
 // 1.1.0 FO: 0x00352120 | RVA: 0x00352D20 | VA: 0x00752D20 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-BOOL __thiscall GetFlag43(_BYTE *this)
+BOOL GetFlag43(uint8_t *this)
 {
   return *(this + 0x43) != 0;
 }
@@ -164,8 +166,9 @@ BOOL __thiscall GetFlag43(_BYTE *this)
 // 1.1.0 FO: 0x00352130 | RVA: 0x00352D30 | VA: 0x00752D30 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall sub_351E00(_BYTE *this)
+void sub_351E00(uint8_t *this)
 {
   *(this + 0x43) = 1;
 }
@@ -181,6 +184,4 @@ void dynInit_flt_87A71C_plusPi_6FED30()
 {
   flt_87A71C = flt_81B9C4 + 3.141592741012573;
 }
-// 81B9C4: using guessed type float flt_81B9C4;
-// 87A71C: using guessed type float flt_87A71C;
 

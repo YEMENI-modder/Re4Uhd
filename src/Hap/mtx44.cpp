@@ -10,12 +10,12 @@
 // 1.1.0 FO: 0x00572670 | RVA: 0x00573270 | VA: 0x00973270 | code: same
 // called by: nobody found
 //======================================================================
-float *__cdecl C_MTXFrustum(float *a1, float a2, float a3, float a4, float a5, float a6, float a7)
+float *C_MTXFrustum(float *a1, float a2, float a3, float a4, float a5, float a6, float a7)
 {
-  double v7; // st7
-  float v9; // [esp+18h] [ebp+18h]
-  float v10; // [esp+18h] [ebp+18h]
-  float v11; // [esp+18h] [ebp+18h]
+  double v7;
+  float v9;
+  float v10;
+  float v11;
 
   v7 = a5;
   v9 = 1.0 / (a5 - a4);
@@ -46,19 +46,19 @@ float *__cdecl C_MTXFrustum(float *a1, float a2, float a3, float a4, float a5, f
 // 1.1.0 FO: 0x00572770 | RVA: 0x00573370 | VA: 0x00973370 | code: same
 // called by: ClearZbuf, DrawOTag, DrawTexture, Draw_cinesco, EprintfDrawing, Esp04_Trans, Esp08_Trans, Esp08_TransShimmer (+43 more)
 //======================================================================
-void __cdecl C_MTXOrtho(Mtx44 m, float t, float b, float l, float r, float n, float f)
+void C_MTXOrtho(Mtx44 m, float t, float b, float l, float r, float n, float f)
 {
-  double v7; // st7
-  float ra; // [esp+18h] [ebp+18h]
-  float rb; // [esp+18h] [ebp+18h]
-  float rc; // [esp+18h] [ebp+18h]
+  double r2;
+  float ra;
+  float rb;
+  float rc;
 
-  v7 = r;
+  r2 = r;
   ra = 1.0 / (r - l);
   (*m)[0] = ra * 2.0;
   (*m)[1] = 0.0;
   (*m)[2] = 0.0;
-  (*m)[3] = -(ra * (v7 + l));
+  (*m)[3] = -(ra * (r2 + l));
   rb = 1.0 / (t - b);
   (*m)[4] = 0.0;
   (*m)[5] = 2.0 * rb;
@@ -81,13 +81,13 @@ void __cdecl C_MTXOrtho(Mtx44 m, float t, float b, float l, float r, float n, fl
 // 1.1.0 FO: 0x00572860 | RVA: 0x00573460 | VA: 0x00973460 | code: same
 // called by: CamRenderPrev, CameraMove, ItemExamine::move, make_shadow_texture, sscrnCameraInit, terminalCameraInit, titleWait
 //======================================================================
-void __cdecl C_MTXPerspective(Mtx44 m, float fovY, float aspect, float n, float f)
+void C_MTXPerspective(Mtx44 m, float fovY, float aspect, float n, float f)
 {
-  float fovYa; // [esp+Ch] [ebp+Ch]
-  float fovYb; // [esp+Ch] [ebp+Ch]
-  float fovYc; // [esp+Ch] [ebp+Ch]
-  float fovYd; // [esp+Ch] [ebp+Ch]
-  float fovYe; // [esp+Ch] [ebp+Ch]
+  float fovYa;
+  float fovYb;
+  float fovYc;
+  float fovYd;
+  float fovYe;
 
   fovYa = fovY * 0.5;
   fovYb = fovYa * 0.01745329238474369;

@@ -17,11 +17,10 @@ _UNKNOWN unk_105B879; // weak | EXE VA 0x01457FF9 (1.1.0: 0x0145B879) VERIFIED
 // 1.1.0 FO: 0x007051D0 | RVA: 0x00705DD0 | VA: 0x00B05DD0 | code: same
 // address taken by: SatMgr_initializer
 //======================================================================
-void __cdecl SatMgr_destructor()
+void SatMgr_destructor()
 {
   SatMgr.__vftable = (cManager_cSat__vtbl *)&cManager<cSat>::`vftable';
 }
-// 71346C: using guessed type void *cManager<cSat>::`vftable';
 
 //======================================================================
 // EatMgr_destructor
@@ -29,11 +28,10 @@ void __cdecl SatMgr_destructor()
 // 1.1.0 FO: 0x007051E0 | RVA: 0x00705DE0 | VA: 0x00B05DE0 | code: same
 // address taken by: EatMgr_initializer
 //======================================================================
-void __cdecl EatMgr_destructor()
+void EatMgr_destructor()
 {
   EatMgr.__vftable = (cManager_cSat__vtbl *)&cManager<cSat>::`vftable';
 }
-// 71346C: using guessed type void *cManager<cSat>::`vftable';
 
 //======================================================================
 // CtrlMgr_destructor
@@ -41,11 +39,10 @@ void __cdecl EatMgr_destructor()
 // 1.1.0 FO: 0x00705200 | RVA: 0x00705E00 | VA: 0x00B05E00 | code: same
 // address taken by: CtrlMgr_initializer
 //======================================================================
-void __cdecl CtrlMgr_destructor()
+void CtrlMgr_destructor()
 {
   CtrlMgr.__vftable = (cManager_cCtrl__vtbl *)&cManager<cCtrl>::`vftable';
 }
-// 713850: using guessed type void *cManager<cCtrl>::`vftable';
 
 //======================================================================
 // DmgMgr_destructor
@@ -53,11 +50,10 @@ void __cdecl CtrlMgr_destructor()
 // 1.1.0 FO: 0x00705220 | RVA: 0x00705E20 | VA: 0x00B05E20 | code: same
 // address taken by: DmgMgr_initializer
 //======================================================================
-void __cdecl DmgMgr_destructor()
+void DmgMgr_destructor()
 {
   DmgMgr.__vftable = (cManager_cDmg__vtbl *)&cManager<cDmg>::`vftable';
 }
-// 713DC0: using guessed type void *cManager<cDmg>::`vftable';
 
 //======================================================================
 // g_DmyEsp_destructor
@@ -65,7 +61,7 @@ void __cdecl DmgMgr_destructor()
 // 1.1.0 FO: 0x00705230 | RVA: 0x00705E30 | VA: 0x00B05E30 | code: same
 // address taken by: g_DmyEsp_initializer
 //======================================================================
-void __cdecl g_DmyEsp_destructor()
+void g_DmyEsp_destructor()
 {
   cEsp::cEsp_dtor_0(&g_DmyEsp);
 }
@@ -76,7 +72,7 @@ void __cdecl g_DmyEsp_destructor()
 // 1.1.0 FO: 0x00705240 | RVA: 0x00705E40 | VA: 0x00B05E40 | code: same
 // address taken by: g_EffParentWorld_initializer
 //======================================================================
-void __cdecl g_EffParentWorld_destructor()
+void g_EffParentWorld_destructor()
 {
   g_EffParentWorld.be_flag_4 &= 0xFFFFF9FE;
   g_EffParentWorld.__vftable = (cCoord_vtbl *)&cUnit::`vftable';
@@ -88,11 +84,10 @@ void __cdecl g_EffParentWorld_destructor()
 // 1.1.0 FO: 0x00705260 | RVA: 0x00705E60 | VA: 0x00B05E60 | code: same
 // address taken by: EmMgr_initializer
 //======================================================================
-void __cdecl EmMgr_destructor()
+void EmMgr_destructor()
 {
   EmMgr.__vftable = (cManager_cEm__vtbl *)&cManager<cEm>::`vftable';
 }
-// 716DB8: using guessed type void *cManager<cEm>::`vftable';
 
 //======================================================================
 // EvtMgr_destructor
@@ -100,7 +95,7 @@ void __cdecl EmMgr_destructor()
 // 1.1.0 FO: 0x00705270 | RVA: 0x00705E70 | VA: 0x00B05E70 | code: same
 // address taken by: EvtMgr_initializer
 //======================================================================
-void __cdecl EvtMgr_destructor()
+void EvtMgr_destructor()
 {
   EventMgr::EventMgr_dtor_0_0(&EvtMgr);
 }
@@ -111,11 +106,10 @@ void __cdecl EvtMgr_destructor()
 // 1.1.0 FO: 0x00705280 | RVA: 0x00705E80 | VA: 0x00B05E80 | code: same
 // address taken by: LightMgr_initializer
 //======================================================================
-void __cdecl LightMgr_destructor()
+void LightMgr_destructor()
 {
   LightMgr.__vftable = (cManager_cLight__vtbl *)&cManager<cLight>::`vftable';
 }
-// 71CE58: using guessed type void *cManager<cLight>::`vftable';
 
 //======================================================================
 // PartsMgr_destructor
@@ -123,11 +117,10 @@ void __cdecl LightMgr_destructor()
 // 1.1.0 FO: 0x00705290 | RVA: 0x00705E90 | VA: 0x00B05E90 | code: same
 // address taken by: PartsMgr_initializer
 //======================================================================
-void __cdecl PartsMgr_destructor()
+void PartsMgr_destructor()
 {
   PartsMgr.__vftable = (cManager_cParts__vtbl *)&cManager<cParts>::`vftable';
 }
-// 71D358: using guessed type void *cManager<cParts>::`vftable';
 
 //======================================================================
 // ModInfoMgr_destructor
@@ -135,11 +128,10 @@ void __cdecl PartsMgr_destructor()
 // 1.1.0 FO: 0x007052A0 | RVA: 0x00705EA0 | VA: 0x00B05EA0 | code: same
 // address taken by: ModInfoMgr_initializer
 //======================================================================
-void __cdecl ModInfoMgr_destructor()
+void ModInfoMgr_destructor()
 {
   ModInfoMgr.__vftable = (cManager_cModelInfo__vtbl *)&cManager<cModelInfo>::`vftable';
 }
-// 71D330: using guessed type void *cManager<cModelInfo>::`vftable';
 
 //======================================================================
 // ObjMgr_destructor
@@ -147,11 +139,10 @@ void __cdecl ModInfoMgr_destructor()
 // 1.1.0 FO: 0x007052B0 | RVA: 0x00705EB0 | VA: 0x00B05EB0 | code: same
 // address taken by: ObjMgr_initializer
 //======================================================================
-void __cdecl ObjMgr_destructor()
+void ObjMgr_destructor()
 {
   ObjMgr.__vftable = (cManager_cObj__vtbl *)&cManager<cObj>::`vftable';
 }
-// 71D4B8: using guessed type void *cManager<cObj>::`vftable';
 
 //======================================================================
 // sub_704B70
@@ -160,10 +151,10 @@ void __cdecl ObjMgr_destructor()
 // name: UNKNOWN
 // address taken by: dynInit_dword_866F48_6FE0E0
 //======================================================================
-void __cdecl sub_704B70()
+void sub_704B70()
 {
-  _DWORD *v0; // eax
-  int i; // ecx
+  uint32_t *v0;
+  int i;
 
   v0 = &unk_866FA0;
   for ( i = 1; i >= 0; --i )
@@ -172,7 +163,6 @@ void __cdecl sub_704B70()
     *v0 = &Asynchronizer::`vftable';
   }
 }
-// 7208F4: using guessed type void *Asynchronizer::`vftable';
 
 //======================================================================
 // sub_704BA0
@@ -181,20 +171,18 @@ void __cdecl sub_704B70()
 // name: UNKNOWN
 // address taken by: dynInit_dword_866EE0_6FE110
 //======================================================================
-void __cdecl sub_704BA0()
+void sub_704BA0()
 {
-  float *v0; // eax
-  int i; // ecx
+  float *v0;
+  int i;
 
   v0 = &flt_866F40;
   for ( i = 1; i >= 0; --i )
   {
     v0 += 0xFFFFFFF4;
-    *(_DWORD *)v0 = &Asynchronizer::`vftable';
+    *(uint32_t *)v0 = &Asynchronizer::`vftable';
   }
 }
-// 7208F4: using guessed type void *Asynchronizer::`vftable';
-// 866F40: using guessed type float flt_866F40;
 
 //======================================================================
 // MapMgr_destructor
@@ -202,11 +190,10 @@ void __cdecl sub_704BA0()
 // 1.1.0 FO: 0x00705350 | RVA: 0x00705F50 | VA: 0x00B05F50 | code: same
 // address taken by: MapMgr_initializer
 //======================================================================
-void __cdecl MapMgr_destructor()
+void MapMgr_destructor()
 {
   MapMgr.__vftable = (cManager_cMap__vtbl *)&cManager<cMap>::`vftable';
 }
-// 7252B4: using guessed type void *cManager<cMap>::`vftable';
 
 //======================================================================
 // cMes_destructor
@@ -214,21 +201,19 @@ void __cdecl MapMgr_destructor()
 // 1.1.0 FO: 0x00705370 | RVA: 0x00705F70 | VA: 0x00B05F70 | code: same
 // address taken by: cMes_initializer
 //======================================================================
-void __cdecl cMes_destructor()
+void cMes_destructor()
 {
-  uint8_t **m_font_addr_1008; // eax
-  int i; // ecx
+  uint8_t **font_addr;
+  int i;
 
   cMesCtrl.__vftable = &MessageControl::`vftable';
-  m_font_addr_1008 = cMesCtrl.m_font_addr_1008;
+  font_addr = cMesCtrl.m_font_addr_1008;
   for ( i = 0xF; i >= 0; --i )
   {
-    m_font_addr_1008 += 0xFFFFFFC0;
-    *m_font_addr_1008 = (uint8_t *)&Message::`vftable';
+    font_addr += 0xFFFFFFC0;
+    *font_addr = (uint8_t *)&Message::`vftable';
   }
 }
-// 725744: using guessed type void *Message::`vftable';
-// 725874: using guessed type void *MessageControl::`vftable';
 
 //======================================================================
 // sscrnPartsMgr_destructor
@@ -236,11 +221,10 @@ void __cdecl cMes_destructor()
 // 1.1.0 FO: 0x007053B0 | RVA: 0x00705FB0 | VA: 0x00B05FB0 | code: same
 // address taken by: sscrnPartsMgr_initializer
 //======================================================================
-void __cdecl sscrnPartsMgr_destructor()
+void sscrnPartsMgr_destructor()
 {
   sscrnPartsMgr.__vftable = (cManager_cParts__vtbl *)&cManager<cParts>::`vftable';
 }
-// 71D358: using guessed type void *cManager<cParts>::`vftable';
 
 //======================================================================
 // sscrnModInfoMgr_destructor
@@ -248,11 +232,10 @@ void __cdecl sscrnPartsMgr_destructor()
 // 1.1.0 FO: 0x007053C0 | RVA: 0x00705FC0 | VA: 0x00B05FC0 | code: same
 // address taken by: sscrnModInfoMgr_initializer
 //======================================================================
-void __cdecl sscrnModInfoMgr_destructor()
+void sscrnModInfoMgr_destructor()
 {
   sscrnModInfoMgr.__vftable = (cManager_cModelInfo__vtbl *)&cManager<cModelInfo>::`vftable';
 }
-// 71D330: using guessed type void *cManager<cModelInfo>::`vftable';
 
 //======================================================================
 // wrap_DeleteCriticalSection_704CC0
@@ -261,7 +244,7 @@ void __cdecl sscrnModInfoMgr_destructor()
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: dynInit_gHandleLock_702550
 //======================================================================
-void __cdecl wrap_DeleteCriticalSection_704CC0()
+void wrap_DeleteCriticalSection_704CC0()
 {
   DeleteCriticalSection(&gHandleLock);
 }
@@ -273,7 +256,7 @@ void __cdecl wrap_DeleteCriticalSection_704CC0()
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: dynInit_dwEndLock_702570
 //======================================================================
-void __cdecl wrap_DeleteCriticalSection_704CD0()
+void wrap_DeleteCriticalSection_704CD0()
 {
   DeleteCriticalSection(&dwEndLock);
 }
@@ -285,11 +268,10 @@ void __cdecl wrap_DeleteCriticalSection_704CD0()
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: uses_ZeroStructure_atexit_703030
 //======================================================================
-void __cdecl wrap_nullfunc_236_704D00()
+void wrap_nullfunc_236_704D00()
 {
   nullfunc_236(dword_E88A90);
 }
-// E88A90: using guessed type _DWORD dword_E88A90[8];
 
 //======================================================================
 // wrap_GExit_conditional_clear_xref_704D10
@@ -298,7 +280,7 @@ void __cdecl wrap_nullfunc_236_704D00()
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: registerAtexit_sub_704D10_703050
 //======================================================================
-void __cdecl wrap_GExit_conditional_clear_xref_704D10()
+void wrap_GExit_conditional_clear_xref_704D10()
 {
   GExit_conditional_clear_xref(&stru_E88AF8);
 }
@@ -309,7 +291,7 @@ void __cdecl wrap_GExit_conditional_clear_xref_704D10()
 // 1.1.0 FO: 0x00705470 | RVA: 0x00706070 | VA: 0x00B06070 | code: same
 // address taken by: GExitClear
 //======================================================================
-void __cdecl atexit_fn()
+void atexit_fn()
 {
   GExit::ClearIfNeed((GExit *)&stru_E88AF8.a_18);
 }
@@ -321,7 +303,7 @@ void __cdecl atexit_fn()
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: uses_InitializeStructure_atexit_703080
 //======================================================================
-void __cdecl wrap_GExit_Decreator_704D30()
+void wrap_GExit_Decreator_704D30()
 {
   GExit::Decreator(&stru_E88AB0);
 }
@@ -333,9 +315,9 @@ void __cdecl wrap_GExit_Decreator_704D30()
 // name: GUESS (was unnamed in the original listing)
 // address taken by: dynInit_initlocks_703100
 //======================================================================
-void __cdecl uses_InterlockedDecrement_Mtxdst_704D41()
+void uses_InterlockedDecrement_Mtxdst_704D41()
 {
-  _RTL_CRITICAL_SECTION *v0; // esi
+  _RTL_CRITICAL_SECTION *v0;
 
   if ( InterlockedDecrement(&init_) < 0 )
   {
@@ -353,7 +335,7 @@ void __cdecl uses_InterlockedDecrement_Mtxdst_704D41()
 // name: LIKELY (was unnamed in the original listing)
 // address taken by: dynInit_sub_704D4B_703122
 //======================================================================
-void __cdecl call_std_locale_locale_704D4B()
+void call_std_locale_locale_704D4B()
 {
   std::locale::~locale(&classic_locale);
 }
@@ -365,11 +347,10 @@ void __cdecl call_std_locale_locale_704D4B()
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: dynInit_global_703116
 //======================================================================
-void __cdecl wrap_unknown_libname_122_704D55(int a1, int a2)
+void wrap_unknown_libname_122_704D55(int a1, int a2)
 {
   unknown_libname_122(a1, a2);
 }
-// 66B94E: using guessed type _DWORD __cdecl unknown_libname_122(_DWORD, _DWORD);
 
 //======================================================================
 // sub_704D5F
@@ -378,12 +359,10 @@ void __cdecl wrap_unknown_libname_122_704D55(int a1, int a2)
 // name: UNKNOWN
 // address taken by: registerAtexit_sub_704D5F_70312E
 //======================================================================
-void __cdecl sub_704D5F()
+void sub_704D5F()
 {
   off_835CC8 = &std::error_category::`vftable';
 }
-// 7BB6D8: using guessed type void *std::error_category::`vftable';
-// 835CC8: using guessed type void *off_835CC8;
 
 //======================================================================
 // sub_704D6A
@@ -392,12 +371,10 @@ void __cdecl sub_704D5F()
 // name: UNKNOWN
 // address taken by: registerAtexit_sub_704D6A_70313A
 //======================================================================
-void __cdecl sub_704D6A()
+void sub_704D6A()
 {
   Iostream_object = &std::error_category::`vftable';
 }
-// 7BB6D8: using guessed type void *std::error_category::`vftable';
-// 835CD0: using guessed type void *Iostream_object;
 
 //======================================================================
 // sub_704D75
@@ -406,12 +383,10 @@ void __cdecl sub_704D6A()
 // name: UNKNOWN
 // address taken by: registerAtexit_sub_704D75_703146
 //======================================================================
-void __cdecl sub_704D75()
+void sub_704D75()
 {
   off_835CD8 = &std::error_category::`vftable';
 }
-// 7BB6D8: using guessed type void *std::error_category::`vftable';
-// 835CD8: using guessed type void *off_835CD8;
 
 //======================================================================
 // uses_InterlockedDecrement_Mtxdst_704D80
@@ -420,9 +395,9 @@ void __cdecl sub_704D75()
 // name: GUESS (was unnamed in the original listing)
 // address taken by: uses_std__Init_locks__Init_locks_atexit_703152
 //======================================================================
-void __cdecl uses_InterlockedDecrement_Mtxdst_704D80()
+void uses_InterlockedDecrement_Mtxdst_704D80()
 {
-  _RTL_CRITICAL_SECTION *v0; // esi
+  _RTL_CRITICAL_SECTION *v0;
 
   if ( InterlockedDecrement(&init_) < 0 )
   {
@@ -440,7 +415,7 @@ void __cdecl uses_InterlockedDecrement_Mtxdst_704D80()
 // name: CERTAIN (was unnamed in the original listing)
 // address taken by: dynInit_sub_704D8A_703168
 //======================================================================
-void __cdecl wrap__Init_atexit__Init_atexit_704D8A()
+void wrap__Init_atexit__Init_atexit_704D8A()
 {
   _Init_atexit::~_Init_atexit((_Init_atexit *)&unk_105B879);
 }

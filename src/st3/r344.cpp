@@ -15,12 +15,12 @@ float flt_E7DB18; // weak | EXE VA 0x0127A298 (1.1.0: 0x0127DB18) VERIFIED
 // 1.1.0 FO: 0x005D1860 | RVA: 0x005D2460 | VA: 0x009D2460 | code: same
 // address taken by: R344Init
 //======================================================================
-void __cdecl R344EventS00_mb()
+void R344EventS00_mb()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  uint8_t EmIdFromList; // al
-  Vec ang; // [esp+Ch] [ebp-1Ch] BYREF
-  Vec pos; // [esp+18h] [ebp-10h] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  uint8_t EmIdFromList;
+  Vec ang;
+  Vec pos;
 
   FadeSet(FADE_NO_SCENARIO, 0, 0xFF000000, 0, 0, 0);
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
@@ -47,24 +47,24 @@ void __cdecl R344EventS00_mb()
 // 1.1.0 FO: 0x005D19A0 | RVA: 0x005D25A0 | VA: 0x009D25A0 | code: same
 // address taken by: R344Init
 //======================================================================
-void __cdecl Evt_R31BS00_Func_R344(Event *pEvent)
+void Evt_R31BS00_Func_R344(Event *pEvent)
 {
-  Event *v1; // esi
-  uint32_t FuncType_F0; // eax
-  uint32_t v3; // eax
-  float NowFrame_98; // [esp+8h] [ebp-4h] BYREF
+  Event *event;
+  uint32_t FuncType;
+  uint32_t v3;
+  float NowFrame;
 
-  v1 = pEvent;
-  FuncType_F0 = pEvent->FuncType_F0;
-  if ( FuncType_F0 )
+  event = pEvent;
+  FuncType = pEvent->FuncType_F0;
+  if ( FuncType )
   {
-    v3 = FuncType_F0 - 1;
+    v3 = FuncType - 1;
     if ( v3 )
     {
       if ( v3 == 1 )
       {
         pEvent = (Event *)0xFF000000;
-        NowFrame_98 = 0.0;
+        NowFrame = 0.0;
         FadeSet(FADE_NO_SCENARIO, 0, 0xFF000000, 0, 0, 0);
         SmdSetTrans(0x82, 1);
         SmdSetTrans(0x6B, 0);
@@ -73,16 +73,16 @@ void __cdecl Evt_R31BS00_Func_R344(Event *pEvent)
     }
     else if ( !pEvent->NowCut_A0 )
     {
-      NowFrame_98 = pEvent->NowFrame_98;
-      if ( FixedFrame::operator==(&NowFrame_98, 0) )
+      NowFrame = pEvent->NowFrame_98;
+      if ( FixedFrame::operator==(&NowFrame, 0) )
       {
-        if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0010", 0, 0) )
+        if ( Event::GetMod(event, (uint32_t *)&pEvent, "pl0010", 0, 0) )
           pEvent[1].Name_18[7] = 2;
-        if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evma300", 0, 0) )
+        if ( Event::GetMod(event, (uint32_t *)&pEvent, "evma300", 0, 0) )
           LOBYTE(pEvent[1].MaxCut_A4) = 2;
       }
-      NowFrame_98 = v1->NowFrame_98;
-      if ( NowFrame_98 >= 2.0 && !dword_E7DB14 )
+      NowFrame = event->NowFrame_98;
+      if ( NowFrame >= 2.0 && !dword_E7DB14 )
       {
         FadeSet_0(1, 2u, 0);
         dword_E7DB14 = 1;
@@ -99,7 +99,6 @@ void __cdecl Evt_R31BS00_Func_R344(Event *pEvent)
     SmdSetTrans(0xF4, 0);
   }
 }
-// E7DB14: using guessed type int dword_E7DB14;
 
 //======================================================================
 // R344Init
@@ -107,14 +106,13 @@ void __cdecl Evt_R31BS00_Func_R344(Event *pEvent)
 // 1.1.0 FO: 0x005D1B50 | RVA: 0x005D2750 | VA: 0x009D2750 | code: same
 // address taken by: prologSt3
 //======================================================================
-void __cdecl R344Init()
+void R344Init()
 {
   dword_E7DB14 = 0;
   EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 3u, ESP_CORE_FLAG_EVENT_EFFECT|ESP_CORE_FLAG_NO_SUSPEND, 3u, 0, 0);
   EventMgr::SetFunc(&EvtMgr, "evt_r31bs00_func", Evt_R31BS00_Func_R344);
   SceExec(0x14u, R344EventS00_mb, 0, 0, SCE_PRIO_2, 0);
 }
-// E7DB14: using guessed type int dword_E7DB14;
 
 //======================================================================
 // dynInit_flt_E7DB18_plusPi_702E00
@@ -127,6 +125,4 @@ void dynInit_flt_E7DB18_plusPi_702E00()
 {
   flt_E7DB18 = flt_82EDE8 + 3.141592741012573;
 }
-// 82EDE8: using guessed type float flt_82EDE8;
-// E7DB18: using guessed type float flt_E7DB18;
 

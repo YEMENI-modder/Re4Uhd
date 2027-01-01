@@ -15,7 +15,7 @@ float flt_858458; // weak | EXE VA 0x00C54BD8 (1.1.0: 0x00C58458) VERIFIED
 // 1.1.0 FO: 0x0020A6B0 | RVA: 0x0020B2B0 | VA: 0x0060B2B0 | code: same
 // called by: espgen10_Update
 //======================================================================
-BOOL __cdecl EspgenDataSet(
+BOOL EspgenDataSet(
         cEspSeqHead *pSeqHed,
         uint32_t seq_ptr,
         cEffectCore *pCore,
@@ -28,43 +28,43 @@ BOOL __cdecl EspgenDataSet(
         const ESPSEQ_CONTROL *pSct,
         BOOL bUseOffset)
 {
-  cEspSeqTbl *v11; // esi
-  unsigned int Parent_no_6; // eax
-  cModel *v13; // edx
-  BOOL result; // eax
-  Vec *v15; // eax
+  cEspSeqTbl *p_SeqTbl;
+  uint32_t Parent_no;
+  cModel *pMod2;
+  BOOL result;
+  Vec *vec2;
 
-  v11 = &pSeqHed->SeqTbl_30[seq_ptr];
+  p_SeqTbl = &pSeqHed->SeqTbl_30[seq_ptr];
   if ( (pCore->Core_flg_0 & 0x1000) != 0 )
   {
-    Parent_no_6 = pSeqHed->SeqTbl_30[seq_ptr].Parent_no_6;
-    if ( Parent_no_6 < 0x80 )
-      v13 = EspEvModList.pModTbl_0[Parent_no_6];
+    Parent_no = pSeqHed->SeqTbl_30[seq_ptr].Parent_no_6;
+    if ( Parent_no < 0x80 )
+      pMod2 = EspEvModList.pModTbl_0[Parent_no];
     else
-      v13 = 0;
+      pMod2 = 0;
   }
   else
   {
-    v13 = pMod;
+    pMod2 = pMod;
   }
   if ( !pSeqHed->SeqTbl_30[seq_ptr].kind_108 )
   {
     if ( bUseOffset )
-      v15 = pOffset;
+      vec2 = pOffset;
     else
-      v15 = 0;
+      vec2 = 0;
     result = EspSeqSet(
                &pSeqHed->SeqTbl_30[seq_ptr],
                pCore,
                pRand_seed,
-               v13,
+               pMod2,
                pMat,
                0,
                0.0,
                (cEsp **)&pSeqHed,
                (ESPSEQ_CONTROL *)pSct,
-               v15);
-    if ( !result && v11->Id_1 != 0x44 )
+               vec2);
+    if ( !result && p_SeqTbl->Id_1 != 0x44 )
       return result;
     return 1;
   }
@@ -77,7 +77,7 @@ BOOL __cdecl EspgenDataSet(
              pSeqHed,
              seq_ptr,
              pCore,
-             v13,
+             pMod2,
              Null_Parts_no,
              pMat,
              pOffset,
@@ -95,7 +95,7 @@ BOOL __cdecl EspgenDataSet(
 // 1.1.0 FO: 0x0020A7D0 | RVA: 0x0020B3D0 | VA: 0x0060B3D0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl SetEspCore(
+void SetEspCore(
         cEffectCore *pCore,
         ESP_CORE_FLG Core_flg,
         uint32_t Call_no,
@@ -118,7 +118,7 @@ void __cdecl SetEspCore(
 // 1.1.0 FO: 0x0020A810 | RVA: 0x0020B410 | VA: 0x0060B410 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl CopyEspCore(cEffectCore *pCore_dest, cEffectCore *pCore_src)
+void CopyEspCore(cEffectCore *pCore_dest, cEffectCore *pCore_src)
 {
   *pCore_dest = *pCore_src;
 }
@@ -129,18 +129,18 @@ void __cdecl CopyEspCore(cEffectCore *pCore_dest, cEffectCore *pCore_src)
 // 1.1.0 FO: 0x0020A840 | RVA: 0x0020B440 | VA: 0x0060B440 | code: same
 // called by: EspgenSeqSet, EstSet, EventCutEstSet
 //======================================================================
-BOOL __cdecl PullEspEspgen(
+BOOL PullEspEspgen(
         cEspgen **ppEspgen,
         ESP_CORE_FLG Core_flg,
         uint8_t Core_kind,
-        unsigned __int8 Call_no,
+        uint8_t Call_no,
         void *Core_pEm,
         uint8_t owner,
         ESPGEN_PULL_TYPE type,
         uint8_t a8)
 {
-  BOOL result; // eax
-  cEspgen *v9; // ecx
+  BOOL result;
+  cEspgen *espgen;
 
   if ( type == 1 )
     result = PullEspgenFront(ppEspgen);
@@ -148,13 +148,13 @@ BOOL __cdecl PullEspEspgen(
     result = PullEspgen(ppEspgen);
   if ( result )
   {
-    v9 = *ppEspgen;
-    v9->Eff_core_0.Core_flg_0 = Core_flg;
-    v9->Eff_core_0.Core_kind_2 = Core_kind;
-    v9->Eff_core_0.Call_no_4 = Call_no;
-    v9->Eff_core_0.Core_pEm_8 = Core_pEm;
-    v9->Eff_core_0.owner_3 = owner;
-    v9->Eff_core_0.cEffectCore_field_C = a8;
+    espgen = *ppEspgen;
+    espgen->Eff_core_0.Core_flg_0 = Core_flg;
+    espgen->Eff_core_0.Core_kind_2 = Core_kind;
+    espgen->Eff_core_0.Call_no_4 = Call_no;
+    espgen->Eff_core_0.Core_pEm_8 = Core_pEm;
+    espgen->Eff_core_0.owner_3 = owner;
+    espgen->Eff_core_0.cEffectCore_field_C = a8;
   }
   return result;
 }
@@ -164,40 +164,41 @@ BOOL __cdecl PullEspEspgen(
 // FO: 0x0020A770 | RVA: 0x0020B370 | VA: 0x0060B370 | address: VERIFIED
 // 1.1.0 FO: 0x0020A8A0 | RVA: 0x0020B4A0 | VA: 0x0060B4A0 | code: same
 // called by: espgen10_Move00, espgen10_Move01
+// call: void __usercall espgen10_Update(cEspgen *pEspgen@<esi>)
 //======================================================================
-void __usercall espgen10_Update(cEspgen *pEspgen@<esi>)
+void espgen10_Update(cEspgen *pEspgen)
 {
-  cEspSeqHead *pSeqHed_0; // ebx
-  cModel *pMod_4; // edi
-  int Null_parts_no_10; // eax
-  uint8_t nParts_102; // cl
-  uint16_t Set_time_4; // cx
-  uint16_t Time_cnt_C; // dx
-  uint16_t *p_Set_time_4; // edi
-  float *PartsPtr; // [esp+8h] [ebp-24h]
-  cEspSeqTbl *v9; // [esp+Ch] [ebp-20h]
-  Vec ab; // [esp+10h] [ebp-1Ch] BYREF
-  Vec dst; // [esp+1Ch] [ebp-10h] BYREF
+  cEspSeqHead *pSeqHed;
+  cModel *pMod;
+  int Null_parts_no;
+  uint8_t nParts;
+  uint16_t Set_time;
+  uint16_t Time_cnt;
+  uint16_t *p_Set_time;
+  float *PartsPtr;
+  cEspSeqTbl *p_SeqTbl;
+  Vec ab;
+  Vec dst;
 
-  pSeqHed_0 = pEspgen->Free_18.e10.pSeqHed_0;
-  pMod_4 = pEspgen->Free_18.e10.pMod_4;
-  v9 = &pSeqHed_0->SeqTbl_30[pEspgen->Free_18.e10.Seq_ptr_E];
-  if ( pMod_4 && ((pMod_4->be_flag_4 & 0x201) != 1 || pMod_4->guid_F8 != pEspgen->Free_18.e10.Guid_pMod_8) )
+  pSeqHed = pEspgen->Free_18.e10.pSeqHed_0;
+  pMod = pEspgen->Free_18.e10.pMod_4;
+  p_SeqTbl = &pSeqHed->SeqTbl_30[pEspgen->Free_18.e10.Seq_ptr_E];
+  if ( pMod && ((pMod->be_flag_4 & 0x201) != 1 || pMod->guid_F8 != pEspgen->Free_18.e10.Guid_pMod_8) )
   {
 LABEL_4:
     PushEspgen(pEspgen);
     return;
   }
-  Null_parts_no_10 = pEspgen->Free_18.e10.Null_parts_no_10;
-  if ( (unsigned __int16)Null_parts_no_10 <= 0xFDu && (unsigned __int16)Null_parts_no_10 >= 0xF8u
-    || (_WORD)Null_parts_no_10 == 0xFF )
+  Null_parts_no = pEspgen->Free_18.e10.Null_parts_no_10;
+  if ( (uint16_t)Null_parts_no <= 0xFDu && (uint16_t)Null_parts_no >= 0xF8u
+    || (uint16_t)Null_parts_no == 0xFF )
   {
     cLog::err_nullsubver(0, 0, "ESP_CTRL10 : PARTS_NO[%x] invalid.", pEspgen->Free_18.e10.Null_parts_no_10);
 LABEL_9:
     PushEspgen(pEspgen);
     return;
   }
-  if ( (_WORD)Null_parts_no_10 == 0xFE )
+  if ( (uint16_t)Null_parts_no == 0xFE )
   {
     PSMTXIdentity(pEspgen->Free_18.e10.Mat_18);
     RotMatrix(pEspgen->Free_18.e10.Mat_18, &pEspgen->Free_18.e10.Ang_54);
@@ -207,7 +208,7 @@ LABEL_9:
   }
   else
   {
-    if ( !pMod_4 )
+    if ( !pMod )
     {
       cLog::err_nullsubver(0, 0, "ESP_CTRL10 : PARTS_NO is set but No Parent.");
       PushEspgen(pEspgen);
@@ -215,37 +216,37 @@ LABEL_9:
     }
     if ( (pEspgen->Free_18.e10.Flg_F & 1) == 0 )
     {
-      nParts_102 = pMod_4->nParts_102;
-      if ( (unsigned __int16)Null_parts_no_10 >= nParts_102 )
+      nParts = pMod->nParts_102;
+      if ( (uint16_t)Null_parts_no >= nParts )
       {
-        cLog::err_nullsubver(0, 0, "ESP_CTRL10 : PARTS_NO[%d] is invalid(MAX:%d).", Null_parts_no_10, nParts_102);
+        cLog::err_nullsubver(0, 0, "ESP_CTRL10 : PARTS_NO[%d] is invalid(MAX:%d).", Null_parts_no, nParts);
         PushEspgen(pEspgen);
         return;
       }
-      PartsPtr = (float *)cModel::getPartsPtr(pMod_4, pEspgen->Free_18.e10.Null_parts_no_10);
+      PartsPtr = (float *)cModel::getPartsPtr(pMod, pEspgen->Free_18.e10.Null_parts_no_10);
       PSMTXIdentity(pEspgen->Free_18.e10.Mat_18);
-      PSVECAdd(&pEspgen->Free_18.e10.Ang_54, &pMod_4->ang_A0, &ab);
+      PSVECAdd(&pEspgen->Free_18.e10.Ang_54, &pMod->ang_A0, &ab);
       RotMatrix(pEspgen->Free_18.e10.Mat_18, &ab);
       PSMTXMultVecSR(pEspgen->Free_18.e10.Mat_18, &pEspgen->Free_18.e10.Offset_48, &dst);
       pEspgen->Free_18.e10.Mat_18[0][3] = PartsPtr[6] + dst.x;
       pEspgen->Free_18.e10.Mat_18[1][3] = PartsPtr[0xA] + dst.y;
       pEspgen->Free_18.e10.Mat_18[2][3] = PartsPtr[0xE] + dst.z;
-      if ( (pSeqHed_0->Flg_8 & 1) == 0 )
+      if ( (pSeqHed->Flg_8 & 1) == 0 )
         pEspgen->Free_18.e10.Flg_F |= 1u;
     }
   }
-  Set_time_4 = v9->Set_time_4;
-  Time_cnt_C = pEspgen->Free_18.e10.Time_cnt_C;
-  if ( Set_time_4 < Time_cnt_C )
+  Set_time = p_SeqTbl->Set_time_4;
+  Time_cnt = pEspgen->Free_18.e10.Time_cnt_C;
+  if ( Set_time < Time_cnt )
   {
     cLog::err_nullsubver(0, 0, "ESP_ESTSET : DATA[%d] is no SORT.", pEspgen->Free_18.e10.Seq_ptr_E);
     goto LABEL_9;
   }
-  if ( Set_time_4 == Time_cnt_C )
+  if ( Set_time == Time_cnt )
   {
-    p_Set_time_4 = &v9->Set_time_4;
+    p_Set_time = &p_SeqTbl->Set_time_4;
     while ( EspgenDataSet(
-              pSeqHed_0,
+              pSeqHed,
               pEspgen->Free_18.e10.Seq_ptr_E,
               &pEspgen->Eff_core_0,
               &pEspgen->Free_18.e00.Rand_seed_14,
@@ -258,10 +259,10 @@ LABEL_9:
               (pEspgen->Free_18.e10.Flg_F >> 1) & 1) )
     {
       ++pEspgen->Free_18.e10.Seq_ptr_E;
-      p_Set_time_4 += 0x96;
-      if ( pEspgen->Free_18.e10.Seq_ptr_E >= (unsigned int)pSeqHed_0->data_num_0[0] )
+      p_Set_time += 0x96;
+      if ( pEspgen->Free_18.e10.Seq_ptr_E >= (uint32_t)pSeqHed->data_num_0[0] )
         goto LABEL_4;
-      if ( *p_Set_time_4 != pEspgen->Free_18.e10.Time_cnt_C )
+      if ( *p_Set_time != pEspgen->Free_18.e10.Time_cnt_C )
         goto LABEL_26;
     }
   }
@@ -278,13 +279,13 @@ LABEL_26:
 // 1.1.0 FO: 0x0020AB90 | RVA: 0x0020B790 | VA: 0x0060B790 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl espgen10_Move00(cEspgen *pEspgen)
+void espgen10_Move00(cEspgen *pEspgen)
 {
-  uint8_t Be_flg_10; // al
+  uint8_t Be_flg;
 
   espgen10_Update(pEspgen);
-  Be_flg_10 = pEspgen->Be_flg_10;
-  if ( (Be_flg_10 & 1) != 0 && (Be_flg_10 & 2) == 0 )
+  Be_flg = pEspgen->Be_flg_10;
+  if ( (Be_flg & 1) != 0 && (Be_flg & 2) == 0 )
     pEspgen->Rno0_14 = 1;
 }
 
@@ -294,7 +295,7 @@ void __cdecl espgen10_Move00(cEspgen *pEspgen)
 // 1.1.0 FO: 0x0020ABC0 | RVA: 0x0020B7C0 | VA: 0x0060B7C0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl espgen10_Move01(cEspgen *pEspgen)
+void espgen10_Move01(cEspgen *pEspgen)
 {
   espgen10_Update(pEspgen);
 }
@@ -305,7 +306,7 @@ void __cdecl espgen10_Move01(cEspgen *pEspgen)
 // 1.1.0 FO: 0x0020ABE0 | RVA: 0x0020B7E0 | VA: 0x0060B7E0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl Espgen10_Move(cEspgen *pEspgen)
+void Espgen10_Move(cEspgen *pEspgen)
 {
   Espgen10MoveTbl_813[pEspgen->Rno0_14](pEspgen);
 }
@@ -317,7 +318,7 @@ void __cdecl Espgen10_Move(cEspgen *pEspgen)
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-__int16 __cdecl identity_20B6F0(__int16 a1)
+int16_t identity_20B6F0(int16_t a1)
 {
   return a1;
 }
@@ -333,6 +334,4 @@ void dynInit_flt_858458_plusPi_6FD570()
 {
   flt_858458 = flt_803730 + 3.141592741012573;
 }
-// 803730: using guessed type float flt_803730;
-// 858458: using guessed type float flt_858458;
 

@@ -5,4 +5,5 @@
 #include <stdarg.h>
 #include "structs.h"
 #include "bio4_enums.h"
+#include "bio4_ids.h"
 #include "bio4_functions.h"

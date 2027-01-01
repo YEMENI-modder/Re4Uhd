@@ -18,52 +18,53 @@ float flt_85022C; // weak | EXE VA 0x00C4C9AC (1.1.0: 0x00C5022C) VERIFIED
 // FO: 0x0010FA40 | RVA: 0x00110640 | VA: 0x00510640 | address: VERIFIED
 // 1.1.0 FO: 0x0010FB00 | RVA: 0x00110700 | VA: 0x00510700 | code: same
 // called by: cEm34::move
+// call: void __usercall em34DmCk(cEm34 *a1@<esi>)
 //======================================================================
-void __usercall em34DmCk(cEm34 *a1@<esi>)
+void em34DmCk(cEm34 *pEm)
 {
-  uint8_t m_Wep_6; // al
-  int v2; // ecx
+  uint8_t Wep;
+  int dm_val;
 
-  if ( a1->m_DmgInfo_328.m_Flag_4 )
+  if ( pEm->m_DmgInfo_328.m_Flag_4 )
   {
-    m_Wep_6 = a1->m_DmgInfo_328.m_Wep_6;
-    *(_WORD *)&a1->m_DmgInfo_328.m_Flag_4 = 0x100;
-    if ( m_Wep_6 == 0x10 )
-      a1->m_DmgInfo_328.m_Timer_5 = 0x11;
-    switch ( m_Wep_6 )
+    Wep = pEm->m_DmgInfo_328.m_Wep_6;
+    *(uint16_t *)&pEm->m_DmgInfo_328.m_Flag_4 = 0x100;
+    if ( Wep == 0x10 )
+      pEm->m_DmgInfo_328.m_Timer_5 = 0x11;
+    switch ( Wep )
     {
-      case 0u:
-      case 1u:
-      case 2u:
-      case 3u:
-      case 4u:
-      case 9u:
-      case 0xAu:
-      case 0xBu:
-      case 0xCu:
-      case 0x10u:
-      case 0x11u:
-      case 0x14u:
-      case 0x15u:
-        v2 = (Rnd() & 1) + 0xA;
+      case 0:
+      case 1:
+      case 2:
+      case 3:
+      case 4:
+      case 9:
+      case 0xA:
+      case 0xB:
+      case 0xC:
+      case 0x10:
+      case 0x11:
+      case 0x14:
+      case 0x15:
+        dm_val = (Rnd() & 1) + 0xA;
         break;
-      case 7u:
-      case 8u:
-      case 0x21u:
-        v2 = 0xA;
-        if ( a1->l_pl_378 > 16000000.0 )
-          v2 = (Rnd() & 1) + 0x32;
+      case 7:
+      case 8:
+      case 0x21:
+        dm_val = 0xA;
+        if ( pEm->l_pl_378 > 16000000.0 )
+          dm_val = (Rnd() & 1) + 0x32;
         break;
       default:
-        v2 = 0x32;
+        dm_val = 0x32;
         break;
     }
-    LifeDownSet2(a1, v2, 0, 1u);
-    EmDmBloodSet(a1);
-    if ( a1->hp_324 <= 0 )
+    LifeDownSet2(pEm, dm_val, 0, 1u);
+    EmDmBloodSet(pEm);
+    if ( pEm->hp_324 <= 0 )
     {
-      EmSetDie(a1);
-      *(_DWORD *)&a1->r_no_0_FC = 3;
+      EmSetDie(pEm);
+      *(uint32_t *)&pEm->r_no_0_FC = 3;
     }
   }
 }
@@ -74,9 +75,9 @@ void __usercall em34DmCk(cEm34 *a1@<esi>)
 // 1.1.0 FO: 0x0010FC10 | RVA: 0x00110810 | VA: 0x00510810 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl em34_R0_Move(cEm34 *a1)
+void em34_R0_Move(cEm34 *em34)
 {
-  em34_R1_move_tbl[a1->r_no_1_FD](a1);
+  em34_R1_move_tbl[em34->r_no_1_FD](em34);
 }
 
 //======================================================================
@@ -85,42 +86,42 @@ void __cdecl em34_R0_Move(cEm34 *a1)
 // 1.1.0 FO: 0x0010FC40 | RVA: 0x00110840 | VA: 0x00510840 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl em34_R1_Wait(cEm34 *a1)
+void em34_R1_Wait(cEm34 *pEm)
 {
-  uint8_t type_101; // al
-  bool v2; // cc
-  _DWORD *pFile_380; // eax
-  int v4; // ecx
+  uint8_t type2;
+  bool flag;
+  uint32_t *pFile;
+  int v4;
 
-  a1->Be_flg_408 |= 0x10u;
-  if ( a1->r_no_2_FE )
+  pEm->Be_flg_408 |= 0x10u;
+  if ( pEm->r_no_2_FE )
   {
-    if ( a1->r_no_2_FE != 1 )
+    if ( pEm->r_no_2_FE != 1 )
       return;
   }
   else
   {
-    type_101 = a1->type_101;
-    if ( type_101 == 1 )
+    type2 = pEm->type_101;
+    if ( type2 == 1 )
     {
-      pFile_380 = a1->pFile_380;
-      v4 = pFile_380[0x14];
+      pFile = pEm->pFile_380;
+      v4 = pFile[0x14];
     }
     else
     {
-      v2 = (unsigned __int8)(type_101 - 2) <= 1u;
-      pFile_380 = a1->pFile_380;
-      if ( v2 )
-        v4 = pFile_380[0x17];
+      flag = (uint8_t)(type2 - 2) <= 1u;
+      pFile = pEm->pFile_380;
+      if ( flag )
+        v4 = pFile[0x17];
       else
-        v4 = pFile_380[0x11];
+        v4 = pFile[0x11];
     }
-    MotionSetCore(a1, &a1->Motion_1D8, (uint16_t *)((char *)pFile_380 + v4), 0, 0x1Eu, (MOTION_FLAGS_mb)5u, 0.0, 0);
-    ++a1->r_no_2_FE;
+    MotionSetCore(pEm, &pEm->Motion_1D8, (uint16_t *)((char *)pFile + v4), 0, 0x1Eu, (MOTION_FLAGS_mb)5u, 0.0, 0);
+    ++pEm->r_no_2_FE;
   }
-  MotionMove(a1, 0);
-  if ( a1->m_DmgInfo_328.m_Flag_4 || a1->m_DmgInfo_328.m_Timer_5 )
-    *(_DWORD *)&a1->r_no_0_FC = 0x101;
+  MotionMove(pEm, 0);
+  if ( pEm->m_DmgInfo_328.m_Flag_4 || pEm->m_DmgInfo_328.m_Timer_5 )
+    *(uint32_t *)&pEm->r_no_0_FC = 0x101;
 }
 
 //======================================================================
@@ -129,52 +130,52 @@ void __cdecl em34_R1_Wait(cEm34 *a1)
 // 1.1.0 FO: 0x0010FD00 | RVA: 0x00110900 | VA: 0x00510900 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl em34_R1_Walk(cEm34 *a1)
+void em34_R1_Walk(cEm34 *pEm)
 {
-  uint8_t type_101; // al
-  bool v3; // cc
-  _DWORD *pFile_380; // eax
-  int v5; // ecx
-  float v6; // [esp+18h] [ebp+8h]
+  uint8_t type2;
+  bool flag;
+  uint32_t *pFile;
+  int v5;
+  float v6;
 
-  a1->Be_flg_408 |= 0x10u;
-  if ( a1->r_no_2_FE )
+  pEm->Be_flg_408 |= 0x10u;
+  if ( pEm->r_no_2_FE )
   {
-    if ( a1->r_no_2_FE != 1 )
+    if ( pEm->r_no_2_FE != 1 )
       return;
   }
   else
   {
-    type_101 = a1->type_101;
-    if ( type_101 == 1 )
+    type2 = pEm->type_101;
+    if ( type2 == 1 )
     {
-      pFile_380 = a1->pFile_380;
-      v5 = pFile_380[0x13];
+      pFile = pEm->pFile_380;
+      v5 = pFile[0x13];
     }
     else
     {
-      v3 = (unsigned __int8)(type_101 - 2) <= 1u;
-      pFile_380 = a1->pFile_380;
-      if ( v3 )
-        v5 = pFile_380[0x18];
+      flag = (uint8_t)(type2 - 2) <= 1u;
+      pFile = pEm->pFile_380;
+      if ( flag )
+        v5 = pFile[0x18];
       else
-        v5 = pFile_380[0x12];
+        v5 = pFile[0x12];
     }
-    MotionSetCore(a1, &a1->Motion_1D8, (uint16_t *)((char *)pFile_380 + v5), 0, 0xAu, (MOTION_FLAGS_mb)5u, 0.0, 0);
-    ++a1->r_no_2_FE;
+    MotionSetCore(pEm, &pEm->Motion_1D8, (uint16_t *)((char *)pFile + v5), 0, 0xAu, (MOTION_FLAGS_mb)5u, 0.0, 0);
+    ++pEm->r_no_2_FE;
   }
-  v6 = Muku(&a1->pos_94, &a1->Go_pos_650, a1->ang_A0.y, 0.049087387) + a1->ang_A0.y;
-  a1->ang_A0.y = v6;
-  a1->ang_A0.y = LIMIT_ANGLE(v6);
-  MotionMove(a1, 0);
-  if ( a1->type_101 == 1 && a1->hp_324 < 0x1F4 )
+  v6 = Muku(&pEm->pos_94, &pEm->Go_pos_650, pEm->ang_A0.y, 0.049087387) + pEm->ang_A0.y;
+  pEm->ang_A0.y = v6;
+  pEm->ang_A0.y = LIMIT_ANGLE(v6);
+  MotionMove(pEm, 0);
+  if ( pEm->type_101 == 1 && pEm->hp_324 < 0x1F4 )
   {
-    if ( a1->l_pl_378 < 1000000.0 )
-      *(_DWORD *)&a1->r_no_0_FC = 0x201;
+    if ( pEm->l_pl_378 < 1000000.0 )
+      *(uint32_t *)&pEm->r_no_0_FC = 0x201;
   }
-  else if ( a1->l_pl_378 < 4000000.0 )
+  else if ( pEm->l_pl_378 < 4000000.0 )
   {
-    *(_DWORD *)&a1->r_no_0_FC = 1;
+    *(uint32_t *)&pEm->r_no_0_FC = 1;
   }
 }
 
@@ -184,10 +185,10 @@ void __cdecl em34_R1_Walk(cEm34 *a1)
 // 1.1.0 FO: 0x0010FE70 | RVA: 0x00110A70 | VA: 0x00510A70 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl em34_R0_Damage(cEm34 *a1)
+void em34_R0_Damage(cEm34 *em34)
 {
-  a1->Be_flg_408 |= 8u;
-  em34_R1_dm_tbl[a1->r_no_1_FD](a1);
+  em34->Be_flg_408 |= 8u;
+  em34_R1_dm_tbl[em34->r_no_1_FD](em34);
 }
 
 //======================================================================
@@ -196,39 +197,39 @@ void __cdecl em34_R0_Damage(cEm34 *a1)
 // 1.1.0 FO: 0x0010FEA0 | RVA: 0x00110AA0 | VA: 0x00510AA0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl em34_R1_Dm_Normal(cEm34 *a1)
+void em34_R1_Dm_Normal(cEm34 *pEm)
 {
-  uint8_t type_101; // al
-  bool v2; // cc
-  _DWORD *pFile_380; // eax
-  int v4; // ecx
-  float start_seq_frame; // [esp+0h] [ebp-Ch]
+  uint8_t type2;
+  bool flag;
+  uint32_t *pFile;
+  int v4;
+  float start_seq_frame;
 
-  a1->Be_flg_408 |= 0x10u;
-  if ( a1->r_no_2_FE )
+  pEm->Be_flg_408 |= 0x10u;
+  if ( pEm->r_no_2_FE )
   {
-    if ( a1->r_no_2_FE != 1 )
+    if ( pEm->r_no_2_FE != 1 )
       return;
     goto LABEL_11;
   }
-  type_101 = a1->type_101;
+  type2 = pEm->type_101;
   start_seq_frame = 0.0;
-  if ( type_101 == 1 )
+  if ( type2 == 1 )
   {
-    pFile_380 = a1->pFile_380;
-    v4 = pFile_380[0x14];
+    pFile = pEm->pFile_380;
+    v4 = pFile[0x14];
     goto LABEL_9;
   }
-  v2 = (unsigned __int8)(type_101 - 2) <= 1u;
-  pFile_380 = a1->pFile_380;
-  if ( !v2 )
+  flag = (uint8_t)(type2 - 2) <= 1u;
+  pFile = pEm->pFile_380;
+  if ( !flag )
   {
-    v4 = pFile_380[0x11];
+    v4 = pFile[0x11];
 LABEL_9:
     MotionSetCore(
-      a1,
-      &a1->Motion_1D8,
-      (uint16_t *)((char *)pFile_380 + v4),
+      pEm,
+      &pEm->Motion_1D8,
+      (uint16_t *)((char *)pFile + v4),
       0,
       3u,
       (MOTION_FLAGS_mb)1u,
@@ -237,19 +238,19 @@ LABEL_9:
     goto LABEL_10;
   }
   MotionSetCore(
-    a1,
-    &a1->Motion_1D8,
-    (uint16_t *)((char *)pFile_380 + pFile_380[0x17]),
+    pEm,
+    &pEm->Motion_1D8,
+    (uint16_t *)((char *)pFile + pFile[0x17]),
     0,
     0,
     (MOTION_FLAGS_mb)1u,
     start_seq_frame,
     0);
 LABEL_10:
-  ++a1->r_no_2_FE;
+  ++pEm->r_no_2_FE;
 LABEL_11:
-  if ( MotionMove(a1, 0) )
-    *(_DWORD *)&a1->r_no_0_FC = 0xA000101;
+  if ( MotionMove(pEm, 0) )
+    *(uint32_t *)&pEm->r_no_0_FC = 0xA000101;
 }
 
 //======================================================================
@@ -258,10 +259,10 @@ LABEL_11:
 // 1.1.0 FO: 0x0010FF60 | RVA: 0x00110B60 | VA: 0x00510B60 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl em34_R0_Die(cEm34 *a1)
+void em34_R0_Die(cEm34 *em34)
 {
-  a1->Be_flg_408 |= 8u;
-  em34_R1_die_tbl[a1->r_no_1_FD](a1);
+  em34->Be_flg_408 |= 8u;
+  em34_R1_die_tbl[em34->r_no_1_FD](em34);
 }
 
 //======================================================================
@@ -270,88 +271,88 @@ void __cdecl em34_R0_Die(cEm34 *a1)
 // 1.1.0 FO: 0x0010FF90 | RVA: 0x00110B90 | VA: 0x00510B90 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl em34_R1_Die_Normal(cEm34 *a1)
+void em34_R1_Die_Normal(cEm34 *pEm)
 {
-  uint8_t type_101; // al
-  bool v3; // cc
-  _DWORD *pFile_380; // eax
-  int v5; // ecx
-  float start_seq_frame; // [esp+0h] [ebp-Ch]
-  float v7; // [esp+14h] [ebp+8h]
+  uint8_t type2;
+  bool flag;
+  uint32_t *pFile;
+  int v5;
+  float start_seq_frame;
+  float v7;
 
-  switch ( a1->r_no_2_FE )
+  switch ( pEm->r_no_2_FE )
   {
-    case 0u:
-      type_101 = a1->type_101;
+    case 0:
+      type2 = pEm->type_101;
       start_seq_frame = 0.0;
-      if ( type_101 == 1 )
+      if ( type2 == 1 )
       {
-        pFile_380 = a1->pFile_380;
-        v5 = pFile_380[0x14];
+        pFile = pEm->pFile_380;
+        v5 = pFile[0x14];
       }
       else
       {
-        v3 = (unsigned __int8)(type_101 - 2) <= 1u;
-        pFile_380 = a1->pFile_380;
-        if ( v3 )
+        flag = (uint8_t)(type2 - 2) <= 1u;
+        pFile = pEm->pFile_380;
+        if ( flag )
         {
           MotionSetCore(
-            a1,
-            &a1->Motion_1D8,
-            (uint16_t *)((char *)pFile_380 + pFile_380[0x17]),
+            pEm,
+            &pEm->Motion_1D8,
+            (uint16_t *)((char *)pFile + pFile[0x17]),
             0,
             0,
             (MOTION_FLAGS_mb)1u,
             start_seq_frame,
             0);
 LABEL_8:
-          ++a1->r_no_2_FE;
+          ++pEm->r_no_2_FE;
           goto LABEL_9;
         }
-        v5 = pFile_380[0x11];
+        v5 = pFile[0x11];
       }
       MotionSetCore(
-        a1,
-        &a1->Motion_1D8,
-        (uint16_t *)((char *)pFile_380 + v5),
+        pEm,
+        &pEm->Motion_1D8,
+        (uint16_t *)((char *)pFile + v5),
         0,
         3u,
         (MOTION_FLAGS_mb)1u,
         start_seq_frame,
         0);
       goto LABEL_8;
-    case 1u:
+    case 1:
 LABEL_9:
-      if ( MotionMove(a1, 0) )
+      if ( MotionMove(pEm, 0) )
       {
-        cEm::clearStatus(a1, EM_STATUS_ATTACKING);
-        cEm::clearStatus(a1, EM_STATUS_ACTIVE);
-        cEm::clearStatus(a1, EM_STATUS_DOGCK);
-        cEm::clearStatus(a1, EM_STATUS_DOGATK);
-        a1->atari_2B4.m_flag_1A &= 0xFCFFu;
-        ++a1->r_no_2_FE;
+        cEm::clearStatus(pEm, EM_STATUS_ATTACKING);
+        cEm::clearStatus(pEm, EM_STATUS_ACTIVE);
+        cEm::clearStatus(pEm, EM_STATUS_DOGCK);
+        cEm::clearStatus(pEm, EM_STATUS_DOGATK);
+        pEm->atari_2B4.m_flag_1A &= 0xFCFFu;
+        ++pEm->r_no_2_FE;
       }
       return;
-    case 2u:
-      a1->Timer_40C = 30.0;
-      a1->Timer_40C = 1.0 - pG->deltaTime_70 + 30.0;
-      ++a1->r_no_2_FE;
+    case 2:
+      pEm->Timer_40C = 30.0;
+      pEm->Timer_40C = 1.0 - pG->deltaTime_70 + 30.0;
+      ++pEm->r_no_2_FE;
       goto LABEL_12;
-    case 3u:
+    case 3:
 LABEL_12:
-      if ( a1->Timer_40C <= 0.0 )
+      if ( pEm->Timer_40C <= 0.0 )
       {
-        v7 = a1->invisible_factor_154 - pG->deltaTime_70 * 0.01999999955296516;
-        a1->invisible_factor_154 = v7;
+        v7 = pEm->invisible_factor_154 - pG->deltaTime_70 * 0.01999999955296516;
+        pEm->invisible_factor_154 = v7;
         if ( v7 < 0.0 )
         {
-          a1->be_flag_4 &= ~2u;
-          a1->invisible_factor_154 = 0.0;
+          pEm->be_flag_4 &= ~2u;
+          pEm->invisible_factor_154 = 0.0;
         }
       }
       else
       {
-        a1->Timer_40C = a1->Timer_40C - pG->deltaTime_70;
+        pEm->Timer_40C = pEm->Timer_40C - pG->deltaTime_70;
       }
       return;
     default:
@@ -364,68 +365,69 @@ LABEL_12:
 // FO: 0x00110090 | RVA: 0x00110C90 | VA: 0x00510C90 | address: VERIFIED
 // 1.1.0 FO: 0x00110150 | RVA: 0x00110D50 | VA: 0x00510D50 | code: same
 // called by: cEm34::move
+// call: void __usercall em34RouteCk(cEm34 *a1@<esi>)
 //======================================================================
-void __usercall em34RouteCk(cEm34 *a1@<esi>)
+void em34RouteCk(cEm34 *pMy)
 {
-  double v1; // st6
-  float x; // edx
-  float y; // eax
-  float z; // ecx
-  double Pl_rot_620; // st7
-  cPlayer *v6; // edx
-  uint32_t Be_flg_408; // ecx
-  float v8; // eax
-  float v9; // edx
-  double Sub_rot_628; // st7
-  float v11; // eax
-  float v12; // [esp+Ch] [ebp-4h]
-  float v13; // [esp+Ch] [ebp-4h]
+  double v1;
+  float x;
+  float y;
+  float z;
+  double Pl_rot;
+  cPlayer *player;
+  uint32_t Be_flg;
+  float Sub_pos_x;
+  float Sub_pos_y;
+  double Sub_rot;
+  float Sub_pos_z;
+  float mukuRet;
+  float v13;
 
-  if ( a1->hp_324 > 0 )
+  if ( pMy->hp_324 > 0 )
   {
-    if ( RouteCkToPos(a1, &pPL->pos_94, &a1->Pl_pos_638, 0, 0) )
-      a1->Be_flg_408 |= 1u;
-    v12 = Muku(&a1->pos_94, &a1->Pl_pos_638, a1->ang_A0.y, 3.1415927);
-    a1->Pl_dir_61C = v12;
-    v1 = v12;
-    if ( v12 < 0.0 )
+    if ( RouteCkToPos(pMy, &pPL->pos_94, &pMy->Pl_pos_638, 0, 0) )
+      pMy->Be_flg_408 |= 1u;
+    mukuRet = Muku(&pMy->pos_94, &pMy->Pl_pos_638, pMy->ang_A0.y, 3.1415927);
+    pMy->Pl_dir_61C = mukuRet;
+    v1 = mukuRet;
+    if ( mukuRet < 0.0 )
       v1 = -v1;
     v13 = v1;
-    a1->Pl_rot_620 = v13;
-    if ( !a1->r_no_0_FC )
+    pMy->Pl_rot_620 = v13;
+    if ( !pMy->r_no_0_FC )
     {
-      a1->Pl_dir_61C = 0.0;
-      a1->Pl_rot_620 = 0.0;
-      a1->l_pl_378 = 100000000.0;
+      pMy->Pl_dir_61C = 0.0;
+      pMy->Pl_rot_620 = 0.0;
+      pMy->l_pl_378 = 100000000.0;
     }
-    x = a1->Pl_pos_638.x;
-    y = a1->Pl_pos_638.y;
-    a1->Go_dir_62C = a1->Pl_dir_61C;
-    z = a1->Pl_pos_638.z;
-    Pl_rot_620 = a1->Pl_rot_620;
-    a1->Go_pos_650.x = x;
-    a1->Go_rot_630 = Pl_rot_620;
-    a1->Go_pos_650.y = y;
-    a1->Go_pos_650.z = z;
-    a1->L_go_634 = a1->l_pl_378;
-    v6 = pPL;
-    a1->Be_flg_408 &= ~4u;
-    Be_flg_408 = a1->Be_flg_408;
-    a1->pEm_65C = v6;
-    if ( (Be_flg_408 & 2) != 0 && ((Be_flg_408 & 1) == 0 || a1->l_sub_37C < (double)a1->l_pl_378) )
+    x = pMy->Pl_pos_638.x;
+    y = pMy->Pl_pos_638.y;
+    pMy->Go_dir_62C = pMy->Pl_dir_61C;
+    z = pMy->Pl_pos_638.z;
+    Pl_rot = pMy->Pl_rot_620;
+    pMy->Go_pos_650.x = x;
+    pMy->Go_rot_630 = Pl_rot;
+    pMy->Go_pos_650.y = y;
+    pMy->Go_pos_650.z = z;
+    pMy->L_go_634 = pMy->l_pl_378;
+    player = pPL;
+    pMy->Be_flg_408 &= ~4u;
+    Be_flg = pMy->Be_flg_408;
+    pMy->pEm_65C = player;
+    if ( (Be_flg & 2) != 0 && ((Be_flg & 1) == 0 || pMy->l_sub_37C < (double)pMy->l_pl_378) )
     {
-      v8 = a1->Sub_pos_644.x;
-      v9 = a1->Sub_pos_644.y;
-      a1->Go_dir_62C = a1->Sub_dir_624;
-      Sub_rot_628 = a1->Sub_rot_628;
-      a1->Go_pos_650.x = v8;
-      v11 = a1->Sub_pos_644.z;
-      a1->Go_rot_630 = Sub_rot_628;
-      a1->Go_pos_650.y = v9;
-      a1->Go_pos_650.z = v11;
-      a1->L_go_634 = a1->l_sub_37C;
-      a1->pEm_65C = pSUB;
-      a1->Be_flg_408 = Be_flg_408 | 4;
+      Sub_pos_x = pMy->Sub_pos_644.x;
+      Sub_pos_y = pMy->Sub_pos_644.y;
+      pMy->Go_dir_62C = pMy->Sub_dir_624;
+      Sub_rot = pMy->Sub_rot_628;
+      pMy->Go_pos_650.x = Sub_pos_x;
+      Sub_pos_z = pMy->Sub_pos_644.z;
+      pMy->Go_rot_630 = Sub_rot;
+      pMy->Go_pos_650.y = Sub_pos_y;
+      pMy->Go_pos_650.z = Sub_pos_z;
+      pMy->L_go_634 = pMy->l_sub_37C;
+      pMy->pEm_65C = pSUB;
+      pMy->Be_flg_408 = Be_flg | 4;
     }
   }
 }
@@ -435,36 +437,37 @@ void __usercall em34RouteCk(cEm34 *a1@<esi>)
 // FO: 0x00110280 | RVA: 0x00110E80 | VA: 0x00510E80 | address: VERIFIED
 // 1.1.0 FO: 0x00110340 | RVA: 0x00110F40 | VA: 0x00510F40 | code: same
 // called by: cEm34::move
+// call: void __usercall em34NeckMove(cEm34 *a1@<esi>)
 //======================================================================
-void __usercall em34NeckMove(cEm34 *a1@<esi>)
+void em34NeckMove(cEm34 *em34)
 {
-  cParts *PartsPtr; // eax
-  double v2; // st7
-  cParts *v3; // eax
-  float v4; // [esp+8h] [ebp-14h]
-  Vec src; // [esp+Ch] [ebp-10h] BYREF
+  cParts *PartsPtr;
+  double v2;
+  cParts *part;
+  float mukuRet;
+  Vec src;
 
-  cModel::getPartsPtr(a1, 4);
+  cModel::getPartsPtr(em34, 4);
   PartsPtr = cModel::getPartsPtr(pPL, 4);
   src.x = 0.0;
   src.y = 250.0;
   src.z = 0.0;
   PSMTXMultVec(PartsPtr->mat_C, &src, &src);
-  if ( (a1->Be_flg_408 & 0x10) != 0 )
+  if ( (em34->Be_flg_408 & 0x10) != 0 )
   {
-    v4 = Muku(&a1->pos_94, &pPL->pos_94, a1->ang_A0.y, 1.0471976);
-    v2 = a1->Neck_dir_y_660 * 0.8999999761581421 + v4 * 0.1000000014901161;
+    mukuRet = Muku(&em34->pos_94, &pPL->pos_94, em34->ang_A0.y, 1.0471976);
+    v2 = em34->Neck_dir_y_660 * 0.8999999761581421 + mukuRet * 0.1000000014901161;
   }
   else
   {
-    v2 = a1->Neck_dir_y_660 * 0.8999999761581421;
+    v2 = em34->Neck_dir_y_660 * 0.8999999761581421;
   }
-  a1->Neck_dir_y_660 = v2;
-  v3 = cModel::getPartsPtr(a1, 3);
-  v3->flags_1C0 |= 0x40000000u;
-  v3->unionStart_128.x = 0.0;
-  v3->unionStart_128.y = a1->Neck_dir_y_660;
-  v3->unionStart_128.z = 0.0;
+  em34->Neck_dir_y_660 = v2;
+  part = cModel::getPartsPtr(em34, 3);
+  part->flags_1C0 |= 0x40000000u;
+  part->unionStart_128.x = 0.0;
+  part->unionStart_128.y = em34->Neck_dir_y_660;
+  part->unionStart_128.z = 0.0;
 }
 
 //======================================================================
@@ -472,32 +475,33 @@ void __usercall em34NeckMove(cEm34 *a1@<esi>)
 // FO: 0x001103B0 | RVA: 0x00110FB0 | VA: 0x00510FB0 | address: VERIFIED
 // 1.1.0 FO: 0x00110470 | RVA: 0x00111070 | VA: 0x00511070 | code: same
 // called by: em34_R1_Atk
+// call: int __usercall em34AtkCk@<eax>(int a1@<eax>, cEm34 *a2@<edi>, int a3)
 //======================================================================
-int __usercall em34AtkCk@<eax>(int a1@<eax>, cEm34 *a2@<edi>, int a3)
+int em34AtkCk(int a1, cEm34 *pEm, int idx2)
 {
-  cParts *PartsPtr; // eax
-  Vec *p_world_70; // ebx
-  int v7; // eax
-  char v8; // [esp+10h] [ebp-4h]
+  cParts *PartsPtr;
+  Vec *p_world;
+  int emAtkHitCkRet;
+  char v8;
 
-  if ( a2->Atk_ck_730 )
+  if ( pEm->Atk_ck_730 )
     return 0;
-  PartsPtr = cModel::getPartsPtr(a2, a3);
-  p_world_70 = &PartsPtr->world_70;
-  v7 = EmAtkHitCk(&stru_7F6FD8[a1], &PartsPtr->world_70, &PartsPtr->world_old_7C, 0);
-  v8 = v7;
-  if ( !v7 )
+  PartsPtr = cModel::getPartsPtr(pEm, idx2);
+  p_world = &PartsPtr->world_70;
+  emAtkHitCkRet = EmAtkHitCk(&stru_7F6FD8[a1], &PartsPtr->world_70, &PartsPtr->world_old_7C, 0);
+  v8 = emAtkHitCkRet;
+  if ( !emAtkHitCkRet )
     return 0;
-  if ( (v7 & 1) != 0 )
+  if ( (emAtkHitCkRet & 1) != 0 )
   {
-    EmPlBloodSet(a2, p_world_70, 1u, 0xFFu, 0xFFu);
-    LOBYTE(v7) = v8;
-    a2->Atk_ck_730 = 1;
+    EmPlBloodSet(pEm, p_world, 1u, 0xFFu, 0xFFu);
+    LOBYTE(emAtkHitCkRet) = v8;
+    pEm->Atk_ck_730 = 1;
   }
-  if ( (v7 & 2) != 0 )
+  if ( (emAtkHitCkRet & 2) != 0 )
   {
-    EmSubBloodSet(a2, p_world_70, 1u, 0xFFu, 0xFFu);
-    a2->Atk_ck_730 = 1;
+    EmSubBloodSet(pEm, p_world, 1u, 0xFFu, 0xFFu);
+    pEm->Atk_ck_730 = 1;
   }
   QuakeExec(0, 0, 5, 22.0, 2u);
   VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 7u, 1u);
@@ -509,10 +513,11 @@ int __usercall em34AtkCk@<eax>(int a1@<eax>, cEm34 *a2@<edi>, int a3)
 // FO: 0x001104C0 | RVA: 0x001110C0 | VA: 0x005110C0 | address: VERIFIED
 // 1.1.0 FO: 0x00110580 | RVA: 0x00111180 | VA: 0x00511180 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEm34::move(cEm34 *this)
+void cEm34::move(cEm34 *this)
 {
-  uint8_t type_101; // al
+  uint8_t type2;
 
   if ( this->r_no_0_FC )
     em34DmCk(this);
@@ -530,13 +535,13 @@ void __thiscall cEm34::move(cEm34 *this)
     EmAtCheck(this);
     cAtariInfo::move(&this->atari_2B4);
     cSatMgr::check(&SatMgr, this, 0);
-    type_101 = this->type_101;
-    if ( type_101 == 1 )
+    type2 = this->type_101;
+    if ( type2 == 1 )
     {
       Em37HairMove(this, &this->Cloth1_664, 1);
       Em37CoatMove(this, &this->Cloth2_6C4, 1);
     }
-    else if ( (unsigned __int8)(type_101 - 2) > 1u )
+    else if ( (uint8_t)(type2 - 2) > 1u )
     {
       Em34ClothMove2(this, &this->Cloth2_6C4, 1);
       Em34ClothMove1(this, &this->Cloth1_664, 1);
@@ -555,129 +560,129 @@ void __thiscall cEm34::move(cEm34 *this)
 // 1.1.0 FO: 0x001106B0 | RVA: 0x001112B0 | VA: 0x005112B0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl em34_R0_Init(cEm34 *pEm)
+void em34_R0_Init(cEm34 *pEm)
 {
-  _DWORD *v1; // eax
-  cModelInfo *v2; // eax
-  cModelInfo *v3; // edi
-  cModelInfo *v4; // eax
-  cModelInfo *v5; // edi
-  cModelInfo *v6; // eax
-  cModelInfo *v7; // edi
-  _DWORD *pFile_380; // eax
-  int v9; // ecx
-  cModelInfo *v10; // eax
-  cModelInfo *v11; // eax
-  uint8_t type_101; // al
-  double v13; // st7
-  _DWORD *v14; // eax
-  uint8_t v15; // al
-  bool v16; // cc
-  _DWORD *v17; // eax
-  int v18; // ecx
-  float rs; // [esp+Ch] [ebp-40h]
-  float ro; // [esp+10h] [ebp-3Ch]
-  float ra; // [esp+14h] [ebp-38h]
-  float h; // [esp+18h] [ebp-34h]
-  Vec a4; // [esp+30h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+3Ch] [ebp-10h] BYREF
+  uint32_t *pFile;
+  cModelInfo *modelInfo;
+  cModelInfo *modelInfo2;
+  cModelInfo *modelInfo3;
+  cModelInfo *modelInfo4;
+  cModelInfo *modelInfo5;
+  cModelInfo *modelInfo6;
+  uint32_t *pFile2;
+  int v9;
+  cModelInfo *modelInfo7;
+  cModelInfo *modelInfo8;
+  uint8_t type2;
+  double v13;
+  uint32_t *pFile3;
+  uint8_t type3;
+  bool flag;
+  uint32_t *pFile4;
+  int v18;
+  float rs;
+  float ro;
+  float ra;
+  float h;
+  Vec vec2;
+  Vec vec3;
 
   if ( pEm->type_101 == 1 )
   {
     if ( !cModel::modelInit(
             pEm,
-            (cModelData *)((char *)pEm->pFile_380 + *((_DWORD *)pEm->pFile_380 + 9)),
-            (uint32_t)pEm->pFile_380 + *((_DWORD *)pEm->pFile_380 + 0xB)) )
+            (cModelData *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 9)),
+            (uint32_t)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0xB)) )
     {
       cLog::err_nullsubver(0, 0, "em37() ModelInit failed.");
       goto LABEL_6;
     }
-    v11 = cModInfoMgr::create(
+    modelInfo8 = cModInfoMgr::create(
             &ModInfoMgr,
-            (cModelData *)((char *)pEm->pFile_380 + *((_DWORD *)pEm->pFile_380 + 0xA)),
-            (uint32_t)pEm->pFile_380 + *((_DWORD *)pEm->pFile_380 + 0xB));
-    if ( v11 )
-      cModel::addModel(pEm, v11);
+            (cModelData *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0xA)),
+            (uint32_t)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0xB));
+    if ( modelInfo8 )
+      cModel::addModel(pEm, modelInfo8);
     goto LABEL_25;
   }
   if ( pEm->type_101 == 2 )
   {
     if ( !cModel::modelInit(
             pEm,
-            (cModelData *)((char *)pEm->pFile_380 + *((_DWORD *)pEm->pFile_380 + 0xC)),
-            (uint32_t)pEm->pFile_380 + *((_DWORD *)pEm->pFile_380 + 0xE)) )
+            (cModelData *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0xC)),
+            (uint32_t)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0xE)) )
       goto LABEL_14;
-    pFile_380 = pEm->pFile_380;
-    v9 = pFile_380[0xE];
+    pFile2 = pEm->pFile_380;
+    v9 = pFile2[0xE];
     goto LABEL_18;
   }
-  v1 = pEm->pFile_380;
+  pFile = pEm->pFile_380;
   if ( pEm->type_101 == 3 )
   {
-    if ( !cModel::modelInit(pEm, (cModelData *)((char *)v1 + v1[0xC]), (uint32_t)v1 + v1[0xF]) )
+    if ( !cModel::modelInit(pEm, (cModelData *)((char *)pFile + pFile[0xC]), (uint32_t)pFile + pFile[0xF]) )
     {
 LABEL_14:
       cLog::err_nullsubver(0, 0, "em33() ModelInit failed.");
       goto LABEL_6;
     }
-    pFile_380 = pEm->pFile_380;
-    v9 = pFile_380[0xF];
+    pFile2 = pEm->pFile_380;
+    v9 = pFile2[0xF];
 LABEL_18:
-    v10 = cModInfoMgr::create(
+    modelInfo7 = cModInfoMgr::create(
             &ModInfoMgr,
-            (cModelData *)((char *)pFile_380 + pFile_380[0xD]),
-            (uint32_t)pFile_380 + v9);
-    if ( v10 )
-      cModel::addModel(pEm, v10);
+            (cModelData *)((char *)pFile2 + pFile2[0xD]),
+            (uint32_t)pFile2 + v9);
+    if ( modelInfo7 )
+      cModel::addModel(pEm, modelInfo7);
     pEm->be_flag_4 |= 0x1000000u;
     goto LABEL_25;
   }
-  if ( !cModel::modelInit(pEm, (cModelData *)((char *)v1 + v1[4]), (uint32_t)v1 + v1[8]) )
+  if ( !cModel::modelInit(pEm, (cModelData *)((char *)pFile + pFile[4]), (uint32_t)pFile + pFile[8]) )
   {
     cLog::err_nullsubver(0, 0, "em34() ModelInit failed.");
 LABEL_6:
     pEm->r_no_0_FC = 0xFF;
     return;
   }
-  v2 = cModInfoMgr::create(
+  modelInfo = cModInfoMgr::create(
          &ModInfoMgr,
-         (cModelData *)((char *)pEm->pFile_380 + *((_DWORD *)pEm->pFile_380 + 5)),
-         (uint32_t)pEm->pFile_380 + *((_DWORD *)pEm->pFile_380 + 8));
-  v3 = v2;
-  if ( v2 )
+         (cModelData *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 5)),
+         (uint32_t)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 8));
+  modelInfo2 = modelInfo;
+  if ( modelInfo )
   {
-    cModel::addModel(pEm, v2);
-    pEm->pShoulder_724 = v3;
+    cModel::addModel(pEm, modelInfo);
+    pEm->pShoulder_724 = modelInfo2;
   }
-  v4 = cModInfoMgr::create(
+  modelInfo3 = cModInfoMgr::create(
          &ModInfoMgr,
-         (cModelData *)((char *)pEm->pFile_380 + *((_DWORD *)pEm->pFile_380 + 6)),
-         (uint32_t)pEm->pFile_380 + *((_DWORD *)pEm->pFile_380 + 8));
-  v5 = v4;
-  if ( v4 )
+         (cModelData *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 6)),
+         (uint32_t)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 8));
+  modelInfo4 = modelInfo3;
+  if ( modelInfo3 )
   {
-    cModel::addModel(pEm, v4);
-    pEm->pHead_728 = v5;
+    cModel::addModel(pEm, modelInfo3);
+    pEm->pHead_728 = modelInfo4;
   }
-  v6 = cModInfoMgr::create(
+  modelInfo5 = cModInfoMgr::create(
          &ModInfoMgr,
-         (cModelData *)((char *)pEm->pFile_380 + *((_DWORD *)pEm->pFile_380 + 7)),
-         (uint32_t)pEm->pFile_380 + *((_DWORD *)pEm->pFile_380 + 8));
-  v7 = v6;
-  if ( v6 )
+         (cModelData *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 7)),
+         (uint32_t)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 8));
+  modelInfo6 = modelInfo5;
+  if ( modelInfo5 )
   {
-    cModel::addModel(pEm, v6);
-    pEm->pHand_72C = v7;
+    cModel::addModel(pEm, modelInfo5);
+    pEm->pHand_72C = modelInfo6;
   }
 LABEL_25:
-  type_101 = pEm->type_101;
+  type2 = pEm->type_101;
   pEm->pFsdTbl_308 = &Em10_fs_tbl;
-  if ( type_101 == 1 )
+  if ( type2 == 1 )
   {
     Em37HairSet(pEm, &pEm->Cloth1_664);
     Em37CoatSet(pEm, &pEm->Cloth2_6C4);
   }
-  else if ( (unsigned __int8)(type_101 - 2) > 1u )
+  else if ( (uint8_t)(type2 - 2) > 1u )
   {
     Em34ClothSet2(pEm, &pEm->Cloth2_6C4);
     Em34ClothSet1(pEm, &pEm->Cloth1_664);
@@ -687,13 +692,13 @@ LABEL_25:
     Em33ClothSet(pEm, &pEm->Cloth1_664, 0);
     Em33ClothSet2(pEm, &pEm->Cloth2_6C4, 0);
   }
-  a4.x = 0.0;
-  a4.y = 0.0;
-  a4.z = 0.0;
-  a5.x = 10000.0;
-  a5.y = 10000.0;
-  a5.z = 10000.0;
-  cLightInfo::init2(&pEm->LightInfo_164, 0, 1, &a4, &a5, 2u);
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
+  vec3.x = 10000.0;
+  vec3.y = 10000.0;
+  vec3.z = 10000.0;
+  cLightInfo::init2(&pEm->LightInfo_164, 0, 1, &vec2, &vec3, 2u);
   if ( pEm->type_101 == 1 )
   {
     h = 1000.0;
@@ -715,7 +720,7 @@ LABEL_25:
   YarareAdd(pEm, pEm->YarareTbl_414, 0.0, 0.0, 0.0, 200.0, 100.0, 5, 1u);
   YarareAdd(pEm, &pEm->YarareTbl_414[1], 0.0, -100.0, 0.0, 200.0, 200.0, 0x14, 1u);
   YarareAdd(pEm, &pEm->YarareTbl_414[2], 0.0, -100.0, 0.0, 200.0, 200.0, 0x18, 1u);
-  v14 = pEm->pFile_380;
+  pFile3 = pEm->pFile_380;
   pEm->target_offset0_388.x = 0.0;
   pEm->target_offset0_388.y = 0.0;
   pEm->target_offset0_388.z = 0.0;
@@ -724,26 +729,26 @@ LABEL_25:
   pEm->target_parts1_404 = 2;
   pEm->target_offset1_3F8.y = 0.0;
   pEm->target_offset1_3F8.z = 0.0;
-  EspDataLoad((uint32_t)v14 + v14[0x10], 0x2Bu, ESP_DATALOAD_MULTI_OK);
+  EspDataLoad((uint32_t)pFile3 + pFile3[0x10], 0x2Bu, ESP_DATALOAD_MULTI_OK);
   pEm->Neck_dir_y_660 = 0.0;
   pEm->Be_flg_408 = 0;
-  v15 = pEm->type_101;
-  *(_DWORD *)&pEm->r_no_0_FC = 1;
-  if ( v15 == 1 )
+  type3 = pEm->type_101;
+  *(uint32_t *)&pEm->r_no_0_FC = 1;
+  if ( type3 == 1 )
   {
-    v17 = pEm->pFile_380;
-    v18 = v17[0x14];
+    pFile4 = pEm->pFile_380;
+    v18 = pFile4[0x14];
   }
   else
   {
-    v16 = (unsigned __int8)(v15 - 2) <= 1u;
-    v17 = pEm->pFile_380;
-    if ( v16 )
-      v18 = v17[0x17];
+    flag = (uint8_t)(type3 - 2) <= 1u;
+    pFile4 = pEm->pFile_380;
+    if ( flag )
+      v18 = pFile4[0x17];
     else
-      v18 = v17[0x11];
+      v18 = pFile4[0x11];
   }
-  MotionSetCore(pEm, &pEm->Motion_1D8, (uint16_t *)((char *)v17 + v18), 0, 0, (MOTION_FLAGS_mb)5u, 0.0, 0);
+  MotionSetCore(pEm, &pEm->Motion_1D8, (uint16_t *)((char *)pFile4 + v18), 0, 0, (MOTION_FLAGS_mb)5u, 0.0, 0);
   MotionMove(pEm, 0);
   em34_R1_move_tbl[pEm->r_no_1_FD](pEm);
 }
@@ -754,60 +759,60 @@ LABEL_25:
 // 1.1.0 FO: 0x00110C90 | RVA: 0x00111890 | VA: 0x00511890 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl em34_R1_Atk(cEm34 *a1)
+void em34_R1_Atk(cEm34 *pEm)
 {
-  uint8_t type_101; // al
-  bool v3; // cc
-  _DWORD *pFile_380; // eax
-  int v5; // ecx
-  float a3; // [esp+0h] [ebp-10h]
-  float v7; // [esp+18h] [ebp+8h]
+  uint8_t type2;
+  bool flag;
+  uint32_t *pFile;
+  int v5;
+  float start_seq_frame;
+  float v7;
 
-  a1->Be_flg_408 |= 0x10u;
-  if ( a1->r_no_2_FE )
+  pEm->Be_flg_408 |= 0x10u;
+  if ( pEm->r_no_2_FE )
   {
-    if ( a1->r_no_2_FE != 1 )
+    if ( pEm->r_no_2_FE != 1 )
       return;
   }
   else
   {
-    type_101 = a1->type_101;
-    a3 = 0.0;
-    if ( type_101 == 1 )
+    type2 = pEm->type_101;
+    start_seq_frame = 0.0;
+    if ( type2 == 1 )
     {
       MotionSetCore(
-        a1,
-        &a1->Motion_1D8,
-        (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x15)),
-        (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x16)),
+        pEm,
+        &pEm->Motion_1D8,
+        (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x15)),
+        (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x16)),
         0xAu,
         (MOTION_FLAGS_mb)1u,
-        a3,
+        start_seq_frame,
         0);
     }
     else
     {
-      v3 = (unsigned __int8)(type_101 - 2) <= 1u;
-      pFile_380 = a1->pFile_380;
-      if ( v3 )
-        v5 = pFile_380[0x17];
+      flag = (uint8_t)(type2 - 2) <= 1u;
+      pFile = pEm->pFile_380;
+      if ( flag )
+        v5 = pFile[0x17];
       else
-        v5 = pFile_380[0x11];
-      MotionSetCore(a1, &a1->Motion_1D8, (uint16_t *)((char *)pFile_380 + v5), 0, 0xAu, (MOTION_FLAGS_mb)5u, a3, 0);
+        v5 = pFile[0x11];
+      MotionSetCore(pEm, &pEm->Motion_1D8, (uint16_t *)((char *)pFile + v5), 0, 0xAu, (MOTION_FLAGS_mb)5u, start_seq_frame, 0);
     }
-    a1->Atk_ck_730 = 0;
-    ++a1->r_no_2_FE;
+    pEm->Atk_ck_730 = 0;
+    ++pEm->r_no_2_FE;
   }
-  v7 = Muku(&a1->pos_94, &a1->Go_pos_650, a1->ang_A0.y, 0.098174773) + a1->ang_A0.y;
-  a1->ang_A0.y = v7;
-  a1->ang_A0.y = LIMIT_ANGLE(v7);
-  if ( MotionMove(a1, 0) )
+  v7 = Muku(&pEm->pos_94, &pEm->Go_pos_650, pEm->ang_A0.y, 0.098174773) + pEm->ang_A0.y;
+  pEm->ang_A0.y = v7;
+  pEm->ang_A0.y = LIMIT_ANGLE(v7);
+  if ( MotionMove(pEm, 0) )
   {
-    *(_DWORD *)&a1->r_no_0_FC = 1;
+    *(uint32_t *)&pEm->r_no_0_FC = 1;
   }
-  else if ( (a1->Motion_1D8.Seq_old_B0.data & 0x1000000) != 0 )
+  else if ( (pEm->Motion_1D8.Seq_old_B0.data & 0x1000000) != 0 )
   {
-    em34AtkCk(0, a1, 0xA);
+    em34AtkCk(0, pEm, 0xA);
   }
 }
 
@@ -816,8 +821,9 @@ void __cdecl em34_R1_Atk(cEm34 *a1)
 // FO: 0x00110D30 | RVA: 0x00111930 | VA: 0x00511930 | address: VERIFIED
 // 1.1.0 FO: 0x00110DF0 | RVA: 0x001119F0 | VA: 0x005119F0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEm34 *__thiscall cEm34::cEm34(cEm34 *this)
+cEm34 *cEm34::cEm34(cEm34 *this)
 {
   cEm::cEm(this);
   this->__vftable = &cEm34::`vftable';
@@ -830,8 +836,9 @@ cEm34 *__thiscall cEm34::cEm34(cEm34 *this)
 // 1.1.0 FO: 0x00110E10 | RVA: 0x00111A10 | VA: 0x00511A10 | code: same
 // GameCube name: cEm34::~cEm34
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEm34::cEm34_dtor_0(cEm34 *this)
+void cEm34::cEm34_dtor_0(cEm34 *this)
 {
   this->be_flag_4 &= 0xFFFFF9FE;
   this->__vftable = (cEm_vtbl *)&cUnit::`vftable';
@@ -843,8 +850,9 @@ void __thiscall cEm34::cEm34_dtor_0(cEm34 *this)
 // 1.1.0 FO: 0x00110E30 | RVA: 0x00111A30 | VA: 0x00511A30 | code: same
 // GameCube name: cEm34::~cEm34
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEm34 *__thiscall cEm34::cEm34_dtor(cEm34 *this, int a2)
+cEm34 *cEm34::cEm34_dtor(cEm34 *this, int a2)
 {
   this->be_flag_4 &= 0xFFFFF9FE;
   this->__vftable = (cEm_vtbl *)&cUnit::`vftable';
@@ -856,14 +864,15 @@ cEm34 *__thiscall cEm34::cEm34_dtor(cEm34 *this, int a2)
 // FO: 0x00110D90 | RVA: 0x00111990 | VA: 0x00511990 | address: VERIFIED
 // 1.1.0 FO: 0x00110E50 | RVA: 0x00111A50 | VA: 0x00511A50 | code: same
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-cEm34 *__stdcall cEm34::cEm34_0(cEm34 *a1)
+cEm34 *cEm34::cEm34_0(cEm34 *em34)
 {
-  if ( !a1 )
+  if ( !em34 )
     return 0;
-  cEm::cEm(a1);
-  a1->__vftable = &cEm34::`vftable';
-  return a1;
+  cEm::cEm(em34);
+  em34->__vftable = &cEm34::`vftable';
+  return em34;
 }
 
 //======================================================================
@@ -872,14 +881,14 @@ cEm34 *__stdcall cEm34::cEm34_0(cEm34 *a1)
 // 1.1.0 FO: 0x00110E80 | RVA: 0x00111A80 | VA: 0x00511A80 | code: same
 // address taken by: prologEm34
 //======================================================================
-cEm34 *__cdecl Em34Init(cEm34 *a1)
+cEm34 *Em34Init(cEm34 *em34)
 {
-  cEm34 *result; // eax
+  cEm34 *result;
 
-  if ( a1 )
+  if ( em34 )
   {
-    result = (cEm34 *)cEm::cEm(a1);
-    a1->__vftable = &cEm34::`vftable';
+    result = (cEm34 *)cEm::cEm(em34);
+    em34->__vftable = &cEm34::`vftable';
   }
   return result;
 }
@@ -906,6 +915,4 @@ void dynInit_flt_85022C_plusPi_6FC370()
 {
   flt_85022C = flt_7F6FEC + 3.141592741012573;
 }
-// 7F6FEC: using guessed type float flt_7F6FEC;
-// 85022C: using guessed type float flt_85022C;
 

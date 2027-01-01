@@ -13,10 +13,10 @@ R51D_WORK_mb *g_R51d_work; // EXE VA 0x00C78690 (1.1.0: 0x00C7BF10) LIKELY
 // 1.1.0 FO: 0x003C8420 | RVA: 0x003C9020 | VA: 0x007C9020 | code: same
 // address taken by: prologSt5
 //======================================================================
-void __cdecl R51dMain()
+void R51dMain()
 {
-  float z; // eax
-  Vec newPos; // [esp+0h] [ebp-10h] BYREF
+  float z;
+  Vec newPos;
 
   if ( pPL->pos_94.x >= -3200.0
     && pPL->pos_94.x <= -450.0
@@ -40,16 +40,16 @@ void __cdecl R51dMain()
 // 1.1.0 FO: 0x003C8530 | RVA: 0x003C9130 | VA: 0x007C9130 | code: same
 // address taken by: R51d_endEvent_3C8200
 //======================================================================
-void __cdecl R51dEventS00_0_mb()
+void R51dEventS00_0_mb()
 {
-  cEm *Ptr; // eax
-  cEm *v1; // eax
-  cEm *v2; // eax
-  cEm *v3; // eax
-  cEm *v4; // eax
-  cEm *v5; // eax
-  Vec ang; // [esp+Ch] [ebp-1Ch] BYREF
-  Vec pos; // [esp+18h] [ebp-10h] BYREF
+  cEm *Ptr;
+  cEm *em;
+  cEm *em2;
+  cEm *em3;
+  cEm *em4;
+  cEm *em5;
+  Vec ang;
+  Vec pos;
 
   SceSleep(1u);
   SndRoomStrStart(1u, 0, 1);
@@ -58,10 +58,10 @@ void __cdecl R51dEventS00_0_mb()
     Ptr = cEmWrap::getPtr(&g_R51d_work->EmWrap_0);
     if ( Ptr )
     {
-      v1 = Ptr + 1;
-      if ( v1 )
+      em = Ptr + 1;
+      if ( em )
       {
-        if ( LOBYTE(v1[1].r_scale_B8.x) == 1 )
+        if ( LOBYTE(em[1].r_scale_B8.x) == 1 )
           break;
       }
     }
@@ -69,23 +69,23 @@ void __cdecl R51dEventS00_0_mb()
   }
   SceEventStart(1);
   cEmWrap::setNoSuspend(&g_R51d_work->EmWrap_0, 1u);
-  v2 = cEmWrap::getPtr(&g_R51d_work->EmWrap_0);
-  if ( v2 )
+  em2 = cEmWrap::getPtr(&g_R51d_work->EmWrap_0);
+  if ( em2 )
   {
-    v3 = v2 + 1;
-    if ( v3 )
-      BYTE1(v3[1].r_scale_B8.x) = 1;
+    em3 = em2 + 1;
+    if ( em3 )
+      BYTE1(em3[1].r_scale_B8.x) = 1;
   }
   SndRoomStrStop(2);
   while ( 1 )
   {
-    v4 = cEmWrap::getPtr(&g_R51d_work->EmWrap_0);
-    if ( v4 )
+    em4 = cEmWrap::getPtr(&g_R51d_work->EmWrap_0);
+    if ( em4 )
     {
-      v5 = v4 + 1;
-      if ( v5 )
+      em5 = em4 + 1;
+      if ( em5 )
       {
-        if ( BYTE2(v5->pos_old_110.y) )
+        if ( BYTE2(em5->pos_old_110.y) )
           break;
       }
     }
@@ -112,7 +112,7 @@ void __cdecl R51dEventS00_0_mb()
 // 1.1.0 FO: 0x003C86F0 | RVA: 0x003C92F0 | VA: 0x007C92F0 | code: same
 // address taken by: R51dInit
 //======================================================================
-void __cdecl Evt_R329S00_Func_R51D(Event *pEvent)
+void Evt_R329S00_Func_R51D(Event *pEvent)
 {
   if ( pEvent->FuncType_F0 == 3 )
     pG->Flags_ROOM_0_174[0] |= 0x80000000;
@@ -127,15 +127,15 @@ void __cdecl Evt_R329S00_Func_R51D(Event *pEvent)
 //======================================================================
 void R51d_endEvent_3C8200()
 {
-  R51D_WORK_mb *v0; // ecx
-  cEm *Ptr; // eax
+  R51D_WORK_mb *r51dWork;
+  cEm *Ptr;
 
   pPL->setNoSuspend(pPL, 0);
   cModel::setPos(pPL, &g_R51d_work->PlayerPos_C);
   cModel::setAng(pPL, &g_R51d_work->PlayerAng_18);
-  v0 = g_R51d_work;
+  r51dWork = g_R51d_work;
   pPL->atari_2B4.m_flag_1A |= 0x300u;
-  cEmWrap::setNoSuspend(&v0->EmWrap_0, 0);
+  cEmWrap::setNoSuspend(&r51dWork->EmWrap_0, 0);
   cEmWrap::setPos(&g_R51d_work->EmWrap_0, &g_R51d_work->EmPos_24);
   cEmWrap::setAng(&g_R51d_work->EmWrap_0, &g_R51d_work->EmAng_30);
   Ptr = cEmWrap::getPtr(&g_R51d_work->EmWrap_0);
@@ -156,7 +156,7 @@ void R51d_endEvent_3C8200()
 // name: LIKELY (was unnamed in the original listing)
 // address taken by: R51dEventS00_mb
 //======================================================================
-void __cdecl R51d_eventCleanup_3C82F0()
+void R51d_eventCleanup_3C82F0()
 {
   pG->Flags_STATUS_3_5028[0] &= ~STA_SCREEN_STOP_RESERVE;
   R51d_endEvent_3C8200();
@@ -168,26 +168,26 @@ void __cdecl R51d_eventCleanup_3C82F0()
 // 1.1.0 FO: 0x003C8830 | RVA: 0x003C9430 | VA: 0x007C9430 | code: same
 // address taken by: R51dInit
 //======================================================================
-void __cdecl R51dEventS00_mb()
+void R51dEventS00_mb()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  R51D_WORK_mb *v1; // ecx
-  R51D_WORK_mb *v2; // ecx
-  cEm *Ptr; // eax
-  Vec newAng; // [esp+10h] [ebp-1Ch] BYREF
-  Vec newPos; // [esp+1Ch] [ebp-10h] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  R51D_WORK_mb *r51dWork;
+  R51D_WORK_mb *r51dWork2;
+  cEm *Ptr;
+  Vec newAng;
+  Vec newPos;
 
   SeAtSetOnOff(1u, 0);
   SceSleep(1u);
   EmSetSub(0, 0, 0, &g_R51d_work->EmWrap_0);
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-  v1 = g_R51d_work;
+  r51dWork = g_R51d_work;
   RoomSavePtr->save_flg_4[0] |= 0x80000000;
-  cEmWrap::getPos(&v1->EmWrap_0, &v1->EmPos_24);
+  cEmWrap::getPos(&r51dWork->EmWrap_0, &r51dWork->EmPos_24);
   cEmWrap::getAng(&g_R51d_work->EmWrap_0, &g_R51d_work->EmAng_30);
-  v2 = g_R51d_work;
+  r51dWork2 = g_R51d_work;
   g_R51d_work->PlayerPos_C = pPL->pos_94;
-  v2->PlayerAng_18 = pPL->ang_A0;
+  r51dWork2->PlayerAng_18 = pPL->ang_A0;
   if ( (pG->Flags_SYSTEM_0_54 & SYS_START_EVT_SKIP) == 0 )
     EventMgr::EvtReadExec(&EvtMgr, "event/evd/a329s00.evd", 0, 0);
   SeAtSetOnOff(1u, 1u);
@@ -239,9 +239,9 @@ void __cdecl R51dEventS00_mb()
 // 1.1.0 FO: 0x003C8B50 | RVA: 0x003C9750 | VA: 0x007C9750 | code: same
 // address taken by: prologSt5
 //======================================================================
-void __cdecl R51dInit()
+void R51dInit()
 {
-  uint8_t EmIdFromList; // al
+  uint8_t EmIdFromList;
 
   g_R51d_work = (R51D_WORK_mb *)mem_calloc(0x3Cu, 0, 0, 1, 0xDu);
   EventMgr::SetFunc(&EvtMgr, "evt_r329s00_func", Evt_R329S00_Func_R51D);

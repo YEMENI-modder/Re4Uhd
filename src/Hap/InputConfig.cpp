@@ -12,23 +12,24 @@ void *Block130; // idb | EXE VA 0x00C63460 (1.1.0: 0x00C66CE0) LIKELY
 // FO: 0x0029A930 | RVA: 0x0029B530 | VA: 0x0069B530 | address: VERIFIED
 // 1.1.0 FO: 0x0029ABB0 | RVA: 0x0029B7B0 | VA: 0x0069B7B0 | code: same
 // called by: ConfigInputINIWrite
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall std::ofstream::ofstream(_DWORD *this, int a2)
+uint32_t *std::ofstream::ofstream(uint32_t *this, int a2)
 {
-  int v3; // edx
+  int v3;
 
   if ( a2 )
   {
     *this = &std::fstream::`vbtable'{for `std::ostream'};
     *(this + 0x18) = &std::ios::`vftable';
   }
-  *(_DWORD *)((char *)this + *(_DWORD *)(*this + 4)) = &std::ostream::`vftable';
-  std::ios::init((struct std::ios_base *)((char *)this + *(_DWORD *)(*this + 4)), (int)(this + 1), 0);
-  *(_DWORD *)((char *)this + *(_DWORD *)(*this + 4)) = &std::ofstream::`vftable';
+  *(uint32_t *)((char *)this + *(uint32_t *)(*this + 4)) = &std::ostream::`vftable';
+  std::ios::init((struct std::ios_base *)((char *)this + *(uint32_t *)(*this + 4)), (int)(this + 1), 0);
+  *(uint32_t *)((char *)this + *(uint32_t *)(*this + 4)) = &std::ofstream::`vftable';
   std::streambuf::streambuf(this + 1);
   *(this + 5) = this + 3;
-  *((_BYTE *)this + 0x54) = 0;
-  *((_BYTE *)this + 0x4D) = 0;
+  *((uint8_t *)this + 0x54) = 0;
+  *((uint8_t *)this + 0x4D) = 0;
   *(this + 1) = &std::filebuf::`vftable';
   *(this + 9) = this + 7;
   *(this + 0xA) = this + 8;
@@ -36,60 +37,53 @@ _DWORD *__thiscall std::ofstream::ofstream(_DWORD *this, int a2)
   *(this + 0xD) = this + 0xB;
   *(this + 0xE) = this + 0xC;
   *(this + 4) = 0;
-  *(_DWORD *)*(this + 0xA) = 0;
-  *(_DWORD *)*(this + 0xE) = 0;
-  *(_DWORD *)*(this + 5) = 0;
-  *(_DWORD *)*(this + 9) = 0;
-  *(_DWORD *)*(this + 0xD) = 0;
+  *(uint32_t *)*(this + 0xA) = 0;
+  *(uint32_t *)*(this + 0xE) = 0;
+  *(uint32_t *)*(this + 5) = 0;
+  *(uint32_t *)*(this + 9) = 0;
+  *(uint32_t *)*(this + 0xD) = 0;
   *(this + 0x16) = 0;
   v3 = `std::filebuf::_Init'::`2'::_Stinit;
   *(this + 0x12) = 0;
   *(this + 0x14) = v3;
   return this;
 }
-// 70F240: using guessed type void *std::ios::`vftable';
-// 70F39C: using guessed type void *std::filebuf::`vftable';
-// 71EEA4: using guessed type void *std::ostream::`vftable';
-// 720418: using guessed type void *std::ofstream::`vftable';
-// 85014C: using guessed type int `std::filebuf::_Init'::`2'::_Stinit;
 
 //======================================================================
 // std::ofstream::~ofstream
 // FO: 0x0029AA20 | RVA: 0x0029B620 | VA: 0x0069B620 | address: VERIFIED
 // 1.1.0 FO: 0x0029ACA0 | RVA: 0x0029B8A0 | VA: 0x0069B8A0 | code: same
 // called by: ConfigInputINIWrite, call_std_ios_base__Ios_base_dtor_29C340, std::ofstream::`vector deleting destructor'
+// call: __thiscall
 //======================================================================
-int __thiscall std::ofstream::~ofstream<char,std::char_traits<char>>(_DWORD *this)
+int std::ofstream::~ofstream<char,std::char_traits<char>>(uint32_t *this)
 {
-  bool v2; // zf
-  _DWORD *v3; // ecx
-  int v4; // eax
-  int result; // eax
+  bool flag;
+  uint32_t *v3;
+  int v4;
+  int result;
 
-  *(_DWORD *)((char *)this + *(_DWORD *)(*(this + 0xFFFFFFE8) + 4) - 0x60) = &std::ofstream::`vftable';
-  v2 = *(this + 0xFFFFFFFE) == 0;
+  *(uint32_t *)((char *)this + *(uint32_t *)(*(this + 0xFFFFFFE8) + 4) - 0x60) = &std::ofstream::`vftable';
+  flag = *(this + 0xFFFFFFFE) == 0;
   *(this + 0xFFFFFFE9) = &std::filebuf::`vftable';
-  if ( !v2 )
+  if ( !flag )
   {
-    v3 = (_DWORD *)*(this + 0xFFFFFFED);
-    if ( (_DWORD *)*v3 == this + 0xFFFFFFFB )
+    v3 = (uint32_t *)*(this + 0xFFFFFFED);
+    if ( (uint32_t *)*v3 == this + 0xFFFFFFFB )
     {
       v4 = *(this + 0xFFFFFFF9);
       *v3 = *(this + 0xFFFFFFF8);
-      *(_DWORD *)*(this + 0xFFFFFFF1) = v4;
-      *(_DWORD *)*(this + 0xFFFFFFF5) = 0;
+      *(uint32_t *)*(this + 0xFFFFFFF1) = v4;
+      *(uint32_t *)*(this + 0xFFFFFFF5) = 0;
     }
   }
-  if ( *((_BYTE *)this + 0xFFFFFFF4) )
+  if ( *((uint8_t *)this + 0xFFFFFFF4) )
     std::filebuf::close((int)(this + 0xFFFFFFE9));
   std::streambuf::~streambuf<char,std::char_traits<char>>((LPCRITICAL_SECTION *)this + 0xFFFFFFE9);
   result = *(this + 0xFFFFFFE8);
-  *(_DWORD *)((char *)this + *(_DWORD *)(result + 4) - 0x60) = &std::ostream::`vftable';
+  *(uint32_t *)((char *)this + *(uint32_t *)(result + 4) - 0x60) = &std::ostream::`vftable';
   return result;
 }
-// 70F39C: using guessed type void *std::filebuf::`vftable';
-// 71EEA4: using guessed type void *std::ostream::`vftable';
-// 720418: using guessed type void *std::ofstream::`vftable';
 
 //======================================================================
 // CloseFileBuffer
@@ -97,70 +91,71 @@ int __thiscall std::ofstream::~ofstream<char,std::char_traits<char>>(_DWORD *thi
 // 1.1.0 FO: 0x0029AD20 | RVA: 0x0029B920 | VA: 0x0069B920 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: ConfigInputINIWrite
+// call: __thiscall
 //======================================================================
-int __thiscall CloseFileBuffer(char *this)
+int CloseFileBuffer(char *this)
 {
-  int result; // eax
-  int v3; // eax
-  int v4; // ecx
-  char *v5; // eax
-  char v6; // cl
-  int v7; // ecx
-  void **v8; // eax
-  void **v9; // [esp+4h] [ebp-10h] BYREF
-  const char *v10; // [esp+8h] [ebp-Ch]
-  int v11; // [esp+Ch] [ebp-8h]
-  void **v12; // [esp+10h] [ebp-4h]
+  int result;
+  int v3;
+  int v4;
+  char *v5;
+  char v6;
+  int v7;
+  void **iostreamCategoryRet;
+  void **v9;
+  const char *v10;
+  int v11;
+  void **v12;
 
   result = std::filebuf::close((int)(this + 4));
   if ( !result )
   {
-    v3 = *(_DWORD *)(*(_DWORD *)this + 4);
-    v4 = *(_DWORD *)&this[v3 + 0xC];
+    v3 = *(uint32_t *)(*(uint32_t *)this + 4);
+    v4 = *(uint32_t *)&this[v3 + 0xC];
     v5 = &this[v3];
     v6 = v4 | 2;
-    if ( !*((_DWORD *)v5 + 0xE) )
+    if ( !*((uint32_t *)v5 + 0xE) )
       v6 |= 4u;
     v7 = v6 & 0x17;
-    *((_DWORD *)v5 + 3) = v7;
-    result = v7 & *((_DWORD *)v5 + 4);
+    *((uint32_t *)v5 + 3) = v7;
+    result = v7 & *((uint32_t *)v5 + 4);
     if ( result )
     {
       if ( (result & 4) != 0 )
       {
-        v8 = std::iostream_category();
+        iostreamCategoryRet = std::iostream_category();
         v10 = "ios_base::badbit set";
       }
       else if ( (result & 2) != 0 )
       {
-        v8 = std::iostream_category();
+        iostreamCategoryRet = std::iostream_category();
         v10 = "ios_base::failbit set";
       }
       else
       {
-        v8 = std::iostream_category();
+        iostreamCategoryRet = std::iostream_category();
         v10 = "ios_base::eofbit set";
       }
       v11 = 1;
-      v12 = v8;
+      v12 = iostreamCategoryRet;
       v9 = &std::ios_base::failure::`vftable';
       stdext::exception::_Raise(&v9);
     }
   }
   return result;
 }
-// 70F2A4: using guessed type void *std::ios_base::failure::`vftable';
 
 //======================================================================
 // InitTreeAndClone
 // FO: 0x0029AB50 | RVA: 0x0029B750 | VA: 0x0069B750 | address: VERIFIED
 // 1.1.0 FO: 0x0029ADD0 | RVA: 0x0029B9D0 | VA: 0x0069B9D0 | code: same
 // called by: KeyboardRemapHandler, ProcessStringKeyData, Process_Function_2A16B0, call_InitTreeAndClone_29C5C0, uses_InitTreeAndClone_BalancedTree_EraseRange_29C6A0
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall InitTreeAndClone(_DWORD *this, int a2)
+uint32_t *InitTreeAndClone(uint32_t *this, int a2)
 {
-  _DWORD *pRootNode; // eax
-  _DWORD pExceptionObject[2]; // [esp+4h] [ebp-8h] BYREF
+  uint32_t *pRootNode;
+  uint32_t pExceptionObject[2];
 
   this[2] = 0;
   pRootNode = malloc(0x28u);
@@ -172,14 +167,13 @@ _DWORD *__thiscall InitTreeAndClone(_DWORD *this, int a2)
   }
   this[1] = pRootNode;
   *pRootNode = pRootNode;
-  *(_DWORD *)(this[1] + 4) = this[1];
-  *(_DWORD *)(this[1] + 8) = this[1];
-  *(_BYTE *)(this[1] + 0x20) = 1;
-  *(_BYTE *)(this[1] + 0x21) = 1;
+  *(uint32_t *)(this[1] + 4) = this[1];
+  *(uint32_t *)(this[1] + 8) = this[1];
+  *(uint8_t *)(this[1] + 0x20) = 1;
+  *(uint8_t *)(this[1] + 0x21) = 1;
   CloneTreeStructure(this, a2);
   return this;
 }
-// 70F1D0: using guessed type void *stdext::bad_alloc::`vftable';
 
 //======================================================================
 // copy1Fields_29B7E0
@@ -187,16 +181,17 @@ _DWORD *__thiscall InitTreeAndClone(_DWORD *this, int a2)
 // 1.1.0 FO: 0x0029AE60 | RVA: 0x0029BA60 | VA: 0x0069BA60 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall copy1Fields_29B7E0(int this, int a2)
+int copy1Fields_29B7E0(int this, int a2)
 {
-  int v2; // edi
+  int v2;
 
   v2 = a2;
   if ( this != a2 )
   {
-    BalancedTree_EraseRange((_DWORD *)this, &a2, **(_DWORD ***)(this + 4), *(_DWORD **)(this + 4));
-    CloneTreeStructure((_DWORD *)this, v2);
+    BalancedTree_EraseRange((uint32_t *)this, &a2, **(uint32_t ***)(this + 4), *(uint32_t **)(this + 4));
+    CloneTreeStructure((uint32_t *)this, v2);
   }
   return this;
 }
@@ -225,16 +220,16 @@ void __cdecl call_BalancedTree_EraseRange_29B820(void **Block)
 // 1.1.0 FO: 0x0029AEE0 | RVA: 0x0029BAE0 | VA: 0x0069BAE0 | code: same
 // called by: ConfigInputINIRead, ConfigUsrInputINIRead
 //======================================================================
-_DWORD *__cdecl CreateWideStringObject(wchar_t *Src)
+uint32_t *CreateWideStringObject(wchar_t *Src)
 {
-  _DWORD *pWStringObj; // esi
+  uint32_t *pWStringObj;
 
   pWStringObj = malloc(0x1Cu);
   if ( !pWStringObj )
     return 0;
   pWStringObj[5] = 0xF;
   pWStringObj[4] = 0;
-  *(_BYTE *)pWStringObj = 0;
+  *(uint8_t *)pWStringObj = 0;
   std::wstring::assign(pWStringObj, Src, strlen((const char *)Src));
   return pWStringObj;
 }
@@ -245,16 +240,16 @@ _DWORD *__cdecl CreateWideStringObject(wchar_t *Src)
 // 1.1.0 FO: 0x0029AF40 | RVA: 0x0029BB40 | VA: 0x0069BB40 | code: same
 // called by: ProcessStringKeyData
 //======================================================================
-_DWORD *__cdecl CreateWStringObject(wchar_t *sourceString)
+uint32_t *CreateWStringObject(wchar_t *sourceString)
 {
-  _DWORD *stringObject; // esi
+  uint32_t *stringObject;
 
   stringObject = malloc(0x1Cu);
   if ( !stringObject )
     return 0;
   stringObject[5] = 0xF;
   stringObject[4] = 0;
-  *(_BYTE *)stringObject = 0;
+  *(uint8_t *)stringObject = 0;
   std::wstring::assign(stringObject, sourceString, strlen((const char *)sourceString));
   return stringObject;
 }
@@ -265,7 +260,7 @@ _DWORD *__cdecl CreateWStringObject(wchar_t *sourceString)
 // 1.1.0 FO: 0x0029AFA0 | RVA: 0x0029BBA0 | VA: 0x0069BBA0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl std_wstring_destory(int a1, int a2)
+void std_wstring_destory(int a1, int a2)
 {
   std::vector<std::wstring>::_Destroy(a1, a2);
 }
@@ -275,34 +270,35 @@ void __cdecl std_wstring_destory(int a1, int a2)
 // FO: 0x0029AD50 | RVA: 0x0029B950 | VA: 0x0069B950 | address: VERIFIED
 // 1.1.0 FO: 0x0029AFD0 | RVA: 0x0029BBD0 | VA: 0x0069BBD0 | code: same
 // called by: ProcessTreeRange
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall InsertOrFindQWordInTree(_DWORD *this, _DWORD *a2, _DWORD *a3, _DWORD *a4)
+uint32_t *InsertOrFindQWordInTree(uint32_t *this, uint32_t *a2, uint32_t *a3, uint32_t *a4)
 {
-  _DWORD *v5; // edi
-  _DWORD *v6; // eax
-  _DWORD *v8; // eax
-  _DWORD *v9; // edi
-  _DWORD *v10; // eax
-  int v11; // ebx
-  _DWORD *v12; // eax
-  int v13; // ecx
-  char v14[8]; // [esp+8h] [ebp-8h] BYREF
+  uint32_t *v5;
+  uint32_t *treeNodeManager293140Ret;
+  uint32_t *v8;
+  uint32_t *v9;
+  uint32_t *treeNodeManager293140Ret2;
+  int v11;
+  uint32_t *v12;
+  int v13;
+  char v14[8];
 
   if ( !*(this + 2) )
   {
-    v5 = (_DWORD *)*(this + 1);
-    v6 = Tree_Node_Manager_293140(this, a4);
-    Memory_Manager_290C40(this, a2, 1, v5, v6);
+    v5 = (uint32_t *)*(this + 1);
+    treeNodeManager293140Ret = Tree_Node_Manager_293140(this, a4);
+    Memory_Manager_290C40(this, a2, 1, v5, treeNodeManager293140Ret);
     return a2;
   }
-  v8 = (_DWORD *)*(this + 1);
+  v8 = (uint32_t *)*(this + 1);
   v9 = a4;
-  if ( a3 == (_DWORD *)*v8 )
+  if ( a3 == (uint32_t *)*v8 )
   {
-    if ( *(_QWORD *)a4 < *((_QWORD *)a3 + 2) )
+    if ( *(uint64_t *)a4 < *((uint64_t *)a3 + 2) )
     {
-      v10 = Tree_Node_Manager_293140(this, a4);
-      Memory_Manager_290C40(this, a2, 1, a3, v10);
+      treeNodeManager293140Ret2 = Tree_Node_Manager_293140(this, a4);
+      Memory_Manager_290C40(this, a2, 1, a3, treeNodeManager293140Ret2);
       return a2;
     }
     goto LABEL_23;
@@ -310,45 +306,45 @@ _DWORD *__thiscall InsertOrFindQWordInTree(_DWORD *this, _DWORD *a2, _DWORD *a3,
   if ( a3 == v8 )
   {
     v11 = v8[2];
-    if ( CompareQWords((_QWORD *)(v11 + 0x10), a4) )
+    if ( CompareQWords((uint64_t *)(v11 + 0x10), a4) )
     {
-      InsertTreeNodeWithData(this, a2, 0, (_DWORD *)v11, v9);
+      InsertTreeNodeWithData(this, a2, 0, (uint32_t *)v11, v9);
       return a2;
     }
     goto LABEL_23;
   }
-  if ( CompareQWords(a4, (_QWORD *)a3 + 2) )
+  if ( CompareQWords(a4, (uint64_t *)a3 + 2) )
   {
     a4 = a3;
     FindTreePrevNode((int *)&a4);
-    if ( CompareQWords((_QWORD *)a4 + 2, v9) )
+    if ( CompareQWords((uint64_t *)a4 + 2, v9) )
     {
-      if ( *(_BYTE *)(a4[2] + 0x21) )
+      if ( *(uint8_t *)(a4[2] + 0x21) )
         InsertTreeNodeWithData(this, a2, 0, a4, v9);
       else
         InsertTreeNodeWithData(this, a2, 1, a3, v9);
       return a2;
     }
   }
-  if ( !CompareQWords((_QWORD *)a3 + 2, v9) )
+  if ( !CompareQWords((uint64_t *)a3 + 2, v9) )
     goto LABEL_23;
   a4 = a3;
   FindTreeNextIterator(&a4);
   v12 = a4;
-  if ( a4 != (_DWORD *)*(this + 1) )
+  if ( a4 != (uint32_t *)*(this + 1) )
   {
-    if ( CompareQWords(v9, (_QWORD *)a4 + 2) )
+    if ( CompareQWords(v9, (uint64_t *)a4 + 2) )
     {
       v12 = a4;
       goto LABEL_19;
     }
 LABEL_23:
-    v13 = *(_DWORD *)InsertOrFindInSortedTree(this, (int)v14, v9, 0);
+    v13 = *(uint32_t *)InsertOrFindInSortedTree(this, (int)v14, v9, 0);
     *a2 = v13;
     return a2;
   }
 LABEL_19:
-  if ( *(_BYTE *)(a3[2] + 0x21) )
+  if ( *(uint8_t *)(a3[2] + 0x21) )
     InsertTreeNodeWithData(this, a2, 0, a3, v9);
   else
     InsertTreeNodeWithData(this, a2, 1, v12, v9);
@@ -360,269 +356,270 @@ LABEL_19:
 // FO: 0x0029AF60 | RVA: 0x0029BB60 | VA: 0x0069BB60 | address: VERIFIED
 // 1.1.0 FO: 0x0029B1E0 | RVA: 0x0029BDE0 | VA: 0x0069BDE0 | code: same
 // called by: FreeBlock130, call_ReleaseBlock130_29C7E0
+// call: __thiscall
 //======================================================================
-void __thiscall ReleaseBlock130(int this)
+void ReleaseBlock130(int this)
 {
-  _DWORD *v2; // eax
-  _DWORD *v3; // edi
-  int v4; // ebx
-  int v5; // ebx
-  _BYTE *v6; // eax
-  bool v7; // zf
-  int v8; // ebx
-  int v9; // ecx
-  int **v10; // eax
-  int *k; // eax
-  int j; // eax
-  _DWORD *v13; // eax
-  _DWORD *v14; // edi
-  int v15; // ebx
-  int v16; // ebx
-  _BYTE *v17; // eax
-  int v18; // ebx
-  int v19; // ecx
-  int **v20; // eax
-  int *n; // eax
-  int m; // eax
-  _DWORD *v23; // eax
-  _DWORD *v24; // edi
-  int v25; // ebx
-  int v26; // ebx
-  _BYTE *v27; // eax
-  int v28; // ebx
-  int v29; // ecx
-  int **v30; // eax
-  int *jj; // eax
-  int ii; // eax
-  void **v33; // edi
-  int kk; // ebx
-  _DWORD *v35; // eax
-  int v36; // [esp+Ch] [ebp-10h] BYREF
-  int v37; // [esp+10h] [ebp-Ch] BYREF
-  void *Block; // [esp+14h] [ebp-8h]
-  _DWORD *i; // [esp+18h] [ebp-4h]
+  uint32_t *v2;
+  uint32_t *v3;
+  int Block2;
+  int v5;
+  uint8_t *v6;
+  bool flag;
+  int Block3;
+  int v9;
+  int **v10;
+  int *k;
+  int j;
+  uint32_t *v13;
+  uint32_t *v14;
+  int Block4;
+  int v16;
+  uint8_t *v17;
+  int Block5;
+  int v19;
+  int **v20;
+  int *n;
+  int m;
+  uint32_t *v23;
+  uint32_t *v24;
+  int Block6;
+  int v26;
+  uint8_t *v27;
+  int Block7;
+  int v29;
+  int **v30;
+  int *jj;
+  int ii;
+  void **v33;
+  int kk;
+  uint32_t *v35;
+  int v36;
+  int v37;
+  void *Block;
+  uint32_t *i;
 
-  ClearVectorList((_DWORD *)this);
-  ClearVectorList((_DWORD *)(this + 0x10));
-  v2 = *(_DWORD **)(this + 0x24);
-  v3 = (_DWORD *)*v2;
-  if ( (_DWORD *)*v2 != v2 )
+  ClearVectorList((uint32_t *)this);
+  ClearVectorList((uint32_t *)(this + 0x10));
+  v2 = *(uint32_t **)(this + 0x24);
+  v3 = (uint32_t *)*v2;
+  if ( (uint32_t *)*v2 != v2 )
   {
     do
     {
-      v4 = v3[3];
-      if ( *(_DWORD *)(v4 + 0x14) >= 0x10u )
-        free(*(void **)v4);
-      *(_DWORD *)(v4 + 0x14) = 0xF;
-      *(_DWORD *)(v4 + 0x10) = 0;
-      *(_BYTE *)v4 = 0;
-      free((void *)v4);
+      Block2 = v3[3];
+      if ( *(uint32_t *)(Block2 + 0x14) >= 0x10u )
+        free(*(void **)Block2);
+      *(uint32_t *)(Block2 + 0x14) = 0xF;
+      *(uint32_t *)(Block2 + 0x10) = 0;
+      *(uint8_t *)Block2 = 0;
+      free((void *)Block2);
       v5 = v3[4];
-      v6 = *(_BYTE **)(*(_DWORD *)(v5 + 4) + 4);
-      v7 = v6[0x21] == 0;
+      v6 = *(uint8_t **)(*(uint32_t *)(v5 + 4) + 4);
+      flag = v6[0x21] == 0;
       Block = v6;
-      for ( i = v6; v7; Block = i )
+      for ( i = v6; flag; Block = i )
       {
         Recursive_Free_Linked_List((void **)i[2]);
-        i = (_DWORD *)*i;
+        i = (uint32_t *)*i;
         free(Block);
-        v7 = *((_BYTE *)i + 0x21) == 0;
+        flag = *((uint8_t *)i + 0x21) == 0;
       }
-      *(_DWORD *)(*(_DWORD *)(v5 + 4) + 4) = *(_DWORD *)(v5 + 4);
-      **(_DWORD **)(v5 + 4) = *(_DWORD *)(v5 + 4);
-      *(_DWORD *)(*(_DWORD *)(v5 + 4) + 8) = *(_DWORD *)(v5 + 4);
-      *(_DWORD *)(v5 + 8) = 0;
-      v8 = v3[4];
-      BalancedTree_EraseRange((_DWORD *)v8, &v37, **(_DWORD ***)(v8 + 4), *(_DWORD **)(v8 + 4));
-      free(*(void **)(v8 + 4));
-      free((void *)v8);
+      *(uint32_t *)(*(uint32_t *)(v5 + 4) + 4) = *(uint32_t *)(v5 + 4);
+      **(uint32_t **)(v5 + 4) = *(uint32_t *)(v5 + 4);
+      *(uint32_t *)(*(uint32_t *)(v5 + 4) + 8) = *(uint32_t *)(v5 + 4);
+      *(uint32_t *)(v5 + 8) = 0;
+      Block3 = v3[4];
+      BalancedTree_EraseRange((uint32_t *)Block3, &v37, **(uint32_t ***)(Block3 + 4), *(uint32_t **)(Block3 + 4));
+      free(*(void **)(Block3 + 4));
+      free((void *)Block3);
       v9 = (int)v3;
-      if ( !*((_BYTE *)v3 + 0x15) )
+      if ( !*((uint8_t *)v3 + 0x15) )
       {
         v10 = (int **)v3[2];
-        if ( *((_BYTE *)v10 + 0x15) )
+        if ( *((uint8_t *)v10 + 0x15) )
         {
-          for ( j = v3[1]; !*(_BYTE *)(j + 0x15); j = *(_DWORD *)(j + 4) )
+          for ( j = v3[1]; !*(uint8_t *)(j + 0x15); j = *(uint32_t *)(j + 4) )
           {
-            if ( v3 != *(_DWORD **)(j + 8) )
+            if ( v3 != *(uint32_t **)(j + 8) )
               break;
-            v3 = (_DWORD *)j;
+            v3 = (uint32_t *)j;
           }
-          v3 = (_DWORD *)j;
+          v3 = (uint32_t *)j;
         }
         else
         {
-          v3 = (_DWORD *)v3[2];
-          for ( k = *v10; !*((_BYTE *)k + 0x15); k = (int *)*k )
+          v3 = (uint32_t *)v3[2];
+          for ( k = *v10; !*((uint8_t *)k + 0x15); k = (int *)*k )
             v3 = k;
         }
       }
-      STLMapIterator_Erase((_DWORD *)(this + 0x20), &v36, v9);
+      STLMapIterator_Erase((uint32_t *)(this + 0x20), &v36, v9);
     }
-    while ( v3 != *(_DWORD **)(this + 0x24) );
+    while ( v3 != *(uint32_t **)(this + 0x24) );
   }
-  ClearVectorList((_DWORD *)(this + 0x30));
-  ClearVectorList((_DWORD *)(this + 0x40));
-  ClearVectorList((_DWORD *)(this + 0x50));
-  ClearVectorList((_DWORD *)(this + 0x60));
-  ClearVectorList((_DWORD *)(this + 0x70));
-  ClearVectorList((_DWORD *)(this + 0x80));
-  ClearVectorList((_DWORD *)(this + 0x90));
-  v13 = *(_DWORD **)(this + 0xA4);
-  v14 = (_DWORD *)*v13;
-  if ( (_DWORD *)*v13 != v13 )
+  ClearVectorList((uint32_t *)(this + 0x30));
+  ClearVectorList((uint32_t *)(this + 0x40));
+  ClearVectorList((uint32_t *)(this + 0x50));
+  ClearVectorList((uint32_t *)(this + 0x60));
+  ClearVectorList((uint32_t *)(this + 0x70));
+  ClearVectorList((uint32_t *)(this + 0x80));
+  ClearVectorList((uint32_t *)(this + 0x90));
+  v13 = *(uint32_t **)(this + 0xA4);
+  v14 = (uint32_t *)*v13;
+  if ( (uint32_t *)*v13 != v13 )
   {
     do
     {
-      v15 = v14[3];
-      if ( *(_DWORD *)(v15 + 0x14) >= 0x10u )
-        free(*(void **)v15);
-      *(_DWORD *)(v15 + 0x14) = 0xF;
-      *(_DWORD *)(v15 + 0x10) = 0;
-      *(_BYTE *)v15 = 0;
-      free((void *)v15);
+      Block4 = v14[3];
+      if ( *(uint32_t *)(Block4 + 0x14) >= 0x10u )
+        free(*(void **)Block4);
+      *(uint32_t *)(Block4 + 0x14) = 0xF;
+      *(uint32_t *)(Block4 + 0x10) = 0;
+      *(uint8_t *)Block4 = 0;
+      free((void *)Block4);
       v16 = v14[4];
-      v17 = *(_BYTE **)(*(_DWORD *)(v16 + 4) + 4);
-      v7 = v17[0x21] == 0;
+      v17 = *(uint8_t **)(*(uint32_t *)(v16 + 4) + 4);
+      flag = v17[0x21] == 0;
       Block = v17;
-      for ( i = v17; v7; Block = i )
+      for ( i = v17; flag; Block = i )
       {
         Recursive_Free_Linked_List((void **)i[2]);
-        i = (_DWORD *)*i;
+        i = (uint32_t *)*i;
         free(Block);
-        v7 = *((_BYTE *)i + 0x21) == 0;
+        flag = *((uint8_t *)i + 0x21) == 0;
       }
-      *(_DWORD *)(*(_DWORD *)(v16 + 4) + 4) = *(_DWORD *)(v16 + 4);
-      **(_DWORD **)(v16 + 4) = *(_DWORD *)(v16 + 4);
-      *(_DWORD *)(*(_DWORD *)(v16 + 4) + 8) = *(_DWORD *)(v16 + 4);
-      *(_DWORD *)(v16 + 8) = 0;
-      v18 = v14[4];
-      BalancedTree_EraseRange((_DWORD *)v18, &v36, **(_DWORD ***)(v18 + 4), *(_DWORD **)(v18 + 4));
-      free(*(void **)(v18 + 4));
-      free((void *)v18);
+      *(uint32_t *)(*(uint32_t *)(v16 + 4) + 4) = *(uint32_t *)(v16 + 4);
+      **(uint32_t **)(v16 + 4) = *(uint32_t *)(v16 + 4);
+      *(uint32_t *)(*(uint32_t *)(v16 + 4) + 8) = *(uint32_t *)(v16 + 4);
+      *(uint32_t *)(v16 + 8) = 0;
+      Block5 = v14[4];
+      BalancedTree_EraseRange((uint32_t *)Block5, &v36, **(uint32_t ***)(Block5 + 4), *(uint32_t **)(Block5 + 4));
+      free(*(void **)(Block5 + 4));
+      free((void *)Block5);
       v19 = (int)v14;
-      if ( !*((_BYTE *)v14 + 0x15) )
+      if ( !*((uint8_t *)v14 + 0x15) )
       {
         v20 = (int **)v14[2];
-        if ( *((_BYTE *)v20 + 0x15) )
+        if ( *((uint8_t *)v20 + 0x15) )
         {
-          for ( m = v14[1]; !*(_BYTE *)(m + 0x15); m = *(_DWORD *)(m + 4) )
+          for ( m = v14[1]; !*(uint8_t *)(m + 0x15); m = *(uint32_t *)(m + 4) )
           {
-            if ( v14 != *(_DWORD **)(m + 8) )
+            if ( v14 != *(uint32_t **)(m + 8) )
               break;
-            v14 = (_DWORD *)m;
+            v14 = (uint32_t *)m;
           }
-          v14 = (_DWORD *)m;
+          v14 = (uint32_t *)m;
         }
         else
         {
-          v14 = (_DWORD *)v14[2];
-          for ( n = *v20; !*((_BYTE *)n + 0x15); n = (int *)*n )
+          v14 = (uint32_t *)v14[2];
+          for ( n = *v20; !*((uint8_t *)n + 0x15); n = (int *)*n )
             v14 = n;
         }
       }
-      STLMapIterator_Erase((_DWORD *)(this + 0xA0), &v37, v19);
+      STLMapIterator_Erase((uint32_t *)(this + 0xA0), &v37, v19);
     }
-    while ( v14 != *(_DWORD **)(this + 0xA4) );
+    while ( v14 != *(uint32_t **)(this + 0xA4) );
   }
-  v23 = *(_DWORD **)(this + 0xB4);
-  v24 = (_DWORD *)*v23;
-  if ( (_DWORD *)*v23 != v23 )
+  v23 = *(uint32_t **)(this + 0xB4);
+  v24 = (uint32_t *)*v23;
+  if ( (uint32_t *)*v23 != v23 )
   {
     do
     {
-      v25 = v24[3];
-      if ( *(_DWORD *)(v25 + 0x14) >= 0x10u )
-        free(*(void **)v25);
-      *(_DWORD *)(v25 + 0x14) = 0xF;
-      *(_DWORD *)(v25 + 0x10) = 0;
-      *(_BYTE *)v25 = 0;
-      free((void *)v25);
+      Block6 = v24[3];
+      if ( *(uint32_t *)(Block6 + 0x14) >= 0x10u )
+        free(*(void **)Block6);
+      *(uint32_t *)(Block6 + 0x14) = 0xF;
+      *(uint32_t *)(Block6 + 0x10) = 0;
+      *(uint8_t *)Block6 = 0;
+      free((void *)Block6);
       v26 = v24[4];
-      v27 = *(_BYTE **)(*(_DWORD *)(v26 + 4) + 4);
-      v7 = v27[0x21] == 0;
+      v27 = *(uint8_t **)(*(uint32_t *)(v26 + 4) + 4);
+      flag = v27[0x21] == 0;
       Block = v27;
-      for ( i = v27; v7; Block = i )
+      for ( i = v27; flag; Block = i )
       {
         Recursive_Free_Linked_List((void **)i[2]);
-        i = (_DWORD *)*i;
+        i = (uint32_t *)*i;
         free(Block);
-        v7 = *((_BYTE *)i + 0x21) == 0;
+        flag = *((uint8_t *)i + 0x21) == 0;
       }
-      *(_DWORD *)(*(_DWORD *)(v26 + 4) + 4) = *(_DWORD *)(v26 + 4);
-      **(_DWORD **)(v26 + 4) = *(_DWORD *)(v26 + 4);
-      *(_DWORD *)(*(_DWORD *)(v26 + 4) + 8) = *(_DWORD *)(v26 + 4);
-      *(_DWORD *)(v26 + 8) = 0;
-      v28 = v24[4];
-      BalancedTree_EraseRange((_DWORD *)v28, &v36, **(_DWORD ***)(v28 + 4), *(_DWORD **)(v28 + 4));
-      free(*(void **)(v28 + 4));
-      free((void *)v28);
+      *(uint32_t *)(*(uint32_t *)(v26 + 4) + 4) = *(uint32_t *)(v26 + 4);
+      **(uint32_t **)(v26 + 4) = *(uint32_t *)(v26 + 4);
+      *(uint32_t *)(*(uint32_t *)(v26 + 4) + 8) = *(uint32_t *)(v26 + 4);
+      *(uint32_t *)(v26 + 8) = 0;
+      Block7 = v24[4];
+      BalancedTree_EraseRange((uint32_t *)Block7, &v36, **(uint32_t ***)(Block7 + 4), *(uint32_t **)(Block7 + 4));
+      free(*(void **)(Block7 + 4));
+      free((void *)Block7);
       v29 = (int)v24;
-      if ( !*((_BYTE *)v24 + 0x15) )
+      if ( !*((uint8_t *)v24 + 0x15) )
       {
         v30 = (int **)v24[2];
-        if ( *((_BYTE *)v30 + 0x15) )
+        if ( *((uint8_t *)v30 + 0x15) )
         {
-          for ( ii = v24[1]; !*(_BYTE *)(ii + 0x15); ii = *(_DWORD *)(ii + 4) )
+          for ( ii = v24[1]; !*(uint8_t *)(ii + 0x15); ii = *(uint32_t *)(ii + 4) )
           {
-            if ( v24 != *(_DWORD **)(ii + 8) )
+            if ( v24 != *(uint32_t **)(ii + 8) )
               break;
-            v24 = (_DWORD *)ii;
+            v24 = (uint32_t *)ii;
           }
-          v24 = (_DWORD *)ii;
+          v24 = (uint32_t *)ii;
         }
         else
         {
-          v24 = (_DWORD *)v24[2];
-          for ( jj = *v30; !*((_BYTE *)jj + 0x15); jj = (int *)*jj )
+          v24 = (uint32_t *)v24[2];
+          for ( jj = *v30; !*((uint8_t *)jj + 0x15); jj = (int *)*jj )
             v24 = jj;
         }
       }
-      STLMapIterator_Erase((_DWORD *)(this + 0xB0), &v37, v29);
+      STLMapIterator_Erase((uint32_t *)(this + 0xB0), &v37, v29);
     }
-    while ( v24 != *(_DWORD **)(this + 0xB4) );
+    while ( v24 != *(uint32_t **)(this + 0xB4) );
   }
-  ClearLinkedList((_DWORD *)(this + 0xC0));
-  ClearLinkedList((_DWORD *)(this + 0xD0));
-  ClearLinkedList((_DWORD *)(this + 0xE0));
-  ClearLinkedList((_DWORD *)(this + 0xF0));
-  EraseRangeFromTree((_DWORD *)(this + 0x120), &v36, **(_DWORD ***)(this + 0x124), *(_DWORD **)(this + 0x124));
+  ClearLinkedList((uint32_t *)(this + 0xC0));
+  ClearLinkedList((uint32_t *)(this + 0xD0));
+  ClearLinkedList((uint32_t *)(this + 0xE0));
+  ClearLinkedList((uint32_t *)(this + 0xF0));
+  EraseRangeFromTree((uint32_t *)(this + 0x120), &v36, **(uint32_t ***)(this + 0x124), *(uint32_t **)(this + 0x124));
   free(*(void **)(this + 0x124));
-  EraseRangeFromTree((_DWORD *)(this + 0x110), &v36, **(_DWORD ***)(this + 0x114), *(_DWORD **)(this + 0x114));
+  EraseRangeFromTree((uint32_t *)(this + 0x110), &v36, **(uint32_t ***)(this + 0x114), *(uint32_t **)(this + 0x114));
   free(*(void **)(this + 0x114));
-  EraseRangeFromTree((_DWORD *)(this + 0x100), &v36, **(_DWORD ***)(this + 0x104), *(_DWORD **)(this + 0x104));
+  EraseRangeFromTree((uint32_t *)(this + 0x100), &v36, **(uint32_t ***)(this + 0x104), *(uint32_t **)(this + 0x104));
   free(*(void **)(this + 0x104));
-  EraseRangeFromTree((_DWORD *)(this + 0xF0), &v36, **(_DWORD ***)(this + 0xF4), *(_DWORD **)(this + 0xF4));
+  EraseRangeFromTree((uint32_t *)(this + 0xF0), &v36, **(uint32_t ***)(this + 0xF4), *(uint32_t **)(this + 0xF4));
   free(*(void **)(this + 0xF4));
-  EraseRangeFromTree((_DWORD *)(this + 0xE0), &v36, **(_DWORD ***)(this + 0xE4), *(_DWORD **)(this + 0xE4));
+  EraseRangeFromTree((uint32_t *)(this + 0xE0), &v36, **(uint32_t ***)(this + 0xE4), *(uint32_t **)(this + 0xE4));
   free(*(void **)(this + 0xE4));
-  EraseRangeFromTree((_DWORD *)(this + 0xD0), &v36, **(_DWORD ***)(this + 0xD4), *(_DWORD **)(this + 0xD4));
+  EraseRangeFromTree((uint32_t *)(this + 0xD0), &v36, **(uint32_t ***)(this + 0xD4), *(uint32_t **)(this + 0xD4));
   free(*(void **)(this + 0xD4));
-  EraseRangeFromTree((_DWORD *)(this + 0xC0), &v36, **(_DWORD ***)(this + 0xC4), *(_DWORD **)(this + 0xC4));
+  EraseRangeFromTree((uint32_t *)(this + 0xC0), &v36, **(uint32_t ***)(this + 0xC4), *(uint32_t **)(this + 0xC4));
   free(*(void **)(this + 0xC4));
-  EraseTreeNodeRange((_DWORD *)(this + 0xB0), &v36, **(_DWORD ***)(this + 0xB4), *(_DWORD **)(this + 0xB4));
+  EraseTreeNodeRange((uint32_t *)(this + 0xB0), &v36, **(uint32_t ***)(this + 0xB4), *(uint32_t **)(this + 0xB4));
   free(*(void **)(this + 0xB4));
-  EraseTreeNodeRange((_DWORD *)(this + 0xA0), &v36, **(_DWORD ***)(this + 0xA4), *(_DWORD **)(this + 0xA4));
+  EraseTreeNodeRange((uint32_t *)(this + 0xA0), &v36, **(uint32_t ***)(this + 0xA4), *(uint32_t **)(this + 0xA4));
   free(*(void **)(this + 0xA4));
-  BalancedTree_EraseRange((_DWORD *)(this + 0x90), &v36, **(_DWORD ***)(this + 0x94), *(_DWORD **)(this + 0x94));
+  BalancedTree_EraseRange((uint32_t *)(this + 0x90), &v36, **(uint32_t ***)(this + 0x94), *(uint32_t **)(this + 0x94));
   free(*(void **)(this + 0x94));
-  BalancedTree_EraseRange((_DWORD *)(this + 0x80), &v36, **(_DWORD ***)(this + 0x84), *(_DWORD **)(this + 0x84));
+  BalancedTree_EraseRange((uint32_t *)(this + 0x80), &v36, **(uint32_t ***)(this + 0x84), *(uint32_t **)(this + 0x84));
   free(*(void **)(this + 0x84));
   v33 = (void **)(this + 0x74);
-  BalancedTree_EraseRange((_DWORD *)(this + 0x70), &v36, **(_DWORD ***)(this + 0x74), *(_DWORD **)(this + 0x74));
+  BalancedTree_EraseRange((uint32_t *)(this + 0x70), &v36, **(uint32_t ***)(this + 0x74), *(uint32_t **)(this + 0x74));
   free(*(void **)(this + 0x74));
   for ( kk = 3; kk >= 0; --kk )
   {
-    v35 = v33[0xFFFFFFFC];
+    v35 = v33[-4];
     v33 += 0xFFFFFFFC;
-    BalancedTree_EraseRange(v33 + 0xFFFFFFFF, &v36, (_DWORD *)*v35, v35);
+    BalancedTree_EraseRange(v33 + 0xFFFFFFFF, &v36, (uint32_t *)*v35, v35);
     free(*v33);
   }
-  EraseTreeNodeRange((_DWORD *)(this + 0x20), &v36, **(_DWORD ***)(this + 0x24), *(_DWORD **)(this + 0x24));
+  EraseTreeNodeRange((uint32_t *)(this + 0x20), &v36, **(uint32_t ***)(this + 0x24), *(uint32_t **)(this + 0x24));
   free(*(void **)(this + 0x24));
-  BalancedTree_EraseRange((_DWORD *)(this + 0x10), &v36, **(_DWORD ***)(this + 0x14), *(_DWORD **)(this + 0x14));
+  BalancedTree_EraseRange((uint32_t *)(this + 0x10), &v36, **(uint32_t ***)(this + 0x14), *(uint32_t **)(this + 0x14));
   free(*(void **)(this + 0x14));
-  BalancedTree_EraseRange((_DWORD *)this, &v36, **(_DWORD ***)(this + 4), *(_DWORD **)(this + 4));
+  BalancedTree_EraseRange((uint32_t *)this, &v36, **(uint32_t ***)(this + 4), *(uint32_t **)(this + 4));
   free(*(void **)(this + 4));
 }
 
@@ -632,17 +629,17 @@ void __thiscall ReleaseBlock130(int this)
 // 1.1.0 FO: 0x0029B9C0 | RVA: 0x0029C5C0 | VA: 0x0069C5C0 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall call_std_ios_base__Ios_base_dtor_29C340(int **this)
+void call_std_ios_base__Ios_base_dtor_29C340(int **this)
 {
-  int **v1; // esi
+  int **v1;
 
   v1 = this + 0x18;
   std::ofstream::~ofstream<char,std::char_traits<char>>(this + 0x18);
   *v1 = (int *)&std::ios_base::`vftable';
   std::ios_base::_Ios_base_dtor(v1);
 }
-// 70F228: using guessed type void *std::ios_base::`vftable';
 
 //======================================================================
 // Erase_Tree_Node_By_String_Key
@@ -650,64 +647,65 @@ void __thiscall call_std_ios_base__Ios_base_dtor_29C340(int **this)
 // 1.1.0 FO: 0x0029B9F0 | RVA: 0x0029C5F0 | VA: 0x0069C5F0 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: keyboard_remap_menu
+// call: __thiscall
 //======================================================================
-char __thiscall Erase_Tree_Node_By_String_Key(_DWORD *this, int a2)
+char Erase_Tree_Node_By_String_Key(uint32_t *this, int a2)
 {
-  int v2; // edx
-  int i; // eax
-  int v4; // esi
-  unsigned __int8 *v5; // eax
-  unsigned int v6; // ebx
-  unsigned int v7; // edi
-  unsigned int v8; // edx
-  unsigned __int8 *v9; // ecx
-  int v10; // edi
-  _DWORD *v11; // ebx
-  bool v12; // zf
-  int v13; // edi
-  int v14; // edi
-  int v15; // ecx
-  int v16; // eax
-  int k; // eax
-  int j; // eax
-  int v19; // eax
-  int v21; // [esp+0h] [ebp-10h] BYREF
-  int v22; // [esp+4h] [ebp-Ch] BYREF
-  _DWORD *v23; // [esp+8h] [ebp-8h]
-  void *Block; // [esp+Ch] [ebp-4h]
+  int v2;
+  int i;
+  int v4;
+  uint8_t *v5;
+  uint32_t v6;
+  uint32_t v7;
+  uint32_t v8;
+  uint8_t *v9;
+  int v10;
+  uint32_t *v11;
+  bool flag;
+  int Block2;
+  int Block3;
+  int v15;
+  int v16;
+  int k;
+  int j;
+  int v19;
+  int v21;
+  int v22;
+  uint32_t *v23;
+  void *Block;
 
   v2 = a2;
   v23 = this;
   if ( a2 )
   {
     i = this[0x2D];
-    v4 = *(_DWORD *)i;
-    if ( *(_DWORD *)i != i )
+    v4 = *(uint32_t *)i;
+    if ( *(uint32_t *)i != i )
     {
       while ( 1 )
       {
-        v5 = *(unsigned __int8 **)(v4 + 0xC);
-        v6 = *((_DWORD *)v5 + 4);
-        if ( *((_DWORD *)v5 + 5) >= 0x10u )
-          v5 = *(unsigned __int8 **)v5;
-        v8 = *(_DWORD *)(v2 + 0x10);
+        v5 = *(uint8_t **)(v4 + 0xC);
+        v6 = *((uint32_t *)v5 + 4);
+        if ( *((uint32_t *)v5 + 5) >= 0x10u )
+          v5 = *(uint8_t **)v5;
+        v8 = *(uint32_t *)(v2 + 0x10);
         v7 = v8;
         if ( v8 >= v6 )
           v8 = v6;
-        v9 = (unsigned __int8 *)a2;
-        if ( *(_DWORD *)(a2 + 0x14) >= 0x10u )
-          v9 = *(unsigned __int8 **)a2;
+        v9 = (uint8_t *)a2;
+        if ( *(uint32_t *)(a2 + 0x14) >= 0x10u )
+          v9 = *(uint8_t **)a2;
         i = std::char_traits<char>::compare(v9, v5, v8);
         if ( i || v7 < v6 || (LOBYTE(i) = v7 != v6, i) )
         {
-          if ( !*(_BYTE *)(v4 + 0x15) )
+          if ( !*(uint8_t *)(v4 + 0x15) )
           {
-            v19 = *(_DWORD *)(v4 + 8);
-            if ( *(_BYTE *)(v19 + 0x15) )
+            v19 = *(uint32_t *)(v4 + 8);
+            if ( *(uint8_t *)(v19 + 0x15) )
             {
-              for ( i = *(_DWORD *)(v4 + 4); !*(_BYTE *)(i + 0x15); i = *(_DWORD *)(i + 4) )
+              for ( i = *(uint32_t *)(v4 + 4); !*(uint8_t *)(i + 0x15); i = *(uint32_t *)(i + 4) )
               {
-                if ( v4 != *(_DWORD *)(i + 8) )
+                if ( v4 != *(uint32_t *)(i + 8) )
                   break;
                 v4 = i;
               }
@@ -715,48 +713,48 @@ char __thiscall Erase_Tree_Node_By_String_Key(_DWORD *this, int a2)
             }
             else
             {
-              v4 = *(_DWORD *)(v4 + 8);
-              for ( i = *(_DWORD *)v19; !*(_BYTE *)(i + 0x15); i = *(_DWORD *)i )
+              v4 = *(uint32_t *)(v4 + 8);
+              for ( i = *(uint32_t *)v19; !*(uint8_t *)(i + 0x15); i = *(uint32_t *)i )
                 v4 = i;
             }
           }
         }
         else
         {
-          v10 = *(_DWORD *)(v4 + 0x10);
-          v11 = *(_DWORD **)(*(_DWORD *)(v10 + 4) + 4);
-          v12 = *((_BYTE *)v11 + 0x21) == 0;
-          for ( Block = v11; v12; Block = v11 )
+          v10 = *(uint32_t *)(v4 + 0x10);
+          v11 = *(uint32_t **)(*(uint32_t *)(v10 + 4) + 4);
+          flag = *((uint8_t *)v11 + 0x21) == 0;
+          for ( Block = v11; flag; Block = v11 )
           {
             Recursive_Free_Linked_List((void **)v11[2]);
-            v11 = (_DWORD *)*v11;
+            v11 = (uint32_t *)*v11;
             free(Block);
-            v12 = *((_BYTE *)v11 + 0x21) == 0;
+            flag = *((uint8_t *)v11 + 0x21) == 0;
           }
-          *(_DWORD *)(*(_DWORD *)(v10 + 4) + 4) = *(_DWORD *)(v10 + 4);
-          **(_DWORD **)(v10 + 4) = *(_DWORD *)(v10 + 4);
-          *(_DWORD *)(*(_DWORD *)(v10 + 4) + 8) = *(_DWORD *)(v10 + 4);
-          *(_DWORD *)(v10 + 8) = 0;
-          v13 = *(_DWORD *)(v4 + 0x10);
-          BalancedTree_EraseRange((_DWORD *)v13, &v22, **(_DWORD ***)(v13 + 4), *(_DWORD **)(v13 + 4));
-          free(*(void **)(v13 + 4));
-          free((void *)v13);
-          v14 = *(_DWORD *)(v4 + 0xC);
-          if ( *(_DWORD *)(v14 + 0x14) >= 0x10u )
-            free(*(void **)v14);
-          *(_DWORD *)(v14 + 0x14) = 0xF;
-          *(_DWORD *)(v14 + 0x10) = 0;
-          *(_BYTE *)v14 = 0;
-          free((void *)v14);
+          *(uint32_t *)(*(uint32_t *)(v10 + 4) + 4) = *(uint32_t *)(v10 + 4);
+          **(uint32_t **)(v10 + 4) = *(uint32_t *)(v10 + 4);
+          *(uint32_t *)(*(uint32_t *)(v10 + 4) + 8) = *(uint32_t *)(v10 + 4);
+          *(uint32_t *)(v10 + 8) = 0;
+          Block2 = *(uint32_t *)(v4 + 0x10);
+          BalancedTree_EraseRange((uint32_t *)Block2, &v22, **(uint32_t ***)(Block2 + 4), *(uint32_t **)(Block2 + 4));
+          free(*(void **)(Block2 + 4));
+          free((void *)Block2);
+          Block3 = *(uint32_t *)(v4 + 0xC);
+          if ( *(uint32_t *)(Block3 + 0x14) >= 0x10u )
+            free(*(void **)Block3);
+          *(uint32_t *)(Block3 + 0x14) = 0xF;
+          *(uint32_t *)(Block3 + 0x10) = 0;
+          *(uint8_t *)Block3 = 0;
+          free((void *)Block3);
           v15 = v4;
-          if ( !*(_BYTE *)(v4 + 0x15) )
+          if ( !*(uint8_t *)(v4 + 0x15) )
           {
-            v16 = *(_DWORD *)(v4 + 8);
-            if ( *(_BYTE *)(v16 + 0x15) )
+            v16 = *(uint32_t *)(v4 + 8);
+            if ( *(uint8_t *)(v16 + 0x15) )
             {
-              for ( j = *(_DWORD *)(v4 + 4); !*(_BYTE *)(j + 0x15); j = *(_DWORD *)(j + 4) )
+              for ( j = *(uint32_t *)(v4 + 4); !*(uint8_t *)(j + 0x15); j = *(uint32_t *)(j + 4) )
               {
-                if ( v4 != *(_DWORD *)(j + 8) )
+                if ( v4 != *(uint32_t *)(j + 8) )
                   break;
                 v4 = j;
               }
@@ -764,12 +762,12 @@ char __thiscall Erase_Tree_Node_By_String_Key(_DWORD *this, int a2)
             }
             else
             {
-              v4 = *(_DWORD *)(v4 + 8);
-              for ( k = *(_DWORD *)v16; !*(_BYTE *)(k + 0x15); k = *(_DWORD *)k )
+              v4 = *(uint32_t *)(v4 + 8);
+              for ( k = *(uint32_t *)v16; !*(uint8_t *)(k + 0x15); k = *(uint32_t *)k )
                 v4 = k;
             }
           }
-          LOBYTE(i) = (unsigned __int8)STLMapIterator_Erase(v23 + 0x2C, &v21, v15);
+          LOBYTE(i) = (uint8_t)STLMapIterator_Erase(v23 + 0x2C, &v21, v15);
         }
         if ( v4 == v23[0x2D] )
           break;
@@ -790,8 +788,9 @@ char __thiscall Erase_Tree_Node_By_String_Key(_DWORD *this, int a2)
 // 1.1.0 FO: 0x0029BC40 | RVA: 0x0029C840 | VA: 0x0069C840 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall call_InitTreeAndClone_29C5C0(_DWORD *this, int a2)
+uint32_t *call_InitTreeAndClone_29C5C0(uint32_t *this, int a2)
 {
   InitTreeAndClone(this, a2);
   return this;
@@ -822,20 +821,20 @@ int __thiscall copy_assignment_op(int dest_obj, int src_obj)
 // FO: 0x0029BA20 | RVA: 0x0029C620 | VA: 0x0069C620 | address: VERIFIED
 // 1.1.0 FO: 0x0029BCA0 | RVA: 0x0029C8A0 | VA: 0x0069C8A0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int **__thiscall std::ofstream::`vector deleting destructor'(int **this, char a2)
+int **std::ofstream::`vector deleting destructor'(int **this, char a2)
 {
-  int **v2; // edi
+  int **pAddr;
 
-  v2 = this + 0xFFFFFFE8;
+  pAddr = this + 0xFFFFFFE8;
   std::ofstream::~ofstream<char,std::char_traits<char>>(this);
   *this = (int *)&std::ios_base::`vftable';
   std::ios_base::_Ios_base_dtor(this);
   if ( (a2 & 1) != 0 )
-    operator delete(v2);
-  return v2;
+    operator delete(pAddr);
+  return pAddr;
 }
-// 70F228: using guessed type void *std::ios_base::`vftable';
 
 //======================================================================
 // sub_29C670
@@ -843,8 +842,9 @@ int **__thiscall std::ofstream::`vector deleting destructor'(int **this, char a2
 // 1.1.0 FO: 0x0029BCF0 | RVA: 0x0029C8F0 | VA: 0x0069C8F0 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-void __stdcall sub_29C670(int a1, int a2)
+void sub_29C670(int a1, int a2)
 {
   std::vector<std::wstring>::_Destroy(a1, a2);
 }
@@ -856,19 +856,19 @@ void __stdcall sub_29C670(int a1, int a2)
 // name: GUESS (was unnamed in the original listing)
 // called by: ProcessStringKeyData
 //======================================================================
-_DWORD *__cdecl uses_InitTreeAndClone_BalancedTree_EraseRange_29C6A0(int a1, _DWORD **Block)
+uint32_t *uses_InitTreeAndClone_BalancedTree_EraseRange_29C6A0(int a1, uint32_t **Block)
 {
-  _DWORD *v2; // esi
-  int v4; // [esp+4h] [ebp-4h] BYREF
+  uint32_t *mallocRet;
+  int v4;
 
-  v2 = malloc(0x10u);
-  if ( v2 )
-    InitTreeAndClone(v2, (int)&a1);
+  mallocRet = malloc(0x10u);
+  if ( mallocRet )
+    InitTreeAndClone(mallocRet, (int)&a1);
   else
-    v2 = 0;
+    mallocRet = 0;
   BalancedTree_EraseRange(&a1, &v4, *Block, Block);
   free(Block);
-  return v2;
+  return mallocRet;
 }
 
 //======================================================================
@@ -876,26 +876,27 @@ _DWORD *__cdecl uses_InitTreeAndClone_BalancedTree_EraseRange_29C6A0(int a1, _DW
 // FO: 0x0029BB00 | RVA: 0x0029C700 | VA: 0x0069C700 | address: VERIFIED
 // 1.1.0 FO: 0x0029BD80 | RVA: 0x0029C980 | VA: 0x0069C980 | code: same
 // called by: ProcessStringKeyData, Process_Function_2A16B0
+// call: __thiscall
 //======================================================================
-void __thiscall ProcessTreeRange(_DWORD *this, int *a2, int *a3)
+void ProcessTreeRange(uint32_t *this, int *a2, int *a3)
 {
-  int *v4; // ecx
-  int v5; // eax
-  int j; // eax
-  int i; // eax
-  int v8; // [esp+4h] [ebp-4h] BYREF
+  int *v4;
+  int v5;
+  int j;
+  int i;
+  int v8;
 
   v4 = a2;
   while ( v4 != a3 )
   {
-    InsertOrFindQWordInTree(this, &v8, (_DWORD *)*(this + 1), v4 + 4);
+    InsertOrFindQWordInTree(this, &v8, (uint32_t *)*(this + 1), v4 + 4);
     v4 = a2;
-    if ( !*((_BYTE *)a2 + 0x21) )
+    if ( !*((uint8_t *)a2 + 0x21) )
     {
       v5 = a2[2];
-      if ( *(_BYTE *)(v5 + 0x21) )
+      if ( *(uint8_t *)(v5 + 0x21) )
       {
-        for ( i = a2[1]; !*(_BYTE *)(i + 0x21); i = *(_DWORD *)(i + 4) )
+        for ( i = a2[1]; !*(uint8_t *)(i + 0x21); i = *(uint32_t *)(i + 4) )
         {
           if ( v4 != *(int **)(i + 8) )
             break;
@@ -906,7 +907,7 @@ void __thiscall ProcessTreeRange(_DWORD *this, int *a2, int *a3)
       else
       {
         v4 = (int *)a2[2];
-        for ( j = *(_DWORD *)v5; !*(_BYTE *)(j + 0x21); j = *(_DWORD *)j )
+        for ( j = *(uint32_t *)v5; !*(uint8_t *)(j + 0x21); j = *(uint32_t *)j )
           v4 = (int *)j;
       }
       a2 = v4;
@@ -920,17 +921,18 @@ void __thiscall ProcessTreeRange(_DWORD *this, int *a2, int *a3)
 // 1.1.0 FO: 0x0029BE20 | RVA: 0x0029CA20 | VA: 0x0069CA20 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-void **__stdcall call_String_MoveAssign_29C7A0(void **a1, void **Src)
+void **call_String_MoveAssign_29C7A0(void **pDestString, void **Src)
 {
-  void **result; // eax
+  void **result;
 
-  if ( a1 )
+  if ( pDestString )
   {
-    a1[5] = (void *)0xF;
-    a1[4] = 0;
-    *(_BYTE *)a1 = 0;
-    return String_MoveAssign(a1, Src);
+    pDestString[5] = (void *)0xF;
+    pDestString[4] = 0;
+    *(uint8_t *)pDestString = 0;
+    return String_MoveAssign(pDestString, Src);
   }
   return result;
 }
@@ -941,8 +943,9 @@ void **__stdcall call_String_MoveAssign_29C7A0(void **a1, void **Src)
 // 1.1.0 FO: 0x0029BE60 | RVA: 0x0029CA60 | VA: 0x0069CA60 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void *__thiscall call_ReleaseBlock130_29C7E0(void *Block, char a2)
+void *call_ReleaseBlock130_29C7E0(void *Block, char a2)
 {
   ReleaseBlock130((int)Block);
   if ( (a2 & 1) != 0 )
@@ -955,22 +958,23 @@ void *__thiscall call_ReleaseBlock130_29C7E0(void *Block, char a2)
 // FO: 0x0029BC10 | RVA: 0x0029C810 | VA: 0x0069C810 | address: VERIFIED
 // 1.1.0 FO: 0x0029BE90 | RVA: 0x0029CA90 | VA: 0x0069CA90 | code: same
 // called by: Process_Function_2A16B0
+// call: __thiscall
 //======================================================================
-char __thiscall ConfigUsrInputINIRead(_DWORD *this)
+char ConfigUsrInputINIRead(uint32_t *this)
 {
-  _DWORD *v1; // ebx
-  _DWORD *v2; // esi
-  bool v3; // zf
-  int v4; // eax
-  _DWORD *v5; // ebx
-  int v6; // edi
-  int v7; // eax
-  int v8; // esi
-  void (__thiscall ***v9)(_DWORD, int); // esi
-  unsigned __int8 v11; // al
-  unsigned __int8 v12; // al
-  _DWORD *v13; // eax
-  _DWORD *v14; // esi
+  uint32_t *v1;
+  uint32_t *v2;
+  bool flag;
+  int v4;
+  uint32_t *pAddr;
+  int v6;
+  int v7;
+  int v8;
+  void (__thiscall ***v9)(uint32_t, int); // esi
+  uint8_t v11; // al
+  uint8_t v12; // al
+  uint32_t *v13; // eax
+  uint32_t *v14; // esi
   char *v15; // edi
   char *v16; // eax
   void **v17; // esi
@@ -986,12 +990,12 @@ char __thiscall ConfigUsrInputINIRead(_DWORD *this)
   char *v27; // eax
   int v28; // edi
   int v29; // ebx
-  _DWORD *v30; // eax
-  _DWORD *v31; // ecx
+  uint32_t *v30; // eax
+  uint32_t *v31; // ecx
   char *v32; // edi
   void **v33; // esi
-  _DWORD *v34; // edi
-  _DWORD *v35; // esi
+  uint32_t *v34; // edi
+  uint32_t *v35; // esi
   int *v36; // ecx
   int *v37; // eax
   int j; // eax
@@ -1000,8 +1004,8 @@ char __thiscall ConfigUsrInputINIRead(_DWORD *this)
   char *v41; // eax
   int v42; // edi
   int v43; // ebx
-  _DWORD *v44; // eax
-  _DWORD *v45; // ecx
+  uint32_t *v44; // eax
+  uint32_t *v45; // ecx
   int *v46; // edi
   int *v47; // esi
   int **v48; // ecx
@@ -1012,36 +1016,36 @@ char __thiscall ConfigUsrInputINIRead(_DWORD *this)
   int Locktype; // eax
   int v54; // edi
   int v55; // ebx
-  _DWORD *v56; // eax
-  _DWORD *v57; // ecx
+  uint32_t *v56; // eax
+  uint32_t *v57; // ecx
   char *v58; // esi
   char *v59; // edi
-  _WORD v60[128]; // [esp+4h] [ebp-BF8h] BYREF
-  _DWORD *v61[4]; // [esp+104h] [ebp-AF8h] BYREF
+  uint16_t v60[128]; // [esp+4h] [ebp-BF8h] BYREF
+  uint32_t *v61[4]; // [esp+104h] [ebp-AF8h] BYREF
   int v62; // [esp+114h] [ebp-AE8h] BYREF
   char v63[12]; // [esp+118h] [ebp-AE4h] BYREF
-  _DWORD *v64; // [esp+124h] [ebp-AD8h]
-  _DWORD *v65; // [esp+134h] [ebp-AC8h]
-  _DWORD *v66; // [esp+144h] [ebp-AB8h]
-  _DWORD *v67; // [esp+14Ch] [ebp-AB0h]
+  uint32_t *v64; // [esp+124h] [ebp-AD8h]
+  uint32_t *v65; // [esp+134h] [ebp-AC8h]
+  uint32_t *v66; // [esp+144h] [ebp-AB8h]
+  uint32_t *v67; // [esp+14Ch] [ebp-AB0h]
   int v68; // [esp+150h] [ebp-AACh]
   int v69; // [esp+154h] [ebp-AA8h]
-  _BYTE v70[12]; // [esp+15Ch] [ebp-AA0h] BYREF
+  uint8_t v70[12]; // [esp+15Ch] [ebp-AA0h] BYREF
   int v71; // [esp+168h] [ebp-A94h]
   int *v72[18]; // [esp+16Ch] [ebp-A90h] BYREF
-  _DWORD v73[2]; // [esp+1B4h] [ebp-A48h] BYREF
-  _DWORD pExceptionObject[2]; // [esp+1BCh] [ebp-A40h] BYREF
-  _DWORD v75[2]; // [esp+1C4h] [ebp-A38h] BYREF
+  uint32_t v73[2]; // [esp+1B4h] [ebp-A48h] BYREF
+  uint32_t pExceptionObject[2]; // [esp+1BCh] [ebp-A40h] BYREF
+  uint32_t v75[2]; // [esp+1C4h] [ebp-A38h] BYREF
   char *v76; // [esp+1CCh] [ebp-A30h] BYREF
   char *v77; // [esp+1D0h] [ebp-A2Ch] BYREF
   std::_Lockit v78; // [esp+1D4h] [ebp-A28h] BYREF
   int v79; // [esp+1D8h] [ebp-A24h]
-  _DWORD *v80; // [esp+1DCh] [ebp-A20h]
+  uint32_t *v80; // [esp+1DCh] [ebp-A20h]
   void *i; // [esp+1E0h] [ebp-A1Ch] BYREF
   char v82; // [esp+1E7h] [ebp-A15h]
   char *Context; // [esp+1E8h] [ebp-A14h] BYREF
   char *WideStringObject; // [esp+1ECh] [ebp-A10h] BYREF
-  _DWORD *v85; // [esp+1F0h] [ebp-A0Ch]
+  uint32_t *v85; // [esp+1F0h] [ebp-A0Ch]
   CHAR PathName[1024]; // [esp+1F4h] [ebp-A08h] BYREF
   char FileName[1024]; // [esp+5F4h] [ebp-608h] BYREF
   wchar_t Src[128]; // [esp+9F4h] [ebp-208h] BYREF
@@ -1065,20 +1069,20 @@ char __thiscall ConfigUsrInputINIRead(_DWORD *this)
     return 0;
   }
   v2 = v61[0] + 1;
-  v3 = *(_DWORD **)((char *)&v61[3] + v61[0][1]) == 0;
+  flag = *(uint32_t **)((char *)&v61[3] + v61[0][1]) == 0;
   v79 = 0;
-  if ( v3 )
+  if ( flag )
   {
     while ( 1 )
     {
       memset(String, 0, 0x100u);
-      v11 = std::ios::widen((_DWORD **)((char *)v61 + *v2), 0xA);
+      v11 = std::ios::widen((uint32_t **)((char *)v61 + *v2), 0xA);
       ReadStreamData(v61, String, 0x100, v11);
       if ( !strcmp(String, &NullStr) )
         goto LABEL_136;
       memset(v60, 0, sizeof(v60));
       LOBYTE(v60[1]) = String[2];
-      v60[0] = *(_WORD *)String;
+      v60[0] = *(uint16_t *)String;
       if ( !strcmp((const char *)v60, "###") )
       {
         qmemcpy(v60, &String[3], sizeof(v60));
@@ -1094,9 +1098,9 @@ char __thiscall ConfigUsrInputINIRead(_DWORD *this)
           memset(String, 0, 0x100u);
           memset(Src, 0, sizeof(Src));
           memset(v60, 0, sizeof(v60));
-          v12 = std::ios::widen((_DWORD **)((char *)v61 + v61[0][1]), 0xA);
+          v12 = std::ios::widen((uint32_t **)((char *)v61 + v61[0][1]), 0xA);
           ReadStreamData(v61, String, 0x100, v12);
-          v60[0] = *(_WORD *)String;
+          v60[0] = *(uint16_t *)String;
           LOBYTE(v60[1]) = String[2];
           if ( !strcmp((const char *)v60, "###") )
           {
@@ -1113,7 +1117,7 @@ char __thiscall ConfigUsrInputINIRead(_DWORD *this)
               v85 = 0;
             }
             WideStringObject = (char *)CreateWideStringObject(Src);
-            *STLMap_FindOrInsert(v1 + 0x2C, (unsigned int *)&WideStringObject) = v14;
+            *STLMap_FindOrInsert(v1 + 0x2C, (uint32_t *)&WideStringObject) = v14;
             ClearVectorList(v14);
             v79 = 2;
           }
@@ -1144,38 +1148,38 @@ char __thiscall ConfigUsrInputINIRead(_DWORD *this)
           }
           if ( !strcmp("00000", Context) )
             goto LABEL_37;
-          v34 = (_DWORD *)v80[0x35];
-          v35 = (_DWORD *)*v34;
-          if ( (_DWORD *)*v34 == v34 )
+          v34 = (uint32_t *)v80[0x35];
+          v35 = (uint32_t *)*v34;
+          if ( (uint32_t *)*v34 == v34 )
             goto LABEL_93;
           do
           {
             if ( !strcmp((const char *)v35[6], Context) )
               break;
-            if ( !*((_BYTE *)v35 + 0x21) )
+            if ( !*((uint8_t *)v35 + 0x21) )
             {
               v36 = (int *)v35[2];
-              if ( *((_BYTE *)v36 + 0x21) )
+              if ( *((uint8_t *)v36 + 0x21) )
               {
-                for ( j = v35[1]; !*(_BYTE *)(j + 0x21); j = *(_DWORD *)(j + 4) )
+                for ( j = v35[1]; !*(uint8_t *)(j + 0x21); j = *(uint32_t *)(j + 4) )
                 {
-                  if ( v35 != *(_DWORD **)(j + 8) )
+                  if ( v35 != *(uint32_t **)(j + 8) )
                     break;
-                  v35 = (_DWORD *)j;
+                  v35 = (uint32_t *)j;
                 }
-                v35 = (_DWORD *)j;
+                v35 = (uint32_t *)j;
               }
               else
               {
                 v37 = (int *)*v36;
-                if ( !*(_BYTE *)(*v36 + 0x21) )
+                if ( !*(uint8_t *)(*v36 + 0x21) )
                 {
                   do
                   {
                     v36 = v37;
                     v37 = (int *)*v37;
                   }
-                  while ( !*((_BYTE *)v37 + 0x21) );
+                  while ( !*((uint8_t *)v37 + 0x21) );
                 }
                 v35 = v36;
               }
@@ -1191,12 +1195,12 @@ LABEL_93:
             {
               if ( !strcmp((const char *)v47[6], Context) )
                 break;
-              if ( !*((_BYTE *)v47 + 0x21) )
+              if ( !*((uint8_t *)v47 + 0x21) )
               {
                 v48 = (int **)v47[2];
-                if ( *((_BYTE *)v48 + 0x21) )
+                if ( *((uint8_t *)v48 + 0x21) )
                 {
-                  for ( k = (int *)v47[1]; !*((_BYTE *)k + 0x21); k = (int *)k[1] )
+                  for ( k = (int *)v47[1]; !*((uint8_t *)k + 0x21); k = (int *)k[1] )
                   {
                     if ( v47 != (int *)k[2] )
                       break;
@@ -1206,39 +1210,39 @@ LABEL_93:
                 }
                 else
                 {
-                  for ( m = *v48; !*((_BYTE *)m + 0x21); m = (int *)*m )
+                  for ( m = *v48; !*((uint8_t *)m + 0x21); m = (int *)*m )
                     v48 = (int **)m;
                   v47 = (int *)v48;
                 }
               }
             }
             v51 = v85[1];
-            v52 = *(_DWORD *)(v51 + 4);
-            v3 = *(_BYTE *)(v52 + 0x21) == 0;
+            v52 = *(uint32_t *)(v51 + 4);
+            flag = *(uint8_t *)(v52 + 0x21) == 0;
             Context = (char *)v51;
-            if ( v3 )
+            if ( flag )
             {
               do
               {
-                if ( *(_QWORD *)(v52 + 0x10) >= *((_QWORD *)v18 + 2) )
+                if ( *(uint64_t *)(v52 + 0x10) >= *((uint64_t *)v18 + 2) )
                 {
                   v51 = v52;
-                  v52 = *(_DWORD *)v52;
+                  v52 = *(uint32_t *)v52;
                 }
                 else
                 {
-                  v52 = *(_DWORD *)(v52 + 8);
+                  v52 = *(uint32_t *)(v52 + 8);
                 }
               }
-              while ( !*(_BYTE *)(v52 + 0x21) );
+              while ( !*(uint8_t *)(v52 + 0x21) );
               v18 = i;
               Context = (char *)v51;
             }
             Locktype = v51;
-            if ( v51 == v85[1] || *((_QWORD *)v18 + 2) < *(_QWORD *)(v51 + 0x10) )
+            if ( v51 == v85[1] || *((uint64_t *)v18 + 2) < *(uint64_t *)(v51 + 0x10) )
             {
-              v54 = *((_DWORD *)v18 + 4);
-              v55 = *((_DWORD *)v18 + 5);
+              v54 = *((uint32_t *)v18 + 4);
+              v55 = *((uint32_t *)v18 + 5);
               v56 = malloc(0x28u);
               if ( !v56 )
               {
@@ -1250,8 +1254,8 @@ LABEL_93:
               *v56 = v85[1];
               v56[1] = v57[1];
               v56[2] = v57[1];
-              *((_WORD *)v56 + 0x10) = 0;
-              if ( v56 != (_DWORD *)0xFFFFFFF0 )
+              *((uint16_t *)v56 + 0x10) = 0;
+              if ( v56 != (uint32_t *)0xFFFFFFF0 )
               {
                 v56[4] = v54;
                 v56[5] = v55;
@@ -1261,20 +1265,20 @@ LABEL_93:
               R_InsertRoomData(v85, &v78, (int)Context, v56);
               Locktype = v78._Locktype;
             }
-            *(_DWORD *)(Locktype + 0x18) |= v47[4];
-            *(_DWORD *)(Locktype + 0x1C) |= v47[5];
+            *(uint32_t *)(Locktype + 0x18) |= v47[4];
+            *(uint32_t *)(Locktype + 0x1C) |= v47[5];
           }
           else
           {
             v39 = (char *)v85[1];
-            v40 = (int *)*((_DWORD *)v39 + 1);
-            v3 = *((_BYTE *)v40 + 0x21) == 0;
+            v40 = (int *)*((uint32_t *)v39 + 1);
+            flag = *((uint8_t *)v40 + 0x21) == 0;
             Context = v39;
-            if ( v3 )
+            if ( flag )
             {
               do
               {
-                if ( *((_QWORD *)v40 + 2) >= *((_QWORD *)v18 + 2) )
+                if ( *((uint64_t *)v40 + 2) >= *((uint64_t *)v18 + 2) )
                 {
                   v39 = (char *)v40;
                   v40 = (int *)*v40;
@@ -1284,15 +1288,15 @@ LABEL_93:
                   v40 = (int *)v40[2];
                 }
               }
-              while ( !*((_BYTE *)v40 + 0x21) );
+              while ( !*((uint8_t *)v40 + 0x21) );
               v18 = i;
               Context = v39;
             }
             v41 = v39;
-            if ( v39 == (char *)v85[1] || *((_QWORD *)v18 + 2) < *((_QWORD *)v39 + 2) )
+            if ( v39 == (char *)v85[1] || *((uint64_t *)v18 + 2) < *((uint64_t *)v39 + 2) )
             {
-              v42 = *((_DWORD *)v18 + 4);
-              v43 = *((_DWORD *)v18 + 5);
+              v42 = *((uint32_t *)v18 + 4);
+              v43 = *((uint32_t *)v18 + 5);
               v44 = malloc(0x28u);
               if ( !v44 )
               {
@@ -1304,8 +1308,8 @@ LABEL_93:
               *v44 = v85[1];
               v44[1] = v45[1];
               v44[2] = v45[1];
-              *((_WORD *)v44 + 0x10) = 0;
-              if ( v44 != (_DWORD *)0xFFFFFFF0 )
+              *((uint16_t *)v44 + 0x10) = 0;
+              if ( v44 != (uint32_t *)0xFFFFFFF0 )
               {
                 v44[4] = v42;
                 v44[5] = v43;
@@ -1315,8 +1319,8 @@ LABEL_93:
               R_InsertRoomData(v85, &v77, (int)Context, v44);
               v41 = v77;
             }
-            *((_DWORD *)v41 + 6) |= v35[4];
-            *((_DWORD *)v41 + 7) |= v35[5];
+            *((uint32_t *)v41 + 6) |= v35[4];
+            *((uint32_t *)v41 + 7) |= v35[5];
           }
         }
         else
@@ -1349,12 +1353,12 @@ LABEL_37:
           {
             if ( !strcmp((const char *)v21[6], WideStringObject) )
               break;
-            if ( !*((_BYTE *)v21 + 0x21) )
+            if ( !*((uint8_t *)v21 + 0x21) )
             {
               v22 = (int **)v21[2];
-              if ( *((_BYTE *)v22 + 0x21) )
+              if ( *((uint8_t *)v22 + 0x21) )
               {
-                for ( n = (int *)v21[1]; !*((_BYTE *)n + 0x21); n = (int *)n[1] )
+                for ( n = (int *)v21[1]; !*((uint8_t *)n + 0x21); n = (int *)n[1] )
                 {
                   if ( v21 != (int *)n[2] )
                     break;
@@ -1364,21 +1368,21 @@ LABEL_37:
               }
               else
               {
-                for ( ii = *v22; !*((_BYTE *)ii + 0x21); ii = (int *)*ii )
+                for ( ii = *v22; !*((uint8_t *)ii + 0x21); ii = (int *)*ii )
                   v22 = (int **)ii;
                 v21 = (int *)v22;
               }
             }
           }
           v25 = (char *)v85[1];
-          v26 = (int *)*((_DWORD *)v25 + 1);
-          v3 = *((_BYTE *)v26 + 0x21) == 0;
+          v26 = (int *)*((uint32_t *)v25 + 1);
+          flag = *((uint8_t *)v26 + 0x21) == 0;
           WideStringObject = v25;
-          if ( v3 )
+          if ( flag )
           {
             do
             {
-              if ( *((_QWORD *)v26 + 2) >= *((_QWORD *)v18 + 2) )
+              if ( *((uint64_t *)v26 + 2) >= *((uint64_t *)v18 + 2) )
               {
                 v25 = (char *)v26;
                 v26 = (int *)*v26;
@@ -1388,15 +1392,15 @@ LABEL_37:
                 v26 = (int *)v26[2];
               }
             }
-            while ( !*((_BYTE *)v26 + 0x21) );
+            while ( !*((uint8_t *)v26 + 0x21) );
             v18 = i;
             WideStringObject = v25;
           }
           v27 = v25;
-          if ( v25 == (char *)v85[1] || *((_QWORD *)v18 + 2) < *((_QWORD *)v25 + 2) )
+          if ( v25 == (char *)v85[1] || *((uint64_t *)v18 + 2) < *((uint64_t *)v25 + 2) )
           {
-            v28 = *((_DWORD *)v18 + 4);
-            v29 = *((_DWORD *)v18 + 5);
+            v28 = *((uint32_t *)v18 + 4);
+            v29 = *((uint32_t *)v18 + 5);
             v30 = malloc(0x28u);
             if ( !v30 )
             {
@@ -1408,8 +1412,8 @@ LABEL_37:
             *v30 = v85[1];
             v30[1] = v31[1];
             v30[2] = v31[1];
-            *((_WORD *)v30 + 0x10) = 0;
-            if ( v30 != (_DWORD *)0xFFFFFFF0 )
+            *((uint16_t *)v30 + 0x10) = 0;
+            if ( v30 != (uint32_t *)0xFFFFFFF0 )
             {
               v30[4] = v28;
               v30[5] = v29;
@@ -1419,8 +1423,8 @@ LABEL_37:
             R_InsertRoomData(v85, &v76, (int)WideStringObject, v30);
             v27 = v76;
           }
-          *((_DWORD *)v27 + 6) |= v21[4];
-          *((_DWORD *)v27 + 7) |= v21[5];
+          *((uint32_t *)v27 + 6) |= v21[4];
+          *((uint32_t *)v27 + 7) |= v21[5];
         }
       }
       else
@@ -1475,16 +1479,16 @@ LABEL_141:
       }
 LABEL_136:
       v2 = v61[0] + 1;
-      if ( *(_DWORD **)((char *)&v61[3] + v61[0][1]) )
+      if ( *(uint32_t **)((char *)&v61[3] + v61[0][1]) )
         break;
       v1 = v80;
     }
   }
   OSReport("User input config file load succeded\n");
   Close_File_Stream_Handle_Errors((char *)v61);
-  *(_DWORD **)((char *)v61 + v61[0][1]) = &std::ifstream::`vftable';
+  *(uint32_t **)((char *)v61 + v61[0][1]) = &std::ifstream::`vftable';
   v62 = (int)&std::filebuf::`vftable';
-  if ( v71 && (_BYTE *)*v64 == v70 )
+  if ( v71 && (uint8_t *)*v64 == v70 )
   {
     v4 = v69;
     *v64 = v68;
@@ -1494,201 +1498,193 @@ LABEL_136:
   if ( v70[8] )
     std::filebuf::close((int)&v62);
   v62 = (int)&std::streambuf::`vftable';
-  v5 = v67;
+  pAddr = v67;
   if ( v67 )
   {
     v6 = *v67;
     if ( *v67 )
     {
       std::_Lockit::_Lockit(&v78, 0);
-      v7 = *(_DWORD *)(v6 + 4);
+      v7 = *(uint32_t *)(v6 + 4);
       if ( v7 && v7 != 0xFFFFFFFF )
-        *(_DWORD *)(v6 + 4) = v7 - 1;
-      v8 = -(*(_DWORD *)(v6 + 4) == 0);
+        *(uint32_t *)(v6 + 4) = v7 - 1;
+      v8 = -(*(uint32_t *)(v6 + 4) == 0);
       std::_Lockit::~_Lockit(&v78);
-      v9 = (void (__thiscall ***)(_DWORD, int))(v6 & v8);
+      v9 = (void (__thiscall ***)(uint32_t, int))(v6 & v8);
       if ( v9 )
         (**v9)(v9, 1);
     }
-    operator delete(v5);
+    operator delete(pAddr);
   }
   std::_Mutex::~_Mutex((LPCRITICAL_SECTION *)v63);
-  *(_DWORD **)((char *)v61 + v61[0][1]) = &std::istream::`vftable';
+  *(uint32_t **)((char *)v61 + v61[0][1]) = &std::istream::`vftable';
   v72[0] = (int *)&std::ios_base::`vftable';
   std::ios_base::_Ios_base_dtor(v72);
   return 1;
 }
-// 70F1D0: using guessed type void *stdext::bad_alloc::`vftable';
-// 70F228: using guessed type void *std::ios_base::`vftable';
-// 70F234: using guessed type void *std::istream::`vftable';
-// 70F30C: using guessed type void *std::streambuf::`vftable';
-// 70F39C: using guessed type void *std::filebuf::`vftable';
-// 70F410: using guessed type void *std::ifstream::`vftable';
-// 82CA29: using guessed type char g_MOUSE_SENS;
-// E22868: using guessed type char g_QlocMosueAiming;
-// E2286B: using guessed type char byte_E2286B;
 
 //======================================================================
 // ConfigInputINIWrite
 // FO: 0x0029CF20 | RVA: 0x0029DB20 | VA: 0x0069DB20 | address: VERIFIED
 // 1.1.0 FO: 0x0029D1A0 | RVA: 0x0029DDA0 | VA: 0x0069DDA0 | code: same
 // called by: Process_Function_2A16B0
+// call: __thiscall
 //======================================================================
-char __thiscall ConfigInputINIWrite(_DWORD *this)
+char ConfigInputINIWrite(uint32_t *this)
 {
-  _DWORD *v1; // ebx
-  const char *v2; // eax
-  _DWORD *v3; // eax
-  _DWORD *v4; // esi
-  int v5; // eax
-  const char *v6; // edi
-  const char **inserted; // eax
-  int v8; // ecx
-  const char *v9; // edi
-  const char **v10; // eax
-  char *v11; // eax
-  const char **v12; // eax
-  int **v13; // eax
-  int *j; // eax
-  int i; // eax
-  int *v16; // eax
-  unsigned int v17; // esi
-  unsigned int v18; // edi
-  const char *v19; // eax
-  const char *v20; // ebx
-  _DWORD *v21; // eax
-  _DWORD *v22; // ecx
-  const char *v23; // ebx
-  int *v24; // edx
-  bool v25; // zf
-  _DWORD *v26; // esi
-  int v27; // eax
-  int v28; // edi
-  int v29; // eax
-  int v30; // ebx
-  _DWORD *v31; // eax
-  int v32; // edx
-  int *v33; // ecx
-  int **v34; // eax
-  int *n; // eax
-  int *m; // eax
-  int *v37; // ebx
-  int *v38; // esi
-  const char *v39; // eax
-  int *v40; // eax
-  unsigned int v41; // esi
-  unsigned int v42; // edi
-  int v43; // eax
-  int v44; // ebx
-  _DWORD *v45; // eax
-  _DWORD *v46; // ecx
-  const char *v47; // ebx
-  int v48; // edx
-  _DWORD *v49; // esi
-  int v50; // eax
-  int v51; // edi
-  int v52; // eax
-  int v53; // ebx
-  _DWORD *v54; // eax
-  int v55; // edx
-  int v56; // ecx
-  int v57; // eax
-  int kk; // eax
-  int jj; // eax
-  int **v60; // eax
-  int *nn; // eax
-  int *mm; // eax
-  int *v63; // eax
-  int *v64; // ebx
-  int v65; // eax
-  _DWORD *v66; // esi
-  int v67; // ecx
-  int v68; // eax
-  int v69; // edi
-  int v70; // eax
-  _DWORD *v71; // eax
-  int v72; // eax
-  int v73; // edi
-  int v74; // eax
-  int v75; // eax
-  _DWORD *v76; // eax
-  _DWORD *v77; // esi
-  unsigned int v78; // edx
-  int v79; // ecx
-  unsigned int v80; // ebx
-  int *v81; // eax
-  const char *v82; // edi
-  _DWORD *v83; // eax
-  unsigned int v84; // edx
-  _DWORD *v85; // esi
-  int v86; // eax
-  int v87; // edi
-  int v88; // eax
-  int v89; // ebx
-  _DWORD *v90; // eax
-  const char **v91; // eax
-  int **v92; // ecx
-  int *i2; // eax
-  int *i1; // eax
-  int **v95; // eax
-  int *v96; // esi
-  _DWORD *v97; // ebx
-  int i3; // edi
-  int v99; // eax
-  const char *v100; // eax
-  const char *v101; // ebx
-  const char **v102; // eax
-  _DWORD *v103; // ebx
-  int *v104; // eax
-  int *v105; // esi
-  const char *v106; // eax
-  const char **v107; // eax
-  const char *v108; // esi
-  int i4; // edi
-  int v110; // eax
-  const char *v111; // eax
-  const char *v112; // ebx
-  const char **v113; // eax
-  int **v114; // eax
-  int *v115; // esi
-  int i5; // edi
-  const char *v117; // eax
-  const char *v118; // ebx
-  const char **v119; // eax
-  int **v120; // eax
-  int *v121; // esi
-  int i6; // edi
-  int v123; // eax
-  const char *v124; // eax
-  const char *v125; // ebx
-  const char **v126; // eax
-  int **v127; // eax
-  int *v128; // esi
-  int i7; // edi
-  const char *v130; // eax
-  const char *v131; // ebx
-  const char **v132; // eax
-  int v134; // [esp+8h] [ebp-218h]
-  char v135[88]; // [esp+14h] [ebp-20Ch] BYREF
-  int v136; // [esp+6Ch] [ebp-1B4h]
-  int *v137[19]; // [esp+74h] [ebp-1ACh] BYREF
-  unsigned int v138; // [esp+C0h] [ebp-160h]
-  _DWORD v139[2]; // [esp+C4h] [ebp-15Ch] BYREF
-  _DWORD v140[2]; // [esp+CCh] [ebp-154h] BYREF
-  int v141; // [esp+D4h] [ebp-14Ch]
-  int v142; // [esp+D8h] [ebp-148h]
-  void **v143; // [esp+E4h] [ebp-13Ch] BYREF
-  const char *v144; // [esp+E8h] [ebp-138h]
-  __int64 v145; // [esp+ECh] [ebp-134h] BYREF
-  int v146; // [esp+F4h] [ebp-12Ch] BYREF
-  unsigned __int64 pExceptionObject; // [esp+F8h] [ebp-128h] BYREF
-  const char *ii; // [esp+100h] [ebp-120h] BYREF
-  __int64 v149; // [esp+104h] [ebp-11Ch] BYREF
-  const char *v150; // [esp+10Ch] [ebp-114h] BYREF
-  int k; // [esp+110h] [ebp-110h] BYREF
-  _DWORD *v152; // [esp+114h] [ebp-10Ch]
-  int *v153; // [esp+118h] [ebp-108h] BYREF
-  char Buffer[256]; // [esp+11Ch] [ebp-104h] BYREF
+  uint32_t *v1;
+  const char *v2;
+  uint32_t *v3;
+  uint32_t *v4;
+  int v5;
+  const char *v6;
+  const char **inserted;
+  int v8;
+  const char *v9;
+  const char **rFindOrInsertRoomDataRet;
+  char *v11;
+  const char **rFindOrInsertRoomDataRet2;
+  int **v13;
+  int *j;
+  int i;
+  int *v16;
+  uint32_t v17;
+  uint32_t v18;
+  const char *v19;
+  const char *v20;
+  uint32_t *mallocRet;
+  uint32_t *v22;
+  const char *v23;
+  int *v24;
+  bool flag;
+  uint32_t *v26;
+  int v27;
+  int v28;
+  int v29;
+  int v30;
+  uint32_t *mallocRet2;
+  int v32;
+  int *v33;
+  int **v34;
+  int *n;
+  int *m;
+  int *v37;
+  int *v38;
+  const char *v39;
+  int *v40;
+  uint32_t v41;
+  uint32_t v42;
+  int v43;
+  int v44;
+  uint32_t *mallocRet3;
+  uint32_t *v46;
+  const char *v47;
+  int k2;
+  uint32_t *v49;
+  int v50;
+  int v51;
+  int v52;
+  int v53;
+  uint32_t *mallocRet4;
+  int v55;
+  int v56;
+  int v57;
+  int kk;
+  int jj;
+  int **v60;
+  int *nn;
+  int *mm;
+  int *v63;
+  int *v64;
+  int v65;
+  uint32_t *v66;
+  int v67;
+  int v68;
+  int v69;
+  int v70;
+  uint32_t *mallocRet5;
+  int v72;
+  int v73;
+  int v74;
+  int v75;
+  uint32_t *mallocRet6;
+  uint32_t *v77;
+  uint32_t v78;
+  int v79;
+  uint32_t v80;
+  int *v81;
+  const char *v82;
+  uint32_t *mallocRet7;
+  uint32_t v84;
+  uint32_t *v85;
+  int v86;
+  int v87;
+  int v88;
+  int v89;
+  uint32_t *mallocRet8;
+  const char **rFindOrInsertRoomDataRet3;
+  int **v92;
+  int *i2;
+  int *i1;
+  int **v95;
+  int *v96;
+  uint32_t *v97;
+  int i3;
+  int v99;
+  const char *v100;
+  const char *v101;
+  const char **rFindOrInsertRoomDataRet4;
+  uint32_t *v103;
+  int *v104;
+  int *v105;
+  const char *v106;
+  const char **v107;
+  const char *v108;
+  int i4;
+  int v110;
+  const char *v111;
+  const char *v112;
+  const char **rFindOrInsertRoomDataRet5;
+  int **v114;
+  int *v115;
+  int i5;
+  const char *v117;
+  const char *v118;
+  const char **rFindOrInsertRoomDataRet6;
+  int **v120;
+  int *v121;
+  int i6;
+  int v123;
+  const char *v124;
+  const char *v125;
+  const char **rFindOrInsertRoomDataRet7;
+  int **v127;
+  int *v128;
+  int i7;
+  const char *v130;
+  const char *v131;
+  const char **rFindOrInsertRoomDataRet8;
+  int v134;
+  char v135[88];
+  int v136;
+  int *v137[19];
+  uint32_t v138;
+  uint32_t v139[2];
+  uint32_t v140[2];
+  int v141;
+  int v142;
+  void **v143;
+  const char *v144;
+  int64_t v145;
+  int v146;
+  uint64_t pExceptionObject;
+  const char *ii;
+  int64_t v149;
+  const char *v150;
+  int k;
+  uint32_t *v152;
+  int *v153;
+  char Buffer[256];
 
   v1 = this;
   v152 = this;
@@ -1711,21 +1707,21 @@ char __thiscall ConfigInputINIWrite(_DWORD *this)
     memset(Buffer, 0, sizeof(Buffer));
     sprintf_3(Buffer, "\n###KEYBOARD\n\n");
     std::ostream::write(v135, (int)Buffer, strlen(Buffer), 0);
-    v3 = (_DWORD *)v1[1];
-    v4 = (_DWORD *)*v3;
-    if ( (_DWORD *)*v3 != v3 )
+    v3 = (uint32_t *)v1[1];
+    v4 = (uint32_t *)*v3;
+    if ( (uint32_t *)*v3 != v3 )
     {
       do
       {
         memset(Buffer, 0, sizeof(Buffer));
-        if ( *((_QWORD *)v4 + 3) )
+        if ( *((uint64_t *)v4 + 3) )
         {
           v5 = v4[6] & 0x1FF;
           if ( v5 )
           {
-            pExceptionObject = (unsigned int)v5;
+            pExceptionObject = (uint32_t)v5;
             v6 = *(const char **)FindOrInsertTreeEntry(v1 + 0x34, &pExceptionObject);
-            inserted = (const char **)R_FindOrInsertRoomData(v1 + 0x30, (_QWORD *)v4 + 2);
+            inserted = (const char **)R_FindOrInsertRoomData(v1 + 0x30, (uint64_t *)v4 + 2);
             sprintf_3(Buffer, "%s = %s\n", *inserted, v6);
             std::ostream::write(v135, (int)Buffer, strlen(Buffer), 0);
           }
@@ -1733,7 +1729,7 @@ char __thiscall ConfigInputINIWrite(_DWORD *this)
             goto LABEL_15;
           memset(Buffer, 0, sizeof(Buffer));
           v8 = v4[7];
-          if ( *((_QWORD *)v4 + 3) )
+          if ( *((uint64_t *)v4 + 3) )
           {
             LODWORD(v145) = v4[6] & 0xFFFFFE00;
             HIDWORD(v145) = v8;
@@ -1743,41 +1739,41 @@ char __thiscall ConfigInputINIWrite(_DWORD *this)
           {
             v9 = "00000";
           }
-          v10 = (const char **)R_FindOrInsertRoomData(v1 + 0x30, (_QWORD *)v4 + 2);
-          sprintf_3(Buffer, "%s = %s\n", *v10, v9);
+          rFindOrInsertRoomDataRet = (const char **)R_FindOrInsertRoomData(v1 + 0x30, (uint64_t *)v4 + 2);
+          sprintf_3(Buffer, "%s = %s\n", *rFindOrInsertRoomDataRet, v9);
           v11 = &Buffer[strlen(Buffer) + 1];
         }
         else
         {
           memset(Buffer, 0, sizeof(Buffer));
-          v12 = (const char **)R_FindOrInsertRoomData(v1 + 0x30, (_QWORD *)v4 + 2);
-          sprintf_3(Buffer, "%s = %s\n", *v12, "00000");
+          rFindOrInsertRoomDataRet2 = (const char **)R_FindOrInsertRoomData(v1 + 0x30, (uint64_t *)v4 + 2);
+          sprintf_3(Buffer, "%s = %s\n", *rFindOrInsertRoomDataRet2, "00000");
           v11 = &Buffer[strlen(Buffer) + 1];
         }
         std::ostream::write(v135, (int)Buffer, v11 - &Buffer[1], 0);
 LABEL_15:
-        if ( !*((_BYTE *)v4 + 0x21) )
+        if ( !*((uint8_t *)v4 + 0x21) )
         {
           v13 = (int **)v4[2];
-          if ( *((_BYTE *)v13 + 0x21) )
+          if ( *((uint8_t *)v13 + 0x21) )
           {
-            for ( i = v4[1]; !*(_BYTE *)(i + 0x21); i = *(_DWORD *)(i + 4) )
+            for ( i = v4[1]; !*(uint8_t *)(i + 0x21); i = *(uint32_t *)(i + 4) )
             {
-              if ( v4 != *(_DWORD **)(i + 8) )
+              if ( v4 != *(uint32_t **)(i + 8) )
                 break;
-              v4 = (_DWORD *)i;
+              v4 = (uint32_t *)i;
             }
-            v4 = (_DWORD *)i;
+            v4 = (uint32_t *)i;
           }
           else
           {
-            v4 = (_DWORD *)v4[2];
-            for ( j = *v13; !*((_BYTE *)j + 0x21); j = (int *)*j )
+            v4 = (uint32_t *)v4[2];
+            for ( j = *v13; !*((uint8_t *)j + 0x21); j = (int *)*j )
               v4 = j;
           }
         }
       }
-      while ( v4 != (_DWORD *)v1[1] );
+      while ( v4 != (uint32_t *)v1[1] );
     }
     memset(Buffer, 0, sizeof(Buffer));
     sprintf_3(Buffer, "\n###GAME_CONTROLLER\n\n");
@@ -1792,96 +1788,96 @@ LABEL_15:
         {
           memset(Buffer, 0, sizeof(Buffer));
           v17 = v153[6] & (1LL << k);
-          v18 = v153[7] & ((unsigned __int64)(1LL << k) >> 0x20);
+          v18 = v153[7] & ((uint64_t)(1LL << k) >> 0x20);
           v19 = *(const char **)(v152[0x3D] + 4);
           v20 = (const char *)v152[0x3D];
           while ( !v19[0x21] )
           {
-            if ( *((_QWORD *)v19 + 2) >= __PAIR64__(v18, v17) )
+            if ( *((uint64_t *)v19 + 2) >= __PAIR64__(v18, v17) )
             {
               v20 = v19;
               v19 = *(const char **)v19;
             }
             else
             {
-              v19 = (const char *)*((_DWORD *)v19 + 2);
+              v19 = (const char *)*((uint32_t *)v19 + 2);
             }
           }
-          if ( v20 == (const char *)v152[0x3D] || __PAIR64__(v18, v17) < *((_QWORD *)v20 + 2) )
+          if ( v20 == (const char *)v152[0x3D] || __PAIR64__(v18, v17) < *((uint64_t *)v20 + 2) )
           {
-            v21 = malloc(0x28u);
-            if ( !v21 )
+            mallocRet = malloc(0x28u);
+            if ( !mallocRet )
             {
               HIDWORD(pExceptionObject) = "bad allocation";
               LODWORD(pExceptionObject) = &stdext::bad_alloc::`vftable';
               _CxxThrowException(&pExceptionObject, (_ThrowInfo *)&_TI2_AVbad_alloc_stdext__);
             }
             v22 = v152;
-            *v21 = v152[0x3D];
-            v21[1] = v22[0x3D];
-            v21[2] = v22[0x3D];
-            *((_WORD *)v21 + 0x10) = 0;
-            if ( v21 != (_DWORD *)0xFFFFFFF0 )
+            *mallocRet = v152[0x3D];
+            mallocRet[1] = v22[0x3D];
+            mallocRet[2] = v22[0x3D];
+            *((uint16_t *)mallocRet + 0x10) = 0;
+            if ( mallocRet != (uint32_t *)0xFFFFFFF0 )
             {
-              v21[4] = v17;
-              v21[5] = v18;
-              v21[6] = 0;
+              mallocRet[4] = v17;
+              mallocRet[5] = v18;
+              mallocRet[6] = 0;
             }
-            R_FindRoomTreePosition(v152 + 0x3C, &v150, (int)v20, v21);
+            R_FindRoomTreePosition(v152 + 0x3C, &v150, (int)v20, mallocRet);
             v20 = v150;
           }
-          v23 = (const char *)*((_DWORD *)v20 + 6);
+          v23 = (const char *)*((uint32_t *)v20 + 6);
           if ( v23 )
           {
             v24 = v153;
-            v25 = *((_QWORD *)v153 + 3) == 0;
+            flag = *((uint64_t *)v153 + 3) == 0;
             ii = "00000";
-            if ( !v25 )
+            if ( !flag )
               ii = v23;
             v26 = v152;
-            v27 = *(_DWORD *)(v152[0x31] + 4);
+            v27 = *(uint32_t *)(v152[0x31] + 4);
             v28 = v152[0x31];
-            if ( !*(_BYTE *)(v27 + 0x21) )
+            if ( !*(uint8_t *)(v27 + 0x21) )
             {
               do
               {
-                if ( *(_QWORD *)(v27 + 0x10) >= *((_QWORD *)v153 + 2) )
+                if ( *(uint64_t *)(v27 + 0x10) >= *((uint64_t *)v153 + 2) )
                 {
                   v28 = v27;
-                  v27 = *(_DWORD *)v27;
+                  v27 = *(uint32_t *)v27;
                 }
                 else
                 {
-                  v27 = *(_DWORD *)(v27 + 8);
+                  v27 = *(uint32_t *)(v27 + 8);
                 }
               }
-              while ( !*(_BYTE *)(v27 + 0x21) );
+              while ( !*(uint8_t *)(v27 + 0x21) );
               v24 = v153;
             }
             v29 = v28;
-            if ( v28 == v152[0x31] || __PAIR64__(v24[5], v153[4]) < *(_QWORD *)(v28 + 0x10) )
+            if ( v28 == v152[0x31] || __PAIR64__(v24[5], v153[4]) < *(uint64_t *)(v28 + 0x10) )
             {
               v30 = v153[4];
               v142 = v153[5];
-              v31 = malloc(0x28u);
-              if ( !v31 )
+              mallocRet2 = malloc(0x28u);
+              if ( !mallocRet2 )
               {
                 HIDWORD(v145) = "bad allocation";
                 LODWORD(v145) = &stdext::bad_alloc::`vftable';
                 _CxxThrowException(&v145, (_ThrowInfo *)&_TI2_AVbad_alloc_stdext__);
               }
-              *v31 = v26[0x31];
-              v31[1] = v26[0x31];
-              v31[2] = v26[0x31];
-              *((_WORD *)v31 + 0x10) = 0;
-              if ( v31 != (_DWORD *)0xFFFFFFF0 )
+              *mallocRet2 = v26[0x31];
+              mallocRet2[1] = v26[0x31];
+              mallocRet2[2] = v26[0x31];
+              *((uint16_t *)mallocRet2 + 0x10) = 0;
+              if ( mallocRet2 != (uint32_t *)0xFFFFFFF0 )
               {
                 v32 = v142;
-                v31[4] = v30;
-                v31[5] = v32;
-                v31[6] = 0;
+                mallocRet2[4] = v30;
+                mallocRet2[5] = v32;
+                mallocRet2[6] = 0;
               }
-              R_FindRoomTreePosition(v26 + 0x30, &v146, v28, v31);
+              R_FindRoomTreePosition(v26 + 0x30, &v146, v28, mallocRet2);
               v29 = v146;
             }
             sprintf_3(Buffer, "%s = %s\n", *(const char **)(v29 + 0x18), ii);
@@ -1889,12 +1885,12 @@ LABEL_15:
           std::ostream::write(v135, (int)Buffer, strlen(Buffer), 0);
         }
         v33 = v153;
-        if ( !*((_BYTE *)v153 + 0x21) )
+        if ( !*((uint8_t *)v153 + 0x21) )
         {
           v34 = (int **)v153[2];
-          if ( *((_BYTE *)v34 + 0x21) )
+          if ( *((uint8_t *)v34 + 0x21) )
           {
-            for ( m = (int *)v153[1]; !*((_BYTE *)m + 0x21); m = (int *)m[1] )
+            for ( m = (int *)v153[1]; !*((uint8_t *)m + 0x21); m = (int *)m[1] )
             {
               if ( v33 != (int *)m[2] )
                 break;
@@ -1905,7 +1901,7 @@ LABEL_15:
           else
           {
             v33 = (int *)v153[2];
-            for ( n = *v34; !*((_BYTE *)n + 0x21); n = (int *)*n )
+            for ( n = *v34; !*((uint8_t *)n + 0x21); n = (int *)*n )
               v33 = n;
           }
           v153 = v33;
@@ -1926,7 +1922,7 @@ LABEL_15:
         std::ostream::write(v135, (int)Buffer, strlen(Buffer), 0);
         memset(Buffer, 0, sizeof(Buffer));
         v39 = (const char *)v38[3];
-        if ( *((_DWORD *)v39 + 5) >= 0x10u )
+        if ( *((uint32_t *)v39 + 5) >= 0x10u )
           v39 = *(const char **)v39;
         sprintf_3(Buffer, "###%s\n\n", v39);
         std::ostream::write(v135, (int)Buffer, strlen(Buffer), 0);
@@ -1939,98 +1935,98 @@ LABEL_15:
             for ( ii = 0; (int)ii < 0x40; ++ii )
             {
               memset(Buffer, 0, sizeof(Buffer));
-              v41 = *(_DWORD *)(k + 0x18) & (1LL << (char)ii);
-              v42 = *(_DWORD *)(k + 0x1C) & ((unsigned __int64)(1LL << (char)ii) >> 0x20);
-              v43 = *(_DWORD *)(v152[0x3D] + 4);
+              v41 = *(uint32_t *)(k + 0x18) & (1LL << (char)ii);
+              v42 = *(uint32_t *)(k + 0x1C) & ((uint64_t)(1LL << (char)ii) >> 0x20);
+              v43 = *(uint32_t *)(v152[0x3D] + 4);
               v44 = v152[0x3D];
-              while ( !*(_BYTE *)(v43 + 0x21) )
+              while ( !*(uint8_t *)(v43 + 0x21) )
               {
-                if ( *(_QWORD *)(v43 + 0x10) >= __PAIR64__(v42, v41) )
+                if ( *(uint64_t *)(v43 + 0x10) >= __PAIR64__(v42, v41) )
                 {
                   v44 = v43;
-                  v43 = *(_DWORD *)v43;
+                  v43 = *(uint32_t *)v43;
                 }
                 else
                 {
-                  v43 = *(_DWORD *)(v43 + 8);
+                  v43 = *(uint32_t *)(v43 + 8);
                 }
               }
-              if ( v44 == v152[0x3D] || __PAIR64__(v42, v41) < *(_QWORD *)(v44 + 0x10) )
+              if ( v44 == v152[0x3D] || __PAIR64__(v42, v41) < *(uint64_t *)(v44 + 0x10) )
               {
-                v45 = malloc(0x28u);
-                if ( !v45 )
+                mallocRet3 = malloc(0x28u);
+                if ( !mallocRet3 )
                 {
                   HIDWORD(pExceptionObject) = "bad allocation";
                   LODWORD(pExceptionObject) = &stdext::bad_alloc::`vftable';
                   _CxxThrowException(&pExceptionObject, (_ThrowInfo *)&_TI2_AVbad_alloc_stdext__);
                 }
                 v46 = v152;
-                *v45 = v152[0x3D];
-                v45[1] = v46[0x3D];
-                v45[2] = v46[0x3D];
-                *((_WORD *)v45 + 0x10) = 0;
-                if ( v45 != (_DWORD *)0xFFFFFFF0 )
+                *mallocRet3 = v152[0x3D];
+                mallocRet3[1] = v46[0x3D];
+                mallocRet3[2] = v46[0x3D];
+                *((uint16_t *)mallocRet3 + 0x10) = 0;
+                if ( mallocRet3 != (uint32_t *)0xFFFFFFF0 )
                 {
-                  v45[4] = v41;
-                  v45[5] = v42;
-                  v45[6] = 0;
+                  mallocRet3[4] = v41;
+                  mallocRet3[5] = v42;
+                  mallocRet3[6] = 0;
                 }
-                R_FindRoomTreePosition(v152 + 0x3C, &v146, v44, v45);
+                R_FindRoomTreePosition(v152 + 0x3C, &v146, v44, mallocRet3);
                 v44 = v146;
               }
               v47 = *(const char **)(v44 + 0x18);
               if ( v47 )
               {
-                v48 = k;
-                v25 = *(_QWORD *)(k + 0x18) == 0;
+                k2 = k;
+                flag = *(uint64_t *)(k + 0x18) == 0;
                 v150 = "00000";
-                if ( !v25 )
+                if ( !flag )
                   v150 = v47;
                 v49 = v152;
-                v50 = *(_DWORD *)(v152[0x31] + 4);
+                v50 = *(uint32_t *)(v152[0x31] + 4);
                 v51 = v152[0x31];
-                if ( !*(_BYTE *)(v50 + 0x21) )
+                if ( !*(uint8_t *)(v50 + 0x21) )
                 {
                   do
                   {
-                    if ( *(_QWORD *)(v50 + 0x10) >= *(_QWORD *)(k + 0x10) )
+                    if ( *(uint64_t *)(v50 + 0x10) >= *(uint64_t *)(k + 0x10) )
                     {
                       v51 = v50;
-                      v50 = *(_DWORD *)v50;
+                      v50 = *(uint32_t *)v50;
                     }
                     else
                     {
-                      v50 = *(_DWORD *)(v50 + 8);
+                      v50 = *(uint32_t *)(v50 + 8);
                     }
                   }
-                  while ( !*(_BYTE *)(v50 + 0x21) );
-                  v48 = k;
+                  while ( !*(uint8_t *)(v50 + 0x21) );
+                  k2 = k;
                 }
                 v52 = v51;
                 if ( v51 == v152[0x31]
-                  || __PAIR64__(*(_DWORD *)(v48 + 0x14), *(_DWORD *)(k + 0x10)) < *(_QWORD *)(v51 + 0x10) )
+                  || __PAIR64__(*(uint32_t *)(k2 + 0x14), *(uint32_t *)(k + 0x10)) < *(uint64_t *)(v51 + 0x10) )
                 {
-                  v53 = *(_DWORD *)(k + 0x10);
-                  v142 = *(_DWORD *)(k + 0x14);
-                  v54 = malloc(0x28u);
-                  if ( !v54 )
+                  v53 = *(uint32_t *)(k + 0x10);
+                  v142 = *(uint32_t *)(k + 0x14);
+                  mallocRet4 = malloc(0x28u);
+                  if ( !mallocRet4 )
                   {
                     v144 = "bad allocation";
                     v143 = &stdext::bad_alloc::`vftable';
                     _CxxThrowException(&v143, (_ThrowInfo *)&_TI2_AVbad_alloc_stdext__);
                   }
-                  *v54 = v49[0x31];
-                  v54[1] = v49[0x31];
-                  v54[2] = v49[0x31];
-                  *((_WORD *)v54 + 0x10) = 0;
-                  if ( v54 != (_DWORD *)0xFFFFFFF0 )
+                  *mallocRet4 = v49[0x31];
+                  mallocRet4[1] = v49[0x31];
+                  mallocRet4[2] = v49[0x31];
+                  *((uint16_t *)mallocRet4 + 0x10) = 0;
+                  if ( mallocRet4 != (uint32_t *)0xFFFFFFF0 )
                   {
                     v55 = v142;
-                    v54[4] = v53;
-                    v54[5] = v55;
-                    v54[6] = 0;
+                    mallocRet4[4] = v53;
+                    mallocRet4[5] = v55;
+                    mallocRet4[6] = 0;
                   }
-                  R_FindRoomTreePosition(v49 + 0x30, (_DWORD *)&v145 + 1, v51, v54);
+                  R_FindRoomTreePosition(v49 + 0x30, (uint32_t *)&v145 + 1, v51, mallocRet4);
                   v52 = HIDWORD(v145);
                 }
                 sprintf_3(Buffer, "%s = %s\n", *(const char **)(v52 + 0x18), v150);
@@ -2038,14 +2034,14 @@ LABEL_15:
               std::ostream::write(v135, (int)Buffer, strlen(Buffer), 0);
             }
             v56 = k;
-            if ( !*(_BYTE *)(k + 0x21) )
+            if ( !*(uint8_t *)(k + 0x21) )
             {
-              v57 = *(_DWORD *)(k + 8);
-              if ( *(_BYTE *)(v57 + 0x21) )
+              v57 = *(uint32_t *)(k + 8);
+              if ( *(uint8_t *)(v57 + 0x21) )
               {
-                for ( jj = *(_DWORD *)(k + 4); !*(_BYTE *)(jj + 0x21); jj = *(_DWORD *)(jj + 4) )
+                for ( jj = *(uint32_t *)(k + 4); !*(uint8_t *)(jj + 0x21); jj = *(uint32_t *)(jj + 4) )
                 {
-                  if ( v56 != *(_DWORD *)(jj + 8) )
+                  if ( v56 != *(uint32_t *)(jj + 8) )
                     break;
                   v56 = jj;
                 }
@@ -2053,22 +2049,22 @@ LABEL_15:
               }
               else
               {
-                v56 = *(_DWORD *)(k + 8);
-                for ( kk = *(_DWORD *)v57; !*(_BYTE *)(kk + 0x21); kk = *(_DWORD *)kk )
+                v56 = *(uint32_t *)(k + 8);
+                for ( kk = *(uint32_t *)v57; !*(uint8_t *)(kk + 0x21); kk = *(uint32_t *)kk )
                   v56 = kk;
               }
               k = v56;
             }
           }
-          while ( v56 != *(_DWORD *)(v153[4] + 4) );
+          while ( v56 != *(uint32_t *)(v153[4] + 4) );
           v38 = v153;
         }
-        if ( !*((_BYTE *)v38 + 0x15) )
+        if ( !*((uint8_t *)v38 + 0x15) )
         {
           v60 = (int **)v38[2];
-          if ( *((_BYTE *)v60 + 0x15) )
+          if ( *((uint8_t *)v60 + 0x15) )
           {
-            for ( mm = (int *)v38[1]; !*((_BYTE *)mm + 0x15); mm = (int *)mm[1] )
+            for ( mm = (int *)v38[1]; !*((uint8_t *)mm + 0x15); mm = (int *)mm[1] )
             {
               if ( v38 != (int *)mm[2] )
                 break;
@@ -2079,7 +2075,7 @@ LABEL_15:
           else
           {
             v38 = (int *)v38[2];
-            for ( nn = *v60; !*((_BYTE *)nn + 0x15); nn = (int *)*nn )
+            for ( nn = *v60; !*((uint8_t *)nn + 0x15); nn = (int *)*nn )
               v38 = nn;
           }
           v153 = v38;
@@ -2101,89 +2097,89 @@ LABEL_15:
       do
       {
         memset(Buffer, 0, sizeof(Buffer));
-        if ( *((_QWORD *)v64 + 3) )
+        if ( *((uint64_t *)v64 + 3) )
         {
           v65 = v64[6] & 0x1FF;
           if ( v65 )
           {
             v66 = v152;
             v67 = v152[0x35];
-            pExceptionObject = (unsigned int)v65;
-            v68 = *(_DWORD *)(v67 + 4);
+            pExceptionObject = (uint32_t)v65;
+            v68 = *(uint32_t *)(v67 + 4);
             v69 = v67;
-            while ( !*(_BYTE *)(v68 + 0x21) )
+            while ( !*(uint8_t *)(v68 + 0x21) )
             {
-              if ( *(_QWORD *)(v68 + 0x10) >= (unsigned __int64)(unsigned int)pExceptionObject )
+              if ( *(uint64_t *)(v68 + 0x10) >= (uint64_t)(uint32_t)pExceptionObject )
               {
                 v69 = v68;
-                v68 = *(_DWORD *)v68;
+                v68 = *(uint32_t *)v68;
               }
               else
               {
-                v68 = *(_DWORD *)(v68 + 8);
+                v68 = *(uint32_t *)(v68 + 8);
               }
             }
             v70 = v69;
-            if ( v69 == v152[0x35] || pExceptionObject < *(_QWORD *)(v69 + 0x10) )
+            if ( v69 == v152[0x35] || pExceptionObject < *(uint64_t *)(v69 + 0x10) )
             {
-              v71 = malloc(0x28u);
-              if ( !v71 )
+              mallocRet5 = malloc(0x28u);
+              if ( !mallocRet5 )
               {
                 v144 = "bad allocation";
                 v143 = &stdext::bad_alloc::`vftable';
                 _CxxThrowException(&v143, (_ThrowInfo *)&_TI2_AVbad_alloc_stdext__);
               }
-              *v71 = v66[0x35];
-              v71[1] = v66[0x35];
-              v71[2] = v66[0x35];
-              *((_WORD *)v71 + 0x10) = 0;
-              if ( v71 != (_DWORD *)0xFFFFFFF0 )
+              *mallocRet5 = v66[0x35];
+              mallocRet5[1] = v66[0x35];
+              mallocRet5[2] = v66[0x35];
+              *((uint16_t *)mallocRet5 + 0x10) = 0;
+              if ( mallocRet5 != (uint32_t *)0xFFFFFFF0 )
               {
-                *((_QWORD *)v71 + 2) = pExceptionObject;
-                v71[6] = 0;
+                *((uint64_t *)mallocRet5 + 2) = pExceptionObject;
+                mallocRet5[6] = 0;
               }
-              R_FindRoomTreePosition(v66 + 0x34, (_DWORD *)&v145 + 1, v69, v71);
+              R_FindRoomTreePosition(v66 + 0x34, (uint32_t *)&v145 + 1, v69, mallocRet5);
               v70 = HIDWORD(v145);
             }
             v150 = *(const char **)(v70 + 0x18);
-            v72 = *(_DWORD *)(v66[0x31] + 4);
+            v72 = *(uint32_t *)(v66[0x31] + 4);
             v73 = v66[0x31];
-            while ( !*(_BYTE *)(v72 + 0x21) )
+            while ( !*(uint8_t *)(v72 + 0x21) )
             {
-              if ( *(_QWORD *)(v72 + 0x10) >= *((_QWORD *)v64 + 2) )
+              if ( *(uint64_t *)(v72 + 0x10) >= *((uint64_t *)v64 + 2) )
               {
                 v73 = v72;
-                v72 = *(_DWORD *)v72;
+                v72 = *(uint32_t *)v72;
               }
               else
               {
-                v72 = *(_DWORD *)(v72 + 8);
+                v72 = *(uint32_t *)(v72 + 8);
               }
             }
             v74 = v73;
-            if ( v73 == v66[0x31] || *((_QWORD *)v64 + 2) < *(_QWORD *)(v73 + 0x10) )
+            if ( v73 == v66[0x31] || *((uint64_t *)v64 + 2) < *(uint64_t *)(v73 + 0x10) )
             {
               v75 = v64[5];
               v141 = v64[4];
               v142 = v75;
-              v76 = malloc(0x28u);
-              if ( !v76 )
+              mallocRet6 = malloc(0x28u);
+              if ( !mallocRet6 )
               {
                 v140[1] = "bad allocation";
                 v140[0] = &stdext::bad_alloc::`vftable';
                 _CxxThrowException(v140, (_ThrowInfo *)&_TI2_AVbad_alloc_stdext__);
               }
-              *v76 = v66[0x31];
-              v76[1] = v66[0x31];
-              v76[2] = v66[0x31];
-              *((_WORD *)v76 + 0x10) = 0;
-              if ( v76 != (_DWORD *)0xFFFFFFF0 )
+              *mallocRet6 = v66[0x31];
+              mallocRet6[1] = v66[0x31];
+              mallocRet6[2] = v66[0x31];
+              *((uint16_t *)mallocRet6 + 0x10) = 0;
+              if ( mallocRet6 != (uint32_t *)0xFFFFFFF0 )
               {
-                v76[4] = v141;
-                v76[5] = v142;
-                v76[6] = 0;
+                mallocRet6[4] = v141;
+                mallocRet6[5] = v142;
+                mallocRet6[6] = 0;
               }
-              R_FindRoomTreePosition(v66 + 0x30, &v146, v73, v76);
+              R_FindRoomTreePosition(v66 + 0x30, &v146, v73, mallocRet6);
               v74 = v146;
             }
             sprintf_3(Buffer, "%s = %s\n", *(const char **)(v74 + 0x18), v150);
@@ -2192,21 +2188,21 @@ LABEL_15:
           if ( v64[7] | v64[6] & 0xFFFFFE00 )
           {
             memset(Buffer, 0, sizeof(Buffer));
-            if ( *((_QWORD *)v64 + 3) )
+            if ( *((uint64_t *)v64 + 3) )
             {
               v77 = v152;
               v78 = v64[7];
               v79 = v152[0x39];
               v80 = v64[6] & 0xFFFFFE00;
               v81 = *(int **)(v79 + 4);
-              v25 = *((_BYTE *)v81 + 0x21) == 0;
+              flag = *((uint8_t *)v81 + 0x21) == 0;
               v138 = v78;
               v82 = (const char *)v79;
-              if ( v25 )
+              if ( flag )
               {
                 do
                 {
-                  if ( *((_QWORD *)v81 + 2) >= __PAIR64__(v78, v80) )
+                  if ( *((uint64_t *)v81 + 2) >= __PAIR64__(v78, v80) )
                   {
                     v82 = (const char *)v81;
                     v81 = (int *)*v81;
@@ -2216,76 +2212,76 @@ LABEL_15:
                     v81 = (int *)v81[2];
                   }
                 }
-                while ( !*((_BYTE *)v81 + 0x21) );
+                while ( !*((uint8_t *)v81 + 0x21) );
               }
-              if ( v82 == (const char *)v79 || __PAIR64__(v78, v80) < *((_QWORD *)v82 + 2) )
+              if ( v82 == (const char *)v79 || __PAIR64__(v78, v80) < *((uint64_t *)v82 + 2) )
               {
-                v83 = malloc(0x28u);
-                if ( !v83 )
+                mallocRet7 = malloc(0x28u);
+                if ( !mallocRet7 )
                 {
                   v139[1] = "bad allocation";
                   v139[0] = &stdext::bad_alloc::`vftable';
                   _CxxThrowException(v139, (_ThrowInfo *)&_TI2_AVbad_alloc_stdext__);
                 }
-                *v83 = v77[0x39];
-                v83[1] = v77[0x39];
-                v83[2] = v77[0x39];
-                *((_WORD *)v83 + 0x10) = 0;
-                if ( v83 != (_DWORD *)0xFFFFFFF0 )
+                *mallocRet7 = v77[0x39];
+                mallocRet7[1] = v77[0x39];
+                mallocRet7[2] = v77[0x39];
+                *((uint16_t *)mallocRet7 + 0x10) = 0;
+                if ( mallocRet7 != (uint32_t *)0xFFFFFFF0 )
                 {
                   v84 = v138;
-                  v83[4] = v80;
-                  v83[5] = v84;
-                  v83[6] = 0;
+                  mallocRet7[4] = v80;
+                  mallocRet7[5] = v84;
+                  mallocRet7[6] = 0;
                 }
-                R_FindRoomTreePosition(v77 + 0x38, &ii, (int)v82, v83);
+                R_FindRoomTreePosition(v77 + 0x38, &ii, (int)v82, mallocRet7);
                 v82 = ii;
               }
               v64 = v153;
-              v150 = (const char *)*((_DWORD *)v82 + 6);
+              v150 = (const char *)*((uint32_t *)v82 + 6);
             }
             else
             {
               v150 = "00000";
             }
             v85 = v152;
-            v86 = *(_DWORD *)(v152[0x31] + 4);
+            v86 = *(uint32_t *)(v152[0x31] + 4);
             v87 = v152[0x31];
-            while ( !*(_BYTE *)(v86 + 0x21) )
+            while ( !*(uint8_t *)(v86 + 0x21) )
             {
-              if ( *(_QWORD *)(v86 + 0x10) >= *((_QWORD *)v64 + 2) )
+              if ( *(uint64_t *)(v86 + 0x10) >= *((uint64_t *)v64 + 2) )
               {
                 v87 = v86;
-                v86 = *(_DWORD *)v86;
+                v86 = *(uint32_t *)v86;
               }
               else
               {
-                v86 = *(_DWORD *)(v86 + 8);
+                v86 = *(uint32_t *)(v86 + 8);
               }
             }
             v88 = v87;
-            if ( v87 == v152[0x31] || *((_QWORD *)v64 + 2) < *(_QWORD *)(v87 + 0x10) )
+            if ( v87 == v152[0x31] || *((uint64_t *)v64 + 2) < *(uint64_t *)(v87 + 0x10) )
             {
               v89 = v153[4];
               v134 = v153[5];
-              v90 = malloc(0x28u);
-              if ( !v90 )
+              mallocRet8 = malloc(0x28u);
+              if ( !mallocRet8 )
               {
                 HIDWORD(v149) = "bad allocation";
                 LODWORD(v149) = &stdext::bad_alloc::`vftable';
                 _CxxThrowException(&v149, (_ThrowInfo *)&_TI2_AVbad_alloc_stdext__);
               }
-              *v90 = v85[0x31];
-              v90[1] = v85[0x31];
-              v90[2] = v85[0x31];
-              *((_WORD *)v90 + 0x10) = 0;
-              if ( v90 != (_DWORD *)0xFFFFFFF0 )
+              *mallocRet8 = v85[0x31];
+              mallocRet8[1] = v85[0x31];
+              mallocRet8[2] = v85[0x31];
+              *((uint16_t *)mallocRet8 + 0x10) = 0;
+              if ( mallocRet8 != (uint32_t *)0xFFFFFFF0 )
               {
-                v90[4] = v89;
-                v90[5] = v134;
-                v90[6] = 0;
+                mallocRet8[4] = v89;
+                mallocRet8[5] = v134;
+                mallocRet8[6] = 0;
               }
-              R_FindRoomTreePosition(v85 + 0x30, &k, v87, v90);
+              R_FindRoomTreePosition(v85 + 0x30, &k, v87, mallocRet8);
               v88 = k;
               v64 = v153;
             }
@@ -2296,16 +2292,16 @@ LABEL_15:
         else
         {
           memset(Buffer, 0, sizeof(Buffer));
-          v91 = (const char **)R_FindOrInsertRoomData(v152 + 0x30, (_QWORD *)v64 + 2);
-          sprintf_3(Buffer, "%s = %s\n", *v91, "00000");
+          rFindOrInsertRoomDataRet3 = (const char **)R_FindOrInsertRoomData(v152 + 0x30, (uint64_t *)v64 + 2);
+          sprintf_3(Buffer, "%s = %s\n", *rFindOrInsertRoomDataRet3, "00000");
           std::ostream::write(v135, (int)Buffer, strlen(Buffer), 0);
         }
-        if ( !*((_BYTE *)v64 + 0x21) )
+        if ( !*((uint8_t *)v64 + 0x21) )
         {
           v92 = (int **)v64[2];
-          if ( *((_BYTE *)v92 + 0x21) )
+          if ( *((uint8_t *)v92 + 0x21) )
           {
-            for ( i1 = (int *)v64[1]; !*((_BYTE *)i1 + 0x21); i1 = (int *)i1[1] )
+            for ( i1 = (int *)v64[1]; !*((uint8_t *)i1 + 0x21); i1 = (int *)i1[1] )
             {
               if ( v64 != (int *)i1[2] )
                 break;
@@ -2315,7 +2311,7 @@ LABEL_15:
           }
           else
           {
-            for ( i2 = *v92; !*((_BYTE *)i2 + 0x21); i2 = (int *)*i2 )
+            for ( i2 = *v92; !*((uint8_t *)i2 + 0x21); i2 = (int *)*i2 )
               v92 = (int **)i2;
             v64 = (int *)v92;
           }
@@ -2339,16 +2335,16 @@ LABEL_15:
         {
           memset(Buffer, 0, sizeof(Buffer));
           v99 = v96[6] & (1LL << i3);
-          HIDWORD(v149) = v96[7] & ((unsigned __int64)(1LL << i3) >> 0x20);
+          HIDWORD(v149) = v96[7] & ((uint64_t)(1LL << i3) >> 0x20);
           LODWORD(v149) = v99;
           v100 = *(const char **)FindOrInsertTreeEntry(v97 + 0x3C, &v149);
           if ( v100 )
           {
             v101 = "00000";
-            if ( *((_QWORD *)v96 + 3) )
+            if ( *((uint64_t *)v96 + 3) )
               v101 = v100;
-            v102 = (const char **)R_FindOrInsertRoomData(v152 + 0x30, (_QWORD *)v96 + 2);
-            sprintf_3(Buffer, "%s = %s\n", *v102, v101);
+            rFindOrInsertRoomDataRet4 = (const char **)R_FindOrInsertRoomData(v152 + 0x30, (uint64_t *)v96 + 2);
+            sprintf_3(Buffer, "%s = %s\n", *rFindOrInsertRoomDataRet4, v101);
             v97 = v152;
           }
           std::ostream::write(v135, (int)Buffer, strlen(Buffer), 0);
@@ -2371,7 +2367,7 @@ LABEL_15:
         memset(Buffer, 0, sizeof(Buffer));
         v105 = v153;
         v106 = (const char *)v153[3];
-        if ( *((_DWORD *)v106 + 5) >= 0x10u )
+        if ( *((uint32_t *)v106 + 5) >= 0x10u )
           v106 = *(const char **)v106;
         sprintf_3(Buffer, "###%s\n\n", v106);
         std::ostream::write(v135, (int)Buffer, strlen(Buffer), 0);
@@ -2385,17 +2381,17 @@ LABEL_15:
             for ( i4 = 0; i4 < 0x40; ++i4 )
             {
               memset(Buffer, 0, sizeof(Buffer));
-              v110 = *((_DWORD *)v108 + 6) & (1LL << i4);
-              HIDWORD(v149) = *((_DWORD *)v108 + 7) & ((unsigned __int64)(1LL << i4) >> 0x20);
+              v110 = *((uint32_t *)v108 + 6) & (1LL << i4);
+              HIDWORD(v149) = *((uint32_t *)v108 + 7) & ((uint64_t)(1LL << i4) >> 0x20);
               LODWORD(v149) = v110;
               v111 = *(const char **)FindOrInsertTreeEntry(v103 + 0x3C, &v149);
               if ( v111 )
               {
                 v112 = "00000";
-                if ( *((_QWORD *)v108 + 3) )
+                if ( *((uint64_t *)v108 + 3) )
                   v112 = v111;
-                v113 = (const char **)R_FindOrInsertRoomData(v152 + 0x30, (_QWORD *)v108 + 2);
-                sprintf_3(Buffer, "%s = %s\n", *v113, v112);
+                rFindOrInsertRoomDataRet5 = (const char **)R_FindOrInsertRoomData(v152 + 0x30, (uint64_t *)v108 + 2);
+                sprintf_3(Buffer, "%s = %s\n", *rFindOrInsertRoomDataRet5, v112);
                 v103 = v152;
               }
               std::ostream::write(v135, (int)Buffer, strlen(Buffer), 0);
@@ -2422,15 +2418,15 @@ LABEL_15:
         for ( i5 = 0; i5 < 0x40; ++i5 )
         {
           memset(Buffer, 0, sizeof(Buffer));
-          v149 = *((_QWORD *)v115 + 3) & (1LL << i5);
+          v149 = *((uint64_t *)v115 + 3) & (1LL << i5);
           v117 = *(const char **)FindOrInsertTreeEntry(v103 + 0x3C, &v149);
           if ( v117 )
           {
             v118 = "00000";
-            if ( *((_QWORD *)v115 + 3) )
+            if ( *((uint64_t *)v115 + 3) )
               v118 = v117;
-            v119 = (const char **)R_FindOrInsertRoomData(v152 + 0x30, (_QWORD *)v115 + 2);
-            sprintf_3(Buffer, "%s = %s\n", *v119, v118);
+            rFindOrInsertRoomDataRet6 = (const char **)R_FindOrInsertRoomData(v152 + 0x30, (uint64_t *)v115 + 2);
+            sprintf_3(Buffer, "%s = %s\n", *rFindOrInsertRoomDataRet6, v118);
             v103 = v152;
           }
           std::ostream::write(v135, (int)Buffer, strlen(Buffer), 0);
@@ -2454,16 +2450,16 @@ LABEL_15:
         {
           memset(Buffer, 0, sizeof(Buffer));
           v123 = v121[6] & (1LL << i6);
-          HIDWORD(v149) = v121[7] & ((unsigned __int64)(1LL << i6) >> 0x20);
+          HIDWORD(v149) = v121[7] & ((uint64_t)(1LL << i6) >> 0x20);
           LODWORD(v149) = v123;
           v124 = *(const char **)FindOrInsertTreeEntry(v103 + 0x3C, &v149);
           if ( v124 )
           {
             v125 = "00000";
-            if ( *((_QWORD *)v121 + 3) )
+            if ( *((uint64_t *)v121 + 3) )
               v125 = v124;
-            v126 = (const char **)R_FindOrInsertRoomData(v152 + 0x30, (_QWORD *)v121 + 2);
-            sprintf_3(Buffer, "%s = %s\n", *v126, v125);
+            rFindOrInsertRoomDataRet7 = (const char **)R_FindOrInsertRoomData(v152 + 0x30, (uint64_t *)v121 + 2);
+            sprintf_3(Buffer, "%s = %s\n", *rFindOrInsertRoomDataRet7, v125);
             v103 = v152;
           }
           std::ostream::write(v135, (int)Buffer, strlen(Buffer), 0);
@@ -2486,15 +2482,15 @@ LABEL_15:
         for ( i7 = 0; i7 < 0x40; ++i7 )
         {
           memset(Buffer, 0, sizeof(Buffer));
-          v149 = *((_QWORD *)v128 + 3) & (1LL << i7);
+          v149 = *((uint64_t *)v128 + 3) & (1LL << i7);
           v130 = *(const char **)FindOrInsertTreeEntry(v103 + 0x3C, &v149);
           if ( v130 )
           {
             v131 = "00000";
-            if ( *((_QWORD *)v128 + 3) )
+            if ( *((uint64_t *)v128 + 3) )
               v131 = v130;
-            v132 = (const char **)R_FindOrInsertRoomData(v152 + 0x30, (_QWORD *)v128 + 2);
-            sprintf_3(Buffer, "%s = %s\n", *v132, v131);
+            rFindOrInsertRoomDataRet8 = (const char **)R_FindOrInsertRoomData(v152 + 0x30, (uint64_t *)v128 + 2);
+            sprintf_3(Buffer, "%s = %s\n", *rFindOrInsertRoomDataRet8, v131);
             v103 = v152;
           }
           std::ostream::write(v135, (int)Buffer, strlen(Buffer), 0);
@@ -2521,8 +2517,6 @@ LABEL_15:
   }
 }
 // 29EA0B: conditional instruction was optimized away because ecx.4==0
-// 70F1D0: using guessed type void *stdext::bad_alloc::`vftable';
-// 70F228: using guessed type void *std::ios_base::`vftable';
 
 //======================================================================
 // ProcessStringKeyData
@@ -2530,38 +2524,39 @@ LABEL_15:
 // 1.1.0 FO: 0x0029F1E0 | RVA: 0x0029FDE0 | VA: 0x0069FDE0 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: KeyboardRemapHandler
+// call: __thiscall
 //======================================================================
-void __thiscall ProcessStringKeyData(_DWORD *this, int a2, const char **Src)
+void ProcessStringKeyData(uint32_t *this, int a2, const char **Src)
 {
-  const char **v3; // edi
-  const char *v5; // eax
-  _DWORD *v6; // eax
-  _DWORD *v7; // esi
-  _DWORD *v8; // esi
-  int v9[7]; // [esp-10h] [ebp-1Ch] BYREF
+  const char **sourceString;
+  const char *v5;
+  uint32_t *entryByName;
+  uint32_t *v7;
+  uint32_t *treeNodeAndErase;
+  int v9[7];
 
-  v3 = Src;
+  sourceString = Src;
   if ( Src )
   {
-    if ( (unsigned int)Src[5] < 0x10 )
+    if ( (uint32_t)Src[5] < 0x10 )
       v5 = (const char *)Src;
     else
       v5 = *Src;
-    v6 = (_DWORD *)FindEntryByName(this, v5);
-    v7 = v6;
-    if ( v6 )
+    entryByName = (uint32_t *)FindEntryByName(this, v5);
+    v7 = entryByName;
+    if ( entryByName )
     {
-      ClearVectorList(v6);
+      ClearVectorList(entryByName);
       ProcessTreeRange(v7, **(int ***)(a2 + 4), *(int **)(a2 + 4));
     }
     else
     {
-      if ( (unsigned int)v3[5] >= 0x10 )
-        v3 = (const char **)*v3;
-      Src = (const char **)CreateWStringObject((wchar_t *)v3);
+      if ( (uint32_t)sourceString[5] >= 0x10 )
+        sourceString = (const char **)*sourceString;
+      Src = (const char **)CreateWStringObject((wchar_t *)sourceString);
       InitTreeAndClone(v9, a2);
-      v8 = Create_Tree_Node_And_Erase(v9[0], (_DWORD **)v9[1]);
-      *STLMap_FindOrInsert(this + 0x2C, (unsigned int *)&Src) = v8;
+      treeNodeAndErase = Create_Tree_Node_And_Erase(v9[0], (uint32_t **)v9[1]);
+      *STLMap_FindOrInsert(this + 0x2C, (uint32_t *)&Src) = treeNodeAndErase;
     }
   }
   else
@@ -2598,16 +2593,16 @@ void __thiscall vector_clear_deallocate(int *vector_ptr)
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-void **__cdecl call_String_MoveAssign_29FCB0(int a1, void **a2, void **Src)
+void **call_String_MoveAssign_29FCB0(int a1, void **pDestString, void **Src)
 {
-  void **result; // eax
+  void **result;
 
-  if ( a2 )
+  if ( pDestString )
   {
-    a2[5] = (void *)0xF;
-    a2[4] = 0;
-    *(_BYTE *)a2 = 0;
-    return String_MoveAssign(a2, Src);
+    pDestString[5] = (void *)0xF;
+    pDestString[4] = 0;
+    *(uint8_t *)pDestString = 0;
+    return String_MoveAssign(pDestString, Src);
   }
   return result;
 }
@@ -2618,11 +2613,11 @@ void **__cdecl call_String_MoveAssign_29FCB0(int a1, void **a2, void **Src)
 // 1.1.0 FO: 0x0029F360 | RVA: 0x0029FF60 | VA: 0x0069FF60 | code: changed
 // called by: std::vector::reserve, wrap_CopyStringStructArray_2A10E0, wrap_CopyStringStructArray_2A1110
 //======================================================================
-_DWORD *__cdecl CopyStringStructArray(_DWORD *a1, _DWORD *a2, _DWORD *a3)
+uint32_t *CopyStringStructArray(uint32_t *a1, uint32_t *a2, uint32_t *a3)
 {
-  int flags; // ebx
-  _DWORD *pDest; // esi
-  _DWORD *pSrc; // edi
+  int flags;
+  uint32_t *pDest;
+  uint32_t *pSrc;
 
   flags = 0;
   if ( a1 == a2 )
@@ -2635,7 +2630,7 @@ _DWORD *__cdecl CopyStringStructArray(_DWORD *a1, _DWORD *a2, _DWORD *a3)
     {
       pDest[5] = 0xF;
       pDest[4] = 0;
-      *(_BYTE *)pDest = 0;
+      *(uint8_t *)pDest = 0;
       if ( pDest != pSrc + 0xFFFFFFFB )
       {
         flags |= 3u;
@@ -2647,19 +2642,19 @@ _DWORD *__cdecl CopyStringStructArray(_DWORD *a1, _DWORD *a2, _DWORD *a3)
           free((void *)*pDest);
         pDest[5] = 0xF;
         pDest[4] = 0;
-        *(_BYTE *)pDest = 0;
+        *(uint8_t *)pDest = 0;
         if ( *pSrc >= 0x10u )
         {
-          *pDest = pSrc[0xFFFFFFFB];
-          pSrc[0xFFFFFFFB] = 0;
+          *pDest = pSrc[-5];
+          pSrc[-5] = 0;
         }
         else
         {
-          memmove(pDest, pSrc + 0xFFFFFFFB, pSrc[0xFFFFFFFF] + 1);
+          memmove(pDest, pSrc + 0xFFFFFFFB, pSrc[-1] + 1);
         }
-        pDest[4] = pSrc[0xFFFFFFFF];
+        pDest[4] = pSrc[-1];
         pDest[5] = *pSrc;
-        pSrc[0xFFFFFFFF] = 0;
+        pSrc[-1] = 0;
         *pSrc = 0;
       }
     }
@@ -2678,7 +2673,7 @@ _DWORD *__cdecl CopyStringStructArray(_DWORD *a1, _DWORD *a2, _DWORD *a3)
 //======================================================================
 void FreeBlock130()
 {
-  void *p; // esi
+  void *p;
 
   if ( Block130 )
   {
@@ -2694,82 +2689,83 @@ void FreeBlock130()
 // FO: 0x0029F170 | RVA: 0x0029FD70 | VA: 0x0069FD70 | address: VERIFIED
 // 1.1.0 FO: 0x0029F490 | RVA: 0x002A0090 | VA: 0x006A0090 | code: same
 // called by: Process_Function_2A16B0
+// call: __thiscall
 //======================================================================
-char __thiscall ConfigInputINIRead(_DWORD *this)
+char ConfigInputINIRead(uint32_t *this)
 {
-  _DWORD *v1; // esi
-  bool v2; // zf
-  unsigned __int8 v3; // al
-  _DWORD *v4; // ecx
-  _DWORD *inited; // esi
-  char *WideStringObject; // eax
-  _DWORD *v7; // ecx
-  char *v8; // esi
-  char *v9; // edi
-  char *v10; // edi
-  char *v11; // eax
-  _DWORD *v12; // ebx
-  int *v13; // esi
-  int *v14; // eax
-  char *v15; // edi
-  char *v16; // esi
-  int *v17; // eax
-  int *v18; // edi
-  int *v19; // esi
-  int **v20; // ecx
-  int *k; // eax
-  int *j; // eax
-  char *v23; // ecx
-  int *v24; // eax
-  char *v25; // eax
-  int v26; // edi
-  int v27; // ebx
-  _DWORD *v28; // eax
-  _DWORD *v29; // ecx
-  char *v30; // edi
-  char *v31; // eax
-  _DWORD *v32; // ebx
-  int *v33; // esi
-  char *v34; // esi
-  char *v35; // edi
-  int v36; // esi
-  int v37; // eax
-  _DWORD *v38; // ebx
-  int v39; // eax
-  int v40; // ecx
-  _QWORD *TreeNodeWithData; // eax
-  char *v42; // edi
-  char *v43; // esi
-  char *v44; // ebx
-  int *v45; // esi
-  int v46; // edi
-  int v47; // esi
-  int v48; // eax
-  int Locktype; // eax
-  int v50; // edx
-  _QWORD *v51; // eax
-  int v52; // eax
-  _DWORD *v53; // ebx
-  int v54; // edi
-  int v55; // eax
-  int v56; // esi
-  void (__thiscall ***v57)(_DWORD, int); // esi
-  _WORD v59[128]; // [esp+0h] [ebp-410h] BYREF
-  _DWORD *v60[4]; // [esp+100h] [ebp-310h] BYREF
+  uint32_t *v1;
+  bool flag;
+  uint8_t widenRet;
+  uint32_t *v4;
+  uint32_t *inited;
+  char *WideStringObject;
+  uint32_t *pMapContainer;
+  char *strtokSRet;
+  char *strtokSRet2;
+  char *strtokSRet3;
+  char *strtokSRet4;
+  uint32_t *v12;
+  int *v13;
+  int *sTLMapInsertRet;
+  char *v15;
+  char *v16;
+  int *sTLMapInsertRet2;
+  int *v18;
+  int *v19;
+  int **v20;
+  int *k;
+  int *j;
+  char *v23;
+  int *v24;
+  char *v25;
+  int v26;
+  int v27;
+  uint32_t *mallocRet;
+  uint32_t *v29;
+  char *strtokSRet5;
+  char *strtokSRet6;
+  uint32_t *v32;
+  int *v33;
+  char *v34;
+  char *v35;
+  int v36;
+  int v37;
+  uint32_t *v38;
+  int v39;
+  int v40;
+  uint64_t *TreeNodeWithData;
+  char *strtokSRet7;
+  char *v43;
+  char *v44;
+  int *v45;
+  int v46;
+  int v47;
+  int v48;
+  int Locktype;
+  int v50;
+  uint64_t *allocateTreeNodeWithDataRet;
+  int v52;
+  uint32_t *pAddr;
+  int v54;
+  int v55;
+  int v56;
+  void (__thiscall ***v57)(uint32_t, int); // esi
+  uint16_t v59[128]; // [esp+0h] [ebp-410h] BYREF
+  uint32_t *v60[4]; // [esp+100h] [ebp-310h] BYREF
   int v61; // [esp+110h] [ebp-300h] BYREF
   char v62[12]; // [esp+114h] [ebp-2FCh] BYREF
-  _DWORD *v63; // [esp+120h] [ebp-2F0h]
-  _DWORD *v64; // [esp+130h] [ebp-2E0h]
-  _DWORD *v65; // [esp+140h] [ebp-2D0h]
-  _DWORD *v66; // [esp+148h] [ebp-2C8h]
+  uint32_t *v63; // [esp+120h] [ebp-2F0h]
+  uint32_t *v64; // [esp+130h] [ebp-2E0h]
+  uint32_t *v65; // [esp+140h] [ebp-2D0h]
+  uint32_t *v66; // [esp+148h] [ebp-2C8h]
   int v67; // [esp+14Ch] [ebp-2C4h]
   int v68; // [esp+150h] [ebp-2C0h]
-  _BYTE v69[12]; // [esp+158h] [ebp-2B8h] BYREF
+  uint8_t v69[12]; // [esp+158h] [ebp-2B8h] BYREF
   int v70; // [esp+164h] [ebp-2ACh]
   int *v71[18]; // [esp+168h] [ebp-2A8h] BYREF
-  _DWORD v72[4]; // [esp+1B0h] [ebp-260h] BYREF
-  _DWORD v73[4]; // [esp+1C0h] [ebp-250h] BYREF
-  _DWORD pExceptionObject[2]; // [esp+1D0h] [ebp-240h] BYREF
+  uint32_t v72[4]; // [esp+1B0h] [ebp-260h] BYREF
+  uint32_t v73[4]; // [esp+1C0h] [ebp-250h] BYREF
+  uint32_t pExceptionObject[2]; // [esp+1D0h] [ebp-240h] BYREF
   int v75; // [esp+1D8h] [ebp-238h] BYREF
   char *v76; // [esp+1DCh] [ebp-234h] BYREF
   std::_Lockit v77; // [esp+1E0h] [ebp-230h] BYREF
@@ -2777,10 +2773,10 @@ char __thiscall ConfigInputINIRead(_DWORD *this)
   int v79; // [esp+1E8h] [ebp-228h]
   char v80; // [esp+1EFh] [ebp-221h]
   char *Context; // [esp+1F0h] [ebp-220h] BYREF
-  _DWORD *v82; // [esp+1F4h] [ebp-21Ch]
+  uint32_t *v82; // [esp+1F4h] [ebp-21Ch]
   char *v83; // [esp+1F8h] [ebp-218h] BYREF
   int i; // [esp+1FCh] [ebp-214h] BYREF
-  _DWORD *v85; // [esp+200h] [ebp-210h]
+  uint32_t *v85; // [esp+200h] [ebp-210h]
   char v86; // [esp+207h] [ebp-209h]
   wchar_t Src[128]; // [esp+208h] [ebp-208h] BYREF
   char String[260]; // [esp+308h] [ebp-108h] BYREF
@@ -2793,20 +2789,20 @@ char __thiscall ConfigInputINIRead(_DWORD *this)
   if ( v70 )
   {
     v1 = v60[0] + 1;
-    v2 = *(_DWORD **)((char *)&v60[3] + v60[0][1]) == 0;
+    flag = *(uint32_t **)((char *)&v60[3] + v60[0][1]) == 0;
     v79 = 0;
-    if ( v2 )
+    if ( flag )
     {
       do
       {
         memset(String, 0, 0x100u);
-        v3 = std::ios::widen((_DWORD **)((char *)v60 + *v1), 0xA);
-        ReadStreamData(v60, String, 0x100, v3);
+        widenRet = std::ios::widen((uint32_t **)((char *)v60 + *v1), 0xA);
+        ReadStreamData(v60, String, 0x100, widenRet);
         if ( strcmp(String, &NullStr) )
         {
           memset(v59, 0, sizeof(v59));
           LOBYTE(v59[1]) = String[2];
-          v59[0] = *(_WORD *)String;
+          v59[0] = *(uint16_t *)String;
           if ( !strcmp((const char *)v59, "###") )
           {
             qmemcpy(v59, &String[3], sizeof(v59));
@@ -2837,7 +2833,7 @@ char __thiscall ConfigInputINIRead(_DWORD *this)
               memset(v59, 0, sizeof(v59));
               Read_Stream_With_Newline((char *)v60, String, 0x100);
               LOBYTE(v59[1]) = String[2];
-              v59[0] = *(_WORD *)String;
+              v59[0] = *(uint16_t *)String;
               if ( !strcmp((const char *)v59, "###") )
               {
                 qmemcpy(Src, &String[3], sizeof(Src));
@@ -2846,15 +2842,15 @@ char __thiscall ConfigInputINIRead(_DWORD *this)
                 if ( v86 )
                 {
                   WideStringObject = (char *)CreateWideStringObject(Src);
-                  v7 = v82 + 0x28;
+                  pMapContainer = v82 + 0x28;
                 }
                 else
                 {
                   WideStringObject = (char *)CreateWideStringObject(Src);
-                  v7 = v82 + 8;
+                  pMapContainer = v82 + 8;
                 }
                 v83 = WideStringObject;
-                *STLMap_FindOrInsert(v7, (unsigned int *)&v83) = inited;
+                *STLMap_FindOrInsert(pMapContainer, (uint32_t *)&v83) = inited;
                 ClearVectorList(inited);
                 v79 = 2;
               }
@@ -2900,11 +2896,11 @@ char __thiscall ConfigInputINIRead(_DWORD *this)
           {
             case 0:
               Context = 0;
-              v8 = strtok_s(String, " =", &Context);
-              v9 = strtok_s(0, " =", &Context);
-              if ( !strcmp(v8, "VERSION") )
+              strtokSRet = strtok_s(String, " =", &Context);
+              strtokSRet2 = strtok_s(0, " =", &Context);
+              if ( !strcmp(strtokSRet, "VERSION") )
               {
-                if ( atoi(v9) != 0x10 )
+                if ( atoi(strtokSRet2) != 0x10 )
                   goto LABEL_123;
                 v80 = 0;
               }
@@ -2919,9 +2915,9 @@ LABEL_123:
                   Destructor_Ifstream(v60);
                   return 0;
                 }
-                if ( !strcmp(v8, "AIM_INV") )
+                if ( !strcmp(strtokSRet, "AIM_INV") )
                 {
-                  if ( !strcmp(v9, "0") )
+                  if ( !strcmp(strtokSRet2, "0") )
                     Flags_CONFIG_UnsetBit(CFG_AIM_REVERSE_IDX);
                   else
                     pSys->flags_CONFIG_0[0] |= CFG_AIM_REVERSE;
@@ -2930,14 +2926,14 @@ LABEL_123:
               break;
             case 1:
               v78 = 0;
-              v10 = strtok_s(String, " =", &v78);
-              v11 = strtok_s(0, " =", &v78);
+              strtokSRet3 = strtok_s(String, " =", &v78);
+              strtokSRet4 = strtok_s(0, " =", &v78);
               v12 = v82;
               v13 = (int *)v82[0x31];
-              Context = v11;
+              Context = strtokSRet4;
               for ( i = *v13; (int *)i != v13; FindTreeNextNode(&i) )
               {
-                if ( !strcmp(*(const char **)(i + 0x18), v10) )
+                if ( !strcmp(*(const char **)(i + 0x18), strtokSRet3) )
                   break;
               }
               if ( !strcmp("00000", Context) )
@@ -2964,12 +2960,12 @@ LABEL_48:
                 {
                   if ( !strcmp((const char *)v19[6], Context) )
                     break;
-                  if ( !*((_BYTE *)v19 + 0x21) )
+                  if ( !*((uint8_t *)v19 + 0x21) )
                   {
                     v20 = (int **)v19[2];
-                    if ( *((_BYTE *)v20 + 0x21) )
+                    if ( *((uint8_t *)v20 + 0x21) )
                     {
-                      for ( j = (int *)v19[1]; !*((_BYTE *)j + 0x21); j = (int *)j[1] )
+                      for ( j = (int *)v19[1]; !*((uint8_t *)j + 0x21); j = (int *)j[1] )
                       {
                         if ( v19 != (int *)j[2] )
                           break;
@@ -2979,21 +2975,21 @@ LABEL_48:
                     }
                     else
                     {
-                      for ( k = *v20; !*((_BYTE *)k + 0x21); k = (int *)*k )
+                      for ( k = *v20; !*((uint8_t *)k + 0x21); k = (int *)*k )
                         v20 = (int **)k;
                       v19 = (int *)v20;
                     }
                   }
                 }
                 v23 = (char *)v85[1];
-                v24 = (int *)*((_DWORD *)v23 + 1);
-                v2 = *((_BYTE *)v24 + 0x21) == 0;
+                v24 = (int *)*((uint32_t *)v23 + 1);
+                flag = *((uint8_t *)v24 + 0x21) == 0;
                 v83 = v23;
-                if ( v2 )
+                if ( flag )
                 {
                   do
                   {
-                    if ( *((_QWORD *)v24 + 2) >= *(_QWORD *)(i + 0x10) )
+                    if ( *((uint64_t *)v24 + 2) >= *(uint64_t *)(i + 0x10) )
                     {
                       v23 = (char *)v24;
                       v24 = (int *)*v24;
@@ -3003,62 +2999,62 @@ LABEL_48:
                       v24 = (int *)v24[2];
                     }
                   }
-                  while ( !*((_BYTE *)v24 + 0x21) );
+                  while ( !*((uint8_t *)v24 + 0x21) );
                   v83 = v23;
                 }
                 v25 = v23;
-                if ( v23 == (char *)v85[1] || *(_QWORD *)(i + 0x10) < *((_QWORD *)v23 + 2) )
+                if ( v23 == (char *)v85[1] || *(uint64_t *)(i + 0x10) < *((uint64_t *)v23 + 2) )
                 {
-                  v26 = *(_DWORD *)(i + 0x10);
-                  v27 = *(_DWORD *)(i + 0x14);
-                  v28 = malloc(0x28u);
-                  if ( !v28 )
+                  v26 = *(uint32_t *)(i + 0x10);
+                  v27 = *(uint32_t *)(i + 0x14);
+                  mallocRet = malloc(0x28u);
+                  if ( !mallocRet )
                   {
                     pExceptionObject[1] = "bad allocation";
                     pExceptionObject[0] = &stdext::bad_alloc::`vftable';
                     _CxxThrowException(pExceptionObject, (_ThrowInfo *)&_TI2_AVbad_alloc_stdext__);
                   }
                   v29 = v85;
-                  *v28 = v85[1];
-                  v28[1] = v29[1];
-                  v28[2] = v29[1];
-                  *((_WORD *)v28 + 0x10) = 0;
-                  if ( v28 != (_DWORD *)0xFFFFFFF0 )
+                  *mallocRet = v85[1];
+                  mallocRet[1] = v29[1];
+                  mallocRet[2] = v29[1];
+                  *((uint16_t *)mallocRet + 0x10) = 0;
+                  if ( mallocRet != (uint32_t *)0xFFFFFFF0 )
                   {
-                    v28[4] = v26;
-                    v28[5] = v27;
-                    v28[6] = 0;
-                    v28[7] = 0;
+                    mallocRet[4] = v26;
+                    mallocRet[5] = v27;
+                    mallocRet[6] = 0;
+                    mallocRet[7] = 0;
                   }
-                  R_InsertRoomData(v85, &v76, (int)v83, v28);
+                  R_InsertRoomData(v85, &v76, (int)v83, mallocRet);
                   v25 = v76;
                 }
-                *((_DWORD *)v25 + 6) |= v19[4];
-                *((_DWORD *)v25 + 7) |= v19[5];
+                *((uint32_t *)v25 + 6) |= v19[4];
+                *((uint32_t *)v25 + 7) |= v19[5];
               }
               else
               {
-                v17 = STLMap_Insert(v85, (int *)(i + 0x10));
-                *v17 |= *((_DWORD *)v16 + 4);
-                v17[1] |= *((_DWORD *)v16 + 5);
+                sTLMapInsertRet2 = STLMap_Insert(v85, (int *)(i + 0x10));
+                *sTLMapInsertRet2 |= *((uint32_t *)v16 + 4);
+                sTLMapInsertRet2[1] |= *((uint32_t *)v16 + 5);
               }
               break;
             case 2:
               v83 = 0;
-              v30 = strtok_s(String, " =", &v83);
-              v31 = strtok_s(0, " =", &v83);
+              strtokSRet5 = strtok_s(String, " =", &v83);
+              strtokSRet6 = strtok_s(0, " =", &v83);
               v32 = v82;
               v33 = (int *)v82[0x31];
-              v78 = v31;
+              v78 = strtokSRet6;
               for ( i = *v33; (int *)i != v33; FindTreeNextNode(&i) )
               {
-                if ( !strcmp(*(const char **)(i + 0x18), v30) )
+                if ( !strcmp(*(const char **)(i + 0x18), strtokSRet5) )
                   break;
               }
               if ( !strcmp("00000", v78) )
               {
 LABEL_42:
-                v14 = STLMap_Insert(v85, (int *)(i + 0x10));
+                sTLMapInsertRet = STLMap_Insert(v85, (int *)(i + 0x10));
                 goto LABEL_94;
               }
               v34 = (char *)v32[0x3D];
@@ -3070,25 +3066,25 @@ LABEL_42:
                 FindTreeNextNode(&Context);
               }
               v36 = v85[1];
-              v37 = *(_DWORD *)(v36 + 4);
-              while ( !*(_BYTE *)(v37 + 0x21) )
+              v37 = *(uint32_t *)(v36 + 4);
+              while ( !*(uint8_t *)(v37 + 0x21) )
               {
-                if ( *(_QWORD *)(v37 + 0x10) >= *(_QWORD *)(i + 0x10) )
+                if ( *(uint64_t *)(v37 + 0x10) >= *(uint64_t *)(i + 0x10) )
                 {
                   v36 = v37;
-                  v37 = *(_DWORD *)v37;
+                  v37 = *(uint32_t *)v37;
                 }
                 else
                 {
-                  v37 = *(_DWORD *)(v37 + 8);
+                  v37 = *(uint32_t *)(v37 + 8);
                 }
               }
               v38 = v85;
               v39 = v36;
-              if ( v36 == v85[1] || *(_QWORD *)(i + 0x10) < *(_QWORD *)(v36 + 0x10) )
+              if ( v36 == v85[1] || *(uint64_t *)(i + 0x10) < *(uint64_t *)(v36 + 0x10) )
               {
-                v40 = *(_DWORD *)(i + 0x14);
-                v72[0] = *(_DWORD *)(i + 0x10);
+                v40 = *(uint32_t *)(i + 0x14);
+                v72[0] = *(uint32_t *)(i + 0x10);
                 v72[1] = v40;
                 v72[2] = 0;
                 v72[3] = 0;
@@ -3096,27 +3092,27 @@ LABEL_42:
                 R_InsertRoomData(v38, &v75, v36, TreeNodeWithData);
                 v39 = v75;
               }
-              *(_DWORD *)(v39 + 0x18) |= *((_DWORD *)v35 + 4);
-              *(_DWORD *)(v39 + 0x1C) |= *((_DWORD *)v35 + 5);
+              *(uint32_t *)(v39 + 0x18) |= *((uint32_t *)v35 + 4);
+              *(uint32_t *)(v39 + 0x1C) |= *((uint32_t *)v35 + 5);
               break;
             case 3:
               v83 = 0;
-              v42 = strtok_s(String, " =", &v83);
+              strtokSRet7 = strtok_s(String, " =", &v83);
               v78 = strtok_s(0, " =", &v83);
               v43 = (char *)v82[0x31];
               v44 = *(char **)v43;
               for ( Context = v44; Context != v43; v44 = Context )
               {
-                if ( !strcmp(*((const char **)v44 + 6), v42) )
+                if ( !strcmp(*((const char **)v44 + 6), strtokSRet7) )
                   break;
                 FindTreeNextNode(&Context);
               }
               if ( !strcmp("00000", v78) )
               {
-                v14 = STLMap_Insert(v85, (int *)v44 + 4);
+                sTLMapInsertRet = STLMap_Insert(v85, (int *)v44 + 4);
 LABEL_94:
-                *v14 = 0;
-                v14[1] = 0;
+                *sTLMapInsertRet = 0;
+                sTLMapInsertRet[1] = 0;
               }
               else
               {
@@ -3129,38 +3125,38 @@ LABEL_94:
                   FindTreeNextNode(&i);
                 }
                 v47 = v85[1];
-                v48 = *(_DWORD *)(v47 + 4);
-                if ( !*(_BYTE *)(v48 + 0x21) )
+                v48 = *(uint32_t *)(v47 + 4);
+                if ( !*(uint8_t *)(v48 + 0x21) )
                 {
                   do
                   {
-                    if ( *(_QWORD *)(v48 + 0x10) >= *((_QWORD *)v44 + 2) )
+                    if ( *(uint64_t *)(v48 + 0x10) >= *((uint64_t *)v44 + 2) )
                     {
                       v47 = v48;
-                      v48 = *(_DWORD *)v48;
+                      v48 = *(uint32_t *)v48;
                     }
                     else
                     {
-                      v48 = *(_DWORD *)(v48 + 8);
+                      v48 = *(uint32_t *)(v48 + 8);
                     }
                   }
-                  while ( !*(_BYTE *)(v48 + 0x21) );
+                  while ( !*(uint8_t *)(v48 + 0x21) );
                   v44 = Context;
                 }
                 Locktype = v47;
-                if ( v47 == v85[1] || *((_QWORD *)v44 + 2) < *(_QWORD *)(v47 + 0x10) )
+                if ( v47 == v85[1] || *((uint64_t *)v44 + 2) < *(uint64_t *)(v47 + 0x10) )
                 {
-                  v50 = *((_DWORD *)v44 + 4);
-                  v73[1] = *((_DWORD *)v44 + 5);
+                  v50 = *((uint32_t *)v44 + 4);
+                  v73[1] = *((uint32_t *)v44 + 5);
                   v73[0] = v50;
                   v73[2] = 0;
                   v73[3] = 0;
-                  v51 = AllocateTreeNodeWithData(v85, v73);
-                  R_InsertRoomData(v85, &v77, v47, v51);
+                  allocateTreeNodeWithDataRet = AllocateTreeNodeWithData(v85, v73);
+                  R_InsertRoomData(v85, &v77, v47, allocateTreeNodeWithDataRet);
                   Locktype = v77._Locktype;
                 }
-                *(_DWORD *)(Locktype + 0x18) = *(_DWORD *)(v46 + 0x10);
-                *(_DWORD *)(Locktype + 0x1C) = *(_DWORD *)(v46 + 0x14);
+                *(uint32_t *)(Locktype + 0x18) = *(uint32_t *)(v46 + 0x10);
+                *(uint32_t *)(Locktype + 0x1C) = *(uint32_t *)(v46 + 0x14);
               }
               break;
             default:
@@ -3170,13 +3166,13 @@ LABEL_94:
 LABEL_108:
         v1 = v60[0] + 1;
       }
-      while ( !*(_DWORD **)((char *)&v60[3] + v60[0][1]) );
+      while ( !*(uint32_t **)((char *)&v60[3] + v60[0][1]) );
     }
     OSReport("Input config file load succeded\n");
     Close_File_Stream_Handle_Errors((char *)v60);
-    *(_DWORD **)((char *)v60 + v60[0][1]) = &std::ifstream::`vftable';
+    *(uint32_t **)((char *)v60 + v60[0][1]) = &std::ifstream::`vftable';
     v61 = (int)&std::filebuf::`vftable';
-    if ( v70 && (_BYTE *)*v63 == v69 )
+    if ( v70 && (uint8_t *)*v63 == v69 )
     {
       v52 = v68;
       *v63 = v67;
@@ -3186,26 +3182,26 @@ LABEL_108:
     if ( v69[8] )
       std::filebuf::close((int)&v61);
     v61 = (int)&std::streambuf::`vftable';
-    v53 = v66;
+    pAddr = v66;
     if ( v66 )
     {
       v54 = *v66;
       if ( *v66 )
       {
         std::_Lockit::_Lockit(&v77, 0);
-        v55 = *(_DWORD *)(v54 + 4);
+        v55 = *(uint32_t *)(v54 + 4);
         if ( v55 && v55 != 0xFFFFFFFF )
-          *(_DWORD *)(v54 + 4) = v55 - 1;
-        v56 = -(*(_DWORD *)(v54 + 4) == 0);
+          *(uint32_t *)(v54 + 4) = v55 - 1;
+        v56 = -(*(uint32_t *)(v54 + 4) == 0);
         std::_Lockit::~_Lockit(&v77);
-        v57 = (void (__thiscall ***)(_DWORD, int))(v54 & v56);
+        v57 = (void (__thiscall ***)(uint32_t, int))(v54 & v56);
         if ( v57 )
           (**v57)(v57, 1);
       }
-      operator delete(v53);
+      operator delete(pAddr);
     }
     std::_Mutex::~_Mutex((LPCRITICAL_SECTION *)v62);
-    *(_DWORD **)((char *)v60 + v60[0][1]) = &std::istream::`vftable';
+    *(uint32_t **)((char *)v60 + v60[0][1]) = &std::istream::`vftable';
     v71[0] = (int *)&std::ios_base::`vftable';
     std::ios_base::_Ios_base_dtor(v71);
     return 1;
@@ -3220,12 +3216,6 @@ LABEL_108:
     return 0;
   }
 }
-// 70F1D0: using guessed type void *stdext::bad_alloc::`vftable';
-// 70F228: using guessed type void *std::ios_base::`vftable';
-// 70F234: using guessed type void *std::istream::`vftable';
-// 70F30C: using guessed type void *std::streambuf::`vftable';
-// 70F39C: using guessed type void *std::filebuf::`vftable';
-// 70F410: using guessed type void *std::ifstream::`vftable';
 
 //======================================================================
 // sub_2A1080
@@ -3254,7 +3244,7 @@ void __thiscall sub_2A1080(int *this)
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-_DWORD *__cdecl wrap_CopyStringStructArray_2A10E0(_DWORD *a1, _DWORD *a2, _DWORD *a3)
+uint32_t *wrap_CopyStringStructArray_2A10E0(uint32_t *a1, uint32_t *a2, uint32_t *a3)
 {
   return CopyStringStructArray(a1, a2, a3);
 }
@@ -3265,8 +3255,9 @@ _DWORD *__cdecl wrap_CopyStringStructArray_2A10E0(_DWORD *a1, _DWORD *a2, _DWORD
 // 1.1.0 FO: 0x002A0830 | RVA: 0x002A1430 | VA: 0x006A1430 | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-_DWORD *__stdcall wrap_CopyStringStructArray_2A1110(_DWORD *a1, _DWORD *a2, _DWORD *a3)
+uint32_t *wrap_CopyStringStructArray_2A1110(uint32_t *a1, uint32_t *a2, uint32_t *a3)
 {
   return CopyStringStructArray(a1, a2, a3);
 }
@@ -3275,30 +3266,31 @@ _DWORD *__stdcall wrap_CopyStringStructArray_2A1110(_DWORD *a1, _DWORD *a2, _DWO
 // std::vector::reserve
 // FO: 0x002A0540 | RVA: 0x002A1140 | VA: 0x006A1140 | address: VERIFIED
 // 1.1.0 FO: 0x002A0860 | RVA: 0x002A1460 | VA: 0x006A1460 | code: same
+// call: __thiscall
 //======================================================================
-unsigned int __thiscall std::vector<std::wstring>::reserve(int *this, unsigned int a2)
+uint32_t std::vector<std::wstring>::reserve(int *this, uint32_t a2)
 {
-  unsigned int result; // eax
-  int v4; // edi
-  _DWORD *v5; // [esp+8h] [ebp-4h]
+  uint32_t result;
+  int v4;
+  uint32_t *v5;
 
   if ( a2 > 0x9249249 )
     std::_Xlength_error("vector<T> too long");
   result = (*(this + 2) - *this) / 0x1C;
   if ( result < a2 )
   {
-    v5 = std::allocator<std::_Tree_nod<std::_Tmap_traits<unsigned int,TriggerSystem::CTrigger::ACTION_INFO,std::less<unsigned int>,std::allocator<std::pair<unsigned int const,TriggerSystem::CTrigger::ACTION_INFO>>,0>>::_Node>::allocate(a2);
-    CopyStringStructArray((_DWORD *)*this, (_DWORD *)*(this + 1), v5);
+    v5 = std::allocator<std::_Tree_nod<std::_Tmap_traits<uint32_t,TriggerSystem::CTrigger::ACTION_INFO,std::less<uint32_t>,std::allocator<std::pair<uint32_t const,TriggerSystem::CTrigger::ACTION_INFO>>,0>>::_Node>::allocate(a2);
+    CopyStringStructArray((uint32_t *)*this, (uint32_t *)*(this + 1), v5);
     v4 = (*(this + 1) - *this) / 0x1C;
     if ( *this )
     {
       std::vector<std::wstring>::_Destroy(*this, *(this + 1));
-      operator delete((_DWORD *)*this);
+      operator delete((uint32_t *)*this);
     }
     *(this + 2) = (int)&v5[7 * a2];
     *(this + 1) = (int)&v5[7 * v4];
     *this = (int)v5;
-    return (unsigned int)v5;
+    return (uint32_t)v5;
   }
   return result;
 }
@@ -3307,13 +3299,14 @@ unsigned int __thiscall std::vector<std::wstring>::reserve(int *this, unsigned i
 // std::vector::_Reserve
 // FO: 0x002A0640 | RVA: 0x002A1240 | VA: 0x006A1240 | address: VERIFIED
 // 1.1.0 FO: 0x002A0960 | RVA: 0x002A1560 | VA: 0x006A1560 | code: same
+// call: __thiscall
 //======================================================================
-unsigned int __thiscall std::vector<std::wstring>::_Reserve(int *this, int a2)
+uint32_t std::vector<std::wstring>::_Reserve(int *this, int a2)
 {
-  unsigned int v2; // esi
-  unsigned int v3; // esi
-  unsigned int result; // eax
-  unsigned int v5; // eax
+  uint32_t v2;
+  uint32_t v3;
+  uint32_t result;
+  uint32_t v5;
 
   v2 = (*(this + 1) - *this) / 0x1C;
   if ( 0x9249249 - a2 < v2 )
@@ -3337,23 +3330,24 @@ unsigned int __thiscall std::vector<std::wstring>::_Reserve(int *this, int a2)
 // std::vector::push_back
 // FO: 0x002A06E0 | RVA: 0x002A12E0 | VA: 0x006A12E0 | address: VERIFIED
 // 1.1.0 FO: 0x002A0A00 | RVA: 0x002A1600 | VA: 0x006A1600 | code: same
+// call: __thiscall
 //======================================================================
-void __thiscall std::vector<std::wstring>::push_back(int *this, void **Src)
+void std::vector<std::wstring>::push_back(int *this, void **Src)
 {
-  unsigned int v3; // ecx
-  int v4; // esi
-  int v5; // ecx
-  void **v6; // [esp-4h] [ebp-Ch]
+  uint32_t v3;
+  int v4;
+  int pDestString;
+  void **pSrcString;
 
   v3 = *(this + 1);
-  if ( (unsigned int)Src >= v3 || *this > (unsigned int)Src )
+  if ( (uint32_t)Src >= v3 || *this > (uint32_t)Src )
   {
     if ( v3 == *(this + 2) )
       std::vector<std::wstring>::_Reserve(this, 1);
-    v5 = *(this + 1);
-    if ( v5 )
+    pDestString = *(this + 1);
+    if ( pDestString )
     {
-      v6 = Src;
+      pSrcString = Src;
       goto LABEL_11;
     }
   }
@@ -3362,15 +3356,15 @@ void __thiscall std::vector<std::wstring>::push_back(int *this, void **Src)
     v4 = ((int)Src - *this) / 0x1C;
     if ( v3 == *(this + 2) )
       std::vector<std::wstring>::_Reserve(this, 1);
-    v5 = *(this + 1);
-    if ( v5 )
+    pDestString = *(this + 1);
+    if ( pDestString )
     {
-      v6 = (void **)(*this + 0x1C * v4);
+      pSrcString = (void **)(*this + 0x1C * v4);
 LABEL_11:
-      *(_DWORD *)(v5 + 0x14) = 0xF;
-      *(_DWORD *)(v5 + 0x10) = 0;
-      *(_BYTE *)v5 = 0;
-      String_MoveAssign((void **)v5, v6);
+      *(uint32_t *)(pDestString + 0x14) = 0xF;
+      *(uint32_t *)(pDestString + 0x10) = 0;
+      *(uint8_t *)pDestString = 0;
+      String_MoveAssign((void **)pDestString, pSrcString);
     }
   }
   *(this + 1) += 0x1C;
@@ -3382,1223 +3376,1224 @@ LABEL_11:
 // 1.1.0 FO: 0x002A0AB0 | RVA: 0x002A16B0 | VA: 0x006A16B0 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: InitializeCollectionManager
+// call: __thiscall
 //======================================================================
-char __thiscall Process_Function_2A16B0(int this)
+char Process_Function_2A16B0(int this)
 {
-  KEY_BTNS *inserted; // eax
-  KEY_BTNS *v3; // eax
-  KEY_BTNS *v4; // eax
-  KEY_BTNS *v5; // eax
-  KEY_BTNS *v6; // eax
-  KEY_BTNS *v7; // eax
-  KEY_BTNS *v8; // eax
-  KEY_BTNS *v9; // eax
-  KEY_BTNS *v10; // eax
-  KEY_BTNS *v11; // eax
-  KEY_BTNS *v12; // eax
-  KEY_BTNS *v13; // eax
-  KEY_BTNS *v14; // eax
-  KEY_BTNS *v15; // eax
-  KEY_BTNS *v16; // eax
-  KEY_BTNS *v17; // eax
-  KEY_BTNS *v18; // eax
-  KEY_BTNS *v19; // eax
-  KEY_BTNS *v20; // eax
-  KEY_BTNS *v21; // eax
-  KEY_BTNS *v22; // eax
-  KEY_BTNS *v23; // eax
-  KEY_BTNS *v24; // eax
-  KEY_BTNS *v25; // eax
-  KEY_BTNS *v26; // eax
-  KEY_BTNS *v27; // eax
-  KEY_BTNS *v28; // eax
-  KEY_BTNS *v29; // eax
-  KEY_BTNS *v30; // eax
-  KEY_BTNS *v31; // eax
-  KEY_BTNS *v32; // eax
-  KEY_BTNS *v33; // eax
-  KEY_BTNS *v34; // eax
-  KEY_BTNS *v35; // eax
-  KEY_BTNS *v36; // eax
-  KEY_BTNS *v37; // eax
-  KEY_BTNS *v38; // eax
-  KEY_BTNS *v39; // eax
-  KEY_BTNS *v40; // eax
-  KEY_BTNS *v41; // eax
-  KEY_BTNS *v42; // eax
-  KEY_BTNS *v43; // eax
-  KEY_BTNS *v44; // eax
-  KEY_BTNS *v45; // eax
-  KEY_BTNS *v46; // eax
-  KEY_BTNS *v47; // eax
-  KEY_BTNS *v48; // eax
-  KEY_BTNS *v49; // eax
-  KEY_BTNS *v50; // eax
-  KEY_BTNS *v51; // eax
-  KEY_BTNS *v52; // eax
-  KEY_BTNS *v53; // eax
-  KEY_BTNS *v54; // eax
-  KEY_BTNS *v55; // eax
-  KEY_BTNS *v56; // eax
-  KEY_BTNS *v57; // eax
-  KEY_BTNS *v58; // eax
-  KEY_BTNS *v59; // eax
-  KEY_BTNS *v60; // eax
-  KEY_BTNS *v61; // eax
-  KEY_BTNS *v62; // eax
-  KEY_BTNS *v63; // eax
-  KEY_BTNS *v64; // eax
-  KEY_BTNS *v65; // eax
-  KEY_BTNS *v66; // eax
-  KEY_BTNS *v67; // eax
-  KEY_BTNS *v68; // eax
-  KEY_BTNS *v69; // eax
-  KEY_BTNS *v70; // eax
-  KEY_BTNS *v71; // eax
-  KEY_BTNS *v72; // eax
-  KEY_BTNS *v73; // eax
-  KEY_BTNS *v74; // eax
-  KEY_BTNS *v75; // eax
-  KEY_BTNS *v76; // eax
-  KEY_BTNS *v77; // eax
-  KEY_BTNS *v78; // eax
-  KEY_BTNS *v79; // eax
-  KEY_BTNS *v80; // eax
-  KEY_BTNS *v81; // eax
-  KEY_BTNS *v82; // eax
-  KEY_BTNS *v83; // eax
-  KEY_BTNS *v84; // eax
-  KEY_BTNS *v85; // eax
-  KEY_BTNS *v86; // eax
-  KEY_BTNS *v87; // eax
-  KEY_BTNS *v88; // eax
-  KEY_BTNS *v89; // eax
-  KEY_BTNS *v90; // eax
-  KEY_BTNS *v91; // eax
-  KEY_BTNS *v92; // eax
-  KEY_BTNS *v93; // eax
-  KEY_BTNS *v94; // eax
-  KEY_BTNS *v95; // eax
-  KEY_BTNS *v96; // eax
-  KEY_BTNS *v97; // eax
-  KEY_BTNS *v98; // eax
-  KEY_BTNS *v99; // eax
-  KEY_BTNS *v100; // eax
-  KEY_BTNS *v101; // eax
-  KEY_BTNS *v102; // eax
-  KEY_BTNS *v103; // eax
-  KEY_BTNS *v104; // eax
-  KEY_BTNS *v105; // eax
-  KEY_BTNS *v106; // eax
-  KEY_BTNS *v107; // eax
-  KEY_BTNS *v108; // eax
-  KEY_BTNS *v109; // eax
-  KEY_BTNS *v110; // eax
-  KEY_BTNS *v111; // eax
-  KEY_BTNS *v112; // eax
-  KEY_BTNS *v113; // eax
-  KEY_BTNS *v114; // eax
-  KEY_BTNS *v115; // eax
-  KEY_BTNS *v116; // eax
-  KEY_BTNS *v117; // eax
-  KEY_BTNS *v118; // eax
-  KEY_BTNS *v119; // eax
-  KEY_BTNS *v120; // eax
-  KEY_BTNS *v121; // eax
-  KEY_BTNS *v122; // eax
-  KEY_BTNS *v123; // eax
-  KEY_BTNS *v124; // eax
-  KEY_BTNS *v125; // eax
-  KEY_BTNS *v126; // eax
-  KEY_BTNS *v127; // eax
-  KEY_BTNS *v128; // eax
-  KEY_BTNS *v129; // eax
-  KEY_BTNS *v130; // eax
-  KEY_BTNS *v131; // eax
-  KEY_BTNS *v132; // eax
-  KEY_BTNS *v133; // eax
-  KEY_BTNS *v134; // eax
-  KEY_BTNS *v135; // eax
-  KEY_BTNS *v136; // eax
-  KEY_BTNS *v137; // eax
-  KEY_BTNS *v138; // eax
-  KEY_BTNS *v139; // eax
-  KEY_BTNS *v140; // eax
-  KEY_BTNS *v141; // eax
-  KEY_BTNS *v142; // eax
-  KEY_BTNS *v143; // eax
-  KEY_BTNS *v144; // eax
-  KEY_BTNS *v145; // eax
-  KEY_BTNS *v146; // eax
-  KEY_BTNS *v147; // eax
-  KEY_BTNS *v148; // eax
-  KEY_BTNS *v149; // eax
-  KEY_BTNS *v150; // eax
-  KEY_BTNS *v151; // eax
-  KEY_BTNS *v152; // eax
-  KEY_BTNS *v153; // eax
-  KEY_BTNS *v154; // eax
-  KEY_BTNS *v155; // eax
-  KEY_BTNS *v156; // eax
-  KEY_BTNS *v157; // eax
-  KEY_BTNS *v158; // eax
-  KEY_BTNS *v159; // eax
-  KEY_BTNS *v160; // eax
-  KEY_BTNS *v161; // eax
-  KEY_BTNS *v162; // eax
-  KEY_BTNS *v163; // eax
-  KEY_BTNS *v164; // eax
-  KEY_BTNS *v165; // eax
-  KEY_BTNS *v166; // eax
-  cQlocInner *p_inner_8; // eax
-  wchar_t *v168; // ecx
-  cQlocInner *v169; // edi
-  wchar_t *v170; // eax
-  _DWORD *v171; // edi
-  const char *v172; // eax
-  _DWORD *v173; // eax
-  _DWORD *v174; // eax
-  _DWORD *v175; // edi
-  _DWORD *v176; // eax
-  int *v177; // eax
-  _DWORD *v178; // eax
-  _DWORD *v179; // eax
-  _DWORD *v180; // eax
-  _DWORD *v181; // eax
-  _DWORD *v182; // edi
-  int *v183; // eax
-  _DWORD *v184; // edi
-  int v185; // eax
-  _DWORD *v186; // eax
-  int *v187; // eax
-  _DWORD *v188; // edi
-  int v189; // eax
-  _DWORD *v190; // eax
-  int *v191; // eax
-  _DWORD *v192; // edi
-  int v193; // eax
-  _DWORD *v194; // eax
-  int *v195; // eax
-  _DWORD *v196; // edi
-  int v197; // eax
-  _DWORD *v198; // eax
-  int *v199; // eax
-  _DWORD *v200; // edi
-  int v201; // eax
-  _QWORD *v202; // eax
-  KEY_BTNS *v203; // eax
-  KEY_BTNS *v204; // eax
-  KEY_BTNS *v205; // eax
-  KEY_BTNS *v206; // eax
-  KEY_BTNS *v207; // eax
-  KEY_BTNS *v208; // eax
-  KEY_BTNS *v209; // eax
-  KEY_BTNS *v210; // eax
-  KEY_BTNS *v211; // eax
-  KEY_BTNS *v212; // eax
-  KEY_BTNS *v213; // eax
-  KEY_BTNS *v214; // eax
-  KEY_BTNS *v215; // eax
-  KEY_BTNS *v216; // eax
-  KEY_BTNS *v217; // eax
-  KEY_BTNS *v218; // eax
-  KEY_BTNS *v219; // eax
-  KEY_BTNS *v220; // eax
-  KEY_BTNS *v221; // eax
-  KEY_BTNS *v222; // eax
-  KEY_BTNS *v223; // eax
-  KEY_BTNS *v224; // eax
-  KEY_BTNS *v225; // eax
-  KEY_BTNS *v226; // eax
-  KEY_BTNS *v227; // eax
-  KEY_BTNS *v228; // eax
-  KEY_BTNS *v229; // eax
-  KEY_BTNS *v230; // eax
-  KEY_BTNS *v231; // eax
-  KEY_BTNS *v232; // eax
-  KEY_BTNS *v233; // eax
-  KEY_BTNS *v234; // eax
-  KEY_BTNS *v235; // eax
-  KEY_BTNS *v236; // eax
-  KEY_BTNS *v237; // eax
-  KEY_BTNS *v238; // eax
-  KEY_BTNS *v239; // eax
-  KEY_BTNS *v240; // eax
-  KEY_BTNS *v241; // eax
-  KEY_BTNS *v242; // eax
-  KEY_BTNS *v243; // eax
-  KEY_BTNS *v244; // eax
-  KEY_BTNS *v245; // eax
-  KEY_BTNS *v246; // eax
-  KEY_BTNS *v247; // eax
-  KEY_BTNS *v248; // eax
-  KEY_BTNS *v249; // eax
-  KEY_BTNS *v250; // eax
-  KEY_BTNS *v251; // eax
-  KEY_BTNS *v252; // eax
-  wchar_t *v253; // edi
-  _DWORD *v254; // eax
-  _DWORD *v255; // eax
-  void **v256; // eax
-  KEY_BTNS *v257; // eax
-  KEY_BTNS *v258; // eax
-  KEY_BTNS *v259; // eax
-  KEY_BTNS *v260; // eax
-  KEY_BTNS *v261; // eax
-  KEY_BTNS *v262; // eax
-  KEY_BTNS *v263; // eax
-  KEY_BTNS *v264; // eax
-  KEY_BTNS *v265; // eax
-  KEY_BTNS *v266; // eax
-  KEY_BTNS *v267; // eax
-  KEY_BTNS *v268; // eax
-  KEY_BTNS *v269; // eax
-  KEY_BTNS *v270; // eax
-  KEY_BTNS *v271; // eax
-  KEY_BTNS *v272; // eax
-  KEY_BTNS *v273; // eax
-  KEY_BTNS *v274; // eax
-  KEY_BTNS *v275; // eax
-  KEY_BTNS *v276; // eax
-  KEY_BTNS *v277; // eax
-  KEY_BTNS *v278; // eax
-  KEY_BTNS *v279; // eax
-  KEY_BTNS *v280; // eax
-  KEY_BTNS *v281; // eax
-  KEY_BTNS *v282; // eax
-  KEY_BTNS *v283; // eax
-  KEY_BTNS *v284; // eax
-  KEY_BTNS *v285; // eax
-  KEY_BTNS *v286; // eax
-  KEY_BTNS *v287; // eax
-  KEY_BTNS *v288; // eax
-  KEY_BTNS *v289; // eax
-  KEY_BTNS *v290; // eax
-  KEY_BTNS *v291; // eax
-  KEY_BTNS *v292; // eax
-  KEY_BTNS *v293; // eax
-  KEY_BTNS *v294; // eax
-  KEY_BTNS *v295; // eax
-  KEY_BTNS *v296; // eax
-  KEY_BTNS *v297; // eax
-  KEY_BTNS *v298; // eax
-  KEY_BTNS *v299; // eax
-  KEY_BTNS *v300; // eax
-  KEY_BTNS *v301; // eax
-  KEY_BTNS *v302; // eax
-  KEY_BTNS *v303; // eax
-  KEY_BTNS *v304; // eax
-  KEY_BTNS *v305; // eax
-  KEY_BTNS *v306; // eax
-  KEY_BTNS *v307; // eax
-  KEY_BTNS *v308; // eax
-  KEY_BTNS *v309; // eax
-  KEY_BTNS *v310; // eax
-  KEY_BTNS *v311; // eax
-  KEY_BTNS *v312; // eax
-  KEY_BTNS *v313; // eax
-  KEY_BTNS *v314; // eax
-  KEY_BTNS *v315; // eax
-  KEY_BTNS *v316; // eax
-  KEY_BTNS *v317; // eax
-  KEY_BTNS *v318; // eax
-  KEY_BTNS *v319; // eax
-  KEY_BTNS *v320; // eax
-  KEY_BTNS *v321; // eax
-  KEY_BTNS *v322; // eax
-  KEY_BTNS *v323; // eax
-  KEY_BTNS *v324; // eax
-  KEY_BTNS *v325; // eax
-  KEY_BTNS *v326; // eax
-  KEY_BTNS *v327; // eax
-  KEY_BTNS *v328; // eax
-  KEY_BTNS *v329; // eax
-  KEY_BTNS *v330; // eax
-  KEY_BTNS *v331; // eax
-  KEY_BTNS *v332; // eax
-  KEY_BTNS *v333; // eax
-  KEY_BTNS *v334; // eax
-  KEY_BTNS *v335; // eax
-  KEY_BTNS *v336; // eax
-  KEY_BTNS *v337; // eax
-  KEY_BTNS *v338; // eax
-  KEY_BTNS *v339; // eax
-  KEY_BTNS *v340; // eax
-  KEY_BTNS *v341; // eax
-  KEY_BTNS *v342; // eax
-  KEY_BTNS *v343; // eax
-  KEY_BTNS *v344; // eax
-  KEY_BTNS *v345; // eax
-  KEY_BTNS *v346; // eax
-  KEY_BTNS *v347; // eax
-  KEY_BTNS *v348; // eax
-  KEY_BTNS *v349; // eax
-  KEY_BTNS *v350; // eax
-  KEY_BTNS *v351; // eax
-  KEY_BTNS *v352; // eax
-  KEY_BTNS *v353; // eax
-  KEY_BTNS *v354; // eax
-  KEY_BTNS *v355; // eax
-  KEY_BTNS *v356; // eax
-  KEY_BTNS *v357; // eax
-  KEY_BTNS *v358; // eax
-  KEY_BTNS *v359; // eax
-  KEY_BTNS *v360; // eax
-  KEY_BTNS *v361; // eax
-  KEY_BTNS *v362; // eax
-  KEY_BTNS *v363; // eax
-  KEY_BTNS *v364; // eax
-  KEY_BTNS *v365; // eax
-  KEY_BTNS *v366; // eax
-  KEY_BTNS *v367; // eax
-  KEY_BTNS *v368; // eax
-  KEY_BTNS *v369; // eax
-  KEY_BTNS *v370; // eax
-  KEY_BTNS *v371; // eax
-  KEY_BTNS *v372; // eax
-  KEY_BTNS *v373; // eax
-  KEY_BTNS *v374; // eax
-  KEY_BTNS *v375; // eax
-  KEY_BTNS *v376; // eax
-  KEY_BTNS *v377; // eax
-  KEY_BTNS *v378; // eax
-  KEY_BTNS *v379; // eax
-  KEY_BTNS *v380; // eax
-  KEY_BTNS *v381; // eax
-  KEY_BTNS *v382; // eax
-  KEY_BTNS *v383; // eax
-  KEY_BTNS *v384; // eax
-  KEY_BTNS *v385; // eax
-  KEY_BTNS *v386; // eax
-  KEY_BTNS *v387; // eax
-  KEY_BTNS *v388; // eax
-  KEY_BTNS *v389; // eax
-  KEY_BTNS *v390; // eax
-  KEY_BTNS *v391; // eax
-  KEY_BTNS *v392; // eax
-  KEY_BTNS *v393; // eax
-  KEY_BTNS *v394; // eax
-  KEY_BTNS *v395; // eax
-  KEY_BTNS *v396; // eax
-  KEY_BTNS *v397; // eax
-  KEY_BTNS *v398; // eax
-  KEY_BTNS *v399; // eax
-  KEY_BTNS *v400; // eax
-  KEY_BTNS *v401; // eax
-  KEY_BTNS *v402; // eax
-  KEY_BTNS *v403; // eax
-  KEY_BTNS *v404; // eax
-  KEY_BTNS *v405; // eax
-  KEY_BTNS *v406; // eax
-  KEY_BTNS *v407; // eax
-  KEY_BTNS *v408; // eax
-  KEY_BTNS *v409; // eax
-  KEY_BTNS *v410; // eax
-  KEY_BTNS *v411; // eax
-  KEY_BTNS *v412; // eax
-  KEY_BTNS *v413; // eax
-  KEY_BTNS *v414; // eax
-  KEY_BTNS *v415; // eax
-  KEY_BTNS *v416; // eax
-  KEY_BTNS *v417; // eax
-  KEY_BTNS *v418; // eax
-  KEY_BTNS *v419; // eax
-  KEY_BTNS *v420; // eax
-  KEY_BTNS *v421; // eax
-  wchar_t *v422; // edi
-  _DWORD v424[2]; // [esp+4h] [ebp-84h] BYREF
-  _DWORD *v425; // [esp+Ch] [ebp-7Ch] BYREF
-  wchar_t *v426; // [esp+10h] [ebp-78h]
-  int v427; // [esp+14h] [ebp-74h]
-  void *Src; // [esp+1Ch] [ebp-6Ch]
-  _DWORD *v429; // [esp+20h] [ebp-68h]
-  void *v430; // [esp+24h] [ebp-64h]
-  _DWORD *v431; // [esp+28h] [ebp-60h] BYREF
-  wchar_t *Ptr; // [esp+2Ch] [ebp-5Ch] BYREF
-  int v433; // [esp+30h] [ebp-58h] BYREF
-  _DWORD *v434; // [esp+34h] [ebp-54h]
-  int v435; // [esp+40h] [ebp-48h] BYREF
-  _DWORD *v436; // [esp+44h] [ebp-44h]
-  int v437; // [esp+48h] [ebp-40h]
-  __int64 v438; // [esp+50h] [ebp-38h] BYREF
-  __int64 pExceptionObject; // [esp+58h] [ebp-30h] BYREF
-  KEY_BTNS v440; // [esp+60h] [ebp-28h] BYREF
-  void *Block[3]; // [esp+68h] [ebp-20h] BYREF
-  int v442; // [esp+74h] [ebp-14h] BYREF
-  void *pBlock; // [esp+78h] [ebp-10h]
-  unsigned int v444; // [esp+7Ch] [ebp-Ch]
-  int v445; // [esp+80h] [ebp-8h]
+  KEY_BTNS *inserted;
+  KEY_BTNS *keys;
+  KEY_BTNS *keys2;
+  KEY_BTNS *keys3;
+  KEY_BTNS *keys4;
+  KEY_BTNS *keys5;
+  KEY_BTNS *keys6;
+  KEY_BTNS *keys7;
+  KEY_BTNS *keys8;
+  KEY_BTNS *keys9;
+  KEY_BTNS *keys10;
+  KEY_BTNS *keys11;
+  KEY_BTNS *keys12;
+  KEY_BTNS *keys13;
+  KEY_BTNS *keys14;
+  KEY_BTNS *keys15;
+  KEY_BTNS *keys16;
+  KEY_BTNS *keys17;
+  KEY_BTNS *keys18;
+  KEY_BTNS *keys19;
+  KEY_BTNS *keys20;
+  KEY_BTNS *keys21;
+  KEY_BTNS *keys22;
+  KEY_BTNS *keys23;
+  KEY_BTNS *keys24;
+  KEY_BTNS *keys25;
+  KEY_BTNS *keys26;
+  KEY_BTNS *keys27;
+  KEY_BTNS *keys28;
+  KEY_BTNS *keys29;
+  KEY_BTNS *keys30;
+  KEY_BTNS *keys31;
+  KEY_BTNS *keys32;
+  KEY_BTNS *keys33;
+  KEY_BTNS *keys34;
+  KEY_BTNS *keys35;
+  KEY_BTNS *keys36;
+  KEY_BTNS *keys37;
+  KEY_BTNS *keys38;
+  KEY_BTNS *keys39;
+  KEY_BTNS *keys40;
+  KEY_BTNS *keys41;
+  KEY_BTNS *keys42;
+  KEY_BTNS *keys43;
+  KEY_BTNS *keys44;
+  KEY_BTNS *keys45;
+  KEY_BTNS *keys46;
+  KEY_BTNS *keys47;
+  KEY_BTNS *keys48;
+  KEY_BTNS *keys49;
+  KEY_BTNS *keys50;
+  KEY_BTNS *keys51;
+  KEY_BTNS *keys52;
+  KEY_BTNS *keys53;
+  KEY_BTNS *keys54;
+  KEY_BTNS *keys55;
+  KEY_BTNS *keys56;
+  KEY_BTNS *keys57;
+  KEY_BTNS *keys58;
+  KEY_BTNS *keys59;
+  KEY_BTNS *v62;
+  KEY_BTNS *v63;
+  KEY_BTNS *v64;
+  KEY_BTNS *v65;
+  KEY_BTNS *v66;
+  KEY_BTNS *v67;
+  KEY_BTNS *v68;
+  KEY_BTNS *v69;
+  KEY_BTNS *v70;
+  KEY_BTNS *v71;
+  KEY_BTNS *v72;
+  KEY_BTNS *v73;
+  KEY_BTNS *v74;
+  KEY_BTNS *v75;
+  KEY_BTNS *v76;
+  KEY_BTNS *v77;
+  KEY_BTNS *v78;
+  KEY_BTNS *v79;
+  KEY_BTNS *v80;
+  KEY_BTNS *v81;
+  KEY_BTNS *v82;
+  KEY_BTNS *v83;
+  KEY_BTNS *v84;
+  KEY_BTNS *v85;
+  KEY_BTNS *v86;
+  KEY_BTNS *v87;
+  KEY_BTNS *v88;
+  KEY_BTNS *v89;
+  KEY_BTNS *v90;
+  KEY_BTNS *v91;
+  KEY_BTNS *v92;
+  KEY_BTNS *v93;
+  KEY_BTNS *v94;
+  KEY_BTNS *v95;
+  KEY_BTNS *v96;
+  KEY_BTNS *v97;
+  KEY_BTNS *v98;
+  KEY_BTNS *v99;
+  KEY_BTNS *v100;
+  KEY_BTNS *v101;
+  KEY_BTNS *v102;
+  KEY_BTNS *v103;
+  KEY_BTNS *v104;
+  KEY_BTNS *v105;
+  KEY_BTNS *v106;
+  KEY_BTNS *v107;
+  KEY_BTNS *v108;
+  KEY_BTNS *v109;
+  KEY_BTNS *v110;
+  KEY_BTNS *v111;
+  KEY_BTNS *v112;
+  KEY_BTNS *v113;
+  KEY_BTNS *v114;
+  KEY_BTNS *v115;
+  KEY_BTNS *v116;
+  KEY_BTNS *v117;
+  KEY_BTNS *v118;
+  KEY_BTNS *v119;
+  KEY_BTNS *v120;
+  KEY_BTNS *v121;
+  KEY_BTNS *v122;
+  KEY_BTNS *v123;
+  KEY_BTNS *v124;
+  KEY_BTNS *v125;
+  KEY_BTNS *v126;
+  KEY_BTNS *v127;
+  KEY_BTNS *v128;
+  KEY_BTNS *v129;
+  KEY_BTNS *v130;
+  KEY_BTNS *v131;
+  KEY_BTNS *v132;
+  KEY_BTNS *v133;
+  KEY_BTNS *v134;
+  KEY_BTNS *v135;
+  KEY_BTNS *v136;
+  KEY_BTNS *v137;
+  KEY_BTNS *v138;
+  KEY_BTNS *v139;
+  KEY_BTNS *v140;
+  KEY_BTNS *v141;
+  KEY_BTNS *v142;
+  KEY_BTNS *v143;
+  KEY_BTNS *v144;
+  KEY_BTNS *v145;
+  KEY_BTNS *v146;
+  KEY_BTNS *v147;
+  KEY_BTNS *v148;
+  KEY_BTNS *v149;
+  KEY_BTNS *v150;
+  KEY_BTNS *v151;
+  KEY_BTNS *v152;
+  KEY_BTNS *v153;
+  KEY_BTNS *v154;
+  KEY_BTNS *v155;
+  KEY_BTNS *v156;
+  KEY_BTNS *v157;
+  KEY_BTNS *v158;
+  KEY_BTNS *v159;
+  KEY_BTNS *v160;
+  KEY_BTNS *v161;
+  KEY_BTNS *v162;
+  KEY_BTNS *v163;
+  KEY_BTNS *v164;
+  KEY_BTNS *v165;
+  KEY_BTNS *v166;
+  cQlocInner *p_inner;
+  wchar_t *v168;
+  cQlocInner *qlocInner;
+  wchar_t *v170;
+  uint32_t *mallocRet;
+  const char *Src2;
+  uint32_t *mallocRet2;
+  uint32_t *mallocRet3;
+  uint32_t *v175;
+  uint32_t *mallocRet4;
+  int *v177;
+  uint32_t *v178;
+  uint32_t *mallocRet5;
+  uint32_t *mallocRet6;
+  uint32_t *v181;
+  uint32_t *v182;
+  int *v183;
+  uint32_t *v184;
+  int v185;
+  uint32_t *mallocRet7;
+  int *v187;
+  uint32_t *v188;
+  int v189;
+  uint32_t *mallocRet8;
+  int *v191;
+  uint32_t *v192;
+  int v193;
+  uint32_t *mallocRet9;
+  int *v195;
+  uint32_t *v196;
+  int v197;
+  uint32_t *mallocRet10;
+  int *v199;
+  uint32_t *v200;
+  int v201;
+  uint64_t *treeNode;
+  KEY_BTNS *v203;
+  KEY_BTNS *v204;
+  KEY_BTNS *v205;
+  KEY_BTNS *v206;
+  KEY_BTNS *v207;
+  KEY_BTNS *v208;
+  KEY_BTNS *v209;
+  KEY_BTNS *v210;
+  KEY_BTNS *v211;
+  KEY_BTNS *v212;
+  KEY_BTNS *v213;
+  KEY_BTNS *v214;
+  KEY_BTNS *v215;
+  KEY_BTNS *v216;
+  KEY_BTNS *v217;
+  KEY_BTNS *v218;
+  KEY_BTNS *v219;
+  KEY_BTNS *v220;
+  KEY_BTNS *v221;
+  KEY_BTNS *v222;
+  KEY_BTNS *v223;
+  KEY_BTNS *v224;
+  KEY_BTNS *v225;
+  KEY_BTNS *v226;
+  KEY_BTNS *v227;
+  KEY_BTNS *v228;
+  KEY_BTNS *v229;
+  KEY_BTNS *v230;
+  KEY_BTNS *v231;
+  KEY_BTNS *v232;
+  KEY_BTNS *v233;
+  KEY_BTNS *v234;
+  KEY_BTNS *v235;
+  KEY_BTNS *v236;
+  KEY_BTNS *v237;
+  KEY_BTNS *v238;
+  KEY_BTNS *v239;
+  KEY_BTNS *v240;
+  KEY_BTNS *v241;
+  KEY_BTNS *v242;
+  KEY_BTNS *v243;
+  KEY_BTNS *v244;
+  KEY_BTNS *v245;
+  KEY_BTNS *v246;
+  KEY_BTNS *v247;
+  KEY_BTNS *v248;
+  KEY_BTNS *v249;
+  KEY_BTNS *v250;
+  KEY_BTNS *v251;
+  KEY_BTNS *v252;
+  wchar_t *v253;
+  uint32_t *mallocRet11;
+  uint32_t *mallocRet12;
+  void **sTLMapFindOrInsertRet;
+  KEY_BTNS *v257;
+  KEY_BTNS *v258;
+  KEY_BTNS *v259;
+  KEY_BTNS *v260;
+  KEY_BTNS *v261;
+  KEY_BTNS *v262;
+  KEY_BTNS *v263;
+  KEY_BTNS *v264;
+  KEY_BTNS *v265;
+  KEY_BTNS *v266;
+  KEY_BTNS *v267;
+  KEY_BTNS *v268;
+  KEY_BTNS *v269;
+  KEY_BTNS *v270;
+  KEY_BTNS *v271;
+  KEY_BTNS *v272;
+  KEY_BTNS *v273;
+  KEY_BTNS *v274;
+  KEY_BTNS *v275;
+  KEY_BTNS *v276;
+  KEY_BTNS *v277;
+  KEY_BTNS *v278;
+  KEY_BTNS *v279;
+  KEY_BTNS *v280;
+  KEY_BTNS *v281;
+  KEY_BTNS *v282;
+  KEY_BTNS *v283;
+  KEY_BTNS *v284;
+  KEY_BTNS *v285;
+  KEY_BTNS *v286;
+  KEY_BTNS *v287;
+  KEY_BTNS *v288;
+  KEY_BTNS *v289;
+  KEY_BTNS *v290;
+  KEY_BTNS *v291;
+  KEY_BTNS *v292;
+  KEY_BTNS *v293;
+  KEY_BTNS *v294;
+  KEY_BTNS *v295;
+  KEY_BTNS *v296;
+  KEY_BTNS *v297;
+  KEY_BTNS *v298;
+  KEY_BTNS *v299;
+  KEY_BTNS *v300;
+  KEY_BTNS *v301;
+  KEY_BTNS *v302;
+  KEY_BTNS *v303;
+  KEY_BTNS *v304;
+  KEY_BTNS *v305;
+  KEY_BTNS *v306;
+  KEY_BTNS *v307;
+  KEY_BTNS *v308;
+  KEY_BTNS *v309;
+  KEY_BTNS *v310;
+  KEY_BTNS *v311;
+  KEY_BTNS *v312;
+  KEY_BTNS *v313;
+  KEY_BTNS *v314;
+  KEY_BTNS *v315;
+  KEY_BTNS *v316;
+  KEY_BTNS *v317;
+  KEY_BTNS *v318;
+  KEY_BTNS *v319;
+  KEY_BTNS *v320;
+  KEY_BTNS *v321;
+  KEY_BTNS *v322;
+  KEY_BTNS *v323;
+  KEY_BTNS *v324;
+  KEY_BTNS *v325;
+  KEY_BTNS *v326;
+  KEY_BTNS *v327;
+  KEY_BTNS *v328;
+  KEY_BTNS *v329;
+  KEY_BTNS *v330;
+  KEY_BTNS *v331;
+  KEY_BTNS *v332;
+  KEY_BTNS *v333;
+  KEY_BTNS *v334;
+  KEY_BTNS *v335;
+  KEY_BTNS *v336;
+  KEY_BTNS *v337;
+  KEY_BTNS *v338;
+  KEY_BTNS *v339;
+  KEY_BTNS *v340;
+  KEY_BTNS *v341;
+  KEY_BTNS *v342;
+  KEY_BTNS *v343;
+  KEY_BTNS *v344;
+  KEY_BTNS *v345;
+  KEY_BTNS *v346;
+  KEY_BTNS *v347;
+  KEY_BTNS *v348;
+  KEY_BTNS *v349;
+  KEY_BTNS *v350;
+  KEY_BTNS *v351;
+  KEY_BTNS *v352;
+  KEY_BTNS *v353;
+  KEY_BTNS *v354;
+  KEY_BTNS *v355;
+  KEY_BTNS *v356;
+  KEY_BTNS *v357;
+  KEY_BTNS *v358;
+  KEY_BTNS *v359;
+  KEY_BTNS *v360;
+  KEY_BTNS *v361;
+  KEY_BTNS *v362;
+  KEY_BTNS *v363;
+  KEY_BTNS *v364;
+  KEY_BTNS *v365;
+  KEY_BTNS *v366;
+  KEY_BTNS *v367;
+  KEY_BTNS *v368;
+  KEY_BTNS *v369;
+  KEY_BTNS *v370;
+  KEY_BTNS *v371;
+  KEY_BTNS *v372;
+  KEY_BTNS *v373;
+  KEY_BTNS *v374;
+  KEY_BTNS *v375;
+  KEY_BTNS *v376;
+  KEY_BTNS *v377;
+  KEY_BTNS *v378;
+  KEY_BTNS *v379;
+  KEY_BTNS *v380;
+  KEY_BTNS *v381;
+  KEY_BTNS *v382;
+  KEY_BTNS *v383;
+  KEY_BTNS *v384;
+  KEY_BTNS *v385;
+  KEY_BTNS *v386;
+  KEY_BTNS *v387;
+  KEY_BTNS *v388;
+  KEY_BTNS *v389;
+  KEY_BTNS *v390;
+  KEY_BTNS *v391;
+  KEY_BTNS *v392;
+  KEY_BTNS *v393;
+  KEY_BTNS *v394;
+  KEY_BTNS *v395;
+  KEY_BTNS *v396;
+  KEY_BTNS *v397;
+  KEY_BTNS *v398;
+  KEY_BTNS *v399;
+  KEY_BTNS *v400;
+  KEY_BTNS *v401;
+  KEY_BTNS *v402;
+  KEY_BTNS *v403;
+  KEY_BTNS *v404;
+  KEY_BTNS *v405;
+  KEY_BTNS *v406;
+  KEY_BTNS *v407;
+  KEY_BTNS *v408;
+  KEY_BTNS *v409;
+  KEY_BTNS *v410;
+  KEY_BTNS *v411;
+  KEY_BTNS *v412;
+  KEY_BTNS *v413;
+  KEY_BTNS *v414;
+  KEY_BTNS *v415;
+  KEY_BTNS *v416;
+  KEY_BTNS *v417;
+  KEY_BTNS *v418;
+  KEY_BTNS *v419;
+  KEY_BTNS *v420;
+  KEY_BTNS *v421;
+  wchar_t *v422;
+  uint32_t v424[2];
+  uint32_t *pAddr;
+  wchar_t *v426;
+  int v427;
+  void *Src;
+  uint32_t *v429;
+  void *Block2;
+  uint32_t *v431;
+  wchar_t *Ptr;
+  int v433;
+  uint32_t *Block3;
+  int v435;
+  uint32_t *Block4;
+  int v437;
+  int64_t v438;
+  int64_t pExceptionObject;
+  KEY_BTNS v440;
+  void *Block[3];
+  int v442;
+  void *pBlock;
+  uint32_t v444;
+  int v445;
 
-  if ( !ConfigInputINIRead((_DWORD *)this) )
+  if ( !ConfigInputINIRead((uint32_t *)this) )
   {
-    ClearVectorList((_DWORD *)this);
+    ClearVectorList((uint32_t *)this);
     v440 = KEY_FORWARD;
-    inserted = FindOrInsertKeyEntry((_DWORD *)this, &v440);
-    *(_DWORD *)inserted = 0xC8;
-    *((_DWORD *)inserted + 1) = 0;
+    inserted = FindOrInsertKeyEntry((uint32_t *)this, &v440);
+    *(uint32_t *)inserted = 0xC8;
+    *((uint32_t *)inserted + 1) = 0;
     v440 = KEY_BACK;
-    v3 = FindOrInsertKeyEntry((_DWORD *)this, &v440);
-    *(_DWORD *)v3 = 0xD0;
-    *((_DWORD *)v3 + 1) = 0;
+    keys = FindOrInsertKeyEntry((uint32_t *)this, &v440);
+    *(uint32_t *)keys = 0xD0;
+    *((uint32_t *)keys + 1) = 0;
     v440 = KEY_RIGHT;
-    v4 = FindOrInsertKeyEntry((_DWORD *)this, &v440);
-    *(_DWORD *)v4 = 0xCD;
-    *((_DWORD *)v4 + 1) = 0;
+    keys2 = FindOrInsertKeyEntry((uint32_t *)this, &v440);
+    *(uint32_t *)keys2 = 0xCD;
+    *((uint32_t *)keys2 + 1) = 0;
     v440 = KEY_LEFT;
-    v5 = FindOrInsertKeyEntry((_DWORD *)this, &v440);
-    *(_DWORD *)v5 = 0xCB;
-    *((_DWORD *)v5 + 1) = 0;
+    keys3 = FindOrInsertKeyEntry((uint32_t *)this, &v440);
+    *(uint32_t *)keys3 = 0xCB;
+    *((uint32_t *)keys3 + 1) = 0;
     v440 = KEY_KAMAE;
-    v6 = FindOrInsertKeyEntry((_DWORD *)this, &v440);
-    *(_DWORD *)v6 = 0xD1;
-    *((_DWORD *)v6 + 1) = 0;
+    keys4 = FindOrInsertKeyEntry((uint32_t *)this, &v440);
+    *(uint32_t *)keys4 = 0xD1;
+    *((uint32_t *)keys4 + 1) = 0;
     v440 = KEY_RELOCKON;
-    v7 = FindOrInsertKeyEntry((_DWORD *)this, &v440);
-    *(_DWORD *)v7 = 0;
-    *((_DWORD *)v7 + 1) = 0;
+    keys5 = FindOrInsertKeyEntry((uint32_t *)this, &v440);
+    *(uint32_t *)keys5 = 0;
+    *((uint32_t *)keys5 + 1) = 0;
     v440 = KEY_RUN;
-    v8 = FindOrInsertKeyEntry((_DWORD *)this, &v440);
-    *(_DWORD *)v8 = 0x1C;
-    *((_DWORD *)v8 + 1) = 0;
+    keys6 = FindOrInsertKeyEntry((uint32_t *)this, &v440);
+    *(uint32_t *)keys6 = 0x1C;
+    *((uint32_t *)keys6 + 1) = 0;
     v440 = KEY_FIRE;
-    v9 = FindOrInsertKeyEntry((_DWORD *)this, &v440);
-    *(_DWORD *)v9 = 0x9D;
-    *((_DWORD *)v9 + 1) = 0;
+    keys7 = FindOrInsertKeyEntry((uint32_t *)this, &v440);
+    *(uint32_t *)keys7 = 0x9D;
+    *((uint32_t *)keys7 + 1) = 0;
     v440 = KEY_180TURN;
-    v10 = FindOrInsertKeyEntry((_DWORD *)this, &v440);
-    *(_DWORD *)v10 = 0;
-    *((_DWORD *)v10 + 1) = 0;
+    keys8 = FindOrInsertKeyEntry((uint32_t *)this, &v440);
+    *(uint32_t *)keys8 = 0;
+    *((uint32_t *)keys8 + 1) = 0;
     v440 = KEY_ASHLEY;
-    v11 = FindOrInsertKeyEntry((_DWORD *)this, &v440);
-    *(_DWORD *)v11 = 0x2C;
-    *((_DWORD *)v11 + 1) = 0;
+    keys9 = FindOrInsertKeyEntry((uint32_t *)this, &v440);
+    *(uint32_t *)keys9 = 0x2C;
+    *((uint32_t *)keys9 + 1) = 0;
     v440 = KEY_CK;
-    v12 = FindOrInsertKeyEntry((_DWORD *)this, &v440);
-    *(_DWORD *)v12 = 0x9D;
-    *((_DWORD *)v12 + 1) = 0;
+    keys10 = FindOrInsertKeyEntry((uint32_t *)this, &v440);
+    *(uint32_t *)keys10 = 0x9D;
+    *((uint32_t *)keys10 + 1) = 0;
     v440 = KEY_KAMAE_KNIFE;
-    v13 = FindOrInsertKeyEntry((_DWORD *)this, &v440);
-    *(_DWORD *)v13 = 0xD3;
-    *((_DWORD *)v13 + 1) = 0;
+    keys11 = FindOrInsertKeyEntry((uint32_t *)this, &v440);
+    *(uint32_t *)keys11 = 0xD3;
+    *((uint32_t *)keys11 + 1) = 0;
     v440 = KEY_ST;
-    v14 = FindOrInsertKeyEntry((_DWORD *)this, &v440);
-    *(_DWORD *)v14 = 0xCF;
-    *((_DWORD *)v14 + 1) = 0;
+    keys12 = FindOrInsertKeyEntry((uint32_t *)this, &v440);
+    *(uint32_t *)keys12 = 0xCF;
+    *((uint32_t *)keys12 + 1) = 0;
     v440 = KEY_OPTION;
-    v15 = FindOrInsertKeyEntry((_DWORD *)this, &v440);
-    *(_DWORD *)v15 = 0xC7;
-    *((_DWORD *)v15 + 1) = 0;
+    keys13 = FindOrInsertKeyEntry((uint32_t *)this, &v440);
+    *(uint32_t *)keys13 = 0xC7;
+    *((uint32_t *)keys13 + 1) = 0;
     v440 = KEY_C_U;
-    v16 = FindOrInsertKeyEntry((_DWORD *)this, &v440);
-    *(_DWORD *)v16 = 0;
-    *((_DWORD *)v16 + 1) = 0;
+    keys14 = FindOrInsertKeyEntry((uint32_t *)this, &v440);
+    *(uint32_t *)keys14 = 0;
+    *((uint32_t *)keys14 + 1) = 0;
     v440 = KEY_C_D;
-    v17 = FindOrInsertKeyEntry((_DWORD *)this, &v440);
-    *(_DWORD *)v17 = 0;
-    *((_DWORD *)v17 + 1) = 0;
+    keys15 = FindOrInsertKeyEntry((uint32_t *)this, &v440);
+    *(uint32_t *)keys15 = 0;
+    *((uint32_t *)keys15 + 1) = 0;
     v440 = KEY_Y;
-    v18 = FindOrInsertKeyEntry((_DWORD *)this, &v440);
-    *(_DWORD *)v18 = 0x36;
-    *((_DWORD *)v18 + 1) = 0;
+    keys16 = FindOrInsertKeyEntry((uint32_t *)this, &v440);
+    *(uint32_t *)keys16 = 0x36;
+    *((uint32_t *)keys16 + 1) = 0;
     v440 = KEY_X;
-    v19 = FindOrInsertKeyEntry((_DWORD *)this, &v440);
-    *(_DWORD *)v19 = 0xE;
-    *((_DWORD *)v19 + 1) = 0;
+    keys17 = FindOrInsertKeyEntry((uint32_t *)this, &v440);
+    *(uint32_t *)keys17 = 0xE;
+    *((uint32_t *)keys17 + 1) = 0;
     v440 = KEY_B;
-    v20 = FindOrInsertKeyEntry((_DWORD *)this, &v440);
-    *(_DWORD *)v20 = 0x1C;
-    *((_DWORD *)v20 + 1) = 0;
+    keys18 = FindOrInsertKeyEntry((uint32_t *)this, &v440);
+    *(uint32_t *)keys18 = 0x1C;
+    *((uint32_t *)keys18 + 1) = 0;
     v440 = KEY_A;
-    v21 = FindOrInsertKeyEntry((_DWORD *)this, &v440);
-    *(_DWORD *)v21 = 0x1D;
-    *((_DWORD *)v21 + 1) = 0;
+    keys19 = FindOrInsertKeyEntry((uint32_t *)this, &v440);
+    *(uint32_t *)keys19 = 0x1D;
+    *((uint32_t *)keys19 + 1) = 0;
     v440 = KEY_SSCRN;
-    v22 = FindOrInsertKeyEntry((_DWORD *)this, &v440);
-    *(_DWORD *)v22 = 0xD3;
-    *((_DWORD *)v22 + 1) = 0;
+    keys20 = FindOrInsertKeyEntry((uint32_t *)this, &v440);
+    *(uint32_t *)keys20 = 0xD3;
+    *((uint32_t *)keys20 + 1) = 0;
     v440 = KEY_MAP;
-    v23 = FindOrInsertKeyEntry((_DWORD *)this, &v440);
-    *(_DWORD *)v23 = 0x32;
-    *((_DWORD *)v23 + 1) = 0;
+    keys21 = FindOrInsertKeyEntry((uint32_t *)this, &v440);
+    *(uint32_t *)keys21 = 0x32;
+    *((uint32_t *)keys21 + 1) = 0;
     v440 = KEY_LB;
-    v24 = FindOrInsertKeyEntry((_DWORD *)this, &v440);
-    *(_DWORD *)v24 = 0xD2;
-    *((_DWORD *)v24 + 1) = 0;
+    keys22 = FindOrInsertKeyEntry((uint32_t *)this, &v440);
+    *(uint32_t *)keys22 = 0xD2;
+    *((uint32_t *)keys22 + 1) = 0;
     v440 = KEY_RB;
-    v25 = FindOrInsertKeyEntry((_DWORD *)this, &v440);
-    *(_DWORD *)v25 = 0xC9;
-    *((_DWORD *)v25 + 1) = 0;
+    keys23 = FindOrInsertKeyEntry((uint32_t *)this, &v440);
+    *(uint32_t *)keys23 = 0xC9;
+    *((uint32_t *)keys23 + 1) = 0;
     v440 = KEY_U;
-    v26 = FindOrInsertKeyEntry((_DWORD *)this, &v440);
-    *(_DWORD *)v26 = 0xC8;
-    *((_DWORD *)v26 + 1) = 0;
+    keys24 = FindOrInsertKeyEntry((uint32_t *)this, &v440);
+    *(uint32_t *)keys24 = 0xC8;
+    *((uint32_t *)keys24 + 1) = 0;
     v440 = KEY_D;
-    v27 = FindOrInsertKeyEntry((_DWORD *)this, &v440);
-    *(_DWORD *)v27 = 0xD0;
-    *((_DWORD *)v27 + 1) = 0;
+    keys25 = FindOrInsertKeyEntry((uint32_t *)this, &v440);
+    *(uint32_t *)keys25 = 0xD0;
+    *((uint32_t *)keys25 + 1) = 0;
     v440 = KEY_R;
-    v28 = FindOrInsertKeyEntry((_DWORD *)this, &v440);
-    *(_DWORD *)v28 = 0xCD;
-    *((_DWORD *)v28 + 1) = 0;
+    keys26 = FindOrInsertKeyEntry((uint32_t *)this, &v440);
+    *(uint32_t *)keys26 = 0xCD;
+    *((uint32_t *)keys26 + 1) = 0;
     v440 = KEY_L;
-    v29 = FindOrInsertKeyEntry((_DWORD *)this, &v440);
-    *(_DWORD *)v29 = 0xCB;
-    *((_DWORD *)v29 + 1) = 0;
+    keys27 = FindOrInsertKeyEntry((uint32_t *)this, &v440);
+    *(uint32_t *)keys27 = 0xCB;
+    *((uint32_t *)keys27 + 1) = 0;
     v440 = KEY_Z;
-    v30 = FindOrInsertKeyEntry((_DWORD *)this, &v440);
-    *(_DWORD *)v30 = 0;
-    *((_DWORD *)v30 + 1) = 0;
+    keys28 = FindOrInsertKeyEntry((uint32_t *)this, &v440);
+    *(uint32_t *)keys28 = 0;
+    *((uint32_t *)keys28 + 1) = 0;
     v440 = KEY_EV_CANCEL;
-    v31 = FindOrInsertKeyEntry((_DWORD *)this, &v440);
-    *(_DWORD *)v31 = 1;
-    *((_DWORD *)v31 + 1) = 0;
+    keys29 = FindOrInsertKeyEntry((uint32_t *)this, &v440);
+    *(uint32_t *)keys29 = 1;
+    *((uint32_t *)keys29 + 1) = 0;
     v440 = KEY_CANCEL;
-    v32 = FindOrInsertKeyEntry((_DWORD *)this, &v440);
-    *(_DWORD *)v32 = 1;
-    *((_DWORD *)v32 + 1) = 0;
+    keys30 = FindOrInsertKeyEntry((uint32_t *)this, &v440);
+    *(uint32_t *)keys30 = 1;
+    *((uint32_t *)keys30 + 1) = 0;
     v440 = KEY_OK;
-    v33 = FindOrInsertKeyEntry((_DWORD *)this, &v440);
-    *(_DWORD *)v33 = 0x1C;
-    *((_DWORD *)v33 + 1) = 0;
+    keys31 = FindOrInsertKeyEntry((uint32_t *)this, &v440);
+    *(uint32_t *)keys31 = 0x1C;
+    *((uint32_t *)keys31 + 1) = 0;
     v440 = 0x100000000LL;
-    v34 = FindOrInsertKeyEntry((_DWORD *)this, &v440);
-    *(_DWORD *)v34 = 0xCB;
-    *((_DWORD *)v34 + 1) = 0;
+    keys32 = FindOrInsertKeyEntry((uint32_t *)this, &v440);
+    *(uint32_t *)keys32 = 0xCB;
+    *((uint32_t *)keys32 + 1) = 0;
     v440 = 0x200000000LL;
-    v35 = FindOrInsertKeyEntry((_DWORD *)this, &v440);
-    *(_DWORD *)v35 = 0xCD;
-    *((_DWORD *)v35 + 1) = 0;
+    keys33 = FindOrInsertKeyEntry((uint32_t *)this, &v440);
+    *(uint32_t *)keys33 = 0xCD;
+    *((uint32_t *)keys33 + 1) = 0;
     v440 = 0x400000000LL;
-    v36 = FindOrInsertKeyEntry((_DWORD *)this, &v440);
-    *(_DWORD *)v36 = 0xD0;
-    *((_DWORD *)v36 + 1) = 0;
+    keys34 = FindOrInsertKeyEntry((uint32_t *)this, &v440);
+    *(uint32_t *)keys34 = 0xD0;
+    *((uint32_t *)keys34 + 1) = 0;
     v440 = 0x800000000LL;
-    v37 = FindOrInsertKeyEntry((_DWORD *)this, &v440);
-    *(_DWORD *)v37 = 0xC8;
-    *((_DWORD *)v37 + 1) = 0;
+    keys35 = FindOrInsertKeyEntry((uint32_t *)this, &v440);
+    *(uint32_t *)keys35 = 0xC8;
+    *((uint32_t *)keys35 + 1) = 0;
     v440 = 0x1000000000LL;
-    v38 = FindOrInsertKeyEntry((_DWORD *)this, &v440);
-    *(_DWORD *)v38 = 0;
-    *((_DWORD *)v38 + 1) = 0;
+    keys36 = FindOrInsertKeyEntry((uint32_t *)this, &v440);
+    *(uint32_t *)keys36 = 0;
+    *((uint32_t *)keys36 + 1) = 0;
     v440 = 0x2000000000LL;
-    v39 = FindOrInsertKeyEntry((_DWORD *)this, &v440);
-    *(_DWORD *)v39 = 0;
-    *((_DWORD *)v39 + 1) = 0;
+    keys37 = FindOrInsertKeyEntry((uint32_t *)this, &v440);
+    *(uint32_t *)keys37 = 0;
+    *((uint32_t *)keys37 + 1) = 0;
     v440 = 0x4000000000LL;
-    v40 = FindOrInsertKeyEntry((_DWORD *)this, &v440);
-    *(_DWORD *)v40 = 0;
-    *((_DWORD *)v40 + 1) = 0;
+    keys38 = FindOrInsertKeyEntry((uint32_t *)this, &v440);
+    *(uint32_t *)keys38 = 0;
+    *((uint32_t *)keys38 + 1) = 0;
     v440 = 0x8000000000LL;
-    v41 = FindOrInsertKeyEntry((_DWORD *)this, &v440);
-    *(_DWORD *)v41 = 0;
-    *((_DWORD *)v41 + 1) = 0;
+    keys39 = FindOrInsertKeyEntry((uint32_t *)this, &v440);
+    *(uint32_t *)keys39 = 0;
+    *((uint32_t *)keys39 + 1) = 0;
     v440 = 0x10000000000LL;
-    v42 = FindOrInsertKeyEntry((_DWORD *)this, &v440);
-    *(_DWORD *)v42 = 0;
-    *((_DWORD *)v42 + 1) = 0;
+    keys40 = FindOrInsertKeyEntry((uint32_t *)this, &v440);
+    *(uint32_t *)keys40 = 0;
+    *((uint32_t *)keys40 + 1) = 0;
     v440 = 0x20000000000LL;
-    v43 = FindOrInsertKeyEntry((_DWORD *)this, &v440);
-    *(_DWORD *)v43 = 0;
-    *((_DWORD *)v43 + 1) = 0;
+    keys41 = FindOrInsertKeyEntry((uint32_t *)this, &v440);
+    *(uint32_t *)keys41 = 0;
+    *((uint32_t *)keys41 + 1) = 0;
     v440 = 0x40000000000LL;
-    v44 = FindOrInsertKeyEntry((_DWORD *)this, &v440);
-    *(_DWORD *)v44 = 0;
-    *((_DWORD *)v44 + 1) = 0;
+    keys42 = FindOrInsertKeyEntry((uint32_t *)this, &v440);
+    *(uint32_t *)keys42 = 0;
+    *((uint32_t *)keys42 + 1) = 0;
     v440 = 0x80000000000LL;
-    v45 = FindOrInsertKeyEntry((_DWORD *)this, &v440);
-    *(_DWORD *)v45 = 0;
-    *((_DWORD *)v45 + 1) = 0;
+    keys43 = FindOrInsertKeyEntry((uint32_t *)this, &v440);
+    *(uint32_t *)keys43 = 0;
+    *((uint32_t *)keys43 + 1) = 0;
     v440 = 0x100000000000LL;
-    v46 = FindOrInsertKeyEntry((_DWORD *)this, &v440);
-    *(_DWORD *)v46 = 0;
-    *((_DWORD *)v46 + 1) = 0;
+    keys44 = FindOrInsertKeyEntry((uint32_t *)this, &v440);
+    *(uint32_t *)keys44 = 0;
+    *((uint32_t *)keys44 + 1) = 0;
     v440 = 0x200000000000LL;
-    v47 = FindOrInsertKeyEntry((_DWORD *)this, &v440);
-    *(_DWORD *)v47 = 0;
-    *((_DWORD *)v47 + 1) = 0;
+    keys45 = FindOrInsertKeyEntry((uint32_t *)this, &v440);
+    *(uint32_t *)keys45 = 0;
+    *((uint32_t *)keys45 + 1) = 0;
     v440 = 0x400000000000LL;
-    v48 = FindOrInsertKeyEntry((_DWORD *)this, &v440);
-    *(_DWORD *)v48 = 0;
-    *((_DWORD *)v48 + 1) = 0;
+    keys46 = FindOrInsertKeyEntry((uint32_t *)this, &v440);
+    *(uint32_t *)keys46 = 0;
+    *((uint32_t *)keys46 + 1) = 0;
     v440 = 0x800000000000LL;
-    v49 = FindOrInsertKeyEntry((_DWORD *)this, &v440);
-    *(_DWORD *)v49 = 0;
-    *((_DWORD *)v49 + 1) = 0;
+    keys47 = FindOrInsertKeyEntry((uint32_t *)this, &v440);
+    *(uint32_t *)keys47 = 0;
+    *((uint32_t *)keys47 + 1) = 0;
     v440 = 0x1000000000000LL;
-    v50 = FindOrInsertKeyEntry((_DWORD *)this, &v440);
-    *(_DWORD *)v50 = 0;
-    *((_DWORD *)v50 + 1) = 0;
+    keys48 = FindOrInsertKeyEntry((uint32_t *)this, &v440);
+    *(uint32_t *)keys48 = 0;
+    *((uint32_t *)keys48 + 1) = 0;
     v440 = 0x2000000000000LL;
-    v51 = FindOrInsertKeyEntry((_DWORD *)this, &v440);
-    *(_DWORD *)v51 = 1;
-    *((_DWORD *)v51 + 1) = 0;
+    keys49 = FindOrInsertKeyEntry((uint32_t *)this, &v440);
+    *(uint32_t *)keys49 = 1;
+    *((uint32_t *)keys49 + 1) = 0;
     v440 = 0x4000000000000LL;
-    v52 = FindOrInsertKeyEntry((_DWORD *)this, &v440);
-    *(_DWORD *)v52 = 0x1C;
-    *((_DWORD *)v52 + 1) = 0;
+    keys50 = FindOrInsertKeyEntry((uint32_t *)this, &v440);
+    *(uint32_t *)keys50 = 0x1C;
+    *((uint32_t *)keys50 + 1) = 0;
     v440 = 0x10000000000000LL;
-    v53 = FindOrInsertKeyEntry((_DWORD *)this, &v440);
-    *(_DWORD *)v53 = 0;
-    *((_DWORD *)v53 + 1) = 0;
+    keys51 = FindOrInsertKeyEntry((uint32_t *)this, &v440);
+    *(uint32_t *)keys51 = 0;
+    *((uint32_t *)keys51 + 1) = 0;
     v440 = 0x20000000000000LL;
-    v54 = FindOrInsertKeyEntry((_DWORD *)this, &v440);
-    *(_DWORD *)v54 = 0;
-    *((_DWORD *)v54 + 1) = 0;
+    keys52 = FindOrInsertKeyEntry((uint32_t *)this, &v440);
+    *(uint32_t *)keys52 = 0;
+    *((uint32_t *)keys52 + 1) = 0;
     v440 = 0x40000000000000LL;
-    v55 = FindOrInsertKeyEntry((_DWORD *)this, &v440);
-    *(_DWORD *)v55 = 0;
-    *((_DWORD *)v55 + 1) = 0;
+    keys53 = FindOrInsertKeyEntry((uint32_t *)this, &v440);
+    *(uint32_t *)keys53 = 0;
+    *((uint32_t *)keys53 + 1) = 0;
     v440 = 0x80000000000000LL;
-    v56 = FindOrInsertKeyEntry((_DWORD *)this, &v440);
-    *(_DWORD *)v56 = 0;
-    *((_DWORD *)v56 + 1) = 0;
-    ClearVectorList((_DWORD *)(this + 0x70));
+    keys54 = FindOrInsertKeyEntry((uint32_t *)this, &v440);
+    *(uint32_t *)keys54 = 0;
+    *((uint32_t *)keys54 + 1) = 0;
+    ClearVectorList((uint32_t *)(this + 0x70));
     v440 = KEY_FORWARD;
-    v57 = FindOrInsertKeyEntry((_DWORD *)(this + 0x70), &v440);
-    *(_DWORD *)v57 = 0x11;
-    *((_DWORD *)v57 + 1) = 0;
+    keys55 = FindOrInsertKeyEntry((uint32_t *)(this + 0x70), &v440);
+    *(uint32_t *)keys55 = 0x11;
+    *((uint32_t *)keys55 + 1) = 0;
     v440 = KEY_BACK;
-    v58 = FindOrInsertKeyEntry((_DWORD *)(this + 0x70), &v440);
-    *(_DWORD *)v58 = 0x1F;
-    *((_DWORD *)v58 + 1) = 0;
+    keys56 = FindOrInsertKeyEntry((uint32_t *)(this + 0x70), &v440);
+    *(uint32_t *)keys56 = 0x1F;
+    *((uint32_t *)keys56 + 1) = 0;
     v440 = KEY_RIGHT;
-    v59 = FindOrInsertKeyEntry((_DWORD *)(this + 0x70), &v440);
-    *(_DWORD *)v59 = 0x20;
-    *((_DWORD *)v59 + 1) = 0;
+    keys57 = FindOrInsertKeyEntry((uint32_t *)(this + 0x70), &v440);
+    *(uint32_t *)keys57 = 0x20;
+    *((uint32_t *)keys57 + 1) = 0;
     v440 = KEY_LEFT;
-    v60 = FindOrInsertKeyEntry((_DWORD *)(this + 0x70), &v440);
-    *(_DWORD *)v60 = 0x1E;
-    *((_DWORD *)v60 + 1) = 0;
+    keys58 = FindOrInsertKeyEntry((uint32_t *)(this + 0x70), &v440);
+    *(uint32_t *)keys58 = 0x1E;
+    *((uint32_t *)keys58 + 1) = 0;
     v440 = KEY_KAMAE;
-    v61 = FindOrInsertKeyEntry((_DWORD *)(this + 0x70), &v440);
-    *(_DWORD *)v61 = 0x400;
-    *((_DWORD *)v61 + 1) = 0;
+    keys59 = FindOrInsertKeyEntry((uint32_t *)(this + 0x70), &v440);
+    *(uint32_t *)keys59 = 0x400;
+    *((uint32_t *)keys59 + 1) = 0;
     v440 = KEY_RELOCKON;
-    v62 = FindOrInsertKeyEntry((_DWORD *)(this + 0x70), &v440);
-    *(_DWORD *)v62 = 0x13;
-    *((_DWORD *)v62 + 1) = 0;
+    v62 = FindOrInsertKeyEntry((uint32_t *)(this + 0x70), &v440);
+    *(uint32_t *)v62 = 0x13;
+    *((uint32_t *)v62 + 1) = 0;
     v440 = KEY_RUN;
-    v63 = FindOrInsertKeyEntry((_DWORD *)(this + 0x70), &v440);
-    *(_DWORD *)v63 = 0x2A;
-    *((_DWORD *)v63 + 1) = 0;
+    v63 = FindOrInsertKeyEntry((uint32_t *)(this + 0x70), &v440);
+    *(uint32_t *)v63 = 0x2A;
+    *((uint32_t *)v63 + 1) = 0;
     v440 = KEY_FIRE;
-    v64 = FindOrInsertKeyEntry((_DWORD *)(this + 0x70), &v440);
-    *(_DWORD *)v64 = 0x200;
-    *((_DWORD *)v64 + 1) = 0;
+    v64 = FindOrInsertKeyEntry((uint32_t *)(this + 0x70), &v440);
+    *(uint32_t *)v64 = 0x200;
+    *((uint32_t *)v64 + 1) = 0;
     v440 = KEY_180TURN;
-    v65 = FindOrInsertKeyEntry((_DWORD *)(this + 0x70), &v440);
-    *(_DWORD *)v65 = 0x10;
-    *((_DWORD *)v65 + 1) = 0;
+    v65 = FindOrInsertKeyEntry((uint32_t *)(this + 0x70), &v440);
+    *(uint32_t *)v65 = 0x10;
+    *((uint32_t *)v65 + 1) = 0;
     v440 = KEY_ASHLEY;
-    v66 = FindOrInsertKeyEntry((_DWORD *)(this + 0x70), &v440);
-    *(_DWORD *)v66 = 0x2C;
-    *((_DWORD *)v66 + 1) = 0;
+    v66 = FindOrInsertKeyEntry((uint32_t *)(this + 0x70), &v440);
+    *(uint32_t *)v66 = 0x2C;
+    *((uint32_t *)v66 + 1) = 0;
     v440 = KEY_CK;
-    v67 = FindOrInsertKeyEntry((_DWORD *)(this + 0x70), &v440);
-    *(_DWORD *)v67 = 0x12;
-    *((_DWORD *)v67 + 1) = 0;
+    v67 = FindOrInsertKeyEntry((uint32_t *)(this + 0x70), &v440);
+    *(uint32_t *)v67 = 0x12;
+    *((uint32_t *)v67 + 1) = 0;
     v440 = KEY_KAMAE_KNIFE;
-    v68 = FindOrInsertKeyEntry((_DWORD *)(this + 0x70), &v440);
-    *(_DWORD *)v68 = 0x39;
-    *((_DWORD *)v68 + 1) = 0;
+    v68 = FindOrInsertKeyEntry((uint32_t *)(this + 0x70), &v440);
+    *(uint32_t *)v68 = 0x39;
+    *((uint32_t *)v68 + 1) = 0;
     v440 = KEY_ST;
-    v69 = FindOrInsertKeyEntry((_DWORD *)(this + 0x70), &v440);
-    *(_DWORD *)v69 = 0xF;
-    *((_DWORD *)v69 + 1) = 0;
+    v69 = FindOrInsertKeyEntry((uint32_t *)(this + 0x70), &v440);
+    *(uint32_t *)v69 = 0xF;
+    *((uint32_t *)v69 + 1) = 0;
     v440 = KEY_OPTION;
-    v70 = FindOrInsertKeyEntry((_DWORD *)(this + 0x70), &v440);
-    *(_DWORD *)v70 = 1;
-    *((_DWORD *)v70 + 1) = 0;
+    v70 = FindOrInsertKeyEntry((uint32_t *)(this + 0x70), &v440);
+    *(uint32_t *)v70 = 1;
+    *((uint32_t *)v70 + 1) = 0;
     v440 = KEY_C_U;
-    v71 = FindOrInsertKeyEntry((_DWORD *)(this + 0x70), &v440);
-    *(_DWORD *)v71 = 0x200000;
-    *((_DWORD *)v71 + 1) = 0;
+    v71 = FindOrInsertKeyEntry((uint32_t *)(this + 0x70), &v440);
+    *(uint32_t *)v71 = 0x200000;
+    *((uint32_t *)v71 + 1) = 0;
     v440 = KEY_C_D;
-    v72 = FindOrInsertKeyEntry((_DWORD *)(this + 0x70), &v440);
-    *(_DWORD *)v72 = 0x400000;
-    *((_DWORD *)v72 + 1) = 0;
+    v72 = FindOrInsertKeyEntry((uint32_t *)(this + 0x70), &v440);
+    *(uint32_t *)v72 = 0x400000;
+    *((uint32_t *)v72 + 1) = 0;
     v440 = KEY_Y;
-    v73 = FindOrInsertKeyEntry((_DWORD *)(this + 0x70), &v440);
-    *(_DWORD *)v73 = 0;
-    *((_DWORD *)v73 + 1) = 0;
+    v73 = FindOrInsertKeyEntry((uint32_t *)(this + 0x70), &v440);
+    *(uint32_t *)v73 = 0;
+    *((uint32_t *)v73 + 1) = 0;
     v440 = KEY_X;
-    v74 = FindOrInsertKeyEntry((_DWORD *)(this + 0x70), &v440);
-    *(_DWORD *)v74 = 0;
-    *((_DWORD *)v74 + 1) = 0;
+    v74 = FindOrInsertKeyEntry((uint32_t *)(this + 0x70), &v440);
+    *(uint32_t *)v74 = 0;
+    *((uint32_t *)v74 + 1) = 0;
     v440 = KEY_B;
-    v75 = FindOrInsertKeyEntry((_DWORD *)(this + 0x70), &v440);
-    *(_DWORD *)v75 = 0x39;
-    *((_DWORD *)v75 + 1) = 0;
+    v75 = FindOrInsertKeyEntry((uint32_t *)(this + 0x70), &v440);
+    *(uint32_t *)v75 = 0x39;
+    *((uint32_t *)v75 + 1) = 0;
     v440 = KEY_A;
-    v76 = FindOrInsertKeyEntry((_DWORD *)(this + 0x70), &v440);
-    *(_DWORD *)v76 = 0x12;
-    *((_DWORD *)v76 + 1) = 0;
+    v76 = FindOrInsertKeyEntry((uint32_t *)(this + 0x70), &v440);
+    *(uint32_t *)v76 = 0x12;
+    *((uint32_t *)v76 + 1) = 0;
     v440 = KEY_SSCRN;
-    v77 = FindOrInsertKeyEntry((_DWORD *)(this + 0x70), &v440);
-    *(_DWORD *)v77 = 0xF;
-    *((_DWORD *)v77 + 1) = 0;
+    v77 = FindOrInsertKeyEntry((uint32_t *)(this + 0x70), &v440);
+    *(uint32_t *)v77 = 0xF;
+    *((uint32_t *)v77 + 1) = 0;
     v440 = KEY_MAP;
-    v78 = FindOrInsertKeyEntry((_DWORD *)(this + 0x70), &v440);
-    *(_DWORD *)v78 = 0x32;
-    *((_DWORD *)v78 + 1) = 0;
+    v78 = FindOrInsertKeyEntry((uint32_t *)(this + 0x70), &v440);
+    *(uint32_t *)v78 = 0x32;
+    *((uint32_t *)v78 + 1) = 0;
     v440 = KEY_LB;
-    v79 = FindOrInsertKeyEntry((_DWORD *)(this + 0x70), &v440);
-    *(_DWORD *)v79 = 0;
-    *((_DWORD *)v79 + 1) = 0;
+    v79 = FindOrInsertKeyEntry((uint32_t *)(this + 0x70), &v440);
+    *(uint32_t *)v79 = 0;
+    *((uint32_t *)v79 + 1) = 0;
     v440 = KEY_RB;
-    v80 = FindOrInsertKeyEntry((_DWORD *)(this + 0x70), &v440);
-    *(_DWORD *)v80 = 0;
-    *((_DWORD *)v80 + 1) = 0;
+    v80 = FindOrInsertKeyEntry((uint32_t *)(this + 0x70), &v440);
+    *(uint32_t *)v80 = 0;
+    *((uint32_t *)v80 + 1) = 0;
     v440 = KEY_U;
-    v81 = FindOrInsertKeyEntry((_DWORD *)(this + 0x70), &v440);
-    *(_DWORD *)v81 = 0x20000;
-    *((_DWORD *)v81 + 1) = 0;
+    v81 = FindOrInsertKeyEntry((uint32_t *)(this + 0x70), &v440);
+    *(uint32_t *)v81 = 0x20000;
+    *((uint32_t *)v81 + 1) = 0;
     v440 = KEY_D;
-    v82 = FindOrInsertKeyEntry((_DWORD *)(this + 0x70), &v440);
-    *(_DWORD *)v82 = 0x40000;
-    *((_DWORD *)v82 + 1) = 0;
+    v82 = FindOrInsertKeyEntry((uint32_t *)(this + 0x70), &v440);
+    *(uint32_t *)v82 = 0x40000;
+    *((uint32_t *)v82 + 1) = 0;
     v440 = KEY_R;
-    v83 = FindOrInsertKeyEntry((_DWORD *)(this + 0x70), &v440);
-    *(_DWORD *)v83 = 0x100000;
-    *((_DWORD *)v83 + 1) = 0;
+    v83 = FindOrInsertKeyEntry((uint32_t *)(this + 0x70), &v440);
+    *(uint32_t *)v83 = 0x100000;
+    *((uint32_t *)v83 + 1) = 0;
     v440 = KEY_L;
-    v84 = FindOrInsertKeyEntry((_DWORD *)(this + 0x70), &v440);
-    *(_DWORD *)v84 = 0x80000;
-    *((_DWORD *)v84 + 1) = 0;
+    v84 = FindOrInsertKeyEntry((uint32_t *)(this + 0x70), &v440);
+    *(uint32_t *)v84 = 0x80000;
+    *((uint32_t *)v84 + 1) = 0;
     v440 = KEY_Z;
-    v85 = FindOrInsertKeyEntry((_DWORD *)(this + 0x70), &v440);
-    *(_DWORD *)v85 = 0;
-    *((_DWORD *)v85 + 1) = 0;
+    v85 = FindOrInsertKeyEntry((uint32_t *)(this + 0x70), &v440);
+    *(uint32_t *)v85 = 0;
+    *((uint32_t *)v85 + 1) = 0;
     v440 = KEY_EV_CANCEL;
-    v86 = FindOrInsertKeyEntry((_DWORD *)(this + 0x70), &v440);
-    *(_DWORD *)v86 = 1;
-    *((_DWORD *)v86 + 1) = 0;
+    v86 = FindOrInsertKeyEntry((uint32_t *)(this + 0x70), &v440);
+    *(uint32_t *)v86 = 1;
+    *((uint32_t *)v86 + 1) = 0;
     v440 = KEY_CANCEL;
-    v87 = FindOrInsertKeyEntry((_DWORD *)(this + 0x70), &v440);
-    *(_DWORD *)v87 = 1;
-    *((_DWORD *)v87 + 1) = 0;
+    v87 = FindOrInsertKeyEntry((uint32_t *)(this + 0x70), &v440);
+    *(uint32_t *)v87 = 1;
+    *((uint32_t *)v87 + 1) = 0;
     v440 = KEY_OK;
-    v88 = FindOrInsertKeyEntry((_DWORD *)(this + 0x70), &v440);
-    *(_DWORD *)v88 = 0x21C;
-    *((_DWORD *)v88 + 1) = 0;
+    v88 = FindOrInsertKeyEntry((uint32_t *)(this + 0x70), &v440);
+    *(uint32_t *)v88 = 0x21C;
+    *((uint32_t *)v88 + 1) = 0;
     v440 = 0x100000000LL;
-    v89 = FindOrInsertKeyEntry((_DWORD *)(this + 0x70), &v440);
-    *(_DWORD *)v89 = 0xCB;
-    *((_DWORD *)v89 + 1) = 0;
+    v89 = FindOrInsertKeyEntry((uint32_t *)(this + 0x70), &v440);
+    *(uint32_t *)v89 = 0xCB;
+    *((uint32_t *)v89 + 1) = 0;
     v440 = 0x200000000LL;
-    v90 = FindOrInsertKeyEntry((_DWORD *)(this + 0x70), &v440);
-    *(_DWORD *)v90 = 0xCD;
-    *((_DWORD *)v90 + 1) = 0;
+    v90 = FindOrInsertKeyEntry((uint32_t *)(this + 0x70), &v440);
+    *(uint32_t *)v90 = 0xCD;
+    *((uint32_t *)v90 + 1) = 0;
     v440 = 0x400000000LL;
-    v91 = FindOrInsertKeyEntry((_DWORD *)(this + 0x70), &v440);
-    *(_DWORD *)v91 = 0x4000D0;
-    *((_DWORD *)v91 + 1) = 0;
+    v91 = FindOrInsertKeyEntry((uint32_t *)(this + 0x70), &v440);
+    *(uint32_t *)v91 = 0x4000D0;
+    *((uint32_t *)v91 + 1) = 0;
     v440 = 0x800000000LL;
-    v92 = FindOrInsertKeyEntry((_DWORD *)(this + 0x70), &v440);
-    *(_DWORD *)v92 = 0x2000C8;
-    *((_DWORD *)v92 + 1) = 0;
+    v92 = FindOrInsertKeyEntry((uint32_t *)(this + 0x70), &v440);
+    *(uint32_t *)v92 = 0x2000C8;
+    *((uint32_t *)v92 + 1) = 0;
     v440 = 0x1000000000LL;
-    v93 = FindOrInsertKeyEntry((_DWORD *)(this + 0x70), &v440);
-    *(_DWORD *)v93 = 0x100000;
-    *((_DWORD *)v93 + 1) = 0;
+    v93 = FindOrInsertKeyEntry((uint32_t *)(this + 0x70), &v440);
+    *(uint32_t *)v93 = 0x100000;
+    *((uint32_t *)v93 + 1) = 0;
     v440 = 0x2000000000LL;
-    v94 = FindOrInsertKeyEntry((_DWORD *)(this + 0x70), &v440);
-    *(_DWORD *)v94 = 0x80000;
-    *((_DWORD *)v94 + 1) = 0;
+    v94 = FindOrInsertKeyEntry((uint32_t *)(this + 0x70), &v440);
+    *(uint32_t *)v94 = 0x80000;
+    *((uint32_t *)v94 + 1) = 0;
     v440 = 0x4000000000LL;
-    v95 = FindOrInsertKeyEntry((_DWORD *)(this + 0x70), &v440);
-    *(_DWORD *)v95 = 0;
-    *((_DWORD *)v95 + 1) = 0;
+    v95 = FindOrInsertKeyEntry((uint32_t *)(this + 0x70), &v440);
+    *(uint32_t *)v95 = 0;
+    *((uint32_t *)v95 + 1) = 0;
     v440 = 0x8000000000LL;
-    v96 = FindOrInsertKeyEntry((_DWORD *)(this + 0x70), &v440);
-    *(_DWORD *)v96 = 0;
-    *((_DWORD *)v96 + 1) = 0;
+    v96 = FindOrInsertKeyEntry((uint32_t *)(this + 0x70), &v440);
+    *(uint32_t *)v96 = 0;
+    *((uint32_t *)v96 + 1) = 0;
     v440 = 0x10000000000LL;
-    v97 = FindOrInsertKeyEntry((_DWORD *)(this + 0x70), &v440);
-    *(_DWORD *)v97 = 0;
-    *((_DWORD *)v97 + 1) = 0;
+    v97 = FindOrInsertKeyEntry((uint32_t *)(this + 0x70), &v440);
+    *(uint32_t *)v97 = 0;
+    *((uint32_t *)v97 + 1) = 0;
     v440 = 0x20000000000LL;
-    v98 = FindOrInsertKeyEntry((_DWORD *)(this + 0x70), &v440);
-    *(_DWORD *)v98 = 0;
-    *((_DWORD *)v98 + 1) = 0;
+    v98 = FindOrInsertKeyEntry((uint32_t *)(this + 0x70), &v440);
+    *(uint32_t *)v98 = 0;
+    *((uint32_t *)v98 + 1) = 0;
     v440 = 0x40000000000LL;
-    v99 = FindOrInsertKeyEntry((_DWORD *)(this + 0x70), &v440);
-    *(_DWORD *)v99 = 0;
-    *((_DWORD *)v99 + 1) = 0;
+    v99 = FindOrInsertKeyEntry((uint32_t *)(this + 0x70), &v440);
+    *(uint32_t *)v99 = 0;
+    *((uint32_t *)v99 + 1) = 0;
     v440 = 0x80000000000LL;
-    v100 = FindOrInsertKeyEntry((_DWORD *)(this + 0x70), &v440);
-    *(_DWORD *)v100 = 0;
-    *((_DWORD *)v100 + 1) = 0;
+    v100 = FindOrInsertKeyEntry((uint32_t *)(this + 0x70), &v440);
+    *(uint32_t *)v100 = 0;
+    *((uint32_t *)v100 + 1) = 0;
     v440 = 0x100000000000LL;
-    v101 = FindOrInsertKeyEntry((_DWORD *)(this + 0x70), &v440);
-    *(_DWORD *)v101 = 0;
-    *((_DWORD *)v101 + 1) = 0;
+    v101 = FindOrInsertKeyEntry((uint32_t *)(this + 0x70), &v440);
+    *(uint32_t *)v101 = 0;
+    *((uint32_t *)v101 + 1) = 0;
     v440 = 0x200000000000LL;
-    v102 = FindOrInsertKeyEntry((_DWORD *)(this + 0x70), &v440);
-    *(_DWORD *)v102 = 0;
-    *((_DWORD *)v102 + 1) = 0;
+    v102 = FindOrInsertKeyEntry((uint32_t *)(this + 0x70), &v440);
+    *(uint32_t *)v102 = 0;
+    *((uint32_t *)v102 + 1) = 0;
     v440 = 0x400000000000LL;
-    v103 = FindOrInsertKeyEntry((_DWORD *)(this + 0x70), &v440);
-    *(_DWORD *)v103 = 0;
-    *((_DWORD *)v103 + 1) = 0;
+    v103 = FindOrInsertKeyEntry((uint32_t *)(this + 0x70), &v440);
+    *(uint32_t *)v103 = 0;
+    *((uint32_t *)v103 + 1) = 0;
     v440 = 0x800000000000LL;
-    v104 = FindOrInsertKeyEntry((_DWORD *)(this + 0x70), &v440);
-    *(_DWORD *)v104 = 0;
-    *((_DWORD *)v104 + 1) = 0;
+    v104 = FindOrInsertKeyEntry((uint32_t *)(this + 0x70), &v440);
+    *(uint32_t *)v104 = 0;
+    *((uint32_t *)v104 + 1) = 0;
     v440 = 0x1000000000000LL;
-    v105 = FindOrInsertKeyEntry((_DWORD *)(this + 0x70), &v440);
-    *(_DWORD *)v105 = 0;
-    *((_DWORD *)v105 + 1) = 0;
+    v105 = FindOrInsertKeyEntry((uint32_t *)(this + 0x70), &v440);
+    *(uint32_t *)v105 = 0;
+    *((uint32_t *)v105 + 1) = 0;
     v440 = 0x2000000000000LL;
-    v106 = FindOrInsertKeyEntry((_DWORD *)(this + 0x70), &v440);
-    *(_DWORD *)v106 = 0;
-    *((_DWORD *)v106 + 1) = 0;
+    v106 = FindOrInsertKeyEntry((uint32_t *)(this + 0x70), &v440);
+    *(uint32_t *)v106 = 0;
+    *((uint32_t *)v106 + 1) = 0;
     v440 = 0x4000000000000LL;
-    v107 = FindOrInsertKeyEntry((_DWORD *)(this + 0x70), &v440);
-    *(_DWORD *)v107 = 0;
-    *((_DWORD *)v107 + 1) = 0;
+    v107 = FindOrInsertKeyEntry((uint32_t *)(this + 0x70), &v440);
+    *(uint32_t *)v107 = 0;
+    *((uint32_t *)v107 + 1) = 0;
     v440 = 0x10000000000000LL;
-    v108 = FindOrInsertKeyEntry((_DWORD *)(this + 0x70), &v440);
-    *(_DWORD *)v108 = 0;
-    *((_DWORD *)v108 + 1) = 0;
+    v108 = FindOrInsertKeyEntry((uint32_t *)(this + 0x70), &v440);
+    *(uint32_t *)v108 = 0;
+    *((uint32_t *)v108 + 1) = 0;
     v440 = 0x20000000000000LL;
-    v109 = FindOrInsertKeyEntry((_DWORD *)(this + 0x70), &v440);
-    *(_DWORD *)v109 = 0;
-    *((_DWORD *)v109 + 1) = 0;
+    v109 = FindOrInsertKeyEntry((uint32_t *)(this + 0x70), &v440);
+    *(uint32_t *)v109 = 0;
+    *((uint32_t *)v109 + 1) = 0;
     v440 = 0x40000000000000LL;
-    v110 = FindOrInsertKeyEntry((_DWORD *)(this + 0x70), &v440);
-    *(_DWORD *)v110 = 0;
-    *((_DWORD *)v110 + 1) = 0;
+    v110 = FindOrInsertKeyEntry((uint32_t *)(this + 0x70), &v440);
+    *(uint32_t *)v110 = 0;
+    *((uint32_t *)v110 + 1) = 0;
     v440 = 0x80000000000000LL;
-    v111 = FindOrInsertKeyEntry((_DWORD *)(this + 0x70), &v440);
-    *(_DWORD *)v111 = 0;
-    *((_DWORD *)v111 + 1) = 0;
+    v111 = FindOrInsertKeyEntry((uint32_t *)(this + 0x70), &v440);
+    *(uint32_t *)v111 = 0;
+    *((uint32_t *)v111 + 1) = 0;
     Data_Structure_293A60(&v433);
     ClearVectorList(&v433);
     v440 = KEY_FORWARD;
     v112 = FindOrInsertKeyEntry(&v433, &v440);
-    *(_DWORD *)v112 = 0;
-    *((_DWORD *)v112 + 1) = 0x900;
+    *(uint32_t *)v112 = 0;
+    *((uint32_t *)v112 + 1) = 0x900;
     v440 = KEY_BACK;
     v113 = FindOrInsertKeyEntry(&v433, &v440);
-    *(_DWORD *)v113 = 0;
-    *((_DWORD *)v113 + 1) = 0x40002;
+    *(uint32_t *)v113 = 0;
+    *((uint32_t *)v113 + 1) = 0x40002;
     v440 = KEY_RIGHT;
     v114 = FindOrInsertKeyEntry(&v433, &v440);
-    *(_DWORD *)v114 = 0;
-    *((_DWORD *)v114 + 1) = 0x201;
+    *(uint32_t *)v114 = 0;
+    *((uint32_t *)v114 + 1) = 0x201;
     v440 = KEY_LEFT;
     v115 = FindOrInsertKeyEntry(&v433, &v440);
-    *(_DWORD *)v115 = 0;
-    *((_DWORD *)v115 + 1) = 0x80400;
+    *(uint32_t *)v115 = 0;
+    *((uint32_t *)v115 + 1) = 0x80400;
     v440 = KEY_KAMAE;
     v116 = FindOrInsertKeyEntry(&v433, &v440);
-    *(_DWORD *)v116 = 0x80;
-    *((_DWORD *)v116 + 1) = 0;
+    *(uint32_t *)v116 = 0x80;
+    *((uint32_t *)v116 + 1) = 0;
     v440 = KEY_RELOCKON;
     v117 = FindOrInsertKeyEntry(&v433, &v440);
-    *(_DWORD *)v117 = 0x10;
-    *((_DWORD *)v117 + 1) = 0;
+    *(uint32_t *)v117 = 0x10;
+    *((uint32_t *)v117 + 1) = 0;
     v440 = KEY_RUN;
     v118 = FindOrInsertKeyEntry(&v433, &v440);
-    *(_DWORD *)v118 = 1;
-    *((_DWORD *)v118 + 1) = 0;
+    *(uint32_t *)v118 = 1;
+    *((uint32_t *)v118 + 1) = 0;
     v440 = KEY_FIRE;
     v119 = FindOrInsertKeyEntry(&v433, &v440);
-    *(_DWORD *)v119 = 8;
-    *((_DWORD *)v119 + 1) = 0;
+    *(uint32_t *)v119 = 8;
+    *((uint32_t *)v119 + 1) = 0;
     v440 = KEY_180TURN;
     v120 = FindOrInsertKeyEntry(&v433, &v440);
-    *(_DWORD *)v120 = 0;
-    *((_DWORD *)v120 + 1) = 0;
+    *(uint32_t *)v120 = 0;
+    *((uint32_t *)v120 + 1) = 0;
     v440 = KEY_ASHLEY;
     v121 = FindOrInsertKeyEntry(&v433, &v440);
-    *(_DWORD *)v121 = 0x20;
-    *((_DWORD *)v121 + 1) = 0;
+    *(uint32_t *)v121 = 0x20;
+    *((uint32_t *)v121 + 1) = 0;
     v440 = KEY_CK;
     v122 = FindOrInsertKeyEntry(&v433, &v440);
-    *(_DWORD *)v122 = 8;
-    *((_DWORD *)v122 + 1) = 0;
+    *(uint32_t *)v122 = 8;
+    *((uint32_t *)v122 + 1) = 0;
     v440 = KEY_KAMAE_KNIFE;
     v123 = FindOrInsertKeyEntry(&v433, &v440);
-    *(_DWORD *)v123 = 0x40;
-    *((_DWORD *)v123 + 1) = 0;
+    *(uint32_t *)v123 = 0x40;
+    *((uint32_t *)v123 + 1) = 0;
     v440 = KEY_ST;
     v124 = FindOrInsertKeyEntry(&v433, &v440);
-    *(_DWORD *)v124 = 0x200;
-    *((_DWORD *)v124 + 1) = 0;
+    *(uint32_t *)v124 = 0x200;
+    *((uint32_t *)v124 + 1) = 0;
     v440 = KEY_OPTION;
     v125 = FindOrInsertKeyEntry(&v433, &v440);
-    *(_DWORD *)v125 = 0x100;
-    *((_DWORD *)v125 + 1) = 0;
+    *(uint32_t *)v125 = 0x100;
+    *((uint32_t *)v125 + 1) = 0;
     v440 = KEY_C_U;
     v126 = FindOrInsertKeyEntry(&v433, &v440);
-    *(_DWORD *)v126 = 0;
-    *((_DWORD *)v126 + 1) = 0x1000;
+    *(uint32_t *)v126 = 0;
+    *((uint32_t *)v126 + 1) = 0x1000;
     v440 = KEY_C_D;
     v127 = FindOrInsertKeyEntry(&v433, &v440);
-    *(_DWORD *)v127 = 0;
-    *((_DWORD *)v127 + 1) = 4;
+    *(uint32_t *)v127 = 0;
+    *((uint32_t *)v127 + 1) = 4;
     v440 = KEY_Y;
     v128 = FindOrInsertKeyEntry(&v433, &v440);
-    *(_DWORD *)v128 = 8;
-    *((_DWORD *)v128 + 1) = 0;
+    *(uint32_t *)v128 = 8;
+    *((uint32_t *)v128 + 1) = 0;
     v440 = KEY_X;
     v129 = FindOrInsertKeyEntry(&v433, &v440);
-    *(_DWORD *)v129 = 1;
-    *((_DWORD *)v129 + 1) = 0;
+    *(uint32_t *)v129 = 1;
+    *((uint32_t *)v129 + 1) = 0;
     v440 = KEY_B;
     v130 = FindOrInsertKeyEntry(&v433, &v440);
-    *(_DWORD *)v130 = 4;
-    *((_DWORD *)v130 + 1) = 0;
+    *(uint32_t *)v130 = 4;
+    *((uint32_t *)v130 + 1) = 0;
     v440 = KEY_A;
     v131 = FindOrInsertKeyEntry(&v433, &v440);
-    *(_DWORD *)v131 = 8;
-    *((_DWORD *)v131 + 1) = 0;
+    *(uint32_t *)v131 = 8;
+    *((uint32_t *)v131 + 1) = 0;
     v440 = KEY_SSCRN;
     v132 = FindOrInsertKeyEntry(&v433, &v440);
-    *(_DWORD *)v132 = 0x200;
-    *((_DWORD *)v132 + 1) = 0;
+    *(uint32_t *)v132 = 0x200;
+    *((uint32_t *)v132 + 1) = 0;
     v440 = KEY_MAP;
     v133 = FindOrInsertKeyEntry(&v433, &v440);
-    *(_DWORD *)v133 = 1;
-    *((_DWORD *)v133 + 1) = 0;
+    *(uint32_t *)v133 = 1;
+    *((uint32_t *)v133 + 1) = 0;
     v440 = KEY_LB;
     v134 = FindOrInsertKeyEntry(&v433, &v440);
-    *(_DWORD *)v134 = 0x10;
-    *((_DWORD *)v134 + 1) = 0;
+    *(uint32_t *)v134 = 0x10;
+    *((uint32_t *)v134 + 1) = 0;
     v440 = KEY_RB;
     v135 = FindOrInsertKeyEntry(&v433, &v440);
-    *(_DWORD *)v135 = 0x20;
-    *((_DWORD *)v135 + 1) = 0;
+    *(uint32_t *)v135 = 0x20;
+    *((uint32_t *)v135 + 1) = 0;
     v440 = KEY_U;
     v136 = FindOrInsertKeyEntry(&v433, &v440);
-    *(_DWORD *)v136 = 0;
-    *((_DWORD *)v136 + 1) = 0x900;
+    *(uint32_t *)v136 = 0;
+    *((uint32_t *)v136 + 1) = 0x900;
     v440 = KEY_D;
     v137 = FindOrInsertKeyEntry(&v433, &v440);
-    *(_DWORD *)v137 = 0;
-    *((_DWORD *)v137 + 1) = 0x40002;
+    *(uint32_t *)v137 = 0;
+    *((uint32_t *)v137 + 1) = 0x40002;
     v440 = KEY_R;
     v138 = FindOrInsertKeyEntry(&v433, &v440);
-    *(_DWORD *)v138 = 0;
-    *((_DWORD *)v138 + 1) = 0x201;
+    *(uint32_t *)v138 = 0;
+    *((uint32_t *)v138 + 1) = 0x201;
     v440 = KEY_L;
     v139 = FindOrInsertKeyEntry(&v433, &v440);
-    *(_DWORD *)v139 = 0;
-    *((_DWORD *)v139 + 1) = 0x80400;
+    *(uint32_t *)v139 = 0;
+    *((uint32_t *)v139 + 1) = 0x80400;
     v440 = KEY_Z;
     v140 = FindOrInsertKeyEntry(&v433, &v440);
-    *(_DWORD *)v140 = 0;
-    *((_DWORD *)v140 + 1) = 0;
+    *(uint32_t *)v140 = 0;
+    *((uint32_t *)v140 + 1) = 0;
     v440 = KEY_EV_CANCEL;
     v141 = FindOrInsertKeyEntry(&v433, &v440);
-    *(_DWORD *)v141 = 0x100;
-    *((_DWORD *)v141 + 1) = 0;
+    *(uint32_t *)v141 = 0x100;
+    *((uint32_t *)v141 + 1) = 0;
     v440 = KEY_CANCEL;
     v142 = FindOrInsertKeyEntry(&v433, &v440);
-    *(_DWORD *)v142 = 2;
-    *((_DWORD *)v142 + 1) = 0;
+    *(uint32_t *)v142 = 2;
+    *((uint32_t *)v142 + 1) = 0;
     v440 = KEY_OK;
     v143 = FindOrInsertKeyEntry(&v433, &v440);
-    *(_DWORD *)v143 = 0xC;
-    *((_DWORD *)v143 + 1) = 0;
+    *(uint32_t *)v143 = 0xC;
+    *((uint32_t *)v143 + 1) = 0;
     v440 = 0x100000000LL;
     v144 = FindOrInsertKeyEntry(&v433, &v440);
-    *(_DWORD *)v144 = 0;
-    *((_DWORD *)v144 + 1) = 0x80000;
+    *(uint32_t *)v144 = 0;
+    *((uint32_t *)v144 + 1) = 0x80000;
     v440 = 0x200000000LL;
     v145 = FindOrInsertKeyEntry(&v433, &v440);
-    *(_DWORD *)v145 = 0;
-    *((_DWORD *)v145 + 1) = 0x200;
+    *(uint32_t *)v145 = 0;
+    *((uint32_t *)v145 + 1) = 0x200;
     v440 = 0x400000000LL;
     v146 = FindOrInsertKeyEntry(&v433, &v440);
-    *(_DWORD *)v146 = 0;
-    *((_DWORD *)v146 + 1) = 0x40000;
+    *(uint32_t *)v146 = 0;
+    *((uint32_t *)v146 + 1) = 0x40000;
     v440 = 0x800000000LL;
     v147 = FindOrInsertKeyEntry(&v433, &v440);
-    *(_DWORD *)v147 = 0;
-    *((_DWORD *)v147 + 1) = 0x100;
+    *(uint32_t *)v147 = 0;
+    *((uint32_t *)v147 + 1) = 0x100;
     v440 = 0x1000000000LL;
     v148 = FindOrInsertKeyEntry(&v433, &v440);
-    *(_DWORD *)v148 = 0;
-    *((_DWORD *)v148 + 1) = 0x20;
+    *(uint32_t *)v148 = 0;
+    *((uint32_t *)v148 + 1) = 0x20;
     v440 = 0x2000000000LL;
     v149 = FindOrInsertKeyEntry(&v433, &v440);
-    *(_DWORD *)v149 = 0;
-    *((_DWORD *)v149 + 1) = 0x8000;
+    *(uint32_t *)v149 = 0;
+    *((uint32_t *)v149 + 1) = 0x8000;
     v440 = 0x4000000000LL;
     v150 = FindOrInsertKeyEntry(&v433, &v440);
-    *(_DWORD *)v150 = 0;
-    *((_DWORD *)v150 + 1) = 0;
+    *(uint32_t *)v150 = 0;
+    *((uint32_t *)v150 + 1) = 0;
     v440 = 0x8000000000LL;
     v151 = FindOrInsertKeyEntry(&v433, &v440);
-    *(_DWORD *)v151 = 0;
-    *((_DWORD *)v151 + 1) = 0;
+    *(uint32_t *)v151 = 0;
+    *((uint32_t *)v151 + 1) = 0;
     v440 = 0x10000000000LL;
     v152 = FindOrInsertKeyEntry(&v433, &v440);
-    *(_DWORD *)v152 = 0;
-    *((_DWORD *)v152 + 1) = 0;
+    *(uint32_t *)v152 = 0;
+    *((uint32_t *)v152 + 1) = 0;
     v440 = 0x20000000000LL;
     v153 = FindOrInsertKeyEntry(&v433, &v440);
-    *(_DWORD *)v153 = 0;
-    *((_DWORD *)v153 + 1) = 0;
+    *(uint32_t *)v153 = 0;
+    *((uint32_t *)v153 + 1) = 0;
     v440 = 0x40000000000LL;
     v154 = FindOrInsertKeyEntry(&v433, &v440);
-    *(_DWORD *)v154 = 0;
-    *((_DWORD *)v154 + 1) = 0;
+    *(uint32_t *)v154 = 0;
+    *((uint32_t *)v154 + 1) = 0;
     v440 = 0x80000000000LL;
     v155 = FindOrInsertKeyEntry(&v433, &v440);
-    *(_DWORD *)v155 = 0;
-    *((_DWORD *)v155 + 1) = 0;
+    *(uint32_t *)v155 = 0;
+    *((uint32_t *)v155 + 1) = 0;
     v440 = 0x100000000000LL;
     v156 = FindOrInsertKeyEntry(&v433, &v440);
-    *(_DWORD *)v156 = 0;
-    *((_DWORD *)v156 + 1) = 0;
+    *(uint32_t *)v156 = 0;
+    *((uint32_t *)v156 + 1) = 0;
     v440 = 0x200000000000LL;
     v157 = FindOrInsertKeyEntry(&v433, &v440);
-    *(_DWORD *)v157 = 0;
-    *((_DWORD *)v157 + 1) = 0;
+    *(uint32_t *)v157 = 0;
+    *((uint32_t *)v157 + 1) = 0;
     v440 = 0x400000000000LL;
     v158 = FindOrInsertKeyEntry(&v433, &v440);
-    *(_DWORD *)v158 = 0;
-    *((_DWORD *)v158 + 1) = 0;
+    *(uint32_t *)v158 = 0;
+    *((uint32_t *)v158 + 1) = 0;
     v440 = 0x800000000000LL;
     v159 = FindOrInsertKeyEntry(&v433, &v440);
-    *(_DWORD *)v159 = 0;
-    *((_DWORD *)v159 + 1) = 0;
+    *(uint32_t *)v159 = 0;
+    *((uint32_t *)v159 + 1) = 0;
     v440 = 0x1000000000000LL;
     v160 = FindOrInsertKeyEntry(&v433, &v440);
-    *(_DWORD *)v160 = 0;
-    *((_DWORD *)v160 + 1) = 0;
+    *(uint32_t *)v160 = 0;
+    *((uint32_t *)v160 + 1) = 0;
     v440 = 0x2000000000000LL;
     v161 = FindOrInsertKeyEntry(&v433, &v440);
-    *(_DWORD *)v161 = 0;
-    *((_DWORD *)v161 + 1) = 0;
+    *(uint32_t *)v161 = 0;
+    *((uint32_t *)v161 + 1) = 0;
     v440 = 0x4000000000000LL;
     v162 = FindOrInsertKeyEntry(&v433, &v440);
-    *(_DWORD *)v162 = 0;
-    *((_DWORD *)v162 + 1) = 0;
+    *(uint32_t *)v162 = 0;
+    *((uint32_t *)v162 + 1) = 0;
     v440 = 0x10000000000000LL;
     v163 = FindOrInsertKeyEntry(&v433, &v440);
-    *(_DWORD *)v163 = 0;
-    *((_DWORD *)v163 + 1) = 0;
+    *(uint32_t *)v163 = 0;
+    *((uint32_t *)v163 + 1) = 0;
     v440 = 0x20000000000000LL;
     v164 = FindOrInsertKeyEntry(&v433, &v440);
-    *(_DWORD *)v164 = 0;
-    *((_DWORD *)v164 + 1) = 0;
+    *(uint32_t *)v164 = 0;
+    *((uint32_t *)v164 + 1) = 0;
     v440 = 0x40000000000000LL;
     v165 = FindOrInsertKeyEntry(&v433, &v440);
-    *(_DWORD *)v165 = 0;
-    *((_DWORD *)v165 + 1) = 0;
+    *(uint32_t *)v165 = 0;
+    *((uint32_t *)v165 + 1) = 0;
     v440 = 0x80000000000000LL;
     v166 = FindOrInsertKeyEntry(&v433, &v440);
-    *(_DWORD *)v166 = 0;
-    *((_DWORD *)v166 + 1) = 0;
+    *(uint32_t *)v166 = 0;
+    *((uint32_t *)v166 + 1) = 0;
     if ( (int *)(this + 0x10) != &v433 )
     {
       BalancedTree_EraseRange(
-        (_DWORD *)(this + 0x10),
+        (uint32_t *)(this + 0x10),
         (int *)&v431,
-        **(_DWORD ***)(this + 0x14),
-        *(_DWORD **)(this + 0x14));
-      CloneTreeStructure((_DWORD *)(this + 0x10), (int)&v433);
+        **(uint32_t ***)(this + 0x14),
+        *(uint32_t **)(this + 0x14));
+      CloneTreeStructure((uint32_t *)(this + 0x10), (int)&v433);
     }
-    p_inner_8 = &cQloc::GetQloc()->inner_8;
+    p_inner = &cQloc::GetQloc()->inner_8;
     v168 = 0;
-    v429 = p_inner_8;
-    v425 = 0;
+    v429 = p_inner;
+    pAddr = 0;
     v426 = 0;
     v427 = 0;
     Ptr = 0;
-    if ( p_inner_8->field_2100 > 0 )
+    if ( p_inner->field_2100 > 0 )
     {
-      v169 = p_inner_8;
+      qlocInner = p_inner;
       do
       {
-        if ( v169->field_0[0].field_80 )
+        if ( qlocInner->field_0[0].field_80 )
         {
           v444 = 0xF;
           pBlock = 0;
           LOBYTE(Block[0]) = 0;
-          std::wstring::assign(Block, v169, strlen((const char *)v169));
-          std::vector<std::wstring>::push_back((int *)&v425, Block);
+          std::wstring::assign(Block, qlocInner, strlen((const char *)qlocInner));
+          std::vector<std::wstring>::push_back((int *)&pAddr, Block);
           if ( v444 >= 0x10 )
             free(Block[0]);
         }
-        v169 = (cQlocInner *)((char *)v169 + 0x84);
+        qlocInner = (cQlocInner *)((char *)qlocInner + 0x84);
         Ptr = (wchar_t *)((char *)Ptr + 1);
       }
       while ( (int)Ptr < v429[0x840] );
-      v168 = (wchar_t *)v425;
+      v168 = (wchar_t *)pAddr;
     }
     for ( Ptr = v168; Ptr != v426; Ptr += 0xE )
     {
       v170 = Ptr;
-      if ( *((_DWORD *)Ptr + 5) >= 0x10u )
+      if ( *((uint32_t *)Ptr + 5) >= 0x10u )
         v170 = *(wchar_t **)Ptr;
       Src = v170;
-      v171 = malloc(0x1Cu);
-      if ( v171 )
+      mallocRet = malloc(0x1Cu);
+      if ( mallocRet )
       {
-        v172 = (const char *)Src;
-        v171[5] = 0xF;
-        v171[4] = 0;
-        *(_BYTE *)v171 = 0;
-        std::wstring::assign(v171, Src, strlen(v172));
-        Src = v171;
+        Src2 = (const char *)Src;
+        mallocRet[5] = 0xF;
+        mallocRet[4] = 0;
+        *(uint8_t *)mallocRet = 0;
+        std::wstring::assign(mallocRet, Src, strlen(Src2));
+        Src = mallocRet;
       }
       else
       {
         Src = 0;
       }
       v444 = 0;
-      v173 = malloc(0x28u);
-      if ( !v173 )
+      mallocRet2 = malloc(0x28u);
+      if ( !mallocRet2 )
       {
         v424[1] = "bad allocation";
         v424[0] = &stdext::bad_alloc::`vftable';
         _CxxThrowException(v424, (_ThrowInfo *)&_TI2_AVbad_alloc_stdext__);
       }
-      pBlock = v173;
-      *v173 = v173;
-      *((_DWORD *)pBlock + 1) = pBlock;
-      *((_DWORD *)pBlock + 2) = pBlock;
-      *((_BYTE *)pBlock + 0x20) = 1;
-      *((_BYTE *)pBlock + 0x21) = 1;
+      pBlock = mallocRet2;
+      *mallocRet2 = mallocRet2;
+      *((uint32_t *)pBlock + 1) = pBlock;
+      *((uint32_t *)pBlock + 2) = pBlock;
+      *((uint8_t *)pBlock + 0x20) = 1;
+      *((uint8_t *)pBlock + 0x21) = 1;
       CloneTreeStructure(&v442, (int)&v433);
-      v174 = malloc(0x10u);
-      v175 = v174;
-      if ( v174 )
+      mallocRet3 = malloc(0x10u);
+      v175 = mallocRet3;
+      if ( mallocRet3 )
       {
-        v174[2] = 0;
-        v176 = malloc(0x28u);
-        if ( !v176 )
+        mallocRet3[2] = 0;
+        mallocRet4 = malloc(0x28u);
+        if ( !mallocRet4 )
         {
           HIDWORD(v438) = "bad allocation";
           LODWORD(v438) = &stdext::bad_alloc::`vftable';
           _CxxThrowException(&v438, (_ThrowInfo *)&_TI2_AVbad_alloc_stdext__);
         }
-        v175[1] = v176;
-        *v176 = v176;
-        *(_DWORD *)(v175[1] + 4) = v175[1];
-        *(_DWORD *)(v175[1] + 8) = v175[1];
-        *(_BYTE *)(v175[1] + 0x20) = 1;
-        *(_BYTE *)(v175[1] + 0x21) = 1;
+        v175[1] = mallocRet4;
+        *mallocRet4 = mallocRet4;
+        *(uint32_t *)(v175[1] + 4) = v175[1];
+        *(uint32_t *)(v175[1] + 8) = v175[1];
+        *(uint8_t *)(v175[1] + 0x20) = 1;
+        *(uint8_t *)(v175[1] + 0x21) = 1;
         CloneTreeStructure(v175, (int)&v442);
-        v430 = v175;
+        Block2 = v175;
       }
       else
       {
-        v430 = 0;
+        Block2 = 0;
       }
-      BalancedTree_EraseRange(&v442, (int *)&v440 + 1, *(_DWORD **)pBlock, pBlock);
+      BalancedTree_EraseRange(&v442, (int *)&v440 + 1, *(uint32_t **)pBlock, pBlock);
       free(pBlock);
-      v177 = *(int **)(*(_DWORD *)(this + 0x24) + 4);
-      v429 = *(_DWORD **)(this + 0x24);
-      while ( !*((_BYTE *)v177 + 0x15) )
+      v177 = *(int **)(*(uint32_t *)(this + 0x24) + 4);
+      v429 = *(uint32_t **)(this + 0x24);
+      while ( !*((uint8_t *)v177 + 0x15) )
       {
-        if ( v177[3] >= (unsigned int)Src )
+        if ( v177[3] >= (uint32_t)Src )
         {
           v429 = v177;
           v177 = (int *)*v177;
@@ -4609,66 +4604,66 @@ char __thiscall Process_Function_2A16B0(int this)
         }
       }
       v178 = v429;
-      if ( v429 == *(_DWORD **)(this + 0x24) || (unsigned int)Src < v429[3] )
+      if ( v429 == *(uint32_t **)(this + 0x24) || (uint32_t)Src < v429[3] )
       {
-        v179 = malloc(0x18u);
-        if ( !v179 )
+        mallocRet5 = malloc(0x18u);
+        if ( !mallocRet5 )
           goto LABEL_50;
-        *v179 = *(_DWORD *)(this + 0x24);
-        v179[1] = *(_DWORD *)(this + 0x24);
-        v179[2] = *(_DWORD *)(this + 0x24);
-        *((_WORD *)v179 + 0xA) = 0;
-        if ( v179 != (_DWORD *)0xFFFFFFF4 )
+        *mallocRet5 = *(uint32_t *)(this + 0x24);
+        mallocRet5[1] = *(uint32_t *)(this + 0x24);
+        mallocRet5[2] = *(uint32_t *)(this + 0x24);
+        *((uint16_t *)mallocRet5 + 0xA) = 0;
+        if ( mallocRet5 != (uint32_t *)0xFFFFFFF4 )
         {
-          v179[3] = Src;
-          v179[4] = 0;
+          mallocRet5[3] = Src;
+          mallocRet5[4] = 0;
         }
         std::_Tree<std::_Tmap_traits<unsigned long,Mapping::ActMap *,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,Mapping::ActMap *>>,0>>::_Insert(
-          (_DWORD *)(this + 0x20),
+          (uint32_t *)(this + 0x20),
           &v431,
           v429,
-          v179);
+          mallocRet5);
         v178 = v431;
       }
-      v178[4] = v430;
+      v178[4] = Block2;
     }
     v437 = 0;
-    v180 = malloc(0x28u);
-    if ( !v180 )
+    mallocRet6 = malloc(0x28u);
+    if ( !mallocRet6 )
     {
 LABEL_35:
       HIDWORD(pExceptionObject) = "bad allocation";
       LODWORD(pExceptionObject) = &stdext::bad_alloc::`vftable';
       _CxxThrowException(&pExceptionObject, (_ThrowInfo *)&_TI2_AVbad_alloc_stdext__);
     }
-    v436 = v180;
-    *v180 = v180;
-    v436[1] = v436;
-    v436[2] = v436;
-    *((_BYTE *)v436 + 0x20) = 1;
-    *((_BYTE *)v436 + 0x21) = 1;
-    v181 = v436;
-    v182 = (_DWORD *)v436[1];
-    v430 = v182;
-    if ( !*((_BYTE *)v182 + 0x21) )
+    Block4 = mallocRet6;
+    *mallocRet6 = mallocRet6;
+    Block4[1] = Block4;
+    Block4[2] = Block4;
+    *((uint8_t *)Block4 + 0x20) = 1;
+    *((uint8_t *)Block4 + 0x21) = 1;
+    v181 = Block4;
+    v182 = (uint32_t *)Block4[1];
+    Block2 = v182;
+    if ( !*((uint8_t *)v182 + 0x21) )
     {
       do
       {
         Recursive_Free_Linked_List((void **)v182[2]);
-        v182 = (_DWORD *)*v182;
-        free(v430);
-        v430 = v182;
+        v182 = (uint32_t *)*v182;
+        free(Block2);
+        Block2 = v182;
       }
-      while ( !*((_BYTE *)v182 + 0x21) );
-      v181 = v436;
+      while ( !*((uint8_t *)v182 + 0x21) );
+      v181 = Block4;
     }
     v181[1] = v181;
-    *v436 = v436;
-    v436[2] = v436;
+    *Block4 = Block4;
+    Block4[2] = Block4;
     v437 = 0;
-    v183 = (int *)v436[1];
-    v184 = v436;
-    while ( !*((_BYTE *)v183 + 0x21) )
+    v183 = (int *)Block4[1];
+    v184 = Block4;
+    while ( !*((uint8_t *)v183 + 0x21) )
     {
       if ( v183[5] || v183[4] )
       {
@@ -4681,37 +4676,37 @@ LABEL_35:
       }
     }
     v185 = (int)v184;
-    if ( v184 == v436 || *((_QWORD *)v184 + 2) > 1uLL )
+    if ( v184 == Block4 || *((uint64_t *)v184 + 2) > 1uLL )
     {
-      v186 = malloc(0x28u);
-      if ( !v186 )
+      mallocRet7 = malloc(0x28u);
+      if ( !mallocRet7 )
       {
 LABEL_50:
         HIDWORD(pExceptionObject) = "bad allocation";
         LODWORD(pExceptionObject) = &stdext::bad_alloc::`vftable';
         _CxxThrowException(&pExceptionObject, (_ThrowInfo *)&_TI2_AVbad_alloc_stdext__);
       }
-      *v186 = v436;
-      v186[1] = v436;
-      v186[2] = v436;
-      *((_WORD *)v186 + 0x10) = 0;
-      if ( v186 != (_DWORD *)0xFFFFFFF0 )
+      *mallocRet7 = Block4;
+      mallocRet7[1] = Block4;
+      mallocRet7[2] = Block4;
+      *((uint16_t *)mallocRet7 + 0x10) = 0;
+      if ( mallocRet7 != (uint32_t *)0xFFFFFFF0 )
       {
-        v186[4] = 1;
-        v186[5] = 0;
-        v186[6] = 0;
-        v186[7] = 0;
+        mallocRet7[4] = 1;
+        mallocRet7[5] = 0;
+        mallocRet7[6] = 0;
+        mallocRet7[7] = 0;
       }
-      R_InsertRoomData(&v435, &v431, (int)v184, v186);
+      R_InsertRoomData(&v435, &v431, (int)v184, mallocRet7);
       v185 = (int)v431;
     }
-    *(_DWORD *)(v185 + 0x18) = 0;
-    *(_DWORD *)(v185 + 0x1C) = 0x800;
-    v187 = (int *)v436[1];
-    v188 = v436;
-    while ( !*((_BYTE *)v187 + 0x21) )
+    *(uint32_t *)(v185 + 0x18) = 0;
+    *(uint32_t *)(v185 + 0x1C) = 0x800;
+    v187 = (int *)Block4[1];
+    v188 = Block4;
+    while ( !*((uint8_t *)v187 + 0x21) )
     {
-      if ( *((_QWORD *)v187 + 2) >= 2uLL )
+      if ( *((uint64_t *)v187 + 2) >= 2uLL )
       {
         v188 = v187;
         v187 = (int *)*v187;
@@ -4722,32 +4717,32 @@ LABEL_50:
       }
     }
     v189 = (int)v188;
-    if ( v188 == v436 || *((_QWORD *)v188 + 2) > 2uLL )
+    if ( v188 == Block4 || *((uint64_t *)v188 + 2) > 2uLL )
     {
-      v190 = malloc(0x28u);
-      if ( !v190 )
+      mallocRet8 = malloc(0x28u);
+      if ( !mallocRet8 )
         goto LABEL_35;
-      *v190 = v436;
-      v190[1] = v436;
-      v190[2] = v436;
-      *((_WORD *)v190 + 0x10) = 0;
-      if ( v190 != (_DWORD *)0xFFFFFFF0 )
+      *mallocRet8 = Block4;
+      mallocRet8[1] = Block4;
+      mallocRet8[2] = Block4;
+      *((uint16_t *)mallocRet8 + 0x10) = 0;
+      if ( mallocRet8 != (uint32_t *)0xFFFFFFF0 )
       {
-        v190[4] = 2;
-        v190[5] = 0;
-        v190[6] = 0;
-        v190[7] = 0;
+        mallocRet8[4] = 2;
+        mallocRet8[5] = 0;
+        mallocRet8[6] = 0;
+        mallocRet8[7] = 0;
       }
-      R_InsertRoomData(&v435, &v431, (int)v188, v190);
+      R_InsertRoomData(&v435, &v431, (int)v188, mallocRet8);
       v189 = (int)v431;
     }
-    *(_DWORD *)(v189 + 0x18) = 0;
-    *(_DWORD *)(v189 + 0x1C) = 2;
-    v191 = (int *)v436[1];
-    v192 = v436;
-    while ( !*((_BYTE *)v191 + 0x21) )
+    *(uint32_t *)(v189 + 0x18) = 0;
+    *(uint32_t *)(v189 + 0x1C) = 2;
+    v191 = (int *)Block4[1];
+    v192 = Block4;
+    while ( !*((uint8_t *)v191 + 0x21) )
     {
-      if ( *((_QWORD *)v191 + 2) >= 4uLL )
+      if ( *((uint64_t *)v191 + 2) >= 4uLL )
       {
         v192 = v191;
         v191 = (int *)*v191;
@@ -4758,32 +4753,32 @@ LABEL_50:
       }
     }
     v193 = (int)v192;
-    if ( v192 == v436 || *((_QWORD *)v192 + 2) > 4uLL )
+    if ( v192 == Block4 || *((uint64_t *)v192 + 2) > 4uLL )
     {
-      v194 = malloc(0x28u);
-      if ( !v194 )
+      mallocRet9 = malloc(0x28u);
+      if ( !mallocRet9 )
         goto LABEL_35;
-      *v194 = v436;
-      v194[1] = v436;
-      v194[2] = v436;
-      *((_WORD *)v194 + 0x10) = 0;
-      if ( v194 != (_DWORD *)0xFFFFFFF0 )
+      *mallocRet9 = Block4;
+      mallocRet9[1] = Block4;
+      mallocRet9[2] = Block4;
+      *((uint16_t *)mallocRet9 + 0x10) = 0;
+      if ( mallocRet9 != (uint32_t *)0xFFFFFFF0 )
       {
-        v194[4] = 4;
-        v194[5] = 0;
-        v194[6] = 0;
-        v194[7] = 0;
+        mallocRet9[4] = 4;
+        mallocRet9[5] = 0;
+        mallocRet9[6] = 0;
+        mallocRet9[7] = 0;
       }
-      R_InsertRoomData(&v435, &v431, (int)v192, v194);
+      R_InsertRoomData(&v435, &v431, (int)v192, mallocRet9);
       v193 = (int)v431;
     }
-    *(_DWORD *)(v193 + 0x18) = 0;
-    *(_DWORD *)(v193 + 0x1C) = 1;
-    v195 = (int *)v436[1];
-    v196 = v436;
-    while ( !*((_BYTE *)v195 + 0x21) )
+    *(uint32_t *)(v193 + 0x18) = 0;
+    *(uint32_t *)(v193 + 0x1C) = 1;
+    v195 = (int *)Block4[1];
+    v196 = Block4;
+    while ( !*((uint8_t *)v195 + 0x21) )
     {
-      if ( *((_QWORD *)v195 + 2) >= 8uLL )
+      if ( *((uint64_t *)v195 + 2) >= 8uLL )
       {
         v196 = v195;
         v195 = (int *)*v195;
@@ -4794,32 +4789,32 @@ LABEL_50:
       }
     }
     v197 = (int)v196;
-    if ( v196 == v436 || *((_QWORD *)v196 + 2) > 8uLL )
+    if ( v196 == Block4 || *((uint64_t *)v196 + 2) > 8uLL )
     {
-      v198 = malloc(0x28u);
-      if ( !v198 )
+      mallocRet10 = malloc(0x28u);
+      if ( !mallocRet10 )
         goto LABEL_35;
-      *v198 = v436;
-      v198[1] = v436;
-      v198[2] = v436;
-      *((_WORD *)v198 + 0x10) = 0;
-      if ( v198 != (_DWORD *)0xFFFFFFF0 )
+      *mallocRet10 = Block4;
+      mallocRet10[1] = Block4;
+      mallocRet10[2] = Block4;
+      *((uint16_t *)mallocRet10 + 0x10) = 0;
+      if ( mallocRet10 != (uint32_t *)0xFFFFFFF0 )
       {
-        v198[4] = 8;
-        v198[5] = 0;
-        v198[6] = 0;
-        v198[7] = 0;
+        mallocRet10[4] = 8;
+        mallocRet10[5] = 0;
+        mallocRet10[6] = 0;
+        mallocRet10[7] = 0;
       }
-      R_InsertRoomData(&v435, &v431, (int)v196, v198);
+      R_InsertRoomData(&v435, &v431, (int)v196, mallocRet10);
       v197 = (int)v431;
     }
-    *(_DWORD *)(v197 + 0x18) = 0;
-    *(_DWORD *)(v197 + 0x1C) = 0x400;
-    v199 = (int *)v436[1];
-    v200 = v436;
-    while ( !*((_BYTE *)v199 + 0x21) )
+    *(uint32_t *)(v197 + 0x18) = 0;
+    *(uint32_t *)(v197 + 0x1C) = 0x400;
+    v199 = (int *)Block4[1];
+    v200 = Block4;
+    while ( !*((uint8_t *)v199 + 0x21) )
     {
-      if ( *((_QWORD *)v199 + 2) >= 0x10uLL )
+      if ( *((uint64_t *)v199 + 2) >= 0x10uLL )
       {
         v200 = v199;
         v199 = (int *)*v199;
@@ -4830,235 +4825,235 @@ LABEL_50:
       }
     }
     v201 = (int)v200;
-    if ( v200 == v436 || *((_QWORD *)v200 + 2) > 0x10uLL )
+    if ( v200 == Block4 || *((uint64_t *)v200 + 2) > 0x10uLL )
     {
       v442 = 0x10;
       pBlock = 0;
       v444 = 0;
       v445 = 0;
-      v202 = CreateTreeNode(&v435, &v442);
-      R_InsertRoomData(&v435, &v431, (int)v200, v202);
+      treeNode = CreateTreeNode(&v435, &v442);
+      R_InsertRoomData(&v435, &v431, (int)v200, treeNode);
       v201 = (int)v431;
     }
-    *(_DWORD *)(v201 + 0x18) = 0x80;
-    *(_DWORD *)(v201 + 0x1C) = 0;
+    *(uint32_t *)(v201 + 0x18) = 0x80;
+    *(uint32_t *)(v201 + 0x1C) = 0;
     pExceptionObject = 0x20LL;
     v203 = FindOrInsertKeyEntry(&v435, (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v203 = 0;
-    *((_DWORD *)v203 + 1) = 0;
+    *(uint32_t *)v203 = 0;
+    *((uint32_t *)v203 + 1) = 0;
     pExceptionObject = 0x40LL;
     v204 = FindOrInsertKeyEntry(&v435, (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v204 = 4;
-    *((_DWORD *)v204 + 1) = 0;
+    *(uint32_t *)v204 = 4;
+    *((uint32_t *)v204 + 1) = 0;
     pExceptionObject = 0x80LL;
     v205 = FindOrInsertKeyEntry(&v435, (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v205 = 8;
-    *((_DWORD *)v205 + 1) = 0;
+    *(uint32_t *)v205 = 8;
+    *((uint32_t *)v205 + 1) = 0;
     pExceptionObject = 0x100LL;
     v206 = FindOrInsertKeyEntry(&v435, (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v206 = 0;
-    *((_DWORD *)v206 + 1) = 0;
+    *(uint32_t *)v206 = 0;
+    *((uint32_t *)v206 + 1) = 0;
     pExceptionObject = 0x200LL;
     v207 = FindOrInsertKeyEntry(&v435, (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v207 = 0x20;
-    *((_DWORD *)v207 + 1) = 0;
+    *(uint32_t *)v207 = 0x20;
+    *((uint32_t *)v207 + 1) = 0;
     pExceptionObject = 0x400LL;
     v208 = FindOrInsertKeyEntry(&v435, (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v208 = 8;
-    *((_DWORD *)v208 + 1) = 0;
+    *(uint32_t *)v208 = 8;
+    *((uint32_t *)v208 + 1) = 0;
     pExceptionObject = 0x800LL;
     v209 = FindOrInsertKeyEntry(&v435, (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v209 = 0x40;
-    *((_DWORD *)v209 + 1) = 0;
+    *(uint32_t *)v209 = 0x40;
+    *((uint32_t *)v209 + 1) = 0;
     pExceptionObject = 0x1000LL;
     v210 = FindOrInsertKeyEntry(&v435, (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v210 = 0x200;
-    *((_DWORD *)v210 + 1) = 0;
+    *(uint32_t *)v210 = 0x200;
+    *((uint32_t *)v210 + 1) = 0;
     pExceptionObject = 0x2000LL;
     v211 = FindOrInsertKeyEntry(&v435, (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v211 = 0x100;
-    *((_DWORD *)v211 + 1) = 0;
+    *(uint32_t *)v211 = 0x100;
+    *((uint32_t *)v211 + 1) = 0;
     pExceptionObject = 0x4000LL;
     v212 = FindOrInsertKeyEntry(&v435, (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v212 = 0;
-    *((_DWORD *)v212 + 1) = 0x8000;
+    *(uint32_t *)v212 = 0;
+    *((uint32_t *)v212 + 1) = 0x8000;
     pExceptionObject = 0x8000LL;
     v213 = FindOrInsertKeyEntry(&v435, (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v213 = 0;
-    *((_DWORD *)v213 + 1) = 0x20;
+    *(uint32_t *)v213 = 0;
+    *((uint32_t *)v213 + 1) = 0x20;
     pExceptionObject = 0x10000LL;
     v214 = FindOrInsertKeyEntry(&v435, (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v214 = 0;
-    *((_DWORD *)v214 + 1) = 0;
+    *(uint32_t *)v214 = 0;
+    *((uint32_t *)v214 + 1) = 0;
     pExceptionObject = 0x20000LL;
     v215 = FindOrInsertKeyEntry(&v435, (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v215 = 1;
-    *((_DWORD *)v215 + 1) = 0;
+    *(uint32_t *)v215 = 1;
+    *((uint32_t *)v215 + 1) = 0;
     pExceptionObject = 0x40000LL;
     v216 = FindOrInsertKeyEntry(&v435, (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v216 = 4;
-    *((_DWORD *)v216 + 1) = 0;
+    *(uint32_t *)v216 = 4;
+    *((uint32_t *)v216 + 1) = 0;
     pExceptionObject = 0x80000LL;
     v217 = FindOrInsertKeyEntry(&v435, (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v217 = 8;
-    *((_DWORD *)v217 + 1) = 0;
+    *(uint32_t *)v217 = 8;
+    *((uint32_t *)v217 + 1) = 0;
     pExceptionObject = 0x100000LL;
     v218 = FindOrInsertKeyEntry(&v435, (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v218 = 0x200;
-    *((_DWORD *)v218 + 1) = 0;
+    *(uint32_t *)v218 = 0x200;
+    *((uint32_t *)v218 + 1) = 0;
     pExceptionObject = 0x200000LL;
     v219 = FindOrInsertKeyEntry(&v435, (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v219 = 1;
-    *((_DWORD *)v219 + 1) = 0;
+    *(uint32_t *)v219 = 1;
+    *((uint32_t *)v219 + 1) = 0;
     pExceptionObject = 0x400000LL;
     v220 = FindOrInsertKeyEntry(&v435, (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v220 = 0;
-    *((_DWORD *)v220 + 1) = 0;
+    *(uint32_t *)v220 = 0;
+    *((uint32_t *)v220 + 1) = 0;
     pExceptionObject = 0x800000LL;
     v221 = FindOrInsertKeyEntry(&v435, (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v221 = 0;
-    *((_DWORD *)v221 + 1) = 0;
+    *(uint32_t *)v221 = 0;
+    *((uint32_t *)v221 + 1) = 0;
     pExceptionObject = 0x1000000LL;
     v222 = FindOrInsertKeyEntry(&v435, (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v222 = 0;
-    *((_DWORD *)v222 + 1) = 2;
+    *(uint32_t *)v222 = 0;
+    *((uint32_t *)v222 + 1) = 2;
     pExceptionObject = 0x2000000LL;
     v223 = FindOrInsertKeyEntry(&v435, (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v223 = 0;
-    *((_DWORD *)v223 + 1) = 0x800;
+    *(uint32_t *)v223 = 0;
+    *((uint32_t *)v223 + 1) = 0x800;
     pExceptionObject = 0x4000000LL;
     v224 = FindOrInsertKeyEntry(&v435, (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v224 = 0;
-    *((_DWORD *)v224 + 1) = 1;
+    *(uint32_t *)v224 = 0;
+    *((uint32_t *)v224 + 1) = 1;
     pExceptionObject = 0x8000000LL;
     v225 = FindOrInsertKeyEntry(&v435, (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v225 = 0;
-    *((_DWORD *)v225 + 1) = 0x400;
+    *(uint32_t *)v225 = 0;
+    *((uint32_t *)v225 + 1) = 0x400;
     pExceptionObject = 0x10000000LL;
     v226 = FindOrInsertKeyEntry(&v435, (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v226 = 0;
-    *((_DWORD *)v226 + 1) = 0;
+    *(uint32_t *)v226 = 0;
+    *((uint32_t *)v226 + 1) = 0;
     pExceptionObject = 0x20000000LL;
     v227 = FindOrInsertKeyEntry(&v435, (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v227 = 0x100;
-    *((_DWORD *)v227 + 1) = 0;
+    *(uint32_t *)v227 = 0x100;
+    *((uint32_t *)v227 + 1) = 0;
     pExceptionObject = 0x40000000LL;
     v228 = FindOrInsertKeyEntry(&v435, (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v228 = 2;
-    *((_DWORD *)v228 + 1) = 0;
+    *(uint32_t *)v228 = 2;
+    *((uint32_t *)v228 + 1) = 0;
     pExceptionObject = 0x80000000LL;
     v229 = FindOrInsertKeyEntry(&v435, (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v229 = 0xC;
-    *((_DWORD *)v229 + 1) = 0;
+    *(uint32_t *)v229 = 0xC;
+    *((uint32_t *)v229 + 1) = 0;
     pExceptionObject = 0x100000000LL;
     v230 = FindOrInsertKeyEntry(&v435, (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v230 = 0;
-    *((_DWORD *)v230 + 1) = 0x80000;
+    *(uint32_t *)v230 = 0;
+    *((uint32_t *)v230 + 1) = 0x80000;
     pExceptionObject = 0x200000000LL;
     v231 = FindOrInsertKeyEntry(&v435, (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v231 = 0;
-    *((_DWORD *)v231 + 1) = 0x200;
+    *(uint32_t *)v231 = 0;
+    *((uint32_t *)v231 + 1) = 0x200;
     pExceptionObject = 0x400000000LL;
     v232 = FindOrInsertKeyEntry(&v435, (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v232 = 0;
-    *((_DWORD *)v232 + 1) = 0x40000;
+    *(uint32_t *)v232 = 0;
+    *((uint32_t *)v232 + 1) = 0x40000;
     pExceptionObject = 0x800000000LL;
     v233 = FindOrInsertKeyEntry(&v435, (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v233 = 0;
-    *((_DWORD *)v233 + 1) = 0x100;
+    *(uint32_t *)v233 = 0;
+    *((uint32_t *)v233 + 1) = 0x100;
     pExceptionObject = 0x1000000000LL;
     v234 = FindOrInsertKeyEntry(&v435, (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v234 = 0;
-    *((_DWORD *)v234 + 1) = 4;
+    *(uint32_t *)v234 = 0;
+    *((uint32_t *)v234 + 1) = 4;
     pExceptionObject = 0x2000000000LL;
     v235 = FindOrInsertKeyEntry(&v435, (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v235 = 0;
-    *((_DWORD *)v235 + 1) = 0x1000;
+    *(uint32_t *)v235 = 0;
+    *((uint32_t *)v235 + 1) = 0x1000;
     pExceptionObject = 0x4000000000LL;
     v236 = FindOrInsertKeyEntry(&v435, (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v236 = 0;
-    *((_DWORD *)v236 + 1) = 0;
+    *(uint32_t *)v236 = 0;
+    *((uint32_t *)v236 + 1) = 0;
     pExceptionObject = 0x8000000000LL;
     v237 = FindOrInsertKeyEntry(&v435, (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v237 = 0;
-    *((_DWORD *)v237 + 1) = 0;
+    *(uint32_t *)v237 = 0;
+    *((uint32_t *)v237 + 1) = 0;
     pExceptionObject = 0x10000000000LL;
     v238 = FindOrInsertKeyEntry(&v435, (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v238 = 0;
-    *((_DWORD *)v238 + 1) = 0;
+    *(uint32_t *)v238 = 0;
+    *((uint32_t *)v238 + 1) = 0;
     pExceptionObject = 0x20000000000LL;
     v239 = FindOrInsertKeyEntry(&v435, (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v239 = 0;
-    *((_DWORD *)v239 + 1) = 0;
+    *(uint32_t *)v239 = 0;
+    *((uint32_t *)v239 + 1) = 0;
     pExceptionObject = 0x40000000000LL;
     v240 = FindOrInsertKeyEntry(&v435, (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v240 = 0;
-    *((_DWORD *)v240 + 1) = 0;
+    *(uint32_t *)v240 = 0;
+    *((uint32_t *)v240 + 1) = 0;
     pExceptionObject = 0x80000000000LL;
     v241 = FindOrInsertKeyEntry(&v435, (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v241 = 0;
-    *((_DWORD *)v241 + 1) = 0;
+    *(uint32_t *)v241 = 0;
+    *((uint32_t *)v241 + 1) = 0;
     pExceptionObject = 0x100000000000LL;
     v242 = FindOrInsertKeyEntry(&v435, (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v242 = 0;
-    *((_DWORD *)v242 + 1) = 0;
+    *(uint32_t *)v242 = 0;
+    *((uint32_t *)v242 + 1) = 0;
     pExceptionObject = 0x200000000000LL;
     v243 = FindOrInsertKeyEntry(&v435, (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v243 = 0;
-    *((_DWORD *)v243 + 1) = 0;
+    *(uint32_t *)v243 = 0;
+    *((uint32_t *)v243 + 1) = 0;
     pExceptionObject = 0x400000000000LL;
     v244 = FindOrInsertKeyEntry(&v435, (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v244 = 0;
-    *((_DWORD *)v244 + 1) = 0;
+    *(uint32_t *)v244 = 0;
+    *((uint32_t *)v244 + 1) = 0;
     pExceptionObject = 0x800000000000LL;
     v245 = FindOrInsertKeyEntry(&v435, (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v245 = 0;
-    *((_DWORD *)v245 + 1) = 0;
+    *(uint32_t *)v245 = 0;
+    *((uint32_t *)v245 + 1) = 0;
     pExceptionObject = 0x1000000000000LL;
     v246 = FindOrInsertKeyEntry(&v435, (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v246 = 0;
-    *((_DWORD *)v246 + 1) = 0;
+    *(uint32_t *)v246 = 0;
+    *((uint32_t *)v246 + 1) = 0;
     pExceptionObject = 0x2000000000000LL;
     v247 = FindOrInsertKeyEntry(&v435, (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v247 = 0;
-    *((_DWORD *)v247 + 1) = 0;
+    *(uint32_t *)v247 = 0;
+    *((uint32_t *)v247 + 1) = 0;
     pExceptionObject = 0x4000000000000LL;
     v248 = FindOrInsertKeyEntry(&v435, (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v248 = 0;
-    *((_DWORD *)v248 + 1) = 0;
+    *(uint32_t *)v248 = 0;
+    *((uint32_t *)v248 + 1) = 0;
     pExceptionObject = 0x10000000000000LL;
     v249 = FindOrInsertKeyEntry(&v435, (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v249 = 0;
-    *((_DWORD *)v249 + 1) = 0;
+    *(uint32_t *)v249 = 0;
+    *((uint32_t *)v249 + 1) = 0;
     pExceptionObject = 0x20000000000000LL;
     v250 = FindOrInsertKeyEntry(&v435, (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v250 = 0;
-    *((_DWORD *)v250 + 1) = 0;
+    *(uint32_t *)v250 = 0;
+    *((uint32_t *)v250 + 1) = 0;
     pExceptionObject = 0x40000000000000LL;
     v251 = FindOrInsertKeyEntry(&v435, (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v251 = 0;
-    *((_DWORD *)v251 + 1) = 0;
+    *(uint32_t *)v251 = 0;
+    *((uint32_t *)v251 + 1) = 0;
     pExceptionObject = 0x80000000000000LL;
     v252 = FindOrInsertKeyEntry(&v435, (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v252 = 0;
-    *((_DWORD *)v252 + 1) = 0;
-    ProcessTreeRange((_DWORD *)(this + 0x90), (int *)*v436, v436);
-    v253 = (wchar_t *)v425;
-    if ( v425 != (_DWORD *)v426 )
+    *(uint32_t *)v252 = 0;
+    *((uint32_t *)v252 + 1) = 0;
+    ProcessTreeRange((uint32_t *)(this + 0x90), (int *)*Block4, Block4);
+    v253 = (wchar_t *)pAddr;
+    if ( pAddr != (uint32_t *)v426 )
     {
       do
       {
-        if ( *((_DWORD *)v253 + 5) < 0x10u )
+        if ( *((uint32_t *)v253 + 5) < 0x10u )
           Ptr = v253;
         else
           Ptr = *(wchar_t **)v253;
-        v254 = malloc(0x1Cu);
-        v429 = v254;
-        if ( v254 )
+        mallocRet11 = malloc(0x1Cu);
+        v429 = mallocRet11;
+        if ( mallocRet11 )
         {
-          v254[5] = 0xF;
-          v254[4] = 0;
-          *(_BYTE *)v254 = 0;
+          mallocRet11[5] = 0xF;
+          mallocRet11[4] = 0;
+          *(uint8_t *)mallocRet11 = 0;
           std::wstring::assign(v429, Ptr, strlen((const char *)Ptr));
           Ptr = (wchar_t *)v429;
         }
@@ -5067,723 +5062,723 @@ LABEL_50:
           Ptr = 0;
         }
         InitTreeAndClone(&v442, (int)&v435);
-        v255 = malloc(0x10u);
-        v430 = v255;
-        if ( v255 )
-          InitTreeAndClone(v255, (int)&v442);
+        mallocRet12 = malloc(0x10u);
+        Block2 = mallocRet12;
+        if ( mallocRet12 )
+          InitTreeAndClone(mallocRet12, (int)&v442);
         else
-          v430 = 0;
-        BalancedTree_EraseRange(&v442, (int *)&v440 + 1, *(_DWORD **)pBlock, pBlock);
+          Block2 = 0;
+        BalancedTree_EraseRange(&v442, (int *)&v440 + 1, *(uint32_t **)pBlock, pBlock);
         free(pBlock);
-        v256 = (void **)STLMap_FindOrInsert((_DWORD *)(this + 0xA0), (unsigned int *)&Ptr);
+        sTLMapFindOrInsertRet = (void **)STLMap_FindOrInsert((uint32_t *)(this + 0xA0), (uint32_t *)&Ptr);
         v253 += 0xE;
-        *v256 = v430;
+        *sTLMapFindOrInsertRet = Block2;
       }
       while ( v253 != v426 );
     }
     pExceptionObject = 1LL;
-    v257 = FindOrInsertKeyEntry((_DWORD *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v257 = 0x80008;
-    *((_DWORD *)v257 + 1) = 0;
+    v257 = FindOrInsertKeyEntry((uint32_t *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v257 = 0x80008;
+    *((uint32_t *)v257 + 1) = 0;
     pExceptionObject = 2LL;
-    v258 = FindOrInsertKeyEntry((_DWORD *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v258 = 0x40004;
-    *((_DWORD *)v258 + 1) = 0;
+    v258 = FindOrInsertKeyEntry((uint32_t *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v258 = 0x40004;
+    *((uint32_t *)v258 + 1) = 0;
     pExceptionObject = 4LL;
-    v259 = FindOrInsertKeyEntry((_DWORD *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v259 = 0x20002;
-    *((_DWORD *)v259 + 1) = 0;
+    v259 = FindOrInsertKeyEntry((uint32_t *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v259 = 0x20002;
+    *((uint32_t *)v259 + 1) = 0;
     pExceptionObject = 8LL;
-    v260 = FindOrInsertKeyEntry((_DWORD *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v260 = 0x10001;
-    *((_DWORD *)v260 + 1) = 0;
+    v260 = FindOrInsertKeyEntry((uint32_t *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v260 = 0x10001;
+    *((uint32_t *)v260 + 1) = 0;
     pExceptionObject = 0x10LL;
-    v261 = FindOrInsertKeyEntry((_DWORD *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v261 = 0x10;
-    *((_DWORD *)v261 + 1) = 0;
+    v261 = FindOrInsertKeyEntry((uint32_t *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v261 = 0x10;
+    *((uint32_t *)v261 + 1) = 0;
     pExceptionObject = 0x20LL;
-    v262 = FindOrInsertKeyEntry((_DWORD *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v262 = 0x40;
-    *((_DWORD *)v262 + 1) = 0;
+    v262 = FindOrInsertKeyEntry((uint32_t *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v262 = 0x40;
+    *((uint32_t *)v262 + 1) = 0;
     pExceptionObject = 0x40LL;
-    v263 = FindOrInsertKeyEntry((_DWORD *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v263 = 0x100;
-    *((_DWORD *)v263 + 1) = 0;
+    v263 = FindOrInsertKeyEntry((uint32_t *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v263 = 0x100;
+    *((uint32_t *)v263 + 1) = 0;
     pExceptionObject = 0x80LL;
-    v264 = FindOrInsertKeyEntry((_DWORD *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v264 = 0x400;
-    *((_DWORD *)v264 + 1) = 0;
+    v264 = FindOrInsertKeyEntry((uint32_t *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v264 = 0x400;
+    *((uint32_t *)v264 + 1) = 0;
     pExceptionObject = 0x100LL;
-    v265 = FindOrInsertKeyEntry((_DWORD *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v265 = 0;
-    *((_DWORD *)v265 + 1) = 0;
+    v265 = FindOrInsertKeyEntry((uint32_t *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v265 = 0;
+    *((uint32_t *)v265 + 1) = 0;
     pExceptionObject = 0x200LL;
-    v266 = FindOrInsertKeyEntry((_DWORD *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v266 = 0x20;
-    *((_DWORD *)v266 + 1) = 0;
+    v266 = FindOrInsertKeyEntry((uint32_t *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v266 = 0x20;
+    *((uint32_t *)v266 + 1) = 0;
     pExceptionObject = 0x400LL;
-    v267 = FindOrInsertKeyEntry((_DWORD *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v267 = 0x400;
-    *((_DWORD *)v267 + 1) = 0;
+    v267 = FindOrInsertKeyEntry((uint32_t *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v267 = 0x400;
+    *((uint32_t *)v267 + 1) = 0;
     pExceptionObject = 0x800LL;
-    v268 = FindOrInsertKeyEntry((_DWORD *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v268 = 0x80;
-    *((_DWORD *)v268 + 1) = 0;
+    v268 = FindOrInsertKeyEntry((uint32_t *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v268 = 0x80;
+    *((uint32_t *)v268 + 1) = 0;
     pExceptionObject = 0x1000LL;
-    v269 = FindOrInsertKeyEntry((_DWORD *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v269 = 0x1000;
-    *((_DWORD *)v269 + 1) = 0;
+    v269 = FindOrInsertKeyEntry((uint32_t *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v269 = 0x1000;
+    *((uint32_t *)v269 + 1) = 0;
     pExceptionObject = 0x2000LL;
-    v270 = FindOrInsertKeyEntry((_DWORD *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v270 = 0x2000;
-    *((_DWORD *)v270 + 1) = 0;
+    v270 = FindOrInsertKeyEntry((uint32_t *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v270 = 0x2000;
+    *((uint32_t *)v270 + 1) = 0;
     pExceptionObject = 0x4000LL;
-    v271 = FindOrInsertKeyEntry((_DWORD *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v271 = 0x800000;
-    *((_DWORD *)v271 + 1) = 0;
+    v271 = FindOrInsertKeyEntry((uint32_t *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v271 = 0x800000;
+    *((uint32_t *)v271 + 1) = 0;
     pExceptionObject = 0x8000LL;
-    v272 = FindOrInsertKeyEntry((_DWORD *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v272 = 0x400000;
-    *((_DWORD *)v272 + 1) = 0;
+    v272 = FindOrInsertKeyEntry((uint32_t *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v272 = 0x400000;
+    *((uint32_t *)v272 + 1) = 0;
     pExceptionObject = 0x10000LL;
-    v273 = FindOrInsertKeyEntry((_DWORD *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v273 = 0x400;
-    *((_DWORD *)v273 + 1) = 0;
+    v273 = FindOrInsertKeyEntry((uint32_t *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v273 = 0x400;
+    *((uint32_t *)v273 + 1) = 0;
     pExceptionObject = 0x20000LL;
-    v274 = FindOrInsertKeyEntry((_DWORD *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v274 = 0x800;
-    *((_DWORD *)v274 + 1) = 0;
+    v274 = FindOrInsertKeyEntry((uint32_t *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v274 = 0x800;
+    *((uint32_t *)v274 + 1) = 0;
     pExceptionObject = 0x40000LL;
-    v275 = FindOrInsertKeyEntry((_DWORD *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v275 = 0x100;
-    *((_DWORD *)v275 + 1) = 0;
+    v275 = FindOrInsertKeyEntry((uint32_t *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v275 = 0x100;
+    *((uint32_t *)v275 + 1) = 0;
     pExceptionObject = 0x80000LL;
-    v276 = FindOrInsertKeyEntry((_DWORD *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v276 = 0x400;
-    *((_DWORD *)v276 + 1) = 0;
+    v276 = FindOrInsertKeyEntry((uint32_t *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v276 = 0x400;
+    *((uint32_t *)v276 + 1) = 0;
     pExceptionObject = 0x100000LL;
-    v277 = FindOrInsertKeyEntry((_DWORD *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v277 = 0x1000;
-    *((_DWORD *)v277 + 1) = 0;
+    v277 = FindOrInsertKeyEntry((uint32_t *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v277 = 0x1000;
+    *((uint32_t *)v277 + 1) = 0;
     pExceptionObject = 0x200000LL;
-    v278 = FindOrInsertKeyEntry((_DWORD *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v278 = 0x800;
-    *((_DWORD *)v278 + 1) = 0;
+    v278 = FindOrInsertKeyEntry((uint32_t *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v278 = 0x800;
+    *((uint32_t *)v278 + 1) = 0;
     pExceptionObject = 0x400000LL;
-    v279 = FindOrInsertKeyEntry((_DWORD *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v279 = 0x40;
-    *((_DWORD *)v279 + 1) = 0;
+    v279 = FindOrInsertKeyEntry((uint32_t *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v279 = 0x40;
+    *((uint32_t *)v279 + 1) = 0;
     pExceptionObject = 0x800000LL;
-    v280 = FindOrInsertKeyEntry((_DWORD *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v280 = 0x20;
-    *((_DWORD *)v280 + 1) = 0;
+    v280 = FindOrInsertKeyEntry((uint32_t *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v280 = 0x20;
+    *((uint32_t *)v280 + 1) = 0;
     pExceptionObject = 0x1000000LL;
-    v281 = FindOrInsertKeyEntry((_DWORD *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v281 = 0x80008;
-    *((_DWORD *)v281 + 1) = 0;
+    v281 = FindOrInsertKeyEntry((uint32_t *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v281 = 0x80008;
+    *((uint32_t *)v281 + 1) = 0;
     pExceptionObject = 0x2000000LL;
-    v282 = FindOrInsertKeyEntry((_DWORD *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v282 = 0x40004;
-    *((_DWORD *)v282 + 1) = 0;
+    v282 = FindOrInsertKeyEntry((uint32_t *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v282 = 0x40004;
+    *((uint32_t *)v282 + 1) = 0;
     pExceptionObject = 0x4000000LL;
-    v283 = FindOrInsertKeyEntry((_DWORD *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v283 = 0x20002;
-    *((_DWORD *)v283 + 1) = 0;
+    v283 = FindOrInsertKeyEntry((uint32_t *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v283 = 0x20002;
+    *((uint32_t *)v283 + 1) = 0;
     pExceptionObject = 0x8000000LL;
-    v284 = FindOrInsertKeyEntry((_DWORD *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v284 = 0x10001;
-    *((_DWORD *)v284 + 1) = 0;
+    v284 = FindOrInsertKeyEntry((uint32_t *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v284 = 0x10001;
+    *((uint32_t *)v284 + 1) = 0;
     pExceptionObject = 0x10000000LL;
-    v285 = FindOrInsertKeyEntry((_DWORD *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v285 = 0x90;
-    *((_DWORD *)v285 + 1) = 0;
+    v285 = FindOrInsertKeyEntry((uint32_t *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v285 = 0x90;
+    *((uint32_t *)v285 + 1) = 0;
     pExceptionObject = 0x20000000LL;
-    v286 = FindOrInsertKeyEntry((_DWORD *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v286 = 0x2000;
-    *((_DWORD *)v286 + 1) = 0;
+    v286 = FindOrInsertKeyEntry((uint32_t *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v286 = 0x2000;
+    *((uint32_t *)v286 + 1) = 0;
     pExceptionObject = 0x40000000LL;
-    v287 = FindOrInsertKeyEntry((_DWORD *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v287 = 0x200;
-    *((_DWORD *)v287 + 1) = 0;
+    v287 = FindOrInsertKeyEntry((uint32_t *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v287 = 0x200;
+    *((uint32_t *)v287 + 1) = 0;
     pExceptionObject = 0x80000000LL;
-    v288 = FindOrInsertKeyEntry((_DWORD *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v288 = 0x500;
-    *((_DWORD *)v288 + 1) = 0;
+    v288 = FindOrInsertKeyEntry((uint32_t *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v288 = 0x500;
+    *((uint32_t *)v288 + 1) = 0;
     pExceptionObject = 0x100000000LL;
-    v289 = FindOrInsertKeyEntry((_DWORD *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v289 = 1;
-    *((_DWORD *)v289 + 1) = 0;
+    v289 = FindOrInsertKeyEntry((uint32_t *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v289 = 1;
+    *((uint32_t *)v289 + 1) = 0;
     pExceptionObject = 0x200000000LL;
-    v290 = FindOrInsertKeyEntry((_DWORD *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v290 = 2;
-    *((_DWORD *)v290 + 1) = 0;
+    v290 = FindOrInsertKeyEntry((uint32_t *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v290 = 2;
+    *((uint32_t *)v290 + 1) = 0;
     pExceptionObject = 0x400000000LL;
-    v291 = FindOrInsertKeyEntry((_DWORD *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v291 = 4;
-    *((_DWORD *)v291 + 1) = 0;
+    v291 = FindOrInsertKeyEntry((uint32_t *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v291 = 4;
+    *((uint32_t *)v291 + 1) = 0;
     pExceptionObject = 0x800000000LL;
-    v292 = FindOrInsertKeyEntry((_DWORD *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v292 = 8;
-    *((_DWORD *)v292 + 1) = 0;
+    v292 = FindOrInsertKeyEntry((uint32_t *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v292 = 8;
+    *((uint32_t *)v292 + 1) = 0;
     pExceptionObject = 0x1000000000LL;
-    v293 = FindOrInsertKeyEntry((_DWORD *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v293 = 0x200000;
-    *((_DWORD *)v293 + 1) = 0;
+    v293 = FindOrInsertKeyEntry((uint32_t *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v293 = 0x200000;
+    *((uint32_t *)v293 + 1) = 0;
     pExceptionObject = 0x2000000000LL;
-    v294 = FindOrInsertKeyEntry((_DWORD *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v294 = 0x100000;
-    *((_DWORD *)v294 + 1) = 0;
+    v294 = FindOrInsertKeyEntry((uint32_t *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v294 = 0x100000;
+    *((uint32_t *)v294 + 1) = 0;
     pExceptionObject = 0x4000000000LL;
-    v295 = FindOrInsertKeyEntry((_DWORD *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v295 = 0;
-    *((_DWORD *)v295 + 1) = 0;
+    v295 = FindOrInsertKeyEntry((uint32_t *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v295 = 0;
+    *((uint32_t *)v295 + 1) = 0;
     pExceptionObject = 0x8000000000LL;
-    v296 = FindOrInsertKeyEntry((_DWORD *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v296 = 0;
-    *((_DWORD *)v296 + 1) = 0;
+    v296 = FindOrInsertKeyEntry((uint32_t *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v296 = 0;
+    *((uint32_t *)v296 + 1) = 0;
     pExceptionObject = 0x10000000000LL;
-    v297 = FindOrInsertKeyEntry((_DWORD *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v297 = 0;
-    *((_DWORD *)v297 + 1) = 0;
+    v297 = FindOrInsertKeyEntry((uint32_t *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v297 = 0;
+    *((uint32_t *)v297 + 1) = 0;
     pExceptionObject = 0x20000000000LL;
-    v298 = FindOrInsertKeyEntry((_DWORD *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v298 = 0;
-    *((_DWORD *)v298 + 1) = 0;
+    v298 = FindOrInsertKeyEntry((uint32_t *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v298 = 0;
+    *((uint32_t *)v298 + 1) = 0;
     pExceptionObject = 0x40000000000LL;
-    v299 = FindOrInsertKeyEntry((_DWORD *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v299 = 0;
-    *((_DWORD *)v299 + 1) = 0;
+    v299 = FindOrInsertKeyEntry((uint32_t *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v299 = 0;
+    *((uint32_t *)v299 + 1) = 0;
     pExceptionObject = 0x80000000000LL;
-    v300 = FindOrInsertKeyEntry((_DWORD *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v300 = 0;
-    *((_DWORD *)v300 + 1) = 0;
+    v300 = FindOrInsertKeyEntry((uint32_t *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v300 = 0;
+    *((uint32_t *)v300 + 1) = 0;
     pExceptionObject = 0x100000000000LL;
-    v301 = FindOrInsertKeyEntry((_DWORD *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v301 = 0;
-    *((_DWORD *)v301 + 1) = 0;
+    v301 = FindOrInsertKeyEntry((uint32_t *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v301 = 0;
+    *((uint32_t *)v301 + 1) = 0;
     pExceptionObject = 0x200000000000LL;
-    v302 = FindOrInsertKeyEntry((_DWORD *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v302 = 0;
-    *((_DWORD *)v302 + 1) = 0;
+    v302 = FindOrInsertKeyEntry((uint32_t *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v302 = 0;
+    *((uint32_t *)v302 + 1) = 0;
     pExceptionObject = 0x400000000000LL;
-    v303 = FindOrInsertKeyEntry((_DWORD *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v303 = 0;
-    *((_DWORD *)v303 + 1) = 0;
+    v303 = FindOrInsertKeyEntry((uint32_t *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v303 = 0;
+    *((uint32_t *)v303 + 1) = 0;
     pExceptionObject = 0x800000000000LL;
-    v304 = FindOrInsertKeyEntry((_DWORD *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v304 = 0;
-    *((_DWORD *)v304 + 1) = 0;
+    v304 = FindOrInsertKeyEntry((uint32_t *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v304 = 0;
+    *((uint32_t *)v304 + 1) = 0;
     pExceptionObject = 0x1000000000000LL;
-    v305 = FindOrInsertKeyEntry((_DWORD *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v305 = 0;
-    *((_DWORD *)v305 + 1) = 0;
+    v305 = FindOrInsertKeyEntry((uint32_t *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v305 = 0;
+    *((uint32_t *)v305 + 1) = 0;
     pExceptionObject = 0x2000000000000LL;
-    v306 = FindOrInsertKeyEntry((_DWORD *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v306 = 0;
-    *((_DWORD *)v306 + 1) = 0;
+    v306 = FindOrInsertKeyEntry((uint32_t *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v306 = 0;
+    *((uint32_t *)v306 + 1) = 0;
     pExceptionObject = 0x4000000000000LL;
-    v307 = FindOrInsertKeyEntry((_DWORD *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v307 = 0;
-    *((_DWORD *)v307 + 1) = 0;
+    v307 = FindOrInsertKeyEntry((uint32_t *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v307 = 0;
+    *((uint32_t *)v307 + 1) = 0;
     pExceptionObject = 0x10000000000000LL;
-    v308 = FindOrInsertKeyEntry((_DWORD *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v308 = 0;
-    *((_DWORD *)v308 + 1) = 0;
+    v308 = FindOrInsertKeyEntry((uint32_t *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v308 = 0;
+    *((uint32_t *)v308 + 1) = 0;
     pExceptionObject = 0x20000000000000LL;
-    v309 = FindOrInsertKeyEntry((_DWORD *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v309 = 0;
-    *((_DWORD *)v309 + 1) = 0;
+    v309 = FindOrInsertKeyEntry((uint32_t *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v309 = 0;
+    *((uint32_t *)v309 + 1) = 0;
     pExceptionObject = 0x40000000000000LL;
-    v310 = FindOrInsertKeyEntry((_DWORD *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v310 = 0;
-    *((_DWORD *)v310 + 1) = 0;
+    v310 = FindOrInsertKeyEntry((uint32_t *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v310 = 0;
+    *((uint32_t *)v310 + 1) = 0;
     pExceptionObject = 0x80000000000000LL;
-    v311 = FindOrInsertKeyEntry((_DWORD *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v311 = 0;
-    *((_DWORD *)v311 + 1) = 0;
+    v311 = FindOrInsertKeyEntry((uint32_t *)(this + 0x30), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v311 = 0;
+    *((uint32_t *)v311 + 1) = 0;
     pExceptionObject = 1LL;
     v438 = 1LL;
-    v312 = FindOrInsertKeyEntry((_DWORD *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v312 = 0x80008;
-    *((_DWORD *)v312 + 1) = 0;
-    v313 = FindOrInsertKeyEntry((_DWORD *)(this + 0x40), (KEY_BTNS *)&v438);
-    *(_DWORD *)v313 = 0x80008;
-    *((_DWORD *)v313 + 1) = 0;
+    v312 = FindOrInsertKeyEntry((uint32_t *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v312 = 0x80008;
+    *((uint32_t *)v312 + 1) = 0;
+    v313 = FindOrInsertKeyEntry((uint32_t *)(this + 0x40), (KEY_BTNS *)&v438);
+    *(uint32_t *)v313 = 0x80008;
+    *((uint32_t *)v313 + 1) = 0;
     pExceptionObject = 2LL;
     v438 = 2LL;
-    v314 = FindOrInsertKeyEntry((_DWORD *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v314 = 0x40004;
-    *((_DWORD *)v314 + 1) = 0;
-    v315 = FindOrInsertKeyEntry((_DWORD *)(this + 0x40), (KEY_BTNS *)&v438);
-    *(_DWORD *)v315 = 0x40004;
-    *((_DWORD *)v315 + 1) = 0;
+    v314 = FindOrInsertKeyEntry((uint32_t *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v314 = 0x40004;
+    *((uint32_t *)v314 + 1) = 0;
+    v315 = FindOrInsertKeyEntry((uint32_t *)(this + 0x40), (KEY_BTNS *)&v438);
+    *(uint32_t *)v315 = 0x40004;
+    *((uint32_t *)v315 + 1) = 0;
     pExceptionObject = 4LL;
     v438 = 4LL;
-    v316 = FindOrInsertKeyEntry((_DWORD *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v316 = 0x20002;
-    *((_DWORD *)v316 + 1) = 0;
-    v317 = FindOrInsertKeyEntry((_DWORD *)(this + 0x40), (KEY_BTNS *)&v438);
-    *(_DWORD *)v317 = 0x20002;
-    *((_DWORD *)v317 + 1) = 0;
+    v316 = FindOrInsertKeyEntry((uint32_t *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v316 = 0x20002;
+    *((uint32_t *)v316 + 1) = 0;
+    v317 = FindOrInsertKeyEntry((uint32_t *)(this + 0x40), (KEY_BTNS *)&v438);
+    *(uint32_t *)v317 = 0x20002;
+    *((uint32_t *)v317 + 1) = 0;
     pExceptionObject = 8LL;
     v438 = 8LL;
-    v318 = FindOrInsertKeyEntry((_DWORD *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v318 = 0x10001;
-    *((_DWORD *)v318 + 1) = 0;
-    v319 = FindOrInsertKeyEntry((_DWORD *)(this + 0x40), (KEY_BTNS *)&v438);
-    *(_DWORD *)v319 = 0x10001;
-    *((_DWORD *)v319 + 1) = 0;
+    v318 = FindOrInsertKeyEntry((uint32_t *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v318 = 0x10001;
+    *((uint32_t *)v318 + 1) = 0;
+    v319 = FindOrInsertKeyEntry((uint32_t *)(this + 0x40), (KEY_BTNS *)&v438);
+    *(uint32_t *)v319 = 0x10001;
+    *((uint32_t *)v319 + 1) = 0;
     pExceptionObject = 0x10LL;
     v438 = 0x10LL;
-    v320 = FindOrInsertKeyEntry((_DWORD *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v320 = 0x80;
-    *((_DWORD *)v320 + 1) = 0;
-    v321 = FindOrInsertKeyEntry((_DWORD *)(this + 0x40), (KEY_BTNS *)&v438);
-    *(_DWORD *)v321 = 0x80;
-    *((_DWORD *)v321 + 1) = 0;
+    v320 = FindOrInsertKeyEntry((uint32_t *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v320 = 0x80;
+    *((uint32_t *)v320 + 1) = 0;
+    v321 = FindOrInsertKeyEntry((uint32_t *)(this + 0x40), (KEY_BTNS *)&v438);
+    *(uint32_t *)v321 = 0x80;
+    *((uint32_t *)v321 + 1) = 0;
     pExceptionObject = 0x20LL;
     v438 = 0x20LL;
-    v322 = FindOrInsertKeyEntry((_DWORD *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v322 = 0x40;
-    *((_DWORD *)v322 + 1) = 0;
-    v323 = FindOrInsertKeyEntry((_DWORD *)(this + 0x40), (KEY_BTNS *)&v438);
-    *(_DWORD *)v323 = 0x40;
+    v322 = FindOrInsertKeyEntry((uint32_t *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v322 = 0x40;
+    *((uint32_t *)v322 + 1) = 0;
+    v323 = FindOrInsertKeyEntry((uint32_t *)(this + 0x40), (KEY_BTNS *)&v438);
+    *(uint32_t *)v323 = 0x40;
     LODWORD(pExceptionObject) = 0x40;
     LODWORD(v438) = 0x40;
-    *((_DWORD *)v323 + 1) = 0;
+    *((uint32_t *)v323 + 1) = 0;
     HIDWORD(pExceptionObject) = 0;
     HIDWORD(v438) = 0;
-    v324 = FindOrInsertKeyEntry((_DWORD *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v324 = 0x100;
-    *((_DWORD *)v324 + 1) = 0;
-    v325 = FindOrInsertKeyEntry((_DWORD *)(this + 0x40), (KEY_BTNS *)&v438);
-    *(_DWORD *)v325 = 0x100;
-    *((_DWORD *)v325 + 1) = 0;
+    v324 = FindOrInsertKeyEntry((uint32_t *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v324 = 0x100;
+    *((uint32_t *)v324 + 1) = 0;
+    v325 = FindOrInsertKeyEntry((uint32_t *)(this + 0x40), (KEY_BTNS *)&v438);
+    *(uint32_t *)v325 = 0x100;
+    *((uint32_t *)v325 + 1) = 0;
     pExceptionObject = 0x80LL;
     v438 = 0x80LL;
-    v326 = FindOrInsertKeyEntry((_DWORD *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v326 = 0x10;
-    *((_DWORD *)v326 + 1) = 0;
-    v327 = FindOrInsertKeyEntry((_DWORD *)(this + 0x40), (KEY_BTNS *)&v438);
-    *(_DWORD *)v327 = 0x10;
-    *((_DWORD *)v327 + 1) = 0;
+    v326 = FindOrInsertKeyEntry((uint32_t *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v326 = 0x10;
+    *((uint32_t *)v326 + 1) = 0;
+    v327 = FindOrInsertKeyEntry((uint32_t *)(this + 0x40), (KEY_BTNS *)&v438);
+    *(uint32_t *)v327 = 0x10;
+    *((uint32_t *)v327 + 1) = 0;
     pExceptionObject = 0x100LL;
     v438 = 0x100LL;
-    v328 = FindOrInsertKeyEntry((_DWORD *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v328 = 0x100;
-    *((_DWORD *)v328 + 1) = 0;
-    v329 = FindOrInsertKeyEntry((_DWORD *)(this + 0x40), (KEY_BTNS *)&v438);
-    *(_DWORD *)v329 = 0x100;
-    *((_DWORD *)v329 + 1) = 0;
+    v328 = FindOrInsertKeyEntry((uint32_t *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v328 = 0x100;
+    *((uint32_t *)v328 + 1) = 0;
+    v329 = FindOrInsertKeyEntry((uint32_t *)(this + 0x40), (KEY_BTNS *)&v438);
+    *(uint32_t *)v329 = 0x100;
+    *((uint32_t *)v329 + 1) = 0;
     pExceptionObject = 0x200LL;
     v438 = 0x200LL;
-    v330 = FindOrInsertKeyEntry((_DWORD *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v330 = 0x20;
-    *((_DWORD *)v330 + 1) = 0;
-    v331 = FindOrInsertKeyEntry((_DWORD *)(this + 0x40), (KEY_BTNS *)&v438);
-    *(_DWORD *)v331 = 0x20;
-    *((_DWORD *)v331 + 1) = 0;
+    v330 = FindOrInsertKeyEntry((uint32_t *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v330 = 0x20;
+    *((uint32_t *)v330 + 1) = 0;
+    v331 = FindOrInsertKeyEntry((uint32_t *)(this + 0x40), (KEY_BTNS *)&v438);
+    *(uint32_t *)v331 = 0x20;
+    *((uint32_t *)v331 + 1) = 0;
     pExceptionObject = 0x400LL;
     v438 = 0x400LL;
-    v332 = FindOrInsertKeyEntry((_DWORD *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v332 = 0x400;
-    *((_DWORD *)v332 + 1) = 0;
-    v333 = FindOrInsertKeyEntry((_DWORD *)(this + 0x40), (KEY_BTNS *)&v438);
-    *(_DWORD *)v333 = 0x400;
-    *((_DWORD *)v333 + 1) = 0;
+    v332 = FindOrInsertKeyEntry((uint32_t *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v332 = 0x400;
+    *((uint32_t *)v332 + 1) = 0;
+    v333 = FindOrInsertKeyEntry((uint32_t *)(this + 0x40), (KEY_BTNS *)&v438);
+    *(uint32_t *)v333 = 0x400;
+    *((uint32_t *)v333 + 1) = 0;
     pExceptionObject = 0x800LL;
     v438 = 0x800LL;
-    v334 = FindOrInsertKeyEntry((_DWORD *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v334 = 0x40;
-    *((_DWORD *)v334 + 1) = 0;
-    v335 = FindOrInsertKeyEntry((_DWORD *)(this + 0x40), (KEY_BTNS *)&v438);
-    *(_DWORD *)v335 = 0x40;
-    *((_DWORD *)v335 + 1) = 0;
+    v334 = FindOrInsertKeyEntry((uint32_t *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v334 = 0x40;
+    *((uint32_t *)v334 + 1) = 0;
+    v335 = FindOrInsertKeyEntry((uint32_t *)(this + 0x40), (KEY_BTNS *)&v438);
+    *(uint32_t *)v335 = 0x40;
+    *((uint32_t *)v335 + 1) = 0;
     pExceptionObject = 0x1000LL;
     v438 = 0x1000LL;
-    v336 = FindOrInsertKeyEntry((_DWORD *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v336 = 0x1000;
-    *((_DWORD *)v336 + 1) = 0;
-    v337 = FindOrInsertKeyEntry((_DWORD *)(this + 0x40), (KEY_BTNS *)&v438);
-    *(_DWORD *)v337 = 0x1000;
-    *((_DWORD *)v337 + 1) = 0;
+    v336 = FindOrInsertKeyEntry((uint32_t *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v336 = 0x1000;
+    *((uint32_t *)v336 + 1) = 0;
+    v337 = FindOrInsertKeyEntry((uint32_t *)(this + 0x40), (KEY_BTNS *)&v438);
+    *(uint32_t *)v337 = 0x1000;
+    *((uint32_t *)v337 + 1) = 0;
     pExceptionObject = 0x2000LL;
     v438 = 0x2000LL;
-    v338 = FindOrInsertKeyEntry((_DWORD *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v338 = 0x2000;
-    *((_DWORD *)v338 + 1) = 0;
-    v339 = FindOrInsertKeyEntry((_DWORD *)(this + 0x40), (KEY_BTNS *)&v438);
-    *(_DWORD *)v339 = 0x2000;
-    *((_DWORD *)v339 + 1) = 0;
+    v338 = FindOrInsertKeyEntry((uint32_t *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v338 = 0x2000;
+    *((uint32_t *)v338 + 1) = 0;
+    v339 = FindOrInsertKeyEntry((uint32_t *)(this + 0x40), (KEY_BTNS *)&v438);
+    *(uint32_t *)v339 = 0x2000;
+    *((uint32_t *)v339 + 1) = 0;
     pExceptionObject = 0x4000LL;
     v438 = 0x4000LL;
-    v340 = FindOrInsertKeyEntry((_DWORD *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v340 = 0x800000;
-    *((_DWORD *)v340 + 1) = 0;
-    v341 = FindOrInsertKeyEntry((_DWORD *)(this + 0x40), (KEY_BTNS *)&v438);
-    *(_DWORD *)v341 = 0x800000;
-    *((_DWORD *)v341 + 1) = 0;
+    v340 = FindOrInsertKeyEntry((uint32_t *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v340 = 0x800000;
+    *((uint32_t *)v340 + 1) = 0;
+    v341 = FindOrInsertKeyEntry((uint32_t *)(this + 0x40), (KEY_BTNS *)&v438);
+    *(uint32_t *)v341 = 0x800000;
+    *((uint32_t *)v341 + 1) = 0;
     pExceptionObject = 0x8000LL;
     v438 = 0x8000LL;
-    v342 = FindOrInsertKeyEntry((_DWORD *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v342 = 0x400000;
-    *((_DWORD *)v342 + 1) = 0;
-    v343 = FindOrInsertKeyEntry((_DWORD *)(this + 0x40), (KEY_BTNS *)&v438);
-    *(_DWORD *)v343 = 0x400000;
-    *((_DWORD *)v343 + 1) = 0;
+    v342 = FindOrInsertKeyEntry((uint32_t *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v342 = 0x400000;
+    *((uint32_t *)v342 + 1) = 0;
+    v343 = FindOrInsertKeyEntry((uint32_t *)(this + 0x40), (KEY_BTNS *)&v438);
+    *(uint32_t *)v343 = 0x400000;
+    *((uint32_t *)v343 + 1) = 0;
     pExceptionObject = 0x10000LL;
     v438 = 0x10000LL;
-    v344 = FindOrInsertKeyEntry((_DWORD *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v344 = 0x400;
-    *((_DWORD *)v344 + 1) = 0;
-    v345 = FindOrInsertKeyEntry((_DWORD *)(this + 0x40), (KEY_BTNS *)&v438);
-    *(_DWORD *)v345 = 0x400;
-    *((_DWORD *)v345 + 1) = 0;
+    v344 = FindOrInsertKeyEntry((uint32_t *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v344 = 0x400;
+    *((uint32_t *)v344 + 1) = 0;
+    v345 = FindOrInsertKeyEntry((uint32_t *)(this + 0x40), (KEY_BTNS *)&v438);
+    *(uint32_t *)v345 = 0x400;
+    *((uint32_t *)v345 + 1) = 0;
     pExceptionObject = 0x20000LL;
     v438 = 0x20000LL;
-    v346 = FindOrInsertKeyEntry((_DWORD *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v346 = 0x800;
-    *((_DWORD *)v346 + 1) = 0;
-    v347 = FindOrInsertKeyEntry((_DWORD *)(this + 0x40), (KEY_BTNS *)&v438);
-    *(_DWORD *)v347 = 0x800;
-    *((_DWORD *)v347 + 1) = 0;
+    v346 = FindOrInsertKeyEntry((uint32_t *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v346 = 0x800;
+    *((uint32_t *)v346 + 1) = 0;
+    v347 = FindOrInsertKeyEntry((uint32_t *)(this + 0x40), (KEY_BTNS *)&v438);
+    *(uint32_t *)v347 = 0x800;
+    *((uint32_t *)v347 + 1) = 0;
     pExceptionObject = 0x40000LL;
     v438 = 0x40000LL;
-    v348 = FindOrInsertKeyEntry((_DWORD *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v348 = 0x100;
-    *((_DWORD *)v348 + 1) = 0;
-    v349 = FindOrInsertKeyEntry((_DWORD *)(this + 0x40), (KEY_BTNS *)&v438);
-    *(_DWORD *)v349 = 0x100;
-    *((_DWORD *)v349 + 1) = 0;
+    v348 = FindOrInsertKeyEntry((uint32_t *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v348 = 0x100;
+    *((uint32_t *)v348 + 1) = 0;
+    v349 = FindOrInsertKeyEntry((uint32_t *)(this + 0x40), (KEY_BTNS *)&v438);
+    *(uint32_t *)v349 = 0x100;
+    *((uint32_t *)v349 + 1) = 0;
     pExceptionObject = 0x80000LL;
     v438 = 0x80000LL;
-    v350 = FindOrInsertKeyEntry((_DWORD *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v350 = 0x400;
-    *((_DWORD *)v350 + 1) = 0;
-    v351 = FindOrInsertKeyEntry((_DWORD *)(this + 0x40), (KEY_BTNS *)&v438);
-    *(_DWORD *)v351 = 0x400;
-    *((_DWORD *)v351 + 1) = 0;
+    v350 = FindOrInsertKeyEntry((uint32_t *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v350 = 0x400;
+    *((uint32_t *)v350 + 1) = 0;
+    v351 = FindOrInsertKeyEntry((uint32_t *)(this + 0x40), (KEY_BTNS *)&v438);
+    *(uint32_t *)v351 = 0x400;
+    *((uint32_t *)v351 + 1) = 0;
     pExceptionObject = 0x100000LL;
     v438 = 0x100000LL;
-    v352 = FindOrInsertKeyEntry((_DWORD *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v352 = 0x1000;
-    *((_DWORD *)v352 + 1) = 0;
-    v353 = FindOrInsertKeyEntry((_DWORD *)(this + 0x40), (KEY_BTNS *)&v438);
-    *(_DWORD *)v353 = 0x1000;
-    *((_DWORD *)v353 + 1) = 0;
+    v352 = FindOrInsertKeyEntry((uint32_t *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v352 = 0x1000;
+    *((uint32_t *)v352 + 1) = 0;
+    v353 = FindOrInsertKeyEntry((uint32_t *)(this + 0x40), (KEY_BTNS *)&v438);
+    *(uint32_t *)v353 = 0x1000;
+    *((uint32_t *)v353 + 1) = 0;
     pExceptionObject = 0x200000LL;
     v438 = 0x200000LL;
-    v354 = FindOrInsertKeyEntry((_DWORD *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v354 = 0x800;
-    *((_DWORD *)v354 + 1) = 0;
-    v355 = FindOrInsertKeyEntry((_DWORD *)(this + 0x40), (KEY_BTNS *)&v438);
-    *(_DWORD *)v355 = 0x800;
-    *((_DWORD *)v355 + 1) = 0;
+    v354 = FindOrInsertKeyEntry((uint32_t *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v354 = 0x800;
+    *((uint32_t *)v354 + 1) = 0;
+    v355 = FindOrInsertKeyEntry((uint32_t *)(this + 0x40), (KEY_BTNS *)&v438);
+    *(uint32_t *)v355 = 0x800;
+    *((uint32_t *)v355 + 1) = 0;
     pExceptionObject = 0x400000LL;
     v438 = 0x400000LL;
-    v356 = FindOrInsertKeyEntry((_DWORD *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v356 = 0x40;
-    *((_DWORD *)v356 + 1) = 0;
-    v357 = FindOrInsertKeyEntry((_DWORD *)(this + 0x40), (KEY_BTNS *)&v438);
-    *(_DWORD *)v357 = 0x40;
-    *((_DWORD *)v357 + 1) = 0;
+    v356 = FindOrInsertKeyEntry((uint32_t *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v356 = 0x40;
+    *((uint32_t *)v356 + 1) = 0;
+    v357 = FindOrInsertKeyEntry((uint32_t *)(this + 0x40), (KEY_BTNS *)&v438);
+    *(uint32_t *)v357 = 0x40;
+    *((uint32_t *)v357 + 1) = 0;
     pExceptionObject = 0x800000LL;
     v438 = 0x800000LL;
-    v358 = FindOrInsertKeyEntry((_DWORD *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v358 = 0x20;
-    *((_DWORD *)v358 + 1) = 0;
-    v359 = FindOrInsertKeyEntry((_DWORD *)(this + 0x40), (KEY_BTNS *)&v438);
-    *(_DWORD *)v359 = 0x20;
-    *((_DWORD *)v359 + 1) = 0;
+    v358 = FindOrInsertKeyEntry((uint32_t *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v358 = 0x20;
+    *((uint32_t *)v358 + 1) = 0;
+    v359 = FindOrInsertKeyEntry((uint32_t *)(this + 0x40), (KEY_BTNS *)&v438);
+    *(uint32_t *)v359 = 0x20;
+    *((uint32_t *)v359 + 1) = 0;
     pExceptionObject = 0x1000000LL;
     v438 = 0x1000000LL;
-    v360 = FindOrInsertKeyEntry((_DWORD *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v360 = 0x80008;
-    *((_DWORD *)v360 + 1) = 0;
-    v361 = FindOrInsertKeyEntry((_DWORD *)(this + 0x40), (KEY_BTNS *)&v438);
-    *(_DWORD *)v361 = 0x80008;
-    *((_DWORD *)v361 + 1) = 0;
+    v360 = FindOrInsertKeyEntry((uint32_t *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v360 = 0x80008;
+    *((uint32_t *)v360 + 1) = 0;
+    v361 = FindOrInsertKeyEntry((uint32_t *)(this + 0x40), (KEY_BTNS *)&v438);
+    *(uint32_t *)v361 = 0x80008;
+    *((uint32_t *)v361 + 1) = 0;
     pExceptionObject = 0x2000000LL;
     v438 = 0x2000000LL;
-    v362 = FindOrInsertKeyEntry((_DWORD *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v362 = 0x40004;
-    *((_DWORD *)v362 + 1) = 0;
-    v363 = FindOrInsertKeyEntry((_DWORD *)(this + 0x40), (KEY_BTNS *)&v438);
-    *(_DWORD *)v363 = 0x40004;
-    *((_DWORD *)v363 + 1) = 0;
+    v362 = FindOrInsertKeyEntry((uint32_t *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v362 = 0x40004;
+    *((uint32_t *)v362 + 1) = 0;
+    v363 = FindOrInsertKeyEntry((uint32_t *)(this + 0x40), (KEY_BTNS *)&v438);
+    *(uint32_t *)v363 = 0x40004;
+    *((uint32_t *)v363 + 1) = 0;
     pExceptionObject = 0x4000000LL;
     v438 = 0x4000000LL;
-    v364 = FindOrInsertKeyEntry((_DWORD *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v364 = 0x20002;
-    *((_DWORD *)v364 + 1) = 0;
-    v365 = FindOrInsertKeyEntry((_DWORD *)(this + 0x40), (KEY_BTNS *)&v438);
-    *(_DWORD *)v365 = 0x20002;
-    *((_DWORD *)v365 + 1) = 0;
+    v364 = FindOrInsertKeyEntry((uint32_t *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v364 = 0x20002;
+    *((uint32_t *)v364 + 1) = 0;
+    v365 = FindOrInsertKeyEntry((uint32_t *)(this + 0x40), (KEY_BTNS *)&v438);
+    *(uint32_t *)v365 = 0x20002;
+    *((uint32_t *)v365 + 1) = 0;
     pExceptionObject = 0x8000000LL;
     v438 = 0x8000000LL;
-    v366 = FindOrInsertKeyEntry((_DWORD *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v366 = 0x10001;
-    *((_DWORD *)v366 + 1) = 0;
-    v367 = FindOrInsertKeyEntry((_DWORD *)(this + 0x40), (KEY_BTNS *)&v438);
-    *(_DWORD *)v367 = 0x10001;
-    *((_DWORD *)v367 + 1) = 0;
+    v366 = FindOrInsertKeyEntry((uint32_t *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v366 = 0x10001;
+    *((uint32_t *)v366 + 1) = 0;
+    v367 = FindOrInsertKeyEntry((uint32_t *)(this + 0x40), (KEY_BTNS *)&v438);
+    *(uint32_t *)v367 = 0x10001;
+    *((uint32_t *)v367 + 1) = 0;
     pExceptionObject = 0x10000000LL;
     v438 = 0x10000000LL;
-    v368 = FindOrInsertKeyEntry((_DWORD *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v368 = 0x90;
-    *((_DWORD *)v368 + 1) = 0;
-    v369 = FindOrInsertKeyEntry((_DWORD *)(this + 0x40), (KEY_BTNS *)&v438);
-    *(_DWORD *)v369 = 0x90;
-    *((_DWORD *)v369 + 1) = 0;
+    v368 = FindOrInsertKeyEntry((uint32_t *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v368 = 0x90;
+    *((uint32_t *)v368 + 1) = 0;
+    v369 = FindOrInsertKeyEntry((uint32_t *)(this + 0x40), (KEY_BTNS *)&v438);
+    *(uint32_t *)v369 = 0x90;
+    *((uint32_t *)v369 + 1) = 0;
     pExceptionObject = 0x20000000LL;
     v438 = 0x20000000LL;
-    v370 = FindOrInsertKeyEntry((_DWORD *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v370 = 0x2000;
-    *((_DWORD *)v370 + 1) = 0;
-    v371 = FindOrInsertKeyEntry((_DWORD *)(this + 0x40), (KEY_BTNS *)&v438);
-    *(_DWORD *)v371 = 0x2000;
-    *((_DWORD *)v371 + 1) = 0;
+    v370 = FindOrInsertKeyEntry((uint32_t *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v370 = 0x2000;
+    *((uint32_t *)v370 + 1) = 0;
+    v371 = FindOrInsertKeyEntry((uint32_t *)(this + 0x40), (KEY_BTNS *)&v438);
+    *(uint32_t *)v371 = 0x2000;
+    *((uint32_t *)v371 + 1) = 0;
     pExceptionObject = 0x40000000LL;
     v438 = 0x40000000LL;
-    v372 = FindOrInsertKeyEntry((_DWORD *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v372 = 0x200;
-    *((_DWORD *)v372 + 1) = 0;
-    v373 = FindOrInsertKeyEntry((_DWORD *)(this + 0x40), (KEY_BTNS *)&v438);
-    *(_DWORD *)v373 = 0x200;
-    *((_DWORD *)v373 + 1) = 0;
+    v372 = FindOrInsertKeyEntry((uint32_t *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v372 = 0x200;
+    *((uint32_t *)v372 + 1) = 0;
+    v373 = FindOrInsertKeyEntry((uint32_t *)(this + 0x40), (KEY_BTNS *)&v438);
+    *(uint32_t *)v373 = 0x200;
+    *((uint32_t *)v373 + 1) = 0;
     pExceptionObject = 0x80000000LL;
     v438 = 0x80000000LL;
-    v374 = FindOrInsertKeyEntry((_DWORD *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v374 = 0x500;
-    *((_DWORD *)v374 + 1) = 0;
-    v375 = FindOrInsertKeyEntry((_DWORD *)(this + 0x40), (KEY_BTNS *)&v438);
-    *(_DWORD *)v375 = 0x500;
-    *((_DWORD *)v375 + 1) = 0;
+    v374 = FindOrInsertKeyEntry((uint32_t *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v374 = 0x500;
+    *((uint32_t *)v374 + 1) = 0;
+    v375 = FindOrInsertKeyEntry((uint32_t *)(this + 0x40), (KEY_BTNS *)&v438);
+    *(uint32_t *)v375 = 0x500;
+    *((uint32_t *)v375 + 1) = 0;
     pExceptionObject = 0x100000000LL;
     v438 = 0x100000000LL;
-    v376 = FindOrInsertKeyEntry((_DWORD *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v376 = 1;
-    *((_DWORD *)v376 + 1) = 0;
-    v377 = FindOrInsertKeyEntry((_DWORD *)(this + 0x40), (KEY_BTNS *)&v438);
-    *(_DWORD *)v377 = 1;
-    *((_DWORD *)v377 + 1) = 0;
+    v376 = FindOrInsertKeyEntry((uint32_t *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v376 = 1;
+    *((uint32_t *)v376 + 1) = 0;
+    v377 = FindOrInsertKeyEntry((uint32_t *)(this + 0x40), (KEY_BTNS *)&v438);
+    *(uint32_t *)v377 = 1;
+    *((uint32_t *)v377 + 1) = 0;
     pExceptionObject = 0x200000000LL;
     v438 = 0x200000000LL;
-    v378 = FindOrInsertKeyEntry((_DWORD *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v378 = 2;
-    *((_DWORD *)v378 + 1) = 0;
-    v379 = FindOrInsertKeyEntry((_DWORD *)(this + 0x40), (KEY_BTNS *)&v438);
-    *(_DWORD *)v379 = 2;
-    *((_DWORD *)v379 + 1) = 0;
+    v378 = FindOrInsertKeyEntry((uint32_t *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v378 = 2;
+    *((uint32_t *)v378 + 1) = 0;
+    v379 = FindOrInsertKeyEntry((uint32_t *)(this + 0x40), (KEY_BTNS *)&v438);
+    *(uint32_t *)v379 = 2;
+    *((uint32_t *)v379 + 1) = 0;
     pExceptionObject = 0x400000000LL;
     v438 = 0x400000000LL;
-    v380 = FindOrInsertKeyEntry((_DWORD *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v380 = 4;
-    *((_DWORD *)v380 + 1) = 0;
-    v381 = FindOrInsertKeyEntry((_DWORD *)(this + 0x40), (KEY_BTNS *)&v438);
-    *(_DWORD *)v381 = 4;
-    *((_DWORD *)v381 + 1) = 0;
+    v380 = FindOrInsertKeyEntry((uint32_t *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v380 = 4;
+    *((uint32_t *)v380 + 1) = 0;
+    v381 = FindOrInsertKeyEntry((uint32_t *)(this + 0x40), (KEY_BTNS *)&v438);
+    *(uint32_t *)v381 = 4;
+    *((uint32_t *)v381 + 1) = 0;
     pExceptionObject = 0x800000000LL;
     v438 = 0x800000000LL;
-    v382 = FindOrInsertKeyEntry((_DWORD *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v382 = 8;
-    *((_DWORD *)v382 + 1) = 0;
-    v383 = FindOrInsertKeyEntry((_DWORD *)(this + 0x40), (KEY_BTNS *)&v438);
-    *(_DWORD *)v383 = 8;
-    *((_DWORD *)v383 + 1) = 0;
+    v382 = FindOrInsertKeyEntry((uint32_t *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v382 = 8;
+    *((uint32_t *)v382 + 1) = 0;
+    v383 = FindOrInsertKeyEntry((uint32_t *)(this + 0x40), (KEY_BTNS *)&v438);
+    *(uint32_t *)v383 = 8;
+    *((uint32_t *)v383 + 1) = 0;
     pExceptionObject = 0x1000000000LL;
     v438 = 0x1000000000LL;
-    v384 = FindOrInsertKeyEntry((_DWORD *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v384 = 0x200000;
-    *((_DWORD *)v384 + 1) = 0;
-    v385 = FindOrInsertKeyEntry((_DWORD *)(this + 0x40), (KEY_BTNS *)&v438);
-    *(_DWORD *)v385 = 0x200000;
-    *((_DWORD *)v385 + 1) = 0;
+    v384 = FindOrInsertKeyEntry((uint32_t *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v384 = 0x200000;
+    *((uint32_t *)v384 + 1) = 0;
+    v385 = FindOrInsertKeyEntry((uint32_t *)(this + 0x40), (KEY_BTNS *)&v438);
+    *(uint32_t *)v385 = 0x200000;
+    *((uint32_t *)v385 + 1) = 0;
     pExceptionObject = 0x2000000000LL;
     v438 = 0x2000000000LL;
-    v386 = FindOrInsertKeyEntry((_DWORD *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v386 = 0x100000;
-    *((_DWORD *)v386 + 1) = 0;
-    v387 = FindOrInsertKeyEntry((_DWORD *)(this + 0x40), (KEY_BTNS *)&v438);
-    *(_DWORD *)v387 = 0x100000;
-    *((_DWORD *)v387 + 1) = 0;
+    v386 = FindOrInsertKeyEntry((uint32_t *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v386 = 0x100000;
+    *((uint32_t *)v386 + 1) = 0;
+    v387 = FindOrInsertKeyEntry((uint32_t *)(this + 0x40), (KEY_BTNS *)&v438);
+    *(uint32_t *)v387 = 0x100000;
+    *((uint32_t *)v387 + 1) = 0;
     pExceptionObject = 0x4000000000LL;
     v438 = 0x4000000000LL;
-    v388 = FindOrInsertKeyEntry((_DWORD *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v388 = 0;
-    *((_DWORD *)v388 + 1) = 0;
-    v389 = FindOrInsertKeyEntry((_DWORD *)(this + 0x40), (KEY_BTNS *)&v438);
-    *(_DWORD *)v389 = 0;
-    *((_DWORD *)v389 + 1) = 0;
+    v388 = FindOrInsertKeyEntry((uint32_t *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v388 = 0;
+    *((uint32_t *)v388 + 1) = 0;
+    v389 = FindOrInsertKeyEntry((uint32_t *)(this + 0x40), (KEY_BTNS *)&v438);
+    *(uint32_t *)v389 = 0;
+    *((uint32_t *)v389 + 1) = 0;
     pExceptionObject = 0x8000000000LL;
     v438 = 0x8000000000LL;
-    v390 = FindOrInsertKeyEntry((_DWORD *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v390 = 0;
-    *((_DWORD *)v390 + 1) = 0;
-    v391 = FindOrInsertKeyEntry((_DWORD *)(this + 0x40), (KEY_BTNS *)&v438);
-    *(_DWORD *)v391 = 0;
-    *((_DWORD *)v391 + 1) = 0;
+    v390 = FindOrInsertKeyEntry((uint32_t *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v390 = 0;
+    *((uint32_t *)v390 + 1) = 0;
+    v391 = FindOrInsertKeyEntry((uint32_t *)(this + 0x40), (KEY_BTNS *)&v438);
+    *(uint32_t *)v391 = 0;
+    *((uint32_t *)v391 + 1) = 0;
     pExceptionObject = 0x10000000000LL;
     v438 = 0x10000000000LL;
-    v392 = FindOrInsertKeyEntry((_DWORD *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v392 = 0;
-    *((_DWORD *)v392 + 1) = 0;
-    v393 = FindOrInsertKeyEntry((_DWORD *)(this + 0x40), (KEY_BTNS *)&v438);
-    *(_DWORD *)v393 = 0;
-    *((_DWORD *)v393 + 1) = 0;
+    v392 = FindOrInsertKeyEntry((uint32_t *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v392 = 0;
+    *((uint32_t *)v392 + 1) = 0;
+    v393 = FindOrInsertKeyEntry((uint32_t *)(this + 0x40), (KEY_BTNS *)&v438);
+    *(uint32_t *)v393 = 0;
+    *((uint32_t *)v393 + 1) = 0;
     pExceptionObject = 0x20000000000LL;
     v438 = 0x20000000000LL;
-    v394 = FindOrInsertKeyEntry((_DWORD *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v394 = 0;
-    *((_DWORD *)v394 + 1) = 0;
-    v395 = FindOrInsertKeyEntry((_DWORD *)(this + 0x40), (KEY_BTNS *)&v438);
-    *(_DWORD *)v395 = 0;
-    *((_DWORD *)v395 + 1) = 0;
+    v394 = FindOrInsertKeyEntry((uint32_t *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v394 = 0;
+    *((uint32_t *)v394 + 1) = 0;
+    v395 = FindOrInsertKeyEntry((uint32_t *)(this + 0x40), (KEY_BTNS *)&v438);
+    *(uint32_t *)v395 = 0;
+    *((uint32_t *)v395 + 1) = 0;
     pExceptionObject = 0x40000000000LL;
     v438 = 0x40000000000LL;
-    v396 = FindOrInsertKeyEntry((_DWORD *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v396 = 0;
-    *((_DWORD *)v396 + 1) = 0;
-    v397 = FindOrInsertKeyEntry((_DWORD *)(this + 0x40), (KEY_BTNS *)&v438);
-    *(_DWORD *)v397 = 0;
-    *((_DWORD *)v397 + 1) = 0;
+    v396 = FindOrInsertKeyEntry((uint32_t *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v396 = 0;
+    *((uint32_t *)v396 + 1) = 0;
+    v397 = FindOrInsertKeyEntry((uint32_t *)(this + 0x40), (KEY_BTNS *)&v438);
+    *(uint32_t *)v397 = 0;
+    *((uint32_t *)v397 + 1) = 0;
     pExceptionObject = 0x80000000000LL;
     v438 = 0x80000000000LL;
-    v398 = FindOrInsertKeyEntry((_DWORD *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v398 = 0;
-    *((_DWORD *)v398 + 1) = 0;
-    v399 = FindOrInsertKeyEntry((_DWORD *)(this + 0x40), (KEY_BTNS *)&v438);
-    *(_DWORD *)v399 = 0;
-    *((_DWORD *)v399 + 1) = 0;
+    v398 = FindOrInsertKeyEntry((uint32_t *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v398 = 0;
+    *((uint32_t *)v398 + 1) = 0;
+    v399 = FindOrInsertKeyEntry((uint32_t *)(this + 0x40), (KEY_BTNS *)&v438);
+    *(uint32_t *)v399 = 0;
+    *((uint32_t *)v399 + 1) = 0;
     pExceptionObject = 0x100000000000LL;
     v438 = 0x100000000000LL;
-    v400 = FindOrInsertKeyEntry((_DWORD *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v400 = 0;
-    *((_DWORD *)v400 + 1) = 0;
-    v401 = FindOrInsertKeyEntry((_DWORD *)(this + 0x40), (KEY_BTNS *)&v438);
-    *(_DWORD *)v401 = 0;
-    *((_DWORD *)v401 + 1) = 0;
+    v400 = FindOrInsertKeyEntry((uint32_t *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v400 = 0;
+    *((uint32_t *)v400 + 1) = 0;
+    v401 = FindOrInsertKeyEntry((uint32_t *)(this + 0x40), (KEY_BTNS *)&v438);
+    *(uint32_t *)v401 = 0;
+    *((uint32_t *)v401 + 1) = 0;
     pExceptionObject = 0x200000000000LL;
     v438 = 0x200000000000LL;
-    v402 = FindOrInsertKeyEntry((_DWORD *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v402 = 0;
-    *((_DWORD *)v402 + 1) = 0;
-    v403 = FindOrInsertKeyEntry((_DWORD *)(this + 0x40), (KEY_BTNS *)&v438);
-    *(_DWORD *)v403 = 0;
-    *((_DWORD *)v403 + 1) = 0;
+    v402 = FindOrInsertKeyEntry((uint32_t *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v402 = 0;
+    *((uint32_t *)v402 + 1) = 0;
+    v403 = FindOrInsertKeyEntry((uint32_t *)(this + 0x40), (KEY_BTNS *)&v438);
+    *(uint32_t *)v403 = 0;
+    *((uint32_t *)v403 + 1) = 0;
     pExceptionObject = 0x400000000000LL;
     v438 = 0x400000000000LL;
-    v404 = FindOrInsertKeyEntry((_DWORD *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v404 = 0;
-    *((_DWORD *)v404 + 1) = 0;
-    v405 = FindOrInsertKeyEntry((_DWORD *)(this + 0x40), (KEY_BTNS *)&v438);
-    *(_DWORD *)v405 = 0;
-    *((_DWORD *)v405 + 1) = 0;
+    v404 = FindOrInsertKeyEntry((uint32_t *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v404 = 0;
+    *((uint32_t *)v404 + 1) = 0;
+    v405 = FindOrInsertKeyEntry((uint32_t *)(this + 0x40), (KEY_BTNS *)&v438);
+    *(uint32_t *)v405 = 0;
+    *((uint32_t *)v405 + 1) = 0;
     pExceptionObject = 0x800000000000LL;
     v438 = 0x800000000000LL;
-    v406 = FindOrInsertKeyEntry((_DWORD *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v406 = 0;
-    *((_DWORD *)v406 + 1) = 0;
-    v407 = FindOrInsertKeyEntry((_DWORD *)(this + 0x40), (KEY_BTNS *)&v438);
-    *(_DWORD *)v407 = 0;
-    *((_DWORD *)v407 + 1) = 0;
+    v406 = FindOrInsertKeyEntry((uint32_t *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v406 = 0;
+    *((uint32_t *)v406 + 1) = 0;
+    v407 = FindOrInsertKeyEntry((uint32_t *)(this + 0x40), (KEY_BTNS *)&v438);
+    *(uint32_t *)v407 = 0;
+    *((uint32_t *)v407 + 1) = 0;
     pExceptionObject = 0x1000000000000LL;
     v438 = 0x1000000000000LL;
-    v408 = FindOrInsertKeyEntry((_DWORD *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v408 = 0;
-    *((_DWORD *)v408 + 1) = 0;
-    v409 = FindOrInsertKeyEntry((_DWORD *)(this + 0x40), (KEY_BTNS *)&v438);
-    *(_DWORD *)v409 = 0;
-    *((_DWORD *)v409 + 1) = 0;
+    v408 = FindOrInsertKeyEntry((uint32_t *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v408 = 0;
+    *((uint32_t *)v408 + 1) = 0;
+    v409 = FindOrInsertKeyEntry((uint32_t *)(this + 0x40), (KEY_BTNS *)&v438);
+    *(uint32_t *)v409 = 0;
+    *((uint32_t *)v409 + 1) = 0;
     pExceptionObject = 0x2000000000000LL;
     v438 = 0x2000000000000LL;
-    v410 = FindOrInsertKeyEntry((_DWORD *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v410 = 0;
-    *((_DWORD *)v410 + 1) = 0;
-    v411 = FindOrInsertKeyEntry((_DWORD *)(this + 0x40), (KEY_BTNS *)&v438);
-    *(_DWORD *)v411 = 0;
-    *((_DWORD *)v411 + 1) = 0;
+    v410 = FindOrInsertKeyEntry((uint32_t *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v410 = 0;
+    *((uint32_t *)v410 + 1) = 0;
+    v411 = FindOrInsertKeyEntry((uint32_t *)(this + 0x40), (KEY_BTNS *)&v438);
+    *(uint32_t *)v411 = 0;
+    *((uint32_t *)v411 + 1) = 0;
     pExceptionObject = 0x4000000000000LL;
     v438 = 0x4000000000000LL;
-    v412 = FindOrInsertKeyEntry((_DWORD *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v412 = 0;
-    *((_DWORD *)v412 + 1) = 0;
-    v413 = FindOrInsertKeyEntry((_DWORD *)(this + 0x40), (KEY_BTNS *)&v438);
-    *(_DWORD *)v413 = 0;
-    *((_DWORD *)v413 + 1) = 0;
+    v412 = FindOrInsertKeyEntry((uint32_t *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v412 = 0;
+    *((uint32_t *)v412 + 1) = 0;
+    v413 = FindOrInsertKeyEntry((uint32_t *)(this + 0x40), (KEY_BTNS *)&v438);
+    *(uint32_t *)v413 = 0;
+    *((uint32_t *)v413 + 1) = 0;
     pExceptionObject = 0x10000000000000LL;
     v438 = 0x10000000000000LL;
-    v414 = FindOrInsertKeyEntry((_DWORD *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v414 = 0;
-    *((_DWORD *)v414 + 1) = 0;
-    v415 = FindOrInsertKeyEntry((_DWORD *)(this + 0x40), (KEY_BTNS *)&v438);
-    *(_DWORD *)v415 = 0;
-    *((_DWORD *)v415 + 1) = 0;
+    v414 = FindOrInsertKeyEntry((uint32_t *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v414 = 0;
+    *((uint32_t *)v414 + 1) = 0;
+    v415 = FindOrInsertKeyEntry((uint32_t *)(this + 0x40), (KEY_BTNS *)&v438);
+    *(uint32_t *)v415 = 0;
+    *((uint32_t *)v415 + 1) = 0;
     pExceptionObject = 0x20000000000000LL;
     v438 = 0x20000000000000LL;
-    v416 = FindOrInsertKeyEntry((_DWORD *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v416 = 0;
-    *((_DWORD *)v416 + 1) = 0;
-    v417 = FindOrInsertKeyEntry((_DWORD *)(this + 0x40), (KEY_BTNS *)&v438);
-    *(_DWORD *)v417 = 0;
-    *((_DWORD *)v417 + 1) = 0;
+    v416 = FindOrInsertKeyEntry((uint32_t *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v416 = 0;
+    *((uint32_t *)v416 + 1) = 0;
+    v417 = FindOrInsertKeyEntry((uint32_t *)(this + 0x40), (KEY_BTNS *)&v438);
+    *(uint32_t *)v417 = 0;
+    *((uint32_t *)v417 + 1) = 0;
     pExceptionObject = 0x40000000000000LL;
     v438 = 0x40000000000000LL;
-    v418 = FindOrInsertKeyEntry((_DWORD *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v418 = 0;
-    *((_DWORD *)v418 + 1) = 0;
-    v419 = FindOrInsertKeyEntry((_DWORD *)(this + 0x40), (KEY_BTNS *)&v438);
-    *(_DWORD *)v419 = 0;
-    *((_DWORD *)v419 + 1) = 0;
+    v418 = FindOrInsertKeyEntry((uint32_t *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v418 = 0;
+    *((uint32_t *)v418 + 1) = 0;
+    v419 = FindOrInsertKeyEntry((uint32_t *)(this + 0x40), (KEY_BTNS *)&v438);
+    *(uint32_t *)v419 = 0;
+    *((uint32_t *)v419 + 1) = 0;
     pExceptionObject = 0x80000000000000LL;
     v438 = 0x80000000000000LL;
-    v420 = FindOrInsertKeyEntry((_DWORD *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
-    *(_DWORD *)v420 = 0;
-    *((_DWORD *)v420 + 1) = 0;
-    v421 = FindOrInsertKeyEntry((_DWORD *)(this + 0x40), (KEY_BTNS *)&v438);
-    *(_DWORD *)v421 = 0;
-    *((_DWORD *)v421 + 1) = 0;
-    ConfigInputINIWrite((_DWORD *)this);
-    BalancedTree_EraseRange(&v435, (int *)&v440 + 1, (_DWORD *)*v436, v436);
-    free(v436);
-    if ( v425 )
+    v420 = FindOrInsertKeyEntry((uint32_t *)(this + 0x50), (KEY_BTNS *)&pExceptionObject);
+    *(uint32_t *)v420 = 0;
+    *((uint32_t *)v420 + 1) = 0;
+    v421 = FindOrInsertKeyEntry((uint32_t *)(this + 0x40), (KEY_BTNS *)&v438);
+    *(uint32_t *)v421 = 0;
+    *((uint32_t *)v421 + 1) = 0;
+    ConfigInputINIWrite((uint32_t *)this);
+    BalancedTree_EraseRange(&v435, (int *)&v440 + 1, (uint32_t *)*Block4, Block4);
+    free(Block4);
+    if ( pAddr )
     {
-      v422 = (wchar_t *)v425;
-      if ( v425 != (_DWORD *)v426 )
+      v422 = (wchar_t *)pAddr;
+      if ( pAddr != (uint32_t *)v426 )
       {
         do
         {
-          if ( *((_DWORD *)v422 + 5) >= 0x10u )
+          if ( *((uint32_t *)v422 + 5) >= 0x10u )
             free(*(void **)v422);
-          *((_DWORD *)v422 + 5) = 0xF;
-          *((_DWORD *)v422 + 4) = 0;
-          *(_BYTE *)v422 = 0;
+          *((uint32_t *)v422 + 5) = 0xF;
+          *((uint32_t *)v422 + 4) = 0;
+          *(uint8_t *)v422 = 0;
           v422 += 0xE;
         }
         while ( v422 != v426 );
       }
-      operator delete(v425);
+      operator delete(pAddr);
     }
-    BalancedTree_EraseRange(&v433, (int *)&v440 + 1, (_DWORD *)*v434, v434);
-    free(v434);
+    BalancedTree_EraseRange(&v433, (int *)&v440 + 1, (uint32_t *)*Block3, Block3);
+    free(Block3);
   }
-  return ConfigUsrInputINIRead((_DWORD *)this);
+  return ConfigUsrInputINIRead((uint32_t *)this);
 }
-// 70F1D0: using guessed type void *stdext::bad_alloc::`vftable';
 
 //======================================================================
 // InitializeCollectionManager
 // FO: 0x002A46F0 | RVA: 0x002A52F0 | VA: 0x006A52F0 | address: VERIFIED
 // 1.1.0 FO: 0x002A4A10 | RVA: 0x002A5610 | VA: 0x006A5610 | code: same
 // called by: Data_Handler_2A5810
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall InitializeCollectionManager(_DWORD *managerObject)
+uint32_t *InitializeCollectionManager(uint32_t *managerObject)
 {
-  int loopCounter; // ebx
-  _DWORD *currentPtr; // edi
-  _DWORD *allocatedNode; // eax
-  int v5; // ecx
-  _DWORD pExceptionObject[2]; // [esp+Ch] [ebp-8h] BYREF
+  int loopCounter;
+  uint32_t *currentPtr;
+  uint32_t *allocatedNode;
+  int v5;
+  uint32_t pExceptionObject[2];
 
   Data_Structure_293A60(managerObject);
   Data_Structure_293A60(managerObject + 4);
@@ -5802,13 +5797,13 @@ _DWORD *__thiscall InitializeCollectionManager(_DWORD *managerObject)
     }
     *currentPtr = allocatedNode;
     *allocatedNode = allocatedNode;
-    *(_DWORD *)(*currentPtr + 4) = *currentPtr;
-    *(_DWORD *)(*currentPtr + 8) = *currentPtr;
-    *(_BYTE *)(*currentPtr + 0x20) = 1;
+    *(uint32_t *)(*currentPtr + 4) = *currentPtr;
+    *(uint32_t *)(*currentPtr + 8) = *currentPtr;
+    *(uint8_t *)(*currentPtr + 0x20) = 1;
     v5 = *currentPtr;
     currentPtr += 4;
     --loopCounter;
-    *(_BYTE *)(v5 + 0x21) = 1;
+    *(uint8_t *)(v5 + 0x21) = 1;
   }
   while ( loopCounter >= 0 );
   Data_Structure_293A60(managerObject + 0x1C);
@@ -5839,7 +5834,6 @@ _DWORD *__thiscall InitializeCollectionManager(_DWORD *managerObject)
   Process_Function_2A16B0((int)managerObject);
   return managerObject;
 }
-// 70F1D0: using guessed type void *stdext::bad_alloc::`vftable';
 
 //======================================================================
 // Data_Handler_2A5810
@@ -5847,18 +5841,18 @@ _DWORD *__thiscall InitializeCollectionManager(_DWORD *managerObject)
 // 1.1.0 FO: 0x002A4C10 | RVA: 0x002A5810 | VA: 0x006A5810 | code: same
 // called by: IDSystem::set, KeyboardRemapHandler, OptionScreen::quit, PadRead, keyboard_remap_menu
 //======================================================================
-_DWORD *Data_Handler_2A5810()
+uint32_t *Data_Handler_2A5810()
 {
-  _DWORD *result; // eax
-  _DWORD *v1; // eax
+  uint32_t *result;
+  uint32_t *mallocRet;
 
   result = Block130;
   if ( !Block130 )
   {
-    v1 = malloc(0x130u);
-    if ( v1 )
+    mallocRet = malloc(0x130u);
+    if ( mallocRet )
     {
-      result = InitializeCollectionManager(v1);
+      result = InitializeCollectionManager(mallocRet);
       Block130 = result;
     }
     else

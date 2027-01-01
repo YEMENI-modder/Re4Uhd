@@ -651,8 +651,9 @@ float flt_856130; // weak | EXE VA 0x00C528B0 (1.1.0: 0x00C56130) VERIFIED
 // FO: 0x001A8DF0 | RVA: 0x001A99F0 | VA: 0x005A99F0 | address: VERIFIED
 // 1.1.0 FO: 0x001A8F00 | RVA: 0x001A9B00 | VA: 0x005A9B00 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cDvdQueue::trans2mram(cDvdQueue *this, uint32_t src, uint32_t dst, uint32_t size)
+void cDvdQueue::trans2mram(cDvdQueue *this, uint32_t src, uint32_t dst, uint32_t size)
 {
   memcpy((void *)dst, (const void *)src, size);
   this->m_MramReadSize_2F0 += size;
@@ -664,10 +665,11 @@ void __thiscall cDvdQueue::trans2mram(cDvdQueue *this, uint32_t src, uint32_t ds
 // FO: 0x001A8E30 | RVA: 0x001A9A30 | VA: 0x005A9A30 | address: VERIFIED
 // 1.1.0 FO: 0x001A8F40 | RVA: 0x001A9B40 | VA: 0x005A9B40 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cDvdQueue::trans2aram(cDvdQueue *this, uint32_t src, uint32_t dst, uint32_t size)
+void cDvdQueue::trans2aram(cDvdQueue *this, uint32_t src, uint32_t dst, uint32_t size)
 {
-  uint32_t v4; // esi
+  uint32_t v4;
 
   v4 = (size + 0x1F) & 0xFFFFFFE0;
   DCFlushRange();
@@ -683,9 +685,9 @@ void __thiscall cDvdQueue::trans2aram(cDvdQueue *this, uint32_t src, uint32_t ds
 // 1.1.0 FO: 0x001A8FA0 | RVA: 0x001A9BA0 | VA: 0x005A9BA0 | code: same
 // address taken by: cDvdQueue::fileReadAsync
 //======================================================================
-void __cdecl dvdread_callback(int result, DVDFileInfo *pInfo)
+void dvdread_callback(int result, DVDFileInfo *pInfo)
 {
-  cDvdQueue *queue; // eax
+  cDvdQueue *queue;
 
   queue = (cDvdQueue *)pInfo->cb_0.userData;
   queue->m_be_flag_0 &= ~0x2000000u;
@@ -708,8 +710,9 @@ void __cdecl dvdread_callback(int result, DVDFileInfo *pInfo)
 // FO: 0x001A8EF0 | RVA: 0x001A9AF0 | VA: 0x005A9AF0 | address: VERIFIED
 // 1.1.0 FO: 0x001A9000 | RVA: 0x001A9C00 | VA: 0x005A9C00 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cDvdQueue::readCancelWait(cDvdQueue *this)
+void cDvdQueue::readCancelWait(cDvdQueue *this)
 {
   if ( (this->m_be_flag_0 & 0x100000) != 0 )
     this->m_Rno0_4 = 3;
@@ -720,8 +723,9 @@ void __thiscall cDvdQueue::readCancelWait(cDvdQueue *this)
 // FO: 0x001A8F10 | RVA: 0x001A9B10 | VA: 0x005A9B10 | address: VERIFIED
 // 1.1.0 FO: 0x001A9020 | RVA: 0x001A9C20 | VA: 0x005A9C20 | code: same
 // called by: DvdRead, DvdReadN, cDvd::ReadReq
+// call: __thiscall
 //======================================================================
-void __thiscall cDvdQueue::Initialize(cDvdQueue *this)
+void cDvdQueue::Initialize(cDvdQueue *this)
 {
   if ( DvdReqWork.file_no_8 == 0xFFFF )
   {
@@ -772,11 +776,12 @@ void __thiscall cDvdQueue::Initialize(cDvdQueue *this)
 // FO: 0x001A90B0 | RVA: 0x001A9CB0 | VA: 0x005A9CB0 | address: VERIFIED
 // 1.1.0 FO: 0x001A91C0 | RVA: 0x001A9DC0 | VA: 0x005A9DC0 | code: same
 // called by: DvdRead, DvdReadN, cDvd::ReadReq
+// call: __thiscall
 //======================================================================
-int __thiscall cDvdQueue::LinkQueue(cDvdQueue *this)
+int cDvdQueue::LinkQueue(cDvdQueue *this)
 {
-  cDvdQueue *i; // eax
-  cDvdQueue *m_Next_54; // esi
+  cDvdQueue *i;
+  cDvdQueue *Next;
 
   if ( Dvd.pQueue_list_8 )
   {
@@ -790,8 +795,8 @@ int __thiscall cDvdQueue::LinkQueue(cDvdQueue *this)
         this->m_be_flag_0 = this->m_be_flag_0;
         return this->m_Id_53;
       }
-      m_Next_54 = i->m_Next_54;
-      if ( !m_Next_54 )
+      Next = i->m_Next_54;
+      if ( !Next )
       {
         i->m_Next_54 = this;
         this->m_Next_54 = 0;
@@ -799,10 +804,10 @@ int __thiscall cDvdQueue::LinkQueue(cDvdQueue *this)
         this->m_be_flag_0 = this->m_be_flag_0;
         return this->m_Id_53;
       }
-      if ( this->m_Prio_52 < m_Next_54->m_Prio_52 )
+      if ( this->m_Prio_52 < Next->m_Prio_52 )
         break;
     }
-    this->m_Next_54 = m_Next_54;
+    this->m_Next_54 = Next;
     i->m_Next_54 = this;
     this->m_be_flag_0 &= ~0x70000u;
     this->m_be_flag_0 = this->m_be_flag_0;
@@ -823,8 +828,9 @@ int __thiscall cDvdQueue::LinkQueue(cDvdQueue *this)
 // FO: 0x001A9180 | RVA: 0x001A9D80 | VA: 0x005A9D80 | address: VERIFIED
 // 1.1.0 FO: 0x001A9290 | RVA: 0x001A9E90 | VA: 0x005A9E90 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cDvdQueue::PushQueue(cDvdQueue *this)
+void cDvdQueue::PushQueue(cDvdQueue *this)
 {
   this->m_be_flag_0 &= ~1u;
 }
@@ -834,8 +840,9 @@ void __thiscall cDvdQueue::PushQueue(cDvdQueue *this)
 // FO: 0x001A9190 | RVA: 0x001A9D90 | VA: 0x005A9D90 | address: VERIFIED
 // 1.1.0 FO: 0x001A92A0 | RVA: 0x001A9EA0 | VA: 0x005A9EA0 | code: same
 // called by: cDvd::readCheckMain
+// call: __thiscall
 //======================================================================
-void __thiscall cDvdQueue::ErrMemFree(cDvdQueue *this)
+void cDvdQueue::ErrMemFree(cDvdQueue *this)
 {
   if ( (this->m_be_flag_0 & 6) != 0 && this->m_MstartAddr_58 )
   {
@@ -851,13 +858,14 @@ void __thiscall cDvdQueue::ErrMemFree(cDvdQueue *this)
 // FO: 0x001A91D0 | RVA: 0x001A9DD0 | VA: 0x005A9DD0 | address: VERIFIED
 // 1.1.0 FO: 0x001A92E0 | RVA: 0x001A9EE0 | VA: 0x005A9EE0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-bool __thiscall cDvdQueue::fileOpen(cDvdQueue *this)
+bool cDvdQueue::fileOpen(cDvdQueue *this)
 {
-  int m_FileId_4C; // eax
+  int FileId;
 
-  m_FileId_4C = this->m_FileId_4C;
-  return m_FileId_4C != 0xFFFFFFFF && DVDFastOpen(m_FileId_4C, &this->m_Info_8);
+  FileId = this->m_FileId_4C;
+  return FileId != 0xFFFFFFFF && DVDFastOpen(FileId, &this->m_Info_8);
 }
 
 //======================================================================
@@ -865,8 +873,9 @@ bool __thiscall cDvdQueue::fileOpen(cDvdQueue *this)
 // FO: 0x001A9200 | RVA: 0x001A9E00 | VA: 0x005A9E00 | address: VERIFIED
 // 1.1.0 FO: 0x001A9310 | RVA: 0x001A9F10 | VA: 0x005A9F10 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-uint32_t __thiscall cDvdQueue::fileGetLength(cDvdQueue *this)
+uint32_t cDvdQueue::fileGetLength(cDvdQueue *this)
 {
   return this->m_Info_8.length_34;
 }
@@ -876,8 +885,9 @@ uint32_t __thiscall cDvdQueue::fileGetLength(cDvdQueue *this)
 // FO: 0x001A9210 | RVA: 0x001A9E10 | VA: 0x005A9E10 | address: VERIFIED
 // 1.1.0 FO: 0x001A9320 | RVA: 0x001A9F20 | VA: 0x005A9F20 | code: same
 // called by: cDvdQueue::readInit, cDvdQueue::readMain
+// call: __thiscall
 //======================================================================
-void __thiscall cDvdQueue::fileReadAsync(cDvdQueue *this, void *addr, uint32_t size, int offset)
+void cDvdQueue::fileReadAsync(cDvdQueue *this, void *addr, uint32_t size, int offset)
 {
   this->m_be_flag_0 |= 0x2000000u;
   this->m_Info_8.cb_0.userData = this;
@@ -889,8 +899,9 @@ void __thiscall cDvdQueue::fileReadAsync(cDvdQueue *this, void *addr, uint32_t s
 // FO: 0x001A9260 | RVA: 0x001A9E60 | VA: 0x005A9E60 | address: VERIFIED
 // 1.1.0 FO: 0x001A9370 | RVA: 0x001A9F70 | VA: 0x005A9F70 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall cDvdQueue::fileRead(cDvdQueue *this, void *addr, uint32_t size, uint32_t offset)
+int cDvdQueue::fileRead(cDvdQueue *this, void *addr, uint32_t size, uint32_t offset)
 {
   return LFS_ReadFile(&this->m_Info_8, addr);
 }
@@ -900,10 +911,11 @@ int __thiscall cDvdQueue::fileRead(cDvdQueue *this, void *addr, uint32_t size, u
 // FO: 0x001A9290 | RVA: 0x001A9E90 | VA: 0x005A9E90 | address: VERIFIED
 // 1.1.0 FO: 0x001A93A0 | RVA: 0x001A9FA0 | VA: 0x005A9FA0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-bool __thiscall cDvdQueue::fileClose(cDvdQueue *this)
+bool cDvdQueue::fileClose(cDvdQueue *this)
 {
-  bool result; // al
+  bool result;
 
   result = 0;
   if ( this->m_FileId_4C != 0xFFFFFFFF )
@@ -919,12 +931,13 @@ bool __thiscall cDvdQueue::fileClose(cDvdQueue *this)
 // FO: 0x001A92B0 | RVA: 0x001A9EB0 | VA: 0x005A9EB0 | address: VERIFIED
 // 1.1.0 FO: 0x001A93C0 | RVA: 0x001A9FC0 | VA: 0x005A9FC0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cAramQueue *__thiscall cAram::pullAramQueue(cAram *this, uint32_t *id)
+cAramQueue *cAram::pullAramQueue(cAram *this, uint32_t *id)
 {
-  uint32_t v2; // esi
-  cAramQueue *i; // eax
-  cAramQueue *v5; // edi
+  uint32_t v2;
+  cAramQueue *i;
+  cAramQueue *aramQueue;
 
   v2 = 0;
   for ( i = this->AramQueue; i->be_flag_0; ++i )
@@ -932,11 +945,11 @@ cAramQueue *__thiscall cAram::pullAramQueue(cAram *this, uint32_t *id)
     if ( (int)++v2 >= 0x10 )
       return 0;
   }
-  v5 = &this->AramQueue[v2];
-  bzero(v5, 0x18u);
-  v5->be_flag_0 |= 1u;
+  aramQueue = &this->AramQueue[v2];
+  bzero(aramQueue, 0x18u);
+  aramQueue->be_flag_0 |= 1u;
   *id = v2;
-  return v5;
+  return aramQueue;
 }
 
 //======================================================================
@@ -944,16 +957,17 @@ cAramQueue *__thiscall cAram::pullAramQueue(cAram *this, uint32_t *id)
 // FO: 0x001A9310 | RVA: 0x001A9F10 | VA: 0x005A9F10 | address: VERIFIED
 // 1.1.0 FO: 0x001A9420 | RVA: 0x001AA020 | VA: 0x005AA020 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cAram::DmaTrans(cAram *this, cAramQueue *pQueue, uint8_t mode)
+void cAram::DmaTrans(cAram *this, cAramQueue *pQueue, uint8_t mode)
 {
-  void *dst_C; // ecx
-  uint32_t v4; // [esp-4h] [ebp-8h]
+  void *dst;
+  uint32_t v4;
 
-  dst_C = (void *)pQueue->dst_C;
+  dst = (void *)pQueue->dst_C;
   v4 = (pQueue->len_10 + 0x1F) & 0xFFFFFFE0;
   pQueue->len_10 = v4;
-  memcpy(dst_C, (const void *)pQueue->src_8, v4);
+  memcpy(dst, (const void *)pQueue->src_8, v4);
   DCFlushRange();
   pQueue->be_flag_0 |= 0x4000000u;
   Aram.pCur_queue = 0;
@@ -970,15 +984,16 @@ void __thiscall cAram::DmaTrans(cAram *this, cAramQueue *pQueue, uint8_t mode)
 // FO: 0x001A9390 | RVA: 0x001A9F90 | VA: 0x005A9F90 | address: VERIFIED
 // 1.1.0 FO: 0x001A94A0 | RVA: 0x001AA0A0 | VA: 0x005AA0A0 | code: same
 // called by: cDataUnit::checkAramToAram, cDataUnit::checkAramToMram, cDataUnit::checkMramToAram
+// call: __thiscall
 //======================================================================
-bool __thiscall cAram::TransCheck(cAram *this, int id)
+bool cAram::TransCheck(cAram *this, int id)
 {
-  cAramQueue *v2; // eax
+  cAramQueue *aramQueue;
 
-  v2 = &this->AramQueue[id];
-  if ( v2->be_flag_0 && (v2->be_flag_0 & 0x4000000) == 0 )
+  aramQueue = &this->AramQueue[id];
+  if ( aramQueue->be_flag_0 && (aramQueue->be_flag_0 & 0x4000000) == 0 )
     return 0;
-  v2->be_flag_0 = 0;
+  aramQueue->be_flag_0 = 0;
   return 1;
 }
 
@@ -987,21 +1002,22 @@ bool __thiscall cAram::TransCheck(cAram *this, int id)
 // FO: 0x001A93D0 | RVA: 0x001A9FD0 | VA: 0x005A9FD0 | address: VERIFIED
 // 1.1.0 FO: 0x001A94E0 | RVA: 0x001AA0E0 | VA: 0x005AA0E0 | code: same
 // called by: cDataUnit::setClear
+// call: __thiscall
 //======================================================================
-bool __thiscall cAram::DmaCancel(cAram *this, int id)
+bool cAram::DmaCancel(cAram *this, int id)
 {
-  cAramQueue *v2; // edx
-  bool result; // al
-  cAramQueue *pQueue_list; // ecx
-  cAramQueue *next_14; // esi
+  cAramQueue *aramQueue;
+  bool result;
+  cAramQueue *pQueue_list;
+  cAramQueue *next;
 
-  v2 = &this->AramQueue[id];
+  aramQueue = &this->AramQueue[id];
   result = 0;
-  if ( this->pCur_queue == v2 )
+  if ( this->pCur_queue == aramQueue )
   {
-    while ( v2->be_flag_0 && (v2->be_flag_0 & 0x4000000) == 0 )
+    while ( aramQueue->be_flag_0 && (aramQueue->be_flag_0 & 0x4000000) == 0 )
       ;
-    v2->be_flag_0 = 0;
+    aramQueue->be_flag_0 = 0;
     return 1;
   }
   else
@@ -1011,15 +1027,15 @@ bool __thiscall cAram::DmaCancel(cAram *this, int id)
     {
       while ( 1 )
       {
-        next_14 = pQueue_list->next_14;
-        if ( next_14 == v2 )
+        next = pQueue_list->next_14;
+        if ( next == aramQueue )
           break;
         pQueue_list = pQueue_list->next_14;
-        if ( !next_14->next_14 )
+        if ( !next->next_14 )
           return result;
       }
-      pQueue_list->next_14 = next_14->next_14;
-      v2->be_flag_0 = 0;
+      pQueue_list->next_14 = next->next_14;
+      aramQueue->be_flag_0 = 0;
       return 1;
     }
   }
@@ -1031,13 +1047,14 @@ bool __thiscall cAram::DmaCancel(cAram *this, int id)
 // FO: 0x001A9450 | RVA: 0x001AA050 | VA: 0x005AA050 | address: VERIFIED
 // 1.1.0 FO: 0x001A9560 | RVA: 0x001AA160 | VA: 0x005AA160 | code: same
 // called by: gameDoordemo, systemSoftReset
+// call: __thiscall
 //======================================================================
-void __thiscall cAram::DmaCancelAll(cAram *this)
+void cAram::DmaCancelAll(cAram *this)
 {
-  int v1; // eax
-  cAramQueue *AramQueue; // edx
-  cAramQueue *v3; // eax
-  cAramQueue *next_14; // eax
+  int v1;
+  cAramQueue *AramQueue;
+  cAramQueue *aramQueue;
+  cAramQueue *next;
 
   if ( this->pCur_queue )
   {
@@ -1050,10 +1067,10 @@ void __thiscall cAram::DmaCancelAll(cAram *this)
       if ( v1 >= 0x10 )
         goto LABEL_10;
     }
-    v3 = &this->AramQueue[v1];
-    while ( v3->be_flag_0 && (v3->be_flag_0 & 0x4000000) == 0 )
+    aramQueue = &this->AramQueue[v1];
+    while ( aramQueue->be_flag_0 && (aramQueue->be_flag_0 & 0x4000000) == 0 )
       ;
-    v3->be_flag_0 = 0;
+    aramQueue->be_flag_0 = 0;
   }
 LABEL_10:
   if ( this->pQueue_list )
@@ -1061,10 +1078,10 @@ LABEL_10:
     do
     {
       this->pQueue_list->be_flag_0 = 0;
-      next_14 = this->pQueue_list->next_14;
-      this->pQueue_list = next_14;
+      next = this->pQueue_list->next_14;
+      this->pQueue_list = next;
     }
-    while ( next_14 );
+    while ( next );
   }
 }
 
@@ -1073,10 +1090,11 @@ LABEL_10:
 // FO: 0x001A94C0 | RVA: 0x001AA0C0 | VA: 0x005AA0C0 | address: VERIFIED
 // 1.1.0 FO: 0x001A95D0 | RVA: 0x001AA1D0 | VA: 0x005AA1D0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cDvd::FileTblExistCheck(cDvd *this)
+void cDvd::FileTblExistCheck(cDvd *this)
 {
-  unsigned int i; // esi
+  uint32_t i;
 
   for ( i = 0; i < 0x156; ++i )
     FileTbl[i].dvdEntryNum = DVDConvertPathToEntrynum(FileTbl[i].path);
@@ -1087,17 +1105,18 @@ void __thiscall cDvd::FileTblExistCheck(cDvd *this)
 // FO: 0x001A94F0 | RVA: 0x001AA0F0 | VA: 0x005AA0F0 | address: VERIFIED
 // 1.1.0 FO: 0x001A9600 | RVA: 0x001AA200 | VA: 0x005AA200 | code: same
 // called by: EyeOfAdaResult, MercSysResultMove, MessageControl::stageInit, R332Init, SceChapterEnd, SceMissionEnd, cCard::getUseMemSize, cDataCtrl::setData (+5 more)
+// call: __thiscall
 //======================================================================
-int __thiscall cDvd::FileExistCheck(cDvd *this, char *fname, uint32_t *size)
+int cDvd::FileExistCheck(cDvd *this, char *fname, uint32_t *size)
 {
-  int result; // eax
-  int v4; // esi
-  DVDFileInfo fileInfo; // [esp+0h] [ebp-44h] BYREF
+  int result;
+  int result2;
+  DVDFileInfo fileInfo;
 
   if ( (pG->Flags_SYSTEM_0_54 & SYS_SN_PC_READ) != 0 )
     return 0xFFFFFFFF;
   result = DVDConvertPathToEntrynum(fname);
-  v4 = result;
+  result2 = result;
   if ( size )
   {
     if ( result != 0xFFFFFFFF )
@@ -1105,7 +1124,7 @@ int __thiscall cDvd::FileExistCheck(cDvd *this, char *fname, uint32_t *size)
       DVDFastOpen(result, &fileInfo);
       *size = fileInfo.length_34;
       DVDClose(&fileInfo);
-      return v4;
+      return result2;
     }
   }
   return result;
@@ -1117,10 +1136,11 @@ int __thiscall cDvd::FileExistCheck(cDvd *this, char *fname, uint32_t *size)
 // 1.1.0 FO: 0x001A9680 | RVA: 0x001AA280 | VA: 0x005AA280 | code: same
 // GameCube name: cDvd::FileExistCheck
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall cDvd::FileExistCheck_0(cDvd *this, int file_id, uint32_t *size)
+int cDvd::FileExistCheck_0(cDvd *this, int file_id, uint32_t *size)
 {
-  DVDFileInfo fileInfo; // [esp+0h] [ebp-44h] BYREF
+  DVDFileInfo fileInfo;
 
   if ( (pG->Flags_SYSTEM_0_54 & SYS_SN_PC_READ) != 0 )
     return 0xFFFFFFFF;
@@ -1141,9 +1161,9 @@ int __thiscall cDvd::FileExistCheck_0(cDvd *this, int file_id, uint32_t *size)
 // 1.1.0 FO: 0x001A9700 | RVA: 0x001AA300 | VA: 0x005AA300 | code: same
 // address taken by: cDvd::ReadCancel
 //======================================================================
-void __cdecl readcancel_cb(int result, DVDCommandBlock *block)
+void readcancel_cb(int result, DVDCommandBlock *block)
 {
-  cDvdQueue *userData; // eax
+  cDvdQueue *userData;
 
   userData = (cDvdQueue *)block->userData;
   userData->m_be_flag_0 |= 0x100000u;
@@ -1155,8 +1175,9 @@ void __cdecl readcancel_cb(int result, DVDCommandBlock *block)
 // FO: 0x001A9610 | RVA: 0x001AA210 | VA: 0x005AA210 | address: VERIFIED
 // 1.1.0 FO: 0x001A9720 | RVA: 0x001AA320 | VA: 0x005AA320 | code: same
 // called by: gameDoordemo, systemSoftReset
+// call: __thiscall
 //======================================================================
-void __thiscall cDvd::ReadCancelAll(cDvd *this)
+void cDvd::ReadCancelAll(cDvd *this)
 {
   if ( this->pCur_queue_4 )
   {
@@ -1176,11 +1197,12 @@ void __thiscall cDvd::ReadCancelAll(cDvd *this)
 // FO: 0x001A9670 | RVA: 0x001AA270 | VA: 0x005AA270 | address: VERIFIED
 // 1.1.0 FO: 0x001A9780 | RVA: 0x001AA380 | VA: 0x005AA380 | code: same
 // called by: DvdRead, DvdReadN, cDvd::ReadReq
+// call: __thiscall
 //======================================================================
-cDvdQueue *__thiscall cDvd::pullReadQueue(cDvd *this)
+cDvdQueue *cDvd::pullReadQueue(cDvd *this)
 {
-  int v2; // eax
-  cDvdQueue *i; // esi
+  int v2;
+  cDvdQueue *i;
 
   v2 = 0;
   for ( i = this->queues; (i->m_be_flag_0 & 1) != 0; ++i )
@@ -1201,11 +1223,12 @@ cDvdQueue *__thiscall cDvd::pullReadQueue(cDvd *this)
 // FO: 0x001A96E0 | RVA: 0x001AA2E0 | VA: 0x005AA2E0 | address: VERIFIED
 // 1.1.0 FO: 0x001A97F0 | RVA: 0x001AA3F0 | VA: 0x005AA3F0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cDvdQueue *__thiscall cDvd::getQueuePtr(cDvd *this, uint8_t id)
+cDvdQueue *cDvd::getQueuePtr(cDvd *this, uint8_t id)
 {
-  int v2; // eax
-  uint8_t *i; // edx
+  int v2;
+  uint8_t *i;
 
   v2 = 0;
   for ( i = &this->queues[0].m_Id_53; *i != id; i += 0x300 )
@@ -1221,28 +1244,29 @@ cDvdQueue *__thiscall cDvd::getQueuePtr(cDvd *this, uint8_t id)
 // FO: 0x001A9730 | RVA: 0x001AA330 | VA: 0x005AA330 | address: VERIFIED
 // 1.1.0 FO: 0x001A9840 | RVA: 0x001AA440 | VA: 0x005AA440 | code: same
 // called by: RomFontMessage
+// call: void __usercall RomFontPrint(uint32_t x, uint32_t y, char *mes_ptr@<eax>)
 //======================================================================
-void __usercall RomFontPrint(uint32_t x, uint32_t y, char *mes_ptr@<eax>)
+void RomFontPrint(uint32_t x, uint32_t y, char *mes_ptr)
 {
-  int *v3; // edi
-  RomFont *v5; // eax
-  _BYTE *v6; // esi
+  int *romFontRet;
+  RomFont *v5;
+  uint8_t *oSGetFontTextureNullsubRet;
 
-  v3 = 0;
+  romFontRet = 0;
   v5 = (RomFont *)operator new(4u);
   if ( v5 )
-    v3 = (int *)RomFont::RomFont(v5, (int)pG->ptr_romFont_10);
+    romFontRet = (int *)RomFont::RomFont(v5, (int)pG->ptr_romFont_10);
   if ( *mes_ptr )
   {
     do
     {
-      v6 = (_BYTE *)OSGetFontTexture_nullsub();
-      RomFont::setup(v3, 0);
-      RomFont::draw(v3, x, y, 0, 0);
+      oSGetFontTextureNullsubRet = (uint8_t *)OSGetFontTexture_nullsub();
+      RomFont::setup(romFontRet, 0);
+      RomFont::draw(romFontRet, x, y, 0, 0);
     }
-    while ( *v6 );
+    while ( *oSGetFontTextureNullsubRet );
   }
-  operator delete(v3);
+  operator delete(romFontRet);
 }
 
 //======================================================================
@@ -1250,13 +1274,14 @@ void __usercall RomFontPrint(uint32_t x, uint32_t y, char *mes_ptr@<eax>)
 // FO: 0x001A9810 | RVA: 0x001AA410 | VA: 0x005AA410 | address: VERIFIED
 // 1.1.0 FO: 0x001A9920 | RVA: 0x001AA520 | VA: 0x005AA520 | code: same
 // called by: RomFontMessage
+// call: __stdcall
 //======================================================================
-void __stdcall GXSet_MTX()
+void GXSet_MTX()
 {
-  float m[4][4]; // [esp+18h] [ebp-D4h] BYREF
-  float xPose[3][4]; // [esp+58h] [ebp-94h] BYREF
-  float src[3][4]; // [esp+88h] [ebp-64h] BYREF
-  float v3[3][4]; // [esp+B8h] [ebp-34h] BYREF
+  float m[4][4];
+  float xPose[3][4];
+  float src[3][4];
+  float v3[3][4];
 
   C_MTXOrtho(m, 0.0, 448.0, 0.0, 512.0, 0.0, -100.0);
   GXSetProjection(m, (GXProjectionType)1);
@@ -1294,7 +1319,7 @@ void __stdcall GXSet_MTX()
 // 1.1.0 FO: 0x001A9B10 | RVA: 0x001AA710 | VA: 0x005AA710 | code: changed
 // called by: cDvd::ErrCheck
 //======================================================================
-void __cdecl RomFontMessage(int a1)
+void RomFontMessage(int a1)
 {
   GXSet_MTX();
   switch ( a1 )
@@ -1302,22 +1327,22 @@ void __cdecl RomFontMessage(int a1)
     case 1:
       switch ( pSys->language_8 )
       {
-        case 0u:
+        case 0:
           RomFontPrint(0x46u, 0x82u, mes_ptr);
           RomFontPrint(0x46u, 0xA0u, byte_715E44);
           RomFontPrint(0x46u, 0xBEu, byte_715E1C);
           RomFontPrint(0x46u, 0xDCu, byte_715DF8);
           break;
-        case 1u:
-        case 2u:
-        case 9u:
+        case 1:
+        case 2:
+        case 9:
           RomFontPrint(0x50u, 0x78u, "An error has occurred.");
           RomFontPrint(0x50u, 0x96u, "Press the Eject Button, remove the");
           RomFontPrint(0x50u, 0xB4u, "Game Disc, and turn the power OFF.");
           RomFontPrint(0x50u, 0xD2u, "Please read the Wii Operations Manual");
           RomFontPrint(0x50u, 0xF0u, "for more information.");
           break;
-        case 3u:
+        case 3:
           RomFontPrint(0x3Cu, 0x64u, "Ein Fehler ist aufgetreten.");
           RomFontPrint(0x3Cu, 0x82u, "Dr?ke den Ausgabeknopf, entnimm die");
           RomFontPrint(0x3Cu, 0xA0u, "Game Disc und schalte die Wii-Konsole");
@@ -1325,7 +1350,7 @@ void __cdecl RomFontMessage(int a1)
           RomFontPrint(0x3Cu, 0xDCu, "Wii-Konsole, um weitere Informationen zu");
           RomFontPrint(0x3Cu, 0xFAu, "erhalten.");
           break;
-        case 4u:
+        case 4:
           RomFontPrint(0x46u, 0x64u, "Une erreur est survenue.");
           RomFontPrint(0x46u, 0x82u, "Appuyez sur le bouton EJECT, retirez");
           RomFontPrint(0x46u, 0xA0u, byte_715C84);
@@ -1333,14 +1358,14 @@ void __cdecl RomFontMessage(int a1)
           RomFontPrint(0x46u, 0xDCu, "de la console pour de plus amples");
           RomFontPrint(0x46u, 0xFAu, "informations.");
           break;
-        case 5u:
+        case 5:
           RomFontPrint(0x46u, 0x78u, "Se ha producido un error.");
           RomFontPrint(0x46u, 0x96u, byte_715BCC);
           RomFontPrint(0x46u, 0xB4u, "apaga la consola. Consulta el manual de");
           RomFontPrint(0x46u, 0xD2u, "instrucciones de la consola Wii para");
           RomFontPrint(0x46u, 0xF0u, byte_715B50);
           break;
-        case 8u:
+        case 8:
           RomFontPrint(0x3Cu, 0x78u, "Si ?verificato un errore.");
           RomFontPrint(0x3Cu, 0x96u, "Premi il pulsante EJECT, estrai il disco");
           RomFontPrint(0x3Cu, 0xB4u, "di gioco e spegni la console. Per maggiori");
@@ -1355,29 +1380,29 @@ void __cdecl RomFontMessage(int a1)
     case 4:
       switch ( pSys->language_8 )
       {
-        case 0u:
+        case 0:
           RomFontPrint(0x64u, 0xA0u, byte_71597C);
           RomFontPrint(0x64u, 0xBEu, byte_71596C);
           break;
-        case 1u:
-        case 2u:
-        case 9u:
+        case 1:
+        case 2:
+        case 9:
           RomFontPrint(0x64u, 0xA0u, "Please insert the resident evil 4");
           RomFontPrint(0x64u, 0xBEu, "Wii edition Game Disc.");
           break;
-        case 3u:
+        case 3:
           RomFontPrint(0x5Au, 0xA0u, "Bitte legen Sie die resident evil 4");
           RomFontPrint(0x5Au, 0xBEu, "Wii edition Disc ein.");
           break;
-        case 4u:
+        case 4:
           RomFontPrint(0x64u, 0xA0u, byte_7158FC);
           RomFontPrint(0x64u, 0xBEu, "de resident evil 4 Wii edition.");
           break;
-        case 5u:
+        case 5:
           RomFontPrint(0x5Au, 0xA0u, "Coloca el disco de resident evil 4");
           RomFontPrint(0x5Au, 0xBEu, "Wii edition.");
           break;
-        case 8u:
+        case 8:
           RomFontPrint(0x82u, 0xA0u, "Inserisci il disco di gioco di");
           RomFontPrint(0x82u, 0xBEu, "resident evil 4 Wii edition.");
           break;
@@ -1388,33 +1413,33 @@ void __cdecl RomFontMessage(int a1)
     case 5:
       switch ( pSys->language_8 )
       {
-        case 0u:
+        case 0:
           RomFontPrint(0x3Cu, 0xA0u, byte_7157EC);
           RomFontPrint(0x3Cu, 0xBEu, byte_7157CC);
           break;
-        case 1u:
-        case 2u:
-        case 9u:
+        case 1:
+        case 2:
+        case 9:
           RomFontPrint(0x46u, 0x96u, "The Game Disc could not be read.");
           RomFontPrint(0x46u, 0xB4u, "Please read the Wii operations manual");
           RomFontPrint(0x46u, 0xD2u, "for more information.");
           break;
-        case 3u:
+        case 3:
           RomFontPrint(0x50u, 0x96u, "Diese Disc kann nicht gelesen werden.");
           RomFontPrint(0x50u, 0xB4u, "Bitte lies die Wii-Bedienungsanleitung,");
           RomFontPrint(0x50u, 0xD2u, "um weitere Informationen zu erhalten.");
           break;
-        case 4u:
+        case 4:
           RomFontPrint(0x64u, 0x96u, "Impossible de lire le disque.");
           RomFontPrint(0x64u, 0xB4u, byte_7156F4);
           RomFontPrint(0x64u, 0xD2u, byte_7156C8);
           break;
-        case 5u:
+        case 5:
           RomFontPrint(0x3Cu, 0x96u, "No se puede leer el disco. Consulta");
           RomFontPrint(0x3Cu, 0xB4u, "el manual de instrucciones de la");
           RomFontPrint(0x3Cu, 0xD2u, byte_715640);
           break;
-        case 8u:
+        case 8:
           RomFontPrint(0x50u, 0x96u, "Impossibile leggere il disco.");
           RomFontPrint(0x50u, 0xB4u, "Per maggiori informazioni, consulta il");
           RomFontPrint(0x50u, 0xD2u, "manuale di istruzioni della console Wii.");
@@ -1427,30 +1452,15 @@ void __cdecl RomFontMessage(int a1)
       return;
   }
 }
-// 715640: using guessed type _BYTE byte_715640[52];
-// 7156C8: using guessed type _BYTE byte_7156C8[44];
-// 7156F4: using guessed type _BYTE byte_7156F4[36];
-// 7157CC: using guessed type _BYTE byte_7157CC[32];
-// 7157EC: using guessed type _BYTE byte_7157EC[28];
-// 7158FC: using guessed type _BYTE byte_7158FC[40];
-// 71596C: using guessed type _BYTE byte_71596C[16];
-// 71597C: using guessed type _BYTE byte_71597C[60];
-// 715B50: using guessed type _BYTE byte_715B50[32];
-// 715BCC: using guessed type _BYTE byte_715BCC[48];
-// 715C54: using guessed type _BYTE byte_715C54[48];
-// 715C84: using guessed type _BYTE byte_715C84[52];
-// 715DF8: using guessed type _BYTE byte_715DF8[36];
-// 715E1C: using guessed type _BYTE byte_715E1C[40];
-// 715E44: using guessed type _BYTE byte_715E44[24];
-// 715E5C: using guessed type _BYTE mes_ptr[16];
 
 //======================================================================
 // cDvd::GetDiscNo
 // FO: 0x001AA080 | RVA: 0x001AAC80 | VA: 0x005AAC80 | address: VERIFIED
 // 1.1.0 FO: 0x001AA1B0 | RVA: 0x001AADB0 | VA: 0x005AADB0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-uint32_t __thiscall cDvd::GetDiscNo(cDvd *this)
+uint32_t cDvd::GetDiscNo(cDvd *this)
 {
   return 0;
 }
@@ -1461,20 +1471,20 @@ uint32_t __thiscall cDvd::GetDiscNo(cDvd *this)
 // 1.1.0 FO: 0x001AA1C0 | RVA: 0x001AADC0 | VA: 0x005AADC0 | code: same
 // called by: systemStartInit
 //======================================================================
-void __cdecl RomFontSetting()
+void RomFontSetting()
 {
   pG->ptr_romFont_10 = (void *)RFONT_ADDR;
   OSInitFont_nullsub();
 }
-// 865C88: using guessed type int RFONT_ADDR;
 
 //======================================================================
 // cDvd::FindFirst
 // FO: 0x001AA0C0 | RVA: 0x001AACC0 | VA: 0x005AACC0 | address: VERIFIED
 // 1.1.0 FO: 0x001AA1F0 | RVA: 0x001AADF0 | VA: 0x005AADF0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-bool __thiscall cDvd::FindFirst(cDvd *this, char *path, struct DVDFindFile *finddata)
+bool cDvd::FindFirst(cDvd *this, char *path, struct DVDFindFile *finddata)
 {
   if ( !FirstFindFile(path, (OSFindFile *)finddata) )
     return 0;
@@ -1491,8 +1501,9 @@ bool __thiscall cDvd::FindFirst(cDvd *this, char *path, struct DVDFindFile *find
 // FO: 0x001AA110 | RVA: 0x001AAD10 | VA: 0x005AAD10 | address: VERIFIED
 // 1.1.0 FO: 0x001AA240 | RVA: 0x001AAE40 | VA: 0x005AAE40 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-bool __thiscall cDvd::FindNext(cDvd *this, struct DVDFindFile *finddata)
+bool cDvd::FindNext(cDvd *this, struct DVDFindFile *finddata)
 {
   if ( NextFindFile((int)finddata, (int)finddata + 0x14) )
     return 1;
@@ -1508,7 +1519,7 @@ bool __thiscall cDvd::FindNext(cDvd *this, struct DVDFindFile *finddata)
 //======================================================================
 char DvdQueueIsEmpty()
 {
-  cDvdQueue *queues; // eax
+  cDvdQueue *queues;
 
   queues = Dvd.queues;
   while ( (queues->m_be_flag_0 & 1) == 0 )
@@ -1524,30 +1535,31 @@ char DvdQueueIsEmpty()
 // FO: 0x001AA190 | RVA: 0x001AAD90 | VA: 0x005AAD90 | address: VERIFIED
 // 1.1.0 FO: 0x001AA2C0 | RVA: 0x001AAEC0 | VA: 0x005AAEC0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cDvdQueue::readInit(cDvdQueue *this)
+void cDvdQueue::readInit(cDvdQueue *this)
 {
-  int m_FileId_4C; // eax
-  uint8_t m_NestDepth_AD; // al
-  uint32_t m_Offset_7C; // ecx
-  int v5; // eax
-  int v6; // ecx
-  uint32_t m_FileSize_6C; // ebx
-  uint8_t *i; // eax
-  uint32_t CurrentHeap; // edi
-  void *v10; // ebx
-  bool v11; // zf
-  int v12; // ecx
-  uint32_t size_4; // edx
-  uint8_t *j; // eax
-  uint32_t m_AstartAddr_5C; // edx
+  int FileId;
+  uint8_t NestDepth;
+  uint32_t Offset;
+  int NestDepth2;
+  int v6;
+  uint32_t FileSize;
+  uint8_t *i;
+  uint32_t CurrentHeap;
+  void *memAllocRet;
+  bool flag;
+  int v12;
+  uint32_t size;
+  uint8_t *j;
+  uint32_t AstartAddr;
 
   switch ( this->m_Rno1_5 )
   {
     case 0:
       bzero(header_buff, 0x800u);
-      m_FileId_4C = this->m_FileId_4C;
-      if ( m_FileId_4C != 0xFFFFFFFF && DVDFastOpen(m_FileId_4C, &this->m_Info_8) )
+      FileId = this->m_FileId_4C;
+      if ( FileId != 0xFFFFFFFF && DVDFastOpen(FileId, &this->m_Info_8) )
       {
         if ( !this->m_FileSize_6C )
           this->m_FileSize_6C = this->m_Info_8.length_34;
@@ -1556,7 +1568,7 @@ void __thiscall cDvdQueue::readInit(cDvdQueue *this)
         this->m_Rno1_5 = 1;
         goto LABEL_8;
       }
-      *(_WORD *)&this->m_Rno0_4 = 3;
+      *(uint16_t *)&this->m_Rno0_4 = 3;
       this->m_be_flag_0 |= 0x200000u;
       this->m_ResultCode_AF = 0xFF;
       StartErrorHandling();
@@ -1575,15 +1587,15 @@ LABEL_8:
         goto LABEL_11;
       }
       this->m_be_flag_0 |= 0x20u;
-      m_NestDepth_AD = this->m_NestDepth_AD;
-      if ( m_NestDepth_AD )
-        m_Offset_7C = *(_DWORD *)(dword_8526FC[m_NestDepth_AD] + 0xC);
+      NestDepth = this->m_NestDepth_AD;
+      if ( NestDepth )
+        Offset = *(uint32_t *)(dword_8526FC[NestDepth] + 0xC);
       else
-        m_Offset_7C = this->m_Offset_7C;
-      this->m_BaseOffset_80[m_NestDepth_AD] = m_Offset_7C;
-      v5 = this->m_NestDepth_AD;
+        Offset = this->m_Offset_7C;
+      this->m_BaseOffset_80[NestDepth] = Offset;
+      NestDepth2 = this->m_NestDepth_AD;
       this->m_DivReadSize_78 = 0x400;
-      cDvdQueue::fileReadAsync(this, header_buff[v5], 0x400u, this->m_BaseOffset_80[v5]);
+      cDvdQueue::fileReadAsync(this, header_buff[NestDepth2], 0x400u, this->m_BaseOffset_80[NestDepth2]);
       this->m_Rno1_5 = 2;
       break;
     case 2:
@@ -1592,7 +1604,7 @@ LABEL_8:
         this->m_be_flag_0 &= ~0x20u;
         if ( (this->m_be_flag_0 & 0x100000) != 0 )
         {
-          *(_WORD *)&this->m_Rno0_4 = 3;
+          *(uint16_t *)&this->m_Rno0_4 = 3;
         }
         else
         {
@@ -1607,18 +1619,18 @@ LABEL_11:
     case 3:
       if ( (this->m_be_flag_0 & 0x80000000) == 0 )
       {
-        m_FileSize_6C = this->m_FileSize_6C;
+        FileSize = this->m_FileSize_6C;
         pFilehead[this->m_NestDepth_AD]->id_0 = 0;
       }
       else
       {
-        v6 = *(_DWORD *)&header_buff[0][0x20];
-        m_FileSize_6C = 0;
+        v6 = *(uint32_t *)&header_buff[0][0x20];
+        FileSize = 0;
         for ( i = &header_buff[0][0x20]; v6 != 0xFFFFFFFF; i += 0x20 )
         {
           if ( !v6 )
-            m_FileSize_6C += (*((_DWORD *)i + 1) + 0x1F) & 0xFFFFFFE0;
-          v6 = *((_DWORD *)i + 8);
+            FileSize += (*((uint32_t *)i + 1) + 0x1F) & 0xFFFFFFE0;
+          v6 = *((uint32_t *)i + 8);
         }
       }
       if ( (this->m_be_flag_0 & 2) != 0 )
@@ -1626,11 +1638,11 @@ LABEL_11:
         CurrentHeap = MemGetCurrentHeap();
         if ( this->m_HeapNo_AE != CurrentHeap )
           MemSetCurrentHeap(this->m_HeapNo_AE);
-        v10 = mem_alloc((m_FileSize_6C + 0x1F) & 0xFFFFFFE0, 0, 0, 1, 0xDu);
+        memAllocRet = mem_alloc((FileSize + 0x1F) & 0xFFFFFFE0, 0, 0, 1, 0xDu);
         MemSetCurrentHeap(CurrentHeap);
-        if ( v10 )
+        if ( memAllocRet )
         {
-          this->m_MstartAddr_58 = (uint32_t)v10;
+          this->m_MstartAddr_58 = (uint32_t)memAllocRet;
           this->m_Rno1_5 = 0xA;
           return;
         }
@@ -1641,37 +1653,37 @@ LABEL_11:
           MemSetCurrentDbgHeap(this->m_HeapNo_AE);
         MemSetCurrentDbgHeap(this->m_HeapNo_AE);
       }
-      *(_WORD *)&this->m_Rno0_4 = 3;
+      *(uint16_t *)&this->m_Rno0_4 = 3;
       this->m_be_flag_0 |= 0x200000u;
       this->m_ResultCode_AF = 0xFD;
       break;
     case 0xA:
-      v11 = this->m_NestDepth_AD == 0;
-      *(_WORD *)&this->m_Rno0_4 = 1;
-      if ( v11 )
+      flag = this->m_NestDepth_AD == 0;
+      *(uint16_t *)&this->m_Rno0_4 = 1;
+      if ( flag )
       {
         if ( (this->m_be_flag_0 & 0x10) != 0 )
         {
           if ( (this->m_be_flag_0 & 0x80000000) == 0 )
           {
-            size_4 = pFilehead[this->m_NestDepth_AD]->size_4;
+            size = pFilehead[this->m_NestDepth_AD]->size_4;
           }
           else
           {
-            v12 = *(_DWORD *)&header_buff[0][0x20];
-            size_4 = 0;
+            v12 = *(uint32_t *)&header_buff[0][0x20];
+            size = 0;
             for ( j = &header_buff[0][0x20]; v12 != 0xFFFFFFFF; j += 0x20 )
             {
               if ( !v12 )
-                size_4 += (*((_DWORD *)j + 1) + 0x1F) & 0xFFFFFFE0;
-              v12 = *((_DWORD *)j + 8);
+                size += (*((uint32_t *)j + 1) + 0x1F) & 0xFFFFFFE0;
+              v12 = *((uint32_t *)j + 8);
             }
           }
-          this->m_MstartAddr_58 += 0xFFFFFFE0 * ((size_4 + 0x1F) >> 5);
+          this->m_MstartAddr_58 += 0xFFFFFFE0 * ((size + 0x1F) >> 5);
         }
-        m_AstartAddr_5C = this->m_AstartAddr_5C;
+        AstartAddr = this->m_AstartAddr_5C;
         this->m_MramAddr_60 = this->m_MstartAddr_58;
-        this->m_AramAddr_64 = m_AstartAddr_5C;
+        this->m_AramAddr_64 = AstartAddr;
       }
       if ( (this->m_be_flag_0 & 0x80000000) != 0 )
         ++pFilehead[this->m_NestDepth_AD];
@@ -1680,43 +1692,42 @@ LABEL_11:
       return;
   }
 }
-// 821F: using guessed type int j_j_j_StartErrorHandling(void);
-// 8526FC: using guessed type int dword_8526FC[];
 
 //======================================================================
 // cDvdQueue::readMain
 // FO: 0x001AA5E0 | RVA: 0x001AB1E0 | VA: 0x005AB1E0 | address: VERIFIED
 // 1.1.0 FO: 0x001AA710 | RVA: 0x001AB310 | VA: 0x005AB310 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cDvdQueue::readMain(cDvdQueue *this)
+void cDvdQueue::readMain(cDvdQueue *this)
 {
-  FILE_HEAD **v2; // edi
-  FILE_HEAD *v3; // ecx
-  unsigned int id_0; // eax
-  unsigned int v5; // eax
-  int v6; // eax
-  uint32_t aram_base_addr_914; // edx
-  uint32_t blk_10; // ebx
-  int v9; // eax
-  uint32_t mram_base_addr_910; // eax
-  FILE_HEAD *v11; // ecx
-  int v12; // eax
-  uint32_t addr_8; // ecx
-  uint8_t v14; // al
-  uint8_t m_NestDepth_AD; // al
-  uint32_t m_TransAddr_68; // ecx
-  signed int m_LeftSize_74; // eax
-  uint32_t v18; // edx
-  uint32_t m_DivReadSize_78; // ecx
-  uint32_t v20; // eax
-  uint32_t v21; // edx
-  int v22; // ecx
-  FILE_HEAD *v23; // eax
-  uint32_t v24; // ecx
-  uint16_t *v25; // eax
-  uint32_t m_Offset_7C; // [esp-8h] [ebp-10h]
-  uint32_t v27; // [esp-8h] [ebp-10h]
+  FILE_HEAD **v2;
+  FILE_HEAD *fileHead;
+  uint32_t id2;
+  uint32_t v5;
+  int v6;
+  uint32_t aram_base_addr;
+  uint32_t blk;
+  int sndEmDataReadCheckRet;
+  uint32_t mram_base_addr;
+  FILE_HEAD *fileHead2;
+  int sndBgmDataReadCheckRet;
+  uint32_t addr;
+  uint8_t NestDepth;
+  uint8_t NestDepth2;
+  uint32_t TransAddr;
+  int LeftSize;
+  uint32_t TransAddr2;
+  uint32_t DivReadSize;
+  uint32_t id3;
+  uint32_t DivReadSize2;
+  int LeftSize2;
+  FILE_HEAD *fileHead3;
+  uint32_t id4;
+  uint16_t *p_FileIdx;
+  uint32_t Offset;
+  uint32_t Offset2;
 
   v2 = &pFilehead[this->m_NestDepth_AD];
   if ( GIsLock() )
@@ -1724,101 +1735,101 @@ void __thiscall cDvdQueue::readMain(cDvdQueue *this)
   switch ( this->m_Rno1_5 )
   {
     case 0:
-      v3 = *v2;
-      id_0 = (*v2)->id_0;
-      if ( id_0 > 3 )
+      fileHead = *v2;
+      id2 = (*v2)->id_0;
+      if ( id2 > 3 )
       {
-        switch ( id_0 )
+        switch ( id2 )
         {
-          case 4u:
-            m_NestDepth_AD = this->m_NestDepth_AD;
-            if ( m_NestDepth_AD == 1 )
+          case 4:
+            NestDepth2 = this->m_NestDepth_AD;
+            if ( NestDepth2 == 1 )
             {
               OSReport(aDvd);
               ++*v2;
             }
             else
             {
-              this->m_NestDepth_AD = m_NestDepth_AD + 1;
-              *(_WORD *)&this->m_Rno0_4 = 0x100;
+              this->m_NestDepth_AD = NestDepth2 + 1;
+              *(uint16_t *)&this->m_Rno0_4 = 0x100;
             }
             break;
           case 0xFFFFFFFE:
-            *v2 = v3 + 1;
+            *v2 = fileHead + 1;
             break;
           case 0xFFFFFFFF:
-            v14 = this->m_NestDepth_AD;
-            if ( v14 )
+            NestDepth = this->m_NestDepth_AD;
+            if ( NestDepth )
             {
-              this->m_NestDepth_AD = v14 - 1;
-              ++v2[0xFFFFFFFF];
+              this->m_NestDepth_AD = NestDepth - 1;
+              ++v2[-1];
             }
             else
             {
               this->m_be_flag_0 |= 0x4000000u;
 LABEL_40:
-              *(_WORD *)&this->m_Rno0_4 = 3;
+              *(uint16_t *)&this->m_Rno0_4 = 3;
             }
             break;
         }
         return;
       }
-      if ( id_0 == 3 || !id_0 )
+      if ( id2 == 3 || !id2 )
       {
-        this->m_LeftSize_74 = v3->size_4;
-        addr_8 = (*v2)->addr_8;
-        if ( !addr_8 )
+        this->m_LeftSize_74 = fileHead->size_4;
+        addr = (*v2)->addr_8;
+        if ( !addr )
         {
           if ( (*v2)->id_0 )
           {
             this->m_TransAddr_68 = this->m_AramAddr_64;
             goto LABEL_34;
           }
-          addr_8 = this->m_MramAddr_60;
+          addr = this->m_MramAddr_60;
         }
-        this->m_TransAddr_68 = addr_8;
+        this->m_TransAddr_68 = addr;
 LABEL_34:
         this->m_StartAddr[this->m_NestDepth_AD][this->m_FileIdx_2FA[this->m_NestDepth_AD]] = this->m_TransAddr_68;
         goto LABEL_18;
       }
-      v5 = id_0 - 1;
+      v5 = id2 - 1;
       if ( !v5 )
       {
-        blk_10 = v3->blk_10;
-        switch ( blk_10 )
+        blk = fileHead->blk_10;
+        switch ( blk )
         {
-          case 3u:
-            v12 = SndBgmDataReadCheck(v3->snd_id_14);
-            if ( v12 == 0xFFFFFFFF )
+          case 3:
+            sndBgmDataReadCheckRet = SndBgmDataReadCheck(fileHead->snd_id_14);
+            if ( sndBgmDataReadCheckRet == 0xFFFFFFFF )
               goto LABEL_26;
-            (*v2)->padd_18[0] = v12;
-            (*v2)[1].padd_18[0] = v12;
-            blk_10 += v12;
+            (*v2)->padd_18[0] = sndBgmDataReadCheckRet;
+            (*v2)[1].padd_18[0] = sndBgmDataReadCheckRet;
+            blk += sndBgmDataReadCheckRet;
             Snd.mram_base_addr_bgm_70 += 0xFFFFFFE0 * (((*v2)->size_4 + 0x1F) >> 5);
-            SndMem.Mram.MramAddr[blk_10] = Snd.mram_base_addr_bgm_70;
+            SndMem.Mram.MramAddr[blk] = Snd.mram_base_addr_bgm_70;
             goto LABEL_28;
-          case 5u:
-          case 6u:
+          case 5:
+          case 6:
             goto LABEL_24;
-          case 8u:
-            v9 = SndEmDataReadCheck(v3->snd_id_14);
-            if ( v9 == 0xFFFFFFFF )
+          case 8:
+            sndEmDataReadCheckRet = SndEmDataReadCheck(fileHead->snd_id_14);
+            if ( sndEmDataReadCheckRet == 0xFFFFFFFF )
             {
 LABEL_26:
               *v2 += 2;
               return;
             }
-            (*v2)->padd_18[0] = v9;
-            (*v2)[1].padd_18[0] = v9;
-            blk_10 += v9;
+            (*v2)->padd_18[0] = sndEmDataReadCheckRet;
+            (*v2)[1].padd_18[0] = sndEmDataReadCheckRet;
+            blk += sndEmDataReadCheckRet;
 LABEL_24:
-            mram_base_addr_910 = Snd.mram_base_addr_910;
-            v11 = *v2;
-            SndMem.Mram.MramAddr[blk_10] = Snd.mram_base_addr_910;
-            Snd.mram_base_addr_910 = ((v11->size_4 + 0x1F) & 0xFFFFFFE0) + mram_base_addr_910;
+            mram_base_addr = Snd.mram_base_addr_910;
+            fileHead2 = *v2;
+            SndMem.Mram.MramAddr[blk] = Snd.mram_base_addr_910;
+            Snd.mram_base_addr_910 = ((fileHead2->size_4 + 0x1F) & 0xFFFFFFE0) + mram_base_addr;
 LABEL_28:
-            this->m_TransAddr_68 = SndMem.Mram.MramAddr[blk_10];
-            Snd.iss_blk_state_C[0] &= ~(1 << blk_10);
+            this->m_TransAddr_68 = SndMem.Mram.MramAddr[blk];
+            Snd.iss_blk_state_C[0] &= ~(1 << blk);
             break;
           default:
             goto LABEL_28;
@@ -1827,7 +1838,7 @@ LABEL_28:
       }
       if ( v5 == 1 )
       {
-        v6 = v3->blk_10;
+        v6 = fileHead->blk_10;
         switch ( v6 )
         {
           case 0:
@@ -1840,8 +1851,8 @@ LABEL_28:
             SndMem.Aram.WepSeAaddr = NGC_ARAM_ADDR + 0x174100;
             break;
           case 3:
-            v6 = v3->padd_18[0] + 3;
-            Snd.aram_base_addr_bgm_74 += 0xFFFFFFE0 * ((v3->size_4 + 0x1F) >> 5);
+            v6 = fileHead->padd_18[0] + 3;
+            Snd.aram_base_addr_bgm_74 += 0xFFFFFFE0 * ((fileHead->size_4 + 0x1F) >> 5);
             SndMem.Aram.AramAddr[v6] = Snd.aram_base_addr_bgm_74;
             break;
           case 5:
@@ -1851,11 +1862,11 @@ LABEL_28:
             SndMem.Aram.DoorSeAaddr = NGC_ARAM_ADDR + 0x1B4100;
             break;
           case 8:
-            v6 = v3->padd_18[0] + 8;
+            v6 = fileHead->padd_18[0] + 8;
 LABEL_10:
-            aram_base_addr_914 = Snd.aram_base_addr_914;
+            aram_base_addr = Snd.aram_base_addr_914;
             SndMem.Aram.AramAddr[v6] = Snd.aram_base_addr_914;
-            Snd.aram_base_addr_914 = ((v3->size_4 + 0x1F) & 0xFFFFFFE0) + aram_base_addr_914;
+            Snd.aram_base_addr_914 = ((fileHead->size_4 + 0x1F) & 0xFFFFFFE0) + aram_base_addr;
             break;
           default:
             break;
@@ -1870,22 +1881,22 @@ LABEL_18:
       return;
     case 1:
       this->m_be_flag_0 |= 0x20u;
-      m_TransAddr_68 = this->m_TransAddr_68;
-      m_LeftSize_74 = this->m_LeftSize_74;
-      if ( (m_TransAddr_68 & 0x1F) != 0 )
+      TransAddr = this->m_TransAddr_68;
+      LeftSize = this->m_LeftSize_74;
+      if ( (TransAddr & 0x1F) != 0 )
       {
-        if ( m_LeftSize_74 > 0x20000 )
-          m_LeftSize_74 = 0x20000;
-        m_Offset_7C = this->m_Offset_7C;
-        this->m_DivReadSize_78 = m_LeftSize_74;
-        cDvdQueue::fileReadAsync(this, (void *)DVDREAD_ADDR, m_LeftSize_74, m_Offset_7C);
+        if ( LeftSize > 0x20000 )
+          LeftSize = 0x20000;
+        Offset = this->m_Offset_7C;
+        this->m_DivReadSize_78 = LeftSize;
+        cDvdQueue::fileReadAsync(this, (void *)DVDREAD_ADDR, LeftSize, Offset);
         this->m_Rno1_5 = 2;
       }
       else
       {
-        v27 = this->m_Offset_7C;
-        this->m_DivReadSize_78 = m_LeftSize_74;
-        cDvdQueue::fileReadAsync(this, (void *)m_TransAddr_68, m_LeftSize_74, v27);
+        Offset2 = this->m_Offset_7C;
+        this->m_DivReadSize_78 = LeftSize;
+        cDvdQueue::fileReadAsync(this, (void *)TransAddr, LeftSize, Offset2);
         this->m_Rno1_5 = 2;
       }
       return;
@@ -1901,26 +1912,26 @@ LABEL_18:
       }
       else
       {
-        v18 = this->m_TransAddr_68;
-        m_DivReadSize_78 = this->m_DivReadSize_78;
-        v20 = (*v2)->id_0;
-        if ( (v18 & 0x1F) != 0 )
+        TransAddr2 = this->m_TransAddr_68;
+        DivReadSize = this->m_DivReadSize_78;
+        id3 = (*v2)->id_0;
+        if ( (TransAddr2 & 0x1F) != 0 )
         {
-          trans_proc_tbl_1311[v20](this, DVDREAD_ADDR, v18, this->m_DivReadSize_78);
+          trans_proc_tbl_1311[id3](this, DVDREAD_ADDR, TransAddr2, this->m_DivReadSize_78);
           this->m_Rno1_5 = 3;
           this->m_be_flag_0 &= ~0x20u;
         }
         else
         {
-          switch ( v20 )
+          switch ( id3 )
           {
-            case 0u:
-            case 1u:
-              this->m_MramReadSize_2F0 += m_DivReadSize_78;
+            case 0:
+            case 1:
+              this->m_MramReadSize_2F0 += DivReadSize;
               break;
-            case 2u:
-            case 3u:
-              this->m_AramReadSize_2F4 += (m_DivReadSize_78 + 0x1F) & 0xFFFFFFE0;
+            case 2:
+            case 3:
+              this->m_AramReadSize_2F4 += (DivReadSize + 0x1F) & 0xFFFFFFE0;
               break;
             default:
               break;
@@ -1934,47 +1945,47 @@ LABEL_18:
     case 3:
       if ( (this->m_be_flag_0 & 0x1000000) == 0 )
       {
-        v21 = this->m_DivReadSize_78;
-        this->m_LeftSize_74 -= v21;
-        v22 = this->m_LeftSize_74;
-        this->m_Offset_7C += v21;
-        this->m_TransAddr_68 += v21;
-        if ( v22 > 0 )
+        DivReadSize2 = this->m_DivReadSize_78;
+        this->m_LeftSize_74 -= DivReadSize2;
+        LeftSize2 = this->m_LeftSize_74;
+        this->m_Offset_7C += DivReadSize2;
+        this->m_TransAddr_68 += DivReadSize2;
+        if ( LeftSize2 > 0 )
         {
 LABEL_19:
           this->m_Rno1_5 = 1;
         }
         else
         {
-          v23 = *v2;
-          v24 = (*v2)->id_0;
-          switch ( v24 )
+          fileHead3 = *v2;
+          id4 = (*v2)->id_0;
+          switch ( id4 )
           {
-            case 0u:
-            case 3u:
-              if ( !v23->addr_8 )
+            case 0:
+            case 3:
+              if ( !fileHead3->addr_8 )
               {
-                if ( v24 )
-                  this->m_AramAddr_64 += (v23->size_4 + 0x1F) & 0xFFFFFFE0;
+                if ( id4 )
+                  this->m_AramAddr_64 += (fileHead3->size_4 + 0x1F) & 0xFFFFFFE0;
                 else
-                  this->m_MramAddr_60 += (v23->size_4 + 0x1F) & 0xFFFFFFE0;
+                  this->m_MramAddr_60 += (fileHead3->size_4 + 0x1F) & 0xFFFFFFE0;
               }
               this->m_ReadSize[this->m_NestDepth_AD][this->m_FileIdx_2FA[this->m_NestDepth_AD]] = (*v2)->size_4;
               break;
-            case 1u:
-              SndBlkInit(this->m_Name_B0, v23->blk_10, v23->snd_id_14, v23->padd_18[0]);
+            case 1:
+              SndBlkInit(this->m_Name_B0, fileHead3->blk_10, fileHead3->snd_id_14, fileHead3->padd_18[0]);
               break;
-            case 2u:
-              if ( v23->blk_10 == 3 )
-                SndBlkInit(this->m_Name_B0, 3u, v23->snd_id_14, v23->padd_18[0]);
+            case 2:
+              if ( fileHead3->blk_10 == 3 )
+                SndBlkInit(this->m_Name_B0, 3u, fileHead3->snd_id_14, fileHead3->padd_18[0]);
               break;
             default:
               break;
           }
           ++*v2;
-          v25 = &this->m_FileIdx_2FA[this->m_NestDepth_AD];
+          p_FileIdx = &this->m_FileIdx_2FA[this->m_NestDepth_AD];
           this->m_Rno1_5 = 0;
-          ++*v25;
+          ++*p_FileIdx;
         }
       }
       return;
@@ -1982,16 +1993,15 @@ LABEL_19:
       return;
   }
 }
-// 7FD34C: using guessed type void (__thiscall *trans_proc_tbl_1311[4])(cDvdQueue *this, uint32_t src, uint32_t dst, uint32_t size);
-// 865C68: using guessed type int NGC_ARAM_ADDR;
 
 //======================================================================
 // cDvdQueue::readExit
 // FO: 0x001AABF0 | RVA: 0x001AB7F0 | VA: 0x005AB7F0 | address: VERIFIED
 // 1.1.0 FO: 0x001AAD20 | RVA: 0x001AB920 | VA: 0x005AB920 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cDvdQueue::readExit(cDvdQueue *this)
+void cDvdQueue::readExit(cDvdQueue *this)
 {
   if ( this->m_FileId_4C != 0xFFFFFFFF )
     DVDClose(&this->m_Info_8);
@@ -2021,41 +2031,42 @@ void __thiscall cDvdQueue::readExit(cDvdQueue *this)
 // FO: 0x001AAC70 | RVA: 0x001AB870 | VA: 0x005AB870 | address: VERIFIED
 // 1.1.0 FO: 0x001AADA0 | RVA: 0x001AB9A0 | VA: 0x005AB9A0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-bool __thiscall cDvdQueue::Read(cDvdQueue *this)
+bool cDvdQueue::Read(cDvdQueue *this)
 {
-  bool v2; // bl
+  bool flag;
 
-  v2 = (pG->Flags_SYSTEM_0_54 & SYS_SN_PC_READ) != 0;
+  flag = (pG->Flags_SYSTEM_0_54 & SYS_SN_PC_READ) != 0;
   if ( this->m_SN_pc_read_2F8 )
     pG->Flags_SYSTEM_0_54 |= SYS_SN_PC_READ;
   else
     pG->Flags_SYSTEM_0_54 &= ~SYS_SN_PC_READ;
   func_tbl_1322[this->m_Rno0_4](this);
-  if ( v2 )
+  if ( flag )
     pG->Flags_SYSTEM_0_54 |= SYS_SN_PC_READ;
   else
     pG->Flags_SYSTEM_0_54 &= ~SYS_SN_PC_READ;
   return (this->m_be_flag_0 & 0x400000) == 0 && (this->m_be_flag_0 & 1) != 0;
 }
-// 7FD360: using guessed type void (__thiscall *func_tbl_1322[4])(cDvdQueue *this);
 
 //======================================================================
 // cAram::DmaTransReq
 // FO: 0x001AAD00 | RVA: 0x001AB900 | VA: 0x005AB900 | address: VERIFIED
 // 1.1.0 FO: 0x001AAE30 | RVA: 0x001ABA30 | VA: 0x005ABA30 | code: same
 // called by: cDataSwap::SwapIn, cDataSwap::SwapOut, cDataUnit::checkAramToAram, cDataUnit::setLoadToAram, cDataUnit::setLoadToMram
+// call: __thiscall
 //======================================================================
-int __thiscall cAram::DmaTransReq(cAram *this, uint32_t type, uint32_t src, uint32_t dst, uint32_t len, uint8_t mode)
+int cAram::DmaTransReq(cAram *this, uint32_t type, uint32_t src, uint32_t dst, uint32_t len, uint8_t mode)
 {
-  int v7; // edi
-  cAramQueue *i; // eax
-  cAramQueue *v10; // esi
-  cAramQueue *pQueue_list; // ecx
-  cAramQueue *j; // eax
-  void *dst_C; // [esp-10h] [ebp-18h]
-  const void *src_8; // [esp-Ch] [ebp-14h]
-  uint32_t v15; // [esp-8h] [ebp-10h]
+  int v7;
+  cAramQueue *i;
+  cAramQueue *aramQueue;
+  cAramQueue *pQueue_list;
+  cAramQueue *j;
+  void *dst2;
+  const void *src2;
+  uint32_t v15;
 
   v7 = 0;
   for ( i = this->AramQueue; i->be_flag_0; ++i )
@@ -2066,27 +2077,27 @@ int __thiscall cAram::DmaTransReq(cAram *this, uint32_t type, uint32_t src, uint
       return 0xFFFFFFFF;
     }
   }
-  v10 = &this->AramQueue[v7];
-  bzero(v10, 0x18u);
-  v10->be_flag_0 |= 1u;
+  aramQueue = &this->AramQueue[v7];
+  bzero(aramQueue, 0x18u);
+  aramQueue->be_flag_0 |= 1u;
   this->AramQueue[v7].type_4 = type;
   this->AramQueue[v7].src_8 = src;
   this->AramQueue[v7].dst_C = dst;
   this->AramQueue[v7].len_10 = len;
   if ( mode )
   {
-    this->pCur_queue = v10;
+    this->pCur_queue = aramQueue;
     v15 = (this->AramQueue[v7].len_10 + 0x1F) & 0xFFFFFFE0;
-    src_8 = (const void *)this->AramQueue[v7].src_8;
-    dst_C = (void *)this->AramQueue[v7].dst_C;
+    src2 = (const void *)this->AramQueue[v7].src_8;
+    dst2 = (void *)this->AramQueue[v7].dst_C;
     this->AramQueue[v7].len_10 = v15;
-    memcpy(dst_C, src_8, v15);
+    memcpy(dst2, src2, v15);
     DCFlushRange();
-    v10->be_flag_0 |= 0x4000000u;
+    aramQueue->be_flag_0 |= 0x4000000u;
     Aram.pCur_queue = 0;
-    while ( (v10->be_flag_0 & 0x4000000) == 0 )
+    while ( (aramQueue->be_flag_0 & 0x4000000) == 0 )
       ;
-    v10->be_flag_0 = 0;
+    aramQueue->be_flag_0 = 0;
     return v7;
   }
   else
@@ -2096,13 +2107,13 @@ int __thiscall cAram::DmaTransReq(cAram *this, uint32_t type, uint32_t src, uint
     {
       for ( j = pQueue_list->next_14; j; j = j->next_14 )
         pQueue_list = j;
-      pQueue_list->next_14 = v10;
+      pQueue_list->next_14 = aramQueue;
       this->AramQueue[v7].next_14 = 0;
       return v7;
     }
     else
     {
-      this->pQueue_list = v10;
+      this->pQueue_list = aramQueue;
       this->AramQueue[v7].next_14 = 0;
       return v7;
     }
@@ -2114,10 +2125,11 @@ int __thiscall cAram::DmaTransReq(cAram *this, uint32_t type, uint32_t src, uint
 // FO: 0x001AAE40 | RVA: 0x001ABA40 | VA: 0x005ABA40 | address: VERIFIED
 // 1.1.0 FO: 0x001AAF70 | RVA: 0x001ABB70 | VA: 0x005ABB70 | code: same
 // called by: systemStartInit
+// call: __thiscall
 //======================================================================
-void __thiscall cDvd::Init(cDvd *this)
+void cDvd::Init(cDvd *this)
 {
-  unsigned int i; // esi
+  uint32_t i;
 
   for ( i = 0; i < 0x156; ++i )
     FileTbl[i].dvdEntryNum = DVDConvertPathToEntrynum(FileTbl[i].path);
@@ -2131,40 +2143,41 @@ void __thiscall cDvd::Init(cDvd *this)
 // FO: 0x001AAEB0 | RVA: 0x001ABAB0 | VA: 0x005ABAB0 | address: VERIFIED
 // 1.1.0 FO: 0x001AAFE0 | RVA: 0x001ABBE0 | VA: 0x005ABBE0 | code: same
 // called by: MessageDisplay::move, cDataUnit::setClear
+// call: __thiscall
 //======================================================================
-int __thiscall cDvd::ReadCancel(cDvd *this, int id, uint32_t flag)
+int cDvd::ReadCancel(cDvd *this, int id, uint32_t flag)
 {
-  int v3; // eax
-  uint8_t *i; // edx
-  unsigned int v6; // eax
-  cDvdQueue *v7; // esi
-  cDvdQueue *pQueue_list_8; // eax
+  int v3;
+  uint8_t *i;
+  uint32_t v6;
+  cDvdQueue *dvdQueue;
+  cDvdQueue *pQueue_list;
 
   v3 = 0;
-  for ( i = &this->queues[0].m_Id_53; *i != (_BYTE)id; i += 0x300 )
+  for ( i = &this->queues[0].m_Id_53; *i != (uint8_t)id; i += 0x300 )
   {
     if ( ++v3 >= 0x10 )
       return 0xFFFFFFFE;
   }
   v6 = 0x300 * v3;
-  v7 = &this->queues[v6 / 0x300];
+  dvdQueue = &this->queues[v6 / 0x300];
   if ( (cDvd *)((char *)this + v6) == (cDvd *)0xFFFFFFF4 )
     return (int)&(&this->pQueue_list_8)[v6 / 4] + 2;
-  if ( (v7->m_be_flag_0 & 0x70000) != 0 )
+  if ( (dvdQueue->m_be_flag_0 & 0x70000) != 0 )
   {
-    if ( (HIWORD(v7->m_be_flag_0) & 7) == 1 )
+    if ( (HIWORD(dvdQueue->m_be_flag_0) & 7) == 1 )
     {
       if ( flag == 0x40 )
-        v7->m_be_flag_0 |= 0x20000000u;
+        dvdQueue->m_be_flag_0 |= 0x20000000u;
       this->queues[v6 / 0x300].m_Info_8.cb_0.userData = &this->queues[v6 / 0x300];
       DVDCancelAsync(&this->queues[v6 / 0x300].m_Info_8.cb_0, readcancel_cb);
-      v7->m_Rno0_4 = 2;
+      dvdQueue->m_Rno0_4 = 2;
       return 0;
     }
-    else if ( (HIWORD(v7->m_be_flag_0) & 7) == 2 )
+    else if ( (HIWORD(dvdQueue->m_be_flag_0) & 7) == 2 )
     {
       if ( flag == 0x40 )
-        v7->m_be_flag_0 &= ~1u;
+        dvdQueue->m_be_flag_0 &= ~1u;
       return 0;
     }
     else
@@ -2172,35 +2185,35 @@ int __thiscall cDvd::ReadCancel(cDvd *this, int id, uint32_t flag)
       return 0xFFFFFFFF;
     }
   }
-  else if ( v7 == this->pCur_queue_4 )
+  else if ( dvdQueue == this->pCur_queue_4 )
   {
-    v7->m_be_flag_0 |= 0x100000u;
+    dvdQueue->m_be_flag_0 |= 0x100000u;
     if ( flag == 0x40 )
-      v7->m_be_flag_0 |= 0x20000000u;
+      dvdQueue->m_be_flag_0 |= 0x20000000u;
     this->queues[v6 / 0x300].m_Rno0_4 = 3;
     return 0;
   }
   else
   {
-    pQueue_list_8 = this->pQueue_list_8;
-    if ( v7 == pQueue_list_8 )
+    pQueue_list = this->pQueue_list_8;
+    if ( dvdQueue == pQueue_list )
     {
-      this->pQueue_list_8 = v7->m_Next_54;
+      this->pQueue_list_8 = dvdQueue->m_Next_54;
     }
     else
     {
-      for ( ; pQueue_list_8->m_Next_54 != v7; pQueue_list_8 = pQueue_list_8->m_Next_54 )
+      for ( ; pQueue_list->m_Next_54 != dvdQueue; pQueue_list = pQueue_list->m_Next_54 )
         ;
-      pQueue_list_8->m_Next_54 = v7->m_Next_54;
+      pQueue_list->m_Next_54 = dvdQueue->m_Next_54;
     }
     if ( flag == 0x40 )
     {
-      v7->m_be_flag_0 &= ~1u;
+      dvdQueue->m_be_flag_0 &= ~1u;
     }
     else
     {
-      v7->m_be_flag_0 &= 0xFFF8FFFF;
-      v7->m_be_flag_0 |= 0x30000u;
+      dvdQueue->m_be_flag_0 &= 0xFFF8FFFF;
+      dvdQueue->m_be_flag_0 |= 0x30000u;
     }
     return 0;
   }
@@ -2211,16 +2224,17 @@ int __thiscall cDvd::ReadCancel(cDvd *this, int id, uint32_t flag)
 // FO: 0x001AB010 | RVA: 0x001ABC10 | VA: 0x005ABC10 | address: VERIFIED
 // 1.1.0 FO: 0x001AB140 | RVA: 0x001ABD40 | VA: 0x005ABD40 | code: same
 // called by: cDvd::ReadCheck, cDvd::ReadCheck_0
+// call: __thiscall
 //======================================================================
-int __thiscall cDvd::readCheckMain(cDvd *this, int id, DVD_READINFO *pInfo)
+int cDvd::readCheckMain(cDvd *this, int id, DVD_READINFO *pInfo)
 {
-  int v3; // esi
-  int v4; // eax
-  uint8_t *i; // edx
-  int result; // eax
-  int v7; // eax
-  cDvdQueue *v8; // ebx
-  int m_ResultCode_AF; // esi
+  int v3;
+  int v4;
+  uint8_t *i;
+  int result;
+  int v7;
+  cDvdQueue *dvdQueue;
+  int ResultCode;
 
   v3 = 0;
   if ( id < 0 )
@@ -2230,45 +2244,45 @@ int __thiscall cDvd::readCheckMain(cDvd *this, int id, DVD_READINFO *pInfo)
   else
   {
     v4 = 0;
-    for ( i = &this->queues[0].m_Id_53; *i != (_BYTE)id; i += 0x300 )
+    for ( i = &this->queues[0].m_Id_53; *i != (uint8_t)id; i += 0x300 )
     {
       if ( ++v4 >= 0x10 )
         return 0xFFFFFFFB;
     }
     v7 = v4;
-    v8 = &this->queues[v7];
+    dvdQueue = &this->queues[v7];
     if ( (cDvd *)((char *)this + v7 * 0x300) == (cDvd *)0xFFFFFFF4 )
       return 0xFFFFFFFB;
-    switch ( HIWORD(v8->m_be_flag_0) & 7 )
+    switch ( HIWORD(dvdQueue->m_be_flag_0) & 7 )
     {
       case 0:
       case 1:
         goto LABEL_8;
       case 2:
-        if ( (v8->m_be_flag_0 & 0x800) == 0 )
+        if ( (dvdQueue->m_be_flag_0 & 0x800) == 0 )
           goto LABEL_8;
         if ( pInfo )
         {
           qmemcpy(pInfo, this->queues[v7].m_StartAddr, 0x100u);
           qmemcpy(pInfo->read_size, this->queues[v7].m_ReadSize, 0x108u);
         }
-        v8->m_be_flag_0 &= ~1u;
+        dvdQueue->m_be_flag_0 &= ~1u;
         result = 1;
         break;
       case 3:
-        if ( (v8->m_be_flag_0 & 0x800) == 0 )
+        if ( (dvdQueue->m_be_flag_0 & 0x800) == 0 )
           goto LABEL_8;
-        cDvdQueue::ErrMemFree(v8);
-        v8->m_be_flag_0 &= ~1u;
+        cDvdQueue::ErrMemFree(dvdQueue);
+        dvdQueue->m_be_flag_0 &= ~1u;
         result = 0xFFFFFFFC;
         break;
       case 4:
-        if ( (v8->m_be_flag_0 & 0x800) != 0 )
+        if ( (dvdQueue->m_be_flag_0 & 0x800) != 0 )
         {
-          m_ResultCode_AF = this->queues[v7].m_ResultCode_AF;
-          cDvdQueue::ErrMemFree(v8);
-          v8->m_be_flag_0 &= ~1u;
-          result = m_ResultCode_AF;
+          ResultCode = this->queues[v7].m_ResultCode_AF;
+          cDvdQueue::ErrMemFree(dvdQueue);
+          dvdQueue->m_be_flag_0 &= ~1u;
+          result = ResultCode;
         }
         else
         {
@@ -2288,20 +2302,21 @@ LABEL_8:
 // FO: 0x001AB1A0 | RVA: 0x001ABDA0 | VA: 0x005ABDA0 | address: VERIFIED
 // 1.1.0 FO: 0x001AB2D0 | RVA: 0x001ABED0 | VA: 0x005ABED0 | code: same
 // called by: EventMgr::EvtSndStrPlay, SndStrPlayBlock, cDvd::DiscChange, cDvd::Watcher, cDvd::readProcMain
+// call: __thiscall
 //======================================================================
-bool __thiscall cDvd::ErrCheck(cDvd *this, int disc_new, uint32_t proc)
+bool cDvd::ErrCheck(cDvd *this, int disc_new, uint32_t proc)
 {
-  int v4; // edi
-  int v5; // esi
-  uint32_t v6; // eax
-  GLOBAL_WK *v7; // ecx
-  Flags_SYSTEM_0 Flags_SYSTEM_0_54; // eax
-  uint8_t MasterVol; // [esp+Ch] [ebp-Ch]
-  uint8_t vol; // [esp+10h] [ebp-8h]
-  char v12; // [esp+14h] [ebp-4h]
-  char v13; // [esp+15h] [ebp-3h]
-  char v14; // [esp+16h] [ebp-2h]
-  char v15; // [esp+17h] [ebp-1h]
+  int v4;
+  int v5;
+  uint32_t dVDGetDriveStatusRet;
+  GLOBAL_WK *game;
+  Flags_SYSTEM_0 flagsSystem;
+  uint8_t MasterVol;
+  uint8_t vol;
+  char v12;
+  char v13;
+  char v14;
+  char v15;
 
   v15 = 1;
   v4 = 0;
@@ -2311,51 +2326,51 @@ bool __thiscall cDvd::ErrCheck(cDvd *this, int disc_new, uint32_t proc)
   do
   {
     v5 = 0xFFFFFFFF;
-    v6 = DVDGetDriveStatus();
-    this->dvdDriveStatus_3010 = v6;
-    switch ( v6 )
+    dVDGetDriveStatusRet = DVDGetDriveStatus();
+    this->dvdDriveStatus_3010 = dVDGetDriveStatusRet;
+    switch ( dVDGetDriveStatusRet )
     {
       case 0xFFFFFFFF:
         v5 = 1;
         break;
-      case 0u:
+      case 0:
         if ( this->discChange_3015 )
           this->discChange_3015 = 0;
         v15 = 0;
         break;
-      case 1u:
+      case 1:
         if ( proc )
           v5 = 0;
         else
           v15 = 0;
         break;
-      case 4u:
+      case 4:
         v5 = 3;
         break;
-      case 6u:
+      case 6:
         v5 = 4;
         break;
-      case 7u:
+      case 7:
         v5 = 6;
         break;
-      case 0xBu:
+      case 0xB:
         v5 = 5;
         break;
       default:
         break;
     }
-    v7 = pG;
-    Flags_SYSTEM_0_54 = pG->Flags_SYSTEM_0_54;
-    if ( (Flags_SYSTEM_0_54 & (SYS_CARD_ACCESS|SYS_SOFT_RESET)) != 0 )
+    game = pG;
+    flagsSystem = pG->Flags_SYSTEM_0_54;
+    if ( (flagsSystem & (SYS_CARD_ACCESS|SYS_SOFT_RESET)) != 0 )
       break;
     if ( v5 != 0xFFFFFFFF )
     {
       proc = 1;
       if ( !v4 )
       {
-        if ( (Flags_SYSTEM_0_54 & SYS_SET_BLACK) != 0 )
+        if ( (flagsSystem & SYS_SET_BLACK) != 0 )
           v12 = 1;
-        if ( (Flags_SYSTEM_0_54 & SYS_SCREEN_STOP) != 0 )
+        if ( (flagsSystem & SYS_SCREEN_STOP) != 0 )
           v13 = 1;
         if ( (pSys->flags_CONFIG_0[0] & CFG_WIDE_MODE) != 0 )
           v14 = 1;
@@ -2376,9 +2391,9 @@ bool __thiscall cDvd::ErrCheck(cDvd *this, int disc_new, uint32_t proc)
         GXCopyDisp(pCurrent_buff, 1);
         v4 = 1;
         SetResetCallback(1);
-        v7 = pG;
+        game = pG;
       }
-      v7->Flags_SYSTEM_0_54 &= ~SYS_SCREEN_STOP;
+      game->Flags_SYSTEM_0_54 &= ~SYS_SCREEN_STOP;
       Render_before();
       PadRead();
       if ( v5 )
@@ -2427,17 +2442,18 @@ bool __thiscall cDvd::ErrCheck(cDvd *this, int disc_new, uint32_t proc)
 // FO: 0x001AB520 | RVA: 0x001AC120 | VA: 0x005AC120 | address: VERIFIED
 // 1.1.0 FO: 0x001AB650 | RVA: 0x001AC250 | VA: 0x005AC250 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-bool __thiscall cDvd::DiscChange(cDvd *this, uint32_t disc_no)
+bool cDvd::DiscChange(cDvd *this, uint32_t disc_no)
 {
-  int v3; // eax
-  char v5[4]; // [esp+38h] [ebp-28h] BYREF
-  _BYTE v6[32]; // [esp+3Ch] [ebp-24h] BYREF
+  int dVDGetCurrentDiskIDRet;
+  char v5[4];
+  uint8_t v6[32];
 
   strcpy(v5, "08");
   DVDGenerateDiskID(v6, "G4BJ", v5, disc_no, 0xFF);
-  v3 = DVDGetCurrentDiskID();
-  if ( DVDCompareDiskID(v3, (int)v6) )
+  dVDGetCurrentDiskIDRet = DVDGetCurrentDiskID();
+  if ( DVDCompareDiskID(dVDGetCurrentDiskIDRet, (int)v6) )
     return 0;
   this->discChange_3015 = 1;
   DVDChangeDiskAsync();
@@ -2451,27 +2467,27 @@ bool __thiscall cDvd::DiscChange(cDvd *this, uint32_t disc_no)
 // 1.1.0 FO: 0x001AB720 | RVA: 0x001AC320 | VA: 0x005AC320 | code: same
 // called by: EventMgr::EvtFree, EventMgr::EvtReadSub, EventMgr::EvtReadSubEx, SubScreenExec, SubScreenExitCore, gameRoomMemInit, r100_GakeEvent, r100_Sce_look (+42 more)
 //======================================================================
-void __cdecl MemorySwap(void *Maddr, void *Aaddr, uint32_t swapsize)
+void MemorySwap(void *Maddr, void *Aaddr, uint32_t swapsize)
 {
-  cDvdQueue *pCur_queue_4; // ecx
-  bool v4; // bl
-  cDvdQueue *v5; // esi
-  uint32_t i; // edi
-  size_t v8; // esi
+  cDvdQueue *pCur_queue;
+  bool flag;
+  cDvdQueue *pCur_queue2;
+  uint32_t i;
+  size_t i2;
 
   if ( Dvd.pCur_queue_4 && (Dvd.pCur_queue_4->m_be_flag_0 & 0x20) != 0 )
   {
     do
     {
-      pCur_queue_4 = Dvd.pCur_queue_4;
-      v4 = (pG->Flags_SYSTEM_0_54 & SYS_SN_PC_READ) != 0;
-      v5 = Dvd.pCur_queue_4;
+      pCur_queue = Dvd.pCur_queue_4;
+      flag = (pG->Flags_SYSTEM_0_54 & SYS_SN_PC_READ) != 0;
+      pCur_queue2 = Dvd.pCur_queue_4;
       if ( Dvd.pCur_queue_4->m_SN_pc_read_2F8 )
         pG->Flags_SYSTEM_0_54 |= SYS_SN_PC_READ;
       else
         pG->Flags_SYSTEM_0_54 &= ~SYS_SN_PC_READ;
-      func_tbl_1322[v5->m_Rno0_4](pCur_queue_4);
-      if ( v4 )
+      func_tbl_1322[pCur_queue2->m_Rno0_4](pCur_queue);
+      if ( flag )
         pG->Flags_SYSTEM_0_54 |= SYS_SN_PC_READ;
       else
         pG->Flags_SYSTEM_0_54 &= ~SYS_SN_PC_READ;
@@ -2479,40 +2495,40 @@ void __cdecl MemorySwap(void *Maddr, void *Aaddr, uint32_t swapsize)
     while ( (Dvd.pCur_queue_4->m_be_flag_0 & 0x20) != 0 );
   }
   DCFlushRange();
-  for ( i = (swapsize + 0x1F) & 0xFFFFFFE0; i; i -= v8 )
+  for ( i = (swapsize + 0x1F) & 0xFFFFFFE0; i; i -= i2 )
   {
-    v8 = 0x300000;
+    i2 = 0x300000;
     if ( i < 0x300000 )
-      v8 = i;
-    memcpy((void *)MEM_SWAP_ADDR, Maddr, v8);
-    memcpy(Maddr, Aaddr, v8);
-    memcpy(Aaddr, (const void *)MEM_SWAP_ADDR, v8);
-    Maddr = (char *)Maddr + v8;
-    Aaddr = (char *)Aaddr + v8;
+      i2 = i;
+    memcpy((void *)MEM_SWAP_ADDR, Maddr, i2);
+    memcpy(Maddr, Aaddr, i2);
+    memcpy(Aaddr, (const void *)MEM_SWAP_ADDR, i2);
+    Maddr = (char *)Maddr + i2;
+    Aaddr = (char *)Aaddr + i2;
   }
   DCFlushRange();
 }
-// 7FD360: using guessed type void (__thiscall *func_tbl_1322[4])(cDvdQueue *this);
 
 //======================================================================
 // cDvd::readProcMain
 // FO: 0x001AB740 | RVA: 0x001AC340 | VA: 0x005AC340 | address: VERIFIED
 // 1.1.0 FO: 0x001AB870 | RVA: 0x001AC470 | VA: 0x005AC470 | code: same
 // called by: ReadProc, cDvd::ReadNblk2Blk, cDvd::ReadProc, cDvd::blockRead
+// call: __thiscall
 //======================================================================
-void __thiscall cDvd::readProcMain(cDvd *this, cDvdQueue *pQueue)
+void cDvd::readProcMain(cDvd *this, cDvdQueue *pQueue)
 {
-  bool v3; // bl
+  bool flag;
 
   while ( 1 )
   {
-    v3 = (pG->Flags_SYSTEM_0_54 & SYS_SN_PC_READ) != 0;
+    flag = (pG->Flags_SYSTEM_0_54 & SYS_SN_PC_READ) != 0;
     if ( pQueue->m_SN_pc_read_2F8 )
       pG->Flags_SYSTEM_0_54 |= SYS_SN_PC_READ;
     else
       pG->Flags_SYSTEM_0_54 &= ~SYS_SN_PC_READ;
     func_tbl_1322[pQueue->m_Rno0_4](pQueue);
-    if ( v3 )
+    if ( flag )
       pG->Flags_SYSTEM_0_54 |= SYS_SN_PC_READ;
     else
       pG->Flags_SYSTEM_0_54 &= ~SYS_SN_PC_READ;
@@ -2529,18 +2545,19 @@ void __thiscall cDvd::readProcMain(cDvd *this, cDvdQueue *pQueue)
     }
   }
 }
-// 7FD360: using guessed type void (__thiscall *func_tbl_1322[4])(cDvdQueue *this);
 
 //======================================================================
 // cDvd::ReadCheck
 // FO: 0x001AB820 | RVA: 0x001AC420 | VA: 0x005AC420 | address: VERIFIED
 // 1.1.0 FO: 0x001AB950 | RVA: 0x001AC550 | VA: 0x005AC550 | code: same
 // called by: AdaMissionStart::read, AdaResult::init, AdasReport::read, EprintfInit, EyeOfAdaResult, HDRead, MercID::init, MercResult::init (+48 more)
+// does: Tells whether a file read has finished (1), and returns its size and address.
+// call: __thiscall
 //======================================================================
-int __thiscall cDvd::ReadCheck(cDvd *this, int id, uint32_t *mram_size, uint32_t *aram_size, uint32_t *addr)
+int cDvd::ReadCheck(cDvd *this, int id, uint32_t *mram_size, uint32_t *aram_size, uint32_t *addr)
 {
-  int result; // eax
-  DVD_READINFO pInfo; // [esp+0h] [ebp-208h] BYREF
+  int result;
+  DVD_READINFO pInfo;
 
   result = cDvd::readCheckMain(this, id, &pInfo);
   if ( result == 1 )
@@ -2561,10 +2578,11 @@ int __thiscall cDvd::ReadCheck(cDvd *this, int id, uint32_t *mram_size, uint32_t
 // 1.1.0 FO: 0x001AB9B0 | RVA: 0x001AC5B0 | VA: 0x005AC5B0 | code: same
 // GameCube name: cDvd::ReadCheck
 // called by: CoreDataRead, OptionDataRead, ReadPlayerData, ReadWepData, readEmData
+// call: __thiscall
 //======================================================================
-int __thiscall cDvd::ReadCheck_0(cDvd *this, int id, DVD_READINFO *pInfo)
+int cDvd::ReadCheck_0(cDvd *this, int id, DVD_READINFO *pInfo)
 {
-  int result; // eax
+  int result;
 
   result = cDvd::readCheckMain(this, id, pInfo);
   if ( result == -1u )
@@ -2574,30 +2592,30 @@ int __thiscall cDvd::ReadCheck_0(cDvd *this, int id, DVD_READINFO *pInfo)
   }
   return result;
 }
-// 821F: using guessed type int j_j_j_StartErrorHandling(void);
 
 //======================================================================
 // ReadProc
 // FO: 0x001AB8B0 | RVA: 0x001AC4B0 | VA: 0x005AC4B0 | address: VERIFIED
 // 1.1.0 FO: 0x001AB9E0 | RVA: 0x001AC5E0 | VA: 0x005AC5E0 | code: same
 // called by: nobody found
+// call: void __usercall ReadProc(cDvd *this@<ecx>)
 //======================================================================
-void __usercall ReadProc(cDvd *this@<ecx>)
+void ReadProc(cDvd *this)
 {
-  cDvdQueue *pCur_queue_4; // esi
-  bool v3; // al
-  char v4; // cl
+  cDvdQueue *pCur_queue;
+  bool flag;
+  char v4;
 
-  pCur_queue_4 = this->pCur_queue_4;
-  cDvd::readProcMain(this, pCur_queue_4);
+  pCur_queue = this->pCur_queue_4;
+  cDvd::readProcMain(this, pCur_queue);
   this->pCur_queue_4 = 0;
-  v3 = (pCur_queue_4->m_be_flag_0 & 0x40000000) != 0;
-  v4 = BYTE1(pCur_queue_4->m_be_flag_0) & 1;
-  if ( (pCur_queue_4->m_be_flag_0 & 0x20000000) != 0 )
-    pCur_queue_4->m_be_flag_0 &= ~1u;
+  flag = (pCur_queue->m_be_flag_0 & 0x40000000) != 0;
+  v4 = BYTE1(pCur_queue->m_be_flag_0) & 1;
+  if ( (pCur_queue->m_be_flag_0 & 0x20000000) != 0 )
+    pCur_queue->m_be_flag_0 &= ~1u;
   else
-    pCur_queue_4->m_be_flag_0 |= 0x800u;
-  if ( !v3 )
+    pCur_queue->m_be_flag_0 |= 0x800u;
+  if ( !flag )
   {
     if ( v4 == 1 )
       iTaskExit();
@@ -2610,69 +2628,69 @@ void __usercall ReadProc(cDvd *this@<ecx>)
 // FO: 0x001AB920 | RVA: 0x001AC520 | VA: 0x005AC520 | address: VERIFIED
 // 1.1.0 FO: 0x001ABA50 | RVA: 0x001AC650 | VA: 0x005AC650 | code: same
 // called by: DvdRead, DvdReadN, cDvd::ReadNblk2Blk, cDvd::ReadReq
+// call: __thiscall
 //======================================================================
-void __thiscall cDvd::blockRead(cDvd *this, cDvdQueue *pQueue)
+void cDvd::blockRead(cDvd *this, cDvdQueue *pQueue)
 {
-  cDvdQueue *pCur_queue_4; // eax
-  cDvdQueue *v4; // edi
-  cDvdQueue *v5; // esi
-  bool v6; // al
-  char v7; // cl
-  cDvdQueue *v8; // [esp+Ch] [ebp-8h]
-  bool v9; // [esp+13h] [ebp-1h]
+  cDvdQueue *pCur_queue;
+  cDvdQueue *dvdQueue;
+  cDvdQueue *pCur_queue2;
+  bool flag;
+  char v7;
+  cDvdQueue *pCur_queue3;
+  bool flag2;
 
-  pCur_queue_4 = this->pCur_queue_4;
-  v4 = 0;
-  if ( pCur_queue_4 )
+  pCur_queue = this->pCur_queue_4;
+  dvdQueue = 0;
+  if ( pCur_queue )
   {
-    if ( (pCur_queue_4->m_be_flag_0 & 0x20) != 0 )
+    if ( (pCur_queue->m_be_flag_0 & 0x20) != 0 )
     {
       do
       {
-        v5 = this->pCur_queue_4;
-        v9 = (pG->Flags_SYSTEM_0_54 & SYS_SN_PC_READ) != 0;
-        if ( v5->m_SN_pc_read_2F8 )
+        pCur_queue2 = this->pCur_queue_4;
+        flag2 = (pG->Flags_SYSTEM_0_54 & SYS_SN_PC_READ) != 0;
+        if ( pCur_queue2->m_SN_pc_read_2F8 )
           pG->Flags_SYSTEM_0_54 |= SYS_SN_PC_READ;
         else
           pG->Flags_SYSTEM_0_54 &= ~SYS_SN_PC_READ;
-        func_tbl_1322[v5->m_Rno0_4](v5);
-        if ( v9 )
+        func_tbl_1322[pCur_queue2->m_Rno0_4](pCur_queue2);
+        if ( flag2 )
           pG->Flags_SYSTEM_0_54 |= SYS_SN_PC_READ;
         else
           pG->Flags_SYSTEM_0_54 &= ~SYS_SN_PC_READ;
       }
       while ( (this->pCur_queue_4->m_be_flag_0 & 0x20) != 0 );
     }
-    v8 = this->pCur_queue_4;
+    pCur_queue3 = this->pCur_queue_4;
     qmemcpy(header_save, header_buff, sizeof(header_save));
-    v4 = v8;
+    dvdQueue = pCur_queue3;
     pFilehead_save[0] = pFilehead[0];
     pFilehead_save[1] = pFilehead[1];
   }
   this->pCur_queue_4 = pQueue;
   cDvd::readProcMain(this, pQueue);
   this->pCur_queue_4 = 0;
-  v6 = (pQueue->m_be_flag_0 & 0x40000000) != 0;
+  flag = (pQueue->m_be_flag_0 & 0x40000000) != 0;
   v7 = BYTE1(pQueue->m_be_flag_0) & 1;
   if ( (pQueue->m_be_flag_0 & 0x20000000) != 0 )
     pQueue->m_be_flag_0 &= ~1u;
   else
     pQueue->m_be_flag_0 |= 0x800u;
-  if ( !v6 )
+  if ( !flag )
   {
     if ( v7 == 1 )
       iTaskExit();
     TaskExit();
   }
-  if ( v4 )
+  if ( dvdQueue )
   {
-    this->pCur_queue_4 = v4;
+    this->pCur_queue_4 = dvdQueue;
     qmemcpy(header_buff, header_save, sizeof(header_buff));
     pFilehead[0] = pFilehead_save[0];
     pFilehead[1] = pFilehead_save[1];
   }
 }
-// 7FD360: using guessed type void (__thiscall *func_tbl_1322[4])(cDvdQueue *this);
 
 //======================================================================
 // cDvd::ReadProc
@@ -2680,22 +2698,22 @@ void __thiscall cDvd::blockRead(cDvd *this, cDvdQueue *pQueue)
 // 1.1.0 FO: 0x001ABBF0 | RVA: 0x001AC7F0 | VA: 0x005AC7F0 | code: same
 // address taken by: cDvd::Watcher
 //======================================================================
-void __cdecl cDvd::ReadProc(void *param)
+void cDvd::ReadProc(void *param)
 {
-  cDvdQueue *pCur_queue_4; // esi
-  bool v2; // al
-  char v3; // cl
+  cDvdQueue *pCur_queue;
+  bool flag;
+  char v3;
 
-  pCur_queue_4 = Dvd.pCur_queue_4;
+  pCur_queue = Dvd.pCur_queue_4;
   cDvd::readProcMain(&Dvd, Dvd.pCur_queue_4);
   Dvd.pCur_queue_4 = 0;
-  v2 = (pCur_queue_4->m_be_flag_0 & 0x40000000) != 0;
-  v3 = BYTE1(pCur_queue_4->m_be_flag_0) & 1;
-  if ( (pCur_queue_4->m_be_flag_0 & 0x20000000) != 0 )
-    pCur_queue_4->m_be_flag_0 &= ~1u;
+  flag = (pCur_queue->m_be_flag_0 & 0x40000000) != 0;
+  v3 = BYTE1(pCur_queue->m_be_flag_0) & 1;
+  if ( (pCur_queue->m_be_flag_0 & 0x20000000) != 0 )
+    pCur_queue->m_be_flag_0 &= ~1u;
   else
-    pCur_queue_4->m_be_flag_0 |= 0x800u;
-  if ( !v2 )
+    pCur_queue->m_be_flag_0 |= 0x800u;
+  if ( !flag )
   {
     if ( v3 == 1 )
       iTaskExit();
@@ -2708,67 +2726,68 @@ void __cdecl cDvd::ReadProc(void *param)
 // FO: 0x001ABB30 | RVA: 0x001AC730 | VA: 0x005AC730 | address: VERIFIED
 // 1.1.0 FO: 0x001ABC60 | RVA: 0x001AC860 | VA: 0x005AC860 | code: same
 // called by: cDataUnit::checkLoadToAram, cDataUnit::checkLoadToMram
+// call: __thiscall
 //======================================================================
-void __thiscall cDvd::ReadNblk2Blk(cDvd *this, int id)
+void cDvd::ReadNblk2Blk(cDvd *this, int id)
 {
-  int v3; // eax
-  uint8_t *i; // ecx
-  int v5; // eax
-  cDvdQueue *v6; // esi
-  int v7; // eax
-  cDvdQueue *pQueue_list_8; // eax
+  int v3;
+  uint8_t *i;
+  int v5;
+  cDvdQueue *pQueue;
+  int v7;
+  cDvdQueue *pQueue_list;
 
   v3 = 0;
-  for ( i = &this->queues[0].m_Id_53; *i != (_BYTE)id; i += 0x300 )
+  for ( i = &this->queues[0].m_Id_53; *i != (uint8_t)id; i += 0x300 )
   {
     if ( ++v3 >= 0x10 )
       return;
   }
   v5 = v3;
-  v6 = &this->queues[v5];
+  pQueue = &this->queues[v5];
   if ( (cDvd *)((char *)this + v5 * 0x300) != (cDvd *)0xFFFFFFF4 )
   {
-    v7 = HIWORD(v6->m_be_flag_0) & 7;
+    v7 = HIWORD(pQueue->m_be_flag_0) & 7;
     if ( v7 )
     {
       if ( v7 == 1 )
       {
-        v6->m_be_flag_0 |= 0x40000000u;
-        if ( (v6->m_be_flag_0 & 0x100) != 0 )
+        pQueue->m_be_flag_0 |= 0x40000000u;
+        if ( (pQueue->m_be_flag_0 & 0x100) != 0 )
           iTaskKill();
         else
           TaskKill_0(5u);
-        cDvd::readProcMain(this, v6);
-        v6->m_be_flag_0 |= 0x800u;
+        cDvd::readProcMain(this, pQueue);
+        pQueue->m_be_flag_0 |= 0x800u;
         this->pCur_queue_4 = 0;
       }
     }
     else
     {
-      v6->m_be_flag_0 |= 0x40000000u;
-      if ( v6 == this->pCur_queue_4 )
+      pQueue->m_be_flag_0 |= 0x40000000u;
+      if ( pQueue == this->pCur_queue_4 )
       {
         this->pCur_queue_4 = 0;
-        if ( (v6->m_be_flag_0 & 0x100) != 0 )
+        if ( (pQueue->m_be_flag_0 & 0x100) != 0 )
           iTaskKill();
         else
           TaskKill_0(5u);
-        cDvd::blockRead(this, v6);
+        cDvd::blockRead(this, pQueue);
       }
       else
       {
-        pQueue_list_8 = this->pQueue_list_8;
-        if ( v6 == pQueue_list_8 )
+        pQueue_list = this->pQueue_list_8;
+        if ( pQueue == pQueue_list )
         {
-          this->pQueue_list_8 = v6->m_Next_54;
-          cDvd::blockRead(this, v6);
+          this->pQueue_list_8 = pQueue->m_Next_54;
+          cDvd::blockRead(this, pQueue);
         }
         else
         {
-          for ( ; pQueue_list_8->m_Next_54 != v6; pQueue_list_8 = pQueue_list_8->m_Next_54 )
+          for ( ; pQueue_list->m_Next_54 != pQueue; pQueue_list = pQueue_list->m_Next_54 )
             ;
-          pQueue_list_8->m_Next_54 = v6->m_Next_54;
-          cDvd::blockRead(this, v6);
+          pQueue_list->m_Next_54 = pQueue->m_Next_54;
+          cDvd::blockRead(this, pQueue);
         }
       }
     }
@@ -2780,23 +2799,24 @@ void __thiscall cDvd::ReadNblk2Blk(cDvd *this, int id)
 // FO: 0x001ABC80 | RVA: 0x001AC880 | VA: 0x005AC880 | address: VERIFIED
 // 1.1.0 FO: 0x001ABDB0 | RVA: 0x001AC9B0 | VA: 0x005AC9B0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall cDvd::ReadReq(cDvd *this)
+int cDvd::ReadReq(cDvd *this)
 {
-  cDvdQueue *Queue; // eax
-  cDvdQueue *v3; // esi
-  int m_Id_53; // ebx
+  cDvdQueue *Queue;
+  cDvdQueue *dvdQueue;
+  int Id;
 
   Queue = cDvd::pullReadQueue(this);
-  v3 = Queue;
+  dvdQueue = Queue;
   if ( !Queue )
     return 0xFFFFFFFE;
   cDvdQueue::Initialize(Queue);
-  if ( (v3->m_be_flag_0 & 0x40000000) == 0 )
-    return cDvdQueue::LinkQueue(v3);
-  m_Id_53 = v3->m_Id_53;
-  cDvd::blockRead(this, v3);
-  return m_Id_53;
+  if ( (dvdQueue->m_be_flag_0 & 0x40000000) == 0 )
+    return cDvdQueue::LinkQueue(dvdQueue);
+  Id = dvdQueue->m_Id_53;
+  cDvd::blockRead(this, dvdQueue);
+  return Id;
 }
 
 //======================================================================
@@ -2804,27 +2824,28 @@ int __thiscall cDvd::ReadReq(cDvd *this)
 // FO: 0x001ABCE0 | RVA: 0x001AC8E0 | VA: 0x005AC8E0 | address: VERIFIED
 // 1.1.0 FO: 0x001ABE10 | RVA: 0x001ACA10 | VA: 0x005ACA10 | code: same
 // called by: WinMain
+// call: __thiscall
 //======================================================================
-void __thiscall cDvd::Watcher(cDvd *this)
+void cDvd::Watcher(cDvd *this)
 {
-  cDvdQueue *pQueue_list_8; // eax
-  cDvdQueue *v4; // eax
-  cAramQueue *pQueue_list; // esi
-  const void *src_8; // edx
-  size_t v7; // [esp-Ch] [ebp-10h]
+  cDvdQueue *pQueue_list2;
+  cDvdQueue *pQueue_list3;
+  cAramQueue *pQueue_list;
+  const void *src2;
+  size_t v7;
 
   if ( !this->pCur_queue_4 )
   {
-    pQueue_list_8 = this->pQueue_list_8;
-    if ( pQueue_list_8 )
+    pQueue_list2 = this->pQueue_list_8;
+    if ( pQueue_list2 )
     {
-      if ( (pQueue_list_8->m_be_flag_0 & 0x100) != 0
+      if ( (pQueue_list2->m_be_flag_0 & 0x100) != 0
          ? iTaskExec(cDvd::ReadProc)
          : TaskExec(5u, cDvd::ReadProc, 0) )
       {
-        v4 = this->pQueue_list_8;
-        this->pCur_queue_4 = v4;
-        this->pQueue_list_8 = v4->m_Next_54;
+        pQueue_list3 = this->pQueue_list_8;
+        this->pCur_queue_4 = pQueue_list3;
+        this->pQueue_list_8 = pQueue_list3->m_Next_54;
       }
     }
   }
@@ -2835,10 +2856,10 @@ void __thiscall cDvd::Watcher(cDvd *this)
     {
       Aram.pCur_queue = Aram.pQueue_list;
       Aram.pQueue_list = Aram.pQueue_list->next_14;
-      src_8 = (const void *)pQueue_list->src_8;
+      src2 = (const void *)pQueue_list->src_8;
       v7 = (pQueue_list->len_10 + 0x1F) & 0xFFFFFFE0;
       pQueue_list->len_10 = v7;
-      memcpy((void *)pQueue_list->dst_C, src_8, v7);
+      memcpy((void *)pQueue_list->dst_C, src2, v7);
       DCFlushRange();
       pQueue_list->be_flag_0 |= 0x4000000u;
       Aram.pCur_queue = 0;
@@ -2853,11 +2874,11 @@ void __thiscall cDvd::Watcher(cDvd *this)
 // 1.1.0 FO: 0x001ABF00 | RVA: 0x001ACB00 | VA: 0x005ACB00 | code: same
 // called by: CoreDataRead, ReadPlayerData, ReadWepData, SndBgmLoad, SndDoorSeLoad, SndInit, SndRoomBgmLoad, cRoomData::linkRelData
 //======================================================================
-int __cdecl DvdRead(uint16_t fno, uint32_t maddr, uint32_t aaddr, uint32_t ofs, uint32_t size, uint32_t mode)
+int DvdRead(uint16_t fno, uint32_t maddr, uint32_t aaddr, uint32_t ofs, uint32_t size, uint32_t mode)
 {
-  cDvdQueue *Queue; // eax
-  cDvdQueue *v7; // esi
-  int m_Id_53; // edi
+  cDvdQueue *Queue;
+  cDvdQueue *dvdQueue;
+  int Id;
 
   bzero(&DvdReqWork, 0x58u);
   DvdReqWork.file_no_8 = fno;
@@ -2868,15 +2889,15 @@ int __cdecl DvdRead(uint16_t fno, uint32_t maddr, uint32_t aaddr, uint32_t ofs, 
   DvdReqWork.prio_A = 4;
   DvdReqWork.mode_C = mode;
   Queue = cDvd::pullReadQueue(&Dvd);
-  v7 = Queue;
+  dvdQueue = Queue;
   if ( !Queue )
     return 0xFFFFFFFE;
   cDvdQueue::Initialize(Queue);
-  if ( (v7->m_be_flag_0 & 0x40000000) == 0 )
-    return cDvdQueue::LinkQueue(v7);
-  m_Id_53 = v7->m_Id_53;
-  cDvd::blockRead(&Dvd, v7);
-  return m_Id_53;
+  if ( (dvdQueue->m_be_flag_0 & 0x40000000) == 0 )
+    return cDvdQueue::LinkQueue(dvdQueue);
+  Id = dvdQueue->m_Id_53;
+  cDvd::blockRead(&Dvd, dvdQueue);
+  return Id;
 }
 
 //======================================================================
@@ -2884,12 +2905,13 @@ int __cdecl DvdRead(uint16_t fno, uint32_t maddr, uint32_t aaddr, uint32_t ofs, 
 // FO: 0x001ABEA0 | RVA: 0x001ACAA0 | VA: 0x005ACAA0 | address: VERIFIED
 // 1.1.0 FO: 0x001ABFD0 | RVA: 0x001ACBD0 | VA: 0x005ACBD0 | code: same
 // called by: AdaMissionStart::read, AdaResult::init, AdasReport::read, EprintfInit, EyeOfAdaResult, HDRead, MercID::init, MercResult::init (+44 more)
+// does: Requests a file read by name. Returns a request number for cDvd::ReadCheck.
 //======================================================================
-int __cdecl DvdReadN(char *fname, uint32_t maddr, uint32_t aaddr, uint32_t ofs, uint32_t size, uint32_t mode)
+int DvdReadN(char *fname, uint32_t maddr, uint32_t aaddr, uint32_t ofs, uint32_t size, uint32_t mode)
 {
-  cDvdQueue *Queue; // eax
-  cDvdQueue *v7; // esi
-  int m_Id_53; // edi
+  cDvdQueue *Queue;
+  cDvdQueue *dvdQueue;
+  int Id;
 
   bzero(&DvdReqWork, 0x58u);
   sprintf(DvdReqWork.filename_18, "%s", fname);
@@ -2901,15 +2923,15 @@ int __cdecl DvdReadN(char *fname, uint32_t maddr, uint32_t aaddr, uint32_t ofs, 
   DvdReqWork.size_14 = size;
   DvdReqWork.prio_A = 4;
   Queue = cDvd::pullReadQueue(&Dvd);
-  v7 = Queue;
+  dvdQueue = Queue;
   if ( !Queue )
     return 0xFFFFFFFE;
   cDvdQueue::Initialize(Queue);
-  if ( (v7->m_be_flag_0 & 0x40000000) == 0 )
-    return cDvdQueue::LinkQueue(v7);
-  m_Id_53 = v7->m_Id_53;
-  cDvd::blockRead(&Dvd, v7);
-  return m_Id_53;
+  if ( (dvdQueue->m_be_flag_0 & 0x40000000) == 0 )
+    return cDvdQueue::LinkQueue(dvdQueue);
+  Id = dvdQueue->m_Id_53;
+  cDvd::blockRead(&Dvd, dvdQueue);
+  return Id;
 }
 
 //======================================================================
@@ -2923,6 +2945,4 @@ void dynInit_flt_856130_plusPi_6FCB30()
 {
   flt_856130 = flt_7FD104 + 3.141592741012573;
 }
-// 7FD104: using guessed type float flt_7FD104;
-// 856130: using guessed type float flt_856130;
 

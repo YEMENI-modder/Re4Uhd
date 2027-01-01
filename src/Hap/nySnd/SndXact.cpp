@@ -229,8 +229,9 @@ void __thiscall wrap_DeleteCriticalSection_5756F0(LPCRITICAL_SECTION lpCriticalS
 // 1.1.0 FO: 0x00575EA0 | RVA: 0x00576AA0 | VA: 0x00976AA0 | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall wrap_EnterCriticalSection_575700(LPCRITICAL_SECTION lpCriticalSection)
+void wrap_EnterCriticalSection_575700(LPCRITICAL_SECTION lpCriticalSection)
 {
   EnterCriticalSection(lpCriticalSection);
 }
@@ -241,8 +242,9 @@ void __thiscall wrap_EnterCriticalSection_575700(LPCRITICAL_SECTION lpCriticalSe
 // 1.1.0 FO: 0x00575EB0 | RVA: 0x00576AB0 | VA: 0x00976AB0 | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall wrap_LeaveCriticalSection_575710(LPCRITICAL_SECTION lpCriticalSection)
+void wrap_LeaveCriticalSection_575710(LPCRITICAL_SECTION lpCriticalSection)
 {
   LeaveCriticalSection(lpCriticalSection);
 }
@@ -254,26 +256,26 @@ void __thiscall wrap_LeaveCriticalSection_575710(LPCRITICAL_SECTION lpCriticalSe
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl uses_strcpy_strncat_575720(const char *a1)
+int uses_strcpy_strncat_575720(const char *a1)
 {
-  const char *v1; // ebx
-  int v2; // esi
-  char *v3; // edi
-  unsigned int v4; // ebx
-  char *v5; // esi
-  char *Context; // [esp+10h] [ebp-30h] BYREF
-  int v8; // [esp+14h] [ebp-2Ch]
-  char Delimiter[4]; // [esp+18h] [ebp-28h] BYREF
-  char Destination; // [esp+1Ch] [ebp-24h] BYREF
-  int v11; // [esp+1Dh] [ebp-23h]
-  int v12; // [esp+21h] [ebp-1Fh]
-  int v13; // [esp+25h] [ebp-1Bh]
-  int v14; // [esp+29h] [ebp-17h]
-  int v15; // [esp+2Dh] [ebp-13h]
-  int v16; // [esp+31h] [ebp-Fh]
-  int v17; // [esp+35h] [ebp-Bh]
-  __int16 v18; // [esp+39h] [ebp-7h]
-  char v19; // [esp+3Bh] [ebp-5h]
+  const char *v1;
+  int v2;
+  char *strtokSRet;
+  uint32_t strlenRet;
+  char *v5;
+  char *Context;
+  int v8;
+  char Delimiter[4];
+  char Destination;
+  int v11;
+  int v12;
+  int v13;
+  int v14;
+  int v15;
+  int v16;
+  int v17;
+  int16_t v18;
+  char v19;
 
   v1 = a1;
   v2 = 0;
@@ -293,20 +295,20 @@ int __cdecl uses_strcpy_strncat_575720(const char *a1)
     Destination = 0;
     strncat(&Destination, v1, strlen(v1) + 1);
     strtok_s(&Destination, Delimiter, &Context);
-    v3 = strtok_s(0, Delimiter, &Context);
-    if ( v3 )
+    strtokSRet = strtok_s(0, Delimiter, &Context);
+    if ( strtokSRet )
     {
-      while ( !strchr(v3, 0x2E) )
+      while ( !strchr(strtokSRet, 0x2E) )
       {
-        v3 = strtok_s(0, Delimiter, &Context);
-        if ( !v3 )
+        strtokSRet = strtok_s(0, Delimiter, &Context);
+        if ( !strtokSRet )
           goto LABEL_7;
       }
-      v4 = strlen(v3);
+      strlenRet = strlen(strtokSRet);
       v5 = (char *)&unk_E77210 + v2;
       memset(v5, 0, 0x100u);
       strncat(v5, "BIO4\\snd\\", 0xFu);
-      strncat(v5, v3, v4 - 4);
+      strncat(v5, strtokSRet, strlenRet - 4);
       strncat(v5, &aXwb[v8], 4u);
       v2 = v8;
       v1 = a1;
@@ -327,7 +329,7 @@ LABEL_7:
 //======================================================================
 int GIsLock()
 {
-  int *v0; // eax
+  int *v0;
 
   EnterCriticalSection(&GLock);
   v0 = dwBeginLock;
@@ -343,7 +345,6 @@ int GIsLock()
   LeaveCriticalSection(&GLock);
   return 1;
 }
-// E77410: using guessed type int dwBeginLock[];
 
 //======================================================================
 // allocHandleSlot_575920
@@ -352,10 +353,10 @@ int GIsLock()
 // name: LIKELY (was unnamed in the original listing)
 // called by: FileLoadThreadStart
 //======================================================================
-unsigned int allocHandleSlot_575920()
+uint32_t allocHandleSlot_575920()
 {
-  int i; // esi
-  int *v; // eax
+  int i;
+  int *v;
 
   EnterCriticalSection(&gHandleLock);
   i = 0;
@@ -373,35 +374,32 @@ unsigned int allocHandleSlot_575920()
   LeaveCriticalSection(&gHandleLock);
   return i;
 }
-// E77410: using guessed type int dwBeginLock[];
 
 //======================================================================
 // CloseHandleAsync
 // FO: 0x00574D80 | RVA: 0x00575980 | VA: 0x00975980 | address: VERIFIED
 // 1.1.0 FO: 0x00576120 | RVA: 0x00576D20 | VA: 0x00976D20 | code: same
 // address taken by: FileLoadThreadStart
+// call: __stdcall
 //======================================================================
-DWORD __stdcall CloseHandleAsync(LPVOID iHandle)
+DWORD CloseHandleAsync(LPVOID iHandle)
 {
-  int *v2; // [esp-4h] [ebp-Ch]
-  void *hHandle; // [esp-4h] [ebp-Ch]
+  int *v2;
+  void *hHandle;
 
-  v2 = &dwBeginLock[0x29 * (_DWORD)iHandle];
-  if ( dword_E774AC[0x29 * (_DWORD)iHandle] )
-    InitAudioBanks((IXACT3WaveBank **)(0xA4 * (_DWORD)iHandle), (int)v2);
+  v2 = &dwBeginLock[0x29 * (uint32_t)iHandle];
+  if ( dword_E774AC[0x29 * (uint32_t)iHandle] )
+    InitAudioBanks((IXACT3WaveBank **)(0xA4 * (uint32_t)iHandle), (int)v2);
   else
     SndFileToLoad((int)v2);
   EnterCriticalSection(&gHandleLock);
-  hHandle = (void *)dword_E774B0[0x29 * (_DWORD)iHandle];
-  dwBeginLock[0x29 * (_DWORD)iHandle] = 0;
+  hHandle = (void *)dword_E774B0[0x29 * (uint32_t)iHandle];
+  dwBeginLock[0x29 * (uint32_t)iHandle] = 0;
   CloseHandle(hHandle);
-  dword_E774B0[0x29 * (_DWORD)iHandle] = 0;
+  dword_E774B0[0x29 * (uint32_t)iHandle] = 0;
   LeaveCriticalSection(&gHandleLock);
   return 0;
 }
-// E77410: using guessed type int dwBeginLock[];
-// E774AC: using guessed type int dword_E774AC[];
-// E774B0: using guessed type int dword_E774B0[780];
 
 //======================================================================
 // FileLoadThreadStart
@@ -409,28 +407,28 @@ DWORD __stdcall CloseHandleAsync(LPVOID iHandle)
 // 1.1.0 FO: 0x005761B0 | RVA: 0x00576DB0 | VA: 0x00976DB0 | code: same
 // called by: LoadRoomSoundFile, LoadSoundData
 //======================================================================
-int __cdecl FileLoadThreadStart(const char *a1, const char *a2, int a3, int a4)
+int FileLoadThreadStart(const char *a1, const char *a2, int a3, int a4)
 {
-  unsigned int v4; // eax
-  unsigned int iHandle; // edi
-  int v7; // esi
-  int v8; // eax
-  int v9; // ecx
-  HANDLE Thread; // edi
+  uint32_t allocHandleSlot575920Ret;
+  uint32_t iHandle;
+  int v7;
+  int v8;
+  int v9;
+  HANDLE Thread;
 
   OSReport("FileLoadThreadStart()  [%s]\n", a1);
   OSReport("FileLoadThreadStart()  [%s]\n", a2);
-  v4 = allocHandleSlot_575920();
-  iHandle = v4;
-  if ( v4 == 0xFFFFFFFF )
+  allocHandleSlot575920Ret = allocHandleSlot_575920();
+  iHandle = allocHandleSlot575920Ret;
+  if ( allocHandleSlot575920Ret == 0xFFFFFFFF )
   {
     OSReport("????????????????????????\n");
     return 0;
   }
   else
   {
-    v7 = 0x29 * v4;
-    LFS_OpenFile(a1, (DVDFileInfo *)((char *)&unk_E77414 + 0xA4 * v4));
+    v7 = 0x29 * allocHandleSlot575920Ret;
+    LFS_OpenFile(a1, (DVDFileInfo *)((char *)&unk_E77414 + 0xA4 * allocHandleSlot575920Ret));
     LFS_OpenFile(a2, (DVDFileInfo *)((char *)&unk_E77458 + v7 * 4));
     v8 = dword_E7742C[0x29 * iHandle];
     v9 = dword_E77470[0x29 * iHandle];
@@ -454,14 +452,6 @@ int __cdecl FileLoadThreadStart(const char *a1, const char *a2, int a3, int a4)
     }
   }
 }
-// E77410: using guessed type int dwBeginLock[];
-// E7742C: using guessed type int dword_E7742C[];
-// E77470: using guessed type int dword_E77470[];
-// E7749C: using guessed type int dword_E7749C[];
-// E774A0: using guessed type int dword_E774A0[];
-// E774A8: using guessed type int dword_E774A8[];
-// E774AC: using guessed type int dword_E774AC[];
-// E774B0: using guessed type int dword_E774B0[780];
 
 //======================================================================
 // allocThreadSlot_575B50
@@ -470,10 +460,10 @@ int __cdecl FileLoadThreadStart(const char *a1, const char *a2, int a3, int a4)
 // name: LIKELY (was unnamed in the original listing)
 // called by: loadThread_start_575C30
 //======================================================================
-unsigned int allocThreadSlot_575B50()
+uint32_t allocThreadSlot_575B50()
 {
-  int v0; // esi
-  int *v1; // eax
+  int v0;
+  int *v1;
 
   EnterCriticalSection(&dwEndLock);
   v0 = 0;
@@ -491,8 +481,6 @@ unsigned int allocThreadSlot_575B50()
   LeaveCriticalSection(&dwEndLock);
   return v0;
 }
-// E76FE0: using guessed type int dword_E76FE0[];
-// E77210: using guessed type int dword_E77210[128];
 
 //======================================================================
 // loadThread_exit_575BB0
@@ -500,22 +488,21 @@ unsigned int allocThreadSlot_575B50()
 // 1.1.0 FO: 0x00576350 | RVA: 0x00576F50 | VA: 0x00976F50 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // address taken by: loadThread_start_575C30
+// call: __stdcall
 //======================================================================
-void __stdcall __noreturn loadThread_exit_575BB0(LPVOID lpThreadParameter)
+void loadThread_exit_575BB0(LPVOID lpThreadParameter)
 {
-  void *v1; // [esp-4h] [ebp-Ch]
+  void *v1;
 
   FALSE_578F30_xref();
   EnterCriticalSection(&dwEndLock);
-  v1 = (void *)dword_E76FF8[7 * (_DWORD)lpThreadParameter];
-  dword_E76FE0[7 * (_DWORD)lpThreadParameter] = 0;
+  v1 = (void *)dword_E76FF8[7 * (uint32_t)lpThreadParameter];
+  dword_E76FE0[7 * (uint32_t)lpThreadParameter] = 0;
   CloseHandle(v1);
-  dword_E76FF8[7 * (_DWORD)lpThreadParameter] = 0;
+  dword_E76FF8[7 * (uint32_t)lpThreadParameter] = 0;
   LeaveCriticalSection(&dwEndLock);
   ExitThread(0);
 }
-// E76FE0: using guessed type int dword_E76FE0[];
-// E76FF8: using guessed type int dword_E76FF8[134];
 
 //======================================================================
 // loadThread_start_575C30
@@ -524,35 +511,31 @@ void __stdcall __noreturn loadThread_exit_575BB0(LPVOID lpThreadParameter)
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl loadThread_start_575C30(int a1)
+int loadThread_start_575C30(int a1)
 {
-  unsigned int v1; // eax
-  int v3; // esi
-  HANDLE Thread; // edi
+  uint32_t allocThreadSlot575b50Ret;
+  int v3;
+  HANDLE Thread;
 
-  v1 = allocThreadSlot_575B50();
-  if ( v1 == 0xFFFFFFFF )
+  allocThreadSlot575b50Ret = allocThreadSlot_575B50();
+  if ( allocThreadSlot575b50Ret == 0xFFFFFFFF )
   {
     OSReport("????????????????????????\n");
     return 0;
   }
   else
   {
-    v3 = 7 * v1;
-    dword_E76FF4[v3] = *(_DWORD *)(a1 + 8);
+    v3 = 7 * allocThreadSlot575b50Ret;
+    dword_E76FF4[v3] = *(uint32_t *)(a1 + 8);
     dword_E76FE0[v3] = 1;
-    dword_E76FF0[v3] = *(_DWORD *)(a1 + 0x24);
-    Thread = CreateThread(0, 0, (LPTHREAD_START_ROUTINE)loadThread_exit_575BB0, (LPVOID)v1, 4u, 0);
+    dword_E76FF0[v3] = *(uint32_t *)(a1 + 0x24);
+    Thread = CreateThread(0, 0, (LPTHREAD_START_ROUTINE)loadThread_exit_575BB0, (LPVOID)allocThreadSlot575b50Ret, 4u, 0);
     dword_E76FF8[v3] = (int)Thread;
     SetThreadPriority(Thread, 0xFFFFFFFF);
     ResumeThread(Thread);
     return 1;
   }
 }
-// E76FE0: using guessed type int dword_E76FE0[];
-// E76FF0: using guessed type int dword_E76FF0[];
-// E76FF4: using guessed type int dword_E76FF4[];
-// E76FF8: using guessed type int dword_E76FF8[134];
 
 //======================================================================
 // LoadRoomSoundFile
@@ -560,65 +543,65 @@ int __cdecl loadThread_start_575C30(int a1)
 // 1.1.0 FO: 0x00576480 | RVA: 0x00577080 | VA: 0x00977080 | code: same
 // called by: SndBlkInit
 //======================================================================
-int __cdecl LoadRoomSoundFile(char *filePath, int fileType, int roomId)
+int LoadRoomSoundFile(char *filePath, int fileType, int roomId)
 {
-  char *v3; // esi
-  int v4; // edi
-  char *v5; // esi
-  int v6; // edi
-  unsigned int v7; // kr0C_4
-  int i; // edi
-  char *v10; // [esp-Ch] [ebp-328h]
-  char *Context; // [esp+Ch] [ebp-310h] BYREF
-  BOOL v12; // [esp+10h] [ebp-30Ch]
-  char Delimiter[4]; // [esp+14h] [ebp-308h] BYREF
-  char String[256]; // [esp+18h] [ebp-304h] BYREF
-  char Buffer[256]; // [esp+118h] [ebp-204h] BYREF
-  char Destination[256]; // [esp+218h] [ebp-104h] BYREF
+  char *strtokSRet;
+  int fileType2;
+  char *strtokSRet2;
+  int v6;
+  uint32_t strlenRet;
+  int i;
+  char *v10;
+  char *Context;
+  BOOL v12;
+  char Delimiter[4];
+  char String[256];
+  char Buffer[256];
+  char Destination[256];
 
   strcpy(Delimiter, "/\\");
   memset(String, 0, sizeof(String));
   strncat(String, filePath, strlen(filePath) + 1);
-  v3 = strtok_s(String, Delimiter, &Context);
-  v12 = strncmp(v3, "st", 2u) == 0;
-  v4 = fileType;
+  strtokSRet = strtok_s(String, Delimiter, &Context);
+  v12 = strncmp(strtokSRet, "st", 2u) == 0;
+  fileType2 = fileType;
   if ( fileType == 5 )
   {
-    sprintf(Buffer, "foot\\%s\\", v3);
+    sprintf(Buffer, "foot\\%s\\", strtokSRet);
   }
   else if ( fileType == 6 && v12 )
   {
-    sprintf(Buffer, "room\\%s\\", v3);
+    sprintf(Buffer, "room\\%s\\", strtokSRet);
   }
-  v5 = strtok_s(0, Delimiter, &Context);
-  if ( v5 )
+  strtokSRet2 = strtok_s(0, Delimiter, &Context);
+  if ( strtokSRet2 )
   {
-    while ( !strchr(v5, 0x2E) )
+    while ( !strchr(strtokSRet2, 0x2E) )
     {
-      v5 = strtok_s(0, Delimiter, &Context);
-      if ( !v5 )
-        return FileLoadThreadStart(byte_E76DE0, byte_E76EE0, v4, 0);
+      strtokSRet2 = strtok_s(0, Delimiter, &Context);
+      if ( !strtokSRet2 )
+        return FileLoadThreadStart(byte_E76DE0, byte_E76EE0, fileType2, 0);
     }
     memset(Destination, 0, sizeof(Destination));
     v6 = 0;
-    while ( strncmp(v5, (&off_82D198)[2 * v6], strlen(v5) - 4) )
+    while ( strncmp(strtokSRet2, (&off_82D198)[2 * v6], strlen(strtokSRet2) - 4) )
     {
       if ( ++v6 >= 0x49 )
       {
-        strncat(Destination, v5, strlen(v5));
+        strncat(Destination, strtokSRet2, strlen(strtokSRet2));
         goto LABEL_14;
       }
     }
     strncat(Destination, off_82D19C[2 * v6], strlen(off_82D19C[2 * v6]));
 LABEL_14:
-    v7 = strlen(Destination);
+    strlenRet = strlen(Destination);
     for ( i = 0; i < 0x200; i += 0x100 )
     {
       memset(&byte_E76DE0[i], 0, 0x100u);
       strncat(&byte_E76DE0[i], "BIO4\\snd\\", 9u);
       if ( fileType == 5 || fileType == 6 && v12 )
         strncat(&byte_E76DE0[i], Buffer, strlen(Buffer));
-      strncat(&byte_E76DE0[i], Destination, v7 - 4);
+      strncat(&byte_E76DE0[i], Destination, strlenRet - 4);
       if ( fileType == 5 )
       {
         strncat(&byte_E76DE0[i], "f", 2u);
@@ -633,11 +616,10 @@ LABEL_14:
       }
       strncat(&byte_E76DE0[i], &aXwb[i], 4u);
     }
-    v4 = fileType;
+    fileType2 = fileType;
   }
-  return FileLoadThreadStart(byte_E76DE0, byte_E76EE0, v4, 0);
+  return FileLoadThreadStart(byte_E76DE0, byte_E76EE0, fileType2, 0);
 }
-// 82D19C: using guessed type char *off_82D19C[145];
 
 //======================================================================
 // LoadSoundData
@@ -646,7 +628,7 @@ LABEL_14:
 // name: LIKELY (was unnamed in the original listing)
 // called by: Snd_iss_new_seq_work
 //======================================================================
-int __cdecl LoadSoundData(const char *a1, const char *a2, int a3)
+int LoadSoundData(const char *a1, const char *a2, int a3)
 {
   if ( IsSoundDataLoaded() )
     return 1;
@@ -659,10 +641,11 @@ int __cdecl LoadSoundData(const char *a1, const char *a2, int a3)
 // FO: 0x005754F0 | RVA: 0x005760F0 | VA: 0x009760F0 | address: VERIFIED
 // 1.1.0 FO: 0x00576890 | RVA: 0x00577490 | VA: 0x00977490 | code: same
 // called by: nobody found
+// call: int __usercall noxref_577490@<eax>(int a1@<esi>, int a2)
 //======================================================================
-int __usercall noxref_577490@<eax>(int a1@<esi>, int a2)
+int noxref_577490(int a1, int a2)
 {
-  char Buffer[32]; // [esp+0h] [ebp-24h] BYREF
+  char Buffer[32];
 
   sprintf(Buffer, "%d", a2);
   return (&dword_E784FC)[6 * a1]->GetCueIndex((&dword_E784FC)[6 * a1], Buffer);
@@ -674,67 +657,67 @@ int __usercall noxref_577490@<eax>(int a1@<esi>, int a2)
 // 1.1.0 FO: 0x005768F0 | RVA: 0x005774F0 | VA: 0x009774F0 | code: same
 // called by: iss_new_voice_work
 //======================================================================
-uint32_t __cdecl SndSePlay(_DWORD *a1)
+uint32_t SndSePlay(uint32_t *sndAxv)
 {
-  int i; // ebx
-  SND_AXV *mb; // eax
-  SND_AXV *v4; // edi
-  int xact_cue_no_0; // eax
-  SND_XACT_CUE *v6; // eax
-  IXACT3Cue *Cue_8; // eax
-  IXACT3Cue *v8; // eax
-  IXACT3Cue **p_Cue_8; // edi
-  uint32_t v10; // eax
-  int v11; // eax
-  float v12; // [esp+20h] [ebp-3Ch]
-  SND_XACT_CUE *SoundCue; // [esp+2Ch] [ebp-30h]
-  int v14; // [esp+30h] [ebp-2Ch] BYREF
-  int v15; // [esp+34h] [ebp-28h]
-  char Buffer[32]; // [esp+38h] [ebp-24h] BYREF
+  int i;
+  SND_AXV *mb;
+  SND_AXV *sndAxv2;
+  int xact_cue_no;
+  SND_XACT_CUE *sndXactCue;
+  IXACT3Cue *Cue;
+  IXACT3Cue *Cue2;
+  IXACT3Cue **p_Cue;
+  uint32_t v10;
+  int v11;
+  float v12;
+  SND_XACT_CUE *SoundCue;
+  int v14;
+  int v15;
+  char Buffer[32];
 
-  if ( !dword_E784F8[6 * a1[1]] )
+  if ( !dword_E784F8[6 * sndAxv[1]] )
     return 0xFFFFFFFF;
-  SoundCue = FindSoundCue(*a1, *((_WORD *)a1 + 0xA));
+  SoundCue = FindSoundCue(*sndAxv, *((uint16_t *)sndAxv + 0xA));
   if ( !SoundCue )
   {
     OSReport(byte_7A6614);
     return 0xFFFFFFFF;
   }
-  if ( a1[1] == 2 )
+  if ( sndAxv[1] == 2 )
   {
-    sprintf(Buffer, "%d", a1[2]);
-    v15 = (**(unsigned __int16 (__stdcall ***)(int, char *))dword_E7852C)(dword_E7852C, Buffer);
+    sprintf(Buffer, "%d", sndAxv[2]);
+    v15 = (**(uint16_t (__stdcall ***)(int, char *))dword_E7852C)(dword_E7852C, Buffer);
   }
   else
   {
-    v15 = *((unsigned __int16 *)a1 + 4);
+    v15 = *((uint16_t *)sndAxv + 4);
   }
   for ( i = 0; i < 0x40; ++i )
   {
     mb = Snd_axv_work_get_mb(i);
-    v4 = mb;
+    sndAxv2 = mb;
     if ( mb->be_flag )
     {
-      xact_cue_no_0 = mb->xact_cue_no_0;
-      if ( v4->xact_cue_no_0 != *a1 && v4->field_18 != a1[6] )
+      xact_cue_no = mb->xact_cue_no_0;
+      if ( sndAxv2->xact_cue_no_0 != *sndAxv && sndAxv2->field_18 != sndAxv[6] )
       {
-        v6 = FindSoundCue(xact_cue_no_0, 1);
-        if ( v6 )
+        sndXactCue = FindSoundCue(xact_cue_no, 1);
+        if ( sndXactCue )
         {
-          if ( v6->Cue_8 )
+          if ( sndXactCue->Cue_8 )
           {
-            if ( v6->field_C )
+            if ( sndXactCue->field_C )
             {
-              if ( v4->req_no_8 == a1[2] && v6->blk_no_mb_4 == a1[1] )
+              if ( sndAxv2->req_no_8 == sndAxv[2] && sndXactCue->blk_no_mb_4 == sndAxv[1] )
               {
-                if ( v4->field_para_related_20 == 1
-                  || (Cue_8 = v6->Cue_8,
+                if ( sndAxv2->field_para_related_20 == 1
+                  || (Cue = sndXactCue->Cue_8,
                       v14 = 0,
-                      Cue_8->GetProperties(Cue_8, (XACT_CUE_INSTANCE_PROPERTIES **)&v14),
-                      *(_BYTE *)(v14 + 0x10D) >= *(_BYTE *)(v14 + 0x10C))
-                  && v4->field_para_related_20 != 1 )
+                      Cue->GetProperties(Cue, (XACT_CUE_INSTANCE_PROPERTIES **)&v14),
+                      *(uint8_t *)(v14 + 0x10D) >= *(uint8_t *)(v14 + 0x10C))
+                  && sndAxv2->field_para_related_20 != 1 )
                 {
-                  Snd_stop_voice_work(v4);
+                  Snd_stop_voice_work(sndAxv2);
                 }
               }
             }
@@ -743,15 +726,15 @@ uint32_t __cdecl SndSePlay(_DWORD *a1)
       }
     }
   }
-  v8 = SoundCue->Cue_8;
-  p_Cue_8 = &SoundCue->Cue_8;
-  if ( v8 )
+  Cue2 = SoundCue->Cue_8;
+  p_Cue = &SoundCue->Cue_8;
+  if ( Cue2 )
   {
-    v8->Destroy(SoundCue->Cue_8);
-    *p_Cue_8 = 0;
+    Cue2->Destroy(SoundCue->Cue_8);
+    *p_Cue = 0;
     OSReport(asc_7A65CC);
   }
-  if ( (&dword_E784FC)[6 * a1[1]]->Play((&dword_E784FC)[6 * a1[1]], v15, 0, 0, p_Cue_8) )
+  if ( (&dword_E784FC)[6 * sndAxv[1]]->Play((&dword_E784FC)[6 * sndAxv[1]], v15, 0, 0, p_Cue) )
   {
     SoundCue->field_C = 0;
     SoundCue->work_id_mb_0 = 0xFFFFFFFF;
@@ -759,26 +742,21 @@ uint32_t __cdecl SndSePlay(_DWORD *a1)
   }
   else
   {
-    v10 = a1[2];
-    a1[3] = 1;
+    v10 = sndAxv[2];
+    sndAxv[3] = 1;
     SoundCue->field_14 = v10;
-    v12 = (float)(int)a1[0x11];
-    SYNSetMasterVolume(*a1, *((_WORD *)a1 + 0xA), v12);
-    if ( a1[0x12] )
-      nullfunc_106(*a1, *((unsigned __int16 *)a1 + 0xA));
-    if ( *((_BYTE *)a1 + 0x7F) )
-      AXSetVoiceLpf_nullsub(*a1, *((unsigned __int16 *)a1 + 0xA), *((char *)a1 + 0x80));
+    v12 = (float)(int)sndAxv[0x11];
+    SYNSetMasterVolume(*sndAxv, *((uint16_t *)sndAxv + 0xA), v12);
+    if ( sndAxv[0x12] )
+      nullfunc_106(*sndAxv, *((uint16_t *)sndAxv + 0xA));
+    if ( *((uint8_t *)sndAxv + 0x7F) )
+      AXSetVoiceLpf_nullsub(*sndAxv, *((uint16_t *)sndAxv + 0xA), *((char *)sndAxv + 0x80));
     v11 = dword_E78638 + 1;
-    a1[7] = dword_E78638 + 1;
+    ((SND_AXV *)sndAxv)->field_1C = dword_E78638 + 1;
     dword_E78638 = v11;
     return SoundCue->work_id_mb_0;
   }
 }
-// 70F4: using guessed type int __cdecl j_AXSetVoiceLpf_nullsub(_DWORD, _DWORD, _DWORD);
-// B6A4: using guessed type int __cdecl j_nullfunc_106(_DWORD, _DWORD);
-// E784F8: using guessed type int dword_E784F8[];
-// E7852C: using guessed type int dword_E7852C;
-// E78638: using guessed type int dword_E78638;
 
 //======================================================================
 // Audio_Processing_577780
@@ -788,12 +766,12 @@ uint32_t __cdecl SndSePlay(_DWORD *a1)
 //======================================================================
 int Audio_Processing_577780()
 {
-  int v0; // esi
+  int no2;
 
-  v0 = 0;
-  while ( !Snd_axv_work_get_mb(v0)->be_flag )
+  no2 = 0;
+  while ( !Snd_axv_work_get_mb(no2)->be_flag )
   {
-    if ( ++v0 >= 0x40 )
+    if ( ++no2 >= 0x40 )
     {
       dword_E78638 = 0;
       return 1;
@@ -801,7 +779,6 @@ int Audio_Processing_577780()
   }
   return 0;
 }
-// E78638: using guessed type int dword_E78638;
 
 //======================================================================
 // Snd_voice_work_open_ck
@@ -809,64 +786,64 @@ int Audio_Processing_577780()
 // 1.1.0 FO: 0x00576BC0 | RVA: 0x005777C0 | VA: 0x009777C0 | code: changed
 // called by: iss_new_voice_work
 //======================================================================
-SND_AXV *__cdecl Snd_voice_work_open_ck(int blk_no, int req_no)
+SND_AXV *Snd_voice_work_open_ck(int blk_no, int req_no)
 {
-  int v2; // edi
-  uint32_t v3; // ebx
-  SND_AXV *mb; // eax
-  SND_AXV *v5; // esi
-  uint32_t v6; // edx
-  int v8; // ebx
-  int v9; // edx
-  signed int v10; // esi
-  int i; // edi
-  int v12; // eax
-  _DWORD *v13; // ecx
-  int v14; // ecx
-  signed int *v15; // eax
-  SND_AXV *v16; // eax
-  SND_AXV *v17; // [esp+Ch] [ebp-310h]
-  int v18; // [esp+10h] [ebp-30Ch]
-  uint32_t *v19; // [esp+14h] [ebp-308h]
-  signed int v20; // [esp+14h] [ebp-308h]
-  _DWORD v21[192]; // [esp+18h] [ebp-304h] BYREF
+  int no2;
+  uint32_t v3;
+  SND_AXV *mb;
+  SND_AXV *sndAxv;
+  uint32_t v6;
+  int no3;
+  int v9;
+  int v10;
+  int i;
+  int v12;
+  uint32_t *v13;
+  int v14;
+  int *v15;
+  SND_AXV *sndAxv2;
+  SND_AXV *sndAxv3;
+  int no4;
+  uint32_t *v19;
+  int v20;
+  uint32_t v21[192];
 
-  v2 = 0;
-  v17 = 0;
+  no2 = 0;
+  sndAxv3 = 0;
   v3 = 0;
-  v18 = 0;
+  no4 = 0;
   memset(v21, 0xFFFFFFFF, sizeof(v21));
   v19 = &v21[1];
   do
   {
-    mb = Snd_axv_work_get_mb(v2);
-    v5 = mb;
+    mb = Snd_axv_work_get_mb(no2);
+    sndAxv = mb;
     if ( !mb->be_flag )
-      return Snd_axv_work_get_mb(v2);
+      return Snd_axv_work_get_mb(no2);
     if ( blk_no == mb->blk_no_4 && req_no == mb->req_no_8 && (!v3 || mb->field_1C < v3) )
     {
       v3 = mb->field_1C;
-      v17 = Snd_axv_work_get_mb(v2);
-      v18 = v2;
+      sndAxv3 = Snd_axv_work_get_mb(no2);
+      no4 = no2;
     }
-    if ( v5->blk_no_4 == 6 )
+    if ( sndAxv->blk_no_4 == 6 )
     {
-      v6 = v5->field_1C;
-      v19[0xFFFFFFFF] = v5->req_no_8;
+      v6 = sndAxv->field_1C;
+      v19[-1] = sndAxv->req_no_8;
       *v19 = v6;
     }
     v19 += 3;
-    ++v2;
+    ++no2;
   }
-  while ( v2 < 0x40 );
-  if ( v17 )
+  while ( no2 < 0x40 );
+  if ( sndAxv3 )
   {
-    Snd_stop_voice_work(v17);
-    return Snd_axv_work_get_mb(v18);
+    Snd_stop_voice_work(sndAxv3);
+    return Snd_axv_work_get_mb(no4);
   }
   else
   {
-    v8 = 0xFFFFFFFF;
+    no3 = 0xFFFFFFFF;
     v9 = 0;
     v20 = 0xFFFFFFFF;
     v10 = 0xFFFFFF9C;
@@ -878,7 +855,7 @@ SND_AXV *__cdecl Snd_voice_work_open_ck(int blk_no, int req_no)
         v13 = &v21[3];
         do
         {
-          if ( v9 != v12 - 2 && v21[i] == v13[0xFFFFFFFD] )
+          if ( v9 != v12 - 2 && v21[i] == v13[-3] )
             ++v21[i + 2];
           if ( v9 != v12 - 1 && v21[i] == *v13 )
             ++v21[i + 2];
@@ -890,7 +867,7 @@ SND_AXV *__cdecl Snd_voice_work_open_ck(int blk_no, int req_no)
           v13 += 0xC;
         }
         while ( v12 - 2 < 0x40 );
-        v8 = 0xFFFFFFFF;
+        no3 = 0xFFFFFFFF;
         if ( v21[i + 2] > v20 )
           v20 = v21[i + 2];
       }
@@ -905,36 +882,36 @@ SND_AXV *__cdecl Snd_voice_work_open_ck(int blk_no, int req_no)
       if ( v20 == v15[1] && (v10 == 0xFFFFFF9C || *v15 < v10) )
       {
         v10 = *v15;
-        v8 = v14 - 2;
+        no3 = v14 - 2;
       }
       if ( v20 == v15[4] && (v10 == 0xFFFFFF9C || v15[3] < v10) )
       {
         v10 = v15[3];
-        v8 = v14 - 1;
+        no3 = v14 - 1;
       }
       if ( v20 == v15[7] && (v10 == 0xFFFFFF9C || v15[6] < v10) )
       {
         v10 = v15[6];
-        v8 = v14;
+        no3 = v14;
       }
       if ( v20 == v15[0xA] && (v10 == 0xFFFFFF9C || v15[9] < v10) )
       {
         v10 = v15[9];
-        v8 = v14 + 1;
+        no3 = v14 + 1;
       }
       v14 += 4;
       v15 += 0xC;
     }
     while ( v14 - 2 < 0x40 );
-    if ( v8 == 0xFFFFFFFF )
+    if ( no3 == 0xFFFFFFFF )
     {
       return 0;
     }
     else
     {
-      v16 = Snd_axv_work_get_mb(v8);
-      Snd_stop_voice_work(v16);
-      return Snd_axv_work_get_mb(v8);
+      sndAxv2 = Snd_axv_work_get_mb(no3);
+      Snd_stop_voice_work(sndAxv2);
+      return Snd_axv_work_get_mb(no3);
     }
   }
 }
@@ -947,9 +924,9 @@ SND_AXV *__cdecl Snd_voice_work_open_ck(int blk_no, int req_no)
 //======================================================================
 int Sound_CleanupArray()
 {
-  int *pSoundPtr; // esi
-  _DWORD *pDataPtr; // edi
-  int result; // eax
+  int *pSoundPtr;
+  uint32_t *pDataPtr;
+  int result;
 
   pSoundPtr = (int *)&unk_E784E8;
   do
@@ -964,18 +941,18 @@ int Sound_CleanupArray()
   while ( (int)pSoundPtr < (int)&dword_E78638 );
   return result;
 }
-// E78638: using guessed type int dword_E78638;
 
 //======================================================================
 // SndSeObjInit
 // FO: 0x00575B60 | RVA: 0x00576760 | VA: 0x00976760 | address: VERIFIED
 // 1.1.0 FO: 0x00576F40 | RVA: 0x00577B40 | VA: 0x00977B40 | code: same
 // called by: nobody found
+// call: void __usercall SndSeObjInit(int a1@<esi>)
 //======================================================================
-void __usercall SndSeObjInit(int a1@<esi>)
+void SndSeObjInit(int a1)
 {
-  *((_DWORD *)&unk_E784F4 + 6 * a1) = 0;
-  *((_DWORD *)&unk_E784E8 + 6 * a1) = 0;
+  *((uint32_t *)&unk_E784F4 + 6 * a1) = 0;
+  *((uint32_t *)&unk_E784E8 + 6 * a1) = 0;
   Audio_Control_57B270((int)&unk_E784E8 + 0x18 * a1);
   Object_Cleanup((int)&unk_E784F4 + 0x18 * a1);
   StopAudioCue(a1);
@@ -988,15 +965,15 @@ void __usercall SndSeObjInit(int a1@<esi>)
 // 1.1.0 FO: 0x00576FA0 | RVA: 0x00577BA0 | VA: 0x00977BA0 | code: same
 // called by: gameDoordemo
 //======================================================================
-void __cdecl SndSeObjInit_0(int a1)
+void SndSeObjInit_0(int a1)
 {
-  _DWORD *v1; // edi
+  uint32_t *pObject;
 
-  v1 = (_DWORD *)((char *)&unk_E784F4 + 0x18 * a1);
-  *v1 = 0;
-  *((_DWORD *)&unk_E784E8 + 6 * a1) = 0;
+  pObject = (uint32_t *)((char *)&unk_E784F4 + 0x18 * a1);
+  *pObject = 0;
+  *((uint32_t *)&unk_E784E8 + 6 * a1) = 0;
   Audio_Control_57B270((int)&unk_E784E8 + 0x18 * a1);
-  Object_Cleanup((int)v1);
+  Object_Cleanup((int)pObject);
   StopAudioCue(a1);
   OSReport(asc_7A6644, a1);
 }
@@ -1006,24 +983,25 @@ void __cdecl SndSeObjInit_0(int a1)
 // FO: 0x00575C20 | RVA: 0x00576820 | VA: 0x00976820 | address: VERIFIED
 // 1.1.0 FO: 0x00577000 | RVA: 0x00577C00 | VA: 0x00977C00 | code: same
 // called by: SndFileToLoad
+// call: uint32_t __usercall SndFileToLoad_LoadWaveBank@<eax>(int a1@<eax>, int a2@<esi>)
 //======================================================================
-unsigned int __usercall SndFileToLoad_LoadWaveBank@<eax>(int a1@<eax>, int a2@<esi>)
+uint32_t SndFileToLoad_LoadWaveBank(int a1, int a2)
 {
-  void *v3; // eax
-  DVDFileInfo *v4; // edi
-  size_t v6; // [esp-8h] [ebp-Ch]
+  void *alignedMallocRet;
+  DVDFileInfo *dVDFileInfo;
+  size_t v6;
 
-  v6 = *(_DWORD *)(a1 + 0x38);
-  *(_DWORD *)a2 = v6;
-  v3 = _aligned_malloc(v6, 0);
-  v4 = (DVDFileInfo *)(a1 + 4);
-  *(_DWORD *)(a2 + 4) = v3;
-  if ( v3 )
+  v6 = *(uint32_t *)(a1 + 0x38);
+  *(uint32_t *)a2 = v6;
+  alignedMallocRet = _aligned_malloc(v6, 0);
+  dVDFileInfo = (DVDFileInfo *)(a1 + 4);
+  *(uint32_t *)(a2 + 4) = alignedMallocRet;
+  if ( alignedMallocRet )
   {
-    if ( LFS_ReadFile(v4, v3) )
+    if ( LFS_ReadFile(dVDFileInfo, alignedMallocRet) )
     {
-      DVDClose(v4);
-      if ( SndFileToLoad_CreateWaveBank_mb((_DWORD *)a2) )
+      DVDClose(dVDFileInfo);
+      if ( SndFileToLoad_CreateWaveBank_mb((uint32_t *)a2) )
       {
         return 0;
       }
@@ -1035,16 +1013,16 @@ unsigned int __usercall SndFileToLoad_LoadWaveBank@<eax>(int a1@<eax>, int a2@<e
     }
     else
     {
-      DVDClose(v4);
+      DVDClose(dVDFileInfo);
       _aligned_free(*(void **)(a2 + 4));
-      *(_DWORD *)(a2 + 4) = 0;
+      *(uint32_t *)(a2 + 4) = 0;
       StartErrorHandling();
       return 0x80004005;
     }
   }
   else
   {
-    DVDClose(v4);
+    DVDClose(dVDFileInfo);
     return 0x8007000E;
   }
 }
@@ -1054,24 +1032,25 @@ unsigned int __usercall SndFileToLoad_LoadWaveBank@<eax>(int a1@<eax>, int a2@<e
 // FO: 0x00575CD0 | RVA: 0x005768D0 | VA: 0x009768D0 | address: VERIFIED
 // 1.1.0 FO: 0x005770B0 | RVA: 0x00577CB0 | VA: 0x00977CB0 | code: same
 // called by: SndFileToLoad
+// call: uint32_t __usercall SndFileToLoad_LoadSoundBank@<eax>(int a1@<eax>, int a2@<esi>)
 //======================================================================
-unsigned int __usercall SndFileToLoad_LoadSoundBank@<eax>(int a1@<eax>, int a2@<esi>)
+uint32_t SndFileToLoad_LoadSoundBank(int a1, int a2)
 {
-  void *v3; // eax
-  DVDFileInfo *v4; // edi
-  size_t v6; // [esp-Ch] [ebp-10h]
+  void *hapAllocMemRet;
+  DVDFileInfo *dVDFileInfo;
+  size_t Size;
 
-  v6 = *(_DWORD *)(a1 + 0x7C);
-  *(_DWORD *)a2 = v6;
-  v3 = Hap_AllocMem(v6, "src\\Hap\\XBOX360\\nySnd\\nhSndSE.cpp", 0x1AE);
-  v4 = (DVDFileInfo *)(a1 + 0x48);
-  *(_DWORD *)(a2 + 4) = v3;
-  if ( v3 )
+  Size = *(uint32_t *)(a1 + 0x7C);
+  *(uint32_t *)a2 = Size;
+  hapAllocMemRet = Hap_AllocMem(Size, "src\\Hap\\XBOX360\\nySnd\\nhSndSE.cpp", 0x1AE);
+  dVDFileInfo = (DVDFileInfo *)(a1 + 0x48);
+  *(uint32_t *)(a2 + 4) = hapAllocMemRet;
+  if ( hapAllocMemRet )
   {
-    if ( LFS_ReadFile(v4, v3) )
+    if ( LFS_ReadFile(dVDFileInfo, hapAllocMemRet) )
     {
-      DVDClose(v4);
-      if ( SndFileToLoad_CreateSoundBank_mb((_DWORD *)a2) )
+      DVDClose(dVDFileInfo);
+      if ( SndFileToLoad_CreateSoundBank_mb((uint32_t *)a2) )
       {
         return 0;
       }
@@ -1083,16 +1062,16 @@ unsigned int __usercall SndFileToLoad_LoadSoundBank@<eax>(int a1@<eax>, int a2@<
     }
     else
     {
-      DVDClose(v4);
+      DVDClose(dVDFileInfo);
       Hap_FreeMem(*(void **)(a2 + 4));
-      *(_DWORD *)(a2 + 4) = 0;
+      *(uint32_t *)(a2 + 4) = 0;
       StartErrorHandling();
       return 0x80004005;
     }
   }
   else
   {
-    DVDClose(v4);
+    DVDClose(dVDFileInfo);
     return 0x8007000E;
   }
 }
@@ -1103,38 +1082,38 @@ unsigned int __usercall SndFileToLoad_LoadSoundBank@<eax>(int a1@<eax>, int a2@<
 // 1.1.0 FO: 0x00577170 | RVA: 0x00577D70 | VA: 0x00977D70 | code: same
 // called by: Snd_iss_new_seq_work
 //======================================================================
-uint32_t __cdecl SndSeqPlay(SND_SEQ *a1)
+uint32_t SndSeqPlay(SND_SEQ *sndSeq)
 {
-  SND_XACT_CUE *SoundCue; // eax
-  SND_XACT_CUE *v2; // edi
-  IXACT3Cue *Cue_8; // eax
-  SND_XACT_STR *AudioStructPtr; // eax
-  float ax_vol; // [esp+18h] [ebp-Ch]
+  SND_XACT_CUE *SoundCue;
+  SND_XACT_CUE *sndXactCue;
+  IXACT3Cue *Cue;
+  SND_XACT_STR *AudioStructPtr;
+  float ax_vol;
 
-  SoundCue = FindSoundCue(a1->xact_cue_no_0, a1->field_14);
-  v2 = SoundCue;
+  SoundCue = FindSoundCue(sndSeq->xact_cue_no_0, sndSeq->field_14);
+  sndXactCue = SoundCue;
   if ( SoundCue )
   {
-    Cue_8 = SoundCue->Cue_8;
-    if ( Cue_8 )
+    Cue = SoundCue->Cue_8;
+    if ( Cue )
     {
-      Cue_8->Destroy(Cue_8);
-      v2->Cue_8 = 0;
+      Cue->Destroy(Cue);
+      sndXactCue->Cue_8 = 0;
       OSReport(asc_7A66DC);
     }
     AudioStructPtr = GetAudioStructPtr();
-    if ( AudioStructPtr->SoundBank_28->Play(AudioStructPtr->SoundBank_28, a1->field_8, 0, 0, &v2->Cue_8) >= 0 )
+    if ( AudioStructPtr->SoundBank_28->Play(AudioStructPtr->SoundBank_28, sndSeq->field_8, 0, 0, &sndXactCue->Cue_8) >= 0 )
     {
-      v2->field_14 = a1->field_8;
-      ax_vol = (float)a1->ax_vol;
-      SYNSetMasterVolume(a1->xact_cue_no_0, a1->field_14, ax_vol);
-      return v2->work_id_mb_0;
+      sndXactCue->field_14 = sndSeq->field_8;
+      ax_vol = (float)sndSeq->ax_vol;
+      SYNSetMasterVolume(sndSeq->xact_cue_no_0, sndSeq->field_14, ax_vol);
+      return sndXactCue->work_id_mb_0;
     }
     else
     {
       OSReport(byte_7A66AC);
-      v2->field_C = 0;
-      v2->work_id_mb_0 = 0xFFFFFFFF;
+      sndXactCue->field_C = 0;
+      sndXactCue->work_id_mb_0 = 0xFFFFFFFF;
       return 0xFFFFFFFF;
     }
   }
@@ -1151,23 +1130,23 @@ uint32_t __cdecl SndSeqPlay(SND_SEQ *a1)
 // 1.1.0 FO: 0x00577260 | RVA: 0x00577E60 | VA: 0x00977E60 | code: same
 // called by: CloseHandleAsync
 //======================================================================
-int __cdecl SndFileToLoad(int a1)
+int SndFileToLoad(int a1)
 {
-  int v1; // esi
+  int v1;
 
-  v1 = *(_DWORD *)(a1 + 0x98);
-  *((_DWORD *)&unk_E784F4 + 6 * v1) = 0;
-  *((_DWORD *)&unk_E784E8 + 6 * v1) = 0;
+  v1 = *(uint32_t *)(a1 + 0x98);
+  *((uint32_t *)&unk_E784F4 + 6 * v1) = 0;
+  *((uint32_t *)&unk_E784E8 + 6 * v1) = 0;
   Audio_Control_57B270((int)&unk_E784E8 + 0x18 * v1);
   Object_Cleanup((int)&unk_E784F4 + 0x18 * v1);
   StopAudioCue(v1);
   OSReport(asc_7A6644, v1);
-  if ( SndFileToLoad_LoadWaveBank(a1, (int)&unk_E784E8 + 0x18 * *(_DWORD *)(a1 + 0x98)) )
+  if ( SndFileToLoad_LoadWaveBank(a1, (int)&unk_E784E8 + 0x18 * *(uint32_t *)(a1 + 0x98)) )
   {
     OSPanic_nullsub("src\\Hap\\XBOX360\\nySnd\\nhSndSE.cpp", 0x21, "[SndFileToLoad] WaveBank Load Error!\n");
     return 0;
   }
-  else if ( SndFileToLoad_LoadSoundBank(a1, (int)&unk_E784F4 + 0x18 * *(_DWORD *)(a1 + 0x98)) )
+  else if ( SndFileToLoad_LoadSoundBank(a1, (int)&unk_E784F4 + 0x18 * *(uint32_t *)(a1 + 0x98)) )
   {
     OSPanic_nullsub("src\\Hap\\XBOX360\\nySnd\\nhSndSE.cpp", 0x28, "[SndFileToLoad] SoundBank Load Error!\n");
     return 0;
@@ -1178,7 +1157,6 @@ int __cdecl SndFileToLoad(int a1)
     return 1;
   }
 }
-// C842: using guessed type int j_OSPanic_nullsub(_DWORD, _DWORD, const char *, ...);
 
 //======================================================================
 // GetAudioStructPtr
@@ -1210,10 +1188,10 @@ BOOL IsSoundDataLoaded()
 //======================================================================
 void *InitializeSoundSequencers()
 {
-  int seqIndex; // edi
-  SND_SEQ *pSeqWork; // esi
-  int remainingCount; // ebx
-  void *result; // eax
+  int seqIndex;
+  SND_SEQ *pSeqWork;
+  int remainingCount;
+  void *result;
 
   seqIndex = 0;
   pSeqWork = Snd_seq_work;
@@ -1253,24 +1231,23 @@ void *__cdecl cEm_init_structure(cEm *cEm_obj, __int16 init_value)
 // 1.1.0 FO: 0x005796D0 | RVA: 0x0057A2D0 | VA: 0x0097A2D0 | code: same
 // called by: SndInit, noxref_56B660
 //======================================================================
-void __cdecl XAudio2_InitXACTCues()
+void XAudio2_InitXACTCues()
 {
-  SND_XACT_CUE *v0; // eax
+  SND_XACT_CUE *sndXactCue;
 
-  v0 = g_xact_cue_mb;
+  sndXactCue = g_xact_cue_mb;
   do
   {
-    v0->blk_no_mb_4 = 0xFFFF;
-    v0->work_id_mb_0 = 0xFFFFFFFF;
-    v0->snd_id_mb_10 = 0;
-    v0->field_C = 0;
-    v0->field_14 = 0xFFFFFFFF;
-    v0->Cue_8 = 0;
-    ++v0;
+    sndXactCue->blk_no_mb_4 = 0xFFFF;
+    sndXactCue->work_id_mb_0 = 0xFFFFFFFF;
+    sndXactCue->snd_id_mb_10 = 0;
+    sndXactCue->field_C = 0;
+    sndXactCue->field_14 = 0xFFFFFFFF;
+    sndXactCue->Cue_8 = 0;
+    ++sndXactCue;
   }
-  while ( (int)v0 < (int)&flt_E7C190 );
+  while ( (int)sndXactCue < (int)&flt_E7C190 );
 }
-// E7C190: using guessed type float flt_E7C190;
 
 //======================================================================
 // XactCue_alloc_578F40
@@ -1281,9 +1258,9 @@ void __cdecl XAudio2_InitXACTCues()
 //======================================================================
 SND_XACT_CUE *XactCue_alloc_578F40()
 {
-  uint32_t v0; // ecx
-  uint32_t *v1; // eax
-  SND_XACT_CUE *result; // eax
+  uint32_t v0;
+  uint32_t *v1;
+  SND_XACT_CUE *result;
 
   v0 = 1;
   v1 = &g_xact_cue_mb[1].field_C;
@@ -1299,7 +1276,6 @@ SND_XACT_CUE *XactCue_alloc_578F40()
   result->work_id_mb_0 = v0;
   return result;
 }
-// E7C19C: using guessed type uint32_t dword_E7C19C;
 
 //======================================================================
 // XactCue_find_578F90
@@ -1328,7 +1304,6 @@ SND_XACT_CUE *__cdecl XactCue_find_578F90(__int16 a1, int a2, __int16 a3)
   }
   return &g_xact_cue_mb[v3];
 }
-// E7C194: using guessed type float flt_E7C194;
 
 //======================================================================
 // Find_XACT_Cue_By_Parameters
@@ -1337,7 +1312,7 @@ SND_XACT_CUE *__cdecl XactCue_find_578F90(__int16 a1, int a2, __int16 a3)
 // name: LIKELY (was unnamed in the original listing)
 // called by: SndStreamPlay, Snd_stream_player
 //======================================================================
-SND_XACT_CUE *__cdecl Find_XACT_Cue_By_Parameters(int a1, int a2, int a3, __int16 a4)
+SND_XACT_CUE *Find_XACT_Cue_By_Parameters(int a1, int a2, int a3, int16_t a4)
 {
   if ( g_xact_cue_mb[a1].field_C == 1
     && g_xact_cue_mb[a1].snd_id_mb_10 == a4
@@ -1359,7 +1334,7 @@ SND_XACT_CUE *__cdecl Find_XACT_Cue_By_Parameters(int a1, int a2, int a3, __int1
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-uint16_t __cdecl XactCue_getSndId_579050(int a1)
+uint16_t XactCue_getSndId_579050(int a1)
 {
   if ( g_xact_cue_mb[a1].field_C == 1 )
     return g_xact_cue_mb[a1].snd_id_mb_10;
@@ -1374,7 +1349,7 @@ uint16_t __cdecl XactCue_getSndId_579050(int a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: Get_XACT_Cue_State_Flag, SndSePlay, SndSeqPlay
 //======================================================================
-SND_XACT_CUE *__cdecl FindSoundCue(int a1, __int16 a2)
+SND_XACT_CUE *FindSoundCue(int a1, int16_t a2)
 {
   if ( g_xact_cue_mb[a1].field_C == 1 && g_xact_cue_mb[a1].snd_id_mb_10 == a2 )
     return &g_xact_cue_mb[a1];
@@ -1388,29 +1363,28 @@ SND_XACT_CUE *__cdecl FindSoundCue(int a1, __int16 a2)
 // 1.1.0 FO: 0x005798A0 | RVA: 0x0057A4A0 | VA: 0x0097A4A0 | code: same
 // called by: Snd_iss_new_seq_work, iss_new_voice_work
 //======================================================================
-uint32_t __cdecl AllocateSoundCue(uint16_t a1, uint16_t a2)
+uint32_t AllocateSoundCue(uint16_t a1, uint16_t a2)
 {
-  uint32_t cueIndex; // eax
-  uint32_t *pCueArray; // ecx
-  uint32_t v4; // ecx
+  uint32_t cueIndex;
+  uint32_t *pCueArray;
+  uint32_t cueIndex2;
 
   cueIndex = 0;
   pCueArray = &g_xact_cue_mb[0].field_14;
-  while ( pCueArray[0xFFFFFFFE] || *pCueArray != 0xFFFFFFFF )
+  while ( pCueArray[-2] || *pCueArray != 0xFFFFFFFF )
   {
     pCueArray += 6;
     ++cueIndex;
     if ( (int)pCueArray >= (int)dword_E7C1A4 )
       return 0xFFFFFFFF;
   }
-  v4 = cueIndex;
-  g_xact_cue_mb[v4].blk_no_mb_4 = a1;
-  g_xact_cue_mb[v4].field_C = 1;
-  g_xact_cue_mb[v4].snd_id_mb_10 = a2;
-  g_xact_cue_mb[v4].work_id_mb_0 = cueIndex;
+  cueIndex2 = cueIndex;
+  g_xact_cue_mb[cueIndex2].blk_no_mb_4 = a1;
+  g_xact_cue_mb[cueIndex2].field_C = 1;
+  g_xact_cue_mb[cueIndex2].snd_id_mb_10 = a2;
+  g_xact_cue_mb[cueIndex2].work_id_mb_0 = cueIndex;
   return cueIndex;
 }
-// E7C1A4: using guessed type uint32_t dword_E7C1A4[119];
 
 //======================================================================
 // AllocateAudioCue
@@ -1418,30 +1392,29 @@ uint32_t __cdecl AllocateSoundCue(uint16_t a1, uint16_t a2)
 // 1.1.0 FO: 0x00579920 | RVA: 0x0057A520 | VA: 0x0097A520 | code: same
 // called by: Snd_str_prepare
 //======================================================================
-uint32_t __cdecl AllocateAudioCue(uint16_t a1, uint32_t a2, uint16_t a3)
+uint32_t AllocateAudioCue(uint16_t a1, uint32_t a2, uint16_t a3)
 {
-  uint32_t cueIndex; // eax
-  uint32_t *pCuePtr; // ecx
-  uint32_t v5; // ecx
+  uint32_t cueIndex;
+  uint32_t *pCuePtr;
+  uint32_t cueIndex2;
 
   cueIndex = 0;
   pCuePtr = &g_xact_cue_mb[0].field_14;
-  while ( pCuePtr[0xFFFFFFFE] || *pCuePtr != 0xFFFFFFFF )
+  while ( pCuePtr[-2] || *pCuePtr != 0xFFFFFFFF )
   {
     pCuePtr += 6;
     ++cueIndex;
     if ( (int)pCuePtr >= (int)dword_E7C1A4 )
       return 0xFFFFFFFF;
   }
-  v5 = cueIndex;
-  g_xact_cue_mb[v5].blk_no_mb_4 = a1;
-  g_xact_cue_mb[v5].snd_id_mb_10 = a3;
-  g_xact_cue_mb[v5].field_C = 1;
-  g_xact_cue_mb[v5].field_14 = a2;
-  g_xact_cue_mb[v5].work_id_mb_0 = cueIndex;
+  cueIndex2 = cueIndex;
+  g_xact_cue_mb[cueIndex2].blk_no_mb_4 = a1;
+  g_xact_cue_mb[cueIndex2].snd_id_mb_10 = a3;
+  g_xact_cue_mb[cueIndex2].field_C = 1;
+  g_xact_cue_mb[cueIndex2].field_14 = a2;
+  g_xact_cue_mb[cueIndex2].work_id_mb_0 = cueIndex;
   return cueIndex;
 }
-// E7C1A4: using guessed type uint32_t dword_E7C1A4[119];
 
 //======================================================================
 // XAudio2_XACTCUE_DestroyAll
@@ -1451,16 +1424,15 @@ uint32_t __cdecl AllocateAudioCue(uint16_t a1, uint32_t a2, uint16_t a3)
 //======================================================================
 int XAudio2_XACTCUE_DestroyAll()
 {
-  SND_XACT_CUE *v0; // esi
-  int result; // eax
+  SND_XACT_CUE *sndXactCue;
+  int result;
 
-  v0 = g_xact_cue_mb;
+  sndXactCue = g_xact_cue_mb;
   do
-    result = XAudio2_XACTCUE_Destroy(v0++);
-  while ( (int)v0 < (int)&flt_E7C190 );
+    result = XAudio2_XACTCUE_Destroy(sndXactCue++);
+  while ( (int)sndXactCue < (int)&flt_E7C190 );
   return result;
 }
-// E7C190: using guessed type float flt_E7C190;
 
 //======================================================================
 // XAudio2_XACTCUE_Destroy_0
@@ -1468,9 +1440,9 @@ int XAudio2_XACTCUE_DestroyAll()
 // 1.1.0 FO: 0x005799D0 | RVA: 0x0057A5D0 | VA: 0x0097A5D0 | code: same
 // called by: Snd_axv_work_close_check, Snd_axv_work_note_off, Snd_midi_sequencer, axv_close_ck_main, axv_work_adsr, seq_fade_check, seq_play_end, seq_player (+1 more)
 //======================================================================
-int __cdecl XAudio2_XACTCUE_Destroy_0(int a1)
+int XAudio2_XACTCUE_Destroy_0(int a1)
 {
-  int result; // eax
+  int result;
 
   result = 0;
   if ( g_xact_cue_mb[a1].field_C == 1 )
@@ -1487,9 +1459,9 @@ int __cdecl XAudio2_XACTCUE_Destroy_0(int a1)
 // 1.1.0 FO: 0x00579A10 | RVA: 0x0057A610 | VA: 0x0097A610 | code: same
 // called by: nobody found
 //======================================================================
-int __cdecl XAudio2_XACTCUE_Destroy_1(int a1, __int16 blk_no, __int16 snd_id)
+int XAudio2_XACTCUE_Destroy_1(int a1, int16_t blk_no, int16_t snd_id)
 {
-  int result; // eax
+  int result;
 
   result = 0;
   if ( g_xact_cue_mb[a1].field_C == 1
@@ -1510,21 +1482,20 @@ int __cdecl XAudio2_XACTCUE_Destroy_1(int a1, __int16 blk_no, __int16 snd_id)
 //======================================================================
 int XAudio2_XACTCUE_DestroyActive()
 {
-  SND_XACT_CUE *p_snd_id_mb_10; // esi
-  int result; // eax
+  SND_XACT_CUE *p_snd_id_mb;
+  int result;
 
-  p_snd_id_mb_10 = (SND_XACT_CUE *)&g_xact_cue_mb[0].snd_id_mb_10;
+  p_snd_id_mb = (SND_XACT_CUE *)&g_xact_cue_mb[0].snd_id_mb_10;
   do
   {
-    result = LOWORD(p_snd_id_mb_10->work_id_mb_0);
-    if ( (result == 1 || result == 2) && p_snd_id_mb_10[-1u].field_14 == 1 )
-      result = XAudio2_XACTCUE_Destroy((SND_XACT_CUE *)((char *)p_snd_id_mb_10 - 0x10));
-    ++p_snd_id_mb_10;
+    result = LOWORD(p_snd_id_mb->work_id_mb_0);
+    if ( (result == 1 || result == 2) && p_snd_id_mb[-1u].field_14 == 1 )
+      result = XAudio2_XACTCUE_Destroy((SND_XACT_CUE *)((char *)p_snd_id_mb - 0x10));
+    ++p_snd_id_mb;
   }
-  while ( (int)p_snd_id_mb_10 < (int)&flt_E7C1A0 );
+  while ( (int)p_snd_id_mb < (int)&flt_E7C1A0 );
   return result;
 }
-// E7C1A0: using guessed type float flt_E7C1A0;
 
 //======================================================================
 // XAudio2_XACTCUE_DestroySndId
@@ -1532,7 +1503,7 @@ int XAudio2_XACTCUE_DestroyActive()
 // 1.1.0 FO: 0x00579AB0 | RVA: 0x0057A6B0 | VA: 0x0097A6B0 | code: same
 // called by: str_player_close
 //======================================================================
-void __cdecl XAudio2_XACTCUE_DestroySndId(int a1, __int16 a2)
+void XAudio2_XACTCUE_DestroySndId(int a1, int16_t a2)
 {
   if ( g_xact_cue_mb[a1].snd_id_mb_10 == a2 && g_xact_cue_mb[a1].field_C == 1 )
     XAudio2_XACTCUE_Destroy(&g_xact_cue_mb[a1]);
@@ -1544,29 +1515,29 @@ void __cdecl XAudio2_XACTCUE_DestroySndId(int a1, __int16 a2)
 // 1.1.0 FO: 0x00579B00 | RVA: 0x0057A700 | VA: 0x0097A700 | code: same
 // called by: SndEndCheck_0
 //======================================================================
-int __cdecl XAudio2_XACTCUE_GetState_0(int a1)
+int XAudio2_XACTCUE_GetState_0(int a1)
 {
-  int v1; // ecx
-  SND_AXV *v2; // eax
-  uint32_t xact_cue_no_0; // ecx
-  IXACT3Cue *Cue_8; // ecx
-  int v6; // [esp+0h] [ebp-4h] BYREF
+  int v1;
+  SND_AXV *sndAxv;
+  uint32_t xact_cue_no;
+  IXACT3Cue *Cue;
+  int v6;
 
   v6 = v1;
-  v2 = Snd_search_voice_work_snd_id(a1);
-  if ( !v2 )
+  sndAxv = Snd_search_voice_work_snd_id(a1);
+  if ( !sndAxv )
     return 0;
-  xact_cue_no_0 = v2->xact_cue_no_0;
-  if ( g_xact_cue_mb[xact_cue_no_0].field_C != 1 )
+  xact_cue_no = sndAxv->xact_cue_no_0;
+  if ( g_xact_cue_mb[xact_cue_no].field_C != 1 )
     return 0;
-  if ( g_xact_cue_mb[xact_cue_no_0].snd_id_mb_10 != v2->xact_snd_id_mb_14 )
+  if ( g_xact_cue_mb[xact_cue_no].snd_id_mb_10 != sndAxv->xact_snd_id_mb_14 )
     return 0;
-  Cue_8 = g_xact_cue_mb[xact_cue_no_0].Cue_8;
-  if ( !Cue_8 )
+  Cue = g_xact_cue_mb[xact_cue_no].Cue_8;
+  if ( !Cue )
     return 0;
-  if ( Cue_8->GetState(Cue_8, (unsigned int *)&v6) )
+  if ( Cue->GetState(Cue, (uint32_t *)&v6) )
     return 1;
-  return ((unsigned __int8)v6 >> 3) & 1;
+  return ((uint8_t)v6 >> 3) & 1;
 }
 // 57A703: variable 'v1' is possibly undefined
 
@@ -1576,29 +1547,29 @@ int __cdecl XAudio2_XACTCUE_GetState_0(int a1)
 // 1.1.0 FO: 0x00579B90 | RVA: 0x0057A790 | VA: 0x0097A790 | code: same
 // called by: SndEndCheck
 //======================================================================
-int __cdecl XAudio2_XACTCUE_GetState_1(int snd_id, int blk_no)
+int XAudio2_XACTCUE_GetState_1(int snd_id, int blk_no)
 {
-  SND_AXV *v2; // eax
-  uint32_t xact_cue_no_0; // ecx
-  IXACT3Cue *Cue_8; // ecx
-  char v6[4]; // [esp+4h] [ebp-4h] BYREF
+  SND_AXV *sndAxv;
+  uint32_t xact_cue_no;
+  IXACT3Cue *Cue;
+  char v6[4];
 
-  v2 = Snd_search_voice_work_snd_blk_id_mb(snd_id, blk_no);
-  if ( !v2 )
+  sndAxv = Snd_search_voice_work_snd_blk_id_mb(snd_id, blk_no);
+  if ( !sndAxv )
     return 0;
-  xact_cue_no_0 = v2->xact_cue_no_0;
-  if ( g_xact_cue_mb[xact_cue_no_0].field_C != 1 )
+  xact_cue_no = sndAxv->xact_cue_no_0;
+  if ( g_xact_cue_mb[xact_cue_no].field_C != 1 )
     return 0;
-  if ( g_xact_cue_mb[xact_cue_no_0].snd_id_mb_10 != v2->xact_snd_id_mb_14 )
+  if ( g_xact_cue_mb[xact_cue_no].snd_id_mb_10 != sndAxv->xact_snd_id_mb_14 )
     return 0;
-  if ( g_xact_cue_mb[xact_cue_no_0].blk_no_mb_4 != blk_no )
+  if ( g_xact_cue_mb[xact_cue_no].blk_no_mb_4 != blk_no )
     return 0;
-  Cue_8 = g_xact_cue_mb[xact_cue_no_0].Cue_8;
-  if ( !Cue_8 )
+  Cue = g_xact_cue_mb[xact_cue_no].Cue_8;
+  if ( !Cue )
     return 0;
-  if ( Cue_8->GetState(Cue_8, (unsigned int *)v6) )
+  if ( Cue->GetState(Cue, (uint32_t *)v6) )
     return 1;
-  return ((unsigned __int8)v6[0] >> 3) & 1;
+  return ((uint8_t)v6[0] >> 3) & 1;
 }
 
 //======================================================================
@@ -1607,15 +1578,15 @@ int __cdecl XAudio2_XACTCUE_GetState_1(int snd_id, int blk_no)
 // 1.1.0 FO: 0x00579C30 | RVA: 0x0057A830 | VA: 0x0097A830 | code: same
 // called by: Snd_axv_work_close_check, UpdateAudioCueStates, axv_close_ck_main, axv_work_adsr, axv_work_update_vol_pan
 //======================================================================
-unsigned int __cdecl XAudio2_XACTCUE_GetState(int a1)
+uint32_t XAudio2_XACTCUE_GetState(int a1)
 {
-  IXACT3Cue *Cue_8; // ecx
+  IXACT3Cue *Cue;
 
-  Cue_8 = g_xact_cue_mb[a1].Cue_8;
-  if ( !Cue_8
+  Cue = g_xact_cue_mb[a1].Cue_8;
+  if ( !Cue
     || g_xact_cue_mb[a1].field_14 == 0xFFFFFFFF && g_xact_cue_mb[a1].field_C == 1
     || !g_xact_cue_mb[a1].field_C
-    || Cue_8->GetState(Cue_8, (unsigned int *)&a1) )
+    || Cue->GetState(Cue, (uint32_t *)&a1) )
   {
     return 0xFFFFFFFF;
   }
@@ -1634,7 +1605,7 @@ unsigned int __cdecl XAudio2_XACTCUE_GetState(int a1)
 //======================================================================
 int XactCue_isAllFree_5794C0()
 {
-  uint32_t *v0; // eax
+  uint32_t *v0;
 
   v0 = &g_xact_cue_mb[0].field_C;
   while ( *v0 != 1 )
@@ -1645,7 +1616,6 @@ int XactCue_isAllFree_5794C0()
   }
   return 0;
 }
-// E7C19C: using guessed type uint32_t dword_E7C19C;
 
 //======================================================================
 // axv_work_pause_mb
@@ -1653,13 +1623,13 @@ int XactCue_isAllFree_5794C0()
 // 1.1.0 FO: 0x00579CD0 | RVA: 0x0057A8D0 | VA: 0x0097A8D0 | code: same
 // called by: UpdateAudioCueStates, axv_work_update
 //======================================================================
-void __cdecl axv_work_pause_mb(int a1, int a2)
+void axv_work_pause_mb(int a1, int a2)
 {
-  IXACT3Cue *Cue_8; // eax
+  IXACT3Cue *Cue;
 
-  Cue_8 = g_xact_cue_mb[a1].Cue_8;
-  if ( Cue_8 )
-    Cue_8->Pause(Cue_8, a2);
+  Cue = g_xact_cue_mb[a1].Cue_8;
+  if ( Cue )
+    Cue->Pause(Cue, a2);
 }
 
 //======================================================================
@@ -1667,18 +1637,19 @@ void __cdecl axv_work_pause_mb(int a1, int a2)
 // FO: 0x00578920 | RVA: 0x00579520 | VA: 0x00979520 | address: VERIFIED
 // 1.1.0 FO: 0x00579D00 | RVA: 0x0057A900 | VA: 0x0097A900 | code: same
 // called by: axv_work_update_vol_pan
+// call: void __usercall X3DAudio_UpdatePan_mb(int a1@<esi>, int a2, int16_t a3, float a4, float a5)
 //======================================================================
-void __usercall X3DAudio_UpdatePan_mb(int a1@<esi>, int a2, __int16 a3, float a4, float a5)
+void X3DAudio_UpdatePan_mb(int sndAxv, int a2, int16_t a3, float a4, float a5)
 {
-  IXACT3Engine *XACT3Engine_mb; // ebx
-  X3DAUDIO_DSP_SETTINGS v6; // [esp+4h] [ebp-100h] BYREF
-  void *XACT3DInstance_mb; // [esp+34h] [ebp-D0h]
-  float v8; // [esp+38h] [ebp-CCh]
-  float v9; // [esp+3Ch] [ebp-C8h]
-  X3DAUDIO_EMITTER v10; // [esp+40h] [ebp-C4h] BYREF
-  WAVEFORMATEXTENSIBLE v11; // [esp+A4h] [ebp-60h] BYREF
-  X3DAUDIO_LISTENER v12; // [esp+CCh] [ebp-38h] BYREF
-  float v13; // [esp+114h] [ebp+10h]
+  IXACT3Engine *XACT3Engine_mb;
+  X3DAUDIO_DSP_SETTINGS v6;
+  void *XACT3DInstance_mb;
+  float v8;
+  float v9;
+  X3DAUDIO_EMITTER v10;
+  WAVEFORMATEXTENSIBLE v11;
+  X3DAUDIO_LISTENER v12;
+  float v13;
 
   if ( g_xact_cue_mb[a2].field_C == 1 && g_xact_cue_mb[a2].snd_id_mb_10 == a3 && g_xact_cue_mb[a2].Cue_8 )
   {
@@ -1732,36 +1703,37 @@ void __usercall X3DAudio_UpdatePan_mb(int a1@<esi>, int a2, __int16 a3, float a4
 // FO: 0x00578F70 | RVA: 0x00579B70 | VA: 0x00979B70 | address: VERIFIED
 // 1.1.0 FO: 0x0057A350 | RVA: 0x0057AF50 | VA: 0x0097AF50 | code: same
 // called by: XAudio2_InitXACT, XAudio2_InitXACT_unused
+// call: __stdcall
 //======================================================================
-int __stdcall XACT3CreateEngine(HKEY phkResult, LPVOID *ppv)
+int XACT3CreateEngine(HKEY phkResult, LPVOID *ppv)
 {
-  unsigned int v2; // esi
-  const IID *v3; // eax
-  LPVOID *v4; // edi
-  int result; // eax
-  int v6; // [esp+Ch] [ebp-10h]
-  BYTE Data[4]; // [esp+10h] [ebp-Ch] BYREF
-  DWORD Type; // [esp+14h] [ebp-8h] BYREF
-  DWORD cbData; // [esp+18h] [ebp-4h] BYREF
+  uint32_t v2;
+  const IID *v3;
+  LPVOID *ppv2;
+  int result;
+  int v6;
+  BYTE Data[4];
+  DWORD Type;
+  DWORD cbData;
 
   Type = 4;
   cbData = 4;
-  v2 = ((unsigned int)phkResult >> 1) & 1;
-  v6 = (unsigned __int8)phkResult & 1;
+  v2 = ((uint32_t)phkResult >> 1) & 1;
+  v6 = (uint8_t)phkResult & 1;
   if ( v2 )
   {
-    if ( ((unsigned __int8)phkResult & 1) == 0 )
+    if ( ((uint8_t)phkResult & 1) == 0 )
       goto LABEL_7;
 LABEL_15:
     v3 = (const IID *)&unk_7A7544;
     goto LABEL_9;
   }
-  if ( ((unsigned __int8)phkResult & 1) != 0 )
+  if ( ((uint8_t)phkResult & 1) != 0 )
     goto LABEL_15;
   if ( RegOpenKeyExA(
          HKEY_LOCAL_MACHINE,
          "Software\\Microsoft\\XACT",
-         ((unsigned int)phkResult >> 1) & 1,
+         ((uint32_t)phkResult >> 1) & 1,
          0x20019u,
          &phkResult) )
   {
@@ -1770,17 +1742,17 @@ LABEL_8:
     goto LABEL_9;
   }
   if ( !RegQueryValueExA(phkResult, "DebugEngine", 0, &Type, Data, &cbData) )
-    v2 = *(_DWORD *)Data != 0;
+    v2 = *(uint32_t *)Data != 0;
   RegCloseKey(phkResult);
 LABEL_7:
   v3 = &stru_7A7580;
   if ( !v2 )
     goto LABEL_8;
 LABEL_9:
-  v4 = ppv;
+  ppv2 = ppv;
   result = CoCreateInstance(v3, 0, 1u, &stru_7A7558, ppv);
   if ( result < 0 && v2 && !v6 )
-    return CoCreateInstance(&stru_7A756C, 0, 1u, &stru_7A7558, v4);
+    return CoCreateInstance(&stru_7A756C, 0, 1u, &stru_7A7558, ppv2);
   return result;
 }
 
@@ -1790,32 +1762,31 @@ LABEL_9:
 // 1.1.0 FO: 0x0057A460 | RVA: 0x0057B060 | VA: 0x0097B060 | code: same
 // called by: XAudio2_InitXACT
 //======================================================================
-int __cdecl XACT3DInitialize(int a1, int a2)
+int XACT3DInitialize(int a1, int a2)
 {
-  int result; // eax
-  unsigned __int16 v3; // ax
-  int v4; // esi
-  int v5; // [esp+2Ch] [ebp-30h] BYREF
-  char v6[20]; // [esp+30h] [ebp-2Ch] BYREF
-  int v7; // [esp+44h] [ebp-18h]
+  int result;
+  uint16_t v3;
+  int result2;
+  int v5;
+  char v6[20];
+  int v7;
 
   if ( !a1 )
     return 0x80004003;
-  v3 = (*(int (__stdcall **)(int, const char *))(*(_DWORD *)a1 + 0x54))(a1, "SpeedOfSound");
-  result = (*(int (__stdcall **)(int, _DWORD, int *))(*(_DWORD *)a1 + 0x5C))(a1, v3, &v5);
+  v3 = (*(int (__stdcall **)(int, const char *))(*(uint32_t *)a1 + 0x54))(a1, "SpeedOfSound");
+  result = (*(int (__stdcall **)(int, uint32_t, int *))(*(uint32_t *)a1 + 0x5C))(a1, v3, &v5);
   if ( result >= 0 )
   {
-    result = (*(int (__stdcall **)(int, char *))(*(_DWORD *)a1 + 0x14))(a1, v6);
-    v4 = result;
+    result = (*(int (__stdcall **)(int, char *))(*(uint32_t *)a1 + 0x14))(a1, v6);
+    result2 = result;
     if ( result >= 0 )
     {
       X3DAudioInitialize(v7, v5, a2);
-      return v4;
+      return result2;
     }
   }
   return result;
 }
-// 1310C70: using guessed type int __cdecl X3DAudioInitialize(_DWORD, _DWORD, _DWORD);
 
 //======================================================================
 // GetXACT3Engine_mb
@@ -1845,29 +1816,29 @@ void *GetXACT3DInstance_mb()
 // 1.1.0 FO: 0x0057A530 | RVA: 0x0057B130 | VA: 0x0097B130 | code: same
 // called by: XAudio2_InitXACT_unused
 //======================================================================
-int __cdecl XAudio2_InitXACT_LoadFile_unused(HANDLE hFile, _DWORD *a2, DWORD *a3)
+int XAudio2_InitXACT_LoadFile_unused(HANDLE hFile, uint32_t *a2, DWORD *a3)
 {
-  size_t FileSize; // esi
-  void *v4; // edi
-  DWORD NumberOfBytesRead; // [esp+Ch] [ebp-4h] BYREF
+  size_t FileSize;
+  void *hapAllocMemRet;
+  DWORD NumberOfBytesRead;
 
   FileSize = GetFileSize(hFile, 0);
-  v4 = Hap_AllocMem(FileSize, "src\\Hap\\XBOX360\\nySnd\\SndXact.cpp", 0x2E);
-  if ( v4 )
+  hapAllocMemRet = Hap_AllocMem(FileSize, "src\\Hap\\XBOX360\\nySnd\\SndXact.cpp", 0x2E);
+  if ( hapAllocMemRet )
   {
     OSReport("LoadFile()  ReadFile : \n");
-    if ( ReadFile(hFile, v4, FileSize, &NumberOfBytesRead, 0) )
+    if ( ReadFile(hFile, hapAllocMemRet, FileSize, &NumberOfBytesRead, 0) )
     {
       CloseHandle(hFile);
       if ( NumberOfBytesRead == FileSize )
       {
         *a3 = FileSize;
-        *a2 = v4;
+        *a2 = hapAllocMemRet;
         return 0;
       }
       else
       {
-        Hap_FreeMem(v4);
+        Hap_FreeMem(hapAllocMemRet);
         StartErrorHandling();
         return 0x80004005;
       }
@@ -1875,7 +1846,7 @@ int __cdecl XAudio2_InitXACT_LoadFile_unused(HANDLE hFile, _DWORD *a2, DWORD *a3
     else
     {
       CloseHandle(hFile);
-      Hap_FreeMem(v4);
+      Hap_FreeMem(hapAllocMemRet);
       StartErrorHandling();
       return 0x80004005;
     }
@@ -1892,10 +1863,11 @@ int __cdecl XAudio2_InitXACT_LoadFile_unused(HANDLE hFile, _DWORD *a2, DWORD *a3
 // FO: 0x00579240 | RVA: 0x00579E40 | VA: 0x00979E40 | address: VERIFIED
 // 1.1.0 FO: 0x0057A620 | RVA: 0x0057B220 | VA: 0x0097B220 | code: same
 // address taken by: XAudio2_InitXACT, XAudio2_InitXACT_unused
+// call: __stdcall
 //======================================================================
-void *__stdcall TriggerEventHandle(int a1)
+void *TriggerEventHandle(int a1)
 {
-  void *result; // eax
+  void *result;
 
   result = (void *)a1;
   if ( a1 )
@@ -1925,20 +1897,20 @@ HRESULT XACT_shutdown_579E70()
 // 1.1.0 FO: 0x0057A670 | RVA: 0x0057B270 | VA: 0x0097B270 | code: same
 // called by: SndFileToLoad, SndSeObjInit, SndSeObjInit_0, Snd_str_shutdownCues_577B20, Sound_CleanupArray, cEm_init_structure
 //======================================================================
-void __cdecl Audio_Control_57B270(int a1)
+void Audio_Control_57B270(int a1)
 {
-  IXACT3WaveBank *v1; // eax
+  IXACT3WaveBank *v1;
 
   v1 = *(IXACT3WaveBank **)(a1 + 8);
   if ( v1 )
   {
     v1->Destroy(*(IXACT3WaveBank **)(a1 + 8));
-    *(_DWORD *)(a1 + 8) = 0;
+    *(uint32_t *)(a1 + 8) = 0;
   }
-  if ( *(_DWORD *)(a1 + 4) )
+  if ( *(uint32_t *)(a1 + 4) )
   {
     _aligned_free(*(void **)(a1 + 4));
-    *(_DWORD *)(a1 + 4) = 0;
+    *(uint32_t *)(a1 + 4) = 0;
   }
 }
 
@@ -1948,22 +1920,22 @@ void __cdecl Audio_Control_57B270(int a1)
 // 1.1.0 FO: 0x0057A6C0 | RVA: 0x0057B2C0 | VA: 0x0097B2C0 | code: same
 // called by: SndFileToLoad, SndSeObjInit, SndSeObjInit_0, Snd_str_shutdownCues_577B20, Sound_CleanupArray, cEm_init_structure
 //======================================================================
-int __cdecl Object_Cleanup(int pObject)
+int Object_Cleanup(int pObject)
 {
-  int pVTable; // eax
-  int result; // eax
+  int pVTable;
+  int result;
 
-  pVTable = *(_DWORD *)(pObject + 8);
+  pVTable = *(uint32_t *)(pObject + 8);
   if ( pVTable )
   {
-    (*(void (__stdcall **)(_DWORD))(*(_DWORD *)pVTable + 0x18))(*(_DWORD *)(pObject + 8));
-    *(_DWORD *)(pObject + 8) = 0;
+    (*(void (__stdcall **)(uint32_t))(*(uint32_t *)pVTable + 0x18))(*(uint32_t *)(pObject + 8));
+    *(uint32_t *)(pObject + 8) = 0;
   }
-  result = *(_DWORD *)(pObject + 4);
+  result = *(uint32_t *)(pObject + 4);
   if ( result )
   {
     result = Hap_FreeMem(*(void **)(pObject + 4));
-    *(_DWORD *)(pObject + 4) = 0;
+    *(uint32_t *)(pObject + 4) = 0;
   }
   return result;
 }
@@ -1974,21 +1946,21 @@ int __cdecl Object_Cleanup(int pObject)
 // 1.1.0 FO: 0x0057A710 | RVA: 0x0057B310 | VA: 0x0097B310 | code: same
 // called by: XAudio2_XACTCUE_DestroyActive, XAudio2_XACTCUE_DestroyAll, XAudio2_XACTCUE_DestroySndId, XAudio2_XACTCUE_Destroy_0, XAudio2_XACTCUE_Destroy_1
 //======================================================================
-int __cdecl XAudio2_XACTCUE_Destroy(SND_XACT_CUE *a1)
+int XAudio2_XACTCUE_Destroy(SND_XACT_CUE *sndXactCue)
 {
-  IXACT3Cue *Cue_8; // eax
+  IXACT3Cue *Cue;
 
-  Cue_8 = a1->Cue_8;
-  if ( Cue_8 )
+  Cue = sndXactCue->Cue_8;
+  if ( Cue )
   {
-    Cue_8->Destroy(a1->Cue_8);
-    a1->Cue_8 = 0;
+    Cue->Destroy(sndXactCue->Cue_8);
+    sndXactCue->Cue_8 = 0;
   }
-  a1->blk_no_mb_4 = 0xFFFF;
-  a1->work_id_mb_0 = 0xFFFFFFFF;
-  a1->snd_id_mb_10 = 0;
-  a1->field_C = 0;
-  a1->field_14 = 0xFFFFFFFF;
+  sndXactCue->blk_no_mb_4 = 0xFFFF;
+  sndXactCue->work_id_mb_0 = 0xFFFFFFFF;
+  sndXactCue->snd_id_mb_10 = 0;
+  sndXactCue->field_C = 0;
+  sndXactCue->field_14 = 0xFFFFFFFF;
   return 0xFFFF;
 }
 
@@ -2080,14 +2052,13 @@ void XAudio2_InitXACT_unused()
 // 1.1.0 FO: 0x0057A9B0 | RVA: 0x0057B5B0 | VA: 0x0097B5B0 | code: same
 // called by: SndFileToLoad_LoadWaveBank
 //======================================================================
-int __cdecl SndFileToLoad_CreateWaveBank_mb(_DWORD *a1)
+int SndFileToLoad_CreateWaveBank_mb(uint32_t *a1)
 {
   if ( g_XACT3Engine->CreateInMemoryWaveBank(g_XACT3Engine, (const void *)a1[1], *a1, 0, 0, (IXACT3WaveBank **)(a1 + 2)) >= 0 )
     return 1;
   OSPanic_nullsub("src\\Hap\\XBOX360\\nySnd\\SndXact.cpp", 0xEF, aWavebank);
   return 0;
 }
-// C842: using guessed type int j_OSPanic_nullsub(_DWORD, _DWORD, const char *, ...);
 
 //======================================================================
 // SndFileToLoad_CreateSoundBank_mb
@@ -2095,14 +2066,13 @@ int __cdecl SndFileToLoad_CreateWaveBank_mb(_DWORD *a1)
 // 1.1.0 FO: 0x0057AA10 | RVA: 0x0057B610 | VA: 0x0097B610 | code: same
 // called by: SndFileToLoad_LoadSoundBank
 //======================================================================
-int __cdecl SndFileToLoad_CreateSoundBank_mb(_DWORD *a1)
+int SndFileToLoad_CreateSoundBank_mb(uint32_t *a1)
 {
   if ( g_XACT3Engine->CreateSoundBank(g_XACT3Engine, (const void *)a1[1], *a1, 0, 0, (IXACT3SoundBank **)(a1 + 2)) >= 0 )
     return 1;
   OSPanic_nullsub("src\\Hap\\XBOX360\\nySnd\\SndXact.cpp", 0xFB, aSoundbank);
   return 0;
 }
-// C842: using guessed type int j_OSPanic_nullsub(_DWORD, _DWORD, const char *, ...);
 
 //======================================================================
 // XACT_getCueIndex_57A290
@@ -2111,12 +2081,12 @@ int __cdecl SndFileToLoad_CreateSoundBank_mb(_DWORD *a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl XACT_getCueIndex_57A290(int a1, int a2)
+int XACT_getCueIndex_57A290(int a1, int a2)
 {
-  int result; // eax
+  int result;
 
-  result = (***(unsigned __int16 (__stdcall ****)(_DWORD, int))(a2 + 8))(*(_DWORD *)(a2 + 8), a1);
-  if ( (_WORD)result == 0xFFFF )
+  result = (***(uint16_t (__stdcall ****)(uint32_t, int))(a2 + 8))(*(uint32_t *)(a2 + 8), a1);
+  if ( (uint16_t)result == 0xFFFF )
   {
     OSReport("GetCueIndex failed\n");
     return 0xFFFF;
@@ -2129,25 +2099,26 @@ int __cdecl XACT_getCueIndex_57A290(int a1, int a2)
 // FO: 0x005796E0 | RVA: 0x0057A2E0 | VA: 0x0097A2E0 | address: VERIFIED
 // 1.1.0 FO: 0x0057AAC0 | RVA: 0x0057B6C0 | VA: 0x0097B6C0 | code: same
 // called by: InitAudioBanks, LoadXACTAudioFiles, Snd_str_loadBank_577B60
+// call: __stdcall
 //======================================================================
-HRESULT __stdcall CreateStreamingWaveBank(IXACT3Engine *this, const XACT_STREAMING_PARAMETERS *a2, IXACT3WaveBank **a3)
+HRESULT CreateStreamingWaveBank(IXACT3Engine *this, const XACT_STREAMING_PARAMETERS *a2, IXACT3WaveBank **a3)
 {
-  SND_XACT_STR *v3; // eax
-  IXACT3WaveBank **p_WaveBank_1C; // esi
-  HRESULT result; // eax
+  SND_XACT_STR *sndXactStr;
+  IXACT3WaveBank **p_WaveBank;
+  HRESULT result;
 
-  v3 = (SND_XACT_STR *)a2;
+  sndXactStr = (SND_XACT_STR *)a2;
   a2->file = this[6].__vftable;
-  v3->Params_0.packetSize = 0x10;
-  p_WaveBank_1C = &v3->WaveBank_1C;
-  if ( g_XACT3Engine->CreateStreamingWaveBank(g_XACT3Engine, (const XACT_STREAMING_PARAMETERS *)v3, &v3->WaveBank_1C) < 0 )
+  sndXactStr->Params_0.packetSize = 0x10;
+  p_WaveBank = &sndXactStr->WaveBank_1C;
+  if ( g_XACT3Engine->CreateStreamingWaveBank(g_XACT3Engine, (const XACT_STREAMING_PARAMETERS *)sndXactStr, &sndXactStr->WaveBank_1C) < 0 )
     OSReport(aWavebank_0);
   do
   {
     g_XACT3Engine->DoWork(g_XACT3Engine);
-    result = (*p_WaveBank_1C)->GetState(*p_WaveBank_1C, (unsigned int *)&this);
+    result = (*p_WaveBank)->GetState(*p_WaveBank, (uint32_t *)&this);
   }
-  while ( ((unsigned __int8)this & 4) == 0 );
+  while ( ((uint8_t)this & 4) == 0 );
   return result;
 }
 // 57B6C0: inconsistent function type and number of purged bytes
@@ -2158,16 +2129,16 @@ HRESULT __stdcall CreateStreamingWaveBank(IXACT3Engine *this, const XACT_STREAMI
 // 1.1.0 FO: 0x0057AB40 | RVA: 0x0057B740 | VA: 0x0097B740 | code: same
 // called by: InitAudioBanks, LoadXACTAudioFiles, Snd_str_loadBank_577B60
 //======================================================================
-void __cdecl Sound_LoadSoundBank(DVDFileInfo *pFileInfo, SND_XACT_STR *pSoundStruct)
+void Sound_LoadSoundBank(DVDFileInfo *pFileInfo, SND_XACT_STR *pSoundStruct)
 {
-  void *v2; // eax
-  uint32_t length_34; // [esp-Ch] [ebp-14h]
+  void *hapAllocMemRet;
+  uint32_t length;
 
-  length_34 = pFileInfo->length_34;
-  pSoundStruct->FileLength_20 = length_34;
-  v2 = Hap_AllocMem(length_34, "src\\Hap\\XBOX360\\nySnd\\SndXact.cpp", 0x172);
-  pSoundStruct->FileData_24 = v2;
-  LFS_ReadFile(pFileInfo, v2);
+  length = pFileInfo->length_34;
+  pSoundStruct->FileLength_20 = length;
+  hapAllocMemRet = Hap_AllocMem(length, "src\\Hap\\XBOX360\\nySnd\\SndXact.cpp", 0x172);
+  pSoundStruct->FileData_24 = hapAllocMemRet;
+  LFS_ReadFile(pFileInfo, hapAllocMemRet);
   DVDClose(pFileInfo);
   if ( g_XACT3Engine->CreateSoundBank(
          g_XACT3Engine,
@@ -2186,7 +2157,7 @@ void __cdecl Sound_LoadSoundBank(DVDFileInfo *pFileInfo, SND_XACT_STR *pSoundStr
 // called by: DVDCancelAsync
 // address taken by: cb_audio_frame
 //======================================================================
-BOOL __cdecl callback()
+BOOL callback()
 {
   return SetEvent(hObject);
 }
@@ -2196,10 +2167,11 @@ BOOL __cdecl callback()
 // FO: 0x00579800 | RVA: 0x0057A400 | VA: 0x0097A400 | address: VERIFIED
 // 1.1.0 FO: 0x0057ABE0 | RVA: 0x0057B7E0 | VA: 0x0097B7E0 | code: same
 // address taken by: Audio_CreateThread
+// call: int __userpurge cb_audio_frame@<eax>(int a1@<ebx>, int a2)
 //======================================================================
-int __userpurge cb_audio_frame@<eax>(int a1@<ebx>, int a2)
+int cb_audio_frame(int a1, int a2)
 {
-  void *v2; // ecx
+  void *v2;
 
   hObject = CreateEventA(0, 0, 0, "Snd VsyncEvent");
   VISetPostRetraceCallback(callback, 1);
@@ -2221,7 +2193,6 @@ int __userpurge cb_audio_frame@<eax>(int a1@<ebx>, int a2)
   return 0;
 }
 // 57B815: variable 'v2' is possibly undefined
-// 82DBEC: using guessed type int g_SndIsRunning_mb;
 
 //======================================================================
 // Set_Sound_Running_State
@@ -2230,15 +2201,14 @@ int __userpurge cb_audio_frame@<eax>(int a1@<ebx>, int a2)
 // name: LIKELY (was unnamed in the original listing)
 // called by: SndDriverQuit
 //======================================================================
-int __cdecl Set_Sound_Running_State(int a1)
+int Set_Sound_Running_State(int a1)
 {
-  int result; // eax
+  int result;
 
   result = a1;
   g_SndIsRunning_mb = a1;
   return result;
 }
-// 82DBEC: using guessed type int g_SndIsRunning_mb;
 
 //======================================================================
 // setE7C4FCTo1_nullsub
@@ -2250,7 +2220,6 @@ void setE7C4FCTo1_nullsub()
 {
   dword_E7C4FC = 1;
 }
-// E7C4FC: using guessed type int dword_E7C4FC;
 
 //======================================================================
 // call_Sleep_57A4F0
@@ -2265,7 +2234,6 @@ void call_Sleep_57A4F0()
     Sleep(2u);
   while ( dword_E7C500 != 3 );
 }
-// E7C500: using guessed type int dword_E7C500;
 
 //======================================================================
 // wrap_ResumeThread_57A510
@@ -2287,7 +2255,7 @@ DWORD wrap_ResumeThread_57A510()
 //======================================================================
 DWORD Audio_CreateThread()
 {
-  HANDLE audioThread; // esi
+  HANDLE audioThread;
 
   audioThread = CreateThread(0, 0, cb_audio_frame, 0, 4u, 0);
   SetThreadPriority(audioThread, nPriority);
@@ -2300,8 +2268,9 @@ DWORD Audio_CreateThread()
 // 1.1.0 FO: 0x0057AD40 | RVA: 0x0057B940 | VA: 0x0097B940 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_BYTE *__thiscall zeroInit_57A560(_BYTE *this)
+uint8_t *zeroInit_57A560(uint8_t *this)
 {
   *this = 0;
   return this;
@@ -2325,8 +2294,9 @@ void *sub_57A580()
 // 1.1.0 FO: 0x0057AD70 | RVA: 0x0057B970 | VA: 0x0097B970 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-char __thiscall sub_57A590(_BYTE *this, char a2)
+char sub_57A590(uint8_t *this, char a2)
 {
   if ( *this == a2 )
     return 0;
@@ -2340,10 +2310,11 @@ char __thiscall sub_57A590(_BYTE *this, char a2)
 // 1.1.0 FO: 0x0057AD90 | RVA: 0x0057B990 | VA: 0x0097B990 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-char __thiscall field_get_0_57A5B0(void *this)
+char field_get_0_57A5B0(void *this)
 {
-  return *(_BYTE *)this;
+  return *(uint8_t *)this;
 }
 
 //======================================================================
@@ -2383,8 +2354,6 @@ void dynInit_flt_E7863C_plusPi_702590()
 {
   flt_E7863C = flt_82D4C0 + 3.141592741012573;
 }
-// 82D4C0: using guessed type float flt_82D4C0;
-// E7863C: using guessed type float flt_E7863C;
 
 //======================================================================
 // dynInit_flt_E7C50C_plusPi_7025B0
@@ -2397,6 +2366,4 @@ void dynInit_flt_E7C50C_plusPi_7025B0()
 {
   flt_E7C50C = flt_82DBF8 + 3.141592741012573;
 }
-// 82DBF8: using guessed type float flt_82DBF8;
-// E7C50C: using guessed type float flt_E7C50C;
 

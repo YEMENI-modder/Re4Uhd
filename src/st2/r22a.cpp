@@ -18,46 +18,47 @@ float flt_87C828; // weak | EXE VA 0x00C78FA8 (1.1.0: 0x00C7C828) VERIFIED
 // FO: 0x004606D0 | RVA: 0x004612D0 | VA: 0x008612D0 | address: VERIFIED
 // 1.1.0 FO: 0x00461940 | RVA: 0x00462540 | VA: 0x00862540 | code: same
 // address taken by: R22aInit
+// call: void __usercall r22a_RopeMove(int a1@<ebx>, int a2@<edi>, int a3@<esi>, int a4)
 //======================================================================
-void __usercall r22a_RopeMove(int a1@<ebx>, int a2@<edi>, int a3@<esi>, int a4)
+void r22a_RopeMove(int a1, int a2, int a3, int a4)
 {
-  cPlayer *v4; // edi
-  Flags_STOP_0 Flags_STOP_0_170; // esi
-  cPlayer *v6; // esi
-  cObj *v7; // esi
-  cPlayer *v8; // esi
-  double v9; // st7
-  double v10; // st6
-  cPlayer *v11; // esi
-  cObj *v12; // esi
-  float wat; // [esp+10h] [ebp-78h]
-  Vec dst; // [esp+18h] [ebp-70h] BYREF
-  Vec vec; // [esp+24h] [ebp-64h] BYREF
-  Vec newPos; // [esp+30h] [ebp-58h] BYREF
-  Vec newAng; // [esp+3Ch] [ebp-4Ch] BYREF
-  Vec v20; // [esp+48h] [ebp-40h] BYREF
-  float m[3][4]; // [esp+54h] [ebp-34h] BYREF
+  cPlayer *player;
+  Flags_STOP_0 flagsStop;
+  cPlayer *player2;
+  cObj *obj;
+  cPlayer *player3;
+  double v9;
+  double v10;
+  cPlayer *player4;
+  cObj *obj2;
+  float wat;
+  Vec dst;
+  Vec vec;
+  Vec newPos;
+  Vec newAng;
+  Vec vec2;
+  float m[3][4];
 
   vec.x = 5634.0;
   vec.y = 51500.0;
-  v4 = pPL;
+  player = pPL;
   vec.z = -32822.0;
   newAng.x = 0.0;
   newAng.y = flt_826414 * -90.0;
   newAng.z = 0.0;
-  Flags_STOP_0_170 = pG->Flags_STOP_0_170;
+  flagsStop = pG->Flags_STOP_0_170;
   KeyStop(0xF12000EFCF1000uLL);
   pG->Flags_STOP_0_170 = 0xFFFFFFFF;
   pG->Flags_STOP_0_170 &= ~SPF_SCE;
   FadeSet(FADE_NO_ROOM, 0, 0xFF000000, 0xAu, 0, 0);
   SceSleep(0xAu);
   SmdSetTrans(0x2F, 0);
-  pG->Flags_STOP_0_170 = Flags_STOP_0_170;
-  v20.z = 0.0;
+  pG->Flags_STOP_0_170 = flagsStop;
+  vec2.z = 0.0;
   FadeSet(FADE_NO_ROOM, 0xFF000000, 0, 0xAu, 0, 0x80000000);
   SceEventStart(0);
-  ((void (__thiscall *)(cPlayer *, int, int, int, int))v4->setRightHand)(v4, 1, a2, a3, a1);
-  cPlWep::setTrans(v4->Wep_7D8, 0, 0);
+  ((void (__thiscall *)(cPlayer *, int, int, int, int))player->setRightHand)(player, 1, a2, a3, a1);
+  cPlWep::setTrans(player->Wep_7D8, 0, 0);
   PlSetHand(1u, 0);
   wat = 0.0;
   if ( a4 )
@@ -66,35 +67,35 @@ void __usercall r22a_RopeMove(int a1@<ebx>, int a2@<edi>, int a3@<esi>, int a4)
     low_RotMatrix(m, &newAng);
     TransMatrix(m, &vec);
     PSMTXMultVec(m, &stru_8263EC, &dst);
-    v11 = pPL;
+    player4 = pPL;
     cModel::setPos(pPL, &dst);
-    cModel::setAng(v11, &newAng);
-    v12 = SetObjSmd(
+    cModel::setAng(player4, &newAng);
+    obj2 = SetObjSmd(
             (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x1F],
             (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x20],
             &vec,
             &newAng,
             0x10u,
             1);
-    if ( !v12 )
+    if ( !obj2 )
       goto LABEL_3;
     pPL->setNoSuspend(pPL, 1);
     cModel::motionSet(pPL, (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x23]), 0xAu, 0, (MOTION_FLAGS_mb)1u, 0);
-    cModel::motionSet(v12, (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x21]), 0xAu, 0, (MOTION_FLAGS_mb)1u, 0);
-    *(_QWORD *)&v20.y = (__int64)MotionGetMaxFrame(&pPL->Motion_1D8);
-    SceSleep(LODWORD(v20.y) - 0x1E);
-    v20.z = -1.7014118e38;
+    cModel::motionSet(obj2, (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x21]), 0xAu, 0, (MOTION_FLAGS_mb)1u, 0);
+    *(uint64_t *)&vec2.y = (int64_t)MotionGetMaxFrame(&pPL->Motion_1D8);
+    SceSleep(LODWORD(vec2.y) - 0x1E);
+    vec2.z = -1.7014118e38;
     FadeSet(FADE_NO_ROOM, 0, 0xFF000000, 0x1Eu, 0, 0);
     SceSleep(0x1Eu);
     pPL->setNoSuspend(pPL, 0);
-    cObjMgr::destroy(&ObjMgr, v12);
+    cObjMgr::destroy(&ObjMgr, obj2);
     newPos.x = 4224.0;
     newPos.y = 51500.0;
-    v8 = pPL;
+    player3 = pPL;
     newPos.z = -32759.0;
     cModel::setPos(pPL, &newPos);
     v9 = 0.0;
-    v20.x = 0.0;
+    vec2.x = 0.0;
     v10 = -1.61;
   }
   else
@@ -103,17 +104,17 @@ void __usercall r22a_RopeMove(int a1@<ebx>, int a2@<edi>, int a3@<esi>, int a4)
     low_RotMatrix(m, &newAng);
     TransMatrix(m, &vec);
     PSMTXMultVec(m, &stru_8263FC, &dst);
-    v6 = pPL;
+    player2 = pPL;
     cModel::setPos(pPL, &dst);
-    cModel::setAng(v6, &newAng);
-    v7 = SetObjSmd(
+    cModel::setAng(player2, &newAng);
+    obj = SetObjSmd(
            (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x1F],
            (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x20],
            &vec,
            &newAng,
            0x10u,
            1);
-    if ( !v7 )
+    if ( !obj )
     {
 LABEL_3:
       cLog::err_nullsubver(0, 0, "R10cTestPosMove : set failed");
@@ -127,39 +128,38 @@ LABEL_3:
       0,
       (MOTION_FLAGS_mb)0x201u,
       0);
-    cModel::motionSet(v7, (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x22]), 0xAu, 0, (MOTION_FLAGS_mb)1u, 0);
-    *(_QWORD *)&v20.y = (__int64)MotionGetMaxFrame(&pPL->Motion_1D8);
-    SceSleep(LODWORD(v20.y) - 0x1E);
-    v20.z = -1.7014118e38;
+    cModel::motionSet(obj, (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x22]), 0xAu, 0, (MOTION_FLAGS_mb)1u, 0);
+    *(uint64_t *)&vec2.y = (int64_t)MotionGetMaxFrame(&pPL->Motion_1D8);
+    SceSleep(LODWORD(vec2.y) - 0x1E);
+    vec2.z = -1.7014118e38;
     FadeSet(FADE_NO_ROOM, 0, 0xFF000000, 0x1Eu, 0, 0);
     SceSleep(0x1Eu);
     pPL->setNoSuspend(pPL, 0);
-    cObjMgr::destroy(&ObjMgr, v7);
+    cObjMgr::destroy(&ObjMgr, obj);
     newPos.x = 6650.0;
     newPos.y = 26500.0;
-    v8 = pPL;
+    player3 = pPL;
     newPos.z = -33167.0;
     cModel::setPos(pPL, &newPos);
     v9 = 0.0;
-    v20.x = 0.0;
+    vec2.x = 0.0;
     v10 = 2.02;
   }
-  v20.y = v10;
-  v20.z = v9;
-  cModel::setAng(v8, &v20);
+  vec2.y = v10;
+  vec2.z = v9;
+  cModel::setAng(player3, &vec2);
   PlSetHand(0, 0);
-  ((void (__thiscall *)(cPlayer *, int, _DWORD))v4->setRightHand)(v4, 1, 0);
-  cPlWep::setTrans(v4->Wep_7D8, 1, 0);
+  ((void (__thiscall *)(cPlayer *, int, uint32_t))player->setRightHand)(player, 1, 0);
+  cPlWep::setTrans(player->Wep_7D8, 1, 0);
   SceEventEnd(0);
   CameraQuasiFPS::setPlayerLocation(&CamCtrl.m_QuasiFPS_278, pPL->mat_C, pPL->pFloor_norm_128);
-  v20.z = 0.0;
+  vec2.z = 0.0;
   FadeSet(FADE_NO_ROOM, 0xFF000000, 0, 0x1Eu, 0, 0x80000000);
   SmdSetTrans(0x2F, 1);
 }
 // 462540: could not find valid save-restore pair for ebx
 // 462540: could not find valid save-restore pair for edi
 // 462540: could not find valid save-restore pair for esi
-// 826414: using guessed type float flt_826414;
 
 //======================================================================
 // R22A_Event
@@ -169,7 +169,7 @@ LABEL_3:
 //======================================================================
 void R22A_Event()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
 
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x80000000) == 0 )
   {
@@ -189,16 +189,16 @@ void R22A_Event()
 // 1.1.0 FO: 0x00462000 | RVA: 0x00462C00 | VA: 0x00862C00 | code: same
 // address taken by: R22aInit
 //======================================================================
-void __cdecl Evt_R22AS00_Func(Event *pEvent)
+void Evt_R22AS00_Func(Event *pEvent)
 {
-  int NowCut_A0; // eax
+  int NowCut;
 
   if ( pEvent->FuncType_F0 == 1 )
   {
-    NowCut_A0 = pEvent->NowCut_A0;
-    if ( NowCut_A0 )
+    NowCut = pEvent->NowCut_A0;
+    if ( NowCut )
     {
-      if ( NowCut_A0 == 1 && Event::GetMod(pEvent, (uint32_t *)&pEvent, "wep0200", 0, 0) )
+      if ( NowCut == 1 && Event::GetMod(pEvent, (uint32_t *)&pEvent, "wep0200", 0, 0) )
       {
         Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
         pEvent->be_flag_4 |= 2u;
@@ -218,14 +218,14 @@ void __cdecl Evt_R22AS00_Func(Event *pEvent)
 // 1.1.0 FO: 0x004620A0 | RVA: 0x00462CA0 | VA: 0x00862CA0 | code: same
 // address taken by: R22aInit
 //======================================================================
-void __cdecl r22a_EleDown()
+void r22a_EleDown()
 {
-  cObjScr *ObjPtr; // eax
-  double v1; // st7
-  cObjScr *v2; // eax
-  cObjScr *v3; // eax
-  float v4; // [esp+4h] [ebp-10h]
-  float v5; // [esp+10h] [ebp-4h]
+  cObjScr *ObjPtr;
+  double v1;
+  cObjScr *scrObj;
+  cObjScr *scrObj2;
+  float v4;
+  float deltaTime;
 
   pPL->setNoSuspend(pPL, 1);
   SceEventStart(0);
@@ -234,7 +234,7 @@ void __cdecl r22a_EleDown()
   CameraControl::CutCall(&CamCtrl, 2);
   ObjPtr = SmdGetObjPtr(0x4F);
   ObjPtr->be_flag_4 |= 0x20u;
-  v5 = 0.0;
+  deltaTime = 0.0;
   v1 = 0.0;
   dword_87C824 = SndCall(6u, 0, &pPL->pos_94, 0, 0, 0);
   while ( 1 )
@@ -243,10 +243,10 @@ void __cdecl r22a_EleDown()
     if ( v4 >= 80.0 )
       break;
     SceSleep(1u);
-    v5 = v5 + (100.0 - v5) * 0.1000000014901161 * pG->deltaTime_70;
-    pPL->pos_94.y = pPL->pos_94.y - v5 * pG->deltaTime_70;
-    v2 = SmdGetObjPtr(0x4F);
-    v2->pos_94.y = v2->pos_94.y - pG->deltaTime_70 * v5;
+    deltaTime = deltaTime + (100.0 - deltaTime) * 0.1000000014901161 * pG->deltaTime_70;
+    pPL->pos_94.y = pPL->pos_94.y - deltaTime * pG->deltaTime_70;
+    scrObj = SmdGetObjPtr(0x4F);
+    scrObj->pos_94.y = scrObj->pos_94.y - pG->deltaTime_70 * deltaTime;
     if ( v4 < 65.0 )
       FadeSet(FADE_NO_ROOM, 0, 0xFF000000, 0xFu, 0, 0);
     v1 = pG->deltaTime_70 + v4;
@@ -258,12 +258,12 @@ void __cdecl r22a_EleDown()
   SmdGetObjPtr(0x4F)->pos_94.y = -3500.0;
   FadeSet(FADE_NO_ROOM, 0xFF000000, 0, 0xFu, 0, 0x80000000);
   CameraControl::CutCall(&CamCtrl, 3);
-  for ( ; pPL->pos_94.y > -8500.0; v3->pos_94.y = v3->pos_94.y - pG->deltaTime_70 * v5 )
+  for ( ; pPL->pos_94.y > -8500.0; scrObj2->pos_94.y = scrObj2->pos_94.y - pG->deltaTime_70 * deltaTime )
   {
     SceSleep(1u);
-    v5 = v5 + (100.0 - v5) * 0.1000000014901161 * pG->deltaTime_70;
-    pPL->pos_94.y = pPL->pos_94.y - v5 * pG->deltaTime_70;
-    v3 = SmdGetObjPtr(0x4F);
+    deltaTime = deltaTime + (100.0 - deltaTime) * 0.1000000014901161 * pG->deltaTime_70;
+    pPL->pos_94.y = pPL->pos_94.y - deltaTime * pG->deltaTime_70;
+    scrObj2 = SmdGetObjPtr(0x4F);
   }
   SndStop(dword_87C824, 0);
   SndCall(6u, 1u, &pPL->pos_94, 0, 0, 0);
@@ -282,14 +282,14 @@ void __cdecl r22a_EleDown()
 // 1.1.0 FO: 0x00462420 | RVA: 0x00463020 | VA: 0x00863020 | code: same
 // address taken by: R22aInit
 //======================================================================
-void __cdecl r22a_EleUp()
+void r22a_EleUp()
 {
-  cObjScr *ObjPtr; // eax
-  double v1; // st7
-  cObjScr *v2; // eax
-  cObjScr *v3; // eax
-  float v4; // [esp+4h] [ebp-10h]
-  float v5; // [esp+10h] [ebp-4h]
+  cObjScr *ObjPtr;
+  double v1;
+  cObjScr *scrObj;
+  cObjScr *scrObj2;
+  float v4;
+  float deltaTime;
 
   pPL->setNoSuspend(pPL, 1);
   SceEventStart(0);
@@ -298,7 +298,7 @@ void __cdecl r22a_EleUp()
   CameraControl::CutCall(&CamCtrl, 4);
   ObjPtr = SmdGetObjPtr(0x4F);
   ObjPtr->be_flag_4 |= 0x20u;
-  v5 = 0.0;
+  deltaTime = 0.0;
   v1 = 0.0;
   dword_87C824 = SndCall(6u, 0, &pPL->pos_94, 0, 0, 0);
   while ( 1 )
@@ -307,10 +307,10 @@ void __cdecl r22a_EleUp()
     if ( v4 >= 80.0 )
       break;
     SceSleep(1u);
-    v5 = v5 + (100.0 - v5) * 0.1000000014901161 * pG->deltaTime_70;
-    pPL->pos_94.y = v5 * pG->deltaTime_70 + pPL->pos_94.y;
-    v2 = SmdGetObjPtr(0x4F);
-    v2->pos_94.y = pG->deltaTime_70 * v5 + v2->pos_94.y;
+    deltaTime = deltaTime + (100.0 - deltaTime) * 0.1000000014901161 * pG->deltaTime_70;
+    pPL->pos_94.y = deltaTime * pG->deltaTime_70 + pPL->pos_94.y;
+    scrObj = SmdGetObjPtr(0x4F);
+    scrObj->pos_94.y = pG->deltaTime_70 * deltaTime + scrObj->pos_94.y;
     if ( v4 < 65.0 )
       FadeSet(FADE_NO_ROOM, 0, 0xFF000000, 0xFu, 0, 0);
     v1 = pG->deltaTime_70 + v4;
@@ -322,12 +322,12 @@ void __cdecl r22a_EleUp()
   SmdGetObjPtr(0x4F)->pos_94.y = 21500.0;
   FadeSet(FADE_NO_ROOM, 0xFF000000, 0, 0xFu, 0, 0x80000000);
   CameraControl::CutCall(&CamCtrl, 5);
-  for ( ; pPL->pos_94.y < 26500.0; v3->pos_94.y = pG->deltaTime_70 * v5 + v3->pos_94.y )
+  for ( ; pPL->pos_94.y < 26500.0; scrObj2->pos_94.y = pG->deltaTime_70 * deltaTime + scrObj2->pos_94.y )
   {
     SceSleep(1u);
-    v5 = v5 + (100.0 - v5) * 0.1000000014901161 * pG->deltaTime_70;
-    pPL->pos_94.y = v5 * pG->deltaTime_70 + pPL->pos_94.y;
-    v3 = SmdGetObjPtr(0x4F);
+    deltaTime = deltaTime + (100.0 - deltaTime) * 0.1000000014901161 * pG->deltaTime_70;
+    pPL->pos_94.y = deltaTime * pG->deltaTime_70 + pPL->pos_94.y;
+    scrObj2 = SmdGetObjPtr(0x4F);
   }
   SndStop(dword_87C824, 0);
   SndCall(6u, 1u, &pPL->pos_94, 0, 0, 0);
@@ -346,9 +346,9 @@ void __cdecl r22a_EleUp()
 // 1.1.0 FO: 0x004627A0 | RVA: 0x004633A0 | VA: 0x008633A0 | code: same
 // address taken by: prologSt2
 //======================================================================
-void __cdecl R22aInit()
+void R22aInit()
 {
-  cObjScr *ObjPtr; // eax
+  cObjScr *ObjPtr;
 
   g_R22a_work = (int)mem_calloc(1u, 0, 0, 1, 0xDu);
   SceAtDataSet_exec(2u, SCE_LEVEL_ANY, 0, r22a_RopeMove, 0, 1u);
@@ -375,7 +375,6 @@ void __cdecl R22aInit()
     SmdGetObjPtr(0x4F)->pos_94.y = -8500.0;
   }
 }
-// 87C820: using guessed type int g_R22a_work;
 
 //======================================================================
 // dynInit_flt_87C828_plusPi_700270
@@ -388,6 +387,4 @@ void dynInit_flt_87C828_plusPi_700270()
 {
   flt_87C828 = flt_826410 + 3.141592741012573;
 }
-// 826410: using guessed type float flt_826410;
-// 87C828: using guessed type float flt_87C828;
 

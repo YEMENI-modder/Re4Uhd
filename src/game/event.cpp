@@ -135349,14 +135349,15 @@ float flt_858D9C; // weak | EXE VA 0x00C5551C (1.1.0: 0x00C58D9C) VERIFIED
 // FO: 0x0021E5B0 | RVA: 0x0021F1B0 | VA: 0x0061F1B0 | address: VERIFIED
 // 1.1.0 FO: 0x0021E6E0 | RVA: 0x0021F2E0 | VA: 0x0061F2E0 | code: same
 // called by: Evt_R101S30_Func, Evt_R101S30_Func_R126, Evt_R101S30_Func_R127, Evt_R119S00_Func, Evt_R119S00_Func_R131, Evt_R119S00_Func_R132, Evt_R119S20_Func, Evt_R119S20_Func_R131 (+29 more)
+// call: __thiscall
 //======================================================================
-void __thiscall Event::EspSetModelPtr(Event *this, cModel *pMod)
+void Event::EspSetModelPtr(Event *this, cModel *pMod)
 {
-  unsigned int EmListNo_F4; // eax
+  uint32_t EmListNo;
 
-  EmListNo_F4 = this->EmListNo_F4;
-  if ( EmListNo_F4 < 0x80 )
-    EspEvModList.pModTbl_0[EmListNo_F4] = pMod;
+  EmListNo = this->EmListNo_F4;
+  if ( EmListNo < 0x80 )
+    EspEvModList.pModTbl_0[EmListNo] = pMod;
   ++this->EmListNo_F4;
 }
 
@@ -135365,8 +135366,9 @@ void __thiscall Event::EspSetModelPtr(Event *this, cModel *pMod)
 // FO: 0x0021E5E0 | RVA: 0x0021F1E0 | VA: 0x0061F1E0 | address: VERIFIED
 // 1.1.0 FO: 0x0021E710 | RVA: 0x0021F310 | VA: 0x0061F310 | code: same
 // called by: Evt_R104S00_Func, Evt_R104S00_Func_R129, Evt_R104S00_Func_R12A, Evt_R11FS00_Func, Evt_R215S00_Func, Evt_R215S00_Func_R240, Evt_R227S00_Func, Evt_R227S00_Func_R243 (+15 more)
+// call: __thiscall
 //======================================================================
-void __thiscall Event::CancelSet(Event *this)
+void Event::CancelSet(Event *this)
 {
   this->StatusFlag_44 |= EventFlag_Unk15;
   this->StatusFlag_44 &= ~(EventFlag_Unk27|EventFlag_Unk29);
@@ -135379,8 +135381,9 @@ void __thiscall Event::CancelSet(Event *this)
 // FO: 0x0021E610 | RVA: 0x0021F210 | VA: 0x0061F210 | address: VERIFIED
 // 1.1.0 FO: 0x0021E740 | RVA: 0x0021F340 | VA: 0x0061F340 | code: same
 // called by: Evt_R317S00_Func, Evt_R317S01_Func, Evt_R317S02_Func, Evt_R317S03_Func, Evt_R317S04_Func, Evt_R317S05_Func, Evt_R317S06_Func, Evt_R317S07_Func (+9 more)
+// call: __thiscall
 //======================================================================
-void __thiscall Event::CancelNoSet(Event *this)
+void Event::CancelNoSet(Event *this)
 {
   this->StatusFlag_44 |= EventFlag_Unk26;
 }
@@ -135390,27 +135393,28 @@ void __thiscall Event::CancelNoSet(Event *this)
 // FO: 0x0021E640 | RVA: 0x0021F240 | VA: 0x0061F240 | address: VERIFIED
 // 1.1.0 FO: 0x0021E770 | RVA: 0x0021F370 | VA: 0x0061F370 | code: same
 // called by: Event::Run
+// call: __thiscall
 //======================================================================
-bool __thiscall Event::IsExePacket(Event *this)
+bool Event::IsExePacket(Event *this)
 {
-  EvpHead *PPac_3C; // eax
-  int NoCut_8; // edx
-  int NowCut_A0; // esi
-  bool v4; // cc
+  EvpHead *PPac;
+  int NoCut;
+  int NowCut;
+  bool flag;
 
   if ( (this->StatusFlag_44 & EventFlag_Unk24) == 0 )
   {
-    PPac_3C = this->PPac_3C;
-    NoCut_8 = PPac_3C->NoCut_8;
-    NowCut_A0 = this->NowCut_A0;
-    v4 = NoCut_8 < NowCut_A0;
-    if ( NoCut_8 == NowCut_A0 )
+    PPac = this->PPac_3C;
+    NoCut = PPac->NoCut_8;
+    NowCut = this->NowCut_A0;
+    flag = NoCut < NowCut;
+    if ( NoCut == NowCut )
     {
-      if ( (double)PPac_3C->Frame_A <= this->NowFrame_98 )
+      if ( (double)PPac->Frame_A <= this->NowFrame_98 )
         return 1;
-      v4 = NoCut_8 < NowCut_A0;
+      flag = NoCut < NowCut;
     }
-    if ( v4 )
+    if ( flag )
       return 1;
   }
   return 0;
@@ -135422,7 +135426,7 @@ bool __thiscall Event::IsExePacket(Event *this)
 // 1.1.0 FO: 0x0021E7D0 | RVA: 0x0021F3D0 | VA: 0x0061F3D0 | code: same
 // called by: nobody found
 //======================================================================
-bool __cdecl Event::ExePacket_BeginEvt(Event *pEvt)
+bool Event::ExePacket_BeginEvt(Event *pEvt)
 {
   return 1;
 }
@@ -135433,7 +135437,7 @@ bool __cdecl Event::ExePacket_BeginEvt(Event *pEvt)
 // 1.1.0 FO: 0x0021E7E0 | RVA: 0x0021F3E0 | VA: 0x0061F3E0 | code: same
 // called by: nobody found
 //======================================================================
-bool __cdecl Event::ExePacket_SetEm(Event *pEvt)
+bool Event::ExePacket_SetEm(Event *pEvt)
 {
   return 1;
 }
@@ -135444,7 +135448,7 @@ bool __cdecl Event::ExePacket_SetEm(Event *pEvt)
 // 1.1.0 FO: 0x0021E7F0 | RVA: 0x0021F3F0 | VA: 0x0061F3F0 | code: same
 // called by: nobody found
 //======================================================================
-bool __cdecl Event::ExePacket_SetList(Event *pEvt)
+bool Event::ExePacket_SetList(Event *pEvt)
 {
   return 1;
 }
@@ -135455,7 +135459,7 @@ bool __cdecl Event::ExePacket_SetList(Event *pEvt)
 // 1.1.0 FO: 0x0021E800 | RVA: 0x0021F400 | VA: 0x0061F400 | code: same
 // called by: nobody found
 //======================================================================
-bool __cdecl Event::ExePacket_CamPos(Event *pEvt)
+bool Event::ExePacket_CamPos(Event *pEvt)
 {
   return 1;
 }
@@ -135466,7 +135470,7 @@ bool __cdecl Event::ExePacket_CamPos(Event *pEvt)
 // 1.1.0 FO: 0x0021E810 | RVA: 0x0021F410 | VA: 0x0061F410 | code: same
 // called by: nobody found
 //======================================================================
-bool __cdecl Event::ExePacket_CamDammy(Event *pEvt)
+bool Event::ExePacket_CamDammy(Event *pEvt)
 {
   return 1;
 }
@@ -135477,7 +135481,7 @@ bool __cdecl Event::ExePacket_CamDammy(Event *pEvt)
 // 1.1.0 FO: 0x0021E820 | RVA: 0x0021F420 | VA: 0x0061F420 | code: same
 // called by: nobody found
 //======================================================================
-bool __cdecl Event::ExePacket_PosPl(Event *pEvt)
+bool Event::ExePacket_PosPl(Event *pEvt)
 {
   return 1;
 }
@@ -135487,13 +135491,14 @@ bool __cdecl Event::ExePacket_PosPl(Event *pEvt)
 // FO: 0x0021E700 | RVA: 0x0021F300 | VA: 0x0061F300 | address: VERIFIED
 // 1.1.0 FO: 0x0021E830 | RVA: 0x0021F430 | VA: 0x0061F430 | code: same
 // called by: Event::ExePacket_Mot
+// call: BOOL __usercall EventStringCmp@<eax>(EvpString *a1@<eax>, int a2@<edi>, int a3@<esi>)
 //======================================================================
-BOOL __usercall EventStringCmp@<eax>(EvpString *a1@<eax>, int a2@<edi>, int a3@<esi>)
+BOOL EventStringCmp(EvpString *evpString, int evdHead, int a3)
 {
-  return *(unsigned __int16 *)(a3 + 0xC) == a1->evp.NoCut_8
-      && !strcmp(a1->s_10, *(const char **)a3)
-      && !strcmp((const char *)(a2 + 0x20), *(const char **)(a3 + 4))
-      && !strcmp((const char *)(a2 + 0x28), *(const char **)(a3 + 8));
+  return *(uint16_t *)(a3 + 0xC) == evpString->evp.NoCut_8
+      && !strcmp(evpString->s_10, *(const char **)a3)
+      && !strcmp((const char *)(evdHead + 0x20), *(const char **)(a3 + 4))
+      && !strcmp((const char *)(evdHead + 0x28), *(const char **)(a3 + 8));
 }
 
 //======================================================================
@@ -135502,7 +135507,7 @@ BOOL __usercall EventStringCmp@<eax>(EvpString *a1@<eax>, int a2@<edi>, int a3@<
 // 1.1.0 FO: 0x0021E900 | RVA: 0x0021F500 | VA: 0x0061F500 | code: same
 // called by: nobody found
 //======================================================================
-bool __cdecl Event::ExePacket_Se(Event *pEvt)
+bool Event::ExePacket_Se(Event *pEvt)
 {
   SndCall(pEvt->PPac_3C[1].Type_0, pEvt->PPac_3C[1].FlagCommon_4, &pPL->pos_94, 0, 0, 0);
   return 1;
@@ -135514,31 +135519,31 @@ bool __cdecl Event::ExePacket_Se(Event *pEvt)
 // 1.1.0 FO: 0x0021E940 | RVA: 0x0021F540 | VA: 0x0061F540 | code: same
 // called by: nobody found
 //======================================================================
-bool __cdecl Event::ExePacket_Fade(Event *pEvt)
+bool Event::ExePacket_Fade(Event *pEvt)
 {
-  EvpFade *PPac_3C; // ecx
-  bool v2; // zf
-  int32_t Timer_18; // ecx
-  uint32_t v5; // [esp-4h] [ebp-8h]
-  GXColor s_col; // [esp+0h] [ebp-4h]
-  Event *a1a; // [esp+Ch] [ebp+8h]
+  EvpFade *PPac;
+  bool flag;
+  int32_t Timer;
+  uint32_t ctrl_flag;
+  GXColor s_col;
+  Event *a1a;
 
-  PPac_3C = (EvpFade *)pEvt->PPac_3C;
-  v2 = PPac_3C->Flag_10 == 0;
-  Timer_18 = PPac_3C->Timer_18;
-  if ( v2 )
+  PPac = (EvpFade *)pEvt->PPac_3C;
+  flag = PPac->Flag_10 == 0;
+  Timer = PPac->Timer_18;
+  if ( flag )
   {
     s_col = (GXColor)0xFF000000;
     a1a = 0;
-    v5 = 0x80000000;
+    ctrl_flag = 0x80000000;
   }
   else
   {
     s_col = 0;
     a1a = (Event *)0xFF000000;
-    v5 = 0;
+    ctrl_flag = 0;
   }
-  FadeSet(FADE_NO_ROOM, *(_DWORD *)&s_col, (uint32_t)a1a, Timer_18, 0, v5);
+  FadeSet(FADE_NO_ROOM, *(uint32_t *)&s_col, (uint32_t)a1a, Timer, 0, ctrl_flag);
   return 1;
 }
 
@@ -135548,13 +135553,13 @@ bool __cdecl Event::ExePacket_Fade(Event *pEvt)
 // 1.1.0 FO: 0x0021E9A0 | RVA: 0x0021F5A0 | VA: 0x0061F5A0 | code: same
 // called by: nobody found
 //======================================================================
-bool __cdecl Event::ExePacket_Func(Event *pEvt)
+bool Event::ExePacket_Func(Event *pEvt)
 {
-  void **PFuncTbl_8C; // ecx
+  void **PFuncTbl;
 
-  PFuncTbl_8C = pEvt->PFuncTbl_8C;
-  if ( PFuncTbl_8C )
-    ((void (__cdecl *)(Event *, uint32_t))PFuncTbl_8C[pEvt->PPac_3C[1].Type_0])(pEvt, pEvt->PPac_3C[1].FlagCommon_4);
+  PFuncTbl = pEvt->PFuncTbl_8C;
+  if ( PFuncTbl )
+    ((void (__cdecl *)(Event *, uint32_t))PFuncTbl[pEvt->PPac_3C[1].Type_0])(pEvt, pEvt->PPac_3C[1].FlagCommon_4);
   else
     cLog::err_nullsubver(0, 0, "Event::ExePacket_Func: func failed");
   return 1;
@@ -135566,7 +135571,7 @@ bool __cdecl Event::ExePacket_Func(Event *pEvt)
 // 1.1.0 FO: 0x0021E9F0 | RVA: 0x0021F5F0 | VA: 0x0061F5F0 | code: same
 // called by: nobody found
 //======================================================================
-bool __cdecl Event::ExePacket_ParentOn(Event *pEvt)
+bool Event::ExePacket_ParentOn(Event *pEvt)
 {
   return 1;
 }
@@ -135577,7 +135582,7 @@ bool __cdecl Event::ExePacket_ParentOn(Event *pEvt)
 // 1.1.0 FO: 0x0021EA00 | RVA: 0x0021F600 | VA: 0x0061F600 | code: same
 // called by: nobody found
 //======================================================================
-bool __cdecl Event::ExePacket_ParentOff(Event *pEvt)
+bool Event::ExePacket_ParentOff(Event *pEvt)
 {
   return 1;
 }
@@ -135588,7 +135593,7 @@ bool __cdecl Event::ExePacket_ParentOff(Event *pEvt)
 // 1.1.0 FO: 0x0021EA10 | RVA: 0x0021F610 | VA: 0x0061F610 | code: same
 // called by: nobody found
 //======================================================================
-bool __cdecl Event::ExePacket_EndPl(Event *pEvt)
+bool Event::ExePacket_EndPl(Event *pEvt)
 {
   return 1;
 }
@@ -135599,7 +135604,7 @@ bool __cdecl Event::ExePacket_EndPl(Event *pEvt)
 // 1.1.0 FO: 0x0021EA20 | RVA: 0x0021F620 | VA: 0x0061F620 | code: same
 // called by: nobody found
 //======================================================================
-bool __cdecl Event::ExePacket_EndEm(Event *pEvt)
+bool Event::ExePacket_EndEm(Event *pEvt)
 {
   return 1;
 }
@@ -135610,7 +135615,7 @@ bool __cdecl Event::ExePacket_EndEm(Event *pEvt)
 // 1.1.0 FO: 0x0021EA30 | RVA: 0x0021F630 | VA: 0x0061F630 | code: same
 // called by: nobody found
 //======================================================================
-bool __cdecl Event::ExePacket_EndOm(Event *pEvt)
+bool Event::ExePacket_EndOm(Event *pEvt)
 {
   return 1;
 }
@@ -135621,7 +135626,7 @@ bool __cdecl Event::ExePacket_EndOm(Event *pEvt)
 // 1.1.0 FO: 0x0021EA40 | RVA: 0x0021F640 | VA: 0x0061F640 | code: same
 // called by: nobody found
 //======================================================================
-bool __cdecl Event::ExePacket_EndParts(Event *pEvt)
+bool Event::ExePacket_EndParts(Event *pEvt)
 {
   return 1;
 }
@@ -135632,7 +135637,7 @@ bool __cdecl Event::ExePacket_EndParts(Event *pEvt)
 // 1.1.0 FO: 0x0021EA50 | RVA: 0x0021F650 | VA: 0x0061F650 | code: same
 // called by: nobody found
 //======================================================================
-bool __cdecl Event::ExePacket_EndList(Event *pEvt)
+bool Event::ExePacket_EndList(Event *pEvt)
 {
   return 1;
 }
@@ -135643,7 +135648,7 @@ bool __cdecl Event::ExePacket_EndList(Event *pEvt)
 // 1.1.0 FO: 0x0021EA60 | RVA: 0x0021F660 | VA: 0x0061F660 | code: same
 // called by: nobody found
 //======================================================================
-bool __cdecl Event::ExePacket_EndEvt(Event *pEvt)
+bool Event::ExePacket_EndEvt(Event *pEvt)
 {
   return 1;
 }
@@ -135654,7 +135659,7 @@ bool __cdecl Event::ExePacket_EndEvt(Event *pEvt)
 // 1.1.0 FO: 0x0021EA70 | RVA: 0x0021F670 | VA: 0x0061F670 | code: same
 // called by: nobody found
 //======================================================================
-bool __cdecl Event::ExePacket_EndPac(Event *pEvt)
+bool Event::ExePacket_EndPac(Event *pEvt)
 {
   return 1;
 }
@@ -135664,20 +135669,21 @@ bool __cdecl Event::ExePacket_EndPac(Event *pEvt)
 // FO: 0x0021E950 | RVA: 0x0021F550 | VA: 0x0061F550 | address: VERIFIED
 // 1.1.0 FO: 0x0021EA80 | RVA: 0x0021F680 | VA: 0x0061F680 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall Event::CalNextPacket(Event *this)
+void Event::CalNextPacket(Event *this)
 {
-  EvpHead *PPac_3C; // eax
-  EvpHead *v2; // eax
-  EvpHead *PPacOld_40; // esi
+  EvpHead *PPac;
+  EvpHead *evpHead;
+  EvpHead *PPacOld;
 
-  PPac_3C = this->PPac_3C;
-  this->PPacOld_40 = PPac_3C;
-  v2 = (EvpHead *)((char *)PPac_3C + PPac_3C->Size_C);
-  PPacOld_40 = this->PPacOld_40;
-  this->PPac_3C = v2;
-  if ( (PPacOld_40->FlagCommon_4 & 0x20000000) != 0 )
-    v2->FlagCommon_4 |= 0x20000000u;
+  PPac = this->PPac_3C;
+  this->PPacOld_40 = PPac;
+  evpHead = (EvpHead *)((char *)PPac + PPac->Size_C);
+  PPacOld = this->PPacOld_40;
+  this->PPac_3C = evpHead;
+  if ( (PPacOld->FlagCommon_4 & 0x20000000) != 0 )
+    evpHead->FlagCommon_4 |= 0x20000000u;
   if ( this->PPac_3C >= (EvpHead *)&this->PEvd_38->Info_0.NameFile_0[this->PEvd_38->OffsetPac_40
                                                                    + this->PEvd_38->SizePac_44] )
     this->StatusFlag_44 |= EventFlag_Unk24;
@@ -135688,20 +135694,21 @@ void __thiscall Event::CalNextPacket(Event *this)
 // FO: 0x0021E9A0 | RVA: 0x0021F5A0 | VA: 0x0061F5A0 | address: VERIFIED
 // 1.1.0 FO: 0x0021EAD0 | RVA: 0x0021F6D0 | VA: 0x0061F6D0 | code: same
 // called by: Event::CalMaxTotalFrame
+// call: __thiscall
 //======================================================================
-bool __thiscall Event::CalMaxCut(Event *this, int *pCutNum)
+bool Event::CalMaxCut(Event *this, int *pCutNum)
 {
-  char *v2; // eax
-  int v3; // ecx
-  int v4; // edx
+  char *p_NameFile;
+  int v3;
+  int v4;
 
   if ( pCutNum )
   {
     *pCutNum = 0;
-    v2 = &this->PEvd_38->Info_0.NameFile_0[this->PEvd_38->OffsetPac_40];
-    v3 = *(_DWORD *)v2;
+    p_NameFile = &this->PEvd_38->Info_0.NameFile_0[this->PEvd_38->OffsetPac_40];
+    v3 = *(uint32_t *)p_NameFile;
     v4 = 0;
-    if ( *(_DWORD *)v2 == 0x1B )
+    if ( *(uint32_t *)p_NameFile == 0x1B )
     {
 LABEL_8:
       *pCutNum = v4;
@@ -135711,9 +135718,9 @@ LABEL_8:
     {
       if ( v3 == 6 || v3 == 8 )
         ++v4;
-      v2 += *((__int16 *)v2 + 6);
-      v3 = *(_DWORD *)v2;
-      if ( *(_DWORD *)v2 == 0x1B )
+      p_NameFile += *((int16_t *)p_NameFile + 6);
+      v3 = *(uint32_t *)p_NameFile;
+      if ( *(uint32_t *)p_NameFile == 0x1B )
         goto LABEL_8;
     }
     cLog::err_nullsubver(0, 0, "Event::CalMaxFrame : id over");
@@ -135726,8 +135733,9 @@ LABEL_8:
 // FO: 0x0021EA20 | RVA: 0x0021F620 | VA: 0x0061F620 | address: VERIFIED
 // 1.1.0 FO: 0x0021EB50 | RVA: 0x0021F750 | VA: 0x0061F750 | code: same
 // called by: Event::Run
+// call: __thiscall
 //======================================================================
-void __thiscall Event::SetDiedemoExec(Event *this)
+void Event::SetDiedemoExec(Event *this)
 {
   this->StatusFlag_44 |= EventFlag_Unk9;
   if ( (this->StatusFlag_44 & EventFlag_Unk27) != 0 )
@@ -135746,8 +135754,9 @@ void __thiscall Event::SetDiedemoExec(Event *this)
 // FO: 0x0021EAB0 | RVA: 0x0021F6B0 | VA: 0x0061F6B0 | address: VERIFIED
 // 1.1.0 FO: 0x0021EBE0 | RVA: 0x0021F7E0 | VA: 0x0061F7E0 | code: same
 // called by: Evt_R10BS20_Func, Evt_R10BS20_Func_R12D, Evt_R10BS20_Func_R12E
+// call: __thiscall
 //======================================================================
-void __thiscall Event::BeginActBtn(Event *this, ACTION_TYPE32 act_type)
+void Event::BeginActBtn(Event *this, ACTION_TYPE32 act_type)
 {
   this->EvtActBtn_E4.Count_4 = 0;
   this->EvtActBtn_E4.Flag_0 = 1;
@@ -135759,8 +135768,9 @@ void __thiscall Event::BeginActBtn(Event *this, ACTION_TYPE32 act_type)
 // FO: 0x0021EAE0 | RVA: 0x0021F6E0 | VA: 0x0061F6E0 | address: VERIFIED
 // 1.1.0 FO: 0x0021EC10 | RVA: 0x0021F810 | VA: 0x0061F810 | code: same
 // called by: Evt_R10BS20_Func, Evt_R10BS20_Func_R12D, Evt_R10BS20_Func_R12E
+// call: __thiscall
 //======================================================================
-void __thiscall Event::EndActBtn(Event *this)
+void Event::EndActBtn(Event *this)
 {
   this->EvtActBtn_E4.Flag_0 = 0;
 }
@@ -135770,8 +135780,9 @@ void __thiscall Event::EndActBtn(Event *this)
 // FO: 0x0021EAF0 | RVA: 0x0021F6F0 | VA: 0x0061F6F0 | address: VERIFIED
 // 1.1.0 FO: 0x0021EC20 | RVA: 0x0021F820 | VA: 0x0061F820 | code: same
 // called by: Evt_R10BS20_Func, Evt_R10BS20_Func_R12D, Evt_R10BS20_Func_R12E
+// call: __thiscall
 //======================================================================
-int __thiscall Event::GetActBtnCount(Event *this)
+int Event::GetActBtnCount(Event *this)
 {
   return this->EvtActBtn_E4.Count_4;
 }
@@ -135781,17 +135792,18 @@ int __thiscall Event::GetActBtnCount(Event *this)
 // FO: 0x0021EB00 | RVA: 0x0021F700 | VA: 0x0061F700 | address: VERIFIED
 // 1.1.0 FO: 0x0021EC30 | RVA: 0x0021F830 | VA: 0x0061F830 | code: same
 // called by: Event::ExePacket_Mes
+// call: __thiscall
 //======================================================================
-void __thiscall Event::MesSet(Event *this, int noMes, int timer, int px, int py)
+void Event::MesSet(Event *this, int noMes, int timer, int px, int py)
 {
-  uint8_t language_8; // al
-  int i; // esi
-  float a5a; // [esp+1Ch] [ebp+14h]
+  uint8_t language;
+  int i;
+  float a5a;
 
   if ( IsSubtitleOn() )
   {
-    language_8 = pSys->language_8;
-    if ( language_8 != 2 && language_8 != 1 )
+    language = pSys->language_8;
+    if ( language != 2 && language != 1 )
     {
       pG->Flags_DISP_0_58 &= ~DPF_MESSAGE;
       if ( noMes == 0xFFFFFFFF )
@@ -135821,8 +135833,9 @@ void __thiscall Event::MesSet(Event *this, int noMes, int timer, int px, int py)
 // FO: 0x0021EC00 | RVA: 0x0021F800 | VA: 0x0061F800 | address: VERIFIED
 // 1.1.0 FO: 0x0021ED30 | RVA: 0x0021F930 | VA: 0x0061F930 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall Event::MesClear(Event *this)
+void Event::MesClear(Event *this)
 {
   if ( this->TimerMes_D4 > 0.0 )
   {
@@ -135840,23 +135853,24 @@ void __thiscall Event::MesClear(Event *this)
 // FO: 0x0021EC60 | RVA: 0x0021F860 | VA: 0x0061F860 | address: VERIFIED
 // 1.1.0 FO: 0x0021ED90 | RVA: 0x0021F990 | VA: 0x0061F990 | code: same
 // called by: Event::Run
+// call: __thiscall
 //======================================================================
-void __thiscall Event::FogMove(Event *this, Event *pEvt, DatFog *pDatFog)
+void Event::FogMove(Event *this, Event *pEvt, DatFog *pDatFog)
 {
-  DatFog *v3; // esi
-  Event *pS; // [esp+Ch] [ebp-4h] BYREF
-  int pEvta; // [esp+18h] [ebp+8h]
-  float pEvtb; // [esp+18h] [ebp+8h]
+  DatFog *pDatFog2;
+  Event *pS;
+  int pEvta;
+  float pEvtb;
 
   pS = this;
-  v3 = pDatFog;
+  pDatFog2 = pDatFog;
   pEvta = (int)pEvt->NowFrame_98;
   if ( pDatFog )
   {
     pEvtb = (float)pEvta;
     if ( Hermite_1CurveCalc((HERMITE_1_PTR *)pDatFog, pEvtb, (float *)&pDatFog) )
       cLightMgr::setFogStart(&LightMgr, *(float *)&pDatFog);
-    if ( Hermite_1CurveCalc((HERMITE_1_PTR *)&v3->ScurveEnd, pEvtb, (float *)&pS) )
+    if ( Hermite_1CurveCalc((HERMITE_1_PTR *)&pDatFog2->ScurveEnd, pEvtb, (float *)&pS) )
       cLightMgr::setFogEnd(&LightMgr, *(float *)&pS);
     cLightMgr::setFog(&LightMgr);
   }
@@ -135867,24 +135881,25 @@ void __thiscall Event::FogMove(Event *this, Event *pEvt, DatFog *pDatFog)
 // FO: 0x0021ED20 | RVA: 0x0021F920 | VA: 0x0061F920 | address: VERIFIED
 // 1.1.0 FO: 0x0021EE50 | RVA: 0x0021FA50 | VA: 0x0061FA50 | code: same
 // called by: Event::Run
+// call: __thiscall
 //======================================================================
-void __thiscall Event::FocusMove(Event *this, Event *pEvt, DatFocus *pDatFocus)
+void Event::FocusMove(Event *this, Event *pEvt, DatFocus *pDatFocus)
 {
-  DatFocus *v3; // esi
-  Event *pS; // [esp+10h] [ebp-4h] BYREF
-  int pEvta; // [esp+1Ch] [ebp+8h]
-  float pEvtb; // [esp+1Ch] [ebp+8h]
+  DatFocus *pDatFocus2;
+  Event *pS;
+  int pEvta;
+  float pEvtb;
 
   pS = this;
-  v3 = pDatFocus;
+  pDatFocus2 = pDatFocus;
   pEvta = (int)pEvt->NowFrame_98;
   if ( pDatFocus )
   {
     pEvtb = (float)pEvta;
     if ( Hermite_1CurveCalc((HERMITE_1_PTR *)pDatFocus, pEvtb, (float *)&pDatFocus) )
-      Filter01SetParam_CamZ(0, v3->LevelNear, *(float *)&pDatFocus, 1u);
-    if ( Hermite_1CurveCalc((HERMITE_1_PTR *)&v3->ScurveFar, pEvtb, (float *)&pS) )
-      Filter01SetParam_CamZ(1u, v3->LevelFar, *(float *)&pS, 1u);
+      Filter01SetParam_CamZ(0, pDatFocus2->LevelNear, *(float *)&pDatFocus, 1u);
+    if ( Hermite_1CurveCalc((HERMITE_1_PTR *)&pDatFocus2->ScurveFar, pEvtb, (float *)&pS) )
+      Filter01SetParam_CamZ(1u, pDatFocus2->LevelFar, *(float *)&pS, 1u);
   }
 }
 
@@ -135893,10 +135908,11 @@ void __thiscall Event::FocusMove(Event *this, Event *pEvt, DatFocus *pDatFocus)
 // FO: 0x0021EDF0 | RVA: 0x0021F9F0 | VA: 0x0061F9F0 | address: VERIFIED
 // 1.1.0 FO: 0x0021EF20 | RVA: 0x0021FB20 | VA: 0x0061FB20 | code: same
 // called by: Event::ExecActBtn, Evt_R104S00_Func, Evt_R11FS00_Func, Evt_R215S00_Func, Evt_R227S00_Func, Evt_R317S00_Func, Evt_R317S01_Func, Evt_R317S03_Func (+7 more)
+// call: __thiscall
 //======================================================================
-void __thiscall Event::ActBtnInit(Event *this)
+void Event::ActBtnInit(Event *this)
 {
-  int i; // esi
+  int i;
 
   pG->Flags_STOP_0_170 &= ~SPF_ACTBTN;
   pG->Flags_DISP_0_58 &= ~DPF_MESSAGE;
@@ -135913,8 +135929,9 @@ void __thiscall Event::ActBtnInit(Event *this)
 // FO: 0x0021EE50 | RVA: 0x0021FA50 | VA: 0x0061FA50 | address: VERIFIED
 // 1.1.0 FO: 0x0021EF80 | RVA: 0x0021FB80 | VA: 0x0061FB80 | code: same
 // called by: systemRestartInit
+// call: __thiscall
 //======================================================================
-bool __thiscall EventMgr::init(EventMgr *this)
+bool EventMgr::init(EventMgr *this)
 {
   return 1;
 }
@@ -135924,270 +135941,271 @@ bool __thiscall EventMgr::init(EventMgr *this)
 // FO: 0x0021EE60 | RVA: 0x0021FA60 | VA: 0x0061FA60 | address: VERIFIED
 // 1.1.0 FO: 0x0021EF90 | RVA: 0x0021FB90 | VA: 0x0061FB90 | code: same
 // called by: EventMgr::NameChange
+// call: __thiscall
 //======================================================================
-bool __thiscall EventMgr::NameCheck(EventMgr *this, char *pNameEvt)
+bool EventMgr::NameCheck(EventMgr *this, char *pNameEvt)
 {
-  int v3; // edi
-  char *i; // ebx
-  char SubStr[8]; // [esp+4h] [ebp-4A4h] BYREF
-  int v6; // [esp+Ch] [ebp-49Ch]
-  int v7; // [esp+10h] [ebp-498h]
-  int v8; // [esp+14h] [ebp-494h]
-  int v9; // [esp+18h] [ebp-490h]
-  int v10; // [esp+1Ch] [ebp-48Ch]
-  int v11; // [esp+20h] [ebp-488h]
-  char v12[8]; // [esp+24h] [ebp-484h] BYREF
-  int v13; // [esp+2Ch] [ebp-47Ch]
-  int v14; // [esp+30h] [ebp-478h]
-  int v15; // [esp+34h] [ebp-474h]
-  int v16; // [esp+38h] [ebp-470h]
-  int v17; // [esp+3Ch] [ebp-46Ch]
-  int v18; // [esp+40h] [ebp-468h]
-  char v19[8]; // [esp+44h] [ebp-464h] BYREF
-  int v20; // [esp+4Ch] [ebp-45Ch]
-  int v21; // [esp+50h] [ebp-458h]
-  int v22; // [esp+54h] [ebp-454h]
-  int v23; // [esp+58h] [ebp-450h]
-  int v24; // [esp+5Ch] [ebp-44Ch]
-  int v25; // [esp+60h] [ebp-448h]
-  char v26[8]; // [esp+64h] [ebp-444h] BYREF
-  int v27; // [esp+6Ch] [ebp-43Ch]
-  int v28; // [esp+70h] [ebp-438h]
-  int v29; // [esp+74h] [ebp-434h]
-  int v30; // [esp+78h] [ebp-430h]
-  int v31; // [esp+7Ch] [ebp-42Ch]
-  int v32; // [esp+80h] [ebp-428h]
-  char v33[8]; // [esp+84h] [ebp-424h] BYREF
-  int v34; // [esp+8Ch] [ebp-41Ch]
-  int v35; // [esp+90h] [ebp-418h]
-  int v36; // [esp+94h] [ebp-414h]
-  int v37; // [esp+98h] [ebp-410h]
-  int v38; // [esp+9Ch] [ebp-40Ch]
-  int v39; // [esp+A0h] [ebp-408h]
-  char v40[8]; // [esp+A4h] [ebp-404h] BYREF
-  int v41; // [esp+ACh] [ebp-3FCh]
-  int v42; // [esp+B0h] [ebp-3F8h]
-  int v43; // [esp+B4h] [ebp-3F4h]
-  int v44; // [esp+B8h] [ebp-3F0h]
-  int v45; // [esp+BCh] [ebp-3ECh]
-  int v46; // [esp+C0h] [ebp-3E8h]
-  char v47[8]; // [esp+C4h] [ebp-3E4h] BYREF
-  int v48; // [esp+CCh] [ebp-3DCh]
-  int v49; // [esp+D0h] [ebp-3D8h]
-  int v50; // [esp+D4h] [ebp-3D4h]
-  int v51; // [esp+D8h] [ebp-3D0h]
-  int v52; // [esp+DCh] [ebp-3CCh]
-  int v53; // [esp+E0h] [ebp-3C8h]
-  char v54[8]; // [esp+E4h] [ebp-3C4h] BYREF
-  int v55; // [esp+ECh] [ebp-3BCh]
-  int v56; // [esp+F0h] [ebp-3B8h]
-  int v57; // [esp+F4h] [ebp-3B4h]
-  int v58; // [esp+F8h] [ebp-3B0h]
-  int v59; // [esp+FCh] [ebp-3ACh]
-  int v60; // [esp+100h] [ebp-3A8h]
-  char v61[8]; // [esp+104h] [ebp-3A4h] BYREF
-  int v62; // [esp+10Ch] [ebp-39Ch]
-  int v63; // [esp+110h] [ebp-398h]
-  int v64; // [esp+114h] [ebp-394h]
-  int v65; // [esp+118h] [ebp-390h]
-  int v66; // [esp+11Ch] [ebp-38Ch]
-  int v67; // [esp+120h] [ebp-388h]
-  char v68[8]; // [esp+124h] [ebp-384h] BYREF
-  int v69; // [esp+12Ch] [ebp-37Ch]
-  int v70; // [esp+130h] [ebp-378h]
-  int v71; // [esp+134h] [ebp-374h]
-  int v72; // [esp+138h] [ebp-370h]
-  int v73; // [esp+13Ch] [ebp-36Ch]
-  int v74; // [esp+140h] [ebp-368h]
-  char v75[8]; // [esp+144h] [ebp-364h] BYREF
-  int v76; // [esp+14Ch] [ebp-35Ch]
-  int v77; // [esp+150h] [ebp-358h]
-  int v78; // [esp+154h] [ebp-354h]
-  int v79; // [esp+158h] [ebp-350h]
-  int v80; // [esp+15Ch] [ebp-34Ch]
-  int v81; // [esp+160h] [ebp-348h]
-  char v82[8]; // [esp+164h] [ebp-344h] BYREF
-  int v83; // [esp+16Ch] [ebp-33Ch]
-  int v84; // [esp+170h] [ebp-338h]
-  int v85; // [esp+174h] [ebp-334h]
-  int v86; // [esp+178h] [ebp-330h]
-  int v87; // [esp+17Ch] [ebp-32Ch]
-  int v88; // [esp+180h] [ebp-328h]
-  char v89[8]; // [esp+184h] [ebp-324h] BYREF
-  int v90; // [esp+18Ch] [ebp-31Ch]
-  int v91; // [esp+190h] [ebp-318h]
-  int v92; // [esp+194h] [ebp-314h]
-  int v93; // [esp+198h] [ebp-310h]
-  int v94; // [esp+19Ch] [ebp-30Ch]
-  int v95; // [esp+1A0h] [ebp-308h]
-  char v96[8]; // [esp+1A4h] [ebp-304h] BYREF
-  int v97; // [esp+1ACh] [ebp-2FCh]
-  int v98; // [esp+1B0h] [ebp-2F8h]
-  int v99; // [esp+1B4h] [ebp-2F4h]
-  int v100; // [esp+1B8h] [ebp-2F0h]
-  int v101; // [esp+1BCh] [ebp-2ECh]
-  int v102; // [esp+1C0h] [ebp-2E8h]
-  char v103[8]; // [esp+1C4h] [ebp-2E4h] BYREF
-  int v104; // [esp+1CCh] [ebp-2DCh]
-  int v105; // [esp+1D0h] [ebp-2D8h]
-  int v106; // [esp+1D4h] [ebp-2D4h]
-  int v107; // [esp+1D8h] [ebp-2D0h]
-  int v108; // [esp+1DCh] [ebp-2CCh]
-  int v109; // [esp+1E0h] [ebp-2C8h]
-  char v110[8]; // [esp+1E4h] [ebp-2C4h] BYREF
-  int v111; // [esp+1ECh] [ebp-2BCh]
-  int v112; // [esp+1F0h] [ebp-2B8h]
-  int v113; // [esp+1F4h] [ebp-2B4h]
-  int v114; // [esp+1F8h] [ebp-2B0h]
-  int v115; // [esp+1FCh] [ebp-2ACh]
-  int v116; // [esp+200h] [ebp-2A8h]
-  char v117[8]; // [esp+204h] [ebp-2A4h] BYREF
-  int v118; // [esp+20Ch] [ebp-29Ch]
-  int v119; // [esp+210h] [ebp-298h]
-  int v120; // [esp+214h] [ebp-294h]
-  int v121; // [esp+218h] [ebp-290h]
-  int v122; // [esp+21Ch] [ebp-28Ch]
-  int v123; // [esp+220h] [ebp-288h]
-  char v124[8]; // [esp+224h] [ebp-284h] BYREF
-  int v125; // [esp+22Ch] [ebp-27Ch]
-  int v126; // [esp+230h] [ebp-278h]
-  int v127; // [esp+234h] [ebp-274h]
-  int v128; // [esp+238h] [ebp-270h]
-  int v129; // [esp+23Ch] [ebp-26Ch]
-  int v130; // [esp+240h] [ebp-268h]
-  char v131[8]; // [esp+244h] [ebp-264h] BYREF
-  int v132; // [esp+24Ch] [ebp-25Ch]
-  int v133; // [esp+250h] [ebp-258h]
-  int v134; // [esp+254h] [ebp-254h]
-  int v135; // [esp+258h] [ebp-250h]
-  int v136; // [esp+25Ch] [ebp-24Ch]
-  int v137; // [esp+260h] [ebp-248h]
-  char v138[8]; // [esp+264h] [ebp-244h] BYREF
-  int v139; // [esp+26Ch] [ebp-23Ch]
-  int v140; // [esp+270h] [ebp-238h]
-  int v141; // [esp+274h] [ebp-234h]
-  int v142; // [esp+278h] [ebp-230h]
-  int v143; // [esp+27Ch] [ebp-22Ch]
-  int v144; // [esp+280h] [ebp-228h]
-  char v145[8]; // [esp+284h] [ebp-224h] BYREF
-  int v146; // [esp+28Ch] [ebp-21Ch]
-  int v147; // [esp+290h] [ebp-218h]
-  int v148; // [esp+294h] [ebp-214h]
-  int v149; // [esp+298h] [ebp-210h]
-  int v150; // [esp+29Ch] [ebp-20Ch]
-  int v151; // [esp+2A0h] [ebp-208h]
-  char v152[8]; // [esp+2A4h] [ebp-204h] BYREF
-  int v153; // [esp+2ACh] [ebp-1FCh]
-  int v154; // [esp+2B0h] [ebp-1F8h]
-  int v155; // [esp+2B4h] [ebp-1F4h]
-  int v156; // [esp+2B8h] [ebp-1F0h]
-  int v157; // [esp+2BCh] [ebp-1ECh]
-  int v158; // [esp+2C0h] [ebp-1E8h]
-  char v159[8]; // [esp+2C4h] [ebp-1E4h] BYREF
-  int v160; // [esp+2CCh] [ebp-1DCh]
-  int v161; // [esp+2D0h] [ebp-1D8h]
-  int v162; // [esp+2D4h] [ebp-1D4h]
-  int v163; // [esp+2D8h] [ebp-1D0h]
-  int v164; // [esp+2DCh] [ebp-1CCh]
-  int v165; // [esp+2E0h] [ebp-1C8h]
-  char v166[8]; // [esp+2E4h] [ebp-1C4h] BYREF
-  int v167; // [esp+2ECh] [ebp-1BCh]
-  int v168; // [esp+2F0h] [ebp-1B8h]
-  int v169; // [esp+2F4h] [ebp-1B4h]
-  int v170; // [esp+2F8h] [ebp-1B0h]
-  int v171; // [esp+2FCh] [ebp-1ACh]
-  int v172; // [esp+300h] [ebp-1A8h]
-  char v173[8]; // [esp+304h] [ebp-1A4h] BYREF
-  int v174; // [esp+30Ch] [ebp-19Ch]
-  int v175; // [esp+310h] [ebp-198h]
-  int v176; // [esp+314h] [ebp-194h]
-  int v177; // [esp+318h] [ebp-190h]
-  int v178; // [esp+31Ch] [ebp-18Ch]
-  int v179; // [esp+320h] [ebp-188h]
-  char v180[8]; // [esp+324h] [ebp-184h] BYREF
-  int v181; // [esp+32Ch] [ebp-17Ch]
-  int v182; // [esp+330h] [ebp-178h]
-  int v183; // [esp+334h] [ebp-174h]
-  int v184; // [esp+338h] [ebp-170h]
-  int v185; // [esp+33Ch] [ebp-16Ch]
-  int v186; // [esp+340h] [ebp-168h]
-  char v187[8]; // [esp+344h] [ebp-164h] BYREF
-  int v188; // [esp+34Ch] [ebp-15Ch]
-  int v189; // [esp+350h] [ebp-158h]
-  int v190; // [esp+354h] [ebp-154h]
-  int v191; // [esp+358h] [ebp-150h]
-  int v192; // [esp+35Ch] [ebp-14Ch]
-  int v193; // [esp+360h] [ebp-148h]
-  char v194[8]; // [esp+364h] [ebp-144h] BYREF
-  int v195; // [esp+36Ch] [ebp-13Ch]
-  int v196; // [esp+370h] [ebp-138h]
-  int v197; // [esp+374h] [ebp-134h]
-  int v198; // [esp+378h] [ebp-130h]
-  int v199; // [esp+37Ch] [ebp-12Ch]
-  int v200; // [esp+380h] [ebp-128h]
-  char v201[8]; // [esp+384h] [ebp-124h] BYREF
-  int v202; // [esp+38Ch] [ebp-11Ch]
-  int v203; // [esp+390h] [ebp-118h]
-  int v204; // [esp+394h] [ebp-114h]
-  int v205; // [esp+398h] [ebp-110h]
-  int v206; // [esp+39Ch] [ebp-10Ch]
-  int v207; // [esp+3A0h] [ebp-108h]
-  char v208[8]; // [esp+3A4h] [ebp-104h] BYREF
-  int v209; // [esp+3ACh] [ebp-FCh]
-  int v210; // [esp+3B0h] [ebp-F8h]
-  int v211; // [esp+3B4h] [ebp-F4h]
-  int v212; // [esp+3B8h] [ebp-F0h]
-  int v213; // [esp+3BCh] [ebp-ECh]
-  int v214; // [esp+3C0h] [ebp-E8h]
-  char v215[8]; // [esp+3C4h] [ebp-E4h] BYREF
-  int v216; // [esp+3CCh] [ebp-DCh]
-  int v217; // [esp+3D0h] [ebp-D8h]
-  int v218; // [esp+3D4h] [ebp-D4h]
-  int v219; // [esp+3D8h] [ebp-D0h]
-  int v220; // [esp+3DCh] [ebp-CCh]
-  int v221; // [esp+3E0h] [ebp-C8h]
-  char v222[8]; // [esp+3E4h] [ebp-C4h] BYREF
-  int v223; // [esp+3ECh] [ebp-BCh]
-  int v224; // [esp+3F0h] [ebp-B8h]
-  int v225; // [esp+3F4h] [ebp-B4h]
-  int v226; // [esp+3F8h] [ebp-B0h]
-  int v227; // [esp+3FCh] [ebp-ACh]
-  int v228; // [esp+400h] [ebp-A8h]
-  char v229[8]; // [esp+404h] [ebp-A4h] BYREF
-  int v230; // [esp+40Ch] [ebp-9Ch]
-  int v231; // [esp+410h] [ebp-98h]
-  int v232; // [esp+414h] [ebp-94h]
-  int v233; // [esp+418h] [ebp-90h]
-  int v234; // [esp+41Ch] [ebp-8Ch]
-  int v235; // [esp+420h] [ebp-88h]
-  char v236[8]; // [esp+424h] [ebp-84h] BYREF
-  int v237; // [esp+42Ch] [ebp-7Ch]
-  int v238; // [esp+430h] [ebp-78h]
-  int v239; // [esp+434h] [ebp-74h]
-  int v240; // [esp+438h] [ebp-70h]
-  int v241; // [esp+43Ch] [ebp-6Ch]
-  int v242; // [esp+440h] [ebp-68h]
-  char v243[8]; // [esp+444h] [ebp-64h] BYREF
-  int v244; // [esp+44Ch] [ebp-5Ch]
-  int v245; // [esp+450h] [ebp-58h]
-  int v246; // [esp+454h] [ebp-54h]
-  int v247; // [esp+458h] [ebp-50h]
-  int v248; // [esp+45Ch] [ebp-4Ch]
-  int v249; // [esp+460h] [ebp-48h]
-  char v250[8]; // [esp+464h] [ebp-44h] BYREF
-  int v251; // [esp+46Ch] [ebp-3Ch]
-  int v252; // [esp+470h] [ebp-38h]
-  int v253; // [esp+474h] [ebp-34h]
-  int v254; // [esp+478h] [ebp-30h]
-  int v255; // [esp+47Ch] [ebp-2Ch]
-  int v256; // [esp+480h] [ebp-28h]
-  char v257[8]; // [esp+484h] [ebp-24h] BYREF
-  int v258; // [esp+48Ch] [ebp-1Ch]
-  int v259; // [esp+490h] [ebp-18h]
-  int v260; // [esp+494h] [ebp-14h]
-  int v261; // [esp+498h] [ebp-10h]
-  int v262; // [esp+49Ch] [ebp-Ch]
-  int v263; // [esp+4A0h] [ebp-8h]
+  int v3;
+  char *i;
+  char SubStr[8];
+  int v6;
+  int v7;
+  int v8;
+  int v9;
+  int v10;
+  int v11;
+  char v12[8];
+  int v13;
+  int v14;
+  int v15;
+  int v16;
+  int v17;
+  int v18;
+  char v19[8];
+  int v20;
+  int v21;
+  int v22;
+  int v23;
+  int v24;
+  int v25;
+  char v26[8];
+  int v27;
+  int v28;
+  int v29;
+  int v30;
+  int v31;
+  int v32;
+  char v33[8];
+  int v34;
+  int v35;
+  int v36;
+  int v37;
+  int v38;
+  int v39;
+  char v40[8];
+  int v41;
+  int v42;
+  int v43;
+  int v44;
+  int v45;
+  int v46;
+  char v47[8];
+  int v48;
+  int v49;
+  int v50;
+  int v51;
+  int v52;
+  int v53;
+  char v54[8];
+  int v55;
+  int v56;
+  int v57;
+  int v58;
+  int v59;
+  int v60;
+  char v61[8];
+  int v62;
+  int v63;
+  int v64;
+  int v65;
+  int v66;
+  int v67;
+  char v68[8];
+  int v69;
+  int v70;
+  int v71;
+  int v72;
+  int v73;
+  int v74;
+  char v75[8];
+  int v76;
+  int v77;
+  int v78;
+  int v79;
+  int v80;
+  int v81;
+  char v82[8];
+  int v83;
+  int v84;
+  int v85;
+  int v86;
+  int v87;
+  int v88;
+  char v89[8];
+  int v90;
+  int v91;
+  int v92;
+  int v93;
+  int v94;
+  int v95;
+  char v96[8];
+  int v97;
+  int v98;
+  int v99;
+  int v100;
+  int v101;
+  int v102;
+  char v103[8];
+  int v104;
+  int v105;
+  int v106;
+  int v107;
+  int v108;
+  int v109;
+  char v110[8];
+  int v111;
+  int v112;
+  int v113;
+  int v114;
+  int v115;
+  int v116;
+  char v117[8];
+  int v118;
+  int v119;
+  int v120;
+  int v121;
+  int v122;
+  int v123;
+  char v124[8];
+  int v125;
+  int v126;
+  int v127;
+  int v128;
+  int v129;
+  int v130;
+  char v131[8];
+  int v132;
+  int v133;
+  int v134;
+  int v135;
+  int v136;
+  int v137;
+  char v138[8];
+  int v139;
+  int v140;
+  int v141;
+  int v142;
+  int v143;
+  int v144;
+  char v145[8];
+  int v146;
+  int v147;
+  int v148;
+  int v149;
+  int v150;
+  int v151;
+  char v152[8];
+  int v153;
+  int v154;
+  int v155;
+  int v156;
+  int v157;
+  int v158;
+  char v159[8];
+  int v160;
+  int v161;
+  int v162;
+  int v163;
+  int v164;
+  int v165;
+  char v166[8];
+  int v167;
+  int v168;
+  int v169;
+  int v170;
+  int v171;
+  int v172;
+  char v173[8];
+  int v174;
+  int v175;
+  int v176;
+  int v177;
+  int v178;
+  int v179;
+  char v180[8];
+  int v181;
+  int v182;
+  int v183;
+  int v184;
+  int v185;
+  int v186;
+  char v187[8];
+  int v188;
+  int v189;
+  int v190;
+  int v191;
+  int v192;
+  int v193;
+  char v194[8];
+  int v195;
+  int v196;
+  int v197;
+  int v198;
+  int v199;
+  int v200;
+  char v201[8];
+  int v202;
+  int v203;
+  int v204;
+  int v205;
+  int v206;
+  int v207;
+  char v208[8];
+  int v209;
+  int v210;
+  int v211;
+  int v212;
+  int v213;
+  int v214;
+  char v215[8];
+  int v216;
+  int v217;
+  int v218;
+  int v219;
+  int v220;
+  int v221;
+  char v222[8];
+  int v223;
+  int v224;
+  int v225;
+  int v226;
+  int v227;
+  int v228;
+  char v229[8];
+  int v230;
+  int v231;
+  int v232;
+  int v233;
+  int v234;
+  int v235;
+  char v236[8];
+  int v237;
+  int v238;
+  int v239;
+  int v240;
+  int v241;
+  int v242;
+  char v243[8];
+  int v244;
+  int v245;
+  int v246;
+  int v247;
+  int v248;
+  int v249;
+  char v250[8];
+  int v251;
+  int v252;
+  int v253;
+  int v254;
+  int v255;
+  int v256;
+  char v257[8];
+  int v258;
+  int v259;
+  int v260;
+  int v261;
+  int v262;
+  int v263;
 
   strcpy(SubStr, "r105s10");
   v6 = 0;
@@ -136464,22 +136482,23 @@ bool __thiscall EventMgr::NameCheck(EventMgr *this, char *pNameEvt)
 // FO: 0x0021F990 | RVA: 0x00220590 | VA: 0x00620590 | address: VERIFIED
 // 1.1.0 FO: 0x0021FAC0 | RVA: 0x002206C0 | VA: 0x006206C0 | code: same
 // called by: EventMgr::EvtReadExec, EventMgr::EvtReadExecEx, EventMgr::EvtReadExecFadeCnt, EventMgr::EvtReadExec_BlackOut, EventMgr::EvtReadSub, EventMgr::EvtReadSubEx, R100Init, R101Init (+68 more)
+// call: __thiscall
 //======================================================================
-char *__thiscall EventMgr::NameChange(EventMgr *this, char *pNameEvt)
+char *EventMgr::NameChange(EventMgr *this, char *pNameEvt)
 {
-  char *v4; // eax
-  char *v5; // esi
+  char *strchrRet;
+  char *v5;
 
   if ( strlen(pNameEvt) < 0x20 )
   {
     strcpy(this->NameTmp_6C, pNameEvt);
     if ( pG->subCostume_4FCB == 1 )
     {
-      v4 = strchr(this->NameTmp_6C, 0x72);
-      v5 = v4;
-      if ( v4 )
+      strchrRet = strchr(this->NameTmp_6C, 0x72);
+      v5 = strchrRet;
+      if ( strchrRet )
       {
-        if ( EventMgr::NameCheck(this, v4) )
+        if ( EventMgr::NameCheck(this, strchrRet) )
           *v5 = 0x73;
       }
     }
@@ -136497,8 +136516,9 @@ char *__thiscall EventMgr::NameChange(EventMgr *this, char *pNameEvt)
 // FO: 0x0021FA40 | RVA: 0x00220640 | VA: 0x00620640 | address: VERIFIED
 // 1.1.0 FO: 0x0021FB70 | RVA: 0x00220770 | VA: 0x00620770 | code: same
 // called by: MovieBrowserExec_Movie, R10b_chkEmDie, R129EventS00_mb, R12d_chkEmDie_mb, R12f_startEvent_5A1050, R137EventS00_mb, R215_Event, R240EventS00_mb (+8 more)
+// call: __thiscall
 //======================================================================
-void __thiscall EventMgr::DivEvent(EventMgr *this, bool flag)
+void EventMgr::DivEvent(EventMgr *this, bool flag)
 {
   if ( flag )
   {
@@ -136519,34 +136539,35 @@ void __thiscall EventMgr::DivEvent(EventMgr *this, bool flag)
 // FO: 0x0021FAC0 | RVA: 0x002206C0 | VA: 0x006206C0 | address: VERIFIED
 // 1.1.0 FO: 0x0021FBF0 | RVA: 0x002207F0 | VA: 0x006207F0 | code: same
 // called by: Event::ExeEndEvt
+// call: __thiscall
 //======================================================================
-bool __thiscall EventMgr::GetZeroPartsWorldPos(EventMgr *this, cModel *pMod, Vec *pPos, Vec *pAng)
+bool EventMgr::GetZeroPartsWorldPos(EventMgr *this, cModel *pMod, Vec *pPos, Vec *pAng)
 {
-  cParts *childParts_F4; // esi
-  float v6; // [esp+18h] [ebp-44h]
-  float v7; // [esp+18h] [ebp-44h]
-  Vec src; // [esp+1Ch] [ebp-40h] BYREF
-  float m[12]; // [esp+28h] [ebp-34h] BYREF
+  cParts *childParts;
+  float atan2fRet;
+  float limitAngleRet;
+  Vec src;
+  float m[12];
 
-  childParts_F4 = pMod->childParts_F4;
-  if ( !childParts_F4 )
+  childParts = pMod->childParts_F4;
+  if ( !childParts )
     return 0;
-  *pPos = childParts_F4->world_70;
+  *pPos = childParts->world_70;
   pPos->y = cSatMgr::getFloor(&SatMgr, pPos, 0, 600.0, 100000.0, 0);
-  if ( !childParts_F4->nextParts_F4 )
+  if ( !childParts->nextParts_F4 )
     return 0;
   src.x = 0.0;
   src.y = 0.0;
   src.z = 1.0;
-  qmemcpy(m, childParts_F4->nextParts_F4->mat_C, sizeof(m));
+  qmemcpy(m, childParts->nextParts_F4->mat_C, sizeof(m));
   m[3] = 0.0;
   m[7] = 0.0;
   m[0xB] = 0.0;
   PSMTXMultVec((const float (*)[4])m, &src, &src);
-  v6 = atan2f(src.z, src.x);
-  v7 = LIMIT_ANGLE(v6);
+  atan2fRet = atan2f(src.z, src.x);
+  limitAngleRet = LIMIT_ANGLE(atan2fRet);
   pAng->x = 0.0;
-  pAng->y = v7;
+  pAng->y = limitAngleRet;
   pAng->z = 0.0;
   return 1;
 }
@@ -136556,11 +136577,12 @@ bool __thiscall EventMgr::GetZeroPartsWorldPos(EventMgr *this, cModel *pMod, Vec
 // FO: 0x0021FC00 | RVA: 0x00220800 | VA: 0x00620800 | address: VERIFIED
 // 1.1.0 FO: 0x0021FD30 | RVA: 0x00220930 | VA: 0x00620930 | code: same
 // called by: R325EventS00_r51a, R50eEventS00_mb, R510EventS00_mb, R513_endEvent_3BC220, R513_removeEnemies_3BE640, R513_removeEnemies_3BEC60
+// call: __thiscall
 //======================================================================
-bool __thiscall EventMgr::EvtPosSet(EventMgr *this, float px, float py, float pz, float ay)
+bool EventMgr::EvtPosSet(EventMgr *this, float px, float py, float pz, float ay)
 {
-  Vec vPos; // [esp+0h] [ebp-1Ch] BYREF
-  Vec vAng; // [esp+Ch] [ebp-10h] BYREF
+  Vec vPos;
+  Vec vAng;
 
   vPos.x = px;
   vPos.y = py;
@@ -136577,8 +136599,9 @@ bool __thiscall EventMgr::EvtPosSet(EventMgr *this, float px, float py, float pz
 // FO: 0x0021FC70 | RVA: 0x00220870 | VA: 0x00620870 | address: VERIFIED
 // 1.1.0 FO: 0x0021FDA0 | RVA: 0x002209A0 | VA: 0x006209A0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall EventMgr::ClearEmWindowFcv(EventMgr *this)
+void EventMgr::ClearEmWindowFcv(EventMgr *this)
 {
   this->EmWindowFcvTbl_12C[0] = 0;
   this->EmWindowFcvTbl_12C[1] = 0;
@@ -136590,8 +136613,9 @@ void __thiscall EventMgr::ClearEmWindowFcv(EventMgr *this)
 // FO: 0x0021FC90 | RVA: 0x00220890 | VA: 0x00620890 | address: VERIFIED
 // 1.1.0 FO: 0x0021FDC0 | RVA: 0x002209C0 | VA: 0x006209C0 | code: same
 // called by: R400Init, R403Init, R500Init, R504Init
+// call: __thiscall
 //======================================================================
-void __thiscall EventMgr::SetEmWindowFcv(EventMgr *this, uint32_t win1FIn, uint32_t win1FOut, uint32_t win2FOut)
+void EventMgr::SetEmWindowFcv(EventMgr *this, uint32_t win1FIn, uint32_t win1FOut, uint32_t win2FOut)
 {
   this->EmWindowFcvTbl_12C[0] = win1FIn;
   this->EmWindowFcvTbl_12C[1] = win1FOut;
@@ -136603,8 +136627,9 @@ void __thiscall EventMgr::SetEmWindowFcv(EventMgr *this, uint32_t win1FIn, uint3
 // FO: 0x0021FCC0 | RVA: 0x002208C0 | VA: 0x006208C0 | address: VERIFIED
 // 1.1.0 FO: 0x0021FDF0 | RVA: 0x002209F0 | VA: 0x006209F0 | code: same
 // called by: cEmWindow::ExeWindowEvent
+// call: __thiscall
 //======================================================================
-void __thiscall EventMgr::GetEmWindowFcv(EventMgr *this, uint32_t *win1FIn, uint32_t *win1FOut, uint32_t *win2FOut)
+void EventMgr::GetEmWindowFcv(EventMgr *this, uint32_t *win1FIn, uint32_t *win1FOut, uint32_t *win2FOut)
 {
   if ( win1FIn )
     *win1FIn = this->EmWindowFcvTbl_12C[0];
@@ -136619,8 +136644,9 @@ void __thiscall EventMgr::GetEmWindowFcv(EventMgr *this, uint32_t *win1FIn, uint
 // FO: 0x0021FD10 | RVA: 0x00220910 | VA: 0x00620910 | address: VERIFIED
 // 1.1.0 FO: 0x0021FE40 | RVA: 0x00220A40 | VA: 0x00620A40 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-DatTbl *__thiscall DatTbl::DatTbl(DatTbl *this)
+DatTbl *DatTbl::DatTbl(DatTbl *this)
 {
   this->entries_4 = 0;
   return this;
@@ -136631,19 +136657,20 @@ DatTbl *__thiscall DatTbl::DatTbl(DatTbl *this)
 // FO: 0x0021FD20 | RVA: 0x00220920 | VA: 0x00620920 | address: VERIFIED
 // 1.1.0 FO: 0x0021FE50 | RVA: 0x00220A50 | VA: 0x00620A50 | code: same
 // called by: EventMgr::myRoomInit
+// call: __thiscall
 //======================================================================
-bool __thiscall DatTbl::init(DatTbl *this, int num)
+bool DatTbl::init(DatTbl *this, int num)
 {
-  DatTblEntry *v3; // eax
+  DatTblEntry *datTblEntry;
 
   this->count_0 = num;
   if ( num < 0 )
     this->count_0 = 0;
-  v3 = (DatTblEntry *)mem_alloc(0x3C * this->count_0, 0, 0, 1, 0xDu);
-  this->entries_4 = v3;
-  if ( v3 )
+  datTblEntry = (DatTblEntry *)mem_alloc(0x3C * this->count_0, 0, 0, 1, 0xDu);
+  this->entries_4 = datTblEntry;
+  if ( datTblEntry )
   {
-    bzero(v3, 0x3C * this->count_0);
+    bzero(datTblEntry, 0x3C * this->count_0);
     return 1;
   }
   else
@@ -136658,8 +136685,9 @@ bool __thiscall DatTbl::init(DatTbl *this, int num)
 // FO: 0x0021FDB0 | RVA: 0x002209B0 | VA: 0x006209B0 | address: VERIFIED
 // 1.1.0 FO: 0x0021FEE0 | RVA: 0x00220AE0 | VA: 0x00620AE0 | code: same
 // called by: Event::ExeBeginEvt, Event::ExePacket_SetOm, Event::ExePacket_SetPartsSub, Event::ExePacket_SetPl, Event::SetMod, EventMgr::SetBin, EventMgr::SetEvd, EventMgr::SetEvs (+2 more)
+// call: __thiscall
 //======================================================================
-bool __thiscall DatTbl::SetDat(
+bool DatTbl::SetDat(
         DatTbl *this,
         char *pName,
         uint32_t dat,
@@ -136668,15 +136696,15 @@ bool __thiscall DatTbl::SetDat(
         uint8_t flagBe8,
         int *pNoWork)
 {
-  int count_0; // ebx
-  int v10; // esi
-  DatTblEntry *entries_4; // edi
-  int v12; // edi
-  uint8_t *p_flags_30; // eax
-  int v14; // esi
-  char *v15; // edx
-  DatTblEntry *v16; // eax
-  char v17; // cl
+  int count;
+  int v10;
+  DatTblEntry *entries;
+  int v12;
+  uint8_t *p_flags;
+  int v14;
+  char *pName2;
+  DatTblEntry *datTblEntry;
+  char v17;
 
   if ( pNoWork )
     *pNoWork = 0;
@@ -136684,13 +136712,13 @@ bool __thiscall DatTbl::SetDat(
   {
     if ( strlen(pName) < 0x30 )
     {
-      count_0 = this->count_0;
+      count = this->count_0;
       v10 = 0;
       if ( this->count_0 <= 0 )
       {
 LABEL_12:
         v12 = 0;
-        if ( count_0 <= 0 )
+        if ( count <= 0 )
         {
 LABEL_16:
           cLog::err_nullsubver(0, 0, "cDatTbl::SetDat : non space[%s]", pName);
@@ -136698,24 +136726,24 @@ LABEL_16:
         }
         else
         {
-          p_flags_30 = &this->entries_4->flags_30;
-          while ( (*p_flags_30 & 1) != 0 )
+          p_flags = &this->entries_4->flags_30;
+          while ( (*p_flags & 1) != 0 )
           {
             ++v12;
-            p_flags_30 += 0x3C;
-            if ( v12 >= count_0 )
+            p_flags += 0x3C;
+            if ( v12 >= count )
               goto LABEL_16;
           }
           v14 = v12;
           bzero(&this->entries_4[v12], 0x3Cu);
           this->entries_4[v12].flags_30 = flagBe8 | 1;
-          v15 = pName;
-          v16 = &this->entries_4[v12];
+          pName2 = pName;
+          datTblEntry = &this->entries_4[v12];
           do
           {
-            v17 = *v15;
-            v16->name_0[0] = *v15++;
-            v16 = (DatTblEntry *)((char *)v16 + 1);
+            v17 = *pName2;
+            datTblEntry->name_0[0] = *pName2++;
+            datTblEntry = (DatTblEntry *)((char *)datTblEntry + 1);
           }
           while ( v17 );
           this->entries_4[v14].data_34 = (uint8_t *)dat;
@@ -136729,12 +136757,12 @@ LABEL_16:
       }
       else
       {
-        entries_4 = this->entries_4;
-        while ( (entries_4->flags_30 & 1) == 0 || strcmp(entries_4->name_0, pName) )
+        entries = this->entries_4;
+        while ( (entries->flags_30 & 1) == 0 || strcmp(entries->name_0, pName) )
         {
           ++v10;
-          ++entries_4;
-          if ( v10 >= count_0 )
+          ++entries;
+          if ( v10 >= count )
             goto LABEL_12;
         }
         ++this->entries_4[v10].unk_32;
@@ -136759,12 +136787,13 @@ LABEL_16:
 // FO: 0x0021FFD0 | RVA: 0x00220BD0 | VA: 0x00620BD0 | address: VERIFIED
 // 1.1.0 FO: 0x00220100 | RVA: 0x00220D00 | VA: 0x00620D00 | code: same
 // called by: Event::ExeFunc, Event::ExePacket_Cam, Event::ExePacket_Esp, Event::ExePacket_Focus, Event::ExePacket_Fog, Event::ExePacket_Lit, Event::ExePacket_Mot, Event::ExePacket_Pos (+12 more)
+// call: __thiscall
 //======================================================================
-bool __thiscall DatTbl::GetDat(DatTbl *this, uint32_t *pDat, uint8_t *pEtc, char *pName, int *pNoWork)
+bool DatTbl::GetDat(DatTbl *this, uint32_t *pDat, uint8_t *pEtc, char *pName, int *pNoWork)
 {
-  int count_0; // edi
-  int v7; // eax
-  DatTblEntry *i; // ecx
+  int count;
+  int v7;
+  DatTblEntry *i;
 
   if ( !pDat || !pEtc )
     return 0;
@@ -136782,13 +136811,13 @@ bool __thiscall DatTbl::GetDat(DatTbl *this, uint32_t *pDat, uint8_t *pEtc, char
     cLog::err_nullsubver(0, 0, "cDatTbl::GetDat : Name length[%s] %d", pName, strlen(pName));
     return 0;
   }
-  count_0 = this->count_0;
+  count = this->count_0;
   v7 = 0;
   if ( this->count_0 <= 0 )
     return 0;
   for ( i = this->entries_4; (i->flags_30 & 1) == 0 || strcmp(i->name_0, pName); ++i )
   {
-    if ( ++v7 >= count_0 )
+    if ( ++v7 >= count )
       return 0;
   }
   *pDat = (uint32_t)this->entries_4[v7].data_34;
@@ -136803,12 +136832,13 @@ bool __thiscall DatTbl::GetDat(DatTbl *this, uint32_t *pDat, uint8_t *pEtc, char
 // FO: 0x00220150 | RVA: 0x00220D50 | VA: 0x00620D50 | address: VERIFIED
 // 1.1.0 FO: 0x00220280 | RVA: 0x00220E80 | VA: 0x00620E80 | code: same
 // called by: EventMgr::SetEvd, EventMgr::SetEvs
+// call: __thiscall
 //======================================================================
-bool __thiscall DatTbl::ChkDat(DatTbl *this, char *pName)
+bool DatTbl::ChkDat(DatTbl *this, char *pName)
 {
-  int count_0; // edi
-  int v4; // eax
-  DatTblEntry *i; // esi
+  int count;
+  int v4;
+  DatTblEntry *i;
 
   if ( !this->entries_4 )
   {
@@ -136820,13 +136850,13 @@ bool __thiscall DatTbl::ChkDat(DatTbl *this, char *pName)
     cLog::err_nullsubver(0, 0, "cDatTbl::ChkDat : Name length[%s] %d", pName, strlen(pName));
     return 0;
   }
-  count_0 = this->count_0;
+  count = this->count_0;
   v4 = 0;
   if ( this->count_0 <= 0 )
     return 0;
   for ( i = this->entries_4; (i->flags_30 & 1) == 0 || strcmp(i->name_0, pName); ++i )
   {
-    if ( ++v4 >= count_0 )
+    if ( ++v4 >= count )
       return 0;
   }
   return 1;
@@ -136837,12 +136867,13 @@ bool __thiscall DatTbl::ChkDat(DatTbl *this, char *pName)
 // FO: 0x00220250 | RVA: 0x00220E50 | VA: 0x00620E50 | address: VERIFIED
 // 1.1.0 FO: 0x00220380 | RVA: 0x00220F80 | VA: 0x00620F80 | code: same
 // called by: EventMgr::GetRead
+// call: __thiscall
 //======================================================================
-bool __thiscall DatTbl::GetWkNo(DatTbl *this, uint32_t *pNo, char *pName)
+bool DatTbl::GetWkNo(DatTbl *this, uint32_t *pNo, char *pName)
 {
-  int count_0; // edi
-  uint32_t v5; // eax
-  DatTblEntry *i; // esi
+  int count;
+  uint32_t v5;
+  DatTblEntry *i;
 
   if ( pNo )
     *pNo = 0;
@@ -136856,13 +136887,13 @@ bool __thiscall DatTbl::GetWkNo(DatTbl *this, uint32_t *pNo, char *pName)
     cLog::err_nullsubver(0, 0, "cDatTbl::ChkDat : Name length[%s] %d", pName, strlen(pName));
     return 0;
   }
-  count_0 = this->count_0;
+  count = this->count_0;
   v5 = 0;
   if ( this->count_0 <= 0 )
     return 0;
   for ( i = this->entries_4; (i->flags_30 & 1) == 0 || strcmp(i->name_0, pName); ++i )
   {
-    if ( (int)++v5 >= count_0 )
+    if ( (int)++v5 >= count )
       return 0;
   }
   *pNo = v5;
@@ -136874,8 +136905,9 @@ bool __thiscall DatTbl::GetWkNo(DatTbl *this, uint32_t *pNo, char *pName)
 // FO: 0x00220360 | RVA: 0x00220F60 | VA: 0x00620F60 | address: VERIFIED
 // 1.1.0 FO: 0x00220490 | RVA: 0x00221090 | VA: 0x00621090 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall DatTbl::GetNumDat(DatTbl *this)
+int DatTbl::GetNumDat(DatTbl *this)
 {
   return this->count_0;
 }
@@ -136885,28 +136917,29 @@ int __thiscall DatTbl::GetNumDat(DatTbl *this)
 // FO: 0x00220370 | RVA: 0x00220F70 | VA: 0x00620F70 | address: VERIFIED
 // 1.1.0 FO: 0x002204A0 | RVA: 0x002210A0 | VA: 0x006210A0 | code: same
 // called by: Event::ControlTransFlag, Event::ExeEndEvt, Event::MotClear
+// call: __thiscall
 //======================================================================
-bool __thiscall DatTbl::GetDatWkNo(DatTbl *this, uint32_t *pDat, uint8_t *pEtc, int noWork)
+bool DatTbl::GetDatWkNo(DatTbl *this, uint32_t *pDat, uint8_t *pEtc, int noWork)
 {
-  DatTblEntry *entries_4; // esi
-  int v6; // eax
+  DatTblEntry *entries;
+  int noWork2;
 
   if ( !pDat )
     return 0;
   *pDat = 0;
-  entries_4 = this->entries_4;
-  if ( !entries_4 )
+  entries = this->entries_4;
+  if ( !entries )
   {
     cLog::err_nullsubver(0, 0, "cDatTbl::GetDatWkNo : memory failed[%d]", noWork);
     return 0;
   }
   if ( noWork < this->count_0 )
   {
-    v6 = noWork;
-    if ( (entries_4[noWork].flags_30 & 1) == 0 )
+    noWork2 = noWork;
+    if ( (entries[noWork].flags_30 & 1) == 0 )
       return 0;
-    *pDat = (uint32_t)entries_4[v6].data_34;
-    *pEtc = this->entries_4[v6].unk_31;
+    *pDat = (uint32_t)entries[noWork2].data_34;
+    *pEtc = this->entries_4[noWork2].unk_31;
     return 1;
   }
   else
@@ -136921,20 +136954,21 @@ bool __thiscall DatTbl::GetDatWkNo(DatTbl *this, uint32_t *pDat, uint8_t *pEtc, 
 // FO: 0x00220420 | RVA: 0x00221020 | VA: 0x00621020 | address: VERIFIED
 // 1.1.0 FO: 0x00220550 | RVA: 0x00221150 | VA: 0x00621150 | code: same
 // called by: Event::ControlTransFlag
+// call: __thiscall
 //======================================================================
-bool __thiscall DatTbl::ChkDatWkNoName(DatTbl *this, int noWork, char *pName)
+bool DatTbl::ChkDatWkNoName(DatTbl *this, int noWork, char *pName)
 {
-  DatTblEntry *entries_4; // edx
+  DatTblEntry *entries;
 
-  entries_4 = this->entries_4;
-  if ( !entries_4 )
+  entries = this->entries_4;
+  if ( !entries )
   {
     cLog::err_nullsubver(0, 0, "cDatTbl::GetDatWkNo : memory failed[%d]", noWork);
     return 0;
   }
   if ( noWork < this->count_0 )
   {
-    return (entries_4[noWork].flags_30 & 1) != 0 && !strcmp(entries_4[noWork].name_0, pName);
+    return (entries[noWork].flags_30 & 1) != 0 && !strcmp(entries[noWork].name_0, pName);
   }
   else
   {
@@ -136948,30 +136982,31 @@ bool __thiscall DatTbl::ChkDatWkNoName(DatTbl *this, int noWork, char *pName)
 // FO: 0x002204D0 | RVA: 0x002210D0 | VA: 0x006210D0 | address: VERIFIED
 // 1.1.0 FO: 0x00220600 | RVA: 0x00221200 | VA: 0x00621200 | code: same
 // called by: Event::ExeEndEvt
+// call: __thiscall
 //======================================================================
-bool __thiscall DatTbl::DelDatWkNo(DatTbl *this, int noWork)
+bool DatTbl::DelDatWkNo(DatTbl *this, int noWork)
 {
-  DatTblEntry *entries_4; // ecx
-  unsigned int v5; // esi
-  DatTblEntry *v6; // edx
-  void *v7; // eax
+  DatTblEntry *entries;
+  uint32_t noWork2;
+  DatTblEntry *entries2;
+  void *addr;
 
-  entries_4 = this->entries_4;
-  if ( entries_4 )
+  entries = this->entries_4;
+  if ( entries )
   {
     if ( noWork < this->count_0 )
     {
-      v5 = noWork;
-      if ( (entries_4[noWork].flags_30 & 1) != 0 )
+      noWork2 = noWork;
+      if ( (entries[noWork].flags_30 & 1) != 0 )
       {
-        --entries_4[v5].unk_32;
-        v6 = this->entries_4;
-        if ( (__int16)v6[v5].unk_32 <= 0 && (v6[v5].flags_30 & 2) != 0 )
+        --entries[noWork2].unk_32;
+        entries2 = this->entries_4;
+        if ( (int16_t)entries2[noWork2].unk_32 <= 0 && (entries2[noWork2].flags_30 & 2) != 0 )
         {
-          v7 = v6[v5].field_38;
-          if ( v7 )
-            Debug_free(v7);
-          bzero(&this->entries_4[v5], 0x3Cu);
+          addr = entries2[noWork2].field_38;
+          if ( addr )
+            Debug_free(addr);
+          bzero(&this->entries_4[noWork2], 0x3Cu);
         }
         return 1;
       }
@@ -136999,23 +137034,24 @@ bool __thiscall DatTbl::DelDatWkNo(DatTbl *this, int noWork)
 // FO: 0x002205C0 | RVA: 0x002211C0 | VA: 0x006211C0 | address: VERIFIED
 // 1.1.0 FO: 0x002206F0 | RVA: 0x002212F0 | VA: 0x006212F0 | code: same
 // called by: Event::DelMod, EventMgr::DelBin, EventMgr::DelEvd, EventMgr::DelFunc, EventMgr::DelRead, EventMgr::EvtFree, EventMgr::EvtReadSub, EventMgr::EvtReadSubEx
+// call: __thiscall
 //======================================================================
-bool __thiscall DatTbl::DelDat(DatTbl *this, char *pName)
+bool DatTbl::DelDat(DatTbl *this, char *pName)
 {
-  DatTblEntry *entries_4; // esi
-  int count_0; // ebx
-  signed int v6; // edi
-  unsigned int v7; // esi
-  DatTblEntry *v8; // edx
+  DatTblEntry *entries;
+  int count;
+  int v6;
+  uint32_t v7;
+  DatTblEntry *entries2;
 
-  entries_4 = this->entries_4;
-  if ( entries_4 )
+  entries = this->entries_4;
+  if ( entries )
   {
     if ( strlen(pName) < 0x30 )
     {
-      count_0 = this->count_0;
+      count = this->count_0;
       v6 = 0;
-      if ( count_0 <= 0 )
+      if ( count <= 0 )
       {
 LABEL_9:
         cLog::err_nullsubver(0, 0, "cDatTbl::DelDat : non dat[%s]", pName);
@@ -137023,20 +137059,20 @@ LABEL_9:
       }
       else
       {
-        while ( (entries_4->flags_30 & 1) == 0 || strcmp(entries_4->name_0, pName) )
+        while ( (entries->flags_30 & 1) == 0 || strcmp(entries->name_0, pName) )
         {
           ++v6;
-          ++entries_4;
-          if ( v6 >= count_0 )
+          ++entries;
+          if ( v6 >= count )
             goto LABEL_9;
         }
         v7 = v6;
         --this->entries_4[v6].unk_32;
-        v8 = this->entries_4;
-        if ( (__int16)v8[v6].unk_32 <= 0 && (v8[v7].flags_30 & 2) != 0 )
+        entries2 = this->entries_4;
+        if ( (int16_t)entries2[v6].unk_32 <= 0 && (entries2[v7].flags_30 & 2) != 0 )
         {
-          if ( v8[v7].field_38 )
-            Debug_free(v8[v7].field_38);
+          if ( entries2[v7].field_38 )
+            Debug_free(entries2[v7].field_38);
           bzero(&this->entries_4[v7], 0x3Cu);
         }
         return 1;
@@ -137060,14 +137096,15 @@ LABEL_9:
 // FO: 0x00220750 | RVA: 0x00221350 | VA: 0x00621350 | address: VERIFIED
 // 1.1.0 FO: 0x00220880 | RVA: 0x00221480 | VA: 0x00621480 | code: same
 // called by: DatTbl::DatTbl_dtor, DatTbl::end, Event::Event_dtor, Event::Event_dtor_0, EventMgr::EventMgr_dtor_0, EventMgr::end
+// call: __thiscall
 //======================================================================
-bool __thiscall DatTbl::DelAll(DatTbl *this, bool flag)
+bool DatTbl::DelAll(DatTbl *this, bool flag)
 {
-  int v4; // ebx
-  int v5; // edi
-  DatTblEntry *v6; // ecx
-  uint8_t flags_30; // al
-  void *v8; // ecx
+  int v4;
+  int v5;
+  DatTblEntry *p_entries;
+  uint8_t flags;
+  void *addr;
 
   if ( this->entries_4 )
   {
@@ -137077,13 +137114,13 @@ bool __thiscall DatTbl::DelAll(DatTbl *this, bool flag)
       v5 = 0;
       do
       {
-        v6 = &this->entries_4[v5];
-        flags_30 = v6->flags_30;
-        if ( (flags_30 & 1) != 0 && ((flags_30 & 2) != 0 || !flag) )
+        p_entries = &this->entries_4[v5];
+        flags = p_entries->flags_30;
+        if ( (flags & 1) != 0 && ((flags & 2) != 0 || !flag) )
         {
-          v8 = v6->field_38;
-          if ( v8 )
-            Debug_free(v8);
+          addr = p_entries->field_38;
+          if ( addr )
+            Debug_free(addr);
           bzero(&this->entries_4[v5], 0x3Cu);
         }
         ++v4;
@@ -137106,13 +137143,13 @@ bool __thiscall DatTbl::DelAll(DatTbl *this, bool flag)
 // 1.1.0 FO: 0x00220920 | RVA: 0x00221520 | VA: 0x00621520 | code: same
 // called by: OpeSetOpenTerm, R213EventSuBreakMain, R226EventRoboStartMain, R238EventSuBreakMain, R318ExecSitMain, R31bExecEscapeMain, R31bExecRoom03U3Main, R332RocketShootMain (+10 more)
 //======================================================================
-uint32_t __cdecl SndStrPlayBlock(int blk, int no, float s_time)
+uint32_t SndStrPlayBlock(int blk, int no, float s_time)
 {
-  uint32_t result; // eax
-  uint32_t v4; // esi
+  uint32_t result;
+  uint32_t result2;
 
   result = SndStrReq(blk, no, 1u, 0, 0, s_time);
-  v4 = result;
+  result2 = result;
   if ( result )
   {
     if ( !SndStrStatusCk_0(result, 2u) )
@@ -137122,10 +137159,10 @@ uint32_t __cdecl SndStrPlayBlock(int blk, int no, float s_time)
         cDvd::ErrCheck(&Dvd, 0xFFFFFFFF, 0);
         SceSleep(1u);
       }
-      while ( !SndStrStatusCk_0(v4, 2u) );
+      while ( !SndStrStatusCk_0(result2, 2u) );
     }
-    SndStrReq_0(v4, 2, 0, 0);
-    return v4;
+    SndStrReq_0(result2, 2, 0, 0);
+    return result2;
   }
   return result;
 }
@@ -137136,7 +137173,7 @@ uint32_t __cdecl SndStrPlayBlock(int blk, int no, float s_time)
 // 1.1.0 FO: 0x002209B0 | RVA: 0x002215B0 | VA: 0x006215B0 | code: same
 // called by: OpeSetOpenTermEnd, R20bStartCameraCancel, R31bStartCameraCancel, cObjTompson::interrupt, wep11_r2_reload
 //======================================================================
-void __cdecl SndStrStopBlock(uint32_t sndId)
+void SndStrStopBlock(uint32_t sndId)
 {
   if ( SndStrReq_0(sndId, 8, 0, 0) )
   {
@@ -137152,9 +137189,9 @@ void __cdecl SndStrStopBlock(uint32_t sndId)
 // 1.1.0 FO: 0x00220A00 | RVA: 0x00221600 | VA: 0x00621600 | code: same
 // called by: gameRoomInit
 //======================================================================
-void __cdecl _EventReleaseTempData()
+void _EventReleaseTempData()
 {
-  int i; // esi
+  int i;
 
   for ( i = 0; i < 4; ++i )
   {
@@ -137173,10 +137210,10 @@ void __cdecl _EventReleaseTempData()
 // 1.1.0 FO: 0x00220A50 | RVA: 0x00221650 | VA: 0x00621650 | code: changed
 // called by: EventMgr::EvtReadSubEx, _EventGetTempDataBuff
 //======================================================================
-void *__cdecl _EventGetTempDataBuffEx(size_t Size, uint8_t *block_idx_out)
+void *_EventGetTempDataBuffEx(size_t Size, uint8_t *block_idx_out)
 {
-  int v2; // ebx
-  void *v4; // eax
+  int v2;
+  void *hapAllocMemRet;
 
   v2 = 0;
   while ( g_EventTempDataBlocks[v2] )
@@ -137187,9 +137224,9 @@ void *__cdecl _EventGetTempDataBuffEx(size_t Size, uint8_t *block_idx_out)
       return 0;
     }
   }
-  v4 = Hap_AllocMem(Size, "src\\event.cpp", 0x21DE);
-  g_EventTempDataBlocks[v2] = v4;
-  if ( v4 )
+  hapAllocMemRet = Hap_AllocMem(Size, "src\\event.cpp", 0x21DE);
+  g_EventTempDataBlocks[v2] = hapAllocMemRet;
+  if ( hapAllocMemRet )
   {
     if ( block_idx_out )
       *block_idx_out = v2;
@@ -137201,7 +137238,6 @@ void *__cdecl _EventGetTempDataBuffEx(size_t Size, uint8_t *block_idx_out)
     return 0;
   }
 }
-// C842: using guessed type int j_OSPanic_nullsub(_DWORD, _DWORD, const char *, ...);
 
 //======================================================================
 // _EventGetTempDataBuff
@@ -137209,7 +137245,7 @@ void *__cdecl _EventGetTempDataBuffEx(size_t Size, uint8_t *block_idx_out)
 // 1.1.0 FO: 0x00220AF0 | RVA: 0x002216F0 | VA: 0x006216F0 | code: same
 // called by: r100_GakeEvent, r100_readEvent, r10b_readEvent, r12d_readEvent_mb, r12e_readEvent_mb, r12f_readEvent_mb, r201_execEvent00, r212_EventTrap
 //======================================================================
-void *__cdecl _EventGetTempDataBuff(size_t Size)
+void *_EventGetTempDataBuff(size_t Size)
 {
   return __EventGetTempDataBuffEx(Size, 0);
 }
@@ -137220,9 +137256,9 @@ void *__cdecl _EventGetTempDataBuff(size_t Size)
 // 1.1.0 FO: 0x00220B10 | RVA: 0x00221710 | VA: 0x00621710 | code: changed
 // called by: EventMgr::EvtFree, R100Init, R10bGameOver, R10bInit, R12dInit, R12eInit, R12fInit, r100_GakeEvent (+8 more)
 //======================================================================
-void __cdecl _EventReleaseTempDataBuff(void *ptr)
+void _EventReleaseTempDataBuff(void *ptr)
 {
-  int v1; // esi
+  int v1;
 
   v1 = 0;
   while ( g_EventTempDataBlocks[v1] != ptr )
@@ -137236,7 +137272,6 @@ void __cdecl _EventReleaseTempDataBuff(void *ptr)
   Hap_FreeMem(ptr);
   g_EventTempDataBlocks[v1] = 0;
 }
-// C842: using guessed type int j_OSPanic_nullsub(_DWORD, _DWORD, const char *, ...);
 
 //======================================================================
 // _EventSetForceEventExFlag
@@ -137244,7 +137279,7 @@ void __cdecl _EventReleaseTempDataBuff(void *ptr)
 // 1.1.0 FO: 0x00220B80 | RVA: 0x00221780 | VA: 0x00621780 | code: same
 // called by: R332EventS20
 //======================================================================
-void __cdecl _EventSetForceEventExFlag(BOOL on_off)
+void _EventSetForceEventExFlag(BOOL on_off)
 {
   g_EventForceEventExFlag = on_off;
 }
@@ -137261,30 +137296,30 @@ void __thiscall sub_221660(cManager_Event_ *this)
 {
   this->__vftable = (cManager_Event_vtbl *)&cManager<Event>::`vftable';
 }
-// 71B52C: using guessed type void *cManager<Event>::`vftable';
 
 //======================================================================
 // cManager_Event_::cManager_dtor
 // FO: 0x00220A70 | RVA: 0x00221670 | VA: 0x00621670 | address: VERIFIED
 // 1.1.0 FO: 0x00220BA0 | RVA: 0x002217A0 | VA: 0x006217A0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cManager_Event_ *__thiscall cManager_Event_::cManager_dtor(cManager_Event_ *this, char a2)
+cManager_Event_ *cManager_Event_::cManager_dtor(cManager_Event_ *this, char a2)
 {
   this->__vftable = (cManager_Event_vtbl *)&cManager<Event>::`vftable';
   if ( (a2 & 1) != 0 )
     operator delete(this);
   return this;
 }
-// 71B52C: using guessed type void *cManager<Event>::`vftable';
 
 //======================================================================
 // cManager_Event_::cManager
 // FO: 0x00220AA0 | RVA: 0x002216A0 | VA: 0x006216A0 | address: VERIFIED
 // 1.1.0 FO: 0x00220BD0 | RVA: 0x002217D0 | VA: 0x006217D0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cManager_Event_ *__thiscall cManager_Event_::cManager(cManager_Event_ *this, uint32_t size, uint8_t timelag)
+cManager_Event_ *cManager_Event_::cManager(cManager_Event_ *this, uint32_t size, uint8_t timelag)
 {
   this->itemSize_C = size;
   this->__vftable = (cManager_Event_vtbl *)&cManager<Event>::`vftable';
@@ -137294,7 +137329,6 @@ cManager_Event_ *__thiscall cManager_Event_::cManager(cManager_Event_ *this, uin
   this->unk_14 = 0;
   return this;
 }
-// 71B52C: using guessed type void *cManager<Event>::`vftable';
 
 //======================================================================
 // dynArray_at_2216E0
@@ -137302,8 +137336,9 @@ cManager_Event_ *__thiscall cManager_Event_::cManager(cManager_Event_ *this, uin
 // 1.1.0 FO: 0x00220C10 | RVA: 0x00221810 | VA: 0x00621810 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-unsigned int __thiscall dynArray_at_2216E0(_DWORD *this, unsigned int a2)
+uint32_t dynArray_at_2216E0(uint32_t *this, uint32_t a2)
 {
   if ( a2 < *(this + 2) )
     return *(this + 1) + a2 * *(this + 3);
@@ -137317,15 +137352,16 @@ unsigned int __thiscall dynArray_at_2216E0(_DWORD *this, unsigned int a2)
 // 1.1.0 FO: 0x00220C40 | RVA: 0x00221840 | VA: 0x00621840 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall sub_221710(_BYTE *this, int a2)
+int sub_221710(uint8_t *this, int a2)
 {
-  char v3; // bl
-  int (__thiscall *v4)(_BYTE *, int); // edx
+  char v3;
+  int (__thiscall *v4)(uint8_t *, int); // edx
   int result; // eax
 
   v3 = *(this + 0x10);
-  v4 = *(int (__thiscall **)(_BYTE *, int))(*(_DWORD *)this + 0x14);
+  v4 = *(int (__thiscall **)(uint8_t *, int))(*(uint32_t *)this + 0x14);
   *(this + 0x10) = 0;
   result = v4(this, a2);
   *(this + 0x10) = v3;
@@ -137338,8 +137374,9 @@ int __thiscall sub_221710(_BYTE *this, int a2)
 // 1.1.0 FO: 0x00220C70 | RVA: 0x00221870 | VA: 0x00621870 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall sub_221740(_DWORD *this, int a2)
+int sub_221740(uint32_t *this, int a2)
 {
   return *(this + 1) + a2 * *(this + 3);
 }
@@ -137349,8 +137386,9 @@ int __thiscall sub_221740(_DWORD *this, int a2)
 // FO: 0x00220B60 | RVA: 0x00221760 | VA: 0x00621760 | address: VERIFIED
 // 1.1.0 FO: 0x00220C90 | RVA: 0x00221890 | VA: 0x00621890 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall get_dword_this_14_221890(_DWORD *this)
+int get_dword_this_14_221890(uint32_t *this)
 {
   return *(this + 5);
 }
@@ -137360,56 +137398,57 @@ int __thiscall get_dword_this_14_221890(_DWORD *this)
 // FO: 0x00220B70 | RVA: 0x00221770 | VA: 0x00621770 | address: VERIFIED
 // 1.1.0 FO: 0x00220CA0 | RVA: 0x002218A0 | VA: 0x006218A0 | code: same
 // called by: Event::Run
+// call: __thiscall
 //======================================================================
-void __thiscall Event::ControlTransFlag(Event *this)
+void Event::ControlTransFlag(Event *this)
 {
-  int count_0; // edx
-  int v2; // edi
-  DatTbl *p_ModTbl_48; // esi
-  cObj *v4; // esi
-  int State; // ebx
-  int MaxCut_A4; // eax
-  int NowCut_A0; // ecx
-  float x; // eax
-  bool v9; // zf
-  float v10; // eax
-  int v11; // [esp+0h] [ebp-1Ch]
-  float NowFrame_98; // [esp+4h] [ebp-18h] BYREF
-  cModel *pOya; // [esp+8h] [ebp-14h] BYREF
-  Event *v14; // [esp+Ch] [ebp-10h]
-  int v15; // [esp+10h] [ebp-Ch]
-  cObj18 *pObj; // [esp+14h] [ebp-8h] BYREF
-  uint8_t pEtc; // [esp+1Bh] [ebp-1h] BYREF
+  int count;
+  int noWork;
+  DatTbl *p_ModTbl;
+  cObj *obj;
+  int State;
+  int MaxCut;
+  int NowCut;
+  float x;
+  bool flag;
+  float world_x;
+  int count2;
+  float NowFrame;
+  cModel *pOya;
+  Event *event;
+  int v15;
+  cObj18 *pObj;
+  uint8_t pEtc;
 
-  count_0 = this->ModTbl_48.count_0;
+  count = this->ModTbl_48.count_0;
   pOya = (cModel *)LODWORD(this->DelTimer_104);
-  v14 = this;
+  event = this;
   pEtc = 0;
-  v11 = count_0;
+  count2 = count;
   if ( *(float *)&pOya <= 0.0 )
   {
-    v2 = 0;
+    noWork = 0;
     v15 = 0;
-    if ( count_0 > 0 )
+    if ( count > 0 )
     {
       while ( 1 )
       {
-        p_ModTbl_48 = &this->ModTbl_48;
-        if ( !DatTbl::GetDatWkNo(&this->ModTbl_48, (uint32_t *)&pObj, &pEtc, v2) )
+        p_ModTbl = &this->ModTbl_48;
+        if ( !DatTbl::GetDatWkNo(&this->ModTbl_48, (uint32_t *)&pObj, &pEtc, noWork) )
           goto LABEL_45;
         if ( pG->subCostume_4FCB == 1 )
         {
-          if ( DatTbl::ChkDatWkNoName(p_ModTbl_48, v2, "evmd100") )
+          if ( DatTbl::ChkDatWkNoName(p_ModTbl, noWork, "evmd100") )
           {
             pObj->be_flag_4 &= 0xFFFFFFDD;
             goto LABEL_45;
           }
-          if ( DatTbl::ChkDatWkNoName(p_ModTbl_48, v2, "evm8200") )
+          if ( DatTbl::ChkDatWkNoName(p_ModTbl, noWork, "evm8200") )
           {
             pObj->be_flag_4 &= 0xFFFFFFDD;
             goto LABEL_45;
           }
-          if ( DatTbl::ChkDatWkNoName(p_ModTbl_48, v2, "evm7100") )
+          if ( DatTbl::ChkDatWkNoName(p_ModTbl, noWork, "evm7100") )
           {
             pObj->be_flag_4 &= 0xFFFFFFDD;
             goto LABEL_45;
@@ -137417,74 +137456,74 @@ void __thiscall Event::ControlTransFlag(Event *this)
         }
         if ( pEtc <= 2u )
         {
-          v4 = pObj;
+          obj = pObj;
           if ( pObj )
           {
             State = MotionGetState(pObj);
-            if ( (Obj18CmfGet((cObj18 *)v4) & 0x4000000) == 0 )
+            if ( (Obj18CmfGet((cObj18 *)obj) & 0x4000000) == 0 )
             {
-              if ( v4->kindid_12E == 2 )
+              if ( obj->kindid_12E == 2 )
                 return;
-              if ( (v14->StatusFlag_44 & EventFlag_Unk21) == 0 && (v14->StatusFlag_44 & EventFlag_Unk23) == 0 )
+              if ( (event->StatusFlag_44 & EventFlag_Unk21) == 0 && (event->StatusFlag_44 & EventFlag_Unk23) == 0 )
                 goto LABEL_23;
-              MaxCut_A4 = v14->MaxCut_A4;
-              NowCut_A0 = v14->NowCut_A0;
-              if ( NowCut_A0 >= MaxCut_A4 )
+              MaxCut = event->MaxCut_A4;
+              NowCut = event->NowCut_A0;
+              if ( NowCut >= MaxCut )
                 goto LABEL_45;
-              if ( NowCut_A0 != MaxCut_A4 - 1
-                || (NowFrame_98 = v14->NowFrame_98, !FixedFrame::operator>=(&NowFrame_98, 2)) )
+              if ( NowCut != MaxCut - 1
+                || (NowFrame = event->NowFrame_98, !FixedFrame::operator>=(&NowFrame, 2)) )
               {
 LABEL_23:
                 if ( State == 0xFFFFFFFF || (State & 4) != 0 )
                 {
-                  v4->be_flag_4 &= 0xFFFFFFDD;
+                  obj->be_flag_4 &= 0xFFFFFFDD;
                 }
                 else
                 {
-                  v4->be_flag_4 |= 0x20u;
-                  v4->be_flag_4 |= 2u;
+                  obj->be_flag_4 |= 0x20u;
+                  obj->be_flag_4 |= 2u;
                 }
-                if ( v4->kindid_12E == 1 && v4->id_100 == 0x18 )
+                if ( obj->kindid_12E == 1 && obj->id_100 == 0x18 )
                 {
-                  if ( LODWORD(v4[1].l_mat_3C[2][3]) == 3 )
+                  if ( LODWORD(obj[1].l_mat_3C[2][3]) == 3 )
                   {
-                    x = v4[1].world_70.x;
-                    if ( x != 0.0 && (LODWORD(v4[1].world_70.y) & 0x4000000) == 0 )
+                    x = obj[1].world_70.x;
+                    if ( x != 0.0 && (LODWORD(obj[1].world_70.y) & 0x4000000) == 0 )
                     {
-                      if ( (v4->be_flag_4 & 0x20) != 0 )
-                        *(_DWORD *)(LODWORD(x) + 4) |= 0x20u;
+                      if ( (obj->be_flag_4 & 0x20) != 0 )
+                        *(uint32_t *)(LODWORD(x) + 4) |= 0x20u;
                       else
-                        *(_DWORD *)(LODWORD(x) + 4) &= ~0x20u;
-                      v9 = !cModel::isTrans(v4);
-                      v10 = v4[1].world_70.x;
-                      if ( v9 )
-                        *(_DWORD *)(LODWORD(v10) + 4) &= ~2u;
+                        *(uint32_t *)(LODWORD(x) + 4) &= ~0x20u;
+                      flag = !cModel::isTrans(obj);
+                      world_x = obj[1].world_70.x;
+                      if ( flag )
+                        *(uint32_t *)(LODWORD(world_x) + 4) &= ~2u;
                       else
-                        *(_DWORD *)(LODWORD(v10) + 4) |= 2u;
+                        *(uint32_t *)(LODWORD(world_x) + 4) |= 2u;
                     }
                   }
-                  if ( obj18GetOya(&pOya, (cObj18 *)v4) )
+                  if ( obj18GetOya(&pOya, (cObj18 *)obj) )
                   {
                     if ( (pOya->be_flag_4 & 0x20) != 0 )
-                      v4->be_flag_4 |= 0x20u;
+                      obj->be_flag_4 |= 0x20u;
                     else
-                      v4->be_flag_4 &= ~0x20u;
+                      obj->be_flag_4 &= ~0x20u;
                     if ( cModel::isTrans(pOya) )
-                      v4->be_flag_4 |= 2u;
+                      obj->be_flag_4 |= 2u;
                     else
-                      v4->be_flag_4 &= ~2u;
+                      obj->be_flag_4 &= ~2u;
                   }
                 }
               }
-              v2 = v15;
+              noWork = v15;
             }
           }
         }
 LABEL_45:
-        v15 = ++v2;
-        if ( v2 >= v11 )
+        v15 = ++noWork;
+        if ( noWork >= count2 )
           return;
-        this = v14;
+        this = event;
       }
     }
   }
@@ -137496,7 +137535,7 @@ LABEL_45:
 // 1.1.0 FO: 0x00220F70 | RVA: 0x00221B70 | VA: 0x00621B70 | code: same
 // called by: nobody found
 //======================================================================
-bool __cdecl Event::ExePacket_Mes(Event *pEvt)
+bool Event::ExePacket_Mes(Event *pEvt)
 {
   Event::MesSet(
     pEvt,
@@ -137512,8 +137551,9 @@ bool __cdecl Event::ExePacket_Mes(Event *pEvt)
 // FO: 0x00220E90 | RVA: 0x00221A90 | VA: 0x00621A90 | address: VERIFIED
 // 1.1.0 FO: 0x00220FC0 | RVA: 0x00221BC0 | VA: 0x00621BC0 | code: same
 // called by: Event::Run
+// call: __thiscall
 //======================================================================
-void __thiscall Event::ExecActBtn(Event *this)
+void Event::ExecActBtn(Event *this)
 {
   if ( this->EvtActBtn_E4.Flag_0 == 1 )
   {
@@ -137540,39 +137580,40 @@ void __thiscall Event::ExecActBtn(Event *this)
 // FO: 0x00220F10 | RVA: 0x00221B10 | VA: 0x00621B10 | address: VERIFIED
 // 1.1.0 FO: 0x00221040 | RVA: 0x00221C40 | VA: 0x00621C40 | code: same
 // called by: Event::ExePacket_Cam
+// call: __thiscall
 //======================================================================
-void __thiscall Event::MotClear(Event *this)
+void Event::MotClear(Event *this)
 {
-  DatTbl *p_ModTbl_48; // ecx
-  int count_0; // ebx
-  int v3; // edi
-  cObj18 *v4; // esi
-  cObj18 *a1; // [esp+8h] [ebp-Ch] BYREF
-  DatTbl *v6; // [esp+Ch] [ebp-8h]
-  uint8_t pEtc; // [esp+13h] [ebp-1h] BYREF
+  DatTbl *p_ModTbl;
+  int count;
+  int noWork;
+  cObj18 *pEm;
+  cObj18 *pObj2;
+  DatTbl *datTbl;
+  uint8_t pEtc;
 
-  p_ModTbl_48 = &this->ModTbl_48;
-  count_0 = p_ModTbl_48->count_0;
-  v3 = 0;
+  p_ModTbl = &this->ModTbl_48;
+  count = p_ModTbl->count_0;
+  noWork = 0;
   pEtc = 0;
-  v6 = p_ModTbl_48;
-  if ( count_0 > 0 )
+  datTbl = p_ModTbl;
+  if ( count > 0 )
   {
     while ( 1 )
     {
-      if ( DatTbl::GetDatWkNo(p_ModTbl_48, (uint32_t *)&a1, &pEtc, v3) && (pEtc <= 2u || pEtc == 5) )
+      if ( DatTbl::GetDatWkNo(p_ModTbl, (uint32_t *)&pObj2, &pEtc, noWork) && (pEtc <= 2u || pEtc == 5) )
       {
-        v4 = a1;
-        if ( (Obj18CmfGet(a1) & 0x4000000) == 0 )
+        pEm = pObj2;
+        if ( (Obj18CmfGet(pObj2) & 0x4000000) == 0 )
         {
-          if ( v4->kindid_12E == 2 )
+          if ( pEm->kindid_12E == 2 )
             return;
-          MotionClear(v4, 1u);
+          MotionClear(pEm, 1u);
         }
       }
-      if ( ++v3 >= count_0 )
+      if ( ++noWork >= count )
         break;
-      p_ModTbl_48 = v6;
+      p_ModTbl = datTbl;
     }
   }
 }
@@ -137582,8 +137623,9 @@ void __thiscall Event::MotClear(Event *this)
 // FO: 0x00220FA0 | RVA: 0x00221BA0 | VA: 0x00621BA0 | address: VERIFIED
 // 1.1.0 FO: 0x002210D0 | RVA: 0x00221CD0 | VA: 0x00621CD0 | code: same
 // called by: Evt_R101S30_Func, Evt_R101S30_Func_R126, Evt_R101S30_Func_R127, Evt_R119S00_Func, Evt_R119S00_Func_R131, Evt_R119S00_Func_R132, Evt_R119S20_Func, Evt_R119S20_Func_R131 (+29 more)
+// call: __thiscall
 //======================================================================
-bool __thiscall Event::SetMod(
+bool Event::SetMod(
         Event *this,
         char *pName,
         uint32_t addr,
@@ -137592,15 +137634,15 @@ bool __thiscall Event::SetMod(
         uint8_t flagSta,
         int *pNoWork)
 {
-  int *v7; // esi
+  int *pNoWork2;
 
-  v7 = pNoWork;
+  pNoWork2 = pNoWork;
   if ( pNoWork )
     *pNoWork = 0;
   if ( DatTbl::SetDat(&this->ModTbl_48, pName, addr, etc, unit, flagSta, (int *)&pNoWork) )
   {
-    if ( v7 )
-      *v7 = (int)pNoWork;
+    if ( pNoWork2 )
+      *pNoWork2 = (int)pNoWork;
     return 1;
   }
   else
@@ -137615,35 +137657,36 @@ bool __thiscall Event::SetMod(
 // FO: 0x00221020 | RVA: 0x00221C20 | VA: 0x00621C20 | address: VERIFIED
 // 1.1.0 FO: 0x00221150 | RVA: 0x00221D50 | VA: 0x00621D50 | code: same
 // called by: EventCarInit, EvtTexRenderCamTrans, EvtTexRenderCamTrans_0, EvtTexRenderCamTrans_1, Evt_R100S03_Func, Evt_R100S03_Func_R123, Evt_R100S20_Func, Evt_R100S20_Func_R122 (+198 more)
+// call: __thiscall
 //======================================================================
-bool __thiscall Event::GetMod(Event *this, uint32_t *pAddr, char *pName, uint8_t *pEtc, int *pNoWork)
+bool Event::GetMod(Event *this, uint32_t *pAddr, char *pName, uint8_t *pEtc, int *pNoWork)
 {
-  uint8_t *v6; // esi
-  int *v7; // edi
-  char *v8; // ebx
+  uint8_t *pEtc2;
+  int *pNoWork2;
+  char *pName2;
 
   if ( !pAddr )
     return 0;
-  v6 = pEtc;
+  pEtc2 = pEtc;
   *pAddr = 0;
-  if ( v6 )
-    *v6 = 0;
-  v7 = pNoWork;
+  if ( pEtc2 )
+    *pEtc2 = 0;
+  pNoWork2 = pNoWork;
   if ( pNoWork )
     *pNoWork = 0;
-  v8 = pName;
+  pName2 = pName;
   if ( DatTbl::GetDat(&this->ModTbl_48, (uint32_t *)&pName, (uint8_t *)&pEtc + 3, pName, (int *)&pNoWork) )
   {
-    if ( v6 )
-      *v6 = HIBYTE(pEtc);
-    if ( v7 )
-      *v7 = (int)pNoWork;
+    if ( pEtc2 )
+      *pEtc2 = HIBYTE(pEtc);
+    if ( pNoWork2 )
+      *pNoWork2 = (int)pNoWork;
     *pAddr = (uint32_t)pName;
     return 1;
   }
   else
   {
-    cLog::err_nullsubver(0, 0, "Event::GetMod : mod failed[%s]", v8);
+    cLog::err_nullsubver(0, 0, "Event::GetMod : mod failed[%s]", pName2);
     return 0;
   }
 }
@@ -137653,8 +137696,9 @@ bool __thiscall Event::GetMod(Event *this, uint32_t *pAddr, char *pName, uint8_t
 // FO: 0x002210D0 | RVA: 0x00221CD0 | VA: 0x00621CD0 | address: VERIFIED
 // 1.1.0 FO: 0x00221200 | RVA: 0x00221E00 | VA: 0x00621E00 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-bool __thiscall Event::DelMod(Event *this, char *pName)
+bool Event::DelMod(Event *this, char *pName)
 {
   if ( DatTbl::DelDat(&this->ModTbl_48, pName) )
     return 1;
@@ -137667,27 +137711,28 @@ bool __thiscall Event::DelMod(Event *this, char *pName)
 // FO: 0x00221110 | RVA: 0x00221D10 | VA: 0x00621D10 | address: VERIFIED
 // 1.1.0 FO: 0x00221240 | RVA: 0x00221E40 | VA: 0x00621E40 | code: same
 // called by: gameRoomInit
+// call: __thiscall
 //======================================================================
-bool __thiscall EventMgr::myRoomInit(EventMgr *this)
+bool EventMgr::myRoomInit(EventMgr *this)
 {
-  DatTblEntry *v2; // eax
-  DatTblEntry *v4; // eax
-  DatTblEntry *v5; // eax
+  DatTblEntry *datTblEntry;
+  DatTblEntry *datTblEntry2;
+  DatTblEntry *datTblEntry3;
 
   this->EvdTbl_138.count_0 = 0x20;
-  v2 = (DatTblEntry *)mem_alloc(0x780u, 0, 0, 1, 0xDu);
-  this->EvdTbl_138.entries_4 = v2;
-  if ( !v2 )
+  datTblEntry = (DatTblEntry *)mem_alloc(0x780u, 0, 0, 1, 0xDu);
+  this->EvdTbl_138.entries_4 = datTblEntry;
+  if ( !datTblEntry )
     goto LABEL_2;
-  bzero(v2, 0x3C * this->EvdTbl_138.count_0);
+  bzero(datTblEntry, 0x3C * this->EvdTbl_138.count_0);
   this->BinTbl_140.count_0 = 0x140;
-  v4 = (DatTblEntry *)mem_alloc(0x4B00u, 0, 0, 1, 0xDu);
-  this->BinTbl_140.entries_4 = v4;
-  if ( !v4
-    || (bzero(v4, 0x3C * this->BinTbl_140.count_0),
+  datTblEntry2 = (DatTblEntry *)mem_alloc(0x4B00u, 0, 0, 1, 0xDu);
+  this->BinTbl_140.entries_4 = datTblEntry2;
+  if ( !datTblEntry2
+    || (bzero(datTblEntry2, 0x3C * this->BinTbl_140.count_0),
         this->FuncTbl_148.count_0 = 0x10,
-        v5 = (DatTblEntry *)mem_alloc(0x3C0u, 0, 0, 1, 0xDu),
-        (this->FuncTbl_148.entries_4 = v5) == 0) )
+        datTblEntry3 = (DatTblEntry *)mem_alloc(0x3C0u, 0, 0, 1, 0xDu),
+        (this->FuncTbl_148.entries_4 = datTblEntry3) == 0) )
   {
 LABEL_2:
     cLog::err_nullsubver(0, 0, "cDatTbl::init : memory failed");
@@ -137695,7 +137740,7 @@ LABEL_3:
     cLog::err_nullsubver(0, 0, "EventMgr::init : memory failed");
     return 0;
   }
-  bzero(v5, 0x3C * this->FuncTbl_148.count_0);
+  bzero(datTblEntry3, 0x3C * this->FuncTbl_148.count_0);
   if ( !DatTbl::init(&this->ReadTbl_150, 8) )
     goto LABEL_3;
   bzero(this->NowExeEvtName_1C, 4u);
@@ -137742,54 +137787,55 @@ LABEL_3:
 // FO: 0x00221390 | RVA: 0x00221F90 | VA: 0x00621F90 | address: VERIFIED
 // 1.1.0 FO: 0x002214C0 | RVA: 0x002220C0 | VA: 0x006220C0 | code: same
 // called by: CameraMove, EventMgr::EvtReadExec, EventMgr::EvtReadExecEx, EventMgr::EvtReadExecFadeCnt, EventMgr::EvtReadExec_BlackOut, EventMgr::EvtSndStrPlay, EventMgr::EvtSndStrStop, EventMgr::GetEvt (+65 more)
+// call: __thiscall
 //======================================================================
-bool __thiscall EventMgr::IsAliveEvt(EventMgr *this, char *pName, Event **ppEvt, AliveEvtType aliveEvtType)
+bool EventMgr::IsAliveEvt(EventMgr *this, char *pName, Event **ppEvt, AliveEvtType aliveEvtType)
 {
-  EventMgr *v4; // eax
-  uint32_t numItems_8; // esi
-  int v6; // ecx
-  Event *v7; // edi
-  char *Name_18; // eax
-  char v9; // dl
-  EventMgr *v11; // [esp+Ch] [ebp-30h]
-  Event **v12; // [esp+10h] [ebp-2Ch]
-  uint32_t v13; // [esp+14h] [ebp-28h]
-  char v14[32]; // [esp+18h] [ebp-24h] BYREF
+  EventMgr *eventMgr;
+  uint32_t numItems;
+  int v6;
+  Event *event;
+  char *Name;
+  char v9;
+  EventMgr *eventMgr2;
+  Event **ppEvt2;
+  uint32_t numItems2;
+  char v14[32];
 
-  v4 = this;
-  numItems_8 = this->numItems_8;
-  v12 = ppEvt;
+  eventMgr = this;
+  numItems = this->numItems_8;
+  ppEvt2 = ppEvt;
   v6 = 0;
-  v11 = v4;
-  v13 = numItems_8;
-  if ( !numItems_8 )
+  eventMgr2 = eventMgr;
+  numItems2 = numItems;
+  if ( !numItems )
     return 0;
   while ( 1 )
   {
-    v7 = (Event *)((char *)v4->itemPtr_4 + v6 * v4->itemSize_C);
-    if ( (v7->be_flag_4 & 0x201) != 1
-      || aliveEvtType != AliveEvtTypeEndSleepNoSkip && (v7->StatusFlag_44 & 0x80000) != 0 )
+    event = (Event *)((char *)eventMgr->itemPtr_4 + v6 * eventMgr->itemSize_C);
+    if ( (event->be_flag_4 & 0x201) != 1
+      || aliveEvtType != AliveEvtTypeEndSleepNoSkip && (event->StatusFlag_44 & 0x80000) != 0 )
     {
       goto LABEL_9;
     }
-    Name_18 = v7->Name_18;
+    Name = event->Name_18;
     do
     {
-      v9 = *Name_18;
-      Name_18[v14 - v7->Name_18] = *Name_18;
-      ++Name_18;
+      v9 = *Name;
+      Name[v14 - event->Name_18] = *Name;
+      ++Name;
     }
     while ( v9 );
     if ( !strcmp(v14, pName) )
       break;
-    v4 = v11;
-    numItems_8 = v13;
+    eventMgr = eventMgr2;
+    numItems = numItems2;
 LABEL_9:
-    if ( ++v6 >= numItems_8 )
+    if ( ++v6 >= numItems )
       return 0;
   }
-  if ( v12 )
-    *v12 = v7;
+  if ( ppEvt2 )
+    *ppEvt2 = event;
   return 1;
 }
 // 2220EC: conditional instruction was optimized away because esi.4!=0
@@ -137799,8 +137845,9 @@ LABEL_9:
 // FO: 0x002214A0 | RVA: 0x002220A0 | VA: 0x006220A0 | address: VERIFIED
 // 1.1.0 FO: 0x002215D0 | RVA: 0x002221D0 | VA: 0x006221D0 | code: same
 // called by: SceMissionEnd, SceSetChapterEnd, r101_Event20, r101_Event30_TitleCall, r126_Event20, r126_Event30_TitleCall, r127_Event30_TitleCall
+// call: __thiscall
 //======================================================================
-bool __thiscall EventMgr::GetEvt(EventMgr *this, char *pName, Event **ppEvt)
+bool EventMgr::GetEvt(EventMgr *this, char *pName, Event **ppEvt)
 {
   return EventMgr::IsAliveEvt(this, pName, ppEvt, AliveEvtTypeEndSleepNoSkip);
 }
@@ -137810,8 +137857,9 @@ bool __thiscall EventMgr::GetEvt(EventMgr *this, char *pName, Event **ppEvt)
 // FO: 0x002214C0 | RVA: 0x002220C0 | VA: 0x006220C0 | address: VERIFIED
 // 1.1.0 FO: 0x002215F0 | RVA: 0x002221F0 | VA: 0x006221F0 | code: same
 // called by: EventMgr::SetEvd, R100Init, R122Init, R123Init, R124Init, R125Init
+// call: __thiscall
 //======================================================================
-bool __thiscall EventMgr::SetBin(EventMgr *this, char *pName, uint32_t addr, uint32_t unit, int8_t flagSta)
+bool EventMgr::SetBin(EventMgr *this, char *pName, uint32_t addr, uint32_t unit, int8_t flagSta)
 {
   if ( DatTbl::SetDat(&this->BinTbl_140, pName, addr, 7u, unit, flagSta, 0) )
     return 1;
@@ -137824,33 +137872,34 @@ bool __thiscall EventMgr::SetBin(EventMgr *this, char *pName, uint32_t addr, uin
 // FO: 0x00221520 | RVA: 0x00222120 | VA: 0x00622120 | address: VERIFIED
 // 1.1.0 FO: 0x00221650 | RVA: 0x00222250 | VA: 0x00622250 | code: same
 // called by: Event::CalMaxFrame, Event::ExePacket_SetEff, EvtTexRenderCamTrans_1, Evt_R117S10_Func, Evt_R117S10_Func_R133, Evt_R117S10_Func_R134, Evt_R206S00_Func, Evt_R206S00_Func_R234 (+20 more)
+// call: __thiscall
 //======================================================================
-bool __thiscall EventMgr::GetBin(EventMgr *this, uint32_t *pAddr, char *pName, int flagGet)
+bool EventMgr::GetBin(EventMgr *this, uint32_t *pAddr, char *pName, int flagGet)
 {
-  uint32_t *v4; // esi
-  char *v6; // edi
-  char *v7; // [esp-Ch] [ebp-10h]
+  uint32_t *pAddr2;
+  char *pName2;
+  char *pName3;
 
-  v4 = pAddr;
+  pAddr2 = pAddr;
   if ( !pAddr )
     return 0;
-  v6 = pName;
-  v7 = pName;
+  pName2 = pName;
+  pName3 = pName;
   *pAddr = 0;
-  if ( !DatTbl::GetDat(&this->BinTbl_140, (uint32_t *)&pName, (uint8_t *)&pAddr + 3, v7, 0) )
-    cLog::err_1(0, 0, "EventMgr::GetBin : non data[%s]", v6);
-  *v4 = (uint32_t)pName;
+  if ( !DatTbl::GetDat(&this->BinTbl_140, (uint32_t *)&pName, (uint8_t *)&pAddr + 3, pName3, 0) )
+    cLog::err_1(0, 0, "EventMgr::GetBin : non data[%s]", pName2);
+  *pAddr2 = (uint32_t)pName;
   return 1;
 }
-// 42FF: using guessed type int j_cLog::err_1(_DWORD, _DWORD, const char *, ...);
 
 //======================================================================
 // EventMgr::DelBin
 // FO: 0x00221590 | RVA: 0x00222190 | VA: 0x00622190 | address: VERIFIED
 // 1.1.0 FO: 0x002216C0 | RVA: 0x002222C0 | VA: 0x006222C0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-bool __thiscall EventMgr::DelBin(EventMgr *this, char *pName)
+bool EventMgr::DelBin(EventMgr *this, char *pName)
 {
   if ( DatTbl::DelDat(&this->BinTbl_140, pName) )
     return 1;
@@ -137863,41 +137912,42 @@ bool __thiscall EventMgr::DelBin(EventMgr *this, char *pName)
 // FO: 0x002215D0 | RVA: 0x002221D0 | VA: 0x006221D0 | address: VERIFIED
 // 1.1.0 FO: 0x00221700 | RVA: 0x00222300 | VA: 0x00622300 | code: same
 // called by: EventMgr::SetEvt
+// call: __thiscall
 //======================================================================
-bool __thiscall EventMgr::SetEvd(EventMgr *this, char *pName, uint32_t addr, uint32_t unit, int8_t flagSta)
+bool EventMgr::SetEvd(EventMgr *this, char *pName, uint32_t addr, uint32_t unit, int8_t flagSta)
 {
-  DatTbl *p_EvdTbl_138; // edi
-  int v6; // ebx
-  int i; // edi
+  DatTbl *p_EvdTbl;
+  int v6;
+  int i;
 
-  if ( *(_BYTE *)addr == 0x65
-    && *(_BYTE *)(addr + 1) == 0x76
-    && *(_BYTE *)(addr + 2) == 0x65
-    && *(_BYTE *)(addr + 3) == 0x6E
-    && *(_BYTE *)(addr + 4) == 0x74 )
+  if ( *(uint8_t *)addr == 0x65
+    && *(uint8_t *)(addr + 1) == 0x76
+    && *(uint8_t *)(addr + 2) == 0x65
+    && *(uint8_t *)(addr + 3) == 0x6E
+    && *(uint8_t *)(addr + 4) == 0x74 )
   {
-    p_EvdTbl_138 = &this->EvdTbl_138;
+    p_EvdTbl = &this->EvdTbl_138;
     if ( !DatTbl::ChkDat(&this->EvdTbl_138, pName) )
     {
-      if ( !DatTbl::SetDat(p_EvdTbl_138, pName, addr, 8u, unit, flagSta, 0) )
+      if ( !DatTbl::SetDat(p_EvdTbl, pName, addr, 8u, unit, flagSta, 0) )
       {
 LABEL_13:
         cLog::err_nullsubver(0, 0, "EventMgr::SetEvd : failed");
         return 0;
       }
       v6 = 0;
-      if ( *(int *)(addr + 0x48) > 0 )
+      if ( ((EvdHead *)addr)->NumBinTbl_48 > 0 )
       {
         for ( i = 0;
               EventMgr::SetBin(
                 this,
-                (char *)(i + addr + *(_DWORD *)(addr + 0x4C)),
-                addr + *(_DWORD *)(i + addr + *(_DWORD *)(addr + 0x4C) + 0x30),
+                (char *)(i + addr + *(uint32_t *)(addr + 0x4C)),
+                addr + *(uint32_t *)(i + addr + *(uint32_t *)(addr + 0x4C) + 0x30),
                 0,
                 flagSta);
               i += 0x40 )
         {
-          if ( ++v6 >= *(_DWORD *)(addr + 0x48) )
+          if ( ++v6 >= *(uint32_t *)(addr + 0x48) )
             return 1;
         }
         goto LABEL_13;
@@ -137914,45 +137964,46 @@ LABEL_13:
 // FO: 0x002216F0 | RVA: 0x002222F0 | VA: 0x006222F0 | address: VERIFIED
 // 1.1.0 FO: 0x00221820 | RVA: 0x00222420 | VA: 0x00622420 | code: same
 // called by: EventMgr::SetEvt_0
+// call: __thiscall
 //======================================================================
-bool __thiscall EventMgr::GetEvd(EventMgr *this, uint32_t *pAddr, char *pName, int flagGet)
+bool EventMgr::GetEvd(EventMgr *this, uint32_t *pAddr, char *pName, int flagGet)
 {
-  uint32_t *v4; // esi
-  char *v6; // edi
-  char *v7; // [esp-Ch] [ebp-10h]
+  uint32_t *pAddr2;
+  char *pName2;
+  char *pName3;
 
-  v4 = pAddr;
+  pAddr2 = pAddr;
   if ( !pAddr )
     return 0;
-  v6 = pName;
-  v7 = pName;
+  pName2 = pName;
+  pName3 = pName;
   *pAddr = 0;
-  if ( !DatTbl::GetDat(&this->EvdTbl_138, (uint32_t *)&pName, (uint8_t *)&pAddr + 3, v7, 0) )
-    cLog::err_1(0, 0, "EventMgr::GetEvd : non data[%s]", v6);
-  *v4 = (uint32_t)pName;
+  if ( !DatTbl::GetDat(&this->EvdTbl_138, (uint32_t *)&pName, (uint8_t *)&pAddr + 3, pName3, 0) )
+    cLog::err_1(0, 0, "EventMgr::GetEvd : non data[%s]", pName2);
+  *pAddr2 = (uint32_t)pName;
   return 1;
 }
-// 42FF: using guessed type int j_cLog::err_1(_DWORD, _DWORD, const char *, ...);
 
 //======================================================================
 // EventMgr::DelEvd
 // FO: 0x00221760 | RVA: 0x00222360 | VA: 0x00622360 | address: VERIFIED
 // 1.1.0 FO: 0x00221890 | RVA: 0x00222490 | VA: 0x00622490 | code: same
 // called by: EventMgr::DelEvt
+// call: __thiscall
 //======================================================================
-bool __thiscall EventMgr::DelEvd(EventMgr *this, char *pName)
+bool EventMgr::DelEvd(EventMgr *this, char *pName)
 {
-  uint32_t v3; // esi
-  int v4; // ebx
-  int v5; // edi
-  DatTbl *p_EvdTbl_138; // [esp+Ch] [ebp-Ch]
-  uint32_t pDat; // [esp+10h] [ebp-8h] BYREF
-  uint8_t pEtc; // [esp+17h] [ebp-1h] BYREF
+  uint32_t pDat2;
+  int v4;
+  int v5;
+  DatTbl *p_EvdTbl;
+  uint32_t pDat;
+  uint8_t pEtc;
 
-  p_EvdTbl_138 = &this->EvdTbl_138;
+  p_EvdTbl = &this->EvdTbl_138;
   if ( !DatTbl::GetDat(&this->EvdTbl_138, &pDat, &pEtc, pName, 0) )
     cLog::err_1(0, 0, "EventMgr::GetEvd : non data[%s]", pName);
-  v3 = pDat;
+  pDat2 = pDat;
   v4 = 0;
   if ( *(int *)(pDat + 0x48) > 0 )
   {
@@ -137960,27 +138011,27 @@ bool __thiscall EventMgr::DelEvd(EventMgr *this, char *pName)
     v5 = 0;
     do
     {
-      if ( !DatTbl::DelDat((DatTbl *)pDat, (char *)(v5 + v3 + *(_DWORD *)(v3 + 0x4C))) )
+      if ( !DatTbl::DelDat((DatTbl *)pDat, (char *)(v5 + pDat2 + *(uint32_t *)(pDat2 + 0x4C))) )
         cLog::err_nullsubver(0, 0, "EventMgr::DelBin : failed");
       ++v4;
       v5 += 0x40;
     }
-    while ( v4 < *(_DWORD *)(v3 + 0x48) );
+    while ( v4 < *(uint32_t *)(pDat2 + 0x48) );
   }
-  if ( DatTbl::DelDat(p_EvdTbl_138, pName) )
+  if ( DatTbl::DelDat(p_EvdTbl, pName) )
     return 1;
   cLog::err_nullsubver(0, 0, "EventMgr::DelEvd : failed");
   return 0;
 }
-// 42FF: using guessed type int j_cLog::err_1(_DWORD, _DWORD, const char *, ...);
 
 //======================================================================
 // EventMgr::SetFunc
 // FO: 0x00221850 | RVA: 0x00222450 | VA: 0x00622450 | address: VERIFIED
 // 1.1.0 FO: 0x00221980 | RVA: 0x00222580 | VA: 0x00622580 | code: same
 // called by: MovieBrowserExec_Movie, R100Init, R101Init, R104Init, R105Init, R106Init, R10bInit, R117Init (+113 more)
+// call: __thiscall
 //======================================================================
-bool __thiscall EventMgr::SetFunc(EventMgr *this, char *pName, void *addr)
+bool EventMgr::SetFunc(EventMgr *this, char *pName, void *addr)
 {
   if ( DatTbl::SetDat(&this->FuncTbl_148, pName, (uint32_t)addr, 0, 0, 0, 0) )
     return 1;
@@ -137993,20 +138044,21 @@ bool __thiscall EventMgr::SetFunc(EventMgr *this, char *pName, void *addr)
 // FO: 0x002218A0 | RVA: 0x002224A0 | VA: 0x006224A0 | address: VERIFIED
 // 1.1.0 FO: 0x002219D0 | RVA: 0x002225D0 | VA: 0x006225D0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-bool __thiscall EventMgr::GetFunc(EventMgr *this, uint32_t *pAddr, char *pName)
+bool EventMgr::GetFunc(EventMgr *this, uint32_t *pAddr, char *pName)
 {
-  uint32_t *v3; // esi
-  char *v5; // [esp-8h] [ebp-Ch]
+  uint32_t *pAddr2;
+  char *pName2;
 
-  v3 = pAddr;
+  pAddr2 = pAddr;
   if ( !pAddr )
     return 0;
-  v5 = pName;
+  pName2 = pName;
   *pAddr = 0;
-  if ( !DatTbl::GetDat(&this->FuncTbl_148, (uint32_t *)&pName, (uint8_t *)&pAddr + 3, v5, 0) )
+  if ( !DatTbl::GetDat(&this->FuncTbl_148, (uint32_t *)&pName, (uint8_t *)&pAddr + 3, pName2, 0) )
     return 0;
-  *v3 = (uint32_t)pName;
+  *pAddr2 = (uint32_t)pName;
   return 1;
 }
 
@@ -138015,8 +138067,9 @@ bool __thiscall EventMgr::GetFunc(EventMgr *this, uint32_t *pAddr, char *pName)
 // FO: 0x00221900 | RVA: 0x00222500 | VA: 0x00622500 | address: VERIFIED
 // 1.1.0 FO: 0x00221A30 | RVA: 0x00222630 | VA: 0x00622630 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-bool __thiscall EventMgr::DelFunc(EventMgr *this, char *pName)
+bool EventMgr::DelFunc(EventMgr *this, char *pName)
 {
   if ( DatTbl::DelDat(&this->FuncTbl_148, pName) )
     return 1;
@@ -138029,10 +138082,11 @@ bool __thiscall EventMgr::DelFunc(EventMgr *this, char *pName)
 // FO: 0x00221940 | RVA: 0x00222540 | VA: 0x00622540 | address: VERIFIED
 // 1.1.0 FO: 0x00221A70 | RVA: 0x00222670 | VA: 0x00622670 | code: same
 // called by: EventMgr::EvtReadSub, EventMgr::EvtReadSubEx
+// call: __thiscall
 //======================================================================
-bool __thiscall EventMgr::SetRead(EventMgr *this, char *pName, uint32_t *pWkNo, uint32_t dat)
+bool EventMgr::SetRead(EventMgr *this, char *pName, uint32_t *pWkNo, uint32_t dat)
 {
-  int pNoWork; // [esp+4h] [ebp-4h] BYREF
+  int pNoWork;
 
   pNoWork = 0;
   if ( !pWkNo )
@@ -138052,28 +138106,29 @@ bool __thiscall EventMgr::SetRead(EventMgr *this, char *pName, uint32_t *pWkNo, 
 // FO: 0x002219C0 | RVA: 0x002225C0 | VA: 0x006225C0 | address: VERIFIED
 // 1.1.0 FO: 0x00221AF0 | RVA: 0x002226F0 | VA: 0x006226F0 | code: same
 // called by: EventMgr::EvtFree, EventMgr::EvtReadSub, EventMgr::EvtReadSubEx
+// call: __thiscall
 //======================================================================
-bool __thiscall EventMgr::GetRead(EventMgr *this, uint32_t *pDat, uint32_t *pWkNo, char *pName)
+bool EventMgr::GetRead(EventMgr *this, uint32_t *pDat, uint32_t *pWkNo, char *pName)
 {
-  uint32_t *v4; // edi
-  uint32_t *v6; // eax
-  char *v7; // ebx
-  DatTbl *p_ReadTbl_150; // esi
+  uint32_t *pDat2;
+  uint32_t *pWkNo2;
+  char *pName2;
+  DatTbl *p_ReadTbl;
 
-  v4 = pDat;
+  pDat2 = pDat;
   if ( !pDat )
     return 0;
-  v6 = pWkNo;
+  pWkNo2 = pWkNo;
   if ( !pWkNo )
     return 0;
-  v7 = pName;
+  pName2 = pName;
   *pDat = 0;
-  *v6 = 0;
-  p_ReadTbl_150 = &this->ReadTbl_150;
-  if ( !DatTbl::GetDat(&this->ReadTbl_150, (uint32_t *)&pName, (uint8_t *)&pDat + 3, v7, 0) )
+  *pWkNo2 = 0;
+  p_ReadTbl = &this->ReadTbl_150;
+  if ( !DatTbl::GetDat(&this->ReadTbl_150, (uint32_t *)&pName, (uint8_t *)&pDat + 3, pName2, 0) )
     return 0;
-  *v4 = (uint32_t)pName;
-  if ( !DatTbl::GetWkNo(p_ReadTbl_150, (uint32_t *)&pName, v7) )
+  *pDat2 = (uint32_t)pName;
+  if ( !DatTbl::GetWkNo(p_ReadTbl, (uint32_t *)&pName, pName2) )
     return 0;
   *pWkNo = (uint32_t)pName;
   return 1;
@@ -138084,8 +138139,9 @@ bool __thiscall EventMgr::GetRead(EventMgr *this, uint32_t *pDat, uint32_t *pWkN
 // FO: 0x00221A60 | RVA: 0x00222660 | VA: 0x00622660 | address: VERIFIED
 // 1.1.0 FO: 0x00221B90 | RVA: 0x00222790 | VA: 0x00622790 | code: same
 // called by: EventMgr::EvtReadSub, EventMgr::EvtReadSubEx
+// call: __thiscall
 //======================================================================
-bool __thiscall EventMgr::DelRead(EventMgr *this, char *pName)
+bool EventMgr::DelRead(EventMgr *this, char *pName)
 {
   if ( DatTbl::DelDat(&this->ReadTbl_150, pName) )
     return 1;
@@ -138098,36 +138154,37 @@ bool __thiscall EventMgr::DelRead(EventMgr *this, char *pName)
 // FO: 0x00221AA0 | RVA: 0x002226A0 | VA: 0x006226A0 | address: VERIFIED
 // 1.1.0 FO: 0x00221BD0 | RVA: 0x002227D0 | VA: 0x006227D0 | code: same
 // called by: gameRoomInit
+// call: __thiscall
 //======================================================================
-bool __thiscall EventMgr::SetEvs(EventMgr *this, uint32_t addr)
+bool EventMgr::SetEvs(EventMgr *this, uint32_t addr)
 {
-  const char *v2; // ebx
-  uint32_t v3; // eax
-  uint32_t v4; // esi
-  int v5; // edi
-  uint32_t v7; // [esp+Ch] [ebp-10h]
-  int v8; // [esp+10h] [ebp-Ch]
-  int v10; // [esp+18h] [ebp-4h]
+  const char *addr2;
+  uint32_t v3;
+  uint32_t v4;
+  int v5;
+  uint32_t v7;
+  int v8;
+  int v10;
 
-  v2 = (const char *)addr;
-  v3 = addr + *(_DWORD *)(addr + 4);
+  addr2 = (const char *)addr;
+  v3 = addr + *(uint32_t *)(addr + 4);
   v7 = v3;
   v10 = 0;
   if ( *(int *)addr <= 0 )
     return 1;
   while ( 1 )
   {
-    v4 = (uint32_t)&v2[*(_DWORD *)(v3 + 8 * v10)];
-    if ( *(_BYTE *)v4 != 0x65
-      || *(_BYTE *)(v4 + 1) != 0x76
-      || *(_BYTE *)(v4 + 2) != 0x65
-      || *(_BYTE *)(v4 + 3) != 0x6E
-      || *(_BYTE *)(v4 + 4) != 0x74 )
+    v4 = (uint32_t)&addr2[*(uint32_t *)(v3 + 8 * v10)];
+    if ( *(uint8_t *)v4 != 0x65
+      || *(uint8_t *)(v4 + 1) != 0x76
+      || *(uint8_t *)(v4 + 2) != 0x65
+      || *(uint8_t *)(v4 + 3) != 0x6E
+      || *(uint8_t *)(v4 + 4) != 0x74 )
     {
-      cLog::err_nullsubver(0, 0, "EventMgr::SetEvd : invalid data[%s]", &v2[*(_DWORD *)(v3 + 8 * v10)]);
+      cLog::err_nullsubver(0, 0, "EventMgr::SetEvd : invalid data[%s]", &addr2[*(uint32_t *)(v3 + 8 * v10)]);
       goto LABEL_19;
     }
-    if ( !DatTbl::ChkDat(&this->EvdTbl_138, (char *)&v2[*(_DWORD *)(v3 + 8 * v10)]) )
+    if ( !DatTbl::ChkDat(&this->EvdTbl_138, (char *)&addr2[*(uint32_t *)(v3 + 8 * v10)]) )
     {
       if ( !DatTbl::SetDat(&this->EvdTbl_138, (char *)v4, v4, 8u, 0, 0, 0) )
       {
@@ -138139,24 +138196,24 @@ bool __thiscall EventMgr::SetEvs(EventMgr *this, uint32_t addr)
         break;
     }
 LABEL_14:
-    if ( ++v10 >= *(_DWORD *)v2 )
+    if ( ++v10 >= *(uint32_t *)addr2 )
       return 1;
     v3 = v7;
   }
   v5 = 0;
   while ( DatTbl::SetDat(
             &this->BinTbl_140,
-            (char *)(v5 + v4 + *(_DWORD *)(v4 + 0x4C)),
-            v4 + *(_DWORD *)(v5 + v4 + *(_DWORD *)(v4 + 0x4C) + 0x30),
+            (char *)(v5 + v4 + *(uint32_t *)(v4 + 0x4C)),
+            v4 + *(uint32_t *)(v5 + v4 + *(uint32_t *)(v4 + 0x4C) + 0x30),
             7u,
             0,
             0,
             0) )
   {
     v5 += 0x40;
-    if ( ++v8 >= *(_DWORD *)(v4 + 0x48) )
+    if ( ++v8 >= *(uint32_t *)(v4 + 0x48) )
     {
-      v2 = (const char *)addr;
+      addr2 = (const char *)addr;
       goto LABEL_14;
     }
   }
@@ -138172,68 +138229,69 @@ LABEL_19:
 // FO: 0x00221C50 | RVA: 0x00222850 | VA: 0x00622850 | address: VERIFIED
 // 1.1.0 FO: 0x00221D80 | RVA: 0x00222980 | VA: 0x00622980 | code: same
 // called by: Event::RunEvtCancel
+// call: __thiscall
 //======================================================================
-bool __thiscall EventMgr::EvtSndStrStop(EventMgr *this, char *pName, int noTar, EvtTsfFlag flag)
+bool EventMgr::EvtSndStrStop(EventMgr *this, char *pName, int noTar, EvtTsfFlag flag)
 {
-  int v4; // ebx
-  int v5; // esi
-  uint32_t v6; // edi
-  EvtTsfFlag v8; // esi
-  EvtTsfFlag v9; // edi
-  char *v10; // eax
+  int noTar2;
+  int no2;
+  uint32_t snd_id;
+  EvtTsfFlag flag2;
+  EvtTsfFlag flag3;
+  char *pName2;
 
   if ( !EventMgr::IsAliveEvt(this, pName, (Event **)&pName, AliveEvtTypeEndSleepNoSkip) )
     return 0;
-  v4 = noTar;
-  v5 = *(_DWORD *)&pName[4 * noTar + 0xC0];
-  v6 = *(_DWORD *)&pName[4 * noTar + 0xC8];
-  if ( v5 == 0xFFFFFFFF )
+  noTar2 = noTar;
+  no2 = *(uint32_t *)&pName[4 * noTar + 0xC0];
+  snd_id = *(uint32_t *)&pName[4 * noTar + 0xC8];
+  if ( no2 == 0xFFFFFFFF )
     return 0;
-  if ( v6 )
+  if ( snd_id )
   {
-    if ( SndStrReq_0(v6, 8, 0, 0) )
+    if ( SndStrReq_0(snd_id, 8, 0, 0) )
     {
-      v8 = flag;
+      flag2 = flag;
       if ( flag )
       {
         do
         {
-          if ( v8 == EvtTsfTask )
+          if ( flag2 == EvtTsfTask )
           {
             TaskSleep(1u);
           }
-          else if ( v8 == EvtTsfSce )
+          else if ( flag2 == EvtTsfSce )
           {
             SceSleep(1u);
           }
           SceSleep(1u);
         }
-        while ( SndStrStatusCk_0(v6, 0x10u) );
+        while ( SndStrStatusCk_0(snd_id, 0x10u) );
       }
     }
   }
-  else if ( SndStrReq(noTar, v5, 8u, 0, 0, 0.0) )
+  else if ( SndStrReq(noTar, no2, 8u, 0, 0, 0.0) )
   {
-    v9 = flag;
+    flag3 = flag;
     if ( flag )
     {
       do
       {
-        if ( v9 == EvtTsfTask )
+        if ( flag3 == EvtTsfTask )
         {
           TaskSleep(1u);
         }
-        else if ( v9 == EvtTsfSce )
+        else if ( flag3 == EvtTsfSce )
         {
           SceSleep(1u);
         }
       }
-      while ( SndStrStatusCk_1(v4, v5, 0x10u) );
+      while ( SndStrStatusCk_1(noTar2, no2, 0x10u) );
     }
   }
-  v10 = pName;
-  *(_DWORD *)&pName[4 * v4 + 0xC8] = 0;
-  *(_DWORD *)&v10[4 * v4 + 0xC0] = 0xFFFFFFFF;
+  pName2 = pName;
+  *(uint32_t *)&pName[4 * noTar2 + 0xC8] = 0;
+  *(uint32_t *)&pName2[4 * noTar2 + 0xC0] = 0xFFFFFFFF;
   return 1;
 }
 
@@ -138242,8 +138300,9 @@ bool __thiscall EventMgr::EvtSndStrStop(EventMgr *this, char *pName, int noTar, 
 // FO: 0x00221DB0 | RVA: 0x002229B0 | VA: 0x006229B0 | address: VERIFIED
 // 1.1.0 FO: 0x00221EE0 | RVA: 0x00222AE0 | VA: 0x00622AE0 | code: same
 // called by: Event::ExePacket_Str, Evt_R104S00_Func, Evt_R104S00_Func_R12A, Evt_R10BS20_Func, Evt_R10BS20_Func_R12D, Evt_R10BS20_Func_R12E, Evt_R11FS00_Func, Evt_R215S00_Func (+3 more)
+// call: __thiscall
 //======================================================================
-void __thiscall EventMgr::EvtSndStrPlay(
+void EventMgr::EvtSndStrPlay(
         EventMgr *this,
         char *pName,
         int noTar,
@@ -138251,66 +138310,66 @@ void __thiscall EventMgr::EvtSndStrPlay(
         EvtTsfFlag flag,
         float s_time)
 {
-  uint32_t v6; // edi
-  int v7; // esi
-  EvtTsfFlag v8; // ebx
-  int v9; // esi
-  char *v10; // eax
-  int v11; // ecx
+  uint32_t snd_id;
+  int noTar2;
+  EvtTsfFlag flag2;
+  int v9;
+  char *pName2;
+  int noStr2;
 
   if ( EventMgr::IsAliveEvt(this, pName, (Event **)&pName, AliveEvtTypeEndSleepNoSkip) )
   {
-    v6 = 0;
+    snd_id = 0;
     if ( noStr == 0xFFFFFFFF )
     {
       cLog::err_nullsubver(0, 0, "EventMgr::EvtSndStrPlay noStr == TarNon");
       return;
     }
-    v7 = noTar;
+    noTar2 = noTar;
     if ( noTar )
     {
       if ( (pG->Flags_STATUS_0_501C[0] & STA_MOVIE_ON) != 0 )
         return;
-      v8 = flag;
+      flag2 = flag;
       if ( flag )
       {
-        v6 = j_j_SndStrReq(noTar, noStr, s_time);
-        if ( v6 )
+        snd_id = j_j_SndStrReq(noTar, noStr, s_time);
+        if ( snd_id )
         {
           v9 = 0;
           while ( 1 )
           {
-            if ( v8 == EvtTsfTask )
+            if ( flag2 == EvtTsfTask )
             {
               TaskSleep(1u);
             }
-            else if ( v8 == EvtTsfSce )
+            else if ( flag2 == EvtTsfSce )
             {
               SceSleep(1u);
             }
-            if ( SndStrStatusCk_0(v6, 2u) )
+            if ( SndStrStatusCk_0(snd_id, 2u) )
               break;
             cDvd::ErrCheck(&Dvd, 0xFFFFFFFF, 0);
             if ( ++v9 >= 150 )
             {
-              SndStrReq_param8(v6);
+              SndStrReq_param8(snd_id);
               cLog::err_nullsubver(0, 0, "EventMgr::EvtSndStrPlay : sleep timer over");
               return;
             }
           }
-          SndStrReq_param2(v6);
-          while ( !SndStrStatusCk_0(v6, 0x10u) )
+          SndStrReq_param2(snd_id);
+          while ( !SndStrStatusCk_0(snd_id, 0x10u) )
           {
-            if ( v8 == EvtTsfTask )
+            if ( flag2 == EvtTsfTask )
             {
               TaskSleep(1u);
             }
-            else if ( v8 == EvtTsfSce )
+            else if ( flag2 == EvtTsfSce )
             {
               SceSleep(1u);
             }
           }
-          v7 = noTar;
+          noTar2 = noTar;
         }
       }
       else
@@ -138322,10 +138381,10 @@ void __thiscall EventMgr::EvtSndStrPlay(
     {
       SndRoomStrStart(1u, noStr, 1);
     }
-    v10 = pName;
-    v11 = noStr;
-    *(_DWORD *)&pName[4 * v7 + 0xC8] = v6;
-    *(_DWORD *)&v10[4 * v7 + 0xC0] = v11;
+    pName2 = pName;
+    noStr2 = noStr;
+    *(uint32_t *)&pName[4 * noTar2 + 0xC8] = snd_id;
+    *(uint32_t *)&pName2[4 * noTar2 + 0xC0] = noStr2;
   }
 }
 
@@ -138334,8 +138393,9 @@ void __thiscall EventMgr::EvtSndStrPlay(
 // FO: 0x00221F80 | RVA: 0x00222B80 | VA: 0x00622B80 | address: VERIFIED
 // 1.1.0 FO: 0x002220B0 | RVA: 0x00222CB0 | VA: 0x00622CB0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-bool __thiscall DatTbl::end(DatTbl *this)
+bool DatTbl::end(DatTbl *this)
 {
   if ( !this->entries_4 )
     return 0;
@@ -138350,27 +138410,28 @@ bool __thiscall DatTbl::end(DatTbl *this)
 // FO: 0x00221FC0 | RVA: 0x00222BC0 | VA: 0x00622BC0 | address: VERIFIED
 // 1.1.0 FO: 0x002220F0 | RVA: 0x00222CF0 | VA: 0x00622CF0 | code: same
 // called by: EventMgr::Run
+// call: __thiscall
 //======================================================================
-BOOL __thiscall cManager_Event_::dieCheck(cManager_Event_ *this)
+BOOL cManager_Event_::dieCheck(cManager_Event_ *this)
 {
-  uint32_t i; // edi
-  Event *v3; // ecx
-  UNIT_BE_FLAG be_flag_4; // eax
+  uint32_t i;
+  Event *event;
+  UNIT_BE_FLAG be_flag;
 
   for ( i = 0; i < this->numItems_8; ++i )
   {
-    v3 = (Event *)((char *)this->itemPtr_4 + i * this->itemSize_C);
-    be_flag_4 = v3->be_flag_4;
-    if ( (be_flag_4 & 0x601) != 0 )
+    event = (Event *)((char *)this->itemPtr_4 + i * this->itemSize_C);
+    be_flag = event->be_flag_4;
+    if ( (be_flag & 0x601) != 0 )
     {
-      if ( (be_flag_4 & 0x400) != 0 )
+      if ( (be_flag & 0x400) != 0 )
       {
-        v3->be_flag_4 = 0;
-        v3->cUnit_dtor(v3, 1);
+        event->be_flag_4 = 0;
+        event->cUnit_dtor(event, 1);
       }
-      else if ( (be_flag_4 & 0x200) != 0 )
+      else if ( (be_flag & 0x200) != 0 )
       {
-        v3->be_flag_4 = be_flag_4 | 0x400;
+        event->be_flag_4 = be_flag | 0x400;
       }
     }
   }
@@ -138383,13 +138444,14 @@ BOOL __thiscall cManager_Event_::dieCheck(cManager_Event_ *this)
 // 1.1.0 FO: 0x00222160 | RVA: 0x00222D60 | VA: 0x00622D60 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-unsigned int __thiscall sub_222C30(unsigned int *this, int a2)
+uint32_t sub_222C30(uint32_t *this, int a2)
 {
-  unsigned int v2; // edx
-  unsigned int result; // eax
-  int v4; // esi
-  int v5; // ecx
+  uint32_t v2;
+  uint32_t result;
+  int v4;
+  int v5;
 
   v2 = *(this + 2);
   result = 0;
@@ -138443,32 +138505,33 @@ LABEL_4:
 // FO: 0x002220A0 | RVA: 0x00222CA0 | VA: 0x00622CA0 | address: VERIFIED
 // 1.1.0 FO: 0x002221D0 | RVA: 0x00222DD0 | VA: 0x00622DD0 | code: same
 // called by: cManager_Event_::destroy
+// call: __thiscall
 //======================================================================
-void __thiscall cManager_Event_::deleteList(cManager_Event_ *this, Event *pT)
+void cManager_Event_::deleteList(cManager_Event_ *this, Event *pT)
 {
-  Event *unk_14; // eax
-  Event *pNext_8; // ecx
+  Event *unk;
+  Event *pNext;
 
   if ( (pT->be_flag_4 & 0x201) == 1 )
   {
-    unk_14 = this->unk_14;
-    if ( unk_14 == pT )
+    unk = this->unk_14;
+    if ( unk == pT )
     {
       this->unk_14 = (Event *)pT->pNext_8;
       pT->pNext_8 = 0;
     }
-    else if ( unk_14->pNext_8 )
+    else if ( unk->pNext_8 )
     {
       while ( 1 )
       {
-        pNext_8 = (Event *)unk_14->pNext_8;
-        if ( pNext_8 == pT )
+        pNext = (Event *)unk->pNext_8;
+        if ( pNext == pT )
           break;
-        unk_14 = (Event *)unk_14->pNext_8;
-        if ( !pNext_8->pNext_8 )
+        unk = (Event *)unk->pNext_8;
+        if ( !pNext->pNext_8 )
           return;
       }
-      unk_14->pNext_8 = pT->pNext_8;
+      unk->pNext_8 = pT->pNext_8;
       pT->pNext_8 = 0;
     }
   }
@@ -138480,22 +138543,22 @@ void __thiscall cManager_Event_::deleteList(cManager_Event_ *this, Event *pT)
 // 1.1.0 FO: 0x00222240 | RVA: 0x00222E40 | VA: 0x00622E40 | code: same
 // called by: nobody found
 //======================================================================
-bool __cdecl Event::ExePacket_SetPl(Event *pEvt)
+bool Event::ExePacket_SetPl(Event *pEvt)
 {
-  Event *v1; // esi
-  EvpHead *PPac_3C; // edi
-  unsigned int EmListNo_F4; // eax
+  Event *event;
+  EvpHead *PPac;
+  uint32_t EmListNo;
 
-  v1 = pEvt;
-  PPac_3C = pEvt->PPac_3C;
+  event = pEvt;
+  PPac = pEvt->PPac_3C;
   pPL->beginEvent(pPL, 0);
   pPL->setNoSuspend(pPL, 1);
-  if ( DatTbl::SetDat(&v1->ModTbl_48, (char *)&PPac_3C[1], (uint32_t)pPL, 0, 0, 2u, (int *)&pEvt) )
+  if ( DatTbl::SetDat(&event->ModTbl_48, (char *)&PPac[1], (uint32_t)pPL, 0, 0, 2u, (int *)&pEvt) )
   {
-    EmListNo_F4 = v1->EmListNo_F4;
-    if ( EmListNo_F4 < 0x80 )
-      EspEvModList.pModTbl_0[EmListNo_F4] = pPL;
-    ++v1->EmListNo_F4;
+    EmListNo = event->EmListNo_F4;
+    if ( EmListNo < 0x80 )
+      EspEvModList.pModTbl_0[EmListNo] = pPL;
+    ++event->EmListNo_F4;
     return 1;
   }
   else
@@ -138512,21 +138575,21 @@ bool __cdecl Event::ExePacket_SetPl(Event *pEvt)
 // 1.1.0 FO: 0x00222300 | RVA: 0x00222F00 | VA: 0x00622F00 | code: same
 // called by: nobody found
 //======================================================================
-bool __cdecl Event::ExePacket_SetOm(Event *pEvt)
+bool Event::ExePacket_SetOm(Event *pEvt)
 {
-  EvpHead *PPac_3C; // edi
-  char *p_Size_C; // edi
-  int v3; // edi
-  char *v4; // esi
-  OBJ18_TYPE v5; // esi
-  cObj18 *v6; // edi
-  char *v8; // eax
+  EvpHead *PPac;
+  char *p_Size;
+  int v3;
+  char *v4;
+  OBJ18_TYPE obj18_type2;
+  cObj18 *obj18;
+  char *v8;
   void (__thiscall *setNoSuspend)(cModel *__hidden, BOOL); // eax
   EvpHead *v10; // ecx
   char *v11; // edx
   int v12; // eax
   DatTbl *v13; // esi
-  unsigned int entries_4; // eax
+  uint32_t entries_4; // eax
   int tpl; // [esp+4h] [ebp-4D0h] BYREF
   OBJ18_TYPE obj18_type; // [esp+8h] [ebp-4CCh]
   cModelData *bin; // [esp+Ch] [ebp-4C8h] BYREF
@@ -138539,194 +138602,194 @@ bool __cdecl Event::ExePacket_SetOm(Event *pEvt)
   char Str2[5]; // [esp+38h] [ebp-49Ch] BYREF
   int v25; // [esp+3Dh] [ebp-497h]
   int v26; // [esp+41h] [ebp-493h]
-  __int16 v27; // [esp+45h] [ebp-48Fh]
+  int16_t v27; // [esp+45h] [ebp-48Fh]
   char v28; // [esp+47h] [ebp-48Dh]
   int v29; // [esp+48h] [ebp-48Ch]
   int v30; // [esp+4Ch] [ebp-488h]
   char v31[9]; // [esp+50h] [ebp-484h] BYREF
   int v32; // [esp+59h] [ebp-47Bh]
-  __int16 v33; // [esp+5Dh] [ebp-477h]
+  int16_t v33; // [esp+5Dh] [ebp-477h]
   char v34; // [esp+5Fh] [ebp-475h]
   int v35; // [esp+60h] [ebp-474h]
   int v36; // [esp+64h] [ebp-470h]
-  _WORD v37[5]; // [esp+68h] [ebp-46Ch] BYREF
+  uint16_t v37[5]; // [esp+68h] [ebp-46Ch] BYREF
   int v38; // [esp+72h] [ebp-462h]
-  __int16 v39; // [esp+76h] [ebp-45Eh]
+  int16_t v39; // [esp+76h] [ebp-45Eh]
   int v40; // [esp+78h] [ebp-45Ch]
   int v41; // [esp+7Ch] [ebp-458h]
-  _WORD v42[5]; // [esp+80h] [ebp-454h] BYREF
+  uint16_t v42[5]; // [esp+80h] [ebp-454h] BYREF
   int v43; // [esp+8Ah] [ebp-44Ah]
-  __int16 v44; // [esp+8Eh] [ebp-446h]
+  int16_t v44; // [esp+8Eh] [ebp-446h]
   int v45; // [esp+90h] [ebp-444h]
   int v46; // [esp+94h] [ebp-440h]
   char v47[9]; // [esp+98h] [ebp-43Ch] BYREF
   int v48; // [esp+A1h] [ebp-433h]
-  __int16 v49; // [esp+A5h] [ebp-42Fh]
+  int16_t v49; // [esp+A5h] [ebp-42Fh]
   char v50; // [esp+A7h] [ebp-42Dh]
   int v51; // [esp+A8h] [ebp-42Ch]
   int v52; // [esp+ACh] [ebp-428h]
   char v53[9]; // [esp+B0h] [ebp-424h] BYREF
   int v54; // [esp+B9h] [ebp-41Bh]
-  __int16 v55; // [esp+BDh] [ebp-417h]
+  int16_t v55; // [esp+BDh] [ebp-417h]
   char v56; // [esp+BFh] [ebp-415h]
   int v57; // [esp+C0h] [ebp-414h]
   int v58; // [esp+C4h] [ebp-410h]
   char v59[9]; // [esp+C8h] [ebp-40Ch] BYREF
   int v60; // [esp+D1h] [ebp-403h]
-  __int16 v61; // [esp+D5h] [ebp-3FFh]
+  int16_t v61; // [esp+D5h] [ebp-3FFh]
   char v62; // [esp+D7h] [ebp-3FDh]
   int v63; // [esp+D8h] [ebp-3FCh]
   int v64; // [esp+DCh] [ebp-3F8h]
   char v65[9]; // [esp+E0h] [ebp-3F4h] BYREF
   int v66; // [esp+E9h] [ebp-3EBh]
-  __int16 v67; // [esp+EDh] [ebp-3E7h]
+  int16_t v67; // [esp+EDh] [ebp-3E7h]
   char v68; // [esp+EFh] [ebp-3E5h]
   int v69; // [esp+F0h] [ebp-3E4h]
   int v70; // [esp+F4h] [ebp-3E0h]
   char v71[9]; // [esp+F8h] [ebp-3DCh] BYREF
   int v72; // [esp+101h] [ebp-3D3h]
-  __int16 v73; // [esp+105h] [ebp-3CFh]
+  int16_t v73; // [esp+105h] [ebp-3CFh]
   char v74; // [esp+107h] [ebp-3CDh]
   int v75; // [esp+108h] [ebp-3CCh]
   int v76; // [esp+10Ch] [ebp-3C8h]
   char v77[9]; // [esp+110h] [ebp-3C4h] BYREF
   int v78; // [esp+119h] [ebp-3BBh]
-  __int16 v79; // [esp+11Dh] [ebp-3B7h]
+  int16_t v79; // [esp+11Dh] [ebp-3B7h]
   char v80; // [esp+11Fh] [ebp-3B5h]
   int v81; // [esp+120h] [ebp-3B4h]
   int v82; // [esp+124h] [ebp-3B0h]
   char v83[9]; // [esp+128h] [ebp-3ACh] BYREF
   int v84; // [esp+131h] [ebp-3A3h]
-  __int16 v85; // [esp+135h] [ebp-39Fh]
+  int16_t v85; // [esp+135h] [ebp-39Fh]
   char v86; // [esp+137h] [ebp-39Dh]
   int v87; // [esp+138h] [ebp-39Ch]
   int v88; // [esp+13Ch] [ebp-398h]
   char v89[9]; // [esp+140h] [ebp-394h] BYREF
   int v90; // [esp+149h] [ebp-38Bh]
-  __int16 v91; // [esp+14Dh] [ebp-387h]
+  int16_t v91; // [esp+14Dh] [ebp-387h]
   char v92; // [esp+14Fh] [ebp-385h]
   int v93; // [esp+150h] [ebp-384h]
   int v94; // [esp+154h] [ebp-380h]
   char v95[9]; // [esp+158h] [ebp-37Ch] BYREF
   int v96; // [esp+161h] [ebp-373h]
-  __int16 v97; // [esp+165h] [ebp-36Fh]
+  int16_t v97; // [esp+165h] [ebp-36Fh]
   char v98; // [esp+167h] [ebp-36Dh]
   int v99; // [esp+168h] [ebp-36Ch]
   int v100; // [esp+16Ch] [ebp-368h]
   char v101[9]; // [esp+170h] [ebp-364h] BYREF
   int v102; // [esp+179h] [ebp-35Bh]
-  __int16 v103; // [esp+17Dh] [ebp-357h]
+  int16_t v103; // [esp+17Dh] [ebp-357h]
   char v104; // [esp+17Fh] [ebp-355h]
   int v105; // [esp+180h] [ebp-354h]
   int v106; // [esp+184h] [ebp-350h]
   char v107[9]; // [esp+188h] [ebp-34Ch] BYREF
   int v108; // [esp+191h] [ebp-343h]
-  __int16 v109; // [esp+195h] [ebp-33Fh]
+  int16_t v109; // [esp+195h] [ebp-33Fh]
   char v110; // [esp+197h] [ebp-33Dh]
   int v111; // [esp+198h] [ebp-33Ch]
   int v112; // [esp+19Ch] [ebp-338h]
   char v113[9]; // [esp+1A0h] [ebp-334h] BYREF
   int v114; // [esp+1A9h] [ebp-32Bh]
-  __int16 v115; // [esp+1ADh] [ebp-327h]
+  int16_t v115; // [esp+1ADh] [ebp-327h]
   char v116; // [esp+1AFh] [ebp-325h]
   int v117; // [esp+1B0h] [ebp-324h]
   int v118; // [esp+1B4h] [ebp-320h]
   char v119[9]; // [esp+1B8h] [ebp-31Ch] BYREF
   int v120; // [esp+1C1h] [ebp-313h]
-  __int16 v121; // [esp+1C5h] [ebp-30Fh]
+  int16_t v121; // [esp+1C5h] [ebp-30Fh]
   char v122; // [esp+1C7h] [ebp-30Dh]
   int v123; // [esp+1C8h] [ebp-30Ch]
   int v124; // [esp+1CCh] [ebp-308h]
-  _WORD v125[5]; // [esp+1D0h] [ebp-304h] BYREF
+  uint16_t v125[5]; // [esp+1D0h] [ebp-304h] BYREF
   int v126; // [esp+1DAh] [ebp-2FAh]
-  __int16 v127; // [esp+1DEh] [ebp-2F6h]
+  int16_t v127; // [esp+1DEh] [ebp-2F6h]
   int v128; // [esp+1E0h] [ebp-2F4h]
   int v129; // [esp+1E4h] [ebp-2F0h]
   char v130[9]; // [esp+1E8h] [ebp-2ECh] BYREF
   int v131; // [esp+1F1h] [ebp-2E3h]
-  __int16 v132; // [esp+1F5h] [ebp-2DFh]
+  int16_t v132; // [esp+1F5h] [ebp-2DFh]
   char v133; // [esp+1F7h] [ebp-2DDh]
   int v134; // [esp+1F8h] [ebp-2DCh]
   int v135; // [esp+1FCh] [ebp-2D8h]
   char v136[9]; // [esp+200h] [ebp-2D4h] BYREF
   int v137; // [esp+209h] [ebp-2CBh]
-  __int16 v138; // [esp+20Dh] [ebp-2C7h]
+  int16_t v138; // [esp+20Dh] [ebp-2C7h]
   char v139; // [esp+20Fh] [ebp-2C5h]
   int v140; // [esp+210h] [ebp-2C4h]
   int v141; // [esp+214h] [ebp-2C0h]
   char v142[9]; // [esp+218h] [ebp-2BCh] BYREF
   int v143; // [esp+221h] [ebp-2B3h]
-  __int16 v144; // [esp+225h] [ebp-2AFh]
+  int16_t v144; // [esp+225h] [ebp-2AFh]
   char v145; // [esp+227h] [ebp-2ADh]
   int v146; // [esp+228h] [ebp-2ACh]
   int v147; // [esp+22Ch] [ebp-2A8h]
   char v148[9]; // [esp+230h] [ebp-2A4h] BYREF
   int v149; // [esp+239h] [ebp-29Bh]
-  __int16 v150; // [esp+23Dh] [ebp-297h]
+  int16_t v150; // [esp+23Dh] [ebp-297h]
   char v151; // [esp+23Fh] [ebp-295h]
   int v152; // [esp+240h] [ebp-294h]
   int v153; // [esp+244h] [ebp-290h]
   char v154[9]; // [esp+248h] [ebp-28Ch] BYREF
   int v155; // [esp+251h] [ebp-283h]
-  __int16 v156; // [esp+255h] [ebp-27Fh]
+  int16_t v156; // [esp+255h] [ebp-27Fh]
   char v157; // [esp+257h] [ebp-27Dh]
   int v158; // [esp+258h] [ebp-27Ch]
   int v159; // [esp+25Ch] [ebp-278h]
   char v160[9]; // [esp+260h] [ebp-274h] BYREF
   int v161; // [esp+269h] [ebp-26Bh]
-  __int16 v162; // [esp+26Dh] [ebp-267h]
+  int16_t v162; // [esp+26Dh] [ebp-267h]
   char v163; // [esp+26Fh] [ebp-265h]
   int v164; // [esp+270h] [ebp-264h]
   int v165; // [esp+274h] [ebp-260h]
   char v166[9]; // [esp+278h] [ebp-25Ch] BYREF
   int v167; // [esp+281h] [ebp-253h]
-  __int16 v168; // [esp+285h] [ebp-24Fh]
+  int16_t v168; // [esp+285h] [ebp-24Fh]
   char v169; // [esp+287h] [ebp-24Dh]
   int v170; // [esp+288h] [ebp-24Ch]
   int v171; // [esp+28Ch] [ebp-248h]
-  _WORD v172[5]; // [esp+290h] [ebp-244h] BYREF
+  uint16_t v172[5]; // [esp+290h] [ebp-244h] BYREF
   int v173; // [esp+29Ah] [ebp-23Ah]
-  __int16 v174; // [esp+29Eh] [ebp-236h]
+  int16_t v174; // [esp+29Eh] [ebp-236h]
   int v175; // [esp+2A0h] [ebp-234h]
   int v176; // [esp+2A4h] [ebp-230h]
   char v177[9]; // [esp+2A8h] [ebp-22Ch] BYREF
   int v178; // [esp+2B1h] [ebp-223h]
-  __int16 v179; // [esp+2B5h] [ebp-21Fh]
+  int16_t v179; // [esp+2B5h] [ebp-21Fh]
   char v180; // [esp+2B7h] [ebp-21Dh]
   int v181; // [esp+2B8h] [ebp-21Ch]
   int v182; // [esp+2BCh] [ebp-218h]
   char v183[9]; // [esp+2C0h] [ebp-214h] BYREF
   int v184; // [esp+2C9h] [ebp-20Bh]
-  __int16 v185; // [esp+2CDh] [ebp-207h]
+  int16_t v185; // [esp+2CDh] [ebp-207h]
   char v186; // [esp+2CFh] [ebp-205h]
   int v187; // [esp+2D0h] [ebp-204h]
   int v188; // [esp+2D4h] [ebp-200h]
   char v189[9]; // [esp+2D8h] [ebp-1FCh] BYREF
   int v190; // [esp+2E1h] [ebp-1F3h]
-  __int16 v191; // [esp+2E5h] [ebp-1EFh]
+  int16_t v191; // [esp+2E5h] [ebp-1EFh]
   char v192; // [esp+2E7h] [ebp-1EDh]
   int v193; // [esp+2E8h] [ebp-1ECh]
   int v194; // [esp+2ECh] [ebp-1E8h]
   char v195[9]; // [esp+2F0h] [ebp-1E4h] BYREF
   int v196; // [esp+2F9h] [ebp-1DBh]
-  __int16 v197; // [esp+2FDh] [ebp-1D7h]
+  int16_t v197; // [esp+2FDh] [ebp-1D7h]
   char v198; // [esp+2FFh] [ebp-1D5h]
   int v199; // [esp+300h] [ebp-1D4h]
   int v200; // [esp+304h] [ebp-1D0h]
-  _WORD v201[5]; // [esp+308h] [ebp-1CCh] BYREF
+  uint16_t v201[5]; // [esp+308h] [ebp-1CCh] BYREF
   int v202; // [esp+312h] [ebp-1C2h]
-  __int16 v203; // [esp+316h] [ebp-1BEh]
+  int16_t v203; // [esp+316h] [ebp-1BEh]
   int v204; // [esp+318h] [ebp-1BCh]
   int v205; // [esp+31Ch] [ebp-1B8h]
   char v206[9]; // [esp+320h] [ebp-1B4h] BYREF
   int v207; // [esp+329h] [ebp-1ABh]
-  __int16 v208; // [esp+32Dh] [ebp-1A7h]
+  int16_t v208; // [esp+32Dh] [ebp-1A7h]
   char v209; // [esp+32Fh] [ebp-1A5h]
   int v210; // [esp+330h] [ebp-1A4h]
   int v211; // [esp+334h] [ebp-1A0h]
   char v212[9]; // [esp+338h] [ebp-19Ch] BYREF
   int v213; // [esp+341h] [ebp-193h]
-  __int16 v214; // [esp+345h] [ebp-18Fh]
+  int16_t v214; // [esp+345h] [ebp-18Fh]
   char v215; // [esp+347h] [ebp-18Dh]
   int v216; // [esp+348h] [ebp-18Ch]
   int v217; // [esp+34Ch] [ebp-188h]
@@ -138740,29 +138803,29 @@ bool __cdecl Event::ExePacket_SetOm(Event *pEvt)
   char v225; // [esp+377h] [ebp-15Dh]
   int v226; // [esp+378h] [ebp-15Ch]
   int v227; // [esp+37Ch] [ebp-158h]
-  _WORD v228[5]; // [esp+380h] [ebp-154h] BYREF
+  uint16_t v228[5]; // [esp+380h] [ebp-154h] BYREF
   int v229; // [esp+38Ah] [ebp-14Ah]
-  __int16 v230; // [esp+38Eh] [ebp-146h]
+  int16_t v230; // [esp+38Eh] [ebp-146h]
   int v231; // [esp+390h] [ebp-144h]
   int v232; // [esp+394h] [ebp-140h]
-  _WORD v233[5]; // [esp+398h] [ebp-13Ch] BYREF
+  uint16_t v233[5]; // [esp+398h] [ebp-13Ch] BYREF
   int v234; // [esp+3A2h] [ebp-132h]
-  __int16 v235; // [esp+3A6h] [ebp-12Eh]
+  int16_t v235; // [esp+3A6h] [ebp-12Eh]
   int v236; // [esp+3A8h] [ebp-12Ch]
   int v237; // [esp+3ACh] [ebp-128h]
-  _WORD v238[5]; // [esp+3B0h] [ebp-124h] BYREF
+  uint16_t v238[5]; // [esp+3B0h] [ebp-124h] BYREF
   int v239; // [esp+3BAh] [ebp-11Ah]
-  __int16 v240; // [esp+3BEh] [ebp-116h]
+  int16_t v240; // [esp+3BEh] [ebp-116h]
   int v241; // [esp+3C0h] [ebp-114h]
   int v242; // [esp+3C4h] [ebp-110h]
-  _WORD v243[5]; // [esp+3C8h] [ebp-10Ch] BYREF
+  uint16_t v243[5]; // [esp+3C8h] [ebp-10Ch] BYREF
   int v244; // [esp+3D2h] [ebp-102h]
-  __int16 v245; // [esp+3D6h] [ebp-FEh]
+  int16_t v245; // [esp+3D6h] [ebp-FEh]
   int v246; // [esp+3D8h] [ebp-FCh]
   int v247; // [esp+3DCh] [ebp-F8h]
   char v248[9]; // [esp+3E0h] [ebp-F4h] BYREF
   int v249; // [esp+3E9h] [ebp-EBh]
-  __int16 v250; // [esp+3EDh] [ebp-E7h]
+  int16_t v250; // [esp+3EDh] [ebp-E7h]
   char v251; // [esp+3EFh] [ebp-E5h]
   int v252; // [esp+3F0h] [ebp-E4h]
   int v253; // [esp+3F4h] [ebp-E0h]
@@ -138824,38 +138887,38 @@ bool __cdecl Event::ExePacket_SetOm(Event *pEvt)
   pos.x = 0.0;
   pos.y = 0.0;
   pos.z = 0.0;
-  PPac_3C = pEvt->PPac_3C;
+  PPac = pEvt->PPac_3C;
   ang.x = 0.0;
   ang.y = 0.0;
   v19 = pEvt;
   ang.z = 0.0;
-  v18 = PPac_3C;
-  if ( !DatTbl::GetDat(&EvtMgr.BinTbl_140, (uint32_t *)&bin, &pEtc, (char *)&PPac_3C[1].Size_C, 0) )
-    cLog::err_1(0, 0, "EventMgr::GetBin : non data[%s]", (const char *)&PPac_3C[1].Size_C);
-  p_Size_C = (char *)&PPac_3C[4].Size_C;
-  if ( !DatTbl::GetDat(&EvtMgr.BinTbl_140, (uint32_t *)&tpl, &pEtc, p_Size_C, 0) )
-    cLog::err_1(0, 0, "EventMgr::GetBin : non data[%s]", p_Size_C);
+  v18 = PPac;
+  if ( !DatTbl::GetDat(&EvtMgr.BinTbl_140, (uint32_t *)&bin, &pEtc, (char *)&PPac[1].Size_C, 0) )
+    cLog::err_1(0, 0, "EventMgr::GetBin : non data[%s]", (const char *)&PPac[1].Size_C);
+  p_Size = (char *)&PPac[4].Size_C;
+  if ( !DatTbl::GetDat(&EvtMgr.BinTbl_140, (uint32_t *)&tpl, &pEtc, p_Size, 0) )
+    cLog::err_1(0, 0, "EventMgr::GetBin : non data[%s]", p_Size);
   strcpy(Str2, "pl00");
   strcpy(v31, "pl01");
-  *(_DWORD *)&v31[5] = 0;
+  *(uint32_t *)&v31[5] = 0;
   v32 = 0;
   v33 = 0;
   v34 = 0;
   strcpy((char *)v37, "evm90");
-  *(_DWORD *)&v37[3] = 0;
+  *(uint32_t *)&v37[3] = 0;
   v38 = 0;
   v39 = 0;
   strcpy((char *)v42, "evm72");
-  *(_DWORD *)&v42[3] = 0;
+  *(uint32_t *)&v42[3] = 0;
   v43 = 0;
   v44 = 0;
   strcpy(v47, "pl02");
-  *(_DWORD *)&v47[5] = 0;
+  *(uint32_t *)&v47[5] = 0;
   v48 = 0;
   v49 = 0;
   v50 = 0;
   strcpy(v53, "pl04");
-  *(_DWORD *)&v53[5] = 0;
+  *(uint32_t *)&v53[5] = 0;
   v54 = 0;
   v55 = 0;
   v56 = 0;
@@ -138864,7 +138927,7 @@ bool __cdecl Event::ExePacket_SetOm(Event *pEvt)
   v26 = 0;
   v27 = 0;
   v28 = 0;
-  *(_DWORD *)&v59[5] = 0;
+  *(uint32_t *)&v59[5] = 0;
   v60 = 0;
   v61 = 0;
   v62 = 0;
@@ -138884,37 +138947,37 @@ bool __cdecl Event::ExePacket_SetOm(Event *pEvt)
   v64 = 3;
   strcpy(v65, "pl03");
   strcpy(v77, "em11");
-  *(_DWORD *)&v77[5] = 0;
+  *(uint32_t *)&v77[5] = 0;
   v78 = 0;
   v79 = 0;
   v80 = 0;
   strcpy(v83, "em12");
-  *(_DWORD *)&v83[5] = 0;
+  *(uint32_t *)&v83[5] = 0;
   v84 = 0;
   v85 = 0;
   v86 = 0;
   strcpy(v89, "em13");
-  *(_DWORD *)&v89[5] = 0;
+  *(uint32_t *)&v89[5] = 0;
   v90 = 0;
   v91 = 0;
   v92 = 0;
   strcpy(v95, "em14");
-  *(_DWORD *)&v95[5] = 0;
+  *(uint32_t *)&v95[5] = 0;
   v96 = 0;
   v97 = 0;
   v98 = 0;
   strcpy(v101, "em15");
-  *(_DWORD *)&v65[5] = 0;
+  *(uint32_t *)&v65[5] = 0;
   v66 = 0;
   v67 = 0;
   v68 = 0;
-  *(_DWORD *)&v101[5] = 0;
+  *(uint32_t *)&v101[5] = 0;
   v102 = 0;
   v103 = 0;
   v104 = 0;
   strcpy(v71, "em10");
   strcpy(v107, "em16");
-  *(_DWORD *)&v71[5] = 0;
+  *(uint32_t *)&v71[5] = 0;
   v72 = 0;
   v73 = 0;
   v74 = 0;
@@ -138932,36 +138995,36 @@ bool __cdecl Event::ExePacket_SetOm(Event *pEvt)
   v100 = 6;
   v105 = 4;
   v106 = 6;
-  *(_DWORD *)&v107[5] = 0;
+  *(uint32_t *)&v107[5] = 0;
   v108 = 0;
   v109 = 0;
   v110 = 0;
   strcpy(v113, "em17");
-  *(_DWORD *)&v113[5] = 0;
+  *(uint32_t *)&v113[5] = 0;
   v114 = 0;
   v115 = 0;
   v116 = 0;
   strcpy(v119, "em18");
-  *(_DWORD *)&v119[5] = 0;
+  *(uint32_t *)&v119[5] = 0;
   v120 = 0;
   v121 = 0;
   v122 = 0;
   strcpy((char *)v125, "evm54");
-  *(_DWORD *)&v125[3] = 0;
+  *(uint32_t *)&v125[3] = 0;
   v126 = 0;
   v127 = 0;
   strcpy(v130, "em19");
-  *(_DWORD *)&v130[5] = 0;
+  *(uint32_t *)&v130[5] = 0;
   v131 = 0;
   v132 = 0;
   v133 = 0;
   strcpy(v136, "em1a");
-  *(_DWORD *)&v136[5] = 0;
+  *(uint32_t *)&v136[5] = 0;
   v137 = 0;
   v138 = 0;
   v139 = 0;
   strcpy(v142, "em1b");
-  *(_DWORD *)&v142[5] = 0;
+  *(uint32_t *)&v142[5] = 0;
   v143 = 0;
   v144 = 0;
   v145 = 0;
@@ -138980,42 +139043,42 @@ bool __cdecl Event::ExePacket_SetOm(Event *pEvt)
   v141 = 6;
   v146 = 4;
   v147 = 6;
-  *(_DWORD *)&v148[5] = 0;
+  *(uint32_t *)&v148[5] = 0;
   v149 = 0;
   v150 = 0;
   v151 = 0;
   v152 = 4;
   strcpy(v154, "em1d");
-  *(_DWORD *)&v154[5] = 0;
+  *(uint32_t *)&v154[5] = 0;
   v155 = 0;
   v156 = 0;
   v157 = 0;
   strcpy(v160, "em1e");
-  *(_DWORD *)&v160[5] = 0;
+  *(uint32_t *)&v160[5] = 0;
   v161 = 0;
   v162 = 0;
   v163 = 0;
   strcpy(v166, "em1h");
-  *(_DWORD *)&v166[5] = 0;
+  *(uint32_t *)&v166[5] = 0;
   v167 = 0;
   v168 = 0;
   v169 = 0;
   strcpy((char *)v172, "evm50");
-  *(_DWORD *)&v172[3] = 0;
+  *(uint32_t *)&v172[3] = 0;
   v173 = 0;
   v174 = 0;
   strcpy(v177, "em1g");
-  *(_DWORD *)&v177[5] = 0;
+  *(uint32_t *)&v177[5] = 0;
   v178 = 0;
   v179 = 0;
   v180 = 0;
   strcpy(v183, "em1f");
-  *(_DWORD *)&v183[5] = 0;
+  *(uint32_t *)&v183[5] = 0;
   v184 = 0;
   v185 = 0;
   v186 = 0;
   strcpy(v189, "em2b");
-  *(_DWORD *)&v189[5] = 0;
+  *(uint32_t *)&v189[5] = 0;
   v190 = 0;
   v191 = 0;
   v192 = 0;
@@ -139035,21 +139098,21 @@ bool __cdecl Event::ExePacket_SetOm(Event *pEvt)
   v188 = 6;
   v193 = 4;
   v194 = 0xB;
-  *(_DWORD *)&v195[5] = 0;
+  *(uint32_t *)&v195[5] = 0;
   v196 = 0;
   v197 = 0;
   v198 = 0;
   strcpy((char *)v201, "evm35");
-  *(_DWORD *)&v201[3] = 0;
+  *(uint32_t *)&v201[3] = 0;
   v202 = 0;
   v203 = 0;
   strcpy(v206, "em37");
-  *(_DWORD *)&v206[5] = 0;
+  *(uint32_t *)&v206[5] = 0;
   v207 = 0;
   v208 = 0;
   v209 = 0;
   strcpy(v212, "em30");
-  *(_DWORD *)&v212[5] = 0;
+  *(uint32_t *)&v212[5] = 0;
   v213 = 0;
   v214 = 0;
   v215 = 0;
@@ -139059,10 +139122,10 @@ bool __cdecl Event::ExePacket_SetOm(Event *pEvt)
   strcpy(v223, "em3300");
   v226 = 6;
   strcpy((char *)v228, "evm51");
-  *(_DWORD *)&v228[3] = 0;
+  *(uint32_t *)&v228[3] = 0;
   v229 = 0;
   v230 = 0;
-  *(_DWORD *)&v223[7] = 0;
+  *(uint32_t *)&v223[7] = 0;
   v224 = 0;
   v225 = 0;
   strcpy((char *)v233, "evm52");
@@ -139079,7 +139142,7 @@ bool __cdecl Event::ExePacket_SetOm(Event *pEvt)
   v227 = 0x13;
   v231 = 5;
   v232 = 0x15;
-  *(_DWORD *)&v233[3] = 0;
+  *(uint32_t *)&v233[3] = 0;
   v234 = 0;
   v235 = 0;
   v236 = 5;
@@ -139089,13 +139152,13 @@ bool __cdecl Event::ExePacket_SetOm(Event *pEvt)
   strcpy((char *)v243, "evm82");
   strcpy(v254, "pl");
   strcpy(v248, "em39");
-  *(_DWORD *)&v254[3] = 0;
+  *(uint32_t *)&v254[3] = 0;
   v255 = 0;
   v256 = 0;
   v257 = 0;
   strcpy(v260, "em");
   strcpy((char *)v238, "evm53");
-  *(_DWORD *)&v260[3] = 0;
+  *(uint32_t *)&v260[3] = 0;
   v261 = 0;
   v262 = 0;
   v263 = 0;
@@ -139103,10 +139166,10 @@ bool __cdecl Event::ExePacket_SetOm(Event *pEvt)
   v268 = 0;
   v269 = 0;
   strcpy(v272, "ev");
-  *(_DWORD *)&v238[3] = 0;
+  *(uint32_t *)&v238[3] = 0;
   v239 = 0;
   v240 = 0;
-  *(_DWORD *)&v272[3] = 0;
+  *(uint32_t *)&v272[3] = 0;
   v273 = 0;
   v274 = 0;
   v275 = 0;
@@ -139115,12 +139178,12 @@ bool __cdecl Event::ExePacket_SetOm(Event *pEvt)
   v281 = 0;
   strcpy(v284, "et");
   v241 = 5;
-  *(_DWORD *)&v243[3] = 0;
+  *(uint32_t *)&v243[3] = 0;
   v244 = 0;
   v245 = 0;
   v246 = 5;
   v247 = 0x17;
-  *(_DWORD *)&v248[5] = 0;
+  *(uint32_t *)&v248[5] = 0;
   v249 = 0;
   v250 = 0;
   v251 = 0;
@@ -139137,7 +139200,7 @@ bool __cdecl Event::ExePacket_SetOm(Event *pEvt)
   v278 = &byte_6CECFC[0x61C3];
   v282 = 3;
   v283 = 0;
-  *(_DWORD *)&v284[3] = 0;
+  *(uint32_t *)&v284[3] = 0;
   v285 = 0;
   v286 = 0;
   v287 = 0;
@@ -139165,28 +139228,28 @@ bool __cdecl Event::ExePacket_SetOm(Event *pEvt)
   obj18_type = OBJ18_TYPE_OBMXX;
   Str1 = (char *)&v18[1];
   v4 = Str2;
-  while ( strncmp(Str1, v4, *((_DWORD *)v4 + 4)) )
+  while ( strncmp(Str1, v4, *((uint32_t *)v4 + 4)) )
   {
     ++v3;
     v4 += 0x18;
     if ( v3 >= 0x31 )
     {
-      v5 = obj18_type;
+      obj18_type2 = obj18_type;
       goto LABEL_10;
     }
   }
-  v5 = *(_DWORD *)&v31[0x18 * v3 - 4];
+  obj18_type2 = *(uint32_t *)&v31[0x18 * v3 - 4];
 LABEL_10:
-  v6 = SetObj18(bin, tpl, &pos, &ang, v5);
-  if ( v6 )
+  obj18 = SetObj18(bin, tpl, &pos, &ang, obj18_type2);
+  if ( obj18 )
   {
     v8 = Str1;
-    *(_DWORD *)v6->NameMod_3A4 = *(_DWORD *)Str1;
-    *(_DWORD *)&v6->NameMod_3A4[4] = *((_DWORD *)v8 + 1);
-    *(_DWORD *)&v6->NameMod_3A4[8] = *((_DWORD *)v8 + 2);
-    v6->atari_2B4.m_flag_1A &= ~0x100u;
-    v6->atari_2B4.m_flag_1A &= ~0x200u;
-    switch ( v5 )
+    *(uint32_t *)obj18->NameMod_3A4 = *(uint32_t *)Str1;
+    *(uint32_t *)&obj18->NameMod_3A4[4] = *((uint32_t *)v8 + 1);
+    *(uint32_t *)&obj18->NameMod_3A4[8] = *((uint32_t *)v8 + 2);
+    obj18->atari_2B4.m_flag_1A &= ~0x100u;
+    obj18->atari_2B4.m_flag_1A &= ~0x200u;
+    switch ( obj18_type2 )
     {
       case OBJ18_TYPE_LEON:
       case OBJ18_TYPE_ASHLEY:
@@ -139204,7 +139267,7 @@ LABEL_10:
       case OBJ18_TYPE_INSECTBOSS0S:
       case OBJ18_TYPE_INSECTBOSS1S:
       case OBJ18_TYPE_NO3:
-        v6->be_flag_4 |= 0x5000010u;
+        obj18->be_flag_4 |= 0x5000010u;
         goto LABEL_14;
       case OBJ18_TYPE_PLXX:
       case OBJ18_TYPE_GANADO:
@@ -139215,25 +139278,25 @@ LABEL_10:
       case OBJ18_TYPE_EFFECT:
       case OBJ18_TYPE_ADA_SKIRT:
 LABEL_14:
-        switch ( v5 )
+        switch ( obj18_type2 )
         {
           case OBJ18_TYPE_LEON:
           case OBJ18_TYPE_ASHLEY:
           case OBJ18_TYPE_ADA:
           case OBJ18_TYPE_LUIS:
           case OBJ18_TYPE_NO3:
-            v6->pFsdTbl_308 = &pl_fs_tbl;
+            obj18->pFsdTbl_308 = &pl_fs_tbl;
             goto LABEL_18;
           case OBJ18_TYPE_GANADO:
-            v6->pFsdTbl_308 = &Em10_fs_tbl;
+            obj18->pFsdTbl_308 = &Em10_fs_tbl;
             goto LABEL_18;
           case OBJ18_TYPE_INSECTBOSS0:
           case OBJ18_TYPE_INSECTBOSS1:
           case OBJ18_TYPE_INSECTBOSS0S:
           case OBJ18_TYPE_INSECTBOSS1S:
-            v6->pFsdTbl_308 = &Em2c_fs_tbl;
+            obj18->pFsdTbl_308 = &Em2c_fs_tbl;
 LABEL_18:
-            v6->be_flag_4 |= 0x10u;
+            obj18->be_flag_4 |= 0x10u;
             break;
           default:
             goto LABEL_19;
@@ -139243,22 +139306,22 @@ LABEL_18:
         break;
     }
 LABEL_19:
-    setNoSuspend = v6->setNoSuspend;
-    v6->be_flag_4 |= 0x2001000u;
-    setNoSuspend(v6, 1);
+    setNoSuspend = obj18->setNoSuspend;
+    obj18->be_flag_4 |= 0x2001000u;
+    setNoSuspend(obj18, 1);
     v10 = v18;
-    v6->be_flag_4 &= ~2u;
-    Obj18CmfSet(v6, (EvtCommonFlag)v10->FlagCommon_4);
+    obj18->be_flag_4 &= ~2u;
+    Obj18CmfSet(obj18, (EvtCommonFlag)v10->FlagCommon_4);
     v11 = Str1;
     v12 = strcmp(Str1, "pl0000");
     v13 = (DatTbl *)v19;
     if ( !v12 )
-      v19->PPl_80 = v6;
-    if ( DatTbl::SetDat(v13 + 9, v11, (uint32_t)v6, 2u, 0, 2u, (int *)&bin) )
+      v19->PPl_80 = obj18;
+    if ( DatTbl::SetDat(v13 + 9, v11, (uint32_t)obj18, 2u, 0, 2u, (int *)&bin) )
     {
-      entries_4 = (unsigned int)v13[0x1E].entries_4;
+      entries_4 = (uint32_t)v13[0x1E].entries_4;
       if ( entries_4 < 0x80 )
-        EspEvModList.pModTbl_0[entries_4] = v6;
+        EspEvModList.pModTbl_0[entries_4] = obj18;
       ++v13[0x1E].entries_4;
       return 1;
     }
@@ -139275,7 +139338,6 @@ LABEL_19:
     return 1;
   }
 }
-// 42FF: using guessed type int j_cLog::err_1(_DWORD, _DWORD, const char *, ...);
 
 //======================================================================
 // Event::ExePacket_SetPartsSub
@@ -139283,28 +139345,28 @@ LABEL_19:
 // 1.1.0 FO: 0x00223570 | RVA: 0x00224170 | VA: 0x00624170 | code: same
 // called by: Event::ExePacket_SetParts
 //======================================================================
-bool __cdecl Event::ExePacket_SetPartsSub(Event *pEvt, char *pNameMod, char *pNameBin, char *pNameTpl, char *pNameOya)
+bool Event::ExePacket_SetPartsSub(Event *pEvt, char *pNameMod, char *pNameBin, char *pNameTpl, char *pNameOya)
 {
-  cModelData *v6; // esi
-  cModel *v7; // edi
-  cModelInfo *v8; // eax
-  uint32_t v9; // esi
-  int pNoWork; // [esp+4h] [ebp-18h] BYREF
-  DatTbl *p_ModTbl_48; // [esp+8h] [ebp-14h]
-  uint32_t pDat; // [esp+Ch] [ebp-10h] BYREF
-  uint32_t v13; // [esp+10h] [ebp-Ch] BYREF
-  cModelData *pMd; // [esp+14h] [ebp-8h] BYREF
-  uint8_t pEtc; // [esp+1Bh] [ebp-1h] BYREF
+  cModelData *modelData;
+  cModel *model;
+  cModelInfo *modelInfo;
+  uint32_t dat;
+  int pNoWork;
+  DatTbl *p_ModTbl;
+  uint32_t pDat;
+  uint32_t v13;
+  cModelData *pMd;
+  uint8_t pEtc;
 
   if ( !DatTbl::GetDat(&EvtMgr.BinTbl_140, (uint32_t *)&pMd, &pEtc, pNameBin, 0) )
     cLog::err_1(0, 0, "EventMgr::GetBin : non data[%s]", pNameBin);
   if ( !DatTbl::GetDat(&EvtMgr.BinTbl_140, &pDat, &pEtc, pNameTpl, 0) )
     cLog::err_1(0, 0, "EventMgr::GetBin : non data[%s]", pNameTpl);
-  p_ModTbl_48 = &pEvt->ModTbl_48;
+  p_ModTbl = &pEvt->ModTbl_48;
   if ( DatTbl::GetDat(&pEvt->ModTbl_48, &v13, &pEtc, pNameOya, &pNoWork) )
   {
-    v6 = pMd;
-    v7 = (cModel *)v13;
+    modelData = pMd;
+    model = (cModel *)v13;
     if ( !strcmp(pNameMod, "ev0002")
       || !strcmp(pNameMod, "ev0102")
       || !strcmp(pNameMod, "ev0202")
@@ -139313,12 +139375,12 @@ bool __cdecl Event::ExePacket_SetPartsSub(Event *pEvt, char *pNameMod, char *pNa
     {
       cModel::setPartsOffset((cModel *)v13, pMd);
     }
-    v8 = cModInfoMgr::create(&ModInfoMgr, v6, pDat);
-    v9 = (uint32_t)v8;
-    if ( v8 )
+    modelInfo = cModInfoMgr::create(&ModInfoMgr, modelData, pDat);
+    dat = (uint32_t)modelInfo;
+    if ( modelInfo )
     {
-      cModel::addModel(v7, v8);
-      if ( !DatTbl::SetDat(p_ModTbl_48, pNameMod, v9, 3u, 0, 2u, &pNoWork) )
+      cModel::addModel(model, modelInfo);
+      if ( !DatTbl::SetDat(p_ModTbl, pNameMod, dat, 3u, 0, 2u, &pNoWork) )
       {
         cLog::err_nullsubver(0, 0, "Event::SetMod : failed");
         cLog::err_nullsubver(0, 0, "Event::ExePacket_SetParts : failed");
@@ -139338,7 +139400,6 @@ bool __cdecl Event::ExePacket_SetPartsSub(Event *pEvt, char *pNameMod, char *pNa
     return 1;
   }
 }
-// 42FF: using guessed type int j_cLog::err_1(_DWORD, _DWORD, const char *, ...);
 
 //======================================================================
 // Event::ExePacket_SetEff
@@ -139346,14 +139407,14 @@ bool __cdecl Event::ExePacket_SetPartsSub(Event *pEvt, char *pNameMod, char *pNa
 // 1.1.0 FO: 0x00223830 | RVA: 0x00224430 | VA: 0x00624430 | code: same
 // called by: nobody found
 //======================================================================
-bool __cdecl Event::ExePacket_SetEff(Event *pEvt)
+bool Event::ExePacket_SetEff(Event *pEvt)
 {
-  Event *v1; // esi
-  signed int NoWork_14; // eax
+  Event *event;
+  int NoWork2;
 
-  v1 = pEvt;
-  NoWork_14 = pEvt->NoWork_14;
-  if ( NoWork_14 == 0xFFFFFFFF || NoWork_14 >= 2 )
+  event = pEvt;
+  NoWork2 = pEvt->NoWork_14;
+  if ( NoWork2 == 0xFFFFFFFF || NoWork2 >= 2 )
   {
     cLog::err_nullsubver(0, 0, "Event::ExePacket_SetEff : NoWork failed");
     return 1;
@@ -139361,8 +139422,8 @@ bool __cdecl Event::ExePacket_SetEff(Event *pEvt)
   else
   {
     EventMgr::GetBin(&EvtMgr, (uint32_t *)&pEvt, (char *)&pEvt->PPac_3C[1], 0);
-    if ( EspDataLoad((uint32_t)pEvt, v1->NoWork_14 + 0xC8, ESP_DATALOAD_MULTI_OK) )
-      v1->StatusFlag_44 |= EventFlag_EffLoaded;
+    if ( EspDataLoad((uint32_t)pEvt, event->NoWork_14 + 0xC8, ESP_DATALOAD_MULTI_OK) )
+      event->StatusFlag_44 |= EventFlag_EffLoaded;
     else
       cLog::err_nullsubver(0, 0, "Event::ExePacket_SetEff : failed");
     return 1;
@@ -139375,22 +139436,21 @@ bool __cdecl Event::ExePacket_SetEff(Event *pEvt)
 // 1.1.0 FO: 0x002238D0 | RVA: 0x002244D0 | VA: 0x006244D0 | code: same
 // called by: nobody found
 //======================================================================
-bool __cdecl Event::ExePacket_SetMdt(Event *pEvt)
+bool Event::ExePacket_SetMdt(Event *pEvt)
 {
-  Event *v1; // edi
-  char *v2; // esi
-  uint32_t pDat; // [esp+8h] [ebp-4h] BYREF
+  Event *event;
+  char *p_PPac;
+  uint32_t pDat;
 
-  v1 = pEvt;
-  v2 = (char *)&pEvt->PPac_3C[1];
-  if ( !DatTbl::GetDat(&EvtMgr.BinTbl_140, &pDat, (uint8_t *)&pEvt + 3, v2, 0) )
-    cLog::err_1(0, 0, "EventMgr::GetBin : non data[%s]", v2);
+  event = pEvt;
+  p_PPac = (char *)&pEvt->PPac_3C[1];
+  if ( !DatTbl::GetDat(&EvtMgr.BinTbl_140, &pDat, (uint8_t *)&pEvt + 3, p_PPac, 0) )
+    cLog::err_1(0, 0, "EventMgr::GetBin : non data[%s]", p_PPac);
   MesData.m_Data_4[1] = (MdtHeader_mb *)pDat;
   MesData.m_flag_18[1] = 0;
-  v1->StatusFlag_44 |= EventFlag_MdtLoaded;
+  event->StatusFlag_44 |= EventFlag_MdtLoaded;
   return 1;
 }
-// 42FF: using guessed type int j_cLog::err_1(_DWORD, _DWORD, const char *, ...);
 
 //======================================================================
 // Event::ExePacket_Cam
@@ -139398,35 +139458,34 @@ bool __cdecl Event::ExePacket_SetMdt(Event *pEvt)
 // 1.1.0 FO: 0x00223950 | RVA: 0x00224550 | VA: 0x00624550 | code: same
 // called by: nobody found
 //======================================================================
-bool __cdecl Event::ExePacket_Cam(Event *pEvt)
+bool Event::ExePacket_Cam(Event *pEvt)
 {
-  Event *v1; // esi
-  char *v2; // edi
-  float start_frame; // [esp+0h] [ebp-18h]
-  uint32_t pDat; // [esp+10h] [ebp-8h] BYREF
-  int v6; // [esp+14h] [ebp-4h]
+  Event *event;
+  char *p_PPac;
+  float start_frame;
+  uint32_t pDat;
+  int v6;
 
-  v1 = pEvt;
-  v2 = (char *)&pEvt->PPac_3C[1];
+  event = pEvt;
+  p_PPac = (char *)&pEvt->PPac_3C[1];
   v6 = 0;
-  if ( !DatTbl::GetDat(&EvtMgr.BinTbl_140, &pDat, (uint8_t *)&pEvt + 3, v2, 0) )
-    cLog::err_1(0, 0, "EventMgr::GetBin : non data[%s]", v2);
-  if ( (v1->StatusFlag_44 & EventFlag_Unk28) != 0 )
-    v6 = v1->MaxFrame_9C - 1;
+  if ( !DatTbl::GetDat(&EvtMgr.BinTbl_140, &pDat, (uint8_t *)&pEvt + 3, p_PPac, 0) )
+    cLog::err_1(0, 0, "EventMgr::GetBin : non data[%s]", p_PPac);
+  if ( (event->StatusFlag_44 & EventFlag_Unk28) != 0 )
+    v6 = event->MaxFrame_9C - 1;
   start_frame = (float)v6;
   CameraControl::MotionSet(&CamCtrl, pDat, start_frame, 0);
   pPL->be_flag_4 |= 0x200000u;
-  v1->pDatFog_F8 = 0;
-  v1->pDatFocus_FC = 0;
-  Event::MotClear(v1);
-  if ( (v1->StatusFlag_44 & EventFlag_Unk28) == 0 )
+  event->pDatFog_F8 = 0;
+  event->pDatFocus_FC = 0;
+  Event::MotClear(event);
+  if ( (event->StatusFlag_44 & EventFlag_Unk28) == 0 )
   {
     EventCutEffDelete();
-    EventCutEstSet(v1->NoWork_14 + 0xC8, v1->NowCut_A0);
+    EventCutEstSet(event->NoWork_14 + 0xC8, event->NowCut_A0);
   }
   return 1;
 }
-// 42FF: using guessed type int j_cLog::err_1(_DWORD, _DWORD, const char *, ...);
 
 //======================================================================
 // Event::ExePacket_Pos
@@ -139434,75 +139493,75 @@ bool __cdecl Event::ExePacket_Cam(Event *pEvt)
 // 1.1.0 FO: 0x00223A50 | RVA: 0x00224650 | VA: 0x00624650 | code: same
 // called by: nobody found
 //======================================================================
-bool __cdecl Event::ExePacket_Pos(Event *pEvt)
+bool Event::ExePacket_Pos(Event *pEvt)
 {
-  EvpHead *PPac_3C; // esi
-  cEm *PModOya_84; // ebx
-  cObj18 *v4; // edi
-  float *v5; // esi
-  int v6; // [esp+Ch] [ebp-34h] BYREF
-  const char *v7; // [esp+10h] [ebp-30h]
-  int pNoWork; // [esp+14h] [ebp-2Ch] BYREF
-  Event *v9; // [esp+18h] [ebp-28h]
-  cObj18 *pObj; // [esp+1Ch] [ebp-24h] BYREF
-  uint8_t pEtc; // [esp+23h] [ebp-1Dh] BYREF
-  Vec src; // [esp+24h] [ebp-1Ch] BYREF
-  Vec a2; // [esp+30h] [ebp-10h] BYREF
+  EvpHead *PPac;
+  cEm *PModOya;
+  cObj18 *obj18;
+  float *MatCamOya;
+  int v6;
+  const char *v7;
+  int pNoWork;
+  Event *event;
+  cObj18 *pObj;
+  uint8_t pEtc;
+  Vec src;
+  Vec vec2;
 
-  PPac_3C = pEvt->PPac_3C;
-  PModOya_84 = 0;
-  v9 = pEvt;
+  PPac = pEvt->PPac_3C;
+  PModOya = 0;
+  event = pEvt;
   pObj = 0;
-  v7 = (const char *)&PPac_3C[1];
-  if ( strcmp((const char *)&PPac_3C[1], "cam0000")
-    && !DatTbl::GetDat(&v9->ModTbl_48, (uint32_t *)&pObj, &pEtc, (char *)&PPac_3C[1], &pNoWork) )
+  v7 = (const char *)&PPac[1];
+  if ( strcmp((const char *)&PPac[1], "cam0000")
+    && !DatTbl::GetDat(&event->ModTbl_48, (uint32_t *)&pObj, &pEtc, (char *)&PPac[1], &pNoWork) )
   {
-    cLog::err_nullsubver(0, 0, "Event::GetMod : mod failed[%s]", (const char *)&PPac_3C[1]);
+    cLog::err_nullsubver(0, 0, "Event::GetMod : mod failed[%s]", (const char *)&PPac[1]);
     cLog::err_nullsubver(0, 0, "Event::ExePacket_Pos : mod failed");
     return 1;
   }
-  src.x = (float)*(int *)&PPac_3C[2].NoCut_8;
-  src.y = (float)*(int *)&PPac_3C[2].Size_C;
-  src.z = (float)PPac_3C[3].Type_0;
-  a2.x = (double)(int)PPac_3C[3].FlagCommon_4 * 3.141592741012573 / 180.0;
-  a2.y = (double)*(int *)&PPac_3C[3].NoCut_8 * 3.141592741012573 / 180.0;
-  a2.z = 3.141592741012573 * (double)*(int *)&PPac_3C[3].Size_C / 180.0;
-  if ( strcmp((const char *)&PPac_3C[1].Size_C, &NullStr) )
+  src.x = (float)*(int *)&PPac[2].NoCut_8;
+  src.y = (float)*(int *)&PPac[2].Size_C;
+  src.z = (float)PPac[3].Type_0;
+  vec2.x = (double)(int)PPac[3].FlagCommon_4 * 3.141592741012573 / 180.0;
+  vec2.y = (double)*(int *)&PPac[3].NoCut_8 * 3.141592741012573 / 180.0;
+  vec2.z = 3.141592741012573 * (double)*(int *)&PPac[3].Size_C / 180.0;
+  if ( strcmp((const char *)&PPac[1].Size_C, &NullStr) )
   {
-    if ( !strcmp((const char *)&PPac_3C[1].Size_C, "oya0000") )
+    if ( !strcmp((const char *)&PPac[1].Size_C, "oya0000") )
     {
-      if ( !v9->PModOya_84 )
+      if ( !event->PModOya_84 )
       {
 LABEL_7:
         cLog::err_nullsubver(0, 0, "Event::ExePacket_Pos : oya failed");
         return 1;
       }
-      PModOya_84 = (cEm *)v9->PModOya_84;
+      PModOya = (cEm *)event->PModOya_84;
     }
     else
     {
-      if ( !DatTbl::GetDat(&v9->ModTbl_48, (uint32_t *)&pNoWork, &pEtc, (char *)&PPac_3C[1].Size_C, &v6) )
+      if ( !DatTbl::GetDat(&event->ModTbl_48, (uint32_t *)&pNoWork, &pEtc, (char *)&PPac[1].Size_C, &v6) )
       {
-        cLog::err_nullsubver(0, 0, "Event::GetMod : mod failed[%s]", (const char *)&PPac_3C[1].Size_C);
+        cLog::err_nullsubver(0, 0, "Event::GetMod : mod failed[%s]", (const char *)&PPac[1].Size_C);
         goto LABEL_7;
       }
-      PModOya_84 = (cEm *)pNoWork;
+      PModOya = (cEm *)pNoWork;
     }
   }
-  if ( (PPac_3C->FlagCommon_4 & 0x80000000) != 0 )
+  if ( (PPac->FlagCommon_4 & 0x80000000) != 0 )
   {
-    if ( !PModOya_84 )
+    if ( !PModOya )
     {
       OSReport("Event::ExePacket_Pos : oya failed\n");
       return 1;
     }
-    PSMTXMultVec(PModOya_84->mat_C, &src, &src);
-    a2.x = PModOya_84->ang_A0.x + a2.x;
-    a2.y = PModOya_84->ang_A0.y + a2.y;
-    a2.z = PModOya_84->ang_A0.z + a2.z;
+    PSMTXMultVec(PModOya->mat_C, &src, &src);
+    vec2.x = PModOya->ang_A0.x + vec2.x;
+    vec2.y = PModOya->ang_A0.y + vec2.y;
+    vec2.z = PModOya->ang_A0.z + vec2.z;
   }
-  v4 = pObj;
-  if ( (PPac_3C->FlagCommon_4 & 0x40000000) != 0 )
+  obj18 = pObj;
+  if ( (PPac->FlagCommon_4 & 0x40000000) != 0 )
   {
     if ( !pObj )
     {
@@ -139512,24 +139571,24 @@ LABEL_18:
     }
     if ( pObj->kindid_12E == 1 && pObj->id_100 == 0x18 )
     {
-      OyaSetObj18(pObj, PModOya_84, PPac_3C[4].Type_0);
-      v4->LightInfo_164.Flag_51 = 1;
+      OyaSetObj18(pObj, PModOya, PPac[4].Type_0);
+      obj18->LightInfo_164.Flag_51 = 1;
     }
   }
   if ( !strcmp(v7, "cam0000") )
   {
-    v5 = v9->MatCamOya_50[0];
-    RotMatrix(v9->MatCamOya_50, &a2);
-    TransMatrix((float (*)[4])v5, &src);
-    CameraControl::setMotionBaseMatPtr(&CamCtrl, (Mtx *)v5);
+    MatCamOya = event->MatCamOya_50[0];
+    RotMatrix(event->MatCamOya_50, &vec2);
+    TransMatrix((float (*)[4])MatCamOya, &src);
+    CameraControl::setMotionBaseMatPtr(&CamCtrl, (Mtx *)MatCamOya);
     return 1;
   }
   else
   {
-    if ( !v4 )
+    if ( !obj18 )
       goto LABEL_18;
-    cModel::setPos(v4, &src);
-    cModel::setAng(v4, &a2);
+    cModel::setPos(obj18, &src);
+    cModel::setAng(obj18, &vec2);
     return 1;
   }
 }
@@ -139539,62 +139598,63 @@ LABEL_18:
 // FO: 0x00223D00 | RVA: 0x00224900 | VA: 0x00624900 | address: VERIFIED
 // 1.1.0 FO: 0x00223E30 | RVA: 0x00224A30 | VA: 0x00624A30 | code: same
 // called by: nobody found
+// call: bool __usercall Event::ExePacket_Mot@<al>(Event *pEvt)
 //======================================================================
-bool __usercall Event::ExePacket_Mot@<al>(Event *pEvt)
+bool Event::ExePacket_Mot(Event *pEvt)
 {
-  Event *v1; // esi
-  EvpHead *PPac_3C; // ebx
-  EventFlag_mb v3; // eax
-  cModel *v5; // ebx
-  int PEvd_38; // edi
-  char *v7; // esi
-  MOTION_FLAGS_mb v8; // ax
-  float x; // eax
-  float start_seq_frame; // [esp+0h] [ebp-24h]
-  EvpString *v11; // [esp+14h] [ebp-10h]
-  cModel *pEm; // [esp+18h] [ebp-Ch] BYREF
-  uint16_t *pMot; // [esp+1Ch] [ebp-8h] BYREF
-  signed int v14; // [esp+20h] [ebp-4h]
+  Event *event;
+  EvpHead *PPac;
+  EventFlag_mb v3;
+  cModel *model;
+  int PEvd;
+  char *v7;
+  MOTION_FLAGS_mb attr;
+  float x;
+  float start_seq_frame;
+  EvpString *evpString;
+  cModel *pEm;
+  uint16_t *pMot;
+  int v14;
 
-  v1 = pEvt;
-  PPac_3C = pEvt->PPac_3C;
+  event = pEvt;
+  PPac = pEvt->PPac_3C;
   v3 = pEvt->StatusFlag_44 >> 0x1B;
-  v11 = (EvpString *)PPac_3C;
+  evpString = (EvpString *)PPac;
   v14 = 0;
   if ( (v3 & 1) != 0 )                          // EventFlag_Unk27
     v14 = pEvt->MaxFrame_9C - 1;
-  if ( DatTbl::GetDat(&pEvt->ModTbl_48, (uint32_t *)&pEm, (uint8_t *)&pEvt + 3, (char *)&PPac_3C[1], (int *)&pMot) )
+  if ( DatTbl::GetDat(&pEvt->ModTbl_48, (uint32_t *)&pEm, (uint8_t *)&pEvt + 3, (char *)&PPac[1], (int *)&pMot) )
   {
-    if ( !DatTbl::GetDat(&EvtMgr.BinTbl_140, (uint32_t *)&pMot, (uint8_t *)&pEvt + 3, (char *)&PPac_3C[1].Size_C, 0) )
-      cLog::err_1(0, 0, "EventMgr::GetBin : non data[%s]", (const char *)&PPac_3C[1].Size_C);
+    if ( !DatTbl::GetDat(&EvtMgr.BinTbl_140, (uint32_t *)&pMot, (uint8_t *)&pEvt + 3, (char *)&PPac[1].Size_C, 0) )
+      cLog::err_1(0, 0, "EventMgr::GetBin : non data[%s]", (const char *)&PPac[1].Size_C);
     if ( *pMot )
     {
-      v5 = pEm;
+      model = pEm;
       MotionClear(pEm, 1u);
-      PEvd_38 = (int)v1->PEvd_38;
+      PEvd = (int)event->PEvd_38;
       pEm = (cModel *)1;
       v7 = EvpR10B;
       pEvt = 0;
-      while ( !EventStringCmp(v11, PEvd_38, (int)v7) )
+      while ( !EventStringCmp(evpString, PEvd, (int)v7) )
       {
         v7 += 0x10;
         pEvt = (Event *)((char *)pEvt + 0x10);
-        if ( (unsigned int)pEvt >= 0xF0 )
+        if ( (uint32_t)pEvt >= 0xF0 )
         {
-          v8 = (unsigned __int16)pEm;
+          attr = (uint16_t)pEm;
           goto LABEL_13;
         }
       }
-      v8 = 0x4001;
+      attr = 0x4001;
 LABEL_13:
       start_seq_frame = (float)v14;
-      MotionSetCore(v5, &v5->Motion_1D8, pMot, 0, 0, v8, start_seq_frame, 0);
-      if ( !v5->kindid_12E && !v5->id_100 )
-        v5->be_flag_4 |= 0x200000u;
-      ClrShape(v5);
-      if ( v5->kindid_12E == 1 && v5->id_100 == 0x18 )
+      MotionSetCore(model, &model->Motion_1D8, pMot, 0, 0, attr, start_seq_frame, 0);
+      if ( !model->kindid_12E && !model->id_100 )
+        model->be_flag_4 |= 0x200000u;
+      ClrShape(model);
+      if ( model->kindid_12E == 1 && model->id_100 == 0x18 )
       {
-        x = v5[1].world_70.x;
+        x = model[1].world_70.x;
         if ( LODWORD(x) == 1
           || LODWORD(x) == 2
           || LODWORD(x) == 3
@@ -139609,12 +139669,12 @@ LABEL_13:
           || LODWORD(x) == 0x16
           || LODWORD(x) == 0xB )
         {
-          v5->be_flag_4 |= 0x200000u;
+          model->be_flag_4 |= 0x200000u;
         }
-        if ( LODWORD(v5[1].world_70.x) == 3 )
+        if ( LODWORD(model[1].world_70.x) == 3 )
         {
-          if ( LODWORD(v5[1].world_70.z) )
-            *(_DWORD *)(LODWORD(v5[1].world_70.z) + 4) |= 0x200000u;
+          if ( LODWORD(model[1].world_70.z) )
+            *(uint32_t *)(LODWORD(model[1].world_70.z) + 4) |= 0x200000u;
         }
       }
     }
@@ -139622,12 +139682,11 @@ LABEL_13:
   }
   else
   {
-    cLog::err_nullsubver(0, 0, "Event::GetMod : mod failed[%s]", (const char *)&PPac_3C[1]);
+    cLog::err_nullsubver(0, 0, "Event::GetMod : mod failed[%s]", (const char *)&PPac[1]);
     cLog::err_nullsubver(0, 0, "Event::ExePacket_Mot : mod failed");
     return 1;
   }
 }
-// 42FF: using guessed type int j_cLog::err_1(_DWORD, _DWORD, const char *, ...);
 
 //======================================================================
 // Event::ExePacket_Shp
@@ -139635,22 +139694,22 @@ LABEL_13:
 // 1.1.0 FO: 0x00224060 | RVA: 0x00224C60 | VA: 0x00624C60 | code: same
 // called by: nobody found
 //======================================================================
-bool __cdecl Event::ExePacket_Shp(Event *pEvt)
+bool Event::ExePacket_Shp(Event *pEvt)
 {
-  EvpHead *PPac_3C; // ebx
-  uint32_t v2; // esi
-  uint16_t *shape_addr; // [esp+Ch] [ebp-8h] BYREF
-  cModelInfo *pModelInfo; // [esp+10h] [ebp-4h] BYREF
+  EvpHead *PPac;
+  uint32_t shape_frame;
+  uint16_t *shape_addr;
+  cModelInfo *pModelInfo;
 
-  PPac_3C = pEvt->PPac_3C;
-  LOWORD(v2) = 0;
+  PPac = pEvt->PPac_3C;
+  LOWORD(shape_frame) = 0;
   if ( (pEvt->StatusFlag_44 & EventFlag_Unk28) != 0 )
-    v2 = pEvt->MaxFrame_9C - 1;
+    shape_frame = pEvt->MaxFrame_9C - 1;
   if ( DatTbl::GetDat(
          &pEvt->ModTbl_48,
          (uint32_t *)&pModelInfo,
          (uint8_t *)&pEvt + 3,
-         (char *)&PPac_3C[1],
+         (char *)&PPac[1],
          (int *)&shape_addr) )
   {
     if ( HIBYTE(pEvt) == 2 )
@@ -139659,20 +139718,19 @@ bool __cdecl Event::ExePacket_Shp(Event *pEvt)
             &EvtMgr.BinTbl_140,
             (uint32_t *)&shape_addr,
             (uint8_t *)&pEvt + 3,
-            (char *)&PPac_3C[1].Size_C,
+            (char *)&PPac[1].Size_C,
             0) )
-      cLog::err_1(0, 0, "EventMgr::GetBin : non data[%s]", (const char *)&PPac_3C[1].Size_C);
-    ShapeSet(pModelInfo, v2, shape_addr, 2u);
+      cLog::err_1(0, 0, "EventMgr::GetBin : non data[%s]", (const char *)&PPac[1].Size_C);
+    ShapeSet(pModelInfo, shape_frame, shape_addr, 2u);
     return 1;
   }
   else
   {
-    cLog::err_nullsubver(0, 0, "Event::GetMod : mod failed[%s]", (const char *)&PPac_3C[1]);
+    cLog::err_nullsubver(0, 0, "Event::GetMod : mod failed[%s]", (const char *)&PPac[1]);
     cLog::err_nullsubver(0, 0, "Event::ExePacket_Shp : mod failed");
     return 1;
   }
 }
-// 42FF: using guessed type int j_cLog::err_1(_DWORD, _DWORD, const char *, ...);
 
 //======================================================================
 // Event::ExePacket_Esp
@@ -139680,33 +139738,33 @@ bool __cdecl Event::ExePacket_Shp(Event *pEvt)
 // 1.1.0 FO: 0x00224160 | RVA: 0x00224D60 | VA: 0x00624D60 | code: same
 // called by: nobody found
 //======================================================================
-bool __cdecl Event::ExePacket_Esp(Event *pEvt)
+bool Event::ExePacket_Esp(Event *pEvt)
 {
-  EvpHead *PPac_3C; // edi
-  cModel *v2; // esi
-  cModel *PModOya_84; // eax
-  cModel *v5; // eax
-  signed int NoWork_14; // eax
-  int pNoWork; // [esp+Ch] [ebp-28h] BYREF
-  uint32_t pDat; // [esp+10h] [ebp-24h] BYREF
-  uint8_t pEtc; // [esp+17h] [ebp-1Dh] BYREF
-  Vec src; // [esp+18h] [ebp-1Ch] BYREF
-  Vec pAng; // [esp+24h] [ebp-10h] BYREF
+  EvpHead *PPac;
+  cModel *model;
+  cModel *PModOya;
+  cModel *PModOya2;
+  int NoWork2;
+  int pNoWork;
+  uint32_t pDat;
+  uint8_t pEtc;
+  Vec src;
+  Vec pAng;
 
-  PPac_3C = pEvt->PPac_3C;
-  if ( !strcmp((const char *)&PPac_3C[1], &NullStr) )
+  PPac = pEvt->PPac_3C;
+  if ( !strcmp((const char *)&PPac[1], &NullStr) )
   {
-    v2 = 0;
+    model = 0;
   }
   else
   {
-    if ( !DatTbl::GetDat(&pEvt->ModTbl_48, &pDat, &pEtc, (char *)&PPac_3C[1], &pNoWork) )
+    if ( !DatTbl::GetDat(&pEvt->ModTbl_48, &pDat, &pEtc, (char *)&PPac[1], &pNoWork) )
     {
-      cLog::err_nullsubver(0, 0, "Event::GetMod : mod failed[%s]", (const char *)&PPac_3C[1]);
+      cLog::err_nullsubver(0, 0, "Event::GetMod : mod failed[%s]", (const char *)&PPac[1]);
       cLog::err_nullsubver(0, 0, "Event::ExePacket_Esp : mod failed");
       return 1;
     }
-    v2 = (cModel *)pDat;
+    model = (cModel *)pDat;
   }
   src.x = 0.0;
   src.y = 0.0;
@@ -139714,44 +139772,44 @@ bool __cdecl Event::ExePacket_Esp(Event *pEvt)
   pAng.x = 0.0;
   pAng.y = 0.0;
   pAng.z = 0.0;
-  if ( (PPac_3C->FlagCommon_4 & 0x80000000) != 0 )
+  if ( (PPac->FlagCommon_4 & 0x80000000) != 0 )
   {
-    PModOya_84 = pEvt->PModOya_84;
-    if ( !PModOya_84 )
+    PModOya = pEvt->PModOya_84;
+    if ( !PModOya )
     {
       cLog::err_nullsubver(0, 0, "Event::ExePacket_Esp : oya failed");
       return 1;
     }
-    PSMTXMultVec(PModOya_84->mat_C, &src, &src);
-    v5 = pEvt->PModOya_84;
-    pAng.x = v5->ang_A0.x + pAng.x;
-    pAng.y = v5->ang_A0.y + pAng.y;
-    pAng.z = v5->ang_A0.z + pAng.z;
+    PSMTXMultVec(PModOya->mat_C, &src, &src);
+    PModOya2 = pEvt->PModOya_84;
+    pAng.x = PModOya2->ang_A0.x + pAng.x;
+    pAng.y = PModOya2->ang_A0.y + pAng.y;
+    pAng.z = PModOya2->ang_A0.z + pAng.z;
   }
-  if ( !*(_DWORD *)&PPac_3C[1].Size_C )
-    EstSet_0(v2, 0xFFFFFFFF, &src, &pAng, 1u, PPac_3C[2].Type_0, ESP_CORE_FLAG_NO_SUSPEND, 0, 0, 0);
-  if ( *(_DWORD *)&PPac_3C[1].Size_C == 5 )
+  if ( !*(uint32_t *)&PPac[1].Size_C )
+    EstSet_0(model, 0xFFFFFFFF, &src, &pAng, 1u, PPac[2].Type_0, ESP_CORE_FLAG_NO_SUSPEND, 0, 0, 0);
+  if ( *(uint32_t *)&PPac[1].Size_C == 5 )
   {
-    NoWork_14 = pEvt->NoWork_14;
-    if ( NoWork_14 == 0xFFFFFFFF || NoWork_14 >= 2 )
+    NoWork2 = pEvt->NoWork_14;
+    if ( NoWork2 == 0xFFFFFFFF || NoWork2 >= 2 )
     {
       cLog::err_nullsubver(0, 0, "Event::ExePacket_SetEff : NoWork failed");
       return 1;
     }
     EstSet_0(
-      v2,
+      model,
       0xFFFFFFFF,
       &src,
       &pAng,
-      NoWork_14 + 0xC8,
-      PPac_3C[2].Type_0,
+      NoWork2 + 0xC8,
+      PPac[2].Type_0,
       ESP_CORE_FLAG_NO_SUSPEND,
-      NoWork_14 + 0x37,
+      NoWork2 + 0x37,
       0,
       0);
   }
-  if ( *(_DWORD *)&PPac_3C[1].Size_C == 6 )
-    EstSet_0(v2, 0xFFFFFFFF, &src, &pAng, 0x58u, PPac_3C[2].Type_0, ESP_CORE_FLAG_NO_SUSPEND, 0, 0, 0);
+  if ( *(uint32_t *)&PPac[1].Size_C == 6 )
+    EstSet_0(model, 0xFFFFFFFF, &src, &pAng, 0x58u, PPac[2].Type_0, ESP_CORE_FLAG_NO_SUSPEND, 0, 0, 0);
   return 1;
 }
 
@@ -139761,19 +139819,18 @@ bool __cdecl Event::ExePacket_Esp(Event *pEvt)
 // 1.1.0 FO: 0x002243E0 | RVA: 0x00224FE0 | VA: 0x00624FE0 | code: same
 // called by: nobody found
 //======================================================================
-bool __cdecl Event::ExePacket_Lit(Event *pEvt)
+bool Event::ExePacket_Lit(Event *pEvt)
 {
-  char *v1; // esi
-  uint32_t pLitRoom; // [esp+4h] [ebp-4h] BYREF
+  char *p_PPac;
+  uint32_t pLitRoom;
 
-  v1 = (char *)&pEvt->PPac_3C[1];
-  if ( !DatTbl::GetDat(&EvtMgr.BinTbl_140, &pLitRoom, (uint8_t *)&pEvt + 3, v1, 0) )
-    cLog::err_1(0, 0, "EventMgr::GetBin : non data[%s]", v1);
+  p_PPac = (char *)&pEvt->PPac_3C[1];
+  if ( !DatTbl::GetDat(&EvtMgr.BinTbl_140, &pLitRoom, (uint8_t *)&pEvt + 3, p_PPac, 0) )
+    cLog::err_1(0, 0, "EventMgr::GetBin : non data[%s]", p_PPac);
   cLightMgr::roomLitSet(&LightMgr, pLitRoom);
   cLightMgr::update(&LightMgr, 0, 0xFF);
   return 1;
 }
-// 42FF: using guessed type int j_cLog::err_1(_DWORD, _DWORD, const char *, ...);
 
 //======================================================================
 // Event::ExePacket_Fog
@@ -139781,20 +139838,19 @@ bool __cdecl Event::ExePacket_Lit(Event *pEvt)
 // 1.1.0 FO: 0x00224460 | RVA: 0x00225060 | VA: 0x00625060 | code: same
 // called by: nobody found
 //======================================================================
-bool __cdecl Event::ExePacket_Fog(Event *pEvt)
+bool Event::ExePacket_Fog(Event *pEvt)
 {
-  Event *v1; // edi
-  char *v2; // esi
-  uint32_t pDat; // [esp+8h] [ebp-4h] BYREF
+  Event *event;
+  char *p_PPac;
+  uint32_t pDat;
 
-  v1 = pEvt;
-  v2 = (char *)&pEvt->PPac_3C[1];
-  if ( !DatTbl::GetDat(&EvtMgr.BinTbl_140, &pDat, (uint8_t *)&pEvt + 3, v2, 0) )
-    cLog::err_1(0, 0, "EventMgr::GetBin : non data[%s]", v2);
-  v1->pDatFog_F8 = pDat;
+  event = pEvt;
+  p_PPac = (char *)&pEvt->PPac_3C[1];
+  if ( !DatTbl::GetDat(&EvtMgr.BinTbl_140, &pDat, (uint8_t *)&pEvt + 3, p_PPac, 0) )
+    cLog::err_1(0, 0, "EventMgr::GetBin : non data[%s]", p_PPac);
+  event->pDatFog_F8 = pDat;
   return 1;
 }
-// 42FF: using guessed type int j_cLog::err_1(_DWORD, _DWORD, const char *, ...);
 
 //======================================================================
 // Event::ExePacket_Focus
@@ -139802,20 +139858,19 @@ bool __cdecl Event::ExePacket_Fog(Event *pEvt)
 // 1.1.0 FO: 0x002244E0 | RVA: 0x002250E0 | VA: 0x006250E0 | code: same
 // called by: nobody found
 //======================================================================
-bool __cdecl Event::ExePacket_Focus(Event *pEvt)
+bool Event::ExePacket_Focus(Event *pEvt)
 {
-  Event *v1; // edi
-  char *v2; // esi
-  uint32_t pDat; // [esp+8h] [ebp-4h] BYREF
+  Event *event;
+  char *p_PPac;
+  uint32_t pDat;
 
-  v1 = pEvt;
-  v2 = (char *)&pEvt->PPac_3C[1];
-  if ( !DatTbl::GetDat(&EvtMgr.BinTbl_140, &pDat, (uint8_t *)&pEvt + 3, v2, 0) )
-    cLog::err_1(0, 0, "EventMgr::GetBin : non data[%s]", v2);
-  v1->pDatFocus_FC = pDat;
+  event = pEvt;
+  p_PPac = (char *)&pEvt->PPac_3C[1];
+  if ( !DatTbl::GetDat(&EvtMgr.BinTbl_140, &pDat, (uint8_t *)&pEvt + 3, p_PPac, 0) )
+    cLog::err_1(0, 0, "EventMgr::GetBin : non data[%s]", p_PPac);
+  event->pDatFocus_FC = pDat;
   return 1;
 }
-// 42FF: using guessed type int j_cLog::err_1(_DWORD, _DWORD, const char *, ...);
 
 //======================================================================
 // Event::ExePacket_Str
@@ -139823,55 +139878,55 @@ bool __cdecl Event::ExePacket_Focus(Event *pEvt)
 // 1.1.0 FO: 0x00224560 | RVA: 0x00225160 | VA: 0x00625160 | code: same
 // called by: nobody found
 //======================================================================
-bool __cdecl Event::ExePacket_Str(Event *pEvt)
+bool Event::ExePacket_Str(Event *pEvt)
 {
-  EvpHead *PPac_3C; // esi
-  char *Name_18; // eax
-  char v3; // cl
-  int Type_0; // ebx
-  int FlagCommon_4; // esi
-  int v7; // [esp-Ch] [ebp-44h]
-  int v8; // [esp-8h] [ebp-40h]
-  float s_time; // [esp+0h] [ebp-38h]
-  EvpHead *v10; // [esp+10h] [ebp-28h]
-  char v11[32]; // [esp+14h] [ebp-24h] BYREF
+  EvpHead *PPac;
+  char *Name;
+  char v3;
+  int Type;
+  int FlagCommon;
+  int Type2;
+  int FlagCommon2;
+  float s_time;
+  EvpHead *evpHead;
+  char pName[32];
 
-  PPac_3C = pEvt->PPac_3C;
-  Name_18 = pEvt->Name_18;
-  v10 = PPac_3C;
+  PPac = pEvt->PPac_3C;
+  Name = pEvt->Name_18;
+  evpHead = PPac;
   do
   {
-    v3 = *Name_18;
-    Name_18[v11 - pEvt->Name_18] = *Name_18;
-    ++Name_18;
+    v3 = *Name;
+    Name[pName - pEvt->Name_18] = *Name;
+    ++Name;
   }
   while ( v3 );
-  Type_0 = PPac_3C[1].Type_0;
-  FlagCommon_4 = PPac_3C[1].FlagCommon_4;
+  Type = PPac[1].Type_0;
+  FlagCommon = PPac[1].FlagCommon_4;
   if ( MovDemoCancelGet() != 1 )
   {
     if ( pEvt->ChangeNoStr_108 )
     {
-      FlagCommon_4 = pEvt->ChangeNoStr_108;
+      FlagCommon = pEvt->ChangeNoStr_108;
       pEvt->ChangeNoStr_108 = 0;
     }
-    if ( !Type_0 )
+    if ( !Type )
     {
       s_time = 0.0;
-      v8 = FlagCommon_4;
-      v7 = 0;
+      FlagCommon2 = FlagCommon;
+      Type2 = 0;
 LABEL_11:
-      EventMgr::EvtSndStrPlay(&EvtMgr, v11, v7, v8, EvtTsfNone, s_time);
+      EventMgr::EvtSndStrPlay(&EvtMgr, pName, Type2, FlagCommon2, EvtTsfNone, s_time);
       return 1;
     }
     s_time = 0.0;
-    if ( (v10->FlagCommon_4 & 0x20000000) != 0 )
+    if ( (evpHead->FlagCommon_4 & 0x20000000) != 0 )
     {
-      v8 = FlagCommon_4;
-      v7 = Type_0;
+      FlagCommon2 = FlagCommon;
+      Type2 = Type;
       goto LABEL_11;
     }
-    EventMgr::EvtSndStrPlay(&EvtMgr, v11, Type_0, FlagCommon_4, EvtTsfTask, s_time);
+    EventMgr::EvtSndStrPlay(&EvtMgr, pName, Type, FlagCommon, EvtTsfTask, s_time);
   }
   return 1;
 }
@@ -139881,46 +139936,47 @@ LABEL_11:
 // FO: 0x00224500 | RVA: 0x00225100 | VA: 0x00625100 | address: VERIFIED
 // 1.1.0 FO: 0x00224630 | RVA: 0x00225230 | VA: 0x00625230 | code: same
 // called by: Event::ChkCutZero, Event::ExeBeginEvt, Event::ExeEndEvt, Event::RunEvtCancel
+// call: __thiscall
 //======================================================================
-bool __thiscall Event::ExeFunc(Event *this, EvtFuncType FuncType, uint32_t param)
+bool Event::ExeFunc(Event *this, EvtFuncType FuncType, uint32_t param)
 {
-  EventFlag_mb StatusFlag_44; // eax
-  EvdHead *PEvd_38; // esi
-  char *RoomNo_20; // eax
-  char v7; // cl
-  char *EventNo_28; // eax
-  char v9; // cl
-  unsigned int v10; // eax
-  uint8_t *p_pEtc; // edi
-  unsigned int v13; // eax
-  uint8_t *v14; // edi
-  char *v16; // eax
-  bool result; // al
-  uint8_t pEtc; // [esp+7h] [ebp-45h] BYREF
-  char pName[48]; // [esp+8h] [ebp-44h] BYREF
-  char v21[8]; // [esp+38h] [ebp-14h] BYREF
-  char v22[4]; // [esp+40h] [ebp-Ch] BYREF
-  uint32_t flag; // [esp+44h] [ebp-8h] BYREF
+  EventFlag_mb StatusFlag;
+  EvdHead *PEvd;
+  char *RoomNo;
+  char v7;
+  char *EventNo;
+  char v9;
+  uint32_t v10;
+  uint8_t *p_pEtc;
+  uint32_t v13;
+  uint8_t *v14;
+  char *v16;
+  bool result;
+  uint8_t pEtc;
+  char pName[48];
+  char v21[8];
+  char v22[4];
+  uint32_t flag;
 
-  StatusFlag_44 = this->StatusFlag_44;
-  if ( (StatusFlag_44 & EventFlag_Unk18) != 0 || FuncType == EvtFuncTypeCut && (StatusFlag_44 & EventFlag_Unk28) != 0 )
+  StatusFlag = this->StatusFlag_44;
+  if ( (StatusFlag & EventFlag_Unk18) != 0 || FuncType == EvtFuncTypeCut && (StatusFlag & EventFlag_Unk28) != 0 )
     return 1;
-  PEvd_38 = this->PEvd_38;
-  RoomNo_20 = PEvd_38->Info_0.RoomNo_20;
+  PEvd = this->PEvd_38;
+  RoomNo = PEvd->Info_0.RoomNo_20;
   this->FuncType_F0 = FuncType;
   do
   {
-    v7 = *RoomNo_20;
-    RoomNo_20[v22 - PEvd_38->Info_0.RoomNo_20] = *RoomNo_20;
-    ++RoomNo_20;
+    v7 = *RoomNo;
+    RoomNo[v22 - PEvd->Info_0.RoomNo_20] = *RoomNo;
+    ++RoomNo;
   }
   while ( v7 );
-  EventNo_28 = PEvd_38->Info_0.EventNo_28;
+  EventNo = PEvd->Info_0.EventNo_28;
   do
   {
-    v9 = *EventNo_28;
-    EventNo_28[v21 - PEvd_38->Info_0.EventNo_28] = *EventNo_28;
-    ++EventNo_28;
+    v9 = *EventNo;
+    EventNo[v21 - PEvd->Info_0.EventNo_28] = *EventNo;
+    ++EventNo;
   }
   while ( v9 );
   strcpy(pName, "evt_");
@@ -139957,13 +140013,14 @@ bool __thiscall Event::ExeFunc(Event *this, EvtFuncType FuncType, uint32_t param
 // FO: 0x002246D0 | RVA: 0x002252D0 | VA: 0x006252D0 | address: VERIFIED
 // 1.1.0 FO: 0x00224800 | RVA: 0x00225400 | VA: 0x00625400 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall Event::ChkCutZero(Event *this)
+void Event::ChkCutZero(Event *this)
 {
-  EvpHead *PPacOld_40; // eax
+  EvpHead *PPacOld;
 
-  PPacOld_40 = this->PPacOld_40;
-  if ( PPacOld_40 && PPacOld_40->NoCut_8 < 0 && !this->PPac_3C->NoCut_8 )
+  PPacOld = this->PPacOld_40;
+  if ( PPacOld && PPacOld->NoCut_8 < 0 && !this->PPac_3C->NoCut_8 )
     Event::ExeFunc(this, EvtFuncTypeCut, 0);
 }
 
@@ -139972,15 +140029,16 @@ void __thiscall Event::ChkCutZero(Event *this)
 // FO: 0x00224700 | RVA: 0x00225300 | VA: 0x00625300 | address: VERIFIED
 // 1.1.0 FO: 0x00224830 | RVA: 0x00225430 | VA: 0x00625430 | code: same
 // called by: Event::CalMaxTotalFrame, Event::CalNextFrame, Event::init
+// call: __thiscall
 //======================================================================
-bool __thiscall Event::CalMaxFrame(Event *this, int *pFrame, int noCut)
+bool Event::CalMaxFrame(Event *this, int *pFrame, int noCut)
 {
-  int *v3; // esi
-  int *v5; // eax
-  int v6; // ecx
-  int v7; // edx
+  int *pFrame2;
+  int *v5;
+  int v6;
+  int v7;
 
-  v3 = pFrame;
+  pFrame2 = pFrame;
   if ( !pFrame )
     return 0;
   *pFrame = 0;
@@ -139990,7 +140048,7 @@ bool __thiscall Event::CalMaxFrame(Event *this, int *pFrame, int noCut)
   if ( *v5 == 0x1B )
   {
 LABEL_12:
-    *v3 = 0;
+    *pFrame2 = 0;
     return 1;
   }
   while ( 1 )
@@ -140005,7 +140063,7 @@ LABEL_12:
       if ( noCut == v7 )
       {
         EventMgr::GetBin(&EvtMgr, (uint32_t *)&pFrame, (char *)v5 + 0x10, 0);
-        *v3 = *(unsigned __int16 *)pFrame + 1;
+        *pFrame2 = *(uint16_t *)pFrame + 1;
         return 1;
       }
       goto LABEL_10;
@@ -140013,7 +140071,7 @@ LABEL_12:
     if ( v6 == 8 )
       break;
 LABEL_11:
-    v5 = (int *)((char *)v5 + *((__int16 *)v5 + 6));
+    v5 = (int *)((char *)v5 + *((int16_t *)v5 + 6));
     v6 = *v5;
     if ( *v5 == 0x1B )
       goto LABEL_12;
@@ -140024,7 +140082,7 @@ LABEL_10:
     ++v7;
     goto LABEL_11;
   }
-  *v3 = v5[4];
+  *pFrame2 = v5[4];
   return 1;
 }
 
@@ -140033,16 +140091,17 @@ LABEL_10:
 // FO: 0x002247E0 | RVA: 0x002253E0 | VA: 0x006253E0 | address: VERIFIED
 // 1.1.0 FO: 0x00224910 | RVA: 0x00225510 | VA: 0x00625510 | code: same
 // called by: Event::init
+// call: __thiscall
 //======================================================================
-bool __thiscall Event::CalMaxTotalFrame(Event *this, int *pCutNum, int *pFrame)
+bool Event::CalMaxTotalFrame(Event *this, int *pCutNum, int *pFrame)
 {
-  int v3; // esi
-  int v5; // ebx
-  int v6; // edi
-  int pCutNuma; // [esp+8h] [ebp-8h] BYREF
-  int pFramea; // [esp+Ch] [ebp-4h] BYREF
+  int noCut;
+  int pCutNuma2;
+  int v6;
+  int pCutNuma;
+  int pFramea;
 
-  v3 = 0;
+  noCut = 0;
   if ( !pCutNum || !pFrame )
     return 0;
   *pCutNum = 0;
@@ -140052,22 +140111,22 @@ bool __thiscall Event::CalMaxTotalFrame(Event *this, int *pCutNum, int *pFrame)
     cLog::err_nullsubver(0, 0, "Event::CalMaxTotalFrame : CalMaxCut failed");
     return 0;
   }
-  v5 = pCutNuma;
+  pCutNuma2 = pCutNuma;
   v6 = 0;
   pFramea = 0;
   if ( pCutNuma <= 0 )
   {
 LABEL_9:
-    *pCutNum = v5;
+    *pCutNum = pCutNuma2;
     *pFrame = v6;
     return 1;
   }
   else
   {
-    while ( Event::CalMaxFrame(this, &pFramea, v3) )
+    while ( Event::CalMaxFrame(this, &pFramea, noCut) )
     {
       v6 += pFramea;
-      if ( ++v3 >= v5 )
+      if ( ++noCut >= pCutNuma2 )
         goto LABEL_9;
     }
     cLog::err_nullsubver(0, 0, "Event::CalMaxTotalFrame : CalMaxFrame failed");
@@ -140080,8 +140139,9 @@ LABEL_9:
 // FO: 0x002248B0 | RVA: 0x002254B0 | VA: 0x006254B0 | address: VERIFIED
 // 1.1.0 FO: 0x002249E0 | RVA: 0x002255E0 | VA: 0x006255E0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-bool __thiscall EventMgr::end(EventMgr *this)
+bool EventMgr::end(EventMgr *this)
 {
   if ( !this->EvdTbl_138.entries_4 )
     goto LABEL_6;
@@ -140117,8 +140177,9 @@ LABEL_6:
 // FO: 0x002249C0 | RVA: 0x002255C0 | VA: 0x006255C0 | address: VERIFIED
 // 1.1.0 FO: 0x00224AF0 | RVA: 0x002256F0 | VA: 0x006256F0 | code: same
 // called by: EventMgr::EvtReadAram, EventMgr::EvtReadExec, EventMgr::EvtReadExecFadeCnt, EventMgr::EvtReadExec_BlackOut, EventMgr::EvtReadMram
+// call: __thiscall
 //======================================================================
-bool __thiscall EventMgr::EvtReadSub(
+bool EventMgr::EvtReadSub(
         EventMgr *this,
         char *pNameEvt,
         EvtReadLoadType loadType,
@@ -140127,18 +140188,18 @@ bool __thiscall EventMgr::EvtReadSub(
         EvtReadBlockType blockType,
         uint32_t memSize)
 {
-  char *v8; // eax
-  char *v10; // ebx
-  cDataUnit *v11; // esi
-  uint32_t v12; // ebx
-  uint32_t v13; // eax
-  uint32_t *v14; // eax
-  MODULE_DAT *v15; // ebx
-  uint32_t m_size_24; // eax
-  uint32_t *Search; // eax
-  int v18; // [esp+Ch] [ebp-Ch]
-  uint32_t pDat; // [esp+10h] [ebp-8h] BYREF
-  uint32_t pWkNo; // [esp+14h] [ebp-4h] BYREF
+  char *strstrRet;
+  char *nameChangeRet;
+  cDataUnit *dataUnit;
+  uint32_t pWkNo2;
+  uint32_t malloc_size;
+  uint32_t *emReadSearchRet;
+  MODULE_DAT *moduleDat;
+  uint32_t size2;
+  uint32_t *Search;
+  int v18;
+  uint32_t pDat;
+  uint32_t pWkNo;
 
   pDat = 0;
   pWkNo = 0;
@@ -140147,107 +140208,107 @@ bool __thiscall EventMgr::EvtReadSub(
     *pPtr = 0;
   if ( EventMgr::GetRead(this, &pDat, &pWkNo, pNameEvt) )
   {
-    v11 = (cDataUnit *)pDat;
+    dataUnit = (cDataUnit *)pDat;
   }
   else
   {
-    v8 = strstr(pNameEvt, "evd/");
-    if ( !v8 )
+    strstrRet = strstr(pNameEvt, "evd/");
+    if ( !strstrRet )
     {
       cLog::err_nullsubver(0, 0, "EventMgr::EvtRead : Name failed [%s]", pNameEvt);
       return 0;
     }
-    v10 = EventMgr::NameChange(this, v8);
-    v11 = cDataCtrl::setData(&DC, v10);
-    if ( !v11 )
+    nameChangeRet = EventMgr::NameChange(this, strstrRet);
+    dataUnit = cDataCtrl::setData(&DC, nameChangeRet);
+    if ( !dataUnit )
     {
-      cLog::err_nullsubver(0, 0, "EventMgr::EvtRead : DC.setData failed [%s]", v10);
+      cLog::err_nullsubver(0, 0, "EventMgr::EvtRead : DC.setData failed [%s]", nameChangeRet);
       return 0;
     }
-    if ( !EventMgr::SetRead(this, pNameEvt, &pWkNo, (uint32_t)v11) )
+    if ( !EventMgr::SetRead(this, pNameEvt, &pWkNo, (uint32_t)dataUnit) )
     {
       cLog::err_nullsubver(0, 0, "EventMgr::EvtRead : SetRead failed");
       return 0;
     }
     v18 = 1;
   }
-  v12 = pWkNo;
+  pWkNo2 = pWkNo;
   if ( pWkNo < 8 )
   {
-    *(_WORD *)&this->ReadWkTbl_4C[pWkNo].EmId_0 = emId;
+    *(uint16_t *)&this->ReadWkTbl_4C[pWkNo].EmId_0 = emId;
     if ( loadType )
     {
       if ( emId )
       {
-        m_size_24 = v11->m_size_24;
-        if ( memSize > m_size_24 )
-          m_size_24 = memSize;
-        Search = EmReadSearch(emId, 0, m_size_24);
+        size2 = dataUnit->m_size_24;
+        if ( memSize > size2 )
+          size2 = memSize;
+        Search = EmReadSearch(emId, 0, size2);
         if ( pPtr )
           *pPtr = (uint32_t)Search;
       }
       if ( blockType == EvtReadNoBlock )
       {
-        cDataUnit::setCommand(v11, CMND_ARAM_LOAD, 0, 0);
+        cDataUnit::setCommand(dataUnit, CMND_ARAM_LOAD, 0, 0);
         return 1;
       }
-      cDataUnit::setCommand(v11, CMND_ARAM_LOAD, 0, 1u);
+      cDataUnit::setCommand(dataUnit, CMND_ARAM_LOAD, 0, 1u);
     }
     else if ( emId )
     {
       if ( v18 == 1 )
       {
-        v13 = v11->m_size_24;
-        if ( memSize > v13 )
-          v13 = memSize;
-        v14 = EmReadSearch(emId, 0, v13);
+        malloc_size = dataUnit->m_size_24;
+        if ( memSize > malloc_size )
+          malloc_size = memSize;
+        emReadSearchRet = EmReadSearch(emId, 0, malloc_size);
         if ( pPtr )
-          *pPtr = (uint32_t)v14;
-        cDataUnit::setCommand(v11, CMND_ARAM_LOAD, 0, 1u);
+          *pPtr = (uint32_t)emReadSearchRet;
+        cDataUnit::setCommand(dataUnit, CMND_ARAM_LOAD, 0, 1u);
       }
-      if ( !cDataUnit::waitLoadOk(v11) )
+      if ( !cDataUnit::waitLoadOk(dataUnit) )
         goto LABEL_25;
       EspEmDataSwapPush(emId);
-      v15 = SearchEmModule(emId);
-      if ( !v15 )
+      moduleDat = SearchEmModule(emId);
+      if ( !moduleDat )
       {
         EventMgr::DelRead(this, pNameEvt);
         cLog::err_nullsubver(0, 0, "EventMgr::EvtRead : no id SearchEmModule [%x]", emId);
         return 0;
       }
-      if ( v11->m_size_24 > v15->DataSize_8C )
+      if ( dataUnit->m_size_24 > moduleDat->DataSize_8C )
       {
         EventMgr::DelRead(this, pNameEvt);
         cLog::err_nullsubver(
           0,
           0,
           "EventMgr::EvtRead : event size too large!![%d]>[%d]",
-          v11->m_size_24,
-          v15->DataSize_8C);
+          dataUnit->m_size_24,
+          moduleDat->DataSize_8C);
         return 0;
       }
-      MemorySwap(v15->pData_84, v11->m_addr_10, v11->m_size_24);
+      MemorySwap(moduleDat->pData_84, dataUnit->m_addr_10, dataUnit->m_size_24);
       this->ReadWkTbl_4C[pWkNo].SwapFlag_1 = 1;
       if ( pPtr )
       {
-        *pPtr = (uint32_t)v15->pData_84;
+        *pPtr = (uint32_t)moduleDat->pData_84;
         return 1;
       }
     }
     else
     {
-      cDataUnit::setCommand(v11, CMND_MRAM_LOAD, 0, 1u);
-      if ( !cDataUnit::waitUseOk(v11) )
+      cDataUnit::setCommand(dataUnit, CMND_MRAM_LOAD, 0, 1u);
+      if ( !cDataUnit::waitUseOk(dataUnit) )
       {
 LABEL_25:
-        cDataUnit::setCommand(v11, CMND_CLEAR_DATA, 0, 0);
+        cDataUnit::setCommand(dataUnit, CMND_CLEAR_DATA, 0, 0);
         EventMgr::DelRead(this, pNameEvt);
-        cLog::err_nullsubver(0, 0, "readEvent() : out of memory (0x%x)[%s]", v11->m_size_24, pNameEvt);
+        cLog::err_nullsubver(0, 0, "readEvent() : out of memory (0x%x)[%s]", dataUnit->m_size_24, pNameEvt);
         return 0;
       }
       if ( pPtr )
       {
-        *pPtr = (uint32_t)v11->m_addr_10;
+        *pPtr = (uint32_t)dataUnit->m_addr_10;
         return 1;
       }
     }
@@ -140255,7 +140316,7 @@ LABEL_25:
   }
   if ( !DatTbl::DelDat(&this->ReadTbl_150, pNameEvt) )
     cLog::err_nullsubver(0, 0, "EventMgr::DelRead : failed");
-  cLog::err_nullsubver(0, 0, "EventMgr::EvtRead : WkNo failed [%d]", v12);
+  cLog::err_nullsubver(0, 0, "EventMgr::EvtRead : WkNo failed [%d]", pWkNo2);
   return 0;
 }
 
@@ -140264,8 +140325,9 @@ LABEL_25:
 // FO: 0x00224DB0 | RVA: 0x002259B0 | VA: 0x006259B0 | address: VERIFIED
 // 1.1.0 FO: 0x00224EE0 | RVA: 0x00225AE0 | VA: 0x00625AE0 | code: same
 // called by: EventMgr::EvtReadExecEx, wrap_EventMgr_EvtReadSubEx_227370
+// call: __thiscall
 //======================================================================
-bool __thiscall EventMgr::EvtReadSubEx(
+bool EventMgr::EvtReadSubEx(
         EventMgr *this,
         char *pNameEvt,
         int loadType,
@@ -140274,150 +140336,150 @@ bool __thiscall EventMgr::EvtReadSubEx(
         EvtReadBlockType blockType,
         uint32_t memSize)
 {
-  char *v8; // ebx
-  char *v9; // eax
-  char *v11; // ebx
-  cDataUnit *v12; // esi
-  uint32_t v13; // eax
-  uint32_t *v14; // eax
-  MODULE_DAT *v15; // ebx
-  size_t v16; // eax
-  uint32_t *v17; // eax
-  void *TempDataBuff; // ebx
-  uint32_t *v19; // eax
-  uint32_t m_size_24; // eax
-  uint32_t *Search; // eax
-  int v22; // [esp+Ch] [ebp-Ch]
-  uint32_t pDat; // [esp+10h] [ebp-8h] BYREF
-  uint32_t pWkNo; // [esp+14h] [ebp-4h] BYREF
+  char *pNameEvt2;
+  char *strstrRet;
+  char *nameChangeRet;
+  cDataUnit *dataUnit;
+  uint32_t malloc_size;
+  uint32_t *emReadSearchRet;
+  MODULE_DAT *moduleDat;
+  size_t size;
+  uint32_t *pPtr2;
+  void *TempDataBuff;
+  uint32_t *pPtr3;
+  uint32_t size2;
+  uint32_t *Search;
+  int v22;
+  uint32_t pDat;
+  uint32_t pWkNo;
 
   pDat = 0;
   pWkNo = 0;
   v22 = 0;
   if ( pPtr )
     *pPtr = 0;
-  v8 = pNameEvt;
+  pNameEvt2 = pNameEvt;
   if ( EventMgr::GetRead(this, &pDat, &pWkNo, pNameEvt) )
   {
-    v12 = (cDataUnit *)pDat;
+    dataUnit = (cDataUnit *)pDat;
   }
   else
   {
-    v9 = strstr(pNameEvt, "evd/");
-    if ( !v9 )
+    strstrRet = strstr(pNameEvt, "evd/");
+    if ( !strstrRet )
     {
       cLog::err_nullsubver(0, 0, "EventMgr::EvtRead : Name failed [%s]", pNameEvt);
       return 0;
     }
-    v11 = EventMgr::NameChange(this, v9);
-    v12 = cDataCtrl::setData(&DC, v11);
-    if ( !v12 )
+    nameChangeRet = EventMgr::NameChange(this, strstrRet);
+    dataUnit = cDataCtrl::setData(&DC, nameChangeRet);
+    if ( !dataUnit )
     {
-      cLog::err_nullsubver(0, 0, "EventMgr::EvtRead : DC.setData failed [%s]", v11);
+      cLog::err_nullsubver(0, 0, "EventMgr::EvtRead : DC.setData failed [%s]", nameChangeRet);
       return 0;
     }
-    if ( !EventMgr::SetRead(this, pNameEvt, &pWkNo, (uint32_t)v12) )
+    if ( !EventMgr::SetRead(this, pNameEvt, &pWkNo, (uint32_t)dataUnit) )
     {
       cLog::err_nullsubver(0, 0, "EventMgr::EvtRead : SetRead failed");
       return 0;
     }
-    v8 = pNameEvt;
+    pNameEvt2 = pNameEvt;
     v22 = 1;
   }
   if ( pWkNo < 8 )
   {
-    *(_WORD *)&this->ReadWkTbl_4C[pWkNo].EmId_0 = (unsigned __int8)emId;
+    *(uint16_t *)&this->ReadWkTbl_4C[pWkNo].EmId_0 = (uint8_t)emId;
     if ( loadType )
     {
-      if ( (_BYTE)emId )
+      if ( (uint8_t)emId )
       {
-        m_size_24 = v12->m_size_24;
-        if ( memSize > m_size_24 )
-          m_size_24 = memSize;
-        Search = EmReadSearch(emId, 0, m_size_24);
+        size2 = dataUnit->m_size_24;
+        if ( memSize > size2 )
+          size2 = memSize;
+        Search = EmReadSearch(emId, 0, size2);
         if ( pPtr )
           *pPtr = (uint32_t)Search;
       }
       if ( blockType == EvtReadNoBlock )
       {
-        cDataUnit::setCommand(v12, CMND_ARAM_LOAD, 0, 0);
+        cDataUnit::setCommand(dataUnit, CMND_ARAM_LOAD, 0, 0);
         return 1;
       }
-      cDataUnit::setCommand(v12, CMND_ARAM_LOAD, 0, 1u);
+      cDataUnit::setCommand(dataUnit, CMND_ARAM_LOAD, 0, 1u);
     }
-    else if ( (_BYTE)emId )
+    else if ( (uint8_t)emId )
     {
       if ( v22 == 1 )
       {
-        v13 = v12->m_size_24;
-        if ( memSize > v13 )
-          v13 = memSize;
-        v14 = EmReadSearch(emId, 0, v13);
+        malloc_size = dataUnit->m_size_24;
+        if ( memSize > malloc_size )
+          malloc_size = memSize;
+        emReadSearchRet = EmReadSearch(emId, 0, malloc_size);
         if ( pPtr )
-          *pPtr = (uint32_t)v14;
-        cDataUnit::setCommand(v12, CMND_ARAM_LOAD, 0, 1u);
+          *pPtr = (uint32_t)emReadSearchRet;
+        cDataUnit::setCommand(dataUnit, CMND_ARAM_LOAD, 0, 1u);
       }
-      if ( !cDataUnit::waitLoadOk(v12) )
+      if ( !cDataUnit::waitLoadOk(dataUnit) )
         goto LABEL_25;
       EspEmDataSwapPush(emId);
-      v15 = SearchEmModule(emId);
-      if ( !v15 )
+      moduleDat = SearchEmModule(emId);
+      if ( !moduleDat )
       {
         EventMgr::DelRead(this, pNameEvt);
-        cLog::err_nullsubver(0, 0, "EventMgr::EvtRead : no id SearchEmModule [%x]", (unsigned __int8)emId);
+        cLog::err_nullsubver(0, 0, "EventMgr::EvtRead : no id SearchEmModule [%x]", (uint8_t)emId);
         return 0;
       }
-      v16 = v12->m_size_24;
-      if ( v16 > v15->DataSize_8C || g_EventForceEventExFlag )
+      size = dataUnit->m_size_24;
+      if ( size > moduleDat->DataSize_8C || g_EventForceEventExFlag )
       {
-        TempDataBuff = __EventGetTempDataBuffEx(v16, (uint8_t *)&emId + 3);
+        TempDataBuff = __EventGetTempDataBuffEx(size, (uint8_t *)&emId + 3);
         if ( !TempDataBuff )
         {
-          OSReport(asc_71BF48, HIBYTE(emId), v12->m_size_24);
+          OSReport(asc_71BF48, HIBYTE(emId), dataUnit->m_size_24);
           EventMgr::DelRead(this, pNameEvt);
           return 0;
         }
-        memcpy(TempDataBuff, v12->m_addr_10, v12->m_size_24);
-        v19 = pPtr;
+        memcpy(TempDataBuff, dataUnit->m_addr_10, dataUnit->m_size_24);
+        pPtr3 = pPtr;
         this->ReadWkTbl_4C[pWkNo].SwapFlag_1 = 0xFF - HIBYTE(emId);
-        if ( v19 )
+        if ( pPtr3 )
         {
-          *v19 = (uint32_t)TempDataBuff;
+          *pPtr3 = (uint32_t)TempDataBuff;
           return 1;
         }
       }
       else
       {
-        MemorySwap(v15->pData_84, v12->m_addr_10, v16);
-        v17 = pPtr;
+        MemorySwap(moduleDat->pData_84, dataUnit->m_addr_10, size);
+        pPtr2 = pPtr;
         this->ReadWkTbl_4C[pWkNo].SwapFlag_1 = 1;
-        if ( v17 )
+        if ( pPtr2 )
         {
-          *v17 = (uint32_t)v15->pData_84;
+          *pPtr2 = (uint32_t)moduleDat->pData_84;
           return 1;
         }
       }
     }
     else
     {
-      cDataUnit::setCommand(v12, CMND_MRAM_LOAD, 0, 1u);
-      if ( !cDataUnit::waitUseOk(v12) )
+      cDataUnit::setCommand(dataUnit, CMND_MRAM_LOAD, 0, 1u);
+      if ( !cDataUnit::waitUseOk(dataUnit) )
       {
 LABEL_25:
-        cDataUnit::setCommand(v12, CMND_CLEAR_DATA, 0, 0);
+        cDataUnit::setCommand(dataUnit, CMND_CLEAR_DATA, 0, 0);
         EventMgr::DelRead(this, pNameEvt);
-        cLog::err_nullsubver(0, 0, "readEvent() : out of memory (0x%x)[%s]", v12->m_size_24, pNameEvt);
+        cLog::err_nullsubver(0, 0, "readEvent() : out of memory (0x%x)[%s]", dataUnit->m_size_24, pNameEvt);
         return 0;
       }
       if ( pPtr )
       {
-        *pPtr = (uint32_t)v12->m_addr_10;
+        *pPtr = (uint32_t)dataUnit->m_addr_10;
         return 1;
       }
     }
     return 1;
   }
-  if ( !DatTbl::DelDat(&this->ReadTbl_150, v8) )
+  if ( !DatTbl::DelDat(&this->ReadTbl_150, pNameEvt2) )
     cLog::err_nullsubver(0, 0, "EventMgr::DelRead : failed");
   cLog::err_nullsubver(0, 0, "EventMgr::EvtRead : WkNo failed [%d]", pWkNo);
   return 0;
@@ -140428,39 +140490,40 @@ LABEL_25:
 // FO: 0x00225200 | RVA: 0x00225E00 | VA: 0x00625E00 | address: VERIFIED
 // 1.1.0 FO: 0x00225330 | RVA: 0x00225F30 | VA: 0x00625F30 | code: same
 // called by: EventMgr::EvtReadExec, EventMgr::EvtReadExecEx, EventMgr::EvtReadExecFadeCnt, EventMgr::EvtReadExec_BlackOut, Evt_R228S00_Func, Evt_R228S01_Func, Evt_R320S00_Func, MovieBrowserExec_Movie (+2 more)
+// call: __thiscall
 //======================================================================
-bool __thiscall EventMgr::EvtFree(EventMgr *this, char *pNameEvt)
+bool EventMgr::EvtFree(EventMgr *this, char *pNameEvt)
 {
-  char *v3; // eax
-  char v4; // bl
-  char v5; // cl
-  unsigned __int8 v6; // bl
-  unsigned __int8 v7; // cl
-  char v8; // dl
-  unsigned __int8 v9; // dl
-  unsigned __int8 v10; // cl
-  char v11; // dl
-  unsigned __int8 v12; // dl
-  bool v13; // zf
-  char v14; // al
-  int v15; // esi
-  void *v17; // esi
-  cDataUnit *v18; // ebx
-  signed __int8 SwapFlag_1; // al
-  uint8_t v20; // di
-  MODULE_DAT *v21; // eax
-  uint8_t v22; // [esp-Ch] [ebp-28h]
-  uint32_t pDat; // [esp+10h] [ebp-Ch] BYREF
-  void *id; // [esp+14h] [ebp-8h] BYREF
-  unsigned __int8 v26; // [esp+1Ah] [ebp-2h]
-  unsigned __int8 v27; // [esp+1Bh] [ebp-1h]
+  char *strstrRet;
+  char v4;
+  char v5;
+  uint8_t v6;
+  uint8_t v7;
+  char v8;
+  uint8_t v9;
+  uint8_t v10;
+  char v11;
+  uint8_t v12;
+  bool flag;
+  char v14;
+  int v15;
+  void *id2;
+  cDataUnit *dataUnit;
+  int8_t SwapFlag;
+  uint8_t em_id;
+  MODULE_DAT *moduleDat;
+  uint8_t em_id2;
+  uint32_t pDat;
+  void *id;
+  uint8_t v26;
+  uint8_t v27;
 
   pDat = 0;
   id = 0;
-  v3 = strstr(pNameEvt, "evd/");
-  v4 = v3[5];
-  v26 = v3[6] - 0x30;
-  v5 = v3[7];
+  strstrRet = strstr(pNameEvt, "evd/");
+  v4 = strstrRet[5];
+  v26 = strstrRet[6] - 0x30;
+  v5 = strstrRet[7];
   v6 = v4 - 0x30;
   if ( v5 > 0x39 )
   {
@@ -140473,7 +140536,7 @@ bool __thiscall EventMgr::EvtFree(EventMgr *this, char *pNameEvt)
   {
     v7 = v5 - 0x30;
   }
-  v8 = v3[9];
+  v8 = strstrRet[9];
   v27 = v7;
   if ( v8 > 0x39 )
   {
@@ -140487,7 +140550,7 @@ bool __thiscall EventMgr::EvtFree(EventMgr *this, char *pNameEvt)
     v9 = v8 - 0x30;
   }
   v10 = v9;
-  v11 = v3[0xA];
+  v11 = strstrRet[0xA];
   if ( v11 > 0x39 )
   {
     if ( v11 > 0x46 )
@@ -140499,9 +140562,9 @@ bool __thiscall EventMgr::EvtFree(EventMgr *this, char *pNameEvt)
   {
     v12 = v11 - 0x30;
   }
-  v13 = v3[0xB] == 0x63;
-  v14 = v3[4];
-  v15 = v13 + 0x10 * (v12 + 0x10 * (v10 + 0x10 * (v27 + 0x10 * (v26 + 0x10 * v6))));
+  flag = strstrRet[0xB] == 0x63;
+  v14 = strstrRet[4];
+  v15 = flag + 0x10 * (v12 + 0x10 * (v10 + 0x10 * (v27 + 0x10 * (v26 + 0x10 * v6))));
   if ( v14 == 0x72 || v14 == 0x73 )
   {
     GXCommandQueue_EnqueueCmd(v15 | 0xD000000);
@@ -140518,48 +140581,47 @@ bool __thiscall EventMgr::EvtFree(EventMgr *this, char *pNameEvt)
   }
   if ( !DatTbl::DelDat(&this->ReadTbl_150, pNameEvt) )
     cLog::err_nullsubver(0, 0, "EventMgr::DelRead : failed");
-  v17 = id;
-  if ( (unsigned int)id >= 8 )
+  id2 = id;
+  if ( (uint32_t)id >= 8 )
   {
     cLog::err_nullsubver(0, 0, "EventMgr::EvtFree : WkNo failed [%d]", id);
     return 0;
   }
-  v18 = (cDataUnit *)pDat;
-  LOBYTE(id) = this->ReadWkTbl_4C[(_DWORD)id].EmId_0;
+  dataUnit = (cDataUnit *)pDat;
+  LOBYTE(id) = this->ReadWkTbl_4C[(uint32_t)id].EmId_0;
   if ( pDat )
   {
     if ( !cDataUnit::waitLoadOk((cDataUnit *)pDat) )
-      cLog::err_nullsubver(0, 0, "EvtFree() : out of memory (0x%x)[%s]", v18->m_size_24, pNameEvt);
-    if ( (_BYTE)id )
+      cLog::err_nullsubver(0, 0, "EvtFree() : out of memory (0x%x)[%s]", dataUnit->m_size_24, pNameEvt);
+    if ( (uint8_t)id )
     {
-      SwapFlag_1 = this->ReadWkTbl_4C[(_DWORD)v17].SwapFlag_1;
-      if ( SwapFlag_1 == 1 )
+      SwapFlag = this->ReadWkTbl_4C[(uint32_t)id2].SwapFlag_1;
+      if ( SwapFlag == 1 )
       {
-        v20 = (unsigned __int8)id;
-        v21 = SearchEmModule((uint8_t)id);
-        if ( !v21 )
+        em_id = (uint8_t)id;
+        moduleDat = SearchEmModule((uint8_t)id);
+        if ( !moduleDat )
         {
           OSReport(aEventmgrEvtfre_1);
           return 0;
         }
-        MemorySwap(v21->pData_84, v18->m_addr_10, v18->m_size_24);
-        this->ReadWkTbl_4C[(_DWORD)v17].SwapFlag_1 = 0;
-        EspEmDataSwapPop(v20);
+        MemorySwap(moduleDat->pData_84, dataUnit->m_addr_10, dataUnit->m_size_24);
+        this->ReadWkTbl_4C[(uint32_t)id2].SwapFlag_1 = 0;
+        EspEmDataSwapPop(em_id);
       }
-      else if ( SwapFlag_1 < 0 )
+      else if ( SwapFlag < 0 )
       {
-        __EventReleaseTempDataBuff(g_EventTempDataBlocks[-SwapFlag_1 - 1]);
+        __EventReleaseTempDataBuff(g_EventTempDataBlocks[-SwapFlag - 1]);
         OSReport("<<<<<<<<<<<<<<<<EvtFree<<<<<<<<<<<<<\n");
-        v22 = (unsigned __int8)id;
-        this->ReadWkTbl_4C[(_DWORD)v17].SwapFlag_1 = 0;
-        EspEmDataSwapPop(v22);
+        em_id2 = (uint8_t)id;
+        this->ReadWkTbl_4C[(uint32_t)id2].SwapFlag_1 = 0;
+        EspEmDataSwapPop(em_id2);
       }
     }
-    cDataUnit::setCommand(v18, CMND_CLEAR_DATA, 0, 0);
+    cDataUnit::setCommand(dataUnit, CMND_CLEAR_DATA, 0, 0);
   }
   return 1;
 }
-// 42FF: using guessed type int j_cLog::err_1(_DWORD, _DWORD, const char *, ...);
 
 //======================================================================
 // DatTbl::DatTbl_dtor
@@ -140567,8 +140629,9 @@ bool __thiscall EventMgr::EvtFree(EventMgr *this, char *pNameEvt)
 // 1.1.0 FO: 0x00225620 | RVA: 0x00226220 | VA: 0x00626220 | code: same
 // GameCube name: DatTbl::~DatTbl
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall DatTbl::DatTbl_dtor(DatTbl *this)
+void DatTbl::DatTbl_dtor(DatTbl *this)
 {
   if ( this->entries_4 )
   {
@@ -140583,46 +140646,47 @@ void __thiscall DatTbl::DatTbl_dtor(DatTbl *this)
 // FO: 0x00225520 | RVA: 0x00226120 | VA: 0x00626120 | address: VERIFIED
 // 1.1.0 FO: 0x00225650 | RVA: 0x00226250 | VA: 0x00626250 | code: same
 // called by: EventMgr::SetEvt_0
+// call: __thiscall
 //======================================================================
-Event *__thiscall cManager_Event_::create(cManager_Event_ *this, uint32_t id)
+Event *cManager_Event_::create(cManager_Event_ *this, uint32_t id)
 {
-  uint32_t v3; // eax
-  uint32_t itemSize_C; // ecx
-  Event *itemPtr_4; // edi
-  Event *unk_14; // eax
+  uint32_t v3;
+  uint32_t itemSize;
+  Event *itemPtr;
+  Event *unk;
 
   v3 = 0;
   if ( !this->numItems_8 )
     return 0;
-  itemSize_C = this->itemSize_C;
-  itemPtr_4 = this->itemPtr_4;
-  while ( (itemPtr_4->be_flag_4 & 0x601) != 0 )
+  itemSize = this->itemSize_C;
+  itemPtr = this->itemPtr_4;
+  while ( (itemPtr->be_flag_4 & 0x601) != 0 )
   {
     ++v3;
-    itemPtr_4 = (Event *)((char *)itemPtr_4 + itemSize_C);
+    itemPtr = (Event *)((char *)itemPtr + itemSize);
     if ( v3 >= this->numItems_8 )
       return 0;
   }
-  this->memClear(this, itemPtr_4, this->itemSize_C);
-  if ( !this->construct(this, itemPtr_4, id) )
+  this->memClear(this, itemPtr, this->itemSize_C);
+  if ( !this->construct(this, itemPtr, id) )
     return 0;
-  unk_14 = this->unk_14;
-  if ( unk_14 )
+  unk = this->unk_14;
+  if ( unk )
   {
-    while ( unk_14 != itemPtr_4 )
+    while ( unk != itemPtr )
     {
-      unk_14 = (Event *)unk_14->pNext_8;
-      if ( !unk_14 )
+      unk = (Event *)unk->pNext_8;
+      if ( !unk )
         goto LABEL_10;
     }
   }
   else
   {
 LABEL_10:
-    itemPtr_4->pNext_8 = this->unk_14;
-    this->unk_14 = itemPtr_4;
+    itemPtr->pNext_8 = this->unk_14;
+    this->unk_14 = itemPtr;
   }
-  return itemPtr_4;
+  return itemPtr;
 }
 
 //======================================================================
@@ -140630,8 +140694,9 @@ LABEL_10:
 // FO: 0x002255C0 | RVA: 0x002261C0 | VA: 0x006261C0 | address: VERIFIED
 // 1.1.0 FO: 0x002256F0 | RVA: 0x002262F0 | VA: 0x006262F0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cManager_Event_::destroy(cManager_Event_ *this, Event *pT)
+void cManager_Event_::destroy(cManager_Event_ *this, Event *pT)
 {
   if ( pT )
   {
@@ -140660,8 +140725,9 @@ void __thiscall cManager_Event_::destroy(cManager_Event_ *this, Event *pT)
 // FO: 0x00225640 | RVA: 0x00226240 | VA: 0x00626240 | address: VERIFIED
 // 1.1.0 FO: 0x00225770 | RVA: 0x00226370 | VA: 0x00626370 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-Event *__thiscall Event::Event(Event *this, uint32_t id)
+Event *Event::Event(Event *this, uint32_t id)
 {
   this->be_flag_4 = UNIT_BE_FLAG_ALIVE;
   this->__vftable = &Event::`vftable';
@@ -140680,8 +140746,9 @@ Event *__thiscall Event::Event(Event *this, uint32_t id)
 // 1.1.0 FO: 0x002257C0 | RVA: 0x002263C0 | VA: 0x006263C0 | code: same
 // GameCube name: Event::~Event
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall Event::Event_dtor_0(Event *this)
+void Event::Event_dtor_0(Event *this)
 {
   this->__vftable = &Event::`vftable';
   this->Id_10 = 0;
@@ -140700,31 +140767,32 @@ void __thiscall Event::Event_dtor_0(Event *this)
 // FO: 0x002256F0 | RVA: 0x002262F0 | VA: 0x006262F0 | address: VERIFIED
 // 1.1.0 FO: 0x00225820 | RVA: 0x00226420 | VA: 0x00626420 | code: same
 // called by: EventMgr::SetEvt_0
+// call: __thiscall
 //======================================================================
-bool __thiscall Event::init(Event *this, char *pName, EvdHead *addr)
+bool Event::init(Event *this, char *pName, EvdHead *addr)
 {
-  EvdHead *v3; // eax
-  DatTblEntry *v5; // eax
-  void ***p_PFuncTbl_8C; // edi
-  char *v8; // eax
-  char v9; // cl
-  uint32_t pDat; // [esp+8h] [ebp-4h] BYREF
+  EvdHead *evdHead;
+  DatTblEntry *datTblEntry;
+  void ***p_PFuncTbl;
+  char *pName2;
+  char v9;
+  uint32_t pDat;
 
-  v3 = addr;
+  evdHead = addr;
   this->PEvd_38 = addr;
-  this->PPac_3C = (EvpHead *)&v3->Info_0.NameFile_0[v3->OffsetPac_40];
+  this->PPac_3C = (EvpHead *)&evdHead->Info_0.NameFile_0[evdHead->OffsetPac_40];
   this->ModTbl_48.count_0 = 0x60;
-  v5 = (DatTblEntry *)mem_alloc(0x1680u, 0, 0, 1, 0xDu);
-  this->ModTbl_48.entries_4 = v5;
-  if ( v5 )
+  datTblEntry = (DatTblEntry *)mem_alloc(0x1680u, 0, 0, 1, 0xDu);
+  this->ModTbl_48.entries_4 = datTblEntry;
+  if ( datTblEntry )
   {
-    bzero(v5, 0x3C * this->ModTbl_48.count_0);
+    bzero(datTblEntry, 0x3C * this->ModTbl_48.count_0);
     memset(&EspEvModList, 0, sizeof(EspEvModList));
-    *(_DWORD *)&this->EndRNo0_C = 0;
+    *(uint32_t *)&this->EndRNo0_C = 0;
     this->PPacOld_40 = 0;
     this->PModOya_84 = 0;
     this->NowTotalFrame_90 = 0.0;
-    p_PFuncTbl_8C = &this->PFuncTbl_8C;
+    p_PFuncTbl = &this->PFuncTbl_8C;
     this->NowFrame_98 = 0.0;
     this->NowCut_A0 = 0;
     this->PPl_80 = 0;
@@ -140741,16 +140809,16 @@ bool __thiscall Event::init(Event *this, char *pName, EvdHead *addr)
     this->NowStr_C0[1] = 0xFFFFFFFF;
     if ( this != (Event *)0xFFFFFF74 )
     {
-      *p_PFuncTbl_8C = 0;
+      *p_PFuncTbl = 0;
       if ( DatTbl::GetDat(&EvtMgr.FuncTbl_148, &pDat, (uint8_t *)&addr + 3, pName, 0) )
-        *p_PFuncTbl_8C = (void **)pDat;
+        *p_PFuncTbl = (void **)pDat;
     }
-    v8 = pName;
+    pName2 = pName;
     do
     {
-      v9 = *v8;
-      v8[(char *)this - pName + 0x18] = *v8;
-      ++v8;
+      v9 = *pName2;
+      pName2[(char *)this - pName + 0x18] = *pName2;
+      ++pName2;
     }
     while ( v9 );
     if ( Event::CalMaxTotalFrame(this, &this->MaxCut_A4, (int *)&this->MaxTotalFrame_94)
@@ -140778,55 +140846,55 @@ bool __thiscall Event::init(Event *this, char *pName, EvdHead *addr)
 // 1.1.0 FO: 0x00225A10 | RVA: 0x00226610 | VA: 0x00626610 | code: same
 // called by: nobody found
 //======================================================================
-bool __cdecl Event::ExePacket_SetParts(Event *pEvt)
+bool Event::ExePacket_SetParts(Event *pEvt)
 {
-  EvpHead *PPac_3C; // edi
-  uint8_t plCostume_4FC9; // al
-  char *v3; // esi
+  EvpHead *PPac;
+  uint8_t plCostume;
+  char *pNameMod;
 
-  PPac_3C = pEvt->PPac_3C;
+  PPac = pEvt->PPac_3C;
   if ( pG->subCostume_4FCB != 1 )
   {
-    plCostume_4FC9 = pG->plCostume_4FC9;
-    if ( plCostume_4FC9 && (plCostume_4FC9 <= 2u || plCostume_4FC9 == 4) )
+    plCostume = pG->plCostume_4FC9;
+    if ( plCostume && (plCostume <= 2u || plCostume == 4) )
     {
-      v3 = (char *)&PPac_3C[1];
-      if ( !strcmp((const char *)&PPac_3C[1], "ev000e") || !strcmp((const char *)&PPac_3C[1], "ev001e") )
+      pNameMod = (char *)&PPac[1];
+      if ( !strcmp((const char *)&PPac[1], "ev000e") || !strcmp((const char *)&PPac[1], "ev001e") )
         return Event::ExePacket_SetPartsSub(
                  pEvt,
-                 v3,
+                 pNameMod,
                  "em/pl00/pl000e.bin",
                  "em/pl00/pl000a.tpl",
-                 (char *)&PPac_3C[1].Size_C);
+                 (char *)&PPac[1].Size_C);
     }
     return Event::ExePacket_SetPartsSub(
              pEvt,
-             (char *)&PPac_3C[1],
-             (char *)&PPac_3C[2].NoCut_8,
-             (char *)&PPac_3C[5].NoCut_8,
-             (char *)&PPac_3C[1].Size_C);
+             (char *)&PPac[1],
+             (char *)&PPac[2].NoCut_8,
+             (char *)&PPac[5].NoCut_8,
+             (char *)&PPac[1].Size_C);
   }
-  v3 = (char *)&PPac_3C[1];
-  if ( !strcmp((const char *)&PPac_3C[1], "ev000e") )
+  pNameMod = (char *)&PPac[1];
+  if ( !strcmp((const char *)&PPac[1], "ev000e") )
     return Event::ExePacket_SetPartsSub(
              pEvt,
-             v3,
+             pNameMod,
              "em/pl00/pl000e.bin",
              "em/pl00/pl000a.tpl",
-             (char *)&PPac_3C[1].Size_C);
-  if ( strcmp((const char *)&PPac_3C[1], "ev0104") && strcmp((const char *)&PPac_3C[1], "ev0105") )
+             (char *)&PPac[1].Size_C);
+  if ( strcmp((const char *)&PPac[1], "ev0104") && strcmp((const char *)&PPac[1], "ev0105") )
     return Event::ExePacket_SetPartsSub(
              pEvt,
-             (char *)&PPac_3C[1],
-             (char *)&PPac_3C[2].NoCut_8,
-             (char *)&PPac_3C[5].NoCut_8,
-             (char *)&PPac_3C[1].Size_C);
+             (char *)&PPac[1],
+             (char *)&PPac[2].NoCut_8,
+             (char *)&PPac[5].NoCut_8,
+             (char *)&PPac[1].Size_C);
   return Event::ExePacket_SetPartsSub(
            pEvt,
-           v3,
-           (char *)&PPac_3C[2].NoCut_8,
+           pNameMod,
+           (char *)&PPac[2].NoCut_8,
            "event/model/ev0100/ev0100.tpl",
-           (char *)&PPac_3C[1].Size_C);
+           (char *)&PPac[1].Size_C);
 }
 
 //======================================================================
@@ -140834,12 +140902,13 @@ bool __cdecl Event::ExePacket_SetParts(Event *pEvt)
 // FO: 0x00225AD0 | RVA: 0x002266D0 | VA: 0x006266D0 | address: VERIFIED
 // 1.1.0 FO: 0x00225C00 | RVA: 0x00226800 | VA: 0x00626800 | code: same
 // called by: EventMgr::Run
+// call: __thiscall
 //======================================================================
-void __thiscall Event::ExeBeginEvt(Event *this, Event *pEvt, uint32_t FlagCommon)
+void Event::ExeBeginEvt(Event *this, Event *pEvt, uint32_t FlagCommon)
 {
-  _DWORD *v4; // esi
-  char *v5; // eax
-  int i; // esi
+  uint32_t *v4;
+  char *dat;
+  int i;
 
   SceEventStart((pEvt->StatusFlag_44 & 0x80) != 0);
   pG->Flags_STATUS_2_5024[0] |= STA_EVENT_SYSYTEM;
@@ -140857,11 +140926,11 @@ void __thiscall Event::ExeBeginEvt(Event *this, Event *pEvt, uint32_t FlagCommon
   {
     if ( pG->plCostume_4FC9 == 4 )
     {
-      v4 = (_DWORD *)PL00_ADDR;
+      v4 = (uint32_t *)PL00_ADDR;
       if ( !DatTbl::SetDat(
               &EvtMgr.BinTbl_140,
               "em/pl00/pl000a.bin",
-              PL00_ADDR + *(_DWORD *)(PL00_ADDR + 0x10),
+              PL00_ADDR + *(uint32_t *)(PL00_ADDR + 0x10),
               7u,
               0,
               2u,
@@ -140875,7 +140944,7 @@ void __thiscall Event::ExeBeginEvt(Event *this, Event *pEvt, uint32_t FlagCommon
         cLog::err_nullsubver(0, 0, "EventMgr::SetBin : failed");
       if ( !DatTbl::SetDat(&EvtMgr.BinTbl_140, "em/pl00/pl000e.bin", (uint32_t)v4 + v4[0xA], 7u, 0, 2u, 0) )
         cLog::err_nullsubver(0, 0, "EventMgr::SetBin : failed");
-      v5 = (char *)v4 + v4[0x10];
+      dat = (char *)v4 + v4[0x10];
     }
     else
     {
@@ -140924,9 +140993,9 @@ void __thiscall Event::ExeBeginEvt(Event *this, Event *pEvt, uint32_t FlagCommon
               2u,
               0) )
         cLog::err_nullsubver(0, 0, "EventMgr::SetBin : failed");
-      v5 = (char *)pG->pOption_50 + pG->pOption_50[0x10];
+      dat = (char *)pG->pOption_50 + pG->pOption_50[0x10];
     }
-    if ( !DatTbl::SetDat(&EvtMgr.BinTbl_140, "em/pl00/pl000l.bin", (uint32_t)v5, 7u, 0, 2u, 0) )
+    if ( !DatTbl::SetDat(&EvtMgr.BinTbl_140, "em/pl00/pl000l.bin", (uint32_t)dat, 7u, 0, 2u, 0) )
       cLog::err_nullsubver(0, 0, "EventMgr::SetBin : failed");
     if ( !DatTbl::SetDat(
             &EvtMgr.BinTbl_140,
@@ -140960,85 +141029,86 @@ void __thiscall Event::ExeBeginEvt(Event *this, Event *pEvt, uint32_t FlagCommon
 // FO: 0x00225FB0 | RVA: 0x00226BB0 | VA: 0x00626BB0 | address: VERIFIED
 // 1.1.0 FO: 0x002260E0 | RVA: 0x00226CE0 | VA: 0x00626CE0 | code: same
 // called by: EventMgr::DelEvt
+// call: __thiscall
 //======================================================================
-void __thiscall Event::ExeEndEvt(Event *this, Event *pEvt, uint32_t FlagCommon)
+void Event::ExeEndEvt(Event *this, Event *pEvt, uint32_t FlagCommon)
 {
-  cPlayer *v3; // ecx
-  cModel *PPl_80; // eax
-  DatTbl *p_ModTbl_48; // esi
-  int v6; // edi
-  cObj18 *v7; // esi
-  signed int NoWork_14; // eax
-  int i; // esi
-  int count_0; // [esp+Ch] [ebp-28h]
-  cObj18 *pObj; // [esp+10h] [ebp-24h] BYREF
-  uint8_t pEtc; // [esp+17h] [ebp-1Dh] BYREF
-  Vec vAng; // [esp+18h] [ebp-1Ch] BYREF
-  Vec vPos; // [esp+24h] [ebp-10h] BYREF
+  cPlayer *player;
+  cModel *PPl;
+  DatTbl *p_ModTbl;
+  int noWork;
+  cObj18 *obj18;
+  int NoWork;
+  int i;
+  int count;
+  cObj18 *pObj;
+  uint8_t pEtc;
+  Vec vAng;
+  Vec vPos;
 
   pEtc = 0;
   while ( (pG->Flags_STATUS_0_501C[0] & STA_MOVIE2_ON) != 0 )
     TaskSleep(1u);
   if ( (pEvt->StatusFlag_44 & EventFlag_Unk12) == 0 )
   {
-    v3 = pPL;
+    player = pPL;
     vPos = pPL->pos_94;
     vAng.x = pPL->ang_A0.x;
     vAng.y = pPL->ang_A0.y;
-    PPl_80 = pEvt->PPl_80;
+    PPl = pEvt->PPl_80;
     vAng.z = pPL->ang_A0.z;
-    if ( PPl_80 )
+    if ( PPl )
     {
-      EventMgr::GetZeroPartsWorldPos(&EvtMgr, PPl_80, &vPos, &vAng);
+      EventMgr::GetZeroPartsWorldPos(&EvtMgr, PPl, &vPos, &vAng);
       pEvt->PPl_80 = 0;
-      v3 = pPL;
+      player = pPL;
     }
-    cModel::zeroPartsPosInit(v3, &vPos, &vAng);
+    cModel::zeroPartsPosInit(player, &vPos, &vAng);
   }
   if ( (pEvt->StatusFlag_44 & EventFlag_Unk7) == 0 )
     SubCharCtrl(SCC_BEHIND, 0);
-  p_ModTbl_48 = &pEvt->ModTbl_48;
-  v6 = 0;
-  count_0 = pEvt->ModTbl_48.count_0;
-  if ( count_0 > 0 )
+  p_ModTbl = &pEvt->ModTbl_48;
+  noWork = 0;
+  count = pEvt->ModTbl_48.count_0;
+  if ( count > 0 )
   {
     do
     {
-      if ( DatTbl::GetDatWkNo(p_ModTbl_48, (uint32_t *)&pObj, &pEtc, v6) )
+      if ( DatTbl::GetDatWkNo(p_ModTbl, (uint32_t *)&pObj, &pEtc, noWork) )
       {
         switch ( pEtc )
         {
-          case 0u:
+          case 0:
             if ( (FlagCommon & 0x10000000) != 0 )
               cPlayer::endEvent0(pPL, 1u);
             else
               cPlayer::endEvent0(pPL, 0);
             break;
-          case 2u:
-            v7 = pObj;
+          case 2:
+            obj18 = pObj;
             OyaSetObj18(pObj, 0, 0);
-            DelObj18(v7);
-            cObjMgr::destroy(&ObjMgr, v7);
+            DelObj18(obj18);
+            cObjMgr::destroy(&ObjMgr, obj18);
             break;
-          case 3u:
+          case 3:
             cObjMgr::destroy(&ObjMgr, pObj);
             break;
-          case 5u:
+          case 5:
             MotionClear(pObj, 0);
             break;
           default:
             break;
         }
-        p_ModTbl_48 = &pEvt->ModTbl_48;
-        DatTbl::DelDatWkNo(&pEvt->ModTbl_48, v6);
+        p_ModTbl = &pEvt->ModTbl_48;
+        DatTbl::DelDatWkNo(&pEvt->ModTbl_48, noWork);
       }
-      ++v6;
+      ++noWork;
     }
-    while ( v6 < count_0 );
+    while ( noWork < count );
   }
-  NoWork_14 = pEvt->NoWork_14;
-  if ( NoWork_14 != 0xFFFFFFFF && NoWork_14 < 2 && (pEvt->StatusFlag_44 & EventFlag_EffLoaded) != 0 )
-    EspDataRelease(NoWork_14 + 0xC8, 1, 1);
+  NoWork = pEvt->NoWork_14;
+  if ( NoWork != 0xFFFFFFFF && NoWork < 2 && (pEvt->StatusFlag_44 & EventFlag_EffLoaded) != 0 )
+    EspDataRelease(NoWork + 0xC8, 1, 1);
   EventAllEffDelete();
   if ( !cLightMgr::roomLitCheck(&LightMgr) )
   {
@@ -141076,19 +141146,20 @@ void __thiscall Event::ExeEndEvt(Event *this, Event *pEvt, uint32_t FlagCommon)
 // FO: 0x00226380 | RVA: 0x00226F80 | VA: 0x00626F80 | address: VERIFIED
 // 1.1.0 FO: 0x002264B0 | RVA: 0x002270B0 | VA: 0x006270B0 | code: same
 // called by: Event::Run
+// call: __thiscall
 //======================================================================
-void __thiscall Event::CalNextFrame(Event *this)
+void Event::CalNextFrame(Event *this)
 {
-  signed int MaxFrame_9C; // eax
-  float v2; // [esp+0h] [ebp-4h]
+  int MaxFrame;
+  float MaxFrame2;
 
   if ( this->ChangeNowCut_10C )
   {
-    MaxFrame_9C = this->MaxFrame_9C;
-    v2 = (float)MaxFrame_9C;
-    this->NowFrame_98 = v2;
-    if ( MaxFrame_9C > 1 )
-      this->NowFrame_98 = v2 + 1.0 - pG->deltaTime_70;
+    MaxFrame = this->MaxFrame_9C;
+    MaxFrame2 = (float)MaxFrame;
+    this->NowFrame_98 = MaxFrame2;
+    if ( MaxFrame > 1 )
+      this->NowFrame_98 = MaxFrame2 + 1.0 - pG->deltaTime_70;
     this->NowCut_A0 = this->ChangeNowCut_10C - 1;
     this->ChangeNowCut_10C = 0;
   }
@@ -141105,17 +141176,15 @@ void __thiscall Event::CalNextFrame(Event *this)
       cLog::err_nullsubver(0, 0, "Event::init : data failed");
   }
 }
-// 858D84: using guessed type int dword_858D84;
-// 863A40: using guessed type int pr_vsync_cnt;
-// DD1A2C: using guessed type char g_renderSameFrame;
 
 //======================================================================
 // EventMgr::EventMgr
 // FO: 0x002264B0 | RVA: 0x002270B0 | VA: 0x006270B0 | address: VERIFIED
 // 1.1.0 FO: 0x002265E0 | RVA: 0x002271E0 | VA: 0x006271E0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-EventMgr *__thiscall EventMgr::EventMgr(EventMgr *this)
+EventMgr *EventMgr::EventMgr(EventMgr *this)
 {
   this->itemPtr_4 = 0;
   this->numItems_8 = 0;
@@ -141129,15 +141198,15 @@ EventMgr *__thiscall EventMgr::EventMgr(EventMgr *this)
   this->ReadTbl_150.entries_4 = 0;
   return this;
 }
-// 71C1D0: using guessed type void *EventMgr::`vftable';
 
 //======================================================================
 // EventMgr::memAlloc
 // FO: 0x00226500 | RVA: 0x00227100 | VA: 0x00627100 | address: VERIFIED
 // 1.1.0 FO: 0x00226630 | RVA: 0x00227230 | VA: 0x00627230 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void *__thiscall EventMgr::memAlloc(EventMgr *this, uint32_t size)
+void *EventMgr::memAlloc(EventMgr *this, uint32_t size)
 {
   return mem_alloc(size, 0, 0, 1, 0xDu);
 }
@@ -141147,8 +141216,9 @@ void *__thiscall EventMgr::memAlloc(EventMgr *this, uint32_t size)
 // FO: 0x00226530 | RVA: 0x00227130 | VA: 0x00627130 | address: VERIFIED
 // 1.1.0 FO: 0x00226660 | RVA: 0x00227260 | VA: 0x00627260 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall EventMgr::memFree(EventMgr *this, void *ptr)
+void EventMgr::memFree(EventMgr *this, void *ptr)
 {
   Mem_free(ptr);
 }
@@ -141158,8 +141228,9 @@ void __thiscall EventMgr::memFree(EventMgr *this, void *ptr)
 // FO: 0x00226550 | RVA: 0x00227150 | VA: 0x00627150 | address: VERIFIED
 // 1.1.0 FO: 0x00226680 | RVA: 0x00227280 | VA: 0x00627280 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall EventMgr::memClear(EventMgr *this, void *ptr, uint32_t size)
+void EventMgr::memClear(EventMgr *this, void *ptr, uint32_t size)
 {
   bzero(ptr, size);
 }
@@ -141170,8 +141241,9 @@ void __thiscall EventMgr::memClear(EventMgr *this, void *ptr, uint32_t size)
 // 1.1.0 FO: 0x002266A0 | RVA: 0x002272A0 | VA: 0x006272A0 | code: same
 // GameCube name: EventMgr::~EventMgr
 // called by: EventMgr::EventMgr_dtor, EvtMgr_destructor
+// call: __thiscall
 //======================================================================
-void __thiscall EventMgr::EventMgr_dtor_0(EventMgr *this)
+void EventMgr::EventMgr_dtor_0(EventMgr *this)
 {
   this->__vftable = (EventMgr_vtbl *)&EventMgr::`vftable';
   if ( this->ReadTbl_150.entries_4 )
@@ -141200,21 +141272,20 @@ void __thiscall EventMgr::EventMgr_dtor_0(EventMgr *this)
   }
   this->__vftable = (EventMgr_vtbl *)&cManager<Event>::`vftable';
 }
-// 71B52C: using guessed type void *cManager<Event>::`vftable';
-// 71C1D0: using guessed type void *EventMgr::`vftable';
 
 //======================================================================
 // EventMgr::construct
 // FO: 0x00226660 | RVA: 0x00227260 | VA: 0x00627260 | address: VERIFIED
 // 1.1.0 FO: 0x00226790 | RVA: 0x00227390 | VA: 0x00627390 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-BOOL __thiscall EventMgr::construct(EventMgr *this, Event *pEvt, uint32_t id)
+BOOL EventMgr::construct(EventMgr *this, Event *pEvt, uint32_t id)
 {
-  uint32_t numItems_8; // esi
-  signed int v4; // edx
-  uint32_t itemSize_C; // edi
-  Event *itemPtr_4; // ecx
+  uint32_t numItems;
+  int v4;
+  uint32_t itemSize;
+  Event *itemPtr;
 
   if ( pEvt )
   {
@@ -141226,17 +141297,17 @@ BOOL __thiscall EventMgr::construct(EventMgr *this, Event *pEvt, uint32_t id)
     pEvt->TimerMes_D4 = 0.0;
     pEvt->DelTimer_104 = 0.0;
     pEvt->Id_10 = id;
-    numItems_8 = this->numItems_8;
+    numItems = this->numItems_8;
     v4 = 0;
-    if ( numItems_8 )
+    if ( numItems )
     {
-      itemSize_C = this->itemSize_C;
-      itemPtr_4 = this->itemPtr_4;
-      while ( itemPtr_4 != pEvt )
+      itemSize = this->itemSize_C;
+      itemPtr = this->itemPtr_4;
+      while ( itemPtr != pEvt )
       {
         ++v4;
-        itemPtr_4 = (Event *)((char *)itemPtr_4 + itemSize_C);
-        if ( v4 >= numItems_8 )
+        itemPtr = (Event *)((char *)itemPtr + itemSize);
+        if ( v4 >= numItems )
           goto LABEL_6;
       }
     }
@@ -141257,8 +141328,9 @@ LABEL_6:
 // FO: 0x00226710 | RVA: 0x00227310 | VA: 0x00627310 | address: VERIFIED
 // 1.1.0 FO: 0x00226840 | RVA: 0x00227440 | VA: 0x00627440 | code: same
 // called by: Evt_R228S00_Func, Evt_R228S01_Func, Evt_R317S00_Func, Evt_R317S01_Func, Evt_R317S03_Func, Evt_R317S07_Func, Evt_R317S09_Func, Evt_R317S11_Func (+45 more)
+// call: __thiscall
 //======================================================================
-bool __thiscall EventMgr::EvtReadAram(
+bool EventMgr::EvtReadAram(
         EventMgr *this,
         char *pNameEvt,
         uint8_t emId,
@@ -141274,8 +141346,9 @@ bool __thiscall EventMgr::EvtReadAram(
 // FO: 0x00226740 | RVA: 0x00227340 | VA: 0x00627340 | address: VERIFIED
 // 1.1.0 FO: 0x00226870 | RVA: 0x00227470 | VA: 0x00627470 | code: same
 // called by: MovieBrowserExec_Movie, R215Init, R30aInit, R321Init, r228_initEvent00
+// call: __thiscall
 //======================================================================
-bool __thiscall EventMgr::EvtReadMram(
+bool EventMgr::EvtReadMram(
         EventMgr *this,
         char *pNameEvt,
         uint8_t emId,
@@ -141292,10 +141365,11 @@ bool __thiscall EventMgr::EvtReadMram(
 // 1.1.0 FO: 0x002268A0 | RVA: 0x002274A0 | VA: 0x006274A0 | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-bool __thiscall wrap_EventMgr_EvtReadSubEx_227370(EventMgr *this, char *Str, int a4, int *a5, EvtReadBlockType a6, uint32_t a7)
+bool wrap_EventMgr_EvtReadSubEx_227370(EventMgr *this, char *Str, int emId, int *pPtr, EvtReadBlockType blockType, uint32_t memSize)
 {
-  return EventMgr::EvtReadSubEx(this, Str, 0, a4, (uint32_t *)a5, a6, a7);
+  return EventMgr::EvtReadSubEx(this, Str, 0, emId, (uint32_t *)pPtr, blockType, memSize);
 }
 
 //======================================================================
@@ -141303,12 +141377,13 @@ bool __thiscall wrap_EventMgr_EvtReadSubEx_227370(EventMgr *this, char *Str, int
 // FO: 0x002267A0 | RVA: 0x002273A0 | VA: 0x006273A0 | address: VERIFIED
 // 1.1.0 FO: 0x002268D0 | RVA: 0x002274D0 | VA: 0x006274D0 | code: same
 // called by: EventMgr::DelAll, EventMgr::Run, EventMgr::SetEvt_0, SceMissionEnd, SceSetChapterEnd
+// call: __thiscall
 //======================================================================
-bool __thiscall EventMgr::DelEvt(EventMgr *this, Event *pEvt, bool delEvtFlag)
+bool EventMgr::DelEvt(EventMgr *this, Event *pEvt, bool delEvtFlag)
 {
-  char *Name_18; // eax
-  char v5; // cl
-  uint8_t unk_10; // bl
+  char *Name;
+  char v5;
+  uint8_t unk;
   void (__thiscall *destroy)(EventMgr *__hidden, cEm *); // eax
   char *v9; // eax
   char v10; // cl
@@ -141333,21 +141408,21 @@ LABEL_19:
       return 1;
     }
 LABEL_5:
-    Name_18 = pEvt->Name_18;
+    Name = pEvt->Name_18;
     do
     {
-      v5 = *Name_18;
-      Name_18[Str - pEvt->Name_18] = *Name_18;
-      ++Name_18;
+      v5 = *Name;
+      Name[Str - pEvt->Name_18] = *Name;
+      ++Name;
     }
     while ( v5 );
     if ( strstr(Str, "r214s00.evd") || strstr(Str, "r320s01.evd") )
       pG->Flags_SYSTEM_0_54 &= ~SYS_SCREEN_STOP;
-    unk_10 = this->unk_10;
+    unk = this->unk_10;
     destroy = this->destroy;
     this->unk_10 = 0;
     destroy(this, (cEm *)pEvt);
-    this->unk_10 = unk_10;
+    this->unk_10 = unk;
     EventMgr::DelEvd(this, Str);
     this->NowExeEvtName_1C[0] = 0;
     if ( v11 )
@@ -141380,8 +141455,9 @@ LABEL_5:
 // 1.1.0 FO: 0x00226AB0 | RVA: 0x002276B0 | VA: 0x006276B0 | code: same
 // GameCube name: Event::~Event
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-Event *__thiscall Event::Event_dtor(Event *this, int a2)
+Event *Event::Event_dtor(Event *this, int a2)
 {
   this->__vftable = &Event::`vftable';
   this->Id_10 = 0;
@@ -141401,15 +141477,17 @@ Event *__thiscall Event::Event_dtor(Event *this, int a2)
 // FO: 0x002269E0 | RVA: 0x002275E0 | VA: 0x006275E0 | address: VERIFIED
 // 1.1.0 FO: 0x00226B10 | RVA: 0x00227710 | VA: 0x00627710 | code: same
 // called by: nobody found
+// does: Runs one command of a cutscene file, by its type (packetTbl).
+// call: __thiscall
 //======================================================================
-bool __thiscall Event::ExePacket(Event *this)
+bool Event::ExePacket(Event *this)
 {
-  EvdPacketType Type_0; // eax
+  EvdPacketType Type;
 
-  Type_0 = this->PPac_3C->Type_0;
-  if ( Type_0 < EvdPacketType_MaxPackets )
+  Type = this->PPac_3C->Type_0;
+  if ( Type < EvdPacketType_MaxPackets )
   {
-    if ( packetTbl[Type_0](this) )
+    if ( packetTbl[Type](this) )
     {
       return 1;
     }
@@ -141425,7 +141503,6 @@ bool __thiscall Event::ExePacket(Event *this)
     return 0;
   }
 }
-// 803B88: using guessed type bool (__cdecl *packetTbl[33])(Event *pEvt);
 
 //======================================================================
 // EventMgr::EventMgr_dtor
@@ -141433,8 +141510,9 @@ bool __thiscall Event::ExePacket(Event *this)
 // 1.1.0 FO: 0x00226B70 | RVA: 0x00227770 | VA: 0x00627770 | code: same
 // GameCube name: EventMgr::~EventMgr
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-EventMgr *__thiscall EventMgr::EventMgr_dtor(EventMgr *this, char a2)
+EventMgr *EventMgr::EventMgr_dtor(EventMgr *this, char a2)
 {
   EventMgr::EventMgr_dtor_0_0(this);
   if ( (a2 & 1) != 0 )
@@ -141447,17 +141525,18 @@ EventMgr *__thiscall EventMgr::EventMgr_dtor(EventMgr *this, char a2)
 // FO: 0x00226A70 | RVA: 0x00227670 | VA: 0x00627670 | address: VERIFIED
 // 1.1.0 FO: 0x00226BA0 | RVA: 0x002277A0 | VA: 0x006277A0 | code: same
 // called by: st3_dieDemoEvent
+// call: __thiscall
 //======================================================================
-bool __thiscall EventMgr::DelAll(EventMgr *this)
+bool EventMgr::DelAll(EventMgr *this)
 {
-  uint32_t i; // edi
-  Event *v3; // eax
+  uint32_t i;
+  Event *pEvt;
 
   for ( i = 0; i < this->numItems_8; ++i )
   {
-    v3 = (Event *)((char *)this->itemPtr_4 + i * this->itemSize_C);
-    if ( (v3->be_flag_4 & 0x201) == 1 )
-      EventMgr::DelEvt(this, v3, 0);
+    pEvt = (Event *)((char *)this->itemPtr_4 + i * this->itemSize_C);
+    if ( (pEvt->be_flag_4 & 0x201) == 1 )
+      EventMgr::DelEvt(this, pEvt, 0);
   }
   return 1;
 }
@@ -141469,33 +141548,34 @@ bool __thiscall EventMgr::DelAll(EventMgr *this)
 // 1.1.0 FO: 0x00226C00 | RVA: 0x00227800 | VA: 0x00627800 | code: same
 // GameCube name: EventMgr::SetEvt
 // called by: EventMgr::SetEvt
+// call: __thiscall
 //======================================================================
-bool __thiscall EventMgr::SetEvt_0(EventMgr *this, char *pName, Event **ppEvt)
+bool EventMgr::SetEvt_0(EventMgr *this, char *pName, Event **ppEvt)
 {
-  Event *v5; // edi
-  char *v6; // esi
+  Event *event;
+  char *pName2;
 
   if ( (pG->Flags_STOP_0_170 & SPF_EVT) != 0 )
     return 0;
   if ( ppEvt )
     *ppEvt = 0;
-  v5 = cManager_Event_::create(this, 0);
-  if ( v5 )
+  event = cManager_Event_::create(this, 0);
+  if ( event )
   {
-    v6 = pName;
+    pName2 = pName;
     EventMgr::GetEvd(this, (uint32_t *)&pName, pName, 0);
-    if ( Event::init(v5, v6, (EvdHead *)pName) )
+    if ( Event::init(event, pName2, (EvdHead *)pName) )
     {
-      v5->StatusFlag_44 |= EventFlag_Unk25;
-      strcpy(EvtMgr.NowExeEvtName_1C, v6);
+      event->StatusFlag_44 |= EventFlag_Unk25;
+      strcpy(EvtMgr.NowExeEvtName_1C, pName2);
       if ( ppEvt )
-        *ppEvt = v5;
+        *ppEvt = event;
       return 1;
     }
     else
     {
-      cLog::err_nullsubver(0, 0, "EventMgr::SetEvt : init failed[%s]", v6);
-      EventMgr::DelEvt(this, v5, 0);
+      cLog::err_nullsubver(0, 0, "EventMgr::SetEvt : init failed[%s]", pName2);
+      EventMgr::DelEvt(this, event, 0);
       return 0;
     }
   }
@@ -141511,49 +141591,51 @@ bool __thiscall EventMgr::SetEvt_0(EventMgr *this, char *pName, Event **ppEvt)
 // FO: 0x00226BD0 | RVA: 0x002277D0 | VA: 0x006277D0 | address: VERIFIED
 // 1.1.0 FO: 0x00226D00 | RVA: 0x00227900 | VA: 0x00627900 | code: same
 // called by: Event::RunEvtCancel, EventMgr::Run
+// does: Per-frame update of one cutscene.
+// call: __thiscall
 //======================================================================
-bool __thiscall Event::Run(Event *this)
+bool Event::Run(Event *this)
 {
-  GLOBAL_WK *v2; // esi
-  EvpHead *PPacOld_40; // eax
-  EvdHead *PEvd_38; // esi
-  char *RoomNo_20; // eax
-  char v6; // cl
-  char *EventNo_28; // eax
-  char v8; // cl
-  unsigned int v9; // eax
-  uint8_t *p_pEtc; // edi
-  unsigned int v12; // eax
-  uint8_t *v13; // edi
-  char *v15; // eax
-  EvdPacketType Type_0; // eax
-  EvpHead *PPac_3C; // edx
-  EvpHead *v19; // eax
-  int i; // esi
-  EventFlag_mb StatusFlag_44; // eax
-  uint32_t MaxTotalFrame_94; // esi
-  double NowTotalFrame_90; // st7
-  int j; // esi
-  double v25; // st7
-  GLOBAL_WK *v26; // eax
-  double v28; // st7
-  EvdHead *v29; // esi
-  char *v30; // eax
-  char v31; // cl
-  char *v32; // eax
-  char v33; // cl
-  unsigned int v34; // eax
-  uint8_t *v35; // edi
-  unsigned int v37; // eax
-  uint8_t *v38; // edi
-  char *v40; // eax
-  uint8_t pEtc; // [esp+Fh] [ebp-4Dh] BYREF
-  char pName[48]; // [esp+10h] [ebp-4Ch] BYREF
-  char v44[8]; // [esp+40h] [ebp-1Ch] BYREF
-  char v45[4]; // [esp+48h] [ebp-14h] BYREF
-  GXColor e_col; // [esp+4Ch] [ebp-10h]
-  char v47[4]; // [esp+50h] [ebp-Ch] BYREF
-  GXColor s_col; // [esp+54h] [ebp-8h] BYREF
+  GLOBAL_WK *game;
+  EvpHead *PPacOld;
+  EvdHead *PEvd;
+  char *RoomNo;
+  char v6;
+  char *EventNo;
+  char v8;
+  uint32_t v9;
+  uint8_t *p_pEtc;
+  uint32_t v12;
+  uint8_t *v13;
+  char *v15;
+  EvdPacketType Type;
+  EvpHead *PPac;
+  EvpHead *evpHead;
+  int i;
+  EventFlag_mb StatusFlag;
+  uint32_t MaxTotalFrame;
+  double NowTotalFrame;
+  int j;
+  double NowTotalFrame2;
+  GLOBAL_WK *game2;
+  double NowTotalFrame3;
+  EvdHead *PEvd2;
+  char *RoomNo2;
+  char v31;
+  char *EventNo2;
+  char v33;
+  uint32_t v34;
+  uint8_t *v35;
+  uint32_t v37;
+  uint8_t *v38;
+  char *v40;
+  uint8_t pEtc;
+  char pName[48];
+  char v44[8];
+  char v45[4];
+  GXColor e_col;
+  char v47[4];
+  GXColor s_col;
 
   if ( this->TimerMes_D4 > 0.0 )
   {
@@ -141564,43 +141646,43 @@ bool __thiscall Event::Run(Event *this)
       pG->Flags_DISP_0_58 |= DPF_MESSAGE;
     }
   }
-  v2 = pG;
+  game = pG;
   if ( (pG->Flags_SYSTEM_0_54 & SYS_SCREEN_STOP) != 0 )
   {
     if ( this->NowCut_A0 || (s_col = (GXColor)LODWORD(this->NowFrame_98), !FixedFrame::operator==((float *)&s_col, 0)) )
     {
-      if ( HIBYTE(v2->curRoomId_4FAC) < 5u || (v2->Flags_STATUS_0_501C[0] & STA_MOVIE2_ON) != 0 )
-        v2->Flags_STATUS_3_5028[0] |= STA_SCREEN_STOP_RESERVE;
+      if ( HIBYTE(game->curRoomId_4FAC) < 5u || (game->Flags_STATUS_0_501C[0] & STA_MOVIE2_ON) != 0 )
+        game->Flags_STATUS_3_5028[0] |= STA_SCREEN_STOP_RESERVE;
     }
   }
   if ( Event::IsExePacket(this) )
   {
     while ( 1 )
     {
-      PPacOld_40 = this->PPacOld_40;
-      if ( PPacOld_40 )
+      PPacOld = this->PPacOld_40;
+      if ( PPacOld )
       {
-        if ( PPacOld_40->NoCut_8 < 0
+        if ( PPacOld->NoCut_8 < 0
           && !this->PPac_3C->NoCut_8
           && (this->StatusFlag_44 & EventFlag_Unk18) == 0
           && (this->StatusFlag_44 & EventFlag_Unk28) == 0 )
         {
-          PEvd_38 = this->PEvd_38;
-          RoomNo_20 = PEvd_38->Info_0.RoomNo_20;
+          PEvd = this->PEvd_38;
+          RoomNo = PEvd->Info_0.RoomNo_20;
           this->FuncType_F0 = 1;
           do
           {
-            v6 = *RoomNo_20;
-            RoomNo_20[v45 - PEvd_38->Info_0.RoomNo_20] = *RoomNo_20;
-            ++RoomNo_20;
+            v6 = *RoomNo;
+            RoomNo[v45 - PEvd->Info_0.RoomNo_20] = *RoomNo;
+            ++RoomNo;
           }
           while ( v6 );
-          EventNo_28 = PEvd_38->Info_0.EventNo_28;
+          EventNo = PEvd->Info_0.EventNo_28;
           do
           {
-            v8 = *EventNo_28;
-            EventNo_28[v44 - PEvd_38->Info_0.EventNo_28] = *EventNo_28;
-            ++EventNo_28;
+            v8 = *EventNo;
+            EventNo[v44 - PEvd->Info_0.EventNo_28] = *EventNo;
+            ++EventNo;
           }
           while ( v8 );
           strcpy(pName, "evt_");
@@ -141621,26 +141703,26 @@ bool __thiscall Event::Run(Event *this)
           if ( DatTbl::GetDat(&EvtMgr.FuncTbl_148, (uint32_t *)&s_col, &pEtc, pName, 0) )
           {
             if ( s_col )
-              (*(void (__cdecl **)(Event *, _DWORD))&s_col)(this, 0);
+              (*(void (__cdecl **)(Event *, uint32_t))&s_col)(this, 0);
             else
               cLog::err_nullsubver(0, 0, "Event::ExeFunc: func failed");
           }
         }
       }
-      Type_0 = this->PPac_3C->Type_0;
-      if ( Type_0 >= EvdPacketType_MaxPackets )
+      Type = this->PPac_3C->Type_0;
+      if ( Type >= EvdPacketType_MaxPackets )
       {
         cLog::err_nullsubver(0, 0, "Event::ExePacket : id over");
         goto LABEL_53;
       }
-      if ( !packetTbl[Type_0](this) )
+      if ( !packetTbl[Type](this) )
         break;
-      PPac_3C = this->PPac_3C;
-      this->PPacOld_40 = PPac_3C;
-      v19 = (EvpHead *)((char *)PPac_3C + PPac_3C->Size_C);
-      this->PPac_3C = v19;
-      if ( (PPac_3C->FlagCommon_4 & 0x20000000) != 0 )
-        v19->FlagCommon_4 |= 0x20000000u;
+      PPac = this->PPac_3C;
+      this->PPacOld_40 = PPac;
+      evpHead = (EvpHead *)((char *)PPac + PPac->Size_C);
+      this->PPac_3C = evpHead;
+      if ( (PPac->FlagCommon_4 & 0x20000000) != 0 )
+        evpHead->FlagCommon_4 |= 0x20000000u;
       if ( this->PPac_3C >= (EvpHead *)&this->PEvd_38->Info_0.NameFile_0[this->PEvd_38->OffsetPac_40
                                                                        + this->PEvd_38->SizePac_44] )
         this->StatusFlag_44 |= EventFlag_Unk24;
@@ -141667,14 +141749,14 @@ LABEL_37:
       for ( i = 0; i < 0x10; ++i )
         MessageControl::Delete(&cMesCtrl, i);
     }
-    StatusFlag_44 = this->StatusFlag_44;
-    if ( (StatusFlag_44 & EventFlag_Unk10) != 0 && (BYTE1(StatusFlag_44) & EventFlag_Unk1) == 0 )
+    StatusFlag = this->StatusFlag_44;
+    if ( (StatusFlag & EventFlag_Unk10) != 0 && (BYTE1(StatusFlag) & EventFlag_Unk1) == 0 )
     {
-      MaxTotalFrame_94 = this->MaxTotalFrame_94;
-      if ( FixedFrame::operator==(&this->NowTotalFrame_90, MaxTotalFrame_94 - 0x1E)
-        || (NowTotalFrame_90 = this->NowTotalFrame_90,
-            s_col = (GXColor)(MaxTotalFrame_94 - 1),
-            (double)(int)(MaxTotalFrame_94 - 1) < NowTotalFrame_90) )
+      MaxTotalFrame = this->MaxTotalFrame_94;
+      if ( FixedFrame::operator==(&this->NowTotalFrame_90, MaxTotalFrame - 0x1E)
+        || (NowTotalFrame = this->NowTotalFrame_90,
+            s_col = (GXColor)(MaxTotalFrame - 1),
+            (double)(int)(MaxTotalFrame - 1) < NowTotalFrame) )
       {
         Event::SetDiedemoExec(this);
         this->DelTimer_104 = 15.0;
@@ -141685,8 +141767,8 @@ LABEL_37:
       }
     }
     if ( strstr(this->Name_18, "r10bs20.evd")
-      && (v25 = this->NowTotalFrame_90, s_col = (GXColor)(this->MaxTotalFrame_94 - 2), (double)*(int *)&s_col <= v25)
-      && (v26 = pG, (pG->Flags_SYSTEM_0_54 & SYS_SCREEN_STOP) == 0)
+      && (NowTotalFrame2 = this->NowTotalFrame_90, s_col = (GXColor)(this->MaxTotalFrame_94 - 2), (double)*(int *)&s_col <= NowTotalFrame2)
+      && (game2 = pG, (pG->Flags_SYSTEM_0_54 & SYS_SCREEN_STOP) == 0)
       || (strstr(this->Name_18, "r10bs10.evd")
        || strstr(this->Name_18, "r11bs00.evd")
        || strstr(this->Name_18, "r11fs02.evd")
@@ -141695,31 +141777,31 @@ LABEL_37:
        || strstr(this->Name_18, "r214s00.evd")
        || strstr(this->Name_18, "r31bs00.evd")
        || strstr(this->Name_18, "r320s01.evd"))
-      && (v28 = this->NowTotalFrame_90, s_col = (GXColor)(this->MaxTotalFrame_94 - 1), (double)*(int *)&s_col <= v28)
-      && (v26 = pG, (pG->Flags_SYSTEM_0_54 & SYS_SCREEN_STOP) == 0) )
+      && (NowTotalFrame3 = this->NowTotalFrame_90, s_col = (GXColor)(this->MaxTotalFrame_94 - 1), (double)*(int *)&s_col <= NowTotalFrame3)
+      && (game2 = pG, (pG->Flags_SYSTEM_0_54 & SYS_SCREEN_STOP) == 0) )
     {
-      v26->Flags_SYSTEM_0_54 |= SYS_SCREEN_STOP;
+      game2->Flags_SYSTEM_0_54 |= SYS_SCREEN_STOP;
     }
     Event::FogMove(this, this, (DatFog *)this->pDatFog_F8);
     Event::FocusMove(this, this, (DatFocus *)this->pDatFocus_FC);
     if ( (this->StatusFlag_44 & EventFlag_Unk18) == 0 && (this->StatusFlag_44 & EventFlag_Unk28) == 0 )
     {
-      v29 = this->PEvd_38;
-      v30 = v29->Info_0.RoomNo_20;
+      PEvd2 = this->PEvd_38;
+      RoomNo2 = PEvd2->Info_0.RoomNo_20;
       this->FuncType_F0 = 1;
       do
       {
-        v31 = *v30;
-        v30[v44 - v29->Info_0.RoomNo_20] = *v30;
-        ++v30;
+        v31 = *RoomNo2;
+        RoomNo2[v44 - PEvd2->Info_0.RoomNo_20] = *RoomNo2;
+        ++RoomNo2;
       }
       while ( v31 );
-      v32 = v29->Info_0.EventNo_28;
+      EventNo2 = PEvd2->Info_0.EventNo_28;
       do
       {
-        v33 = *v32;
-        v32[v47 - v29->Info_0.EventNo_28] = *v32;
-        ++v32;
+        v33 = *EventNo2;
+        EventNo2[v47 - PEvd2->Info_0.EventNo_28] = *EventNo2;
+        ++EventNo2;
       }
       while ( v33 );
       strcpy(pName, "evt_");
@@ -141740,7 +141822,7 @@ LABEL_37:
       if ( DatTbl::GetDat(&EvtMgr.FuncTbl_148, (uint32_t *)&s_col, &pEtc, pName, 0) )
       {
         if ( s_col )
-          (*(void (__cdecl **)(Event *, _DWORD))&s_col)(this, 0);
+          (*(void (__cdecl **)(Event *, uint32_t))&s_col)(this, 0);
         else
           cLog::err_nullsubver(0, 0, "Event::ExeFunc: func failed");
       }
@@ -141751,20 +141833,20 @@ LABEL_37:
     return 1;
   }
 }
-// 803B88: using guessed type bool (__cdecl *packetTbl[33])(Event *pEvt);
 
 //======================================================================
 // Event::RunEvtCancel
 // FO: 0x00227390 | RVA: 0x00227F90 | VA: 0x00627F90 | address: VERIFIED
 // 1.1.0 FO: 0x002274C0 | RVA: 0x002280C0 | VA: 0x006280C0 | code: same
 // called by: EventMgr::Run, Evt_R608S00_Func, Evt_R617S01_Func
+// call: __thiscall
 //======================================================================
-bool __thiscall Event::RunEvtCancel(Event *this, uint32_t flag)
+bool Event::RunEvtCancel(Event *this, uint32_t flag)
 {
-  int i; // edi
-  EventFlag_mb StatusFlag_44; // eax
-  UNIT_BE_FLAG be_flag_4; // eax
-  int j; // edi
+  int i;
+  EventFlag_mb StatusFlag;
+  UNIT_BE_FLAG be_flag;
+  int j;
 
   if ( MovDemoGet() == 1 )
     MovDemoCancelSet(1);
@@ -141780,10 +141862,10 @@ bool __thiscall Event::RunEvtCancel(Event *this, uint32_t flag)
     TaskSleep(2u);
   }
   this->StatusFlag_44 |= EventFlag_Unk28;
-  StatusFlag_44 = this->StatusFlag_44;
-  if ( (StatusFlag_44 & EventFlag_Unk24) == 0 )
+  StatusFlag = this->StatusFlag_44;
+  if ( (StatusFlag & EventFlag_Unk24) == 0 )
   {
-    while ( (StatusFlag_44 & EventFlag_Unk29) == 0 || this->EvtCancelCut_D0 > this->NowCut_A0 )
+    while ( (StatusFlag & EventFlag_Unk29) == 0 || this->EvtCancelCut_D0 > this->NowCut_A0 )
     {
       if ( !Event::Run(this) )
       {
@@ -141794,15 +141876,15 @@ bool __thiscall Event::RunEvtCancel(Event *this, uint32_t flag)
       {
         if ( (pG->Flags_STOP_0_170 & SPF_PL) == 0 )
         {
-          be_flag_4 = pPL->be_flag_4;
-          if ( (be_flag_4 & 0x20) != 0 && ((pG->Flags_STATUS_1_5020[0] & STA_SUSPEND) == 0 || (be_flag_4 & 0x800) != 0) )
+          be_flag = pPL->be_flag_4;
+          if ( (be_flag & 0x20) != 0 && ((pG->Flags_STATUS_1_5020[0] & STA_SUSPEND) == 0 || (be_flag & 0x800) != 0) )
             ((void (*)(void))pPL->move)();
         }
         if ( this->PPl_80 )
           this->PPl_80->move(this->PPl_80);
       }
-      StatusFlag_44 = this->StatusFlag_44;
-      if ( (StatusFlag_44 & EventFlag_Unk24) != 0 )
+      StatusFlag = this->StatusFlag_44;
+      if ( (StatusFlag & EventFlag_Unk24) != 0 )
         break;
     }
   }
@@ -141830,73 +141912,75 @@ bool __thiscall Event::RunEvtCancel(Event *this, uint32_t flag)
 // FO: 0x00227650 | RVA: 0x00228250 | VA: 0x00628250 | address: VERIFIED
 // 1.1.0 FO: 0x00227780 | RVA: 0x00228380 | VA: 0x00628380 | code: same
 // called by: ScenarioMove
+// does: Per-frame update of all running cutscenes.
+// call: __thiscall
 //======================================================================
-bool __thiscall EventMgr::Run(EventMgr *this)
+bool EventMgr::Run(EventMgr *this)
 {
-  uint32_t v2; // edi
-  Event *v3; // esi
-  EventFlag_mb StatusFlag_44; // eax
-  EventFlag_mb v5; // edi
-  EventFlag_mb v6; // ecx
-  uint32_t i; // [esp+8h] [ebp-4h]
+  uint32_t i2;
+  Event *pEvt;
+  EventFlag_mb StatusFlag;
+  EventFlag_mb StatusFlag2;
+  EventFlag_mb StatusFlag3;
+  uint32_t i;
 
   cManager_Event_::dieCheck(this);
-  v2 = 0;
-  for ( i = 0; v2 < this->numItems_8; i = ++v2 )
+  i2 = 0;
+  for ( i = 0; i2 < this->numItems_8; i = ++i2 )
   {
-    v3 = (Event *)((char *)this->itemPtr_4 + v2 * this->itemSize_C);
-    if ( (v3->be_flag_4 & 0x201) == 1 )
+    pEvt = (Event *)((char *)this->itemPtr_4 + i2 * this->itemSize_C);
+    if ( (pEvt->be_flag_4 & 0x201) == 1 )
     {
-      StatusFlag_44 = v3->StatusFlag_44;
-      if ( (StatusFlag_44 & EventFlag_Unk20) == 0 && (StatusFlag_44 & EventFlag_Unk22) == 0 )
+      StatusFlag = pEvt->StatusFlag_44;
+      if ( (StatusFlag & EventFlag_Unk20) == 0 && (StatusFlag & EventFlag_Unk22) == 0 )
       {
-        if ( (HIBYTE(StatusFlag_44) & EventFlag_Unk1) != 0 )
+        if ( (HIBYTE(StatusFlag) & EventFlag_Unk1) != 0 )
         {
-          v3->StatusFlag_44 &= ~EventFlag_Unk25;
-          Event::ExeBeginEvt(v3, v3, 0);
+          pEvt->StatusFlag_44 &= ~EventFlag_Unk25;
+          Event::ExeBeginEvt(pEvt, pEvt, 0);
         }
-        if ( (v3->StatusFlag_44 & EventFlag_Unk24) != 0 )
+        if ( (pEvt->StatusFlag_44 & EventFlag_Unk24) != 0 )
           goto LABEL_18;
-        if ( Event::Run(v3) )
+        if ( Event::Run(pEvt) )
         {
-          v5 = v3->StatusFlag_44;
-          if ( (v5 & EventFlag_Unk26) == 0
-            && (v5 & EventFlag_Unk27) == 0
-            && (v5 & EventFlag_Unk24) == 0
-            && (BYTE1(v5) & EventFlag_Unk1) == 0
-            && (KeyTrgCheck_0(KEY_EV_CANCEL) || (v5 & EventFlag_Unk15) != 0) )
+          StatusFlag2 = pEvt->StatusFlag_44;
+          if ( (StatusFlag2 & EventFlag_Unk26) == 0
+            && (StatusFlag2 & EventFlag_Unk27) == 0
+            && (StatusFlag2 & EventFlag_Unk24) == 0
+            && (BYTE1(StatusFlag2) & EventFlag_Unk1) == 0
+            && (KeyTrgCheck_0(KEY_EV_CANCEL) || (StatusFlag2 & EventFlag_Unk15) != 0) )
           {
-            Event::RunEvtCancel(v3, 0);
+            Event::RunEvtCancel(pEvt, 0);
           }
-          v2 = i;
+          i2 = i;
 LABEL_18:
-          v6 = v3->StatusFlag_44;
-          if ( (v6 & EventFlag_Unk24) != 0 )
+          StatusFlag3 = pEvt->StatusFlag_44;
+          if ( (StatusFlag3 & EventFlag_Unk24) != 0 )
           {
-            if ( v3->DelTimer_104 <= 0.0 )
+            if ( pEvt->DelTimer_104 <= 0.0 )
             {
-              if ( (v6 & EventFlag_Unk21) != 0 )
+              if ( (StatusFlag3 & EventFlag_Unk21) != 0 )
               {
-                v3->StatusFlag_44 |= EventFlag_Unk20;
+                pEvt->StatusFlag_44 |= EventFlag_Unk20;
               }
-              else if ( (v6 & EventFlag_Unk23) != 0 )
+              else if ( (StatusFlag3 & EventFlag_Unk23) != 0 )
               {
-                v3->StatusFlag_44 |= EventFlag_Unk22;
+                pEvt->StatusFlag_44 |= EventFlag_Unk22;
               }
               else
               {
-                EventMgr::DelEvt(this, v3, 1);
+                EventMgr::DelEvt(this, pEvt, 1);
               }
             }
             else
             {
-              v3->DelTimer_104 = v3->DelTimer_104 - pG->deltaTime_70;
+              pEvt->DelTimer_104 = pEvt->DelTimer_104 - pG->deltaTime_70;
             }
           }
           continue;
         }
         cLog::err_nullsubver(0, 0, "EventMgr::Run : failed");
-        EventMgr::DelEvt(this, v3, 0);
+        EventMgr::DelEvt(this, pEvt, 0);
       }
     }
   }
@@ -141909,14 +141993,16 @@ LABEL_18:
 // FO: 0x00227830 | RVA: 0x00228430 | VA: 0x00628430 | address: VERIFIED
 // 1.1.0 FO: 0x00227960 | RVA: 0x00228560 | VA: 0x00628560 | code: same
 // called by: EventMgr::EvtReadExec, EventMgr::EvtReadExecEx, EventMgr::EvtReadExecFadeCnt, EventMgr::EvtReadExec_BlackOut, R10b_chkEmDie, R10b_chkWater, R12d_chkEmDie_mb, R12d_chkWater_mb (+58 more)
+// does: Creates a cutscene from a file already in memory.
+// call: __thiscall
 //======================================================================
-bool __thiscall EventMgr::SetEvt(EventMgr *this, EvdHead *addr, Event **ppEvt)
+bool EventMgr::SetEvt(EventMgr *this, EvdHead *addr, Event **ppEvt)
 {
-  Event **v4; // edi
+  Event **ppEvt2;
 
   if ( (pG->Flags_STOP_0_170 & SPF_EVT) != 0 )
     return 0;
-  v4 = ppEvt;
+  ppEvt2 = ppEvt;
   if ( ppEvt )
     *ppEvt = 0;
   if ( addr->Info_0.NameFile_0[0] == 0x65
@@ -141929,8 +142015,8 @@ bool __thiscall EventMgr::SetEvt(EventMgr *this, EvdHead *addr, Event **ppEvt)
     {
       if ( EventMgr::SetEvt_0(&EvtMgr, addr->Info_0.NameFile_0, (Event **)&ppEvt) )
       {
-        if ( v4 )
-          *v4 = (Event *)ppEvt;
+        if ( ppEvt2 )
+          *ppEvt2 = (Event *)ppEvt;
         return 1;
       }
       else
@@ -141958,8 +142044,9 @@ bool __thiscall EventMgr::SetEvt(EventMgr *this, EvdHead *addr, Event **ppEvt)
 // 1.1.0 FO: 0x00227A70 | RVA: 0x00228670 | VA: 0x00628670 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-char __stdcall playMovieEvent_228540(char *fname, EvdHead *addr, uint32_t flag, int a4)
+char playMovieEvent_228540(char *fname, EvdHead *addr, uint32_t flag, int a4)
 {
   MessageControl::loadEventFont(&cMesCtrl, 0xFFFFFFFF);
   cSofdec::Initialize(&Sofdec, fname, flag);
@@ -141976,40 +142063,42 @@ char __stdcall playMovieEvent_228540(char *fname, EvdHead *addr, uint32_t flag, 
 // FO: 0x002279E0 | RVA: 0x002285E0 | VA: 0x006285E0 | address: VERIFIED
 // 1.1.0 FO: 0x00227B10 | RVA: 0x00228710 | VA: 0x00628710 | code: same
 // called by: MovieBrowserExec_Movie, R11b_Event, R120Event, R121Event, R122EventS40, R129EventS00_mb, R129EventS10_mb, R129EventS20_mb (+118 more)
+// does: Loads a cutscene by file name and plays it.
+// call: __thiscall
 //======================================================================
-bool __thiscall EventMgr::EvtReadExec(EventMgr *this, char *pNameEvt, uint8_t emId, uint32_t evtReadFlag)
+bool EventMgr::EvtReadExec(EventMgr *this, char *pNameEvt, uint8_t emId, uint32_t evtReadFlag)
 {
-  char *v4; // eax
-  char *v5; // eax
-  char v6; // dl
-  int v7; // ecx
-  int v8; // esi
-  char v9; // bl
-  int v10; // ecx
-  int v11; // ecx
-  int v12; // ecx
-  int v13; // esi
-  int v14; // ecx
-  int v15; // eax
-  int v16; // eax
-  int v17; // eax
-  char v18; // cl
-  int v19; // edx
-  int i; // eax
-  __int16 v21; // bx
-  Event *v22; // eax
-  EvpHead *PPac_3C; // eax
-  const char *v25; // [esp-8h] [ebp-44h]
-  bool v27; // [esp+17h] [ebp-25h]
-  char Destination[4]; // [esp+18h] [ebp-24h] BYREF
-  char *v29; // [esp+1Ch] [ebp-20h]
-  int v30; // [esp+20h] [ebp-1Ch]
-  int v31; // [esp+24h] [ebp-18h]
-  int v32; // [esp+28h] [ebp-14h]
-  int v33; // [esp+2Ch] [ebp-10h]
-  GXColor s_col; // [esp+30h] [ebp-Ch] BYREF
+  char *strstrRet;
+  char *nameChangeRet;
+  char v6;
+  int v7;
+  int v8;
+  char v9;
+  int v10;
+  int v11;
+  int v12;
+  int v13;
+  int v14;
+  int v15;
+  int v16;
+  int stageNo;
+  char v18;
+  int v19;
+  int i;
+  int16_t evtReadFlag2;
+  Event *event;
+  EvpHead *PPac;
+  const char *v25;
+  bool flag;
+  char Destination[4];
+  char *v29;
+  int v30;
+  int v31;
+  int v32;
+  int v33;
+  GXColor s_col;
 
-  v27 = 1;
+  flag = 1;
   if ( (evtReadFlag & 0x200) != 0 && !SceCheckEventStart() )
   {
     do
@@ -142023,15 +142112,15 @@ bool __thiscall EventMgr::EvtReadExec(EventMgr *this, char *pNameEvt, uint8_t em
   pG->Flags_SYSTEM_0_54 |= SYS_SCREEN_STOP;
   if ( emId )
     SceSleep(2u);
-  v4 = strstr(pNameEvt, "evd/");
-  v5 = EventMgr::NameChange(this, v4);
-  v6 = v5[5];
-  s_col.g = v5[6];
-  s_col.b = v5[7];
+  strstrRet = strstr(pNameEvt, "evd/");
+  nameChangeRet = EventMgr::NameChange(this, strstrRet);
+  v6 = nameChangeRet[5];
+  s_col.g = nameChangeRet[6];
+  s_col.b = nameChangeRet[7];
   v7 = 0;
   v8 = 0;
-  s_col.a = v5[9];
-  v9 = v5[0xA];
+  s_col.a = nameChangeRet[9];
+  v9 = nameChangeRet[0xA];
   if ( v6 < 0x30 || v6 > 0x39 )
   {
     if ( v6 < 0x61 || v6 > 0x66 )
@@ -142117,9 +142206,9 @@ bool __thiscall EventMgr::EvtReadExec(EventMgr *this, char *pNameEvt, uint8_t em
     v13 = v13 + v9 - 0x30;
   }
   v14 = 0x10 * ((v13 & 0xFFFFFFF) + (v12 << 8));
-  if ( v5[0xB] == 0x63 )
+  if ( nameChangeRet[0xB] == 0x63 )
     ++v14;
-  v15 = v5[4] - 0x61;
+  v15 = nameChangeRet[4] - 0x61;
   if ( v15 )
   {
     v16 = v15 - 0x11;
@@ -142141,30 +142230,30 @@ bool __thiscall EventMgr::EvtReadExec(EventMgr *this, char *pNameEvt, uint8_t em
   if ( !EventMgr::EvtReadSub(this, pNameEvt, EvtReadMramLoad, emId, (uint32_t *)&s_col, EvtReadNoBlock, 0) )
   {
     cLog::err_nullsubver(0, 0, "EventMgr::EvtReadExec : mem over");
-    v27 = 0;
+    flag = 0;
     goto LABEL_119;
   }
   if ( pNameEvt[0xA] == 0x61 || pNameEvt[0xB] == 0x35 )
   {
     if ( (pG->Flags_STATUS_3_5028[0] & STA_DIV_EVENT_ING) == 0 )
     {
-      v17 = pNameEvt[0xB] - 0x30;
-      if ( v17 >= 0 )
+      stageNo = pNameEvt[0xB] - 0x30;
+      if ( stageNo >= 0 )
       {
-        if ( v17 > 5 )
-          v17 = 5;
+        if ( stageNo > 5 )
+          stageNo = 5;
       }
       else
       {
-        v17 = 0;
+        stageNo = 0;
       }
-      if ( v17 == HIBYTE(pG->curRoomId_4FAC) )
-        v17 = 0xFFFFFFFF;
-      MessageControl::loadEventFont(&cMesCtrl, v17);
+      if ( stageNo == HIBYTE(pG->curRoomId_4FAC) )
+        stageNo = 0xFFFFFFFF;
+      MessageControl::loadEventFont(&cMesCtrl, stageNo);
       if ( (pG->Flags_STATUS_3_5028[0] & STA_DIV_EVENT_SET) != 0 )
         pG->Flags_STATUS_3_5028[0] |= STA_DIV_EVENT_ING;
     }
-    *(_DWORD *)Destination = 0x69766F6D;
+    *(uint32_t *)Destination = 0x69766F6D;
     v29 = "COPE_CAMERA";
     v18 = pNameEvt[0xB];
     v19 = 0xB;
@@ -142182,10 +142271,10 @@ bool __thiscall EventMgr::EvtReadExec(EventMgr *this, char *pNameEvt, uint8_t em
     Destination[i + 1] = 0x73;
     Destination[i + 2] = 0x66;
     Destination[i + 3] = 0x64;
-    *((_BYTE *)&v29 + i) = 0;
+    *((uint8_t *)&v29 + i) = 0;
     if ( strstr(Destination, "r120s99") )
     {
-      *(_DWORD *)Destination = 0;
+      *(uint32_t *)Destination = 0;
       v29 = 0;
       v30 = 0;
       v31 = 0;
@@ -142193,7 +142282,7 @@ bool __thiscall EventMgr::EvtReadExec(EventMgr *this, char *pNameEvt, uint8_t em
       v33 = 0;
       strncpy(Destination, "movie/opening_pal.sfd", 0x17u);
 LABEL_84:
-      v21 = evtReadFlag;
+      evtReadFlag2 = evtReadFlag;
       if ( (evtReadFlag & 2) != 0 )
         cSofdec::Initialize(&Sofdec, Destination, 0x1400u);
       else
@@ -142209,7 +142298,7 @@ LABEL_84:
     {
       if ( strstr(Destination, "r333s20") )
       {
-        *(_DWORD *)Destination = 0;
+        *(uint32_t *)Destination = 0;
         v29 = 0;
         v30 = 0;
         v31 = 0;
@@ -142220,7 +142309,7 @@ LABEL_84:
       }
       if ( strstr(Destination, "r503s00") )
       {
-        *(_DWORD *)Destination = 0;
+        *(uint32_t *)Destination = 0;
         v29 = 0;
         v30 = 0;
         v31 = 0;
@@ -142233,7 +142322,7 @@ LABEL_84:
         goto LABEL_84;
       v25 = "movie/r51es20_eng.sfd";
     }
-    *(_DWORD *)Destination = 0;
+    *(uint32_t *)Destination = 0;
     v29 = 0;
     v30 = 0;
     v31 = 0;
@@ -142242,38 +142331,38 @@ LABEL_84:
     strncpy(Destination, v25, 0x17u);
     goto LABEL_84;
   }
-  v21 = evtReadFlag;
+  evtReadFlag2 = evtReadFlag;
 LABEL_89:
   if ( EventMgr::SetEvt(&EvtMgr, *(EvdHead **)&s_col, (Event **)&s_col) )
   {
-    v22 = (Event *)s_col;
-    if ( (v21 & 2) != 0 )
+    event = (Event *)s_col;
+    if ( (evtReadFlag2 & 2) != 0 )
     {
-      *(_DWORD *)(*(_DWORD *)&s_col + 0x44) |= EventFlag_Unk21;
-      v22->StatusFlag_44 |= 0x200u;
+      *(uint32_t *)(*(uint32_t *)&s_col + 0x44) |= EventFlag_Unk21;
+      event->StatusFlag_44 |= 0x200u;
     }
-    if ( (v21 & 0x400) != 0 )
-      v22->StatusFlag_44 |= EventFlag_Unk4;
-    if ( (v21 & 0x40) != 0 )
-      v22->StatusFlag_44 |= EventFlag_Unk21;
-    if ( (v21 & 0x20) != 0 )
-      v22->StatusFlag_44 |= EventFlag_Unk12;
-    if ( (v21 & 0x10) != 0 )
-      v22->StatusFlag_44 |= EventFlag_Unk11;
+    if ( (evtReadFlag2 & 0x400) != 0 )
+      event->StatusFlag_44 |= EventFlag_Unk4;
+    if ( (evtReadFlag2 & 0x40) != 0 )
+      event->StatusFlag_44 |= EventFlag_Unk21;
+    if ( (evtReadFlag2 & 0x20) != 0 )
+      event->StatusFlag_44 |= EventFlag_Unk12;
+    if ( (evtReadFlag2 & 0x10) != 0 )
+      event->StatusFlag_44 |= EventFlag_Unk11;
     if ( (evtReadFlag & 0x80) != 0 )
-      v22->StatusFlag_44 |= EventFlag_Unk8;
-    if ( (v21 & 0x100) != 0 )
-      v22->StatusFlag_44 |= EventFlag_Unk7;
-    if ( (v21 & 0x800) != 0 )
-      v22->StatusFlag_44 |= EventFlag_Unk3;
-    if ( (v21 & 1) != 0 )
+      event->StatusFlag_44 |= EventFlag_Unk8;
+    if ( (evtReadFlag2 & 0x100) != 0 )
+      event->StatusFlag_44 |= EventFlag_Unk7;
+    if ( (evtReadFlag2 & 0x800) != 0 )
+      event->StatusFlag_44 |= EventFlag_Unk3;
+    if ( (evtReadFlag2 & 1) != 0 )
     {
-      PPac_3C = v22->PPac_3C;
-      if ( PPac_3C )
-        PPac_3C->FlagCommon_4 |= 0x20000000u;
+      PPac = event->PPac_3C;
+      if ( PPac )
+        PPac->FlagCommon_4 |= 0x20000000u;
     }
   }
-  if ( (v21 & 4) != 0 )
+  if ( (evtReadFlag2 & 4) != 0 )
   {
     SceSleep(1u);
     s_col = (GXColor)0xFF000000;
@@ -142282,12 +142371,12 @@ LABEL_89:
   while ( EventMgr::IsAliveEvt(this, EvtMgr.NowExeEvtName_1C, 0, AliveEvtTypeNormal) )
     SceSleep(1u);
   cSofdec::DispReset(&Sofdec);
-  if ( (v21 & 2) != 0 || (v21 & 0x40) != 0 )
+  if ( (evtReadFlag2 & 2) != 0 || (evtReadFlag2 & 0x40) != 0 )
   {
     pG->Flags_STATUS_3_5028[0] |= STA_SCREEN_STOP_RESERVE;
     return 1;
   }
-  if ( (v21 & 8) == 0 )
+  if ( (evtReadFlag2 & 8) == 0 )
     EventMgr::EvtFree(this, pNameEvt);
 LABEL_119:
   pG->Flags_SYSTEM_0_54 |= SYS_SCREEN_STOP;
@@ -142297,7 +142386,7 @@ LABEL_119:
   pG->Flags_STATUS_2_5024[0] &= ~STA_EFFAREA_USE_CAM;
   CameraControl::Comeback(&CamCtrl, 0);
   SceEventEnd(0);
-  return v27;
+  return flag;
 }
 
 //======================================================================
@@ -142305,40 +142394,41 @@ LABEL_119:
 // FO: 0x002281B0 | RVA: 0x00228DB0 | VA: 0x00628DB0 | address: VERIFIED
 // 1.1.0 FO: 0x002282E0 | RVA: 0x00228EE0 | VA: 0x00628EE0 | code: same
 // called by: R137EventS00_mb, R332EventS10, R332EventS20, r11f_EventS00
+// call: __thiscall
 //======================================================================
-bool __thiscall EventMgr::EvtReadExecEx(EventMgr *this, char *pNameEvt, uint8_t emId, uint32_t evtReadFlag)
+bool EventMgr::EvtReadExecEx(EventMgr *this, char *pNameEvt, uint8_t emId, uint32_t evtReadFlag)
 {
-  char *v5; // eax
-  char *v6; // eax
-  char v7; // dl
-  int v8; // ecx
-  int v9; // ecx
-  int v10; // ecx
-  int v11; // ecx
-  int v12; // eax
-  int v13; // eax
-  EventMgr *v14; // esi
-  int v15; // eax
-  char v16; // cl
-  int v17; // edx
-  int i; // eax
-  __int16 v19; // bx
-  GXColor v20; // eax
-  const char *v22; // [esp-8h] [ebp-44h]
-  GXColor s_col; // [esp+10h] [ebp-2Ch] BYREF
-  bool v24; // [esp+17h] [ebp-25h]
-  char v25; // [esp+19h] [ebp-23h]
-  char v26; // [esp+1Ah] [ebp-22h]
-  char v27; // [esp+1Bh] [ebp-21h]
-  char Destination[4]; // [esp+20h] [ebp-1Ch] BYREF
-  char *v29; // [esp+24h] [ebp-18h]
-  int v30; // [esp+28h] [ebp-14h]
-  int v31; // [esp+2Ch] [ebp-10h]
-  int v32; // [esp+30h] [ebp-Ch]
-  int v33; // [esp+34h] [ebp-8h]
+  char *strstrRet;
+  char *nameChangeRet;
+  char v7;
+  int v8;
+  int v9;
+  int v10;
+  int v11;
+  int v12;
+  int v13;
+  EventMgr *eventMgr;
+  int stageNo;
+  char v16;
+  int v17;
+  int i;
+  int16_t evtReadFlag2;
+  GXColor s_col2;
+  const char *v22;
+  GXColor s_col;
+  bool flag;
+  char v25;
+  char v26;
+  char v27;
+  char Destination[4];
+  char *v29;
+  int v30;
+  int v31;
+  int v32;
+  int v33;
 
   s_col = (GXColor)this;
-  v24 = 1;
+  flag = 1;
   if ( (evtReadFlag & 0x200) != 0 && !SceCheckEventStart() )
   {
     do
@@ -142352,13 +142442,13 @@ bool __thiscall EventMgr::EvtReadExecEx(EventMgr *this, char *pNameEvt, uint8_t 
   pG->Flags_SYSTEM_0_54 |= SYS_SCREEN_STOP;
   if ( emId )
     SceSleep(2u);
-  v5 = strstr(pNameEvt, "evd/");
-  v6 = EventMgr::NameChange(this, v5);
-  v7 = v6[5];
-  v25 = v6[6];
-  v26 = v6[7];
+  strstrRet = strstr(pNameEvt, "evd/");
+  nameChangeRet = EventMgr::NameChange(this, strstrRet);
+  v7 = nameChangeRet[5];
+  v25 = nameChangeRet[6];
+  v26 = nameChangeRet[7];
   v8 = 0;
-  v27 = v6[9];
+  v27 = nameChangeRet[9];
   if ( v7 < 0x30 || v7 > 0x39 )
   {
     if ( v7 < 0x61 || v7 > 0x66 )
@@ -142409,10 +142499,10 @@ bool __thiscall EventMgr::EvtReadExecEx(EventMgr *this, char *pNameEvt, uint8_t 
   {
     v10 = v10 + v26 - 0x30;
   }
-  v11 = 0x10 * (((v6[0xA] + 0x10 * (v27 - 0x30) - 0x30) & 0xFFFFFFF) + (v10 << 8));
-  if ( v6[0xB] == 0x63 )
+  v11 = 0x10 * (((nameChangeRet[0xA] + 0x10 * (v27 - 0x30) - 0x30) & 0xFFFFFFF) + (v10 << 8));
+  if ( nameChangeRet[0xB] == 0x63 )
     ++v11;
-  v12 = v6[4] - 0x61;
+  v12 = nameChangeRet[4] - 0x61;
   if ( v12 )
   {
     v13 = v12 - 0x11;
@@ -142431,34 +142521,34 @@ bool __thiscall EventMgr::EvtReadExecEx(EventMgr *this, char *pNameEvt, uint8_t 
     v11 |= 0xC000000u;
   }
   __GXLoadImagePack(v11, 0);
-  v14 = (EventMgr *)s_col;
+  eventMgr = (EventMgr *)s_col;
   if ( !EventMgr::EvtReadSubEx(*(EventMgr **)&s_col, pNameEvt, 0, emId, (uint32_t *)&s_col, EvtReadNoBlock, 0) )
   {
     cLog::err_nullsubver(0, 0, "EventMgr::EvtReadExec : mem over");
-    v24 = 0;
+    flag = 0;
     goto LABEL_94;
   }
   if ( pNameEvt[0xA] == 0x61 || pNameEvt[0xB] == 0x35 )
   {
     if ( (pG->Flags_STATUS_3_5028[0] & STA_DIV_EVENT_ING) == 0 )
     {
-      v15 = pNameEvt[0xB] - 0x30;
-      if ( v15 >= 0 )
+      stageNo = pNameEvt[0xB] - 0x30;
+      if ( stageNo >= 0 )
       {
-        if ( v15 > 5 )
-          v15 = 5;
+        if ( stageNo > 5 )
+          stageNo = 5;
       }
       else
       {
-        v15 = 0;
+        stageNo = 0;
       }
-      if ( v15 == HIBYTE(pG->curRoomId_4FAC) )
-        v15 = 0xFFFFFFFF;
-      MessageControl::loadEventFont(&cMesCtrl, v15);
+      if ( stageNo == HIBYTE(pG->curRoomId_4FAC) )
+        stageNo = 0xFFFFFFFF;
+      MessageControl::loadEventFont(&cMesCtrl, stageNo);
       if ( (pG->Flags_STATUS_3_5028[0] & STA_DIV_EVENT_SET) != 0 )
         pG->Flags_STATUS_3_5028[0] |= STA_DIV_EVENT_ING;
     }
-    *(_DWORD *)Destination = 0x69766F6D;
+    *(uint32_t *)Destination = 0x69766F6D;
     v29 = "COPE_CAMERA";
     v16 = pNameEvt[0xB];
     v17 = 0xB;
@@ -142476,12 +142566,12 @@ bool __thiscall EventMgr::EvtReadExecEx(EventMgr *this, char *pNameEvt, uint8_t 
     Destination[i + 1] = 0x73;
     Destination[i + 2] = 0x66;
     Destination[i + 3] = 0x64;
-    *((_BYTE *)&v29 + i) = 0;
+    *((uint8_t *)&v29 + i) = 0;
     if ( strstr(Destination, "r120s99") )
     {
       v22 = "movie/opening_pal.sfd";
 LABEL_61:
-      *(_DWORD *)Destination = 0;
+      *(uint32_t *)Destination = 0;
       v29 = 0;
       v30 = 0;
       v31 = 0;
@@ -142492,7 +142582,7 @@ LABEL_61:
     }
     if ( strstr(Destination, "r332s10") )
     {
-      *(_DWORD *)Destination = 0;
+      *(uint32_t *)Destination = 0;
       v29 = 0;
       v30 = 0;
       v31 = 0;
@@ -142506,7 +142596,7 @@ LABEL_61:
       goto LABEL_61;
     }
 LABEL_62:
-    v19 = evtReadFlag;
+    evtReadFlag2 = evtReadFlag;
     if ( (evtReadFlag & 2) != 0 )
       cSofdec::Initialize(&Sofdec, Destination, 0x1400u);
     else
@@ -142514,48 +142604,48 @@ LABEL_62:
     MovieStartWait();
     goto LABEL_67;
   }
-  v19 = evtReadFlag;
+  evtReadFlag2 = evtReadFlag;
 LABEL_67:
   if ( EventMgr::SetEvt(&EvtMgr, *(EvdHead **)&s_col, (Event **)&s_col) )
   {
-    v20 = s_col;
-    if ( (v19 & 2) != 0 )
+    s_col2 = s_col;
+    if ( (evtReadFlag2 & 2) != 0 )
     {
-      *(_DWORD *)(*(_DWORD *)&s_col + 0x44) |= 0x100000u;
-      *(_DWORD *)(*(_DWORD *)&v20 + 0x44) |= 0x200u;
+      *(uint32_t *)(*(uint32_t *)&s_col + 0x44) |= 0x100000u;
+      *(uint32_t *)(*(uint32_t *)&s_col2 + 0x44) |= 0x200u;
     }
-    if ( (v19 & 0x400) != 0 )
-      *(_DWORD *)(*(_DWORD *)&v20 + 0x44) |= 8u;
-    if ( (v19 & 0x40) != 0 )
-      *(_DWORD *)(*(_DWORD *)&v20 + 0x44) |= 0x100000u;
-    if ( (v19 & 0x20) != 0 )
-      *(_DWORD *)(*(_DWORD *)&v20 + 0x44) |= 0x800u;
-    if ( (v19 & 0x10) != 0 )
-      *(_DWORD *)(*(_DWORD *)&v20 + 0x44) |= 0x400u;
+    if ( (evtReadFlag2 & 0x400) != 0 )
+      *(uint32_t *)(*(uint32_t *)&s_col2 + 0x44) |= 8u;
+    if ( (evtReadFlag2 & 0x40) != 0 )
+      *(uint32_t *)(*(uint32_t *)&s_col2 + 0x44) |= 0x100000u;
+    if ( (evtReadFlag2 & 0x20) != 0 )
+      *(uint32_t *)(*(uint32_t *)&s_col2 + 0x44) |= 0x800u;
+    if ( (evtReadFlag2 & 0x10) != 0 )
+      *(uint32_t *)(*(uint32_t *)&s_col2 + 0x44) |= 0x400u;
     if ( (evtReadFlag & 0x80) != 0 )
-      *(_DWORD *)(*(_DWORD *)&v20 + 0x44) |= 0x80u;
-    if ( (v19 & 0x100) != 0 )
-      *(_DWORD *)(*(_DWORD *)&v20 + 0x44) |= 0x40u;
-    if ( (v19 & 0x800) != 0 )
-      *(_DWORD *)(*(_DWORD *)&v20 + 0x44) |= 4u;
+      *(uint32_t *)(*(uint32_t *)&s_col2 + 0x44) |= 0x80u;
+    if ( (evtReadFlag2 & 0x100) != 0 )
+      *(uint32_t *)(*(uint32_t *)&s_col2 + 0x44) |= 0x40u;
+    if ( (evtReadFlag2 & 0x800) != 0 )
+      *(uint32_t *)(*(uint32_t *)&s_col2 + 0x44) |= 4u;
   }
-  if ( (v19 & 4) != 0 )
+  if ( (evtReadFlag2 & 4) != 0 )
   {
     SceSleep(1u);
     s_col = (GXColor)0xFF000000;
     FadeSet(FADE_NO_ROOM, 0xFF000000, 0, 0x1Eu, 0, 0x80000000);
   }
-  while ( EventMgr::IsAliveEvt(v14, EvtMgr.NowExeEvtName_1C, 0, AliveEvtTypeNormal) )
+  while ( EventMgr::IsAliveEvt(eventMgr, EvtMgr.NowExeEvtName_1C, 0, AliveEvtTypeNormal) )
     SceSleep(1u);
   cSofdec::DispReset(&Sofdec);
-  if ( (v19 & 2) != 0 || (v19 & 0x40) != 0 )
+  if ( (evtReadFlag2 & 2) != 0 || (evtReadFlag2 & 0x40) != 0 )
   {
     pG->Flags_STATUS_3_5028[0] |= STA_SCREEN_STOP_RESERVE;
     return 1;
   }
   SceSleep(1u);
-  if ( (v19 & 8) == 0 )
-    EventMgr::EvtFree(v14, pNameEvt);
+  if ( (evtReadFlag2 & 8) == 0 )
+    EventMgr::EvtFree(eventMgr, pNameEvt);
 LABEL_94:
   pG->Flags_SYSTEM_0_54 |= SYS_SCREEN_STOP;
   pG->Flags_STATUS_3_5028[0] |= STA_SCREEN_STOP_RESERVE;
@@ -142563,7 +142653,7 @@ LABEL_94:
   pG->Flags_STATUS_2_5024[0] &= ~STA_EFFAREA_USE_CAM;
   CameraControl::Comeback(&CamCtrl, 0);
   SceEventEnd(0);
-  return v24;
+  return flag;
 }
 
 //======================================================================
@@ -142571,44 +142661,45 @@ LABEL_94:
 // FO: 0x00228850 | RVA: 0x00229450 | VA: 0x00629450 | address: VERIFIED
 // 1.1.0 FO: 0x00228980 | RVA: 0x00229580 | VA: 0x00629580 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-bool __thiscall EventMgr::EvtReadExec_BlackOut(EventMgr *this, char *pNameEvt, uint8_t emId, uint32_t evtReadFlag)
+bool EventMgr::EvtReadExec_BlackOut(EventMgr *this, char *pNameEvt, uint8_t emId, uint32_t evtReadFlag)
 {
-  char *v4; // eax
-  char *v5; // esi
-  char v6; // al
-  int v7; // ecx
-  int v8; // edi
-  char v9; // dl
-  int v10; // ecx
-  int v11; // ecx
-  int v12; // ecx
-  int v13; // edi
-  int v14; // ecx
-  char *v15; // edi
-  EventMgr *v16; // esi
-  int v17; // eax
-  char v18; // cl
-  int v19; // esi
-  int i; // eax
-  GXColor v21; // eax
-  const char *v23; // [esp-14h] [ebp-48h]
-  bool v24; // [esp+7h] [ebp-2Dh]
-  char *Str; // [esp+8h] [ebp-2Ch] BYREF
-  GXColor s_col; // [esp+Ch] [ebp-28h] BYREF
-  char v27; // [esp+11h] [ebp-23h]
-  char v28; // [esp+12h] [ebp-22h]
-  char v29; // [esp+13h] [ebp-21h]
-  char Destination[4]; // [esp+18h] [ebp-1Ch] BYREF
-  char *v31; // [esp+1Ch] [ebp-18h]
-  int v32; // [esp+20h] [ebp-14h]
-  int v33; // [esp+24h] [ebp-10h]
-  int v34; // [esp+28h] [ebp-Ch]
-  char v35; // [esp+2Ch] [ebp-8h]
+  char *strstrRet;
+  char *nameChangeRet;
+  char v6;
+  int v7;
+  int v8;
+  char v9;
+  int v10;
+  int v11;
+  int v12;
+  int v13;
+  int v14;
+  char *Str2;
+  EventMgr *eventMgr;
+  int stageNo;
+  char v18;
+  int v19;
+  int i;
+  GXColor s_col2;
+  const char *v23;
+  bool flag;
+  char *Str;
+  GXColor s_col;
+  char v27;
+  char v28;
+  char v29;
+  char Destination[4];
+  char *v31;
+  int v32;
+  int v33;
+  int v34;
+  char v35;
 
   s_col = (GXColor)this;
   Str = pNameEvt;
-  v24 = 1;
+  flag = 1;
   if ( (evtReadFlag & 0x200) != 0 && !SceCheckEventStart() )
   {
     do
@@ -142625,15 +142716,15 @@ bool __thiscall EventMgr::EvtReadExec_BlackOut(EventMgr *this, char *pNameEvt, u
   pG->Flags_SYSTEM_0_54 |= SYS_SCREEN_STOP;
   if ( emId )
     SceSleep(2u);
-  v4 = strstr(Str, "evd/");
-  v5 = EventMgr::NameChange(*(EventMgr **)&s_col, v4);
-  v6 = v5[5];
-  v27 = v5[6];
-  v28 = v5[7];
+  strstrRet = strstr(Str, "evd/");
+  nameChangeRet = EventMgr::NameChange(*(EventMgr **)&s_col, strstrRet);
+  v6 = nameChangeRet[5];
+  v27 = nameChangeRet[6];
+  v28 = nameChangeRet[7];
   v7 = 0;
   v8 = 0;
-  v29 = v5[9];
-  v9 = v5[0xA];
+  v29 = nameChangeRet[9];
+  v9 = nameChangeRet[0xA];
   if ( v6 < 0x30 || v6 > 0x39 )
   {
     if ( v6 < 0x61 || v6 > 0x66 )
@@ -142719,9 +142810,9 @@ bool __thiscall EventMgr::EvtReadExec_BlackOut(EventMgr *this, char *pNameEvt, u
     v13 = v13 + v9 - 0x30;
   }
   v14 = 0x10 * ((v13 & 0xFFFFFFF) + (v12 << 8));
-  if ( v5[0xB] == 0x63 )
+  if ( nameChangeRet[0xB] == 0x63 )
     ++v14;
-  switch ( v5[4] )
+  switch ( nameChangeRet[4] )
   {
     case 'a':
       v14 |= 0xC000000u;
@@ -142734,38 +142825,38 @@ bool __thiscall EventMgr::EvtReadExec_BlackOut(EventMgr *this, char *pNameEvt, u
       break;
   }
   __GXLoadImagePack(v14, 0);
-  v15 = Str;
-  v16 = (EventMgr *)s_col;
+  Str2 = Str;
+  eventMgr = (EventMgr *)s_col;
   if ( !EventMgr::EvtReadSub(*(EventMgr **)&s_col, Str, EvtReadMramLoad, emId, (uint32_t *)&Str, EvtReadNoBlock, 0) )
   {
     cLog::err_nullsubver(0, 0, "EventMgr::EvtReadExec : mem over");
-    v24 = 0;
+    flag = 0;
     goto LABEL_114;
   }
-  if ( v15[0xA] == 0x61 || v15[0xB] == 0x35 )
+  if ( Str2[0xA] == 0x61 || Str2[0xB] == 0x35 )
   {
     if ( (pG->Flags_STATUS_3_5028[0] & STA_DIV_EVENT_ING) == 0 )
     {
-      v17 = v15[0xB] - 0x30;
-      if ( v17 >= 0 )
+      stageNo = Str2[0xB] - 0x30;
+      if ( stageNo >= 0 )
       {
-        if ( v17 > 5 )
-          v17 = 5;
+        if ( stageNo > 5 )
+          stageNo = 5;
       }
       else
       {
-        v17 = 0;
+        stageNo = 0;
       }
-      if ( v17 == HIBYTE(pG->curRoomId_4FAC) )
-        v17 = 0xFFFFFFFF;
-      MessageControl::loadEventFont(&cMesCtrl, v17);
+      if ( stageNo == HIBYTE(pG->curRoomId_4FAC) )
+        stageNo = 0xFFFFFFFF;
+      MessageControl::loadEventFont(&cMesCtrl, stageNo);
       if ( (pG->Flags_STATUS_3_5028[0] & STA_DIV_EVENT_SET) != 0 )
         pG->Flags_STATUS_3_5028[0] |= STA_DIV_EVENT_ING;
     }
     v31 = "COPE_CAMERA";
-    v18 = v15[0xB];
+    v18 = Str2[0xB];
     v19 = 0xB;
-    *(_DWORD *)Destination = 0x69766F6D;
+    *(uint32_t *)Destination = 0x69766F6D;
     v32 = 0;
     v33 = 0;
     v34 = 0;
@@ -142774,13 +142865,13 @@ bool __thiscall EventMgr::EvtReadExec_BlackOut(EventMgr *this, char *pNameEvt, u
     {
       ++v19;
       Destination[i] = v18;
-      v18 = v15[v19];
+      v18 = Str2[v19];
     }
-    Destination[i] = v15[v19];
+    Destination[i] = Str2[v19];
     Destination[i + 1] = 0x73;
     Destination[i + 2] = 0x66;
     Destination[i + 3] = 0x64;
-    *((_BYTE *)&v31 + i) = 0;
+    *((uint8_t *)&v31 + i) = 0;
     if ( strstr(Destination, "r120s99") )
     {
       v23 = "movie/opening_pal.sfd";
@@ -142799,12 +142890,12 @@ LABEL_83:
         else
           cSofdec::Initialize_0(&Sofdec, Destination, 0x400u);
         MovieStartWait();
-        v16 = (EventMgr *)s_col;
+        eventMgr = (EventMgr *)s_col;
         goto LABEL_87;
       }
       v23 = "movie/ending.sfd";
     }
-    *(_DWORD *)Destination = 0;
+    *(uint32_t *)Destination = 0;
     v31 = 0;
     v32 = 0;
     v33 = 0;
@@ -142816,26 +142907,26 @@ LABEL_83:
 LABEL_87:
   if ( EventMgr::SetEvt(&EvtMgr, (EvdHead *)Str, (Event **)&s_col) )
   {
-    v21 = s_col;
+    s_col2 = s_col;
     if ( (evtReadFlag & 2) != 0 )
     {
-      *(_DWORD *)(*(_DWORD *)&s_col + 0x44) |= 0x100000u;
-      *(_DWORD *)(*(_DWORD *)&v21 + 0x44) |= 0x200u;
+      *(uint32_t *)(*(uint32_t *)&s_col + 0x44) |= 0x100000u;
+      *(uint32_t *)(*(uint32_t *)&s_col2 + 0x44) |= 0x200u;
     }
     if ( (evtReadFlag & 0x400) != 0 )
-      *(_DWORD *)(*(_DWORD *)&v21 + 0x44) |= 8u;
+      *(uint32_t *)(*(uint32_t *)&s_col2 + 0x44) |= 8u;
     if ( (evtReadFlag & 0x40) != 0 )
-      *(_DWORD *)(*(_DWORD *)&v21 + 0x44) |= 0x100000u;
+      *(uint32_t *)(*(uint32_t *)&s_col2 + 0x44) |= 0x100000u;
     if ( (evtReadFlag & 0x20) != 0 )
-      *(_DWORD *)(*(_DWORD *)&v21 + 0x44) |= 0x800u;
+      *(uint32_t *)(*(uint32_t *)&s_col2 + 0x44) |= 0x800u;
     if ( (evtReadFlag & 0x10) != 0 )
-      *(_DWORD *)(*(_DWORD *)&v21 + 0x44) |= 0x400u;
+      *(uint32_t *)(*(uint32_t *)&s_col2 + 0x44) |= 0x400u;
     if ( (evtReadFlag & 0x80) != 0 )
-      *(_DWORD *)(*(_DWORD *)&v21 + 0x44) |= 0x80u;
+      *(uint32_t *)(*(uint32_t *)&s_col2 + 0x44) |= 0x80u;
     if ( (evtReadFlag & 0x100) != 0 )
-      *(_DWORD *)(*(_DWORD *)&v21 + 0x44) |= 0x40u;
+      *(uint32_t *)(*(uint32_t *)&s_col2 + 0x44) |= 0x40u;
     if ( (evtReadFlag & 0x800) != 0 )
-      *(_DWORD *)(*(_DWORD *)&v21 + 0x44) |= 4u;
+      *(uint32_t *)(*(uint32_t *)&s_col2 + 0x44) |= 4u;
   }
   if ( (evtReadFlag & 4) != 0 )
   {
@@ -142844,7 +142935,7 @@ LABEL_87:
     Str = 0;
     FadeSet(FADE_NO_ROOM, 0xFF000000, 0, 0x1Eu, 0, 0x80000000);
   }
-  while ( EventMgr::IsAliveEvt(v16, EvtMgr.NowExeEvtName_1C, 0, AliveEvtTypeNormal) )
+  while ( EventMgr::IsAliveEvt(eventMgr, EvtMgr.NowExeEvtName_1C, 0, AliveEvtTypeNormal) )
     SceSleep(1u);
   pG->Flags_SYSTEM_0_54 |= SYS_SCREEN_STOP;
   pG->Flags_STATUS_3_5028[0] &= ~STA_SCREEN_STOP_RESERVE;
@@ -142871,7 +142962,7 @@ LABEL_87:
     return 1;
   }
   if ( (evtReadFlag & 8) == 0 )
-    EventMgr::EvtFree(v16, v15);
+    EventMgr::EvtFree(eventMgr, Str2);
 LABEL_114:
   s_col = (GXColor)0xFF000000;
   Str = 0;
@@ -142887,7 +142978,7 @@ LABEL_114:
   pG->Flags_STATUS_2_5024[0] &= ~STA_EFFAREA_USE_CAM;
   CameraControl::Comeback(&CamCtrl, 0);
   SceEventEnd(0);
-  return v24;
+  return flag;
 }
 
 //======================================================================
@@ -142895,44 +142986,46 @@ LABEL_114:
 // FO: 0x00229040 | RVA: 0x00229C40 | VA: 0x00629C40 | address: VERIFIED
 // 1.1.0 FO: 0x00229170 | RVA: 0x00229D70 | VA: 0x00629D70 | code: same
 // called by: nobody found
+// does: Loads and plays a cutscene with a given fade time.
+// call: __thiscall
 //======================================================================
-bool __thiscall EventMgr::EvtReadExecFadeCnt(
+bool EventMgr::EvtReadExecFadeCnt(
         EventMgr *this,
         char *pNameEvt,
         uint8_t emId,
         uint32_t evtReadFlag,
         uint32_t fade_time)
 {
-  char *v5; // eax
-  char *v6; // eax
-  char v7; // dl
-  int v8; // ecx
-  int v9; // esi
-  char v10; // bl
-  int v11; // ecx
-  int v12; // ecx
-  int v13; // ecx
-  int v14; // esi
-  int v15; // ecx
-  int v16; // eax
-  int v17; // eax
-  int v18; // eax
-  char v19; // cl
-  int v20; // edx
-  int i; // eax
-  __int16 v22; // bx
-  GXColor v23; // eax
-  const char *v25; // [esp-8h] [ebp-44h]
-  bool v27; // [esp+17h] [ebp-25h]
-  char Destination[4]; // [esp+18h] [ebp-24h] BYREF
-  char *v29; // [esp+1Ch] [ebp-20h]
-  int v30; // [esp+20h] [ebp-1Ch]
-  int v31; // [esp+24h] [ebp-18h]
-  int v32; // [esp+28h] [ebp-14h]
-  int v33; // [esp+2Ch] [ebp-10h]
-  GXColor s_col; // [esp+30h] [ebp-Ch] BYREF
+  char *strstrRet;
+  char *nameChangeRet;
+  char v7;
+  int v8;
+  int v9;
+  char v10;
+  int v11;
+  int v12;
+  int v13;
+  int v14;
+  int v15;
+  int v16;
+  int v17;
+  int stageNo;
+  char v19;
+  int v20;
+  int i;
+  int16_t evtReadFlag2;
+  GXColor s_col2;
+  const char *v25;
+  bool flag;
+  char Destination[4];
+  char *v29;
+  int v30;
+  int v31;
+  int v32;
+  int v33;
+  GXColor s_col;
 
-  v27 = 1;
+  flag = 1;
   if ( (evtReadFlag & 0x200) != 0 && !SceCheckEventStart() )
   {
     do
@@ -142946,15 +143039,15 @@ bool __thiscall EventMgr::EvtReadExecFadeCnt(
   pG->Flags_SYSTEM_0_54 |= SYS_SCREEN_STOP;
   if ( emId )
     SceSleep(2u);
-  v5 = strstr(pNameEvt, "evd/");
-  v6 = EventMgr::NameChange(this, v5);
-  v7 = v6[5];
-  s_col.g = v6[6];
-  s_col.b = v6[7];
+  strstrRet = strstr(pNameEvt, "evd/");
+  nameChangeRet = EventMgr::NameChange(this, strstrRet);
+  v7 = nameChangeRet[5];
+  s_col.g = nameChangeRet[6];
+  s_col.b = nameChangeRet[7];
   v8 = 0;
   v9 = 0;
-  s_col.a = v6[9];
-  v10 = v6[0xA];
+  s_col.a = nameChangeRet[9];
+  v10 = nameChangeRet[0xA];
   if ( v7 < 0x30 || v7 > 0x39 )
   {
     if ( v7 < 0x61 || v7 > 0x66 )
@@ -143040,9 +143133,9 @@ bool __thiscall EventMgr::EvtReadExecFadeCnt(
     v14 = v14 + v10 - 0x30;
   }
   v15 = 0x10 * ((v14 & 0xFFFFFFF) + (v13 << 8));
-  if ( v6[0xB] == 0x63 )
+  if ( nameChangeRet[0xB] == 0x63 )
     ++v15;
-  v16 = v6[4] - 0x61;
+  v16 = nameChangeRet[4] - 0x61;
   if ( v16 )
   {
     v17 = v16 - 0x11;
@@ -143064,30 +143157,30 @@ bool __thiscall EventMgr::EvtReadExecFadeCnt(
   if ( !EventMgr::EvtReadSub(this, pNameEvt, EvtReadMramLoad, emId, (uint32_t *)&s_col, EvtReadNoBlock, 0) )
   {
     cLog::err_nullsubver(0, 0, "EventMgr::EvtReadExec : mem over");
-    v27 = 0;
+    flag = 0;
     goto LABEL_112;
   }
   if ( pNameEvt[0xA] == 0x61 || pNameEvt[0xB] == 0x35 )
   {
     if ( (pG->Flags_STATUS_3_5028[0] & STA_DIV_EVENT_ING) == 0 )
     {
-      v18 = pNameEvt[0xB] - 0x30;
-      if ( v18 >= 0 )
+      stageNo = pNameEvt[0xB] - 0x30;
+      if ( stageNo >= 0 )
       {
-        if ( v18 > 5 )
-          v18 = 5;
+        if ( stageNo > 5 )
+          stageNo = 5;
       }
       else
       {
-        v18 = 0;
+        stageNo = 0;
       }
-      if ( v18 == HIBYTE(pG->curRoomId_4FAC) )
-        v18 = 0xFFFFFFFF;
-      MessageControl::loadEventFont(&cMesCtrl, v18);
+      if ( stageNo == HIBYTE(pG->curRoomId_4FAC) )
+        stageNo = 0xFFFFFFFF;
+      MessageControl::loadEventFont(&cMesCtrl, stageNo);
       if ( (pG->Flags_STATUS_3_5028[0] & STA_DIV_EVENT_SET) != 0 )
         pG->Flags_STATUS_3_5028[0] |= STA_DIV_EVENT_ING;
     }
-    *(_DWORD *)Destination = 0x69766F6D;
+    *(uint32_t *)Destination = 0x69766F6D;
     v29 = "COPE_CAMERA";
     v19 = pNameEvt[0xB];
     v20 = 0xB;
@@ -143105,12 +143198,12 @@ bool __thiscall EventMgr::EvtReadExecFadeCnt(
     Destination[i + 1] = 0x73;
     Destination[i + 2] = 0x66;
     Destination[i + 3] = 0x64;
-    *((_BYTE *)&v29 + i) = 0;
+    *((uint8_t *)&v29 + i) = 0;
     if ( strstr(Destination, "r120s99") )
     {
       v25 = "movie/opening_pal.sfd";
 LABEL_79:
-      *(_DWORD *)Destination = 0;
+      *(uint32_t *)Destination = 0;
       v29 = 0;
       v30 = 0;
       v31 = 0;
@@ -143121,7 +143214,7 @@ LABEL_79:
     }
     if ( strstr(Destination, "r332s10") )
     {
-      *(_DWORD *)Destination = 0;
+      *(uint32_t *)Destination = 0;
       v29 = 0;
       v30 = 0;
       v31 = 0;
@@ -143135,7 +143228,7 @@ LABEL_79:
       goto LABEL_79;
     }
 LABEL_80:
-    v22 = evtReadFlag;
+    evtReadFlag2 = evtReadFlag;
     if ( (evtReadFlag & 2) != 0 )
       cSofdec::Initialize(&Sofdec, Destination, 0x1400u);
     else
@@ -143143,32 +143236,32 @@ LABEL_80:
     MovieStartWait();
     goto LABEL_85;
   }
-  v22 = evtReadFlag;
+  evtReadFlag2 = evtReadFlag;
 LABEL_85:
   if ( EventMgr::SetEvt(&EvtMgr, *(EvdHead **)&s_col, (Event **)&s_col) )
   {
-    v23 = s_col;
-    if ( (v22 & 2) != 0 )
+    s_col2 = s_col;
+    if ( (evtReadFlag2 & 2) != 0 )
     {
-      *(_DWORD *)(*(_DWORD *)&s_col + 0x44) |= 0x100000u;
-      *(_DWORD *)(*(_DWORD *)&v23 + 0x44) |= 0x200u;
+      *(uint32_t *)(*(uint32_t *)&s_col + 0x44) |= 0x100000u;
+      *(uint32_t *)(*(uint32_t *)&s_col2 + 0x44) |= 0x200u;
     }
-    if ( (v22 & 0x400) != 0 )
-      *(_DWORD *)(*(_DWORD *)&v23 + 0x44) |= 8u;
-    if ( (v22 & 0x40) != 0 )
-      *(_DWORD *)(*(_DWORD *)&v23 + 0x44) |= 0x100000u;
-    if ( (v22 & 0x20) != 0 )
-      *(_DWORD *)(*(_DWORD *)&v23 + 0x44) |= 0x800u;
-    if ( (v22 & 0x10) != 0 )
-      *(_DWORD *)(*(_DWORD *)&v23 + 0x44) |= 0x400u;
+    if ( (evtReadFlag2 & 0x400) != 0 )
+      *(uint32_t *)(*(uint32_t *)&s_col2 + 0x44) |= 8u;
+    if ( (evtReadFlag2 & 0x40) != 0 )
+      *(uint32_t *)(*(uint32_t *)&s_col2 + 0x44) |= 0x100000u;
+    if ( (evtReadFlag2 & 0x20) != 0 )
+      *(uint32_t *)(*(uint32_t *)&s_col2 + 0x44) |= 0x800u;
+    if ( (evtReadFlag2 & 0x10) != 0 )
+      *(uint32_t *)(*(uint32_t *)&s_col2 + 0x44) |= 0x400u;
     if ( (evtReadFlag & 0x80) != 0 )
-      *(_DWORD *)(*(_DWORD *)&v23 + 0x44) |= 0x80u;
-    if ( (v22 & 0x100) != 0 )
-      *(_DWORD *)(*(_DWORD *)&v23 + 0x44) |= 0x40u;
-    if ( (v22 & 0x800) != 0 )
-      *(_DWORD *)(*(_DWORD *)&v23 + 0x44) |= 4u;
+      *(uint32_t *)(*(uint32_t *)&s_col2 + 0x44) |= 0x80u;
+    if ( (evtReadFlag2 & 0x100) != 0 )
+      *(uint32_t *)(*(uint32_t *)&s_col2 + 0x44) |= 0x40u;
+    if ( (evtReadFlag2 & 0x800) != 0 )
+      *(uint32_t *)(*(uint32_t *)&s_col2 + 0x44) |= 4u;
   }
-  if ( (v22 & 4) != 0 )
+  if ( (evtReadFlag2 & 4) != 0 )
   {
     SceSleep(1u);
     s_col = (GXColor)0xFF000000;
@@ -143177,12 +143270,12 @@ LABEL_85:
   while ( EventMgr::IsAliveEvt(this, EvtMgr.NowExeEvtName_1C, 0, AliveEvtTypeNormal) )
     SceSleep(1u);
   cSofdec::DispReset(&Sofdec);
-  if ( (v22 & 2) != 0 || (v22 & 0x40) != 0 )
+  if ( (evtReadFlag2 & 2) != 0 || (evtReadFlag2 & 0x40) != 0 )
   {
     pG->Flags_STATUS_3_5028[0] |= STA_SCREEN_STOP_RESERVE;
     return 1;
   }
-  if ( (v22 & 8) == 0 )
+  if ( (evtReadFlag2 & 8) == 0 )
     EventMgr::EvtFree(this, pNameEvt);
 LABEL_112:
   pG->Flags_SYSTEM_0_54 |= SYS_SCREEN_STOP;
@@ -143191,7 +143284,7 @@ LABEL_112:
   pG->Flags_STATUS_2_5024[0] &= ~STA_EFFAREA_USE_CAM;
   CameraControl::Comeback(&CamCtrl, 0);
   SceEventEnd(0);
-  return v27;
+  return flag;
 }
 
 //======================================================================
@@ -143201,7 +143294,7 @@ LABEL_112:
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-double __cdecl call_tan_22A350(float a1)
+double call_tan_22A350(float a1)
 {
   return (float)tan(a1);
 }
@@ -143213,12 +143306,11 @@ double __cdecl call_tan_22A350(float a1)
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-char __cdecl set_isBottleCap_22A370(char a1)
+char set_isBottleCap_22A370(char a1)
 {
   isBottleCap = a1;
   return a1;
 }
-// 863A5A: using guessed type char isBottleCap;
 
 //======================================================================
 // dynInit_flt_858D9C_plusPi_6FD6A0
@@ -143231,6 +143323,4 @@ void dynInit_flt_858D9C_plusPi_6FD6A0()
 {
   flt_858D9C = flt_803C2C + 3.141592741012573;
 }
-// 803C2C: using guessed type float flt_803C2C;
-// 858D9C: using guessed type float flt_858D9C;
 

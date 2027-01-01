@@ -102,7 +102,7 @@ float flt_858448; // weak | EXE VA 0x00C54BC8 (1.1.0: 0x00C58448) VERIFIED
 // 1.1.0 FO: 0x00207210 | RVA: 0x00207E10 | VA: 0x00607E10 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl EspgenDummyMove(cEspgen *pEspgen)
+void EspgenDummyMove(cEspgen *pEspgen)
 {
   cLog::err_nullsubver(0, 0, "ESP_CTRL : CTRL_ID[%d] invalid.", pEspgen->Id_11);
 }
@@ -113,7 +113,7 @@ void __cdecl EspgenDummyMove(cEspgen *pEspgen)
 // 1.1.0 FO: 0x00207250 | RVA: 0x00207E50 | VA: 0x00607E50 | code: same
 // called by: gameRoomInit
 //======================================================================
-BOOL __cdecl EspgenRoomInit()
+BOOL EspgenRoomInit()
 {
   EspgenArray = 0;
   nEspgen = 0;
@@ -121,8 +121,6 @@ BOOL __cdecl EspgenRoomInit()
   EspWaterInit();
   return 1;
 }
-// 8582D4: using guessed type int nEspgen;
-// 8582D8: using guessed type int g_Call_no;
 
 //======================================================================
 // GetEspgenIdMax
@@ -130,7 +128,7 @@ BOOL __cdecl EspgenRoomInit()
 // 1.1.0 FO: 0x00207280 | RVA: 0x00207E80 | VA: 0x00607E80 | code: same
 // called by: nobody found
 //======================================================================
-ESPGEN_ID __cdecl GetEspgenIdMax()
+ESPGEN_ID GetEspgenIdMax()
 {
   return 0x46;
 }
@@ -141,7 +139,7 @@ ESPGEN_ID __cdecl GetEspgenIdMax()
 // 1.1.0 FO: 0x00207290 | RVA: 0x00207E90 | VA: 0x00607E90 | code: same
 // called by: nobody found
 //======================================================================
-BOOL __cdecl EspgenArrayFree()
+BOOL EspgenArrayFree()
 {
   if ( !EspgenArray )
     return 0;
@@ -156,37 +154,36 @@ BOOL __cdecl EspgenArrayFree()
 // 1.1.0 FO: 0x002072C0 | RVA: 0x00207EC0 | VA: 0x00607EC0 | code: same
 // called by: GetSandWork, GetWaterWork, GetWaterWork45, PullEspEspgen
 //======================================================================
-BOOL __cdecl PullEspgen(cEspgen **ppEspgen)
+BOOL PullEspgen(cEspgen **ppEspgen)
 {
-  unsigned int v1; // ecx
-  cEspgen *v2; // esi
-  BOOL result; // eax
-  uint8_t Be_flg_10; // dl
+  uint32_t v1;
+  cEspgen *espgen;
+  BOOL result;
+  uint8_t Be_flg;
 
   v1 = nEspgen;
-  v2 = (cEspgen *)((char *)EspgenArray + 0xD0 * nEspgen - 0xD0);
+  espgen = (cEspgen *)((char *)EspgenArray + 0xD0 * nEspgen - 0xD0);
   result = 0;
   *ppEspgen = &g_DmyEspgen;
   if ( v1 )
   {
     while ( 1 )
     {
-      Be_flg_10 = v2->Be_flg_10;
-      if ( (Be_flg_10 & 1) == 0 || (Be_flg_10 & 2) != 0 )
+      Be_flg = espgen->Be_flg_10;
+      if ( (Be_flg & 1) == 0 || (Be_flg & 2) != 0 )
         break;
       ++result;
-      v2 = (cEspgen *)((char *)v2 + 0xFFFFFF30);
+      espgen = (cEspgen *)((char *)espgen + 0xFFFFFF30);
       if ( result >= v1 )
         return 0;
     }
-    bzero(v2, 0xD0u);
-    v2->Be_flg_10 |= 1u;
-    *ppEspgen = v2;
-    return v2 != &g_DmyEspgen;
+    bzero(espgen, 0xD0u);
+    espgen->Be_flg_10 |= 1u;
+    *ppEspgen = espgen;
+    return espgen != &g_DmyEspgen;
   }
   return result;
 }
-// 8582D4: using guessed type int nEspgen;
 
 //======================================================================
 // PushEspgen
@@ -194,30 +191,28 @@ BOOL __cdecl PullEspgen(cEspgen **ppEspgen)
 // 1.1.0 FO: 0x00207360 | RVA: 0x00207F60 | VA: 0x00607F60 | code: same
 // called by: EspgenSeqSet, SetEsp, SetSandWork, SetWaterWork, SetWaterWork45, espgen00_Update, espgen00_UpdateMatrix, espgen02_Update (+2 more)
 //======================================================================
-void __cdecl PushEspgen(cEspgen *pEspgen)
+void PushEspgen(cEspgen *pEspgen)
 {
-  uint8_t Be_flg_10; // al
-  uint8_t Id_11; // al
+  uint8_t Be_flg;
+  uint8_t Id;
   void (__cdecl *v3)(cEspgen *); // eax
 
-  Be_flg_10 = pEspgen->Be_flg_10;
-  if ( (Be_flg_10 & 1) != 0 && (Be_flg_10 & 2) == 0 )
+  Be_flg = pEspgen->Be_flg_10;
+  if ( (Be_flg & 1) != 0 && (Be_flg & 2) == 0 )
   {
-    pEspgen->Be_flg_10 = Be_flg_10 | 2;
-    Id_11 = pEspgen->Id_11;
-    if ( Id_11 < 0x46u )
+    pEspgen->Be_flg_10 = Be_flg | 2;
+    Id = pEspgen->Id_11;
+    if ( Id < 0x46u )
     {
-      if ( Id_11 >= 0x40u )
-        v3 = (void (__cdecl *)(cEspgen *))EspgenDestructTblApp[Id_11];// --> EspgenDestructTblApp_actual
+      if ( Id >= 0x40u )
+        v3 = (void (__cdecl *)(cEspgen *))EspgenDestructTblApp[Id];// --> EspgenDestructTblApp_actual
       else
-        v3 = (void (__cdecl *)(cEspgen *))EspgenDestructTbl[Id_11];
+        v3 = (void (__cdecl *)(cEspgen *))EspgenDestructTbl[Id];
       if ( v3 )
         v3(pEspgen);
     }
   }
 }
-// 803120: using guessed type int EspgenDestructTblApp[5];
-// 8582E0: using guessed type int EspgenDestructTbl[64];
 
 //======================================================================
 // PullEspgenFront
@@ -225,37 +220,36 @@ void __cdecl PushEspgen(cEspgen *pEspgen)
 // 1.1.0 FO: 0x002073C0 | RVA: 0x00207FC0 | VA: 0x00607FC0 | code: same
 // called by: PullEspEspgen
 //======================================================================
-BOOL __cdecl PullEspgenFront(cEspgen **ppEspgen)
+BOOL PullEspgenFront(cEspgen **ppEspgen)
 {
-  unsigned int v1; // edx
-  cEspgen *v2; // esi
-  BOOL result; // eax
-  uint8_t Be_flg_10; // cl
+  uint32_t v1;
+  cEspgen *espgen;
+  BOOL result;
+  uint8_t Be_flg;
 
   v1 = nEspgen;
-  v2 = EspgenArray;
+  espgen = EspgenArray;
   result = 0;
   *ppEspgen = &g_DmyEspgen;
   if ( v1 )
   {
     while ( 1 )
     {
-      Be_flg_10 = v2->Be_flg_10;
-      if ( (Be_flg_10 & 1) == 0 || (Be_flg_10 & 2) != 0 )
+      Be_flg = espgen->Be_flg_10;
+      if ( (Be_flg & 1) == 0 || (Be_flg & 2) != 0 )
         break;
       ++result;
-      v2 = (cEspgen *)((char *)v2 + 0xD0);
+      espgen = (cEspgen *)((char *)espgen + 0xD0);
       if ( result >= v1 )
         return 0;
     }
-    bzero(v2, 0xD0u);
-    v2->Be_flg_10 |= 1u;
-    *ppEspgen = v2;
-    return v2 != &g_DmyEspgen;
+    bzero(espgen, 0xD0u);
+    espgen->Be_flg_10 |= 1u;
+    *ppEspgen = espgen;
+    return espgen != &g_DmyEspgen;
   }
   return result;
 }
-// 8582D4: using guessed type int nEspgen;
 
 //======================================================================
 // EspgenArrayClear
@@ -263,44 +257,41 @@ BOOL __cdecl PullEspgenFront(cEspgen **ppEspgen)
 // 1.1.0 FO: 0x00207450 | RVA: 0x00208050 | VA: 0x00608050 | code: same
 // called by: EffectDeleteAll
 //======================================================================
-void __cdecl EspgenArrayClear()
+void EspgenArrayClear()
 {
-  unsigned int v0; // edi
-  uint8_t *p_Id_11; // esi
-  uint8_t v2; // al
-  uint8_t v3; // al
+  uint32_t v0;
+  uint8_t *p_Id;
+  uint8_t v2;
+  uint8_t v3;
   void (__cdecl *v4)(uint8_t *); // eax
 
   v0 = 0;
   if ( nEspgen )
   {
-    p_Id_11 = &EspgenArray->Id_11;
+    p_Id = &EspgenArray->Id_11;
     do
     {
-      v2 = p_Id_11[0xFFFFFFFF];
+      v2 = p_Id[-1];
       if ( (v2 & 1) != 0 && (v2 & 2) == 0 )
       {
-        p_Id_11[0xFFFFFFFF] = v2 | 2;
-        v3 = *p_Id_11;
-        if ( *p_Id_11 < 0x46u )
+        p_Id[-1] = v2 | 2;
+        v3 = *p_Id;
+        if ( *p_Id < 0x46u )
         {
           if ( v3 >= 0x40u )
             v4 = (void (__cdecl *)(uint8_t *))EspgenDestructTblApp[v3];
           else
             v4 = (void (__cdecl *)(uint8_t *))EspgenDestructTbl[v3];
           if ( v4 )
-            v4(p_Id_11 + 0xFFFFFFEF);
+            v4(p_Id + 0xFFFFFFEF);
         }
       }
       ++v0;
-      p_Id_11 += 0xD0;
+      p_Id += 0xD0;
     }
     while ( v0 < nEspgen );
   }
 }
-// 803120: using guessed type int EspgenDestructTblApp[5];
-// 8582D4: using guessed type int nEspgen;
-// 8582E0: using guessed type int EspgenDestructTbl[64];
 
 //======================================================================
 // EspgenMove
@@ -308,16 +299,16 @@ void __cdecl EspgenArrayClear()
 // 1.1.0 FO: 0x002074D0 | RVA: 0x002080D0 | VA: 0x006080D0 | code: same
 // called by: EspGenLoopMove, SubScreenTask, gameMainLoop
 //======================================================================
-BOOL __cdecl EspgenMove()
+BOOL EspgenMove()
 {
-  int v0; // ebx
-  unsigned int v1; // edi
-  uint8_t *p_Id_11; // esi
-  uint8_t v3; // al
-  uint8_t v4; // al
-  uint8_t v5; // al
-  cEspgen *v7; // [esp-8h] [ebp-14h]
-  char v8; // [esp+Bh] [ebp-1h]
+  int v0;
+  uint32_t v1;
+  uint8_t *p_Id;
+  uint8_t v3;
+  uint8_t v4;
+  uint8_t v5;
+  cEspgen *espgen;
+  char v8;
 
   v0 = (LOBYTE(pG->Flags_STATUS_1_5020[0]) >> 1) & 1;
   flt_858448 = pG->deltaTime_70 + flt_858448;
@@ -330,48 +321,42 @@ BOOL __cdecl EspgenMove()
   v1 = 0;
   if ( nEspgen )
   {
-    p_Id_11 = &EspgenArray->Id_11;
+    p_Id = &EspgenArray->Id_11;
     do
     {
-      if ( v8 || (v3 = *p_Id_11, *p_Id_11 == 0x42) || v3 == 0x45 || v3 == 1 || v3 == g_espgenForceFullUpdate )
+      if ( v8 || (v3 = *p_Id, *p_Id == 0x42) || v3 == 0x45 || v3 == 1 || v3 == g_espgenForceFullUpdate )
       {
         if ( g_espgenReportCurNum_mb )
-          OSReport("ESPGEN: %d", *p_Id_11);
-        v4 = p_Id_11[0xFFFFFFFF];
+          OSReport("ESPGEN: %d", *p_Id);
+        v4 = p_Id[-1];
         if ( (v4 & 2) != 0 )
         {
-          p_Id_11[0xFFFFFFFF] = v4 & 0xFC;
+          p_Id[-1] = v4 & 0xFC;
         }
-        else if ( (v4 & 1) != 0 && ((pG->Flags_STATUS_1_5020[0] & STA_SUSPEND) == 0 || (p_Id_11[0xFFFFFFEF] & 1) != 0) )
+        else if ( (v4 & 1) != 0 && ((pG->Flags_STATUS_1_5020[0] & STA_SUSPEND) == 0 || (p_Id[-17] & 1) != 0) )
         {
-          v5 = *p_Id_11;
-          if ( *p_Id_11 >= 0x46u )
+          v5 = *p_Id;
+          if ( *p_Id >= 0x46u )
           {
             cLog::err_nullsubver(0, 0, "ESP_CTRL : CTRL_ID[%x] is invalid.", v5);
           }
-          else if ( !v0 || *(__int16 *)(p_Id_11 + 0xFFFFFFEF) < 0 )
+          else if ( !v0 || *(int16_t *)(p_Id + 0xFFFFFFEF) < 0 )
           {
-            v7 = (cEspgen *)(p_Id_11 + 0xFFFFFFEF);
+            espgen = (cEspgen *)(p_Id + 0xFFFFFFEF);
             if ( v5 >= 0x40u )
-              ((void (__cdecl *)(cEspgen *))EspgenMoveTblApp[v5])(v7);// --> EspgenMoveTblApp_actual
+              ((void (__cdecl *)(cEspgen *))EspgenMoveTblApp[v5])(espgen);// --> EspgenMoveTblApp_actual
             else
-              EspgenMoveTbl[v5](v7);
+              EspgenMoveTbl[v5](espgen);
           }
         }
       }
       ++v1;
-      p_Id_11 += 0xD0;
+      p_Id += 0xD0;
     }
     while ( v1 < nEspgen );
   }
   return 1;
 }
-// 8030D8: using guessed type int EspgenMoveTblApp[6];
-// 803238: using guessed type void (__cdecl *EspgenMoveTbl[64])(cEspgen *pEspgen);
-// 803538: using guessed type int g_espgenForceFullUpdate;
-// 8582D4: using guessed type int nEspgen;
-// 858444: using guessed type char g_espgenReportCurNum_mb;
-// 858448: using guessed type float flt_858448;
 
 //======================================================================
 // EspgenTrans
@@ -379,12 +364,12 @@ BOOL __cdecl EspgenMove()
 // 1.1.0 FO: 0x00207670 | RVA: 0x00208270 | VA: 0x00608270 | code: same
 // called by: Trans
 //======================================================================
-BOOL __cdecl EspgenTrans()
+BOOL EspgenTrans()
 {
-  int v0; // edi
-  uint8_t *i; // esi
-  uint8_t v2; // al
-  uint8_t v3; // al
+  int v0;
+  uint8_t *i;
+  uint8_t v2;
+  uint8_t v3;
   void (__cdecl *v4)(uint8_t *); // eax
 
   v0 = 0;
@@ -392,8 +377,8 @@ BOOL __cdecl EspgenTrans()
   {
     for ( i = &EspgenArray->Id_11; ; i += 0xD0 )
     {
-      v2 = i[0xFFFFFFFF];
-      if ( (v2 & 1) == 0 || (v2 & 2) != 0 || (pG->Flags_STATUS_1_5020[0] & STA_SUSPEND) != 0 && (i[0xFFFFFFEF] & 1) == 0 )
+      v2 = i[-1];
+      if ( (v2 & 1) == 0 || (v2 & 2) != 0 || (pG->Flags_STATUS_1_5020[0] & STA_SUSPEND) != 0 && (i[-17] & 1) == 0 )
         goto LABEL_14;
       v3 = *i;
       if ( *i >= 0x46u )
@@ -407,7 +392,7 @@ BOOL __cdecl EspgenTrans()
       if ( v4 )
         goto LABEL_10;
 LABEL_14:
-      if ( ++v0 >= (unsigned int)nEspgen )
+      if ( ++v0 >= (uint32_t)nEspgen )
         return 1;
     }
     v4 = (void (__cdecl *)(uint8_t *))EspgenTransTblApp[v3];// -> EspgenTransTblApp_actual
@@ -419,9 +404,6 @@ LABEL_10:
   }
   return 1;
 }
-// 8030F0: using guessed type int EspgenTransTblApp[];
-// 803338: using guessed type int EspgenTransTbl[];
-// 8582D4: using guessed type int nEspgen;
 
 //======================================================================
 // EspgenDelete
@@ -429,29 +411,29 @@ LABEL_10:
 // 1.1.0 FO: 0x00207750 | RVA: 0x00208350 | VA: 0x00608350 | code: same
 // called by: EffectEspgenDelete, EventAllEffDelete, EventCutEffDelete
 //======================================================================
-void __cdecl EspgenDelete(ESP_CORE_FLG Core_flg, uint8_t Core_kind, void *Core_pEm)
+void EspgenDelete(ESP_CORE_FLG Core_flg, uint8_t Core_kind, void *Core_pEm)
 {
-  unsigned int v3; // edi
-  uint8_t *p_Be_flg_10; // esi
-  uint8_t v5; // al
-  uint8_t v6; // al
+  uint32_t v3;
+  uint8_t *p_Be_flg;
+  uint8_t v5;
+  uint8_t v6;
   void (__cdecl *v7)(uint8_t *); // eax
 
   v3 = 0;
   if ( nEspgen )
   {
-    p_Be_flg_10 = &EspgenArray->Be_flg_10;
+    p_Be_flg = &EspgenArray->Be_flg_10;
     do
     {
-      v5 = *p_Be_flg_10;
-      if ( (*p_Be_flg_10 & 1) != 0
+      v5 = *p_Be_flg;
+      if ( (*p_Be_flg & 1) != 0
         && (v5 & 2) == 0
-        && (Core_flg == ESP_CORE_FLAG_NONE || *((_WORD *)p_Be_flg_10 + 0xFFFFFFF8) == Core_flg)
-        && (!Core_kind || p_Be_flg_10[0xFFFFFFF2] == Core_kind)
-        && (!Core_pEm || *((void **)p_Be_flg_10 + 0xFFFFFFFE) == Core_pEm) )
+        && (Core_flg == ESP_CORE_FLAG_NONE || *((uint16_t *)p_Be_flg + 0xFFFFFFF8) == Core_flg)
+        && (!Core_kind || p_Be_flg[-14] == Core_kind)
+        && (!Core_pEm || *((void **)p_Be_flg + 0xFFFFFFFE) == Core_pEm) )
       {
-        *p_Be_flg_10 = v5 | 2;
-        v6 = p_Be_flg_10[1];
+        *p_Be_flg = v5 | 2;
+        v6 = p_Be_flg[1];
         if ( v6 < 0x46u )
         {
           if ( v6 >= 0x40u )
@@ -459,18 +441,15 @@ void __cdecl EspgenDelete(ESP_CORE_FLG Core_flg, uint8_t Core_kind, void *Core_p
           else
             v7 = (void (__cdecl *)(uint8_t *))EspgenDestructTbl[v6];
           if ( v7 )
-            v7(p_Be_flg_10 + 0xFFFFFFF0);
+            v7(p_Be_flg + 0xFFFFFFF0);
         }
       }
       ++v3;
-      p_Be_flg_10 += 0xD0;
+      p_Be_flg += 0xD0;
     }
     while ( v3 < nEspgen );
   }
 }
-// 803120: using guessed type int EspgenDestructTblApp[5];
-// 8582D4: using guessed type int nEspgen;
-// 8582E0: using guessed type int EspgenDestructTbl[64];
 
 //======================================================================
 // EspgenDeleteEvent
@@ -478,47 +457,44 @@ void __cdecl EspgenDelete(ESP_CORE_FLG Core_flg, uint8_t Core_kind, void *Core_p
 // 1.1.0 FO: 0x00207810 | RVA: 0x00208410 | VA: 0x00608410 | code: same
 // called by: EffectEventDelete
 //======================================================================
-void __cdecl EspgenDeleteEvent()
+void EspgenDeleteEvent()
 {
-  unsigned int v0; // edi
-  uint8_t *p_Id_11; // esi
-  uint8_t v2; // al
-  uint8_t v3; // al
+  uint32_t v0;
+  uint8_t *p_Id;
+  uint8_t v2;
+  uint8_t v3;
   void (__cdecl *v4)(uint8_t *); // eax
 
   v0 = 0;
   if ( nEspgen )
   {
-    p_Id_11 = &EspgenArray->Id_11;
+    p_Id = &EspgenArray->Id_11;
     do
     {
-      v2 = p_Id_11[0xFFFFFFFF];
+      v2 = p_Id[-1];
       if ( (v2 & 1) != 0
         && (v2 & 2) == 0
-        && (*(_WORD *)(p_Id_11 + 0xFFFFFFEF) & 1) == 0
-        && (*(_WORD *)(p_Id_11 + 0xFFFFFFEF) & 0x800) == 0 )
+        && (*(uint16_t *)(p_Id + 0xFFFFFFEF) & 1) == 0
+        && (*(uint16_t *)(p_Id + 0xFFFFFFEF) & 0x800) == 0 )
       {
-        p_Id_11[0xFFFFFFFF] = v2 | 2;
-        v3 = *p_Id_11;
-        if ( *p_Id_11 < 0x46u )
+        p_Id[-1] = v2 | 2;
+        v3 = *p_Id;
+        if ( *p_Id < 0x46u )
         {
           if ( v3 >= 0x40u )
             v4 = (void (__cdecl *)(uint8_t *))EspgenDestructTblApp[v3];
           else
             v4 = (void (__cdecl *)(uint8_t *))EspgenDestructTbl[v3];
           if ( v4 )
-            v4(p_Id_11 + 0xFFFFFFEF);
+            v4(p_Id + 0xFFFFFFEF);
         }
       }
       ++v0;
-      p_Id_11 += 0xD0;
+      p_Id += 0xD0;
     }
     while ( v0 < nEspgen );
   }
 }
-// 803120: using guessed type int EspgenDestructTblApp[5];
-// 8582D4: using guessed type int nEspgen;
-// 8582E0: using guessed type int EspgenDestructTbl[64];
 
 //======================================================================
 // EspgenGetCallNo
@@ -526,11 +502,10 @@ void __cdecl EspgenDeleteEvent()
 // 1.1.0 FO: 0x002078B0 | RVA: 0x002084B0 | VA: 0x006084B0 | code: same
 // called by: EstSet, EventCutEstSet
 //======================================================================
-uint32_t __cdecl EspgenGetCallNo()
+uint32_t EspgenGetCallNo()
 {
   return g_Call_no;
 }
-// 8582D8: using guessed type int g_Call_no;
 
 //======================================================================
 // EspgenIncCallNo
@@ -538,11 +513,10 @@ uint32_t __cdecl EspgenGetCallNo()
 // 1.1.0 FO: 0x002078C0 | RVA: 0x002084C0 | VA: 0x006084C0 | code: same
 // called by: EstSet, EventCutEstSet
 //======================================================================
-void __cdecl EspgenIncCallNo()
+void EspgenIncCallNo()
 {
   ++g_Call_no;
 }
-// 8582D8: using guessed type int g_Call_no;
 
 //======================================================================
 // EspgenGetDmyPtr
@@ -550,7 +524,7 @@ void __cdecl EspgenIncCallNo()
 // 1.1.0 FO: 0x002078D0 | RVA: 0x002084D0 | VA: 0x006084D0 | code: same
 // called by: nobody found
 //======================================================================
-cEspgen *__cdecl EspgenGetDmyPtr()
+cEspgen *EspgenGetDmyPtr()
 {
   return &g_DmyEspgen;
 }
@@ -561,27 +535,26 @@ cEspgen *__cdecl EspgenGetDmyPtr()
 // 1.1.0 FO: 0x002078E0 | RVA: 0x002084E0 | VA: 0x006084E0 | code: same
 // called by: AddSandPower, GetSandHeight
 //======================================================================
-BOOL __cdecl EspgenApplyFunc(void (__cdecl *pFunc)(cEspgen *))
+BOOL EspgenApplyFunc(void (*pFunc)(cEspgen *))
 {
-  cEspgen *v1; // esi
-  unsigned int i; // edi
-  uint8_t Be_flg_10; // al
+  cEspgen *espgen;
+  uint32_t i;
+  uint8_t Be_flg;
 
-  v1 = EspgenArray;
-  for ( i = 0; i < nEspgen; v1 = (cEspgen *)((char *)v1 + 0xD0) )
+  espgen = EspgenArray;
+  for ( i = 0; i < nEspgen; espgen = (cEspgen *)((char *)espgen + 0xD0) )
   {
-    Be_flg_10 = v1->Be_flg_10;
-    if ( (Be_flg_10 & 1) != 0
-      && (Be_flg_10 & 2) == 0
-      && ((pG->Flags_STATUS_1_5020[0] & STA_SUSPEND) == 0 || (v1->Eff_core_0.Core_flg_0 & 1) != 0) )
+    Be_flg = espgen->Be_flg_10;
+    if ( (Be_flg & 1) != 0
+      && (Be_flg & 2) == 0
+      && ((pG->Flags_STATUS_1_5020[0] & STA_SUSPEND) == 0 || (espgen->Eff_core_0.Core_flg_0 & 1) != 0) )
     {
-      pFunc(v1);
+      pFunc(espgen);
     }
     ++i;
   }
   return 1;
 }
-// 8582D4: using guessed type int nEspgen;
 
 //======================================================================
 // EspgenSetFreeWork
@@ -589,7 +562,7 @@ BOOL __cdecl EspgenApplyFunc(void (__cdecl *pFunc)(cEspgen *))
 // 1.1.0 FO: 0x00207960 | RVA: 0x00208560 | VA: 0x00608560 | code: same
 // called by: EspgenSeqSet
 //======================================================================
-BOOL __cdecl EspgenSetFreeWork(
+BOOL EspgenSetFreeWork(
         cEspgen *pEspgen,
         cEspSeqTbl *pSeq,
         cEspSeqHead *pSeqHed,
@@ -601,24 +574,24 @@ BOOL __cdecl EspgenSetFreeWork(
         ESPSEQ_CONTROL *pSct,
         BOOL bUseOffset)
 {
-  uint8_t Id_11; // cl
-  BOOL result; // eax
+  uint8_t Id;
+  BOOL result;
   BOOL (__cdecl *v12)(cEspgen *, cEspSeqTbl *, cEspSeqHead *, cModel *, uint32_t, Mtx, Vec *, Vec *, ESPSEQ_CONTROL *, BOOL); // ecx
   BOOL (__cdecl *v13)(cEspgen *, cEspSeqTbl *, cEspSeqHead *, cModel *, uint32_t, Mtx, Vec *, Vec *, ESPSEQ_CONTROL *); // ecx
 
-  Id_11 = pEspgen->Id_11;
+  Id = pEspgen->Id_11;
   result = 1;
-  if ( Id_11 < 0x46u )
+  if ( Id < 0x46u )
   {
-    if ( Id_11 >= 0x40u )
+    if ( Id >= 0x40u )
     {                                           // --> EspgenSetFreeWorkTblApp_actual
-      v13 = EspgenSetFreeWorkTblApp[Id_11];
+      v13 = EspgenSetFreeWorkTblApp[Id];
       if ( v13 )
         return v13(pEspgen, pSeq, pSeqHed, pMod, Null_parts_no, pMat, pOffset, pAng, pSct);
     }
     else
     {
-      v12 = EspgenSetFreeWorkTbl[Id_11];
+      v12 = EspgenSetFreeWorkTbl[Id];
       if ( v12 )
         return v12(pEspgen, pSeq, pSeqHed, pMod, Null_parts_no, pMat, pOffset, pAng, pSct, bUseOffset);
     }
@@ -632,7 +605,7 @@ BOOL __cdecl EspgenSetFreeWork(
 // 1.1.0 FO: 0x00207A10 | RVA: 0x00208610 | VA: 0x00608610 | code: same
 // called by: EspgenDataSet
 //======================================================================
-BOOL __cdecl EspgenSeqSet(
+BOOL EspgenSeqSet(
         cEspSeqHead *pSeqHed,
         uint32_t seq_ptr,
         cEffectCore *pCore,
@@ -644,16 +617,16 @@ BOOL __cdecl EspgenSeqSet(
         ESPSEQ_CONTROL *pSct,
         BOOL bUseOffset)
 {
-  cEspSeqTbl *v10; // esi
-  uint8_t ctrl_id_maybe2_109; // al
-  Vec *v13; // edx
-  BOOL v14; // [esp-4h] [ebp-Ch]
+  cEspSeqTbl *p_SeqTbl;
+  uint8_t ctrl_id_maybe2;
+  Vec *vec2;
+  BOOL bUseOffset2;
 
-  v10 = &pSeqHed->SeqTbl_30[seq_ptr];
-  ctrl_id_maybe2_109 = pSeqHed->SeqTbl_30[seq_ptr].ctrl_id_maybe2_109;
-  if ( ctrl_id_maybe2_109 >= 0x46u )
+  p_SeqTbl = &pSeqHed->SeqTbl_30[seq_ptr];
+  ctrl_id_maybe2 = pSeqHed->SeqTbl_30[seq_ptr].ctrl_id_maybe2_109;
+  if ( ctrl_id_maybe2 >= 0x46u )
   {
-    if ( ctrl_id_maybe2_109 != 0xFF )
+    if ( ctrl_id_maybe2 != 0xFF )
     {
       cLog::err_nullsubver(0, 0, "ESP_CTRL : CTRL_ID[%x] is invalid.", pSeqHed->SeqTbl_30[seq_ptr].Id_1);
       return 0;
@@ -671,11 +644,11 @@ BOOL __cdecl EspgenSeqSet(
          0,
          pCore->cEffectCore_field_C) )
   {
-    *(_BYTE *)(seq_ptr + 0x11) = v10->ctrl_id_maybe2_109;
-    v14 = bUseOffset;
-    v13 = pOffset;
-    *(_BYTE *)(seq_ptr + 0x12) = v10->field_10A;
-    if ( EspgenSetFreeWork((cEspgen *)seq_ptr, v10, pSeqHed, pMod, Null_parts_no, pMat, v13, pAng, pSct, v14) )
+    *(uint8_t *)(seq_ptr + 0x11) = p_SeqTbl->ctrl_id_maybe2_109;
+    bUseOffset2 = bUseOffset;
+    vec2 = pOffset;
+    *(uint8_t *)(seq_ptr + 0x12) = p_SeqTbl->field_10A;
+    if ( EspgenSetFreeWork((cEspgen *)seq_ptr, p_SeqTbl, pSeqHed, pMod, Null_parts_no, pMat, vec2, pAng, pSct, bUseOffset2) )
       return 1;
     PushEspgen((cEspgen *)seq_ptr);
   }
@@ -689,7 +662,7 @@ BOOL __cdecl EspgenSeqSet(
 // 1.1.0 FO: 0x00207B30 | RVA: 0x00208730 | VA: 0x00608730 | code: same
 // called by: systemRestartInit
 //======================================================================
-BOOL __cdecl EspgenInit()
+BOOL EspgenInit()
 {
   EspgenArray = 0;
   nEspgen = 0;
@@ -697,8 +670,6 @@ BOOL __cdecl EspgenInit()
   EspWaterInit();
   return 1;
 }
-// 8582D4: using guessed type int nEspgen;
-// 8582D8: using guessed type int g_Call_no;
 
 //======================================================================
 // EspgenArrayAlloc
@@ -706,9 +677,9 @@ BOOL __cdecl EspgenInit()
 // 1.1.0 FO: 0x00207B60 | RVA: 0x00208760 | VA: 0x00608760 | code: same
 // called by: gameRoomInit
 //======================================================================
-BOOL __cdecl EspgenArrayAlloc(uint32_t workNum)
+BOOL EspgenArrayAlloc(uint32_t workNum)
 {
-  BOOL result; // eax
+  BOOL result;
 
   if ( EspgenArray )
   {
@@ -727,15 +698,15 @@ BOOL __cdecl EspgenArrayAlloc(uint32_t workNum)
   }
   return result;
 }
-// 8582D4: using guessed type int nEspgen;
 
 //======================================================================
 // get_dword_this_0C5DC_2087F0
 // FO: 0x00207AC0 | RVA: 0x002086C0 | VA: 0x006086C0 | address: VERIFIED
 // 1.1.0 FO: 0x00207BF0 | RVA: 0x002087F0 | VA: 0x006087F0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall get_dword_this_0C5DC_2087F0(_DWORD *this)
+int get_dword_this_0C5DC_2087F0(uint32_t *this)
 {
   return *(this + 0x3177);
 }
@@ -745,8 +716,9 @@ int __thiscall get_dword_this_0C5DC_2087F0(_DWORD *this)
 // FO: 0x00207AD0 | RVA: 0x002086D0 | VA: 0x006086D0 | address: VERIFIED
 // 1.1.0 FO: 0x00207C00 | RVA: 0x00208800 | VA: 0x00608800 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall get_dword_this_0C5E8_208800(_DWORD *this)
+int get_dword_this_0C5E8_208800(uint32_t *this)
 {
   return *(this + 0x317A);
 }
@@ -762,6 +734,4 @@ void dynInit_flt_8583E0_plusPi_6FD4F0()
 {
   flt_8583E0 = flt_803540 + 3.141592741012573;
 }
-// 803540: using guessed type float flt_803540;
-// 8583E0: using guessed type float flt_8583E0;
 

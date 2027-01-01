@@ -32,23 +32,31 @@ The FO is not affected.
 
 Version 1.0.6:
 
-| Section | VA starts | FO starts | FO |
-|---|---|---|---|
-| `.text` | `00401000` | `00000400` | `VA - 0x400C00` |
-| `PSFD00` | `00B06000` | `00705400` | `VA - 0x400C00` |
-| `.rdata` | `00B0A000` | `00708A00` | `VA - 0x401600` |
-| `.data` | `00BF2000` | `007F0A00` | `VA - 0x401600` |
+| Section | RVA starts | FO starts | FO ends | Formula |
+|---|---|---|---|---|
+| `.text` | `0x1000` | `0x400` | `0x705400` | `FO = RVA - 0xC00` |
+| `PSFD00` | `0x706000` | `0x705400` | `0x708A00` | `FO = RVA - 0xC00` |
+| `.rdata` | `0x70A000` | `0x708A00` | `0x7F0A00` | `FO = RVA - 0x1600` |
+| `.data` | `0x7F2000` | `0x7F0A00` | `0x846C00` | `FO = RVA - 0x1600` |
+| `.idata` | `0x130C000` | `0x846C00` | `0x848C00` | `FO = RVA - 0xAC5400` |
+| `.rsrc` | `0x130E000` | `0x848C00` | `0x84B400` | `FO = RVA - 0xAC5400` |
+| `.reloc` | `0x1311000` | `0x84B400` | `0x8B2800` | `FO = RVA - 0xAC5C00` |
 
 Version 1.1.0:
 
-| Section | VA starts | FO starts | FO |
-|---|---|---|---|
-| `.text` | `00401000` | `00000400` | `VA - 0x400C00` |
-| `PSFD00` | `00B08000` | `00706600` | `VA - 0x401A00` |
-| `.rdata` | `00B0C000` | `00709C00` | `VA - 0x402400` |
-| `.data` | `00BF3000` | `007F0600` | `VA - 0x402A00` |
+| Section | RVA starts | FO starts | FO ends | Formula |
+|---|---|---|---|---|
+| `.text` | `0x1000` | `0x400` | `0x706600` | `FO = RVA - 0xC00` |
+| `PSFD00` | `0x708000` | `0x706600` | `0x709C00` | `FO = RVA - 0x1A00` |
+| `.rdata` | `0x70C000` | `0x709C00` | `0x7F0600` | `FO = RVA - 0x2400` |
+| `.data` | `0x7F3000` | `0x7F0600` | `0x849000` | `FO = RVA - 0x2A00` |
+| `.idata` | `0x1310000` | `0x849000` | `0x84B000` | `FO = RVA - 0xAC7000` |
+| `.rsrc` | `0x1312000` | `0x84B000` | `0x84D800` | `FO = RVA - 0xAC7000` |
+| `.reloc` | `0x1315000` | `0x84D800` | `0x8B4E00` | `FO = RVA - 0xAC7800` |
 
-Example (1.0.6): `Dmg_tbl_em10` is at VA `00BFF1B8`, in `.data`, so it is at FO `007FDBB8` in the file.
+With a VA, subtract `0x400000` first. To go back: `RVA = FO + difference`.
+
+Example (1.0.6): `Dmg_tbl_em10` is at VA `00BFF1B8`, in `.data`, so its RVA is `7FF1B8` and it is at FO `7FF1B8 - 1600 = 7FDBB8` in the file. In 1.1.0 it is at RVA `8001B8`, so FO `8001B8 - 2A00 = 7FD7B8`.
 
 Globals with an empty FO in `globals.csv` exist only in memory and cannot be edited in the file.
 

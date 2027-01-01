@@ -54,11 +54,11 @@ float flt_87CF44; // weak | EXE VA 0x00C796C4 (1.1.0: 0x00C7CF44) VERIFIED
 // 1.1.0 FO: 0x00494C40 | RVA: 0x00495840 | VA: 0x00895840 | code: same
 // called by: r200_openBox
 //======================================================================
-void __cdecl r200_openBox_main(int a1, char a2)
+void r200_openBox_main(int a1, char a2)
 {
-  cObjScr *ObjPtr; // eax
-  cObjScr *v3; // esi
-  int v4; // edi
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  int v4;
 
   if ( a1 )
   {
@@ -67,7 +67,7 @@ void __cdecl r200_openBox_main(int a1, char a2)
   else
   {
     ObjPtr = SmdGetObjPtr(0x36);
-    v3 = ObjPtr;
+    scrObj = ObjPtr;
     if ( ObjPtr )
     {
       ObjPtr->be_flag_4 |= 0x20u;
@@ -81,7 +81,7 @@ void __cdecl r200_openBox_main(int a1, char a2)
         v4 = 0x1E;
         do
         {
-          v3->childParts_F4->ang_A0.x = v3->childParts_F4->ang_A0.x + 0.05666666850447655;
+          scrObj->childParts_F4->ang_A0.x = scrObj->childParts_F4->ang_A0.x + 0.05666666850447655;
           SceSleep(1u);
           --v4;
         }
@@ -97,9 +97,9 @@ void __cdecl r200_openBox_main(int a1, char a2)
 // 1.1.0 FO: 0x00494CF0 | RVA: 0x004958F0 | VA: 0x008958F0 | code: same
 // address taken by: R200Init
 //======================================================================
-void __cdecl r200_openedBox(int a1)
+void r200_openedBox(int a1)
 {
-  cObjScr *ObjPtr; // eax
+  cObjScr *ObjPtr;
 
   if ( a1 )
   {
@@ -122,7 +122,7 @@ void __cdecl r200_openedBox(int a1)
 // 1.1.0 FO: 0x00494D40 | RVA: 0x00495940 | VA: 0x00895940 | code: same
 // address taken by: R200Init
 //======================================================================
-void __cdecl r200_openBox(int a1)
+void r200_openBox(int a1)
 {
   r200_openBox_main(a1, 0);
 }
@@ -133,7 +133,7 @@ void __cdecl r200_openBox(int a1)
 // 1.1.0 FO: 0x00494D60 | RVA: 0x00495960 | VA: 0x00895960 | code: same
 // called by: r200_execShowView
 //======================================================================
-void __cdecl r200_execShowView_end()
+void r200_execShowView_end()
 {
   SndStrReq_0(g_R200_work->SndHandleId_8, 4, 0x3C, 0);
   CameraControl::Comeback(&CamCtrl, 0);
@@ -149,11 +149,11 @@ void __cdecl r200_execShowView_end()
 // 1.1.0 FO: 0x00494DF0 | RVA: 0x004959F0 | VA: 0x008959F0 | code: same
 // address taken by: R200Init
 //======================================================================
-void __cdecl r200_execShowView()
+void r200_execShowView()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  R200_WORK_mb *v1; // esi
-  uint8_t v2; // al
+  ROOM_SAVE_DATA *RoomSavePtr;
+  R200_WORK_mb *r200Work;
+  uint8_t espPullCoreKindRet;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x8000000u;
@@ -163,10 +163,10 @@ void __cdecl r200_execShowView()
     g_R200_work->SndHandleId_8 = SndStrReq(0, 0x18, 0x80000003, 0, 0, 0.0);
     SceSetEventCancel(1, r200_execShowView_end, 0, 0xFFFFFFFF, 1);
     SceEventStart(0);
-    v1 = g_R200_work;
-    v2 = EspPullCoreKind();
-    v1->espCoreKind_execShowView_2C = v2;
-    EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 4u, ESP_CORE_FLAG_NO_SUSPEND, v2, 0, 0);
+    r200Work = g_R200_work;
+    espPullCoreKindRet = EspPullCoreKind();
+    r200Work->espCoreKind_execShowView_2C = espPullCoreKindRet;
+    EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 4u, ESP_CORE_FLAG_NO_SUSPEND, espPullCoreKindRet, 0, 0);
     CameraControl::CutCall(&CamCtrl, 5);
     while ( !CameraControl::IsMotionEnd(&CamCtrl) )
       SceSleep(1u);
@@ -182,7 +182,7 @@ void __cdecl r200_execShowView()
 //======================================================================
 void r200_execEvent00()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x20000000u;
@@ -218,7 +218,7 @@ void r200_checkDoor()
 // 1.1.0 FO: 0x00495000 | RVA: 0x00495C00 | VA: 0x00895C00 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl r200_lockDoor()
+void r200_lockDoor()
 {
   SceAtDataSet_exec(2u, SCE_LEVEL_ANY, 0, r200_checkDoor, 0, 1u);
   bzero(pG->item_save_7410, 0x1000u);
@@ -230,9 +230,9 @@ void __cdecl r200_lockDoor()
 // 1.1.0 FO: 0x00495040 | RVA: 0x00495C40 | VA: 0x00895C40 | code: same
 // address taken by: r200_execTruckEvent_end
 //======================================================================
-void __cdecl r200_checkEmSetEvent()
+void r200_checkEmSetEvent()
 {
-  int v0; // esi
+  int v0;
 
   v0 = 0;
   while ( 1 )
@@ -274,13 +274,13 @@ void __cdecl r200_checkEmSetEvent()
 // 1.1.0 FO: 0x00495200 | RVA: 0x00495E00 | VA: 0x00895E00 | code: same
 // called by: r200_execTruckEvent
 //======================================================================
-void __cdecl r200_execTruckEvent_end()
+void r200_execTruckEvent_end()
 {
-  cEm *v0; // eax
-  cEm *Ptr; // [esp-8h] [ebp-30h]
-  Vec newPos; // [esp+0h] [ebp-28h] BYREF
-  Vec pAng; // [esp+Ch] [ebp-1Ch] BYREF
-  Vec pPos; // [esp+18h] [ebp-10h] BYREF
+  cEm *em;
+  cEm *Ptr;
+  Vec newPos;
+  Vec pAng;
+  Vec pPos;
 
   newPos.x = 10850.0;
   newPos.y = 88.0;
@@ -294,8 +294,8 @@ void __cdecl r200_execTruckEvent_end()
   if ( (pG->Flags_ROOM_0_174[0] & 0x80000000) == 0 )
   {
     Ptr = cEmWrap::getPtr(&g_R200_work->emWrap_14);
-    v0 = cEmWrap::getPtr(&g_R200_work->emWrap_14);
-    EstSet_0(v0, 0xFFFFFFFF, 0, 0, 1u, 0x20u, ESP_CORE_FLAG_NONE, 0, Ptr, 0);
+    em = cEmWrap::getPtr(&g_R200_work->emWrap_14);
+    EstSet_0(em, 0xFFFFFFFF, 0, 0, 1u, 0x20u, ESP_CORE_FLAG_NONE, 0, Ptr, 0);
   }
   cEmWrap::setNoSuspend(&g_R200_work->emWrap_14, 0);
   cEmWrap::setNoSuspend(&g_R200_work->emWrap_20, 0);
@@ -322,17 +322,17 @@ void __cdecl r200_execTruckEvent_end()
 //======================================================================
 void r200_execTruckEvent()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  cEm *v1; // eax
-  cParts *PartsPtr; // eax
-  R200_WORK_mb *v3; // ecx
-  cEm *v4; // eax
-  cEm *v5; // eax
-  cEm *v6; // eax
-  uint8_t espCoreKind_C; // [esp-Ch] [ebp-Ch]
-  cEm *v8; // [esp-8h] [ebp-8h]
-  cEm *v9; // [esp-8h] [ebp-8h]
-  cEm *Ptr; // [esp-4h] [ebp-4h]
+  ROOM_SAVE_DATA *RoomSavePtr;
+  cEm *em;
+  cParts *PartsPtr;
+  R200_WORK_mb *r200Work;
+  cEm *em2;
+  cEm *em3;
+  cEm *em4;
+  uint8_t espCoreKind;
+  cEm *em5;
+  cEm *em6;
+  cEm *Ptr;
 
   SceAtDataSet_exec(2u, SCE_LEVEL_ANY, 0, r200_checkDoor, 0, 1u);
   bzero(pG->item_save_7410, 0x1000u);
@@ -352,22 +352,22 @@ void r200_execTruckEvent()
   g_R200_work->espCoreKind_C = EspPullCoreKind();
   SceSleep(0xAu);
   Ptr = cEmWrap::getPtr(&g_R200_work->emWrap_14);
-  v1 = cEmWrap::getPtr(&g_R200_work->emWrap_14);
-  PartsPtr = cModel::getPartsPtr(v1, 1);
+  em = cEmWrap::getPtr(&g_R200_work->emWrap_14);
+  PartsPtr = cModel::getPartsPtr(em, 1);
   dword_87CF40 = SndCall(6u, 5u, &PartsPtr->world_70, 0, 0, Ptr);
   SceSleep(0xAu);
-  v3 = g_R200_work;
+  r200Work = g_R200_work;
   pG->Flags_ROOM_0_174[0] |= 0x80000000;
-  v8 = cEmWrap::getPtr(&v3->emWrap_14);
-  v4 = cEmWrap::getPtr(&g_R200_work->emWrap_14);
-  EstSet_0(v4, 0xFFFFFFFF, 0, 0, 1u, 0x20u, ESP_CORE_FLAG_NONE, 0, v8, 0);
-  espCoreKind_C = g_R200_work->espCoreKind_C;
-  v5 = cEmWrap::getPtr(&g_R200_work->emWrap_14);
-  EstSet_0(v5, 0xFFFFFFFF, 0, 0, 1u, 1u, ESP_CORE_FLAG_NO_SUSPEND, espCoreKind_C, 0, 0);
+  em5 = cEmWrap::getPtr(&r200Work->emWrap_14);
+  em2 = cEmWrap::getPtr(&g_R200_work->emWrap_14);
+  EstSet_0(em2, 0xFFFFFFFF, 0, 0, 1u, 0x20u, ESP_CORE_FLAG_NONE, 0, em5, 0);
+  espCoreKind = g_R200_work->espCoreKind_C;
+  em3 = cEmWrap::getPtr(&g_R200_work->emWrap_14);
+  EstSet_0(em3, 0xFFFFFFFF, 0, 0, 1u, 1u, ESP_CORE_FLAG_NO_SUSPEND, espCoreKind, 0, 0);
   SceSleep(0x46u);
-  v9 = cEmWrap::getPtr(&g_R200_work->emWrap_14);
-  v6 = cEmWrap::getPtr(&g_R200_work->emWrap_14);
-  EstSet_0(v6, 0xFFFFFFFF, 0, 0, 1u, 0x22u, ESP_CORE_FLAG_NO_SUSPEND, 0, v9, 0);
+  em6 = cEmWrap::getPtr(&g_R200_work->emWrap_14);
+  em4 = cEmWrap::getPtr(&g_R200_work->emWrap_14);
+  EstSet_0(em4, 0xFFFFFFFF, 0, 0, 1u, 0x22u, ESP_CORE_FLAG_NO_SUSPEND, 0, em6, 0);
   while ( !CameraControl::IsMotionEnd(&CamCtrl) )
     SceSleep(1u);
   SceSetEventCancel(0, 0, 0, 0xFFFFFFFF, 1);
@@ -380,33 +380,33 @@ void r200_execTruckEvent()
 // 1.1.0 FO: 0x00495710 | RVA: 0x00496310 | VA: 0x00896310 | code: same
 // address taken by: R200Init
 //======================================================================
-void __cdecl Evt_R200S00_Func(Event *pEvent)
+void Evt_R200S00_Func(Event *pEvent)
 {
-  Event *v1; // esi
-  uint32_t FuncType_F0; // eax
-  uint32_t v3; // eax
-  cObjScr *ObjPtr; // eax
-  double v5; // st7
-  cObjScr *v6; // eax
-  double v7; // st7
-  cObjScr *v8; // eax
-  cObjScr *v9; // eax
-  cObjScr *v10; // eax
-  Vec *p_ang_A0; // esi
-  cSubChar *v12; // edi
-  uint32_t NowCut_A0; // edi
-  cObjScr *v14; // eax
-  cObjScr *v15; // eax
-  cObjScr *v16; // eax
-  cObjScr *v17; // eax
-  cObjScr *v18; // eax
-  float NowFrame_98; // [esp+4h] [ebp-4h] BYREF
+  Event *event;
+  uint32_t FuncType;
+  uint32_t v3;
+  cObjScr *ObjPtr;
+  double v5;
+  cObjScr *scrObj;
+  double v7;
+  cObjScr *scrObj2;
+  cObjScr *scrObj3;
+  cObjScr *scrObj4;
+  Vec *p_ang;
+  cSubChar *partner;
+  uint32_t NowCut;
+  cObjScr *scrObj5;
+  cObjScr *scrObj6;
+  cObjScr *scrObj7;
+  cObjScr *scrObj8;
+  cObjScr *scrObj9;
+  float NowFrame;
 
-  v1 = pEvent;
-  FuncType_F0 = pEvent->FuncType_F0;
-  if ( FuncType_F0 )
+  event = pEvent;
+  FuncType = pEvent->FuncType_F0;
+  if ( FuncType )
   {
-    v3 = FuncType_F0 - 1;
+    v3 = FuncType - 1;
     if ( v3 )
     {
       if ( v3 == 1 )
@@ -414,25 +414,25 @@ void __cdecl Evt_R200S00_Func(Event *pEvent)
         ObjPtr = SmdGetObjPtr(8);
         v5 = flt_82718C * -50.0;
         ObjPtr->be_flag_4 |= 0x20u;
-        NowFrame_98 = v5;
-        SmdGetObjPtr(8)->childParts_F4->ang_A0.x = NowFrame_98;
-        v6 = SmdGetObjPtr(9);
+        NowFrame = v5;
+        SmdGetObjPtr(8)->childParts_F4->ang_A0.x = NowFrame;
+        scrObj = SmdGetObjPtr(9);
         v7 = flt_82718C * 50.0;
-        v6->be_flag_4 |= 0x20u;
-        NowFrame_98 = v7;
-        SmdGetObjPtr(9)->childParts_F4->ang_A0.x = NowFrame_98;
-        v8 = SmdGetObjPtr(0x18);
-        v8->setNoSuspend(v8, 1);
-        v9 = SmdGetObjPtr(0x33);
-        v9->setNoSuspend(v9, 1);
-        v10 = SmdGetObjPtr(0x34);
-        v10->setNoSuspend(v10, 1);
+        scrObj->be_flag_4 |= 0x20u;
+        NowFrame = v7;
+        SmdGetObjPtr(9)->childParts_F4->ang_A0.x = NowFrame;
+        scrObj2 = SmdGetObjPtr(0x18);
+        scrObj2->setNoSuspend(scrObj2, 1);
+        scrObj3 = SmdGetObjPtr(0x33);
+        scrObj3->setNoSuspend(scrObj3, 1);
+        scrObj4 = SmdGetObjPtr(0x34);
+        scrObj4->setNoSuspend(scrObj4, 1);
         if ( pSUB )
         {
-          p_ang_A0 = &pPL->ang_A0;
-          v12 = pSUB;
+          p_ang = &pPL->ang_A0;
+          partner = pSUB;
           cModel::setPos(pSUB, &pPL->pos_94);
-          cModel::setAng(v12, p_ang_A0);
+          cModel::setAng(partner, p_ang);
         }
         setRoomEtcBreakDisp(6u, 1, 1);
         SndRoomStrStop(3);
@@ -440,63 +440,63 @@ void __cdecl Evt_R200S00_Func(Event *pEvent)
     }
     else
     {
-      NowCut_A0 = pEvent->NowCut_A0;
-      switch ( NowCut_A0 )
+      NowCut = pEvent->NowCut_A0;
+      switch ( NowCut )
       {
-        case 0u:
-          NowFrame_98 = pEvent->NowFrame_98;
-          if ( FixedFrame::operator==(&NowFrame_98, 0) )
+        case 0:
+          NowFrame = pEvent->NowFrame_98;
+          if ( FixedFrame::operator==(&NowFrame, 0) )
           {
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0000", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "pl0000", 0, 0) )
               pEvent[1].Name_18[7] = 1;
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0100", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "pl0100", 0, 0) )
               pEvent[1].Name_18[7] = 1;
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evm0900", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "evm0900", 0, 0) )
             {
               Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
               pEvent->be_flag_4 |= 2u;
             }
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evm0910", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "evm0910", 0, 0) )
             {
               Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
               pEvent->be_flag_4 |= 2u;
             }
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evm1000", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "evm1000", 0, 0) )
               pEvent->be_flag_4 |= 0x10u;
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evm1010", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "evm1010", 0, 0) )
               pEvent->be_flag_4 |= 0x10u;
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evm1100", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "evm1100", 0, 0) )
               pEvent->be_flag_4 |= 0x10u;
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evm1110", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "evm1110", 0, 0) )
               pEvent->be_flag_4 |= 0x10u;
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evm1120", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "evm1120", 0, 0) )
               pEvent->be_flag_4 |= 0x10u;
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evm1300", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "evm1300", 0, 0) )
               pEvent->be_flag_4 |= 0x10u;
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evm1310", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "evm1310", 0, 0) )
               pEvent->be_flag_4 |= 0x10u;
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evm1500", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "evm1500", 0, 0) )
               pEvent->be_flag_4 |= 0x10u;
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evm1510", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "evm1510", 0, 0) )
               pEvent->be_flag_4 |= 0x10u;
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evm1600", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "evm1600", 0, 0) )
               pEvent->be_flag_4 |= 0x10u;
-            if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evm1610", 0, 0) )
+            if ( Event::GetMod(event, (uint32_t *)&pEvent, "evm1610", 0, 0) )
               pEvent->be_flag_4 |= 0x10u;
           }
           break;
-        case 3u:
-        case 6u:
-        case 0xAu:
-        case 0x10u:
-        case 0x13u:
-          NowFrame_98 = pEvent->NowFrame_98;
-          if ( FixedFrame::operator==(&NowFrame_98, 0) )
-            EventCutEstSet(1u, NowCut_A0);
+        case 3:
+        case 6:
+        case 0xA:
+        case 0x10:
+        case 0x13:
+          NowFrame = pEvent->NowFrame_98;
+          if ( FixedFrame::operator==(&NowFrame, 0) )
+            EventCutEstSet(1u, NowCut);
           break;
-        case 0x14u:
-          NowFrame_98 = pEvent->NowFrame_98;
-          if ( FixedFrame::operator==(&NowFrame_98, 2) )
+        case 0x14:
+          NowFrame = pEvent->NowFrame_98;
+          if ( FixedFrame::operator==(&NowFrame, 2) )
             SndRoomStrStop(3);
           break;
         default:
@@ -506,23 +506,22 @@ void __cdecl Evt_R200S00_Func(Event *pEvent)
   }
   else
   {
-    v14 = SmdGetObjPtr(8);
-    v14->setNoSuspend(v14, 0);
-    v15 = SmdGetObjPtr(9);
-    v15->setNoSuspend(v15, 0);
-    v16 = SmdGetObjPtr(0x18);
-    v16->setNoSuspend(v16, 0);
-    v17 = SmdGetObjPtr(0x33);
-    v17->setNoSuspend(v17, 0);
-    v18 = SmdGetObjPtr(0x34);
-    v18->setNoSuspend(v18, 0);
+    scrObj5 = SmdGetObjPtr(8);
+    scrObj5->setNoSuspend(scrObj5, 0);
+    scrObj6 = SmdGetObjPtr(9);
+    scrObj6->setNoSuspend(scrObj6, 0);
+    scrObj7 = SmdGetObjPtr(0x18);
+    scrObj7->setNoSuspend(scrObj7, 0);
+    scrObj8 = SmdGetObjPtr(0x33);
+    scrObj8->setNoSuspend(scrObj8, 0);
+    scrObj9 = SmdGetObjPtr(0x34);
+    scrObj9->setNoSuspend(scrObj9, 0);
     EffectEspDelete(ESP_CORE_FLAG_NO_SUSPEND, g_R200_work->espCoreKind_10, 0, 0);
     EffectEspgenDelete(ESP_CORE_FLAG_NO_SUSPEND, g_R200_work->espCoreKind_10, 0);
     EffectEfmDelete(ESP_CORE_FLAG_NO_SUSPEND, g_R200_work->espCoreKind_10, 0);
     setRoomEtcBreakDisp(6u, 0, 1);
   }
 }
-// 82718C: using guessed type float flt_82718C;
 
 //======================================================================
 // R200Init
@@ -530,16 +529,16 @@ void __cdecl Evt_R200S00_Func(Event *pEvent)
 // 1.1.0 FO: 0x00495CA0 | RVA: 0x004968A0 | VA: 0x008968A0 | code: same
 // address taken by: prologSt2
 //======================================================================
-void __cdecl R200Init()
+void R200Init()
 {
-  cObjScr *ObjPtr; // eax
-  double v1; // st7
-  cObjScr *v2; // eax
-  double v3; // st7
-  R200_WORK_mb *v4; // esi
-  uint8_t v5; // al
-  float v6; // [esp+0h] [ebp-4h]
-  float v7; // [esp+0h] [ebp-4h]
+  cObjScr *ObjPtr;
+  double v1;
+  cObjScr *scrObj;
+  double v3;
+  R200_WORK_mb *r200Work;
+  uint8_t espPullCoreKindRet;
+  float v6;
+  float v7;
 
   g_R200_work = (R200_WORK_mb *)mem_calloc(0x30u, 0, 0, 1, 0xDu);
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x8000000) == 0 )
@@ -551,9 +550,9 @@ void __cdecl R200Init()
     ObjPtr->be_flag_4 |= 0x20u;
     v6 = v1;
     SmdGetObjPtr(8)->childParts_F4->ang_A0.x = v6;
-    v2 = SmdGetObjPtr(9);
+    scrObj = SmdGetObjPtr(9);
     v3 = flt_82718C * 50.0;
-    v2->be_flag_4 |= 0x20u;
+    scrObj->be_flag_4 |= 0x20u;
     v7 = v3;
     SmdGetObjPtr(9)->childParts_F4->ang_A0.x = v7;
   }
@@ -572,10 +571,10 @@ void __cdecl R200Init()
   }
   EventMgr::SetFunc(&EvtMgr, "evt_r200s00_func", Evt_R200S00_Func);
   SceSetItemEvent(8, 0x84, 5u, 6, r200_openBox, r200_openedBox, 0, 0);
-  v4 = g_R200_work;
-  v5 = EspPullCoreKind();
-  v4->espCoreKind_10 = v5;
-  EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 2u, ESP_CORE_FLAG_NO_SUSPEND, v5, 0, 0);
+  r200Work = g_R200_work;
+  espPullCoreKindRet = EspPullCoreKind();
+  r200Work->espCoreKind_10 = espPullCoreKindRet;
+  EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 2u, ESP_CORE_FLAG_NO_SUSPEND, espPullCoreKindRet, 0, 0);
   if ( (pG->Em_flg_502C[2][0] & 0x80000000) != 0
     || (pG->Em_flg_502C[3][0] & 0x80000000) != 0
     || (pG->Em_flg_502C[4][0] & 4) != 0 )
@@ -590,7 +589,6 @@ void __cdecl R200Init()
     }
   }
 }
-// 82718C: using guessed type float flt_82718C;
 
 //======================================================================
 // dynInit_flt_87CF44_plusPi_7006D0
@@ -603,6 +601,4 @@ void dynInit_flt_87CF44_plusPi_7006D0()
 {
   flt_87CF44 = flt_827188 + 3.141592741012573;
 }
-// 827188: using guessed type float flt_827188;
-// 87CF44: using guessed type float flt_87CF44;
 

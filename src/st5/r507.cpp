@@ -37,14 +37,15 @@ void R507_setTriggers_3AB830()
 // FO: 0x003AACC0 | RVA: 0x003AB8C0 | VA: 0x007AB8C0 | address: VERIFIED
 // 1.1.0 FO: 0x003ABDE0 | RVA: 0x003AC9E0 | VA: 0x007AC9E0 | code: same
 // called by: R507_CheckSpecialEnemies, R507_ManageEnemyStates
+// call: void __usercall R507_SetupEnemyInstance(int a1@<eax>, int a2, int a3)
 //======================================================================
-void __usercall R507_SetupEnemyInstance(int a1@<eax>, int a2, int a3)
+void R507_SetupEnemyInstance(int a1, int a2, int a3)
 {
-  R507_WORK_mb *R507_workPtr; // edi
-  int slotIndex; // ecx
-  cEmWrap *targetEmWrap; // edx
-  cEm *enemyPtr; // eax
-  int v8; // esi
+  R507_WORK_mb *R507_workPtr;
+  int slotIndex;
+  cEmWrap *targetEmWrap;
+  cEm *enemyPtr;
+  int v8;
 
   if ( a1 >= 4 )
   {
@@ -57,8 +58,8 @@ void __usercall R507_SetupEnemyInstance(int a1@<eax>, int a2, int a3)
     }
     targetEmWrap = &g_R507_work->EmWrap_4C[slotIndex];
     targetEmWrap->m_pEm_0 = g_R507_work->EmWrap_4[a1].m_pEm_0;
-    *(_DWORD *)&targetEmWrap->m_set_no_2 = *(_DWORD *)&R507_workPtr->EmWrap_4[a1].m_set_no_2;
-    *(_DWORD *)&targetEmWrap->m_err_check_8 = *(_DWORD *)&R507_workPtr->EmWrap_4[a1].m_err_check_8;
+    *(uint32_t *)&targetEmWrap->m_set_no_2 = *(uint32_t *)&R507_workPtr->EmWrap_4[a1].m_set_no_2;
+    *(uint32_t *)&targetEmWrap->m_err_check_8 = *(uint32_t *)&R507_workPtr->EmWrap_4[a1].m_err_check_8;
     R507_workPtr->field_EC |= 1 << slotIndex;
   }
   enemyPtr = EmSetEvent(&pG->Em_list_5410[a2]);
@@ -126,47 +127,48 @@ void __cdecl R507_cleanupInactiveEmWrap()
 // FO: 0x003AAED0 | RVA: 0x003ABAD0 | VA: 0x007ABAD0 | address: VERIFIED
 // 1.1.0 FO: 0x003ABFF0 | RVA: 0x003ACBF0 | VA: 0x007ACBF0 | code: same
 // called by: r507_openShelf_mb, r507_openedShelf_mb
+// call: void __usercall r507_openShelf_main_mb(int a1@<eax>, char a2)
 //======================================================================
-void __usercall r507_openShelf_main_mb(int a1@<eax>, char a2)
+void r507_openShelf_main_mb(int a1, char a2)
 {
-  cObjScr *ObjPtr; // eax
-  cObjScr *v3; // esi
-  cObjScr *v4; // eax
-  cObjScr *v5; // edi
-  double v6; // st7
-  int v7; // ebx
-  int v8; // [esp-8h] [ebp-18h]
-  float v9; // [esp+8h] [ebp-8h]
-  float v10; // [esp+8h] [ebp-8h]
-  float v11; // [esp+Ch] [ebp-4h]
-  float v12; // [esp+Ch] [ebp-4h]
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  cObjScr *scrObj2;
+  cObjScr *scrObj3;
+  double v6;
+  int v7;
+  int idx2;
+  float v9;
+  float v10;
+  float v11;
+  float v12;
 
   if ( a1 )
   {
     if ( a1 != 1 )
       return;
     ObjPtr = SmdGetObjPtr(0x2B);
-    v8 = 0x2C;
+    idx2 = 0x2C;
   }
   else
   {
     ObjPtr = SmdGetObjPtr(0x29);
-    v8 = 0x2A;
+    idx2 = 0x2A;
   }
-  v3 = ObjPtr;
-  v4 = SmdGetObjPtr(v8);
-  v5 = v4;
-  if ( v3 && v4 )
+  scrObj = ObjPtr;
+  scrObj2 = SmdGetObjPtr(idx2);
+  scrObj3 = scrObj2;
+  if ( scrObj && scrObj2 )
   {
     v6 = flt_81E630;
-    v3->be_flag_4 |= 0x20u;
-    v4->be_flag_4 |= 0x20u;
+    scrObj->be_flag_4 |= 0x20u;
+    scrObj2->be_flag_4 |= 0x20u;
     v11 = -110.0 * v6;
     v9 = v6 * 110.0;
     if ( a2 == 1 )
     {
-      v3->childParts_F4->ang_A0.y = v11;
-      v4->childParts_F4->ang_A0.y = v9;
+      scrObj->childParts_F4->ang_A0.y = v11;
+      scrObj2->childParts_F4->ang_A0.y = v9;
     }
     else
     {
@@ -176,8 +178,8 @@ void __usercall r507_openShelf_main_mb(int a1@<eax>, char a2)
       v7 = 0x1E;
       do
       {
-        v3->childParts_F4->ang_A0.y = v3->childParts_F4->ang_A0.y + v12;
-        v5->childParts_F4->ang_A0.y = v10 + v5->childParts_F4->ang_A0.y;
+        scrObj->childParts_F4->ang_A0.y = scrObj->childParts_F4->ang_A0.y + v12;
+        scrObj3->childParts_F4->ang_A0.y = v10 + scrObj3->childParts_F4->ang_A0.y;
         SceSleep(1u);
         --v7;
       }
@@ -185,7 +187,6 @@ void __usercall r507_openShelf_main_mb(int a1@<eax>, char a2)
     }
   }
 }
-// 81E630: using guessed type float flt_81E630;
 
 //======================================================================
 // r507_openedShelf_mb
@@ -193,7 +194,7 @@ void __usercall r507_openShelf_main_mb(int a1@<eax>, char a2)
 // 1.1.0 FO: 0x003AC150 | RVA: 0x003ACD50 | VA: 0x007ACD50 | code: same
 // address taken by: R507Init
 //======================================================================
-void __cdecl r507_openedShelf_mb(int a1)
+void r507_openedShelf_mb(int a1)
 {
   r507_openShelf_main_mb(a1, 1);
   SceExit();
@@ -205,7 +206,7 @@ void __cdecl r507_openedShelf_mb(int a1)
 // 1.1.0 FO: 0x003AC170 | RVA: 0x003ACD70 | VA: 0x007ACD70 | code: same
 // address taken by: R507Init
 //======================================================================
-void __cdecl r507_openShelf_mb(int a1)
+void r507_openShelf_mb(int a1)
 {
   r507_openShelf_main_mb(a1, 0);
 }
@@ -216,10 +217,10 @@ void __cdecl r507_openShelf_mb(int a1)
 // 1.1.0 FO: 0x003AC190 | RVA: 0x003ACD90 | VA: 0x007ACD90 | code: same
 // address taken by: R507Init
 //======================================================================
-void __cdecl R507_MonitorRoomFlags()
+void R507_MonitorRoomFlags()
 {
-  GLOBAL_WK *globalPtr; // eax
-  DWORD roomFlags; // eax
+  GLOBAL_WK *globalPtr;
+  DWORD roomFlags;
 
   while ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x80000000) == 0 )
   {
@@ -274,7 +275,7 @@ LABEL_12:
 // name: LIKELY (was unnamed in the original listing)
 // address taken by: R507Init
 //======================================================================
-void __cdecl R507_setBattleMusic_3ABDB0(char a1)
+void R507_setBattleMusic_3ABDB0(char a1)
 {
   if ( a1 == 1 )
   {
@@ -300,8 +301,8 @@ void __cdecl R507_setBattleMusic_3ABDB0(char a1)
 //======================================================================
 void R507_SpawnEnemiesByCount()
 {
-  ROOM_SAVE_DATA *roomSavePtr; // eax
-  R507_WORK_mb *R507_workPtr; // ecx
+  ROOM_SAVE_DATA *roomSavePtr;
+  R507_WORK_mb *R507_workPtr;
 
   roomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   R507_workPtr = g_R507_work;
@@ -309,38 +310,38 @@ void R507_SpawnEnemiesByCount()
   EmFarDelete(2, 9, 1, R507_workPtr->EmWrap_7C);
   switch ( SceCountEmAlive(0x10, 0x20) )
   {
-    case 0u:
-    case 1u:
-    case 2u:
+    case 0:
+    case 1:
+    case 2:
       EmSetSub(2, 0x84u, 0, g_R507_work->EmWrap_7C);
       SceSleep(1u);
       goto LABEL_3;
-    case 3u:
+    case 3:
 LABEL_3:
       EmSetSub(3, 0x86u, 0, g_R507_work->EmWrap_7C);
       SceSleep(1u);
       goto LABEL_4;
-    case 4u:
+    case 4:
 LABEL_4:
       EmSetSub(4, 0x87u, 0, g_R507_work->EmWrap_7C);
       SceSleep(1u);
       goto LABEL_5;
-    case 5u:
+    case 5:
 LABEL_5:
       EmSetSub(5, 0x88u, 0, g_R507_work->EmWrap_7C);
       SceSleep(1u);
       goto LABEL_6;
-    case 6u:
+    case 6:
 LABEL_6:
       EmSetSub(6, 0x98u, 0, g_R507_work->EmWrap_7C);
       SceSleep(1u);
       goto LABEL_7;
-    case 7u:
+    case 7:
 LABEL_7:
       EmSetSub(7, 0x89u, 0, g_R507_work->EmWrap_7C);
       SceSleep(1u);
       goto LABEL_8;
-    case 8u:
+    case 8:
 LABEL_8:
       EmSetSub(8, 0x8Bu, 0, g_R507_work->EmWrap_7C);
       break;
@@ -358,13 +359,13 @@ LABEL_8:
 //======================================================================
 void R507_SetEnemyFindPlayer()
 {
-  ROOM_SAVE_DATA *roomSavePtr; // eax
-  R507_WORK_mb *v1; // ecx
+  ROOM_SAVE_DATA *roomSavePtr;
+  R507_WORK_mb *r507Work;
 
   roomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-  v1 = g_R507_work;
+  r507Work = g_R507_work;
   roomSavePtr->save_flg_4[0] |= 0x4000000u;
-  cEmWrap::setFindPL(&v1->EmWrap_7C[2]);
+  cEmWrap::setFindPL(&r507Work->EmWrap_7C[2]);
   cEmWrap::setFindPL(&g_R507_work->EmWrap_7C[3]);
   cEmWrap::setFindPL(&g_R507_work->EmWrap_7C[6]);
   cEmWrap::setFindPL(&g_R507_work->EmWrap_7C[7]);
@@ -380,14 +381,14 @@ void R507_SetEnemyFindPlayer()
 //======================================================================
 cEm *R507_SpawnSpecificEnemies()
 {
-  EM_LIST enemyData; // [esp+4h] [ebp-24h] BYREF
+  EM_LIST enemyData;
 
   enemyData.s_ang_12.z = 0;
   enemyData.s_ang_12.y = 0xE112;
   enemyData.s_ang_12.x = 0;
   enemyData.s_pos_C.z = 0xF5D0;
-  *(_DWORD *)&enemyData.s_pos_C.x = 0xFDC21E5C;
-  *(_WORD *)&enemyData.id_1 = 0x29;
+  *(uint32_t *)&enemyData.s_pos_C.x = 0xFDC21E5C;
+  *(uint16_t *)&enemyData.id_1 = 0x29;
   enemyData.set_3 = 1;
   enemyData.flag_4 = 0;
   enemyData.Character_B = 0;
@@ -396,8 +397,8 @@ cEm *R507_SpawnSpecificEnemies()
   EmSetEvent(&enemyData);
   enemyData.s_ang_12.y = 0xE112;
   enemyData.s_pos_C.z = 0xF5D0;
-  *(_DWORD *)&enemyData.s_pos_C.x = 0xFDC21E2B;
-  *(_WORD *)&enemyData.id_1 = 0x29;
+  *(uint32_t *)&enemyData.s_pos_C.x = 0xFDC21E2B;
+  *(uint16_t *)&enemyData.id_1 = 0x29;
   enemyData.set_3 = 1;
   enemyData.flag_4 = 0;
   enemyData.Character_B = 0;
@@ -406,8 +407,8 @@ cEm *R507_SpawnSpecificEnemies()
   EmSetEvent(&enemyData);
   enemyData.s_ang_12.y = 0xE112;
   enemyData.s_pos_C.z = 0xF5CD;
-  *(_DWORD *)&enemyData.s_pos_C.x = 0xFDC21EDE;
-  *(_WORD *)&enemyData.id_1 = 0x29;
+  *(uint32_t *)&enemyData.s_pos_C.x = 0xFDC21EDE;
+  *(uint16_t *)&enemyData.id_1 = 0x29;
   enemyData.set_3 = 1;
   enemyData.flag_4 = 0;
   enemyData.Character_B = 0;
@@ -416,18 +417,18 @@ cEm *R507_SpawnSpecificEnemies()
   EmSetEvent(&enemyData);
   enemyData.s_ang_12.y = 0xF223;
   enemyData.s_pos_C.z = 0xF2E0;
-  *(_DWORD *)&enemyData.s_pos_C.x = 0xFCC72C94;
-  *(_WORD *)&enemyData.id_1 = 0x12E;
+  *(uint32_t *)&enemyData.s_pos_C.x = 0xFCC72C94;
+  *(uint16_t *)&enemyData.id_1 = 0x12E;
   enemyData.set_3 = 0;
   enemyData.flag_4 = 0;
   enemyData.Character_B = 0;
   enemyData.hp_8 = 0x3E8;
   enemyData.Guard_r_1A = 0;
   EmSetEvent(&enemyData);
-  *(_DWORD *)&enemyData.s_pos_C.x = 0xFD6E2B67;
+  *(uint32_t *)&enemyData.s_pos_C.x = 0xFD6E2B67;
   enemyData.s_pos_C.z = 0xF23A;
   enemyData.s_ang_12.y = 0x3BBB;
-  *(_WORD *)&enemyData.id_1 = 0x2E;
+  *(uint16_t *)&enemyData.id_1 = 0x2E;
   enemyData.set_3 = 1;
   enemyData.flag_4 = 0;
   enemyData.Character_B = 0;
@@ -436,8 +437,8 @@ cEm *R507_SpawnSpecificEnemies()
   EmSetEvent(&enemyData);
   enemyData.s_ang_12.y = 0xDA50;
   enemyData.s_pos_C.z = 0xF32A;
-  *(_DWORD *)&enemyData.s_pos_C.x = 0xFD702AA7;
-  *(_WORD *)&enemyData.id_1 = 0x12E;
+  *(uint32_t *)&enemyData.s_pos_C.x = 0xFD702AA7;
+  *(uint16_t *)&enemyData.id_1 = 0x12E;
   enemyData.set_3 = 1;
   enemyData.flag_4 = 0;
   enemyData.Character_B = 0;
@@ -452,17 +453,17 @@ cEm *R507_SpawnSpecificEnemies()
 // 1.1.0 FO: 0x003AC7C0 | RVA: 0x003AD3C0 | VA: 0x007AD3C0 | code: same
 // address taken by: prologSt5
 //======================================================================
-void __cdecl R507Main()
+void R507Main()
 {
-  R507_WORK_mb *v0; // eax
+  R507_WORK_mb *r507Work;
 
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x80000000) == 0 )
   {
-    v0 = g_R507_work;
+    r507Work = g_R507_work;
     ++g_R507_work->field_EE;
-    if ( v0->field_EE > 0x3C )
+    if ( r507Work->field_EE > 0x3C )
     {
-      v0->field_EE = 1;
+      r507Work->field_EE = 1;
       R507_cleanupInactiveEmWrap();
     }
   }
@@ -474,22 +475,22 @@ void __cdecl R507Main()
 // 1.1.0 FO: 0x003AC820 | RVA: 0x003AD420 | VA: 0x007AD420 | code: same
 // called by: R507_enemyManagerLoop_3AC8D0
 //======================================================================
-void __cdecl R507_ManageEnemyStates()
+void R507_ManageEnemyStates()
 {
-  R507_WORK_mb *R507_workPtr; // eax
-  uint16_t enemyFlags; // cx
-  int enemyIndex; // edi
-  int flagMask; // ebx
-  int i; // esi
-  cEm *EmPtrFromList; // eax
-  char v6; // di
-  int v7; // esi
-  bool isActive; // zf
-  uint16_t v9; // ax
-  int v10; // eax
-  int v11; // eax
-  char v12; // si
-  R507_WORK_mb *v13; // eax
+  R507_WORK_mb *R507_workPtr;
+  uint16_t enemyFlags;
+  int enemyIndex;
+  int flagMask;
+  int i;
+  cEm *EmPtrFromList;
+  char v6;
+  int v7;
+  bool isActive;
+  uint16_t v9;
+  int v10;
+  int v11;
+  char v12;
+  R507_WORK_mb *r507Work;
 
   R507_workPtr = g_R507_work;
   enemyFlags = g_R507_work->field_E8;
@@ -499,7 +500,7 @@ void __cdecl R507_ManageEnemyStates()
   flagMask = 1;
   for ( i = 0; i < 4; ++i )
   {
-    if ( (R507_workPtr->field_E8 & (unsigned __int16)flagMask) == 0 )
+    if ( (R507_workPtr->field_E8 & (uint16_t)flagMask) == 0 )
     {
       EmPtrFromList = GetEmPtrFromList(enemyIndex + 0x8D);
       if ( EmPtrFromList )
@@ -540,15 +541,15 @@ LABEL_9:
       }
       v9 = g_R507_work->field_E8;
       if ( (v9 & 0x30) != 0 )
-        v10 = (unsigned __int8)v9 >> 4;
+        v10 = (uint8_t)v9 >> 4;
       else
         LOBYTE(v10) = Rnd();
       v11 = v10 & 1;
       v12 = v11 + 4;
       R507_SetupEnemyInstance(v11 + 4, v11 + 0x91, 0xF);
-      v13 = g_R507_work;
+      r507Work = g_R507_work;
       g_R507_work->field_E8 |= 1 << v12;
-      v13->field_EA |= 1 << v6;
+      r507Work->field_EA |= 1 << v6;
     }
   }
 }
@@ -559,11 +560,11 @@ LABEL_9:
 // 1.1.0 FO: 0x003AC9A0 | RVA: 0x003AD5A0 | VA: 0x007AD5A0 | code: same
 // called by: R507_enemyManagerLoop_3AC8D0
 //======================================================================
-void __cdecl R507_CheckSpecialEnemies()
+void R507_CheckSpecialEnemies()
 {
-  R507_WORK_mb *R507_workPtr; // eax
-  int specialIndex; // edi
-  int i; // esi
+  R507_WORK_mb *R507_workPtr;
+  int specialIndex;
+  int i;
 
   R507_workPtr = g_R507_work;
   if ( (g_R507_work->field_E8 & 0x30) != 0 )
@@ -591,13 +592,14 @@ void __cdecl R507_CheckSpecialEnemies()
 // FO: 0x003AB910 | RVA: 0x003AC510 | VA: 0x007AC510 | address: VERIFIED
 // 1.1.0 FO: 0x003ACA30 | RVA: 0x003AD630 | VA: 0x007AD630 | code: same
 // called by: R507_enemyManagerLoop_3AC8D0
+// call: __stdcall
 //======================================================================
-void __stdcall R507_CheckEnemiesInZone()
+void R507_CheckEnemiesInZone()
 {
-  int enemyCount; // ebx
-  uint32_t arrayIndex; // edi
-  char *enemyPtr; // esi
-  char v3; // al
+  int enemyCount;
+  uint32_t arrayIndex;
+  char *enemyPtr;
+  char v3;
 
   enemyCount = 0;
   arrayIndex = 0;
@@ -607,9 +609,9 @@ void __stdcall R507_CheckEnemiesInZone()
   {
     enemyPtr = (char *)EmMgr.m_Array_4 + arrayIndex * EmMgr.m_blockSize_C;
     v3 = enemyPtr[0x100];
-    if ( (unsigned __int8)v3 >= 0x10u
-      && (unsigned __int8)v3 <= 0x20u
-      && (*((_DWORD *)enemyPtr + 1) & 0x201) == 1
+    if ( (uint8_t)v3 >= 0x10u
+      && (uint8_t)v3 <= 0x20u
+      && (*((uint32_t *)enemyPtr + 1) & 0x201) == 1
       && cEm::checkStatus((cEm *)((char *)EmMgr.m_Array_4 + arrayIndex * EmMgr.m_blockSize_C), EM_STATUS_ACTIVE)
       && *((float *)enemyPtr + 0x25) > 117527.0
       && *((float *)enemyPtr + 0x25) < 123447.0
@@ -634,13 +636,13 @@ LABEL_13:
 // 1.1.0 FO: 0x003ACB40 | RVA: 0x003AD740 | VA: 0x007AD740 | code: same
 // address taken by: R504_Event_Function_DA70, R507Init
 //======================================================================
-void __cdecl R507EventS00_mb()
+void R507EventS00_mb()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  cPlayer *v1; // esi
-  ROOM_SAVE_DATA *v2; // eax
-  cEm *ppEm; // [esp+4h] [ebp-14h] BYREF
-  Vec newPos; // [esp+8h] [ebp-10h] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  cPlayer *player;
+  ROOM_SAVE_DATA *roomSave;
+  cEm *ppEm;
+  Vec newPos;
 
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x80000000) != 0 )
     SceExit();
@@ -670,14 +672,14 @@ void __cdecl R507EventS00_mb()
   newPos.x = 119682.0;
   newPos.y = -7720.0;
   newPos.z = -26880.0;
-  v1 = pPL;
+  player = pPL;
   cModel::setPos(pPL, &newPos);
   newPos.x = 0.0;
   newPos.y = 2.0;
   newPos.z = 0.0;
-  cModel::setAng(v1, &newPos);
-  v2 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-  v2->save_flg_4[0] |= 0x10000000u;
+  cModel::setAng(player, &newPos);
+  roomSave = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
+  roomSave->save_flg_4[0] |= 0x10000000u;
   cGameSave::save(&GameSave, pSaveData, 0xFFFFFFFF);
   SceAtDataSet_exec(0x1Bu, SCE_LEVEL_ANY, 0, R507_SpawnEnemiesByCount, 0, 1u);
   SceAtSetEnable(0x1Bu, 1);
@@ -693,7 +695,7 @@ void __cdecl R507EventS00_mb()
 // name: LIKELY (was unnamed in the original listing)
 // address taken by: R507Init
 //======================================================================
-void __cdecl R507_enemyManagerLoop_3AC8D0()
+void R507_enemyManagerLoop_3AC8D0()
 {
   while ( 1 )
   {
@@ -729,13 +731,13 @@ void R504_Event_Function_DA70()
 // 1.1.0 FO: 0x003ACEA0 | RVA: 0x003ADAA0 | VA: 0x007ADAA0 | code: same
 // address taken by: prologSt5
 //======================================================================
-void __cdecl R507Init()
+void R507Init()
 {
-  double v0; // st7
-  cEmHit *v1; // eax
-  cEm *ppEm; // [esp+10h] [ebp-20h] BYREF
-  Vec pPos; // [esp+14h] [ebp-1Ch] BYREF
-  Vec argC; // [esp+20h] [ebp-10h] BYREF
+  double v0;
+  cEmHit *emHit;
+  cEm *ppEm;
+  Vec pPos;
+  Vec argC;
 
   g_R507_work = (R507_WORK_mb *)mem_calloc(0xF4u, 0, 0, 1, 0xDu);
   R50A_DisableATItems();
@@ -803,15 +805,15 @@ void __cdecl R507Init()
   argC.x = v0;
   argC.y = 2.75;
   argC.z = v0;
-  v1 = SetEmHit(
+  emHit = SetEmHit(
          (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x24],
          (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x25],
          &pPos,
          &argC,
          2u);
-  if ( v1 )
+  if ( emHit )
     cEmHit::setBeetle(
-      v1,
+      emHit,
       (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x26]),
       (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x28]),
       (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x27]));
@@ -830,6 +832,4 @@ void dynInit_flt_87BD58_plusPi_6FF4C0()
 {
   flt_87BD58 = flt_81E62C + 3.141592741012573;
 }
-// 81E62C: using guessed type float flt_81E62C;
-// 87BD58: using guessed type float flt_87BD58;
 

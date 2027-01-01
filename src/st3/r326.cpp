@@ -27,8 +27,9 @@ void r326_DoorLock()
 // FO: 0x003EFD30 | RVA: 0x003F0930 | VA: 0x007F0930 | address: VERIFIED
 // 1.1.0 FO: 0x003F0ED0 | RVA: 0x003F1AD0 | VA: 0x007F1AD0 | code: same
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-void __stdcall set_bag_eid()
+void set_bag_eid()
 {
   if ( (pG->Flags_STATUS_1_5020[0] & STA_THERMO_GRAPH) != 0 )
     g_R326_work->SmdObjPtr_4->LightInfo_164.EnableMask_50 = 0x80;
@@ -42,17 +43,17 @@ void __stdcall set_bag_eid()
 // 1.1.0 FO: 0x003F0F10 | RVA: 0x003F1B10 | VA: 0x007F1B10 | code: same
 // address taken by: R326Init
 //======================================================================
-void __cdecl r326_setCorpseBag()
+void r326_setCorpseBag()
 {
-  int v0; // esi
-  cEmHit *v1; // eax
-  R326_WORK_mb *v2; // ecx
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  uint32_t v4; // ecx
-  Vec pPos; // [esp+20h] [ebp-34h] BYREF
-  Vec ang; // [esp+2Ch] [ebp-28h] BYREF
-  Vec argC; // [esp+38h] [ebp-1Ch] BYREF
-  Vec pos; // [esp+44h] [ebp-10h] BYREF
+  int v0;
+  cEmHit *emHit;
+  R326_WORK_mb *r326Work;
+  ROOM_SAVE_DATA *RoomSavePtr;
+  uint32_t id2;
+  Vec pPos;
+  Vec ang;
+  Vec argC;
+  Vec pos;
 
   pos.x = -3242.0;
   pos.y = 3863.0;
@@ -106,10 +107,10 @@ void __cdecl r326_setCorpseBag()
   argC.x = 0.0;
   argC.y = 0.0;
   argC.z = flt_81F6C8 * 90.0;
-  v1 = SetEmHit((uint32_t)pG->pCore_48 + pG->pCore_48[8], (uint32_t)pG->pCore_48 + pG->pCore_48[9], &pPos, &argC, 0);
-  v2 = g_R326_work;
-  g_R326_work->emHitPtr_8 = v1;
-  cEmHit::setParent(v1, (cEm *)v2->SmdObjPtr_4, 0, 0);
+  emHit = SetEmHit((uint32_t)pG->pCore_48 + pG->pCore_48[8], (uint32_t)pG->pCore_48 + pG->pCore_48[9], &pPos, &argC, 0);
+  r326Work = g_R326_work;
+  g_R326_work->emHitPtr_8 = emHit;
+  cEmHit::setParent(emHit, (cEm *)r326Work->SmdObjPtr_4, 0, 0);
   cEm::setStatus(g_R326_work->emHitPtr_8, EM_STATUS_ITEMSET|EM_STATUS_ALERT);
   YarareInit(g_R326_work->emHitPtr_8, 0.0, 0.0, 0.0, 260.0, 600.0, 0, 1u);
   while ( cEmHit::ckStatus(g_R326_work->emHitPtr_8) != 1 )
@@ -121,9 +122,9 @@ void __cdecl r326_setCorpseBag()
     SceSleep(1u);
   }
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-  v4 = dword_87C174;
+  id2 = dword_87C174;
   RoomSavePtr->save_flg_4[0] |= 0x10000000u;
-  SndStop(v4, 0);
+  SndStop(id2, 0);
   RoomSeCall(1u, &g_R326_work->SmdObjPtr_4->pos_94, 0, 0, g_R326_work->SmdObjPtr_4);
   cEm::clearStatus(g_R326_work->emHitPtr_8, EM_STATUS_ITEMSET|EM_STATUS_ALERT);
   cModel::motionSet(
@@ -138,7 +139,6 @@ void __cdecl r326_setCorpseBag()
   SceSleep(0x46u);
   SceAtSetEnable(6u, 1);
 }
-// 81F6C8: using guessed type float flt_81F6C8;
 
 //======================================================================
 // r326_openBox_main
@@ -146,21 +146,21 @@ void __cdecl r326_setCorpseBag()
 // 1.1.0 FO: 0x003F1390 | RVA: 0x003F1F90 | VA: 0x007F1F90 | code: same
 // called by: r326_openBox, r326_openedBox
 //======================================================================
-void __cdecl r326_openBox_main(int a1, char a2)
+void r326_openBox_main(int a1, char a2)
 {
-  cModel *v2; // esi
-  cObjScr *ObjPtr; // edi
-  uint16_t v4; // bx
-  int v5; // [esp+10h] [ebp-38h]
-  Vec v6; // [esp+14h] [ebp-34h] BYREF
-  Vec dst; // [esp+20h] [ebp-28h] BYREF
-  Vec b; // [esp+2Ch] [ebp-1Ch] BYREF
-  Vec src; // [esp+38h] [ebp-10h] BYREF
+  cModel *model;
+  cObjScr *ObjPtr;
+  uint16_t call_no;
+  int v5;
+  Vec vec2;
+  Vec dst;
+  Vec b;
+  Vec src;
 
   b.x = 0.0;
   b.y = 0.0;
   b.z = 0.0;
-  v2 = 0;
+  model = 0;
   src.x = 0.0;
   src.y = 0.0;
   src.z = 0.0;
@@ -169,7 +169,7 @@ void __cdecl r326_openBox_main(int a1, char a2)
     if ( a1 == 1 )
     {
       ObjPtr = SmdGetObjPtr(0x31);
-      v4 = 0x18;
+      call_no = 0x18;
       src.y = flt_81F6C8 * 160.0;
     }
     else
@@ -180,7 +180,7 @@ void __cdecl r326_openBox_main(int a1, char a2)
         return;
       }
       ObjPtr = SmdGetObjPtr(0x32);
-      v4 = 0x13;
+      call_no = 0x13;
       src.x = flt_81F6C8 * 90.0;
     }
   }
@@ -188,8 +188,8 @@ void __cdecl r326_openBox_main(int a1, char a2)
   {
     ObjPtr = SmdGetObjPtr(0x30);
     b.z = 300.0;
-    v2 = SceAtItemModelPtr(0x80u);
-    v4 = 0x1B;
+    model = SceAtItemModelPtr(0x80u);
+    call_no = 0x1B;
   }
   if ( ObjPtr )
   {
@@ -198,26 +198,26 @@ void __cdecl r326_openBox_main(int a1, char a2)
     {
       PSVECAdd(&ObjPtr->pos_94, &b, &ObjPtr->pos_94);
       PSVECAdd(&ObjPtr->childParts_F4->ang_A0, &src, &ObjPtr->childParts_F4->ang_A0);
-      if ( v2 )
+      if ( model )
       {
-        PSVECAdd(&v2->pos_94, &b, &v2->pos_94);
-        PSVECAdd(&v2->childParts_F4->ang_A0, &src, &v2->childParts_F4->ang_A0);
+        PSVECAdd(&model->pos_94, &b, &model->pos_94);
+        PSVECAdd(&model->childParts_F4->ang_A0, &src, &model->childParts_F4->ang_A0);
       }
     }
     else
     {
       PSVECScale(&b, &dst, 0.033333335);
-      PSVECScale(&src, &v6, 0.033333335);
-      RoomSeCall(v4, 0, 0, 0, 0);
+      PSVECScale(&src, &vec2, 0.033333335);
+      RoomSeCall(call_no, 0, 0, 0, 0);
       v5 = 0x1E;
       do
       {
         PSVECAdd(&ObjPtr->pos_94, &dst, &ObjPtr->pos_94);
-        PSVECAdd(&ObjPtr->childParts_F4->ang_A0, &v6, &ObjPtr->childParts_F4->ang_A0);
-        if ( v2 )
+        PSVECAdd(&ObjPtr->childParts_F4->ang_A0, &vec2, &ObjPtr->childParts_F4->ang_A0);
+        if ( model )
         {
-          PSVECAdd(&v2->pos_94, &dst, &v2->pos_94);
-          PSVECAdd(&v2->childParts_F4->ang_A0, &v6, &v2->childParts_F4->ang_A0);
+          PSVECAdd(&model->pos_94, &dst, &model->pos_94);
+          PSVECAdd(&model->childParts_F4->ang_A0, &vec2, &model->childParts_F4->ang_A0);
         }
         SceSleep(1u);
         --v5;
@@ -226,7 +226,6 @@ void __cdecl r326_openBox_main(int a1, char a2)
     }
   }
 }
-// 81F6C8: using guessed type float flt_81F6C8;
 
 //======================================================================
 // r326_openedBox
@@ -234,7 +233,7 @@ void __cdecl r326_openBox_main(int a1, char a2)
 // 1.1.0 FO: 0x003F1610 | RVA: 0x003F2210 | VA: 0x007F2210 | code: same
 // address taken by: R326Init
 //======================================================================
-void __cdecl r326_openedBox(int a1)
+void r326_openedBox(int a1)
 {
   r326_openBox_main(a1, 1);
 }
@@ -245,7 +244,7 @@ void __cdecl r326_openedBox(int a1)
 // 1.1.0 FO: 0x003F1630 | RVA: 0x003F2230 | VA: 0x007F2230 | code: same
 // address taken by: R326Init
 //======================================================================
-void __cdecl r326_openBox(int a1)
+void r326_openBox(int a1)
 {
   r326_openBox_main(a1, 0);
 }
@@ -256,7 +255,7 @@ void __cdecl r326_openBox(int a1)
 // 1.1.0 FO: 0x003F1650 | RVA: 0x003F2250 | VA: 0x007F2250 | code: same
 // address taken by: R326Init
 //======================================================================
-void __cdecl r326_setSubCharMotion()
+void r326_setSubCharMotion()
 {
   SceSleep(1u);
   if ( pSUB )
@@ -272,7 +271,7 @@ void __cdecl r326_setSubCharMotion()
 // 1.1.0 FO: 0x003F16B0 | RVA: 0x003F22B0 | VA: 0x007F22B0 | code: same
 // address taken by: prologSt3
 //======================================================================
-void __cdecl R326Init()
+void R326Init()
 {
   g_R326_work = (R326_WORK_mb *)mem_calloc(0xCu, 0, 0, 1, 0xDu);
   SceExec(0x14u, r326_setCorpseBag, 0, 0, SCE_PRIO_2, 0);
@@ -301,8 +300,9 @@ void __cdecl R326Init()
 // 1.1.0 FO: 0x003F17C0 | RVA: 0x003F23C0 | VA: 0x007F23C0 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall sub_3F1220(_DWORD *this)
+uint32_t *sub_3F1220(uint32_t *this)
 {
   return this + 4 * *(this + 1) + 3;
 }
@@ -313,8 +313,9 @@ _DWORD *__thiscall sub_3F1220(_DWORD *this)
 // 1.1.0 FO: 0x003F17D0 | RVA: 0x003F23D0 | VA: 0x007F23D0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-char *__thiscall ptr_add_3F1230(char *this)
+char *ptr_add_3F1230(char *this)
 {
   return this + 0x10C;
 }
@@ -324,8 +325,9 @@ char *__thiscall ptr_add_3F1230(char *this)
 // FO: 0x003F0640 | RVA: 0x003F1240 | VA: 0x007F1240 | address: VERIFIED
 // 1.1.0 FO: 0x003F17E0 | RVA: 0x003F23E0 | VA: 0x007F23E0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-char __thiscall get_bool_this_11C_3F23E0(_BYTE *this)
+char get_bool_this_11C_3F23E0(uint8_t *this)
 {
   return *(this + 0x11C);
 }
@@ -336,11 +338,12 @@ char __thiscall get_bool_this_11C_3F23E0(_BYTE *this)
 // 1.1.0 FO: 0x003F17F0 | RVA: 0x003F23F0 | VA: 0x007F23F0 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall sub_3F1250(_DWORD *this)
+int sub_3F1250(uint32_t *this)
 {
-  int v1; // eax
-  int result; // eax
+  int v1;
+  int result;
 
   v1 = *(this + 1);
   *(this + 2) = v1;
@@ -355,8 +358,9 @@ int __thiscall sub_3F1250(_DWORD *this)
 // 1.1.0 FO: 0x003F1800 | RVA: 0x003F2400 | VA: 0x007F2400 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-bool __thiscall compare_3F1260(_DWORD *this)
+bool compare_3F1260(uint32_t *this)
 {
   return *(this + 1) < *this;
 }
@@ -372,6 +376,4 @@ void dynInit_flt_87C178_plusPi_6FFAE0()
 {
   flt_87C178 = flt_81F6C4 + 3.141592741012573;
 }
-// 81F6C4: using guessed type float flt_81F6C4;
-// 87C178: using guessed type float flt_87C178;
 

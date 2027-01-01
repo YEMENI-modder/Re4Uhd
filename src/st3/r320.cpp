@@ -44,22 +44,23 @@ float flt_87C128; // weak | EXE VA 0x00C788A8 (1.1.0: 0x00C7C128) VERIFIED
 // 1.1.0 FO: 0x003E6D90 | RVA: 0x003E7990 | VA: 0x007E7990 | code: same
 // GameCube name: emset
 // called by: R320Main, r320_appear_a, r320_appear_b, r320_appear_c, r320_appear_d, r320_appear_e, r320_appear_f, r320_appear_g (+2 more)
+// call: void __usercall r320_emset(uint32_t a1@<eax>, int a2@<ecx>)
 //======================================================================
-void __usercall r320_emset(uint32_t a1@<eax>, int a2@<ecx>)
+void r320_emset(uint32_t no2, int a2)
 {
-  char curEmListNumber_4FB3; // cl
-  uint32_t *v4; // edx
-  int v5; // esi
+  char curEmListNumber;
+  uint32_t *v4;
+  int v5;
 
-  pG->Em_list_5410[a1].be_flag_0 &= ~2u;
-  curEmListNumber_4FB3 = pG->curEmListNumber_4FB3;
-  if ( curEmListNumber_4FB3 >= 0 )
+  pG->Em_list_5410[no2].be_flag_0 &= ~2u;
+  curEmListNumber = pG->curEmListNumber_4FB3;
+  if ( curEmListNumber >= 0 )
   {
-    v4 = &pG->Em_flg_502C[curEmListNumber_4FB3][a1 >> 5];
-    *v4 &= ~(0x80000000 >> (a1 & 0x1F));
+    v4 = &pG->Em_flg_502C[curEmListNumber][no2 >> 5];
+    *v4 &= ~(0x80000000 >> (no2 & 0x1F));
   }
   v5 = a2;
-  cEmWrap::setEm(&g_R320_work->emWrap_C[v5], a1, 0xFFFFFFFF, 1, 1, 1);
+  cEmWrap::setEm(&g_R320_work->emWrap_C[v5], no2, 0xFFFFFFFF, 1, 1, 1);
   if ( cEmWrap::isActive(&g_R320_work->emWrap_C[v5]) )
     cEmWrap::setFindPL(&g_R320_work->emWrap_C[v5]);
 }
@@ -70,22 +71,22 @@ void __usercall r320_emset(uint32_t a1@<eax>, int a2@<ecx>)
 // 1.1.0 FO: 0x003E6E50 | RVA: 0x003E7A50 | VA: 0x007E7A50 | code: same
 // called by: R320Init, attack_heri0, attack_heri1, attack_heri2, attack_heri3, attack_heri4, r320_addMisileUseNum
 //======================================================================
-ROOM_SAVE_DATA *__cdecl setMisileUseNum(char a1)
+ROOM_SAVE_DATA *setMisileUseNum(char a1)
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  ROOM_SAVE_DATA *v2; // eax
-  ROOM_SAVE_DATA *result; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
+  ROOM_SAVE_DATA *roomSave;
+  ROOM_SAVE_DATA *result;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   if ( (a1 & 1) != 0 )
     RoomSavePtr->save_flg_4[0] |= 0x1000u;
   else
     RoomSavePtr->save_flg_4[0] &= ~0x1000u;
-  v2 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
+  roomSave = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   if ( (a1 & 2) != 0 )
-    v2->save_flg_4[0] |= 0x800u;
+    roomSave->save_flg_4[0] |= 0x800u;
   else
-    v2->save_flg_4[0] &= ~0x800u;
+    roomSave->save_flg_4[0] &= ~0x800u;
   result = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   if ( (a1 & 4) != 0 )
     result->save_flg_4[0] |= 0x400u;
@@ -102,16 +103,16 @@ ROOM_SAVE_DATA *__cdecl setMisileUseNum(char a1)
 //======================================================================
 int getMisileUseNum()
 {
-  int v0; // esi
-  bool v1; // zf
-  int result; // eax
+  int v0;
+  bool flag;
+  int result;
 
   v0 = (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x1000) != 0;
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x800) != 0 )
     v0 += 2;
-  v1 = (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x400) == 0;
+  flag = (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x400) == 0;
   result = v0 + 4;
-  if ( v1 )
+  if ( flag )
     return v0;
   return result;
 }
@@ -126,8 +127,8 @@ int getMisileUseNum()
 //======================================================================
 ROOM_SAVE_DATA *r320_addMisileUseNum()
 {
-  ROOM_SAVE_DATA *result; // eax
-  char MisileUseNum; // al
+  ROOM_SAVE_DATA *result;
+  char MisileUseNum;
 
   result = (ROOM_SAVE_DATA *)getMisileUseNum();
   if ( result != (ROOM_SAVE_DATA *)7 )
@@ -145,7 +146,7 @@ ROOM_SAVE_DATA *r320_addMisileUseNum()
 // GameCube name: em_all_destroy_task
 // address taken by: R320Init
 //======================================================================
-void __cdecl r320_em_all_destroy_task()
+void r320_em_all_destroy_task()
 {
   SceSleep(1u);
   SceDestroyEm(0x10, 0x20);
@@ -194,35 +195,35 @@ void r320_scr_set()
 // FO: 0x003E5FC0 | RVA: 0x003E6BC0 | VA: 0x007E6BC0 | address: VERIFIED
 // 1.1.0 FO: 0x003E7160 | RVA: 0x003E7D60 | VA: 0x007E7D60 | code: same
 // called by: R320Main
+// call: int __usercall getHeriTimeWait@<eax>(int a1@<eax>)
 //======================================================================
-int __usercall getHeriTimeWait@<eax>(int a1@<eax>)
+int getHeriTimeWait(int a1)
 {
-  uint8_t dynamicDifficultyLevel_4F98; // cl
-  int result; // eax
+  uint8_t dynamicDifficultyLevel;
+  int result;
 
-  dynamicDifficultyLevel_4F98 = pG->dynamicDifficultyLevel_4F98;
+  dynamicDifficultyLevel = pG->dynamicDifficultyLevel_4F98;
   result = dword_81F648[a1];
-  if ( dynamicDifficultyLevel_4F98 <= 2u )
-    result = (__int64)((double)(unsigned int)result * 0.4000000059604645);
-  if ( dynamicDifficultyLevel_4F98 == 3 )
-    result = (__int64)((double)(unsigned int)result * 0.5);
-  if ( dynamicDifficultyLevel_4F98 == 4 )
-    result = (__int64)((double)(unsigned int)result * 0.6000000238418579);
-  if ( dynamicDifficultyLevel_4F98 == 5 )
-    result = (__int64)((double)(unsigned int)result * 0.699999988079071);
-  if ( dynamicDifficultyLevel_4F98 == 6 )
-    result = (__int64)(double)(unsigned int)result;
-  if ( dynamicDifficultyLevel_4F98 == 7 )
-    result = (__int64)((double)(unsigned int)result * 1.700000047683716);
-  if ( dynamicDifficultyLevel_4F98 == 8 )
-    result = (__int64)((double)(unsigned int)result * 2.799999952316284);
-  if ( dynamicDifficultyLevel_4F98 == 9 )
-    result = (__int64)((double)(unsigned int)result * 4.5);
-  if ( dynamicDifficultyLevel_4F98 == 0xA )
-    return (__int64)((double)(unsigned int)result * 5.5);
+  if ( dynamicDifficultyLevel <= 2u )
+    result = (int64_t)((double)(uint32_t)result * 0.4000000059604645);
+  if ( dynamicDifficultyLevel == 3 )
+    result = (int64_t)((double)(uint32_t)result * 0.5);
+  if ( dynamicDifficultyLevel == 4 )
+    result = (int64_t)((double)(uint32_t)result * 0.6000000238418579);
+  if ( dynamicDifficultyLevel == 5 )
+    result = (int64_t)((double)(uint32_t)result * 0.699999988079071);
+  if ( dynamicDifficultyLevel == 6 )
+    result = (int64_t)(double)(uint32_t)result;
+  if ( dynamicDifficultyLevel == 7 )
+    result = (int64_t)((double)(uint32_t)result * 1.700000047683716);
+  if ( dynamicDifficultyLevel == 8 )
+    result = (int64_t)((double)(uint32_t)result * 2.799999952316284);
+  if ( dynamicDifficultyLevel == 9 )
+    result = (int64_t)((double)(uint32_t)result * 4.5);
+  if ( dynamicDifficultyLevel == 0xA )
+    return (int64_t)((double)(uint32_t)result * 5.5);
   return result;
 }
-// 81F648: using guessed type int dword_81F648[11];
 
 //======================================================================
 // SetHeriTargetEm
@@ -232,15 +233,15 @@ int __usercall getHeriTimeWait@<eax>(int a1@<eax>)
 //======================================================================
 void SetHeriTargetEm()
 {
-  uint32_t v0; // eax
-  char v1; // bl
-  cEm *Ptr; // edi
-  cEm_vtbl *v3; // esi
-  cEm *v4; // eax
-  uint32_t v5; // ebx
-  uint32_t v6; // esi
-  unsigned int i; // edi
-  float l_pl_378; // [esp+Ch] [ebp-4h]
+  uint32_t v0;
+  char v1;
+  cEm *Ptr;
+  cEm_vtbl *v3;
+  cEm *em;
+  uint32_t v5;
+  uint32_t v6;
+  uint32_t i;
+  float l_pl;
 
   v0 = g_R320_work->field_33C;
   v1 = 0;
@@ -252,8 +253,8 @@ void SetHeriTargetEm()
       if ( Ptr && pG->dynamicDifficultyLevel_4F98 < 7u )
       {
         v3 = Ptr->__vftable;
-        v4 = cEmWrap::getPtr(&g_R320_work->emWrap_C[g_R320_work->field_33C]);
-        ((void (__thiscall *)(cEm *, Vec *))v3[1].matUpdate)(Ptr, &v4->pos_94);
+        em = cEmWrap::getPtr(&g_R320_work->emWrap_C[g_R320_work->field_33C]);
+        ((void (__thiscall *)(cEm *, Vec *))v3[1].matUpdate)(Ptr, &em->pos_94);
       }
     }
     else
@@ -265,7 +266,7 @@ void SetHeriTargetEm()
   {
     v5 = 0xFFFFFFFF;
     v6 = 0;
-    l_pl_378 = 0.0;
+    l_pl = 0.0;
     for ( i = 0; i < 0x39; ++i )
     {
       if ( v6 != 0x20
@@ -275,9 +276,9 @@ void SetHeriTargetEm()
         && v6 != 0x12
         && v6 != 0x1A
         && cEmWrap::isActive(&g_R320_work->emWrap_C[i])
-        && l_pl_378 < (double)cEmWrap::getPtr(&g_R320_work->emWrap_C[i])->l_pl_378 )
+        && l_pl < (double)cEmWrap::getPtr(&g_R320_work->emWrap_C[i])->l_pl_378 )
       {
-        l_pl_378 = cEmWrap::getPtr(&g_R320_work->emWrap_C[i])->l_pl_378;
+        l_pl = cEmWrap::getPtr(&g_R320_work->emWrap_C[i])->l_pl_378;
         v5 = v6;
       }
       ++v6;
@@ -293,13 +294,14 @@ void SetHeriTargetEm()
 // 1.1.0 FO: 0x003E7570 | RVA: 0x003E8170 | VA: 0x007E8170 | code: same
 // GameCube name: setChange
 // called by: R320Main
+// call: int __usercall r320_setChange@<eax>(int a1@<eax>, int a2@<ecx>, uint32_t a3@<edi>, int a4)
 //======================================================================
-int __usercall r320_setChange@<eax>(int a1@<eax>, int a2@<ecx>, uint32_t a3@<edi>, int a4)
+int r320_setChange(int a1, int a2, uint32_t no2, int a4)
 {
-  int v5; // esi
-  int v6; // eax
-  char curEmListNumber_4FB3; // al
-  uint32_t *v8; // eax
+  int v5;
+  int v6;
+  char curEmListNumber;
+  uint32_t *v8;
 
   if ( g_R320_work->field_334 > 9 )
     return 0;
@@ -320,15 +322,15 @@ int __usercall r320_setChange@<eax>(int a1@<eax>, int a2@<ecx>, uint32_t a3@<edi
     }
     return 0;
   }
-  if ( (pG->Em_list_5410[a3].be_flag_0 & 2) != 0 || cEmWrap::isActive(&g_R320_work->emWrap_C[a2]) )
+  if ( (pG->Em_list_5410[no2].be_flag_0 & 2) != 0 || cEmWrap::isActive(&g_R320_work->emWrap_C[a2]) )
     return 0;
-  curEmListNumber_4FB3 = pG->curEmListNumber_4FB3;
-  if ( curEmListNumber_4FB3 >= 0 )
+  curEmListNumber = pG->curEmListNumber_4FB3;
+  if ( curEmListNumber >= 0 )
   {
-    v8 = &pG->Em_flg_502C[curEmListNumber_4FB3][a3 >> 5];
-    *v8 &= ~(0x80000000 >> (a3 & 0x1F));
+    v8 = &pG->Em_flg_502C[curEmListNumber][no2 >> 5];
+    *v8 &= ~(0x80000000 >> (no2 & 0x1F));
   }
-  cEmWrap::setEm(&g_R320_work->emWrap_C[a4], a3, 7, 0, 1, 1);
+  cEmWrap::setEm(&g_R320_work->emWrap_C[a4], no2, 7, 0, 1, 1);
   cEmWrap::setFindPL(&g_R320_work->emWrap_C[a4]);
   return 1;
 }
@@ -343,12 +345,12 @@ int __usercall r320_setChange@<eax>(int a1@<eax>, int a2@<ecx>, uint32_t a3@<edi
 //======================================================================
 cParts *r320_appear_a()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  cEm *Ptr; // eax
-  uint32_t *pRoom_40; // edx
-  R320_WORK_mb *v3; // ecx
-  R320_WORK_mb *v4; // eax
-  cParts *result; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
+  cEm *Ptr;
+  uint32_t *pRoom;
+  R320_WORK_mb *r320Work;
+  R320_WORK_mb *r320Work2;
+  cParts *result;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x800000u;
@@ -358,14 +360,14 @@ cParts *r320_appear_a()
   if ( Ptr )
   {
     Ptr->flag_3D0 |= 1u;
-    pRoom_40 = pG->pRoom_40;
+    pRoom = pG->pRoom_40;
     ((void (__thiscall *)(cEm *, cObjGatling *, uint32_t, uint32_t, uint32_t, uint32_t))Ptr->__vftable[2].setNoItem)(
       Ptr,
       g_R320_work->ObjGatling_2B8[0],
-      (int)pRoom_40 + pRoom_40[0x24],
-      (int)pRoom_40 + pRoom_40[0x25],
-      (int)pRoom_40 + pRoom_40[0x26],
-      (int)pRoom_40 + pRoom_40[0x27]);
+      (int)pRoom + pRoom[0x24],
+      (int)pRoom + pRoom[0x25],
+      (int)pRoom + pRoom[0x26],
+      (int)pRoom + pRoom[0x27]);
     cObjGatling::setBreakMode(g_R320_work->ObjGatling_2B8[0], 0);
   }
   cEmWrap::setNoSuspend(g_R320_work->emWrap_C, 1u);
@@ -377,13 +379,13 @@ cParts *r320_appear_a()
     SceSleep(1u);
   CameraControl::Comeback(&CamCtrl, 0);
   SceEventEnd(0);
-  v3 = g_R320_work;
+  r320Work = g_R320_work;
   pG->Flags_STATUS_2_5024[0] &= ~STA_ESP_COMPULSION_NOSUSPEND;
-  cEmWrap::setNoSuspend(v3->emWrap_C, 0);
+  cEmWrap::setNoSuspend(r320Work->emWrap_C, 0);
   cEmWrap::setNoSuspend(&g_R320_work->emWrap_C[1], 0);
-  v4 = g_R320_work;
+  r320Work2 = g_R320_work;
   g_R320_work->ObjGatling_2B8[0]->ang_A0.y = -0.91606998;
-  result = v4->ObjGatling_2B8[0]->childParts_F4;
+  result = r320Work2->ObjGatling_2B8[0]->childParts_F4;
   result->nextParts_F4->nextParts_F4->ang_A0.x = 0.35561001;
   return result;
 }
@@ -394,7 +396,7 @@ cParts *r320_appear_a()
 // 1.1.0 FO: 0x003E78E0 | RVA: 0x003E84E0 | VA: 0x007E84E0 | code: same
 // called by: r320_appear_b
 //======================================================================
-void __cdecl r320_appear_b_exit()
+void r320_appear_b_exit()
 {
   CameraControl::Comeback(&CamCtrl, 0);
   SceEventEnd(0);
@@ -411,15 +413,15 @@ void __cdecl r320_appear_b_exit()
 // GameCube name: appear_c_exit
 // called by: r320_appear_c
 //======================================================================
-void __cdecl r320_appear_c_exit()
+void r320_appear_c_exit()
 {
-  R320_WORK_mb *v0; // ecx
+  R320_WORK_mb *r320Work;
 
   CameraControl::Comeback(&CamCtrl, 0);
   SceEventEnd(0);
-  v0 = g_R320_work;
+  r320Work = g_R320_work;
   pG->Flags_STATUS_2_5024[0] &= ~STA_ESP_COMPULSION_NOSUSPEND;
-  cEmWrap::setNoSuspend(&v0->emWrap_C[9], 0);
+  cEmWrap::setNoSuspend(&r320Work->emWrap_C[9], 0);
   cEmWrap::setNoSuspend(&g_R320_work->emWrap_C[0xA], 0);
   cEmWrap::setNoSuspend(&g_R320_work->emWrap_C[0xC], 0);
   cEmWrap::setNoSuspend(&g_R320_work->emWrap_C[0xD], 0);
@@ -432,15 +434,15 @@ void __cdecl r320_appear_c_exit()
 // GameCube name: appear_f_exit
 // address taken by: r320_appear_f
 //======================================================================
-void __cdecl r320_appear_f_exit()
+void r320_appear_f_exit()
 {
-  R320_WORK_mb *v0; // ecx
+  R320_WORK_mb *r320Work;
 
   CameraControl::Comeback(&CamCtrl, 0);
   SceEventEnd(0);
-  v0 = g_R320_work;
+  r320Work = g_R320_work;
   pG->Flags_STATUS_2_5024[0] &= ~STA_ESP_COMPULSION_NOSUSPEND;
-  cEmWrap::setNoSuspend(&v0->emWrap_C[0x1A], 0);
+  cEmWrap::setNoSuspend(&r320Work->emWrap_C[0x1A], 0);
 }
 
 //======================================================================
@@ -449,38 +451,39 @@ void __cdecl r320_appear_f_exit()
 // 1.1.0 FO: 0x003E7A30 | RVA: 0x003E8630 | VA: 0x007E8630 | code: same
 // GameCube name: reva_common_move
 // called by: r320_reva_b_down, r320_reva_c_down, r320_switch1_move, r320_switch2_move, r320_switch3_move
+// call: void __usercall r320_reva_common_move(int a1@<eax>, float a2, float a3)
 //======================================================================
-void __usercall r320_reva_common_move(int a1@<eax>, float a2, float a3)
+void r320_reva_common_move(int scrObj, float a2, float a3)
 {
-  int v4; // esi
-  double v5; // st7
-  double v6; // st6
-  float *p_deltaTime_70; // ecx
-  int v8; // edx
-  double v9; // st5
-  double v10; // st5
-  float v11; // [esp+4h] [ebp-8h]
-  float v12; // [esp+8h] [ebp-4h]
+  int v4;
+  double v5;
+  double v6;
+  float *p_deltaTime;
+  int v8;
+  double v9;
+  double v10;
+  float v11;
+  float v12;
 
   v12 = 0.0;
-  *(_DWORD *)(a1 + 4) |= 0x20u;
-  SndCall(6u, 0xFu, (Vec *)(a1 + 0x94), 0, 0, 0);
-  v4 = *(_DWORD *)(a1 + 0xF4);
+  ((cObjScr *)scrObj)->be_flag_4 |= 0x20u;
+  SndCall(6u, 0xFu, (Vec *)(scrObj + 0x94), 0, 0, 0);
+  v4 = *(uint32_t *)(scrObj + 0xF4);
   v11 = flt_81F674;
   v5 = a3;
-  v6 = (float)0.0;
+  v6 = 0.0f;
   while ( 1 )
   {
-    p_deltaTime_70 = &pG->deltaTime_70;
+    p_deltaTime = &pG->deltaTime_70;
     if ( a2 >= v5 )
     {
       v8 = 0;
-      v9 = *(float *)(v4 + 0xA8) - v6 * *p_deltaTime_70;
+      v9 = *(float *)(v4 + 0xA8) - v6 * *p_deltaTime;
     }
     else
     {
       v8 = 1;
-      v9 = v6 * *p_deltaTime_70 + *(float *)(v4 + 0xA8);
+      v9 = v6 * *p_deltaTime + *(float *)(v4 + 0xA8);
     }
     *(float *)(v4 + 0xA8) = v9;
     if ( v6 >= 0.0 )
@@ -500,13 +503,12 @@ LABEL_11:
   if ( v10 > v5 )
   {
 LABEL_10:
-    v12 = v6 + v11 * 1.850000023841858 * *p_deltaTime_70;
+    v12 = v6 + v11 * 1.850000023841858 * *p_deltaTime;
     goto LABEL_11;
   }
 LABEL_8:
   *(float *)(v4 + 0xA8) = v5;
 }
-// 81F674: using guessed type float flt_81F674;
 
 //======================================================================
 // r320_reva_b_down
@@ -514,9 +516,9 @@ LABEL_8:
 // 1.1.0 FO: 0x003E7B50 | RVA: 0x003E8750 | VA: 0x007E8750 | code: same
 // address taken by: r320_gate2_close
 //======================================================================
-void __cdecl r320_reva_b_down()
+void r320_reva_b_down()
 {
-  cObjScr *ObjPtr; // eax
+  cObjScr *ObjPtr;
 
   ObjPtr = SmdGetObjPtr(0x2F);
   r320_reva_common_move((int)ObjPtr, -1.24, -0.58999997);
@@ -528,9 +530,9 @@ void __cdecl r320_reva_b_down()
 // 1.1.0 FO: 0x003E7B90 | RVA: 0x003E8790 | VA: 0x007E8790 | code: same
 // address taken by: r320_gate2_close
 //======================================================================
-void __cdecl r320_reva_c_down()
+void r320_reva_c_down()
 {
-  cObjScr *ObjPtr; // eax
+  cObjScr *ObjPtr;
 
   ObjPtr = SmdGetObjPtr(0x30);
   r320_reva_common_move((int)ObjPtr, -1.24, -0.58999997);
@@ -545,14 +547,14 @@ void __cdecl r320_reva_c_down()
 //======================================================================
 cObjGatling *r320_Gatling2_set()
 {
-  cObjGatling *result; // eax
-  cObjGatling *v1; // eax
-  cObjGatling *v2; // eax
-  float v3; // [esp+Ch] [ebp-20h]
-  float v4; // [esp+Ch] [ebp-20h]
-  float v5; // [esp+Ch] [ebp-20h]
-  Vec pos; // [esp+10h] [ebp-1Ch] BYREF
-  Vec ang; // [esp+1Ch] [ebp-10h] BYREF
+  cObjGatling *result;
+  cObjGatling *objGatling;
+  cObjGatling *objGatling2;
+  float v3;
+  float v4;
+  float v5;
+  Vec pos;
+  Vec ang;
 
   result = (cObjGatling *)g_R320_work;
   if ( !g_R320_work->ObjGatling_2B8[2] )
@@ -566,15 +568,15 @@ cObjGatling *r320_Gatling2_set()
       ang.x = v3;
       ang.y = 0.20999999;
       ang.z = v3;
-      v1 = SetObjGatling(
+      objGatling = SetObjGatling(
              (cModelData *)((char *)pG->pRoom_40 + pG->pRoom_40[0x22]),
              (uint32_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x23]),
              &pos,
              &ang);
-      g_R320_work->ObjGatling_2B8[2] = v1;
-      if ( v1 )
+      g_R320_work->ObjGatling_2B8[2] = objGatling;
+      if ( objGatling )
       {
-        cObjGatling::setBreakMode(v1, 1u);
+        cObjGatling::setBreakMode(objGatling, 1u);
         cObjGatling::setEat(
           g_R320_work->ObjGatling_2B8[2],
           (cSatFile *)((char *)pG->pRoom_40 + pG->pRoom_40[0x12]),
@@ -592,15 +594,15 @@ cObjGatling *r320_Gatling2_set()
       ang.x = v4;
       ang.y = 1.72;
       ang.z = v4;
-      v2 = SetObjGatling(
+      objGatling2 = SetObjGatling(
              (cModelData *)((char *)pG->pRoom_40 + pG->pRoom_40[0x22]),
              (uint32_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x23]),
              &pos,
              &ang);
-      g_R320_work->ObjGatling_2B8[3] = v2;
-      if ( v2 )
+      g_R320_work->ObjGatling_2B8[3] = objGatling2;
+      if ( objGatling2 )
       {
-        cObjGatling::setBreakMode(v2, 1u);
+        cObjGatling::setBreakMode(objGatling2, 1u);
         cObjGatling::setEat(
           g_R320_work->ObjGatling_2B8[3],
           (cSatFile *)((char *)pG->pRoom_40 + pG->pRoom_40[0x12]),
@@ -650,8 +652,8 @@ cObjGatling *r320_Gatling2_set()
 //======================================================================
 int r320_slide_move()
 {
-  cPlayer *v0; // esi
-  cEm *Ptr; // eax
+  cPlayer *player;
+  cEm *Ptr;
   void (__thiscall *setRightHand)(cPlayer *__hidden, uint32_t); // edx
   int MaxFrame; // edi
   double v4; // st7
@@ -663,19 +665,19 @@ int r320_slide_move()
   float v11; // [esp+20h] [ebp-14h]
   Vec newPos; // [esp+24h] [ebp-10h] BYREF
 
-  v0 = pPL;
+  player = pPL;
   Ptr = cEmWrap::getPtr(&g_R320_work->emWrap_0);
   if ( Ptr )
     ((void (__thiscall *)(cEm *, void *))Ptr->__vftable[1].matUpdate)(Ptr, &unk_81F584);
-  cPlayer::beginAction(v0);
+  cPlayer::beginAction(player);
   pPL->atari_2B4.m_flag_1A &= ~0x100u;
   pPL->atari_2B4.m_flag_1A &= ~0x200u;
   cAtariInfo::setPriority(&pPL->atari_2B4, PRI_LV1);
   cDmgInfo::set(&pPL->m_DmgInfo_328, 0, 0x80u);
-  setRightHand = v0->setRightHand;
-  v0->be_flag_4 &= ~0x10u;
-  setRightHand(v0, 1);
-  cPlWep::setTrans(v0->Wep_7D8, 0, 0);
+  setRightHand = player->setRightHand;
+  player->be_flag_4 &= ~0x10u;
+  setRightHand(player, 1);
+  cPlWep::setTrans(player->Wep_7D8, 0, 0);
   PlSetHand(1u, 0);
   newPos.x = 58200.0;
   newPos.y = 16588.34;
@@ -705,7 +707,7 @@ int r320_slide_move()
     if ( v8 <= (double)v9 )
       break;
     if ( v4 > 60.0 && (double)(MaxFrame - 0x1E) > v4 )
-      PlWepHitCheck2(0, &pPL->pos_94, &pPL->pos_94, 0x13u, 2u, 1500.0);
+      PlWepHitCheck2(0, &pPL->pos_94, &pPL->pos_94, WEP_HAND_GRENADE, 2u, 1500.0);
     SceSleep(1u);
     v5 = v9;
     v10 = pG->deltaTime_70 + 80.0;
@@ -720,15 +722,15 @@ int r320_slide_move()
     }
   }
   PlSetHand(0, 0);
-  v0->setRightHand(v0, 1);
-  cPlWep::setTrans(v0->Wep_7D8, 1, 0);
-  cPlayer::endAction(v0, 5u);
+  player->setRightHand(player, 1);
+  cPlWep::setTrans(player->Wep_7D8, 1, 0);
+  cPlayer::endAction(player, 5u);
   cDmgInfo::clear(&pPL->m_DmgInfo_328);
   pPL->atari_2B4.m_flag_1A |= 0x100u;
   pPL->atari_2B4.m_flag_1A |= 0x200u;
   cAtariInfo::setPriority(&pPL->atari_2B4, PRI_NORMAL);
   v6 = g_R320_work;
-  v0->be_flag_4 |= 0x10u;
+  player->be_flag_4 |= 0x10u;
   return ((int (__thiscall *)(cObj *, int))v6->SmdObjPtr_330->setNoSuspend)(v6->SmdObjPtr_330, 1);
 }
 
@@ -739,9 +741,9 @@ int r320_slide_move()
 // GameCube name: gate1_open
 // called by: r320_switch1_move
 //======================================================================
-void __cdecl r320_gate1_open(char a1)
+void r320_gate1_open(char a1)
 {
-  cObjScr *ObjPtr; // esi
+  cObjScr *ObjPtr;
 
   pG->Flags_KEY_LOCK_3_52F8[0] |= KYF_ST3_19;
   r320_scr_set();
@@ -776,7 +778,7 @@ void __cdecl r320_gate1_open(char a1)
 //======================================================================
 void r320_gate1_close()
 {
-  cObjScr *ObjPtr; // esi
+  cObjScr *ObjPtr;
 
   pG->Flags_KEY_LOCK_3_52F8[0] &= ~KYF_ST3_19;
   SceEventStart(0);
@@ -807,7 +809,7 @@ void r320_gate1_close()
 //======================================================================
 void r320_gate2_open()
 {
-  cObjScr *ObjPtr; // esi
+  cObjScr *ObjPtr;
 
   pG->Flags_ROOM_0_174[1] |= 0x8000000u;
   pG->Flags_KEY_LOCK_3_52F8[0] |= KYF_ST3_18;
@@ -838,19 +840,19 @@ void r320_gate2_open()
 //======================================================================
 R320_WORK_mb *r320_gate2_close()
 {
-  R320_WORK_mb *v0; // eax
-  cObjScr *ObjPtr; // esi
-  R320_WORK_mb *result; // eax
+  R320_WORK_mb *r320Work;
+  cObjScr *ObjPtr;
+  R320_WORK_mb *result;
 
   pG->Flags_ROOM_0_174[1] |= 0x10000000u;
   pG->Flags_KEY_LOCK_3_52F8[0] &= ~KYF_ST3_18;
-  v0 = g_R320_work;
+  r320Work = g_R320_work;
   if ( g_R320_work->ObjGatling_2B8[2] )
     g_R320_work->ObjGatling_2B8[2]->be_flag_4 &= ~0x20u;
-  if ( v0->ObjGatling_2B8[3] )
-    v0->ObjGatling_2B8[3]->be_flag_4 &= ~0x20u;
-  if ( v0->ObjGatling_2B8[4] )
-    v0->ObjGatling_2B8[4]->be_flag_4 &= ~0x20u;
+  if ( r320Work->ObjGatling_2B8[3] )
+    r320Work->ObjGatling_2B8[3]->be_flag_4 &= ~0x20u;
+  if ( r320Work->ObjGatling_2B8[4] )
+    r320Work->ObjGatling_2B8[4]->be_flag_4 &= ~0x20u;
   SceEventStart(1);
   CameraControl::CutCall(&CamCtrl, 0x1F);
   SceExec(0x14u, r320_reva_b_down, 0, 0, SCE_PRIO_2, 0);
@@ -887,7 +889,7 @@ R320_WORK_mb *r320_gate2_close()
   if ( result->ObjGatling_2B8[4] )
   {
     result = (R320_WORK_mb *)result->ObjGatling_2B8[4];
-    *(_DWORD *)&result->emWrap_0.m_set_no_2 |= 0x20u;
+    *(uint32_t *)&result->emWrap_0.m_set_no_2 |= 0x20u;
   }
   return result;
 }
@@ -898,17 +900,17 @@ R320_WORK_mb *r320_gate2_close()
 // 1.1.0 FO: 0x003E8A10 | RVA: 0x003E9610 | VA: 0x007E9610 | code: same
 // address taken by: attack_heri0
 //======================================================================
-void __cdecl destroy_0()
+void destroy_0()
 {
-  cEm *Ptr; // esi
-  GLOBAL_WK *v1; // eax
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  R320_WORK_mb *v3; // ecx
-  R320_WORK_mb *v4; // edx
-  R320_WORK_mb *v5; // ecx
-  cEm *v6; // eax
-  Vec pOfs; // [esp+8h] [ebp-1Ch] BYREF
-  Vec pAng; // [esp+14h] [ebp-10h] BYREF
+  cEm *Ptr;
+  GLOBAL_WK *game;
+  ROOM_SAVE_DATA *RoomSavePtr;
+  R320_WORK_mb *r320Work;
+  R320_WORK_mb *r320Work2;
+  R320_WORK_mb *r320Work3;
+  cEm *em;
+  Vec pOfs;
+  Vec pAng;
 
   Ptr = cEmWrap::getPtr(&g_R320_work->emWrap_0);
   if ( Ptr )
@@ -919,21 +921,21 @@ void __cdecl destroy_0()
     pG->Flags_STATUS_2_5024[0] |= STA_ESP_COMPULSION_NOSUSPEND;
     SceEventStart(1);
     CameraControl::CutCall(&CamCtrl, 8);
-    v1 = pG;
+    game = pG;
     if ( (pG->Flags_ROOM_0_174[0] & 0x80000000) == 0 )
     {
       do
       {
         SceSleep(1u);
-        v1 = pG;
+        game = pG;
       }
       while ( (pG->Flags_ROOM_0_174[0] & 0x80000000) == 0 );
     }
-    v1->Flags_ROOM_0_174[0] &= ~0x80000000;
+    game->Flags_ROOM_0_174[0] &= ~0x80000000;
     RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-    v3 = g_R320_work;
+    r320Work = g_R320_work;
     RoomSavePtr->save_flg_4[0] |= 0x40000000u;
-    cSatMgr::destroy(&EatMgr, v3->Eat_314[6]);
+    cSatMgr::destroy(&EatMgr, r320Work->Eat_314[6]);
     PlWepHitCheck2(0, &pPos2, &pPos2, 0x12u, 3u, 7000.0);
     pOfs.x = 59934.0;
     pOfs.y = 11941.0;
@@ -949,22 +951,21 @@ void __cdecl destroy_0()
     CameraControl::Comeback(&CamCtrl, 0);
     SceEventEnd(0);
     cEmWrap::setNoSuspend(&g_R320_work->emWrap_0, 0);
-    v4 = g_R320_work;
+    r320Work2 = g_R320_work;
     pG->Flags_STATUS_2_5024[0] &= ~STA_ESP_COMPULSION_NOSUSPEND;
-    cObjGatling::setBreak(v4->ObjGatling_2B8[0]);
+    cObjGatling::setBreak(r320Work2->ObjGatling_2B8[0]);
     cEmWrap::destroy(g_R320_work->emWrap_C);
-    v5 = g_R320_work;
+    r320Work3 = g_R320_work;
     *(float *)&g_R320_work->unk_2D0[0x2C] = 150.0;
-    *(float *)&v5->unk_2D0[0x2C] = 1.0 - pG->deltaTime_70 + 150.0;
-    v6 = cEmWrap::getPtr(&v5->emWrap_0);
-    if ( v6 )
+    *(float *)&r320Work3->unk_2D0[0x2C] = 1.0 - pG->deltaTime_70 + 150.0;
+    em = cEmWrap::getPtr(&r320Work3->emWrap_0);
+    if ( em )
     {
       if ( pG->dynamicDifficultyLevel_4F98 <= 8u )
-        ((void (__thiscall *)(cEm *))v6->__vftable[1].setItem)(v6);
+        ((void (__thiscall *)(cEm *))em->__vftable[1].setItem)(em);
     }
   }
 }
-// 81F5EC: using guessed type float flt_81F5EC;
 
 //======================================================================
 // destroy_2
@@ -972,34 +973,34 @@ void __cdecl destroy_0()
 // 1.1.0 FO: 0x003E8CE0 | RVA: 0x003E98E0 | VA: 0x007E98E0 | code: same
 // address taken by: attack_heri2
 //======================================================================
-void __cdecl destroy_2()
+void destroy_2()
 {
-  GLOBAL_WK *v0; // eax
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  R320_WORK_mb *v2; // ecx
-  AREA_HIT_DATA *p_HitData_4; // edi
-  SCE_AT_DATA *v4; // eax
-  SCE_AT_DATA *i; // esi
-  R320_WORK_mb *v6; // eax
-  Vec newPos; // [esp+Ch] [ebp-28h] BYREF
-  Vec pAng; // [esp+18h] [ebp-1Ch] BYREF
-  Vec pOfs; // [esp+24h] [ebp-10h] BYREF
+  GLOBAL_WK *game;
+  ROOM_SAVE_DATA *RoomSavePtr;
+  R320_WORK_mb *r320Work;
+  AREA_HIT_DATA *p_HitData;
+  SCE_AT_DATA *atData;
+  SCE_AT_DATA *i;
+  R320_WORK_mb *r320Work2;
+  Vec newPos;
+  Vec pAng;
+  Vec pOfs;
 
-  v0 = pG;
+  game = pG;
   if ( (pG->Flags_ROOM_0_174[0] & 0x80000000) == 0 )
   {
     do
     {
       SceSleep(1u);
-      v0 = pG;
+      game = pG;
     }
     while ( (pG->Flags_ROOM_0_174[0] & 0x80000000) == 0 );
   }
-  v0->Flags_ROOM_0_174[0] &= ~0x80000000;
+  game->Flags_ROOM_0_174[0] &= ~0x80000000;
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-  v2 = g_R320_work;
+  r320Work = g_R320_work;
   RoomSavePtr->save_flg_4[0] |= 0x10000000u;
-  cSatMgr::destroy(&EatMgr, v2->Eat_314[5]);
+  cSatMgr::destroy(&EatMgr, r320Work->Eat_314[5]);
   PlWepHitCheck2(0, &stru_81F4C4, &stru_81F4C4, 0x12u, 3u, 7000.0);
   PlWepHitCheck2(0, &stru_81F4D0, &stru_81F4D0, 0x12u, 3u, 7000.0);
   SceSleep(0xFu);
@@ -1023,8 +1024,8 @@ void __cdecl destroy_2()
   cSatMgr::destroy(&SatMgr, g_R320_work->Sat_304[0]);
   SceAtSetEnable(0x12u, 0);
   SceAtSetEnable(0x26u, 1);
-  p_HitData_4 = &SceAtPtr(0x2Fu)->HitData_4;
-  if ( AreaHitCheck(p_HitData_4, &pPL->pos_94) && (PlGetStatus() & 0x40000) == 0 )
+  p_HitData = &SceAtPtr(0x2Fu)->HitData_4;
+  if ( AreaHitCheck(p_HitData, &pPL->pos_94) && (PlGetStatus() & 0x40000) == 0 )
   {
     newPos.x = 58557.0;
     newPos.y = 11819.0;
@@ -1032,19 +1033,18 @@ void __cdecl destroy_2()
     cModel::setPos(pPL, &newPos);
     CameraControl::Comeback(&CamCtrl, 0);
   }
-  v4 = sceAtSetOtStart();
-  for ( i = sceAtGetOtAddr(v4); i; i = sceAtGetOtAddr(i) )
+  atData = sceAtSetOtStart();
+  for ( i = sceAtGetOtAddr(atData); i; i = sceAtGetOtAddr(i) )
   {
-    if ( i->id_35 == SCE_TYPE_ITEM && AreaHitCheck(p_HitData_4, (const Vec *)&i->EventParameters_5C) )
+    if ( i->id_35 == SCE_TYPE_ITEM && AreaHitCheck(p_HitData, (const Vec *)&i->EventParameters_5C) )
       SceAtSetEnable(i->no_36, 0);
   }
   cEmWrap::setNoSuspend(&g_R320_work->emWrap_0, 0);
   pG->Flags_STATUS_2_5024[0] &= ~STA_ESP_COMPULSION_NOSUSPEND;
-  v6 = g_R320_work;
+  r320Work2 = g_R320_work;
   *(float *)&g_R320_work->unk_2D0[0x2C] = 150.0;
-  *(float *)&v6->unk_2D0[0x2C] = 1.0 - pG->deltaTime_70 + 150.0;
+  *(float *)&r320Work2->unk_2D0[0x2C] = 1.0 - pG->deltaTime_70 + 150.0;
 }
-// 81F5EC: using guessed type float flt_81F5EC;
 
 //======================================================================
 // destroy_3
@@ -1052,23 +1052,23 @@ void __cdecl destroy_2()
 // 1.1.0 FO: 0x003E9060 | RVA: 0x003E9C60 | VA: 0x007E9C60 | code: same
 // address taken by: attack_heri3
 //======================================================================
-void __cdecl destroy_3()
+void destroy_3()
 {
-  GLOBAL_WK *i; // eax
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  R320_WORK_mb *v2; // ecx
-  R320_WORK_mb *v3; // eax
-  cEm *ppEm; // [esp+4h] [ebp-20h] BYREF
-  Vec pOfs; // [esp+8h] [ebp-1Ch] BYREF
-  Vec pAng; // [esp+14h] [ebp-10h] BYREF
+  GLOBAL_WK *i;
+  ROOM_SAVE_DATA *RoomSavePtr;
+  R320_WORK_mb *r320Work;
+  R320_WORK_mb *r320Work2;
+  cEm *ppEm;
+  Vec pOfs;
+  Vec pAng;
 
   for ( i = pG; (pG->Flags_ROOM_0_174[0] & 0x80000000) == 0; i = pG )
     SceSleep(1u);
   i->Flags_ROOM_0_174[0] &= ~0x80000000;
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-  v2 = g_R320_work;
+  r320Work = g_R320_work;
   RoomSavePtr->save_flg_4[0] |= 0x8000000u;
-  cSatMgr::destroy(&EatMgr, v2->Eat_314[0]);
+  cSatMgr::destroy(&EatMgr, r320Work->Eat_314[0]);
   EffectEspDelete(ESP_CORE_FLAG_NO_SUSPEND, 2u, 0, 0);
   EffectEspgenDelete(ESP_CORE_FLAG_NO_SUSPEND, 2u, 0);
   EffectEfmDelete(ESP_CORE_FLAG_NO_SUSPEND, 2u, 0);
@@ -1098,11 +1098,10 @@ void __cdecl destroy_3()
   SceEventEnd(0);
   cEmWrap::setNoSuspend(&g_R320_work->emWrap_0, 0);
   pG->Flags_STATUS_2_5024[0] &= ~STA_ESP_COMPULSION_NOSUSPEND;
-  v3 = g_R320_work;
+  r320Work2 = g_R320_work;
   *(float *)&g_R320_work->unk_2D0[0x2C] = 150.0;
-  *(float *)&v3->unk_2D0[0x2C] = 1.0 - pG->deltaTime_70 + 150.0;
+  *(float *)&r320Work2->unk_2D0[0x2C] = 1.0 - pG->deltaTime_70 + 150.0;
 }
-// 81F5EC: using guessed type float flt_81F5EC;
 
 //======================================================================
 // r320_destroy_4
@@ -1113,24 +1112,24 @@ void __cdecl destroy_3()
 //======================================================================
 void r320_destroy_4()
 {
-  GLOBAL_WK *i; // eax
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  R320_WORK_mb *v2; // ecx
-  R320_WORK_mb *v3; // ecx
-  R320_WORK_mb *v4; // eax
-  SCE_AT_DATA *v5; // eax
-  Vec newPos; // [esp+4h] [ebp-28h] BYREF
-  Vec pAng; // [esp+10h] [ebp-1Ch] BYREF
-  Vec pOfs; // [esp+1Ch] [ebp-10h] BYREF
+  GLOBAL_WK *i;
+  ROOM_SAVE_DATA *RoomSavePtr;
+  R320_WORK_mb *r320Work;
+  R320_WORK_mb *r320Work2;
+  R320_WORK_mb *r320Work3;
+  SCE_AT_DATA *atData;
+  Vec newPos;
+  Vec pAng;
+  Vec pOfs;
 
   pG->Flags_ROOM_0_174[0] |= 0x10000000u;
   for ( i = pG; (pG->Flags_ROOM_0_174[0] & 0x80000000) == 0; i = pG )
     SceSleep(1u);
   i->Flags_ROOM_0_174[0] &= ~0x80000000;
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-  v2 = g_R320_work;
+  r320Work = g_R320_work;
   RoomSavePtr->save_flg_4[0] |= 0x4000000u;
-  cSatMgr::destroy(&EatMgr, v2->Eat_314[1]);
+  cSatMgr::destroy(&EatMgr, r320Work->Eat_314[1]);
   SceSleep(0xFu);
   cEmWrap::setNoSuspend(&g_R320_work->emWrap_0, 1u);
   pG->Flags_STATUS_2_5024[0] |= STA_ESP_COMPULSION_NOSUSPEND;
@@ -1151,15 +1150,15 @@ void r320_destroy_4()
   CameraControl::Comeback(&CamCtrl, 0);
   SceEventEnd(0);
   cEmWrap::setNoSuspend(&g_R320_work->emWrap_0, 0);
-  v3 = g_R320_work;
+  r320Work2 = g_R320_work;
   pG->Flags_STATUS_2_5024[0] &= ~STA_ESP_COMPULSION_NOSUSPEND;
-  cSatMgr::destroy(&SatMgr, v3->Sat_304[2]);
+  cSatMgr::destroy(&SatMgr, r320Work2->Sat_304[2]);
   SceAtSetEnable(0x28u, 1);
-  v4 = g_R320_work;
+  r320Work3 = g_R320_work;
   *(float *)&g_R320_work->unk_2D0[0x2C] = 150.0;
-  *(float *)&v4->unk_2D0[0x2C] = 1.0 - pG->deltaTime_70 + 150.0;
-  v5 = SceAtPtr(0x34u);
-  if ( AreaHitCheck(&v5->HitData_4, &pPL->pos_94) )
+  *(float *)&r320Work3->unk_2D0[0x2C] = 1.0 - pG->deltaTime_70 + 150.0;
+  atData = SceAtPtr(0x34u);
+  if ( AreaHitCheck(&atData->HitData_4, &pPL->pos_94) )
   {
     newPos.x = 45469.0;
     newPos.y = 9538.0;
@@ -1170,7 +1169,6 @@ void r320_destroy_4()
   if ( (pG->Flags_ROOM_0_174[2] & 0x800000) != 0 )
     r320_emset(0x5Bu, 0xB);
 }
-// 81F5EC: using guessed type float flt_81F5EC;
 
 //======================================================================
 // destroy_5
@@ -1180,23 +1178,23 @@ void r320_destroy_4()
 //======================================================================
 R320_WORK_mb *destroy_5()
 {
-  GLOBAL_WK *i; // eax
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  R320_WORK_mb *v2; // ecx
-  SCE_AT_DATA *v3; // eax
-  R320_WORK_mb *result; // eax
-  Vec newPos; // [esp+4h] [ebp-28h] BYREF
-  Vec pAng; // [esp+10h] [ebp-1Ch] BYREF
-  Vec pOfs; // [esp+1Ch] [ebp-10h] BYREF
+  GLOBAL_WK *i;
+  ROOM_SAVE_DATA *RoomSavePtr;
+  R320_WORK_mb *r320Work;
+  SCE_AT_DATA *atData;
+  R320_WORK_mb *result;
+  Vec newPos;
+  Vec pAng;
+  Vec pOfs;
 
   pG->Flags_ROOM_0_174[0] |= 0x8000000u;
   for ( i = pG; (pG->Flags_ROOM_0_174[0] & 0x80000000) == 0; i = pG )
     SceSleep(1u);
   i->Flags_ROOM_0_174[0] &= ~0x80000000;
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-  v2 = g_R320_work;
+  r320Work = g_R320_work;
   RoomSavePtr->save_flg_4[0] |= 0x2000000u;
-  cSatMgr::destroy(&EatMgr, v2->Eat_314[3]);
+  cSatMgr::destroy(&EatMgr, r320Work->Eat_314[3]);
   SceSleep(0xFu);
   SceEventStart(1);
   CameraControl::CutCall(&CamCtrl, 0x18);
@@ -1216,8 +1214,8 @@ R320_WORK_mb *destroy_5()
   SceEventEnd(0);
   cSatMgr::destroy(&SatMgr, g_R320_work->Sat_304[3]);
   SceAtSetEnable(0x29u, 1);
-  v3 = SceAtPtr(0x35u);
-  if ( AreaHitCheck(&v3->HitData_4, &pPL->pos_94) )
+  atData = SceAtPtr(0x35u);
+  if ( AreaHitCheck(&atData->HitData_4, &pPL->pos_94) )
   {
     newPos.x = 34660.0;
     newPos.y = 10469.0;
@@ -1230,7 +1228,6 @@ R320_WORK_mb *destroy_5()
   *(float *)&result->unk_2D0[0x2C] = 1.0 - pG->deltaTime_70 + 150.0;
   return result;
 }
-// 81F5EC: using guessed type float flt_81F5EC;
 
 //======================================================================
 // destroy_6
@@ -1238,23 +1235,23 @@ R320_WORK_mb *destroy_5()
 // 1.1.0 FO: 0x003E98F0 | RVA: 0x003EA4F0 | VA: 0x007EA4F0 | code: same
 // address taken by: attack_heri4
 //======================================================================
-void __cdecl destroy_6()
+void destroy_6()
 {
-  GLOBAL_WK *i; // eax
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  R320_WORK_mb *v2; // ecx
-  R320_WORK_mb *v3; // eax
-  Vec pAng; // [esp+4h] [ebp-1Ch] BYREF
-  Vec pOfs; // [esp+10h] [ebp-10h] BYREF
+  GLOBAL_WK *i;
+  ROOM_SAVE_DATA *RoomSavePtr;
+  R320_WORK_mb *r320Work;
+  R320_WORK_mb *r320Work2;
+  Vec pAng;
+  Vec pOfs;
 
   pG->Flags_ROOM_0_174[0] |= 0x4000000u;
   for ( i = pG; (pG->Flags_ROOM_0_174[0] & 0x80000000) == 0; i = pG )
     SceSleep(1u);
   i->Flags_ROOM_0_174[0] &= ~0x80000000;
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-  v2 = g_R320_work;
+  r320Work = g_R320_work;
   RoomSavePtr->save_flg_4[0] |= 0x1000000u;
-  cSatMgr::destroy(&EatMgr, v2->Eat_314[2]);
+  cSatMgr::destroy(&EatMgr, r320Work->Eat_314[2]);
   SceSleep(0xFu);
   SceEventStart(1);
   CameraControl::CutCall(&CamCtrl, 0x19);
@@ -1272,11 +1269,10 @@ void __cdecl destroy_6()
     SceSleep(1u);
   CameraControl::Comeback(&CamCtrl, 0);
   SceEventEnd(0);
-  v3 = g_R320_work;
+  r320Work2 = g_R320_work;
   *(float *)&g_R320_work->unk_2D0[0x2C] = 150.0;
-  *(float *)&v3->unk_2D0[0x2C] = 1.0 - pG->deltaTime_70 + 150.0;
+  *(float *)&r320Work2->unk_2D0[0x2C] = 1.0 - pG->deltaTime_70 + 150.0;
 }
-// 81F5EC: using guessed type float flt_81F5EC;
 
 //======================================================================
 // Evt_R320S00_Func
@@ -1284,57 +1280,57 @@ void __cdecl destroy_6()
 // 1.1.0 FO: 0x003E9B00 | RVA: 0x003EA700 | VA: 0x007EA700 | code: same
 // address taken by: R320Init
 //======================================================================
-void __cdecl Evt_R320S00_Func(Event *pEvent)
+void Evt_R320S00_Func(Event *pEvent)
 {
-  uint32_t FuncType_F0; // eax
-  cObjScr *ObjPtr; // edi
-  cSmdWork *WorkPtr; // edi
-  cObjScr *v4; // eax
-  cModel *v5; // esi
-  uint32_t pAddr; // [esp+4h] [ebp-24h] BYREF
-  float NowFrame_98; // [esp+8h] [ebp-20h] BYREF
-  Vec newPos; // [esp+Ch] [ebp-1Ch] BYREF
-  Vec newAng; // [esp+18h] [ebp-10h] BYREF
+  uint32_t FuncType;
+  cObjScr *ObjPtr;
+  cSmdWork *WorkPtr;
+  cObjScr *scrObj;
+  cModel *model;
+  uint32_t pAddr;
+  float NowFrame;
+  Vec newPos;
+  Vec newAng;
 
   newPos.x = 0.0;
-  FuncType_F0 = pEvent->FuncType_F0;
+  FuncType = pEvent->FuncType_F0;
   newPos.y = 0.0;
   newPos.z = 0.0;
   newAng.x = 0.0;
   newAng.y = 0.0;
   newAng.z = 0.0;
-  switch ( FuncType_F0 )
+  switch ( FuncType )
   {
-    case 0u:
+    case 0:
       SmdSetTrans(0x25, 1);
       SmdSetTrans(0x27, 1);
       EffectEspDelete(ESP_CORE_FLAG_EVENT_EFFECT|ESP_CORE_FLAG_NO_SUSPEND, 6u, 0, 0);
       EffectEspgenDelete(ESP_CORE_FLAG_EVENT_EFFECT|ESP_CORE_FLAG_NO_SUSPEND, 6u, 0);
       EffectEfmDelete(ESP_CORE_FLAG_EVENT_EFFECT|ESP_CORE_FLAG_NO_SUSPEND, 6u, 0);
       break;
-    case 1u:
+    case 1:
       if ( !pEvent->NowCut_A0 )
       {
-        NowFrame_98 = pEvent->NowFrame_98;
-        if ( FixedFrame::operator==(&NowFrame_98, 1) )
+        NowFrame = pEvent->NowFrame_98;
+        if ( FixedFrame::operator==(&NowFrame, 1) )
         {
           EventMgr::EvtReadAram(&EvtMgr, "event/evd/r320s01.evd", 0, 0, EvtReadNoBlock, 0);
           Flags_ROOM_SetBit(0x30u);
         }
         if ( !pEvent->NowCut_A0 )
         {
-          NowFrame_98 = pEvent->NowFrame_98;
-          if ( FixedFrame::operator==(&NowFrame_98, 0) )
+          NowFrame = pEvent->NowFrame_98;
+          if ( FixedFrame::operator==(&NowFrame, 0) )
           {
             SmdSetTrans(0x27, 0);
             if ( Event::GetMod(pEvent, &pAddr, "evm7900", 0, 0) )
-              *(_BYTE *)(pAddr + 0x1B4) = 1;
+              *(uint8_t *)(pAddr + 0x1B4) = 1;
             if ( Event::GetMod(pEvent, &pAddr, "evm8000", 0, 0) )
-              *(_BYTE *)(pAddr + 0x1B4) = 1;
+              *(uint8_t *)(pAddr + 0x1B4) = 1;
             if ( Event::GetMod(pEvent, &pAddr, "evma000", 0, 0) )
-              *(_BYTE *)(pAddr + 0x1B4) = 1;
+              *(uint8_t *)(pAddr + 0x1B4) = 1;
             if ( Event::GetMod(pEvent, &pAddr, "evm3200", 0, 0) )
-              *(_BYTE *)(pAddr + 0x1B4) = 0x40;
+              *(uint8_t *)(pAddr + 0x1B4) = 0x40;
             ObjPtr = SmdGetObjPtr(0x22);
             if ( ObjPtr )
             {
@@ -1349,8 +1345,8 @@ void __cdecl Evt_R320S00_Func(Event *pEvent)
           }
           if ( !pEvent->NowCut_A0 )
           {
-            NowFrame_98 = pEvent->NowFrame_98;
-            if ( FixedFrame::operator==(&NowFrame_98, 0) )
+            NowFrame = pEvent->NowFrame_98;
+            if ( FixedFrame::operator==(&NowFrame, 0) )
             {
               SmdSetTrans(3, 0);
               SmdSetTrans(0x15, 0);
@@ -1367,19 +1363,19 @@ void __cdecl Evt_R320S00_Func(Event *pEvent)
       }
       if ( pEvent->NowCut_A0 == 7 )
       {
-        NowFrame_98 = pEvent->NowFrame_98;
-        if ( FixedFrame::operator==(&NowFrame_98, 0x78) )
+        NowFrame = pEvent->NowFrame_98;
+        if ( FixedFrame::operator==(&NowFrame, 0x78) )
           j_j_FadeSet(2, pEvent->MaxFrame_9C - 0x78, 0);
       }
       break;
-    case 2u:
+    case 2:
       WorkPtr = SmdGetWorkPtr(0x22);
-      v4 = SmdGetObjPtr(0x22);
-      v5 = v4;
-      if ( v4 && WorkPtr )
+      scrObj = SmdGetObjPtr(0x22);
+      model = scrObj;
+      if ( scrObj && WorkPtr )
       {
-        cModel::setPos(v4, &WorkPtr->Pos_0);
-        cModel::setAng(v5, &WorkPtr->Ang_C);
+        cModel::setPos(scrObj, &WorkPtr->Pos_0);
+        cModel::setAng(model, &WorkPtr->Ang_C);
       }
       SmdSetTrans(0x22, 0);
       SmdSetTrans(0x28, 1);
@@ -1396,7 +1392,7 @@ void __cdecl Evt_R320S00_Func(Event *pEvent)
       SmdSetTrans(0x18, 1);
       EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 0xEu, ESP_CORE_FLAG_EVENT_EFFECT|ESP_CORE_FLAG_NO_SUSPEND, 6u, 0, 0);
       break;
-    case 3u:
+    case 3:
       pG->Flags_ROOM_0_174[0] |= 0x20000000u;
       if ( (pG->Flags_ROOM_0_174[1] & 0x8000) != 0 )
         EventMgr::EvtFree(&EvtMgr, "event/evd/r320s01.evd");
@@ -1412,44 +1408,44 @@ void __cdecl Evt_R320S00_Func(Event *pEvent)
 // 1.1.0 FO: 0x003E9FE0 | RVA: 0x003EABE0 | VA: 0x007EABE0 | code: same
 // address taken by: R320Init
 //======================================================================
-void __cdecl Evt_R320S01_Func(Event *pEvent)
+void Evt_R320S01_Func(Event *pEvent)
 {
-  uint32_t FuncType_F0; // eax
-  uint32_t v2; // eax
-  cSmdWork *WorkPtr; // edi
-  cObjScr *ObjPtr; // eax
-  cModel *v5; // esi
-  cObjScr *v6; // edi
-  int NowCut_A0; // eax
-  int v8; // eax
-  float NowFrame_98; // [esp+4h] [ebp-24h] BYREF
-  cObj18 *pMod; // [esp+8h] [ebp-20h] BYREF
-  Vec newAng; // [esp+Ch] [ebp-1Ch] BYREF
-  Vec newPos; // [esp+18h] [ebp-10h] BYREF
+  uint32_t FuncType;
+  uint32_t v2;
+  cSmdWork *WorkPtr;
+  cObjScr *ObjPtr;
+  cModel *model;
+  cObjScr *scrObj;
+  int NowCut;
+  int NowCut2;
+  float NowFrame;
+  cObj18 *pMod;
+  Vec newAng;
+  Vec newPos;
 
   newPos.x = 0.0;
-  FuncType_F0 = pEvent->FuncType_F0;
+  FuncType = pEvent->FuncType_F0;
   newPos.y = 0.0;
   newPos.z = 0.0;
   newAng.x = 0.0;
   newAng.y = 0.0;
   newAng.z = 0.0;
-  if ( FuncType_F0 )
+  if ( FuncType )
   {
-    v2 = FuncType_F0 - 1;
+    v2 = FuncType - 1;
     if ( v2 )
     {
       if ( v2 == 1 )
       {
         WorkPtr = SmdGetWorkPtr(0x22);
         ObjPtr = SmdGetObjPtr(0x22);
-        v5 = ObjPtr;
+        model = ObjPtr;
         if ( ObjPtr )
         {
           if ( WorkPtr )
           {
             cModel::setPos(ObjPtr, &WorkPtr->Pos_0);
-            cModel::setAng(v5, &WorkPtr->Ang_C);
+            cModel::setAng(model, &WorkPtr->Ang_C);
           }
         }
         SmdSetTrans(0x22, 0);
@@ -1473,8 +1469,8 @@ void __cdecl Evt_R320S01_Func(Event *pEvent)
     {
       if ( !pEvent->NowCut_A0 )
       {
-        NowFrame_98 = pEvent->NowFrame_98;
-        if ( FixedFrame::operator==(&NowFrame_98, 0) )
+        NowFrame = pEvent->NowFrame_98;
+        if ( FixedFrame::operator==(&NowFrame, 0) )
         {
           SmdSetTrans(0x27, 0);
           if ( Event::GetMod(pEvent, (uint32_t *)&pMod, "evm7900", 0, 0) )
@@ -1485,58 +1481,58 @@ void __cdecl Evt_R320S01_Func(Event *pEvent)
             pMod->LightInfo_164.EnableMask_50 = 1;
           if ( Event::GetMod(pEvent, (uint32_t *)&pMod, "evm3200", 0, 0) )
             pMod->LightInfo_164.EnableMask_50 = 0x40;
-          v6 = SmdGetObjPtr(0x22);
-          if ( v6 )
+          scrObj = SmdGetObjPtr(0x22);
+          if ( scrObj )
           {
             SmdSetTrans(0x22, 1);
-            Event::SetMod(pEvent, "scr0000", (uint32_t)v6, 5u, 0, 2u, 0);
-            cModel::setPos(v6, &newPos);
-            cModel::setAng(v6, &newAng);
-            v6->be_flag_4 |= 0x20u;
-            Event::EspSetModelPtr(pEvent, v6);
+            Event::SetMod(pEvent, "scr0000", (uint32_t)scrObj, 5u, 0, 2u, 0);
+            cModel::setPos(scrObj, &newPos);
+            cModel::setAng(scrObj, &newAng);
+            scrObj->be_flag_4 |= 0x20u;
+            Event::EspSetModelPtr(pEvent, scrObj);
           }
           FadeSet_0(2, 0x1Eu, 0);
         }
       }
-      NowCut_A0 = pEvent->NowCut_A0;
-      if ( NowCut_A0 >= 5 && (NowCut_A0 <= 8 || NowCut_A0 == 0xF) )
+      NowCut = pEvent->NowCut_A0;
+      if ( NowCut >= 5 && (NowCut <= 8 || NowCut == 0xF) )
       {
-        NowFrame_98 = pEvent->NowFrame_98;
-        if ( FixedFrame::operator==(&NowFrame_98, 0) )
+        NowFrame = pEvent->NowFrame_98;
+        if ( FixedFrame::operator==(&NowFrame, 0) )
           SmdSetTrans(0x28, 0);
       }
       else
       {
-        NowFrame_98 = pEvent->NowFrame_98;
-        if ( FixedFrame::operator==(&NowFrame_98, 0) )
+        NowFrame = pEvent->NowFrame_98;
+        if ( FixedFrame::operator==(&NowFrame, 0) )
           SmdSetTrans(0x28, 1);
       }
       if ( pEvent->NowCut_A0 == 0xF )
       {
-        NowFrame_98 = pEvent->NowFrame_98;
-        if ( FixedFrame::operator==(&NowFrame_98, 0) )
+        NowFrame = pEvent->NowFrame_98;
+        if ( FixedFrame::operator==(&NowFrame, 0) )
           SmdSetTrans(0x34, 0);
       }
       else
       {
-        NowFrame_98 = pEvent->NowFrame_98;
-        if ( FixedFrame::operator==(&NowFrame_98, 0) )
+        NowFrame = pEvent->NowFrame_98;
+        if ( FixedFrame::operator==(&NowFrame, 0) )
           SmdSetTrans(0x34, 1);
       }
-      v8 = pEvent->NowCut_A0;
-      if ( v8 )
+      NowCut2 = pEvent->NowCut_A0;
+      if ( NowCut2 )
       {
-        if ( v8 == 0xF )
+        if ( NowCut2 == 0xF )
         {
-          NowFrame_98 = pEvent->NowFrame_98;
-          if ( FixedFrame::operator==(&NowFrame_98, 0) )
+          NowFrame = pEvent->NowFrame_98;
+          if ( FixedFrame::operator==(&NowFrame, 0) )
           {
             SmdSetTrans(1, 0);
             SmdSetTrans(2, 0);
             SmdSetTrans(0x25, 1);
           }
-          NowFrame_98 = pEvent->NowFrame_98;
-          if ( NowFrame_98 < 6.0 )
+          NowFrame = pEvent->NowFrame_98;
+          if ( NowFrame < 6.0 )
           {
             if ( Event::GetMod(pEvent, (uint32_t *)&pMod, "evm7900", 0, 0) )
             {
@@ -1572,14 +1568,14 @@ void __cdecl Evt_R320S01_Func(Event *pEvent)
               pMod->be_flag_4 &= ~2u;
             }
           }
-          NowFrame_98 = pEvent->NowFrame_98;
-          if ( FixedFrame::operator==(&NowFrame_98, 0x1E) )
+          NowFrame = pEvent->NowFrame_98;
+          if ( FixedFrame::operator==(&NowFrame, 0x1E) )
             SmdSetTrans(0x25, 0);
         }
         else
         {
-          NowFrame_98 = pEvent->NowFrame_98;
-          if ( FixedFrame::operator==(&NowFrame_98, 0) )
+          NowFrame = pEvent->NowFrame_98;
+          if ( FixedFrame::operator==(&NowFrame, 0) )
           {
             SmdSetTrans(1, 1);
             SmdSetTrans(2, 1);
@@ -1588,8 +1584,8 @@ void __cdecl Evt_R320S01_Func(Event *pEvent)
       }
       else
       {
-        NowFrame_98 = pEvent->NowFrame_98;
-        if ( FixedFrame::operator==(&NowFrame_98, 0) )
+        NowFrame = pEvent->NowFrame_98;
+        if ( FixedFrame::operator==(&NowFrame, 0) )
         {
           SmdSetTrans(3, 0);
           SmdSetTrans(0x15, 0);
@@ -1621,28 +1617,29 @@ void __cdecl Evt_R320S01_Func(Event *pEvent)
 // 1.1.0 FO: 0x003EA6C0 | RVA: 0x003EB2C0 | VA: 0x007EB2C0 | code: same
 // GameCube name: deleteFarEm
 // called by: r320_appear_b, r320_appear_c, r320_appear_d, r320_appear_e, r320_appear_f
+// call: void __usercall r320_deleteFarEm(uint32_t a1@<eax>)
 //======================================================================
-void __usercall r320_deleteFarEm(unsigned int a1@<eax>)
+void r320_deleteFarEm(uint32_t a1)
 {
-  uint32_t v2; // eax
-  int v3; // eax
-  unsigned int v4; // ebx
-  unsigned int v5; // edi
-  unsigned int i; // esi
-  double v7; // [esp+4h] [ebp-18h]
-  double v8; // [esp+4h] [ebp-18h]
-  double v9; // [esp+Ch] [ebp-10h]
-  double v10; // [esp+Ch] [ebp-10h]
-  double v11; // [esp+Ch] [ebp-10h]
-  float v12; // [esp+10h] [ebp-Ch]
-  int v13; // [esp+14h] [ebp-8h]
-  float v14; // [esp+18h] [ebp-4h]
+  uint32_t sceCountEmAliveRet;
+  int v3;
+  uint32_t v4;
+  uint32_t v5;
+  uint32_t i;
+  double v7;
+  double v8;
+  double v9;
+  double v10;
+  double v11;
+  float v12;
+  int v13;
+  float v14;
 
-  v2 = SceCountEmAlive(0x10, 0x20);
-  g_R320_work->field_334 = v2;
-  if ( v2 > a1 )
+  sceCountEmAliveRet = SceCountEmAlive(0x10, 0x20);
+  g_R320_work->field_334 = sceCountEmAliveRet;
+  if ( sceCountEmAliveRet > a1 )
   {
-    v3 = v2 - a1;
+    v3 = sceCountEmAliveRet - a1;
     if ( v3 > 0 )
     {
       v13 = v3;
@@ -1706,14 +1703,14 @@ void r320_em_lastset()
 //======================================================================
 bool r320_door_open()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  cObjScr *ObjPtr; // eax
-  cObjScr *v2; // eax
-  cObjScr *v3; // eax
-  double v4; // st7
-  cObjScr *v5; // eax
-  ROOM_SAVE_DATA *v6; // eax
-  float v8; // [esp+0h] [ebp-4h]
+  ROOM_SAVE_DATA *RoomSavePtr;
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  cObjScr *scrObj2;
+  double v4;
+  cObjScr *scrObj3;
+  ROOM_SAVE_DATA *roomSave;
+  float v8;
 
   pG->Flags_KEY_LOCK_3_52F8[0] |= KYF_ST3_20;
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
@@ -1729,26 +1726,26 @@ bool r320_door_open()
   SceSleep(0xFu);
   ObjPtr = SmdGetObjPtr(0x36);
   SndCall(6u, 0x1Au, &ObjPtr->pos_94, 0, 0, 0);
-  v2 = SmdGetObjPtr(0x36);
-  SndCall(6u, 0x1Bu, &v2->pos_94, 0, 0, 0);
-  v3 = SmdGetObjPtr(0x36);
+  scrObj = SmdGetObjPtr(0x36);
+  SndCall(6u, 0x1Bu, &scrObj->pos_94, 0, 0, 0);
+  scrObj2 = SmdGetObjPtr(0x36);
   v4 = 0.0;
-  v3->be_flag_4 |= 0x20u;
+  scrObj2->be_flag_4 |= 0x20u;
   while ( 1 )
   {
     v8 = v4;
     if ( v8 >= 30.0 )
       break;
-    v5 = SmdGetObjPtr(0x36);
-    v5->childParts_F4->pos_94.x = v5->childParts_F4->pos_94.x - pG->deltaTime_70 * 38.0;
+    scrObj3 = SmdGetObjPtr(0x36);
+    scrObj3->childParts_F4->pos_94.x = scrObj3->childParts_F4->pos_94.x - pG->deltaTime_70 * 38.0;
     SceSleep(1u);
     v4 = pG->deltaTime_70 + v8;
   }
   SceSleep(0xFu);
   CameraControl::Comeback(&CamCtrl, 0);
   SceEventEnd(0);
-  v6 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-  v6->save_flg_4[0] |= 0x2000u;
+  roomSave = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
+  roomSave->save_flg_4[0] |= 0x2000u;
   return cGameSave::save(&GameSave, pSaveData, 0xFFFFFFFF);
 }
 
@@ -1759,17 +1756,17 @@ bool r320_door_open()
 // GameCube name: door_opened
 // address taken by: R320Init
 //======================================================================
-void __cdecl r320_door_opened()
+void r320_door_opened()
 {
-  cObjScr *ObjPtr; // eax
-  cObjScr *v1; // eax
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
 
   SceSleep(1u);
   SceAtSetEnable(0x2Cu, 0);
   ObjPtr = SmdGetObjPtr(0x36);
   ObjPtr->be_flag_4 |= 0x20u;
-  v1 = SmdGetObjPtr(0x36);
-  v1->childParts_F4->pos_94.x = v1->childParts_F4->pos_94.x - 1140.0;
+  scrObj = SmdGetObjPtr(0x36);
+  scrObj->childParts_F4->pos_94.x = scrObj->childParts_F4->pos_94.x - 1140.0;
   EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 0x14u, ESP_CORE_FLAG_NO_SUSPEND, 6u, 0, 0);
 }
 
@@ -1779,9 +1776,9 @@ void __cdecl r320_door_opened()
 // 1.1.0 FO: 0x003EABB0 | RVA: 0x003EB7B0 | VA: 0x007EB7B0 | code: same
 // address taken by: R320Init, r320_heri_event
 //======================================================================
-void __cdecl __noreturn r320_StrCheck()
+void r320_StrCheck()
 {
-  char i; // bl
+  char i;
 
   for ( i = 0; ; i = 0 )
   {
@@ -1810,7 +1807,7 @@ LABEL_8:
 // GameCube name: tower_explode
 // address taken by: R320Init
 //======================================================================
-void __cdecl r320_tower_explode()
+void r320_tower_explode()
 {
   SceSleep(3u);
   SndStrReq(1, 0xEE, 0x80000003, 0, 0, 0.0);
@@ -1825,16 +1822,16 @@ void __cdecl r320_tower_explode()
 //======================================================================
 R320_WORK_mb *r320_last_mes()
 {
-  R320_WORK_mb *v0; // eax
-  R320_WORK_mb *result; // eax
+  R320_WORK_mb *r320Work;
+  R320_WORK_mb *result;
 
-  v0 = g_R320_work;
+  r320Work = g_R320_work;
   if ( g_R320_work->ObjGatling_2B8[2] )
     g_R320_work->ObjGatling_2B8[2]->be_flag_4 &= ~0x20u;
-  if ( v0->ObjGatling_2B8[3] )
-    v0->ObjGatling_2B8[3]->be_flag_4 &= ~0x20u;
-  if ( v0->ObjGatling_2B8[4] )
-    v0->ObjGatling_2B8[4]->be_flag_4 &= ~0x20u;
+  if ( r320Work->ObjGatling_2B8[3] )
+    r320Work->ObjGatling_2B8[3]->be_flag_4 &= ~0x20u;
+  if ( r320Work->ObjGatling_2B8[4] )
+    r320Work->ObjGatling_2B8[4]->be_flag_4 &= ~0x20u;
   SceUpCut(1, 0x1F, 0xFFFFFFFF, UP_CUT_ATTR_NONE);
   result = g_R320_work;
   if ( g_R320_work->ObjGatling_2B8[2] )
@@ -1844,7 +1841,7 @@ R320_WORK_mb *r320_last_mes()
   if ( result->ObjGatling_2B8[4] )
   {
     result = (R320_WORK_mb *)result->ObjGatling_2B8[4];
-    *(_DWORD *)&result->emWrap_0.m_set_no_2 |= 0x20u;
+    *(uint32_t *)&result->emWrap_0.m_set_no_2 |= 0x20u;
   }
   return result;
 }
@@ -1858,7 +1855,7 @@ R320_WORK_mb *r320_last_mes()
 //======================================================================
 void r320_musen_exec()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x80u;
@@ -1873,12 +1870,12 @@ void r320_musen_exec()
 //======================================================================
 SCE_TASK *r320_heri_event()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  ROOM_SAVE_DATA *v1; // eax
-  ROOM_SAVE_DATA *v2; // eax
-  ROOM_SAVE_DATA *v3; // eax
-  R320_WORK_mb *v4; // ecx
-  Vec newPos; // [esp+0h] [ebp-10h] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  ROOM_SAVE_DATA *roomSave;
+  ROOM_SAVE_DATA *roomSave2;
+  ROOM_SAVE_DATA *roomSave3;
+  R320_WORK_mb *r320Work;
+  Vec newPos;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x80000000;
@@ -1900,14 +1897,14 @@ SCE_TASK *r320_heri_event()
   EmReadSearch(0x1Du, 0, 0);
   SmdSetTrans(0x25, 0);
   SmdSetTrans(0x27, 0);
-  v1 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-  v1->save_flg_4[0] &= ~0x1000u;
-  v2 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-  v2->save_flg_4[0] &= ~0x800u;
-  v3 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-  v4 = g_R320_work;
-  v3->save_flg_4[0] &= ~0x400u;
-  cObjGatling::setBreak(v4->ObjGatling_2B8[5]);
+  roomSave = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
+  roomSave->save_flg_4[0] &= ~0x1000u;
+  roomSave2 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
+  roomSave2->save_flg_4[0] &= ~0x800u;
+  roomSave3 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
+  r320Work = g_R320_work;
+  roomSave3->save_flg_4[0] &= ~0x400u;
+  cObjGatling::setBreak(r320Work->ObjGatling_2B8[5]);
   if ( (pG->Flags_SCENARIO_2_52D4[0] & SCF_R321_HERI_DOWN) == 0 )
     cEmWrap::setEm(&g_R320_work->emWrap_0, 0x64u, 0xFFFFFFFF, 1, 1, 1);
   SmdSetTrans(0x16, 0);
@@ -1927,7 +1924,7 @@ SCE_TASK *r320_heri_event()
 //======================================================================
 void r320_appear_b()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
 
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x100000) == 0
     && (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x400000) == 0 )
@@ -1963,10 +1960,6 @@ void r320_appear_b()
     r320_appear_b_exit();
   }
 }
-// 81F518: using guessed type Vec stru_81F518;
-// 81F524: using guessed type Vec stru_81F524;
-// 81F530: using guessed type Vec stru_81F530;
-// 81F554: using guessed type Vec stru_81F554;
 
 //======================================================================
 // r320_appear_c
@@ -1976,7 +1969,7 @@ void r320_appear_b()
 //======================================================================
 void r320_appear_c()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
 
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x100000) == 0 )
   {
@@ -2007,23 +2000,24 @@ void r320_appear_c()
 // FO: 0x003EA2B0 | RVA: 0x003EAEB0 | VA: 0x007EAEB0 | address: VERIFIED
 // 1.1.0 FO: 0x003EB450 | RVA: 0x003EC050 | VA: 0x007EC050 | code: same
 // address taken by: R320Init
+// call: __thiscall
 //======================================================================
-char __thiscall r320_appear_d(cEmDoor *this)
+char r320_appear_d(cEmDoor *this)
 {
-  cParts *childParts_F4; // eax
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  unsigned int i; // esi
-  int v4; // eax
-  cEm *Ptr; // eax
-  uint32_t *pRoom_40; // edx
-  R320_WORK_mb *v7; // eax
-  cParts *nextParts_F4; // edx
-  R320_WORK_mb *v9; // eax
-  cEm *ppEm; // [esp+0h] [ebp-4h] BYREF
+  cParts *childParts;
+  ROOM_SAVE_DATA *RoomSavePtr;
+  uint32_t i;
+  int v4;
+  cEm *Ptr;
+  uint32_t *pRoom;
+  R320_WORK_mb *r320Work;
+  cParts *nextParts;
+  R320_WORK_mb *r320Work2;
+  cEm *ppEm;
 
   ppEm = this;
-  LOBYTE(childParts_F4) = SceCheckEventStart();
-  if ( (_BYTE)childParts_F4 )
+  LOBYTE(childParts) = SceCheckEventStart();
+  if ( (uint8_t)childParts )
   {
     SceAtSetEnable(0xBu, 0);
     RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
@@ -2044,14 +2038,14 @@ char __thiscall r320_appear_d(cEmDoor *this)
     if ( Ptr )
     {
       Ptr->flag_3D0 |= 1u;
-      pRoom_40 = pG->pRoom_40;
+      pRoom = pG->pRoom_40;
       ((void (__thiscall *)(cEm *, cObjGatling *, uint32_t, uint32_t, uint32_t, uint32_t))Ptr->__vftable[2].setNoItem)(
         Ptr,
         g_R320_work->ObjGatling_2B8[1],
-        (int)pRoom_40 + pRoom_40[0x24],
-        (int)pRoom_40 + pRoom_40[0x25],
-        (int)pRoom_40 + pRoom_40[0x26],
-        (int)pRoom_40 + pRoom_40[0x27]);
+        (int)pRoom + pRoom[0x24],
+        (int)pRoom + pRoom[0x25],
+        (int)pRoom + pRoom[0x26],
+        (int)pRoom + pRoom[0x27]);
       cObjGatling::setBreakMode(g_R320_work->ObjGatling_2B8[1], 0);
     }
     r320_emset(0x51u, 0x13);
@@ -2073,11 +2067,11 @@ char __thiscall r320_appear_d(cEmDoor *this)
     pG->Flags_STATUS_2_5024[0] |= STA_ESP_COMPULSION_NOSUSPEND;
     SceEventStart(1);
     ((void (__thiscall *)(cPlayer *, int, cEm *))pPL->setNoSuspend)(pPL, 1, ppEm);
-    v7 = g_R320_work;
+    r320Work = g_R320_work;
     g_R320_work->ObjGatling_2B8[1]->ang_A0.y = -1.68495;
-    nextParts_F4 = v7->ObjGatling_2B8[1]->childParts_F4->nextParts_F4->nextParts_F4;
+    nextParts = r320Work->ObjGatling_2B8[1]->childParts_F4->nextParts_F4->nextParts_F4;
     LOBYTE(ppEm) = 0xF;
-    nextParts_F4->ang_A0.x = 1.08596;
+    nextParts->ang_A0.x = 1.08596;
     CameraControl::CutCall(&CamCtrl, (int8_t)ppEm);
     while ( !CameraControl::IsMotionEnd(&CamCtrl) )
       SceSleep(1u);
@@ -2090,17 +2084,14 @@ char __thiscall r320_appear_d(cEmDoor *this)
     cEmWrap::setNoSuspend(&g_R320_work->emWrap_C[0x14], 0);
     cEmWrap::setNoSuspend(&g_R320_work->emWrap_C[0x15], 0);
     cEmWrap::setNoSuspend(&g_R320_work->emWrap_C[0x16], 0);
-    v9 = g_R320_work;
+    r320Work2 = g_R320_work;
     g_R320_work->ObjGatling_2B8[1]->ang_A0.y = -1.68495;
-    childParts_F4 = v9->ObjGatling_2B8[1]->childParts_F4;
-    childParts_F4->nextParts_F4->nextParts_F4->ang_A0.x = 1.08596;
+    childParts = r320Work2->ObjGatling_2B8[1]->childParts_F4;
+    childParts->nextParts_F4->nextParts_F4->ang_A0.x = 1.08596;
   }
-  return (char)childParts_F4;
+  return (char)childParts;
 }
 // 3EC0C4: variable 'v4' is possibly undefined
-// 81F4F4: using guessed type Vec stru_81F4F4;
-// 81F500: using guessed type Vec stru_81F500;
-// 81F50C: using guessed type Vec stru_81F50C;
 
 //======================================================================
 // r320_appear_e
@@ -2110,9 +2101,9 @@ char __thiscall r320_appear_d(cEmDoor *this)
 //======================================================================
 void r320_appear_e()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  cEm *ppEm; // [esp+0h] [ebp-14h] BYREF
-  Vec pPos; // [esp+4h] [ebp-10h] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  cEm *ppEm;
+  Vec pPos;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x80000u;
@@ -2135,30 +2126,30 @@ void r320_appear_e()
 //======================================================================
 void r320_appear_f()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  R320_WORK_mb *v1; // ecx
-  cEm *Ptr; // eax
-  SCE_AT_DATA *v3; // edi
-  unsigned int i; // esi
-  cEm *v5; // eax
-  unsigned int j; // esi
-  int v7; // eax
-  unsigned int k; // esi
-  R320_WORK_mb *v9; // ecx
+  ROOM_SAVE_DATA *RoomSavePtr;
+  R320_WORK_mb *r320Work;
+  cEm *Ptr;
+  SCE_AT_DATA *atData;
+  uint32_t i;
+  cEm *em;
+  uint32_t j;
+  int v7;
+  uint32_t k;
+  R320_WORK_mb *r320Work2;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-  v1 = g_R320_work;
+  r320Work = g_R320_work;
   RoomSavePtr->save_flg_4[0] |= 0x40000u;
-  Ptr = cEmWrap::getPtr(&v1->emWrap_0);
+  Ptr = cEmWrap::getPtr(&r320Work->emWrap_0);
   if ( Ptr )
     ((void (__thiscall *)(cEm *, void *))Ptr->__vftable[1].matUpdate)(Ptr, &unk_81F590);
-  v3 = SceAtPtr(0x13u);
+  atData = SceAtPtr(0x13u);
   for ( i = 0; i < 0x39; ++i )
   {
     if ( cEmWrap::isAlive(&g_R320_work->emWrap_C[i]) )
     {
-      v5 = cEmWrap::getPtr(&g_R320_work->emWrap_C[i]);
-      if ( AreaHitCheck(&v3->HitData_4, &v5->pos_94) )
+      em = cEmWrap::getPtr(&g_R320_work->emWrap_C[i]);
+      if ( AreaHitCheck(&atData->HitData_4, &em->pos_94) )
         cEmWrap::destroy(&g_R320_work->emWrap_C[i]);
     }
   }
@@ -2195,12 +2186,11 @@ void r320_appear_f()
   SceSetEventCancel(0, 0, 0, 0xFFFFFFFF, 1);
   CameraControl::Comeback(&CamCtrl, 0);
   SceEventEnd(0);
-  v9 = g_R320_work;
+  r320Work2 = g_R320_work;
   pG->Flags_STATUS_2_5024[0] &= ~STA_ESP_COMPULSION_NOSUSPEND;
-  cEmWrap::setNoSuspend(&v9->emWrap_C[0x1A], 0);
+  cEmWrap::setNoSuspend(&r320Work2->emWrap_C[0x1A], 0);
 }
 // 3EC663: variable 'v7' is possibly undefined
-// 81F5D8: using guessed type Vec stru_81F5D8;
 
 //======================================================================
 // r320_appear_g
@@ -2210,26 +2200,26 @@ void r320_appear_f()
 //======================================================================
 void r320_appear_g()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  int v1; // edi
-  unsigned int i; // esi
-  cEm *Ptr; // eax
-  cObjGatling *v4; // ecx
-  cEm *v5; // eax
-  cObjGatling *v6; // ecx
-  cEm *v7; // eax
-  cObjGatling *v8; // ecx
-  cObjGatling *v9; // ecx
-  cObjGatling *v10; // ecx
-  cObjGatling *v11; // ecx
-  R320_WORK_mb *v12; // eax
-  cObjGatling *v13; // ecx
-  cObjGatling *v14; // ecx
-  cObjGatling *v15; // ecx
-  R320_WORK_mb *v16; // eax
-  cObjGatling *v17; // ecx
-  cObjGatling *v18; // ecx
-  cObjGatling *v19; // ecx
+  ROOM_SAVE_DATA *RoomSavePtr;
+  int v1;
+  uint32_t i;
+  cEm *Ptr;
+  cObjGatling *ObjGatling;
+  cEm *em;
+  cObjGatling *ObjGatling2;
+  cEm *em2;
+  cObjGatling *ObjGatling3;
+  cObjGatling *ObjGatling4;
+  cObjGatling *ObjGatling5;
+  cObjGatling *ObjGatling6;
+  R320_WORK_mb *r320Work;
+  cObjGatling *ObjGatling7;
+  cObjGatling *ObjGatling8;
+  cObjGatling *ObjGatling9;
+  R320_WORK_mb *r320Work2;
+  cObjGatling *ObjGatling10;
+  cObjGatling *ObjGatling11;
+  cObjGatling *ObjGatling12;
 
   if ( SceCheckEventStart() )
   {
@@ -2251,11 +2241,11 @@ void r320_appear_g()
     if ( Ptr )
     {
       Ptr->flag_3D0 |= 1u;
-      v4 = g_R320_work->ObjGatling_2B8[2];
-      if ( v4 )
+      ObjGatling = g_R320_work->ObjGatling_2B8[2];
+      if ( ObjGatling )
         ((void (__thiscall *)(cEm *, cObjGatling *, char *, char *, char *, char *))Ptr->__vftable[2].setNoItem)(
           Ptr,
-          v4,
+          ObjGatling,
           (char *)pG->pRoom_40 + pG->pRoom_40[0x24],
           (char *)pG->pRoom_40 + pG->pRoom_40[0x25],
           (char *)pG->pRoom_40 + pG->pRoom_40[0x26],
@@ -2263,15 +2253,15 @@ void r320_appear_g()
       cObjGatling::setBreakMode(g_R320_work->ObjGatling_2B8[2], 0);
     }
     r320_emset(0x2Fu, 0x1B);
-    v5 = cEmWrap::getPtr(&g_R320_work->emWrap_C[0x1B]);
-    if ( v5 )
+    em = cEmWrap::getPtr(&g_R320_work->emWrap_C[0x1B]);
+    if ( em )
     {
-      v5->flag_3D0 |= 1u;
-      v6 = g_R320_work->ObjGatling_2B8[3];
-      if ( v6 )
-        ((void (__thiscall *)(cEm *, cObjGatling *, char *, char *, char *, char *))v5->__vftable[2].setNoItem)(
-          v5,
-          v6,
+      em->flag_3D0 |= 1u;
+      ObjGatling2 = g_R320_work->ObjGatling_2B8[3];
+      if ( ObjGatling2 )
+        ((void (__thiscall *)(cEm *, cObjGatling *, char *, char *, char *, char *))em->__vftable[2].setNoItem)(
+          em,
+          ObjGatling2,
           (char *)pG->pRoom_40 + pG->pRoom_40[0x24],
           (char *)pG->pRoom_40 + pG->pRoom_40[0x25],
           (char *)pG->pRoom_40 + pG->pRoom_40[0x26],
@@ -2279,15 +2269,15 @@ void r320_appear_g()
       cObjGatling::setBreakMode(g_R320_work->ObjGatling_2B8[3], 0);
     }
     r320_emset(0x2Eu, 0x20);
-    v7 = cEmWrap::getPtr(&g_R320_work->emWrap_C[0x20]);
-    if ( v7 )
+    em2 = cEmWrap::getPtr(&g_R320_work->emWrap_C[0x20]);
+    if ( em2 )
     {
-      v7->flag_3D0 |= 1u;
-      v8 = g_R320_work->ObjGatling_2B8[4];
-      if ( v8 )
-        ((void (__thiscall *)(cEm *, cObjGatling *, char *, char *, char *, char *))v7->__vftable[2].setNoItem)(
-          v7,
-          v8,
+      em2->flag_3D0 |= 1u;
+      ObjGatling3 = g_R320_work->ObjGatling_2B8[4];
+      if ( ObjGatling3 )
+        ((void (__thiscall *)(cEm *, cObjGatling *, char *, char *, char *, char *))em2->__vftable[2].setNoItem)(
+          em2,
+          ObjGatling3,
           (char *)pG->pRoom_40 + pG->pRoom_40[0x24],
           (char *)pG->pRoom_40 + pG->pRoom_40[0x25],
           (char *)pG->pRoom_40 + pG->pRoom_40[0x26],
@@ -2310,15 +2300,15 @@ void r320_appear_g()
     pG->Flags_STATUS_2_5024[0] |= STA_ESP_COMPULSION_NOSUSPEND;
     CameraControl::CutCall(&CamCtrl, 0x1B);
     SceSleep(0xFu);
-    v9 = g_R320_work->ObjGatling_2B8[2];
-    if ( v9 )
-      cObjGatling::setFire(v9);
-    v10 = g_R320_work->ObjGatling_2B8[3];
-    if ( v10 )
-      cObjGatling::setFire(v10);
-    v11 = g_R320_work->ObjGatling_2B8[4];
-    if ( v11 )
-      cObjGatling::setFire(v11);
+    ObjGatling4 = g_R320_work->ObjGatling_2B8[2];
+    if ( ObjGatling4 )
+      cObjGatling::setFire(ObjGatling4);
+    ObjGatling5 = g_R320_work->ObjGatling_2B8[3];
+    if ( ObjGatling5 )
+      cObjGatling::setFire(ObjGatling5);
+    ObjGatling6 = g_R320_work->ObjGatling_2B8[4];
+    if ( ObjGatling6 )
+      cObjGatling::setFire(ObjGatling6);
     *(float *)&g_R320_work->unk_2D0[0x28] = -75.0;
     SceSleep(0x4Bu);
     while ( !CameraControl::IsMotionEnd(&CamCtrl) )
@@ -2326,17 +2316,17 @@ void r320_appear_g()
     CameraControl::Comeback(&CamCtrl, 0);
     SceEventEnd(0);
     pG->Flags_STATUS_2_5024[0] &= ~STA_ESP_COMPULSION_NOSUSPEND;
-    v12 = g_R320_work;
-    v13 = g_R320_work->ObjGatling_2B8[2];
-    if ( v13 )
-      v13->ang_A0.y = 0.015699999;
-    v14 = v12->ObjGatling_2B8[3];
-    if ( v14 )
-      v14->ang_A0.y = 1.2666;
-    v15 = v12->ObjGatling_2B8[4];
-    if ( v15 )
-      v15->ang_A0.y = 0.7414;
-    cEmWrap::setNoSuspend(&v12->emWrap_C[0x20], 0);
+    r320Work = g_R320_work;
+    ObjGatling7 = g_R320_work->ObjGatling_2B8[2];
+    if ( ObjGatling7 )
+      ObjGatling7->ang_A0.y = 0.015699999;
+    ObjGatling8 = r320Work->ObjGatling_2B8[3];
+    if ( ObjGatling8 )
+      ObjGatling8->ang_A0.y = 1.2666;
+    ObjGatling9 = r320Work->ObjGatling_2B8[4];
+    if ( ObjGatling9 )
+      ObjGatling9->ang_A0.y = 0.7414;
+    cEmWrap::setNoSuspend(&r320Work->emWrap_C[0x20], 0);
     cEmWrap::setNoSuspend(&g_R320_work->emWrap_C[0x1B], 0);
     cEmWrap::setNoSuspend(&g_R320_work->emWrap_C[0x25], 0);
     cEmWrap::setNoSuspend(&g_R320_work->emWrap_C[0x1C], 0);
@@ -2344,27 +2334,27 @@ void r320_appear_g()
     cEmWrap::setNoSuspend(&g_R320_work->emWrap_C[0x21], 0);
     cEmWrap::setNoSuspend(&g_R320_work->emWrap_C[0x22], 0);
     SceSleep(0xFu);
-    v16 = g_R320_work;
-    v17 = g_R320_work->ObjGatling_2B8[2];
-    if ( v17 )
+    r320Work2 = g_R320_work;
+    ObjGatling10 = g_R320_work->ObjGatling_2B8[2];
+    if ( ObjGatling10 )
     {
-      cObjGatling::stopFire(v17);
-      v16 = g_R320_work;
+      cObjGatling::stopFire(ObjGatling10);
+      r320Work2 = g_R320_work;
     }
-    v18 = v16->ObjGatling_2B8[3];
-    if ( v18 )
+    ObjGatling11 = r320Work2->ObjGatling_2B8[3];
+    if ( ObjGatling11 )
     {
-      cObjGatling::stopFire(v18);
-      v16 = g_R320_work;
+      cObjGatling::stopFire(ObjGatling11);
+      r320Work2 = g_R320_work;
     }
-    v19 = v16->ObjGatling_2B8[4];
-    if ( v19 )
+    ObjGatling12 = r320Work2->ObjGatling_2B8[4];
+    if ( ObjGatling12 )
     {
-      cObjGatling::stopFire(v19);
-      v16 = g_R320_work;
+      cObjGatling::stopFire(ObjGatling12);
+      r320Work2 = g_R320_work;
     }
-    *(float *)&v16->unk_2D0[0x28] = 0.0;
-    cEmWrap::setGoto(&v16->emWrap_C[0x22], &pPL->pos_94, 0xC);
+    *(float *)&r320Work2->unk_2D0[0x28] = 0.0;
+    cEmWrap::setGoto(&r320Work2->emWrap_C[0x22], &pPL->pos_94, 0xC);
   }
 }
 
@@ -2376,9 +2366,9 @@ void r320_appear_g()
 //======================================================================
 void r320_switch1_move()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  cObjScr *ObjPtr; // eax
-  ROOM_SAVE_DATA *v2; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
+  cObjScr *ObjPtr;
+  ROOM_SAVE_DATA *roomSave;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x10000u;
@@ -2395,8 +2385,8 @@ void r320_switch1_move()
   r320_gate1_open(0);
   CameraControl::Comeback(&CamCtrl, 0);
   SceEventEnd(0);
-  v2 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-  v2->save_flg_4[0] |= 0x2000u;
+  roomSave = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
+  roomSave->save_flg_4[0] |= 0x2000u;
   cGameSave::save(&GameSave, pSaveData, 0xFFFFFFFF);
   SceAtDataSet_exec(0x2Bu, SCE_LEVEL_ANY, 0, r320_em_lastset, 0, 1u);
 }
@@ -2409,8 +2399,8 @@ void r320_switch1_move()
 //======================================================================
 void r320_switch2_move()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  cObjScr *ObjPtr; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
+  cObjScr *ObjPtr;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x8000u;
@@ -2438,8 +2428,8 @@ void r320_switch2_move()
 //======================================================================
 void r320_switch3_move()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  cObjScr *ObjPtr; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
+  cObjScr *ObjPtr;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x4000u;
@@ -2466,14 +2456,14 @@ void r320_switch3_move()
 // called by: attack_heri1, attack_heri2
 // address taken by: R320Main
 //======================================================================
-void __cdecl attack_heri0()
+void attack_heri0()
 {
-  cEm *Ptr; // eax
-  char MisileUseNum; // al
+  cEm *Ptr;
+  char MisileUseNum;
 
   Ptr = cEmWrap::getPtr(&g_R320_work->emWrap_0);
   if ( Ptr )
-    ((void (__thiscall *)(cEm *, _DWORD, _DWORD))Ptr->__vftable[1].beginEvent)(Ptr, 0, 12000.0);
+    ((void (__thiscall *)(cEm *, uint32_t, uint32_t))Ptr->__vftable[1].beginEvent)(Ptr, 0, 12000.0);
   SceExec(0x14u, destroy_0, 0, 0, SCE_PRIO_2, 0);
   if ( getMisileUseNum() != 7 )
   {
@@ -2488,16 +2478,16 @@ void __cdecl attack_heri0()
 // 1.1.0 FO: 0x003EC6C0 | RVA: 0x003ED2C0 | VA: 0x007ED2C0 | code: same
 // address taken by: R320Main
 //======================================================================
-void __cdecl attack_heri2()
+void attack_heri2()
 {
-  cEm *Ptr; // eax
-  char MisileUseNum; // al
+  cEm *Ptr;
+  char MisileUseNum;
 
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x40000000) != 0 )
   {
     Ptr = cEmWrap::getPtr(&g_R320_work->emWrap_0);
     if ( Ptr )
-      ((void (__thiscall *)(cEm *, int, _DWORD))Ptr->__vftable[1].beginEvent)(Ptr, 2, 24000.0);
+      ((void (__thiscall *)(cEm *, int, uint32_t))Ptr->__vftable[1].beginEvent)(Ptr, 2, 24000.0);
     SceExec(0x14u, destroy_2, 0, 0, SCE_PRIO_2, 0);
     if ( getMisileUseNum() != 7 )
     {
@@ -2517,14 +2507,14 @@ void __cdecl attack_heri2()
 // 1.1.0 FO: 0x003EC760 | RVA: 0x003ED360 | VA: 0x007ED360 | code: same
 // address taken by: R320Main
 //======================================================================
-void __cdecl attack_heri3()
+void attack_heri3()
 {
-  cEm *Ptr; // eax
-  char MisileUseNum; // al
+  cEm *Ptr;
+  char MisileUseNum;
 
   Ptr = cEmWrap::getPtr(&g_R320_work->emWrap_0);
   if ( Ptr )
-    ((void (__thiscall *)(cEm *, int, _DWORD))Ptr->__vftable[1].beginEvent)(Ptr, 3, 24000.0);
+    ((void (__thiscall *)(cEm *, int, uint32_t))Ptr->__vftable[1].beginEvent)(Ptr, 3, 24000.0);
   SceExec(0x14u, destroy_3, 0, 0, SCE_PRIO_2, 0);
   if ( getMisileUseNum() != 7 )
   {
@@ -2539,10 +2529,10 @@ void __cdecl attack_heri3()
 // 1.1.0 FO: 0x003EC7D0 | RVA: 0x003ED3D0 | VA: 0x007ED3D0 | code: same
 // address taken by: R320Main
 //======================================================================
-void __cdecl attack_heri4()
+void attack_heri4()
 {
-  cEm *Ptr; // esi
-  double v1; // st7
+  cEm *Ptr;
+  double fRand0Ret;
   void (__thiscall *beginEvent)(cUnit *__hidden, uint32_t); // eax
   char MisileUseNum; // al
   float v4; // [esp+0h] [ebp-8h]
@@ -2559,34 +2549,34 @@ void __cdecl attack_heri4()
         {
           if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x1000000) != 0 )
             return;
-          ((void (__thiscall *)(cEm *, int, _DWORD))Ptr->__vftable[1].beginEvent)(Ptr, 6, 5000.0);
+          ((void (__thiscall *)(cEm *, int, uint32_t))Ptr->__vftable[1].beginEvent)(Ptr, 6, 5000.0);
           SceExec(0x14u, destroy_6, 0, 0, SCE_PRIO_2, 0);
         }
         else
         {
-          ((void (__thiscall *)(cEm *, int, _DWORD))Ptr->__vftable[1].beginEvent)(Ptr, 5, 12000.0);
+          ((void (__thiscall *)(cEm *, int, uint32_t))Ptr->__vftable[1].beginEvent)(Ptr, 5, 12000.0);
           SceExec(0x14u, destroy_5, 0, 0, SCE_PRIO_2, 0);
         }
       }
       else
       {
-        ((void (__thiscall *)(cEm *, int, _DWORD))Ptr->__vftable[1].beginEvent)(Ptr, 4, 3000.0);
+        ((void (__thiscall *)(cEm *, int, uint32_t))Ptr->__vftable[1].beginEvent)(Ptr, 4, 3000.0);
         SceExec(0x14u, r320_destroy_4, 0, 0, SCE_PRIO_2, 0);
       }
     }
     else
     {
-      v1 = fRand0_1();
+      fRand0Ret = fRand0_1();
       v4 = 3000.0;
       beginEvent = Ptr->__vftable[1].beginEvent;
-      if ( v1 <= 0.5 )
+      if ( fRand0Ret <= 0.5 )
       {
-        ((void (__thiscall *)(cEm *, int, _DWORD))beginEvent)(Ptr, 5, LODWORD(v4));
+        ((void (__thiscall *)(cEm *, int, uint32_t))beginEvent)(Ptr, 5, LODWORD(v4));
         SceExec(0x14u, destroy_5, 0, 0, SCE_PRIO_2, 0);
       }
       else
       {
-        ((void (__thiscall *)(cEm *, int, _DWORD))beginEvent)(Ptr, 4, LODWORD(v4));
+        ((void (__thiscall *)(cEm *, int, uint32_t))beginEvent)(Ptr, 4, LODWORD(v4));
         SceExec(0x14u, r320_destroy_4, 0, 0, SCE_PRIO_2, 0);
       }
     }
@@ -2604,24 +2594,24 @@ void __cdecl attack_heri4()
 // 1.1.0 FO: 0x003EC9E0 | RVA: 0x003ED5E0 | VA: 0x007ED5E0 | code: same
 // address taken by: attack_heri1
 //======================================================================
-void __cdecl destroy_1()
+void destroy_1()
 {
-  GLOBAL_WK *i; // eax
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  R320_WORK_mb *v2; // ecx
-  R320_WORK_mb *v3; // eax
-  Vec v4; // [esp+4h] [ebp-34h] BYREF
-  Vec pAng; // [esp+10h] [ebp-28h] BYREF
-  Vec v6; // [esp+1Ch] [ebp-1Ch] BYREF
-  Vec pOfs; // [esp+28h] [ebp-10h] BYREF
+  GLOBAL_WK *i;
+  ROOM_SAVE_DATA *RoomSavePtr;
+  R320_WORK_mb *r320Work;
+  R320_WORK_mb *r320Work2;
+  Vec vec2;
+  Vec pAng;
+  Vec vec3;
+  Vec pOfs;
 
   for ( i = pG; (pG->Flags_ROOM_0_174[0] & 0x80000000) == 0; i = pG )
     SceSleep(1u);
   i->Flags_ROOM_0_174[0] &= ~0x80000000;
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-  v2 = g_R320_work;
+  r320Work = g_R320_work;
   RoomSavePtr->save_flg_4[0] |= 0x20000000u;
-  cSatMgr::destroy(&EatMgr, v2->Eat_314[4]);
+  cSatMgr::destroy(&EatMgr, r320Work->Eat_314[4]);
   cSatMgr::destroy(&SatMgr, g_R320_work->Sat_304[1]);
   PlWepHitCheck2(0, &stru_81F4AC, &stru_81F4AC, 0x12u, 3u, 7000.0);
   PlWepHitCheck2(0, &stru_81F4B8, &stru_81F4B8, 0x12u, 3u, 7000.0);
@@ -2637,13 +2627,13 @@ void __cdecl destroy_1()
   pAng.y = flt_81F5EC * 250.0;
   pAng.z = 0.0;
   EstSet_0(0, 0xFFFFFFFF, &pOfs, &pAng, 1u, 0, ESP_CORE_FLAG_NO_SUSPEND, 0, 0, 0);
-  v4.x = 70717.0;
-  v4.y = 12400.0;
-  v4.z = 27019.0;
-  v6.x = 0.0;
-  v6.y = flt_81F5EC * -110.0;
-  v6.z = 0.0;
-  EstSet_0(0, 0xFFFFFFFF, &v4, &v6, 1u, 2u, ESP_CORE_FLAG_NO_SUSPEND, 0, 0, 0);
+  vec2.x = 70717.0;
+  vec2.y = 12400.0;
+  vec2.z = 27019.0;
+  vec3.x = 0.0;
+  vec3.y = flt_81F5EC * -110.0;
+  vec3.z = 0.0;
+  EstSet_0(0, 0xFFFFFFFF, &vec2, &vec3, 1u, 2u, ESP_CORE_FLAG_NO_SUSPEND, 0, 0, 0);
   SmdSetTrans(0x15, 0);
   SceSleep(0x1Eu);
   while ( !CameraControl::IsMotionEnd(&CamCtrl) )
@@ -2652,12 +2642,11 @@ void __cdecl destroy_1()
   SceEventEnd(0);
   cEmWrap::setNoSuspend(&g_R320_work->emWrap_0, 0);
   pG->Flags_STATUS_2_5024[0] &= ~STA_ESP_COMPULSION_NOSUSPEND;
-  v3 = g_R320_work;
+  r320Work2 = g_R320_work;
   *(float *)&g_R320_work->unk_2D0[0x2C] = 150.0;
-  *(float *)&v3->unk_2D0[0x2C] = 1.0 - pG->deltaTime_70 + 150.0;
+  *(float *)&r320Work2->unk_2D0[0x2C] = 1.0 - pG->deltaTime_70 + 150.0;
   SceAtDataSet_exec(0x30u, SCE_LEVEL_ANY, 0, r320_appear_b, 0, 1u);
 }
-// 81F5EC: using guessed type float flt_81F5EC;
 
 //======================================================================
 // R320Init
@@ -2665,42 +2654,42 @@ void __cdecl destroy_1()
 // 1.1.0 FO: 0x003ECCF0 | RVA: 0x003ED8F0 | VA: 0x007ED8F0 | code: same
 // address taken by: prologSt3
 //======================================================================
-void __cdecl R320Init()
+void R320Init()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  GLOBAL_WK *v1; // eax
-  char curEmListNumber_4FB3; // cl
-  cObjGatling *v3; // eax
-  cEm *Ptr; // eax
-  uint32_t *pRoom_40; // ecx
-  cObjGatling *v6; // eax
-  cEm *v7; // eax
-  uint32_t *v8; // ecx
-  cObjGatling *v9; // eax
-  cEm *v10; // eax
-  char MisileUseNum; // al
-  char v12; // al
-  char v13; // al
-  char v14; // al
-  cObjScr *ObjPtr; // eax
-  cObjScr *v16; // eax
-  cObjScr *v17; // eax
-  cObjScr *v18; // eax
-  cObjScr *v19; // eax
-  cEm *v20; // eax
-  cObj *v21; // eax
-  R320_WORK_mb *v22; // eax
-  uint32_t i; // esi
-  cObjGatling *v24; // ecx
-  cObjGatling *v25; // ecx
-  cObjGatling *v26; // ecx
-  cEmWindow *v27; // [esp+28h] [ebp-48h] BYREF
-  cEm *ppEm; // [esp+2Ch] [ebp-44h] BYREF
-  Vec ang; // [esp+30h] [ebp-40h] BYREF
-  Vec v30; // [esp+3Ch] [ebp-34h] BYREF
-  Vec pPos; // [esp+48h] [ebp-28h] BYREF
-  Vec pAng; // [esp+54h] [ebp-1Ch] BYREF
-  Vec pos; // [esp+60h] [ebp-10h] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  GLOBAL_WK *game;
+  char curEmListNumber;
+  cObjGatling *objGatling;
+  cEm *Ptr;
+  uint32_t *pRoom;
+  cObjGatling *objGatling2;
+  cEm *em;
+  uint32_t *pRoom2;
+  cObjGatling *objGatling3;
+  cEm *em2;
+  char MisileUseNum;
+  char misileUseNum;
+  char misileUseNum2;
+  char misileUseNum3;
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  cObjScr *scrObj2;
+  cObjScr *scrObj3;
+  cObjScr *scrObj4;
+  cEm *em3;
+  cObj *obj;
+  R320_WORK_mb *r320Work;
+  uint32_t i;
+  cObjGatling *ObjGatling;
+  cObjGatling *ObjGatling2;
+  cObjGatling *ObjGatling3;
+  cEmWindow *emWindow;
+  cEm *ppEm;
+  Vec ang;
+  Vec vec2;
+  Vec pPos;
+  Vec pAng;
+  Vec pos;
 
   g_R320_work = (R320_WORK_mb *)mem_calloc(0x344u, 0, 0, 1, 0xDu);
   g_R320_work->field_33C = 0xFFFFFFFF;
@@ -2717,22 +2706,22 @@ void __cdecl R320Init()
     pG->Flags_SCENARIO_2_52D4[0] |= SCF_R31C_TOWER_EXPLODE;
     SceExec(0x14u, r320_tower_explode, 0, 0, SCE_PRIO_2, 0);
   }
-  if ( getRoomEtcWindow(0x1Eu, &v27, 1) )
+  if ( getRoomEtcWindow(0x1Eu, &emWindow, 1) )
   {
-    cEmWindow::SetBreakModel(v27);
-    v27->be_flag_4 &= ~2u;
+    cEmWindow::SetBreakModel(emWindow);
+    emWindow->be_flag_4 &= ~2u;
   }
   ShadowMngReAlloc(0x100);
   EventMgr::SetFunc(&EvtMgr, "evt_r320s00_func", Evt_R320S00_Func);
   EventMgr::SetFunc(&EvtMgr, "evt_r320s01_func", Evt_R320S01_Func);
-  v1 = pG;
+  game = pG;
   if ( (pG->Flags_SCENARIO_2_52D4[0] & SCF_R321_HERI_DOWN) != 0 )
   {
-    curEmListNumber_4FB3 = pG->curEmListNumber_4FB3;
-    if ( curEmListNumber_4FB3 >= 0 )
+    curEmListNumber = pG->curEmListNumber_4FB3;
+    if ( curEmListNumber >= 0 )
     {
-      pG->Em_flg_502C[curEmListNumber_4FB3][3] |= 0x8000000u;
-      v1 = pG;
+      pG->Em_flg_502C[curEmListNumber][3] |= 0x8000000u;
+      game = pG;
     }
   }
   pPos.x = 0.0;
@@ -2740,7 +2729,7 @@ void __cdecl R320Init()
   pPos.z = 0.0;
   g_R320_work->Sat_304[0] = cSatMgr::create(
                               &SatMgr,
-                              (cSatFile *)((char *)v1->pRoom_40 + v1->pRoom_40[5]),
+                              (cSatFile *)((char *)game->pRoom_40 + game->pRoom_40[5]),
                               0,
                               &pPos,
                               &pPos,
@@ -2876,15 +2865,15 @@ void __cdecl R320Init()
     pAng.x = *(float *)&ppEm;
     pAng.y = -0.75999999;
     pAng.z = *(float *)&ppEm;
-    v3 = SetObjGatling(
+    objGatling = SetObjGatling(
            (cModelData *)((char *)pG->pRoom_40 + pG->pRoom_40[0x22]),
            (uint32_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x23]),
            &pos,
            &pAng);
-    g_R320_work->ObjGatling_2B8[0] = v3;
-    if ( v3 )
+    g_R320_work->ObjGatling_2B8[0] = objGatling;
+    if ( objGatling )
     {
-      cObjGatling::setBreakMode(v3, 1u);
+      cObjGatling::setBreakMode(objGatling, 1u);
       cObjGatling::setEat(g_R320_work->ObjGatling_2B8[0], (cSatFile *)((char *)pG->pRoom_40 + pG->pRoom_40[0x12]), 1u);
       g_R320_work->ObjGatling_2B8[0]->setNoSuspend(g_R320_work->ObjGatling_2B8[0], 1);
       if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x800000) != 0 )
@@ -2894,14 +2883,14 @@ void __cdecl R320Init()
         if ( Ptr )
         {
           Ptr->flag_3D0 |= 1u;
-          pRoom_40 = pG->pRoom_40;
+          pRoom = pG->pRoom_40;
           ((void (__thiscall *)(cEm *, cObjGatling *, uint32_t, uint32_t, uint32_t, uint32_t))Ptr->__vftable[2].setNoItem)(
             Ptr,
             g_R320_work->ObjGatling_2B8[0],
-            (int)pRoom_40 + pRoom_40[0x24],
-            (int)pRoom_40 + pRoom_40[0x25],
-            (int)pRoom_40 + pRoom_40[0x26],
-            (int)pRoom_40 + pRoom_40[0x27]);
+            (int)pRoom + pRoom[0x24],
+            (int)pRoom + pRoom[0x25],
+            (int)pRoom + pRoom[0x26],
+            (int)pRoom + pRoom[0x27]);
           cObjGatling::setBreakMode(g_R320_work->ObjGatling_2B8[0], 0);
         }
       }
@@ -2916,33 +2905,33 @@ void __cdecl R320Init()
     pAng.x = *(float *)&ppEm;
     pAng.y = -1.28;
     pAng.z = *(float *)&ppEm;
-    v6 = SetObjGatling(
+    objGatling2 = SetObjGatling(
            (cModelData *)((char *)pG->pRoom_40 + pG->pRoom_40[0x22]),
            (uint32_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x23]),
            &pos,
            &pAng);
-    g_R320_work->ObjGatling_2B8[1] = v6;
-    if ( v6 )
+    g_R320_work->ObjGatling_2B8[1] = objGatling2;
+    if ( objGatling2 )
     {
-      cObjGatling::setBreakMode(v6, 1u);
+      cObjGatling::setBreakMode(objGatling2, 1u);
       cObjGatling::setEat(g_R320_work->ObjGatling_2B8[1], (cSatFile *)((char *)pG->pRoom_40 + pG->pRoom_40[0x12]), 1u);
       g_R320_work->ObjGatling_2B8[1]->setNoSuspend(g_R320_work->ObjGatling_2B8[1], 1);
       cObjGatling::setMaxRot(g_R320_work->ObjGatling_2B8[1], 1.9634955);
       if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x100000) != 0 )
       {
         cEmWrap::setEm(&g_R320_work->emWrap_C[0x12], 0x4Au, 0xFFFFFFFF, 1, 1, 1);
-        v7 = cEmWrap::getPtr(&g_R320_work->emWrap_C[0x12]);
-        if ( v7 )
+        em = cEmWrap::getPtr(&g_R320_work->emWrap_C[0x12]);
+        if ( em )
         {
-          v7->flag_3D0 |= 1u;
-          v8 = pG->pRoom_40;
-          ((void (__thiscall *)(cEm *, cObjGatling *, uint32_t, uint32_t, uint32_t, uint32_t))v7->__vftable[2].setNoItem)(
-            v7,
+          em->flag_3D0 |= 1u;
+          pRoom2 = pG->pRoom_40;
+          ((void (__thiscall *)(cEm *, cObjGatling *, uint32_t, uint32_t, uint32_t, uint32_t))em->__vftable[2].setNoItem)(
+            em,
             g_R320_work->ObjGatling_2B8[1],
-            (int)v8 + v8[0x24],
-            (int)v8 + v8[0x25],
-            (int)v8 + v8[0x26],
-            (int)v8 + v8[0x27]);
+            (int)pRoom2 + pRoom2[0x24],
+            (int)pRoom2 + pRoom2[0x25],
+            (int)pRoom2 + pRoom2[0x26],
+            (int)pRoom2 + pRoom2[0x27]);
           cObjGatling::setBreakMode(g_R320_work->ObjGatling_2B8[1], 0);
         }
       }
@@ -2957,11 +2946,11 @@ void __cdecl R320Init()
     if ( (pG->Flags_SCENARIO_2_52D4[0] & SCF_R321_HERI_DOWN) == 0 )
     {
       cEmWrap::setEm(&g_R320_work->emWrap_0, 0x64u, 0xFFFFFFFF, 1, 1, 1);
-      v10 = cEmWrap::getPtr(&g_R320_work->emWrap_0);
-      if ( v10 )
+      em2 = cEmWrap::getPtr(&g_R320_work->emWrap_0);
+      if ( em2 )
       {
         if ( pG->dynamicDifficultyLevel_4F98 <= 8u )
-          ((void (__thiscall *)(cEm *))v10->__vftable[1].setItem)(v10);
+          ((void (__thiscall *)(cEm *))em2->__vftable[1].setItem)(em2);
       }
     }
     if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x40000000) != 0
@@ -2973,20 +2962,20 @@ void __cdecl R320Init()
     if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x20000000) != 0
       && getMisileUseNum() != 7 )
     {
-      v12 = getMisileUseNum();
-      setMisileUseNum(v12 + 1);
+      misileUseNum = getMisileUseNum();
+      setMisileUseNum(misileUseNum + 1);
     }
     if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x10000000) != 0
       && getMisileUseNum() != 7 )
     {
-      v13 = getMisileUseNum();
-      setMisileUseNum(v13 + 1);
+      misileUseNum2 = getMisileUseNum();
+      setMisileUseNum(misileUseNum2 + 1);
     }
     if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x8000000) != 0
       && getMisileUseNum() != 7 )
     {
-      v14 = getMisileUseNum();
-      setMisileUseNum(v14 + 1);
+      misileUseNum3 = getMisileUseNum();
+      setMisileUseNum(misileUseNum3 + 1);
     }
     SmdSetTrans(0x25, 0);
     SmdSetTrans(0x27, 0);
@@ -3007,13 +2996,13 @@ void __cdecl R320Init()
     pAng.x = *(float *)&ppEm;
     pAng.y = 5.7246799;
     pAng.z = *(float *)&ppEm;
-    v9 = SetObjGatling(
+    objGatling3 = SetObjGatling(
            (cModelData *)((char *)pG->pRoom_40 + pG->pRoom_40[0x22]),
            (uint32_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x23]),
            &pos,
            &pAng);
-    g_R320_work->ObjGatling_2B8[5] = v9;
-    cObjGatling::setBreakMode(v9, 1u);
+    g_R320_work->ObjGatling_2B8[5] = objGatling3;
+    cObjGatling::setBreakMode(objGatling3, 1u);
     g_R320_work->ObjGatling_2B8[5]->setNoSuspend(g_R320_work->ObjGatling_2B8[5], 1);
     EventMgr::EvtReadAram(&EvtMgr, "event/evd/r320s00.evd", 0, 0, EvtReadNoBlock, 0);
   }
@@ -3089,19 +3078,19 @@ void __cdecl R320Init()
   }
   ObjPtr = SmdGetObjPtr(0x2E);
   ObjPtr->be_flag_4 |= 0x20u;
-  v16 = SmdGetObjPtr(0x2F);
-  v16->be_flag_4 |= 0x20u;
-  v17 = SmdGetObjPtr(0x30);
-  v17->be_flag_4 |= 0x20u;
+  scrObj = SmdGetObjPtr(0x2F);
+  scrObj->be_flag_4 |= 0x20u;
+  scrObj2 = SmdGetObjPtr(0x30);
+  scrObj2->be_flag_4 |= 0x20u;
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x10000) != 0 )
   {
     SmdGetObjPtr(0x2E)->childParts_F4->ang_A0.z = -1.24;
     EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 8u, ESP_CORE_FLAG_NO_SUSPEND, 3u, 0, 0);
     pG->Flags_KEY_LOCK_3_52F8[0] |= KYF_ST3_19;
     r320_scr_set();
-    v18 = SmdGetObjPtr(0x2A);
-    v18->be_flag_4 |= 0x20u;
-    v18->pos_94.y = 10961.0;
+    scrObj3 = SmdGetObjPtr(0x2A);
+    scrObj3->be_flag_4 |= 0x20u;
+    scrObj3->pos_94.y = 10961.0;
     SceAtSetEnable(0x1Fu, 0);
     SceAtSetEnable(0x27u, 0);
   }
@@ -3116,9 +3105,9 @@ void __cdecl R320Init()
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x4000) == 0 )
     SceAtDataSet_exec(0x1Du, SCE_LEVEL_ANY, 0, r320_switch3_move, 0, 1u);
   EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 0xCu, ESP_CORE_FLAG_NO_SUSPEND, 5u, 0, 0);
-  v19 = SmdGetObjPtr(0x2B);
-  v19->be_flag_4 |= 0x20u;
-  v19->pos_94.y = 10961.0;
+  scrObj4 = SmdGetObjPtr(0x2B);
+  scrObj4->be_flag_4 |= 0x20u;
+  scrObj4->pos_94.y = 10961.0;
   SceAtSetEnable(0x20u, 0);
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x8000) == 0
     || (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x4000) == 0 )
@@ -3150,34 +3139,34 @@ void __cdecl R320Init()
     if ( (pG->Flags_SCENARIO_2_52D4[0] & SCF_R321_HERI_DOWN) == 0 )
     {
       cEmWrap::setEm(&g_R320_work->emWrap_0, 0x64u, 0xFFFFFFFF, 1, 1, 1);
-      v20 = cEmWrap::getPtr(&g_R320_work->emWrap_0);
-      if ( v20 )
+      em3 = cEmWrap::getPtr(&g_R320_work->emWrap_0);
+      if ( em3 )
       {
         if ( pG->dynamicDifficultyLevel_4F98 <= 8u )
-          ((void (__thiscall *)(cEm *))v20->__vftable[1].setItem)(v20);
+          ((void (__thiscall *)(cEm *))em3->__vftable[1].setItem)(em3);
       }
     }
     SceAtDataSet_exec(0x2Bu, SCE_LEVEL_ANY, 0, r320_em_lastset, 0, 1u);
     r320_scr_set();
   }
-  v30.x = 0.0;
-  v30.y = 0.0;
-  v30.z = 0.0;
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 0.0;
   ang.x = 0.0;
   ang.y = 0.0;
   ang.z = 0.0;
-  v21 = SetObjSmd(
+  obj = SetObjSmd(
           (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x29],
           (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x2A],
-          &v30,
+          &vec2,
           &ang,
           0x10u,
           1);
-  g_R320_work->SmdObjPtr_330 = v21;
-  cModel::motionSet(v21, (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x2B]), 0xAu, 0, (MOTION_FLAGS_mb)1u, 0);
-  v22 = g_R320_work;
+  g_R320_work->SmdObjPtr_330 = obj;
+  cModel::motionSet(obj, (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x2B]), 0xAu, 0, (MOTION_FLAGS_mb)1u, 0);
+  r320Work = g_R320_work;
   g_R320_work->SmdObjPtr_330->Motion_1D8.Seq_speed_C0 = 0.0;
-  v22->SmdObjPtr_330->be_flag_4 |= 0x1000u;
+  r320Work->SmdObjPtr_330->be_flag_4 |= 0x1000u;
   EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 0xEu, ESP_CORE_FLAG_EVENT_EFFECT|ESP_CORE_FLAG_NO_SUSPEND, 6u, 0, 0);
   SmdSetTrans(0x22, 0);
   for ( i = 0; i < 0x40; ++i )
@@ -3191,15 +3180,15 @@ void __cdecl R320Init()
     r320_scr_set();
     SceAtSetEnable(0x31u, 0);
     SceAtSetEnable(0x36u, 0);
-    v24 = g_R320_work->ObjGatling_2B8[2];
-    if ( v24 )
-      cObjGatling::setBreak(v24);
-    v25 = g_R320_work->ObjGatling_2B8[3];
-    if ( v25 )
-      cObjGatling::setBreak(v25);
-    v26 = g_R320_work->ObjGatling_2B8[4];
-    if ( v26 )
-      cObjGatling::setBreak(v26);
+    ObjGatling = g_R320_work->ObjGatling_2B8[2];
+    if ( ObjGatling )
+      cObjGatling::setBreak(ObjGatling);
+    ObjGatling2 = g_R320_work->ObjGatling_2B8[3];
+    if ( ObjGatling2 )
+      cObjGatling::setBreak(ObjGatling2);
+    ObjGatling3 = g_R320_work->ObjGatling_2B8[4];
+    if ( ObjGatling3 )
+      cObjGatling::setBreak(ObjGatling3);
   }
 }
 
@@ -3209,16 +3198,16 @@ void __cdecl R320Init()
 // 1.1.0 FO: 0x003EE600 | RVA: 0x003EF200 | VA: 0x007EF200 | code: same
 // address taken by: R320Main
 //======================================================================
-void __cdecl attack_heri1()
+void attack_heri1()
 {
-  cEm *Ptr; // eax
-  char MisileUseNum; // al
+  cEm *Ptr;
+  char MisileUseNum;
 
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x40000000) != 0 )
   {
     Ptr = cEmWrap::getPtr(&g_R320_work->emWrap_0);
     if ( Ptr )
-      ((void (__thiscall *)(cEm *, int, _DWORD))Ptr->__vftable[1].beginEvent)(Ptr, 1, 24000.0);
+      ((void (__thiscall *)(cEm *, int, uint32_t))Ptr->__vftable[1].beginEvent)(Ptr, 1, 24000.0);
     pG->Flags_ROOM_0_174[0] |= 0x40000000u;
     SceExec(0x14u, destroy_1, 0, 0, SCE_PRIO_2, 0);
     if ( getMisileUseNum() != 7 )
@@ -3239,55 +3228,55 @@ void __cdecl attack_heri1()
 // 1.1.0 FO: 0x003EE6B0 | RVA: 0x003EF2B0 | VA: 0x007EF2B0 | code: same
 // address taken by: prologSt3
 //======================================================================
-void __cdecl R320Main()
+void R320Main()
 {
-  cEm *Ptr; // ecx
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  R320_WORK_mb *v2; // ecx
-  float *v3; // esi
-  cEm *v4; // esi
-  int MisileUseNum; // eax
-  int HeriTimeWait; // eax
-  int v7; // eax
-  int v8; // eax
-  int v9; // eax
-  int v10; // eax
-  int v11; // eax
-  int v12; // eax
-  int v13; // eax
-  int v14; // eax
-  int v15; // esi
-  bool v16; // zf
-  R320_WORK_mb *v17; // eax
-  unsigned int v18; // ecx
-  unsigned int v19; // ecx
-  R320_WORK_mb *v20; // eax
-  R320_WORK_mb *v21; // eax
-  R320_WORK_mb *v22; // eax
-  R320_WORK_mb *v23; // eax
-  cEmWrap *p_emWrap_0; // eax
-  bool v25; // cf
-  int v26; // eax
-  int v27; // eax
-  SCE_AT_DATA *v28; // eax
-  int v29; // eax
-  R320_WORK_mb *v30; // ecx
-  cObjGatling *v31; // ecx
-  cObjGatling *v32; // ecx
-  cObjGatling *v33; // ecx
-  R320_WORK_mb *v34; // ecx
-  cObjGatling *v35; // ecx
-  cObjGatling *v36; // ecx
-  cObjGatling *v37; // ecx
-  cObjGatling *v38; // ecx
-  cObjGatling *v39; // ecx
-  cObjGatling *v40; // ecx
-  cObjGatling *v41; // ecx
-  cObjGatling *v42; // ecx
-  uint32_t v43; // eax
-  R320_WORK_mb *v44; // ecx
-  cObjGatling *v45; // eax
-  Vec v46; // [esp+8h] [ebp-10h] BYREF
+  cEm *Ptr;
+  ROOM_SAVE_DATA *RoomSavePtr;
+  R320_WORK_mb *r320Work;
+  float *v3;
+  cEm *em;
+  int MisileUseNum;
+  int HeriTimeWait;
+  int misileUseNum;
+  int heriTimeWait;
+  int misileUseNum2;
+  int heriTimeWait2;
+  int misileUseNum3;
+  int heriTimeWait3;
+  int misileUseNum4;
+  int heriTimeWait4;
+  int v15;
+  bool flag;
+  R320_WORK_mb *r320Work2;
+  uint32_t v18;
+  uint32_t v19;
+  R320_WORK_mb *r320Work3;
+  R320_WORK_mb *r320Work4;
+  R320_WORK_mb *r320Work5;
+  R320_WORK_mb *r320Work6;
+  cEmWrap *p_emWrap;
+  bool flag2;
+  int v26;
+  int v27;
+  SCE_AT_DATA *atData;
+  int v29;
+  R320_WORK_mb *r320Work7;
+  cObjGatling *ObjGatling;
+  cObjGatling *ObjGatling2;
+  cObjGatling *ObjGatling3;
+  R320_WORK_mb *r320Work8;
+  cObjGatling *ObjGatling4;
+  cObjGatling *ObjGatling5;
+  cObjGatling *ObjGatling6;
+  cObjGatling *ObjGatling7;
+  cObjGatling *ObjGatling8;
+  cObjGatling *ObjGatling9;
+  cObjGatling *ObjGatling10;
+  cObjGatling *ObjGatling11;
+  uint32_t sceCountEmAliveRet;
+  R320_WORK_mb *r320Work9;
+  cObjGatling *ObjGatling12;
+  Vec vec2;
 
   Ptr = cEmWrap::getPtr(&g_R320_work->emWrap_0);
   if ( Ptr )
@@ -3302,10 +3291,10 @@ void __cdecl R320Main()
         RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
         RoomSavePtr->save_flg_4[0] |= 0x40000000u;
       }
-      v2 = g_R320_work;
+      r320Work = g_R320_work;
       v3 = &g_R320_work->field_338;
       g_R320_work->field_338 = pG->deltaTime_70 + g_R320_work->field_338;
-      if ( *v3 >= 300.0 && v2->field_334 )
+      if ( *v3 >= 300.0 && r320Work->field_334 )
       {
         if ( FixedFrame::operator>(v3, 0xE10) )
           *v3 = 0.0;
@@ -3313,15 +3302,15 @@ void __cdecl R320Main()
       }
       else
       {
-        v4 = cEmWrap::getPtr(&v2->emWrap_0);
+        em = cEmWrap::getPtr(&r320Work->emWrap_0);
         if ( (pG->Flags_ROOM_0_174[2] & 0x80000000) != 0 )
-          ((void (__thiscall *)(cEm *, void *))v4->__vftable[1].matUpdate)(v4, &unk_81F560);
+          ((void (__thiscall *)(cEm *, void *))em->__vftable[1].matUpdate)(em, &unk_81F560);
         if ( (pG->Flags_ROOM_0_174[2] & 0x40000000) != 0 )
-          ((void (__thiscall *)(cEm *, void *))v4->__vftable[1].matUpdate)(v4, &unk_81F560);
+          ((void (__thiscall *)(cEm *, void *))em->__vftable[1].matUpdate)(em, &unk_81F560);
         if ( (pG->Flags_ROOM_0_174[2] & 0x20000000) != 0 )
-          ((void (__thiscall *)(cEm *, void *))v4->__vftable[1].matUpdate)(v4, &unk_81F56C);
+          ((void (__thiscall *)(cEm *, void *))em->__vftable[1].matUpdate)(em, &unk_81F56C);
         if ( (pG->Flags_ROOM_0_174[2] & 0x8000000) != 0 )
-          ((void (__thiscall *)(cEm *, void *))v4->__vftable[1].matUpdate)(v4, &unk_81F578);
+          ((void (__thiscall *)(cEm *, void *))em->__vftable[1].matUpdate)(em, &unk_81F578);
         if ( (pG->Flags_ROOM_0_174[2] & 0x4000000) != 0 )
         {
           if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x4000000) != 0 )
@@ -3329,16 +3318,16 @@ void __cdecl R320Main()
             if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x2000000) != 0 )
             {
               if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x1000000) == 0 )
-                ((void (__thiscall *)(cEm *, void *))v4->__vftable[1].matUpdate)(v4, &unk_81F5B4);
+                ((void (__thiscall *)(cEm *, void *))em->__vftable[1].matUpdate)(em, &unk_81F5B4);
             }
             else
             {
-              ((void (__thiscall *)(cEm *, void *))v4->__vftable[1].matUpdate)(v4, &unk_81F5A8);
+              ((void (__thiscall *)(cEm *, void *))em->__vftable[1].matUpdate)(em, &unk_81F5A8);
             }
           }
           else
           {
-            ((void (__thiscall *)(cEm *, void *))v4->__vftable[1].matUpdate)(v4, &unk_81F59C);
+            ((void (__thiscall *)(cEm *, void *))em->__vftable[1].matUpdate)(em, &unk_81F59C);
           }
         }
       }
@@ -3367,9 +3356,9 @@ void __cdecl R320Main()
           if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x200000) != 0 )
           {
             *(float *)&g_R320_work->unk_2D0[0x30] = pG->deltaTime_70 + *(float *)&g_R320_work->unk_2D0[0x30];
-            v7 = getMisileUseNum();
-            v8 = getHeriTimeWait(v7);
-            if ( FixedFrame::operator>((float *)&g_R320_work->unk_2D0[0x30], v8) )
+            misileUseNum = getMisileUseNum();
+            heriTimeWait = getHeriTimeWait(misileUseNum);
+            if ( FixedFrame::operator>((float *)&g_R320_work->unk_2D0[0x30], heriTimeWait) )
             {
               SceExec(0x14u, attack_heri1, 0, 0, SCE_PRIO_2, 0);
               *(float *)&g_R320_work->unk_2D0[0x30] = 0.0;
@@ -3384,9 +3373,9 @@ void __cdecl R320Main()
           if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x400000) != 0 )
           {
             *(float *)&g_R320_work->unk_2D0[0x30] = pG->deltaTime_70 + *(float *)&g_R320_work->unk_2D0[0x30];
-            v9 = getMisileUseNum();
-            v10 = getHeriTimeWait(v9);
-            if ( FixedFrame::operator>((float *)&g_R320_work->unk_2D0[0x30], v10) )
+            misileUseNum2 = getMisileUseNum();
+            heriTimeWait2 = getHeriTimeWait(misileUseNum2);
+            if ( FixedFrame::operator>((float *)&g_R320_work->unk_2D0[0x30], heriTimeWait2) )
             {
               SceExec(0x14u, attack_heri2, 0, 0, SCE_PRIO_2, 0);
               *(float *)&g_R320_work->unk_2D0[0x30] = 0.0;
@@ -3401,9 +3390,9 @@ void __cdecl R320Main()
           if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x100000) != 0 )
           {
             *(float *)&g_R320_work->unk_2D0[0x30] = pG->deltaTime_70 + *(float *)&g_R320_work->unk_2D0[0x30];
-            v11 = getMisileUseNum();
-            v12 = getHeriTimeWait(v11);
-            if ( FixedFrame::operator>((float *)&g_R320_work->unk_2D0[0x30], v12) )
+            misileUseNum3 = getMisileUseNum();
+            heriTimeWait3 = getHeriTimeWait(misileUseNum3);
+            if ( FixedFrame::operator>((float *)&g_R320_work->unk_2D0[0x30], heriTimeWait3) )
             {
               SceExec(0x14u, attack_heri3, 0, 0, SCE_PRIO_2, 0);
               *(float *)&g_R320_work->unk_2D0[0x30] = 0.0;
@@ -3416,9 +3405,9 @@ void __cdecl R320Main()
         && (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x20000) != 0 )
       {
         *(float *)&g_R320_work->unk_2D0[0x30] = pG->deltaTime_70 + *(float *)&g_R320_work->unk_2D0[0x30];
-        v13 = getMisileUseNum();
-        v14 = getHeriTimeWait(v13);
-        if ( FixedFrame::operator>((float *)&g_R320_work->unk_2D0[0x30], v14) )
+        misileUseNum4 = getMisileUseNum();
+        heriTimeWait4 = getHeriTimeWait(misileUseNum4);
+        if ( FixedFrame::operator>((float *)&g_R320_work->unk_2D0[0x30], heriTimeWait4) )
         {
           SceExec(0x14u, attack_heri4, 0, 0, SCE_PRIO_2, 0);
           *(float *)&g_R320_work->unk_2D0[0x30] = 0.0;
@@ -3436,24 +3425,24 @@ void __cdecl R320Main()
       cEmWrap::setGoto(&g_R320_work->emWrap_C[6], &stru_81F518, 0xC);
     if ( r320_setChange(0x59, 5, 0x55u, 7) )
       cEmWrap::setGoto(&g_R320_work->emWrap_C[7], &stru_81F524, 0xC);
-    if ( *(_DWORD *)&g_R320_work->unk_2D0[8] < 4u )
+    if ( *(uint32_t *)&g_R320_work->unk_2D0[8] < 4u )
     {
       if ( r320_setChange(0x54, 6, 0x54u, 6) )
       {
         cEmWrap::setGoto(&g_R320_work->emWrap_C[6], &stru_81F518, 0xC);
-        ++*(_DWORD *)&g_R320_work->unk_2D0[8];
+        ++*(uint32_t *)&g_R320_work->unk_2D0[8];
       }
       if ( r320_setChange(0x55, 7, 0x55u, 7) )
       {
         cEmWrap::setGoto(&g_R320_work->emWrap_C[7], &stru_81F518, 0xC);
-        ++*(_DWORD *)&g_R320_work->unk_2D0[8];
+        ++*(uint32_t *)&g_R320_work->unk_2D0[8];
       }
       if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x20000000) == 0
-        && !*(_DWORD *)&g_R320_work->unk_2D0[8]
+        && !*(uint32_t *)&g_R320_work->unk_2D0[8]
         && r320_setChange(0x49, 8, 0x49u, 8) )
       {
         cEmWrap::setGoto(&g_R320_work->emWrap_C[8], &stru_81F554, 0xC);
-        ++*(_DWORD *)&g_R320_work->unk_2D0[8];
+        ++*(uint32_t *)&g_R320_work->unk_2D0[8];
       }
     }
   }
@@ -3465,26 +3454,26 @@ void __cdecl R320Main()
   {
     if ( *(float *)&g_R320_work->unk_2D0[0x24] <= 0.0 )
     {
-      if ( *(_DWORD *)&g_R320_work->unk_2D0[0xC] < 8u )
+      if ( *(uint32_t *)&g_R320_work->unk_2D0[0xC] < 8u )
       {
-        v15 = *(_DWORD *)&g_R320_work->unk_2D0[0xC];
+        v15 = *(uint32_t *)&g_R320_work->unk_2D0[0xC];
         if ( r320_setChange(0x4B, 9, 0x4Bu, 9) )
-          ++*(_DWORD *)&g_R320_work->unk_2D0[0xC];
-        v16 = r320_setChange(0x4F, 0xA, 0x4Fu, 0xA) == 0;
-        v17 = g_R320_work;
-        if ( !v16 )
-          ++*(_DWORD *)&g_R320_work->unk_2D0[0xC];
-        if ( *(_DWORD *)&v17->unk_2D0[0xC] == 1 )
+          ++*(uint32_t *)&g_R320_work->unk_2D0[0xC];
+        flag = r320_setChange(0x4F, 0xA, 0x4Fu, 0xA) == 0;
+        r320Work2 = g_R320_work;
+        if ( !flag )
+          ++*(uint32_t *)&g_R320_work->unk_2D0[0xC];
+        if ( *(uint32_t *)&r320Work2->unk_2D0[0xC] == 1 )
         {
-          *(_DWORD *)&v17->unk_2D0[0xC] = 2;
+          *(uint32_t *)&r320Work2->unk_2D0[0xC] = 2;
           r320_emset(0x5Bu, 0xB);
-          v17 = g_R320_work;
+          r320Work2 = g_R320_work;
         }
-        v18 = *(_DWORD *)&v17->unk_2D0[0xC];
+        v18 = *(uint32_t *)&r320Work2->unk_2D0[0xC];
         if ( v15 != v18 && v18 > 4 )
         {
-          *(float *)&v17->unk_2D0[0x24] = 120.0;
-          *(float *)&v17->unk_2D0[0x24] = 1.0 - pG->deltaTime_70 + 120.0;
+          *(float *)&r320Work2->unk_2D0[0x24] = 120.0;
+          *(float *)&r320Work2->unk_2D0[0x24] = 1.0 - pG->deltaTime_70 + 120.0;
         }
       }
     }
@@ -3498,49 +3487,49 @@ void __cdecl R320Main()
   {
     if ( (pG->Flags_ROOM_0_174[2] & 0x10000000) != 0 )
     {
-      v19 = *(_DWORD *)&g_R320_work->unk_2D0[0x10];
+      v19 = *(uint32_t *)&g_R320_work->unk_2D0[0x10];
       if ( v19 )
       {
         if ( v19 < 4 )
         {
           if ( r320_setChange(0x47, 0xF, 0x47u, 0xF) )
           {
-            v20 = g_R320_work;
-            ++*(_DWORD *)&g_R320_work->unk_2D0[0x10];
-            cEmWrap::setGoto(&v20->emWrap_C[0xF], &stru_81F5C0, 0xC);
+            r320Work3 = g_R320_work;
+            ++*(uint32_t *)&g_R320_work->unk_2D0[0x10];
+            cEmWrap::setGoto(&r320Work3->emWrap_C[0xF], &stru_81F5C0, 0xC);
           }
           if ( r320_setChange(0x48, 0x10, 0x48u, 0x10) )
           {
-            v21 = g_R320_work;
-            ++*(_DWORD *)&g_R320_work->unk_2D0[0x10];
-            cEmWrap::setGoto(&v21->emWrap_C[0x10], &stru_81F5C0, 0xC);
+            r320Work4 = g_R320_work;
+            ++*(uint32_t *)&g_R320_work->unk_2D0[0x10];
+            cEmWrap::setGoto(&r320Work4->emWrap_C[0x10], &stru_81F5C0, 0xC);
           }
         }
       }
       else
       {
-        *(_DWORD *)&g_R320_work->unk_2D0[0x10] = 1;
+        *(uint32_t *)&g_R320_work->unk_2D0[0x10] = 1;
         r320_emset(0x46u, 0xE);
         cEmWrap::setGoto(&g_R320_work->emWrap_C[0xE], &stru_81F5CC, 0xC);
         cEmWrap::setGoto(&g_R320_work->emWrap_C[0xF], &stru_81F5C0, 0xC);
         r320_emset(0x48u, 0x10);
         cEmWrap::setGoto(&g_R320_work->emWrap_C[0x10], &stru_81F5C0, 0xC);
-        *(_DWORD *)&g_R320_work->unk_2D0[0x10] += 2;
+        *(uint32_t *)&g_R320_work->unk_2D0[0x10] += 2;
       }
     }
-    else if ( *(_DWORD *)&g_R320_work->unk_2D0[0x10] < 4u )
+    else if ( *(uint32_t *)&g_R320_work->unk_2D0[0x10] < 4u )
     {
       if ( r320_setChange(0x4F, 0xA, 0x60u, 0x37) )
       {
-        v22 = g_R320_work;
-        ++*(_DWORD *)&g_R320_work->unk_2D0[0x10];
-        cEmWrap::setGoto(&v22->emWrap_C[0x37], &pPL->pos_94, 0xC);
+        r320Work5 = g_R320_work;
+        ++*(uint32_t *)&g_R320_work->unk_2D0[0x10];
+        cEmWrap::setGoto(&r320Work5->emWrap_C[0x37], &pPL->pos_94, 0xC);
       }
       if ( r320_setChange(0x60, 0x37, 0x60u, 0x37) )
       {
-        v23 = g_R320_work;
-        ++*(_DWORD *)&g_R320_work->unk_2D0[0x10];
-        cEmWrap::setGoto(&v23->emWrap_C[0x37], &pPL->pos_94, 0xC);
+        r320Work6 = g_R320_work;
+        ++*(uint32_t *)&g_R320_work->unk_2D0[0x10];
+        cEmWrap::setGoto(&r320Work6->emWrap_C[0x37], &pPL->pos_94, 0xC);
       }
     }
   }
@@ -3548,49 +3537,49 @@ void __cdecl R320Main()
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x40000) != 0
     && (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x20000) == 0 )
   {
-    p_emWrap_0 = &g_R320_work->emWrap_0;
-    v25 = *(_DWORD *)&g_R320_work->unk_2D0[0x18] < 6u;
-    v46.x = 53523.0;
-    v46.y = 12868.0;
-    v46.z = 7344.0;
-    if ( v25 )
+    p_emWrap = &g_R320_work->emWrap_0;
+    flag2 = *(uint32_t *)&g_R320_work->unk_2D0[0x18] < 6u;
+    vec2.x = 53523.0;
+    vec2.y = 12868.0;
+    vec2.z = 7344.0;
+    if ( flag2 )
     {
       if ( (pG->Flags_ROOM_0_174[2] & 0x8000000) != 0 )
       {
         LOBYTE(v26) = cEmWrap::ckResetEnable(&g_R320_work->emWrap_C[0x2D]);
         if ( v26 && (r320_setChange(0x42, 0x2D, 0x4Du, 0x11) || r320_setChange(0x4D, 0x11, 0x4Du, 0x11)) )
         {
-          cEmWrap::setGoto(&g_R320_work->emWrap_C[0x11], &v46, 0xC);
-          p_emWrap_0 = &g_R320_work->emWrap_0;
-          ++*(_DWORD *)&g_R320_work->unk_2D0[0x18];
+          cEmWrap::setGoto(&g_R320_work->emWrap_C[0x11], &vec2, 0xC);
+          p_emWrap = &g_R320_work->emWrap_0;
+          ++*(uint32_t *)&g_R320_work->unk_2D0[0x18];
         }
         else
         {
-          p_emWrap_0 = &g_R320_work->emWrap_0;
+          p_emWrap = &g_R320_work->emWrap_0;
         }
       }
-      if ( !p_emWrap_0[0x3E].m_pEm_0 )
+      if ( !p_emWrap[0x3E].m_pEm_0 )
       {
-        LOBYTE(v27) = cEmWrap::ckResetEnable(p_emWrap_0 + 0x39);
+        LOBYTE(v27) = cEmWrap::ckResetEnable(p_emWrap + 0x39);
         if ( v27 )
         {
           if ( r320_setChange(0x61, 0x38, 0x55u, 7) || r320_setChange(0x55, 7, 0x55u, 7) )
           {
-            cEmWrap::setGoto(&g_R320_work->emWrap_C[7], &v46, 0xC);
-            ++*(_DWORD *)&g_R320_work->unk_2D0[0x18];
+            cEmWrap::setGoto(&g_R320_work->emWrap_C[7], &vec2, 0xC);
+            ++*(uint32_t *)&g_R320_work->unk_2D0[0x18];
           }
         }
       }
-      v28 = SceAtPtr(0xEu);
-      if ( !AreaHitCheck(&v28->HitData_4, &pPL->pos_94) )
+      atData = SceAtPtr(0xEu);
+      if ( !AreaHitCheck(&atData->HitData_4, &pPL->pos_94) )
       {
         LOBYTE(v29) = cEmWrap::ckResetEnable(&g_R320_work->emWrap_C[0x2C]);
         if ( v29 )
         {
           if ( r320_setChange(0x41, 0x2C, 0x5Cu, 0x18) || r320_setChange(0x5C, 0x18, 0x5Cu, 0x18) )
           {
-            cEmWrap::setGoto(&g_R320_work->emWrap_C[0x18], &v46, 0xC);
-            ++*(_DWORD *)&g_R320_work->unk_2D0[0x18];
+            cEmWrap::setGoto(&g_R320_work->emWrap_C[0x18], &vec2, 0xC);
+            ++*(uint32_t *)&g_R320_work->unk_2D0[0x18];
           }
         }
       }
@@ -3618,65 +3607,65 @@ void __cdecl R320Main()
       cEmWrap::setGoto(&g_R320_work->emWrap_C[0x31], &pPL->pos_94, 0xC);
     if ( r320_setChange(0x36, 0x33, 0x32u, 0x2F) )
       cEmWrap::setGoto(&g_R320_work->emWrap_C[0x2F], &pPL->pos_94, 0xC);
-    v30 = g_R320_work;
+    r320Work7 = g_R320_work;
     *(float *)&g_R320_work->unk_2D0[0x28] = *(float *)&g_R320_work->unk_2D0[0x28] - pG->deltaTime_70;
-    if ( *(float *)&v30->unk_2D0[0x28] < 0.0 )
+    if ( *(float *)&r320Work7->unk_2D0[0x28] < 0.0 )
     {
-      v31 = v30->ObjGatling_2B8[2];
-      if ( v31 )
-        cObjGatling::stopFire(v31);
-      v32 = g_R320_work->ObjGatling_2B8[3];
-      if ( v32 )
-        cObjGatling::stopFire(v32);
-      v33 = g_R320_work->ObjGatling_2B8[4];
-      if ( v33 )
-        cObjGatling::stopFire(v33);
+      ObjGatling = r320Work7->ObjGatling_2B8[2];
+      if ( ObjGatling )
+        cObjGatling::stopFire(ObjGatling);
+      ObjGatling2 = g_R320_work->ObjGatling_2B8[3];
+      if ( ObjGatling2 )
+        cObjGatling::stopFire(ObjGatling2);
+      ObjGatling3 = g_R320_work->ObjGatling_2B8[4];
+      if ( ObjGatling3 )
+        cObjGatling::stopFire(ObjGatling3);
     }
-    v34 = g_R320_work;
+    r320Work8 = g_R320_work;
     if ( *(float *)&g_R320_work->unk_2D0[0x28] < -75.0 )
     {
       *(float *)&g_R320_work->unk_2D0[0x28] = 120.0;
-      *(float *)&v34->unk_2D0[0x28] = 1.0 - pG->deltaTime_70 + 120.0;
-      v35 = v34->ObjGatling_2B8[2];
-      if ( v35 )
-        cObjGatling::setFire(v35);
-      v36 = g_R320_work->ObjGatling_2B8[3];
-      if ( v36 )
-        cObjGatling::setFire(v36);
-      v37 = g_R320_work->ObjGatling_2B8[4];
-      if ( v37 )
-        cObjGatling::setFire(v37);
+      *(float *)&r320Work8->unk_2D0[0x28] = 1.0 - pG->deltaTime_70 + 120.0;
+      ObjGatling4 = r320Work8->ObjGatling_2B8[2];
+      if ( ObjGatling4 )
+        cObjGatling::setFire(ObjGatling4);
+      ObjGatling5 = g_R320_work->ObjGatling_2B8[3];
+      if ( ObjGatling5 )
+        cObjGatling::setFire(ObjGatling5);
+      ObjGatling6 = g_R320_work->ObjGatling_2B8[4];
+      if ( ObjGatling6 )
+        cObjGatling::setFire(ObjGatling6);
     }
     if ( (pG->Flags_ROOM_0_174[2] & 0x2000000) != 0 && cEmWrap::isActive(&g_R320_work->emWrap_C[0x1B])
       || (pG->Flags_ROOM_0_174[2] & 0x1000000) != 0 && cEmWrap::isActive(&g_R320_work->emWrap_C[0x1B]) )
     {
-      v38 = g_R320_work->ObjGatling_2B8[4];
-      if ( v38 )
-        cObjGatling::stopFire(v38);
+      ObjGatling7 = g_R320_work->ObjGatling_2B8[4];
+      if ( ObjGatling7 )
+        cObjGatling::stopFire(ObjGatling7);
     }
     if ( (pG->Flags_ROOM_0_174[2] & 0x1000000) != 0 && cEmWrap::isActive(&g_R320_work->emWrap_C[0x1B]) )
     {
-      v39 = g_R320_work->ObjGatling_2B8[2];
-      if ( v39 )
-        cObjGatling::stopFire(v39);
+      ObjGatling8 = g_R320_work->ObjGatling_2B8[2];
+      if ( ObjGatling8 )
+        cObjGatling::stopFire(ObjGatling8);
     }
     if ( (pG->Flags_ROOM_0_174[2] & 0x800000) != 0 && cEmWrap::isActive(&g_R320_work->emWrap_C[0x1B]) )
     {
-      v40 = g_R320_work->ObjGatling_2B8[4];
-      if ( v40 )
-        cObjGatling::stopFire(v40);
+      ObjGatling9 = g_R320_work->ObjGatling_2B8[4];
+      if ( ObjGatling9 )
+        cObjGatling::stopFire(ObjGatling9);
     }
     if ( (pG->Flags_ROOM_0_174[2] & 0x400000) != 0 && cEmWrap::isActive(&g_R320_work->emWrap_C[0x25]) )
     {
-      v41 = g_R320_work->ObjGatling_2B8[3];
-      if ( v41 )
-        cObjGatling::stopFire(v41);
+      ObjGatling10 = g_R320_work->ObjGatling_2B8[3];
+      if ( ObjGatling10 )
+        cObjGatling::stopFire(ObjGatling10);
     }
     if ( (pG->Flags_ROOM_0_174[2] & 0x200000) != 0 )
     {
-      v42 = g_R320_work->ObjGatling_2B8[2];
-      if ( v42 )
-        cObjGatling::stopFire(v42);
+      ObjGatling11 = g_R320_work->ObjGatling_2B8[2];
+      if ( ObjGatling11 )
+        cObjGatling::stopFire(ObjGatling11);
     }
     if ( (pG->Flags_ROOM_0_174[0] & 0x10000000) == 0
       && cEmWrap::isAlive(&g_R320_work->emWrap_C[0x25])
@@ -3697,24 +3686,19 @@ void __cdecl R320Main()
       SceAtSetEnable(0x96u, 1);
     }
   }
-  v43 = SceCountEmAlive(0x10, 0x20);
-  v44 = g_R320_work;
-  g_R320_work->field_334 = v43;
-  v45 = v44->ObjGatling_2B8[4];
-  if ( v45 )
+  sceCountEmAliveRet = SceCountEmAlive(0x10, 0x20);
+  r320Work9 = g_R320_work;
+  g_R320_work->field_334 = sceCountEmAliveRet;
+  ObjGatling12 = r320Work9->ObjGatling_2B8[4];
+  if ( ObjGatling12 )
   {
-    if ( (v45->be_flag_4 & 2) == 0 )
+    if ( (ObjGatling12->be_flag_4 & 2) == 0 )
       SceAtSetEnable(0x36u, 0);
   }
 }
 // 3EFE6D: variable 'v26' is possibly undefined
 // 3EFEDA: variable 'v27' is possibly undefined
 // 3EFF5E: variable 'v29' is possibly undefined
-// 81F518: using guessed type Vec stru_81F518;
-// 81F524: using guessed type Vec stru_81F524;
-// 81F554: using guessed type Vec stru_81F554;
-// 81F5C0: using guessed type Vec stru_81F5C0;
-// 81F5CC: using guessed type Vec stru_81F5CC;
 
 //======================================================================
 // dynInit_flt_87C128_plusPi_6FFA80
@@ -3727,6 +3711,4 @@ void dynInit_flt_87C128_plusPi_6FFA80()
 {
   flt_87C128 = flt_81F5E8 + 3.141592741012573;
 }
-// 81F5E8: using guessed type float flt_81F5E8;
-// 87C128: using guessed type float flt_87C128;
 

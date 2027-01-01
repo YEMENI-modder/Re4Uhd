@@ -9,38 +9,39 @@
 // FO: 0x0050B810 | RVA: 0x0050C410 | VA: 0x0090C410 | address: VERIFIED
 // 1.1.0 FO: 0x0050CA80 | RVA: 0x0050D680 | VA: 0x0090D680 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cObjHkSniperWep40::init(int this, cModel *a2)
+void cObjHkSniperWep40::init(int this, cModel *model)
 {
-  uint32_t *pWep_44; // ecx
-  uint32_t v4; // eax
-  Vec a4; // [esp+8h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+14h] [ebp-10h] BYREF
+  uint32_t *pWep;
+  uint32_t v4;
+  Vec vec2;
+  Vec vec3;
 
-  *(_WORD *)(this + 0x350) = 0x2F;
-  pWep_44 = pG->pWep_44;
+  *(uint16_t *)(this + 0x350) = 0x2F;
+  pWep = pG->pWep_44;
   if ( pG->weapon_type_4FC1 )
-    v4 = pWep_44[0xB];
+    v4 = pWep[0xB];
   else
-    v4 = pWep_44[0xA];
-  if ( cModel::modelInit((cModel *)this, (cModelData *)((char *)pG->pWep_44 + v4), (uint32_t)pG->pWep_44 + pWep_44[9]) )
+    v4 = pWep[0xA];
+  if ( cModel::modelInit((cModel *)this, (cModelData *)((char *)pG->pWep_44 + v4), (uint32_t)pG->pWep_44 + pWep[9]) )
   {
-    *(_WORD *)(this + 0x2CE) &= 0xFCFFu;
-    *(_DWORD *)(*(_DWORD *)(this + 0xF4) + 0x6C) = cModel::getPartsPtr(a2, 0xA);
-    *(float *)(*(_DWORD *)(this + 0xF4) + 0x94) = 0.5;
-    *(float *)(*(_DWORD *)(this + 0xF4) + 0x98) = -5.0;
-    *(float *)(*(_DWORD *)(this + 0xF4) + 0x9C) = -3.0;
-    a4.x = 0.0;
-    a4.y = 0.0;
-    a4.z = 0.0;
-    a5.x = 500.0;
-    a5.y = 0.0;
-    a5.z = 0.0;
-    cLightInfo::init2((cLightInfo *)(this + 0x164), 1u, 1, &a4, &a5, 1u);
-    *(_DWORD *)(this + 0x34C) = a2;
-    *(_WORD *)(this + 0x344) = 0xA14;
-    *(_BYTE *)(this + 0x346) = 0;
-    *(_DWORD *)(this + 0x32C) = (char *)pG->pWep_44 + pG->pWep_44[0x22];
+    *(uint16_t *)(this + 0x2CE) &= 0xFCFFu;
+    *(uint32_t *)(*(uint32_t *)(this + 0xF4) + 0x6C) = cModel::getPartsPtr(model, 0xA);
+    *(float *)(*(uint32_t *)(this + 0xF4) + 0x94) = 0.5;
+    *(float *)(*(uint32_t *)(this + 0xF4) + 0x98) = -5.0;
+    *(float *)(*(uint32_t *)(this + 0xF4) + 0x9C) = -3.0;
+    vec2.x = 0.0;
+    vec2.y = 0.0;
+    vec2.z = 0.0;
+    vec3.x = 500.0;
+    vec3.y = 0.0;
+    vec3.z = 0.0;
+    cLightInfo::init2((cLightInfo *)(this + 0x164), 1u, 1, &vec2, &vec3, 1u);
+    *(uint32_t *)(this + 0x34C) = model;
+    *(uint16_t *)(this + 0x344) = 0xA14;
+    *(uint8_t *)(this + 0x346) = 0;
+    *(uint32_t *)(this + 0x32C) = (char *)pG->pWep_44 + pG->pWep_44[0x22];
     cObjWep::resetMotion((cObjWep *)this);
     *(float *)(this + 0x334) = 0.10000737;
     *(float *)(this + 0x338) = 0.049916416;
@@ -59,20 +60,21 @@ void __thiscall cObjHkSniperWep40::init(int this, cModel *a2)
 // FO: 0x0050B9F0 | RVA: 0x0050C5F0 | VA: 0x0090C5F0 | address: VERIFIED
 // 1.1.0 FO: 0x0050CC60 | RVA: 0x0050D860 | VA: 0x0090D860 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cObjHkSniperWep40::moveFire(int this)
+void cObjHkSniperWep40::moveFire(int this)
 {
-  Vec *v2; // [esp-10h] [ebp-14h]
+  Vec *pos3;
 
-  if ( !*(_BYTE *)(this + 0x353) )
+  if ( !*(uint8_t *)(this + 0x353) )
   {
-    v2 = (Vec *)(*(_DWORD *)(this + 0xF4) + 0x70);
-    *(_DWORD *)(this + 0x1D8) = 0;
-    SndCall(2u, 0, v2, 0, 0, 0);
-    SndCall(2u, 4u, (Vec *)(*(_DWORD *)(this + 0xF4) + 0x70), 0, 0, 0);
+    pos3 = (Vec *)(*(uint32_t *)(this + 0xF4) + 0x70);
+    *(uint32_t *)(this + 0x1D8) = 0;
+    SndCall(2u, 0, pos3, 0, 0, 0);
+    SndCall(2u, 4u, (Vec *)(*(uint32_t *)(this + 0xF4) + 0x70), 0, 0, 0);
     pG->Flags_STATUS_0_501C[0] |= STA_PL_FIRE;
     VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 0, 1u);
-    *(_BYTE *)(this + 0x353) = 1;
+    *(uint8_t *)(this + 0x353) = 1;
   }
 }
 
@@ -81,12 +83,13 @@ void __thiscall cObjHkSniperWep40::moveFire(int this)
 // FO: 0x0050BA90 | RVA: 0x0050C690 | VA: 0x0090C690 | address: VERIFIED
 // 1.1.0 FO: 0x0050CD00 | RVA: 0x0050D900 | VA: 0x0090D900 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-bool __thiscall cObjHkSniperWep40::moveReload(int this)
+bool cObjHkSniperWep40::moveReload(int this)
 {
-  bool result; // al
+  bool result;
 
-  if ( !*(_BYTE *)(this + 0x353) )
+  if ( !*(uint8_t *)(this + 0x353) )
   {
     MotionSetCore(
       (cModel *)this,
@@ -97,8 +100,8 @@ bool __thiscall cObjHkSniperWep40::moveReload(int this)
       (MOTION_FLAGS_mb)0,
       0.0,
       0);
-    *(_DWORD *)(this + 0x358) = SndCall(2u, 0x20u, (Vec *)(*(_DWORD *)(this + 0xF4) + 0x70), 0, 0, 0);
-    *(_BYTE *)(this + 0x353) = 1;
+    *(uint32_t *)(this + 0x358) = SndCall(2u, 0x20u, (Vec *)(*(uint32_t *)(this + 0xF4) + 0x70), 0, 0, 0);
+    *(uint8_t *)(this + 0x353) = 1;
   }
   result = MotionCheckCrossFrame((MOTION_INFO *)(this + 0x1D8), 34.0);
   if ( result )
@@ -111,33 +114,34 @@ bool __thiscall cObjHkSniperWep40::moveReload(int this)
 // FO: 0x0050BB40 | RVA: 0x0050C740 | VA: 0x0090C740 | address: VERIFIED
 // 1.1.0 FO: 0x0050CDB0 | RVA: 0x0050D9B0 | VA: 0x0090D9B0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cObjHkSniperWep40::setMotion(void *this, cPlayer *a2)
+void cObjHkSniperWep40::setMotion(void *this, cPlayer *player)
 {
-  *a2->m_MotTbl_46C = (uint32_t)pG->pWep_44 + pG->pWep_44[0xE];
-  a2->m_MotTbl_46C[1] = 0;
-  a2->m_MotTbl_46C[2] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x11];
-  a2->m_MotTbl_46C[3] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x29];
-  a2->m_MotTbl_46C[6] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x13];
-  a2->m_MotTbl_46C[7] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x2B];
-  a2->m_MotTbl_46C[8] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x12];
-  a2->m_MotTbl_46C[9] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x2A];
-  a2->m_MotTbl_46C[0xB] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x18];
-  a2->m_MotTbl_46C[0xC] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x2C];
-  a2->m_MotTbl_46C[0xD] = (uint32_t)pG->pWep_44 + pG->pWep_44[0xF];
-  a2->m_MotTbl_46C[0xE] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x27];
-  a2->m_MotTbl_46C[0xF] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x10];
-  a2->m_MotTbl_46C[0x10] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x28];
-  a2->m_MotTbl_46C[0x3D] = (uint32_t)pG->pOption_50 + pG->pOption_50[0x5D];
-  a2->m_MotTbl_46C[0x3F] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x38];
-  a2->m_MotTbl_46C[0x40] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x39];
-  a2->m_MotTbl_46C[0x39] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x3A];
-  a2->m_MotTbl_46C[0x3A] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x3B];
-  a2->m_MotTbl_46C[0x41] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x3C];
-  a2->m_MotTbl_46C[0x42] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x3D];
-  a2->m_MotTbl_46C[0x5B] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x2E];
-  a2->m_MotTbl_46C[0x57] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x2F];
-  (*(void (__thiscall **)(void *))(*(_DWORD *)this + 0x40))(this);
+  *player->m_MotTbl_46C = (uint32_t)pG->pWep_44 + pG->pWep_44[0xE];
+  player->m_MotTbl_46C[1] = 0;
+  player->m_MotTbl_46C[2] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x11];
+  player->m_MotTbl_46C[3] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x29];
+  player->m_MotTbl_46C[6] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x13];
+  player->m_MotTbl_46C[7] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x2B];
+  player->m_MotTbl_46C[8] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x12];
+  player->m_MotTbl_46C[9] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x2A];
+  player->m_MotTbl_46C[0xB] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x18];
+  player->m_MotTbl_46C[0xC] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x2C];
+  player->m_MotTbl_46C[0xD] = (uint32_t)pG->pWep_44 + pG->pWep_44[0xF];
+  player->m_MotTbl_46C[0xE] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x27];
+  player->m_MotTbl_46C[0xF] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x10];
+  player->m_MotTbl_46C[0x10] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x28];
+  player->m_MotTbl_46C[0x3D] = (uint32_t)pG->pOption_50 + pG->pOption_50[0x5D];
+  player->m_MotTbl_46C[0x3F] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x38];
+  player->m_MotTbl_46C[0x40] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x39];
+  player->m_MotTbl_46C[0x39] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x3A];
+  player->m_MotTbl_46C[0x3A] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x3B];
+  player->m_MotTbl_46C[0x41] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x3C];
+  player->m_MotTbl_46C[0x42] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x3D];
+  player->m_MotTbl_46C[0x5B] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x2E];
+  player->m_MotTbl_46C[0x57] = (uint32_t)pG->pWep_44 + pG->pWep_44[0x2F];
+  (*(void (__thiscall **)(void *))(*(uint32_t *)this + 0x40))(this);
 }
 
 //======================================================================
@@ -148,31 +152,31 @@ void __thiscall cObjHkSniperWep40::setMotion(void *this, cPlayer *a2)
 //======================================================================
 int cObjHkSniperWep40::setHand()
 {
-  uint8_t plCostume_4FC9; // cl
-  cPlayer *v1; // esi
-  uint32_t *pWep_44; // ecx
-  uint32_t v3; // edx
-  bool v4; // zf
+  uint8_t plCostume;
+  cPlayer *player;
+  uint32_t *pWep;
+  uint32_t v3;
+  bool flag;
 
-  plCostume_4FC9 = pG->plCostume_4FC9;
-  v1 = pPL;
-  if ( plCostume_4FC9 == 3 )
+  plCostume = pG->plCostume_4FC9;
+  player = pPL;
+  if ( plCostume == 3 )
   {
-    pWep_44 = pG->pWep_44;
-    v3 = pWep_44[0x3F];
+    pWep = pG->pWep_44;
+    v3 = pWep[0x3F];
   }
   else
   {
-    v4 = plCostume_4FC9 == 1;
-    pWep_44 = pG->pWep_44;
-    if ( v4 )
-      v3 = pWep_44[0x3E];
+    flag = plCostume == 1;
+    pWep = pG->pWep_44;
+    if ( flag )
+      v3 = pWep[0x3E];
     else
-      v3 = pWep_44[0xD];
+      v3 = pWep[0xD];
   }
-  cPlBody::initWepHand(pPL->Body_7E4, (uint32_t)pWep_44 + v3);
-  v1->setRightHand(v1, 1);
-  return ((int (__thiscall *)(cPlayer *, int))v1->setLeftHand)(v1, 2);
+  cPlBody::initWepHand(pPL->Body_7E4, (uint32_t)pWep + v3);
+  player->setRightHand(player, 1);
+  return ((int (__thiscall *)(cPlayer *, int))player->setLeftHand)(player, 2);
 }
 
 //======================================================================
@@ -192,9 +196,9 @@ void epilogPl_wep40()
 // 1.1.0 FO: 0x0050D170 | RVA: 0x0050DD70 | VA: 0x0090DD70 | code: same
 // called by: nobody found
 //======================================================================
-cObj *__cdecl noxref_50DD70(uint32_t a1)
+cObj *noxref_50DD70(uint32_t a1)
 {
-  cObj *Back; // esi
+  cObj *Back;
 
   Back = cManager_cObj_::createBack(&ObjMgr, 0x30);
   Back->__vftable[2].endEvent(Back, a1);
@@ -206,8 +210,9 @@ cObj *__cdecl noxref_50DD70(uint32_t a1)
 // FO: 0x0050BF30 | RVA: 0x0050CB30 | VA: 0x0090CB30 | address: VERIFIED
 // 1.1.0 FO: 0x0050D1A0 | RVA: 0x0050DDA0 | VA: 0x0090DDA0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cObjWep *__thiscall cObjHkSniperWep40::cObjHkSniperWep40_0(cObjWep *this)
+cObjWep *cObjHkSniperWep40::cObjHkSniperWep40_0(cObjWep *this)
 {
   cObjWep::cObjWep(this);
   this->__vftable = &cObjHkSniperWep40::`vftable';
@@ -219,10 +224,11 @@ cObjWep *__thiscall cObjHkSniperWep40::cObjHkSniperWep40_0(cObjWep *this)
 // FO: 0x0050BF50 | RVA: 0x0050CB50 | VA: 0x0090CB50 | address: VERIFIED
 // 1.1.0 FO: 0x0050D1C0 | RVA: 0x0050DDC0 | VA: 0x0090DDC0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cObjHkSniperWep40::cObjHkSniperWep40_dtor_0(cUnit_vtbl **this)
+void cObjHkSniperWep40::cObjHkSniperWep40_dtor_0(cUnit_vtbl **this)
 {
-  *(this + 1) = (cUnit_vtbl *)((unsigned int)*(this + 1) & 0xFFFFF9FE);
+  *(this + 1) = (cUnit_vtbl *)((uint32_t)*(this + 1) & 0xFFFFF9FE);
   *this = &cUnit::`vftable';
 }
 
@@ -231,10 +237,11 @@ void __thiscall cObjHkSniperWep40::cObjHkSniperWep40_dtor_0(cUnit_vtbl **this)
 // FO: 0x0050BF70 | RVA: 0x0050CB70 | VA: 0x0090CB70 | address: VERIFIED
 // 1.1.0 FO: 0x0050D1E0 | RVA: 0x0050DDE0 | VA: 0x0090DDE0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cUnit_vtbl **__thiscall cObjHkSniperWep40::cObjHkSniperWep40_dtor(cUnit_vtbl **this, int a2)
+cUnit_vtbl **cObjHkSniperWep40::cObjHkSniperWep40_dtor(cUnit_vtbl **this, int a2)
 {
-  *(this + 1) = (cUnit_vtbl *)((unsigned int)*(this + 1) & 0xFFFFF9FE);
+  *(this + 1) = (cUnit_vtbl *)((uint32_t)*(this + 1) & 0xFFFFF9FE);
   *this = &cUnit::`vftable';
   return this;
 }
@@ -245,9 +252,9 @@ cUnit_vtbl **__thiscall cObjHkSniperWep40::cObjHkSniperWep40_dtor(cUnit_vtbl **t
 // 1.1.0 FO: 0x0050D200 | RVA: 0x0050DE00 | VA: 0x0090DE00 | code: same
 // address taken by: prologPl_wep40
 //======================================================================
-void __cdecl Wep40_init(cPlayer *pEm)
+void Wep40_init(cPlayer *pEm)
 {
-  cObjWep *Back; // esi
+  cObjWep *Back;
 
   Back = (cObjWep *)cManager_cObj_::createBack(&ObjMgr, 0x30);
   Back->init(Back, pEm);
@@ -261,14 +268,15 @@ void __cdecl Wep40_init(cPlayer *pEm)
 // FO: 0x0050C000 | RVA: 0x0050CC00 | VA: 0x0090CC00 | address: VERIFIED
 // 1.1.0 FO: 0x0050D270 | RVA: 0x0050DE70 | VA: 0x0090DE70 | code: same
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-cObjWep *__stdcall cObjHkSniperWep40::cObjHkSniperWep40(cObjWep *a1)
+cObjWep *cObjHkSniperWep40::cObjHkSniperWep40(cObjWep *wepObj)
 {
-  if ( !a1 )
+  if ( !wepObj )
     return 0;
-  cObjWep::cObjWep(a1);
-  a1->__vftable = &cObjHkSniperWep40::`vftable';
-  return a1;
+  cObjWep::cObjWep(wepObj);
+  wepObj->__vftable = &cObjHkSniperWep40::`vftable';
+  return wepObj;
 }
 
 //======================================================================
@@ -277,7 +285,7 @@ cObjWep *__stdcall cObjHkSniperWep40::cObjHkSniperWep40(cObjWep *a1)
 // 1.1.0 FO: 0x0050D2A0 | RVA: 0x0050DEA0 | VA: 0x0090DEA0 | code: same
 // address taken by: prologPl_wep40
 //======================================================================
-void __cdecl ObjHkSniperWep40_init(cObj *pObj)
+void ObjHkSniperWep40_init(cObj *pObj)
 {
   if ( pObj )
   {

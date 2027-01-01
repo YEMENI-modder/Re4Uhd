@@ -13,8 +13,9 @@ float flt_858040; // weak | EXE VA 0x00C547C0 (1.1.0: 0x00C58040) VERIFIED
 // FO: 0x001FCC40 | RVA: 0x001FD840 | VA: 0x005FD840 | address: VERIFIED
 // 1.1.0 FO: 0x001FCD70 | RVA: 0x001FD970 | VA: 0x005FD970 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEsp4b *__thiscall cEsp4b::cEsp4b(cEsp4b *this)
+cEsp4b *cEsp4b::cEsp4b(cEsp4b *this)
 {
   cEsp::cEsp(this);
   this->__vftable = &cEsp4b::`vftable';
@@ -26,25 +27,26 @@ cEsp4b *__thiscall cEsp4b::cEsp4b(cEsp4b *this)
 // FO: 0x001FCC80 | RVA: 0x001FD880 | VA: 0x005FD880 | address: VERIFIED
 // 1.1.0 FO: 0x001FCDB0 | RVA: 0x001FD9B0 | VA: 0x005FD9B0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-BOOL __thiscall cEsp4b::SetFreeWork(cEsp4b *this, cEspSeqTbl *pSeq, uint32_t *pRand_seed)
+BOOL cEsp4b::SetFreeWork(cEsp4b *this, cEspSeqTbl *pSeq, uint32_t *pRand_seed)
 {
-  uint8_t v5; // al
-  int v6; // edi
-  int v7; // edx
-  cAnm *ppAnm; // [esp+4h] [ebp-4h] BYREF
+  uint8_t v5;
+  int rndRet;
+  int v7;
+  cAnm *ppAnm;
 
   if ( EspGetAnmAddr(this->m_Tex_id_16, &ppAnm) )
   {
     v5 = pSeq->Work8[0];
     if ( v5 == 0xFF )
     {
-      v6 = Rnd();
-      v7 = (v6 + Rnd()) % ppAnm->Frames_8;
+      rndRet = Rnd();
+      v7 = (rndRet + Rnd()) % ppAnm->Frames_8;
       this->m_Ptn_no_BC = v7;
       return 1;
     }
-    else if ( v5 >= (unsigned int)ppAnm->Frames_8 )
+    else if ( v5 >= (uint32_t)ppAnm->Frames_8 )
     {
       cLog::err_nullsubver(0, 0, "ESP4B : PtnNo[%d >= %d] over", v5, ppAnm->Frames_8);
       return 0;
@@ -68,18 +70,18 @@ BOOL __thiscall cEsp4b::SetFreeWork(cEsp4b *this, cEspSeqTbl *pSeq, uint32_t *pR
 // 1.1.0 FO: 0x001FCEA0 | RVA: 0x001FDAA0 | VA: 0x005FDAA0 | code: same
 // address taken by: EffSetId
 //======================================================================
-cEsp *__cdecl Esp4b_Create()
+cEsp *Esp4b_Create()
 {
-  cEsp *v0; // eax
-  cEsp *v1; // esi
+  cEsp *esp;
+  cEsp *esp2;
 
-  v0 = cEsp::operator_new();
-  v1 = v0;
-  if ( !v0 )
+  esp = cEsp::operator_new();
+  esp2 = esp;
+  if ( !esp )
     return 0;
-  cEsp::cEsp(v0);
-  v1->__vftable = &cEsp4b::`vftable';
-  return v1;
+  cEsp::cEsp(esp);
+  esp2->__vftable = &cEsp4b::`vftable';
+  return esp2;
 }
 
 //======================================================================
@@ -88,8 +90,9 @@ cEsp *__cdecl Esp4b_Create()
 // 1.1.0 FO: 0x001FCEE0 | RVA: 0x001FDAE0 | VA: 0x005FDAE0 | code: same
 // GameCube name: cEsp4b::~cEsp4b
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEsp4b *__thiscall cEsp4b::cEsp4b_dtor(cEsp4b *this, char a2)
+cEsp4b *cEsp4b::cEsp4b_dtor(cEsp4b *this, char a2)
 {
   cEsp::cEsp_dtor_0(this);
   if ( (a2 & 1) != 0 )
@@ -108,6 +111,4 @@ void dynInit_flt_858040_plusPi_6FD3F0()
 {
   flt_858040 = flt_802F0C + 3.141592741012573;
 }
-// 802F0C: using guessed type float flt_802F0C;
-// 858040: using guessed type float flt_858040;
 

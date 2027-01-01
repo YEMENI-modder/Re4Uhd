@@ -13,8 +13,9 @@ float flt_857FDC; // weak | EXE VA 0x00C5475C (1.1.0: 0x00C57FDC) VERIFIED
 // FO: 0x001F7740 | RVA: 0x001F8340 | VA: 0x005F8340 | address: VERIFIED
 // 1.1.0 FO: 0x001F7870 | RVA: 0x001F8470 | VA: 0x005F8470 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEsp17 *__thiscall cEsp17::cEsp17(cEsp17 *this)
+cEsp17 *cEsp17::cEsp17(cEsp17 *this)
 {
   cEsp::cEsp(this);
   this->__vftable = &cEsp17::`vftable';
@@ -26,22 +27,23 @@ cEsp17 *__thiscall cEsp17::cEsp17(cEsp17 *this)
 // FO: 0x001F7770 | RVA: 0x001F8370 | VA: 0x005F8370 | address: VERIFIED
 // 1.1.0 FO: 0x001F78A0 | RVA: 0x001F84A0 | VA: 0x005F84A0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEsp17::move(cEsp17 *this)
+void cEsp17::move(cEsp17 *this)
 {
-  ESP17_WK *p_m_Pos_34; // edi
-  float inv[3][4]; // [esp+8h] [ebp-34h] BYREF
+  ESP17_WK *p_m_Pos;
+  float inv[3][4];
 
-  p_m_Pos_34 = (ESP17_WK *)&this->m_Pos_34;
+  p_m_Pos = (ESP17_WK *)&this->m_Pos_34;
   this->m_Pos_34 = (Vec)this->m_Free;
   if ( cEsp::CommonMove(this) )
   {
     if ( cEsp::AnmMove(this) )
     {
-      this->m_Free = *p_m_Pos_34;
+      this->m_Free = *p_m_Pos;
       this->m_Pos_34.z = this->m_Pos_34.z * -1.0;
       PSMTXInverse(pG->Camera_74.v_mat_30, inv);
-      PSMTXMultVec(inv, &p_m_Pos_34->base_pos, &p_m_Pos_34->base_pos);
+      PSMTXMultVec(inv, &p_m_Pos->base_pos, &p_m_Pos->base_pos);
     }
     else
     {
@@ -55,8 +57,9 @@ void __thiscall cEsp17::move(cEsp17 *this)
 // FO: 0x001F7860 | RVA: 0x001F8460 | VA: 0x005F8460 | address: VERIFIED
 // 1.1.0 FO: 0x001F7990 | RVA: 0x001F8590 | VA: 0x005F8590 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-BOOL __thiscall cEsp17::SetFreeWork(cEsp17 *this, cEspSeqTbl *pSeq, uint32_t *pRand_seed)
+BOOL cEsp17::SetFreeWork(cEsp17 *this, cEspSeqTbl *pSeq, uint32_t *pRand_seed)
 {
   this->m_Free = (ESP17_WK)this->m_Pos_34;
   return 1;
@@ -68,18 +71,18 @@ BOOL __thiscall cEsp17::SetFreeWork(cEsp17 *this, cEspSeqTbl *pSeq, uint32_t *pR
 // 1.1.0 FO: 0x001F79C0 | RVA: 0x001F85C0 | VA: 0x005F85C0 | code: same
 // address taken by: EffSetId
 //======================================================================
-cEsp *__cdecl Esp17_Create()
+cEsp *Esp17_Create()
 {
-  cEsp *v0; // eax
-  cEsp *v1; // esi
+  cEsp *esp;
+  cEsp *esp2;
 
-  v0 = cEsp::operator_new();
-  v1 = v0;
-  if ( !v0 )
+  esp = cEsp::operator_new();
+  esp2 = esp;
+  if ( !esp )
     return 0;
-  cEsp::cEsp(v0);
-  v1->__vftable = &cEsp17::`vftable';
-  return v1;
+  cEsp::cEsp(esp);
+  esp2->__vftable = &cEsp17::`vftable';
+  return esp2;
 }
 
 //======================================================================
@@ -88,8 +91,9 @@ cEsp *__cdecl Esp17_Create()
 // 1.1.0 FO: 0x001F7A00 | RVA: 0x001F8600 | VA: 0x005F8600 | code: same
 // GameCube name: cEsp17::~cEsp17
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEsp17 *__thiscall cEsp17::cEsp17_dtor(cEsp17 *this, char a2)
+cEsp17 *cEsp17::cEsp17_dtor(cEsp17 *this, char a2)
 {
   cEsp::cEsp_dtor_0(this);
   if ( (a2 & 1) != 0 )
@@ -102,8 +106,9 @@ cEsp17 *__thiscall cEsp17::cEsp17_dtor(cEsp17 *this, char a2)
 // FO: 0x001F7900 | RVA: 0x001F8500 | VA: 0x005F8500 | address: VERIFIED
 // 1.1.0 FO: 0x001F7A30 | RVA: 0x001F8630 | VA: 0x005F8630 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-ESP17_WK *__thiscall cEsp17::GetpFreeWork(cEsp17 *this)
+ESP17_WK *cEsp17::GetpFreeWork(cEsp17 *this)
 {
   return &this->m_Free;
 }
@@ -119,6 +124,4 @@ void dynInit_flt_857FDC_plusPi_6FD1D0()
 {
   flt_857FDC = flt_802A4C + 3.141592741012573;
 }
-// 802A4C: using guessed type float flt_802A4C;
-// 857FDC: using guessed type float flt_857FDC;
 

@@ -13,8 +13,9 @@ float flt_857FB4; // weak | EXE VA 0x00C54734 (1.1.0: 0x00C57FB4) VERIFIED
 // FO: 0x001F2420 | RVA: 0x001F3020 | VA: 0x005F3020 | address: VERIFIED
 // 1.1.0 FO: 0x001F2550 | RVA: 0x001F3150 | VA: 0x005F3150 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEsp0d *__thiscall cEsp0d::cEsp0d(cEsp0d *this)
+cEsp0d *cEsp0d::cEsp0d(cEsp0d *this)
 {
   cEsp::cEsp(this);
   this->__vftable = &cEsp0d::`vftable';
@@ -26,13 +27,14 @@ cEsp0d *__thiscall cEsp0d::cEsp0d(cEsp0d *this)
 // FO: 0x001F2450 | RVA: 0x001F3050 | VA: 0x005F3050 | address: VERIFIED
 // 1.1.0 FO: 0x001F2580 | RVA: 0x001F3180 | VA: 0x005F3180 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEsp0d::move(cEsp0d *this)
+void cEsp0d::move(cEsp0d *this)
 {
-  double v2; // st7
-  float v3; // [esp+8h] [ebp-14h]
-  float scale; // [esp+8h] [ebp-14h]
-  Vec b; // [esp+Ch] [ebp-10h] BYREF
+  double v2;
+  float pSVECMagRet;
+  float scale;
+  Vec b;
 
   if ( cEsp::CommonMove(this) )
   {
@@ -41,9 +43,9 @@ void __thiscall cEsp0d::move(cEsp0d *this)
       if ( !this->m_Free.Type )
       {
         PSVECSubtract(&this->m_Pos_34, &this->m_Free.pParts->world_70, &b);
-        v3 = PSVECMag(&b);
-        v2 = v3;
-        if ( 0.0 == v3 )
+        pSVECMagRet = PSVECMag(&b);
+        v2 = pSVECMagRet;
+        if ( 0.0 == pSVECMagRet )
         {
           b.x = 0.0;
           b.y = 1.0;
@@ -58,7 +60,7 @@ void __thiscall cEsp0d::move(cEsp0d *this)
         else
         {
           PSVECNormalize(&b, &b);
-          v2 = v3;
+          v2 = pSVECMagRet;
         }
         if ( this->m_Free.Dist > v2 )
         {
@@ -82,10 +84,11 @@ void __thiscall cEsp0d::move(cEsp0d *this)
 // FO: 0x001F2610 | RVA: 0x001F3210 | VA: 0x005F3210 | address: VERIFIED
 // 1.1.0 FO: 0x001F2740 | RVA: 0x001F3340 | VA: 0x005F3340 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-BOOL __thiscall cEsp0d::SetFreeWork(cEsp0d *this, cEspSeqTbl *pSeq, uint32_t *pRand_seed)
+BOOL cEsp0d::SetFreeWork(cEsp0d *this, cEspSeqTbl *pSeq, uint32_t *pRand_seed)
 {
-  uint32_t Type; // esi
+  uint32_t Type;
 
   this->m_Free.Dist = (double)pSeq->Work8[0] * 100.0;
   this->m_Free.Pow = (double)pSeq->Work8[1] * 0.00004999999873689376;
@@ -107,18 +110,18 @@ BOOL __thiscall cEsp0d::SetFreeWork(cEsp0d *this, cEspSeqTbl *pSeq, uint32_t *pR
 // 1.1.0 FO: 0x001F2800 | RVA: 0x001F3400 | VA: 0x005F3400 | code: same
 // address taken by: EffSetId
 //======================================================================
-cEsp *__cdecl Esp0d_Create()
+cEsp *Esp0d_Create()
 {
-  cEsp *v0; // eax
-  cEsp *v1; // esi
+  cEsp *esp;
+  cEsp *esp2;
 
-  v0 = cEsp::operator_new();
-  v1 = v0;
-  if ( !v0 )
+  esp = cEsp::operator_new();
+  esp2 = esp;
+  if ( !esp )
     return 0;
-  cEsp::cEsp(v0);
-  v1->__vftable = &cEsp0d::`vftable';
-  return v1;
+  cEsp::cEsp(esp);
+  esp2->__vftable = &cEsp0d::`vftable';
+  return esp2;
 }
 
 //======================================================================
@@ -127,8 +130,9 @@ cEsp *__cdecl Esp0d_Create()
 // 1.1.0 FO: 0x001F2840 | RVA: 0x001F3440 | VA: 0x005F3440 | code: same
 // GameCube name: cEsp0d::~cEsp0d
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEsp0d *__thiscall cEsp0d::cEsp0d_dtor(cEsp0d *this, char a2)
+cEsp0d *cEsp0d::cEsp0d_dtor(cEsp0d *this, char a2)
 {
   cEsp::cEsp_dtor_0(this);
   if ( (a2 & 1) != 0 )
@@ -142,8 +146,9 @@ cEsp0d *__thiscall cEsp0d::cEsp0d_dtor(cEsp0d *this, char a2)
 // 1.1.0 FO: 0x001F2870 | RVA: 0x001F3470 | VA: 0x005F3470 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-float *__thiscall sub_1F3340(float *this)
+float *sub_1F3340(float *this)
 {
   *(this + 0x10) = 2.0;
   return this;
@@ -154,8 +159,9 @@ float *__thiscall sub_1F3340(float *this)
 // FO: 0x001F2750 | RVA: 0x001F3350 | VA: 0x005F3350 | address: VERIFIED
 // 1.1.0 FO: 0x001F2880 | RVA: 0x001F3480 | VA: 0x005F3480 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-ESP0D_WK *__thiscall cEsp0d::GetpFreeWork(cEsp0d *this)
+ESP0D_WK *cEsp0d::GetpFreeWork(cEsp0d *this)
 {
   return &this->m_Free;
 }
@@ -171,6 +177,4 @@ void dynInit_flt_857FB4_plusPi_6FD090()
 {
   flt_857FB4 = flt_802778 + 3.141592741012573;
 }
-// 802778: using guessed type float flt_802778;
-// 857FB4: using guessed type float flt_857FB4;
 

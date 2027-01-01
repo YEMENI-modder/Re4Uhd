@@ -16,7 +16,7 @@ def headers():
     if not cc:
         return "skipped, no g++ or clang++"
     inc = os.path.join(re4db.ROOT, "include")
-    src = '#include "structs.h"\n#include "bio4_enums.h"\n'
+    src = '#include "structs.h"\n#include "bio4_enums.h"\n#include "bio4_ids.h"\n'
     have = {f[:-2] for f in os.listdir(os.path.join(inc, "structs"))}
     for r in re4db.load("structs"):
         if r["struct"] in have:
@@ -26,6 +26,12 @@ def headers():
         open(f, "w").write(src)
         p = subprocess.run([cc, "-m32", "-std=c++17", "-fsyntax-only", "-ffreestanding", "-Wno-invalid-offsetof", "-I", inc, f],
                            capture_output=True, text=True)
+        if p.returncode == 0:
+            clean = os.path.join(re4db.ROOT, "clean")
+            for n in sorted(x for x in os.listdir(clean) if x.endswith(".cpp")) if os.path.isdir(clean) else []:
+                p = subprocess.run([cc, "-m32", "-std=c++17", "-fsyntax-only", "-ffreestanding", os.path.join(clean, n)], capture_output=True, text=True)
+                if p.returncode:
+                    break
     return None if p.returncode == 0 else p.stderr[:1500]
 
 

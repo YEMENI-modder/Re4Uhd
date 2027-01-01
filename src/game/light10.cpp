@@ -10,11 +10,11 @@
 // 1.1.0 FO: 0x002511F0 | RVA: 0x00251DF0 | VA: 0x00651DF0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl Light10_Move(cLight *pLi)
+void Light10_Move(cLight *pLi)
 {
-  u8 r; // al
-  float pLia; // [esp+Ch] [ebp+8h]
-  float pLib; // [esp+Ch] [ebp+8h]
+  u8 r;
+  float pLia;
+  float pLib;
 
   r = pLi->MoveFree_78.Lit01.Col.r;
   if ( r )
@@ -40,10 +40,10 @@ void __cdecl Light10_Move(cLight *pLi)
 // 1.1.0 FO: 0x00251280 | RVA: 0x00251E80 | VA: 0x00651E80 | code: same
 // called by: NowLoadingTrans
 //======================================================================
-unsigned int __cdecl Fade_GetState(int fadeIndex)
+uint32_t Fade_GetState(int fadeIndex)
 {
-  unsigned int result; // eax
-  FADE_BE_FLAG be_flg_18; // dx
+  uint32_t result;
+  FADE_BE_FLAG be_flg;
 
   result = 0;
   if ( fadeIndex == 4 )
@@ -107,13 +107,13 @@ unsigned int __cdecl Fade_GetState(int fadeIndex)
   }
   else
   {
-    be_flg_18 = Fade[fadeIndex].be_flg_18;
-    if ( (be_flg_18 & 1) != 0 )
+    be_flg = Fade[fadeIndex].be_flg_18;
+    if ( (be_flg & 1) != 0 )
     {
       LOBYTE(result) = HIBYTE(Fade[fadeIndex].e_col_4) != 0;
       ++result;
     }
-    else if ( (be_flg_18 & 2) != 0 && HIBYTE(Fade[fadeIndex].e_col_4) == 0xFF )
+    else if ( (be_flg & 2) != 0 && HIBYTE(Fade[fadeIndex].e_col_4) == 0xFF )
     {
       return 3;
     }
@@ -126,8 +126,9 @@ unsigned int __cdecl Fade_GetState(int fadeIndex)
 // FO: 0x00251300 | RVA: 0x00251F00 | VA: 0x00651F00 | address: VERIFIED
 // 1.1.0 FO: 0x00251430 | RVA: 0x00252030 | VA: 0x00652030 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-char __thiscall get_bool_this_0C_252030(_BYTE *this)
+char get_bool_this_0C_252030(uint8_t *this)
 {
   return *(this + 0xC);
 }
@@ -138,8 +139,9 @@ char __thiscall get_bool_this_0C_252030(_BYTE *this)
 // 1.1.0 FO: 0x00251440 | RVA: 0x00252040 | VA: 0x00652040 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-char __thiscall field_set_0xC_251F10(_BYTE *this, char a2)
+char field_set_0xC_251F10(uint8_t *this, char a2)
 {
   *(this + 0xC) = a2;
   return a2;
@@ -152,7 +154,7 @@ char __thiscall field_set_0xC_251F10(_BYTE *this, char a2)
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-void __cdecl allocator_deallocate_251F20(void *Block)
+void allocator_deallocate_251F20(void *Block)
 {
   free(Block);
 }
@@ -163,8 +165,9 @@ void __cdecl allocator_deallocate_251F20(void *Block)
 // 1.1.0 FO: 0x00251460 | RVA: 0x00252060 | VA: 0x00652060 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void **__thiscall call_free_pBlock_251F30(void **Block, char a2)
+void **call_free_pBlock_251F30(void **Block, char a2)
 {
   free_pBlock(Block);
   if ( (a2 & 1) != 0 )
@@ -179,7 +182,7 @@ void **__thiscall call_free_pBlock_251F30(void **Block, char a2)
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-void __cdecl allocator_deallocate_251F60(void *Block)
+void allocator_deallocate_251F60(void *Block)
 {
   free(Block);
 }
@@ -193,12 +196,11 @@ void __cdecl allocator_deallocate_251F60(void *Block)
 //======================================================================
 double getTimeSeconds_251F70()
 {
-  LARGE_INTEGER PerformanceCount; // [esp+0h] [ebp-8h] BYREF
+  LARGE_INTEGER PerformanceCount;
 
   QueryPerformanceCounter(&PerformanceCount);
   return (double)PerformanceCount.QuadPart / gFrequencyTick;
 }
-// 862FC8: using guessed type double gFrequencyTick;
 
 //======================================================================
 // get_dbl_806F30_251FA0
@@ -211,7 +213,6 @@ double get_dbl_806F30_251FA0()
 {
   return dbl_806F30;
 }
-// 806F30: using guessed type double dbl_806F30;
 
 //======================================================================
 // StartErrorHandling
@@ -224,8 +225,6 @@ void StartErrorHandling()
   g_IsStartErrorHandling = 1;
   sKeepRunning = 0;
 }
-// 806F38: using guessed type char sKeepRunning;
-// 863A60: using guessed type int g_IsStartErrorHandling;
 
 //======================================================================
 // IsStartErrorHandling
@@ -237,7 +236,6 @@ int IsStartErrorHandling()
 {
   return g_IsStartErrorHandling;
 }
-// 863A60: using guessed type int g_IsStartErrorHandling;
 
 //======================================================================
 // setGameWaitPlay
@@ -249,7 +247,6 @@ void setGameWaitPlay()
 {
   bGameWaitPlay = 1;
 }
-// 863A64: using guessed type char bGameWaitPlay;
 
 //======================================================================
 // PowerCallback
@@ -262,7 +259,6 @@ void PowerCallback()
 {
   reset_check_2133 = 1;
 }
-// 863A65: using guessed type char reset_check_2133;
 
 //======================================================================
 // SetResetCallback
@@ -270,12 +266,11 @@ void PowerCallback()
 // 1.1.0 FO: 0x00251540 | RVA: 0x00252140 | VA: 0x00652140 | code: same
 // called by: cDvd::ErrCheck, titleWait
 //======================================================================
-int __cdecl SetResetCallback(int a1)
+int SetResetCallback(int a1)
 {
   bGameWaitPlay = 0;
-  return nullf_573F50(a1 != 0 ? (unsigned int)setGameWaitPlay : 0);
+  return nullf_573F50(a1 != 0 ? (uint32_t)setGameWaitPlay : 0);
 }
-// 863A64: using guessed type char bGameWaitPlay;
 
 //======================================================================
 // SetPowerCallback
@@ -288,5 +283,4 @@ int SetPowerCallback()
   reset_check_2133 = 0;
   return FALSE_573F40_xref();
 }
-// 863A65: using guessed type char reset_check_2133;
 

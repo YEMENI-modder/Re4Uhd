@@ -18,18 +18,18 @@ R519_WORK_mb *g_R519_work; // EXE VA 0x00C7865C (1.1.0: 0x00C7BEDC) LIKELY
 //======================================================================
 int r519_setTexRender()
 {
-  R519_WORK_mb *v0; // eax
-  cObjScr *ObjPtr; // esi
-  int result; // eax
+  R519_WORK_mb *r519Work;
+  cObjScr *ObjPtr;
+  int result;
 
   if ( GetTexRenderMgr(&g_R519_work->TexRenderMgr_0) )
   {
-    v0 = g_R519_work;
-    *(_WORD *)&stru_87BEB4.num_0 = 1;
+    r519Work = g_R519_work;
+    *(uint16_t *)&stru_87BEB4.num_0 = 1;
     byte_87BEB8 = 0xF7;
     byte_87BEB9 = g_R519_work->TexRenderMgr_0->m_Tex_no_28;
     g_R519_work->TexRenderMgr_0->m_Rep_type_34 = 1;
-    EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 0, (ESP_CORE_FLG)(v0->TexRenderMgr_0->m_Core_flg_2A | 1), 0, 0, 0);
+    EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 0, (ESP_CORE_FLG)(r519Work->TexRenderMgr_0->m_Core_flg_2A | 1), 0, 0, 0);
   }
   else
   {
@@ -42,8 +42,6 @@ int r519_setTexRender()
   ObjPtr->pModelInfo_15C->color_8C.a = 0xF0;
   return result;
 }
-// 87BEB8: using guessed type char byte_87BEB8;
-// 87BEB9: using guessed type char byte_87BEB9;
 
 //======================================================================
 // R519_break_heri_set
@@ -53,8 +51,8 @@ int r519_setTexRender()
 //======================================================================
 void R519_break_heri_set()
 {
-  cObj *v0; // esi
-  cModel_vtbl *v1; // eax
+  cObj *obj;
+  cModel_vtbl *v1;
   void (__thiscall *setNoSuspend)(cModel *__hidden, BOOL); // edx
   Vec pos; // [esp+4h] [ebp-1Ch] BYREF
   Vec ang; // [esp+10h] [ebp-10h] BYREF
@@ -65,20 +63,20 @@ void R519_break_heri_set()
   ang.x = 0.0;
   ang.y = 0.0;
   ang.z = 0.0;
-  v0 = SetObjSmd(
+  obj = SetObjSmd(
          (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x1F],
          (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x20],
          &pos,
          &ang,
          0x10u,
          1);
-  v0->LightInfo_164.EnableMask_50 |= 2u;
-  cModel::motionSet(v0, (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x21]), 0xAu, 0, (MOTION_FLAGS_mb)1u, 0);
-  v1 = v0->__vftable;
-  v0->Motion_1D8.Seq_speed_C0 = 0.0;
+  obj->LightInfo_164.EnableMask_50 |= 2u;
+  cModel::motionSet(obj, (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x21]), 0xAu, 0, (MOTION_FLAGS_mb)1u, 0);
+  v1 = obj->__vftable;
+  obj->Motion_1D8.Seq_speed_C0 = 0.0;
   setNoSuspend = v1->setNoSuspend;
-  v0->be_flag_4 |= 0x1000u;
-  setNoSuspend(v0, 1);
+  obj->be_flag_4 |= 0x1000u;
+  setNoSuspend(obj, 1);
   EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 1u, ESP_CORE_FLAG_NO_SUSPEND, 0, 0, 0);
   EspGenSetMoveLoop(0xC8u);
 }
@@ -92,7 +90,7 @@ void R519_break_heri_set()
 //======================================================================
 void R519_spawnEnemies_3C5F10()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x80000000;
@@ -110,7 +108,7 @@ void R519_spawnEnemies_3C5F10()
 // 1.1.0 FO: 0x003C64B0 | RVA: 0x003C70B0 | VA: 0x007C70B0 | code: same
 // address taken by: prologSt5
 //======================================================================
-void __cdecl R519Init()
+void R519Init()
 {
   pG->Flags_DEBUG_1_64 |= DBG_WARN_LEVEL_LOW;
   g_R519_work = (R519_WORK_mb *)mem_calloc(4u, 0, 0, 1, 0xDu);

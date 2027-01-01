@@ -41,7 +41,7 @@ _WIN32_FIND_DATAA stru_E21BB0; // idb | EXE VA 0x0121E330 (1.1.0: 0x01221BB0) VE
 // name: UNKNOWN
 // called by: nobody found
 //======================================================================
-void __cdecl sub_5596C0(char *msg)
+void sub_5596C0(char *msg)
 {
   OSReport(msg);
   OSReport("\n");
@@ -56,13 +56,13 @@ void __cdecl sub_5596C0(char *msg)
 //======================================================================
 void *CheckThreadsStatus_helper_5596F0()
 {
-  int *v0; // esi
-  void *result; // eax
+  int *v0;
+  void *result;
 
   v0 = dword_DD1B74;
   do
   {
-    v0[0xFFFFFFBF] = 0;
+    v0[-65] = 0;
     *v0 = 0xFFFFFFFF;
     result = memset(v0 + 0xFFFFFFC0, 0, 0xFFu);
     v0 += 0x42;
@@ -70,8 +70,6 @@ void *CheckThreadsStatus_helper_5596F0()
   while ( (int)v0 < (int)dword_E13B74 );
   return result;
 }
-// DD1B74: using guessed type int dword_DD1B74[22440];
-// E13B74: using guessed type _DWORD dword_E13B74[175];
 
 //======================================================================
 // sub_559750
@@ -80,14 +78,14 @@ void *CheckThreadsStatus_helper_5596F0()
 // name: UNKNOWN
 // called by: DVDConvertPathToEntrynum, noxref_55AAC0
 //======================================================================
-unsigned int sub_559750()
+uint32_t sub_559750()
 {
-  unsigned int v0; // ecx
-  unsigned int v1; // edi
-  unsigned int result; // eax
-  int *v3; // edx
-  int v4; // edx
-  unsigned int *v5; // eax
+  uint32_t v0;
+  uint32_t v1;
+  uint32_t result;
+  int *v3;
+  int v4;
+  uint32_t *v5;
 
   v0 = 0xFFFFFFFF;
   v1 = 0xFFFFFFFF;
@@ -100,12 +98,12 @@ unsigned int sub_559750()
     if ( (int)v3 >= (int)dword_E13A70 )
     {
       v4 = 0x156;
-      v5 = (unsigned int *)&unk_DE7B1C;
+      v5 = (uint32_t *)&unk_DE7B1C;
       do
       {
-        if ( v5[0xFFFFFFBE] < v0 || v0 == 0xFFFFFFFF )
+        if ( v5[-66] < v0 || v0 == 0xFFFFFFFF )
         {
-          v0 = v5[0xFFFFFFBE];
+          v0 = v5[-66];
           v1 = v4 - 2;
         }
         if ( *v5 < v0 || v0 == 0xFFFFFFFF )
@@ -142,8 +140,6 @@ unsigned int sub_559750()
   }
   return result;
 }
-// DD1A70: using guessed type int dword_DD1A70[];
-// E13A70: using guessed type int dword_E13A70[];
 
 //======================================================================
 // noxref_55AAC0
@@ -151,10 +147,10 @@ unsigned int sub_559750()
 // 1.1.0 FO: 0x00559EC0 | RVA: 0x0055AAC0 | VA: 0x0095AAC0 | code: same
 // called by: nobody found
 //======================================================================
-unsigned int __cdecl noxref_55AAC0(char *Source)
+uint32_t noxref_55AAC0(char *Source)
 {
-  unsigned int v1; // edi
-  int v2; // ecx
+  uint32_t v1;
+  int v2;
 
   ++dword_E14470;
   v1 = sub_559750();
@@ -165,9 +161,6 @@ unsigned int __cdecl noxref_55AAC0(char *Source)
   dword_DD1B74[0x42 * v1] = v2;
   return v1;
 }
-// DD1A70: using guessed type int dword_DD1A70[];
-// DD1B74: using guessed type int dword_DD1B74[22440];
-// E14470: using guessed type int dword_E14470;
 
 //======================================================================
 // InitArrayStructure
@@ -176,9 +169,9 @@ unsigned int __cdecl noxref_55AAC0(char *Source)
 // name: LIKELY (was unnamed in the original listing)
 // called by: systemRestartInit
 //======================================================================
-_DWORD *InitArrayStructure()
+uint32_t *InitArrayStructure()
 {
-  _DWORD *result; // eax
+  uint32_t *result;
 
   dword_E14470 = 0;
   result = &unk_DE7A14;
@@ -190,8 +183,6 @@ _DWORD *InitArrayStructure()
   while ( (int)result < (int)dword_E13B74 );
   return result;
 }
-// E13B74: using guessed type _DWORD dword_E13B74[175];
-// E14470: using guessed type int dword_E14470;
 
 //======================================================================
 // DVDConvertPathToEntrynum
@@ -199,25 +190,25 @@ _DWORD *InitArrayStructure()
 // 1.1.0 FO: 0x00559F80 | RVA: 0x0055AB80 | VA: 0x0095AB80 | code: same
 // called by: cDvd::FileExistCheck, cDvd::FileTblExistCheck, cDvd::Init, cDvdQueue::Initialize
 //======================================================================
-unsigned int __cdecl DVDConvertPathToEntrynum(const char *Src)
+uint32_t DVDConvertPathToEntrynum(const char *Src)
 {
-  signed int v1; // eax
-  char *v2; // eax
-  const char *v3; // esi
-  char *v4; // esi
-  unsigned int v5; // edi
-  char *Context; // [esp+Ch] [ebp-208h] BYREF
-  char String[256]; // [esp+10h] [ebp-204h] BYREF
-  char Buffer[256]; // [esp+110h] [ebp-104h] BYREF
+  int v1;
+  char *strtokSRet;
+  const char *v3;
+  char *strtokSRet2;
+  uint32_t v5;
+  char *Context;
+  char String[256];
+  char Buffer[256];
 
   v1 = strlen(Src) + 1;
   if ( v1 > 0 )
     memcpy(String, Src, v1);
-  v2 = strtok_s(String, "/\\", &Context);
-  v3 = v2;
-  if ( v2 )
+  strtokSRet = strtok_s(String, "/\\", &Context);
+  v3 = strtokSRet;
+  if ( strtokSRet )
   {
-    if ( strchr(v2, 0x2E) )
+    if ( strchr(strtokSRet, 0x2E) )
     {
       memset(Buffer, 0, 0xFFu);
       sprintf(Buffer, "%s\\%s", "BIO4", v3);
@@ -237,18 +228,18 @@ unsigned int __cdecl DVDConvertPathToEntrynum(const char *Src)
         strncat(Buffer, v3, strlen(v3) + 1);
         strncat(Buffer, "\\", 2u);
       }
-      v4 = strtok_s(0, "/\\", &Context);
-      if ( v4 )
+      strtokSRet2 = strtok_s(0, "/\\", &Context);
+      if ( strtokSRet2 )
       {
-        while ( !strchr(v4, 0x2E) )
+        while ( !strchr(strtokSRet2, 0x2E) )
         {
-          strncat(Buffer, v4, strlen(v4));
+          strncat(Buffer, strtokSRet2, strlen(strtokSRet2));
           strncat(Buffer, "\\", 2u);
-          v4 = strtok_s(0, "/\\", &Context);
-          if ( !v4 )
+          strtokSRet2 = strtok_s(0, "/\\", &Context);
+          if ( !strtokSRet2 )
             goto LABEL_14;
         }
-        strncat(Buffer, v4, strlen(v4));
+        strncat(Buffer, strtokSRet2, strlen(strtokSRet2));
       }
     }
   }
@@ -261,9 +252,6 @@ LABEL_14:
   dword_DD1A70[0x42 * v5] = 1;
   return v5;
 }
-// DD1A70: using guessed type int dword_DD1A70[];
-// DD1B74: using guessed type int dword_DD1B74[22440];
-// E14470: using guessed type int dword_E14470;
 
 //======================================================================
 // DVDClose
@@ -271,7 +259,7 @@ LABEL_14:
 // 1.1.0 FO: 0x0055A290 | RVA: 0x0055AE90 | VA: 0x0095AE90 | code: same
 // called by: D3DTextureLoadFromPath_mb, GXImagePack_loadTextures_550A20, LoadTextureFromFile, PTC_LoadImageVer3, SndFileToLoad_LoadSoundBank, SndFileToLoad_LoadWaveBank, Sound_LoadSoundBank, Sound_System_580100 (+7 more)
 //======================================================================
-BOOL __cdecl DVDClose(DVDFileInfo *fileInfo)
+BOOL DVDClose(DVDFileInfo *fileInfo)
 {
   return File_Handle_Close_Manager(fileInfo->cb_0.addr);
 }
@@ -294,9 +282,9 @@ int DVDChangeDiskAsync()
 // name: LIKELY (was unnamed in the original listing)
 // called by: cDvd::FindFirst, cDvd::FindNext
 //======================================================================
-BOOL __cdecl CloseFindHandle(int a1)
+BOOL CloseFindHandle(int a1)
 {
-  BOOL Close; // esi
+  BOOL Close;
 
   OSGetLastThread();
   Close = FindClose(*(HANDLE *)(a1 + 0x10));
@@ -310,7 +298,7 @@ BOOL __cdecl CloseFindHandle(int a1)
 // 1.1.0 FO: 0x0055A2F0 | RVA: 0x0055AEF0 | VA: 0x0095AEF0 | code: same
 // called by: cDvd::DiscChange
 //======================================================================
-_BYTE *__cdecl DVDGenerateDiskID(_BYTE *a1, _BYTE *a2, _BYTE *a3, char a4, char a5)
+uint8_t *DVDGenerateDiskID(uint8_t *a1, uint8_t *a2, uint8_t *a3, char a4, char a5)
 {
   a1[4] = *a3;
   a1[5] = a3[1];
@@ -330,9 +318,9 @@ _BYTE *__cdecl DVDGenerateDiskID(_BYTE *a1, _BYTE *a2, _BYTE *a3, char a4, char 
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl field_get_0x20_559CE0(int a1)
+int field_get_0x20_559CE0(int a1)
 {
-  return *(_DWORD *)(a1 + 0x20);
+  return *(uint32_t *)(a1 + 0x20);
 }
 
 //======================================================================
@@ -340,17 +328,18 @@ int __cdecl field_get_0x20_559CE0(int a1)
 // FO: 0x005590F0 | RVA: 0x00559CF0 | VA: 0x00959CF0 | address: VERIFIED
 // 1.1.0 FO: 0x0055A360 | RVA: 0x0055AF60 | VA: 0x0095AF60 | code: same
 // called by: D3DTextureLoadFromPath_mb, FileLoadThreadStart, LoadTextureFromFile, LoadXACTAudioFiles, PTC_LoadImageVer3, Sound_System_580100, XAudio2_InitXACT, _GXLoadImage (+2 more)
+// does: Opens a game file and reads its size.
 //======================================================================
-int __cdecl LFS_OpenFile(const char *a1, DVDFileInfo *a2)
+int LFS_OpenFile(const char *a1, DVDFileInfo *dVDFileInfo)
 {
-  uint32_t FileSize_maybe; // eax
+  uint32_t FileSize_maybe;
 
-  a2->cb_0.addr = (void *)rdOpenFile(a1, 0x80000000, 1u, 0, 3u, 1u, 0);
+  dVDFileInfo->cb_0.addr = (void *)rdOpenFile(a1, 0x80000000, 1u, 0, 3u, 1u, 0);
   if ( GetLastError() )
     return 0;
-  FileSize_maybe = rdGetFileSize_maybe(a2->cb_0.addr, 0);
-  a2->cb_0.length = FileSize_maybe;
-  a2->length_34 = FileSize_maybe;
+  FileSize_maybe = rdGetFileSize_maybe(dVDFileInfo->cb_0.addr, 0);
+  dVDFileInfo->cb_0.length = FileSize_maybe;
+  dVDFileInfo->length_34 = FileSize_maybe;
   return 1;
 }
 
@@ -360,19 +349,19 @@ int __cdecl LFS_OpenFile(const char *a1, DVDFileInfo *a2)
 // 1.1.0 FO: 0x0055A3D0 | RVA: 0x0055AFD0 | VA: 0x0095AFD0 | code: same
 // called by: cDvd::FindFirst
 //======================================================================
-int __cdecl FirstFindFile(LPCSTR lpFileName, OSFindFile *a2)
+int FirstFindFile(LPCSTR lpFileName, OSFindFile *oSFindFile)
 {
   GetThreadListEnd();
-  a2->hFile_10 = FindFirstFileA(lpFileName, &FindFileData);
+  oSFindFile->hFile_10 = FindFirstFileA(lpFileName, &FindFileData);
   ResumeAllThreads();
-  if ( a2->hFile_10 == (HANDLE)0xFFFFFFFF )
+  if ( oSFindFile->hFile_10 == (HANDLE)0xFFFFFFFF )
   {
-    a2->FileName_C = 0;
+    oSFindFile->FileName_C = 0;
     return 0;
   }
   else
   {
-    a2->FileName_C = FindFileData.cFileName;
+    oSFindFile->FileName_C = FindFileData.cFileName;
     return 1;
   }
 }
@@ -383,22 +372,22 @@ int __cdecl FirstFindFile(LPCSTR lpFileName, OSFindFile *a2)
 // 1.1.0 FO: 0x0055A430 | RVA: 0x0055B030 | VA: 0x0095B030 | code: same
 // called by: cDvd::FindFirst, cDvd::FindNext
 //======================================================================
-int __cdecl NextFindFile(OSFindFile *a1, int a2)
+int NextFindFile(OSFindFile *oSFindFile, int a2)
 {
-  BOOL NextFileA; // edi
+  BOOL NextFileA;
 
   GetThreadListEnd();
-  NextFileA = FindNextFileA(a1->hFile_10, &stru_E21BB0);
+  NextFileA = FindNextFileA(oSFindFile->hFile_10, &stru_E21BB0);
   ResumeAllThreads();
   if ( NextFileA )
   {
-    *(_DWORD *)(a2 + 4) = stru_E21BB0.dwFileAttributes == 0x10;
-    a1->FileName_C = stru_E21BB0.cFileName;
+    *(uint32_t *)(a2 + 4) = stru_E21BB0.dwFileAttributes == 0x10;
+    oSFindFile->FileName_C = stru_E21BB0.cFileName;
     return 1;
   }
   else
   {
-    a1->FileName_C = 0;
+    oSFindFile->FileName_C = 0;
     return 0;
   }
 }
@@ -409,15 +398,15 @@ int __cdecl NextFindFile(OSFindFile *a1, int a2)
 // 1.1.0 FO: 0x0055A4A0 | RVA: 0x0055B0A0 | VA: 0x0095B0A0 | code: same
 // address taken by: DVDReadAsyncPrio
 //======================================================================
-void __cdecl __noreturn DVDReadAsyncPrio_Thread(DWORD NumberOfBytesRead)
+void DVDReadAsyncPrio_Thread(DWORD NumberOfBytesRead)
 {
-  DWORD v1; // esi
-  int v2; // edi
-  LONG v3; // eax
-  DWORD LastError; // eax
-  DWORD v5; // eax
-  int v6; // eax
-  void *lpBuffer; // [esp+Ch] [ebp-4h]
+  DWORD v1;
+  int v2;
+  LONG lDistanceToMove;
+  DWORD LastError;
+  DWORD lastError;
+  int v6;
+  void *lpBuffer;
 
   v1 = 0xC * NumberOfBytesRead;
   v2 = dword_E13A70[0xC * NumberOfBytesRead];
@@ -427,10 +416,10 @@ void __cdecl __noreturn DVDReadAsyncPrio_Thread(DWORD NumberOfBytesRead)
     while ( 1 )
     {
       SetLastError(0);
-      v3 = dword_E13A8C[v1];
-      if ( !v3 )
+      lDistanceToMove = dword_E13A8C[v1];
+      if ( !lDistanceToMove )
         break;
-      rdSetFilePointer(*(HANDLE *)(v2 + 0x18), v3, 0, 0);
+      rdSetFilePointer(*(HANDLE *)(v2 + 0x18), lDistanceToMove, 0, 0);
       LastError = GetLastError();
       if ( !LastError )
         break;
@@ -438,10 +427,10 @@ void __cdecl __noreturn DVDReadAsyncPrio_Thread(DWORD NumberOfBytesRead)
     }
     if ( rdReadFile(*(HANDLE *)(v2 + 0x18), lpBuffer, dword_E13A78[v1], &NumberOfBytesRead, 0) )
       break;
-    v5 = GetLastError();
-    if ( v5 == 0x26 )
+    lastError = GetLastError();
+    if ( lastError == 0x26 )
       break;
-    OSReport("ReadFile ???[%d]...???????\n", v5);
+    OSReport("ReadFile ???[%d]...???????\n", lastError);
   }
   v6 = NumberOfBytesRead;
   if ( !NumberOfBytesRead )
@@ -451,24 +440,15 @@ void __cdecl __noreturn DVDReadAsyncPrio_Thread(DWORD NumberOfBytesRead)
   }
   dword_E13A88[v1] = v6;
   dword_E13A8C[v1] = v6;
-  *(_DWORD *)(v2 + 0x20) = v6;
+  *(uint32_t *)(v2 + 0x20) = v6;
   if ( dword_E13A9C[v1] == 1 )
     dword_E13A8C[v1] = 0xFFFFFFFD;
-  ((void (__cdecl *)(unsigned int, int))dword_E13A80[v1])((dword_E13A8C[v1] + 0x1F) & 0xFFFFFFE0, v2);
+  ((void (__cdecl *)(uint32_t, int))dword_E13A80[v1])((dword_E13A8C[v1] + 0x1F) & 0xFFFFFFE0, v2);
   if ( dword_E13A9C[v1] == 1 && dword_E13A8C[v1] != 0xFFFFFFFD )
     dword_E13A98[v1] = 1;
   ++dword_E14474;
   ExitThread(0);
 }
-// E13A70: using guessed type int dword_E13A70[];
-// E13A74: using guessed type int dword_E13A74[];
-// E13A78: using guessed type int dword_E13A78[];
-// E13A80: using guessed type int dword_E13A80[];
-// E13A88: using guessed type int dword_E13A88[];
-// E13A8C: using guessed type int dword_E13A8C[];
-// E13A98: using guessed type int dword_E13A98[];
-// E13A9C: using guessed type int dword_E13A9C[];
-// E14474: using guessed type int dword_E14474;
 
 //======================================================================
 // FindAvailableThreadSlot
@@ -477,12 +457,12 @@ void __cdecl __noreturn DVDReadAsyncPrio_Thread(DWORD NumberOfBytesRead)
 // name: LIKELY (was unnamed in the original listing)
 // called by: DVDReadAsyncPrio
 //======================================================================
-unsigned int FindAvailableThreadSlot()
+uint32_t FindAvailableThreadSlot()
 {
-  unsigned int i; // esi
-  void *v1; // eax
-  unsigned int result; // eax
-  DWORD ExitCode[20]; // [esp+5Ch] [ebp-54h] BYREF
+  uint32_t i;
+  void *v1;
+  uint32_t result;
+  DWORD ExitCode[20];
 
   for ( i = 0; i < 0x14; ++i )
   {
@@ -501,7 +481,6 @@ unsigned int FindAvailableThreadSlot()
   }
   return result;
 }
-// E143D0: using guessed type int dword_E143D0[20];
 
 //======================================================================
 // DVDReadAsyncPrio
@@ -509,7 +488,7 @@ unsigned int FindAvailableThreadSlot()
 // 1.1.0 FO: 0x0055A6A0 | RVA: 0x0055B2A0 | VA: 0x0095B2A0 | code: same
 // called by: _GXLoadImagePack_0_Impl, cDvdQueue::fileReadAsync
 //======================================================================
-BOOL __cdecl DVDReadAsyncPrio(
+BOOL DVDReadAsyncPrio(
         DVDFileInfo *fileInfo,
         void *addr,
         int length,
@@ -542,18 +521,18 @@ BOOL __cdecl DVDReadAsyncPrio(
       break;
   }
   AvailableThreadSlot = (void (__cdecl *)(int, DVDFileInfo *))FindAvailableThreadSlot();
-  v7 = 0xC * (_DWORD)AvailableThreadSlot;
+  v7 = 0xC * (uint32_t)AvailableThreadSlot;
   dword_E13A78[v7] = length;
   dword_E13A80[v7] = (int)callback;
   dword_E13A7C[v7] = offset;
   dword_E13A74[v7] = (int)addr;
-  qmemcpy((char *)&unk_E13E80 + 0x44 * (_DWORD)AvailableThreadSlot, fileInfo, 0x44u);
-  dword_E13A70[v7] = (int)&unk_E13E80 + 0x44 * (_DWORD)AvailableThreadSlot;
+  qmemcpy((char *)&unk_E13E80 + 0x44 * (uint32_t)AvailableThreadSlot, fileInfo, 0x44u);
+  dword_E13A70[v7] = (int)&unk_E13E80 + 0x44 * (uint32_t)AvailableThreadSlot;
   dword_E13A8C[v7] = offset;
   dword_E13A90[v7] = 0;
   dword_E13A98[v7] = 0;
   dword_E13A9C[v7] = 0;
-  dword_E13E30[(_DWORD)AvailableThreadSlot] = (int)fileInfo;
+  dword_E13E30[(uint32_t)AvailableThreadSlot] = (int)fileInfo;
   fileInfo->callback_38 = AvailableThreadSlot;
   Thread = CreateThread(
              0,
@@ -561,35 +540,24 @@ BOOL __cdecl DVDReadAsyncPrio(
              (LPTHREAD_START_ROUTINE)DVDReadAsyncPrio_Thread,
              AvailableThreadSlot,
              4u,
-             &ThreadId[(_DWORD)AvailableThreadSlot]);
-  v9 = (HANDLE *)&dword_E143D0[(_DWORD)AvailableThreadSlot];
+             &ThreadId[(uint32_t)AvailableThreadSlot]);
+  v9 = (HANDLE *)&dword_E143D0[(uint32_t)AvailableThreadSlot];
   *v9 = Thread;
   SetThreadPriority(Thread, nPriority);
   ResumeThread(*v9);
   return 1;
 }
-// E13A70: using guessed type int dword_E13A70[];
-// E13A74: using guessed type int dword_E13A74[];
-// E13A78: using guessed type int dword_E13A78[];
-// E13A7C: using guessed type int dword_E13A7C[];
-// E13A80: using guessed type int dword_E13A80[];
-// E13A8C: using guessed type int dword_E13A8C[];
-// E13A90: using guessed type int dword_E13A90[];
-// E13A98: using guessed type int dword_E13A98[];
-// E13A9C: using guessed type int dword_E13A9C[];
-// E13E30: using guessed type int dword_E13E30[];
-// E143D0: using guessed type int dword_E143D0[20];
-// E14420: using guessed type DWORD ThreadId[20];
 
 //======================================================================
 // LFS_ReadFile
 // FO: 0x00559580 | RVA: 0x0055A180 | VA: 0x0095A180 | address: VERIFIED
 // 1.1.0 FO: 0x0055A7F0 | RVA: 0x0055B3F0 | VA: 0x0095B3F0 | code: same
 // called by: D3DTextureLoadFromPath_mb, LoadTextureFromFile, PTC_LoadImageVer3, SndFileToLoad_LoadSoundBank, SndFileToLoad_LoadWaveBank, Sound_LoadSoundBank, Sound_System_580100, XAudio2_InitXACT (+3 more)
+// does: Reads a whole opened file into memory.
 //======================================================================
-BOOL __cdecl LFS_ReadFile(DVDFileInfo *pInfo, LPVOID lpBuffer)
+BOOL LFS_ReadFile(DVDFileInfo *pInfo, LPVOID lpBuffer)
 {
-  BOOL result; // eax
+  BOOL result;
 
   pInfo->cb_0.transferredSize = 0;
   result = rdReadFile(pInfo->cb_0.addr, lpBuffer, pInfo->cb_0.length, &pInfo->cb_0.transferredSize, 0);
@@ -600,7 +568,6 @@ BOOL __cdecl LFS_ReadFile(DVDFileInfo *pInfo, LPVOID lpBuffer)
   }
   return result;
 }
-// 821F: using guessed type int j_j_j_StartErrorHandling(void);
 
 //======================================================================
 // DVDCompareDiskID
@@ -608,9 +575,9 @@ BOOL __cdecl LFS_ReadFile(DVDFileInfo *pInfo, LPVOID lpBuffer)
 // 1.1.0 FO: 0x0055A840 | RVA: 0x0055B440 | VA: 0x0095B440 | code: same
 // called by: cDvd::DiscChange
 //======================================================================
-BOOL __cdecl DVDCompareDiskID(int a1, int a2)
+BOOL DVDCompareDiskID(int a1, int a2)
 {
-  return *(_BYTE *)(a1 + 6) == *(_BYTE *)(a2 + 6);
+  return *(uint8_t *)(a1 + 6) == *(uint8_t *)(a2 + 6);
 }
 
 //======================================================================
@@ -619,9 +586,9 @@ BOOL __cdecl DVDCompareDiskID(int a1, int a2)
 // 1.1.0 FO: 0x0055A860 | RVA: 0x0055B460 | VA: 0x0095B460 | code: same
 // called by: cDvd::FileExistCheck, cDvd::FileExistCheck_0, cDvdQueue::fileOpen, cDvdQueue::readInit
 //======================================================================
-BOOL __cdecl DVDFastOpen(int entrynum, DVDFileInfo *fileInfo)
+BOOL DVDFastOpen(int entrynum, DVDFileInfo *fileInfo)
 {
-  uint32_t FileSize_maybe; // eax
+  uint32_t FileSize_maybe;
 
   fileInfo->cb_0.addr = (void *)rdOpenFile((const char *)&unk_DD1A74 + 0x108 * entrynum, 0x80000000, 1u, 0, 3u, 1u, 0);
   if ( GetLastError() )
@@ -638,11 +605,11 @@ BOOL __cdecl DVDFastOpen(int entrynum, DVDFileInfo *fileInfo)
 // 1.1.0 FO: 0x0055A8D0 | RVA: 0x0055B4D0 | VA: 0x0095B4D0 | code: same
 // called by: cDvd::ReadCancel
 //======================================================================
-BOOL __cdecl DVDCancelAsync(DVDCommandBlock *a1, DVDCBCallback callback)
+BOOL DVDCancelAsync(DVDCommandBlock *a1, DVDCBCallback callback)
 {
-  BOOL v2; // esi
-  unsigned int v3; // eax
-  int *v4; // ecx
+  BOOL v2;
+  uint32_t v3;
+  int *v4;
 
   v2 = 1;
   v3 = 0;
@@ -662,10 +629,6 @@ LABEL_7:
     callback(0, a1);
   return v2;
 }
-// E13A70: using guessed type int dword_E13A70[];
-// E13A98: using guessed type int dword_E13A98[];
-// E13A9C: using guessed type int dword_E13A9C[];
-// E143D0: using guessed type int dword_E143D0[20];
 
 //======================================================================
 // CheckThreadsStatus
@@ -673,14 +636,14 @@ LABEL_7:
 // 1.1.0 FO: 0x0055A950 | RVA: 0x0055B550 | VA: 0x0095B550 | code: same
 // called by: cDvd::ReadCancelAll
 //======================================================================
-unsigned int CheckThreadsStatus()
+uint32_t CheckThreadsStatus()
 {
-  unsigned int arrayIndex; // ebx
-  int threadIndex; // esi
-  void *hThread; // eax
-  unsigned int i; // eax
-  unsigned int statusFlags; // [esp+Ch] [ebp-A8h]
-  DWORD ExitCode[20]; // [esp+60h] [ebp-54h] BYREF
+  uint32_t arrayIndex;
+  int threadIndex;
+  void *hThread;
+  uint32_t i;
+  uint32_t statusFlags;
+  DWORD ExitCode[20];
 
   arrayIndex = 0;
   statusFlags = 0;
@@ -709,13 +672,6 @@ unsigned int CheckThreadsStatus()
   }
   return statusFlags;
 }
-// E13A98: using guessed type int dword_E13A98[];
-// E13A9C: using guessed type int dword_E13A9C[];
-// E13AC8: using guessed type int dword_E13AC8[];
-// E13AF8: using guessed type int dword_E13AF8[];
-// E13B28: using guessed type int dword_E13B28[];
-// E13B58: using guessed type int dword_E13B58[];
-// E143D0: using guessed type int dword_E143D0[20];
 
 //======================================================================
 // DVDGetCurrentDiskID
@@ -756,7 +712,7 @@ int FALSE_55B680()
 // 1.1.0 FO: 0x0055AAB0 | RVA: 0x0055B6B0 | VA: 0x0095B6B0 | code: same
 // called by: AllocateAndInitStruct, AllocateTreeNode, AllocateTreeNodeWithData, Allocate_Node_With_Vec3_Copy, ConfigInputINIRead, ConfigInputINIWrite, ConfigUsrInputINIRead, ConfigUsrInputINIWrite (+81 more)
 //======================================================================
-void *__cdecl malloc(size_t Size)
+void *malloc(size_t Size)
 {
   return Hap_AllocMem(Size, "src\\Hap\\XBOX360\\Hap.cpp", 0x49C);
 }
@@ -767,7 +723,7 @@ void *__cdecl malloc(size_t Size)
 // 1.1.0 FO: 0x0055AAE0 | RVA: 0x0055B6E0 | VA: 0x0095B6E0 | code: same
 // called by: ClearLinkedList, ClearTreeAndFreeNodes, ClearVectorList, CopyStringStructArray, D3D_EndEvents, EraseRedBlackTreeNode, Erase_Tree_Node_By_String_Key, FreeBlock130 (+95 more)
 //======================================================================
-BOOL __cdecl free(void *Block)
+BOOL free(void *Block)
 {
   return Hap_FreeMem(Block);
 }
@@ -778,20 +734,20 @@ BOOL __cdecl free(void *Block)
 // 1.1.0 FO: 0x0055AAF0 | RVA: 0x0055B6F0 | VA: 0x0095B6F0 | code: same
 // called by: GXImagePack_loadTextures_550A20, MemAlloc, _GXLoadImagePack_0_Impl, _GXLoadImagePack_Impl, primInit, wrap__aligned_malloc_53B310
 //======================================================================
-unsigned int __cdecl aligned_malloc(int a1, unsigned __int8 a2)
+uint32_t aligned_malloc(int a1, uint8_t a2)
 {
-  unsigned __int8 v2; // bl
-  unsigned int v3; // eax
-  unsigned __int8 v4; // bl
-  unsigned int result; // eax
+  uint8_t v2;
+  uint32_t hapAllocMemRet;
+  uint8_t v4;
+  uint32_t result;
 
   v2 = a2;
   if ( a2 < 8u )
     v2 = 8;
-  v3 = (unsigned int)Hap_AllocMem(v2 + a1, "src\\Hap\\XBOX360\\Hap.cpp", 0x4B4);
-  v4 = v2 - v3 % v2;
-  result = v3 + v4;
-  *(_BYTE *)(result - 1) = v4;
+  hapAllocMemRet = (uint32_t)Hap_AllocMem(v2 + a1, "src\\Hap\\XBOX360\\Hap.cpp", 0x4B4);
+  v4 = v2 - hapAllocMemRet % v2;
+  result = hapAllocMemRet + v4;
+  *(uint8_t *)(result - 1) = v4;
   return result;
 }
 
@@ -801,9 +757,9 @@ unsigned int __cdecl aligned_malloc(int a1, unsigned __int8 a2)
 // 1.1.0 FO: 0x0055AB40 | RVA: 0x0055B740 | VA: 0x0095B740 | code: same
 // called by: GXImagePack_loadTextures_550A20, GX_shutdownResources_550550, ManageTextureByMask, ManageTexturePacket, Release_Texture_Resources_By_ID, _GXLoadImagePack_Impl, primFree, primInit (+2 more)
 //======================================================================
-BOOL __cdecl aligned_free(void *a1)
+BOOL aligned_free(void *a1)
 {
-  return Hap_FreeMem((char *)a1 - (unsigned __int8)*((char *)a1 + 0xFFFFFFFF));
+  return Hap_FreeMem((char *)a1 - (uint8_t)*((char *)a1 + 0xFFFFFFFF));
 }
 
 //======================================================================
@@ -812,7 +768,7 @@ BOOL __cdecl aligned_free(void *a1)
 // 1.1.0 FO: 0x0055AB60 | RVA: 0x0055B760 | VA: 0x0095B760 | code: same
 // called by: BSpline, CalculateShape_new, CameraControl::r0_RailBehind, CameraMotion::CameraMotion, CameraQuasiFPS::calcBaseMatrix, CinescoInit, ClearOt, ClrShape (+146 more)
 //======================================================================
-void __cdecl bzero(void *a1, size_t Size)
+void bzero(void *a1, size_t Size)
 {
   memset(a1, 0, Size);
 }
@@ -823,7 +779,7 @@ void __cdecl bzero(void *a1, size_t Size)
 // 1.1.0 FO: 0x0055AB80 | RVA: 0x0055B780 | VA: 0x0095B780 | code: same
 // called by: CEmGetDeviceCapabilities, CEmGetDeviceName, CameraBattery::CameraBattery_dtor, CameraBattery::CameraBattery_dtor_0, CameraControl::HermiteExport, CameraControl::checkAttachCamera, CameraControl::roomInit, CaseChange::move (+157 more)
 //======================================================================
-void *__cdecl memset(void *a1, unsigned __int8 a2, size_t Size)
+void *memset(void *a1, uint8_t a2, size_t Size)
 {
   return memset(a1, a2, Size);
 }
@@ -848,11 +804,11 @@ int return_0x11_55A530()
 //======================================================================
 void FrameRateControl()
 {
-  DWORD v0; // esi
-  signed int v1; // eax
+  DWORD oSGetTickRet;
+  int v1;
 
-  v0 = OSGetTick();
-  v1 = dword_E21D30 - v0 + 0x11;
+  oSGetTickRet = OSGetTick();
+  v1 = dword_E21D30 - oSGetTickRet + 0x11;
   if ( v1 > 0 )
     Sleep(v1);
   if ( IsStartErrorHandling() )
@@ -860,9 +816,8 @@ void FrameRateControl()
     GXCopyDisp(0, 1);
     GXExt_ScreenFlipBuffers();
   }
-  dword_E21D30 = v0;
+  dword_E21D30 = oSGetTickRet;
 }
-// E21D30: using guessed type int dword_E21D30;
 
 //======================================================================
 // CheckErrorCodeAndHandle
@@ -870,10 +825,10 @@ void FrameRateControl()
 // 1.1.0 FO: 0x0055AC20 | RVA: 0x0055B820 | VA: 0x0095B820 | code: same
 // called by: _GXLoadImagePack_0_Impl
 //======================================================================
-int __cdecl CheckErrorCodeAndHandle(int a1)
+int CheckErrorCodeAndHandle(int a1)
 {
-  unsigned int errorIndex; // esi
-  int result; // eax
+  uint32_t errorIndex;
+  int result;
 
   for ( errorIndex = 0; errorIndex < 0x5C8; ++errorIndex )
   {
@@ -882,8 +837,6 @@ int __cdecl CheckErrorCodeAndHandle(int a1)
   }
   return result;
 }
-// 821F: using guessed type int j_j_j_StartErrorHandling(void);
-// 7A2180: using guessed type int dword_7A2180[];
 
 //======================================================================
 // GetGameFolder
@@ -895,7 +848,6 @@ char *GetGameFolder()
 {
   return sGameFolder;
 }
-// 82C498: using guessed type char *sGameFolder;
 
 //======================================================================
 // Sound_Request_With_Time_Vol
@@ -904,7 +856,7 @@ char *GetGameFolder()
 // name: LIKELY (was unnamed in the original listing)
 // called by: SndRoomStrVolReset, SndRoomStrVolSet, SndStrVolReset, SndStrVolReset_0, SndStrVolSet, SndStrVolSet_0
 //======================================================================
-bool __cdecl Sound_Request_With_Time_Vol(uint32_t snd_id, int time, int vol)
+bool Sound_Request_With_Time_Vol(uint32_t snd_id, int time, int vol)
 {
   return SndStrReq_0(snd_id, 4, time, vol);
 }
@@ -914,11 +866,12 @@ bool __cdecl Sound_Request_With_Time_Vol(uint32_t snd_id, int time, int vol)
 // FO: 0x00559A40 | RVA: 0x0055A640 | VA: 0x0095A640 | address: VERIFIED
 // 1.1.0 FO: 0x0055ACB0 | RVA: 0x0055B8B0 | VA: 0x0095B8B0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-unsigned __int16 __thiscall Concurrency::details::HardwareAffinity::GetGroup(
+uint16_t Concurrency::details::HardwareAffinity::GetGroup(
         Concurrency::details::HardwareAffinity *this)
 {
-  return *((_WORD *)this + 2);
+  return *((uint16_t *)this + 2);
 }
 
 //======================================================================
@@ -927,8 +880,9 @@ unsigned __int16 __thiscall Concurrency::details::HardwareAffinity::GetGroup(
 // 1.1.0 FO: 0x0055ACC0 | RVA: 0x0055B8C0 | VA: 0x0095B8C0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-__int16 __thiscall field_get_3_55A650(_WORD *this)
+int16_t field_get_3_55A650(uint16_t *this)
 {
   return *(this + 3);
 }
@@ -939,8 +893,9 @@ __int16 __thiscall field_get_3_55A650(_WORD *this)
 // 1.1.0 FO: 0x0055ACD0 | RVA: 0x0055B8D0 | VA: 0x0095B8D0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-__int16 __thiscall field_get_4_55A660(_WORD *this)
+int16_t field_get_4_55A660(uint16_t *this)
 {
   return *(this + 4);
 }
@@ -951,8 +906,9 @@ __int16 __thiscall field_get_4_55A660(_WORD *this)
 // 1.1.0 FO: 0x0055ACE0 | RVA: 0x0055B8E0 | VA: 0x0095B8E0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-__int16 __thiscall field_get_5_55A670(_WORD *this)
+int16_t field_get_5_55A670(uint16_t *this)
 {
   return *(this + 5);
 }
@@ -964,9 +920,9 @@ __int16 __thiscall field_get_5_55A670(_WORD *this)
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-DWORD *__cdecl SystemSave_clearBit_55A680(unsigned int a1)
+DWORD *SystemSave_clearBit_55A680(uint32_t a1)
 {
-  DWORD *result; // eax
+  DWORD *result;
 
   result = &pSys->SystemSave_flags_28 + (a1 >> 5);
   *result &= ~(0x80000000 >> (a1 & 0x1F));
@@ -979,8 +935,9 @@ DWORD *__cdecl SystemSave_clearBit_55A680(unsigned int a1)
 // 1.1.0 FO: 0x0055AD20 | RVA: 0x0055B920 | VA: 0x0095B920 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-bool __thiscall compare_55A6B0(_DWORD *this, int a2)
+bool compare_55A6B0(uint32_t *this, int a2)
 {
   return (a2 & *(this + 4)) != 0;
 }
@@ -992,7 +949,7 @@ bool __thiscall compare_55A6B0(_DWORD *this, int a2)
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-void *__cdecl wrap_mem_calloc_55A6D0(size_t Size)
+void *wrap_mem_calloc_55A6D0(size_t Size)
 {
   return mem_calloc(Size, 0, 0, 1, 0xDu);
 }
@@ -1004,7 +961,7 @@ void *__cdecl wrap_mem_calloc_55A6D0(size_t Size)
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-void __cdecl wrap_Mem_free_55A6F0(void *pAddr)
+void wrap_Mem_free_55A6F0(void *pAddr)
 {
   Mem_free(pAddr);
 }
@@ -1014,8 +971,9 @@ void __cdecl wrap_Mem_free_55A6F0(void *pAddr)
 // FO: 0x00559B00 | RVA: 0x0055A700 | VA: 0x0095A700 | address: VERIFIED
 // 1.1.0 FO: 0x0055AD70 | RVA: 0x0055B970 | VA: 0x0095B970 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-char __thiscall get_bool_this_1D_55B970(_BYTE *this)
+char get_bool_this_1D_55B970(uint8_t *this)
 {
   return *(this + 0x1D);
 }
@@ -1025,8 +983,9 @@ char __thiscall get_bool_this_1D_55B970(_BYTE *this)
 // FO: 0x00559B10 | RVA: 0x0055A710 | VA: 0x0095A710 | address: VERIFIED
 // 1.1.0 FO: 0x0055AD80 | RVA: 0x0055B980 | VA: 0x0095B980 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-char __thiscall get_bool_this_1C_55B980(_BYTE *this)
+char get_bool_this_1C_55B980(uint8_t *this)
 {
   return *(this + 0x1C);
 }
@@ -1037,8 +996,9 @@ char __thiscall get_bool_this_1C_55B980(_BYTE *this)
 // 1.1.0 FO: 0x0055AD90 | RVA: 0x0055B990 | VA: 0x0095B990 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall sub_55A720(void *this, char a2)
+int sub_55A720(void *this, char a2)
 {
   return (int)this + 0x190 * a2 + 0x28;
 }
@@ -1049,8 +1009,9 @@ int __thiscall sub_55A720(void *this, char a2)
 // 1.1.0 FO: 0x0055ADB0 | RVA: 0x0055B9B0 | VA: 0x0095B9B0 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall sub_55A740(_DWORD *this, char a2)
+int sub_55A740(uint32_t *this, char a2)
 {
   return 0xCAFC * a2 + *(this + 0x13A) + 0x1EE8;
 }
@@ -1061,8 +1022,9 @@ int __thiscall sub_55A740(_DWORD *this, char a2)
 // 1.1.0 FO: 0x0055ADE0 | RVA: 0x0055B9E0 | VA: 0x0095B9E0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-char __thiscall field_get_4_55A770(_BYTE *this)
+char field_get_4_55A770(uint8_t *this)
 {
   return *(this + 4);
 }
@@ -1073,10 +1035,11 @@ char __thiscall field_get_4_55A770(_BYTE *this)
 // 1.1.0 FO: 0x0055ADF0 | RVA: 0x0055B9F0 | VA: 0x0095B9F0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-bool __thiscall compare_55A780(_DWORD *this, char a2)
+bool compare_55A780(uint32_t *this, char a2)
 {
-  return *(_DWORD *)(*(this + 0x13A) + 4 * a2 + 0x1E74) != 0;
+  return *(uint32_t *)(*(this + 0x13A) + 4 * a2 + 0x1E74) != 0;
 }
 
 //======================================================================
@@ -1085,10 +1048,11 @@ bool __thiscall compare_55A780(_DWORD *this, char a2)
 // 1.1.0 FO: 0x0055AE20 | RVA: 0x0055BA20 | VA: 0x0095BA20 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall copy1Fields_55A7B0(_DWORD *this, int a2)
+int copy1Fields_55A7B0(uint32_t *this, int a2)
 {
-  int result; // eax
+  int result;
 
   result = a2;
   this[0x166] = a2;
@@ -1101,8 +1065,9 @@ int __thiscall copy1Fields_55A7B0(_DWORD *this, int a2)
 // 1.1.0 FO: 0x0055AE40 | RVA: 0x0055BA40 | VA: 0x0095BA40 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall sub_55A7D0(_DWORD *this, int a2)
+int sub_55A7D0(uint32_t *this, int a2)
 {
   *(this + 4) |= a2;
   return a2;
@@ -1114,8 +1079,9 @@ int __thiscall sub_55A7D0(_DWORD *this, int a2)
 // 1.1.0 FO: 0x0055AE50 | RVA: 0x0055BA50 | VA: 0x0095BA50 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall sub_55A7E0(_DWORD *this, int a2)
+int sub_55A7E0(uint32_t *this, int a2)
 {
   *(this + 4) &= ~a2;
   return ~a2;

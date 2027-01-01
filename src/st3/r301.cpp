@@ -19,7 +19,7 @@ char byte_87C449; // weak | EXE VA 0x00C78BC9 (1.1.0: 0x00C7C449) VERIFIED
 // 1.1.0 FO: 0x004328B0 | RVA: 0x004334B0 | VA: 0x008334B0 | code: same
 // address taken by: R301Init
 //======================================================================
-void __cdecl __noreturn r301_checkBgm()
+void r301_checkBgm()
 {
   while ( 1 )
   {
@@ -39,18 +39,18 @@ void __cdecl __noreturn r301_checkBgm()
 // 1.1.0 FO: 0x00432940 | RVA: 0x00433540 | VA: 0x00833540 | code: same
 // called by: r301_execContinuePoint
 //======================================================================
-void __cdecl r301_execContinuePoint_end()
+void r301_execContinuePoint_end()
 {
-  uint32_t SndHandleId_100; // eax
+  uint32_t SndHandleId;
 
   if ( (pG->Flags_ROOM_0_174[0] & 0x40000000) != 0 )
   {
     EffectEspDelete(ESP_CORE_FLAG_NONE, g_R301_work->espCoreKind_FC, 0, 0);
     EffectEspgenDelete(ESP_CORE_FLAG_NONE, g_R301_work->espCoreKind_FC, 0);
     EffectEfmDelete(ESP_CORE_FLAG_NONE, g_R301_work->espCoreKind_FC, 0);
-    SndHandleId_100 = g_R301_work->SndHandleId_100;
-    if ( SndHandleId_100 )
-      SndStop(SndHandleId_100, 0);
+    SndHandleId = g_R301_work->SndHandleId_100;
+    if ( SndHandleId )
+      SndStop(SndHandleId, 0);
     cSceObj::setEndPos(&g_R301_work->sceObj_4);
   }
   CameraControl::Comeback(&CamCtrl, 0);
@@ -68,13 +68,13 @@ void __cdecl r301_execContinuePoint_end()
 //======================================================================
 void r301_execContinuePoint()
 {
-  int8_t Selection; // al
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  R301_WORK_mb *v2; // eax
-  R301_WORK_mb *v3; // esi
-  uint8_t v4; // al
-  uint32_t v5; // eax
-  R301_WORK_mb *v6; // ecx
+  int8_t Selection;
+  ROOM_SAVE_DATA *RoomSavePtr;
+  R301_WORK_mb *r301Work;
+  R301_WORK_mb *r301Work2;
+  uint8_t espPullCoreKindRet;
+  uint32_t sndCallRet;
+  R301_WORK_mb *r301Work3;
 
   SceMesSet(1u, 0, 1, 0x64, 0x14F - SLOBYTE(cMesCtrl.m_Msg_8[0].m_line_gap_7A) - cMesCtrl.m_Msg_8[0].m_font_h_1D);
   Selection = SceMesGetSelection();
@@ -84,22 +84,22 @@ void r301_execContinuePoint()
     RoomSavePtr->save_flg_4[0] |= 0x4000000u;
     pG->Flags_KEY_LOCK_2_52F4[0] |= KYF_ST3_01;
     SceAtSetEnable(0xFu, 0);
-    v2 = g_R301_work;
+    r301Work = g_R301_work;
     g_R301_work->espCoreKind_FC = 0;
-    v2->SndHandleId_100 = 0;
+    r301Work->SndHandleId_100 = 0;
     SceSetEventCancel(1, r301_execContinuePoint_end, 0, 1, 1);
     SceEventStart(0);
     CameraControl::CutCall(&CamCtrl, 6);
-    v3 = g_R301_work;
-    v4 = EspPullCoreKind();
-    v3->espCoreKind_FC = v4;
-    EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 4u, ESP_CORE_FLAG_NO_SUSPEND, v4, 0, 0);
+    r301Work2 = g_R301_work;
+    espPullCoreKindRet = EspPullCoreKind();
+    r301Work2->espCoreKind_FC = espPullCoreKindRet;
+    EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 4u, ESP_CORE_FLAG_NO_SUSPEND, espPullCoreKindRet, 0, 0);
     SndCall(6u, 5u, 0, 0, 0, 0);
     SceSleep(0xFu);
-    v5 = SndCall(6u, 6u, 0, 0, 0, 0);
-    v6 = g_R301_work;
-    g_R301_work->SndHandleId_100 = v5;
-    if ( cSceObj::move(&v6->sceObj_4) == 1 )
+    sndCallRet = SndCall(6u, 6u, 0, 0, 0, 0);
+    r301Work3 = g_R301_work;
+    g_R301_work->SndHandleId_100 = sndCallRet;
+    if ( cSceObj::move(&r301Work3->sceObj_4) == 1 )
     {
       do
         SceSleep(1u);
@@ -124,16 +124,16 @@ void r301_execContinuePoint()
 //======================================================================
 void r301_initContinuePoint()
 {
-  cObjScr *ObjPtr; // eax
-  Vec a3; // [esp+Ch] [ebp-10h] BYREF
+  cObjScr *ObjPtr;
+  Vec vec2;
 
   ObjPtr = SmdGetObjPtr(0x3C);
   if ( ObjPtr )
   {
-    a3.x = 0.0;
-    a3.y = 3270.0;
-    a3.z = 0.0;
-    cSceObj::initMove1_pos(&g_R301_work->sceObj_4, ObjPtr, 0x5A, &a3, 20.0, 0.0);
+    vec2.x = 0.0;
+    vec2.y = 3270.0;
+    vec2.z = 0.0;
+    cSceObj::initMove1_pos(&g_R301_work->sceObj_4, ObjPtr, 0x5A, &vec2, 20.0, 0.0);
     cSceObj::setVibration(&g_R301_work->sceObj_4, 5, 5, 1.0, 0.40000001, 2.0);
     if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x4000000) != 0 )
     {
@@ -154,16 +154,16 @@ void r301_initContinuePoint()
 // 1.1.0 FO: 0x00432DB0 | RVA: 0x004339B0 | VA: 0x008339B0 | code: same
 // address taken by: r301_checkEmSetStart
 //======================================================================
-void __cdecl r301_setEmBowgun2()
+void r301_setEmBowgun2()
 {
-  SCE_AT_DATA *v0; // eax
-  SCE_AT_DATA *v1; // eax
-  char v2; // bl
-  cEmWrap v3; // [esp+4h] [ebp-38h] BYREF
-  cEmWrap v4; // [esp+10h] [ebp-2Ch] BYREF
-  cEmWrap v5; // [esp+1Ch] [ebp-20h] BYREF
-  char v6; // [esp+2Bh] [ebp-11h]
-  Vec pos; // [esp+2Ch] [ebp-10h] BYREF
+  SCE_AT_DATA *atData;
+  SCE_AT_DATA *atData2;
+  char v2;
+  cEmWrap v3;
+  cEmWrap v4;
+  cEmWrap v5;
+  char v6;
+  Vec pos;
 
   cEmWrap::cEmWrap(&v3);
   cEmWrap::cEmWrap(&v4);
@@ -175,11 +175,11 @@ void __cdecl r301_setEmBowgun2()
   cEmWrap::setFindPL(&v4);
   cEmWrap::setPtr(&v5, 0xF, 0xFFFFFFFF, 0);
   cEmWrap::setFindPL(&v5);
-  v0 = SceAtPtr(6u);
-  AreaGetCenterPos(&pos, &v0->HitData_4);
+  atData = SceAtPtr(6u);
+  AreaGetCenterPos(&pos, &atData->HitData_4);
   cEmWrap::setGoto(&v4, &pos, 0xB);
-  v1 = SceAtPtr(8u);
-  AreaGetCenterPos(&pos, &v1->HitData_4);
+  atData2 = SceAtPtr(8u);
+  AreaGetCenterPos(&pos, &atData2->HitData_4);
   cEmWrap::setGoto(&v5, &pos, 0xB);
   v6 = 0;
   v2 = 0;
@@ -208,9 +208,9 @@ void __cdecl r301_setEmBowgun2()
 // name: GUESS (was unnamed in the original listing)
 // address taken by: r301_checkEmReset1
 //======================================================================
-void __cdecl uses_cEmWrap_cEmWrap_cEmWrap_setPtr_432900()
+void uses_cEmWrap_cEmWrap_cEmWrap_setPtr_432900()
 {
-  cEmWrap v0; // [esp+0h] [ebp-Ch] BYREF
+  cEmWrap v0;
 
   cEmWrap::cEmWrap(&v0);
   cEmWrap::setPtr(&v0, 0x18, 0xFFFFFFFF, 0);
@@ -232,18 +232,18 @@ void __cdecl uses_cEmWrap_cEmWrap_cEmWrap_setPtr_432900()
 // 1.1.0 FO: 0x00432FB0 | RVA: 0x00433BB0 | VA: 0x00833BB0 | code: same
 // address taken by: r301_setRocketLauncher_sub
 //======================================================================
-void __cdecl r301_checkEmReset1()
+void r301_checkEmReset1()
 {
-  SCE_AT_DATA *v0; // eax
-  SCE_AT_DATA *v1; // eax
-  char v2; // bl
-  __int16 v3[6]; // [esp+4h] [ebp-44h] BYREF
-  cEmWrap v4; // [esp+10h] [ebp-38h] BYREF
-  cEmWrap v5; // [esp+1Ch] [ebp-2Ch] BYREF
-  char v6[14]; // [esp+28h] [ebp-20h] BYREF
-  char v7; // [esp+36h] [ebp-12h]
-  char v8; // [esp+37h] [ebp-11h]
-  Vec pos; // [esp+38h] [ebp-10h] BYREF
+  SCE_AT_DATA *atData;
+  SCE_AT_DATA *atData2;
+  char v2;
+  int16_t v3[6];
+  cEmWrap v4;
+  cEmWrap v5;
+  char v6[14];
+  char v7;
+  char v8;
+  Vec pos;
 
   cEmWrap::cEmWrap(&v5);
   cEmWrap::cEmWrap(&v4);
@@ -253,11 +253,11 @@ void __cdecl r301_checkEmReset1()
   cEmWrap::setFlag(&v5, 1);
   cEmWrap::setFlag(&v4, 1);
   SceSleep(0xAu);
-  v0 = SceAtPtr(0xBu);
-  AreaGetCenterPos(&pos, &v0->HitData_4);
+  atData = SceAtPtr(0xBu);
+  AreaGetCenterPos(&pos, &atData->HitData_4);
   cEmWrap::setGoto(&v5, &pos, 1);
-  v1 = SceAtPtr(7u);
-  AreaGetCenterPos(&pos, &v1->HitData_4);
+  atData2 = SceAtPtr(7u);
+  AreaGetCenterPos(&pos, &atData2->HitData_4);
   cEmWrap::setGoto(&v4, &pos, 0xB);
   SceExec(0x14u, uses_cEmWrap_cEmWrap_cEmWrap_setPtr_432900, 0, 0, SCE_PRIO_2, 0);
   v2 = 0;
@@ -308,13 +308,13 @@ void __cdecl r301_checkEmReset1()
 // 1.1.0 FO: 0x004332D0 | RVA: 0x00433ED0 | VA: 0x00833ED0 | code: same
 // address taken by: r301_setRocketLauncher_sub
 //======================================================================
-void __cdecl r301_checkEmReset2()
+void r301_checkEmReset2()
 {
-  char v0; // bl
-  cEmWrap v1; // [esp+0h] [ebp-28h] BYREF
-  cEmWrap v2; // [esp+Ch] [ebp-1Ch] BYREF
-  char v3[15]; // [esp+18h] [ebp-10h] BYREF
-  char v4; // [esp+27h] [ebp-1h]
+  char v0;
+  cEmWrap v1;
+  cEmWrap v2;
+  char v3[15];
+  char v4;
 
   while ( (pG->Flags_ROOM_0_174[0] & 0x80000000) == 0 )
     SceSleep(1u);
@@ -357,15 +357,15 @@ void __cdecl r301_checkEmReset2()
 // 1.1.0 FO: 0x00433490 | RVA: 0x00434090 | VA: 0x00834090 | code: same
 // address taken by: r301_checkEmSetStart
 //======================================================================
-void __cdecl r301_checkEmReset3()
+void r301_checkEmReset3()
 {
-  SCE_AT_DATA *v0; // eax
-  char v1; // bl
-  cEmWrap v2; // [esp+0h] [ebp-38h] BYREF
-  __int16 v3[6]; // [esp+Ch] [ebp-2Ch] BYREF
-  cEmWrap v4; // [esp+18h] [ebp-20h] BYREF
-  char v5; // [esp+27h] [ebp-11h]
-  Vec pos; // [esp+28h] [ebp-10h] BYREF
+  SCE_AT_DATA *atData;
+  char v1;
+  cEmWrap v2;
+  int16_t v3[6];
+  cEmWrap v4;
+  char v5;
+  Vec pos;
 
   while ( (pG->Flags_ROOM_0_174[0] & 0x80000000) == 0 )
     SceSleep(1u);
@@ -377,8 +377,8 @@ void __cdecl r301_checkEmReset3()
   while ( cEmWrap::isActive(&v2) )
     SceSleep(1u);
   SceSleep(0x12Cu);
-  v0 = SceAtPtr(0xCu);
-  AreaGetCenterPos(&pos, &v0->HitData_4);
+  atData = SceAtPtr(0xCu);
+  AreaGetCenterPos(&pos, &atData->HitData_4);
   while ( SceAtHitCheck(0x13u) )
     SceSleep(1u);
   cEmWrap::setEm((cEmWrap *)v3, 0x10u, 0xFFFFFFFF, 0, 1, 1);
@@ -414,15 +414,15 @@ void __cdecl r301_checkEmReset3()
 // 1.1.0 FO: 0x004336C0 | RVA: 0x004342C0 | VA: 0x008342C0 | code: same
 // address taken by: R301Init
 //======================================================================
-void __cdecl __noreturn r301_checkRockWall()
+void r301_checkRockWall()
 {
-  cEmHit *v0; // esi
-  uint32_t v1; // eax
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  cObjScr *ObjPtr; // eax
-  cEm *ppEm; // [esp+20h] [ebp-20h] BYREF
-  Vec argC; // [esp+24h] [ebp-1Ch] BYREF
-  Vec pPos; // [esp+30h] [ebp-10h] BYREF
+  cEmHit *emHit;
+  uint32_t ckDmgWeaponRet;
+  ROOM_SAVE_DATA *RoomSavePtr;
+  cObjScr *ObjPtr;
+  cEm *ppEm;
+  Vec argC;
+  Vec pPos;
 
   pPos.x = 9293.0;
   pPos.y = -6600.0;
@@ -432,20 +432,20 @@ void __cdecl __noreturn r301_checkRockWall()
   argC.x = 0.0;
   argC.y = 0.0;
   argC.z = 0.0;
-  v0 = SetEmHit((uint32_t)pG->pCore_48 + pG->pCore_48[8], (uint32_t)pG->pCore_48 + pG->pCore_48[9], &pPos, &argC, 1u);
-  YarareInit(v0, 0.0, 0.0, 0.0, 100.0, 100.0, 0, 0x41u);
+  emHit = SetEmHit((uint32_t)pG->pCore_48 + pG->pCore_48[8], (uint32_t)pG->pCore_48 + pG->pCore_48[9], &pPos, &argC, 1u);
+  YarareInit(emHit, 0.0, 0.0, 0.0, 100.0, 100.0, 0, 0x41u);
   SceSleep(1u);
   while ( 1 )
   {
-    if ( cEmHit::ckStatus(v0) == 1 )
+    if ( cEmHit::ckStatus(emHit) == 1 )
     {
-      v1 = cEmHit::ckDmgWeapon(v0);
-      if ( v1 == 0xD || v1 - 0x12 <= 1 )
+      ckDmgWeaponRet = cEmHit::ckDmgWeapon(emHit);
+      if ( ckDmgWeaponRet == 0xD || ckDmgWeaponRet - 0x12 <= 1 )
       {
         RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
         RoomSavePtr->save_flg_4[0] |= 0x80000000;
         SceAtSetEnable(2u, 0);
-        cEmMgr::destroy(&EmMgr, v0);
+        cEmMgr::destroy(&EmMgr, emHit);
         ObjPtr = SmdGetObjPtr(0x2D);
         if ( ObjPtr )
           ObjPtr->be_flag_4 &= ~2u;
@@ -463,11 +463,12 @@ void __cdecl __noreturn r301_checkRockWall()
 // FO: 0x00432680 | RVA: 0x00433280 | VA: 0x00833280 | address: VERIFIED
 // 1.1.0 FO: 0x004338A0 | RVA: 0x004344A0 | VA: 0x008344A0 | code: same
 // called by: nobody found
+// call: void __usercall r301_openShelf_main(bool a1@<al>, int a2)
 //======================================================================
-void __usercall r301_openShelf_main(bool a1@<al>, int a2)
+void r301_openShelf_main(bool openedFlag, int a2)
 {
   if ( !a2 )
-    OpenBoxMain(OpenBoxPartsUpZP, a1, 0x5B, 0x2E, 0xFFFFFFFF, 0xFFFFFFFF);
+    OpenBoxMain(OpenBoxPartsUpZP, openedFlag, 0x5B, 0x2E, 0xFFFFFFFF, 0xFFFFFFFF);
 }
 
 //======================================================================
@@ -476,7 +477,7 @@ void __usercall r301_openShelf_main(bool a1@<al>, int a2)
 // 1.1.0 FO: 0x004338D0 | RVA: 0x004344D0 | VA: 0x008344D0 | code: same
 // address taken by: R301Init
 //======================================================================
-void __cdecl r301_openShelf(int a1)
+void r301_openShelf(int a1)
 {
   if ( !a1 )
     OpenBoxMain(OpenBoxPartsUpZP, 0, 0x5B, 0x2E, 0xFFFFFFFF, 0xFFFFFFFF);
@@ -488,7 +489,7 @@ void __cdecl r301_openShelf(int a1)
 // 1.1.0 FO: 0x00433900 | RVA: 0x00434500 | VA: 0x00834500 | code: same
 // address taken by: R301Init
 //======================================================================
-void __cdecl r301_openedShelf(int a1)
+void r301_openedShelf(int a1)
 {
   if ( !a1 )
     OpenBoxMain(OpenBoxPartsUpZP, 1, 0x5B, 0x2E, 0xFFFFFFFF, 0xFFFFFFFF);
@@ -502,17 +503,17 @@ void __cdecl r301_openedShelf(int a1)
 //======================================================================
 void r301_setTexRender()
 {
-  R301_WORK_mb *v0; // eax
-  cObjScr *ObjPtr; // esi
+  R301_WORK_mb *r301Work;
+  cObjScr *ObjPtr;
 
   if ( GetTexRenderMgr(&g_R301_work->texRenderMgr_0) )
   {
-    v0 = g_R301_work;
-    *(_WORD *)&stru_87C444.num_0 = 1;
+    r301Work = g_R301_work;
+    *(uint16_t *)&stru_87C444.num_0 = 1;
     byte_87C448 = 0xF7;
     byte_87C449 = g_R301_work->texRenderMgr_0->m_Tex_no_28;
     g_R301_work->texRenderMgr_0->m_Rep_type_34 = 1;
-    EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 3u, (ESP_CORE_FLG)(v0->texRenderMgr_0->m_Core_flg_2A | 1), 0, 0, 0);
+    EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 3u, (ESP_CORE_FLG)(r301Work->texRenderMgr_0->m_Core_flg_2A | 1), 0, 0, 0);
   }
   else
   {
@@ -522,8 +523,6 @@ void r301_setTexRender()
   cModelInfo::setTexBlendTbl(ObjPtr->pModelInfo_15C, &stru_87C444);
   cModelInfo::setBlendRatio(ObjPtr->pModelInfo_15C, 0xFFu);
 }
-// 87C448: using guessed type char byte_87C448;
-// 87C449: using guessed type char byte_87C449;
 
 //======================================================================
 // r301_setRocketLauncher_sub
@@ -531,7 +530,7 @@ void r301_setTexRender()
 // 1.1.0 FO: 0x00433A00 | RVA: 0x00434600 | VA: 0x00834600 | code: same
 // address taken by: r301_setRocketLauncher
 //======================================================================
-void __cdecl r301_setRocketLauncher_sub()
+void r301_setRocketLauncher_sub()
 {
   SceSleep(0x5Au);
   SceExec(0x14u, r301_checkEmReset1, 0, 0, SCE_PRIO_2, 0);
@@ -547,14 +546,14 @@ void __cdecl r301_setRocketLauncher_sub()
 //======================================================================
 void r301_setRocketLauncher()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  cEm *Ptr; // eax
-  cEm *v2; // eax
-  SCE_AT_DATA *v3; // eax
-  cEmWrap v4; // [esp+4h] [ebp-34h] BYREF
-  Vec pos1; // [esp+10h] [ebp-28h] BYREF
-  Vec pos; // [esp+1Ch] [ebp-1Ch] BYREF
-  Vec pos0; // [esp+28h] [ebp-10h] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  cEm *Ptr;
+  cEm *em;
+  SCE_AT_DATA *atData;
+  cEmWrap v4;
+  Vec pos1;
+  Vec pos;
+  Vec pos0;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x10000000u;
@@ -583,14 +582,14 @@ void r301_setRocketLauncher()
       SceExit();
     if ( cEmWrap::getPtr(&v4) )
     {
-      v2 = cEmWrap::getPtr(&v4);
-      if ( !((int (__thiscall *)(cEm *))v2->__vftable[3].setItem)(v2) )
+      em = cEmWrap::getPtr(&v4);
+      if ( !((int (__thiscall *)(cEm *))em->__vftable[3].setItem)(em) )
         break;
     }
     SceSleep(1u);
   }
-  v3 = SceAtPtr(0xEu);
-  AreaGetCenterPos(&pos, &v3->HitData_4);
+  atData = SceAtPtr(0xEu);
+  AreaGetCenterPos(&pos, &atData->HitData_4);
   cEmWrap::setGoto(&v4, &pos, 1);
   while ( cEmWrap::ckGoto(&v4) )
     SceSleep(1u);
@@ -607,13 +606,13 @@ void r301_setRocketLauncher()
 // 1.1.0 FO: 0x00433CC0 | RVA: 0x004348C0 | VA: 0x008348C0 | code: same
 // address taken by: R301Init
 //======================================================================
-void __cdecl r301_checkEmSetStart()
+void r301_checkEmSetStart()
 {
-  SCE_AT_DATA *v0; // eax
-  __int16 v1[6]; // [esp+0h] [ebp-34h] BYREF
-  Vec pos; // [esp+Ch] [ebp-28h] BYREF
-  Vec pos1; // [esp+18h] [ebp-1Ch] BYREF
-  Vec pos0; // [esp+24h] [ebp-10h] BYREF
+  SCE_AT_DATA *atData;
+  int16_t v1[6];
+  Vec pos;
+  Vec pos1;
+  Vec pos0;
 
   cEmWrap::cEmWrap((cEmWrap *)v1);
   cEmWrap::setEm((cEmWrap *)v1, 0x16u, 0xFFFFFFFF, 0, 1, 1);
@@ -635,8 +634,8 @@ void __cdecl r301_checkEmSetStart()
       if ( !cEmWrap::isActive((cEmWrap *)v1) )
         goto LABEL_8;
     }
-    v0 = SceAtPtr(4u);
-    AreaGetCenterPos(&pos, &v0->HitData_4);
+    atData = SceAtPtr(4u);
+    AreaGetCenterPos(&pos, &atData->HitData_4);
     cEmWrap::setGoto((cEmWrap *)v1, &pos, 1);
   }
 LABEL_8:
@@ -665,16 +664,16 @@ LABEL_14:
 //======================================================================
 void r301_setEmBowgun()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  int v1; // ebx
-  uint32_t i; // edi
-  cEm *v3; // esi
-  __int16 v4[6]; // [esp+0h] [ebp-48h] BYREF
-  __int16 v5[6]; // [esp+Ch] [ebp-3Ch] BYREF
-  __int16 v6[6]; // [esp+18h] [ebp-30h] BYREF
-  __int16 v7[6]; // [esp+24h] [ebp-24h] BYREF
-  __int16 v8[6]; // [esp+30h] [ebp-18h] BYREF
-  __int16 v9[6]; // [esp+3Ch] [ebp-Ch] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  int v1;
+  uint32_t i;
+  cEm *em;
+  int16_t v4[6];
+  int16_t v5[6];
+  int16_t v6[6];
+  int16_t v7[6];
+  int16_t v8[6];
+  int16_t v9[6];
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x40000000u;
@@ -698,15 +697,15 @@ void r301_setEmBowgun()
   v1 = 0;
   for ( i = 0; i < EmMgr.m_nArray_8; ++i )
   {
-    v3 = (cEm *)((char *)EmMgr.m_Array_4 + i * EmMgr.m_blockSize_C);
-    if ( v3->id_100 == 0x20
-      && cEmWrap::getPtr((cEmWrap *)v9) != v3
-      && cEmWrap::getPtr((cEmWrap *)v8) != v3
-      && cEmWrap::getPtr((cEmWrap *)v7) != v3
-      && v3->type_101 != 6 )
+    em = (cEm *)((char *)EmMgr.m_Array_4 + i * EmMgr.m_blockSize_C);
+    if ( em->id_100 == EM_SW_SOLDIER_WW_SUPER_SALVADOR
+      && cEmWrap::getPtr((cEmWrap *)v9) != em
+      && cEmWrap::getPtr((cEmWrap *)v8) != em
+      && cEmWrap::getPtr((cEmWrap *)v7) != em
+      && em->type_101 != 6 )
     {
       cEmWrap::cEmWrap((cEmWrap *)v6);
-      cEmWrap::setPtr_0((cEmWrap *)v6, v3, 1);
+      cEmWrap::setPtr_0((cEmWrap *)v6, em, 1);
       if ( cEmWrap::isActive((cEmWrap *)v6) )
       {
         cEmWrap::setGoto((cEmWrap *)v6, &pPL->pos_94, 0xB);
@@ -724,10 +723,10 @@ void r301_setEmBowgun()
 // 1.1.0 FO: 0x004340E0 | RVA: 0x00434CE0 | VA: 0x00834CE0 | code: same
 // address taken by: prologSt3
 //======================================================================
-void __cdecl R301Init()
+void R301Init()
 {
-  uint32_t *pRoom_40; // eax
-  cObjScr *ObjPtr; // eax
+  uint32_t *pRoom;
+  cObjScr *ObjPtr;
 
   g_R301_work = (R301_WORK_mb *)mem_calloc(0x104u, 0, 0, 1, 0xDu);
   cEatMgr::registEffInfo(&EatMgr, EAT_ET_WATER, &stru_72BB30);
@@ -737,20 +736,20 @@ void __cdecl R301Init()
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x10000000) == 0 )
     SceAtDataSet_exec(5u, SCE_LEVEL_ANY, 0, r301_setRocketLauncher, 0, 1u);
   r301_setTexRender();
-  pRoom_40 = pG->pRoom_40;
+  pRoom = pG->pRoom_40;
   PlRegistMotion(
-    (uint32_t)pRoom_40 + pRoom_40[0x1F],
-    (uint32_t)pRoom_40 + pRoom_40[0x20],
+    (uint32_t)pRoom + pRoom[0x1F],
+    (uint32_t)pRoom + pRoom[0x20],
     0,
     0,
     0,
     0,
     0,
     0,
-    (uint32_t)pRoom_40 + pRoom_40[0x22],
-    (uint32_t)pRoom_40 + pRoom_40[0x23],
-    (uint32_t)pRoom_40 + pRoom_40[0x24],
-    (uint32_t)pRoom_40 + pRoom_40[0x25]);
+    (uint32_t)pRoom + pRoom[0x22],
+    (uint32_t)pRoom + pRoom[0x23],
+    (uint32_t)pRoom + pRoom[0x24],
+    (uint32_t)pRoom + pRoom[0x25]);
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x80000000) != 0 )
   {
     SceAtSetEnable(2u, 0);
@@ -779,6 +778,4 @@ void dynInit_flt_87C43C_plusPi_6FFF30()
 {
   flt_87C43C = flt_8205B8 + 3.141592741012573;
 }
-// 8205B8: using guessed type float flt_8205B8;
-// 87C43C: using guessed type float flt_87C43C;
 

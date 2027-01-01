@@ -468,13 +468,14 @@ void restoreTevPrm()
 // FO: 0x002CBAE0 | RVA: 0x002CC6E0 | VA: 0x006CC6E0 | address: VERIFIED
 // 1.1.0 FO: 0x002CC190 | RVA: 0x002CCD90 | VA: 0x006CCD90 | code: same
 // called by: cSofdec::drawQuad_or_drawPolygon_maybe, cSofdec::initApp, cSofdec::initDraw
+// call: void __usercall cSofdec::setCamera(float (*a1)[4]@<esi>)
 //======================================================================
-void __usercall cSofdec::setCamera(float (*a1)[4]@<esi>)
+void cSofdec::setCamera(float (*a1)[4])
 {
-  Point3d target; // [esp+18h] [ebp-68h] BYREF
-  Point3d camPos; // [esp+24h] [ebp-5Ch] BYREF
-  Vec camUp; // [esp+30h] [ebp-50h] BYREF
-  float m[4][4]; // [esp+3Ch] [ebp-44h] BYREF
+  Point3d target;
+  Point3d camPos;
+  Vec camUp;
+  float m[4][4];
 
   camUp.x = 0.0;
   camUp.y = 1.0;
@@ -495,12 +496,13 @@ void __usercall cSofdec::setCamera(float (*a1)[4]@<esi>)
 // FO: 0x002CBBB0 | RVA: 0x002CC7B0 | VA: 0x006CC7B0 | address: VERIFIED
 // 1.1.0 FO: 0x002CC260 | RVA: 0x002CCE60 | VA: 0x006CCE60 | code: same
 // called by: cSofdec::allocTexMem, cSofdec::initSync
+// call: __thiscall
 //======================================================================
-void *__thiscall cSofdec::clrTexMem(cSofdec *this, _DWORD *a2)
+void *cSofdec::clrTexMem(cSofdec *this, uint32_t *a2)
 {
-  void *result; // eax
-  void **v3; // esi
-  int v4; // edi
+  void *result;
+  void **v3;
+  int v4;
 
   if ( dword_86CD38 )
   {
@@ -531,15 +533,15 @@ void *__thiscall cSofdec::clrTexMem(cSofdec *this, _DWORD *a2)
   }
   return result;
 }
-// 86CD38: using guessed type int dword_86CD38;
 
 //======================================================================
 // cSofdec::initDraw
 // FO: 0x002CBC40 | RVA: 0x002CC840 | VA: 0x006CC840 | address: VERIFIED
 // 1.1.0 FO: 0x002CC2F0 | RVA: 0x002CCEF0 | VA: 0x006CCEF0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cSofdec::initDraw(cSofdec *this, void *a2)
+void cSofdec::initDraw(cSofdec *this, void *a2)
 {
   bzero(a2, 0xC8u);
   GXInvalidateTexAll_nullsub();
@@ -548,23 +550,23 @@ void __thiscall cSofdec::initDraw(cSofdec *this, void *a2)
   cSofdec::setCamera((float (*)[4])a2);
   dword_86CD38 = 1;
 }
-// 86CD38: using guessed type int dword_86CD38;
 
 //======================================================================
 // cSofdec::initApp
 // FO: 0x002CBCA0 | RVA: 0x002CC8A0 | VA: 0x006CC8A0 | address: VERIFIED
 // 1.1.0 FO: 0x002CC350 | RVA: 0x002CCF50 | VA: 0x006CCF50 | code: changed
 // called by: cSofdec::ThreadMove, cSofdec::ThreadMove_0, cSofdec::initSub, cSofdec::initSub0
+// call: __thiscall
 //======================================================================
-void __thiscall cSofdec::initApp(cSofdec *this, const char *fname)
+void cSofdec::initApp(cSofdec *this, const char *fname)
 {
-  uint8_t language_8; // al
-  int v4; // eax
-  uint8_t v5; // al
-  uint8_t v6; // al
-  unsigned __int8 *v7; // esi
-  int v8; // eax
-  uint32_t addr; // [esp+8h] [ebp-4h] BYREF
+  uint8_t language;
+  int dvdReadNRet;
+  uint8_t language2;
+  uint8_t language3;
+  uint8_t *maddr2;
+  int dvdReadNRet2;
+  uint32_t addr;
 
   bzero(data, 0xC8u);
   GXInvalidateTexAll_nullsub();
@@ -578,27 +580,27 @@ void __thiscall cSofdec::initApp(cSofdec *this, const char *fname)
   strcpy(this->vfs_path_136, fname);
   if ( (this->flags_0 & 0x400) == 0 )
   {
-    language_8 = pSys->language_8;
-    if ( language_8 == 6 )
+    language = pSys->language_8;
+    if ( language == 6 )
     {
-      v4 = DvdReadN("etc/movie_cht.das", 0, 0, 0, 0, 0x8005u);
+      dvdReadNRet = DvdReadN("etc/movie_cht.das", 0, 0, 0, 0, 0x8005u);
     }
-    else if ( language_8 == 7 )
+    else if ( language == 7 )
     {
-      v4 = DvdReadN("etc/movie_chs.das", 0, 0, 0, 0, 0x8005u);
+      dvdReadNRet = DvdReadN("etc/movie_chs.das", 0, 0, 0, 0, 0x8005u);
     }
     else
     {
-      v4 = DvdReadN("etc/movie.das", 0, 0, 0, 0, 0x8005u);
+      dvdReadNRet = DvdReadN("etc/movie.das", 0, 0, 0, 0, 0x8005u);
     }
-    cDvd::ReadCheck(&Dvd, v4, 0, 0, &addr);
+    cDvd::ReadCheck(&Dvd, dvdReadNRet, 0, 0, &addr);
     this->subtitle_font_data_1BC = (uint8_t *)addr;
-    v5 = pSys->language_8;
-    if ( v5 == 6 )
+    language2 = pSys->language_8;
+    if ( language2 == 6 )
     {
       __GXLoadImagePack(0xA000006, 0);
     }
-    else if ( v5 == 7 )
+    else if ( language2 == 7 )
     {
       __GXLoadImagePack(0xA000009, 0);
     }
@@ -606,23 +608,23 @@ void __thiscall cSofdec::initApp(cSofdec *this, const char *fname)
     {
       __GXLoadImagePack(0xA000000, 0);
     }
-    v6 = pSys->language_8;
-    if ( !v6 || v6 == 6 || v6 == 7 )
+    language3 = pSys->language_8;
+    if ( !language3 || language3 == 6 || language3 == 7 )
       MessageControl::setupFont(
         &cMesCtrl,
         0x1C,
         0x1C,
-        &this->subtitle_font_data_1BC[*((_DWORD *)this->subtitle_font_data_1BC + 5)],
+        &this->subtitle_font_data_1BC[*((uint32_t *)this->subtitle_font_data_1BC + 5)],
         2u);
-    MesData.m_Data_4[2] = (MdtHeader_mb *)&this->subtitle_font_data_1BC[*((_DWORD *)this->subtitle_font_data_1BC + 4)];
+    MesData.m_Data_4[2] = (MdtHeader_mb *)&this->subtitle_font_data_1BC[*((uint32_t *)this->subtitle_font_data_1BC + 4)];
     MesData.m_flag_18[2] = 0;
     MessageControl::setLayout(&cMesCtrl, 0, LAYOUT_CAPTION);
   }
-  v7 = (unsigned __int8 *)MWSFD_ADDR + 0x420000;
+  maddr2 = (uint8_t *)MWSFD_ADDR + 0x420000;
   memset((char *)MWSFD_ADDR + 0x420000, 0, 0x5000u);
-  v8 = DvdReadN((char *)fname, (uint32_t)v7, 0, 0, 0x5000u, 0x11u);
-  cDvd::ReadCheck(&Dvd, v8, 0, 0, 0);
-  mwPlyGetHdrInf(v7, 0x5000, &info_819);
+  dvdReadNRet2 = DvdReadN((char *)fname, (uint32_t)maddr2, 0, 0, 0x5000u, 0x11u);
+  cDvd::ReadCheck(&Dvd, dvdReadNRet2, 0, 0, 0);
+  mwPlyGetHdrInf(maddr2, 0x5000, &info_819);
   this->width_178 = info_819.width;
   this->height_17A = info_819.height;
   cSofdec::SetupResolution(info_819.width, info_819.height);
@@ -646,58 +648,57 @@ void __thiscall cSofdec::initApp(cSofdec *this, const char *fname)
     pG->Flags_SYSTEM_0_54 |= SYS_SCREEN_STOP;
   }
 }
-// 86CC70: using guessed type float data[7][4];
-// 86CD38: using guessed type int dword_86CD38;
 
 //======================================================================
 // cSofdec::startApp
 // FO: 0x002CBFB0 | RVA: 0x002CCBB0 | VA: 0x006CCBB0 | address: VERIFIED
 // 1.1.0 FO: 0x002CC6F0 | RVA: 0x002CD2F0 | VA: 0x006CD2F0 | code: changed
 // called by: cSofdec::ThreadMove, cSofdec::ThreadMove_0, cSofdec::initSub, cSofdec::initSub0
+// call: __thiscall
 //======================================================================
-bool __thiscall cSofdec::startApp(cSofdec *this)
+bool cSofdec::startApp(cSofdec *this)
 {
-  MwsfdCrePrm *p_Sofdec_params_2C; // esi
-  const char *v3; // eax
-  char *work; // eax
-  uint32_t Sofdec; // eax
-  int v7; // esi
-  uint8_t language_8; // al
-  WORD curRoomId_4FAC; // ax
-  void *v10; // [esp-1Ch] [ebp-24h]
+  MwsfdCrePrm *p_Sofdec_params;
+  const char *mwPlyCalcWorkCprmSfdRet;
+  char *work;
+  uint32_t Sofdec;
+  int Sofdec2;
+  uint8_t language;
+  WORD curRoomId;
+  void *v10;
 
-  p_Sofdec_params_2C = &this->Sofdec_params_2C;
+  p_Sofdec_params = &this->Sofdec_params_2C;
   memset(&this->Sofdec_params_2C, 0, 0x54u);
-  p_Sofdec_params_2C->compo_mode = 0;
-  p_Sofdec_params_2C->ftype = 1;
-  p_Sofdec_params_2C->max_bps = 10000000;
-  p_Sofdec_params_2C->nfrm_pool_wk = 4;
-  p_Sofdec_params_2C->max_width = this->width_178;
-  p_Sofdec_params_2C->max_height = this->height_17A;
-  p_Sofdec_params_2C->max_stm = 2;
-  v3 = mwPlyCalcWorkCprmSfd(&p_Sofdec_params_2C->ftype);
-  p_Sofdec_params_2C->wksize = (int32_t)v3;
+  p_Sofdec_params->compo_mode = 0;
+  p_Sofdec_params->ftype = 1;
+  p_Sofdec_params->max_bps = 10000000;
+  p_Sofdec_params->nfrm_pool_wk = 4;
+  p_Sofdec_params->max_width = this->width_178;
+  p_Sofdec_params->max_height = this->height_17A;
+  p_Sofdec_params->max_stm = 2;
+  mwPlyCalcWorkCprmSfdRet = mwPlyCalcWorkCprmSfd(&p_Sofdec_params->ftype);
+  p_Sofdec_params->wksize = (int32_t)mwPlyCalcWorkCprmSfdRet;
   v10 = MWSFD_ADDR;
-  p_Sofdec_params_2C->work = (char *)MWSFD_ADDR;
-  memset(v10, 0, (size_t)v3);
-  work = p_Sofdec_params_2C->work;
+  p_Sofdec_params->work = (char *)MWSFD_ADDR;
+  memset(v10, 0, (size_t)mwPlyCalcWorkCprmSfdRet);
+  work = p_Sofdec_params->work;
   if ( !work )
     return 0;
   this->ptr_work_130 = work;
-  Sofdec = mwPlyCreateSofdec(p_Sofdec_params_2C);
-  v7 = Sofdec;
+  Sofdec = mwPlyCreateSofdec(p_Sofdec_params);
+  Sofdec2 = Sofdec;
   if ( !Sofdec )
     return 0;
   this->Sofdec_handle_8 = Sofdec;
-  language_8 = pSys->language_8;
-  if ( language_8 == 7 )
-    mwPlySetSubtitleCh(v7, 6);
+  language = pSys->language_8;
+  if ( language == 7 )
+    mwPlySetSubtitleCh(Sofdec2, 6);
   else
-    mwPlySetSubtitleCh(v7, language_8);
-  mwPlyStartFname(v7, this->vfs_path_136);
-  mwPlySetOutVol(v7, -100);
-  curRoomId_4FAC = pG->curRoomId_4FAC;
-  if ( curRoomId_4FAC != 0x500 && curRoomId_4FAC != 0x51D && curRoomId_4FAC != 0x51F )
+    mwPlySetSubtitleCh(Sofdec2, language);
+  mwPlyStartFname(Sofdec2, this->vfs_path_136);
+  mwPlySetOutVol(Sofdec2, -100);
+  curRoomId = pG->curRoomId_4FAC;
+  if ( curRoomId != ROOM_R500 && curRoomId != ROOM_R51D && curRoomId != ROOM_R51F )
     SndRoomStrStop(0);
   return 1;
 }
@@ -707,8 +708,9 @@ bool __thiscall cSofdec::startApp(cSofdec *this)
 // FO: 0x002CC0E0 | RVA: 0x002CCCE0 | VA: 0x006CCCE0 | address: VERIFIED
 // 1.1.0 FO: 0x002CC830 | RVA: 0x002CD430 | VA: 0x006CD430 | code: same
 // called by: cSofdec::ThreadMove, cSofdec::ThreadMove_0, cSofdec::initSub, cSofdec::initSub0
+// call: __thiscall
 //======================================================================
-void __thiscall cSofdec::initSync(cSofdec *this)
+void cSofdec::initSync(cSofdec *this)
 {
   if ( 512.0 != Screen.width )
     systemVISetBlack(1);
@@ -724,18 +726,17 @@ void __thiscall cSofdec::initSync(cSofdec *this)
   dword_86CD44 = 1;
   OSReport("Movie Play : %s \n", this->vfs_path_136);
 }
-// 86CCE0: using guessed type int dword_86CCE0;
-// 86CD44: using guessed type int dword_86CD44;
 
 //======================================================================
 // cSofdec::initWork
 // FO: 0x002CC1A0 | RVA: 0x002CCDA0 | VA: 0x006CCDA0 | address: VERIFIED
 // 1.1.0 FO: 0x002CC8F0 | RVA: 0x002CD4F0 | VA: 0x006CD4F0 | code: same
 // called by: cSofdec::ThreadMove, cSofdec::ThreadMove_0, cSofdec::initSub, cSofdec::initSub0
+// call: __thiscall
 //======================================================================
-bool __thiscall cSofdec::initWork(cSofdec *this, char *fname)
+bool cSofdec::initWork(cSofdec *this, char *fname)
 {
-  bool v4; // zf
+  bool flag;
 
   if ( cDvd::FileExistCheck(&Dvd, fname, 0) == 0xFFFFFFFF )
   {
@@ -744,13 +745,13 @@ bool __thiscall cSofdec::initWork(cSofdec *this, char *fname)
     if ( cDvd::FileExistCheck(&Dvd, this->movie_path_191, 0) == 0xFFFFFFFF )
       return 0;
   }
-  v4 = (this->flags_0 & 0x400) == 0;
+  flag = (this->flags_0 & 0x400) == 0;
   this->flags_STOP0_backup_180 = pG->Flags_STOP_0_170;
-  if ( v4 )
+  if ( flag )
     pG->Flags_STOP_0_170 = 0xFFFFFFFF;
-  v4 = (this->flags_0 & 0x400) == 0;
+  flag = (this->flags_0 & 0x400) == 0;
   this->flags_DISP0_backup_184 = pG->Flags_DISP_0_58;
-  if ( v4 )
+  if ( flag )
     pG->Flags_SYSTEM_0_54 |= SYS_TRANS_STOP;
   return 1;
 }
@@ -761,8 +762,9 @@ bool __thiscall cSofdec::initWork(cSofdec *this, char *fname)
 // 1.1.0 FO: 0x002CC9D0 | RVA: 0x002CD5D0 | VA: 0x006CD5D0 | code: same
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-char __stdcall return_0_2CCE80(int a1, int a2)
+char return_0_2CCE80(int a1, int a2)
 {
   return 0;
 }
@@ -772,8 +774,9 @@ char __stdcall return_0_2CCE80(int a1, int a2)
 // FO: 0x002CC290 | RVA: 0x002CCE90 | VA: 0x006CCE90 | address: VERIFIED
 // 1.1.0 FO: 0x002CC9E0 | RVA: 0x002CD5E0 | VA: 0x006CD5E0 | code: same
 // called by: cDvd::ErrCheck
+// call: __thiscall
 //======================================================================
-void __thiscall cSofdec::PlayPause(cSofdec *this, bool sw)
+void cSofdec::PlayPause(cSofdec *this, bool sw)
 {
   if ( sw )
   {
@@ -792,8 +795,9 @@ void __thiscall cSofdec::PlayPause(cSofdec *this, bool sw)
 // FO: 0x002CC2E0 | RVA: 0x002CCEE0 | VA: 0x006CCEE0 | address: VERIFIED
 // 1.1.0 FO: 0x002CCA30 | RVA: 0x002CD630 | VA: 0x006CD630 | code: same
 // called by: Event::RunEvtCancel
+// call: __thiscall
 //======================================================================
-void __thiscall cSofdec::PlayCancel(cSofdec *this)
+void cSofdec::PlayCancel(cSofdec *this)
 {
   this->flags_0 |= 0x20u;
 }
@@ -803,17 +807,18 @@ void __thiscall cSofdec::PlayCancel(cSofdec *this)
 // FO: 0x002CC2F0 | RVA: 0x002CCEF0 | VA: 0x006CCEF0 | address: VERIFIED
 // 1.1.0 FO: 0x002CCA40 | RVA: 0x002CD640 | VA: 0x006CD640 | code: same
 // called by: systemSoftReset
+// call: __thiscall
 //======================================================================
-void __thiscall cSofdec::ResetPlayCancel(cSofdec *this)
+void cSofdec::ResetPlayCancel(cSofdec *this)
 {
-  uint32_t Sofdec_handle_8; // ecx
+  uint32_t Sofdec_handle;
 
   if ( (pG->Flags_STATUS_0_501C[0] & STA_MOVIE_ON) != 0 )
   {
     this->flags_0 |= 0x20u;
-    Sofdec_handle_8 = this->Sofdec_handle_8;
-    if ( Sofdec_handle_8 )
-      mwPlyDestroy(Sofdec_handle_8);
+    Sofdec_handle = this->Sofdec_handle_8;
+    if ( Sofdec_handle )
+      mwPlyDestroy(Sofdec_handle);
     pG->Flags_STATUS_0_501C[0] &= ~STA_MOVIE_ON;
     pG->Flags_STATUS_0_501C[0] &= ~STA_MOVIE2_ON;
   }
@@ -824,11 +829,12 @@ void __thiscall cSofdec::ResetPlayCancel(cSofdec *this)
 // FO: 0x002CC350 | RVA: 0x002CCF50 | VA: 0x006CCF50 | address: VERIFIED
 // 1.1.0 FO: 0x002CCAA0 | RVA: 0x002CD6A0 | VA: 0x006CD6A0 | code: changed
 // called by: EventMgr::EvtReadExec, EventMgr::EvtReadExecEx, EventMgr::EvtReadExecFadeCnt, EventMgr::EvtReadExec_BlackOut, cSofdec::finishMovie, cSofdec::finishMovie2
+// call: __thiscall
 //======================================================================
-void __thiscall cSofdec::DispReset(cSofdec *this)
+void cSofdec::DispReset(cSofdec *this)
 {
-  uint8_t language_8; // al
-  int i; // esi
+  uint8_t language;
+  int i;
 
   if ( (pG->Flags_STATUS_0_501C[0] & STA_MOVIE_ON) != 0 )
   {
@@ -842,8 +848,8 @@ void __thiscall cSofdec::DispReset(cSofdec *this)
     pG->Flags_STATUS_0_501C[0] &= ~STA_MOVIE_ON;
     if ( (this->flags_0 & 0x400) == 0 )
     {
-      language_8 = pSys->language_8;
-      if ( !language_8 || language_8 == 6 || language_8 == 7 )
+      language = pSys->language_8;
+      if ( !language || language == 6 || language == 7 )
         MessageControl::setupFont(&cMesCtrl, 0x1C, 0x1C, (uint8_t *)pG->pStFnt_3C, 2u);
       for ( i = 0; i < 0x10; ++i )
         MessageControl::Delete(&cMesCtrl, i);
@@ -868,9 +874,9 @@ void __thiscall cSofdec::DispReset(cSofdec *this)
 // 1.1.0 FO: 0x002CCC10 | RVA: 0x002CD810 | VA: 0x006CD810 | code: same
 // called by: systemStartInit
 //======================================================================
-void __cdecl SofdecInit()
+void SofdecInit()
 {
-  int v0[8]; // [esp+0h] [ebp-24h] BYREF
+  int v0[8];
 
   *(float *)v0 = 59.939999;
   memset(&v0[1], 0, 0x1C);
@@ -883,27 +889,28 @@ void __cdecl SofdecInit()
 // FO: 0x002CC530 | RVA: 0x002CD130 | VA: 0x006CD130 | address: VERIFIED
 // 1.1.0 FO: 0x002CCC90 | RVA: 0x002CD890 | VA: 0x006CD890 | code: same
 // called by: cSofdec::drawTex_maybe
+// call: __thiscall
 //======================================================================
-void __thiscall cSofdec::drawQuad_or_drawPolygon_maybe(float (*this)[4])
+void cSofdec::drawQuad_or_drawPolygon_maybe(float (*this)[4])
 {
-  float *v1; // esi
-  int v2; // kr00_4
-  int v3; // kr04_4
-  s16 v4; // bx
-  float wd; // [esp+8h] [ebp-8Ch]
-  f32 xT; // [esp+Ch] [ebp-88h]
-  __int16 v7; // [esp+24h] [ebp-70h]
-  __int16 v8; // [esp+28h] [ebp-6Ch]
-  float ab[3][4]; // [esp+30h] [ebp-64h] BYREF
-  float m[3][4]; // [esp+60h] [ebp-34h] BYREF
+  float *v1;
+  int v2;
+  int v3;
+  s16 v4;
+  float wd;
+  f32 xT;
+  int16_t v7;
+  int16_t v8;
+  float ab[3][4];
+  float m[3][4];
 
   v1 = (float *)this;
   cSofdec::setCamera(this);
-  v2 = *((_DWORD *)v1 + 0x1C);
-  v3 = *((_DWORD *)v1 + 0x1D);
-  v7 = *((_WORD *)v1 + 0x38);
+  v2 = *((uint32_t *)v1 + 0x1C);
+  v3 = *((uint32_t *)v1 + 0x1D);
+  v7 = *((uint16_t *)v1 + 0x38);
   xT = (float)Rmode.efbHeight;
-  v8 = *((_WORD *)v1 + 0x3A);
+  v8 = *((uint16_t *)v1 + 0x3A);
   wd = (float)Rmode.fbWidth;
   GXSetViewport(0.0, 0.0, wd, xT, 0.0, 1.0);
   GXSetScissor(0, 0, Rmode.fbWidth, Rmode.efbHeight);
@@ -930,32 +937,33 @@ void __thiscall cSofdec::drawQuad_or_drawPolygon_maybe(float (*this)[4])
 // FO: 0x002CC700 | RVA: 0x002CD300 | VA: 0x006CD300 | address: VERIFIED
 // 1.1.0 FO: 0x002CCE60 | RVA: 0x002CDA60 | VA: 0x006CDA60 | code: same
 // called by: cSofdec::loadMvFrmFx
+// call: __thiscall
 //======================================================================
-void __thiscall cSofdec::allocTexMem(cSofdec *this, int a2, int a3, int a4)
+void cSofdec::allocTexMem(cSofdec *this, int a2, int a3, int height)
 {
-  size_t v5; // eax
-  char *v6; // ecx
-  u16 v8; // bx
-  u16 v9; // di
-  char *v10; // ecx
-  size_t v11; // [esp-30h] [ebp-3Ch]
+  size_t gXGetTexBufferSizeRet;
+  char *v6;
+  u16 height2;
+  u16 width;
+  char *v10;
+  size_t Size;
 
   if ( dword_86CD38 )
   {
     if ( dword_86CD38 == 1 )
     {
-      *(_DWORD *)a2 = (a3 + 0x1F) & 0xFFFFFFE0;
-      *(_DWORD *)(a2 + 4) = a4;
-      v5 = GXGetTexBufferSize((a3 + 0x1F) & 0xFFE0, a4, 6u, 0, 0);
-      *(_DWORD *)(a2 + 0x50) = v5;
+      *(uint32_t *)a2 = (a3 + 0x1F) & 0xFFFFFFE0;
+      *(uint32_t *)(a2 + 4) = height;
+      gXGetTexBufferSizeRet = GXGetTexBufferSize((a3 + 0x1F) & 0xFFE0, height, 6u, 0, 0);
+      *(uint32_t *)(a2 + 0x50) = gXGetTexBufferSizeRet;
       v6 = (char *)MWSFD_ADDR + 0x428000;
-      *(_DWORD *)(a2 + 0x48) = (char *)MWSFD_ADDR + 0x428000;
-      *(_DWORD *)(a2 + 0x4C) = (char *)MWSFD_ADDR + 0x4D0000;
-      memset(v6, 0, v5);
-      memset(*(void **)(a2 + 0x4C), 0, *(_DWORD *)(a2 + 0x50));
-      if ( *(_DWORD *)(a2 + 0x48) )
+      *(uint32_t *)(a2 + 0x48) = (char *)MWSFD_ADDR + 0x428000;
+      *(uint32_t *)(a2 + 0x4C) = (char *)MWSFD_ADDR + 0x4D0000;
+      memset(v6, 0, gXGetTexBufferSizeRet);
+      memset(*(void **)(a2 + 0x4C), 0, *(uint32_t *)(a2 + 0x50));
+      if ( *(uint32_t *)(a2 + 0x48) )
       {
-        cSofdec::clrTexMem(this, (_DWORD *)a2);
+        cSofdec::clrTexMem(this, (uint32_t *)a2);
         dword_86CD3C = 0;
       }
       else
@@ -966,24 +974,24 @@ void __thiscall cSofdec::allocTexMem(cSofdec *this, int a2, int a3, int a4)
   }
   else
   {
-    v8 = a4 / 2;
-    v9 = (a3 / 2 + 0x1F) & 0xFFE0;
-    *(_DWORD *)a2 = (2 * v9 + 0x1F) & 0xFFE0;
-    *(_DWORD *)(a2 + 4) = (unsigned __int16)a4;
-    *(_DWORD *)(a2 + 0x4C) = GXGetTexBufferSize((2 * v9 + 0x1F) & 0xFFE0, a4, 1u, 0, 0);
-    *(_DWORD *)(a2 + 0x54) = GXGetTexBufferSize(v9, v8, 3u, 0, 0);
+    height2 = height / 2;
+    width = (a3 / 2 + 0x1F) & 0xFFE0;
+    *(uint32_t *)a2 = (2 * width + 0x1F) & 0xFFE0;
+    *(uint32_t *)(a2 + 4) = (uint16_t)height;
+    *(uint32_t *)(a2 + 0x4C) = GXGetTexBufferSize((2 * width + 0x1F) & 0xFFE0, height, 1u, 0, 0);
+    *(uint32_t *)(a2 + 0x54) = GXGetTexBufferSize(width, height2, 3u, 0, 0);
     v10 = (char *)MWSFD_ADDR + 0x428000;
-    v11 = *(_DWORD *)(a2 + 0x4C);
-    *(_DWORD *)(a2 + 0x48) = (char *)MWSFD_ADDR + 0x428000;
-    *(_DWORD *)(a2 + 0x50) = &byte_452D06[(_DWORD)MWSFD_ADDR + 0x8A];
-    memset(v10, 0, v11);
-    memset(*(void **)(a2 + 0x50), 0, *(_DWORD *)(a2 + 0x54));
-    cSofdec::clrTexMem(this, (_DWORD *)a2);
+    Size = *(uint32_t *)(a2 + 0x4C);
+    *(uint32_t *)(a2 + 0x48) = (char *)MWSFD_ADDR + 0x428000;
+    *(uint32_t *)(a2 + 0x50) = &byte_452D06[(uint32_t)MWSFD_ADDR + 0x8A];
+    memset(v10, 0, Size);
+    memset(*(void **)(a2 + 0x50), 0, *(uint32_t *)(a2 + 0x54));
+    cSofdec::clrTexMem(this, (uint32_t *)a2);
     GXInitTexObj_0(
       (GXTexObj *)(a2 + 8),
       *(void **)(a2 + 0x48),
-      *(_WORD *)a2,
-      *(_WORD *)(a2 + 4),
+      *(uint16_t *)a2,
+      *(uint16_t *)(a2 + 4),
       (GXTexFmt)1,
       (GXTexWrapMode)0,
       (GXTexWrapMode)0,
@@ -991,35 +999,34 @@ void __thiscall cSofdec::allocTexMem(cSofdec *this, int a2, int a3, int a4)
     GXInitTexObj_0(
       (GXTexObj *)(a2 + 0x28),
       *(void **)(a2 + 0x50),
-      v9,
-      v8,
+      width,
+      height2,
       (GXTexFmt)3,
       (GXTexWrapMode)0,
       (GXTexWrapMode)0,
       0);
   }
 }
-// 86CD38: using guessed type int dword_86CD38;
-// 86CD3C: using guessed type int dword_86CD3C;
 
 //======================================================================
 // cSofdec::finishMovie
 // FO: 0x002CC900 | RVA: 0x002CD500 | VA: 0x006CD500 | address: VERIFIED
 // 1.1.0 FO: 0x002CD060 | RVA: 0x002CDC60 | VA: 0x006CDC60 | code: same
 // called by: cSofdec::Move
+// call: __thiscall
 //======================================================================
-void __thiscall cSofdec::finishMovie(cSofdec *this)
+void cSofdec::finishMovie(cSofdec *this)
 {
-  bool v2; // zf
-  int v3; // eax
+  bool flag;
+  int v3;
 
   dword_86CD44 = 0;
   OSReport("Movie Stop : %s \n", this->vfs_path_136);
   mwPlyDestroy(this->Sofdec_handle_8);
   v3 = dword_86CD38;
-  v2 = dword_86CD38 == 0;
+  flag = dword_86CD38 == 0;
   this->Sofdec_handle_8 = 0;
-  if ( v2 )
+  if ( flag )
   {
     if ( !dword_86CD28[0] )
       goto LABEL_8;
@@ -1038,22 +1045,18 @@ LABEL_8:
   pG->Flags_STATUS_0_501C[0] &= ~STA_MOVIE2_ON;
   CleanupD3DResources();
 }
-// 86CD28: using guessed type int dword_86CD28[];
-// 86CD2C: using guessed type int dword_86CD2C;
-// 86CD30: using guessed type int dword_86CD30;
-// 86CD38: using guessed type int dword_86CD38;
-// 86CD44: using guessed type int dword_86CD44;
 
 //======================================================================
 // cSofdec::finishMovie2
 // FO: 0x002CC9B0 | RVA: 0x002CD5B0 | VA: 0x006CD5B0 | address: VERIFIED
 // 1.1.0 FO: 0x002CD110 | RVA: 0x002CDD10 | VA: 0x006CDD10 | code: same
 // called by: cSofdec::Move_unused, cSofdec::ThreadMove
+// call: __thiscall
 //======================================================================
-void __thiscall cSofdec::finishMovie2(cSofdec *this)
+void cSofdec::finishMovie2(cSofdec *this)
 {
-  bool v2; // zf
-  int v3; // eax
+  bool flag;
+  int v3;
 
   dword_86CD44 = 0;
   OSReport("Movie Stop2 : %s \n", this->vfs_path_136);
@@ -1061,9 +1064,9 @@ void __thiscall cSofdec::finishMovie2(cSofdec *this)
   FadeSet(FADE_NO_ROOM, 0, 0xFF000000, 0, 0, 0);
   mwPlyDestroy(this->Sofdec_handle_8);
   v3 = dword_86CD38;
-  v2 = dword_86CD38 == 0;
+  flag = dword_86CD38 == 0;
   this->Sofdec_handle_8 = 0;
-  if ( v2 )
+  if ( flag )
   {
     if ( !dword_86CD28[0] )
       goto LABEL_8;
@@ -1082,11 +1085,6 @@ LABEL_8:
     cSofdec::DispReset(this);
   pG->Flags_STATUS_0_501C[0] &= ~STA_MOVIE2_ON;
 }
-// 86CD28: using guessed type int dword_86CD28[];
-// 86CD2C: using guessed type int dword_86CD2C;
-// 86CD30: using guessed type int dword_86CD30;
-// 86CD38: using guessed type int dword_86CD38;
-// 86CD44: using guessed type int dword_86CD44;
 
 //======================================================================
 // cSofdec::drawTex_maybe
@@ -1095,9 +1093,9 @@ LABEL_8:
 // GameCube name: cSofdec::drawTex
 // address taken by: cSofdec::draw
 //======================================================================
-void __cdecl cSofdec::drawTex_maybe(float *a1)
+void cSofdec::drawTex_maybe(float *a1)
 {
-  float m[3][4]; // [esp+4h] [ebp-34h] BYREF
+  float m[3][4];
 
   if ( dword_86CD38 )
   {
@@ -1129,17 +1127,17 @@ void __cdecl cSofdec::drawTex_maybe(float *a1)
     restoreTevPrm();
   }
 }
-// 86CD38: using guessed type int dword_86CD38;
 
 //======================================================================
 // cSofdec::loadMvFrmFx
 // FO: 0x002CCC10 | RVA: 0x002CD810 | VA: 0x006CD810 | address: VERIFIED
 // 1.1.0 FO: 0x002CD370 | RVA: 0x002CDF70 | VA: 0x006CDF70 | code: same
 // called by: cSofdec::appMain
+// call: __thiscall
 //======================================================================
-int __thiscall cSofdec::loadMvFrmFx(cSofdec *this, int a2, int *a3)
+int cSofdec::loadMvFrmFx(cSofdec *this, int a2, int *a3)
 {
-  int result; // eax
+  int result;
 
   if ( dword_86CD38 )
   {
@@ -1163,29 +1161,21 @@ int __thiscall cSofdec::loadMvFrmFx(cSofdec *this, int a2, int *a3)
   }
   return result;
 }
-// 83B9: using guessed type int __cdecl j_DCFlushRangeNoSync_nullsub(_DWORD, _DWORD);
-// 86CCE0: using guessed type int dword_86CCE0;
-// 86CCE4: using guessed type int dword_86CCE4;
-// 86CD28: using guessed type int dword_86CD28[];
-// 86CD2C: using guessed type int dword_86CD2C;
-// 86CD30: using guessed type int dword_86CD30;
-// 86CD34: using guessed type int dword_86CD34;
-// 86CD38: using guessed type int dword_86CD38;
-// 86CD3C: using guessed type int dword_86CD3C;
 
 //======================================================================
 // cSofdec::appMain
 // FO: 0x002CCD10 | RVA: 0x002CD910 | VA: 0x006CD910 | address: VERIFIED
 // 1.1.0 FO: 0x002CD470 | RVA: 0x002CE070 | VA: 0x006CE070 | code: same
 // called by: cSofdec::Move, cSofdec::Move_unused, cSofdec::ThreadMove
+// call: __thiscall
 //======================================================================
-bool __thiscall cSofdec::appMain(cSofdec *this)
+bool cSofdec::appMain(cSofdec *this)
 {
-  uint32_t v2; // eax
-  bool v3; // zf
-  int Stat; // eax
-  uint32_t flags_0; // ebx
-  int v7[42]; // [esp+8h] [ebp-ACh] BYREF
+  uint32_t v2;
+  bool flag;
+  int Stat;
+  uint32_t flags;
+  int v7[42];
 
   if ( (this->flags_0 & 0x400) == 0 && ((Joy[0].trg_18 & 0x2000) != 0 || (Key.btn_trg_20.lo & 0x20000000) != 0) )
     this->flags_0 |= 0x20u;
@@ -1193,7 +1183,7 @@ bool __thiscall cSofdec::appMain(cSofdec *this)
   {
     ADXM_WaitVsync();
     ADXM_ExecMain();
-    mwPlyGetCurFrm((_DWORD *)this->Sofdec_handle_8, v7);
+    mwPlyGetCurFrm((uint32_t *)this->Sofdec_handle_8, v7);
     if ( v7[0] )
     {
       if ( !dword_86CD40 )
@@ -1202,7 +1192,7 @@ bool __thiscall cSofdec::appMain(cSofdec *this)
       qmemcpy(&this->Sofdec_FrmObj_88, v7, sizeof(this->Sofdec_FrmObj_88));
       mwPlyRelCurFrm((char *)this->Sofdec_handle_8);
     }
-    Stat = mwPlyGetStat((_DWORD *)this->Sofdec_handle_8);
+    Stat = mwPlyGetStat((uint32_t *)this->Sofdec_handle_8);
     if ( Stat == 2 )
     {
       pG->Flags_STATUS_0_501C[0] |= STA_MOVIE2_ON;
@@ -1215,10 +1205,10 @@ bool __thiscall cSofdec::appMain(cSofdec *this)
     }
     else if ( Stat == 3 || Stat == 4 )
     {
-      flags_0 = this->flags_0;
-      if ( (flags_0 & 0x400) != 0 && (flags_0 & 0x1000) == 0 )
+      flags = this->flags_0;
+      if ( (flags & 0x400) != 0 && (flags & 0x1000) == 0 )
         goto LABEL_24;
-      v3 = (flags_0 & 0x2000) == 0;
+      flag = (flags & 0x2000) == 0;
       goto LABEL_23;
     }
     this->unk_80 = Stat;
@@ -1228,27 +1218,27 @@ bool __thiscall cSofdec::appMain(cSofdec *this)
   this->flags_0 = v2;
   if ( (v2 & 0x400) != 0 && (v2 & 0x1000) == 0 )
     goto LABEL_24;
-  v3 = (v2 & 0x2000) == 0;
+  flag = (v2 & 0x2000) == 0;
 LABEL_23:
-  if ( !v3 )
+  if ( !flag )
 LABEL_24:
     pG->Flags_SYSTEM_0_54 |= SYS_SCREEN_STOP;
   return 0;
 }
-// 86CD40: using guessed type int dword_86CD40;
 
 //======================================================================
 // cSofdec::draw
 // FO: 0x002CCEF0 | RVA: 0x002CDAF0 | VA: 0x006CDAF0 | address: VERIFIED
 // 1.1.0 FO: 0x002CD650 | RVA: 0x002CE250 | VA: 0x006CE250 | code: same
 // called by: cSofdec::Move, cSofdec::Move_unused, cSofdec::ThreadMove
+// call: __thiscall
 //======================================================================
-void __thiscall cSofdec::draw(cSofdec *this)
+void cSofdec::draw(cSofdec *this)
 {
-  bool v2; // zf
-  uint32_t v3; // eax
-  int i; // esi
-  int v5[5]; // [esp+10h] [ebp-18h] BYREF
+  bool flag;
+  uint32_t strtolRet;
+  int i;
+  int v5[5];
 
   if ( this->unk_80 >= 2 )
   {
@@ -1259,18 +1249,18 @@ void __thiscall cSofdec::draw(cSofdec *this)
       this->is_inited_17C = 0;
       FadeKillAll();
     }
-    v2 = (this->flags_0 & 0x400) == 0;
+    flag = (this->flags_0 & 0x400) == 0;
     this->last_drawn_frame_18E = this->Sofdec_FrmObj_88.fno;
-    if ( v2 )
+    if ( flag )
     {
       if ( IsSubtitleOn() && mwPlyGetSubtitle((int *)this->Sofdec_handle_8, this->subtitle_string, 0x10, v5) )
       {
         if ( !byte_86CFEE )
         {
-          v3 = strtol(this->subtitle_string, 0, 0);
+          strtolRet = strtol(this->subtitle_string, 0, 0);
           MessageControl::MesSet(
             &cMesCtrl,
-            v3,
+            strtolRet,
             0x64,
             0x14F - SLOBYTE(cMesCtrl.m_Msg_8[0].m_line_gap_7A) - cMesCtrl.m_Msg_8[0].m_font_h_1D,
             0x1001054u,
@@ -1289,16 +1279,15 @@ void __thiscall cSofdec::draw(cSofdec *this)
     }
   }
 }
-// 86CC70: using guessed type float data[7][4];
-// 86CFEE: using guessed type char byte_86CFEE;
 
 //======================================================================
 // cSofdec::Move
 // FO: 0x002CD080 | RVA: 0x002CDC80 | VA: 0x006CDC80 | address: VERIFIED
 // 1.1.0 FO: 0x002CD7E0 | RVA: 0x002CE3E0 | VA: 0x006CE3E0 | code: same
 // called by: cSofdec::ThreadMove_0
+// call: __thiscall
 //======================================================================
-bool __thiscall cSofdec::Move(cSofdec *this)
+bool cSofdec::Move(cSofdec *this)
 {
   if ( dword_86CD48 )
   {
@@ -1322,7 +1311,6 @@ bool __thiscall cSofdec::Move(cSofdec *this)
   FadeSet(FADE_NO_ROOM, 0xFF000000, 0, 0xAu, 0, 0x80000000);
   return 1;
 }
-// 86CD48: using guessed type int dword_86CD48;
 
 //======================================================================
 // cSofdec::Move_unused
@@ -1330,14 +1318,15 @@ bool __thiscall cSofdec::Move(cSofdec *this)
 // 1.1.0 FO: 0x002CD8B0 | RVA: 0x002CE4B0 | VA: 0x006CE4B0 | code: same
 // GameCube name: cSofdec::Move
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-bool __thiscall cSofdec::Move_unused(cSofdec *this)
+bool cSofdec::Move_unused(cSofdec *this)
 {
-  bool v2; // bl
+  bool appMainRet;
 
-  v2 = cSofdec::appMain(this);
+  appMainRet = cSofdec::appMain(this);
   cSofdec::draw(this);
-  if ( v2 )
+  if ( appMainRet )
     return 0;
   cSofdec::finishMovie2(this);
   return 1;
@@ -1350,7 +1339,7 @@ bool __thiscall cSofdec::Move_unused(cSofdec *this)
 // GameCube name: cSofdec::ThreadMove
 // address taken by: cSofdec::initSub
 //======================================================================
-void __cdecl __noreturn cSofdec::ThreadMove_0(cSofdec *pThis)
+void cSofdec::ThreadMove_0(cSofdec *pThis)
 {
   if ( cSofdec::initWork(pThis, pThis->movie_path_191) )
   {
@@ -1373,9 +1362,9 @@ void __cdecl __noreturn cSofdec::ThreadMove_0(cSofdec *pThis)
 // 1.1.0 FO: 0x002CD980 | RVA: 0x002CE580 | VA: 0x006CE580 | code: same
 // address taken by: cSofdec::initSub0
 //======================================================================
-void __cdecl __noreturn cSofdec::ThreadMove(cSofdec *pThis)
+void cSofdec::ThreadMove(cSofdec *pThis)
 {
-  bool v1; // bl
+  bool appMainRet;
 
   if ( cSofdec::initWork(pThis, pThis->movie_path_191) )
   {
@@ -1385,9 +1374,9 @@ void __cdecl __noreturn cSofdec::ThreadMove(cSofdec *pThis)
     cSofdec::initSync(pThis);
     while ( 1 )
     {
-      v1 = cSofdec::appMain(pThis);
+      appMainRet = cSofdec::appMain(pThis);
       cSofdec::draw(pThis);
-      if ( !v1 )
+      if ( !appMainRet )
         break;
       TaskSleep(1u);
     }
@@ -1403,10 +1392,11 @@ void __cdecl __noreturn cSofdec::ThreadMove(cSofdec *pThis)
 // FO: 0x002CD2D0 | RVA: 0x002CDED0 | VA: 0x006CDED0 | address: VERIFIED
 // 1.1.0 FO: 0x002CDA30 | RVA: 0x002CE630 | VA: 0x006CE630 | code: same
 // called by: cSofdec::Initialize, cSofdec::Initialize_1_unused, cSofdec::Initialize_2_unused
+// call: __thiscall
 //======================================================================
-bool __thiscall cSofdec::initSub(cSofdec *this, char *fname, uint32_t flag)
+bool cSofdec::initSub(cSofdec *this, char *fname, uint32_t flag)
 {
-  bool result; // al
+  bool result;
 
   if ( (pG->Flags_STATUS_0_501C[0] & STA_MOVIE_ON) != 0 )
     return 0;
@@ -1447,17 +1437,17 @@ bool __thiscall cSofdec::initSub(cSofdec *this, char *fname, uint32_t flag)
     SndAllStop();
   return 1;
 }
-// 86CD48: using guessed type int dword_86CD48;
 
 //======================================================================
 // cSofdec::initSub0
 // FO: 0x002CD430 | RVA: 0x002CE030 | VA: 0x006CE030 | address: VERIFIED
 // 1.1.0 FO: 0x002CDB90 | RVA: 0x002CE790 | VA: 0x006CE790 | code: same
 // called by: cSofdec::Initialize_0
+// call: __thiscall
 //======================================================================
-bool __thiscall cSofdec::initSub0(cSofdec *this, char *fname, uint32_t flag)
+bool cSofdec::initSub0(cSofdec *this, char *fname, uint32_t flag)
 {
-  bool result; // al
+  bool result;
 
   if ( (pG->Flags_STATUS_0_501C[0] & STA_MOVIE_ON) != 0 )
     return 0;
@@ -1494,8 +1484,9 @@ bool __thiscall cSofdec::initSub0(cSofdec *this, char *fname, uint32_t flag)
 // FO: 0x002CD560 | RVA: 0x002CE160 | VA: 0x006CE160 | address: VERIFIED
 // 1.1.0 FO: 0x002CDCC0 | RVA: 0x002CE8C0 | VA: 0x006CE8C0 | code: same
 // called by: EventMgr::EvtReadExec, EventMgr::EvtReadExecEx, EventMgr::EvtReadExecFadeCnt, EyeOfAdaResult, R120Event, R214_elevatorPrompt_46B4F0, R239_elevatorPrompt_5BC510, R500_InitializeCutsceneSequence (+10 more)
+// call: __thiscall
 //======================================================================
-bool __thiscall cSofdec::Initialize(cSofdec *this, char *fname, uint32_t flag)
+bool cSofdec::Initialize(cSofdec *this, char *fname, uint32_t flag)
 {
   return cSofdec::initSub(this, fname, flag);
 }
@@ -1506,8 +1497,9 @@ bool __thiscall cSofdec::Initialize(cSofdec *this, char *fname, uint32_t flag)
 // 1.1.0 FO: 0x002CDCD0 | RVA: 0x002CE8D0 | VA: 0x006CE8D0 | code: same
 // GameCube name: cSofdec::Initialize
 // called by: EventMgr::EvtReadExec_BlackOut
+// call: __thiscall
 //======================================================================
-bool __thiscall cSofdec::Initialize_0(cSofdec *this, char *fname, uint32_t flag)
+bool cSofdec::Initialize_0(cSofdec *this, char *fname, uint32_t flag)
 {
   return cSofdec::initSub_0(this, fname, flag);
 }
@@ -1517,13 +1509,14 @@ bool __thiscall cSofdec::Initialize_0(cSofdec *this, char *fname, uint32_t flag)
 // FO: 0x002CD580 | RVA: 0x002CE180 | VA: 0x006CE180 | address: VERIFIED
 // 1.1.0 FO: 0x002CDCE0 | RVA: 0x002CE8E0 | VA: 0x006CE8E0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-bool __thiscall cSofdec::Initialize_1_unused(cSofdec *this, cString *fname, uint32_t flag)
+bool cSofdec::Initialize_1_unused(cSofdec *this, cString *fname, uint32_t flag)
 {
-  char *v4; // eax
+  char *cStrRet;
 
-  v4 = cString::c_str(fname);
-  return cSofdec::initSub(this, v4, flag);
+  cStrRet = cString::c_str(fname);
+  return cSofdec::initSub(this, cStrRet, flag);
 }
 
 //======================================================================
@@ -1531,8 +1524,9 @@ bool __thiscall cSofdec::Initialize_1_unused(cSofdec *this, cString *fname, uint
 // FO: 0x002CD5B0 | RVA: 0x002CE1B0 | VA: 0x006CE1B0 | address: VERIFIED
 // 1.1.0 FO: 0x002CDD10 | RVA: 0x002CE910 | VA: 0x006CE910 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-bool __thiscall cSofdec::Initialize_2_unused(cSofdec *this, uint16_t file_no, uint32_t flag)
+bool cSofdec::Initialize_2_unused(cSofdec *this, uint16_t file_no, uint32_t flag)
 {
   return cSofdec::initSub(this, (char *)FileTbl[file_no].path, flag);
 }
@@ -1548,6 +1542,4 @@ void dynInit_flt_86CD4C_plusPi_6FE3A0()
 {
   flt_86CD4C = flt_8148F8 + 3.141592741012573;
 }
-// 8148F8: using guessed type float flt_8148F8;
-// 86CD4C: using guessed type float flt_86CD4C;
 

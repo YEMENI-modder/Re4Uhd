@@ -13,10 +13,11 @@ float flt_87C520; // weak | EXE VA 0x00C78CA0 (1.1.0: 0x00C7C520) VERIFIED
 // FO: 0x0043E500 | RVA: 0x0043F100 | VA: 0x0083F100 | address: VERIFIED
 // 1.1.0 FO: 0x0043F720 | RVA: 0x00440320 | VA: 0x00840320 | code: same
 // called by: nobody found
+// call: void __usercall st3_set(int a1@<eax>, void (__stdcall *a2)()@<ecx>, void (__stdcall *a3)())
 //======================================================================
-void __usercall st3_set(int a1@<eax>, void (__stdcall *a2)()@<ecx>, void (__stdcall *a3)())
+void st3_set(int a1, void (*a2)(), void (*a3)())
 {
-  int v3; // eax
+  int v3;
 
   v3 = a1;
   St3_data_tbl[v3].pInit_4 = a2;
@@ -29,7 +30,7 @@ void __usercall st3_set(int a1@<eax>, void (__stdcall *a2)()@<ecx>, void (__stdc
 // 1.1.0 FO: 0x0043F750 | RVA: 0x00440350 | VA: 0x00840350 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl prologSt3()
+void prologSt3()
 {
   St3_data_tbl[0].pInit_4 = R300Init;
   St3_data_tbl[0].pMain_8 = R300Main;
@@ -176,19 +177,19 @@ void unresolvedSt3()
 // 1.1.0 FO: 0x0043FDC0 | RVA: 0x004409C0 | VA: 0x008409C0 | code: same
 // called by: Evt_R331S10_Func, Evt_R331S10_Func_R353, Evt_R331S10_Func_R357, Evt_R332S10_Func, Evt_R332S10_Func_R354, Evt_R332S10_Func_R355, Evt_R332S10_Func_R356, Evt_R333S00_Func (+4 more)
 //======================================================================
-void __cdecl st3_setCountDownTimer(int frame)
+void st3_setCountDownTimer(int frame)
 {
-  int v1; // eax
-  uint32_t v2; // eax
+  int frame2;
+  uint32_t frame3;
 
-  v1 = frame;
+  frame2 = frame;
   if ( frame < 0 )
-    v1 = 0;
+    frame2 = 0;
   Cckpt.m_CountDown_98.m_state_0 |= 1u;
-  CountDown::initTimeFrame(&Cckpt.m_CountDown_98, v1);
+  CountDown::initTimeFrame(&Cckpt.m_CountDown_98, frame2);
   CountDown::warnTime(&Cckpt.m_CountDown_98, 0, 0xA, 0);
-  v2 = CountDown::getFrame(&Cckpt.m_CountDown_98);
-  SetFree(FW_ST3_COUND_DOWN, v2);
+  frame3 = CountDown::getFrame(&Cckpt.m_CountDown_98);
+  SetFree(FW_ST3_COUND_DOWN, frame3);
 }
 
 //======================================================================
@@ -210,7 +211,7 @@ int st3_getCountDownTimer()
 //======================================================================
 void st3_startCountDown()
 {
-  uint32_t Free; // eax
+  uint32_t Free;
 
   pG->Flags_SCENARIO_2_52D4[0] &= ~SCF_ST3_COUNT_DOWN_DIE;
   if ( SLOBYTE(pG->Flags_SCENARIO_1_52D0[0]) >= 0 )
@@ -257,8 +258,8 @@ void Cckpt_stopCountdown_43F8D0()
 //======================================================================
 void st3_dieDemoEvent()
 {
-  int i; // esi
-  int v1; // esi
+  int i;
+  int v1;
 
   SceEventStart(0);
   SceSleep(1u);
@@ -306,7 +307,7 @@ void st3_dieDemoEvent()
 //======================================================================
 void st3_checkCountDown()
 {
-  uint32_t Frame; // eax
+  uint32_t Frame;
 
   if ( SLOBYTE(pG->Flags_SCENARIO_1_52D0[0]) < 0 )
   {
@@ -330,13 +331,13 @@ void st3_checkCountDown()
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-BOOL __cdecl isTimeCrossed_43FB40(int a1, float *a2)
+BOOL isTimeCrossed_43FB40(int a1, float *a2)
 {
-  double v2; // st6
-  BOOL result; // eax
-  float v4; // [esp+8h] [ebp+8h]
-  float v5; // [esp+8h] [ebp+8h]
-  float v6; // [esp+8h] [ebp+8h]
+  double v2;
+  BOOL result;
+  float v4;
+  float v5;
+  float deltaTime;
 
   v4 = (float)a1;
   v2 = v4;
@@ -344,8 +345,8 @@ BOOL __cdecl isTimeCrossed_43FB40(int a1, float *a2)
   result = 0;
   if ( v5 > (double)*a2 )
   {
-    v6 = v2 - pG->deltaTime_70;
-    if ( v6 < (double)*a2 )
+    deltaTime = v2 - pG->deltaTime_70;
+    if ( deltaTime < (double)*a2 )
       return 1;
   }
   return result;
@@ -362,6 +363,4 @@ void dynInit_flt_87C520_plusPi_7000B0()
 {
   flt_87C520 = flt_820954 + 3.141592741012573;
 }
-// 820954: using guessed type float flt_820954;
-// 87C520: using guessed type float flt_87C520;
 

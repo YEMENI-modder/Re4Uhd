@@ -14,13 +14,14 @@ float flt_73219C[] = { 30.0 }; // weak | EXE VA 0x00B30D3C (1.1.0: 0x00B3219C) V
 // FO: 0x0050EC70 | RVA: 0x0050F870 | VA: 0x0090F870 | address: VERIFIED
 // 1.1.0 FO: 0x0050FEE0 | RVA: 0x00510AE0 | VA: 0x00910AE0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cObjShotgunWep33::init(cObjShotgunWep33 *this, cModel *pMod)
+void cObjShotgunWep33::init(cObjShotgunWep33 *this, cModel *pMod)
 {
-  cParts *PartsPtr; // eax
-  cParts *childParts_F4; // edx
-  Vec a4; // [esp+8h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+14h] [ebp-10h] BYREF
+  cParts *PartsPtr;
+  cParts *childParts;
+  Vec vec2;
+  Vec vec3;
 
   if ( cModel::modelInit(
          this,
@@ -29,22 +30,22 @@ void __thiscall cObjShotgunWep33::init(cObjShotgunWep33 *this, cModel *pMod)
   {
     this->atari_2B4.m_flag_1A &= 0xFCFFu;
     PartsPtr = cModel::getPartsPtr(pMod, 0xA);
-    childParts_F4 = this->childParts_F4;
-    a4.x = 0.0;
-    a4.y = 0.0;
-    childParts_F4->pParent_6C = PartsPtr;
-    a4.z = 0.0;
-    a5.x = 500.0;
-    a5.y = 0.0;
-    a5.z = 0.0;
-    cLightInfo::init2(&this->LightInfo_164, 1u, 1, &a4, &a5, 1u);
+    childParts = this->childParts_F4;
+    vec2.x = 0.0;
+    vec2.y = 0.0;
+    childParts->pParent_6C = PartsPtr;
+    vec2.z = 0.0;
+    vec3.x = 500.0;
+    vec3.y = 0.0;
+    vec3.z = 0.0;
+    cLightInfo::init2(&this->LightInfo_164, 1u, 1, &vec2, &vec3, 1u);
     this->m_pParent_34C = pMod;
     this->itemId_350 = 0x2C;
     this->motionDataBackup_32C = (uint16_t *)((char *)pG->pWep_44 + pG->pWep_44[0x31]);
     cObjWep::resetMotion(this);
     this->bureX_334 = 0.10000737;
     this->bureY_338 = 0.049916416;
-    *(_WORD *)this->shotFrame_344 = 0x2E2E;
+    *(uint16_t *)this->shotFrame_344 = 0x2E2E;
     this->bureSpeedX_33C = 0.0049986229;
     this->shotFrame_344[2] = 0x2E;
     this->bureSpeedY_340 = 0.0049986229;
@@ -60,34 +61,35 @@ void __thiscall cObjShotgunWep33::init(cObjShotgunWep33 *this, cModel *pMod)
 // FO: 0x0050EDE0 | RVA: 0x0050F9E0 | VA: 0x0090F9E0 | address: VERIFIED
 // 1.1.0 FO: 0x00510050 | RVA: 0x00510C50 | VA: 0x00910C50 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cObjShotgunWep33::moveReload(cObjShotgunWep33 *this)
+void cObjShotgunWep33::moveReload(cObjShotgunWep33 *this)
 {
-  uint8_t weapon_lv_reload_4FCA; // al
-  int v3; // edi
-  int v4; // edi
-  cParts *PartsPtr; // eax
-  uint32_t v6; // eax
-  uint16_t *v7; // eax
+  uint8_t weapon_lv_reload;
+  int weapon_lv_reload2;
+  int weapon_lv_reload3;
+  cParts *PartsPtr;
+  uint32_t pWep;
+  uint16_t *mot;
 
-  weapon_lv_reload_4FCA = pG->weapon_lv_reload_4FCA;
-  v3 = weapon_lv_reload_4FCA;
+  weapon_lv_reload = pG->weapon_lv_reload_4FCA;
+  weapon_lv_reload2 = weapon_lv_reload;
   if ( !this->r_no_1_353 )
   {
-    if ( weapon_lv_reload_4FCA == 1 )
+    if ( weapon_lv_reload == 1 )
     {
-      v6 = pG->pWep_44[0x2D];
+      pWep = pG->pWep_44[0x2D];
     }
     else
     {
-      if ( weapon_lv_reload_4FCA == 2 )
+      if ( weapon_lv_reload == 2 )
       {
-        v7 = (uint16_t *)((char *)pG->pWep_44 + pG->pWep_44[0x2F]);
+        mot = (uint16_t *)((char *)pG->pWep_44 + pG->pWep_44[0x2F]);
 LABEL_14:
-        cModel::motionSet(this, v7, 0, 0, (MOTION_FLAGS_mb)0, 0);
+        cModel::motionSet(this, mot, 0, 0, (MOTION_FLAGS_mb)0, 0);
         this->m_StopSeId_358 = SndCall(
                                  2u,
-                                 (unsigned __int8)byte_732188[v3],
+                                 (uint8_t)byte_732188[weapon_lv_reload2],
                                  &this->childParts_F4->cObjWep::cObj::cModel::world_70,
                                  0,
                                  0,
@@ -95,39 +97,38 @@ LABEL_14:
         this->r_no_1_353 = 1;
         return;
       }
-      v6 = pG->pWep_44[0x2B];
+      pWep = pG->pWep_44[0x2B];
     }
-    v7 = (uint16_t *)((char *)pG->pWep_44 + v6);
+    mot = (uint16_t *)((char *)pG->pWep_44 + pWep);
     goto LABEL_14;
   }
-  v4 = weapon_lv_reload_4FCA;
-  if ( MotionCheckCrossFrame(&this->Motion_1D8, flt_73219C[v4]) )
+  weapon_lv_reload3 = weapon_lv_reload;
+  if ( MotionCheckCrossFrame(&this->Motion_1D8, flt_73219C[weapon_lv_reload3]) )
     cItemMgr::reload(&ItemMgr);
-  if ( MotionCheckCrossFrame(&this->Motion_1D8, flt_73218C[v4]) )
+  if ( MotionCheckCrossFrame(&this->Motion_1D8, flt_73218C[weapon_lv_reload3]) )
   {
     PartsPtr = cModel::getPartsPtr(this, 0);
     this->m_StopSeId_358 = SndCall(2u, 2u, &PartsPtr->world_70, 0, 0, 0);
   }
   if ( MotionGetState(this) )
-    *(_WORD *)&this->r_no_0_352 = 0;
+    *(uint16_t *)&this->r_no_0_352 = 0;
 }
-// 73218C: using guessed type float flt_73218C[];
-// 73219C: using guessed type float flt_73219C[];
 
 //======================================================================
 // cObjShotgunWep33::setCartridge
 // FO: 0x0050EF40 | RVA: 0x0050FB40 | VA: 0x0090FB40 | address: VERIFIED
 // 1.1.0 FO: 0x005101B0 | RVA: 0x00510DB0 | VA: 0x00910DB0 | code: same
 // called by: cObjShotgunWep33::moveFire
+// call: __thiscall
 //======================================================================
-void __thiscall cObjShotgunWep33::setCartridge(cObjShotgunWep33 *this)
+void cObjShotgunWep33::setCartridge(cObjShotgunWep33 *this)
 {
-  float *v1; // esi
-  cWepItem *v2; // eax
-  cWepItem *v3; // esi
-  Vec ang; // [esp+14h] [ebp-28h] BYREF
-  Vec src; // [esp+20h] [ebp-1Ch] BYREF
-  Vec dst; // [esp+2Ch] [ebp-10h] BYREF
+  float *v1;
+  cWepItem *wepItem;
+  cWepItem *wepItem2;
+  Vec ang;
+  Vec src;
+  Vec dst;
 
   src.x = -201.0;
   v1 = cModel::getPartsPtr(pPL, 0xA)->mat_C[0];
@@ -140,11 +141,11 @@ void __thiscall cObjShotgunWep33::setCartridge(cObjShotgunWep33 *this)
   dst.x = 3.0;
   dst.y = 60.0;
   dst.z = 60.0;
-  dst.x = fRand1_1() * 15.0 + (float)3.0;
+  dst.x = fRand1_1() * 15.0 + 3.0f;
   dst.y = fRand1_1() * 15.0 + dst.y;
   dst.z = fRand1_1() * 15.0 + dst.z;
   PSMTXMultVecSR((const float (*)[4])v1, &dst, &dst);
-  v2 = SetObj10(
+  wepItem = SetObj10(
          (cModelData *)((char *)pG->pWep_44 + pG->pWep_44[8]),
          (uint32_t *)((char *)pG->pWep_44 + pG->pWep_44[9]),
          &src,
@@ -154,11 +155,11 @@ void __thiscall cObjShotgunWep33::setCartridge(cObjShotgunWep33 *this)
          50.0,
          0x28,
          3u);
-  v3 = v2;
-  if ( v2 )
+  wepItem2 = wepItem;
+  if ( wepItem )
   {
-    Obj10SetEst(v2, 0, 0, 0, 0, 0, 0, 0x13u, 0, 0);
-    v3->type_101 = 1;
+    Obj10SetEst(wepItem, 0, 0, 0, 0, 0, 0, 0x13u, 0, 0);
+    wepItem2->type_101 = 1;
   }
 }
 
@@ -167,8 +168,9 @@ void __thiscall cObjShotgunWep33::setCartridge(cObjShotgunWep33 *this)
 // FO: 0x0050F0C0 | RVA: 0x0050FCC0 | VA: 0x0090FCC0 | address: VERIFIED
 // 1.1.0 FO: 0x00510330 | RVA: 0x00510F30 | VA: 0x00910F30 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cObjShotgunWep33::setMotion(cObjShotgunWep33 *this, cPlayer *pEm)
+void cObjShotgunWep33::setMotion(cObjShotgunWep33 *this, cPlayer *pEm)
 {
   *pEm->m_MotTbl_46C = (uint32_t)pG->pWep_44 + pG->pWep_44[0xA];
   pEm->m_MotTbl_46C[1] = (uint32_t)pG->pWep_44 + pG->pWep_44[0xB];
@@ -210,15 +212,16 @@ void __thiscall cObjShotgunWep33::setMotion(cObjShotgunWep33 *this, cPlayer *pEm
 // FO: 0x0050F4D0 | RVA: 0x005100D0 | VA: 0x009100D0 | address: VERIFIED
 // 1.1.0 FO: 0x00510740 | RVA: 0x00511340 | VA: 0x00911340 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cObjShotgunWep33::setHand(cObjShotgunWep33 *this)
+void cObjShotgunWep33::setHand(cObjShotgunWep33 *this)
 {
-  cPlayer *v1; // esi
+  cPlayer *player;
 
-  v1 = pPL;
+  player = pPL;
   cPlBody::initWepHand(pPL->Body_7E4, (uint32_t)pG->pWep_44 + pG->pWep_44[7]);
-  v1->setLeftHand(v1, 2);
-  v1->setRightHand(v1, 1);
+  player->setLeftHand(player, 2);
+  player->setRightHand(player, 1);
 }
 
 //======================================================================
@@ -237,11 +240,12 @@ void epilogPl_wep33()
 // FO: 0x0050F540 | RVA: 0x00510140 | VA: 0x00910140 | address: VERIFIED
 // 1.1.0 FO: 0x005107B0 | RVA: 0x005113B0 | VA: 0x009113B0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cObjShotgunWep33::moveFire(cObjShotgunWep33 *this)
+void cObjShotgunWep33::moveFire(cObjShotgunWep33 *this)
 {
-  cParts *PartsPtr; // eax
-  uint16_t *v3; // eax
+  cParts *PartsPtr;
+  uint16_t *pMot;
 
   if ( this->r_no_1_353 )
   {
@@ -252,15 +256,15 @@ void __thiscall cObjShotgunWep33::moveFire(cObjShotgunWep33 *this)
       SndCall(2u, 2u, &PartsPtr->world_70, 0, 0, 0);
     }
     if ( MotionGetState(this) )
-      *(_WORD *)&this->r_no_0_352 = 0;
+      *(uint16_t *)&this->r_no_0_352 = 0;
   }
   else
   {
     if ( cItemMgr::bulletNum(&ItemMgr) )
-      v3 = (uint16_t *)((char *)pG->pWep_44 + pG->pWep_44[0x30]);
+      pMot = (uint16_t *)((char *)pG->pWep_44 + pG->pWep_44[0x30]);
     else
-      v3 = (uint16_t *)((char *)pG->pWep_44 + pG->pWep_44[0x32]);
-    MotionSetCore(this, &this->Motion_1D8, v3, 0, 0, (MOTION_FLAGS_mb)0, 0.0, 0);
+      pMot = (uint16_t *)((char *)pG->pWep_44 + pG->pWep_44[0x32]);
+    MotionSetCore(this, &this->Motion_1D8, pMot, 0, 0, (MOTION_FLAGS_mb)0, 0.0, 0);
     SndCall(2u, 0, &this->pos_94, 0, 0, 0);
     VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 0, 1u);
     pG->Flags_STATUS_0_501C[0] |= STA_PL_FIRE;
@@ -275,18 +279,18 @@ void __thiscall cObjShotgunWep33::moveFire(cObjShotgunWep33 *this)
 // 1.1.0 FO: 0x00510910 | RVA: 0x00511510 | VA: 0x00911510 | code: same
 // address taken by: prologPl_wep33
 //======================================================================
-void __cdecl Wep33_init(cPlayer *pEm)
+void Wep33_init(cPlayer *pEm)
 {
-  cObjWep *Back; // eax
-  cObjWep *v2; // esi
+  cObjWep *Back;
+  cObjWep *wepObj;
 
   Back = (cObjWep *)cManager_cObj_::createBack(&ObjMgr, 0x2B);
-  v2 = Back;
+  wepObj = Back;
   if ( Back )
   {
     pEm->Wep_7D8->m_pWep_34 = Back;
     Back->init(Back, pEm);
-    v2->setMotion(v2, pEm);
+    wepObj->setMotion(wepObj, pEm);
     EspDataLoad((uint32_t)pG->pWep_44 + pG->pWep_44[4], 0x3Eu, ESP_DATALOAD_MULTI_ERROR);
   }
   else
@@ -301,8 +305,9 @@ void __cdecl Wep33_init(cPlayer *pEm)
 // FO: 0x0050F720 | RVA: 0x00510320 | VA: 0x00910320 | address: VERIFIED
 // 1.1.0 FO: 0x00510990 | RVA: 0x00511590 | VA: 0x00911590 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cObjShotgunWep33 *__thiscall cObjShotgunWep33::cObjShotgunWep33_0(cObjShotgunWep33 *this)
+cObjShotgunWep33 *cObjShotgunWep33::cObjShotgunWep33_0(cObjShotgunWep33 *this)
 {
   cObjWep::cObjWep(this);
   this->__vftable = &cObjShotgunWep33::`vftable';
@@ -314,8 +319,9 @@ cObjShotgunWep33 *__thiscall cObjShotgunWep33::cObjShotgunWep33_0(cObjShotgunWep
 // FO: 0x0050F740 | RVA: 0x00510340 | VA: 0x00910340 | address: VERIFIED
 // 1.1.0 FO: 0x005109B0 | RVA: 0x005115B0 | VA: 0x009115B0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cObjShotgunWep33::cObjShotgunWep33_dtor_0(cObjShotgunWep33 *this)
+void cObjShotgunWep33::cObjShotgunWep33_dtor_0(cObjShotgunWep33 *this)
 {
   this->be_flag_4 &= 0xFFFFF9FE;
   this->__vftable = (cObjWep_vtbl *)&cUnit::`vftable';
@@ -326,8 +332,9 @@ void __thiscall cObjShotgunWep33::cObjShotgunWep33_dtor_0(cObjShotgunWep33 *this
 // FO: 0x0050F760 | RVA: 0x00510360 | VA: 0x00910360 | address: VERIFIED
 // 1.1.0 FO: 0x005109D0 | RVA: 0x005115D0 | VA: 0x009115D0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cObjShotgunWep33 *__thiscall cObjShotgunWep33::cObjShotgunWep33_dtor(cObjShotgunWep33 *this, int a2)
+cObjShotgunWep33 *cObjShotgunWep33::cObjShotgunWep33_dtor(cObjShotgunWep33 *this, int a2)
 {
   this->be_flag_4 &= 0xFFFFF9FE;
   this->__vftable = (cObjWep_vtbl *)&cUnit::`vftable';
@@ -339,14 +346,15 @@ cObjShotgunWep33 *__thiscall cObjShotgunWep33::cObjShotgunWep33_dtor(cObjShotgun
 // FO: 0x0050F780 | RVA: 0x00510380 | VA: 0x00910380 | address: VERIFIED
 // 1.1.0 FO: 0x005109F0 | RVA: 0x005115F0 | VA: 0x009115F0 | code: same
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-cObjShotgunWep33 *__stdcall cObjShotgunWep33::cObjShotgunWep33(cObjShotgunWep33 *a1)
+cObjShotgunWep33 *cObjShotgunWep33::cObjShotgunWep33(cObjShotgunWep33 *objShotgunWep33)
 {
-  if ( !a1 )
+  if ( !objShotgunWep33 )
     return 0;
-  cObjWep::cObjWep(a1);
-  a1->__vftable = &cObjShotgunWep33::`vftable';
-  return a1;
+  cObjWep::cObjWep(objShotgunWep33);
+  objShotgunWep33->__vftable = &cObjShotgunWep33::`vftable';
+  return objShotgunWep33;
 }
 
 //======================================================================
@@ -355,7 +363,7 @@ cObjShotgunWep33 *__stdcall cObjShotgunWep33::cObjShotgunWep33(cObjShotgunWep33 
 // 1.1.0 FO: 0x00510A20 | RVA: 0x00511620 | VA: 0x00911620 | code: same
 // address taken by: prologPl_wep33
 //======================================================================
-void __cdecl ObjShotgunWep33_init(cObj *pObj)
+void ObjShotgunWep33_init(cObj *pObj)
 {
   if ( pObj )
   {

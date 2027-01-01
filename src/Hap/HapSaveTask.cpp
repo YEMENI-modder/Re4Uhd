@@ -24,10 +24,11 @@ float flt_E88B68; // weak | EXE VA 0x012852E8 (1.1.0: 0x01288B68) VERIFIED
 // FO: 0x005EB1D0 | RVA: 0x005EBDD0 | VA: 0x009EBDD0 | address: VERIFIED
 // 1.1.0 FO: 0x005EC680 | RVA: 0x005ED280 | VA: 0x009ED280 | code: same
 // called by: GExit::ClearIfNeed, GExit::Decreator, GExit_conditionalClear, uses_true_5ED1E0_CloseFileHandle_5ECFD0, uses_true_5ED1E0_GExit_Clear_5ED120
+// call: __thiscall
 //======================================================================
-HANDLE __thiscall GExit::Clear(GExit *this)
+HANDLE GExit::Clear(GExit *this)
 {
-  HANDLE result; // eax
+  HANDLE result;
 
   result = this->hFile_10;
   if ( result )
@@ -53,10 +54,11 @@ HANDLE __thiscall GExit::Clear(GExit *this)
 // 1.1.0 FO: 0x005EC6C0 | RVA: 0x005ED2C0 | VA: 0x009ED2C0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall clear6Fields_5EBE10(_DWORD *this)
+uint32_t *clear6Fields_5EBE10(uint32_t *this)
 {
-  _DWORD *result; // eax
+  uint32_t *result;
 
   result = this;
   *this = 0;
@@ -74,8 +76,9 @@ _DWORD *__thiscall clear6Fields_5EBE10(_DWORD *this)
 // 1.1.0 FO: 0x005EC6E0 | RVA: 0x005ED2E0 | VA: 0x009ED2E0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall clear6Fields_5EBE30(_DWORD *this)
+uint32_t *clear6Fields_5EBE30(uint32_t *this)
 {
   *this = 0;
   *(this + 1) = 0;
@@ -92,8 +95,9 @@ _DWORD *__thiscall clear6Fields_5EBE30(_DWORD *this)
 // 1.1.0 FO: 0x005EC700 | RVA: 0x005ED300 | VA: 0x009ED300 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall clear2Fields_5EBE50(_DWORD *this)
+int clear2Fields_5EBE50(uint32_t *this)
 {
   *this = 0;
   *(this + 1) = 0;
@@ -106,23 +110,24 @@ int __thiscall clear2Fields_5EBE50(_DWORD *this)
 // 1.1.0 FO: 0x005EC710 | RVA: 0x005ED310 | VA: 0x009ED310 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall sub_5EBE60(int this)
+int sub_5EBE60(int this)
 {
-  *(_DWORD *)(this + 0x18) = 0;
-  *(_DWORD *)(this + 0x1C) = 4;
-  *(_BYTE *)(this + 0x20) = 0;
-  *(_DWORD *)(this + 0x24) = 1;
-  *(_DWORD *)(this + 0x28) = 0;
-  *(_DWORD *)(this + 0x2C) = 0;
-  *(_DWORD *)(this + 0x34) = 0;
-  *(_DWORD *)(this + 0x38) = 0xF;
-  *(_DWORD *)(this + 0x3C) = 0;
-  *(_DWORD *)(this + 0x30) = 0xFFFFFFFF;
-  *(_DWORD *)(this + 0x40) = 0;
-  *(_BYTE *)(this + 0x44) = 0;
-  *(_DWORD *)(this + 0x48) = 0;
-  *(_DWORD *)(this + 0x4C) = 0;
+  *(uint32_t *)(this + 0x18) = 0;
+  *(uint32_t *)(this + 0x1C) = 4;
+  *(uint8_t *)(this + 0x20) = 0;
+  *(uint32_t *)(this + 0x24) = 1;
+  *(uint32_t *)(this + 0x28) = 0;
+  *(uint32_t *)(this + 0x2C) = 0;
+  *(uint32_t *)(this + 0x34) = 0;
+  *(uint32_t *)(this + 0x38) = 0xF;
+  *(uint32_t *)(this + 0x3C) = 0;
+  *(uint32_t *)(this + 0x30) = 0xFFFFFFFF;
+  *(uint32_t *)(this + 0x40) = 0;
+  *(uint8_t *)(this + 0x44) = 0;
+  *(uint32_t *)(this + 0x48) = 0;
+  *(uint32_t *)(this + 0x4C) = 0;
   return 0;
 }
 
@@ -132,8 +137,9 @@ int __thiscall sub_5EBE60(int this)
 // 1.1.0 FO: 0x005EC760 | RVA: 0x005ED360 | VA: 0x009ED360 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall sub_5EBEB0(_DWORD *this)
+uint32_t *sub_5EBEB0(uint32_t *this)
 {
   *this = 0;
   *(this + 1) = 0;
@@ -143,7 +149,7 @@ _DWORD *__thiscall sub_5EBEB0(_DWORD *this)
   *(this + 5) = 0;
   *(this + 6) = 0;
   *(this + 7) = 4;
-  *((_BYTE *)this + 0x20) = 0;
+  *((uint8_t *)this + 0x20) = 0;
   *(this + 9) = 1;
   *(this + 0xA) = 0;
   *(this + 0xB) = 0;
@@ -152,7 +158,7 @@ _DWORD *__thiscall sub_5EBEB0(_DWORD *this)
   *(this + 0xF) = 0;
   *(this + 0xC) = 0xFFFFFFFF;
   *(this + 0x10) = 0;
-  *((_BYTE *)this + 0x44) = 0;
+  *((uint8_t *)this + 0x44) = 0;
   *(this + 0x12) = 0;
   *(this + 0x13) = 0;
   return this;
@@ -164,11 +170,10 @@ _DWORD *__thiscall sub_5EBEB0(_DWORD *this)
 // 1.1.0 FO: 0x005EC7E0 | RVA: 0x005ED3E0 | VA: 0x009ED3E0 | code: same
 // called by: memCard_beginOperation_5EC0B0
 //======================================================================
-_DWORD *GetGlobalPointer()
+uint32_t *GetGlobalPointer()
 {
   return dword_E88A90;
 }
-// E88A90: using guessed type _DWORD dword_E88A90[8];
 
 //======================================================================
 // sub_5EBF40
@@ -221,8 +226,9 @@ void *memoryCard_DataAddrGet_maybe()
 // FO: 0x005EB380 | RVA: 0x005EBF80 | VA: 0x009EBF80 | address: VERIFIED
 // 1.1.0 FO: 0x005EC830 | RVA: 0x005ED430 | VA: 0x009ED430 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void *__thiscall THIS_PTR_ADDR_5ED430(void *this)
+void *THIS_PTR_ADDR_5ED430(void *this)
 {
   return this;
 }
@@ -232,8 +238,9 @@ void *__thiscall THIS_PTR_ADDR_5ED430(void *this)
 // FO: 0x005EB390 | RVA: 0x005EBF90 | VA: 0x009EBF90 | address: VERIFIED
 // 1.1.0 FO: 0x005EC840 | RVA: 0x005ED440 | VA: 0x009ED440 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall get_dword_this_14_5ED440(_DWORD *this)
+int get_dword_this_14_5ED440(uint32_t *this)
 {
   return *(this + 5);
 }
@@ -244,8 +251,9 @@ int __thiscall get_dword_this_14_5ED440(_DWORD *this)
 // 1.1.0 FO: 0x005EC850 | RVA: 0x005ED450 | VA: 0x009ED450 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall clear2Fields_5EBFA0(_DWORD *this)
+int clear2Fields_5EBFA0(uint32_t *this)
 {
   *(this + 7) = 0;
   *(this + 8) = 0;
@@ -258,10 +266,11 @@ int __thiscall clear2Fields_5EBFA0(_DWORD *this)
 // 1.1.0 FO: 0x005EC860 | RVA: 0x005ED460 | VA: 0x009ED460 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-BOOL __thiscall copy1Fields_5EBFB0(unsigned int *this)
+BOOL copy1Fields_5EBFB0(uint32_t *this)
 {
-  unsigned int v1; // eax
+  uint32_t v1;
 
   v1 = *(this + 0xD);
   return v1 >= *(this + 6) && v1 <= *(this + 7);
@@ -273,8 +282,9 @@ BOOL __thiscall copy1Fields_5EBFB0(unsigned int *this)
 // 1.1.0 FO: 0x005EC880 | RVA: 0x005ED480 | VA: 0x009ED480 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-BOOL __thiscall compare_5EBFD0(_DWORD *this, char a2)
+BOOL compare_5EBFD0(uint32_t *this, char a2)
 {
   return ((1 << a2) & *(this + 0xF)) != 0;
 }
@@ -285,8 +295,9 @@ BOOL __thiscall compare_5EBFD0(_DWORD *this, char a2)
 // 1.1.0 FO: 0x005EC8B0 | RVA: 0x005ED4B0 | VA: 0x009ED4B0 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-BOOL __thiscall sub_5EC000(_BYTE *this)
+BOOL sub_5EC000(uint8_t *this)
 {
   return *(this + 0x40) || *(this + 0x41);
 }
@@ -298,12 +309,12 @@ BOOL __thiscall sub_5EC000(_BYTE *this)
 // name: LIKELY (was unnamed in the original listing)
 // called by: systemRestartInit
 //======================================================================
-char __cdecl SetMemoryCardRange(unsigned int a1, unsigned int a2, char a3)
+char SetMemoryCardRange(uint32_t startIndex, uint32_t endIndex, char flags)
 {
-  void *maybe; // eax
+  void *maybe;
 
   maybe = memoryCard_DataAddrGet_maybe();
-  SetSelectionRange((int)maybe, a1, a2, a3, 1);
+  SetSelectionRange((int)maybe, startIndex, endIndex, flags, 1);
   return 1;
 }
 
@@ -325,9 +336,9 @@ int r0_5ED510()
 // name: LIKELY (was unnamed in the original listing)
 // called by: titleStart
 //======================================================================
-_BYTE *__cdecl memCard_setObjectFlag_5EC070(int a1, int a2)
+uint8_t *memCard_setObjectFlag_5EC070(int a1, int a2)
 {
-  _BYTE *maybe; // eax
+  uint8_t *maybe;
 
   maybe = memoryCard_DataAddrGet_maybe();
   return SetObjectFlag(maybe, a1, a2);
@@ -341,7 +352,7 @@ _BYTE *__cdecl memCard_setObjectFlag_5EC070(int a1, int a2)
 //======================================================================
 BOOL CheckMemoryCardStatus()
 {
-  _BYTE *memoryCardData; // eax
+  uint8_t *memoryCardData;
 
   memoryCardData = memoryCard_DataAddrGet_maybe();
   return memoryCardData[0x40] || memoryCardData[0x41];
@@ -354,24 +365,23 @@ BOOL CheckMemoryCardStatus()
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-int __cdecl memCard_beginOperation_5EC0B0(int a1, int a2)
+int memCard_beginOperation_5EC0B0(int a1, int a2)
 {
-  int v2; // ecx
-  _DWORD *GlobalPointer; // eax
-  _DWORD *v4; // eax
-  char v6[4]; // [esp+0h] [ebp-4h] BYREF
+  int v2;
+  uint32_t *GlobalPointer;
+  uint32_t *globalPointer;
+  char v6[4];
 
-  *(_DWORD *)v6 = v2;
+  *(uint32_t *)v6 = v2;
   memoryCard_DataAddrGet_maybe();
   dword_E88B5C = a2;
   GlobalPointer = GetGlobalPointer();
   if ( !Close_File_With_Size_Check(GlobalPointer, v6) )
     return 1;
-  v4 = GetGlobalPointer();
-  return InitEventHandler(v4, a1, 1, (int)&dword_E88B5C);
+  globalPointer = GetGlobalPointer();
+  return InitEventHandler(globalPointer, a1, 1, (int)&dword_E88B5C);
 }
 // 5ED563: variable 'v2' is possibly undefined
-// E88B5C: using guessed type int dword_E88B5C;
 
 //======================================================================
 // getGameModeCategory_5EC130
@@ -382,14 +392,14 @@ int __cdecl memCard_beginOperation_5EC0B0(int a1, int a2)
 //======================================================================
 int getGameModeCategory_5EC130()
 {
-  Flags_SYSTEM_0 Flags_SYSTEM_0_54; // ecx
-  int result; // eax
+  Flags_SYSTEM_0 flagsSystem;
+  int result;
 
-  Flags_SYSTEM_0_54 = pG->Flags_SYSTEM_0_54;
+  flagsSystem = pG->Flags_SYSTEM_0_54;
   result = 1;
-  if ( (Flags_SYSTEM_0_54 & 0xC0001000) != 0 )
+  if ( (flagsSystem & 0xC0001000) != 0 )
     return 3;
-  if ( (Flags_SYSTEM_0_54 & 0x2100) != 0 )
+  if ( (flagsSystem & 0x2100) != 0 )
     return 2;
   return result;
 }
@@ -400,10 +410,10 @@ int getGameModeCategory_5EC130()
 // 1.1.0 FO: 0x005ECA60 | RVA: 0x005ED660 | VA: 0x009ED660 | code: same
 // called by: DiedemoExec, R100_LanguageSelect, R333EventS10, SceSetChapterEnd, gameOption, gameRoomInit, gameStageInit, titleAda (+7 more)
 //======================================================================
-void __cdecl getSubChapterSection(int a1, int a2, int no)
+void getSubChapterSection(int a1, int a2, int no)
 {
-  int chap; // [esp+0h] [ebp-8h] BYREF
-  int sect; // [esp+4h] [ebp-4h] BYREF
+  int chap;
+  int sect;
 
   chap = 0;
   sect = 0;
@@ -421,10 +431,11 @@ void __cdecl getSubChapterSection(int a1, int a2, int no)
 // 1.1.0 FO: 0x005ECAE0 | RVA: 0x005ED6E0 | VA: 0x009ED6E0 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-BOOL __thiscall call_InitAsyncObject_5EC230(_DWORD *this, int a2, int a3, int a4, int a5)
+BOOL call_InitAsyncObject_5EC230(uint32_t *this, int a2, int a3, int a4, int a5)
 {
-  int v5; // eax
+  int v5;
 
   v5 = *(this + 7);
   return !v5 || v5 == 0xFFFFFFFF || a5 && !InitAsyncObject(this + 1);
@@ -436,10 +447,11 @@ BOOL __thiscall call_InitAsyncObject_5EC230(_DWORD *this, int a2, int a3, int a4
 // 1.1.0 FO: 0x005ECB20 | RVA: 0x005ED720 | VA: 0x009ED720 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-char __thiscall uses_true_5ED1E0_CloseFileHandle_5EC270(_DWORD *this, _DWORD *a2, _DWORD *a3)
+char uses_true_5ED1E0_CloseFileHandle_5EC270(uint32_t *this, uint32_t *a2, uint32_t *a3)
 {
-  char result; // al
+  char result;
 
   result = true_5ED1E0();
   if ( result )
@@ -462,11 +474,12 @@ char __thiscall uses_true_5ED1E0_CloseFileHandle_5EC270(_DWORD *this, _DWORD *a2
 // 1.1.0 FO: 0x005ECB90 | RVA: 0x005ED790 | VA: 0x009ED790 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-BOOL __thiscall copy1Fields_5EC2E0(_DWORD *this, int a2, int a3, int a4, int a5, int a6, int a7)
+BOOL copy1Fields_5EC2E0(uint32_t *this, int a2, int a3, int a4, int a5, int a6, int a7)
 {
-  BOOL result; // eax
-  int v8; // eax
+  BOOL result;
+  int v8;
 
   result = 0;
   if ( a6 )
@@ -484,12 +497,13 @@ BOOL __thiscall copy1Fields_5EC2E0(_DWORD *this, int a2, int a3, int a4, int a5,
 // 1.1.0 FO: 0x005ECBC0 | RVA: 0x005ED7C0 | VA: 0x009ED7C0 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-BOOL __thiscall call_InitAsyncObject_5EC310(_DWORD *this, int a2, int a3, int a4, int a5, int a6)
+BOOL call_InitAsyncObject_5EC310(uint32_t *this, int a2, int a3, int a4, int a5, int a6)
 {
-  BOOL result; // eax
-  int v7; // eax
-  _DWORD *v8; // ecx
+  BOOL result;
+  int v7;
+  uint32_t *v8;
 
   result = 0;
   if ( a6 )
@@ -515,11 +529,10 @@ BOOL __thiscall call_InitAsyncObject_5EC310(_DWORD *this, int a2, int a3, int a4
 // 1.1.0 FO: 0x005ECC00 | RVA: 0x005ED800 | VA: 0x009ED800 | code: same
 // called by: titleStart
 //======================================================================
-void __cdecl QlocSetActivePad_mb(int padNo)
+void QlocSetActivePad_mb(int padNo)
 {
   g_QlocPad_ActivePadNo = padNo;
 }
-// E88B50: using guessed type int g_QlocPad_ActivePadNo;
 
 //======================================================================
 // QlocGetActivePad_mb
@@ -527,11 +540,10 @@ void __cdecl QlocSetActivePad_mb(int padNo)
 // 1.1.0 FO: 0x005ECC10 | RVA: 0x005ED810 | VA: 0x009ED810 | code: same
 // called by: Controller_SetVibration, DiedemoExec, Joy_copyActivePadToFirst_563BC0, PadRead, R100_LanguageSelect, R333EventS10, SceSetChapterEnd, VibControl (+15 more)
 //======================================================================
-int __cdecl QlocGetActivePad_mb()
+int QlocGetActivePad_mb()
 {
   return g_QlocPad_ActivePadNo;
 }
-// E88B50: using guessed type int g_QlocPad_ActivePadNo;
 
 //======================================================================
 // FALSE_5ED820
@@ -564,9 +576,9 @@ char memCard_initInstance_5EC380()
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-BOOL __cdecl memCard_isSlotBitSet_5EC390(char a1)
+BOOL memCard_isSlotBitSet_5EC390(char a1)
 {
-  return ((1 << a1) & *((_DWORD *)memoryCard_DataAddrGet_maybe() + 0xF)) != 0;
+  return ((1 << a1) & *((uint32_t *)memoryCard_DataAddrGet_maybe() + 0xF)) != 0;
 }
 
 //======================================================================
@@ -578,8 +590,8 @@ BOOL __cdecl memCard_isSlotBitSet_5EC390(char a1)
 //======================================================================
 BOOL memCard_isCursorInRange_5EC3C0()
 {
-  _DWORD *maybe; // eax
-  unsigned int v1; // ecx
+  uint32_t *maybe;
+  uint32_t v1;
 
   maybe = memoryCard_DataAddrGet_maybe();
   v1 = maybe[0xD];
@@ -595,7 +607,7 @@ BOOL memCard_isCursorInRange_5EC3C0()
 //======================================================================
 int memCard_getActivePad_5EC3F0()
 {
-  _DWORD *maybe; // eax
+  uint32_t *maybe;
 
   maybe = memoryCard_DataAddrGet_maybe();
   return initQlocGetActivePad_mb(maybe);
@@ -608,7 +620,7 @@ int memCard_getActivePad_5EC3F0()
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-errno_t __cdecl wrap_strcat_s_5EC400(char *Destination, char *Source)
+errno_t wrap_strcat_s_5EC400(char *Destination, char *Source)
 {
   return strcat_s(Destination, 0x40u, Source);
 }
@@ -618,11 +630,12 @@ errno_t __cdecl wrap_strcat_s_5EC400(char *Destination, char *Source)
 // FO: 0x005EB820 | RVA: 0x005EC420 | VA: 0x009EC420 | address: VERIFIED
 // 1.1.0 FO: 0x005ECCD0 | RVA: 0x005ED8D0 | VA: 0x009ED8D0 | code: same
 // called by: R221Main, R332EventS10, em2f_R1_Critical, r101_Event30, r101_execOperator, r117_EventAshleyFind, r119_EventGolemAppear, r11f_Eventxxx (+5 more)
+// does: Unlocks Steam achievement number `Value` (ACHIEVEMENT_n).
 //======================================================================
-int __cdecl AchievementUnlock(int Value)
+int AchievementUnlock(int Value)
 {
-  char tmp[4]; // [esp+0h] [ebp-48h] BYREF
-  char Buffer[64]; // [esp+4h] [ebp-44h] BYREF
+  char tmp[4];
+  char Buffer[64];
 
   _itoa_s(Value, tmp, 3u, 0xA);
   sprintf(Buffer, "ACHIEVEMENT_");
@@ -631,7 +644,6 @@ int __cdecl AchievementUnlock(int Value)
     Steam_UnlockAchievementById(Buffer);
   return 0;
 }
-// 866D10: using guessed type char bSteam;
 
 //======================================================================
 // clear2Fields_5EC4B0
@@ -639,8 +651,9 @@ int __cdecl AchievementUnlock(int Value)
 // 1.1.0 FO: 0x005ECD60 | RVA: 0x005ED960 | VA: 0x009ED960 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall clear2Fields_5EC4B0(_DWORD *this)
+int clear2Fields_5EC4B0(uint32_t *this)
 {
   *(this + 6) = 0;
   *(this + 7) = 0;
@@ -652,8 +665,9 @@ int __thiscall clear2Fields_5EC4B0(_DWORD *this)
 // FO: 0x005EB8C0 | RVA: 0x005EC4C0 | VA: 0x009EC4C0 | address: VERIFIED
 // 1.1.0 FO: 0x005ECD70 | RVA: 0x005ED970 | VA: 0x009ED970 | code: same
 // called by: GExitClear
+// call: __thiscall
 //======================================================================
-GExit *__thiscall GExit::clear(GExit *this)
+GExit *GExit::clear(GExit *this)
 {
   this->a_0 = 0;
   this->a_4 = 0;
@@ -671,8 +685,9 @@ GExit *__thiscall GExit::clear(GExit *this)
 // FO: 0x005EB8F0 | RVA: 0x005EC4F0 | VA: 0x009EC4F0 | address: VERIFIED
 // 1.1.0 FO: 0x005ECDA0 | RVA: 0x005ED9A0 | VA: 0x009ED9A0 | code: same
 // called by: atexit_fn
+// call: __thiscall
 //======================================================================
-void __thiscall GExit::ClearIfNeed(GExit *this)
+void GExit::ClearIfNeed(GExit *this)
 {
   if ( this->NeedClear_1C )
     GExit::Clear(this);
@@ -684,8 +699,9 @@ void __thiscall GExit::ClearIfNeed(GExit *this)
 // 1.1.0 FO: 0x005ECDB0 | RVA: 0x005ED9B0 | VA: 0x009ED9B0 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: uses_ProcessObjectState_ProcessObjectAction_5EC640
+// call: __thiscall
 //======================================================================
-char __thiscall ProcessObjectState(_DWORD *this, _DWORD *a2)
+char ProcessObjectState(uint32_t *this, uint32_t *a2)
 {
   if ( !true_5ED1E0() || this[7] != 0x101 )
     return 0;
@@ -702,10 +718,11 @@ char __thiscall ProcessObjectState(_DWORD *this, _DWORD *a2)
 // 1.1.0 FO: 0x005ECE00 | RVA: 0x005EDA00 | VA: 0x009EDA00 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: uses_ProcessObjectState_ProcessObjectAction_5EC640
+// call: __thiscall
 //======================================================================
-char __thiscall ProcessObjectAction(_DWORD *this, _DWORD *a2)
+char ProcessObjectAction(uint32_t *this, uint32_t *a2)
 {
-  char result; // al
+  char result;
 
   result = true_5ED1E0();
   if ( result )
@@ -724,10 +741,11 @@ char __thiscall ProcessObjectAction(_DWORD *this, _DWORD *a2)
 // FO: 0x005EB9A0 | RVA: 0x005EC5A0 | VA: 0x009EC5A0 | address: VERIFIED
 // 1.1.0 FO: 0x005ECE50 | RVA: 0x005EDA50 | VA: 0x009EDA50 | code: same
 // called by: uses_ProcessObjectState_ProcessObjectAction_5EC640
+// call: __thiscall
 //======================================================================
-char __thiscall process_and_set_state_3(_DWORD *this, _DWORD *a2)
+char process_and_set_state_3(uint32_t *this, uint32_t *a2)
 {
-  char result; // al
+  char result;
 
   result = true_5ED1E0();
   if ( result )
@@ -747,8 +765,9 @@ char __thiscall process_and_set_state_3(_DWORD *this, _DWORD *a2)
 // 1.1.0 FO: 0x005ECEA0 | RVA: 0x005EDAA0 | VA: 0x009EDAA0 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: uses_ProcessObjectState_ProcessObjectAction_5EC640
+// call: __thiscall
 //======================================================================
-char __thiscall Close_File_And_Return_Size(_DWORD *this, _DWORD *a2)
+char Close_File_And_Return_Size(uint32_t *this, uint32_t *a2)
 {
   if ( !true_5ED1E0() || this[7] != 0x104 )
     return 0;
@@ -765,10 +784,11 @@ char __thiscall Close_File_And_Return_Size(_DWORD *this, _DWORD *a2)
 // 1.1.0 FO: 0x005ECEF0 | RVA: 0x005EDAF0 | VA: 0x009EDAF0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-char __thiscall uses_ProcessObjectState_ProcessObjectAction_5EC640(_DWORD *this, _DWORD *a2)
+char uses_ProcessObjectState_ProcessObjectAction_5EC640(uint32_t *this, uint32_t *a2)
 {
-  char result; // al
+  char result;
 
   result = 1;
   switch ( *(this + 7) )
@@ -796,8 +816,9 @@ char __thiscall uses_ProcessObjectState_ProcessObjectAction_5EC640(_DWORD *this,
 // FO: 0x005EBAA0 | RVA: 0x005EC6A0 | VA: 0x009EC6A0 | address: VERIFIED
 // 1.1.0 FO: 0x005ECF50 | RVA: 0x005EDB50 | VA: 0x009EDB50 | code: same
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall FALSE_5EDB50(int a1, int a2)
+int FALSE_5EDB50(int a1, int a2)
 {
   return 0;
 }
@@ -807,8 +828,9 @@ int __stdcall FALSE_5EDB50(int a1, int a2)
 // FO: 0x005EBAB0 | RVA: 0x005EC6B0 | VA: 0x009EC6B0 | address: VERIFIED
 // 1.1.0 FO: 0x005ECF60 | RVA: 0x005EDB60 | VA: 0x009EDB60 | code: same
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall FALSE_5EDB60(int a1, int a2, int a3, int a4, int a5, int a6)
+int FALSE_5EDB60(int a1, int a2, int a3, int a4, int a5, int a6)
 {
   return 0;
 }
@@ -819,8 +841,9 @@ int __stdcall FALSE_5EDB60(int a1, int a2, int a3, int a4, int a5, int a6)
 // 1.1.0 FO: 0x005ECF70 | RVA: 0x005EDB70 | VA: 0x009EDB70 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void *__thiscall returnThis_5EC6C0(void *this, int a2, int a3, int a4, int a5, int a6)
+void *returnThis_5EC6C0(void *this, int a2, int a3, int a4, int a5, int a6)
 {
   return this;
 }
@@ -830,8 +853,9 @@ void *__thiscall returnThis_5EC6C0(void *this, int a2, int a3, int a4, int a5, i
 // FO: 0x005EBAD0 | RVA: 0x005EC6D0 | VA: 0x009EC6D0 | address: VERIFIED
 // 1.1.0 FO: 0x005ECF80 | RVA: 0x005EDB80 | VA: 0x009EDB80 | code: same
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall FALSE_5EDB80(int a1, int a2)
+int FALSE_5EDB80(int a1, int a2)
 {
   return 0;
 }
@@ -853,8 +877,9 @@ int FALSE_5EDB90()
 // 1.1.0 FO: 0x005ECFA0 | RVA: 0x005EDBA0 | VA: 0x009EDBA0 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall call_CloseFileHandle_5EC6F0(_DWORD *this)
+int call_CloseFileHandle_5EC6F0(uint32_t *this)
 {
   *(this + 7) = 0;
   CloseFileHandle(this);
@@ -866,8 +891,9 @@ int __thiscall call_CloseFileHandle_5EC6F0(_DWORD *this)
 // FO: 0x005EBB10 | RVA: 0x005EC710 | VA: 0x009EC710 | address: VERIFIED
 // 1.1.0 FO: 0x005ECFC0 | RVA: 0x005EDBC0 | VA: 0x009EDBC0 | code: same
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall FALSE_5EDBC0(int a1, int a2, int a3)
+int FALSE_5EDBC0(int a1, int a2, int a3)
 {
   return 0;
 }
@@ -878,8 +904,9 @@ int __stdcall FALSE_5EDBC0(int a1, int a2, int a3)
 // 1.1.0 FO: 0x005ECFD0 | RVA: 0x005EDBD0 | VA: 0x009EDBD0 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall call_CloseFileHandle_5EC720(_DWORD *this, int a2, int a3, int a4)
+int call_CloseFileHandle_5EC720(uint32_t *this, int a2, int a3, int a4)
 {
   *(this + 7) = 0;
   CloseFileHandle(this);
@@ -891,8 +918,9 @@ int __thiscall call_CloseFileHandle_5EC720(_DWORD *this, int a2, int a3, int a4)
 // FO: 0x005EBB40 | RVA: 0x005EC740 | VA: 0x009EC740 | address: VERIFIED
 // 1.1.0 FO: 0x005ECFF0 | RVA: 0x005EDBF0 | VA: 0x009EDBF0 | code: same
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall FALSE_5EDBF0(int a1, int a2, int a3)
+int FALSE_5EDBF0(int a1, int a2, int a3)
 {
   return 0;
 }
@@ -903,8 +931,9 @@ int __stdcall FALSE_5EDBF0(int a1, int a2, int a3)
 // 1.1.0 FO: 0x005ED000 | RVA: 0x005EDC00 | VA: 0x009EDC00 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall call_CloseFileHandle_5EC750(_DWORD *this, int a2, int a3, int a4)
+int call_CloseFileHandle_5EC750(uint32_t *this, int a2, int a3, int a4)
 {
   *(this + 7) = 0;
   CloseFileHandle(this);
@@ -917,8 +946,9 @@ int __thiscall call_CloseFileHandle_5EC750(_DWORD *this, int a2, int a3, int a4)
 // 1.1.0 FO: 0x005ED020 | RVA: 0x005EDC20 | VA: 0x009EDC20 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void *__thiscall returnThis_5EC770(void *this, int a2, int a3)
+void *returnThis_5EC770(void *this, int a2, int a3)
 {
   return this;
 }
@@ -929,10 +959,11 @@ void *__thiscall returnThis_5EC770(void *this, int a2, int a3)
 // 1.1.0 FO: 0x005ED030 | RVA: 0x005EDC30 | VA: 0x009EDC30 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall call_CloseFileHandle_5EC780(_DWORD *this, int a2, int a3)
+int call_CloseFileHandle_5EC780(uint32_t *this, int a2, int a3)
 {
-  int v4; // [esp+4h] [ebp-4h]
+  int v4;
 
   if ( v4 == 0x3E5 )
   {
@@ -954,8 +985,9 @@ int __thiscall call_CloseFileHandle_5EC780(_DWORD *this, int a2, int a3)
 // 1.1.0 FO: 0x005ED080 | RVA: 0x005EDC80 | VA: 0x009EDC80 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void *__thiscall returnThis_5EC7D0(void *this, int a2, int a3)
+void *returnThis_5EC7D0(void *this, int a2, int a3)
 {
   return this;
 }
@@ -966,10 +998,11 @@ void *__thiscall returnThis_5EC7D0(void *this, int a2, int a3)
 // 1.1.0 FO: 0x005ED090 | RVA: 0x005EDC90 | VA: 0x009EDC90 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall call_CloseFileHandle_5EC7E0(_DWORD *this, int a2, int a3)
+int call_CloseFileHandle_5EC7E0(uint32_t *this, int a2, int a3)
 {
-  int v4; // [esp+4h] [ebp-4h]
+  int v4;
 
   if ( v4 == 0x3E5 )
   {
@@ -1002,8 +1035,9 @@ int FALSE_5EDCE0()
 // 1.1.0 FO: 0x005ED0F0 | RVA: 0x005EDCF0 | VA: 0x009EDCF0 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall call_CloseFileHandle_5EC840(_DWORD *this)
+int call_CloseFileHandle_5EC840(uint32_t *this)
 {
   *(this + 7) = 0;
   CloseFileHandle(this);
@@ -1015,10 +1049,11 @@ int __thiscall call_CloseFileHandle_5EC840(_DWORD *this)
 // FO: 0x005EBC60 | RVA: 0x005EC860 | VA: 0x009EC860 | address: VERIFIED
 // 1.1.0 FO: 0x005ED110 | RVA: 0x005EDD10 | VA: 0x009EDD10 | code: same
 // called by: GExit::Decreator, clear6Fields_5EC910
+// call: __thiscall
 //======================================================================
-DWORD __thiscall GExit_conditionalClear(GExit *this)
+DWORD GExit_conditionalClear(GExit *this)
 {
-  DWORD clearState; // eax
+  DWORD clearState;
 
   if ( (this->NeedClear_1C & 0x100) != 0 )
   {
@@ -1035,8 +1070,9 @@ DWORD __thiscall GExit_conditionalClear(GExit *this)
 // 1.1.0 FO: 0x005ED150 | RVA: 0x005EDD50 | VA: 0x009EDD50 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall clear6Fields_5EC8A0(_DWORD *this)
+uint32_t *clear6Fields_5EC8A0(uint32_t *this)
 {
   *this = 0;
   *(this + 1) = 0;
@@ -1053,13 +1089,14 @@ _DWORD *__thiscall clear6Fields_5EC8A0(_DWORD *this)
 // 1.1.0 FO: 0x005ED170 | RVA: 0x005EDD70 | VA: 0x009EDD70 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall clear4Fields_5EC8C0(int this)
+int clear4Fields_5EC8C0(int this)
 {
-  *(_DWORD *)(this + 0x3C) = 0;
-  *(_DWORD *)(this + 0x40) = 0;
-  *(_DWORD *)(this + 0x44) = 0;
-  *(_BYTE *)(this + 0x38) = 0;
+  *(uint32_t *)(this + 0x3C) = 0;
+  *(uint32_t *)(this + 0x40) = 0;
+  *(uint32_t *)(this + 0x44) = 0;
+  *(uint8_t *)(this + 0x38) = 0;
   return 0;
 }
 
@@ -1069,8 +1106,9 @@ int __thiscall clear4Fields_5EC8C0(int this)
 // 1.1.0 FO: 0x005ED190 | RVA: 0x005EDD90 | VA: 0x009EDD90 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall sub_5EC8E0(_DWORD *this)
+int sub_5EC8E0(uint32_t *this)
 {
   return this[0x10];
 }
@@ -1081,8 +1119,9 @@ int __thiscall sub_5EC8E0(_DWORD *this)
 // 1.1.0 FO: 0x005ED1A0 | RVA: 0x005EDDA0 | VA: 0x009EDDA0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall field_set_0x10_5EC8F0(_DWORD *this, int a2)
+int field_set_0x10_5EC8F0(uint32_t *this, int a2)
 {
   *(this + 0x10) = a2;
   return a2;
@@ -1105,8 +1144,9 @@ int false_5EDDB0()
 // 1.1.0 FO: 0x005ED1C0 | RVA: 0x005EDDC0 | VA: 0x009EDDC0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall clear6Fields_5EC910(_DWORD *this)
+uint32_t *clear6Fields_5EC910(uint32_t *this)
 {
   *this = 0;
   *(this + 1) = 0;
@@ -1123,8 +1163,9 @@ _DWORD *__thiscall clear6Fields_5EC910(_DWORD *this)
 // 1.1.0 FO: 0x005ED1F0 | RVA: 0x005EDDF0 | VA: 0x009EDDF0 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-_BYTE *__thiscall sub_5EC940(_BYTE *this, int a2)
+uint8_t *sub_5EC940(uint8_t *this, int a2)
 {
   if ( *(this + 0x24 * a2 + 0x38) )
     return this + 0x24 * a2 + 0x18;
@@ -1200,13 +1241,14 @@ char __thiscall call_true_5ED1E0_5EC9D0(_DWORD *this, _DWORD *a2)
 // 1.1.0 FO: 0x005ED2D0 | RVA: 0x005EDED0 | VA: 0x009EDED0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-char __thiscall uses_true_5ED1E0_CloseFileHandle_5ECA20(_DWORD *this, _DWORD *a2)
+char uses_true_5ED1E0_CloseFileHandle_5ECA20(uint32_t *this, uint32_t *a2)
 {
-  int v3; // ecx
-  char result; // al
-  int v5; // eax
-  int v6; // eax
+  int v3;
+  char result;
+  int v5;
+  int v6;
 
   v3 = *(this + 0x11) - 0x101;
   result = 1;
@@ -1220,7 +1262,7 @@ char __thiscall uses_true_5ED1E0_CloseFileHandle_5ECA20(_DWORD *this, _DWORD *a2
         *(this + 0x11) = 0;
         if ( a2 )
           *a2 = *(this + 5);
-        *(_BYTE *)(v6 + 0x20) = 1;
+        *(uint8_t *)(v6 + 0x20) = 1;
         ++*(this + 0xF);
         *(this + 0x10) = 0;
         CloseFileHandle(this);
@@ -1239,7 +1281,7 @@ char __thiscall uses_true_5ED1E0_CloseFileHandle_5ECA20(_DWORD *this, _DWORD *a2
     return 1;
   if ( a2 )
     *a2 = *(this + 5);
-  *(_BYTE *)(v5 + 0x20) = 0;
+  *(uint8_t *)(v5 + 0x20) = 0;
   --*(this + 0xF);
   *(this + 0x10) = 0;
   return 1;
@@ -1251,8 +1293,9 @@ char __thiscall uses_true_5ED1E0_CloseFileHandle_5ECA20(_DWORD *this, _DWORD *a2
 // 1.1.0 FO: 0x005ED390 | RVA: 0x005EDF90 | VA: 0x009EDF90 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-bool __thiscall call_true_5ED1E0_5ECAE0(_DWORD *this, unsigned int a2)
+bool call_true_5ED1E0_5ECAE0(uint32_t *this, uint32_t a2)
 {
   return a2 < 4 && true_5ED1E0() && *(this + 0xF) == 0;
 }
@@ -1263,10 +1306,11 @@ bool __thiscall call_true_5ED1E0_5ECAE0(_DWORD *this, unsigned int a2)
 // 1.1.0 FO: 0x005ED3D0 | RVA: 0x005EDFD0 | VA: 0x009EDFD0 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-bool __thiscall call_true_5ED1E0_5ECB20(_BYTE *this, int a2)
+bool call_true_5ED1E0_5ECB20(uint8_t *this, int a2)
 {
-  int v3; // eax
+  int v3;
 
   if ( a2 || !true_5ED1E0() )
     LOBYTE(v3) = 0;
@@ -1281,11 +1325,12 @@ bool __thiscall call_true_5ED1E0_5ECB20(_BYTE *this, int a2)
 // 1.1.0 FO: 0x005ED410 | RVA: 0x005EE010 | VA: 0x009EE010 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-unsigned int __thiscall sub_5ECB60(char *this)
+uint32_t sub_5ECB60(char *this)
 {
-  unsigned int result; // eax
-  char *i; // ecx
+  uint32_t result;
+  char *i;
 
   result = 0;
   for ( i = this + 0x38; *i; i += 0x24 )
@@ -1302,11 +1347,12 @@ unsigned int __thiscall sub_5ECB60(char *this)
 // 1.1.0 FO: 0x005ED430 | RVA: 0x005EE030 | VA: 0x009EE030 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-char *__thiscall sub_5ECB80(char *this, unsigned int *a2)
+char *sub_5ECB80(char *this, uint32_t *a2)
 {
-  unsigned int v2; // eax
-  char *v3; // edx
+  uint32_t v2;
+  char *v3;
 
   v2 = 0;
   v3 = this + 0x38;
@@ -1332,8 +1378,9 @@ char *__thiscall sub_5ECB80(char *this, unsigned int *a2)
 // FO: 0x005EBFD0 | RVA: 0x005ECBD0 | VA: 0x009ECBD0 | address: VERIFIED
 // 1.1.0 FO: 0x005ED480 | RVA: 0x005EE080 | VA: 0x009EE080 | code: same
 // called by: uses_InitializeStructure_atexit_703080
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall InitializeStructure(_DWORD *this)
+uint32_t *InitializeStructure(uint32_t *this)
 {
   *this = 0;
   *(this + 1) = 0;
@@ -1350,7 +1397,7 @@ _DWORD *__thiscall InitializeStructure(_DWORD *this)
   *(this + 0xF) = 0;
   *(this + 0x10) = 0;
   *(this + 0x11) = 0;
-  *((_BYTE *)this + 0x38) = 0;
+  *((uint8_t *)this + 0x38) = 0;
   return this;
 }
 
@@ -1391,11 +1438,12 @@ unsigned int __thiscall call_true_5ED1E0_5ECC20(_DWORD *this, unsigned int a2, i
 // 1.1.0 FO: 0x005ED550 | RVA: 0x005EE150 | VA: 0x009EE150 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-unsigned int __thiscall call_true_5ED1E0_5ECCA0(_DWORD *this, unsigned int a2, int a3, int a4)
+uint32_t call_true_5ED1E0_5ECCA0(uint32_t *this, uint32_t a2, int a3, int a4)
 {
-  int v6; // eax
-  _BYTE *i; // ecx
+  int v6;
+  uint8_t *i;
 
   if ( a2 >= 4 || !true_5ED1E0() || *(this + 0xF) )
     return 0xFFFFFFFF;
@@ -1436,13 +1484,14 @@ int __thiscall uses_true_5ED1E0_false_5EDDB0_5ECD30(int this, int a2)
 // 1.1.0 FO: 0x005ED640 | RVA: 0x005EE240 | VA: 0x009EE240 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall uses_true_5ED1E0_false_5EDDB0_5ECD90(int this, int a2)
+int uses_true_5ED1E0_false_5EDDB0_5ECD90(int this, int a2)
 {
-  if ( a2 || !true_5ED1E0() || !*(_BYTE *)(this + 0x38) )
+  if ( a2 || !true_5ED1E0() || !*(uint8_t *)(this + 0x38) )
     return 1;
-  *(_DWORD *)(this + 0x44) = 0x102;
-  *(_DWORD *)(this + 0x40) = this + 0x18;
+  *(uint32_t *)(this + 0x44) = 0x102;
+  *(uint32_t *)(this + 0x40) = this + 0x18;
   return false_5EDDB0();
 }
 
@@ -1451,14 +1500,15 @@ int __thiscall uses_true_5ED1E0_false_5EDDB0_5ECD90(int this, int a2)
 // FO: 0x005EC200 | RVA: 0x005ECE00 | VA: 0x009ECE00 | address: VERIFIED
 // 1.1.0 FO: 0x005ED6B0 | RVA: 0x005EE2B0 | VA: 0x009EE2B0 | code: same
 // called by: wrap_GExit_Decreator_704D30
+// call: __thiscall
 //======================================================================
-DWORD __thiscall GExit::Decreator(GExit *this)
+DWORD GExit::Decreator(GExit *this)
 {
   if ( !true_5ED1E0() )
     GExit::Clear(this);
-  if ( *((_BYTE *)this + 0x38) && true_5ED1E0() && *((_BYTE *)this + 0x38) )
+  if ( *((uint8_t *)this + 0x38) && true_5ED1E0() && *((uint8_t *)this + 0x38) )
   {
-    *((_DWORD *)this + 0x10) = &this->a_18;
+    *((uint32_t *)this + 0x10) = &this->a_18;
     false_5EDDB0();
   }
   return GExit_conditionalClear((GExit *)&this->a_18);
@@ -1469,11 +1519,12 @@ DWORD __thiscall GExit::Decreator(GExit *this)
 // FO: 0x005EC260 | RVA: 0x005ECE60 | VA: 0x009ECE60 | address: VERIFIED
 // 1.1.0 FO: 0x005ED710 | RVA: 0x005EE310 | VA: 0x009EE310 | code: same
 // called by: SetMemoryCardRange
+// call: __thiscall
 //======================================================================
-char __thiscall SetSelectionRange(int object, unsigned int startIndex, unsigned int endIndex, char flags, int userData)
+char SetSelectionRange(int object, uint32_t startIndex, uint32_t endIndex, char flags, int userData)
 {
-  unsigned int adjustedEnd; // edx
-  unsigned int adjustedStart; // esi
+  uint32_t adjustedEnd;
+  uint32_t adjustedStart;
 
   adjustedEnd = endIndex;
   adjustedStart = startIndex;
@@ -1482,10 +1533,10 @@ char __thiscall SetSelectionRange(int object, unsigned int startIndex, unsigned 
     adjustedStart = 0;
     adjustedEnd = 4;
   }
-  *(_DWORD *)(object + 0x24) = userData;
-  *(_DWORD *)(object + 0x18) = adjustedStart;
-  *(_BYTE *)(object + 0x20) = flags;
-  *(_DWORD *)(object + 0x1C) = adjustedEnd;
+  *(uint32_t *)(object + 0x24) = userData;
+  *(uint32_t *)(object + 0x18) = adjustedStart;
+  *(uint8_t *)(object + 0x20) = flags;
+  *(uint32_t *)(object + 0x1C) = adjustedEnd;
   return 1;
 }
 // 5EE333: conditional instruction was optimized away because %arg_C.4>=5u
@@ -1496,8 +1547,9 @@ char __thiscall SetSelectionRange(int object, unsigned int startIndex, unsigned 
 // 1.1.0 FO: 0x005ED760 | RVA: 0x005EE360 | VA: 0x009EE360 | code: same
 // name: UNKNOWN
 // called by: memCard_setObjectFlag_5EC070
+// call: __thiscall
 //======================================================================
-_BYTE *__thiscall sub_5ECEB0(_BYTE *this, int a2, int a3)
+uint8_t *sub_5ECEB0(uint8_t *this, int a2, int a3)
 {
   this[0x40] = 1;
   return this;
@@ -1508,8 +1560,9 @@ _BYTE *__thiscall sub_5ECEB0(_BYTE *this, int a2, int a3)
 // FO: 0x005EC2D0 | RVA: 0x005ECED0 | VA: 0x009ECED0 | address: VERIFIED
 // 1.1.0 FO: 0x005ED780 | RVA: 0x005EE380 | VA: 0x009EE380 | code: same
 // called by: memCard_getActivePad_5EC3F0
+// call: __thiscall
 //======================================================================
-int __thiscall initQlocGetActivePad_mb(_DWORD *this)
+int initQlocGetActivePad_mb(uint32_t *this)
 {
   *(this + 0x12) = 0;
   *(this + 0x13) = 0;
@@ -1524,8 +1577,9 @@ int __thiscall initQlocGetActivePad_mb(_DWORD *this)
 // FO: 0x005EC310 | RVA: 0x005ECF10 | VA: 0x009ECF10 | address: VERIFIED
 // 1.1.0 FO: 0x005ED7C0 | RVA: 0x005EE3C0 | VA: 0x009EE3C0 | code: same
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall FALSE_5EE3C0(int a1, int a2)
+int FALSE_5EE3C0(int a1, int a2)
 {
   return 0;
 }
@@ -1535,8 +1589,9 @@ int __stdcall FALSE_5EE3C0(int a1, int a2)
 // FO: 0x005EC320 | RVA: 0x005ECF20 | VA: 0x009ECF20 | address: VERIFIED
 // 1.1.0 FO: 0x005ED7D0 | RVA: 0x005EE3D0 | VA: 0x009EE3D0 | code: same
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall FALSE_5EE3D0(int a1)
+int FALSE_5EE3D0(int a1)
 {
   return 0;
 }
@@ -1547,8 +1602,9 @@ int __stdcall FALSE_5EE3D0(int a1)
 // 1.1.0 FO: 0x005ED7E0 | RVA: 0x005EE3E0 | VA: 0x009EE3E0 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: cCard::firstCheck00, titleStart
+// call: __stdcall
 //======================================================================
-char __stdcall ReturnZero(int a1)
+char ReturnZero(int a1)
 {
   return 0;
 }
@@ -1558,10 +1614,11 @@ char __stdcall ReturnZero(int a1)
 // FO: 0x005EC340 | RVA: 0x005ECF40 | VA: 0x009ECF40 | address: VERIFIED
 // 1.1.0 FO: 0x005ED7F0 | RVA: 0x005EE3F0 | VA: 0x009EE3F0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall Concurrency::details::ExternalStatistics::MarkInactive(Concurrency::details::ExternalStatistics *this)
+void Concurrency::details::ExternalStatistics::MarkInactive(Concurrency::details::ExternalStatistics *this)
 {
-  *((_DWORD *)this + 6) = 0;
+  *((uint32_t *)this + 6) = 0;
 }
 
 //======================================================================
@@ -1570,10 +1627,11 @@ void __thiscall Concurrency::details::ExternalStatistics::MarkInactive(Concurren
 // 1.1.0 FO: 0x005ED800 | RVA: 0x005EE400 | VA: 0x009EE400 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: uses_ZeroStructure_atexit_703030
+// call: __thiscall
 //======================================================================
-_DWORD *__thiscall ZeroStructure(_DWORD *this)
+uint32_t *ZeroStructure(uint32_t *this)
 {
-  _DWORD *result; // eax
+  uint32_t *result;
 
   result = this;
   *this = 0;
@@ -1591,10 +1649,11 @@ _DWORD *__thiscall ZeroStructure(_DWORD *this)
 // FO: 0x005EC380 | RVA: 0x005ECF80 | VA: 0x009ECF80 | address: VERIFIED
 // 1.1.0 FO: 0x005ED830 | RVA: 0x005EE430 | VA: 0x009EE430 | code: same
 // called by: memCard_beginOperation_5EC0B0
+// call: __thiscall
 //======================================================================
-char __thiscall Close_File_With_Size_Check(_DWORD *this, _DWORD *a2)
+char Close_File_With_Size_Check(uint32_t *this, uint32_t *a2)
 {
-  char result; // al
+  char result;
 
   result = true_5ED1E0();
   if ( result )
@@ -1614,11 +1673,12 @@ char __thiscall Close_File_With_Size_Check(_DWORD *this, _DWORD *a2)
 // 1.1.0 FO: 0x005ED880 | RVA: 0x005EE480 | VA: 0x009EE480 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-DWORD __thiscall uses_true_5ED1E0_CloseFileHandle_5ECFD0(GExit *this)
+DWORD uses_true_5ED1E0_CloseFileHandle_5ECFD0(GExit *this)
 {
-  DWORD a_14; // edi
-  DWORD result; // eax
+  DWORD a_14;
+  DWORD result;
 
   if ( true_5ED1E0() )
   {
@@ -1642,10 +1702,11 @@ DWORD __thiscall uses_true_5ED1E0_CloseFileHandle_5ECFD0(GExit *this)
 // 1.1.0 FO: 0x005ED8D0 | RVA: 0x005EE4D0 | VA: 0x009EE4D0 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-int __stdcall call_CreateEventA_5ED020(int a1, int a2, int a3, _DWORD *a4)
+int call_CreateEventA_5ED020(int a1, int a2, int a3, uint32_t *a4)
 {
-  HANDLE EventA; // eax
+  HANDLE EventA;
 
   if ( a4
     && ((*a4 = 0, a4[1] = 0, a4[2] = 0, a4[3] = 0, a4[4] = 0, EventA = CreateEventA(0, 0, 0, 0), (a4[4] = EventA) == 0)
@@ -1665,8 +1726,9 @@ int __stdcall call_CreateEventA_5ED020(int a1, int a2, int a3, _DWORD *a4)
 // 1.1.0 FO: 0x005ED940 | RVA: 0x005EE540 | VA: 0x009EE540 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void *__thiscall returnThis_5ED090(void *this, int a2, int a3, int a4)
+void *returnThis_5ED090(void *this, int a2, int a3, int a4)
 {
   return this;
 }
@@ -1676,12 +1738,13 @@ void *__thiscall returnThis_5ED090(void *this, int a2, int a3, int a4)
 // FO: 0x005EC4A0 | RVA: 0x005ED0A0 | VA: 0x009ED0A0 | address: VERIFIED
 // 1.1.0 FO: 0x005ED950 | RVA: 0x005EE550 | VA: 0x009EE550 | code: same
 // called by: memCard_beginOperation_5EC0B0
+// call: __thiscall
 //======================================================================
-int __thiscall InitEventHandler(_DWORD *this, int a2, int a3, int a4)
+int InitEventHandler(uint32_t *this, int a2, int a3, int a4)
 {
-  HANDLE hEvent; // eax
-  int errorCode; // edi
-  int statusCode; // [esp+8h] [ebp-4h]
+  HANDLE hEvent;
+  int errorCode;
+  int statusCode;
 
   if ( this )
   {
@@ -1714,14 +1777,15 @@ LABEL_5:
 // 1.1.0 FO: 0x005ED9D0 | RVA: 0x005EE5D0 | VA: 0x009EE5D0 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: wrap_GExit_conditional_clear_xref_704D10
+// call: __thiscall
 //======================================================================
-char __thiscall uses_true_5ED1E0_GExit_Clear_5ED120(GExit *this)
+char uses_true_5ED1E0_GExit_Clear_5ED120(GExit *this)
 {
-  char result; // al
+  char result;
 
   result = true_5ED1E0();
   if ( !result )
-    return (unsigned __int8)GExit::Clear(this);
+    return (uint8_t)GExit::Clear(this);
   return result;
 }
 
@@ -1745,9 +1809,9 @@ double __cdecl call_fmod_5ED140(float a1, float a2)
 // name: UNKNOWN
 // called by: nobody found
 //======================================================================
-double __cdecl sub_5ED160(float a1)
+double sub_5ED160(float a1)
 {
-  double v1; // st7
+  double v1;
 
   v1 = a1;
   if ( a1 < 0.0 )
@@ -1762,10 +1826,10 @@ double __cdecl sub_5ED160(float a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-long double __cdecl wrapAnglePositive_5ED190(float a1)
+long double wrapAnglePositive_5ED190(float a1)
 {
-  long double result; // st7
-  float v2; // [esp+8h] [ebp+8h]
+  long double result;
+  float fmodRet;
 
   result = a1;
   if ( a1 >= 0.0 )
@@ -1775,12 +1839,11 @@ long double __cdecl wrapAnglePositive_5ED190(float a1)
   }
   else
   {
-    v2 = fmod(result, flt_82F428);
-    return (float)(v2 + flt_82F428);
+    fmodRet = fmod(result, flt_82F428);
+    return (float)(fmodRet + flt_82F428);
   }
   return result;
 }
-// 82F428: using guessed type float flt_82F428;
 
 //======================================================================
 // Normalize_Angle
@@ -1789,14 +1852,14 @@ long double __cdecl wrapAnglePositive_5ED190(float a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: angleDiffRad_5ED490
 //======================================================================
-double __cdecl Normalize_Angle(float a1)
+double Normalize_Angle(float a1)
 {
-  long double v1; // st7
-  long double v2; // st6
-  double result; // st7
-  float v4; // [esp+0h] [ebp-4h]
-  float v6; // [esp+Ch] [ebp+8h]
-  float v8; // [esp+Ch] [ebp+8h]
+  long double v1;
+  long double v2;
+  double result;
+  float v4;
+  float fmodRet;
+  float fmodRet2;
 
   v1 = flt_82F424;
   v4 = -flt_82F424;
@@ -1813,17 +1876,17 @@ double __cdecl Normalize_Angle(float a1)
     }
     else
     {
-      v8 = fmod(v2, flt_82F428);
-      result = v8;
-      if ( flt_82F424 < (double)v8 )
+      fmodRet2 = fmod(v2, flt_82F428);
+      result = fmodRet2;
+      if ( flt_82F424 < (double)fmodRet2 )
         return (float)(result - flt_82F424 - flt_82F424);
     }
   }
   else if ( -flt_82F428 >= v2 )
   {
-    v6 = fmod(v2, flt_82F428);
-    result = v6;
-    if ( v4 > (double)v6 )
+    fmodRet = fmod(v2, flt_82F428);
+    result = fmodRet;
+    if ( v4 > (double)fmodRet )
       return (float)(v4 - (result + flt_82F424));
   }
   else
@@ -1832,8 +1895,6 @@ double __cdecl Normalize_Angle(float a1)
   }
   return result;
 }
-// 82F424: using guessed type float flt_82F424;
-// 82F428: using guessed type float flt_82F428;
 
 //======================================================================
 // normalize_angle_360
@@ -1868,11 +1929,11 @@ long double __cdecl normalize_angle_360(float angle_deg)
 // name: LIKELY (was unnamed in the original listing)
 // called by: angleDiffDeg_5ED510
 //======================================================================
-long double __cdecl NormalizeAngle(float a1)
+long double NormalizeAngle(float a1)
 {
-  long double result; // st7
-  float v3; // [esp+8h] [ebp+8h]
-  float v5; // [esp+8h] [ebp+8h]
+  long double result;
+  float fmodRet;
+  float fmodRet2;
 
   result = a1;
   if ( a1 >= -180.0 )
@@ -1881,17 +1942,17 @@ long double __cdecl NormalizeAngle(float a1)
     {
       if ( result <= 360.0 )
         return (float)(result - 180.0 - 180.0);
-      v5 = fmod(result, 360.0);
-      result = v5;
-      if ( v5 > 180.0 )
+      fmodRet2 = fmod(result, 360.0);
+      result = fmodRet2;
+      if ( fmodRet2 > 180.0 )
         return (float)(result - 180.0 - 180.0);
     }
   }
   else if ( result <= -360.0 )
   {
-    v3 = fmod(result, 360.0);
-    result = v3;
-    if ( v3 < -180.0 )
+    fmodRet = fmod(result, 360.0);
+    result = fmodRet;
+    if ( fmodRet < -180.0 )
       return (float)(-180.0 - (result + 180.0));
   }
   else
@@ -1908,14 +1969,14 @@ long double __cdecl NormalizeAngle(float a1)
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-double __cdecl angleDiffRad_5ED490(float a1, float a2)
+double angleDiffRad_5ED490(float a1, float a2)
 {
-  double result; // st7
-  float v3; // [esp+10h] [ebp+Ch]
-  float v4; // [esp+10h] [ebp+Ch]
+  double result;
+  float normalizeAngleRet;
+  float v4;
 
-  v3 = Normalize_Angle(a2);
-  v4 = v3 - Normalize_Angle(a1);
+  normalizeAngleRet = Normalize_Angle(a2);
+  v4 = normalizeAngleRet - Normalize_Angle(a1);
   result = v4;
   if ( -flt_82F424 <= v4 )
   {
@@ -1928,8 +1989,6 @@ double __cdecl angleDiffRad_5ED490(float a1, float a2)
   }
   return result;
 }
-// 82F424: using guessed type float flt_82F424;
-// 82F428: using guessed type float flt_82F428;
 
 //======================================================================
 // angleDiffDeg_5ED510
@@ -1938,14 +1997,14 @@ double __cdecl angleDiffRad_5ED490(float a1, float a2)
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-double __cdecl angleDiffDeg_5ED510(float a1, float a2)
+double angleDiffDeg_5ED510(float a1, float a2)
 {
-  double result; // st7
-  float v3; // [esp+10h] [ebp+Ch]
-  float v4; // [esp+10h] [ebp+Ch]
+  double result;
+  float normalizeAngleRet;
+  float v4;
 
-  v3 = NormalizeAngle(a2);
-  v4 = v3 - NormalizeAngle(a1);
+  normalizeAngleRet = NormalizeAngle(a2);
+  v4 = normalizeAngleRet - NormalizeAngle(a1);
   result = v4;
   if ( v4 >= -180.0 )
   {
@@ -1966,11 +2025,11 @@ double __cdecl angleDiffDeg_5ED510(float a1, float a2)
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-double __cdecl remapRangeSplit_5ED590(float a1, float a2, float a3, float a4, float a5, float a6, float a7, float a8, float a9)
+double remapRangeSplit_5ED590(float a1, float a2, float a3, float a4, float a5, float a6, float a7, float a8, float a9)
 {
-  double v9; // st7
-  float v11; // [esp+Ch] [ebp-10h]
-  float v13; // [esp+14h] [ebp-8h]
+  double v9;
+  float v11;
+  float v13;
 
   v9 = a2;
   if ( a2 <= 0.0 )
@@ -1996,11 +2055,11 @@ double __cdecl remapRangeSplit_5ED590(float a1, float a2, float a3, float a4, fl
 // name: LIKELY (was unnamed in the original listing)
 // called by: uses_Check_Float_Within_Tolerance_5ED690
 //======================================================================
-bool __cdecl Check_Float_Within_Tolerance(float a1, float a2, float a3)
+bool Check_Float_Within_Tolerance(float a1, float a2, float a3)
 {
-  double v3; // st7
-  float v5; // [esp+Ch] [ebp+Ch]
-  float v6; // [esp+Ch] [ebp+Ch]
+  double v3;
+  float v5;
+  float v6;
 
   v5 = a2 - a1;
   v3 = v5;
@@ -2017,25 +2076,25 @@ bool __cdecl Check_Float_Within_Tolerance(float a1, float a2, float a3)
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
-double __cdecl uses_Check_Float_Within_Tolerance_5ED690(float a1, float *a2, int a3)
+double uses_Check_Float_Within_Tolerance_5ED690(float a1, float *a2, int a3)
 {
-  double v3; // st7
-  int v5; // esi
-  int v6; // ecx
-  int v7; // edi
-  float *v8; // ebx
-  float *v9; // edi
-  double v10; // st6
-  double v11; // st4
-  double v12; // st3
-  double v13; // st5
-  float v14; // [esp+18h] [ebp-4h]
-  int v15; // [esp+2Ch] [ebp+10h]
-  float v16; // [esp+2Ch] [ebp+10h]
-  float v17; // [esp+2Ch] [ebp+10h]
-  float v18; // [esp+2Ch] [ebp+10h]
-  float v19; // [esp+2Ch] [ebp+10h]
-  float v20; // [esp+2Ch] [ebp+10h]
+  double v3;
+  int v5;
+  int v6;
+  int v7;
+  float *v8;
+  float *v9;
+  double v10;
+  double v11;
+  double v12;
+  double v13;
+  float v14;
+  int v15;
+  float v16;
+  float v17;
+  float v18;
+  float v19;
+  float v20;
 
   if ( a3 == 1 )
     return a2[1];
@@ -2101,7 +2160,6 @@ int uses_ZeroStructure_atexit_703030()
   ZeroStructure(dword_E88A90);
   return atexit(wrap_nullfunc_236_704D00);
 }
-// E88A90: using guessed type _DWORD dword_E88A90[8];
 
 //======================================================================
 // registerAtexit_sub_704D10_703050
@@ -2163,8 +2221,6 @@ void dynInit_flt_E88B54_plusPi_7030B0()
 {
   flt_E88B54 = flt_82F3CC + 3.141592741012573;
 }
-// 82F3CC: using guessed type float flt_82F3CC;
-// E88B54: using guessed type float flt_E88B54;
 
 //======================================================================
 // set_flt_E88B68_flt_82F3F0_7030D0
@@ -2177,8 +2233,6 @@ void set_flt_E88B68_flt_82F3F0_7030D0()
 {
   flt_E88B68 = flt_82F3F0;
 }
-// 82F3F0: using guessed type float flt_82F3F0;
-// E88B68: using guessed type float flt_E88B68;
 
 //======================================================================
 // set_flt_E88B64_flt_82F3EC_7030E0
@@ -2191,8 +2245,6 @@ void set_flt_E88B64_flt_82F3EC_7030E0()
 {
   flt_E88B64 = flt_82F3EC;
 }
-// 82F3EC: using guessed type float flt_82F3EC;
-// E88B64: using guessed type float flt_E88B64;
 
 //======================================================================
 // set_flt_E88B60_flt_82F3F8_7030F0
@@ -2205,6 +2257,4 @@ void set_flt_E88B60_flt_82F3F8_7030F0()
 {
   flt_E88B60 = flt_82F3F8;
 }
-// 82F3F8: using guessed type float flt_82F3F8;
-// E88B60: using guessed type float flt_E88B60;
 

@@ -21,19 +21,19 @@ char byte_87CE9D; // weak | EXE VA 0x00C7961D (1.1.0: 0x00C7CE9D) VERIFIED
 //======================================================================
 void r20a_CarryOnShoulderEndProc()
 {
-  Vec *p_ang_A0; // esi
-  cSubChar *v1; // edi
-  Vec newPos; // [esp+0h] [ebp-10h] BYREF
+  Vec *p_ang;
+  cSubChar *partner;
+  Vec newPos;
 
   newPos.x = -31142.0;
   newPos.y = 1977.0;
   newPos.z = -62155.0;
   pPL->setNoSuspend(pPL, 0);
   pSUB->setNoSuspend(pSUB, 0);
-  p_ang_A0 = &pPL->ang_A0;
-  v1 = pSUB;
+  p_ang = &pPL->ang_A0;
+  partner = pSUB;
   cModel::setPos(pSUB, &newPos);
-  cModel::setAng(v1, p_ang_A0);
+  cModel::setAng(partner, p_ang);
   SubCharCtrl(SCC_STAY, 0);
   SceEventEnd(0);
   if ( g_R20a_work->emDoorPtr_0 )
@@ -51,18 +51,18 @@ void r20a_CarryOnShoulderEndProc()
 //======================================================================
 int r20a_setTexRender()
 {
-  R20A_WORK_mb *v0; // eax
-  cObjScr *ObjPtr; // esi
-  int result; // eax
+  R20A_WORK_mb *r20aWork;
+  cObjScr *ObjPtr;
+  int result;
 
   if ( GetTexRenderMgr(&g_R20a_work->texRenderMgr_8) )
   {
-    v0 = g_R20a_work;
-    *(_WORD *)&stru_87CE98.num_0 = 1;
+    r20aWork = g_R20a_work;
+    *(uint16_t *)&stru_87CE98.num_0 = 1;
     byte_87CE9C = 0xF7;
     byte_87CE9D = g_R20a_work->texRenderMgr_8->m_Tex_no_28;
     g_R20a_work->texRenderMgr_8->m_Rep_type_34 = 1;
-    EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 0, (ESP_CORE_FLG)(v0->texRenderMgr_8->m_Core_flg_2A | 1), 0, 0, 0);
+    EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 0, (ESP_CORE_FLG)(r20aWork->texRenderMgr_8->m_Core_flg_2A | 1), 0, 0, 0);
   }
   else
   {
@@ -74,12 +74,10 @@ int r20a_setTexRender()
   cModelInfo::setBlendType(ObjPtr->pModelInfo_15C, TEXANM_BLND_ALPHA);
   ObjPtr->pModelInfo_15C->color_8C.a = 0xF0;
   ObjPtr->invisible_factor_154 = 0.69999999;
-  *(_WORD *)&ObjPtr->Shader_type_136 = 0x802;
+  *(uint16_t *)&ObjPtr->Shader_type_136 = 0x802;
   ObjPtr->Refract_ratio_138 = 0x20;
   return result;
 }
-// 87CE9C: using guessed type char byte_87CE9C;
-// 87CE9D: using guessed type char byte_87CE9D;
 
 //======================================================================
 // r20a_TreasureBoxOpen
@@ -87,7 +85,7 @@ int r20a_setTexRender()
 // 1.1.0 FO: 0x00484DF0 | RVA: 0x004859F0 | VA: 0x008859F0 | code: same
 // address taken by: R20aInit
 //======================================================================
-void __cdecl r20a_TreasureBoxOpen(int smdId0)
+void r20a_TreasureBoxOpen(int smdId0)
 {
   switch ( smdId0 )
   {
@@ -113,7 +111,7 @@ void __cdecl r20a_TreasureBoxOpen(int smdId0)
 // 1.1.0 FO: 0x00484E90 | RVA: 0x00485A90 | VA: 0x00885A90 | code: same
 // address taken by: R20aInit
 //======================================================================
-void __cdecl r20a_TreasureBoxOpened(int smdId0)
+void r20a_TreasureBoxOpened(int smdId0)
 {
   switch ( smdId0 )
   {
@@ -138,10 +136,11 @@ void __cdecl r20a_TreasureBoxOpened(int smdId0)
 // FO: 0x00483CC0 | RVA: 0x004848C0 | VA: 0x008848C0 | address: VERIFIED
 // 1.1.0 FO: 0x00484F30 | RVA: 0x00485B30 | VA: 0x00885B30 | code: same
 // address taken by: R20aInit
+// call: __thiscall
 //======================================================================
-void __thiscall r20a_DoorLock(void *this)
+void r20a_DoorLock(void *this)
 {
-  cEm *ppEm; // [esp+0h] [ebp-4h] BYREF
+  cEm *ppEm;
 
   ppEm = (cEm *)this;
   if ( getRoomEtcDoor(0xBu, (cEmDoor **)&ppEm, 1) )
@@ -167,21 +166,21 @@ void __thiscall r20a_DoorLock(void *this)
 //======================================================================
 void r20a_CarryOnShoulder()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  cPlayer *v1; // esi
-  Vec *p_ang_A0; // esi
-  cSubChar *v3; // edi
-  int v4; // esi
-  int v5; // edi
-  float v6; // [esp+10h] [ebp-8Ch]
-  Vec newPos; // [esp+14h] [ebp-88h] BYREF
-  Vec dst; // [esp+20h] [ebp-7Ch] BYREF
-  Vec src; // [esp+2Ch] [ebp-70h] BYREF
-  Vec v10; // [esp+38h] [ebp-64h] BYREF
-  Vec vec; // [esp+44h] [ebp-58h] BYREF
-  Vec v12; // [esp+50h] [ebp-4Ch] BYREF
-  Vec newAng; // [esp+5Ch] [ebp-40h] BYREF
-  float m[3][4]; // [esp+68h] [ebp-34h] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  cPlayer *player;
+  Vec *p_ang;
+  cSubChar *partner;
+  int v4;
+  int v5;
+  float v6;
+  Vec newPos;
+  Vec dst;
+  Vec src;
+  Vec vec2;
+  Vec vec;
+  Vec vec3;
+  Vec newAng;
+  float m[3][4];
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x80000000;
@@ -200,28 +199,28 @@ void r20a_CarryOnShoulder()
   src.x = 0.0;
   src.y = 0.0;
   src.z = -662.5;
-  v12.x = 100.49;
-  v12.y = 0.0;
-  v12.z = -474.38;
-  v10.x = 0.0;
-  v10.z = 0.0;
-  v10.y = -v6;
-  low_RotMatrix(m, &v10);
+  vec3.x = 100.49;
+  vec3.y = 0.0;
+  vec3.z = -474.38;
+  vec2.x = 0.0;
+  vec2.z = 0.0;
+  vec2.y = -v6;
+  low_RotMatrix(m, &vec2);
   TransMatrix(m, &vec);
   PSMTXMultVec(m, &src, &dst);
-  v1 = pPL;
+  player = pPL;
   cModel::setPos(pPL, &dst);
   newAng.x = 0.0;
   newAng.y = v6;
   newAng.z = 0.0;
-  cModel::setAng(v1, &newAng);
+  cModel::setAng(player, &newAng);
   low_RotMatrix(m, &pPL->ang_A0);
   TransMatrix(m, &dst);
-  PSMTXMultVec(m, &v12, &newPos);
-  p_ang_A0 = &pPL->ang_A0;
-  v3 = pSUB;
+  PSMTXMultVec(m, &vec3, &newPos);
+  p_ang = &pPL->ang_A0;
+  partner = pSUB;
   cModel::setPos(pSUB, &newPos);
-  cModel::setAng(v3, p_ang_A0);
+  cModel::setAng(partner, p_ang);
   pSUB->be_flag_4 |= 0x200000u;
   cModel::motionSet(pPL, (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x1F]), 0xAu, 0, (MOTION_FLAGS_mb)1u, 0);
   cModel::motionSet(pSUB, (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x20]), 0xAu, 0, (MOTION_FLAGS_mb)1u, 0);
@@ -273,7 +272,6 @@ LABEL_15:
   SceSetEventCancel(0, 0, 0, 0xFFFFFFFF, 1);
   r20a_CarryOnShoulderEndProc();
 }
-// 826D1C: using guessed type float flt_826D1C;
 
 //======================================================================
 // r20a_AshleyPosCheck
@@ -316,7 +314,7 @@ void r20a_DoorLockMessage()
 // 1.1.0 FO: 0x00485520 | RVA: 0x00486120 | VA: 0x00886120 | code: same
 // address taken by: prologSt2
 //======================================================================
-void __cdecl R20aInit()
+void R20aInit()
 {
   g_R20a_work = (R20A_WORK_mb *)mem_calloc(0xCu, 0, 0, 1, 0xDu);
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x80000000) != 0 )
@@ -363,6 +361,4 @@ void dynInit_flt_87CE90_plusPi_700520()
 {
   flt_87CE90 = flt_826D18 + 3.141592741012573;
 }
-// 826D18: using guessed type float flt_826D18;
-// 87CE90: using guessed type float flt_87CE90;
 

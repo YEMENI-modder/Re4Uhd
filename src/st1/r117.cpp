@@ -18,34 +18,35 @@ float flt_87D03C; // weak | EXE VA 0x00C797BC (1.1.0: 0x00C7D03C) VERIFIED
 // FO: 0x004AD3B0 | RVA: 0x004ADFB0 | VA: 0x008ADFB0 | address: VERIFIED
 // 1.1.0 FO: 0x004AE620 | RVA: 0x004AF220 | VA: 0x008AF220 | code: same
 // called by: r117_LightMechanismInit, r117_LightMechanismMove, r117_MechanismInit
+// call: void __usercall r117_LightSet(int a1@<edi>)
 //======================================================================
-void __usercall r117_LightSet(int a1@<edi>)
+void r117_LightSet(int a1)
 {
-  R117_WORK_mb *v1; // eax
-  bool v2; // zf
-  R117_WORK_mb *v3; // eax
-  R117_WORK_mb *v4; // eax
-  __int16 id; // [esp+4h] [ebp-Ch]
-  EST_ID id_2; // [esp+6h] [ebp-Ah]
-  float v7; // [esp+Ch] [ebp-4h]
-  float v8; // [esp+Ch] [ebp-4h]
-  float v9; // [esp+Ch] [ebp-4h]
+  R117_WORK_mb *r117Work;
+  bool espEstSetSelectRet;
+  R117_WORK_mb *r117Work2;
+  R117_WORK_mb *r117Work3;
+  int16_t id;
+  EST_ID id_2;
+  float v7;
+  float v8;
+  float v9;
 
-  v1 = g_R117_work;
+  r117Work = g_R117_work;
   if ( g_R117_work->esp_LightSet_C[0] )
   {
     PushEsp(g_R117_work->esp_LightSet_C[0]);
-    v1 = g_R117_work;
+    r117Work = g_R117_work;
   }
-  if ( v1->esp_LightSet_C[1] )
+  if ( r117Work->esp_LightSet_C[1] )
   {
-    PushEsp(v1->esp_LightSet_C[1]);
-    v1 = g_R117_work;
+    PushEsp(r117Work->esp_LightSet_C[1]);
+    r117Work = g_R117_work;
   }
-  if ( v1->esp_LightSet_C[2] )
+  if ( r117Work->esp_LightSet_C[2] )
   {
-    PushEsp(v1->esp_LightSet_C[2]);
-    v1 = g_R117_work;
+    PushEsp(r117Work->esp_LightSet_C[2]);
+    r117Work = g_R117_work;
   }
   switch ( a1 )
   {
@@ -66,16 +67,16 @@ void __usercall r117_LightSet(int a1@<edi>)
       id_2 = 0xC;
       break;
     default:
-      v1->esp_LightSet_C[2] = 0;
-      v1->esp_LightSet_C[1] = 0;
-      v1->esp_LightSet_C[0] = 0;
+      r117Work->esp_LightSet_C[2] = 0;
+      r117Work->esp_LightSet_C[1] = 0;
+      r117Work->esp_LightSet_C[0] = 0;
       break;
   }
   if ( a1 )
   {
-    v2 = EspEstSetSelect(1u, id, 0, v1->esp_LightSet_C, 1);
-    v3 = g_R117_work;
-    if ( v2 )
+    espEstSetSelectRet = EspEstSetSelect(1u, id, 0, r117Work->esp_LightSet_C, 1);
+    r117Work2 = g_R117_work;
+    if ( espEstSetSelectRet )
     {
       v7 = (double)g_R117_work->angle_LightSet_3[0] * flt_827714;
       g_R117_work->esp_LightSet_C[0]->m_Ang_5C.z = v7;
@@ -84,9 +85,9 @@ void __usercall r117_LightSet(int a1@<edi>)
     {
       g_R117_work->esp_LightSet_C[0] = 0;
     }
-    v2 = EspEstSetSelect(1u, HIBYTE(id), 0, &v3->esp_LightSet_C[1], 1);
-    v4 = g_R117_work;
-    if ( v2 )
+    espEstSetSelectRet = EspEstSetSelect(1u, HIBYTE(id), 0, &r117Work2->esp_LightSet_C[1], 1);
+    r117Work3 = g_R117_work;
+    if ( espEstSetSelectRet )
     {
       v8 = (double)g_R117_work->angle_LightSet_3[1] * flt_827714;
       g_R117_work->esp_LightSet_C[1]->m_Ang_5C.z = v8;
@@ -95,7 +96,7 @@ void __usercall r117_LightSet(int a1@<edi>)
     {
       g_R117_work->esp_LightSet_C[1] = 0;
     }
-    if ( EspEstSetSelect(1u, id_2, 0, &v4->esp_LightSet_C[2], 1) )
+    if ( EspEstSetSelect(1u, id_2, 0, &r117Work3->esp_LightSet_C[2], 1) )
     {
       v9 = (double)g_R117_work->angle_LightSet_3[2] * flt_827714;
       g_R117_work->esp_LightSet_C[2]->m_Ang_5C.z = v9;
@@ -108,25 +109,25 @@ void __usercall r117_LightSet(int a1@<edi>)
 }
 // 4AF2CA: variable 'id' is possibly undefined
 // 4AF34A: variable 'id_2' is possibly undefined
-// 827714: using guessed type float flt_827714;
 
 //======================================================================
 // r117_LightDirCalc
 // FO: 0x004AD590 | RVA: 0x004AE190 | VA: 0x008AE190 | address: VERIFIED
 // 1.1.0 FO: 0x004AE800 | RVA: 0x004AF400 | VA: 0x008AF400 | code: same
 // called by: R117Main
+// call: __fastcall
 //======================================================================
-void __fastcall r117_LightDirCalc(unsigned int a1)
+void r117_LightDirCalc(uint32_t a1)
 {
-  int v1; // esi
-  cObjScr *ObjPtr; // eax
-  cObjScr *v3; // eax
-  cObjScr *v4; // eax
-  Vec *p_m_Pos_34; // [esp-Ch] [ebp-64h]
-  Vec a_b; // [esp+0h] [ebp-58h] BYREF
-  Vec src; // [esp+Ch] [ebp-4Ch] BYREF
-  Vec ang; // [esp+18h] [ebp-40h] BYREF
-  float m[3][4]; // [esp+24h] [ebp-34h] BYREF
+  int idx2;
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  cObjScr *scrObj2;
+  Vec *p_m_Pos;
+  Vec a_b;
+  Vec src;
+  Vec ang;
+  float m[3][4];
 
   src.x = 0.0;
   src.y = 1.0;
@@ -135,28 +136,28 @@ void __fastcall r117_LightDirCalc(unsigned int a1)
   {
     if ( a1 == 1 )
     {
-      v1 = 0x19;
+      idx2 = 0x19;
     }
     else
     {
       if ( a1 != 2 )
         return;
-      v1 = 0x1A;
+      idx2 = 0x1A;
     }
   }
   else
   {
-    v1 = 0x1B;
+    idx2 = 0x1B;
   }
-  p_m_Pos_34 = &g_R117_work->esp_LightSet_C[a1]->m_Pos_34;
-  ObjPtr = SmdGetObjPtr(v1);
-  PSVECSubtract(&ObjPtr->pos_94, p_m_Pos_34, &a_b);
+  p_m_Pos = &g_R117_work->esp_LightSet_C[a1]->m_Pos_34;
+  ObjPtr = SmdGetObjPtr(idx2);
+  PSVECSubtract(&ObjPtr->pos_94, p_m_Pos, &a_b);
   SetOrientationZX(&a_b, &src, m);
   Matrix2AxisAngle(m, &ang);
-  v3 = SmdGetObjPtr(v1);
-  v3->ang_A0 = ang;
-  v4 = SmdGetObjPtr(v1);
-  v4->matUpdate(v4);
+  scrObj = SmdGetObjPtr(idx2);
+  scrObj->ang_A0 = ang;
+  scrObj2 = SmdGetObjPtr(idx2);
+  scrObj2->matUpdate(scrObj2);
 }
 
 //======================================================================
@@ -167,11 +168,11 @@ void __fastcall r117_LightDirCalc(unsigned int a1)
 //======================================================================
 void r117_EventSaddlerAppear()
 {
-  char *v0; // eax
-  cPlayer *v1; // esi
-  Event *ppEvt; // [esp+8h] [ebp-20h] BYREF
-  Vec newAng; // [esp+Ch] [ebp-1Ch] BYREF
-  Vec newPos; // [esp+18h] [ebp-10h] BYREF
+  char *nameChangeRet;
+  cPlayer *player;
+  Event *ppEvt;
+  Vec newAng;
+  Vec newPos;
 
   newPos.x = 9245.0;
   newPos.y = -2507.0;
@@ -183,8 +184,8 @@ void r117_EventSaddlerAppear()
   SceSleep(3u);
   if ( cDataUnit::waitLoadOk(g_R117_work->event_s10_ptr_34) )
   {
-    v0 = EventMgr::NameChange(&EvtMgr, "evd/r117s10.evd");
-    __GXLoadImagePack(((unsigned __int8)((v0[4] == 0x73) + 0xD) << 0x18) + 0x117100, 0);
+    nameChangeRet = EventMgr::NameChange(&EvtMgr, "evd/r117s10.evd");
+    __GXLoadImagePack(((uint8_t)((nameChangeRet[4] == 0x73) + 0xD) << 0x18) + 0x117100, 0);
     MemorySwap(
       g_R117_work->emModulePtr_3C->pData_84,
       g_R117_work->event_s10_ptr_34->m_addr_10,
@@ -207,12 +208,12 @@ void r117_EventSaddlerAppear()
   EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 0x27u, ESP_CORE_FLAG_EVENT_EFFECT|ESP_CORE_FLAG_NO_SUSPEND, 3u, 0, 0);
   SceEventEnd(0);
   pG->Flags_STATUS_3_5028[0] |= STA_SUB_ASHLEY;
-  v1 = pPL;
+  player = pPL;
   cModel::setPos(pPL, &newPos);
   newAng.x = 0.0;
   newAng.y = -0.46134001;
   newAng.z = 0.0;
-  cModel::setAng(v1, &newAng);
+  cModel::setAng(player, &newAng);
   SubCharInit(1u, &pPL->pos_94, pPL->ang_A0.y);
   SubCharCtrl(SCC_CHASE, 0);
   SndBgmTblSet(0x117u, 1u);
@@ -231,8 +232,8 @@ void r117_EventSaddlerAppear()
 //======================================================================
 R117_WORK_mb *r117_LightMechanismInit()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  R117_WORK_mb *result; // eax
+  ROOM_SAVE_DATA *RoomSavePtr;
+  R117_WORK_mb *result;
 
   SceEventStart(1);
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x20000000) == 0 )
@@ -262,19 +263,20 @@ R117_WORK_mb *r117_LightMechanismInit()
 // FO: 0x004ADB60 | RVA: 0x004AE760 | VA: 0x008AE760 | address: VERIFIED
 // 1.1.0 FO: 0x004AEDD0 | RVA: 0x004AF9D0 | VA: 0x008AF9D0 | code: same
 // called by: r117_LightMechanismMove
+// call: void __usercall r117_LightRotate(int a1@<esi>, float a2)
 //======================================================================
-void __usercall r117_LightRotate(int a1@<esi>, float a2)
+void r117_LightRotate(int a1, float a2)
 {
-  double v2; // st7
-  GLOBAL_WK *v3; // edi
-  R117_WORK_mb *v4; // eax
-  R117_WORK_mb *v5; // eax
-  double v6; // st7
-  float v7; // [esp+4h] [ebp-34h]
-  float v8; // [esp+8h] [ebp-30h]
-  float v9; // [esp+8h] [ebp-30h]
-  float v10; // [esp+8h] [ebp-30h]
-  float v11[10]; // [esp+Ch] [ebp-2Ch]
+  double v2;
+  GLOBAL_WK *game;
+  R117_WORK_mb *r117Work;
+  R117_WORK_mb *r117Work2;
+  double v6;
+  float v7;
+  float v8;
+  float v9;
+  float angle_mechanism;
+  float v11[10];
 
   v11[0] = 1.0;
   v11[1] = 3.0;
@@ -288,31 +290,29 @@ void __usercall r117_LightRotate(int a1@<esi>, float a2)
   v11[9] = 1.0;
   RoomSeCall(5u, 0, 0, 0, 0);
   v2 = 0.0;
-  v3 = pG;
+  game = pG;
   while ( 1 )
   {
     v7 = v2;
     if ( v7 >= 10.0 )
       break;
-    v4 = g_R117_work;
+    r117Work = g_R117_work;
     v8 = v11[v7] * flt_827718 * a2;
-    g_R117_work->esp_LightSet_C[a1]->m_Ang_5C.z = v3->deltaTime_70 * v8 + g_R117_work->esp_LightSet_C[a1]->m_Ang_5C.z;
-    v4->smdObj31_Ptr_18[a1]->ang_A0.z = v8 * pG->deltaTime_70 + v4->smdObj31_Ptr_18[a1]->ang_A0.z;
-    v4->smdObj31_Ptr_18[a1]->matUpdate(v4->smdObj31_Ptr_18[a1]);
+    g_R117_work->esp_LightSet_C[a1]->m_Ang_5C.z = game->deltaTime_70 * v8 + g_R117_work->esp_LightSet_C[a1]->m_Ang_5C.z;
+    r117Work->smdObj31_Ptr_18[a1]->ang_A0.z = v8 * pG->deltaTime_70 + r117Work->smdObj31_Ptr_18[a1]->ang_A0.z;
+    r117Work->smdObj31_Ptr_18[a1]->matUpdate(r117Work->smdObj31_Ptr_18[a1]);
     SceSleep(1u);
-    v3 = pG;
+    game = pG;
     v2 = pG->deltaTime_70 + v7;
   }
-  v5 = g_R117_work;
+  r117Work2 = g_R117_work;
   v6 = flt_827714;
   v9 = (double)g_R117_work->angle_LightSet_3[a1] * flt_827714;
   g_R117_work->esp_LightSet_C[a1]->m_Ang_5C.z = v9;
-  v10 = v6 * (double)v5->angle_mechanism_6[a1];
-  v5->smdObj31_Ptr_18[a1]->ang_A0.z = v10;
-  v5->smdObj31_Ptr_18[a1]->matUpdate(v5->smdObj31_Ptr_18[a1]);
+  angle_mechanism = v6 * (double)r117Work2->angle_mechanism_6[a1];
+  r117Work2->smdObj31_Ptr_18[a1]->ang_A0.z = angle_mechanism;
+  r117Work2->smdObj31_Ptr_18[a1]->matUpdate(r117Work2->smdObj31_Ptr_18[a1]);
 }
-// 827714: using guessed type float flt_827714;
-// 827718: using guessed type float flt_827718;
 
 //======================================================================
 // r117_MechanismDisarm
@@ -322,15 +322,15 @@ void __usercall r117_LightRotate(int a1@<esi>, float a2)
 //======================================================================
 void r117_MechanismDisarm()
 {
-  cObjScr *ObjPtr; // eax
-  cObjScr *v1; // eax
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
 
   SceAtSetEnable(9u, 0);
   SceAtSetEnable(0xAu, 0);
   ObjPtr = SmdGetObjPtr(1);
   ObjPtr->be_flag_4 &= ~2u;
-  v1 = SmdGetObjPtr(2);
-  v1->be_flag_4 &= ~2u;
+  scrObj = SmdGetObjPtr(2);
+  scrObj->be_flag_4 &= ~2u;
   SceAtSetEnable(0xCu, 0);
   SceAtSetEnable(0xDu, 0);
   SceAtSetEnable(4u, 0);
@@ -344,61 +344,61 @@ void r117_MechanismDisarm()
 // 1.1.0 FO: 0x004AF000 | RVA: 0x004AFC00 | VA: 0x008AFC00 | code: same
 // address taken by: R117Init
 //======================================================================
-void __cdecl r117_EventChandelier()
+void r117_EventChandelier()
 {
-  uint16_t *v0; // edi
-  uint16_t *v1; // esi
-  cPlayer *v2; // eax
-  cPlayer *v3; // ebx
-  char v4; // bl
-  uint32_t *pRoom_40; // eax
-  uint32_t v6; // esi
-  uint32_t v7; // edi
-  double v8; // st7
-  cPlayer *v9; // eax
-  cPlayer *v10; // ebx
-  double v11; // st7
-  double v12; // st6
-  double v13; // st5
-  GLOBAL_WK *v14; // ecx
-  double v15; // st5
-  double v16; // st7
-  float v17; // [esp+0h] [ebp-24h]
-  float v18; // [esp+4h] [ebp-20h]
-  float v19; // [esp+8h] [ebp-1Ch]
-  float v20; // [esp+8h] [ebp-1Ch]
-  float v21; // [esp+8h] [ebp-1Ch]
-  char v22; // [esp+Fh] [ebp-15h]
-  float v23; // [esp+10h] [ebp-14h]
-  float v24; // [esp+10h] [ebp-14h]
-  float y; // [esp+10h] [ebp-14h]
-  float v26; // [esp+10h] [ebp-14h]
-  float v27; // [esp+10h] [ebp-14h]
-  float v28; // [esp+10h] [ebp-14h]
-  float v29; // [esp+10h] [ebp-14h]
-  float v30; // [esp+10h] [ebp-14h]
-  float v31; // [esp+10h] [ebp-14h]
-  float v32; // [esp+10h] [ebp-14h]
-  float v33; // [esp+10h] [ebp-14h]
-  Vec newAng; // [esp+14h] [ebp-10h] BYREF
+  uint16_t *mot;
+  uint16_t *mot2;
+  cPlayer *player;
+  cPlayer *player2;
+  char v4;
+  uint32_t *pRoom;
+  uint32_t v6;
+  uint32_t v7;
+  double v8;
+  cPlayer *player3;
+  cPlayer *player4;
+  double v11;
+  double v12;
+  double v13;
+  GLOBAL_WK *game;
+  double deltaTime;
+  double v16;
+  float v17;
+  float v18;
+  float v19;
+  float v20;
+  float v21;
+  char v22;
+  float v23;
+  float deltaTime2;
+  float y;
+  float v26;
+  float v27;
+  float v28;
+  float deltaTime3;
+  float v30;
+  float deltaTime4;
+  float v32;
+  float deltaTime5;
+  Vec newAng;
 
   v18 = 0.0;
   v17 = 0.0;
-  v0 = 0;
-  v1 = 0;
+  mot = 0;
+  mot2 = 0;
   v22 = 0;
   pPL->beginEvent(pPL, 0);
   g_R117_work->objPtr_chandelierMb_24->beginEvent(g_R117_work->objPtr_chandelierMb_24, 0);
   pPL->m_DmgInfo_328.m_Timer_5 = 0x80;
-  v2 = pPL;
+  player = pPL;
   pPL->pos_94.x = -258.0;
   pPL->pos_94.z = -7999.0;
-  v3 = pPL;
-  cModel::setPos(pPL, &v2->pos_94);
+  player2 = pPL;
+  cModel::setPos(pPL, &player->pos_94);
   newAng.x = 0.0;
   newAng.y = 0.0;
   newAng.z = 0.0;
-  cModel::setAng(v3, &newAng);
+  cModel::setAng(player2, &newAng);
   cModel::motionSet(pPL, (uint16_t *)((char *)pG->pRoom_40 + pG->pRoom_40[0x25]), 3u, 0, (MOTION_FLAGS_mb)1u, 0);
   cModel::motionSet(
     g_R117_work->objPtr_chandelierMb_24,
@@ -415,8 +415,8 @@ void __cdecl r117_EventChandelier()
     v23 = pG->deltaTime_70 + 30.0;
     if ( v23 > (double)v19 )
     {
-      v24 = 30.0 - pG->deltaTime_70;
-      if ( v24 < (double)v19 )
+      deltaTime2 = 30.0 - pG->deltaTime_70;
+      if ( deltaTime2 < (double)v19 )
         RoomSeCall(8u, &pPL->pos_94, 0, 0, 0);
     }
     if ( (MotionGetState(pPL) & 4) != 0 )
@@ -451,44 +451,44 @@ void __cdecl r117_EventChandelier()
       0);
     if ( KeyTrgCheck(KEY_A) )
     {
-      pRoom_40 = pG->pRoom_40;
+      pRoom = pG->pRoom_40;
       if ( pPL->pos_94.z < -1000.0 )
       {
-        v6 = pRoom_40[0x28];
-        v7 = pRoom_40[0x24];
+        v6 = pRoom[0x28];
+        v7 = pRoom[0x24];
         v18 = -647.0;
         v8 = -1146.0;
         v22 = 0;
       }
       else
       {
-        v6 = pRoom_40[0x27];
-        v7 = pRoom_40[0x23];
+        v6 = pRoom[0x27];
+        v7 = pRoom[0x23];
         v18 = -606.0;
         v8 = -108.0;
         v22 = 1;
       }
-      v1 = (uint16_t *)((char *)pRoom_40 + v6);
+      mot2 = (uint16_t *)((char *)pRoom + v6);
       v17 = v8;
-      v0 = (uint16_t *)((char *)pRoom_40 + v7);
+      mot = (uint16_t *)((char *)pRoom + v7);
       v4 = 0;
     }
     v20 = pG->deltaTime_70 + v20;
     SceSleep(1u);
   }
   while ( v4 );
-  v9 = pPL;
+  player3 = pPL;
   pPL->pos_94.x = v18;
   pPL->pos_94.z = v17;
   y = pPL->ang_A0.y;
-  v10 = pPL;
-  cModel::setPos(pPL, &v9->pos_94);
+  player4 = pPL;
+  cModel::setPos(pPL, &player3->pos_94);
   newAng.x = 0.0;
   newAng.y = y;
   newAng.z = 0.0;
-  cModel::setAng(v10, &newAng);
-  cModel::motionSet(pPL, v1, 3u, 0, (MOTION_FLAGS_mb)0x201u, 0);
-  cModel::motionSet(g_R117_work->objPtr_chandelierMb_24, v0, 3u, 0, (MOTION_FLAGS_mb)1u, 0);
+  cModel::setAng(player4, &newAng);
+  cModel::motionSet(pPL, mot2, 3u, 0, (MOTION_FLAGS_mb)0x201u, 0);
+  cModel::motionSet(g_R117_work->objPtr_chandelierMb_24, mot, 3u, 0, (MOTION_FLAGS_mb)1u, 0);
   v21 = 0.0;
   PlSeCall(0x29u, &pPL->pos_94, 0, 0, 0);
   if ( (MotionGetState(pPL) & 4) == 0 )
@@ -498,7 +498,7 @@ void __cdecl r117_EventChandelier()
     v13 = 38.0;
     while ( 1 )
     {
-      v14 = pG;
+      game = pG;
       v21 = pG->deltaTime_70 + v21;
       if ( v22 == 1 )
       {
@@ -509,14 +509,14 @@ void __cdecl r117_EventChandelier()
         }
         else
         {
-          v15 = v11 - pG->deltaTime_70;
+          deltaTime = v11 - pG->deltaTime_70;
           v16 = v21;
-          v27 = v15;
+          v27 = deltaTime;
           if ( v27 < (double)v21 )
           {
             FootSeCall(0xDu, &pPL->pos_94, 0, 0);
 LABEL_27:
-            v14 = pG;
+            game = pG;
             v16 = v21;
             goto LABEL_33;
           }
@@ -524,8 +524,8 @@ LABEL_27:
         v28 = pG->deltaTime_70 + v12;
         if ( v28 > v16 )
         {
-          v29 = v12 - pG->deltaTime_70;
-          if ( v29 < v16 )
+          deltaTime3 = v12 - pG->deltaTime_70;
+          if ( deltaTime3 < v16 )
           {
             FootSeCall(0xEu, &pPL->pos_94, 0, 0);
             goto LABEL_27;
@@ -541,19 +541,19 @@ LABEL_27:
           goto LABEL_33;
         }
         v16 = v21;
-        v31 = v13 - pG->deltaTime_70;
-        if ( v31 < (double)v21 )
+        deltaTime4 = v13 - pG->deltaTime_70;
+        if ( deltaTime4 < (double)v21 )
         {
           FootSeCall(5u, &pPL->pos_94, 0, 0);
           goto LABEL_27;
         }
       }
 LABEL_33:
-      v32 = v14->deltaTime_70 + 30.0;
+      v32 = game->deltaTime_70 + 30.0;
       if ( v32 > v16 )
       {
-        v33 = 30.0 - v14->deltaTime_70;
-        if ( v33 < v16 )
+        deltaTime5 = 30.0 - game->deltaTime_70;
+        if ( deltaTime5 < v16 )
           RoomSeCall(0x14u, &g_R117_work->objPtr_chandelierMb_24->pos_94, 0, 0, 0);
       }
       SceSleep(1u);
@@ -577,7 +577,7 @@ LABEL_33:
 //======================================================================
 cObjScr *r117_ThunderFlagOn()
 {
-  cObjScr *result; // eax
+  cObjScr *result;
 
   SmdGetObjPtr(0)->pModelInfo_15C->color_8C.r = 0x5F;
   SmdGetObjPtr(0)->pModelInfo_15C->color_8C.g = 0x87;
@@ -594,7 +594,7 @@ cObjScr *r117_ThunderFlagOn()
 //======================================================================
 cObjScr *r117_ThunderFlagOff()
 {
-  cObjScr *result; // eax
+  cObjScr *result;
 
   SmdGetObjPtr(0)->pModelInfo_15C->color_8C.r = 0x32;
   SmdGetObjPtr(0)->pModelInfo_15C->color_8C.g = 0x35;
@@ -609,16 +609,16 @@ cObjScr *r117_ThunderFlagOff()
 // 1.1.0 FO: 0x004AF770 | RVA: 0x004B0370 | VA: 0x008B0370 | code: same
 // address taken by: R117Init
 //======================================================================
-void __cdecl __noreturn r117_ThunderMove()
+void r117_ThunderMove()
 {
-  int v0; // eax
-  GLOBAL_WK *v1; // ecx
-  double v2; // st7
-  float v3; // [esp+0h] [ebp-8h]
-  float v4; // [esp+0h] [ebp-8h]
-  int v5; // [esp+0h] [ebp-8h]
-  float v6; // [esp+4h] [ebp-4h]
-  float v7; // [esp+4h] [ebp-4h]
+  int v0;
+  GLOBAL_WK *game;
+  double v2;
+  float v3;
+  float deltaTime;
+  int v5;
+  float v6;
+  float v7;
 
   SceSleep(1u);
   v0 = 5 * (Rnd() % 30) + 0x5A;
@@ -628,7 +628,7 @@ void __cdecl __noreturn r117_ThunderMove()
   EffSetToolStateCallBack(0, (uint32_t)r117_ThunderFlagOn, (uint32_t)r117_ThunderFlagOff);
   while ( 1 )
   {
-    v1 = pG;
+    game = pG;
     v3 = pG->deltaTime_70 + 0.0;
     if ( v3 <= (double)v6 )
     {
@@ -637,8 +637,8 @@ void __cdecl __noreturn r117_ThunderMove()
     else
     {
       v2 = v6;
-      v4 = 0.0 - pG->deltaTime_70;
-      if ( v4 < (double)v6 )
+      deltaTime = 0.0 - pG->deltaTime_70;
+      if ( deltaTime < (double)v6 )
       {
         if ( EffGetAreaState(2u) )
           EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 0x14u, ESP_CORE_FLAG_NO_SUSPEND, 0, 0, 0);
@@ -648,10 +648,10 @@ void __cdecl __noreturn r117_ThunderMove()
           v7 = 1.0 - pG->deltaTime_70 + v7;
         SceSndCallThunder();
         v2 = v7;
-        v1 = pG;
+        game = pG;
       }
     }
-    v6 = v2 - v1->deltaTime_70;
+    v6 = v2 - game->deltaTime_70;
     SceSleep(1u);
   }
 }
@@ -662,20 +662,20 @@ void __cdecl __noreturn r117_ThunderMove()
 // 1.1.0 FO: 0x004AF8E0 | RVA: 0x004B04E0 | VA: 0x008B04E0 | code: same
 // address taken by: R117Init
 //======================================================================
-void __cdecl Evt_R117S00_Func(Event *pEvent)
+void Evt_R117S00_Func(Event *pEvent)
 {
-  Event *v1; // esi
-  uint32_t FuncType_F0; // eax
-  uint32_t v3; // eax
-  int NowCut_A0; // eax
-  int v5; // eax
-  uint32_t pAddr; // [esp+4h] [ebp-4h] BYREF
+  Event *event;
+  uint32_t FuncType;
+  uint32_t v3;
+  int NowCut;
+  int NowCut2;
+  uint32_t pAddr;
 
-  v1 = pEvent;
-  FuncType_F0 = pEvent->FuncType_F0;
-  if ( FuncType_F0 )
+  event = pEvent;
+  FuncType = pEvent->FuncType_F0;
+  if ( FuncType )
   {
-    v3 = FuncType_F0 - 1;
+    v3 = FuncType - 1;
     if ( v3 )
     {
       if ( v3 == 1 )
@@ -691,30 +691,30 @@ void __cdecl Evt_R117S00_Func(Event *pEvent)
     }
     else
     {
-      NowCut_A0 = pEvent->NowCut_A0;
-      if ( NowCut_A0 == 4 || NowCut_A0 > 5 && NowCut_A0 <= 7 )
+      NowCut = pEvent->NowCut_A0;
+      if ( NowCut == 4 || NowCut > 5 && NowCut <= 7 )
       {
         pAddr = LODWORD(pEvent->NowFrame_98);
-        if ( FixedFrame::operator==((float *)&pAddr, 0) && Event::GetMod(v1, &pAddr, "pl0100", 0, 0) )
-          *(_DWORD *)(pAddr + 0x32C) |= 0x40u;
+        if ( FixedFrame::operator==((float *)&pAddr, 0) && Event::GetMod(event, &pAddr, "pl0100", 0, 0) )
+          *(uint32_t *)(pAddr + 0x32C) |= 0x40u;
       }
       else
       {
         pAddr = LODWORD(pEvent->NowFrame_98);
-        if ( FixedFrame::operator==((float *)&pAddr, 0) && Event::GetMod(v1, &pAddr, "pl0100", 0, 0) )
-          *(_DWORD *)(pAddr + 0x32C) &= ~0x40u;
+        if ( FixedFrame::operator==((float *)&pAddr, 0) && Event::GetMod(event, &pAddr, "pl0100", 0, 0) )
+          *(uint32_t *)(pAddr + 0x32C) &= ~0x40u;
       }
-      v5 = v1->NowCut_A0;
-      if ( v5 )
+      NowCut2 = event->NowCut_A0;
+      if ( NowCut2 )
       {
-        pAddr = LODWORD(v1->NowFrame_98);
-        if ( (unsigned int)(v5 - 6) > 1 )
+        pAddr = LODWORD(event->NowFrame_98);
+        if ( (uint32_t)(NowCut2 - 6) > 1 )
         {
-          if ( FixedFrame::operator==((float *)&pAddr, 0) && Event::GetMod(v1, (uint32_t *)&pEvent, "wep0200", 0, 0) )
+          if ( FixedFrame::operator==((float *)&pAddr, 0) && Event::GetMod(event, (uint32_t *)&pEvent, "wep0200", 0, 0) )
             pEvent->be_flag_4 |= 2u;
         }
         else if ( FixedFrame::operator==((float *)&pAddr, 0)
-               && Event::GetMod(v1, (uint32_t *)&pEvent, "wep0200", 0, 0) )
+               && Event::GetMod(event, (uint32_t *)&pEvent, "wep0200", 0, 0) )
         {
           Obj18CmfOn((cObj18 *)pEvent, EvtCmfTransNoCtr);
           pEvent->be_flag_4 &= ~2u;
@@ -722,19 +722,19 @@ void __cdecl Evt_R117S00_Func(Event *pEvent)
       }
       else
       {
-        pAddr = LODWORD(v1->NowFrame_98);
+        pAddr = LODWORD(event->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pAddr, 0) )
         {
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0100", 0, 0) )
+          if ( Event::GetMod(event, (uint32_t *)&pEvent, "pl0100", 0, 0) )
             LOBYTE(pEvent[1].MaxCut_A4) = 0x40;
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "wep0200", 0, 0) )
+          if ( Event::GetMod(event, (uint32_t *)&pEvent, "wep0200", 0, 0) )
             LOBYTE(pEvent[1].MaxCut_A4) = 0x20;
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evmb300", 0, 0) )
+          if ( Event::GetMod(event, (uint32_t *)&pEvent, "evmb300", 0, 0) )
           {
             LOBYTE(pEvent[1].MaxCut_A4) = 8;
             pEvent->be_flag_4 |= 0x80u;
           }
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evmb310", 0, 0) )
+          if ( Event::GetMod(event, (uint32_t *)&pEvent, "evmb310", 0, 0) )
           {
             LOBYTE(pEvent[1].MaxCut_A4) = 8;
             pEvent->be_flag_4 |= 0x80u;
@@ -761,7 +761,7 @@ void __cdecl Evt_R117S00_Func(Event *pEvent)
 // 1.1.0 FO: 0x004AFC40 | RVA: 0x004B0840 | VA: 0x008B0840 | code: same
 // address taken by: Evt_R117S10_Func
 //======================================================================
-void __cdecl R117S0_WhiteFade()
+void R117S0_WhiteFade()
 {
   if ( !R117S0_WhiteFade::isActive )
   {
@@ -773,7 +773,6 @@ void __cdecl R117S0_WhiteFade()
     R117S0_WhiteFade::isActive = 0;
   }
 }
-// 87D041: using guessed type char R117S0_WhiteFade::isActive;
 
 //======================================================================
 // R117Main
@@ -781,7 +780,7 @@ void __cdecl R117S0_WhiteFade()
 // 1.1.0 FO: 0x004AFCF0 | RVA: 0x004B08F0 | VA: 0x008B08F0 | code: same
 // address taken by: prologSt1
 //======================================================================
-void __cdecl R117Main()
+void R117Main()
 {
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x20000000) != 0 )
   {
@@ -799,10 +798,10 @@ void __cdecl R117Main()
 //======================================================================
 void r117_EventAshleyFind()
 {
-  char *v0; // eax
-  cEmDoor *ppEm; // [esp+14h] [ebp-Ch] BYREF
-  GXColor v2; // [esp+18h] [ebp-8h]
-  GXColor e_col; // [esp+1Ch] [ebp-4h]
+  char *nameChangeRet;
+  cEmDoor *ppEm;
+  GXColor v2;
+  GXColor e_col;
 
   pG->Flags_SCENARIO_0_52CC[0] |= SCF_R117_FIND_ASHLEY;
   pG->Flags_KEY_LOCK_1_52F0[0] &= ~KYF_ST1_08;
@@ -810,8 +809,8 @@ void r117_EventAshleyFind()
   SceSleep(1u);
   if ( cDataUnit::waitLoadOk(g_R117_work->event_s00_ptr_34) )
   {
-    v0 = EventMgr::NameChange(&EvtMgr, "evd/r117s00.evd");
-    __GXLoadImagePack(((unsigned __int8)((v0[4] == 0x73) + 0xD) << 0x18) + 0x117000, 0);
+    nameChangeRet = EventMgr::NameChange(&EvtMgr, "evd/r117s00.evd");
+    __GXLoadImagePack(((uint8_t)((nameChangeRet[4] == 0x73) + 0xD) << 0x18) + 0x117000, 0);
     MemorySwap(
       g_R117_work->emModulePtr_3C->pData_84,
       g_R117_work->event_s00_ptr_34->m_addr_10,
@@ -861,13 +860,13 @@ void r117_EventAshleyFind()
 // 1.1.0 FO: 0x004B0040 | RVA: 0x004B0C40 | VA: 0x008B0C40 | code: same
 // called by: r117_LightMechanismMove
 //======================================================================
-void __cdecl r117_LightMechanismEndProc(void *a1)
+void r117_LightMechanismEndProc(void *a1)
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  R117_WORK_mb *v2; // eax
-  cPlayer *v3; // esi
-  Vec newAng; // [esp+0h] [ebp-1Ch] BYREF
-  Vec newPos; // [esp+Ch] [ebp-10h] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  R117_WORK_mb *r117Work;
+  cPlayer *player;
+  Vec newAng;
+  Vec newPos;
 
   newPos.x = -2910.0;
   newPos.y = 4000.0;
@@ -881,33 +880,33 @@ void __cdecl r117_LightMechanismEndProc(void *a1)
     EffectEspDelete(ESP_CORE_FLAG_NO_SUSPEND, 2u, 0, 0);
     EffectEspgenDelete(ESP_CORE_FLAG_NO_SUSPEND, 2u, 0);
     EffectEfmDelete(ESP_CORE_FLAG_NO_SUSPEND, 2u, 0);
-    v2 = g_R117_work;
+    r117Work = g_R117_work;
     if ( g_R117_work->esp_LightSet_C[0] )
     {
       PushEsp(g_R117_work->esp_LightSet_C[0]);
-      v2 = g_R117_work;
+      r117Work = g_R117_work;
     }
-    if ( v2->esp_LightSet_C[1] )
+    if ( r117Work->esp_LightSet_C[1] )
     {
-      PushEsp(v2->esp_LightSet_C[1]);
-      v2 = g_R117_work;
+      PushEsp(r117Work->esp_LightSet_C[1]);
+      r117Work = g_R117_work;
     }
-    if ( v2->esp_LightSet_C[2] )
+    if ( r117Work->esp_LightSet_C[2] )
     {
-      PushEsp(v2->esp_LightSet_C[2]);
-      v2 = g_R117_work;
+      PushEsp(r117Work->esp_LightSet_C[2]);
+      r117Work = g_R117_work;
     }
-    v2->esp_LightSet_C[2] = 0;
-    v2->esp_LightSet_C[1] = 0;
-    v2->esp_LightSet_C[0] = 0;
+    r117Work->esp_LightSet_C[2] = 0;
+    r117Work->esp_LightSet_C[1] = 0;
+    r117Work->esp_LightSet_C[0] = 0;
     EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 0x25u, ESP_CORE_FLAG_NO_DELETE|ESP_CORE_FLAG_NO_SUSPEND, 2u, 0, 0);
   }
-  v3 = pPL;
+  player = pPL;
   cModel::setPos(pPL, &newPos);
   newAng.x = 0.0;
   newAng.y = -3.1099999;
   newAng.z = 0.0;
-  cModel::setAng(v3, &newAng);
+  cModel::setAng(player, &newAng);
   CameraControl::Comeback(&CamCtrl, 0);
   SceEventEnd(0);
 }
@@ -918,75 +917,75 @@ void __cdecl r117_LightMechanismEndProc(void *a1)
 // 1.1.0 FO: 0x004B0200 | RVA: 0x004B0E00 | VA: 0x008B0E00 | code: same
 // address taken by: R117Init
 //======================================================================
-void __cdecl Evt_R117S10_Func(Event *pEvent)
+void Evt_R117S10_Func(Event *pEvent)
 {
-  Event *v1; // esi
-  cLight *KindLight; // eax
-  cLight *v3; // edi
-  R117_WORK_mb *v4; // eax
-  cObjScr *ObjPtr; // eax
-  cObjScr *v6; // eax
-  cObjScr *v7; // eax
-  uint32_t tplPtr; // [esp+4h] [ebp-8h] BYREF
-  uint32_t v9; // [esp+8h] [ebp-4h] BYREF
+  Event *event2;
+  cLight *KindLight;
+  cLight *light;
+  R117_WORK_mb *r117Work;
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  cObjScr *scrObj2;
+  uint32_t tplPtr;
+  uint32_t v9;
 
-  v1 = pEvent;
+  event2 = pEvent;
   if ( pEvent->FuncType_F0 == 1 )
   {
-    if ( (unsigned int)(pEvent->NowCut_A0 - 8) <= 2 )
+    if ( (uint32_t)(pEvent->NowCut_A0 - 8) <= 2 )
     {
       tplPtr = LODWORD(pEvent->NowFrame_98);
       if ( FixedFrame::operator==((float *)&tplPtr, 0) )
       {
-        if ( Event::GetMod(v1, &tplPtr, "evm4200", 0, 0) )
+        if ( Event::GetMod(event2, &tplPtr, "evm4200", 0, 0) )
         {
           KindLight = cLightMgr::getKindLight(&LightMgr, 1u);
-          v3 = KindLight;
+          light = KindLight;
           if ( KindLight )
           {
             cLight::setParent(KindLight, (cModel *)tplPtr);
-            cLight::setTrans(v3, 1);
+            cLight::setTrans(light, 1);
           }
         }
       }
     }
-    switch ( v1->NowCut_A0 )
+    switch ( event2->NowCut_A0 )
     {
       case 0:
-        tplPtr = LODWORD(v1->NowFrame_98);
+        tplPtr = LODWORD(event2->NowFrame_98);
         if ( FixedFrame::operator==((float *)&tplPtr, 0) )
         {
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evm3100", 0, 0) )
+          if ( Event::GetMod(event2, (uint32_t *)&pEvent, "evm3100", 0, 0) )
             LOBYTE(pEvent[1].MaxCut_A4) = 0x10;
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "pl0100", 0, 0) )
+          if ( Event::GetMod(event2, (uint32_t *)&pEvent, "pl0100", 0, 0) )
             LOBYTE(pEvent[1].MaxCut_A4) = 0x40;
-          if ( Event::GetMod(v1, &v9, "ev0101", 0, 0) )
+          if ( Event::GetMod(event2, &v9, "ev0101", 0, 0) )
           {
-            v4 = g_R117_work;
-            g_R117_work->unk_eventPtr_2C = *(_DWORD *)(v9 + 0xC);
-            v4->unk_eventPtr_30 = *(_DWORD *)(v9 + 0x10);
+            r117Work = g_R117_work;
+            g_R117_work->unk_eventPtr_2C = *(uint32_t *)(v9 + 0xC);
+            r117Work->unk_eventPtr_30 = *(uint32_t *)(v9 + 0x10);
           }
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "em3000", 0, 0) )
-          {
-            pEvent->be_flag_4 |= 0x10u;
-            pEvent->be_flag_4 |= 0x4000000u;
-            pEvent->be_flag_4 |= 0x1000000u;
-          }
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evm5000", 0, 0) )
+          if ( Event::GetMod(event2, (uint32_t *)&pEvent, "em3000", 0, 0) )
           {
             pEvent->be_flag_4 |= 0x10u;
             pEvent->be_flag_4 |= 0x4000000u;
             pEvent->be_flag_4 |= 0x1000000u;
-            LOBYTE(pEvent[1].MaxCut_A4) = 2;
           }
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "evm5010", 0, 0) )
+          if ( Event::GetMod(event2, (uint32_t *)&pEvent, "evm5000", 0, 0) )
           {
             pEvent->be_flag_4 |= 0x10u;
             pEvent->be_flag_4 |= 0x4000000u;
             pEvent->be_flag_4 |= 0x1000000u;
             LOBYTE(pEvent[1].MaxCut_A4) = 2;
           }
-          if ( Event::GetMod(v1, (uint32_t *)&pEvent, "obm5500", 0, 0) )
+          if ( Event::GetMod(event2, (uint32_t *)&pEvent, "evm5010", 0, 0) )
+          {
+            pEvent->be_flag_4 |= 0x10u;
+            pEvent->be_flag_4 |= 0x4000000u;
+            pEvent->be_flag_4 |= 0x1000000u;
+            LOBYTE(pEvent[1].MaxCut_A4) = 2;
+          }
+          if ( Event::GetMod(event2, (uint32_t *)&pEvent, "obm5500", 0, 0) )
           {
             pEvent->be_flag_4 |= 0x10u;
             pEvent->be_flag_4 |= 0x4000000u;
@@ -995,50 +994,50 @@ void __cdecl Evt_R117S10_Func(Event *pEvent)
         }
         break;
       case 7:
-        tplPtr = LODWORD(v1->NowFrame_98);
+        tplPtr = LODWORD(event2->NowFrame_98);
         if ( FixedFrame::operator==((float *)&tplPtr, 0x23) )
           goto LABEL_33;
         break;
       case 8:
       case 9:
-        tplPtr = LODWORD(v1->NowFrame_98);
+        tplPtr = LODWORD(event2->NowFrame_98);
         if ( FixedFrame::operator==((float *)&tplPtr, 0x19) )
           goto LABEL_33;
         break;
       case 0xA:
-        tplPtr = LODWORD(v1->NowFrame_98);
+        tplPtr = LODWORD(event2->NowFrame_98);
         if ( FixedFrame::operator==((float *)&tplPtr, 0)
-          && Event::GetMod(v1, &v9, "ev0101", 0, 0)
+          && Event::GetMod(event2, &v9, "ev0101", 0, 0)
           && EventMgr::GetBin(&EvtMgr, &tplPtr, "event/model/ev0100/ev0100a.tpl", 0) )
         {
           cModelInfo::setTplAddr((cModelInfo *)v9, tplPtr);
         }
-        tplPtr = LODWORD(v1->NowFrame_98);
+        tplPtr = LODWORD(event2->NowFrame_98);
         if ( FixedFrame::operator==((float *)&tplPtr, 0x55) )
 LABEL_33:
           SceExec(0x14u, R117S0_WhiteFade, 0, 2u, SCE_PRIO_2, 0);
         break;
       case 0xB:
-        tplPtr = LODWORD(v1->NowFrame_98);
-        if ( FixedFrame::operator==((float *)&tplPtr, 0) && Event::GetMod(v1, &v9, "ev0101", 0, 0) )
+        tplPtr = LODWORD(event2->NowFrame_98);
+        if ( FixedFrame::operator==((float *)&tplPtr, 0) && Event::GetMod(event2, &v9, "ev0101", 0, 0) )
           cModelInfo::setTplAddr((cModelInfo *)v9, g_R117_work->unk_eventPtr_30);
         break;
       case 0x14:
-        tplPtr = LODWORD(v1->NowFrame_98);
+        tplPtr = LODWORD(event2->NowFrame_98);
         if ( FixedFrame::operator==((float *)&tplPtr, 0) )
         {
           ObjPtr = SmdGetObjPtr(0x27);
           ObjPtr->be_flag_4 &= ~2u;
-          v6 = SmdGetObjPtr(0x28);
-          v6->be_flag_4 &= ~2u;
+          scrObj = SmdGetObjPtr(0x28);
+          scrObj->be_flag_4 &= ~2u;
         }
         break;
       case 0x20:
-        tplPtr = LODWORD(v1->NowFrame_98);
+        tplPtr = LODWORD(event2->NowFrame_98);
         if ( FixedFrame::operator==((float *)&tplPtr, 0) )
         {
-          v7 = SmdGetObjPtr(0x2E);
-          v7->be_flag_4 &= ~2u;
+          scrObj2 = SmdGetObjPtr(0x2E);
+          scrObj2->be_flag_4 &= ~2u;
         }
         break;
       default:
@@ -1055,37 +1054,37 @@ LABEL_33:
 //======================================================================
 void r117_LightMechanismMove()
 {
-  int r_no_1; // eax
-  int8_t Selection; // al
-  R117_WORK_mb *v2; // ecx
-  int selected_light_2; // edx
-  char v4; // cl
-  bool v5; // zf
-  R117_WORK_mb *v6; // eax
-  int v7; // edx
-  char v8; // cl
-  char *v9; // edx
-  int v10; // ecx
-  char v11; // dl
-  char *v12; // ecx
-  cEsp *v13; // esi
-  R117_WORK_mb *v14; // eax
-  cEsp *v15; // esi
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  double i; // st7
-  cObjScr *ObjPtr; // eax
-  cObjScr *v19; // eax
-  cObjScr *v20; // eax
-  cObjScr *v21; // eax
-  float v22; // [esp+Ch] [ebp-60h]
-  float v23; // [esp+Ch] [ebp-60h]
-  cEsp *ppEsp; // [esp+10h] [ebp-5Ch] BYREF
-  char v25; // [esp+16h] [ebp-56h]
-  char v26; // [esp+17h] [ebp-55h]
-  float v27[4]; // [esp+18h] [ebp-54h]
-  _DWORD v28[16]; // [esp+28h] [ebp-44h] BYREF
+  int r_no;
+  int8_t Selection;
+  R117_WORK_mb *r117Work;
+  int selected_light;
+  char angle_mechanism;
+  bool flag;
+  R117_WORK_mb *r117Work2;
+  int selected_light2;
+  char angle_LightSet;
+  char *p_angle_LightSet;
+  int selected_light3;
+  char angle_mechanism2;
+  char *p_angle_mechanism;
+  cEsp *esp_LightSet;
+  R117_WORK_mb *r117Work3;
+  cEsp *esp_LightSet2;
+  ROOM_SAVE_DATA *RoomSavePtr;
+  double i;
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  cObjScr *scrObj2;
+  cObjScr *scrObj3;
+  float v22;
+  float deltaTime;
+  cEsp *ppEsp;
+  char angle_LightSet2;
+  char v26;
+  float v27[4];
+  uint32_t v28[16];
 
-  r_no_1 = g_R117_work->r_no_1;
+  r_no = g_R117_work->r_no_1;
   v27[0] = 0.0;
   v27[1] = 1.0;
   v28[0] = 0x15161817;
@@ -1106,7 +1105,7 @@ void r117_LightMechanismMove()
   v28[0xD] = 0x1D1E1F20;
   v28[0xE] = 0x191A1B1C;
   v28[0xF] = 0x17151618;
-  switch ( r_no_1 )
+  switch ( r_no )
   {
     case 0:
       MessageControl::MesSet(
@@ -1128,9 +1127,9 @@ void r117_LightMechanismMove()
         }
         if ( Selection != 5 )
         {
-          v2 = g_R117_work;
+          r117Work = g_R117_work;
           ++g_R117_work->r_no_1;
-          v2->selected_light_2 = Selection - 1;
+          r117Work->selected_light_2 = Selection - 1;
           return;
         }
       }
@@ -1139,10 +1138,10 @@ void r117_LightMechanismMove()
       ++g_R117_work->r_no_0;
       break;
     case 1:
-      selected_light_2 = g_R117_work->selected_light_2;
-      v4 = g_R117_work->angle_mechanism_6[selected_light_2];
-      v25 = g_R117_work->angle_LightSet_3[selected_light_2];
-      v26 = v4;
+      selected_light = g_R117_work->selected_light_2;
+      angle_mechanism = g_R117_work->angle_mechanism_6[selected_light];
+      angle_LightSet2 = g_R117_work->angle_LightSet_3[selected_light];
+      v26 = angle_mechanism;
       MessageControl::MesSet(
         &cMesCtrl,
         4u,
@@ -1152,40 +1151,40 @@ void r117_LightMechanismMove()
         0,
         0,
         5);
-      v5 = SceMesGetSelection() == 1;
-      v6 = g_R117_work;
-      if ( v5 )
+      flag = SceMesGetSelection() == 1;
+      r117Work2 = g_R117_work;
+      if ( flag )
       {
         --g_R117_work->angle_LightSet_3[g_R117_work->selected_light_2];
-        --v6->angle_mechanism_6[v6->selected_light_2];
-        v7 = v6->selected_light_2;
-        v8 = v6->angle_LightSet_3[v7];
-        v9 = &v6->angle_LightSet_3[v7];
-        if ( v8 >= 0 )
+        --r117Work2->angle_mechanism_6[r117Work2->selected_light_2];
+        selected_light2 = r117Work2->selected_light_2;
+        angle_LightSet = r117Work2->angle_LightSet_3[selected_light2];
+        p_angle_LightSet = &r117Work2->angle_LightSet_3[selected_light2];
+        if ( angle_LightSet >= 0 )
         {
-          if ( v8 > 3 )
-            v8 = 0;
+          if ( angle_LightSet > 3 )
+            angle_LightSet = 0;
         }
         else
         {
-          v8 = 3;
+          angle_LightSet = 3;
         }
-        *v9 = v8;
-        v10 = v6->selected_light_2;
-        v11 = v6->angle_mechanism_6[v10];
-        v12 = &v6->angle_mechanism_6[v10];
-        if ( v11 >= 0 )
+        *p_angle_LightSet = angle_LightSet;
+        selected_light3 = r117Work2->selected_light_2;
+        angle_mechanism2 = r117Work2->angle_mechanism_6[selected_light3];
+        p_angle_mechanism = &r117Work2->angle_mechanism_6[selected_light3];
+        if ( angle_mechanism2 >= 0 )
         {
-          if ( v11 > 3 )
-            v11 = 0;
+          if ( angle_mechanism2 > 3 )
+            angle_mechanism2 = 0;
         }
         else
         {
-          v11 = 3;
+          angle_mechanism2 = 3;
         }
-        *v12 = v11;
-        r117_LightRotate(v6->selected_light_2, -1.0);
-        RoomFlagUnset_mb(v25 + 4 * g_R117_work->selected_light_2 + 3, pG->curRoomId_4FAC);
+        *p_angle_mechanism = angle_mechanism2;
+        r117_LightRotate(r117Work2->selected_light_2, -1.0);
+        RoomFlagUnset_mb(angle_LightSet2 + 4 * g_R117_work->selected_light_2 + 3, pG->curRoomId_4FAC);
         RoomFlagUnset_mb(v26 + 4 * g_R117_work->selected_light_2 + 0xF, pG->curRoomId_4FAC);
         RoomFlagSet_mb(
           g_R117_work->angle_LightSet_3[g_R117_work->selected_light_2] + 4 * g_R117_work->selected_light_2 + 3,
@@ -1202,24 +1201,24 @@ void r117_LightMechanismMove()
     case 2:
       CameraControl::CutCall(&CamCtrl, 6);
       r117_LightSet(2);
-      v13 = g_R117_work->esp_LightSet_C[0];
-      while ( (BYTE1(v13[1].__vftable) & 4) == 0 )
+      esp_LightSet = g_R117_work->esp_LightSet_C[0];
+      while ( (BYTE1(esp_LightSet[1].__vftable) & 4) == 0 )
         SceSleep(1u);
       EffectEspDelete(ESP_CORE_FLAG_NO_SUSPEND, 3u, 0, 0);
       EffectEspgenDelete(ESP_CORE_FLAG_NO_SUSPEND, 3u, 0);
       EffectEfmDelete(ESP_CORE_FLAG_NO_SUSPEND, 3u, 0);
       r117_LightSet(4);
-      v5 = EspEstSetSelect(
+      flag = EspEstSetSelect(
              1u,
-             *((_BYTE *)&v28[4 * g_R117_work->angle_LightSet_3[0] + g_R117_work->angle_LightSet_3[1]]
+             *((uint8_t *)&v28[4 * g_R117_work->angle_LightSet_3[0] + g_R117_work->angle_LightSet_3[1]]
              + g_R117_work->angle_LightSet_3[2]),
              0,
              &ppEsp,
              1);
-      v14 = g_R117_work;
-      if ( v5 )
+      r117Work3 = g_R117_work;
+      if ( flag )
         ppEsp->m_Ang_5C.z = v27[g_R117_work->angle_LightSet_3[0]] * flt_827714;
-      if ( v14->angle_LightSet_3[0] || v14->angle_LightSet_3[1] || v14->angle_LightSet_3[2] )
+      if ( r117Work3->angle_LightSet_3[0] || r117Work3->angle_LightSet_3[1] || r117Work3->angle_LightSet_3[2] )
       {
         SceSleep(0xFu);
         SceMesSet(
@@ -1231,8 +1230,8 @@ void r117_LightMechanismMove()
         CameraControl::CutCall(&CamCtrl, 7);
         r117_LightSet(3);
         EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 0x11u, ESP_CORE_FLAG_NO_SUSPEND, 3u, 0, 0);
-        v15 = g_R117_work->esp_LightSet_C[0];
-        while ( (BYTE1(v15[1].__vftable) & 4) == 0 )
+        esp_LightSet2 = g_R117_work->esp_LightSet_C[0];
+        while ( (BYTE1(esp_LightSet2[1].__vftable) & 4) == 0 )
           SceSleep(1u);
         r117_LightSet(1);
         while ( !CameraControl::IsMotionEnd(&CamCtrl) )
@@ -1263,17 +1262,17 @@ void r117_LightMechanismMove()
           break;
         ObjPtr = SmdGetObjPtr(1);
         ObjPtr->pos_94.y = pG->deltaTime_70 * 22.0 + ObjPtr->pos_94.y;
-        v19 = SmdGetObjPtr(1);
-        v19->matUpdate(v19);
-        v20 = SmdGetObjPtr(2);
-        v20->pos_94.y = pG->deltaTime_70 * 22.0 + v20->pos_94.y;
-        v21 = SmdGetObjPtr(2);
-        v21->matUpdate(v21);
+        scrObj = SmdGetObjPtr(1);
+        scrObj->matUpdate(scrObj);
+        scrObj2 = SmdGetObjPtr(2);
+        scrObj2->pos_94.y = pG->deltaTime_70 * 22.0 + scrObj2->pos_94.y;
+        scrObj3 = SmdGetObjPtr(2);
+        scrObj3->matUpdate(scrObj3);
         v22 = pG->deltaTime_70 + 110.0;
         if ( v22 > (double)*(float *)&ppEsp )
         {
-          v23 = 110.0 - pG->deltaTime_70;
-          if ( v23 < (double)*(float *)&ppEsp )
+          deltaTime = 110.0 - pG->deltaTime_70;
+          if ( deltaTime < (double)*(float *)&ppEsp )
           {
             SndStop(g_R117_work->SndHandleId_28, 0);
             RoomSeCall(0xEu, 0, 0, 0, 0);
@@ -1289,7 +1288,6 @@ void r117_LightMechanismMove()
       return;
   }
 }
-// 827714: using guessed type float flt_827714;
 
 //======================================================================
 // r117_LightMechanism
@@ -1297,17 +1295,15 @@ void r117_LightMechanismMove()
 // 1.1.0 FO: 0x004B0F10 | RVA: 0x004B1B10 | VA: 0x008B1B10 | code: same
 // address taken by: r117_MechanismInit
 //======================================================================
-void __noreturn r117_LightMechanism()
+void r117_LightMechanism()
 {
-  *(_WORD *)&g_R117_work->r_no_0 = 0;
+  *(uint16_t *)&g_R117_work->r_no_0 = 0;
   while ( 1 )
   {
     funcs_8B1B30[g_R117_work->r_no_0]();
     SceSleep(1u);
   }
 }
-// 4B1B10: using guessed type void __noreturn r117_LightMechanism();
-// 827704: using guessed type int (*funcs_8B1B30[2])();
 
 //======================================================================
 // r117_MechanismInit
@@ -1315,100 +1311,100 @@ void __noreturn r117_LightMechanism()
 // 1.1.0 FO: 0x004B0F50 | RVA: 0x004B1B50 | VA: 0x008B1B50 | code: same
 // called by: R117Init
 //======================================================================
-void __cdecl r117_MechanismInit()
+void r117_MechanismInit()
 {
-  R117_WORK_mb *v0; // eax
-  int v1; // ebx
-  uint16_t curRoomId_4FAC; // si
-  uint16_t v3; // si
-  uint16_t v4; // di
-  R117_WORK_mb *v5; // eax
-  int i; // esi
-  uint32_t *v7; // eax
-  char v8; // cl
-  uint16_t v9; // bx
-  int v10; // esi
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  R117_WORK_mb *v12; // ecx
-  uint16_t v13; // bx
-  int v14; // esi
-  ROOM_SAVE_DATA *v15; // eax
-  R117_WORK_mb *v16; // ecx
-  uint16_t v17; // bx
-  int v18; // esi
-  uint32_t *v19; // eax
-  unsigned int v20; // edx
-  int v21; // esi
-  R117_WORK_mb *v22; // eax
-  uint32_t *v23; // eax
-  char v24; // cl
-  uint16_t v25; // bx
-  int v26; // esi
-  ROOM_SAVE_DATA *v27; // eax
-  R117_WORK_mb *v28; // ecx
-  uint16_t v29; // bx
-  int v30; // esi
-  ROOM_SAVE_DATA *v31; // eax
-  R117_WORK_mb *v32; // ecx
-  uint16_t v33; // bx
-  int v34; // esi
-  ROOM_SAVE_DATA *v35; // eax
-  int v36; // ebx
-  uint16_t v37; // si
-  uint16_t v38; // si
-  uint16_t v39; // di
-  uint16_t v40; // di
-  uint16_t v41; // di
-  uint16_t v42; // di
-  cObjScr *ObjPtr; // eax
-  R117_WORK_mb *v44; // ecx
-  cObjScr *v45; // eax
-  R117_WORK_mb *v46; // ecx
-  cObjScr *v47; // eax
-  R117_WORK_mb *v48; // ecx
-  int v49; // edx
-  cObj *v50; // eax
-  float x; // esi
-  float y; // edi
-  cObj *v53; // eax
-  float z; // [esp+14h] [ebp-8h]
-  int v55; // [esp+18h] [ebp-4h]
+  R117_WORK_mb *r117Work;
+  int v1;
+  uint16_t curRoomId;
+  uint16_t curRoomId2;
+  uint16_t curRoomId3;
+  R117_WORK_mb *r117Work2;
+  int i;
+  uint32_t *v7;
+  char v8;
+  uint16_t curRoomId4;
+  int v10;
+  ROOM_SAVE_DATA *RoomSavePtr;
+  R117_WORK_mb *r117Work3;
+  uint16_t curRoomId5;
+  int v14;
+  ROOM_SAVE_DATA *roomSave;
+  R117_WORK_mb *r117Work4;
+  uint16_t curRoomId6;
+  int v18;
+  uint32_t *v19;
+  uint32_t v20;
+  int v21;
+  R117_WORK_mb *r117Work5;
+  uint32_t *v23;
+  char v24;
+  uint16_t curRoomId7;
+  int v26;
+  ROOM_SAVE_DATA *roomSave2;
+  R117_WORK_mb *r117Work6;
+  uint16_t curRoomId8;
+  int v30;
+  ROOM_SAVE_DATA *roomSave3;
+  R117_WORK_mb *r117Work7;
+  uint16_t curRoomId9;
+  int v34;
+  ROOM_SAVE_DATA *roomSave4;
+  int v36;
+  uint16_t curRoomId10;
+  uint16_t curRoomId11;
+  uint16_t curRoomId12;
+  uint16_t curRoomId13;
+  uint16_t curRoomId14;
+  uint16_t curRoomId15;
+  cObjScr *ObjPtr;
+  R117_WORK_mb *r117Work8;
+  cObjScr *scrObj;
+  R117_WORK_mb *r117Work9;
+  cObjScr *scrObj2;
+  R117_WORK_mb *r117Work10;
+  int angle_mechanism;
+  cObj *smdObj31_Ptr;
+  float x;
+  float y;
+  cObj *smdObj31_Ptr2;
+  float z;
+  int angle_mechanism2;
 
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x40000000) != 0 )
   {
-    v0 = g_R117_work;
-    *(_WORD *)g_R117_work->angle_LightSet_3 = 0;
-    v0->angle_LightSet_3[2] = 0;
+    r117Work = g_R117_work;
+    *(uint16_t *)g_R117_work->angle_LightSet_3 = 0;
+    r117Work->angle_LightSet_3[2] = 0;
     r117_MechanismDisarm();
     EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 0x25u, ESP_CORE_FLAG_NO_SUSPEND, 2u, 0, 0);
     v1 = 0x13;
     do
     {
-      curRoomId_4FAC = pG->curRoomId_4FAC;
+      curRoomId = pG->curRoomId_4FAC;
       if ( v1 - 4 >= 0x20 )
       {
         OSReport("HALT %s(%d)\n", "c:\\dev\\bio4_pc\\project\\bio4pc\\src\\flag_rsf.h", 0x19);
         MEMORY[0x11111111] = 0;
       }
       if ( ((0x80000000 >> ((v1 - 4) & 0x1F))
-          & cRoomData::getRoomSavePtr(&RoomData, curRoomId_4FAC)->save_flg_4[(unsigned int)(v1 - 4) >> 5]) != 0 )
+          & cRoomData::getRoomSavePtr(&RoomData, curRoomId)->save_flg_4[(uint32_t)(v1 - 4) >> 5]) != 0 )
         g_R117_work->angle_mechanism_6[0] = v1 - 0x13;
-      v3 = pG->curRoomId_4FAC;
+      curRoomId2 = pG->curRoomId_4FAC;
       if ( v1 >= 0x20 )
       {
         OSReport("HALT %s(%d)\n", "c:\\dev\\bio4_pc\\project\\bio4pc\\src\\flag_rsf.h", 0x19);
         MEMORY[0x11111111] = 0;
       }
-      if ( ((0x80000000 >> (v1 & 0x1F)) & cRoomData::getRoomSavePtr(&RoomData, v3)->save_flg_4[(unsigned int)v1 >> 5]) != 0 )
+      if ( ((0x80000000 >> (v1 & 0x1F)) & cRoomData::getRoomSavePtr(&RoomData, curRoomId2)->save_flg_4[(uint32_t)v1 >> 5]) != 0 )
         g_R117_work->angle_mechanism_6[1] = v1 - 0x13;
-      v4 = pG->curRoomId_4FAC;
+      curRoomId3 = pG->curRoomId_4FAC;
       if ( v1 + 4 >= 0x20 )
       {
         OSReport("HALT %s(%d)\n", "c:\\dev\\bio4_pc\\project\\bio4pc\\src\\flag_rsf.h", 0x19);
         MEMORY[0x11111111] = 0;
       }
       if ( ((0x80000000 >> ((v1 + 4) & 0x1F))
-          & cRoomData::getRoomSavePtr(&RoomData, v4)->save_flg_4[(unsigned int)(v1 + 4) >> 5]) != 0 )
+          & cRoomData::getRoomSavePtr(&RoomData, curRoomId3)->save_flg_4[(uint32_t)(v1 + 4) >> 5]) != 0 )
         g_R117_work->angle_mechanism_6[2] = v1 - 0x13;
       ++v1;
     }
@@ -1422,59 +1418,59 @@ void __cdecl r117_MechanismInit()
       v36 = 7;
       do
       {
-        v37 = pG->curRoomId_4FAC;
+        curRoomId10 = pG->curRoomId_4FAC;
         if ( v36 - 4 >= 0x20 )
         {
           OSReport("HALT %s(%d)\n", "c:\\dev\\bio4_pc\\project\\bio4pc\\src\\flag_rsf.h", 0x19);
           MEMORY[0x11111111] = 0;
         }
         if ( ((0x80000000 >> ((v36 - 4) & 0x1F))
-            & cRoomData::getRoomSavePtr(&RoomData, v37)->save_flg_4[(unsigned int)(v36 - 4) >> 5]) != 0 )
+            & cRoomData::getRoomSavePtr(&RoomData, curRoomId10)->save_flg_4[(uint32_t)(v36 - 4) >> 5]) != 0 )
           g_R117_work->angle_LightSet_3[0] = v36 - 7;
-        v38 = pG->curRoomId_4FAC;
+        curRoomId11 = pG->curRoomId_4FAC;
         if ( v36 >= 0x20 )
         {
           OSReport("HALT %s(%d)\n", "c:\\dev\\bio4_pc\\project\\bio4pc\\src\\flag_rsf.h", 0x19);
           MEMORY[0x11111111] = 0;
         }
         if ( ((0x80000000 >> (v36 & 0x1F))
-            & cRoomData::getRoomSavePtr(&RoomData, v38)->save_flg_4[(unsigned int)v36 >> 5]) != 0 )
+            & cRoomData::getRoomSavePtr(&RoomData, curRoomId11)->save_flg_4[(uint32_t)v36 >> 5]) != 0 )
           g_R117_work->angle_LightSet_3[1] = v36 - 7;
-        v39 = pG->curRoomId_4FAC;
+        curRoomId12 = pG->curRoomId_4FAC;
         if ( v36 + 4 >= 0x20 )
         {
           OSReport("HALT %s(%d)\n", "c:\\dev\\bio4_pc\\project\\bio4pc\\src\\flag_rsf.h", 0x19);
           MEMORY[0x11111111] = 0;
         }
         if ( ((0x80000000 >> ((v36 + 4) & 0x1F))
-            & cRoomData::getRoomSavePtr(&RoomData, v39)->save_flg_4[(unsigned int)(v36 + 4) >> 5]) != 0 )
+            & cRoomData::getRoomSavePtr(&RoomData, curRoomId12)->save_flg_4[(uint32_t)(v36 + 4) >> 5]) != 0 )
           g_R117_work->angle_LightSet_3[2] = v36 - 7;
-        v40 = pG->curRoomId_4FAC;
+        curRoomId13 = pG->curRoomId_4FAC;
         if ( v36 + 8 >= 0x20 )
         {
           OSReport("HALT %s(%d)\n", "c:\\dev\\bio4_pc\\project\\bio4pc\\src\\flag_rsf.h", 0x19);
           MEMORY[0x11111111] = 0;
         }
         if ( ((0x80000000 >> ((v36 + 8) & 0x1F))
-            & cRoomData::getRoomSavePtr(&RoomData, v40)->save_flg_4[(unsigned int)(v36 + 8) >> 5]) != 0 )
+            & cRoomData::getRoomSavePtr(&RoomData, curRoomId13)->save_flg_4[(uint32_t)(v36 + 8) >> 5]) != 0 )
           g_R117_work->angle_mechanism_6[0] = v36 - 7;
-        v41 = pG->curRoomId_4FAC;
+        curRoomId14 = pG->curRoomId_4FAC;
         if ( v36 + 0xC >= 0x20 )
         {
           OSReport("HALT %s(%d)\n", "c:\\dev\\bio4_pc\\project\\bio4pc\\src\\flag_rsf.h", 0x19);
           MEMORY[0x11111111] = 0;
         }
         if ( ((0x80000000 >> ((v36 + 0xC) & 0x1F))
-            & cRoomData::getRoomSavePtr(&RoomData, v41)->save_flg_4[(unsigned int)(v36 + 0xC) >> 5]) != 0 )
+            & cRoomData::getRoomSavePtr(&RoomData, curRoomId14)->save_flg_4[(uint32_t)(v36 + 0xC) >> 5]) != 0 )
           g_R117_work->angle_mechanism_6[1] = v36 - 7;
-        v42 = pG->curRoomId_4FAC;
+        curRoomId15 = pG->curRoomId_4FAC;
         if ( v36 + 0x10 >= 0x20 )
         {
           OSReport("HALT %s(%d)\n", "c:\\dev\\bio4_pc\\project\\bio4pc\\src\\flag_rsf.h", 0x19);
           MEMORY[0x11111111] = 0;
         }
         if ( ((0x80000000 >> ((v36 + 0x10) & 0x1F))
-            & cRoomData::getRoomSavePtr(&RoomData, v42)->save_flg_4[(unsigned int)(v36 + 0x10) >> 5]) != 0 )
+            & cRoomData::getRoomSavePtr(&RoomData, curRoomId15)->save_flg_4[(uint32_t)(v36 + 0x10) >> 5]) != 0 )
           g_R117_work->angle_mechanism_6[2] = v36 - 7;
         ++v36;
       }
@@ -1487,120 +1483,118 @@ void __cdecl r117_MechanismInit()
     }
     else
     {
-      v5 = g_R117_work;
-      *(_WORD *)g_R117_work->angle_LightSet_3 = 0x302;
-      v5->angle_LightSet_3[2] = 1;
+      r117Work2 = g_R117_work;
+      *(uint16_t *)g_R117_work->angle_LightSet_3 = 0x302;
+      r117Work2->angle_LightSet_3[2] = 1;
       for ( i = 3; i <= 0xE; ++i )
       {
-        v7 = &cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[(unsigned int)i >> 5];
+        v7 = &cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[(uint32_t)i >> 5];
         v8 = i & 0x1F;
         *v7 &= ~(0x80000000 >> v8);
       }
-      v9 = pG->curRoomId_4FAC;
+      curRoomId4 = pG->curRoomId_4FAC;
       v10 = g_R117_work->angle_LightSet_3[0] + 3;
       if ( v10 >= 0x20 )
       {
         OSReport("HALT %s(%d)\n", "c:\\dev\\bio4_pc\\project\\bio4pc\\src\\flag_rsf.h", 0x11);
         MEMORY[0x11111111] = 0;
       }
-      RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, v9);
-      v12 = g_R117_work;
-      RoomSavePtr->save_flg_4[(unsigned int)v10 >> 5] |= 0x80000000 >> (v10 & 0x1F);
-      v13 = pG->curRoomId_4FAC;
-      v14 = v12->angle_LightSet_3[1] + 7;
+      RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, curRoomId4);
+      r117Work3 = g_R117_work;
+      RoomSavePtr->save_flg_4[(uint32_t)v10 >> 5] |= 0x80000000 >> (v10 & 0x1F);
+      curRoomId5 = pG->curRoomId_4FAC;
+      v14 = r117Work3->angle_LightSet_3[1] + 7;
       if ( v14 >= 0x20 )
       {
         OSReport("HALT %s(%d)\n", "c:\\dev\\bio4_pc\\project\\bio4pc\\src\\flag_rsf.h", 0x11);
         MEMORY[0x11111111] = 0;
       }
-      v15 = cRoomData::getRoomSavePtr(&RoomData, v13);
-      v16 = g_R117_work;
-      v15->save_flg_4[(unsigned int)v14 >> 5] |= 0x80000000 >> (v14 & 0x1F);
-      v17 = pG->curRoomId_4FAC;
-      v18 = v16->angle_LightSet_3[2] + 0xB;
+      roomSave = cRoomData::getRoomSavePtr(&RoomData, curRoomId5);
+      r117Work4 = g_R117_work;
+      roomSave->save_flg_4[(uint32_t)v14 >> 5] |= 0x80000000 >> (v14 & 0x1F);
+      curRoomId6 = pG->curRoomId_4FAC;
+      v18 = r117Work4->angle_LightSet_3[2] + 0xB;
       if ( v18 >= 0x20 )
       {
         OSReport("HALT %s(%d)\n", "c:\\dev\\bio4_pc\\project\\bio4pc\\src\\flag_rsf.h", 0x11);
         MEMORY[0x11111111] = 0;
       }
-      v19 = &cRoomData::getRoomSavePtr(&RoomData, v17)->save_flg_4[(unsigned int)v18 >> 5];
+      v19 = &cRoomData::getRoomSavePtr(&RoomData, curRoomId6)->save_flg_4[(uint32_t)v18 >> 5];
       v20 = 0x80000000 >> (v18 & 0x1F);
       v21 = 0xF;
       *v19 |= v20;
-      v22 = g_R117_work;
-      *(_WORD *)g_R117_work->angle_mechanism_6 = 0;
-      v22->angle_mechanism_6[2] = 0;
+      r117Work5 = g_R117_work;
+      *(uint16_t *)g_R117_work->angle_mechanism_6 = 0;
+      r117Work5->angle_mechanism_6[2] = 0;
       do
       {
-        v23 = &cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[(unsigned int)v21 >> 5];
+        v23 = &cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[(uint32_t)v21 >> 5];
         v24 = v21++ & 0x1F;
         *v23 &= ~(0x80000000 >> v24);
       }
       while ( v21 <= 0x1A );
-      v25 = pG->curRoomId_4FAC;
+      curRoomId7 = pG->curRoomId_4FAC;
       v26 = g_R117_work->angle_mechanism_6[0] + 0xF;
       if ( v26 >= 0x20 )
       {
         OSReport("HALT %s(%d)\n", "c:\\dev\\bio4_pc\\project\\bio4pc\\src\\flag_rsf.h", 0x11);
         MEMORY[0x11111111] = 0;
       }
-      v27 = cRoomData::getRoomSavePtr(&RoomData, v25);
-      v28 = g_R117_work;
-      v27->save_flg_4[(unsigned int)v26 >> 5] |= 0x80000000 >> (v26 & 0x1F);
-      v29 = pG->curRoomId_4FAC;
-      v30 = v28->angle_mechanism_6[1] + 0x13;
+      roomSave2 = cRoomData::getRoomSavePtr(&RoomData, curRoomId7);
+      r117Work6 = g_R117_work;
+      roomSave2->save_flg_4[(uint32_t)v26 >> 5] |= 0x80000000 >> (v26 & 0x1F);
+      curRoomId8 = pG->curRoomId_4FAC;
+      v30 = r117Work6->angle_mechanism_6[1] + 0x13;
       if ( v30 >= 0x20 )
       {
         OSReport("HALT %s(%d)\n", "c:\\dev\\bio4_pc\\project\\bio4pc\\src\\flag_rsf.h", 0x11);
         MEMORY[0x11111111] = 0;
       }
-      v31 = cRoomData::getRoomSavePtr(&RoomData, v29);
-      v32 = g_R117_work;
-      v31->save_flg_4[(unsigned int)v30 >> 5] |= 0x80000000 >> (v30 & 0x1F);
-      v33 = pG->curRoomId_4FAC;
-      v34 = v32->angle_mechanism_6[2] + 0x17;
+      roomSave3 = cRoomData::getRoomSavePtr(&RoomData, curRoomId8);
+      r117Work7 = g_R117_work;
+      roomSave3->save_flg_4[(uint32_t)v30 >> 5] |= 0x80000000 >> (v30 & 0x1F);
+      curRoomId9 = pG->curRoomId_4FAC;
+      v34 = r117Work7->angle_mechanism_6[2] + 0x17;
       if ( v34 >= 0x20 )
       {
         OSReport("HALT %s(%d)\n", "c:\\dev\\bio4_pc\\project\\bio4pc\\src\\flag_rsf.h", 0x11);
         MEMORY[0x11111111] = 0;
       }
-      v35 = cRoomData::getRoomSavePtr(&RoomData, v33);
-      v35->save_flg_4[(unsigned int)v34 >> 5] |= 0x80000000 >> (v34 & 0x1F);
+      roomSave4 = cRoomData::getRoomSavePtr(&RoomData, curRoomId9);
+      roomSave4->save_flg_4[(uint32_t)v34 >> 5] |= 0x80000000 >> (v34 & 0x1F);
     }
     EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 0x11u, ESP_CORE_FLAG_NO_SUSPEND, 3u, 0, 0);
     SceAtSetEnable(5u, 0);
   }
   ObjPtr = SmdGetObjPtr(0x31);
-  v44 = g_R117_work;
+  r117Work8 = g_R117_work;
   g_R117_work->smdObj31_Ptr_18[0] = ObjPtr;
-  ObjPtr->ang_A0.z = (double)v44->angle_mechanism_6[0] * flt_827714;
-  v45 = SmdGetObjPtr(0x30);
-  v46 = g_R117_work;
-  v55 = g_R117_work->angle_mechanism_6[1];
-  g_R117_work->smdObj31_Ptr_18[1] = v45;
-  v45->ang_A0.z = (double)v55 * flt_827714;
-  v46->smdObj31_Ptr_18[1]->matUpdate(v46->smdObj31_Ptr_18[1]);
-  v47 = SmdGetObjPtr(0x32);
-  v48 = g_R117_work;
-  v49 = g_R117_work->angle_mechanism_6[2];
-  g_R117_work->smdObj31_Ptr_18[2] = v47;
-  v47->ang_A0.z = (double)v49 * flt_827714;
-  v50 = v48->smdObj31_Ptr_18[0];
-  x = v50->pos_94.x;
-  y = v50->pos_94.y;
-  z = v50->pos_94.z;
-  v50->pos_94 = v48->smdObj31_Ptr_18[2]->pos_94;
-  v53 = v48->smdObj31_Ptr_18[2];
-  v53->pos_94.x = x;
-  v53->pos_94.y = y;
-  v53->pos_94.z = z;
-  v48->smdObj31_Ptr_18[0]->matUpdate(v48->smdObj31_Ptr_18[0]);
+  ObjPtr->ang_A0.z = (double)r117Work8->angle_mechanism_6[0] * flt_827714;
+  scrObj = SmdGetObjPtr(0x30);
+  r117Work9 = g_R117_work;
+  angle_mechanism2 = g_R117_work->angle_mechanism_6[1];
+  g_R117_work->smdObj31_Ptr_18[1] = scrObj;
+  scrObj->ang_A0.z = (double)angle_mechanism2 * flt_827714;
+  r117Work9->smdObj31_Ptr_18[1]->matUpdate(r117Work9->smdObj31_Ptr_18[1]);
+  scrObj2 = SmdGetObjPtr(0x32);
+  r117Work10 = g_R117_work;
+  angle_mechanism = g_R117_work->angle_mechanism_6[2];
+  g_R117_work->smdObj31_Ptr_18[2] = scrObj2;
+  scrObj2->ang_A0.z = (double)angle_mechanism * flt_827714;
+  smdObj31_Ptr = r117Work10->smdObj31_Ptr_18[0];
+  x = smdObj31_Ptr->pos_94.x;
+  y = smdObj31_Ptr->pos_94.y;
+  z = smdObj31_Ptr->pos_94.z;
+  smdObj31_Ptr->pos_94 = r117Work10->smdObj31_Ptr_18[2]->pos_94;
+  smdObj31_Ptr2 = r117Work10->smdObj31_Ptr_18[2];
+  smdObj31_Ptr2->pos_94.x = x;
+  smdObj31_Ptr2->pos_94.y = y;
+  smdObj31_Ptr2->pos_94.z = z;
+  r117Work10->smdObj31_Ptr_18[0]->matUpdate(r117Work10->smdObj31_Ptr_18[0]);
   g_R117_work->smdObj31_Ptr_18[2]->matUpdate(g_R117_work->smdObj31_Ptr_18[2]);
 }
 // 4B1D40: conditional instruction was optimized away because esi.4<F
 // 4B1EBF: conditional instruction was optimized away because esi.4<1B
-// 4B1B10: using guessed type void __noreturn r117_LightMechanism();
-// 827714: using guessed type float flt_827714;
 
 //======================================================================
 // R117Init
@@ -1608,29 +1602,29 @@ void __cdecl r117_MechanismInit()
 // 1.1.0 FO: 0x004B1A20 | RVA: 0x004B2620 | VA: 0x008B2620 | code: same
 // address taken by: prologSt1
 //======================================================================
-void __cdecl R117Init()
+void R117Init()
 {
-  cEm *v0; // ecx
-  cObj *v1; // eax
-  char *v2; // eax
-  cDataUnit *v3; // eax
-  char *v4; // eax
-  cDataUnit *v5; // eax
-  cObjScr *ObjPtr; // eax
-  cEm *ppEm; // [esp+0h] [ebp-4h] BYREF
+  cEm *em;
+  cObj *obj;
+  char *nameChangeRet;
+  cDataUnit *dataUnit;
+  char *nameChangeRet2;
+  cDataUnit *dataUnit2;
+  cObjScr *ObjPtr;
+  cEm *ppEm;
 
-  ppEm = v0;
+  ppEm = em;
   g_R117_work = (R117_WORK_mb *)mem_calloc(0x40u, 0, 0, 1, 0xDu);
   SceExec(0x14u, r117_ThunderMove, 0, 0, SCE_PRIO_2, 0);
-  v1 = SetObjSmd(
+  obj = SetObjSmd(
          (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x1F],
          (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x20],
          &stru_72DB98,
          &stru_72DBA4,
          0x10u,
          1);
-  g_R117_work->objPtr_chandelierMb_24 = v1;
-  v1->be_flag_4 |= 0x1000u;
+  g_R117_work->objPtr_chandelierMb_24 = obj;
+  obj->be_flag_4 |= 0x1000u;
   r117_MechanismInit();
   if ( (pG->Flags_SCENARIO_0_52CC[0] & SCF_R117_FIND_ASHLEY) != 0 )
   {
@@ -1648,14 +1642,14 @@ void __cdecl R117Init()
   {
     if ( getRoomEtcDoor(0, (cEmDoor **)&ppEm, 1) )
       cEmDoor::setCloseLock((cEmDoor *)ppEm);
-    v2 = EventMgr::NameChange(&EvtMgr, "evd/r117s00.evd");
-    v3 = cDataCtrl::setData(&DC, v2);
-    g_R117_work->event_s00_ptr_34 = v3;
-    cDataUnit::setCommand(v3, CMND_ARAM_LOAD, 0, 0);
-    v4 = EventMgr::NameChange(&EvtMgr, "evd/r117s10.evd");
-    v5 = cDataCtrl::setData(&DC, v4);
-    g_R117_work->event_s10_ptr_34 = v5;
-    EmReadSearch(3u, 0, v5->m_size_24);
+    nameChangeRet = EventMgr::NameChange(&EvtMgr, "evd/r117s00.evd");
+    dataUnit = cDataCtrl::setData(&DC, nameChangeRet);
+    g_R117_work->event_s00_ptr_34 = dataUnit;
+    cDataUnit::setCommand(dataUnit, CMND_ARAM_LOAD, 0, 0);
+    nameChangeRet2 = EventMgr::NameChange(&EvtMgr, "evd/r117s10.evd");
+    dataUnit2 = cDataCtrl::setData(&DC, nameChangeRet2);
+    g_R117_work->event_s10_ptr_34 = dataUnit2;
+    EmReadSearch(3u, 0, dataUnit2->m_size_24);
     SceAtDataSet_exec(7u, SCE_LEVEL_ANY, 0, r117_EventAshleyFind, 0, 1u);
     SceAtDataSet_exec(4u, SCE_LEVEL_ANY, 0, r117_EventChandelier, 0, 1u);
     EventMgr::SetFunc(&EvtMgr, "evt_r117s00_func", Evt_R117S00_Func);
@@ -1681,6 +1675,4 @@ void dynInit_flt_87D03C_plusPi_700890()
 {
   flt_87D03C = flt_827714 + 3.141592741012573;
 }
-// 827714: using guessed type float flt_827714;
-// 87D03C: using guessed type float flt_87D03C;
 

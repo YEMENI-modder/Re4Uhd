@@ -25,14 +25,11 @@ float flt_85023C; // weak | EXE VA 0x00C4C9BC (1.1.0: 0x00C5023C) VERIFIED
 // 1.1.0 FO: 0x00136330 | RVA: 0x00136F30 | VA: 0x00536F30 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl em38_R0_Move(cEm38 *a1)
+void em38_R0_Move(cEm38 *em38)
 {
-  ((void (__cdecl *)(cEm38 *))*(&em38_R1_move_tbl + 2 * a1->r_no_1_FD))(a1);
-  (*(&em38_R0_move_tbl_4 + 2 * a1->r_no_1_FD))(a1);
+  ((void (__cdecl *)(cEm38 *))*(&em38_R1_move_tbl + 2 * em38->r_no_1_FD))(em38);
+  (*(&em38_R0_move_tbl_4 + 2 * em38->r_no_1_FD))(em38);
 }
-// 136F70: using guessed type int __cdecl em38_R1_br_Dummy_nullsub(_DWORD);
-// 7F8318: using guessed type int (*em38_R1_move_tbl)();
-// 7F831C: using guessed type int (__cdecl *em38_R0_move_tbl_4)(cModel *pEm);
 
 //======================================================================
 // plem38_AtkHit
@@ -40,61 +37,61 @@ void __cdecl em38_R0_Move(cEm38 *a1)
 // 1.1.0 FO: 0x00136380 | RVA: 0x00136F80 | VA: 0x00536F80 | code: same
 // address taken by: em38_R1_AtkHit
 //======================================================================
-void __cdecl plem38_AtkHit(cPlayer *a1)
+void plem38_AtkHit(cPlayer *pEm)
 {
-  int r_no_2_FE; // eax
-  cEm *pEmCatch_3C0; // edx
-  double v3; // st7
-  _DWORD *pFile_380; // eax
-  float y; // eax
-  float z; // ecx
-  void *pFile2_384; // edx
-  float v8; // [esp+Ch] [ebp-14h]
-  Vec src; // [esp+10h] [ebp-10h] BYREF
+  int r_no_2;
+  cEm *pEmCatch;
+  double limitAngleRet;
+  uint32_t *pFile;
+  float y;
+  float z;
+  void *pFile2;
+  float v8;
+  Vec src;
 
   pG->Flags_STATUS_1_5020[0] |= STA_PL_CATCHED;
-  cDmgInfo::set(&a1->m_DmgInfo_328, 0, 0xAu);
-  r_no_2_FE = a1->r_no_2_FE;
-  a1->pFile_380 = a1->pEmCatch_3C0->pFile_380;
-  if ( r_no_2_FE )
+  cDmgInfo::set(&pEm->m_DmgInfo_328, 0, 0xAu);
+  r_no_2 = pEm->r_no_2_FE;
+  pEm->pFile_380 = pEm->pEmCatch_3C0->pFile_380;
+  if ( r_no_2 )
   {
-    if ( r_no_2_FE != 1 )
+    if ( r_no_2 != 1 )
       goto LABEL_6;
   }
   else
   {
-    a1->atari_2B4.m_flag_1A &= 0xFCFFu;
+    pEm->atari_2B4.m_flag_1A &= 0xFCFFu;
     src.x = -106.0;
-    pEmCatch_3C0 = a1->pEmCatch_3C0;
+    pEmCatch = pEm->pEmCatch_3C0;
     src.y = -5817.0;
     src.z = 13351.18;
-    PSMTXMultVec(pEmCatch_3C0->mat_C, &src, &a1->pos_94);
-    v8 = a1->pEmCatch_3C0->ang_A0.y + 3.141592741012573;
-    a1->ang_A0.y = v8;
-    v3 = LIMIT_ANGLE(v8);
-    pFile_380 = a1->pFile_380;
-    a1->ang_A0.y = v3;
+    PSMTXMultVec(pEmCatch->mat_C, &src, &pEm->pos_94);
+    v8 = pEm->pEmCatch_3C0->ang_A0.y + 3.141592741012573;
+    pEm->ang_A0.y = v8;
+    limitAngleRet = LIMIT_ANGLE(v8);
+    pFile = pEm->pFile_380;
+    pEm->ang_A0.y = limitAngleRet;
     MotionSetCore(
-      a1,
-      &a1->Motion_1D8,
-      (uint16_t *)((char *)pFile_380 + pFile_380[0x46]),
+      pEm,
+      &pEm->Motion_1D8,
+      (uint16_t *)((char *)pFile + pFile[0x46]),
       0,
       0,
       (MOTION_FLAGS_mb)1u,
       0.0,
       0);
     pG->playerHpCur_4FB4 = 0;
-    ++a1->r_no_2_FE;
+    ++pEm->r_no_2_FE;
   }
-  MotionMove(a1, 0);
+  MotionMove(pEm, 0);
 LABEL_6:
-  y = a1->pos_94.y;
-  z = a1->pos_94.z;
-  a1->Catch_at_adj_3B0.x = a1->pos_94.x;
-  pFile2_384 = a1->pFile2_384;
-  a1->Catch_at_adj_3B0.y = y;
-  a1->Catch_at_adj_3B0.z = z;
-  a1->pFile_380 = pFile2_384;
+  y = pEm->pos_94.y;
+  z = pEm->pos_94.z;
+  pEm->Catch_at_adj_3B0.x = pEm->pos_94.x;
+  pFile2 = pEm->pFile2_384;
+  pEm->Catch_at_adj_3B0.y = y;
+  pEm->Catch_at_adj_3B0.z = z;
+  pEm->pFile_380 = pFile2;
 }
 
 //======================================================================
@@ -103,28 +100,28 @@ LABEL_6:
 // 1.1.0 FO: 0x00136540 | RVA: 0x00137140 | VA: 0x00537140 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl em38_R1_T_Hide(cEm38 *a1)
+void em38_R1_T_Hide(cEm38 *pEm)
 {
-  uint16_t *v1; // ecx
-  float start_seq_frame; // [esp+0h] [ebp-Ch]
+  uint16_t *pMot;
+  float start_seq_frame;
 
-  if ( a1->r_no_2_FE )
+  if ( pEm->r_no_2_FE )
   {
-    if ( a1->r_no_2_FE != 1 )
+    if ( pEm->r_no_2_FE != 1 )
       return;
   }
   else
   {
-    a1->flags_408 &= ~0x40u;
-    ++a1->r_no_2_FE;
+    pEm->flags_408 &= ~0x40u;
+    ++pEm->r_no_2_FE;
   }
   start_seq_frame = 0.0;
-  v1 = (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x30));
-  if ( a1->type_101 == 2 )
-    MotionSetCore(a1, &a1->Motion_1D8, v1, 0, 0, (MOTION_FLAGS_mb)5u, start_seq_frame, 0);
+  pMot = (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x30));
+  if ( pEm->type_101 == 2 )
+    MotionSetCore(pEm, &pEm->Motion_1D8, pMot, 0, 0, (MOTION_FLAGS_mb)5u, start_seq_frame, 0);
   else
-    MotionSetCore(a1, &a1->Motion_1D8, v1, 0, 0, (MOTION_FLAGS_mb)0x45u, start_seq_frame, 0);
-  MotionMove(a1, 0);
+    MotionSetCore(pEm, &pEm->Motion_1D8, pMot, 0, 0, (MOTION_FLAGS_mb)0x45u, start_seq_frame, 0);
+  MotionMove(pEm, 0);
 }
 
 //======================================================================
@@ -133,39 +130,39 @@ void __cdecl em38_R1_T_Hide(cEm38 *a1)
 // 1.1.0 FO: 0x001365D0 | RVA: 0x001371D0 | VA: 0x005371D0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl em38_R1_T_In(cEm38 *a1)
+void em38_R1_T_In(cEm38 *em38)
 {
-  uint16_t *v1; // ecx
-  float start_seq_frame; // [esp+0h] [ebp-Ch]
+  uint16_t *pMot;
+  float start_seq_frame;
 
-  a1->flags_408 |= 0x10u;
-  if ( a1->r_no_2_FE )
+  em38->flags_408 |= 0x10u;
+  if ( em38->r_no_2_FE )
   {
-    if ( a1->r_no_2_FE != 1 )
+    if ( em38->r_no_2_FE != 1 )
       return;
   }
   else
   {
     start_seq_frame = 0.0;
-    v1 = (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x30));
-    if ( a1->type_101 == 2 )
+    pMot = (uint16_t *)((char *)em38->pFile_380 + *((uint32_t *)em38->pFile_380 + 0x30));
+    if ( em38->type_101 == 2 )
     {
-      MotionSetCore(a1, &a1->Motion_1D8, v1, 0, 0, (MOTION_FLAGS_mb)5u, start_seq_frame, 0);
-      EstSet_0(0, 0xFFFFFFFF, 0, 0, 0x2Eu, 0x1Fu, ESP_CORE_FLAG_NO_SUSPEND, a1->field_A43, a1, 0);
+      MotionSetCore(em38, &em38->Motion_1D8, pMot, 0, 0, (MOTION_FLAGS_mb)5u, start_seq_frame, 0);
+      EstSet_0(0, 0xFFFFFFFF, 0, 0, 0x2Eu, 0x1Fu, ESP_CORE_FLAG_NO_SUSPEND, em38->field_A43, em38, 0);
     }
     else
     {
-      MotionSetCore(a1, &a1->Motion_1D8, v1, 0, 0, (MOTION_FLAGS_mb)0x45u, start_seq_frame, 0);
-      EstSet_0(0, 0xFFFFFFFF, 0, 0, 0x2Eu, 0x21u, ESP_CORE_FLAG_NO_SUSPEND, a1->field_A43, a1, 0);
+      MotionSetCore(em38, &em38->Motion_1D8, pMot, 0, 0, (MOTION_FLAGS_mb)0x45u, start_seq_frame, 0);
+      EstSet_0(0, 0xFFFFFFFF, 0, 0, 0x2Eu, 0x21u, ESP_CORE_FLAG_NO_SUSPEND, em38->field_A43, em38, 0);
     }
-    EstSet_0(a1, 0xFFFFFFFF, 0, 0, 0x2Eu, 0x23u, ESP_CORE_FLAG_NO_SUSPEND, a1->field_A43, a1, 0);
-    a1->Atk_wait_A18 = 0.0;
-    SndCall(8u, 8u, &a1->pos_94, a1->id_100, 0, a1);
-    a1->flags_408 |= 0x40u;
-    ++a1->r_no_2_FE;
+    EstSet_0(em38, 0xFFFFFFFF, 0, 0, 0x2Eu, 0x23u, ESP_CORE_FLAG_NO_SUSPEND, em38->field_A43, em38, 0);
+    em38->Atk_wait_A18 = 0.0;
+    SndCall(8u, 8u, &em38->pos_94, em38->id_100, 0, em38);
+    em38->flags_408 |= 0x40u;
+    ++em38->r_no_2_FE;
   }
-  if ( MotionMove(a1, 0) )
-    *(_DWORD *)&a1->r_no_0_FC = 0x501;
+  if ( MotionMove(em38, 0) )
+    *(uint32_t *)&em38->r_no_0_FC = 0x501;
 }
 
 //======================================================================
@@ -174,40 +171,40 @@ void __cdecl em38_R1_T_In(cEm38 *a1)
 // 1.1.0 FO: 0x00136720 | RVA: 0x00137320 | VA: 0x00537320 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl em38_R1_T_Out(cEm38 *a1)
+void em38_R1_T_Out(cEm38 *em38)
 {
-  uint16_t *v1; // ecx
-  float start_seq_frame; // [esp+0h] [ebp-Ch]
+  uint16_t *pMot;
+  float start_seq_frame;
 
-  a1->flags_408 |= 0x10u;
-  if ( a1->r_no_2_FE )
+  em38->flags_408 |= 0x10u;
+  if ( em38->r_no_2_FE )
   {
-    if ( a1->r_no_2_FE != 1 )
+    if ( em38->r_no_2_FE != 1 )
       return;
   }
   else
   {
-    EffectEspDelete(ESP_CORE_FLAG_NO_SUSPEND, a1->field_A43, a1, 0);
-    EffectEspgenDelete(ESP_CORE_FLAG_NO_SUSPEND, a1->field_A43, a1);
-    EffectEfmDelete(ESP_CORE_FLAG_NO_SUSPEND, a1->field_A43, a1);
-    v1 = (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x31));
+    EffectEspDelete(ESP_CORE_FLAG_NO_SUSPEND, em38->field_A43, em38, 0);
+    EffectEspgenDelete(ESP_CORE_FLAG_NO_SUSPEND, em38->field_A43, em38);
+    EffectEfmDelete(ESP_CORE_FLAG_NO_SUSPEND, em38->field_A43, em38);
+    pMot = (uint16_t *)((char *)em38->pFile_380 + *((uint32_t *)em38->pFile_380 + 0x31));
     start_seq_frame = 0.0;
-    if ( a1->type_101 == 2 )
+    if ( em38->type_101 == 2 )
     {
-      MotionSetCore(a1, &a1->Motion_1D8, v1, 0, 0xAu, (MOTION_FLAGS_mb)1u, start_seq_frame, 0);
-      EstSet_0(0, 0xFFFFFFFF, 0, 0, 0x2Eu, 0x20u, ESP_CORE_FLAG_NO_SUSPEND, a1->field_A43, a1, 0);
+      MotionSetCore(em38, &em38->Motion_1D8, pMot, 0, 0xAu, (MOTION_FLAGS_mb)1u, start_seq_frame, 0);
+      EstSet_0(0, 0xFFFFFFFF, 0, 0, 0x2Eu, 0x20u, ESP_CORE_FLAG_NO_SUSPEND, em38->field_A43, em38, 0);
     }
     else
     {
-      MotionSetCore(a1, &a1->Motion_1D8, v1, 0, 0xAu, (MOTION_FLAGS_mb)0x41u, start_seq_frame, 0);
-      EstSet_0(0, 0xFFFFFFFF, 0, 0, 0x2Eu, 0x21u, ESP_CORE_FLAG_NO_SUSPEND, a1->field_A43, a1, 0);
+      MotionSetCore(em38, &em38->Motion_1D8, pMot, 0, 0xAu, (MOTION_FLAGS_mb)0x41u, start_seq_frame, 0);
+      EstSet_0(0, 0xFFFFFFFF, 0, 0, 0x2Eu, 0x21u, ESP_CORE_FLAG_NO_SUSPEND, em38->field_A43, em38, 0);
     }
-    SndCall(8u, 9u, &a1->pos_94, a1->id_100, 0, a1);
-    a1->flags_408 &= ~0x40u;
-    ++a1->r_no_2_FE;
+    SndCall(8u, 9u, &em38->pos_94, em38->id_100, 0, em38);
+    em38->flags_408 &= ~0x40u;
+    ++em38->r_no_2_FE;
   }
-  if ( MotionMove(a1, 0) )
-    *(_DWORD *)&a1->r_no_0_FC = 0x601;
+  if ( MotionMove(em38, 0) )
+    *(uint32_t *)&em38->r_no_0_FC = 0x601;
 }
 
 //======================================================================
@@ -216,44 +213,44 @@ void __cdecl em38_R1_T_Out(cEm38 *a1)
 // 1.1.0 FO: 0x00136880 | RVA: 0x00137480 | VA: 0x00537480 | code: same
 // address taken by: em38_R1_T_CatchHit
 //======================================================================
-void __cdecl plem38_CatchHit(cPlayer *a1)
+void plem38_CatchHit(cPlayer *player)
 {
-  _DWORD *pFile_380; // ecx
-  int r_no_2_FE; // eax
-  cEm *pEmCatch_3C0; // eax
-  cParts *PartsPtr; // eax
-  float y; // edx
-  float z; // eax
-  Vec *p_pos_94; // [esp+4h] [ebp-20h]
-  cPlayer *v8; // [esp+4h] [ebp-20h]
-  float v9; // [esp+10h] [ebp-14h]
-  float v10; // [esp+10h] [ebp-14h]
-  Vec src; // [esp+14h] [ebp-10h] BYREF
+  uint32_t *pFile;
+  int r_no_2;
+  cEm *pEmCatch;
+  cParts *PartsPtr;
+  float y;
+  float z;
+  Vec *p_pos;
+  cPlayer *player2;
+  float v9;
+  float v10;
+  Vec src;
 
   pG->Flags_STATUS_1_5020[0] |= STA_PL_CATCHED;
-  cDmgInfo::set(&a1->m_DmgInfo_328, 0, 0xAu);
-  pFile_380 = a1->pEmCatch_3C0->pFile_380;
-  r_no_2_FE = a1->r_no_2_FE;
-  a1->pFile_380 = pFile_380;
-  switch ( r_no_2_FE )
+  cDmgInfo::set(&player->m_DmgInfo_328, 0, 0xAu);
+  pFile = player->pEmCatch_3C0->pFile_380;
+  r_no_2 = player->r_no_2_FE;
+  player->pFile_380 = pFile;
+  switch ( r_no_2 )
   {
     case 0:
-      a1->atari_2B4.m_flag_1A &= 0xFCFFu;
-      pEmCatch_3C0 = a1->pEmCatch_3C0;
-      p_pos_94 = &a1->pos_94;
+      player->atari_2B4.m_flag_1A &= 0xFCFFu;
+      pEmCatch = player->pEmCatch_3C0;
+      p_pos = &player->pos_94;
       if ( pPL->r_no_3_FF )
       {
         src.x = -7405.0498;
         src.y = -2000.0;
         src.z = 11349.85;
-        PSMTXMultVec(pEmCatch_3C0->mat_C, &src, p_pos_94);
-        v9 = a1->pEmCatch_3C0->ang_A0.y + 3.141592741012573;
-        a1->ang_A0.y = v9;
-        a1->ang_A0.y = LIMIT_ANGLE(v9);
+        PSMTXMultVec(pEmCatch->mat_C, &src, p_pos);
+        v9 = player->pEmCatch_3C0->ang_A0.y + 3.141592741012573;
+        player->ang_A0.y = v9;
+        player->ang_A0.y = LIMIT_ANGLE(v9);
         MotionSetCore(
-          a1,
-          &a1->Motion_1D8,
-          (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x47)),
+          player,
+          &player->Motion_1D8,
+          (uint16_t *)((char *)player->pFile_380 + *((uint32_t *)player->pFile_380 + 0x47)),
           0,
           0,
           (MOTION_FLAGS_mb)0x41u,
@@ -265,80 +262,80 @@ void __cdecl plem38_CatchHit(cPlayer *a1)
         src.x = 7405.0498;
         src.y = -2000.0;
         src.z = 11349.85;
-        PSMTXMultVec(pEmCatch_3C0->mat_C, &src, p_pos_94);
-        v10 = a1->pEmCatch_3C0->ang_A0.y + 3.141592741012573;
-        a1->ang_A0.y = v10;
-        a1->ang_A0.y = LIMIT_ANGLE(v10);
+        PSMTXMultVec(pEmCatch->mat_C, &src, p_pos);
+        v10 = player->pEmCatch_3C0->ang_A0.y + 3.141592741012573;
+        player->ang_A0.y = v10;
+        player->ang_A0.y = LIMIT_ANGLE(v10);
         MotionSetCore(
-          a1,
-          &a1->Motion_1D8,
-          (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x47)),
+          player,
+          &player->Motion_1D8,
+          (uint16_t *)((char *)player->pFile_380 + *((uint32_t *)player->pFile_380 + 0x47)),
           0,
           0,
           (MOTION_FLAGS_mb)1u,
           0.0,
           0);
       }
-      EstSet_0(a1, 0xFFFFFFFF, 0, 0, 0x2Eu, 0xEu, ESP_CORE_FLAG_NONE, 0, a1, 0);
-      ++a1->r_no_2_FE;
+      EstSet_0(player, 0xFFFFFFFF, 0, 0, 0x2Eu, 0xEu, ESP_CORE_FLAG_NONE, 0, player, 0);
+      ++player->r_no_2_FE;
       goto LABEL_6;
     case 1:
 LABEL_6:
-      if ( MotionMove(a1, 0) )
+      if ( MotionMove(player, 0) )
       {
         if ( pG->playerHpCur_4FB4 > 0 )
-          ++a1->r_no_2_FE;
+          ++player->r_no_2_FE;
       }
-      else if ( a1->Motion_1D8.Seq_frame_B8 > 87.699997 && a1->Motion_1D8.Seq_frame_B8 < 88.300003 )
+      else if ( player->Motion_1D8.Seq_frame_B8 > 87.699997 && player->Motion_1D8.Seq_frame_B8 < 88.300003 )
       {
         LifeDownSet(pPL, 0x226, 0);
         PlSetDamageSe(0);
-        SndCall(5u, 5u, &a1->pos_94, 0, 0, a1);
+        SndCall(5u, 5u, &player->pos_94, 0, 0, player);
         VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 0xBu, 1u);
       }
       break;
     case 2:
-      a1->atari_2B4.m_flag_1A |= 0x300u;
+      player->atari_2B4.m_flag_1A |= 0x300u;
       MotionSetCore(
-        a1,
-        &a1->Motion_1D8,
-        (uint16_t *)((char *)pFile_380 + pFile_380[0x4C]),
+        player,
+        &player->Motion_1D8,
+        (uint16_t *)((char *)pFile + pFile[0x4C]),
         0,
         0,
         (MOTION_FLAGS_mb)1u,
         0.0,
         0);
-      v8 = pPL;
-      PartsPtr = cModel::getPartsPtr(a1, 0);
-      SndCall(1u, 0x29u, &PartsPtr->world_70, 0, 0, v8);
-      SndCall(1u, 4u, &a1->pos_94, 0, 0, a1);
-      EstSet_0(a1, 0xFFFFFFFF, 0, 0, 0x2Eu, 0x1Cu, ESP_CORE_FLAG_NONE, 0, a1, 0);
-      ++a1->r_no_2_FE;
+      player2 = pPL;
+      PartsPtr = cModel::getPartsPtr(player, 0);
+      SndCall(1u, 0x29u, &PartsPtr->world_70, 0, 0, player2);
+      SndCall(1u, 4u, &player->pos_94, 0, 0, player);
+      EstSet_0(player, 0xFFFFFFFF, 0, 0, 0x2Eu, 0x1Cu, ESP_CORE_FLAG_NONE, 0, player, 0);
+      ++player->r_no_2_FE;
       goto LABEL_13;
     case 3:
 LABEL_13:
-      if ( MotionMove(a1, 0) )
+      if ( MotionMove(player, 0) )
       {
         EndPlDamage();
-        cDmgInfo::set(&a1->m_DmgInfo_328, 0, 0x1Eu);
+        cDmgInfo::set(&player->m_DmgInfo_328, 0, 0x1Eu);
       }
       else
       {
-        if ( a1->Motion_1D8.Seq_frame_B8 > 21.700001 && a1->Motion_1D8.Seq_frame_B8 < 22.299999 )
-          SndCall(5u, 2u, &a1->pos_94, 0, 0, a1);
-        if ( a1->Motion_1D8.Seq_frame_B8 > 19.700001 && a1->Motion_1D8.Seq_frame_B8 < 20.299999 )
-          SndCall(5u, 3u, &a1->pos_94, 0, 0, a1);
+        if ( player->Motion_1D8.Seq_frame_B8 > 21.700001 && player->Motion_1D8.Seq_frame_B8 < 22.299999 )
+          SndCall(5u, 2u, &player->pos_94, 0, 0, player);
+        if ( player->Motion_1D8.Seq_frame_B8 > 19.700001 && player->Motion_1D8.Seq_frame_B8 < 20.299999 )
+          SndCall(5u, 3u, &player->pos_94, 0, 0, player);
       }
       break;
     default:
       break;
   }
-  y = a1->pos_94.y;
-  z = a1->pos_94.z;
-  a1->Catch_at_adj_3B0.x = a1->pos_94.x;
-  a1->pFile_380 = a1->pFile2_384;
-  a1->Catch_at_adj_3B0.y = y;
-  a1->Catch_at_adj_3B0.z = z;
+  y = player->pos_94.y;
+  z = player->pos_94.z;
+  player->Catch_at_adj_3B0.x = player->pos_94.x;
+  player->pFile_380 = player->pFile2_384;
+  player->Catch_at_adj_3B0.y = y;
+  player->Catch_at_adj_3B0.z = z;
 }
 
 //======================================================================
@@ -347,12 +344,11 @@ LABEL_13:
 // 1.1.0 FO: 0x00136D30 | RVA: 0x00137930 | VA: 0x00537930 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl em38_R0_Damage(cEm38 *a1)
+void em38_R0_Damage(cEm38 *em38)
 {
-  a1->flags_408 |= 8u;
-  em38_R1_dm_tbl[a1->r_no_1_FD](a1);
+  em38->flags_408 |= 8u;
+  em38_R1_dm_tbl[em38->r_no_1_FD](em38);
 }
-// 7F83A0: using guessed type int (__cdecl *em38_R1_dm_tbl[2])(cEm38 *a1);
 
 //======================================================================
 // em38_R0_Die
@@ -360,12 +356,11 @@ void __cdecl em38_R0_Damage(cEm38 *a1)
 // 1.1.0 FO: 0x00136D60 | RVA: 0x00137960 | VA: 0x00537960 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl em38_R0_Die(cEm38 *a1)
+void em38_R0_Die(cEm38 *em38)
 {
-  a1->flags_408 |= 8u;
-  em38_R1_die_tbl[a1->r_no_1_FD](a1);
+  em38->flags_408 |= 8u;
+  em38_R1_die_tbl[em38->r_no_1_FD](em38);
 }
-// 7F83A8: using guessed type int (__cdecl *em38_R1_die_tbl[2])(cEm38 *a1);
 
 //======================================================================
 // em38_R1_Die_Body
@@ -373,34 +368,34 @@ void __cdecl em38_R0_Die(cEm38 *a1)
 // 1.1.0 FO: 0x00136D90 | RVA: 0x00137990 | VA: 0x00537990 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl em38_R1_Die_Body(cEm38 *a1)
+void em38_R1_Die_Body(cEm38 *em38)
 {
-  if ( a1->r_no_2_FE )
+  if ( em38->r_no_2_FE )
   {
-    if ( a1->r_no_2_FE != 1 )
+    if ( em38->r_no_2_FE != 1 )
       return;
   }
   else
   {
     MotionSetCore(
-      a1,
-      &a1->Motion_1D8,
-      (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x28)),
+      em38,
+      &em38->Motion_1D8,
+      (uint16_t *)((char *)em38->pFile_380 + *((uint32_t *)em38->pFile_380 + 0x28)),
       0,
       3u,
       (MOTION_FLAGS_mb)1u,
       0.0,
       0);
-    cEm::clearStatus(a1, EM_STATUS_ACTIVE);
-    EffectEspDelete(ESP_CORE_FLAG_NO_SUSPEND, a1->field_A44, a1, 0);
-    EffectEspgenDelete(ESP_CORE_FLAG_NO_SUSPEND, a1->field_A44, a1);
-    EffectEfmDelete(ESP_CORE_FLAG_NO_SUSPEND, a1->field_A44, a1);
+    cEm::clearStatus(em38, EM_STATUS_ACTIVE);
+    EffectEspDelete(ESP_CORE_FLAG_NO_SUSPEND, em38->field_A44, em38, 0);
+    EffectEspgenDelete(ESP_CORE_FLAG_NO_SUSPEND, em38->field_A44, em38);
+    EffectEfmDelete(ESP_CORE_FLAG_NO_SUSPEND, em38->field_A44, em38);
     SndStrReq(1, 0x30, 0x80000003, 0, 0, 0.0);
-    a1->atari_2B4.m_flag_1A &= 0xFCFFu;
-    ++a1->r_no_2_FE;
+    em38->atari_2B4.m_flag_1A &= 0xFCFFu;
+    ++em38->r_no_2_FE;
   }
-  if ( !MotionMove(a1, 0) && a1->Motion_1D8.Seq_frame_B8 > 199.7 && a1->Motion_1D8.Seq_frame_B8 < 200.3000030517578 )
-    a1->field_A40 = 8;
+  if ( !MotionMove(em38, 0) && em38->Motion_1D8.Seq_frame_B8 > 199.7 && em38->Motion_1D8.Seq_frame_B8 < 200.3000030517578 )
+    em38->field_A40 = 8;
 }
 
 //======================================================================
@@ -408,68 +403,69 @@ void __cdecl em38_R1_Die_Body(cEm38 *a1)
 // FO: 0x00136E00 | RVA: 0x00137A00 | VA: 0x00537A00 | address: VERIFIED
 // 1.1.0 FO: 0x00136EC0 | RVA: 0x00137AC0 | VA: 0x00537AC0 | code: same
 // called by: cEm38::move
+// call: void __usercall em38RouteCk(cEm38 *a1@<esi>)
 //======================================================================
-void __usercall em38RouteCk(cEm38 *a1@<esi>)
+void em38RouteCk(cEm38 *pMy)
 {
-  double v1; // st6
-  float x; // edx
-  float y; // eax
-  float z; // ecx
-  double v5; // st7
-  cPlayer *v6; // edx
-  uint32_t flags_408; // ecx
-  float v8; // eax
-  float v9; // edx
-  double v10; // st7
-  float v11; // eax
-  float v12; // [esp+Ch] [ebp-4h]
-  float v13; // [esp+Ch] [ebp-4h]
+  double v1;
+  float x;
+  float y;
+  float z;
+  double v5;
+  cPlayer *player;
+  uint32_t flags;
+  float v8;
+  float v9;
+  double v10;
+  float v11;
+  float mukuRet;
+  float v13;
 
-  if ( a1->hp_324 > 0 )
+  if ( pMy->hp_324 > 0 )
   {
-    if ( RouteCkToPos(a1, &pPL->pos_94, &a1->field_98C, 0, 0) )
-      a1->flags_408 |= 1u;
-    v12 = Muku(&a1->pos_94, &a1->field_98C, a1->ang_A0.y, 3.1415927);
-    a1->field_970 = v12;
-    v1 = v12;
-    if ( v12 < 0.0 )
+    if ( RouteCkToPos(pMy, &pPL->pos_94, &pMy->field_98C, 0, 0) )
+      pMy->flags_408 |= 1u;
+    mukuRet = Muku(&pMy->pos_94, &pMy->field_98C, pMy->ang_A0.y, 3.1415927);
+    pMy->field_970 = mukuRet;
+    v1 = mukuRet;
+    if ( mukuRet < 0.0 )
       v1 = -v1;
     v13 = v1;
-    a1->field_974 = v13;
-    if ( !a1->r_no_0_FC )
+    pMy->field_974 = v13;
+    if ( !pMy->r_no_0_FC )
     {
-      a1->field_970 = 0.0;
-      a1->field_974 = 0.0;
-      a1->l_pl_378 = 100000000.0;
+      pMy->field_970 = 0.0;
+      pMy->field_974 = 0.0;
+      pMy->l_pl_378 = 100000000.0;
     }
-    x = a1->field_98C.x;
-    y = a1->field_98C.y;
-    a1->field_980 = a1->field_970;
-    z = a1->field_98C.z;
-    v5 = a1->field_974;
-    a1->field_9A4.x = x;
-    a1->field_984 = v5;
-    a1->field_9A4.y = y;
-    a1->field_9A4.z = z;
-    a1->field_988 = a1->l_pl_378;
-    v6 = pPL;
-    a1->flags_408 &= ~4u;
-    flags_408 = a1->flags_408;
-    a1->charaPtr_9B0 = v6;
-    if ( (flags_408 & 2) != 0 && ((flags_408 & 1) == 0 || a1->l_sub_37C < (double)a1->l_pl_378) )
+    x = pMy->field_98C.x;
+    y = pMy->field_98C.y;
+    pMy->field_980 = pMy->field_970;
+    z = pMy->field_98C.z;
+    v5 = pMy->field_974;
+    pMy->field_9A4.x = x;
+    pMy->field_984 = v5;
+    pMy->field_9A4.y = y;
+    pMy->field_9A4.z = z;
+    pMy->field_988 = pMy->l_pl_378;
+    player = pPL;
+    pMy->flags_408 &= ~4u;
+    flags = pMy->flags_408;
+    pMy->charaPtr_9B0 = player;
+    if ( (flags & 2) != 0 && ((flags & 1) == 0 || pMy->l_sub_37C < (double)pMy->l_pl_378) )
     {
-      v8 = a1->field_998.x;
-      v9 = a1->field_998.y;
-      a1->field_980 = a1->field_978;
-      v10 = a1->field_97C;
-      a1->field_9A4.x = v8;
-      v11 = a1->field_998.z;
-      a1->field_984 = v10;
-      a1->field_9A4.y = v9;
-      a1->field_9A4.z = v11;
-      a1->field_988 = a1->l_sub_37C;
-      a1->charaPtr_9B0 = pSUB;
-      a1->flags_408 = flags_408 | 4;
+      v8 = pMy->field_998.x;
+      v9 = pMy->field_998.y;
+      pMy->field_980 = pMy->field_978;
+      v10 = pMy->field_97C;
+      pMy->field_9A4.x = v8;
+      v11 = pMy->field_998.z;
+      pMy->field_984 = v10;
+      pMy->field_9A4.y = v9;
+      pMy->field_9A4.z = v11;
+      pMy->field_988 = pMy->l_sub_37C;
+      pMy->charaPtr_9B0 = pSUB;
+      pMy->flags_408 = flags | 4;
     }
   }
 }
@@ -479,52 +475,53 @@ void __usercall em38RouteCk(cEm38 *a1@<esi>)
 // FO: 0x00136FF0 | RVA: 0x00137BF0 | VA: 0x00537BF0 | address: VERIFIED
 // 1.1.0 FO: 0x001370B0 | RVA: 0x00137CB0 | VA: 0x00537CB0 | code: same
 // called by: cEm38::move
+// call: void __usercall em38EyeMove(cEm38 *a1@<esi>)
 //======================================================================
-void __usercall em38EyeMove(cEm38 *a1@<esi>)
+void em38EyeMove(cEm38 *em38)
 {
-  cParts *PartsPtr; // eax
-  cParts *v2; // ebx
-  float z; // [esp+10h] [ebp-30h]
-  float v4; // [esp+10h] [ebp-30h]
-  float v5; // [esp+10h] [ebp-30h]
-  float v6; // [esp+10h] [ebp-30h]
-  float v7; // [esp+10h] [ebp-30h]
-  float x; // [esp+14h] [ebp-2Ch]
-  float v9; // [esp+14h] [ebp-2Ch]
-  float v10; // [esp+14h] [ebp-2Ch]
-  Vec a1a; // [esp+18h] [ebp-28h] BYREF
-  Vec a; // [esp+24h] [ebp-1Ch] BYREF
-  Vec a_b; // [esp+30h] [ebp-10h] BYREF
+  cParts *PartsPtr;
+  cParts *part;
+  float z;
+  float atan2fRet;
+  float src2;
+  float sqrtfRet;
+  float atan2fRet2;
+  float x;
+  float mukuRet;
+  float v10;
+  Vec a1a;
+  Vec a;
+  Vec a_b;
 
-  if ( !a1->type_101 )
+  if ( !em38->type_101 )
   {
-    PartsPtr = cModel::getPartsPtr(a1, 0x1F);
+    PartsPtr = cModel::getPartsPtr(em38, 0x1F);
     a_b.x = 0.0;
     a_b.y = 0.0;
     a_b.z = 1.0;
     PSMTXMultVecSR(PartsPtr->mat_C, &a_b, &a_b);
     x = a_b.x;
     z = a_b.z;
-    v2 = cModel::getPartsPtr(a1, 0x3A);
-    a1a = v2->world_70;
+    part = cModel::getPartsPtr(em38, 0x3A);
+    a1a = part->world_70;
     a = cModel::getPartsPtr(pPL, 4)->world_70;
-    v4 = atan2f(z, x);
-    v9 = Muku(&a1a, &a, v4, 1.0471976);
-    a1->field_A10 = a1->field_A10 * 0.5 + 0.5 * v9;
-    PSVECSubtract(&a, &v2->world_70, &a_b);
-    v5 = a_b.z * a_b.z + a_b.x * a_b.x;
-    v6 = SQRTF(v5);
-    v7 = atan2f(v6, a_b.y);
-    v10 = -v7;
+    atan2fRet = atan2f(z, x);
+    mukuRet = Muku(&a1a, &a, atan2fRet, 1.0471976);
+    em38->field_A10 = em38->field_A10 * 0.5 + 0.5 * mukuRet;
+    PSVECSubtract(&a, &part->world_70, &a_b);
+    src2 = a_b.z * a_b.z + a_b.x * a_b.x;
+    sqrtfRet = SQRTF(src2);
+    atan2fRet2 = atan2f(sqrtfRet, a_b.y);
+    v10 = -atan2fRet2;
     if ( v10 > 0.7853981852531433 )
       v10 = 0.78539819;
     if ( v10 < -0.7853981852531433 )
       v10 = -0.78539819;
-    a1->field_A0C = a1->field_A0C * 0.5 + 0.5 * v10;
-    v2->flags_1C0 |= 0x40000000u;
-    v2->unionStart_128.x = a1->field_A0C;
-    v2->unionStart_128.y = a1->field_A10;
-    v2->unionStart_128.z = 0.0;
+    em38->field_A0C = em38->field_A0C * 0.5 + 0.5 * v10;
+    part->flags_1C0 |= 0x40000000u;
+    part->unionStart_128.x = em38->field_A0C;
+    part->unionStart_128.y = em38->field_A10;
+    part->unionStart_128.z = 0.0;
   }
 }
 
@@ -533,32 +530,33 @@ void __usercall em38EyeMove(cEm38 *a1@<esi>)
 // FO: 0x00137210 | RVA: 0x00137E10 | VA: 0x00537E10 | address: VERIFIED
 // 1.1.0 FO: 0x001372D0 | RVA: 0x00137ED0 | VA: 0x00537ED0 | code: same
 // called by: em38_R1_Die_Upper, em38_R1_Dm_Upper, em38_R1_U_Critical, em38_R1_U_Wait
+// call: void __usercall em38UpperOnBody(cEm38 *a1@<esi>)
 //======================================================================
-void __usercall em38UpperOnBody(cEm38 *a1@<esi>)
+void em38UpperOnBody(cEm38 *em38)
 {
-  cEm38 *v1; // ecx
-  cParts *PartsPtr; // eax
-  cParts *v3; // [esp+0h] [ebp-4h]
+  cEm38 *siblingPtr;
+  cParts *PartsPtr;
+  cParts *part;
 
-  a1->Motion_1D8.Mot_flag_44 &= ~0x40000000u;
-  if ( a1->type_101 == 3 )
+  em38->Motion_1D8.Mot_flag_44 &= ~0x40000000u;
+  if ( em38->type_101 == 3 )
   {
-    v1 = a1->siblingPtr_9B4[0];
-    if ( v1 )
+    siblingPtr = em38->siblingPtr_9B4[0];
+    if ( siblingPtr )
     {
-      PartsPtr = cModel::getPartsPtr(v1, 4);
-      a1->pos_94.x = 0.0;
-      v3 = PartsPtr;
-      a1->pos_94.y = -128.0;
-      a1->pos_94.z = 1450.0;
-      a1->ang_A0.x = 0.0;
-      a1->ang_A0.y = 0.0;
-      a1->ang_A0.z = 0.0;
-      RotMatrix(a1->mat_C, &a1->ang_A0);
-      TransMatrix(a1->mat_C, &a1->pos_94);
-      ScaleMatrix(a1->mat_C, &a1->scale_AC);
-      PSMTXConcat(v3->mat_C, a1->mat_C, a1->mat_C);
-      a1->Motion_1D8.Mot_flag_44 |= 0x40000000u;
+      PartsPtr = cModel::getPartsPtr(siblingPtr, 4);
+      em38->pos_94.x = 0.0;
+      part = PartsPtr;
+      em38->pos_94.y = -128.0;
+      em38->pos_94.z = 1450.0;
+      em38->ang_A0.x = 0.0;
+      em38->ang_A0.y = 0.0;
+      em38->ang_A0.z = 0.0;
+      RotMatrix(em38->mat_C, &em38->ang_A0);
+      TransMatrix(em38->mat_C, &em38->pos_94);
+      ScaleMatrix(em38->mat_C, &em38->scale_AC);
+      PSMTXConcat(part->mat_C, em38->mat_C, em38->mat_C);
+      em38->Motion_1D8.Mot_flag_44 |= 0x40000000u;
     }
   }
 }
@@ -568,145 +566,146 @@ void __usercall em38UpperOnBody(cEm38 *a1@<esi>)
 // FO: 0x001372F0 | RVA: 0x00137EF0 | VA: 0x00537EF0 | address: VERIFIED
 // 1.1.0 FO: 0x001373B0 | RVA: 0x00137FB0 | VA: 0x00537FB0 | code: same
 // called by: cEm38::move
+// call: void __usercall em38ShellControl(cEm38 *a1@<esi>)
 //======================================================================
-void __usercall em38ShellControl(cEm38 *a1@<esi>)
+void em38ShellControl(cEm38 *em38)
 {
-  if ( !a1->type_101 )
+  if ( !em38->type_101 )
   {
-    switch ( a1->field_A40 )
+    switch ( em38->field_A40 )
     {
-      case 0u:
-        a1->MotInfo_B40.Seq_speed_C0 = 1.0;
+      case 0:
+        em38->MotInfo_B40.Seq_speed_C0 = 1.0;
         MotionSetCore(
-          a1,
-          &a1->MotInfo_B40,
-          (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x41)),
+          em38,
+          &em38->MotInfo_B40,
+          (uint16_t *)((char *)em38->pFile_380 + *((uint32_t *)em38->pFile_380 + 0x41)),
           0,
           0,
           (MOTION_FLAGS_mb)4u,
           0.0,
           0);
-        ++a1->field_A40;
+        ++em38->field_A40;
         goto LABEL_4;
-      case 1u:
+      case 1:
 LABEL_4:
-        a1->flags_408 |= 0x200u;
-        MotionMoveCore(a1, &a1->MotInfo_B40, 0);
-        MotionSequenceCtrl(&a1->MotInfo_B40);
+        em38->flags_408 |= 0x200u;
+        MotionMoveCore(em38, &em38->MotInfo_B40, 0);
+        MotionSequenceCtrl(&em38->MotInfo_B40);
         goto LABEL_5;
-      case 2u:
-        a1->MotInfo_B40.Seq_speed_C0 = 1.0;
+      case 2:
+        em38->MotInfo_B40.Seq_speed_C0 = 1.0;
         MotionSetCore(
-          a1,
-          &a1->MotInfo_B40,
-          (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x42)),
+          em38,
+          &em38->MotInfo_B40,
+          (uint16_t *)((char *)em38->pFile_380 + *((uint32_t *)em38->pFile_380 + 0x42)),
           0,
           0,
           (MOTION_FLAGS_mb)0,
           0.0,
           0);
-        ++a1->field_A40;
-        SndCall(8u, 0x12u, &a1->pos_94, a1->id_100, 0, a1);
-        EstSet_0(a1, 0xFFFFFFFF, 0, 0, 0x2Eu, 5u, ESP_CORE_FLAG_NONE, 0, a1, 0);
+        ++em38->field_A40;
+        SndCall(8u, 0x12u, &em38->pos_94, em38->id_100, 0, em38);
+        EstSet_0(em38, 0xFFFFFFFF, 0, 0, 0x2Eu, 5u, ESP_CORE_FLAG_NONE, 0, em38, 0);
         goto LABEL_8;
-      case 3u:
+      case 3:
 LABEL_8:
-        MotionMoveCore(a1, &a1->MotInfo_B40, 0);
-        if ( MotionSequenceCtrl(&a1->MotInfo_B40) )
+        MotionMoveCore(em38, &em38->MotInfo_B40, 0);
+        if ( MotionSequenceCtrl(&em38->MotInfo_B40) )
           goto LABEL_9;
         return;
-      case 4u:
-        a1->MotInfo_B40.Seq_speed_C0 = 1.0;
+      case 4:
+        em38->MotInfo_B40.Seq_speed_C0 = 1.0;
         MotionSetCore(
-          a1,
-          &a1->MotInfo_B40,
-          (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x40)),
+          em38,
+          &em38->MotInfo_B40,
+          (uint16_t *)((char *)em38->pFile_380 + *((uint32_t *)em38->pFile_380 + 0x40)),
           0,
           0,
           (MOTION_FLAGS_mb)4u,
           0.0,
           0);
-        ++a1->field_A40;
+        ++em38->field_A40;
         goto LABEL_11;
-      case 5u:
+      case 5:
 LABEL_11:
-        MotionMoveCore(a1, &a1->MotInfo_B40, 0);
-        MotionSequenceCtrl(&a1->MotInfo_B40);
-        if ( a1->hp_324 > 0 )
+        MotionMoveCore(em38, &em38->MotInfo_B40, 0);
+        MotionSequenceCtrl(&em38->MotInfo_B40);
+        if ( em38->hp_324 > 0 )
         {
-          if ( FixedFrame::operator bool(&a1->deltaTimeRelated_A38) )
-            a1->deltaTimeRelated_A38 = a1->deltaTimeRelated_A38 - pG->deltaTime_70;
+          if ( FixedFrame::operator bool(&em38->deltaTimeRelated_A38) )
+            em38->deltaTimeRelated_A38 = em38->deltaTimeRelated_A38 - pG->deltaTime_70;
           else
 LABEL_9:
-            ++a1->field_A40;
+            ++em38->field_A40;
         }
         return;
-      case 6u:
-        a1->MotInfo_B40.Seq_speed_C0 = 1.0;
+      case 6:
+        em38->MotInfo_B40.Seq_speed_C0 = 1.0;
         MotionSetCore(
-          a1,
-          &a1->MotInfo_B40,
-          (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x43)),
+          em38,
+          &em38->MotInfo_B40,
+          (uint16_t *)((char *)em38->pFile_380 + *((uint32_t *)em38->pFile_380 + 0x43)),
           0,
           0,
           (MOTION_FLAGS_mb)0,
           0.0,
           0);
-        SndCall(8u, 0x13u, &a1->pos_94, a1->id_100, 0, a1);
-        ++a1->field_A40;
+        SndCall(8u, 0x13u, &em38->pos_94, em38->id_100, 0, em38);
+        ++em38->field_A40;
         goto LABEL_15;
-      case 7u:
+      case 7:
 LABEL_15:
-        MotionMoveCore(a1, &a1->MotInfo_B40, 0);
-        if ( MotionSequenceCtrl(&a1->MotInfo_B40) )
+        MotionMoveCore(em38, &em38->MotInfo_B40, 0);
+        if ( MotionSequenceCtrl(&em38->MotInfo_B40) )
         {
-          a1->field_A40 = 0;
+          em38->field_A40 = 0;
         }
         else
         {
 LABEL_5:
-          if ( a1->hp_324 <= 0 )
-            a1->field_A40 = 2;
+          if ( em38->hp_324 <= 0 )
+            em38->field_A40 = 2;
         }
         return;
-      case 8u:
-        a1->MotInfo_B40.Seq_speed_C0 = 1.0;
+      case 8:
+        em38->MotInfo_B40.Seq_speed_C0 = 1.0;
         MotionSetCore(
-          a1,
-          &a1->MotInfo_B40,
-          (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x44)),
+          em38,
+          &em38->MotInfo_B40,
+          (uint16_t *)((char *)em38->pFile_380 + *((uint32_t *)em38->pFile_380 + 0x44)),
           0,
           0,
           (MOTION_FLAGS_mb)0,
           0.0,
           0);
-        ++a1->field_A40;
+        ++em38->field_A40;
         goto LABEL_18;
-      case 9u:
+      case 9:
 LABEL_18:
-        MotionMoveCore(a1, &a1->MotInfo_B40, 0);
-        MotionSequenceCtrl(&a1->MotInfo_B40);
+        MotionMoveCore(em38, &em38->MotInfo_B40, 0);
+        MotionSequenceCtrl(&em38->MotInfo_B40);
         return;
-      case 0xAu:
-        a1->MotInfo_B40.Seq_speed_C0 = 1.0;
+      case 0xA:
+        em38->MotInfo_B40.Seq_speed_C0 = 1.0;
         MotionSetCore(
-          a1,
-          &a1->MotInfo_B40,
-          (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x42)),
+          em38,
+          &em38->MotInfo_B40,
+          (uint16_t *)((char *)em38->pFile_380 + *((uint32_t *)em38->pFile_380 + 0x42)),
           0,
           0,
           (MOTION_FLAGS_mb)0,
           0.0,
           0);
-        ++a1->field_A40;
-        SndCall(8u, 0x12u, &a1->pos_94, a1->id_100, 0, a1);
-        EstSet_0(a1, 0xFFFFFFFF, 0, 0, 0x2Eu, 0x24u, ESP_CORE_FLAG_NONE, 0, a1, 0);
+        ++em38->field_A40;
+        SndCall(8u, 0x12u, &em38->pos_94, em38->id_100, 0, em38);
+        EstSet_0(em38, 0xFFFFFFFF, 0, 0, 0x2Eu, 0x24u, ESP_CORE_FLAG_NONE, 0, em38, 0);
         goto LABEL_20;
-      case 0xBu:
+      case 0xB:
 LABEL_20:
-        MotionMoveCore(a1, &a1->MotInfo_B40, 0);
-        if ( MotionSequenceCtrl(&a1->MotInfo_B40) )
-          a1->field_A40 = 4;
+        MotionMoveCore(em38, &em38->MotInfo_B40, 0);
+        if ( MotionSequenceCtrl(&em38->MotInfo_B40) )
+          em38->field_A40 = 4;
         break;
       default:
         return;
@@ -719,38 +718,39 @@ LABEL_20:
 // FO: 0x00137710 | RVA: 0x00138310 | VA: 0x00538310 | address: VERIFIED
 // 1.1.0 FO: 0x001377D0 | RVA: 0x001383D0 | VA: 0x005383D0 | code: same
 // called by: em38_R1_Atk, em38_R1_Dm_Down, em38_R1_HeadUp, em38_R1_T_Atk, em38_R1_Wait
+// call: void __usercall em38BlendMotSet( uint16_t *a1@<edx>, cEm38 *a2@<esi>, uint16_t *a3, uint16_t *a4, uint16_t *a5, uint16_t *a6, uint16_t *a7, MOTION_FLAGS_mb a8)
 //======================================================================
-void __usercall em38BlendMotSet(
-        unsigned __int16 *a1@<edx>,
-        cEm38 *a2@<esi>,
-        unsigned __int16 *a3,
-        unsigned __int16 *a4,
-        unsigned __int16 *a5,
-        unsigned __int16 *a6,
-        unsigned __int16 *a7,
-        MOTION_FLAGS_mb a8)
+void em38BlendMotSet(
+        uint16_t *pSeq,
+        cEm38 *pEm,
+        uint16_t *pMot,
+        uint16_t *pMot2,
+        uint16_t *a5,
+        uint16_t *pSeq2,
+        uint16_t *a7,
+        MOTION_FLAGS_mb attr)
 {
-  double v8; // st7
-  float v11; // [esp+14h] [ebp-8h]
+  double v8;
+  float v11;
 
-  v8 = a2->field_A48;
+  v8 = pEm->field_A48;
   if ( v8 < 0.0 )
     v8 = -v8;
-  MotionSetCore(a2, &a2->Motion_1D8, a3, a1, (int)a2->deltaTimeRelated_A4C, a8, a2->field_A50, 0);
-  if ( a2->field_A48 <= 0.0 )
+  MotionSetCore(pEm, &pEm->Motion_1D8, pMot, pSeq, (int)pEm->deltaTimeRelated_A4C, attr, pEm->field_A50, 0);
+  if ( pEm->field_A48 <= 0.0 )
   {
-    a4 = a5;
-    a6 = a7;
+    pMot2 = a5;
+    pSeq2 = a7;
   }
-  MotionSetCore(a2, &a2->MotInfo_A70, a4, a6, (int)a2->deltaTimeRelated_A4C, a8, a2->field_A50, 0);
-  a2->pMotionB_2A8 = &a2->MotInfo_A70;
+  MotionSetCore(pEm, &pEm->MotInfo_A70, pMot2, pSeq2, (int)pEm->deltaTimeRelated_A4C, attr, pEm->field_A50, 0);
+  pEm->pMotionB_2A8 = &pEm->MotInfo_A70;
   v11 = v8;
-  a2->MotInfo_A70.Brate_C8 = v11 * 0.00390625;
-  if ( a2->deltaTimeRelated_A4C > 0.0 )
-    a2->deltaTimeRelated_A4C = a2->deltaTimeRelated_A4C - pG->deltaTime_70;
-  a2->field_A50 = pG->deltaTime_70 + a2->field_A50;
-  if ( (double)a2->Motion_1D8.Seq_frame_num_BC <= a2->field_A50 )
-    a2->field_A50 = 0.0;
+  pEm->MotInfo_A70.Brate_C8 = v11 * 0.00390625;
+  if ( pEm->deltaTimeRelated_A4C > 0.0 )
+    pEm->deltaTimeRelated_A4C = pEm->deltaTimeRelated_A4C - pG->deltaTime_70;
+  pEm->field_A50 = pG->deltaTime_70 + pEm->field_A50;
+  if ( (double)pEm->Motion_1D8.Seq_frame_num_BC <= pEm->field_A50 )
+    pEm->field_A50 = 0.0;
 }
 
 //======================================================================
@@ -758,75 +758,76 @@ void __usercall em38BlendMotSet(
 // FO: 0x001378B0 | RVA: 0x001384B0 | VA: 0x005384B0 | address: VERIFIED
 // 1.1.0 FO: 0x00137970 | RVA: 0x00138570 | VA: 0x00538570 | code: same
 // called by: em38DmCk
+// call: void __usercall em38BloodSet(cEm38 *a1@<esi>)
 //======================================================================
-void __usercall em38BloodSet(cEm38 *a1@<esi>)
+void em38BloodSet(cEm38 *em38)
 {
-  YARARE_INFO *m_pDamageYarare_18; // ebx
-  cParts *PartsPtr; // edi
-  uint8_t type_101; // al
-  Vec *p_world_70; // edi
-  cEm38 *v5; // [esp-8h] [ebp-14h]
-  bool v6; // [esp+Bh] [ebp-1h]
+  YARARE_INFO *pDamageYarare;
+  cParts *PartsPtr;
+  uint8_t type2;
+  Vec *p_world;
+  cEm38 *Core_pEm;
+  bool flag;
 
-  m_pDamageYarare_18 = a1->m_DmgInfo_328.m_pDamageYarare_18;
-  v6 = m_pDamageYarare_18->len_28 < 36000000.0;
-  PartsPtr = cModel::getPartsPtr(a1, m_pDamageYarare_18->parts_no_26 - 1);
-  type_101 = a1->type_101;
-  if ( type_101 )
+  pDamageYarare = em38->m_DmgInfo_328.m_pDamageYarare_18;
+  flag = pDamageYarare->len_28 < 36000000.0;
+  PartsPtr = cModel::getPartsPtr(em38, pDamageYarare->parts_no_26 - 1);
+  type2 = em38->type_101;
+  if ( type2 )
   {
-    if ( type_101 == 4 && m_pDamageYarare_18->parts_no_26 == 3 )
+    if ( type2 == 4 && pDamageYarare->parts_no_26 == 3 )
     {
-      SndCall(8u, 0x1Au, &PartsPtr->world_70, a1->id_100, 0, a1);
-      EmDmBloodSet2(a1, 0x2Eu, 3u, 0, ESP_CORE_FLAG_NONE, 0);
+      SndCall(8u, 0x1Au, &PartsPtr->world_70, em38->id_100, 0, em38);
+      EmDmBloodSet2(em38, 0x2Eu, 3u, 0, ESP_CORE_FLAG_NONE, 0);
     }
     else
     {
-      if ( type_101 == 1 || type_101 == 2 || type_101 == 4 )
-        SndCall(8u, 5u, &PartsPtr->world_70, a1->id_100, 0, a1);
-      if ( a1->type_101 == 3 )
-        SndCall(8u, 0x1Bu, &PartsPtr->world_70, a1->id_100, 0, a1);
-      switch ( a1->m_DmgInfo_328.m_Wep_6 )
+      if ( type2 == 1 || type2 == 2 || type2 == 4 )
+        SndCall(8u, 5u, &PartsPtr->world_70, em38->id_100, 0, em38);
+      if ( em38->type_101 == 3 )
+        SndCall(8u, 0x1Bu, &PartsPtr->world_70, em38->id_100, 0, em38);
+      switch ( em38->m_DmgInfo_328.m_Wep_6 )
       {
-        case 1u:
-        case 2u:
-        case 3u:
-        case 4u:
-        case 0xEu:
-        case 0x10u:
-        case 0x11u:
-        case 0x26u:
-        case 0x2Bu:
+        case 1:
+        case 2:
+        case 3:
+        case 4:
+        case 0xE:
+        case 0x10:
+        case 0x11:
+        case 0x26:
+        case 0x2B:
           goto LABEL_22;
-        case 5u:
-        case 6u:
-        case 9u:
-        case 0xAu:
-        case 0xDu:
-        case 0xFu:
-        case 0x12u:
-        case 0x13u:
-        case 0x15u:
-        case 0x28u:
-        case 0x29u:
-        case 0x2Cu:
-        case 0x2Du:
+        case 5:
+        case 6:
+        case 9:
+        case 0xA:
+        case 0xD:
+        case 0xF:
+        case 0x12:
+        case 0x13:
+        case 0x15:
+        case 0x28:
+        case 0x29:
+        case 0x2C:
+        case 0x2D:
           goto LABEL_25;
-        case 7u:
-        case 8u:
-        case 0x21u:
-          if ( v6 )
+        case 7:
+        case 8:
+        case 0x21:
+          if ( flag )
 LABEL_25:
-            EmDmBloodSet2(a1, 0x2Eu, 2u, 0, ESP_CORE_FLAG_NONE, 0);
+            EmDmBloodSet2(em38, 0x2Eu, 2u, 0, ESP_CORE_FLAG_NONE, 0);
           else
 LABEL_22:
-            EmDmBloodSet2(a1, 0x2Eu, 0, 0, ESP_CORE_FLAG_NONE, 0);
+            EmDmBloodSet2(em38, 0x2Eu, 0, 0, ESP_CORE_FLAG_NONE, 0);
           break;
-        case 0xBu:
-        case 0xCu:
-        case 0x1Bu:
-        case 0x1Du:
-        case 0x27u:
-          EmDmBloodSet2(a1, 0x2Eu, 1u, 0, ESP_CORE_FLAG_NONE, 0);
+        case 0xB:
+        case 0xC:
+        case 0x1B:
+        case 0x1D:
+        case 0x27:
+          EmDmBloodSet2(em38, 0x2Eu, 1u, 0, ESP_CORE_FLAG_NONE, 0);
           break;
         default:
           return;
@@ -835,54 +836,54 @@ LABEL_22:
   }
   else
   {
-    p_world_70 = &PartsPtr->world_70;
-    if ( m_pDamageYarare_18->parts_no_26 == 0x3B )
+    p_world = &PartsPtr->world_70;
+    if ( pDamageYarare->parts_no_26 == 0x3B )
     {
-      SndCall(8u, 5u, p_world_70, a1->id_100, 0, a1);
-      switch ( a1->m_DmgInfo_328.m_Wep_6 )
+      SndCall(8u, 5u, p_world, em38->id_100, 0, em38);
+      switch ( em38->m_DmgInfo_328.m_Wep_6 )
       {
-        case 1u:
-        case 2u:
-        case 3u:
-        case 4u:
-        case 0xEu:
-        case 0x10u:
-        case 0x11u:
-        case 0x26u:
-        case 0x2Bu:
-          EstSet_0(a1, 0xFFFFFFFF, 0, 0, 0x2Eu, 9u, ESP_CORE_FLAG_NONE, 0, a1, 0);
+        case 1:
+        case 2:
+        case 3:
+        case 4:
+        case 0xE:
+        case 0x10:
+        case 0x11:
+        case 0x26:
+        case 0x2B:
+          EstSet_0(em38, 0xFFFFFFFF, 0, 0, 0x2Eu, 9u, ESP_CORE_FLAG_NONE, 0, em38, 0);
           break;
-        case 5u:
-        case 6u:
-        case 9u:
-        case 0xAu:
-        case 0xDu:
-        case 0xFu:
-        case 0x12u:
-        case 0x13u:
-        case 0x15u:
-        case 0x28u:
-        case 0x29u:
-        case 0x2Cu:
-        case 0x2Du:
-          v5 = a1;
+        case 5:
+        case 6:
+        case 9:
+        case 0xA:
+        case 0xD:
+        case 0xF:
+        case 0x12:
+        case 0x13:
+        case 0x15:
+        case 0x28:
+        case 0x29:
+        case 0x2C:
+        case 0x2D:
+          Core_pEm = em38;
           goto LABEL_9;
-        case 7u:
-        case 8u:
-        case 0x21u:
-          v5 = a1;
-          if ( v6 )
+        case 7:
+        case 8:
+        case 0x21:
+          Core_pEm = em38;
+          if ( flag )
 LABEL_9:
-            EstSet_0(a1, 0xFFFFFFFF, 0, 0, 0x2Eu, 0xBu, ESP_CORE_FLAG_NONE, 0, v5, 0);
+            EstSet_0(em38, 0xFFFFFFFF, 0, 0, 0x2Eu, 0xBu, ESP_CORE_FLAG_NONE, 0, Core_pEm, 0);
           else
-            EstSet_0(a1, 0xFFFFFFFF, 0, 0, 0x2Eu, 9u, ESP_CORE_FLAG_NONE, 0, a1, 0);
+            EstSet_0(em38, 0xFFFFFFFF, 0, 0, 0x2Eu, 9u, ESP_CORE_FLAG_NONE, 0, em38, 0);
           break;
-        case 0xBu:
-        case 0xCu:
-        case 0x1Bu:
-        case 0x1Du:
-        case 0x27u:
-          EstSet_0(a1, 0xFFFFFFFF, 0, 0, 0x2Eu, 0xAu, ESP_CORE_FLAG_NONE, 0, a1, 0);
+        case 0xB:
+        case 0xC:
+        case 0x1B:
+        case 0x1D:
+        case 0x27:
+          EstSet_0(em38, 0xFFFFFFFF, 0, 0, 0x2Eu, 0xAu, ESP_CORE_FLAG_NONE, 0, em38, 0);
           break;
         default:
           return;
@@ -890,8 +891,8 @@ LABEL_9:
     }
     else
     {
-      SndCall(8u, 0x1Au, p_world_70, a1->id_100, 0, a1);
-      EmDmBloodSet2(a1, 0x2Eu, 3u, 0, ESP_CORE_FLAG_NONE, 0);
+      SndCall(8u, 0x1Au, p_world, em38->id_100, 0, em38);
+      EmDmBloodSet2(em38, 0x2Eu, 3u, 0, ESP_CORE_FLAG_NONE, 0);
     }
   }
 }
@@ -901,36 +902,37 @@ LABEL_9:
 // FO: 0x00137BE0 | RVA: 0x001387E0 | VA: 0x005387E0 | address: VERIFIED
 // 1.1.0 FO: 0x00137CA0 | RVA: 0x001388A0 | VA: 0x005388A0 | code: same
 // called by: em38_R0_Init
+// call: void __usercall em38YarareInitBody(cEm38 *a1@<esi>)
 //======================================================================
-void __usercall em38YarareInitBody(cEm38 *a1@<esi>)
+void em38YarareInitBody(cEm38 *pEm)
 {
-  YarareInit(a1, 0.0, 0.0, 0.0, 1000.0, 1000.0, 3, 5u);
-  YarareAdd(a1, a1->yarareInfo_428, 0.0, 0.0, 0.0, 1000.0, 1000.0, 4, 5u);
-  YarareAdd(a1, &a1->yarareInfo_428[1], 0.0, 0.0, 0.0, 1000.0, 500.0, 5, 5u);
-  YarareAdd(a1, &a1->yarareInfo_428[2], 0.0, -800.0, 1000.0, 1100.0, 1000.0, 5, 5u);
-  YarareAdd(a1, &a1->yarareInfo_428[3], 0.0, 0.0, 0.0, 500.0, 1000.0, 0x12, 5u);
-  YarareAdd(a1, &a1->yarareInfo_428[4], 0.0, 0.0, 0.0, 500.0, 1000.0, 0x13, 5u);
-  YarareAdd(a1, &a1->yarareInfo_428[5], 0.0, 0.0, 0.0, 500.0, 1000.0, 0x14, 5u);
-  YarareAdd(a1, &a1->yarareInfo_428[6], 0.0, 0.0, 0.0, 500.0, 1000.0, 0x15, 5u);
-  YarareAdd(a1, &a1->yarareInfo_428[7], 0.0, 0.0, 0.0, 500.0, 1000.0, 0x16, 5u);
-  YarareAdd(a1, &a1->yarareInfo_428[8], 0.0, 0.0, 0.0, 500.0, 1000.0, 0x17, 5u);
-  YarareAdd(a1, &a1->yarareInfo_428[9], 0.0, 0.0, 0.0, 500.0, 1000.0, 0x18, 5u);
-  YarareAdd(a1, &a1->yarareInfo_428[0xA], 0.0, 0.0, 0.0, 500.0, 1000.0, 0x19, 5u);
-  YarareAdd(a1, &a1->yarareInfo_428[0xB], 0.0, -100.0, 0.0, 650.0, 900.0, 0x1A, 5u);
-  YarareAddCube(a1, &a1->yarareInfo_428[0xC], -500.0, -200.0, 0.0, 500.0, 200.0, 500.0, 6, 1u);
-  YarareAddCube(a1, &a1->yarareInfo_428[0xD], -500.0, -200.0, 400.0, 500.0, 200.0, 1200.0, 7, 1u);
-  YarareAddCube(a1, &a1->yarareInfo_428[0xE], -500.0, -100.0, 200.0, 500.0, 200.0, 900.0, 8, 1u);
-  YarareAddCube(a1, &a1->yarareInfo_428[0xF], -500.0, -200.0, 0.0, 700.0, 200.0, 900.0, 9, 1u);
-  YarareAddCube(a1, &a1->yarareInfo_428[0x10], -500.0, -200.0, 200.0, 700.0, 200.0, 1000.0, 0xA, 1u);
-  YarareAddCube(a1, &a1->yarareInfo_428[0x11], -500.0, -100.0, 300.0, 700.0, 200.0, 700.0, 0xB, 1u);
-  YarareAddCube(a1, &a1->yarareInfo_428[0x12], 500.0, -200.0, 0.0, 500.0, 200.0, 700.0, 0xC, 1u);
-  YarareAddCube(a1, &a1->yarareInfo_428[0x13], 500.0, -200.0, 400.0, 500.0, 200.0, 1200.0, 0xD, 1u);
-  YarareAddCube(a1, &a1->yarareInfo_428[0x14], 500.0, -100.0, 200.0, 500.0, 200.0, 900.0, 0xE, 1u);
-  YarareAddCube(a1, &a1->yarareInfo_428[0x15], 500.0, -200.0, 0.0, 700.0, 200.0, 900.0, 0xF, 1u);
-  YarareAddCube(a1, &a1->yarareInfo_428[0x16], 500.0, -200.0, 0.0, 700.0, 200.0, 1000.0, 0x10, 1u);
-  YarareAddCube(a1, &a1->yarareInfo_428[0x17], 500.0, -100.0, 0.0, 700.0, 200.0, 700.0, 0x11, 1u);
-  YarareAdd(a1, &a1->yarareInfo_428[0x18], 0.0, 0.0, 20.0, 320.0, 0.0, 0x3B, 1u);
-  YarareAdd(a1, &a1->yarareInfo_428[0x19], 300.0, -100.0, 600.0, 450.0, 900.0, 0x1B, 5u);
+  YarareInit(pEm, 0.0, 0.0, 0.0, 1000.0, 1000.0, 3, 5u);
+  YarareAdd(pEm, pEm->yarareInfo_428, 0.0, 0.0, 0.0, 1000.0, 1000.0, 4, 5u);
+  YarareAdd(pEm, &pEm->yarareInfo_428[1], 0.0, 0.0, 0.0, 1000.0, 500.0, 5, 5u);
+  YarareAdd(pEm, &pEm->yarareInfo_428[2], 0.0, -800.0, 1000.0, 1100.0, 1000.0, 5, 5u);
+  YarareAdd(pEm, &pEm->yarareInfo_428[3], 0.0, 0.0, 0.0, 500.0, 1000.0, 0x12, 5u);
+  YarareAdd(pEm, &pEm->yarareInfo_428[4], 0.0, 0.0, 0.0, 500.0, 1000.0, 0x13, 5u);
+  YarareAdd(pEm, &pEm->yarareInfo_428[5], 0.0, 0.0, 0.0, 500.0, 1000.0, 0x14, 5u);
+  YarareAdd(pEm, &pEm->yarareInfo_428[6], 0.0, 0.0, 0.0, 500.0, 1000.0, 0x15, 5u);
+  YarareAdd(pEm, &pEm->yarareInfo_428[7], 0.0, 0.0, 0.0, 500.0, 1000.0, 0x16, 5u);
+  YarareAdd(pEm, &pEm->yarareInfo_428[8], 0.0, 0.0, 0.0, 500.0, 1000.0, 0x17, 5u);
+  YarareAdd(pEm, &pEm->yarareInfo_428[9], 0.0, 0.0, 0.0, 500.0, 1000.0, 0x18, 5u);
+  YarareAdd(pEm, &pEm->yarareInfo_428[0xA], 0.0, 0.0, 0.0, 500.0, 1000.0, 0x19, 5u);
+  YarareAdd(pEm, &pEm->yarareInfo_428[0xB], 0.0, -100.0, 0.0, 650.0, 900.0, 0x1A, 5u);
+  YarareAddCube(pEm, &pEm->yarareInfo_428[0xC], -500.0, -200.0, 0.0, 500.0, 200.0, 500.0, 6, 1u);
+  YarareAddCube(pEm, &pEm->yarareInfo_428[0xD], -500.0, -200.0, 400.0, 500.0, 200.0, 1200.0, 7, 1u);
+  YarareAddCube(pEm, &pEm->yarareInfo_428[0xE], -500.0, -100.0, 200.0, 500.0, 200.0, 900.0, 8, 1u);
+  YarareAddCube(pEm, &pEm->yarareInfo_428[0xF], -500.0, -200.0, 0.0, 700.0, 200.0, 900.0, 9, 1u);
+  YarareAddCube(pEm, &pEm->yarareInfo_428[0x10], -500.0, -200.0, 200.0, 700.0, 200.0, 1000.0, 0xA, 1u);
+  YarareAddCube(pEm, &pEm->yarareInfo_428[0x11], -500.0, -100.0, 300.0, 700.0, 200.0, 700.0, 0xB, 1u);
+  YarareAddCube(pEm, &pEm->yarareInfo_428[0x12], 500.0, -200.0, 0.0, 500.0, 200.0, 700.0, 0xC, 1u);
+  YarareAddCube(pEm, &pEm->yarareInfo_428[0x13], 500.0, -200.0, 400.0, 500.0, 200.0, 1200.0, 0xD, 1u);
+  YarareAddCube(pEm, &pEm->yarareInfo_428[0x14], 500.0, -100.0, 200.0, 500.0, 200.0, 900.0, 0xE, 1u);
+  YarareAddCube(pEm, &pEm->yarareInfo_428[0x15], 500.0, -200.0, 0.0, 700.0, 200.0, 900.0, 0xF, 1u);
+  YarareAddCube(pEm, &pEm->yarareInfo_428[0x16], 500.0, -200.0, 0.0, 700.0, 200.0, 1000.0, 0x10, 1u);
+  YarareAddCube(pEm, &pEm->yarareInfo_428[0x17], 500.0, -100.0, 0.0, 700.0, 200.0, 700.0, 0x11, 1u);
+  YarareAdd(pEm, &pEm->yarareInfo_428[0x18], 0.0, 0.0, 20.0, 320.0, 0.0, 0x3B, 1u);
+  YarareAdd(pEm, &pEm->yarareInfo_428[0x19], 300.0, -100.0, 600.0, 450.0, 900.0, 0x1B, 5u);
 }
 
 //======================================================================
@@ -938,26 +940,27 @@ void __usercall em38YarareInitBody(cEm38 *a1@<esi>)
 // FO: 0x00138480 | RVA: 0x00139080 | VA: 0x00539080 | address: VERIFIED
 // 1.1.0 FO: 0x00138540 | RVA: 0x00139140 | VA: 0x00539140 | code: same
 // called by: em38_R0_Init
+// call: void __usercall em38YarareInitTentacle(cEm38 *a1@<esi>)
 //======================================================================
-void __usercall em38YarareInitTentacle(cEm38 *a1@<esi>)
+void em38YarareInitTentacle(cEm38 *pEm)
 {
-  YarareInit(a1, 0.0, 0.0, 0.0, 1000.0, 2000.0, 2, 5u);
-  YarareAdd(a1, a1->yarareInfo_428, 0.0, 0.0, 0.0, 950.0, 1900.0, 3, 5u);
-  YarareAdd(a1, &a1->yarareInfo_428[1], 0.0, 0.0, 0.0, 900.0, 1800.0, 4, 5u);
-  YarareAdd(a1, &a1->yarareInfo_428[2], 0.0, 0.0, 0.0, 860.0, 1700.0, 5, 5u);
-  YarareAdd(a1, &a1->yarareInfo_428[3], 0.0, 0.0, 0.0, 820.0, 1600.0, 6, 5u);
-  YarareAdd(a1, &a1->yarareInfo_428[4], 0.0, 0.0, 0.0, 800.0, 1500.0, 7, 5u);
-  YarareAdd(a1, &a1->yarareInfo_428[5], 0.0, 0.0, 0.0, 760.0, 1400.0, 8, 5u);
-  YarareAdd(a1, &a1->yarareInfo_428[6], 0.0, 0.0, 0.0, 720.0, 1300.0, 9, 5u);
-  YarareAdd(a1, &a1->yarareInfo_428[7], 0.0, 0.0, 0.0, 680.0, 1200.0, 0xA, 5u);
-  YarareAdd(a1, &a1->yarareInfo_428[8], 0.0, 0.0, 0.0, 640.0, 1100.0, 0xB, 5u);
-  YarareAdd(a1, &a1->yarareInfo_428[9], 0.0, 0.0, 0.0, 600.0, 1000.0, 0xC, 5u);
-  YarareAdd(a1, &a1->yarareInfo_428[0xA], 0.0, 0.0, 0.0, 560.0, 900.0, 0xD, 5u);
-  YarareAdd(a1, &a1->yarareInfo_428[0xB], 0.0, 0.0, 0.0, 520.0, 800.0, 0xE, 5u);
-  YarareAdd(a1, &a1->yarareInfo_428[0xC], 0.0, 0.0, 0.0, 480.0, 700.0, 0xF, 5u);
-  YarareAdd(a1, &a1->yarareInfo_428[0xD], 0.0, 0.0, 0.0, 440.0, 600.0, 0x10, 5u);
-  YarareAdd(a1, &a1->yarareInfo_428[0xE], 0.0, 0.0, 0.0, 400.0, 500.0, 0x11, 5u);
-  YarareAdd(a1, &a1->yarareInfo_428[0xF], 0.0, 0.0, 0.0, 380.0, 400.0, 0x12, 5u);
+  YarareInit(pEm, 0.0, 0.0, 0.0, 1000.0, 2000.0, 2, 5u);
+  YarareAdd(pEm, pEm->yarareInfo_428, 0.0, 0.0, 0.0, 950.0, 1900.0, 3, 5u);
+  YarareAdd(pEm, &pEm->yarareInfo_428[1], 0.0, 0.0, 0.0, 900.0, 1800.0, 4, 5u);
+  YarareAdd(pEm, &pEm->yarareInfo_428[2], 0.0, 0.0, 0.0, 860.0, 1700.0, 5, 5u);
+  YarareAdd(pEm, &pEm->yarareInfo_428[3], 0.0, 0.0, 0.0, 820.0, 1600.0, 6, 5u);
+  YarareAdd(pEm, &pEm->yarareInfo_428[4], 0.0, 0.0, 0.0, 800.0, 1500.0, 7, 5u);
+  YarareAdd(pEm, &pEm->yarareInfo_428[5], 0.0, 0.0, 0.0, 760.0, 1400.0, 8, 5u);
+  YarareAdd(pEm, &pEm->yarareInfo_428[6], 0.0, 0.0, 0.0, 720.0, 1300.0, 9, 5u);
+  YarareAdd(pEm, &pEm->yarareInfo_428[7], 0.0, 0.0, 0.0, 680.0, 1200.0, 0xA, 5u);
+  YarareAdd(pEm, &pEm->yarareInfo_428[8], 0.0, 0.0, 0.0, 640.0, 1100.0, 0xB, 5u);
+  YarareAdd(pEm, &pEm->yarareInfo_428[9], 0.0, 0.0, 0.0, 600.0, 1000.0, 0xC, 5u);
+  YarareAdd(pEm, &pEm->yarareInfo_428[0xA], 0.0, 0.0, 0.0, 560.0, 900.0, 0xD, 5u);
+  YarareAdd(pEm, &pEm->yarareInfo_428[0xB], 0.0, 0.0, 0.0, 520.0, 800.0, 0xE, 5u);
+  YarareAdd(pEm, &pEm->yarareInfo_428[0xC], 0.0, 0.0, 0.0, 480.0, 700.0, 0xF, 5u);
+  YarareAdd(pEm, &pEm->yarareInfo_428[0xD], 0.0, 0.0, 0.0, 440.0, 600.0, 0x10, 5u);
+  YarareAdd(pEm, &pEm->yarareInfo_428[0xE], 0.0, 0.0, 0.0, 400.0, 500.0, 0x11, 5u);
+  YarareAdd(pEm, &pEm->yarareInfo_428[0xF], 0.0, 0.0, 0.0, 380.0, 400.0, 0x12, 5u);
 }
 
 //======================================================================
@@ -965,18 +968,19 @@ void __usercall em38YarareInitTentacle(cEm38 *a1@<esi>)
 // FO: 0x00138920 | RVA: 0x00139520 | VA: 0x00539520 | address: VERIFIED
 // 1.1.0 FO: 0x001389E0 | RVA: 0x001395E0 | VA: 0x005395E0 | code: same
 // called by: em38_R0_Init
+// call: void __usercall em38YarareInitUpper(cEm38 *a1@<esi>)
 //======================================================================
-void __usercall em38YarareInitUpper(cEm38 *a1@<esi>)
+void em38YarareInitUpper(cEm38 *pEm)
 {
-  YarareInit(a1, 0.0, 0.0, 0.0, 400.0, 200.0, 2, 1u);
-  YarareAdd(a1, a1->yarareInfo_428, 0.0, 0.0, 0.0, 400.0, 100.0, 3, 1u);
-  YarareAdd(a1, &a1->yarareInfo_428[1], 0.0, 0.0, 0.0, 300.0, 200.0, 6, 1u);
-  YarareAdd(a1, &a1->yarareInfo_428[2], 0.0, -300.0, 0.0, 150.0, 300.0, 0xB, 1u);
-  YarareAdd(a1, &a1->yarareInfo_428[3], 0.0, -300.0, 0.0, 150.0, 300.0, 0xC, 1u);
-  YarareAdd(a1, &a1->yarareInfo_428[4], 0.0, -300.0, 0.0, 150.0, 300.0, 0xD, 1u);
-  YarareAdd(a1, &a1->yarareInfo_428[5], 0.0, 0.0, 0.0, 200.0, 400.0, 0x11, 3u);
-  YarareAdd(a1, &a1->yarareInfo_428[6], 0.0, 0.0, 0.0, 120.0, 400.0, 0x12, 3u);
-  YarareAdd(a1, &a1->yarareInfo_428[7], 0.0, 0.0, 0.0, 150.0, 50.0, 0x14, 3u);
+  YarareInit(pEm, 0.0, 0.0, 0.0, 400.0, 200.0, 2, 1u);
+  YarareAdd(pEm, pEm->yarareInfo_428, 0.0, 0.0, 0.0, 400.0, 100.0, 3, 1u);
+  YarareAdd(pEm, &pEm->yarareInfo_428[1], 0.0, 0.0, 0.0, 300.0, 200.0, 6, 1u);
+  YarareAdd(pEm, &pEm->yarareInfo_428[2], 0.0, -300.0, 0.0, 150.0, 300.0, 0xB, 1u);
+  YarareAdd(pEm, &pEm->yarareInfo_428[3], 0.0, -300.0, 0.0, 150.0, 300.0, 0xC, 1u);
+  YarareAdd(pEm, &pEm->yarareInfo_428[4], 0.0, -300.0, 0.0, 150.0, 300.0, 0xD, 1u);
+  YarareAdd(pEm, &pEm->yarareInfo_428[5], 0.0, 0.0, 0.0, 200.0, 400.0, 0x11, 3u);
+  YarareAdd(pEm, &pEm->yarareInfo_428[6], 0.0, 0.0, 0.0, 120.0, 400.0, 0x12, 3u);
+  YarareAdd(pEm, &pEm->yarareInfo_428[7], 0.0, 0.0, 0.0, 150.0, 50.0, 0x14, 3u);
 }
 
 //======================================================================
@@ -984,12 +988,13 @@ void __usercall em38YarareInitUpper(cEm38 *a1@<esi>)
 // FO: 0x00138BB0 | RVA: 0x001397B0 | VA: 0x005397B0 | address: VERIFIED
 // 1.1.0 FO: 0x00138C70 | RVA: 0x00139870 | VA: 0x00539870 | code: same
 // called by: em38_R0_Init
+// call: void __usercall em38YarareInitLower(cEm38 *a1@<esi>)
 //======================================================================
-void __usercall em38YarareInitLower(cEm38 *a1@<esi>)
+void em38YarareInitLower(cEm38 *pEm)
 {
-  YarareInitCube(a1, 0.0, -2000.0, 0.0, 2000.0, 4000.0, 1500.0, 3, 1u);
-  YarareAdd(a1, a1->yarareInfo_428, 0.0, 500.0, 0.0, 2800.0, 0.0, 0x10, 1u);
-  YarareAdd(a1, &a1->yarareInfo_428[1], 0.0, 500.0, 0.0, 2800.0, 0.0, 0x12, 1u);
+  YarareInitCube(pEm, 0.0, -2000.0, 0.0, 2000.0, 4000.0, 1500.0, 3, 1u);
+  YarareAdd(pEm, pEm->yarareInfo_428, 0.0, 500.0, 0.0, 2800.0, 0.0, 0x10, 1u);
+  YarareAdd(pEm, &pEm->yarareInfo_428[1], 0.0, 500.0, 0.0, 2800.0, 0.0, 0x12, 1u);
 }
 
 //======================================================================
@@ -997,17 +1002,18 @@ void __usercall em38YarareInitLower(cEm38 *a1@<esi>)
 // FO: 0x00138C90 | RVA: 0x00139890 | VA: 0x00539890 | address: VERIFIED
 // 1.1.0 FO: 0x00138D50 | RVA: 0x00139950 | VA: 0x00539950 | code: same
 // called by: em38DmCk
+// call: int __usercall em38SetDmVal@<eax>(cEm38 *a1@<esi>)
 //======================================================================
-int __usercall em38SetDmVal@<eax>(cEm38 *a1@<esi>)
+int em38SetDmVal(cEm38 *pEm)
 {
-  uint8_t m_Wep_6; // cl
-  int result; // eax
+  uint8_t Wep;
+  int result;
 
-  m_Wep_6 = a1->m_DmgInfo_328.m_Wep_6;
+  Wep = pEm->m_DmgInfo_328.m_Wep_6;
   result = 0x14;
-  if ( m_Wep_6 < 0x31u )
-    result = GetWepDmVal(a1, m_Wep_6, a1->m_DmgInfo_328.m_pDamageYarare_18->len_28 < 36000000.0);
-  if ( a1->m_DmgInfo_328.m_Wep_6 == 0x2E )
+  if ( Wep < 0x31u )
+    result = GetWepDmVal(pEm, Wep, pEm->m_DmgInfo_328.m_pDamageYarare_18->len_28 < 36000000.0);
+  if ( pEm->m_DmgInfo_328.m_Wep_6 == 0x2E )
     return 0x752F;
   return result;
 }
@@ -1018,24 +1024,24 @@ int __usercall em38SetDmVal@<eax>(cEm38 *a1@<esi>)
 // 1.1.0 FO: 0x00138DB0 | RVA: 0x001399B0 | VA: 0x005399B0 | code: same
 // address taken by: em38AtkCk2, em38_R1_HeadStamp, em38_R1_T_Atk, em38_R1_T_DownAtk
 //======================================================================
-void __cdecl plemDmStamp(cPlayer *a1)
+void plemDmStamp(cPlayer *player)
 {
-  int r_no_2_FE; // ecx
-  _DWORD *pFile_380; // eax
-  cParts *PartsPtr; // eax
-  float start_seq_frame; // [esp+0h] [ebp-10h]
-  cPlayer *v5; // [esp+4h] [ebp-Ch]
+  int r_no_2;
+  uint32_t *pFile;
+  cParts *PartsPtr;
+  float start_seq_frame;
+  cPlayer *player2;
 
-  cDmgInfo::set(&a1->m_DmgInfo_328, 0, 0xAu);
+  cDmgInfo::set(&player->m_DmgInfo_328, 0, 0xAu);
   pG->Flags_STATUS_1_5020[0] |= STA_PL_CATCHED;
-  r_no_2_FE = a1->r_no_2_FE;
-  pFile_380 = a1->pEmCatch_3C0->pFile_380;
-  a1->pFile_380 = pFile_380;
-  if ( r_no_2_FE )
+  r_no_2 = player->r_no_2_FE;
+  pFile = player->pEmCatch_3C0->pFile_380;
+  player->pFile_380 = pFile;
+  if ( r_no_2 )
   {
-    if ( r_no_2_FE != 1 )
+    if ( r_no_2 != 1 )
     {
-      a1->pFile_380 = a1->pFile2_384;
+      player->pFile_380 = player->pFile2_384;
       return;
     }
   }
@@ -1045,64 +1051,64 @@ void __cdecl plemDmStamp(cPlayer *a1)
     if ( pG->playerHpCur_4FB4 > 0 )
     {
       MotionSetCore(
-        a1,
-        &a1->Motion_1D8,
-        (uint16_t *)((char *)pFile_380 + pFile_380[0x48]),
+        player,
+        &player->Motion_1D8,
+        (uint16_t *)((char *)pFile + pFile[0x48]),
         0,
         5u,
         (MOTION_FLAGS_mb)1u,
         start_seq_frame,
         0);
-      EstSet_0(a1, 0xFFFFFFFF, 0, 0, 0x2Eu, 0xCu, ESP_CORE_FLAG_NONE, 0, a1, 0);
+      EstSet_0(player, 0xFFFFFFFF, 0, 0, 0x2Eu, 0xCu, ESP_CORE_FLAG_NONE, 0, player, 0);
       PlSetDamageSe(0);
     }
     else
     {
       MotionSetCore(
-        a1,
-        &a1->Motion_1D8,
-        (uint16_t *)((char *)pFile_380 + pFile_380[0x49]),
+        player,
+        &player->Motion_1D8,
+        (uint16_t *)((char *)pFile + pFile[0x49]),
         0,
         5u,
         (MOTION_FLAGS_mb)1u,
         start_seq_frame,
         0);
-      EstSet_0(a1, 0xFFFFFFFF, 0, 0, 0x2Eu, 0xDu, ESP_CORE_FLAG_NONE, 0, a1, 0);
+      EstSet_0(player, 0xFFFFFFFF, 0, 0, 0x2Eu, 0xDu, ESP_CORE_FLAG_NONE, 0, player, 0);
       PlSetDamageSe(0xD);
     }
-    ++a1->r_no_2_FE;
+    ++player->r_no_2_FE;
   }
-  if ( MotionMove(a1, 0) && pG->playerHpCur_4FB4 > 0 )
+  if ( MotionMove(player, 0) && pG->playerHpCur_4FB4 > 0 )
   {
     EndPlDamage();
-    cDmgInfo::set(&a1->m_DmgInfo_328, 0, 0x1Eu);
-    a1->pFile_380 = a1->pFile2_384;
+    cDmgInfo::set(&player->m_DmgInfo_328, 0, 0x1Eu);
+    player->pFile_380 = player->pFile2_384;
   }
   else
   {
-    if ( a1->Motion_1D8.Seq_frame_B8 > 4.6999998 && a1->Motion_1D8.Seq_frame_B8 < 5.3000002 )
-      SndCall(5u, 5u, &a1->pos_94, 0, 0, a1);
+    if ( player->Motion_1D8.Seq_frame_B8 > 4.6999998 && player->Motion_1D8.Seq_frame_B8 < 5.3000002 )
+      SndCall(5u, 5u, &player->pos_94, 0, 0, player);
     if ( pG->playerHpCur_4FB4 > 0 )
     {
-      if ( a1->Motion_1D8.Seq_frame_B8 > 87.699997 && a1->Motion_1D8.Seq_frame_B8 < 88.300003
-        || a1->Motion_1D8.Seq_frame_B8 > 116.6999969482422 && a1->Motion_1D8.Seq_frame_B8 < 117.3000030517578 )
+      if ( player->Motion_1D8.Seq_frame_B8 > 87.699997 && player->Motion_1D8.Seq_frame_B8 < 88.300003
+        || player->Motion_1D8.Seq_frame_B8 > 116.6999969482422 && player->Motion_1D8.Seq_frame_B8 < 117.3000030517578 )
       {
-        SndCall(5u, 0, &a1->pos_94, 0, 0, a1);
+        SndCall(5u, 0, &player->pos_94, 0, 0, player);
       }
-      if ( a1->Motion_1D8.Seq_frame_B8 > 106.6999969482422 && a1->Motion_1D8.Seq_frame_B8 < 107.3000030517578
-        || a1->Motion_1D8.Seq_frame_B8 > 130.7 && a1->Motion_1D8.Seq_frame_B8 < 131.3 )
+      if ( player->Motion_1D8.Seq_frame_B8 > 106.6999969482422 && player->Motion_1D8.Seq_frame_B8 < 107.3000030517578
+        || player->Motion_1D8.Seq_frame_B8 > 130.7 && player->Motion_1D8.Seq_frame_B8 < 131.3 )
       {
-        SndCall(5u, 1u, &a1->pos_94, 0, 0, a1);
+        SndCall(5u, 1u, &player->pos_94, 0, 0, player);
       }
-      if ( a1->Motion_1D8.Seq_frame_B8 > 59.70000076293945 && a1->Motion_1D8.Seq_frame_B8 < 60.29999923706055 )
+      if ( player->Motion_1D8.Seq_frame_B8 > 59.70000076293945 && player->Motion_1D8.Seq_frame_B8 < 60.29999923706055 )
       {
-        SndCall(1u, 4u, &a1->pos_94, 0, 0, a1);
-        v5 = pPL;
-        PartsPtr = cModel::getPartsPtr(a1, 0);
-        SndCall(1u, 0x29u, &PartsPtr->world_70, 0, 0, v5);
+        SndCall(1u, 4u, &player->pos_94, 0, 0, player);
+        player2 = pPL;
+        PartsPtr = cModel::getPartsPtr(player, 0);
+        SndCall(1u, 0x29u, &PartsPtr->world_70, 0, 0, player2);
       }
     }
-    a1->pFile_380 = a1->pFile2_384;
+    player->pFile_380 = player->pFile2_384;
   }
 }
 
@@ -1111,8 +1117,9 @@ void __cdecl plemDmStamp(cPlayer *a1)
 // FO: 0x00139060 | RVA: 0x00139C60 | VA: 0x00539C60 | address: VERIFIED
 // 1.1.0 FO: 0x00139120 | RVA: 0x00139D20 | VA: 0x00539D20 | code: same
 // called by: em38_R1_T_Wait
+// call: __thiscall
 //======================================================================
-BOOL __thiscall cEm38::ckHeadUp(cEm38 *this)
+BOOL cEm38::ckHeadUp(cEm38 *this)
 {
   if ( this->type_101 )
     return 0;
@@ -1125,15 +1132,16 @@ BOOL __thiscall cEm38::ckHeadUp(cEm38 *this)
 // FO: 0x00139080 | RVA: 0x00139C80 | VA: 0x00539C80 | address: VERIFIED
 // 1.1.0 FO: 0x00139140 | RVA: 0x00139D40 | VA: 0x00539D40 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEm38::setAtkWait(cEm38 *this, int atk_wait)
+void cEm38::setAtkWait(cEm38 *this, int atk_wait)
 {
-  float v2; // [esp+0h] [ebp-4h]
+  float atk_wait2;
 
-  v2 = (float)atk_wait;
-  this->Atk_wait_A18 = v2;
+  atk_wait2 = (float)atk_wait;
+  this->Atk_wait_A18 = atk_wait2;
   if ( atk_wait > 1 )
-    this->Atk_wait_A18 = v2 + 1.0 - pG->deltaTime_70;
+    this->Atk_wait_A18 = atk_wait2 + 1.0 - pG->deltaTime_70;
 }
 
 //======================================================================
@@ -1141,25 +1149,26 @@ void __thiscall cEm38::setAtkWait(cEm38 *this, int atk_wait)
 // FO: 0x001390D0 | RVA: 0x00139CD0 | VA: 0x00539CD0 | address: VERIFIED
 // 1.1.0 FO: 0x00139190 | RVA: 0x00139D90 | VA: 0x00539D90 | code: same
 // called by: em38_plemEscape
+// call: __thiscall
 //======================================================================
-void __thiscall em38EscapeCamMove(cEm38 *this)
+void em38EscapeCamMove(cEm38 *this)
 {
-  GLOBAL_WK *v1; // edi
-  double v3; // st4
-  double v4; // st6
-  double v5; // st4
-  double v6; // st5
-  double v7; // st6
-  CAMERA *p_escapeCamera_C10; // esi
-  float v9; // [esp+10h] [ebp-38h]
-  float scale; // [esp+10h] [ebp-38h]
-  float v11; // [esp+10h] [ebp-38h]
-  Vec a; // [esp+14h] [ebp-34h] BYREF
-  Vec src; // [esp+20h] [ebp-28h] BYREF
-  Vec dst; // [esp+2Ch] [ebp-1Ch] BYREF
-  Vec b; // [esp+38h] [ebp-10h] BYREF
+  GLOBAL_WK *game;
+  double Target_x;
+  double v4;
+  double Target_y;
+  double v6;
+  double Target_z;
+  CAMERA *p_escapeCamera;
+  float src2;
+  float scale;
+  float src3;
+  Vec a;
+  Vec src;
+  Vec dst;
+  Vec b;
 
-  v1 = pG;
+  game = pG;
   this->escapeCamera_C10.CamPoint_A4.Fovy_1C = pG->Camera_74.CamPoint_A4.Fovy_1C;
   src.x = -376.0;
   src.y = 575.0;
@@ -1169,8 +1178,8 @@ void __thiscall em38EscapeCamMove(cEm38 *this)
   dst.z = 52.599998;
   PSMTXMultVec(pPL->mat_C, &src, &src);
   PSMTXMultVec(pPL->mat_C, &dst, &dst);
-  PosToPos(&v1->Camera_74.CamPoint_A4.Target_C, &dst, &this->escapeCamera_C10.CamPoint_A4.Target_C, 1.0);
-  PosToPos(&v1->Camera_74.CamPoint_A4.Campos_0, &src, &this->escapeCamera_C10.CamPoint_A4.Campos_0, 1.0);
+  PosToPos(&game->Camera_74.CamPoint_A4.Target_C, &dst, &this->escapeCamera_C10.CamPoint_A4.Target_C, 1.0);
+  PosToPos(&game->Camera_74.CamPoint_A4.Campos_0, &src, &this->escapeCamera_C10.CamPoint_A4.Campos_0, 1.0);
   if ( cSatMgr::hitCheck(
          &EatMgr,
          &this->escapeCamera_C10.CamPoint_A4.Target_C,
@@ -1181,8 +1190,8 @@ void __thiscall em38EscapeCamMove(cEm38 *this)
          0) )
   {
     PSVECSubtract(&a, &this->escapeCamera_C10.CamPoint_A4.Target_C, &b);
-    v9 = b.y * b.y + b.x * b.x + b.z * b.z;
-    scale = SQRTF(v9) - 250.0;
+    src2 = b.y * b.y + b.x * b.x + b.z * b.z;
+    scale = SQRTF(src2) - 250.0;
     if ( 0.0 == b.x && 0.0 == b.y && 0.0 == b.z )
     {
       b.z = 0.0;
@@ -1199,16 +1208,16 @@ void __thiscall em38EscapeCamMove(cEm38 *this)
   this->escapeCamera_C10.Up_C4.x = 0.0;
   this->escapeCamera_C10.Up_C4.y = 1.0;
   this->escapeCamera_C10.Up_C4.z = 0.0;
-  v3 = this->escapeCamera_C10.CamPoint_A4.Campos_0.x - this->escapeCamera_C10.CamPoint_A4.Target_C.x;
-  v4 = v3 * v3;
-  v5 = this->escapeCamera_C10.CamPoint_A4.Campos_0.y - this->escapeCamera_C10.CamPoint_A4.Target_C.y;
+  Target_x = this->escapeCamera_C10.CamPoint_A4.Campos_0.x - this->escapeCamera_C10.CamPoint_A4.Target_C.x;
+  v4 = Target_x * Target_x;
+  Target_y = this->escapeCamera_C10.CamPoint_A4.Campos_0.y - this->escapeCamera_C10.CamPoint_A4.Target_C.y;
   v6 = v4;
-  v7 = this->escapeCamera_C10.CamPoint_A4.Campos_0.z - this->escapeCamera_C10.CamPoint_A4.Target_C.z;
-  v11 = v5 * v5 + v6 + v7 * v7;
-  this->escapeCamera_C10.cam_field_F4 = SQRTF(v11);
-  p_escapeCamera_C10 = &this->escapeCamera_C10;
-  CameraSetOrientationUp(p_escapeCamera_C10);
-  CamCtrl.m_pExtraCamera_250 = p_escapeCamera_C10;
+  Target_z = this->escapeCamera_C10.CamPoint_A4.Campos_0.z - this->escapeCamera_C10.CamPoint_A4.Target_C.z;
+  src3 = Target_y * Target_y + v6 + Target_z * Target_z;
+  this->escapeCamera_C10.cam_field_F4 = SQRTF(src3);
+  p_escapeCamera = &this->escapeCamera_C10;
+  CameraSetOrientationUp(p_escapeCamera);
+  CamCtrl.m_pExtraCamera_250 = p_escapeCamera;
 }
 
 //======================================================================
@@ -1218,76 +1227,76 @@ void __thiscall em38EscapeCamMove(cEm38 *this)
 // GameCube name: plemBackjump
 // address taken by: em38BackjumpAction
 //======================================================================
-void __cdecl em38_plemBackjump(cPlayer *a1)
+void em38_plemBackjump(cPlayer *player)
 {
-  _DWORD *pFile_380; // ecx
-  int r_no_2_FE; // eax
-  cParts *PartsPtr; // eax
-  cParts *v5; // eax
-  int32_t m_Work0_428; // eax
-  float pEm; // [esp+14h] [ebp+8h]
+  uint32_t *pFile;
+  int r_no_2;
+  cParts *PartsPtr;
+  cParts *part;
+  int32_t Work0;
+  float pEm;
 
-  pFile_380 = a1->pEmCatch_3C0->pFile_380;
-  r_no_2_FE = a1->r_no_2_FE;
-  a1->pFile_380 = pFile_380;
-  a1->m_DmgInfo_328.m_Timer_5 = 0x1E;
-  if ( r_no_2_FE )
+  pFile = player->pEmCatch_3C0->pFile_380;
+  r_no_2 = player->r_no_2_FE;
+  player->pFile_380 = pFile;
+  player->m_DmgInfo_328.m_Timer_5 = 0x1E;
+  if ( r_no_2 )
   {
-    if ( r_no_2_FE != 1 )
+    if ( r_no_2 != 1 )
     {
-      a1->pFile_380 = a1->pFile2_384;
+      player->pFile_380 = player->pFile2_384;
       return;
     }
   }
   else
   {
     MotionSetCore(
-      a1,
-      &a1->Motion_1D8,
-      (uint16_t *)((char *)pFile_380 + pFile_380[0x4E]),
+      player,
+      &player->Motion_1D8,
+      (uint16_t *)((char *)pFile + pFile[0x4E]),
       0,
       5u,
       (MOTION_FLAGS_mb)1u,
       5.0,
       0);
-    EstSet_0(a1, 0xFFFFFFFF, 0, 0, 3u, 0x14u, ESP_CORE_FLAG_NONE, 0, a1, 0);
-    PartsPtr = cModel::getPartsPtr(a1, 4);
-    SndCall(1u, 0x43u, &PartsPtr->world_70, 0, 0, a1);
-    v5 = cModel::getPartsPtr(a1, 4);
-    SndCall(1u, 0x44u, &v5->world_70, 0, 0, a1);
-    ++a1->r_no_2_FE;
-    a1->m_Work0_428 = 0x32;
-    a1->m_Work1_42C = 0xF;
-    a1->m_Work2_430 = 0;
+    EstSet_0(player, 0xFFFFFFFF, 0, 0, 3u, 0x14u, ESP_CORE_FLAG_NONE, 0, player, 0);
+    PartsPtr = cModel::getPartsPtr(player, 4);
+    SndCall(1u, 0x43u, &PartsPtr->world_70, 0, 0, player);
+    part = cModel::getPartsPtr(player, 4);
+    SndCall(1u, 0x44u, &part->world_70, 0, 0, player);
+    ++player->r_no_2_FE;
+    player->m_Work0_428 = 0x32;
+    player->m_Work1_42C = 0xF;
+    player->m_Work2_430 = 0;
   }
-  if ( a1->m_Work1_42C )
+  if ( player->m_Work1_42C )
   {
-    pEm = Muku(&a1->pos_94, &a1->pEmCatch_3C0->pos_94, a1->ang_A0.y, 0.39269909) + a1->ang_A0.y;
-    a1->ang_A0.y = pEm;
-    a1->ang_A0.y = LIMIT_ANGLE(pEm);
+    pEm = Muku(&player->pos_94, &player->pEmCatch_3C0->pos_94, player->ang_A0.y, 0.39269909) + player->ang_A0.y;
+    player->ang_A0.y = pEm;
+    player->ang_A0.y = LIMIT_ANGLE(pEm);
   }
-  if ( a1->Motion_1D8.Seq_frame_B8 > 10.7 && a1->Motion_1D8.Seq_frame_B8 < 11.3 )
-    SndCall(1u, 0x4Fu, &a1->pos_94, 0, 0, a1);
-  if ( a1->Motion_1D8.Seq_frame_B8 > 21.700001 && a1->Motion_1D8.Seq_frame_B8 < 22.299999 )
-    SndCall(5u, 0x14u, &a1->pos_94, 0, 0, a1);
-  if ( a1->Motion_1D8.Seq_frame_B8 > 36.700001 && a1->Motion_1D8.Seq_frame_B8 < 37.299999
-    || a1->Motion_1D8.Seq_frame_B8 > 49.700001 && a1->Motion_1D8.Seq_frame_B8 < 50.29999923706055 )
+  if ( player->Motion_1D8.Seq_frame_B8 > 10.7 && player->Motion_1D8.Seq_frame_B8 < 11.3 )
+    SndCall(1u, 0x4Fu, &player->pos_94, 0, 0, player);
+  if ( player->Motion_1D8.Seq_frame_B8 > 21.700001 && player->Motion_1D8.Seq_frame_B8 < 22.299999 )
+    SndCall(5u, 0x14u, &player->pos_94, 0, 0, player);
+  if ( player->Motion_1D8.Seq_frame_B8 > 36.700001 && player->Motion_1D8.Seq_frame_B8 < 37.299999
+    || player->Motion_1D8.Seq_frame_B8 > 49.700001 && player->Motion_1D8.Seq_frame_B8 < 50.29999923706055 )
   {
-    SndCall(5u, 2u, &a1->pos_94, 0, 0, a1);
+    SndCall(5u, 2u, &player->pos_94, 0, 0, player);
   }
-  if ( a1->Motion_1D8.Seq_frame_B8 > 37.700001 && a1->Motion_1D8.Seq_frame_B8 < 38.299999
-    || a1->Motion_1D8.Seq_frame_B8 > 50.70000076293945 && a1->Motion_1D8.Seq_frame_B8 < 51.29999923706055 )
+  if ( player->Motion_1D8.Seq_frame_B8 > 37.700001 && player->Motion_1D8.Seq_frame_B8 < 38.299999
+    || player->Motion_1D8.Seq_frame_B8 > 50.70000076293945 && player->Motion_1D8.Seq_frame_B8 < 51.29999923706055 )
   {
-    SndCall(5u, 3u, &a1->pos_94, 0, 0, a1);
+    SndCall(5u, 3u, &player->pos_94, 0, 0, player);
   }
-  if ( MotionMove(a1, 0) )
-    a1->m_Work0_428 = 0;
-  m_Work0_428 = a1->m_Work0_428;
-  if ( m_Work0_428 )
-    a1->m_Work0_428 = m_Work0_428 - 1;
+  if ( MotionMove(player, 0) )
+    player->m_Work0_428 = 0;
+  Work0 = player->m_Work0_428;
+  if ( Work0 )
+    player->m_Work0_428 = Work0 - 1;
   else
     EndPlDamage();
-  a1->pFile_380 = a1->pFile2_384;
+  player->pFile_380 = player->pFile2_384;
 }
 
 //======================================================================
@@ -1297,38 +1306,38 @@ void __cdecl em38_plemBackjump(cPlayer *a1)
 // GameCube name: plemSit
 // address taken by: em38SitAction
 //======================================================================
-void __cdecl em38_plemSit(cPlayer *a1)
+void em38_plemSit(cPlayer *player)
 {
-  a1->pFile_380 = a1->pEmCatch_3C0->pFile_380;
-  cDmgInfo::set(&a1->m_DmgInfo_328, 0, 0x1Eu);
-  if ( a1->r_no_2_FE )
+  player->pFile_380 = player->pEmCatch_3C0->pFile_380;
+  cDmgInfo::set(&player->m_DmgInfo_328, 0, 0x1Eu);
+  if ( player->r_no_2_FE )
   {
-    if ( a1->r_no_2_FE != 1 )
+    if ( player->r_no_2_FE != 1 )
     {
 LABEL_3:
-      a1->pFile_380 = a1->pFile2_384;
+      player->pFile_380 = player->pFile2_384;
       return;
     }
   }
   else
   {
     MotionSetCore(
-      a1,
-      &a1->Motion_1D8,
-      (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x4F)),
+      player,
+      &player->Motion_1D8,
+      (uint16_t *)((char *)player->pFile_380 + *((uint32_t *)player->pFile_380 + 0x4F)),
       0,
       5u,
       (MOTION_FLAGS_mb)1u,
       0.0,
       0);
-    SndCall(1u, 0x48u, &a1->pos_94, 0, 0, a1);
+    SndCall(1u, 0x48u, &player->pos_94, 0, 0, player);
     GameAddPoint(LVADD_ESCAPEATTACK);
-    ++a1->r_no_2_FE;
+    ++player->r_no_2_FE;
   }
-  if ( !MotionMove(a1, 0) )
+  if ( !MotionMove(player, 0) )
     goto LABEL_3;
   EndPlDamage();
-  a1->pFile_380 = a1->pFile2_384;
+  player->pFile_380 = player->pFile2_384;
 }
 
 //======================================================================
@@ -1336,13 +1345,14 @@ LABEL_3:
 // FO: 0x00139800 | RVA: 0x0013A400 | VA: 0x0053A400 | address: VERIFIED
 // 1.1.0 FO: 0x001398C0 | RVA: 0x0013A4C0 | VA: 0x0053A4C0 | code: same
 // called by: em38_R0_Init
+// call: cEm38 *__usercall em38RootInit@<eax>(cEm38 *result@<eax>)
 //======================================================================
-cEm38 *__usercall em38RootInit@<eax>(cEm38 *result@<eax>)
+cEm38 *em38RootInit(cEm38 *result)
 {
   if ( result->type_101 == 4 )
   {
     result->someStruct_9CC[0].field_0 = 4;
-    *(_WORD *)result->someStruct_9CC[0].unk_1 = 0xF00;
+    *(uint16_t *)result->someStruct_9CC[0].unk_1 = 0xF00;
     result->someStruct_9CC[0].PartNo_3 = 0x10;
     result->someStruct_9CC[0].field_4 = 0x9600;
     result->someStruct_9CC[0].field_C = 0;
@@ -1352,7 +1362,7 @@ cEm38 *__usercall em38RootInit@<eax>(cEm38 *result@<eax>)
     result->someStruct_9CC[0].deltaTimeRelated_14 = 0.0;
     result->someStruct_9CC[0].siblingPtr_1C = 0;
     result->someStruct_9CC[0].field_A = 0xC8;
-    *(_WORD *)result->someStruct_9CC[1].unk_1 = 0x1100;
+    *(uint16_t *)result->someStruct_9CC[1].unk_1 = 0x1100;
     result->someStruct_9CC[1].PartNo_3 = 0x12;
     result->someStruct_9CC[1].field_4 = 0x9600;
     result->someStruct_9CC[1].field_C = 0;
@@ -1370,16 +1380,17 @@ cEm38 *__usercall em38RootInit@<eax>(cEm38 *result@<eax>)
 // FO: 0x001398E0 | RVA: 0x0013A4E0 | VA: 0x0053A4E0 | address: VERIFIED
 // 1.1.0 FO: 0x001399A0 | RVA: 0x0013A5A0 | VA: 0x0053A5A0 | code: same
 // called by: em38RootMove
+// call: __thiscall
 //======================================================================
-void __thiscall cEm38::setIn(cEm38 *this)
+void cEm38::setIn(cEm38 *this)
 {
-  uint8_t type_101; // al
+  uint8_t type2;
 
-  type_101 = this->type_101;
-  if ( (type_101 == 1 || type_101 == 2) && this->r_no_1_FD == 6 )
+  type2 = this->type_101;
+  if ( (type2 == 1 || type2 == 2) && this->r_no_1_FD == 6 )
   {
     this->hp_324 = 0xC8;
-    *(_DWORD *)&this->r_no_0_FC = 0x701;
+    *(uint32_t *)&this->r_no_0_FC = 0x701;
   }
 }
 
@@ -1388,13 +1399,14 @@ void __thiscall cEm38::setIn(cEm38 *this)
 // FO: 0x00139920 | RVA: 0x0013A520 | VA: 0x0053A520 | address: VERIFIED
 // 1.1.0 FO: 0x001399E0 | RVA: 0x0013A5E0 | VA: 0x0053A5E0 | code: same
 // called by: em38_R1_HeadUp
+// call: __thiscall
 //======================================================================
-BOOL __thiscall cEm38::ckIn(cEm38 *this)
+BOOL cEm38::ckIn(cEm38 *this)
 {
-  uint8_t type_101; // al
+  uint8_t type2;
 
-  type_101 = this->type_101;
-  if ( type_101 == 1 || type_101 == 2 )
+  type2 = this->type_101;
+  if ( type2 == 1 || type2 == 2 )
     return (LOBYTE(this->flags_408) >> 6) & 1;
   else
     return 0;
@@ -1405,11 +1417,12 @@ BOOL __thiscall cEm38::ckIn(cEm38 *this)
 // FO: 0x00139950 | RVA: 0x0013A550 | VA: 0x0053A550 | address: VERIFIED
 // 1.1.0 FO: 0x00139A10 | RVA: 0x0013A610 | VA: 0x0053A610 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEm38::setCritical(cEm38 *this)
+void cEm38::setCritical(cEm38 *this)
 {
   if ( this->type_101 == 3 )
-    *(_DWORD *)&this->r_no_0_FC = 0xF01;
+    *(uint32_t *)&this->r_no_0_FC = 0xF01;
 }
 
 //======================================================================
@@ -1417,8 +1430,9 @@ void __thiscall cEm38::setCritical(cEm38 *this)
 // FO: 0x00139970 | RVA: 0x0013A570 | VA: 0x0053A570 | address: VERIFIED
 // 1.1.0 FO: 0x00139A30 | RVA: 0x0013A630 | VA: 0x0053A630 | code: same
 // called by: em38_R1_T_Wait
+// call: __thiscall
 //======================================================================
-BOOL __thiscall cEm38::ckCritical(cEm38 *this)
+BOOL cEm38::ckCritical(cEm38 *this)
 {
   if ( this->type_101 == 3 )
     return LOBYTE(this->flags_408) >> 7;
@@ -1431,8 +1445,9 @@ BOOL __thiscall cEm38::ckCritical(cEm38 *this)
 // FO: 0x00139990 | RVA: 0x0013A590 | VA: 0x0053A590 | address: VERIFIED
 // 1.1.0 FO: 0x00139A50 | RVA: 0x0013A650 | VA: 0x0053A650 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-BOOL __thiscall cEm38::ckDown(cEm38 *this)
+BOOL cEm38::ckDown(cEm38 *this)
 {
   return !this->type_101 && this->r_no_0_FC == 2 && !this->r_no_1_FD;
 }
@@ -1443,13 +1458,14 @@ BOOL __thiscall cEm38::ckDown(cEm38 *this)
 // 1.1.0 FO: 0x00139A80 | RVA: 0x0013A680 | VA: 0x0053A680 | code: same
 // name: LIKELY (was unnamed in the original listing)
 // called by: em38DmCk
+// call: __thiscall
 //======================================================================
-int __thiscall Check_Entity_Flag_Status(int this)
+int Check_Entity_Flag_Status(int this)
 {
-  if ( *(_BYTE *)(this + 0x101) )
+  if ( *(uint8_t *)(this + 0x101) )
     return 0;
   else
-    return (*(_DWORD *)(this + 0x408) >> 9) & 1;
+    return (*(uint32_t *)(this + 0x408) >> 9) & 1;
 }
 
 //======================================================================
@@ -1457,33 +1473,34 @@ int __thiscall Check_Entity_Flag_Status(int this)
 // FO: 0x001399E0 | RVA: 0x0013A5E0 | VA: 0x0053A5E0 | address: VERIFIED
 // 1.1.0 FO: 0x00139AA0 | RVA: 0x0013A6A0 | VA: 0x0053A6A0 | code: same
 // called by: em38_R0_Init
+// call: __thiscall
 //======================================================================
-void __thiscall em38WeakInit(cEm38 *this)
+void em38WeakInit(cEm38 *this)
 {
-  _DWORD *pFile_380; // eax
-  cObj00 *v3; // eax
-  Vec pos; // [esp+4h] [ebp-1Ch] BYREF
-  Vec ang; // [esp+10h] [ebp-10h] BYREF
+  uint32_t *pFile;
+  cObj00 *obj00;
+  Vec pos;
+  Vec ang;
 
   this->obj00Ptr_A14 = 0;
   if ( !this->type_101 )
   {
-    pFile_380 = this->pFile_380;
+    pFile = this->pFile_380;
     pos.x = 0.0;
     pos.y = 0.0;
     pos.z = 0.0;
     ang.x = 0.0;
     ang.y = 0.0;
     ang.z = 0.0;
-    v3 = SetObj00(
-           (cModelData *)((char *)pFile_380 + pFile_380[0x51]),
-           (uint32_t)pFile_380 + pFile_380[0x52],
+    obj00 = SetObj00(
+           (cModelData *)((char *)pFile + pFile[0x51]),
+           (uint32_t)pFile + pFile[0x52],
            &pos,
            &ang);
-    this->obj00Ptr_A14 = v3;
-    if ( v3 )
+    this->obj00Ptr_A14 = obj00;
+    if ( obj00 )
     {
-      v3->scale_AC.x = 1.3;
+      obj00->scale_AC.x = 1.3;
       this->obj00Ptr_A14->scale_AC.y = 1.3;
       this->obj00Ptr_A14->scale_AC.z = 1.3;
       this->obj00Ptr_A14->LightInfo_164.EnableMask_50 = 0x80;
@@ -1498,8 +1515,9 @@ void __thiscall em38WeakInit(cEm38 *this)
 // FO: 0x00139AF0 | RVA: 0x0013A6F0 | VA: 0x0053A6F0 | address: VERIFIED
 // 1.1.0 FO: 0x00139BB0 | RVA: 0x0013A7B0 | VA: 0x0053A7B0 | code: same
 // called by: cEm38::move
+// call: void __usercall em38WeakMove(cEm38 *result@<eax>)
 //======================================================================
-void __usercall em38WeakMove(cEm38 *result@<eax>)
+void em38WeakMove(cEm38 *result)
 {
   if ( !result->type_101 && result->obj00Ptr_A14 )
   {
@@ -1521,57 +1539,58 @@ void __usercall em38WeakMove(cEm38 *result@<eax>)
 // FO: 0x00139B70 | RVA: 0x0013A770 | VA: 0x0053A770 | address: VERIFIED
 // 1.1.0 FO: 0x00139C30 | RVA: 0x0013A830 | VA: 0x0053A830 | code: same
 // called by: cEm38::move
+// call: char __usercall em38DmCk@<al>(cEm38 *a1@<eax>)
 //======================================================================
-char __usercall em38DmCk@<al>(cEm38 *a1@<eax>)
+char em38DmCk(cEm38 *pEm)
 {
-  cEm38 *v1; // esi
-  int v2; // ecx
-  int v3; // edi
-  unsigned int v4; // edi
-  uint16_t *v5; // eax
-  int v6; // ecx
-  int parts_no_26; // edx
-  char v8; // cl
-  __int16 v10; // [esp+8h] [ebp-8h]
-  YARARE_INFO *m_pDamageYarare_18; // [esp+Ch] [ebp-4h]
+  cEm38 *pEm2;
+  int siblingPtr;
+  int em38SetDmValRet;
+  uint32_t v4;
+  uint16_t *v5;
+  int v6;
+  int parts_no;
+  char v8;
+  int16_t v10;
+  YARARE_INFO *pDamageYarare;
 
-  v1 = a1;
-  if ( a1->m_DmgInfo_328.m_Flag_4 )
+  pEm2 = pEm;
+  if ( pEm->m_DmgInfo_328.m_Flag_4 )
   {
-    LOBYTE(a1) = a1->m_DmgInfo_328.m_Wep_6;
-    v1->m_DmgInfo_328.m_Flag_4 = 0;
-    if ( (_BYTE)a1 != 0x19 && (_BYTE)a1 != 0x1F && (_BYTE)a1 != 0x20 )
+    LOBYTE(pEm) = pEm->m_DmgInfo_328.m_Wep_6;
+    pEm2->m_DmgInfo_328.m_Flag_4 = 0;
+    if ( (uint8_t)pEm != 0x19 && (uint8_t)pEm != 0x1F && (uint8_t)pEm != 0x20 )
     {
-      v1->m_DmgInfo_328.m_Timer_5 = 1;
-      if ( (_BYTE)a1 == 0x10 )
-        v1->m_DmgInfo_328.m_Timer_5 = 0x11;
-      if ( v1->type_101 != 3
-        || (v2 = (int)v1->siblingPtr_9B4[0]) == 0
-        || (a1 = (cEm38 *)Check_Entity_Flag_Status(v2)) == 0 )
+      pEm2->m_DmgInfo_328.m_Timer_5 = 1;
+      if ( (uint8_t)pEm == 0x10 )
+        pEm2->m_DmgInfo_328.m_Timer_5 = 0x11;
+      if ( pEm2->type_101 != 3
+        || (siblingPtr = (int)pEm2->siblingPtr_9B4[0]) == 0
+        || (pEm = (cEm38 *)Check_Entity_Flag_Status(siblingPtr)) == 0 )
       {
-        m_pDamageYarare_18 = v1->m_DmgInfo_328.m_pDamageYarare_18;
-        v3 = em38SetDmVal(v1);
-        v10 = v3;
-        LifeDownSet2(v1, v3, 0, 1u);
-        em38BloodSet(v1);
-        if ( !v1->type_101 && m_pDamageYarare_18->parts_no_26 == 0x3B )
-          v1->field_A20 += v3;
-        if ( v1->type_101 == 4 )
+        pDamageYarare = pEm2->m_DmgInfo_328.m_pDamageYarare_18;
+        em38SetDmValRet = em38SetDmVal(pEm2);
+        v10 = em38SetDmValRet;
+        LifeDownSet2(pEm2, em38SetDmValRet, 0, 1u);
+        em38BloodSet(pEm2);
+        if ( !pEm2->type_101 && pDamageYarare->parts_no_26 == 0x3B )
+          pEm2->field_A20 += em38SetDmValRet;
+        if ( pEm2->type_101 == 4 )
         {
           v4 = 0;
-          v5 = &v1->someStruct_9CC[0].field_A;
+          v5 = &pEm2->someStruct_9CC[0].field_A;
           while ( 1 )
           {
-            if ( *(_DWORD *)(v5 + 9) )
+            if ( *(uint32_t *)(v5 + 9) )
             {
-              v6 = *((unsigned __int8 *)v5 - 8);
-              parts_no_26 = m_pDamageYarare_18->parts_no_26;
-              if ( parts_no_26 == v6 + 1 || parts_no_26 == v6 + 2 )
+              v6 = *((uint8_t *)v5 - 8);
+              parts_no = pDamageYarare->parts_no_26;
+              if ( parts_no == v6 + 1 || parts_no == v6 + 2 )
               {
                 *v5 -= v10;
-                if ( (__int16)*v5 <= 0 )
+                if ( (int16_t)*v5 <= 0 )
                 {
-                  v8 = *((_BYTE *)v5 - 0xA);
+                  v8 = *((uint8_t *)v5 - 0xA);
                   *v5 = 0;
                   if ( v8 == 3 || v8 == 5 )
                     break;
@@ -1583,82 +1602,82 @@ char __usercall em38DmCk@<al>(cEm38 *a1@<eax>)
             if ( v4 >= 2 )
               goto LABEL_23;
           }
-          *((_BYTE *)v5 - 0xA) = 6;
-          a1 = *(cEm38 **)(v5 + 9);
-          a1->hp_324 = 1;
+          *((uint8_t *)v5 - 0xA) = 6;
+          pEm = *(cEm38 **)(v5 + 9);
+          pEm->hp_324 = 1;
         }
         else
         {
 LABEL_23:
-          if ( v1->hp_324 <= 1 && v1->type_101 == 3 )
+          if ( pEm2->hp_324 <= 1 && pEm2->type_101 == 3 )
           {
-            EmSetDie(v1);
-            EmSetDieCnt(v1);
-            v1->hp_324 = 0;
-            *(_DWORD *)&v1->r_no_0_FC = 0x103;
-            a1 = v1->siblingPtr_9B4[0];
-            if ( a1 )
+            EmSetDie(pEm2);
+            EmSetDieCnt(pEm2);
+            pEm2->hp_324 = 0;
+            *(uint32_t *)&pEm2->r_no_0_FC = 0x103;
+            pEm = pEm2->siblingPtr_9B4[0];
+            if ( pEm )
             {
-              a1->hp_324 = 0;
-              v1->siblingPtr_9B4[0]->r_no_0_FC = 3;
-              a1 = v1->siblingPtr_9B4[0];
-              a1->r_no_1_FD = 0;
-              v1->siblingPtr_9B4[0]->r_no_2_FE = 0;
-              v1->siblingPtr_9B4[0]->r_no_3_FF = 0;
+              pEm->hp_324 = 0;
+              pEm2->siblingPtr_9B4[0]->r_no_0_FC = 3;
+              pEm = pEm2->siblingPtr_9B4[0];
+              pEm->r_no_1_FD = 0;
+              pEm2->siblingPtr_9B4[0]->r_no_2_FE = 0;
+              pEm2->siblingPtr_9B4[0]->r_no_3_FF = 0;
             }
           }
           else
           {
-            a1 = (cEm38 *)v1->flags_408;
-            if ( ((unsigned __int8)a1 & 0x10) == 0 )
+            pEm = (cEm38 *)pEm2->flags_408;
+            if ( ((uint8_t)pEm & 0x10) == 0 )
             {
-              if ( !v1->type_101 )
+              if ( !pEm2->type_101 )
               {
-                if ( m_pDamageYarare_18->parts_no_26 == 0x3B )
+                if ( pDamageYarare->parts_no_26 == 0x3B )
                 {
-                  if ( ((unsigned __int8)a1 & 8) == 0 )
+                  if ( ((uint8_t)pEm & 8) == 0 )
                   {
-                    LOBYTE(a1) = FixedFrame::operator bool(&v1->deltaTimeRelated_A2C);
-                    if ( !(_BYTE)a1 )
+                    LOBYTE(pEm) = FixedFrame::operator bool(&pEm2->deltaTimeRelated_A2C);
+                    if ( !(uint8_t)pEm )
                     {
-                      a1 = v1->siblingPtr_9B4[3];
-                      if ( a1 )
+                      pEm = pEm2->siblingPtr_9B4[3];
+                      if ( pEm )
                       {
-                        Ctrl11SetSeEm38(v1->cctrl11Ptr_A24, a1, 0x2Du);
-                        v1->deltaTimeRelated_A2C = 180.0;
-                        LOBYTE(a1) = (_BYTE)pG;
-                        v1->deltaTimeRelated_A2C = 1.0 - pG->deltaTime_70 + 180.0;
+                        Ctrl11SetSeEm38(pEm2->cctrl11Ptr_A24, pEm, 0x2Du);
+                        pEm2->deltaTimeRelated_A2C = 180.0;
+                        LOBYTE(pEm) = (uint8_t)pG;
+                        pEm2->deltaTimeRelated_A2C = 1.0 - pG->deltaTime_70 + 180.0;
                       }
                     }
                   }
-                  if ( v1->field_A20 >= 0xC8 )
+                  if ( pEm2->field_A20 >= 0xC8 )
                   {
-                    v1->field_A20 = 0;
-                    *(_DWORD *)&v1->r_no_0_FC = 2;
-                    return (char)a1;
+                    pEm2->field_A20 = 0;
+                    *(uint32_t *)&pEm2->r_no_0_FC = 2;
+                    return (char)pEm;
                   }
                 }
-                else if ( ((unsigned __int8)a1 & 8) == 0 )
+                else if ( ((uint8_t)pEm & 8) == 0 )
                 {
-                  LOBYTE(a1) = FixedFrame::operator bool(&v1->deltaTimeRelated_A2C);
-                  if ( !(_BYTE)a1 )
+                  LOBYTE(pEm) = FixedFrame::operator bool(&pEm2->deltaTimeRelated_A2C);
+                  if ( !(uint8_t)pEm )
                   {
-                    a1 = v1->siblingPtr_9B4[3];
-                    if ( a1 )
+                    pEm = pEm2->siblingPtr_9B4[3];
+                    if ( pEm )
                     {
-                      LOBYTE(a1) = Ctrl11SetSeEm38(v1->cctrl11Ptr_A24, a1, 0x2Au);
-                      v1->deltaTimeRelated_A2C = 180.0;
-                      v1->deltaTimeRelated_A2C = 1.0 - pG->deltaTime_70 + 180.0;
+                      LOBYTE(pEm) = Ctrl11SetSeEm38(pEm2->cctrl11Ptr_A24, pEm, 0x2Au);
+                      pEm2->deltaTimeRelated_A2C = 180.0;
+                      pEm2->deltaTimeRelated_A2C = 1.0 - pG->deltaTime_70 + 180.0;
                     }
                   }
                 }
               }
-              if ( v1->type_101 == 3 )
+              if ( pEm2->type_101 == 3 )
               {
-                LOBYTE(a1) = FixedFrame::operator bool(&v1->deltaTimeRelated_A2C);
-                if ( !(_BYTE)a1 )
-                  LOBYTE(a1) = Ctrl11SetSeEm38(v1->cctrl11Ptr_A24, v1, 0x23u);
-                *(_DWORD *)&v1->r_no_0_FC = 0x102;
+                LOBYTE(pEm) = FixedFrame::operator bool(&pEm2->deltaTimeRelated_A2C);
+                if ( !(uint8_t)pEm )
+                  LOBYTE(pEm) = Ctrl11SetSeEm38(pEm2->cctrl11Ptr_A24, pEm2, 0x23u);
+                *(uint32_t *)&pEm2->r_no_0_FC = 0x102;
               }
             }
           }
@@ -1666,7 +1685,7 @@ LABEL_23:
       }
     }
   }
-  return (char)a1;
+  return (char)pEm;
 }
 
 //======================================================================
@@ -1675,146 +1694,146 @@ LABEL_23:
 // 1.1.0 FO: 0x00139FC0 | RVA: 0x0013ABC0 | VA: 0x0053ABC0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl em38_R0_Init(cEm38 *a1)
+void em38_R0_Init(cEm38 *em382)
 {
-  _DWORD *pFile_380; // eax
-  int v2; // edx
-  double v3; // st7
-  cModelInfo *v4; // eax
-  _DWORD *v5; // eax
-  uint8_t v6; // al
-  cCtrl11 *CtrlCtrl11; // eax
-  _DWORD *v8; // eax
-  _DWORD *v9; // eax
-  _DWORD *v10; // eax
-  _DWORD *v11; // eax
-  Vec a4; // [esp+34h] [ebp-1Ch] BYREF
-  Vec a5; // [esp+40h] [ebp-10h] BYREF
+  uint32_t *pFile;
+  int v2;
+  double v3;
+  cModelInfo *modelInfo;
+  uint32_t *pFile2;
+  uint8_t espPullCoreKindRet;
+  cCtrl11 *CtrlCtrl11;
+  uint32_t *pFile3;
+  uint32_t *pFile4;
+  uint32_t *pFile5;
+  uint32_t *pFile6;
+  Vec vec2;
+  Vec vec3;
 
-  switch ( a1->type_101 )
+  switch ( em382->type_101 )
   {
-    case 1u:
-    case 2u:
-      pFile_380 = a1->pFile_380;
-      v2 = pFile_380[5];
+    case 1:
+    case 2:
+      pFile = em382->pFile_380;
+      v2 = pFile[5];
       goto LABEL_3;
-    case 3u:
-      pFile_380 = a1->pFile_380;
-      v2 = pFile_380[6];
+    case 3:
+      pFile = em382->pFile_380;
+      v2 = pFile[6];
 LABEL_3:
-      if ( !cModel::modelInit(a1, (cModelData *)((char *)pFile_380 + v2), (uint32_t)pFile_380 + pFile_380[8]) )
+      if ( !cModel::modelInit(em382, (cModelData *)((char *)pFile + v2), (uint32_t)pFile + pFile[8]) )
         goto LABEL_4;
       goto LABEL_11;
-    case 4u:
+    case 4:
       if ( !cModel::modelInit(
-              a1,
-              (cModelData *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 7)),
-              (uint32_t)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 8)) )
+              em382,
+              (cModelData *)((char *)em382->pFile_380 + *((uint32_t *)em382->pFile_380 + 7)),
+              (uint32_t)em382->pFile_380 + *((uint32_t *)em382->pFile_380 + 8)) )
         goto LABEL_4;
       v3 = 0.0;
-      a1->pos_94.x = 0.0;
-      a1->pos_94.y = 0.0;
-      a1->pos_94.z = 0.0;
-      a1->ang_A0.x = 0.0;
-      a1->ang_A0.y = 0.0;
-      a1->ang_A0.z = 0.0;
+      em382->pos_94.x = 0.0;
+      em382->pos_94.y = 0.0;
+      em382->pos_94.z = 0.0;
+      em382->ang_A0.x = 0.0;
+      em382->ang_A0.y = 0.0;
+      em382->ang_A0.z = 0.0;
       goto LABEL_12;
     default:
       if ( cModel::modelInit(
-             a1,
-             (cModelData *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 4)),
-             (uint32_t)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 8)) )
+             em382,
+             (cModelData *)((char *)em382->pFile_380 + *((uint32_t *)em382->pFile_380 + 4)),
+             (uint32_t)em382->pFile_380 + *((uint32_t *)em382->pFile_380 + 8)) )
       {
-        v4 = cModInfoMgr::create(
+        modelInfo = cModInfoMgr::create(
                &ModInfoMgr,
-               (cModelData *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 9)),
-               (uint32_t)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0xA));
-        a1->field_9C8 = (uint32_t)v4;
-        if ( v4 )
-          cModel::addModel(a1, v4);
+               (cModelData *)((char *)em382->pFile_380 + *((uint32_t *)em382->pFile_380 + 9)),
+               (uint32_t)em382->pFile_380 + *((uint32_t *)em382->pFile_380 + 0xA));
+        em382->field_9C8 = (uint32_t)modelInfo;
+        if ( modelInfo )
+          cModel::addModel(em382, modelInfo);
 LABEL_11:
         v3 = 0.0;
 LABEL_12:
-        a4.x = v3;
-        a1->be_flag_4 |= 0x1000u;
-        a4.y = v3;
-        a4.z = v3;
-        a1->pXFlip_2AC = (int16_t *)&unk_7F83B0;
-        a5.x = 10000.0;
-        a5.y = 10000.0;
-        a5.z = 10000.0;
-        cLightInfo::init2(&a1->LightInfo_164, 0, 1, &a4, &a5, 4u);
-        cAtariInfo::init0(&a1->atari_2B4, 0.0, 0.0, 0.0, 800.0, 700.0, 700.0, 3000.0, 1, 0x2000u, 0xAu);
-        a1->State_30C.m_LightFlag_4 |= 1u;
-        a1->atari_2B4.m_flag_1A &= 0xFCFFu;
-        switch ( a1->type_101 )
+        vec2.x = v3;
+        em382->be_flag_4 |= 0x1000u;
+        vec2.y = v3;
+        vec2.z = v3;
+        em382->pXFlip_2AC = (int16_t *)&unk_7F83B0;
+        vec3.x = 10000.0;
+        vec3.y = 10000.0;
+        vec3.z = 10000.0;
+        cLightInfo::init2(&em382->LightInfo_164, 0, 1, &vec2, &vec3, 4u);
+        cAtariInfo::init0(&em382->atari_2B4, 0.0, 0.0, 0.0, 800.0, 700.0, 700.0, 3000.0, 1, 0x2000u, 0xAu);
+        em382->State_30C.m_LightFlag_4 |= 1u;
+        em382->atari_2B4.m_flag_1A &= 0xFCFFu;
+        switch ( em382->type_101 )
         {
-          case 1u:
-          case 2u:
-            em38YarareInitTentacle(a1);
+          case 1:
+          case 2:
+            em38YarareInitTentacle(em382);
             break;
-          case 3u:
-            em38YarareInitUpper(a1);
+          case 3:
+            em38YarareInitUpper(em382);
             break;
-          case 4u:
-            em38YarareInitLower(a1);
+          case 4:
+            em38YarareInitLower(em382);
             break;
           default:
-            em38YarareInitBody(a1);
+            em38YarareInitBody(em382);
             break;
         }
-        a1->target_offset0_388.x = 0.0;
-        a1->target_parts0_394 = 2;
-        a1->target_offset0_388.y = 0.0;
-        a1->target_parts1_404 = 2;
-        v5 = a1->pFile_380;
-        a1->target_offset0_388.z = 0.0;
-        a1->target_offset1_3F8.x = 0.0;
-        a1->target_offset1_3F8.y = 0.0;
-        a1->target_offset1_3F8.z = 0.0;
-        EspDataLoad((uint32_t)v5 + v5[0xB], 0x2Eu, ESP_DATALOAD_MULTI_OK);
-        a1->field_A43 = EspPullCoreKind();
-        v6 = EspPullCoreKind();
-        a1->field_A44 = v6;
-        if ( !a1->type_101 )
-          EstSet_0(a1, 0xFFFFFFFF, 0, 0, 0x2Eu, 4u, ESP_CORE_FLAG_NO_SUSPEND, v6, a1, 0);
+        em382->target_offset0_388.x = 0.0;
+        em382->target_parts0_394 = 2;
+        em382->target_offset0_388.y = 0.0;
+        em382->target_parts1_404 = 2;
+        pFile2 = em382->pFile_380;
+        em382->target_offset0_388.z = 0.0;
+        em382->target_offset1_3F8.x = 0.0;
+        em382->target_offset1_3F8.y = 0.0;
+        em382->target_offset1_3F8.z = 0.0;
+        EspDataLoad((uint32_t)pFile2 + pFile2[0xB], 0x2Eu, ESP_DATALOAD_MULTI_OK);
+        em382->field_A43 = EspPullCoreKind();
+        espPullCoreKindRet = EspPullCoreKind();
+        em382->field_A44 = espPullCoreKindRet;
+        if ( !em382->type_101 )
+          EstSet_0(em382, 0xFFFFFFFF, 0, 0, 0x2Eu, 4u, ESP_CORE_FLAG_NO_SUSPEND, espPullCoreKindRet, em382, 0);
         CtrlCtrl11 = GetCtrlCtrl11();
-        a1->field_A0C = 0.0;
-        a1->cctrl11Ptr_A24 = CtrlCtrl11;
-        a1->field_A10 = 0.0;
-        a1->flags_408 = 0;
-        a1->deltaTimeRelated_A1C = 240.0;
-        a1->deltaTimeRelated_A1C = 1.0 - pG->deltaTime_70 + 240.0;
-        a1->field_A20 = 0;
-        a1->Atk_wait_A18 = 270.0;
-        a1->Atk_wait_A18 = 1.0 - pG->deltaTime_70 + 270.0;
-        a1->field_A40 = 6;
-        a1->field_A48 = 0.0;
-        a1->deltaTimeRelated_A34 = 0x280;
-        em38WeakInit(a1);
-        em38RootInit(a1);
-        switch ( a1->type_101 )
+        em382->field_A0C = 0.0;
+        em382->cctrl11Ptr_A24 = CtrlCtrl11;
+        em382->field_A10 = 0.0;
+        em382->flags_408 = 0;
+        em382->deltaTimeRelated_A1C = 240.0;
+        em382->deltaTimeRelated_A1C = 1.0 - pG->deltaTime_70 + 240.0;
+        em382->field_A20 = 0;
+        em382->Atk_wait_A18 = 270.0;
+        em382->Atk_wait_A18 = 1.0 - pG->deltaTime_70 + 270.0;
+        em382->field_A40 = 6;
+        em382->field_A48 = 0.0;
+        em382->deltaTimeRelated_A34 = 0x280;
+        em38WeakInit(em382);
+        em38RootInit(em382);
+        switch ( em382->type_101 )
         {
-          case 1u:
-          case 2u:
-            v8 = a1->pFile_380;
-            *(_DWORD *)&a1->r_no_0_FC = 0x501;
-            MotionSetCore(a1, &a1->Motion_1D8, (uint16_t *)((char *)v8 + v8[0x2F]), 0, 0, (MOTION_FLAGS_mb)5u, 0.0, 0);
-            a1->hp_324 = 0xC8;
+          case 1:
+          case 2:
+            pFile3 = em382->pFile_380;
+            *(uint32_t *)&em382->r_no_0_FC = 0x501;
+            MotionSetCore(em382, &em382->Motion_1D8, (uint16_t *)((char *)pFile3 + pFile3[0x2F]), 0, 0, (MOTION_FLAGS_mb)5u, 0.0, 0);
+            em382->hp_324 = 0xC8;
             break;
-          case 3u:
-            cEm::setStatus(a1, EM_STATUS_ACTIVE);
-            v9 = a1->pFile_380;
-            *(_DWORD *)&a1->r_no_0_FC = 0xE01;
-            MotionSetCore(a1, &a1->Motion_1D8, (uint16_t *)((char *)v9 + v9[0x29]), 0, 0, (MOTION_FLAGS_mb)1u, 0.0, 0);
+          case 3:
+            cEm::setStatus(em382, EM_STATUS_ACTIVE);
+            pFile4 = em382->pFile_380;
+            *(uint32_t *)&em382->r_no_0_FC = 0xE01;
+            MotionSetCore(em382, &em382->Motion_1D8, (uint16_t *)((char *)pFile4 + pFile4[0x29]), 0, 0, (MOTION_FLAGS_mb)1u, 0.0, 0);
             break;
-          case 4u:
-            v10 = a1->pFile_380;
-            *(_DWORD *)&a1->r_no_0_FC = 0x1001;
+          case 4:
+            pFile5 = em382->pFile_380;
+            *(uint32_t *)&em382->r_no_0_FC = 0x1001;
             MotionSetCore(
-              a1,
-              &a1->Motion_1D8,
-              (uint16_t *)((char *)v10 + v10[0x50]),
+              em382,
+              &em382->Motion_1D8,
+              (uint16_t *)((char *)pFile5 + pFile5[0x50]),
               0,
               0,
               (MOTION_FLAGS_mb)5u,
@@ -1822,13 +1841,13 @@ LABEL_12:
               0);
             break;
           default:
-            cEm::setStatus(a1, EM_STATUS_ACTIVE);
-            v11 = a1->pFile_380;
-            *(_DWORD *)&a1->r_no_0_FC = 1;
+            cEm::setStatus(em382, EM_STATUS_ACTIVE);
+            pFile6 = em382->pFile_380;
+            *(uint32_t *)&em382->r_no_0_FC = 1;
             MotionSetCore(
-              a1,
-              &a1->Motion_1D8,
-              (uint16_t *)((char *)v11 + v11[0xC]),
+              em382,
+              &em382->Motion_1D8,
+              (uint16_t *)((char *)pFile6 + pFile6[0xC]),
               0,
               0,
               (MOTION_FLAGS_mb)1u,
@@ -1836,22 +1855,19 @@ LABEL_12:
               0);
             break;
         }
-        MotionMove(a1, 0);
-        ((void (__cdecl *)(cEm38 *))*(&em38_R1_move_tbl + 2 * a1->r_no_1_FD))(a1);
-        (*(&em38_R0_move_tbl_4 + 2 * a1->r_no_1_FD))(a1);
+        MotionMove(em382, 0);
+        ((void (__cdecl *)(cEm38 *))*(&em38_R1_move_tbl + 2 * em382->r_no_1_FD))(em382);
+        (*(&em38_R0_move_tbl_4 + 2 * em382->r_no_1_FD))(em382);
       }
       else
       {
 LABEL_4:
         cLog::err_nullsubver(0, 0, "em38() ModelInit failed.");
-        a1->r_no_0_FC = 0xFF;
+        em382->r_no_0_FC = 0xFF;
       }
       return;
   }
 }
-// 136F70: using guessed type int __cdecl em38_R1_br_Dummy_nullsub(_DWORD);
-// 7F8318: using guessed type int (*em38_R1_move_tbl)();
-// 7F831C: using guessed type int (__cdecl *em38_R0_move_tbl_4)(cModel *pEm);
 
 //======================================================================
 // em38_R1_Wait
@@ -1859,72 +1875,72 @@ LABEL_4:
 // 1.1.0 FO: 0x0013A580 | RVA: 0x0013B180 | VA: 0x0053B180 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl em38_R1_Wait(cEm38 *a1)
+void em38_R1_Wait(cEm38 *pEm2)
 {
-  cParts *PartsPtr; // edi
-  int v3; // eax
-  double v4; // st7
-  double v5; // st7
-  double v6; // st6
-  unsigned __int16 *v7; // [esp-10h] [ebp-24h]
-  unsigned __int16 *v8; // [esp-Ch] [ebp-20h]
-  unsigned __int16 *v9; // [esp-8h] [ebp-1Ch]
-  MOTION_FLAGS_mb a4; // [esp+4h] [ebp-10h]
-  float v11; // [esp+10h] [ebp-4h]
-  float pEm; // [esp+1Ch] [ebp+8h]
-  float pEma; // [esp+1Ch] [ebp+8h]
-  float pEmb; // [esp+1Ch] [ebp+8h]
-  float pEmc; // [esp+1Ch] [ebp+8h]
-  float pEmd; // [esp+1Ch] [ebp+8h]
+  cParts *PartsPtr;
+  int v3;
+  double v4;
+  double v5;
+  double v6;
+  uint16_t *ptr;
+  uint16_t *ptr2;
+  uint16_t *ptr3;
+  MOTION_FLAGS_mb motionFlags;
+  float v11;
+  float pEm;
+  float pEma;
+  float pEmb;
+  float pEmc;
+  float pEmd;
 
-  PartsPtr = cModel::getPartsPtr(a1, 4);
-  if ( a1->r_no_2_FE )
+  PartsPtr = cModel::getPartsPtr(pEm2, 4);
+  if ( pEm2->r_no_2_FE )
   {
-    if ( a1->r_no_2_FE != 1 )
+    if ( pEm2->r_no_2_FE != 1 )
       return;
   }
   else
   {
-    a1->ptr_A54[0] = (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0xC));
-    a1->ptr_A54[1] = (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0xE));
-    a1->ptr_A54[2] = (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0xD));
-    a1->motionFlags_A6C = 5;
-    a1->deltaTimeRelated_A4C = 0.0;
-    a1->field_A50 = 0.0;
-    a1->deltaTimeRelated_40C = 0.0;
+    pEm2->ptr_A54[0] = (uint16_t *)((char *)pEm2->pFile_380 + *((uint32_t *)pEm2->pFile_380 + 0xC));
+    pEm2->ptr_A54[1] = (uint16_t *)((char *)pEm2->pFile_380 + *((uint32_t *)pEm2->pFile_380 + 0xE));
+    pEm2->ptr_A54[2] = (uint16_t *)((char *)pEm2->pFile_380 + *((uint32_t *)pEm2->pFile_380 + 0xD));
+    pEm2->motionFlags_A6C = 5;
+    pEm2->deltaTimeRelated_A4C = 0.0;
+    pEm2->field_A50 = 0.0;
+    pEm2->deltaTimeRelated_40C = 0.0;
     v3 = (Rnd() & 1) + 2;
     pEm = (float)v3;
-    a1->deltaTimeRelated_A3C = pEm;
+    pEm2->deltaTimeRelated_A3C = pEm;
     if ( v3 > 1 )
-      a1->deltaTimeRelated_A3C = pEm + 1.0 - pG->deltaTime_70;
-    ++a1->r_no_2_FE;
+      pEm2->deltaTimeRelated_A3C = pEm + 1.0 - pG->deltaTime_70;
+    ++pEm2->r_no_2_FE;
   }
-  pEma = Muku(&PartsPtr->world_70, &pPL->pos_94, a1->ang_A0.y, 3.1415927);
+  pEma = Muku(&PartsPtr->world_70, &pPL->pos_94, pEm2->ang_A0.y, 3.1415927);
   v4 = pEma;
   if ( pEma >= 0.0 )
     v11 = pEma;
   else
     v11 = -v4;
   if ( v4 > 0.6981317202250164 )
-    v4 = (float)0.69813174;
+    v4 = 0.69813174f;
   if ( v4 < -0.6981317202250164 )
     v4 = (float)-0.69813174;
   pEmb = v4 * 365.260584231598;
-  a4 = (unsigned __int16)a1->motionFlags_A6C;
-  v9 = a1->ptr_A54[2];
-  v8 = a1->ptr_A54[1];
-  v7 = a1->ptr_A54[0];
-  a1->field_A48 = a1->field_A48 * 0.9800000190734863 + pEmb * 0.01999999955296516;
-  em38BlendMotSet(0, a1, v7, v8, v9, 0, 0, a4);
-  if ( MotionMove(a1, 0) )
+  motionFlags = (uint16_t)pEm2->motionFlags_A6C;
+  ptr3 = pEm2->ptr_A54[2];
+  ptr2 = pEm2->ptr_A54[1];
+  ptr = pEm2->ptr_A54[0];
+  pEm2->field_A48 = pEm2->field_A48 * 0.9800000190734863 + pEmb * 0.01999999955296516;
+  em38BlendMotSet(0, pEm2, ptr, ptr2, ptr3, 0, 0, motionFlags);
+  if ( MotionMove(pEm2, 0) )
   {
-    a1->deltaTimeRelated_40C = pG->deltaTime_70 + a1->deltaTimeRelated_40C;
-    if ( pG->dynamicDifficultyLevel_4F98 >= 2u || a1->deltaTimeRelated_40C > 1.0 || Rnd() % 0xA < 5 )
+    pEm2->deltaTimeRelated_40C = pG->deltaTime_70 + pEm2->deltaTimeRelated_40C;
+    if ( pG->dynamicDifficultyLevel_4F98 >= 2u || pEm2->deltaTimeRelated_40C > 1.0 || Rnd() % 0xA < 5 )
     {
       v5 = 0.0;
-      if ( a1->Atk_wait_A18 <= 0.0 )
+      if ( pEm2->Atk_wait_A18 <= 0.0 )
       {
-        pEmc = a1->field_A48 - pEmb;
+        pEmc = pEm2->field_A48 - pEmb;
         v6 = pEmc;
         if ( pEmc < 0.0 )
         {
@@ -1935,16 +1951,16 @@ void __cdecl em38_R1_Wait(cEm38 *a1)
         {
           if ( Rnd() % 0xA >= 4 && v11 < 0.7853981852531433 )
           {
-            *(_DWORD *)&a1->r_no_0_FC = 0x301;
+            *(uint32_t *)&pEm2->r_no_0_FC = 0x301;
             return;
           }
           v5 = 0.0;
         }
       }
-      if ( v5 >= a1->deltaTimeRelated_A3C )
-        *(_DWORD *)&a1->r_no_0_FC = 0x101;
+      if ( v5 >= pEm2->deltaTimeRelated_A3C )
+        *(uint32_t *)&pEm2->r_no_0_FC = 0x101;
       else
-        a1->deltaTimeRelated_A3C = a1->deltaTimeRelated_A3C - pG->deltaTime_70;
+        pEm2->deltaTimeRelated_A3C = pEm2->deltaTimeRelated_A3C - pG->deltaTime_70;
     }
   }
 }
@@ -1955,125 +1971,125 @@ void __cdecl em38_R1_Wait(cEm38 *a1)
 // 1.1.0 FO: 0x0013A8D0 | RVA: 0x0013B4D0 | VA: 0x0053B4D0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl em38_R1_HeadUp(cEm38 *a1)
+void em38_R1_HeadUp(cEm38 *pEm2)
 {
-  cParts *PartsPtr; // eax
-  GLOBAL_WK *v3; // ecx
-  cEm38 *v4; // eax
-  cEm38 *v5; // eax
-  uint32_t motionFlags_A6C; // eax
-  unsigned __int16 *v7; // ecx
-  double v8; // st7
-  unsigned __int16 *v9; // edx
-  uint32_t v10; // edx
-  unsigned __int16 *v11; // eax
-  double v12; // st7
-  unsigned __int16 *v13; // ecx
-  cEm38 *v14; // ecx
-  cEm38 *v15; // edx
-  unsigned __int16 *v16; // edx
-  unsigned __int16 *v17; // [esp-10h] [ebp-20h]
-  unsigned __int16 *v18; // [esp-Ch] [ebp-1Ch]
-  unsigned __int16 *v19; // [esp-8h] [ebp-18h]
-  uint32_t a4; // [esp+4h] [ebp-Ch]
-  float pEm; // [esp+18h] [ebp+8h]
-  float pEma; // [esp+18h] [ebp+8h]
+  cParts *PartsPtr;
+  GLOBAL_WK *game;
+  cEm38 *siblingPtr;
+  cEm38 *siblingPtr2;
+  uint32_t motionFlags;
+  uint16_t *ptr;
+  double v8;
+  uint16_t *ptr2;
+  uint32_t motionFlags2;
+  uint16_t *ptr3;
+  double v12;
+  uint16_t *ptr4;
+  cEm38 *siblingPtr3;
+  cEm38 *em38;
+  uint16_t *ptr5;
+  uint16_t *ptr6;
+  uint16_t *ptr7;
+  uint16_t *ptr8;
+  uint32_t motionFlags3;
+  float pEm;
+  float pEma;
 
-  PartsPtr = cModel::getPartsPtr(a1, 4);
-  switch ( a1->r_no_2_FE )
+  PartsPtr = cModel::getPartsPtr(pEm2, 4);
+  switch ( pEm2->r_no_2_FE )
   {
-    case 0u:
-      a1->ptr_A54[0] = (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x20));
-      a1->ptr_A54[1] = (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x23));
-      a1->ptr_A54[2] = (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x22));
-      a1->ptr_A54[3] = (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x21));
-      a1->motionFlags_A6C = 1;
-      a1->deltaTimeRelated_A4C = 30.0;
-      v3 = pG;
-      a1->deltaTimeRelated_A4C = 1.0 - pG->deltaTime_70 + 30.0;
-      a1->field_A50 = 0.0;
-      v4 = a1->siblingPtr_9B4[1];
-      if ( v4 )
+    case 0:
+      pEm2->ptr_A54[0] = (uint16_t *)((char *)pEm2->pFile_380 + *((uint32_t *)pEm2->pFile_380 + 0x20));
+      pEm2->ptr_A54[1] = (uint16_t *)((char *)pEm2->pFile_380 + *((uint32_t *)pEm2->pFile_380 + 0x23));
+      pEm2->ptr_A54[2] = (uint16_t *)((char *)pEm2->pFile_380 + *((uint32_t *)pEm2->pFile_380 + 0x22));
+      pEm2->ptr_A54[3] = (uint16_t *)((char *)pEm2->pFile_380 + *((uint32_t *)pEm2->pFile_380 + 0x21));
+      pEm2->motionFlags_A6C = 1;
+      pEm2->deltaTimeRelated_A4C = 30.0;
+      game = pG;
+      pEm2->deltaTimeRelated_A4C = 1.0 - pG->deltaTime_70 + 30.0;
+      pEm2->field_A50 = 0.0;
+      siblingPtr = pEm2->siblingPtr_9B4[1];
+      if ( siblingPtr )
       {
-        v4->Atk_wait_A18 = 120.0;
-        v4->Atk_wait_A18 = 1.0 - v3->deltaTime_70 + 120.0;
+        siblingPtr->Atk_wait_A18 = 120.0;
+        siblingPtr->Atk_wait_A18 = 1.0 - game->deltaTime_70 + 120.0;
       }
-      v5 = a1->siblingPtr_9B4[2];
-      if ( v5 )
+      siblingPtr2 = pEm2->siblingPtr_9B4[2];
+      if ( siblingPtr2 )
       {
-        v5->Atk_wait_A18 = 180.0;
-        v5->Atk_wait_A18 = 1.0 - v3->deltaTime_70 + 180.0;
+        siblingPtr2->Atk_wait_A18 = 180.0;
+        siblingPtr2->Atk_wait_A18 = 1.0 - game->deltaTime_70 + 180.0;
       }
-      ++a1->r_no_2_FE;
+      ++pEm2->r_no_2_FE;
       goto LABEL_7;
-    case 1u:
+    case 1:
 LABEL_7:
-      motionFlags_A6C = a1->motionFlags_A6C;
-      v7 = a1->ptr_A54[2];
-      v8 = a1->field_A48 * 0.9800000190734863;
-      v9 = a1->ptr_A54[1];
-      a1->flags_408 |= 0x20u;
-      a1->field_A48 = v8;
-      em38BlendMotSet(a1->ptr_A54[3], a1, a1->ptr_A54[0], v9, v7, 0, 0, (MOTION_FLAGS_mb)motionFlags_A6C);
-      if ( MotionMove(a1, 0) )
+      motionFlags = pEm2->motionFlags_A6C;
+      ptr = pEm2->ptr_A54[2];
+      v8 = pEm2->field_A48 * 0.9800000190734863;
+      ptr2 = pEm2->ptr_A54[1];
+      pEm2->flags_408 |= 0x20u;
+      pEm2->field_A48 = v8;
+      em38BlendMotSet(pEm2->ptr_A54[3], pEm2, pEm2->ptr_A54[0], ptr2, ptr, 0, 0, (MOTION_FLAGS_mb)motionFlags);
+      if ( MotionMove(pEm2, 0) )
         goto LABEL_8;
       return;
-    case 2u:
-      a1->ptr_A54[0] = (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x1D));
-      a1->ptr_A54[1] = (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x1F));
-      a1->ptr_A54[2] = (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x1E));
-      a1->motionFlags_A6C = 5;
-      a1->deltaTimeRelated_A4C = 0.0;
-      a1->field_A50 = 0.0;
-      ++a1->r_no_2_FE;
+    case 2:
+      pEm2->ptr_A54[0] = (uint16_t *)((char *)pEm2->pFile_380 + *((uint32_t *)pEm2->pFile_380 + 0x1D));
+      pEm2->ptr_A54[1] = (uint16_t *)((char *)pEm2->pFile_380 + *((uint32_t *)pEm2->pFile_380 + 0x1F));
+      pEm2->ptr_A54[2] = (uint16_t *)((char *)pEm2->pFile_380 + *((uint32_t *)pEm2->pFile_380 + 0x1E));
+      pEm2->motionFlags_A6C = 5;
+      pEm2->deltaTimeRelated_A4C = 0.0;
+      pEm2->field_A50 = 0.0;
+      ++pEm2->r_no_2_FE;
       goto LABEL_10;
-    case 3u:
+    case 3:
 LABEL_10:
-      v10 = a1->motionFlags_A6C;
-      v11 = a1->ptr_A54[2];
-      v12 = a1->field_A48 * 0.9800000190734863;
-      v13 = a1->ptr_A54[1];
-      a1->flags_408 |= 0x20u;
-      a1->field_A48 = v12;
-      em38BlendMotSet(0, a1, a1->ptr_A54[0], v13, v11, 0, 0, (MOTION_FLAGS_mb)v10);
-      if ( MotionMove(a1, 0) )
+      motionFlags2 = pEm2->motionFlags_A6C;
+      ptr3 = pEm2->ptr_A54[2];
+      v12 = pEm2->field_A48 * 0.9800000190734863;
+      ptr4 = pEm2->ptr_A54[1];
+      pEm2->flags_408 |= 0x20u;
+      pEm2->field_A48 = v12;
+      em38BlendMotSet(0, pEm2, pEm2->ptr_A54[0], ptr4, ptr3, 0, 0, (MOTION_FLAGS_mb)motionFlags2);
+      if ( MotionMove(pEm2, 0) )
       {
-        v14 = a1->siblingPtr_9B4[1];
-        if ( !v14 || !a1->siblingPtr_9B4[2] || cEm38::ckIn(v14) && cEm38::ckIn(v15) )
+        siblingPtr3 = pEm2->siblingPtr_9B4[1];
+        if ( !siblingPtr3 || !pEm2->siblingPtr_9B4[2] || cEm38::ckIn(siblingPtr3) && cEm38::ckIn(em38) )
 LABEL_8:
-          ++a1->r_no_2_FE;
+          ++pEm2->r_no_2_FE;
         else
-          *(_DWORD *)&a1->r_no_0_FC = 0x201;
+          *(uint32_t *)&pEm2->r_no_0_FC = 0x201;
       }
       return;
-    case 4u:
-      a1->ptr_A54[0] = (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x24));
-      a1->ptr_A54[1] = (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x27));
-      a1->ptr_A54[2] = (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x26));
-      a1->ptr_A54[3] = (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x25));
-      a1->motionFlags_A6C = 1;
-      a1->deltaTimeRelated_A4C = 0.0;
-      a1->field_A50 = 0.0;
-      ++a1->r_no_2_FE;
+    case 4:
+      pEm2->ptr_A54[0] = (uint16_t *)((char *)pEm2->pFile_380 + *((uint32_t *)pEm2->pFile_380 + 0x24));
+      pEm2->ptr_A54[1] = (uint16_t *)((char *)pEm2->pFile_380 + *((uint32_t *)pEm2->pFile_380 + 0x27));
+      pEm2->ptr_A54[2] = (uint16_t *)((char *)pEm2->pFile_380 + *((uint32_t *)pEm2->pFile_380 + 0x26));
+      pEm2->ptr_A54[3] = (uint16_t *)((char *)pEm2->pFile_380 + *((uint32_t *)pEm2->pFile_380 + 0x25));
+      pEm2->motionFlags_A6C = 1;
+      pEm2->deltaTimeRelated_A4C = 0.0;
+      pEm2->field_A50 = 0.0;
+      ++pEm2->r_no_2_FE;
       goto LABEL_17;
-    case 5u:
+    case 5:
 LABEL_17:
-      a1->flags_408 |= 0x20u;
-      pEm = Muku(&PartsPtr->world_70, &pPL->pos_94, a1->ang_A0.y, 3.1415927);
+      pEm2->flags_408 |= 0x20u;
+      pEm = Muku(&PartsPtr->world_70, &pPL->pos_94, pEm2->ang_A0.y, 3.1415927);
       if ( pEm > 0.6981317202250164 )
         pEm = 0.69813174;
       if ( pEm < -0.6981317202250164 )
         pEm = -0.69813174;
-      a4 = a1->motionFlags_A6C;
+      motionFlags3 = pEm2->motionFlags_A6C;
       pEma = pEm * 365.260584231598;
-      v19 = a1->ptr_A54[2];
-      v18 = a1->ptr_A54[1];
-      v17 = a1->ptr_A54[0];
-      v16 = a1->ptr_A54[3];
-      a1->field_A48 = pEma * 0.01999999955296516 + a1->field_A48 * 0.9800000190734863;
-      em38BlendMotSet(v16, a1, v17, v18, v19, 0, 0, (MOTION_FLAGS_mb)a4);
-      if ( MotionMove(a1, 0) )
-        *(_DWORD *)&a1->r_no_0_FC = 1;
+      ptr8 = pEm2->ptr_A54[2];
+      ptr7 = pEm2->ptr_A54[1];
+      ptr6 = pEm2->ptr_A54[0];
+      ptr5 = pEm2->ptr_A54[3];
+      pEm2->field_A48 = pEma * 0.01999999955296516 + pEm2->field_A48 * 0.9800000190734863;
+      em38BlendMotSet(ptr5, pEm2, ptr6, ptr7, ptr8, 0, 0, (MOTION_FLAGS_mb)motionFlags3);
+      if ( MotionMove(pEm2, 0) )
+        *(uint32_t *)&pEm2->r_no_0_FC = 1;
       break;
     default:
       return;
@@ -2087,73 +2103,73 @@ LABEL_17:
 // 1.1.0 FO: 0x0013AD70 | RVA: 0x0013B970 | VA: 0x0053B970 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl em38_R1_Atk(cEm38 *a1)
+void em38_R1_Atk(cEm38 *em38)
 {
-  cParts *PartsPtr; // edi
-  uint8_t v3; // al
-  cEm38 *v4; // eax
-  float pMod; // [esp+1Ch] [ebp+8h]
-  float pModa; // [esp+1Ch] [ebp+8h]
+  cParts *PartsPtr;
+  uint8_t v3;
+  cEm38 *siblingPtr;
+  float pMod;
+  float pModa;
 
-  PartsPtr = cModel::getPartsPtr(a1, 4);
-  if ( a1->r_no_2_FE )
+  PartsPtr = cModel::getPartsPtr(em38, 4);
+  if ( em38->r_no_2_FE )
   {
-    if ( a1->r_no_2_FE != 1 )
+    if ( em38->r_no_2_FE != 1 )
       return;
   }
   else
   {
-    a1->ptr_A54[0] = (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0xF));
-    a1->ptr_A54[3] = (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x10));
-    a1->ptr_A54[1] = (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x12));
-    a1->ptr_A54[2] = (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x11));
-    a1->motionFlags_A6C = 5;
-    a1->deltaTimeRelated_A4C = 30.0;
-    a1->deltaTimeRelated_A4C = 1.0 - pG->deltaTime_70 + 30.0;
-    a1->field_A50 = 0.0;
-    v3 = a1->field_A40;
+    em38->ptr_A54[0] = (uint16_t *)((char *)em38->pFile_380 + *((uint32_t *)em38->pFile_380 + 0xF));
+    em38->ptr_A54[3] = (uint16_t *)((char *)em38->pFile_380 + *((uint32_t *)em38->pFile_380 + 0x10));
+    em38->ptr_A54[1] = (uint16_t *)((char *)em38->pFile_380 + *((uint32_t *)em38->pFile_380 + 0x12));
+    em38->ptr_A54[2] = (uint16_t *)((char *)em38->pFile_380 + *((uint32_t *)em38->pFile_380 + 0x11));
+    em38->motionFlags_A6C = 5;
+    em38->deltaTimeRelated_A4C = 30.0;
+    em38->deltaTimeRelated_A4C = 1.0 - pG->deltaTime_70 + 30.0;
+    em38->field_A50 = 0.0;
+    v3 = em38->field_A40;
     if ( v3 == 1 || v3 == 7 )
     {
-      a1->field_A40 = 2;
-      a1->deltaTimeRelated_A38 = 150.0;
-      a1->deltaTimeRelated_A38 = 1.0 - pG->deltaTime_70 + 150.0;
+      em38->field_A40 = 2;
+      em38->deltaTimeRelated_A38 = 150.0;
+      em38->deltaTimeRelated_A38 = 1.0 - pG->deltaTime_70 + 150.0;
     }
-    v4 = a1->siblingPtr_9B4[3];
-    a1->field_A41 = 0;
-    if ( v4 && v4->type_101 == 3 )
-      *(_DWORD *)&v4->r_no_0_FC = 0xF01;
-    EstSet_0(a1, 0xFFFFFFFF, 0, 0, 0x2Eu, 6u, ESP_CORE_FLAG_NO_SUSPEND, a1->field_A43, a1, 0);
-    a1->deltaTimeRelated_40C = 15.0;
-    a1->deltaTimeRelated_40C = 1.0 - pG->deltaTime_70 + 15.0;
-    ++a1->r_no_2_FE;
+    siblingPtr = em38->siblingPtr_9B4[3];
+    em38->field_A41 = 0;
+    if ( siblingPtr && siblingPtr->type_101 == 3 )
+      *(uint32_t *)&siblingPtr->r_no_0_FC = 0xF01;
+    EstSet_0(em38, 0xFFFFFFFF, 0, 0, 0x2Eu, 6u, ESP_CORE_FLAG_NO_SUSPEND, em38->field_A43, em38, 0);
+    em38->deltaTimeRelated_40C = 15.0;
+    em38->deltaTimeRelated_40C = 1.0 - pG->deltaTime_70 + 15.0;
+    ++em38->r_no_2_FE;
   }
-  a1->flags_408 |= 0x80u;
-  if ( a1->deltaTimeRelated_40C > 0.0 )
+  em38->flags_408 |= 0x80u;
+  if ( em38->deltaTimeRelated_40C > 0.0 )
   {
-    a1->deltaTimeRelated_40C = a1->deltaTimeRelated_40C - pG->deltaTime_70;
-    pMod = Muku(&PartsPtr->world_70, &pPL->pos_94, a1->ang_A0.y, 3.1415927);
+    em38->deltaTimeRelated_40C = em38->deltaTimeRelated_40C - pG->deltaTime_70;
+    pMod = Muku(&PartsPtr->world_70, &pPL->pos_94, em38->ang_A0.y, 3.1415927);
     if ( pMod > 0.6981317202250164 )
       pMod = 0.69813174;
     if ( pMod < -0.6981317202250164 )
       pMod = -0.69813174;
     pModa = pMod * 365.260584231598;
-    a1->field_A48 = pModa * 0.004999999888241291 + a1->field_A48 * 0.9950000047683716;
+    em38->field_A48 = pModa * 0.004999999888241291 + em38->field_A48 * 0.9950000047683716;
   }
   em38BlendMotSet(
-    a1->ptr_A54[3],
-    a1,
-    a1->ptr_A54[0],
-    a1->ptr_A54[1],
-    a1->ptr_A54[2],
+    em38->ptr_A54[3],
+    em38,
+    em38->ptr_A54[0],
+    em38->ptr_A54[1],
+    em38->ptr_A54[2],
     0,
     0,
-    (MOTION_FLAGS_mb)a1->motionFlags_A6C);
-  if ( MotionMove(a1, 0) )
+    (MOTION_FLAGS_mb)em38->motionFlags_A6C);
+  if ( MotionMove(em38, 0) )
   {
     GameAddPoint(LVADD_ESCAPEATTACK);
-    a1->Atk_wait_A18 = 210.0;
-    a1->Atk_wait_A18 = 1.0 - pG->deltaTime_70 + 210.0;
-    *(_DWORD *)&a1->r_no_0_FC = 1;
+    em38->Atk_wait_A18 = 210.0;
+    em38->Atk_wait_A18 = 1.0 - pG->deltaTime_70 + 210.0;
+    *(uint32_t *)&em38->r_no_0_FC = 1;
   }
 }
 
@@ -2163,37 +2179,37 @@ void __cdecl em38_R1_Atk(cEm38 *a1)
 // 1.1.0 FO: 0x0013B0A0 | RVA: 0x0013BCA0 | VA: 0x0053BCA0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl em38_R1_AtkHit(cEm38 *a1)
+void em38_R1_AtkHit(cEm38 *em38)
 {
-  cEm38 *v1; // eax
+  cEm38 *siblingPtr;
 
-  a1->flags_408 |= 0x10u;
-  a1->m_DmgInfo_328.m_Timer_5 = 0x1E;
-  v1 = a1->siblingPtr_9B4[3];
-  if ( v1 )
-    v1->m_DmgInfo_328.m_Timer_5 = 0x1E;
-  if ( !a1->r_no_2_FE )
+  em38->flags_408 |= 0x10u;
+  em38->m_DmgInfo_328.m_Timer_5 = 0x1E;
+  siblingPtr = em38->siblingPtr_9B4[3];
+  if ( siblingPtr )
+    siblingPtr->m_DmgInfo_328.m_Timer_5 = 0x1E;
+  if ( !em38->r_no_2_FE )
   {
     MotionSetCore(
-      a1,
-      &a1->Motion_1D8,
-      (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x1C)),
+      em38,
+      &em38->Motion_1D8,
+      (uint16_t *)((char *)em38->pFile_380 + *((uint32_t *)em38->pFile_380 + 0x1C)),
       0,
       0,
       (MOTION_FLAGS_mb)1u,
       0.0,
       0);
     PlSetFace(FACE_SURPRISE);
-    SetPlDamage(a1, plem38_AtkHit);
-    a1->field_A48 = 0.0;
-    EstSet_0(a1, 0xFFFFFFFF, 0, 0, 0x2Eu, 8u, ESP_CORE_FLAG_NONE, 0, a1, 0);
-    SndCall(8u, 0x21u, &a1->pos_94, a1->id_100, 0, a1);
-    ++a1->r_no_2_FE;
+    SetPlDamage(em38, plem38_AtkHit);
+    em38->field_A48 = 0.0;
+    EstSet_0(em38, 0xFFFFFFFF, 0, 0, 0x2Eu, 8u, ESP_CORE_FLAG_NONE, 0, em38, 0);
+    SndCall(8u, 0x21u, &em38->pos_94, em38->id_100, 0, em38);
+    ++em38->r_no_2_FE;
     goto LABEL_7;
   }
-  if ( a1->r_no_2_FE == 1 )
+  if ( em38->r_no_2_FE == 1 )
 LABEL_7:
-    MotionMove(a1, 0);
+    MotionMove(em38, 0);
 }
 
 //======================================================================
@@ -2202,78 +2218,78 @@ LABEL_7:
 // 1.1.0 FO: 0x0013B1A0 | RVA: 0x0013BDA0 | VA: 0x0053BDA0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl em38_R1_T_Wait(cEm38 *a1)
+void em38_R1_T_Wait(cEm38 *em38)
 {
-  uint16_t *v1; // ecx
-  cEm38 *v2; // ecx
-  uint16_t v3; // ax
-  unsigned __int16 v4; // dx
-  float start_seq_frame; // [esp+0h] [ebp-14h]
+  uint16_t *pMot;
+  cEm38 *siblingPtr;
+  uint16_t v3;
+  uint16_t v4;
+  float start_seq_frame;
 
-  if ( a1->r_no_2_FE )
+  if ( em38->r_no_2_FE )
   {
-    if ( a1->r_no_2_FE != 1 )
+    if ( em38->r_no_2_FE != 1 )
       goto LABEL_25;
   }
   else
   {
     start_seq_frame = 0.0;
-    v1 = (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x2F));
-    if ( a1->type_101 == 2 )
-      MotionSetCore(a1, &a1->Motion_1D8, v1, 0, 0x1Eu, (MOTION_FLAGS_mb)5u, start_seq_frame, 0);
+    pMot = (uint16_t *)((char *)em38->pFile_380 + *((uint32_t *)em38->pFile_380 + 0x2F));
+    if ( em38->type_101 == 2 )
+      MotionSetCore(em38, &em38->Motion_1D8, pMot, 0, 0x1Eu, (MOTION_FLAGS_mb)5u, start_seq_frame, 0);
     else
-      MotionSetCore(a1, &a1->Motion_1D8, v1, 0, 0x1Eu, (MOTION_FLAGS_mb)0x45u, start_seq_frame, 0);
-    ++a1->r_no_2_FE;
+      MotionSetCore(em38, &em38->Motion_1D8, pMot, 0, 0x1Eu, (MOTION_FLAGS_mb)0x45u, start_seq_frame, 0);
+    ++em38->r_no_2_FE;
   }
-  MotionMove(a1, 0);
-  v2 = a1->siblingPtr_9B4[0];
-  if ( v2 && v2->hp_324 <= 0 )
+  MotionMove(em38, 0);
+  siblingPtr = em38->siblingPtr_9B4[0];
+  if ( siblingPtr && siblingPtr->hp_324 <= 0 )
   {
-    *(_DWORD *)&a1->r_no_0_FC = 0x801;
+    *(uint32_t *)&em38->r_no_0_FC = 0x801;
     goto LABEL_25;
   }
-  if ( a1->hp_324 <= 1 )
+  if ( em38->hp_324 <= 1 )
   {
-    *(_DWORD *)&a1->r_no_0_FC = 0x801;
+    *(uint32_t *)&em38->r_no_0_FC = 0x801;
     goto LABEL_25;
   }
-  if ( a1->Atk_wait_A18 <= 0.0 )
+  if ( em38->Atk_wait_A18 <= 0.0 )
   {
     if ( pPL->pos_94.y <= 2000.0 )
     {
       if ( pG->dynamicDifficultyLevel_4F98 >= 2u )
-        *(_DWORD *)&a1->r_no_0_FC = 0xC01;
+        *(uint32_t *)&em38->r_no_0_FC = 0xC01;
     }
     else
     {
-      if ( !v2 )
+      if ( !siblingPtr )
         goto LABEL_22;
-      if ( cEm38::ckHeadUp(v2) )
+      if ( cEm38::ckHeadUp(siblingPtr) )
       {
-        *(_DWORD *)&a1->r_no_0_FC = 0xB01;
+        *(uint32_t *)&em38->r_no_0_FC = 0xB01;
         goto LABEL_25;
       }
-      if ( Rnd() % 0xA >= 2 || cEm38::ckCritical(a1->siblingPtr_9B4[0]) || pG->dynamicDifficultyLevel_4F98 < 2u )
+      if ( Rnd() % 0xA >= 2 || cEm38::ckCritical(em38->siblingPtr_9B4[0]) || pG->dynamicDifficultyLevel_4F98 < 2u )
 LABEL_22:
-        *(_DWORD *)&a1->r_no_0_FC = 0x901;
+        *(uint32_t *)&em38->r_no_0_FC = 0x901;
       else
-        *(_DWORD *)&a1->r_no_0_FC = 0xA01;
+        *(uint32_t *)&em38->r_no_0_FC = 0xA01;
     }
   }
 LABEL_25:
-  if ( a1->field_A28 )
+  if ( em38->field_A28 )
   {
-    v3 = a1->field_A28;
+    v3 = em38->field_A28;
     v4 = (int)(pG->deltaTime_70 * 64.0);
     if ( v3 <= v4 )
-      a1->field_A28 = 0;
+      em38->field_A28 = 0;
     else
-      a1->field_A28 = v3 - v4;
+      em38->field_A28 = v3 - v4;
   }
   else
   {
-    a1->field_A28 = 0xF00;
-    SndCall(8u, 0, &a1->pos_94, a1->id_100, 0, a1);
+    em38->field_A28 = 0xF00;
+    SndCall(8u, 0, &em38->pos_94, em38->id_100, 0, em38);
   }
 }
 
@@ -2283,62 +2299,62 @@ LABEL_25:
 // 1.1.0 FO: 0x0013B3F0 | RVA: 0x0013BFF0 | VA: 0x0053BFF0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl em38_R1_T_CatchHit(cEm38 *a1)
+void em38_R1_T_CatchHit(cEm38 *em38)
 {
-  _DWORD *pFile_380; // eax
-  uint16_t *v2; // edx
-  uint16_t *v3; // ecx
-  cEm38 *v4; // eax
-  cParts *PartsPtr; // eax
-  float start_seq_frame; // [esp+0h] [ebp-Ch]
+  uint32_t *pFile;
+  uint16_t *pMot;
+  uint16_t *pSeq;
+  cEm38 *siblingPtr;
+  cParts *PartsPtr;
+  float start_seq_frame;
 
-  a1->flags_408 |= 0x10u;
-  if ( a1->r_no_2_FE )
+  em38->flags_408 |= 0x10u;
+  if ( em38->r_no_2_FE )
   {
-    if ( a1->r_no_2_FE != 1 )
+    if ( em38->r_no_2_FE != 1 )
       return;
   }
   else
   {
-    pFile_380 = a1->pFile_380;
+    pFile = em38->pFile_380;
     start_seq_frame = 0.0;
-    v2 = (uint16_t *)((char *)pFile_380 + pFile_380[0x3E]);
-    v3 = (uint16_t *)((char *)pFile_380 + pFile_380[0x3F]);
-    if ( a1->type_101 == 2 )
+    pMot = (uint16_t *)((char *)pFile + pFile[0x3E]);
+    pSeq = (uint16_t *)((char *)pFile + pFile[0x3F]);
+    if ( em38->type_101 == 2 )
     {
-      MotionSetCore(a1, &a1->Motion_1D8, v2, v3, 0, (MOTION_FLAGS_mb)1u, start_seq_frame, 0);
+      MotionSetCore(em38, &em38->Motion_1D8, pMot, pSeq, 0, (MOTION_FLAGS_mb)1u, start_seq_frame, 0);
       PlSetFace(FACE_SURPRISE);
-      SetPlDamage(a1, plem38_CatchHit);
+      SetPlDamage(em38, plem38_CatchHit);
     }
     else
     {
-      MotionSetCore(a1, &a1->Motion_1D8, v2, v3, 0, (MOTION_FLAGS_mb)0x41u, start_seq_frame, 0);
+      MotionSetCore(em38, &em38->Motion_1D8, pMot, pSeq, 0, (MOTION_FLAGS_mb)0x41u, start_seq_frame, 0);
       PlSetFace(FACE_SURPRISE);
-      SetPlDamage(a1, plem38_CatchHit);
+      SetPlDamage(em38, plem38_CatchHit);
       pPL->r_no_3_FF = 1;
     }
-    a1->deltaTimeRelated_40C = 91.0;
-    a1->deltaTimeRelated_40C = 1.0 - pG->deltaTime_70 + 91.0;
-    EstSet_0(a1, 0xFFFFFFFF, 0, 0, 0x2Eu, 7u, ESP_CORE_FLAG_NONE, 0, a1, 0);
-    ++a1->r_no_2_FE;
+    em38->deltaTimeRelated_40C = 91.0;
+    em38->deltaTimeRelated_40C = 1.0 - pG->deltaTime_70 + 91.0;
+    EstSet_0(em38, 0xFFFFFFFF, 0, 0, 0x2Eu, 7u, ESP_CORE_FLAG_NONE, 0, em38, 0);
+    ++em38->r_no_2_FE;
   }
-  if ( a1->Motion_1D8.Seq_frame_B8 > 14.69999980926514 && a1->Motion_1D8.Seq_frame_B8 < 15.30000019073486 )
+  if ( em38->Motion_1D8.Seq_frame_B8 > 14.69999980926514 && em38->Motion_1D8.Seq_frame_B8 < 15.30000019073486 )
   {
-    v4 = a1->siblingPtr_9B4[3];
-    if ( v4 )
+    siblingPtr = em38->siblingPtr_9B4[3];
+    if ( siblingPtr )
     {
-      Ctrl11SetSeEm38(a1->cctrl11Ptr_A24, v4, 0x29u);
-      a1->deltaTimeRelated_A2C = 180.0;
-      a1->deltaTimeRelated_A2C = 1.0 - pG->deltaTime_70 + 180.0;
+      Ctrl11SetSeEm38(em38->cctrl11Ptr_A24, siblingPtr, 0x29u);
+      em38->deltaTimeRelated_A2C = 180.0;
+      em38->deltaTimeRelated_A2C = 1.0 - pG->deltaTime_70 + 180.0;
     }
   }
-  if ( a1->Motion_1D8.Seq_frame_B8 > 9.6999998 && a1->Motion_1D8.Seq_frame_B8 < 10.3 )
+  if ( em38->Motion_1D8.Seq_frame_B8 > 9.6999998 && em38->Motion_1D8.Seq_frame_B8 < 10.3 )
   {
-    PartsPtr = cModel::getPartsPtr(a1, 4);
-    SndCall(8u, 0x26u, &PartsPtr->world_70, a1->id_100, 0, pPL);
+    PartsPtr = cModel::getPartsPtr(em38, 4);
+    SndCall(8u, 0x26u, &PartsPtr->world_70, em38->id_100, 0, pPL);
   }
-  if ( MotionMove(a1, 0) )
-    *(_DWORD *)&a1->r_no_0_FC = 0x501;
+  if ( MotionMove(em38, 0) )
+    *(uint32_t *)&em38->r_no_0_FC = 0x501;
 }
 
 //======================================================================
@@ -2347,102 +2363,102 @@ void __cdecl em38_R1_T_CatchHit(cEm38 *a1)
 // 1.1.0 FO: 0x0013B620 | RVA: 0x0013C220 | VA: 0x0053C220 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl em38_R1_Dm_Down(cEm38 *a1)
+void em38_R1_Dm_Down(cEm38 *em38)
 {
-  uint8_t v1; // al
-  unsigned __int16 *v2; // edx
-  unsigned __int16 *v3; // eax
-  unsigned __int16 *v4; // ecx
-  uint8_t v5; // al
-  uint32_t flags_408; // eax
-  uint32_t motionFlags_A6C; // [esp+4h] [ebp-Ch]
+  uint8_t v1;
+  uint16_t *ptr;
+  uint16_t *ptr2;
+  uint16_t *ptr3;
+  uint8_t v5;
+  uint32_t flags;
+  uint32_t motionFlags;
 
-  switch ( a1->r_no_2_FE )
+  switch ( em38->r_no_2_FE )
   {
-    case 0u:
-      a1->ptr_A54[0] = (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x15));
-      a1->ptr_A54[1] = (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x1A));
-      a1->ptr_A54[2] = (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x1B));
-      a1->ptr_A54[3] = (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x16));
-      a1->motionFlags_A6C = 1;
-      a1->deltaTimeRelated_A4C = 30.0;
-      a1->deltaTimeRelated_A4C = 1.0 - pG->deltaTime_70 + 30.0;
-      a1->field_A50 = 0.0;
-      v1 = a1->field_A40;
+    case 0:
+      em38->ptr_A54[0] = (uint16_t *)((char *)em38->pFile_380 + *((uint32_t *)em38->pFile_380 + 0x15));
+      em38->ptr_A54[1] = (uint16_t *)((char *)em38->pFile_380 + *((uint32_t *)em38->pFile_380 + 0x1A));
+      em38->ptr_A54[2] = (uint16_t *)((char *)em38->pFile_380 + *((uint32_t *)em38->pFile_380 + 0x1B));
+      em38->ptr_A54[3] = (uint16_t *)((char *)em38->pFile_380 + *((uint32_t *)em38->pFile_380 + 0x16));
+      em38->motionFlags_A6C = 1;
+      em38->deltaTimeRelated_A4C = 30.0;
+      em38->deltaTimeRelated_A4C = 1.0 - pG->deltaTime_70 + 30.0;
+      em38->field_A50 = 0.0;
+      v1 = em38->field_A40;
       if ( v1 == 3 || v1 == 5 )
-        a1->field_A40 = 6;
-      EffectEspDelete(ESP_CORE_FLAG_NO_SUSPEND, a1->field_A43, a1, 0);
-      EffectEspgenDelete(ESP_CORE_FLAG_NO_SUSPEND, a1->field_A43, a1);
-      EffectEfmDelete(ESP_CORE_FLAG_NO_SUSPEND, a1->field_A43, a1);
-      ++a1->r_no_2_FE;
+        em38->field_A40 = 6;
+      EffectEspDelete(ESP_CORE_FLAG_NO_SUSPEND, em38->field_A43, em38, 0);
+      EffectEspgenDelete(ESP_CORE_FLAG_NO_SUSPEND, em38->field_A43, em38);
+      EffectEfmDelete(ESP_CORE_FLAG_NO_SUSPEND, em38->field_A43, em38);
+      ++em38->r_no_2_FE;
       goto LABEL_6;
-    case 1u:
+    case 1:
 LABEL_6:
-      v2 = a1->ptr_A54[2];
-      v3 = a1->ptr_A54[1];
-      motionFlags_A6C = a1->motionFlags_A6C;
-      v4 = a1->ptr_A54[0];
-      a1->field_A48 = a1->field_A48 * 0.8999999761581421;
-      em38BlendMotSet(a1->ptr_A54[3], a1, v4, v3, v2, 0, 0, (MOTION_FLAGS_mb)motionFlags_A6C);
-      if ( !MotionMove(a1, 0) )
+      ptr = em38->ptr_A54[2];
+      ptr2 = em38->ptr_A54[1];
+      motionFlags = em38->motionFlags_A6C;
+      ptr3 = em38->ptr_A54[0];
+      em38->field_A48 = em38->field_A48 * 0.8999999761581421;
+      em38BlendMotSet(em38->ptr_A54[3], em38, ptr3, ptr2, ptr, 0, 0, (MOTION_FLAGS_mb)motionFlags);
+      if ( !MotionMove(em38, 0) )
         return;
-      v5 = a1->field_A40;
+      v5 = em38->field_A40;
       if ( v5 == 1 || v5 == 7 )
       {
-        flags_408 = a1->flags_408;
-        if ( (flags_408 & 0x100) != 0 )
+        flags = em38->flags_408;
+        if ( (flags & 0x100) != 0 )
         {
-          a1->field_A40 = 2;
+          em38->field_A40 = 2;
         }
         else
         {
-          a1->field_A40 = 0xA;
-          a1->flags_408 = flags_408 | 0x100;
+          em38->field_A40 = 0xA;
+          em38->flags_408 = flags | 0x100;
         }
       }
-      a1->deltaTimeRelated_A38 = 240.0;
-      a1->deltaTimeRelated_A38 = 1.0 - pG->deltaTime_70 + 240.0;
-      a1->field_A48 = 0.0;
+      em38->deltaTimeRelated_A38 = 240.0;
+      em38->deltaTimeRelated_A38 = 1.0 - pG->deltaTime_70 + 240.0;
+      em38->field_A48 = 0.0;
       goto LABEL_13;
-    case 2u:
+    case 2:
       MotionSetCore(
-        a1,
-        &a1->Motion_1D8,
-        (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x17)),
+        em38,
+        &em38->Motion_1D8,
+        (uint16_t *)((char *)em38->pFile_380 + *((uint32_t *)em38->pFile_380 + 0x17)),
         0,
         3u,
         (MOTION_FLAGS_mb)5u,
         0.0,
         0);
-      a1->deltaTimeRelated_40C = 190.0;
-      a1->deltaTimeRelated_40C = 1.0 - pG->deltaTime_70 + 190.0;
-      ++a1->r_no_2_FE;
+      em38->deltaTimeRelated_40C = 190.0;
+      em38->deltaTimeRelated_40C = 1.0 - pG->deltaTime_70 + 190.0;
+      ++em38->r_no_2_FE;
       goto LABEL_15;
-    case 3u:
+    case 3:
 LABEL_15:
-      MotionMove(a1, 0);
-      if ( a1->deltaTimeRelated_40C <= 0.0 )
+      MotionMove(em38, 0);
+      if ( em38->deltaTimeRelated_40C <= 0.0 )
 LABEL_13:
-        ++a1->r_no_2_FE;
+        ++em38->r_no_2_FE;
       else
-        a1->deltaTimeRelated_40C = a1->deltaTimeRelated_40C - pG->deltaTime_70;
+        em38->deltaTimeRelated_40C = em38->deltaTimeRelated_40C - pG->deltaTime_70;
       return;
-    case 4u:
+    case 4:
       MotionSetCore(
-        a1,
-        &a1->Motion_1D8,
-        (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x18)),
-        (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x19)),
+        em38,
+        &em38->Motion_1D8,
+        (uint16_t *)((char *)em38->pFile_380 + *((uint32_t *)em38->pFile_380 + 0x18)),
+        (uint16_t *)((char *)em38->pFile_380 + *((uint32_t *)em38->pFile_380 + 0x19)),
         3u,
         (MOTION_FLAGS_mb)1u,
         0.0,
         0);
-      ++a1->r_no_2_FE;
+      ++em38->r_no_2_FE;
       goto LABEL_18;
-    case 5u:
+    case 5:
 LABEL_18:
-      if ( MotionMove(a1, 0) )
-        *(_DWORD *)&a1->r_no_0_FC = 0xA000001;
+      if ( MotionMove(em38, 0) )
+        *(uint32_t *)&em38->r_no_0_FC = 0xA000001;
       break;
     default:
       return;
@@ -2455,30 +2471,30 @@ LABEL_18:
 // 1.1.0 FO: 0x0013B960 | RVA: 0x0013C560 | VA: 0x0053C560 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl em38_R1_Die_Upper(cEm38 *a1)
+void em38_R1_Die_Upper(cEm38 *pEm)
 {
-  if ( a1->r_no_2_FE )
+  if ( pEm->r_no_2_FE )
   {
-    if ( a1->r_no_2_FE != 1 )
+    if ( pEm->r_no_2_FE != 1 )
       return;
   }
   else
   {
     MotionSetCore(
-      a1,
-      &a1->Motion_1D8,
-      (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x2E)),
+      pEm,
+      &pEm->Motion_1D8,
+      (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x2E)),
       0,
       3u,
       (MOTION_FLAGS_mb)1u,
       0.0,
       0);
-    cEm::clearStatus(a1, EM_STATUS_ACTIVE);
-    ++a1->r_no_2_FE;
+    cEm::clearStatus(pEm, EM_STATUS_ACTIVE);
+    ++pEm->r_no_2_FE;
   }
-  em38UpperOnBody(a1);
-  if ( MotionMove(a1, 0) )
-    a1->atari_2B4.m_flag_1A &= 0xFCFFu;
+  em38UpperOnBody(pEm);
+  if ( MotionMove(pEm, 0) )
+    pEm->atari_2B4.m_flag_1A &= 0xFCFFu;
 }
 
 //======================================================================
@@ -2486,44 +2502,45 @@ void __cdecl em38_R1_Die_Upper(cEm38 *a1)
 // FO: 0x0013B940 | RVA: 0x0013C540 | VA: 0x0053C540 | address: VERIFIED
 // 1.1.0 FO: 0x0013BA00 | RVA: 0x0013C600 | VA: 0x0053C600 | code: same
 // called by: cEm38::move, em38_R1_Dm_Upper, em38_R1_L_Wait, em38_R1_U_Critical, em38_R1_U_Wait
+// call: __thiscall
 //======================================================================
-void __thiscall em38SearchParts(cEm38 *this)
+void em38SearchParts(cEm38 *this)
 {
-  uint32_t i; // esi
-  cEm38 *v2; // eax
+  uint32_t i;
+  cEm38 *em38;
 
   for ( i = 0; i < EmMgr.m_nArray_8; ++i )
   {
-    v2 = (cEm38 *)((char *)EmMgr.m_Array_4 + i * EmMgr.m_blockSize_C);
-    if ( (v2->be_flag_4 & 0x201) == 1 && v2->id_100 == 0x38 && v2 != this )
+    em38 = (cEm38 *)((char *)EmMgr.m_Array_4 + i * EmMgr.m_blockSize_C);
+    if ( (em38->be_flag_4 & 0x201) == 1 && em38->id_100 == EM_SALAZAR && em38 != this )
     {
-      switch ( v2->type_101 )
+      switch ( em38->type_101 )
       {
-        case 0u:
+        case 0:
           if ( !this->siblingPtr_9B4[0] )
-            this->siblingPtr_9B4[0] = v2;
+            this->siblingPtr_9B4[0] = em38;
           break;
-        case 1u:
+        case 1:
           if ( !this->siblingPtr_9B4[1] )
           {
-            this->siblingPtr_9B4[1] = v2;
-            this->someStruct_9CC[0].siblingPtr_1C = v2;
+            this->siblingPtr_9B4[1] = em38;
+            this->someStruct_9CC[0].siblingPtr_1C = em38;
           }
           break;
-        case 2u:
+        case 2:
           if ( !this->siblingPtr_9B4[2] )
           {
-            this->siblingPtr_9B4[2] = v2;
-            this->someStruct_9CC[1].siblingPtr_1C = v2;
+            this->siblingPtr_9B4[2] = em38;
+            this->someStruct_9CC[1].siblingPtr_1C = em38;
           }
           break;
-        case 3u:
+        case 3:
           if ( !this->siblingPtr_9B4[3] )
-            this->siblingPtr_9B4[3] = v2;
+            this->siblingPtr_9B4[3] = em38;
           break;
-        case 4u:
+        case 4:
           if ( !this->siblingPtr_9B4[4] )
-            this->siblingPtr_9B4[4] = v2;
+            this->siblingPtr_9B4[4] = em38;
           break;
         default:
           continue;
@@ -2538,28 +2555,28 @@ void __thiscall em38SearchParts(cEm38 *this)
 // 1.1.0 FO: 0x0013BB10 | RVA: 0x0013C710 | VA: 0x0053C710 | code: same
 // called by: cEm38::move
 //======================================================================
-void __cdecl em38BirthParasite(cEm38 *a1)
+void em38BirthParasite(cEm38 *em38)
 {
-  int v1; // edi
-  cEm25 *v2; // esi
-  double v3; // st7
-  double v4; // st6
-  float v5; // [esp+0h] [ebp-20h]
-  float v6; // [esp+10h] [ebp-10h] BYREF
-  float v7; // [esp+14h] [ebp-Ch]
-  float v8; // [esp+18h] [ebp-8h]
+  int v1;
+  cEm25 *em25;
+  double v3;
+  double v4;
+  float v5;
+  float v6;
+  float v7;
+  float v8;
 
-  if ( a1->deltaTimeRelated_A1C <= 0.0 && a1->type_101 == 4 && a1->hp_324 > 0 )
+  if ( em38->deltaTimeRelated_A1C <= 0.0 && em38->type_101 == 4 && em38->hp_324 > 0 )
   {
     v1 = 0;
     if ( EmMgr.m_nArray_8 )
     {
       while ( 1 )
       {
-        v2 = (cEm25 *)((char *)EmMgr.m_Array_4 + v1 * EmMgr.m_blockSize_C);
-        if ( (v2->be_flag_4 & 0x201) == 1
-          && v2->id_100 == 0x25
-          && v2->ckHide((cEm25 *)((char *)EmMgr.m_Array_4 + v1 * EmMgr.m_blockSize_C)) )
+        em25 = (cEm25 *)((char *)EmMgr.m_Array_4 + v1 * EmMgr.m_blockSize_C);
+        if ( (em25->be_flag_4 & 0x201) == 1
+          && em25->id_100 == EM_PARASITE
+          && em25->ckHide((cEm25 *)((char *)EmMgr.m_Array_4 + v1 * EmMgr.m_blockSize_C)) )
         {
           break;
         }
@@ -2582,9 +2599,9 @@ void __cdecl em38BirthParasite(cEm38 *a1)
       }
       v8 = v4;
       v5 = v3;
-      ((void (__thiscall *)(cEm25 *, float *, _DWORD))v2->setBirth)(v2, &v6, LODWORD(v5));
-      a1->deltaTimeRelated_A1C = 240.0;
-      a1->deltaTimeRelated_A1C = 1.0 - pG->deltaTime_70 + 240.0;
+      ((void (__thiscall *)(cEm25 *, float *, uint32_t))em25->setBirth)(em25, &v6, LODWORD(v5));
+      em38->deltaTimeRelated_A1C = 240.0;
+      em38->deltaTimeRelated_A1C = 1.0 - pG->deltaTime_70 + 240.0;
     }
   }
 }
@@ -2594,33 +2611,34 @@ void __cdecl em38BirthParasite(cEm38 *a1)
 // FO: 0x0013BBD0 | RVA: 0x0013C7D0 | VA: 0x0053C7D0 | address: VERIFIED
 // 1.1.0 FO: 0x0013BC90 | RVA: 0x0013C890 | VA: 0x0053C890 | code: same
 // called by: em38AtkCk
+// call: int __usercall em38AtkCk2@<eax>(cEm38 *a1@<eax>, Vec *a2@<ecx>, int a3@<edi>, Vec *a4)
 //======================================================================
-int __usercall em38AtkCk2@<eax>(cEm38 *a1@<eax>, Vec *a2@<ecx>, int a3@<edi>, Vec *a4)
+int em38AtkCk2(cEm38 *em38, Vec *pPos3, int a3, Vec *pPosOld)
 {
-  int v5; // eax
+  int emAtkHitCkRet;
 
-  if ( a1->field_A41 )
+  if ( em38->field_A41 )
     return 0;
-  v5 = EmAtkHitCk(&stru_7F84A0[a3], a2, a4, 1u);
-  if ( !v5 )
+  emAtkHitCkRet = EmAtkHitCk(&stru_7F84A0[a3], pPos3, pPosOld, 1u);
+  if ( !emAtkHitCkRet )
     return 0;
-  if ( (v5 & 1) != 0 )
+  if ( (emAtkHitCkRet & 1) != 0 )
   {
-    a1->field_A41 = 1;
+    em38->field_A41 = 1;
     switch ( a3 )
     {
       case 0:
       case 2:
         PlSetFace(FACE_SURPRISE);
-        SetPlDamage(a1, plemDmStamp);
-        SndCall(8u, 0xDu, &a1->pos_94, a1->id_100, 0, a1);
+        SetPlDamage(em38, plemDmStamp);
+        SndCall(8u, 0xDu, &em38->pos_94, em38->id_100, 0, em38);
         break;
       case 3:
         pG->playerHpCur_4FB4 = 0;
         break;
       case 4:
         PlSetFace(FACE_SURPRISE);
-        SetPlDamage(a1, plemDmStamp);
+        SetPlDamage(em38, plemDmStamp);
         break;
       default:
         break;
@@ -2630,7 +2648,6 @@ int __usercall em38AtkCk2@<eax>(cEm38 *a1@<eax>, Vec *a2@<ecx>, int a3@<edi>, Ve
   VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 0xBu, 1u);
   return 1;
 }
-// 7F84A0: using guessed type ATK_INFO stru_7F84A0[];
 
 //======================================================================
 // em38_plemEscape
@@ -2638,34 +2655,34 @@ int __usercall em38AtkCk2@<eax>(cEm38 *a1@<eax>, Vec *a2@<ecx>, int a3@<edi>, Ve
 // 1.1.0 FO: 0x0013BE00 | RVA: 0x0013CA00 | VA: 0x0053CA00 | code: same
 // address taken by: em38EscapeAction
 //======================================================================
-void __cdecl em38_plemEscape(cPlayer *a1)
+void em38_plemEscape(cPlayer *player)
 {
-  cEm *pEmCatch_3C0; // eax
-  int r_no_2_FE; // ecx
-  char v3; // bl
-  int v4; // eax
-  cParts *PartsPtr; // eax
-  int32_t m_Work0_428; // eax
-  int v7; // [esp+14h] [ebp-20h]
-  float v8; // [esp+14h] [ebp-20h]
-  Vec src; // [esp+18h] [ebp-1Ch] BYREF
-  Vec dst; // [esp+24h] [ebp-10h] BYREF
+  cEm *pEmCatch;
+  int r_no_2;
+  char v3;
+  int v4;
+  cParts *PartsPtr;
+  int32_t Work0;
+  int v7;
+  float v8;
+  Vec src;
+  Vec dst;
 
-  pEmCatch_3C0 = a1->pEmCatch_3C0;
-  a1->pFile_380 = pEmCatch_3C0->pFile_380;
-  r_no_2_FE = a1->r_no_2_FE;
-  a1->m_DmgInfo_328.m_Timer_5 = 0x1E;
-  if ( r_no_2_FE )
+  pEmCatch = player->pEmCatch_3C0;
+  player->pFile_380 = pEmCatch->pFile_380;
+  r_no_2 = player->r_no_2_FE;
+  player->m_DmgInfo_328.m_Timer_5 = 0x1E;
+  if ( r_no_2 )
   {
-    if ( r_no_2_FE != 1 )
+    if ( r_no_2 != 1 )
     {
-      a1->pFile_380 = a1->pFile2_384;
+      player->pFile_380 = player->pFile2_384;
       return;
     }
   }
   else
   {
-    Muku(&pEmCatch_3C0->pos_94, &a1->pos_94, a1->ang_A0.y, 3.1415927);
+    Muku(&pEmCatch->pos_94, &player->pos_94, player->ang_A0.y, 3.1415927);
     src.x = 0.0;
     src.y = 500.0;
     src.z = 0.0;
@@ -2673,8 +2690,8 @@ void __cdecl em38_plemEscape(cPlayer *a1)
     v7 = Rnd() & 1;
     dst.y = 500.0;
     dst.z = 1000.0;
-    PSMTXMultVec(a1->mat_C, &src, &src);
-    PSMTXMultVec(a1->mat_C, &dst, &dst);
+    PSMTXMultVec(player->mat_C, &src, &src);
+    PSMTXMultVec(player->mat_C, &dst, &dst);
     v3 = cSatMgr::hitCheck(&SatMgr, &src, &dst, 0, 0, (SAT_TYPE)0, 0) != 0;
     src.x = 0.0;
     src.y = 500.0;
@@ -2682,8 +2699,8 @@ void __cdecl em38_plemEscape(cPlayer *a1)
     dst.x = -2000.0;
     dst.y = 500.0;
     dst.z = 1000.0;
-    PSMTXMultVec(a1->mat_C, &src, &src);
-    PSMTXMultVec(a1->mat_C, &dst, &dst);
+    PSMTXMultVec(player->mat_C, &src, &src);
+    PSMTXMultVec(player->mat_C, &dst, &dst);
     if ( cSatMgr::hitCheck(&SatMgr, &src, &dst, 0, 0, (SAT_TYPE)0, 0) )
       v3 |= 2u;
     v4 = 1;
@@ -2691,55 +2708,55 @@ void __cdecl em38_plemEscape(cPlayer *a1)
       v4 = v7;
     if ( (v3 & 2) != 0 || !v4 )
       MotionSetCore(
-        a1,
-        &a1->Motion_1D8,
-        (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x4A)),
-        (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x4B)),
+        player,
+        &player->Motion_1D8,
+        (uint16_t *)((char *)player->pFile_380 + *((uint32_t *)player->pFile_380 + 0x4A)),
+        (uint16_t *)((char *)player->pFile_380 + *((uint32_t *)player->pFile_380 + 0x4B)),
         5u,
         (MOTION_FLAGS_mb)0x41u,
         0.0,
         0);
     else
       MotionSetCore(
-        a1,
-        &a1->Motion_1D8,
-        (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x4A)),
-        (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x4B)),
+        player,
+        &player->Motion_1D8,
+        (uint16_t *)((char *)player->pFile_380 + *((uint32_t *)player->pFile_380 + 0x4A)),
+        (uint16_t *)((char *)player->pFile_380 + *((uint32_t *)player->pFile_380 + 0x4B)),
         5u,
         (MOTION_FLAGS_mb)1u,
         0.0,
         0);
     GameAddPoint(LVADD_ESCAPEATTACK);
-    SndCall(1u, 0x48u, &a1->pos_94, 0, 0, a1);
-    PartsPtr = cModel::getPartsPtr(a1, 4);
-    SndCall(1u, 0x11u, &PartsPtr->world_70, 0, 0, a1);
-    ++a1->r_no_2_FE;
-    a1->m_Work0_428 = 0x32;
-    a1->m_Work1_42C = 0xF;
+    SndCall(1u, 0x48u, &player->pos_94, 0, 0, player);
+    PartsPtr = cModel::getPartsPtr(player, 4);
+    SndCall(1u, 0x11u, &PartsPtr->world_70, 0, 0, player);
+    ++player->r_no_2_FE;
+    player->m_Work0_428 = 0x32;
+    player->m_Work1_42C = 0xF;
   }
-  if ( a1->m_Work2_430 )
+  if ( player->m_Work2_430 )
   {
-    em38EscapeCamMove((cEm38 *)a1->pEmCatch_3C0);
-    if ( a1->Motion_1D8.Seq_frame_B8 > 11.7 && a1->Motion_1D8.Seq_frame_B8 < 12.3 )
+    em38EscapeCamMove((cEm38 *)player->pEmCatch_3C0);
+    if ( player->Motion_1D8.Seq_frame_B8 > 11.7 && player->Motion_1D8.Seq_frame_B8 < 12.3 )
     {
-      EstSet_0(0, 0xFFFFFFFF, &a1->pos_94, 0, 3u, 0x13u, ESP_CORE_FLAG_NONE, 0, 0, 0);
-      SndCall(5u, 5u, &a1->pos_94, 0, 0, a1);
+      EstSet_0(0, 0xFFFFFFFF, &player->pos_94, 0, 3u, 0x13u, ESP_CORE_FLAG_NONE, 0, 0, 0);
+      SndCall(5u, 5u, &player->pos_94, 0, 0, player);
     }
   }
-  if ( a1->m_Work1_42C )
+  if ( player->m_Work1_42C )
   {
-    v8 = Muku(&a1->pos_94, &a1->pEmCatch_3C0->pos_94, a1->ang_A0.y, 0.39269909) + a1->ang_A0.y;
-    a1->ang_A0.y = v8;
-    a1->ang_A0.y = LIMIT_ANGLE(v8);
+    v8 = Muku(&player->pos_94, &player->pEmCatch_3C0->pos_94, player->ang_A0.y, 0.39269909) + player->ang_A0.y;
+    player->ang_A0.y = v8;
+    player->ang_A0.y = LIMIT_ANGLE(v8);
   }
-  if ( MotionMove(a1, 0) )
-    a1->m_Work0_428 = 0;
-  m_Work0_428 = a1->m_Work0_428;
-  if ( m_Work0_428 )
-    a1->m_Work0_428 = m_Work0_428 - 1;
+  if ( MotionMove(player, 0) )
+    player->m_Work0_428 = 0;
+  Work0 = player->m_Work0_428;
+  if ( Work0 )
+    player->m_Work0_428 = Work0 - 1;
   else
     EndPlDamage();
-  a1->pFile_380 = a1->pFile2_384;
+  player->pFile_380 = player->pFile2_384;
 }
 
 //======================================================================
@@ -2748,10 +2765,10 @@ void __cdecl em38_plemEscape(cPlayer *a1)
 // 1.1.0 FO: 0x0013C210 | RVA: 0x0013CE10 | VA: 0x0053CE10 | code: same
 // address taken by: em38_R1_T_BigAtk, em38_R1_T_MdlAtk
 //======================================================================
-void __cdecl em38BackjumpAction(cEm38 *a1)
+void em38BackjumpAction(cEm38 *pEm)
 {
-  SetPlDamage(a1, em38_plemBackjump);
-  a1->field_A42 = 1;
+  SetPlDamage(pEm, em38_plemBackjump);
+  pEm->field_A42 = 1;
   GameAddPoint(LVADD_CRITICALHIT);
 }
 
@@ -2761,10 +2778,10 @@ void __cdecl em38BackjumpAction(cEm38 *a1)
 // 1.1.0 FO: 0x0013C240 | RVA: 0x0013CE40 | VA: 0x0053CE40 | code: same
 // address taken by: em38_R1_T_BigAtk
 //======================================================================
-void __cdecl em38SitAction(cEm38 *a1)
+void em38SitAction(cEm38 *pEm)
 {
-  SetPlDamage(a1, em38_plemSit);
-  a1->field_A42 = 1;
+  SetPlDamage(pEm, em38_plemSit);
+  pEm->field_A42 = 1;
   GameAddPoint(LVADD_CRITICALHIT);
 }
 
@@ -2774,141 +2791,141 @@ void __cdecl em38SitAction(cEm38 *a1)
 // 1.1.0 FO: 0x0013C270 | RVA: 0x0013CE70 | VA: 0x0053CE70 | code: same
 // called by: cEm38::move
 //======================================================================
-void __cdecl em38RootMove(cEm38 *a1)
+void em38RootMove(cEm38 *em38)
 {
-  cEm38 *v1; // ecx
-  unsigned int v2; // eax
-  int v3; // eax
-  cEm38 *siblingPtr_1C; // edx
-  cEm38_someStruct_mb *v5; // esi
-  char v6; // bl
-  unsigned __int16 *v7; // ecx
-  double v8; // st7
-  double deltaTimeRelated_18; // st7
-  unsigned __int16 *v10; // ecx
-  __int16 v11; // ax
-  double v12; // st7
-  double v13; // st7
-  double v14; // st7
-  cParts *PartsPtr; // edi
-  cParts *v16; // esi
-  int rad; // [esp+0h] [ebp-20h]
-  float v18; // [esp+10h] [ebp-10h]
-  float v19; // [esp+10h] [ebp-10h]
-  float v20; // [esp+10h] [ebp-10h]
-  float v21; // [esp+10h] [ebp-10h]
-  float v22; // [esp+10h] [ebp-10h]
-  float v23; // [esp+10h] [ebp-10h]
-  float v24; // [esp+10h] [ebp-10h]
-  unsigned int v25; // [esp+14h] [ebp-Ch]
-  float v26; // [esp+18h] [ebp-8h]
-  float v27; // [esp+18h] [ebp-8h]
-  float v28; // [esp+18h] [ebp-8h]
-  float v29; // [esp+1Ch] [ebp-4h] BYREF
+  cEm38 *em382;
+  uint32_t v2;
+  int v3;
+  cEm38 *siblingPtr;
+  cEm38_someStruct_mb *p_someStruct;
+  char v6;
+  uint16_t *v7;
+  double deltaTimeRelated;
+  double deltaTimeRelated2;
+  uint16_t *v10;
+  int16_t v11;
+  double v12;
+  double v13;
+  double sinfRet;
+  cParts *PartsPtr;
+  cParts *part;
+  int rad;
+  float powRet;
+  float v19;
+  float deltaTimeRelated3;
+  float deltaTimeRelated4;
+  float v22;
+  float v23;
+  float v24;
+  uint32_t v25;
+  float deltaTimeRelated5;
+  float v27;
+  float v28;
+  float v29;
 
-  v1 = a1;
-  if ( a1->type_101 == 4 && a1->hp_324 > 0 && a1->siblingPtr_9B4[0] )
+  em382 = em38;
+  if ( em38->type_101 == 4 && em38->hp_324 > 0 && em38->siblingPtr_9B4[0] )
   {
     v2 = 0;
     v25 = 0;
     while ( 1 )
     {
       v3 = v2;
-      siblingPtr_1C = v1->someStruct_9CC[v3].siblingPtr_1C;
-      v5 = &v1->someStruct_9CC[v3];
-      if ( !siblingPtr_1C )
+      siblingPtr = em382->someStruct_9CC[v3].siblingPtr_1C;
+      p_someStruct = &em382->someStruct_9CC[v3];
+      if ( !siblingPtr )
         goto LABEL_49;
       v6 = 0;
-      switch ( v5->field_0 )
+      switch ( p_someStruct->field_0 )
       {
-        case 0u:
-          v1->someStruct_9CC[v3].field_4 = ((Rnd() % 0x12C) << 6) - 0x4480;
-          ++v5->field_0;
+        case 0:
+          em382->someStruct_9CC[v3].field_4 = ((Rnd() % 0x12C) << 6) - 0x4480;
+          ++p_someStruct->field_0;
           goto LABEL_9;
-        case 1u:
+        case 1:
 LABEL_9:
-          v7 = &v5->field_4;
-          if ( v5->field_4 )
+          v7 = &p_someStruct->field_4;
+          if ( p_someStruct->field_4 )
             goto LABEL_10;
           goto LABEL_17;
-        case 2u:
-          v1->someStruct_9CC[v3].field_6 = 0x1E00;
-          ++v5->field_0;
-          v1->someStruct_9CC[v3].field_A = 0xC8;
+        case 2:
+          em382->someStruct_9CC[v3].field_6 = 0x1E00;
+          ++p_someStruct->field_0;
+          em382->someStruct_9CC[v3].field_A = 0xC8;
           goto LABEL_12;
-        case 3u:
+        case 3:
 LABEL_12:
           v6 = 1;
-          if ( !v1->someStruct_9CC[v3].field_6 )
+          if ( !em382->someStruct_9CC[v3].field_6 )
             goto LABEL_17;
-          FixedFrame::operator--(&v1->someStruct_9CC[v3].field_6, (unsigned __int16 *)&v29 + 1, 0);
-          if ( FixedFrame::operator==(&v5->field_6, 0x1E) )
-            cEm38::setIn(v5->siblingPtr_1C);
+          FixedFrame::operator--(&em382->someStruct_9CC[v3].field_6, (uint16_t *)&v29 + 1, 0);
+          if ( FixedFrame::operator==(&p_someStruct->field_6, 0x1E) )
+            cEm38::setIn(p_someStruct->siblingPtr_1C);
           break;
-        case 4u:
-          ++v5->field_0;
+        case 4:
+          ++p_someStruct->field_0;
           goto LABEL_16;
-        case 5u:
+        case 5:
 LABEL_16:
-          if ( siblingPtr_1C->hp_324 <= 1 )
+          if ( siblingPtr->hp_324 <= 1 )
 LABEL_17:
-            ++v5->field_0;
+            ++p_someStruct->field_0;
           break;
-        case 6u:
-          v1->someStruct_9CC[v3].field_6 = 0x1E00;
-          ++v5->field_0;
+        case 6:
+          em382->someStruct_9CC[v3].field_6 = 0x1E00;
+          ++p_someStruct->field_0;
           goto LABEL_19;
-        case 7u:
+        case 7:
 LABEL_19:
-          v7 = &v1->someStruct_9CC[v3].field_6;
+          v7 = &em382->someStruct_9CC[v3].field_6;
           v6 = 2;
-          if ( v5->field_6 )
+          if ( p_someStruct->field_6 )
 LABEL_10:
-            FixedFrame::operator--(v7, (unsigned __int16 *)&v29 + 1, 0);
+            FixedFrame::operator--(v7, (uint16_t *)&v29 + 1, 0);
           else
-            v5->field_0 = 0;
+            p_someStruct->field_0 = 0;
           break;
         default:
           break;
       }
       if ( v6 == 1 )
       {
-        v5->deltaTimeRelated_8 += (int)(pG->deltaTime_70 * 64.0);
-        if ( v5->deltaTimeRelated_8 >= 0x5A00u )
-          v5->deltaTimeRelated_8 = 0;
-        v20 = pG->deltaTime_70 * 0.001745329326569974 + v5->deltaTimeRelated_18;
-        v5->deltaTimeRelated_18 = v20;
-        if ( v20 <= 0.08726646502812704 )
+        p_someStruct->deltaTimeRelated_8 += (int)(pG->deltaTime_70 * 64.0);
+        if ( p_someStruct->deltaTimeRelated_8 >= 0x5A00u )
+          p_someStruct->deltaTimeRelated_8 = 0;
+        deltaTimeRelated3 = pG->deltaTime_70 * 0.001745329326569974 + p_someStruct->deltaTimeRelated_18;
+        p_someStruct->deltaTimeRelated_18 = deltaTimeRelated3;
+        if ( deltaTimeRelated3 <= 0.08726646502812704 )
           goto LABEL_31;
-        v8 = 0.087266468;
+        deltaTimeRelated = 0.087266468;
         goto LABEL_30;
       }
       if ( v6 != 2 )
         break;
-      FixedFrame::operator--(&v5->deltaTimeRelated_8, (unsigned __int16 *)&v29 + 1, 0);
-      v19 = v5->deltaTimeRelated_18 - pG->deltaTime_70 * 0.01745329300562541;
-      v5->deltaTimeRelated_18 = v19;
+      FixedFrame::operator--(&p_someStruct->deltaTimeRelated_8, (uint16_t *)&v29 + 1, 0);
+      v19 = p_someStruct->deltaTimeRelated_18 - pG->deltaTime_70 * 0.01745329300562541;
+      p_someStruct->deltaTimeRelated_18 = v19;
       if ( v19 < -0.08726646502812704 )
       {
-        v8 = -0.087266468;
+        deltaTimeRelated = -0.087266468;
         goto LABEL_30;
       }
 LABEL_31:
-      v21 = pG->deltaTime_70 * v5->deltaTimeRelated_18 + v5->deltaTimeRelated_14;
-      v5->deltaTimeRelated_14 = v21;
-      v5->deltaTimeRelated_14 = LIMIT_ANGLE(v21);
-      if ( a1->siblingPtr_9B4[0]->hp_324 > 0 )
+      deltaTimeRelated4 = pG->deltaTime_70 * p_someStruct->deltaTimeRelated_18 + p_someStruct->deltaTimeRelated_14;
+      p_someStruct->deltaTimeRelated_14 = deltaTimeRelated4;
+      p_someStruct->deltaTimeRelated_14 = LIMIT_ANGLE(deltaTimeRelated4);
+      if ( em38->siblingPtr_9B4[0]->hp_324 > 0 )
       {
-        deltaTimeRelated_18 = v5->deltaTimeRelated_18;
-        if ( deltaTimeRelated_18 < 0.0 )
-          deltaTimeRelated_18 = -deltaTimeRelated_18;
-        v26 = deltaTimeRelated_18;
-        if ( v26 > 0.03490658601125082 )
+        deltaTimeRelated2 = p_someStruct->deltaTimeRelated_18;
+        if ( deltaTimeRelated2 < 0.0 )
+          deltaTimeRelated2 = -deltaTimeRelated2;
+        deltaTimeRelated5 = deltaTimeRelated2;
+        if ( deltaTimeRelated5 > 0.03490658601125082 )
         {
-          v10 = &v5->field_C;
-          if ( v5->field_C )
+          v10 = &p_someStruct->field_C;
+          if ( p_someStruct->field_C )
           {
-            FixedFrame::operator--(v10, (unsigned __int16 *)&v29 + 1, 0);
+            FixedFrame::operator--(v10, (uint16_t *)&v29 + 1, 0);
           }
           else
           {
@@ -2920,8 +2937,8 @@ LABEL_31:
           }
         }
       }
-      v22 = (double)(v5->deltaTimeRelated_8 / 0x1Eu) * 0.5235987901687622 + v5->deltaTimeRelated_14;
-      v11 = (v5->deltaTimeRelated_8 >> 6) % 0x1E;
+      v22 = (double)(p_someStruct->deltaTimeRelated_8 / 0x1Eu) * 0.5235987901687622 + p_someStruct->deltaTimeRelated_14;
+      v11 = (p_someStruct->deltaTimeRelated_8 >> 6) % 0x1E;
       if ( v11 < 0xF )
         v12 = (double)v11 * 0.03490658601125082;
       else
@@ -2941,33 +2958,33 @@ LABEL_31:
         v29 = v29 * -1.0;
         v28 = -1.0 * v28;
       }
-      v14 = SINF(v5->field_10);
-      rad = v5->field_2;
-      v24 = v14 * 0.1000000014901161 + 1.0;
-      v5->field_10 = pG->deltaTime_70 * 0.08726646502812704 + v5->field_10;
-      PartsPtr = cModel::getPartsPtr(a1, rad);
+      sinfRet = SINF(p_someStruct->field_10);
+      rad = p_someStruct->field_2;
+      v24 = sinfRet * 0.1000000014901161 + 1.0;
+      p_someStruct->field_10 = pG->deltaTime_70 * 0.08726646502812704 + p_someStruct->field_10;
+      PartsPtr = cModel::getPartsPtr(em38, rad);
       PartsPtr->ang_A0.y = v29;
       PartsPtr->scale_AC.y = v24;
       RotMatrix(PartsPtr->l_mat_3C, &PartsPtr->ang_A0);
       TransMatrix(PartsPtr->l_mat_3C, &PartsPtr->pos_94);
       ScaleMatrix(PartsPtr->l_mat_3C, &PartsPtr->scale_AC);
-      v16 = cModel::getPartsPtr(a1, v5->PartNo_3);
-      v16->ang_A0.y = v28;
-      v16->scale_AC.y = v24;
-      RotMatrix(v16->l_mat_3C, &v16->ang_A0);
-      TransMatrix(v16->l_mat_3C, &v16->pos_94);
-      ScaleMatrix(v16->l_mat_3C, &v16->scale_AC);
+      part = cModel::getPartsPtr(em38, p_someStruct->PartNo_3);
+      part->ang_A0.y = v28;
+      part->scale_AC.y = v24;
+      RotMatrix(part->l_mat_3C, &part->ang_A0);
+      TransMatrix(part->l_mat_3C, &part->pos_94);
+      ScaleMatrix(part->l_mat_3C, &part->scale_AC);
 LABEL_49:
       v2 = v25 + 1;
       v25 = v2;
       if ( v2 >= 2 )
         return;
-      v1 = a1;
+      em382 = em38;
     }
-    v18 = pow(0.949999988079071, pG->deltaTime_70);
-    v8 = v18 * v5->deltaTimeRelated_18;
+    powRet = pow(0.949999988079071, pG->deltaTime_70);
+    deltaTimeRelated = powRet * p_someStruct->deltaTimeRelated_18;
 LABEL_30:
-    v5->deltaTimeRelated_18 = v8;
+    p_someStruct->deltaTimeRelated_18 = deltaTimeRelated;
     goto LABEL_31;
   }
 }
@@ -2977,13 +2994,14 @@ LABEL_30:
 // FO: 0x0013C740 | RVA: 0x0013D340 | VA: 0x0053D340 | address: VERIFIED
 // 1.1.0 FO: 0x0013C800 | RVA: 0x0013D400 | VA: 0x0053D400 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEm38::move(cEm38 *this)
+void cEm38::move(cEm38 *this)
 {
-  int v2; // et2
-  double v3; // st7
-  unsigned __int16 *v4; // ecx
-  float v5; // [esp+4h] [ebp-4h] BYREF
+  int v2;
+  double v3;
+  uint16_t *v4;
+  float v5;
 
   if ( this->r_no_0_FC )
     em38DmCk(this);
@@ -3028,7 +3046,7 @@ void __thiscall cEm38::move(cEm38 *this)
         v4 = &this->field_A28;
         if ( this->field_A28 )
         {
-          FixedFrame::operator--(v4, (unsigned __int16 *)&v5 + 1, 0);
+          FixedFrame::operator--(v4, (uint16_t *)&v5 + 1, 0);
         }
         else
         {
@@ -3042,7 +3060,7 @@ void __thiscall cEm38::move(cEm38 *this)
         {
           if ( this->siblingPtr_9B4[3] )
           {
-            FixedFrame::operator--(&this->deltaTimeRelated_A34, (unsigned __int16 *)&v5 + 1, 0);
+            FixedFrame::operator--(&this->deltaTimeRelated_A34, (uint16_t *)&v5 + 1, 0);
             if ( FixedFrame::operator==(&this->deltaTimeRelated_A34, 0) )
             {
               Ctrl11SetSeEm38(this->cctrl11Ptr_A24, this->siblingPtr_9B4[3], 0x2Eu);
@@ -3058,7 +3076,6 @@ void __thiscall cEm38::move(cEm38 *this)
     em38WeakMove(this);
   }
 }
-// 7F8308: using guessed type int (__cdecl *em38_R0_move_tbl[4])(cEm38 *a1);
 
 //======================================================================
 // em38_R1_T_MdlAtk
@@ -3066,122 +3083,122 @@ void __thiscall cEm38::move(cEm38 *this)
 // 1.1.0 FO: 0x0013CB30 | RVA: 0x0013D730 | VA: 0x0053D730 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl em38_R1_T_MdlAtk(cEm38 *a1)
+void em38_R1_T_MdlAtk(cEm38 *em38)
 {
-  _DWORD *pFile_380; // eax
-  GLOBAL_WK *v2; // eax
-  GLOBAL_WK *v3; // ecx
-  float *p_deltaTime_70; // eax
-  GLOBAL_WK *v5; // ecx
-  uint8_t r_no_0_FC; // al
-  GLOBAL_WK *v7; // ecx
-  float start_seq_frame; // [esp+0h] [ebp-10h]
+  uint32_t *pFile;
+  GLOBAL_WK *game;
+  GLOBAL_WK *game2;
+  float *p_deltaTime;
+  GLOBAL_WK *game3;
+  uint8_t r_no_0;
+  GLOBAL_WK *game4;
+  float start_seq_frame;
 
-  a1->flags_408 |= 0x10u;
-  if ( a1->r_no_2_FE )
+  em38->flags_408 |= 0x10u;
+  if ( em38->r_no_2_FE )
   {
-    if ( a1->r_no_2_FE != 1 )
+    if ( em38->r_no_2_FE != 1 )
       return;
   }
   else
   {
-    pFile_380 = a1->pFile_380;
+    pFile = em38->pFile_380;
     start_seq_frame = 0.0;
-    if ( a1->type_101 == 2 )
+    if ( em38->type_101 == 2 )
     {
       MotionSetCore(
-        a1,
-        &a1->Motion_1D8,
-        (uint16_t *)((char *)pFile_380 + pFile_380[0x32]),
-        (uint16_t *)((char *)pFile_380 + pFile_380[0x33]),
+        em38,
+        &em38->Motion_1D8,
+        (uint16_t *)((char *)pFile + pFile[0x32]),
+        (uint16_t *)((char *)pFile + pFile[0x33]),
         0xAu,
         (MOTION_FLAGS_mb)1u,
         start_seq_frame,
         0);
-      EstSet_0(a1, 0xFFFFFFFF, 0, 0, 0x2Eu, 0x14u, ESP_CORE_FLAG_NO_SUSPEND, a1->field_A43, a1, 0);
+      EstSet_0(em38, 0xFFFFFFFF, 0, 0, 0x2Eu, 0x14u, ESP_CORE_FLAG_NO_SUSPEND, em38->field_A43, em38, 0);
     }
     else
     {
       MotionSetCore(
-        a1,
-        &a1->Motion_1D8,
-        (uint16_t *)((char *)pFile_380 + pFile_380[0x32]),
-        (uint16_t *)((char *)pFile_380 + pFile_380[0x33]),
+        em38,
+        &em38->Motion_1D8,
+        (uint16_t *)((char *)pFile + pFile[0x32]),
+        (uint16_t *)((char *)pFile + pFile[0x33]),
         0xAu,
         (MOTION_FLAGS_mb)0x41u,
         start_seq_frame,
         0);
-      EstSet_0(a1, 0xFFFFFFFF, 0, 0, 0x2Eu, 0x15u, ESP_CORE_FLAG_NO_SUSPEND, a1->field_A43, a1, 0);
+      EstSet_0(em38, 0xFFFFFFFF, 0, 0, 0x2Eu, 0x15u, ESP_CORE_FLAG_NO_SUSPEND, em38->field_A43, em38, 0);
     }
-    a1->Atk_wait_A18 = 270.0;
-    v2 = pG;
-    a1->Atk_wait_A18 = 1.0 - pG->deltaTime_70 + 270.0;
-    v3 = pG;
+    em38->Atk_wait_A18 = 270.0;
+    game = pG;
+    em38->Atk_wait_A18 = 1.0 - pG->deltaTime_70 + 270.0;
+    game2 = pG;
     if ( pG->dynamicDifficultyLevel_4F98 < 3u )
     {
-      a1->Atk_wait_A18 = 330.0;
-      a1->Atk_wait_A18 = 1.0 - v2->deltaTime_70 + 330.0;
+      em38->Atk_wait_A18 = 330.0;
+      em38->Atk_wait_A18 = 1.0 - game->deltaTime_70 + 330.0;
     }
-    if ( v3->dynamicDifficultyLevel_4F98 > 7u )
+    if ( game2->dynamicDifficultyLevel_4F98 > 7u )
     {
-      a1->Atk_wait_A18 = 210.0;
-      a1->Atk_wait_A18 = 1.0 - v2->deltaTime_70 + 210.0;
+      em38->Atk_wait_A18 = 210.0;
+      em38->Atk_wait_A18 = 1.0 - game->deltaTime_70 + 210.0;
     }
-    *(_WORD *)&a1->field_A41 = 0;
-    a1->deltaTimeRelated_40C = 25.0;
-    p_deltaTime_70 = &pG->deltaTime_70;
-    a1->deltaTimeRelated_40C = 1.0 - pG->deltaTime_70 + 25.0;
-    v5 = pG;
+    *(uint16_t *)&em38->field_A41 = 0;
+    em38->deltaTimeRelated_40C = 25.0;
+    p_deltaTime = &pG->deltaTime_70;
+    em38->deltaTimeRelated_40C = 1.0 - pG->deltaTime_70 + 25.0;
+    game3 = pG;
     if ( pG->dynamicDifficultyLevel_4F98 < 2u )
     {
-      a1->deltaTimeRelated_40C = 27.0;
-      a1->deltaTimeRelated_40C = 1.0 - *p_deltaTime_70 + 27.0;
+      em38->deltaTimeRelated_40C = 27.0;
+      em38->deltaTimeRelated_40C = 1.0 - *p_deltaTime + 27.0;
     }
-    if ( v5->dynamicDifficultyLevel_4F98 > 7u )
+    if ( game3->dynamicDifficultyLevel_4F98 > 7u )
     {
-      a1->deltaTimeRelated_40C = 22.0;
-      a1->deltaTimeRelated_40C = 1.0 - *p_deltaTime_70 + 22.0;
+      em38->deltaTimeRelated_40C = 22.0;
+      em38->deltaTimeRelated_40C = 1.0 - *p_deltaTime + 22.0;
     }
-    if ( v5->dynamicDifficultyLevel_4F98 >= 0xAu )
+    if ( game3->dynamicDifficultyLevel_4F98 >= 0xAu )
     {
-      a1->deltaTimeRelated_40C = 19.0;
-      a1->deltaTimeRelated_40C = 1.0 - *p_deltaTime_70 + 19.0;
+      em38->deltaTimeRelated_40C = 19.0;
+      em38->deltaTimeRelated_40C = 1.0 - *p_deltaTime + 19.0;
     }
-    a1->deltaTimeRelated_410 = 10.0;
-    a1->deltaTimeRelated_410 = 1.0 - *p_deltaTime_70 + 10.0;
-    a1->field_414 = Rnd() & 1;
-    ++a1->r_no_2_FE;
+    em38->deltaTimeRelated_410 = 10.0;
+    em38->deltaTimeRelated_410 = 1.0 - *p_deltaTime + 10.0;
+    em38->field_414 = Rnd() & 1;
+    ++em38->r_no_2_FE;
   }
-  if ( MotionMove(a1, 0) )
+  if ( MotionMove(em38, 0) )
   {
-    if ( !a1->field_A41 )
+    if ( !em38->field_A41 )
       GameAddPoint(LVADD_ESCAPEATTACK);
-    *(_DWORD *)&a1->r_no_0_FC = 0x501;
+    *(uint32_t *)&em38->r_no_0_FC = 0x501;
   }
-  else if ( a1->hp_324 > 1 )
+  else if ( em38->hp_324 > 1 )
   {
-    r_no_0_FC = pPL->r_no_0_FC;
-    if ( r_no_0_FC == 1 || r_no_0_FC == 2 || (v7 = pG, (pG->Flags_STATUS_1_5020[0] & STA_PL_CATCHED) != 0) )
+    r_no_0 = pPL->r_no_0_FC;
+    if ( r_no_0 == 1 || r_no_0 == 2 || (game4 = pG, (pG->Flags_STATUS_1_5020[0] & STA_PL_CATCHED) != 0) )
     {
-      a1->field_A42 = 1;
-      v7 = pG;
+      em38->field_A42 = 1;
+      game4 = pG;
     }
-    if ( a1->deltaTimeRelated_410 <= 0.0 )
+    if ( em38->deltaTimeRelated_410 <= 0.0 )
     {
-      if ( a1->deltaTimeRelated_40C > 0.0 && !a1->field_A42 && !a1->field_A41 )
+      if ( em38->deltaTimeRelated_40C > 0.0 && !em38->field_A42 && !em38->field_A41 )
       {
-        if ( (a1->deltaTimeRelated_40C = a1->deltaTimeRelated_40C - v7->deltaTime_70, pPL->pos_94.x < 4000.0)
-          && a1->type_101 == 1
-          || pPL->pos_94.x > -4000.0 && a1->type_101 == 2 )
+        if ( (em38->deltaTimeRelated_40C = em38->deltaTimeRelated_40C - game4->deltaTime_70, pPL->pos_94.x < 4000.0)
+          && em38->type_101 == 1
+          || pPL->pos_94.x > -4000.0 && em38->type_101 == 2 )
         {
           cActionButton::setWii(
             &ActBtn,
             ACT_GUARD,
             SCE_PRIO_11,
             em38BackjumpAction,
-            (int)a1,
+            (int)em38,
             (ACTCTR_FLAG)(2 * (pPL->r_no_0_FC == 4) + 1),
-            (ActionButton::DISP_FLAG)(4 - (a1->field_414 != 0)),
+            (ActionButton::DISP_FLAG)(4 - (em38->field_414 != 0)),
             DISP_0x12,
             ACT_FUNC_NORMAL,
             0);
@@ -3190,12 +3207,12 @@ void __cdecl em38_R1_T_MdlAtk(cEm38 *a1)
     }
     else
     {
-      a1->deltaTimeRelated_410 = a1->deltaTimeRelated_410 - v7->deltaTime_70;
+      em38->deltaTimeRelated_410 = em38->deltaTimeRelated_410 - game4->deltaTime_70;
     }
   }
   else
   {
-    *(_DWORD *)&a1->r_no_0_FC = 0x801;
+    *(uint32_t *)&em38->r_no_0_FC = 0x801;
   }
 }
 
@@ -3205,124 +3222,124 @@ void __cdecl em38_R1_T_MdlAtk(cEm38 *a1)
 // 1.1.0 FO: 0x0013CF50 | RVA: 0x0013DB50 | VA: 0x0053DB50 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl em38_R1_T_BigAtk(cEm38 *a1)
+void em38_R1_T_BigAtk(cEm38 *em38)
 {
-  _DWORD *pFile_380; // eax
-  GLOBAL_WK *v2; // eax
-  GLOBAL_WK *v3; // ecx
-  float *p_deltaTime_70; // eax
-  GLOBAL_WK *v5; // ecx
-  uint8_t r_no_0_FC; // al
-  GLOBAL_WK *v7; // ecx
-  uint8_t type_101; // cl
-  ActionButton::DISP_FLAG v9; // cl
+  uint32_t *pFile;
+  GLOBAL_WK *game;
+  GLOBAL_WK *game2;
+  float *p_deltaTime;
+  GLOBAL_WK *game3;
+  uint8_t r_no_0;
+  GLOBAL_WK *game4;
+  uint8_t type2;
+  ActionButton::DISP_FLAG dispFlagWii;
   void (__cdecl *v10)(cEm38 *); // edx
   float start_seq_frame; // [esp+0h] [ebp-Ch]
 
-  a1->flags_408 |= 0x10u;
-  if ( a1->r_no_2_FE )
+  em38->flags_408 |= 0x10u;
+  if ( em38->r_no_2_FE )
   {
-    if ( a1->r_no_2_FE != 1 )
+    if ( em38->r_no_2_FE != 1 )
       return;
   }
   else
   {
-    pFile_380 = a1->pFile_380;
+    pFile = em38->pFile_380;
     start_seq_frame = 0.0;
-    if ( a1->type_101 == 2 )
+    if ( em38->type_101 == 2 )
     {
       MotionSetCore(
-        a1,
-        &a1->Motion_1D8,
-        (uint16_t *)((char *)pFile_380 + pFile_380[0x3A]),
-        (uint16_t *)((char *)pFile_380 + pFile_380[0x3B]),
+        em38,
+        &em38->Motion_1D8,
+        (uint16_t *)((char *)pFile + pFile[0x3A]),
+        (uint16_t *)((char *)pFile + pFile[0x3B]),
         0xAu,
         (MOTION_FLAGS_mb)1u,
         start_seq_frame,
         0);
-      EstSet_0(a1, 0xFFFFFFFF, 0, 0, 0x2Eu, 0x1Bu, ESP_CORE_FLAG_NO_SUSPEND, a1->field_A43, a1, 0);
+      EstSet_0(em38, 0xFFFFFFFF, 0, 0, 0x2Eu, 0x1Bu, ESP_CORE_FLAG_NO_SUSPEND, em38->field_A43, em38, 0);
     }
     else
     {
       MotionSetCore(
-        a1,
-        &a1->Motion_1D8,
-        (uint16_t *)((char *)pFile_380 + pFile_380[0x3C]),
-        (uint16_t *)((char *)pFile_380 + pFile_380[0x3D]),
+        em38,
+        &em38->Motion_1D8,
+        (uint16_t *)((char *)pFile + pFile[0x3C]),
+        (uint16_t *)((char *)pFile + pFile[0x3D]),
         0xAu,
         (MOTION_FLAGS_mb)0x41u,
         start_seq_frame,
         0);
-      EstSet_0(a1, 0xFFFFFFFF, 0, 0, 0x2Eu, 0x1Au, ESP_CORE_FLAG_NO_SUSPEND, a1->field_A43, a1, 0);
+      EstSet_0(em38, 0xFFFFFFFF, 0, 0, 0x2Eu, 0x1Au, ESP_CORE_FLAG_NO_SUSPEND, em38->field_A43, em38, 0);
     }
-    a1->Atk_wait_A18 = 270.0;
-    v2 = pG;
-    a1->Atk_wait_A18 = 1.0 - pG->deltaTime_70 + 270.0;
-    v3 = pG;
+    em38->Atk_wait_A18 = 270.0;
+    game = pG;
+    em38->Atk_wait_A18 = 1.0 - pG->deltaTime_70 + 270.0;
+    game2 = pG;
     if ( pG->dynamicDifficultyLevel_4F98 < 3u )
     {
-      a1->Atk_wait_A18 = 330.0;
-      a1->Atk_wait_A18 = 1.0 - v2->deltaTime_70 + 330.0;
+      em38->Atk_wait_A18 = 330.0;
+      em38->Atk_wait_A18 = 1.0 - game->deltaTime_70 + 330.0;
     }
-    if ( v3->dynamicDifficultyLevel_4F98 > 7u )
+    if ( game2->dynamicDifficultyLevel_4F98 > 7u )
     {
-      a1->Atk_wait_A18 = 210.0;
-      a1->Atk_wait_A18 = 1.0 - v2->deltaTime_70 + 210.0;
+      em38->Atk_wait_A18 = 210.0;
+      em38->Atk_wait_A18 = 1.0 - game->deltaTime_70 + 210.0;
     }
-    *(_WORD *)&a1->field_A41 = 0;
-    a1->deltaTimeRelated_40C = 30.0;
-    p_deltaTime_70 = &pG->deltaTime_70;
-    a1->deltaTimeRelated_40C = 1.0 - pG->deltaTime_70 + 30.0;
-    v5 = pG;
+    *(uint16_t *)&em38->field_A41 = 0;
+    em38->deltaTimeRelated_40C = 30.0;
+    p_deltaTime = &pG->deltaTime_70;
+    em38->deltaTimeRelated_40C = 1.0 - pG->deltaTime_70 + 30.0;
+    game3 = pG;
     if ( pG->dynamicDifficultyLevel_4F98 < 2u )
     {
-      a1->deltaTimeRelated_40C = 33.0;
-      a1->deltaTimeRelated_40C = 1.0 - *p_deltaTime_70 + 33.0;
+      em38->deltaTimeRelated_40C = 33.0;
+      em38->deltaTimeRelated_40C = 1.0 - *p_deltaTime + 33.0;
     }
-    if ( v5->dynamicDifficultyLevel_4F98 > 7u )
+    if ( game3->dynamicDifficultyLevel_4F98 > 7u )
     {
-      a1->deltaTimeRelated_40C = 27.0;
-      a1->deltaTimeRelated_40C = 1.0 - *p_deltaTime_70 + 27.0;
+      em38->deltaTimeRelated_40C = 27.0;
+      em38->deltaTimeRelated_40C = 1.0 - *p_deltaTime + 27.0;
     }
-    if ( v5->dynamicDifficultyLevel_4F98 >= 0xAu )
+    if ( game3->dynamicDifficultyLevel_4F98 >= 0xAu )
     {
-      a1->deltaTimeRelated_40C = 24.0;
-      a1->deltaTimeRelated_40C = 1.0 - *p_deltaTime_70 + 24.0;
+      em38->deltaTimeRelated_40C = 24.0;
+      em38->deltaTimeRelated_40C = 1.0 - *p_deltaTime + 24.0;
     }
-    a1->deltaTimeRelated_410 = 20.0;
-    a1->deltaTimeRelated_410 = 1.0 - *p_deltaTime_70 + 20.0;
-    a1->field_414 = Rnd() & 1;
-    ++a1->r_no_2_FE;
+    em38->deltaTimeRelated_410 = 20.0;
+    em38->deltaTimeRelated_410 = 1.0 - *p_deltaTime + 20.0;
+    em38->field_414 = Rnd() & 1;
+    ++em38->r_no_2_FE;
   }
-  if ( MotionMove(a1, 0) )
+  if ( MotionMove(em38, 0) )
   {
     GameAddPoint(LVADD_ESCAPEATTACK);
-    *(_DWORD *)&a1->r_no_0_FC = 0x501;
+    *(uint32_t *)&em38->r_no_0_FC = 0x501;
   }
-  else if ( a1->hp_324 > 1 )
+  else if ( em38->hp_324 > 1 )
   {
-    r_no_0_FC = pPL->r_no_0_FC;
-    if ( r_no_0_FC == 1 || r_no_0_FC == 2 || (v7 = pG, (pG->Flags_STATUS_1_5020[0] & STA_PL_CATCHED) != 0) )
+    r_no_0 = pPL->r_no_0_FC;
+    if ( r_no_0 == 1 || r_no_0 == 2 || (game4 = pG, (pG->Flags_STATUS_1_5020[0] & STA_PL_CATCHED) != 0) )
     {
-      a1->field_A42 = 1;
-      v7 = pG;
+      em38->field_A42 = 1;
+      game4 = pG;
     }
-    if ( a1->deltaTimeRelated_410 <= 0.0 )
+    if ( em38->deltaTimeRelated_410 <= 0.0 )
     {
-      if ( a1->deltaTimeRelated_40C > 0.0 && !a1->field_A42 && !a1->field_A41 )
+      if ( em38->deltaTimeRelated_40C > 0.0 && !em38->field_A42 && !em38->field_A41 )
       {
-        if ( (a1->deltaTimeRelated_40C = a1->deltaTimeRelated_40C - v7->deltaTime_70, pPL->pos_94.x < 6000.0)
-          && (type_101 = a1->type_101, type_101 == 1)
-          || pPL->pos_94.x > -6000.0 && (type_101 = a1->type_101, type_101 == 2) )
+        if ( (em38->deltaTimeRelated_40C = em38->deltaTimeRelated_40C - game4->deltaTime_70, pPL->pos_94.x < 6000.0)
+          && (type2 = em38->type_101, type2 == 1)
+          || pPL->pos_94.x > -6000.0 && (type2 = em38->type_101, type2 == 2) )
         {
-          if ( type_101 == 1 )
+          if ( type2 == 1 )
           {
-            v9 = DISP_A_B;
+            dispFlagWii = DISP_A_B;
             v10 = em38SitAction;
           }
           else
           {
-            v9 = DISP_0x12;
+            dispFlagWii = DISP_0x12;
             v10 = em38BackjumpAction;
           }
           cActionButton::setWii(
@@ -3330,10 +3347,10 @@ void __cdecl em38_R1_T_BigAtk(cEm38 *a1)
             ACT_GUARD,
             SCE_PRIO_11,
             v10,
-            (int)a1,
+            (int)em38,
             (ACTCTR_FLAG)(2 * (pPL->r_no_0_FC == 4) + 1),
-            (ActionButton::DISP_FLAG)(4 - (a1->field_414 != 0)),
-            v9,
+            (ActionButton::DISP_FLAG)(4 - (em38->field_414 != 0)),
+            dispFlagWii,
             ACT_FUNC_NORMAL,
             0);
         }
@@ -3341,12 +3358,12 @@ void __cdecl em38_R1_T_BigAtk(cEm38 *a1)
     }
     else
     {
-      a1->deltaTimeRelated_410 = a1->deltaTimeRelated_410 - v7->deltaTime_70;
+      em38->deltaTimeRelated_410 = em38->deltaTimeRelated_410 - game4->deltaTime_70;
     }
   }
   else
   {
-    *(_DWORD *)&a1->r_no_0_FC = 0x801;
+    *(uint32_t *)&em38->r_no_0_FC = 0x801;
   }
 }
 
@@ -3356,28 +3373,28 @@ void __cdecl em38_R1_T_BigAtk(cEm38 *a1)
 // 1.1.0 FO: 0x0013D390 | RVA: 0x0013DF90 | VA: 0x0053DF90 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl em38_R1_U_Wait(cEm38 *a1)
+void em38_R1_U_Wait(cEm38 *pEm)
 {
-  if ( !a1->r_no_2_FE )
+  if ( !pEm->r_no_2_FE )
   {
     MotionSetCore(
-      a1,
-      &a1->Motion_1D8,
-      (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x29)),
+      pEm,
+      &pEm->Motion_1D8,
+      (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x29)),
       0,
       0x1Eu,
       (MOTION_FLAGS_mb)5u,
       0.0,
       0);
-    em38SearchParts(a1);
-    ++a1->r_no_2_FE;
+    em38SearchParts(pEm);
+    ++pEm->r_no_2_FE;
     goto LABEL_5;
   }
-  if ( a1->r_no_2_FE == 1 )
+  if ( pEm->r_no_2_FE == 1 )
   {
 LABEL_5:
-    em38UpperOnBody(a1);
-    MotionMove(a1, 0);
+    em38UpperOnBody(pEm);
+    MotionMove(pEm, 0);
   }
 }
 
@@ -3387,33 +3404,33 @@ LABEL_5:
 // 1.1.0 FO: 0x0013D410 | RVA: 0x0013E010 | VA: 0x0053E010 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl em38_R1_U_Critical(cEm38 *a1)
+void em38_R1_U_Critical(cEm38 *pEm)
 {
-  if ( a1->r_no_2_FE )
+  if ( pEm->r_no_2_FE )
   {
-    if ( a1->r_no_2_FE != 1 )
+    if ( pEm->r_no_2_FE != 1 )
       return;
   }
   else
   {
     MotionSetCore(
-      a1,
-      &a1->Motion_1D8,
-      (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x2C)),
+      pEm,
+      &pEm->Motion_1D8,
+      (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x2C)),
       0,
       0xAu,
       (MOTION_FLAGS_mb)1u,
       0.0,
       0);
-    em38SearchParts(a1);
-    Ctrl11SetSeEm38(a1->cctrl11Ptr_A24, a1, 0x27u);
-    a1->deltaTimeRelated_A2C = 180.0;
-    a1->deltaTimeRelated_A2C = 1.0 - pG->deltaTime_70 + 180.0;
-    ++a1->r_no_2_FE;
+    em38SearchParts(pEm);
+    Ctrl11SetSeEm38(pEm->cctrl11Ptr_A24, pEm, 0x27u);
+    pEm->deltaTimeRelated_A2C = 180.0;
+    pEm->deltaTimeRelated_A2C = 1.0 - pG->deltaTime_70 + 180.0;
+    ++pEm->r_no_2_FE;
   }
-  em38UpperOnBody(a1);
-  if ( MotionMove(a1, 0) )
-    *(_DWORD *)&a1->r_no_0_FC = 0xE01;
+  em38UpperOnBody(pEm);
+  if ( MotionMove(pEm, 0) )
+    *(uint32_t *)&pEm->r_no_0_FC = 0xE01;
 }
 
 //======================================================================
@@ -3422,26 +3439,26 @@ void __cdecl em38_R1_U_Critical(cEm38 *a1)
 // 1.1.0 FO: 0x0013D4F0 | RVA: 0x0013E0F0 | VA: 0x0053E0F0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl em38_R1_L_Wait(cEm38 *a1)
+void em38_R1_L_Wait(cEm38 *pEm)
 {
-  em38SearchParts(a1);
-  if ( !a1->r_no_2_FE )
+  em38SearchParts(pEm);
+  if ( !pEm->r_no_2_FE )
   {
     MotionSetCore(
-      a1,
-      &a1->Motion_1D8,
-      (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x50)),
+      pEm,
+      &pEm->Motion_1D8,
+      (uint16_t *)((char *)pEm->pFile_380 + *((uint32_t *)pEm->pFile_380 + 0x50)),
       0,
       0x1Eu,
       (MOTION_FLAGS_mb)5u,
       0.0,
       0);
-    ++a1->r_no_2_FE;
+    ++pEm->r_no_2_FE;
     goto LABEL_5;
   }
-  if ( a1->r_no_2_FE == 1 )
+  if ( pEm->r_no_2_FE == 1 )
 LABEL_5:
-    MotionMove(a1, 0);
+    MotionMove(pEm, 0);
 }
 
 //======================================================================
@@ -3450,27 +3467,27 @@ LABEL_5:
 // 1.1.0 FO: 0x0013D570 | RVA: 0x0013E170 | VA: 0x0053E170 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl em38_R1_Dm_Upper(cEm38 *a1)
+void em38_R1_Dm_Upper(cEm38 *pEm)
 {
-  int v1; // edx
-  _DWORD *pFile_380; // eax
-  float start_seq_frame; // [esp+0h] [ebp-Ch]
+  int v1;
+  uint32_t *pFile;
+  float start_seq_frame;
 
-  if ( a1->r_no_2_FE )
+  if ( pEm->r_no_2_FE )
   {
-    if ( a1->r_no_2_FE != 1 )
+    if ( pEm->r_no_2_FE != 1 )
       return;
   }
   else
   {
     v1 = Rnd() % 0xA;
-    pFile_380 = a1->pFile_380;
+    pFile = pEm->pFile_380;
     start_seq_frame = 0.0;
     if ( v1 < 5 )
       MotionSetCore(
-        a1,
-        &a1->Motion_1D8,
-        (uint16_t *)((char *)pFile_380 + pFile_380[0x2B]),
+        pEm,
+        &pEm->Motion_1D8,
+        (uint16_t *)((char *)pFile + pFile[0x2B]),
         0,
         5u,
         (MOTION_FLAGS_mb)1u,
@@ -3478,20 +3495,20 @@ void __cdecl em38_R1_Dm_Upper(cEm38 *a1)
         0);
     else
       MotionSetCore(
-        a1,
-        &a1->Motion_1D8,
-        (uint16_t *)((char *)pFile_380 + pFile_380[0x2A]),
+        pEm,
+        &pEm->Motion_1D8,
+        (uint16_t *)((char *)pFile + pFile[0x2A]),
         0,
         5u,
         (MOTION_FLAGS_mb)1u,
         start_seq_frame,
         0);
-    em38SearchParts(a1);
-    ++a1->r_no_2_FE;
+    em38SearchParts(pEm);
+    ++pEm->r_no_2_FE;
   }
-  em38UpperOnBody(a1);
-  if ( MotionMove(a1, 0) )
-    *(_DWORD *)&a1->r_no_0_FC = 0xE01;
+  em38UpperOnBody(pEm);
+  if ( MotionMove(pEm, 0) )
+    *(uint32_t *)&pEm->r_no_0_FC = 0xE01;
 }
 
 //======================================================================
@@ -3499,13 +3516,14 @@ void __cdecl em38_R1_Dm_Upper(cEm38 *a1)
 // FO: 0x0013D580 | RVA: 0x0013E180 | VA: 0x0053E180 | address: VERIFIED
 // 1.1.0 FO: 0x0013D640 | RVA: 0x0013E240 | VA: 0x0053E240 | code: same
 // called by: nobody found
+// call: int __usercall em38AtkCk@<eax>(int a1@<eax>, int a2@<edi>, cEm38 *a3@<esi>)
 //======================================================================
-int __usercall em38AtkCk@<eax>(int a1@<eax>, int a2@<edi>, cEm38 *a3@<esi>)
+int em38AtkCk(int idx2, int a2, cEm38 *em38)
 {
-  cParts *PartsPtr; // eax
+  cParts *PartsPtr;
 
-  PartsPtr = cModel::getPartsPtr(a3, a1);
-  return em38AtkCk2(a3, &PartsPtr->world_70, a2, &PartsPtr->world_old_7C);
+  PartsPtr = cModel::getPartsPtr(em38, idx2);
+  return em38AtkCk2(em38, &PartsPtr->world_70, a2, &PartsPtr->world_old_7C);
 }
 
 //======================================================================
@@ -3514,10 +3532,10 @@ int __usercall em38AtkCk@<eax>(int a1@<eax>, int a2@<edi>, cEm38 *a3@<esi>)
 // 1.1.0 FO: 0x0013D660 | RVA: 0x0013E260 | VA: 0x0053E260 | code: same
 // address taken by: em38_R1_T_Atk
 //======================================================================
-void __cdecl em38EscapeAction(cEm38 *a1)
+void em38EscapeAction(cEm38 *pEm)
 {
-  SetPlDamage(a1, em38_plemEscape);
-  a1->field_A42 = 1;
+  SetPlDamage(pEm, em38_plemEscape);
+  pEm->field_A42 = 1;
   GameAddPoint(LVADD_CRITICALHIT);
 }
 
@@ -3526,8 +3544,9 @@ void __cdecl em38EscapeAction(cEm38 *a1)
 // FO: 0x0013D5D0 | RVA: 0x0013E1D0 | VA: 0x0053E1D0 | address: VERIFIED
 // 1.1.0 FO: 0x0013D690 | RVA: 0x0013E290 | VA: 0x0053E290 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEm38 *__thiscall cEm38::cEm38(cEm38 *this)
+cEm38 *cEm38::cEm38(cEm38 *this)
 {
   cEm::cEm(this);
   this->__vftable = &cEm38::`vftable';
@@ -3540,8 +3559,9 @@ cEm38 *__thiscall cEm38::cEm38(cEm38 *this)
 // 1.1.0 FO: 0x0013D6B0 | RVA: 0x0013E2B0 | VA: 0x0053E2B0 | code: same
 // GameCube name: cEm38::~cEm38
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall cEm38::cEm38_dtor_0(cEm38 *this)
+void cEm38::cEm38_dtor_0(cEm38 *this)
 {
   this->be_flag_4 &= 0xFFFFF9FE;
   this->__vftable = (cEm38_vtbl *)&cUnit::`vftable';
@@ -3553,8 +3573,9 @@ void __thiscall cEm38::cEm38_dtor_0(cEm38 *this)
 // 1.1.0 FO: 0x0013D6D0 | RVA: 0x0013E2D0 | VA: 0x0053E2D0 | code: same
 // GameCube name: cEm38::~cEm38
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-cEm38 *__thiscall cEm38::cEm38_dtor(cEm38 *this, int a2)
+cEm38 *cEm38::cEm38_dtor(cEm38 *this, int a2)
 {
   this->be_flag_4 &= 0xFFFFF9FE;
   this->__vftable = (cEm38_vtbl *)&cUnit::`vftable';
@@ -3567,105 +3588,105 @@ cEm38 *__thiscall cEm38::cEm38_dtor(cEm38 *this, int a2)
 // 1.1.0 FO: 0x0013D6F0 | RVA: 0x0013E2F0 | VA: 0x0053E2F0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl em38_R1_HeadStamp(cEm38 *a1)
+void em38_R1_HeadStamp(cEm38 *em38)
 {
-  cEm38 *v1; // eax
-  cEm38 *v2; // eax
-  uint8_t v3; // al
-  cParts *PartsPtr; // eax
-  int v5; // eax
-  cParts *v6; // eax
-  int v7; // eax
-  cParts *v8; // eax
-  int v9; // eax
+  cEm38 *siblingPtr;
+  cEm38 *siblingPtr2;
+  uint8_t Core_kind;
+  cParts *PartsPtr;
+  int emAtkHitCkRet;
+  cParts *part;
+  int emAtkHitCkRet2;
+  cParts *part2;
+  int emAtkHitCkRet3;
 
-  cModel::getPartsPtr(a1, 4);
-  if ( a1->r_no_2_FE )
+  cModel::getPartsPtr(em38, 4);
+  if ( em38->r_no_2_FE )
   {
-    if ( a1->r_no_2_FE != 1 )
+    if ( em38->r_no_2_FE != 1 )
       return;
   }
   else
   {
     MotionSetCore(
-      a1,
-      &a1->Motion_1D8,
-      (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x13)),
-      (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x14)),
+      em38,
+      &em38->Motion_1D8,
+      (uint16_t *)((char *)em38->pFile_380 + *((uint32_t *)em38->pFile_380 + 0x13)),
+      (uint16_t *)((char *)em38->pFile_380 + *((uint32_t *)em38->pFile_380 + 0x14)),
       0x1Eu,
       (MOTION_FLAGS_mb)1u,
       0.0,
       0);
-    v1 = a1->siblingPtr_9B4[1];
-    if ( v1 )
+    siblingPtr = em38->siblingPtr_9B4[1];
+    if ( siblingPtr )
     {
-      v1->Atk_wait_A18 = 210.0;
-      v1->Atk_wait_A18 = 1.0 - pG->deltaTime_70 + 210.0;
+      siblingPtr->Atk_wait_A18 = 210.0;
+      siblingPtr->Atk_wait_A18 = 1.0 - pG->deltaTime_70 + 210.0;
     }
-    v2 = a1->siblingPtr_9B4[2];
-    if ( v2 )
+    siblingPtr2 = em38->siblingPtr_9B4[2];
+    if ( siblingPtr2 )
     {
-      v2->Atk_wait_A18 = 240.0;
-      v2->Atk_wait_A18 = 1.0 - pG->deltaTime_70 + 240.0;
+      siblingPtr2->Atk_wait_A18 = 240.0;
+      siblingPtr2->Atk_wait_A18 = 1.0 - pG->deltaTime_70 + 240.0;
     }
-    v3 = a1->field_A43;
-    a1->field_A48 = 0.0;
-    EstSet_0(a1, 0xFFFFFFFF, 0, 0, 0x2Eu, 0xFu, ESP_CORE_FLAG_NO_SUSPEND, v3, a1, 0);
-    a1->field_A41 = 0;
-    ++a1->r_no_2_FE;
+    Core_kind = em38->field_A43;
+    em38->field_A48 = 0.0;
+    EstSet_0(em38, 0xFFFFFFFF, 0, 0, 0x2Eu, 0xFu, ESP_CORE_FLAG_NO_SUSPEND, Core_kind, em38, 0);
+    em38->field_A41 = 0;
+    ++em38->r_no_2_FE;
   }
-  if ( MotionMove(a1, 0) )
+  if ( MotionMove(em38, 0) )
   {
-    if ( !a1->field_A41 )
+    if ( !em38->field_A41 )
       GameAddPoint(LVADD_ESCAPEATTACK);
-    a1->field_A48 = 0.0;
-    *(_DWORD *)&a1->r_no_0_FC = 1;
+    em38->field_A48 = 0.0;
+    *(uint32_t *)&em38->r_no_0_FC = 1;
   }
-  else if ( (a1->Motion_1D8.Seq_old_B0.data & 0x1000000) != 0 )
+  else if ( (em38->Motion_1D8.Seq_old_B0.data & 0x1000000) != 0 )
   {
-    PartsPtr = cModel::getPartsPtr(a1, 0x17);
-    if ( !a1->field_A41 )
+    PartsPtr = cModel::getPartsPtr(em38, 0x17);
+    if ( !em38->field_A41 )
     {
-      v5 = EmAtkHitCk(&stru_7F84E0, &PartsPtr->world_70, &PartsPtr->world_old_7C, 1u);
-      if ( v5 )
+      emAtkHitCkRet = EmAtkHitCk(&stru_7F84E0, &PartsPtr->world_70, &PartsPtr->world_old_7C, 1u);
+      if ( emAtkHitCkRet )
       {
-        if ( (v5 & 1) != 0 )
+        if ( (emAtkHitCkRet & 1) != 0 )
         {
-          a1->field_A41 = 1;
+          em38->field_A41 = 1;
           PlSetFace(FACE_SURPRISE);
-          SetPlDamage(a1, plemDmStamp);
+          SetPlDamage(em38, plemDmStamp);
         }
         QuakeExec(0, 0, 5, 22.0, 2u);
         VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 0xBu, 1u);
       }
     }
-    v6 = cModel::getPartsPtr(a1, 0x18);
-    if ( !a1->field_A41 )
+    part = cModel::getPartsPtr(em38, 0x18);
+    if ( !em38->field_A41 )
     {
-      v7 = EmAtkHitCk(&stru_7F84E0, &v6->world_70, &v6->world_old_7C, 1u);
-      if ( v7 )
+      emAtkHitCkRet2 = EmAtkHitCk(&stru_7F84E0, &part->world_70, &part->world_old_7C, 1u);
+      if ( emAtkHitCkRet2 )
       {
-        if ( (v7 & 1) != 0 )
+        if ( (emAtkHitCkRet2 & 1) != 0 )
         {
-          a1->field_A41 = 1;
+          em38->field_A41 = 1;
           PlSetFace(FACE_SURPRISE);
-          SetPlDamage(a1, plemDmStamp);
+          SetPlDamage(em38, plemDmStamp);
         }
         QuakeExec(0, 0, 5, 22.0, 2u);
         VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 0xBu, 1u);
       }
     }
-    v8 = cModel::getPartsPtr(a1, 0x19);
-    if ( !a1->field_A41 )
+    part2 = cModel::getPartsPtr(em38, 0x19);
+    if ( !em38->field_A41 )
     {
-      v9 = EmAtkHitCk(&stru_7F84E0, &v8->world_70, &v8->world_old_7C, 1u);
-      if ( v9 )
+      emAtkHitCkRet3 = EmAtkHitCk(&stru_7F84E0, &part2->world_70, &part2->world_old_7C, 1u);
+      if ( emAtkHitCkRet3 )
       {
-        if ( (v9 & 1) != 0 )
+        if ( (emAtkHitCkRet3 & 1) != 0 )
         {
-          a1->field_A41 = 1;
+          em38->field_A41 = 1;
           PlSetFace(FACE_SURPRISE);
-          SetPlDamage(a1, plemDmStamp);
+          SetPlDamage(em38, plemDmStamp);
         }
         QuakeExec(0, 0, 5, 22.0, 2u);
         VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 0xBu, 1u);
@@ -3680,39 +3701,39 @@ void __cdecl em38_R1_HeadStamp(cEm38 *a1)
 // 1.1.0 FO: 0x0013DA40 | RVA: 0x0013E640 | VA: 0x0053E640 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl em38_R1_br_Atk(cEm38 *a1)
+void em38_R1_br_Atk(cEm38 *em38)
 {
-  cEm38 *v1; // eax
-  cParts *PartsPtr; // eax
-  int v3; // eax
+  cEm38 *siblingPtr;
+  cParts *PartsPtr;
+  int emAtkHitCkRet;
 
-  v1 = a1->siblingPtr_9B4[3];
-  if ( v1 && v1->hp_324 > 0 && (a1->Motion_1D8.Seq_old_B0.data & 0x1000000) != 0 )
+  siblingPtr = em38->siblingPtr_9B4[3];
+  if ( siblingPtr && siblingPtr->hp_324 > 0 && (em38->Motion_1D8.Seq_old_B0.data & 0x1000000) != 0 )
   {
-    a1->field_A41 = 0;
-    PartsPtr = cModel::getPartsPtr(a1, 0x19);
-    if ( a1->field_A41 )
+    em38->field_A41 = 0;
+    PartsPtr = cModel::getPartsPtr(em38, 0x19);
+    if ( em38->field_A41 )
       goto LABEL_10;
-    v3 = EmAtkHitCk(&stru_7F84D0, &PartsPtr->world_70, &PartsPtr->world_old_7C, 1u);
-    if ( v3 )
+    emAtkHitCkRet = EmAtkHitCk(&stru_7F84D0, &PartsPtr->world_70, &PartsPtr->world_old_7C, 1u);
+    if ( emAtkHitCkRet )
     {
-      if ( (v3 & 1) != 0 )
+      if ( (emAtkHitCkRet & 1) != 0 )
       {
-        a1->field_A41 = 1;
+        em38->field_A41 = 1;
         pG->playerHpCur_4FB4 = 0;
       }
       QuakeExec(0, 0, 5, 22.0, 2u);
       VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 0xBu, 1u);
     }
-    if ( a1->field_A41 )
+    if ( em38->field_A41 )
     {
 LABEL_10:
       VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 0xDu, 1u);
-      *(_DWORD *)&a1->r_no_0_FC = 0x401;
+      *(uint32_t *)&em38->r_no_0_FC = 0x401;
       pPL->m_DmgInfo_328.m_Timer_5 = 0x1E;
-      a1->m_DmgInfo_328.m_Timer_5 = 0x1E;
-      a1->siblingPtr_9B4[3]->m_DmgInfo_328.m_Timer_5 = 0x1E;
-      a1->siblingPtr_9B4[3]->m_DmgInfo_328.m_Flag_4 = 0;
+      em38->m_DmgInfo_328.m_Timer_5 = 0x1E;
+      em38->siblingPtr_9B4[3]->m_DmgInfo_328.m_Timer_5 = 0x1E;
+      em38->siblingPtr_9B4[3]->m_DmgInfo_328.m_Flag_4 = 0;
     }
   }
 }
@@ -3723,153 +3744,153 @@ LABEL_10:
 // 1.1.0 FO: 0x0013DB90 | RVA: 0x0013E790 | VA: 0x0053E790 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl em38_R1_T_Atk(cEm38 *a1)
+void em38_R1_T_Atk(cEm38 *em38)
 {
-  double v1; // st7
-  bool v2; // zf
-  uint16_t *v3; // edx
-  GLOBAL_WK *v4; // eax
-  GLOBAL_WK *v5; // ecx
-  float *p_deltaTime_70; // eax
-  GLOBAL_WK *v7; // ecx
-  double y; // st7
-  double v9; // st7
-  bool v10; // c0
-  bool v11; // c3
-  double v12; // st7
-  double v13; // st7
-  double v14; // st7
-  uint32_t motionFlags_A6C; // eax
-  unsigned __int16 *v16; // edx
-  cParts *PartsPtr; // eax
-  int v18; // eax
-  cParts *v19; // eax
-  int v20; // eax
-  cParts *v21; // eax
-  int v22; // eax
-  cParts *v23; // eax
-  int v24; // eax
-  cParts *v25; // eax
-  int v26; // eax
-  cParts *v27; // eax
-  int v28; // eax
-  cParts *v29; // eax
-  int v30; // eax
-  cParts *v31; // eax
-  int v32; // eax
-  cParts *v33; // eax
-  int v34; // eax
-  cParts *v35; // eax
-  int v36; // eax
-  cParts *v37; // eax
-  int v38; // eax
-  cParts *v39; // eax
-  int v40; // eax
-  uint8_t r_no_0_FC; // al
-  unsigned __int16 *v42; // [esp-10h] [ebp-30h]
-  EST_ID v43; // [esp-Ch] [ebp-2Ch]
-  unsigned __int16 *v44; // [esp-Ch] [ebp-2Ch]
-  unsigned __int16 *v45; // [esp-8h] [ebp-28h]
-  uint8_t v46; // [esp-4h] [ebp-24h]
-  float v47; // [esp+Ch] [ebp-14h]
-  float v48; // [esp+Ch] [ebp-14h]
-  float v49; // [esp+Ch] [ebp-14h]
-  float v50; // [esp+Ch] [ebp-14h]
-  float v51; // [esp+Ch] [ebp-14h]
-  Vec src; // [esp+10h] [ebp-10h] BYREF
+  double v1;
+  bool flag;
+  uint16_t *v3;
+  GLOBAL_WK *game;
+  GLOBAL_WK *game2;
+  float *p_deltaTime;
+  GLOBAL_WK *game3;
+  double y;
+  double v9;
+  bool flag2;
+  bool flag3;
+  double v12;
+  double v13;
+  double v14;
+  uint32_t motionFlags;
+  uint16_t *ptr;
+  cParts *PartsPtr;
+  int emAtkHitCkRet;
+  cParts *part;
+  int emAtkHitCkRet2;
+  cParts *part2;
+  int emAtkHitCkRet3;
+  cParts *part3;
+  int emAtkHitCkRet4;
+  cParts *part4;
+  int emAtkHitCkRet5;
+  cParts *part5;
+  int emAtkHitCkRet6;
+  cParts *part6;
+  int emAtkHitCkRet7;
+  cParts *part7;
+  int emAtkHitCkRet8;
+  cParts *part8;
+  int emAtkHitCkRet9;
+  cParts *part9;
+  int emAtkHitCkRet10;
+  cParts *part10;
+  int emAtkHitCkRet11;
+  cParts *part11;
+  int emAtkHitCkRet12;
+  uint8_t r_no_0;
+  uint16_t *ptr2;
+  EST_ID id2;
+  uint16_t *ptr3;
+  uint16_t *ptr4;
+  uint8_t Core_kind;
+  float v47;
+  float limitAngleRet;
+  float mukuRet;
+  float v50;
+  float v51;
+  Vec src;
 
   v1 = 0.0;
-  a1->flags_408 |= 0x10u;
-  if ( a1->r_no_2_FE )
+  em38->flags_408 |= 0x10u;
+  if ( em38->r_no_2_FE )
   {
-    if ( a1->r_no_2_FE != 1 )
+    if ( em38->r_no_2_FE != 1 )
       return;
   }
   else
   {
-    a1->deltaTimeRelated_A4C = 30.0;
-    a1->deltaTimeRelated_A4C = 1.0 - pG->deltaTime_70 + 30.0;
-    a1->field_A50 = 0.0;
-    v2 = a1->type_101 == 2;
-    a1->ptr_A54[0] = (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x34));
-    a1->ptr_A54[3] = (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x35));
-    if ( v2 )
+    em38->deltaTimeRelated_A4C = 30.0;
+    em38->deltaTimeRelated_A4C = 1.0 - pG->deltaTime_70 + 30.0;
+    em38->field_A50 = 0.0;
+    flag = em38->type_101 == 2;
+    em38->ptr_A54[0] = (uint16_t *)((char *)em38->pFile_380 + *((uint32_t *)em38->pFile_380 + 0x34));
+    em38->ptr_A54[3] = (uint16_t *)((char *)em38->pFile_380 + *((uint32_t *)em38->pFile_380 + 0x35));
+    if ( flag )
     {
-      a1->ptr_A54[1] = (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x37));
-      v3 = (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x36));
-      v46 = a1->field_A43;
-      a1->motionFlags_A6C = 1;
-      v43 = 0x16;
+      em38->ptr_A54[1] = (uint16_t *)((char *)em38->pFile_380 + *((uint32_t *)em38->pFile_380 + 0x37));
+      v3 = (uint16_t *)((char *)em38->pFile_380 + *((uint32_t *)em38->pFile_380 + 0x36));
+      Core_kind = em38->field_A43;
+      em38->motionFlags_A6C = 1;
+      id2 = 0x16;
     }
     else
     {
-      a1->ptr_A54[1] = (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x36));
-      v3 = (uint16_t *)((char *)a1->pFile_380 + *((_DWORD *)a1->pFile_380 + 0x37));
-      v46 = a1->field_A43;
-      a1->motionFlags_A6C = 0x41;
-      v43 = 0x17;
+      em38->ptr_A54[1] = (uint16_t *)((char *)em38->pFile_380 + *((uint32_t *)em38->pFile_380 + 0x36));
+      v3 = (uint16_t *)((char *)em38->pFile_380 + *((uint32_t *)em38->pFile_380 + 0x37));
+      Core_kind = em38->field_A43;
+      em38->motionFlags_A6C = 0x41;
+      id2 = 0x17;
     }
-    a1->ptr_A54[2] = v3;
-    EstSet_0(a1, 0xFFFFFFFF, 0, 0, 0x2Eu, v43, ESP_CORE_FLAG_NO_SUSPEND, v46, a1, 0);
-    a1->Atk_wait_A18 = 270.0;
-    v4 = pG;
-    a1->Atk_wait_A18 = 1.0 - pG->deltaTime_70 + 270.0;
-    v5 = pG;
+    em38->ptr_A54[2] = v3;
+    EstSet_0(em38, 0xFFFFFFFF, 0, 0, 0x2Eu, id2, ESP_CORE_FLAG_NO_SUSPEND, Core_kind, em38, 0);
+    em38->Atk_wait_A18 = 270.0;
+    game = pG;
+    em38->Atk_wait_A18 = 1.0 - pG->deltaTime_70 + 270.0;
+    game2 = pG;
     if ( pG->dynamicDifficultyLevel_4F98 < 3u )
     {
-      a1->Atk_wait_A18 = 330.0;
-      a1->Atk_wait_A18 = 1.0 - v4->deltaTime_70 + 330.0;
+      em38->Atk_wait_A18 = 330.0;
+      em38->Atk_wait_A18 = 1.0 - game->deltaTime_70 + 330.0;
     }
-    if ( v5->dynamicDifficultyLevel_4F98 > 7u )
+    if ( game2->dynamicDifficultyLevel_4F98 > 7u )
     {
-      a1->Atk_wait_A18 = 210.0;
-      a1->Atk_wait_A18 = 1.0 - v4->deltaTime_70 + 210.0;
+      em38->Atk_wait_A18 = 210.0;
+      em38->Atk_wait_A18 = 1.0 - game->deltaTime_70 + 210.0;
     }
-    *(_WORD *)&a1->field_A41 = 0;
-    a1->deltaTimeRelated_40C = 25.0;
-    p_deltaTime_70 = &pG->deltaTime_70;
-    a1->deltaTimeRelated_40C = 1.0 - pG->deltaTime_70 + 25.0;
-    v7 = pG;
+    *(uint16_t *)&em38->field_A41 = 0;
+    em38->deltaTimeRelated_40C = 25.0;
+    p_deltaTime = &pG->deltaTime_70;
+    em38->deltaTimeRelated_40C = 1.0 - pG->deltaTime_70 + 25.0;
+    game3 = pG;
     if ( pG->dynamicDifficultyLevel_4F98 < 2u )
     {
-      a1->deltaTimeRelated_40C = 27.0;
-      a1->deltaTimeRelated_40C = 1.0 - *p_deltaTime_70 + 27.0;
+      em38->deltaTimeRelated_40C = 27.0;
+      em38->deltaTimeRelated_40C = 1.0 - *p_deltaTime + 27.0;
     }
-    if ( v7->dynamicDifficultyLevel_4F98 > 7u )
+    if ( game3->dynamicDifficultyLevel_4F98 > 7u )
     {
-      a1->deltaTimeRelated_40C = 22.0;
-      a1->deltaTimeRelated_40C = 1.0 - *p_deltaTime_70 + 22.0;
+      em38->deltaTimeRelated_40C = 22.0;
+      em38->deltaTimeRelated_40C = 1.0 - *p_deltaTime + 22.0;
     }
-    if ( v7->dynamicDifficultyLevel_4F98 >= 0xAu )
+    if ( game3->dynamicDifficultyLevel_4F98 >= 0xAu )
     {
-      a1->deltaTimeRelated_40C = 19.0;
-      a1->deltaTimeRelated_40C = 1.0 - *p_deltaTime_70 + 19.0;
+      em38->deltaTimeRelated_40C = 19.0;
+      em38->deltaTimeRelated_40C = 1.0 - *p_deltaTime + 19.0;
     }
     v1 = 0.0;
-    a1->field_414 = Rnd() & 1;
-    ++a1->r_no_2_FE;
+    em38->field_414 = Rnd() & 1;
+    ++em38->r_no_2_FE;
   }
   src.x = v1;
   src.y = v1;
   src.z = 4000.0;
-  PSMTXMultVec(a1->mat_C, &src, &src);
-  y = a1->ang_A0.y;
-  if ( (a1->Motion_1D8.Mot_attr_40 & 0x40) != 0 )
+  PSMTXMultVec(em38->mat_C, &src, &src);
+  y = em38->ang_A0.y;
+  if ( (em38->Motion_1D8.Mot_attr_40 & 0x40) != 0 )
     v9 = y - 0.6981317202250164;
   else
     v9 = y + 0.6981317202250164;
   v47 = v9;
-  v48 = LIMIT_ANGLE(v47);
-  v49 = Muku(&src, &pPL->pos_94, v48, 3.1415927);
-  v10 = v49 < 0.0;
-  v11 = v49 == 0.0;
-  v12 = v49;
-  if ( (a1->Motion_1D8.Mot_attr_40 & 0x40) == 0 )
+  limitAngleRet = LIMIT_ANGLE(v47);
+  mukuRet = Muku(&src, &pPL->pos_94, limitAngleRet, 3.1415927);
+  flag2 = mukuRet < 0.0;
+  flag3 = mukuRet == 0.0;
+  v12 = mukuRet;
+  if ( (em38->Motion_1D8.Mot_attr_40 & 0x40) == 0 )
   {
-    if ( !v10 && !v11 )
+    if ( !flag2 && !flag3 )
     {
       if ( v12 > 0.7853981852531433 )
-        v12 = (float)0.78539819;
+        v12 = 0.78539819f;
       v14 = v12 * 324.6760748725316;
       goto LABEL_36;
     }
@@ -3878,7 +3899,7 @@ void __cdecl em38_R1_T_Atk(cEm38 *a1)
     v13 = -0.34906587;
     goto LABEL_34;
   }
-  if ( v10 || v11 )
+  if ( flag2 || flag3 )
   {
     if ( v12 < -0.7853981852531433 )
       v12 = (float)-0.78539819;
@@ -3895,246 +3916,246 @@ LABEL_34:
 LABEL_35:
   v14 = v12 * 730.521168463196;
 LABEL_36:
-  motionFlags_A6C = a1->motionFlags_A6C;
+  motionFlags = em38->motionFlags_A6C;
   v51 = v14;
-  v45 = a1->ptr_A54[2];
-  v44 = a1->ptr_A54[1];
-  v16 = a1->ptr_A54[3];
-  v42 = a1->ptr_A54[0];
-  a1->field_A48 = a1->field_A48 * 0.800000011920929 + v51 * 0.2000000029802322;
-  em38BlendMotSet(v16, a1, v42, v44, v45, 0, 0, (MOTION_FLAGS_mb)motionFlags_A6C);
-  if ( MotionMove(a1, 0) )
+  ptr4 = em38->ptr_A54[2];
+  ptr3 = em38->ptr_A54[1];
+  ptr = em38->ptr_A54[3];
+  ptr2 = em38->ptr_A54[0];
+  em38->field_A48 = em38->field_A48 * 0.800000011920929 + v51 * 0.2000000029802322;
+  em38BlendMotSet(ptr, em38, ptr2, ptr3, ptr4, 0, 0, (MOTION_FLAGS_mb)motionFlags);
+  if ( MotionMove(em38, 0) )
   {
-    if ( !a1->field_A41 )
+    if ( !em38->field_A41 )
       GameAddPoint(LVADD_ESCAPEATTACK);
-    *(_DWORD *)&a1->r_no_0_FC = 0x501;
+    *(uint32_t *)&em38->r_no_0_FC = 0x501;
   }
-  else if ( a1->hp_324 > 1 )
+  else if ( em38->hp_324 > 1 )
   {
-    if ( (a1->Motion_1D8.Seq_old_B0.data & 0x1000000) != 0 )
+    if ( (em38->Motion_1D8.Seq_old_B0.data & 0x1000000) != 0 )
     {
-      PartsPtr = cModel::getPartsPtr(a1, 7);
-      if ( !a1->field_A41 )
+      PartsPtr = cModel::getPartsPtr(em38, 7);
+      if ( !em38->field_A41 )
       {
-        v18 = EmAtkHitCk(stru_7F84A0, &PartsPtr->world_70, &PartsPtr->world_old_7C, 1u);
-        if ( v18 )
+        emAtkHitCkRet = EmAtkHitCk(stru_7F84A0, &PartsPtr->world_70, &PartsPtr->world_old_7C, 1u);
+        if ( emAtkHitCkRet )
         {
-          if ( (v18 & 1) != 0 )
+          if ( (emAtkHitCkRet & 1) != 0 )
           {
-            a1->field_A41 = 1;
+            em38->field_A41 = 1;
             PlSetFace(FACE_SURPRISE);
-            SetPlDamage(a1, plemDmStamp);
-            SndCall(8u, 0xDu, &a1->pos_94, a1->id_100, 0, a1);
+            SetPlDamage(em38, plemDmStamp);
+            SndCall(8u, 0xDu, &em38->pos_94, em38->id_100, 0, em38);
           }
           QuakeExec(0, 0, 5, 22.0, 2u);
           VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 0xBu, 1u);
         }
       }
-      v19 = cModel::getPartsPtr(a1, 8);
-      if ( !a1->field_A41 )
+      part = cModel::getPartsPtr(em38, 8);
+      if ( !em38->field_A41 )
       {
-        v20 = EmAtkHitCk(stru_7F84A0, &v19->world_70, &v19->world_old_7C, 1u);
-        if ( v20 )
+        emAtkHitCkRet2 = EmAtkHitCk(stru_7F84A0, &part->world_70, &part->world_old_7C, 1u);
+        if ( emAtkHitCkRet2 )
         {
-          if ( (v20 & 1) != 0 )
+          if ( (emAtkHitCkRet2 & 1) != 0 )
           {
-            a1->field_A41 = 1;
+            em38->field_A41 = 1;
             PlSetFace(FACE_SURPRISE);
-            SetPlDamage(a1, plemDmStamp);
-            SndCall(8u, 0xDu, &a1->pos_94, a1->id_100, 0, a1);
+            SetPlDamage(em38, plemDmStamp);
+            SndCall(8u, 0xDu, &em38->pos_94, em38->id_100, 0, em38);
           }
           QuakeExec(0, 0, 5, 22.0, 2u);
           VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 0xBu, 1u);
         }
       }
-      v21 = cModel::getPartsPtr(a1, 9);
-      if ( !a1->field_A41 )
+      part2 = cModel::getPartsPtr(em38, 9);
+      if ( !em38->field_A41 )
       {
-        v22 = EmAtkHitCk(stru_7F84A0, &v21->world_70, &v21->world_old_7C, 1u);
-        if ( v22 )
+        emAtkHitCkRet3 = EmAtkHitCk(stru_7F84A0, &part2->world_70, &part2->world_old_7C, 1u);
+        if ( emAtkHitCkRet3 )
         {
-          if ( (v22 & 1) != 0 )
+          if ( (emAtkHitCkRet3 & 1) != 0 )
           {
-            a1->field_A41 = 1;
+            em38->field_A41 = 1;
             PlSetFace(FACE_SURPRISE);
-            SetPlDamage(a1, plemDmStamp);
-            SndCall(8u, 0xDu, &a1->pos_94, a1->id_100, 0, a1);
+            SetPlDamage(em38, plemDmStamp);
+            SndCall(8u, 0xDu, &em38->pos_94, em38->id_100, 0, em38);
           }
           QuakeExec(0, 0, 5, 22.0, 2u);
           VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 0xBu, 1u);
         }
       }
-      v23 = cModel::getPartsPtr(a1, 0xA);
-      if ( !a1->field_A41 )
+      part3 = cModel::getPartsPtr(em38, 0xA);
+      if ( !em38->field_A41 )
       {
-        v24 = EmAtkHitCk(stru_7F84A0, &v23->world_70, &v23->world_old_7C, 1u);
-        if ( v24 )
+        emAtkHitCkRet4 = EmAtkHitCk(stru_7F84A0, &part3->world_70, &part3->world_old_7C, 1u);
+        if ( emAtkHitCkRet4 )
         {
-          if ( (v24 & 1) != 0 )
+          if ( (emAtkHitCkRet4 & 1) != 0 )
           {
-            a1->field_A41 = 1;
+            em38->field_A41 = 1;
             PlSetFace(FACE_SURPRISE);
-            SetPlDamage(a1, plemDmStamp);
-            SndCall(8u, 0xDu, &a1->pos_94, a1->id_100, 0, a1);
+            SetPlDamage(em38, plemDmStamp);
+            SndCall(8u, 0xDu, &em38->pos_94, em38->id_100, 0, em38);
           }
           QuakeExec(0, 0, 5, 22.0, 2u);
           VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 0xBu, 1u);
         }
       }
-      v25 = cModel::getPartsPtr(a1, 0xB);
-      if ( !a1->field_A41 )
+      part4 = cModel::getPartsPtr(em38, 0xB);
+      if ( !em38->field_A41 )
       {
-        v26 = EmAtkHitCk(stru_7F84A0, &v25->world_70, &v25->world_old_7C, 1u);
-        if ( v26 )
+        emAtkHitCkRet5 = EmAtkHitCk(stru_7F84A0, &part4->world_70, &part4->world_old_7C, 1u);
+        if ( emAtkHitCkRet5 )
         {
-          if ( (v26 & 1) != 0 )
+          if ( (emAtkHitCkRet5 & 1) != 0 )
           {
-            a1->field_A41 = 1;
+            em38->field_A41 = 1;
             PlSetFace(FACE_SURPRISE);
-            SetPlDamage(a1, plemDmStamp);
-            SndCall(8u, 0xDu, &a1->pos_94, a1->id_100, 0, a1);
+            SetPlDamage(em38, plemDmStamp);
+            SndCall(8u, 0xDu, &em38->pos_94, em38->id_100, 0, em38);
           }
           QuakeExec(0, 0, 5, 22.0, 2u);
           VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 0xBu, 1u);
         }
       }
-      v27 = cModel::getPartsPtr(a1, 0xC);
-      if ( !a1->field_A41 )
+      part5 = cModel::getPartsPtr(em38, 0xC);
+      if ( !em38->field_A41 )
       {
-        v28 = EmAtkHitCk(stru_7F84A0, &v27->world_70, &v27->world_old_7C, 1u);
-        if ( v28 )
+        emAtkHitCkRet6 = EmAtkHitCk(stru_7F84A0, &part5->world_70, &part5->world_old_7C, 1u);
+        if ( emAtkHitCkRet6 )
         {
-          if ( (v28 & 1) != 0 )
+          if ( (emAtkHitCkRet6 & 1) != 0 )
           {
-            a1->field_A41 = 1;
+            em38->field_A41 = 1;
             PlSetFace(FACE_SURPRISE);
-            SetPlDamage(a1, plemDmStamp);
-            SndCall(8u, 0xDu, &a1->pos_94, a1->id_100, 0, a1);
+            SetPlDamage(em38, plemDmStamp);
+            SndCall(8u, 0xDu, &em38->pos_94, em38->id_100, 0, em38);
           }
           QuakeExec(0, 0, 5, 22.0, 2u);
           VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 0xBu, 1u);
         }
       }
-      v29 = cModel::getPartsPtr(a1, 0xD);
-      if ( !a1->field_A41 )
+      part6 = cModel::getPartsPtr(em38, 0xD);
+      if ( !em38->field_A41 )
       {
-        v30 = EmAtkHitCk(stru_7F84A0, &v29->world_70, &v29->world_old_7C, 1u);
-        if ( v30 )
+        emAtkHitCkRet7 = EmAtkHitCk(stru_7F84A0, &part6->world_70, &part6->world_old_7C, 1u);
+        if ( emAtkHitCkRet7 )
         {
-          if ( (v30 & 1) != 0 )
+          if ( (emAtkHitCkRet7 & 1) != 0 )
           {
-            a1->field_A41 = 1;
+            em38->field_A41 = 1;
             PlSetFace(FACE_SURPRISE);
-            SetPlDamage(a1, plemDmStamp);
-            SndCall(8u, 0xDu, &a1->pos_94, a1->id_100, 0, a1);
+            SetPlDamage(em38, plemDmStamp);
+            SndCall(8u, 0xDu, &em38->pos_94, em38->id_100, 0, em38);
           }
           QuakeExec(0, 0, 5, 22.0, 2u);
           VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 0xBu, 1u);
         }
       }
-      v31 = cModel::getPartsPtr(a1, 0xE);
-      if ( !a1->field_A41 )
+      part7 = cModel::getPartsPtr(em38, 0xE);
+      if ( !em38->field_A41 )
       {
-        v32 = EmAtkHitCk(stru_7F84A0, &v31->world_70, &v31->world_old_7C, 1u);
-        if ( v32 )
+        emAtkHitCkRet8 = EmAtkHitCk(stru_7F84A0, &part7->world_70, &part7->world_old_7C, 1u);
+        if ( emAtkHitCkRet8 )
         {
-          if ( (v32 & 1) != 0 )
+          if ( (emAtkHitCkRet8 & 1) != 0 )
           {
-            a1->field_A41 = 1;
+            em38->field_A41 = 1;
             PlSetFace(FACE_SURPRISE);
-            SetPlDamage(a1, plemDmStamp);
-            SndCall(8u, 0xDu, &a1->pos_94, a1->id_100, 0, a1);
+            SetPlDamage(em38, plemDmStamp);
+            SndCall(8u, 0xDu, &em38->pos_94, em38->id_100, 0, em38);
           }
           QuakeExec(0, 0, 5, 22.0, 2u);
           VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 0xBu, 1u);
         }
       }
-      v33 = cModel::getPartsPtr(a1, 0xF);
-      if ( !a1->field_A41 )
+      part8 = cModel::getPartsPtr(em38, 0xF);
+      if ( !em38->field_A41 )
       {
-        v34 = EmAtkHitCk(stru_7F84A0, &v33->world_70, &v33->world_old_7C, 1u);
-        if ( v34 )
+        emAtkHitCkRet9 = EmAtkHitCk(stru_7F84A0, &part8->world_70, &part8->world_old_7C, 1u);
+        if ( emAtkHitCkRet9 )
         {
-          if ( (v34 & 1) != 0 )
+          if ( (emAtkHitCkRet9 & 1) != 0 )
           {
-            a1->field_A41 = 1;
+            em38->field_A41 = 1;
             PlSetFace(FACE_SURPRISE);
-            SetPlDamage(a1, plemDmStamp);
-            SndCall(8u, 0xDu, &a1->pos_94, a1->id_100, 0, a1);
+            SetPlDamage(em38, plemDmStamp);
+            SndCall(8u, 0xDu, &em38->pos_94, em38->id_100, 0, em38);
           }
           QuakeExec(0, 0, 5, 22.0, 2u);
           VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 0xBu, 1u);
         }
       }
-      v35 = cModel::getPartsPtr(a1, 0x10);
-      if ( !a1->field_A41 )
+      part9 = cModel::getPartsPtr(em38, 0x10);
+      if ( !em38->field_A41 )
       {
-        v36 = EmAtkHitCk(stru_7F84A0, &v35->world_70, &v35->world_old_7C, 1u);
-        if ( v36 )
+        emAtkHitCkRet10 = EmAtkHitCk(stru_7F84A0, &part9->world_70, &part9->world_old_7C, 1u);
+        if ( emAtkHitCkRet10 )
         {
-          if ( (v36 & 1) != 0 )
+          if ( (emAtkHitCkRet10 & 1) != 0 )
           {
-            a1->field_A41 = 1;
+            em38->field_A41 = 1;
             PlSetFace(FACE_SURPRISE);
-            SetPlDamage(a1, plemDmStamp);
-            SndCall(8u, 0xDu, &a1->pos_94, a1->id_100, 0, a1);
+            SetPlDamage(em38, plemDmStamp);
+            SndCall(8u, 0xDu, &em38->pos_94, em38->id_100, 0, em38);
           }
           QuakeExec(0, 0, 5, 22.0, 2u);
           VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 0xBu, 1u);
         }
       }
-      v37 = cModel::getPartsPtr(a1, 0x11);
-      if ( !a1->field_A41 )
+      part10 = cModel::getPartsPtr(em38, 0x11);
+      if ( !em38->field_A41 )
       {
-        v38 = EmAtkHitCk(stru_7F84A0, &v37->world_70, &v37->world_old_7C, 1u);
-        if ( v38 )
+        emAtkHitCkRet11 = EmAtkHitCk(stru_7F84A0, &part10->world_70, &part10->world_old_7C, 1u);
+        if ( emAtkHitCkRet11 )
         {
-          if ( (v38 & 1) != 0 )
+          if ( (emAtkHitCkRet11 & 1) != 0 )
           {
-            a1->field_A41 = 1;
+            em38->field_A41 = 1;
             PlSetFace(FACE_SURPRISE);
-            SetPlDamage(a1, plemDmStamp);
-            SndCall(8u, 0xDu, &a1->pos_94, a1->id_100, 0, a1);
+            SetPlDamage(em38, plemDmStamp);
+            SndCall(8u, 0xDu, &em38->pos_94, em38->id_100, 0, em38);
           }
           QuakeExec(0, 0, 5, 22.0, 2u);
           VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 0xBu, 1u);
         }
       }
-      v39 = cModel::getPartsPtr(a1, 0x12);
-      if ( !a1->field_A41 )
+      part11 = cModel::getPartsPtr(em38, 0x12);
+      if ( !em38->field_A41 )
       {
-        v40 = EmAtkHitCk(stru_7F84A0, &v39->world_70, &v39->world_old_7C, 1u);
-        if ( v40 )
+        emAtkHitCkRet12 = EmAtkHitCk(stru_7F84A0, &part11->world_70, &part11->world_old_7C, 1u);
+        if ( emAtkHitCkRet12 )
         {
-          if ( (v40 & 1) != 0 )
+          if ( (emAtkHitCkRet12 & 1) != 0 )
           {
-            a1->field_A41 = 1;
+            em38->field_A41 = 1;
             PlSetFace(FACE_SURPRISE);
-            SetPlDamage(a1, plemDmStamp);
-            SndCall(8u, 0xDu, &a1->pos_94, a1->id_100, 0, a1);
+            SetPlDamage(em38, plemDmStamp);
+            SndCall(8u, 0xDu, &em38->pos_94, em38->id_100, 0, em38);
           }
           QuakeExec(0, 0, 5, 22.0, 2u);
           VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 0xBu, 1u);
         }
       }
     }
-    r_no_0_FC = pPL->r_no_0_FC;
-    if ( r_no_0_FC == 1 || r_no_0_FC == 2 || (pG->Flags_STATUS_1_5020[0] & STA_PL_CATCHED) != 0 )
-      a1->field_A42 = 1;
-    if ( a1->deltaTimeRelated_40C > 0.0 && !a1->field_A42 && !a1->field_A41 )
+    r_no_0 = pPL->r_no_0_FC;
+    if ( r_no_0 == 1 || r_no_0 == 2 || (pG->Flags_STATUS_1_5020[0] & STA_PL_CATCHED) != 0 )
+      em38->field_A42 = 1;
+    if ( em38->deltaTimeRelated_40C > 0.0 && !em38->field_A42 && !em38->field_A41 )
     {
-      if ( (a1->deltaTimeRelated_40C = a1->deltaTimeRelated_40C - pG->deltaTime_70, pPL->pos_94.x < -3000.0)
-        && a1->type_101 == 1
-        || pPL->pos_94.x > 3000.0 && a1->type_101 == 2 )
+      if ( (em38->deltaTimeRelated_40C = em38->deltaTimeRelated_40C - pG->deltaTime_70, pPL->pos_94.x < -3000.0)
+        && em38->type_101 == 1
+        || pPL->pos_94.x > 3000.0 && em38->type_101 == 2 )
       {
         cActionButton::setWii(
           &ActBtn,
           ACT_GUARD,
           SCE_PRIO_11,
           em38EscapeAction,
-          (int)a1,
+          (int)em38,
           (ACTCTR_FLAG)(2 * (pPL->r_no_0_FC == 4) + 1),
-          (ActionButton::DISP_FLAG)(4 - (a1->field_414 != 0)),
+          (ActionButton::DISP_FLAG)(4 - (em38->field_414 != 0)),
           DISP_0x12,
           ACT_FUNC_NORMAL,
           0);
@@ -4143,10 +4164,9 @@ LABEL_36:
   }
   else
   {
-    *(_DWORD *)&a1->r_no_0_FC = 0x801;
+    *(uint32_t *)&em38->r_no_0_FC = 0x801;
   }
 }
-// 7F84A0: using guessed type ATK_INFO stru_7F84A0[];
 
 //======================================================================
 // em38_R1_br_T_MdlAtk
@@ -4154,182 +4174,182 @@ LABEL_36:
 // 1.1.0 FO: 0x0013EB40 | RVA: 0x0013F740 | VA: 0x0053F740 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl em38_R1_br_T_MdlAtk(cEm38 *a1)
+void em38_R1_br_T_MdlAtk(cEm38 *em38)
 {
-  cParts *PartsPtr; // eax
-  int v2; // eax
-  cParts *v3; // eax
-  int v4; // eax
-  cParts *v5; // eax
-  int v6; // eax
-  cParts *v7; // eax
-  int v8; // eax
-  cParts *v9; // eax
-  int v10; // eax
-  cParts *v11; // eax
-  int v12; // eax
-  cParts *v13; // eax
-  int v14; // eax
-  cParts *v15; // eax
-  int v16; // eax
-  cParts *v17; // eax
-  int v18; // eax
-  cParts *v19; // eax
-  int v20; // eax
-  cParts *v21; // eax
-  int v22; // eax
-  cParts *v23; // eax
-  int v24; // eax
+  cParts *PartsPtr;
+  int emAtkHitCkRet;
+  cParts *part;
+  int emAtkHitCkRet2;
+  cParts *part2;
+  int emAtkHitCkRet3;
+  cParts *part3;
+  int emAtkHitCkRet4;
+  cParts *part4;
+  int emAtkHitCkRet5;
+  cParts *part5;
+  int emAtkHitCkRet6;
+  cParts *part6;
+  int emAtkHitCkRet7;
+  cParts *part7;
+  int emAtkHitCkRet8;
+  cParts *part8;
+  int emAtkHitCkRet9;
+  cParts *part9;
+  int emAtkHitCkRet10;
+  cParts *part10;
+  int emAtkHitCkRet11;
+  cParts *part11;
+  int emAtkHitCkRet12;
 
-  if ( (a1->Motion_1D8.Seq_old_B0.data & 0x1000000) != 0 )
+  if ( (em38->Motion_1D8.Seq_old_B0.data & 0x1000000) != 0 )
   {
-    a1->field_A41 = 0;
-    PartsPtr = cModel::getPartsPtr(a1, 7);
-    if ( !a1->field_A41 )
+    em38->field_A41 = 0;
+    PartsPtr = cModel::getPartsPtr(em38, 7);
+    if ( !em38->field_A41 )
     {
-      v2 = EmAtkHitCk(&stru_7F84B0, &PartsPtr->world_70, &PartsPtr->world_old_7C, 1u);
-      if ( v2 )
+      emAtkHitCkRet = EmAtkHitCk(&stru_7F84B0, &PartsPtr->world_70, &PartsPtr->world_old_7C, 1u);
+      if ( emAtkHitCkRet )
       {
-        if ( (v2 & 1) != 0 )
-          a1->field_A41 = 1;
+        if ( (emAtkHitCkRet & 1) != 0 )
+          em38->field_A41 = 1;
         QuakeExec(0, 0, 5, 22.0, 2u);
         VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 0xBu, 1u);
       }
     }
-    v3 = cModel::getPartsPtr(a1, 8);
-    if ( !a1->field_A41 )
+    part = cModel::getPartsPtr(em38, 8);
+    if ( !em38->field_A41 )
     {
-      v4 = EmAtkHitCk(&stru_7F84B0, &v3->world_70, &v3->world_old_7C, 1u);
-      if ( v4 )
+      emAtkHitCkRet2 = EmAtkHitCk(&stru_7F84B0, &part->world_70, &part->world_old_7C, 1u);
+      if ( emAtkHitCkRet2 )
       {
-        if ( (v4 & 1) != 0 )
-          a1->field_A41 = 1;
+        if ( (emAtkHitCkRet2 & 1) != 0 )
+          em38->field_A41 = 1;
         QuakeExec(0, 0, 5, 22.0, 2u);
         VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 0xBu, 1u);
       }
     }
-    v5 = cModel::getPartsPtr(a1, 9);
-    if ( !a1->field_A41 )
+    part2 = cModel::getPartsPtr(em38, 9);
+    if ( !em38->field_A41 )
     {
-      v6 = EmAtkHitCk(&stru_7F84B0, &v5->world_70, &v5->world_old_7C, 1u);
-      if ( v6 )
+      emAtkHitCkRet3 = EmAtkHitCk(&stru_7F84B0, &part2->world_70, &part2->world_old_7C, 1u);
+      if ( emAtkHitCkRet3 )
       {
-        if ( (v6 & 1) != 0 )
-          a1->field_A41 = 1;
+        if ( (emAtkHitCkRet3 & 1) != 0 )
+          em38->field_A41 = 1;
         QuakeExec(0, 0, 5, 22.0, 2u);
         VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 0xBu, 1u);
       }
     }
-    v7 = cModel::getPartsPtr(a1, 0xA);
-    if ( !a1->field_A41 )
+    part3 = cModel::getPartsPtr(em38, 0xA);
+    if ( !em38->field_A41 )
     {
-      v8 = EmAtkHitCk(&stru_7F84B0, &v7->world_70, &v7->world_old_7C, 1u);
-      if ( v8 )
+      emAtkHitCkRet4 = EmAtkHitCk(&stru_7F84B0, &part3->world_70, &part3->world_old_7C, 1u);
+      if ( emAtkHitCkRet4 )
       {
-        if ( (v8 & 1) != 0 )
-          a1->field_A41 = 1;
+        if ( (emAtkHitCkRet4 & 1) != 0 )
+          em38->field_A41 = 1;
         QuakeExec(0, 0, 5, 22.0, 2u);
         VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 0xBu, 1u);
       }
     }
-    v9 = cModel::getPartsPtr(a1, 0xB);
-    if ( !a1->field_A41 )
+    part4 = cModel::getPartsPtr(em38, 0xB);
+    if ( !em38->field_A41 )
     {
-      v10 = EmAtkHitCk(&stru_7F84B0, &v9->world_70, &v9->world_old_7C, 1u);
-      if ( v10 )
+      emAtkHitCkRet5 = EmAtkHitCk(&stru_7F84B0, &part4->world_70, &part4->world_old_7C, 1u);
+      if ( emAtkHitCkRet5 )
       {
-        if ( (v10 & 1) != 0 )
-          a1->field_A41 = 1;
+        if ( (emAtkHitCkRet5 & 1) != 0 )
+          em38->field_A41 = 1;
         QuakeExec(0, 0, 5, 22.0, 2u);
         VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 0xBu, 1u);
       }
     }
-    v11 = cModel::getPartsPtr(a1, 0xC);
-    if ( !a1->field_A41 )
+    part5 = cModel::getPartsPtr(em38, 0xC);
+    if ( !em38->field_A41 )
     {
-      v12 = EmAtkHitCk(&stru_7F84B0, &v11->world_70, &v11->world_old_7C, 1u);
-      if ( v12 )
+      emAtkHitCkRet6 = EmAtkHitCk(&stru_7F84B0, &part5->world_70, &part5->world_old_7C, 1u);
+      if ( emAtkHitCkRet6 )
       {
-        if ( (v12 & 1) != 0 )
-          a1->field_A41 = 1;
+        if ( (emAtkHitCkRet6 & 1) != 0 )
+          em38->field_A41 = 1;
         QuakeExec(0, 0, 5, 22.0, 2u);
         VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 0xBu, 1u);
       }
     }
-    v13 = cModel::getPartsPtr(a1, 0xD);
-    if ( !a1->field_A41 )
+    part6 = cModel::getPartsPtr(em38, 0xD);
+    if ( !em38->field_A41 )
     {
-      v14 = EmAtkHitCk(&stru_7F84B0, &v13->world_70, &v13->world_old_7C, 1u);
-      if ( v14 )
+      emAtkHitCkRet7 = EmAtkHitCk(&stru_7F84B0, &part6->world_70, &part6->world_old_7C, 1u);
+      if ( emAtkHitCkRet7 )
       {
-        if ( (v14 & 1) != 0 )
-          a1->field_A41 = 1;
+        if ( (emAtkHitCkRet7 & 1) != 0 )
+          em38->field_A41 = 1;
         QuakeExec(0, 0, 5, 22.0, 2u);
         VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 0xBu, 1u);
       }
     }
-    v15 = cModel::getPartsPtr(a1, 0xE);
-    if ( !a1->field_A41 )
+    part7 = cModel::getPartsPtr(em38, 0xE);
+    if ( !em38->field_A41 )
     {
-      v16 = EmAtkHitCk(&stru_7F84B0, &v15->world_70, &v15->world_old_7C, 1u);
-      if ( v16 )
+      emAtkHitCkRet8 = EmAtkHitCk(&stru_7F84B0, &part7->world_70, &part7->world_old_7C, 1u);
+      if ( emAtkHitCkRet8 )
       {
-        if ( (v16 & 1) != 0 )
-          a1->field_A41 = 1;
+        if ( (emAtkHitCkRet8 & 1) != 0 )
+          em38->field_A41 = 1;
         QuakeExec(0, 0, 5, 22.0, 2u);
         VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 0xBu, 1u);
       }
     }
-    v17 = cModel::getPartsPtr(a1, 0xF);
-    if ( !a1->field_A41 )
+    part8 = cModel::getPartsPtr(em38, 0xF);
+    if ( !em38->field_A41 )
     {
-      v18 = EmAtkHitCk(&stru_7F84B0, &v17->world_70, &v17->world_old_7C, 1u);
-      if ( v18 )
+      emAtkHitCkRet9 = EmAtkHitCk(&stru_7F84B0, &part8->world_70, &part8->world_old_7C, 1u);
+      if ( emAtkHitCkRet9 )
       {
-        if ( (v18 & 1) != 0 )
-          a1->field_A41 = 1;
+        if ( (emAtkHitCkRet9 & 1) != 0 )
+          em38->field_A41 = 1;
         QuakeExec(0, 0, 5, 22.0, 2u);
         VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 0xBu, 1u);
       }
     }
-    v19 = cModel::getPartsPtr(a1, 0x10);
-    if ( !a1->field_A41 )
+    part9 = cModel::getPartsPtr(em38, 0x10);
+    if ( !em38->field_A41 )
     {
-      v20 = EmAtkHitCk(&stru_7F84B0, &v19->world_70, &v19->world_old_7C, 1u);
-      if ( v20 )
+      emAtkHitCkRet10 = EmAtkHitCk(&stru_7F84B0, &part9->world_70, &part9->world_old_7C, 1u);
+      if ( emAtkHitCkRet10 )
       {
-        if ( (v20 & 1) != 0 )
-          a1->field_A41 = 1;
+        if ( (emAtkHitCkRet10 & 1) != 0 )
+          em38->field_A41 = 1;
         QuakeExec(0, 0, 5, 22.0, 2u);
         VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 0xBu, 1u);
       }
     }
-    v21 = cModel::getPartsPtr(a1, 0x11);
-    if ( !a1->field_A41 )
+    part10 = cModel::getPartsPtr(em38, 0x11);
+    if ( !em38->field_A41 )
     {
-      v22 = EmAtkHitCk(&stru_7F84B0, &v21->world_70, &v21->world_old_7C, 1u);
-      if ( v22 )
+      emAtkHitCkRet11 = EmAtkHitCk(&stru_7F84B0, &part10->world_70, &part10->world_old_7C, 1u);
+      if ( emAtkHitCkRet11 )
       {
-        if ( (v22 & 1) != 0 )
-          a1->field_A41 = 1;
+        if ( (emAtkHitCkRet11 & 1) != 0 )
+          em38->field_A41 = 1;
         QuakeExec(0, 0, 5, 22.0, 2u);
         VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 0xBu, 1u);
       }
     }
-    v23 = cModel::getPartsPtr(a1, 0x12);
-    if ( a1->field_A41 )
+    part11 = cModel::getPartsPtr(em38, 0x12);
+    if ( em38->field_A41 )
       goto LABEL_63;
-    v24 = EmAtkHitCk(&stru_7F84B0, &v23->world_70, &v23->world_old_7C, 1u);
-    if ( v24 )
+    emAtkHitCkRet12 = EmAtkHitCk(&stru_7F84B0, &part11->world_70, &part11->world_old_7C, 1u);
+    if ( emAtkHitCkRet12 )
     {
-      if ( (v24 & 1) != 0 )
-        a1->field_A41 = 1;
+      if ( (emAtkHitCkRet12 & 1) != 0 )
+        em38->field_A41 = 1;
       QuakeExec(0, 0, 5, 22.0, 2u);
       VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 0xBu, 1u);
     }
-    if ( a1->field_A41 )
+    if ( em38->field_A41 )
 LABEL_63:
-      *(_DWORD *)&a1->r_no_0_FC = 0xD01;
+      *(uint32_t *)&em38->r_no_0_FC = 0xD01;
   }
 }
 
@@ -4339,182 +4359,182 @@ LABEL_63:
 // 1.1.0 FO: 0x0013F180 | RVA: 0x0013FD80 | VA: 0x0053FD80 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl em38_R1_br_T_BigAtk(cEm38 *a1)
+void em38_R1_br_T_BigAtk(cEm38 *em38)
 {
-  cParts *PartsPtr; // eax
-  int v2; // eax
-  cParts *v3; // eax
-  int v4; // eax
-  cParts *v5; // eax
-  int v6; // eax
-  cParts *v7; // eax
-  int v8; // eax
-  cParts *v9; // eax
-  int v10; // eax
-  cParts *v11; // eax
-  int v12; // eax
-  cParts *v13; // eax
-  int v14; // eax
-  cParts *v15; // eax
-  int v16; // eax
-  cParts *v17; // eax
-  int v18; // eax
-  cParts *v19; // eax
-  int v20; // eax
-  cParts *v21; // eax
-  int v22; // eax
-  cParts *v23; // eax
-  int v24; // eax
+  cParts *PartsPtr;
+  int emAtkHitCkRet;
+  cParts *part;
+  int emAtkHitCkRet2;
+  cParts *part2;
+  int emAtkHitCkRet3;
+  cParts *part3;
+  int emAtkHitCkRet4;
+  cParts *part4;
+  int emAtkHitCkRet5;
+  cParts *part5;
+  int emAtkHitCkRet6;
+  cParts *part6;
+  int emAtkHitCkRet7;
+  cParts *part7;
+  int emAtkHitCkRet8;
+  cParts *part8;
+  int emAtkHitCkRet9;
+  cParts *part9;
+  int emAtkHitCkRet10;
+  cParts *part10;
+  int emAtkHitCkRet11;
+  cParts *part11;
+  int emAtkHitCkRet12;
 
-  if ( (a1->Motion_1D8.Seq_old_B0.data & 0x1000000) != 0 )
+  if ( (em38->Motion_1D8.Seq_old_B0.data & 0x1000000) != 0 )
   {
-    a1->field_A41 = 0;
-    PartsPtr = cModel::getPartsPtr(a1, 7);
-    if ( !a1->field_A41 )
+    em38->field_A41 = 0;
+    PartsPtr = cModel::getPartsPtr(em38, 7);
+    if ( !em38->field_A41 )
     {
-      v2 = EmAtkHitCk(&stru_7F84B0, &PartsPtr->world_70, &PartsPtr->world_old_7C, 1u);
-      if ( v2 )
+      emAtkHitCkRet = EmAtkHitCk(&stru_7F84B0, &PartsPtr->world_70, &PartsPtr->world_old_7C, 1u);
+      if ( emAtkHitCkRet )
       {
-        if ( (v2 & 1) != 0 )
-          a1->field_A41 = 1;
+        if ( (emAtkHitCkRet & 1) != 0 )
+          em38->field_A41 = 1;
         QuakeExec(0, 0, 5, 22.0, 2u);
         VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 0xBu, 1u);
       }
     }
-    v3 = cModel::getPartsPtr(a1, 8);
-    if ( !a1->field_A41 )
+    part = cModel::getPartsPtr(em38, 8);
+    if ( !em38->field_A41 )
     {
-      v4 = EmAtkHitCk(&stru_7F84B0, &v3->world_70, &v3->world_old_7C, 1u);
-      if ( v4 )
+      emAtkHitCkRet2 = EmAtkHitCk(&stru_7F84B0, &part->world_70, &part->world_old_7C, 1u);
+      if ( emAtkHitCkRet2 )
       {
-        if ( (v4 & 1) != 0 )
-          a1->field_A41 = 1;
+        if ( (emAtkHitCkRet2 & 1) != 0 )
+          em38->field_A41 = 1;
         QuakeExec(0, 0, 5, 22.0, 2u);
         VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 0xBu, 1u);
       }
     }
-    v5 = cModel::getPartsPtr(a1, 9);
-    if ( !a1->field_A41 )
+    part2 = cModel::getPartsPtr(em38, 9);
+    if ( !em38->field_A41 )
     {
-      v6 = EmAtkHitCk(&stru_7F84B0, &v5->world_70, &v5->world_old_7C, 1u);
-      if ( v6 )
+      emAtkHitCkRet3 = EmAtkHitCk(&stru_7F84B0, &part2->world_70, &part2->world_old_7C, 1u);
+      if ( emAtkHitCkRet3 )
       {
-        if ( (v6 & 1) != 0 )
-          a1->field_A41 = 1;
+        if ( (emAtkHitCkRet3 & 1) != 0 )
+          em38->field_A41 = 1;
         QuakeExec(0, 0, 5, 22.0, 2u);
         VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 0xBu, 1u);
       }
     }
-    v7 = cModel::getPartsPtr(a1, 0xA);
-    if ( !a1->field_A41 )
+    part3 = cModel::getPartsPtr(em38, 0xA);
+    if ( !em38->field_A41 )
     {
-      v8 = EmAtkHitCk(&stru_7F84B0, &v7->world_70, &v7->world_old_7C, 1u);
-      if ( v8 )
+      emAtkHitCkRet4 = EmAtkHitCk(&stru_7F84B0, &part3->world_70, &part3->world_old_7C, 1u);
+      if ( emAtkHitCkRet4 )
       {
-        if ( (v8 & 1) != 0 )
-          a1->field_A41 = 1;
+        if ( (emAtkHitCkRet4 & 1) != 0 )
+          em38->field_A41 = 1;
         QuakeExec(0, 0, 5, 22.0, 2u);
         VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 0xBu, 1u);
       }
     }
-    v9 = cModel::getPartsPtr(a1, 0xB);
-    if ( !a1->field_A41 )
+    part4 = cModel::getPartsPtr(em38, 0xB);
+    if ( !em38->field_A41 )
     {
-      v10 = EmAtkHitCk(&stru_7F84B0, &v9->world_70, &v9->world_old_7C, 1u);
-      if ( v10 )
+      emAtkHitCkRet5 = EmAtkHitCk(&stru_7F84B0, &part4->world_70, &part4->world_old_7C, 1u);
+      if ( emAtkHitCkRet5 )
       {
-        if ( (v10 & 1) != 0 )
-          a1->field_A41 = 1;
+        if ( (emAtkHitCkRet5 & 1) != 0 )
+          em38->field_A41 = 1;
         QuakeExec(0, 0, 5, 22.0, 2u);
         VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 0xBu, 1u);
       }
     }
-    v11 = cModel::getPartsPtr(a1, 0xC);
-    if ( !a1->field_A41 )
+    part5 = cModel::getPartsPtr(em38, 0xC);
+    if ( !em38->field_A41 )
     {
-      v12 = EmAtkHitCk(&stru_7F84B0, &v11->world_70, &v11->world_old_7C, 1u);
-      if ( v12 )
+      emAtkHitCkRet6 = EmAtkHitCk(&stru_7F84B0, &part5->world_70, &part5->world_old_7C, 1u);
+      if ( emAtkHitCkRet6 )
       {
-        if ( (v12 & 1) != 0 )
-          a1->field_A41 = 1;
+        if ( (emAtkHitCkRet6 & 1) != 0 )
+          em38->field_A41 = 1;
         QuakeExec(0, 0, 5, 22.0, 2u);
         VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 0xBu, 1u);
       }
     }
-    v13 = cModel::getPartsPtr(a1, 0xD);
-    if ( !a1->field_A41 )
+    part6 = cModel::getPartsPtr(em38, 0xD);
+    if ( !em38->field_A41 )
     {
-      v14 = EmAtkHitCk(&stru_7F84B0, &v13->world_70, &v13->world_old_7C, 1u);
-      if ( v14 )
+      emAtkHitCkRet7 = EmAtkHitCk(&stru_7F84B0, &part6->world_70, &part6->world_old_7C, 1u);
+      if ( emAtkHitCkRet7 )
       {
-        if ( (v14 & 1) != 0 )
-          a1->field_A41 = 1;
+        if ( (emAtkHitCkRet7 & 1) != 0 )
+          em38->field_A41 = 1;
         QuakeExec(0, 0, 5, 22.0, 2u);
         VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 0xBu, 1u);
       }
     }
-    v15 = cModel::getPartsPtr(a1, 0xE);
-    if ( !a1->field_A41 )
+    part7 = cModel::getPartsPtr(em38, 0xE);
+    if ( !em38->field_A41 )
     {
-      v16 = EmAtkHitCk(&stru_7F84B0, &v15->world_70, &v15->world_old_7C, 1u);
-      if ( v16 )
+      emAtkHitCkRet8 = EmAtkHitCk(&stru_7F84B0, &part7->world_70, &part7->world_old_7C, 1u);
+      if ( emAtkHitCkRet8 )
       {
-        if ( (v16 & 1) != 0 )
-          a1->field_A41 = 1;
+        if ( (emAtkHitCkRet8 & 1) != 0 )
+          em38->field_A41 = 1;
         QuakeExec(0, 0, 5, 22.0, 2u);
         VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 0xBu, 1u);
       }
     }
-    v17 = cModel::getPartsPtr(a1, 0xF);
-    if ( !a1->field_A41 )
+    part8 = cModel::getPartsPtr(em38, 0xF);
+    if ( !em38->field_A41 )
     {
-      v18 = EmAtkHitCk(&stru_7F84B0, &v17->world_70, &v17->world_old_7C, 1u);
-      if ( v18 )
+      emAtkHitCkRet9 = EmAtkHitCk(&stru_7F84B0, &part8->world_70, &part8->world_old_7C, 1u);
+      if ( emAtkHitCkRet9 )
       {
-        if ( (v18 & 1) != 0 )
-          a1->field_A41 = 1;
+        if ( (emAtkHitCkRet9 & 1) != 0 )
+          em38->field_A41 = 1;
         QuakeExec(0, 0, 5, 22.0, 2u);
         VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 0xBu, 1u);
       }
     }
-    v19 = cModel::getPartsPtr(a1, 0x10);
-    if ( !a1->field_A41 )
+    part9 = cModel::getPartsPtr(em38, 0x10);
+    if ( !em38->field_A41 )
     {
-      v20 = EmAtkHitCk(&stru_7F84B0, &v19->world_70, &v19->world_old_7C, 1u);
-      if ( v20 )
+      emAtkHitCkRet10 = EmAtkHitCk(&stru_7F84B0, &part9->world_70, &part9->world_old_7C, 1u);
+      if ( emAtkHitCkRet10 )
       {
-        if ( (v20 & 1) != 0 )
-          a1->field_A41 = 1;
+        if ( (emAtkHitCkRet10 & 1) != 0 )
+          em38->field_A41 = 1;
         QuakeExec(0, 0, 5, 22.0, 2u);
         VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 0xBu, 1u);
       }
     }
-    v21 = cModel::getPartsPtr(a1, 0x11);
-    if ( !a1->field_A41 )
+    part10 = cModel::getPartsPtr(em38, 0x11);
+    if ( !em38->field_A41 )
     {
-      v22 = EmAtkHitCk(&stru_7F84B0, &v21->world_70, &v21->world_old_7C, 1u);
-      if ( v22 )
+      emAtkHitCkRet11 = EmAtkHitCk(&stru_7F84B0, &part10->world_70, &part10->world_old_7C, 1u);
+      if ( emAtkHitCkRet11 )
       {
-        if ( (v22 & 1) != 0 )
-          a1->field_A41 = 1;
+        if ( (emAtkHitCkRet11 & 1) != 0 )
+          em38->field_A41 = 1;
         QuakeExec(0, 0, 5, 22.0, 2u);
         VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 0xBu, 1u);
       }
     }
-    v23 = cModel::getPartsPtr(a1, 0x12);
-    if ( a1->field_A41 )
+    part11 = cModel::getPartsPtr(em38, 0x12);
+    if ( em38->field_A41 )
       goto LABEL_63;
-    v24 = EmAtkHitCk(&stru_7F84B0, &v23->world_70, &v23->world_old_7C, 1u);
-    if ( v24 )
+    emAtkHitCkRet12 = EmAtkHitCk(&stru_7F84B0, &part11->world_70, &part11->world_old_7C, 1u);
+    if ( emAtkHitCkRet12 )
     {
-      if ( (v24 & 1) != 0 )
-        a1->field_A41 = 1;
+      if ( (emAtkHitCkRet12 & 1) != 0 )
+        em38->field_A41 = 1;
       QuakeExec(0, 0, 5, 22.0, 2u);
       VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 0xBu, 1u);
     }
-    if ( a1->field_A41 )
+    if ( em38->field_A41 )
 LABEL_63:
-      *(_DWORD *)&a1->r_no_0_FC = 0xD01;
+      *(uint32_t *)&em38->r_no_0_FC = 0xD01;
   }
 }
 
@@ -4524,299 +4544,299 @@ LABEL_63:
 // 1.1.0 FO: 0x0013F7C0 | RVA: 0x001403C0 | VA: 0x005403C0 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl em38_R1_T_DownAtk(cEm38 *a1)
+void em38_R1_T_DownAtk(cEm38 *em38)
 {
-  _DWORD *pFile_380; // eax
-  GLOBAL_WK *v2; // eax
-  GLOBAL_WK *v3; // ecx
-  cParts *PartsPtr; // eax
-  int v5; // eax
-  cParts *v6; // eax
-  int v7; // eax
-  cParts *v8; // eax
-  int v9; // eax
-  cParts *v10; // eax
-  int v11; // eax
-  cParts *v12; // eax
-  int v13; // eax
-  cParts *v14; // eax
-  int v15; // eax
-  cParts *v16; // eax
-  int v17; // eax
-  cParts *v18; // eax
-  int v19; // eax
-  cParts *v20; // eax
-  int v21; // eax
-  cParts *v22; // eax
-  int v23; // eax
-  cParts *v24; // eax
-  int v25; // eax
-  cParts *v26; // eax
-  int v27; // eax
-  float start_seq_frame; // [esp+0h] [ebp-10h]
+  uint32_t *pFile;
+  GLOBAL_WK *game;
+  GLOBAL_WK *game2;
+  cParts *PartsPtr;
+  int emAtkHitCkRet;
+  cParts *part;
+  int emAtkHitCkRet2;
+  cParts *part2;
+  int emAtkHitCkRet3;
+  cParts *part3;
+  int emAtkHitCkRet4;
+  cParts *part4;
+  int emAtkHitCkRet5;
+  cParts *part5;
+  int emAtkHitCkRet6;
+  cParts *part6;
+  int emAtkHitCkRet7;
+  cParts *part7;
+  int emAtkHitCkRet8;
+  cParts *part8;
+  int emAtkHitCkRet9;
+  cParts *part9;
+  int emAtkHitCkRet10;
+  cParts *part10;
+  int emAtkHitCkRet11;
+  cParts *part11;
+  int emAtkHitCkRet12;
+  float start_seq_frame;
 
-  a1->flags_408 |= 0x10u;
-  if ( a1->r_no_2_FE )
+  em38->flags_408 |= 0x10u;
+  if ( em38->r_no_2_FE )
   {
-    if ( a1->r_no_2_FE != 1 )
+    if ( em38->r_no_2_FE != 1 )
       return;
   }
   else
   {
-    pFile_380 = a1->pFile_380;
+    pFile = em38->pFile_380;
     start_seq_frame = 0.0;
-    if ( a1->type_101 == 2 )
+    if ( em38->type_101 == 2 )
     {
       MotionSetCore(
-        a1,
-        &a1->Motion_1D8,
-        (uint16_t *)((char *)pFile_380 + pFile_380[0x38]),
-        (uint16_t *)((char *)pFile_380 + pFile_380[0x39]),
+        em38,
+        &em38->Motion_1D8,
+        (uint16_t *)((char *)pFile + pFile[0x38]),
+        (uint16_t *)((char *)pFile + pFile[0x39]),
         0xAu,
         (MOTION_FLAGS_mb)1u,
         start_seq_frame,
         0);
-      EstSet_0(a1, 0xFFFFFFFF, 0, 0, 0x2Eu, 0x18u, ESP_CORE_FLAG_NO_SUSPEND, a1->field_A43, a1, 0);
+      EstSet_0(em38, 0xFFFFFFFF, 0, 0, 0x2Eu, 0x18u, ESP_CORE_FLAG_NO_SUSPEND, em38->field_A43, em38, 0);
     }
     else
     {
       MotionSetCore(
-        a1,
-        &a1->Motion_1D8,
-        (uint16_t *)((char *)pFile_380 + pFile_380[0x38]),
-        (uint16_t *)((char *)pFile_380 + pFile_380[0x39]),
+        em38,
+        &em38->Motion_1D8,
+        (uint16_t *)((char *)pFile + pFile[0x38]),
+        (uint16_t *)((char *)pFile + pFile[0x39]),
         0xAu,
         (MOTION_FLAGS_mb)0x41u,
         start_seq_frame,
         0);
-      EstSet_0(a1, 0xFFFFFFFF, 0, 0, 0x2Eu, 0x19u, ESP_CORE_FLAG_NO_SUSPEND, a1->field_A43, a1, 0);
+      EstSet_0(em38, 0xFFFFFFFF, 0, 0, 0x2Eu, 0x19u, ESP_CORE_FLAG_NO_SUSPEND, em38->field_A43, em38, 0);
     }
-    a1->Atk_wait_A18 = 270.0;
-    v2 = pG;
-    a1->Atk_wait_A18 = 1.0 - pG->deltaTime_70 + 270.0;
-    v3 = pG;
+    em38->Atk_wait_A18 = 270.0;
+    game = pG;
+    em38->Atk_wait_A18 = 1.0 - pG->deltaTime_70 + 270.0;
+    game2 = pG;
     if ( pG->dynamicDifficultyLevel_4F98 < 3u )
     {
-      a1->Atk_wait_A18 = 330.0;
-      a1->Atk_wait_A18 = 1.0 - v2->deltaTime_70 + 330.0;
+      em38->Atk_wait_A18 = 330.0;
+      em38->Atk_wait_A18 = 1.0 - game->deltaTime_70 + 330.0;
     }
-    if ( v3->dynamicDifficultyLevel_4F98 > 7u )
+    if ( game2->dynamicDifficultyLevel_4F98 > 7u )
     {
-      a1->Atk_wait_A18 = 210.0;
-      a1->Atk_wait_A18 = 1.0 - v2->deltaTime_70 + 210.0;
+      em38->Atk_wait_A18 = 210.0;
+      em38->Atk_wait_A18 = 1.0 - game->deltaTime_70 + 210.0;
     }
-    a1->field_A41 = 0;
-    ++a1->r_no_2_FE;
+    em38->field_A41 = 0;
+    ++em38->r_no_2_FE;
   }
-  if ( MotionMove(a1, 0) )
+  if ( MotionMove(em38, 0) )
   {
-    if ( !a1->field_A41 )
+    if ( !em38->field_A41 )
       GameAddPoint(LVADD_ESCAPEATTACK);
-    *(_DWORD *)&a1->r_no_0_FC = 0x501;
+    *(uint32_t *)&em38->r_no_0_FC = 0x501;
   }
-  else if ( a1->hp_324 > 1 )
+  else if ( em38->hp_324 > 1 )
   {
-    if ( (a1->Motion_1D8.Seq_old_B0.data & 0x1000000) != 0 )
+    if ( (em38->Motion_1D8.Seq_old_B0.data & 0x1000000) != 0 )
     {
-      PartsPtr = cModel::getPartsPtr(a1, 7);
-      if ( !a1->field_A41 )
+      PartsPtr = cModel::getPartsPtr(em38, 7);
+      if ( !em38->field_A41 )
       {
-        v5 = EmAtkHitCk(&stru_7F84C0, &PartsPtr->world_70, &PartsPtr->world_old_7C, 1u);
-        if ( v5 )
+        emAtkHitCkRet = EmAtkHitCk(&stru_7F84C0, &PartsPtr->world_70, &PartsPtr->world_old_7C, 1u);
+        if ( emAtkHitCkRet )
         {
-          if ( (v5 & 1) != 0 )
+          if ( (emAtkHitCkRet & 1) != 0 )
           {
-            a1->field_A41 = 1;
+            em38->field_A41 = 1;
             PlSetFace(FACE_SURPRISE);
-            SetPlDamage(a1, plemDmStamp);
-            SndCall(8u, 0xDu, &a1->pos_94, a1->id_100, 0, a1);
+            SetPlDamage(em38, plemDmStamp);
+            SndCall(8u, 0xDu, &em38->pos_94, em38->id_100, 0, em38);
           }
           QuakeExec(0, 0, 5, 22.0, 2u);
           VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 0xBu, 1u);
         }
       }
-      v6 = cModel::getPartsPtr(a1, 8);
-      if ( !a1->field_A41 )
+      part = cModel::getPartsPtr(em38, 8);
+      if ( !em38->field_A41 )
       {
-        v7 = EmAtkHitCk(&stru_7F84C0, &v6->world_70, &v6->world_old_7C, 1u);
-        if ( v7 )
+        emAtkHitCkRet2 = EmAtkHitCk(&stru_7F84C0, &part->world_70, &part->world_old_7C, 1u);
+        if ( emAtkHitCkRet2 )
         {
-          if ( (v7 & 1) != 0 )
+          if ( (emAtkHitCkRet2 & 1) != 0 )
           {
-            a1->field_A41 = 1;
+            em38->field_A41 = 1;
             PlSetFace(FACE_SURPRISE);
-            SetPlDamage(a1, plemDmStamp);
-            SndCall(8u, 0xDu, &a1->pos_94, a1->id_100, 0, a1);
+            SetPlDamage(em38, plemDmStamp);
+            SndCall(8u, 0xDu, &em38->pos_94, em38->id_100, 0, em38);
           }
           QuakeExec(0, 0, 5, 22.0, 2u);
           VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 0xBu, 1u);
         }
       }
-      v8 = cModel::getPartsPtr(a1, 9);
-      if ( !a1->field_A41 )
+      part2 = cModel::getPartsPtr(em38, 9);
+      if ( !em38->field_A41 )
       {
-        v9 = EmAtkHitCk(&stru_7F84C0, &v8->world_70, &v8->world_old_7C, 1u);
-        if ( v9 )
+        emAtkHitCkRet3 = EmAtkHitCk(&stru_7F84C0, &part2->world_70, &part2->world_old_7C, 1u);
+        if ( emAtkHitCkRet3 )
         {
-          if ( (v9 & 1) != 0 )
+          if ( (emAtkHitCkRet3 & 1) != 0 )
           {
-            a1->field_A41 = 1;
+            em38->field_A41 = 1;
             PlSetFace(FACE_SURPRISE);
-            SetPlDamage(a1, plemDmStamp);
-            SndCall(8u, 0xDu, &a1->pos_94, a1->id_100, 0, a1);
+            SetPlDamage(em38, plemDmStamp);
+            SndCall(8u, 0xDu, &em38->pos_94, em38->id_100, 0, em38);
           }
           QuakeExec(0, 0, 5, 22.0, 2u);
           VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 0xBu, 1u);
         }
       }
-      v10 = cModel::getPartsPtr(a1, 0xA);
-      if ( !a1->field_A41 )
+      part3 = cModel::getPartsPtr(em38, 0xA);
+      if ( !em38->field_A41 )
       {
-        v11 = EmAtkHitCk(&stru_7F84C0, &v10->world_70, &v10->world_old_7C, 1u);
-        if ( v11 )
+        emAtkHitCkRet4 = EmAtkHitCk(&stru_7F84C0, &part3->world_70, &part3->world_old_7C, 1u);
+        if ( emAtkHitCkRet4 )
         {
-          if ( (v11 & 1) != 0 )
+          if ( (emAtkHitCkRet4 & 1) != 0 )
           {
-            a1->field_A41 = 1;
+            em38->field_A41 = 1;
             PlSetFace(FACE_SURPRISE);
-            SetPlDamage(a1, plemDmStamp);
-            SndCall(8u, 0xDu, &a1->pos_94, a1->id_100, 0, a1);
+            SetPlDamage(em38, plemDmStamp);
+            SndCall(8u, 0xDu, &em38->pos_94, em38->id_100, 0, em38);
           }
           QuakeExec(0, 0, 5, 22.0, 2u);
           VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 0xBu, 1u);
         }
       }
-      v12 = cModel::getPartsPtr(a1, 0xB);
-      if ( !a1->field_A41 )
+      part4 = cModel::getPartsPtr(em38, 0xB);
+      if ( !em38->field_A41 )
       {
-        v13 = EmAtkHitCk(&stru_7F84C0, &v12->world_70, &v12->world_old_7C, 1u);
-        if ( v13 )
+        emAtkHitCkRet5 = EmAtkHitCk(&stru_7F84C0, &part4->world_70, &part4->world_old_7C, 1u);
+        if ( emAtkHitCkRet5 )
         {
-          if ( (v13 & 1) != 0 )
+          if ( (emAtkHitCkRet5 & 1) != 0 )
           {
-            a1->field_A41 = 1;
+            em38->field_A41 = 1;
             PlSetFace(FACE_SURPRISE);
-            SetPlDamage(a1, plemDmStamp);
-            SndCall(8u, 0xDu, &a1->pos_94, a1->id_100, 0, a1);
+            SetPlDamage(em38, plemDmStamp);
+            SndCall(8u, 0xDu, &em38->pos_94, em38->id_100, 0, em38);
           }
           QuakeExec(0, 0, 5, 22.0, 2u);
           VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 0xBu, 1u);
         }
       }
-      v14 = cModel::getPartsPtr(a1, 0xC);
-      if ( !a1->field_A41 )
+      part5 = cModel::getPartsPtr(em38, 0xC);
+      if ( !em38->field_A41 )
       {
-        v15 = EmAtkHitCk(&stru_7F84C0, &v14->world_70, &v14->world_old_7C, 1u);
-        if ( v15 )
+        emAtkHitCkRet6 = EmAtkHitCk(&stru_7F84C0, &part5->world_70, &part5->world_old_7C, 1u);
+        if ( emAtkHitCkRet6 )
         {
-          if ( (v15 & 1) != 0 )
+          if ( (emAtkHitCkRet6 & 1) != 0 )
           {
-            a1->field_A41 = 1;
+            em38->field_A41 = 1;
             PlSetFace(FACE_SURPRISE);
-            SetPlDamage(a1, plemDmStamp);
-            SndCall(8u, 0xDu, &a1->pos_94, a1->id_100, 0, a1);
+            SetPlDamage(em38, plemDmStamp);
+            SndCall(8u, 0xDu, &em38->pos_94, em38->id_100, 0, em38);
           }
           QuakeExec(0, 0, 5, 22.0, 2u);
           VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 0xBu, 1u);
         }
       }
-      v16 = cModel::getPartsPtr(a1, 0xD);
-      if ( !a1->field_A41 )
+      part6 = cModel::getPartsPtr(em38, 0xD);
+      if ( !em38->field_A41 )
       {
-        v17 = EmAtkHitCk(&stru_7F84C0, &v16->world_70, &v16->world_old_7C, 1u);
-        if ( v17 )
+        emAtkHitCkRet7 = EmAtkHitCk(&stru_7F84C0, &part6->world_70, &part6->world_old_7C, 1u);
+        if ( emAtkHitCkRet7 )
         {
-          if ( (v17 & 1) != 0 )
+          if ( (emAtkHitCkRet7 & 1) != 0 )
           {
-            a1->field_A41 = 1;
+            em38->field_A41 = 1;
             PlSetFace(FACE_SURPRISE);
-            SetPlDamage(a1, plemDmStamp);
-            SndCall(8u, 0xDu, &a1->pos_94, a1->id_100, 0, a1);
+            SetPlDamage(em38, plemDmStamp);
+            SndCall(8u, 0xDu, &em38->pos_94, em38->id_100, 0, em38);
           }
           QuakeExec(0, 0, 5, 22.0, 2u);
           VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 0xBu, 1u);
         }
       }
-      v18 = cModel::getPartsPtr(a1, 0xE);
-      if ( !a1->field_A41 )
+      part7 = cModel::getPartsPtr(em38, 0xE);
+      if ( !em38->field_A41 )
       {
-        v19 = EmAtkHitCk(&stru_7F84C0, &v18->world_70, &v18->world_old_7C, 1u);
-        if ( v19 )
+        emAtkHitCkRet8 = EmAtkHitCk(&stru_7F84C0, &part7->world_70, &part7->world_old_7C, 1u);
+        if ( emAtkHitCkRet8 )
         {
-          if ( (v19 & 1) != 0 )
+          if ( (emAtkHitCkRet8 & 1) != 0 )
           {
-            a1->field_A41 = 1;
+            em38->field_A41 = 1;
             PlSetFace(FACE_SURPRISE);
-            SetPlDamage(a1, plemDmStamp);
-            SndCall(8u, 0xDu, &a1->pos_94, a1->id_100, 0, a1);
+            SetPlDamage(em38, plemDmStamp);
+            SndCall(8u, 0xDu, &em38->pos_94, em38->id_100, 0, em38);
           }
           QuakeExec(0, 0, 5, 22.0, 2u);
           VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 0xBu, 1u);
         }
       }
-      v20 = cModel::getPartsPtr(a1, 0xF);
-      if ( !a1->field_A41 )
+      part8 = cModel::getPartsPtr(em38, 0xF);
+      if ( !em38->field_A41 )
       {
-        v21 = EmAtkHitCk(&stru_7F84C0, &v20->world_70, &v20->world_old_7C, 1u);
-        if ( v21 )
+        emAtkHitCkRet9 = EmAtkHitCk(&stru_7F84C0, &part8->world_70, &part8->world_old_7C, 1u);
+        if ( emAtkHitCkRet9 )
         {
-          if ( (v21 & 1) != 0 )
+          if ( (emAtkHitCkRet9 & 1) != 0 )
           {
-            a1->field_A41 = 1;
+            em38->field_A41 = 1;
             PlSetFace(FACE_SURPRISE);
-            SetPlDamage(a1, plemDmStamp);
-            SndCall(8u, 0xDu, &a1->pos_94, a1->id_100, 0, a1);
+            SetPlDamage(em38, plemDmStamp);
+            SndCall(8u, 0xDu, &em38->pos_94, em38->id_100, 0, em38);
           }
           QuakeExec(0, 0, 5, 22.0, 2u);
           VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 0xBu, 1u);
         }
       }
-      v22 = cModel::getPartsPtr(a1, 0x10);
-      if ( !a1->field_A41 )
+      part9 = cModel::getPartsPtr(em38, 0x10);
+      if ( !em38->field_A41 )
       {
-        v23 = EmAtkHitCk(&stru_7F84C0, &v22->world_70, &v22->world_old_7C, 1u);
-        if ( v23 )
+        emAtkHitCkRet10 = EmAtkHitCk(&stru_7F84C0, &part9->world_70, &part9->world_old_7C, 1u);
+        if ( emAtkHitCkRet10 )
         {
-          if ( (v23 & 1) != 0 )
+          if ( (emAtkHitCkRet10 & 1) != 0 )
           {
-            a1->field_A41 = 1;
+            em38->field_A41 = 1;
             PlSetFace(FACE_SURPRISE);
-            SetPlDamage(a1, plemDmStamp);
-            SndCall(8u, 0xDu, &a1->pos_94, a1->id_100, 0, a1);
+            SetPlDamage(em38, plemDmStamp);
+            SndCall(8u, 0xDu, &em38->pos_94, em38->id_100, 0, em38);
           }
           QuakeExec(0, 0, 5, 22.0, 2u);
           VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 0xBu, 1u);
         }
       }
-      v24 = cModel::getPartsPtr(a1, 0x11);
-      if ( !a1->field_A41 )
+      part10 = cModel::getPartsPtr(em38, 0x11);
+      if ( !em38->field_A41 )
       {
-        v25 = EmAtkHitCk(&stru_7F84C0, &v24->world_70, &v24->world_old_7C, 1u);
-        if ( v25 )
+        emAtkHitCkRet11 = EmAtkHitCk(&stru_7F84C0, &part10->world_70, &part10->world_old_7C, 1u);
+        if ( emAtkHitCkRet11 )
         {
-          if ( (v25 & 1) != 0 )
+          if ( (emAtkHitCkRet11 & 1) != 0 )
           {
-            a1->field_A41 = 1;
+            em38->field_A41 = 1;
             PlSetFace(FACE_SURPRISE);
-            SetPlDamage(a1, plemDmStamp);
-            SndCall(8u, 0xDu, &a1->pos_94, a1->id_100, 0, a1);
+            SetPlDamage(em38, plemDmStamp);
+            SndCall(8u, 0xDu, &em38->pos_94, em38->id_100, 0, em38);
           }
           QuakeExec(0, 0, 5, 22.0, 2u);
           VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 0xBu, 1u);
         }
       }
-      v26 = cModel::getPartsPtr(a1, 0x12);
-      if ( !a1->field_A41 )
+      part11 = cModel::getPartsPtr(em38, 0x12);
+      if ( !em38->field_A41 )
       {
-        v27 = EmAtkHitCk(&stru_7F84C0, &v26->world_70, &v26->world_old_7C, 1u);
-        if ( v27 )
+        emAtkHitCkRet12 = EmAtkHitCk(&stru_7F84C0, &part11->world_70, &part11->world_old_7C, 1u);
+        if ( emAtkHitCkRet12 )
         {
-          if ( (v27 & 1) != 0 )
+          if ( (emAtkHitCkRet12 & 1) != 0 )
           {
-            a1->field_A41 = 1;
+            em38->field_A41 = 1;
             PlSetFace(FACE_SURPRISE);
-            SetPlDamage(a1, plemDmStamp);
-            SndCall(8u, 0xDu, &a1->pos_94, a1->id_100, 0, a1);
+            SetPlDamage(em38, plemDmStamp);
+            SndCall(8u, 0xDu, &em38->pos_94, em38->id_100, 0, em38);
           }
           QuakeExec(0, 0, 5, 22.0, 2u);
           VibSetData((uint32_t)pG->pCore_48 + pG->pCore_48[7], 0xBu, 1u);
@@ -4826,7 +4846,7 @@ void __cdecl em38_R1_T_DownAtk(cEm38 *a1)
   }
   else
   {
-    *(_DWORD *)&a1->r_no_0_FC = 0x801;
+    *(uint32_t *)&em38->r_no_0_FC = 0x801;
   }
 }
 
@@ -4835,14 +4855,15 @@ void __cdecl em38_R1_T_DownAtk(cEm38 *a1)
 // FO: 0x00140200 | RVA: 0x00140E00 | VA: 0x00540E00 | address: VERIFIED
 // 1.1.0 FO: 0x001402C0 | RVA: 0x00140EC0 | VA: 0x00540EC0 | code: same
 // called by: nobody found
+// call: __stdcall
 //======================================================================
-cEm38 *__stdcall cEm38::cEm38_0(cEm38 *a1)
+cEm38 *cEm38::cEm38_0(cEm38 *em38)
 {
-  if ( !a1 )
+  if ( !em38 )
     return 0;
-  cEm::cEm(a1);
-  a1->__vftable = &cEm38::`vftable';
-  return a1;
+  cEm::cEm(em38);
+  em38->__vftable = &cEm38::`vftable';
+  return em38;
 }
 
 //======================================================================
@@ -4851,14 +4872,14 @@ cEm38 *__stdcall cEm38::cEm38_0(cEm38 *a1)
 // 1.1.0 FO: 0x001402F0 | RVA: 0x00140EF0 | VA: 0x00540EF0 | code: same
 // address taken by: prologEm38
 //======================================================================
-cEm38 *__cdecl Em38Init(cEm38 *a1)
+cEm38 *Em38Init(cEm38 *em38)
 {
-  cEm38 *result; // eax
+  cEm38 *result;
 
-  if ( a1 )
+  if ( em38 )
   {
-    result = (cEm38 *)cEm::cEm(a1);
-    a1->__vftable = &cEm38::`vftable';
+    result = (cEm38 *)cEm::cEm(em38);
+    em38->__vftable = &cEm38::`vftable';
   }
   return result;
 }
@@ -4880,8 +4901,9 @@ void prologEm38()
 // 1.1.0 FO: 0x00140330 | RVA: 0x00140F30 | VA: 0x00540F30 | code: same
 // name: UNKNOWN
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-float *__thiscall sub_140E70(float *this, int a2)
+float *sub_140E70(float *this, int a2)
 {
   *this = (float)a2;
   return this;
@@ -4893,7 +4915,7 @@ float *__thiscall sub_140E70(float *this, int a2)
 // 1.1.0 FO: 0x00140350 | RVA: 0x00140F50 | VA: 0x00540F50 | code: same
 // called by: EventMgr::EvtSndStrPlay, SndRoomStrStop, Sound_UpdateStreamState, SsItemExamine::move, nextRoomStreamCheck
 //======================================================================
-bool __cdecl SndStrReq_param8(uint32_t snd_id)
+bool SndStrReq_param8(uint32_t snd_id)
 {
   return SndStrReq_0(snd_id, 8, 0, 0);
 }
@@ -4909,6 +4931,4 @@ void dynInit_flt_85023C_plusPi_6FC4D0()
 {
   flt_85023C = flt_7F84F4 + 3.141592741012573;
 }
-// 7F84F4: using guessed type float flt_7F84F4;
-// 85023C: using guessed type float flt_85023C;
 

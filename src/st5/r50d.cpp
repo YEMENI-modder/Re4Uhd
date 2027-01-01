@@ -21,9 +21,9 @@ char byte_87BDAD; // weak | EXE VA 0x00C7852D (1.1.0: 0x00C7BDAD) VERIFIED
 // name: LIKELY (was unnamed in the original listing)
 // address taken by: R50dInit
 //======================================================================
-void __cdecl R50d_waitItem1B_setFlags_3B1280()
+void R50d_waitItem1B_setFlags_3B1280()
 {
-  while ( !cItemMgr::num_0(&ItemMgr, 0x1Bu) )
+  while ( !cItemMgr::num_0(&ItemMgr, ITEM_KEY_SAND_CLOCK) )
     SceSleep(1u);
   pG->Flags_SCENARIO_6_52E4[0] |= SCF_c7;
   pG->Flags_SCENARIO_6_52E4[0] |= SCF_c8;
@@ -36,7 +36,7 @@ void __cdecl R50d_waitItem1B_setFlags_3B1280()
 // 1.1.0 FO: 0x003B1810 | RVA: 0x003B2410 | VA: 0x007B2410 | code: same
 // address taken by: R50dInit
 //======================================================================
-void __cdecl r50d_TreasureBoxOpen_mb(int smdId0)
+void r50d_TreasureBoxOpen_mb(int smdId0)
 {
   switch ( smdId0 )
   {
@@ -62,7 +62,7 @@ void __cdecl r50d_TreasureBoxOpen_mb(int smdId0)
 // 1.1.0 FO: 0x003B18B0 | RVA: 0x003B24B0 | VA: 0x007B24B0 | code: same
 // address taken by: R50dInit
 //======================================================================
-void __cdecl r50d_TreasureBoxOpened_mb(int smdId0)
+void r50d_TreasureBoxOpened_mb(int smdId0)
 {
   switch ( smdId0 )
   {
@@ -92,8 +92,8 @@ void __cdecl r50d_TreasureBoxOpened_mb(int smdId0)
 //======================================================================
 void R50d_startEvent_3B1440()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  int v1; // ecx
+  ROOM_SAVE_DATA *RoomSavePtr;
+  int v1;
 
   if ( (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x1000000) != 0 )
   {
@@ -165,7 +165,7 @@ void R50d_despawnGroup_3B1680()
 //======================================================================
 void R50d_respawnGroup_3B1710()
 {
-  _DWORD *v0; // esi
+  uint32_t *v0;
 
   EmFarDelete(0, 0xB, 1, g_R50d_work->EmWrap_8);
   v0 = &unk_81E740;
@@ -173,7 +173,7 @@ void R50d_respawnGroup_3B1710()
   {
     if ( SceCountEmAlive(0x10, 0x20) >= 8 )
       break;
-    cEmWrap::setEm(&g_R50d_work->EmWrap_8[*v0], v0[0xFFFFFFFF], 0xFFFFFFFF, 0, 1, 1);
+    cEmWrap::setEm(&g_R50d_work->EmWrap_8[*v0], v0[-1], 0xFFFFFFFF, 0, 1, 1);
     SceSleep(1u);
     v0 += 2;
   }
@@ -181,7 +181,6 @@ void R50d_respawnGroup_3B1710()
   SceAtSetEnable(0x15u, 1);
   SceExit();
 }
-// 81E768: using guessed type _DWORD dword_81E768[2];
 
 //======================================================================
 // r50d_setTexRender
@@ -191,18 +190,18 @@ void R50d_respawnGroup_3B1710()
 //======================================================================
 int r50d_setTexRender()
 {
-  R50D_WORK_mb *v0; // eax
-  cObjScr *ObjPtr; // esi
-  int result; // eax
+  R50D_WORK_mb *r50dWork;
+  cObjScr *ObjPtr;
+  int result;
 
   if ( GetTexRenderMgr(&g_R50d_work->TexRenderMgr_8C) )
   {
-    v0 = g_R50d_work;
-    *(_WORD *)&pTbl.num_0 = 1;
+    r50dWork = g_R50d_work;
+    *(uint16_t *)&pTbl.num_0 = 1;
     byte_87BDAC = 0xF7;
     byte_87BDAD = g_R50d_work->TexRenderMgr_8C->m_Tex_no_28;
     g_R50d_work->TexRenderMgr_8C->m_Rep_type_34 = 1;
-    EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 0, (ESP_CORE_FLG)(v0->TexRenderMgr_8C->m_Core_flg_2A | 1), 0, 0, 0);
+    EstSet_0(0, 0xFFFFFFFF, 0, 0, 1u, 0, (ESP_CORE_FLG)(r50dWork->TexRenderMgr_8C->m_Core_flg_2A | 1), 0, 0, 0);
   }
   else
   {
@@ -214,12 +213,10 @@ int r50d_setTexRender()
   cModelInfo::setBlendType(ObjPtr->pModelInfo_15C, TEXANM_BLND_ALPHA);
   ObjPtr->pModelInfo_15C->color_8C.a = 0xF0;
   ObjPtr->invisible_factor_154 = 0.69999999;
-  *(_WORD *)&ObjPtr->Shader_type_136 = 0x802;
+  *(uint16_t *)&ObjPtr->Shader_type_136 = 0x802;
   ObjPtr->Refract_ratio_138 = 0x20;
   return result;
 }
-// 87BDAC: using guessed type char byte_87BDAC;
-// 87BDAD: using guessed type char byte_87BDAD;
 
 //======================================================================
 // R50dInit
@@ -227,7 +224,7 @@ int r50d_setTexRender()
 // 1.1.0 FO: 0x003B1E00 | RVA: 0x003B2A00 | VA: 0x007B2A00 | code: same
 // address taken by: prologSt5
 //======================================================================
-void __cdecl R50dInit()
+void R50dInit()
 {
   g_R50d_work = (R50D_WORK_mb *)mem_calloc(0x90u, 0, 0, 1, 0xDu);
   WireSetMot(
@@ -258,7 +255,7 @@ void __cdecl R50dInit()
   SceSetItemEvent(0xB, 0x80, 5u, 0xC, r50d_TreasureBoxOpen_mb, r50d_TreasureBoxOpened_mb, (void *)0x27, 0);
   SceSetItemEvent(0xE, 0x91, 6u, 0xD, r50d_TreasureBoxOpen_mb, r50d_TreasureBoxOpened_mb, (void *)0x2A, 0);
   SceAtSetActColor(0xDu, ACTCOL_DOOR);
-  if ( pG->prevRoomId_4FB0 == 0x50E )
+  if ( pG->prevRoomId_4FB0 == ROOM_R50E )
     R50d_spawnEnemies_3B15D0();
   SceAtDataSet_exec(0x15u, SCE_LEVEL_ANY, 0, R50d_despawnGroup_3B1680, 0, 1u);
   SceAtDataSet_exec(0x14u, SCE_LEVEL_ANY, 0, R50d_respawnGroup_3B1710, 0, 1u);
@@ -277,6 +274,4 @@ void dynInit_flt_87BDA0_plusPi_6FF580()
 {
   flt_87BDA0 = flt_81E770 + 3.141592741012573;
 }
-// 81E770: using guessed type float flt_81E770;
-// 87BDA0: using guessed type float flt_87BDA0;
 

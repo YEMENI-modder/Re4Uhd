@@ -40,61 +40,62 @@ Vec pos_old_1212; // idb | EXE VA 0x00C6D5A8 (1.1.0: 0x00C70E28) LIKELY
 // FO: 0x002F0360 | RVA: 0x002F0F60 | VA: 0x006F0F60 | address: VERIFIED
 // 1.1.0 FO: 0x002F0CC0 | RVA: 0x002F18C0 | VA: 0x006F18C0 | code: same
 // called by: CameraControl::switchCamera
+// call: __thiscall
 //======================================================================
-int __thiscall CameraControl::HermiteExport(CameraControl *this, CAMERA_DATA *pCdat, uint8_t *pBuff)
+int CameraControl::HermiteExport(CameraControl *this, CAMERA_DATA *pCdat, uint8_t *pBuff)
 {
-  CAMERA_DATA *v3; // edi
-  uint8_t *v4; // esi
-  int i; // eax
-  int j; // eax
-  double v7; // st7
-  double v8; // st6
-  _DWORD *v9; // esi
-  int v10; // eax
-  char *v11; // esi
-  double v12; // rt0
-  double v13; // rt1
-  double v14; // rt2
-  double v15; // st6
-  double v16; // st7
-  int v17; // eax
-  int16_t *pFrame_10; // ecx
-  int nPoint_20; // ebx
-  int v20; // eax
-  double v21; // st5
-  int v22; // ecx
-  int v23; // ebx
-  int v24; // edx
-  Vec *pCampos_24; // edi
-  double v26; // st5
-  Vec *pTarget_28; // edi
-  float *pRoll_2C; // ebx
-  float *pFovy_30; // ebx
-  double v30; // st4
-  double v31; // st3
-  double v32; // st2
-  double v33; // st3
-  int v34; // eax
-  int v35; // ebx
-  int v37; // [esp+Ch] [ebp-28h]
-  float v38; // [esp+10h] [ebp-24h]
-  float v39; // [esp+10h] [ebp-24h]
-  _DWORD *v40; // [esp+14h] [ebp-20h]
-  char *k; // [esp+1Ch] [ebp-18h]
-  int v43; // [esp+20h] [ebp-14h]
-  float v44; // [esp+24h] [ebp-10h]
-  float v45; // [esp+24h] [ebp-10h]
-  float v46; // [esp+28h] [ebp-Ch]
-  float v47; // [esp+2Ch] [ebp-8h]
-  int v48; // [esp+30h] [ebp-4h]
-  float v49; // [esp+40h] [ebp+Ch]
-  float pBuffa; // [esp+40h] [ebp+Ch]
-  float pBuffb; // [esp+40h] [ebp+Ch]
-  float pBuffd; // [esp+40h] [ebp+Ch]
-  float pBuffe; // [esp+40h] [ebp+Ch]
+  CAMERA_DATA *camera;
+  uint8_t *v4;
+  int i;
+  int j;
+  double v7;
+  double v8;
+  uint32_t *v9;
+  int v10;
+  char *v11;
+  double v12;
+  double v13;
+  double v14;
+  double v15;
+  double v16;
+  int v17;
+  int16_t *pFrame;
+  int nPoint;
+  int v20;
+  double v21;
+  int v22;
+  int v23;
+  int v24;
+  Vec *pCampos;
+  double v26;
+  Vec *pTarget;
+  float *pRoll;
+  float *pFovy;
+  double v30;
+  double v31;
+  double pBuffb2;
+  double v33;
+  int v34;
+  int v35;
+  int v37;
+  float v38;
+  float v39;
+  uint32_t *v40;
+  char *k;
+  int v43;
+  float v44;
+  float v45;
+  float v46;
+  float v47;
+  int v48;
+  float v49;
+  float pBuffa;
+  float pBuffb;
+  float pBuffd;
+  float pBuffe;
 
-  v3 = pCdat;
-  *(_WORD *)pBuff = 0x1E * (LOWORD(pCdat->nPoint_20) - 1);
+  camera = pCdat;
+  *(uint16_t *)pBuff = 0x1E * (LOWORD(pCdat->nPoint_20) - 1);
   pBuff[2] = 4;
   v4 = pBuff + 3;
   for ( i = 0; i < 4; ++i )
@@ -103,11 +104,11 @@ int __thiscall CameraControl::HermiteExport(CameraControl *this, CAMERA_DATA *pC
     {
       case 0:
       case 1:
-        *(_WORD *)v4 = 4;
+        *(uint16_t *)v4 = 4;
         break;
       case 2:
       case 3:
-        *(_WORD *)v4 = 2;
+        *(uint16_t *)v4 = 2;
         break;
       default:
         break;
@@ -119,7 +120,7 @@ int __thiscall CameraControl::HermiteExport(CameraControl *this, CAMERA_DATA *pC
   v7 = 0.0;
   *v4 = 0;
   v8 = 0.01745329300562541;
-  *(_DWORD *)(v4 + 1) = 0;
+  *(uint32_t *)(v4 + 1) = 0;
   v9 = v4 + 5;
   v10 = 0;
   *v9 = 0;
@@ -138,30 +139,30 @@ int __thiscall CameraControl::HermiteExport(CameraControl *this, CAMERA_DATA *pC
       v14 = v8;
       v15 = v7;
       v16 = v14;
-      *(_WORD *)v11 = v3->nPoint_20;
+      *(uint16_t *)v11 = camera->nPoint_20;
       v11 += 2;
       v47 = v15;
       v17 = 0;
       v46 = v15;
-      for ( k = v11; v17 < v3->nPoint_20; v11 += 2 )
+      for ( k = v11; v17 < camera->nPoint_20; v11 += 2 )
       {
-        pFrame_10 = v3->pFrame_10;
-        if ( pFrame_10 )
-          *(_WORD *)v11 = pFrame_10[v17];
+        pFrame = camera->pFrame_10;
+        if ( pFrame )
+          *(uint16_t *)v11 = pFrame[v17];
         else
-          *(_WORD *)v11 = 0x1E * v17;
+          *(uint16_t *)v11 = 0x1E * v17;
         ++v17;
       }
-      nPoint_20 = v3->nPoint_20;
+      nPoint = camera->nPoint_20;
       v20 = 0;
-      if ( nPoint_20 > 0 )
+      if ( nPoint > 0 )
       {
         v49 = v15;
         v21 = v49;
         do
         {
           v22 = v20 + 1;
-          v23 = nPoint_20 - 1;
+          v23 = nPoint - 1;
           v37 = v20 + 1;
           v24 = v20 - 1;
           if ( v20 + 1 > v23 )
@@ -171,30 +172,30 @@ int __thiscall CameraControl::HermiteExport(CameraControl *this, CAMERA_DATA *pC
           switch ( v43 )
           {
             case 0:
-              pCampos_24 = v3->pCampos_24;
-              pBuffa = *(&pCampos_24->x + 2 * v20 + v20 + v48);
-              v47 = *(&pCampos_24->x + 2 * v24 + v24 + v48);
-              v26 = *(&pCampos_24->x + 2 * v22 + v22 + v48);
-              v3 = pCdat;
+              pCampos = camera->pCampos_24;
+              pBuffa = *(&pCampos->x + 2 * v20 + v20 + v48);
+              v47 = *(&pCampos->x + 2 * v24 + v24 + v48);
+              v26 = *(&pCampos->x + 2 * v22 + v22 + v48);
+              camera = pCdat;
               goto LABEL_28;
             case 1:
-              pTarget_28 = v3->pTarget_28;
-              pBuffa = *(&pTarget_28->x + 2 * v20 + v20 + v48);
-              v47 = *(&pTarget_28->x + 2 * v24 + v24 + v48);
-              v26 = *(&pTarget_28->x + 2 * v22 + v22 + v48);
-              v3 = pCdat;
+              pTarget = camera->pTarget_28;
+              pBuffa = *(&pTarget->x + 2 * v20 + v20 + v48);
+              v47 = *(&pTarget->x + 2 * v24 + v24 + v48);
+              v26 = *(&pTarget->x + 2 * v22 + v22 + v48);
+              camera = pCdat;
               goto LABEL_28;
             case 2:
-              pRoll_2C = v3->pRoll_2C;
-              pBuffa = pRoll_2C[v20];
-              v47 = pRoll_2C[v24];
-              v26 = pRoll_2C[v22];
+              pRoll = camera->pRoll_2C;
+              pBuffa = pRoll[v20];
+              v47 = pRoll[v24];
+              v26 = pRoll[v22];
               goto LABEL_28;
             case 3:
-              pFovy_30 = v3->pFovy_30;
-              pBuffa = pFovy_30[v20] * v16;
-              v47 = pFovy_30[v24] * v16;
-              v26 = pFovy_30[v22] * v16;
+              pFovy = camera->pFovy_30;
+              pBuffa = pFovy[v20] * v16;
+              v47 = pFovy[v24] * v16;
+              v26 = pFovy[v22] * v16;
 LABEL_28:
               v46 = v26;
               v21 = pBuffa;
@@ -204,19 +205,19 @@ LABEL_28:
           }
           v44 = v21;
           *(float *)v11 = v44;
-          v38 = (float)(*(unsigned __int16 *)&k[2 * v20] - *(unsigned __int16 *)&k[2 * v24]);
-          pBuffb = (float)(*(unsigned __int16 *)&k[2 * v22] - *(unsigned __int16 *)&k[2 * v20]);
+          v38 = (float)(*(uint16_t *)&k[2 * v20] - *(uint16_t *)&k[2 * v24]);
+          pBuffb = (float)(*(uint16_t *)&k[2 * v22] - *(uint16_t *)&k[2 * v20]);
           v30 = v38;
           if ( v20 )
           {
             v31 = (v21 - v47) / v30;
-            if ( v3->nPoint_20 - 1 != v20 )
+            if ( camera->nPoint_20 - 1 != v20 )
             {
               v39 = v31;
-              v32 = pBuffb;
+              pBuffb2 = pBuffb;
               v33 = v39 * pBuffb;
               pBuffd = (v46 - v21) / pBuffb;
-              v31 = (v33 + pBuffd * v30) / (v32 + v30);
+              v31 = (v33 + pBuffd * v30) / (pBuffb2 + v30);
             }
           }
           else
@@ -229,9 +230,9 @@ LABEL_28:
           *((float *)v11 + 0xFFFFFFFE) = v45;
           *((float *)v11 + 0xFFFFFFFF) = v45;
           ++v20;
-          nPoint_20 = v3->nPoint_20;
+          nPoint = camera->nPoint_20;
         }
-        while ( v37 < nPoint_20 );
+        while ( v37 < nPoint );
       }
       if ( ++v48 >= 3 )
         break;
@@ -259,7 +260,7 @@ LABEL_28:
     v8 = v16;
     v7 = v12;
   }
-  *(_WORD *)pBuff = *(_WORD *)&k[2 * v3->nPoint_20 - 2];
+  *(uint16_t *)pBuff = *(uint16_t *)&k[2 * camera->nPoint_20 - 2];
   return v11 - (char *)pBuff;
 }
 
@@ -268,8 +269,9 @@ LABEL_28:
 // FO: 0x002F0720 | RVA: 0x002F1320 | VA: 0x006F1320 | address: VERIFIED
 // 1.1.0 FO: 0x002F1080 | RVA: 0x002F1C80 | VA: 0x006F1C80 | code: same
 // called by: CamStick2World, Esp45_HideCheck, HideCheck
+// call: __thiscall
 //======================================================================
-int __thiscall CameraControl::IsChangeCamera(CameraControl *this)
+int CameraControl::IsChangeCamera(CameraControl *this)
 {
   return (LOBYTE(this->m_state_flag_30) >> 1) & 1;
 }
@@ -279,8 +281,9 @@ int __thiscall CameraControl::IsChangeCamera(CameraControl *this)
 // FO: 0x002F0730 | RVA: 0x002F1330 | VA: 0x006F1330 | address: VERIFIED
 // 1.1.0 FO: 0x002F1090 | RVA: 0x002F1C90 | VA: 0x006F1C90 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-bool __thiscall CameraControl::IsDescreteChange(CameraControl *this)
+bool CameraControl::IsDescreteChange(CameraControl *this)
 {
   return (this->m_state_flag_30 & 2) != 0;
 }
@@ -290,8 +293,9 @@ bool __thiscall CameraControl::IsDescreteChange(CameraControl *this)
 // FO: 0x002F0740 | RVA: 0x002F1340 | VA: 0x006F1340 | address: VERIFIED
 // 1.1.0 FO: 0x002F10A0 | RVA: 0x002F1CA0 | VA: 0x006F1CA0 | code: same
 // called by: r205_ExecDieDemo
+// call: __thiscall
 //======================================================================
-void __thiscall CameraControl::Disable(CameraControl *this)
+void CameraControl::Disable(CameraControl *this)
 {
   this->m_system_flag_2C |= 8u;
   this->r0_34 = 0;
@@ -302,8 +306,9 @@ void __thiscall CameraControl::Disable(CameraControl *this)
 // FO: 0x002F0750 | RVA: 0x002F1350 | VA: 0x006F1350 | address: VERIFIED
 // 1.1.0 FO: 0x002F10B0 | RVA: 0x002F1CB0 | VA: 0x006F1CB0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall CameraControl::AreaCheckOnOff(CameraControl *this, int sw)
+void CameraControl::AreaCheckOnOff(CameraControl *this, int sw)
 {
   if ( sw )
   {
@@ -321,8 +326,9 @@ void __thiscall CameraControl::AreaCheckOnOff(CameraControl *this, int sw)
 // FO: 0x002F0780 | RVA: 0x002F1380 | VA: 0x006F1380 | address: VERIFIED
 // 1.1.0 FO: 0x002F10E0 | RVA: 0x002F1CE0 | VA: 0x006F1CE0 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall CameraControl::AreaNum(CameraControl *this)
+int CameraControl::AreaNum(CameraControl *this)
 {
   return this->pCamData_5C[5];
 }
@@ -332,8 +338,9 @@ int __thiscall CameraControl::AreaNum(CameraControl *this)
 // FO: 0x002F0790 | RVA: 0x002F1390 | VA: 0x006F1390 | address: VERIFIED
 // 1.1.0 FO: 0x002F10F0 | RVA: 0x002F1CF0 | VA: 0x006F1CF0 | code: same
 // called by: SceExecCheckCondition_sub
+// call: __thiscall
 //======================================================================
-int __thiscall CameraControl::CurrentAreaNo(CameraControl *this)
+int CameraControl::CurrentAreaNo(CameraControl *this)
 {
   return this->areaNo_714;
 }
@@ -343,8 +350,9 @@ int __thiscall CameraControl::CurrentAreaNo(CameraControl *this)
 // FO: 0x002F07A0 | RVA: 0x002F13A0 | VA: 0x006F13A0 | address: VERIFIED
 // 1.1.0 FO: 0x002F1100 | RVA: 0x002F1D00 | VA: 0x006F1D00 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall CameraControl::CurrentAreaSuffix(CameraControl *this)
+int CameraControl::CurrentAreaSuffix(CameraControl *this)
 {
   return this->areaSuffix_715;
 }
@@ -354,8 +362,9 @@ int __thiscall CameraControl::CurrentAreaSuffix(CameraControl *this)
 // FO: 0x002F07B0 | RVA: 0x002F13B0 | VA: 0x006F13B0 | address: VERIFIED
 // 1.1.0 FO: 0x002F1110 | RVA: 0x002F1D10 | VA: 0x006F1D10 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-int __thiscall CameraControl::CurrentCameraNo(CameraControl *this)
+int CameraControl::CurrentCameraNo(CameraControl *this)
 {
   return this->cameraNo_716;
 }
@@ -365,19 +374,20 @@ int __thiscall CameraControl::CurrentCameraNo(CameraControl *this)
 // FO: 0x002F07C0 | RVA: 0x002F13C0 | VA: 0x006F13C0 | address: VERIFIED
 // 1.1.0 FO: 0x002F1120 | RVA: 0x002F1D20 | VA: 0x006F1D20 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-CUT_INFO *__thiscall CameraControl::cutSearch(CameraControl *this, uint8_t cameraNo)
+CUT_INFO *CameraControl::cutSearch(CameraControl *this, uint8_t cameraNo)
 {
-  CUT_INFO *pCamData_5C; // edx
-  CUT_INFO *result; // eax
-  int v4; // edx
-  int v5; // ecx
+  CUT_INFO *pCamData;
+  CUT_INFO *result;
+  int dummy;
+  int v5;
 
-  pCamData_5C = (CUT_INFO *)this->pCamData_5C;
-  result = pCamData_5C + 1;
-  v4 = pCamData_5C->dummy_1[3];
+  pCamData = (CUT_INFO *)this->pCamData_5C;
+  result = pCamData + 1;
+  dummy = pCamData->dummy_1[3];
   v5 = 0;
-  if ( v4 )
+  if ( dummy )
   {
     do
     {
@@ -386,7 +396,7 @@ CUT_INFO *__thiscall CameraControl::cutSearch(CameraControl *this, uint8_t camer
       ++v5;
       ++result;
     }
-    while ( v5 < v4 );
+    while ( v5 < dummy );
   }
   return result;
 }
@@ -396,17 +406,18 @@ CUT_INFO *__thiscall CameraControl::cutSearch(CameraControl *this, uint8_t camer
 // FO: 0x002F0810 | RVA: 0x002F1410 | VA: 0x006F1410 | address: VERIFIED
 // 1.1.0 FO: 0x002F1170 | RVA: 0x002F1D70 | VA: 0x006F1D70 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-CAMERA_DATA *__thiscall CameraControl::DataSearch(CameraControl *this, int8_t cameraNo)
+CAMERA_DATA *CameraControl::DataSearch(CameraControl *this, int8_t cameraNo)
 {
-  uint8_t *pCamData_5C; // ecx
-  int v3; // edx
-  CAMERA_DATA *result; // eax
+  uint8_t *pCamData;
+  int v3;
+  CAMERA_DATA *result;
 
-  pCamData_5C = this->pCamData_5C;
+  pCamData = this->pCamData_5C;
   v3 = 0;
-  result = (CAMERA_DATA *)&pCamData_5C[0x40 * pCamData_5C[5] + 0x10];
-  if ( pCamData_5C[4] )
+  result = (CAMERA_DATA *)&pCamData[0x40 * pCamData[5] + 0x10];
+  if ( pCamData[4] )
   {
     do
     {
@@ -415,7 +426,7 @@ CAMERA_DATA *__thiscall CameraControl::DataSearch(CameraControl *this, int8_t ca
       ++v3;
       ++result;
     }
-    while ( v3 < pCamData_5C[4] );
+    while ( v3 < pCamData[4] );
   }
   return result;
 }
@@ -425,22 +436,23 @@ CAMERA_DATA *__thiscall CameraControl::DataSearch(CameraControl *this, int8_t ca
 // FO: 0x002F0850 | RVA: 0x002F1450 | VA: 0x006F1450 | address: VERIFIED
 // 1.1.0 FO: 0x002F11B0 | RVA: 0x002F1DB0 | VA: 0x006F1DB0 | code: same
 // called by: CameraControl::switchCamera
+// call: __thiscall
 //======================================================================
-LERP_DATA *__thiscall CameraControl::LerpDataSearch(
+LERP_DATA *CameraControl::LerpDataSearch(
         CameraControl *this,
         int8_t srcNo,
         int8_t srcSuf,
         int8_t dstNo,
         int8_t dstSuf)
 {
-  uint8_t *pCamData_5C; // ecx
-  LERP_DATA *result; // eax
-  int v7; // edx
+  uint8_t *pCamData;
+  LERP_DATA *result;
+  int v7;
 
-  pCamData_5C = this->pCamData_5C;
-  result = (LERP_DATA *)&pCamData_5C[0x40 * pCamData_5C[5] + 0x10 + 0x34 * pCamData_5C[4]];
+  pCamData = this->pCamData_5C;
+  result = (LERP_DATA *)&pCamData[0x40 * pCamData[5] + 0x10 + 0x34 * pCamData[4]];
   v7 = 0;
-  if ( !pCamData_5C[6] )
+  if ( !pCamData[6] )
     return 0;
   while ( srcNo != result->SrcNo_1
        || srcSuf != result->SrcSuffix_2
@@ -449,7 +461,7 @@ LERP_DATA *__thiscall CameraControl::LerpDataSearch(
   {
     ++v7;
     ++result;
-    if ( v7 >= pCamData_5C[6] )
+    if ( v7 >= pCamData[6] )
       return 0;
   }
   return result;
@@ -461,67 +473,67 @@ LERP_DATA *__thiscall CameraControl::LerpDataSearch(
 // 1.1.0 FO: 0x002F1230 | RVA: 0x002F1E30 | VA: 0x006F1E30 | code: same
 // called by: CameraAttachedToMotion::move, CameraControl::r0_Free, CameraLookAt::CameraLookAt, CameraLookAt::move, CameraPushObject::move, CameraQuasiFPS::hitCheck
 //======================================================================
-bool __cdecl cameraHitCheck(Vec *pCross, Vec *pNorm, Vec p0, Vec p1)
+bool cameraHitCheck(Vec *pCross, Vec *pNorm, Vec p0, Vec p1)
 {
-  BOOL v4; // edi
-  float y; // eax
-  float z; // ecx
-  float x; // edx
-  float v8; // eax
-  float v9; // ecx
-  float v10; // edx
-  float v11; // eax
-  float v12; // ecx
-  float v13; // edx
-  float v14; // eax
-  float v15; // ecx
-  float v16; // edx
-  float v17; // eax
-  float v18; // ecx
-  float v19; // edx
-  char *PartsPtr; // eax
-  float v21; // ecx
-  float v22; // edx
-  float v23; // esi
-  double m_radius_C; // st7
-  double v25; // st7
-  float v26; // edx
-  float v27; // eax
-  uint32_t v29; // [esp+Ch] [ebp-10Ch]
-  float v30; // [esp+Ch] [ebp-10Ch]
-  float v31; // [esp+10h] [ebp-108h]
-  int v32; // [esp+14h] [ebp-104h]
-  int v33; // [esp+18h] [ebp-100h]
-  float v34; // [esp+18h] [ebp-100h]
-  float v35; // [esp+18h] [ebp-100h]
-  bool v36; // [esp+1Fh] [ebp-F9h]
-  Vec norm; // [esp+20h] [ebp-F8h] BYREF
-  cAtariInfo src; // [esp+2Ch] [ebp-ECh] BYREF
-  Vec a2; // [esp+78h] [ebp-A0h] BYREF
-  Vec v40; // [esp+84h] [ebp-94h] BYREF
-  Vec ret_norm; // [esp+90h] [ebp-88h] BYREF
-  Vec a1; // [esp+9Ch] [ebp-7Ch] BYREF
-  Vec v43; // [esp+A8h] [ebp-70h] BYREF
-  Vec v44; // [esp+B4h] [ebp-64h] BYREF
-  Vec v45; // [esp+C0h] [ebp-58h] BYREF
-  Vec dst; // [esp+CCh] [ebp-4Ch] BYREF
-  Vec b; // [esp+D8h] [ebp-40h] BYREF
-  Vec cross; // [esp+E4h] [ebp-34h] BYREF
-  Vec pos11; // [esp+F0h] [ebp-28h] BYREF
-  Vec a4; // [esp+FCh] [ebp-1Ch] BYREF
-  Vec a; // [esp+108h] [ebp-10h] BYREF
+  BOOL emHitCheckRet;
+  float y;
+  float z;
+  float x;
+  float v8;
+  float v9;
+  float v10;
+  float v11;
+  float v12;
+  float v13;
+  float v14;
+  float v15;
+  float v16;
+  float v17;
+  float v18;
+  float v19;
+  char *PartsPtr;
+  float v21;
+  float v22;
+  float v23;
+  double radius;
+  double v25;
+  float v26;
+  float v27;
+  uint32_t hitCheckRet;
+  float v30;
+  float v31;
+  int v32;
+  int objHitCheckRet;
+  float pSVECDistanceRet;
+  float pSVECDistanceRet2;
+  bool flag;
+  Vec norm;
+  cAtariInfo src;
+  Vec vec2;
+  Vec vec3;
+  Vec ret_norm;
+  Vec vec4;
+  Vec vec5;
+  Vec vec6;
+  Vec vec7;
+  Vec dst;
+  Vec b;
+  Vec cross;
+  Vec pos11;
+  Vec p12;
+  Vec a;
 
   a = p0;
-  a4 = p1;
-  v36 = 0;
-  v4 = EmHitCheck(&b, &ret_norm, &a, &a4, 1u);
-  v33 = ObjHitCheck(&a1, &a2, &a, &a4, 1u);
-  v29 = cSatMgr::hitCheck(&SatMgr, &a, &a4, &v44, &v40, SAT_TYPE_SEE, 0x1C2810u);
-  if ( v4 | v33 | v29 )
+  p12 = p1;
+  flag = 0;
+  emHitCheckRet = EmHitCheck(&b, &ret_norm, &a, &p12, 1u);
+  objHitCheckRet = ObjHitCheck(&vec4, &vec2, &a, &p12, 1u);
+  hitCheckRet = cSatMgr::hitCheck(&SatMgr, &a, &p12, &vec6, &vec3, SAT_TYPE_SEE, 0x1C2810u);
+  if ( emHitCheckRet | objHitCheckRet | hitCheckRet )
   {
     v32 = 1;
     v31 = 0.0;
-    if ( v4 )
+    if ( emHitCheckRet )
     {
       v31 = PSVECDistance(&a, &b);
       y = b.y;
@@ -537,59 +549,59 @@ bool __cdecl cameraHitCheck(Vec *pCross, Vec *pNorm, Vec p0, Vec p1)
       pNorm->z = v9;
       v32 = 0;
     }
-    if ( v33 )
+    if ( objHitCheckRet )
     {
-      v34 = PSVECDistance(&a, &a1);
-      if ( v32 || v31 > (double)v34 )
+      pSVECDistanceRet = PSVECDistance(&a, &vec4);
+      if ( v32 || v31 > (double)pSVECDistanceRet )
       {
-        v31 = v34;
-        v10 = a1.y;
-        v11 = a1.z;
-        pCross->x = a1.x;
-        v12 = a2.x;
+        v31 = pSVECDistanceRet;
+        v10 = vec4.y;
+        v11 = vec4.z;
+        pCross->x = vec4.x;
+        v12 = vec2.x;
         pCross->y = v10;
-        v13 = a2.y;
+        v13 = vec2.y;
         pCross->z = v11;
-        v14 = a2.z;
+        v14 = vec2.z;
         pNorm->x = v12;
         pNorm->y = v13;
         pNorm->z = v14;
         v32 = 0;
       }
     }
-    if ( v29 )
+    if ( hitCheckRet )
     {
-      v35 = PSVECDistance(&a, &v44);
-      if ( v32 || v31 > (double)v35 )
+      pSVECDistanceRet2 = PSVECDistance(&a, &vec6);
+      if ( v32 || v31 > (double)pSVECDistanceRet2 )
       {
-        v15 = v44.y;
-        v16 = v44.z;
-        pCross->x = v44.x;
-        v17 = v40.x;
+        v15 = vec6.y;
+        v16 = vec6.z;
+        pCross->x = vec6.x;
+        v17 = vec3.x;
         pCross->y = v15;
-        v18 = v40.y;
+        v18 = vec3.y;
         pCross->z = v16;
-        v19 = v40.z;
+        v19 = vec3.z;
         pNorm->x = v17;
         pNorm->y = v18;
         pNorm->z = v19;
       }
     }
-    v36 = 1;
+    flag = 1;
   }
-  if ( !pSUB || pSUB->id_100 != 3 )
-    return v36;
+  if ( !pSUB || pSUB->id_100 != EM_ASHLEY )
+    return flag;
   cAtariInfo::cAtariInfo(&src);
   PartsPtr = (char *)pSUB;
   qmemcpy(&src, &pSUB->atari_2B4, sizeof(src));
   if ( src.m_parts_no_18 )
     PartsPtr = (char *)cModel::getPartsPtr(pSUB, src.m_parts_no_18 - 1);
   if ( !PartsPtr )
-    return v36;
+    return flag;
   src.m_offset_0.y = src.m_offset_0.y - 1000.0;
   src.m_height_14 = src.m_height_14 + 1000.0;
   PSMTXMultVec((const float (*)[4])(PartsPtr + 0xC), &src.m_offset_0, &dst);
-  if ( v36 )
+  if ( flag )
   {
     v21 = pCross->x;
     v22 = pCross->y;
@@ -597,31 +609,31 @@ bool __cdecl cameraHitCheck(Vec *pCross, Vec *pNorm, Vec p0, Vec p1)
   }
   else
   {
-    v21 = a4.x;
-    v22 = a4.y;
-    v23 = a4.z;
+    v21 = p12.x;
+    v22 = p12.y;
+    v23 = p12.z;
   }
   pos11.y = v22;
   pos11.z = v23;
   pos11.x = v21;
   if ( v22 < (double)dst.y )
-    return v36;
+    return flag;
   if ( v22 > dst.y + src.m_height_14 )
-    return v36;
-  v45.x = dst.x;
-  v43.x = v21;
-  v45.y = 0.0;
-  v43.y = 0.0;
-  v45.z = dst.z;
-  v43.z = v23;
+    return flag;
+  vec7.x = dst.x;
+  vec5.x = v21;
+  vec7.y = 0.0;
+  vec5.y = 0.0;
+  vec7.z = dst.z;
+  vec5.z = v23;
   v30 = src.m_radius_C * R_GAIN_1110;
-  if ( (double)v30 < PSVECDistance(&v43, &v45) )
-    return v36;
-  m_radius_C = src.m_radius_C;
-  v25 = (pG->Flags_STATUS_2_5024[0] & STA_RIFLE_READY) != 0 ? m_radius_C * M_GAIN_1445 : m_radius_C * GAIN_1111;
+  if ( (double)v30 < PSVECDistance(&vec5, &vec7) )
+    return flag;
+  radius = src.m_radius_C;
+  v25 = (pG->Flags_STATUS_2_5024[0] & STA_RIFLE_READY) != 0 ? radius * M_GAIN_1445 : radius * GAIN_1111;
   src.m_radius_C = v25;
   if ( !ObaLineHitChk(pSUB, &src, &a, &pos11, &cross, &norm) )
-    return v36;
+    return flag;
   if ( !STA_CK(STA_RIFLE_READY_IDX) )
     cross.y = cross.y + HEAD_OFS_Y_1446;
   v26 = cross.y;
@@ -631,10 +643,6 @@ bool __cdecl cameraHitCheck(Vec *pCross, Vec *pNorm, Vec p0, Vec p1)
   pCross->z = v27;
   return 1;
 }
-// 815B98: using guessed type float HEAD_OFS_Y_1446;
-// 815B9C: using guessed type float GAIN_1111;
-// 815BA0: using guessed type float M_GAIN_1445;
-// 815BA4: using guessed type float R_GAIN_1110;
 
 //======================================================================
 // CameraSetCutData
@@ -642,7 +650,7 @@ bool __cdecl cameraHitCheck(Vec *pCross, Vec *pNorm, Vec p0, Vec p1)
 // 1.1.0 FO: 0x002F1730 | RVA: 0x002F2330 | VA: 0x006F2330 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl CameraSetCutData(CAMERA *pCam, CAMERA_DATA *pData)
+void CameraSetCutData(CAMERA *pCam, CAMERA_DATA *pData)
 {
   pCam->CamPoint_A4.Campos_0 = *pData->pCampos_24;
   pCam->CamPoint_A4.Target_C = *pData->pTarget_28;
@@ -656,30 +664,31 @@ void __cdecl CameraSetCutData(CAMERA *pCam, CAMERA_DATA *pData)
 // FO: 0x002F0E50 | RVA: 0x002F1A50 | VA: 0x006F1A50 | address: VERIFIED
 // 1.1.0 FO: 0x002F17B0 | RVA: 0x002F23B0 | VA: 0x006F23B0 | code: same
 // called by: R11cInit, R11eMain, R135Init, R50aMain, R51dInit, r11c_EventBesiegedStart, r11f_EventS10, r11f_EventS11
+// call: __thiscall
 //======================================================================
-void __thiscall CameraControl::AreaOnOff(CameraControl *this, int8_t No, int8_t Suffix, int8_t OnOff)
+void CameraControl::AreaOnOff(CameraControl *this, int8_t No, int8_t Suffix, int8_t OnOff)
 {
-  uint8_t *pCamData_5C; // edx
-  char v5; // cl
-  uint8_t *v6; // eax
-  int v7; // esi
+  uint8_t *pCamData;
+  char v5;
+  uint8_t *v6;
+  int v7;
 
-  pCamData_5C = this->pCamData_5C;
+  pCamData = this->pCamData_5C;
   v5 = 0;
-  v6 = pCamData_5C + 0x10;
-  if ( pCamData_5C[5] )
+  v6 = pCamData + 0x10;
+  if ( pCamData[5] )
   {
     while ( 1 )
     {
-      v7 = *((_DWORD *)v6 + 2);
-      if ( No == *(_BYTE *)(v7 + 1) && Suffix == *(_BYTE *)(v7 + 2) )
+      v7 = *((uint32_t *)v6 + 2);
+      if ( No == *(uint8_t *)(v7 + 1) && Suffix == *(uint8_t *)(v7 + 2) )
         break;
       ++v5;
       v6 += 0x10;
-      if ( v5 >= (int)pCamData_5C[5] )
+      if ( v5 >= (int)pCamData[5] )
         return;
     }
-    **((_BYTE **)v6 + 2) = OnOff;
+    **((uint8_t **)v6 + 2) = OnOff;
   }
 }
 
@@ -688,27 +697,28 @@ void __thiscall CameraControl::AreaOnOff(CameraControl *this, int8_t No, int8_t 
 // FO: 0x002F0EC0 | RVA: 0x002F1AC0 | VA: 0x006F1AC0 | address: VERIFIED
 // 1.1.0 FO: 0x002F1820 | RVA: 0x002F2420 | VA: 0x006F2420 | code: same
 // called by: r11f_EventS10, r11f_EventS11
+// call: __thiscall
 //======================================================================
-void __thiscall CameraControl::SetAreaAttr(CameraControl *this, int8_t No, int8_t Suffix, uint8_t attr)
+void CameraControl::SetAreaAttr(CameraControl *this, int8_t No, int8_t Suffix, uint8_t attr)
 {
-  uint8_t *pCamData_5C; // edx
-  char v5; // cl
-  uint8_t *v6; // eax
-  _BYTE *v7; // esi
+  uint8_t *pCamData;
+  char v5;
+  uint8_t *v6;
+  uint8_t *v7;
 
-  pCamData_5C = this->pCamData_5C;
+  pCamData = this->pCamData_5C;
   v5 = 0;
-  v6 = pCamData_5C + 0x10;
-  if ( pCamData_5C[5] )
+  v6 = pCamData + 0x10;
+  if ( pCamData[5] )
   {
     while ( 1 )
     {
-      v7 = (_BYTE *)*((_DWORD *)v6 + 2);
+      v7 = (uint8_t *)*((uint32_t *)v6 + 2);
       if ( No == v7[1] && Suffix == v7[2] )
         break;
       ++v5;
       v6 += 0x10;
-      if ( v5 >= (int)pCamData_5C[5] )
+      if ( v5 >= (int)pCamData[5] )
         return;
     }
     v7[3] |= attr;
@@ -720,27 +730,28 @@ void __thiscall CameraControl::SetAreaAttr(CameraControl *this, int8_t No, int8_
 // FO: 0x002F0F30 | RVA: 0x002F1B30 | VA: 0x006F1B30 | address: VERIFIED
 // 1.1.0 FO: 0x002F1890 | RVA: 0x002F2490 | VA: 0x006F2490 | code: same
 // called by: r11f_EventS10, r11f_EventS11
+// call: __thiscall
 //======================================================================
-void __thiscall CameraControl::UnsetAreaAttr(CameraControl *this, int8_t No, int8_t Suffix, uint8_t attr)
+void CameraControl::UnsetAreaAttr(CameraControl *this, int8_t No, int8_t Suffix, uint8_t attr)
 {
-  uint8_t *pCamData_5C; // edx
-  char v5; // cl
-  uint8_t *v6; // eax
-  _BYTE *v7; // esi
+  uint8_t *pCamData;
+  char v5;
+  uint8_t *v6;
+  uint8_t *v7;
 
-  pCamData_5C = this->pCamData_5C;
+  pCamData = this->pCamData_5C;
   v5 = 0;
-  v6 = pCamData_5C + 0x10;
-  if ( pCamData_5C[5] )
+  v6 = pCamData + 0x10;
+  if ( pCamData[5] )
   {
     while ( 1 )
     {
-      v7 = (_BYTE *)*((_DWORD *)v6 + 2);
+      v7 = (uint8_t *)*((uint32_t *)v6 + 2);
       if ( No == v7[1] && Suffix == v7[2] )
         break;
       ++v5;
       v6 += 0x10;
-      if ( v5 >= (int)pCamData_5C[5] )
+      if ( v5 >= (int)pCamData[5] )
         return;
     }
     v7[3] &= ~attr;
@@ -752,8 +763,9 @@ void __thiscall CameraControl::UnsetAreaAttr(CameraControl *this, int8_t No, int
 // FO: 0x002F0FA0 | RVA: 0x002F1BA0 | VA: 0x006F1BA0 | address: VERIFIED
 // 1.1.0 FO: 0x002F1900 | RVA: 0x002F2500 | VA: 0x006F2500 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall CameraControl::SetBattleDelay(CameraControl *this, int delay_cnt)
+void CameraControl::SetBattleDelay(CameraControl *this, int delay_cnt)
 {
   this->Battle_delay_71C = delay_cnt;
 }
@@ -763,8 +775,10 @@ void __thiscall CameraControl::SetBattleDelay(CameraControl *this, int delay_cnt
 // FO: 0x002F0FC0 | RVA: 0x002F1BC0 | VA: 0x006F1BC0 | address: VERIFIED
 // 1.1.0 FO: 0x002F1920 | RVA: 0x002F2520 | VA: 0x006F2520 | code: same
 // called by: nobody found
+// does: Keeps the battle camera on, or releases it.
+// call: __thiscall
 //======================================================================
-void __thiscall CameraControl::ForceBattleCamera(CameraControl *this, int sw)
+void CameraControl::ForceBattleCamera(CameraControl *this, int sw)
 {
   if ( sw )
     this->m_system_flag_2C |= 4u;
@@ -777,8 +791,9 @@ void __thiscall CameraControl::ForceBattleCamera(CameraControl *this, int sw)
 // FO: 0x002F0FE0 | RVA: 0x002F1BE0 | VA: 0x006F1BE0 | address: VERIFIED
 // 1.1.0 FO: 0x002F1940 | RVA: 0x002F2540 | VA: 0x006F2540 | code: same
 // called by: nobody found
+// call: bool __usercall noxref_2F2540@<al>(uint8_t *a1@<eax>, uint8_t a2@<cl>, uint8_t a3)
 //======================================================================
-bool __usercall noxref_2F2540@<al>(_BYTE *a1@<eax>, unsigned __int8 a2@<cl>, unsigned __int8 a3)
+bool noxref_2F2540(uint8_t *a1, uint8_t a2, uint8_t a3)
 {
   return (*a1 & 1) != 0 && (a2 & a1[3]) != 0 && (a3 & a1[8]) != 0;
 }
@@ -789,23 +804,23 @@ bool __usercall noxref_2F2540@<al>(_BYTE *a1@<eax>, unsigned __int8 a2@<cl>, uns
 // 1.1.0 FO: 0x002F1970 | RVA: 0x002F2570 | VA: 0x006F2570 | code: same
 // called by: areaHit
 //======================================================================
-bool __cdecl area_hit_p3(Vec *pPos, AREA_DATA *pArea)
+bool area_hit_p3(Vec *pPos, AREA_DATA *pArea)
 {
-  int nVer_28; // ecx
-  Vec *pVer_2C; // edi
-  float *p_x; // eax
-  float *v6; // eax
-  float *v7; // eax
-  float v8; // [esp+8h] [ebp-68h]
-  int v9; // [esp+8h] [ebp-68h]
-  Vec v10; // [esp+Ch] [ebp-64h] BYREF
-  Vec axb; // [esp+18h] [ebp-58h] BYREF
-  Vec a_b; // [esp+24h] [ebp-4Ch] BYREF
-  Vec a; // [esp+30h] [ebp-40h] BYREF
-  Vec b; // [esp+3Ch] [ebp-34h] BYREF
-  Vec v15; // [esp+48h] [ebp-28h] BYREF
-  Vec v16; // [esp+54h] [ebp-1Ch] BYREF
-  Vec v17; // [esp+60h] [ebp-10h] BYREF
+  int nVer;
+  Vec *pVer;
+  float *p_x;
+  float *v6;
+  float *v7;
+  float v8;
+  int v9;
+  Vec vec2;
+  Vec axb;
+  Vec a_b;
+  Vec a;
+  Vec b;
+  Vec vec3;
+  Vec vec4;
+  Vec vec5;
 
   v8 = pPos->y + 100.0;
   if ( pArea->Y_24 > (double)v8 || pArea->Height_20 + pArea->Y_24 <= v8 )
@@ -813,26 +828,26 @@ bool __cdecl area_hit_p3(Vec *pPos, AREA_DATA *pArea)
   v9 = 1;
   while ( 1 )
   {
-    nVer_28 = pArea->nVer_28;
-    pVer_2C = pArea->pVer_2C;
-    p_x = &pVer_2C[v9 % nVer_28].x;
-    v17.x = *p_x;
-    v17.y = p_x[1];
-    v17.z = p_x[2];
-    v6 = &pVer_2C[(nVer_28 + v9 % nVer_28 - 1) % nVer_28].x;
-    v15.x = *v6;
-    v15.y = v6[1];
-    v15.z = v6[2];
-    v7 = &pVer_2C[(v9 % nVer_28 + 1) % nVer_28].x;
-    v16.x = *v7;
-    v16.y = v7[1];
-    v16.z = v7[2];
-    PSVECSubtract(pPos, &v17, &b);
-    PSVECSubtract(&v15, &v17, &a);
-    PSVECSubtract(&v16, &v17, &a_b);
+    nVer = pArea->nVer_28;
+    pVer = pArea->pVer_2C;
+    p_x = &pVer[v9 % nVer].x;
+    vec5.x = *p_x;
+    vec5.y = p_x[1];
+    vec5.z = p_x[2];
+    v6 = &pVer[(nVer + v9 % nVer - 1) % nVer].x;
+    vec3.x = *v6;
+    vec3.y = v6[1];
+    vec3.z = v6[2];
+    v7 = &pVer[(v9 % nVer + 1) % nVer].x;
+    vec4.x = *v7;
+    vec4.y = v7[1];
+    vec4.z = v7[2];
+    PSVECSubtract(pPos, &vec5, &b);
+    PSVECSubtract(&vec3, &vec5, &a);
+    PSVECSubtract(&vec4, &vec5, &a_b);
     PSVECCrossProduct(&a, &b, &axb);
-    PSVECCrossProduct(&a_b, &b, &v10);
-    if ( axb.y > 0.0 || v10.y < 0.0 )
+    PSVECCrossProduct(&a_b, &b, &vec2);
+    if ( axb.y > 0.0 || vec2.y < 0.0 )
       break;
     v9 += 2;
     if ( v9 >= 5 )
@@ -846,73 +861,74 @@ bool __cdecl area_hit_p3(Vec *pPos, AREA_DATA *pArea)
 // FO: 0x002F11E0 | RVA: 0x002F1DE0 | VA: 0x006F1DE0 | address: VERIFIED
 // 1.1.0 FO: 0x002F1B40 | RVA: 0x002F2740 | VA: 0x006F2740 | code: same
 // called by: areaHit
+// call: bool __usercall area_hit_pN@<al>(Vec *pPos, AREA_DATA *pArea@<ecx>)
 //======================================================================
-bool __usercall area_hit_pN@<al>(Vec *pPos, AREA_DATA *pArea@<ecx>)
+bool area_hit_pN(Vec *pPos, AREA_DATA *pArea)
 {
-  int nVer_28; // ebx
-  int v4; // eax
-  double v5; // st7
-  Vec *pVer_2C; // edi
-  double v7; // st5
-  float *i; // ecx
-  int v9; // esi
-  float *p_x; // edx
-  double v11; // st4
-  double v12; // st3
-  double v13; // st4
-  double v14; // st3
-  double v15; // st5
-  double v16; // st3
-  double v17; // st2
-  double v18; // st5
-  double v19; // rtt
-  double v20; // st4
-  double v21; // st5
-  double v22; // st4
-  double v23; // st4
-  double v24; // rt0
-  int v25; // edi
-  double v26; // st3
-  bool v27; // c0
-  double v28; // st4
-  int v29; // edx
-  double v30; // st4
-  double v31; // st4
-  double v32; // st4
-  Vec *v33; // [esp+0h] [ebp-20h]
-  float v34; // [esp+4h] [ebp-1Ch]
-  float v35; // [esp+4h] [ebp-1Ch]
-  float v36; // [esp+4h] [ebp-1Ch]
-  float v37; // [esp+4h] [ebp-1Ch]
-  float v38; // [esp+4h] [ebp-1Ch]
-  float v39; // [esp+4h] [ebp-1Ch]
-  int v40; // [esp+8h] [ebp-18h]
-  float v41; // [esp+Ch] [ebp-14h]
-  float v42; // [esp+Ch] [ebp-14h]
-  float v43; // [esp+10h] [ebp-10h]
-  float v44; // [esp+14h] [ebp-Ch]
-  float v45; // [esp+18h] [ebp-8h]
-  float v46; // [esp+1Ch] [ebp-4h]
+  int nVer;
+  int v4;
+  double v5;
+  Vec *pVer;
+  double v7;
+  float *i;
+  int v9;
+  float *p_x;
+  double v11;
+  double v12;
+  double v13;
+  double v14;
+  double v15;
+  double v16;
+  double v17;
+  double v18;
+  double v19;
+  double v20;
+  double v21;
+  double v22;
+  double v23;
+  double v24;
+  int v25;
+  double v26;
+  bool flag;
+  double v28;
+  int v29;
+  double v30;
+  double v31;
+  double v32;
+  Vec *vec2;
+  float v34;
+  float v35;
+  float v36;
+  float v37;
+  float v38;
+  float v39;
+  int v40;
+  float v41;
+  float v42;
+  float v43;
+  float v44;
+  float v45;
+  float v46;
 
   v34 = pPos->y + 100.0;
   if ( pArea->Y_24 > (double)v34 || pArea->Height_20 + pArea->Y_24 <= v34 )
     return 0;
-  nVer_28 = pArea->nVer_28;
+  nVer = pArea->nVer_28;
   v4 = 0;
   v40 = 0;
-  if ( nVer_28 > 0 )
+  if ( nVer > 0 )
   {
     v35 = pPos->x - pPos->z;
     v5 = v35;
-    pVer_2C = pArea->pVer_2C;
+    pVer = pArea->pVer_2C;
     v7 = 0.0;
-    v33 = pVer_2C;
-    for ( i = &pVer_2C->z; ; i += 3 )
+    vec2 = pVer;
+    for ( i = &pVer->z; ; i += 3 )
     {
       v9 = v4 + 1;
-      p_x = &pVer_2C[(v4 + 1) % nVer_28].x;
+      p_x = &pVer[(v4 + 1) % nVer].x;
       v36 = p_x[2] - *i;
-      v11 = *p_x - i[0xFFFFFFFE];
+      v11 = *p_x - i[-2];
       v41 = v11;
       if ( 0.0 == v36 )
       {
@@ -929,7 +945,7 @@ bool __usercall area_hit_pN@<al>(Vec *pPos, AREA_DATA *pArea@<ecx>)
         v13 = v36;
         v37 = v12;
         v14 = v37;
-        v38 = i[0xFFFFFFFE] - v37 * *i;
+        v38 = i[-2] - v37 * *i;
         if ( 1.0 == v14 )
           goto LABEL_31;
         v15 = v14;
@@ -947,18 +963,18 @@ bool __usercall area_hit_pN@<al>(Vec *pPos, AREA_DATA *pArea@<ecx>)
       {
         v25 = 1;
         v46 = *p_x;
-        v26 = i[0xFFFFFFFE];
+        v26 = i[-2];
       }
       else
       {
         v25 = 0;
-        v46 = i[0xFFFFFFFE];
+        v46 = i[-2];
         v26 = *p_x;
       }
       v45 = v26;
-      v27 = v22 < v21;
+      flag = v22 < v21;
       v7 = v22;
-      if ( v27 )
+      if ( flag )
       {
         v43 = *i;
         v28 = p_x[2];
@@ -998,9 +1014,9 @@ LABEL_30:
       }
 LABEL_31:
       ++v4;
-      if ( v9 >= nVer_28 )
+      if ( v9 >= nVer )
         return v40 % 2 != 0;
-      pVer_2C = v33;
+      pVer = vec2;
     }
   }
   return v40 % 2 != 0;
@@ -1011,24 +1027,25 @@ LABEL_31:
 // FO: 0x002F1450 | RVA: 0x002F2050 | VA: 0x006F2050 | address: VERIFIED
 // 1.1.0 FO: 0x002F1DB0 | RVA: 0x002F29B0 | VA: 0x006F29B0 | code: same
 // called by: CameraControl::Move
+// call: __thiscall
 //======================================================================
-void __thiscall CameraControl::CalcAim(CameraControl *this, CAMERA_DATA *pCdat)
+void CameraControl::CalcAim(CameraControl *this, CAMERA_DATA *pCdat)
 {
-  Vec *p_Aim_720; // [esp-4h] [ebp-4h]
+  Vec *p_Aim;
 
   switch ( this->r0_34 )
   {
-    case 0u:
-    case 1u:
-    case 5u:
-    case 9u:
+    case 0:
+    case 1:
+    case 5:
+    case 9:
       return;
     default:
-      p_Aim_720 = &this->Aim_720;
+      p_Aim = &this->Aim_720;
       if ( (pCdat->Attr_3 & 1) != 0 )
-        PSVECAdd(&pPL->pos_94, &pCdat->offset_4, p_Aim_720);
+        PSVECAdd(&pPL->pos_94, &pCdat->offset_4, p_Aim);
       else
-        PSVECAdd(&pPL->pos_94, &offset0_1168, p_Aim_720);
+        PSVECAdd(&pPL->pos_94, &offset0_1168, p_Aim);
       break;
   }
 }
@@ -1038,8 +1055,9 @@ void __thiscall CameraControl::CalcAim(CameraControl *this, CAMERA_DATA *pCdat)
 // FO: 0x002F14F0 | RVA: 0x002F20F0 | VA: 0x006F20F0 | address: VERIFIED
 // 1.1.0 FO: 0x002F1E50 | RVA: 0x002F2A50 | VA: 0x006F2A50 | code: same
 // called by: PlSetLockPitch, knife_r3_ready00, pl0a_wep07_r3_ready00, wep07_r3_ready00, wep11_r3_ready00, wep13_r3_ready00, wep14_r3_ready00, wep17_r3_ready00 (+4 more)
+// call: __thiscall
 //======================================================================
-float __thiscall CameraControl::getCameraPitch(CameraControl *this)
+float CameraControl::getCameraPitch(CameraControl *this)
 {
   return 0.0;
 }
@@ -1049,15 +1067,16 @@ float __thiscall CameraControl::getCameraPitch(CameraControl *this)
 // FO: 0x002F1500 | RVA: 0x002F2100 | VA: 0x006F2100 | address: VERIFIED
 // 1.1.0 FO: 0x002F1E60 | RVA: 0x002F2A60 | VA: 0x006F2A60 | code: same
 // called by: CameraControl::checkAttachCamera, CameraControl::switchCamera
+// call: __thiscall
 //======================================================================
-void __thiscall CameraInterpolation::set(CameraInterpolation *this, int inter_frame, CAMERA_POINT *start)
+void CameraInterpolation::set(CameraInterpolation *this, int inter_frame, CAMERA_POINT *start)
 {
-  float v3; // [esp+0h] [ebp-4h]
+  float inter_frame2;
 
-  v3 = (float)inter_frame;
-  this->m_counter_20 = v3;
+  inter_frame2 = (float)inter_frame;
+  this->m_counter_20 = inter_frame2;
   if ( inter_frame > 1 )
-    this->m_counter_20 = v3 + 1.0 - pG->deltaTime_70;
+    this->m_counter_20 = inter_frame2 + 1.0 - pG->deltaTime_70;
   qmemcpy(this, start, 0x20u);
 }
 
@@ -1066,11 +1085,12 @@ void __thiscall CameraInterpolation::set(CameraInterpolation *this, int inter_fr
 // FO: 0x002F1570 | RVA: 0x002F2170 | VA: 0x006F2170 | address: VERIFIED
 // 1.1.0 FO: 0x002F1ED0 | RVA: 0x002F2AD0 | VA: 0x006F2AD0 | code: same
 // called by: CameraControl::Move
+// call: __thiscall
 //======================================================================
-void __thiscall CameraInterpolation::move(CameraInterpolation *this, CAMERA_POINT *aim)
+void CameraInterpolation::move(CameraInterpolation *this, CAMERA_POINT *aim)
 {
-  float scale; // [esp+10h] [ebp-8h]
-  float v4; // [esp+14h] [ebp-4h]
+  float scale;
+  float scale2;
 
   if ( this->m_counter_20 <= 0.0 )
   {
@@ -1079,16 +1099,16 @@ void __thiscall CameraInterpolation::move(CameraInterpolation *this, CAMERA_POIN
   }
   else
   {
-    v4 = 1.0 / this->m_counter_20;
-    scale = 1.0 - v4;
+    scale2 = 1.0 / this->m_counter_20;
+    scale = 1.0 - scale2;
     PSVECScale(&this->m_effect_0.Campos_0, &this->m_effect_0.Campos_0, scale);
     PSVECScale(&this->m_effect_0.Target_C, &this->m_effect_0.Target_C, scale);
     this->m_effect_0.Roll_18 = this->m_effect_0.Roll_18 * scale;
     this->m_effect_0.Fovy_1C = scale * this->m_effect_0.Fovy_1C;
-    PSVECScale(&aim->Campos_0, &aim->Campos_0, v4);
-    PSVECScale(&aim->Target_C, &aim->Target_C, v4);
-    aim->Roll_18 = aim->Roll_18 * v4;
-    aim->Fovy_1C = v4 * aim->Fovy_1C;
+    PSVECScale(&aim->Campos_0, &aim->Campos_0, scale2);
+    PSVECScale(&aim->Target_C, &aim->Target_C, scale2);
+    aim->Roll_18 = aim->Roll_18 * scale2;
+    aim->Fovy_1C = scale2 * aim->Fovy_1C;
     PSVECAdd(&aim->Campos_0, &this->m_effect_0.Campos_0, &this->m_effect_0.Campos_0);
     PSVECAdd(&aim->Target_C, &this->m_effect_0.Target_C, &this->m_effect_0.Target_C);
     this->m_effect_0.Roll_18 = aim->Roll_18 + this->m_effect_0.Roll_18;
@@ -1132,17 +1152,15 @@ char __usercall cameraCollisionAdjust_maybe_2F22B0@<al>(const float (*a1)[4]@<ed
   PSMTXMultVec(a1, &src, a2);
   return 1;
 }
-// 815BB8: using guessed type float flt_815BB8;
-// 815BBC: using guessed type float flt_815BBC;
-// 815BC0: using guessed type float flt_815BC0[8];
 
 //======================================================================
 // CameraSmooth::init
 // FO: 0x002F17F0 | RVA: 0x002F23F0 | VA: 0x006F23F0 | address: VERIFIED
 // 1.1.0 FO: 0x002F2150 | RVA: 0x002F2D50 | VA: 0x006F2D50 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall CameraSmooth::init(CameraSmooth *this, CAMERA_POINT *aim)
+void CameraSmooth::init(CameraSmooth *this, CAMERA_POINT *aim)
 {
   qmemcpy(&this->m_effect_100, aim, sizeof(this->m_effect_100));
   qmemcpy(&this->m_effect_bak_mb_130, &this->m_effect_100, sizeof(this->m_effect_bak_mb_130));
@@ -1154,23 +1172,24 @@ void __thiscall CameraSmooth::init(CameraSmooth *this, CAMERA_POINT *aim)
 // FO: 0x002F1840 | RVA: 0x002F2440 | VA: 0x006F2440 | address: VERIFIED
 // 1.1.0 FO: 0x002F21A0 | RVA: 0x002F2DA0 | VA: 0x006F2DA0 | code: same
 // called by: CameraControl::Move
+// call: __thiscall
 //======================================================================
-void __thiscall CameraSmooth::move(CameraSmooth *this, CAMERA_POINT *aim)
+void CameraSmooth::move(CameraSmooth *this, CAMERA_POINT *aim)
 {
-  uint32_t m_flag_F8; // eax
-  double v4; // [esp+10h] [ebp-54h]
-  float v5; // [esp+18h] [ebp-4Ch]
-  float scale; // [esp+1Ch] [ebp-48h]
-  float v7; // [esp+1Ch] [ebp-48h]
-  float src; // [esp+20h] [ebp-44h]
-  float srca; // [esp+20h] [ebp-44h]
-  Vec b; // [esp+24h] [ebp-40h] BYREF
-  float dst[3][4]; // [esp+30h] [ebp-34h] BYREF
+  uint32_t flag;
+  double v4;
+  float scale2;
+  float scale;
+  float scale3;
+  float src;
+  float srca;
+  Vec b;
+  float dst[3][4];
 
-  m_flag_F8 = this->m_flag_F8;
-  if ( (m_flag_F8 & 1) != 0 )
+  flag = this->m_flag_F8;
+  if ( (flag & 1) != 0 )
   {
-    this->m_flag_F8 = m_flag_F8 & 0xFFFFFFFE;
+    this->m_flag_F8 = flag & 0xFFFFFFFE;
     qmemcpy(&this->m_effect_100, aim, sizeof(this->m_effect_100));
     this->CameraSmooth_field_12C = 0;
     qmemcpy(&this->m_effect_bak_mb_130, &this->m_effect_100, sizeof(this->m_effect_bak_mb_130));
@@ -1182,19 +1201,19 @@ void __thiscall CameraSmooth::move(CameraSmooth *this, CAMERA_POINT *aim)
     PSVECAdd(&this->m_effect_100.Campos_0, &pG->Pl_adjust_4F74, &this->m_effect_100.Campos_0);
     PSVECAdd(&this->m_effect_100.Target_C, &pG->Pl_adjust_4F74, &this->m_effect_100.Target_C);
     scale = pow(this->m_ratio_FC, pG->deltaTime_70);
-    v5 = scale;
+    scale2 = scale;
     PSVECScale(&this->m_effect_100.Campos_0, &this->m_effect_100.Campos_0, scale);
     v4 = 1.0 - scale;
-    v7 = v4;
-    PSVECScale(&aim->Campos_0, &b, v7);
+    scale3 = v4;
+    PSVECScale(&aim->Campos_0, &b, scale3);
     PSVECAdd(&this->m_effect_100.Campos_0, &b, &this->m_effect_100.Campos_0);
-    PSVECScale(&this->m_effect_100.Target_C, &this->m_effect_100.Target_C, v5);
-    PSVECScale(&aim->Target_C, &b, v7);
+    PSVECScale(&this->m_effect_100.Target_C, &this->m_effect_100.Target_C, scale2);
+    PSVECScale(&aim->Target_C, &b, scale3);
     PSVECAdd(&this->m_effect_100.Target_C, &b, &this->m_effect_100.Target_C);
-    src = this->m_effect_100.Roll_18 * v5;
+    src = this->m_effect_100.Roll_18 * scale2;
     this->m_effect_100.Roll_18 = src;
     this->m_effect_100.Roll_18 = src + aim->Roll_18 * v4;
-    srca = v5 * this->m_effect_100.Fovy_1C;
+    srca = scale2 * this->m_effect_100.Fovy_1C;
     this->m_effect_100.Fovy_1C = srca;
     this->m_effect_100.Fovy_1C = v4 * aim->Fovy_1C + srca;
   }
@@ -1213,17 +1232,18 @@ void __thiscall CameraSmooth::move(CameraSmooth *this, CAMERA_POINT *aim)
 // FO: 0x002F1AD0 | RVA: 0x002F26D0 | VA: 0x006F26D0 | address: VERIFIED
 // 1.1.0 FO: 0x002F2430 | RVA: 0x002F3030 | VA: 0x006F3030 | code: same
 // called by: CameraControl::Move
+// call: __thiscall
 //======================================================================
-void __thiscall CameraControl::r0_Fix(CameraControl *this)
+void CameraControl::r0_Fix(CameraControl *this)
 {
-  CAMERA_DATA *pCdat_C; // eax
-  CAMERA pCam; // [esp+Ch] [ebp-FCh] BYREF
+  CAMERA_DATA *pCdat;
+  CAMERA pCam;
 
-  pCdat_C = this->m_pCut_718->pCdat_C;
-  pCam.CamPoint_A4.Campos_0 = *pCdat_C->pCampos_24;
-  pCam.CamPoint_A4.Target_C = *pCdat_C->pTarget_28;
-  pCam.CamPoint_A4.Roll_18 = *pCdat_C->pRoll_2C;
-  pCam.CamPoint_A4.Fovy_1C = *pCdat_C->pFovy_30;
+  pCdat = this->m_pCut_718->pCdat_C;
+  pCam.CamPoint_A4.Campos_0 = *pCdat->pCampos_24;
+  pCam.CamPoint_A4.Target_C = *pCdat->pTarget_28;
+  pCam.CamPoint_A4.Roll_18 = *pCdat->pRoll_2C;
+  pCam.CamPoint_A4.Fovy_1C = *pCdat->pFovy_30;
   CameraSetOrientationRoll(&pCam);
   qmemcpy(&this->m_camera_38, &pCam.CamPoint_A4, sizeof(this->m_camera_38));
   CamSmth.m_flag_F8 |= 1u;
@@ -1235,46 +1255,47 @@ void __thiscall CameraControl::r0_Fix(CameraControl *this)
 // FO: 0x002F1B90 | RVA: 0x002F2790 | VA: 0x006F2790 | address: VERIFIED
 // 1.1.0 FO: 0x002F24F0 | RVA: 0x002F30F0 | VA: 0x006F30F0 | code: same
 // called by: CameraControl::Move
+// call: __thiscall
 //======================================================================
-void __thiscall CameraControl::r0_Pan(CameraControl *this)
+void CameraControl::r0_Pan(CameraControl *this)
 {
-  CAMERA_DATA *pCdat_C; // edx
-  int r1_35; // ecx
-  Vec *pCampos_24; // ecx
-  float y; // esi
-  double v6; // st7
-  float *pFovy_30; // edx
-  float x; // ecx
-  double v9; // st7
-  float v10; // edx
-  float v11; // ecx
-  float v12; // edx
-  double Fovy_1C; // st7
-  float v14; // ecx
-  float z; // edx
-  float v16; // ecx
-  float v17; // edx
-  CAMERA_POINT v18; // [esp+8h] [ebp-20h] BYREF
+  CAMERA_DATA *pCdat;
+  int r1_35;
+  Vec *pCampos;
+  float y;
+  double pRoll;
+  float *pFovy;
+  float x;
+  double v9;
+  float Aim_y;
+  float Campos_y;
+  float Campos_x;
+  double Fovy;
+  float Aim_x;
+  float z;
+  float Aim_z;
+  float Aim_y2;
+  CAMERA_POINT v18;
 
-  pCdat_C = this->m_pCut_718->pCdat_C;
+  pCdat = this->m_pCut_718->pCdat_C;
   r1_35 = this->r1_35;
   if ( !r1_35 )
   {
-    pCampos_24 = pCdat_C->pCampos_24;
-    v18.Campos_0.x = pCampos_24->x;
-    y = pCampos_24->y;
-    v18.Campos_0.z = pCampos_24->z;
-    v6 = *pCdat_C->pRoll_2C;
-    pFovy_30 = pCdat_C->pFovy_30;
+    pCampos = pCdat->pCampos_24;
+    v18.Campos_0.x = pCampos->x;
+    y = pCampos->y;
+    v18.Campos_0.z = pCampos->z;
+    pRoll = *pCdat->pRoll_2C;
+    pFovy = pCdat->pFovy_30;
     x = this->Aim_720.x;
-    v18.Roll_18 = v6;
-    v9 = *pFovy_30;
-    v10 = this->Aim_720.y;
+    v18.Roll_18 = pRoll;
+    v9 = *pFovy;
+    Aim_y = this->Aim_720.y;
     v18.Target_C.x = x;
     v18.Fovy_1C = v9;
     v18.Target_C.z = this->Aim_720.z;
     v18.Campos_0.y = y;
-    v18.Target_C.y = v10;
+    v18.Target_C.y = Aim_y;
     qmemcpy(&this->m_camera_38, &v18, sizeof(this->m_camera_38));
     CamSmth.m_ratio_FC = 0.89999998;
     CamSmth.m_flag_F8 |= 1u;
@@ -1284,21 +1305,21 @@ void __thiscall CameraControl::r0_Pan(CameraControl *this)
   if ( r1_35 == 1 )
   {
 LABEL_5:
-    v11 = this->Camera_60.CamPoint_A4.Campos_0.y;
-    v12 = this->Camera_60.CamPoint_A4.Campos_0.x;
+    Campos_y = this->Camera_60.CamPoint_A4.Campos_0.y;
+    Campos_x = this->Camera_60.CamPoint_A4.Campos_0.x;
     v18.Roll_18 = this->Camera_60.CamPoint_A4.Roll_18;
-    Fovy_1C = this->Camera_60.CamPoint_A4.Fovy_1C;
-    v18.Campos_0.y = v11;
-    v14 = this->Aim_720.x;
-    v18.Fovy_1C = Fovy_1C;
-    v18.Campos_0.x = v12;
+    Fovy = this->Camera_60.CamPoint_A4.Fovy_1C;
+    v18.Campos_0.y = Campos_y;
+    Aim_x = this->Aim_720.x;
+    v18.Fovy_1C = Fovy;
+    v18.Campos_0.x = Campos_x;
     z = this->Camera_60.CamPoint_A4.Campos_0.z;
-    v18.Target_C.x = v14;
-    v16 = this->Aim_720.z;
+    v18.Target_C.x = Aim_x;
+    Aim_z = this->Aim_720.z;
     v18.Campos_0.z = z;
-    v17 = this->Aim_720.y;
-    v18.Target_C.z = v16;
-    v18.Target_C.y = v17;
+    Aim_y2 = this->Aim_720.y;
+    v18.Target_C.z = Aim_z;
+    v18.Target_C.y = Aim_y2;
     qmemcpy(&this->m_camera_38, &v18, sizeof(this->m_camera_38));
   }
 }
@@ -1308,21 +1329,22 @@ LABEL_5:
 // FO: 0x002F1CC0 | RVA: 0x002F28C0 | VA: 0x006F28C0 | address: VERIFIED
 // 1.1.0 FO: 0x002F2620 | RVA: 0x002F3220 | VA: 0x006F3220 | code: same
 // called by: CameraControl::Move
+// call: __thiscall
 //======================================================================
-void __thiscall CameraControl::r0_Free(CameraControl *this)
+void CameraControl::r0_Free(CameraControl *this)
 {
-  double v1; // st7
-  double wpad_rightStick_Y_26D; // st5
-  double x; // st6
-  double v5; // st6
-  uint8_t r2_36; // al
-  CAMERA_POINT a; // [esp+B8h] [ebp-DCh] BYREF
-  Vec pNorm; // [esp+10Ch] [ebp-88h] BYREF
-  Vec pos; // [esp+118h] [ebp-7Ch] BYREF
-  Vec pCross; // [esp+124h] [ebp-70h] BYREF
-  Vec v; // [esp+130h] [ebp-64h] BYREF
-  Vec b; // [esp+13Ch] [ebp-58h] BYREF
-  Mtx m; // [esp+160h] [ebp-34h] BYREF
+  double v1;
+  double wpad_rightStick_Y;
+  double x;
+  double v5;
+  uint8_t r2_36;
+  CAMERA_POINT a;
+  Vec pNorm;
+  Vec pos;
+  Vec pCross;
+  Vec v;
+  Vec b;
+  Mtx m;
 
   v1 = 0.0;
   if ( this->r1_35 )
@@ -1369,14 +1391,14 @@ void __thiscall CameraControl::r0_Free(CameraControl *this)
   if ( WPadMode == 1 )
   {
     ang_1226.y = ang_1226.y - (double)Joy[0].wpad_rightStick_X_26C * 0.001249999972060323;
-    wpad_rightStick_Y_26D = (double)Joy[0].wpad_rightStick_Y_26D;
+    wpad_rightStick_Y = (double)Joy[0].wpad_rightStick_Y_26D;
   }
   else
   {
     ang_1226.y = ang_1226.y - (double)Joy[0].rightStick_X_8 * 0.001249999972060323;
-    wpad_rightStick_Y_26D = (double)Joy[0].rightStick_Y_9;
+    wpad_rightStick_Y = (double)Joy[0].rightStick_Y_9;
   }
-  ang_1226.x = ang_1226.x - 0.001249999972060323 * wpad_rightStick_Y_26D;
+  ang_1226.x = ang_1226.x - 0.001249999972060323 * wpad_rightStick_Y;
   x = ang_1226.x;
   if ( ang_1226.x >= -0.7853981852531433 )
   {
@@ -1474,9 +1496,6 @@ LABEL_42:
     a.Campos_0 = pCross;
   qmemcpy(&this->m_camera_38, &a, sizeof(this->m_camera_38));
 }
-// 870DE8: using guessed type float flt_870DE8;
-// 870DF8: using guessed type float flt_870DF8;
-// E224B0: using guessed type int WPadMode;
 
 //======================================================================
 // CamCtrlShoulderSetSearchFrame
@@ -1484,7 +1503,7 @@ LABEL_42:
 // 1.1.0 FO: 0x002F2E00 | RVA: 0x002F3A00 | VA: 0x006F3A00 | code: same
 // called by: pl_R1_Turn180
 //======================================================================
-void __cdecl CamCtrlShoulderSetSearchFrame(int frame)
+void CamCtrlShoulderSetSearchFrame(int frame)
 {
   CamCtrl.m_QuasiFPS_278.m_search_frame_210 = frame;
   CamCtrl.m_QuasiFPS_278.m_search_cnt_212 = 0;
@@ -1496,7 +1515,7 @@ void __cdecl CamCtrlShoulderSetSearchFrame(int frame)
 // 1.1.0 FO: 0x002F2E20 | RVA: 0x002F3A20 | VA: 0x006F3A20 | code: same
 // called by: knife_r2_ready, pl0a_wep07_r2_ready, pl_R1_Turn180, wep02_r2_ready, wep07_r2_ready, wep09_r2_ready, wep11_r2_ready, wep13_r2_ready (+6 more)
 //======================================================================
-void __cdecl CamCtrlShoulderSetAim(Vec *pos)
+void CamCtrlShoulderSetAim(Vec *pos)
 {
   CamCtrl.m_QuasiFPS_278.m_Aim_1F4 = *pos;
 }
@@ -1506,8 +1525,9 @@ void __cdecl CamCtrlShoulderSetAim(Vec *pos)
 // FO: 0x002F2500 | RVA: 0x002F3100 | VA: 0x006F3100 | address: VERIFIED
 // 1.1.0 FO: 0x002F2E60 | RVA: 0x002F3A60 | VA: 0x006F3A60 | code: same
 // called by: pl_R1_Crouch
+// call: __thiscall
 //======================================================================
-void __thiscall CameraControl::resetCameraAngle(CameraControl *this)
+void CameraControl::resetCameraAngle(CameraControl *this)
 {
   CamCtrl.m_QuasiFPS_278.m_depression_ratio_204 = 0.0;
   CamCtrl.m_QuasiFPS_278.m_direction_ratio_208 = 0.0;
@@ -1518,14 +1538,15 @@ void __thiscall CameraControl::resetCameraAngle(CameraControl *this)
 // FO: 0x002F2520 | RVA: 0x002F3120 | VA: 0x006F3120 | address: VERIFIED
 // 1.1.0 FO: 0x002F2E80 | RVA: 0x002F3A80 | VA: 0x006F3A80 | code: same
 // called by: pl0a_wep07_r3_ready00, wep02_r3_ready00, wep07_r3_ready00, wep09_r3_ready00, wep11_r3_ready00, wep13_r3_ready00, wep14_r3_ready00, wep19_r3_ready00 (+3 more)
+// call: __thiscall
 //======================================================================
-float __thiscall CameraControl::getCameraDirection(CameraControl *this)
+float CameraControl::getCameraDirection(CameraControl *this)
 {
-  float m_direction_ratio_208; // [esp+0h] [ebp-4h]
+  float direction_ratio;
 
-  m_direction_ratio_208 = CamCtrl.m_QuasiFPS_278.m_direction_ratio_208;
+  direction_ratio = CamCtrl.m_QuasiFPS_278.m_direction_ratio_208;
   CamCtrl.m_QuasiFPS_278.m_direction_ratio_208 = 0.0;
-  return m_direction_ratio_208;
+  return direction_ratio;
 }
 
 //======================================================================
@@ -1534,41 +1555,41 @@ float __thiscall CameraControl::getCameraDirection(CameraControl *this)
 // 1.1.0 FO: 0x002F2EB0 | RVA: 0x002F3AB0 | VA: 0x006F3AB0 | code: same
 // called by: CameraControl::r0_RailBehind, CameraControl::r0_RailPan, CameraControl::r0_Track
 //======================================================================
-void __cdecl Parametrize(CAMERA_DATA *pCdat, CAM_B_SPLINE *pB)
+void Parametrize(CAMERA_DATA *pCdat, CAM_B_SPLINE *pB)
 {
-  int nPoint_20; // eax
-  float *v5; // ebx
-  int v6; // eax
-  int v7; // ecx
-  float *v8; // eax
-  int v9; // edx
-  int v10; // edi
-  float t; // [esp+0h] [ebp-58h]
-  float *v12; // [esp+38h] [ebp-20h]
-  float *Src; // [esp+3Ch] [ebp-1Ch]
-  float *v14; // [esp+40h] [ebp-18h]
-  float *v15; // [esp+44h] [ebp-14h]
-  float *v16; // [esp+48h] [ebp-10h]
-  float *v17; // [esp+4Ch] [ebp-Ch]
-  float *v_src; // [esp+50h] [ebp-8h]
-  float *pAddr; // [esp+54h] [ebp-4h]
-  float *pCdata; // [esp+60h] [ebp+8h]
-  CAM_B_SPLINE *pBa; // [esp+64h] [ebp+Ch]
+  int nPoint;
+  float *memAllocRet;
+  int v6;
+  int v7;
+  float *pAddr2;
+  int v9;
+  int v10;
+  float t;
+  float *memAllocRet2;
+  float *Src;
+  float *memAllocRet3;
+  float *memAllocRet4;
+  float *memAllocRet5;
+  float *memAllocRet6;
+  float *v_src;
+  float *pAddr;
+  float *pCdata;
+  CAM_B_SPLINE *pBa;
 
-  nPoint_20 = pCdat->nPoint_20;
-  pB->p_num_C = nPoint_20;
-  if ( nPoint_20 > 1 )
+  nPoint = pCdat->nPoint_20;
+  pB->p_num_C = nPoint;
+  if ( nPoint > 1 )
   {
-    Src = (float *)mem_alloc(4 * nPoint_20 * nPoint_20, 0, 0, 1, 0xDu);
-    v5 = (float *)mem_alloc(4 * pB->p_num_C * pB->p_num_C, 0, 0, 1, 0xDu);
+    Src = (float *)mem_alloc(4 * nPoint * nPoint, 0, 0, 1, 0xDu);
+    memAllocRet = (float *)mem_alloc(4 * pB->p_num_C * pB->p_num_C, 0, 0, 1, 0xDu);
     pCdata = (float *)mem_alloc(4 * pB->p_num_C, 0, 0, 1, 0xDu);
     pAddr = (float *)mem_alloc(4 * pB->p_num_C, 0, 0, 1, 0xDu);
     v_src = (float *)mem_alloc(4 * pB->p_num_C, 0, 0, 1, 0xDu);
-    v17 = (float *)mem_alloc(4 * pB->p_num_C, 0, 0, 1, 0xDu);
-    v16 = (float *)mem_alloc(4 * pB->p_num_C, 0, 0, 1, 0xDu);
-    v15 = (float *)mem_alloc(4 * pB->p_num_C, 0, 0, 1, 0xDu);
-    v14 = (float *)mem_alloc(4 * pB->p_num_C, 0, 0, 1, 0xDu);
-    v12 = (float *)mem_alloc(4 * pB->p_num_C, 0, 0, 1, 0xDu);
+    memAllocRet6 = (float *)mem_alloc(4 * pB->p_num_C, 0, 0, 1, 0xDu);
+    memAllocRet5 = (float *)mem_alloc(4 * pB->p_num_C, 0, 0, 1, 0xDu);
+    memAllocRet4 = (float *)mem_alloc(4 * pB->p_num_C, 0, 0, 1, 0xDu);
+    memAllocRet3 = (float *)mem_alloc(4 * pB->p_num_C, 0, 0, 1, 0xDu);
+    memAllocRet2 = (float *)mem_alloc(4 * pB->p_num_C, 0, 0, 1, 0xDu);
     v6 = pB->p_num_C - 1;
     pB->order_0 = 2;
     if ( v6 < 2 )
@@ -1576,21 +1597,21 @@ void __cdecl Parametrize(CAMERA_DATA *pCdat, CAM_B_SPLINE *pB)
     v7 = 0;
     if ( pB->p_num_C > 0 )
     {
-      v8 = pAddr;
+      pAddr2 = pAddr;
       v9 = 0;
       do
       {
-        *(float *)((char *)v8 + (char *)pCdata - (char *)pAddr) = pCdat->pCampos_24[v7].x;
+        *(float *)((char *)pAddr2 + (char *)pCdata - (char *)pAddr) = pCdat->pCampos_24[v7].x;
         ++v9;
-        *v8 = pCdat->pCampos_24[v7].y;
-        *(float *)((char *)v8 + (char *)v_src - (char *)pAddr) = pCdat->pCampos_24[v7].z;
-        *(float *)((char *)v8 + (char *)v17 - (char *)pAddr) = pCdat->pTarget_28[v7].x;
-        *(float *)((char *)v8 + (char *)v16 - (char *)pAddr) = pCdat->pTarget_28[v7].y;
-        *(float *)((char *)v8 + (char *)v15 - (char *)pAddr) = pCdat->pTarget_28[v7].z;
-        *(float *)((char *)v8 + (char *)v14 - (char *)pAddr) = pCdat->pRoll_2C[v9 - 1];
-        *(float *)((char *)v8 + (char *)v12 - (char *)pAddr) = pCdat->pFovy_30[v9 - 1];
+        *pAddr2 = pCdat->pCampos_24[v7].y;
+        *(float *)((char *)pAddr2 + (char *)v_src - (char *)pAddr) = pCdat->pCampos_24[v7].z;
+        *(float *)((char *)pAddr2 + (char *)memAllocRet6 - (char *)pAddr) = pCdat->pTarget_28[v7].x;
+        *(float *)((char *)pAddr2 + (char *)memAllocRet5 - (char *)pAddr) = pCdat->pTarget_28[v7].y;
+        *(float *)((char *)pAddr2 + (char *)memAllocRet4 - (char *)pAddr) = pCdat->pTarget_28[v7].z;
+        *(float *)((char *)pAddr2 + (char *)memAllocRet3 - (char *)pAddr) = pCdat->pRoll_2C[v9 - 1];
+        *(float *)((char *)pAddr2 + (char *)memAllocRet2 - (char *)pAddr) = pCdat->pFovy_30[v9 - 1];
         ++v7;
-        ++v8;
+        ++pAddr2;
       }
       while ( v9 < pB->p_num_C );
     }
@@ -1601,25 +1622,25 @@ void __cdecl Parametrize(CAMERA_DATA *pCdat, CAM_B_SPLINE *pB)
       de_Boor_Cox(pB->p_num_C, 0, t, pB->order_0, &Src[v10 * pB->p_num_C]);
       ++v10;
     }
-    MtxNNInverse(pB->p_num_C, Src, v5);
-    MtxNNMultVecSR(pB->p_num_C, pB->p_num_C, v5, pCdata, pB->c_alpha_10);
-    MtxNNMultVecSR(pB->p_num_C, pB->p_num_C, v5, pAddr, pB->c_beta_78);
-    MtxNNMultVecSR(pB->p_num_C, pB->p_num_C, v5, v_src, pB->c_gamma_E0);
-    MtxNNMultVecSR(pB->p_num_C, pB->p_num_C, v5, v17, pB->t_alpha_148);
-    MtxNNMultVecSR(pB->p_num_C, pB->p_num_C, v5, v16, pB->t_beta_1B0);
-    MtxNNMultVecSR(pB->p_num_C, pB->p_num_C, v5, v15, pB->t_gamma_218);
-    MtxNNMultVecSR(pB->p_num_C, pB->p_num_C, v5, v14, pB->r_alpha_280);
-    MtxNNMultVecSR(pB->p_num_C, pB->p_num_C, v5, v12, pB->f_alpha_2E8);
+    MtxNNInverse(pB->p_num_C, Src, memAllocRet);
+    MtxNNMultVecSR(pB->p_num_C, pB->p_num_C, memAllocRet, pCdata, pB->c_alpha_10);
+    MtxNNMultVecSR(pB->p_num_C, pB->p_num_C, memAllocRet, pAddr, pB->c_beta_78);
+    MtxNNMultVecSR(pB->p_num_C, pB->p_num_C, memAllocRet, v_src, pB->c_gamma_E0);
+    MtxNNMultVecSR(pB->p_num_C, pB->p_num_C, memAllocRet, memAllocRet6, pB->t_alpha_148);
+    MtxNNMultVecSR(pB->p_num_C, pB->p_num_C, memAllocRet, memAllocRet5, pB->t_beta_1B0);
+    MtxNNMultVecSR(pB->p_num_C, pB->p_num_C, memAllocRet, memAllocRet4, pB->t_gamma_218);
+    MtxNNMultVecSR(pB->p_num_C, pB->p_num_C, memAllocRet, memAllocRet3, pB->r_alpha_280);
+    MtxNNMultVecSR(pB->p_num_C, pB->p_num_C, memAllocRet, memAllocRet2, pB->f_alpha_2E8);
     Mem_free(Src);
-    Mem_free(v5);
+    Mem_free(memAllocRet);
     Mem_free(pCdata);
     Mem_free(pAddr);
     Mem_free(v_src);
-    Mem_free(v17);
-    Mem_free(v16);
-    Mem_free(v15);
-    Mem_free(v14);
-    Mem_free(v12);
+    Mem_free(memAllocRet6);
+    Mem_free(memAllocRet5);
+    Mem_free(memAllocRet4);
+    Mem_free(memAllocRet3);
+    Mem_free(memAllocRet2);
   }
 }
 
@@ -1628,12 +1649,13 @@ void __cdecl Parametrize(CAMERA_DATA *pCdat, CAM_B_SPLINE *pB)
 // FO: 0x002F2960 | RVA: 0x002F3560 | VA: 0x006F3560 | address: VERIFIED
 // 1.1.0 FO: 0x002F32C0 | RVA: 0x002F3EC0 | VA: 0x006F3EC0 | code: same
 // called by: CameraControl::r0_RailBehind, CameraControl::r0_RailPan, CameraControl::r0_Track
+// call: void __usercall BSpline(CAM_B_SPLINE *pB@<edi>, CAMERA *pCam@<esi>)
 //======================================================================
-void __usercall BSpline(CAM_B_SPLINE *pB@<edi>, CAMERA *pCam@<esi>)
+void BSpline(CAM_B_SPLINE *pB, CAMERA *pCam)
 {
-  int v2; // ecx
-  float *B_350; // eax
-  double v4; // st7
+  int v2;
+  float *B_350;
+  double v4;
 
   bzero(pCam, 0xF8u);
   de_Boor_Cox(pB->p_num_C, 0, pB->cand_t_4, pB->order_0, pB->B_350);
@@ -1644,16 +1666,16 @@ void __usercall BSpline(CAM_B_SPLINE *pB@<edi>, CAMERA *pCam@<esi>)
     do
     {
       ++v2;
-      v4 = B_350[0xFFFFFF7E] * *B_350;
+      v4 = B_350[-130] * *B_350;
       ++B_350;
       pCam->CamPoint_A4.Target_C.x = v4 + pCam->CamPoint_A4.Target_C.x;
-      pCam->CamPoint_A4.Target_C.y = B_350[0xFFFFFF97] * B_350[0xFFFFFFFF] + pCam->CamPoint_A4.Target_C.y;
-      pCam->CamPoint_A4.Target_C.z = B_350[0xFFFFFFB1] * B_350[0xFFFFFFFF] + pCam->CamPoint_A4.Target_C.z;
-      pCam->CamPoint_A4.Campos_0.x = B_350[0xFFFFFF2F] * B_350[0xFFFFFFFF] + pCam->CamPoint_A4.Campos_0.x;
-      pCam->CamPoint_A4.Campos_0.y = B_350[0xFFFFFF49] * B_350[0xFFFFFFFF] + pCam->CamPoint_A4.Campos_0.y;
-      pCam->CamPoint_A4.Campos_0.z = B_350[0xFFFFFF63] * B_350[0xFFFFFFFF] + pCam->CamPoint_A4.Campos_0.z;
-      pCam->CamPoint_A4.Roll_18 = B_350[0xFFFFFFCB] * B_350[0xFFFFFFFF] + pCam->CamPoint_A4.Roll_18;
-      pCam->CamPoint_A4.Fovy_1C = B_350[0xFFFFFFE5] * B_350[0xFFFFFFFF] + pCam->CamPoint_A4.Fovy_1C;
+      pCam->CamPoint_A4.Target_C.y = B_350[-105] * B_350[-1] + pCam->CamPoint_A4.Target_C.y;
+      pCam->CamPoint_A4.Target_C.z = B_350[-79] * B_350[-1] + pCam->CamPoint_A4.Target_C.z;
+      pCam->CamPoint_A4.Campos_0.x = B_350[-209] * B_350[-1] + pCam->CamPoint_A4.Campos_0.x;
+      pCam->CamPoint_A4.Campos_0.y = B_350[-183] * B_350[-1] + pCam->CamPoint_A4.Campos_0.y;
+      pCam->CamPoint_A4.Campos_0.z = B_350[-157] * B_350[-1] + pCam->CamPoint_A4.Campos_0.z;
+      pCam->CamPoint_A4.Roll_18 = B_350[-53] * B_350[-1] + pCam->CamPoint_A4.Roll_18;
+      pCam->CamPoint_A4.Fovy_1C = B_350[-27] * B_350[-1] + pCam->CamPoint_A4.Fovy_1C;
     }
     while ( v2 < pB->p_num_C );
   }
@@ -1665,32 +1687,32 @@ void __usercall BSpline(CAM_B_SPLINE *pB@<edi>, CAMERA *pCam@<esi>)
 // 1.1.0 FO: 0x002F33F0 | RVA: 0x002F3FF0 | VA: 0x006F3FF0 | code: same
 // called by: CameraControl::r0_RailBehind, CameraControl::r0_RailPan, CameraControl::r0_Track
 //======================================================================
-void __cdecl searchRail(CAM_B_SPLINE *pB, CAMERA_DATA *pCdat, Vec *pAim)
+void searchRail(CAM_B_SPLINE *pB, CAMERA_DATA *pCdat, Vec *pAim)
 {
-  int v3; // edi
-  int v4; // ebx
-  Vec *pTarget_28; // eax
-  double v6; // st7
-  int v7; // ebx
-  int v8; // edi
-  int v9; // edi
-  int v10; // ebx
-  float v11; // [esp+10h] [ebp-3Ch]
-  int v12; // [esp+18h] [ebp-34h]
-  float v13; // [esp+18h] [ebp-34h]
-  float v14; // [esp+20h] [ebp-2Ch]
-  int i; // [esp+20h] [ebp-2Ch]
-  double v16; // [esp+24h] [ebp-28h]
-  double v17; // [esp+24h] [ebp-28h]
-  float scale; // [esp+28h] [ebp-24h]
-  float v19; // [esp+28h] [ebp-24h]
-  float v20; // [esp+28h] [ebp-24h]
-  float v21; // [esp+28h] [ebp-24h]
-  int v22; // [esp+2Ch] [ebp-20h]
-  float v23; // [esp+2Ch] [ebp-20h]
-  int v24; // [esp+2Ch] [ebp-20h]
-  Vec a; // [esp+30h] [ebp-1Ch] BYREF
-  Vec v; // [esp+3Ch] [ebp-10h] BYREF
+  int v3;
+  int v4;
+  Vec *pTarget;
+  double pSVECMagRet;
+  int v7;
+  int v8;
+  int v9;
+  int v10;
+  float v11;
+  int v12;
+  float v13;
+  float v14;
+  int i;
+  double pSVECDotProductRet;
+  double pSVECDotProductRet2;
+  float scale;
+  float pSVECDistanceRet;
+  float pSVECMagRet2;
+  float pSVECMagRet3;
+  int v22;
+  float v23;
+  int v24;
+  Vec a;
+  Vec v;
 
   v11 = 1.0e10;
   v3 = 0;
@@ -1702,30 +1724,30 @@ void __cdecl searchRail(CAM_B_SPLINE *pB, CAMERA_DATA *pCdat, Vec *pAim)
   do
   {
     PSVECSubtract(&pCdat->pTarget_28[v3 + 1], &pCdat->pTarget_28[v3], &v);
-    pTarget_28 = pCdat->pTarget_28;
+    pTarget = pCdat->pTarget_28;
     v.y = 0.0;
-    PSVECSubtract(pAim, &pTarget_28[v3], &a);
+    PSVECSubtract(pAim, &pTarget[v3], &a);
     a.y = 0.0;
-    v16 = PSVECDotProduct(&v, &a);
-    v14 = v16 / PSVECMag(&v);
+    pSVECDotProductRet = PSVECDotProduct(&v, &a);
+    v14 = pSVECDotProductRet / PSVECMag(&v);
     PSVECSubtract(pAim, &pCdat->pTarget_28[v3 + 1], &a);
     a.y = 0.0;
-    v17 = PSVECDotProduct(&v, &a);
-    *((float *)&v17 + 1) = v17 / PSVECMag(&v);
-    if ( *((float *)&v17 + 1) * v14 < 0.0 )
+    pSVECDotProductRet2 = PSVECDotProduct(&v, &a);
+    *((float *)&pSVECDotProductRet2 + 1) = pSVECDotProductRet2 / PSVECMag(&v);
+    if ( *((float *)&pSVECDotProductRet2 + 1) * v14 < 0.0 )
     {
       v.y = pCdat->pTarget_28[v3 + 1].y - pCdat->pTarget_28[v3].y;
       scale = v14 / PSVECMag(&v);
       PSVECScale(&v, &a, scale);
       PSVECAdd(&a, &pCdat->pTarget_28[v3], &a);
-      v19 = PSVECDistance(pAim, &a);
-      if ( v11 > (double)v19 )
+      pSVECDistanceRet = PSVECDistance(pAim, &a);
+      if ( v11 > (double)pSVECDistanceRet )
       {
-        v11 = v19;
-        v6 = PSVECMag(&v);
+        v11 = pSVECDistanceRet;
+        pSVECMagRet = PSVECMag(&v);
         pB->history_i_8 = v4;
         v12 = 1;
-        pB->cand_t_4 = v14 / v6 + (double)v22;
+        pB->cand_t_4 = v14 / pSVECMagRet + (double)v22;
       }
     }
     ++v4;
@@ -1741,10 +1763,10 @@ void __cdecl searchRail(CAM_B_SPLINE *pB, CAMERA_DATA *pCdat, Vec *pAim)
     for ( i = 0; v8 < pCdat->nPoint_20; ++v7 )
     {
       PSVECSubtract(pAim, &pCdat->pTarget_28[v7], &v);
-      v20 = PSVECMag(&v);
-      if ( v23 > (double)v20 )
+      pSVECMagRet2 = PSVECMag(&v);
+      if ( v23 > (double)pSVECMagRet2 )
       {
-        v23 = v20;
+        v23 = pSVECMagRet2;
         i = v8;
       }
       ++v8;
@@ -1767,10 +1789,10 @@ LABEL_13:
       do
       {
         PSVECSubtract(pAim, &pCdat->pTarget_28[v10], &v);
-        v21 = PSVECMag(&v);
-        if ( v13 > (double)v21 )
+        pSVECMagRet3 = PSVECMag(&v);
+        if ( v13 > (double)pSVECMagRet3 )
         {
-          v13 = v21;
+          v13 = pSVECMagRet3;
           pB->history_i_8 = v9;
           pB->cand_t_4 = (float)v24;
         }
@@ -1788,18 +1810,19 @@ LABEL_13:
 // FO: 0x002F2DE0 | RVA: 0x002F39E0 | VA: 0x006F39E0 | address: VERIFIED
 // 1.1.0 FO: 0x002F3740 | RVA: 0x002F4340 | VA: 0x006F4340 | code: same
 // called by: pl_R1_ObjPush
+// call: __thiscall
 //======================================================================
-void __thiscall CameraControl::startPushObject(CameraControl *this)
+void CameraControl::startPushObject(CameraControl *this)
 {
-  CameraPushObject *m_Free; // ecx
-  CameraPushObject *v3; // eax
+  CameraPushObject *m_Free;
+  CameraPushObject *cameraPushObject;
 
   m_Free = (CameraPushObject *)this->m_Free;
   if ( m_Free )
   {
-    v3 = CameraPushObject::CameraPushObject(m_Free);
+    cameraPushObject = CameraPushObject::CameraPushObject(m_Free);
     this->m_system_flag_2C |= 8u;
-    this->m_pProc_710 = v3;
+    this->m_pProc_710 = cameraPushObject;
   }
   else
   {
@@ -1814,24 +1837,25 @@ void __thiscall CameraControl::startPushObject(CameraControl *this)
 // FO: 0x002F2E30 | RVA: 0x002F3A30 | VA: 0x006F3A30 | address: VERIFIED
 // 1.1.0 FO: 0x002F3790 | RVA: 0x002F4390 | VA: 0x006F4390 | code: same
 // called by: R504_Event_Function_82A0, r100_MesGanado, r123_MesGanado_mb, r31c_KrauserCorpseMes
+// call: __thiscall
 //======================================================================
-void __thiscall CameraControl::StartLookDownEm(CameraControl *this, cEm *pEm)
+void CameraControl::StartLookDownEm(CameraControl *this, cEm *pEm)
 {
-  cParts *PartsPtr; // edi
-  cParts *v4; // eax
-  CameraLookDownEm *v5; // eax
-  Vec ab; // [esp+10h] [ebp-10h] BYREF
+  cParts *PartsPtr;
+  cParts *part;
+  CameraLookDownEm *cameraLookDownEm;
+  Vec ab;
 
   PartsPtr = cModel::getPartsPtr(pPL, 0x20);
-  v4 = cModel::getPartsPtr(pPL, 0x21);
-  PSVECAdd(&PartsPtr->world_70, &v4->world_70, &ab);
+  part = cModel::getPartsPtr(pPL, 0x21);
+  PSVECAdd(&PartsPtr->world_70, &part->world_70, &ab);
   PSVECScale(&ab, &ab, 0.5);
   if ( this == (CameraControl *)0xFFFFFB70 )
-    v5 = 0;
+    cameraLookDownEm = 0;
   else
-    v5 = CameraLookDownEm::CameraLookDownEm((CameraLookDownEm *)this->m_Free, pEm, &ab);
+    cameraLookDownEm = CameraLookDownEm::CameraLookDownEm((CameraLookDownEm *)this->m_Free, pEm, &ab);
   this->m_system_flag_2C |= 8u;
-  this->m_pProc_710 = v5;
+  this->m_pProc_710 = cameraLookDownEm;
   this->r0_34 = 0xD;
   pG->Flags_STATUS_0_501C[0] &= ~STA_SSCRN_ENABLE;
 }
@@ -1841,8 +1865,9 @@ void __thiscall CameraControl::StartLookDownEm(CameraControl *this, cEm *pEm)
 // FO: 0x002F2F10 | RVA: 0x002F3B10 | VA: 0x006F3B10 | address: VERIFIED
 // 1.1.0 FO: 0x002F3870 | RVA: 0x002F4470 | VA: 0x006F4470 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall CameraControl::setScopeRange(CameraControl *this, float x_low, float x_up)
+void CameraControl::setScopeRange(CameraControl *this, float x_low, float x_up)
 {
   CameraScope::setRange((CameraScope *)this->m_pProc_710, x_low, x_up);
 }
@@ -1852,11 +1877,12 @@ void __thiscall CameraControl::setScopeRange(CameraControl *this, float x_low, f
 // FO: 0x002F2F40 | RVA: 0x002F3B40 | VA: 0x006F3B40 | address: VERIFIED
 // 1.1.0 FO: 0x002F38A0 | RVA: 0x002F44A0 | VA: 0x006F44A0 | code: same
 // called by: SubScreenExit, wep09_r2_reload, wep09_r3_fire30, wep09_r3_set00, wep13_r3_fire10, wep13_r3_set00, wep14_r2_reload, wep14_r3_set00 (+1 more)
+// call: __thiscall
 //======================================================================
-void __thiscall CameraControl::startScope(CameraControl *this, Vec *campos, Vec *target)
+void CameraControl::startScope(CameraControl *this, Vec *campos, Vec *target)
 {
-  CameraScope *m_Free; // ecx
-  CameraScope *v5; // eax
+  CameraScope *m_Free;
+  CameraScope *cameraScope;
 
   if ( (pG->Flags_STATUS_0_501C[0] & STA_SCOPE_CAMERA) == 0 )
   {
@@ -1864,10 +1890,10 @@ void __thiscall CameraControl::startScope(CameraControl *this, Vec *campos, Vec 
     pG->Flags_STATUS_0_501C[0] |= STA_LOOK_THROUGH;
     m_Free = (CameraScope *)this->m_Free;
     if ( this == (CameraControl *)0xFFFFFB70 )
-      v5 = 0;
+      cameraScope = 0;
     else
-      v5 = CameraScope::CameraScope(m_Free, campos, target);
-    this->m_pProc_710 = v5;
+      cameraScope = CameraScope::CameraScope(m_Free, campos, target);
+    this->m_pProc_710 = cameraScope;
     this->r0_34 = 0x10;
     pG->Flags_DISP_0_58 |= DPF_PL;
     this->m_system_flag_2C |= 8u;
@@ -1879,16 +1905,17 @@ void __thiscall CameraControl::startScope(CameraControl *this, Vec *campos, Vec 
 // FO: 0x002F2FC0 | RVA: 0x002F3BC0 | VA: 0x006F3BC0 | address: VERIFIED
 // 1.1.0 FO: 0x002F3920 | RVA: 0x002F4520 | VA: 0x006F4520 | code: same
 // called by: cObjMine::setBullet, cObjWep::getMarkerPos, wep09_r2_set, wep09_r3_fire00, wep13_r2_set
+// call: __thiscall
 //======================================================================
-void __thiscall CameraControl::getTrajectory(CameraControl *this, Vec *p_pos0, Vec *p_pos1)
+void CameraControl::getTrajectory(CameraControl *this, Vec *p_pos0, Vec *p_pos1)
 {
-  cCamera *m_pProc_710; // eax
+  cCamera *pProc;
 
   if ( (pG->Flags_STATUS_0_501C[0] & STA_SCOPE_CAMERA) != 0 )
   {
-    m_pProc_710 = this->m_pProc_710;
-    *p_pos0 = m_pProc_710->camData_4.CamPoint_A4.Campos_0;
-    *p_pos1 = m_pProc_710->camData_4.CamPoint_A4.Target_C;
+    pProc = this->m_pProc_710;
+    *p_pos0 = pProc->camData_4.CamPoint_A4.Campos_0;
+    *p_pos1 = pProc->camData_4.CamPoint_A4.Target_C;
   }
 }
 
@@ -1897,15 +1924,16 @@ void __thiscall CameraControl::getTrajectory(CameraControl *this, Vec *p_pos0, V
 // FO: 0x002F3030 | RVA: 0x002F3C30 | VA: 0x006F3C30 | address: VERIFIED
 // 1.1.0 FO: 0x002F3990 | RVA: 0x002F4590 | VA: 0x006F4590 | code: same
 // called by: SubScreenExec, wep09_r3_fire20
+// call: __thiscall
 //======================================================================
-void __thiscall CameraControl::saveScopeParam(CameraControl *this)
+void CameraControl::saveScopeParam(CameraControl *this)
 {
-  CameraScope *m_pProc_710; // ecx
+  CameraScope *pProc;
 
-  m_pProc_710 = (CameraScope *)this->m_pProc_710;
-  if ( m_pProc_710 )
+  pProc = (CameraScope *)this->m_pProc_710;
+  if ( pProc )
   {
-    CameraScope::getParam(m_pProc_710, &this->m_scope_zoom_20, &this->m_scope_ang_x_24);
+    CameraScope::getParam(pProc, &this->m_scope_zoom_20, &this->m_scope_ang_x_24);
     IdScope::save((IdScope *)&this->m_pProc_710[1].camData_4.v_mat_30[2][2], 0);
   }
 }
@@ -1915,8 +1943,9 @@ void __thiscall CameraControl::saveScopeParam(CameraControl *this)
 // FO: 0x002F3070 | RVA: 0x002F3C70 | VA: 0x006F3C70 | address: VERIFIED
 // 1.1.0 FO: 0x002F39D0 | RVA: 0x002F45D0 | VA: 0x006F45D0 | code: same
 // called by: SubScreenExit, wep09_r3_fire30
+// call: __thiscall
 //======================================================================
-void __thiscall CameraControl::loadScopeParam(CameraControl *this)
+void CameraControl::loadScopeParam(CameraControl *this)
 {
   CameraScope::setParam((CameraScope *)this->m_pProc_710, this->m_scope_zoom_20, this->m_scope_ang_x_24);
   IdScope::load((IdScope *)&this->m_pProc_710[1].camData_4.v_mat_30[2][2], 0);
@@ -1927,8 +1956,9 @@ void __thiscall CameraControl::loadScopeParam(CameraControl *this)
 // FO: 0x002F30B0 | RVA: 0x002F3CB0 | VA: 0x006F3CB0 | address: VERIFIED
 // 1.1.0 FO: 0x002F3A10 | RVA: 0x002F4610 | VA: 0x006F4610 | code: same
 // called by: SubScreenExit, r101_Event00, r126_Event00_mb, r127_Event00_mb
+// call: __thiscall
 //======================================================================
-void __thiscall CameraControl::SetBinocularRange(CameraControl *this, float x_low, float x_up, float y_low, float y_up)
+void CameraControl::SetBinocularRange(CameraControl *this, float x_low, float x_up, float y_low, float y_up)
 {
   CameraBinocular::setRange((CameraBinocular *)this->m_pProc_710, x_low, x_up, y_low, y_up);
 }
@@ -1938,25 +1968,26 @@ void __thiscall CameraControl::SetBinocularRange(CameraControl *this, float x_lo
 // FO: 0x002F30F0 | RVA: 0x002F3CF0 | VA: 0x006F3CF0 | address: VERIFIED
 // 1.1.0 FO: 0x002F3A50 | RVA: 0x002F4650 | VA: 0x006F4650 | code: same
 // called by: SubScreenExit, r101_Event00, r126_Event00_mb, r127_Event00_mb
+// call: __thiscall
 //======================================================================
-void __thiscall CameraControl::HoldBinocular(
+void CameraControl::HoldBinocular(
         CameraControl *this,
         uint32_t eff_addr,
         uint32_t uwf_addr,
         Vec *campos,
         Vec *target)
 {
-  CameraBinocular *m_Free; // ecx
-  CameraBinocular *v7; // eax
+  CameraBinocular *m_Free;
+  CameraBinocular *cameraBinocular;
 
   pG->Flags_STATUS_0_501C[0] |= STA_CAM_SHOULDER;
   pG->Flags_STATUS_0_501C[0] |= STA_LOOK_THROUGH;
   m_Free = (CameraBinocular *)this->m_Free;
   if ( m_Free )
-    v7 = CameraBinocular::CameraBinocular(m_Free, campos, target, eff_addr, uwf_addr);
+    cameraBinocular = CameraBinocular::CameraBinocular(m_Free, campos, target, eff_addr, uwf_addr);
   else
-    v7 = 0;
-  this->m_pProc_710 = v7;
+    cameraBinocular = 0;
+  this->m_pProc_710 = cameraBinocular;
   this->r0_34 = 0xC;
   pG->Flags_DISP_0_58 |= DPF_PL;
   this->m_system_flag_2C |= 8u;
@@ -1967,8 +1998,9 @@ void __thiscall CameraControl::HoldBinocular(
 // FO: 0x002F3170 | RVA: 0x002F3D70 | VA: 0x006F3D70 | address: VERIFIED
 // 1.1.0 FO: 0x002F3AD0 | RVA: 0x002F46D0 | VA: 0x006F46D0 | code: same
 // called by: SubScreenExec
+// call: __thiscall
 //======================================================================
-void __thiscall CameraControl::GetBinocularIDAddr(CameraControl *this, uint32_t *eff_addr, uint32_t *uwf_addr)
+void CameraControl::GetBinocularIDAddr(CameraControl *this, uint32_t *eff_addr, uint32_t *uwf_addr)
 {
   *eff_addr = LODWORD(this->m_pProc_710[1].camData_4.ProjMat_64[3][2]);
   *uwf_addr = LODWORD(this->m_pProc_710[1].camData_4.ProjMat_64[3][3]);
@@ -1979,32 +2011,33 @@ void __thiscall CameraControl::GetBinocularIDAddr(CameraControl *this, uint32_t 
 // FO: 0x002F31B0 | RVA: 0x002F3DB0 | VA: 0x006F3DB0 | address: VERIFIED
 // 1.1.0 FO: 0x002F3B10 | RVA: 0x002F4710 | VA: 0x006F4710 | code: same
 // called by: Event::ExePacket_Cam, r226_playerRunDieBridge
+// call: __thiscall
 //======================================================================
-void __thiscall CameraControl::MotionSet(CameraControl *this, uint32_t pData, float start_frame, int hokan_frame)
+void CameraControl::MotionSet(CameraControl *this, uint32_t pData, float start_frame, int hokan_frame)
 {
-  CameraMotion *m_Free; // ecx
-  CameraMotion *v6; // eax
-  CameraInterpolation *p_m_Inter_254; // edi
-  CAMERA_POINT *p_CamPoint_A4; // esi
-  float v9; // [esp+18h] [ebp+Ch]
+  CameraMotion *m_Free;
+  CameraMotion *cameraMotion;
+  CameraInterpolation *p_m_Inter;
+  CAMERA_POINT *p_CamPoint;
+  float hokan_frame2;
 
   this->m_system_flag_2C |= 0x28u;
   pG->Flags_STATUS_2_5024[0] |= STA_CUT_CHANGE;
   m_Free = (CameraMotion *)this->m_Free;
   if ( m_Free )
-    v6 = CameraMotion::CameraMotion(m_Free, (void *)pData, 0, 0, start_frame);
+    cameraMotion = CameraMotion::CameraMotion(m_Free, (void *)pData, 0, 0, start_frame);
   else
-    v6 = 0;
-  this->m_pProc_710 = v6;
-  v6->m_p_base_mat_1D0 = 0;
+    cameraMotion = 0;
+  this->m_pProc_710 = cameraMotion;
+  cameraMotion->m_p_base_mat_1D0 = 0;
   this->r0_34 = 5;
-  v9 = (float)hokan_frame;
-  p_m_Inter_254 = &this->m_Inter_254;
-  p_CamPoint_A4 = &pG->Camera_74.CamPoint_A4;
-  p_m_Inter_254->m_counter_20 = v9;
+  hokan_frame2 = (float)hokan_frame;
+  p_m_Inter = &this->m_Inter_254;
+  p_CamPoint = &pG->Camera_74.CamPoint_A4;
+  p_m_Inter->m_counter_20 = hokan_frame2;
   if ( hokan_frame > 1 )
-    p_m_Inter_254->m_counter_20 = v9 + 1.0 - pG->deltaTime_70;
-  qmemcpy(p_m_Inter_254, p_CamPoint_A4, 0x20u);
+    p_m_Inter->m_counter_20 = hokan_frame2 + 1.0 - pG->deltaTime_70;
+  qmemcpy(p_m_Inter, p_CamPoint, 0x20u);
 }
 
 //======================================================================
@@ -2012,8 +2045,9 @@ void __thiscall CameraControl::MotionSet(CameraControl *this, uint32_t pData, fl
 // FO: 0x002F3280 | RVA: 0x002F3E80 | VA: 0x006F3E80 | address: VERIFIED
 // 1.1.0 FO: 0x002F3BE0 | RVA: 0x002F47E0 | VA: 0x006F47E0 | code: same
 // called by: Event::ExeEndEvt
+// call: __thiscall
 //======================================================================
-bool __thiscall CameraControl::IsMotionSet(CameraControl *this)
+bool CameraControl::IsMotionSet(CameraControl *this)
 {
   return (this->m_system_flag_2C & 0x20) != 0;
 }
@@ -2023,8 +2057,9 @@ bool __thiscall CameraControl::IsMotionSet(CameraControl *this)
 // FO: 0x002F3290 | RVA: 0x002F3E90 | VA: 0x006F3E90 | address: VERIFIED
 // 1.1.0 FO: 0x002F3BF0 | RVA: 0x002F47F0 | VA: 0x006F47F0 | code: same
 // called by: R20bStartCameraMain, R20cExecCageMain, R20fSwitchMain, R213EventBridgeDownMain, R213EventChainBreakMove, R213EventSwitchMain, R226EventPassageSwitchMain, R226EventRoboStartMain (+266 more)
+// call: __thiscall
 //======================================================================
-bool __thiscall CameraControl::IsMotionEnd(CameraControl *this)
+bool CameraControl::IsMotionEnd(CameraControl *this)
 {
   return this->r0_34 != 5 || this->m_pProc_710[1].__vftable == (cCamera_vtbl *)1;
 }
@@ -2034,14 +2069,15 @@ bool __thiscall CameraControl::IsMotionEnd(CameraControl *this)
 // FO: 0x002F32B0 | RVA: 0x002F3EB0 | VA: 0x006F3EB0 | address: VERIFIED
 // 1.1.0 FO: 0x002F3C10 | RVA: 0x002F4810 | VA: 0x006F4810 | code: same
 // called by: Event::ExeEndEvt, Event::ExePacket_Pos
+// call: __thiscall
 //======================================================================
-void __thiscall CameraControl::setMotionBaseMatPtr(CameraControl *this, Mtx *p_mat)
+void CameraControl::setMotionBaseMatPtr(CameraControl *this, Mtx *p_mat)
 {
-  cCamera *m_pProc_710; // eax
+  cCamera *pProc;
 
-  m_pProc_710 = this->m_pProc_710;
-  if ( m_pProc_710 )
-    LODWORD(m_pProc_710[1].camData_4.Look_D0.x) = p_mat;
+  pProc = this->m_pProc_710;
+  if ( pProc )
+    LODWORD(pProc[1].camData_4.Look_D0.x) = p_mat;
 }
 
 //======================================================================
@@ -2049,8 +2085,9 @@ void __thiscall CameraControl::setMotionBaseMatPtr(CameraControl *this, Mtx *p_m
 // FO: 0x002F32D0 | RVA: 0x002F3ED0 | VA: 0x006F3ED0 | address: VERIFIED
 // 1.1.0 FO: 0x002F3C30 | RVA: 0x002F4830 | VA: 0x006F4830 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-MOTION_INFO *__thiscall CameraControl::getMotionInfoPtr(CameraControl *this)
+MOTION_INFO *CameraControl::getMotionInfoPtr(CameraControl *this)
 {
   return (MOTION_INFO *)&this->m_pProc_710[1].camData_4;
 }
@@ -2060,8 +2097,9 @@ MOTION_INFO *__thiscall CameraControl::getMotionInfoPtr(CameraControl *this)
 // FO: 0x002F32E0 | RVA: 0x002F3EE0 | VA: 0x006F3EE0 | address: VERIFIED
 // 1.1.0 FO: 0x002F3C40 | RVA: 0x002F4840 | VA: 0x006F4840 | code: same
 // called by: Event::ExeBeginEvt, MercSysMoveStart, R332BossDown, R332EmSetMain, R332RocketShootMain, R334_bullCrashSequence_425630, R356RocketShootMain, R51cEventS00_mb (+11 more)
+// call: __thiscall
 //======================================================================
-void __thiscall CameraControl::clearAttachCamera(CameraControl *this)
+void CameraControl::clearAttachCamera(CameraControl *this)
 {
   this->m_attach_num_2 = 0;
   this->m_p_attach_model_old_1C = 0;
@@ -2078,27 +2116,28 @@ void __thiscall CameraControl::clearAttachCamera(CameraControl *this)
 // FO: 0x002F3310 | RVA: 0x002F3F10 | VA: 0x006F3F10 | address: VERIFIED
 // 1.1.0 FO: 0x002F3C70 | RVA: 0x002F4870 | VA: 0x006F4870 | code: same
 // called by: MotionSetCore
+// call: __thiscall
 //======================================================================
-void __thiscall CameraControl::registAttachCamera(CameraControl *this, ATTACH_CAMERA *p_attach, cModel *p_model)
+void CameraControl::registAttachCamera(CameraControl *this, ATTACH_CAMERA *p_attach, cModel *p_model)
 {
-  cModel **m_p_model_10; // edx
-  int v4; // eax
-  cModel **v5; // esi
+  cModel **p_model2;
+  int v4;
+  cModel **p_model3;
 
-  m_p_model_10 = this->m_p_model_10;
+  p_model2 = this->m_p_model_10;
   v4 = 0;
-  v5 = this->m_p_model_10;
-  while ( p_model != *v5 )
+  p_model3 = this->m_p_model_10;
+  while ( p_model != *p_model3 )
   {
     ++v4;
-    ++v5;
+    ++p_model3;
     if ( v4 >= 3 )
     {
       v4 = 0;
-      while ( *m_p_model_10 )
+      while ( *p_model2 )
       {
         ++v4;
-        ++m_p_model_10;
+        ++p_model2;
         if ( v4 >= 3 )
           return;
       }
@@ -2115,11 +2154,12 @@ void __thiscall CameraControl::registAttachCamera(CameraControl *this, ATTACH_CA
 // FO: 0x002F3370 | RVA: 0x002F3F70 | VA: 0x006F3F70 | address: VERIFIED
 // 1.1.0 FO: 0x002F3CD0 | RVA: 0x002F48D0 | VA: 0x006F48D0 | code: same
 // called by: MotionSetCore, R332BossDown, R332ExecCrane, R332RocketShootMain, R354ExecCrane, R356RocketShootMain, cSubChar::moveDie, r30c_PlaneMoveEndProc
+// call: __thiscall
 //======================================================================
-void __thiscall CameraControl::deleteAttachCamera(CameraControl *this, ATTACH_CAMERA *p_attach, cModel *p_model)
+void CameraControl::deleteAttachCamera(CameraControl *this, ATTACH_CAMERA *p_attach, cModel *p_model)
 {
-  int v3; // eax
-  ATTACH_CAMERA **i; // edx
+  int v3;
+  ATTACH_CAMERA **i;
 
   v3 = 0;
   for ( i = this->m_p_attach_4; p_model != (cModel *)i[3] || p_attach != *i; ++i )
@@ -2137,30 +2177,31 @@ void __thiscall CameraControl::deleteAttachCamera(CameraControl *this, ATTACH_CA
 // FO: 0x002F33D0 | RVA: 0x002F3FD0 | VA: 0x006F3FD0 | address: VERIFIED
 // 1.1.0 FO: 0x002F3D30 | RVA: 0x002F4930 | VA: 0x006F4930 | code: same
 // called by: CameraControl::checkAttachCamera
+// call: __thiscall
 //======================================================================
-cModel *__thiscall CameraControl::getAttachModel(CameraControl *this, cModel *p_model)
+cModel *CameraControl::getAttachModel(CameraControl *this, cModel *p_model)
 {
-  int v2; // eax
-  cModel **m_p_model_10; // edx
+  int v2;
+  cModel **p_model2;
 
   v2 = 0;
-  m_p_model_10 = this->m_p_model_10;
+  p_model2 = this->m_p_model_10;
   if ( p_model )
   {
-    while ( p_model != *m_p_model_10 )
+    while ( p_model != *p_model2 )
     {
       ++v2;
-      ++m_p_model_10;
+      ++p_model2;
       if ( v2 >= 3 )
         return 0;
     }
   }
   else
   {
-    while ( !*m_p_model_10 )
+    while ( !*p_model2 )
     {
       ++v2;
-      ++m_p_model_10;
+      ++p_model2;
       if ( v2 >= 3 )
         return 0;
     }
@@ -2173,30 +2214,31 @@ cModel *__thiscall CameraControl::getAttachModel(CameraControl *this, cModel *p_
 // FO: 0x002F3430 | RVA: 0x002F4030 | VA: 0x006F4030 | address: VERIFIED
 // 1.1.0 FO: 0x002F3D90 | RVA: 0x002F4990 | VA: 0x006F4990 | code: same
 // called by: CameraControl::checkAttachCamera
+// call: __thiscall
 //======================================================================
-ATTACH_CAMERA *__thiscall CameraControl::getAttachCamera(CameraControl *this, cModel *p_model)
+ATTACH_CAMERA *CameraControl::getAttachCamera(CameraControl *this, cModel *p_model)
 {
-  int v2; // eax
-  cModel **m_p_model_10; // edx
+  int v2;
+  cModel **p_model2;
 
   v2 = 0;
-  m_p_model_10 = this->m_p_model_10;
+  p_model2 = this->m_p_model_10;
   if ( p_model )
   {
-    while ( p_model != *m_p_model_10 )
+    while ( p_model != *p_model2 )
     {
       ++v2;
-      ++m_p_model_10;
+      ++p_model2;
       if ( v2 >= 3 )
         return 0;
     }
   }
   else
   {
-    while ( !*m_p_model_10 )
+    while ( !*p_model2 )
     {
       ++v2;
-      ++m_p_model_10;
+      ++p_model2;
       if ( v2 >= 3 )
         return 0;
     }
@@ -2209,27 +2251,28 @@ ATTACH_CAMERA *__thiscall CameraControl::getAttachCamera(CameraControl *this, cM
 // FO: 0x002F3490 | RVA: 0x002F4090 | VA: 0x006F4090 | address: VERIFIED
 // 1.1.0 FO: 0x002F3DF0 | RVA: 0x002F49F0 | VA: 0x006F49F0 | code: same
 // called by: CameraControl::Check
+// call: __thiscall
 //======================================================================
-void __thiscall CameraControl::checkAttachCamera(CameraControl *this)
+void CameraControl::checkAttachCamera(CameraControl *this)
 {
-  int v1; // edi
-  cModel *AttachModel; // ebx
-  bool v3; // zf
-  int v5; // eax
-  cModel **m_p_model_10; // ecx
-  int v7; // edx
-  ATTACH_CAMERA *AttachCamera; // eax
-  ATTACH_CAMERA *v9; // edi
-  cCamera *m_pProc_710; // ecx
-  CameraAttachedToMotion *v11; // eax
-  int cam_int_6; // eax
-  cModel *p_model[3]; // [esp+Ch] [ebp-Ch] BYREF
+  int v1;
+  cModel *AttachModel;
+  bool flag;
+  int v5;
+  cModel **p_model2;
+  int inter_frame;
+  ATTACH_CAMERA *AttachCamera;
+  ATTACH_CAMERA *attachCamera;
+  cCamera *pProc;
+  CameraAttachedToMotion *cameraAttachedToMotion;
+  int cam_int;
+  cModel *p_model[3];
 
   v1 = 0;
   AttachModel = 0;
-  v3 = (pG->Flags_STATUS_0_501C[0] & STA_SCOPE_CAMERA) == 0;
+  flag = (pG->Flags_STATUS_0_501C[0] & STA_SCOPE_CAMERA) == 0;
   memset(p_model, 0, sizeof(p_model));
-  if ( !v3 || (this->m_state_flag_30 & 4) != 0 )
+  if ( !flag || (this->m_state_flag_30 & 4) != 0 )
     return;
   if ( !this->m_attach_num_2 )
     goto LABEL_9;
@@ -2245,11 +2288,11 @@ void __thiscall CameraControl::checkAttachCamera(CameraControl *this)
     }
   }
   v5 = 0;
-  m_p_model_10 = this->m_p_model_10;
-  while ( !*m_p_model_10 )
+  p_model2 = this->m_p_model_10;
+  while ( !*p_model2 )
   {
     ++v5;
-    ++m_p_model_10;
+    ++p_model2;
     if ( v5 >= 3 )
     {
       AttachModel = 0;
@@ -2262,40 +2305,40 @@ void __thiscall CameraControl::checkAttachCamera(CameraControl *this)
 LABEL_9:
     if ( this->m_p_attach_model_old_1C )
     {
-      v7 = inter_frame_1335;
+      inter_frame = inter_frame_1335;
       this->m_system_flag_2C = 0x10;
-      CameraInterpolation::set(&this->m_Inter_254, v7, &pG->Camera_74.CamPoint_A4);
+      CameraInterpolation::set(&this->m_Inter_254, inter_frame, &pG->Camera_74.CamPoint_A4);
     }
     this->m_p_attach_model_old_1C = AttachModel;
     return;
   }
 LABEL_14:
   AttachCamera = CameraControl::getAttachCamera(this, AttachModel);
-  v9 = AttachCamera;
+  attachCamera = AttachCamera;
   if ( this->m_p_attach_model_old_1C != AttachModel )
   {
     this->m_system_flag_2C |= 8u;
     CameraInterpolation::set(&this->m_Inter_254, AttachCamera->cam_int_6, &pG->Camera_74.CamPoint_A4);
-    m_pProc_710 = this->m_pProc_710;
+    pProc = this->m_pProc_710;
     this->r0_34 = 0x11;
-    if ( m_pProc_710 )
+    if ( pProc )
     {
-      m_pProc_710->cCamera_dtor(m_pProc_710, 1);
+      pProc->cCamera_dtor(pProc, 1);
       this->m_pProc_710 = 0;
     }
     if ( this == (CameraControl *)0xFFFFFB70 )
-      v11 = 0;
+      cameraAttachedToMotion = 0;
     else
-      v11 = CameraAttachedToMotion::CameraAttachedToMotion((CameraAttachedToMotion *)this->m_Free, AttachModel);
-    this->m_pProc_710 = v11;
-    v11->camData_4.CamPoint_A4.Campos_0 = pG->Camera_74.CamPoint_A4.Campos_0;
+      cameraAttachedToMotion = CameraAttachedToMotion::CameraAttachedToMotion((CameraAttachedToMotion *)this->m_Free, AttachModel);
+    this->m_pProc_710 = cameraAttachedToMotion;
+    cameraAttachedToMotion->camData_4.CamPoint_A4.Campos_0 = pG->Camera_74.CamPoint_A4.Campos_0;
     this->m_pProc_710->camData_4.CamPoint_A4.Target_C = pG->Camera_74.CamPoint_A4.Target_C;
     this->m_pProc_710->camData_4.CamPoint_A4.Roll_18 = pG->Camera_74.CamPoint_A4.Roll_18;
     this->m_pProc_710->camData_4.CamPoint_A4.Fovy_1C = pG->Camera_74.CamPoint_A4.Fovy_1C;
   }
-  cam_int_6 = v9->cam_int_6;
+  cam_int = attachCamera->cam_int_6;
   this->m_p_attach_model_old_1C = AttachModel;
-  inter_frame_1335 = cam_int_6;
+  inter_frame_1335 = cam_int;
 }
 
 //======================================================================
@@ -2303,18 +2346,19 @@ LABEL_14:
 // FO: 0x002F36C0 | RVA: 0x002F42C0 | VA: 0x006F42C0 | address: VERIFIED
 // 1.1.0 FO: 0x002F4020 | RVA: 0x002F4C20 | VA: 0x006F4C20 | code: same
 // called by: R513_batteryCameraStart_3BF570, R513_moveObject_3B9390
+// call: __thiscall
 //======================================================================
-void __thiscall CameraControl::startBattery(CameraControl *this, Mtx p_mat, int type)
+void CameraControl::startBattery(CameraControl *this, Mtx p_mat, int type)
 {
-  CameraBattery *m_Free; // ecx
-  CameraBattery *v5; // eax
+  CameraBattery *m_Free;
+  CameraBattery *cameraBattery;
 
   m_Free = (CameraBattery *)this->m_Free;
   if ( m_Free )
   {
-    v5 = CameraBattery::CameraBattery(m_Free, p_mat, type);
+    cameraBattery = CameraBattery::CameraBattery(m_Free, p_mat, type);
     this->m_system_flag_2C |= 8u;
-    this->m_pProc_710 = v5;
+    this->m_pProc_710 = cameraBattery;
   }
   else
   {
@@ -2330,9 +2374,9 @@ void __thiscall CameraControl::startBattery(CameraControl *this, Mtx p_mat, int 
 // 1.1.0 FO: 0x002F4080 | RVA: 0x002F4C80 | VA: 0x006F4C80 | code: same
 // called by: CameraControl::areaHitCheck, CameraControl::calcAddr, CameraControl::roomInit
 //======================================================================
-int __cdecl cameraDataVersion(char *verStr)
+int cameraDataVersion(char *verStr)
 {
-  int result; // eax
+  int result;
 
   if ( !strncmp(verStr, "B404", 4u) )
     return 4;
@@ -2357,8 +2401,9 @@ int __cdecl cameraDataVersion(char *verStr)
 // 1.1.0 FO: 0x002F4150 | RVA: 0x002F4D50 | VA: 0x006F4D50 | code: same
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-float *__thiscall clear1Fields_2F43F0(float *this)
+float *clear1Fields_2F43F0(float *this)
 {
   *(this + 0x9D) = 0.0;
   return this;
@@ -2369,18 +2414,19 @@ float *__thiscall clear1Fields_2F43F0(float *this)
 // FO: 0x002F3800 | RVA: 0x002F4400 | VA: 0x006F4400 | address: VERIFIED
 // 1.1.0 FO: 0x002F4160 | RVA: 0x002F4D60 | VA: 0x006F4D60 | code: same
 // called by: CameraControl::CoreDataRead, CameraControl::RoomDataRead
+// call: __thiscall
 //======================================================================
-uint8_t *__thiscall CameraControl::calcAddr(CameraControl *this, uint8_t *pBuff)
+uint8_t *CameraControl::calcAddr(CameraControl *this, uint8_t *pBuff)
 {
-  int v3; // ebx
-  int v4; // ecx
-  uint8_t *v5; // edi
-  unsigned int v6; // eax
-  int v7; // eax
-  uint8_t v8; // al
-  int v9; // ecx
-  _DWORD *v10; // eax
-  BOOL pBuffa; // [esp+14h] [ebp+8h]
+  int v3;
+  int v4;
+  uint8_t *v5;
+  uint32_t v6;
+  int v7;
+  uint8_t v8;
+  int v9;
+  uint32_t *v10;
+  BOOL pBuffa;
 
   if ( cameraDataVersion((char *)pBuff) > 1 )
   {
@@ -2392,13 +2438,13 @@ uint8_t *__thiscall CameraControl::calcAddr(CameraControl *this, uint8_t *pBuff)
     {
       while ( 1 )
       {
-        v6 = *((_DWORD *)v5 + 2);
-        if ( v6 >= (unsigned int)pBuff )
+        v6 = *((uint32_t *)v5 + 2);
+        if ( v6 >= (uint32_t)pBuff )
           break;
-        *((_DWORD *)v5 + 2) = &pBuff[v6];
-        v7 = *((_DWORD *)v5 + 3);
+        *((uint32_t *)v5 + 2) = &pBuff[v6];
+        v7 = *((uint32_t *)v5 + 3);
         if ( v7 )
-          *((_DWORD *)v5 + 3) = &pBuff[v7];
+          *((uint32_t *)v5 + 3) = &pBuff[v7];
         ++v4;
         v5 += 0x10;
         if ( v4 >= pBuff[5] )
@@ -2412,14 +2458,14 @@ LABEL_7:
       {
         do
         {
-          *((_DWORD *)v5 + 0xB) += pBuff;
+          *((uint32_t *)v5 + 0xB) += pBuff;
           if ( pBuffa )
             v5[3] = 3;
           v8 = v5[3];
           if ( (v8 & 8) != 0 )
             v5[3] = v8 | 0x20;
           if ( cameraDataVersion((char *)pBuff) < 4 )
-            *((_WORD *)v5 + 4) = 0xFF01;
+            *((uint16_t *)v5 + 4) = 0xFF01;
           ++v3;
           v5 += 0x30;
         }
@@ -2431,11 +2477,11 @@ LABEL_7:
         v10 = v5 + 0x28;
         do
         {
-          v10[0xFFFFFFFF] += pBuff;
+          v10[-1] += pBuff;
           *v10 += pBuff;
           v10[1] += pBuff;
           v10[2] += pBuff;
-          v10[0xFFFFFFFA] += pBuff;
+          v10[-6] += pBuff;
           ++v9;
           v10 += 0xD;
         }
@@ -2451,8 +2497,9 @@ LABEL_7:
 // FO: 0x002F3910 | RVA: 0x002F4510 | VA: 0x006F4510 | address: VERIFIED
 // 1.1.0 FO: 0x002F4270 | RVA: 0x002F4E70 | VA: 0x006F4E70 | code: same
 // called by: gameRoomInit
+// call: __thiscall
 //======================================================================
-void __thiscall CameraControl::RoomDataRead(CameraControl *this, uint8_t *pBuff)
+void CameraControl::RoomDataRead(CameraControl *this, uint8_t *pBuff)
 {
   pG->pCamRoom_4F28 = CameraControl::calcAddr(this, pBuff);
   this->pCamData_5C = (uint8_t *)pG->pCamRoom_4F28;
@@ -2463,8 +2510,9 @@ void __thiscall CameraControl::RoomDataRead(CameraControl *this, uint8_t *pBuff)
 // FO: 0x002F3950 | RVA: 0x002F4550 | VA: 0x006F4550 | address: VERIFIED
 // 1.1.0 FO: 0x002F42B0 | RVA: 0x002F4EB0 | VA: 0x006F4EB0 | code: same
 // called by: gameRoomInit
+// call: __thiscall
 //======================================================================
-void __thiscall CameraControl::CoreDataRead(CameraControl *this, uint8_t *pBuff)
+void CameraControl::CoreDataRead(CameraControl *this, uint8_t *pBuff)
 {
   pG->pCamCore_4F24 = CameraControl::calcAddr(this, pBuff);
 }
@@ -2474,113 +2522,114 @@ void __thiscall CameraControl::CoreDataRead(CameraControl *this, uint8_t *pBuff)
 // FO: 0x002F3980 | RVA: 0x002F4580 | VA: 0x006F4580 | address: VERIFIED
 // 1.1.0 FO: 0x002F42E0 | RVA: 0x002F4EE0 | VA: 0x006F4EE0 | code: same
 // called by: CameraControl::CutCall, CameraControl::areaHitCheck
+// call: __thiscall
 //======================================================================
-void __thiscall CameraControl::switchCamera(CameraControl *this, CUT_INFO *pCut)
+void CameraControl::switchCamera(CameraControl *this, CUT_INFO *pCut)
 {
-  AREA_DATA *pAdat_8; // ebx
-  int8_t areaNo_714; // al
-  LERP_DATA *v5; // eax
-  uint8_t *pCamData_5C; // edi
-  int v7; // eax
-  uint8_t *v8; // ecx
-  CUT_INFO *m_pCut_718; // eax
-  AREA_DATA *v10; // eax
-  uint8_t Attr_3; // cl
-  uint8_t *v12; // edi
-  int v13; // eax
-  uint8_t *v14; // ecx
-  char No_1; // dl
-  char v16; // al
-  uint32_t m_system_flag_2C; // ecx
-  cCamera *m_pProc_710; // ecx
-  CameraMotion *v19; // eax
-  cCamera *v20; // ecx
-  CameraMotion *v21; // eax
-  QFPS_OFFSET *v22; // eax
-  CameraQuasiFPS *p_m_QuasiFPS_278; // ecx
-  CAMERA_DATA *pCdat; // [esp+14h] [ebp-4h]
+  AREA_DATA *pAdat;
+  int8_t areaNo;
+  LERP_DATA *lerp;
+  uint8_t *pCamData;
+  int v7;
+  uint8_t *v8;
+  CUT_INFO *pCut2;
+  AREA_DATA *pAdat2;
+  uint8_t Attr;
+  uint8_t *pCamData2;
+  int v13;
+  uint8_t *v14;
+  char No;
+  char areaNo2;
+  uint32_t system_flag;
+  cCamera *pProc;
+  CameraMotion *cameraMotion;
+  cCamera *pProc2;
+  CameraMotion *cameraMotion2;
+  QFPS_OFFSET *ready;
+  CameraQuasiFPS *p_m_QuasiFPS;
+  CAMERA_DATA *pCdat;
 
-  pAdat_8 = pCut->pAdat_8;
+  pAdat = pCut->pAdat_8;
   pCdat = pCut->pCdat_C;
-  areaNo_714 = this->areaNo_714;
-  if ( areaNo_714 == (int8_t)0xFF )
+  areaNo = this->areaNo_714;
+  if ( areaNo == (int8_t)0xFF )
   {
     if ( this->r0_old_37 != 0x11 )
       this->m_Inter_254.m_counter_20 = 0.0;
   }
   else
   {
-    v5 = CameraControl::LerpDataSearch(this, areaNo_714, this->areaSuffix_715, pAdat_8->No_1, pAdat_8->Suffix_2);
-    if ( v5 && v5->Be_flag_0 == 1 )
-      CameraInterpolation::set(&this->m_Inter_254, v5->InterFrame_8, &this->m_camera_38);
+    lerp = CameraControl::LerpDataSearch(this, areaNo, this->areaSuffix_715, pAdat->No_1, pAdat->Suffix_2);
+    if ( lerp && lerp->Be_flag_0 == 1 )
+      CameraInterpolation::set(&this->m_Inter_254, lerp->InterFrame_8, &this->m_camera_38);
   }
   if ( (this->m_system_flag_2C & 2) != 0 )
   {
     if ( (pCut->pAdat_8->Attr_3 & 8) == 0 )
     {
-      pCamData_5C = this->pCamData_5C;
+      pCamData = this->pCamData_5C;
       v7 = 0;
-      if ( pCamData_5C[5] )
+      if ( pCamData[5] )
       {
-        v8 = pCamData_5C + 0x18;
+        v8 = pCamData + 0x18;
         do
         {
-          if ( (*(_BYTE *)(*(_DWORD *)v8 + 3) & 8) != 0 )
-            **(_BYTE **)v8 = 0;
+          if ( (*(uint8_t *)(*(uint32_t *)v8 + 3) & 8) != 0 )
+            **(uint8_t **)v8 = 0;
           ++v7;
           v8 += 0x10;
         }
-        while ( v7 < pCamData_5C[5] );
+        while ( v7 < pCamData[5] );
       }
     }
     this->m_system_flag_2C &= ~2u;
   }
-  m_pCut_718 = this->m_pCut_718;
-  if ( m_pCut_718 )
+  pCut2 = this->m_pCut_718;
+  if ( pCut2 )
   {
-    v10 = m_pCut_718->pAdat_8;
-    Attr_3 = v10->Attr_3;
-    if ( (Attr_3 & 0x10) != 0 )
+    pAdat2 = pCut2->pAdat_8;
+    Attr = pAdat2->Attr_3;
+    if ( (Attr & 0x10) != 0 )
     {
-      v10->Be_flag_0 = 0;
+      pAdat2->Be_flag_0 = 0;
     }
-    else if ( (Attr_3 & 8) != 0 )
+    else if ( (Attr & 8) != 0 )
     {
-      v12 = this->pCamData_5C;
+      pCamData2 = this->pCamData_5C;
       v13 = 0;
-      if ( v12[5] )
+      if ( pCamData2[5] )
       {
-        v14 = v12 + 0x18;
+        v14 = pCamData2 + 0x18;
         do
         {
-          if ( (*(_BYTE *)(*(_DWORD *)v14 + 3) & 8) != 0 )
-            **(_BYTE **)v14 = 0;
+          if ( (*(uint8_t *)(*(uint32_t *)v14 + 3) & 8) != 0 )
+            **(uint8_t **)v14 = 0;
           ++v13;
           v14 += 0x10;
         }
-        while ( v13 < v12[5] );
+        while ( v13 < pCamData2[5] );
       }
     }
   }
-  this->areaNo_714 = pAdat_8->No_1;
-  this->areaSuffix_715 = pAdat_8->Suffix_2;
-  No_1 = pCdat->No_1;
+  this->areaNo_714 = pAdat->No_1;
+  this->areaSuffix_715 = pAdat->Suffix_2;
+  No = pCdat->No_1;
   this->m_pCut_718 = pCut;
-  v16 = this->areaNo_714;
-  this->cameraNo_716 = No_1;
-  if ( v16 != (char)0xFF )
+  areaNo2 = this->areaNo_714;
+  this->cameraNo_716 = No;
+  if ( areaNo2 != (char)0xFF )
   {
-    m_system_flag_2C = this->m_system_flag_2C;
-    if ( (m_system_flag_2C & 0x10) != 0 )
+    system_flag = this->m_system_flag_2C;
+    if ( (system_flag & 0x10) != 0 )
     {
-      if ( (m_system_flag_2C & 0x40) != 0 )
+      if ( (system_flag & 0x40) != 0 )
         goto LABEL_30;
     }
-    else if ( (pAdat_8->Attr_3 & 0x80u) != 0 )
+    else if ( (pAdat->Attr_3 & 0x80u) != 0 )
     {
       goto LABEL_30;
     }
-    cLightMgr::update(&LightMgr, v16, 0xFF);
+    cLightMgr::update(&LightMgr, areaNo2, 0xFF);
   }
 LABEL_30:
   this->m_state_flag_30 |= 2u;
@@ -2588,84 +2637,84 @@ LABEL_30:
   {
     case 0:
       this->m_system_flag_2C &= ~0x10u;
-      *(_WORD *)&this->r0_34 = 1;
+      *(uint16_t *)&this->r0_34 = 1;
       break;
     case 1:
       this->m_system_flag_2C &= ~0x10u;
-      *(_WORD *)&this->r0_34 = 2;
+      *(uint16_t *)&this->r0_34 = 2;
       break;
     case 2:
       this->m_system_flag_2C &= ~0x10u;
-      *(_WORD *)&this->r0_34 = 3;
+      *(uint16_t *)&this->r0_34 = 3;
       break;
     case 3:
       this->m_system_flag_2C &= ~0x10u;
-      *(_WORD *)&this->r0_34 = 4;
+      *(uint16_t *)&this->r0_34 = 4;
       break;
     case 4:
       this->m_system_flag_2C &= ~0x10u;
-      *(_WORD *)&this->r0_34 = 6;
+      *(uint16_t *)&this->r0_34 = 6;
       break;
     case 5:
       this->m_system_flag_2C &= ~0x10u;
-      *(_WORD *)&this->r0_34 = 7;
+      *(uint16_t *)&this->r0_34 = 7;
       break;
     case 6:
       CameraControl::HermiteExport(this, pCdat, CameraMotionBuffer);
-      m_pProc_710 = this->m_pProc_710;
-      if ( m_pProc_710 )
+      pProc = this->m_pProc_710;
+      if ( pProc )
       {
-        m_pProc_710->cCamera_dtor(m_pProc_710, 1);
+        pProc->cCamera_dtor(pProc, 1);
         this->m_pProc_710 = 0;
       }
       if ( this == (CameraControl *)0xFFFFFB70 )
-        v19 = 0;
+        cameraMotion = 0;
       else
-        v19 = CameraMotion::CameraMotion((CameraMotion *)this->m_Free, CameraMotionBuffer, 0, 0, 0.0);
-      this->m_pProc_710 = v19;
-      v19->m_p_base_mat_1D0 = 0;
+        cameraMotion = CameraMotion::CameraMotion((CameraMotion *)this->m_Free, CameraMotionBuffer, 0, 0, 0.0);
+      this->m_pProc_710 = cameraMotion;
+      cameraMotion->m_p_base_mat_1D0 = 0;
       this->m_system_flag_2C &= ~0x10u;
       this->r0_34 = 5;
       break;
     case 7:
       CameraControl::HermiteExport(this, pCdat, CameraMotionBuffer);
-      v20 = this->m_pProc_710;
-      if ( v20 )
+      pProc2 = this->m_pProc_710;
+      if ( pProc2 )
       {
-        v20->cCamera_dtor(v20, 1);
+        pProc2->cCamera_dtor(pProc2, 1);
         this->m_pProc_710 = 0;
       }
       if ( this == (CameraControl *)0xFFFFFB70 )
       {
-        MEMORY[0xFFFFFB9C] &= ~0x10u;
+        MEMORY[-1124] &= ~0x10u;
         MEMORY[0x280] = 0;
-        MEMORY[0xFFFFFBA4] = 9;
+        MEMORY[-1116] = 9;
       }
       else
       {
-        v21 = CameraMotion::CameraMotion((CameraMotion *)this->m_Free, CameraMotionBuffer, 0, 0, 0.0);
+        cameraMotion2 = CameraMotion::CameraMotion((CameraMotion *)this->m_Free, CameraMotionBuffer, 0, 0, 0.0);
         this->m_system_flag_2C &= ~0x10u;
-        this->m_pProc_710 = v21;
+        this->m_pProc_710 = cameraMotion2;
         this->r0_34 = 9;
       }
       break;
     case 8:
-      v22 = (*this->m_QuasiFPS_278.m_p_ready_array_14C)[0];
-      if ( v22 && this->m_QuasiFPS_278.m_p_trans_array_150 )
+      ready = (*this->m_QuasiFPS_278.m_p_ready_array_14C)[0];
+      if ( ready && this->m_QuasiFPS_278.m_p_trans_array_150 )
         CameraQuasiFPS::setBlendData(
           &this->m_QuasiFPS_278,
-          (QFPS_OFS_ARRAY *)v22,
+          (QFPS_OFS_ARRAY *)ready,
           this->m_QuasiFPS_278.m_p_trans_array_150);
       CameraQuasiFPS::setAreaData(&this->m_QuasiFPS_278, this->m_pCut_718->pCdat_C);
       CameraQuasiFPS::bindAreaCamera(&this->m_QuasiFPS_278, this->m_pCut_718);
-      p_m_QuasiFPS_278 = &this->m_QuasiFPS_278;
+      p_m_QuasiFPS = &this->m_QuasiFPS_278;
       if ( this->r0_old_37 != 0xA || (this->m_system_flag_2C & 0x10) != 0 )
       {
-        CameraQuasiFPS::init(p_m_QuasiFPS_278);
-        *(_WORD *)&this->r0_34 = 0xA;
+        CameraQuasiFPS::init(p_m_QuasiFPS);
+        *(uint16_t *)&this->r0_34 = 0xA;
         goto LABEL_55;
       }
-      CameraQuasiFPS::setBlendCount(p_m_QuasiFPS_278, 0xA);
+      CameraQuasiFPS::setBlendCount(p_m_QuasiFPS, 0xA);
       this->m_system_flag_2C &= ~0x10u;
       this->r0_34 = 0xA;
       break;
@@ -2681,24 +2730,25 @@ LABEL_55:
 // FO: 0x002F3DB0 | RVA: 0x002F49B0 | VA: 0x006F49B0 | address: VERIFIED
 // 1.1.0 FO: 0x002F4710 | RVA: 0x002F5310 | VA: 0x006F5310 | code: same
 // called by: CameraControl::areaHitCheck
+// call: bool __usercall areaHit@<al>(Vec *pPos@<edx>, AREA_DATA *pArea@<ecx>, float dir_y)
 //======================================================================
-bool __usercall areaHit@<al>(Vec *pPos@<edx>, AREA_DATA *pArea@<ecx>, float dir_y)
+bool areaHit(Vec *pPos, AREA_DATA *pArea, float dir_y)
 {
-  uint8_t Attr_3; // al
-  double v4; // st7
-  double v5; // st5
-  double v6; // st4
-  double v7; // st5
-  float v9; // [esp+0h] [ebp-4h]
-  float v10; // [esp+0h] [ebp-4h]
-  float v11; // [esp+0h] [ebp-4h]
-  float dir_ya; // [esp+Ch] [ebp+8h]
-  float dir_yb; // [esp+Ch] [ebp+8h]
+  uint8_t Attr;
+  double v4;
+  double v5;
+  double v6;
+  double v7;
+  float Dir;
+  float v10;
+  float v11;
+  float dir_ya;
+  float dir_yb;
 
-  Attr_3 = pArea->Attr_3;
-  if ( (Attr_3 & 4) != 0 )
+  Attr = pArea->Attr_3;
+  if ( (Attr & 4) != 0 )
     return 0;
-  if ( (Attr_3 & 0x40) != 0 )
+  if ( (Attr & 0x40) != 0 )
   {
     v4 = dir_y;
     v5 = flt_815B70;
@@ -2720,9 +2770,9 @@ bool __usercall areaHit@<al>(Vec *pPos@<edx>, AREA_DATA *pArea@<ecx>, float dir_
       }
       while ( dir_yb < -3.141592741012573 );
     }
-    v9 = v4 - pArea->Dir_4;
-    v6 = v9;
-    if ( v9 >= 3.141592741012573 )
+    Dir = v4 - pArea->Dir_4;
+    v6 = Dir;
+    if ( Dir >= 3.141592741012573 )
     {
       do
       {
@@ -2748,48 +2798,48 @@ bool __usercall areaHit@<al>(Vec *pPos@<edx>, AREA_DATA *pArea@<ecx>, float dir_
     return area_hit_pN(pPos, pArea);
   return area_hit_p3(pPos, pArea);
 }
-// 815B70: using guessed type float flt_815B70;
 
 //======================================================================
 // CameraControl::areaHitCheck
 // FO: 0x002F3EF0 | RVA: 0x002F4AF0 | VA: 0x006F4AF0 | address: VERIFIED
 // 1.1.0 FO: 0x002F4850 | RVA: 0x002F5450 | VA: 0x006F5450 | code: same
 // called by: CameraControl::Check
+// call: __thiscall
 //======================================================================
-void __thiscall CameraControl::areaHitCheck(CameraControl *this)
+void CameraControl::areaHitCheck(CameraControl *this)
 {
-  char areaNo_714; // bl
-  char *pCamData_5C; // edi
-  uint32_t m_system_flag_2C; // eax
-  CUT_INFO *v5; // edi
-  char v6; // bl
-  AREA_DATA *pAdat_8; // ecx
-  int Battle_delay_71C; // eax
-  uint8_t m_cut_attr_717; // bl
-  uint32_t v10; // eax
-  uint8_t v11; // dl
-  AREA_DATA *v12; // ecx
-  char v13; // bl
-  AREA_DATA *v14; // ecx
-  uint32_t v15; // eax
-  QFPS_OFFSET *v16; // ecx
-  CUT_INFO *v17; // [esp+10h] [ebp-10h]
-  CAMERA_DATA *pCdat_C; // [esp+14h] [ebp-Ch]
-  char *v19; // [esp+18h] [ebp-8h]
-  char v20; // [esp+1Eh] [ebp-2h]
-  char v21; // [esp+1Fh] [ebp-1h]
+  char areaNo;
+  char *pCamData;
+  uint32_t system_flag;
+  CUT_INFO *pCut;
+  char v6;
+  AREA_DATA *pAdat;
+  int Battle_delay;
+  uint8_t cut_attr;
+  uint32_t system_flag2;
+  uint8_t cut_attr2;
+  AREA_DATA *pAdat2;
+  char v13;
+  AREA_DATA *pAdat3;
+  uint32_t system_flag3;
+  QFPS_OFFSET *ready;
+  CUT_INFO *cutInfo;
+  CAMERA_DATA *pCdat;
+  char *pCamData2;
+  char areaNo2;
+  char v21;
 
-  areaNo_714 = this->areaNo_714;
-  pCamData_5C = (char *)this->pCamData_5C;
-  v20 = areaNo_714;
+  areaNo = this->areaNo_714;
+  pCamData = (char *)this->pCamData_5C;
+  areaNo2 = areaNo;
   v21 = 1;
-  v19 = pCamData_5C;
-  if ( !pCamData_5C )
+  pCamData2 = pCamData;
+  if ( !pCamData )
     goto LABEL_2;
-  m_system_flag_2C = this->m_system_flag_2C;
-  if ( (m_system_flag_2C & 1) != 0 )
+  system_flag = this->m_system_flag_2C;
+  if ( (system_flag & 1) != 0 )
   {
-    if ( (m_system_flag_2C & 0x10) != 0 )
+    if ( (system_flag & 0x10) != 0 )
     {
       this->r0_34 = 0xA;
       CameraQuasiFPS::init(&this->m_QuasiFPS_278);
@@ -2797,13 +2847,13 @@ void __thiscall CameraControl::areaHitCheck(CameraControl *this)
     }
     return;
   }
-  if ( cameraDataVersion(pCamData_5C) < 2 )
+  if ( cameraDataVersion(pCamData) < 2 )
   {
 LABEL_2:
     this->r0_34 = 0xA;
-    *(_WORD *)&this->areaNo_714 = 0xFFFF;
+    *(uint16_t *)&this->areaNo_714 = 0xFFFF;
     this->cameraNo_716 = 0xFF;
-    if ( areaNo_714 != (char)0xFF || (this->m_system_flag_2C & 0x10) != 0 )
+    if ( areaNo != (char)0xFF || (this->m_system_flag_2C & 0x10) != 0 )
     {
       CameraQuasiFPS::init(&this->m_QuasiFPS_278);
       this->m_system_flag_2C &= ~0x10u;
@@ -2844,97 +2894,97 @@ LABEL_13:
         break;
     }
   }
-  v5 = (CUT_INFO *)(pCamData_5C + 0x10);
+  pCut = (CUT_INFO *)(pCamData + 0x10);
   v6 = 0;
-  v17 = v5;
-  if ( v19[5] )
+  cutInfo = pCut;
+  if ( pCamData2[5] )
   {
     do
     {
-      pAdat_8 = v5->pAdat_8;
-      pCdat_C = v5->pCdat_C;
-      if ( (pAdat_8->Be_flag_0 & 1) != 0
-        && (pAdat_8->Attr_3 & 0x20) != 0
-        && ((unsigned __int8)v21 & pAdat_8->Type_char_8) != 0
-        && areaHit(&pPL->pos_94, pAdat_8, pPL->ang_A0.y) )
+      pAdat = pCut->pAdat_8;
+      pCdat = pCut->pCdat_C;
+      if ( (pAdat->Be_flag_0 & 1) != 0
+        && (pAdat->Attr_3 & 0x20) != 0
+        && ((uint8_t)v21 & pAdat->Type_char_8) != 0
+        && areaHit(&pPL->pos_94, pAdat, pPL->ang_A0.y) )
       {
         goto LABEL_31;
       }
       ++v6;
-      ++v5;
+      ++pCut;
     }
-    while ( v6 < (int)(unsigned __int8)v19[5] );
+    while ( v6 < (int)(uint8_t)pCamData2[5] );
   }
-  Battle_delay_71C = this->Battle_delay_71C;
-  m_cut_attr_717 = this->m_cut_attr_717;
-  if ( Battle_delay_71C > 0 )
-    this->Battle_delay_71C = Battle_delay_71C - 1;
+  Battle_delay = this->Battle_delay_71C;
+  cut_attr = this->m_cut_attr_717;
+  if ( Battle_delay > 0 )
+    this->Battle_delay_71C = Battle_delay - 1;
   if ( this->Battle_delay_71C || !cEmMgr::isBattle(&EmMgr) )
     this->m_cut_attr_717 = 1;
   else
     this->m_cut_attr_717 = 2;
-  v10 = this->m_system_flag_2C;
-  if ( (v10 & 4) != 0 )
+  system_flag2 = this->m_system_flag_2C;
+  if ( (system_flag2 & 4) != 0 )
     this->m_cut_attr_717 = 2;
-  v11 = this->m_cut_attr_717;
-  if ( m_cut_attr_717 != v11 )
-    this->m_system_flag_2C = v10 | 0x10;
+  cut_attr2 = this->m_cut_attr_717;
+  if ( cut_attr != cut_attr2 )
+    this->m_system_flag_2C = system_flag2 | 0x10;
   if ( this->areaNo_714 == (char)0xFF
     || (this->m_system_flag_2C & 0x10) != 0
-    || (v12 = this->m_pCut_718->pAdat_8, (v12->Be_flag_0 & 1) == 0)
-    || (v11 & v12->Attr_3) == 0
-    || ((unsigned __int8)v21 & v12->Type_char_8) == 0
-    || !areaHit(&pPL->pos_94, v12, pPL->ang_A0.y) )
+    || (pAdat2 = this->m_pCut_718->pAdat_8, (pAdat2->Be_flag_0 & 1) == 0)
+    || (cut_attr2 & pAdat2->Attr_3) == 0
+    || ((uint8_t)v21 & pAdat2->Type_char_8) == 0
+    || !areaHit(&pPL->pos_94, pAdat2, pPL->ang_A0.y) )
   {
-    v5 = v17;
+    pCut = cutInfo;
     v13 = 0;
-    if ( v19[5] )
+    if ( pCamData2[5] )
     {
       while ( 1 )
       {
-        v14 = v5->pAdat_8;
-        pCdat_C = v5->pCdat_C;
-        if ( (v14->Be_flag_0 & 1) != 0
-          && (v14->Attr_3 & this->m_cut_attr_717) != 0
-          && ((unsigned __int8)v21 & v14->Type_char_8) != 0
-          && areaHit(&pPL->pos_94, v14, pPL->ang_A0.y) )
+        pAdat3 = pCut->pAdat_8;
+        pCdat = pCut->pCdat_C;
+        if ( (pAdat3->Be_flag_0 & 1) != 0
+          && (pAdat3->Attr_3 & this->m_cut_attr_717) != 0
+          && ((uint8_t)v21 & pAdat3->Type_char_8) != 0
+          && areaHit(&pPL->pos_94, pAdat3, pPL->ang_A0.y) )
         {
           break;
         }
         ++v13;
-        ++v5;
-        if ( v13 >= (int)(unsigned __int8)v19[5] )
+        ++pCut;
+        if ( v13 >= (int)(uint8_t)pCamData2[5] )
           goto LABEL_51;
       }
 LABEL_31:
-      if ( (this->m_system_flag_2C & 0x10) != 0 || pCdat_C->No_1 != this->cameraNo_716 )
-        CameraControl::switchCamera(this, v5);
+      if ( (this->m_system_flag_2C & 0x10) != 0 || pCdat->No_1 != this->cameraNo_716 )
+        CameraControl::switchCamera(this, pCut);
       return;
     }
 LABEL_51:
-    v15 = this->m_system_flag_2C;
-    *(_WORD *)&this->areaNo_714 = 0xFFFF;
+    system_flag3 = this->m_system_flag_2C;
+    *(uint16_t *)&this->areaNo_714 = 0xFFFF;
     this->cameraNo_716 = 0xFF;
     this->m_pCut_718 = 0;
-    if ( (v15 & 0x10) != 0 )
+    if ( (system_flag3 & 0x10) != 0 )
     {
-      this->m_system_flag_2C = v15 & 0xFFFFFFEF;
+      this->m_system_flag_2C = system_flag3 & 0xFFFFFFEF;
       CameraQuasiFPS::bindDefaultCamera(&this->m_QuasiFPS_278);
       CameraQuasiFPS::init(&this->m_QuasiFPS_278);
-      *(_WORD *)&this->r0_34 = 0xA;
+      *(uint16_t *)&this->r0_34 = 0xA;
     }
     else
     {
-      if ( v20 == (char)0xFF )
+      if ( areaNo2 == (char)0xFF )
         return;
       this->r0_34 = 0xA;
       if ( this->r0_old_37 == 0xA )
       {
-        v16 = (*this->m_QuasiFPS_278.m_p_ready_array_14C)[0];
-        if ( v16 && this->m_QuasiFPS_278.m_p_trans_array_150 )
+        ready = (*this->m_QuasiFPS_278.m_p_ready_array_14C)[0];
+        if ( ready && this->m_QuasiFPS_278.m_p_trans_array_150 )
           CameraQuasiFPS::setBlendData(
             &this->m_QuasiFPS_278,
-            (QFPS_OFS_ARRAY *)v16,
+            (QFPS_OFS_ARRAY *)ready,
             this->m_QuasiFPS_278.m_p_trans_array_150);
         CameraQuasiFPS::setBlendCount(&this->m_QuasiFPS_278, 0xA);
       }
@@ -2949,30 +2999,31 @@ LABEL_51:
 // FO: 0x002F4340 | RVA: 0x002F4F40 | VA: 0x006F4F40 | address: VERIFIED
 // 1.1.0 FO: 0x002F4CA0 | RVA: 0x002F58A0 | VA: 0x006F58A0 | code: same
 // called by: CameraControl::Comeback, CameraControl::EndLookDownEm, CameraControl::LowerBinocular, CameraControl::endBattery, CameraControl::endPushObject, CameraControl::endScope, CameraControl::roomInit, CameraMove
+// call: __thiscall
 //======================================================================
-void __thiscall CameraControl::Check(CameraControl *this)
+void CameraControl::Check(CameraControl *this)
 {
-  char be_flag_28; // al
-  bool v3; // zf
-  uint8_t r0_34; // al
-  uint32_t m_state_flag_30; // eax
-  ATTACH_CAMERA *attachCamera_CC; // eax
-  cParts *PartsPtr; // eax
-  bool v8; // c0
-  bool v9; // c3
-  cCamera *m_pProc_710; // ecx
-  Vec *p_pos_94; // [esp-10h] [ebp-24h]
-  Vec a_b; // [esp+4h] [ebp-10h] BYREF
+  char be_flag;
+  bool flag;
+  uint8_t r0_34;
+  uint32_t state_flag;
+  ATTACH_CAMERA *attachCamera;
+  cParts *PartsPtr;
+  bool flag2;
+  bool flag3;
+  cCamera *pProc;
+  Vec *p_pos;
+  Vec a_b;
 
   if ( (pG->Flags_STATUS_0_501C[0] & STA_SUB_SCRN) == 0 )
   {
-    be_flag_28 = this->be_flag_28;
-    if ( (be_flag_28 & 1) != 0 && (be_flag_28 & 4) == 0 )
+    be_flag = this->be_flag_28;
+    if ( (be_flag & 1) != 0 && (be_flag & 4) == 0 )
     {
       this->m_state_flag_30 &= ~2u;
-      v3 = (this->m_system_flag_2C & 8) == 0;
+      flag = (this->m_system_flag_2C & 8) == 0;
       this->r0_old_37 = this->r0_34;
-      if ( v3 )
+      if ( flag )
         CameraControl::areaHitCheck(this);
       CameraControl::checkAttachCamera(this);
       if ( this->r0_old_37 == 0x11 )
@@ -2984,23 +3035,23 @@ void __thiscall CameraControl::Check(CameraControl *this)
           qmemcpy(&this->m_Inter_254, &this->m_camera_38, 0x20u);
         }
       }
-      m_state_flag_30 = this->m_state_flag_30;
-      if ( (m_state_flag_30 & 0x40) == 0
+      state_flag = this->m_state_flag_30;
+      if ( (state_flag & 0x40) == 0
         && (pG->Flags_STATUS_0_501C[0] & STA_EVENT) == 0
         && !this->m_pExtraCamera_250
-        && (m_state_flag_30 & 4) == 0 )
+        && (state_flag & 4) == 0 )
       {
-        attachCamera_CC = pPL->Motion_1D8.attachCamera_CC;
-        if ( !attachCamera_CC || !attachCamera_CC->cam_flag_5 )
+        attachCamera = pPL->Motion_1D8.attachCamera_CC;
+        if ( !attachCamera || !attachCamera->cam_flag_5 )
         {
-          p_pos_94 = &pPL->pos_94;
+          p_pos = &pPL->pos_94;
           PartsPtr = cModel::getPartsPtr(pPL, 1);
-          PSVECSubtract(&PartsPtr->world_70, p_pos_94, &a_b);
-          v8 = a_b.y < 500.0;
-          v9 = a_b.y == 500.0;
+          PSVECSubtract(&PartsPtr->world_70, p_pos, &a_b);
+          flag2 = a_b.y < 500.0;
+          flag3 = a_b.y == 500.0;
           if ( this->r0_34 == 0xB )
           {
-            if ( !v8 && !v9 )
+            if ( !flag2 && !flag3 )
             {
               this->m_Inter_254.m_counter_20 = 30.0;
               this->m_Inter_254.m_counter_20 = 1.0 - pG->deltaTime_70 + 30.0;
@@ -3008,16 +3059,16 @@ void __thiscall CameraControl::Check(CameraControl *this)
               this->m_system_flag_2C = 0x10;
             }
           }
-          else if ( v8 || v9 )
+          else if ( flag2 || flag3 )
           {
             this->m_Inter_254.m_counter_20 = 3.0;
             this->m_Inter_254.m_counter_20 = 1.0 - pG->deltaTime_70 + 3.0;
             qmemcpy(&this->m_Inter_254, &this->Camera_60.CamPoint_A4, 0x20u);
-            m_pProc_710 = this->m_pProc_710;
+            pProc = this->m_pProc_710;
             this->r0_34 = 0xB;
-            if ( m_pProc_710 )
+            if ( pProc )
             {
-              m_pProc_710->cCamera_dtor(m_pProc_710, 1);
+              pProc->cCamera_dtor(pProc, 1);
               this->m_pProc_710 = 0;
             }
             if ( this == (CameraControl *)0xFFFFFB70 )
@@ -3036,26 +3087,27 @@ void __thiscall CameraControl::Check(CameraControl *this)
 // FO: 0x002F45B0 | RVA: 0x002F51B0 | VA: 0x006F51B0 | address: VERIFIED
 // 1.1.0 FO: 0x002F4F10 | RVA: 0x002F5B10 | VA: 0x006F5B10 | code: same
 // called by: CameraControl::Move
+// call: __thiscall
 //======================================================================
-void __thiscall CameraControl::r0_Track(CameraControl *this)
+void CameraControl::r0_Track(CameraControl *this)
 {
-  CAMERA_DATA *pCdat_C; // esi
-  CAMERA pCam; // [esp+Ch] [ebp-FCh] BYREF
+  CAMERA_DATA *pCdat;
+  CAMERA pCam;
 
-  pCdat_C = this->m_pCut_718->pCdat_C;
+  pCdat = this->m_pCut_718->pCdat_C;
   if ( this->r1_35 )
   {
     if ( this->r1_35 == 1 )
     {
-      searchRail(&CamBSpline, pCdat_C, &this->Aim_720);
+      searchRail(&CamBSpline, pCdat, &this->Aim_720);
       BSpline(&CamBSpline, &pCam);
       qmemcpy(&this->m_camera_38, &pCam.CamPoint_A4, sizeof(this->m_camera_38));
     }
   }
   else
   {
-    Parametrize(pCdat_C, &CamBSpline);
-    searchRail(&CamBSpline, pCdat_C, &this->Aim_720);
+    Parametrize(pCdat, &CamBSpline);
+    searchRail(&CamBSpline, pCdat, &this->Aim_720);
     BSpline(&CamBSpline, &pCam);
     qmemcpy(&this->m_camera_38, &pCam.CamPoint_A4, sizeof(this->m_camera_38));
     CamSmth.m_ratio_FC = 0.85000002;
@@ -3069,22 +3121,23 @@ void __thiscall CameraControl::r0_Track(CameraControl *this)
 // FO: 0x002F46D0 | RVA: 0x002F52D0 | VA: 0x006F52D0 | address: VERIFIED
 // 1.1.0 FO: 0x002F5030 | RVA: 0x002F5C30 | VA: 0x006F5C30 | code: same
 // called by: CameraControl::Move
+// call: __thiscall
 //======================================================================
-void __thiscall CameraControl::r0_RailPan(CameraControl *this)
+void CameraControl::r0_RailPan(CameraControl *this)
 {
-  CAMERA_DATA *pCdat_C; // esi
-  float y; // edx
-  float z; // eax
-  float v5; // eax
-  float v6; // edx
-  CAMERA pCam; // [esp+Ch] [ebp-FCh] BYREF
+  CAMERA_DATA *pCdat;
+  float y;
+  float z;
+  float Aim_z;
+  float Aim_y;
+  CAMERA pCam;
 
-  pCdat_C = this->m_pCut_718->pCdat_C;
+  pCdat = this->m_pCut_718->pCdat_C;
   if ( this->r1_35 )
   {
     if ( this->r1_35 == 1 )
     {
-      searchRail(&CamBSpline, pCdat_C, &this->Aim_720);
+      searchRail(&CamBSpline, pCdat, &this->Aim_720);
       BSpline(&CamBSpline, &pCam);
       y = this->Aim_720.y;
       z = this->Aim_720.z;
@@ -3096,14 +3149,14 @@ void __thiscall CameraControl::r0_RailPan(CameraControl *this)
   }
   else
   {
-    Parametrize(pCdat_C, &CamBSpline);
-    searchRail(&CamBSpline, pCdat_C, &this->Aim_720);
+    Parametrize(pCdat, &CamBSpline);
+    searchRail(&CamBSpline, pCdat, &this->Aim_720);
     BSpline(&CamBSpline, &pCam);
-    v5 = this->Aim_720.z;
-    v6 = this->Aim_720.y;
+    Aim_z = this->Aim_720.z;
+    Aim_y = this->Aim_720.y;
     pCam.CamPoint_A4.Target_C.x = this->Aim_720.x;
-    pCam.CamPoint_A4.Target_C.z = v5;
-    pCam.CamPoint_A4.Target_C.y = v6;
+    pCam.CamPoint_A4.Target_C.z = Aim_z;
+    pCam.CamPoint_A4.Target_C.y = Aim_y;
     qmemcpy(&this->m_camera_38, &pCam.CamPoint_A4, sizeof(this->m_camera_38));
     CamSmth.m_ratio_FC = 0.85000002;
     CamSmth.m_flag_F8 |= 1u;
@@ -3116,93 +3169,94 @@ void __thiscall CameraControl::r0_RailPan(CameraControl *this)
 // FO: 0x002F4830 | RVA: 0x002F5430 | VA: 0x006F5430 | address: VERIFIED
 // 1.1.0 FO: 0x002F5190 | RVA: 0x002F5D90 | VA: 0x006F5D90 | code: same
 // called by: CameraControl::Move
+// call: __thiscall
 //======================================================================
-void __thiscall CameraControl::r0_RailBehind(CameraControl *this)
+void CameraControl::r0_RailBehind(CameraControl *this)
 {
-  CAMERA_DATA *pCdat_C; // esi
-  int r1_35; // eax
-  double v4; // st7
-  float v5; // eax
-  float y; // edx
-  float z; // eax
-  float x; // ecx
-  float v9; // edx
-  int v10; // eax
-  double v11; // st7
-  double m_ang_v_limit_760; // st7
-  double v13; // st7
-  double m_ang_h_limit_75C; // st7
-  double v15; // st7
-  double cand_t_4; // st7
-  int v17; // ecx
-  double v18; // st7
-  int r2_36; // eax
-  double v20; // st7
-  bool v21; // c0
-  bool v22; // c3
-  double v23; // st7
-  bool v24; // c0
-  bool v25; // c3
-  double v26; // st7
-  bool v27; // c0
-  bool v28; // c3
-  bool v29; // zf
-  double v30; // st7
-  double v31; // st5
-  double v32; // st7
-  double m_behind_A_ratio_76C; // st7
-  float a5; // [esp+8h] [ebp-228h]
-  int v35; // [esp+20h] [ebp-210h]
-  float v36; // [esp+24h] [ebp-20Ch]
-  float v37; // [esp+24h] [ebp-20Ch]
-  float v38; // [esp+24h] [ebp-20Ch]
-  float v39; // [esp+28h] [ebp-208h]
-  float v40; // [esp+28h] [ebp-208h]
-  BOOL v41; // [esp+28h] [ebp-208h]
-  float v42; // [esp+28h] [ebp-208h]
-  float v43; // [esp+28h] [ebp-208h]
-  float v44; // [esp+28h] [ebp-208h]
-  float c0; // [esp+28h] [ebp-208h]
-  Vec dst; // [esp+2Ch] [ebp-204h] BYREF
-  CAMERA pCam; // [esp+38h] [ebp-1F8h] BYREF
-  Vec pos; // [esp+130h] [ebp-100h] BYREF
-  Vec v49; // [esp+13Ch] [ebp-F4h] BYREF
-  Vec a; // [esp+148h] [ebp-E8h] BYREF
-  Vec v51; // [esp+154h] [ebp-DCh] BYREF
-  Vec v52; // [esp+160h] [ebp-D0h] BYREF
-  Vec pCross; // [esp+16Ch] [ebp-C4h] BYREF
-  Vec v54; // [esp+178h] [ebp-B8h] BYREF
-  Vec a_b; // [esp+184h] [ebp-ACh] BYREF
-  Vec axb; // [esp+190h] [ebp-A0h] BYREF
-  Vec axis; // [esp+19Ch] [ebp-94h] BYREF
-  Vec Target_C; // [esp+1A8h] [ebp-88h] BYREF
-  Vec b; // [esp+1B4h] [ebp-7Ch] BYREF
-  Vec src; // [esp+1C0h] [ebp-70h] BYREF
-  float inv[3][4]; // [esp+1CCh] [ebp-64h] BYREF
-  float m[3][4]; // [esp+1FCh] [ebp-34h] BYREF
+  CAMERA_DATA *pCdat;
+  int r1_35;
+  double v4;
+  float v5;
+  float y;
+  float z;
+  float x;
+  float v9;
+  int v10;
+  double v11;
+  double ang_v_limit;
+  double ang_v_limit2;
+  double ang_h_limit;
+  double ang_h_limit2;
+  double cand_t;
+  int v17;
+  double v18;
+  int r2_36;
+  double pSVECDotProductRet;
+  bool flag;
+  bool flag2;
+  double pSVECDotProductRet2;
+  bool flag3;
+  bool flag4;
+  double pSVECDotProductRet3;
+  bool flag5;
+  bool flag6;
+  bool flag7;
+  double v30;
+  double v31;
+  double v32;
+  double behind_A_ratio;
+  float c1;
+  int v35;
+  float cand_t2;
+  float v37;
+  float v38;
+  float ang_h_limit3;
+  float ang_v_limit3;
+  BOOL v41;
+  float v42;
+  float v43;
+  float v44;
+  float c0;
+  Vec dst;
+  CAMERA pCam;
+  Vec pos;
+  Vec vec2;
+  Vec a;
+  Vec vec3;
+  Vec Target2;
+  Vec pCross;
+  Vec vec4;
+  Vec a_b;
+  Vec axb;
+  Vec axis;
+  Vec Target3;
+  Vec b;
+  Vec src;
+  float inv[3][4];
+  float m[3][4];
 
-  pCdat_C = this->m_pCut_718->pCdat_C;
+  pCdat = this->m_pCut_718->pCdat_C;
   axb.x = 1.0;
   r1_35 = this->r1_35;
   axb.y = 0.0;
   axb.z = 0.0;
   axis.x = 0.0;
   axis.z = 0.0;
-  v54.x = 0.0;
+  vec4.x = 0.0;
   v35 = 0;
-  v54.y = 0.0;
+  vec4.y = 0.0;
   v4 = 0.0;
   axis.y = 1.0;
-  v54.z = 1.0;
+  vec4.z = 1.0;
   if ( !r1_35 )
   {
-    Parametrize(pCdat_C, &CamBSpline);
-    if ( (pCdat_C->Attr_3 & 1) != 0 )
+    Parametrize(pCdat, &CamBSpline);
+    if ( (pCdat->Attr_3 & 1) != 0 )
     {
-      this->campos_ofs_770 = pCdat_C->offset_4;
-      this->target_ofs_77C.x = *(float *)pCdat_C->unionData_14;
-      this->target_ofs_77C.y = *(float *)&pCdat_C->unionData_14[4];
-      v5 = *(float *)&pCdat_C->unionData_14[8];
+      this->campos_ofs_770 = pCdat->offset_4;
+      this->target_ofs_77C.x = *(float *)pCdat->unionData_14;
+      this->target_ofs_77C.y = *(float *)&pCdat->unionData_14[4];
+      v5 = *(float *)&pCdat->unionData_14[8];
     }
     else
     {
@@ -3284,24 +3338,24 @@ LABEL_26:
       switch ( key_flg_1216 )
       {
         case 1:
-          m_ang_v_limit_760 = this->m_ang_v_limit_760;
+          ang_v_limit = this->m_ang_v_limit_760;
           c_rno_1215 = 0;
-          ang_1217.x = -m_ang_v_limit_760;
+          ang_1217.x = -ang_v_limit;
           break;
         case 2:
-          v13 = this->m_ang_v_limit_760;
+          ang_v_limit2 = this->m_ang_v_limit_760;
           c_rno_1215 = 0;
-          ang_1217.x = v13;
+          ang_1217.x = ang_v_limit2;
           break;
         case 3:
-          m_ang_h_limit_75C = this->m_ang_h_limit_75C;
+          ang_h_limit = this->m_ang_h_limit_75C;
           c_rno_1215 = 0;
-          ang_1217.y = m_ang_h_limit_75C;
+          ang_1217.y = ang_h_limit;
           break;
         case 4:
-          v15 = this->m_ang_h_limit_75C;
+          ang_h_limit2 = this->m_ang_h_limit_75C;
           c_rno_1215 = 0;
-          ang_1217.y = -v15;
+          ang_1217.y = -ang_h_limit2;
           break;
         default:
           goto LABEL_26;
@@ -3311,8 +3365,8 @@ LABEL_26:
   }
   ang_1217.y = ang_1217.y - (double)Joy[0].rightStick_X_8 * this->m_key_speed_768;
   ang_1217.x = ang_1217.x - (double)Joy[0].rightStick_Y_9 * this->m_key_speed_768;
-  v39 = -this->m_ang_h_limit_75C;
-  if ( v39 <= (double)ang_1217.y )
+  ang_h_limit3 = -this->m_ang_h_limit_75C;
+  if ( ang_h_limit3 <= (double)ang_1217.y )
   {
     if ( this->m_ang_h_limit_75C >= (double)ang_1217.y )
       goto LABEL_15;
@@ -3320,12 +3374,12 @@ LABEL_26:
   }
   else
   {
-    v11 = v39;
+    v11 = ang_h_limit3;
   }
   ang_1217.y = v11;
 LABEL_15:
-  v40 = -this->m_ang_v_limit_760;
-  if ( v40 <= (double)ang_1217.x )
+  ang_v_limit3 = -this->m_ang_v_limit_760;
+  if ( ang_v_limit3 <= (double)ang_1217.x )
   {
     if ( this->m_ang_v_limit_760 < (double)ang_1217.x )
       ang_1217.x = this->m_ang_v_limit_760;
@@ -3338,10 +3392,10 @@ LABEL_15:
   }
 LABEL_40:
   v41 = PSVECDistance(&pos_old_1212, &pPL->pos_94) > 50.0;
-  searchRail(&CamBSpline, pCdat_C, &this->Aim_720);
-  cand_t_4 = CamBSpline.cand_t_4;
+  searchRail(&CamBSpline, pCdat, &this->Aim_720);
+  cand_t = CamBSpline.cand_t_4;
   v17 = 0;
-  if ( (pCdat_C->Attr_3 & 4) != 0 && (0.0 == cand_t_4 || cand_t_4 == (double)(pCdat_C->nPoint_20 - 1)) )
+  if ( (pCdat->Attr_3 & 4) != 0 && (0.0 == cand_t || cand_t == (double)(pCdat->nPoint_20 - 1)) )
   {
     qmemcpy(&pCam, &camera_old_1208, sizeof(pCam));
     v17 = 1;
@@ -3354,27 +3408,27 @@ LABEL_40:
   else
   {
     edge_camera_1214 = v17 == 1;
-    if ( (pCdat_C->Attr_3 & 8) != 0 && init_flg_1213 == 1 )
+    if ( (pCdat->Attr_3 & 8) != 0 && init_flg_1213 == 1 )
     {
       edge_camera_1214 = 0;
       init_flg_1213 = v17 != 0;
     }
   }
-  v36 = CamBSpline.cand_t_4;
+  cand_t2 = CamBSpline.cand_t_4;
   BSpline(&CamBSpline, &pCam);
-  CamBSpline.cand_t_4 = v36 - 0.1000000014901161;
-  Target_C = pCam.CamPoint_A4.Target_C;
+  CamBSpline.cand_t_4 = cand_t2 - 0.1000000014901161;
+  Target3 = pCam.CamPoint_A4.Target_C;
   if ( CamBSpline.cand_t_4 < 0.0 )
     CamBSpline.cand_t_4 = 0.0;
   BSpline(&CamBSpline, &pCam);
-  CamBSpline.cand_t_4 = v36 + 0.1000000014901161;
+  CamBSpline.cand_t_4 = cand_t2 + 0.1000000014901161;
   a = pCam.CamPoint_A4.Target_C;
-  v37 = (float)(pCdat_C->nPoint_20 - 1);
+  v37 = (float)(pCdat->nPoint_20 - 1);
   if ( v37 < (double)CamBSpline.cand_t_4 )
-    CamBSpline.cand_t_4 = (float)(pCdat_C->nPoint_20 - 1);
+    CamBSpline.cand_t_4 = (float)(pCdat->nPoint_20 - 1);
   BSpline(&CamBSpline, &pCam);
-  v52 = pCam.CamPoint_A4.Target_C;
-  PSVECSubtract(&a, &v52, &src);
+  Target2 = pCam.CamPoint_A4.Target_C;
+  PSVECSubtract(&a, &Target2, &src);
   v18 = 0.0;
   r2_36 = this->r2_36;
   src.y = 0.0;
@@ -3383,11 +3437,11 @@ LABEL_40:
     if ( r2_36 == 1 )
     {
       PSVECSubtract(&pPL->pos_94, &this->Camera_60.CamPoint_A4.Campos_0, &a_b);
-      v20 = PSVECDotProduct(&a_b, &src);
-      v21 = v20 > 0.0;
-      v22 = 0.0 == v20;
+      pSVECDotProductRet = PSVECDotProduct(&a_b, &src);
+      flag = pSVECDotProductRet > 0.0;
+      flag2 = 0.0 == pSVECDotProductRet;
       v18 = 0.0;
-      if ( !v21 && !v22 )
+      if ( !flag && !flag2 )
       {
         PSVECScale(&src, &src, -1.0);
         v18 = 0.0;
@@ -3398,12 +3452,12 @@ LABEL_40:
   {
     if ( init_flg_1213 == 1 && edge_camera_1214 == 1 )
     {
-      PSVECSubtract(&pPL->pos_94, &Target_C, &a_b);
-      v23 = PSVECDotProduct(&a_b, &src);
-      v24 = v23 > 0.0;
-      v25 = 0.0 == v23;
+      PSVECSubtract(&pPL->pos_94, &Target3, &a_b);
+      pSVECDotProductRet2 = PSVECDotProduct(&a_b, &src);
+      flag3 = pSVECDotProductRet2 > 0.0;
+      flag4 = 0.0 == pSVECDotProductRet2;
       v18 = 0.0;
-      if ( !v24 && !v25 )
+      if ( !flag3 && !flag4 )
       {
         PSVECScale(&src, &src, -1.0);
         v18 = 0.0;
@@ -3412,12 +3466,12 @@ LABEL_40:
     else
     {
       PSMTXRotRad(m, 0x79, pPL->ang_A0.y);
-      PSMTXMultVecSR(m, &v54, &a_b);
-      v26 = PSVECDotProduct(&a_b, &src);
-      v27 = v26 > 0.0;
-      v28 = 0.0 == v26;
+      PSMTXMultVecSR(m, &vec4, &a_b);
+      pSVECDotProductRet3 = PSVECDotProduct(&a_b, &src);
+      flag5 = pSVECDotProductRet3 > 0.0;
+      flag6 = 0.0 == pSVECDotProductRet3;
       v18 = 0.0;
-      if ( !v27 && !v28 )
+      if ( !flag5 && !flag6 )
       {
         PSVECScale(&src, &src, -1.0);
         v18 = 0.0;
@@ -3446,12 +3500,12 @@ LABEL_40:
   m[0][2] = src.x;
   m[1][2] = src.y;
   m[2][2] = src.z;
-  m[0][3] = Target_C.x;
-  m[1][3] = Target_C.y;
-  m[2][3] = Target_C.z;
+  m[0][3] = Target3.x;
+  m[1][3] = Target3.y;
+  m[2][3] = Target3.z;
   if ( edge_camera_1214 )
   {
-    b = Target_C;
+    b = Target3;
     b.y = cSatMgr::getFloor(&EatMgr, &b, 0, 600.0, 100000.0, 0);
   }
   else
@@ -3462,17 +3516,17 @@ LABEL_40:
   PSVECAdd(&pCam.CamPoint_A4.Campos_0, &b, &pCam.CamPoint_A4.Campos_0);
   PSMTXMultVecSR(m, &this->target_ofs_77C, &pCam.CamPoint_A4.Target_C);
   PSVECAdd(&pCam.CamPoint_A4.Target_C, &b, &pCam.CamPoint_A4.Target_C);
-  v29 = (pCdat_C->Attr_3 & 1) == 0;
+  flag7 = (pCdat->Attr_3 & 1) == 0;
   pCam.CamPoint_A4.Roll_18 = 0.0;
-  if ( v29 )
+  if ( flag7 )
     pCam.CamPoint_A4.Fovy_1C = this->m_behind_fovy_750;
   PSMTXInverse(m, inv);
   PSMTXMultVec(inv, &pCam.CamPoint_A4.Campos_0, &dst);
   if ( v41 )
   {
-    PSMTXMultVec(inv, &pCam.CamPoint_A4.Target_C, &v49);
-    v49.x = dst.x;
-    PSMTXMultVec(m, &v49, &pCam.CamPoint_A4.Target_C);
+    PSMTXMultVec(inv, &pCam.CamPoint_A4.Target_C, &vec2);
+    vec2.x = dst.x;
+    PSMTXMultVec(m, &vec2, &pCam.CamPoint_A4.Target_C);
   }
   if ( (pSys->flags_CONFIG_0[0] & CFG_AIM_REVERSE) == 0 )
     b = ang_1217;
@@ -3485,9 +3539,9 @@ LABEL_40:
   v31 = v30 * v43;
   v32 = v43;
   v44 = v31;
-  a5 = v44;
+  c1 = v44;
   c0 = v32 * v38;
-  VecLinearCombination(&pCam.CamPoint_A4.Target_C, c0, &pCam.CamPoint_A4.Campos_0, a5, &pos);
+  VecLinearCombination(&pCam.CamPoint_A4.Target_C, c0, &pCam.CamPoint_A4.Campos_0, c1, &pos);
   PSVECSubtract(&pCam.CamPoint_A4.Target_C, &pCam.CamPoint_A4.Campos_0, &src);
   src.y = 0.0;
   PSVECCrossProduct(&axis, &src, &axb);
@@ -3498,17 +3552,17 @@ LABEL_40:
   PSMTXMultVec(m, &pCam.CamPoint_A4.Target_C, &pCam.CamPoint_A4.Target_C);
   PSMTXMultVec(m, &pCam.CamPoint_A4.Campos_0, &pCam.CamPoint_A4.Campos_0);
   PSMTXRotRad(m, 0x79, pPL->ang_A0.y);
-  PSMTXMultVecSR(m, &v54, &a_b);
+  PSMTXMultVecSR(m, &vec4, &a_b);
   if ( PSVECDotProduct(&a_b, &src) >= 0.0 )
   {
     move_z_1209 = 0.0;
   }
   else
   {
-    PSVECSubtract(&pos_old_1212, &pPL->pos_94, &v51);
+    PSVECSubtract(&pos_old_1212, &pPL->pos_94, &vec3);
     pos_old_1212 = pPL->pos_94;
-    PSMTXMultVecSR(inv, &v51, &v51);
-    move_z_1209 = v51.z + move_z_1209;
+    PSMTXMultVecSR(inv, &vec3, &vec3);
+    move_z_1209 = vec3.z + move_z_1209;
     if ( (this->m_back_play_758 < (double)move_z_1209 || -this->m_back_play_758 > move_z_1209) && !edge_camera_1214 )
       this->r2_36 = 0;
   }
@@ -3528,37 +3582,30 @@ LABEL_40:
   CamSmth.m_flag_F8 |= 1u;
   if ( v35 == 1 )
   {
-    m_behind_A_ratio_76C = this->m_behind_A_ratio_76C;
+    behind_A_ratio = this->m_behind_A_ratio_76C;
     CamSmth.m_flag_F8 |= 1u;
-    CamSmth.m_ratio_FC = m_behind_A_ratio_76C;
+    CamSmth.m_ratio_FC = behind_A_ratio;
   }
 LABEL_94:
   pos_old_1212 = pPL->pos_94;
 }
-// 815C58: using guessed type float rate_1220;
-// 815C5C: using guessed type int mI_1219;
-// 815C60: using guessed type int nI_1218;
-// 870E0C: using guessed type float move_z_1209;
-// 870E10: using guessed type int c_rno_1215;
-// 870E14: using guessed type int key_flg_1216;
-// 870E18: using guessed type int edge_camera_1214;
-// 870E1C: using guessed type int init_flg_1213;
 
 //======================================================================
 // CameraControl::Comeback
 // FO: 0x002F58A0 | RVA: 0x002F64A0 | VA: 0x006F64A0 | address: VERIFIED
 // 1.1.0 FO: 0x002F6200 | RVA: 0x002F6E00 | VA: 0x006F6E00 | code: same
 // called by: Event::ExeEndEvt, EventMgr::EvtReadExec, EventMgr::EvtReadExecEx, EventMgr::EvtReadExecFadeCnt, EventMgr::EvtReadExec_BlackOut, MercSysInitRoom, MercSysMoveStart, MercSysResultMove (+475 more)
+// call: __thiscall
 //======================================================================
-void __thiscall CameraControl::Comeback(CameraControl *this, uint32_t flag)
+void CameraControl::Comeback(CameraControl *this, uint32_t flag)
 {
-  uint32_t m_system_flag_2C; // eax
-  uint32_t v3; // eax
-  uint32_t v4; // edx
+  uint32_t system_flag;
+  uint32_t v3;
+  uint32_t v4;
 
-  m_system_flag_2C = this->m_system_flag_2C;
+  system_flag = this->m_system_flag_2C;
   this->pCamData_5C = (uint8_t *)pG->pCamRoom_4F28;
-  v3 = m_system_flag_2C & 0xFFFFFFE7 | 0x10;
+  v3 = system_flag & 0xFFFFFFE7 | 0x10;
   v4 = this->m_state_flag_30 & 0xFFFFFFBB | 0x40;
   this->m_system_flag_2C = v3;
   this->m_state_flag_30 = v4;
@@ -3572,23 +3619,24 @@ void __thiscall CameraControl::Comeback(CameraControl *this, uint32_t flag)
 // FO: 0x002F58F0 | RVA: 0x002F64F0 | VA: 0x006F64F0 | address: VERIFIED
 // 1.1.0 FO: 0x002F6250 | RVA: 0x002F6E50 | VA: 0x006F6E50 | code: same
 // called by: CameraControl::UpCutCall, R20bDoorEventMain, R20bStartCameraMain, R20cDoorOpenMain, R20cExecCageMain, R20cExecShootKaigaOpenMain, R20fSwitchMain, R20fSwitchMove (+397 more)
+// call: __thiscall
 //======================================================================
-void __thiscall CameraControl::CutCall(CameraControl *this, int8_t cutNo)
+void CameraControl::CutCall(CameraControl *this, int8_t cutNo)
 {
-  uint8_t *pCamData_5C; // edx
-  char v4; // al
-  CUT_INFO *v5; // ecx
+  uint8_t *pCamData;
+  char v4;
+  CUT_INFO *pCut;
 
-  pCamData_5C = this->pCamData_5C;
+  pCamData = this->pCamData_5C;
   v4 = 0;
-  v5 = (CUT_INFO *)(pCamData_5C + 0x10);
-  if ( pCamData_5C[5] )
+  pCut = (CUT_INFO *)(pCamData + 0x10);
+  if ( pCamData[5] )
   {
-    while ( cutNo != v5->pCdat_C->No_1 )
+    while ( cutNo != pCut->pCdat_C->No_1 )
     {
       ++v4;
-      ++v5;
-      if ( v4 >= (int)pCamData_5C[5] )
+      ++pCut;
+      if ( v4 >= (int)pCamData[5] )
         return;
     }
     this->m_attach_num_2 = 0;
@@ -3600,7 +3648,7 @@ void __thiscall CameraControl::CutCall(CameraControl *this, int8_t cutNo)
     this->m_p_attach_4[1] = 0;
     this->m_p_model_10[2] = 0;
     this->m_p_attach_4[2] = 0;
-    CameraControl::switchCamera(this, v5);
+    CameraControl::switchCamera(this, pCut);
     this->m_system_flag_2C |= 8u;
     this->m_state_flag_30 |= 4u;
   }
@@ -3611,70 +3659,71 @@ void __thiscall CameraControl::CutCall(CameraControl *this, int8_t cutNo)
 // FO: 0x002F5990 | RVA: 0x002F6590 | VA: 0x006F6590 | address: VERIFIED
 // 1.1.0 FO: 0x002F62F0 | RVA: 0x002F6EF0 | VA: 0x006F6EF0 | code: same
 // called by: CameraControl::roomInit, CameraMove
+// call: __thiscall
 //======================================================================
-void __thiscall CameraControl::Move(CameraControl *this)
+void CameraControl::Move(CameraControl *this)
 {
-  CUT_INFO *m_pCut_718; // eax
-  cCamera *m_pProc_710; // eax
-  double v4; // st7
-  float Ret; // [esp+4h] [ebp-10h] BYREF
-  float v6; // [esp+8h] [ebp-Ch]
-  float v7; // [esp+Ch] [ebp-8h]
-  float v8; // [esp+10h] [ebp-4h]
+  CUT_INFO *pCut;
+  cCamera *pProc;
+  double v4;
+  float Ret;
+  float v6;
+  float v7;
+  float v8;
 
   if ( (pG->Flags_STATUS_0_501C[0] & STA_SUB_SCRN) == 0 && (this->be_flag_28 & 1) != 0 )
   {
-    m_pCut_718 = this->m_pCut_718;
+    pCut = this->m_pCut_718;
     this->m_state_flag_30 &= ~1u;
-    if ( m_pCut_718 )
-      CameraControl::CalcAim(this, m_pCut_718->pCdat_C);
+    if ( pCut )
+      CameraControl::CalcAim(this, pCut->pCdat_C);
     switch ( this->r0_34 )
     {
-      case 1u:
+      case 1:
         CameraControl::r0_Fix(this);
         break;
-      case 2u:
+      case 2:
         CameraControl::r0_Pan(this);
         break;
-      case 3u:
+      case 3:
         CameraControl::r0_Track(this);
         break;
-      case 4u:
+      case 4:
         CameraControl::r0_RailPan(this);
         break;
-      case 5u:
+      case 5:
         CamSmth.m_ratio_FC = 0.0;
         this->m_pProc_710->move(this->m_pProc_710);
-        m_pProc_710 = this->m_pProc_710;
-        qmemcpy(&this->m_camera_38, &m_pProc_710->camData_4.CamPoint_A4, sizeof(this->m_camera_38));
-        if ( m_pProc_710[1].__vftable == (cCamera_vtbl *)1 )
+        pProc = this->m_pProc_710;
+        qmemcpy(&this->m_camera_38, &pProc->camData_4.CamPoint_A4, sizeof(this->m_camera_38));
+        if ( pProc[1].__vftable == (cCamera_vtbl *)1 )
         {
-          if ( m_pProc_710 )
+          if ( pProc )
           {
-            m_pProc_710->cCamera_dtor(m_pProc_710, 1);
+            pProc->cCamera_dtor(pProc, 1);
             this->m_pProc_710 = 0;
           }
           this->r0_34 = 0;
         }
         break;
-      case 6u:
+      case 6:
         CameraControl::r0_RailBehind(this);
         break;
-      case 7u:
+      case 7:
         CameraControl::r0_Free(this);
         break;
-      case 0xAu:
+      case 0xA:
         CameraQuasiFPS::move(&this->m_QuasiFPS_278);
         qmemcpy(&this->m_camera_38, &this->m_QuasiFPS_278.CamPoint_A4, sizeof(this->m_camera_38));
         break;
-      case 0xBu:
-      case 0xFu:
+      case 0xB:
+      case 0xF:
         goto LABEL_18;
-      case 0xCu:
-      case 0xDu:
-      case 0x10u:
-      case 0x11u:
-      case 0x12u:
+      case 0xC:
+      case 0xD:
+      case 0x10:
+      case 0x11:
+      case 0x12:
         CamSmth.m_ratio_FC = 0.0;
 LABEL_18:
         this->m_pProc_710->move(this->m_pProc_710);
@@ -3708,15 +3757,15 @@ LABEL_18:
       qmemcpy(&pG->Camera_74, &CamCtrl.Camera_60, sizeof(pG->Camera_74));
   }
 }
-// 815C84: using guessed type float gain_1164;
 
 //======================================================================
 // CameraControl::UpCutCall
 // FO: 0x002F5CD0 | RVA: 0x002F68D0 | VA: 0x006F68D0 | address: VERIFIED
 // 1.1.0 FO: 0x002F6630 | RVA: 0x002F7230 | VA: 0x006F7230 | code: same
 // called by: nobody found
+// call: __thiscall
 //======================================================================
-void __thiscall CameraControl::UpCutCall(
+void CameraControl::UpCutCall(
         CameraControl *this,
         int8_t cutNo,
         Vec *pos,
@@ -3724,19 +3773,19 @@ void __thiscall CameraControl::UpCutCall(
         Vec *scale,
         uint32_t type)
 {
-  uint8_t *pCamRoom_4F28; // edx
+  uint8_t *pCamRoom;
 
   if ( type )
   {
     if ( type != 1 )
       goto LABEL_6;
-    pCamRoom_4F28 = (uint8_t *)pG->pCamRoom_4F28;
+    pCamRoom = (uint8_t *)pG->pCamRoom_4F28;
   }
   else
   {
-    pCamRoom_4F28 = (uint8_t *)pG->pCamCore_4F24;
+    pCamRoom = (uint8_t *)pG->pCamCore_4F24;
   }
-  this->pCamData_5C = pCamRoom_4F28;
+  this->pCamData_5C = pCamRoom;
 LABEL_6:
   if ( pos )
     this->upcut_pos_72C = *pos;
@@ -3752,17 +3801,18 @@ LABEL_6:
 // FO: 0x002F5D90 | RVA: 0x002F6990 | VA: 0x006F6990 | address: VERIFIED
 // 1.1.0 FO: 0x002F66F0 | RVA: 0x002F72F0 | VA: 0x006F72F0 | code: same
 // called by: cPlayer::endCamera, pl_R1_ObjPush
+// call: __thiscall
 //======================================================================
-void __thiscall CameraControl::endPushObject(CameraControl *this)
+void CameraControl::endPushObject(CameraControl *this)
 {
-  cCamera *m_pProc_710; // ecx
-  uint32_t v3; // eax
-  uint32_t v4; // edx
+  cCamera *pProc;
+  uint32_t v3;
+  uint32_t v4;
 
-  m_pProc_710 = this->m_pProc_710;
-  if ( m_pProc_710 )
+  pProc = this->m_pProc_710;
+  if ( pProc )
   {
-    m_pProc_710->cCamera_dtor(m_pProc_710, 1);
+    pProc->cCamera_dtor(pProc, 1);
     this->m_pProc_710 = 0;
   }
   v3 = this->m_system_flag_2C & 0xFFFFFFE7 | 0x10;
@@ -3780,17 +3830,18 @@ void __thiscall CameraControl::endPushObject(CameraControl *this)
 // FO: 0x002F5E00 | RVA: 0x002F6A00 | VA: 0x006F6A00 | address: VERIFIED
 // 1.1.0 FO: 0x002F6760 | RVA: 0x002F7360 | VA: 0x006F7360 | code: same
 // called by: R504_Event_Function_82A0, r100_MesGanado, r123_MesGanado_mb, r31c_KrauserCorpseMes
+// call: __thiscall
 //======================================================================
-void __thiscall CameraControl::EndLookDownEm(CameraControl *this)
+void CameraControl::EndLookDownEm(CameraControl *this)
 {
-  cCamera *m_pProc_710; // ecx
-  uint32_t v3; // eax
-  uint32_t v4; // edx
+  cCamera *pProc;
+  uint32_t v3;
+  uint32_t v4;
 
-  m_pProc_710 = this->m_pProc_710;
-  if ( m_pProc_710 )
+  pProc = this->m_pProc_710;
+  if ( pProc )
   {
-    m_pProc_710->cCamera_dtor(m_pProc_710, 1);
+    pProc->cCamera_dtor(pProc, 1);
     this->m_pProc_710 = 0;
   }
   v3 = this->m_system_flag_2C & 0xFFFFFFE7 | 0x10;
@@ -3809,22 +3860,23 @@ void __thiscall CameraControl::EndLookDownEm(CameraControl *this)
 // FO: 0x002F5E80 | RVA: 0x002F6A80 | VA: 0x006F6A80 | address: VERIFIED
 // 1.1.0 FO: 0x002F67E0 | RVA: 0x002F73E0 | VA: 0x006F73E0 | code: same
 // called by: SubScreenExec, cPlayer::endCamera, gameDiedemo, wep13_r3_down00, wep14_r2_down, wep51_r2_down, wep51_r2_set
+// call: __thiscall
 //======================================================================
-void __thiscall CameraControl::endScope(CameraControl *this)
+void CameraControl::endScope(CameraControl *this)
 {
-  cCamera *m_pProc_710; // ecx
-  uint32_t v3; // eax
-  uint32_t v4; // edx
+  cCamera *pProc;
+  uint32_t v3;
+  uint32_t v4;
 
   if ( (pG->Flags_STATUS_0_501C[0] & STA_SCOPE_CAMERA) != 0 )
   {
     pG->Flags_STATUS_0_501C[0] &= ~STA_SCOPE_CAMERA;
     pG->Flags_STATUS_0_501C[0] &= ~STA_LOOK_THROUGH;
     pG->Flags_DISP_0_58 &= ~DPF_PL;
-    m_pProc_710 = this->m_pProc_710;
-    if ( m_pProc_710 )
+    pProc = this->m_pProc_710;
+    if ( pProc )
     {
-      m_pProc_710->cCamera_dtor(m_pProc_710, 1);
+      pProc->cCamera_dtor(pProc, 1);
       this->m_pProc_710 = 0;
     }
     v3 = this->m_system_flag_2C & 0xFFFFFFE7 | 0x10;
@@ -3843,21 +3895,22 @@ void __thiscall CameraControl::endScope(CameraControl *this)
 // FO: 0x002F5F30 | RVA: 0x002F6B30 | VA: 0x006F6B30 | address: VERIFIED
 // 1.1.0 FO: 0x002F6890 | RVA: 0x002F7490 | VA: 0x006F7490 | code: same
 // called by: SceEventStart, SubScreenExec, cPlayer::endCamera, r101_Event00, r126_Event00_mb, r127_Event00_mb
+// call: __thiscall
 //======================================================================
-void __thiscall CameraControl::LowerBinocular(CameraControl *this)
+void CameraControl::LowerBinocular(CameraControl *this)
 {
-  cCamera *m_pProc_710; // ecx
-  uint32_t v3; // eax
-  uint32_t v4; // edx
+  cCamera *pProc;
+  uint32_t v3;
+  uint32_t v4;
 
   pG->Flags_STATUS_0_501C[0] &= ~STA_CAM_SHOULDER;
   pG->Flags_STATUS_0_501C[0] &= ~STA_LOOK_THROUGH;
   triggeredChecked = 1;
   pG->Flags_DISP_0_58 &= ~DPF_PL;
-  m_pProc_710 = this->m_pProc_710;
-  if ( m_pProc_710 )
+  pProc = this->m_pProc_710;
+  if ( pProc )
   {
-    m_pProc_710->cCamera_dtor(m_pProc_710, 1);
+    pProc->cCamera_dtor(pProc, 1);
     this->m_pProc_710 = 0;
   }
   v3 = this->m_system_flag_2C & 0xFFFFFFE7 | 0x10;
@@ -3869,24 +3922,24 @@ void __thiscall CameraControl::LowerBinocular(CameraControl *this)
     this->m_system_flag_2C = v3 & 0xFFFFFFDF;
   CameraControl::Check(this);
 }
-// 863A5B: using guessed type char triggeredChecked;
 
 //======================================================================
 // CameraControl::endBattery
 // FO: 0x002F5FE0 | RVA: 0x002F6BE0 | VA: 0x006F6BE0 | address: VERIFIED
 // 1.1.0 FO: 0x002F6940 | RVA: 0x002F7540 | VA: 0x006F7540 | code: same
 // called by: R513_moveObject_3B9650
+// call: __thiscall
 //======================================================================
-void __thiscall CameraControl::endBattery(CameraControl *this)
+void CameraControl::endBattery(CameraControl *this)
 {
-  cCamera *m_pProc_710; // ecx
-  uint32_t v3; // eax
-  uint32_t v4; // edx
+  cCamera *pProc;
+  uint32_t v3;
+  uint32_t v4;
 
-  m_pProc_710 = this->m_pProc_710;
-  if ( m_pProc_710 )
+  pProc = this->m_pProc_710;
+  if ( pProc )
   {
-    m_pProc_710->cCamera_dtor(m_pProc_710, 1);
+    pProc->cCamera_dtor(pProc, 1);
     this->m_pProc_710 = 0;
   }
   v3 = this->m_system_flag_2C & 0xFFFFFFE7 | 0x10;
@@ -3904,28 +3957,29 @@ void __thiscall CameraControl::endBattery(CameraControl *this)
 // FO: 0x002F6050 | RVA: 0x002F6C50 | VA: 0x006F6C50 | address: VERIFIED
 // 1.1.0 FO: 0x002F69B0 | RVA: 0x002F75B0 | VA: 0x006F75B0 | code: same
 // called by: R500_InitializeCutsceneSequence, gameRoomInit, r101_Event00, r101_Event20, r126_Event00_mb, r127_Event00_mb
+// call: __thiscall
 //======================================================================
-void __thiscall CameraControl::roomInit(CameraControl *this)
+void CameraControl::roomInit(CameraControl *this)
 {
-  uint32_t m_system_flag_2C; // eax
-  char *pCamData_5C; // [esp+4h] [ebp-Ch]
+  uint32_t system_flag;
+  char *pCamData;
 
   pG->Flags_STATUS_0_501C[0] |= STA_CAMERA;
   if ( this->pCamData_5C )
   {
-    pCamData_5C = (char *)this->pCamData_5C;
+    pCamData = (char *)this->pCamData_5C;
     this->m_system_flag_2C = 0x10;
-    switch ( (unsigned __int8)cameraDataVersion(pCamData_5C) )
+    switch ( (uint8_t)cameraDataVersion(pCamData) )
     {
       case 0xFF:
-      case 0u:
-      case 1u:
+      case 0:
+      case 1:
         LOBYTE(this->be_flag_28) |= 1u;
         this->m_system_flag_2C |= 1u;
         break;
-      case 2u:
-      case 3u:
-      case 4u:
+      case 2:
+      case 3:
+      case 4:
         LOBYTE(this->be_flag_28) |= 1u;
         break;
       default:
@@ -3965,11 +4019,11 @@ LABEL_5:
   this->m_p_model_10[2] = 0;
   this->m_p_attach_4[2] = 0;
   this->m_system_flag_2C |= 2u;
-  m_system_flag_2C = this->m_system_flag_2C;
+  system_flag = this->m_system_flag_2C;
   if ( (pG->Flags_SYSTEM_0_54 & SYS_DOORDEMO) != 0 )
   {
     this->r0_34 = 0;
-    this->m_system_flag_2C = m_system_flag_2C | 8;
+    this->m_system_flag_2C = system_flag | 8;
   }
   this->m_pExtraCamera_250 = 0;
   this->m_pProc_710 = 0;

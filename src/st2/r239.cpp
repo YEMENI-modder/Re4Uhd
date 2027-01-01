@@ -42,7 +42,7 @@ void wrap_SceUpCut_5BAFA0()
 // name: GUESS (was unnamed in the original listing)
 // called by: R239InitA_mb, R239InitB_mb
 //======================================================================
-void __cdecl R239_setupElevatorTriggers_5BAFC0(char a1)
+void R239_setupElevatorTriggers_5BAFC0(char a1)
 {
   SmdSetTrans(0x31, 1);
   SceAtSetEnable(0x1Au, 1);
@@ -57,7 +57,7 @@ void __cdecl R239_setupElevatorTriggers_5BAFC0(char a1)
     SceAtSetEnable(0x18u, 1);
     SceAtSetEnable(0x19u, 0);
     SceAtSetEnable(0x1Bu, 1);
-    *(_WORD *)&SceAtPtr(7u)->EventParameters_5C.buffer[2] = 1;
+    *(uint16_t *)&SceAtPtr(7u)->EventParameters_5C.buffer[2] = 1;
     SceAtSetActColor(3u, ACTCOL_NORMAL);
     SceAtPtr(3u)->id_35 = SCE_TYPE_EXEC;
     SceAtDataSet_exec(3u, SCE_LEVEL_ANY, 0, wrap_SceUpCut_5BAFA0, 0, 1u);
@@ -73,7 +73,7 @@ void __cdecl R239_setupElevatorTriggers_5BAFC0(char a1)
     SceAtSetEnable(0x18u, 0);
     SceAtSetEnable(0x19u, 1);
     SceAtSetEnable(0x1Bu, 0);
-    *(_WORD *)&SceAtPtr(7u)->EventParameters_5C.buffer[2] = 0;
+    *(uint16_t *)&SceAtPtr(7u)->EventParameters_5C.buffer[2] = 0;
   }
 }
 
@@ -84,15 +84,15 @@ void __cdecl R239_setupElevatorTriggers_5BAFC0(char a1)
 // name: GUESS (was unnamed in the original listing)
 // called by: R239InitA_mb, R239InitB_mb, R239_elevatorPrompt_5BC510
 //======================================================================
-cSat *__cdecl R239_rebuildCollision_5BB120(char a1)
+cSat *R239_rebuildCollision_5BB120(char a1)
 {
-  cSat *result; // eax
-  cObjScr *ObjPtr; // eax
-  cObjScr *v3; // eax
-  cObjScr *v4; // eax
-  cObjScr *v5; // eax
-  Vec pPos; // [esp+0h] [ebp-1Ch] BYREF
-  Vec pAng; // [esp+Ch] [ebp-10h] BYREF
+  cSat *result;
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  cObjScr *scrObj2;
+  cObjScr *scrObj3;
+  Vec pPos;
+  Vec pAng;
 
   if ( g_R239_work->satPtr_6C8 )
     cSatMgr::destroy(&EatMgr, g_R239_work->satPtr_6C8);
@@ -101,15 +101,15 @@ cSat *__cdecl R239_rebuildCollision_5BB120(char a1)
     ObjPtr = SmdGetObjPtr(0x15);
     if ( ObjPtr )
       ObjPtr->ang_A0.y = flt_82E9B8;
-    v3 = SmdGetObjPtr(0x15);
-    if ( v3 )
-      v3->matUpdate(v3);
-    v4 = SmdGetObjPtr(0x16);
-    if ( v4 )
-      v4->ang_A0.y = flt_82E9B8;
-    v5 = SmdGetObjPtr(0x16);
-    if ( v5 )
-      v5->matUpdate(v5);
+    scrObj = SmdGetObjPtr(0x15);
+    if ( scrObj )
+      scrObj->matUpdate(scrObj);
+    scrObj2 = SmdGetObjPtr(0x16);
+    if ( scrObj2 )
+      scrObj2->ang_A0.y = flt_82E9B8;
+    scrObj3 = SmdGetObjPtr(0x16);
+    if ( scrObj3 )
+      scrObj3->matUpdate(scrObj3);
     SceAtSetEnable(5u, 1);
     SceAtSetEnable(6u, 0);
     pAng.x = 0.0;
@@ -135,7 +135,6 @@ cSat *__cdecl R239_rebuildCollision_5BB120(char a1)
   g_R239_work->satPtr_6C8 = result;
   return result;
 }
-// 82E9B8: using guessed type float flt_82E9B8;
 
 //======================================================================
 // R239EventS00_mb
@@ -143,11 +142,11 @@ cSat *__cdecl R239_rebuildCollision_5BB120(char a1)
 // 1.1.0 FO: 0x005BBAC0 | RVA: 0x005BC6C0 | VA: 0x009BC6C0 | code: same
 // address taken by: R239Init
 //======================================================================
-void __cdecl R239EventS00_mb()
+void R239EventS00_mb()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  Vec ang; // [esp+Ch] [ebp-1Ch] BYREF
-  Vec pos; // [esp+18h] [ebp-10h] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  Vec ang;
+  Vec pos;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x4000000u;
@@ -173,7 +172,7 @@ void __cdecl R239EventS00_mb()
 // 1.1.0 FO: 0x005BBBE0 | RVA: 0x005BC7E0 | VA: 0x009BC7E0 | code: same
 // address taken by: R239Init
 //======================================================================
-void __cdecl __noreturn r239_checkBgmPlay_mb()
+void r239_checkBgmPlay_mb()
 {
   while ( 1 )
   {
@@ -193,29 +192,29 @@ void __cdecl __noreturn r239_checkBgmPlay_mb()
 // 1.1.0 FO: 0x005BBC70 | RVA: 0x005BC870 | VA: 0x009BC870 | code: same
 // address taken by: R239InitA_mb, r239_exec3rdEmSet_end_mb
 //======================================================================
-void __cdecl r239_checkEmReset_mb()
+void r239_checkEmReset_mb()
 {
-  cEmBarred *emBarred_D8; // ecx
-  cEmBarred *emBarred_DC; // ecx
-  int v2; // edi
-  cEmWrap *v3; // esi
-  unsigned int v4; // esi
-  cEmWrap *v5; // edi
-  int v6; // eax
-  cEmWrap *v7; // esi
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  uint32_t v9; // [esp+Ch] [ebp-5Ch]
-  unsigned int v10; // [esp+10h] [ebp-58h]
-  cEmWrap v11[4]; // [esp+14h] [ebp-54h] BYREF
-  _DWORD v12[4]; // [esp+44h] [ebp-24h]
-  _DWORD v13[4]; // [esp+54h] [ebp-14h] BYREF
+  cEmBarred *emBarred;
+  cEmBarred *emBarred2;
+  int v2;
+  cEmWrap *emWrap;
+  uint32_t v4;
+  cEmWrap *emWrap2;
+  int v6;
+  cEmWrap *emWrap3;
+  ROOM_SAVE_DATA *RoomSavePtr;
+  uint32_t sceCountEmAliveRet;
+  uint32_t v10;
+  cEmWrap emWrap4[4];
+  uint32_t v12[4];
+  uint32_t v13[4];
 
-  emBarred_D8 = g_R239_work->emBarred_D8;
-  if ( emBarred_D8 )
-    cEmBarred::setOpened(emBarred_D8);
-  emBarred_DC = g_R239_work->emBarred_DC;
-  if ( emBarred_DC )
-    cEmBarred::setOpened(emBarred_DC);
+  emBarred = g_R239_work->emBarred_D8;
+  if ( emBarred )
+    cEmBarred::setOpened(emBarred);
+  emBarred2 = g_R239_work->emBarred_DC;
+  if ( emBarred2 )
+    cEmBarred::setOpened(emBarred2);
   v2 = 3;
   v10 = 0;
   memset(v13, 0, sizeof(v13));
@@ -223,42 +222,42 @@ void __cdecl r239_checkEmReset_mb()
   v12[1] = 0xFC;
   v12[2] = 0xFD;
   v12[3] = 0xFE;
-  v3 = v11;
+  emWrap = emWrap4;
   do
   {
-    cEmWrap::cEmWrap(v3++);
+    cEmWrap::cEmWrap(emWrap++);
     --v2;
   }
   while ( v2 >= 0 );
-  v9 = SceCountEmAlive(0x10, 0x20);
-  if ( v9 < 5 )
-    v9 = 5;
+  sceCountEmAliveRet = SceCountEmAlive(0x10, 0x20);
+  if ( sceCountEmAliveRet < 5 )
+    sceCountEmAliveRet = 5;
   while ( 1 )
   {
-    if ( SceCountEmAlive(0x10, 0x20) < v9 )
+    if ( SceCountEmAlive(0x10, 0x20) < sceCountEmAliveRet )
     {
       v4 = 0;
-      v5 = v11;
+      emWrap2 = emWrap4;
       while ( v13[v4] )
       {
-        LOBYTE(v6) = cEmWrap::ckResetEnable(v5);
+        LOBYTE(v6) = cEmWrap::ckResetEnable(emWrap2);
         if ( v6 == 1 )
         {
           ++v10;
-          v7 = &v11[v4];
-          cEmWrap::setReset_0(v7);
-          cEmWrap::setFlag(v7, 1);
+          emWrap3 = &emWrap4[v4];
+          cEmWrap::setReset_0(emWrap3);
+          cEmWrap::setFlag(emWrap3, 1);
           goto LABEL_18;
         }
         ++v4;
-        ++v5;
+        ++emWrap2;
         if ( v4 >= 4 )
           goto LABEL_19;
       }
-      if ( cEmWrap::setEm(&v11[v4], v12[v4], 4, 1, 0, 0) == 1 )
+      if ( cEmWrap::setEm(&emWrap4[v4], v12[v4], 4, 1, 0, 0) == 1 )
       {
         ++v10;
-        cEmWrap::setFlag(&v11[v4], 1);
+        cEmWrap::setFlag(&emWrap4[v4], 1);
         v13[v4] = 1;
       }
 LABEL_18:
@@ -280,20 +279,20 @@ LABEL_19:
 // 1.1.0 FO: 0x005BBE40 | RVA: 0x005BCA40 | VA: 0x009BCA40 | code: same
 // called by: r239_exec3rdEmSet_mb
 //======================================================================
-void __cdecl r239_exec3rdEmSet_end_mb()
+void r239_exec3rdEmSet_end_mb()
 {
-  cEmWrap *p_emWrap_650; // esi
-  cEmWrap *p_emWrap_65C; // esi
-  cEmWrap *p_emWrap_668; // esi
-  cEmWrap *p_emWrap_674; // esi
-  cEmWrap *p_emWrap_680; // esi
-  float v5; // [esp+4h] [ebp-20h]
-  float v6; // [esp+4h] [ebp-20h]
-  float v7; // [esp+4h] [ebp-20h]
-  float v8; // [esp+4h] [ebp-20h]
-  float v9; // [esp+4h] [ebp-20h]
-  Vec v10; // [esp+8h] [ebp-1Ch] BYREF
-  Vec v11; // [esp+14h] [ebp-10h] BYREF
+  cEmWrap *p_emWrap;
+  cEmWrap *p_emWrap2;
+  cEmWrap *p_emWrap3;
+  cEmWrap *p_emWrap4;
+  cEmWrap *p_emWrap5;
+  float v5;
+  float v6;
+  float v7;
+  float v8;
+  float v9;
+  Vec vec2;
+  Vec vec3;
 
   cEmWrap::setNoSuspend(&g_R239_work->emWrap_6B0, 0);
   cEmWrap::setNoSuspend(&g_R239_work->emWrap_6BC, 0);
@@ -306,41 +305,41 @@ void __cdecl r239_exec3rdEmSet_end_mb()
   cEmWrap::setNoSuspend(&g_R239_work->emWrap_698, 0);
   cEmWrap::setNoSuspend(&g_R239_work->emWrap_6A4, 0);
   pPL->setNoSuspend(pPL, 0);
-  p_emWrap_650 = &g_R239_work->emWrap_650;
+  p_emWrap = &g_R239_work->emWrap_650;
   v5 = g_R239_work->field_63C;
   cEmWrap::setPos(&g_R239_work->emWrap_650, &g_R239_work->field_600);
-  v11.x = 0.0;
-  v11.y = v5;
-  v11.z = 0.0;
-  cEmWrap::setAng(p_emWrap_650, &v11);
-  p_emWrap_65C = &g_R239_work->emWrap_65C;
+  vec3.x = 0.0;
+  vec3.y = v5;
+  vec3.z = 0.0;
+  cEmWrap::setAng(p_emWrap, &vec3);
+  p_emWrap2 = &g_R239_work->emWrap_65C;
   v6 = g_R239_work->field_640;
   cEmWrap::setPos(&g_R239_work->emWrap_65C, &g_R239_work->field_60C);
-  v10.x = 0.0;
-  v10.y = v6;
-  v10.z = 0.0;
-  cEmWrap::setAng(p_emWrap_65C, &v10);
-  p_emWrap_668 = &g_R239_work->emWrap_668;
+  vec2.x = 0.0;
+  vec2.y = v6;
+  vec2.z = 0.0;
+  cEmWrap::setAng(p_emWrap2, &vec2);
+  p_emWrap3 = &g_R239_work->emWrap_668;
   v7 = g_R239_work->field_644;
   cEmWrap::setPos(&g_R239_work->emWrap_668, &g_R239_work->field_618);
-  v11.x = 0.0;
-  v11.y = v7;
-  v11.z = 0.0;
-  cEmWrap::setAng(p_emWrap_668, &v11);
-  p_emWrap_674 = &g_R239_work->emWrap_674;
+  vec3.x = 0.0;
+  vec3.y = v7;
+  vec3.z = 0.0;
+  cEmWrap::setAng(p_emWrap3, &vec3);
+  p_emWrap4 = &g_R239_work->emWrap_674;
   v8 = g_R239_work->field_648;
   cEmWrap::setPos(&g_R239_work->emWrap_674, &g_R239_work->field_624);
-  v10.x = 0.0;
-  v10.y = v8;
-  v10.z = 0.0;
-  cEmWrap::setAng(p_emWrap_674, &v10);
-  p_emWrap_680 = &g_R239_work->emWrap_680;
+  vec2.x = 0.0;
+  vec2.y = v8;
+  vec2.z = 0.0;
+  cEmWrap::setAng(p_emWrap4, &vec2);
+  p_emWrap5 = &g_R239_work->emWrap_680;
   v9 = g_R239_work->field_64C;
   cEmWrap::setPos(&g_R239_work->emWrap_680, &g_R239_work->field_630);
-  v11.x = 0.0;
-  v11.y = v9;
-  v11.z = 0.0;
-  cEmWrap::setAng(p_emWrap_680, &v11);
+  vec3.x = 0.0;
+  vec3.y = v9;
+  vec3.z = 0.0;
+  cEmWrap::setAng(p_emWrap5, &vec3);
   SceEventEnd(0);
   SceExec(0x14u, r239_checkEmReset_mb, 0, 0, SCE_PRIO_2, 0);
 }
@@ -353,52 +352,52 @@ void __cdecl r239_exec3rdEmSet_end_mb()
 //======================================================================
 void r239_exec3rdEmSet_mb()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  R239_WORK_mb *v1; // eax
-  double AngY; // st7
-  cEmWrap *p_emWrap_65C; // ecx
-  double v4; // st7
-  cEmWrap *p_emWrap_668; // ecx
-  double v6; // st7
-  cEmWrap *p_emWrap_674; // ecx
-  double v8; // st7
-  R239_WORK_mb *v9; // eax
-  double v10; // st7
-  R239_WORK_mb *v11; // eax
-  R239_WORK_mb *v12; // esi
-  R239_WORK_mb *v13; // esi
-  R239_WORK_mb *v14; // esi
-  R239_WORK_mb *v15; // esi
-  R239_WORK_mb *v16; // esi
-  cEmWrap *p_emWrap_650; // esi
-  cEmWrap *v18; // esi
-  cEmWrap *v19; // esi
-  cEmWrap *v20; // esi
-  cEmWrap *p_emWrap_680; // esi
-  float v22; // [esp+0h] [ebp-20h]
-  float v23; // [esp+0h] [ebp-20h]
-  float v24; // [esp+0h] [ebp-20h]
-  float v25; // [esp+0h] [ebp-20h]
-  float v26; // [esp+0h] [ebp-20h]
-  Vec v27; // [esp+4h] [ebp-1Ch] BYREF
-  Vec v28; // [esp+10h] [ebp-10h] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  R239_WORK_mb *r239Work;
+  double AngY;
+  cEmWrap *p_emWrap;
+  double angY;
+  cEmWrap *p_emWrap2;
+  double angY2;
+  cEmWrap *p_emWrap3;
+  double angY3;
+  R239_WORK_mb *r239Work2;
+  double angY4;
+  R239_WORK_mb *r239Work3;
+  R239_WORK_mb *r239Work4;
+  R239_WORK_mb *r239Work5;
+  R239_WORK_mb *r239Work6;
+  R239_WORK_mb *r239Work7;
+  R239_WORK_mb *r239Work8;
+  cEmWrap *p_emWrap4;
+  cEmWrap *p_emWrap5;
+  cEmWrap *p_emWrap6;
+  cEmWrap *p_emWrap7;
+  cEmWrap *p_emWrap8;
+  float v22;
+  float v23;
+  float v24;
+  float v25;
+  float v26;
+  Vec vec2;
+  Vec vec3;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x40000000u;
-  v1 = g_R239_work;
+  r239Work = g_R239_work;
   if ( g_R239_work->emBarred_D8 )
   {
     g_R239_work->emBarred_D8->setNoSuspend(g_R239_work->emBarred_D8, 1);
     cEmBarred::setOpen(g_R239_work->emBarred_D8, 0);
-    v1 = g_R239_work;
+    r239Work = g_R239_work;
   }
-  if ( v1->emBarred_DC )
+  if ( r239Work->emBarred_DC )
   {
-    v1->emBarred_DC->setNoSuspend(v1->emBarred_DC, 1);
+    r239Work->emBarred_DC->setNoSuspend(r239Work->emBarred_DC, 1);
     cEmBarred::setOpen(g_R239_work->emBarred_DC, 0);
-    v1 = g_R239_work;
+    r239Work = g_R239_work;
   }
-  cEmWrap::setEm(&v1->emWrap_650, 0xF0u, 4, 1, 1, 0);
+  cEmWrap::setEm(&r239Work->emWrap_650, 0xF0u, 4, 1, 1, 0);
   cEmWrap::setEm(&g_R239_work->emWrap_65C, 0xF1u, 4, 1, 1, 0);
   cEmWrap::setEm(&g_R239_work->emWrap_668, 0xF2u, 4, 1, 1, 0);
   cEmWrap::setEm(&g_R239_work->emWrap_674, 0xF8u, 4, 1, 1, 0);
@@ -409,21 +408,21 @@ void r239_exec3rdEmSet_mb()
   cEmWrap::getPos(&g_R239_work->emWrap_674, &g_R239_work->field_624);
   cEmWrap::getPos(&g_R239_work->emWrap_680, &g_R239_work->field_630);
   AngY = cEmWrap::getAngY(&g_R239_work->emWrap_650);
-  p_emWrap_65C = &g_R239_work->emWrap_65C;
+  p_emWrap = &g_R239_work->emWrap_65C;
   g_R239_work->field_63C = AngY;
-  v4 = cEmWrap::getAngY(p_emWrap_65C);
-  p_emWrap_668 = &g_R239_work->emWrap_668;
-  g_R239_work->field_640 = v4;
-  v6 = cEmWrap::getAngY(p_emWrap_668);
-  p_emWrap_674 = &g_R239_work->emWrap_674;
-  g_R239_work->field_644 = v6;
-  v8 = cEmWrap::getAngY(p_emWrap_674);
-  v9 = g_R239_work;
-  g_R239_work->field_648 = v8;
-  v10 = cEmWrap::getAngY(&v9->emWrap_680);
-  v11 = g_R239_work;
-  g_R239_work->field_64C = v10;
-  cEmWrap::setEm(&v11->emWrap_68C, 0xF5u, 4, 1, 1, 0);
+  angY = cEmWrap::getAngY(p_emWrap);
+  p_emWrap2 = &g_R239_work->emWrap_668;
+  g_R239_work->field_640 = angY;
+  angY2 = cEmWrap::getAngY(p_emWrap2);
+  p_emWrap3 = &g_R239_work->emWrap_674;
+  g_R239_work->field_644 = angY2;
+  angY3 = cEmWrap::getAngY(p_emWrap3);
+  r239Work2 = g_R239_work;
+  g_R239_work->field_648 = angY3;
+  angY4 = cEmWrap::getAngY(&r239Work2->emWrap_680);
+  r239Work3 = g_R239_work;
+  g_R239_work->field_64C = angY4;
+  cEmWrap::setEm(&r239Work3->emWrap_68C, 0xF5u, 4, 1, 1, 0);
   cEmWrap::setEm(&g_R239_work->emWrap_698, 0xF6u, 4, 1, 1, 0);
   cEmWrap::setEm(&g_R239_work->emWrap_6A4, 0xF7u, 4, 1, 1, 0);
   SceSetEventCancel(1, r239_exec3rdEmSet_end_mb, 0, 0xFFFFFFFF, 1);
@@ -446,51 +445,51 @@ void r239_exec3rdEmSet_mb()
   cEmWrap::setNoSuspend(&g_R239_work->emWrap_668, 1u);
   cEmWrap::setNoSuspend(&g_R239_work->emWrap_674, 1u);
   cEmWrap::setNoSuspend(&g_R239_work->emWrap_680, 1u);
-  v12 = g_R239_work;
-  v28.x = 28427.0;
-  v28.y = 0.0;
-  v28.z = -30253.0;
-  cEmWrap::setPos(&g_R239_work->emWrap_650, &v28);
-  v28.x = 0.0;
-  v28.y = -0.050000001;
-  v28.z = 0.0;
-  cEmWrap::setAng(&v12->emWrap_650, &v28);
-  v13 = g_R239_work;
-  v27.x = 28320.0;
-  v27.y = 0.0;
-  v27.z = -31210.0;
-  cEmWrap::setPos(&g_R239_work->emWrap_65C, &v27);
-  v27.x = 0.0;
-  v27.y = -0.050000001;
-  v27.z = 0.0;
-  cEmWrap::setAng(&v13->emWrap_65C, &v27);
-  v14 = g_R239_work;
-  v28.x = 29250.0;
-  v28.y = 0.0;
-  v28.z = -15550.0;
-  cEmWrap::setPos(&g_R239_work->emWrap_668, &v28);
-  v28.x = 0.0;
-  v28.y = -3.1400001;
-  v28.z = 0.0;
-  cEmWrap::setAng(&v14->emWrap_668, &v28);
-  v15 = g_R239_work;
-  v27.x = 28427.0;
-  v27.y = 0.0;
-  v27.z = -30253.0;
-  cEmWrap::setPos(&g_R239_work->emWrap_674, &v27);
-  v27.x = 0.0;
-  v27.y = -0.050000001;
-  v27.z = 0.0;
-  cEmWrap::setAng(&v15->emWrap_674, &v27);
-  v16 = g_R239_work;
-  v28.x = 28590.0;
-  v28.y = 0.0;
-  v28.z = -13870.0;
-  cEmWrap::setPos(&g_R239_work->emWrap_680, &v28);
-  v28.x = 0.0;
-  v28.y = -3.1400001;
-  v28.z = 0.0;
-  cEmWrap::setAng(&v16->emWrap_680, &v28);
+  r239Work4 = g_R239_work;
+  vec3.x = 28427.0;
+  vec3.y = 0.0;
+  vec3.z = -30253.0;
+  cEmWrap::setPos(&g_R239_work->emWrap_650, &vec3);
+  vec3.x = 0.0;
+  vec3.y = -0.050000001;
+  vec3.z = 0.0;
+  cEmWrap::setAng(&r239Work4->emWrap_650, &vec3);
+  r239Work5 = g_R239_work;
+  vec2.x = 28320.0;
+  vec2.y = 0.0;
+  vec2.z = -31210.0;
+  cEmWrap::setPos(&g_R239_work->emWrap_65C, &vec2);
+  vec2.x = 0.0;
+  vec2.y = -0.050000001;
+  vec2.z = 0.0;
+  cEmWrap::setAng(&r239Work5->emWrap_65C, &vec2);
+  r239Work6 = g_R239_work;
+  vec3.x = 29250.0;
+  vec3.y = 0.0;
+  vec3.z = -15550.0;
+  cEmWrap::setPos(&g_R239_work->emWrap_668, &vec3);
+  vec3.x = 0.0;
+  vec3.y = -3.1400001;
+  vec3.z = 0.0;
+  cEmWrap::setAng(&r239Work6->emWrap_668, &vec3);
+  r239Work7 = g_R239_work;
+  vec2.x = 28427.0;
+  vec2.y = 0.0;
+  vec2.z = -30253.0;
+  cEmWrap::setPos(&g_R239_work->emWrap_674, &vec2);
+  vec2.x = 0.0;
+  vec2.y = -0.050000001;
+  vec2.z = 0.0;
+  cEmWrap::setAng(&r239Work7->emWrap_674, &vec2);
+  r239Work8 = g_R239_work;
+  vec3.x = 28590.0;
+  vec3.y = 0.0;
+  vec3.z = -13870.0;
+  cEmWrap::setPos(&g_R239_work->emWrap_680, &vec3);
+  vec3.x = 0.0;
+  vec3.y = -3.1400001;
+  vec3.z = 0.0;
+  cEmWrap::setAng(&r239Work8->emWrap_680, &vec3);
   cEmWrap::setGoto(&g_R239_work->emWrap_650, &g_R239_work->field_600, 1);
   cEmWrap::setGoto(&g_R239_work->emWrap_65C, &g_R239_work->field_60C, 1);
   cEmWrap::setGoto(&g_R239_work->emWrap_668, &g_R239_work->field_618, 1);
@@ -503,41 +502,41 @@ void r239_exec3rdEmSet_mb()
   cEmWrap::setNoSuspend(&g_R239_work->emWrap_668, 0);
   cEmWrap::setNoSuspend(&g_R239_work->emWrap_674, 0);
   cEmWrap::setNoSuspend(&g_R239_work->emWrap_680, 0);
-  p_emWrap_650 = &g_R239_work->emWrap_650;
+  p_emWrap4 = &g_R239_work->emWrap_650;
   v22 = g_R239_work->field_63C;
   cEmWrap::setPos(&g_R239_work->emWrap_650, &g_R239_work->field_600);
-  v27.x = 0.0;
-  v27.y = v22;
-  v27.z = 0.0;
-  cEmWrap::setAng(p_emWrap_650, &v27);
-  v18 = &g_R239_work->emWrap_65C;
+  vec2.x = 0.0;
+  vec2.y = v22;
+  vec2.z = 0.0;
+  cEmWrap::setAng(p_emWrap4, &vec2);
+  p_emWrap5 = &g_R239_work->emWrap_65C;
   v23 = g_R239_work->field_640;
   cEmWrap::setPos(&g_R239_work->emWrap_65C, &g_R239_work->field_60C);
-  v28.x = 0.0;
-  v28.y = v23;
-  v28.z = 0.0;
-  cEmWrap::setAng(v18, &v28);
-  v19 = &g_R239_work->emWrap_668;
+  vec3.x = 0.0;
+  vec3.y = v23;
+  vec3.z = 0.0;
+  cEmWrap::setAng(p_emWrap5, &vec3);
+  p_emWrap6 = &g_R239_work->emWrap_668;
   v24 = g_R239_work->field_644;
   cEmWrap::setPos(&g_R239_work->emWrap_668, &g_R239_work->field_618);
-  v27.x = 0.0;
-  v27.y = v24;
-  v27.z = 0.0;
-  cEmWrap::setAng(v19, &v27);
-  v20 = &g_R239_work->emWrap_674;
+  vec2.x = 0.0;
+  vec2.y = v24;
+  vec2.z = 0.0;
+  cEmWrap::setAng(p_emWrap6, &vec2);
+  p_emWrap7 = &g_R239_work->emWrap_674;
   v25 = g_R239_work->field_648;
   cEmWrap::setPos(&g_R239_work->emWrap_674, &g_R239_work->field_624);
-  v28.x = 0.0;
-  v28.y = v25;
-  v28.z = 0.0;
-  cEmWrap::setAng(v20, &v28);
-  p_emWrap_680 = &g_R239_work->emWrap_680;
+  vec3.x = 0.0;
+  vec3.y = v25;
+  vec3.z = 0.0;
+  cEmWrap::setAng(p_emWrap7, &vec3);
+  p_emWrap8 = &g_R239_work->emWrap_680;
   v26 = g_R239_work->field_64C;
   cEmWrap::setPos(&g_R239_work->emWrap_680, &g_R239_work->field_630);
-  v27.x = 0.0;
-  v27.y = v26;
-  v27.z = 0.0;
-  cEmWrap::setAng(p_emWrap_680, &v27);
+  vec2.x = 0.0;
+  vec2.y = v26;
+  vec2.z = 0.0;
+  cEmWrap::setAng(p_emWrap8, &vec2);
   CameraControl::CutCall(&CamCtrl, 9);
   cEmWrap::setNoSuspend(&g_R239_work->emWrap_68C, 1u);
   cEmWrap::setNoSuspend(&g_R239_work->emWrap_698, 1u);
@@ -555,14 +554,14 @@ void r239_exec3rdEmSet_mb()
 // 1.1.0 FO: 0x005BCB30 | RVA: 0x005BD730 | VA: 0x009BD730 | code: same
 // called by: nobody found
 //======================================================================
-void __cdecl r239_setFireAll_mb()
+void r239_setFireAll_mb()
 {
-  R239_WORK_mb *v0; // eax
+  R239_WORK_mb *r239Work;
 
-  v0 = g_R239_work;
+  r239Work = g_R239_work;
   g_R239_work->catapults_4[0].field_3D = 1;
-  v0->catapults_4[1].field_3D = 1;
-  v0->catapults_4[2].field_3D = 1;
+  r239Work->catapults_4[1].field_3D = 1;
+  r239Work->catapults_4[2].field_3D = 1;
   pG->Flags_ROOM_0_174[0] |= 0x40000000u;
 }
 
@@ -572,11 +571,11 @@ void __cdecl r239_setFireAll_mb()
 // 1.1.0 FO: 0x005BCB60 | RVA: 0x005BD760 | VA: 0x009BD760 | code: same
 // address taken by: r239_initCatapult_mb
 //======================================================================
-void __cdecl __noreturn r239_checkCatapult_mb()
+void r239_checkCatapult_mb()
 {
-  int i; // esi
-  int j; // esi
-  cCatapult214 *v2; // ecx
+  int i;
+  int j;
+  cCatapult214 *p_catapults;
 
   SceSleep(1u);
   for ( i = 0; i < 3; ++i )
@@ -585,9 +584,9 @@ void __cdecl __noreturn r239_checkCatapult_mb()
   {
     for ( j = 0; j < 3; ++j )
     {
-      v2 = &g_R239_work->catapults_4[j];
+      p_catapults = &g_R239_work->catapults_4[j];
       g_R239_work->catapults_4[j].field_3C = 1;
-      cCatapult214::move(v2);
+      cCatapult214::move(p_catapults);
     }
     --LODWORD(g_R239_work->deltaTimeRelated_D0);
     SceSleep(1u);
@@ -600,26 +599,26 @@ void __cdecl __noreturn r239_checkCatapult_mb()
 // 1.1.0 FO: 0x005BCBF0 | RVA: 0x005BD7F0 | VA: 0x009BD7F0 | code: same
 // called by: r239_BridgeRotate_mb
 //======================================================================
-void __cdecl r239_BridgeRotateEndProc_mb()
+void r239_BridgeRotateEndProc_mb()
 {
-  cObjScr *ObjPtr; // esi
-  cObjScr *v1; // edi
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
   void (__thiscall *matUpdate)(cCoord *__hidden); // edx
   void (__thiscall *v3)(cCoord *__hidden); // edx
 
   ObjPtr = SmdGetObjPtr(0x15);
-  v1 = SmdGetObjPtr(0x16);
+  scrObj = SmdGetObjPtr(0x16);
   if ( ObjPtr )
   {
     matUpdate = ObjPtr->matUpdate;
     ObjPtr->ang_A0.y = flt_82E9B8;
     matUpdate(ObjPtr);
   }
-  if ( v1 )
+  if ( scrObj )
   {
-    v3 = v1->matUpdate;
-    v1->ang_A0.y = flt_82E9B8;
-    v3(v1);
+    v3 = scrObj->matUpdate;
+    scrObj->ang_A0.y = flt_82E9B8;
+    v3(scrObj);
   }
   CameraControl::Comeback(&CamCtrl, 0);
   SceEventEnd(0);
@@ -627,17 +626,17 @@ void __cdecl r239_BridgeRotateEndProc_mb()
   if ( g_R239_work->field_0 == 1 )
     SceAtExecute(8u);
 }
-// 82E9B8: using guessed type float flt_82E9B8;
 
 //======================================================================
 // r239_BridgeRotateCamera_mb
 // FO: 0x005BB880 | RVA: 0x005BC480 | VA: 0x009BC480 | address: VERIFIED
 // 1.1.0 FO: 0x005BCCA0 | RVA: 0x005BD8A0 | VA: 0x009BD8A0 | code: same
 // address taken by: r239_BridgeRotate_mb
+// call: __stdcall
 //======================================================================
-void __stdcall r239_BridgeRotateCamera_mb()
+void r239_BridgeRotateCamera_mb()
 {
-  unsigned int i; // esi
+  uint32_t i;
 
   for ( i = 3; i <= 5; ++i )
   {
@@ -658,7 +657,7 @@ void __stdcall r239_BridgeRotateCamera_mb()
 //======================================================================
 int8_t R239_elevatorPrompt_5BC510()
 {
-  int8_t result; // al
+  int8_t result;
 
   SceMesSet(3u, 0, 1, 0x64, 0x14F - SLOBYTE(cMesCtrl.m_Msg_8[0].m_line_gap_7A) - cMesCtrl.m_Msg_8[0].m_font_h_1D);
   result = SceMesGetSelection();
@@ -691,18 +690,18 @@ int8_t R239_elevatorPrompt_5BC510()
 //======================================================================
 void R239InitB_mb()
 {
-  cObjScr *ObjPtr; // eax
-  Vec pPos; // [esp+Ch] [ebp-28h] BYREF
-  Vec v2; // [esp+18h] [ebp-1Ch] BYREF
-  Vec pAng; // [esp+24h] [ebp-10h] BYREF
+  cObjScr *ObjPtr;
+  Vec pPos;
+  Vec vec2;
+  Vec pAng;
 
   R239_setupElevatorTriggers_5BAFC0(1);
   setEm(0xE4u, 4, 0, 1, 0);
-  v2.x = 0.0;
-  v2.y = 0.0;
-  v2.z = 1.600000023841858 - 0.0;
+  vec2.x = 0.0;
+  vec2.y = 0.0;
+  vec2.z = 1.600000023841858 - 0.0;
   ObjPtr = SmdGetObjPtr(0x30);
-  cSceObj::initMove1_ang(&g_R239_work->sceObj_6CC, ObjPtr, 0x14, &v2, 20.0, 0.0, 4);
+  cSceObj::initMove1_ang(&g_R239_work->sceObj_6CC, ObjPtr, 0x14, &vec2, 20.0, 0.0, 4);
   cSceObj::setVibration(&g_R239_work->sceObj_6CC, 3, 3, 2.0, 0.0, 2.0);
   if ( (pG->Flags_SCENARIO_1_52D0[0] & SCF_R217_PUZZLE_CLEAR) != 0 )
   {
@@ -738,30 +737,30 @@ void R239InitB_mb()
 // 1.1.0 FO: 0x005BD080 | RVA: 0x005BDC80 | VA: 0x009BDC80 | code: same
 // called by: R239InitA_mb, r239_execCatapult_end_mb
 //======================================================================
-SCE_TASK *__cdecl r239_initCatapult_mb(int a1)
+SCE_TASK *r239_initCatapult_mb(int a1)
 {
-  int v1; // edi
-  float *v2; // ebx
-  cObjScr *ObjPtr; // eax
-  R239_WORK_mb *v4; // ecx
-  uint8_t *v5; // esi
-  R239_WORK_mb *v6; // eax
-  SCE_TASK *result; // eax
+  int v1;
+  float *v2;
+  cObjScr *ObjPtr;
+  R239_WORK_mb *r239Work;
+  uint8_t *v5;
+  R239_WORK_mb *r239Work2;
+  SCE_TASK *result;
 
   v1 = 0;
   v2 = (float *)(a1 + 8);
   do
   {
-    *(_WORD *)&g_R239_work->catapults_4[v1].field_30 = 0x101;
-    ObjPtr = SmdGetObjPtr(*((_DWORD *)v2 + 0xFFFFFFFE));
-    v4 = g_R239_work;
+    *(uint16_t *)&g_R239_work->catapults_4[v1].field_30 = 0x101;
+    ObjPtr = SmdGetObjPtr(*((uint32_t *)v2 + 0xFFFFFFFE));
+    r239Work = g_R239_work;
     g_R239_work->catapults_4[v1].SmdObjPtr_14 = ObjPtr;
     ObjPtr->be_flag_4 |= 0x20u;
-    v5 = &v4->field_0 + v1 * 0x44;
-    *(float *)(*((_DWORD *)v5 + 6) + 0xA4) = LIMIT_ANGLE(v2[0xFFFFFFFF]);
+    v5 = &r239Work->field_0 + v1 * 0x44;
+    *(float *)(*((uint32_t *)v5 + 6) + 0xA4) = LIMIT_ANGLE(v2[-1]);
     *((float *)v5 + 0x11) = 8000.0;
-    *((_DWORD *)v5 + 7) = 0;
-    *((_DWORD *)v5 + 8) = 0;
+    *((uint32_t *)v5 + 7) = 0;
+    *((uint32_t *)v5 + 8) = 0;
     v5[0x24] = 0;
     v5[0x3E] = 0;
     *((float *)v5 + 1) = *v2;
@@ -771,10 +770,10 @@ SCE_TASK *__cdecl r239_initCatapult_mb(int a1)
     v2 += 3;
   }
   while ( v1 < 3 );
-  v6 = g_R239_work;
+  r239Work2 = g_R239_work;
   g_R239_work->catapults_4[0].field_3D = 1;
-  v6->catapults_4[1].field_3D = 1;
-  v6->catapults_4[2].field_3D = 1;
+  r239Work2->catapults_4[1].field_3D = 1;
+  r239Work2->catapults_4[2].field_3D = 1;
   pG->Flags_ROOM_0_174[0] |= 0x40000000u;
   result = SceExec(0x14u, r239_checkCatapult_mb, 0, 0, SCE_PRIO_2, 0);
   g_R239_work->checkCatapultTask_D4 = result;
@@ -787,18 +786,18 @@ SCE_TASK *__cdecl r239_initCatapult_mb(int a1)
 // 1.1.0 FO: 0x005BD1C0 | RVA: 0x005BDDC0 | VA: 0x009BDDC0 | code: same
 // address taken by: R239Init
 //======================================================================
-void __cdecl r239_BridgeRotate_mb()
+void r239_BridgeRotate_mb()
 {
-  cObjScr *ObjPtr; // esi
-  cObjScr *v1; // eax
-  float *v2; // edi
+  cObjScr *ObjPtr;
+  cObjScr *scrObj;
+  float *v2;
   void (__thiscall *matUpdate)(cCoord *__hidden); // edx
   void (__thiscall *v4)(float *); // edx
 
   ObjPtr = SmdGetObjPtr(0x15);
-  v1 = SmdGetObjPtr(0x16);
-  v2 = (float *)v1;
-  if ( ObjPtr && v1 )
+  scrObj = SmdGetObjPtr(0x16);
+  v2 = (float *)scrObj;
+  if ( ObjPtr && scrObj )
   {
     SceEventStart(0);
     SceExec(8u, r239_BridgeRotateCamera_mb, 0, 0, SCE_PRIO_2, 0);
@@ -809,7 +808,7 @@ void __cdecl r239_BridgeRotate_mb()
       matUpdate = ObjPtr->matUpdate;
       ObjPtr->ang_A0.y = ObjPtr->ang_A0.y + 0.009999999776482582;
       matUpdate(ObjPtr);
-      v4 = *(void (__thiscall **)(float *))(*(_DWORD *)v2 + 0xC);
+      v4 = *(void (__thiscall **)(float *))(*(uint32_t *)v2 + 0xC);
       v2[0x29] = v2[0x29] + 0.009999999776482582;
       v4(v2);
       SceSleep(1u);
@@ -824,7 +823,6 @@ void __cdecl r239_BridgeRotate_mb()
   }
   r239_BridgeRotateEndProc_mb();
 }
-// 82E9B8: using guessed type float flt_82E9B8;
 
 //======================================================================
 // Evt_R214S00_Func_R239
@@ -832,23 +830,23 @@ void __cdecl r239_BridgeRotate_mb()
 // 1.1.0 FO: 0x005BD320 | RVA: 0x005BDF20 | VA: 0x009BDF20 | code: same
 // address taken by: R239Init
 //======================================================================
-void __cdecl Evt_R214S00_Func_R239(Event *pEvent)
+void Evt_R214S00_Func_R239(Event *pEvent)
 {
-  Event *v1; // esi
-  uint32_t FuncType_F0; // eax
-  uint32_t v3; // eax
-  int NowCut_A0; // eax
-  R239_WORK_mb *v5; // eax
-  IdBinocular *p_binocular_55C; // ecx
-  FocusAnimation *p_focusAnim_59C; // ecx
-  uint32_t pAddr; // [esp+4h] [ebp-8h] BYREF
-  float NowFrame_98; // [esp+8h] [ebp-4h] BYREF
+  Event *event;
+  uint32_t FuncType;
+  uint32_t v3;
+  int NowCut;
+  R239_WORK_mb *r239Work;
+  IdBinocular *p_binocular;
+  FocusAnimation *p_focusAnim;
+  uint32_t pAddr;
+  float NowFrame;
 
-  v1 = pEvent;
-  FuncType_F0 = pEvent->FuncType_F0;
-  if ( FuncType_F0 )
+  event = pEvent;
+  FuncType = pEvent->FuncType_F0;
+  if ( FuncType )
   {
-    v3 = FuncType_F0 - 1;
+    v3 = FuncType - 1;
     if ( v3 )
     {
       if ( v3 == 1 )
@@ -866,49 +864,49 @@ void __cdecl Evt_R214S00_Func_R239(Event *pEvent)
     {
       if ( !pEvent->NowCut_A0 )
       {
-        NowFrame_98 = pEvent->NowFrame_98;
-        if ( FixedFrame::operator==(&NowFrame_98, 0) && Event::GetMod(v1, &pAddr, "evma900", 0, 0) )
-          *(_BYTE *)(pAddr + 0x1B4) = 8;
-        NowFrame_98 = v1->NowFrame_98;
-        if ( NowFrame_98 >= 2.0 && !dword_E7D91C )
+        NowFrame = pEvent->NowFrame_98;
+        if ( FixedFrame::operator==(&NowFrame, 0) && Event::GetMod(event, &pAddr, "evma900", 0, 0) )
+          *(uint8_t *)(pAddr + 0x1B4) = 8;
+        NowFrame = event->NowFrame_98;
+        if ( NowFrame >= 2.0 && !dword_E7D91C )
         {
           FadeSet_0(1, 0x14u, 0);
           dword_E7D91C = 1;
         }
       }
-      NowCut_A0 = v1->NowCut_A0;
-      if ( NowCut_A0 )
+      NowCut = event->NowCut_A0;
+      if ( NowCut )
       {
-        if ( (unsigned int)(NowCut_A0 - 1) <= 3 )
+        if ( (uint32_t)(NowCut - 1) <= 3 )
         {
-          NowFrame_98 = v1->NowFrame_98;
-          if ( FixedFrame::operator==(&NowFrame_98, 0) && !STA_CK(STA_CAM_SHOULDER_IDX) )
+          NowFrame = event->NowFrame_98;
+          if ( FixedFrame::operator==(&NowFrame, 0) && !STA_CK(STA_CAM_SHOULDER_IDX) )
           {
             Flags_STATUS_SetBit(STA_CAM_SHOULDER_IDX);
-            v5 = g_R239_work;
-            p_binocular_55C = &g_R239_work->binocular_55C;
+            r239Work = g_R239_work;
+            p_binocular = &g_R239_work->binocular_55C;
             if ( g_R239_work == (R239_WORK_mb *)0xFFFFFAA4 )
-              p_binocular_55C = 0;
+              p_binocular = 0;
             else
-              p_binocular_55C->__vftable = &IdBinocular::`vftable';
-            v5->binocularPtr_550 = p_binocular_55C;
-            p_binocular_55C->init(
-              p_binocular_55C,
+              p_binocular->__vftable = &IdBinocular::`vftable';
+            r239Work->binocularPtr_550 = p_binocular;
+            p_binocular->init(
+              p_binocular,
               &pG->Camera_74,
               (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x22],
               (uint32_t)pG->pRoom_40 + pG->pRoom_40[0x23]);
             if ( pEvent->NowCut_A0 != 1 )
               IdBinocular::cutin(g_R239_work->binocularPtr_550, 0);
-            p_focusAnim_59C = &g_R239_work->focusAnim_59C;
+            p_focusAnim = &g_R239_work->focusAnim_59C;
             g_R239_work->focusAnimPtr_554 = &g_R239_work->focusAnim_59C;
-            FocusAnimation::init(p_focusAnim_59C, 0xFFFFFFFF);
+            FocusAnimation::init(p_focusAnim, 0xFFFFFFFF);
           }
           g_R239_work->binocularPtr_550->move(g_R239_work->binocularPtr_550, &pG->Camera_74);
         }
       }
       else
       {
-        pEvent = (Event *)LODWORD(v1->NowFrame_98);
+        pEvent = (Event *)LODWORD(event->NowFrame_98);
         if ( FixedFrame::operator==((float *)&pEvent, 0) && (pG->Flags_STATUS_0_501C[0] & STA_CAM_SHOULDER) != 0 )
         {
           Flags_STATUS_UnsetBit(STA_CAM_SHOULDER_IDX);
@@ -923,7 +921,6 @@ void __cdecl Evt_R214S00_Func_R239(Event *pEvent)
     SmdSetTrans(0x18, 0);
   }
 }
-// E7D91C: using guessed type int dword_E7D91C;
 
 //======================================================================
 // r239_execCatapult_end_mb
@@ -931,10 +928,10 @@ void __cdecl Evt_R214S00_Func_R239(Event *pEvent)
 // 1.1.0 FO: 0x005BD620 | RVA: 0x005BE220 | VA: 0x009BE220 | code: same
 // called by: r239_execCatapult_mb
 //======================================================================
-void __cdecl r239_execCatapult_end_mb()
+void r239_execCatapult_end_mb()
 {
-  SCE_AT_DATA *v0; // eax
-  Vec pos; // [esp+0h] [ebp-10h] BYREF
+  SCE_AT_DATA *atData;
+  Vec pos;
 
   cEmWrap::setPos(g_R239_work->emWrap_5B8, &g_R239_work->field_600);
   cEmWrap::setPos(&g_R239_work->emWrap_5B8[1], &g_R239_work->field_60C);
@@ -948,8 +945,8 @@ void __cdecl r239_execCatapult_end_mb()
   SceEventEnd(0);
   r239_initCatapult_mb((int)&unk_82E9D4);
   SceSleep(0xAu);
-  v0 = SceAtPtr(0xFu);
-  AreaGetCenterPos(&pos, &v0->HitData_4);
+  atData = SceAtPtr(0xFu);
+  AreaGetCenterPos(&pos, &atData->HitData_4);
   cEmWrap::setGoto(&g_R239_work->emWrap_5AC, &pos, 1);
   cEmWrap::setNoSuspend(&g_R239_work->emWrap_5AC, 0);
 }
@@ -962,16 +959,16 @@ void __cdecl r239_execCatapult_end_mb()
 //======================================================================
 void r239_execCatapult_mb()
 {
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  unsigned int i; // esi
-  ROOM_SAVE_DATA *v2; // eax
-  R239_WORK_mb *v3; // esi
-  int v4; // esi
-  cEmWrap v5; // [esp+4h] [ebp-40h] BYREF
-  cEmWrap v6; // [esp+10h] [ebp-34h] BYREF
-  Vec v7; // [esp+1Ch] [ebp-28h] BYREF
-  Vec v8; // [esp+28h] [ebp-1Ch] BYREF
-  Vec v9; // [esp+34h] [ebp-10h] BYREF
+  ROOM_SAVE_DATA *RoomSavePtr;
+  uint32_t i;
+  ROOM_SAVE_DATA *roomSave;
+  R239_WORK_mb *r239Work;
+  int v4;
+  cEmWrap v5;
+  cEmWrap v6;
+  Vec vec2;
+  Vec vec3;
+  Vec vec4;
 
   RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
   RoomSavePtr->save_flg_4[0] |= 0x10000000u;
@@ -1009,32 +1006,32 @@ void r239_execCatapult_mb()
   cEmWrap::getAng(g_R239_work->emWrap_5B8, g_R239_work->emWrapAngles_5DC);
   cEmWrap::getAng(&g_R239_work->emWrap_5B8[1], &g_R239_work->emWrapAngles_5DC[1]);
   cEmWrap::getAng(&g_R239_work->emWrap_5B8[2], &g_R239_work->emWrapAngles_5DC[2]);
-  v2 = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
-  v2->save_flg_4[0] |= 0x80000000;
+  roomSave = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
+  roomSave->save_flg_4[0] |= 0x80000000;
   SndRoomStrStart(1u, 0, 1);
   SceSetEventCancel(1, r239_execCatapult_end_mb, 0, 0xFFFFFFFF, 1);
   SceEventStart(0);
   CameraControl::CutCall(&CamCtrl, 6);
   cEmWrap::setNoSuspend(&g_R239_work->emWrap_5AC, 1u);
-  v3 = g_R239_work;
-  v9.x = -18813.0;
-  v9.y = 8021.0;
-  v9.z = -17090.0;
-  cEmWrap::setPos(&g_R239_work->emWrap_5AC, &v9);
-  v9.x = 0.0;
-  v9.y = 0.44;
-  v9.z = 0.0;
-  cEmWrap::setAng(&v3->emWrap_5AC, &v9);
+  r239Work = g_R239_work;
+  vec4.x = -18813.0;
+  vec4.y = 8021.0;
+  vec4.z = -17090.0;
+  cEmWrap::setPos(&g_R239_work->emWrap_5AC, &vec4);
+  vec4.x = 0.0;
+  vec4.y = 0.44;
+  vec4.z = 0.0;
+  cEmWrap::setAng(&r239Work->emWrap_5AC, &vec4);
   cEmWrap::setFindPL(&g_R239_work->emWrap_5AC);
   SceSleep(1u);
-  v7.x = -15330.0;
-  v7.y = 8021.0;
-  v7.z = -12526.0;
-  cEmWrap::setGoto(&g_R239_work->emWrap_5AC, &v7, 1);
+  vec2.x = -15330.0;
+  vec2.y = 8021.0;
+  vec2.z = -12526.0;
+  cEmWrap::setGoto(&g_R239_work->emWrap_5AC, &vec2, 1);
   v4 = 0;
   while ( cEmWrap::ckGoto(&g_R239_work->emWrap_5AC) )
   {
-    if ( (unsigned int)++v4 >= 0x78 )
+    if ( (uint32_t)++v4 >= 0x78 )
       break;
     SceSleep(1u);
   }
@@ -1047,18 +1044,18 @@ void r239_execCatapult_mb()
   cEmWrap::setNoSuspend(g_R239_work->emWrap_5B8, 1u);
   cEmWrap::setNoSuspend(&g_R239_work->emWrap_5B8[1], 1u);
   cEmWrap::setNoSuspend(&g_R239_work->emWrap_5B8[2], 1u);
-  v9.x = 51170.0;
-  v9.y = 10500.0;
-  v9.z = 6130.0;
-  cEmWrap::setPos(&g_R239_work->emWrap_5B8[1], &v9);
-  v8.x = 51720.0;
-  v8.y = 10500.0;
-  v8.z = 2360.0;
-  cEmWrap::setPos(&g_R239_work->emWrap_5B8[2], &v8);
-  v9.x = 52000.0;
-  v9.y = 10500.0;
-  v9.z = -1300.0;
-  cEmWrap::setPos(g_R239_work->emWrap_5B8, &v9);
+  vec4.x = 51170.0;
+  vec4.y = 10500.0;
+  vec4.z = 6130.0;
+  cEmWrap::setPos(&g_R239_work->emWrap_5B8[1], &vec4);
+  vec3.x = 51720.0;
+  vec3.y = 10500.0;
+  vec3.z = 2360.0;
+  cEmWrap::setPos(&g_R239_work->emWrap_5B8[2], &vec3);
+  vec4.x = 52000.0;
+  vec4.y = 10500.0;
+  vec4.z = -1300.0;
+  cEmWrap::setPos(g_R239_work->emWrap_5B8, &vec4);
   cEmWrap::setGoto(g_R239_work->emWrap_5B8, &g_R239_work->field_600, 1);
   cEmWrap::setGoto(&g_R239_work->emWrap_5B8[1], &g_R239_work->field_60C, 1);
   cEmWrap::setGoto(&g_R239_work->emWrap_5B8[2], &g_R239_work->field_618, 1);
@@ -1066,7 +1063,6 @@ void r239_execCatapult_mb()
   SceSetEventCancel(0, 0, 0, 0xFFFFFFFF, 1);
   r239_execCatapult_end_mb();
 }
-// 82E954: using guessed type int dword_82E954[];
 
 //======================================================================
 // R239InitA_mb
@@ -1076,25 +1072,25 @@ void r239_execCatapult_mb()
 //======================================================================
 void R239InitA_mb()
 {
-  unsigned int m; // esi
-  unsigned int n; // esi
-  SCE_AT_DATA *v2; // eax
-  SCE_AT_DATA *v3; // eax
-  SCE_AT_DATA *v4; // eax
-  SCE_AT_DATA *v5; // eax
-  SCE_AT_DATA *v6; // eax
-  SCE_AT_DATA *v7; // eax
-  unsigned int i; // esi
-  bool v9; // zf
-  GLOBAL_WK *v10; // eax
-  ROOM_SAVE_DATA *RoomSavePtr; // eax
-  unsigned int j; // esi
-  unsigned int k; // esi
-  Vec pPos; // [esp+4h] [ebp-40h] BYREF
-  Vec pAng; // [esp+10h] [ebp-34h] BYREF
-  Vec pos; // [esp+1Ch] [ebp-28h] BYREF
-  Vec v17; // [esp+28h] [ebp-1Ch] BYREF
-  Vec v18; // [esp+34h] [ebp-10h] BYREF
+  uint32_t m;
+  uint32_t n;
+  SCE_AT_DATA *atData;
+  SCE_AT_DATA *atData2;
+  SCE_AT_DATA *atData3;
+  SCE_AT_DATA *atData4;
+  SCE_AT_DATA *atData5;
+  SCE_AT_DATA *atData6;
+  uint32_t i;
+  bool flag;
+  GLOBAL_WK *game;
+  ROOM_SAVE_DATA *RoomSavePtr;
+  uint32_t j;
+  uint32_t k;
+  Vec pPos;
+  Vec pAng;
+  Vec pos;
+  Vec vec2;
+  Vec vec3;
 
   R239_setupElevatorTriggers_5BAFC0(0);
   if ( (pG->Flags_SCENARIO_1_52D0[0] & SCF_R217_PUZZLE_CLEAR) != 0 )
@@ -1102,17 +1098,17 @@ void R239InitA_mb()
     R239_rebuildCollision_5BB120(1);
     for ( i = 0; i < 3; ++i )
       setEm(dword_82E980[i], 4, 0, 1, 0);
-    v9 = (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x20000000) == 0;
-    v10 = pG;
-    if ( !v9 || pG->Part_4FAE == 1 )
+    flag = (cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC)->save_flg_4[0] & 0x20000000) == 0;
+    game = pG;
+    if ( !flag || pG->Part_4FAE == 1 )
     {
       RoomSavePtr = cRoomData::getRoomSavePtr(&RoomData, pG->curRoomId_4FAC);
       RoomSavePtr->save_flg_4[0] |= 0x20000000u;
       for ( j = 0; j < 3; ++j )
         setEm(dword_82E974[j], 4, 0, 1, 0);
-      v10 = pG;
+      game = pG;
     }
-    if ( (cRoomData::getRoomSavePtr(&RoomData, v10->curRoomId_4FAC)->save_flg_4[0] & 0x40000000) != 0 )
+    if ( (cRoomData::getRoomSavePtr(&RoomData, game->curRoomId_4FAC)->save_flg_4[0] & 0x40000000) != 0 )
     {
       for ( k = 0; k < 0xA; ++k )
         setEm(dword_82E98C[k], 4, 0, 1, 0);
@@ -1162,21 +1158,21 @@ void R239InitA_mb()
       setEm(0xEFu, 4, 1, 1, 0);
     }
     cEmWrap::cEmWrap((cEmWrap *)&pAng);
-    v2 = SceAtPtr(0xFu);
-    AreaGetCenterPos(&pos, &v2->HitData_4);
-    v3 = SceAtPtr(0x10u);
-    AreaGetCenterPos(&v17, &v3->HitData_4);
-    v4 = SceAtPtr(0x11u);
-    AreaGetCenterPos(&v18, &v4->HitData_4);
+    atData = SceAtPtr(0xFu);
+    AreaGetCenterPos(&pos, &atData->HitData_4);
+    atData2 = SceAtPtr(0x10u);
+    AreaGetCenterPos(&vec2, &atData2->HitData_4);
+    atData3 = SceAtPtr(0x11u);
+    AreaGetCenterPos(&vec3, &atData3->HitData_4);
     cEmPatrol::SetPatrol(&g_R239_work->emPatrol_E0, 0xEC, &pos, 3, 0, 0);
     cEmWrap::setPtr((cEmWrap *)&pAng, 0xEC, 0xFFFFFFFF, 0);
     cEmWrap::setPos((cEmWrap *)&pAng, &pos);
-    v5 = SceAtPtr(0x10u);
-    AreaGetCenterPos(&pos, &v5->HitData_4);
-    v6 = SceAtPtr(0x11u);
-    AreaGetCenterPos(&v17, &v6->HitData_4);
-    v7 = SceAtPtr(0xFu);
-    AreaGetCenterPos(&v18, &v7->HitData_4);
+    atData4 = SceAtPtr(0x10u);
+    AreaGetCenterPos(&pos, &atData4->HitData_4);
+    atData5 = SceAtPtr(0x11u);
+    AreaGetCenterPos(&vec2, &atData5->HitData_4);
+    atData6 = SceAtPtr(0xFu);
+    AreaGetCenterPos(&vec3, &atData6->HitData_4);
     cEmPatrol::SetPatrol(&g_R239_work->emPatrol_1FC, 0xED, &pos, 3, 0, 0);
     cEmWrap::setPtr((cEmWrap *)&pAng, 0xED, 0xFFFFFFFF, 0);
     cEmWrap::setPos((cEmWrap *)&pAng, &pos);
@@ -1186,11 +1182,6 @@ void R239InitA_mb()
       SceAtDataSet_exec(9u, SCE_LEVEL_ANY, 0, r239_execCatapult_mb, 0, 1u);
   }
 }
-// 82E954: using guessed type int dword_82E954[];
-// 82E968: using guessed type int dword_82E968[];
-// 82E974: using guessed type int dword_82E974[];
-// 82E980: using guessed type int dword_82E980[];
-// 82E98C: using guessed type int dword_82E98C[];
 
 //======================================================================
 // R239Init
@@ -1198,12 +1189,12 @@ void R239InitA_mb()
 // 1.1.0 FO: 0x005BE360 | RVA: 0x005BEF60 | VA: 0x009BEF60 | code: same
 // address taken by: prologSt2
 //======================================================================
-void __cdecl R239Init()
+void R239Init()
 {
-  cEm *v0; // ecx
-  cEm *ppEm; // [esp+0h] [ebp-4h] BYREF
+  cEm *em;
+  cEm *ppEm;
 
-  ppEm = v0;
+  ppEm = em;
   dword_E7D91C = 0;
   g_R239_work = (R239_WORK_mb *)mem_calloc(0x7C4u, 0, 0, 1, 0xDu);
   EventMgr::SetFunc(&EvtMgr, "evt_r214s00_func", Evt_R214S00_Func_R239);
@@ -1231,7 +1222,6 @@ void __cdecl R239Init()
   SceExec(0x14u, r239_checkBgmPlay_mb, 0, 0, SCE_PRIO_2, 0);
 }
 // 5BEF63: variable 'v0' is possibly undefined
-// E7D91C: using guessed type int dword_E7D91C;
 
 //======================================================================
 // dynInit_flt_E7D920_plusPi_702AA0
@@ -1244,8 +1234,6 @@ void dynInit_flt_E7D920_plusPi_702AA0()
 {
   flt_E7D920 = flt_82E9B8 + 3.141592741012573;
 }
-// 82E9B8: using guessed type float flt_82E9B8;
-// E7D920: using guessed type float flt_E7D920;
 
 //======================================================================
 // dynInit_v0_702AC0
@@ -1256,17 +1244,13 @@ void dynInit_flt_E7D920_plusPi_702AA0()
 //======================================================================
 void dynInit_v0_702AC0()
 {
-  float v0; // [esp+0h] [ebp-4h]
+  float v0;
 
   v0 = flt_82E9BC * 255.0;
   flt_82E9D8 = v0;
   flt_82E9E4 = v0;
   flt_82E9F0 = v0;
 }
-// 82E9BC: using guessed type float flt_82E9BC;
-// 82E9D8: using guessed type float flt_82E9D8;
-// 82E9E4: using guessed type float flt_82E9E4;
-// 82E9F0: using guessed type float flt_82E9F0;
 
 //======================================================================
 // dynInit_v0_702B00
@@ -1277,15 +1261,11 @@ void dynInit_v0_702AC0()
 //======================================================================
 void dynInit_v0_702B00()
 {
-  float v0; // [esp+0h] [ebp-4h]
+  float v0;
 
   v0 = flt_82E9BC * 255.0;
   flt_82E9FC = v0;
   flt_82EA08 = v0;
   flt_82EA14 = v0;
 }
-// 82E9BC: using guessed type float flt_82E9BC;
-// 82E9FC: using guessed type float flt_82E9FC;
-// 82EA08: using guessed type float flt_82EA08;
-// 82EA14: using guessed type float flt_82EA14;
 

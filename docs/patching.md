@@ -28,7 +28,7 @@ Paste : 0F B6 48 60 ...
 
 ## Common mistakes
 
-- Using `RVA - 0xC00` on `.data` and `.rdata`. The difference there is `0x1600`. Use `tools/addr.py`.
+- Using `RVA - 0xC00` on `.data` and `.rdata`. The difference there is `0x1600` in 1.0.6. In 1.1.0 it is `0x2400` for `.rdata` and `0x2A00` for `.data`. Use `tools/addr.py`, or the tables in [addresses.md](addresses.md).
 - Using a global's address from the comments in the C file on 1.0.6. Those numbers belong to 1.1.0. The correct ones are in `docs/index/globals.csv`.
 - Cutting an instruction in half, or jumping back to the middle of one.
 - Changing a register whose value is still needed after the hook.
